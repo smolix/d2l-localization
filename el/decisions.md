@@ -5,43 +5,109 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 ## Lexicon
 
 <!-- l10n:lexicon -->
+- Advanced (book part) → Προχωρημένα θέματα — τα Προχωρημένα θέματα· τίτλος μέρους του βιβλίου (el/strings.yml)
+- agentic AI → πρακτορική τεχνητή νοημοσύνη — η πρακτορική τεχνητή νοημοσύνη (με επεξήγηση agentic AI στην πρώτη εμφάνιση)
+- alignment (LLM / human preferences) → ευθυγράμμιση — η ευθυγράμμιση (διαφορετική από τη στοίχιση ακολουθιών)
+- antiderivative → αρχική συνάρτηση — η αρχική συνάρτηση (αόριστο ολοκλήρωμα)
 - array → πίνακας — για πίνακες NumPy/τανυστών· γράφουμε «πίνακας τιμών» για table όταν συνυπάρχουν
+- Attic (book part) → Σοφίτα — η Σοφίτα· τίτλος μέρους του βιβλίου
+- automatic speech recognition → αυτόματη αναγνώριση ομιλίας — η αυτόματη αναγνώριση ομιλίας
+- backend → backend — το backend, τα backends (el/style.md §5.2· όχι υπόβαθρο, που είναι το background)
 - banded matrix → ταινιωτός πίνακας — όρος αριθμητικής γραμμικής άλγεβρας (εναλλ. ζωνικός πίνακας)
+- base model → βασικό μοντέλο — το βασικό μοντέλο
+- Basics (book part) → Βασικές αρχές — οι Βασικές αρχές· τίτλος μέρους του βιβλίου (el/strings.yml)
+- benchmark → κριτήριο αναφοράς — το κριτήριο αναφοράς
 - bias-variance trade-off → αντιστάθμιση μεροληψίας–διακύμανσης — el/style.md §14
+- boilerplate → τυποποιημένος κώδικας — ο τυποποιημένος κώδικας (διαφορετικό από τυπικός = standard)
+- browser → φυλλομετρητής — ο φυλλομετρητής (el/strings.yml)
 - built-in → ενσωματωμένος
+- calculus → απειροστικός λογισμός — ο απειροστικός λογισμός
+- cardinality → πληθάριθμος — ο πληθάριθμος συνόλου
+- censored (statistics) → λογοκριμένος — λογοκριμένη ανατροφοδότηση (διαφορετικό από περικομμένος = truncated)
+- classifier-free guidance → καθοδήγηση χωρίς ταξινομητή — η καθοδήγηση χωρίς ταξινομητή
+- cloud → cloud — το cloud (περιβάλλον cloud, στο cloud· el/style.md §5.2)
+- cluster → συστάδα — η συστάδα
+- clustering → συσταδοποίηση — η συσταδοποίηση
+- corpus → σώμα κειμένων — το σώμα κειμένων, τα σώματα κειμένων
+- covariate → συμμεταβλητή — η συμμεταβλητή
+- credit assignment → ανάθεση πίστωσης — η ανάθεση πίστωσης
+- data curation → επιμέλεια δεδομένων — η επιμέλεια δεδομένων
+- data point → σημείο δεδομένων — το σημείο δεδομένων
 - deep learning → βαθιά μάθηση — η βαθιά μάθηση (el/style.md §5.4, §13.13)
+- delta update rule → κανόνας ενημέρωσης δέλτα — ο κανόνας ενημέρωσης δέλτα
 - derive / derivation → εξάγω / εξαγωγή — εξάγουμε, εξαγάγαμε, εξαγωγή· ποτέ παράγω/παραγωγή (el/style.md §5.4, §14)
+- design matrix → πίνακας σχεδιασμού — ο πίνακας σχεδιασμού
+- differential entropy → διαφορική εντροπία — η διαφορική εντροπία
+- diffusion model → μοντέλο διάχυσης — το μοντέλο διάχυσης
 - dimension → διάσταση — η διάσταση, οι διαστάσεις
+- dimensionality → διαστατικότητα — η διαστατικότητα
 - edge detection → ανίχνευση ακμών — el/style.md §9
 - edge map → χάρτης ακμών — el/style.md §3
 - effective receptive field → ενεργό υποδεκτικό πεδίο — el/style.md §10.1, §14
 - element / entry → στοιχείο — το στοιχείο πίνακα, διανύσματος ή τανυστή
 - error → σφάλμα — το σφάλμα
 - exploitation (RL) → εκμετάλλευση — εξερεύνηση–εκμετάλλευση (exploration–exploitation)
+- f-divergence → f-απόκλιση — η f-απόκλιση
+- feedback loop → βρόχος ανατροφοδότησης — ο βρόχος ανατροφοδότησης
+- feedthrough term → όρος απευθείας διέλευσης — σε μοντέλα χώρου καταστάσεων
 - flatten → ισοπεδώνω / ισοπέδωση — ισοπεδωμένος (el/style.md §5.4, §14)
 - flipped kernel → ανακλασμένος πυρήνας — el/style.md §10.1, §14 (όχι ανεστραμμένος ή ανάστροφος)
+- flow model → μοντέλο ροής — το μοντέλο ροής
+- foundation model → θεμελιώδες μοντέλο — το θεμελιώδες μοντέλο
+- generative adversarial network / GAN → παραγωγικό ανταγωνιστικό δίκτυο — πληθ. παραγωγικά ανταγωνιστικά δίκτυα (GAN)
 - GPU memory → μνήμη GPU — el/style.md §5.3
+- Image Models (book part) → Μοντέλα εικόνας — τα Μοντέλα εικόνας· τίτλος μέρους του βιβλίου
 - implement → υλοποιώ — υλοποίηση (el/style.md §5.4)
 - index (position) → δείκτης — ο δείκτης σε πίνακα ή ακολουθία
+- indicator function → δείκτρια συνάρτηση — η δείκτρια συνάρτηση
 - inference (model execution) → συμπερασμός — ο συμπερασμός (el/style.md §10.1)
 - inference (statistics) → συμπερασματολογία — η στατιστική συμπερασματολογία (el/style.md §10.1)
+- instance (data example) → στιγμιότυπο — το στιγμιότυπο
+- interpretability → ερμηνευσιμότητα — η ερμηνευσιμότητα
+- JIT compilation → μεταγλώττιση JIT — η μεταγλώττιση JIT (el/style.md §5.3)
+- kernel method → μέθοδος πυρήνων — οι μέθοδοι πυρήνων (διαφορετικό από τον πυρήνα συνέλιξης)
+- Kullback–Leibler divergence / KL divergence → απόκλιση Kullback–Leibler — απόκλιση KL
+- Language Models (book part) → Γλωσσικά μοντέλα — τα Γλωσσικά μοντέλα· τίτλος μέρους του βιβλίου (el/strings.yml)
+- Laplacian → λαπλασιανή — η λαπλασιανή βαθμωτής συνάρτησης
+- learning algorithm → αλγόριθμος μάθησης — ο αλγόριθμος μάθησης
 - locally connected layer → τοπικά συνδεδεμένο επίπεδο
+- lock file → αρχείο κλειδώματος — το αρχείο κλειδώματος (el/strings.yml)
 - machine learning → μηχανική μάθηση — η μηχανική μάθηση (el/style.md §5.4, §13.13)
+- Mathematics for Deep Learning (book part) → Μαθηματικά για τη βαθιά μάθηση — τα Μαθηματικά για τη βαθιά μάθηση· τίτλος μέρους του βιβλίου (el/strings.yml)
 - memory → μνήμη — η μνήμη (υπολογιστή ή μοντέλου)
+- minimax → minimax — παίγνιο minimax
+- modality → τροπικότητα — η τροπικότητα (ήχος, ομιλία, εικόνα, κείμενο)
+- model family → οικογένεια μοντέλων — η οικογένεια μοντέλων
 - module (nn.Module) → module — το module, τα modules (όχι μονάδα, που είναι το unit· el/style.md §10.1, §14)
+- namespace → χώρος ονομάτων — ο χώρος ονομάτων
+- natural language processing → επεξεργασία φυσικής γλώσσας — η επεξεργασία φυσικής γλώσσας
+- notation → συμβολισμός — ο συμβολισμός
 - offset / shift → μετατόπιση — η μετατόπιση
 - optimizer → βελτιστοποιητής — ο βελτιστοποιητής (el/style.md §5.3)
 - panel (of a figure) → μέρος — το μέρος (a), (b), (c) (el/style.md §8, §14)
+- partial observability → μερική παρατηρησιμότητα — η μερική παρατηρησιμότητα
 - patch matrix → πίνακας τεμαχίων — el/style.md §14
 - patch size → μέγεθος τεμαχίου — el/style.md §14
 - patch tokens → tokens τεμαχίων — el/style.md §14
 - patchify → τεμαχισμός σε τεμάχια — el/style.md §14
+- performance regression → υποβάθμιση επιδόσεων — η υποβάθμιση επιδόσεων (διαφορετική από τη στατιστική παλινδρόμηση)
 - post-training → μετα-εκπαίδευση — η μετα-εκπαίδευση
+- schedule (learning rate / noise / optimization) → πρόγραμμα — πρόγραμμα ρυθμού μάθησης / θορύβου / βελτιστοποίησης (όχι χρονοδιάγραμμα)
 - section → ενότητα — η ενότητα (el/style.md §4, §8)
+- semi-supervised learning → ημιεπιβλεπόμενη μάθηση — η ημιεπιβλεπόμενη μάθηση (χωρίς ενωτικό)
+- serving / model serving → εξυπηρέτηση / εξυπηρέτηση μοντέλων — η εξυπηρέτηση μοντέλων στην παραγωγή
 - sliding window → κυλιόμενο παράθυρο — του κυλιόμενου παραθύρου (el/style.md §14)
+- stack (software stack) → στοίβα — η στοίβα (στοίβα λογισμικού, στοίβα επιταχυντών· όχι στοίβαξη, που είναι το tensor stacking)
 - standard normal distribution → τυπική κανονική κατανομή
+- state space model → μοντέλο χώρου καταστάσεων — το μοντέλο χώρου καταστάσεων
+- surrogate loss → υποκατάστατη απώλεια — η υποκατάστατη απώλεια (ή υποκατάστατη συνάρτηση απώλειας)
+- tagging → επισήμανση — η επισήμανση
+- teacher model → μοντέλο-δάσκαλος — το μοντέλο-δάσκαλος
 - Toeplitz matrix → πίνακας Toeplitz — ο πίνακας Toeplitz
 - tokenizer → tokenizer — ο tokenizer, οι tokenizers (ή κατατμητής σε tokens στην πρώτη εμφάνιση)
+- Tools for Deep Learning (book part) → Εργαλεία για τη βαθιά μάθηση — τα Εργαλεία για τη βαθιά μάθηση· τίτλος μέρους του βιβλίου
 - trade-off → αντιστάθμιση — η αντιστάθμιση (el/style.md §10.1, §14)
 - unit (of a network) → μονάδα — η μονάδα, κρυφή μονάδα (el/style.md §10.1)
+- wake word → λέξη αφύπνισης — η λέξη αφύπνισης
+- wheel (Python package) → πακέτο wheel — τα πακέτα wheel
 <!-- l10n:lexicon-end -->

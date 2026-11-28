@@ -555,3 +555,6 @@ binding lexicon in `el/decisions.md`.
 
 (Chapter editors append new cross-chapter convention rules here; single-term
 choices go into the lexicon in `el/decisions.md` via `bin/l10n fold el`.)
+
+- **Book part titles** (`front_matter`): Match `el/strings.yml` everywhere («Βασικές αρχές», «Προχωρημένα θέματα», «Γλωσσικά μοντέλα», «Μαθηματικά για τη βαθιά μάθηση», «Μοντέλα εικόνας», «Εργαλεία για τη βαθιά μάθηση», «Σοφίτα»), enclosed in «…» in prose (or `<em>…</em>` when matching HTML emphasis).
+- **Prefer «ακόμη» over «ακόμα»** (`front_matter`): Use «ακόμη» consistently in textbook prose and UI strings (`el/strings.yml`).
