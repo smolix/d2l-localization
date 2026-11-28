@@ -1,0 +1,252 @@
+# UI strings and settings for Ελληνικά (el): the D2L_LOCALE_FILE of `l10n build el`.
+# Generated from d2l-neu i18n/en.yml by `l10n strings el`; edit the values. Keys marked "# TODO translate" still hold the English text.
+
+# UI string catalog of the book: every piece of text the build emits outside
+# the chapter sources (navbar, injected HTML/JS, slide index and templates,
+# PDF front matter, notebook downloads), plus the per-language settings.
+#
+# Read by tools/i18n.py. A localized build sets
+#   D2L_LANG=<code>            ISO 639-1 code of the language (default: en)
+#   D2L_LOCALE_FILE=<path>     YAML file with the same schema; its keys override
+#                              these key by key, a missing key stays English
+# (docs/build-guide.md §4.14). Keys are flat and dotted; a locale file may also
+# nest them (`nav: {slides: スライド}` is `nav.slides`). `{name}` marks a value
+# the emitter fills in; keep every placeholder a key has here. A key ending in
+# `.one` / `.other` is a count (`.one` for n = 1).
+#
+# `python3 tools/i18n.py check FILE` validates a locale file against this one.
+
+# ── Language settings (not strings) ─────────────────────────────────────────
+code: "el"
+lang: "el"
+dir: "ltr"
+site.hosts: ["el.d2l.ai"]
+site.languages_url: "https://d2l-data.smola.org/site/languages.json"
+forum.mode: "english"
+forum.category: 5
+forum.url: "https://d2l.discourse.group"
+# HTML fonts: CSS font-family stacks. A locale that changes one gets a style
+# override; fonts.html.google lists extra Google Fonts css2 families to load
+# (e.g. "Noto Sans JP:wght@400;500;700").
+fonts.html.sans: "'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+fonts.html.mono: "'JetBrains Mono', ui-monospace, monospace"
+fonts.html.google: []
+# PDF fonts (XeLaTeX). The English ones ship in static/fonts/; any other name
+# must be installed on the build host (fc-list). fonts.pdf.cjk (and _sans,
+# _mono) load xeCJK with that font for CJK text in the PDFs and Beamer decks.
+fonts.pdf.main: "SourceSerif4"
+fonts.pdf.sans: "SourceSans3"
+fonts.pdf.mono: "Inconsolata"
+fonts.pdf.cjk: null
+fonts.pdf.cjk_sans: null
+fonts.pdf.cjk_mono: null
+# How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
+# italic, or bold for scripts whose fonts have no italic (Japanese).
+fonts.emphasis: "italic"
+# Pandoc/Quarto `lang` for the PDFs (babel hyphenation and LaTeX names).
+# null: not set. Set it only for languages whose babel module works with
+# XeLaTeX (de, fr, es, pt, ...).
+pdf.lang: "el"
+# Overrides of Quarto's own language strings (keys of Quarto's
+# share/language/_language.yml), e.g. quarto.crossref-ch-prefix: 第
+# English needs none.
+
+# ── Book ─────────────────────────────────────────────────────────────────────
+book.title: "Dive into Deep Learning"
+# Headings and link texts the build finds in the chapter sources. A translated
+# source may use the English text or this one.
+book.exercises_heading: "Ασκήσεις"
+book.discussions_link: "Συζητήσεις"
+
+# ── Navbar (_quarto.yml) ─────────────────────────────────────────────────────
+nav.slides: "Διαφάνειες"
+nav.courses: "Μαθήματα"
+nav.github: "GitHub"
+nav.discuss: "Συζήτηση"
+nav.pdf: "PDF"
+nav.pdf_parts: "Μέρη (PyTorch)"
+nav.part_basics: "Βασικές αρχές"
+nav.part_advanced: "Προχωρημένα θέματα"
+nav.part_language_models: "Γλωσσικά μοντέλα"
+nav.part_mathematics: "Μαθηματικά για τη βαθιά μάθηση"
+nav.notebooks: "Σημειωματάρια"
+nav.language: "Γλώσσα"
+
+# ── Right-sidebar Slides block (_d2l-tabs.html) ──────────────────────────────
+toc_slides.label: "Διαφάνειες · {fw}"
+toc_slides.label_missing: "Διαφάνειες · {fw} μη διαθέσιμες"
+toc_slides.html: "HTML"
+toc_slides.pdf: "PDF"
+toc_slides.pptx: "PowerPoint"
+toc_slides.latex: "LaTeX"
+toc_slides.open_html: "Άνοιγμα των διαφανειών {fw} για αυτή την ενότητα"
+toc_slides.open_pdf: "Άνοιγμα των διαφανειών {fw} σε μορφή PDF (Beamer)"
+toc_slides.open_pptx: "Λήψη των διαφανειών {fw} ως επεξεργάσιμου αρχείου PowerPoint"
+toc_slides.open_latex: "Λήψη του πηγαίου κώδικα LaTeX Beamer των διαφανειών {fw} (zip)"
+toc_slides.export_missing: "Δεν είναι ακόμη διαθέσιμο για αυτές τις διαφάνειες"
+toc_slides.deck_missing: "Δεν υπάρχουν διαφάνειες για {fw}. Διαθέσιμες για: {list}"
+toc_slides.none: "Δεν υπάρχουν διαφάνειες για αυτή την ενότητα"
+
+# ── Share buttons (_d2l-tabs.html) ───────────────────────────────────────────
+share.label: "Κοινοποίηση"
+share.x: "Κοινοποίηση στο X (Twitter)"
+share.facebook: "Κοινοποίηση στο Facebook"
+share.threads: "Κοινοποίηση στο Threads"
+share.linkedin: "Κοινοποίηση στο LinkedIn"
+
+# ── Run-notebook block (_d2l-notebooks.html) ─────────────────────────────────
+notebook.label: "Εκτέλεση σημειωματαρίου · {fw}"
+notebook.colab: "Colab"
+notebook.kaggle: "Kaggle"
+notebook.download: "Λήψη"
+notebook.unavailable: "Μη διαθέσιμο σημειωματάριο"
+notebook.unavailable_title: "Δεν υπάρχει φιλοξενούμενο σημειωματάριο για αυτή τη σελίδα"
+notebook.open_colab: "Άνοιγμα του σημειωματαρίου {fw} στο Colab"
+notebook.open_kaggle: "Εισαγωγή του σημειωματαρίου {fw} στο Kaggle"
+notebook.kaggle_missing: "Η εισαγωγή στο Kaggle δεν είναι διαθέσιμη για αυτό το σημειωματάριο"
+notebook.open_download: "Λήψη του σημειωματαρίου {fw}"
+
+# ── Mobile navigation drawer (_d2l-mobilenav.html) ───────────────────────────
+mobilenav.open: "Άνοιγμα μενού"
+mobilenav.home: "Αρχική"
+mobilenav.home_alt: "Dive into Deep Learning – αρχική σελίδα"
+mobilenav.close: "Κλείσιμο"
+mobilenav.contents: "Περιεχόμενα"
+mobilenav.menu: "Μενού"
+
+# ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
+languages.current: "τρέχουσα γλώσσα"
+notfound.title: "Η σελίδα δεν βρέθηκε"
+notfound.text: "Αυτή η σελίδα δεν υπάρχει σε αυτή την έκδοση του βιβλίου. Μεταφέρεστε στην αρχική σελίδα."
+notfound.link: "Μετάβαση στην αρχική σελίδα"
+
+# ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
+deck.home_title: "Dive into Deep Learning – αρχική σελίδα του βιβλίου"
+deck.book_chapter: "Κεφάλαιο βιβλίου"
+deck.fullscreen: "Πλήρης οθόνη"
+deck.fullscreen_title: "Εναλλαγή πλήρους οθόνης (συντόμευση: F)"
+deck.fullscreen_aria: "Εναλλαγή πλήρους οθόνης"
+deck.fullscreen_exit_title: "Έξοδος από πλήρη οθόνη (Esc)"
+deck.fullscreen_mobile_title: "Εναλλαγή πλήρους οθόνης για κινητό, iPad ή προβολέα (συντόμευση: F)"
+deck.fullscreen_mobile_aria: "Εναλλαγή πλήρους οθόνης"
+deck.presenter_title: "Άνοιγμα προβολής παρουσιαστή σε δεύτερο παράθυρο (συντόμευση: S)"
+deck.presenter_aria: "Προβολή παρουσιαστή"
+# The tags on code cells and their outputs (web decks).
+slides.code_label: "Είσοδος"
+slides.output_label: "Έξοδος"
+# PowerPoint / Beamer: cover line, footer, LaTeX-bundle README.
+slides.cover: "{book}  ·  {sec}"
+slides.footer: "{sec} {title}  ·  {host}"
+slides.beamer_readme: |2
+  {title} ({sec}), {book}, https://{host}
+  Πηγαίος κώδικας Beamer της παρουσίασης· μεταγλωττίζεται με XeLaTeX (TeX Live 2022 ή νεότερο):
+
+      xelatex {stem}.tex
+
+  Αρχεία: {stem}.tex (η παρουσίαση), d2l-beamer.tex (το θέμα D2L), sizes.tex
+  (μεγέθη γραμματοσειράς ανά διαφάνεια ώστε να μην υπερχειλίζει κανένα πλαίσιο),
+  figures/, d2l-logo.png.
+  Γραμματοσειρές: Source Sans 3 και Inconsolata αν είναι εγκατεστημένες (δωρεάν από το Google Fonts),
+  αλλιώς Source Sans Pro και Inconsolata (zi4) του TeX Live, ή οι προεπιλεγμένες.
+  Για να επαναχρησιμοποιήσετε μια διαφάνεια στη δική σας παρουσίαση Beamer, αντιγράψτε την
+  μαζί με τις γραμμές του προοιμίου που περιέχουν \input{d2l-beamer}· οι εντολές
+  \dtlstart/\dtlend ορίζουν μόνο το μέγεθός της.
+
+# ── Slides landing page (tools/build_slides_index.py) ────────────────────────
+slides_index.title: "Διαφάνειες"
+slides_index.page_title: "Διαφάνειες – {book}"
+slides_index.lead: "Κάθε ενότητα του βιβλίου συνοδεύεται από μια σειρά διαφανειών για διαλέξεις και αυτομελέτη, συνολικά {n} παρουσιάσεις. Κάθε παρουσίαση εκτελείται στον φυλλομετρητή με τον κώδικα και τις εξόδους του πλαισίου που επιλέγετε παρακάτω. Μπορείτε επίσης να την κατεβάσετε σε μορφή PDF, ως επεξεργάσιμο αρχείο PowerPoint ή ως πηγαίο κώδικα LaTeX Beamer για να την προσαρμόσετε στο δικό σας μάθημα."
+slides_index.framework: "Πλαίσιο"
+slides_index.parts: "Μέρη"
+slides_index.chapter_overview: "Επισκόπηση κεφαλαίου"
+slides_index.read_chapter: "Ανάγνωση αυτού του κεφαλαίου στο βιβλίο"
+slides_index.read_section: "Ανάγνωση αυτής της ενότητας στο βιβλίο"
+slides_index.pdf: "PDF"
+slides_index.pptx: "PPTX"
+slides_index.latex: "LaTeX"
+slides_index.pdf_title: "Άνοιγμα αυτής της παρουσίασης σε μορφή PDF"
+slides_index.pptx_title: "Λήψη αυτής της παρουσίασης ως επεξεργάσιμου αρχείου PowerPoint"
+slides_index.latex_title: "Λήψη του πηγαίου κώδικα LaTeX Beamer αυτής της παρουσίασης (zip)"
+slides_index.chapter: "Κεφάλαιο {n}"
+slides_index.chapters: "Κεφάλαια {first}&ndash;{last}"
+slides_index.decks.one: "{n} παρουσίαση"
+slides_index.decks.other: "{n} παρουσιάσεις"
+slides_index.all_frameworks: "Και τα τέσσερα πλαίσια"
+slides_index.only: "Μόνο {list}"
+slides_index.list_and: "{head} και {last}"
+slides_index.list_sep: ", "
+slides_index.part_fallback: "Αυτό το μέρος δεν διαθέτει διαφάνειες για {fw}. Οι διαφάνειές του ανοίγουν σε {first}."
+
+# ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
+pdf.subtitle: "Έκδοση {fw}"
+pdf.blurb: "Ένα διαδραστικό βιβλίο για τη βαθιά μάθηση με κώδικα, μαθηματικά και συζητήσεις."
+pdf.references: "Βιβλιογραφία"
+pdf.chapter: "Κεφάλαιο"
+pdf.section: "Ενότητα"
+pdf.online_appendix: "το διαδικτυακό παράρτημα «{title}»"
+# The back of the cover; {book} comes in italics.
+pdf.version: "{book}, έκδοση {date}."
+
+# ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
+notebooks.readme: |2
+  # {book} – σημειωματάρια {fw}
+
+  Αυτά είναι τα εκτελεσμένα σημειωματάρια {fw} του βιβλίου. Περιλαμβάνονται οι
+  υπολογισμένες έξοδοι και τα σχήματα στα οποία αναφέρονται τα σημειωματάρια,
+  καθώς και ο αντίστοιχος πηγαίος κώδικας `d2l` και τα καθορισμένα περιβάλλοντα.
+
+  Ο πιο πρόσφατος πηγαίος κώδικας βρίσκεται στο <https://github.com/smolix/d2l-neu>.
+
+  ## Ρύθμιση για CPU (συνιστάται αρχικά)
+
+  Εγκαταστήστε το [uv](https://docs.astral.sh/uv/getting-started/installation/) και εκτελέστε:
+
+      uv venv --python 3.12
+      uv pip sync pylock.cpu.toml
+      uv run --no-sync jupyter lab
+
+  {cpu_note}## Ρύθμιση για NVIDIA GPU
+
+  Σε Linux/x86-64 με συμβατό οδηγό NVIDIA, αντικαταστήστε το παραπάνω αρχείο κλειδώματος CPU:
+
+      uv pip sync pylock.gpu.toml
+      uv run --no-sync jupyter lab
+
+  Το αρχείο κλειδώματος GPU εξαρτάται από το πλαίσιο· ελέγξτε ότι η εντολή `nvidia-smi`
+  λειτουργεί πριν το χρησιμοποιήσετε. Τα σημειωματάρια εισάγουν το υπόβαθρο ως εξής:
+
+      from d2l import {mod} as d2l
+
+  Οι έξοδοι των σημειωματαρίων μπορούν να διαβαστούν εκτός σύνδεσης. Η εκτέλεση
+  σημειωματαρίων που χρησιμοποιούν σύνολα δεδομένων ή προεκπαιδευμένα μοντέλα
+  κατεβάζει τα σχετικά αρχεία κατά την πρώτη χρήση και επομένως απαιτεί σύνδεση
+  στο διαδίκτυο και επιπλέον χώρο στον δίσκο.
+notebooks.cpu_note_pytorch: |2+
+  Τα κεφάλαια για τα γλωσσικά μοντέλα (`chapter_lm-*`) απαιτούν επιπλέον του PyTorch
+  τη βιβλιοθήκη Transformers και τον πελάτη OpenAI: για αυτά χρησιμοποιήστε το
+  `pylock.lm-cpu.toml` (ή το `pylock.lm-gpu.toml`) σε ξεχωριστό εικονικό περιβάλλον,
+  π.χ. `uv venv --python 3.12 .venv-lm` και στη συνέχεια
+  `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
+
+
+
+notebooks.cpu_note_mxnet: |2+
+  Σε Apple Silicon, χρησιμοποιήστε το `pylock.cpu-macos.toml` αντί του `pylock.cpu.toml`.
+
+# Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
+# the placeholder pages of chapters outside the translation scope and the "(English)" marker.
+l10n.english_marker: "(αγγλικά)"
+l10n.chapter_not_translated: "Αυτό το κεφάλαιο δεν έχει μεταφραστεί ακόμη. Είναι διαθέσιμο στα αγγλικά:"
+l10n.part_not_translated: "Αυτό το μέρος δεν έχει μεταφραστεί ακόμη. Τα κεφάλαιά του είναι διαθέσιμα στα αγγλικά:"
+
+# Quarto language overrides (keys of Quarto share/language/_language.yml)
+quarto.crossref-tbl-prefix: "Πίνακα"
+
+# Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
+# writes word + number ("Section 2.1.3"); a language that puts the word after or
+# around the number sets templates, {n} the number, a space a no-break space:
+#   ja  xref.sec: "{n} 節"    xref.ch: "第 {n} 章"
+#   zh  xref.sec: "{n} 节"    xref.ch: "第 {n} 章"
+#   ko  xref.sec: "{n}절"     xref.ch: "{n}장"
+# Unset: Quarto's form. Applied to the HTML book, search, the PDFs and the
+# links to English chapters; slides keep their "§9.3".

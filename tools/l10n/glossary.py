@@ -5,6 +5,7 @@ from __future__ import annotations
 import functools
 import json
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 from .config import GLOSSARY_DIR
@@ -123,6 +124,18 @@ def _kept_english(surface: str, translation: str) -> bool:
     return re.search(rf'(?<![A-Za-z]){re.escape(keep)}(?![a-z])', translation) is not None
 
 
+def _strip_greek_tonos(s: str) -> str:
+    """Strip monotonic Greek tonos (acute) so stress shifts (πίνακας/πινάκων) match."""
+    if not re.search(r'[\u0370-\u03ff\u1f00-\u1fff]', s):
+        return s
+    out = []
+    for ch in unicodedata.normalize('NFD', s):
+        if ch == '\u0301' and out and ('\u0370' <= out[-1] <= '\u03ff'):
+            continue
+        out.append(ch)
+    return unicodedata.normalize('NFC', ''.join(out))
+
+
 def _present(form: str, low: str) -> bool:
     """Is the target term in the (lower-cased, whitespace-normalised) translation?
 
@@ -130,11 +143,17 @@ def _present(form: str, low: str) -> bool:
     inflected form also counts: each word of the term may change its last
     letters (the last two, for words over four letters) and take an ending ("champ récepteur" in "champs récepteurs",
     "matriz" in "matrices", "convolução" in "convoluções", "şekil" in "şekli",
-    Arabic with its article and prefixes, "الالتفاف" in "وبالالتفاف", "katman" in "katmanları").
+    Arabic with its article and prefixes, "الالتفاف" in "وبالالتفاف", "katman" in "katmanları",
+    Greek with stress shifts, "πίνακας" in "πινάκων").
     """
     f = ' '.join(form.lower().split())
     if f in low:
         return True
+    if re.search(r'[\u0370-\u03ff\u1f00-\u1fff]', f):
+        f = _strip_greek_tonos(f)
+        low = _strip_greek_tonos(low)
+        if f in low:
+            return True
     words = f.split()
     if not all(re.fullmatch(r'[^\W\d_]+', w) for w in words):
         return False

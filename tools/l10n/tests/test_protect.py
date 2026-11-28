@@ -64,6 +64,14 @@ class TestCheck(unittest.TestCase):
         _, w = self.check('高速です。', en)
         self.assertTrue(any(x.startswith('numbers not found') for x in w))
 
+    def test_greek_school_numbers(self):
+        en = 'A learning rate of 0.03 yields 92.3% on 10,000 images (1,000,000 samples, \\$2.50).'
+        tr = 'Ρυθμός μάθησης 0,03 δίνει 92,3% σε 10.000 εικόνες (1.000.000 δείγματα, \\$2.50).'
+        self.assertEqual(self.check(tr, en, decimal='comma', thousands='dot'), ([], []))
+        tr_comma = 'Ρυθμός μάθησης 0,03 δίνει 92,3% σε 10.000,5 εικόνες.'
+        en_comma = 'A learning rate of 0.03 yields 92.3% on 10,000.5 images.'
+        self.assertEqual(self.check(tr_comma, en_comma, decimal='comma', thousands='dot'), ([], []))
+
     def test_numbers_with_counters(self):
         # digits joined to Korean/Japanese counters are still the same numbers
         self.assertEqual(self.check('크기 3의 커널을 9단계에 걸쳐 적용합니다.', 'Kernels of size 3 over 9 steps.'),
@@ -123,6 +131,9 @@ class GlossaryPresenceTest(unittest.TestCase):
         self.assertTrue(_present('نواة الالتفاف', 'وبنواة الالتفاف'))
         self.assertTrue(_present('طبقة', 'الطبقات'))
         self.assertTrue(_present('卷积', '卷积层'))
+        self.assertTrue(_present('πίνακας', 'γινόμενο πινάκων'))
+        self.assertTrue(_present('παράμετρος', 'ενημέρωση των παραμέτρων'))
+        self.assertTrue(_present('επίπεδο', 'στα επόμενα επίπεδα των επιπέδων'))
         self.assertFalse(_present('loi normale', 'une loi uniforme'))
         self.assertFalse(_present('red', 'una capa'))
 
