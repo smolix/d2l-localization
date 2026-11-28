@@ -558,3 +558,7 @@ choices go into the lexicon in `el/decisions.md` via `bin/l10n fold el`.)
 
 - **Book part titles** (`front_matter`): Match `el/strings.yml` everywhere («Βασικές αρχές», «Προχωρημένα θέματα», «Γλωσσικά μοντέλα», «Μαθηματικά για τη βαθιά μάθηση», «Μοντέλα εικόνας», «Εργαλεία για τη βαθιά μάθηση», «Σοφίτα»), enclosed in «…» in prose (or `<em>…</em>` when matching HTML emphasis).
 - **Prefer «ακόμη» over «ακόμα»** (`front_matter`): Use «ακόμη» consistently in textbook prose and UI strings (`el/strings.yml`).
+- **Bare gradient vector symbols take the neuter article** (`chapter_preliminaries`): Bare $\nabla$ expressions ($\nabla f(\mathbf{x})$, $-\nabla L$, $\nabla_{\mathbf{W}} L$, $\nabla \mathbb{E}[\ell]$) take the neuter article («το», «του», from «διάνυσμα»), while the noun «η κλίση» stays feminine («η κλίση $\nabla_{\mathbf{w}} L$», «για τον υπολογισμό του $\nabla_{\mathbf{W}} L$»).
+- **Recurring slide kickers** (`chapter_preliminaries`): Render `[Check Your Understanding]{.kicker}` as `[Ελέγξτε την κατανόησή σας]{.kicker}` and `[Key Takeaways]{.kicker}` as `[Βασικά σημεία]{.kicker}` consistently across all chapters.
+- **Bit-width modifiers vs. countable «bits»** (`chapter_preliminaries`): Use invariant «bit» in width modifiers («κινητής υποδιαστολής 32 bit», «64 bit», «ακέραιοι 8 bit»), and plural «bits» when countable («24 bits σημαντικού», «μοτίβο bits»).
+- **No comma after «π.χ.»** (`chapter_preliminaries`): Unlike English `e.g.,`, omit the comma after «π.χ.» in Greek («(π.χ. απώλεια $\mathcal{L}$)»).
