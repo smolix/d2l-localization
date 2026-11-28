@@ -1,0 +1,4 @@
+# Notes on chapter_mdl-linear-algebra/mdl-svd-low-rank.md#u02 (gemini gemini-4-neon (high), 2026-11-28 08:04 UTC)
+
+- d2716bb4: "upper edge" / "noise edge" translated as «άνω άκρο» / «άκρο του θορύβου» (spectral bulk edge, not image/graph edge «ακμή», per el/style.md §10.1); any glossary warning for `edge` is a false match.
+- f49f1112: reordered protected math tokens `$k$` and `$\mathbf{B}$` (`πίνακας $\mathbf{B}$ τάξης $k$`) so the rank modifier follows the noun per el/style.md §3.
