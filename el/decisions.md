@@ -5,9 +5,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 ## Lexicon
 
 <!-- l10n:lexicon -->
+- abstention / abstain → αποχή / απέχω — η αποχή από πρόβλεψη (στη θεωρία αποφάσεων)
 - abstraction (software) → αφαίρεση — η αφαίρεση, οι αφαιρέσεις
 - adjoint (reverse-mode AD) → συζυγής (παράγωγος / μεταβλητή / διάνυσμα) — συζυγής παράγωγος (βαθμωτή), συζυγής μεταβλητή, συζυγές διάνυσμα εξόδου
 - Advanced (book part) → Προχωρημένα θέματα — τα Προχωρημένα θέματα· τίτλος μέρους του βιβλίου (el/strings.yml)
+- adversarial distribution → αντιπαραθετική κατανομή — η αντιπαραθετική κατανομή
 - affine → αφινικός — αφινική ευθεία, αφινική απεικόνιση
 - agentic AI → πρακτορική τεχνητή νοημοσύνη — η πρακτορική τεχνητή νοημοσύνη (με επεξήγηση agentic AI στην πρώτη εμφάνιση)
 - aleatoric uncertainty → τυχαία αβεβαιότητα — η τυχαία αβεβαιότητα (σε αντιδιαστολή με την επιστημική αβεβαιότητα· αντί «αλεατορική»)
@@ -16,6 +18,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - antiderivative → αρχική συνάρτηση — η αρχική συνάρτηση (αόριστο ολοκλήρωμα)
 - array → πίνακας — για πίνακες NumPy/τανυστών· γράφουμε «πίνακας τιμών» για table όταν συνυπάρχουν
 - Attic (book part) → Σοφίτα — η Σοφίτα· τίτλος μέρους του βιβλίου
+- AUC → AUC — η AUC, των AUC (από το «περιοχή», χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - augmented design matrix → επαυξημένος πίνακας σχεδιασμού — ο επαυξημένος πίνακας σχεδιασμού
 - autograd → autograd — το autograd (ουδέτερο, αμετάβλητο· el/style.md §5.2)
 - automatic speech recognition → αυτόματη αναγνώριση ομιλίας — η αυτόματη αναγνώριση ομιλίας
@@ -27,19 +30,25 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Basics (book part) → Βασικές αρχές — οι Βασικές αρχές· τίτλος μέρους του βιβλίου (el/strings.yml)
 - benchmark → κριτήριο αναφοράς — το κριτήριο αναφοράς
 - bias-variance trade-off → αντιστάθμιση μεροληψίας–διακύμανσης — el/style.md §14
+- bin (calibration / histogram) → κάδος — ο κάδος, οι κάδοι βεβαιότητας / αξιοπιστίας (διακρίνεται από το διάστημα = interval και την κλάση = class)
 - boilerplate → τυποποιημένος κώδικας — ο τυποποιημένος κώδικας (διαφορετικό από τυπικός = standard)
+- Bradley–Terry model → μοντέλο Bradley–Terry — το μοντέλο Bradley–Terry (el/style.md §5.3, §8)
 - browser → φυλλομετρητής — ο φυλλομετρητής (el/strings.yml)
 - built-in → ενσωματωμένος
 - by default → από προεπιλογή — σε API και λογισμικό (όχι «εξ ορισμού», που σημαίνει by definition)
 - calculus → απειροστικός λογισμός — ο απειροστικός λογισμός
+- calibration / calibrated → βαθμονόμηση / βαθμονομημένος — η βαθμονόμηση πιθανοτήτων, βαθμονομημένη πιθανότητα
 - cardinality → πληθάριθμος — ο πληθάριθμος συνόλου
 - catastrophic cancellation → καταστροφική ακύρωση — η καταστροφική ακύρωση (ακύρωση κατά την αφαίρεση)
 - Cauchy–Schwarz inequality → ανισότητα Cauchy–Schwarz — η ανισότητα Cauchy–Schwarz (χωρίς κενά γύρω από την παύλα)
 - censored (statistics) → λογοκριμένος — λογοκριμένη ανατροφοδότηση (διαφορετικό από περικομμένος = truncated)
 - centering → κεντράρισμα — το κεντράρισμα (αφαίρεση μέσης τιμής)
 - central difference → κεντρική διαφορά — η κεντρική διαφορά
+- channel-first / channel-last → διάταξη channel-first / διάταξη channel-last — λατινικοί προσδιοριστικοί όροι μετά το «διάταξη» (el/style.md §5.3), όπως στο «κωδικοποίηση one-hot»
 - Chebyshev's inequality → ανισότητα Chebyshev — η ανισότητα Chebyshev (el/style.md §5.3, §8)
 - clamp (values) → περιορίζω / περιορισμός — περιορισμός τιμών σε διάστημα (διαφορετικό από ψαλιδισμός κλίσεων = gradient clipping και αποκοπή = truncation)
+- classifier → ταξινομητής — ο ταξινομητής (γραμμικός/νευρωνικός ταξινομητής)
+- classifier two-sample test → έλεγχος δύο δειγμάτων με ταξινομητή — ο έλεγχος δύο δειγμάτων με ταξινομητή
 - classifier-free guidance → καθοδήγηση χωρίς ταξινομητή — η καθοδήγηση χωρίς ταξινομητή
 - closed form → κλειστή μορφή — σε κλειστή μορφή, λύση κλειστής μορφής
 - cloud → cloud — το cloud (περιβάλλον cloud, στο cloud· el/style.md §5.2)
@@ -48,12 +57,16 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - collinear / collinearity → συγγραμμικός / συγγραμμικότητα — η συγγραμμικότητα, σχεδόν συγγραμμικά χαρακτηριστικά (και πολυσυγγραμμικότητα για multicollinearity)
 - column vector → διάνυσμα στήλης — το διάνυσμα στήλης (και «διάνυσμα γραμμής» για row vector)
 - component (of a vector) → συνιστώσα — η συνιστώσα, οι συνιστώσες
+- concept shift → μετατόπιση εννοιών — η μετατόπιση εννοιών (παράλληλα προς μετατόπιση συμμεταβλητών / μετατόπιση ετικετών)
 - conditioning (probability) → δέσμευση — η δέσμευση
+- confidence (of a prediction) → βεβαιότητα — η βεβαιότητα πρόβλεψης $\hat{p}$ (διακρίνεται από το διάστημα εμπιστοσύνης = confidence interval)
 - constant predictor → σταθερό μοντέλο πρόβλεψης — το σταθερό μοντέλο πρόβλεψης
 - contiguous → συνεχόμενος — συνεχόμενος πίνακας / buffer στη μνήμη
 - contract (API / class) → σύμβαση — η σύμβαση της βασικής κλάσης Module (όχι συμβόλαιο)
 - control flow → ροή ελέγχου — η ροή ελέγχου (δυναμική ροή ελέγχου = dynamic control flow)
+- convex hull → κυρτό περίβλημα — το κυρτό περίβλημα, τα κυρτά περιβλήματα
 - corpus → σώμα κειμένων — το σώμα κειμένων, τα σώματα κειμένων
+- cost-sensitive → ευαίσθητος στο κόστος — κατώφλια απόφασης ευαίσθητα στο κόστος, αξιολόγηση ευαίσθητη στο κόστος
 - covariate → συμμεταβλητή — η συμμεταβλητή
 - Cramér–Rao bound → φράγμα Cramér–Rao — το φράγμα Cramér–Rao (el/style.md §5.3, §8)
 - credit assignment → ανάθεση πίστωσης — η ανάθεση πίστωσης
@@ -66,6 +79,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - data point → σημείο δεδομένων — το σημείο δεδομένων
 - DataFrame → DataFrame — το DataFrame, τα DataFrames (el/style.md §5.2)
 - decision boundary → όριο απόφασης — το όριο απόφασης
+- decision region → περιοχή απόφασης — η περιοχή απόφασης (σε αντιστοιχία με το όριο απόφασης = decision boundary)
 - decorator (Python) → διακοσμητής — ο διακοσμητής
 - decouple / decoupled (weight decay) → αποσύζευξη / αποσυζευγμένος — αποσύζευξη της εξασθένησης βαρών (διαφορετικό από detach = αποσυνδέω)
 - deep learning → βαθιά μάθηση — η βαθιά μάθηση (el/style.md §5.4, §13.13)
@@ -74,12 +88,14 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - derive / derivation → εξάγω / εξαγωγή — εξάγουμε, εξαγάγαμε, εξαγωγή· ποτέ παράγω/παραγωγή (el/style.md §5.4, §14)
 - design matrix → πίνακας σχεδιασμού — ο πίνακας σχεδιασμού
 - detach / detaching (computational graph) → αποσυνδέω / αποσύνδεση — αποσυνδεδεμένος (detached), συνδεδεμένος (attached)
+- dichotomy (VC theory) → διχοτομία — η διχοτομία, οι διχοτομίες
 - difference quotient → πηλίκο διαφορών — το πηλίκο διαφορών
 - differential calculus → διαφορικός λογισμός — ο διαφορικός λογισμός
 - differential entropy → διαφορική εντροπία — η διαφορική εντροπία
 - diffusion model → μοντέλο διάχυσης — το μοντέλο διάχυσης
 - dimension → διάσταση — η διάσταση, οι διαστάσεις
 - dimensionality → διαστατικότητα — η διαστατικότητα
+- domain classifier → ταξινομητής τομέα — ο ταξινομητής τομέα
 - downcast / downcasting → υποβιβασμός τύπου — υποβιβασμός τύπου δεδομένων (π.χ. float64 σε float32)
 - dummy variable → ψευδομεταβλητή — η ψευδομεταβλητή
 - eager (allocation / layer) → άμεσος — άμεσο επίπεδο, άμεσα σχήματα, άμεσα (eagerly), σε αντιστοιχία με το άμεση εκτέλεση (eager execution)
@@ -94,9 +110,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - eigenspectrum → φάσμα ιδιοτιμών — το φάσμα ιδιοτιμών
 - element / entry → στοιχείο — το στοιχείο πίνακα, διανύσματος ή τανυστή
 - elementwise → κατά στοιχείο — πράξεις κατά στοιχείο, γινόμενο κατά στοιχείο
+- empirical error → εμπειρικό σφάλμα — το εμπειρικό σφάλμα
 - ensemble (ML) → σύνολο μοντέλων — το σύνολο μοντέλων, τα σύνολα μοντέλων
 - error → σφάλμα — το σφάλμα
 - error bar → ράβδος σφάλματος — η ράβδος σφάλματος, οι ράβδοι σφάλματος
+- error rate → ποσοστό σφάλματος — το ποσοστό σφάλματος (σε αντιδιαστολή με την ορθότητα = accuracy)
 - estimator → εκτιμητής — ο εκτιμητής (αμερόληπτος εκτιμητής = unbiased estimator)
 - event (probability) → ενδεχόμενο — το ενδεχόμενο
 - evidence (Bayesian) → ένδειξη — η ένδειξη, οι ενδείξεις
@@ -104,6 +122,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - explaining away → αποδυνάμωση εναλλακτικής εξήγησης — η αποδυνάμωση εναλλακτικής εξήγησης
 - exploitation (RL) → εκμετάλλευση — εξερεύνηση–εκμετάλλευση (exploration–exploitation)
 - f-divergence → f-απόκλιση — η f-απόκλιση
+- false alarm / false-alarm rate → ψευδής συναγερμός / ποσοστό ψευδών συναγερμών — ο ψευδής συναγερμός, το ποσοστό ψευδών συναγερμών
+- false-positive rate / FPR → ποσοστό ψευδώς θετικών — το ποσοστό ψευδώς θετικών (σε αντιστοιχία με το ποσοστό αληθώς θετικών = true-positive rate)
 - feature scaling → κλιμάκωση χαρακτηριστικών — η κλιμάκωση χαρακτηριστικών
 - feature selection → επιλογή χαρακτηριστικών — η επιλογή χαρακτηριστικών
 - feedback loop → βρόχος ανατροφοδότησης — ο βρόχος ανατροφοδότησης
@@ -118,18 +138,28 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - foundation model → θεμελιώδες μοντέλο — το θεμελιώδες μοντέλο
 - full-batch gradient descent → κατάβαση κλίσης πλήρους παρτίδας — η κατάβαση κλίσης πλήρους παρτίδας
 - fully connected → πλήρως συνδεδεμένος — πλήρως συνδεδεμένο δίκτυο / επίπεδο
+- fused (operation / loss) → συγχωνευμένος — συγχωνευμένη απώλεια, συγχωνευμένο LogSumExp
 - gather (tensor operation) → gather — η λειτουργία gather (ρήμα: συγκεντρώνω)
 - gating → μηχανισμός πυλών — μηχανισμοί πυλών (ή πύλες, σε LSTM, SwiGLU)
 - generative adversarial network / GAN → παραγωγικό ανταγωνιστικό δίκτυο — πληθ. παραγωγικά ανταγωνιστικά δίκτυα (GAN)
 - generator / data generator (Python / data) → γεννήτρια / γεννήτρια δεδομένων — η γεννήτρια (σε αντιδιαστολή με τον γεννήτορα GAN· el/style.md §10.1)
+- Gibbs' inequality → ανισότητα Gibbs — η ανισότητα Gibbs (el/style.md §5.3, §8)
 - GPU memory → μνήμη GPU — el/style.md §5.3
 - gradient tape → ταινία κλίσεων — η ταινία κλίσεων (το αντικείμενο `t` ως η ταινία `t`)
+- grayscale → σε κλίμακα του γκρι — εικόνες σε κλίμακα του γκρι
+- Gumbel distribution → κατανομή Gumbel — η κατανομή Gumbel (el/style.md §5.3, §8)
+- Gumbel-max trick → τέχνασμα Gumbel-max — το τέχνασμα Gumbel-max
+- halfspace → ημιχώρος — ο γραμμικός ημιχώρος (halfplane → ημιεπίπεδο)
+- hard assignment / soft assignment → σκληρή ανάθεση / μαλακή ανάθεση — η σκληρή ανάθεση, οι μαλακές αναθέσεις
+- head (output layer) → κεφαλή — η κεφαλή (κεφαλή πολλαπλών logits)
+- heatmap → χάρτης θερμότητας — ο χάρτης θερμότητας
 - held-out (fold / set / example) → παρακρατημένος — παρακρατημένη πτυχή, παρακρατημένο σύνολο ελέγχου (για held-out data το γλωσσάριο προτιμά «δεδομένα εκτός εκπαίδευσης»)
 - Hessian–vector product → γινόμενο εσσιανού–διανύσματος — το γινόμενο εσσιανού–διανύσματος
 - homoscedastic → ομοσκεδαστικός — ομοσκεδαστικός γκαουσιανός θόρυβος
 - Image Models (book part) → Μοντέλα εικόνας — τα Μοντέλα εικόνας· τίτλος μέρους του βιβλίου
 - immutable → αμετάβλητος — αμετάβλητος τανυστής/πίνακας
 - implement → υλοποιώ — υλοποίηση (el/style.md §5.4)
+- importance weighting / importance-weighted → στάθμιση σπουδαιότητας / με στάθμιση σπουδαιότητας — η στάθμιση σπουδαιότητας, σταθμισμένος κατά σπουδαιότητα (σε συμφωνία με βάρος σπουδαιότητας = importance weight και δειγματοληψία σπουδαιότητας = importance sampling· η «σημαντικότητα» κρατιέται για το statistical significance)
 - imputation / impute → καταλογισμός / καταλογίζω — ο καταλογισμός (στατιστικός όρος, διακρίνεται από τη συμπλήρωση = padding)
 - in-place → επιτόπου — μονολεκτικά (el/style.md §2)· επιτόπου ενημέρωση / τροποποίηση
 - index (position) → δείκτης — ο δείκτης σε πίνακα ή ακολουθία
@@ -148,6 +178,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - K-fold cross-validation → διασταυρούμενη επικύρωση K πτυχών — η διασταυρούμενη επικύρωση K πτυχών
 - kernel method → μέθοδος πυρήνων — οι μέθοδοι πυρήνων (διαφορετικό από τον πυρήνα συνέλιξης)
 - Kullback–Leibler divergence / KL divergence → απόκλιση Kullback–Leibler — απόκλιση KL
+- labeling (assignment of labels) → ετικετοποίηση — η ετικετοποίηση, οι ετικετοποιήσεις
 - Language Models (book part) → Γλωσσικά μοντέλα — τα Γλωσσικά μοντέλα· τίτλος μέρους του βιβλίου (el/strings.yml)
 - Laplacian → λαπλασιανή — η λαπλασιανή βαθμωτής συνάρτησης
 - lazy (initialization / shape inference) → οκνηρός — οκνηρό επίπεδο, οκνηρή συναγωγή σχήματος, οκνηρά (lazily)
@@ -157,19 +188,26 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - leave-one-out (cross-validation) → εξαίρεση ενός — η διασταυρούμενη επικύρωση εξαίρεσης ενός (leave-one-out)
 - level curve / contour → καμπύλη στάθμης — η καμπύλη στάθμης
 - level set → σύνολο στάθμης — το σύνολο στάθμης
+- lifted (points / feature map) → ανυψωμένος — ανυψωμένα σημεία, ανυψωμένος χάρτης χαρακτηριστικών (διακρίνεται από το επαυξημένος = augmented)
+- linearly separable → γραμμικά διαχωρίσιμος — γραμμικά διαχωρίσιμο σύνολο δεδομένων
 - locally connected layer → τοπικά συνδεδεμένο επίπεδο
 - lock file → αρχείο κλειδώματος — το αρχείο κλειδώματος (el/strings.yml)
+- LogSumExp trick → τέχνασμα LogSumExp — το τέχνασμα LogSumExp
 - machine epsilon → έψιλον μηχανής — το έψιλον μηχανής
 - machine learning → μηχανική μάθηση — η μηχανική μάθηση (el/style.md §5.4, §13.13)
+- majority vote → πλειοψηφική ψήφος — η πλειοψηφική ψήφος
 - Manhattan distance → απόσταση Manhattan — η απόσταση Manhattan
 - mantissa → σημαντικό — το σημαντικό (bits σημαντικού)
 - marginalization → περιθωριοποίηση — η περιθωριοποίηση
 - Mathematics for Deep Learning (book part) → Μαθηματικά για τη βαθιά μάθηση — τα Μαθηματικά για τη βαθιά μάθηση· τίτλος μέρους του βιβλίου (el/strings.yml)
+- memorizer → μοντέλο απομνημόνευσης — το μοντέλο απομνημόνευσης (lookup-table memorizer → μοντέλο απομνημόνευσης με πίνακα αναζήτησης)
 - memory → μνήμη — η μνήμη (υπολογιστή ή μοντέλου)
 - memory aliasing → aliasing μνήμης — το aliasing μνήμης· όρος συστημάτων/μνήμης, διαφορετικός από την αναδίπλωση σήματος
+- metric (evaluation) → μετρική — η μετρική, οι μετρικές
 - micro-batch → μικρο-παρτίδα — η μικρο-παρτίδα (κατ' αναλογία προς τη μίνι-παρτίδα)
 - minibatch stochastic gradient descent / minibatch SGD → στοχαστική κατάβαση κλίσης με μίνι-παρτίδες / SGD με μίνι-παρτίδες — ενιαία μορφή με το γλωσσάριο (κατάβαση κλίσης με μίνι-παρτίδες)· όχι «SGD μίνι-παρτίδας/μίνι-παρτίδων»
 - minimax → minimax — παίγνιο minimax
+- miscalibration → κακή βαθμονόμηση — η κακή βαθμονόμηση
 - missingness indicator → δείκτης έλλειψης τιμών — ο δείκτης έλλειψης τιμών (πληθ. δείκτες έλλειψης τιμών)
 - misspecified (model) → εσφαλμένα προδιαγεγραμμένος / με εσφαλμένη προδιαγραφή — εσφαλμένη προδιαγραφή μοντέλου
 - modality → τροπικότητα — η τροπικότητα (ήχος, ομιλία, εικόνα, κείμενο)
@@ -179,8 +217,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - monomial → μονώνυμο — το μονώνυμο
 - MSE → MSE — το MSE (ουδέτερο, από το «μέσο τετραγωνικό σφάλμα», χωρίς -s στον πληθυντικό)
 - multinomial distribution → πολυωνυμική κατανομή — η πολυωνυμική κατανομή
+- multinomial logistic regression → πολυωνυμική λογιστική παλινδρόμηση — η πολυωνυμική λογιστική παλινδρόμηση
+- multiply-add → πράξη πολλαπλασιασμού–πρόσθεσης — οι πράξεις πολλαπλασιασμού–πρόσθεσης
 - mutable → μεταβλητός — μεταβλητός τανυστής, μεταβλητό δοχείο
 - namespace → χώρος ονομάτων — ο χώρος ονομάτων
+- nat (information unit) → nat — το nat, τα nats (μονάδα πληροφορίας με φυσικό λογάριθμο, όπως bit/bits)
 - natural language processing → επεξεργασία φυσικής γλώσσας — η επεξεργασία φυσικής γλώσσας
 - noise floor / loss floor → κατώφλι θορύβου / κατώφλι απώλειας — το κατώφλι θορύβου, το κατώφλι απώλειας (ενιαίο σε όλο το κεφάλαιο· όχι «κατώτατο όριο θορύβου»)
 - norm ball → σφαίρα νόρμας — η σφαίρα νόρμας
@@ -188,34 +229,52 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - nuisance variable → οχληρή μεταβλητή — η οχληρή μεταβλητή
 - object-oriented → αντικειμενοστρεφής — αντικειμενοστρεφής σχεδιασμός (όχι αντικειμενοστραφής)
 - offset / shift → μετατόπιση — η μετατόπιση
+- one-hot vector / one-hot label → διάνυσμα one-hot / ετικέτα one-hot — el/style.md §5.3
+- one-vs-rest → ένα προς όλους — ημιχώρος / ταξινομητής ένα προς όλους (με επεξήγηση one-vs-rest στην πρώτη εμφάνιση)
 - optimizer → βελτιστοποιητής — ο βελτιστοποιητής (el/style.md §5.3)
 - oracle (parameters / benchmark) → oracle — οι παράμετροι oracle, το κατώφλι oracle (el/style.md §5.2)
 - order (of a tensor) → τάξη — η τάξη τανυστή (ndim)· διαφορετική από τη διαστατικότητα (dimensionality) διανύσματος
+- ordinal regression → τακτική παλινδρόμηση — η τακτική παλινδρόμηση
+- overconfidence / underconfidence → υπερβολική βεβαιότητα / ανεπαρκής βεβαιότητα — μοντέλο με υπερβολική / ανεπαρκή βεβαιότητα
 - override (method) → επαναορισμός / επαναορίζω — ο επαναορισμός μεθόδου υποκλάσης
 - paired comparison → σύγκριση κατά ζεύγη — η σύγκριση κατά ζεύγη, αξιολόγηση κατά ζεύγη
 - panel (of a figure) → μέρος — το μέρος (a), (b), (c) (el/style.md §8, §14)
 - partial observability → μερική παρατηρησιμότητα — η μερική παρατηρησιμότητα
+- partition sum → άθροισμα επιμερισμού — το άθροισμα επιμερισμού (παρονομαστής του softmax)
 - patch matrix → πίνακας τεμαχίων — el/style.md §14
 - patch size → μέγεθος τεμαχίου — el/style.md §14
 - patch tokens → tokens τεμαχίων — el/style.md §14
 - patchify → τεμαχισμός σε τεμάχια — el/style.md §14
 - performance regression → υποβάθμιση επιδόσεων — η υποβάθμιση επιδόσεων (διαφορετική από τη στατιστική παλινδρόμηση)
+- performative prediction → επιτελεστική πρόβλεψη — η επιτελεστική πρόβλεψη
 - pinball loss → απώλεια pinball — η απώλεια pinball (el/style.md §5.3)
+- plug-in (estimator / interval / radius) → αντικατάστασης — κανονικό διάστημα αντικατάστασης, κανονική ακτίνα αντικατάστασης (με επεξήγηση plug-in στην πρώτη εμφάνιση)
+- point cloud → νέφος σημείων — το νέφος σημείων (διαφορετικό από το cloud computing = cloud)
 - poorly determined / well-determined (direction) → ανεπαρκώς προσδιορισμένος / καλά προσδιορισμένος — ανεπαρκώς/καλά προσδιορισμένες κατευθύνσεις
+- population distribution → κατανομή πληθυσμού — η κατανομή πληθυσμού
+- population error → σφάλμα πληθυσμού — το σφάλμα πληθυσμού
+- positive predictive value / PPV → θετική προγνωστική αξία — η θετική προγνωστική αξία
+- post-hoc → εκ των υστέρων — εκ των υστέρων κλιμάκωση θερμοκρασίας / επαναβαθμονόμηση (el/style.md §1)
 - post-training → μετα-εκπαίδευση — η μετα-εκπαίδευση
 - pre-activation → προ-ενεργοποίηση — η προ-ενεργοποίηση νευρώνα
+- precision–recall curve → καμπύλη ακρίβειας–ανάκλησης — η καμπύλη ακρίβειας–ανάκλησης
 - precondition (optimization) → προρρυθμίζω / προρρύθμιση — προρρύθμιση της κλίσης ανά συντεταγμένη
+- predictive policing → προγνωστική αστυνόμευση — η προγνωστική αστυνόμευση
+- prefetch / prefetching → προφορτώνω / προφόρτωση — η προφόρτωση παρτίδων στο υπόβαθρο
 - preliminaries (chapter title) → προκαταρκτικά — τα προκαταρκτικά· τίτλος κεφαλαίου «Προκαταρκτικά»
 - preprocessing → προεπεξεργασία — η προεπεξεργασία (προεπεξεργασία δεδομένων)
 - prevalence → επιπολασμός — ο επιπολασμός
+- probit model → μοντέλο probit — το μοντέλο probit (el/style.md §5.3)
 - product rule (probability) → κανόνας του γινομένου — ο κανόνας του γινομένου
 - progress board → πίνακας προόδου — ο πίνακας προόδου (σε πεζό κείμενο· στον κώδικα το `ProgressBoard`)
+- proper scoring rule → κατάλληλος κανόνας βαθμολόγησης — ο κατάλληλος κανόνας βαθμολόγησης
 - proximal step → εγγύς βήμα — το εγγύς βήμα (proximal operator = εγγύς τελεστής)
 - quantile → ποσοστημόριο — το ποσοστημόριο (ποσοστημόριο τάξης q για q-quantile)
 - realization (probability) → υλοποίηση — η υλοποίηση τυχαίας διαδικασίας ή τυχαίας μεταβλητής
 - rebinding (Python variable) → επανασύνδεση — η επανασύνδεση ονόματος σε νέο buffer (όχι επαναδέσμευση)
 - reduction (axis reduction) → αναγωγή — η αναγωγή (κατά μήκος αξόνων)· «αθροίσματα χωρίς αναγωγή» για non-reduction sums
 - regularization constant → σταθερά ομαλοποίησης — η σταθερά ομαλοποίησης $\lambda$
+- reliability diagram → διάγραμμα αξιοπιστίας — το διάγραμμα αξιοπιστίας
 - reproducing kernel Hilbert space / RKHS → χώρος Hilbert αναπαράγοντος πυρήνα — χώροι Hilbert αναπαράγοντος πυρήνα (RKHS)
 - rescale → επανακλιμακώνω / επανακλιμάκωση — όχι ανακλιμακώνω
 - reshape / reshaping → αλλαγή σχήματος — η αλλαγή σχήματος (el/style.md §9)
@@ -223,11 +282,14 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - ridge (regression / shrinkage) → ridge — παλινδρόμηση ridge, συρρίκνωση ridge, εκτιμητής ridge (el/style.md §5.3)
 - robust (loss / estimator / statistics) → εύρωστος — εύρωστη απώλεια, εύρωστες εναλλακτικές
 - row-major order → διάταξη κατά γραμμές — η διάταξη κατά γραμμές
+- rowwise / row-wise → κατά γραμμές — softmax κατά γραμμές (κατ' αναλογία προς κατά στοιχείο = elementwise και κανονικοποιημένος κατά στήλες = column-normalized)
+- rule of three (statistics) → κανόνας του τρία — ο κανόνας του τρία
 - sample space → δειγματικός χώρος — ο δειγματικός χώρος
 - sanity check → έλεγχος εγκυρότητας — ο έλεγχος εγκυρότητας (ώστε η «ορθότητα» να παραμένει για το accuracy)
 - scale invariance → αναλλοίωτο στην κλιμάκωση — το αναλλοίωτο στην κλιμάκωση
 - scatter plot → διάγραμμα διασποράς — το διάγραμμα διασποράς
 - schedule (learning rate / noise / optimization) → πρόγραμμα — πρόγραμμα ρυθμού μάθησης / θορύβου / βελτιστοποίησης (όχι χρονοδιάγραμμα)
+- screening / screening test (medical) → προσυμπτωματικός έλεγχος / εξέταση προσυμπτωματικού ελέγχου — ο προσυμπτωματικός έλεγχος
 - secant line → τέμνουσα ευθεία — η τέμνουσα ευθεία (τέμνουσα)
 - section → ενότητα — η ενότητα (el/style.md §4, §8)
 - seed (PRNG) → σπόρος — ο σπόρος (ακέραιος σπόρος γεννήτριας ψευδοτυχαίων αριθμών· όχι αρχική τιμή, που είναι το initial value)
@@ -236,12 +298,17 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - sentinel (value) → τιμή-φρουρός — η τιμή-φρουρός (κλασικός όρος πληροφορικής)
 - serving / model serving → εξυπηρέτηση / εξυπηρέτηση μοντέλων — η εξυπηρέτηση μοντέλων στην παραγωγή
 - shape inference / infer (shape) → συναγωγή σχήματος / συνάγω — η συναγωγή σχήματος (διακρίνεται από τον συμπερασμό = model inference και τη συμπερασματολογία = statistical inference)
+- shatter / shattering (VC theory) → θρυμματίζω / θρυμματισμός — ο θρυμματισμός· καθιερωμένος όρος στη θεωρία VC (διακρίνεται από το διαχωρίζω = separate)
 - shear → διάτμηση — η διάτμηση (γραμμικός μετασχηματισμός)
+- shift invariance → αναλλοίωτο στη μετατόπιση — το αναλλοίωτο στη μετατόπιση (σε αντιστοιχία με το αναλλοίωτο στην κλιμάκωση = scale invariance)
 - shrinkage factor → παράγοντας συρρίκνωσης — ο παράγοντας συρρίκνωσης $\mu_j / (\mu_j + \lambda)$
+- simplex (probability simplex) → μονόπλοκο — το μονόπλοκο πιθανοτήτων, κορυφές μονόπλοκου (σε συμφωνία με το γλωσσάριο· όχι σύμπλεγμα, που είναι το simplicial complex)
 - singleton axis → μοναδιαίος άξονας — ο μοναδιαίος άξονας (άξονας μήκους 1)
 - singular (matrix) → ιδιάζων — ιδιάζων πίνακας (μη αντιστρέψιμος)
 - slice (geometric cross-section of a surface) → τομή — η τομή (διαφορετικό από slice πίνακα/τανυστή = τμήμα)
 - sliding window → κυλιόμενο παράθυρο — του κυλιόμενου παραθύρου (el/style.md §14)
+- smooth maximum → λείο μέγιστο — το λείο μέγιστο
+- source distribution → κατανομή πηγής — η κατανομή πηγής
 - specificity (diagnostic) → ειδικότητα — η ειδικότητα
 - spectral theorem → φασματικό θεώρημα — το φασματικό θεώρημα
 - split (dataset partition) → υποσύνολο — το υποσύνολο εκπαίδευσης / επικύρωσης (διαφορετικό από τον διαχωρισμό = splitting)
@@ -252,14 +319,19 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - state space model → μοντέλο χώρου καταστάσεων — το μοντέλο χώρου καταστάσεων
 - steepest ascent → ταχύτερη άνοδος — η ταχύτερη άνοδος
 - steepest descent → ταχύτερη κάθοδος — η ταχύτερη κάθοδος
+- step function → βηματική συνάρτηση — η βηματική συνάρτηση
 - sum rule (probability) → κανόνας του αθροίσματος — ο κανόνας του αθροίσματος
+- support (probability distribution) → υποστήριγμα — το υποστήριγμα κατανομής, επικάλυψη υποστηριγμάτων (support overlap)
 - surrogate loss → υποκατάστατη απώλεια — η υποκατάστατη απώλεια (ή υποκατάστατη συνάρτηση απώλειας)
 - sweep (differentiation pass) → σάρωση — η σάρωση (εμπρόσθια/οπίσθια σάρωση, διακρίνεται από το πέρασμα = pass)
 - tabular data → πινακοποιημένα δεδομένα — τα πινακοποιημένα δεδομένα (διαφορετικό από πίνακας = array/matrix)
 - tagging → επισήμανση — η επισήμανση
 - tangent (forward-mode AD) → εφαπτομενικό διάνυσμα — το εφαπτομενικό διάνυσμα εισόδου
 - tangent line → εφαπτόμενη ευθεία — η εφαπτόμενη ευθεία (εφαπτόμενη)
+- target distribution → κατανομή στόχου — η κατανομή στόχου
 - teacher model → μοντέλο-δάσκαλος — το μοντέλο-δάσκαλος
+- temperature scaling → κλιμάκωση θερμοκρασίας — η κλιμάκωση θερμοκρασίας
+- template (visual / weight template) → πρότυπο — το πρότυπο, τα πρότυπα (πρότυπα βαρών $28 \times 28$)
 - threshold → κατώφλι — το κατώφλι
 - time series → χρονοσειρά — οι χρονοσειρές
 - Toeplitz matrix → πίνακας Toeplitz — ο πίνακας Toeplitz
@@ -269,13 +341,19 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - trade-off → αντιστάθμιση — η αντιστάθμιση (el/style.md §10.1, §14)
 - training harness → υποδομή εκπαίδευσης — η υποδομή εκπαίδευσης (διαφορετική από το πλαίσιο = framework)
 - training loop → βρόχος εκπαίδευσης — ο βρόχος εκπαίδευσης
+- true-positive rate / TPR → ποσοστό αληθώς θετικών — το ποσοστό αληθώς θετικών
 - type promotion → προαγωγή τύπων — η προαγωγή τύπων (π.χ. uint8 σε float32)
+- undercoverage / undercover (confidence interval) → υποκάλυψη — παρουσιάζει υποκάλυψη, ρίχνει την κάλυψη
 - unit (of a network) → μονάδα — η μονάδα, κρυφή μονάδα (el/style.md §10.1)
 - unit test → δοκιμή μονάδας — η δοκιμή μονάδας, οι δοκιμές μονάδας
 - vectorize / vectorization → διανυσματοποιώ / διανυσματοποίηση — διανυσματοποιημένες πράξεις
 - vector–Jacobian product / VJP → γινόμενο διανύσματος–ιακωβιανού — το γινόμενο διανύσματος–ιακωβιανού (ακρωνύμιο VJP, χωρίς -s στον πληθυντικό)
 - view (tensor memory view) → όψη — η όψη, όψη χωρίς αντιγραφή (zero-copy view· όχι προβολή, που είναι το projection)
 - wake word → λέξη αφύπνισης — η λέξη αφύπνισης
+- wall-clock time → πραγματικός χρόνος — ο πραγματικός χρόνος εκτέλεσης
+- weight clipping / clip (weights) → ψαλιδισμός βαρών / ψαλιδίζω — ψαλιδισμένα βάρη, κατώφλι ψαλιδισμού (κατ' αναλογία προς ψαλιδισμός κλίσεων)
 - wheel (Python package) → πακέτο wheel — τα πακέτα wheel
+- worker (data loader / parallel process) → διεργασία εργασίας — η διεργασία εργασίας, οι διεργασίες εργασίας (για CPU workers / `num_workers`)
 - z-score → z-score — το z-score, τα z-scores (τυποποίηση z-score)
+- zero-one error → σφάλμα μηδέν–ένα — το σφάλμα μηδέν–ένα
 <!-- l10n:lexicon-end -->
