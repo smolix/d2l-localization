@@ -36,9 +36,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - ALiBi → ALiBi — η ALiBi (θηλυκό, από «μέθοδος/πόλωση»· el/style.md §5.2)
 - align / right-align (broadcasting shapes) → στοίχιση / δεξιά στοίχιση — η στοίχιση σχημάτων (διαφορετική από την ευθυγράμμιση LLM = alignment)
 - alignment (LLM / human preferences) → ευθυγράμμιση — η ευθυγράμμιση (διαφορετική από τη στοίχιση ακολουθιών)
+- all-gather / reduce-scatter / all-to-all → all-gather / reduce-scatter / all-to-all — η πράξη all-gather, η πράξη reduce-scatter, η πράξη all-to-all (θηλυκό, από «συλλογική πράξη», όπως η πράξη allreduce· el/style.md §5.2)
 - allowlist → λίστα επιτρεπόμενων — η λίστα επιτρεπόμενων (κλάσεων και συναρτήσεων)
 - allreduce → allreduce — η πράξη allreduce (συλλογική πράξη επικοινωνίας σε κατανεμημένη εκπαίδευση· el/style.md §5.2)
 - alternating least squares → εναλλασσόμενα ελάχιστα τετράγωνα — βήμα εναλλασσόμενων ελαχίστων τετραγώνων
+- ALU → ALU — η ALU, οι ALU (θηλυκό, από «αριθμητική-λογική μονάδα», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - AMSGrad → AMSGrad — ο AMSGrad (αρσενικό, ως όνομα βελτιστοποιητή· el/style.md §5.2)
 - anneal / annealed (learning rate schedule) → απομείωση / απομειωμένος — απομειωμένο πρόγραμμα ρυθμού μάθησης (μη απομειωμένο = un-annealed· διακρίνεται από την ανόπτηση συνημιτόνου = cosine annealing)
 - annulus → κυκλικός δακτύλιος — ο κυκλικός δακτύλιος
@@ -81,6 +83,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - automatic speech recognition → αυτόματη αναγνώριση ομιλίας — η αυτόματη αναγνώριση ομιλίας
 - autoregression → αυτοπαλινδρόμηση — η αυτοπαλινδρόμηση (σε αντιστοιχία με το αυτοπαλίνδρομος = autoregressive)
 - autoregressive → αυτοπαλίνδρομος — αυτοπαλίνδρομη γλωσσική μοντελοποίηση, αυτοπαλίνδρομο μοντέλο
+- autotuning → αυτόματος συντονισμός — ο αυτόματος συντονισμός
 - auxiliary-loss balancing → εξισορρόπηση μέσω βοηθητικής απώλειας — η εξισορρόπηση μέσω βοηθητικής απώλειας (εξισορρόπηση φορτίου σε αρχιτεκτονικές MoE)
 - averaged iterate → μέσο επαναληπτικό σημείο — το μέσο επαναληπτικό σημείο $\bar{\mathbf{x}}_K$
 - axial RoPE → αξονική RoPE — η αξονική 2D RoPE (θηλυκό, όπως η RoPE)
@@ -96,9 +99,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - bandwidth (kernel) → εύρος ζώνης — το εύρος ζώνης $\sigma$ σε εκτιμητές πυρήνα (παλινδρόμηση Nadaraya–Watson)
 - bandwidth-bound → περιορισμένος από το εύρος ζώνης — αποκωδικοποίηση περιορισμένη από το εύρος ζώνης (παράλληλα προς περιορισμένος από τον υπολογισμό = compute-bound)
 - bank (of states / timescales) → συστοιχία — συστοιχία χρονικών κλιμάκων, συστοιχία καταστάσεων, συστοιχία ολοκληρωτών με διαρροή (διακρίνεται από τράπεζα φίλτρων = filter bank)
+- barrier (GPU synchronization) → φραγμός — ο φραγμός συσκευής (device barrier), φραγμός κεντρικού υπολογιστή–συσκευής
 - base model → βασικό μοντέλο — το βασικό μοντέλο
 - base width → βασικό πλάτος — το βασικό πλάτος αναφοράς $n_{\text{base}}$ στην $\mu\text{P}$
 - base-rate neglect → παραμέληση του βασικού ποσοστού — η παραμέληση του βασικού ποσοστού
+- baseline (configuration / step) → βάση αναφοράς — η βάση αναφοράς (διαμόρφωση ή βήμα αναφοράς· συμπληρώνει το μοντέλο αναφοράς = baseline model)
 - baseline (model) → μοντέλο αναφοράς — το μοντέλο αναφοράς (π.χ. γραμμικό μοντέλο αναφοράς· διακρίνεται από το κριτήριο αναφοράς = benchmark και το βασικό μοντέλο = base model)
 - baseline (variance reduction / RL) → τιμή αναφοράς — η τιμή αναφοράς $b$ που αφαιρείται για μείωση διακύμανσης (διακρίνεται από το μοντέλο αναφοράς = baseline model)
 - Basics (book part) → Βασικές αρχές — οι Βασικές αρχές· τίτλος μέρους του βιβλίου (el/strings.yml)
@@ -110,6 +115,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - BatchNorm → BatchNorm — το BatchNorm (ουδέτερο, από το «επίπεδο», αμετάβλητο· el/style.md §5.2)
 - bell curve → καμπύλη καμπάνας — γκαουσιανή καμπύλη καμπάνας
 - benchmark → κριτήριο αναφοράς — το κριτήριο αναφοράς
+- Benchmark (d2l.Benchmark) → Benchmark — το d2l.Benchmark (ουδέτερο, παράλληλα προς το d2l.Module και το d2l.ProgressBoard)
+- benchmarking → μέτρηση επιδόσεων — η μέτρηση επιδόσεων (διακρίνεται από κριτήριο αναφοράς = benchmark)
 - BFGS / L-BFGS → BFGS / L-BFGS — ο BFGS, ο L-BFGS (αρσενικό, ως βελτιστοποιητής/αλγόριθμος· el/style.md §5.2)
 - bias-variance trade-off → αντιστάθμιση μεροληψίας–διακύμανσης — el/style.md §14
 - biconjugacy / biconjugate → διπλή συζυγία / διπλή συζυγής — η διπλή συζυγής $f^{**}$
@@ -136,6 +143,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - body (residual block) → σώμα — το σώμα του υπολειμματικού μπλοκ (το τμήμα $f$ παράλληλα με τη σύνδεση παράκαμψης)
 - boilerplate → τυποποιημένος κώδικας — ο τυποποιημένος κώδικας (διαφορετικό από τυπικός = standard)
 - boolean mask → λογική μάσκα — η λογική μάσκα, εφαρμογή λογικών μασκών (boolean masking), άλγεβρα λογικών μασκών (boolean mask algebra)· ενώ άλγεβρα Boole = boolean algebra
+- boost clock → συχνότητα boost — η συχνότητα boost (el/style.md §5.3)
 - bottleneck ratio → λόγος bottleneck — ο λόγος bottleneck $b_i$ (πλάτος bottleneck $c_i / b_i$)
 - boundary (of a set / disc) → σύνορο — το σύνορο κλειστού δίσκου ή συνόλου (καθιερωμένος όρος ανάλυσης/τοπολογίας)
 - boundary term → συνοριακός όρος — ο συνοριακός όρος στην ολοκλήρωση κατά παράγοντες και στον κανόνα Leibniz (παράλληλα προς σύνορο = boundary)
@@ -145,23 +153,29 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - BPE → BPE — η BPE (θηλυκό, από «κωδικοποίηση ζευγών byte», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - BPTT / TBPTT → BPTT / TBPTT — η BPTT, η TBPTT (θηλυκό, από «οπισθοδιάδοση», ακρωνύμια χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - Bradley–Terry model → μοντέλο Bradley–Terry — το μοντέλο Bradley–Terry (el/style.md §5.3, §8)
+- branch (control flow) → διακλάδωση / κλάδος — η διακλάδωση για τη δομή ελέγχου, ο κλάδος για καθεμία από τις εκτελούμενες διαδρομές
 - branch (Git) → κλάδος — ο κλάδος στο Git
 - branch (network) → κλάδος — ο κλάδος σε πολυκλαδικά μπλοκ (multi-branch blocks· παράλληλα προς υπολειμματικός κλάδος = residual branch)
 - break-even (hardware cost) → σημείο απόσβεσης — το σημείο απόσβεσης ενοικίασης έναντι αγοράς
 - breakpoint → σημείο διακοπής — το σημείο διακοπής, τα σημεία διακοπής
 - Bregman divergence → απόκλιση Bregman — η απόκλιση Bregman $D_\phi(\mathbf{x}, \mathbf{y})$ (el/style.md §5.3, §8)
+- broadcast (collective communication) → broadcast — το broadcast, τα broadcasts (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
 - browser → φυλλομετρητής — ο φυλλομετρητής (el/strings.yml)
 - bubble / bubble fraction (pipeline) → φυσαλίδα / κλάσμα φυσαλίδας — η φυσαλίδα pipeline, το κλάσμα φυσαλίδας
+- bucket / bucketing (gradient / DDP) → κάδος / ομαδοποίηση σε κάδους — ο κάδος, οι κάδοι κλίσεων, η ομαδοποίηση σε κάδους (διακρίνεται από bucketing παρτίδων μήκους = ομαδοποίηση παρτίδων)
 - bucketing (batch lengths) → ομαδοποίηση παρτίδων — ομαδοποίηση παρτίδων σε δυνάμεις του δύο για επαναχρησιμοποίηση kernels XLA
 - buffer (non-trainable tensor) → buffer — ο buffer, οι buffers (αρσενικό, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
+- buffer donation / donate (JAX / XLA) → παραχώρηση buffer / παραχωρώ — η παραχώρηση buffer(s) για επιτόπου επαναχρησιμοποίηση μνήμης
 - build / build system → δόμηση / σύστημα δόμησης — η δόμηση, το σύστημα δόμησης, επαναδόμηση (rebuild)
 - builder (model factory function) → συνάρτηση δόμησης / κώδικας δόμησης — σε συμφωνία με build → δόμηση· διακρίνεται από τον κατασκευαστή (constructor)
 - built-in → ενσωματωμένος
 - bulk (Hessian eigenvalue spectrum) → κύριος όγκος — ο κύριος όγκος ιδιοτιμών (έναντι ακραίων ιδιοτιμών / outliers)
 - bump (smooth peak) → εξόγκωμα — το ομαλό γκαουσιανό εξόγκωμα (διακρίνεται από την αιχμή = spike)
+- bus bandwidth → εύρος ζώνης διαύλου — το εύρος ζώνης διαύλου (το αντίστροφο του $\beta_{\textrm{link}}$)
 - by default → από προεπιλογή — σε API και λογισμικό (όχι «εξ ορισμού», που σημαίνει by definition)
 - byte → byte — το byte, τα bytes (μονάδα πληροφορίας, όπως bit/bits και nat/nats)
 - byte-level → επιπέδου bytes — BPE επιπέδου bytes, βασικό λεξιλόγιο επιπέδου bytes
+- bytecode → bytecode — το bytecode (ουδέτερο, αμετάβλητο· el/style.md §5.2)
 - cache / cache memory → κρυφή μνήμη — η κρυφή μνήμη (με επεξήγηση cache στην πρώτη εμφάνιση· el/style.md §5.2)
 - caching allocator → κατανεμητής προσωρινής αποθήκευσης — ο κατανεμητής προσωρινής αποθήκευσης (GPU memory allocator)
 - calculus → απειροστικός λογισμός — ο απειροστικός λογισμός
@@ -230,18 +244,22 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - color opponency → χρωματική αντίθεση — η χρωματική αντίθεση (αντιθετικά χρώματα = opponent colors)
 - column vector → διάνυσμα στήλης — το διάνυσμα στήλης (και «διάνυσμα γραμμής» για row vector)
 - column-stochastic → κατά στήλες στοχαστικός — κατά στήλες στοχαστικός πίνακας
+- column-wise / colwise → κατά στήλες — διαχωρισμός κατά στήλες (παράλληλα προς κατά γραμμές = row-wise)
 - combine (parallel scan) → συνδυασμός / συνδυάζω — οι συνδυασμοί σε παράλληλη σάρωση
+- command buffer (XLA) → buffer εντολών — ο buffer εντολών XLA, οι buffers εντολών XLA (αρσενικό, σε συμφωνία με buffer → ο buffer)
 - command queue / execution queue → ουρά εντολών / ουρά εκτέλεσης — η ουρά εντολών, η ουρά εκτέλεσης (GPU)
 - commit (Git) → commit — το commit, τα commits (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
 - committed output → καταχωρισμένη έξοδος — οι καταχωρισμένες έξοδοι (στο αποθετήριο Git)
 - commuting diagram → αντιμεταθετικό διάγραμμα — το αντιμεταθετικό διάγραμμα
 - compact SVD → συνεπτυγμένη SVD — η συνεπτυγμένη SVD (διακρίνεται από τη συμπάγεια = compactness στην τοπολογία)
 - compensated summation → αντισταθμισμένη άθροιση — η αντισταθμισμένη άθροιση Kahan
+- compilation / compile / compiler → μεταγλώττιση / μεταγλωττίζω / μεταγλωττιστής — και επαναμεταγλώττιση (recompilation)
 - complex-step estimate → εκτίμηση μιγαδικού βήματος — η εκτίμηση μιγαδικού βήματος (αριθμητική παραγώγιση με φανταστική διαταραχή)
 - component (of a vector) → συνιστώσα — η συνιστώσα, οι συνιστώσες
 - composability → συνθεσιμότητα — η συνθεσιμότητα
 - compound scaling → σύνθετη κλιμάκωση — η σύνθετη κλιμάκωση (EfficientNet)
 - computation graph → υπολογιστικός γράφος — ο υπολογιστικός γράφος
+- computational performance → υπολογιστικές επιδόσεις — οι υπολογιστικές επιδόσεις (τίτλος κεφαλαίου, σε συμφωνία με performance → οι επιδόσεις για κώδικα/υλικό στο el/style.md §10.1· «μοντέλο επιδόσεων» για performance model)
 - compute unit → μονάδα υπολογισμού — η μονάδα υπολογισμού, οι μονάδες υπολογισμού (Google Colab)
 - concave → κοίλος — κοίλη συνάρτηση (αντίθετο της κυρτής συνάρτησης)
 - concentration inequality → ανισότητα συγκέντρωσης — η ανισότητα συγκέντρωσης
@@ -262,6 +280,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - container (software / Docker) → container — το container, τα containers (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
 - contamination (benchmark / test-set) → μόλυνση — η μόλυνση (μόλυνση συνόλου ελέγχου, ανθεκτικό στη μόλυνση)
 - content-based selection → επιλογή βάσει περιεχομένου — η επιλογή βάσει περιεχομένου
+- contention (hardware / SM) → ανταγωνισμός — ο ανταγωνισμός για τους SM, ο ανταγωνισμός πόρων
 - context (spatial / visual) → συγκείμενο — το συγκείμενο (χωρικό/καθολικό συγκείμενο σε εικόνες· διακρίνεται από τα συμφραζόμενα σε γλωσσικά μοντέλα και το πλαίσιο)
 - context manager (Python) → διαχειριστής πλαισίου — ο διαχειριστής πλαισίου
 - context parallelism → παραλληλισμός συμφραζομένων — ο παραλληλισμός συμφραζομένων (από context → τα συμφραζόμενα· el/style.md §10.1)
@@ -303,6 +322,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - cross-polytope → διασταυρούμενο πολύτοπο — το διασταυρούμενο πολύτοπο (σφαίρα $\ell_1$)
 - cross-talk / crosstalk → παρεμβολή — η παρεμβολή (με επεξήγηση cross-talk στην πρώτη εμφάνιση)
 - crossover (scaling / complexity) → σημείο τομής — το σημείο τομής (όπου ένα ασυμπτωτικό κόστος ξεπερνά ένα άλλο)
+- CUDA graph → γράφος CUDA — ο γράφος CUDA, οι γράφοι CUDA (επανάληψη εκτέλεσης γράφων CUDA = CUDA graph replay· el/style.md §5.3)
 - cumulative learning-rate budget → αθροιστικός προϋπολογισμός ρυθμού μάθησης — ο αθροιστικός προϋπολογισμός ρυθμού μάθησης (και υπολειπόμενος προϋπολογισμός = remaining budget)
 - curvature condition → συνθήκη καμπυλότητας — η συνθήκη καμπυλότητας $\mathbf{y}_k^\top\mathbf{s}_k > 0$ στον BFGS
 - custom layer → προσαρμοσμένο επίπεδο — το προσαρμοσμένο επίπεδο (αντίστοιχα «προσαρμοσμένη συνάρτηση», «προσαρμοσμένο οπίσθιο πέρασμα», «προσαρμοσμένος περιέκτης»)
@@ -315,8 +335,10 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - data leakage → διαρροή δεδομένων — η διαρροή δεδομένων
 - data point → σημείο δεδομένων — το σημείο δεδομένων
 - DataFrame → DataFrame — το DataFrame, τα DataFrames (el/style.md §5.2)
+- DDP / FSDP / NCCL → DDP / FSDP / NCCL — το DDP, το FSDP, το NCCL (ουδέτερα, ως συστήματα/βιβλιοθήκες κατανεμημένης εκπαίδευσης, ακρωνύμια χωρίς -s· πλήρως κατακερματισμένος παραλληλισμός δεδομένων = FSDP· el/style.md §5.2)
 - dead ReLU / dead ReLU unit → νεκρή ReLU / νεκρή μονάδα ReLU — η νεκρή ReLU, η νεκρή μονάδα ReLU
 - dead zone → νεκρή ζώνη — η νεκρή ζώνη $[-\lambda, \lambda]$ στη μαλακή κατωφλίωση
+- deadlock → αδιέξοδο — οδηγεί σε αδιέξοδο
 - debugging → αποσφαλμάτωση — η αποσφαλμάτωση
 - decay (state / memory / recurrence) → απόσβεση — η απόσβεση, ρυθμός απόσβεσης, διάνυσμα απόσβεσης (ρήμα: αποσβένω/φθίνω· διακρίνεται από weight decay = εξασθένηση βαρών και schedule decay = μείωση)
 - decay gate → πύλη απόσβεσης — η πύλη απόσβεσης $\gamma_t$
@@ -350,10 +372,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - detach / detaching (computational graph) → αποσυνδέω / αποσύνδεση — αποσυνδεδεμένος (detached), συνδεδεμένος (attached)
 - deterministic → ντετερμινιστικός — ντετερμινιστική εκτέλεση / σταθερά / δίκτυο (ενιαία αντί «αιτιοκρατικός»)
 - device (hardware) → συσκευή — η συσκευή (CPU, GPU, TPU)
+- device mesh / mesh (distributed devices) → πλέγμα συσκευών / πλέγμα — το πλέγμα συσκευών (διακρίνεται από τη λεπτότητα διαμέρισης = mesh of a partition)
 - device placement → τοποθέτηση σε συσκευή — η τοποθέτηση σε συσκευή (εμβέλεια τοποθέτησης σε συσκευή = device placement scope)
 - device-aware → με επίγνωση συσκευής — ο Trainer με επίγνωση συσκευής
 - diagonalizable / diagonalization / diagonalizability → διαγωνιοποιήσιμος / διαγωνιοποίηση / διαγωνιοποιησιμότητα — διαγωνιοποιήσιμος πίνακας
 - dichotomy (VC theory) → διχοτομία — η διχοτομία, οι διχοτομίες
+- die (silicon die) → die — το die, τα dies, εντός die / εκτός die, die πυριτίου (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· διακρίνεται από το πλακίδιο = tile και το chip· el/style.md §5.2)
 - diff (Git) → diff — το diff, τα diffs (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
 - diffeomorphism → διαφορομορφισμός — ο διαφορομορφισμός, ο $C^1$-διαφορομορφισμός
 - difference quotient → πηλίκο διαφορών — το πηλίκο διαφορών
@@ -369,6 +393,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - dimensionality → διαστατικότητα — η διαστατικότητα
 - discrete GPU → διακριτή GPU — η διακριτή GPU, οι διακριτές GPU
 - discretization error → σφάλμα διακριτοποίησης — το σφάλμα διακριτοποίησης
+- dispatch (GPU / host) → αποστολή — η αποστολή από τον κεντρικό υπολογιστή (host dispatch), εκκίνηση από τον κεντρικό υπολογιστή (host launch)
 - dispatch (MoE tokens) → αποστολή — η αποστολή tokens σε buffers ειδικών (ρήμα: αποστέλλω· διακρίνεται από δρομολόγηση = routing και ανάθεση = assignment)
 - distillation (knowledge distillation) → απόσταξη — η απόσταξη, στόχοι απόσταξης
 - distinct-n / distinct-3 → distinct-n / distinct-3 — το distinct-n, το distinct-3 (όνομα μετρικής σε λατινική γραφή· el/style.md §5.1)
@@ -385,6 +410,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - down-projection (LoRA) → προβολή μείωσης διάστασης — η προβολή μείωσης διάστασης $k \times n$ στην LoRA
 - downcast / downcasting → υποβιβασμός τύπου — υποβιβασμός τύπου δεδομένων (π.χ. float64 σε float32)
 - draft model → μοντέλο προσχεδίου — το μοντέλο προσχεδίου (στην υποθετική αποκωδικοποίηση· και tokens προσχεδίου = draft tokens, κόστος προσχεδίου = draft cost)
+- DRAM / RAM / GDDR6X / GDDR7 → DRAM / RAM / GDDR6X / GDDR7 — η DRAM, η RAM, η GDDR6X, η GDDR7 (θηλυκό, από «μνήμη», παράλληλα προς η HBM και η SRAM· el/style.md §5.2)
 - drop probability → πιθανότητα παράλειψης — η πιθανότητα παράλειψης $p$ στο στοχαστικό βάθος
 - dry run (lazy initialization) → δοκιμαστικό πέρασμα — το δοκιμαστικό πέρασμα (εμπρόσθιο πέρασμα σε εικονική μίνι-παρτίδα για τον καθορισμό οκνηρών σχημάτων)
 - dtype → dtype — το dtype, τα dtypes (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2· «τύπος δεδομένων» για data type ή σε σύνθετα όπως μετατροπή τύπου δεδομένων)
@@ -455,6 +481,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - explaining away → αποδυνάμωση εναλλακτικής εξήγησης — η αποδυνάμωση εναλλακτικής εξήγησης
 - exploitation (RL) → εκμετάλλευση — εξερεύνηση–εκμετάλλευση (exploration–exploitation)
 - exponentiated gradient → εκθετικοποιημένη κλίση — κανόνας εκθετικοποιημένης κλίσης (στην κατοπτρική κατάβαση)
+- exposed communication → εκτεθειμένη επικοινωνία — η εκτεθειμένη επικοινωνία (που δεν καλύπτεται από επικάλυψη)
 - expressive power → εκφραστική ισχύς — η εκφραστική ισχύς (el/style.md §10.1: power → ισχύς)
 - extended-valued function → συνάρτηση με εκτεταμένες τιμές — συνάρτηση με τιμές στο $\mathbb{R} \cup \{+\infty\}$
 - extragradient / extragradient method → extragradient / μέθοδος extragradient — η μέθοδος extragradient (αμετάβλητο σε λατινική γραφή μετά το «μέθοδος»· el/style.md §5.1, §5.3)
@@ -478,6 +505,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Fenchel–Legendre transform → μετασχηματισμός Fenchel–Legendre — ο μετασχηματισμός Fenchel–Legendre (el/style.md §8)
 - Fenchel–Young inequality → ανισότητα Fenchel–Young — η ανισότητα Fenchel–Young (el/style.md §8)
 - fertility (tokenizer) → γονιμότητα — η γονιμότητα (μέσος αριθμός tokens ανά λέξη)
+- FFN → FFN — το FFN (ουδέτερο, από το «δίκτυο», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - FFT → FFT — ο FFT (αρσενικό, από «μετασχηματισμός», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - fill value (masked softmax) → τιμή πλήρωσης — η τιμή πλήρωσης (διακρίνεται από τη συμπλήρωση = padding)
 - filler / filler token → token πλήρωσης — το token πλήρωσης, τα tokens πλήρωσης (κενά tokens πλήρωσης = blank fillers, βήματα πλήρωσης = filler steps)
@@ -494,6 +522,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - flatten → ισοπεδώνω / ισοπέδωση — ισοπεδωμένος (el/style.md §5.4, §14)
 - FlexAttention → FlexAttention — το FlexAttention (ουδέτερο, όπως το FlashAttention· el/style.md §5.2)
 - flipped kernel → ανακλασμένος πυρήνας — el/style.md §10.1, §14 (όχι ανεστραμμένος ή ανάστροφος)
+- floor (performance time model) → κατώφλι — το κατώφλι χρόνου, μοντέλο χρόνου τριών κατωφλίων (παράλληλα προς memory floor → κατώφλι μνήμης και step floor → κατώφλι βημάτων)
 - FLOP / FLOPs → FLOP — το FLOP, τα FLOP (ακρωνύμιο, χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - flow matching → ταίριασμα ροής — το ταίριασμα ροής
 - flow model → μοντέλο ροής — το μοντέλο ροής
@@ -509,6 +538,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - forward-over-reverse → εμπρόσθια επί ανάστροφης — εμπρόσθια επί ανάστροφης λειτουργία (υπολογισμός γινομένων εσσιανού–διανύσματος)
 - foundation model → θεμελιώδες μοντέλο — το θεμελιώδες μοντέλο
 - fp32 / bf16 / fp16 / tf32 → fp32 / bf16 / fp16 / tf32 — το fp32, το bf16, το fp16, το tf32 / TF32 (ουδέτερα, αμετάβλητα· el/style.md §5.2)
+- fp4 → fp4 — το fp4 (ουδέτερο, αμετάβλητο, όπως fp32/bf16/fp16/fp8· el/style.md §5.2)
 - fp64 / fp8 → fp64 / fp8 — το fp64, το fp8 (ουδέτερα, αμετάβλητα, όπως fp32/bf16/fp16· el/style.md §5.2)
 - free tier / paid tier → δωρεάν βαθμίδα / βαθμίδα επί πληρωμή — η βαθμίδα (αποφεύγεται η επικάλυψη με το επίπεδο = layer)
 - free-running decoding → ελεύθερη αποκωδικοποίηση — η ελεύθερη αποκωδικοποίηση (σε αντιδιαστολή με το teacher forcing)
@@ -547,22 +577,27 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Ginibre ensemble → σύνολο Ginibre — το πραγματικό σύνολο Ginibre
 - GLA / GatedLinearAttention → GLA / GatedLinearAttention — το GLA, το GatedLinearAttention (ουδέτερο, από «μοντέλο/επίπεδο», παράλληλα προς το GatedDeltaNet· el/style.md §5.2)
 - glitch token → glitch token — το glitch token, τα glitch tokens (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
+- global batch → συνολική παρτίδα — η συνολική παρτίδα (σε συμφωνία με global batch size → συνολικό μέγεθος παρτίδας)
 - global batch size → συνολικό μέγεθος παρτίδας — το συνολικό μέγεθος παρτίδας (global batch → συνολική παρτίδα)
 - global extremum → ολικό ακρότατο — το ολικό ακρότατο
 - global optimality → ολική βελτιστότητα — η ολική βελτιστότητα, ολικά βέλτιστο, ολικός ελαχιστοποιητής (σε συμφωνία με το ολικό ελάχιστο του γλωσσαρίου)
 - Global Response Normalization / GRN → καθολική κανονικοποίηση απόκρισης / GRN — η GRN (θηλυκό, από την «κανονικοποίηση», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
+- global step → καθολικό βήμα — το καθολικό βήμα (μετά τη συσσώρευση κλίσεων όλων των μικρο-παρτίδων)
 - global under-estimator → ολικός κάτω εκτιμητής — ο ολικός κάτω εκτιμητής (ρήμα: υποεκτιμώ ολικά)
 - GMRES → GMRES — ο GMRES (αρσενικό, από «επιλυτής/αλγόριθμος», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - goodput → ωφέλιμη ρυθμαπόδοση — η ωφέλιμη ρυθμαπόδοση (με επεξήγηση goodput στην πρώτη εμφάνιση)
 - GPU memory → μνήμη GPU — el/style.md §5.3
 - gradient ascent / projected gradient ascent / dual ascent → ανάβαση κλίσης / προβεβλημένη ανάβαση κλίσης / δυϊκή ανάβαση — η ανάβαση κλίσης, η προβεβλημένη ανάβαση κλίσης, η δυϊκή ανάβαση (παράλληλα προς κατάβαση κλίσης = gradient descent)
 - gradient check → έλεγχος κλίσης — ο έλεγχος κλίσης (με επεξήγηση gradient check στην πρώτη εμφάνιση)
+- gradient fusion → συγχώνευση κλίσεων — η συγχώνευση κλίσεων (παράλληλα προς operator fusion → συγχώνευση τελεστών)
 - gradient tape → ταινία κλίσεων — η ταινία κλίσεων (το αντικείμενο `t` ως η ταινία `t`)
 - gradient-boosted decision trees → δέντρα απόφασης με ενίσχυση κλίσης — τα δέντρα απόφασης με ενίσχυση κλίσης
 - gradient-noise scale → κλίμακα θορύβου κλίσης — η κλίμακα θορύβου κλίσης $b_{\text{noise}}$
 - Gram matrix → πίνακας Gram — ο πίνακας Gram (el/style.md §5.3, §8)
 - Gram–Schmidt process → διαδικασία Gram–Schmidt — η διαδικασία Gram–Schmidt (κλασική Gram–Schmidt = CGS, τροποποιημένη Gram–Schmidt = MGS)
 - granularity (tokenization) → κοκκοποίηση — η κοκκοποίηση (επίπεδα κοκκοποίησης, αντιστάθμιση κοκκοποίησης)
+- graph break → διακοπή γράφου — η διακοπή γράφου, οι διακοπές γράφου
+- graph capture → καταγραφή γράφου — η καταγραφή γράφου (διακρίνεται από την ιχνηλάτηση = tracing)
 - grayscale → σε κλίμακα του γκρι — εικόνες σε κλίμακα του γκρι
 - grid spacing (floating point) → βήμα πλέγματος / απόσταση τιμών — το βήμα πλέγματος, το σημείο πλέγματος (grid point)
 - gridding (dilated convolution) → φαινόμενο πλέγματος — το φαινόμενο πλέγματος (τεχνουργήματα πλέγματος από σταθερή διαστολή)
@@ -576,6 +611,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - growth factor (LU elimination) → παράγοντας αύξησης — ο παράγοντας αύξησης $\rho_n$ (παράλληλα προς παράγοντας συστολής = contraction factor)
 - growth rate (DenseNet) → ρυθμός αύξησης — ο ρυθμός αύξησης $r$ (πλήθος νέων καναλιών ανά επίπεδο στο DenseNet)
 - GRU / minGRU → GRU / minGRU — το GRU, τα GRU, το minGRU (ουδέτερο, όπως το RNN και το LSTM· ολογράφως: η αναδρομική μονάδα με πύλες)
+- guard (compiler) → φύλακας — ο φύλακας, οι φύλακες (έλεγχοι σχήματος/dtype στο TorchDynamo· διακρίνεται από τη δικλίδα ασφαλείας στο gradient clipping)
 - guard / brake (gradient clipping) → δικλίδα ασφαλείας / φρένο — η δικλίδα ασφαλείας έναντι μόνιμου φρένου
 - Gumbel distribution → κατανομή Gumbel — η κατανομή Gumbel (el/style.md §5.3, §8)
 - Gumbel-max trick → τέχνασμα Gumbel-max — το τέχνασμα Gumbel-max
@@ -613,6 +649,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - hosted environment → φιλοξενούμενο περιβάλλον — το φιλοξενούμενο περιβάλλον (π.χ. φιλοξενούμενα σημειωματάρια στο cloud)
 - hosted notebook → φιλοξενούμενο σημειωματάριο — το φιλοξενούμενο σημειωματάριο (el/strings.yml)
 - Householder reflection → ανάκλαση Householder — οι ανακλάσεις Householder (el/style.md §8)
+- hub (network topology) → κεντρικός κόμβος — ο κεντρικός κόμβος σε τοπολογία αστέρα
 - hyperscaler → hyperscaler — ο hyperscaler, οι hyperscalers (αρσενικό, από το «πάροχος», με αγγλικό πληθυντικό -s· el/style.md §5.2)
 - hypervisor → hypervisor — ο hypervisor (αρσενικό, αμετάβλητο· el/style.md §5.2)
 - hypograph → υπόγραφο — το υπόγραφο συνάρτησης (παράλληλα προς επίγραφο = epigraph)
@@ -667,7 +704,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - interpolating regime → καθεστώς παρεμβολής — το καθεστώς παρεμβολής
 - interpolation (overparameterized training) → παρεμβολή — η παρεμβολή, το καθεστώς παρεμβολής
 - interpolator → λύση παρεμβολής / συνάρτηση παρεμβολής — η λύση παρεμβολής (σε γραμμικά συστήματα), η συνάρτηση παρεμβολής (σε κλάσεις υποθέσεων)
+- interposer (silicon interposer) → interposer — ο interposer, ο interposer πυριτίου (αρσενικό, αμετάβλητο· el/style.md §5.2)
 - interpretability → ερμηνευσιμότητα — η ερμηνευσιμότητα
+- intra-node → εντός κόμβου — τομείς NVLink εντός κόμβου
 - introspection (programming) → ενδοσκόπηση — η ενδοσκόπηση κατασκευαστή (constructor introspection)
 - invariance → αναλλοίωτο — το αναλλοίωτο (ουδέτερο)· «αναλλοίωτο ως προς τη μετατόπιση» (translation invariance), επίθετο «αναλλοίωτος/-η/-ο ως προς τη μετατόπιση» (translation invariant)
 - invariant (verification property) → αναλλοίωτη ιδιότητα — η αναλλοίωτη ιδιότητα, οι αναλλοίωτες ιδιότητες (διακρίνεται από το αναλλοίωτο = invariance)
@@ -688,7 +727,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Jacobi's formula → τύπος Jacobi — ο τύπος Jacobi ($d\det\mathbf A = \det\mathbf A\,\operatorname{tr}(\mathbf A^{-1}d\mathbf A)$· el/style.md §8)
 - Jacobian-free backpropagation → οπισθοδιάδοση χωρίς ιακωβιανό πίνακα — η οπισθοδιάδοση χωρίς ιακωβιανό πίνακα
 - Jacobian–vector product / JVP → γινόμενο ιακωβιανού–διανύσματος — το γινόμενο ιακωβιανού–διανύσματος (ακρωνύμιο JVP, χωρίς -s στον πληθυντικό)
+- jaxpr → jaxpr — το jaxpr, τα jaxprs (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
 - Jensen–Shannon divergence → απόκλιση Jensen–Shannon — η απόκλιση Jensen–Shannon (el/style.md §3, §8)
+- JIT / jitted → JIT / μεταγλωττισμένος με JIT — «μεταγλωττίζω με JIT» για το ρήμα jit, «χωρίς JIT» για un-jitted (αποφεύγονται αγγλικές ρίζες με ελληνικές καταλήξεις· el/style.md §5.4)
 - JIT compilation → μεταγλώττιση JIT — η μεταγλώττιση JIT (el/style.md §5.3)
 - jitter (kernel matrix) → jitter — το jitter (ουδέτερο, αμετάβλητο σε λατινική γραφή· el/style.md §5.2)
 - Jordan block / Jordan normal form / real Jordan form → μπλοκ Jordan / κανονική μορφή Jordan / πραγματική μορφή Jordan — το μπλοκ Jordan, τα μπλοκ Jordan (el/style.md §5.1, §8)
@@ -700,6 +741,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - kernel (Keras / Flax Dense weight) → kernel — το kernel, τα kernels (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· το γνώρισμα βαρών σε Dense/Linear του Keras/Flax, διακρίνεται από τον πυρήνα συνέλιξης)
 - kernel method → μέθοδος πυρήνων — οι μέθοδοι πυρήνων (διαφορετικό από τον πυρήνα συνέλιξης)
 - kernel regression → παλινδρόμηση πυρήνα — η παλινδρόμηση πυρήνα Nadaraya–Watson
+- kernel replay → επανάληψη εκτέλεσης kernels — και επανάληψη εκτέλεσης γράφων CUDA (CUDA graph replay)
 - kernel trick → τέχνασμα του πυρήνα — το τέχνασμα του πυρήνα
 - key–value head sharing → διαμοιρασμός κεφαλών κλειδιών–τιμών — ο διαμοιρασμός κεφαλών κλειδιών–τιμών (με en dash χωρίς κενά)
 - kink (nondifferentiable corner) → γωνιακό σημείο — το γωνιακό σημείο (π.χ. γωνιακά σημεία δικτύου ReLU)
@@ -719,7 +761,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - landmark (loss reference point) → σημείο αναφοράς — το σημείο αναφοράς (διακρίνεται από benchmark = κριτήριο αναφοράς και baseline = γραμμή βάσης)
 - Language Models (book part) → Γλωσσικά μοντέλα — τα Γλωσσικά μοντέλα· τίτλος μέρους του βιβλίου (el/strings.yml)
 - Laplacian → λαπλασιανή — η λαπλασιανή βαθμωτής συνάρτησης
+- latency-bound → περιορισμένος από την καθυστέρηση — παράλληλα προς περιορισμένος από το εύρος ζώνης (bandwidth-bound) και περιορισμένος από τον υπολογισμό (compute-bound)
 - latent autoregressive model → λανθάνον αυτοπαλίνδρομο μοντέλο — το λανθάνον αυτοπαλίνδρομο μοντέλο (και λανθάνουσα σύνοψη = latent summary, λανθάνουσα κατάσταση = latent state)
+- launcher (host kernel dispatch) → εκκινητής — ο εκκινητής του κεντρικού υπολογιστή, μοντέλο ενός εκκινητή
 - layer scale → κλίμακα επιπέδου — η κλίμακα επιπέδου (το εκπαιδεύσιμο ανά κανάλι διάνυσμα $\boldsymbol{\gamma}$ στο ConvNeXt· διακρίνεται από την κλίμακα της κανονικοποίησης παρτίδας)
 - LayerNorm → LayerNorm — το LayerNorm (ουδέτερο, από το «επίπεδο», όπως το BatchNorm· el/style.md §5.2)
 - lazy (initialization / shape inference) → οκνηρός — οκνηρό επίπεδο, οκνηρή συναγωγή σχήματος, οκνηρά (lazily)
@@ -779,6 +823,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - low-pass filtering → χαμηλοπερατό φιλτράρισμα — το χαμηλοπερατό φιλτράρισμα
 - low-rank adapter → προσαρμογέας χαμηλής τάξης — ο προσαρμογέας χαμηλής τάξης (π.χ. LoRA)
 - lower envelope → κάτω περιβάλλουσα — η κάτω περιβάλλουσα οικογένειας ευθειών/συναρτήσεων
+- lowering (compiler) → μετατροπή σε χαμηλότερο επίπεδο — και μετατροπή χαμηλού επιπέδου σε τίτλους διαφανειών
 - LU factorization → παραγοντοποίηση LU — η παραγοντοποίηση LU (παράλληλα προς παραγοντοποίηση QR)
 - luminance → λαμπρότητα — η λαμπρότητα (διακρίνεται από τη φωτεινότητα = brightness· ακμές ίσης λαμπρότητας = isoluminant edges)
 - MAC → MAC — το MAC, τα MAC, οι πράξεις MAC (ακρωνύμιο, χωρίς -s στον πληθυντικό· el/style.md §5.2)
@@ -821,6 +866,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - memory aliasing → aliasing μνήμης — το aliasing μνήμης· όρος συστημάτων/μνήμης, διαφορετικός από την αναδίπλωση σήματος
 - memory cell → κελί μνήμης — το κελί μνήμης (ουδέτερο· και για το σύμβολο $\mathbf{c}_t$)
 - memory floor → κατώφλι μνήμης — το στατικό κατώφλι μνήμης (παράλληλα προς κατώφλι θορύβου/απώλειας/βημάτων)
+- memory sweep time / sweep time → χρόνος σάρωσης μνήμης / χρόνος σάρωσης — ο χρόνος σάρωσης $C/\beta$
 - memory traffic → κίνηση μνήμης — η κίνηση μνήμης, κίνηση στην HBM
 - memory-mapping → χαρτογράφηση μνήμης — η χαρτογράφηση μνήμης (`mmap`), μηδενικής αντιγραφής (zero-copy)
 - merge (BPE) → συγχώνευση — η συγχώνευση, ρήμα συγχωνεύω (δέντρο συγχώνευσης, κανόνας συγχώνευσης)
@@ -832,6 +878,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - MFLOP / MFLOPs → MFLOP — το MFLOP, τα MFLOP (ακρωνύμιο χωρίς -s στον πληθυντικό, κατά το FLOP και το GFLOP· el/style.md §5.2)
 - micro-batch → μικρο-παρτίδα — η μικρο-παρτίδα (κατ' αναλογία προς τη μίνι-παρτίδα)
 - microbatch → μικρο-παρτίδα — η μικρο-παρτίδα, οι μικρο-παρτίδες (παράλληλα προς micro-batch και μίνι-παρτίδα)
+- microscaling (low-precision floating point) → μικροκλιμάκωση — η μικροκλιμάκωση
 - midpoint grid → πλέγμα μέσων σημείων — το πλέγμα μέσων σημείων
 - minibatch stochastic gradient descent / minibatch SGD → στοχαστική κατάβαση κλίσης με μίνι-παρτίδες / SGD με μίνι-παρτίδες — ενιαία μορφή με το γλωσσάριο (κατάβαση κλίσης με μίνι-παρτίδες)· όχι «SGD μίνι-παρτίδας/μίνι-παρτίδων»
 - minimal GRU → ελάχιστο GRU — το ελάχιστο GRU (αναφέρεται στην αρχιτεκτονική minGRU)
@@ -855,11 +902,13 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - model card → κάρτα μοντέλου — η κάρτα μοντέλου, οι κάρτες μοντέλων
 - model class → κλάση μοντέλων — η κλάση μοντέλων (διακρίνεται από την «οικογένεια μοντέλων» για model family)
 - model family → οικογένεια μοντέλων — η οικογένεια μοντέλων
+- model FLOPs utilization / MFU / HFU → αξιοποίηση FLOP μοντέλου / MFU / HFU — η MFU, η HFU (θηλυκό, από «αξιοποίηση», ακρωνύμια χωρίς -s· el/style.md §5.2)
 - model soup → σούπα μοντέλων — οι σούπες μοντέλων
 - modular arithmetic / modular addition → αριθμητική modulo / πρόσθεση modulo — αριθμητική modulo, πρόσθεση modulo
 - module (nn.Module) → module — το module, τα modules (όχι μονάδα, που είναι το unit· el/style.md §10.1, §14)
 - modulus (complex number / eigenvalue) → μέτρο — το μέτρο ιδιοτιμής (διακρίνεται από την απόλυτη τιμή = absolute value)
 - MoE → MoE — το MoE, τα MoE (ουδέτερο, από το «μείγμα» / «επίπεδο» / «μοντέλο», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
+- moment (optimizer / Adam) → ροπή — η ροπή, οι ροπές (εκτιμήσεις ροπών του Adam)
 - moment matching → αντιστοίχιση ροπών — η αντιστοίχιση ροπών $\mathbb{E}_{\boldsymbol{\eta}}[\mathbf{T}] = \bar{\mathbf{T}}$
 - monkey saddle → σάγμα πιθήκου — το σάγμα πιθήκου ($x^3 - 3xy^2$)
 - monomial → μονώνυμο — το μονώνυμο
@@ -894,6 +943,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Newton–Schulz iteration → επανάληψη Newton–Schulz — η επανάληψη Newton–Schulz (el/style.md §8)
 - nilpotent → μηδενοδύναμος — μηδενοδύναμος πίνακας, μηδενοδύναμη μετατόπιση
 - no free lunch theorem → θεώρημα «δεν υπάρχει δωρεάν γεύμα» — το θεώρημα «δεν υπάρχει δωρεάν γεύμα» (με επεξήγηση no free lunch theorem στην πρώτη εμφάνιση)
+- no-op → κενή συνάρτηση / κενή κλήση — συνάρτηση ή κλήση χωρίς πράξη
 - noise floor / loss floor → κατώφλι θορύβου / κατώφλι απώλειας — το κατώφλι θορύβου, το κατώφλι απώλειας (ενιαίο σε όλο το κεφάλαιο· όχι «κατώτατο όριο θορύβου»)
 - noise power → ισχύς θορύβου — η ισχύς θορύβου (el/style.md §10.1: power → ισχύς)
 - noise-limited regime → καθεστώς περιορισμού από τον θόρυβο — το καθεστώς περιορισμού από τον θόρυβο
@@ -942,6 +992,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - OOV → OOV — το OOV, τα OOV (ουδέτερο, ακρωνύμιο για token εκτός λεξιλογίου, χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - open-weights (model) → ανοιχτών βαρών — γλωσσικά μοντέλα ανοιχτών βαρών
 - operand → τελεστέος — ο τελεστέος, οι τελεστέοι
+- operator fusion / operation fusion / kernel fusion → συγχώνευση τελεστών / συγχώνευση πράξεων / συγχώνευση kernels — η συγχώνευση τελεστών/πράξεων/kernels (σε συμφωνία με fused → συγχωνευμένος)
 - operator overloading → υπερφόρτωση τελεστών — η υπερφόρτωση τελεστών
 - operator-splitting method → μέθοδος διάσπασης τελεστών — οι μέθοδοι διάσπασης τελεστών
 - optimality certificate → πιστοποιητικό βελτιστότητας — το πιστοποιητικό βελτιστότητας (και πιστοποιητικό κορυφών = vertex certificate)
@@ -964,6 +1015,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - overconfidence / underconfidence → υπερβολική βεβαιότητα / ανεπαρκής βεβαιότητα — μοντέλο με υπερβολική / ανεπαρκή βεβαιότητα
 - overdetermined → υπερκαθορισμένος — υπερκαθορισμένο γραμμικό σύστημα (αντίθετο του υποκαθορισμένος = underdetermined)
 - overhead (computational) → επιβάρυνση — η υπολογιστική επιβάρυνση, επιβάρυνση FLOP
+- overhead-bound → περιορισμένος από την επιβάρυνση — καθεστώς περιορισμένο από την επιβάρυνση (παράλληλα προς περιορισμένος από τον υπολογισμό = compute-bound και περιορισμένος από το εύρος ζώνης = bandwidth-bound· αντίστοιχα host-bound → περιορισμένος από τον κεντρικό υπολογιστή)
+- overlap (communication with compute) → επικάλυψη — η επικάλυψη, ρήμα επικαλύπτω/επικαλύπτομαι
 - overparameterized / overparameterization → υπερπαραμετροποιημένος / υπερπαραμετροποίηση — υπερπαραμετροποιημένο δίκτυο / MLP (και υποπαραμετροποιημένος για underparameterized)
 - override (method) → επαναορισμός / επαναορίζω — ο επαναορισμός μεθόδου υποκλάσης
 - overshoot → υπέρβαση / υπερβαίνω — υπέρβαση της αρχής των αξόνων / του ελαχίστου
@@ -971,7 +1024,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - overwrite → επανεγγράφω / επανεγγραφή — στοχευμένη επανεγγραφή (διακρίνεται από αντικατάσταση = replacement και διαγραφή = erasure)
 - p-RoPE / LongRoPE → p-RoPE / LongRoPE — η p-RoPE, η LongRoPE (θηλυκό, κατ' αναλογία προς η RoPE και η YaRN· el/style.md §5.2)
 - packed sequences / document packing → συσκευασμένες ακολουθίες / συσκευασία εγγράφων — οι συσκευασμένες ακολουθίες, η συσκευασία εγγράφων
+- pageable memory → σελιδοποιήσιμη μνήμη — η σελιδοποιήσιμη μνήμη (αντίθετο της καθηλωμένης μνήμης = pinned memory)
 - paged KV cache → σελιδοποιημένη KV cache — η σελιδοποιημένη KV cache
+- PagedAttention → PagedAttention — το PagedAttention (ουδέτερο, όπως το FlashAttention· el/style.md §5.2)
 - PageRank → PageRank — το PageRank (ουδέτερο, αμετάβλητο· el/style.md §5.2)
 - paired comparison → σύγκριση κατά ζεύγη — η σύγκριση κατά ζεύγη, αξιολόγηση κατά ζεύγη
 - pairwise summation → άθροιση ανά ζεύγη — η άθροιση ανά ζεύγη (και αναγωγή ανά ζεύγη = pairwise reduction)
@@ -997,6 +1052,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - payload → ωφέλιμο φορτίο — το ωφέλιμο φορτίο
 - peak learning rate → μέγιστος ρυθμός μάθησης — ο μέγιστος ρυθμός μάθησης (παράλληλα προς peak memory → μέγιστη μνήμη)
 - peak memory → μέγιστη μνήμη — η μέγιστη μνήμη (μέγιστη ενεργή μνήμη = peak live memory)
+- peer-to-peer / P2P → peer-to-peer / P2P — πρόσβαση peer-to-peer (P2P) (λατινικός προσδιοριστικός όρος μετά το ελληνικό ουσιαστικό· el/style.md §5.3)
 - per-coordinate → ανά συντεταγμένη — μέγεθος βήματος ανά συντεταγμένη, κλιμάκωση ανά συντεταγμένη
 - Perceiver → Perceiver — το Perceiver (ουδέτερο, όνομα αρχιτεκτονικής· el/style.md §5.2)
 - percentage point → ποσοστιαία μονάδα — η ποσοστιαία μονάδα, οι ποσοστιαίες μονάδες
@@ -1028,6 +1084,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - PiSSA / DoRA → PiSSA / DoRA — η PiSSA, η DoRA (θηλυκό, όπως η LoRA· el/style.md §5.2)
 - pivoting (matrix decomposition) → οδήγηση — ανάλυση LU με οδήγηση (καθιερωμένος όρος αριθμητικής γραμμικής άλγεβρας)
 - place value → αξία θέσης — η αξία θέσης (θεσιακή αριθμητική)
+- placeholder (symbolic tracing) → placeholder — το placeholder, τα placeholders (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
 - plain network / plain block → απλό δίκτυο / απλό μπλοκ — δίκτυο ή μπλοκ χωρίς υπολειμματικές παρακάμψεις
 - planar flow → επίπεδη ροή — η επίπεδη ροή (ροή κανονικοποίησης)
 - plateau (optimization / schedule) → οροπέδιο — το οροπέδιο, τα οροπέδια (οροπέδιο ενεργοποίησης, σταθερό οροπέδιο προγράμματος WSD)
@@ -1084,6 +1141,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - probit model → μοντέλο probit — το μοντέλο probit (el/style.md §5.3)
 - Procrustes (problem) → Προκρούστης — πρόβλημα του Προκρούστη (αρχαιοελληνικό όνομα, el/style.md §8)
 - product rule (probability) → κανόνας του γινομένου — ο κανόνας του γινομένου
+- profiling / profiler → ανάλυση προφίλ / εργαλείο ανάλυσης προφίλ — η ανάλυση προφίλ, το προφίλ εκτέλεσης, το εργαλείο ανάλυσης προφίλ (διακρίνεται από performance = επιδόσεις)
 - progress board → πίνακας προόδου — ο πίνακας προόδου (σε πεζό κείμενο· στον κώδικα το `ProgressBoard`)
 - progressive sharpening → προοδευτική όξυνση — η προοδευτική όξυνση (ακολουθεί το sharpness → οξύτητα)
 - projection shortcut → παράκαμψη προβολής — η παράκαμψη προβολής (παράκαμψη με συνέλιξη $1 \times 1$)
@@ -1133,6 +1191,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - realization (probability) → υλοποίηση — η υλοποίηση τυχαίας διαδικασίας ή τυχαίας μεταβλητής
 - rebind / key rebinding (associative memory) → επανασυνδέω / επανασύνδεση κλειδιών — επανασυνδεδεμένο κλειδί (σε συμφωνία με rebinding → επανασύνδεση)
 - rebinding (Python variable) → επανασύνδεση — η επανασύνδεση ονόματος σε νέο buffer (όχι επαναδέσμευση)
+- recomputation / remat → επανυπολογισμός — ο επανυπολογισμός ενεργοποιήσεων (σε αντιδιαστολή με rematerialization → επαναϋλοποίηση)
 - rectangular (matrix) → μη τετραγωνικός — μη τετραγωνικός πίνακας / επίπεδο ($m \neq n$· αποφεύγεται η σύγχυση με τον «ορθογώνιο πίνακα» = orthogonal matrix)
 - rectifying activation → ανορθωτική ενεργοποίηση — οι ανορθωτικές ενεργοποιήσεις / μη γραμμικότητες (ReLU, leaky ReLU, GELU)
 - recurrent cell / cell state → αναδρομικό κελί / κατάσταση κελιού — το αναδρομικό κελί, η κατάσταση κελιού (σε RNN/LSTM/GRU)
@@ -1142,6 +1201,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - refit → επαναπροσαρμογή — η επαναπροσαρμογή παραμέτρων (σε συμφωνία με fit → προσαρμογή)
 - reflect padding → συμπλήρωση με ανάκλαση — η συμπλήρωση με ανάκλαση (επίσης κατοπτρική συμπλήρωση = mirror padding)
 - regime (optimization / scaling) → καθεστώς — το καθεστώς (καθεστώς μικρών/μεγάλων παρτίδων)
+- register (hardware) → καταχωρητής — ο καταχωρητής, οι καταχωρητές εντός chip (με η· διακρίνεται από την καταχώριση παραμέτρων = parameter registration)
 - register / registration (framework parameters) → καταχωρίζω / καταχώριση — καταχώριση παραμέτρων (με ι)
 - registry (module) → μητρώο — το μητρώο, μητρώο θυγατρικών modules (σε συμφωνία με καταχωρίζω / καταχώριση)
 - regression (software bug) → υποχώρηση — η υποχώρηση (διακρίνεται από την παλινδρόμηση = statistical regression)
@@ -1154,6 +1214,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - rematerialization → επαναϋλοποίηση — η επαναϋλοποίηση ενεργοποιήσεων (συνώνυμο του checkpointing ενεργοποιήσεων)
 - reparameterization / reparameterization trick → επαναπαραμετροποίηση / τέχνασμα επαναπαραμετροποίησης — η επαναπαραμετροποίηση, το τέχνασμα επαναπαραμετροποίησης
 - replicate padding → συμπλήρωση με επανάληψη — η συμπλήρωση με επανάληψη
+- replicated (parameters / model) → αντιγραμμένος — αντιγραμμένες παράμετροι (ρήμα: αντιγράφω)
 - repository → αποθετήριο — το αποθετήριο, τα αποθετήρια (αποθετήριο Git / GitHub / Hugging Face)
 - reproducing kernel Hilbert space / RKHS → χώρος Hilbert αναπαράγοντος πυρήνα — χώροι Hilbert αναπαράγοντος πυρήνα (RKHS)
 - reranking / reranker → ανακατάταξη / μοντέλο ανακατάταξης — η ανακατάταξη (σε συστήματα ανάκτησης πληροφορίας)
@@ -1162,6 +1223,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - reshape / reshaping → αλλαγή σχήματος — η αλλαγή σχήματος (el/style.md §9)
 - reshuffle / reshuffling → εκ νέου ανακάτεμα — το εκ νέου ανακάτεμα (με βάση το shuffle → ανακατεύω στο el/style.md §5.4)
 - residual (architecture / skip connection) → υπολειμματικός — υπολειμματικές παρακάμψεις, υπολειμματικά στάδια (διακρίνεται από το υπόλοιπο/κατάλοιπο στη στατιστική και τα γραμμικά συστήματα)
+- residual (JAX VJP saved intermediates) → υπόλοιπο — τα υπόλοιπα VJP (ενδιάμεσες τιμές που αποθηκεύει το jax.vjp για το οπίσθιο πέρασμα)
 - residual (linear system / regression) → υπόλοιπο — το υπόλοιπο (στην παλινδρόμηση και στα γραμμικά συστήματα)
 - residual (residual block difference) → υπόλοιπο — το υπόλοιπο $g(\mathbf{x}) = f(\mathbf{x}) - \mathbf{x}$ (σε συμφωνία με το «υπόλοιπο» στα γραμμικά συστήματα· διακρίνεται από το επίθετο «υπολειμματικός»)
 - residual branch → υπολειμματικός κλάδος — ο υπολειμματικός κλάδος (σε συμφωνία με υπολειμματικό μπλοκ και υπολειμματική ροή)
@@ -1171,6 +1233,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - resolution (image) → ανάλυση — η ανάλυση εικόνας
 - resolvent → επιλύτης — ο επιλύτης $(z\mathbf{I}-\mathbf{A})^{-1}$
 - resumable (checkpoint) → με δυνατότητα συνέχισης — checkpoint με δυνατότητα συνέχισης (όχι «επαναλήψιμος»)
+- reticle limit → όριο φωτομάσκας — το όριο φωτομάσκας
 - retrieval index → ευρετήριο ανάκτησης — το ευρετήριο ανάκτησης (διακρίνεται από index = δείκτης σε πίνακα/ακολουθία)
 - retrieval-augmented generation / RAG → παραγωγή ενισχυμένη με ανάκτηση / RAG — η παραγωγή ενισχυμένη με ανάκτηση (RAG)
 - reverse-over-reverse → ανάστροφη επί ανάστροφης — παράλληλα προς εμπρόσθια επί ανάστροφης (forward-over-reverse)
@@ -1180,15 +1243,18 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - ridge function → συνάρτηση κορυφογραμμής — η συνάρτηση κορυφογραμμής $\psi(\mathbf{w}^\top \mathbf{x})$ (διακρίνεται από την παλινδρόμηση ridge = ridge regression)
 - ridge point (roofline model) → σημείο κορυφογραμμής — το σημείο κορυφογραμμής στο μοντέλο roofline
 - Riemann integrable → ολοκληρώσιμος κατά Riemann — συνάρτηση ολοκληρώσιμη κατά Riemann
+- ring allreduce / star allreduce → allreduce δακτυλίου / allreduce αστέρα — η πράξη allreduce δακτυλίου, η πράξη allreduce αστέρα (θηλυκό, από «πράξη», παράλληλα προς η πράξη allreduce· el/style.md §5.2)
 - river valley (loss landscape) → κοιλάδα ποταμού — τοπίο κοιλάδας ποταμού
 - RMSE / log-RMSE → RMSE / log-RMSE — το RMSE, το log-RMSE (ουδέτερο, κατ' αναλογία με το MSE, χωρίς -s στον πληθυντικό)
 - RNG → RNG — η RNG, οι RNG (θηλυκό, από το «γεννήτρια τυχαίων αριθμών», χωρίς -s στον πληθυντικό, κατά το PRNG· el/style.md §5.2)
 - robust (loss / estimator / statistics) → εύρωστος — εύρωστη απώλεια, εύρωστες εναλλακτικές
 - rollout (RL) → rollout — το rollout, τα rollouts (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
+- roof (roofline model) → οροφή — η οροφή εύρους ζώνης (bandwidth roof), η υπολογιστική οροφή (compute roof)
 - RoPE → RoPE — η RoPE (θηλυκό, από «ενσωμάτωση/κωδικοποίηση θέσης»· el/style.md §5.2)
 - rotation-invariant → αναλλοίωτος ως προς περιστροφές — παράλληλα προς αναλλοίωτος ως προς μετατοπίσεις / μεταθέσεις
 - rotational equilibrium → περιστροφική ισορροπία — η περιστροφική ισορροπία
 - round (parallel scan / gating) → γύρος — παράλληλοι γύροι σάρωσης
+- round trip (memory) → κύκλος ανάγνωσης–εγγραφής — ο κύκλος ανάγνωσης–εγγραφής στην DRAM / μνήμη GPU (παράλληλα προς κύκλος αποθήκευσης–φόρτωσης)
 - round trip (saving / loading) → κύκλος αποθήκευσης–φόρτωσης — ο κύκλος αποθήκευσης–φόρτωσης (με en dash χωρίς κενά)
 - round-to-nearest / round-to-nearest-even → στρογγύλευση στον πλησιέστερο / στρογγύλευση στον πλησιέστερο άρτιο — η στρογγύλευση στον πλησιέστερο (άρτιο) (IEEE 754· σύμφωνο με el/style.md §15)
 - routing → δρομολόγηση — η δρομολόγηση, ρήμα δρομολογώ (δρομολόγηση top-k σε MoE, δρομολόγηση μεταξύ επιπέδων προσοχής)
@@ -1199,6 +1265,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - rowwise / row-wise → κατά γραμμές — softmax κατά γραμμές (κατ' αναλογία προς κατά στοιχείο = elementwise και κανονικοποιημένος κατά στήλες = column-normalized)
 - rule of three (statistics) → κανόνας του τρία — ο κανόνας του τρία
 - rule of thumb → εμπειρικός κανόνας — ο εμπειρικός κανόνας (χαμένων ψηφίων)
+- rung (optimization step) → βαθμίδα — η βαθμίδα βελτιστοποίησης σε μελέτες περίπτωσης (διακρίνεται από το επίπεδο = layer)
 - running average / running mean / running statistics → τρέχουσα μέση τιμή / τρέχοντα στατιστικά — για τρέχουσες μέσες τιμές στον Adam και τρέχοντα στατιστικά του BatchNorm
 - running example → κεντρικό παράδειγμα — το κεντρικό παράδειγμα (και «κεντρικό ολοκλήρωμα» για running integral)
 - running matrix → πίνακας αναφοράς — ο πίνακας αναφοράς (επαναλαμβανόμενο παράδειγμα πίνακα στο κεφάλαιο)
@@ -1225,6 +1292,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - sawtooth wave → πριονωτό κύμα — το πριονωτό κύμα
 - scalar decay / global decay → βαθμωτή απόσβεση / καθολική απόσβεση — η απόσβεση $a_t$
 - scale invariance → αναλλοίωτο στην κλιμάκωση — το αναλλοίωτο στην κλιμάκωση
+- scaling efficiency → αποδοτικότητα κλιμάκωσης — η αποδοτικότητα κλιμάκωσης
 - scaling ladder → σκάλα κλιμάκωσης — η σκάλα κλιμάκωσης (rung → σκαλοπάτι)
 - scatter plot → διάγραμμα διασποράς — το διάγραμμα διασποράς
 - scatter-add → scatter-add — πράξη scatter-add / το scatter-add (αμετάβλητο· el/style.md §5.2, §5.3)
@@ -1241,10 +1309,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - second-order cone program → πρόγραμμα κώνου δεύτερης τάξης — τα προγράμματα κώνου δεύτερης τάξης
 - secret manager / secret store → διαχειριστής μυστικών / χώρος αποθήκευσης μυστικών — για αποθήκευση κλειδιών και tokens API
 - section → ενότητα — η ενότητα (el/style.md §4, §8)
+- sector (GPU memory) → τομέας — ο τομέας, τομείς των 32 bytes
 - seed (automatic differentiation) → σπόρος — ο σπόρος, διάνυσμα σπόρου (παράλληλα προς σπόρος PRNG· διακρίνεται από αρχική τιμή = initial value)
 - seed (PRNG) → σπόρος — ο σπόρος (ακέραιος σπόρος γεννήτριας ψευδοτυχαίων αριθμών· όχι αρχική τιμή, που είναι το initial value)
 - segment (checkpointing) → τμήμα — το τμήμα επιπέδων/μπλοκ (όρια τμημάτων = segment boundaries)
 - selective copying → επιλεκτική αντιγραφή — η επιλεκτική αντιγραφή (συνθετικό κριτήριο αναφοράς)
+- selective recomputation → επιλεκτικός επανυπολογισμός — ο επιλεκτικός επανυπολογισμός
 - self-conjugate → αυτοσυζυγής — αυτοσυζυγής συνάρτηση/ζεύγος
 - self-distillation → αυτοαπόσταξη — η αυτοαπόσταξη (παράλληλα προς απόσταξη = distillation)
 - self-stabilization → αυτοσταθεροποίηση — η αυτοσταθεροποίηση
@@ -1261,6 +1331,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Shampoo → Shampoo — ο Shampoo (αρσενικό, ως όνομα βελτιστοποιητή· el/style.md §5.2)
 - shape inference / infer (shape) → συναγωγή σχήματος / συνάγω — η συναγωγή σχήματος (διακρίνεται από τον συμπερασμό = model inference και τη συμπερασματολογία = statistical inference)
 - shard (dataset file partition) → shard — το shard, τα shards (διακρίνεται από split = υποσύνολο, slice = τμήμα, patch = τεμάχιο)
+- shard (model state partition) → shard — το shard, τα shards (ουδέτερο με αγγλικό πληθυντικό -s, σε συμφωνία με shard συνόλου δεδομένων· διακρίνεται από slice = τμήμα, chunk = κομμάτι)
 - sharding → κατακερματισμός — ο κατακερματισμός (sharding) βαρών, κλίσεων και κατάστασης βελτιστοποιητή
 - sharpening kernel → πυρήνας όξυνσης — ο πυρήνας όξυνσης
 - Sharpness-Aware Minimization / SAM → ελαχιστοποίηση με επίγνωση της οξύτητας / SAM — η ελαχιστοποίηση με επίγνωση της οξύτητας (SAM)
@@ -1271,6 +1342,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - shift operator → τελεστής μετατόπισης — ο τελεστής μετατόπισης $T_v$
 - shift-invariant → αναλλοίωτος ως προς μετατοπίσεις — αναλλοίωτο ως προς μετατοπίσεις (παράλληλα προς αναλλοίωτος ως προς μεταθέσεις)
 - shim (software) → προσαρμογέας συμβατότητας — ο προσαρμογέας συμβατότητας, οι προσαρμογείς συμβατότητας
+- shoreline (silicon die perimeter) → ακτογραμμή — η ακτογραμμή (μεταφορά για την περίμετρο του die)
 - shortcut connection / skip connection → σύνδεση παράκαμψης / παράκαμψη — η σύνδεση παράκαμψης, η παράκαμψη (σε συμφωνία με την ταυτοτική παράκαμψη = identity shortcut)
 - shrinkage factor → παράγοντας συρρίκνωσης — ο παράγοντας συρρίκνωσης $\mu_j / (\mu_j + \lambda)$
 - sigmoid attention → σιγμοειδής προσοχή — η σιγμοειδής προσοχή
@@ -1279,6 +1351,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - signal erosion → διάβρωση σήματος — η διάβρωση σήματος (ρήμα: διαβρώνω)
 - signed area → προσημασμένο εμβαδόν — το προσημασμένο εμβαδόν
 - signed length / signed distance → προσημασμένο μήκος / προσημασμένη απόσταση — το προσημασμένο μήκος, η προσημασμένη απόσταση
+- significand (floating point) → σημαντικό — το σημαντικό (παράλληλα προς mantissa → σημαντικό)
 - SiLU → SiLU — η SiLU (συνάρτηση ενεργοποίησης)
 - similar (matrices) / similarity invariant / similarity invariance → όμοιος / αναλλοίωτο ομοιότητας — όμοιοι πίνακες, τα αναλλοίωτα ομοιότητας, το αναλλοίωτο ομοιότητας
 - similarity kernel → πυρήνας ομοιότητας — ο πυρήνας ομοιότητας $K(\mathbf{q}, \mathbf{k})$ (διακρίνεται από τον πυρήνα συνέλιξης = convolutional kernel)
@@ -1382,6 +1455,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - straight-through estimator / STE → εκτιμητής απευθείας διέλευσης / STE — ο εκτιμητής απευθείας διέλευσης (με επεξήγηση straight-through estimator στην πρώτη εμφάνιση· σε συμφωνία με το όρος απευθείας διέλευσης = feedthrough term)
 - streaming cache → κρυφή μνήμη συνεχούς ροής — η κρυφή μνήμη συνεχούς ροής (κυλιόμενο παράθυρο + καταβόθρες προσοχής)
 - streaming data → δεδομένα συνεχούς ροής — τα δεδομένα συνεχούς ροής (παράλληλα προς κρυφή μνήμη συνεχούς ροής = streaming cache)
+- streaming multiprocessor / SM → πολυεπεξεργαστής ροής / SM — ο πολυεπεξεργαστής ροής, ο SM, οι SM (αρσενικό, ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - stretch factor → παράγοντας επιμήκυνσης — ο τοπικός παράγοντας επιμήκυνσης $du/dx$
 - strict saddle point → αυστηρό σαγματικό σημείο — το αυστηρό σαγματικό σημείο
 - strictly diagonally dominant → αυστηρά διαγωνίως κυρίαρχος — αυστηρά διαγωνίως κυρίαρχος πίνακας
@@ -1390,6 +1464,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - string reversal → αντιστροφή συμβολοσειρών — η αντιστροφή συμβολοσειρών (συνθετικό κριτήριο αναφοράς)
 - stripe (score matrix) → λωρίδα — η λωρίδα βαθμολογιών $n \times c$
 - strong growth condition → συνθήκη ισχυρής αύξησης — η συνθήκη ισχυρής αύξησης (στη στοχαστική βελτιστοποίηση)
+- strong scaling / weak scaling → ισχυρή κλιμάκωση / ασθενής κλιμάκωση — η ισχυρή κλιμάκωση, η ασθενής κλιμάκωση
 - structural induction → δομική επαγωγή — η δομική επαγωγή
 - structural re-parameterization → δομική επαναπαραμετροποίηση — η δομική επαναπαραμετροποίηση (RepVGG· σε συμφωνία με reparameterization → επαναπαραμετροποίηση)
 - structured preconditioners → δομημένοι προρρυθμιστές — οι δομημένοι προρρυθμιστές (K-FAC, Shampoo, Muon)
@@ -1463,6 +1538,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - time series → χρονοσειρά — οι χρονοσειρές
 - time to first token / TTFT → χρόνος έως το πρώτο token / TTFT — ο χρόνος έως το πρώτο token, ο TTFT
 - time-optimal → χρονικά βέλτιστος — χρονικά βέλτιστο μέγεθος παρτίδας (παράλληλα προς υπολογιστικά βέλτιστος = compute-optimal)
+- time-to-target-loss → χρόνος επίτευξης απώλειας-στόχου — ο χρόνος επίτευξης απώλειας-στόχου
 - timescale / multi-timescale → χρονική κλίμακα / πολλών χρονικών κλιμάκων — η χρονική κλίμακα, αρχικοποίηση πολλών χρονικών κλιμάκων
 - Toeplitz matrix → πίνακας Toeplitz — ο πίνακας Toeplitz
 - token collapse → κατάρρευση tokens — η κατάρρευση tokens (σε βαθιές στοίβες post-norm)
@@ -1479,6 +1555,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - top-p (sampling) → top-p — δειγματοληψία top-p (nucleus) (διατηρείται σε λατινική γραφή, παράλληλα προς top-k)
 - topological order → τοπολογική διάταξη — η τοπολογική διάταξη (και «αντίστροφη τοπολογική διάταξη» για reverse topological order)
 - trace (execution trace) → ίχνος εκτέλεσης / ιχνηλατώ — ιχνηλάτηση πράξεων (διαφορετικό από το ίχνος πίνακα)
+- trace (PCB / board trace) → διαδρομή πλακέτας — οι διαδρομές πλακέτας / διαδρομές PCB (διακρίνεται από το ίχνος πίνακα και το ίχνος εκτέλεσης)
 - traceback / stack trace → ίχνος στοίβας — το ίχνος στοίβας
 - tracer (JAX) → ιχνηλάτης — ο ιχνηλάτης, οι ιχνηλάτες (σε συμφωνία με ιχνηλατώ / ιχνηλάτηση)
 - Tracker (d2l.Tracker) → Tracker — ο d2l.Tracker (αρσενικό, όπως ο d2l.Trainer· el/style.md §15)
@@ -1561,6 +1638,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - wall time → πραγματικός χρόνος — ο πραγματικός χρόνος εκτέλεσης (όπως wall-clock time)
 - wall-clock time → πραγματικός χρόνος — ο πραγματικός χρόνος εκτέλεσης
 - warm restart → θερμή επανεκκίνηση — οι θερμές επανεκκινήσεις (SGDR)
+- warm-up (benchmarking) → προθέρμανση — κλήσεις προθέρμανσης, επαναλήψεις προθέρμανσης, προθερμαίνω τη συσκευή
 - warmup–stable–decay / WSD → προθέρμανση–σταθερή φάση–μείωση / WSD — το πρόγραμμα WSD (ουδέτερο, από το «πρόγραμμα»)
 - warp (GPU) → warp — το warp, τα warps (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
 - water-filling → πλήρωση νερού — η πλήρωση νερού, κατανομή ισχύος με πλήρωση νερού (glossed «water-filling» στην πρώτη εμφάνιση)
@@ -1589,193 +1667,21 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - workload → φόρτος εργασίας — ο φόρτος εργασίας, οι φόρτοι εργασίας
 - workstation → σταθμός εργασίας — ο σταθμός εργασίας
 - world size → world size — το world size (συνολικό πλήθος διεργασιών/ranks στην κατανεμημένη εκπαίδευση)
+- wrapper (generated code) → κώδικας περιτύλιξης — ο κώδικας περιτύλιξης
 - write / write vector / read vector → εγγραφή / διάνυσμα εγγραφής / διάνυσμα ανάγνωσης — το διάνυσμα εγγραφής $\mathbf{B}_t$, το διάνυσμα ανάγνωσης $\mathbf{C}_t$
 - write strength → ισχύς εγγραφής — η ισχύς εγγραφής $\beta_t$
 - WY representation → αναπαράσταση WY — η αναπαράσταση WY
 - Xavier initialization → αρχικοποίηση Xavier — η αρχικοποίηση Xavier (παράλληλα προς αρχικοποίηση He = He initialization)
+- XLA / Inductor → XLA / Inductor — το XLA, το Inductor (ουδέτερα, ως μεταγλωττιστές/συστήματα βιβλιοθηκών· el/style.md §5.2)
 - YaRN → YaRN — η YaRN (θηλυκό, από «μέθοδος/επέκταση», κατ' αναλογία προς η RoPE και η ALiBi· el/style.md §5.2)
 - z-score → z-score — το z-score, τα z-scores (τυποποίηση z-score)
+- ZeRO / ZeRO-Offload / ZeRO-Infinity → ZeRO / ZeRO-Offload / ZeRO-Infinity — το ZeRO, το ZeRO-Offload, το ZeRO-Infinity (ουδέτερα, ως συστήματα/μέθοδοι· «Στάδιο 1/2/3 του ZeRO»· el/style.md §5.2)
 - zero-ablation / mean ablation → μηδενική απαλοιφή / απαλοιφή μέσης τιμής — παράλληλα προς απαλοιφή κεφαλών = head ablation
 - zero-extension → μηδενική επέκταση — ορισμός ολοκληρώματος σε μη ορθογώνιο πεδίο $D$ με μηδενική επέκταση
 - zero-one error → σφάλμα μηδέν–ένα — το σφάλμα μηδέν–ένα
 - zero-order hold / ZOH → συγκράτηση μηδενικής τάξης / ZOH — η συγκράτηση μηδενικής τάξης, η ZOH (θηλυκό· απόσβεση ZOH, ενημέρωση ZOH)
 - zero-shot → zero-shot — μεταφορά zero-shot (λατινικός προσδιοριστικός όρος μετά το ουσιαστικό· el/style.md §5.3)
 <!-- l10n:lexicon-end -->
-
-## chapter_computational-performance/index.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
-
-- computational performance → υπολογιστικές επιδόσεις — οι υπολογιστικές επιδόσεις (τίτλος κεφαλαίου, σε συμφωνία με performance → οι επιδόσεις για κώδικα/υλικό στο el/style.md §10.1· «μοντέλο επιδόσεων» για performance model)
-- CUDA graph → γράφος CUDA — ο γράφος CUDA, οι γράφοι CUDA (el/style.md §5.3)
-- DRAM → DRAM — η DRAM (θηλυκό, από «μνήμη», παράλληλα προς η HBM και η SRAM· el/style.md §5.2)
-- floor (performance time model) → κατώφλι — το κατώφλι χρόνου, μοντέλο χρόνου τριών κατωφλίων (παράλληλα προς memory floor → κατώφλι μνήμης και step floor → κατώφλι βημάτων)
-- host dispatch / host launch → αποστολή από τον κεντρικό υπολογιστή / εκκίνηση από τον κεντρικό υπολογιστή — αποστολή (dispatch) και εκκίνηση (launch) kernels από τον κεντρικό υπολογιστή (host)
-- operator fusion / fusion → συγχώνευση τελεστών / συγχώνευση — η συγχώνευση τελεστών (σε συμφωνία με fused → συγχωνευμένος)
-- profiling / profile (performance) → ανάλυση προφίλ / προφίλ — η ανάλυση προφίλ, το προφίλ εκτέλεσης (διακρίνεται από performance = επιδόσεις)
-- register (hardware) → καταχωρητής — ο καταχωρητής, οι καταχωρητές εντός chip (με η, διακρίνεται από καταχώριση = registration)
-- roof (roofline model) → οροφή — η οροφή εύρους ζώνης (bandwidth roof), η οροφή υπολογισμού (compute roof)
-- SM → SM — ο SM, οι SM (αρσενικό, από «πολυεπεξεργαστής συνεχούς ροής», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
-
-## chapter_computational-performance/multiple-gpus.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
-
-- broadcast (collective communication) → broadcast — το broadcast (συλλογική πράξη διανομής αρχικών παραμέτρων· ουδέτερο, αμετάβλητο, el/style.md §5.2)
-- ring allreduce → allreduce δακτυλίου — το allreduce δακτυλίου
-- star allreduce → allreduce αστέρα — το allreduce αστέρα
-- hub (network topology) → κεντρικός κόμβος — ο κεντρικός κόμβος σε τοπολογία αστέρα
-- mesh (device mesh) → πλέγμα — το πλέγμα συσκευών στο JAX (διακρίνεται από τη λεπτότητα = mesh of a partition)
-- bus bandwidth → εύρος ζώνης διαύλου — το εύρος ζώνης διαύλου (το αντίστροφο του $\beta_{\textrm{link}}$)
-- strong scaling / weak scaling → ισχυρή κλιμάκωση / ασθενής κλιμάκωση — η ισχυρή και η ασθενής κλιμάκωση σε εκπαίδευση πολλαπλών GPU
-
-## chapter_computational-performance/memory-precision.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
-
-- global batch → καθολική παρτίδα — η καθολική παρτίδα (συνολική παρτίδα εκπαίδευσης, αντίθετο της μικρο-παρτίδας)
-- master weights / master state (mixed precision) → κύρια βάρη / κύρια κατάσταση — τα κύρια βάρη / η κύρια κατάσταση σε fp32 στην εκπαίδευση μικτής ακρίβειας
-- residual (JAX VJP saved intermediates) → υπόλοιπο — τα υπόλοιπα VJP (ενδιάμεσες τιμές που αποθηκεύει το jax.vjp για το οπίσθιο πέρασμα)
-- XLA → XLA — το XLA (ουδέτερο, αμετάβλητο· el/style.md §5.2)
-- FFN → FFN — το FFN (ουδέτερο, από το «δίκτυο», ακρωνύμιο χωρίς -s· el/style.md §5.2)
-
-## chapter_computational-performance/performance-model.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
-
-- roof (roofline model) → οροφή — η υπολογιστική οροφή (compute roof), η οροφή εύρους ζώνης (bandwidth roof)
-- barrier (GPU synchronization) → φραγμός — ο φραγμός συσκευής (device barrier), φραγμός κεντρικού υπολογιστή–συσκευής
-- warm-up (benchmarking) → προθέρμανση — κλήσεις προθέρμανσης, επαναλήψεις προθέρμανσης, προθερμαίνω τη συσκευή
-- wall clock / wall-clock time → ρολόι πραγματικού χρόνου / πραγματικός χρόνος — διακρίνεται από τον χρόνο εκτέλεσης στη συσκευή
-- dispatch (GPU / host) → αποστολή — η αποστολή εργασιών στην GPU, χρόνος αποστολής από τον κεντρικό υπολογιστή (παράλληλα προς dispatch για MoE tokens)
-- DRAM → DRAM — η DRAM (θηλυκό, από «μνήμη», όπως HBM και SRAM· el/style.md §5.2)
-- benchmarking → μέτρηση επιδόσεων — η διαδικασία χρονομέτρησης/αξιολόγησης επιδόσεων (διακρίνεται από κριτήριο αναφοράς = benchmark ως δοκιμή/πρότυπο)
-- d2l.Benchmark → το d2l.Benchmark — ουδέτερο (παράλληλα προς το d2l.Module και το d2l.ProgressBoard)
-
-## chapter_computational-performance/multi-gpu-practice.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
-
-- bucket (gradient / DDP) → κάδος — ο κάδος, οι κάδοι (ομαδοποίηση κλίσεων σε κάδους, μοντέλο κάδων = bucket model)
-- bucketing (gradients / DDP) → ομαδοποίηση σε κάδους — η ομαδοποίηση κλίσεων σε κάδους (διακρίνεται από bucketing παρτίδων μήκους = ομαδοποίηση παρτίδων)
-- bus bandwidth → εύρος ζώνης διαύλου — το εύρος ζώνης διαύλου
-- contention (hardware / SM) → ανταγωνισμός — ο ανταγωνισμός για τους SM, ο ανταγωνισμός πόρων
-- DDP / NCCL / XLA → DDP / NCCL / XLA — το DDP, το NCCL, το XLA (ουδέτερα, ονόματα βιβλιοθηκών/εργαλείων· el/style.md §5.2)
-- deadlock → αδιέξοδο — οδηγεί σε αδιέξοδο
-- device mesh / mesh (distributed devices) → πλέγμα συσκευών / πλέγμα — το πλέγμα συσκευών (διακρίνεται από τη λεπτότητα διαμέρισης σε ολοκληρώματα)
-- exposed communication → εκτεθειμένη επικοινωνία — η εκτεθειμένη επικοινωνία (που δεν καλύπτεται από επικάλυψη)
-- overlap (communication with compute) → επικάλυψη — η επικάλυψη, ρήμα επικαλύπτω/επικαλύπτομαι
-- peer-to-peer (P2P) → peer-to-peer (P2P) — πρόσβαση peer-to-peer (λατινικός προσδιοριστικός όρος μετά το ελληνικό ουσιαστικό· el/style.md §5.3)
-- replicated (parameters / model) → αντιγραμμένος — αντιγραμμένες παράμετροι (ρήμα: αντιγράφω)
-- scaling efficiency → αποδοτικότητα κλιμάκωσης — η αποδοτικότητα κλιμάκωσης
-- streaming multiprocessor (SM) → πολυεπεξεργαστής ροής (SM) — ο SM, οι SM (αρσενικό, ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
-- strong scaling → ισχυρή κλιμάκωση — η ισχυρή κλιμάκωση
-- weak scaling → ασθενής κλιμάκωση — η ασθενής κλιμάκωση
-
-## chapter_computational-performance/hardware.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
-
-- die (silicon die) → die — το die, τα dies, εντός die / εκτός die, die πυριτίου (διακρίνεται από το πλακίδιο = tile και το chip· el/style.md §5.2)
-- DRAM / GDDR6X / GDDR7 / HBM3 / HBM3e / RAM → DRAM / GDDR6X / GDDR7 / HBM3 / HBM3e / RAM — η DRAM, η GDDR6X, η HBM3e, η RAM (θηλυκό, από «μνήμη», παράλληλα προς η HBM / η SRAM· el/style.md §5.2)
-- interposer (silicon interposer) → interposer — ο interposer, ο interposer πυριτίου (el/style.md §5.2)
-- microscaling (low-precision floating point) → μικροκλιμάκωση — η μικροκλιμάκωση
-- register (hardware) → καταχωρητής — ο καταχωρητής, οι καταχωρητές (διακρίνεται από την καταχώριση παραμέτρων = parameter registration)
-- reticle limit → όριο φωτομάσκας — το όριο φωτομάσκας (με επεξήγηση reticle limit στην πρώτη εμφάνιση)
-- sector (GPU memory) → τομέας — ο τομέας, τομείς των 32 bytes (με επεξήγηση sectors στην πρώτη εμφάνιση)
-- shoreline (silicon die perimeter) → ακτογραμμή — η ακτογραμμή (με επεξήγηση shoreline στην πρώτη εμφάνιση· μεταφορά για την περίμετρο του die όπου τοποθετούνται οι ακροδέκτες I/O)
-- SM / streaming multiprocessor → SM / πολυεπεξεργαστής ροής — ο SM, οι SM (αρσενικό, χωρίς -s στον πληθυντικό· el/style.md §5.2)
-- trace (PCB / board trace) → διαδρομή πλακέτας — οι διαδρομές πλακέτας / διαδρομές PCB (διακρίνεται από το ίχνος πίνακα = matrix trace και το ίχνος εκτέλεσης = execution trace)
-
-## chapter_computational-performance/sharding.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
-
-- DDP → DDP — ο DDP (αρσενικό, από «παραλληλισμός»· ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
-- FSDP → FSDP — ο FSDP (αρσενικό, από «παραλληλισμός»· πλήρως κατακερματισμένος παραλληλισμός δεδομένων = Fully Sharded Data Parallelism)
-- ZeRO → ZeRO — ο ZeRO (αρσενικό, από «βελτιστοποιητής»· «Στάδιο 1/2/3 του ZeRO» για ZeRO Stage 1/2/3)
-- shard (model state partition) → shard — το shard, τα shards (ουδέτερο με αγγλικό πληθυντικό -s, σε συμφωνία με dataset shard· διακρίνεται από slice = τμήμα, chunk = κομμάτι)
-- all-to-all → all-to-all — η πράξη all-to-all (θηλυκό, από «συλλογική πράξη», όπως η allreduce, η all-gather, η reduce-scatter)
-- ring allreduce → ring allreduce — η ring allreduce / η πράξη ring allreduce (θηλυκό, από «πράξη»)
-- bucket (gradient / DDP) → κάδος — ο κάδος, οι κάδοι (κάδος κλίσεων, reduce-scatter ανά κάδο)
-- bus bandwidth → εύρος ζώνης διαύλου — το εύρος ζώνης διαύλου
-- moment (optimizer / Adam) → ροπή — η ροπή, οι ροπές (εκτιμήσεις ροπών του Adam)
-
-## chapter_computational-performance/compilation.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
-
-- compilation / compile / compiler → μεταγλώττιση / μεταγλωττίζω / μεταγλωττιστής — και επαναμεταγλώττιση (recompilation)
-- graph capture → καταγραφή γράφου — η καταγραφή γράφου (διακρίνεται από την ιχνηλάτηση = tracing)
-- operation fusion / operator fusion → συγχώνευση πράξεων / συγχώνευση τελεστών — σε συμφωνία με συγχωνευμένος (fused)
-- kernel replay → επανάληψη εκτέλεσης kernels — και επανάληψη εκτέλεσης γράφων CUDA (CUDA graph replay)
-- overhead-bound → περιορισμένος από το επιπρόσθετο κόστος — παράλληλα προς περιορισμένος από τον υπολογισμό (compute-bound) και περιορισμένος από το εύρος ζώνης (bandwidth-bound)
-- placeholder (symbolic tracing) → placeholder — το placeholder, τα placeholders (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
-- guard (compiler) → φύλακας — ο φύλακας, οι φύλακες (έλεγχοι σχήματος/dtype στο TorchDynamo· διακρίνεται από τη δικλίδα ασφαλείας στο gradient clipping)
-- graph break → διακοπή γράφου — η διακοπή γράφου, οι διακοπές γράφου
-- branch (control flow) → διακλάδωση / κλάδος — η διακλάδωση για τη δομή ελέγχου, ο κλάδος για καθεμία από τις εκτελούμενες διαδρομές
-- lowering (compiler) → μετατροπή σε χαμηλότερο επίπεδο — και μετατροπή χαμηλού επιπέδου σε τίτλους διαφανειών
-- register (hardware) → καταχωρητής — ο καταχωρητής, οι καταχωρητές (με η· διακρίνεται από καταχωρίζω = register parameters)
-- DRAM → DRAM — η DRAM (θηλυκό, από «μνήμη», όπως η HBM και η SRAM· el/style.md §5.2)
-- CUDA graph → γράφος CUDA — ο γράφος CUDA, οι γράφοι CUDA
-- bytecode → bytecode — το bytecode (ουδέτερο, αμετάβλητο· el/style.md §5.2)
-- jaxpr → jaxpr — το jaxpr (ουδέτερο, αμετάβλητο· el/style.md §5.2)
-- round trip (memory) → κύκλος ανάγνωσης–εγγραφής — ο κύκλος ανάγνωσης–εγγραφής στην DRAM / μνήμη GPU (παράλληλα προς κύκλος αποθήκευσης–φόρτωσης)
-
-## chapter_computational-performance/further-reading.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
-
-- profiler → αναλυτής επιδόσεων — ο αναλυτής επιδόσεων (profiler στην πρώτη εμφάνιση)
-- offloading (memory) → εκφόρτωση — η εκφόρτωση (offloading) στη μνήμη του κεντρικού υπολογιστή ή στον δίσκο
-- device mesh → πλέγμα συσκευών — το πλέγμα συσκευών (device mesh· διακρίνεται από τη λεπτότητα = mesh διαμέρισης)
-- autotuning → αυτόματος συντονισμός — ο αυτόματος συντονισμός (autotuning)
-- ZeRO / ZeRO-Offload / ZeRO-Infinity → ZeRO / ZeRO-Offload / ZeRO-Infinity — το ZeRO, το ZeRO-Offload, το ZeRO-Infinity (ουδέτερο, ως συστήματα/μέθοδοι· el/style.md §5.2)
-- MFU / HFU → MFU / HFU — η MFU, η HFU (θηλυκό, από «αξιοποίηση»· el/style.md §5.2)
-- PagedAttention → PagedAttention — το PagedAttention (ουδέτερο, όπως το FlashAttention· el/style.md §5.2)
-
-## chapter_computational-performance/fast-transformer.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
-
-- rung (optimization step) → βαθμίδα — η βαθμίδα βελτιστοποίησης σε διαφάνειες/κείμενο (διακρίνεται από το επίπεδο = layer)
-- host dispatch → αποστολή από τον κεντρικό υπολογιστή — η αποστολή εντολών/kernels από τον κεντρικό υπολογιστή προς τη συσκευή
-- CUDA graph → γράφημα CUDA — το γράφημα CUDA, τα γραφήματα CUDA (επανάληψη γραφημάτων CUDA = CUDA graph replay)
-- remat / recomputation (activation checkpointing) → επανυπολογισμός — ο επανυπολογισμός ενεργοποιήσεων
-- XLA / Inductor → XLA / Inductor — ο XLA, ο Inductor (αρσενικό, από «μεταγλωττιστής»· el/style.md §5.2)
-- no-op → κενή συνάρτηση / κενή κλήση — συνάρτηση ή κλήση χωρίς πράξη (no-op)
-- cast (dtype) → μετατροπή τύπου / μετατρέπω — μετατροπές fp32/bf16
-- amortize → αποσβένω / απόσβεση — απόσβεση σταθερού κόστους ανά βήμα
-- baseline (configuration / step) → βάση αναφοράς — η βάση αναφοράς (διαμόρφωση ή βήμα αναφοράς· συμπληρώνει το μοντέλο αναφοράς = baseline model)
-
-## chapter_computational-performance/memory-precision.md#u02 (gemini gemini-4-neon (high), 2026-11-28)
-
-- selective recomputation → επιλεκτικός επανυπολογισμός — ο επιλεκτικός επανυπολογισμός (checkpointing που διατηρεί εξόδους πολλαπλασιασμού πινάκων και επανυπολογίζει πράξεις κατά στοιχείο)
-- significand (floating point) → σημαντικό — το σημαντικό (π.χ. στρογγύλευση σημαντικού 8 bit· σε συμφωνία με el/style.md §15)
-- ALU → ALU — η ALU, οι ALU (θηλυκό, από «αριθμητική-λογική μονάδα», ακρωνύμιο χωρίς -s· el/style.md §5.2)
-
-## chapter_computational-performance/sharding.md#u02 (gemini gemini-4-neon (high), 2026-11-28)
-
-- buffer donation / donate (JAX/XLA) → παραχώρηση buffers / παραχωρώ — η παραχώρηση buffers (donate) για επιτόπου επαναχρησιμοποίηση μνήμης
-- global step → καθολικό βήμα — το καθολικό βήμα (μετά τη συσσώρευση κλίσεων όλων των μικρο-παρτίδων, παράλληλα προς καθολική παρτίδα = global batch)
-- column-wise / colwise → κατά στήλες — διαχωρισμός κατά στήλες (παράλληλα προς κατά γραμμές = row-wise)
-- intra-node → εντός κόμβου — τομείς NVLink εντός κόμβου
-
-## chapter_computational-performance/performance-model.md#u02 (gemini gemini-4-neon (high), 2026-11-28)
-
-- overhead-bound → περιορισμένος από την επιβάρυνση — καθεστώς περιορισμένο από την επιβάρυνση (παράλληλα προς περιορισμένος από τον υπολογισμό = compute-bound και περιορισμένος από το εύρος ζώνης = bandwidth-bound)
-- kernel fusion → συγχώνευση kernels — η συγχώνευση kernels (παράλληλα προς συγχώνευση τελεστών = operator fusion)
-- profiler → εργαλείο ανάλυσης προφίλ — το εργαλείο ανάλυσης προφίλ (με επεξήγηση profiler στην πρώτη εμφάνιση, παράλληλα προς ανάλυση προφίλ = profiling)
-- recomputation → επανυπολογισμός — ο επανυπολογισμός αντί για αποθήκευση
-
-## chapter_computational-performance/multiple-gpus.md#u02 (gemini gemini-4-neon (high), 2026-11-28)
-
-- bucket (gradient bucketing) → κάδος — ο κάδος, οι κάδοι κλίσεων (ομαδοποίηση μικρών κλίσεων σε κάδους)
-- launcher (host kernel dispatch) → εκκινητής — ο εκκινητής του κεντρικού υπολογιστή, μοντέλο ενός εκκινητή (single-launcher model)
-- overhead-bound → περιορισμένος από την επιβάρυνση — βήμα περιορισμένο από την επιβάρυνση (αντίστοιχα host-bound → περιορισμένος από τον κεντρικό υπολογιστή)
-- gradient fusion → συγχώνευση κλίσεων — η συγχώνευση κλίσεων (παράλληλα προς operator fusion → συγχώνευση τελεστών)
-
-## chapter_computational-performance/hardware.md#u02 (gemini gemini-4-neon (high), 2026-11-28)
-
-- fp4 → fp4 — το fp4 (ουδέτερο, αμετάβλητο, όπως fp32/bf16/fp16/fp8· el/style.md §5.2)
-- latency-bound → περιορισμένος από την καθυστέρηση — παράλληλα προς περιορισμένος από το εύρος ζώνης (bandwidth-bound) και περιορισμένος από τον υπολογισμό (compute-bound)
-- memory sweep time / sweep time → χρόνος σάρωσης μνήμης / χρόνος σάρωσης — ο χρόνος σάρωσης $C/\beta$
-- pageable memory → σελιδοποιήσιμη μνήμη — η σελιδοποιήσιμη μνήμη (αντίθετο της καθηλωμένης μνήμης = pinned memory)
-
-## chapter_computational-performance/memory-precision.md#u03 (gemini gemini-4-neon (high), 2026-11-28)
-
-- buffer donation (JAX) → παραχώρηση buffer — η παραχώρηση buffer (με `donate_argnums` στο JAX)
-
-## chapter_computational-performance/compilation.md#u02 (gemini gemini-4-neon (high), 2026-11-28)
-
-- command buffer (XLA) → buffer εντολών — ο buffer εντολών XLA, οι buffers εντολών XLA (αρσενικό, σε συμφωνία με buffer → ο buffer)
-- wrapper (generated code) → κώδικας περιτύλιξης — ο κώδικας περιτύλιξης που παράγει το Inductor
-- JIT / jitted (JAX) → JIT / μεταγλωττισμένος με JIT — «μεταγλωττίζω με JIT» για το ρήμα jit, «χωρίς JIT» για un-jitted (αποφεύγονται αγγλικές ρίζες με ελληνικές καταλήξεις· el/style.md §5.4)
-
-## chapter_computational-performance/fast-transformer.md#u02 (gemini gemini-4-neon (high), 2026-11-28)
-
-- model FLOPs utilization (MFU) → αξιοποίηση FLOP μοντέλου (MFU) — η MFU (θηλυκό, από «αξιοποίηση»)
-- time-to-target-loss → χρόνος επίτευξης απώλειας-στόχου — σε συμφωνία με την ενότητα περαιτέρω μελέτης του κεφαλαίου
 
 ## chapter_mdl-probability-statistics/index.md#u01 (gemini gemini-4-neon (high), 2026-11-28)
 
@@ -2102,3 +2008,70 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Gaussianity → γκαουσιανότητα — η γκαουσιανότητα (και από κοινού γκαουσιανότητα = joint Gaussianity)
 - bag-of-words → σάκος λέξεων — ιστογράμματα σάκου λέξεων
 - eigen-factor → παράγοντας ιδιοδιανυσμάτων — ο παράγοντας ιδιοδιανυσμάτων $\mathbf V\operatorname{diag}(\sqrt{\gamma_1},\dots,\sqrt{\gamma_d})$
+
+## chapter_mdl-probability-statistics/mdl-maximum-likelihood.md#u03 (gemini gemini-4-neon (high), 2026-11-28)
+
+- Fisher scoring → Fisher scoring — το Fisher scoring, βήματα Fisher scoring (αμετάφραστο, σε συμφωνία με score → το score στο el/style.md §10.1)
+- sandwich covariance / variance (Huber–White) → συνδιακύμανση sandwich / διακύμανση sandwich — συνδιακύμανση sandwich των Huber–White, τύπος «sandwich» (διακρίνεται από sandwich (bound) → αμφίπλευρο φράγμα)
+- pseudo-count → ψευδομέτρηση — η ψευδομέτρηση, οι ψευδομετρήσεις
+- Laplace's rule of succession → κανόνας διαδοχής του Laplace — ο κανόνας διαδοχής του Laplace
+- regularity conditions → συνθήκες κανονικότητας — οι συνθήκες κανονικότητας
+- information identity → ταυτότητα πληροφορίας — η ταυτότητα πληροφορίας
+- asymptotically efficient → ασυμπτωτικά αποδοτικός — ασυμπτωτική αποδοτικότητα (asymptotic efficiency)
+- add-one smoothing → εξομάλυνση προσθήκης μονάδας — η εξομάλυνση προσθήκης μονάδας (παράλληλα προς εξομάλυνση Laplace προσθήκης μονάδας)
+
+## chapter_mdl-probability-statistics/mdl-naive-bayes.md#u03 (gemini gemini-4-neon (high), 2026-11-28)
+
+- binarize / binarization → δυαδικοποιώ / δυαδικοποίηση — δυαδικοποίηση εικόνων του Fashion-MNIST
+- float32 / float64 → float32 / float64 — ουδέτερο (το float32, το float64, παράλληλα προς fp32/fp64· el/style.md §5.2)
+- ink fraction → κλάσμα μελανιού — το κλάσμα μελανιού (ποσοστό εικονοστοιχείων με μελάνι)
+- sneakers (Fashion-MNIST) → αθλητικά παπούτσια — τα αθλητικά παπούτσια (παράλληλα προς μπλουζάκι, παντελόνι, πουκάμισο, πουλόβερ, παλτό, σανδάλια, τσάντες)
+
+## chapter_mdl-probability-statistics/mdl-bayesian-computation.md#u03 (gemini gemini-4-neon (high), 2026-11-28)
+
+- integrated autocorrelation time → ολοκληρωμένος χρόνος αυτοσυσχέτισης — ο ολοκληρωμένος χρόνος αυτοσυσχέτισης $\kappa$ (με επεξήγηση integrated autocorrelation time στην πρώτη εμφάνιση)
+- mass-covering (KL divergence) → κάλυψη μάζας — ποινή κάλυψης μάζας (εμπρόσθια KL)
+- mode-seeking (KL divergence) → αναζήτηση κορυφής — ποινή αναζήτησης κορυφής (αντίστροφη KL)
+- Monte Carlo standard error (MCSE) → τυπικό σφάλμα Monte Carlo (MCSE) — το τυπικό σφάλμα Monte Carlo, το MCSE (ουδέτερο, από «σφάλμα»· el/style.md §5.2)
+- preconditioned (MCMC / optimization) → προρυθμισμένος — προρυθμισμένος Metropolis
+- reverse KL divergence → αντίστροφη απόκλιση KL — παράλληλα προς εμπρόσθια απόκλιση KL (forward KL divergence)
+- split R-hat → διαχωρισμένο $\widehat R$ — το διαχωρισμένο $\widehat R$ (σε συμφωνία με διαχωρισμός = splitting· el/decisions.md)
+- trace plot → διάγραμμα ίχνους — το διάγραμμα ίχνους αλυσίδας Markov (με επεξήγηση trace plot στην πρώτη εμφάνιση)
+- transition rule → κανόνας μετάβασης — ο κανόνας μετάβασης $T(\boldsymbol\theta'\mid\boldsymbol\theta)$ (με επεξήγηση transition rule στην πρώτη εμφάνιση)
+- zero-forcing (KL divergence) → επιβολή μηδενισμού — ποινή επιβολής μηδενισμού (αντίστροφη KL)
+
+## chapter_mdl-probability-statistics/mdl-generalization-bounds.md#u03 (gemini gemini-4-neon (high), 2026-11-28)
+
+- capacity product → γινόμενο χωρητικότητας — το γινόμενο χωρητικότητας $\|\mathbf w\|\cdot\max_i\|\boldsymbol\phi(\mathbf x_i)\|/\sqrt n$
+- effective rank → ενεργή τάξη — η ενεργή τάξη του πίνακα συνδιακύμανσης (el/style.md §10.1)
+- structural risk minimization → δομική ελαχιστοποίηση κινδύνου — η δομική ελαχιστοποίηση κινδύνου
+- well-conditioned → καλώς εξαρτημένος — καλώς εξαρτημένος πίνακας (αντίθετο: κακώς εξαρτημένος)
+- well-specified / misspecification → ορθά προσδιορισμένος / εσφαλμένος προσδιορισμός — ορθά προσδιορισμένο μοντέλο, εσφαλμένος προσδιορισμός στόχου
+
+## chapter_mdl-probability-statistics/mdl-statistics.md#u04 (gemini gemini-4-neon (high), 2026-11-28)
+
+- replicate (bootstrap) → αντίγραφο — το αντίγραφο bootstrap, τα αντίγραφα $\hat\theta^*_1,\ldots,\hat\theta^*_R$
+- variance inflation factor → παράγοντας διόγκωσης της διακύμανσης — ο παράγοντας διόγκωσης της διακύμανσης $1 + (m-1)\rho$
+- cluster bootstrap → bootstrap κατά συστάδες — το bootstrap κατά συστάδες (cluster-resample → επαναδειγματοληψία κατά συστάδες)
+
+## chapter_mdl-probability-statistics/mdl-concentration-generalization.md#u02 (gemini gemini-4-neon (high), 2026-11-28)
+
+- ambient dimension → περιβάλλουσα διάσταση — η περιβάλλουσα διάσταση
+- contrast (distance contrast) → αντίθεση — η αντίθεση αποστάσεων $(d_{\max}-d_{\min})/d_{\min}$ (με επεξήγηση contrast στην πρώτη εμφάνιση)
+- curse of dimensionality → κατάρα της διαστατικότητας — η κατάρα της διαστατικότητας
+- LeCun initialization → αρχικοποίηση LeCun — η αρχικοποίηση LeCun (παράλληλα προς αρχικοποίηση He· el/style.md §5.3, §8)
+- null model → μηδενικό μοντέλο — το μηδενικό μοντέλο (με επεξήγηση null model στην πρώτη εμφάνιση)
+- Slerp / Lerp → Slerp / Lerp — η Slerp, η Lerp (θηλυκό, από «παρεμβολή», αμετάβλητο· el/style.md §5.2)
+
+## chapter_mdl-probability-statistics/mdl-bayesian-computation.md#u04 (gemini gemini-4-neon (high), 2026-11-28)
+
+- factorized (distribution / family) → παραγοντοποιημένος — παραγοντοποιημένη οικογένεια, παραγοντοποιημένες γκαουσιανές
+- full-covariance Gaussian → γκαουσιανή πλήρους συνδιακύμανσης — η γκαουσιανή πλήρους συνδιακύμανσης
+- mean-field (variational inference) → μέσου πεδίου — γκαουσιανή μέσου πεδίου, VI μέσου πεδίου (με επεξήγηση mean-field στην πρώτη εμφάνιση)
+- precision matrix → πίνακας ακρίβειας — ο πίνακας ακρίβειας $\boldsymbol\Lambda$
+
+## chapter_mdl-probability-statistics/mdl-distributions.md#u04 (gemini gemini-4-neon (high), 2026-11-28)
+
+- survival function → συνάρτηση επιβίωσης — η συνάρτηση επιβίωσης $G(t)=P(X>t)$
+- thinning (Poisson process) → λέπτυνση — η λέπτυνση διαδικασίας Poisson (ρήμα: λεπτύνω)
+- superposition (Poisson process) → υπέρθεση — η υπέρθεση ανεξάρτητων διαδικασιών Poisson
