@@ -461,7 +461,22 @@ def quarto_yml(yml: str, dst: Path, overrides: dict | None = None,
 # the reading direction ("previous <-", "next ->"), a collapsed sidebar
 # section's chevron pointed right, and the breadcrumb divider floated to the
 # left end of the item it precedes. The decks' progress bar fills from the
-# right. Every selector starts with [dir=rtl].
+# right. Every selector starts with [dir=rtl]. The desktop logo box moves to
+# the right edge, above the sidebar.
+# The desktop header (_d2l-theme.scss, min-width 992px) pins the logo box over
+# the 280px sidebar column at the left edge and starts the navbar at its right
+# edge. Quarto moves the sidebar to the right, so the logo moves with it, the
+# navbar ends at its left edge and search sits at the far end (d2l-neu
+# i18n.RTL_HTML_CSS since PR #359; a tag with this rule needs no hook).
+RTL_LOGO_CSS = (
+    '@media (min-width: 992px) { '
+    '[dir=rtl] body.nav-sidebar #quarto-header { left: 0 !important; right: 280px !important; } '
+    '[dir=rtl] body.nav-sidebar #quarto-sidebar .sidebar-header { left: auto !important; '
+    'right: 0 !important; border-right: none; border-left: 1px solid #E7E9EC; } '
+    '[dir=rtl] body.nav-sidebar #quarto-header .navbar #quarto-search '
+    '{ margin-left: 0; margin-right: auto; } }'
+)
+RTL_LOGO_MARK = '#quarto-sidebar .sidebar-header { left: auto'
 RTL_HTML_CSS = (
     '[dir=rtl] .nav-page .bi-arrow-left-short::before, [dir=rtl] .nav-page .bi-arrow-right-short::before { transform: scaleX(-1); }\n'
     '[dir=rtl] .sidebar-item .sidebar-item-toggle .bi-chevron-right::before, [dir=rtl] .sidebar-item .sidebar-item-toggle[aria-expanded=false] .bi-chevron-right::before { transform: rotate(180deg); }\n'
@@ -469,7 +484,8 @@ RTL_HTML_CSS = (
     '[dir=rtl] .breadcrumb-item + .breadcrumb-item { padding-left: 0; padding-right: var(--bs-breadcrumb-item-padding-x); }\n'
     '[dir=rtl] .breadcrumb-item + .breadcrumb-item::before { float: right; padding-right: 0; padding-left: var(--bs-breadcrumb-item-padding-x); content: "<"; direction: ltr; unicode-bidi: isolate; }\n'
     '[dir=rtl] .quarto-page-breadcrumbs .breadcrumb-item, [dir=rtl] .quarto-page-breadcrumbs .breadcrumb-item + .breadcrumb-item { padding-right: 0; padding-left: .33em; }\n'
-    '[dir=rtl] .quarto-page-breadcrumbs .breadcrumb-item::before { padding-right: 0; padding-left: .33em; }'
+    '[dir=rtl] .quarto-page-breadcrumbs .breadcrumb-item::before { padding-right: 0; padding-left: .33em; }\n'
+    + RTL_LOGO_CSS
 )
 RTL_DECK_CSS = '[dir=rtl] .reveal .progress span { transform-origin: 100% 0; }'
 

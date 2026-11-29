@@ -368,9 +368,11 @@ def rtl_html_edits() -> list:
 
 
 def native_rtl_html(wt: Path) -> bool:
-    """The tag's i18n.py writes the right-to-left CSS itself."""
+    """The tag's i18n.py writes the right-to-left CSS itself, the logo rule
+    included (d2l-neu has RTL_HTML_CSS since PR #357, the logo since #359)."""
     i18n_py = wt / 'tools' / 'i18n.py'
-    return i18n_py.exists() and 'RTL_HTML_CSS' in i18n_py.read_text(encoding='utf-8')
+    text = i18n_py.read_text(encoding='utf-8') if i18n_py.exists() else ''
+    return 'RTL_HTML_CSS' in text and rtl.RTL_LOGO_MARK in text
 
 
 def setup_rtl_html(lang, wt: Path) -> bool:

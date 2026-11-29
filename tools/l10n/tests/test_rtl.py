@@ -401,9 +401,19 @@ class TestHooks(ArRepo):
         self.assertIn(rtl.RTL_DECK_CSS, out)
         for lang, text in before.items():                         # left to right: unchanged
             self.assertEqual(self.css(wt, lang), text, lang)
-        # a tag with the CSS of its own (d2l-neu PR #357) gets no hooks
+        self.assertIn('[dir=rtl] body.nav-sidebar #quarto-sidebar .sidebar-header '
+                      '{ left: auto !important; right: 0 !important;', out)
+        # every selector is scoped to right-to-left pages, inside @media too
+        import re
+        for group in re.findall(r'([^{}]+)\{[^{}]*\}', rtl.RTL_HTML_CSS):
+            for sel in group.split(','):
+                self.assertTrue(sel.strip().startswith('[dir=rtl] '), sel)
+        # a tag with the CSS but not the logo rule (d2l-neu PR #357) still
+        # gets the hooks; one with the logo rule too (#359) gets none
         i18n_py = wt / 'tools/i18n.py'
         i18n_py.write_text('RTL_HTML_CSS = ""\n', encoding='utf-8')
+        self.assertFalse(build.native_rtl_html(wt))
+        i18n_py.write_text(f'RTL_HTML_CSS = "{rtl.RTL_LOGO_MARK}"\n', encoding='utf-8')
         self.assertFalse(build.setup_rtl_html(ar, wt))
 
     def test_references_title(self):

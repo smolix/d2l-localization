@@ -354,12 +354,17 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    chevron to the left and sets the divider "<" before its item;
    `rtl.RTL_DECK_CSS` fills the reveal.js decks' progress bar from the right
    (the decks have no arrow controls; reveal's own `rtl` mode would set the
-   slides in `sans-serif`). Every selector starts with `[dir=rtl]`. For a
+   slides in `sans-serif`). At desktop widths the theme pins the logo box at
+   the left edge over the sidebar column, while Quarto moves the sidebar and
+   menu to the right; `rtl.RTL_LOGO_CSS` (part of `RTL_HTML_CSS`) moves the
+   logo box to the right edge above the sidebar, ends the navbar at its left
+   edge and puts search at the far end. Every selector starts with `[dir=rtl]`. For a
    `dir: rtl` language and a tag without them, `l10n build`
    (`setup_rtl_html`) adds hook lines marked `# l10n build: RTL HTML` to the
    tag's `i18n._head_extras` (the head include of every page) and
    `gen_slides._localized_deck_css`; d2l-neu PR #357 has the same CSS
-   (`i18n.RTL_HTML_CSS`), and a tag with it gets no hooks. The HTML
+   (`i18n.RTL_HTML_CSS`) and PR #359 the logo rule; a tag with both gets no
+   hooks. The HTML
    references page (`references.qmd`, tracked, titled "References") gave
    every language an English sidebar entry and page title; for a tag whose
    `i18n.py` lacks `references_page` (PR #357 writes the title from
