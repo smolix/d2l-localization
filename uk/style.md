@@ -77,6 +77,9 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - For asynchronous accelerator benchmarks, identify what each timer measures. Distinguish the time the CPU spends submitting work, the time the device spends executing it, and the total elapsed time. State where synchronization falls relative to the timed interval when it affects the measurement.
 - Use «Мотивація й інтуїція» for the recurring slide kicker *Motivation & Mental Model*.
 - When a benchmark reports both model-based probabilities and simulated outcomes, name the exact probability and the observed fraction separately. State the episode step limit when it defines the event being measured.
+- When explaining a target that uses a continuation value, state how the mask handles a terminal transition and a trajectory cut short by a time limit or a fixed collection window. If the reported return and the critic’s target use different horizons, identify the horizon for each.
+- When reporting a ratio-clipping diagnostic, state whether it counts every ratio outside the interval or only samples whose contribution to the objective was clipped.
+- Use «Наочний приклад» for the *Concrete Intuition* slide kicker and «Контрольний тест» for *Experimental Benchmark*.
 
 ## Settings and confirmed usage
 
