@@ -21,7 +21,7 @@ native speaker (PR #2, 2026-11-27: だ・である body text, 〜せよ exercise
 other proposals accepted; its §9 records the decisions). Hindi (`hi/style.md`)
 had its terminology reviewed by a native speaker (2026-11-27: terms of art in
 Devanagari, never coined, with the English at first use; image = इमेज; its §14
-records the decisions; the rest is still a draft). Every other style guide is a draft written on
+records the decisions; the rest is still a draft). The [Ukrainian guide](uk/style.md) is a draft from 2026-11-28 awaiting native-speaker review. The remaining guides were drafted on
 2026-11-26 by Fable 5.2 from TRANSLATING.md, the glossary and the translation
 tests in `evals/`; no native speaker has reviewed it yet. Each guide ends with
 its settings, a numbered "For the author to confirm" list (each question has a

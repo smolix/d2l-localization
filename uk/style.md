@@ -1,0 +1,60 @@
+# Style guide: Ukrainian (uk)
+
+Draft for native-speaker review, 2026-11-28. Use contemporary standard Ukrainian for readers who know some programming and are learning the mathematics of deep learning. Follow the glossary statuses and decisions log described in TRANSLATING.md §7. Record new term choices with their sense in DECISIONS so the next translator can reuse them.
+
+## Register and grammar
+
+- Introduce a worked example with «Розглянемо приклад». Walk through a derivation in the first person plural. “Let us multiply both sides by $x$” → «Помножимо обидві частини рівняння на $x$». The verb already identifies the speaker.
+- Give exercises in the plural imperative. “Try doubling the batch size. What changes?” → «Спробуйте подвоїти розмір пакета. Що зміниться?» Write «ви» and «ваш» in lower case when addressing readers.
+- Name the actor when it matters. “The optimizer updates the weights” → «Оптимізатор оновлює ваги». When the result matters, Ukrainian has a concise impersonal form. “The results are shown in the table” → «Результати наведено в таблиці».
+- Prefer a verb to a string of abstract nouns. “To perform a comparison of the models” → «Щоб порівняти моделі». Use «цей» for a demonstrative and «дані» for data. “For a given input” → «Для заданого входу».
+- Let Ukrainian govern case and agreement. Write «згідно з означенням», «відповідно до формули», «два шари», «п’ять шарів». Use natural alternation of у/в and і/й, as in «у цьому розділі» and «параметри й ознаки».
+
+## Punctuation and spacing
+
+- Use «…» for quotations and „…“ for a quotation inside one. Use a typographic apostrophe within Ukrainian words («пам’ять», «об’єкт», «зв’язок»). Code literals retain their original quotation marks.
+- Set a sentence dash off with spaces («Епоха — це один повний прохід навчальною вибіркою»). Use a closed en dash for a range («3–5 епох») and a hyphen in compounds such as «GPU-пам’ять»; prefer «пам’ять GPU» when it reads more easily.
+- Separate prose from Latin names and inline math with ordinary word spaces. Put Ukrainian punctuation outside the protected span, as in «Якщо $x > 0$, градієнт додатний». Preserve the contents of math, code, citation keys, link targets and cross-reference roles byte for byte. Recast the surrounding words to supply the case ending, as in «у тензорі `X`».
+
+## English terms and names
+
+- At the first substantive use of a key term in a section, give the Ukrainian term followed by its searchable English form, for example «зворотне поширення похибки (backpropagation)». Use the Ukrainian form thereafter. Put the gloss in the body when a term first appears in a heading.
+- Introduce a recurring acronym once, for example «стохастичний градієнтний спуск (stochastic gradient descent, SGD)». Keep SGD in Latin script. Preserve the spelling and case of ResNet, ImageNet, PyTorch and API names. A class noun carries the inflection: «у наборі даних ImageNet», «метод `backward`».
+- Use established Ukrainian eponyms in running prose («теорема Баєса», «гауссівський шум»). Keep author spellings in bibliographies and credit lines so readers can locate the source.
+
+## Numbers and units
+
+Write «0,05», «10 000 прикладів», «92,5 %», «24 GiB» in prose. Use ordinary spaces in source. The build supplies nonbreaking spaces in grouped numbers and before supported unit symbols. Keep the source unit and its capitalization. In a combined example, “Set `lr=0.05` to use a learning rate of 0.05” becomes «Задайте `lr=0.05`, щоб установити швидкість навчання 0,05». Preserve decimal points in protected math, version numbers and code.
+
+## Headings, captions and slides
+
+Use sentence case and omit the final period in headings: *Training the model* → «Навчання моделі», *Summary* → «Підсумки», *Exercises* → «Вправи», *Further reading* → «Додаткова література». In captions, describe what the reader sees («Залежність втрат від кількості епох»). Let the renderer supply figure and table numbers. Use short parallel verbs on slides («Завантажити дані», «Навчити модель», «Оцінити точність»). Keep every qualification, quantity and negation when shortening a sentence.
+
+## Known pitfalls
+
+Choose by the operation or quantity that the passage describes. The bias terminology follows the published usage recorded below.
+
+| English and context | Ukrainian example |
+|---|---|
+| bias in an affine layer / bias of an estimator | «додамо до зваженої суми зміщення» / «зміщення оцінки прямує до нуля» |
+| loss / error rate | «мінімізуємо функцію втрат» / «обчислимо частку помилкових передбачень» |
+| convolution kernel / kernel function | «ядро згортки розміру $3 \times 3$» / «обчислимо значення ядрової функції для пари векторів» |
+| training set / one example / sampling | «навчальна вибірка» / «навчальний приклад» / «випадково відбираємо приклади» |
+| likelihood / probability | «максимізуємо правдоподібність» / «оцінюємо ймовірність події» |
+| gradient / partial derivative | «градієнт функції» / «частинна похідна за однією координатою» |
+| classification score / probability | «оцінка для класу»; use «ймовірність класу» only when the source assigns a probabilistic interpretation |
+| RL return / a function returns a tensor | «накопичена винагорода» (add «дисконтована» where specified) / «функція повертає тензор» |
+
+## Conventions from the translated chapters
+
+The first chapter’s editorial pass will add recurring constructions here. Fold individual term decisions into uk/decisions.md.
+
+## Settings and confirmed usage
+
+The locale is uk, with left-to-right text, a decimal comma and space grouping.
+
+The author adopted the following published conventions on 2026-11-28.
+
+- Use «Розглянемо матрицю» when the authors guide a calculation and «Обчисліть визначник» when the reader performs it. [Тарасенкова та ін., Математика](https://fizmat.sspu.edu.ua/images/Uchebniki/Mathem/6klass/ukr_tarasenkova-im-bogatyrova-osvita-2014-rik_7ea85.pdf)
+- Call the regression intercept «вільний член». Introduce a neural layer’s additive parameter as «параметр зміщення (bias)», then use «зміщення». Use «зміщення оцінки» for statistical bias. [Прикладна статистика](https://files.znu.edu.ua/files/Bibliobooks/Inshi59/0043311.pdf) · [Dense-layer lecture](https://learn.ztu.edu.ua/pluginfile.php/443992/mod_resource/content/1/%D0%9B%D0%95%D0%9A%D0%A6%D0%86%D0%AF_15_%D0%A1%D0%A8%D0%86_%D0%A8%D0%90%D0%A0_DENSE.pdf) · [Держстат, З028](https://data.rada.gov.ua/rada/file/f504242n15.pdf)
+- Use «пакет» and «мініпакет» in teaching prose. Write «Розмір пакета задає параметр `batch_size`» beside code. The Kharkiv implementation also uses «батчі» in its description of `DataLoader` workers. [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters?hl=uk) · [KPI, Adam algorithm](https://ela.kpi.ua/bitstream/123456789/54499/1/Honcharuk_magistr.pdf) · [Kharkiv implementation](https://openarchive.nure.ua/server/api/core/bitstreams/168bde50-f03d-4ea8-b5ab-f4833a9ead76/content)
