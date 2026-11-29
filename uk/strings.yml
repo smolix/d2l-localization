@@ -235,6 +235,48 @@ l10n.english_marker: "(англійською)"
 l10n.chapter_not_translated: "Цей розділ ще не перекладено. Він доступний англійською:"
 l10n.part_not_translated: "Цю частину ще не перекладено. Її розділи доступні англійською:"
 
+# Quarto language overrides (keys of Quarto share/language/_language.yml).
+# Quarto 1.9.37 ships Ukrainian as _language-ua.yml, not under the ISO code uk,
+# so the book (lang uk) would print the English words: they are all set here.
+quarto.crossref-ch-prefix: "Розділ"
+quarto.crossref-sec-prefix: "Підрозділ"
+quarto.crossref-fig-title: "Рисунок"
+quarto.crossref-fig-prefix: "Рисунок"
+quarto.crossref-tbl-title: "Таблиця"
+quarto.crossref-tbl-prefix: "Таблиця"
+quarto.crossref-eq-prefix: "Рівняння"
+quarto.crossref-apx-prefix: "Додаток"
+quarto.crossref-lst-title: "Лістинг"
+quarto.crossref-lol-title: "Список лістингів"
+quarto.section-title-references: "Список літератури"
+quarto.toc-title-document: "Зміст"
+quarto.toc-title-website: "На цій сторінці"
+quarto.section-title-footnotes: "Примітки"
+quarto.callout-note-title: "Примітка"
+quarto.callout-important-title: "Важливо"
+quarto.callout-tip-title: "Порада"
+quarto.callout-warning-title: "Попередження"
+quarto.callout-caution-title: "Застереження"
+quarto.code-summary: "Код"
+quarto.copy-button-tooltip: "Копіювати в буфер обміну"
+quarto.copy-button-tooltip-success: "Скопійовано!"
+quarto.back-to-top: "Нагору"
+quarto.search-no-results-text: "Нічого не знайдено"
+quarto.search-matching-documents-text: "Знайдені сторінки"
+quarto.search-copy-link-title: "Копіювати посилання на пошук"
+quarto.search-hide-matches-text: "Сховати додаткові збіги"
+quarto.search-more-match-text: "додатковий збіг на цій сторінці"
+quarto.search-more-matches-text: "додаткових збігів на цій сторінці"
+quarto.search-clear-button-title: "Очистити"
+quarto.search-detached-cancel-button-title: "Скасувати"
+quarto.search-submit-button-title: "Шукати"
+quarto.search-label: "Пошук"
+quarto.toggle-section: "Розгорнути або згорнути пункт"
+quarto.toggle-sidebar: "Показати або сховати бічну панель"
+quarto.toggle-dark-mode: "Увімкнути або вимкнути темний режим"
+quarto.toggle-reader-mode: "Увімкнути або вимкнути режим читання"
+quarto.toggle-navigation: "Показати або сховати навігацію"
+
 # Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
 # writes word + number ("Section 2.1.3"); a language that puts the word after or
 # around the number sets templates, {n} the number, a space a no-break space:
@@ -243,3 +285,5 @@ l10n.part_not_translated: "Цю частину ще не перекладено.
 #   ko  xref.sec: "{n}절"     xref.ch: "{n}장"
 # Unset: Quarto's form. Applied to the HTML book, search, the PDFs and the
 # links to English chapters; slides keep their "§9.3".
+xref.sec: "Підрозділ {n}"
+xref.ch: "Розділ {n}"
