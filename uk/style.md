@@ -61,6 +61,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - Use «Перевірте своє розуміння» for the short *Check* kicker on self-check slides.
 - For metrics computed on a transformed target, name the scale in the first explanation. Preserve the labels printed by code or shown in figures, and explain any shorthand in those labels.
 - In examples with masks, distinguish whether a unit is kept from the value it computes. Describe the probability that several units are kept in terms of their mask states.
+- When comparing storage and memory figures for the same model, say what each figure includes. Distinguish the checkpoint size on disk, the memory for weights alone and the memory needed for training. State which allocations a peak measurement excludes.
 
 ## Settings and confirmed usage
 
