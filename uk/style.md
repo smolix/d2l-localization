@@ -88,6 +88,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When explaining coding with a model distribution, distinguish the expected code length measured by cross-entropy from the excess over the data entropy measured by KL divergence.
 - Use «Перевірка кодом» for the *Code Verification* slide kicker and «Чисельна перевірка» for *Numerical Verification*.
 - Use «Повторення й практика» for the *Review & Practice* slide kicker.
+- Use «Динаміка початкового нарощування» for the *Warmup Dynamics* slide kicker.
 
 ## Settings and confirmed usage
 
