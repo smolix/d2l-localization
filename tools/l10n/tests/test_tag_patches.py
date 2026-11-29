@@ -1,6 +1,7 @@
 """fix_tag_tools: edits that older English tags need for a translated build
-(part-PDF class check, fonts.emphasis), and `l10n strings` seeing the
-setting the patch adds."""
+(part-PDF class check, fonts.emphasis, the PowerPoint fit for CJK and Arabic
+script, the version line's \\small), and `l10n strings` seeing the setting
+the patch adds."""
 
 import os
 import tempfile
@@ -13,7 +14,8 @@ from . import HAVE_BOOK
 
 TAG = 'en-2026.11.27'
 FILES = ('i18n/en.yml', 'tools/i18n.py', 'tools/gen_pdf.py',
-         'tools/slides_to_beamer.py', 'tools/build_part_pdfs.py')
+         'tools/slides_to_beamer.py', 'tools/build_part_pdfs.py', 'tools/pptx_fit.py',
+         'tools/build_date.py')
 
 
 def have_tag():
@@ -46,6 +48,12 @@ class TestTagPatches(unittest.TestCase):
             parts = (wt / 'tools/build_part_pdfs.py').read_text(encoding='utf-8')
             self.assertIn(build.DOCCLASS_NEW, parts)
             self.assertNotIn(build.DOCCLASS_OLD, parts)
+            fit = (wt / 'tools/pptx_fit.py').read_text(encoding='utf-8')
+            self.assertEqual(fit.count('LINE_WIDE = '), 1)
+            self.assertIn('def locale_font(slot):', fit)
+            bd = (wt / 'tools/build_date.py').read_text(encoding='utf-8')
+            self.assertIn(build.SMALL_NEW, bd)
+            self.assertNotIn(build.SMALL_OLD, bd)
 
     def test_strings_see_the_patched_setting(self):
         en = config.show(TAG, 'i18n/en.yml')

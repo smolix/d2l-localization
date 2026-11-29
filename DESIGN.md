@@ -266,7 +266,10 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    build passes the tag's tools the locale file without the `xref.*` keys.
    Figure, table and equation references (図, 表, 式) are untouched: their
    prefix form is correct. Slides keep the `§9.3` that `gen_slides.py` writes
-   for `§{sec_x}` in every language.
+   for `§{sec_x}` in every language. With `xref.ch` set, the same pass
+   inserts before the `.tex`'s `\begin{document}` two etoolbox `\patchcmd`s
+   of book.cls, so chapter openings and running heads take the template too
+   ("第 1 章", "第 1 章 準備" instead of "チャプター 1").
 8. **Right-to-left PDFs (Arabic script).** The tag's PDFs are XeLaTeX with
    fontspec, which cannot switch between an Arabic and a Latin font inside a
    paragraph; its `dir: rtl` does nothing useful there. A language written in
@@ -297,10 +300,51 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    other languages build as before; the locale file passed to such a tag
    leaves the two keys out. A tag that has the keys (d2l-neu PR #356)
    builds right-to-left PDFs itself, and the build adds no hooks. The build
-   needs `lualatex` (`texlive-luatex`). Known differences from the English
-   PDFs: the PDF's table-of-contents heading comes from Quarto
-   (`quarto.toc-title-document`), and Beamer decks fit about one size step
-   smaller, as the Arabic sans is scaled to the Latin x-height.
+   needs `lualatex` (`texlive-luatex`). Equation numbers sit on the left
+   (amsmath's `leqno` switch, `\tag`s too). The Beamer decks scale the Arabic
+   sans so that its alef is as tall as Source Sans 3's capitals
+   (`match_scale`, measured with Pillow: 0.92 for Noto Sans Arabic); unscaled
+   it stood about 8% taller than the Latin text, and decks fitted one size
+   step smaller than English (mean frame 8.9 pt against 9.7 pt; 9.65 pt
+   scaled). `rtl_pptx` also names the locale's sans as the PowerPoint
+   theme's complex-script font. The table-of-contents heading is
+   `quarto.toc-title-document` in `ar/strings.yml`.
+9. **Quarto's words and the chapter word in the PDFs.** The HTML book shows
+   Quarto's words in the language (its language file for `lang`, and the
+   `quarto.*` keys). The tag's gen_pdf.py gives the PDF neither (its `lang`
+   is `pdf.lang`, unset for Japanese, and it writes a `language:` block only
+   for an Arabic-script locale), so the PDFs printed "Figure 1.5:",
+   "Figure~\ref", "Table~\ref", "Equation~\ref" and "Table of contents", and
+   "CHAPTER 1" in the running heads (book.cls's `\chaptername`, which babel
+   sets only for a `pdf.lang` it has a module for: none for ja, and this host
+   lacks the German one). `l10n build` (`setup_labels`) writes
+   `.l10n/labels.json` (Quarto's language file for the language where it
+   differs from Quarto's English, then the `quarto.*` keys; and `pdf.chapter`),
+   copies `tools/l10n/labels.py` to `.l10n/`, and adds hook lines marked
+   `# l10n build: labels` to the worktree's gen_pdf.py: the PDF `_quarto.yml`
+   gets the full `language:` block (replacing the RTL hook's smaller one) and,
+   except under babel, the header `static/d2l-l10n-labels.tex` with
+   `\renewcommand*\chaptername{<pdf.chapter>}`. Internal names (labels,
+   anchors, file names) stay English. A tag whose gen_pdf.py does this itself
+   (d2l-neu `i18n.quarto_words`) gets no hooks. The tag's `build_date.py`
+   wrote `{\small<version>}`, one undefined control sequence under LuaLaTeX
+   when the version line starts with an Arabic letter; `fix_tag_tools` adds
+   the space. Quarto has no language file for some codes (Ukrainian is `ua`
+   in Quarto; none for Arabic): such a language sets the `quarto.crossref-*`,
+   `section-title-references` and `toc-title-document` keys itself.
+10. **PowerPoint fit for CJK and Arabic script.** The tag's pptx_fit.py
+   measures all text with Carlito, which has no CJK or Arabic glyphs and
+   measures them by its `.notdef` box, half the width of a CJK character, so
+   Japanese slides ran off the page (6 of 116 slides in a 6-deck sample;
+   0 after). `fix_tag_tools` applies `tools/l10n/tag-patches/pptx-scripts.patch`
+   (the d2l-neu change of the same file) when the tag's pptx_fit.py lacks
+   `LINE_WIDE`: text in those scripts is measured with the locale's fonts
+   (`fonts.pdf.cjk_sans`; for Arabic, which the tag's catalog lacks, Noto
+   Sans Arabic), CJK lines break between characters, such paragraphs get an
+   exact line pitch (1.45 and 1.6 times the size), and the theme names the
+   CJK font. English decks are unchanged byte for byte. Like
+   `fonts-emphasis.patch` (d2l-neu #353), the patch is for tags that predate
+   the change.
 
 `l10n deploy <lang>` uploads to bucket `d2l-<lang>` with the worktree's
 `tools/upload_r2.sh --delete` (keys in `~/.config/cloudflare/d2l-buckets.env`;

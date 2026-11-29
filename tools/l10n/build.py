@@ -27,7 +27,7 @@ from pathlib import Path
 
 import yaml
 
-from . import config, rtl, scope as scopes, tfile, xref
+from . import config, labels, rtl, scope as scopes, tfile, xref
 from .pseudo import L as PL, R as PR
 from .protect import nbsp
 from .segment import reconstruct
@@ -112,7 +112,18 @@ DOCCLASS_OLD = "re.search(r'\\\\documentclass\\[\\s*' + PDF_FONTSIZE + ',', prea
 DOCCLASS_NEW = "re.search(r'\\\\documentclass\\[[^\\]]*\\b' + PDF_FONTSIZE + ',', preamble)"
 
 
+# build_date.py writes the PDF's version line as "{\small" + pdf.version; a
+# version that starts with a letter of the language (Arabic: "كتاب ...")
+# makes one undefined control sequence under LuaTeX ("\smallكتاب"; d2l-neu
+# adds the space unless a control sequence follows). Translated, always.
+SMALL_OLD = "'\\\\noindent{\\\\small' + version + '}\\\\newpage')"
+SMALL_NEW = "'\\\\noindent{\\\\small ' + version + '}\\\\newpage')  # l10n build"
+
+
 def fix_tag_tools(wt: Path):
+    bd = wt / 'tools' / 'build_date.py'
+    if bd.exists() and SMALL_OLD in bd.read_text(encoding='utf-8'):
+        scopes.apply_patches(wt, [('tools/build_date.py', SMALL_OLD, SMALL_NEW)])
     gen_pdf = wt / 'tools' / 'gen_pdf.py'
     if gen_pdf.exists() and 'output-file' not in gen_pdf.read_text(encoding='utf-8'):
         scopes.apply_patches(wt, [('tools/gen_pdf.py', TITLE_ANCHOR,
@@ -124,11 +135,24 @@ def fix_tag_tools(wt: Path):
     en_yml = wt / 'i18n' / 'en.yml'
     if en_yml.exists() and 'fonts.emphasis:' not in en_yml.read_text(encoding='utf-8'):
         _apply_tag_patch(wt, EMPHASIS_PATCH)
+    fit = wt / 'tools' / 'pptx_fit.py'
+    if fit.exists() and 'LINE_WIDE' not in fit.read_text(encoding='utf-8'):
+        _apply_tag_patch(wt, PPTX_PATCH)
 
 
 # smolix/d2l-neu#353 (021c717b9), the build files only: the fonts.emphasis
 # setting (bold *…* for ja). Applied to tags that predate it.
 EMPHASIS_PATCH = Path(__file__).with_name('tag-patches') / 'fonts-emphasis.patch'
+
+
+# The PowerPoint fit for CJK and Arabic-script text (tools/pptx_fit.py, the
+# d2l-neu change of the same name): measured in the locale's fonts, CJK lines
+# broken between characters, exact line pitches, the theme's East Asian font.
+# Applied to tags whose pptx_fit.py predates it (en-2026.11.27: Japanese
+# slides measured at half width overflowed). On such a tag the Arabic-script
+# fonts are no catalog keys: the fit measures with Noto Sans Arabic and
+# rtl.py's rtl_pptx names the locale's sans in the theme.
+PPTX_PATCH = Path(__file__).with_name('tag-patches') / 'pptx-scripts.patch'
 
 
 EMPHASIS_ANCHOR = 'fonts.pdf.cjk_mono: null\n'
@@ -299,6 +323,59 @@ def setup_rtl(lang, wt: Path) -> dict | None:
     return cfg
 
 
+# Quarto's words and the chapter word in the PDFs (labels.py): the build
+# writes .l10n/labels.json and .l10n/labels.py, and these hook lines make the
+# tag's gen_pdf.py pass the PDF _quarto.yml through labels.quarto_yml (after
+# the RTL hook, whose language block of the quarto.* keys it replaces).
+# Without .l10n/labels.json they do nothing.
+LABELS_MARK = '# l10n build: labels'
+LABELS_PY = ("L10N_LABELS = Path(__file__).resolve().parent.parent / '.l10n' / 'labels.py'  "
+             f"{LABELS_MARK}\n"
+             "L10N_LABELS = (__import__('runpy').run_path(str(L10N_LABELS))\n"
+             f"               if L10N_LABELS.with_name('labels.json').exists() else None)  {LABELS_MARK}\n")
+LABELS_YML_HOOK = (f"    if L10N_LABELS:  {LABELS_MARK}\n"
+                   f"        yml = L10N_LABELS['quarto_yml'](yml, dst)  {LABELS_MARK}\n")
+
+
+def labels_edits() -> list:
+    """[(path, old, new)]: the labels hooks in the tag's gen_pdf.py."""
+    return [('tools/gen_pdf.py', 'import i18n\n', 'import i18n\n' + LABELS_PY),
+            ('tools/gen_pdf.py', RTL_YML_WRITE, LABELS_YML_HOOK + RTL_YML_WRITE)]
+
+
+def native_labels(wt: Path) -> bool:
+    """The tag's gen_pdf.py writes Quarto's words and the chapter word into
+    every localized PDF itself (d2l-neu i18n.quarto_words)."""
+    i18n_py = wt / 'tools' / 'i18n.py'
+    return i18n_py.exists() and 'def quarto_words(' in i18n_py.read_text(encoding='utf-8')
+
+
+def setup_labels(lang, wt: Path) -> dict | None:
+    """Prepare the worktree for the language's words in the PDFs
+    (labels.py): .l10n/labels.json, .l10n/labels.py and the hooks. None
+    (and no settings file, so the hooks do nothing) for a language that
+    changes no word or a tag that writes them itself."""
+    d = wt / '.l10n'
+    path = lang.root / 'strings.yml'
+    flat = (scopes._flatten(yaml.safe_load(path.read_text(encoding='utf-8')) or {})
+            if path.exists() else {})
+    flat.setdefault('code', lang.code)
+    cfg = None if native_labels(wt) else labels.settings(
+        flat, labels.quarto_language_dir(wt))
+    if not cfg:
+        for name in ('labels.json', 'labels.py'):
+            (d / name).unlink(missing_ok=True)
+        return None
+    edits = [e for e in labels_edits()
+             if LABELS_MARK not in (wt / e[0]).read_text(encoding='utf-8')]
+    scopes.apply_patches(wt, edits)
+    d.mkdir(exist_ok=True)
+    (d / 'labels.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + '\n',
+                                   encoding='utf-8')
+    shutil.copy2(Path(labels.__file__), d / 'labels.py')
+    return cfg
+
+
 def overlay(lang, rev: str, wt: Path, stale='english', scope=None) -> list:
     pages = translated_pages(lang, rev, stale, scope)
     for rel, text in pages.items():
@@ -341,6 +418,10 @@ def build(lang, rev: str | None = None, html_only=False, workdir=None, target=No
     env = build_env(lang, wt)
     xr = setup_xref(lang, wt, env)
     rt = setup_rtl(lang, wt)
+    lb = setup_labels(lang, wt)
+    if lb:
+        print(f'labels: {len(lb["language"])} Quarto word(s) in the PDF'
+              + (f', chapter word {lb["chapter"]!r}' if lb.get('chapter') else ''))
     if rt:
         print(f'rtl: PDFs and Beamer decks with {rt["engine"]} and babel ({rt["babel"]}), '
               f'fonts {rt["rm"]!r} / {rt["sf"]!r}')

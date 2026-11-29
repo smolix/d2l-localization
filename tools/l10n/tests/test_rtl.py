@@ -113,6 +113,22 @@ class TestLatex(unittest.TestCase):
             (Path(tmp) / 'rtl.json').write_text(json.dumps(cfg()), encoding='utf-8')
             self.assertEqual(rtl.engine(Path(tmp) / 'rtl.json'), 'lualatex')
 
+    def test_beamer_scale(self):
+        sans = scope_resolve('Noto Sans Arabic')
+        latin = config.D2L_NEU / 'static' / 'fonts' / 'SourceSans3-Regular.ttf'
+        if not sans or not latin.exists():
+            self.skipTest('Noto Sans Arabic or d2l-neu static/fonts/SourceSans3 missing')
+        try:
+            import PIL  # noqa: F401  (the build venv has it; a bare python3 may not)
+        except ImportError:
+            self.assertIsNone(rtl.match_scale(sans, latin))
+            self.skipTest('Pillow not installed')
+        # alef 0.714 em against Source Sans 3's capitals 0.660 em
+        self.assertEqual(rtl.match_scale(sans, latin), 0.92)
+        self.assertIsNone(rtl.match_scale(latin, latin))
+        self.assertIsNone(rtl.match_scale('/nonexistent.ttf', latin))
+        self.assertNotIn('Scale=', rtl.beamer_preamble(cfg()).replace('Scale=0.9]', ''))
+
     @unittest.skipUnless(have_tag(), f'd2l-neu with tag {TAG} not found')
     def test_luatex_preamble(self):
         text = config.show(TAG, 'static/d2l-preamble.tex')
@@ -128,7 +144,28 @@ class TestLatex(unittest.TestCase):
             rtl.luatex_preamble(text + '\\XeTeXlinebreaklocale "ar"\n')
 
 
+def scope_resolve(name):
+    """The upright file of an installed font family, or None."""
+    try:
+        r = subprocess.run(['fc-match', '-f', '%{file}|%{family}', name],
+                           capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    path, fam = r.stdout.split('|', 1)
+    return path if name.lower() in fam.lower() else None
+
+
 class TestPptx(unittest.TestCase):
+    def test_theme(self):
+        theme = ('<a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/>'
+                 '<a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/>'
+                 '<a:cs typeface=""/></a:minorFont>')
+        out = rtl.rtl_pptx_theme(theme, 'Noto Sans Arabic')
+        self.assertEqual(out.count('<a:cs typeface="Noto Sans Arabic"/>'), 2)
+        self.assertIn('<a:ea typeface=""/>', out)
+        self.assertEqual(rtl.rtl_pptx_theme(out, 'Other'), out)   # a named font stays
+        self.assertEqual(rtl.rtl_pptx_theme(theme, None), theme)
+
     def test_xml(self):
         x = ('<a:p><a:pPr lvl="0" /><a:r><a:t>سبب </a:t></a:r><a:r><a:t>inv(X)</a:t></a:r></a:p>'
              '<a:p><a:pPr marL="0"><a:buNone /></a:pPr><a:r><a:t>X = 1</a:t></a:r></a:p>'
@@ -144,13 +181,17 @@ class TestPptx(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / 'd.pptx'
             slide = '<p:sld><a:p><a:r><a:t>مثال</a:t></a:r></a:p></p:sld>'
+            theme = '<a:minorFont><a:latin typeface="Calibri"/><a:cs typeface=""/></a:minorFont>'
             with zipfile.ZipFile(p, 'w') as z:
                 z.writestr('ppt/slides/slide1.xml', slide)
                 z.writestr('ppt/notesSlides/notesSlide1.xml', slide)
-            rtl.rtl_pptx(p)
+                z.writestr('ppt/theme/theme1.xml', theme)
+            rtl.rtl_pptx(p, cfg())
             with zipfile.ZipFile(p) as z:
                 self.assertIn('rtl="1"', z.read('ppt/slides/slide1.xml').decode())
                 self.assertEqual(z.read('ppt/notesSlides/notesSlide1.xml').decode(), slide)
+                self.assertIn('<a:cs typeface="Noto Sans Arabic"/>',
+                              z.read('ppt/theme/theme1.xml').decode())
             self.assertEqual(sorted(x.name for x in Path(tmp).iterdir()), ['d.pptx'])
 
 

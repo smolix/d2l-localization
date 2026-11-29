@@ -188,6 +188,37 @@ def rewrite_tex(text: str, cfg: dict) -> tuple:
     return pat.sub(sub, text), n
 
 
+CHAPTER_MARK = '% l10n xref: chapter numbers in the xref.ch form\n'
+BEGIN_DOCUMENT = re.compile(r'(?m)^\\begin\{document\}')   # not the one in a comment
+
+
+def chapter_tex(template: str) -> str:
+    """book.cls's chapter number in the xref.ch form: the chapter opening
+    ("Chapter 1" -> "第 1 章") and the running head ("CHAPTER 1. TITLE" ->
+    "第 1 章  TITLE"), by etoolbox's \\patchcmd (a warning, not an error,
+    if book.cls ever changes)."""
+    label = fill(template, '\\thechapter', '~')
+    # book.cls: "\@chapapp\ \thechapter. \ #1"; no period after a word
+    sep = '\\ \\ ' if template.split('{n}')[1].strip() else '. \\ '
+    fail = '{{}}{{\\PackageWarning{{l10n}}{{chapter {} not in the xref.ch form}}}}'
+    return (CHAPTER_MARK + '\\usepackage{etoolbox}\n\\makeatletter\n'
+            f'\\patchcmd{{\\@makechapterhead}}{{\\@chapapp\\space \\thechapter}}{{{label}}}'
+            + fail.format('opening') + '\n'
+            f'\\patchcmd{{\\chaptermark}}{{\\@chapapp\\ \\thechapter. \\ }}{{{label}{sep}}}'
+            + fail.format('running head') + '\n'
+            '\\makeatother\n')
+
+
+def rewrite_chapter_label(text: str, cfg: dict) -> tuple:
+    """(text, changed): the chapter_tex() lines before \\begin{document}
+    (once) for a language with an xref.ch template."""
+    tpl = cfg['templates'].get('ch')
+    m = BEGIN_DOCUMENT.search(text)
+    if not tpl or CHAPTER_MARK in text or not m:
+        return text, False
+    return text[:m.start()] + chapter_tex(tpl) + text[m.start():], True
+
+
 def load(path: Path) -> dict:
     cfg = json.loads(path.read_text(encoding='utf-8'))
     for key in ('templates', 'html_words', 'tex_words'):
@@ -204,9 +235,11 @@ def main(argv=None) -> int:
     cfg = load(Path(argv[2]) if len(argv) > 2 else Path(__file__).with_name('xref.json'))
     text = tex.read_text(encoding='utf-8')
     new, n = rewrite_tex(text, cfg)
+    new, labelled = rewrite_chapter_label(new, cfg)
     if new != text:
         tex.write_text(new, encoding='utf-8')
-    print(f'l10n xref: {n} section/chapter reference(s) reworded in {tex}')
+    print(f'l10n xref: {n} section/chapter reference(s) reworded in {tex}'
+          + ('; chapter numbers in the xref.ch form' if labelled else ''))
     return 0
 
 

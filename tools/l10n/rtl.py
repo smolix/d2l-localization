@@ -29,7 +29,8 @@ settings .l10n/rtl.json and adds hook lines to the tag's tools:
   compiles with `engine()`.
 
 Settings found wrong (an unknown language, an LTR language, xeCJK fonts as
-well) stop the build with an error. Standard library only.
+well) stop the build with an error. Standard library only, but for Pillow
+(the build venv's) measuring the fonts in `match_scale`.
 """
 
 from __future__ import annotations
@@ -174,12 +175,44 @@ def resolve(name: str) -> dict | None:
                 **{k: f.name for k, f in out.items() if f.parent == d})
 
 
-def _arabic_font(cfg: dict, fam: str, name: str, fallback: str, by_file_only: bool) -> str:
+# The Beamer decks' Latin sans, whose capitals the Arabic sans is matched to
+LATIN_SANS = Path(__file__).resolve().parent.parent / 'static/fonts/SourceSans3-Regular.ttf'
+
+
+def match_scale(arabic: Path | str, latin: Path | str = LATIN_SANS) -> float | None:
+    """fontspec's Scale for the Arabic font file `arabic` that makes its alef
+    as tall as the capitals of `latin`, to two places; None when they already
+    match (within 2%) or a font cannot be measured. An Arabic face drawn to
+    pair with a Latin one (Noto Sans Arabic with Noto Sans: alef 0.714 em,
+    the cap height) is larger at the same size than the decks' Source Sans 3
+    (cap height 0.660 em), so its text stands taller than the Latin words,
+    math and code beside it, and a deck fits a size step smaller than
+    English. fontspec's Scale=MatchUppercase cannot do this: it reads the
+    OS/2 cap height, which an Arabic font sets to its own Latin or not at
+    all."""
+    try:
+        from PIL import ImageFont
+        a = ImageFont.truetype(str(arabic), 1000)
+        b = ImageFont.truetype(str(latin), 1000)
+        alef = -a.getbbox('\u0627', anchor='ls')[1]
+        cap = -b.getbbox('H', anchor='ls')[1]
+    except (ImportError, OSError, ValueError, TypeError):
+        return None
+    if alef <= 0 or cap <= 0:
+        return None
+    k = cap / alef
+    return None if abs(k - 1) < 0.025 else round(k, 2)
+
+
+def _arabic_font(cfg: dict, fam: str, name: str, fallback: str, by_file_only: bool,
+                 scale: float | None = None) -> str:
     # HarfBuzz: luaotfload's node mode shapes Arabic too, but with babel's
     # onchar switching and unicode-math it ends some paragraphs with a node
     # list LuaTeX's line breaker rejects ("invalid list tail").
     lang = cfg['babel']
     feats = f'Renderer=HarfBuzz,RawFeature={{fallback={fallback}}}'
+    if scale:
+        feats = f'Scale={scale:g},' + feats
     by_name = f'\\babelfont[{lang}]{{{fam}}}[{feats}]{{{name}}}'
     files = (cfg.get('files') or {}).get(name)
     if not files:
@@ -195,10 +228,22 @@ def _arabic_font(cfg: dict, fam: str, name: str, fallback: str, by_file_only: bo
             f'  {{{by_file}}}%\n  {{{by_name}}}\n')
 
 
-def _arabic_fonts(cfg: dict, by_file_only: bool = True) -> str:
+def _arabic_fonts(cfg: dict, by_file_only: bool = True, match: bool = False) -> str:
+    """The Arabic-script fonts; `match` (the Beamer decks, set in sans)
+    scales the Arabic sans to the Latin sans (`match_scale`)."""
+    def scale(name):
+        f = (cfg.get('files') or {}).get(name)
+        return match_scale(Path(f['dir']) / f['upright']) if match and f else None
     return (_arabic_font(cfg, 'rm', cfg['rm'], 'd2lfbrm', by_file_only)
-            + _arabic_font(cfg, 'sf', cfg['sf'], 'd2lfbsf', by_file_only)
-            + _arabic_font(cfg, 'tt', cfg['sf'], 'd2lfbsf', by_file_only))
+            + _arabic_font(cfg, 'sf', cfg['sf'], 'd2lfbsf', by_file_only, scale(cfg['sf']))
+            + _arabic_font(cfg, 'tt', cfg['sf'], 'd2lfbsf', by_file_only, scale(cfg['sf'])))
+
+
+# Equation numbers on the left, as books in Arabic script set them: amsmath's
+# leqno switch (\tag too). babel's bidi=basic leaves them at the right
+# margin, i.e. at the start of a right-to-left line. \csname: no
+# \makeatletter needed, and \relax where amsmath is not loaded.
+EQNO_LEFT = '\\csname tagsleft@true\\endcsname\n'
 
 
 LTR_ENVS = ('Shaded', 'Highlighting', 'verbatim', 'Verbatim')
@@ -265,6 +310,7 @@ def book_preamble(cfg: dict, latin: dict, quarto: dict | None = None) -> str:
             out.append(f'\\{cmd}{_opts(opts)}{{{name}}}\n')
     out.append(_ltr())
     out.append(_captions(cfg, quarto))
+    out.append(EQNO_LEFT)
     return ''.join(out)
 
 
@@ -284,7 +330,7 @@ def beamer_preamble(cfg: dict | None = None) -> str:
         name, opts = latin[k]
         out.append(f'\\IfFontExistsTF{{{name}-Regular.ttf}}{{\\babelfont{{{k}}}'
                    f'{_opts(opts, f"RawFeature={{fallback={fb}}}")}{{{name}}}}}{{}}\n')
-    out.append(_arabic_fonts(cfg, by_file_only=False))
+    out.append(_arabic_fonts(cfg, by_file_only=False, match=True))
     out.append('\\setmathrm{Latin Modern Roman}\n')
     out.append(_ltr(LTR_ENVS + ('Output',)))
     return ''.join(out)
@@ -393,14 +439,34 @@ def rtl_pptx_xml(xml: str) -> str:
     return PARA.sub(_rtl_para, xml)
 
 
-def rtl_pptx(path: Path):
+THEME_CS = re.compile(r'(<a:(?:major|minor)Font>(?:(?!</a:(?:major|minor)Font>).)*?'
+                      r'<a:cs typeface=")(")', re.S)
+
+
+def rtl_pptx_theme(xml: str, font: str | None) -> str:
+    """The theme with `font` (the Arabic sans) as its complex-script font,
+    where the theme names none: the font the PowerPoint fit measures Arabic
+    with (the tag's pptx_fit.py, patched; d2l-neu names it itself)."""
+    if not font:
+        return xml
+    esc = font.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+    return THEME_CS.sub(lambda m: m.group(1) + esc + m.group(2), xml)
+
+
+def rtl_pptx(path: Path, cfg: dict | None = None):
     """Set the right-to-left paragraphs of a deck written by the tag's
     slides_to_pptx.py (pandoc's pptx writer leaves every paragraph left to
-    right): bullets, alignment and the order of mixed runs follow."""
+    right): bullets, alignment and the order of mixed runs follow; and the
+    theme's complex-script font."""
     import shutil
     import tempfile
     import zipfile
     path = Path(path)
+    if cfg is None:
+        try:
+            cfg = load()
+        except (OSError, ValueError):
+            cfg = {}
     with tempfile.NamedTemporaryFile(dir=path.parent, suffix='.pptx', delete=False) as tmp:
         out = Path(tmp.name)
     try:
@@ -409,6 +475,8 @@ def rtl_pptx(path: Path):
                 data = zin.read(info)
                 if re.fullmatch(r'ppt/slides/slide\d+\.xml', info.filename):
                     data = rtl_pptx_xml(data.decode('utf-8')).encode('utf-8')
+                elif re.fullmatch(r'ppt/theme/theme\d+\.xml', info.filename):
+                    data = rtl_pptx_theme(data.decode('utf-8'), cfg.get('sf')).encode('utf-8')
                 zout.writestr(info, data)
         shutil.move(out, path)
     finally:
