@@ -358,7 +358,10 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    the left edge over the sidebar column, while Quarto moves the sidebar and
    menu to the right; `rtl.RTL_LOGO_CSS` (part of `RTL_HTML_CSS`) moves the
    logo box to the right edge above the sidebar, ends the navbar at its left
-   edge and puts search at the far end. Every selector starts with `[dir=rtl]`. For a
+   edge and puts search at the far end. `rtl.RTL_CODE_CSS` (and the deck CSS)
+   keep code blocks, cell outputs and inline code left to right: they had
+   inherited `dir=rtl`, which right-aligned every line and moved trailing
+   punctuation to the other end. Every selector starts with `[dir=rtl]`. For a
    `dir: rtl` language and a tag without them, `l10n build`
    (`setup_rtl_html`) adds hook lines marked `# l10n build: RTL HTML` to the
    tag's `i18n._head_extras` (the head include of every page) and

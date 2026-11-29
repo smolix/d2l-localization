@@ -401,6 +401,9 @@ class TestHooks(ArRepo):
         self.assertIn(rtl.RTL_DECK_CSS, out)
         for lang, text in before.items():                         # left to right: unchanged
             self.assertEqual(self.css(wt, lang), text, lang)
+        self.assertIn('[dir=rtl] div.sourceCode, [dir=rtl] pre, [dir=rtl] .cell-output '
+                      '{ direction: ltr; text-align: left; }', out)
+        self.assertIn('[dir=rtl] .reveal pre { direction: ltr;', out)
         self.assertIn('[dir=rtl] body.nav-sidebar #quarto-sidebar .sidebar-header '
                       '{ left: auto !important; right: 0 !important;', out)
         # every selector is scoped to right-to-left pages, inside @media too

@@ -463,6 +463,16 @@ def quarto_yml(yml: str, dst: Path, overrides: dict | None = None,
 # left end of the item it precedes. The decks' progress bar fills from the
 # right. Every selector starts with [dir=rtl]. The desktop logo box moves to
 # the right edge, above the sidebar.
+# Code stays left to right (d2l-neu PR #359): code blocks, cell outputs and
+# inline code inherited dir=rtl, which right-aligned every line, put the copy
+# button over the code and moved a line's trailing punctuation (":", ")") to
+# its other end. Inline code is isolated so its parentheses keep their
+# direction inside Arabic text.
+RTL_CODE_CSS = (
+    '[dir=rtl] div.sourceCode, [dir=rtl] pre, [dir=rtl] .cell-output '
+    '{ direction: ltr; text-align: left; }\n'
+    '[dir=rtl] code { direction: ltr; unicode-bidi: isolate; }\n'
+)
 # The desktop header (_d2l-theme.scss, min-width 992px) pins the logo box over
 # the 280px sidebar column at the left edge and starts the navbar at its right
 # edge. Quarto moves the sidebar to the right, so the logo moves with it, the
@@ -485,9 +495,11 @@ RTL_HTML_CSS = (
     '[dir=rtl] .breadcrumb-item + .breadcrumb-item::before { float: right; padding-right: 0; padding-left: var(--bs-breadcrumb-item-padding-x); content: "<"; direction: ltr; unicode-bidi: isolate; }\n'
     '[dir=rtl] .quarto-page-breadcrumbs .breadcrumb-item, [dir=rtl] .quarto-page-breadcrumbs .breadcrumb-item + .breadcrumb-item { padding-right: 0; padding-left: .33em; }\n'
     '[dir=rtl] .quarto-page-breadcrumbs .breadcrumb-item::before { padding-right: 0; padding-left: .33em; }\n'
-    + RTL_LOGO_CSS
+    + RTL_CODE_CSS + RTL_LOGO_CSS
 )
-RTL_DECK_CSS = '[dir=rtl] .reveal .progress span { transform-origin: 100% 0; }'
+RTL_DECK_CSS = ('[dir=rtl] .reveal .progress span { transform-origin: 100% 0; } '
+                '[dir=rtl] .reveal pre { direction: ltr; text-align: left; } '
+                '[dir=rtl] .reveal code { direction: ltr; unicode-bidi: isolate; }')
 
 
 # ── PowerPoint ───────────────────────────────────────────────────────
