@@ -1,5 +1,5 @@
 # UI strings and settings for Українська (uk): the D2L_LOCALE_FILE of `l10n build uk`.
-# Generated from d2l-neu i18n/en.yml by `l10n strings uk`; edit the values. Keys marked "# TODO translate" still hold the English text.
+# Generated from d2l-neu i18n/en.yml by `l10n strings uk`; edit the values.
 
 # UI string catalog of the book: every piece of text the build emits outside
 # the chapter sources (navbar, injected HTML/JS, slide index and templates,
@@ -52,187 +52,188 @@ pdf.lang: null
 # English needs none.
 
 # ── Book ─────────────────────────────────────────────────────────────────────
-book.title: "Dive into Deep Learning"  # TODO translate
+book.title: "Занурення в глибоке навчання"
 # Headings and link texts the build finds in the chapter sources. A translated
 # source may use the English text or this one.
-book.exercises_heading: "Exercises"  # TODO translate
-book.discussions_link: "Discussions"  # TODO translate
+book.exercises_heading: "Вправи"
+book.discussions_link: "Обговорення"
 
 # ── Navbar (_quarto.yml) ─────────────────────────────────────────────────────
-nav.slides: "Slides"  # TODO translate
-nav.courses: "Courses"  # TODO translate
-nav.github: "GitHub"  # TODO translate
-nav.discuss: "Discuss"  # TODO translate
-nav.pdf: "PDF"  # TODO translate
-nav.pdf_parts: "Parts (PyTorch)"  # TODO translate
-nav.part_basics: "Basics"  # TODO translate
-nav.part_advanced: "Advanced"  # TODO translate
-nav.part_language_models: "Language Models"  # TODO translate
-nav.part_mathematics: "Mathematics for Deep Learning"  # TODO translate
-nav.notebooks: "Notebooks"  # TODO translate
-nav.language: "Language"  # TODO translate
+nav.slides: "Слайди"
+nav.courses: "Курси"
+nav.github: "GitHub"
+nav.discuss: "Обговорити"
+nav.pdf: "PDF"
+nav.pdf_parts: "Частини (PyTorch)"
+nav.part_basics: "Основи"
+nav.part_advanced: "Поглиблені теми"
+nav.part_language_models: "Мовні моделі"
+nav.part_mathematics: "Математика для глибокого навчання"
+nav.notebooks: "Блокноти"
+nav.language: "Мова"
 
 # ── Right-sidebar Slides block (_d2l-tabs.html) ──────────────────────────────
-toc_slides.label: "Slides · {fw}"  # TODO translate
-toc_slides.label_missing: "Slides · {fw} n/a"  # TODO translate
-toc_slides.html: "HTML"  # TODO translate
-toc_slides.pdf: "PDF"  # TODO translate
-toc_slides.pptx: "PowerPoint"  # TODO translate
-toc_slides.latex: "LaTeX"  # TODO translate
-toc_slides.open_html: "Open the {fw} slides for this section"  # TODO translate
-toc_slides.open_pdf: "Open the {fw} slides as a PDF (Beamer)"  # TODO translate
-toc_slides.open_pptx: "Download the {fw} slides as an editable PowerPoint file"  # TODO translate
-toc_slides.open_latex: "Download the Beamer LaTeX source of the {fw} slides (zip)"  # TODO translate
-toc_slides.export_missing: "Not available for these slides yet"  # TODO translate
-toc_slides.deck_missing: "No {fw} deck. Available: {list}"  # TODO translate
-toc_slides.none: "No slides for this section"  # TODO translate
+toc_slides.label: "Слайди · {fw}"
+toc_slides.label_missing: "Слайди · {fw} (недоступні)"
+toc_slides.html: "HTML"
+toc_slides.pdf: "PDF"
+toc_slides.pptx: "PowerPoint"
+toc_slides.latex: "LaTeX"
+toc_slides.open_html: "Відкрити слайди цього підрозділу для {fw}"
+toc_slides.open_pdf: "Відкрити слайди для {fw} у форматі PDF (Beamer)"
+toc_slides.open_pptx: "Завантажити слайди для {fw} як файл PowerPoint, який можна редагувати"
+toc_slides.open_latex: "Завантажити вихідний код слайдів для {fw} у форматі LaTeX (Beamer, ZIP)"
+toc_slides.export_missing: "Ці слайди поки недоступні в цьому форматі"
+toc_slides.deck_missing: "Слайдів для {fw} немає. Доступні версії для {list}."
+toc_slides.none: "Для цього підрозділу немає слайдів"
 
 # ── Share buttons (_d2l-tabs.html) ───────────────────────────────────────────
-share.label: "Share"  # TODO translate
-share.x: "Share on X (Twitter)"  # TODO translate
-share.facebook: "Share on Facebook"  # TODO translate
-share.threads: "Share on Threads"  # TODO translate
-share.linkedin: "Share on LinkedIn"  # TODO translate
+share.label: "Поділитися"
+share.x: "Поділитися в X (Twitter)"
+share.facebook: "Поділитися у Facebook"
+share.threads: "Поділитися в Threads"
+share.linkedin: "Поділитися в LinkedIn"
 
 # ── Run-notebook block (_d2l-notebooks.html) ─────────────────────────────────
-notebook.label: "Run notebook · {fw}"  # TODO translate
-notebook.colab: "Colab"  # TODO translate
-notebook.kaggle: "Kaggle"  # TODO translate
-notebook.download: "Download"  # TODO translate
-notebook.unavailable: "Notebook unavailable"  # TODO translate
-notebook.unavailable_title: "No hosted notebook is available for this page"  # TODO translate
-notebook.open_colab: "Open the {fw} notebook in Colab"  # TODO translate
-notebook.open_kaggle: "Import the {fw} notebook into Kaggle"  # TODO translate
-notebook.kaggle_missing: "Kaggle import is unavailable for this notebook"  # TODO translate
-notebook.open_download: "Download the {fw} notebook"  # TODO translate
+notebook.label: "Запустити блокнот · {fw}"
+notebook.colab: "Colab"
+notebook.kaggle: "Kaggle"
+notebook.download: "Завантажити"
+notebook.unavailable: "Блокнот недоступний"
+notebook.unavailable_title: "Для цієї сторінки немає блокнота, який можна запустити онлайн"
+notebook.open_colab: "Відкрити блокнот для {fw} у Colab"
+notebook.open_kaggle: "Імпортувати блокнот для {fw} у Kaggle"
+notebook.kaggle_missing: "Цей блокнот неможливо імпортувати в Kaggle"
+notebook.open_download: "Завантажити блокнот для {fw}"
 
 # ── Mobile navigation drawer (_d2l-mobilenav.html) ───────────────────────────
-mobilenav.open: "Open menu"  # TODO translate
-mobilenav.home: "Home"  # TODO translate
-mobilenav.home_alt: "Dive into Deep Learning — home"  # TODO translate
-mobilenav.close: "Close"  # TODO translate
-mobilenav.contents: "Contents"  # TODO translate
-mobilenav.menu: "Menu"  # TODO translate
+mobilenav.open: "Відкрити меню"
+mobilenav.home: "Головна"
+mobilenav.home_alt: "Занурення в глибоке навчання — головна сторінка"
+mobilenav.close: "Закрити"
+mobilenav.contents: "Зміст"
+mobilenav.menu: "Меню"
 
 # ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
-languages.current: "current language"  # TODO translate
-notfound.title: "Page not found"  # TODO translate
-notfound.text: "This page does not exist in this edition of the book. Taking you to the home page."  # TODO translate
-notfound.link: "Go to the home page"  # TODO translate
+languages.current: "поточна мова"
+notfound.title: "Сторінку не знайдено"
+notfound.text: "Цієї сторінки немає в цьому виданні книги. Зараз відкриється головна сторінка."
+notfound.link: "Перейти на головну сторінку"
 
 # ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
-deck.home_title: "Dive into Deep Learning — book home"  # TODO translate
-deck.book_chapter: "Book Chapter"  # TODO translate
-deck.fullscreen: "Fullscreen"  # TODO translate
-deck.fullscreen_title: "Toggle fullscreen view (shortcut: F)"  # TODO translate
-deck.fullscreen_aria: "Toggle fullscreen"  # TODO translate
-deck.fullscreen_exit_title: "Exit fullscreen view (Esc)"  # TODO translate
-deck.fullscreen_mobile_title: "Toggle fullscreen view for mobile, iPad, or projector (shortcut: F)"  # TODO translate
-deck.fullscreen_mobile_aria: "Toggle fullscreen view"  # TODO translate
-deck.presenter_title: "Open speaker / presenter view in a second window (shortcut: S)"  # TODO translate
-deck.presenter_aria: "Presenter view"  # TODO translate
+deck.home_title: "Занурення в глибоке навчання — головна сторінка книги"
+deck.book_chapter: "Розділ книги"
+deck.fullscreen: "На весь екран"
+deck.fullscreen_title: "Перемкнути повноекранний режим (клавіша F)"
+deck.fullscreen_aria: "Перемкнути повноекранний режим"
+deck.fullscreen_exit_title: "Вийти з повноекранного режиму (Esc)"
+deck.fullscreen_mobile_title: "Перемкнути повноекранний режим для телефона, iPad або проєктора (клавіша F)"
+deck.fullscreen_mobile_aria: "Перемкнути повноекранний режим"
+deck.presenter_title: "Відкрити режим доповідача в окремому вікні (клавіша S)"
+deck.presenter_aria: "Режим доповідача"
 # The tags on code cells and their outputs (web decks).
-slides.code_label: "In"  # TODO translate
-slides.output_label: "Out"  # TODO translate
+slides.code_label: "Вхід"
+slides.output_label: "Вивід"
 # PowerPoint / Beamer: cover line, footer, LaTeX-bundle README.
-slides.cover: "{book}  ·  {sec}"  # TODO translate
-slides.footer: "{sec} {title}  ·  {host}"  # TODO translate
-slides.beamer_readme: |2  # TODO translate
+slides.cover: "{book}  ·  {sec}"
+slides.footer: "{sec} {title}  ·  {host}"
+slides.beamer_readme: |2
   {title} ({sec}), {book}, https://{host}
-  Beamer source of the slide deck; builds with XeLaTeX (TeX Live 2022 or later):
+  Вихідний код презентації Beamer. Для збирання потрібен XeLaTeX (TeX Live 2022 або новіший):
 
       xelatex {stem}.tex
 
-  Files: {stem}.tex (the deck), d2l-beamer.tex (the D2L theme), sizes.tex
-  (per-frame font sizes fitted so no frame overflows), figures/, d2l-logo.png.
-  Fonts: Source Sans 3 and Inconsolata if installed (free from Google Fonts),
-  else TeX Live's Source Sans Pro and Inconsolata (zi4), else the defaults.
-  To reuse a frame in your own Beamer deck, copy it together with the
-  \input{d2l-beamer} preamble lines; \dtlstart/\dtlend only set its size.
+  Файли: {stem}.tex (презентація), d2l-beamer.tex (тема D2L), sizes.tex
+  (розміри шрифту підібрано для кожного кадру, щоб умістити весь вміст), figures/, d2l-logo.png.
+  Використовуються шрифти Source Sans 3 та Inconsolata, якщо їх установлено (доступні безплатно в Google Fonts).
+  Інакше використовуються Source Sans Pro та Inconsolata (zi4) з TeX Live, а за їх відсутності — типові шрифти.
+  Щоб використати кадр у власній презентації Beamer, скопіюйте його разом
+  із рядками преамбули з \input{d2l-beamer}. Команди \dtlstart/\dtlend лише задають його розмір.
 
 # ── Slides landing page (tools/build_slides_index.py) ────────────────────────
-slides_index.title: "Slides"  # TODO translate
-slides_index.page_title: "Slides – {book}"  # TODO translate
-slides_index.lead: "Each section of the book comes with a slide deck for lectures and self-study, {n} decks in all. A deck runs in the browser with the code and outputs of the framework you choose below. You can also download it as a PDF, as an editable PowerPoint file, or as Beamer LaTeX source to adapt for your own course."  # TODO translate
-slides_index.framework: "Framework"  # TODO translate
-slides_index.parts: "Parts"  # TODO translate
-slides_index.chapter_overview: "Chapter overview"  # TODO translate
-slides_index.read_chapter: "Read this chapter in the book"  # TODO translate
-slides_index.read_section: "Read this section in the book"  # TODO translate
-slides_index.pdf: "PDF"  # TODO translate
-slides_index.pptx: "PPTX"  # TODO translate
-slides_index.latex: "LaTeX"  # TODO translate
-slides_index.pdf_title: "Open this deck as a PDF"  # TODO translate
-slides_index.pptx_title: "Download this deck as an editable PowerPoint file"  # TODO translate
-slides_index.latex_title: "Download the Beamer LaTeX source of this deck (zip)"  # TODO translate
-slides_index.chapter: "Chapter {n}"  # TODO translate
-slides_index.chapters: "Chapters {first}&ndash;{last}"  # TODO translate
-slides_index.decks.one: "{n} deck"  # TODO translate
-slides_index.decks.other: "{n} decks"  # TODO translate
-slides_index.all_frameworks: "All four frameworks"  # TODO translate
-slides_index.only: "{list} only"  # TODO translate
-slides_index.list_and: "{head} and {last}"  # TODO translate
-slides_index.list_sep: ", "  # TODO translate
-slides_index.part_fallback: "This part has no {fw} decks; its decks open in {first}."  # TODO translate
+slides_index.title: "Слайди"
+slides_index.page_title: "Слайди — {book}"
+slides_index.lead: "До кожного підрозділу книги додано презентацію для лекцій і самостійного навчання. Усього презентацій — {n}. Презентації відкриваються в браузері. У них наведено код і результати його виконання для фреймворку, який ви виберете нижче. Ви також можете завантажити презентацію у форматі PDF, як файл PowerPoint, який можна редагувати, або як вихідний код LaTeX (Beamer), щоб адаптувати її до свого курсу."
+slides_index.framework: "Фреймворк"
+slides_index.parts: "Частини"
+slides_index.chapter_overview: "Огляд розділу"
+slides_index.read_chapter: "Прочитати цей розділ у книзі"
+slides_index.read_section: "Прочитати цей підрозділ у книзі"
+slides_index.pdf: "PDF"
+slides_index.pptx: "PPTX"
+slides_index.latex: "LaTeX"
+slides_index.pdf_title: "Відкрити презентацію у форматі PDF"
+slides_index.pptx_title: "Завантажити презентацію як файл PowerPoint, який можна редагувати"
+slides_index.latex_title: "Завантажити вихідний код LaTeX (Beamer) для цієї презентації (ZIP)"
+slides_index.chapter: "Розділ {n}"
+slides_index.chapters: "Розділи {first}&ndash;{last}"
+slides_index.decks.one: "{n} презентація"
+slides_index.decks.other: "Кількість презентацій: {n}"
+slides_index.all_frameworks: "Усі чотири фреймворки"
+slides_index.only: "Лише {list}"
+slides_index.list_and: "{head} і {last}"
+slides_index.list_sep: ", "
+slides_index.part_fallback: "У цій частині немає презентацій для {fw}. Доступні презентації відкриватимуться у версії для {first}."
 
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
-pdf.subtitle: "{fw} Edition"  # TODO translate
-pdf.blurb: "An interactive deep learning book with code, math, and discussions."  # TODO translate
-pdf.references: "References"  # TODO translate
-pdf.chapter: "Chapter"  # TODO translate
-pdf.section: "Section"  # TODO translate
-pdf.online_appendix: "the online appendix \"{title}\""  # TODO translate
+pdf.subtitle: "Видання для {fw}"
+pdf.blurb: "Інтерактивна книга про глибоке навчання з кодом, математикою й обговореннями."
+pdf.references: "Список літератури"
+pdf.chapter: "Розділ"
+pdf.section: "Підрозділ"
+pdf.online_appendix: "онлайн-додаток «{title}»"
 # The back of the cover; {book} comes in italics.
-pdf.version: "{book}, version {date}."  # TODO translate
+pdf.version: "{book}, версія від {date}."
 
 # ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
-notebooks.readme: |2  # TODO translate
-  # {book} — {fw} notebooks
+notebooks.readme: |2
+  # {book} — інтерактивні блокноти для {fw}
 
-  These are the executed {fw} notebooks from the book. Computed outputs and the
-  figures referenced by the notebooks are included. The matching `d2l` source and
-  pinned environments are included as well.
+  Це блокноти з книги, код у яких виконано за допомогою {fw}. До них додано результати
+  обчислень і рисунки, на які є посилання в блокнотах. До пакета також входять
+  відповідний вихідний код `d2l` і середовища з фіксованими версіями залежностей.
 
-  The latest source is at <https://github.com/smolix/d2l-neu>.
+  Найновіший вихідний код доступний за адресою <https://github.com/smolix/d2l-neu>.
 
-  ## CPU setup (recommended first)
+  ## Налаштування для CPU (радимо почати з цього кроку)
 
-  Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
+  Установіть [uv](https://docs.astral.sh/uv/getting-started/installation/) і виконайте:
 
       uv venv --python 3.12
       uv pip sync pylock.cpu.toml
       uv run --no-sync jupyter lab
 
-  {cpu_note}## NVIDIA GPU setup
+  {cpu_note}## Налаштування для GPU NVIDIA
 
-  On Linux/x86-64 with a compatible NVIDIA driver, replace the CPU lock above:
+  У Linux на архітектурі x86-64 із сумісним драйвером NVIDIA замість наведеного
+  вище файла з фіксованими версіями залежностей для CPU використайте відповідний
+  файл для GPU:
 
       uv pip sync pylock.gpu.toml
       uv run --no-sync jupyter lab
 
-  The GPU lock is framework-specific; check that `nvidia-smi` works before using
-  it. The notebooks import the backend as, e.g.:
+  Вибір файла для GPU залежить від фреймворку. Перед установленням залежностей
+  перевірте, чи працює `nvidia-smi`. У блокнотах модуль фреймворку імпортується з пакета `d2l`.
 
       from d2l import {mod} as d2l
 
-  Notebook outputs can be read offline. Executing notebooks that use datasets or
-  pretrained models downloads those assets on first use and therefore needs an
-  internet connection and additional disk space.
-notebooks.cpu_note_pytorch: |2+  # TODO translate
-  The Language Models chapters (`chapter_lm-*`) need Transformers and the OpenAI client
-  on top of PyTorch: for them use `pylock.lm-cpu.toml` (or `pylock.lm-gpu.toml`)
-  in a separate venv, e.g. `uv venv --python 3.12 .venv-lm`, then
+  Результати виконання блокнотів можна переглядати без інтернету. Якщо блокнот
+  використовує набори даних або попередньо навчені моделі, їх буде завантажено під
+  час першого використання. Для цього потрібні доступ до інтернету й додаткове місце на диску.
+notebooks.cpu_note_pytorch: |2+
+  Для розділів частини «Мовні моделі» (`chapter_lm-*`), крім PyTorch, потрібні Transformers і клієнт OpenAI.
+  Використайте `pylock.lm-cpu.toml` (або `pylock.lm-gpu.toml`) в окремому
+  віртуальному середовищі. Наприклад, спочатку виконайте `uv venv --python 3.12 .venv-lm`, а потім
   `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
 
-
-notebooks.cpu_note_mxnet: |2+  # TODO translate
-  On Apple Silicon, use `pylock.cpu-macos.toml` instead of `pylock.cpu.toml`.
+notebooks.cpu_note_mxnet: |2+
+  На комп’ютерах з Apple Silicon використайте `pylock.cpu-macos.toml` замість `pylock.cpu.toml`.
 
 # Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
 # the placeholder pages of chapters outside the translation scope and the "(English)" marker.
-l10n.english_marker: "(English)"  # TODO translate
-l10n.chapter_not_translated: "This chapter has not been translated yet. It is available in English:"  # TODO translate
-l10n.part_not_translated: "This part has not been translated yet. Its chapters are available in English:"  # TODO translate
+l10n.english_marker: "(англійською)"
+l10n.chapter_not_translated: "Цей розділ ще не перекладено. Він доступний англійською:"
+l10n.part_not_translated: "Цю частину ще не перекладено. Її розділи доступні англійською:"
 
 # Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
 # writes word + number ("Section 2.1.3"); a language that puts the word after or
