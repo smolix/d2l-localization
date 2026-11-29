@@ -80,7 +80,9 @@ class TestLatex(unittest.TestCase):
                      '\\setmathrm[Path=static/fonts/,Extension=.ttf,UprightFont=*-Regular,'
                      'BoldFont=*-Bold,ItalicFont=*-Italic]{SourceSerif4}\n',
                      '\\AtBeginEnvironment{Shaded}{\\selectlanguage{english}}\n',
-                     '\\renewcommand{\\texttt}[1]{\\foreignlanguage{english}{\\dtlrtltexttt{#1}}}\n'):
+                     '\\babelprovide[import,onchar=ids fonts,hyphenrules=nohyphenation]{english}\n',
+                     '\\renewcommand{\\texttt}[1]{\\ifmmode\\dtlrtltexttt{#1}\\else'
+                     '\\foreignlanguage{english}{\\dtlrtltexttt{#1}}\\fi}\n'):
             self.assertIn(line, tex)
         self.assertIn("'./static/fonts/SourceSerif4-Regular.ttf', './static/fonts/DejaVuSans",
                       tex)                       # the Arabic serif falls back to the Latin one
@@ -104,9 +106,16 @@ class TestLatex(unittest.TestCase):
 
     def test_beamer(self):
         tex = rtl.beamer_preamble(cfg())
-        self.assertIn('\\IfFileExists{/f/Naskh-Regular.ttf}%\n', tex)
-        self.assertIn('{\\babelfont[arabic]{rm}[Renderer=HarfBuzz,RawFeature={fallback=d2lfbrm}]'
-                      '{Noto Naskh Arabic}}\n', tex)          # elsewhere: by name
+        # Latin runs switch the language only; node mode; the sans for \\rmfamily
+        self.assertIn('\\babelprovide[import,onchar=ids,hyphenrules=nohyphenation]{english}\n', tex)
+        self.assertNotIn('HarfBuzz', tex)
+        self.assertNotIn('Naskh', tex)
+        feats = ('UprightFeatures={RawFeature={fallback=d2lfbsf}},'
+                 'BoldFeatures={RawFeature={fallback=d2lfbsfbf}}')
+        self.assertIn('\\IfFileExists{/f/Sans-Regular.ttf}%\n', tex)
+        self.assertIn('{\\babelfont[arabic]{rm}[' + feats + ']{Noto Sans Arabic}}\n',
+                      tex)                                     # elsewhere: by name
+        self.assertIn("add_fallback('d2lfbsfbf', chain({'SourceSans3-Bold.ttf'", tex)
         self.assertIn('\\IfFontExistsTF{SourceSans3-Regular.ttf}', tex)
         self.assertIn('\\AtBeginEnvironment{Output}{\\selectlanguage{english}}\n', tex)
         with tempfile.TemporaryDirectory() as tmp:

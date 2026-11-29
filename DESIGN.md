@@ -309,6 +309,18 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    scaled). `rtl_pptx` also names the locale's sans as the PowerPoint
    theme's complex-script font. The table-of-contents heading is
    `quarto.toc-title-document` in `ar/strings.yml`.
+   The Beamer decks differ from the book in three more settings
+   (`beamer_preamble`), because the book's settings stopped about one deck in
+   five under LuaTeX 1.17 and babel 24.1 (TeX Live 2023) with node-list
+   errors in list items and table cells that hold inline math ("Infinite
+   glue shrinkage", "invalid list tail", "trying to delete an attribute
+   reference"): Latin runs in the Arabic text switch the language only
+   (`onchar=ids`) and take their glyphs from the Arabic fonts' fallback
+   chains (Source Sans 3, its bold for the bold shape; at the Arabic font's
+   scale), the Arabic fonts are shaped in luaotfload's node mode, not
+   HarfBuzz, and `\rmfamily` uses the Arabic sans (a `\textrm{GPU}` in math
+   would otherwise leave Noto Naskh with no glyphs of its own, which LuaTeX
+   refuses). `\texttt` in math keeps its plain meaning, in the book too.
 9. **Quarto's words and the chapter word in the PDFs.** The HTML book shows
    Quarto's words in the language (its language file for `lang`, and the
    `quarto.*` keys). The tag's gen_pdf.py gives the PDF neither (its `lang`
