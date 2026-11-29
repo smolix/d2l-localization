@@ -774,18 +774,21 @@ These recur on every page; write them identically.
 | Table: Model / Input / Params / MACs / Peak / Val Acc; Model / Metric; part / shape / parameters / total | النموذج / المدخلات / المعلَمات / عمليات MAC / ذروة / دقة التحقق; النموذج / المقياس; الجزء / الشكل / المعلَمات / المجموع |
 | Table: Concept / Rule; Mathematical Form; Mathematical Expression; Key Property; Key Capability / Bottleneck; Practical Guideline | المفهوم / القاعدة; العبارة الرياضية; التعبير الرياضي; الخاصية الأساسية; القدرة الأساسية / عنق الزجاجة; الإرشاد العملي |
 | Table: Role & Practical Takeaway; Role & Systems Takeaway; Technique | الدور والخلاصة العملية; الدور والخلاصة من منظور الأنظمة; التقنية |
+| Review & Practice; Empirical Check; Empirical Benchmark; First-Order Optimization (kickers); Summary: X Toolkit | المراجعة والتدريب; التحقق التجريبي; اختبار معياري تجريبي; التحسين من المرتبة الأولى; الملخص: عدة X |
 
 - **Slash and ampersand in headers.** A slash stays a slash; & becomes و.
   "A / B" with a shared head noun shares it in Arabic: "high- / low-frequency"
   → عالي / منخفض التردد.
 - **Enumerated titles.** "Pillar 1 — X", "Route 1 — X" → الركيزة 1، X (dash →
-  comma; a colon stays); Roman series stay Latin (الاستعادة I / II); "Step 1 & 2"
+  comma; a colon stays); Roman series stay Latin (الاستعادة I / II), and a
+  bold lead-in that is only a Roman numeral takes الخطوة (**I. Squaring.** → **الخطوة I: التربيع.**); "Step 1 & 2"
   → الخطوتان 1 و 2; "Unit 1 / Unit 2" → الوحدة الأولى / الوحدة الثانية.
 - **"Why …" titles** are questions with ؟, a lead-in "Why never …:" → سبب …:.
   Verb-led titles become noun phrases: "Notice the flaw:" → العيب الظاهر:;
   "Replacing A by B" → الاستعاضة عن A بـ B (the English order of A and B kept).
 - **"How X affects Y" titles** become a noun phrase: أثر X في Y. A lead-in
-  "In words:" → بعبارة أخرى:.
+  "In words:" → بعبارة أخرى:; also "In words," opening a body sentence
+  (✗ بالكلمات).
 - **Tasks on slides** take المطلوب. With a colon in the English: "Work out …
   for each scenario:" → المطلوب: حساب … في كل حالة:; as a sentence without a
   colon: "Work out these 3 problems." → المطلوب حل هذه المسائل الثلاث.
@@ -801,6 +804,9 @@ These recur on every page; write them identically.
 - **A kicker or title starting with a number** is reordered: "[7,850 Learnable
   Parameters]" → [المعلَمات القابلة للتعلم: 7,850]; "[40 Steps vs. 139 Steps]" →
   [الخطوات: 40 مقابل 139]; "1,000 Valley Runs" → جولات الوادي الـ 1,000.
+- **An acronym stays Latin on slides only from the slide that introduces it**
+  (a title such as “جداءات المصفوفة الهيسية بالمتجه (HVP)”, FTC on the integral
+  page); a cover slide before that writes it out.
 - **Slide shorthand is written out** (LR → معدل التعلم، RF → مجال الاستقبال،
   params → معلَمات، std → انحراف معياري); acronyms that are names (BN, GAP, MAC,
   FLOP) stay Latin with a class noun.
@@ -1074,6 +1080,8 @@ Additions to §5.4:
   noun: "`pos='learned'`:" as a lead-in or a named option → الخيار
   `pos='learned'`; arm names (`no balancing`, `frozen router`, `dense`) → الإعداد
   / الطرف / النموذج `…`; a plot colour → المنحنى `C0`.
+- **The imports sentence** "We use the following imports throughout this
+  section." → نستخدم في هذا القسم كله عمليات الاستيراد التالية.
 - **`if`--`else`** and a run of names joined by slashes (RandAugment/Mixup/CutMix)
   are copied as one left-to-right run; "`a` / `b`" → `a` أو `b`.
 
@@ -1110,6 +1118,12 @@ Additions to §5.4:
   مفرد is the singular value or vector, منفردة the singular matrix; الباقي is
   the residual, so the Gram–Schmidt remainder → المتبقي; a factor that scales
   → محجَّم (المقيس only inside glossary terms).
+- **Calculus (math appendix):** الحد is the bound, so a term of an expansion
+  or a boundary term → مقدار (المقدار التكعيبي، المقدار الطرفي); التجميع is
+  pooling, so grouping terms → الضم and associating a matrix product → وضع
+  الأقواس; اشتق is "differentiate", so "derive" → يستخرج; شعاع reads as
+  "vector", so a ray → نصف مستقيم, or اتجاه for a direction from a point;
+  حقيقي is real-valued, so "true" → الفعلي.
 - **A glossary term keeps its spelling** where the chapter marks the same word
   elsewhere: ديناميكيات لانجفان الملدنة beside السلّم الملدَّن.
 - **Agent nouns and passives that read as another word carry their mark**
