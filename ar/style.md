@@ -740,6 +740,7 @@ to §1–§10; chapter checks override units. Single terms are in the glossary a
 | "the Basics part", "Parts 3 & 4", "Part 1: …" | جزء *الأساسيات*; الجزءان 3 و 4; الجزء 1: … | part names keep the English italics |
 | Legacy … Library (build-only, unlisted) | مكتبة … القديمة (للبناء فقط، غير مدرجة) | `*-lib.md` pages |
 | Legacy … Shims (build-only, unlisted) | دوال التوافق القديمة لـ … (للبناء فقط، غير مدرجة) | "Legacy Tokenizer Shims" → دوال التوافق القديمة للمجزئ |
+| X Base Class (build-only, unlisted) | الصنف الأساسي X (للبناء فقط، غير مدرجة) | the tag is fixed and stays feminine (it describes the page) after a masculine head |
 | *Name, date* (signature line) | *بقلم Name، date* | starts with an Arabic word; months transliterated: نوفمبر، يوليو |
 
 - **Heading patterns.** "X as Y" → X بوصفه / بوصفها Y (المربعات الصغرى بوصفها
@@ -911,6 +912,8 @@ word separates the source's Latin name from its Latin link text.
   نافذة عرضها 4096; "pre" / "pre and post" → تطبيع مسبق / مسبق ولاحق; "128
   experts, 8 active" → 128 خبيرًا، النشطون منهم 8. Parameter counts in cells
   (46.7B / 12.9B) are copied, not turned into مليار.
+- **Tier labels in price tables** stay in parentheses after the provider's Latin
+  name, as a bare Arabic noun: Vast.ai (سوق)، AWS (سحابة ضخمة)، Lambda (متخصص).
 - **Hardware and communication tables.** A cell that names a link takes the
   class noun وصلة and بمعدل between the name and the rate: "NVLink 4, 450 GB/s"
   → وصلة NVLink 4 بمعدل 450 GB/s. A cell that counts collectives keeps the
@@ -1002,6 +1005,10 @@ word separates the source's Latin name from its Latin link text.
   in the genitive (200 رمز مميز، 1,000 خطوة). A following adjective agrees
   (1,024 تسلسل اختبار جديدًا). Units written as Arabic words inflect like any
   noun (✗ نوافذ من 128 بايت).
+- **Money in prose and table cells** (§6) takes number grammar on دولار: 5.40
+  دولار، 65 دولارًا، من 2 إلى 6 دولارات، دولاران (the dual drops the digit);
+  a range in a cell: 3,400–4,400 دولار; math spans with `\$` are copied. Dated
+  prices "as of November 2026" → في نوفمبر 2026.
 - **"256K-token" and "a 256K context length"** in prose and captions → 256 ألف
   رمز مميز، طول سياق قدره 256 ألف رمز مميز (✗ 256K in body text); a count
   written with a space in a table cell ("4.3 M") is copied, and two of them are
@@ -1052,6 +1059,12 @@ Additions to §5.4:
   $P(s' \mid s, a)$. A term that ends in a symbol is glossed with وتسمى, so
   that an Arabic word separates the math from the Latin: القاعدة الجشعة
   $\epsilon$ (وتسمى epsilon-greedy); headings and slide titles write الجشعة ε.
+
+- **Interface labels of other software** (JupyterLab, Colab and Kaggle menus,
+  buttons) are copied in English bold after an Arabic class noun: الأمر
+  **Restart Kernel and Run All Cells**، اللوحة **Running**، الزر **Fork**; a
+  menu path keeps its → inside the Latin run. The book's own controls use their
+  Arabic UI strings (**تشغيل الدفتر**، **تنزيل**، *الدفتر غير متاح*).
 
 ### 15.9 Notation lists, math and code in prose
 
@@ -1176,6 +1189,12 @@ Additions to §5.4:
   الحلزوني); التنعيم is the smoothing done by diffusion, so refining a grid or
   a step → التدقيق; خريطة is a flow map, تحويل a generic invertible or linear
   map.
+- **Tools chapter (software and systems):** تثبيت is installing software, so
+  pinning a version → تحديد (يحدد الإصدارات); بصمة is a fingerprint, so a hash →
+  قيمة تجزئة; وسم is a `:label:` or classification label, so a code-block tag
+  (`#@save`, `%%tab`) → علامة; bare حصة is a shard, so a quota → حصة استخدام;
+  ظاهري is the generic "virtual" (الذاكرة الظاهرية، كتل ظاهرية), while a VM is
+  آلة افتراضية; جولة is a run, so a debugging round → دورة تنقيح.
 - **A glossary term keeps its spelling** where the chapter marks the same word
   elsewhere: ديناميكيات لانجفان الملدنة beside السلّم الملدَّن.
 - **Agent nouns and passives that read as another word carry their mark**
