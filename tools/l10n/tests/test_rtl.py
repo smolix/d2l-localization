@@ -271,7 +271,8 @@ class TestHooks(ArRepo):
         wt = self.tmp / 'wt'
         wt.mkdir()
         tar = subprocess.run(['git', 'archive', TAG, 'tools', 'i18n', 'static/d2l-preamble.tex',
-                              '_quarto.yml'], cwd=config.D2L_NEU, capture_output=True, check=True)
+                              '_quarto.yml', 'references.qmd'], cwd=config.D2L_NEU,
+                             capture_output=True, check=True)
         subprocess.run(['tar', '-x', '-C', str(wt)], input=tar.stdout, check=True)
         build.fix_tag_tools(wt)
         return wt
@@ -368,6 +369,61 @@ class TestHooks(ArRepo):
             en.write_text(build.patched_en_yml(en.read_text(encoding='utf-8')), encoding='utf-8')
             self.assertIsNone(build.setup_rtl(ar, wt))
             self.assertFalse((wt / '.l10n/rtl.json').exists())
+
+    def css(self, wt, lang, locale=None):
+        """The tag's head-include extras and deck CSS for `lang`."""
+        env = dict(os.environ, D2L_LANG=lang)
+        env.pop('D2L_LOCALE_FILE', None)
+        if locale:
+            env['D2L_LOCALE_FILE'] = str(locale)
+        r = subprocess.run([sys.executable, '-c',
+                            'import sys; sys.path.insert(0, "tools"); import i18n, gen_slides; '
+                            'print(i18n._head_extras()); print(gen_slides._localized_deck_css())'],
+                           cwd=wt, env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout
+
+    def test_html_chrome(self):
+        wt = self.tree()
+        locale = self.tmp / 'ar.yml'
+        locale.write_text('code: ar\nlang: ar\ndir: rtl\n', encoding='utf-8')
+        before = {lang: self.css(wt, lang) for lang in ('en', 'ja')}
+        self.assertNotIn('[dir=rtl]', self.css(wt, 'ar', locale))
+        self.assertFalse(build.setup_rtl_html(config.get_language('ja'), wt))
+        self.assertNotIn(build.RTL_HTML_MARK, (wt / 'tools/i18n.py').read_text(encoding='utf-8'))
+        ar = config.get_language('ar')
+        self.assertTrue(build.setup_rtl_html(ar, wt))
+        self.assertTrue(build.setup_rtl_html(ar, wt))            # a second build: once
+        for rel in ('tools/i18n.py', 'tools/gen_slides.py'):
+            self.assertEqual((wt / rel).read_text(encoding='utf-8').count(build.RTL_HTML_MARK), 2)
+        out = self.css(wt, 'ar', locale)
+        self.assertIn(rtl.RTL_HTML_CSS, out)
+        self.assertIn(rtl.RTL_DECK_CSS, out)
+        for lang, text in before.items():                         # left to right: unchanged
+            self.assertEqual(self.css(wt, lang), text, lang)
+        # a tag with the CSS of its own (d2l-neu PR #357) gets no hooks
+        i18n_py = wt / 'tools/i18n.py'
+        i18n_py.write_text('RTL_HTML_CSS = ""\n', encoding='utf-8')
+        self.assertFalse(build.setup_rtl_html(ar, wt))
+
+    def test_references_title(self):
+        wt = self.tree()
+        qmd = wt / 'references.qmd'
+        english = qmd.read_text(encoding='utf-8')
+        self.assertTrue(english.startswith(build.REFS_TITLE))
+        ar = config.get_language('ar')
+        self.assertIsNone(build.setup_references(ar, wt))          # no strings.yml
+        ar.root.mkdir(parents=True)
+        (ar.root / 'strings.yml').write_text('dir: rtl\npdf.references: "المراجع"\n',
+                                             encoding='utf-8')
+        self.assertEqual(build.setup_references(ar, wt), 'المراجع')
+        self.assertEqual(build.setup_references(ar, wt), 'المراجع')   # once
+        self.assertEqual(qmd.read_text(encoding='utf-8'),
+                         english.replace('# References ', '# المراجع ', 1))
+        (ar.root / 'strings.yml').write_text('pdf.references: References\n', encoding='utf-8')
+        qmd.write_text(english, encoding='utf-8')
+        self.assertIsNone(build.setup_references(ar, wt))
+        self.assertEqual(qmd.read_text(encoding='utf-8'), english)
 
 
 if __name__ == '__main__':

@@ -27,7 +27,8 @@ make and `postprocess` after it):
 * PDFs leave out-of-scope chapters out (the tag's `PDF_EXCLUDED_FILES`
   mechanism; `fix_latex.py` keeps each remaining chapter's English number),
   slides and notebook zips skip them, and part PDFs are built for in-scope
-  parts only.
+  parts only; the navbar's PDF menu drops the others, and the landing page's
+  part card links to the English PDF with the "(English)" marker.
 
 The tag's tools have no scope switch, so `prepare` applies a few exact,
 anchored edits to the worktree's copies (`PATCHES`); an anchor that is not
@@ -622,6 +623,7 @@ class Prepared:
     refs: int
     files_with_refs: list
     marker: str
+    out_pdf_parts: list = field(default_factory=list)   # part-PDF slugs not built
 
 
 def prepare(lang, sc: Scope, wt: Path, env: dict) -> Prepared:
@@ -661,7 +663,8 @@ def prepare(lang, sc: Scope, wt: Path, env: dict) -> Prepared:
     slides = [f for f in helper['numbering'] if sc.includes(f)]
     make_vars = [f'PDF_PARTS={" ".join(pdf_parts)}', f'SLIDES_FILTER={" ".join(slides)}']
     return Prepared(make_vars, [r[:-3] + '.html' for r in sc.placeholders],
-                    [r[:-3] + '.html' for r in sc.unbuilt], out_dirs, nrefs, touched, marker)
+                    [r[:-3] + '.html' for r in sc.unbuilt], out_dirs, nrefs, touched, marker,
+                    [s for s in slugs if s not in pdf_parts])
 
 
 def _remove_outputs(wt: Path, sc: Scope, out_dirs: list):
@@ -690,6 +693,15 @@ SKIP_DIRS = {'slides', 'site_libs', 'notebooks', 'pdf', 'static', 'img'}
 IMGREF = re.compile(r'\.\./img/([\w./-]+\.(?:svg|png|jpg|jpeg|gif))')
 
 
+def _part_pdf_res(slugs: list) -> tuple:
+    """(text link, href) patterns of links to the part PDFs of `slugs` (the
+    landing page's part cards: cover and "Download the PDF")."""
+    pdf = (r'(?:\./|/|(?:\.\./)*)(pdf/parts/Dive-into-Deep-Learning-(?:'
+           + '|'.join(re.escape(s) for s in slugs) + r')-[a-z]+\.pdf)')
+    return (re.compile(r'(<a href="' + pdf + r'">)([^<]*)(</a>)'),
+            re.compile(r'href="' + pdf + '"'))
+
+
 def _resolve(page: str, href: str) -> str:
     if href.startswith('/'):
         return posixpath.normpath(href.lstrip('/'))
@@ -698,11 +710,15 @@ def _resolve(page: str, href: str) -> str:
 
 def postprocess(lang, wt: Path, prep: Prepared) -> dict:
     """Edit the rendered _book/ (idempotent): markers, noindex, English links,
-    no unbuilt pages, notebook zips without out-of-scope chapters."""
+    no unbuilt pages, notebook zips without out-of-scope chapters. A link to
+    the PDF of a part that is not built (the landing page's part card) goes
+    to the English PDF, with the marker after its text, as references to
+    out-of-scope pages do."""
     book = wt / '_book'
     base = config.get_language('en').url.rstrip('/')
     stats = {'deleted': 0, 'markers': 0, 'noindex': 0, 'links': 0, 'search': 0, 'zips': 0,
-             'unresolved': []}
+             'pdfs': 0, 'unresolved': []}
+    pdf_text, pdf_href = _part_pdf_res(prep.out_pdf_parts) if prep.out_pdf_parts else (None, None)
     for rel in prep.html_unbuilt:
         p = book / rel
         if p.exists():
@@ -733,6 +749,10 @@ def postprocess(lang, wt: Path, prep: Prepared) -> dict:
                 return f'href="{base}/{target}{m.group(2) or ""}" hreflang="en"'
             return m.group(0)
         new = HREF.sub(link, new)
+        if pdf_href:
+            new = pdf_text.sub(lambda m: m.group(1) + m.group(3) + span + m.group(4), new)
+            new, k = pdf_href.subn(lambda m: f'href="{base}/{m.group(1)}" hreflang="en"', new)
+            stats['pdfs'] += k
         if rel in placeholders and NOINDEX not in new:
             new, k = re.subn(r'(<meta charset="utf-8">)', r'\1\n' + NOINDEX, new, count=1)
             if not k:
@@ -788,7 +808,8 @@ def report(stats: dict, prep: Prepared, out=sys.stdout):
           f'{len(prep.html_unbuilt)} section page(s) not built, {prep.refs} reference(s) '
           f'to English in {len(prep.files_with_refs)} file(s); after make: '
           f'{stats["markers"]} sidebar marker(s), {stats["noindex"]} noindex, '
-          f'{stats["links"]} link(s) to English, {stats["deleted"]} stale page(s) deleted, '
+          f'{stats["links"]} link(s) to English, {stats.get("pdfs", 0)} to English part PDFs, '
+          f'{stats["deleted"]} stale page(s) deleted, '
           f'{stats["zips"]} notebook zip(s) filtered', file=out)
     for u in stats['unresolved'][:20]:
         print(f'warning: unresolved reference {u}', file=out)
