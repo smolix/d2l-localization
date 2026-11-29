@@ -80,6 +80,8 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When explaining a target that uses a continuation value, state how the mask handles a terminal transition and a trajectory cut short by a time limit or a fixed collection window. If the reported return and the critic’s target use different horizons, identify the horizon for each.
 - When reporting a ratio-clipping diagnostic, state whether it counts every ratio outside the interval or only samples whose contribution to the objective was clipped.
 - Use «Наочний приклад» for the *Concrete Intuition* slide kicker and «Контрольний тест» for *Experimental Benchmark*.
+- Use «Емпірична перевірка» for the *Empirical Verification* slide kicker.
+- When reporting distances in a feature space, identify the feature extractor. Use FD and squared MMD when the experiment uses its own feature network in place of Inception. Identify the two real subsets used to compute the reference level.
 
 ## Settings and confirmed usage
 
