@@ -2075,3 +2075,40 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - survival function → συνάρτηση επιβίωσης — η συνάρτηση επιβίωσης $G(t)=P(X>t)$
 - thinning (Poisson process) → λέπτυνση — η λέπτυνση διαδικασίας Poisson (ρήμα: λεπτύνω)
 - superposition (Poisson process) → υπέρθεση — η υπέρθεση ανεξάρτητων διαδικασιών Poisson
+
+## chapter_mdl-probability-statistics/mdl-generalization-bounds.md#u04 (gemini gemini-4-neon (high), 2026-11-28)
+
+- bounded differences → φραγμένες διαφορές — συναρτήσεις με φραγμένες διαφορές (ανισότητα McDiarmid)
+- excess risk → πλεονάζων κίνδυνος — ο πλεονάζων κίνδυνος (στη θεωρία στατιστικής μάθησης)
+
+## chapter_mdl-probability-statistics/mdl-naive-bayes.md#u04 (gemini gemini-4-neon (high), 2026-11-28)
+
+- ankle boot (Fashion-MNIST) → μποτάκι — το μποτάκι, τα μποτάκια (παράλληλα προς σανδάλι και αθλητικό παπούτσι)
+- ECE → ECE — το ECE (ουδέτερο, από «αναμενόμενο σφάλμα βαθμονόμησης», ακρωνύμιο χωρίς -s· el/style.md §5.2)
+
+## chapter_mdl-probability-statistics/mdl-exponential-family.md#u05 (gemini gemini-4-neon (high), 2026-11-28)
+
+- Dirichlet distribution → κατανομή Dirichlet — η κατανομή Dirichlet (ελληνικό ουσιαστικό + λατινικό επώνυμο)
+- Dirichlet–Multinomial → Dirichlet–πολυωνυμική — συζυγές ζεύγος Dirichlet–πολυωνυμική
+- pseudo-data → ψευδοδεδομένα — τα ψευδοδεδομένα (ερμηνεία υπερπαραμέτρων συζυγούς εκ των προτέρων κατανομής)
+- concentration parameter → παράμετρος συγκέντρωσης — η παράμετρος συγκέντρωσης (στην κατανομή Dirichlet)
+- predictive probability → προβλεπτική πιθανότητα — η προβλεπτική πιθανότητα (για την επόμενη παρατήρηση)
+- posterior contraction → συστολή της εκ των υστέρων κατανομής — η συστολή της εκ των υστέρων κατανομής (στένεμα με ρυθμό $1/\sqrt{n}$)
+
+## chapter_mdl-probability-statistics/mdl-statistics.md#u05 (gemini gemini-4-neon (high), 2026-11-28)
+
+- false-discovery proportion → αναλογία ψευδών ανακαλύψεων — η αναλογία ψευδών ανακαλύψεων (FDP, διακρίνεται από το ποσοστό ψευδών ανακαλύψεων = false discovery rate, FDR)
+- Stein's lemma → λήμμα Stein — το λήμμα Stein (el/style.md §5.3, §8)
+- Ville's inequality → ανισότητα Ville — η ανισότητα Ville (el/style.md §5.3, §8)
+- stopping time → χρόνος διακοπής — ο χρόνος διακοπής (διάμεσος χρόνος διακοπής = median stopping time)
+- sequential test → διαδοχικός έλεγχος — ο διαδοχικός έλεγχος (αντίθετο: έλεγχος σταθερού δείγματος = fixed-sample test)
+
+## chapter_mdl-probability-statistics/mdl-concentration-generalization.md#u03 (gemini gemini-4-neon (high), 2026-11-28)
+
+- chi-square (distribution/variable) → χι-τετράγωνο — standard Greek statistics term
+- Johnson–Lindenstrauss lemma (probability) → λήμμα Johnson–Lindenstrauss — proper names kept in Latin script with en-dash
+- distortion (random projection) → παραμόρφωση — relative distance error in JL projection
+
+## chapter_mdl-probability-statistics/mdl-maximum-likelihood.md#u05 (gemini gemini-4-neon (high), 2026-11-28)
+
+- pseudo-true parameter → ψευδο-αληθής παράμετρος — η ψευδο-αληθής παράμετρος $\boldsymbol{\theta}^\dagger$ σε εσφαλμένα προδιαγεγραμμένο μοντέλο
