@@ -56,12 +56,13 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When presenting two implementations of the same component, use «реалізація з нуля» and «стисла реалізація» consistently in prose and headings. The second uses the framework’s high-level API.
 - Start recurring slide titles with «Самоперевірка —» for *Concept Check* and «Підсумки —» for *Summary*. Use «Перевірте своє розуміння» for the *Check Your Understanding* kicker and «Основні висновки» for *Key Takeaways*.
 - Use «Підсумки й основні висновки» for the stock slide title *Summary & Key Takeaways*.
-- Use «Самоперевірка» for the *Concept Check* kicker and «Підсумки підрозділу» for the *Section Summary* kicker.
+- Use «Самоперевірка» for the *Concept Check* kicker and «Підсумки підрозділу» for the *Section Summary* and *Section Synthesis* kickers.
 - When a published test split serves as the validation set in an example, use its published designation in the dataset description and its validation role when reporting results. State both when introducing the reuse.
 - Use «Перевірте своє розуміння» for the short *Check* kicker on self-check slides.
 - For metrics computed on a transformed target, name the scale in the first explanation. Preserve the labels printed by code or shown in figures, and explain any shorthand in those labels.
 - In examples with masks, distinguish whether a unit is kept from the value it computes. Describe the probability that several units are kept in terms of their mask states.
 - When comparing storage and memory figures for the same model, say what each figure includes. Distinguish the checkpoint size on disk, the memory for weights alone and the memory needed for training. State which allocations a peak measurement excludes.
+- When reporting arithmetic costs, identify the counting unit in the prose, slides and tables. In dot products, counting a multiplication and the addition of its product separately gives two FLOPs per MAC.
 
 ## Settings and confirmed usage
 
