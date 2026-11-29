@@ -59,3 +59,7 @@ All three completed 144 blocks. Counts use the checker at `f73a6af`.
 | [terra](answers-terra/) | `gpt-6.1-terra` | 0 | 0 | 4,531 (1.07) |
 
 The native-reader verdict is pending.
+
+## Verdict
+
+**Verdict (author, 2026-11-27):** Gemini 4 Neon at high effort (`gemini gemini-4-neon (high)`) is the chosen translator for Modern Greek (`translator` in `languages.yml`). The book translation follows the confirmed `el/style.md` rulings of 2026-11-27 (Greek school number formatting `0,5` / `10.000` in prose, `1D`/`2D`/`3D`/`4D` short forms kept everywhere, and the updated Greek glossary).

@@ -1825,8 +1825,7 @@
     "el": {
       "total": 1205,
       "statuses": {
-        "proposed": 1191,
-        "unresolved": 14
+        "proposed": 1205
       },
       "by_topic": {
         "attention": {
@@ -1848,8 +1847,7 @@
           "proposed": 33
         },
         "convolutional neural networks": {
-          "proposed": 25,
-          "unresolved": 11
+          "proposed": 36
         },
         "deep reinforcement learning": {
           "proposed": 33
@@ -1909,8 +1907,7 @@
           "proposed": 117
         },
         "preliminaries": {
-          "proposed": 36,
-          "unresolved": 3
+          "proposed": 39
         },
         "probability": {
           "proposed": 1

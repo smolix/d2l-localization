@@ -54,12 +54,17 @@ class CheckOptions:
         the English (10,000). 'space': a space, no-break or narrow no-break
         space (10 000, de); the English comma and the translation's space are
         both removed before numbers are compared, so 10,000 -> 10 000 and
-        1,000 -> 1000 pass.
+        1,000 -> 1000 pass. 'dot': a dot (10.000, el).
+    decimal: how the translation writes the decimal separator in prose. 'keep'
+        (default): point as in English (0.5). 'comma': decimal comma (0,5, el);
+        normalized to '.' before numbers are compared (2.50 in money also
+        passes).
     """
     cjk_adjacent: str = 'letters'
     order: str = 'warning'
     numbers: str = 'warning'
     thousands: str = 'keep'
+    decimal: str = 'keep'
 
     @classmethod
     def from_dict(cls, d):
@@ -254,9 +259,14 @@ def check_block(kind: str, english: str, tr: str, opts: CheckOptions | None = No
     if opts.numbers == 'off':
         return errors, warnings
     en_text, tr_text = strip_tokens(english), strip_tokens(tr)
-    if opts.thousands == 'space':
+    if opts.thousands in ('space', 'dot'):
         en_text = _GROUP_COMMA_RE.sub(r'\1', en_text)
-        tr_text = _GROUP_SPACE_RE.sub(r'\1', tr_text)
+        if opts.thousands == 'space':
+            tr_text = _GROUP_SPACE_RE.sub(r'\1', tr_text)
+        else:
+            tr_text = _GROUP_DOT_RE.sub(lambda m: m.group(1).replace('.', ''), tr_text)
+    if opts.decimal == 'comma':
+        tr_text = _DECIMAL_COMMA_RE.sub(r'\1.\2', tr_text)
     ne = Counter(NUMBER_RE.findall(en_text))
     nt = Counter(NUMBER_RE.findall(tr_text))
     if ne != nt:
@@ -296,6 +306,8 @@ def nbsp(text: str) -> str:
 
 _GROUP_COMMA_RE = re.compile(r'(?<![\w.])(\d{1,3}),(?=\d{3}(?:,\d{3})*(?![\d,]))')
 _GROUP_SPACE_RE = re.compile(r'(\d)[ \u00a0\u202f](?=\d{3}(?!\d))')
+_GROUP_DOT_RE = re.compile(r'(?<![\w.,])([1-9]\d{0,2}(?:\.\d{3})+)(?![\d.])')
+_DECIMAL_COMMA_RE = re.compile(r'(?<![\w.,])(\d+),(\d+)(?![\d,])')
 
 
 def _short(s: str, n: int = 40) -> str:

@@ -1,16 +1,15 @@
 # Style guide: Modern Greek (el)
 
-Draft of 2026-11-26 (Fable 5.2) for native-speaker review. Translators read this with every
-unit (TRANSLATING.md §7–§8). Each rule has one reason and one example
-(English → Greek, or ✗ wrong / ✓ right). Examples marked F, O or S are real
-sentences from the translation test `evals/el-conv-layer/` (Fable, Opus,
-Sonnet). Points that still need a ruling are collected in §13, each
-with the section of its rule.
+Draft of 2026-11-26 (Fable 5.2), confirmed with author rulings on 2026-11-27
+(recorded in §13). Translators read this with every unit (TRANSLATING.md §7–§8).
+Each rule has one reason and one example (English → Greek, or ✗ wrong / ✓ right).
+Examples marked F, O or S are real sentences from the translation test
+`evals/el-conv-layer/` (Fable, Opus, Sonnet).
 
 Order of authority: the decisions log, then this guide, then the glossary. The
 glossary says *what* a term is; this guide says *how to choose, place and
-inflect* it. Every Greek glossary entry is still `proposed`
-(`glossary/notes/el-review.md`); §14 lists the entries this guide changes.
+inflect* it. Every Greek glossary entry is `proposed`
+(`glossary/notes/el-review.md`); §14 records the glossary updates applied.
 
 ## 1. Register
 
@@ -88,7 +87,7 @@ Monotonic orthography, as the current school grammar teaches it.
 | Comma | Greek rules: none before «ότι», «πως», «να», «αν» that introduce an object clause; none before «και» in a list; one before «αλλά», «όμως», «ενώ», «επειδή», «ώστε», and around a non-restrictive «που» clause; none after a short fronted adverbial. | ✗ Παρατηρήστε, ότι … ; "Adam, RMSProp, and SGD" → Adam, RMSProp και SGD ; "In this section, we implement …" → Σε αυτή την ενότητα υλοποιούμε … |
 | Colon | Lower case after a colon in running text. After a bold lead-in (`**…:**`) keep the capital when a sentence follows, as in the English. | δύο αρχές: την ισομεταβλητότητα και την τοπικότητα ; **Αγκύρωση πάνω αριστερά:** Οι δείκτες … (F) |
 | Abbreviations | In body text write them out: για παράδειγμα, δηλαδή, και ούτω καθεξής. Abbreviations without inner spaces (π.χ., δηλ., κ.λπ., κ.ά., βλ., πρβλ.) only inside parentheses, captions, slides and tables. "i.e." → δηλαδή; "e.g." → για παράδειγμα; "cf." → πρβλ.; "etc." → κ.λπ.; "vs." → έναντι (titles), σε σύγκριση με (prose); "&" → και. | ✓ (βλ. :numref:`tab_x`) ✗ π. χ. |
-| Spaces | One ordinary space after punctuation, none before `;`, `·`, `:`, `,`, `.` and none before `%`. Do not type no-break or narrow spaces; the build adds them (§12). | 92.3% ; 24 GiB ; 10 000 |
+| Spaces | One ordinary space after punctuation, none before `;`, `·`, `:`, `,`, `.` and none before `%`. Do not type no-break or narrow spaces; the build adds them (§12). | 92,3% ; 24 GiB ; 10.000 |
 | Emphasis | Keep `*…*` and `**…**` on the corresponding word(s), around the whole inflected word; add none. The English gloss stays outside the markers. | "an *edge map*" → έναν *χάρτη ακμών* (edge map) ; ✗ `*χάρτη*ς` |
 | Sentence case | Greek has no title case: capitalise the first word and proper names only, in headings, captions, slide titles and kickers. Names of months and days are capitalised; language and nationality adjectives are not (ο αγγλικός όρος). | "Feature Maps and Receptive Fields" → Χάρτες χαρακτηριστικών και υποδεκτικά πεδία |
 
@@ -214,7 +213,7 @@ DECISIONS with its gender.
 | Greek adjective + Latin noun | Adjective first, agreeing with the fixed gender. | ανεστραμμένο dropout, άγνωστο token, βαθιά CNN |
 | Term named after a person | Greek noun + the name in Latin script, uninflected (§8). | αλυσίδα Markov, ανισότητα Jensen, μέθοδος Newton, σταθερά Lipschitz |
 | Modifier in the genitive or with a preposition | After the noun, as the glossary writes it. | μέγεθος παρτίδας, χάρτης χαρακτηριστικών, μοντέλο ακολουθίας σε ακολουθία, κατάτμηση σε tokens |
-| "2D", "3D", "4D" | In body text the Greek adjective, inflected; in slides, kickers, captions and tables the short form, as the English has it. | "2D cross-correlation" → δισδιάστατη ετεροσυσχέτιση (O, S) ; τετραδιάστατοι τανυστές ; slide: 2D ετεροσυσχέτιση |
+| "1D", "2D", "3D", "4D" | Keep as `1D`, `2D`, `3D`, `4D` everywhere (body text, headings, slides, kickers, captions, tables) when the English uses the short form; do not write it out. Translate "two-dimensional" / "three-dimensional" as δισδιάστατος / τρισδιάστατος only when the English writes it out. | "2D cross-correlation" → ετεροσυσχέτιση 2D (or 2D ετεροσυσχέτιση) ; "4D tensors" → τανυστές 4D ; "two-dimensional cross-correlation" → δισδιάστατη ετεροσυσχέτιση |
 
 ### 5.4 Verbs
 
@@ -259,23 +258,19 @@ the Greek script hides the cognate; once per page keeps the text clean.
 
 ## 6. Numbers and units
 
-**Decision: the decimal point everywhere, a space as thousands separator.**
-Numerals are copied from the English (0.5, 92.3%) in prose as in math, code and
-figures. Reason: math and code are protected and keep the point, and outputs
-and figure axes show it; a decimal comma in prose would put two conventions
-into one sentence (✗ με $\eta = 0.03$ η απώλεια πέφτει κάτω από 0,01). All
-three test translators chose the point. This departs from Greek school usage
-(0,5 and 10.000), so the Greek thousands dot is excluded as well: with a
-decimal point, `10.000` reads as ten.
+**Decision (author ruling, 2026-11-27): Greek school usage in prose — decimal
+comma (`0,5`, `92,3%`) and dot as thousands separator (`10.000`, `60.000`).**
+Math (`$\eta = 0.03$`), inline code (`` `0.03` ``) and money (`\$2.50`) remain
+protected and keep the decimal point as in the English source.
 
 | Item | Rule | Example |
 |---|---|---|
-| Decimal | As in the source, with a point. | "a learning rate of 0.03" → ρυθμός μάθησης 0.03 |
-| Thousands | A space from five digits on; none in four-digit numbers and years. Never `10,000` or `10.000`. | "10,000 images" → 10 000 εικόνες ; 2048 ; 60 000 |
+| Decimal | Decimal comma in Greek prose (math and code keep `.`). | "a learning rate of 0.03" → ρυθμός μάθησης 0,03 ; "with $\eta = 0.03$" → με $\eta = 0.03$ |
+| Thousands | A dot from five digits on (and for grouped four-digit numbers when English has `1,000`); none in years (`2017`) or ungrouped four-digit numbers (`2048`). Never `10,000` or `10 000`. | "10,000 images" → 10.000 εικόνες ; 2048 ; 60.000 ; 1.000.000 |
 | Number words | million → εκατομμύριο, billion → δισεκατομμύριο, trillion → τρισεκατομμύριο; εκατ., δισ. only in tables and slides. | "3 billion parameters" → 3 δισεκατομμύρια παράμετροι |
 | Digits or words | As the English. Number words agree in gender: τρεις εποχές, τρία επίπεδα, τέσσερις στήλες, τέσσερα κανάλια, μία πόλωση. | "all 42 output entries" → και στα 42 στοιχεία της εξόδου ; "nine steps" → εννέα βήματα |
 | Ordinals | In words (το τρίτο επίπεδο). Where the English has a digit, keep the digit after the noun: "layer 3" → το επίπεδο 3. «3ο», «2η» only in tables. | ✗ στο 3ο επίπεδο for "in layer 3" (the check reports the 3 as missing) |
-| Percent | No space before `%`, as in the source. In words: τοις εκατό. | "an accuracy of 92.3%" → ορθότητα 92.3% |
+| Percent | No space before `%`, decimal comma in prose. In words: τοις εκατό. | "an accuracy of 92.3%" → ορθότητα 92,3% |
 | Units | Symbols as in the source, with a space; time words become δευτερόλεπτα, λεπτά, ώρες, ημέρες. | 24 GiB, 5 ms ; "3 hours" → 3 ώρες |
 | Ranges | En dash without spaces, unit once; with «από» write «έως». | 40–55 ; 45–50% ; από 40 έως 55 |
 | Multipliers | In prose «διπλάσιος», «N φορές» + comparative; keep `×` in slides, tables, captions and math. | "about 2× faster" → περίπου δύο φορές ταχύτερο ; slide: 2× ταχύτερο |
@@ -294,9 +289,9 @@ For Greek this means:
    code or math stays outside the backticks or dollars. Nothing reports an
    English semicolon left in Greek text, a `?` or an em dash: check these
    yourself.
-2. **Numbers must reappear digit for digit.** `0,5` for `0.5` and `10.000` for
-   `10,000` give "numbers not found"; `10 000` passes once `thousands: space`
-   is set (§12).
+2. **Numbers must reappear digit for digit.** With `check: {decimal: comma,
+   thousands: dot}` (§12), `0,5` matches English `0.5`, `10.000` matches
+   `10,000`, `1.000.000` matches `1,000,000`, and `\$2.50` stays exact.
 3. **A digit attached to a Greek or Latin letter is not a number for the
    check** (3ο, 2η, 3D, F1). An English digit rendered as «3ο» or as a word is
    reported as missing; keep the digit separate.
@@ -307,10 +302,9 @@ For Greek this means:
    them: `[Ανίχνευση κατακόρυφων ακμών με K = [1, -1]]{.kicker}`.
 6. **No invisible characters**: no no-break space, soft hyphen or direction
    mark; no U+037E or U+0387.
-7. **Glossary warnings** match inflected forms by the word's first letters. A
-   Greek form whose accent has moved (πίνακας → πινάκων) can be reported as
-   missing once entries become binding; that is a false match: keep the
-   correct form and name it in NOTES.
+7. **Glossary warnings** match Greek inflected forms ignoring tonos shifts
+   (`πίνακας` matches `πινάκων`, `επίπεδο` matches `επιπέδων`). If a false
+   match still occurs, keep the correct form and name it in NOTES.
 
 ## 8. Names
 
@@ -460,11 +454,13 @@ writing; a native reviewer should read §2, §3 and §5.2 first.
 `languages.yml`, entry `el` (existing keys of `tools/l10n/config.py` and
 `protect.py`):
 
-- `check: {thousands: space}`: accepts `10,000` → `10 000` and warns on a kept
-  comma (§6).
-- `typography: {nbsp: true}`: the build puts no-break spaces into `10 000` and
-  `24 GiB`; translators type ordinary spaces. Its abbreviation rule matches
-  Latin letters only and leaves Greek text alone.
+- `check: {decimal: comma, thousands: dot}`: accepts Greek school usage
+  (`0.5` → `0,5`, `92.3%` → `92,3%`, `10,000` → `10.000`, `1,000,000` →
+  `1.000.000`) while keeping money (`\$2.50`) and protected math/code intact
+  (§6).
+- `typography: {nbsp: true}`: the build puts no-break spaces between numbers
+  and units (`24 GiB`, `5 ms`); translators type ordinary spaces. Its
+  abbreviation rule matches Latin letters only and leaves Greek text alone.
 - `dir: ltr`, `cjk_adjacent`, `order`, `numbers`: defaults.
 
 `el/strings.yml` (created by `l10n strings el`; existing mechanism):
@@ -472,7 +468,6 @@ writing; a native reviewer should read §2, §3 and §5.2 first.
 - `quarto.crossref-tbl-prefix: "Πίνακα"`: in-text table references print the
   accusative, captions keep «Πίνακας N:» from `crossref-tbl-title`. Tested with
   Quarto under `lang: el`; `fix_crossref_numbers.py` already reads both keys.
-  Without it §4 must restrict tables to the nominative.
 - No other `quarto.*` override: Ενότητα, Κεφάλαιο, Σχήμα, Εξίσωση come from
   Quarto's Greek file.
 - `book.exercises_heading: "Ασκήσεις"`, `book.discussions_link: "Συζητήσεις"`.
@@ -480,76 +475,116 @@ writing; a native reviewer should read §2, §3 and §5.2 first.
   under XeLaTeX, and Greek glyphs in the PDF fonts; the mono font matters only
   if Greek appears in code).
 
-Would need new code:
+Implemented in `tools/l10n/`:
 
-- Glossary matching without accents for `el` (strip the tonos before comparing
-  stems), so that πίνακας matches πινάκων (§7, point 7).
-- A Greek lint in `l10n check`: `?`, `—`, U+037E, U+0387 or U+00B5 in Greek
-  text; an ASCII `;` followed by a lower-case letter (a copied English
-  semicolon); a Latin letter inside a Greek word; «του», «της», «των» or an
-  article of the wrong gender directly before a reference (by label prefix);
-  a `tab_` reference not preceded by «τον» or «βλ.».
-- Nothing for the decimal sign: this guide keeps the point, which the number
-  check already expects.
+- `protect.py`: `decimal: comma` and `thousands: dot` in `CheckOptions`.
+- `glossary.py`: Greek tonos-insensitive matching (`πίνακας` matches `πινάκων`).
 
-## 13. For the author to confirm
+Optional future lint in `l10n check`: `?`, `—`, U+037E, U+0387 or U+00B5 in
+Greek text; an ASCII `;` followed by a lower-case letter; a Latin letter inside
+a Greek word; «του», «της», «των» or an article of the wrong gender directly
+before a reference; a `tab_` reference not preceded by «τον» or «βλ.».
 
-1. **Decimal point and space-grouped thousands in prose** (§6), against Greek
-   school usage (0,5 and 10.000). Proposed: yes, as ruled for German.
+## 13. Decisions (confirmed 2026-11-27)
+
+Author rulings of 2026-11-27:
+
+1. **Decimal comma and dot-grouped thousands in prose** (§6): **use Greek
+   school usage** (`0,5`, `92,3%`, `10.000`), overriding the draft proposal.
+   Protected math, code and money (`\$2.50`) keep the point.
 2. **Table references in the accusative** through
-   `quarto.crossref-tbl-prefix: "Πίνακα"` (§4, §12). Proposed: yes; the book
-   has about 170 table references, most after "in" or "of". The alternative is
-   the unchanged «Πίνακας» with tables allowed only as the subject.
-3. **«Σχήμα» stays the figure label** although the glossary's tensor shape is
-   also «σχήμα» (§4, §10.1). Proposed: keep both; «Εικόνα» would collide with
-   "image" far more often. A native reader may prefer «μορφή» or «διαστάσεις»
-   for tensor shape.
-4. **Articles before references** (§4) rather than the German rule of none.
-   Proposed: yes; Greek prose without the article reads as a fragment, and the
-   label prefix shows the gender.
+   `quarto.crossref-tbl-prefix: "Πίνακα"` (§4, §12): **confirmed**.
+3. **«Σχήμα» for figures and «σχήμα» for tensor shape** (§4, §10.1):
+   **confirmed from Greek scientific literature** — Greek university textbooks
+   (Kallipos) and LaTeX `babel` Greek default use «Σχήμα» for figures/diagrams
+   in STEM books, while Greek PyTorch/TensorFlow literature uses «σχήμα του
+   τανυστή» for tensor shape (distinct from «διαστάσεις» = dimensions/rank and
+   «μορφή» = mathematical form). Disambiguate if both meet in one sentence.
+4. **Articles before references** (§4): **confirmed**.
 5. **Final -ν always kept in δεν and μην, and in την, στην before math, code,
-   references, digits and Latin words** (§2). Proposed: yes; it replaces a judgement about pronunciation
-   with a rule that can be checked.
-6. **Latin-script plurals in -s, acronyms without** (§5.2): τα tokens, τα
-   prompts, but τα CNN, οι GPU. Proposed: yes; it changes the glossary note on
-   perceptron (§14).
-7. **Genders of names**: models, libraries and datasets neuter (το BERT, το
-   PyTorch), optimizers masculine (ο Adam), acronyms by head noun (η SGD, η
-   GPU, η ReLU). Proposed: yes.
-8. **People's names in Latin script** (ο Gauss, του Bayes), with the
-   glossary's Greek adjectives (γκαουσιανός, μπεϋζιανός). Proposed: yes.
+   references, digits and Latin words** (§2): **confirmed**.
+6. **Latin-script plurals in -s, acronyms without** (§5.2): **confirmed**.
+7. **Genders of names** (models/libraries/datasets neuter, optimizers masculine,
+   acronyms by head noun, §5.2): **confirmed**.
+8. **People's names in Latin script**, glossary's Greek adjectives (§8):
+   **confirmed**.
 9. **English gloss in plain parentheses**, once per page, for machine-learning
-   terms only (§5.5), not «(αγγλ. …)». Proposed: yes; it is what Greek theses
-   and all three test translators do.
-10. **"2D" written out in body text** (δισδιάστατος), kept in slides and
-    captions (§5.3). Proposed: yes.
-11. **Slides without the first person** (§9); Fable's test slides used
-    «Κατασκευάζουμε …». Proposed: verbal nouns, as Opus did.
-12. **Em dash never; ano teleia at most once per sentence** (§3). Proposed:
-    yes.
+   terms only (§5.5): **confirmed**.
+10. **"1D", "2D", "3D", "4D" kept as in English everywhere** (§5.3): **do not
+    write out** when the English writes `2D` / `3D`, overriding the draft
+    proposal.
+11. **Slides without the first person** (verbal nouns, §9): **confirmed**.
+12. **Em dash never; ano teleia at most once per sentence** (§3): **confirmed**.
 13. **"derive" → εξάγω, "learning" → μάθηση in every compound, "learned" as a
-    relative clause** (§5.4). Proposed: yes.
-14. **"panel (c)" → το μέρος (c)** and **"vs." → έναντι** in titles (§8, §9).
-    Proposed: yes.
-15. **Money left as in the source** (`\$2.50`) rather than «2.50 δολάρια ΗΠΑ».
-    Proposed: yes.
+    relative clause** (§5.4): **confirmed and verified in Greek scientific
+    literature** (Kallipos textbooks, Greek edition of Goodfellow/Bengio/Courville
+    *Βαθιά Μάθηση*: *βαθιά μάθηση*, *ρυθμός μάθησης*, *εξαγωγή τύπου/εξίσωσης*;
+    «εκμάθηση» belongs to pedagogy).
+14. **"panel (c)" → το μέρος (c)** and **"vs." → έναντι** in titles (§8, §9):
+    **confirmed**.
+15. **Money left as in the source** (`\$2.50`, §6): **confirmed**.
 
-## 14. Proposed glossary corrections
+## 14. Glossary updates (applied 2026-11-26 and 2026-11-27)
 
-The glossary was not edited. Proposed entries and changes:
+Changes to existing concepts (`image-patch`, `patch-embedding`, `slice`,
+`multilayer-perceptron`) were applied on 2026-11-26; the 14 `unresolved`
+concepts (`dense-layer`, `edge`, `framework`, `image`, `input`,
+`jupyter-notebook`, `locality`, `output`, `parameter`, `patch`, `program-code`,
+`stack`, `vertical`, `window`) were resolved in `glossary/terms/el.jsonl` on
+2026-11-27, and the remaining new terms below (plus missing cross-language
+terms from `glossary/notes/style-guide-new-concepts.md`) were seeded into the
+binding lexicon in `el/decisions.md`.
 
-| Concept | Now | Proposed | Reason |
+| Concept | Before | Applied | Reason |
 |---|---|---|---|
-| patch (new entry; im2col patches, ViT patches) | none; Fable τεμάχιο, Opus περιοχή, Sonnet ψηφίδα | **τεμάχιο** (το τεμάχιο, του τεμαχίου, τα τεμάχια, των τεμαχίων); patch matrix → πίνακας τεμαχίων; patch size → μέγεθος τεμαχίου; patch tokens → tokens τεμαχίων; patchify → τεμαχισμός σε τεμάχια | One inflecting word that is not already a term. «περιοχή» is region (εφικτή περιοχή, περιοχή ενδιαφέροντος) and Opus needed «περιοχή της εισόδου» to make it clear; «ψηφίδα» is the stem of εικονοψηφίδα (pixel) and suggests tiles that do not overlap, which im2col patches do; «τμήμα» is the glossary's slice. |
+| patch (`patch` in glossary) | unresolved | **τεμάχιο** (το τεμάχιο, του τεμαχίου, τα τεμάχια, των τεμαχίων); patch matrix → πίνακας τεμαχίων; patch size → μέγεθος τεμαχίου; patch tokens → tokens τεμαχίων; patchify → τεμαχισμός σε τεμάχια | One inflecting word that is not already a term. «περιοχή» is region, «ψηφίδα» reads as pixel, «τμήμα» is slice. |
 | image-patch | τμήμα εικόνας | τεμάχιο εικόνας | Follows patch; frees «τμήμα» for slice. |
 | patch-embedding | ενσωμάτωση τμήματος | ενσωμάτωση τεμαχίων | Follows patch. |
 | slice (note) | "slicing = τεμαχισμός" | slicing → λήψη τμήματος | «τεμαχισμός» now means cutting into patches. |
 | multilayer-perceptron (note) | "τα perceptron", invariable | τα perceptrons | One plural rule for Latin-script common nouns (§5.2). |
-| sliding window (new) | none; Fable ολισθαίνον, Opus κυλιόμενο, Sonnet κινούμενο | κυλιόμενο παράθυρο | The form Greek statistics uses (κυλιόμενος μέσος); it inflects without the learned participle (του κυλιόμενου παραθύρου). |
-| effective receptive field (new) | none | ενεργό υποδεκτικό πεδίο | Agrees with the glossary's ενεργός ορίζοντας and ενεργό μέγεθος δείγματος. |
-| flipped kernel (new) | none | ανακλασμένος πυρήνας | «ανεστραμμένος» is taken by inverted dropout, «ανάστροφος» by transpose. |
-| trade-off (new) | none; three different renderings in the test | αντιστάθμιση | One term; needed for the bias–variance trade-off as well. |
-| flatten (new) | none; all three chose it | ισοπεδώνω, ισοπέδωση, ισοπεδωμένος | Agreement of the three translators. |
-| module (new; `nn.Module`) | none; Fable module, Opus and Sonnet μονάδα | module (το module, τα modules) | «μονάδα» is unit (κρυφή μονάδα). |
-| derive, derivation (new) | none | εξάγω, εξαγωγή | §5.4. |
-| panel of a figure (new) | none; Fable μέρος, Opus τμήμα, Sonnet πλαίσιο | μέρος | «τμήμα» is slice, «πλαίσιο» is framework and box. |
+| sliding window (lexicon) | none | κυλιόμενο παράθυρο | The form Greek statistics uses (κυλιόμενος μέσος); it inflects without the learned participle (του κυλιόμενου παραθύρου). |
+| effective receptive field (lexicon) | none | ενεργό υποδεκτικό πεδίο | Agrees with the glossary's ενεργός ορίζοντας and ενεργό μέγεθος δείγματος. |
+| flipped kernel (lexicon) | none | ανακλασμένος πυρήνας | «ανεστραμμένος» is taken by inverted dropout, «ανάστροφος» by transpose. |
+| trade-off (lexicon) | none | αντιστάθμιση | One term; needed for the bias–variance trade-off as well. |
+| flatten (lexicon) | none | ισοπεδώνω, ισοπέδωση, ισοπεδωμένος | Agreement of the three translators. |
+| module (`nn.Module`, lexicon) | none | module (το module, τα modules) | «μονάδα» is unit (κρυφή μονάδα). |
+| derive, derivation (lexicon) | none | εξάγω, εξαγωγή | §5.4. |
+| panel of a figure (lexicon) | none | μέρος | «τμήμα» is slice, «πλαίσιο» is framework and box. |
+
+## 15. Conventions from the translated chapters
+
+(Chapter editors append new cross-chapter convention rules here; single-term
+choices go into the lexicon in `el/decisions.md` via `bin/l10n fold el`.)
+
+- **Book part titles** (`front_matter`): Match `el/strings.yml` everywhere («Βασικές αρχές», «Προχωρημένα θέματα», «Γλωσσικά μοντέλα», «Μαθηματικά για τη βαθιά μάθηση», «Μοντέλα εικόνας», «Εργαλεία για τη βαθιά μάθηση», «Σοφίτα»), enclosed in «…» in prose (or `<em>…</em>` when matching HTML emphasis).
+- **Prefer «ακόμη» over «ακόμα»** (`front_matter`): Use «ακόμη» consistently in textbook prose and UI strings (`el/strings.yml`).
+- **Bare gradient vector symbols take the neuter article** (`chapter_preliminaries`): Bare $\nabla$ expressions ($\nabla f(\mathbf{x})$, $-\nabla L$, $\nabla_{\mathbf{W}} L$, $\nabla \mathbb{E}[\ell]$) take the neuter article («το», «του», from «διάνυσμα»), while the noun «η κλίση» stays feminine («η κλίση $\nabla_{\mathbf{w}} L$», «για τον υπολογισμό του $\nabla_{\mathbf{W}} L$»).
+- **Recurring slide kickers** (`chapter_preliminaries`): Render `[Check Your Understanding]{.kicker}` as `[Ελέγξτε την κατανόησή σας]{.kicker}` and `[Key Takeaways]{.kicker}` as `[Βασικά σημεία]{.kicker}` consistently across all chapters.
+- **Bit-width modifiers vs. countable «bits»** (`chapter_preliminaries`): Use invariant «bit» in width modifiers («κινητής υποδιαστολής 32 bit», «64 bit», «ακέραιοι 8 bit»), and plural «bits» when countable («24 bits σημαντικού», «μοτίβο bits»).
+- **No comma after «π.χ.»** (`chapter_preliminaries`): Unlike English `e.g.,`, omit the comma after «π.χ.» in Greek («(π.χ. απώλεια $\mathcal{L}$)»).
+- **Exercise cross-references (`:exref:`)** (`chapter_linear-regression`): Capitalize «Άσκηση» before `:exref:` everywhere, matching the other label words in §4 («στην Άσκηση :exref:`ex_...`», «(Άσκηση :exref:`ex_...`)»; not lowercase «άσκηση :exref:»).
+- **Genders of core `d2l` classes** (`chapter_linear-regression`): Keep fixed grammatical genders across chapters when used without «η κλάση»: neuter for `Module`, `DataModule`, `ProgressBoard`, and dataset/model subclasses (`το d2l.Module`, `το DataModule`, `το SyntheticRegressionData`, `το ProgressBoard`); masculine for `Trainer`, `Averager`, and optimizer classes (`ο d2l.Trainer`, `ο Averager`, `ο SGD`); feminine for regression/classification model names whose Greek head noun is feminine (`η LinearRegression`, `η LinearRegressionScratch`).
+- **Attribution lines with authors** (`chapter_linear-regression`): Include the Greek article before authors' names in exercise attribution lines («*Προσαρμογή από τον Simon Prince, …*», «*Προσαρμογή από τους Hastie, Tibshirani και Friedman, …*»), following §8.
+- **Cross-reference exception for `chap_classification_generalization`** (`chapter_linear-classification`): Despite its `chap_` prefix, `:numref:\`chap_classification_generalization\`` targets a numbered section (`generalization-classification.md`, printing «Ενότητα»), so it always takes the feminine article («στην :numref:\`chap_classification_generalization\`», «στην §{chap_classification_generalization}»), never neuter «στο».
+- **Article gender for bare $\mathbb{R}^2$ / $\mathbb{R}^d$** (`chapter_linear-classification`): Bare Euclidean spaces $\mathbb{R}^2$, $\mathbb{R}^d$, $\mathbb{R}^n$ take the masculine article from «χώρος» («στον $\mathbb{R}^2$», «στον $\mathbb{R}^d$»); use neuter «στο» only when the noun «επίπεδο» is explicit («στο επίπεδο $\mathbb{R}^2$»).
+- **Additional recurring slide kickers** (`chapter_linear-classification`): Render `[Concept Check]{.kicker}` as `[Έλεγχος κατανόησης]{.kicker}` and `[Section Summary]{.kicker}` as `[Σύνοψη ενότητας]{.kicker}` consistently across all chapters (complementing `[Check Your Understanding]` and `[Summary]` from `chapter_preliminaries`).
+- **English glosses inside parentheticals** (`chapter_linear-classification`): Avoid nested parentheses when an English gloss appears inside an existing parenthetical; set the gloss off with commas instead («(ή *ευαισθησία*, sensitivity, και *ποσοστό αληθώς θετικών*, true-positive rate)», «(… η κανονική ακτίνα αντικατάστασης, plug-in, …)»).
+- **Source exercise labels in attribution lines** (`chapter_linear-classification`): In `*Προσαρμογή από …*` attribution lines citing English textbooks, keep the English `Exercise N.M` / `Problem N.M` alongside the English book title (matching §9's `Assignment 2` and `chapter_linear-regression`).
+- **Sentence case after separators in kickers and headers** (`chapter_multilayer-perceptrons`): Keep lowercase after ` · ` in multi-part slide kickers (`[Διπλή κατάβαση · πείραμα]{.kicker}`) and after ` / ` in table headers (`Έννοια / πράξη`), capitalizing only proper names and acronyms.
+- **Recurring `[Check]{.kicker}` slide kicker** (`chapter_multilayer-perceptrons`): Render `[Check]{.kicker}` as `[Έλεγχος]{.kicker}` consistently across Concept Check slides (complementing `[Concept Check]` → `[Έλεγχος κατανόησης]` and `[Check Your Understanding]` → `[Ελέγξτε την κατανόησή σας]`).
+- **Bare scalar learning-rate symbols take the neuter article** (`chapter_optimization`): Bare $\eta$ symbols ($\eta$, $\eta_t$, $\eta_0$, $\eta_T$) take the neuter article («το $\eta$», «το $\eta_t$», «του $\eta_0$») consistently across chapters (matching §3 for scalar quantities), while the noun «ο ρυθμός μάθησης» stays masculine («ο ρυθμός μάθησης $\eta$»).
+- **Decimal quantities below 1 take plural Latin-script units** (`chapter_optimization`): Fractional/decimal quantities below $1$ take the plural form of countable Latin-script units (`$0.05$ nats`, `$<0.01$ nats`, `$0.1$ nats`), reserving the singular only for $1$ («ένα nat», `$1$ nat»).
+- **Fixed genders for normalization layers and `RMS`** (`chapter_optimization`): Keep neuter gender for normalization layer names (`το BatchNorm`, `το LayerNorm`, `το RMSNorm`, from «επίπεδο») and feminine gender for `RMS` (`η RMS`, from «ρίζα μέσου τετραγώνου») across all chapters.
+- **Continuation slide titles (`(cont.)`)** (`chapter_appendix-tools-for-deep-learning`): Render `(cont.)` in continuation slide titles as `(συνέχεια)` rather than the abbreviation `(συν.)` consistently across all chapters (`title="Έλεγχος κατανόησης: … (συνέχεια)"`).
+- **Slide cover keyword strips** (`chapter_appendix-tools-for-deep-learning`): Start the bold ` · `-separated keyword strip on slide cover lines (`<br>**… · …**`) in lowercase (capitalizing only proper names, acronyms, and code identifiers), matching sentence-case conventions for kickers and table headers.
+- **Greek mathematical verb and rounding conventions** (`chapter_mdl-linear-algebra`): Use «αντιμετατίθεμαι» (not «μετατίθεμαι», which means permutation/transposition) for matrix/operator commutation, «φράσσω» (not «φράζω») for mathematical bounding, and «στρογγύλευση» (not «στρογγυλοποίηση») for floating-point rounding.
+- **Recurring slide synthesis kickers, pitfall titles, and "Next" footers** (`chapter_convolutional-neural-networks`): Render `[Section Synthesis]{.kicker}` as `[Σύνθεση ενότητας]{.kicker}` (and `[Section & Chapter Synthesis]{.kicker}` as `[Σύνθεση ενότητας και κεφαλαίου]{.kicker}`), `"Systems Pitfall: ..."` slide titles as `"Παγίδα συστημάτων: ..."`, and summary-slide `"**Next (§{...}):**"` footers as `"**Επόμενη ενότητα (§{...}):**"` consistently across all chapters.
+- **Fixed genders for positional encoding schemes and attention algorithms/kernels** (`chapter_attention`): Keep feminine gender for positional encoding/extension schemes (`η RoPE`, `η p-RoPE`, `η LongRoPE`, `η ALiBi`, `η NoPE`, `η YaRN`, from «κωδικοποίηση/ενσωμάτωση/μέθοδος») and neuter gender for attention algorithms/kernels (`το FlashAttention`, `το FlexAttention`, `το online softmax`) across all chapters.
+- **Split Concept Check answer-slide titles (`(answers)`)** (`chapter_attention`): Render `(answers)` in split Concept Check answer-slide titles as `(απαντήσεις)` in lowercase (`title="Έλεγχος κατανόησης: … (απαντήσεις)"`), parallel to `(συνέχεια)` for `(cont.)`.
+- **Bare 1D $\mathbb{R}$ takes the neuter article** (`chapter_mdl-calculus`): While bare Euclidean spaces $\mathbb{R}^2$, $\mathbb{R}^d$, $\mathbb{R}^n$ take the masculine article («στον $\mathbb{R}^n$»), bare 1D $\mathbb{R}$ takes the neuter article from «σύνολο» («στο $\mathbb{R}$», «σε ολόκληρο το $\mathbb{R}$»).
+- **Recurring `[Code Verification]{.kicker}` and `[Review & Practice]{.kicker}` slide kickers** (`chapter_mdl-calculus`): Render `[Code Verification]{.kicker}` as `[Επαλήθευση με κώδικα]{.kicker}` and `[Review & Practice]{.kicker}` as `[Επανάληψη και εξάσκηση]{.kicker}` consistently across all chapters.
+- **Recurring `[Section Takeaways]{.kicker}` slide kicker** (`chapter_recurrent-neural-networks`): Render `[Section Takeaways]{.kicker}` as `[Βασικά σημεία ενότητας]{.kicker}` (without «της») consistently across all chapters, parallel to `[Σύνοψη ενότητας]` and `[Σύνθεση ενότητας]`.
+- **Accent on hyphenated `-γράμμα` compounds** (`chapter_recurrent-neural-networks`): Always accent «γράμμα» in hyphenated $n$-gram forms (`$n$-γράμμα`, `3-γράμμα`, `4-γράμμα`, `5-γράμμα`, matching the glossary), since the two-syllable stem stands after a hyphen; only solid Greek compounds (`μονόγραμμα`, `δίγραμμα`, `τρίγραμμα`) shift the stress onto the prefix.
+- **Short abbreviations of normalization layers take the neuter article** (`chapter_convolutional-modern`): Extending the normalization-layer gender rule (`το BatchNorm`, `το LayerNorm`, `το GroupNorm`, `το InstanceNorm`, `το RMSNorm`), use neuter gender for their short layer abbreviations (`το BN`, `το LN`, `το GN`, `το IN`), while standalone acronyms of Greek normalization method phrases stay feminine from «κανονικοποίηση» (`η GRN`, `η LRN`).
+- **Three-way sense split for «decay»** (`chapter_recurrent-modern`): Use «εξασθένηση βαρών» for `weight decay` (glossary), «μείωση» for learning-rate/schedule `decay` («συνημιτονοειδής μείωση», «βηματική μείωση»), and «απόσβεση» for state/memory/recurrence `decay` («απόσβεση κατάστασης», «ρυθμός απόσβεσης», «βαθμωτή απόσβεση», «πύλη απόσβεσης»), reserving bare «εξασθένηση» for signal or gradient `attenuation`.
+- **Fixed genders for memory acronyms, collective operations, and distributed/compiler systems** (`chapter_computational-performance`): Keep feminine gender for memory-type acronyms (`η DRAM`, `η SRAM`, `η HBM`, `η VRAM`, `η RAM`, `η GDDR6X`, from «μνήμη») and collective communication operations (`η (πράξη) allreduce`, `η all-gather`, `η reduce-scatter`, `η all-to-all`, from «πράξη», except `το broadcast` / `τα broadcasts`), and neuter gender for distributed-training and compiler systems/libraries (`το DDP`, `το FSDP`, `το ZeRO`, `το NCCL`, `το XLA`, `το Inductor`, `το cuBLAS`, `το cuDNN`).

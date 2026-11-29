@@ -69,9 +69,9 @@ Settings, string overrides, checker/build code and glossary corrections proposed
 - New code: Turkish case folding in glossary.py (lower() breaks İ/I: İlkleme, İz, İzdüşüm, İnce Ayar, İstem, Isınma false-missing); uppercase in build needs lang=tr (CSS text-transform, \MakeUppercase); optional build-attached case endings on refs (Şekil 6.2.1'de); optional check for apostrophe/letter after ref role.
 - Decisions: no suffix after refs (4/6 wrote ":numref: bölümünde" → "Bölüm 6.1 bölümünde"); decimal point; %92.3 (vs TRANSLATING.md §4 copies 92.3%); title case headings.
 - Glossary: transformer→Transformer; "1. tür hata"→birinci tür hata; Langevin dinamikleri→dinamiği; remove parenthetical acronyms from 7 entries.
-## el (el/style.md, 555 lines; 15 to-confirm, 13 glossary rows)
-- languages.yml el: check {thousands: space}; typography {nbsp: true}.
-- el/strings.yml: quarto.crossref-tbl-prefix "Πίνακα" only (accusative in refs; captions keep Πίνακας); book.exercises_heading "Ασκήσεις"; book.discussions_link "Συζητήσεις"; pdf.lang "el" (verify at first PDF build).
-- New code: accent-insensitive glossary matching (πίνακας→πινάκων); Greek lint (?, —, U+037E, U+0387, U+00B5, ASCII ; + lowercase, Latin letters in Greek words, genitive/wrong-gender article before ref, tab_ ref without τον/βλ.).
-- Decisions: patch → τεμάχιο; article before refs, never genitive (Opus «της :numref:» prints «της Ενότητα»); Greek ? = ASCII ;.
-- Glossary: patch family (τεμάχιο, τεμάχιο εικόνας, ενσωμάτωση τεμαχίων; slicing→λήψη τμήματος); τα perceptrons; new entries κυλιόμενο παράθυρο, ενεργό υποδεκτικό πεδίο, ανακλασμένος πυρήνας, αντιστάθμιση, ισοπεδώνω, module, εξάγω, μέρος.
+## el (el/style.md; author rulings confirmed 2026-11-27)
+- languages.yml el: pinned `en-2026.11.27`, translator `gemini gemini-4-neon (high)`, `check: {decimal: comma, thousands: dot}`, `typography: {nbsp: true}` (done).
+- el/strings.yml: created with `quarto.crossref-tbl-prefix: "Πίνακα"`, `book.exercises_heading: "Ασκήσεις"`, `book.discussions_link: "Συζητήσεις"`, `pdf.lang: "el"`, all 104 keys translated (done; verify `pdf.lang: "el"` at first PDF build).
+- Checker/glossary code (done): `protect.py` supports `decimal: comma` and `thousands: dot`; `glossary.py` matches Greek stems ignoring tonos shifts (`πίνακας` ↔ `πινάκων`). Optional future lint: `?`, `—`, U+037E, U+0387, U+00B5, ASCII `;` + lowercase, Latin letters in Greek words, genitive/wrong-gender article before ref, `tab_` ref without `τον`/`βλ.`.
+- Decisions confirmed: Greek school numbers (`0,5`, `10.000`) in prose; `1D`/`2D`/`3D`/`4D` kept short everywhere; `Σχήμα` for figures and `σχήμα` for tensor shape; `patch` → `τεμάχιο`; articles before refs, never genitive; Greek `?` = ASCII `;`.
+- Glossary (done): §14 changes and all 14 `unresolved` entries populated in `glossary/terms/el.jsonl`; remaining new terms seeded in `el/decisions.md`.
