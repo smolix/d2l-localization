@@ -14,59 +14,100 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - asymptotic upper bound → асимптотична верхня межа
 - attention scoring function → функція оцінювання в механізмі уваги
 - Attic (part title) → Архів
+- audio sample → відлік аудіосигналу — Окреме значення оцифрованого сигналу.
 - automatic speech recognition / ASR → автоматичне розпізнавання мовлення
 - backend (framework-specific implementation) → реалізація для вибраного фреймворку — Стосується реалізації супровідної бібліотеки `d2l`.
+- base model → базова модель
 - Basics (part title) → Основи
 - benchmark (standardized evaluation) → контрольний тест
+- bitter lesson (Rich Sutton) → гіркий урок
+- business logic → бізнес-логіка
 - calculus → математичний аналіз
+- calibrated confidence → калібрована впевненість
 - cardinality → потужність
 - cell (notebook) → комірка
+- censored feedback → цензурований зворотний зв’язок
+- classifier → класифікатор
 - cloud instance → хмарний екземпляр
+- clustering → кластеризація
 - column vector → вектор-стовпець
 - computation graph → граф обчислень
 - conditional probability distribution → умовний розподіл імовірностей
 - conditioning signal → сигнал, що задає умову
 - conditioning variable → змінна, що задає умову
+- controller (vehicle motion) → контролер
 - convolutional network → згорткова мережа
+- corner case → граничний випадок
 - corruption process (diffusion models) → процес спотворення
+- covariate → коваріата
 - CPU → центральний процесор
+- credit assignment (reinforcement learning) → визначення внеску дій
 - data curation → добір і підготовка даних
+- data point → точка даних
+- datum (one element of a dataset) → елемент набору даних
+- decision threshold → поріг ухвалення рішення
+- decision tree → дерево рішень
 - deep learning → глибоке навчання
 - delta rule / delta update rule → дельта-правило оновлення
 - denoising network → мережа усунення шуму
+- dense transformer → щільний трансформер
 - design matrix → матриця плану
 - deterministic policy → детермінована стратегія
 - differential entropy → диференціальна ентропія
+- dimensionality → розмірність
 - discounted return (reinforcement learning) → дисконтована накопичена винагорода
 - distributed training → розподілене навчання
 - Dive into Deep Learning (book title) → Занурення в глибоке навчання
 - divergence (comparing distributions) → дивергенція
 - divergence (vector field) → дивергенція
+- elementwise nonlinearity → поелементне нелінійне перетворення
 - empirical loss → емпіричні втрати
+- end-to-end → наскрізний
+- envelope (family of curves) → обвідна
 - epsilon-greedy action selection → ε-жадібний вибір дій
+- error rate (classification) → частка помилкових передбачень
+- example (one element of a dataset) → приклад
+- expected loss → очікувані втрати
+- exploitation (reinforcement learning) → використання відомого
 - exponential function → експоненціальна функція
+- expressive (model) → з великою виражальною здатністю
+- feature engineering → конструювання ознак
+- feature extractor → засіб виділення ознак
+- feedback loop → петля зворотного зв’язку
 - feedthrough (coefficient in a state space model) → коефіцієнт прямої передачі
 - feedthrough term / skip term (additive term in a state space model) → доданок прямої передачі
 - few-step distillation → дистиляція з малою кількістю кроків
 - flow (generative modeling) → потік
 - flow model / flow-based generative model → потокова модель — Use «потокова генеративна модель» where the English explicitly says generative.
+- foundation model → фундаментальна модель
+- gated recurrence → рекурентний механізм із вентилями
 - generalization bound → межа узагальнення
 - generative adversarial network / GAN → генеративна змагальна мережа
 - generative modeling → генеративне моделювання
 - generative sampler → алгоритм генерації зразків
+- graphical model → графічна модель
+- hard label (classification) → жорстка мітка
 - hardware acceleration → апаратне прискорення
+- heuristic → евристика
+- high-capacity model → модель великої місткості
 - hosted notebook → блокнот на віддаленому сервері
 - Image Models (part title) → Моделі зображень
+- implicit signal (recommender systems) → неявний сигнал
 - indicator function → функція-індикатор
+- inference (model execution) → інференс
 - input projection (state space models) → проєкція входу
+- instance (one element of a dataset) → екземпляр
 - interpretability → інтерпретованість
 - intersection (sets) → перетин
+- Introduction (chapter title) → Вступ
 - inverse (matrix) → обернена матриця
+- kernel method → ядровий метод — Метод на основі ядрової функції, як-от метод опорних векторів.
 - Kullback–Leibler divergence / KL divergence → дивергенція Кульбака — Лейблера
 - Language Models (part title) → Мовні моделі
 - Laplacian → лапласіан
 - latent noise variable → латентна змінна шуму
 - latent state → латентний стан
+- learning algorithm → алгоритм навчання
 - linear model → лінійна модель
 - lock file (package dependencies) → файл із фіксованими версіями залежностей
 - log loss / log-loss → логарифмічні втрати
@@ -75,24 +116,37 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - marginal density → маргінальна густина
 - Markov transition kernel → марковське ядро переходу
 - Mathematics for Deep Learning (part title) → Математика для глибокого навчання
+- model family → сімейство моделей
 - Moore–Penrose pseudoinverse → псевдообернена матриця Мура — Пенроуза
+- motion planner → планувальник руху
 - natural language processing / NLP → обробка природної мови
 - natural logarithm → натуральний логарифм
 - noising rate (variance-preserving diffusion) → інтенсивність зашумлення
+- nonlinear manifold → нелінійний многовид
 - Notation (chapter title) → Позначення
 - numerical computing → чисельні обчислення
+- online experiment (deployed system) → онлайн-експеримент
+- optimization algorithm → алгоритм оптимізації
 - optimization schedule → графік оптимізації
 - optimizer → оптимізатор
 - output (notebook cell) → результат виконання
 - output readout (state space models) → оператор зчитування стану — Формує вихід зі стану.
 - pairing objective (GANs) → цільова функція на парах
+- partial observability → часткова спостережуваність
 - Pearson correlation coefficient → коефіцієнт кореляції Пірсона
+- perception network (driver assistance) → мережа сприйняття
+- personalization → персоналізація
+- pipeline (processing stages) → конвеєр
 - post-training → післянавчання
+- power law → степенева залежність
+- predictable scaling → передбачуване масштабування
 - preference (language model alignment) → уподобання
 - pretrained model → попередньо навчена модель
 - PRNG key → ключ генератора псевдовипадкових чисел
 - probability density function / PDF → густина ймовірності
 - probability-flow velocity field → поле швидкості потоку імовірності
+- problem formulation → постановка задачі
+- programming with data → програмування за допомогою даних
 - pull request → запит на злиття
 - realness logit (GANs) → логіт належності до класу реальних зразків
 - relativistic objective (GANs) → релятивістська цільова функція
@@ -101,23 +155,36 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - serving / model serving (inference) → обслуговування запитів до моделі
 - set (mathematics) → множина
 - set difference → різниця множин
+- single-label classification → класифікація з однією міткою
+- speech synthesis → синтез мовлення
 - state space model → модель простору станів
 - state transition matrix → матриця переходу стану
 - state-value function → функція цінності стану
 - statistical estimation → статистичне оцінювання
 - statistical inference → статистичне висновування
 - stochastic policy → стохастична стратегія
+- subspace estimation → оцінювання підпросторів
+- surrogate loss → сурогатна функція втрат
+- tagging (multi-label classification) → присвоєння міток
 - target label → цільова мітка
 - TD error / temporal-difference error → похибка часової різниці
 - teacher model (distillation) → модель-вчитель
+- text-to-speech → синтез мовлення з тексту
 - time series → часовий ряд
 - Tools for Deep Learning (part title) → Інструменти для глибокого навчання
+- top-5 error rate → частка прикладів, у яких правильного класу немає серед п’яти найімовірніших
 - trace norm → норма сліду — Інша назва ядерної норми.
+- unbiased sample (set of observations) → незміщена вибірка
 - union (sets) → об’єднання
 - v-prediction (diffusion models) → передбачення v
 - value function (minimax GAN game) → функція виграшу
+- variable-length sequence → послідовність змінної довжини
 - vector-valued function → векторнозначна функція
+- verifier (post-training) → засіб перевірки
 - virtual environment (Python) → віртуальне середовище
+- vision-language model → зорово-мовна модель
+- wake word → фраза активації — Уживаємо й тоді, коли сигнал складається з одного слова.
+- wake-word detector / wake-word recognizer → розпізнавач фрази активації
 - weight matrix → матриця ваг
 - weight vector → вектор ваг
 - wheel (Python distribution) → пакет формату wheel
