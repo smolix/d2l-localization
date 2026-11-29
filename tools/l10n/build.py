@@ -141,6 +141,8 @@ def fix_tag_tools(wt: Path):
     fl = wt / 'tools' / 'fix_latex.py'
     if fl.exists() and 'def heading_re' not in fl.read_text(encoding='utf-8'):
         _apply_tag_patch(wt, HEADING_PATCH)
+    if parts.exists() and 'contentsname{Table of contents}' in parts.read_text(encoding='utf-8'):
+        _apply_tag_patch(wt, TOC_PATCH)
 
 
 # smolix/d2l-neu#353 (021c717b9), the build files only: the fonts.emphasis
@@ -166,6 +168,14 @@ PPTX_PATCH = Path(__file__).with_name('tag-patches') / 'pptx-scripts.patch'
 # matches any whitespace between the words (fix_latex.heading_re). Applied to
 # tags whose fix_latex.py predates it (en-2026.11.27).
 HEADING_PATCH = Path(__file__).with_name('tag-patches') / 'heading-wrap.patch'
+
+
+# build_part_pdfs.py wrote "\\renewcommand*\\contentsname{Table of contents}"
+# before each part PDF's table of contents, in every language (de, ar, uk
+# parts said "Table of contents"). The d2l-neu change (PR #357, toc_title)
+# takes the heading the full book's .tex has before its \\tableofcontents.
+# After HEADING_PATCH, whose build_part_pdfs.py it is made against.
+TOC_PATCH = Path(__file__).with_name('tag-patches') / 'part-toc-title.patch'
 
 
 EMPHASIS_ANCHOR = 'fonts.pdf.cjk_mono: null\n'

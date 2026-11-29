@@ -58,6 +58,9 @@ class TestTagPatches(unittest.TestCase):
             self.assertEqual(fl.count('def heading_re'), 1)
             self.assertIn('heading_re(*i18n.variants', parts)
             self.assertNotIn("re.escape(r) for r in i18n.variants('pdf.references')", parts)
+            self.assertIn('def toc_title(book_tex):', parts)
+            self.assertNotIn('contentsname{Table of contents}', parts)
+            self.assertEqual(parts.count('def toc_title'), 1)
 
     def test_wrapped_heading_is_found(self):
         """The patched build_part_pdfs.py finds a references heading that

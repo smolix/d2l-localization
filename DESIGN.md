@@ -389,7 +389,11 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    for the first chapter (where arabic page numbers start) could miss.
    `fix_tag_tools` applies `tools/l10n/tag-patches/heading-wrap.patch` (the
    d2l-neu change, PR #357: `fix_latex.heading_re` joins the words with
-   `\s+`) when the tag's fix_latex.py lacks `heading_re`.
+   `\s+`) when the tag's fix_latex.py lacks `heading_re`. After it,
+   `part-toc-title.patch` (PR #357, `build_part_pdfs.toc_title`): the tag's
+   part PDFs printed a hard-coded "Table of contents" in every language
+   (the de and ar part PDFs of 2026-11-29 have it); they now take the
+   heading the full book's `.tex` sets before its `\tableofcontents`.
 
 `l10n deploy <lang>` uploads to bucket `d2l-<lang>` with the worktree's
 `tools/upload_r2.sh --delete` (keys in `~/.config/cloudflare/d2l-buckets.env`;
