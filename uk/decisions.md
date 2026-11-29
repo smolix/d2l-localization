@@ -11,11 +11,14 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - agentic AI → агентний ШІ
 - alignment (language model behavior) → узгодження з намірами людини
 - antiderivative → первісна
+- architecture design space → простір проєктування архітектур — Сімейство архітектур, задане набором допустимих варіантів проєктування.
 - asymptotic upper bound → асимптотична верхня межа
 - attention scoring function → функція оцінювання в механізмі уваги
 - Attic (part title) → Архів
 - audio sample → відлік аудіосигналу — Окреме значення оцифрованого сигналу.
+- autograd (differentiation mechanism) → механізм autograd
 - automatic speech recognition / ASR → автоматичне розпізнавання мовлення
+- autoregressive language modeling → авторегресійне мовне моделювання
 - backend (framework-specific implementation) → реалізація для вибраного фреймворку — Стосується реалізації супровідної бібліотеки `d2l`.
 - base model → базова модель
 - Basics (part title) → Основи
@@ -80,12 +83,14 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - flow (generative modeling) → потік
 - flow model / flow-based generative model → потокова модель — Use «потокова генеративна модель» where the English explicitly says generative.
 - foundation model → фундаментальна модель
+- fully connected network → повнозв’язна мережа
 - gated recurrence → рекурентний механізм із вентилями
 - generalization bound → межа узагальнення
 - generative adversarial network / GAN → генеративна змагальна мережа
 - generative modeling → генеративне моделювання
 - generative sampler → алгоритм генерації зразків
 - graphical model → графічна модель
+- grayscale (image) → у градаціях сірого
 - hard label (classification) → жорстка мітка
 - hardware acceleration → апаратне прискорення
 - heuristic → евристика
@@ -132,6 +137,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - output (notebook cell) → результат виконання
 - output readout (state space models) → оператор зчитування стану — Формує вихід зі стану.
 - pairing objective (GANs) → цільова функція на парах
+- parameterized program → параметризована програма
 - partial observability → часткова спостережуваність
 - Pearson correlation coefficient → коефіцієнт кореляції Пірсона
 - perception network (driver assistance) → мережа сприйняття
@@ -157,12 +163,15 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - set difference → різниця множин
 - single-label classification → класифікація з однією міткою
 - speech synthesis → синтез мовлення
+- squared-error loss → функція втрат на основі квадрата похибки
 - state space model → модель простору станів
 - state transition matrix → матриця переходу стану
 - state-value function → функція цінності стану
+- statistical efficiency → статистична ефективність
 - statistical estimation → статистичне оцінювання
 - statistical inference → статистичне висновування
 - stochastic policy → стохастична стратегія
+- striding (convolution) → застосування кроку згортки
 - subspace estimation → оцінювання підпросторів
 - surrogate loss → сурогатна функція втрат
 - tagging (multi-label classification) → присвоєння міток
@@ -174,6 +183,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Tools for Deep Learning (part title) → Інструменти для глибокого навчання
 - top-5 error rate → частка прикладів, у яких правильного класу немає серед п’яти найімовірніших
 - trace norm → норма сліду — Інша назва ядерної норми.
+- training loop → цикл навчання
 - unbiased sample (set of observations) → незміщена вибірка
 - union (sets) → об’єднання
 - v-prediction (diffusion models) → передбачення v

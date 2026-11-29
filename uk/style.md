@@ -53,6 +53,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - In shell verification examples, describe what the reader sees in the terminal. Distinguish a value returned by a function from the output printed by the command.
 - When an explanation of notation depends on English wording, such as the distinction between *a* and *the*, keep the English examples and give their Ukrainian meanings alongside them.
 - When a caption pairs an input with its derived output, name what was measured when giving a rate or quantity. For an audio recording and its transcript, write «аудіосигнал дискретизовано з частотою 44 100 відліків за секунду».
+- When presenting two implementations of the same component, use «реалізація з нуля» and «стисла реалізація» consistently in prose and headings. The second uses the framework’s high-level API.
 
 ## Settings and confirmed usage
 
