@@ -71,6 +71,8 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When a slide continues the previous slide under the same title, repeat the translated title and append «(продовження)».
 - When a derivation bounds a squared error and an experiment reports its square root, name the quantity beside each value in the prose, slides and tables.
 - When comparing language models that use different tokenizers, express cross-entropy in a common unit such as bits per byte. Identify the tokenization used for each reported perplexity.
+- Use «Контрольний тест мовного моделювання» for the *Language Modeling Benchmark* slide kicker.
+- When a benchmark table combines results from different training budgets, identify the number of training steps for each group and specify which results can be compared directly.
 
 ## Settings and confirmed usage
 
