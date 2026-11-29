@@ -63,6 +63,8 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - In examples with masks, distinguish whether a unit is kept from the value it computes. Describe the probability that several units are kept in terms of their mask states.
 - When comparing storage and memory figures for the same model, say what each figure includes. Distinguish the checkpoint size on disk, the memory for weights alone and the memory needed for training. State which allocations a peak measurement excludes.
 - When reporting arithmetic costs, identify the counting unit in the prose, slides and tables. In dot products, counting a multiplication and the addition of its product separately gives two FLOPs per MAC.
+- Use «Підсумки» for the slide kicker *Summary*.
+- When a cited study labels a multiply–accumulate count as FLOPs, retain the study’s label and identify MAC as its counting unit on first mention.
 
 ## Settings and confirmed usage
 
