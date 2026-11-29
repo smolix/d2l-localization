@@ -46,7 +46,7 @@ fonts.emphasis: "italic"
 # Pandoc/Quarto `lang` for the PDFs (babel hyphenation and LaTeX names).
 # null: not set. Set it only for languages whose babel module works with
 # XeLaTeX (de, fr, es, pt, ...).
-pdf.lang: null
+pdf.lang: "uk"
 # Overrides of Quarto's own language strings (keys of Quarto's
 # share/language/_language.yml), e.g. quarto.crossref-ch-prefix: 第
 # English needs none.
