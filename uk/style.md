@@ -51,6 +51,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - Reuse localized part and chapter titles in headings, navigation and links. In a sentence, inflect the category word and keep the title intact, as in *у частині «Поглиблені теми»*.
 - Numbered references render with a fixed label such as «Розділ 2». Use the reference as a sentence subject where it reads naturally, or place it in parentheses after a phrase that carries the needed case, as in *у розділі про встановлення* (`` :numref:`chap_installation` ``).
 - In shell verification examples, describe what the reader sees in the terminal. Distinguish a value returned by a function from the output printed by the command.
+- In interface instructions, use the labels readers see in the product. Match the localized labels in the book’s interface and keep external command labels such as **Restart Kernel and Run All Cells** and **Save & Run All** in their displayed language.
 - When an explanation of notation depends on English wording, such as the distinction between *a* and *the*, keep the English examples and give their Ukrainian meanings alongside them.
 - When an example depends on English sounds, word order or word counts, give the original wording alongside a Ukrainian gloss and state which wording the example analyzes.
 - When a caption pairs an input with its derived output, name what was measured when giving a rate or quantity. For an audio recording and its transcript, write «аудіосигнал дискретизовано з частотою 44 100 відліків за секунду».
