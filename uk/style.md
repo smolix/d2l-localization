@@ -67,6 +67,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - Use «Підсумки» for the slide kicker *Summary*.
 - When a cited study labels a multiply–accumulate count as FLOPs, retain the study’s label and identify MAC as its counting unit on first mention.
 - Use «Основні висновки підрозділу» for the *Section Takeaways* kicker and «Відповіді» as the standalone heading for self-check answers.
+- When a self-check slide repeats the question slide’s title with “(answers)”, repeat the translated title and append «(відповіді)».
 
 ## Settings and confirmed usage
 
