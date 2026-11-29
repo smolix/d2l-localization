@@ -92,6 +92,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - Use «Динаміка початкового нарощування» for the *Warmup Dynamics* slide kicker.
 - Use «Мотивація й основне запитання» for the recurring slide kicker *Motivation & Core Question*.
 - When presenting a variational lower bound, identify the expectations taken under the true distribution and label numerical estimates from finite samples. Include the stated confidence level for any finite-sample guarantee.
+- Use «Основна теорема» for the *Core Theorem* slide kicker and «Чисельний експеримент» for *Numerical Experiment*.
 
 ## Settings and confirmed usage
 
