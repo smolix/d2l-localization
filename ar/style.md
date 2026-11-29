@@ -950,6 +950,9 @@ word separates the source's Latin name from its Latin link text.
   Kullback–Leibler، Nadaraya--Watson، Black--Scholes; a pair term in an equation
   label takes an en dash between Arabic words (حد المحتوى–الموضع); body text
   the descriptive form (الحدان التقاطعيان بين المحتوى والموضع).
+- **A name inside a compound name stays Latin** even where a glossary term
+  writes it in Arabic letters: طريقة Gram–Schmidt beside مصفوفة غرام, تكرار
+  Newton--Schulz beside طريقة نيوتن.
 - **A product named with its maker's possessive** puts the class noun and the
   product first, then من and the maker: "NVIDIA's Nsight Systems" → أداة Nsight
   Systems من NVIDIA; "Apple's M3 Ultra" → الجهاز M3 Ultra من Apple.
@@ -1005,6 +1008,9 @@ Additions to §5.4:
   that two parentheses do not touch; so does one right after a Latin method or
   person name (طريقة DPM-Solver، صيغة Tweedie), so that the printed (Author,
   year) does not run on from the name.
+- **A moved :cite: stays with its claim:** it goes to the end of the clause
+  that names or states what it supports, never past a following claim
+  (*جسم Marchenko--Pastur* (Marchenko--Pastur bulk) :cite:`…`، ثم الجملة التالية).
 - **A synonym in the source** ("the *label* (or *target*)") → *الوسم* (label)،
   ويسمى أيضًا *الهدف* (target), so that two parentheses do not touch.
 - **Inside one parenthesis**, Arabic commas join a gloss to more glosses or to
@@ -1097,6 +1103,13 @@ Additions to §5.4:
   sample images → لوحة; الحد is the bound, so a term of a bound or loss →
   مقدار; التباين is the variance, so image contrast → التباين البصري; قفزة
   stays the spike, so a long sampler step or a jump → وثبة.
+- **Linear algebra (math appendix):** كتلة is the block (كتلة Jordan، مصفوفة
+  كتلية), so the bulk of a spectrum → الجسم (جسم الضوضاء); bare تركيب is
+  composition, so a combination is always تركيب خطي / تركيب موزون; صورة is the
+  image of a map, so a drawing → رسم and the column picture → منظور الأعمدة;
+  مفرد is the singular value or vector, منفردة the singular matrix; الباقي is
+  the residual, so the Gram–Schmidt remainder → المتبقي; a factor that scales
+  → محجَّم (المقيس only inside glossary terms).
 - **A glossary term keeps its spelling** where the chapter marks the same word
   elsewhere: ديناميكيات لانجفان الملدنة beside السلّم الملدَّن.
 - **Agent nouns and passives that read as another word carry their mark**
