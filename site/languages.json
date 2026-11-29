@@ -666,6 +666,11 @@
       "url": "https://tr.d2l.ai"
     },
     {
+      "code": "ar",
+      "name": "العربية",
+      "url": "https://ar.d2l.ai"
+    },
+    {
       "code": "zh",
       "name": "中文",
       "url": "https://zh.d2l.ai"
