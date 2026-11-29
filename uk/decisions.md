@@ -5,56 +5,122 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 ## Lexicon
 
 <!-- l10n:lexicon -->
+- action space → простір дій
 - Advanced (part title) → Поглиблені теми
+- advantage function (reinforcement learning) → функція переваги
 - agentic AI → агентний ШІ
 - alignment (language model behavior) → узгодження з намірами людини
+- antiderivative → первісна
+- asymptotic upper bound → асимптотична верхня межа
+- attention scoring function → функція оцінювання в механізмі уваги
 - Attic (part title) → Архів
 - automatic speech recognition / ASR → автоматичне розпізнавання мовлення
 - backend (framework-specific implementation) → реалізація для вибраного фреймворку — Стосується реалізації супровідної бібліотеки `d2l`.
 - Basics (part title) → Основи
 - benchmark (standardized evaluation) → контрольний тест
+- calculus → математичний аналіз
+- cardinality → потужність
 - cell (notebook) → комірка
 - cloud instance → хмарний екземпляр
+- column vector → вектор-стовпець
 - computation graph → граф обчислень
+- conditional probability distribution → умовний розподіл імовірностей
+- conditioning signal → сигнал, що задає умову
+- conditioning variable → змінна, що задає умову
 - convolutional network → згорткова мережа
 - corruption process (diffusion models) → процес спотворення
 - CPU → центральний процесор
 - data curation → добір і підготовка даних
 - deep learning → глибоке навчання
+- delta rule / delta update rule → дельта-правило оновлення
+- denoising network → мережа усунення шуму
+- design matrix → матриця плану
+- deterministic policy → детермінована стратегія
+- differential entropy → диференціальна ентропія
+- discounted return (reinforcement learning) → дисконтована накопичена винагорода
 - distributed training → розподілене навчання
 - Dive into Deep Learning (book title) → Занурення в глибоке навчання
 - divergence (comparing distributions) → дивергенція
+- divergence (vector field) → дивергенція
+- empirical loss → емпіричні втрати
+- epsilon-greedy action selection → ε-жадібний вибір дій
+- exponential function → експоненціальна функція
+- feedthrough (coefficient in a state space model) → коефіцієнт прямої передачі
+- feedthrough term / skip term (additive term in a state space model) → доданок прямої передачі
+- few-step distillation → дистиляція з малою кількістю кроків
 - flow (generative modeling) → потік
 - flow model / flow-based generative model → потокова модель — Use «потокова генеративна модель» where the English explicitly says generative.
 - generalization bound → межа узагальнення
 - generative adversarial network / GAN → генеративна змагальна мережа
 - generative modeling → генеративне моделювання
+- generative sampler → алгоритм генерації зразків
 - hardware acceleration → апаратне прискорення
 - hosted notebook → блокнот на віддаленому сервері
 - Image Models (part title) → Моделі зображень
+- indicator function → функція-індикатор
+- input projection (state space models) → проєкція входу
 - interpretability → інтерпретованість
+- intersection (sets) → перетин
+- inverse (matrix) → обернена матриця
+- Kullback–Leibler divergence / KL divergence → дивергенція Кульбака — Лейблера
 - Language Models (part title) → Мовні моделі
+- Laplacian → лапласіан
+- latent noise variable → латентна змінна шуму
+- latent state → латентний стан
+- linear model → лінійна модель
 - lock file (package dependencies) → файл із фіксованими версіями залежностей
+- log loss / log-loss → логарифмічні втрати
+- log-density ratio → логарифм відношення густин
 - machine learning → машинне навчання
+- marginal density → маргінальна густина
+- Markov transition kernel → марковське ядро переходу
 - Mathematics for Deep Learning (part title) → Математика для глибокого навчання
+- Moore–Penrose pseudoinverse → псевдообернена матриця Мура — Пенроуза
 - natural language processing / NLP → обробка природної мови
+- natural logarithm → натуральний логарифм
+- noising rate (variance-preserving diffusion) → інтенсивність зашумлення
+- Notation (chapter title) → Позначення
 - numerical computing → чисельні обчислення
 - optimization schedule → графік оптимізації
 - optimizer → оптимізатор
 - output (notebook cell) → результат виконання
+- output readout (state space models) → оператор зчитування стану — Формує вихід зі стану.
+- pairing objective (GANs) → цільова функція на парах
+- Pearson correlation coefficient → коефіцієнт кореляції Пірсона
 - post-training → післянавчання
 - preference (language model alignment) → уподобання
 - pretrained model → попередньо навчена модель
 - PRNG key → ключ генератора псевдовипадкових чисел
+- probability density function / PDF → густина ймовірності
+- probability-flow velocity field → поле швидкості потоку імовірності
 - pull request → запит на злиття
+- realness logit (GANs) → логіт належності до класу реальних зразків
+- relativistic objective (GANs) → релятивістська цільова функція
 - semi-supervised learning → напівкероване навчання
 - sequence model → модель послідовностей
 - serving / model serving (inference) → обслуговування запитів до моделі
+- set (mathematics) → множина
+- set difference → різниця множин
 - state space model → модель простору станів
+- state transition matrix → матриця переходу стану
+- state-value function → функція цінності стану
 - statistical estimation → статистичне оцінювання
 - statistical inference → статистичне висновування
+- stochastic policy → стохастична стратегія
+- target label → цільова мітка
+- TD error / temporal-difference error → похибка часової різниці
+- teacher model (distillation) → модель-вчитель
 - time series → часовий ряд
 - Tools for Deep Learning (part title) → Інструменти для глибокого навчання
+- trace norm → норма сліду — Інша назва ядерної норми.
+- union (sets) → об’єднання
+- v-prediction (diffusion models) → передбачення v
+- value function (minimax GAN game) → функція виграшу
+- vector-valued function → векторнозначна функція
 - virtual environment (Python) → віртуальне середовище
+- weight matrix → матриця ваг
+- weight vector → вектор ваг
 - wheel (Python distribution) → пакет формату wheel
+- write strength (delta rule) → коефіцієнт запису
+- zero-centered gradient penalty → штраф за градієнт із центром у нулі
 <!-- l10n:lexicon-end -->
