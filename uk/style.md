@@ -52,6 +52,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - Numbered references render with a fixed label such as «Розділ 2». Use the reference as a sentence subject where it reads naturally, or place it in parentheses after a phrase that carries the needed case, as in *у розділі про встановлення* (`` :numref:`chap_installation` ``).
 - In shell verification examples, describe what the reader sees in the terminal. Distinguish a value returned by a function from the output printed by the command.
 - When an explanation of notation depends on English wording, such as the distinction between *a* and *the*, keep the English examples and give their Ukrainian meanings alongside them.
+- When an example depends on English sounds, word order or word counts, give the original wording alongside a Ukrainian gloss and state which wording the example analyzes.
 - When a caption pairs an input with its derived output, name what was measured when giving a rate or quantity. For an audio recording and its transcript, write «аудіосигнал дискретизовано з частотою 44 100 відліків за секунду».
 - When presenting two implementations of the same component, use «реалізація з нуля» and «стисла реалізація» consistently in prose and headings. The second uses the framework’s high-level API.
 - Start recurring slide titles with «Самоперевірка —» for *Concept Check* and «Підсумки —» for *Summary*. Use «Перевірте своє розуміння» for the *Check Your Understanding* kicker and «Основні висновки» for *Key Takeaways*.
@@ -65,6 +66,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When reporting arithmetic costs, identify the counting unit in the prose, slides and tables. In dot products, counting a multiplication and the addition of its product separately gives two FLOPs per MAC.
 - Use «Підсумки» for the slide kicker *Summary*.
 - When a cited study labels a multiply–accumulate count as FLOPs, retain the study’s label and identify MAC as its counting unit on first mention.
+- Use «Основні висновки підрозділу» for the *Section Takeaways* kicker and «Відповіді» as the standalone heading for self-check answers.
 
 ## Settings and confirmed usage
 
