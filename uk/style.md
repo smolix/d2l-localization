@@ -47,7 +47,53 @@ Choose by the operation or quantity that the passage describes. The bias termino
 
 ## Conventions from the translated chapters
 
-The first chapter’s editorial pass will add recurring constructions here. Fold individual term decisions into uk/decisions.md.
+- Refer to this book as «книжка» in running prose. Distinguish «частина» (part), «розділ» (chapter) and «підрозділ» (section) where the text refers to the book’s structure.
+- Reuse localized part and chapter titles in headings, navigation and links. In a sentence, inflect the category word and keep the title intact, as in *у частині «Поглиблені теми»*.
+- Numbered references render with a fixed label such as «Розділ 2». Use the reference as a sentence subject where it reads naturally, or place it in parentheses after a phrase that carries the needed case, as in *у розділі про встановлення* (`` :numref:`chap_installation` ``).
+- In shell verification examples, describe what the reader sees in the terminal. Distinguish a value returned by a function from the output printed by the command.
+- In interface instructions, use the labels readers see in the product. Match the localized labels in the book’s interface and keep external command labels such as **Restart Kernel and Run All Cells** and **Save & Run All** in their displayed language.
+- When an explanation of notation depends on English wording, such as the distinction between *a* and *the*, keep the English examples and give their Ukrainian meanings alongside them.
+- When an example depends on English sounds, word order or word counts, give the original wording alongside a Ukrainian gloss and state which wording the example analyzes.
+- When a caption pairs an input with its derived output, name what was measured when giving a rate or quantity. For an audio recording and its transcript, write «аудіосигнал дискретизовано з частотою 44 100 відліків за секунду».
+- When presenting two implementations of the same component, use «реалізація з нуля» and «стисла реалізація» consistently in prose and headings. The second uses the framework’s high-level API.
+- Start recurring slide titles with «Самоперевірка —» for *Concept Check* and «Підсумки —» for *Summary*. Use «Перевірте своє розуміння» for the *Check Your Understanding* kicker and «Основні висновки» for *Key Takeaways*.
+- Use «Підсумки й основні висновки» for the stock slide title *Summary & Key Takeaways*.
+- Use «Самоперевірка» for the *Concept Check* kicker and «Підсумки підрозділу» for the *Section Summary* and *Section Synthesis* kickers.
+- When a published test split serves as the validation set in an example, use its published designation in the dataset description and its validation role when reporting results. State both when introducing the reuse.
+- Use «Перевірте своє розуміння» for the short *Check* kicker on self-check slides.
+- For metrics computed on a transformed target, name the scale in the first explanation. Preserve the labels printed by code or shown in figures, and explain any shorthand in those labels.
+- In examples with masks, distinguish whether a unit is kept from the value it computes. Describe the probability that several units are kept in terms of their mask states.
+- When comparing storage and memory figures for the same model, say what each figure includes. Distinguish the checkpoint size on disk, the memory for weights alone and the memory needed for training. State which allocations a peak measurement excludes.
+- When reporting arithmetic costs, identify the counting unit in the prose, slides and tables. In dot products, counting a multiplication and the addition of its product separately gives two FLOPs per MAC.
+- Use «Підсумки» for the slide kicker *Summary*.
+- When a cited study labels a multiply–accumulate count as FLOPs, retain the study’s label and identify MAC as its counting unit on first mention.
+- Use «Основні висновки підрозділу» for the *Section Takeaways* kicker and «Відповіді» as the standalone heading for self-check answers.
+- When a self-check slide repeats the question slide’s title with “(answers)”, repeat the translated title and append «(відповіді)».
+- When a slide continues the previous slide under the same title, repeat the translated title and append «(продовження)».
+- When a derivation bounds a squared error and an experiment reports its square root, name the quantity beside each value in the prose, slides and tables.
+- When comparing language models that use different tokenizers, express cross-entropy in a common unit such as bits per byte. Identify the tokenization used for each reported perplexity.
+- Use «Контрольний тест мовного моделювання» for the *Language Modeling Benchmark* slide kicker.
+- Use «Практичні застереження» for the *Practical Pitfalls* slide kicker.
+- When a benchmark table combines results from different training budgets, identify the number of training steps for each group and specify which results can be compared directly.
+- For asynchronous accelerator benchmarks, identify what each timer measures. Distinguish the time the CPU spends submitting work, the time the device spends executing it, and the total elapsed time. State where synchronization falls relative to the timed interval when it affects the measurement.
+- Use «Мотивація й інтуїція» for the recurring slide kicker *Motivation & Mental Model*.
+- Use «Мотивація» for the standalone slide kicker *Motivation*.
+- Use «Мотивація й постановка задачі» for the recurring slide kicker *Motivation & Core Problem*.
+- When a benchmark reports both model-based probabilities and simulated outcomes, name the exact probability and the observed fraction separately. State the episode step limit when it defines the event being measured.
+- When explaining a target that uses a continuation value, state how the mask handles a terminal transition and a trajectory cut short by a time limit or a fixed collection window. If the reported return and the critic’s target use different horizons, identify the horizon for each.
+- When reporting a ratio-clipping diagnostic, state whether it counts every ratio outside the interval or only samples whose contribution to the objective was clipped.
+- Use «Наочний приклад» for the *Concrete Intuition* slide kicker and «Контрольний тест» for *Experimental Benchmark*.
+- Use «Емпірична перевірка» for the *Empirical Verification* slide kicker.
+- When reporting distances in a feature space, identify the feature extractor. Use FD and squared MMD when the experiment uses its own feature network in place of Inception. Identify the two real subsets used to compute the reference level.
+- In numerical sampling benchmarks, identify what each budget counts. Distinguish integration steps, evaluations of the field and network forward passes. When classifier-free guidance uses both conditional and unconditional predictions for one field evaluation, count both forward passes in the compute comparison.
+- When comparing time conventions for diffusion and flow matching, identify which endpoint represents data and which represents noise. When reversing the time variable, reverse the sign of the velocity as well.
+- When explaining coding with a model distribution, distinguish the expected code length measured by cross-entropy from the excess over the data entropy measured by KL divergence.
+- Use «Перевірка кодом» for the *Code Verification* slide kicker and «Чисельна перевірка» for *Numerical Verification*.
+- Use «Повторення й практика» for the *Review & Practice* slide kicker.
+- Use «Динаміка початкового нарощування» for the *Warmup Dynamics* slide kicker.
+- Use «Мотивація й основне запитання» for the recurring slide kicker *Motivation & Core Question*.
+- When presenting a variational lower bound, identify the expectations taken under the true distribution and label numerical estimates from finite samples. Include the stated confidence level for any finite-sample guarantee.
+- Use «Основна теорема» for the *Core Theorem* slide kicker and «Чисельний експеримент» for *Numerical Experiment*.
 
 ## Settings and confirmed usage
 
