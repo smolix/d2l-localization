@@ -51,17 +51,21 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - actuator → مشغل — plural مشغلات; follows ناقص التشغيل (underactuated); underactuation: نقص التشغيل
 - adaptive control → التحكم التكيفي
 - adaptive gradient clipping → قص التدرج التكيفي
+- adaptive instance normalization → تطبيع المثيلات التكيفي — acronym AdaIN
 - adaptive moment estimation → تقدير العزوم التكيفي — Latin expansion once, then Arabic
 - adaptive optimizer → محسن تكيفي — plural المحسنات التكيفية
 - adaptive step-size multiplier (slide) → عامل ضربي تكيفي لحجم الخطوة
 - add-alpha smoothing (text) → تنعيم إضافة $\alpha$
 - additive (effects) → جمعي
 - additive noise → ضوضاء جمعية
+- additively separable → قابل للفصل جمعيًا
 - adjoint → قرين — القيم القرينة
 - admissibility rule (slide) → قاعدة المقبولية
 - advantage → الأفضلية — sampled advantage: الأفضلية المسحوبة بالعينة; advantage function: دالة الأفضلية
 - advantage (everyday sense: a merit) → مزية — الأفضلية stays the RL term
 - adversarial → خصومي
+- adversarial modeling → النمذجة الخصومية
+- adversarial objective → دالة هدف خصومية — plural دوال الهدف الخصومية; not the glossary's هدف خصومي
 - affine → تآلفي
 - affine map → تحويل تآلفي — plural التحويلات التآلفية
 - affine subspace → فضاء جزئي تآلفي — a piece of: قطعة من
@@ -70,6 +74,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - aggregation (spatial, evidence) → الإجمال — so التجميع names only pooling; aggregate feature maps: الإجمال
 - aleatoric uncertainty → عدم اليقين الصدفي
 - alias → اسم مستعار
+- alias-free (signal processing) → خال من تراكب الترددات
 - alignment (language models) → المواءمة
 - alignment (vectors, sequences) → المحاذاة — يصير محاذيًا للمتجه
 - allocate (memory) → يحجز — حجز; count verb: يحصي where نعد reads as prepare
@@ -93,6 +98,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - anomalous → شاذ — step, gradient, batch
 - anti-diagonal → القطر المعاكس
 - antiderivative → الدالة الأصلية
+- antisymmetric → متخالف التناظر
 - API → واجهة API — API reference: مرجع واجهة API
 - arbitrarily small → صغيرة بقدر ما نشاء
 - arbitrary → اعتباطي
@@ -106,6 +112,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - arithmetic (amount of computation) → العمليات الحسابية — or الحساب; at equal arithmetic: عند تساوي العمليات الحسابية
 - arithmetic coder (text) → مشفر حسابي
 - arm (of a bandit) → ذراع — feminine (الذراع الثالثة، عشر أذرع); plural أذرع; best arm: الذراع الفضلى
+- arm (of an experiment) → طرف — plural أطراف, dual طرفان; ذراع stays the bandit arm
 - array (NumPy) → مصفوفة
 - artificial neuron → عصبون اصطناعي — cortex = القشرة الدماغية; synapses = المشابك; dendrites = التغصنات
 - ASR rescoring (slide) → إعادة حساب الدرجات في أنظمة ASR
@@ -149,6 +156,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - autoregressive decoding → فك التشفير ذاتي الانحدار — not فك تشفير انحدار ذاتي (RNN chapter check)
 - autoregressive model (noun) → نموذج الانحدار الذاتي — with أي: أي نموذج من نماذج الانحدار الذاتي
 - autotuning → الضبط التلقائي
+- auxiliary classifier GAN (AC-GAN) → شبكة GAN ذات المصنف المساعد — then شبكة AC-GAN
 - average-velocity distillation (diffusion) → تقطير السرعة المتوسطة
 - axioms → مسلمات — مسلمات كولموغوروف الثلاث
 - axis → محور — plural محاور
@@ -164,6 +172,8 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - backward pass (one pass backward over an episode) → مرور خلفي — تمرير خلفي stays backpropagation
 - backward recurrence → العلاقة التكرارية الخلفية — recurrence as math recursion = علاقة تكرارية; التكرار alone stays iteration
 - backward Riccati pass → تمرير Riccati الخلفي — Riccati stays Latin
+- balanced mixture → الخليط المتوازن
+- band (data band of the two-band problem) → شريط — two-band problem: مسألة الشريطين
 - band (of a plotted curve) → شريط
 - band (of singular values) → نطاق — narrow band = النطاق الضيق
 - bandit (slide) → خوارزميات bandit — Latin after class noun; no glossary entry
@@ -192,6 +202,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - Bayes boundary → حد بايز
 - Bayes' rule → قاعدة بايز
 - Bayes-optimal → الأمثل بمعنى بايز
+- Bayes-risk gap → فجوة خطر بايز
 - Bayesian statistics → الإحصاء البايزي — prior belief = اعتقاد قبلي
 - beam (hypothesis) → شعاع — plural أشعة
 - beam search (search) → البحث الشعاعي
@@ -207,11 +218,13 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - benign global geometry (slide) → هندسة شاملة حميدة — converges globally: يتقارب تقاربًا شاملًا
 - Bernoulli → برنولي — Arabic letters
 - Bessel's correction → تصحيح Bessel — name stays Latin
+- best response (game) → الاستجابة المثلى — best-response critic: ناقد الاستجابة المثلى
 - bias-correction factors (Adam) → عوامل تصحيح الانحياز — معامل stays coefficient
 - bias-variance trade-off → المقايضة بين الانحياز والتباين
 - bidirectional (network, mixer, predictor) → ثنائي الاتجاه — الشبكة ثنائية الاتجاه; bidirectional leak: التسرب ثنائي الاتجاه; leak-free: الخالي من التسرب
 - bigram → الثنائيات — token-bigram logits -> لوجيتات ثنائيات الرموز المميزة
 - bilinear → ثنائي الخطية — softmax saturation = تشبع softmax
+- bimodal → ثنائي المنوال
 - bin (confidence, histogram) → حاوية — plural حاويات; حاويات ثقة; خانات stays digits; well-populated = الحاويات الممتلئة جيدًا
 - bin (partition of a coordinate axis) → خانة — grid cell: خلية شبكة
 - binary → ثنائي
@@ -220,6 +233,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - bind an argument as an attribute → يحوّل الوسيط إلى سمة — ربط stays concatenation
 - binding (of a key, noun) → إقران — initial binding: الإقران الأول; the two bindings: الإقرانان
 - binomial → ثنائي الحدين
+- binomial theorem → مبرهنة ذات الحدين — ثنائي الحدين stays the distribution
 - bisect (diverging runs) → يحدد بالبحث التنصيفي — bug bisection: البحث التنصيفي عن الخلل; diverge (runs): تفترق
 - bit → بت — dual بتان
 - bit budget → ميزانية البتات
@@ -312,10 +326,12 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - cell state (text) → حالة الخلية
 - censored (feedback) → خاضعة للحجب
 - center (a codebook) → مركِز — imperative with its kasra; "subtract its mean"
+- center (linear dynamical system) → مركز
 - center of mass → مركز الكتلة
 - centered (matrix) → ممركزة — to center (imperative) = اجعل … ممركزة
 - centering (subtracting a mean from the weights) → المركزة — verb يمركز; centered: ممركز; batch centering: مركزة الدفعة; group centering: مركزة المجموعة
 - central difference → الفرق المركزي
+- centroid (of a class) → مركز الفئة
 - certainty equivalence → تكافؤ اليقين
 - certificate (stopping) → شهادة — stopping certificate: شهادة توقف; "the iterates certify their accuracy": تشهد بدقتها
 - certify → يشهد بـ — certificate = شهادة; guarantee stays ضمان
@@ -337,7 +353,9 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - charge (a cost taken from the reward) → يغرّم / غرامة — with the shadda; not يخصم (discount) and not يقتطع (truncate); penalty: عقوبة
 - Chebyshev's inequality → متباينة Chebyshev — name stays Latin
 - checker (program that says whether an answer is right) → مدقق — lenient checker: مدقق متساهل; verifier stays متحقق (exact-match verifier: متحقق المطابقة التامة)
+- checkerboard artifacts → تشوهات رقعة الشطرنج — artifact (image): تشوه
 - checkpoint → نقطة استعادة — from glossary حفظ نقاط الاستعادة; checkpointing = حفظ نقاط الاستعادة
+- checkpoint (step where statistics are logged) → نقطة تسجيل — نقطة استعادة stays the saved checkpoint
 - checksum → مجموع اختباري — plural مجاميع اختبارية
 - child module → وحدة ابنة — children: الأبناء / الوحدات الأبناء; parent: الوحدة الأم
 - children (graph node) → أبناء — parents = آباء
@@ -352,8 +370,11 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - clamp (on log σ) → الحصر — "the clamp never binds": لا يُفعَّل الحصر أبدًا
 - clamp η at a value → إبقاء $\eta$ عند قيمته — not يثبّت
 - class (Python) → صنف — plural أصناف
+- class alignment / condition alignment → محاذاة الفئة / محاذاة الشرط — classifier alignment: محاذاة المصنف
 - class prior (whole distribution) → التوزيع القبلي للفئات
 - class priors (numbers p(y)) → الاحتمالات القبلية للفئات — distinct from التوزيع القبلي للفئات
+- class-balanced sampling → أخذ عينات متوازن بين الفئات
+- class-conditional → شرطي حسب الفئة
 - classification head → رأس التصنيف — classifier head: رأس المصنف
 - classifier → مصنف
 - classifier two-sample test → اختبار العينتين بالمصنف
@@ -384,6 +405,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - collective communication → الاتصال الجماعي — collective communication libraries / collective libraries: مكتبات الاتصال الجماعي; collectives: العمليات الجماعية
 - collinear → متسامت — features: ميزات متسامتة; nearly collinear = شبه متسامتتين; not التداخل الخطي
 - collinearity (statistics) → التعدد الخطي — between features
+- collision (generated points on one real point) → تصادم
 - column vector → متجه عمودي — row vector: متجه صفي
 - column-wise / row-wise (direction in which a weight matrix is split across devices) → حسب الأعمدة / حسب الصفوف — صفًا بصف stays an operation applied to each row in turn
 - common cause → سبب مشترك
@@ -400,6 +422,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - complete (basis) → تام
 - completing the square → إكمال المربع
 - complex-conjugate pair → زوج مركب مترافق — roots: جذران مركبان مترافقان
+- component (of a mixture) → مكون — مركبة stays a vector component
 - component (of a vector) → مركبة — plural مركبات
 - composition → تركيب — of two convolutions or kernels; composed functions: الدوال المركبة
 - compression rate (text) → معدل الضغط
@@ -415,10 +438,14 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - concentrate around its mean → يتركز حول متوسطه
 - concentration → التركز
 - concept shift → انزياح المفهوم
+- condition (variable of a conditional GAN) → الشرط — conditioned on: مكيَّف على
 - condition on → يشترط على / مشروط بـ — past اشترط على
+- conditional batch normalization → تطبيع الدفعات الشرطي
+- conditional GAN / cGAN → شبكات GAN الشرطية — glossed (conditional GAN, cGAN)
 - conditional generator (GAN) → مولد شرطي
 - conditional mean / median → المتوسط الشرطي / الوسيط الشرطي
 - conditional probability density → كثافة الاحتمال الشرطي — keeps both glossary terms
+- conditional-mean blurring → التضبيب بالمتوسط الشرطي — blurry: ضبابي; verb يضبب
 - conditionals (probability) → التوزيعات الشرطية — their values: الاحتمالات الشرطية
 - conditionals (programming) → الشروط
 - conditioning (probability, numerical) → الاشتراط — الاتجاهات سيئة / جيدة الاشتراط; التكييف = generative conditioning signals
@@ -430,6 +457,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - configuration (size, budget) → إعداد — plural إعدادات
 - confusion matrix → مصفوفة الالتباس — confusions = حالات الالتباس; off-diagonal = خارج القطر
 - conjugate gradients → طريقة التدرج المترافق
+- connected (space) → مترابط — متصل stays continuous
 - conserved invariant (text) → لامتغير محفوظ
 - constraint set → مجموعة القيود — subject to = تحت القيد
 - constructor → مُنشئ — plural مُنشئات
@@ -484,12 +512,16 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - counterexample → مثال مضاد
 - couple (a block couples two chunks) → يصل — not يربط (= concatenate) and not يقرن (= bind a key)
 - couple (batch centering couples samples, slide) → يقرن
+- coupling (one-to-one, of real and generated points) → اقتران — fixed coupling: الاقتران الثابت; pairing stays المزاوجة
 - Courses and video lectures (reading list group) → المقررات والمحاضرات المصورة
 - covariates → المتغيرات المصاحبة
 - CPU-only machine → الحواسيب التي ليس فيها إلا وحدة CPU — جهاز stays device
 - Cramér–Rao bound → حد Cramér–Rao — name stays Latin
 - crash (process, job, training run) → انهيار — crash-safe: آمن من الانهيار; عطل stays hardware failure
 - credit assignment → إسناد الفضل
+- critic class → فئة النقاد
+- critic lag → تأخر الناقد
+- critic steepness → شدة ميل الناقد — not الانحدار (regression)
 - critical batch size → حجم الدفعة الحرج
 - critical damping → الإخماد الحرج — damping regimes = أنظمة إخماد; damping = الإخماد; to damp = يخمد
 - critical path → المسار الحرج — critical-path latency: زمن استجابة المسار الحرج
@@ -508,6 +540,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - cyclic trace invariance → ثبات أثر المصفوفة تحت التبديل الدوري — trace duality = ثنوية أثر المصفوفة
 - DAG (slides) → مخطط DAG — مخطط التنفيذ DAG
 - damp → يخمد — noun الإخماد (also تخميد); damped: مخمد; damped model: النموذج المخمِد
+- damped harmonic oscillator → المذبذب التوافقي المخمد — its regimes: النظام ناقص / حرج / مفرط الإخماد
 - damping term (Levenberg–Marquardt) → حد إخماد — Levenberg–Marquardt stays Latin
 - data leakage → تسرب البيانات — verb يسرّب
 - data loader → محمِّل — with the mark; محمِّل التحقق، محمِّل التدريب
@@ -598,16 +631,21 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - dilation → التوسيع — expand a grid by padding: يكبّر / تصير, never يوسع
 - dimensionality → الأبعادية
 - dimensionless → عديم الأبعاد
+- Dirac-GAN → نموذج Dirac-GAN — class noun نموذج
 - directed acyclic graph → مخطط موجه لادوري — DAG = مخطط DAG
 - directory / folder → مجلد
 - discontinuous → غير متصلة
 - discounted return → العائد المخصوم
+- discrepancy (between distributions) → تفاوت — تفاوت MMD; أقصى تفاوت في المتوسط
 - discrete / continuous random variable → متغير عشوائي متقطع / مستمر
+- Discrete Fourier Transform → تحويل فورييه المتقطع — then تحويل DFT
 - discrete-time (adjective) → في الزمن المتقطع
 - discretization → التقطيع — discretized system: النظام بعد التقطيع; discrete: متقطع
 - discriminant → مميِّز المعادلة — with marks and noun; not المميز (GAN) or الرمز المميز
+- discriminator (GAN) → المميز — plural المميِّزات, with the kasra; critic: الناقد, plural النقاد
 - Discussions (heading) → النقاشات
 - disjoint (splits, subsets) → منفصلة
+- disjoint supports → الحوامل المنفصلة
 - dispatch (operations to library or device) → يرسل
 - distillation (training ViTs) → التقطير
 - distilled (diffusion) → مقطَّر
@@ -620,6 +658,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - docstring → سلسلة التوثيق
 - document → مستند
 - Domain adaptation (slide) → التكيف مع المجال
+- domain classifier → مصنف المجال
 - dominant eigenvector → المتجه الذاتي المهيمن
 - donate (model, optimizer state to a jitted step) → يهب — donated state: الحالة الموهوبة
 - double descent → النزول المزدوج — second descent = النزول الثاني
@@ -641,8 +680,10 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - dtype → نوع البيانات
 - dual form / primal form → الصيغة الثنوية / الصيغة الأولية — masked dual: الصيغة الثنوية المقنّعة
 - dual norm → المعيار الثنوي — dual nuclear norm = المعيار النووي الثنوي
+- dual Sobolev norm → معيار Sobolev الثنوي
 - eager (allocation, layer) → فوري — eagerly = فوريًا
 - eager mode → نمط التنفيذ الفوري
+- Earth Mover's distance → مسافة ناقل التراب
 - edge (connectivity graph) → ضلع — plural أضلاع (style §10.1)
 - edge (devices) → الأجهزة الطرفية
 - edge (graph) → ضلع — plural أضلاع
@@ -661,6 +702,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - ellipse → قطع ناقص
 - ellipsoid → مجسم قطع ناقص
 - elliptical contours → خطوط الكفاف الإهليلجية — ellipse itself stays قطع ناقص
+- EMA generator → مولد EMA
 - embedded boards → اللوحات المدمجة — not مضمنة (التضمين = embedding)
 - empirical cumulative distribution function (CDF) → دالة التوزيع التراكمي التجريبية — then دالة CDF (دوال CDF)
 - enable (a mode, loss scaling) → يشغّل — not يفعّل (keeps apart from التفعيل = activation); tf32 mode: نمط tf32
@@ -677,9 +719,11 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - entry module → الجزء الافتتاحي — وحدة stays Python module
 - entrywise → عنصرًا بعنصر — permutation blindness of entrywise methods = عمى الطرائق العاملة عنصرًا بعنصر عن التبديل
 - envelope → غلاف
+- envelope theorem → مبرهنة الغلاف
 - episode (everyday sense) → واقعة — حلقة stays the RL episode
 - episodic task → مهمة حلقية
 - epistemic → المعرفي
+- equilibrium (game) → التوازن — equilibrium value: قيمة التوازن
 - equiprobable → متساوي الاحتمال
 - error bars → أشرطة الخطأ
 - error rate → معدل الخطأ
@@ -721,15 +765,18 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - expressive power → القدرة التعبيرية — قدرة تعبيرية without article
 - extend / expand the state (vector to matrix) → تمديد الحالة — also "32× State Expansion": تمديد الحالة 32×; not توسيع (dilation) or توسعة
 - extending the context (text) → إطالة السياق — التوسيع stays dilation
+- extragradient → التدرج الإضافي
 - extrapolate → يستكمل خارج المدى
 - extremum → قيمة قصوى
 - factor (multiplier in a formula) → العامل — 'amplified by 500', 'cuts by 10^6' = بمعامل
 - factor (verb) → يتحلل إلى جداء / يحلل إلى عوامل — factors as: تتحلل إلى الجداء
 - factor / multiplier (multiplicative) → عامل — معامل only "coefficient"; width multiplier stays مضاعف العرض
 - factor out → يخرج … عاملًا مشتركًا — not التحليل إلى عوامل (factorization)
+- factorial experiment → تجربة عاملية
 - factorization (of a convolution) → التحليل إلى عوامل — factored form: الصيغة المحللة إلى عوامل; rank-1 restriction: قيد الرتبة 1
 - failure mode → نمط إخفاق
 - fair coin → عملة عادلة
+- fake (sample, distribution) → زائف
 - false negative rate → معدل السوالب الكاذبة
 - false-positive rate → معدل الموجبات الكاذبة
 - fan-in → التفرع الداخل — fan-out التفرع الخارج
@@ -739,13 +786,17 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - fast weights → الأوزان السريعة
 - fault tolerance → تحمل الأعطال
 - feature aliasing (inputs that look alike to the classifier) → التباس بين الميزات — not تراكب الترددات, which is the signal-processing sense
+- feature cloud → سحابة ميزات — dual سحابتا الميزات
 - feature engineering → هندسة الميزات
 - feature extractor → مستخلص ميزات
+- feature matching (loss) → مطابقة الميزات
+- feature modulation → تعديل الميزات — not تضمين (embedding); demodulation: إزالة التعديل
 - feature selection → انتقاء الميزات
 - feature size (lithography) → حجم العنصر — ميزة stays an ML feature
 - feed-forward network (FFN) → شبكة تغذية أمامية — afterwards شبكة FFN where the English writes FFN
 - feedback loop → حلقة تغذية راجعة — runaway = جامحة; decision-driven = الناشئة عن القرارات
 - few-shot prompting → التوجيه بأمثلة قليلة
+- fidelity (of generated samples) → الأمانة — أمانة العينات; not دقة المحاكاة or جودة (quality)
 - field → حقل
 - filler token → رمز مالئ — plural رموز مالئة; not حشو (= padding)
 - filter → مرشح — plural مرشحات; filtered responses: الاستجابات بعد الترشيح
@@ -772,6 +823,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - flatten → يسطح
 - flattest direction (curvature) → أكثرها انبساطًا — flat -> منبسط; not الانحدار
 - flip (a bit) → قلب
+- flip-symmetrized → المتناظر بالانعكاس
 - floating point → الفاصلة العائمة — 32/64 بتًا: ذات 32 / 64 بتًا
 - floating-point operations (FLOPs) → عمليات الفاصلة العائمة
 - floats → أعداد بالفاصلة العائمة
@@ -788,9 +840,12 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - forward / backward layer, state, model (direction of reading a sequence) → الأمامي / الخلفي — الطبقة الخلفية، الحالة الأمامية، النموذج الأمامي
 - Forward Computation (heading) → الحساب الأمامي
 - forward difference → الفرق الأمامي — plural الفروق الأمامية
+- forward KL divergence → تباعد KL الأمامي
 - foundation model → نموذج تأسيسي
 - Foundational papers (reading list group) → الأوراق البحثية التأسيسية
+- Fourier mode → نمط فورييه
 - fraction (of ratios outside the clip band) → كسر — clip fraction: كسر القص; نسبة stays the ratio $\rho_t$
+- fractional-strided convolution → التفاف بخطوة انزلاق كسرية
 - fragmentation (memory) → التجزؤ — non-contiguous fragments: أجزاء غير متجاورة
 - framework (theoretical) → أطر — without عمل (unlike إطار عمل for software)
 - framework edition (MXNet/PyTorch/...) → نسخة — طبعة kept for first/second edition
@@ -807,6 +862,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - frontier model → نموذج من نماذج الصدارة
 - frozen → مجمد — feminine مجمدة
 - frozen lake → البحيرة المتجمدة — the environment name FrozenLake stays Latin: بيئة FrozenLake; the lake: البحيرة
+- Fréchet Inception Distance (FID) → مسافة Fréchet Inception (FID) — Latin metric name, not the glossary's فريشيه إنسبشن
 - full attention (layer) → الانتباه الكامل — طبقات الانتباه الكامل; full causal attention: انتباه سببي كامل
 - full column rank → رتبة أعمدة كاملة
 - full row rank → رتبة صفية كاملة
@@ -824,7 +880,9 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - gain (feedback controller) → الكسب — gains: قيم الكسب; gain matrix: مصفوفة الكسب
 - gain (normalization or init gain) → كسب — متجه الكسب، الكسب; gain schedule: قاعدة كسب
 - GAN → شبكات GAN
+- GAN (one network pair) → شبكة GAN — a GAN critic: ناقد شبكة GAN
 - gap → فجوة — ثغرة stays vulnerability
+- garment (Fashion-MNIST) → قطعة ملابس — plural قطع الملابس
 - gate (acceptance threshold of a check) → بوابة قبول — validation loss gates: بوابات قبول على خسارة التحقق
 - gate (LSTM, GRU) → بوابة — sigmoid gates: بوابات سيغمويد
 - gated (FFN) → ذات بوابة — after a plural: شبكات SwiGLU ذات البوابات
@@ -838,6 +896,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - Gaussian error linear unit → الوحدة الخطية ذات الخطأ الغاوسي — then GELU
 - Gaussian policy → سياسة غاوسية — Gaussian density: الكثافة الغاوسية; Gaussian draw: السحبة الغاوسية
 - Gaussian probability path (diffusion) → مسار احتمالي غاوسي
+- Gaussian shift → الإزاحة الغاوسية
 - Gauss–Newton / Krylov / Polyak–Ruppert → Gauss–Newton — stay Latin: مصفوفة Gauss–Newton، فضاء Krylov الجزئي
 - GEMM → عملية GEMM — class noun; a single dense GEMM: عملية GEMM كثيفة واحدة
 - generalization bounds → حدود التعميم
@@ -846,6 +905,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - generative adversarial network → الشبكات التوليدية الخصومية
 - generative modeling → النمذجة التوليدية
 - Generative Pre-trained Transformer → محول توليدي مدرَّب مسبقًا
+- generator (convex function of an $f$-divergence) → الدالة المولدة
 - generator (Python) → مولد — yields = يعطي; single-use = أحادي الاستعمال
 - genuine (gap) → فعلية — فجوة فعلية; حقيقي stays true/real
 - geometric features → خصائص هندسية — not ميزة (ML feature)
@@ -879,7 +939,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - gradient flow → سريان التدرج
 - gradient flow (backward) → سريان التدرج — تدفق التدرج stays continuous-time ODE
 - gradient magnitude → مقدار التدرج — raw gradients = التدرجات الخام
-- gradient penalties (GAN) → عقوبتا التدرج
+- gradient penalties (GAN) → عقوبتا التدرج — dual for $R_1$ and $R_2$; generic plural عقوبات التدرج
 - gradient step → خطوة تدرج
 - gradient tape → شريط التدرج
 - gradient-boosted decision trees → أشجار القرار المعززة بالتدرج
@@ -972,8 +1032,11 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - IID → i.i.d. — dependent observations = المشاهدات غير المستقلة
 - ill-conditioning (optimization) → سوء الاشتراط — uneven curvature: انحناء غير متساوٍ; adjective سيئ الاشتراط
 - Image Models (part) → نماذج الصور
+- image tokenizer → مجزئ الصور
+- imaginary axis → المحور التخيلي — purely imaginary: تخيلية بحتة
 - immutable → غير قابل للتغيير
 - imperative (framework) → أمري
+- implicit (generator, distribution, density estimation) → ضمني — المولدات الضمنية
 - importance ratio → نسبة الأهمية
 - importance weighting → الترجيح بالأهمية — not الترجيح بأوزان الأهمية
 - impulse → نبضة
@@ -1002,7 +1065,9 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - initializer → مهيئ — pl. مهيئات; default: المهيئ الافتراضي; built-in: المهيئات المدمجة; custom: مهيئ مخصص
 - inject → يحقن
 - inner loop → الحلقة الداخلية
+- inpainting → إكمال الصور
 - input channel / output channel → قناة إدخال / قناة إخراج — plural قنوات الإدخال، قنوات الإخراج
+- input gradient (of the critic) → تدرج الناقد بالنسبة إلى مدخلاته — slides: تدرجات المدخلات
 - input layer / output layer → طبقة الإدخال / طبقة الإخراج
 - input pipeline → مسار معالجة مدخلات — tf.data pipeline: خط معالجة tf.data; element of a dataset: عنصر
 - input space → فضاء المدخلات
@@ -1011,13 +1076,17 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - install (a loss on a class) → يضع في — not يثبّت (installing software)
 - installer → المثبِّت
 - instance → مثيل — instantiate = ينشئ مثيلًا
+- instance noise → ضوضاء العينات — glossed (instance noise)
 - instance normalization → تطبيع المثيلات — acronym IN stays Latin in parentheses
 - instance of (behavior cloning) → مثال على — مثيل stays the class instance
 - instruction (machine) → تعليمة — instruction fetch and decode: جلب التعليمة وفك ترميزها
 - integer linear programming → البرمجة الخطية الصحيحة
 - integer overflow → طفح الأعداد الصحيحة
+- integral probability metric (IPM) → مقياس احتمالي تكاملي — plural المقاييس الاحتمالية التكاملية
+- integrand → الدالة المكامَلة
 - integrate (SDE/ODE) → يكامل — noun المكاملة
 - integrate (signals) → يدمج — not يجمع (التجميع is pooling)
+- integration by parts → التكامل بالتجزئة
 - intensity (pixel) → الشدة — arithmetic intensity: الكثافة الحسابية
 - inter-GPU link → الوصلة بين وحدات GPU — link (between GPUs or devices): وصلة, plural وصلات; رابط stays a hyperlink
 - intercept (keys and values in a layer) → اعتراض
@@ -1027,6 +1096,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - intermediate representation → تمثيل وسيط — typed: ذو أنواع; jaxpr stays Latin after تمثيل
 - internal covariate shift → انزياح المتغيرات المصاحبة الداخلي
 - internal node (tree) → عقدة داخلية
+- interpolant (WGAN-GP) → نقطة استيفاء — latent interpolant: ناتج الاستيفاء
 - interpolate → يستوفي
 - interpolate between (extremes) → يتدرج بين — يستوفي stays fitting data
 - interpolates between two extremes → يتدرج بين حالتين حديتين — يستوفي stays fitting data
@@ -1046,6 +1116,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - invariant to shifts → ثابت تحت الإزاحة — noun ثبات الإزاحة; strictly: ثابت تمامًا
 - inverse → المعكوس
 - inverse (reciprocal of a rate or a time) → مقلوب — معكوس stays the matrix inverse
+- inverse problem → مسألة عكسية
 - inverse reinforcement learning → التعلم المعزز العكسي — maximum-entropy inverse reinforcement learning: التعلم المعزز العكسي بالإنتروبيا القصوى
 - inverse temperature → مقلوب درجة الحرارة — inverse variance -> مقلوب التباين; معكوس stays matrix inverse
 - invert (matrix) → عكس — negative eigenvalues invert the step direction = تعكس اتجاه الخطوة
@@ -1070,12 +1141,15 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - jump (oversized) → وثبة — oversized jump = وثبة مفرطة الحجم; قفزة stays spike
 - k-nearest-neighbor → أقرب k جارًا
 - Kaiming initialization → تهيئة Kaiming — name stays Latin like He; transposed Jacobian: منقول المصفوفة اليعقوبية
+- Kantorovich potential → كمون Kantorovich
+- Kantorovich–Rubinstein duality → ثنوية Kantorovich–Rubinstein
 - keep gate / keep-gate (initialization) → بوابة الاحتفاظ — indefinite بوابة احتفاظ; keep-gate variants: نسختا بوابة الاحتفاظ; not بوابة إبقاء
 - kept configuration → الإعداد المعتمد — branch (a configuration that is not kept): فرع, plural فروع
 - kernel (compute (GPU)) → نواة — plural نوى; Tensor Core hardware cores: أنوية
 - kernel (similarity, Gaussian) → نواة — plural نوى; نواة تشابه، النواة الغاوسية
 - kernel (weight matrix of a dense layer (Keras/NNX)) → النواة — pl. النوى; without الالتفاف
 - kernel fusion → دمج النوى — operator fusion: دمج العمليات; activation recomputation: إعادة حساب التفعيلات
+- Kernel Inception Distance (KID) → مسافة Kernel Inception (KID)
 - kernel launch (GPU) → إطلاق النواة — GPU kernel: نواة, pl. نوى; custom GPU kernels: نوى GPU مخصصة
 - kernel methods → طرق النواة
 - kernel regression (attention) → انحدار النواة — Nadaraya--Watson, Bahdanau stay Latin: انحدار النواة بطريقة Nadaraya--Watson، انتباه Bahdanau
@@ -1125,6 +1199,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - layout (order of reading and writing in a task) → الترتيب — not تخطيط (tensor layout)
 - layout (tensor) → تخطيط — plural تخطيطات
 - lazy (shape inference, layer, initializer) → مؤجل — استنتاجًا مؤجلًا، الطبقة المؤجلة، المهيئ المؤجل
+- lazy regularization → التنظيم المؤجل
 - leaderboard → لوحة المتصدرين
 - leaf (tree) → ورقة — pl. أوراق
 - leakage (data) → تسرب
@@ -1142,6 +1217,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - level curves → منحنيات المستوى
 - level off / plateau at → يستقر عند — also يستوي، الاستواء (loss curves); a loss that plateaus: تستقر
 - level set → مجموعة المستوى
+- lifting (to the product space) → الرفع — Lifting Lemma: توطئة الرفع
 - limit → نهاية
 - limit (what caps performance: "sets the limit") → الحد — نهاية stays the mathematical limit
 - limit cycle (dynamics) → دورة حدية
@@ -1159,6 +1235,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - linearize / quadratize → يقرّب خطيًا / يقرّب تربيعيًا — nouns التقريب الخطي / التقريب التربيعي
 - linearly independent / dependent → مستقلة خطيًا / مرتبطة خطيًا
 - linearly separable → قابلة للفصل خطيًا
+- link function (optimal critic) → دالة الربط — plural دوال الربط
 - Lipschitz continuous → مستمر ليبشيتزيًا بثابت $L$ — L-Lipschitz continuous
 - literal → قيمة حرفية
 - little-endian → بترتيب النهاية الصغرى
@@ -1168,10 +1245,14 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - local optimum → حل أمثل محلي
 - local variable → متغير محلي
 - locality → المحلية
+- locally asymptotically stable → مستقر تقاربيًا محليًا
+- log density ratio → لوغاريتم نسبة الكثافة — glossary نسبة الكثافة, as the notation page
 - log-derivative trick → حيلة مشتق اللوغاريتم
+- log-likelihood ratio → لوغاريتم نسبة الإمكان — not نسبة لوغاريتم الإمكان
 - log-log axes → محوران لوغاريتميان
 - log-loss → الخسارة اللوغاريتمية
 - log-odds → لوغاريتم الأرجحية — log-odds ratio = لوغاريتم نسبة الأرجحية; odds = الأرجحية
+- log-partition → لوغاريتم مجموع التجزئة
 - log-prior shift → إزاحة لوغاريتم الاحتمال القبلي — an offset (§10.1); الانزياح stays distribution shift
 - log-probability → لوغاريتم الاحتمال — of an action: لوغاريتم احتمال الإجراء; plural لوغاريتمات احتمالات
 - log-RMSE → log-RMSE — stays Latin: مقياس log-RMSE
@@ -1190,6 +1271,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - loss plateaus (table) → تستوي الخسارة
 - loss surface / loss landscape → مشهد الخسارة — plural مشاهد; optimization landscape = مشهد التحسين; 'the surface' alone = السطح
 - lossy → فاقد للمعلومات — lossy compression: الضغط الفاقد للمعلومات
+- low-pass filter → مرشح تمرير منخفض
 - low-rank → منخفض الرتبة
 - lower (compiler: a graph into kernels) → يخفّض … إلى — noun التخفيض, as in برنامج HLO الناتج عن التخفيض
 - lower bound → حد أدنى — verb: يوجد حدًا أدنى لـ; strict lower bound: حد أدنى صارم
@@ -1205,6 +1287,8 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - mantissa → الجزء الكسري
 - map X to Y → يقرن X بـ Y — not ربط (concatenation), not دالة
 - mapping (noun) → دالة
+- mapping network (StyleGAN) → شبكة تحويل
+- margin loss → خسارة الهامش
 - marginal density → الكثافة الهامشية
 - marginal independence → الاستقلال الهامشي
 - marginal influence → التأثير الحدي — marginal slopes = الميول الحدية; هامشي stays the probability sense
@@ -1236,8 +1320,10 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - measured (curve, value, latency) → المقاس — feminine المقاسة; المقيس stays "scaled" (الجداء النقطي المقيس)
 - mechanical (backward pass) → ميكانيكي — not آلي (= automatic)
 - mechanism → آلية — plural الآليات
+- median heuristic (kernel bandwidth) → قاعدة الوسيط الاجتهادية
 - medians (plural, next to وسيط "argument") → قيم الوسيط — dual وسيطا
 - megabyte → ميغابايت
+- mel-spectrogram → المخطط الطيفي بمقياس mel
 - memorization → الحفظ — memorize = يحفظ
 - memory aliasing → تشارك الذاكرة — not تراكب الترددات (signal processing)
 - memory cell → خلية الذاكرة — then الخلية
@@ -1255,7 +1341,9 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - minGRU → طبقة minGRU — class noun طبقة for the layer (طبقة minGRU عرضها $d$), كتلة minGRU for a block
 - minibatch SGD → خوارزمية SGD بالدفعات المصغرة — with class noun (محسن، خوارزمية); plain SGD = خوارزمية SGD العادية
 - minibatch stochastic gradient descent → النزول التدرجي العشوائي بالدفعات المصغرة
+- minimax (formulation, problem, value, dynamics) → أدنى أعلى — صيغة / مسألة / قيمة / ديناميكيات أدنى أعلى
 - minimax game → لعبة أدنى أعلى (minimax)
+- minimax value function → دالة القيمة في صيغة أدنى أعلى
 - minimum pooling / min-pooling → التجميع الأدنى
 - minimum-norm solution → الحل ذو المعيار الأصغر — minimizer of smallest norm = نقطة التصغير ذات المعيار الأصغر
 - miscalibration → سوء المعايرة — recalibration = إعادة المعايرة; well calibrated = معايَر جيدًا
@@ -1266,11 +1354,15 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - mixed-precision training → التدريب بالدقة المختلطة
 - mixer (of a sequence model) → مازج — plural مازجات; the first mixer: المازج الأول
 - mixture → خليط — plural خلائط, dual خليطان
+- mixture path (between two distributions) → مسار الخليط
 - Mixture-of-Experts (MoE) layers (Transformer) → طبقات خليط الخبراء
 - MLP → شبكة MLP — plural شبكات MLP; never نموذج MLP
 - modality (data) → أنواع البيانات
 - mode → نمط — نمط التدريب، نمط tf32، نمط حتمية
 - mode (of a distribution) → منوال — plural مناويل; mode-seeking: السعي إلى المنوال; unimodal: أحادي المنوال
+- mode collapse → انهيار المناويل — mode of a distribution is منوال; not the glossary's انهيار الأنماط
+- mode coverage → تغطية المناويل — covered / dropped mode: منوال مغطى / مغفل
+- mode dropping → إغفال المناويل — not the glossary's إغفال الأنماط
 - model class → فئة النماذج — parallel to فئة الفرضيات; صنف = Python class; عائلة = family
 - model dimension → بُعد النموذج
 - model ensembling (slide) → تكوين مجموعات النماذج
@@ -1294,6 +1386,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - multi-head (adjective) → متعددة الرؤوس
 - multilayer perceptron / Multilayer Perceptrons → البيرسبترون متعدد الطبقات — definite singular, no plural
 - multimodal → متعدد الوسائط
+- multimodal (distribution) → متعدد المناويل — متعدد الوسائط stays the modality sense
 - multinomial → متعدد الحدود — التوزيع متعدد الحدود
 - multinomial logistic regression → الانحدار اللوجستي متعدد الحدود
 - multiplicative factor / multiplier → العامل الضربي — العامل الضربي للطبقة الواحدة; by a factor of c = بمعامل $c$
@@ -1315,6 +1408,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - natural gradient → التدرج الطبيعي
 - natural language processing → معالجة اللغة الطبيعية
 - necessary and sufficient → شرط لازم وكاف
+- negative momentum → الزخم السالب
 - neighborhood → جوار
 - Nesterov accelerated gradient → تدرج نيستيروف المسرَّع
 - Nesterov look-ahead momentum → زخم نيستيروف الاستشرافي — Nesterov = نيستيروف in running text; Polyak, Vieta stay Latin; citations Latin
@@ -1333,6 +1427,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - noise kick → صدمة ضوضاء — not دفعة (the batch)
 - noisy (data, labels, masks) → مشوب بالضوضاء
 - nominal (trajectory, control sequence) → اسمي — مسار اسمي، متتالية تحكم اسمية
+- non-leaking (augmentation) → غير مسرِّب
 - non-normal (matrix) → غير ناظمي
 - nonnegative → غير سالب
 - nonparametric → لامعلَمي
@@ -1340,6 +1435,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - normal (floating-point number) → نظامي — not طبيعي or مطبَّع
 - normal (perpendicular (normal equations)) → ناظم — ناظمًا، الناظمية
 - normal matrix (commutes with its adjoint) → مصفوفة ناظمية — not طبيعية (normal distribution) and not نظامية (regular language, normal float)
+- normalization-free → خال من التطبيع
 - normalize (row by its sum) → يطبّع — تطبيع
 - normalizer (normalization layer) → طبقة التطبيع — plural طبقات التطبيع
 - normalizer (softmax / linear attention denominator) → ثابت التطبيع — log-normalizer لوغاريتم ثابت التطبيع; not مقام التطبيع
@@ -1363,7 +1459,9 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - on the fly → آنيًا — binds each token to its successor
 - on-chip → على الرقاقة — off-chip: خارج الرقاقة; chip: رقاقة
 - on-policy / off-policy (methods) → ضمن السياسة / خارج السياسة — On-Policy Data Requirement: متطلب البيانات ضمن السياسة
+- one-centered (gradient penalty) → متمركز حول الواحد
 - one-hot → بالترميز الأحادي — noun الترميز الأحادي; متجه أوزان بالترميز الأحادي
+- one-step / few-step (generator, distillation) → بخطوة واحدة / بخطوات قليلة — ذو الخطوة الواحدة
 - one-vs-rest → “واحد مقابل البقية”
 - online (computed step by step during the forward pass) → آني — online gradient step: خطوة تدرج آنية; online projection: الإسقاط الآني
 - online softmax → خوارزمية softmax الآنية — online-softmax kernels نوى softmax الآنية; not متصل, not التزايدية
@@ -1379,9 +1477,11 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - operator (the agent that collected a log) → المشغِّل — مؤثر stays the mathematical operator
 - optax transformation (code) → تحويل optax
 - optimal control (RL) → التحكم الأمثل
+- optimistic gradient descent → النزول التدرجي المتفائل
 - optimizer → المحسن — plural المحسنات; before a Latin name: محسن Adam، محسنا Adam و AdamW
 - optimum (of a grid) → القيمة المثلى — empirical optimum = القيمة المثلى التجريبية
 - oracle → مرجع — oracle metric -> المقياس المرجعي
+- orbit (iterates around an equilibrium) → مدار — verb يدور (في مدار)
 - order (tensor) → مرتبة — plural مراتب
 - order of magnitude (same) → مرتبة المقدار نفسها — six orders of magnitude: ست مراتب مقدار
 - origin → نقطة الأصل
@@ -1408,6 +1508,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - package (chip packaging) → غلاف — plural أغلفة, glossed (package) once; حزمة stays a Python package
 - package (Python) → حزمة — plural حزم
 - packed sequences → التسلسلات المرصوصة — document packing -> رص المستندات; packed-document mask -> قناع المستندات المرصوصة
+- pairing (relativistic GAN) → المزاوجة — خسارة / دالة هدف المزاوجة النسبية; تباعد المزاوجة; ناقد المزاوجة
 - pairwise → زوجي — الجداءات النقطية الزوجية
 - parabola → قطع مكافئ — parabolic boundary = حد على شكل قطع مكافئ
 - parallel Transformer blocks → كتل المحول المتوازية — not glossed
@@ -1429,6 +1530,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - path (of the expert on the lake) → طريق — masculine; six-move path: طريق من ست حركات; مسار stays trajectory
 - pathwise gradient → التدرج المساري — pathwise estimator: المقدر المساري; pathwise form: الصيغة المسارية
 - patience (early stopping) → الصبر — نافذة صبر، قاعدة الصبر، الإيقاف القائم على الصبر
+- payoff (GAN objective, game) → مردود — plural مردودات; payoff function: دالة المردود; العائد stays the RL return
 - peak (of a curve) → الذروة — double-descent peak was قمة; spike stays قفزة
 - peak learning rate → ذروة معدل التعلم — peak rate: ذروة المعدل
 - peak memory → ذروة الذاكرة
@@ -1441,12 +1543,15 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - per-token → لكل رمز مميز
 - percentage points → نقطة مئوية
 - percentile → مئين — "1st and 95th percentiles": المئينان 1 و 95
+- perception–distortion trade-off → مقايضة الإدراك والتشويه
+- perceptual realism → الواقعية الإدراكية — realism: الواقعية
 - performance difference lemma → توطئة فرق الأداء
 - period (wave) → دورة — plural دورات
 - permutation → تبديل — permutation matrix -> مصفوفة التبديل; swap -> المبادلة (يبادل بين)
 - permutation equivariance → تساوق التبديل — equivariant متساوق
 - permutation invariance → الثبات تحت التبديل
 - perturbation → اضطراب — perturb: يغيّر
+- perturbed (generator) → مضطرب
 - phase → طور — plural أطوار
 - phase plane → مستوي الطور
 - phase portrait → صورة الطور
@@ -1470,6 +1575,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - plant (control) → المحطة — needs a native check
 - plateau (flat region of a landscape; schedule) → هضبة — plural هضاب; activation plateau = هضبة تفعيل; هضبة المعدل العالي
 - plateau (of a training curve) → الاستواء — الاستواء الابتدائي; plural فترات استواء; a curve that plateaus: يستقر / تستوي
+- player / opponent (game) → لاعب / الخصم
 - plug-in (interval, radius, variance) → تقديري — estimate put in place of the true value
 - point cloud → سحابة نقاط
 - point mass → الكتلة النقطية
@@ -1479,6 +1585,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - Polyak averaging → متوسط Polyak — no gloss; Polyak update: تحديث Polyak
 - polynomial → كثير الحدود — masculine; كثير حدود, plural كثيرات الحدود; multinomial stays متعدد الحدود
 - pool (statistics, inputs (not the layer)) → يضم — ضم القيم; يضم … إلى …; not التجميع (pooling)
+- pooled samples (real and generated) → العينات المضمومة — not المجمَّعة (pooling)
 - population → المجتمع — plural مجتمعات
 - position code → ترميز موضعي — ترميز الموضع i; شفرة not used
 - position embeddings → التضمينات الموضعية — المطلقة، الدوارة، الجمعية; positional encodings الترميزات الموضعية
@@ -1530,13 +1637,17 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - probing → السبر
 - process (operating system) → عملية — plural عمليات; multi-process: تعدد العمليات / متعدد العمليات
 - product (dot, Hadamard, matrix) → جداء — plural جداءات
+- product distribution / product measure / product space → توزيع الجداء / قياس الجداء / فضاء الجداء
 - product rule → قاعدة الجداء
 - profile (noun: the result of profiling) → تحليل الأداء — Reading the Profile: قراءة تحليل الأداء
 - profiler → أداة تحليل الأداء — profiler helper: دالة تحليل الأداء المساعدة
+- progressive growing (GAN) → النمو التدريجي
 - project onto → إسقاط على — orthogonal projection = إسقاط متعامد
+- projection discriminator / projection critic → المميز الإسقاطي / الناقد الإسقاطي — رأس الإسقاط للمميز
 - promote (dtype) → يرقّي — يُرقّى (with shadda; يرقى is rises); stray tensor/buffer: شارد
 - Proof → برهان
 - Proposition → قضية
+- prototype (canonical class example) → نموذج أولي — plural نماذج أولية
 - proximal policy optimization (PPO) → تحسين السياسة التقاربي — then PPO, with the class noun خوارزمية PPO, feminine
 - proxy → بديل
 - proxy model → نموذج بديل — proxy networks الشبكات البديلة
@@ -1555,6 +1666,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - QK-norm → QK-norm — stays Latin after تصميم يسمى
 - quadratic convergence → تقارب تربيعي — convergence order = مرتبة التقارب
 - quadratic scaling / growth (cost growth) → التزايد التربيعي — also النمو التربيعي; التحجيم stays a scaling rule
+- quadrature → التكامل العددي
 - quantize → يكمّم — مكمَّم; quantizer: مكمِّم (مكمِّمات); clipped quantizers: المكمِّمات ذات القص; quantization-aware: المدرك للتكميم
 - quartiles → الربيعيات
 - quasi-Newton methods → طرائق شبه نيوتن
@@ -1570,11 +1682,13 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - random shooting → التصويب العشوائي — not الرمي, which is "discard"
 - rank → رتبة — of a matrix; of a word by frequency: الرتبة
 - rank (index of a process in a distributed job) → رتبة — plural رتب
+- rank weight → وزن الترتيب
 - rational function → دالة كسرية
 - raw → خام
 - raw tensor buffers (file) → المخازن المؤقتة الخام — file-level buffers, not مخازن الحالة
 - RCE → RCE — stays Latin after ثغرة
 - re-seed (MPC: restart the plan from the default initial push) → يعيد التهيئة — re-seed rule: قاعدة إعادة التهيئة; not إعادة ضبط البذرة, the random-seed sense
+- real floor (held-out real set) → الأرضية الحقيقية — real-versus-real floor: أرضية حقيقي مقابل حقيقي
 - real sample → عينة حقيقية — generated: مولَّدة; synthetic: اصطناعية
 - real time → الزمن الحقيقي — frames per second: إطارًا في الثانية
 - realization → تحقق — plural تحققات
@@ -1596,8 +1710,10 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - reduces to (softmax to logistic regression) → يُختزل إلى — الاختزال إلى
 - reduction → اختزال — plural اختزالات; the reduced axis: المحور المختزل
 - redundancy (state replicated on every GPU) → التكرار — redundant: تكرار زائد; الفائض stays head redundancy
+- referee classifier → مصنف حكَم — then الحكَم, with the fatha
 - reference (object) → مرجع — plural مراجع
 - reference model → النموذج المرجعي
+- reference set (evaluation) → المجموعة المرجعية
 - reflect padding / mirror padding → حشو الانعكاس
 - reflection (matrix I - 2kk^T) → انعكاس — plural انعكاسات
 - regime (mode, kind of behaviour) → نمط — plural أنماط, dual نمطان; أنماط التهيئة، نمط الانزياح; not نظام
@@ -1616,6 +1732,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - relative error → خطأ نسبي
 - relative frequency (probability) → التكرار النسبي — running frequency: التكرار النسبي التراكمي
 - relative frequency (words, tokens) → التواتر النسبي — plural التواترات النسبية
+- relativistic (GAN objective, critic, loss) → نسبي — دوال الهدف النسبية; not نسبوي
 - release / version → إصدار
 - release buckets (the backward pass) → يُخرج — يطلق stays launching an allreduce
 - reliability diagram → مخطط الموثوقية — reliability curve = منحنى الموثوقية; statistics = إحصاءات الموثوقية
@@ -1643,6 +1760,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - response (of a detector) → استجابة — peak response: ذروة الاستجابة
 - response (of a language model to a prompt) → الرد — plural ردود; not مرشحات, which reads as "filters"; "answer" stays إجابة
 - restoring force → قوة إرجاع
+- restoring gradient → تدرج إرجاع
 - restricting attention to → قصر النظر على — everyday sense; الانتباه kept for mechanism
 - resume → يستأنف — resumption: الاستئناف; resumable: قابلة للاستئناف; interruption: انقطاع
 - retrieval-augmented generation → التوليد المعزز بالاسترجاع
@@ -1703,8 +1821,10 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - sampling noise → ضوضاء أخذ العينات
 - sampling rate → معدل أخذ العينات
 - sandal (Fashion-MNIST) → صندل
+- sandwich bound → حد الحصر
 - sanity check → فحص السلامة — plural فحوص السلامة; let us sanity-check = لنتحقق سريعًا من سلامة …
 - saturate → يتشبع — saturation = التشبع; feminine تتشبع
+- saturating / non-saturating (GAN loss, weight) → متشبع / غير متشبع — from يتشبع; not مشبع
 - save (activations for the backward pass) → يحفظ — saved activations: التفعيلات المحفوظة; store: يخزن; retain: يحتفظ بـ
 - scalar (fp32, units, ALUs: not on tensor cores) → قياسي — fp32 القياسية، الوحدات القياسية، وحدات ALU القياسية; strict scalar: الصيغة القياسية الصارمة
 - scalar smoothness bound → حد الملاسة القياسي — الملاسة, not نعومة
@@ -1731,6 +1851,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - scope → نطاق
 - score (linear, attention) → درجة — to score يحسب درجة; scoring rule -> قاعدة الدرجات
 - score (of a density) → دالة الدرجة
+- score distillation → تقطير دالة الدرجة
 - score-function identity → متطابقة دالة الدرجة — score-function estimator: مقدر دالة الدرجة; score-function variance: تباين دالة الدرجة
 - scored response (a response the verifier has rated) → رد مقيَّم — الدرجة alone stays the score of the policy
 - scramble (patch layout) → يبعثر — بعثرة; shuffle stays يخلط / الخلط
@@ -1753,6 +1874,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - self-supervised (masked patch prediction) → بإشراف ذاتي — التنبؤ بالرقع المقنّعة بإشراف ذاتي
 - semi-supervised learning → التعلم شبه الخاضع للإشراف
 - sensitivity → الحساسية — diagnostic test: true-positive rate = معدل الموجبات الصحيحة
+- separation (distance between two distributions) → المسافة الفاصلة — not تباعد, the divergence
 - sequence (mathematical) → المتتالية — تسلسل stays token sequence
 - sequence (random numbers) → متتالية
 - sequence mixer → مازج تسلسلات — plural مازجات التسلسلات; residual sequence mixers: مازجات التسلسلات ذات البواقي
@@ -1796,15 +1918,20 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - significance threshold → عتبة الدلالة — multi-seed adjective: عتبة دلالة متعددة البذور
 - significand / mantissa → الجزء المعنوي — mantissa = الجزء الكسري
 - significant digit / significant bit → خانة معنوية — بت معنوي
+- silhouette → صورة ظلية — plural صور ظلية
 - simplex → المبسط — Simplex Constraint -> قيد المبسط
 - simulate (imperative) → حاكِ — simulated scores = الدرجات المحاكاة
 - simulator → المحاكي — indefinite: برنامج محاكاة; simulation: المحاكاة
+- simultaneous / alternating (updates) → متزامن / متناوب
 - single precision → الدقة المفردة
+- single-sample (critic, objective) → أحادي العينة — pairwise critic: ناقد زوجي
 - singleton (n-grams occurring once) → وحيدة الورود — not مفردات (= vocabulary)
 - singular (matrix) → منفردة — nearly singular = شبه منفردة; شاذة stays for outliers
+- singular support → حامل منفرد
 - sinusoidal → جيبي — الترميزات الجيبية; sinusoids الدوال الجيبية; sines and cosines جيوب وجيوب تمام
 - size (norm of a vector) → مقدار
 - skip connection → وصلة التخطي — skip signal: إشارة التخطي; sum node: نقطة الجمع
+- slice (conditional distribution for one condition) → شريحة
 - slicing → الاقتطاع — اقتطاع الشرائح; positional: الموضعي
 - sliding window → نافذة منزلقة — causal -> نافذة منزلقة سببية عرضها w
 - slope (line) → ميل — not gradient; plural ميول
@@ -1820,10 +1947,12 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - SNR → نسبة SNR — stays Latin; noise-to-signal ratio = نسبة الضوضاء إلى الإشارة
 - soft actor-critic → خوارزمية الفاعل–الناقد اللين
 - soft-thresholding → العتبة الناعمة
+- softened (probability, reverse KL) → ملطَّف — تباعد KL العكسي الملطَّف
 - softmax → softmax — stays Latin; class noun before it: دالة softmax، طبقة softmax، مؤثر softmax
 - softplus → دالة *softplus* للمتغير $x$ — class noun before Latin name
 - solid / dashed / dotted line (figure) → (الخط المتصل) / (الخط المتقطع) / الخط المنقط
 - source code (text) → الشيفرة المصدرية
+- source label → وسم المصدر
 - spacing (between representable numbers) → المسافة — not تباعد or الفاصل
 - spanned by → الذي يولده
 - sparse autoencoder → المشفر التلقائي المتناثر
@@ -1851,11 +1980,15 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - speedup / gain of speed → تسريع — كسب stays gain of a layer
 - sphere / norm ball → كرة / كرة معيار — disk = قرص
 - spike → قفزة — jump = وثبة
+- spiral outward / inward → يتحرك حلزونيًا نحو الخارج / نحو الداخل
 - split (dataset) → قسم — قسم التدريب، قسم الاختبار
 - spread → التشتت
+- sprite → رسمة — plural رسمات; رسمات Pokémon; glossed (sprite) once
+- spurious sample → عينة دخيلة
 - square (matrix) → مربعة
 - square-root scaling → تحجيم الجذر التربيعي — square-root rule قاعدة الجذر التربيعي
 - squared error loss → خسارة الخطأ التربيعي
+- squared hinge loss → الخسارة المفصلية التربيعية
 - squash (tanh) → يضغط — noun الضغط; squashed view: صورة مضغوطة; the map $c \tanh$: دالة الضغط
 - squashed Gaussian → التوزيع الغاوسي المضغوط — squashed Gaussian actor: فاعل غاوسي مضغوط; unsquashed Gaussian: التوزيع الغاوسي غير المضغوط
 - squeeze-and-excitation (SE) → بوابة الضغط والإثارة — squeeze تضغط; excitation الإثارة; كتلة SE
@@ -1969,12 +2102,14 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - sum rule → قاعدة الجمع
 - Summary (heading) → الملخص
 - sup norm → المعيار الأعظمي — sup-norm balls: كرات المعيار الأعظمي
+- super-resolution → الدقة الفائقة
 - superposition → التراكب
 - supervised fine-tuning → الضبط الدقيق الخاضع للإشراف
 - support (density) → الحامل
 - support (of a pair: the number $n(s, a)$ of samples behind it) → سند — unsupported: غير مسنود; verb يسند; الحامل stays the support of a distribution
 - support vector machine → آلات متجهات الدعم
 - support vectors → متجهات الدعم — الحامل stays support of a function
+- supremum → الحد الأعلى الأصغر
 - surprisal → المفاجأة المعلوماتية
 - surrogate (convex) → بديل
 - surrogate loss → خسارة بديلة
@@ -2036,6 +2171,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - terminal (state) → نهائي — حالة نهائية، حفر نهائية; الطرفية stays the console
 - termination / truncation (of an episode) → الانتهاء / الاقتطاع — the Gymnasium flags *terminated* / *truncated*: *الانتهاء* (terminated) / *الاقتطاع* (truncated)
 - text-to-speech → تحويل النص إلى كلام
+- texture (image) → نسيج — plural أنسجة
 - The Normal Equations (section heading) → المعادلات الناظمية
 - the plane (geometry) → المستوي
 - the ridge (roofline) → نقطة الانكسار — plural نقاط انكسار
@@ -2047,6 +2183,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - tie / tying (output projection to the embedding table) → يربط … بـ / ربط — tied embeddings: التضمينات المربوطة; weight-tied output head: رأس المخرجات مربوط الأوزان
 - tied → مربوط
 - tied / untied (parameters) → مربوط / غير مربوط — alias A and B to one tensor: يجعلهما اسمين لـ واحد
+- tied pair / mixed pair → زوج متعادل / زوج مختلط
 - tied weights (slides) → الأوزان المشتركة — free weights: الأوزان الحرة; shared weights: الأوزان المشتركة
 - Tikhonov regularization → تنظيم Tikhonov — name stays Latin
 - tile (compute) → بلاطة — plural بلاطات; يقسم إلى بلاطات; bare 'tile' (repeat pattern) is يكرره
@@ -2112,6 +2249,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - training recipe → وصفة التدريب
 - training run → جولة تدريب — the unpenalized run = جولة التدريب غير المعاقَبة
 - training split → قسم التدريب
+- train–holdout gap → فجوة التدريب والحجز
 - trajectory (accuracy curves) → المسار — dual المساران; trajectory-for-trajectory = مسارًا بمسار
 - trajectory optimization → تحسين المسارات
 - transcendental (arithmetic, operations) → متسام — العمليات المتسامية
@@ -2147,6 +2285,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - truncated normal → التوزيع الطبيعي المبتور — pl. التوزيعات الطبيعية المبتورة; truncate: يبتر; cutoffs: حدا البتر
 - truncation (BPTT) → الاقتطاع — المبتور stays truncated sampling
 - truncation (of a file, of a sampling distribution) → البتر
+- truncation trick → حيلة البتر
 - trunk (convolutional part) → الهيكل الالتفافي — not جذع (= stem)
 - trunk (main path of a residual network) → المسار الرئيسي
 - Trust Region Policy Optimization (TRPO) → تحسين السياسة بمنطقة الثقة — then خوارزمية TRPO
@@ -2158,15 +2297,19 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - tutorial → درس — تطبيقي / تفاعلي
 - twin critics → الناقدان التوأمان — twin minimum: القيمة الصغرى للتوأمين
 - two-armed bandit → ماكينة قمار ذات ذراعين — definite ماكينة القمار ذات الذراعين
+- two-sample test / two-sample comparison → اختبار العينتين / مقارنة العينتين
+- two-sided / one-sided (gradient penalty) → ثنائي الجانب / أحادي الجانب
 - two-step module (per-layer backward step) → إجراء من خطوتين — not وحدة (= hidden unit)
 - type promotion → ترقية النوع — promotes to: يرقّي إلى
 - typical run → الجولة المعتادة — not النموذجية, which reads as "of the model"
 - U-curve → منحنى U — منحنى على شكل U
+- U-statistic → إحصاءة U
 - UCB (the rule) → قاعدة UCB — headings keep the singular حد الثقة الأعلى; UCB1: قاعدة UCB1
 - unbiased → غير منحاز
 - unboxed → غير معلَّب — with the mark
 - uncentered second moment → العزم الثاني غير المركزي — bias-corrected = بعد تصحيح الانحياز
 - unclipped → غير مقصوص / بلا قص
+- unconditional (generator, critic) → غير شرطي
 - uncorrelated → غير مرتبط
 - underactuated (motor) → ناقص التشغيل
 - underdetermined → ناقص التحديد
@@ -2222,6 +2365,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - Vapnik--Chervonenkis dimension / VC dimension → بُعد VC
 - variant (of a model, layer) → نسخة — lenet page: صيغة
 - variants (of attention) → صيغ — alignment variants -> صيغ أخرى للمحاذاة
+- variational lower bound → الحد الأدنى التغيري
 - vector environment → بيئة متجهية — vectorized collection: الجمع المتجهي; auto-reset: يعيد الضبط تلقائيًا
 - vector-Jacobian product → جداء المتجه بالمصفوفة اليعقوبية — VJP: جداء VJP
 - vectorize → يصوغ صياغة متجهية — vectorization = الصياغة المتجهية; vectorized call = استدعاء متجهي
@@ -2256,10 +2400,15 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - warmup → الإحماء — linear warmup إحماء خطي
 - warmup-stable-decay (WSD) → الإحماء ثم الثبات ثم الاضمحلال — then جدول WSD
 - warp → مجموعة warp — resident warps: المجموعات المقيمة
+- Wasserstein GAN (WGAN) → شبكات GAN فاسرشتاين — then شبكات WGAN; WGAN-GP stays Latin
+- Wasserstein-1 distance → مسافة فاسرشتاين-1 — Wasserstein-2: مسافة فاسرشتاين-2
 - wave (of tiles on the streaming multiprocessors) → موجة — plural موجات; wave model: نموذج الموجات
+- waveform → الشكل الموجي
 - wavelet → المويجات — plural form as logged
+- wavenumber → العدد الموجي
 - web text (text) → نصوص الويب — WebText dataset name stays Latin
 - weight (verb: a score by a return) → يرجح … بـ — the weighting: الترجيح, plural ترجيحات; the noun weight stays وزن
+- weight clipping → قص الأوزان
 - weight decay → اضمحلال الأوزان — verb decay = يضمحل; decoupled = اضمحلال الأوزان المنفصل
 - weight EMA → متوسط EMA للأوزان
 - weight layout `(in, out)` → التخطيط `(in, out)` — stores `(out, in)`: تخزن أوزانها بالتخطيط; the transposed matrix: المصفوفة المنقولة
@@ -2277,11 +2426,13 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - width (layer) → عرض — hidden layer of 2 units = طبقة مخفية عرضها $2$
 - width multiplier → مضاعف العرض
 - width parameterization → تحديد المعلَمات حسب العرض
+- win probability → احتمال الفوز
 - window (range of a scale factor $S$ in which a format is accurate) → نافذة — fp16 gradient window: نافذة التدرجات في fp16; valid window: النافذة الصالحة
 - winner's curse → لعنة الفائز
 - wire (data wire) → سلك — plural أسلاك; wire count: عدد الأسلاك; the wire law: قانون الأسلاك
 - wiring (of a Transformer block: encoder-only, decoder-only, encoder–decoder) → توصيل — plural توصيلات; the three wirings: التوصيلات الثلاثة; canonical wirings: توصيلات معيارية
 - with replacement → مع الإرجاع — without replacement = دون إرجاع
+- witness function (IPM) → الدالة الشاهدة
 - work (cost of an algorithm) → عمل — "in $O(T \log T)$ work": بعمل مقداره $O(T \log T)$
 - work (parallel computation: total operations) → العمل — training work: عمل التدريب; pairwise work: عمل زوجي; projection work: عمل الإسقاطات
 - Work out these … → المطلوب حل … / المطلوب إجراء … — no colon after المطلوب
@@ -2315,6 +2466,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - zero-shot (conversion, sinks; no further training) → بلا تدريب — 0 steps: (0 خطوات)
 - zigzag → يتعرج
 - Zipf's law (text) → قانون Zipf — Latin name
+- κ-Lipschitz (critic, function) → ليبشيتزي بثابت $\kappa$ — 1-Lipschitz: ليبشيتزي بثابت 1
 - ℓ1 diamond → معيَّن ℓ1
 - ℓ2 norm → المعيار ℓ2 — class noun before symbol; ℓ1 loss: خسارة ℓ1
 <!-- l10n:lexicon-end -->

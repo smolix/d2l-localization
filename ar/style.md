@@ -745,7 +745,8 @@ to §1–§10; chapter checks override units. Single terms are in the glossary a
 - **Heading patterns.** "X as Y" → X بوصفه / بوصفها Y (المربعات الصغرى بوصفها
   إسقاطًا); "X under squared loss" → X في حالة الخسارة التربيعية; "The
   Mechanics of X" → آلية عمل X; "Extensions to X" → التعميم على X; "Beyond X" →
-  ما بعد X; "Limits of X" (shortcomings) → قصور X; "Taxonomy of X" → أصناف X;
+  ما بعد X, but خارج X where "beyond" means outside a field (الخسائر الخصومية
+  خارج شبكات GAN); "Limits of X" (shortcomings) → قصور X; "Taxonomy of X" → أصناف X;
   "X at a Glance" → X في لمحة.
 - **A heading that defines a Latin-named term** puts the class noun first:
   "Masked Softmax" → عملية *softmax المقنعة*; in running text دالة softmax
@@ -933,6 +934,7 @@ word separates the source's Latin name from its Latin link text.
 | Books, novels | كتاب، رواية | رواية *The Time Machine* للكاتب H. G. Wells |
 | Games, datasets | لعبة; بيانات / مجموعة بيانات | لعبة Go، بيانات Fashion-MNIST |
 | Reinforcement learning | طريقة for an update rule or estimator (also GRPO, DPO, CQL, MBPO, REDQ); خوارزمية for DAgger, Rainbow, SAC, PPO, TRPO, TD3; شبكة for DQN and Double DQN; البرنامج for AlphaZero; معمارية for Dyna and IMPALA; النموذج for Decision Transformer; قاعدة for UCB; بيئة for an environment, also as a heading; المنظم / تحكم / تتبع for LQR, MPC, TV-LQR | طريقة REINFORCE، طريقة SARSA، طريقة TD(0)، خوارزمية DAgger، قاعدة UCB، بيئة CartPole، بيئة `Pendulum-v1`، المنظم LQR، تحكم MPC |
+| Generative adversarial networks | شبكة for a GAN family (DCGAN, WGAN, AC-GAN); طريقة or صياغة for an objective (RpGAN); وصفة for R3GAN; نموذج for Dirac-GAN; الناقد for PatchGAN; مسافة for an evaluation metric, its name in Latin | شبكة DCGAN، شبكات GAN الشرطية، طريقة RpGAN، وصفة R3GAN، نموذج Dirac-GAN، الناقد PatchGAN، مسافة Fréchet Inception (FID) |
 
 - **Agreement follows the class noun**, also for the bare name later (يحقق Muon،
   خوارزمية BPTT المقتطعة). The noun is needed at the start of a block, clause or
@@ -1079,7 +1081,10 @@ Additions to §5.4:
   code loop → حلقة التكرار / حلقة التدريب, a cycle of states → دورة, a ring of
   cells → طوق (حلقة مغلقة / مفتوحة stays the control term); الهدف is the
   target, so the goal cell → المقصد; مسار is the trajectory, so a path on the
-  grid → طريق; مكافأة is the reward, so a bonus → علاوة.
+  grid → طريق; مكافأة is the reward, so a bonus → علاوة. In the GAN chapter منوال is
+  the mode of a distribution, so نمط stays a failure mode, a Fourier mode or a
+  regime; تباعد is the divergence, so the separation of two distributions →
+  المسافة الفاصلة; اقتران is the coupling, so pairing → المزاوجة.
 - **Agent nouns and passives that read as another word carry their mark**
   (§2): المتعلِّم، المخطِّط، المصمِّم، المقلِّد، المغلِّف، الموجَّه ("directed";
   الموجه is the prompt), يغرّم، لنثبّت ("let us fix"; لنثبت reads "let us
