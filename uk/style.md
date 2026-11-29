@@ -50,6 +50,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - Refer to this book as «книжка» in running prose. Distinguish «частина» (part), «розділ» (chapter) and «підрозділ» (section) where the text refers to the book’s structure.
 - Reuse localized part and chapter titles in headings, navigation and links. In a sentence, inflect the category word and keep the title intact, as in *у частині «Поглиблені теми»*.
 - Numbered references render with a fixed label such as «Розділ 2». Use the reference as a sentence subject where it reads naturally, or place it in parentheses after a phrase that carries the needed case, as in *у розділі про встановлення* (`` :numref:`chap_installation` ``).
+- In shell verification examples, describe what the reader sees in the terminal. Distinguish a value returned by a function from the output printed by the command.
 
 ## Settings and confirmed usage
 
