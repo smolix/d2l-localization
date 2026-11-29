@@ -16,6 +16,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - absolute-spectrum projection → проєкція з узяттям модуля власних значень
 - abstention / reject option (classifier) → утримання від відповіді
 - accelerator (hardware) → прискорювач
+- access pattern (memory) → схема доступу
 - accumulator (floating-point arithmetic) → накопичувач
 - accuracy (quality of continuous predictions) → точність передбачень — У регресії йдеться про точність числових передбачень.
 - action space → простір дій
@@ -37,6 +38,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - additive position embedding → адитивне векторне подання позиції
 - additive shortcut → обхідне з’єднання з додаванням
 - additive write → адитивний запис
+- address-translation cache → кеш трансляції адрес
 - adjoint (reverse-mode automatic differentiation) → спряжена змінна — Похідна виходу за значенням відповідного вузла графа обчислень.
 - adjoint scan → сканування спряжених змінних — У цьому алгоритмі йде від кінця послідовності до початку.
 - Advanced (part title) → Поглиблені теми
@@ -56,7 +58,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - alignment (vector directions in power iteration) → вирівнювання напрямів
 - all-pairs lookup → пошук за всіма парами позицій
 - all-reduce / allreduce → колективна редукція з розсиланням результату
+- all-to-all → обмін «усі з усіма»
 - allocation (memory) → виділення пам’яті
+- allocator trace → журнал подій розподільника пам’яті
 - allowlist → список дозволеного
 - anti-diagonal → побічна діагональ
 - anticipatory damping → випереджальне демпфування
@@ -67,6 +71,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - area under the ROC curve / AUC → площа під ROC-кривою
 - argmax (token selection) → вибір токена з найбільшою оцінкою — Для ймовірностей «вибір найімовірнішого токена».
 - arithmetic coder → арифметичний кодувальник
+- arithmetic logic unit / ALU → арифметико-логічний пристрій
 - Armijo sufficient-decrease check → перевірка умови Арміхо про достатнє зменшення
 - array (data structure) → масив
 - associative capacity → асоціативна місткість
@@ -110,6 +115,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - autoregressive language model → авторегресійна мовна модель
 - autoregressive language modeling → авторегресійне мовне моделювання
 - autoregressive prediction → авторегресійне передбачення
+- autotuning (compiler optimization) → автоналаштування
 - auxiliary head (network architecture) → допоміжна голова
 - auxiliary loss / auxiliary load-balancing loss (load balancing) → допоміжна функція втрат — У повній назві «допоміжна функція втрат для балансування навантаження».
 - average-velocity distillation → дистиляція середньої швидкості
@@ -127,6 +133,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - backward recursion → рекурентна формула зворотного проходу
 - backward rule → правило зворотного проходу
 - backward sweep → зворотний прохід
+- backward tape (automatic differentiation) → стрічка для зворотного проходу
 - bag of patches → мішок фрагментів — Подання зображення набором фрагментів без урахування їхніх позицій.
 - bag of visual words → мішок візуальних слів
 - Bahdanau attention → увага Багданау
@@ -136,12 +143,15 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - banded matrix → стрічкова матриця — Ненульові елементи зосереджено в смузі вздовж діагоналі.
 - bandwidth (memory) → пропускна здатність пам’яті
 - bandwidth / kernel bandwidth (kernel regression or smoothing) → ширина ядра
+- bandwidth roof → межа за пропускною здатністю пам’яті — Верхня межа обчислювальної продуктивності, яку задає пропускна здатність пам’яті за заданої арифметичної інтенсивності.
+- bandwidth-bound (GPU kernels) → обмежений пропускною здатністю пам’яті
 - base / base frequency (RoPE frequency schedule) → основа RoPE — Параметр, що задає геометричну прогресію частот.
 - base alphabet (tokenization) → базовий алфавіт
 - base model → базова модель
 - base rate → базова частота — Частота події або стану в популяції до врахування нових даних.
 - base seed (data loader) → базове початкове значення — Від нього залежать початкові значення генераторів окремих процесів завантажувача даних.
 - base width → базова ширина
+- baseline (reference configuration or implementation in a performance experiment) → базова конфігурація / базова реалізація — Для окремого кроку «базовий крок».
 - baseline (reference model) → базова модель
 - baseline (variance reduction in policy gradients) → базова функція
 - Basics (part title) → Основи
@@ -174,6 +184,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - binary classifier → бінарний класифікатор
 - binary counter → двійковий лічильник
 - binary entropy → двійкова ентропія — Ентропія розподілу Бернуллі.
+- binomial checkpointing → біноміальне збереження контрольних точок
 - bisection (debugging) → поділ навпіл — Пошук першого кроку, де результати запусків розходяться.
 - bit capacity (recurrent state) → місткість у бітах — Обсяг інформації, яку може зберегти стан за скінченної точності.
 - bit stream → потік бітів
@@ -189,16 +200,22 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Black–Scholes model → модель Блека — Шоулза
 - blank filler (delayed-recall input) → порожній токен-заповнювач
 - block mask (sparse attention) → блокова маска
+- block prefetching (FSDP) → завчасне збирання ваг — Збирання ваг наступного блока на всіх пристроях під час обчислень поточного блока.
+- block scale (number format) → коефіцієнт масштабування блока
+- block transfer model → модель передавання блока
 - block-diagonal mask → блоково-діагональна маска
 - block-diagonal matrix → блоково-діагональна матриця
+- block-scaled format → формат із поблоковим масштабуванням
 - block-semiseparable structure → блокова напівсепарабельна структура
 - blockwise online softmax → потокове обчислення функції softmax за блоками
 - blur kernel → ядро розмиття
 - BN folding / fold batch normalization into a convolution → включення пакетної нормалізації в згортку / включати пакетну нормалізацію в згортку — Фіксоване афінне відображення включають у ядро й зміщення попередньої згортки.
+- board trace → провідна доріжка плати
 - body (stem–body–head architecture) → основна частина — Шари між початковим блоком і вихідною головою.
 - body / residual branch (residual block) → залишкова гілка — Її вихід додають до сигналу обхідної гілки.
 - boilerplate (repetitive supporting code) → однотипний службовий код
 - Boolean mask → булева маска
+- boost clock → підвищена тактова частота
 - bootstrap target (reinforcement learning) → цільове значення на основі наявної оцінки — ціль, обчислена з наявної оцінки самої моделі
 - bottleneck ratio / bottleneck compression ratio → коефіцієнт стискання у вузькому місці
 - bounding-box head → голова, що передбачає обмежувальні рамки
@@ -208,10 +225,18 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - branch (start a training run from a checkpoint) → відгалужувати
 - branch (training run forked from a checkpoint) → гілка — Починається з копії параметрів моделі й стану оптимізатора.
 - branch fusion (structural re-parameterization) → об’єднання гілок
+- break-even step count (compilation) → кількість кроків до окупності компіляції
+- breakpoint (debugging) → точка зупину
+- broadcast (collective communication) → розсилання — Копіювання даних з одного пристрою на всі.
 - broadcasting guard → захист від помилок автоматичного узгодження форм
+- bucket / gradient bucket (gradient communication) → група градієнтів — Її передають однією колективною операцією. Буфер для зберігання цієї групи називаємо «буфером градієнтів».
+- bucket model (communication overlap) → модель груп
+- bucketing (gradient communication) → групування градієнтів
+- bucketing (inputs of varying length) → групування за довжиною — Входи доповнюють до однієї з кількох стандартних довжин.
 - buffer (registered model state) → буфер — Зареєстрований тензор стану моделі, який оптимізатор не оновлює. Пам’ять для даних тензора називаємо «буфер даних».
 - buffer donation → передавання буфера для повторного використання — У JAX виклик може дозволити компілятору використати буфер вхідного аргументу для результату.
 - builder (config-driven model construction) → функція побудови — Створює модель за конфігурацією.
+- bus bandwidth (collective communication) → пропускна здатність шини
 - business logic → бізнес-логіка
 - byte fallback → подання окремими байтами
 - byte offset → байтовий зсув
@@ -221,7 +246,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - byte-level tokenizer → токенізатор на рівні байтів
 - byte-level Transformer → побайтовий трансформер
 - bytecode → байткод
+- cache line → рядок кешу
 - cache miss → промах кешу
+- cache-aware roofline → модель Roofline з урахуванням кешів
 - cached generation → генерування з кешем
 - caching allocator → розподільник пам’яті з кешуванням
 - calculus → математичний аналіз
@@ -254,6 +281,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - causal tile skipping → пропуск замаскованих плиток — Ядро пропускає плитки, у яких каузальна маска виключає всі елементи.
 - causality (attention masking) → каузальність — Умова, що виключає доступ до майбутніх позицій.
 - causality (convolution) → каузальність — Вихід у поточній позиції залежить лише від поточного й попередніх входів.
+- causality gate (attention masking) → перевірка каузальності — Перевіряємо, що зміна майбутнього токена не позначається на логітах попередніх позицій.
 - cell (notebook) → комірка
 - cell state (gated recurrent architecture) → стан комірки
 - censored feedback → цензурований зворотний зв’язок
@@ -287,7 +315,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - chrono initialization → хроноініціалізація
 - chunk (linear attention) → сегмент — Відрізок послідовності, для якого лінійна увага обчислює внесок у рекурентний стан.
 - chunk (recurrent sequence processing) → сегмент — Відрізок послідовності, який обробляють окремо, передаючи стан між відрізками.
+- chunk / shard (partition of data or training state across devices) → сегмент — Частина пакета, тензора або стану навчання, закріплена за одним пристроєм.
 - chunked computation (linear attention) → обчислення за сегментами
+- chunked cross-entropy loss → обчислення втрат на основі перехресної ентропії порціями токенів — Вихідну проєкцію й втрати обчислюють окремо для кожної порції токенів.
 - chunked implementation (attention) → реалізація з обробкою за блоками
 - chunked linear attention → сегментована лінійна увага — Також «сегментована форма лінійної уваги».
 - chunked training (linear attention) → навчання за сегментами
@@ -316,18 +346,24 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - cloze task → задача заповнення пропусків
 - clustering → кластеризація
 - co-adaptation (of hidden units) → спільна адаптація — Підлаштування нейронів одне до одного під час навчання.
+- coalesced access / coalesced memory access (GPU) → доступ з об’єднанням звернень до пам’яті
 - codebook (associative memory) → кодова книга — Набір векторів, серед яких вибирають збережене значення.
 - coherent sum (sign-aligned terms) → сума доданків з однаковим знаком
+- collective communication (multi-GPU training) → колективний обмін даними — Обмін за участю групи пристроїв.
+- collective operation / collective (distributed computing) → колективна операція
 - collinear features → колінеарні ознаки
 - collinearity → колінеарність
 - color opponency → колірна опонентність — У прикладі протиставлення червоного й зеленого каналів реалізовано вагами протилежних знаків.
 - color-opponent blob → пляма з протиставленням кольорів
 - column vector → вектор-стовпець
 - column-normalized confusion matrix → матриця помилок, нормована за стовпцями
+- command buffer (XLA) → буфер команд
 - command queue / execution queue (device) → черга команд
 - common cause → спільна причина
 - common effect → спільний наслідок
+- communication overlap (with computation) → перекриття обміну даними — Для обміну градієнтами під час зворотного проходу вживаємо «перекриття обміну зворотним проходом».
 - communication topology → топологія обміну даними
+- communication volume → обсяг обміну даними
 - commuting diagram → комутативна діаграма
 - compatibility score → оцінка відповідності — У механізмі уваги оцінюємо, наскільки ключ відповідає запиту.
 - compiled execution → скомпільоване виконання
@@ -379,6 +415,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - contiguous buffer → неперервний буфер
 - continuation count (Kneser–Ney smoothing) → кількість різних попередників — Кількість різних токенів, що трапляються безпосередньо перед усією відповідною n-грамою.
 - continuation probability (Kneser–Ney smoothing) → ймовірність продовження — На нижчих порядках оцінюється за кількістю різних попередників.
+- continuous batching (model serving) → безперервне формування пакетів
 - continuous feature → неперервна ознака — Для дискретної ознаки, яку обробляють так само, уточнюємо «обробляється як неперервна ознака».
 - contraction (of error or displacement) → стягування
 - contraction factor → множник стягування — Як і shrinkage factor. Множник показує, яка частка відхилення лишається після кроку.
@@ -399,6 +436,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - coordinate box → координатний паралелепіпед — Куля за нормою $\ell_\infty$, яку задають окремими обмеженнями на координати.
 - coordinate check → координатна перевірка — Порівнюємо масштаб активацій за різних значень ширини після кроку оптимізатора.
 - copy circuit → контур копіювання — Контур знаходить попереднє входження послідовності й передбачає наступний токен.
+- copy engine (GPU) → блок копіювання
 - copy matrix (OV circuit diagnostic) → матриця копіювання — Показує, наскільки контур значень і виходу підвищує логіти токенів, зокрема токена, на який спрямовано увагу.
 - copy-both task → задача копіювання обох значень
 - corner case → граничний випадок
@@ -408,6 +446,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - cosine schedule (learning rate) → косинусний графік зміни швидкості навчання — У стислому викладі «косинусний графік».
 - cosine warmup (learning rate schedule) → початкове нарощування швидкості навчання з подальшим косинусним спаданням
 - cost (optimization criterion value) → значення функції вартості
+- cost model (computational performance) → модель витрат часу — У моделі кроку навчання порівнюємо тривалість обчислень і обміну даними.
 - cost-sensitive (classification) → з урахуванням ціни помилок
 - cost-sensitive threshold / cost-sensitive decision threshold (classification) → поріг ухвалення рішення з урахуванням ціни помилок
 - count (occurrences of a token or sequence) → кількість входжень
@@ -433,6 +472,10 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - cross-moment (key–value regression) → змішаний момент — У лінійній увазі йдеться про суму зовнішніх добутків значень і ключів.
 - cross-polytope → перехресний політоп
 - cross-talk / crosstalk (associative memory) → перехресні завади
+- CUDA event (GPU timing) → подія CUDA
+- CUDA graph → граф CUDA
+- CUDA graph replay → повторне виконання графа CUDA
+- CUDA graph trees → дерева графів CUDA
 - cumulative learning-rate budget / cumulative budget / travel budget / cumulative travel (sum of learning rates) → сукупний бюджет швидкості навчання — Сума швидкостей навчання за всі розглянуті кроки.
 - cumulative log-probability (autoregressive decoding) → сума логарифмів імовірностей
 - cumulative product → накопичений добуток
@@ -524,12 +567,16 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - detaching / detach (computational graph) → від’єднання / від’єднати — Розрив зв’язку з попередніми обчисленнями для зворотного проходу.
 - determinism mode → режим детермінованого виконання
 - deterministic policy → детермінована стратегія
+- device barrier (GPU timing) → бар’єр синхронізації з пристроєм
+- device mesh → сітка пристроїв
 - device migration → перенесення між пристроями
 - device placement → розміщення на пристрої
 - device policy (TensorFlow) → політика вибору пристрою
 - device scope / device placement scope → область розміщення на пристрої
+- device-to-host round-trip latency → затримка на запит і передавання результату з пристрою до центрального процесора
 - diagonal preconditioner → діагональний передобумовлювач
 - diagonal share (copy matrix) → частка рядків із максимумом на діагоналі
+- die (semiconductor) → кристал
 - difference quotient → різницеве відношення
 - differentiable lookup → диференційовний пошук
 - differential attention → диференціальна увага
@@ -552,6 +599,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - distillation (model training) → дистиляція
 - distinct-3 (lexical diversity metric) → distinct-3 — Частка різних триграм від загальної кількості їхніх входжень.
 - distinct-n (lexical diversity metric) → distinct-n — Узагальнення distinct-3 для n-грам довільної довжини.
+- Distributed Data Parallel / DDP (distributed data-parallel training) → розподілений паралелізм за даними
 - distributed training → розподілене навчання
 - distribution-free bound → незалежна від розподілу межа
 - Dive into Deep Learning (book title) → Занурення в глибоке навчання
@@ -567,6 +615,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - doubling round (parallel scan) → раунд подвоєння
 - doubling scan → префіксне обчислення з подвоєнням кроку — У кожному раунді подвоюють відстань між позиціями, значення яких об’єднують.
 - doubling schedule (parallel scan) → схема з подвоєнням кроку
+- down-projection (FFN) → проєкція зі зменшенням розмірності
 - downcast (numeric type) → зменшення розрядності — Перетворення до числового типу з меншою кількістю бітів, наприклад із float64 на float32.
 - downsampling (spatial feature maps) → зменшення просторової роздільної здатності
 - downstream transfer → перенесення на прикладні задачі
@@ -612,6 +661,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - ensemble (of models) → ансамбль моделей — Поєднання передбачень кількох моделей.
 - entropy floor (language modeling) → ентропійна межа — Нижня межа втрат, яку задає ентропія.
 - envelope (family of curves) → обвідна
+- epilogue (GEMM) → завершальний етап множення
 - epoch mean → середнє за епоху
 - epsilon-greedy action selection → ε-жадібний вибір дій
 - equally weighted portfolio → портфель з однаковими вагами
@@ -648,6 +698,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - exponential function → експоненціальна функція
 - exponential rule (differentiation) → правило диференціювання експоненціальної функції
 - exponentially weighted moving sum / exponential moving sum → експоненційно зважена ковзна сума
+- exposed communication (time outside computation) → неперекритий час обміну — Частина часу обміну, яку не перекривають обчислення.
 - expressive (model) → з великою виражальною здатністю
 - expressive power (model) → виражальна здатність
 - expressivity (representable functions) → виражальна здатність
@@ -731,6 +782,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - full-width expert → експерт повної ширини
 - fully connected network → повнозв’язна мережа
 - fully masked row → повністю замаскований рядок
+- Fully Sharded Data Parallelism / FSDP → паралелізм за даними з повним поділом стану між пристроями
 - function class → клас функцій — Множина відображень, які реалізує архітектура за різних значень параметрів.
 - functional update (immutable data) → функціональне оновлення
 - fused attention → увага з об’єднаним ядром
@@ -738,6 +790,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - fused kernel → об’єднане обчислювальне ядро
 - fused layer (library implementation) → шар з об’єднаними операціями
 - fused log-sum-exp loss / fused log-sum-exp cross-entropy → об’єднане обчислення втрат на основі логарифма суми експонент
+- fused multiply-add / FMA → суміщена операція множення з додаванням
 - fused QKV projection → об’єднана проєкція QKV — Одна матриця формує проєкції запитів, ключів і значень.
 - fusion (compiler optimization) → об’єднання операцій — Компілятор може об’єднати кілька операцій в одне обчислювальне ядро.
 - fuzzy matching (induction head) → наближене зіставлення — Для продовження шаблону достатньо подібності токенів.
@@ -775,19 +828,24 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Gibbs' inequality → нерівність Гіббса
 - glitch token → збійний токен — Відповідне векторне подання майже не оновлювалося під час навчання мовної моделі.
 - global attention → глобальна увага — Повна увага в межах доступного контексту.
+- global batch → глобальний пакет — Сукупність прикладів, за якими обчислюють градієнт для одного кроку оптимізатора.
+- global batch size → глобальний розмір пакета — Кількість прикладів у пакеті сумарно на всіх пристроях.
 - global gradient clipping / global norm clipping → обмеження градієнта за глобальною нормою
 - global norm → глобальна норма
 - Global Response Normalization / GRN → глобальна нормалізація відгуків
+- global step (with gradient accumulation) → глобальний крок — Один крок після обробки всіх мікропакетів.
 - global-norm gradient clipping → обмеження градієнта за глобальною нормою
 - Glorot initialization → ініціалізація Ґлоро — Інша назва ініціалізації Ксав’є.
 - Glorot uniform → ініціалізація Ґлоро з рівномірним розподілом
 - Goodhart's law → закон Ґудгарта
 - GPU Tensor Cores → тензорні ядра графічного процесора
+- gradient accumulator → буфер градієнта — У цьому контексті в ньому зберігають суму градієнтів уже оброблених мікропакетів.
 - gradient ascent → градієнтний підйом
 - gradient buffer → буфер градієнта — пам’ять для запису або накопичення градієнта
 - gradient checking → перевірка градієнтів
 - gradient checkpointing → збереження контрольних точок градієнтів — Інша назва збереження контрольних точок активацій.
 - gradient flow (propagation through network layers) → поширення градієнта
+- gradient fusion → об’єднання градієнтів — З’єднання кількох тензорів градієнтів в один вектор для спільного передавання.
 - gradient horizon → дальність поширення градієнта
 - gradient scale (adaptive optimization) → масштаб градієнта — У множині «масштаби градієнтів». Для Adam також «оцінка масштабу градієнта».
 - gradient spike → стрибок градієнта
@@ -797,10 +855,13 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - gradient-boosted decision trees → дерева рішень із градієнтним бустингом
 - gradient-noise scale / noise scale (stochastic optimization) → масштаб шуму градієнта
 - Gram inverse → обернена матриця Грама
+- graph break → розрив графа
+- graph capture → захоплення графа
 - graph definition (Flax NNX) → опис графа
 - graphical model → графічна модель
 - grayscale (image) → у градаціях сірого
 - greedy pair merging (BPE) → жадібне злиття пар
+- grid shape (CUDA) → форма сітки блоків
 - gridding (dilated convolution) → ґратчастий ефект — У межах рецептивного поля вихід залежить лише від пікселів на розрідженій ґратці.
 - gridding artifact (dilated convolution) → ґратчастий артефакт
 - grokking → раптове узагальнення — Після тривалого плато моделі різко поліпшують показники на відкладених даних.
@@ -811,6 +872,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - group normalization → групова нормалізація
 - group width → ширина групи — Кількість каналів в одній групі.
 - growth rate (DenseNet channel growth) → темп зростання — Кількість нових вихідних каналів, які додає кожен шар щільного блока.
+- guard (compiler specialization) → умова застосовності — Перевірка перед повторним використанням скомпільованого коду.
 - Gumbel distribution → розподіл Гумбеля
 - Gumbel-max trick → прийом Гумбеля для вибірки за максимумом
 - H. G. Wells → Герберт Веллс
@@ -826,6 +888,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - hard-margin support vector machine → метод опорних векторів із жорстким відступом
 - hardware acceleration → апаратне прискорення
 - hardware amortization → розподіл апаратних накладних витрат між прикладами — Сталі витрати одного оновлення припадають на весь мініпакет.
+- hardware FLOPs utilization / HFU → фактичне використання пікової обчислювальної продуктивності — Частка пікової продуктивності, яку становить швидкість виконання всіх операцій з рухомою комою, зокрема повторно виконаних.
+- hardware kernel-start floor → апаратна нижня межа часу запуску ядра
 - hash map → хеш-таблиця
 - He-normal initialization → ініціалізація Хе за нормальним розподілом
 - head (parallel GRU projection) → проєкція — У реалізації GRU йдеться про проєкції для двох вентилів і стану-кандидата.
@@ -854,9 +918,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - hook (callback registered on a module) → функція-перехоплювач — Після першої згадки скорочуємо до «перехоплювач». Для forward hook вживаємо «перехоплювач прямого проходу», для backward hook — «перехоплювач зворотного проходу».
 - hook handle → дескриптор перехоплювача — Об’єкт, за допомогою якого скасовують реєстрацію перехоплювача.
 - hop (attention connectivity) → перехід — Передавання інформації між двома позиціями через один шар уваги.
+- hop (collective communication) → перехід — Передавання даних між сусідніми пристроями.
 - horizontal flip (image augmentation) → горизонтальне віддзеркалення
 - host (processor issuing accelerator operations) → центральний процесор
+- host dispatch / host launch (submitting accelerator work) → передавання операцій на виконання — Час передавання вимірюють на центральному процесорі.
 - host RAM / host memory → оперативна пам’ять комп’ютера
+- host staging (GPU communication) → передавання через оперативну пам’ять комп’ютера
 - hosted notebook → блокнот на віддаленому сервері
 - Householder reflection → відбиття Хаусхолдера
 - hybrid optimizer → гібридний оптимізатор — Застосовує різні оптимізатори до неперетинних груп параметрів.
@@ -912,6 +979,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - integer indexing → цілочислове індексування
 - integral calculus → інтегральне числення
 - inter-chunk scan → сканування між сегментами
+- inter-GPU link → з’єднання між GPU
 - inter-token latency / ITL → затримка між токенами
 - interference (associative memory) → завади
 - intermediate width (convolutional layers) → ширина проміжного шару — Кількість вихідних каналів першого шару та вхідних каналів другого.
@@ -951,10 +1019,13 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - kernel (similarity function) → ядрова функція
 - kernel (weight tensor of a dense layer) → тензор ваг — У Keras і NNX відповідає параметру з назвою `kernel`. Коли визначаємо форму двовимірного тензора або виводимо градієнт за ним, вживаємо «матриця ваг».
 - kernel classifier → ядровий класифікатор
+- kernel fusion / operation fusion / operator fusion (compiler optimization) → об’єднання операцій в одне ядро — Після першої згадки також «об’єднання операцій».
+- kernel launch descriptor → дескриптор запуску ядра
 - kernel matrix (matrix of convolutional weights) → матриця ваг ядра — Для згортки 1×1 ця матриця перетворює вектор вхідних каналів на вектор вихідних. В im2col стовпці матриці відповідають вихідним каналам.
 - kernel method → ядровий метод — Метод на основі ядрової функції, як-от метод опорних векторів.
 - kernel pooling → агрегування за ядровою функцією
 - kernel regression → ядрова регресія
+- kernel replay → повторне виконання ядер — Повторний запуск записаної послідовності ядер за один виклик із центрального процесора.
 - kernel tap → позиція ваги ядра — У схемах з’єднань лінія позначає зв’язок через відповідну вагу.
 - key overlap → перекриття ключів
 - key rebinding (associative memory) → переприв’язування ключа — Прив’язування нового значення до вже використаного ключа.
@@ -983,12 +1054,16 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - lag (time or token offset) → лаг
 - lag feature → лагова ознака
 - Lagrangian duality → двоїстість Лагранжа
+- lane (hardware link) → лінія
 - language modeling → мовне моделювання
 - Language Models (part title) → Мовні моделі
 - Laplace noise → шум Лапласа
 - Laplace smoothing → згладжування Лапласа
 - Laplacian → лапласіан
+- latency hiding → приховування затримки
 - latency-aware architecture search → пошук архітектури з урахуванням затримки
+- latency-bound → обмежений затримкою
+- latency-hiding scheduler → планувальник приховування затримок
 - latent attention → латентна увага
 - latent autoregressive model → латентна авторегресійна модель
 - latent bottleneck → латентне вузьке місце — Інформація з входу проходить через коротше латентне подання. Для *fixed-size* додаємо «фіксованого розміру».
@@ -997,6 +1072,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - latent state → латентний стан
 - latent summary (sequence history) → латентне подання історії
 - latent vector / latent (learned vector) → латентний вектор
+- launch-bound (GPU workload) → обмежений часом запуску ядер
 - law of cosines → теорема косинусів
 - layer scale (learnable multiplier of a residual branch) → поканальний множник
 - layer-sequential unit-variance initialization → послідовна пошарова ініціалізація з одиничною дисперсією — Одиничну дисперсію мають активації.
@@ -1048,6 +1124,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - linear warmup → початкове лінійне нарощування швидкості навчання
 - linearly separable → лінійно роздільний
 - linearly stable (fixed point) → лінійно стійкий — Модуль множника лінеаризованого оновлення менший за одиницю.
+- Little's law / Little’s law → закон Літтла
 - little-endian → з порядком байтів від молодшого до старшого
 - live parameters → поточні параметри — Параметри після звичайних оновлень оптимізатора, до усереднення.
 - live tensor / live array → активний тензор / активний масив — Тензор або масив, який досі займає пам’ять.
@@ -1100,6 +1177,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - low-rank projection → низькорангова проєкція
 - low-rank sequence projection → низькорангова проєкція вздовж осі послідовності
 - lower-triangular matrix → нижньотрикутна матриця
+- lowering (compiler transformation) → перетворення на нижчий рівень — Якщо результат названо, вживаємо «перетворює граф на обчислювальні ядра».
 - luminance (image or color) → яскравість — У прикладі з червоним і зеленим ідеться про яскравість у градаціях сірого.
 - machine epsilon → машинний епсилон
 - machine learning → машинне навчання
@@ -1120,6 +1198,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - masked patch reconstruction → відновлення замаскованих фрагментів
 - masked softmax → функція softmax із маскою
 - massive parallelism → масовий паралелізм
+- master state (mixed-precision training) → основний стан — Стан, який під час навчання зі змішаною точністю зберігають у форматі fp32.
 - master weights (mixed-precision training) → основні ваги
 - match-and-copy head → голова зіставлення й копіювання
 - materialize (intermediate tensor) → матеріалізувати — Обчислити й зберегти проміжний тензор у пам’яті.
@@ -1148,6 +1227,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - mean-centering → центрування за середнім
 - mean-pooling (key and value projection heads) → усереднення голів — Проєкції ключів і проєкції значень усереднюють окремо в кожній групі голів.
 - measurement noise → шум вимірювань
+- measurement window / timed window (benchmark timing) → інтервал вимірювання
 - mechanistic circuit / circuit (mechanistic interpretability) → обчислювальний контур — Сукупність взаємодій компонентів моделі, яка реалізує певне обчислення. Для attention circuit вживаємо «контур уваги».
 - mechanistic interpretability → механістична інтерпретованість
 - median imputation → заповнення пропусків медіаною — Медіану обчислюємо за навчальною вибіркою.
@@ -1155,9 +1235,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - memorization (of training data or labels) → запам’ятовування
 - memory aliasing → спільне використання пам’яті — Кілька об’єктів посилаються на ту саму ділянку пам’яті.
 - memory budget → бюджет пам’яті
+- memory capacity (hardware) → обсяг пам’яті
 - memory cell (LSTM architecture) → комірка пам’яті
 - memory horizon → горизонт пам’яті — Для фіксованого вікна його обмежує довжина вікна. Для навченої моделі може йтися про ефективну пам’ять.
 - memory mapping / mmap → відображення в пам’ять
+- memory plan (compiler) → план використання пам’яті
+- memory sweep time → час повного зчитування пам’яті — Час одноразового послідовного зчитування всього обсягу пам’яті GPU.
 - memory timescale → часовий масштаб пам’яті
 - memory traffic → обсяг обміну даними з пам’яттю
 - memory view (allocator accounting) → рівень обліку пам’яті
@@ -1173,6 +1256,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - metric averager → засіб усереднення метрик
 - micro-batch → мікропакет — частина пакета, яку обробляють окремо під час накопичення градієнтів
 - micro-batching → формування мікропакетів
+- microbenchmark → мікротест
+- microscaling (number format) → мікромасштабування
 - min-p (sampling rule) → min-p — Поріг задають відносно ймовірності найімовірнішого токена.
 - minibatch coupling → залежність між прикладами мініпакета
 - minibatch gradient noise → шум градієнта за мініпакетом
@@ -1194,6 +1279,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - model class → клас моделей
 - model dimension (Transformer) → розмірність моделі — Розмірність подань у залишковому потоці.
 - model family → сімейство моделей
+- model FLOPs utilization / MFU → використання пікової обчислювальної продуктивності — Частка пікової продуктивності, яку становить оцінена швидкість виконання операцій моделі.
 - Model Predictive Control → прогнозне керування за моделлю
 - model soup → модельний суп
 - model state / state (parameters and buffers) → стан моделі
@@ -1203,6 +1289,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - module → модуль
 - module tree / tree of modules → дерево модулів
 - moment buffer (Adam or AdamW) → буфер моменту — У множині «буфери моментів».
+- moment estimate (Adam) → оцінка моменту
 - momentum (accumulated update) → інерційний член
 - momentum coefficient → коефіцієнт інерції
 - monomial → одночлен
@@ -1212,10 +1299,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Moore–Penrose pseudoinverse → псевдообернена матриця Мура — Пенроуза
 - motion planner → планувальник руху
 - moving average → ковзне середнє
+- multi-die package → багатокристальний корпус
 - multi-GPU parallelism → паралелізм на кількох GPU
 - multi-head latent attention / MLA → багатоголова латентна увага
 - multi-head self-attention → багатоголова самоувага
 - multi-logit head (linear classifier) → вихідний шар із кількома логітами
+- multi-node parallelism → паралелізм на кількох вузлах
 - multi-query associative recall → асоціативне відновлення з кількома запитами
 - multi-scale pyramid → багатомасштабна піраміда
 - multi-seed spread → розмах між запусками — Різниця між найбільшим і найменшим результатами за різних початкових значень генератора.
@@ -1281,27 +1370,36 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - nuisance hyperparameter → побічний гіперпараметр — Його підбирають окремо для кожного порівнюваного методу.
 - null distribution → розподіл за нульової гіпотези
 - numerical computing → чисельні обчислення
+- numerical equivalence → числова еквівалентність
 - numerical error → чисельна похибка
 - numerical format → числовий формат
 - numerical optimization → числова оптимізація
+- numerical tolerance (numerical comparison) → числовий допуск
 - object graph (serialization) → граф об’єктів
 - object-oriented design → об’єктно-орієнтоване проєктування
 - objective (optimization) → цільова функція — Для її числового значення вживаємо «значення цільової функції».
 - observation space → простір спостережень
+- occupancy (GPU execution) → зайнятість
 - odd matrix polynomial → непарний матричний многочлен
 - off-diagonal entry → позадіагональний елемент
+- offloading (memory management) → вивантаження
 - offset (position in a memory buffer) → зсув
 - offset (relative spatial position) → зсув — Зокрема, зсув елемента ядра відносно центра або верхнього лівого кута вікна.
+- on-package bridge (multi-die GPU) → міст між кристалами в корпусі
 - on-the-fly generation (data loader) → генерування на запит
 - one-hot encoding → кодування одиничними векторами стандартного базису
 - one-hot matrix → матриця, рядки якої є одиничними векторами стандартного базису — Якщо спосіб кодування вже названо, можна скоротити до «матриця кодування класів».
 - one-hot vector → одиничний вектор стандартного базису
 - one-sided finite difference → однобічна скінченна різниця
+- one-step check (training) → перевірка на одному кроці
 - one-vs-rest (multiclass classification) → один проти решти
 - online experiment (deployed system) → онлайн-експеримент
+- online reduction / online single-pass reduction → потокова редукція
 - online regression → потокова регресія — Модель регресії уточнюємо в міру надходження пар.
 - online SGD → потоковий стохастичний градієнтний спуск — Один крок на кожній новій парі.
 - online softmax → потокове обчислення функції softmax
+- online softmax rescaling → потокове обчислення функції softmax з перерахунком масштабу
+- open row (DRAM) → відкритий рядок
 - open vocabulary (tokenization) → відкритий словник — Дає змогу подати будь-який вхідний рядок.
 - open weights / open-weights (model release) → відкриті ваги / із відкритими вагами
 - open-ended generation → відкрите генерування — Задача допускає багато доречних продовжень.
@@ -1340,10 +1438,13 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - overconfidence (calibration) → завищена впевненість
 - overdamped / overdamping → надмірно демпфований / надмірне демпфування
 - overhead (computational performance) → накладні витрати
+- overhead knee / crossover knee (GPU performance model) → згин кривої — Розмір, за якого час обчислень зрівнюється з часом передавання операції на виконання.
+- overhead-bound → обмежений накладними витратами — Як назва режиму: «обмеження накладними витратами».
 - overparameterization → надпараметризація — Іменникова форма від «надпараметризований».
 - overparameterized → надпараметризований
 - packed sequence → ущільнена послідовність — Короткі документи об’єднано в одному рядку, а маска обмежує доступ межами документа.
 - padding token → токен доповнення
+- pageable memory → пам’ять, сторінки якої можна вивантажувати
 - paired comparison → парне порівняння
 - paired evaluation → парне оцінювання
 - pairing objective (GANs) → цільова функція на парах
@@ -1354,6 +1455,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - parameter placeholder → заготовка для параметра
 - parameter recovery → відновлення параметрів
 - parameter registration → реєстрація параметрів
+- parameter server → сервер параметрів
 - parameter sharing (model views) → спільне використання параметрів
 - parameter-matched (model comparison) → зіставний за кількістю параметрів
 - parameterization → параметризація
@@ -1372,9 +1474,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - patchify stem → початковий блок із поділом на фрагменти
 - patience (early stopping) → період очікування — Кількість епох поспіль без достатнього поліпшення показника на валідаційній вибірці.
 - pattern (repeated token sequence) → шаблон
+- peak compute rate / peak compute throughput / peak arithmetic rate → пікова обчислювальна продуктивність
 - peak learning rate → пікова швидкість навчання
 - peak memory → піковий обсяг пам’яті
 - Pearson correlation coefficient → коефіцієнт кореляції Пірсона
+- peer-to-peer access / P2P access (GPU) → прямий доступ між GPU
 - penalized loss → функція втрат зі штрафом
 - penalized objective → цільова функція зі штрафом
 - penalized optimization → оптимізація зі штрафом
@@ -1387,12 +1491,14 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - perception network (driver assistance) → мережа сприйняття
 - perceptron → перцептрон
 - perfect linear scaling (batch size) → ідеальне лінійне масштабування — Кількість кроків обернено пропорційна розміру пакета за сталої кількості оброблених прикладів.
+- performance model → модель продуктивності
 - performative prediction → перформативне передбачення
 - permutation equivariance → еквіваріантність щодо перестановок — «Еквіваріантний щодо перестановок» для шару чи перетворення.
 - permutation invariance → інваріантність відносно перестановок
 - permutation matrix → матриця перестановки
 - permutation symmetry → симетрія відносно перестановок — Для перестановок прихованих нейронів.
 - permutation test → критерій на основі перестановок
+- persistent compilation cache / persistent cache (compiled artifacts) → дисковий кеш компіляції — Зберігає результати компіляції між запусками процесу.
 - persistent tape (TensorFlow) → багаторазова стрічка градієнтів — дає змогу обчислювати градієнт кількома викликами для одного запису операцій
 - personalization → персоналізація
 - pessimistic bias (of an error estimate) → песимістичне зміщення оцінки
@@ -1405,15 +1511,19 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - pinball loss → квантильна функція втрат
 - pinned memory / page-locked memory → закріплена пам’ять
 - pipeline (processing stages) → конвеєр
+- pipeline bubble / bubble (pipeline parallelism) → простій конвеєра — Проміжок, коли пристрій не виконує обчислень на своєму етапі конвеєра.
 - pixel shuffling → перестановка пікселів — Одна й та сама випадкова перестановка позицій для всіх зображень у цьому експерименті.
+- placeholder (symbolic tracing) → заповнювач — Містить відомості про форму тензора й тип даних.
 - plain block (without a residual shortcut) → звичайний блок
 - plain network / plain net (without residual shortcuts) → звичайна мережа — За першої згадки уточнюємо, що мережа не має обхідних з’єднань.
 - plain SGD → звичайний SGD — У цих тестах без методу інерції та згасання ваг.
 - planar rotation → обертання на площині
 - plateau (optimization landscape) → плато
 - plug-in normal interval → нормальний інтервал із підстановкою оцінки
+- pointer chasing → обхід за вказівниками
 - pointwise MLP → поточковий багатошаровий перцептрон
 - Poisson noise → пуассонівський шум
+- policy (selective recomputation) → стратегія — Правило вибору операцій, результати яких зберігаються для зворотного проходу.
 - polynomial → многочлен
 - polynomial curve fitting → апроксимація кривих многочленами
 - polynomial decay → спадання за степеневим законом — У цьому графіку швидкість спадає як від’ємний степінь афінної функції номера кроку.
@@ -1455,6 +1565,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - pre-norm (residual block) → попередня нормалізація — Нормалізацію застосовують перед підшаром.
 - pre-tokenization → попередня токенізація
 - pre-training sanity check → перевірка перед навчанням — Коротка перевірка очікуваних властивостей ненавченої мережі.
+- preallocation (memory) → попереднє виділення пам’яті
 - precision (n-gram overlap) → точність позитивних передбачень — Після першого означення скорочуємо до «точність». Знаменник — кількість входжень в оцінюваному перекладі.
 - precision (numerical representation) → точність
 - precision policy (framework settings) → політика точності
@@ -1493,6 +1604,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - product rule (probability) → правило добутку
 - production tokenizer → промисловий токенізатор
 - profiler (software) → профілювальник
+- profiling (performance measurement) → профілювання
 - programming with data → програмування за допомогою даних
 - progressive sharpening → поступове зростання гостроти
 - projection shortcut → обхідне з’єднання з проєкцією
@@ -1533,6 +1645,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - random-label memorization → запам’ятовування випадкових міток
 - randomized exploration → дослідження середовища за допомогою випадково вибраних дій
 - range estimator (standard deviation) → оцінка за розмахом
+- rank (distributed process identifier) → ранг — Ідентифікатор процесу в групі. За потреби «ранг процесу».
 - rank (position in a frequency or probability ordering) → ранг
 - rank rule (BPE encoding) → правило найменшого рангу
 - rank table (BPE) → таблиця рангів
@@ -1553,6 +1666,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - recall (fraction of correct associative retrievals) → повнота відновлення — Частка влучань у задачі відновлення значення за ключем. Після першої згадки можна скоротити до «повнота».
 - recall (retrieval from sequence memory) → відновлення — Наприклад, «точне відновлення» або «асоціативне відновлення».
 - recency bias (attention favoring nearby preceding positions) → зміщення на користь ближчих позицій
+- recomputation → повторне обчислення
 - rectifying activation → випрямна функція активації
 - recurrence (equation for successive values or states) → рекурентне співвідношення
 - recurrence (hidden-state computation) → рекурентне оновлення
@@ -1562,6 +1676,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - recurrent matrix → рекурентна матриця
 - recurrent network → рекурентна мережа
 - recurrent weight → рекурентна вага
+- recursive halving and doubling (collective communication) → рекурсивний поділ навпіл і подвоєння
 - recursive least squares → рекурентний метод найменших квадратів
 - reduced axis → вісь редукції
 - reduced singular value decomposition → скорочений сингулярний розклад — У цьому підрозділі залишаємо тільки компоненти з ненульовими сингулярними значеннями.
@@ -1573,6 +1688,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - reflect padding / mirror padding → дзеркальне доповнення — Пікселі віддзеркалюються відносно краю без повторення самого крайового пікселя.
 - regime shift (time series) → зміна режиму
 - regime switching (time series) → перемикання режимів
+- regional compilation → компіляція окремих ділянок
 - registration / register (module) → реєстрація / реєструвати
 - registry (modules) → реєстр
 - regular expression / regex → регулярний вираз
@@ -1598,6 +1714,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - reparameterization → перепараметризація
 - repeated cross-validation → повторна перехресна перевірка
 - repetition rate (generated text) → частка повторів
+- replicate (across devices) → реплікувати — Розміщувати однакову копію даних або стану на кожному пристрої.
 - replicate padding → доповнення повторенням крайових значень — За краєм входу повторюються значення найближчих крайових пікселів.
 - representation (learned features) → подання — Для проміжного виходу прихованого шару вживаємо «приховане подання».
 - representation collapse → виродження подань
@@ -1625,6 +1742,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - retention factor (recurrent state) → коефіцієнт збереження
 - retention fraction / keep fraction → частка збереження
 - retention weight (recurrent memory) → вага збереження
+- reticle limit (lithography) → гранична площа поля експонування
 - retrieval error (associative memory) → похибка відновлення — Різниця між зчитаним вектором і збереженим значенням. «Похибка зчитування» стосується безпосередньо операції зчитування зі стану.
 - retrieval-augmented generation → генерування з доповненням результатами пошуку
 - return (stock or portfolio) → дохідність — Фінансовий показник дохідності акції або портфеля.
@@ -1637,6 +1755,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - ridge function → гребенева функція — Залежить від аргументу лише через його скалярний добуток із фіксованим вектором.
 - ridge point (roofline model) → поріг арифметичної інтенсивності — Точка переходу від обмеження пропускною здатністю пам’яті до обмеження обчислювальною продуктивністю.
 - ridge regularization → гребенева регуляризація
+- ring allreduce → кільцева колективна редукція з розсиланням результату
 - ring buffer / circular buffer → кільцевий буфер
 - river-valley loss surface → ландшафт функції втрат у формі річкової долини
 - RMS alignment → узгодження середніх квадратичних значень
@@ -1645,6 +1764,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - robust loss → робастна функція втрат — Функція втрат зі зниженою чутливістю до викидів.
 - rollout (autoregressive forecasting) → прогнозування з підстановкою власних передбачень — Результат такого прогнозування можна назвати багатокроковим прогнозом.
 - rollout (autoregressive text generation) → перебіг генерування
+- roofline bound → межа моделі Roofline
 - root-mean-square relative error (copy-both task) → відносна середньоквадратична похибка — Квадратний корінь із відносної середньої квадратичної похибки.
 - rotary positional encoding → обертальне позиційне кодування
 - rotation equivariance → еквіваріантність щодо повороту
@@ -1672,6 +1792,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - running moment (Adam) → поточний момент — Як і «поточне середнє», оцінку оновлюють під час навчання.
 - running statistic / running statistics (batch normalization) → поточна статистика / поточні статистики
 - running variance (batch normalization) → поточна дисперсія — Послідовно оновлюється за пакетами.
+- runtime assertion → перевірка умови під час виконання
 - runtime error → помилка під час виконання
 - Saddle-Free Newton → метод Ньютона без притягання до сідлових точок
 - safety invariant → інваріант безпеки
@@ -1713,13 +1834,16 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - secant line → січна
 - secant pair → січна пара — Пара з різниці сусідніх наближень і різниці їхніх градієнтів.
 - second central moment → другий центральний момент
+- sector (GPU memory transfer) → сектор
 - seed (pseudorandom number generator) → початкове значення генератора — Коли з контексту зрозуміло, про який генератор ідеться, можна писати «початкове значення».
 - seed noise (variation across training runs) → розкид між запусками з різними початковими значеннями генератора
+- select (graph primitive) → операція вибору
 - selection bias (additive router offset used only to choose experts) → зміщення під час відбору — Змінює відбір експертів і залишає ваги вентильного механізму без змін.
 - selection bias (model selection) → зміщення відбору — Виникає, коли за оцінкою, використаною для вибору моделі, судять про її якість.
 - selective clock gating (recurrent memory) → вибіркове оновлення пам’яті вентилями
 - selective copying → селективне копіювання
 - selective dynamics → селективна динаміка
+- selective recomputation → вибіркове повторне обчислення — Проміжні результати витратних операцій зберігають, а результати дешевих операцій обчислюють повторно під час зворотного проходу.
 - selective state space model → селективна модель простору станів
 - selective weight decay → вибіркове згасання ваг
 - self-distillation → самодистиляція
@@ -1744,9 +1868,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - set (mathematics) → множина
 - set difference → різниця множин
 - shadow copy (exponential moving average) → тіньова копія
+- shape specialization (compilation) → спеціалізація за формою тензорів
 - shape tracing → трасування форм тензорів
 - shard (dataset) → сегмент — Окрема частина набору даних.
 - sharding (distributed training) → поділ між пристроями
+- shared memory (GPU on-chip memory) → спільна пам’ять
 - shared weights (across sequence steps) → спільні ваги
 - sharpening kernel → ядро підвищення різкості
 - sharpness (attention weight distribution) → концентрація ваг — Ступінь зосередженості ваг на невеликій кількості ключів.
@@ -1762,6 +1888,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - shift operator → оператор зсуву
 - shift tolerance → стійкість до зсувів — Для локального агрегування уточнюємо «стійкість до малих зсувів». Окремий зсув, за якого вихід не змінюється, шар поглинає.
 - shifted matrix (scalar shift by a multiple of the identity) → матриця зі зсувом
+- shoreline (die perimeter available for I/O) → периметр кристала
 - shortcut / shortcut connection / residual shortcut (bypass in a network block) → обхідне з’єднання
 - shrinkage factor → множник стягування
 - shuffle (examples or indices) → перемішувати
@@ -1772,7 +1899,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - sign-flipping mode → знакозмінна мода
 - signal-plus-noise decomposition → розклад на сигнал і шум
 - significand / mantissa (floating-point representation) → значуща частина / мантиса — «Мантиса» передає назву mantissa із джерела.
+- silicon interposer → кремнієвий інтерпозер
 - simple gradient-noise scale → простий масштаб шуму градієнта — Відношення сліду коваріаційної матриці градієнта для одного прикладу до квадрата норми точного градієнта.
+- single program, multiple data / SPMD → одна програма, багато даних — Абревіатуру SPMD зберігаємо.
 - single-label classification → класифікація з однією міткою
 - single-pass streaming regime → потокове навчання за один прохід
 - single-stream decode → покрокове декодування одного потоку
@@ -1797,6 +1926,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - smoothing (count-based language model) → згладжування
 - smoothing constant → стала згладжування
 - snapshot ensemble → ансамбль зі знімків моделі
+- socket (CPU hardware) → роз’єм центрального процесора
 - soft assignment (classification) → м’яке віднесення до класів
 - soft lookup → м’який пошук — Пошук зі зважуванням значень за оцінками подібності.
 - soft placement → гнучке розміщення
@@ -1830,6 +1960,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - spectrum flattening → вирівнювання спектра — Сингулярні значення зосереджуються у вузькій смузі.
 - speculative decoding → спекулятивне декодування
 - speech synthesis → синтез мовлення
+- speedup (performance ratio) → коефіцієнт прискорення — У викладі результатів також «прискорення».
 - spike (delay kernel) → вузький пік
 - spike ratio → відношення пікового внеску — У тесті на селективне копіювання ділимо пік у вікні символу на внесок токена безпосередньо перед символом.
 - split (subset of a dataset) → вибірка — Зокрема навчальна або валідаційна вибірка, утворена поділом набору даних.
@@ -1842,14 +1973,19 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - stability ceiling (learning rate) → межа стійкості
 - stable manifold → стійкий многовид
 - stack frame → кадр стека
+- stack trace (debugging) → трасування стека
 - stacked layers → стек шарів — Сам процес описуємо як «складати шари в стек».
 - stage (network architecture) → етап — Група послідовних блоків мережі зі спільною кількістю вихідних каналів.
 - stage ratio (network architecture) → розподіл блоків між етапами
 - staged pretraining → поетапне попереднє навчання
+- staging buffer (data transfer) → проміжний буфер
+- stale gradient (asynchronous optimization) → застарілий градієнт
 - standard normal distribution → стандартний нормальний розподіл
 - standard parametrization → стандартна параметризація — Зберігаємо скорочення SP.
 - standardization (feature scaling) → стандартизація — Центрування й масштабування до одиничної дисперсії.
+- star allreduce → колективна редукція з розсиланням результату за топологією «зірка»
 - start token → початковий токен
+- start-up latency (data transfer or collective communication) → початкова затримка
 - state dictionary / state dict → словник стану — Відображення імен або шляхів на тензори стану.
 - state Jacobian → матриця Якобі переходу стану
 - state matrix (state space model) → матриця стану
@@ -1904,6 +2040,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - straight-through rounding → округлення з наскрізним передаванням градієнта
 - streaming cache → потоковий кеш
 - streaming inference → потоковий інференс
+- streaming multiprocessor / SM (GPU) → потоковий мультипроцесор
 - strict saddle point → строга сідлова точка
 - strictly proper scoring rule → строго належне правило оцінювання — Істинний розподіл є єдиною точкою мінімуму очікуваних втрат.
 - stride (array or tensor memory layout) → крок — Зсув у буфері даних за збільшення індексу відповідної осі на одиницю.
@@ -1912,6 +2049,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - strided slice → зріз із кроком
 - striding (convolution) → застосування кроку згортки
 - string reversal → обернення рядка — Символи записують у зворотному порядку.
+- strong scaling → сильне масштабування — Сталий загальний обсяг роботи зі зміною кількості пристроїв.
 - strongly convex function → сильно опукла функція
 - structural primitive (network design) → базовий елемент архітектури
 - structural re-parameterization → структурна перепараметризація
@@ -1940,6 +2078,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - survival rate (optimization runs) → частка запусків без розбіжності
 - swamping (floating-point arithmetic) → поглинання малого доданка
 - symbolic algebra → символьна алгебра
+- symbolic dimension (tensor shape) → символьний розмір осі
 - symbolic tensor → символічний тензор
 - symmetric per-tensor scaling → симетричне масштабування окремо для кожного тензора
 - symmetry breaking → порушення симетрії
@@ -1947,6 +2086,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - synchronization point → точка синхронізації
 - synthetic image → синтетичне зображення — Штучно побудоване зображення для прикладу чи перевірки.
 - system prompt → системний запит до моделі
+- systolic array → систолічний масив
+- systolic tile multiplier → систолічний блок множення матриць
 - tagging (multi-label classification) → присвоєння міток
 - tail feature → ознака з хвоста розподілу
 - tail probability → ймовірність у хвості розподілу
@@ -1997,16 +2138,20 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - tile (GPU kernel) → плитка — Прямокутна ділянка матриці, яку обчислювальне ядро обробляє як одне ціле. Групу запитів або ключів уздовж однієї осі називаємо «блоком».
 - tile sparsity → розрідженість на рівні плиток
 - tiling (GPU matrix computation) → розбиття на плитки
+- time floor (performance model) → нижня межа часу
 - time series → часовий ряд
 - time-delay neural network → нейронна мережа з часовою затримкою
 - time-homogeneity → однорідність у часі
 - time-invariant (system dynamics) → інваріантний у часі
+- time-to-target-loss / time-to-loss → час до досягнення цільового значення втрат
+- timeline trace / trace (system profiling) → хронологія подій — Запис подій із часовими позначками, який можна переглянути в Perfetto.
 - timescale (characteristic duration) → характерний час — Для decay timescale вживаємо «характерний час згасання».
 - Toeplitz matrix → матриця Тепліца — Елементи сталі вздовж кожної діагоналі.
 - token budget → бюджет токенів
 - token collapse → колапс токенів — Подання токенів на різних позиціях стають майже однаковими.
 - token ID → ідентифікатор токена — Ідентифікатор може слугувати індексом рядка в таблиці векторних подань.
 - token mixing → змішування інформації між токенами
+- token routing → маршрутизація токенів
 - token spread → розкид токенів — У вимірюваннях колапсу токенів це відношення норми відхилень від середнього за позиціями до норми залишкового потоку.
 - token-to-token attribution map → карта внесків одних токенів в інші
 - tokenizer → токенізатор
@@ -2032,6 +2177,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - training loop → цикл навчання
 - training manifold → многовид навчальних даних
 - training mode → режим навчання
+- training state / parameter state (training memory) → стан навчання — Ваги, градієнти й стан оптимізатора в розрахунку пам’яті на крок.
 - training step → крок навчання
 - transition distribution → розподіл переходу
 - transition function → функція переходу
@@ -2061,6 +2207,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - unexpected key (partial state load) → неочікуваний ключ — Ключ із файла, якого немає в цільовій моделі.
 - unfreezing (model parameters) → розморожування — Відновлення оновлення параметрів під час навчання.
 - unidentifiability → неідентифікованість
+- unified memory (shared CPU and GPU memory) → уніфікована пам’ять
 - uniform approximation → рівномірна апроксимація
 - uniform random noise → випадковий шум із рівномірним розподілом
 - unigram → уніграма
@@ -2122,13 +2269,17 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - wall-clock execution time / wall-clock time → фактичний час виконання — Час від початку до завершення операції.
 - warm restart → теплий перезапуск
 - warm-up call (timing) → підготовчий виклик
+- warm-up run → підготовче виконання
+- warm-up step (timing) → підготовчий крок
 - warmup epoch (performance timing) → підготовча епоха — Повна епоха перед вимірюванням швидкодії.
 - warmup iteration (performance timing) → підготовча ітерація — Ітерація перед вимірюванням часу виконання.
 - warmup step (initializing optimizer state) → підготовчий крок
 - warmup–stable–decay (learning-rate schedule) → нарощування — плато — зниження — Назва графіка WSD. На плато швидкість навчання стала.
 - warp (GPU execution) → група потоків — Для NVIDIA зберігаємо англійське позначення warp при першій згадці.
+- wave (GPU tile scheduling) → хвиля — Група плиток, які потокові мультипроцесори обчислюють одночасно.
 - wavelet → вейвлет
 - weak reference → слабке посилання
+- weak scaling → слабке масштабування — Сталий обсяг роботи на пристрій зі зміною кількості пристроїв.
 - weight absorption (latent attention) → поглинання ваг — Матриці проєкцій відновлення ключів і значень об’єднують із матрицями проєкцій запитів і виходу під час декодування.
 - weight averaging → усереднення ваг
 - weight clipping → обмеження ваг зверху
@@ -2148,6 +2299,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - width multiplier → множник ширини — Масштабує кількість каналів на етапах мережі.
 - width parameterization → параметризація за шириною
 - Wigner's semicircle law → закон півкола Вігнера
+- window spread / relative window spread (benchmark timing) → відносний розмах результатів — Різниця між найбільшим і найменшим результатами за інтервали вимірювання, поділена на медіану.
 - windowed attention → віконна увага — Загальна назва механізмів, що обмежують увагу вікном.
 - winner's curse (model selection) → прокляття переможця — Оптимістичне зміщення найкращої оцінки серед кількох кандидатів.
 - word model (language modeling) → модель на рівні слів

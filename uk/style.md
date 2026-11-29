@@ -72,7 +72,9 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When a derivation bounds a squared error and an experiment reports its square root, name the quantity beside each value in the prose, slides and tables.
 - When comparing language models that use different tokenizers, express cross-entropy in a common unit such as bits per byte. Identify the tokenization used for each reported perplexity.
 - Use «Контрольний тест мовного моделювання» for the *Language Modeling Benchmark* slide kicker.
+- Use «Практичні застереження» for the *Practical Pitfalls* slide kicker.
 - When a benchmark table combines results from different training budgets, identify the number of training steps for each group and specify which results can be compared directly.
+- For asynchronous accelerator benchmarks, identify what each timer measures. Distinguish the time the CPU spends submitting work, the time the device spends executing it, and the total elapsed time. State where synchronization falls relative to the timed interval when it affects the measurement.
 
 ## Settings and confirmed usage
 
