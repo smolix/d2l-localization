@@ -171,7 +171,8 @@ translator always works on a whole section and sees more around it.
     `l10n compact <lang> merge` lists conflicting renderings, Opus agents
     settle them and write the style section, and `l10n compact <lang>
     assemble` writes the lexicon and appends the section to `style.md`.
-    Compacted so far: ar (741 KB → 5,662 lines), de, ja (2026-11-27).
+    Compacted so far: ar (741 KB → 5,662 lines; pruned 2026-11-29 from 7,882
+    to 2,301 lines), de, ja (2026-11-27).
 - **Editorial pass.** After all units of a chapter are translated, an editor
   (normally a different agent from the translator) reads the whole translated
   chapter against the English for flow, transitions between sections, and
