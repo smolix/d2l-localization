@@ -810,6 +810,9 @@ These recur on every page; write them identically.
 - **Slide shorthand is written out** (LR → معدل التعلم، RF → مجال الاستقبال،
   params → معلَمات، std → انحراف معياري); acronyms that are names (BN, GAP, MAC,
   FLOP) stay Latin with a class noun.
+- **A bold lead-in that starts with a section reference** takes القسم /
+  القسمان / الأقسام before it: "**§{a}–§{num:b} (…):**" → **القسمان §{a}–§{num:b}
+  (…):**.
 
 ### 15.3 Exercises
 
@@ -921,6 +924,9 @@ word separates the source's Latin name from its Latin link text.
   cell are joined by a free-standing و. A label repeated down a column ("named
   in" for methods the book describes but does not implement) is one invariant
   phrase, مذكورة في, quoted “مذكورة في” where the caption explains it.
+- **A distribution written in notation outside math** in a caption or cell
+  (Bernoulli$(9/13)$، Poisson$(4)$) keeps its Latin name after the class noun:
+  التوزيع Bernoulli$(9/13)$.
 - **Method maps** (a table that surveys a field's methods): a method with a
   glossary term is written out with its acronym in parentheses (تحسين السياسة
   التقاربي (PPO)، شبكة Q العميقة (DQN)); a name without one keeps its Latin
@@ -1137,6 +1143,16 @@ Additions to §5.4:
   expression → صورة; متحرك is an exponential running average, so a cumulative
   running mean or maximum → تراكمي; انحراف is a deviation, so numerical drift →
   انجراف.
+- **Probability and statistics (math appendix):** الحد is the bound, so a term
+  of a sum, expansion or likelihood → مقدار (حدًا بحد → مقدارًا بمقدار; the cross
+  term stays الحد التقاطعي) and the endpoint of a parameter range → الطرف;
+  المستمر is "continuous", so a running example → المثال المرافق; نسبة is a
+  ratio, so a share → كسر (named shares keep نسبة: نسبة الخلط، نسبة الحبر،
+  نسبة العينة); إشارة is the random ±1 sign (first mention إشارة جبرية
+  عشوائية), so "signal" → معلومة or أثر حقيقي; تبديل is the permutation of a
+  permutation test, so swapping in another example → إحلال مثال آخر محل; on coin
+  pages صورة is heads and a count reads 9 صور في 13 رمية, $k$ صورة و $n-k$ كتابة,
+  while a page that also has images writes وجه الصورة or تظهر الصورة 66 مرة.
 - **A glossary term keeps its spelling** where the chapter marks the same word
   elsewhere: ديناميكيات لانجفان الملدنة beside السلّم الملدَّن.
 - **Agent nouns and passives that read as another word carry their mark**
