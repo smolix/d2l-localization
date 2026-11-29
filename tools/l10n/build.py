@@ -27,7 +27,7 @@ from pathlib import Path
 
 import yaml
 
-from . import config, scope as scopes, tfile, xref
+from . import config, rtl, scope as scopes, tfile, xref
 from .pseudo import L as PL, R as PR
 from .protect import nbsp
 from .segment import reconstruct
@@ -137,11 +137,24 @@ EMPHASIS_LINES = ('# How *…* (emphasis) is set in the HTML book, the PDFs and 
                   'fonts.emphasis: italic\n')
 
 
+# The Arabic-script font settings (rtl.py), as d2l-neu's i18n/en.yml has
+# them from the tag that supports them natively.
+RTL_LINES = ('# Arabic-script fonts (system fonts, fc-list): set for a right-to-left locale\n'
+             '# (ar, fa, ur); its PDFs and Beamer decks then build with LuaLaTeX and babel\n'
+             '# (tools/rtl.py). fonts.pdf.arabic sets the body text, fonts.pdf.arabic_sans\n'
+             '# headings, decks and code comments; either one alone serves for both.\n'
+             'fonts.pdf.arabic: null\n'
+             'fonts.pdf.arabic_sans: null\n')
+
+
 def patched_en_yml(text: str) -> str:
     """The tag's i18n/en.yml as the build sees it after fix_tag_tools, so that
-    `l10n strings` writes the settings the patches add (fonts.emphasis)."""
+    `l10n strings` writes the settings the patches add (fonts.emphasis) and
+    the ones the build handles for older tags (fonts.pdf.arabic*, rtl.py)."""
     if 'fonts.emphasis:' not in text and text.count(EMPHASIS_ANCHOR) == 1:
         text = text.replace(EMPHASIS_ANCHOR, EMPHASIS_ANCHOR + EMPHASIS_LINES)
+    if 'fonts.pdf.arabic:' not in text and text.count(EMPHASIS_ANCHOR) == 1:
+        text = text.replace(EMPHASIS_ANCHOR, EMPHASIS_ANCHOR + RTL_LINES)
     return text
 
 
@@ -195,6 +208,97 @@ def setup_xref(lang, wt: Path, env: dict) -> dict | None:
     return cfg
 
 
+# Right-to-left PDFs and Beamer decks (rtl.py): with fonts.pdf.arabic set,
+# the build writes .l10n/rtl.json and .l10n/rtl.py and these hook lines (each
+# marked RTL_MARK) make the tag's tools use them: gen_pdf.py rewrites the PDF
+# _quarto.yml for LuaLaTeX and babel, build_one_pdf.sh, build_part_pdfs.py and
+# slides_to_beamer.py compile with LuaLaTeX, slides_to_beamer.py adds the
+# babel preamble to the deck header, slides_to_pptx.py sets the paragraphs
+# right to left. Without .l10n/rtl.json they do nothing.
+RTL_MARK = '# l10n build: RTL'
+RTL_PY = ("L10N_RTL = Path(__file__).resolve().parent.parent / '.l10n' / 'rtl.py'  "
+          f"{RTL_MARK}\n"
+          "L10N_RTL = (__import__('runpy').run_path(str(L10N_RTL))\n"
+          f"            if L10N_RTL.with_name('rtl.json').exists() else None)  {RTL_MARK}\n"
+          f"L10N_ENGINE = L10N_RTL['engine']() if L10N_RTL else 'xelatex'  {RTL_MARK}\n")
+RTL_SH_ROOT = 'root="$(pwd)"\n'
+RTL_SH_ENGINE = ('engine=xelatex; [ ! -f .l10n/rtl.json ] || engine="$(python3 .l10n/rtl.py engine)"'
+                 f' || exit 1  {RTL_MARK}\n')
+RTL_SH_RUNS = 'xelatex -interaction=nonstopmode Dive-into-Deep-Learning.tex > /dev/null 2>&1\n' * 3
+RTL_YML_WRITE = "    (dst / '_quarto.yml').write_text(yml, encoding='utf-8')\n"
+RTL_YML_HOOK = (f"    if L10N_RTL:  {RTL_MARK}\n"
+                f"        yml = L10N_RTL['quarto_yml'](yml, dst, i18n.quarto_overrides())  {RTL_MARK}\n")
+RTL_PARTS_RUN = "        subprocess.run(['xelatex', '-interaction=nonstopmode',\n"
+RTL_BEAMER_RUN = "            r = subprocess.run(['xelatex', '-interaction=nonstopmode',\n"
+RTL_PPTX_WRITE = "        pptx.write_bytes(tmp_out.read_bytes())\n"
+RTL_PPTX_HOOK = (f"        if L10N_RTL:  {RTL_MARK}\n"
+                 f"            L10N_RTL['rtl_pptx'](tmp_out)  {RTL_MARK}\n")
+RTL_BEAMER_HEADER = "            '\\\\input{d2l-beamer}\\n\\\\InputIfFileExists{sizes}{}{}\\n'\n"
+
+
+def rtl_edits() -> list:
+    """[(path, old, new)]: the RTL hooks in the tag's tools."""
+    return [
+        ('tools/build_one_pdf.sh', RTL_SH_ROOT, RTL_SH_ROOT + RTL_SH_ENGINE),
+        ('tools/build_one_pdf.sh', RTL_SH_RUNS, RTL_SH_RUNS.replace('xelatex ', '"$engine" ')),
+        ('tools/gen_pdf.py', 'import i18n\n', 'import i18n\n' + RTL_PY),
+        ('tools/gen_pdf.py', RTL_YML_WRITE, RTL_YML_HOOK + RTL_YML_WRITE),
+        ('tools/build_part_pdfs.py', 'import i18n  # noqa: E402\n',
+         'import i18n  # noqa: E402\n' + RTL_PY),
+        ('tools/build_part_pdfs.py', RTL_PARTS_RUN, RTL_PARTS_RUN.replace("'xelatex'", 'L10N_ENGINE')),
+        ('tools/slides_to_beamer.py', 'import i18n  # noqa: E402\n',
+         'import i18n  # noqa: E402\n' + RTL_PY),
+        ('tools/slides_to_beamer.py', RTL_BEAMER_HEADER,
+         RTL_BEAMER_HEADER.rstrip('\n')
+         + f"\n            + (L10N_RTL['beamer_preamble']() if L10N_RTL else '')  {RTL_MARK}\n"),
+        ('tools/slides_to_beamer.py', RTL_BEAMER_RUN, RTL_BEAMER_RUN.replace("'xelatex'", 'L10N_ENGINE')),
+        ('tools/slides_to_pptx.py', 'import pptx_fit  # noqa: E402\n',
+         'import pptx_fit  # noqa: E402\n' + RTL_PY),
+        ('tools/slides_to_pptx.py', RTL_PPTX_WRITE, RTL_PPTX_HOOK + RTL_PPTX_WRITE),
+    ]
+
+
+def patch_rtl_hooks(wt: Path):
+    """Add the RTL hooks to the worktree's tools (once: a file that has them
+    is left as it is)."""
+    edits = [e for e in rtl_edits() if RTL_MARK not in (wt / e[0]).read_text(encoding='utf-8')]
+    scopes.apply_patches(wt, edits)
+
+
+def native_rtl(wt: Path) -> bool:
+    """The tag supports the Arabic-script settings itself (d2l-neu i18n)."""
+    en = wt / 'i18n' / 'en.yml'
+    return en.exists() and 'fonts.pdf.arabic:' in en.read_text(encoding='utf-8')
+
+
+def setup_rtl(lang, wt: Path) -> dict | None:
+    """Prepare the worktree for a right-to-left language's PDFs and Beamer
+    decks (rtl.py): .l10n/rtl.json, .l10n/rtl.py and the hooks. None (and
+    no settings file, so the hooks do nothing) for a language without
+    Arabic-script fonts or a tag that handles them itself."""
+    d = wt / '.l10n'
+    cfg = scopes.rtl_settings(lang)
+    if not cfg or native_rtl(wt):
+        for name in ('rtl.json', 'rtl.py'):
+            (d / name).unlink(missing_ok=True)
+        return None
+    if not shutil.which(cfg['engine']):
+        raise config.L10nError(f'{lang.code}: the PDFs need {cfg["engine"]} '
+                               '(TeX Live: texlive-luatex), which is not on PATH')
+    cfg['files'] = {}
+    for name in dict.fromkeys((cfg['rm'], cfg['sf'])):
+        cfg['files'][name] = rtl.resolve(name)
+        if not cfg['files'][name]:
+            raise config.L10nError(f'{lang.code}/strings.yml: font {name!r} '
+                                   '(fonts.pdf.arabic*) is not installed (fc-list)')
+    patch_rtl_hooks(wt)
+    d.mkdir(exist_ok=True)
+    (d / 'rtl.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + '\n',
+                                encoding='utf-8')
+    shutil.copy2(Path(rtl.__file__), d / 'rtl.py')
+    return cfg
+
+
 def overlay(lang, rev: str, wt: Path, stale='english', scope=None) -> list:
     pages = translated_pages(lang, rev, stale, scope)
     for rel, text in pages.items():
@@ -236,6 +340,10 @@ def build(lang, rev: str | None = None, html_only=False, workdir=None, target=No
     fix_tag_tools(wt)
     env = build_env(lang, wt)
     xr = setup_xref(lang, wt, env)
+    rt = setup_rtl(lang, wt)
+    if rt:
+        print(f'rtl: PDFs and Beamer decks with {rt["engine"]} and babel ({rt["babel"]}), '
+              f'fonts {rt["rm"]!r} / {rt["sf"]!r}')
     if xr:
         print(f'xref: sections as {xref.fill(xr["templates"].get("sec", "{n}"), "N", " ")!r}, '
               f'chapters as {xref.fill(xr["templates"].get("ch", "{n}"), "N", " ")!r}')
@@ -402,6 +510,7 @@ FONT_DEFAULTS = {
            'fonts.html.google': ['Noto Sans SC:wght@400;500;700'],
            'fonts.pdf.cjk': 'Noto Serif CJK SC', 'fonts.pdf.cjk_sans': 'Noto Sans CJK SC',
            'fonts.pdf.cjk_mono': 'Noto Sans Mono CJK SC'},
+    'ar': {'fonts.pdf.arabic': 'Noto Naskh Arabic', 'fonts.pdf.arabic_sans': 'Noto Sans Arabic'},
     'ko': {'fonts.html.sans': "'Source Sans 3', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, "
                               "'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif",
            'fonts.html.google': ['Noto Sans KR:wght@400;500;700'],

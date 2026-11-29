@@ -1,0 +1,324 @@
+"""Right-to-left PDFs and Beamer decks (rtl.py): the settings, the LaTeX
+preambles, the PDF _quarto.yml, the PowerPoint pass, the strings.yml keys and
+the hooks in the tag's tools (applied once, inert without .l10n/rtl.json)."""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+import yaml
+
+from l10n import build, config, rtl, scope
+from l10n.build import strings
+
+from . import HAVE_BOOK, TempRepo
+
+TAG = 'en-2026.11.27'
+AR = {'dir': 'rtl', 'fonts.pdf.arabic': 'Noto Naskh Arabic',
+      'fonts.pdf.arabic_sans': 'Noto Sans Arabic'}
+FILES = {'Noto Naskh Arabic': {'dir': '/f/', 'upright': 'Naskh-Regular.ttf',
+                               'bold': 'Naskh-Bold.ttf'},
+         'Noto Sans Arabic': {'dir': '/f/', 'upright': 'Sans-Regular.ttf'}}
+LATIN = {'rm': ('SourceSerif4', ['Path=static/fonts/', 'Extension=.ttf', 'UprightFont=*-Regular',
+                                 'BoldFont=*-Bold', 'ItalicFont=*-Italic']),
+         'sf': ('SourceSans3', ['Path=static/fonts/', 'Extension=.ttf', 'UprightFont=*-Regular']),
+         'tt': ('Inconsolata', ['Path=static/fonts/', 'Extension=.ttf', 'UprightFont=*-Regular',
+                                'Scale=0.9'])}
+
+
+def cfg():
+    c = rtl.config(AR, 'ar')
+    c['files'] = FILES
+    return c
+
+
+def have_tag():
+    return HAVE_BOOK and config.git('tag', '--list', TAG).strip() == TAG
+
+
+class TestConfig(unittest.TestCase):
+    def test_off(self):
+        self.assertIsNone(rtl.config({}, 'ar'))
+        self.assertIsNone(rtl.config({'dir': 'ltr', 'fonts.pdf.cjk': 'Noto Serif CJK JP'}, 'ja'))
+        self.assertIsNone(rtl.config({'fonts.pdf.arabic': None}, 'ar'))
+
+    def test_on(self):
+        self.assertEqual(rtl.config(AR, 'ar'),
+                         {'engine': 'lualatex', 'babel': 'arabic', 'rm': 'Noto Naskh Arabic',
+                          'sf': 'Noto Sans Arabic'})
+        one = rtl.config({'dir': 'rtl', 'fonts.pdf.arabic': 'Amiri'}, 'fa')
+        self.assertEqual((one['babel'], one['rm'], one['sf']), ('persian', 'Amiri', 'Amiri'))
+
+    def test_broken(self):
+        for flat, code in ((dict(AR, **{'fonts.pdf.arabic': ''}), 'ar'),
+                           (dict(AR, **{'fonts.pdf.arabic_sans': 3}), 'ar'),
+                           (AR, 'de'),                                  # no babel language
+                           (dict(AR, dir='ltr'), 'ar'),
+                           (dict(AR, **{'fonts.pdf.cjk': 'Noto Serif CJK JP'}), 'ar')):
+            with self.assertRaises(ValueError, msg=repr((flat, code))):
+                rtl.config(flat, code)
+
+
+class TestLatex(unittest.TestCase):
+    def test_book(self):
+        tex = rtl.book_preamble(cfg(), LATIN)
+        for line in ('\\usepackage[bidi=basic,layout=tabular.lists.graphics.captions,'
+                     'provide=*]{babel}\n',
+                     '\\babelprovide[main,import,onchar=ids fonts]{arabic}\n',
+                     '\\babelfont{rm}[Path=static/fonts/,Extension=.ttf,UprightFont=*-Regular,'
+                     'BoldFont=*-Bold,ItalicFont=*-Italic,RawFeature={fallback=d2lfb}]{SourceSerif4}\n',
+                     '\\babelfont[arabic]{rm}[Path=/f/,BoldFont=Naskh-Bold.ttf,Renderer=HarfBuzz,'
+                     'RawFeature={fallback=d2lfbrm}]{Naskh-Regular.ttf}\n',
+                     '\\babelfont[arabic]{tt}[Path=/f/,Renderer=HarfBuzz,'
+                     'RawFeature={fallback=d2lfbsf}]{Sans-Regular.ttf}\n',
+                     '\\setmathrm[Path=static/fonts/,Extension=.ttf,UprightFont=*-Regular,'
+                     'BoldFont=*-Bold,ItalicFont=*-Italic]{SourceSerif4}\n',
+                     '\\AtBeginEnvironment{Shaded}{\\selectlanguage{english}}\n',
+                     '\\renewcommand{\\texttt}[1]{\\foreignlanguage{english}{\\dtlrtltexttt{#1}}}\n'):
+            self.assertIn(line, tex)
+        self.assertIn("'./static/fonts/SourceSerif4-Regular.ttf', './static/fonts/DejaVuSans",
+                      tex)                       # the Arabic serif falls back to the Latin one
+        self.assertNotIn('XeTeX', tex)
+
+    def test_by_name_without_files(self):
+        c = rtl.config(AR, 'ar')
+        tex = rtl.book_preamble(c, LATIN)
+        self.assertIn('\\babelfont[arabic]{rm}[Renderer=HarfBuzz,RawFeature={fallback=d2lfbrm}]'
+                      '{Noto Naskh Arabic}\n', tex)
+
+    def test_directlua_is_plain(self):
+        # TeX reads \directlua's argument first: no comment, parameter or
+        # active characters, no control sequences
+        for tex in (rtl.book_preamble(cfg(), LATIN), rtl.beamer_preamble(cfg())):
+            lua = tex[tex.index('\\directlua{') + len('\\directlua{'):]
+            lua = lua[:lua.index('\n}\n')]
+            for ch in '#%~\\':
+                self.assertNotIn(ch, lua)
+            self.assertIn("'lmsans10-regular.otf'", lua)      # chains never empty
+
+    def test_beamer(self):
+        tex = rtl.beamer_preamble(cfg())
+        self.assertIn('\\IfFileExists{/f/Naskh-Regular.ttf}%\n', tex)
+        self.assertIn('{\\babelfont[arabic]{rm}[Renderer=HarfBuzz,RawFeature={fallback=d2lfbrm}]'
+                      '{Noto Naskh Arabic}}\n', tex)          # elsewhere: by name
+        self.assertIn('\\IfFontExistsTF{SourceSans3-Regular.ttf}', tex)
+        self.assertIn('\\AtBeginEnvironment{Output}{\\selectlanguage{english}}\n', tex)
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'rtl.json').write_text(json.dumps(cfg()), encoding='utf-8')
+            self.assertEqual(rtl.engine(Path(tmp) / 'rtl.json'), 'lualatex')
+
+    @unittest.skipUnless(have_tag(), f'd2l-neu with tag {TAG} not found')
+    def test_luatex_preamble(self):
+        text = config.show(TAG, 'static/d2l-preamble.tex')
+        out = rtl.luatex_preamble(text)
+        self.assertIn('\\XeTeXinterchartokenstate=1', text)
+        self.assertNotIn('XeTeX', out.replace('% (XeTeX font fallback', ''))
+        for keep in ('\\usepackage{fvextra}', '\\usepackage{mathtools}',
+                     '\\setcounter{tocdepth}{1}', '\\AtBeginEnvironment{longtable}'):
+            self.assertIn(keep, out)
+        with self.assertRaises(ValueError):
+            rtl.luatex_preamble('\\usepackage{fvextra}\n')
+        with self.assertRaises(ValueError):
+            rtl.luatex_preamble(text + '\\XeTeXlinebreaklocale "ar"\n')
+
+
+class TestPptx(unittest.TestCase):
+    def test_xml(self):
+        x = ('<a:p><a:pPr lvl="0" /><a:r><a:t>سبب </a:t></a:r><a:r><a:t>inv(X)</a:t></a:r></a:p>'
+             '<a:p><a:pPr marL="0"><a:buNone /></a:pPr><a:r><a:t>X = 1</a:t></a:r></a:p>'
+             '<a:p><a:r><a:t>مثال</a:t></a:r></a:p>'
+             '<a:p><a:pPr algn="ctr"/><a:r><a:t>مثال</a:t></a:r></a:p>')
+        out = rtl.rtl_pptx_xml(x)
+        self.assertEqual(out, x.replace('<a:pPr lvl="0" />', '<a:pPr lvl="0" rtl="1" algn="r"/>')
+                         .replace('<a:p><a:r><a:t>مثال', '<a:p><a:pPr rtl="1" algn="r"/><a:r><a:t>مثال')
+                         .replace('<a:pPr algn="ctr"/>', '<a:pPr algn="ctr" rtl="1"/>'))
+        self.assertEqual(rtl.rtl_pptx_xml(out), out)
+
+    def test_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'd.pptx'
+            slide = '<p:sld><a:p><a:r><a:t>مثال</a:t></a:r></a:p></p:sld>'
+            with zipfile.ZipFile(p, 'w') as z:
+                z.writestr('ppt/slides/slide1.xml', slide)
+                z.writestr('ppt/notesSlides/notesSlide1.xml', slide)
+            rtl.rtl_pptx(p)
+            with zipfile.ZipFile(p) as z:
+                self.assertIn('rtl="1"', z.read('ppt/slides/slide1.xml').decode())
+                self.assertEqual(z.read('ppt/notesSlides/notesSlide1.xml').decode(), slide)
+            self.assertEqual(sorted(x.name for x in Path(tmp).iterdir()), ['d.pptx'])
+
+
+class ArRepo(TempRepo):
+    languages = TempRepo.languages.replace(
+        'old_editions:',
+        '  - {code: ar, locale: ar, name: العربية, bucket: d2l-ar, hosts: [ar.d2l.ai], '
+        'dir: rtl, pinned: null, forum: english}\nold_editions:')
+
+
+class TestStrings(ArRepo):
+    EN = ('code: en\nlang: en\ndir: ltr\nfonts.pdf.cjk: null\nfonts.pdf.cjk_sans: null\n'
+          'fonts.pdf.cjk_mono: null\nnav.slides: Slides\n')
+
+    def test_patched_en_yml(self):
+        once = build.patched_en_yml(self.EN)
+        self.assertEqual(once.count('fonts.pdf.arabic: null'), 1)
+        self.assertEqual(once.count('fonts.emphasis: italic'), 1)
+        self.assertLess(once.index('fonts.pdf.arabic:'), once.index('fonts.emphasis:'))
+        self.assertEqual(build.patched_en_yml(once), once)
+
+    def test_strings_keep_the_fonts(self):
+        en = self.tmp / 'en.yml'
+        en.write_text(build.patched_en_yml(self.EN), encoding='utf-8')
+        ar = config.get_language('ar')
+        path, added, _, _ = strings(ar, en_file=en)
+        data = yaml.safe_load(path.read_text(encoding='utf-8'))
+        self.assertEqual((data['fonts.pdf.arabic'], data['fonts.pdf.arabic_sans']),
+                         ('Noto Naskh Arabic', 'Noto Sans Arabic'))      # FONT_DEFAULTS
+        self.assertEqual(scope.rtl_settings(ar)['rm'], 'Noto Naskh Arabic')
+        ja = config.get_language('ja')
+        path, _, _, _ = strings(ja, en_file=en)
+        self.assertIsNone(yaml.safe_load(path.read_text(encoding='utf-8'))['fonts.pdf.arabic'])
+        self.assertIsNone(scope.rtl_settings(ja))
+
+    def test_locale_file_for_the_tag(self):
+        ar = config.get_language('ar')
+        ar.root.mkdir(parents=True)
+        (ar.root / 'strings.yml').write_text(
+            'dir: rtl\nnav.slides: الشرائح\nfonts.pdf.arabic: "Noto Naskh Arabic"\n',
+            encoding='utf-8')
+        wt = self.tmp / 'wt'
+        (wt / 'i18n').mkdir(parents=True)
+        (wt / 'i18n' / 'en.yml').write_text(self.EN, encoding='utf-8')
+        flat = yaml.safe_load(scope.build_locale_file(ar, wt).read_text(encoding='utf-8'))
+        self.assertNotIn('fonts.pdf.arabic', flat)                       # the tag lacks it
+        self.assertEqual(flat['nav.slides'], 'الشرائح')
+        (wt / 'i18n' / 'en.yml').write_text(build.patched_en_yml(self.EN), encoding='utf-8')
+        self.assertEqual(scope.build_locale_file(ar, wt), (ar.root / 'strings.yml').resolve())
+
+    def test_broken_settings_fail(self):
+        ar = config.get_language('ar')
+        ar.root.mkdir(parents=True)
+        (ar.root / 'strings.yml').write_text('dir: ltr\nfonts.pdf.arabic: Amiri\n', encoding='utf-8')
+        with self.assertRaises(config.L10nError):
+            scope.rtl_settings(ar)
+        wt = self.tmp / 'wt'
+        (wt / '.l10n').mkdir(parents=True)
+        with self.assertRaises(config.L10nError):
+            build.setup_rtl(ar, wt)
+
+
+@unittest.skipUnless(have_tag(), f'd2l-neu with tag {TAG} not found')
+class TestHooks(ArRepo):
+    """The hooks on the tag's own tools."""
+
+    def tree(self):
+        wt = self.tmp / 'wt'
+        wt.mkdir()
+        tar = subprocess.run(['git', 'archive', TAG, 'tools', 'i18n', 'static/d2l-preamble.tex',
+                              '_quarto.yml'], cwd=config.D2L_NEU, capture_output=True, check=True)
+        subprocess.run(['tar', '-x', '-C', str(wt)], input=tar.stdout, check=True)
+        build.fix_tag_tools(wt)
+        return wt
+
+    def write_yml(self, wt, lang, locale=None):
+        """gen_pdf.py's PDF _quarto.yml (and preambles) for `lang`."""
+        dst = wt / 'out'
+        shutil.rmtree(dst, ignore_errors=True)
+        (dst / 'static').mkdir(parents=True)
+        shutil.copy(wt / 'static' / 'd2l-preamble.tex', dst / 'static')
+        env = dict(os.environ, D2L_LANG=lang)
+        env.pop('D2L_LOCALE_FILE', None)
+        if locale:
+            env['D2L_LOCALE_FILE'] = str(locale)
+        subprocess.run([sys.executable, '-c',
+                        'import sys; sys.path.insert(0, "tools"); from pathlib import Path; '
+                        'import gen_pdf; gen_pdf._write_quarto_yml(Path("out"), "pytorch", '
+                        '["chapter_x/a.md"])'], cwd=wt, env=env, check=True,
+                       capture_output=True)
+        return (dst / '_quarto.yml').read_text(encoding='utf-8')
+
+    def test_once_and_inert(self):
+        wt = self.tree()
+        before = {lang: self.write_yml(wt, lang) for lang in ('en', 'ja')}
+        build.patch_rtl_hooks(wt)
+        build.patch_rtl_hooks(wt)                # a second build of the same worktree
+        for rel, n in (('tools/build_one_pdf.sh', 1), ('tools/gen_pdf.py', 5),
+                       ('tools/build_part_pdfs.py', 3), ('tools/slides_to_beamer.py', 4),
+                       ('tools/slides_to_pptx.py', 5)):
+            text = (wt / rel).read_text(encoding='utf-8')
+            self.assertEqual(text.count(build.RTL_MARK), n, rel)
+            self.assertNotIn("['xelatex'", text, rel)
+        sh = (wt / 'tools/build_one_pdf.sh').read_text(encoding='utf-8')
+        self.assertEqual(sh.count('"$engine" -interaction=nonstopmode'), 3)
+        self.assertNotIn('\nxelatex ', sh)
+        for lang, yml in before.items():          # no .l10n/rtl.json: nothing changes
+            self.assertEqual(self.write_yml(wt, lang), yml, lang)
+        engine = sh[:sh.index(build.RTL_MARK)] + '\necho "$engine"\n'   # the script's head
+        run = lambda: subprocess.run(['bash', '-c', engine, 'x', 'pytorch'], cwd=wt,
+                                     capture_output=True, text=True).stdout.strip()
+        self.assertEqual(run(), 'xelatex')
+        (wt / '.l10n').mkdir()
+        (wt / '.l10n' / 'rtl.json').write_text(json.dumps(cfg()), encoding='utf-8')
+        shutil.copy(rtl.__file__, wt / '.l10n' / 'rtl.py')
+        self.assertEqual(run(), 'lualatex')
+
+    def test_arabic_yml(self):
+        wt = self.tree()
+        build.patch_rtl_hooks(wt)
+        (wt / '.l10n').mkdir()
+        (wt / '.l10n' / 'rtl.json').write_text(json.dumps(cfg()), encoding='utf-8')
+        shutil.copy(rtl.__file__, wt / '.l10n' / 'rtl.py')
+        locale = self.tmp / 'ar.yml'
+        locale.write_text('code: ar\nlang: ar\ndir: rtl\nfonts.emphasis: bold\n'
+                          'quarto.crossref-fig-title: الشكل\n', encoding='utf-8')
+        yml = self.write_yml(wt, 'ar', locale)
+        self.assertIn('    pdf-engine: lualatex\n', yml)
+        for gone in ('mainfont', 'sansfont', 'monofont', '    dir: rtl', 'static/d2l-preamble.tex'):
+            self.assertNotIn(gone, yml)
+        self.assertIn('    include-in-header:\n      - static/d2l-rtl-preamble.tex\n'
+                      '      - static/d2l-preamble-luatex.tex\n'
+                      '      - static/d2l-i18n-preamble.tex\n', yml)       # bold emphasis
+        self.assertIn('language:\n  crossref-fig-title: "الشكل"\n', yml)
+        static = wt / 'out' / 'static'
+        pre = (static / 'd2l-rtl-preamble.tex').read_text(encoding='utf-8')
+        self.assertIn('{SourceSerif4}\n', pre)
+        self.assertIn('{Naskh-Regular.ttf}\n', pre)
+        self.assertIn('\\setlocalecaption{arabic}{figure}{الشكل}\n', pre)
+        self.assertNotIn('XeTeX', (static / 'd2l-preamble-luatex.tex').read_text(encoding='utf-8')
+                         .replace('% (XeTeX font fallback', ''))
+
+    def test_setup(self):
+        wt = self.tree()
+        ja = config.get_language('ja')
+        self.assertIsNone(build.setup_rtl(ja, wt))
+        self.assertFalse((wt / '.l10n' / 'rtl.json').exists())
+        self.assertNotIn(build.RTL_MARK, (wt / 'tools/gen_pdf.py').read_text(encoding='utf-8'))
+        ar = config.get_language('ar')
+        ar.root.mkdir(parents=True)
+        (ar.root / 'strings.yml').write_text('dir: rtl\nfonts.pdf.arabic: "No Such Font 123"\n',
+                                             encoding='utf-8')
+        if shutil.which('lualatex'):
+            with self.assertRaises(config.L10nError):           # not installed
+                build.setup_rtl(ar, wt)
+        if shutil.which('lualatex') and rtl.resolve('Noto Naskh Arabic'):
+            (ar.root / 'strings.yml').write_text('dir: rtl\nfonts.pdf.arabic: Noto Naskh Arabic\n',
+                                                 encoding='utf-8')
+            c = build.setup_rtl(ar, wt)
+            self.assertEqual(json.loads((wt / '.l10n/rtl.json').read_text(encoding='utf-8')), c)
+            self.assertTrue(c['files']['Noto Naskh Arabic']['upright'].endswith('.ttf'))
+            self.assertTrue((wt / '.l10n/rtl.py').exists())
+            # a tag with the settings of its own: no hooks needed, none kept
+            en = wt / 'i18n' / 'en.yml'
+            en.write_text(build.patched_en_yml(en.read_text(encoding='utf-8')), encoding='utf-8')
+            self.assertIsNone(build.setup_rtl(ar, wt))
+            self.assertFalse((wt / '.l10n/rtl.json').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

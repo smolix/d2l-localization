@@ -267,6 +267,40 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    Figure, table and equation references (図, 表, 式) are untouched: their
    prefix form is correct. Slides keep the `§9.3` that `gen_slides.py` writes
    for `§{sec_x}` in every language.
+8. **Right-to-left PDFs (Arabic script).** The tag's PDFs are XeLaTeX with
+   fontspec, which cannot switch between an Arabic and a Latin font inside a
+   paragraph; its `dir: rtl` does nothing useful there. A language written in
+   Arabic script sets two keys in `<lang>/strings.yml` (system fonts, found
+   with `fc-list`; Ubuntu `fonts-noto-core`):
+
+   ```yaml
+   fonts.pdf.arabic: "Noto Naskh Arabic"       # body text
+   fonts.pdf.arabic_sans: "Noto Sans Arabic"   # headings, Beamer decks, code comments
+   ```
+
+   and its PDFs, part PDFs and Beamer decks build with LuaLaTeX and babel
+   (`bidi=basic`, the language as main with English for Latin runs, the
+   book's Latin fonts for English and math, luaotfload fallbacks for symbols,
+   Greek and CJK). `tools/l10n/rtl.py` holds the settings check (`dir: rtl`,
+   a babel name for the code: ar, fa, ur; no `fonts.pdf.cjk`) and the
+   preambles. For a tag without these keys in its `i18n/en.yml`
+   (en-2026.11.27), `l10n build` (`setup_rtl`) writes `.l10n/rtl.json` (with
+   the font files `fc-list` resolves; a font that is not installed stops the
+   build), copies `rtl.py` to `.l10n/`, and adds hook lines marked
+   `# l10n build: RTL` to the worktree's `gen_pdf.py` (the PDF `_quarto.yml`:
+   `pdf-engine: lualatex`, no font, `lang` or `dir` lines, the generated
+   `static/d2l-rtl-preamble.tex` and `static/d2l-preamble-luatex.tex`
+   headers, and Quarto's `language:` block from the `quarto.*` keys),
+   `build_one_pdf.sh` and `build_part_pdfs.py` (the engine),
+   `slides_to_beamer.py` (preamble and engine) and `slides_to_pptx.py`
+   (`rtl="1"` paragraphs). Without `.l10n/rtl.json` the hooks do nothing, so
+   other languages build as before; the locale file passed to such a tag
+   leaves the two keys out. A tag that has the keys (d2l-neu PR #356)
+   builds right-to-left PDFs itself, and the build adds no hooks. The build
+   needs `lualatex` (`texlive-luatex`). Known differences from the English
+   PDFs: the PDF's table-of-contents heading comes from Quarto
+   (`quarto.toc-title-document`), and Beamer decks fit about one size step
+   smaller, as the Arabic sans is scaled to the Latin x-height.
 
 `l10n deploy <lang>` uploads to bucket `d2l-<lang>` with the worktree's
 `tools/upload_r2.sh --delete` (keys in `~/.config/cloudflare/d2l-buckets.env`;
