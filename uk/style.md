@@ -58,6 +58,9 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - Use «Підсумки й основні висновки» for the stock slide title *Summary & Key Takeaways*.
 - Use «Самоперевірка» for the *Concept Check* kicker and «Підсумки підрозділу» for the *Section Summary* kicker.
 - When a published test split serves as the validation set in an example, use its published designation in the dataset description and its validation role when reporting results. State both when introducing the reuse.
+- Use «Перевірте своє розуміння» for the short *Check* kicker on self-check slides.
+- For metrics computed on a transformed target, name the scale in the first explanation. Preserve the labels printed by code or shown in figures, and explain any shorthand in those labels.
+- In examples with masks, distinguish whether a unit is kept from the value it computes. Describe the probability that several units are kept in terms of their mask states.
 
 ## Settings and confirmed usage
 
