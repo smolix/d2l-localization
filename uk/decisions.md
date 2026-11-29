@@ -163,6 +163,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Armijo condition / Armijo rule → умова Арміхо — Умова достатнього зменшення під час пошуку вздовж прямої.
 - Armijo sufficient-decrease check → перевірка умови Арміхо про достатнє зменшення
 - array (data structure) → масив
+- artifact (reproducible software or experimental deliverable) → артефакт
 - aspect ratio (sample covariance) → відношення розмірності до обсягу вибірки
 - associative capacity → асоціативна місткість
 - associative memory → асоціативна пам’ять
@@ -680,6 +681,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - commitment time (diffusion models) → момент визначення моди — Визначають емпірично за тим, чи завершуються незалежні копії зворотного ланцюга в тій самій моді.
 - common cause → спільна причина
 - common effect → спільний наслідок
+- communication (between computing devices) → обмін даними
 - communication overlap (with computation) → перекриття обміну даними — Для обміну градієнтами під час зворотного проходу вживаємо «перекриття обміну зворотним проходом».
 - communication topology → топологія обміну даними
 - communication volume → обсяг обміну даними
@@ -713,6 +715,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - computational graph → граф обчислень
 - computational neuroscience → обчислювальна нейронаука
 - computational performance → обчислювальна продуктивність
+- compute (rentable capacity) → обчислювальні ресурси
 - compute roof (Roofline model) → межа обчислювальної продуктивності
 - compute throughput / GPU throughput (arithmetic operations per unit time) → обчислювальна продуктивність
 - compute-optimal path / compute-optimal ridge → траєкторія оптимумів — З’єднує оптимальні пари кількості параметрів і навчальних токенів для різних обчислювальних бюджетів.
@@ -956,6 +959,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - data manifold → многовид даних
 - Data Manipulation (section title) → Операції з даними
 - data module → модуль даних
+- data movement / data transfer → передавання даних
 - data overhead (ratio to minimum example count) → коефіцієнт накладних витрат за обсягом даних — Відношення кількості оброблених прикладів до її теоретичного мінімуму.
 - data pipeline → конвеєр обробки даних
 - data point → точка даних
@@ -1973,6 +1977,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - interaction information → інформація взаємодії — Знакова тризмінна величина, яку тут означено як різницю безумовної й умовної взаємної інформації.
 - interactive data collection (imitation learning) → інтерактивне збирання даних
 - intercept (supporting line or hyperplane) → висота перетину з вертикальною віссю
+- interconnect (hardware) → з’єднання між пристроями — Канал обміну даними між компонентами системи.
 - interference (associative memory) → завади
 - interference (function approximation) → інтерференція — Оновлення спільних параметрів може погіршити оцінки в інших частинах простору станів.
 - interference (superposition of features) → завади — Для двох напрямів величину завад визначає модуль їхнього скалярного добутку.
@@ -4605,6 +4610,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - uptraining (adapting a trained model to a modified architecture) → донавчання — Наприклад, адаптація моделі після переходу від MHA до GQA.
 - usable information → доступна інформація — Інформація, яку може видобути задана сім’я функцій передбачення.
 - usable learning-rate range / usable learning-rate window → робочий діапазон швидкостей навчання
+- utility (book support code) → допоміжний засіб
 - V-composition → композиція через значення — Вихід голови попереднього шару впливає на значення, які зчитує голова наступного шару.
 - v-prediction (diffusion models) → передбачення v
 - vacuous (bound) → неінформативний
@@ -4769,6 +4775,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - work-efficient (parallel algorithm) → ефективний за обсягом роботи
 - worker (data loader process) → процес завантажувача даних
 - working memory (memory used by a computation) → робоча пам’ять
+- workload (computing task) → обчислювальне навантаження
 - workspace memory → пам’ять для проміжних даних — Додаткова пам’ять, потрібна алгоритму під час обчислення.
 - world model (reinforcement learning) → модель світу
 - wrap-around (integer arithmetic) → циклічний перехід — Перехід через межу діапазону до значення з протилежного кінця діапазону.
