@@ -68,6 +68,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When a cited study labels a multiply–accumulate count as FLOPs, retain the study’s label and identify MAC as its counting unit on first mention.
 - Use «Основні висновки підрозділу» for the *Section Takeaways* kicker and «Відповіді» as the standalone heading for self-check answers.
 - When a self-check slide repeats the question slide’s title with “(answers)”, repeat the translated title and append «(відповіді)».
+- When a derivation bounds a squared error and an experiment reports its square root, name the quantity beside each value in the prose, slides and tables.
 
 ## Settings and confirmed usage
 
