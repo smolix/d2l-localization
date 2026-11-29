@@ -852,7 +852,7 @@ word separates the source's Latin name from its Latin link text.
 |---|---|
 | Kaggle Learn course | *مقتبس بتصرف من دورة [Course](url) في Kaggle Learn، التمرين N.* |
 | Course assignment | *مقتبس بتصرف من مقرر CMU 10-714، الواجب [Homework 2](url)، السؤال 2.* ; a generic link text is translated: مقرر Stanford CS224N، [الواجب 4](url)، المسألتان 1(b) و 1(c); MIT 18.05، [مجموعة المسائل 7](url)، المسألة 4 |
-| Book | *مقتبس بتصرف من كتاب [Title](url) لمؤلفه Author، الفصل N.* ; several authors: لمؤلفيه A و B; a draft: مسودة الطبعة الثالثة |
+| Book | *مقتبس بتصرف من كتاب [Title](url) لمؤلفه Author، الفصل N.* ; several authors: لمؤلفيه A و B; a draft: مسودة الطبعة الثالثة; cited with :citet:: *مقتبس بتصرف من كتاب :citet:`…`، التمرين N.* |
 | Project, repository | مشروع [micrograd](url) لمؤلفه Andrej Karpathy، الملف `file` |
 | Collection | مجموعة [Title](url) التي أعدها Author، المسألة N |
 | Documentation | وثائق PyTorch، صفحة [title](url) |
@@ -1074,6 +1074,8 @@ Additions to §5.4:
 
 - **Hyphenated compounds** become adjective + noun: "fixed-input model" → نموذج
   ثابت المدخلات; "heavy-tailed" → ثقيل الذيل; "noise-limited" → محدود بالضوضاء.
+- **"1D", "2D", "one-dimensional"** as an adjective → أحادي / ثنائي الأبعاد,
+  the book's form (✗ أحادي البعد); "in one dimension" stays في بُعد واحد.
 - **A display equation followed by a counted noun:** the block after the
   equation starts with the noun (معلَمة قابلة للتعلم.); a following "and
   concatenates …" → ثم يربط ….
@@ -1165,6 +1167,15 @@ Additions to §5.4:
   so a criterion for choosing a fit → محك; متباعدة reads as the divergence,
   so well-separated modes → بعيد بعضها عن بعض; سلبية is an attitude, so
   non-negativity → عدم السالبية.
+- **Dynamics (math appendix):** خط سير is the trajectory of an ODE or SDE
+  solution (خطا السير، خطوط السير), so مسار stays a path: a Brownian or sample
+  path, a Picard iterate, a probability path; حالة is the state, so "case" →
+  وضع; التوزيع renders both "law" and "distribution" of a random variable
+  (✗ القانون الاحتمالي), and قانون stays a rule (قانون التركيب، قانون اللوغاريتم
+  المكرر); مصرف is the attention sink, so the sink of a field → مصب (المصب
+  الحلزوني); التنعيم is the smoothing done by diffusion, so refining a grid or
+  a step → التدقيق; خريطة is a flow map, تحويل a generic invertible or linear
+  map.
 - **A glossary term keeps its spelling** where the chapter marks the same word
   elsewhere: ديناميكيات لانجفان الملدنة beside السلّم الملدَّن.
 - **Agent nouns and passives that read as another word carry their mark**
