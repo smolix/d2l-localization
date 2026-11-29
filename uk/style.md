@@ -76,6 +76,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When a benchmark table combines results from different training budgets, identify the number of training steps for each group and specify which results can be compared directly.
 - For asynchronous accelerator benchmarks, identify what each timer measures. Distinguish the time the CPU spends submitting work, the time the device spends executing it, and the total elapsed time. State where synchronization falls relative to the timed interval when it affects the measurement.
 - Use «Мотивація й інтуїція» for the recurring slide kicker *Motivation & Mental Model*.
+- Use «Мотивація» for the standalone slide kicker *Motivation*.
 - When a benchmark reports both model-based probabilities and simulated outcomes, name the exact probability and the observed fraction separately. State the episode step limit when it defines the event being measured.
 - When explaining a target that uses a continuation value, state how the mask handles a terminal transition and a trajectory cut short by a time limit or a fixed collection window. If the reported return and the critic’s target use different horizons, identify the horizon for each.
 - When reporting a ratio-clipping diagnostic, state whether it counts every ratio outside the interval or only samples whose contribution to the objective was clipped.
