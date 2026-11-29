@@ -815,7 +815,7 @@ These recur on every page; write them identically.
   الجزء (b)، إجابتك عن الجزء (b); "the previous part" → الجزء السابق; a part
   letter after a reference is copied (:exref:`…`a). (i) … (v) and (a) … (d) keep
   Latin markers, with a free-standing و before the last. "(Optional.)" →
-  (اختياري.).
+  (اختياري.); "(Code.)" → (شيفرة.).
   Where the build numbers the parts and the English writes "part b" without
   parentheses, the letter is copied bare: الجزء b.
 - **A plain-text "n-step" in an exercise title** keeps the Latin letter without
@@ -878,6 +878,9 @@ word separates the source's Latin name from its Latin link text.
 - **Panels:** "(left) / (middle) / (right)" → (يسارًا) / (في الوسط) / (يمينًا);
   "panel (a)" → اللوحة (a). **Colours** with بـ: (بالأسود)، (بالألوان); line
   styles: (الخط المتصل)، (الخط المتقطع)، (الأحمر المتقطع).
+- **Positions in a Markdown table** are mirrored, unlike figures (§3.2): the
+  right-to-left page shows the first column on the right, so "the top-left
+  cell", "the left column" of a table → الخانة العلوية الأولى، العمود الأول.
 - **Labels printed in a figure or by code** (Fashion-MNIST classes, heads/tails)
   are translated in the text with the English once per page: القميص قصير الكمين
   (T-shirt), حذاءً رياضيًا (sneaker، الفئة 7), الصورة (heads); a class named in
@@ -935,6 +938,7 @@ word separates the source's Latin name from its Latin link text.
 | Games, datasets | لعبة; بيانات / مجموعة بيانات | لعبة Go، بيانات Fashion-MNIST |
 | Reinforcement learning | طريقة for an update rule or estimator (also GRPO, DPO, CQL, MBPO, REDQ); خوارزمية for DAgger, Rainbow, SAC, PPO, TRPO, TD3; شبكة for DQN and Double DQN; البرنامج for AlphaZero; معمارية for Dyna and IMPALA; النموذج for Decision Transformer; قاعدة for UCB; بيئة for an environment, also as a heading; المنظم / تحكم / تتبع for LQR, MPC, TV-LQR | طريقة REINFORCE، طريقة SARSA، طريقة TD(0)، خوارزمية DAgger، قاعدة UCB، بيئة CartPole، بيئة `Pendulum-v1`، المنظم LQR، تحكم MPC |
 | Generative adversarial networks | شبكة for a GAN family (DCGAN, WGAN, AC-GAN); طريقة or صياغة for an objective (RpGAN); وصفة for R3GAN; نموذج for Dirac-GAN; الناقد for PatchGAN; مسافة for an evaluation metric, its name in Latin | شبكة DCGAN، شبكات GAN الشرطية، طريقة RpGAN، وصفة R3GAN، نموذج Dirac-GAN، الناقد PatchGAN، مسافة Fréchet Inception (FID) |
+| Diffusion models | طريقة for a method or sampler (EDM, SDEdit, RePaint, MeanFlow, Heun, Restart); شبكة for U-Net and NCSN; محول for DiT; النموذج for a sized model (DiT-S); حالّ for a solver (DPM-Solver++); on slides مشفر VAE، توجيه CFG، حد ELBO، معادلة ODE / SDE، سلسلة CTMC; NFE, FD, bpp copied after a number | طريقة EDM، شبكة U-Net، محول DiT، النموذج DiT-S، الحالّ DPM-Solver++، عند 20 NFE |
 
 - **Agreement follows the class noun**, also for the bare name later (يحقق Muon،
   خوارزمية BPTT المقتطعة). The noun is needed at the start of a block, clause or
@@ -998,7 +1002,9 @@ Additions to §5.4:
   policy optimization, TRPO)، (deep Q-network, DQN)، (group relative policy
   optimization, GRPO).
 - **A :cite: right after a glossed term** moves to the end of its clause, so
-  that two parentheses do not touch.
+  that two parentheses do not touch; so does one right after a Latin method or
+  person name (طريقة DPM-Solver، صيغة Tweedie), so that the printed (Author,
+  year) does not run on from the name.
 - **A synonym in the source** ("the *label* (or *target*)") → *الوسم* (label)،
   ويسمى أيضًا *الهدف* (target), so that two parentheses do not touch.
 - **Inside one parenthesis**, Arabic commas join a gloss to more glosses or to
@@ -1084,7 +1090,15 @@ Additions to §5.4:
   grid → طريق; مكافأة is the reward, so a bonus → علاوة. In the GAN chapter منوال is
   the mode of a distribution, so نمط stays a failure mode, a Fourier mode or a
   regime; تباعد is the divergence, so the separation of two distributions →
-  المسافة الفاصلة; اقتران is the coupling, so pairing → المزاوجة.
+  المسافة الفاصلة; اقتران is the coupling, so pairing → المزاوجة. In the
+  diffusion chapter مسار is the probability path (Gaussian, VP, linear,
+  conditional), so the trajectory of a sample → خط سير (خطوط السير); شبكة is
+  the network, so a grid of times → شبكة زمنية / شبكة الخطوات and a grid of
+  sample images → لوحة; الحد is the bound, so a term of a bound or loss →
+  مقدار; التباين is the variance, so image contrast → التباين البصري; قفزة
+  stays the spike, so a long sampler step or a jump → وثبة.
+- **A glossary term keeps its spelling** where the chapter marks the same word
+  elsewhere: ديناميكيات لانجفان الملدنة beside السلّم الملدَّن.
 - **Agent nouns and passives that read as another word carry their mark**
   (§2): المتعلِّم، المخطِّط، المصمِّم، المقلِّد، المغلِّف، الموجَّه ("directed";
   الموجه is the prompt), يغرّم، لنثبّت ("let us fix"; لنثبت reads "let us
