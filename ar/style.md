@@ -1153,6 +1153,18 @@ Additions to §5.4:
   permutation test, so swapping in another example → إحلال مثال آخر محل; on coin
   pages صورة is heads and a count reads 9 صور في 13 رمية, $k$ صورة و $n-k$ كتابة,
   while a page that also has images writes وجه الصورة or تظهر الصورة 66 مرة.
+- **Information theory (math appendix):** شفرة is the code, so Occam's razor →
+  نصل Occam; مترية is a distance that is symmetric and obeys the triangle
+  inequality (مترية فعلية), while مقياس stays an evaluation metric and the IPM
+  (المقياس الاحتمالي التكاملي, whose name a pun on “مقياس” may use); متناظر is
+  symmetry in the arguments (a divergence, mutual information, a table, a
+  loss: عدم التناظر), while a symmetric distribution or symmetric label noise
+  stays متماثل and i.i.d. stays مستقلة ومتماثلة التوزيع; in coding theory
+  "decode" → يفك ترميز (قابلة لفك الترميز), the device staying مفكك التشفير;
+  حاوية is the bin of a histogram, خانة a cell of a table; معيار is the norm,
+  so a criterion for choosing a fit → محك; متباعدة reads as the divergence,
+  so well-separated modes → بعيد بعضها عن بعض; سلبية is an attitude, so
+  non-negativity → عدم السالبية.
 - **A glossary term keeps its spelling** where the chapter marks the same word
   elsewhere: ديناميكيات لانجفان الملدنة beside السلّم الملدَّن.
 - **Agent nouns and passives that read as another word carry their mark**
