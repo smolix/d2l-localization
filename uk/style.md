@@ -90,6 +90,8 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - Use «Перевірка кодом» for the *Code Verification* slide kicker and «Чисельна перевірка» for *Numerical Verification*.
 - Use «Повторення й практика» for the *Review & Practice* slide kicker.
 - Use «Динаміка початкового нарощування» for the *Warmup Dynamics* slide kicker.
+- Use «Мотивація й основне запитання» for the recurring slide kicker *Motivation & Core Question*.
+- When presenting a variational lower bound, identify the expectations taken under the true distribution and label numerical estimates from finite samples. Include the stated confidence level for any finite-sample guarantee.
 
 ## Settings and confirmed usage
 
