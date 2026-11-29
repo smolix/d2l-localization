@@ -28,9 +28,9 @@ forum.url: "https://d2l.discourse.group"
 # HTML fonts: CSS font-family stacks. A locale that changes one gets a style
 # override; fonts.html.google lists extra Google Fonts css2 families to load
 # (e.g. "Noto Sans JP:wght@400;500;700").
-fonts.html.sans: "'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+fonts.html.sans: "'Noto Sans Arabic', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 fonts.html.mono: "'JetBrains Mono', ui-monospace, monospace"
-fonts.html.google: []
+fonts.html.google: ["Noto Sans Arabic:wght@400;500;700"]
 # PDF fonts (XeLaTeX). The English ones ship in static/fonts/; any other name
 # must be installed on the build host (fc-list). fonts.pdf.cjk (and _sans,
 # _mono) load xeCJK with that font for CJK text in the PDFs and Beamer decks.
@@ -42,7 +42,7 @@ fonts.pdf.cjk_sans: null
 fonts.pdf.cjk_mono: null
 # How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
 # italic, or bold for scripts whose fonts have no italic (Japanese).
-fonts.emphasis: "italic"
+fonts.emphasis: "bold"
 # Pandoc/Quarto `lang` for the PDFs (babel hyphenation and LaTeX names).
 # null: not set. Set it only for languages whose babel module works with
 # XeLaTeX (de, fr, es, pt, ...).
@@ -52,187 +52,199 @@ pdf.lang: null
 # English needs none.
 
 # ── Book ─────────────────────────────────────────────────────────────────────
-book.title: "Dive into Deep Learning"  # TODO translate
+book.title: "Dive into Deep Learning"
 # Headings and link texts the build finds in the chapter sources. A translated
 # source may use the English text or this one.
-book.exercises_heading: "Exercises"  # TODO translate
-book.discussions_link: "Discussions"  # TODO translate
+book.exercises_heading: "تمارين"
+book.discussions_link: "النقاشات"
 
 # ── Navbar (_quarto.yml) ─────────────────────────────────────────────────────
-nav.slides: "Slides"  # TODO translate
-nav.courses: "Courses"  # TODO translate
-nav.github: "GitHub"  # TODO translate
-nav.discuss: "Discuss"  # TODO translate
-nav.pdf: "PDF"  # TODO translate
-nav.pdf_parts: "Parts (PyTorch)"  # TODO translate
-nav.part_basics: "Basics"  # TODO translate
-nav.part_advanced: "Advanced"  # TODO translate
-nav.part_language_models: "Language Models"  # TODO translate
-nav.part_mathematics: "Mathematics for Deep Learning"  # TODO translate
+nav.slides: "الشرائح"
+nav.courses: "المقررات"
+nav.github: "GitHub"
+nav.discuss: "النقاشات"
+nav.pdf: "PDF"
+nav.pdf_parts: "الأجزاء (PyTorch)"
+nav.part_basics: "الأساسيات"
+nav.part_advanced: "المواضيع المتقدمة"
+nav.part_language_models: "النماذج اللغوية"
+nav.part_mathematics: "الرياضيات للتعلم العميق"
 nav.notebooks: "الدفاتر"
-nav.language: "Language"  # TODO translate
+nav.language: "اللغة"
 
 # ── Right-sidebar Slides block (_d2l-tabs.html) ──────────────────────────────
-toc_slides.label: "Slides · {fw}"  # TODO translate
-toc_slides.label_missing: "Slides · {fw} n/a"  # TODO translate
-toc_slides.html: "HTML"  # TODO translate
-toc_slides.pdf: "PDF"  # TODO translate
-toc_slides.pptx: "PowerPoint"  # TODO translate
-toc_slides.latex: "LaTeX"  # TODO translate
-toc_slides.open_html: "Open the {fw} slides for this section"  # TODO translate
-toc_slides.open_pdf: "Open the {fw} slides as a PDF (Beamer)"  # TODO translate
-toc_slides.open_pptx: "Download the {fw} slides as an editable PowerPoint file"  # TODO translate
-toc_slides.open_latex: "Download the Beamer LaTeX source of the {fw} slides (zip)"  # TODO translate
-toc_slides.export_missing: "Not available for these slides yet"  # TODO translate
-toc_slides.deck_missing: "No {fw} deck. Available: {list}"  # TODO translate
-toc_slides.none: "No slides for this section"  # TODO translate
+toc_slides.label: "الشرائح · {fw}"
+toc_slides.label_missing: "الشرائح · {fw} غير متاحة"
+toc_slides.html: "HTML"
+toc_slides.pdf: "PDF"
+toc_slides.pptx: "PowerPoint"
+toc_slides.latex: "LaTeX"
+toc_slides.open_html: "افتح شرائح {fw} لهذا القسم"
+toc_slides.open_pdf: "افتح شرائح {fw} بصيغة PDF (Beamer)"
+toc_slides.open_pptx: "نزّل شرائح {fw} في ملف PowerPoint قابل للتعديل"
+toc_slides.open_latex: "نزّل الشيفرة المصدرية لشرائح {fw} بصيغة Beamer LaTeX (ملف zip)"
+toc_slides.export_missing: "غير متاح لهذه الشرائح بعد"
+toc_slides.deck_missing: "لا يوجد عرض شرائح بنسخة {fw}. المتاح: {list}"
+toc_slides.none: "لا توجد شرائح لهذا القسم"
 
 # ── Share buttons (_d2l-tabs.html) ───────────────────────────────────────────
-share.label: "Share"  # TODO translate
-share.x: "Share on X (Twitter)"  # TODO translate
-share.facebook: "Share on Facebook"  # TODO translate
-share.threads: "Share on Threads"  # TODO translate
-share.linkedin: "Share on LinkedIn"  # TODO translate
+share.label: "مشاركة"
+share.x: "شارك على X (Twitter)"
+share.facebook: "شارك على Facebook"
+share.threads: "شارك على Threads"
+share.linkedin: "شارك على LinkedIn"
 
 # ── Run-notebook block (_d2l-notebooks.html) ─────────────────────────────────
-notebook.label: "Run notebook · {fw}"  # TODO translate
-notebook.colab: "Colab"  # TODO translate
-notebook.kaggle: "Kaggle"  # TODO translate
-notebook.download: "Download"  # TODO translate
-notebook.unavailable: "Notebook unavailable"  # TODO translate
-notebook.unavailable_title: "No hosted notebook is available for this page"  # TODO translate
-notebook.open_colab: "Open the {fw} notebook in Colab"  # TODO translate
-notebook.open_kaggle: "Import the {fw} notebook into Kaggle"  # TODO translate
-notebook.kaggle_missing: "Kaggle import is unavailable for this notebook"  # TODO translate
-notebook.open_download: "Download the {fw} notebook"  # TODO translate
+notebook.label: "تشغيل الدفتر · {fw}"
+notebook.colab: "Colab"
+notebook.kaggle: "Kaggle"
+notebook.download: "تنزيل"
+notebook.unavailable: "الدفتر غير متاح"
+notebook.unavailable_title: "لا يوجد دفتر مستضاف لهذه الصفحة"
+notebook.open_colab: "افتح دفتر {fw} في Colab"
+notebook.open_kaggle: "استورد دفتر {fw} إلى Kaggle"
+notebook.kaggle_missing: "الاستيراد إلى Kaggle غير متاح لهذا الدفتر"
+notebook.open_download: "نزّل دفتر {fw}"
 
 # ── Mobile navigation drawer (_d2l-mobilenav.html) ───────────────────────────
-mobilenav.open: "Open menu"  # TODO translate
-mobilenav.home: "Home"  # TODO translate
-mobilenav.home_alt: "Dive into Deep Learning — home"  # TODO translate
-mobilenav.close: "Close"  # TODO translate
-mobilenav.contents: "Contents"  # TODO translate
-mobilenav.menu: "Menu"  # TODO translate
+mobilenav.open: "افتح القائمة"
+mobilenav.home: "الرئيسية"
+mobilenav.home_alt: "الصفحة الرئيسية لكتاب Dive into Deep Learning"
+mobilenav.close: "إغلاق"
+mobilenav.contents: "المحتويات"
+mobilenav.menu: "القائمة"
 
 # ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
-languages.current: "current language"  # TODO translate
-notfound.title: "Page not found"  # TODO translate
-notfound.text: "This page does not exist in this edition of the book. Taking you to the home page."  # TODO translate
-notfound.link: "Go to the home page"  # TODO translate
+languages.current: "اللغة الحالية"
+notfound.title: "الصفحة غير موجودة"
+notfound.text: "لا توجد هذه الصفحة في هذه النسخة من الكتاب. ننقلك الآن إلى الصفحة الرئيسية."
+notfound.link: "انتقل إلى الصفحة الرئيسية"
 
 # ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
-deck.home_title: "Dive into Deep Learning — book home"  # TODO translate
-deck.book_chapter: "Book Chapter"  # TODO translate
-deck.fullscreen: "Fullscreen"  # TODO translate
-deck.fullscreen_title: "Toggle fullscreen view (shortcut: F)"  # TODO translate
-deck.fullscreen_aria: "Toggle fullscreen"  # TODO translate
-deck.fullscreen_exit_title: "Exit fullscreen view (Esc)"  # TODO translate
-deck.fullscreen_mobile_title: "Toggle fullscreen view for mobile, iPad, or projector (shortcut: F)"  # TODO translate
-deck.fullscreen_mobile_aria: "Toggle fullscreen view"  # TODO translate
-deck.presenter_title: "Open speaker / presenter view in a second window (shortcut: S)"  # TODO translate
-deck.presenter_aria: "Presenter view"  # TODO translate
+deck.home_title: "الصفحة الرئيسية لكتاب Dive into Deep Learning"
+deck.book_chapter: "صفحة الكتاب"
+deck.fullscreen: "ملء الشاشة"
+deck.fullscreen_title: "تبديل عرض ملء الشاشة (الاختصار: F)"
+deck.fullscreen_aria: "تبديل ملء الشاشة"
+deck.fullscreen_exit_title: "الخروج من عرض ملء الشاشة (Esc)"
+deck.fullscreen_mobile_title: "تبديل عرض ملء الشاشة للهاتف المحمول أو iPad أو جهاز العرض (الاختصار: F)"
+deck.fullscreen_mobile_aria: "تبديل عرض ملء الشاشة"
+deck.presenter_title: "افتح عرض المقدم في نافذة ثانية (الاختصار: S)"
+deck.presenter_aria: "عرض المقدم"
 # The tags on code cells and their outputs (web decks).
-slides.code_label: "In"  # TODO translate
-slides.output_label: "Out"  # TODO translate
+slides.code_label: "المدخلات"
+slides.output_label: "المخرجات"
 # PowerPoint / Beamer: cover line, footer, LaTeX-bundle README.
-slides.cover: "{book}  ·  {sec}"  # TODO translate
-slides.footer: "{sec} {title}  ·  {host}"  # TODO translate
-slides.beamer_readme: |2  # TODO translate
-  {title} ({sec}), {book}, https://{host}
-  Beamer source of the slide deck; builds with XeLaTeX (TeX Live 2022 or later):
+slides.cover: "{book}  ·  {sec}"
+slides.footer: "{sec} {title}  ·  {host}"
+slides.beamer_readme: |2
+  {title} ({sec})، من كتاب {book}، على الموقع https://{host}
+  الشيفرة المصدرية لعرض الشرائح بصيغة Beamer، وتُبنى بمحرك XeLaTeX (مع توزيعة TeX Live 2022 أو أحدث):
 
       xelatex {stem}.tex
 
-  Files: {stem}.tex (the deck), d2l-beamer.tex (the D2L theme), sizes.tex
-  (per-frame font sizes fitted so no frame overflows), figures/, d2l-logo.png.
-  Fonts: Source Sans 3 and Inconsolata if installed (free from Google Fonts),
-  else TeX Live's Source Sans Pro and Inconsolata (zi4), else the defaults.
-  To reuse a frame in your own Beamer deck, copy it together with the
-  \input{d2l-beamer} preamble lines; \dtlstart/\dtlend only set its size.
+  الملفات: الملف {stem}.tex (عرض الشرائح) والملف d2l-beamer.tex (سمة D2L)
+  والملف sizes.tex (أحجام الخطوط لكل إطار، مضبوطة بحيث لا يفيض أي إطار)
+  والمجلد figures/ والملف d2l-logo.png.
+  الخطوط: خطا Source Sans 3 و Inconsolata إن كانا مثبتين (وهما مجانيان من Google Fonts)،
+  وإلا فخطا Source Sans Pro و Inconsolata (zi4) من TeX Live، وإلا فالخطوط الافتراضية.
+  لإعادة استخدام إطار في عرض Beamer خاص بك انسخه مع أسطر الديباجة التي تحوي
+  الأمر \input{d2l-beamer}؛ أما الأمران \dtlstart و \dtlend فلا يضبطان إلا حجمه.
 
 # ── Slides landing page (tools/build_slides_index.py) ────────────────────────
-slides_index.title: "Slides"  # TODO translate
-slides_index.page_title: "Slides – {book}"  # TODO translate
-slides_index.lead: "Each section of the book comes with a slide deck for lectures and self-study, {n} decks in all. A deck runs in the browser with the code and outputs of the framework you choose below. You can also download it as a PDF, as an editable PowerPoint file, or as Beamer LaTeX source to adapt for your own course."  # TODO translate
-slides_index.framework: "Framework"  # TODO translate
-slides_index.parts: "Parts"  # TODO translate
-slides_index.chapter_overview: "Chapter overview"  # TODO translate
-slides_index.read_chapter: "Read this chapter in the book"  # TODO translate
-slides_index.read_section: "Read this section in the book"  # TODO translate
-slides_index.pdf: "PDF"  # TODO translate
-slides_index.pptx: "PPTX"  # TODO translate
-slides_index.latex: "LaTeX"  # TODO translate
-slides_index.pdf_title: "Open this deck as a PDF"  # TODO translate
-slides_index.pptx_title: "Download this deck as an editable PowerPoint file"  # TODO translate
-slides_index.latex_title: "Download the Beamer LaTeX source of this deck (zip)"  # TODO translate
-slides_index.chapter: "Chapter {n}"  # TODO translate
-slides_index.chapters: "Chapters {first}&ndash;{last}"  # TODO translate
-slides_index.decks.one: "{n} deck"  # TODO translate
-slides_index.decks.other: "{n} decks"  # TODO translate
-slides_index.all_frameworks: "All four frameworks"  # TODO translate
-slides_index.only: "{list} only"  # TODO translate
-slides_index.list_and: "{head} and {last}"  # TODO translate
-slides_index.list_sep: ", "  # TODO translate
-slides_index.part_fallback: "This part has no {fw} decks; its decks open in {first}."  # TODO translate
+slides_index.title: "الشرائح"
+slides_index.page_title: "شرائح كتاب {book}"
+slides_index.lead: "يرافق كل قسم من أقسام الكتاب عرض شرائح للمحاضرات والتعلم الذاتي، ومجموع العروض {n}. يعمل كل عرض في المتصفح بشيفرة إطار العمل المختار أدناه ومخرجاته. ويمكن أيضًا تنزيله بصيغة PDF أو في ملف PowerPoint قابل للتعديل أو بشيفرته المصدرية بصيغة Beamer LaTeX لتكييفه مع مقررك."
+slides_index.framework: "إطار العمل"
+slides_index.parts: "الأجزاء"
+slides_index.chapter_overview: "نظرة عامة على الفصل"
+slides_index.read_chapter: "اقرأ هذا الفصل في الكتاب"
+slides_index.read_section: "اقرأ هذا القسم في الكتاب"
+slides_index.pdf: "PDF"
+slides_index.pptx: "PPTX"
+slides_index.latex: "LaTeX"
+slides_index.pdf_title: "افتح هذا العرض بصيغة PDF"
+slides_index.pptx_title: "نزّل هذا العرض في ملف PowerPoint قابل للتعديل"
+slides_index.latex_title: "نزّل الشيفرة المصدرية لهذا العرض بصيغة Beamer LaTeX (ملف zip)"
+slides_index.chapter: "الفصل {n}"
+slides_index.chapters: "الفصول من {first} إلى {last}"
+slides_index.decks.one: "عدد العروض: {n}"
+slides_index.decks.other: "عدد العروض: {n}"
+slides_index.all_frameworks: "متاحة في أطر العمل الأربعة كلها"
+slides_index.only: "متاحة في {list} فقط"
+slides_index.list_and: "{head} و {last}"
+slides_index.list_sep: ", "
+slides_index.part_fallback: "لا توجد في هذا الجزء عروض بنسخة {fw}، لذا تُفتح عروضه بنسخة {first}."
 
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
-pdf.subtitle: "{fw} Edition"  # TODO translate
-pdf.blurb: "An interactive deep learning book with code, math, and discussions."  # TODO translate
-pdf.references: "References"  # TODO translate
-pdf.chapter: "Chapter"  # TODO translate
-pdf.section: "Section"  # TODO translate
-pdf.online_appendix: "the online appendix \"{title}\""  # TODO translate
+pdf.subtitle: "نسخة {fw}"
+pdf.blurb: "كتاب تفاعلي في التعلم العميق مع الشيفرة والرياضيات والنقاشات."
+pdf.references: "المراجع"
+pdf.chapter: "الفصل"
+pdf.section: "القسم"
+pdf.online_appendix: "الملحق الإلكتروني “{title}”"
 # The back of the cover; {book} comes in italics.
-pdf.version: "{book}, version {date}."  # TODO translate
+pdf.version: "كتاب {book}، الإصدار {date}."
 
 # ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
-notebooks.readme: |2  # TODO translate
-  # {book} — {fw} notebooks
+notebooks.readme: |2
+  # دفاتر {fw} لكتاب {book}
 
-  These are the executed {fw} notebooks from the book. Computed outputs and the
-  figures referenced by the notebooks are included. The matching `d2l` source and
-  pinned environments are included as well.
+  تضم هذه الرزمة دفاتر {fw} المنفذة من الكتاب، ومعها المخرجات المحسوبة والأشكال
+  التي تشير إليها الدفاتر. وتضم كذلك الشيفرة المصدرية المطابقة لمكتبة `d2l`
+  وملفات البيئات محددة الإصدارات.
 
-  The latest source is at <https://github.com/smolix/d2l-neu>.
+  تتوفر أحدث نسخة من الشيفرة المصدرية في <https://github.com/smolix/d2l-neu>.
 
-  ## CPU setup (recommended first)
+  ## إعداد بيئة CPU (يوصى بالبدء بها)
 
-  Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
+  ثبّت أداة [uv](https://docs.astral.sh/uv/getting-started/installation/) ثم نفذ:
 
       uv venv --python 3.12
       uv pip sync pylock.cpu.toml
       uv run --no-sync jupyter lab
 
-  {cpu_note}## NVIDIA GPU setup
+  {cpu_note}## إعداد بيئة GPU من NVIDIA
 
-  On Linux/x86-64 with a compatible NVIDIA driver, replace the CPU lock above:
+  في نظام Linux/x86-64 المزود ببرنامج تشغيل NVIDIA متوافق استخدم ما يلي مكان ملف
+  قفل CPU السابق:
 
       uv pip sync pylock.gpu.toml
       uv run --no-sync jupyter lab
 
-  The GPU lock is framework-specific; check that `nvidia-smi` works before using
-  it. The notebooks import the backend as, e.g.:
+  يختلف ملف قفل GPU من إطار عمل إلى آخر؛ تحقق من أن الأمر `nvidia-smi` يعمل قبل
+  استخدامه. تستورد الدفاتر الواجهة الخلفية على هذا النحو مثلًا:
 
       from d2l import {mod} as d2l
 
-  Notebook outputs can be read offline. Executing notebooks that use datasets or
-  pretrained models downloads those assets on first use and therefore needs an
-  internet connection and additional disk space.
-notebooks.cpu_note_pytorch: |2+  # TODO translate
-  The Language Models chapters (`chapter_lm-*`) need Transformers and the OpenAI client
-  on top of PyTorch: for them use `pylock.lm-cpu.toml` (or `pylock.lm-gpu.toml`)
-  in a separate venv, e.g. `uv venv --python 3.12 .venv-lm`, then
-  `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
+  يمكن قراءة مخرجات الدفاتر دون اتصال. أما تنفيذ الدفاتر التي تستخدم مجموعات بيانات
+  أو نماذج مدرَّبة مسبقًا فينزّل هذه الملفات عند أول استخدام، ولذلك يحتاج إلى اتصال
+  بالإنترنت ومساحة إضافية على القرص.
+notebooks.cpu_note_pytorch: |2+
+  تحتاج فصول النماذج اللغوية (`chapter_lm-*`) إلى مكتبة Transformers وعميل OpenAI
+  فوق مكتبة PyTorch: استخدم لها الملف `pylock.lm-cpu.toml` (أو `pylock.lm-gpu.toml`)
+  في بيئة افتراضية منفصلة، مثلًا بالأمر `uv venv --python 3.12 .venv-lm` ثم
+  الأمر `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
 
-
-notebooks.cpu_note_mxnet: |2+  # TODO translate
-  On Apple Silicon, use `pylock.cpu-macos.toml` instead of `pylock.cpu.toml`.
+notebooks.cpu_note_mxnet: |2+
+  على أجهزة Apple Silicon استخدم الملف `pylock.cpu-macos.toml` بدلًا من `pylock.cpu.toml`.
 
 # Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
 # the placeholder pages of chapters outside the translation scope and the "(English)" marker.
-l10n.english_marker: "(English)"  # TODO translate
-l10n.chapter_not_translated: "This chapter has not been translated yet. It is available in English:"  # TODO translate
-l10n.part_not_translated: "This part has not been translated yet. Its chapters are available in English:"  # TODO translate
+l10n.english_marker: "(بالإنجليزية)"
+l10n.chapter_not_translated: "لم يُترجم هذا الفصل بعد. وهو متاح بالإنجليزية:"
+l10n.part_not_translated: "لم يُترجم هذا الجزء بعد. وفصوله متاحة بالإنجليزية:"
+
+# Quarto language overrides (keys of Quarto share/language/_language.yml)
+quarto.crossref-ch-prefix: "الفصل"
+quarto.crossref-sec-prefix: "القسم"
+quarto.crossref-fig-title: "الشكل"
+quarto.crossref-fig-prefix: "الشكل"
+quarto.crossref-tbl-title: "الجدول"
+quarto.crossref-tbl-prefix: "الجدول"
+quarto.crossref-eq-prefix: "المعادلة"
+quarto.crossref-apx-prefix: "الملحق"
+quarto.section-title-references: "المراجع"
 
 # Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
 # writes word + number ("Section 2.1.3"); a language that puts the word after or
@@ -242,3 +254,5 @@ l10n.part_not_translated: "This part has not been translated yet. Its chapters a
 #   ko  xref.sec: "{n}절"     xref.ch: "{n}장"
 # Unset: Quarto's form. Applied to the HTML book, search, the PDFs and the
 # links to English chapters; slides keep their "§9.3".
+xref.sec: "القسم {n}"
+xref.ch: "الفصل {n}"
