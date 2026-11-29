@@ -607,20 +607,20 @@ def live_pages() -> dict:
 
 
 def menu_order(name: str, code: str = '') -> tuple:
-    """Sort key of a menu entry: English first, then the name as shown,
-    without accents and case, so the Latin-script names come next in
-    alphabetical order (Tiếng Việt before Türkçe) and the other scripts
-    follow by code point."""
+    """Sort key of a menu entry: English first, then alphabetically by the
+    language code, which every entry shows first ("de · Deutsch"), so the
+    order reads as alphabetical whatever script the names are in. Entries
+    without a code sort by their name, without accents and case."""
     folded = unicodedata.normalize('NFKD', name)
-    bare = ''.join(c for c in folded if not unicodedata.combining(c))
-    return (code != 'en', unicodedata.normalize('NFC', bare).casefold())   # NFC rejoins Hangul
+    bare = unicodedata.normalize('NFC', ''.join(c for c in folded if not unicodedata.combining(c)))
+    return (code != 'en', code.casefold() if code else bare.casefold(), bare.casefold())
 
 
 def menu_data(include_unpublished=False) -> dict:
     """languages.json: the language list from languages.yml, keeping each
     language's `pages` from the published file (a language without a list
     links to its home page). Each group (current languages, old editions)
-    keeps English first and sorts the rest by the name it shows (`menu_order`)."""
+    keeps English first and sorts the rest by language code (`menu_order`)."""
     data = config.load_languages()
     pages = live_pages()
     langs = []

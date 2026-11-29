@@ -210,15 +210,14 @@ class TestStringsMenu(TempRepo):
         self.assertEqual(len(menu_data(include_unpublished=True)['languages']), 3)
 
     def test_menu_order(self):
-        names = ['English', '中文', '日本語', '한국어', 'Português', 'Deutsch',
-                 'Türkçe', 'Tiếng Việt', 'العربية', 'Ελληνικά', 'Español']
-        self.assertEqual(sorted(names, key=menu_order),
-                         ['Deutsch', 'English', 'Español', 'Português', 'Tiếng Việt',
-                          'Türkçe', 'Ελληνικά', 'العربية', '中文', '日本語', '한국어'])
-        codes = {'English': 'en', 'Deutsch': 'de', '中文': 'zh', 'Español': 'es'}
-        self.assertEqual(sorted(codes, key=lambda n: menu_order(n, codes[n])),
-                         ['English', 'Deutsch', 'Español', '中文'])
-
+        codes = {'English': 'en', '中文': 'zh', '日本語': 'ja', '한국어': 'ko', 'Português': 'pt',
+                 'Deutsch': 'de', 'Türkçe': 'tr', 'Tiếng Việt': 'vi', 'العربية': 'ar',
+                 'Українська': 'uk', 'Español': 'es'}
+        self.assertEqual([codes[n] for n in sorted(codes, key=lambda n: menu_order(n, codes[n]))],
+                         ['en', 'ar', 'de', 'es', 'ja', 'ko', 'pt', 'tr', 'uk', 'vi', 'zh'])
+        # entries without a code (old editions may lack one) sort by name
+        self.assertEqual(sorted(['Türkçe', 'Deutsch', 'Tiếng Việt'], key=menu_order),
+                         ['Deutsch', 'Tiếng Việt', 'Türkçe'])
 
 if __name__ == '__main__':
     unittest.main()
