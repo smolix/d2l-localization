@@ -5,199 +5,422 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 ## Lexicon
 
 <!-- l10n:lexicon -->
+- 0–1 error → похибка 0–1
+- absolute error → абсолютна похибка
+- absolute homogeneity → абсолютна однорідність
 - action space → простір дій
+- adjoint (reverse-mode automatic differentiation) → спряжена змінна — Похідна виходу за значенням відповідного вузла графа обчислень.
 - Advanced (part title) → Поглиблені теми
 - advantage function (reinforcement learning) → функція переваги
+- affine line / line model (regression with intercept) → афінна модель — Модель прямої з вільним членом.
+- affine map → афінне відображення — Зокрема, для відображень між просторами різної розмірності.
 - agentic AI → агентний ШІ
 - alignment (language model behavior) → узгодження з намірами людини
+- allocation (memory) → виділення пам’яті
 - antiderivative → первісна
 - architecture design space → простір проєктування архітектур — Сімейство архітектур, задане набором допустимих варіантів проєктування.
+- array (data structure) → масив
+- asymptotic consistency (estimator property) → асимптотична спроможність
 - asymptotic upper bound → асимптотична верхня межа
 - attention scoring function → функція оцінювання в механізмі уваги
 - Attic (part title) → Архів
 - audio sample → відлік аудіосигналу — Окреме значення оцифрованого сигналу.
+- augmented assignment → комбіноване присвоєння
 - autograd (differentiation mechanism) → механізм autograd
 - automatic speech recognition / ASR → автоматичне розпізнавання мовлення
+- autoregressive language model → авторегресійна мовна модель
 - autoregressive language modeling → авторегресійне мовне моделювання
+- axis (array or tensor) → вісь
 - backend (framework-specific implementation) → реалізація для вибраного фреймворку — Стосується реалізації супровідної бібліотеки `d2l`.
+- backward sweep → зворотний прохід
+- bandwidth (memory) → пропускна здатність пам’яті
 - base model → базова модель
+- base rate → базова частота — Частота події або стану в популяції до врахування нових даних.
 - Basics (part title) → Основи
+- Bayes' rule → теорема Баєса — Та сама формула, що й Bayes' theorem.
 - benchmark (standardized evaluation) → контрольний тест
+- Bessel's correction → поправка Бесселя
+- bias (coin) → несиметричність монети — Імовірності випадання герба й решки різні.
 - bitter lesson (Rich Sutton) → гіркий урок
+- Boolean mask → булева маска
+- bootstrap target (reinforcement learning) → цільове значення на основі наявної оцінки — ціль, обчислена з наявної оцінки самої моделі
+- buffer donation → передавання буфера для повторного використання — У JAX виклик може дозволити компілятору використати буфер вхідного аргументу для результату.
 - business logic → бізнес-логіка
+- cache miss → промах кешу
 - calculus → математичний аналіз
 - calibrated confidence → калібрована впевненість
+- calibrated prediction → каліброване передбачення
 - cardinality → потужність
+- catastrophic cancellation → катастрофічна втрата значущих цифр
+- categorical feature → категоріальна ознака — Ознака зі значеннями з множини категорій.
+- categorical text field → категоріальне текстове поле
+- category vocabulary → словник категорій — Перелік категорій, визначений за навчальною вибіркою.
+- Cauchy–Schwarz inequality → нерівність Коші — Шварца
 - cell (notebook) → комірка
 - censored feedback → цензурований зворотний зв’язок
+- centering (subtracting a mean) → центрування
+- central difference → центральна різниця
+- chain rule (probability) → ланцюгове правило — Послідовне застосування правила добутку.
+- Chebyshev's inequality → нерівність Чебишова
 - classifier → класифікатор
+- closed form → замкнена форма
 - cloud instance → хмарний екземпляр
 - clustering → кластеризація
 - column vector → вектор-стовпець
+- common cause → спільна причина
+- common effect → спільний наслідок
+- complement rule → правило доповнення
 - computation graph → граф обчислень
 - conditional probability distribution → умовний розподіл імовірностей
+- conditioning (probability) → урахування умови — У формулюваннях із заданою подією вживати «за умови».
 - conditioning signal → сигнал, що задає умову
 - conditioning variable → змінна, що задає умову
+- confidence band → довірча смуга
+- contiguous (memory layout) → з неперервним розміщенням у пам’яті — Елементи займають одну ділянку пам’яті без проміжків.
+- contiguous buffer → неперервний буфер
+- continuous feature → неперервна ознака — Для дискретної ознаки, яку обробляють так само, уточнюємо «обробляється як неперервна ознака».
+- control flow → потік керування
 - controller (vehicle motion) → контролер
 - convolutional network → згорткова мережа
 - corner case → граничний випадок
 - corruption process (diffusion models) → процес спотворення
+- countable additivity → зліченна адитивність
 - covariate → коваріата
 - CPU → центральний процесор
 - credit assignment (reinforcement learning) → визначення внеску дій
 - data curation → добір і підготовка даних
+- data leakage → витік даних — Використання інформації, яка мала лишатися недоступною на відповідному етапі навчання або оцінювання.
+- Data Manipulation (section title) → Операції з даними
 - data point → точка даних
+- data preprocessing / preprocessing (data) → попередня обробка даних
+- data type / dtype → тип даних
 - datum (one element of a dataset) → елемент набору даних
 - decision threshold → поріг ухвалення рішення
 - decision tree → дерево рішень
 - deep learning → глибоке навчання
+- define-by-run tracing → трасування під час виконання — запис операцій, які фактично виконано на заданому вході
+- deletion (missing-data treatment) → вилучення — Відкидання рядків або стовпців із пропусками.
 - delta rule / delta update rule → дельта-правило оновлення
 - denoising network → мережа усунення шуму
 - dense transformer → щільний трансформер
 - design matrix → матриця плану
+- detaching / detach (computational graph) → від’єднання / від’єднати — Розрив зв’язку з попередніми обчисленнями для зворотного проходу.
 - deterministic policy → детермінована стратегія
+- difference quotient → різницеве відношення
+- differential calculus → диференціальне числення
 - differential entropy → диференціальна ентропія
 - dimensionality → розмірність
+- directed acyclic graph / DAG → орієнтований ациклічний граф
 - discounted return (reinforcement learning) → дисконтована накопичена винагорода
 - distributed training → розподілене навчання
 - Dive into Deep Learning (book title) → Занурення в глибоке навчання
 - divergence (comparing distributions) → дивергенція
 - divergence (vector field) → дивергенція
+- docstring → рядок документації
+- dominant eigenvector → домінантний власний вектор
+- downcast (numeric type) → зменшення розрядності — Перетворення до числового типу з меншою кількістю бітів, наприклад із float64 на float32.
+- dummy variable encoding → кодування фіктивними змінними
+- eager mode / eager execution → режим негайного виконання
+- elementwise → поелементний — При дієслові «поелементно».
 - elementwise nonlinearity → поелементне нелінійне перетворення
+- empirical frequency → емпірична частота
 - empirical loss → емпіричні втрати
 - end-to-end → наскрізний
 - envelope (family of curves) → обвідна
 - epsilon-greedy action selection → ε-жадібний вибір дій
+- equally weighted portfolio → портфель з однаковими вагами
+- error bar (numerical bound) → межа похибки
 - error rate (classification) → частка помилкових передбачень
+- estimation error → похибка оцінювання
+- estimator → оцінка — Статистика як функція вибірки. За потреби відрізнити її від отриманого значення можна уточнити «оцінювальна статистика».
+- evidence (Bayes' theorem) → маргінальна ймовірність даних — Нормувальний знаменник у формулі Баєса.
 - example (one element of a dataset) → приклад
+- execution trace / executed trace (automatic differentiation) → траса виконання — запис послідовності фактично виконаних операцій
 - expected loss → очікувані втрати
+- expected return (finance) → очікувана дохідність — Математичне сподівання дохідності.
+- explaining away → конкуренція пояснень — За відомого спільного наслідку підтвердження однієї причини послаблює підстави припускати іншу.
 - exploitation (reinforcement learning) → використання відомого
+- exponent (floating-point representation) → порядок — «Поле порядку» для поля двійкового подання числа, що містить закодоване значення порядку.
 - exponential function → експоненціальна функція
+- exponential rule (differentiation) → правило диференціювання експоненціальної функції
 - expressive (model) → з великою виражальною здатністю
+- fair coin → симетрична монета — Герб і решка рівноймовірні.
+- false-negative rate → частка хибнонегативних результатів — Частка негативних результатів серед випадків зі станом, який має виявити тест.
+- false-positive rate / FPR → частка хибнопозитивних результатів — Частка позитивних результатів серед випадків без стану, який має виявити тест.
 - feature engineering → конструювання ознак
 - feature extractor → засіб виділення ознак
+- feature space → простір ознак
 - feedback loop → петля зворотного зв’язку
 - feedthrough (coefficient in a state space model) → коефіцієнт прямої передачі
 - feedthrough term / skip term (additive term in a state space model) → доданок прямої передачі
 - few-step distillation → дистиляція з малою кількістю кроків
+- first-order linear approximation → лінійне наближення першого порядку
+- flatten (array or tensor axes) → розгортати — Уточнюємо форму результату, наприклад «розгортати в рядок».
+- floating-point operation / FLOP → операція з рухомою комою
 - flow (generative modeling) → потік
 - flow model / flow-based generative model → потокова модель — Use «потокова генеративна модель» where the English explicitly says generative.
+- forward difference → права різниця — однобічна скінченна різниця з приростом аргументу.
 - foundation model → фундаментальна модель
 - fully connected network → повнозв’язна мережа
+- functional update (immutable data) → функціональне оновлення
+- fusion (compiler optimization) → об’єднання операцій — Компілятор може об’єднати кілька операцій в одне обчислювальне ядро.
 - gated recurrence → рекурентний механізм із вентилями
+- gather (tensor indexing) → вибірка за індексами
+- gating (neural network mechanism) → вентильний механізм
 - generalization bound → межа узагальнення
 - generative adversarial network / GAN → генеративна змагальна мережа
 - generative modeling → генеративне моделювання
 - generative sampler → алгоритм генерації зразків
+- global norm → глобальна норма
+- GPU Tensor Cores → тензорні ядра графічного процесора
+- gradient buffer → буфер градієнта — пам’ять для запису або накопичення градієнта
+- gradient checking → перевірка градієнтів
+- gradient tape → стрічка градієнтів — запис операцій для подальшого зворотного проходу
+- gradient tracking → відстеження градієнтів — запис операцій, потрібних для обчислення градієнтів
 - graphical model → графічна модель
 - grayscale (image) → у градаціях сірого
+- half-open slice → напіввідкритий зріз
 - hard label (classification) → жорстка мітка
 - hardware acceleration → апаратне прискорення
 - heuristic → евристика
+- high cardinality (categorical data) → велика кількість категорій — Властивість ознаки з великою кількістю різних категорій.
+- high-bandwidth memory / HBM → пам’ять із високою пропускною здатністю
 - high-capacity model → модель великої місткості
 - hosted notebook → блокнот на віддаленому сервері
 - Image Models (part title) → Моделі зображень
+- immutable → незмінний
 - implicit signal (recommender systems) → неявний сигнал
+- imputation → заповнення пропусків — Підстановка оцінок замість пропущених значень.
+- impute (missing data) → заповнювати пропуски
+- in place / in-place (operation or update) → на місці — Операція змінює наявний об’єкт.
+- inclusion–exclusion formula → формула включень і виключень
+- indexing (array or tensor) → індексування
+- indicator (random variable) → індикатор
 - indicator function → функція-індикатор
+- indicator of a Bernoulli trial / Bernoulli indicator → індикатор Бернуллі
 - inference (model execution) → інференс
 - input projection (state space models) → проєкція входу
 - instance (one element of a dataset) → екземпляр
+- integer index tensor → тензор цілих індексів
+- integral calculus → інтегральне числення
 - interpretability → інтерпретованість
 - intersection (sets) → перетин
 - Introduction (chapter title) → Вступ
 - inverse (matrix) → обернена матриця
+- investment return (gross payoff multiple) → множник повернення інвестиції — Відношення отриманої суми до вкладеної.
+- Jacobian–vector product / JVP → добуток матриці Якобі на вектор
+- kernel (compiled numerical operation) → обчислювальне ядро
 - kernel method → ядровий метод — Метод на основі ядрової функції, як-от метод опорних векторів.
 - Kullback–Leibler divergence / KL divergence → дивергенція Кульбака — Лейблера
 - Language Models (part title) → Мовні моделі
 - Laplacian → лапласіан
 - latent noise variable → латентна змінна шуму
 - latent state → латентний стан
+- law of cosines → теорема косинусів
+- leaf tensor → листовий тензор — Тензор у листі графа обчислень.
 - learning algorithm → алгоритм навчання
+- level curve → лінія рівня
+- level set → множина рівня
+- likelihood (ordinary probability of outcomes) → ймовірність — Для функції від параметра за фіксованих даних уживати «правдоподібність».
+- linear form → лінійна форма
 - linear model → лінійна модель
+- linearly separable → лінійно роздільний
+- local linear approximation → локальне лінійне наближення
 - lock file (package dependencies) → файл із фіксованими версіями залежностей
 - log loss / log-loss → логарифмічні втрати
 - log-density ratio → логарифм відношення густин
+- lookup table → таблиця підстановки
+- machine epsilon → машинний епсилон
 - machine learning → машинне навчання
+- Manhattan distance → мангеттенська відстань
 - marginal density → маргінальна густина
+- marginal independence → маргінальна незалежність
+- marginalization → маргіналізація
 - Markov transition kernel → марковське ядро переходу
+- Markowitz portfolio → портфель Марковіца
+- master weights (mixed-precision training) → основні ваги
 - Mathematics for Deep Learning (part title) → Математика для глибокого навчання
+- matrix calculus → матричне числення
+- matrix calculus identity → тотожність матричного числення
+- matrix–matrix product / matrix product → матричний добуток
+- matrix–vector product → добуток матриці на вектор
+- maximum a posteriori estimation / MAP estimation → оцінювання за максимумом апостеріорної ймовірності
+- maximum likelihood estimate / MLE → оцінка максимальної правдоподібності
+- memory aliasing → спільне використання пам’яті — Кілька об’єктів посилаються на ту саму ділянку пам’яті.
+- metadata header → заголовок із метаданими
+- micro-batch → мікропакет — частина пакета, яку обробляють окремо під час накопичення градієнтів
+- micro-batching → формування мікропакетів
+- missing completely at random / MCAR → цілком випадкові пропуски — Імовірність пропуску не залежить від спостережених або пропущених значень.
+- missing value → пропущене значення — Окреме відсутнє значення в таблиці.
+- missingness indicator → індикатор пропусків — Двійкова ознака, що позначає, де значення було пропущено.
 - model family → сімейство моделей
 - Moore–Penrose pseudoinverse → псевдообернена матриця Мура — Пенроуза
 - motion planner → планувальник руху
+- multinomial distribution → мультиноміальний розподіл
+- multivariable calculus → математичний аналіз функцій багатьох змінних
+- mutable → змінюваний
+- mutually exclusive events → несумісні події
 - natural language processing / NLP → обробка природної мови
 - natural logarithm → натуральний логарифм
 - noising rate (variance-preserving diffusion) → інтенсивність зашумлення
 - nonlinear manifold → нелінійний многовид
+- normalization (probability axiom) → нормування
 - Notation (chapter title) → Позначення
 - numerical computing → чисельні обчислення
+- offset (position in a memory buffer) → зсув
 - online experiment (deployed system) → онлайн-експеримент
 - optimization algorithm → алгоритм оптимізації
 - optimization schedule → графік оптимізації
 - optimizer → оптимізатор
+- order / rank (number of tensor axes) → порядок — «Ранг» можна навести як синонім, коли його подає джерело. Ранг матриці в лінійній алгебрі має інше значення.
+- out-of-place (operation) → зі створенням нового результату — Операція залишає вхідні дані без змін.
 - output (notebook cell) → результат виконання
 - output readout (state space models) → оператор зчитування стану — Формує вихід зі стану.
+- paired comparison → парне порівняння
+- paired evaluation → парне оцінювання
 - pairing objective (GANs) → цільова функція на парах
 - parameterized program → параметризована програма
 - partial observability → часткова спостережуваність
 - Pearson correlation coefficient → коефіцієнт кореляції Пірсона
 - perception network (driver assistance) → мережа сприйняття
+- persistent tape (TensorFlow) → багаторазова стрічка градієнтів — дає змогу обчислювати градієнт кількома викликами для одного запису операцій
 - personalization → персоналізація
+- piecewise linear → кусково-лінійна — про функцію, що є лінійною на кожній окремій ділянці
 - pipeline (processing stages) → конвеєр
+- positional slicing → зріз за позиціями — Вибір за порядковими індексами.
+- positive definiteness (norm axiom) → додатна визначеність
 - post-training → післянавчання
+- posterior (probability of a hypothesis) → апостеріорна ймовірність
 - power law → степенева залежність
+- power rule (differentiation) → правило диференціювання степеневої функції
+- pre-activation (input to the activation function) → значення на вході функції активації
+- precision (numerical representation) → точність
 - predictable scaling → передбачуване масштабування
 - preference (language model alignment) → уподобання
+- Preliminaries (chapter title) → Підготовчі відомості
 - pretrained model → попередньо навчена модель
+- prevalence → поширеність
+- prior (probability of a hypothesis) → апріорна ймовірність
 - PRNG key → ключ генератора псевдовипадкових чисел
+- probability (branch of mathematics) → теорія ймовірностей
+- Probability and Statistics (section title) → Теорія ймовірностей і статистика
 - probability density function / PDF → густина ймовірності
 - probability-flow velocity field → поле швидкості потоку імовірності
 - problem formulation → постановка задачі
+- product rule (differentiation) → правило диференціювання добутку
+- product rule (probability) → правило добутку
 - programming with data → програмування за допомогою даних
+- pseudorandom number generator / PRNG → генератор псевдовипадкових чисел
 - pull request → запит на злиття
+- pure function → чиста функція — функція без побічних ефектів, результат якої визначають її аргументи
 - realness logit (GANs) → логіт належності до класу реальних зразків
+- rebinding / rebind (Python name) → переприв’язування імені — Дієслово «переприв’язувати» або «прив’язувати ім’я до нового об’єкта».
+- reduced axis → вісь редукції
+- reduction (tensor aggregation) → редукція — Агрегування значень уздовж однієї або кількох осей.
+- regularization penalty → штраф регуляризації
+- relational operator → оператор порівняння
+- relative error → відносна похибка
 - relativistic objective (GANs) → релятивістська цільова функція
+- reshape / reshaping (tensor operation) → зміна форми
+- return (stock or portfolio) → дохідність — Фінансовий показник дохідності акції або портфеля.
+- row vector → вектор-рядок
+- row-major order → порядок за рядками — Елементи сусідніх стовпців у межах рядка йдуть один за одним у пам’яті.
+- running frequency → поточна частота
+- sample (set of observations) → вибірка
+- sample median → вибіркова медіана
+- sample space → простір елементарних подій
+- sample standard deviation → вибіркове стандартне відхилення
+- sampling noise → шум, зумовлений формуванням вибірки
+- scale invariance → інваріантність до масштабування
+- scaling (feature values) → масштабування — Зміна масштабу значень ознаки.
+- schema (tabular data) → схема — Структура таблиці, зокрема її стовпці та їхні типи.
+- screening test → скринінговий тест
+- secant line → січна
+- second central moment → другий центральний момент
+- seed (pseudorandom number generator) → початкове значення генератора — Коли з контексту зрозуміло, про який генератор ідеться, можна писати «початкове значення».
 - semi-supervised learning → напівкероване навчання
+- sensitivity (diagnostic test) → чутливість
+- sentinel code → спеціальний код — Значення, яким позначають особливий випадок, наприклад відсутню координату.
 - sequence model → модель послідовностей
 - serving / model serving (inference) → обслуговування запитів до моделі
 - set (mathematics) → множина
 - set difference → різниця множин
+- shear (linear map) → зсув
+- shifted matrix (scalar shift by a multiple of the identity) → матриця зі зсувом
+- significand / mantissa (floating-point representation) → значуща частина / мантиса — «Мантиса» передає назву mantissa із джерела.
 - single-label classification → класифікація з однією міткою
+- singleton axis → вісь довжини 1
+- size (total number of tensor elements) → розмір
+- slice assignment → присвоєння зрізу
+- slicing (array or tensor) → отримання зрізу — У заголовках і назвах операцій коротко «зрізи».
+- slope (of a line or linear piece) → кутовий коефіцієнт — «Нахил» у якісному описі.
+- specificity (diagnostic test) → специфічність
+- spectral theorem → спектральна теорема
 - speech synthesis → синтез мовлення
 - squared-error loss → функція втрат на основі квадрата похибки
+- standardization (feature scaling) → стандартизація — Центрування й масштабування до одиничної дисперсії.
 - state space model → модель простору станів
 - state transition matrix → матриця переходу стану
 - state-value function → функція цінності стану
 - statistical efficiency → статистична ефективність
 - statistical estimation → статистичне оцінювання
 - statistical inference → статистичне висновування
+- steepest ascent → найшвидше зростання
+- steepest descent → найшвидший спуск
 - stochastic policy → стохастична стратегія
+- storage buffer / buffer (tensor data) → буфер даних
+- stride (array or tensor memory layout) → крок — Зсув у буфері даних за збільшення індексу відповідної осі на одиницю.
+- strided slice → зріз із кроком
 - striding (convolution) → застосування кроку згортки
 - subspace estimation → оцінювання підпросторів
+- sum rule (marginalization) → правило суми
 - surrogate loss → сурогатна функція втрат
+- symbolic algebra → символьна алгебра
 - tagging (multi-label classification) → присвоєння міток
+- tail probability → ймовірність у хвості розподілу
+- tangent (forward-mode automatic differentiation) → дотичний вектор
+- tangent line → дотична
+- target (value to predict) → цільове значення — Значення, яке має передбачити модель.
 - target label → цільова мітка
 - TD error / temporal-difference error → похибка часової різниці
+- teacher branch → гілка-вчитель — гілка, яка формує цільові значення для іншої гілки
 - teacher model (distillation) → модель-вчитель
+- tensor library → тензорна бібліотека
 - text-to-speech → синтез мовлення з тексту
 - time series → часовий ряд
 - Tools for Deep Learning (part title) → Інструменти для глибокого навчання
 - top-5 error rate → частка прикладів, у яких правильного класу немає серед п’яти найімовірніших
 - trace norm → норма сліду — Інша назва ядерної норми.
 - training loop → цикл навчання
+- transpose (result of matrix transposition) → транспонована матриця
+- type casting / cast (data type conversion) → приведення типу — У реченні також «привести значення до потрібного типу».
+- type promotion → підвищення типу — Автоматичне приведення операндів або результату до типу, потрібного для операції.
 - unbiased sample (set of observations) → незміщена вибірка
+- unboxed (numerical values) → без об’єктних обгорток
 - union (sets) → об’єднання
+- unit test → модульний тест
 - v-prediction (diffusion models) → передбачення v
+- validation (model evaluation) → валідація
 - value function (minimax GAN game) → функція виграшу
 - variable-length sequence → послідовність змінної довжини
+- vector map → векторне відображення
 - vector-valued function → векторнозначна функція
+- vector–Jacobian product / VJP → добуток вектора на матрицю Якобі — У книжці результат часто подано в транспонованому вигляді.
 - verifier (post-training) → засіб перевірки
+- view (array or tensor sharing storage) → подання
 - virtual environment (Python) → віртуальне середовище
 - vision-language model → зорово-мовна модель
+- VRAM → відеопам’ять
 - wake word → фраза активації — Уживаємо й тоді, коли сигнал складається з одного слова.
 - wake-word detector / wake-word recognizer → розпізнавач фрази активації
+- wall-clock execution time / wall-clock time → фактичний час виконання — Час від початку до завершення операції.
 - weight matrix → матриця ваг
 - weight vector → вектор ваг
 - wheel (Python distribution) → пакет формату wheel
+- wrap-around (integer arithmetic) → циклічний перехід — Перехід через межу діапазону до значення з протилежного кінця діапазону.
 - write strength (delta rule) → коефіцієнт запису
+- z-score → z-оцінка — Відхилення від середнього в одиницях стандартного відхилення.
+- z-score normalization → нормалізація за z-оцінкою — Інша назва стандартизації.
 - zero-centered gradient penalty → штраф за градієнт із центром у нулі
+- zero-copy view → подання без копіювання
 <!-- l10n:lexicon-end -->

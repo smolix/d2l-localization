@@ -54,6 +54,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When an explanation of notation depends on English wording, such as the distinction between *a* and *the*, keep the English examples and give their Ukrainian meanings alongside them.
 - When a caption pairs an input with its derived output, name what was measured when giving a rate or quantity. For an audio recording and its transcript, write «аудіосигнал дискретизовано з частотою 44 100 відліків за секунду».
 - When presenting two implementations of the same component, use «реалізація з нуля» and «стисла реалізація» consistently in prose and headings. The second uses the framework’s high-level API.
+- Start recurring slide titles with «Самоперевірка —» for *Concept Check* and «Підсумки —» for *Summary*. Use «Перевірте своє розуміння» for the *Check Your Understanding* kicker and «Основні висновки» for *Key Takeaways*.
 
 ## Settings and confirmed usage
 
