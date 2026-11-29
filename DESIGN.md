@@ -307,7 +307,26 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    it stood about 8% taller than the Latin text, and decks fitted one size
    step smaller than English (mean frame 8.9 pt against 9.7 pt; 9.65 pt
    scaled). `rtl_pptx` also names the locale's sans as the PowerPoint
-   theme's complex-script font. The table-of-contents heading is
+   theme's complex-script font, and keeps code left to right (d2l-neu PR
+   #361 has the same pass in `tools/rtl.py`): code blocks (Consolas runs only, no
+   bullet) keep their direction even with an Arabic letter in them; inline
+   code in a right-to-left paragraph is wrapped in U+202A LEFT-TO-RIGHT
+   EMBEDDING ... U+202C POP DIRECTIONAL FORMATTING (the classic embedding,
+   which PowerPoint and LibreOffice both honour) and gets Consolas as its
+   complex-script font, since digits and punctuation next to Arabic count
+   as complex script. Before, the bidi algorithm set the numbers of
+   `(256, 1, 28, 28)` in reverse order, moved the `)` of `data.describe()` to the far end and
+   set those digits in the Arabic sans. A list item with no right-to-left
+   letter (inline code or math only) in a body with Arabic text turns too,
+   or its number stood outside the right-to-left list; in an `mc:Fallback`
+   (math as plain text, the copy LibreOffice renders) such a paragraph turns
+   only where its `mc:Choice` counterpart did, so display equations stay.
+   The pass runs after the PowerPoint fit, so the control characters are
+   never measured. The Beamer decks and the book need nothing of the kind:
+   the preamble's `\texttt` (`\foreignlanguage{english}`) already sets
+   inline code left to right (checked from the glyph positions of the
+   pytorch and jax decks of 2026-11-29; in Inconsolata a comma sits mid-cell, so
+   "256, 1" can look like "256 ,1" at a glance). The table-of-contents heading is
    `quarto.toc-title-document` in `ar/strings.yml`.
    The Beamer decks differ from the book in three more settings
    (`beamer_preamble`), because the book's settings stopped about one deck in
