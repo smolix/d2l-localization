@@ -876,6 +876,10 @@ word separates the source's Latin name from its Latin link text.
   link, and the citation is opened so that an Arabic word separates the two
   Latin runs: "[Title](url) (Austin et al., 2025)" → كتاب [Title](url) لمؤلفيه
   Austin et al. (2025); an organization: الصادر عن Hugging Face (2025).
+- **A reading-list link text "Title — Authors (edition, publisher)"** is split:
+  the class noun, the link on the title alone, then the authors and the details
+  outside it: كتاب [Title](url) لمؤلفيه A و B (الطبعة الثانية، Springer); "2nd
+  ed." is written out, and the URL is unchanged.
 - **A Latin name directly before :citet:** gets an Arabic word between them:
   (اختصار *Momentum Orthogonalized by Newton–Schulz*، وقد اقترحه :citet:`…`).
 
@@ -1124,12 +1128,21 @@ Additions to §5.4:
   الأقواس; اشتق is "differentiate", so "derive" → يستخرج; شعاع reads as
   "vector", so a ray → نصف مستقيم, or اتجاه for a direction from a point;
   حقيقي is real-valued, so "true" → الفعلي.
+- **Optimization (math appendix):** الاستقرار is stability (سقف الاستقرار،
+  حافة الاستقرار), so stationarity → الاستقرارية (✗ شرط الاستقرار); حاد is
+  "steep", so "stiff" (high curvature) → صلب (النمط الصلب، الأصلب); الأحدّ is
+  curvature, so a sharper bound or rate → أحكم; the optimum as a point →
+  النقطة المثلى, its value القيمة المثلى (✗ الحل الأمثل); on floating-point
+  pages صيغة is the number format, so a formula → علاقة and the form of an
+  expression → صورة; متحرك is an exponential running average, so a cumulative
+  running mean or maximum → تراكمي; انحراف is a deviation, so numerical drift →
+  انجراف.
 - **A glossary term keeps its spelling** where the chapter marks the same word
   elsewhere: ديناميكيات لانجفان الملدنة beside السلّم الملدَّن.
 - **Agent nouns and passives that read as another word carry their mark**
   (§2): المتعلِّم، المخطِّط، المصمِّم، المقلِّد، المغلِّف، الموجَّه ("directed";
   الموجه is the prompt), يغرّم، لنثبّت ("let us fix"; لنثبت reads "let us
-  prove").
+  prove"), يُحدَّث ("is updated"; ✗ يتحدّث, which means "speaks").
 - **Marks that drafts keep adding** and §2 does not allow: كلًا، أيًا (✗ كلًّا،
   ✗ أيًّا), المكون (✗ المكوّن), وصلة تخط (✗ تخطٍ), دوال (✗ دوالَّ).
 - **Source defects** (a math span cut across a paragraph, "Theorem" on a slide
