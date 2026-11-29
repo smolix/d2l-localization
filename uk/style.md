@@ -75,6 +75,8 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - Use «Практичні застереження» for the *Practical Pitfalls* slide kicker.
 - When a benchmark table combines results from different training budgets, identify the number of training steps for each group and specify which results can be compared directly.
 - For asynchronous accelerator benchmarks, identify what each timer measures. Distinguish the time the CPU spends submitting work, the time the device spends executing it, and the total elapsed time. State where synchronization falls relative to the timed interval when it affects the measurement.
+- Use «Мотивація й інтуїція» for the recurring slide kicker *Motivation & Mental Model*.
+- When a benchmark reports both model-based probabilities and simulated outcomes, name the exact probability and the observed fraction separately. State the episode step limit when it defines the event being measured.
 
 ## Settings and confirmed usage
 
