@@ -323,6 +323,73 @@ def setup_rtl(lang, wt: Path) -> dict | None:
     return cfg
 
 
+# Right-to-left HTML pages and reveal.js decks (rtl.RTL_HTML_CSS,
+# RTL_DECK_CSS; d2l-neu PR #357): for a dir: rtl language whose tag lacks
+# them, hook lines marked RTL_HTML_MARK add the CSS to the tag's
+# i18n._head_extras (the head include of every page) and
+# gen_slides._localized_deck_css. Both check the catalog's dir themselves.
+RTL_HTML_MARK = '# l10n build: RTL HTML'
+RTL_HEAD_ANCHOR = "    if css:\n        out.append('<style>\\n' + '\\n'.join(css) + '\\n</style>')\n"
+RTL_DECK_ANCHOR = "    return '<style>' + ' '.join(rules) + '</style>' if rules else ''\n"
+
+
+def rtl_html_edits() -> list:
+    """[(path, old, new)]: the RTL CSS hooks in the tag's i18n.py and
+    gen_slides.py."""
+    return [('tools/i18n.py', RTL_HEAD_ANCHOR,
+             f"    if cat['dir'] == 'rtl':  {RTL_HTML_MARK}\n"
+             f"        css.append({rtl.RTL_HTML_CSS!r})  {RTL_HTML_MARK}\n" + RTL_HEAD_ANCHOR),
+            ('tools/gen_slides.py', RTL_DECK_ANCHOR,
+             f"    if i18n.setting('dir') == 'rtl':  {RTL_HTML_MARK}\n"
+             f"        rules.append({rtl.RTL_DECK_CSS!r})  {RTL_HTML_MARK}\n" + RTL_DECK_ANCHOR)]
+
+
+def native_rtl_html(wt: Path) -> bool:
+    """The tag's i18n.py writes the right-to-left CSS itself."""
+    i18n_py = wt / 'tools' / 'i18n.py'
+    return i18n_py.exists() and 'RTL_HTML_CSS' in i18n_py.read_text(encoding='utf-8')
+
+
+def setup_rtl_html(lang, wt: Path) -> bool:
+    """Add the RTL CSS hooks for a dir: rtl language (once); False for a
+    left-to-right language or a tag that has the CSS."""
+    if lang.dir != 'rtl' or native_rtl_html(wt):
+        return False
+    scopes.apply_patches(wt, [e for e in rtl_html_edits()
+                              if RTL_HTML_MARK not in (wt / e[0]).read_text(encoding='utf-8')])
+    return True
+
+
+# The HTML references page (references.qmd, tracked) is titled "References" at
+# tags before d2l-neu PR #357, whose i18n render writes the title from
+# pdf.references; so its sidebar entry and <title> stayed English. For such a
+# tag the build writes the language's pdf.references into the worktree's
+# copy (prepare_worktree restores the file before each build).
+REFS_TITLE = '# References {.unnumbered}\n'
+
+
+def native_references(wt: Path) -> bool:
+    i18n_py = wt / 'tools' / 'i18n.py'
+    return i18n_py.exists() and 'def references_page(' in i18n_py.read_text(encoding='utf-8')
+
+
+def setup_references(lang, wt: Path) -> str | None:
+    """Title the worktree's references.qmd with the language's pdf.references;
+    the title, or None (English word, no references.qmd, or a tag that does
+    it itself)."""
+    path, qmd = lang.root / 'strings.yml', wt / 'references.qmd'
+    if not path.exists() or not qmd.exists() or native_references(wt):
+        return None
+    word = scopes._flatten(yaml.safe_load(path.read_text(encoding='utf-8')) or {}).get(
+        'pdf.references')
+    if not isinstance(word, str) or not word.strip() or word.strip() == 'References':
+        return None
+    title = f'# {word.strip()} {{.unnumbered}}\n'
+    if not qmd.read_text(encoding='utf-8').startswith(title):
+        scopes.apply_patches(wt, [('references.qmd', REFS_TITLE, title)])
+    return word.strip()
+
+
 # Quarto's words and the chapter word in the PDFs (labels.py): the build
 # writes .l10n/labels.json and .l10n/labels.py, and these hook lines make the
 # tag's gen_pdf.py pass the PDF _quarto.yml through labels.quarto_yml (after
@@ -419,12 +486,18 @@ def build(lang, rev: str | None = None, html_only=False, workdir=None, target=No
     xr = setup_xref(lang, wt, env)
     rt = setup_rtl(lang, wt)
     lb = setup_labels(lang, wt)
+    rh = setup_rtl_html(lang, wt)
+    refs = setup_references(lang, wt)
     if lb:
         print(f'labels: {len(lb["language"])} Quarto word(s) in the PDF'
               + (f', chapter word {lb["chapter"]!r}' if lb.get('chapter') else ''))
     if rt:
         print(f'rtl: PDFs and Beamer decks with {rt["engine"]} and babel ({rt["babel"]}), '
               f'fonts {rt["rm"]!r} / {rt["sf"]!r}')
+    if rh:
+        print('rtl: page arrows, sidebar chevrons and breadcrumbs in the reading direction')
+    if refs:
+        print(f'references page titled {refs!r}')
     if xr:
         print(f'xref: sections as {xref.fill(xr["templates"].get("sec", "{n}"), "N", " ")!r}, '
               f'chapters as {xref.fill(xr["templates"].get("ch", "{n}"), "N", " ")!r}')

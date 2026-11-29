@@ -255,6 +255,29 @@ class TestPostprocess(unittest.TestCase):
             again = scope.postprocess(None, Path(tmp), prep)            # idempotent
             self.assertEqual((again['markers'], again['noindex'], again['links']), (0, 0, 0))
 
+    def test_part_pdf_links(self):
+        import tempfile
+        card = ('<a class="cover" href="pdf/parts/Dive-into-Deep-Learning-{s}-pytorch.pdf">'
+                '<img src="c.webp"></a><p class="links"><a href="chapter_{s}/index.html">Lesen</a>'
+                ' · <a href="pdf/parts/Dive-into-Deep-Learning-{s}-pytorch.pdf">PDF laden</a></p>')
+        page = card.format(s='basics') + card.format(s='language-models')
+        with tempfile.TemporaryDirectory() as tmp:
+            book = Path(tmp) / '_book'
+            book.mkdir()
+            (book / 'index.html').write_text(page, encoding='utf-8')
+            prep = scope.Prepared([], [], [], [], 0, [], '(Englisch)', ['language-models'])
+            stats = scope.postprocess(None, Path(tmp), prep)
+            self.assertEqual(stats['pdfs'], 2)
+            out = (book / 'index.html').read_text(encoding='utf-8')
+            self.assertEqual(out[:len(card.format(s='basics'))], card.format(s='basics'))
+            url = 'https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-language-models-pytorch.pdf'
+            self.assertIn(f'<a class="cover" href="{url}" hreflang="en"><img', out)
+            self.assertIn(f'<a href="{url}" hreflang="en">PDF laden <span class="'
+                          f'{scope.MARKER_CLASS}"', out)
+            self.assertEqual(out.count('(Englisch)'), 1)
+            self.assertEqual(scope.postprocess(None, Path(tmp), prep)['pdfs'], 0)   # idempotent
+            self.assertEqual((book / 'index.html').read_text(encoding='utf-8'), out)
+
 
 @unittest.skipUnless(have_tag(), f'd2l-neu with tag {TAG} not found')
 class TestScopedTools(TempRepo):

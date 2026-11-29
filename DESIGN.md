@@ -344,7 +344,30 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    the space. Quarto has no language file for some codes (Ukrainian is `ua`
    in Quarto; none for Arabic): such a language sets the `quarto.crossref-*`,
    `section-title-references` and `toc-title-document` keys itself.
-10. **PowerPoint fit for CJK and Arabic script.** The tag's pptx_fit.py
+10. **Right-to-left page chrome and the references page.** Quarto writes
+   `dir="rtl"` and mirrors the layout, but not its directional icons: on
+   ar.d2l.ai the previous/next page links read "previous ←" and "next →",
+   against the reading direction (`ar/style.md` §3.2: arrows point in the
+   reading direction), a collapsed sidebar section's chevron pointed right,
+   and Bootstrap floated the breadcrumb divider to the far end of the item it
+   precedes. `rtl.RTL_HTML_CSS` mirrors the two arrows, turns the collapsed
+   chevron to the left and sets the divider "<" before its item;
+   `rtl.RTL_DECK_CSS` fills the reveal.js decks' progress bar from the right
+   (the decks have no arrow controls; reveal's own `rtl` mode would set the
+   slides in `sans-serif`). Every selector starts with `[dir=rtl]`. For a
+   `dir: rtl` language and a tag without them, `l10n build`
+   (`setup_rtl_html`) adds hook lines marked `# l10n build: RTL HTML` to the
+   tag's `i18n._head_extras` (the head include of every page) and
+   `gen_slides._localized_deck_css`; d2l-neu PR #357 has the same CSS
+   (`i18n.RTL_HTML_CSS`), and a tag with it gets no hooks. The HTML
+   references page (`references.qmd`, tracked, titled "References") gave
+   every language an English sidebar entry and page title; for a tag whose
+   `i18n.py` lacks `references_page` (PR #357 writes the title from
+   `pdf.references` itself), `setup_references` writes the language's
+   `pdf.references` into the worktree's copy. Both change the HTML only (and
+   the deck HTML for the progress bar); the PDFs already took
+   `pdf.references`.
+11. **PowerPoint fit for CJK and Arabic script.** The tag's pptx_fit.py
    measures all text with Carlito, which has no CJK or Arabic glyphs and
    measures them by its `.notdef` box, half the width of a CJK character, so
    Japanese slides ran off the page (6 of 116 slides in a 6-deck sample;
@@ -514,7 +537,10 @@ an error). `check` without `--complete` still checks every translated file.
   `PDF_CHAPTER_FILES` and sets each chapter's counter from `CHAPTER_NUMBERING`,
   so the remaining chapters keep their English numbers (d2l-neu
   build-system.md section 4.1). Part PDFs are built for in-scope parts only
-  (`PDF_PARTS`) and the navbar drops the others. Slides skip out-of-scope
+  (`PDF_PARTS`) and the navbar drops the others; the landing page's card of
+  such a part links its cover and "Download the PDF" to the English part PDF
+  on d2l.ai, the link text followed by the marker (`postprocess`, as for
+  references to out-of-scope pages). Slides skip out-of-scope
   chapters (`SLIDES_FILTER`), and the notebook zips are rewritten without them.
 - The language menu's `pages` list (section 8) is computed from the uploaded
   `_book/`, so it has the placeholder pages and not the skipped section pages.

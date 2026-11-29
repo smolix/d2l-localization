@@ -452,6 +452,28 @@ def quarto_yml(yml: str, dst: Path, overrides: dict | None = None,
     return yml
 
 
+# ── HTML and reveal.js decks ─────────────────────────────────────────
+
+# d2l-neu i18n.RTL_HTML_CSS and RTL_DECK_CSS (PR #357), for tags before them;
+# build.py setup_rtl_html adds them to the tag's _head_extras and
+# _localized_deck_css for a dir: rtl language. Quarto mirrors the page but
+# not its directional icons: the previous/next page arrows pointed against
+# the reading direction ("previous <-", "next ->"), a collapsed sidebar
+# section's chevron pointed right, and the breadcrumb divider floated to the
+# left end of the item it precedes. The decks' progress bar fills from the
+# right. Every selector starts with [dir=rtl].
+RTL_HTML_CSS = (
+    '[dir=rtl] .nav-page .bi-arrow-left-short::before, [dir=rtl] .nav-page .bi-arrow-right-short::before { transform: scaleX(-1); }\n'
+    '[dir=rtl] .sidebar-item .sidebar-item-toggle .bi-chevron-right::before, [dir=rtl] .sidebar-item .sidebar-item-toggle[aria-expanded=false] .bi-chevron-right::before { transform: rotate(180deg); }\n'
+    '[dir=rtl] .sidebar-item .sidebar-item-toggle[aria-expanded=true] .bi-chevron-right::before { transform: rotate(90deg); }\n'
+    '[dir=rtl] .breadcrumb-item + .breadcrumb-item { padding-left: 0; padding-right: var(--bs-breadcrumb-item-padding-x); }\n'
+    '[dir=rtl] .breadcrumb-item + .breadcrumb-item::before { float: right; padding-right: 0; padding-left: var(--bs-breadcrumb-item-padding-x); content: "<"; direction: ltr; unicode-bidi: isolate; }\n'
+    '[dir=rtl] .quarto-page-breadcrumbs .breadcrumb-item, [dir=rtl] .quarto-page-breadcrumbs .breadcrumb-item + .breadcrumb-item { padding-right: 0; padding-left: .33em; }\n'
+    '[dir=rtl] .quarto-page-breadcrumbs .breadcrumb-item::before { padding-right: 0; padding-left: .33em; }'
+)
+RTL_DECK_CSS = '[dir=rtl] .reveal .progress span { transform-origin: 100% 0; }'
+
+
 # ── PowerPoint ───────────────────────────────────────────────────────
 
 RTL_CHARS = re.compile('[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefe]')   # Hebrew, Arabic
