@@ -56,6 +56,8 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When presenting two implementations of the same component, use «реалізація з нуля» and «стисла реалізація» consistently in prose and headings. The second uses the framework’s high-level API.
 - Start recurring slide titles with «Самоперевірка —» for *Concept Check* and «Підсумки —» for *Summary*. Use «Перевірте своє розуміння» for the *Check Your Understanding* kicker and «Основні висновки» for *Key Takeaways*.
 - Use «Підсумки й основні висновки» for the stock slide title *Summary & Key Takeaways*.
+- Use «Самоперевірка» for the *Concept Check* kicker and «Підсумки підрозділу» for the *Section Summary* kicker.
+- When a published test split serves as the validation set in an example, use its published designation in the dataset description and its validation role when reporting results. State both when introducing the reuse.
 
 ## Settings and confirmed usage
 
