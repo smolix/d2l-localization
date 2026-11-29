@@ -380,6 +380,16 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    CJK font. English decks are unchanged byte for byte. Like
    `fonts-emphasis.patch` (d2l-neu #353), the patch is for tags that predate
    the change.
+12. **Wrapped multi-word headings in the `.tex`.** pandoc wraps a long
+   heading over lines (`\chapter*{Список` / `літератури}`), so the tag's
+   literal matches on a localized heading of two or more words fail:
+   `build_part_pdfs.py` could not find the References chapter (the uk part
+   PDFs stopped with `'NoneType' object has no attribute 'group'` in
+   `bibliography()`), and `fix_latex.py`'s references role and its search
+   for the first chapter (where arabic page numbers start) could miss.
+   `fix_tag_tools` applies `tools/l10n/tag-patches/heading-wrap.patch` (the
+   d2l-neu change, PR #357: `fix_latex.heading_re` joins the words with
+   `\s+`) when the tag's fix_latex.py lacks `heading_re`.
 
 `l10n deploy <lang>` uploads to bucket `d2l-<lang>` with the worktree's
 `tools/upload_r2.sh --delete` (keys in `~/.config/cloudflare/d2l-buckets.env`;

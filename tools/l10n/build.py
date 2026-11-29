@@ -138,6 +138,9 @@ def fix_tag_tools(wt: Path):
     fit = wt / 'tools' / 'pptx_fit.py'
     if fit.exists() and 'LINE_WIDE' not in fit.read_text(encoding='utf-8'):
         _apply_tag_patch(wt, PPTX_PATCH)
+    fl = wt / 'tools' / 'fix_latex.py'
+    if fl.exists() and 'def heading_re' not in fl.read_text(encoding='utf-8'):
+        _apply_tag_patch(wt, HEADING_PATCH)
 
 
 # smolix/d2l-neu#353 (021c717b9), the build files only: the fonts.emphasis
@@ -153,6 +156,16 @@ EMPHASIS_PATCH = Path(__file__).with_name('tag-patches') / 'fonts-emphasis.patch
 # fonts are no catalog keys: the fit measures with Noto Sans Arabic and
 # rtl.py's rtl_pptx names the locale's sans in the theme.
 PPTX_PATCH = Path(__file__).with_name('tag-patches') / 'pptx-scripts.patch'
+
+
+# pandoc wraps a long heading in the .tex ("\\chapter*{Список\nлітератури}"),
+# so a localized heading of two or more words is not found by a literal match:
+# build_part_pdfs.py's References lookup (bibliography(), the end of the last
+# part) crashed for uk, and fix_latex.py's references role and the first
+# chapter (arabic page numbers) could miss. The d2l-neu change (PR #357)
+# matches any whitespace between the words (fix_latex.heading_re). Applied to
+# tags whose fix_latex.py predates it (en-2026.11.27).
+HEADING_PATCH = Path(__file__).with_name('tag-patches') / 'heading-wrap.patch'
 
 
 EMPHASIS_ANCHOR = 'fonts.pdf.cjk_mono: null\n'

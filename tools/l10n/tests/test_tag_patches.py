@@ -15,7 +15,7 @@ from . import HAVE_BOOK
 TAG = 'en-2026.11.27'
 FILES = ('i18n/en.yml', 'tools/i18n.py', 'tools/gen_pdf.py',
          'tools/slides_to_beamer.py', 'tools/build_part_pdfs.py', 'tools/pptx_fit.py',
-         'tools/build_date.py')
+         'tools/build_date.py', 'tools/fix_latex.py')
 
 
 def have_tag():
@@ -54,6 +54,27 @@ class TestTagPatches(unittest.TestCase):
             bd = (wt / 'tools/build_date.py').read_text(encoding='utf-8')
             self.assertIn(build.SMALL_NEW, bd)
             self.assertNotIn(build.SMALL_OLD, bd)
+            fl = (wt / 'tools/fix_latex.py').read_text(encoding='utf-8')
+            self.assertEqual(fl.count('def heading_re'), 1)
+            self.assertIn('heading_re(*i18n.variants', parts)
+            self.assertNotIn("re.escape(r) for r in i18n.variants('pdf.references')", parts)
+
+    def test_wrapped_heading_is_found(self):
+        """The patched build_part_pdfs.py finds a references heading that
+        pandoc wrapped onto two lines (uk: "Список літератури")."""
+        import re
+        with tempfile.TemporaryDirectory() as tmp:
+            wt = self.tree(tmp)
+            build.fix_tag_tools(wt)
+            ns = {'re': re}
+            src = (wt / 'tools/fix_latex.py').read_text(encoding='utf-8')
+            start = src.index('def heading_re')
+            exec(src[start:src.index('\n\n\n', start)], ns)
+            pat = (r'\\chapter\*\{(?:' + ns['heading_re']('References', 'Список літератури')
+                   + r')\}.*?\\begin\{CSLReferences\}\{[^}]*\}\{[^}]*\}\n')
+            tex = ('\\chapter*{Список\nлітератури}\\label{x}\n'
+                   '\\begin{CSLReferences}{1}{1}\n')
+            self.assertIsNotNone(re.search(pat, tex, re.S))
 
     def test_strings_see_the_patched_setting(self):
         en = config.show(TAG, 'i18n/en.yml')
