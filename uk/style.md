@@ -84,6 +84,7 @@ Choose by the operation or quantity that the passage describes. The bias termino
 - When reporting distances in a feature space, identify the feature extractor. Use FD and squared MMD when the experiment uses its own feature network in place of Inception. Identify the two real subsets used to compute the reference level.
 - In numerical sampling benchmarks, identify what each budget counts. Distinguish integration steps, evaluations of the field and network forward passes. When classifier-free guidance uses both conditional and unconditional predictions for one field evaluation, count both forward passes in the compute comparison.
 - When comparing time conventions for diffusion and flow matching, identify which endpoint represents data and which represents noise. When reversing the time variable, reverse the sign of the velocity as well.
+- When explaining coding with a model distribution, distinguish the expected code length measured by cross-entropy from the excess over the data entropy measured by KL divergence.
 
 ## Settings and confirmed usage
 

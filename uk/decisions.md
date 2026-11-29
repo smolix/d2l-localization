@@ -500,6 +500,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - compute throughput / GPU throughput (arithmetic operations per unit time) → обчислювальна продуктивність
 - compute-optimal path / compute-optimal ridge → траєкторія оптимумів — З’єднує оптимальні пари кількості параметрів і навчальних токенів для різних обчислювальних бюджетів.
 - compute-optimal split → оптимальний за обчислювальним бюджетом розподіл — Вибір кількості параметрів і навчальних токенів за заданого бюджету.
+- concentration inequality → нерівність концентрації
 - concept shift → зсув концепції
 - condition alignment → відповідність заданій умові — Для міток класу вживаємо «відповідність заданому класу».
 - condition vector (diffusion model) → вектор умови
@@ -549,6 +550,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - continuation probability (Kneser–Ney smoothing) → ймовірність продовження — На нижчих порядках оцінюється за кількістю різних попередників.
 - continuation value (reinforcement learning) → цінність продовження
 - continuing task (reinforcement learning) → задача без завершення — Коли в CartPole часова межа обмежує лише збирання даних, цільову задачу називаємо «задачею без часового обмеження».
+- continuous adjoint sensitivity method → неперервний метод спряжених змінних для обчислення чутливості
 - continuous batching (model serving) → безперервне формування пакетів
 - continuous control → керування з неперервними діями — Скорочено «неперервне керування».
 - continuous feature → неперервна ознака — Для дискретної ознаки, яку обробляють так само, уточнюємо «обробляється як неперервна ознака».
@@ -557,6 +559,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - contraction (of error or displacement) → стягування
 - contraction factor → множник стягування — Як і shrinkage factor. Множник показує, яка частка відхилення лишається після кроку.
 - contrast pattern → контрастна структура — Структура ваг протилежних знаків у сусідніх ділянках зображення.
+- contrastive representation learning → контрастивне навчання подань
 - control as inference → керування як імовірнісне висновування
 - control effort penalty → штраф за керування
 - control flow → потік керування
@@ -841,6 +844,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - eager layer → шар із негайною ініціалізацією
 - eager mode / eager execution → режим негайного виконання
 - Earth Mover's distance → відстань перенесення землі — Інша назва відстані Вассерштейна першого порядку.
+- Eckart–Young low-rank approximation → наближення малого рангу за теоремою Еккарта — Янга
 - edge (graph theory) → ребро
 - edge accelerator → периферійний прискорювач
 - edge detection → виявлення країв — Виявлення меж, на яких різко змінюється яскравість або колір.
@@ -1033,6 +1037,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - flow likelihood (diffusion models) → правдоподібність за потоком — Правдоподібність, обчислена за рівнянням потоку ймовірності.
 - flow model / flow-based generative model → потокова модель — Use «потокова генеративна модель» where the English explicitly says generative.
 - flow-map distillation → дистиляція відображення потоку
+- Fokker–Planck equation → рівняння Фоккера — Планка
 - fold (cross-validation) → частина — Підмножина, яку по черзі відкладають для валідації.
 - fold ensemble / fold ensembling → ансамбль моделей із перехресної перевірки / об’єднання моделей із перехресної перевірки в ансамбль — Поєднання передбачень моделей, навчених у різних раундах перевірки.
 - fold in (functional PRNG) → утворювати похідний ключ за числовим значенням — Детерміноване перетворення ключа за цілим числом, наприклад номером епохи.
@@ -1124,6 +1129,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - geometric grid (RegNet width quantization) → геометрична сітка
 - geometric mean → геометричне середнє
 - geometric prior / spatial prior / spatial inductive bias (vision architecture) → просторове індуктивне упередження — Припущення про просторову структуру, закладені в архітектуру.
+- Gershgorin circle / Gershgorin disc → круг Гершгоріна
 - Gibbs' inequality → нерівність Гіббса
 - glitch token → збійний токен — Відповідне векторне подання майже не оновлювалося під час навчання мовної моделі.
 - global attention → глобальна увага — Повна увага в межах доступного контексту.
@@ -1361,6 +1367,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - iteration complexity → ітераційна складність — Порядок кількості ітерацій, потрібних для досягнення заданої точності.
 - iterative LQR / iLQR → ітеративний LQR
 - iterator (Python) → ітератор
+- Itô stochastic differential equation → стохастичне диференціальне рівняння Іто
+- Itô's lemma → лема Іто
 - Jacobian (determinant in a change of variables) → якобіан
 - Jacobian–vector product / JVP → добуток матриці Якобі на вектор
 - Jensen–Shannon divergence → дивергенція Єнсена — Шеннона
@@ -1373,6 +1381,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Kaiming initialization → ініціалізація Кайміна — Інша назва ініціалізації Хе.
 - Kantorovich potential → потенціал Канторовича
 - Kantorovich–Rubinstein duality → двоїстість Канторовича — Рубінштейна
+- Karush–Kuhn–Tucker optimality conditions / Karush–Kuhn–Tucker conditions / KKT conditions → умови оптимальності Каруша — Куна — Таккера — Скорочено «умови KKT».
 - keep gate (recurrent state) → вентиль збереження — Коефіцієнт при попередньому стані. У minGRU книжка називає його вентилем оновлення.
 - keep-gate initialization → ініціалізація вентилів для збереження стану — Початкове зміщення наближає коефіцієнт збереження попереднього стану до одиниці.
 - kernel (compiled numerical operation) → обчислювальне ядро
@@ -1595,6 +1604,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - majority class → клас більшості
 - Manhattan distance → мангеттенська відстань
 - manifest (checkpoint files) → маніфест — Запис, що визначає узгоджений набір файлів контрольної точки.
+- Marchenko–Pastur law → закон Марченка — Пастура
 - margin classification → класифікація за відступом
 - margin loss → функція втрат за відступом — Для числового значення вживаємо «втрати за відступом».
 - marginal density → маргінальна густина
@@ -1644,6 +1654,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - maximum a posteriori estimation / MAP estimation → оцінювання за максимумом апостеріорної ймовірності
 - maximum likelihood estimate / MLE → оцінка максимальної правдоподібності
 - maximum-entropy inverse reinforcement learning → обернене навчання з підкріпленням за принципом максимальної ентропії
+- maximum-entropy principle → принцип максимальної ентропії
 - maximum-margin separator → роздільна гіперплощина з максимальним відступом
 - mean ablation (head output) → абляція підстановкою середнього — Внесок голови замінюють його середнім за позиціями й послідовностями.
 - mean attention distance → середня відстань уваги
@@ -1851,9 +1862,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - null-text inversion → інверсія з порожнім текстовим запитом
 - number of function evaluations / NFE → кількість обчислень функції — У порівнянні чисельних методів уточнюємо, чи рахуємо обчислення поля, чи виклики мережі.
 - numerical computing → чисельні обчислення
+- numerical differentiation → чисельне диференціювання
 - numerical equivalence → числова еквівалентність
 - numerical error → чисельна похибка
 - numerical format → числовий формат
+- numerical integrator → чисельний метод інтегрування
 - numerical optimization → числова оптимізація
 - numerical tolerance (numerical comparison) → числовий допуск
 - object graph (serialization) → граф об’єктів
@@ -1928,6 +1941,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - out-of-fold encoding → кодування за іншими частинами — Кожну частину кодуємо за статистиками решти частин.
 - out-of-place (operation) → зі створенням нового результату — Операція залишає вхідні дані без змін.
 - out-of-sample evaluation → оцінювання поза навчальною вибіркою
+- out-of-sample generalization → узагальнення поза навчальною вибіркою
 - out-of-vocabulary token / OOV (tokenization) → токен поза словником — Якщо йдеться про властивість входу, вживаємо «поза словником».
 - outer-product memory → пам’ять на основі зовнішніх добутків
 - outer-product state → стан на основі зовнішніх добутків
@@ -1968,6 +1982,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - parameter registration → реєстрація параметрів
 - parameter server → сервер параметрів
 - parameter sharing (model views) → спільне використання параметрів
+- parameter-efficient fine-tuning → донавчання з малою кількістю параметрів, що навчаються
 - parameter-matched (model comparison) → зіставний за кількістю параметрів
 - parameterization → параметризація
 - parameterized program → параметризована програма
@@ -2161,6 +2176,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - probability matching → узгодження ймовірностей
 - probability ratio (policy optimization) → відношення ймовірностей
 - probability simplex → симплекс імовірностей
+- probability space → імовірнісний простір
 - probability transport → перенесення ймовірнісної маси
 - probability-flow velocity field → поле швидкості потоку імовірності
 - probe (Hutchinson trace estimator) → пробний вектор — Випадковий вектор, за яким обчислюють одну оцінку сліду матриці.
@@ -2216,6 +2232,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - query–key normalization / QK-Norm → нормалізація запитів і ключів
 - query–key pair → пара «запит — ключ»
 - quintic polynomial / quintic → многочлен п’ятого степеня
+- Rademacher complexity → складність Радемахера
 - Rademacher vector → вектор Радемахера
 - radial basis function → радіальна базисна функція
 - Radon's theorem → теорема Радона
@@ -2424,6 +2441,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - row-stochastic matrix → рядково-стохастична матриця
 - rule of three (zero observed events) → правило трьох
 - runaway feedback loop → самопідсилювана петля зворотного зв’язку
+- Runge–Kutta method → метод Рунге — Кутти
 - running average (batch normalization) → ковзне середнє — Експоненційне ковзне середнє статистики мініпакета.
 - running average (mean of all estimates so far) → поточне середнє — На кожному кроці усереднюємо всі отримані доти оцінки.
 - running average (optimizer state) → поточне середнє — У Adam обчислюється як експоненційне ковзне середнє.
@@ -2647,6 +2665,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - speciation time (diffusion models) → момент розділення мод — Визначають за співвідношенням сигналу й шуму вздовж першої головної компоненти.
 - specificity (diagnostic test) → специфічність
 - speckle (binary image metric) → поодинокий піксель — Внутрішній піксель, що відрізняється від усіх чотирьох сусідів.
+- spectral decomposition → спектральний розклад
 - spectral orthogonalization → спектральна ортогоналізація
 - spectral radiance → спектральна яскравість
 - spectral regularization → спектральна регуляризація
@@ -2825,6 +2844,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - symbolic tensor → символічний тензор
 - symmetric per-tensor scaling → симетричне масштабування окремо для кожного тензора
 - symmetry breaking → порушення симетрії
+- symplectic leapfrog → симплектичний метод стрибків
 - synaptic weight → синаптична вага
 - sync period (target network) → період синхронізації
 - synchronization point → точка синхронізації
@@ -2857,6 +2877,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - target sequence → цільова послідовність
 - targeted erasure / targeted overwriting → вибіркове стирання / вибірковий перезапис
 - task loss (in contrast with an auxiliary loss) → функція втрат основної задачі
+- Taylor series → ряд Тейлора
 - TD error / temporal-difference error → похибка часової різниці
 - teacher branch → гілка-вчитель — гілка, яка формує цільові значення для іншої гілки
 - teacher forcing (evaluation) → підстановка еталонних токенів — Підставляємо правильні попередні токени без оновлення параметрів.
@@ -3085,6 +3106,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - variance-preserving path / VP path → траєкторія зі збереженням дисперсії / траєкторія VP
 - variance-scaling initializer → ініціалізатор із масштабуванням дисперсії
 - variational bound / variational lower bound → варіаційна межа / варіаційна нижня межа
+- variational dual representation → варіаційне двоїсте подання
+- variational information bottleneck → варіаційне інформаційне вузьке місце
 - VC bound / VC generalization bound → межа узагальнення за розмірністю VC
 - vector environment (reinforcement learning) → векторне середовище
 - vector map → векторне відображення
@@ -3094,6 +3117,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - vector–Jacobian product / VJP → добуток вектора на матрицю Якобі — У книжці результат часто подано в транспонованому вигляді.
 - velocity (momentum state) → швидкість — Експоненційно зважена сума градієнтів.
 - velocity buffer → буфер швидкості — Зберігає стан оптимізатора для одного параметра.
+- velocity field → поле швидкості
 - velocity flow matching → узгодження потоків із передбаченням швидкості
 - velocity model (flow matching) → модель швидкості
 - velocity regression → регресія швидкості
