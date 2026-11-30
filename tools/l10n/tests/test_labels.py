@@ -93,6 +93,27 @@ class TestQuartoYml(unittest.TestCase):
         self.assertFalse((self.tmp / 'static' / 'd2l-l10n-labels.tex').exists())
 
 
+class TestSpanishOperators(TempRepo):
+    def test_pdf_language_selects_operator_names_once(self):
+        lang = config.get_language('ja')
+        lang.root.mkdir()
+        wt = self.tmp / 'wt'
+        preamble = wt / 'static' / 'd2l-preamble.tex'
+        preamble.parent.mkdir(parents=True)
+        original = '% book preamble\n'
+        preamble.write_text(original)
+        locale = lang.root / 'strings.yml'
+        # A locale may select Spanish for the site only.
+        locale.write_text('lang: es\npdf.lang: null\n')
+        build.setup_labels(lang, wt)
+        self.assertEqual(preamble.read_text(), original)
+        locale.write_text('lang: es\npdf.lang: es\n')
+        build.setup_labels(lang, wt)
+        build.setup_labels(lang, wt)
+        expected = r'\AtBeginDocument{\ifdefined\unaccentedoperators\unaccentedoperators\fi}'
+        self.assertEqual(preamble.read_text(), original + '\n' + expected + '\n')
+
+
 class TestChapterLabel(unittest.TestCase):
     TEX = ('\\documentclass{book}\n\\usepackage{x}\n% before \\begin{document}. (a comment)\n'
            '\\begin{document}\n\\chapter{A}\n')
