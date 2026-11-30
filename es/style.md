@@ -678,3 +678,5 @@ conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y)
 - En instrucciones que remitan a un menú de la edición española, reproducir la etiqueta que ve quien lee, con sus mayúsculas y el énfasis del original.
 
 - En notas paralelas de varios frameworks, repetir la formulación de las condiciones comunes y elegir el verbo de cada resultado según el comportamiento de la API.
+
+- En las listas de notación, conservar el valor del artículo del original. El indefinido presenta un objeto genérico, como «un escalar», y el definido identifica un referente concreto, como «el conjunto de los números reales». Aplicar la distinción a cada símbolo, incluso cuando una entrada reúna varios.
