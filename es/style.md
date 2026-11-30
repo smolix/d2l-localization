@@ -695,3 +695,7 @@ conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y)
 - Cuando el texto hable de la posición del eje de canales, expresar «al principio» y «al final» respecto de los ejes espaciales. En un minilote con los canales al principio, el eje de lote puede preceder al de canales.
 
 - Al describir una partición oficial que el libro usa con otro fin, distinguir su denominación en el conjunto de datos de su uso en el experimento. Si el original dice «used for validation», conservar «usada para validación».
+
+- Cuando un título inglés abrevie una magnitud estadística, nombrar en español la que se calcula en la fórmula, el código o la figura. Para la media de los cuadrados, comprobar si los valores se centran antes de elevarlos al cuadrado.
+
+- Cuando un experimento reasigne etiquetas al azar, expresar el porcentaje respecto a las etiquetas seleccionadas para la reasignación. Si el sorteo admite la clase original, la proporción que termina con una clase distinta puede ser menor.
