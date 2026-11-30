@@ -1,0 +1,13 @@
+# Notes on chapter_linear-regression/weight-decay.md#u02 (codex gpt-6.2-astra (medium), 2026-11-30 21:21 UTC)
+
+- e4a9ef3a, 7c914706, 568dc56d, 867f67b7: «return» y «returns» describen el valor que devuelve una función. Las entradas sobre el retorno en aprendizaje por refuerzo y el rendimiento de una inversión corresponden a otros sentidos.
+- 7c914706: El aviso sobre «optimization» se debía al uso verbal de «optimizamos» en el borrador. La revisión precisa que el método devuelve el valor de la función objetivo y que a partir de él se calcula el gradiente para la optimización.
+- 7c914706, b41b9fdf: «Accuracy» alude aquí a la calidad de las predicciones de regresión, medida por la pérdida cuadrática de validación. El experimento no calcula la exactitud de clasificación definida en el glosario.
+- a04b02fa: Con 20 ejemplos y 200 características hay al menos 180 valores propios nulos. Hay exactamente 180 si la matriz de datos tiene rango 20. Si se centran las 20 entradas, como al principio de la deducción, el rango es como máximo 19.
+- 867f67b7: «Order» indica el orden ascendente en que `eigh` devuelve los valores propios. La acepción del glosario que cuenta los ejes de un tensor no se aplica.
+- c00fdb38: «Span» se usa como verbo en dos sentidos. Los vectores de entrada generan el espacio de pesos y los valores propios abarcan casi dos órdenes de magnitud. El intervalo de factores de 0.1 a 0.9 corresponde al espectro completo. Para los valores propios inferiores a la constante de regularización, el factor es menor que la mitad.
+- ab762a42: 0.06 y 0.3 son desviaciones estándar del desplazamiento aleatorio. El valor 0.1 es la raíz de la media de los cuadrados de las coordenadas verdaderas en la base de vectores propios. Las coordenadas individuales pueden tener magnitudes distintas.
+- b41b9fdf, 726e8dea, 96c00333: La contracción por paso es exacta para el gradiente completo. Los 15 pasos de una época del experimento son pasos de minilote. La comparación usa el mismo número de pasos para ilustrar la dinámica. La fórmula para la fracción alcanzada es exacta desde pesos nulos y aproximada desde pesos cercanos a cero.
+- 75036030: El intervalo de 1.1 a 1.9 incluye pérdidas inferiores a 1.50. Se sigue el texto principal, que dice que el modelo a menudo iguala o empeora el resultado del predictor constante.
+- 3c7644a3: La fórmula reduce a la mitad el coeficiente de mínimos cuadrados. «Umbral de contracción a la mitad» describe esa magnitud, mientras que «half-power» designaría un umbral de potencia.
+- 4ac8d736: El valor propio de la dirección de la diferencia es pequeño y positivo. Por eso se traduce «zeroed out» como «se reduce casi a cero».

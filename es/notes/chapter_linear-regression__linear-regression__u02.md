@@ -1,0 +1,25 @@
+# Notes on chapter_linear-regression/linear-regression.md#u02 (codex gpt-6.2-astra (medium), 2026-11-30 21:21 UTC)
+
+- 767b83e5: La condición protegida $n \geq d$ usa como dimensión el número total de columnas. Si se conserva la definición inicial de $d$ como número de características antes de añadir el sesgo, hacen falta al menos $d+1$ ejemplos.
+- 767b83e5: La segunda aparición de $d$ en español aclara qué columnas cuenta la desigualdad protegida.
+- c69aa201: «For instance» introduce un ejemplo. La entrada «instancia» del léxico se refiere a un elemento del conjunto de datos.
+- 9b7f0e80: «Precision» se refiere a la precisión numérica de `float32`.
+- 73ad7360, edbc804a: La dimensión indicada exige rango columna completo. En el caso singular, tratado justo antes de la interpretación geométrica, la dimensión del espacio columna es menor. «Sweep out» describe los puntos que recorren los vectores de predicción, no un barrido de diferenciación automática.
+- dc824a33, 92d06aa5, aca87dd4, d8eae15c: «Scaling» describe cómo varía un costo o un radio. La decisión «cambio de escala» corresponde a las características de entrada.
+- 8908cc97, 75bff399: La falta de solución en forma cerrada es una afirmación general sobre el entrenamiento de estos modelos. Existen casos particulares con solución explícita. «Non-analytic» alude aquí al método de solución.
+- e7daf21a: «Recall» remite a una sección anterior. El descenso local exige un paso suficientemente pequeño y un gradiente distinto de cero. En el muestreo sin reemplazo, el error estándar también depende de la fracción del conjunto que se muestrea.
+- b6a9571e, 92995534, f3d0a309: La ley de escala del error estándar y la de la varianza son exactas para extracciones independientes. Sin reemplazo, se aplica una corrección por población finita que importa cuando el minilote abarca una fracción apreciable del conjunto.
+- c4521f1e: La sobreestimación fija el signo de la contribución del ejemplo. El cambio total de los parámetros depende de los demás ejemplos del minilote.
+- 3dcf5ae0, 30075075: «Path» designa, respectivamente, la trayectoria de optimización y un método de cálculo. La decisión «camino» corresponde a grafos.
+- 2656cc7a: El descenso avanza en sentido opuesto al gradiente. El original dice «along the gradient».
+- 2f1571a1: Que la tasa tienda a cero no basta por sí solo para garantizar la convergencia. Si decrece demasiado deprisa, las iteraciones pueden detenerse antes de alcanzar el mínimo.
+- 8ba88358: «Return to Python» significa devolver el control a Python. No intervienen un retorno de aprendizaje por refuerzo ni un rendimiento financiero.
+- 8e9180bf: La expresión vectorizada evita los 1000 envíos desde Python, pero el número de kernels depende del framework y de si fusiona el producto con la suma del sesgo.
+- 51d21ae0: La máxima verosimilitud compara la densidad de los datos para distintos parámetros. El original habla de la estimación «más probable», lo que puede sugerir una probabilidad a posteriori sobre los parámetros.
+- 707bbd16: La invariancia respecto a la varianza corresponde al minimizador. El primer término sí depende de la varianza.
+- c7196f25: La relación protegida para el signo se aplica a residuos distintos de cero. En cero, cualquier valor entre −1 y 1 es un subgradiente válido.
+- 179659b0: Se comparan densidades porque ambas distribuciones son continuas. El numerador corresponde al residuo de 10 y el denominador al de 1, como en la respuesta.
+- a007591a: La pendiente se mantiene en el ejemplo trabajado. Una razón de densidades por sí sola no garantiza que un valor atípico deje intacta la pendiente de cualquier ajuste por error absoluto.
+- f3d0a309: La magnitud de la bola de ruido proporcional al cociente indicado es el radio al cuadrado.
+- 8d329c26: La deducción a partir del ruido de Laplace y la cota indicada corresponden al error absoluto. En la pérdida de Huber, la cota depende del umbral. En ambos casos se acota la derivada respecto a la predicción.
+- 767b83e5: La sección anterior usa d para el número de características antes de añadir el sesgo. En la desigualdad de este bloque, d cuenta todas las columnas de la matriz aumentada.

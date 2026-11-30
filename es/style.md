@@ -687,3 +687,5 @@ conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y)
 - Cuando varias diapositivas de distintos frameworks compartan el título inglés, repetir el título español completo. Si el original cambia el comportamiento descrito, conservar también esa diferencia en el título.
 
 - En una diapositiva de continuación, conservar la traducción de la parte del título que el original repite y añadir «(cont.)». Si el título inglés abrevia el anterior, aplicar la misma abreviación al español.
+
+- Cuando el original describa un límite impuesto por el ruido, nombrar la magnitud que alcanza ese límite. Distinguir la pérdida esperada, el error de prueba esperado y el error estándar de un parámetro. Dentro del mismo pasaje, «ese mínimo» basta si el referente sigue claro.
