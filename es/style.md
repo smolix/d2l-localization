@@ -672,3 +672,9 @@ word pairs in §1.1 and of the decimal sign; the babel-spanish defaults (§10).
 
 The 2026-11-30 review also checked the two letter names and the sound-based
 conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y).
+
+## 14. Conventions from the translated chapters
+
+- En instrucciones que remitan a un menú de la edición española, reproducir la etiqueta que ve quien lee, con sus mayúsculas y el énfasis del original.
+
+- En notas paralelas de varios frameworks, repetir la formulación de las condiciones comunes y elegir el verbo de cada resultado según el comportamiento de la API.

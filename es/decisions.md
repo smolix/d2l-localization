@@ -8,13 +8,31 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Advanced (book part) → Temas avanzados
 - agentic AI → agentes de inteligencia artificial — en prosa sobre herramientas capaces de actuar.
 - Attic (book part) → Archivo — reúne capítulos de la primera edición pendientes de actualizar.
+- backend (framework-specific library implementation) → implementación correspondiente al framework — Se puede intercalar el nombre de la biblioteca después de «implementación».
 - Basics (book part) → Fundamentos
+- build (compiled software release) → versión compilada — Designa el producto de la compilación para una plataforma.
+- build dependency → dependencia de compilación — Paquete o componente necesario para compilar el software.
+- compiler flag → opción del compilador — Conservar la grafía literal de cada opción cuando aparezca en código.
+- computation graph → grafo computacional — En plural, «grafos computacionales».
+- data curation → curación de datos — En este capítulo aparece en «bibliotecas de curación de datos».
+- environment (software installation) → entorno — Admite especificaciones como «entorno de CPU» y «entorno de desarrollo».
+- hosted notebook → cuaderno alojado en la nube — En este capítulo designa el cuaderno que se ejecuta en un servicio remoto.
 - Image Models (book part) → Modelos de imágenes
 - issue (GitHub) → incidencia — elemento de seguimiento en un repositorio.
 - Language Models (book part) → Modelos de lenguaje
+- lock file → archivo de bloqueo — Fija las versiones de las dependencias de un entorno.
 - Mathematics for Deep Learning (book part) → Matemáticas para el aprendizaje profundo
 - namespace → espacio de nombres
+- notebook bundle → paquete de cuadernos — Designa el conjunto descargable que se distribuye para cada framework.
+- pin (dependency version) → fijar — Usar «fijar las versiones de las dependencias» cuando el archivo de bloqueo sea el sujeto.
 - pull request → solicitud de incorporación de cambios — en el contexto de GitHub.
+- schedule (Optax) → función de programación de hiperparámetros — Determina el valor de un hiperparámetro en función del paso de entrenamiento.
 - semi-supervised learning → aprendizaje semisupervisado — el prefijo se escribe unido.
 - serving (model deployment) → atención de solicitudes de inferencia — el modelo ya está disponible para responder.
+- software stack (GPU installation) → conjunto de componentes de software — Añadir «para GPU» cuando el original especifique el acelerador.
+- stateful → con estado — Se aplica aquí a las clases que conservan estado.
+- stateless → sin estado — Se aplica aquí a las funciones que operan sin conservar estado.
+- Tools for Deep Learning (book part) → Herramientas para el aprendizaje profundo — Título de la parte del libro.
+- virtual environment → entorno virtual — En Python designa el entorno aislado en el que se instalan los paquetes.
+- wheel (Python package format) → paquete wheel — El nombre del formato se mantiene en singular también en «paquetes wheel».
 <!-- l10n:lexicon-end -->
