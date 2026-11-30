@@ -699,3 +699,7 @@ conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y)
 - Cuando un título inglés abrevie una magnitud estadística, nombrar en español la que se calcula en la fórmula, el código o la figura. Para la media de los cuadrados, comprobar si los valores se centran antes de elevarlos al cuadrado.
 
 - Cuando un experimento reasigne etiquetas al azar, expresar el porcentaje respecto a las etiquetas seleccionadas para la reasignación. Si el sorteo admite la clase original, la proporción que termina con una clase distinta puede ser menor.
+
+- En un título que compare el consumo de memoria, nombrar qué se mide y respecto a qué referencia se expresa el cambio. «La mitad de memoria para los pesos en inferencia» y «ahorro de memoria por paso» describen mediciones distintas.
+
+- En las diapositivas de cierre, traducir «Summary: X» como «Resumen: X», con el tema en minúscula salvo los nombres propios y las siglas.

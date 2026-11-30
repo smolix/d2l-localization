@@ -7,6 +7,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 <!-- l10n:lexicon -->
 - 1-nearest-neighbor classifier → clasificador del vecino más cercano — El singular indica que se usa un solo vecino.
 - action-value function → función de valor de acción — Da el retorno esperado al tomar una acción en un estado y seguir después la política indicada.
+- activation checkpointing → guardado selectivo de activaciones — Se conservan determinadas activaciones de la pasada hacia adelante y se vuelven a calcular las demás cuando hacen falta en la pasada hacia atrás.
 - adaptive reuse → reutilización adaptativa — Los resultados de evaluaciones anteriores guían el diseño del siguiente modelo.
 - adjoint (reverse-mode differentiation) → adjunto — Derivada de la salida escalar respecto a un valor intermedio. La variable que la almacena es la «variable adjunta».
 - Advanced (book part) → Temas avanzados
@@ -57,6 +58,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - channel-last (tensor layout) → canales al final — En prosa, «formato con los canales al final». El eje de canales sigue a los ejes espaciales.
 - chapter roadmap → recorrido del capítulo — Secuencia de temas que presenta el capítulo.
 - check your understanding → Comprobación de lo aprendido — Rótulo de las diapositivas que plantean preguntas al lector.
+- checkpointing (training state) → guardado de checkpoints — Conserva el estado necesario para reanudar el entrenamiento.
 - chicken (example class) → gallina — Etiqueta de la clase 2 en el ejemplo de clasificación de animales.
 - clamp (numerical operation) → recorte — Si solo se impone un límite inferior, los valores menores se elevan hasta ese límite.
 - class mean → media de la clase — Para imágenes, la imagen media se calcula píxel a píxel.
@@ -124,6 +126,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - drift (per-layer multiplier) → desviación — Diferencia del factor multiplicativo de una capa respecto a la unidad.
 - dropout probability → probabilidad de dropout — Probabilidad de poner a cero una activación mediante la máscara.
 - dummy column → columna indicadora — Columna binaria que indica la presencia de una categoría.
+- dynamic range (floating-point format) → rango dinámico — Describe la amplitud de las magnitudes que puede representar el formato.
 - eager execution → ejecución inmediata — Las operaciones se ejecutan conforme se invocan.
 - eager layer → capa de inicialización inmediata — Reserva memoria para sus parámetros al construirse.
 - edge (graph) → arista — Se aplica también a una conexión del grafo computacional.
@@ -265,6 +268,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - LogSumExp trick → truco de LogSumExp — Reformulación numéricamente estable que resta el máximo de los logits antes de calcular las exponenciales.
 - lookup table → tabla de consulta — En el ejemplo de memorización, almacena las etiquetas de los ejemplos de entrenamiento.
 - loss scaling (loss normalization) → cambio de escala de la pérdida — La definición o el promedio introducen un factor constante.
+- loss scaling (mixed-precision training) → escalado de la pérdida — Se multiplica la pérdida antes de la pasada hacia atrás y se deshace el escalado de los gradientes antes de actualizar los pesos.
 - machine epsilon → épsilon de máquina — Diferencia entre uno y el siguiente número representable por encima de uno.
 - machine precision → precisión de máquina — Precisión numérica de la aritmética de punto flotante.
 - majority vote → voto mayoritario — Para la acción, usar «elegir por mayoría».
@@ -468,6 +472,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - tensor layout → disposición de los ejes del tensor — En este contexto, especifica el orden de los ejes de lote, canal, altura y anchura.
 - tent map / tent function → función tienda — Función que asciende linealmente hasta un máximo y luego desciende linealmente.
 - text-to-speech → síntesis de voz a partir de texto — La forma completa identifica la entrada y la salida.
+- tied parameter → parámetro vinculado — Usar «vinculado» para «tied» y «compartido» para «shared» cuando el original emplee ambas expresiones.
 - Tikhonov regularization → regularización de Tikhonov — Conservar el apellido del original.
 - Tools for Deep Learning (book part) → Herramientas para el aprendizaje profundo — Título de la parte del libro.
 - top-5 error rate → tasa de error top-5 — Conservar top-5 al identificar la métrica.
@@ -504,6 +509,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - warm-up call → llamada de calentamiento — Ejecución previa a la medición del tiempo.
 - warmup (initial learning dynamics) → arranque — Describe el ritmo inicial de aprendizaje cuando la tasa de aprendizaje permanece fija.
 - weight clipping → recorte de pesos — En la ponderación por importancia, impone un límite superior a los pesos.
+- weight tying → vinculación de pesos — Varias partes del modelo usan el mismo tensor de parámetros, que recibe las contribuciones de gradiente de cada uso.
 - weighted geometric mean → media geométrica ponderada — Cada valor tiene como exponente su peso.
 - wheel (Python package format) → paquete wheel — El nombre del formato se mantiene en singular también en «paquetes wheel».
 - width (layer) → anchura — Número de unidades de una capa.
