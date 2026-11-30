@@ -1211,3 +1211,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | notebook | σημειωματάριο | proposed | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
 | image | εικόνα | proposed | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
 | locality | τοπικότητα | proposed | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
+| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
+| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
+| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
+| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
+| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
+| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
+| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
+| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
+| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
+| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
+| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |

@@ -1,13 +1,13 @@
 {
-  "concepts": 1205,
+  "concepts": 1216,
   "locales": {
     "zh-Hans": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "verified_d2l": 267,
         "proposed": 886,
         "verified_external": 38,
-        "unresolved": 14
+        "unresolved": 25
       },
       "by_topic": {
         "attention": {
@@ -39,7 +39,7 @@
           "verified_d2l": 8,
           "verified_external": 2,
           "proposed": 15,
-          "unresolved": 11
+          "unresolved": 12
         },
         "deep reinforcement learning": {
           "proposed": 29,
@@ -65,7 +65,14 @@
           "proposed": 13
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "verified_d2l": 9,
@@ -121,16 +128,18 @@
         "optimization": {
           "proposed": 74,
           "verified_d2l": 38,
-          "verified_external": 5
+          "verified_external": 5,
+          "unresolved": 1
         },
         "preliminaries": {
           "verified_external": 2,
           "verified_d2l": 17,
           "proposed": 17,
-          "unresolved": 3
+          "unresolved": 6
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -164,12 +173,12 @@
       }
     },
     "ja": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "verified_external": 159,
         "verified_d2l": 159,
         "proposed": 873,
-        "unresolved": 14
+        "unresolved": 25
       },
       "by_topic": {
         "attention": {
@@ -201,7 +210,7 @@
           "verified_external": 3,
           "verified_d2l": 11,
           "proposed": 11,
-          "unresolved": 11
+          "unresolved": 12
         },
         "deep reinforcement learning": {
           "proposed": 31,
@@ -227,7 +236,14 @@
           "proposed": 13
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "verified_d2l": 6,
@@ -287,16 +303,18 @@
         "optimization": {
           "verified_d2l": 22,
           "verified_external": 27,
-          "proposed": 68
+          "proposed": 68,
+          "unresolved": 1
         },
         "preliminaries": {
           "verified_external": 8,
           "verified_d2l": 7,
           "proposed": 21,
-          "unresolved": 3
+          "unresolved": 6
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -332,12 +350,12 @@
       }
     },
     "ko": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "verified_external": 98,
         "verified_d2l": 160,
         "proposed": 933,
-        "unresolved": 14
+        "unresolved": 25
       },
       "by_topic": {
         "attention": {
@@ -370,7 +388,7 @@
           "proposed": 14,
           "verified_external": 6,
           "verified_d2l": 5,
-          "unresolved": 11
+          "unresolved": 12
         },
         "deep reinforcement learning": {
           "proposed": 32,
@@ -396,7 +414,14 @@
           "proposed": 13
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "verified_d2l": 7,
@@ -454,16 +479,18 @@
         "optimization": {
           "proposed": 80,
           "verified_d2l": 21,
-          "verified_external": 16
+          "verified_external": 16,
+          "unresolved": 1
         },
         "preliminaries": {
           "verified_external": 7,
           "verified_d2l": 12,
           "proposed": 17,
-          "unresolved": 3
+          "unresolved": 6
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -499,17 +526,16 @@
       }
     },
     "es": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
-        "verified_external": 107,
+        "verified_external": 176,
         "verified_d2l": 26,
-        "proposed": 1058,
-        "unresolved": 14
+        "proposed": 1014
       },
       "by_topic": {
         "attention": {
-          "verified_external": 5,
-          "proposed": 51
+          "verified_external": 9,
+          "proposed": 47
         },
         "attention mechanisms": {
           "proposed": 1
@@ -518,53 +544,59 @@
           "proposed": 3
         },
         "computational performance": {
-          "proposed": 21,
-          "verified_external": 1
+          "proposed": 20,
+          "verified_external": 2
         },
         "computer vision": {
-          "proposed": 49,
-          "verified_external": 8,
+          "proposed": 46,
+          "verified_external": 11,
           "verified_d2l": 2
         },
         "convolutional modern": {
-          "proposed": 28,
-          "verified_external": 5
+          "proposed": 27,
+          "verified_external": 6
         },
         "convolutional neural networks": {
-          "proposed": 24,
-          "verified_external": 1,
-          "unresolved": 11
+          "verified_external": 21,
+          "proposed": 16
         },
         "deep reinforcement learning": {
           "proposed": 33
         },
         "diffusion models": {
-          "verified_external": 3,
-          "proposed": 102
+          "verified_external": 4,
+          "proposed": 101
         },
         "gaussian processes": {
           "verified_external": 3,
           "proposed": 31
         },
         "generative adversarial networks": {
-          "verified_external": 3,
-          "proposed": 27
+          "verified_external": 4,
+          "proposed": 26
         },
         "hyperparameter optimization": {
           "verified_external": 1,
           "proposed": 13
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "verified_external": 2
+        },
+        "language models": {
+          "verified_external": 1
+        },
+        "linear algebra": {
+          "verified_external": 2
         },
         "linear classification": {
           "verified_d2l": 1,
-          "proposed": 30,
-          "verified_external": 3
+          "verified_external": 7,
+          "proposed": 26
         },
         "linear regression": {
-          "verified_external": 7,
-          "proposed": 32,
+          "verified_external": 8,
+          "proposed": 31,
           "verified_d2l": 1
         },
         "mdl calculus": {
@@ -587,37 +619,37 @@
           "verified_external": 1
         },
         "mdl probability statistics": {
-          "verified_external": 3,
-          "proposed": 62
+          "verified_external": 4,
+          "proposed": 61
         },
         "multilayer perceptrons": {
-          "verified_external": 4,
-          "proposed": 23
+          "verified_external": 5,
+          "proposed": 22
         },
         "natural language processing applications": {
           "proposed": 10,
           "verified_external": 1
         },
         "natural language processing pretraining": {
-          "proposed": 24,
-          "verified_external": 3
+          "verified_external": 5,
+          "proposed": 22
         },
         "notation": {
           "verified_d2l": 1
         },
         "optimization": {
-          "proposed": 91,
-          "verified_external": 20,
+          "proposed": 88,
+          "verified_external": 24,
           "verified_d2l": 6
         },
         "preliminaries": {
           "proposed": 27,
-          "verified_external": 5,
-          "verified_d2l": 4,
-          "unresolved": 3
+          "verified_external": 11,
+          "verified_d2l": 4
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "verified_external": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -626,18 +658,18 @@
           "proposed": 1
         },
         "recommender systems": {
-          "proposed": 37,
-          "verified_external": 7,
+          "proposed": 34,
+          "verified_external": 10,
           "verified_d2l": 2
         },
         "recurrent modern": {
-          "verified_external": 8,
-          "proposed": 36,
+          "verified_external": 9,
+          "proposed": 35,
           "verified_d2l": 1
         },
         "recurrent neural networks": {
-          "verified_external": 4,
-          "proposed": 27
+          "verified_external": 5,
+          "proposed": 26
         },
         "reinforcement learning": {
           "proposed": 56,
@@ -645,19 +677,19 @@
           "verified_external": 3
         },
         "transformers": {
-          "verified_external": 7,
+          "verified_external": 15,
           "verified_d2l": 1,
-          "proposed": 48
+          "proposed": 40
         }
       }
     },
     "ar": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "verified_external": 162,
         "proposed": 1040,
         "verified_d2l": 1,
-        "unresolved": 2
+        "unresolved": 13
       },
       "by_topic": {
         "attention": {
@@ -686,7 +718,7 @@
           "verified_external": 11,
           "proposed": 22,
           "verified_d2l": 1,
-          "unresolved": 2
+          "unresolved": 3
         },
         "deep reinforcement learning": {
           "proposed": 33
@@ -708,7 +740,14 @@
           "proposed": 13
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "verified_external": 7,
@@ -757,14 +796,17 @@
         },
         "optimization": {
           "proposed": 89,
-          "verified_external": 28
+          "verified_external": 28,
+          "unresolved": 1
         },
         "preliminaries": {
           "verified_external": 10,
-          "proposed": 29
+          "proposed": 29,
+          "unresolved": 3
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -795,12 +837,12 @@
       }
     },
     "pt-BR": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "verified_d2l": 14,
         "verified_external": 79,
         "proposed": 1098,
-        "unresolved": 14
+        "unresolved": 25
       },
       "by_topic": {
         "attention": {
@@ -829,7 +871,7 @@
         "convolutional neural networks": {
           "proposed": 20,
           "verified_external": 5,
-          "unresolved": 11
+          "unresolved": 12
         },
         "deep reinforcement learning": {
           "proposed": 33
@@ -852,7 +894,14 @@
           "proposed": 13
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "proposed": 31,
@@ -901,16 +950,18 @@
         "optimization": {
           "proposed": 98,
           "verified_external": 17,
-          "verified_d2l": 2
+          "verified_d2l": 2,
+          "unresolved": 1
         },
         "preliminaries": {
           "proposed": 32,
           "verified_external": 3,
           "verified_d2l": 1,
-          "unresolved": 3
+          "unresolved": 6
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -943,13 +994,13 @@
       }
     },
     "vi": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "verified_d2l": 180,
         "verified_external": 75,
         "proposed": 933,
         "invariant": 3,
-        "unresolved": 14
+        "unresolved": 25
       },
       "by_topic": {
         "attention": {
@@ -981,7 +1032,7 @@
         "convolutional neural networks": {
           "verified_d2l": 8,
           "proposed": 17,
-          "unresolved": 11
+          "unresolved": 12
         },
         "deep reinforcement learning": {
           "verified_external": 1,
@@ -1007,7 +1058,14 @@
           "proposed": 13
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "verified_d2l": 7,
@@ -1067,16 +1125,18 @@
         "optimization": {
           "verified_d2l": 27,
           "proposed": 76,
-          "verified_external": 14
+          "verified_external": 14,
+          "unresolved": 1
         },
         "preliminaries": {
           "verified_d2l": 12,
           "verified_external": 3,
           "proposed": 21,
-          "unresolved": 3
+          "unresolved": 6
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -1113,11 +1173,11 @@
       }
     },
     "fr": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "verified_external": 106,
         "proposed": 1085,
-        "unresolved": 14
+        "unresolved": 25
       },
       "by_topic": {
         "attention": {
@@ -1144,7 +1204,7 @@
         "convolutional neural networks": {
           "verified_external": 4,
           "proposed": 21,
-          "unresolved": 11
+          "unresolved": 12
         },
         "deep reinforcement learning": {
           "proposed": 33
@@ -1166,7 +1226,14 @@
           "proposed": 13
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "proposed": 29,
@@ -1214,15 +1281,17 @@
         },
         "optimization": {
           "proposed": 102,
-          "verified_external": 15
+          "verified_external": 15,
+          "unresolved": 1
         },
         "preliminaries": {
           "proposed": 27,
           "verified_external": 9,
-          "unresolved": 3
+          "unresolved": 6
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -1253,11 +1322,11 @@
       }
     },
     "hi": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "verified_external": 52,
         "proposed": 1141,
-        "unresolved": 12
+        "unresolved": 23
       },
       "by_topic": {
         "attention": {
@@ -1284,7 +1353,7 @@
         "convolutional neural networks": {
           "proposed": 24,
           "verified_external": 3,
-          "unresolved": 9
+          "unresolved": 10
         },
         "deep reinforcement learning": {
           "proposed": 33
@@ -1304,7 +1373,14 @@
           "proposed": 14
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "proposed": 30,
@@ -1351,15 +1427,17 @@
         },
         "optimization": {
           "proposed": 106,
-          "verified_external": 11
+          "verified_external": 11,
+          "unresolved": 1
         },
         "preliminaries": {
           "verified_external": 3,
           "proposed": 33,
-          "unresolved": 3
+          "unresolved": 6
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -1389,12 +1467,12 @@
       }
     },
     "tr": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "proposed": 962,
         "verified_d2l": 140,
         "verified_external": 89,
-        "unresolved": 14
+        "unresolved": 25
       },
       "by_topic": {
         "attention": {
@@ -1426,7 +1504,7 @@
           "verified_d2l": 8,
           "verified_external": 2,
           "proposed": 15,
-          "unresolved": 11
+          "unresolved": 12
         },
         "deep reinforcement learning": {
           "proposed": 33
@@ -1450,7 +1528,14 @@
           "proposed": 13
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "verified_d2l": 6,
@@ -1507,16 +1592,18 @@
         "optimization": {
           "proposed": 89,
           "verified_d2l": 17,
-          "verified_external": 11
+          "verified_external": 11,
+          "unresolved": 1
         },
         "preliminaries": {
           "verified_d2l": 12,
           "proposed": 20,
           "verified_external": 4,
-          "unresolved": 3
+          "unresolved": 6
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -1552,13 +1639,13 @@
       }
     },
     "de": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "verified_external": 81,
         "proposed": 1097,
         "verified_d2l": 10,
         "invariant": 3,
-        "unresolved": 14
+        "unresolved": 25
       },
       "by_topic": {
         "attention": {
@@ -1588,7 +1675,7 @@
         "convolutional neural networks": {
           "verified_external": 1,
           "proposed": 24,
-          "unresolved": 11
+          "unresolved": 12
         },
         "deep reinforcement learning": {
           "proposed": 31,
@@ -1611,7 +1698,14 @@
           "proposed": 14
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "verified_external": 7,
@@ -1660,16 +1754,18 @@
         },
         "optimization": {
           "proposed": 106,
-          "verified_external": 11
+          "verified_external": 11,
+          "unresolved": 1
         },
         "preliminaries": {
           "proposed": 29,
           "verified_external": 2,
           "verified_d2l": 5,
-          "unresolved": 3
+          "unresolved": 6
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -1702,11 +1798,11 @@
       }
     },
     "ru": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "verified_d2l": 7,
         "proposed": 1184,
-        "unresolved": 14
+        "unresolved": 25
       },
       "by_topic": {
         "attention": {
@@ -1729,7 +1825,7 @@
         },
         "convolutional neural networks": {
           "proposed": 25,
-          "unresolved": 11
+          "unresolved": 12
         },
         "deep reinforcement learning": {
           "proposed": 33
@@ -1747,7 +1843,14 @@
           "proposed": 14
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "verified_d2l": 1,
@@ -1789,14 +1892,16 @@
         },
         "optimization": {
           "proposed": 116,
-          "verified_d2l": 1
+          "verified_d2l": 1,
+          "unresolved": 1
         },
         "preliminaries": {
           "proposed": 36,
-          "unresolved": 3
+          "unresolved": 6
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -1823,9 +1928,10 @@
       }
     },
     "el": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
-        "proposed": 1205
+        "proposed": 1205,
+        "unresolved": 11
       },
       "by_topic": {
         "attention": {
@@ -1847,7 +1953,8 @@
           "proposed": 33
         },
         "convolutional neural networks": {
-          "proposed": 36
+          "proposed": 36,
+          "unresolved": 1
         },
         "deep reinforcement learning": {
           "proposed": 33
@@ -1865,7 +1972,14 @@
           "proposed": 14
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "proposed": 34
@@ -1904,13 +2018,16 @@
           "proposed": 1
         },
         "optimization": {
-          "proposed": 117
+          "proposed": 117,
+          "unresolved": 1
         },
         "preliminaries": {
-          "proposed": 39
+          "proposed": 39,
+          "unresolved": 3
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -1936,10 +2053,11 @@
       }
     },
     "uk": {
-      "total": 1205,
+      "total": 1216,
       "statuses": {
         "proposed": 1199,
-        "verified_external": 6
+        "verified_external": 6,
+        "unresolved": 11
       },
       "by_topic": {
         "attention": {
@@ -1961,7 +2079,8 @@
           "proposed": 33
         },
         "convolutional neural networks": {
-          "proposed": 36
+          "proposed": 36,
+          "unresolved": 1
         },
         "deep reinforcement learning": {
           "proposed": 33
@@ -1979,7 +2098,14 @@
           "proposed": 14
         },
         "introduction": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 2
+        },
+        "language models": {
+          "unresolved": 1
+        },
+        "linear algebra": {
+          "unresolved": 2
         },
         "linear classification": {
           "proposed": 34
@@ -2020,13 +2146,16 @@
         },
         "optimization": {
           "proposed": 114,
-          "verified_external": 3
+          "verified_external": 3,
+          "unresolved": 1
         },
         "preliminaries": {
-          "proposed": 39
+          "proposed": 39,
+          "unresolved": 3
         },
         "probability": {
-          "proposed": 1
+          "proposed": 1,
+          "unresolved": 1
         },
         "probability and statistics": {
           "proposed": 1
@@ -2202,6 +2331,9 @@
     "es/reduce-scatter: English retained; inspect loanword/name rationale",
     "es/reflow: English retained; inspect loanword/name rationale",
     "es/mamba: English retained; inspect loanword/name rationale",
+    "es/framework: English retained; inspect loanword/name rationale",
+    "es/vertical: English retained; inspect loanword/name rationale",
+    "es/array: English retained; inspect loanword/name rationale",
     "ar/softmax: English retained; inspect loanword/name rationale",
     "ar/bert: English retained; inspect loanword/name rationale",
     "ar/adam: English retained; inspect loanword/name rationale",

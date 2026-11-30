@@ -4,6 +4,8 @@ Collected 2026-11-26 from the style-guide glossary passes (`<locale>-style-guide
 
 Aliases proposed for existing concepts: `image-patch` += "patch" (pt-BR, vi, zh-Hans, ar; el and ru want a separate generic patch); `fully-connected-layer` += "dense layer" (vi, zh-Hans, ru, ar; hi wants a separate concept); `model-parameter` += "parameter" (ar). On 2026-11-27 these three became separate concepts (`patch`, `dense-layer`, `parameter`) instead: an alias would have made the check demand, for example, Japanese モデルパラメータ (verified) wherever the English says "parameter".
 
+The Spanish review of 2026-11-30 added all eleven remaining Spanish requests in the table to the English index and the Spanish shard. The corresponding entries await review in other languages. [Spanish merge record](es-style-guide-corrections.md#merge-of-2026-11-30)
+
 | Concept | English | Proposed by (preferred term) |
 |---|---|---|
 | `edge` † | edge (image) | ar: حافة; es: borde; pt-BR: borda; ru: граница; vi: biên |
@@ -48,7 +50,7 @@ Aliases proposed for existing concepts: `image-patch` += "patch" (pt-BR, vi, zh-
 | `offset` | offset | ru: сдвиг |
 | `output` † | output | ar: مخرجات (was الخرج) |
 | `patch-matrix` | patch matrix | vi: ma trận mảnh |
-| `post-training` | post-training | es: posentrenamiento |
+| `post-training` | post-training | es: postentrenamiento |
 | `program-code` † | code (program) | ar: الشيفرة |
 | `section` | section | hi: अनुभाग |
 | `shift` | shift | ru: сдвиг |

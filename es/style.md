@@ -1,15 +1,15 @@
 # Style guide: Spanish (es)
 
-Draft of 2026-11-26 (Fable 5.2) for native-speaker review. Translators read this with every
-unit (TRANSLATING.md §7–§8). Each rule has one reason and one example
-(English → Spanish, or ✗ wrong / ✓ right). Rules marked "(to confirm)" are
-decided here and listed again in §11 for a native reviewer. Examples marked
-*(test)* are sentences from the translation test `evals/es-conv-layer/`.
+Read this guide with every Spanish translation unit (TRANSLATING.md §§7–8).
+Section 11 records the author's decisions of 2026-11-30 on the 2026-11-26
+draft. Examples marked *(test)* come from `evals/es-conv-layer/`.
 
-Order of authority: the decisions log, then this guide, then the glossary. The
-glossary says *what* a term is; this guide says *how to choose and inflect*.
-Of the 1,191 Spanish glossary entries 76 are verified and the rest `proposed`;
-where this guide names a different term (§12), the guide applies.
+Use the live glossary entry for the sense in the English block. Verified terms,
+invariants and recorded decisions are binding (TRANSLATING.md §7). If they
+conflict, identify the term, sense and block in NOTES for the editor.
+Follow a proposal when it fits. For an unresolved or missing sense, or a
+proposal that needs replacing, record the choice in DECISIONS. This guide
+covers register, inflection and editorial choices among variants (§12).
 
 ## 1. Variety and register
 
@@ -20,8 +20,8 @@ Spain and in all of Latin America, in the orthography of the RAE/ASALE
 *Ortografía* of 2010.** Reason: the book has one Spanish edition (`es`, not
 `es-ES` or `es-MX`), and about nine in ten Spanish speakers live outside Spain. Where the
 regions differ, take the form that no region finds wrong or comic; where both
-forms are equally understood, the table fixes one so that they do not
-alternate.
+forms are equally understood, use the table for the edition. A newer preferred term in the live glossary
+takes precedence for the same sense.
 
 | Point | Write | Not | Reason |
 |---|---|---|---|
@@ -32,7 +32,7 @@ alternate.
 | "to take, pick" | tomar, elegir, extraer | coger | vulgar in much of Latin America |
 | computer | la computadora | el ordenador (Spain), el computador | understood everywhere |
 | file | el archivo | el fichero | |
-| cost | el costo (glossary) | el coste | (to confirm) |
+| cost | el costo (glossary) | el coste | edition preference |
 | video, pixel | el video; el píxel, los píxeles | el vídeo; el pixel | RAE lists both pairs; fixed here |
 | to run code | ejecutar | correr (un programa) | calque |
 | loop | el bucle | el ciclo, el lazo, el loop | all three test translators chose it |
@@ -41,21 +41,14 @@ alternate.
 | to plot | representar (gráficamente), trazar | plotear, graficar | *graficar* is American only |
 | to check | comprobar, verificar | chequear, checar | regional |
 | here, there | aquí, allí | acá, allá | |
-| floating point | punto flotante | coma flotante | fits the decimal point of §4 (to confirm) |
+| floating point | punto flotante | coma flotante | edition preference; both terms occur in Spanish teaching (§12) |
 
 ### 1.2 We, you, and the impersonal
 
-**Decision: authorial *nosotros* (verb ending only), the reader as *usted* in
-the rare cases where the English really addresses the reader, never *tú*, *vos*
-or *vosotros* (to confirm).** Reason: first person plural is the voice of
-Spanish university textbooks and carries the book's "we work through this
-together" tone. For direct address, *usted* is the only form that is correct
-and unmarked in every Spanish-speaking country, and it is the form of the
-Spanish-language university textbooks (*Demuestre que …*, *Calcule …*); *tú* is
-the register of tutorials and reads as foreign where *vos* or *usted* is the
-everyday form. Two of the three test translators chose *tú*, one avoided
-address altogether; the guide follows the second for body text and fixes
-*usted* for what remains.
+Use the first person plural for reasoning shared with the reader (*veamos*,
+*calculamos*). Use *usted* for direct advice and exercises (*Demuestre que …*).
+Verb endings normally supply the person. This is the register of the Spanish
+edition across regions.
 
 | English | Spanish | Example |
 |---|---|---|
@@ -88,8 +81,8 @@ Each point is checkable.
   calcular*.
 - **Gerund only for an action simultaneous with the main verb and with the
   same subject.** No gerund for a result or a later action, none as an
-  adjective. ✗ El modelo converge, obteniendo una exactitud del 92% ✓ El modelo
-  converge y alcanza una exactitud del 92%. ✗ una matriz conteniendo los pesos
+  adjective. ✗ El modelo converge, obteniendo una exactitud del 92 % ✓ El modelo
+  converge y alcanza una exactitud del 92 %. ✗ una matriz conteniendo los pesos
   ✓ una matriz que contiene los pesos.
 - **Verbs, not noun chains.** No sentence whose only verb is *realizar*,
   *llevar a cabo*, *efectuar* or *proceder a*. ✗ Realizamos la actualización de
@@ -116,7 +109,7 @@ Each point is checkable.
 |---|---|---|
 | *solo*, demonstratives | No accent, ever. | ✓ solo depende del núcleo ; este, ese, aquel ✗ sólo, éste |
 | *o* between numerals | No accent. | 2 o 3 capas ✗ 2 ó 3 |
-| *y* → *e*, *o* → *u* | Before a word, numeral or symbol **as it is read**: *e* before the sound /i/, *u* before /o/. | `X` e `Y` ; $j$ e $i$ ; entrada e inicialización ; 7 u 8 ; 10 u 11 ; $m$ u $o$ ✗ `X` y `Y` *(test, two translators)* |
+| *y* → *e*, *o* → *u* | Before a word, numeral or symbol **as it is read**: *e* before the sound /i/, *u* before /o/. | *entrada e inicialización*, *7 u 8*. With variables, both `X` y `Y` (*equis y ye*) and `X` e `Y` (*equis e i griega*) follow the rule. |
 | Prefixes | Joined, no hyphen: preentrenamiento, autoatención, hiperparámetro, sobreajuste, subajuste, multicapa, minilote, retropropagación, autorregresivo (double *r*), semisupervisado, antisimétrico. Hyphen only before a capital, an acronym or a numeral: pre-BERT, anti-GAN, sub-10. | ✗ pre-entrenamiento, ✗ auto-atención, ✗ hiper parámetro |
 | Coordinated pairs | A hyphen joins two nouns or names of equal rank: codificador-decodificador, actor-crítico, Cauchy-Schwarz. | la arquitectura codificador-decodificador |
 | Acronyms (siglas) | Capitals, no full stops, **no plural *-s***; the article shows the number. Gender in §3.3. | las GPU, los MLP, las CNN *(test)* ✗ las GPUs, ✗ los MLP's |
@@ -136,19 +129,18 @@ Each point is checkable.
 | Dash | Do not copy the English em dash `—`. Use a comma, a colon, a semicolon or parentheses. The Spanish raya for an aside (—así—, attached to the words it encloses) is allowed at most once per paragraph. Never a hyphen with spaces. | "the bias—an offset—shifts the plane" → el sesgo (un desplazamiento) traslada el plano |
 | Comma | Spanish rules: no comma between subject and verb, however long the subject; no comma before *y*, *e*, *o*, *u* in a list; a comma after a fronted connector (Sin embargo, Por tanto, Es decir, En cambio, Además,) and around *es decir*, *por ejemplo*; a comma after a long fronted adverbial or subordinate clause. | "Adam, RMSProp, and SGD" → Adam, RMSProp y SGD ; ✗ La capa que definimos antes, calcula … ✓ Sin embargo, la pérdida aumenta. |
 | Colon | Lower case after a colon in running text, also before a list or an explanation. Capital only after a bold lead-in label (below) and before a quoted full sentence. No colon between a preposition or verb and its list (✗ *formado por: A y B*). | Hay tres hiperparámetros: la tasa de aprendizaje, el tamaño del lote y el número de épocas. |
-| Bold lead-in | `**Label:**` keeps the bold and the colon inside it, and the text after it starts with a **capital**, as in English (RAE: text after the colon of an epigraph). (to confirm) | **Supuesto central:** Los errores son independientes. |
+| Bold lead-in | `**Label:**` keeps the bold and the colon inside it, and the text after it starts with a **capital**, as in English (RAE: text after the colon of an epigraph). | **Supuesto central:** Los errores son independientes. |
 | Full stop | After a closing parenthesis, bracket or quotation mark, never before it. None after headings, slide titles, kickers. | … (véase la sección anterior). |
 | Abbreviations | In body text write them out: por ejemplo, es decir; *etc.* is allowed at the end of a list. In parentheses, captions, slides and tables: p. ej., etc., aprox., cap., fig., n.º, EE. UU. (space inside). "i.e." → es decir; "e.g." → por ejemplo; "cf." → véase; "vs." → frente a; "et al." stays, roman. | "learned vs. hand-designed" → **Aprender frente a diseñar a mano:** *(test)* ✗ i.e., ✗ vs. |
-| Spaces | Type ordinary spaces in `10 000`, `24 GiB`, `p. ej.`; the build makes them no-break (§10). Do not type no-break or narrow spaces yourself (TRANSLATING.md §8). No space before `%` (§4). | |
+| Spaces | Type ordinary spaces in `10 000`, `24 GiB` and `p. ej.`. See §10 for the forms the build keeps together. Do not type no-break or narrow spaces yourself (TRANSLATING.md §8). Type an ordinary space before `%` in prose (§4). | |
 | Apostrophe | Spanish has none: no `'s`, no plural apostrophe. | ✗ los MLP's ✗ la tasa de Adam's ✓ la tasa de aprendizaje de Adam |
 | Emphasis | Keep `*…*` and `**…**` on the corresponding word(s), around the whole inflected word; add none. In particular **do not italicise loans** (stride, dropout, token), although the RAE asks for italics on unadapted foreign words: in this book `*…*` marks a term being defined. | "*regression* predicts …" → la *regresión* predice … ; ✗ el *stride* (where the English has no emphasis) |
 | Headline case | Spanish has no title case: capital on the first word and on proper names only. | "The Model and the Loss" → El modelo y la pérdida ✗ El Modelo y la Pérdida |
 
 ### 2.1 References
 
-The build turns each reference into a word and a number. With Quarto's Spanish
-language file the word depends only on the label's prefix, so its gender is
-known:
+With Quarto's Spanish language file, numbered references normally take the
+following forms:
 
 | Label | Printed | Gender |
 |---|---|---|
@@ -156,16 +148,16 @@ known:
 | `fig_…`, `img_…` | Figura 7.2.1 | feminine |
 | `tab_…`, `table_…` | Tabla 7.2.1 | feminine |
 | ``:eqref:`…` `` (any label) | Ecuación 7.2.1 | feminine |
-| `chap_…` | Capítulo 7 | **masculine** |
+| Numbered `chap_…` | Capítulo 7 | **masculine** |
 | a label with no such prefix (`field_visual`) | usually Figura; not known from the label | unknown |
 
-**Decision: write no noun of your own, but do write the article the printed
-word needs: *la* for every reference except `chap_`, *el* (so *del*, *al*)
-for `chap_` (to confirm).** Reason: unlike German or English, Spanish does not
-drop the article here: ✗ *En Sección 7.1 dedujimos* and ✗ *Implementamos
-Ecuación 7.2* are telegraphic, and all three test translators, lacking this
-table, wrote them. Only for a label without a known prefix use a form that
-needs no article: parentheses or *véase*.
+**Supply the article for the noun that readers will see.** Use *la* with a
+numbered section, figure, table or equation and *el* (also *al*, *del*) with
+a numbered chapter. For unnumbered front matter the PDF prints the translated
+page title. For `chap_installation`, `chap_notation` and `chap_introduction`,
+use a construction that works with the actual title in PDF and the reference
+in HTML. Parentheses work even when the two formats differ. For an unfamiliar
+label, check its target before choosing an article.
 
 | English | Spanish |
 |---|---|
@@ -173,6 +165,7 @@ needs no article: parentheses or *véase*.
 | "as shown in :numref:`fig_x`, the loss falls" | Como muestra la :numref:`fig_x`, la pérdida disminuye. |
 | "We implement :eqref:`eq_corr2d` directly" | Implementamos la :eqref:`eq_corr2d` directamente … ✗ Implementamos :eqref:`eq_corr2d` *(test)* |
 | "the MLPs of :numref:`chap_perceptrons`" | los MLP del :numref:`chap_perceptrons` ✗ de la :numref:`chap_perceptrons` |
+| "the environment described in :numref:`chap_installation`" | el entorno descrito (:numref:`chap_installation`) |
 | "see :numref:`tab_x`" | véase la :numref:`tab_x` ; (:numref:`tab_x`) |
 | "the term from :numref:`field_visual`" | el término (véase :numref:`field_visual`) |
 | ":numref:`sec_a` and :numref:`sec_b`" | la :numref:`sec_a` y la :numref:`sec_b` (repeat the article; never *las* + two references) |
@@ -180,7 +173,7 @@ needs no article: parentheses or *véase*.
 
 - Never write Sección, Figura, Tabla, Capítulo or Ecuación before a reference:
   the build prints it. ✗ la figura :numref:`fig_x`.
-- Do not start a sentence with a bare reference; start with its article (La
+- When a numbered reference opens the sentence, include its article (La
   :numref:`fig_x` muestra …).
 - `§{sec_x}` prints "§7.3" and occurs on slides: copy it where the English has
   it, without an article: (§{sec_channels}).
@@ -220,17 +213,16 @@ needs no article: parentheses or *véase*.
 ### 3.1 How to choose
 
 **Use the Spanish term wherever mathematics, statistics or computer-science
-teaching in Spanish has one. Use the English loan only where Spanish practice
-has none or only a calque that readers do not use. Never coin a Spanish word
-for an English term, and never leave an English word where a Spanish term is
-established.** The glossary decides each case; for a term without an entry,
+teaching in Spanish has one. Keep established loans selected for this edition
+when both forms occur in the literature (§12). Never coin a Spanish word
+for an English term, and use one term consistently for each sense.** Consult the glossary for the sense and status. For a term without an entry,
 apply the rule, check Spanish Wikipedia or a Spanish-language textbook, and
 record the choice in DECISIONS.
 
 | Case | Rule | Examples |
 |---|---|---|
 | Established Spanish term | Use it. | capa, peso, sesgo, pérdida, núcleo (✗ kernel for a convolution), convolución, relleno (✗ padding), característica (✗ feature), tasa de aprendizaje, descenso de gradiente, sobreajuste, regularización, retropropagación, lote, minilote, época, entrenamiento, preentrenamiento, ajuste fino, atención, autoatención, codificador, decodificador, recompensa, política, verosimilitud, esperanza, conjunto de datos, exactitud, aprendizaje profundo (✗ deep learning as a common noun), aprendizaje automático (✗ aprendizaje de máquina), red neuronal (✗ red neural) |
-| No Spanish term, or only a calque | English loan, lower case, roman, with gender and plural (§3.3). | dropout, stride, token, prompt, embedding, logit, softmax, momentum, bootstrap, framework, broadcasting, pooling (§12), teacher forcing, score matching, throughput, benchmark, checkpoint, pipeline |
+| Established loan chosen for this edition | English loan, lower case, roman, with gender and plural (§3.3). | dropout, stride, token, prompt, embedding, logit, softmax, momentum, bootstrap, framework, broadcasting, pooling (§12), teacher forcing, score matching, throughput, benchmark, checkpoint, pipeline |
 | Names of models, architectures, optimizers, libraries, datasets, metrics; acronyms; code | Leave in English; never translate a name in part. | Transformer (§12), ResNet, BERT, Adam, AdamW, PyTorch, ImageNet, BLEU, ReLU, SGD, MLP, LSTM, GPU; Q-learning; Proximal Policy Optimization (✗ optimización de política proximal as the name); Tensor Core, im2col, GEMM |
 | Name or loan + Spanish noun | Spanish noun first, then *de* or apposition; no hyphen. | el optimizador Adam, la activación ReLU, la función softmax, la tasa de dropout, la caché KV, un bloque Transformer, la memoria de la GPU, la capa de pooling |
 
@@ -284,7 +276,7 @@ An acronym takes the gender of its Spanish head noun and no plural ending.
 | el embedding | los embeddings | (§12) capa de embedding, matriz de embeddings |
 | el logit | los logits | |
 | la función softmax; softmax as a name without article | — | ✗ el softmax, ✗ la softmax: write *la función softmax*, *la capa softmax*, *la regresión softmax* |
-| el momentum | — | not *momento* (= moment of a distribution), not *impulso* |
+| el momentum | — | use *momentum* in optimization to distinguish it from a statistical *momento* |
 | el pooling | — | (§12) el max pooling, la capa de pooling |
 | el framework | los frameworks | the deep learning frameworks of the tabs; a *biblioteca* is any library |
 | el array | los arrays | the code object; mathematical objects are *vector*, *matriz*, *tensor* |
@@ -352,16 +344,9 @@ keeps the text clean.
 ## 4. Numbers and units
 
 **Decision: the decimal point everywhere, a space as thousands separator.**
-Numerals are copied from the English (0.5, 92.3%), in prose as in math, code,
-code output and figures. Reasons: (1) inline and display math are protected and
-keep the point, and outputs and figure axes show it; a decimal comma in prose
-would put two conventions into one sentence (✗ con $\eta = 0.03$ la pérdida cae
-por debajo de 0,01); (2) the Spanish-speaking world is itself split (comma in
-Spain and South America, point in Mexico, Central America and the Caribbean),
-and the *Ortografía* of 2010 accepts both and recommends the point for
-unification; (3) `l10n check` compares numerals as written: `0,5` for `0.5`
-is reported as "numbers not found". All three test translators kept the point.
-With the point as decimal sign, a point or comma must never group thousands.
+Write decimal fractions with a point in Spanish prose, including percentages
+(*0.5*, *92.3 %*). Use a space for groups of thousands. Copy the source
+literally inside math, code, identifiers and other protected markup.
 
 | Item | Rule | Example |
 |---|---|---|
@@ -369,18 +354,18 @@ With the point as decimal sign, a point or comma must never group thousands.
 | Thousands | A space from five digits on; none in four-digit numbers and years (RAE, ISO). Never `10,000` or `10.000`. | "10,000 images" → 10 000 imágenes ; 2048 ; 60 000 |
 | Number words | million → millón (un millón **de** parámetros, 3 millones de …); **billion → mil millones**; **trillion → billón**. | "3 billion parameters" → 3000 millones de parámetros ✗ 3 billones ; "1.5 billion tokens" → 1500 millones de tokens |
 | Digits or words | As the English: a number spelled out in English is spelled out in Spanish; digits with units, symbols and comparisons. *uno* agrees: una capa, un canal, veintiuna capas. | "two hidden layers" → dos capas ocultas ; 10 épocas |
-| Percent | No space before `%`, as in the source (TRANSLATING.md §4) (to confirm). A percentage takes an article (*el*, *un*). | "45% fewer parameters" → un 45% menos de parámetros *(test)* ✗ 45% menos de parámetros *(test)* ; una exactitud del 92.3% |
-| Units | Symbols as in the source, with a space (not `%`, not `°`); time words written out become segundos, minutos, horas, días. | 24 GiB, 5 ms ; "3 hours" → 3 horas |
-| Ranges | In prose *de … a …* or *entre … y …*; in tables, slides and captions a hyphen without spaces, unit once. Not the English en dash. | "40–55" → de 40 a 55 ; 40-55 ; "45–50%" → entre el 45% y el 50% ; 45-50% |
+| Percent | Put an ordinary space between the number and `%` in prose, including slide text, captions and tables. The build keeps them together. Use the article in a sentence and omit it in an isolated table cell. | "45% fewer parameters" → un 45 % menos de parámetros. In a table, `92.3 %`. [RAE/ASALE, *porcentajes*](https://www.rae.es/dpd/porcentajes) |
+| Units | Symbols as in the source, with a space (except the symbol `°` for an angle); time words written out become segundos, minutos, horas, días. | 24 GiB, 5 ms ; "3 hours" → 3 horas |
+| Ranges | In prose *de … a …* or *entre … y …*; in tables, slides and captions a hyphen without spaces, unit once. Not the English en dash. | "40–55" → de 40 a 55 ; 40-55 ; "45–50%" → entre el 45 % y el 50 % ; 45-50 % |
 | Multipliers | In prose *el doble de*, *N veces más*; keep `×` in slides, tables, captions and math. | "about 2× faster" → aproximadamente el doble de rápido ; "3× larger" → 3 veces mayor ; slide: 2× más rápido |
-| Approximation | aproximadamente, unos/unas, cerca de; *aprox.* only in tables and slides; "an order of magnitude" → un orden de magnitud. | "roughly 90%" → aproximadamente el 90% ; "about 100 pixels" → unos 100 píxeles |
+| Approximation | aproximadamente, unos/unas, cerca de; *aprox.* only in tables and slides; "an order of magnitude" → un orden de magnitud. | "roughly 90%" → aproximadamente el 90 % ; "about 100 pixels" → unos 100 píxeles |
 | Ordinals | Written out up to *décimo*, agreeing (la tercera época, el primer paso); beyond that the cardinal after the noun. No `3ª`, no `3.º` in body text. | "the 12th layer" → la capa 12 |
 | Decades, years | "the 2010s" → la década de 2010; "in 2017" → en 2017. | ✗ los 2010s, ✗ los años 2010's |
 | Money | Amount, space, currency name, in the source's currency. | "\$2.50" → 2.50 dólares |
 
 Quantities, signs and orders of magnitude stay exact; do not round or convert
 units or currencies. The only change to a numeral is the thousands grouping
-(`10,000` → `10 000`); `l10n check` accepts it once `es` has
+(`10,000` → `10 000`); `l10n check` accepts it with the Spanish setting
 `check: {thousands: space}` (§10). Two cases make the check report a numeral as
 missing although the translation is right; name the block in NOTES: a digit
 that Spanish must write as a word ("1 path" → un solo camino *(test)*), and
@@ -463,10 +448,10 @@ the senses apart in the sentence.
 | `heading` | Noun phrase, sentence case, no full stop, no English gloss. English "-ing + object" becomes a noun + *de*, not a gerund or infinitive. A question stays a question, with ¿…?. | "Learning a Kernel" → Aprendizaje de un núcleo *(test)* ✗ Aprendiendo un núcleo ; "Edge Detection" → Detección de bordes ; "Why Depth Helps" → Por qué ayuda la profundidad ; "Why Does Depth Help?" → ¿Por qué ayuda la profundidad? |
 | `caption` | Body register without *nosotros*/*usted*; a full stop exactly when the English caption has one. Keep `(a)`, `(b)`. | "Masks compose by logical AND." → Las máscaras se combinan mediante un Y lógico. |
 | `slide_title`, `kicker` | Noun phrase, sentence case, as short as the English, no full stop. Drop articles where Spanish headlines allow. | `title="Implementing 2D Cross-Correlation in Code"` → `title="Implementación de la correlación cruzada 2D"` ; `[Concept Check]{.kicker}` → `[Repaso de conceptos]{.kicker}` |
-| `slide_text` | Short statements with *se* or noun phrases; no *nosotros*, no *usted*, no *tú*; instructions as infinitives; one line where the English is one line; no full stop after a single-phrase bullet. Bold lead-ins keep bold and colon; a capital follows (§2). | "**4D framework tensors:** Reshape `X` and `Y` to 4D tensors … and minimize …" → **Tensores 4D del framework:** Cambiar la forma de `X` e `Y` a tensores 4D … y minimizar … ✗ … damos a `X` y `Y` forma de tensores 4D … y minimizamos *(test)* |
+| `slide_text` | Short statements with *se* or noun phrases; no *nosotros*, no *usted*, no *tú*; instructions as infinitives; one line where the English is one line; no full stop after a single-phrase bullet. Bold lead-ins keep bold and colon; a capital follows (§2). | "**4D framework tensors:** Reshape `X` and `Y` to 4D tensors … and minimize …" → **Tensores 4D del framework:** Dar forma de tensor 4D a cada variable (`X`, `Y`) … y minimizar … |
 | Concept-check slides | Questions to the audience are impersonal: *se aplica*, *¿cuál es …?*. | "You apply an unpadded $3 \times 3$ kernel … What is the output shape?" → Se aplica un núcleo de $3 \times 3$ sin relleno … ¿Cuál es la forma de la salida? ✗ aplicas un núcleo … *(test)* |
-| `exercise` | *usted* imperative for instructions (Demuestre, Calcule, Deduzca, Diseñe, Implemente, Compare, Explique); direct questions with ¿…?, conditional for "how would you": *¿Cómo diseñaría …?*. Reason: the form of Spanish-language university textbooks, and the imperative of the body register (§1.2). The bare infinitive (*Diseñar …*) is kept for slides. A bold exercise title stays bold, with its full stop. `[code]` and ● are copied. (to confirm) | "1. [code] **Hand-designed kernels.** Design some kernels manually." → 1. [code] **Núcleos diseñados a mano.** Diseñe algunos núcleos manualmente. ✗ Diseña … *(test)* ✗ Diseñar … *(test)* ; "Show that the errors sum to zero. Why?" → Demuestre que los errores suman cero. ¿Por qué? |
-| `tab_note` | Body register. Describe this framework only; never compare frameworks. API names stay in code. | "PyTorch's `nn.LazyLinear(1)` requires only the output dimension." → En PyTorch, `nn.LazyLinear(1)` solo necesita la dimensión de salida. |
+| `exercise` | *usted* imperative for instructions (Demuestre, Calcule, Deduzca, Diseñe, Implemente, Compare, Explique); direct questions with ¿…?, conditional for "how would you": *¿Cómo diseñaría …?*. Reason: the form of Spanish-language university textbooks, and the imperative of the body register (§1.2). The bare infinitive (*Diseñar …*) is kept for slides. A bold exercise title stays bold, with its full stop. `[code]` and ● are copied. | "1. [code] **Hand-designed kernels.** Design some kernels manually." → 1. [code] **Núcleos diseñados a mano.** Diseñe algunos núcleos manualmente. ✗ Diseña … *(test)* ✗ Diseñar … *(test)* ; "Show that the errors sum to zero. Why?" → Demuestre que los errores suman cero. ¿Por qué? |
+| `tab_note` | Body register. Keep the focus of the English tab, including any comparison or limitation it states. API names stay in code. | "PyTorch's `nn.LazyLinear(1)` requires only the output dimension." → En PyTorch, `nn.LazyLinear(1)` solo necesita la dimensión de salida. |
 | `note` | Register of its surroundings. Labels: **Note:** → **Nota:**, **Warning:** → **Advertencia:**, **Answers:** → **Respuestas:**, **Tip:** → **Consejo:** | "**Answers:**" → **Respuestas:** *(test)* |
 | `table_row` | Noun phrases; numbers and units as in §4. | "Training time" → Tiempo de entrenamiento |
 
@@ -561,7 +546,7 @@ siguiente:* before a display equation: end the clause naturally.
 | *el mismo / la misma* as a pronoun | A pronoun, a demonstrative, or nothing | ✗ la capa y los parámetros de la misma ✓ la capa y sus parámetros |
 | Subject first in every sentence | Put what is known first, the new information last | ✗ Calculamos luego … Actualizamos luego … ✓ A continuación calculamos … Con ello actualizamos … |
 | Inanimate subject + "tells us", "allows us to" | De aquí se deduce, Esto muestra que, Así podemos | "This result tells us that depth helps." ✗ Este resultado nos dice que … ✓ Este resultado muestra que la profundidad ayuda. ; ✗ Esto nos permite calcular (every time) ✓ Así podemos calcular |
-| "we can" every time as *podemos* | The verb itself, or *se puede* | "we can compute" → calculamos |
+| "we can" every time as *podemos* | Keep *podemos* or *se puede* when the claim is about feasibility, permission or a choice of methods. Use the present tense when narrating a step we actually take. | "We can integrate in either order." → Podemos integrar en cualquiera de los dos órdenes. "We now compute the gradient." → Calculamos ahora el gradiente. |
 | "there is / there are" as *hay* every time | A full verb | "There are three reasons." → Tres razones lo explican. |
 | "for 10 epochs" | durante 10 épocas | ✗ por 10 épocas |
 | "X times faster/larger than" | N veces más rápido que; el doble de | ✗ 2 veces tan rápido como |
@@ -579,7 +564,7 @@ In `languages.yml`, entry `es` (existing keys of `tools/l10n/config.py` and
 - `check: {thousands: space}`: `10,000` → `10 000` and `1,000` → `1000` pass
   the number check (§4). Without it every regrouped number is a warning.
 - `typography: {nbsp: true}`: the build puts no-break spaces into `10 000`
-  and between a number and its unit (`24 GiB`); translators type ordinary
+  and between a number and its unit or percent sign (`24 GiB`, `92.3 %`); translators type ordinary
   spaces (§2).
 - Unchanged defaults: `dir: ltr`; `check.cjk_adjacent` (irrelevant);
   `check.order: warning` (name-before-size reorders, §2.2, are acknowledged in
@@ -588,7 +573,7 @@ In `languages.yml`, entry `es` (existing keys of `tools/l10n/config.py` and
 In `es/strings.yml` (the existing `quarto.<key>` override mechanism):
 
 - `pdf.lang: "es"`.
-- Optional, after a build test (§11, question 4): `quarto.crossref-sec-prefix:
+- Optional build experiment for lowercase in-text prefixes (§2.1): `quarto.crossref-sec-prefix:
   "sección"`, `quarto.crossref-fig-prefix: "figura"`,
   `quarto.crossref-tbl-prefix: "tabla"`, `quarto.crossref-ch-prefix:
   "capítulo"`, `quarto.crossref-eq-prefix: "ecuación"`, leaving the caption
@@ -609,72 +594,56 @@ Would need new code:
   this build.
 - **A check for `¿`/`¡`:** a translated block that contains `?` without `¿`
   (outside protected tokens) could be a warning; no such switch exists.
-- **A check for the reference article** (§2.1): `del`/`el` before a non-`chap_`
-  reference, or `la` before a `chap_` one, could be a warning.
+- **A check for the reference article** (§2.1) would need the rendered noun
+  and the target's numbering status. Exempt title-only references.
 
-## 11. For the author to confirm
+## 11. Author decisions (2026-11-30)
 
-1. **Reader address** (§1.2, §8): *usted* for the few direct addresses and for
-   exercises (*Demuestre que …*). Alternative: *tú* (*Demuestra que …*), which
-   two of the three test translators chose and which Spain's tutorials use.
-   Proposed: *usted*, as the one form that is unmarked in every country.
-2. **Decimal point and thousands space** (§4): 0.5 and 10 000 in prose.
-   Proposed: yes, as ruled for German, and in line with the RAE's
-   recommendation of the point.
-3. **Percent without a space** (§4): 92.3%, against the RAE's `92.3 %`.
-   Proposed: no space, as in the source and the German ruling.
-4. **Articles before references** (§2.1): *la* :numref: for sections, figures,
-   tables and equations, *el/del/al* for `chap_`. This departs from the German
-   ruling (no article), because Spanish grammar needs the article and the
-   gender follows from the label prefix. Also: should the build print the
-   in-text prefixes in lower case (la figura 7.3, as the RAE writes) or keep
-   Quarto's capitals (la Figura 7.3)? Proposed: articles yes; lower case after
-   a build test of the `quarto.crossref-*-prefix` overrides (§10).
-5. **Capital after a bold lead-in** (§2): **Supuesto central:** Los errores ….
-   The test translators wrote lower case. Proposed: capital, as in English and
-   the RAE rule for epigraphs.
-6. **Regional vocabulary** (§1.1): computadora, archivo, costo, video, píxel,
-   bucle, punto flotante. Proposed: as listed; the Spain-only alternatives
-   (ordenador, fichero, coste, vídeo, coma flotante) are excluded.
-7. **Loans kept** (§3.1, §3.3): dropout, stride, token, prompt, embedding,
-   logit, softmax, momentum, framework, pooling, Transformer; Spanish kept for
-   relleno, núcleo, lote, minilote, ajuste fino, preentrenamiento, atención,
-   retropropagación, parada temprana, decaimiento de pesos. Proposed: as
-   listed.
-8. **No italics on loans** (§2), against the RAE rule for unadapted foreign
-   words. Proposed: none, because `*…*` marks defined terms.
-9. **English gloss as `(en inglés, …)`** once per page (§3.5). Alternative:
-   the bare English word in parentheses, (padding). Proposed: with *en inglés*.
-10. **People's names as in English** (§6): Markov, Chebyshev, Kolmogorov.
-    Proposed: yes, as ruled for German.
-11. **Matrix entry = *elemento***, never *entrada* (§7); **acronyms without
-    plural *-s*** (las GPU) but loans with it (los tokens, los Transformers)
-    (§3.3). Proposed: as written.
-12. **Exercise and slide forms** (§8): *usted* imperative in exercises, bare
-    infinitive in slide instructions, impersonal *se* in concept checks.
-    Proposed: as written.
-13. **Post-training** has no glossary entry. Proposed: *el posentrenamiento*
-    (RAE: prefix *pos-* before a consonant or vowel), with the verb phrase
-    *ajustar tras el preentrenamiento*; a native reviewer should say whether
-    *postentrenamiento* reads better.
+1. Use *usted* for direct address and the first person plural for shared reasoning (§1.2).
+2. Use the decimal point and group thousands as in §4 (*0.5*, *2048*, *10 000*).
+3. Put a space before the percent sign in prose (*un 92.3 %*). Preserve math and code literally.
+4. Supply the article appropriate to the rendered reference, including *del* and *al* for numbered chapters. For title-only front matter, follow §2.1.
+5. Capitalize a sentence after a bold lead-in, as in **Supuesto central:** Los errores son independientes.
+6. Keep *computadora*, *archivo*, *costo*, *video*, *píxel*, *bucle* and *punto flotante* unless the live glossary specifies a different preferred term in that sense.
+7. Keep *dropout*, *stride*, *token*, *prompt*, *embedding*, *logit*, *softmax*, *momentum*, *framework*, *pooling* and *Transformer*. Use *relleno*, *núcleo*, *lote*, *minilote*, *ajuste fino*, *preentrenamiento*, *atención*, *retropropagación*, *parada temprana* and *decaimiento de pesos* for their respective concepts.
+8. Set loans in roman type. Preserve emphasis present in the English.
+9. At the first eligible occurrence per page, gloss the term as `(en inglés, …)`, following §3.5.
+10. Preserve the source spelling of people's names, including Markov, Chebyshev and Kolmogorov.
+11. A matrix entry is an *elemento*. Acronyms take their number from the article (*las GPU*). Countable loans take the plural forms in §3.3 (*los tokens*, *los Transformers*).
+12. Use the *usted* imperative for exercises, the infinitive for slide instructions and impersonal wording for concept checks.
+13. Use *el postentrenamiento* for the stage after pretraining.
 
-## 12. Proposed glossary corrections
+## 12. Using the live Spanish glossary
 
-All of these entries are `proposed` in `glossary/terms/es.jsonl`; none is
-verified. Until the glossary changes, translators follow this guide and record
-the term in DECISIONS.
+Look up the English concept and sense in the [Spanish glossary](../glossary/exports/es.md).
+The earlier corrections to the Transformer, embedding, pooling and floating-point
+families have been incorporated. Each compound has its own evidence status.
+The [record of the original corrections](../glossary/notes/es-style-guide-corrections.md)
+preserves the earlier forms.
 
-| Concept | Glossary now | Proposed | Reason |
-|---|---|---|---|
-| transformer, transformer block, transformer encoder/decoder, vision transformer, diffusion transformer | transformador, bloque transformador, codificador transformador, transformador de visión, transformador de difusión | Transformer; bloque Transformer; codificador / decodificador del Transformer; Vision Transformer (ViT); Diffusion Transformer (DiT) | An architecture name, kept in English like ResNet (TRANSLATING.md §7; same ruling in German and Japanese); *transformador* is the electrical device. |
-| word / position / rotary position / patch / user / item embedding, embedding layer, matrix, table, dimension | incrustación de palabras, incrustación posicional, incrustación posicional rotatoria, incrustación de parche, capa de incrustación, matriz / tabla de incrustaciones, dimensión de la incrustación | embedding de palabras, embedding posicional, embedding posicional rotatorio, embedding de parches, capa de embedding, matriz / tabla de embeddings, dimensión del embedding | The head entry `embedding` is already the loan *embedding*; the compounds must agree with it. |
-| pooling, max / average / global / global average / attention pooling, pooling layer, pooling window | agrupación, agrupación máxima, agrupación por promedio, …, capa de agrupación | pooling, max pooling, average pooling (pooling por promedio), pooling global, capa de pooling, ventana de pooling | *agrupación* / *agrupamiento* is also clustering; Spanish-language texts on CNNs write *pooling*, as the glossary already does for stride and dropout. |
-| floating point, floating-point precision, floating-point format | coma flotante, precisión de coma flotante, formato de coma flotante | punto flotante, precisión de punto flotante, formato de punto flotante | Agrees with the decimal point of §4; majority usage in Latin America. |
-| temperature | temperatura de softmax | temperatura (keep *temperatura de softmax* for "softmax temperature") | The book uses the bare word for sampling temperature. |
-| score function | función score | keep; add alternative *función de score* | Both occur; the check should accept either. |
-| cost | costo (alternative coste) | costo; remove the alternative *coste* | §1.1: one form. |
-| matrix-entry sense of "entry", "patch", "edge", "edge map", "flatten", "banded matrix", "built-in" | no entries | elemento, parche, borde, mapa de bordes, aplanar, matriz banda, integrado | Choices from the translation test that later units must share (§7, §9.1). |
-| deep learning, machine learning, framework, array, optimizer, post-training, standard normal distribution | no entries found | aprendizaje profundo, aprendizaje automático, framework (m.), array (m.), optimizador, posentrenamiento, distribución normal estándar | Head words of the book without an entry. |
+- For classification, *exactitud* counts correct predictions overall, *precisión*
+  is the fraction of predicted positives that are correct, and *exhaustividad*
+  is the fraction of actual positives detected. Readers may also know the last
+  metric as *sensibilidad*. Keep the three metrics distinct in tables and figures.
+- For convolutions, use *núcleo*, *relleno* and *stride* in book prose.
+  Spanish courses also use *kernel*, *padding* and *paso* for these operations.
+  Preserve the spelling of API arguments such as `kernel_size` and `stride`.
+  A GPU kernel and a covariance kernel have their own entries (§9.1).
+- Match the headword even when a related compound has a translation. For
+  example, consult *patch* for a bare image patch and *image patch* for
+  the compound. Use *parche* for the image region and *parche de imagen*
+  where the full compound is needed.
+
+The [Spanish usage review](../glossary/review/es-usage-2026-11-30.md) compares
+the glossary with course materials and research. Its corrections and the
+following terms from the original style-guide review are in the catalog.
+
+| English | Spanish |
+|---|---|
+| matrix entry, edge map, flatten, banded matrix | elemento, mapa de bordes, aplanar, matriz banda |
+| built-in, deep learning, machine learning | integrado, aprendizaje profundo, aprendizaje automático |
+| array, optimizer, standard normal distribution | array, optimizador, distribución normal estándar |
+| post-training | postentrenamiento |
 
 ## 13. Sources
 
@@ -685,8 +654,7 @@ Read for this draft, in this repository, on 2026-11-26:
   `thousands: space`; token order a warning), `tools/l10n/glossary.py`
   (inflected forms of a glossary term are accepted: *matriz* in *matrices*),
   `tools/l10n/config.py`, `languages.yml`.
-- `glossary/terms/es.jsonl` (1,191 entries: 76 `verified_external`, 1,115
-  `proposed`) and `glossary/notes/es-fr-pt.md` (sources: localized Google for
+- `glossary/terms/es.jsonl` and `glossary/notes/es-fr-pt.md` (sources: localized Google for
   Developers glossaries and paired Stanford CS229/CS230 notes).
 - `evals/es-conv-layer/`: RESULTS.md and the nine answer files of Fable, Opus
   and Sonnet with their DECISIONS and NOTES. Examples marked *(test)* are
@@ -696,9 +664,11 @@ Read for this draft, in this repository, on 2026-11-26:
   `_language-es.yml` (Figura, Tabla, Sección, Capítulo, Ecuación), and the
   finished guides `de/style.md` and `ja/style.md`.
 
-Not checked (stated from the drafter's knowledge; no web source or book was
-opened): the RAE/ASALE *Ortografía* (2010) and *Diccionario panhispánico de
+Unchecked in the original draft: the RAE/ASALE *Ortografía* (2010) and *Diccionario panhispánico de
 dudas* for the points of §1.4, §2 and §4; the usage of Spanish-language
 textbooks (*usted* imperative in exercises; *pooling*, *dropout*, *stride*
 kept in Spanish books on deep learning); the regional distribution of the
 word pairs in §1.1 and of the decimal sign; the babel-spanish defaults (§10).
+
+The 2026-11-30 review also checked the two letter names and the sound-based
+conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y).
