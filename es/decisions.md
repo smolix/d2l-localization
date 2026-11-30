@@ -5,4 +5,16 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 ## Lexicon
 
 <!-- l10n:lexicon -->
+- Advanced (book part) → Temas avanzados
+- agentic AI → agentes de inteligencia artificial — en prosa sobre herramientas capaces de actuar.
+- Attic (book part) → Archivo — reúne capítulos de la primera edición pendientes de actualizar.
+- Basics (book part) → Fundamentos
+- Image Models (book part) → Modelos de imágenes
+- issue (GitHub) → incidencia — elemento de seguimiento en un repositorio.
+- Language Models (book part) → Modelos de lenguaje
+- Mathematics for Deep Learning (book part) → Matemáticas para el aprendizaje profundo
+- namespace → espacio de nombres
+- pull request → solicitud de incorporación de cambios — en el contexto de GitHub.
+- semi-supervised learning → aprendizaje semisupervisado — el prefijo se escribe unido.
+- serving (model deployment) → atención de solicitudes de inferencia — el modelo ya está disponible para responder.
 <!-- l10n:lexicon-end -->
