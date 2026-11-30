@@ -703,3 +703,5 @@ conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y)
 - En un título que compare el consumo de memoria, nombrar qué se mide y respecto a qué referencia se expresa el cambio. «La mitad de memoria para los pesos en inferencia» y «ahorro de memoria por paso» describen mediciones distintas.
 
 - En las diapositivas de cierre, traducir «Summary: X» como «Resumen: X», con el tema en minúscula salvo los nombres propios y las siglas.
+
+- En las diapositivas de cierre, traducir «Summary & Key Takeaways» como «Resumen y puntos clave». Si el título añade un tema, conservarlo después de los dos puntos.
