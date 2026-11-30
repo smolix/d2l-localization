@@ -689,3 +689,9 @@ conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y)
 - En una diapositiva de continuación, conservar la traducción de la parte del título que el original repite y añadir «(cont.)». Si el título inglés abrevia el anterior, aplicar la misma abreviación al español.
 
 - Cuando el original describa un límite impuesto por el ruido, nombrar la magnitud que alcanza ese límite. Distinguir la pérdida esperada, el error de prueba esperado y el error estándar de un parámetro. Dentro del mismo pasaje, «ese mínimo» basta si el referente sigue claro.
+
+- Al describir tasas o una matriz de confusión normalizada, identificar el grupo que forma el denominador según las etiquetas de los ejes. En «por filas» y «por columnas», conservar la orientación de la figura concreta.
+
+- Cuando el texto hable de la posición del eje de canales, expresar «al principio» y «al final» respecto de los ejes espaciales. En un minilote con los canales al principio, el eje de lote puede preceder al de canales.
+
+- Al describir una partición oficial que el libro usa con otro fin, distinguir su denominación en el conjunto de datos de su uso en el experimento. Si el original dice «used for validation», conservar «usada para validación».

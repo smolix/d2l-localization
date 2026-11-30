@@ -1,0 +1,9 @@
+# Notes on chapter_linear-classification/softmax-regression-scratch.md#u02 (codex gpt-6.2-astra (medium), 2026-11-30 21:28 UTC)
+
+- bb9ae1d6: Las pérdidas matemáticas superan ligeramente 0 y 1000. El cálculo en la precisión utilizada devuelve los valores indicados. Una exponencial intermedia puede redondearse a cero sin invalidar la pérdida.
+- 76b3a150: La advertencia sobre «optimization» es un falso positivo. «Optimizamos la entropía cruzada» expresa la operación con un verbo, de acuerdo con el registro de la página.
+- 76b3a150, 6e151cf8, 6ab12091: Conviene acotar en el original la garantía de estabilidad para cualquier magnitud. El desplazamiento evita el desbordamiento de las exponenciales y el logaritmo de cero. Aun con logits finitos, la pérdida puede superar el máximo representable si la diferencia entre el mayor logit y el de la clase verdadera es suficientemente grande.
+- 324d790f: Las dos versiones coinciden en aritmética exacta para probabilidades positivas mientras el recorte esté inactivo. Si se activa el recorte o la versión con productos internos evalúa cero por el logaritmo de cero, la equivalencia puede fallar.
+- 8da8096a: El límite inferior de `1e-12` se aplica a la probabilidad antes de tomar el logaritmo. Para la pérdida representa un límite superior.
+- 9877c042: La advertencia sobre «2,048» es un falso positivo. En español, 2048 se escribe sin separador. Se explicita que la comparación de formatos presupone una función softmax sin desplazamiento. La última pregunta habla del intento de superar 2048 porque, con redondeo al más cercano y desempate al par, sumar 1 a 2048 en FP16 vuelve a dar 2048.
+- dd51eff9: Usar la misma distribución inicial no garantiza trayectorias idénticas. La traducción precisa las condiciones de la equivalencia matemática. En punto flotante, el redondeo también puede producir diferencias.

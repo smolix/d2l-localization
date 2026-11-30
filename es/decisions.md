@@ -6,11 +6,13 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 
 <!-- l10n:lexicon -->
 - action-value function → función de valor de acción — Da el retorno esperado al tomar una acción en un estado y seguir después la política indicada.
+- adaptive reuse → reutilización adaptativa — Los resultados de evaluaciones anteriores guían el diseño del siguiente modelo.
 - adjoint (reverse-mode differentiation) → adjunto — Derivada de la salida escalar respecto a un valor intermedio. La variable que la almacena es la «variable adjunta».
 - Advanced (book part) → Temas avanzados
 - affine map → aplicación afín — Aplicación lineal seguida de una traslación.
 - affine model → modelo afín — Admite un término constante.
 - agentic AI → agentes de inteligencia artificial — en prosa sobre herramientas capaces de actuar.
+- area under the ROC curve → área bajo la curva ROC — Conservar la sigla AUC.
 - aspect ratio (image) → relación de aspecto — Relación entre el ancho y el alto de una imagen.
 - Attic (book part) → Archivo — reúne capítulos de la primera edición pendientes de actualizar.
 - augmented design matrix → matriz de diseño aumentada — En el ajuste afín incluye una columna de unos.
@@ -19,21 +21,39 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - backend (framework-specific library implementation) → implementación correspondiente al framework — Se puede intercalar el nombre de la biblioteca después de «implementación».
 - backward sweep → barrido hacia atrás — En modo inverso, recorre el grafo en orden topológico inverso.
 - balanced fitting → ajuste equilibrado — Ajuste intermedio entre el subajuste y el sobreajuste.
+- base class → clase base — Clase de la que heredan otras clases.
 - base model → modelo base — Modelo de propósito general que se adapta después del preentrenamiento.
 - baseline (reference model) → modelo de referencia — Modelo con el que se comparan las predicciones o el rendimiento.
 - Basics (book part) → Fundamentos
+- batch axis → eje de lote — Eje que recorre los ejemplos de un lote.
+- Bayes boundary → frontera de Bayes — Frontera de decisión óptima según la regla de Bayes.
+- Bayes logit adjustment → ajuste de los logits con la regla de Bayes — A cada logit se suma el logaritmo de la probabilidad a priori de destino de su clase dividida por la de origen.
+- Bayes-optimal boundary → frontera óptima de Bayes — Conservar la mención explícita de optimalidad.
 - bias–variance identity → identidad de sesgo y varianza — Igualdad que descompone el error cuadrático esperado.
 - bias–variance trade-off → compromiso entre sesgo y varianza — Relación entre sus contribuciones al error esperado.
+- bin (group of predictions by confidence) → intervalo — Forma breve una vez identificada la magnitud por la que se agrupan las predicciones.
 - binary classification → clasificación binaria — La variable objetivo admite dos clases.
+- binary labeling → etiquetado binario — Asignación de una de dos etiquetas a cada punto.
 - bitter lesson → lección amarga — Expresión de Rich Sutton.
+- black-box shift estimation → estimación del cambio de distribución mediante caja negra — Conservar la sigla BBSE.
 - boilerplate → código repetitivo — Código que se vuelve a escribir con la misma estructura.
+- Bradley--Terry model → modelo de Bradley-Terry — Modelo de preferencias para elecciones entre dos alternativas.
 - build (compiled software release) → versión compilada — Designa el producto de la compilación para una plataforma.
 - build dependency → dependencia de compilación — Paquete o componente necesario para compilar el software.
 - business logic → lógica de negocio — Reglas de una aplicación que asocian sucesos con acciones.
 - cell (notebook) → celda — Bloque de un cuaderno de Jupyter.
 - centering (data) → centrado — Consiste en restar las medias respectivas.
 - central differences → diferencias centrales — Aproximación de una derivada con evaluaciones a ambos lados del punto.
+- channel-first (tensor layout) → canales al principio — En prosa, «formato con los canales al principio». El eje de canales precede a los ejes espaciales.
+- channel-last (tensor layout) → canales al final — En prosa, «formato con los canales al final». El eje de canales sigue a los ejes espaciales.
+- chapter roadmap → recorrido del capítulo — Secuencia de temas que presenta el capítulo.
 - check your understanding → Comprobación de lo aprendido — Rótulo de las diapositivas que plantean preguntas al lector.
+- chicken (example class) → gallina — Etiqueta de la clase 2 en el ejemplo de clasificación de animales.
+- clamp (numerical operation) → recorte — Si solo se impone un límite inferior, los valores menores se elevan hasta ese límite.
+- class mean → media de la clase — Para imágenes, la imagen media se calcula píxel a píxel.
+- class prior → probabilidad a priori de la clase — Probabilidad marginal de la clase antes de observar la entrada.
+- class-weighted loss → pérdida ponderada por clase — El peso de cada ejemplo depende de su clase.
+- classifier two-sample test → prueba de dos muestras con un clasificador — Compara dos distribuciones mediante la capacidad de un clasificador para distinguir sus muestras.
 - clustering → agrupamiento — El verbo correspondiente es «agrupar».
 - coding agent → agente de programación — Con el modificador autonomous, «agente autónomo de programación».
 - collinearity → colinealidad — Dependencia lineal entre columnas de la matriz de diseño.
@@ -41,26 +61,38 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - computation DAG → grafo dirigido acíclico de cálculo — Tras presentar la sigla, usar «DAG de cálculo».
 - computation graph → grafo de cálculo — En cálculo, representa las dependencias entre variables y operaciones.
 - computational graph → grafo computacional — En diferenciación automática, sus dependencias determinan cómo se propagan las derivadas.
+- concept shift → cambio de concepto — Cambia la distribución condicional de la etiqueta dada la entrada.
+- confidence (classification prediction) → confianza — Probabilidad que el clasificador asigna a la clase predicha.
 - confidence band → banda de confianza — Banda que expresa la incertidumbre a lo largo de una curva.
+- confidence bin → intervalo de confianza predicha — Agrupa predicciones según la probabilidad asignada a la clase elegida.
 - confidence interval → intervalo de confianza — Intervalo calculado a partir de la muestra para estimar un parámetro.
+- confidence radius → radio de confianza — Semianchura del intervalo de confianza simétrico. Basta con «radio» una vez identificado el intervalo.
 - control flow → flujo de control — Incluye los bucles y las bifurcaciones de un programa.
 - convergence floor → límite inferior de convergencia — Valor límite de la magnitud estudiada durante el entrenamiento.
 - convergence rate → tasa de convergencia — Ritmo al que disminuye el error.
+- convex hull → envolvente convexa — Menor conjunto convexo que contiene los puntos dados.
+- correctness indicator → indicador de acierto — Vale uno si la clase predicha coincide con la etiqueta y cero en caso contrario.
+- cost (classification error) → costo — Penalización asociada a una decisión incorrecta.
+- cost-sensitive decision threshold → umbral de decisión según los costos — Depende de los costos de los distintos errores.
 - count (observed quantity) → recuento — Número de sucesos u objetos observados.
 - coupled update → actualización acoplada — La transformación del gradiente también se aplica al término de penalización.
 - covariate → covariable — Atributo de entrada en un problema de predicción.
+- coverage (confidence interval) → cobertura — Probabilidad de que el intervalo contenga el valor verdadero del parámetro.
 - Cramér–Rao bound → cota de Cramér-Rao — Cota inferior de la varianza de un estimador insesgado.
 - credit assignment → asignación de crédito — Atribución de un resultado a las acciones que contribuyeron a él.
 - cross term → término cruzado — Término que contiene el producto de dos sumandos al desarrollar un cuadrado.
 - cross-polytope → politopo cruzado — Generaliza el rombo que representa la bola de la norma ℓ₁ en dos dimensiones.
 - cross-product (statistics) → producto cruzado — Producto de dos variables medidas en una misma observación.
+- cumulative distribution function → función de distribución acumulada — Probabilidad de obtener un valor menor o igual que un umbral.
 - data curation → curación de datos — En este capítulo aparece en «bibliotecas de curación de datos».
 - data generator → generador de datos — Función que produce los ejemplos.
 - data loader → cargador de datos — Componente que suministra los ejemplos o lotes durante el recorrido.
+- data module → módulo de datos — El identificador DataModule conserva su grafía.
 - data point → punto de datos — Usar esta forma cuando se enumera como sinónimo de «ejemplo».
 - data-generating process → proceso generador de datos — Mecanismo del que proceden los ejemplos.
 - death cap → oronja verde — Nombre común de Amanita phalloides. Usarlo en el ejemplo, el pie de figura y el ejercicio.
 - decision boundary → frontera de decisión — Superficie que separa las regiones asignadas a distintas clases.
+- decision region → región de decisión — Conjunto de entradas para las que una clase alcanza la puntuación máxima.
 - decision threshold → umbral de decisión — Valor de la probabilidad que separa las decisiones.
 - decision tree → árbol de decisión — En plural, «árboles de decisión».
 - decorator (Python) → decorador — Construcción que puede aplicarse con `@`.
@@ -69,9 +101,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - density ratio → razón de densidades — Es el cociente de dos densidades. Su logaritmo se denomina «logaritmo de la razón de densidades».
 - design matrix → matriz de diseño — Contiene una fila por ejemplo u observación y una columna por característica.
 - design space → espacio de diseño — Conjunto de opciones que se consideran al diseñar una arquitectura.
+- dichotomy (VC theory) → dicotomía — Etiquetado binario de un conjunto de puntos.
 - dimensionality → dimensionalidad — En un vector de entrada, número de componentes.
 - directed acyclic graph → grafo dirigido acíclico — Conservar la sigla inglesa DAG, invariable en plural.
 - distributed training → entrenamiento distribuido — Aplicable al entrenamiento coordinado entre varios aceleradores.
+- domain classifier → clasificador de dominio — Distingue las entradas de origen de las de destino.
 - drift (parameter deviation) → desviación — Se mide respecto al valor verdadero del parámetro.
 - eager execution → ejecución inmediata — Las operaciones se ejecutan conforme se invocan.
 - eager layer → capa de inicialización inmediata — Reserva memoria para sus parámetros al construirse.
@@ -79,20 +113,28 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - effective number of parameters → número efectivo de parámetros — En la regresión ridge equivale a la suma de los factores de contracción.
 - eigenbasis → base de vectores propios — Base formada por vectores propios.
 - eigendirection → dirección propia — Cuando se identifica el vector, puede escribirse «en la dirección del vector propio».
+- empirical coverage → cobertura empírica — Proporción de intervalos observados que contienen el valor verdadero.
+- empirical error → error empírico — Proporción de errores en el conjunto observado.
 - envelope (family of curves) → envolvente — En la figura de escalado, indica la pérdida del mejor modelo para cada presupuesto.
 - environment (software installation) → entorno — Admite especificaciones como «entorno de CPU» y «entorno de desarrollo».
 - error bar → barra de error — El texto o la leyenda indica qué magnitud representa.
+- error rate (classification) → tasa de error — Proporción de ejemplos mal clasificados.
 - estimation error → error de estimación — Diferencia entre la estimación y el valor verdadero.
 - estimation variance → varianza de estimación — Variabilidad de la estimación entre muestras de entrenamiento.
 - exact arithmetic → aritmética exacta — Cálculo sin errores de redondeo.
 - excess loss → exceso de pérdida — Diferencia entre la pérdida y su mínimo de referencia.
+- expected cost → costo esperado — Media de los costos de una decisión ponderada por las probabilidades de sus posibles resultados.
 - expected loss → pérdida esperada — Pérdida de una acción ponderada por las probabilidades de sus posibles resultados.
 - exploitation (reinforcement learning) → explotación — Uso de la mejor estrategia conocida para obtener recompensas.
+- expressive power → capacidad expresiva — Describe qué funciones puede representar un modelo.
+- false-alarm rate → tasa de falsas alarmas — Fracción de los negativos reales que la prueba clasifica como positivos.
+- false-positive rate / false positive rate → tasa de falsos positivos — Fracción de los negativos reales que el clasificador marca como positivos.
 - feature engineering → ingeniería de características — Diseño de características para una tarea.
 - feature extractor → extractor de características — Componente que obtiene las características de una entrada.
 - feature scaling → escalado de características — Denominación completa de la operación.
 - feature selection → selección de características — Elección de las variables de entrada que se conservan.
 - feedback loop → bucle de retroalimentación — Mantener la misma expresión en la explicación y en el título del ejercicio.
+- flattening layer → capa de aplanamiento — Convierte cada ejemplo en un vector.
 - flop → operación de punto flotante — Unidad de recuento de operaciones.
 - flow matching → flow matching — Préstamo masculino en redonda para el método que entrena un campo de velocidades.
 - fold (cross-validation) → pliegue — Subconjunto que se reserva por turno para la validación.
@@ -102,31 +144,46 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - full-batch gradient descent / full-batch GD → descenso de gradiente con lote completo — Cada actualización usa todo el conjunto de entrenamiento.
 - fully connected network → red totalmente conectada — Describe la conectividad de la red.
 - functional update → actualización funcional — Devuelve un nuevo valor y conserva el original.
+- fused loss → pérdida fusionada — Combina en una sola operación los cálculos de la pérdida.
+- fused operation → operación fusionada — Combina varios cálculos en una sola operación.
 - garbage in, garbage out → si entra basura, sale basura — Conservar la expresión cuando el original cita el dicho.
 - gated recurrence → recurrencia con compuertas — En plural, «recurrencias con compuertas».
+- gather (integer indexing) → extracción mediante índices — Selección de elementos en las posiciones indicadas por índices enteros.
 - generating weight → peso generador — Coeficiente que se usa para generar las etiquetas.
 - generative adversarial network → red generativa antagónica — En plural, «redes generativas antagónicas».
 - generative modeling → modelado generativo — Mantener esta denominación en la exposición y el resumen.
 - generator (Python) → generador — Produce valores bajo demanda y se agota al completar el recorrido.
+- Gibbs' inequality → desigualdad de Gibbs — La entropía de la distribución verdadera es una cota inferior de la entropía cruzada.
 - gold-standard benchmark → patrón de referencia — Resultado que sirve para evaluar otros métodos.
+- Goodhart's law → ley de Goodhart — Conservar el apellido en la denominación de la ley.
 - gradient buffer → búfer de gradiente — Memoria donde se guarda el gradiente de un parámetro.
 - gradient tracking → seguimiento de gradientes — Registro de las operaciones necesarias para calcular gradientes.
 - graph detachment → desvinculación del grafo — Se refiere al grafo de diferenciación automática.
 - graphical model → modelo gráfico — Denominación de la familia de modelos estadísticos.
 - ground-truth parameter → parámetro verdadero — En datos sintéticos, valor conocido con el que se generaron los ejemplos. En plural, «parámetros verdaderos».
 - guidance scale (diffusion) → escala de guiado — Factor que regula la intensidad del guiado durante la generación.
+- Gumbel distribution → distribución de Gumbel — Para la variante estándar, usar «distribución de Gumbel estándar».
+- Gumbel-max trick → truco Gumbel-max — Método de muestreo que añade ruido de Gumbel independiente a los logits y elige la clase con la mayor puntuación resultante.
+- halfspace → semiespacio — Cada una de las dos regiones que delimita un hiperplano.
+- hard assignment → asignación dura — Selección de una sola clase para un ejemplo.
 - hard label → etiqueta categórica — Expresa la clase elegida sin indicar una probabilidad.
+- head (classifier) → cabezal — Componente de salida que produce los logits de las clases.
 - head (object detector) → cabezal — Componente que produce una predicción del detector.
 - headless mode → modo sin interfaz gráfica — En el panel de progreso desactiva el trazado de figuras.
+- heatmap → mapa de calor — El color de cada celda indica su valor.
 - heavy tails → colas pesadas — Propiedad de una distribución de probabilidad.
 - Hessian–vector product → producto hessiana-vector — Mantener el mismo orden de factores que en «producto jacobiana-vector».
+- hidden size → dimensión oculta — Número de componentes de la representación oculta.
+- Hoeffding's inequality → desigualdad de Hoeffding — Desigualdad de concentración para sumas de variables independientes y acotadas.
 - homoscedastic → homocedástico — La varianza condicional es constante.
 - hook (software extension point) → punto de extensión — Para un método concreto puede usarse el nombre de su función, como «método de preparación».
 - hosted notebook → cuaderno alojado en la nube — En este capítulo designa el cuaderno que se ejecuta en un servicio remoto.
 - human-preference alignment → alineación con las preferencias humanas — Mantener la forma completa cuando preference alignment retoma las mismas preferencias.
 - hyperparameter sweep → barrido de hiperparámetros — Serie de entrenamientos con distintas configuraciones.
 - Image Models (book part) → Modelos de imágenes
+- importance weighting → ponderación por importancia — Los pesos de los ejemplos corrigen diferencias entre distribuciones.
 - in place / in-place (memory update) → en la misma zona de memoria — En títulos y diapositivas se puede abreviar a «en la misma memoria». Si ya se identificó el búfer, usar «en ese mismo búfer».
+- indicator tensor → tensor indicador — Cada elemento indica si se cumple una condición.
 - instance (dataset example) → instancia — Sinónimo de «ejemplo» en un conjunto de datos.
 - instance (object-oriented programming) → instancia — Objeto de una clase.
 - irreducible noise → ruido irreducible — En la descomposición del error cuadrático, su contribución es la varianza del ruido de la etiqueta.
@@ -137,19 +194,32 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - K-fold cross-validation → validación cruzada de K pliegues — Conservar el número o el símbolo del original, incluido `$K$` en notación matemática.
 - kernel method → método de núcleo — En plural, «métodos de núcleo».
 - key takeaways → Ideas clave — Rótulo de las diapositivas de resumen.
+- label flip (class interchange) → intercambio de etiquetas — Dos clases intercambian sus etiquetas.
+- labeling (assignment of class labels) → etiquetado — Asignación de una etiqueta a cada punto.
+- labeling rule → regla de etiquetado — Asigna una etiqueta a una entrada.
 - Language Models (book part) → Modelos de lenguaje
+- law of total probability → ley de la probabilidad total — Expresa una probabilidad marginal como suma de probabilidades condicionales ponderadas.
 - lazy layer → capa de inicialización diferida — Crea los tensores de parámetros cuando conoce la forma de la entrada.
 - lazy shape inference → inferencia diferida de la forma — La capa determina la forma al recibir la primera entrada.
 - leading coefficient → coeficiente principal — Coeficiente del término de mayor grado.
 - leakage / data leakage (data preprocessing) → fuga de datos — Incluye el uso de información del conjunto de prueba al ajustar la imputación o el escalado.
+- learnable parameter → parámetro entrenable — Parámetro que el optimizador puede ajustar durante el entrenamiento.
 - learning algorithm → algoritmo de aprendizaje — Procedimiento que aprende a partir de datos.
 - learning-rate scheduler → programador de la tasa de aprendizaje — Objeto que aplica la programación durante el entrenamiento.
 - leave-one-out cross-validation → validación cruzada dejando uno fuera — Se reserva un ejemplo en cada ronda.
 - light tails → colas ligeras — Propiedad de una distribución de probabilidad.
+- linear halfspace → semiespacio lineal — El clasificador lineal puede incluir un término de sesgo.
+- linear template classifier → clasificador lineal basado en plantillas — Cada clase tiene una plantilla de pesos.
+- linearly separable → linealmente separable — Un clasificador lineal puede clasificar los datos con margen estrictamente positivo.
 - lock file → archivo de bloqueo — Fija las versiones de las dependencias de un entorno.
+- log-odds (pairwise class comparison) → logaritmo del cociente de probabilidades — Compara las probabilidades de dos clases concretas. Son complementarias en el caso binario.
+- logistic sigmoid → sigmoide logística — En la regresión softmax de dos clases, transforma la diferencia entre los logits en la probabilidad de la primera clase.
+- LogSumExp trick → truco de LogSumExp — Reformulación numéricamente estable que resta el máximo de los logits antes de calcular las exponenciales.
+- lookup table → tabla de consulta — En el ejemplo de memorización, almacena las etiquetas de los ejemplos de entrenamiento.
 - loss scaling (loss normalization) → cambio de escala de la pérdida — La definición o el promedio introducen un factor constante.
 - machine epsilon → épsilon de máquina — Diferencia entre uno y el siguiente número representable por encima de uno.
 - machine precision → precisión de máquina — Precisión numérica de la aritmética de punto flotante.
+- majority vote → voto mayoritario — Para la acción, usar «elegir por mayoría».
 - manifold → variedad — Admite calificativos como «variedad no lineal».
 - marginal slope → pendiente marginal — Cambio en la predicción por unidad de una característica con las demás fijas.
 - Markov transition kernel → núcleo de transición de Markov — Especifica la distribución del estado siguiente dado el estado actual y, cuando corresponde, la acción.
@@ -157,15 +227,21 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - matrix-vector product → producto matriz-vector — Producto de una matriz por un vector.
 - mean squared distance → distancia cuadrática media — Media de los cuadrados de las distancias.
 - mean squared error → error cuadrático medio — Conservar la sigla inglesa MSE.
+- memorizer → modelo que memoriza — Modelo que recuerda los ejemplos de entrenamiento.
 - micro-batch → microlote — Subdivisión de un lote cuyo gradiente se calcula por separado.
 - micro-batching → procesamiento por microlotes — Procesamiento de las subdivisiones de un lote.
 - minibatch stochastic gradient descent / minibatch SGD → descenso de gradiente estocástico con minilotes — Usar «SGD con minilotes» para la forma abreviada.
 - minimum-norm solution → solución de norma mínima — Solución de menor norma entre todos los minimizadores.
+- miscalibration → desajuste de calibración — Discrepancia entre la confianza predicha y la frecuencia de aciertos.
+- misspecified model → modelo mal especificado — La familia de modelos no representa la relación verdadera.
 - model class → clase de modelos — Conjunto de funciones entre las que se elige un predictor.
 - model family → familia de modelos — Conjunto de modelos que se obtienen al variar los parámetros.
 - Moore--Penrose pseudoinverse → pseudoinversa de Moore-Penrose — Unir los apellidos con un guion.
 - motion planner → planificador de movimiento — Componente que elige la trayectoria.
+- multinomial logistic regression → regresión logística multinomial — Nombre alternativo de la regresión softmax.
+- multiply-add → operación de multiplicación y suma — En el recuento del producto matricial, comprende una multiplicación y una suma.
 - namespace → espacio de nombres
+- nat → nat — Unidad de información para logaritmos naturales. El plural es «nats».
 - noise floor (expected error) → error mínimo debido al ruido — Mínimo del error esperado atribuible al ruido irreducible.
 - noise floor / loss floor (expected loss) → pérdida mínima debida al ruido — Mínimo de la pérdida esperada atribuible al ruido irreducible.
 - noise schedule (diffusion) → programación del ruido — Describe cómo varía el coeficiente de ruido a lo largo de la trayectoria.
@@ -174,49 +250,74 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - notebook bundle → paquete de cuadernos — Designa el conjunto descargable que se distribuye para cada framework.
 - offline (learning) → sin interacción con el entorno — El aprendizaje utiliza datos recopilados previamente.
 - offset (affine model) → término constante — Sinónimo de «sesgo» e «intercepto» en este modelo.
+- one-hot (categorical encoding) → one-hot — Modificador invariable en «vector one-hot», «etiqueta one-hot» y «valor objetivo one-hot».
+- one-hot encoding → codificación one-hot — Cada categoría se representa con un único uno y ceros en las demás posiciones.
+- one-hot matrix → matriz con codificación one-hot — En la matriz de etiquetas, cada fila codifica la clase de un ejemplo.
 - optimization algorithm → algoritmo de optimización — Mantener también en el encabezado plural «Algoritmos de optimización».
 - optimization error → error de optimización — Error atribuible a la optimización de la función objetivo.
 - oracle parameters → parámetros del oráculo — Parámetros verdaderos que sirven de referencia para la predicción.
 - order (tensor) → orden — Número de ejes del tensor.
+- ordinal regression → regresión ordinal — Se aplica a clases con un orden natural.
 - ordinary least squares → mínimos cuadrados ordinarios — Ajuste sin penalización explícita que también puede aplicarse a un sistema aumentado.
 - outer loop → bucle externo — Bucle que contiene otro bucle.
 - outer product → producto exterior — En la actualización matricial, el producto de un vector columna por un vector fila da una matriz.
 - outer sum → suma externa — Suma de cada elemento de un vector con cada elemento del otro.
+- overhead (computación) → costo adicional — Usar «costo adicional por lote» cuando esa sea la unidad de medición.
+- overparameterized → sobreparametrizado — Se aplica en este capítulo a redes con capacidad para ajustar etiquetas aleatorias.
 - override (inherited method) → redefinir — Una subclase proporciona su propia implementación.
 - parameter allocation → reserva de memoria para los parámetros — Reserva de espacio para los tensores de parámetros.
 - parameter error → error de los parámetros — Diferencia entre los parámetros estimados y los verdaderos.
 - partial observability → observabilidad parcial — La observación puede ocultar parte del estado del entorno.
 - path (graph) → camino — Secuencia de aristas que conecta dos nodos.
 - perception network → red de percepción — En el ejercicio de conducción, red que etiqueta los píxeles.
+- performative prediction → predicción performativa — Las acciones que desencadena la predicción modifican la distribución de los datos futuros.
 - personalization (recommendation) → personalización — Selección de elementos según las preferencias de cada persona.
 - pessimistic bias → sesgo pesimista — En la estimación del error, tendencia a sobreestimarlo.
+- pigeonhole principle → principio del palomar — Principio de conteo.
 - pin (dependency version) → fijar — Usar «fijar las versiones de las dependencias» cuando el archivo de bloqueo sea el sujeto.
 - pinball loss → pérdida cuantílica — Pérdida lineal por tramos que pondera la subestimación y la sobreestimación según el cuantil.
+- plug-in normal interval → intervalo normal con varianza estimada — La varianza se estima a partir de la proporción de errores observada.
 - polynomial curve fitting → ajuste de curvas polinómicas — Usar también en títulos.
 - polynomial feature → característica polinómica — En el ajuste del capítulo, cada característica es un monomio de la entrada.
+- population error → error poblacional — Probabilidad de error del clasificador en la población.
+- positive predictive value → valor predictivo positivo — Fracción de los resultados positivos que corresponden a positivos reales.
 - posterior density → densidad a posteriori — Densidad de la distribución a posteriori.
 - power law → ley de potencias — Describe la forma matemática de la relación.
+- precision-recall curve → curva de precisión-exhaustividad — Representa la precisión en función de la exhaustividad al variar el umbral.
 - predictable scaling → escalado predecible — Usar «escalado» también en «ley de escalado».
+- predictive policing → vigilancia policial predictiva — Uso de predicciones de delincuencia para decidir dónde asignar patrullas.
+- prefetch (data loading) → precargar — Leer un lote antes de que se necesite para el cálculo.
+- prevalence → prevalencia — Proporción de la población que presenta la afección.
 - probability mass function → función de masa de probabilidad — Se conserva la sigla inglesa PMF para la función que asigna probabilidades a valores discretos.
 - probability path (diffusion) → trayectoria de distribuciones de probabilidad — Cada instante de la trayectoria corresponde a una distribución.
+- probit model → modelo probit — Modelo de elección con ruido gaussiano.
 - progress board → panel de progreso — Muestra las curvas de entrenamiento y validación.
+- proper scoring rule → regla de puntuación propia — La puntuación esperada es óptima cuando se declara la distribución verdadera.
 - proximal step → paso proximal — Paso que aplica el operador proximal de la penalización.
 - pseudorandom number generator (PRNG) → generador de números seudoaleatorios — Conservar PRNG cuando aparezca la sigla.
 - pull request → solicitud de incorporación de cambios — en el contexto de GitHub.
 - quantile → cuantil — Para un nivel dado, escribir «cuantil de orden …».
+- randomized exploration → exploración aleatorizada — La elección de acciones incorpora el azar para obtener información sobre sus resultados.
 - rank (number of tensor axes) → orden — Usar «orden (rango)» cuando el original presente juntos los dos nombres.
 - ranking (search and recommendation) → ordenación — La acción correspondiente es «ordenar» los candidatos según la puntuación.
+- raw logits → logits sin normalizar — Salida del modelo antes de aplicar la función softmax.
 - realized noise → ruido observado — Valor concreto del ruido en un ejemplo.
 - rebinding (Python name) → reasignación de un nombre — El nombre pasa a referirse a otro objeto.
 - reduction (tensor operation) → reducción — Operación que combina los elementos a lo largo de uno o más ejes.
 - regularization constant → constante de regularización — Coeficiente que multiplica la penalización.
+- reject option (classification) → opción de abstenerse — El clasificador puede abstenerse de predecir una clase.
+- reliability diagram → diagrama de fiabilidad — Representa la exactitud empírica en función de la confianza media de cada intervalo.
 - repeated cross-validation → validación cruzada repetida — Se repite la validación con particiones aleatorias independientes.
 - reproducing kernel Hilbert space → espacio de Hilbert con núcleo reproductor — Conservar la sigla RKHS.
 - return (investment) → rendimiento — En el ejemplo de la cartera se expresa como factor multiplicativo del capital.
+- reweighting → reponderación — Cambio de los pesos asignados a los ejemplos.
 - ridge (regression) → regresión ridge — Usar el femenino y escribir «ridge» en minúscula.
 - ridge estimator → estimador ridge — Estimador que minimiza la función objetivo de la regresión ridge.
 - robust loss → pérdida robusta — Pérdida que limita la influencia de los valores atípicos.
+- rule of three (zero observed errors) → regla de tres — Cota superior aproximada del error poblacional cuando se observan cero errores.
 - sample complexity → complejidad muestral — Número de ejemplos necesarios para alcanzar un nivel de error dado.
+- sampling noise → ruido de muestreo — Variación atribuible a la selección de la muestra.
+- Sauer's lemma → lema de Sauer — Acota el número de etiquetados que una clase puede inducir en un conjunto finito.
 - scaled dot-product attention → atención de producto escalar escalado — «Escalado» califica al producto escalar entre la consulta y la clave.
 - scaling (features) → cambio de escala — Acción de cambiar la escala de una o varias características.
 - scatter plot → diagrama de dispersión — Representación de pares de valores mediante puntos.
@@ -232,13 +333,22 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - serving (model deployment) → atención de solicitudes de inferencia — el modelo ya está disponible para responder.
 - shallow classifier → clasificador poco profundo — Describe la profundidad del clasificador.
 - shape alignment (matrix product) → compatibilidad de las formas — Las dimensiones interiores de los factores deben coincidir.
+- shatter (VC theory) → fragmentar — Una clase fragmenta un conjunto si puede producir todos sus etiquetados binarios.
+- shattering (VC theory) → fragmentación — Sustantivo correspondiente a «fragmentar».
+- shift invariance (softmax) → invariancia ante desplazamientos — Sumar la misma constante a todos los logits conserva las probabilidades.
 - shrinkage factor → factor de contracción — Factor que multiplica un peso o una componente estimada.
+- shuffling (dataset order) → barajado — Reordenación aleatoria de los ejemplos.
 - signal-to-noise ratio (SNR) → relación señal-ruido — Conservar SNR cuando aparezca la sigla.
 - silent broadcasting bug → error silencioso de broadcasting — La operación se ejecuta con una alineación de ejes distinta de la prevista.
+- simplex (geometry) → símplex — Politopo con vértices afínmente independientes.
 - single-label classification → clasificación de etiqueta única — Se asigna una categoría a la entrada completa.
 - singleton axis → eje de longitud uno — Conservar la cifra o el símbolo cuando el original exprese así la longitud.
 - size (tensor element count) → tamaño — Número total de elementos del tensor.
+- smooth maximum → máximo suave — Aproximación suave de la función máximo.
+- soft assignment → asignación blanda — Asignación de una probabilidad a cada clase candidata.
 - software stack (GPU installation) → conjunto de componentes de software — Añadir «para GPU» cuando el original especifique el acelerador.
+- source distribution → distribución de origen — Distribución de la que proceden los datos de entrenamiento.
+- source domain → dominio de origen — Dominio del que proceden los datos de entrenamiento.
 - spectral radiance → radiancia espectral — En la ley de Planck del ejemplo se expresa en función de la longitud de onda.
 - spectral shrinkage → contracción espectral — Contracción de las componentes en las direcciones de los vectores propios.
 - split (dataset subset) → partición — Subconjunto destinado a una fase del ajuste o de la evaluación.
@@ -254,15 +364,24 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - stride (tensor memory layout) → stride — Distancia en memoria entre elementos consecutivos a lo largo de un eje. Plural «strides».
 - structured spatial perception → percepción espacial estructurada — Denominación que reúne las tareas de percepción con salida espacial en el resumen.
 - summary & key takeaways → Resumen e ideas clave — Título de la diapositiva de cierre.
+- support overlap → superposición de soportes — Para corregir el cambio de covariables por ponderación, el soporte de origen debe cubrir el de destino.
 - surrogate loss → pérdida sustituta — Pérdida que se minimiza en lugar de la medida de interés.
 - sweep (automatic differentiation) → barrido — Recorrido del grafo en uno de los sentidos de cálculo.
 - sweep (hyperparameter search) → barrido de valores — Se comparan los resultados obtenidos con distintos valores del hiperparámetro.
 - tagging (multi-label classification) → etiquetado — Predicción de las etiquetas aplicables a una entrada. Mantener «etiquetado» en el encabezado.
 - target (supervised learning) → valor objetivo — Cantidad que se quiere predecir.
+- target distribution (domain adaptation) → distribución de destino — Distribución de los datos durante el despliegue.
+- target domain → dominio de destino — Dominio al que se adapta el modelo.
+- target risk → riesgo en el dominio de destino — Esperanza de la pérdida respecto a la distribución de destino.
+- temperature scaling → escalado por temperatura — Método de recalibración que divide todos los logits por una misma temperatura positiva.
+- template (class weight vector) → plantilla — Vector de pesos de una clase. Usar «plantilla de pesos» cuando el original especifique qué representa.
+- template matching → comparación con plantillas — Comparación de una imagen con patrones de referencia.
+- tensor layout → disposición de los ejes del tensor — En este contexto, especifica el orden de los ejes de lote, canal, altura y anchura.
 - text-to-speech → síntesis de voz a partir de texto — La forma completa identifica la entrada y la salida.
 - Tikhonov regularization → regularización de Tikhonov — Conservar el apellido del original.
 - Tools for Deep Learning (book part) → Herramientas para el aprendizaje profundo — Título de la parte del libro.
 - top-5 error rate → tasa de error top-5 — Conservar top-5 al identificar la métrica.
+- top-class calibration → calibración de la clase predicha — Compara la confianza en la clase elegida con la frecuencia de aciertos.
 - trace (record operations) → registrar — Verbo que describe cómo el framework guarda las operaciones ejecutadas.
 - trace / execution trace (program execution) → traza de ejecución — Secuencia de operaciones ejecutadas para una entrada concreta.
 - trainer (training loop object) → entrenador — Objeto que coordina el entrenamiento y la validación. Conservar el identificador `Trainer`.
@@ -271,14 +390,23 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - training loop → bucle de entrenamiento — Código que repite los pasos del entrenamiento.
 - training run → ejecución de entrenamiento — Una ejecución completa puede comprender muchas pasadas por los datos.
 - true risk → riesgo verdadero — Sinónimo de «riesgo poblacional».
+- true-positive rate → tasa de verdaderos positivos — Fracción de los positivos reales que detecta el clasificador.
 - unbiasedness → ausencia de sesgo — La esperanza del estimador coincide con la cantidad que estima.
 - validation split → partición de validación — Parte de los datos que se reserva para validar el modelo.
 - vanishing gradient → desvanecimiento del gradiente — Forma paralela a «explosión del gradiente».
+- VC bound → cota VC — Forma breve de «cota VC de generalización».
+- VC generalization bound → cota VC de generalización — Cota de generalización en función de la dimensión VC.
+- vectorized indexing → indexación vectorizada — Selección de varios elementos por sus índices en una sola operación.
 - vector–Jacobian product → producto vector-jacobiana — Conservar la sigla inglesa VJP, invariable en plural.
 - view (tensor sharing storage) → vista — Comparte el búfer del tensor o array original.
 - virtual environment → entorno virtual — En Python designa el entorno aislado en el que se instalan los paquetes.
+- visual debugging → depuración visual — Detección de errores mediante la inspección de imágenes.
+- vocabulary scaling → crecimiento del vocabulario — Describe cómo varían los recursos necesarios al aumentar el tamaño del vocabulario.
 - wake word → palabra de activación — Incluye expresiones de varias palabras. El dispositivo que la detecta es un «detector de la palabra de activación».
 - warm-up call → llamada de calentamiento — Ejecución previa a la medición del tiempo.
+- weight clipping → recorte de pesos — En la ponderación por importancia, impone un límite superior a los pesos.
 - wheel (Python package format) → paquete wheel — El nombre del formato se mantiene en singular también en «paquetes wheel».
+- worker (data loader) → proceso de carga — Proceso que prepara los datos para el entrenamiento.
 - zero-copy view → vista sin copia — Los datos permanecen en el búfer original.
+- zero-one error → error cero-uno — Vale cero para un acierto y uno para un error.
 <!-- l10n:lexicon-end -->
