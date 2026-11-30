@@ -27,7 +27,7 @@ from pathlib import Path
 
 import yaml
 
-from . import config, labels, rtl, scope as scopes, tfile, xref
+from . import config, labels, landing, rtl, scope as scopes, tfile, xref
 from .pseudo import L as PL, R as PR
 from .protect import nbsp
 from .segment import reconstruct
@@ -62,6 +62,8 @@ def translated_pages(lang, rev: str, stale: str = 'english', scope=None) -> dict
         if (lang.raw.get('typography') or {}).get('nbsp'):
             tr = {a: nbsp(t) for a, t in tr.items()}
         out[rel] = reconstruct(blocks, tr)
+        if rel == 'index.md':
+            out[rel] = landing.localize(out[rel], scopes.ui_strings(lang))
     return out
 
 

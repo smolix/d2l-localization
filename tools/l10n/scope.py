@@ -53,7 +53,7 @@ from pathlib import Path
 
 import yaml
 
-from . import config, rtl, tfile, xref
+from . import config, landing, rtl, tfile, xref
 from .units import english_blocks
 
 ALL = 'all'
@@ -61,6 +61,7 @@ ALL = 'all'
 # UI strings the localization side adds (not in the tag's i18n/en.yml):
 # English defaults; `l10n strings <lang>` puts them into <lang>/strings.yml.
 STRINGS = {
+    **landing.STRINGS,
     'l10n.english_marker': '(English)',
     'l10n.chapter_not_translated': 'This chapter has not been translated yet. '
                                    'It is available in English:',

@@ -152,7 +152,7 @@ pagetitle: "Dive into Deep Learning"
         <li><strong>Apéndice de matemáticas ampliado:</strong> Ahora tiene más del doble de páginas. Profundiza en la optimización, la teoría de la información y la dinámica en tiempo continuo en que se basan los modelos de difusión y de flujo.</li>
 
 <!--en:4a2af746-->
-        <li><strong>Código actualizado y verificado:</strong> Todos los cuadernos de Jupyter se ejecutan con las versiones actuales de los frameworks. En cada capítulo hemos comprobado que los resultados son comparables al ejecutar la misma prueba de referencia con cada uno de los frameworks disponibles.</li>
+        <li><strong>Código actualizado y verificado:</strong> Todos los cuadernos de Jupyter se ejecutan con las versiones actuales de los frameworks. En cada capítulo hemos comprobado que los resultados son comparables al ejecutar el mismo benchmark con cada uno de los frameworks disponibles.</li>
 
 <!--en:72311b8e-->
         <li><strong>Mejoras gracias a la comunidad:</strong> Hemos resuelto las incidencias y las solicitudes de incorporación de cambios pendientes en GitHub, así como los errores comunicados en el foro. También hemos revisado de principio a fin el código, el texto, los experimentos y las ecuaciones para comprobar su coherencia.</li>
@@ -170,7 +170,7 @@ pagetitle: "Dive into Deep Learning"
         <li><strong>Temas que quedan fuera del alcance actual del libro:</strong> Aún no tratamos otras modalidades, como el audio y el habla. Un estudio a fondo de los agentes probablemente merezca una parte propia, aunque incluiremos algunos contenidos en <em>Modelos de lenguaje</em>. También quedan por abordar áreas tan amplias como el aprendizaje profundo en grafos, el aprendizaje profundo geométrico, el aprendizaje semisupervisado y la interpretabilidad. Es inevitable que el campo avance más rápido de lo que puede seguir un solo libro.</li>
 
 <!--en:31df8b74-->
-  <p><a href="chapter_preface/index.html">Leer el prefacio de la segunda edición</a></p>
+  <p><a href="chapter_preface/index.html">Leer el prefacio a la segunda edición</a></p>
 
 <!--en:98388a4d-->
   <h2>Enseñe con el libro</h2>
