@@ -705,3 +705,9 @@ conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y)
 - En las diapositivas de cierre, traducir «Summary: X» como «Resumen: X», con el tema en minúscula salvo los nombres propios y las siglas.
 
 - En las diapositivas de cierre, traducir «Summary & Key Takeaways» como «Resumen y puntos clave». Si el título añade un tema, conservarlo después de los dos puntos.
+
+- En comparaciones de arquitecturas, traducir «on Fashion-MNIST» como «en Fashion-MNIST» cuando el nombre identifique el conjunto de evaluación. Usar «con imágenes de Fashion-MNIST» cuando la frase describa una propiedad o transformación de las imágenes.
+
+- Si una diapositiva presenta el resultado o las respuestas de otra y el título inglés repite el tema, conservar íntegro el título español y añadir «(resultado)» o «(respuestas)», según corresponda.
+
+- En los títulos de repaso, desarrollar una sigla estadística cuando el desarrollo aclare qué se compara. Conservar el mismo desarrollo en el título de las respuestas.

@@ -48,6 +48,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - blur kernel → núcleo de desenfoque — Suaviza los detalles de una imagen.
 - blur-pool → BlurPool — Conservar esta grafía para el nombre del método.
 - boilerplate → código repetitivo — Código que se vuelve a escribir con la misma estructura.
+- bottleneck compression ratio / bottleneck ratio (output width divided by internal width) → factor de compresión del cuello de botella — La anchura de salida se divide por este factor para obtener la anchura interna.
+- bottleneck ratio (internal width divided by output width) → razón entre la anchura del cuello de botella y la de salida — `bot_mul` multiplica la anchura de salida para obtener la anchura interna.
 - boundary effect → efecto de borde — Cambio en la respuesta de una operación cerca del margen de la imagen.
 - box filter → filtro de caja — Asigna el mismo peso a todas las muestras de su ventana.
 - Bradley--Terry model → modelo de Bradley-Terry — Modelo de preferencias para elecciones entre dos alternativas.
@@ -154,6 +156,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - eigenbasis → base de vectores propios — Base formada por vectores propios.
 - eigendirection → dirección propia — Cuando se identifica el vector, puede escribirse «en la dirección del vector propio».
 - empirical coverage → cobertura empírica — Proporción de intervalos observados que contienen el valor verdadero.
+- empirical cumulative distribution function → función de distribución empírica — Conservar CDF o EDF cuando el original emplee la sigla correspondiente.
 - empirical error → error empírico — Proporción de errores en el conjunto observado.
 - ensemble (models) → ensamble — Conjunto de modelos cuyas predicciones se combinan.
 - envelope (family of curves) → envolvente — En la figura de escalado, indica la pérdida del mejor modelo para cada presupuesto.
@@ -511,6 +514,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - squashing activation → activación de compresión — Función que lleva la recta real a un intervalo acotado.
 - stability ceiling → límite de estabilidad — En este capítulo, límite superior de la tasa de aprendizaje.
 - stack frame (function call) → marco de ejecución — Contexto de ejecución de una llamada.
+- stage ratio (relative block counts) → distribución de bloques por etapa — Si se da una proporción como 1:1:3:1, indicar que compara los números de bloques de las etapas.
 - standard basis → base canónica — En el espacio de coordenadas, cada vector de esta base tiene un uno en una componente y ceros en las demás.
 - stateful → con estado — Se aplica aquí a las clases que conservan estado.
 - stateless → sin estado — Se aplica aquí a las funciones que operan sin conservar estado.
@@ -589,6 +593,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - wall-clock time → tiempo transcurrido — Tiempo real de ejecución, incluidas las esperas.
 - warm-up call → llamada de calentamiento — Ejecución previa a la medición del tiempo.
 - warmup (initial learning dynamics) → arranque — Describe el ritmo inicial de aprendizaje cuando la tasa de aprendizaje permanece fija.
+- warmup (learning-rate schedule) → calentamiento — Fase inicial en la que aumenta la tasa de aprendizaje. Si el aumento es lineal, usar «calentamiento lineal».
 - weight clipping → recorte de pesos — En la ponderación por importancia, impone un límite superior a los pesos.
 - weight tying → vinculación de pesos — Varias partes del modelo usan el mismo tensor de parámetros, que recibe las contribuciones de gradiente de cada uso.
 - weighted geometric mean → media geométrica ponderada — Cada valor tiene como exponente su peso.
