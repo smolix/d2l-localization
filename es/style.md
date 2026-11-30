@@ -683,3 +683,7 @@ conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y)
 - Cuando un ejemplo depende de una propiedad de las palabras citadas, conservar esa propiedad al traducir la cita. En la comparación de longitudes de reseñas, «¡Qué porquería!» conserva tanto el juicio negativo como el recuento de dos palabras.
 
 - En un intervalo inclusivo de capítulos numerados, escribir «del :numref:`chap_preliminaries` al :numref:`chap_computation`». Usar la misma construcción tanto si el original une las referencias con `--` como si emplea «through». Para dos capítulos enumerados por separado, usar «el … y el …».
+
+- Cuando varias diapositivas de distintos frameworks compartan el título inglés, repetir el título español completo. Si el original cambia el comportamiento descrito, conservar también esa diferencia en el título.
+
+- En una diapositiva de continuación, conservar la traducción de la parte del título que el original repite y añadir «(cont.)». Si el título inglés abrevia el anterior, aplicar la misma abreviación al español.
