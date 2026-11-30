@@ -572,7 +572,10 @@ In `languages.yml`, entry `es` (existing keys of `tools/l10n/config.py` and
 
 In `es/strings.yml` (the existing `quarto.<key>` override mechanism):
 
-- `pdf.lang: "es"`.
+- `pdf.lang: "es"`. In the pinned Quarto/XeLaTeX build, prose and math
+  retain the decimal point, and both table captions and references use *Tabla*.
+  The Spanish PDF preamble sets `\unaccentedoperators` when available so
+  that the mathematical operators print as *lim*, *max* and *min*.
 - Optional build experiment for lowercase in-text prefixes (§2.1): `quarto.crossref-sec-prefix:
   "sección"`, `quarto.crossref-fig-prefix: "figura"`,
   `quarto.crossref-tbl-prefix: "tabla"`, `quarto.crossref-ch-prefix:
@@ -585,13 +588,6 @@ Would need new code:
 - **No-break rules for Spanish abbreviations.** The `nbsp` rule for
   abbreviations matches single letters only (z. B.); `p. ej.`, `EE. UU.` and
   `n.º 3` are not covered.
-- **PDF: babel's Spanish module must not rewrite math.** With `lang: es`,
-  babel-spanish by default prints the decimal point in math as a comma and
-  accents operator names (lím, máx, mín), and it names tables "Cuadro". The PDF
-  build needs the options `es-nodecimaldot` and `es-tabla` and
-  `\unaccentedoperators` (or their equivalent) so that the PDF matches the
-  HTML. Stated from the drafter's knowledge of babel-spanish; not tested in
-  this build.
 - **A check for `¿`/`¡`:** a translated block that contains `?` without `¿`
   (outside protected tokens) could be a warning; no such switch exists.
 - **A check for the reference article** (§2.1) would need the rendered noun
@@ -668,7 +664,8 @@ Unchecked in the original draft: the RAE/ASALE *Ortografía* (2010) and *Diccion
 dudas* for the points of §1.4, §2 and §4; the usage of Spanish-language
 textbooks (*usted* imperative in exercises; *pooling*, *dropout*, *stride*
 kept in Spanish books on deep learning); the regional distribution of the
-word pairs in §1.1 and of the decimal sign; the babel-spanish defaults (§10).
+word pairs in §1.1 and of the decimal sign. The Spanish PDF conventions in §10
+were verified in the pinned build on 2026-11-30.
 
 The 2026-11-30 review also checked the two letter names and the sound-based
 conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y).
@@ -680,3 +677,7 @@ conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y)
 - En notas paralelas de varios frameworks, repetir la formulación de las condiciones comunes y elegir el verbo de cada resultado según el comportamiento de la API.
 
 - En las listas de notación, conservar el valor del artículo del original. El indefinido presenta un objeto genérico, como «un escalar», y el definido identifica un referente concreto, como «el conjunto de los números reales». Aplicar la distinción a cada símbolo, incluso cuando una entrada reúna varios.
+
+- En un ejercicio que pide clasificar una lista de tareas, usar el imperativo de usted para la consigna y el infinitivo para nombrar cada tarea. Así se distingue lo que debe hacer quien lee de la actividad que debe clasificar.
+
+- Cuando un ejemplo depende de una propiedad de las palabras citadas, conservar esa propiedad al traducir la cita. En la comparación de longitudes de reseñas, «¡Qué porquería!» conserva tanto el juicio negativo como el recuento de dos palabras.

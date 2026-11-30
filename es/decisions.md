@@ -8,41 +8,98 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - action-value function → función de valor de acción — Da el retorno esperado al tomar una acción en un estado y seguir después la política indicada.
 - Advanced (book part) → Temas avanzados
 - agentic AI → agentes de inteligencia artificial — en prosa sobre herramientas capaces de actuar.
+- aspect ratio (image) → relación de aspecto — Relación entre el ancho y el alto de una imagen.
 - Attic (book part) → Archivo — reúne capítulos de la primera edición pendientes de actualizar.
+- automatic speech recognition → reconocimiento automático del habla — Mantener «habla» al nombrar la tarea.
 - backend (framework-specific library implementation) → implementación correspondiente al framework — Se puede intercalar el nombre de la biblioteca después de «implementación».
+- base model → modelo base — Modelo de propósito general que se adapta después del preentrenamiento.
 - Basics (book part) → Fundamentos
+- binary classification → clasificación binaria — La variable objetivo admite dos clases.
+- bitter lesson → lección amarga — Expresión de Rich Sutton.
 - build (compiled software release) → versión compilada — Designa el producto de la compilación para una plataforma.
 - build dependency → dependencia de compilación — Paquete o componente necesario para compilar el software.
+- business logic → lógica de negocio — Reglas de una aplicación que asocian sucesos con acciones.
+- clustering → agrupamiento — El verbo correspondiente es «agrupar».
+- coding agent → agente de programación — Con el modificador autonomous, «agente autónomo de programación».
 - compiler flag → opción del compilador — Conservar la grafía literal de cada opción cuando aparezca en código.
 - computation graph → grafo computacional — En plural, «grafos computacionales».
+- covariate → covariable — Atributo de entrada en un problema de predicción.
+- credit assignment → asignación de crédito — Atribución de un resultado a las acciones que contribuyeron a él.
 - data curation → curación de datos — En este capítulo aparece en «bibliotecas de curación de datos».
+- data point → punto de datos — Usar esta forma cuando se enumera como sinónimo de «ejemplo».
+- death cap → oronja verde — Nombre común de Amanita phalloides. Usarlo en el ejemplo, el pie de figura y el ejercicio.
+- decision threshold → umbral de decisión — Valor de la probabilidad que separa las decisiones.
+- decision tree → árbol de decisión — En plural, «árboles de decisión».
 - density ratio → razón de densidades — Es el cociente de dos densidades. Su logaritmo se denomina «logaritmo de la razón de densidades».
+- dimensionality → dimensionalidad — En un vector de entrada, número de componentes.
+- distributed training → entrenamiento distribuido — Aplicable al entrenamiento coordinado entre varios aceleradores.
+- envelope (family of curves) → envolvente — En la figura de escalado, indica la pérdida del mejor modelo para cada presupuesto.
 - environment (software installation) → entorno — Admite especificaciones como «entorno de CPU» y «entorno de desarrollo».
+- expected loss → pérdida esperada — Pérdida de una acción ponderada por las probabilidades de sus posibles resultados.
+- exploitation (reinforcement learning) → explotación — Uso de la mejor estrategia conocida para obtener recompensas.
+- feature engineering → ingeniería de características — Diseño de características para una tarea.
+- feature extractor → extractor de características — Componente que obtiene las características de una entrada.
+- feedback loop → bucle de retroalimentación — Mantener la misma expresión en la explicación y en el título del ejercicio.
 - flow matching → flow matching — Préstamo masculino en redonda para el método que entrena un campo de velocidades.
+- foundation model → modelo fundacional — Usar al nombrar la familia de modelos de uso general. «Modelo base» identifica el modelo que luego se adapta.
+- frontier language model → modelo de lenguaje de vanguardia — Modelo de lenguaje que se encuentra entre los más avanzados.
+- garbage in, garbage out → si entra basura, sale basura — Conservar la expresión cuando el original cita el dicho.
+- gated recurrence → recurrencia con compuertas — En plural, «recurrencias con compuertas».
+- generative adversarial network → red generativa antagónica — En plural, «redes generativas antagónicas».
+- generative modeling → modelado generativo — Mantener esta denominación en la exposición y el resumen.
+- graphical model → modelo gráfico — Denominación de la familia de modelos estadísticos.
 - guidance scale (diffusion) → escala de guiado — Factor que regula la intensidad del guiado durante la generación.
+- hard label → etiqueta categórica — Expresa la clase elegida sin indicar una probabilidad.
 - hosted notebook → cuaderno alojado en la nube — En este capítulo designa el cuaderno que se ejecuta en un servicio remoto.
+- human-preference alignment → alineación con las preferencias humanas — Mantener la forma completa cuando preference alignment retoma las mismas preferencias.
 - Image Models (book part) → Modelos de imágenes
+- instance (dataset example) → instancia — Sinónimo de «ejemplo» en un conjunto de datos.
 - issue (GitHub) → incidencia — elemento de seguimiento en un repositorio.
+- kernel method → método de núcleo — En plural, «métodos de núcleo».
 - Language Models (book part) → Modelos de lenguaje
+- learning algorithm → algoritmo de aprendizaje — Procedimiento que aprende a partir de datos.
 - lock file → archivo de bloqueo — Fija las versiones de las dependencias de un entorno.
+- manifold → variedad — Admite calificativos como «variedad no lineal».
 - Markov transition kernel → núcleo de transición de Markov — Especifica la distribución del estado siguiente dado el estado actual y, cuando corresponde, la acción.
 - Mathematics for Deep Learning (book part) → Matemáticas para el aprendizaje profundo
+- model family → familia de modelos — Conjunto de modelos que se obtienen al variar los parámetros.
+- motion planner → planificador de movimiento — Componente que elige la trayectoria.
 - namespace → espacio de nombres
 - noise schedule (diffusion) → programación del ruido — Describe cómo varía el coeficiente de ruido a lo largo de la trayectoria.
 - notebook bundle → paquete de cuadernos — Designa el conjunto descargable que se distribuye para cada framework.
+- offline (learning) → sin interacción con el entorno — El aprendizaje utiliza datos recopilados previamente.
+- optimization algorithm → algoritmo de optimización — Mantener también en el encabezado plural «Algoritmos de optimización».
 - outer product → producto exterior — En la actualización matricial, el producto de un vector columna por un vector fila da una matriz.
+- partial observability → observabilidad parcial — La observación puede ocultar parte del estado del entorno.
+- perception network → red de percepción — En el ejercicio de conducción, red que etiqueta los píxeles.
+- personalization (recommendation) → personalización — Selección de elementos según las preferencias de cada persona.
 - pin (dependency version) → fijar — Usar «fijar las versiones de las dependencias» cuando el archivo de bloqueo sea el sujeto.
+- power law → ley de potencias — Describe la forma matemática de la relación.
+- predictable scaling → escalado predecible — Usar «escalado» también en «ley de escalado».
 - probability mass function → función de masa de probabilidad — Se conserva la sigla inglesa PMF para la función que asigna probabilidades a valores discretos.
 - probability path (diffusion) → trayectoria de distribuciones de probabilidad — Cada instante de la trayectoria corresponde a una distribución.
 - pull request → solicitud de incorporación de cambios — en el contexto de GitHub.
+- ranking (search and recommendation) → ordenación — La acción correspondiente es «ordenar» los candidatos según la puntuación.
 - scaled dot-product attention → atención de producto escalar escalado — «Escalado» califica al producto escalar entre la consulta y la clave.
 - schedule (Optax) → función de programación de hiperparámetros — Determina el valor de un hiperparámetro en función del paso de entrenamiento.
 - semi-supervised learning → aprendizaje semisupervisado — el prefijo se escribe unido.
+- sequence learning → aprendizaje de secuencias — Denominación general del campo y del encabezado.
+- sequence-to-sequence learning → aprendizaje de secuencia a secuencia — Tanto la entrada como la salida son secuencias.
 - serving (model deployment) → atención de solicitudes de inferencia — el modelo ya está disponible para responder.
+- shallow classifier → clasificador poco profundo — Describe la profundidad del clasificador.
+- single-label classification → clasificación de etiqueta única — Se asigna una categoría a la entrada completa.
 - software stack (GPU installation) → conjunto de componentes de software — Añadir «para GPU» cuando el original especifique el acelerador.
 - stateful → con estado — Se aplica aquí a las clases que conservan estado.
 - stateless → sin estado — Se aplica aquí a las funciones que operan sin conservar estado.
+- structured spatial perception → percepción espacial estructurada — Denominación que reúne las tareas de percepción con salida espacial en el resumen.
+- surrogate loss → pérdida sustituta — Pérdida que se minimiza en lugar de la medida de interés.
+- tagging (multi-label classification) → etiquetado — Predicción de las etiquetas aplicables a una entrada. Mantener «etiquetado» en el encabezado.
+- text-to-speech → síntesis de voz a partir de texto — La forma completa identifica la entrada y la salida.
 - Tools for Deep Learning (book part) → Herramientas para el aprendizaje profundo — Título de la parte del libro.
+- top-5 error rate → tasa de error top-5 — Conservar top-5 al identificar la métrica.
+- training compute → cómputo de entrenamiento — Cantidad de trabajo computacional empleado en entrenar el modelo.
+- training run → ejecución de entrenamiento — Una ejecución completa puede comprender muchas pasadas por los datos.
 - virtual environment → entorno virtual — En Python designa el entorno aislado en el que se instalan los paquetes.
+- wake word → palabra de activación — Incluye expresiones de varias palabras. El dispositivo que la detecta es un «detector de la palabra de activación».
 - wheel (Python package format) → paquete wheel — El nombre del formato se mantiene en singular también en «paquetes wheel».
 <!-- l10n:lexicon-end -->
