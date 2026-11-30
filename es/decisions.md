@@ -28,9 +28,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - data curation → curación de datos — En este capítulo aparece en «bibliotecas de curación de datos».
 - data point → punto de datos — Usar esta forma cuando se enumera como sinónimo de «ejemplo».
 - death cap → oronja verde — Nombre común de Amanita phalloides. Usarlo en el ejemplo, el pie de figura y el ejercicio.
+- decision boundary → frontera de decisión — Superficie que separa las regiones asignadas a distintas clases.
 - decision threshold → umbral de decisión — Valor de la probabilidad que separa las decisiones.
 - decision tree → árbol de decisión — En plural, «árboles de decisión».
 - density ratio → razón de densidades — Es el cociente de dos densidades. Su logaritmo se denomina «logaritmo de la razón de densidades».
+- design space → espacio de diseño — Conjunto de opciones que se consideran al diseñar una arquitectura.
 - dimensionality → dimensionalidad — En un vector de entrada, número de componentes.
 - distributed training → entrenamiento distribuido — Aplicable al entrenamiento coordinado entre varios aceleradores.
 - envelope (family of curves) → envolvente — En la figura de escalado, indica la pérdida del mejor modelo para cada presupuesto.
@@ -43,6 +45,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - flow matching → flow matching — Préstamo masculino en redonda para el método que entrena un campo de velocidades.
 - foundation model → modelo fundacional — Usar al nombrar la familia de modelos de uso general. «Modelo base» identifica el modelo que luego se adapta.
 - frontier language model → modelo de lenguaje de vanguardia — Modelo de lenguaje que se encuentra entre los más avanzados.
+- fully connected network → red totalmente conectada — Describe la conectividad de la red.
 - garbage in, garbage out → si entra basura, sale basura — Conservar la expresión cuando el original cita el dicho.
 - gated recurrence → recurrencia con compuertas — En plural, «recurrencias con compuertas».
 - generative adversarial network → red generativa antagónica — En plural, «redes generativas antagónicas».
@@ -99,6 +102,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - top-5 error rate → tasa de error top-5 — Conservar top-5 al identificar la métrica.
 - training compute → cómputo de entrenamiento — Cantidad de trabajo computacional empleado en entrenar el modelo.
 - training run → ejecución de entrenamiento — Una ejecución completa puede comprender muchas pasadas por los datos.
+- vanishing gradient → desvanecimiento del gradiente — Forma paralela a «explosión del gradiente».
 - virtual environment → entorno virtual — En Python designa el entorno aislado en el que se instalan los paquetes.
 - wake word → palabra de activación — Incluye expresiones de varias palabras. El dispositivo que la detecta es un «detector de la palabra de activación».
 - wheel (Python package format) → paquete wheel — El nombre del formato se mantiene en singular también en «paquetes wheel».
