@@ -73,7 +73,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | covariance | 协方差 | verified_d2l | covariance: A measure of how two random variables vary together. | [east-zh-chapter-notation-index-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_notation/index.md#L64) |
 | correlation | 相关性 | verified_d2l | correlation: A normalized measure of association between variables. | [east-zh-chapter-computer-vision-neural-style-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/neural-style.md#L293) |
 | Gaussian distribution | 高斯分布 | verified_d2l | gaussian-distribution: A continuous distribution characterized by a mean and variance. | [east-zh-chapter-linear-networks-linear-regression-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_linear-networks/linear-regression.md#L356) |
-| normal distribution | 正态分布 | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
+| normal distribution | 正态分布 | verified_d2l | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_linear-networks/linear-regression.html) |
 | Bernoulli distribution | 伯努利分布 | verified_d2l | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | [east-zh-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_introduction/index.md#L565) |
 | Poisson distribution | 泊松分布 | proposed | poisson-distribution: A discrete distribution often used to model event counts. |  |
 | Bayes' theorem | 贝叶斯定理 | verified_external | bayes-theorem: A rule relating conditional probabilities through prior and evidence. | review-zh-Hans-ac02b4b143: page |
@@ -91,8 +91,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | logistic regression | 逻辑回归 | verified_external | logistic-regression: A probabilistic linear model commonly used for binary classification. | [east-stanford-zh-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/zh/cs-229-supervised-learning.md#L177) |
 | sigmoid | sigmoid | proposed | sigmoid: A bounded nonlinear function often used to map real values to probabilities. |  |
 | cross-entropy loss | 交叉熵损失 | verified_d2l | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. | [east-zh-chapter-linear-networks-softmax-regression-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_linear-networks/softmax-regression.md#L197) |
-| accuracy | 准确率 | verified_d2l | accuracy: The proportion of predictions that are correct. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L277) |
-| precision | 精确率 | verified_external | precision: The fraction of predicted positives that are true positives. | review-zh-Hans-74ef070688: page |
+| accuracy | 准确率 | verified_d2l | accuracy: The proportion of predictions that are correct. | [d2l-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md) |
+| precision | 精确率 | verified_d2l | precision: The fraction of predicted positives that are true positives. | [d2l-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md) |
 | recall | 召回率 | verified_external | recall: The fraction of actual positives that are correctly identified. | east-external-zh-developers-google-com-accuracy-precision-recall-hl-zh: section 召回率 |
 | confusion matrix | 混淆矩阵 | verified_external | confusion-matrix: A table comparing predicted and actual class counts. | [east-google-ml-zh-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=zh-cn#confusion-matrix) |
 | neural network | 神经网络 | verified_d2l | neural-network: A model composed of interconnected parameterized transformations. | [east-zh-chapter-multilayer-perceptrons-mlp-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_multilayer-perceptrons/mlp.md#L12) |
@@ -117,8 +117,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | vanishing gradient | 梯度消失 | verified_d2l | vanishing-gradient: A gradient that becomes very small as it propagates through a network. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L209) |
 | exploding gradient | 梯度爆炸 | verified_d2l | exploding-gradient: A gradient that grows excessively large during propagation. | [east-zh-chapter-recurrent-neural-networks-bptt-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_recurrent-neural-networks/bptt.md#L4) |
 | gradient clipping | 梯度裁剪 | verified_d2l | gradient-clipping: Limiting gradient magnitude to stabilize optimization. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L207) |
-| batch normalization | 批量归一化 | proposed | batch-normalization: A normalization method using statistics of activations in a batch. |  |
-| layer normalization | 层归一化 | proposed | layer-normalization: A normalization method using activation statistics within an example. |  |
+| batch normalization | 批量规范化 | verified_d2l | batch-normalization: A normalization method using statistics of activations in a batch. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-modern/batch-norm.html) |
+| layer normalization | 层规范化 | verified_d2l | layer-normalization: A normalization method using activation statistics within an example. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_attention-mechanisms/transformer.html) |
 | convolution | 卷积 | verified_d2l | convolution: An operation that combines local input values with shared kernel weights. | [east-zh-chapter-convolutional-neural-networks-why-conv-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_convolutional-neural-networks/why-conv.md#L66) |
 | convolutional neural network | 卷积神经网络 | verified_d2l | convolutional-neural-network: A neural network using convolutional layers to process structured data. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L111) |
 | kernel | 卷积核 | verified_d2l | kernel: A set of weights applied locally in a convolution. | [east-zh-chapter-convolutional-neural-networks-why-conv-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_convolutional-neural-networks/why-conv.md#L77) |
@@ -127,12 +127,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | stride | 步幅 | verified_d2l | stride: The spacing between successive positions of an operation on an input. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L11) |
 | padding | 填充 | verified_d2l | padding: Extra values added around an input to control an operation's boundary or output size. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L211) |
 | pooling | 池化 | verified_external | pooling: An operation that aggregates values over local regions. | review-zh-Hans-2eff62a82e: page |
-| max pooling | 最大池化 | proposed | max-pooling: Pooling that selects the maximum value in each region. |  |
-| average pooling | 平均池化 | proposed | average-pooling: Pooling that averages values in each region. |  |
+| max pooling | 最大汇聚 | verified_d2l | max-pooling: Pooling that selects the maximum value in each region. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/pooling.html) |
+| average pooling | 平均汇聚 | verified_d2l | average-pooling: Pooling that averages values in each region. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/pooling.html) |
 | receptive field | 感受野 | verified_d2l | receptive-field: The region of an input that can influence a particular activation. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L79) |
 | translation equivariance | 平移等变性 | proposed | translation-equivariance: The property that translating an input translates its representation correspondingly. |  |
 | residual connection | 残差连接 | verified_d2l | residual-connection: A connection that adds an earlier representation to a later transformation. | [east-zh-chapter-attention-mechanisms-transformer-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_attention-mechanisms/transformer.md#L14) |
-| residual network | 残差网络 | proposed | residual-network: A neural network built using residual connections. |  |
+| residual network | 残差网络 | verified_d2l | residual-network: A neural network built using residual connections. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-modern/resnet.html) |
 | skip connection | 跳跃连接 | proposed | skip-connection: A connection that bypasses one or more intermediate layers. |  |
 | image augmentation | 图像增广 | verified_d2l | image-augmentation: A technique that creates varied training images through transformations. | [east-zh-chapter-computer-vision-index-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/index.md#L10) |
 | transfer learning | 迁移学习 | verified_d2l | transfer-learning: Reusing knowledge learned on one task to improve learning on another. | [east-zh-chapter-computer-vision-fine-tuning-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/fine-tuning.md#L19) |
@@ -140,7 +140,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | pretraining | 预训练 | verified_d2l | pretraining: Training a model on an initial task or dataset before adaptation. | [east-zh-chapter-natural-language-processing-pretraining-word-embedding-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-pretraining/word-embedding-dataset.md#L4) |
 | object detection | 目标检测 | verified_d2l | object-detection: The task of locating and classifying objects in an image. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L143) |
 | bounding box | 边界框 | verified_d2l | bounding-box: A rectangle specifying the location and extent of an object. | [east-zh-chapter-computer-vision-bounding-box-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/bounding-box.md#L65) |
-| intersection over union | 交并比 | proposed | intersection-over-union: The ratio of the overlap area to the union area of two regions. |  |
+| intersection over union | 交并比（IoU） / 杰卡德系数 | verified_d2l | intersection-over-union: The ratio of the overlap area to the union area of two regions. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_computer-vision/anchor.html) |
 | semantic segmentation | 语义分割 | verified_d2l | semantic-segmentation: The task of assigning a semantic class to each image pixel. | [east-zh-chapter-computer-vision-index-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/index.md#L11) |
 | instance segmentation | 实例分割 | verified_d2l | instance-segmentation: The task of identifying individual object instances at pixel level. | [east-zh-chapter-computer-vision-semantic-segmentation-and-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/semantic-segmentation-and-dataset.md#L15) |
 | image classification | 图像分类 | verified_d2l | image-classification: The task of assigning a class to an image. | [east-zh-chapter-multilayer-perceptrons-mlp-scratch-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_multilayer-perceptrons/mlp-scratch.md#L8) |
@@ -155,14 +155,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | vocabulary | 词表 | verified_d2l | vocabulary: The set of tokens available to a language model. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L25) |
 | embedding | 嵌入 | verified_d2l | embedding: A learned numerical representation of a discrete item or other object. | [east-zh-chapter-attention-mechanisms-transformer-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_attention-mechanisms/transformer.md#L8) |
 | word embedding | 词嵌入 | verified_d2l | word-embedding: A numerical vector representing a word. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L27) |
-| sequence-to-sequence | 序列到序列 | proposed | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. |  |
+| sequence-to-sequence | 序列到序列 | verified_d2l | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_recurrent-modern/seq2seq.html) |
 | encoder | 编码器 | verified_d2l | encoder: A component that converts an input into an internal representation. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L7) |
 | decoder | 解码器 | verified_d2l | decoder: A component that produces an output from an internal representation or context. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L101) |
-| teacher forcing | 教师强制 | proposed | teacher-forcing: Training a sequence decoder using observed previous tokens as inputs. |  |
+| teacher forcing | 强制教学 | verified_d2l | teacher-forcing: Training a sequence decoder using observed previous tokens as inputs. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_recurrent-modern/seq2seq.html) |
 | beam search | 束搜索 | verified_d2l | beam-search: A decoding method that retains a limited number of candidate sequences at each step. | [east-zh-chapter-recurrent-modern-beam-search-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_recurrent-modern/beam-search.md#L8) |
 | perplexity | 困惑度 | verified_d2l | perplexity: An exponentiated average negative log-likelihood used to evaluate language models. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L123) |
 | long short-term memory | 长短期记忆网络 | verified_d2l | long-short-term-memory: A gated recurrent architecture designed to retain information over long intervals. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L15) |
-| gated recurrent unit | 门控循环单元 | proposed | gated-recurrent-unit: A recurrent architecture that uses gates to control state updates. |  |
+| gated recurrent unit | 门控循环单元 | verified_d2l | gated-recurrent-unit: A recurrent architecture that uses gates to control state updates. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_recurrent-modern/gru.html) |
 | attention | 注意力 | verified_d2l | attention: A mechanism that forms a context-dependent weighted combination of values. | [east-zh-chapter-preface-index-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_preface/index.md#L46) |
 | self-attention | 自注意力 | verified_d2l | self-attention: Attention in which queries, keys, and values are derived from the same sequence. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L263) |
 | multi-head attention | 多头注意力 | verified_d2l | multi-head-attention: Attention computed in several learned representation subspaces and then combined. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L57) |
@@ -170,9 +170,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | key | 键 | verified_d2l | key: A representation compared with a query to determine attention weights. | [east-zh-chapter-attention-mechanisms-attention-cues-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_attention-mechanisms/attention-cues.md#L79) |
 | value | 值 | verified_d2l | value: A representation combined according to attention weights. | [east-zh-chapter-attention-mechanisms-attention-cues-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_attention-mechanisms/attention-cues.md#L78) |
 | positional encoding | 位置编码 | verified_d2l | positional-encoding: Information added to representations to communicate sequence position. | [east-zh-chapter-attention-mechanisms-self-attention-and-positional-encoding-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_attention-mechanisms/self-attention-and-positional-encoding.md#L148) |
-| transformer | Transformer | proposed | transformer: A neural architecture built around attention and feedforward layers. |  |
+| transformer | Transformer | verified_d2l | transformer: A neural architecture built around attention and feedforward layers. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_attention-mechanisms/transformer.html) |
 | masked language model | 掩码语言模型 | proposed | masked-language-model: A language model trained to predict hidden tokens from context. |  |
-| BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
+| BERT | 来自 Transformer 的双向编码器表示 | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
 | generative model | 生成模型 | verified_d2l | generative-model: A model that describes or generates samples from a data distribution. | [east-zh-chapter-optimization-convexity-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_optimization/convexity.md#L151) |
 | discriminative model | 判别模型 | proposed | discriminative-model: A model that predicts targets or distinguishes classes given inputs. |  |
 | generator | 生成器 | proposed | generator: A model component that produces synthetic samples. |  |
@@ -207,14 +207,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | local minimum | 局部最小值 | verified_d2l | local-minimum: A point whose objective value is no greater than values at nearby points. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L107) |
 | global minimum | 全局最小值 | verified_d2l | global-minimum: A point whose objective value is no greater than values at all feasible points. | [east-zh-chapter-optimization-optimization-intro-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_optimization/optimization-intro.md#L93) |
 | saddle point | 鞍点 | verified_d2l | saddle-point: A stationary point that is not a local extremum in all directions. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L3) |
-| Hessian | 海森矩阵 | proposed | hessian: The matrix of second partial derivatives of a scalar function. |  |
+| Hessian | Hessian 矩阵 | proposed | hessian: The matrix of second partial derivatives of a scalar function. |  |
 | Jacobian | 雅可比矩阵 | proposed | jacobian: The matrix of first partial derivatives of a vector-valued function. |  |
-| momentum | 动量 | proposed | momentum: An optimization technique that accumulates past gradients in an update direction. |  |
+| momentum | 动量法 | verified_d2l | momentum: An optimization technique that accumulates past gradients in an update direction. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/momentum.html) |
 | learning rate schedule | 学习率调度 | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
-| Adam | Adam | proposed | adam: An optimization algorithm using adaptive estimates of gradient moments. |  |
-| AdaGrad | AdaGrad | proposed | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. |  |
-| RMSProp | RMSProp | proposed | rmsprop: An adaptive gradient method using a moving average of squared gradients. |  |
-| Lagrange multiplier | 拉格朗日乘子 | proposed | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. |  |
+| Adam | Adam 算法 | verified_d2l | adam: An optimization algorithm using adaptive estimates of gradient moments. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/adam.html) |
+| AdaGrad | AdaGrad 算法 | verified_d2l | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/adagrad.html) |
+| RMSProp | RMSProp 算法 | verified_d2l | rmsprop: An adaptive gradient method using a moving average of squared gradients. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/rmsprop.html) |
+| Lagrange multiplier | 拉格朗日乘数 / 拉格朗日函数 | verified_d2l | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/convexity.html) |
 | constraint | 约束 | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
 | stationary point | 驻点 | proposed | stationary-point: A point where the gradient of a differentiable objective is zero. |  |
 | Gaussian process | 高斯过程 | proposed | gaussian-process: A distribution over functions whose finite collections of values are jointly Gaussian. |  |
@@ -233,7 +233,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sentiment analysis | 情感分析 | verified_d2l | sentiment-analysis: The task of identifying sentiment expressed in text. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L157) |
 | natural language inference | 自然语言推断 | verified_d2l | natural-language-inference: The task of determining a logical relationship between text statements. | [east-zh-chapter-natural-language-processing-applications-natural-language-inference-and-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-applications/natural-language-inference-and-dataset.md#L8) |
 | machine translation | 机器翻译 | verified_d2l | machine-translation: The automatic conversion of text from one language to another. | [east-zh-chapter-recurrent-modern-machine-translation-and-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_recurrent-modern/machine-translation-and-dataset.md#L12) |
-| BLEU | BLEU | proposed | bleu: A metric comparing generated translations with reference translations using n-gram overlap. |  |
+| BLEU | BLEU（双语评估替补） | verified_d2l | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_recurrent-modern/seq2seq.html) |
 | state space | 状态空间 | verified_d2l | state-space: The set or representation of possible states of a system. | [east-zh-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_introduction/index.md#L671) |
 | ordinary differential equation | 常微分方程 | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
 | stochastic differential equation | 随机微分方程 | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
@@ -264,7 +264,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | privacy | 隐私 | proposed | privacy: Protection against unwanted disclosure of information about individuals. |  |
 | fairness | 公平性 | proposed | fairness: The study or assessment of equitable behavior and outcomes in a system. |  |
 | parallelism | 并行性 | verified_d2l | parallelism: Executing multiple computations concurrently. | [east-zh-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_introduction/index.md#L671) |
-| data parallelism | 数据并行 | proposed | data-parallelism: Parallel computation in which workers process different data with replicated models. |  |
+| data parallelism | 数据并行 | verified_d2l | data-parallelism: Parallel computation in which workers process different data with replicated models. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_computational-performance/multiple-gpus.html) |
 | GPU | GPU | proposed | gpu: A processor designed for highly parallel numerical computation. |  |
 | memory bandwidth | 内存带宽 | verified_d2l | memory-bandwidth: The rate at which data can be transferred to or from memory. | [east-zh-chapter-appendix-tools-for-deep-learning-selecting-servers-gpus-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_appendix-tools-for-deep-learning/selecting-servers-gpus.md#L35) |
 | throughput | 吞吐量 | verified_d2l | throughput: The amount of work completed per unit time. | [east-zh-chapter-computational-performance-hardware-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computational-performance/hardware.md#L4) |
@@ -322,12 +322,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | convex set | 凸集 | verified_d2l | convex-set: A set containing every line segment between any two of its points. | [east-zh-chapter-optimization-convexity-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_optimization/convexity.md#L55) |
 | feasible region | 可行域 | proposed | feasible-region: The set of points satisfying an optimization problem's constraints. |  |
 | duality | 对偶性 | proposed | duality: A relationship between an optimization problem and an associated dual problem. |  |
-| Lagrangian | 拉格朗日函数 | proposed | lagrangian: A function combining an objective with weighted constraint terms. |  |
+| Lagrangian | 拉格朗日函数 | verified_external | lagrangian: A function combining an objective with weighted constraint terms. | [d2l-zh-style-ruling-2026-12-01](https://faculty.bicmr.pku.edu.cn/~wenzw/optbook/lect/16-lect-alm.pdf) |
 | coordinate descent | 坐标下降法 | proposed | coordinate-descent: An optimization method that updates one coordinate or a subset at a time. |  |
 | learning rate decay | 学习率衰减 | proposed | learning-rate-decay: A reduction in learning rate over the course of training. |  |
 | warmup | 预热 | verified_d2l | warmup: A training phase in which a setting such as learning rate is gradually increased. | [east-zh-chapter-optimization-lr-scheduler-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_optimization/lr-scheduler.md#L9) |
 | weight initialization | 权重初始化 | proposed | weight-initialization: The choice of starting values for model weights. |  |
-| Xavier initialization | Xavier初始化 | verified_d2l | xavier-initialization: An initialization method that scales weights to control activation variance across layers. | [east-zh-chapter-multilayer-perceptrons-numerical-stability-and-init-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_multilayer-perceptrons/numerical-stability-and-init.md#L242) |
+| Xavier initialization | Xavier 初始化 | verified_d2l | xavier-initialization: An initialization method that scales weights to control activation variance across layers. | [east-zh-chapter-multilayer-perceptrons-numerical-stability-and-init-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_multilayer-perceptrons/numerical-stability-and-init.md#L242) |
 | weight sharing | 权重共享 | proposed | weight-sharing: Using the same parameters in multiple parts of a model. |  |
 | parameter count | 参数量 | proposed | parameter-count: The number of parameters in a model. |  |
 | computational complexity | 计算复杂度 | verified_d2l | computational-complexity: A characterization of how computational cost scales with problem size. | [east-zh-chapter-natural-language-processing-pretraining-subword-embedding-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-pretraining/subword-embedding.md#L19) |
@@ -353,21 +353,21 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | scaled dot-product attention | 缩放点积注意力 | verified_d2l | scaled-dot-product-attention: Attention using query-key dot products scaled before normalization. | [east-zh-chapter-attention-mechanisms-attention-scoring-functions-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_attention-mechanisms/attention-scoring-functions.md#L426) |
 | softmax attention | softmax 注意力 | proposed | softmax-attention: Attention that converts relevance scores into weights using softmax. |  |
 | position embedding | 位置嵌入 | proposed | position-embedding: A representation of position used in a sequence model. |  |
-| rotary position embedding | 旋转位置嵌入 | proposed | rotary-position-embedding: A positional method that rotates query and key representations according to position. |  |
+| rotary position embedding | 旋转位置编码 | proposed | rotary-position-embedding: A positional method that rotates query and key representations according to position. |  |
 | feedforward network | 前馈网络 | proposed | feedforward-network: A network whose computation proceeds from input to output without recurrent cycles. |  |
 | residual block | 残差块 | verified_d2l | residual-block: A network block combining a transformation with a shortcut connection. | [east-zh-chapter-convolutional-modern-resnet-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_convolutional-modern/resnet.md#L46) |
-| normalization layer | 归一化层 | proposed | normalization-layer: A layer that rescales or centers activations according to specified statistics. |  |
+| normalization layer | 规范化层 | proposed | normalization-layer: A layer that rescales or centers activations according to specified statistics. |  |
 | root mean square | 均方根 | proposed | root-mean-square: The square root of the mean of squared values. |  |
 | encoder-decoder | 编码器-解码器 | verified_d2l | encoder-decoder: An architecture that encodes an input and decodes a corresponding output. | [east-zh-chapter-recurrent-modern-encoder-decoder-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_recurrent-modern/encoder-decoder.md#L14) |
 | sequence length | 序列长度 | verified_d2l | sequence-length: The number of elements in a sequence. | [east-zh-chapter-attention-mechanisms-self-attention-and-positional-encoding-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_attention-mechanisms/self-attention-and-positional-encoding.md#L114) |
 | attention score | 注意力分数 | proposed | attention-score: A numerical measure of compatibility between a query and a key. |  |
-| attention pooling | 注意力池化 | proposed | attention-pooling: Combining values using weights determined by an attention mechanism. |  |
+| attention pooling | 注意力汇聚 | verified_d2l | attention-pooling: Combining values using weights determined by an attention mechanism. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_attention-mechanisms/nadaraya-waston.html) |
 | additive attention | 加性注意力 | verified_d2l | additive-attention: An attention mechanism that computes relevance using a learned additive transformation. | [east-zh-chapter-attention-mechanisms-attention-scoring-functions-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_attention-mechanisms/attention-scoring-functions.md#L220) |
 | dot-product attention | 点积注意力 | verified_d2l | dot-product-attention: Attention based on dot products between queries and keys. | [east-zh-chapter-attention-mechanisms-multihead-attention-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_attention-mechanisms/multihead-attention.md#L44) |
 | masked attention | 掩码注意力 | proposed | masked-attention: Attention that prevents selected positions from contributing. |  |
 | byte pair encoding | 字节对编码 | verified_d2l | byte-pair-encoding: A tokenization method that repeatedly merges frequent symbol pairs. | [east-zh-chapter-natural-language-processing-pretraining-subword-embedding-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-pretraining/subword-embedding.md#L24) |
 | subword | 子词 | proposed | subword: A token unit that can represent part of a word. |  |
-| n-gram | n 元语法 | proposed | n-gram: A contiguous sequence of n items, often words or tokens. |  |
+| n-gram | n 元语法 | verified_d2l | n-gram: A contiguous sequence of n items, often words or tokens. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_recurrent-neural-networks/language-models-and-dataset.html) |
 | corpus | 语料库 | verified_d2l | corpus: A collection of texts used for language analysis or model training. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L259) |
 | word frequency | 词频 | proposed | word-frequency: The number or rate of occurrences of a word in a corpus. |  |
 | embedding matrix | 嵌入矩阵 | verified_d2l | embedding-matrix: A matrix whose rows or columns represent learned embeddings of discrete items. | [east-zh-chapter-attention-mechanisms-self-attention-and-positional-encoding-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_attention-mechanisms/self-attention-and-positional-encoding.md#L155) |
@@ -376,15 +376,15 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | word analogy | 词类比 | verified_d2l | word-analogy: A relationship between words expressed by corresponding semantic or vector differences. | [east-zh-chapter-natural-language-processing-pretraining-similarity-analogy-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-pretraining/similarity-analogy.md#L184) |
 | skip-gram | 跳元模型 | verified_d2l | skip-gram: A word embedding model and objective that predict context words from a center word. | [east-zh-chapter-natural-language-processing-pretraining-word2vec-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-pretraining/word2vec.md#L23) |
 | continuous bag of words | 连续词袋 | verified_d2l | continuous-bag-of-words: A word embedding method that predicts a center word from its context. | [east-zh-chapter-natural-language-processing-pretraining-word2vec-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-pretraining/word2vec.md#L23) |
-| masked language modeling | 掩码语言建模 | proposed | masked-language-modeling: A training task that predicts tokens hidden in an input sequence. |  |
-| next sentence prediction | 下一句预测 | proposed | next-sentence-prediction: A pretraining task that assesses the relationship between pairs of text segments. |  |
+| masked language modeling | 掩蔽语言模型 | verified_d2l | masked-language-modeling: A training task that predicts tokens hidden in an input sequence. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_natural-language-processing-pretraining/bert.html) |
+| next sentence prediction | 下一句预测 | verified_d2l | next-sentence-prediction: A pretraining task that assesses the relationship between pairs of text segments. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_natural-language-processing-pretraining/bert.html) |
 | question answering | 问答 | verified_d2l | question-answering: The task of producing an answer to a question, often using a supplied context. | [east-zh-chapter-natural-language-processing-applications-finetuning-bert-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-applications/finetuning-bert.md#L46) |
 | text classification | 文本分类 | verified_d2l | text-classification: The task of assigning categories to text. | [east-zh-chapter-natural-language-processing-applications-sentiment-analysis-and-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-applications/sentiment-analysis-and-dataset.md#L10) |
 | named entity recognition | 命名实体识别 | verified_d2l | named-entity-recognition: The task of identifying and categorizing named entities in text. | [east-zh-chapter-recurrent-modern-bi-rnn-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_recurrent-modern/bi-rnn.md#L21) |
 | semantic similarity | 语义相似度 | verified_d2l | semantic-similarity: The degree to which expressions have similar meanings. | [east-zh-chapter-natural-language-processing-applications-finetuning-bert-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-applications/finetuning-bert.md#L23) |
 | convolutional layer | 卷积层 | verified_d2l | convolutional-layer: A layer that applies learned convolutional filters to its input. | [east-zh-chapter-convolutional-neural-networks-why-conv-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_convolutional-neural-networks/why-conv.md#L76) |
-| feature map | 特征图 | verified_d2l | feature-map: An array of activations representing features across positions. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L201) |
-| pooling layer | 池化层 | proposed | pooling-layer: A layer that aggregates local groups of activations. |  |
+| feature map | 特征图 | verified_d2l | feature-map: An array of activations representing features across positions. | [d2l-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md) |
+| pooling layer | 汇聚层 | verified_d2l | pooling-layer: A layer that aggregates local groups of activations. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/pooling.html) |
 | strided convolution | 步幅卷积 | proposed | strided-convolution: A convolution evaluated at positions separated by a stride greater than one. |  |
 | transposed convolution | 转置卷积 | verified_d2l | transposed-convolution: An operation related to the transpose of a convolution's linear map, often used for upsampling. | [east-zh-chapter-computer-vision-fcn-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/fcn.md#L6) |
 | dilated convolution | 空洞卷积 | proposed | dilated-convolution: A convolution whose kernel samples input positions with gaps between them. |  |
@@ -414,7 +414,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | policy improvement | 策略改进 | proposed | policy-improvement: Updating a policy to achieve better expected value. |  |
 | off-policy | 异策略 | verified_external | off-policy: Describing learning about one policy from data generated by another. | review-zh-Hans-86f65210f5: page |
 | on-policy | 同策略 | proposed | on-policy: Describing learning about the same policy used to generate data. |  |
-| multi-armed bandit | 多臂老虎机 | proposed | multi-armed-bandit: A sequential decision problem involving choices among actions with uncertain rewards. |  |
+| multi-armed bandit | 多臂赌博机 | verified_d2l | multi-armed-bandit: A sequential decision problem involving choices among actions with uncertain rewards. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_introduction/index.html) |
 | regret | 遗憾 | proposed | regret: The cumulative performance difference relative to a specified reference strategy. |  |
 | Markov reward process | 马尔可夫奖励过程 | proposed | markov-reward-process: A Markov process equipped with rewards and a return criterion. |  |
 | Bellman optimality equation | 贝尔曼最优方程 | proposed | bellman-optimality-equation: A recursive equation characterizing optimal values in a decision process. |  |
@@ -440,7 +440,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | adjoint method | 伴随方法 | proposed | adjoint-method: A method for calculating sensitivities by solving an auxiliary system backward. |  |
 | matrix exponential | 矩阵指数 | proposed | matrix-exponential: A matrix function defined by the exponential power series. |  |
 | Fourier transform | 傅里叶变换 | proposed | fourier-transform: A transformation representing a function in terms of frequency components. |  |
-| bias | 偏差 | proposed | statistical-bias: The difference between an estimator’s expected value and the true parameter. |  |
+| bias | 偏置 | verified_d2l | statistical-bias: The difference between an estimator’s expected value and the true parameter. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_linear-networks/linear-regression.html) |
 | mixture of experts | 混合专家 | verified_external | mixture-of-experts: An architecture that routes inputs to a subset of specialized model components. | [east-google-ml-zh-generative](https://developers.google.com/machine-learning/glossary/generative?hl=zh-cn#mixture-of-experts) |
 | transition kernel | 转移核 | proposed | transition-kernel: A conditional distribution specifying the next state given the current state and action. |  |
 | expected reward | 期望奖励 | proposed | expected-reward: The mean reward associated with a state and action under the transition model. |  |
@@ -464,7 +464,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Markov chain Monte Carlo | 马尔可夫链蒙特卡罗 | proposed | markov-chain-monte-carlo: A family of sampling methods that construct a Markov chain with a desired stationary distribution. |  |
 | noise ball | 噪声球 | proposed | noise-ball: A neighborhood around a solution within which stochastic updates continue to fluctuate. |  |
 | implicit bias | 隐式偏置 | proposed | implicit-bias: A preference for certain solutions induced by the learning procedure itself. |  |
-| preconditioner | 预条件子 | proposed | preconditioner: A transformation used to improve the conditioning of an optimization problem. |  |
+| preconditioner | 预条件子 | verified_external | preconditioner: A transformation used to improve the conditioning of an optimization problem. | [d2l-zh-style-ruling-2026-12-01](https://d2l.ai/chapter_mdl-optimization/mdl-adaptive-stochastic-methods.html) |
 | sharpness | 尖锐度 | proposed | sharpness: A measure of how rapidly an objective rises around a point. |  |
 | step size | 步长 | proposed | step-size: The magnitude of a step taken by an iterative method. |  |
 | soft maximum | 软最大值 | proposed | soft-maximum: A smooth approximation to the maximum of a collection of values. |  |
@@ -497,8 +497,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | normal equations | 正规方程 | verified_external | normal-equations: Equations whose solution gives the least-squares fit under suitable conditions. | [east-stanford-zh-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/zh/cs-229-supervised-learning.md#L141) |
 | one-hot encoding | 独热编码 | verified_d2l | one-hot-encoding: A representation of a category as a vector with one active component. | [east-zh-chapter-linear-networks-softmax-regression-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_linear-networks/softmax-regression.md#L40) |
 | concatenation | 拼接 | proposed | concatenation: The operation of joining arrays or sequences along an axis. |  |
-| broadcasting | 广播机制 | proposed | broadcasting: Applying array operations across compatible shapes by implicitly expanding dimensions. |  |
-| shape | 形状 | proposed | shape: The sizes of the axes of an array or tensor. |  |
+| broadcasting | 广播 | verified_d2l | broadcasting: Applying array operations across compatible shapes by implicitly expanding dimensions. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_preliminaries/ndarray.html) |
+| shape | 形状 | verified_d2l | shape: The sizes of the axes of an array or tensor. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_preliminaries/linear-algebra.html) |
 | slice | 切片 | proposed | slice: A selected portion of an array or sequence. |  |
 | forward mode | 正向模式 | proposed | forward-mode: A differentiation method that propagates derivative information in the direction of computation. |  |
 | reverse mode | 反向模式 | proposed | reverse-mode: A differentiation method that propagates derivative information backward from outputs. |  |
@@ -507,9 +507,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | mean value theorem | 中值定理 | proposed | mean-value-theorem: A theorem relating a function's change over an interval to a derivative at an intermediate point. |  |
 | Taylor expansion | 泰勒展开 | proposed | taylor-expansion: A local approximation to a function expressed in powers of displacement from a point. |  |
 | conditional entropy | 条件熵 | proposed | conditional-entropy: The uncertainty remaining in one random variable after another is known. |  |
-| surprisal | 自信息量 | proposed | surprisal: The negative logarithm of the probability assigned to an outcome. |  |
+| surprisal | 惊异 | verified_d2l | surprisal: The negative logarithm of the probability assigned to an outcome. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_linear-networks/softmax-regression.html) |
 | effective sample size | 有效样本量 | proposed | effective-sample-size: A measure of the amount of information in a weighted or dependent sample relative to independent samples. |  |
-| union bound | 联合界 | proposed | union-bound: An upper bound on the probability of a union of events by the sum of their probabilities. |  |
+| union bound | 并集界 | verified_external | union-bound: An upper bound on the probability of a union of events by the sum of their probabilities. | [d2l-zh-style-ruling-2026-12-01](https://zh.wikipedia.org/zh-cn/%E5%B8%83%E5%B0%94%E4%B8%8D%E7%AD%89%E5%BC%8F) |
 | gamma function | 伽马函数 | proposed | gamma-function: A function extending the factorial to a broader domain. |  |
 | maximum entropy | 最大熵 | verified_d2l | maximum-entropy: A principle choosing the highest-entropy distribution subject to specified constraints. | [east-zh-chapter-multilayer-perceptrons-environment-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_multilayer-perceptrons/environment.md#L226) |
 | empirical distribution | 经验分布 | proposed | empirical-distribution: A distribution that assigns probability mass to observed sample values. |  |
@@ -527,9 +527,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | image-to-image translation | 图像到图像转换 | proposed | image-to-image-translation: Generating an image in a target domain from an input image. |  |
 | cycle consistency | 循环一致性 | proposed | cycle-consistency: A constraint that translating an input through a cycle of mappings reconstructs the input. |  |
 | critic loss | 评论员损失 | proposed | critic-loss: An objective used to train a critic to assess samples or outcomes. |  |
-| KV cache | KV 缓存 | proposed | kv-cache: Stored attention keys and values reused during autoregressive generation. |  |
+| KV cache | KV 缓存 | verified_external | kv-cache: Stored attention keys and values reused during autoregressive generation. | [d2l-zh-style-ruling-2026-12-01](https://d2l.ai/chapter_transformers/kv-cache.html) |
 | grouped-query attention | 分组查询注意力 | proposed | grouped-query-attention: An attention design in which groups of query heads share key and value heads. |  |
-| attention sink | 注意力汇点 | proposed | attention-sink: A token or position receiving substantial attention weight across many queries. |  |
+| attention sink | 注意力汇点 | verified_external | attention-sink: A token or position receiving substantial attention weight across many queries. | [d2l-zh-style-ruling-2026-12-01](https://d2l.ai/chapter_transformers/kv-cache.html) |
 | transformer block | Transformer 块 | proposed | transformer-block: A repeated transformer component combining attention and feedforward transformations. |  |
 | residual stream | 残差流 | proposed | residual-stream: The sequence of representations passed between transformer blocks through residual connections. |  |
 | vision transformer | 视觉 Transformer | proposed | vision-transformer: A transformer architecture that processes images as sequences of patches. |  |
@@ -538,7 +538,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | prefill | 预填充 | proposed | prefill: The initial processing of a prompt before autoregressive decoding. |  |
 | decode | 解码 | proposed | decode: The stage of generating output tokens from a model one step at a time. |  |
 | time to first token | 首词元延迟 | proposed | time-to-first-token: The elapsed time from a generation request until its first output token. |  |
-| roofline | 屋顶线模型 | proposed | roofline: A performance model relating achievable computation rate to arithmetic intensity and hardware limits. |  |
+| roofline | Roofline 模型 | proposed | roofline: A performance model relating achievable computation rate to arithmetic intensity and hardware limits. |  |
 | arithmetic intensity | 算术强度 | proposed | arithmetic-intensity: The ratio of computational operations to data transferred from memory. |  |
 | mixed precision | 混合精度 | verified_d2l | mixed-precision: Using more than one numerical precision within a computation. | [east-zh-chapter-computational-performance-hardware-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computational-performance/hardware.md#L107) |
 | eager execution | 即刻执行 | verified_external | eager-execution: Execution of operations as they are invoked rather than as a previously compiled graph. | [east-google-ml-zh-tensorflow](https://developers.google.com/machine-learning/glossary/tensorflow?hl=zh-cn#eager-execution) |
@@ -546,19 +546,19 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | data loader | 数据加载器 | proposed | data-loader: A component that prepares and supplies batches of data to a training process. |  |
 | input pipeline | 输入流水线 | proposed | input-pipeline: The sequence of operations that reads and prepares data for computation. |  |
 | stochastic depth | 随机深度 | proposed | stochastic-depth: A training technique that randomly skips network layers or blocks. |  |
-| global average pooling | 全局平均池化 | proposed | global-average-pooling: Pooling that averages each feature channel over its spatial positions. |  |
+| global average pooling | 全局平均汇聚层 | verified_d2l | global-average-pooling: Pooling that averages each feature channel over its spatial positions. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-modern/googlenet.html) |
 | grouped convolution | 分组卷积 | proposed | grouped-convolution: A convolution that partitions input and output channels into groups. |  |
 | exponential moving average | 指数移动平均 | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
 | inverted dropout | 反向暂退法 | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
 | He initialization | He 初始化 | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
-| GELU | GELU | proposed | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. |  |
+| GELU | 高斯误差线性单元 | verified_d2l | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_natural-language-processing-pretraining/bert.html) |
 | generalization gap | 泛化差距 | verified_d2l | generalization-gap: The difference between a model's training performance and its performance on unseen data. | [east-zh-chapter-multilayer-perceptrons-dropout-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_multilayer-perceptrons/dropout.md#L34) |
 | hypothesis class | 假设类 | proposed | hypothesis-class: The set of candidate functions or models considered by a learning method. |  |
 | uniform convergence | 一致收敛 | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
-| VC dimension | VC维 | verified_external | vc-dimension: A measure of the capacity of a class of binary classifiers. | [east-stanford-zh-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/zh/cs-229-supervised-learning.md#L507) |
+| VC dimension | VC 维 | verified_external | vc-dimension: A measure of the capacity of a class of binary classifiers. | [east-stanford-zh-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/zh/cs-229-supervised-learning.md#L507) |
 | adaptive overfitting | 自适应过拟合 | proposed | adaptive-overfitting: Overfitting that arises from repeatedly making decisions using the same evaluation data. |  |
 | interpolation threshold | 插值阈值 | proposed | interpolation-threshold: A model-capacity threshold at which a model can fit the training data exactly. |  |
-| logit | logit | proposed | logit: An unnormalized score used as an input to a probability transformation. |  |
+| logit | logit | invariant | logit: An unnormalized score used as an input to a probability transformation. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_linear-networks/softmax-regression.html) |
 | margin | 间隔 | proposed | margin: A measure of separation between a prediction and a decision boundary or competing class. |  |
 | calibration | 校准 | verified_d2l | calibration: Agreement between predicted probabilities and observed frequencies. | [east-zh-chapter-linear-networks-softmax-regression-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_linear-networks/softmax-regression.md#L115) |
 | softplus | softplus | proposed | softplus: A smooth function commonly used as an approximation to the rectified linear unit. |  |
@@ -575,7 +575,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reset gate | 重置门 | verified_d2l | reset-gate: A gate that controls how previous state influences a candidate recurrent update. | [east-zh-chapter-recurrent-modern-gru-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_recurrent-modern/gru.md#L50) |
 | backpropagation through time | 通过时间反向传播 | verified_d2l | backpropagation-through-time: Applying backpropagation to a recurrent model unrolled over time. | [east-zh-chapter-recurrent-neural-networks-bptt-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_recurrent-neural-networks/bptt.md#L22) |
 | truncated backpropagation through time | 截断的通过时间反向传播 | proposed | truncated-backpropagation-through-time: Backpropagation through time restricted to a limited sequence of steps. |  |
-| sequence transduction | 序列转换 | proposed | sequence-transduction: The task of converting an input sequence into an output sequence. |  |
+| sequence transduction | 序列转换 | verified_d2l | sequence-transduction: The task of converting an input sequence into an output sequence. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_recurrent-modern/machine-translation-and-dataset.html) |
 | sequence modeling | 序列建模 | proposed | sequence-modeling: Modeling dependencies within or between ordered sequences. |  |
 | beam width | 束宽 | proposed | beam-width: The number of candidate sequences retained at each step of beam search. |  |
 | greedy decoding | 贪心解码 | proposed | greedy-decoding: Generating each next token by selecting the highest-scoring available token. |  |
@@ -591,7 +591,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | scaling law | 缩放定律 | proposed | scaling-law: An empirical or theoretical relationship describing how performance changes with scale. |  |
 | compute-optimal | 计算最优 | proposed | compute-optimal: Describing a choice that optimizes performance for a given computational budget. |  |
 | floating-point precision | 浮点精度 | proposed | floating-point-precision: The representational accuracy available in a floating-point format. |  |
-| memory footprint | 内存占用 | proposed | memory-footprint: The amount of memory occupied by data or a computation. |  |
+| memory footprint | 显存占用 | verified_external | memory-footprint: The amount of memory occupied by data or a computation. | [d2l-zh-style-ruling-2026-12-01](https://d2l.ai/chapter_computational-performance/memory-precision.html) |
 | memory hierarchy | 存储层次结构 | proposed | memory-hierarchy: The organization of memory into levels with differing capacities and access speeds. |  |
 | memory access | 内存访问 | proposed | memory-access: A read from or write to a memory location. |  |
 | memory-bound | 内存受限 | proposed | memory-bound: Describing a computation limited primarily by data movement rather than arithmetic throughput. |  |
@@ -630,7 +630,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | upper confidence bound | 置信上界 | proposed | upper-confidence-bound: A decision criterion combining an estimate with an uncertainty-based optimism term. |  |
 | random vector | 随机向量 | proposed | random-vector: A vector whose components are random variables. |  |
 | multivariate Gaussian | 多元高斯分布 | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
-| positive semidefinite | 半正定 | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
+| positive semidefinite | 半正定的 | verified_d2l | positive-semidefinite: Having a nonnegative quadratic form for every vector. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/convexity.html) |
 | positive definite matrix | 正定矩阵 | proposed | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. |  |
 | symmetric matrix | 对称矩阵 | verified_d2l | symmetric-matrix: A matrix equal to its transpose. | [east-zh-chapter-preliminaries-linear-algebra-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_preliminaries/linear-algebra.md#L283) |
 | diagonal matrix | 对角矩阵 | proposed | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. |  |
@@ -658,11 +658,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | low-rank approximation | 低秩近似 | proposed | low-rank-approximation: An approximation to a matrix using a matrix with smaller rank. |  |
 | orthogonal projection | 正交投影 | proposed | orthogonal-projection: Projection onto a subspace along directions perpendicular to it. |  |
 | Euclidean norm | 欧氏范数 | proposed | euclidean-norm: The square root of the sum of squared vector components. |  |
-| Frobenius norm | Frobenius范数 | verified_d2l | frobenius-norm: The square root of the sum of squares of all matrix entries. | [east-zh-chapter-preliminaries-linear-algebra-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_preliminaries/linear-algebra.md#L1029) |
+| Frobenius norm | Frobenius 范数 | verified_d2l | frobenius-norm: The square root of the sum of squares of all matrix entries. | [east-zh-chapter-preliminaries-linear-algebra-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_preliminaries/linear-algebra.md#L1029) |
 | operator norm | 算子范数 | proposed | operator-norm: The maximum factor by which a linear operator can stretch vectors under chosen norms. |  |
 | triangle inequality | 三角不等式 | proposed | triangle-inequality: An inequality stating that the size of a sum is at most the sum of the sizes of its parts. |  |
 | Kronecker product | 克罗内克积 | proposed | kronecker-product: A matrix product forming blocks by multiplying one matrix's entries by another matrix. |  |
-| Hadamard product | Hadamard积 | verified_d2l | hadamard-product: The elementwise product of two arrays of the same shape. | [east-zh-chapter-preliminaries-linear-algebra-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_preliminaries/linear-algebra.md#L409) |
+| Hadamard product | Hadamard 积 | verified_d2l | hadamard-product: The elementwise product of two arrays of the same shape. | [east-zh-chapter-preliminaries-linear-algebra-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_preliminaries/linear-algebra.md#L409) |
 | bilinear form | 双线性形式 | proposed | bilinear-form: A scalar-valued function that is linear in each of two arguments separately. |  |
 | affine transformation | 仿射变换 | verified_d2l | affine-transformation: A linear transformation followed by a translation. | [east-zh-chapter-linear-networks-linear-regression-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_linear-networks/linear-regression.md#L53) |
 | Hessian-vector product | 海森向量积 | proposed | hessian-vector-product: The product of a Hessian matrix with a vector, often computed without forming the full matrix. |  |
@@ -681,7 +681,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Lipschitz constant | 利普希茨常数 | proposed | lipschitz-constant: A bound on the ratio of a function's output change to its input change. |  |
 | Lipschitz continuous | 利普希茨连续 | proposed | lipschitz-continuous: Describing a function whose change is bounded by a constant multiple of its input change. |  |
 | convex combination | 凸组合 | proposed | convex-combination: A weighted sum with nonnegative weights that sum to one. |  |
-| Jensen's inequality | Jensen 不等式 | proposed | jensen-s-inequality: An inequality relating a convex function of an expectation to the expectation of the function. |  |
+| Jensen's inequality | 詹森不等式 | verified_d2l | jensen-s-inequality: An inequality relating a convex function of an expectation to the expectation of the function. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/convexity.html) |
 | first-order condition | 一阶条件 | proposed | first-order-condition: A condition on first derivatives used to characterize candidate optima. |  |
 | second-order condition | 二阶条件 | proposed | second-order-condition: A condition involving second derivatives used to characterize candidate optima. |  |
 | feasible point | 可行点 | proposed | feasible-point: A point satisfying all constraints of an optimization problem. |  |
@@ -724,15 +724,15 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | average velocity | 平均速度 | proposed | average-velocity: The average displacement per unit time along a trajectory over a specified interval. |  |
 | consistency model | 一致性模型 | proposed | consistency-model: A model trained to give consistent outputs at points on the same generation trajectory. |  |
 | consistency distillation | 一致性蒸馏 | proposed | consistency-distillation: Training a consistency model using neighboring trajectory points produced by a teacher model. |  |
-| adaptive layer norm | 自适应层归一化 | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
+| adaptive layer norm | 自适应层规范化 | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
 | adaLN-Zero | adaLN-Zero | proposed | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. |  |
 | modelability | 可建模性 | proposed | modelability: The ease with which a representation can be learned by a generative model. |  |
 | forward posterior | 前向后验 | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
 | binary classification | 二元分类 | verified_d2l | binary-classification: The task of assigning each input to one of two classes. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L59) |
-| multiclass classification | 多分类 | proposed | multiclass-classification: The task of choosing one class from more than two possible classes. |  |
+| multiclass classification | 多类分类 | verified_d2l | multiclass-classification: The task of choosing one class from more than two possible classes. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_introduction/index.html) |
 | multi-label classification | 多标签分类 | verified_d2l | multi-label-classification: The task of assigning any subset of multiple labels to an input. | [east-zh-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_introduction/index.md#L334) |
 | binary cross-entropy | 二元交叉熵 | proposed | binary-cross-entropy: A cross-entropy loss for a binary target. |  |
-| softmax regression | softmax回归 | verified_d2l | softmax-regression: A classification model that applies softmax to linear class scores. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L191) |
+| softmax regression | softmax 回归 | verified_d2l | softmax-regression: A classification model that applies softmax to linear class scores. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L191) |
 | logistic loss | 逻辑损失 | proposed | logistic-loss: A loss derived from the logistic model for classification. |  |
 | decision boundary | 决策边界 | verified_d2l | decision-boundary: A boundary separating regions assigned different predictions by a classifier. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L113) |
 | true positive | 真正例 | proposed | true-positive: A positive example correctly classified as positive. |  |
@@ -790,7 +790,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | gradient norm | 梯度范数 | proposed | gradient-norm: The magnitude of a gradient measured using a chosen norm. |  |
 | leaky ReLU | Leaky ReLU | proposed | leaky-relu: A rectified activation with a small nonzero slope for negative inputs. |  |
 | hyperbolic tangent | 双曲正切 | proposed | hyperbolic-tangent: A smooth activation mapping real inputs to values between negative one and one. |  |
-| fully connected layer | 全连接层 | proposed | fully-connected-layer: A layer in which each output unit receives a learned connection from every input unit. |  |
+| fully connected layer | 全连接层 | verified_d2l | fully-connected-layer: A layer in which each output unit receives a learned connection from every input unit. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_linear-networks/linear-regression.html) |
 | hidden unit | 隐藏单元 | proposed | hidden-unit: A computational unit in a network layer between input and output. |  |
 | network depth | 网络深度 | proposed | network-depth: The number of successive computational layers in a network. |  |
 | network width | 网络宽度 | proposed | network-width: The number of units or features in a network layer. |  |
@@ -806,11 +806,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | decoupled weight decay | 解耦权重衰减 | proposed | decoupled-weight-decay: Weight decay applied separately from the gradient transformation of an optimizer. |  |
 | second moment | 二阶矩 | proposed | second-moment: The expectation or average of the square of a quantity. |  |
 | first moment | 一阶矩 | proposed | first-moment: The expectation or average of a quantity. |  |
-| bias correction | 偏差校正 | proposed | bias-correction: An adjustment intended to compensate for systematic bias in an estimate. |  |
+| bias correction | 偏差校正 | verified_d2l | bias-correction: An adjustment intended to compensate for systematic bias in an estimate. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/adam.html) |
 | cross-correlation | 互相关 | verified_d2l | cross-correlation: An operation that combines a local input window with a kernel without reversing the kernel. | [east-zh-chapter-convolutional-neural-networks-why-conv-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_convolutional-neural-networks/why-conv.md#L99) |
 | kernel size | 卷积核大小 | proposed | kernel-size: The spatial dimensions of a convolution or pooling kernel. |  |
-| input channel | 输入通道 | proposed | input-channel: A channel in the input to an operation or network layer. |  |
-| output channel | 输出通道 | proposed | output-channel: A channel produced by an operation or network layer. |  |
+| input channel | 输入通道 | verified_d2l | input-channel: A channel in the input to an operation or network layer. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/channels.html) |
+| output channel | 输出通道 | verified_d2l | output-channel: A channel produced by an operation or network layer. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/channels.html) |
 | spatial resolution | 空间分辨率 | proposed | spatial-resolution: The number of spatial samples in a representation. |  |
 | local receptive field | 局部感受野 | proposed | local-receptive-field: The local input region influencing a particular network activation. |  |
 | translation invariance | 平移不变性 | verified_d2l | translation-invariance: The property that a representation or prediction remains unchanged when an input is translated. | [east-zh-chapter-convolutional-neural-networks-why-conv-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_convolutional-neural-networks/why-conv.md#L37) |
@@ -822,7 +822,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | aliasing | 混叠 | proposed | aliasing: Distortion caused when different signals become indistinguishable after sampling. |  |
 | pooling window | 池化窗口 | proposed | pooling-window: The local region over which a pooling operation aggregates values. |  |
 | global pooling | 全局池化 | proposed | global-pooling: Pooling over all positions in a spatial or temporal dimension. |  |
-| fully convolutional network | 全卷积网络 | proposed | fully-convolutional-network: A network using convolutional operations to produce spatially structured predictions. |  |
+| fully convolutional network | 全卷积网络 | verified_d2l | fully-convolutional-network: A network using convolutional operations to produce spatially structured predictions. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_computer-vision/fcn.html) |
 | bilinear interpolation | 双线性插值 | verified_d2l | bilinear-interpolation: Interpolation that combines nearby grid values linearly along two axes. | [east-zh-chapter-computer-vision-fcn-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/fcn.md#L134) |
 | nearest-neighbor interpolation | 最近邻插值 | proposed | nearest-neighbor-interpolation: Interpolation that uses the value of the nearest sampled point. |  |
 | random horizontal flip | 随机水平翻转 | proposed | random-horizontal-flip: An augmentation that reverses an image horizontally with a chosen probability. |  |
@@ -841,7 +841,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | ground-truth bounding box | 真实边界框 | verified_d2l | ground-truth-bounding-box: A reference bounding box describing an annotated object. | [east-zh-chapter-computer-vision-anchor-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/anchor.md#L4) |
 | region of interest | 感兴趣区域 | proposed | region-of-interest: An image region selected for further processing or prediction. |  |
 | region proposal network | 区域提议网络 | verified_d2l | region-proposal-network: A network that generates candidate regions for object detection. | [east-zh-chapter-computer-vision-rcnn-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/rcnn.md#L129) |
-| single shot multibox detection | 单发多框检测 | proposed | single-shot-multibox-detection: An object-detection method predicting classes and boxes across multiple feature-map scales. |  |
+| single shot multibox detection | 单发多框检测 | verified_d2l | single-shot-multibox-detection: An object-detection method predicting classes and boxes across multiple feature-map scales. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_computer-vision/ssd.html) |
 | style transfer | 风格迁移 | verified_external | style-transfer: Generating an image that combines the content of one image with the style of another. | review-zh-Hans-4c516565ab: page |
 | content loss | 内容损失 | verified_d2l | content-loss: A loss measuring differences in content representations between images. | [east-zh-chapter-computer-vision-neural-style-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/neural-style.md#L29) |
 | style loss | 风格损失 | verified_d2l | style-loss: A loss measuring differences in style representations between images. | [east-zh-chapter-computer-vision-neural-style-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/neural-style.md#L30) |
@@ -876,7 +876,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | context word | 上下文词 | verified_d2l | context-word: A word appearing near a selected center word in a corpus. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L171) |
 | co-occurrence | 共现 | verified_d2l | co-occurrence: The occurrence of two items within a defined context or window. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L83) |
 | global vectors | GloVe | proposed | global-vectors: A word embedding method trained using global word co-occurrence statistics. |  |
-| subsampling | 子采样 | verified_external | subsampling: Selecting a subset of observations according to a sampling rule. | review-zh-Hans-539f1869d2: page; review-zh-Hans-2eff62a82e: page |
+| subsampling | 子采样 | verified_d2l | subsampling: Selecting a subset of observations according to a sampling rule. | [d2l-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md) |
 | word similarity | 词相似度 | verified_d2l | word-similarity: A measure of how closely related two words are in meaning or representation. | [east-zh-chapter-natural-language-processing-pretraining-similarity-analogy-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-pretraining/similarity-analogy.md#L120) |
 | decoder state | 解码器状态 | proposed | decoder-state: The internal state used by a decoder while producing an output sequence. |  |
 | alignment | 对齐 | proposed | alignment: A relationship linking positions or elements across two sequences. |  |
@@ -982,7 +982,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | minimax game | 极小极大博弈 | proposed | minimax-game: An optimization problem in which one player minimizes while another maximizes an objective. |  |
 | Wasserstein GAN | Wasserstein GAN | proposed | wasserstein-gan: A generative adversarial framework using a critic related to Wasserstein distance. |  |
 | gradient penalty | 梯度惩罚 | proposed | gradient-penalty: A loss term penalizing selected properties of a model's gradient. |  |
-| spectral normalization | 谱归一化 | proposed | spectral-normalization: A normalization method controlling a weight matrix's spectral norm. |  |
+| spectral normalization | 谱规范化（或谱规范化） | proposed | spectral-normalization: A normalization method controlling a weight matrix's spectral norm. |  |
 | pixel-space | 像素空间 | proposed | pixel-space: The representation domain consisting of image pixel values. |  |
 | critical point | 临界点 | proposed | critical-point: A point at which a derivative is zero or otherwise fails to define a regular direction. |  |
 | local maximum | 局部最大值 | proposed | local-maximum: A point with objective value no smaller than nearby feasible points. |  |
@@ -1012,11 +1012,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | curvature | 曲率 | proposed | curvature: A description of how the slope or gradient of a function changes. |  |
 | Hessian eigenvalue | 海森矩阵特征值 | proposed | hessian-eigenvalue: An eigenvalue of a Hessian matrix describing curvature along an associated direction. |  |
 | ill-conditioning | 病态性 | proposed | ill-conditioning: A condition in which a problem or objective is sensitive to perturbations or has widely differing scales. |  |
-| preconditioning | 预条件 | proposed | preconditioning: Transforming an optimization or linear-system problem to improve its conditioning. |  |
+| preconditioning | 预条件 | verified_external | preconditioning: Transforming an optimization or linear-system problem to improve its conditioning. | [d2l-zh-style-ruling-2026-12-01](https://d2l.ai/chapter_mdl-optimization/mdl-adaptive-stochastic-methods.html) |
 | second moment estimate | 二阶矩估计 | proposed | second-moment-estimate: An estimate of the expected squared value of a quantity. |  |
 | exponential averaging | 指数平均 | proposed | exponential-averaging: Averaging with weights that decrease exponentially for older observations. |  |
 | momentum buffer | 动量缓冲区 | proposed | momentum-buffer: A stored quantity accumulating past gradients or updates for momentum optimization. |  |
-| Nesterov momentum | Nesterov动量 | verified_external | nesterov-momentum: A momentum method that evaluates or adjusts a gradient using a look-ahead point. | review-zh-Hans-2eff62a82e: page |
+| Nesterov momentum | Nesterov 动量 | verified_external | nesterov-momentum: A momentum method that evaluates or adjusts a gradient using a look-ahead point. | review-zh-Hans-2eff62a82e: page |
 | stochastic gradient | 随机梯度 | proposed | stochastic-gradient: A random estimate of an objective's gradient. |  |
 | minibatch gradient descent | 小批量梯度下降 | proposed | minibatch-gradient-descent: Gradient descent using a batch of examples to estimate each update. |  |
 | gradient variance | 梯度方差 | proposed | gradient-variance: The variance of a stochastic gradient estimator. |  |
@@ -1197,28 +1197,28 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | batch | 批量 | proposed | batch: A set of examples processed together in one forward/backward pass (the full dataset in batch gradient descent, or a minibatch). |  |
 | advantage | 优势 | proposed | advantage: In reinforcement learning, how much better an action is than the policy's average action in a state: A(s, a) = Q(s, a) - V(s). |  |
 | cost | 成本 | proposed | cost: The resources an operation consumes: time, memory, energy or money (computational cost). |  |
-| input |  | unresolved | input: The data or values fed into a model, layer or operation. |  |
-| output |  | unresolved | output: The values a model, layer or operation produces. |  |
-| parameter |  | unresolved | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. |  |
-| window |  | unresolved | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
-| patch |  | unresolved | patch: A small rectangular region of an input image or feature map. |  |
-| edge |  | unresolved | edge: A boundary in an image where intensity changes sharply. |  |
-| stack |  | unresolved | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
-| framework |  | unresolved | framework: A software library for building and training models, such as PyTorch or JAX. |  |
-| code |  | unresolved | program-code: Program text written in a programming language. |  |
-| dense layer |  | unresolved | dense-layer: A layer in which every output depends on every input through a learned weight. |  |
-| vertical |  | unresolved | vertical: Running from top to bottom, as a vertical edge or axis. |  |
-| notebook |  | unresolved | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
-| image |  | unresolved | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
-| locality |  | unresolved | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
-| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
-| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
-| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
-| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
-| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
-| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
-| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
-| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
-| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
-| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
-| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |
+| input | 输入 | verified_d2l | input: The data or values fed into a model, layer or operation. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_linear-networks/linear-regression-scratch.html) |
+| output | 输出 | verified_d2l | output: The values a model, layer or operation produces. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_linear-networks/linear-regression-scratch.html) |
+| parameter | 参数 | verified_d2l | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. | [d2l-zh-v2-web-2026-12-01](https://github.com/d2l-ai/d2l-zh/blob/master/TERMINOLOGY.md) |
+| window | 窗口 | verified_d2l | window: A region of fixed shape that slides over an input, or the span of context a model sees. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html) |
+| patch | 图像块 | verified_external | patch: A small rectangular region of an input image or feature map. | [d2l-zh-style-ruling-2026-12-01](https://huggingface.co/learn/audio-course/zh-CN/chapter3/classification) |
+| edge | 边缘 | verified_d2l | edge: A boundary in an image where intensity changes sharply. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html) |
+| stack | 堆叠 | verified_d2l | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_attention-mechanisms/transformer.html) |
+| framework | 框架 | verified_d2l | framework: A software library for building and training models, such as PyTorch or JAX. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_linear-networks/linear-regression-scratch.html) |
+| code | 程序代码 | verified_d2l | program-code: Program text written in a programming language. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_introduction/index.html) |
+| dense layer | 稠密层 | verified_d2l | dense-layer: A layer in which every output depends on every input through a learned weight. | [d2l-zh-v2-web-2026-12-01](https://github.com/d2l-ai/d2l-zh/blob/master/TERMINOLOGY.md) |
+| vertical | 垂直 | verified_d2l | vertical: Running from top to bottom, as a vertical edge or axis. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html) |
+| notebook | Jupyter Notebook | verified_d2l | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_appendix-tools-for-deep-learning/jupyter.html) |
+| image | 图像 | verified_d2l | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. | [d2l-zh-v2-web-2026-12-01](https://github.com/d2l-ai/d2l-zh/blob/master/TERMINOLOGY.md) |
+| locality | 局部性 | verified_d2l | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/why-conv.html) |
+| entry | 元素 | verified_d2l | element: A single value at an index of a matrix or tensor. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_preliminaries/ndarray.html) |
+| edge map | 边缘图 | verified_external | edge-map: An image whose values indicate the locations or strengths of detected edges. | [d2l-zh-style-ruling-2026-12-01](https://blog.csdn.net/qq_43019433/article/details/118118265) |
+| flatten | 展平 | verified_d2l | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/lenet.html) |
+| banded matrix | 带状矩阵 | verified_external | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. | [d2l-zh-style-ruling-2026-12-01](https://zh.wikipedia.org/zh-cn/%E4%BA%A4%E6%9B%BF%E6%96%B9%E5%90%91%E9%9A%90%E5%BC%8F%E6%B3%95) |
+| built-in | 内置 | verified_d2l | built-in: Provided by the language or framework as part of its standard implementation. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html) |
+| deep learning | 深度学习 | verified_d2l | deep-learning: Machine learning with multiple layers of learned representations. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_introduction/index.html) |
+| machine learning | 机器学习 | verified_d2l | machine-learning: The study of algorithms that improve at a task through experience. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_introduction/index.html) |
+| array | 数组 | verified_d2l | array: An indexed container of values arranged along one or more axes. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_preliminaries/ndarray.html) |
+| optimizer | 优化器 | verified_d2l | optimizer: An algorithm that updates model parameters to optimize an objective. | [d2l-zh-v2-web-2026-12-01](https://github.com/d2l-ai/d2l-zh/blob/master/TERMINOLOGY.md) |
+| post-training | 后训练 | verified_external | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. | [d2l-zh-style-ruling-2026-12-01](https://github.com/datawhalechina/post-training-of-llms) |
+| standard normal distribution | 标准正态分布 | verified_d2l | standard-normal-distribution: The normal distribution with mean zero and variance one. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_linear-networks/linear-regression-scratch.html) |
