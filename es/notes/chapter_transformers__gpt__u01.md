@@ -1,0 +1,12 @@
+# Notes on chapter_transformers/gpt.md#u01 (codex gpt-6.2-astra (low))
+
+- 84d78175, ddce39a5: El original atribuye a `init_weights` la inicialización de los embeddings y de las proyecciones. En el código de PyTorch mostrado, el embedding de tokens se inicializa en `GPT.__init__` y `init_weights` solo recorre las capas `nn.Linear`. Ambas partes usan la distribución indicada para los pesos a los que corresponde.
+- 95a106fa: El aviso de glosario era un falso positivo. En el borrador, «media» se intercalaba en «pérdida de entropía cruzada». La edición conserva el promedio y deja contiguo el término del glosario.
+- e2373fd9, f55885ee: Los avisos sobre «weight decay» son falsos positivos. El compuesto «decaimiento selectivo de pesos» conserva el sentido de «decaimiento de pesos» con el adjetivo «selectivo» intercalado.
+- 64302a93, b3e05a88, cab31162, d5a89296: La comparación recurrente iguala aproximadamente el número de parámetros. Los recuentos que da el original son 4.79 millones para GPT y 4.74 millones para RNNLM. Se explicita esa aproximación y se mantiene la igualdad del número de pasos.
+- c814502d: El lado derecho de la igualdad expresa la probabilidad de la continuación condicionada al primer token. Para obtener la probabilidad conjunta que figura a la izquierda falta el factor correspondiente al primer token. La prosa describe el producto y la fórmula protegida se conserva íntegra.
+- aa875cfc: La forma protegida abarca el lote, la secuencia y la dimensión de cada representación. «Tensor inicial» designa el objeto completo, cuyos vectores individuales corresponden a los tokens.
+- 63fe4672: La fórmula mostrada corresponde al tramo de decaimiento cosenoidal a partir de $t_w$. El calentamiento lineal se menciona en el texto y su expresión no figura en la diapositiva.
+- 9c1c50a4: La diapositiva compara la diferencia de pérdida con la dispersión observada entre tres semillas. El original califica la ventaja como estadísticamente clara y no presenta una prueba de significación.
+- 2416d618: Se vierte «bigram limit» como «referencia empírica de bigramas» porque $2.45$ es la entropía estimada para el corpus mediante recuentos de pares de bytes.
+- En `gpt.md`, el índice de títulos muestra dos entradas fuera de las filas editables de esta unidad. Las formas armonizadas son «La configuración moderna» para «The Modern Recipe» y «La configuración moderna de los LLM de pesos abiertos» para «The Architectural Recipe of Modern Open-Weights LLMs».

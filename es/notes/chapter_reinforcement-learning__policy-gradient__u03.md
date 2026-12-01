@@ -1,0 +1,14 @@
+# Notes on chapter_reinforcement-learning/policy-gradient.md#u03 (codex gpt-6.2-astra (low))
+
+- 05409cb8: El aviso del glosario era un falso positivo. «Raíz de la media de los cuadrados» expresa la misma operación que «media cuadrática». La revisión usa el término del glosario y precisa que el código eleva al cuadrado las normas de los errores vectoriales.
+- df10ab1e, da96fc11, d8e2142c: La cifra superior a tres veces la norma del gradiente corresponde a la media cuadrática del error de una estimación basada en un lote. El error de una realización concreta puede ser menor. En da96fc11, el resultado con 50 realizaciones concuerda con la predicción de un estimador insesgado. La prueba tiene una sensibilidad limitada a sesgos pequeños.
+- 52c16c49: El original de la diapositiva omite la condición de un paso suficientemente pequeño que figura en 6430a96e. Se incorpora esa condición al enunciado de convergencia.
+- 69cbf500: «Ground-truth reference» designa el gradiente exacto calculado a partir del modelo conocido de FrozenLake. La entrada «verdad de referencia» del glosario corresponde a anotaciones que se usan como objetivos.
+- e14650cc: «Sampling distribution» designa aquí la ley de la que el simulador extrae trayectorias. La entrada «distribución muestral» del glosario designa la distribución de un estadístico al repetir el muestreo.
+- e3fd949f: Se conserva la aproximación del original a 237 episodios. Con las cifras de la fórmula, el menor número entero de episodios que da un error estrictamente inferior a 0.50 es 238.
+- 79184098: El aviso del glosario era un falso positivo semántico. El borrador describía el vector mediante sus componentes y su suma. La fila revisada nombra explícitamente el vector de suma cero.
+- 966f2914: El original omite el retorno al describir la esperanza. El gradiente del retorno esperado se expresa como la esperanza del producto del retorno por el score. El score por sí solo tiene esperanza cero.
+- c2aae91d: El original asocia $O(1/\sqrt{n})$ con la varianza. Para trayectorias independientes, ese orden corresponde a la desviación estándar del estimador. La varianza decrece como el inverso del número de trayectorias.
+- `8d37cafc` explicita el condicionamiento al historial. El historial fija las recompensas anteriores y el estado actual determina la distribución de la acción que falta muestrear.
+- `05409cb8`, `df10ab1e`, `d8e2142c`, `da96fc11`, `2741072b` y `e3fd949f` aplican la decisión editorial «raíz del error cuadrático medio» para RMS error. La definición conserva el cálculo sobre las normas de los errores vectoriales.
+- `0a770f6d` sitúa el retorno de la política de prueba entre los dos valores de referencia. La descripción inglesa de «aproximadamente a medio camino» merece revisión, pues 0.313 está cerca del 40 % del intervalo entre 0.008 y 0.774.

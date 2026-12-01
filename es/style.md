@@ -711,3 +711,37 @@ conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y)
 - Si una diapositiva presenta el resultado o las respuestas de otra y el título inglés repite el tema, conservar íntegro el título español y añadir «(resultado)» o «(respuestas)», según corresponda.
 
 - En los títulos de repaso, desarrollar una sigla estadística cuando el desarrollo aclare qué se compara. Conservar el mismo desarrollo en el título de las respuestas.
+
+- En comparaciones de modelos que usan tokenizadores distintos, mantener visible la unidad de cada resultado cuando figure en el original. «Por token» identifica la unidad de la perplejidad y «por byte» la base común de la comparación en bits.
+
+- En títulos sobre predicción iterada, conservar la referencia temporal del original. «Más allá del paso 604» señala una posición de la serie, mientras que «a k pasos» expresa una distancia desde la posición inicial.
+
+- En índices que agrupan varios capítulos bajo una misma entrada, conservar el orden de los títulos y de las referencias para que cada título pueda asociarse con su capítulo.
+
+- Al describir un resultado de entrenamiento distribuido, mantener explícito si la limitación se mide por GPU o para el conjunto del sistema. En comparaciones de throughput, conservar la operación medida y el número de GPU de la comparación.
+
+- Cuando dos diapositivas presenten el mismo análisis en modelos o conjuntos de datos distintos, repetir la estructura del título y cambiar el nombre correspondiente. Si el original cambia la métrica, el criterio o el protocolo, expresar también esa diferencia.
+
+- Si el tema de una diapositiva de resumen repite el título de la página, reutilizar la formulación española del título después de «Resumen:», con la capitalización de los títulos de cierre.
+
+- En títulos y pies de figuras de atención, identificar la magnitud que se visualiza. Usar «mapa de calor de los pesos de atención» cuando el color represente pesos normalizados, y nombrar las puntuaciones cuando la figura muestre valores anteriores a la normalización.
+
+- En rótulos de extensión del contexto, distinguir la longitud admitida, la longitud evaluada y la distancia a la información relevante. Si una diapositiva solo mide perplejidad, conservar esa métrica en el título o en el texto y reservar las afirmaciones sobre el uso del contexto lejano para las pruebas que lo miden.
+
+- En títulos de comparaciones controladas, nombre la magnitud que se iguala y conserve el grado de igualdad que admite el experimento. Use «de igual número de parámetros» para un recuento igualado y «con un número similar de parámetros» cuando el ajuste sea aproximado. En MoE, distinga la igualdad de parámetros activos de la igualdad de operaciones de punto flotante por token.
+
+- En títulos que comparen formulaciones o modos de cálculo de una misma recurrencia, conserve el alcance de la afirmación original. Use «equivalencia numérica» si se comparan resultados dentro de una tolerancia y «equivalencia» si se establece una identidad algebraica.
+
+- En títulos sobre almacenamiento asociativo, distinga la variable que se modifica de la magnitud que se mide. El número de pares, la reasignación de valores y el retardo pueden definir la prueba. La exactitud, el error y la capacidad describen resultados distintos.
+
+- En títulos o rótulos que mencionen un umbral de rendimiento, identifique la variable que se modifica. El punto de transición del modelo roofline se expresa en intensidad aritmética. El umbral entre envío y cómputo de un barrido se expresa en tamaño de matriz.
+
+- En un desglose de tiempos, indique si la fracción se calcula sobre el tiempo transcurrido del paso o sobre el tiempo de actividad del dispositivo cuando el perfil distinga ambas bases. Para una fase solapada, conserve la distinción entre su duración total y el tiempo que queda expuesto.
+
+- En títulos sobre grafos capturados, conserve por separado el número de registros y el número de llamadas desde el anfitrión por reejecución. En una comparación con búferes de comandos, mantenga explícito qué secuencia de operaciones se vuelve a ejecutar.
+
+- Cuando una figura de aprendizaje incluya tanto la política que genera los datos como la política evaluada, asocie cada curva o tasa a la política correspondiente. Conserve la distinción entre la exploración del entrenamiento y la evaluación voraz cuando el protocolo la establezca.
+
+- En comparaciones de estimadores del gradiente, indique si la varianza se mide con una política fija o durante el entrenamiento. Si se iguala la norma de las actualizaciones, nombre la longitud del paso y distíngala del tamaño de paso configurado.
+
+- En rótulos de bootstrap con episodios interrumpidos, explicite si la corrección corresponde al truncamiento por límite de tiempo. Si se describe una máscara, indique si se anula el valor de continuación solo en la terminación.

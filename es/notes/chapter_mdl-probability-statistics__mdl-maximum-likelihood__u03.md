@@ -1,0 +1,5 @@
+# Notes on chapter_mdl-probability-statistics/mdl-maximum-likelihood.md#u03 (gemini gemini-4-neon (medium), 2026-12-01 17:42 UTC)
+
+- False-positive glossary match on `score` (blocks `c3704833`, `17c5aa23`, `007dc6c1`, `2943a4e2`, `9e397d6f`, `c9a42c40`, `941293b1`, `740bd074`, `a4df8732`, `7aad83b8`, `da2443cf`, `1c4a0656`, `74f6a75c`, `194d1a4d`, `ba5ad86f`, `80c84bc8`, `f8a74e93`, `fa75d2ec`, `baef6490`, `70781d40`, `eb28f169`, `700ebf4b`): all occurrences refer to the score function $\nabla_{\boldsymbol{\theta}} \log p(x\mid\boldsymbol{\theta})$, translated as *score* per `es/style.md` §3.3 and §9.1, not *puntuación*.
+- False-positive glossary match on `recall` (block `97cd0695`): used as the ordinary verb *recordar* («Recall from …»), not the classification metric *exhaustividad*.
+- False-positive glossary match on `edge` (block `484090d7`): «near the edge of its range» refers to the boundary of a parameter interval (*extremo de su intervalo*), not an image *borde* or graph *arista*.

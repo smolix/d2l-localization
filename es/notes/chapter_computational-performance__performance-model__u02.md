@@ -1,0 +1,9 @@
+# Notes on chapter_computational-performance/performance-model.md#u02 (codex gpt-6.2-astra (low))
+
+- 9a4cd0d8, 9f21b610, 656764b8, f7a75e80, eba49ef1, 38133422, 3ce085b6, ec5c0e37, ba811457. Las decisiones de página recogen «punto de cresta», «punto de cruce» y «punto de inflexión» para la misma magnitud. Se unifica como «punto de cresta» en la unidad, conforme a la definición de la prosa anterior. Quedan variantes fuera de la unidad.
+- 0e0869a9, f0375286, 4aa48a5d, 670d6498. Las decisiones de página recogen «analizador de rendimiento» y «perfilador» para la misma herramienta. Se unifica como «perfilador», que ya se emplea para describir las API de ambos frameworks.
+- 21a340a2, 64caa0c3, 67141a66, 67141a66-2, d40a784f. Se unifican las variantes de «overhead-bound» como «limitado por el costo adicional» y se usa «umbral entre envío y cómputo» para el cruce descrito en las diapositivas de ambos frameworks.
+- 38133422. Falso positivo de la comprobación numérica. El aviso «numbers not found: 33» corresponde a «33.6M», que se traduce íntegramente como «33.6 millones» y conserva la cantidad.
+- La decisión de capítulo «punto de transición» sustituye la elección anterior de «punto de cresta» para la intensidad aritmética del modelo roofline. En los títulos de contexto sin ancla en esta unidad, quedan por armonizar el índice, «El punto de cresta» y las dos diapositivas que nombran ese punto antes de «Tres regímenes».
+- En esta unidad, $h$ mide el envío desde el anfitrión, que incluye el lanzamiento del kernel por el controlador de CUDA. El umbral entre envío y cómputo se expresa como tamaño de matriz.
+- En la etapa 2a de JAX, fuera de esta unidad, el título inglés atribuye 1.45× a los productos matriciales y el español lo atribuye al paso completo. El material suministrado solo contiene los títulos de esa etapa, por lo que la atribución queda pendiente de cotejo con la medición.
