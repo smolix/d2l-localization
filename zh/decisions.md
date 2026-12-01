@@ -45,6 +45,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Chinchilla scaling law / compute-optimal scaling → 计算最优缩放定律 — 固定算力预算下模型规模与训练词元数的最优分配
 - chunked prefill → 分块预填充 — 将长提示拆分为固定词元块与解码请求交错批处理
 - classifier-free guidance / CFG → 无分类器引导 — 保留缩写 CFG
+- co-adaptation → 共适应 — 隐藏单元彼此依赖以修补孤立训练误差的现象，首见注（co-adaptation）
 - compute-bound (Roofline) → 计算受限 — 受算力屋顶限制；严禁译为“计算绑定”
 - concatenate (tensor operation) → 连结 — 沿轴拼接张量；与拓扑“连接”（connection）严格区分
 - concept shift → 概念偏移 — 条件分布 $p(y \mid \mathbf{x})$ 随时间或空间发生变化的分布偏移
@@ -105,6 +106,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - generalized advantage estimation / GAE → 广义优势估计 — 指数加权多步 TD 残差优势估计，保留缩写 GAE
 - goodput (training / serving systems) → 有效吞吐量 — 满足容错或延迟 SLO 的有效吞吐率；首次出现注（goodput）
 - gradient-noise scale → 梯度噪声尺度 — 衡量随机梯度信噪比并决定临界批量的标量指标
+- grokking → 顿悟 — 算法任务上先快速记忆训练表、许久后验证准确率骤升至泛化的现象，首见注（grokking）
 - group relative policy optimization / GRPO → 组相对策略优化 — 以同提示组内平均奖励为基线的无评论员策略优化，保留缩写 GRPO
 - grouped-query attention / GQA → 分组查询注意力 — 多个查询头共享一组键值头以压缩 KV 缓存，保留缩写 GQA
 - Hadamard product → Hadamard 积 — 与 glossary 一致，保留英文人名 Hadamard
@@ -117,6 +119,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - inductive bias → 归纳偏置 — 模型架构内建的先验假设
 - InfoNCE → InfoNCE — 噪声对比估计互信息下界损失，专名保留英文
 - integral probability metric / IPM → 积分概率度量 — 基于检验函数族上确界定义的分布距离，保留缩写 IPM
+- inverted dropout → 反向暂退法 — 训练期将保留激活值除以 $1 - p$ 以保持期望无偏的暂退实现
 - Itô's lemma / Itô SDE → 伊藤引理 / 伊藤随机微分方程 — 恢复日文汉字“伊藤”
 - Jacobian–vector product / JVP → 雅可比向量积 — 前向模式自动微分基本运算，保留缩写 JVP
 - Karush–Kuhn–Tucker conditions / KKT conditions → KKT 条件 — 约束优化一阶必要条件，首次出现可展开为卡鲁什–库恩–塔克条件
@@ -142,6 +145,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - linear–quadratic regulator / LQR → 线性二次型调节器 — 线性动力学与二次代价最优反馈控制器，保留缩写 LQR
 - load-balancing loss (MoE) → 负载均衡损失 — 防止混合专家路由器坍缩到少数专家的辅助损失
 - log-partition function → 对数配分函数 — 指数族归一化常数的对数 $A(\theta) = \log Z(\theta)$
+- log-RMSE → 对数 RMSE — 对数价格的均方根误差，衡量相对预测误差
 - log-SNR → 对数信噪比 — 高斯概率路径参数化标量 $\lambda_t = \log(\alpha_t^2/\sigma_t^2)$
 - logit / logits → logit — 保留英文单数 `logit`；首次出现注（对数几率，即未规范化的预测分数）
 - low-rank adaptation / LoRA → 低秩适配 — 冻结预训练权重并训练低秩增量矩阵的参数高效微调，保留缩写 LoRA
@@ -178,6 +182,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - PagedAttention → PagedAttention — 以虚拟内存分页管理非连续 KV 缓存块的注意力机制，专名保留英文
 - parallel associative scan / parallel prefix scan → 并行结合扫描 — 利用结合律在 $\mathcal{O}(\log T)$ 并行深度内求线性递推前缀和
 - partition function → 配分函数 — 概率模型归一化常数 $Z(\theta)$
+- patience (early stopping) → 耐心 — 早停允许验证指标连续无改善的轮数窗口
 - performative prediction → 施为预测 — 模型预测触发动作并反过来改变未来数据分布的现象
 - permutation test → 置换检验 — 基于可交换性重排样本标签的精确非参数假设检验
 - Pinsker's inequality → Pinsker 不等式 — 用 KL 散度给出全变分距离上界的不等式
@@ -243,6 +248,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - subsampling (frequent words / statistics) → 子采样 — 高频词随机丢弃或统计子样本抽取；与空间“下采样”严格区分
 - support overlap → 支集重叠 — 凡 $p_T(\mathbf{x}) > 0$ 处均有 $p_S(\mathbf{x}) > 0$ 的重要性加权前提条件
 - SwiGLU → SwiGLU — 基于 Swish 门控线性单元的前馈网络激活层，专名保留英文
+- target encoding → 目标编码 — 用各类别训练行目标均值替代类别特征的编码方式
+- target leakage → 目标泄漏 — 仅在被预测事件发生后才可得的特征导致验证分数虚高
 - temperature scaling → 温度缩放 — 固定权重、仅在留出验证集上拟合标量温度 $T > 0$ 的事后校准方法
 - temporal-difference learning / TD learning → 时序差分学习 — 结合蒙特卡罗采样与动态规划自举的强化学习方法，保留缩写 TD
 - Thompson sampling → 汤普森采样 — 按参数后验分布采样并执行贪心最优动作的贝叶斯探索策略
