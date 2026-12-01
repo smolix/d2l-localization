@@ -11,6 +11,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - actor-critic / Actor–Critic → 演员–评论员 — 策略网络为演员（actor），价值评估网络为评论员（critic）
 - adaptive layer norm zero / adaLN-Zero → 零初始化自适应层规范化 — DiT 条件注入层，保留缩写 adaLN-Zero
 - Advanced (book part) → 进阶篇
+- agentic AI → 智能体式 AI — 前言与正文统一译法，首次出现可括号附英文
 - all-gather / All-Gather → 全收集 — 集合通信原语，首次出现可注（All-Gather）
 - all-reduce / All-Reduce → 全归约 — 集合通信原语，环形变体为环形全归约（Ring All-Reduce）
 - all-to-all / All-to-All → 全对全通信 — MoE 专家并行跨卡路由原语，首次出现可注（All-to-All）
@@ -31,7 +32,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - bias (layer parameter) → 偏置 — 仿射变换加性参数 $b$
 - bias (statistical estimator) → 偏差 — $\mathbb{E}[\hat{\theta}] - \theta$，用于偏差–方差分解
 - bias–variance decomposition → 偏差–方差分解 — 用一字线 `–` 连接
+- bitter lesson → 苦涩的教训 — Rich Sutton (2019) 提出的概念
 - blockwise online softmax → 分块在线 softmax — FlashAttention 核心分块递推归一化算法
+- boilerplate → 样板代码 — 与重复配置代码区分
 - bootstrap (statistical resampling) → 自助法 — 第 36.5 节有放回重采样；严格区别于强化学习“自举”
 - bootstrapping (TD reinforcement learning) → 自举 — 第 14.3 节用当前价值估计更新目标值
 - Cauchy–Schwarz inequality → 柯西–施瓦茨不等式 — 内积空间基本不等式
@@ -61,6 +64,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - diffusion Transformer / DiT → 扩散 Transformer — 保留缩写 DiT
 - direct preference optimization / DPO → 直接偏好优化 — 保留缩写 DPO
 - discrete masked diffusion → 离散掩码扩散 — 在离散词元空间按掩码转移核去噪的扩散模型
+- Discussions (forum link) → 讨论 — 各节末尾 Discourse 讨论帖链接的统一锚文本
 - double descent → 双下降现象 — 测试风险随模型容量越过插值阈值再次下降的现象
 - Double DQN → 双重深度 Q 网络 — 解耦动作选择与动作评估以消除最大化偏差，简称 Double DQN
 - downsampling (spatial / temporal resolution) → 下采样 — 降低空间或时间分辨率；不用“降采样”
@@ -131,14 +135,15 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Mathematics for Deep Learning (book part) → 深度学习数学基础
 - matrix-state recurrence → 矩阵状态递推 — 以矩阵外积累加更新固定大小记忆状态的序列递推层
 - maximal update parametrization / muP → 最大更新参数化 — 跨宽度保持特征学习与最优学习率稳定的参数化，保留符号 $\mu$P
-- maximum-entropy reinforcement learning → 最大熵强化学习 — 同时最大化累积奖励与策略熵的强化学习框架
 - maximum mean discrepancy / MMD → 最大均值差异 — 再生核希尔伯特空间均值嵌入距离，保留缩写 MMD
+- maximum-entropy reinforcement learning → 最大熵强化学习 — 同时最大化累积奖励与策略熵的强化学习框架
 - McDiarmid's inequality → 麦克迪尔米德不等式 — 满足有界差分性质多元函数的集中不等式
 - MeanFlow → MeanFlow — 直接学习区间平均速度场的单步生成模型，专名保留英文
 - memory footprint → 显存占用 / 内存占用 — GPU 场景用“显存占用”，主机内存用“内存占用”；勿用裸“显存”
 - memory-bandwidth-bound / bandwidth-bound (Roofline) → 访存带宽受限 — 简称“访存受限”；严禁译为“内存绑定”
 - mixed-precision training → 混合精度训练 — 以 `bf16`/`fp16`/`fp8` 执行矩阵乘并以 `fp32` 维护主权重与累加器
 - mixture of experts / MoE → 混合专家模型 — 保留缩写 MoE
+- model family → 模型族 — 通过调节参数所能覆盖的全部映射集合
 - model predictive control / MPC → 模型预测控制 — 滚动时域在线规划与首步执行控制方法，保留缩写 MPC
 - multi-head latent attention / MLA → 多头潜在注意力 — 低秩联合压缩键值缓存的注意力机制，保留缩写 MLA
 - multi-query attention / MQA → 多查询注意力 — 所有查询头共享单一键值头的注意力变体，保留缩写 MQA
@@ -161,8 +166,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - permutation test → 置换检验 — 基于可交换性重排样本标签的精确非参数假设检验
 - Pinsker's inequality → Pinsker 不等式 — 用 KL 散度给出全变分距离上界的不等式
 - pooling → 汇聚 — 本书统一用汇聚层 / 最大汇聚 / 平均汇聚 / 注意力汇聚；§6.5 首见注“亦称池化”
-- post-training → 后训练 — 预训练之后的指令微调、偏好对齐与强化学习阶段统称
 - Post-Norm → 后置规范化 — 残差相加之后施加层规范化，保留英文对照 Post-Norm
+- post-training → 后训练 — 预训练之后的指令微调、偏好对齐与强化学习阶段统称
 - Pre-Norm → 前置规范化 — 子层入口处施加层规范化以保持残差主干恒等畅通，保留英文对照 Pre-Norm
 - precision (classification metric) → 精确率 — 阳性预测值 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$；定义处可注“亦称查准率”，禁用裸“精度”
 - precision (floating-point format) → 精度 — 用于单精度、半精度、混合精度、低精度
@@ -187,6 +192,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - reinforcement learning with verifiable rewards / RLVR → 可验证奖励强化学习 — 使用数学答案或单元测试等确定性验证器提供奖励的后训练范式，保留缩写 RLVR
 - relativistic pairing GAN / RpGAN → 相对论配对生成对抗网络 — 判别真假样本对相对真实度的对抗训练目标，保留缩写 RpGAN
 - relaxed smoothness / (L_0, L_1)-smoothness → $(L_0, L_1)$-松弛光滑性 — 海森范数随梯度范数线性增长的光滑性假设
+- representation learning → 表示学习 — 与 glossary 一致，全书统一不用“表征学习”
 - residual stream → 残差流 — Transformer 各层注意力头与前馈网络共同读写的主干表示通道
 - reverse-time SDE → 逆时随机微分方程 — 依赖边缘分数函数从纯噪声逆向生成样本的随机微分方程
 - reward hacking → 奖励投机 — 策略利用奖励模型漏洞刷高代理分数而偏离真实意图的现象
@@ -197,6 +203,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - router (MoE) → 路由器 — 混合专家层将词元分配给 Top-$k$ 专家的门控模块
 - Runge–Kutta method → 龙格–库塔法 — 多阶段高阶常微分方程数值积分方法（如四阶 RK4）
 - SARSA → SARSA — 同轨策略时序差分控制算法，专名保留大写英文
+- scaling law → 缩放定律 — 统一不用“缩放规律”
 - score function (diffusion density gradient) → 分数函数 — 对数数据密度关于样本的梯度 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$
 - score function (likelihood parameter gradient) → 计分函数 — 对数似然关于模型参数的梯度 $\nabla_\theta \log p_\theta(\mathbf{x})$
 - sharding (distributed training state) → 分片 — 分布式状态切分（ZeRO/FSDP）；与张量下标“切片”（slicing）严格区分
@@ -229,10 +236,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - variance-preserving path / VP path → 方差保持路径 — 总方差保持恒定的高斯扩散插值路径（配对方差爆炸路径 VE path）
 - VC dimension → VC 维 — Vapnik–Chervonenkis 维数
 - vector–Jacobian product / VJP → 向量雅可比积 — 反向模式自动微分基本运算，保留缩写 VJP
+- wake word → 唤醒词 — 语音助手触发词（如 Hey Siri / Alexa）
 - warmup–stable–decay schedule / WSD → 预热–稳定–衰减调度 — 恒定峰值学习率配合末期快速退火的大模型学习率调度，保留缩写 WSD
 - Wasserstein distance → Wasserstein 距离 — 最优传输度量（如 $1$-Wasserstein 距离、$2$-Wasserstein 距离）
 - WGAN-GP → 带梯度惩罚的 WGAN — 用梯度范数惩罚替代权重裁剪的 Wasserstein GAN，保留缩写 WGAN-GP
+- ZeRO / Zero Redundancy Optimizer → 零冗余优化器 — 按阶段（ZeRO-1/2/3）消除数据并行状态冗余的分布式优化器，保留缩写 ZeRO
 - zero-centered gradient penalty → 零中心梯度惩罚 — 在真实或生成分布上直接惩罚判别器梯度平方范数的 $R_1$/$R_2$ 正则项
 - zero-order hold / ZOH → 零阶保持 — 假设采样步内输入恒定的连续状态空间精确离散化方法，保留缩写 ZOH
-- ZeRO / Zero Redundancy Optimizer → 零冗余优化器 — 按阶段（ZeRO-1/2/3）消除数据并行状态冗余的分布式优化器，保留缩写 ZeRO
 <!-- l10n:lexicon-end -->
