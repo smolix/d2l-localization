@@ -10,6 +10,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - active parameters (MoE) → 激活参数量 — 单个词元实际路由触发的参数规模，区别于总参数量
 - actor-critic / Actor–Critic → 演员–评论员 — 策略网络为演员（actor），价值评估网络为评论员（critic）
 - adaptive layer norm zero / adaLN-Zero → 零初始化自适应层规范化 — DiT 条件注入层，保留缩写 adaLN-Zero
+- adaptive overfitting → 自适应过拟合 — 根据先前测试集反馈反复选择模型导致的测试集过拟合
 - Advanced (book part) → 进阶篇
 - agentic AI → 智能体式 AI — 前言与正文统一译法，首次出现可括号附英文
 - aleatoric uncertainty → 偶然不确定性 — 数据本身固有的不可约随机性，与认知不确定性配对
@@ -40,11 +41,13 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - bootstrap (statistical resampling) → 自助法 — 第 36.5 节有放回重采样；严格区别于强化学习“自举”
 - bootstrapping (TD reinforcement learning) → 自举 — 第 14.3 节用当前价值估计更新目标值
 - Cauchy–Schwarz inequality → 柯西–施瓦茨不等式 — 内积空间基本不等式
+- channel-first / channel-last (tensor layout) → 通道优先 / 通道在后 — 分别指 `(n, c, h, w)`（NCHW）与 `(n, h, w, c)`（NHWC）图像张量布局
 - Chinchilla scaling law / compute-optimal scaling → 计算最优缩放定律 — 固定算力预算下模型规模与训练词元数的最优分配
 - chunked prefill → 分块预填充 — 将长提示拆分为固定词元块与解码请求交错批处理
 - classifier-free guidance / CFG → 无分类器引导 — 保留缩写 CFG
 - compute-bound (Roofline) → 计算受限 — 受算力屋顶限制；严禁译为“计算绑定”
 - concatenate (tensor operation) → 连结 — 沿轴拼接张量；与拓扑“连接”（connection）严格区分
+- concept shift → 概念偏移 — 条件分布 $p(y \mid \mathbf{x})$ 随时间或空间发生变化的分布偏移
 - conditional flow matching / CFM → 条件流匹配 — 保留缩写 CFM
 - conservative Q-learning / CQL → 保守 Q 学习 — 离线强化学习悲观价值正则化算法，保留缩写 CQL
 - consistency model → 一致性模型 — 将扩散轨迹上任意点直接映射回干净起点的少步生成模型
@@ -67,6 +70,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - direct preference optimization / DPO → 直接偏好优化 — 保留缩写 DPO
 - discrete masked diffusion → 离散掩码扩散 — 在离散词元空间按掩码转移核去噪的扩散模型
 - Discussions (forum link) → 讨论 — 各节末尾 Discourse 讨论帖链接的统一锚文本
+- domain classifier → 域分类器 — 区分源域输入与无标签目标域输入以估计密度比或检测偏移的二元分类器
 - double descent → 双下降现象 — 测试风险随模型容量越过插值阈值再次下降的现象
 - Double DQN → 双重深度 Q 网络 — 解耦动作选择与动作评估以消除最大化偏差，简称 Double DQN
 - downsampling (spatial / temporal resolution) → 下采样 — 降低空间或时间分辨率；不用“降采样”
@@ -174,6 +178,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - PagedAttention → PagedAttention — 以虚拟内存分页管理非连续 KV 缓存块的注意力机制，专名保留英文
 - parallel associative scan / parallel prefix scan → 并行结合扫描 — 利用结合律在 $\mathcal{O}(\log T)$ 并行深度内求线性递推前缀和
 - partition function → 配分函数 — 概率模型归一化常数 $Z(\theta)$
+- performative prediction → 施为预测 — 模型预测触发动作并反过来改变未来数据分布的现象
 - permutation test → 置换检验 — 基于可交换性重排样本标签的精确非参数假设检验
 - Pinsker's inequality → Pinsker 不等式 — 用 KL 散度给出全变分距离上界的不等式
 - pooling → 汇聚 — 本书统一用汇聚层 / 最大汇聚 / 平均汇聚 / 注意力汇聚；§6.5 首见注“亦称池化”
@@ -203,6 +208,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - reinforcement learning with verifiable rewards / RLVR → 可验证奖励强化学习 — 使用数学答案或单元测试等确定性验证器提供奖励的后训练范式，保留缩写 RLVR
 - relativistic pairing GAN / RpGAN → 相对论配对生成对抗网络 — 判别真假样本对相对真实度的对抗训练目标，保留缩写 RpGAN
 - relaxed smoothness / (L_0, L_1)-smoothness → $(L_0, L_1)$-松弛光滑性 — 海森范数随梯度范数线性增长的光滑性假设
+- reliability diagram → 可靠性图 — 以分箱平均置信度为横轴、经验准确率为纵轴的校准诊断图
 - representation learning → 表示学习 — 与 glossary 一致，全书统一不用“表征学习”
 - residual stream → 残差流 — Transformer 各层注意力头与前馈网络共同读写的主干表示通道
 - reverse-time SDE → 逆时随机微分方程 — 依赖边缘分数函数从纯噪声逆向生成样本的随机微分方程
@@ -219,6 +225,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - score function (diffusion density gradient) → 分数函数 — 对数数据密度关于样本的梯度 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$
 - score function (likelihood parameter gradient) → 计分函数 — 对数似然关于模型参数的梯度 $\nabla_\theta \log p_\theta(\mathbf{x})$
 - sharding (distributed training state) → 分片 — 分布式状态切分（ZeRO/FSDP）；与张量下标“切片”（slicing）严格区分
+- shatter → 打散 — 假设类在 $m$ 个点上能实现全部 $2^m$ 种二元标注
 - shrinkage factor → 收缩因子 — 岭回归沿特征向量方向的系数 $\mu_j / (\mu_j + \lambda)$
 - skip-gram → 跳元模型 — 每页首次出现注（skip-gram）
 - Slater's condition → Slater 条件 — 存在严格可行内点以保证凸优化强对偶成立的约束规范条件
@@ -234,7 +241,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - structured preconditioner → 结构化预条件子 — 利用克罗内克积等结构近似曲率矩阵的二阶预条件子（如 K-FAC、Shampoo）
 - structured state space sequence model / S4 → 结构化状态空间序列模型 — 基于 HiPPO 初始化的连续时间线性状态空间层，保留缩写 S4
 - subsampling (frequent words / statistics) → 子采样 — 高频词随机丢弃或统计子样本抽取；与空间“下采样”严格区分
+- support overlap → 支集重叠 — 凡 $p_T(\mathbf{x}) > 0$ 处均有 $p_S(\mathbf{x}) > 0$ 的重要性加权前提条件
 - SwiGLU → SwiGLU — 基于 Swish 门控线性单元的前馈网络激活层，专名保留英文
+- temperature scaling → 温度缩放 — 固定权重、仅在留出验证集上拟合标量温度 $T > 0$ 的事后校准方法
 - temporal-difference learning / TD learning → 时序差分学习 — 结合蒙特卡罗采样与动态规划自举的强化学习方法，保留缩写 TD
 - Thompson sampling → 汤普森采样 — 按参数后验分布采样并执行贪心最优动作的贝叶斯探索策略
 - Tikhonov regularization → Tikhonov 正则化 — 保持人名拉丁字母 + 空格 + 正则化
