@@ -6,6 +6,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 
 <!-- l10n:lexicon -->
 - accuracy (classification metric) → 准确率 — 分类正确比例；禁用裸“精度”（留给浮点精度）
+- activation checkpointing (memory-compute tradeoff) → 激活检查点 — distinct from disk training checkpoints 训练检查点
 - activation checkpointing / gradient checkpointing → 激活检查点 — 反向传播时重计算中间激活（亦称激活重计算）
 - active parameters (MoE) → 激活参数量 — 单个词元实际路由触发的参数规模，区别于总参数量
 - actor-critic / Actor–Critic → 演员–评论员 — 策略网络为演员（actor），价值评估网络为评论员（critic）
@@ -40,6 +41,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - boilerplate → 样板代码 — 与重复配置代码区分
 - bootstrap (statistical resampling) → 自助法 — 第 36.5 节有放回重采样；严格区别于强化学习“自举”
 - bootstrapping (TD reinforcement learning) → 自举 — 第 14.3 节用当前价值估计更新目标值
+- caching allocator (GPU memory pool) → 缓存分配器 — framework-level GPU memory pool above CUDA driver
 - Cauchy–Schwarz inequality → 柯西–施瓦茨不等式 — 内积空间基本不等式
 - channel-first / channel-last (tensor layout) → 通道优先 / 通道在后 — 分别指 `(n, c, h, w)`（NCHW）与 `(n, h, w, c)`（NHWC）图像张量布局
 - Chinchilla scaling law / compute-optimal scaling → 计算最优缩放定律 — 固定算力预算下模型规模与训练词元数的最优分配
@@ -105,6 +107,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - generalization gap → 泛化差距 — $R[\hat{f}] - R_{\textrm{emp}}[\hat{f}]$
 - generalized advantage estimation / GAE → 广义优势估计 — 指数加权多步 TD 残差优势估计，保留缩写 GAE
 - goodput (training / serving systems) → 有效吞吐量 — 满足容错或延迟 SLO 的有效吞吐率；首次出现注（goodput）
+- gradient checking (finite-difference verification) → 梯度检验 — unified across Ch. 1, 2, 4, 5 (distinguished from gradient inspection 梯度检视)
 - gradient-noise scale → 梯度噪声尺度 — 衡量随机梯度信噪比并决定临界批量的标量指标
 - grokking → 顿悟 — 算法任务上先快速记忆训练表、许久后验证准确率骤升至泛化的现象，首见注（grokking）
 - group relative policy optimization / GRPO → 组相对策略优化 — 以同提示组内平均奖励为基线的无评论员策略优化，保留缩写 GRPO
@@ -113,6 +116,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Hamiltonian Monte Carlo / HMC → 哈密顿蒙特卡罗 — 利用哈密顿动力学提议远距离样本的 MCMC 方法，保留缩写 HMC
 - high-bandwidth memory / HBM → 高带宽显存 — GPU 主显存，保留缩写 HBM
 - Hoeffding's inequality → 霍夫丁不等式 — 有界独立随机变量之和的指数集中不等式
+- hook (module callback) → 钩子 — forward/backward hooks 前向/反向钩子
 - hybrid SSM–attention architecture → 混合状态空间–注意力架构 — 交替堆叠线性递推层与精确自注意力层的架构
 - Image Models (book part) → 图像模型
 - induction head → 归纳头 — 检索历史上下文中 `[A][B] ... [A]` 模式并预测 `[B]` 的双层注意力回路
@@ -148,9 +152,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - log-RMSE → 对数 RMSE — 对数价格的均方根误差，衡量相对预测误差
 - log-SNR → 对数信噪比 — 高斯概率路径参数化标量 $\lambda_t = \log(\alpha_t^2/\sigma_t^2)$
 - logit / logits → logit — 保留英文单数 `logit`；首次出现注（对数几率，即未规范化的预测分数）
+- loss scaling (fp16 mixed precision) → 损失缩放 — dynamic loss scaling 动态损失缩放
 - low-rank adaptation / LoRA → 低秩适配 — 冻结预训练权重并训练低秩增量矩阵的参数高效微调，保留缩写 LoRA
 - Mamba / selective state space model → Mamba / 选择性状态空间模型 — 参数随输入动态变化的状态空间模型
 - Markov decision process / MDP → 马尔可夫决策过程 — 保留缩写 MDP
+- master weights (mixed precision) → 主权重 — fp32 copy in mixed-precision training
 - Mathematics for Deep Learning (book part) → 深度学习数学基础
 - matrix-state recurrence → 矩阵状态递推 — 以矩阵外积累加更新固定大小记忆状态的序列递推层
 - maximal update parametrization / muP → 最大更新参数化 — 跨宽度保持特征学习与最优学习率稳定的参数化，保留符号 $\mu$P
@@ -160,6 +166,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - MeanFlow → MeanFlow — 直接学习区间平均速度场的单步生成模型，专名保留英文
 - memory footprint → 显存占用 / 内存占用 — GPU 场景用“显存占用”，主机内存用“内存占用”；勿用裸“显存”
 - memory-bandwidth-bound / bandwidth-bound (Roofline) → 访存带宽受限 — 简称“访存受限”；严禁译为“内存绑定”
+- missing keys / unexpected keys (checkpoint loading) → 缺失键 / 多余键 — unified across Ch. 5
 - mixed-precision training → 混合精度训练 — 以 `bf16`/`fp16`/`fp8` 执行矩阵乘并以 `fp32` 维护主权重与累加器
 - mixture of experts / MoE → 混合专家模型 — 保留缩写 MoE
 - model family → 模型族 — 通过调节参数所能覆盖的全部映射集合
@@ -215,6 +222,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - relaxed smoothness / (L_0, L_1)-smoothness → $(L_0, L_1)$-松弛光滑性 — 海森范数随梯度范数线性增长的光滑性假设
 - reliability diagram → 可靠性图 — 以分箱平均置信度为横轴、经验准确率为纵轴的校准诊断图
 - representation learning → 表示学习 — 与 glossary 一致，全书统一不用“表征学习”
+- residual block body (non-skip branch) → 主体 — unified across Ch. 5
 - residual stream → 残差流 — Transformer 各层注意力头与前馈网络共同读写的主干表示通道
 - reverse-time SDE → 逆时随机微分方程 — 依赖边缘分数函数从纯噪声逆向生成样本的随机微分方程
 - reward hacking → 奖励投机 — 策略利用奖励模型漏洞刷高代理分数而偏离真实意图的现象
@@ -243,6 +251,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - standard error / SE → 标准误 — 样本估计量的标准差 $\sigma/\sqrt{n}$，与样本标准差 $\sigma$ 区分
 - standardization (zero-mean unit-variance) → 标准化 — 减均值除标准差 $(x-\mu)/\sigma$；与神经网络层“规范化”区分
 - stationary (stochastic process) → 平稳 — 平稳过程 / 平稳分布；严禁误译为力学“静止”
+- straight-through estimator (quantization surrogate gradient) → 直通估计器 — STE
 - structured preconditioner → 结构化预条件子 — 利用克罗内克积等结构近似曲率矩阵的二阶预条件子（如 K-FAC、Shampoo）
 - structured state space sequence model / S4 → 结构化状态空间序列模型 — 基于 HiPPO 初始化的连续时间线性状态空间层，保留缩写 S4
 - subsampling (frequent words / statistics) → 子采样 — 高频词随机丢弃或统计子样本抽取；与空间“下采样”严格区分
@@ -271,6 +280,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - wake word → 唤醒词 — 语音助手触发词（如 Hey Siri / Alexa）
 - warmup–stable–decay schedule / WSD → 预热–稳定–衰减调度 — 恒定峰值学习率配合末期快速退火的大模型学习率调度，保留缩写 WSD
 - Wasserstein distance → Wasserstein 距离 — 最优传输度量（如 $1$-Wasserstein 距离、$2$-Wasserstein 距离）
+- weight tying (shared embedding/head weights) → 权重绑定 — shared parameter reference
 - WGAN-GP → 带梯度惩罚的 WGAN — 用梯度范数惩罚替代权重裁剪的 Wasserstein GAN，保留缩写 WGAN-GP
 - ZeRO / Zero Redundancy Optimizer → 零冗余优化器 — 按阶段（ZeRO-1/2/3）消除数据并行状态冗余的分布式优化器，保留缩写 ZeRO
 - zero-centered gradient penalty → 零中心梯度惩罚 — 在真实或生成分布上直接惩罚判别器梯度平方范数的 $R_1$/$R_2$ 正则项
