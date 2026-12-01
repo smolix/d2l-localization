@@ -4,15 +4,16 @@
     "zh-Hans": {
       "total": 1216,
       "statuses": {
-        "verified_d2l": 267,
-        "proposed": 886,
-        "verified_external": 38,
-        "unresolved": 25
+        "verified_d2l": 330,
+        "proposed": 838,
+        "verified_external": 47,
+        "invariant": 1
       },
       "by_topic": {
         "attention": {
-          "verified_d2l": 17,
-          "proposed": 39
+          "verified_d2l": 18,
+          "proposed": 37,
+          "verified_external": 1
         },
         "attention mechanisms": {
           "proposed": 1
@@ -21,29 +22,28 @@
           "proposed": 3
         },
         "computational performance": {
-          "verified_d2l": 3,
-          "proposed": 18,
+          "verified_d2l": 4,
+          "proposed": 17,
           "verified_external": 1
         },
         "computer vision": {
-          "verified_d2l": 32,
-          "proposed": 26,
+          "verified_d2l": 35,
+          "proposed": 23,
           "verified_external": 1
         },
         "convolutional modern": {
-          "proposed": 24,
-          "verified_d2l": 8,
+          "proposed": 22,
+          "verified_d2l": 10,
           "verified_external": 1
         },
         "convolutional neural networks": {
-          "verified_d2l": 8,
-          "verified_external": 2,
-          "proposed": 15,
-          "unresolved": 12
+          "verified_d2l": 25,
+          "verified_external": 3,
+          "proposed": 9
         },
         "deep reinforcement learning": {
-          "proposed": 29,
-          "verified_d2l": 2,
+          "verified_d2l": 3,
+          "proposed": 28,
           "verified_external": 2
         },
         "diffusion models": {
@@ -66,18 +66,19 @@
         },
         "introduction": {
           "proposed": 1,
-          "unresolved": 2
+          "verified_d2l": 2
         },
         "language models": {
-          "unresolved": 1
+          "verified_external": 1
         },
         "linear algebra": {
-          "unresolved": 2
+          "verified_d2l": 1,
+          "verified_external": 1
         },
         "linear classification": {
-          "verified_d2l": 9,
-          "proposed": 21,
-          "verified_external": 4
+          "verified_d2l": 12,
+          "proposed": 19,
+          "verified_external": 3
         },
         "linear regression": {
           "verified_d2l": 18,
@@ -100,17 +101,17 @@
         },
         "mdl optimization": {
           "verified_d2l": 5,
-          "proposed": 44,
-          "verified_external": 1
+          "proposed": 43,
+          "verified_external": 2
         },
         "mdl probability statistics": {
           "verified_d2l": 9,
-          "verified_external": 2,
-          "proposed": 54
+          "verified_external": 3,
+          "proposed": 53
         },
         "multilayer perceptrons": {
-          "proposed": 20,
-          "verified_d2l": 6,
+          "proposed": 19,
+          "verified_d2l": 7,
           "verified_external": 1
         },
         "natural language processing applications": {
@@ -118,34 +119,31 @@
           "proposed": 4
         },
         "natural language processing pretraining": {
-          "verified_d2l": 13,
-          "proposed": 13,
+          "verified_d2l": 16,
+          "proposed": 10,
           "verified_external": 1
         },
         "notation": {
           "proposed": 1
         },
         "optimization": {
-          "proposed": 74,
-          "verified_d2l": 38,
-          "verified_external": 5,
-          "unresolved": 1
+          "proposed": 63,
+          "verified_d2l": 48,
+          "verified_external": 7
         },
         "preliminaries": {
-          "verified_external": 2,
-          "verified_d2l": 17,
-          "proposed": 17,
-          "unresolved": 6
+          "verified_external": 3,
+          "verified_d2l": 23,
+          "proposed": 16
         },
         "probability": {
-          "proposed": 1,
-          "unresolved": 1
+          "verified_d2l": 2
         },
         "probability and statistics": {
           "proposed": 1
         },
         "probability statistics": {
-          "proposed": 1
+          "verified_d2l": 1
         },
         "recommender systems": {
           "verified_d2l": 8,
@@ -153,22 +151,23 @@
           "proposed": 35
         },
         "recurrent modern": {
-          "proposed": 27,
-          "verified_d2l": 18
+          "proposed": 23,
+          "verified_d2l": 22
         },
         "recurrent neural networks": {
-          "verified_d2l": 10,
-          "proposed": 21
+          "verified_d2l": 12,
+          "proposed": 19
         },
         "reinforcement learning": {
-          "verified_d2l": 11,
-          "proposed": 51,
+          "verified_d2l": 12,
+          "proposed": 50,
           "verified_external": 2
         },
         "transformers": {
-          "verified_d2l": 14,
-          "verified_external": 4,
-          "proposed": 38
+          "verified_d2l": 16,
+          "verified_external": 5,
+          "proposed": 34,
+          "invariant": 1
         }
       }
     },
@@ -2186,19 +2185,13 @@
     "zh-Hans/softmax: English retained; inspect loanword/name rationale",
     "zh-Hans/sigmoid: English retained; inspect loanword/name rationale",
     "zh-Hans/transformer: English retained; inspect loanword/name rationale",
-    "zh-Hans/bert: English retained; inspect loanword/name rationale",
-    "zh-Hans/adam: English retained; inspect loanword/name rationale",
-    "zh-Hans/adagrad: English retained; inspect loanword/name rationale",
-    "zh-Hans/rmsprop: English retained; inspect loanword/name rationale",
     "zh-Hans/word2vec: English retained; inspect loanword/name rationale",
-    "zh-Hans/bleu: English retained; inspect loanword/name rationale",
     "zh-Hans/gpu: English retained; inspect loanword/name rationale",
     "zh-Hans/log-sum-exp: English retained; inspect loanword/name rationale",
     "zh-Hans/adamw: English retained; inspect loanword/name rationale",
     "zh-Hans/shampoo: English retained; inspect loanword/name rationale",
     "zh-Hans/muon: English retained; inspect loanword/name rationale",
     "zh-Hans/lasso: English retained; inspect loanword/name rationale",
-    "zh-Hans/gelu: English retained; inspect loanword/name rationale",
     "zh-Hans/logit: English retained; inspect loanword/name rationale",
     "zh-Hans/softplus: English retained; inspect loanword/name rationale",
     "zh-Hans/all-reduce: English retained; inspect loanword/name rationale",
