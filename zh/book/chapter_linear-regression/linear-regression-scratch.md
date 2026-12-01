@@ -201,9 +201,6 @@ JAX 数组是不可变的值；`jax.grad` 直接对纯函数的参数求导，�
 <!--en:fa843179-->
 [讨论](https://d2l.discourse.group/t/17976)
 
-NOTES
-- 96f68e6e, dc815248, aeb9463d, fefd91d7: reordered math tokens for Chinese modifier order; used 海森矩阵 per zh/style.md §5.3 Tier 1.
-- 7ff3e9e9: reordered math tokens for Chinese modifier order.
 
 <!--en:87b5f1cc-->
 线性回归的从零开始实现<br>
@@ -246,7 +243,7 @@ NOTES
 ::: {.slide title="用解析梯度验证自动微分"}
 
 <!--en:f07244df-->
-[梯度检查]{.kicker}
+[梯度检验]{.kicker}
 
 <!--en:7754519d-->
 - **精确吻合**：将反向模式 `autograd` 与 $\nabla_{\mathbf{w}} L_{\mathcal{B}} = \frac{1}{|\mathcal{B}|}\mathbf{X}^\top\mathbf{r}$ 及 $\partial_b L_{\mathcal{B}} = \frac{1}{|\mathcal{B}|}\mathbf{1}^\top\mathbf{r}$ 对比，差异在 `float32` 机器精度（$\sim 10^{-7}$）内。
@@ -291,7 +288,7 @@ NOTES
 - **初始超额损失**：从 $(\mathbf{0}, 0)$ 附近出发，初始损失为 $\frac{1}{2}(2^2 + (-3.4)^2 + 4.2^2) \approx 16.6$，高于下界 $\frac{1}{2}\sigma^2 = 5 \times 10^{-5}$ 逾 $5$ 个数量级。
 
 <!--en:ea4970a5-->
-- **每轮收缩率（$\eta = 0.03$，共 $32$ 步）**：每步将参数误差乘以 $(1 - \eta) = 0.97$、超额损失乘以 $0.97^2$，故每轮收缩为 $0.97^{64} \approx 1/7$（**每轮降 $7\times$**）。
+- **每轮收缩率（$\eta = 0.03$，共 $32$ 步）**：每步将参数误差乘以 $(1 - \eta) = 0.97$、超额损失乘以 $0.97^2$，因此每轮收缩为 $0.97^{64} \approx 1/7$（**每轮降 $7\times$**）。
 
 <!--en:a7de162c-->
 ::: {.slide title="训练实测：指数衰减至噪声下界"}
@@ -354,7 +351,7 @@ NOTES
 2. 求和损失是从零实现损失的 $2|\mathcal{B}| = 64$ 倍，梯度也是 $64\mathbf{g}$；须将学习率除以 $64$，即 $\eta = 0.03 / 64 \approx 4.69 \times 10^{-4}$。
 
 <!--en:0e672b88-->
-3. 将 $x_1$ 放大 $10$ 倍会使海森矩阵 $\mathbf{H} = \frac{1}{n}\mathbf{X}^\top\mathbf{X}$ 的最大特征值增大为原来的 $10^2 = 100$ 倍，稳定上限 $\eta_{\max} = 2 / \mu_{\max}$ 随之缩小 $100\times$（从 $\approx 2$ 降至 $\approx 0.02$）。
+3. 将 $x_1$ 放大 $10$ 倍会使海森矩阵 $\mathbf{H} = \frac{1}{n}\mathbf{X}^\top\mathbf{X}$ 的最大特征值增大为原来的 $10^2 = 100$ 倍，稳定上限 $\eta_{\max} = 2 / \mu_{\max}$ 随之缩减 $100\times$（从 $\approx 2$ 降至 $\approx 0.02$）。
 
 <!--en:c669f7b8-->
 ::: {.slide title="概念自测：梯度、损失缩放与稳定性" except="pytorch"}
@@ -378,7 +375,7 @@ NOTES
 1. 求和损失是从零实现损失的 $2|\mathcal{B}| = 64$ 倍，梯度也是 $64\mathbf{g}$；须将学习率除以 $64$，即 $\eta = 0.03 / 64 \approx 4.69 \times 10^{-4}$。
 
 <!--en:0154e750-->
-2. 将 $x_1$ 放大 $10$ 倍会使海森矩阵 $\mathbf{H} = \frac{1}{n}\mathbf{X}^\top\mathbf{X}$ 的最大特征值增大为原来的 $10^2 = 100$ 倍，稳定上限 $\eta_{\max} = 2 / \mu_{\max}$ 随之缩小 $100\times$（从 $\approx 2$ 降至 $\approx 0.02$）。
+2. 将 $x_1$ 放大 $10$ 倍会使海森矩阵 $\mathbf{H} = \frac{1}{n}\mathbf{X}^\top\mathbf{X}$ 的最大特征值增大为原来的 $10^2 = 100$ 倍，稳定上限 $\eta_{\max} = 2 / \mu_{\max}$ 随之缩减 $100\times$（从 $\approx 2$ 降至 $\approx 0.02$）。
 
 <!--en:ba43a2dd-->
 ::: {.slide title="小结与核心要点"}
@@ -404,6 +401,3 @@ NOTES
 <!--en:c7efc539-->
 **下节预告（面向对象设计与简洁实现）**：先将这一裸循环封装为可复用的 `Module`、`DataModule` 和 `Trainer` 类（`LinearRegressionScratch`），再替换为高层框架的层、MSE 损失和优化器（`LinearRegression`）。
 
-NOTES
-- a3e84709, ea4970a5, eed58c33, 7dea0389: reordered inline code/math tokens for natural Chinese modifier-before-noun phrasing.
-- 0e672b88, 0154e750: used 海森矩阵 per zh/style.md §5.3 Tier 1.

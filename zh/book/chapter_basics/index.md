@@ -11,7 +11,7 @@
 本部分的八章按三个阶段展开：
 
 <!--en:cda57987-->
-* **工具箱与核心范式（从 :numref:`chap_preliminaries` 到 :numref:`chap_classification`）**。我们从简单到足以完全剖析的模型起步。:numref:`chap_preliminaries` 为你配备动手学习深度学习的必备工具：用多维数组（*张量*）存储和操纵数据、预处理表格数据、在代码中运用线性代数与微积分、通过*自动微分*自动求导，以及借助概率论对不确定性进行推理。随后，:numref:`chap_regression` 与 :numref:`chap_classification` 在线性模型上引入机器学习的通用训练循环。在 :numref:`chap_regression` 中，我们用线性回归、平方误差损失和小批量随机梯度下降拟合连续目标，并直面*泛化*这一核心统计难题——为何过度拟合训练数据会导致过拟合，以及权重衰减等正则化方法如何约束模型。在 :numref:`chap_classification` 中，我们从连续数值转向离散类别，构建 softmax 回归与交叉熵损失以在 Fashion-MNIST 基准上对服装照片分类，同时考察当真实世界的数据分布偏离训练集时，已部署的分类器会如何表现。
+* **工具箱与核心范式（从 :numref:`chap_preliminaries` 到 :numref:`chap_classification`）**。我们从简单到足以完全剖析的模型起步。:numref:`chap_preliminaries` 为你配备动手学习深度学习的必备工具：用多维数组（*张量*）存储和操纵数据、预处理表格数据、在代码中运用线性代数与微积分、通过*自动微分*自动求导，以及借助概率论对不确定性推理。随后，:numref:`chap_regression` 与 :numref:`chap_classification` 在线性模型上引入机器学习的通用训练循环。在 :numref:`chap_regression` 中，我们用线性回归、平方误差损失和小批量随机梯度下降拟合连续目标，并直面*泛化*这一核心统计难题——为何过度拟合训练数据会导致过拟合，以及权重衰减等正则化方法如何约束模型。在 :numref:`chap_classification` 中，我们从连续数值转向离散类别，构建 softmax 回归与交叉熵损失以在 Fashion-MNIST 基准上对服装照片分类，同时考察当真实世界的数据分布偏离训练集时，已部署的分类器会如何表现。
 
 <!--en:d69219ca-->
 * **走向深度与掌握软件引擎（从 :numref:`chap_perceptrons` 到 :numref:`chap_computation`）**。线性模型只能在类别之间划出平坦的决策边界。:numref:`chap_perceptrons` 通过堆叠配备非线性激活函数的隐藏层，构建*多层感知机*（MLP）以突破这一局限。我们将追踪信号与梯度如何借助反向传播在深度网络中前向和反向流动，探究初始化不当时深度网络为何会遭遇梯度消失或梯度爆炸，并引入*暂退法*作为高容量网络的强效正则化手段。接着，:numref:`chap_computation` 揭开现代深度学习框架的软件架构：如何由可复用模块化块组装复杂网络、如何共享、检查与初始化参数、如何定义自定义层与前向传播、如何保存和加载训练好的权重，以及如何将计算迁移到 GPU 上。

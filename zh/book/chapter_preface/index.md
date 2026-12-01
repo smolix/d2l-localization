@@ -87,7 +87,7 @@
 
 <!--en:8d86b3f8-->
 * **基础篇**。
-在 :numref:`chap_preliminaries` 中，我们带你快速掌握动手学习深度学习的实用预备知识：用张量存储和操纵数据、自动计算导数，以及对概率和不确定性进行推理。接着，:numref:`chap_regression` 与 :numref:`chap_classification` 将线性模型拟合到数据，并引入本书几乎所有方法的三个基本要素：参数化模型、衡量误差的损失函数以及降低该损失的优化算法。:numref:`chap_perceptrons` 通过添加隐藏层构建深度网络，并探讨为何参数如此庞大的模型仍能泛化到新数据。随后，:numref:`chap_computation` 转向深度学习软件的内部机制：如何由可复用模块组装模型、初始化参数、保存模型并在 GPU 上加速计算。本部分的最后三章将领域结构直接融入网络架构：:numref:`chap_cnn` 和 :numref:`chap_modern_cnn` 中的卷积神经网络（CNN）利用图像的空间对称性，而 :numref:`chap_rnn` 中的循环序列模型则捕捉文本与时间序列的顺序结构。前五章建议按顺序阅读；此后，关于图像和序列的章节可以各自独立学习。
+在 :numref:`chap_preliminaries` 中，我们带你快速掌握动手学习深度学习的实用预备知识：用张量存储和操纵数据、自动计算导数，以及对概率和不确定性推理。接着，:numref:`chap_regression` 与 :numref:`chap_classification` 将线性模型拟合到数据，并引入本书几乎所有方法的三个基本要素：参数化模型、衡量误差的损失函数以及降低该损失的优化算法。:numref:`chap_perceptrons` 通过添加隐藏层构建深度网络，并探讨为何参数如此庞大的模型仍能泛化到新数据。随后，:numref:`chap_computation` 转向深度学习软件的内部机制：如何由可复用模块组装模型、初始化参数、保存模型并在 GPU 上加速计算。本部分的最后三章将领域结构直接融入网络架构：:numref:`chap_cnn` 和 :numref:`chap_modern_cnn` 中的卷积神经网络（CNN）利用图像的空间对称性，而 :numref:`chap_rnn` 中的循环序列模型则捕捉文本与时间序列的顺序结构。前五章建议按顺序阅读；此后，关于图像和序列的章节可以各自独立学习。
 
 <!--en:bd4cacde-->
 * **进阶篇**。
@@ -95,7 +95,7 @@
 
 <!--en:b2703d68-->
 * **语言模型与图像模型**。
-正在编写中的语言模型部分将进阶篇的方法延伸至现代大语言模型：编码器、嵌入与检索（:numref:`chap_lm_encoders`）、预训练（:numref:`chap_lm_pretraining`）、微调（:numref:`chap_lm_finetuning`）、基于偏好与可验证奖励的对齐（:numref:`chap_lm_rl`）、智能体（:numref:`chap_lm_agents`）以及高效推理服务（:numref:`chap_lm_serving`）。图像模型部分（:numref:`chap_cv`）涵盖目标检测、语义分割和神经风格迁移，目前沿用自第一版，计划在后续进行全面重写。
+正在编写中的语言模型部分将进阶篇的方法延伸至现代大语言模型：编码器、嵌入与检索（:numref:`chap_lm_encoders`）、预训练（:numref:`chap_lm_pretraining`）、微调（:numref:`chap_lm_finetuning`）、基于偏好与可验证奖励的对齐（:numref:`chap_lm_rl`）、智能体（:numref:`chap_lm_agents`）以及高效推理服务（:numref:`chap_lm_serving`）。图像模型部分（:numref:`chap_cv`）涵盖目标检测、语义分割和神经风格迁移，目前沿用自第一版，计划在后续全面重写。
 
 <!--en:2f126fdd-->
 * **深度学习数学基础**。
@@ -122,7 +122,7 @@
 为避免在各章之间重复编写样板代码，我们将可复用的函数和类汇集到轻量级的 `d2l` 库中。全书中带有 `#@save` 标记的代码块（如辅助函数、基类或标准导入）会在正文中定义并讲解一次，同时自动保存到 `d2l` 包中，以便后续章节直接通过 `d2l` 调用。这些函数与类的完整清单见 :numref:`sec_d2l`。`d2l` 库与框架无关的核心部分只需以下标准 Python 导入：
 
 <!--en:4b9cff6b-->
-你正在阅读的是本书的 MXNet 版本。基础篇与深度学习数学基础附录均提供 MXNet 实现；从 :numref:`chap_optimization` 开始的进阶篇提供 PyTorch 和 JAX 实现，阅读进阶章节时可以切换到这两个标签页中的任意一个。我们使用 :numref:`chap_installation` 环境配置中锁定的 MXNet 2.0 构建版本运行 MXNet 代码；如果遇到版本不兼容问题，请使用该锁定环境。`d2l` 库的 MXNet 后端额外添加以下导入：
+你正在阅读的是本书的 MXNet 版本。基础篇与深度学习数学基础附录均提供 MXNet 实现；从 :numref:`chap_optimization` 开始的进阶篇提供 PyTorch 和 JAX 实现，阅读进阶章节时可以切换到这两个标签页中的任意一个。我们使用 :numref:`chap_installation` 环境配置中锁定的 MXNet 2.0 构建版本运行 MXNet 代码；如果遇到版本不兼容问题，可改用该锁定环境。`d2l` 库的 MXNet 后端额外添加以下导入：
 
 <!--en:d3fadea1-->
 你正在阅读的是本书的 PyTorch 版本，它覆盖全书每一章的实现。我们使用 :numref:`chap_installation` 环境配置中锁定的 PyTorch 版本运行代码。由于深度学习框架迭代迅速，若在使用更新版本时遇到任何不兼容问题，建议改用该锁定环境。`d2l` 库的 PyTorch 后端额外添加以下导入：
@@ -131,7 +131,7 @@
 你正在阅读的是本书的 TensorFlow 版本。基础篇与深度学习数学基础附录均提供 TensorFlow 实现；从 :numref:`chap_optimization` 开始的进阶篇提供 PyTorch 和 JAX 实现，阅读进阶章节时可以切换到这两个标签页中的任意一个。我们使用 :numref:`chap_installation` 环境配置中锁定的 TensorFlow 版本运行代码；由于深度学习框架迭代迅速，若在使用更新版本时遇到任何不兼容问题，建议改用该锁定环境。`d2l` 库的 TensorFlow 后端额外添加以下导入：
 
 <!--en:25e699d6-->
-你正在阅读的是本书的 JAX 版本，提供基础篇、进阶篇和深度学习数学基础附录的实现。JAX 通过对纯数值 Python 函数进行变换来工作——自动完成微分、编译与向量化。全书中，我们使用 Flax 的 `nnx` 模块定义神经网络模型，并使用 Optax 提供的优化器进行训练。我们使用 :numref:`chap_installation` 环境配置中锁定的 JAX 生态版本运行代码；由于这些库迭代迅速，若在使用更新版本时遇到任何不兼容问题，建议改用该锁定环境。`d2l` 库的 JAX 后端额外添加以下导入：
+你正在阅读的是本书的 JAX 版本，提供基础篇、进阶篇和深度学习数学基础附录的实现。JAX 通过变换纯数值 Python 函数来工作——自动完成微分、编译与向量化。全书中，我们使用 Flax 的 `nnx` 模块定义神经网络模型，并使用 Optax 提供的优化器训练模型。我们使用 :numref:`chap_installation` 环境配置中锁定的 JAX 生态版本运行代码；由于这些库迭代迅速，若在使用更新版本时遇到任何不兼容问题，建议改用该锁定环境。`d2l` 库的 JAX 后端额外添加以下导入：
 
 <!--en:3b7e757c-->
 ### 目标读者

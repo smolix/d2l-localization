@@ -80,7 +80,7 @@
 对于多元函数 $y = f(x_1, \ldots, x_n)$，关于 $x_i$ 的*偏导数*在固定其余所有变量不变的前提下，仅扰动第 $i$ 个坐标：
 
 <!--en:279daf91-->
-在 $(w_1, w_2) = (1, 0)$ 处，固定 $w_2 = 0$ 得到 $L(w_1, 0) = 3w_1^2 - 4w_1 + 2$，故 $\frac{\partial L}{\partial w_1}(1, 0) = 2$；固定 $w_1 = 1$ 得到 $L(1, w_2) = 5w_2^2 + 4w_2 + 1$，导数为 $10w_2 + 4$，故 $\frac{\partial L}{\partial w_2}(1, 0) = 4$（:numref:`fig_calc_partial_slices`）。
+在 $(w_1, w_2) = (1, 0)$ 处，固定 $w_2 = 0$ 得到 $L(w_1, 0) = 3w_1^2 - 4w_1 + 2$，因此 $\frac{\partial L}{\partial w_1}(1, 0) = 2$；固定 $w_1 = 1$ 得到 $L(1, w_2) = 5w_2^2 + 4w_2 + 1$，导数为 $10w_2 + 4$，因此 $\frac{\partial L}{\partial w_2}(1, 0) = 4$（:numref:`fig_calc_partial_slices`）。
 
 <!--en:991c3fdd-->
 ![直线模型在 $\mathbf{w} = (1, 0)$（黑点）附近的损失 $L(w_1, w_2)$。固定 $w_2 = 0$ 截出橙色曲线（即常数模型的损失）；固定 $w_1 = 1$ 截出绿色曲线。它们在黑点处的切线（虚线）斜率分别为 $\partial L / \partial w_1 = 2$ 与 $\partial L / \partial w_2 = 4$。](../img/calculus-partial-slices.svg)
@@ -110,7 +110,7 @@
 下面我们在 $w = 1$（此处精确导数为 $L'(1) = 2$）处，针对 `float64`（`h`）和 `float32`（`h32`）的全部 $61$ 个步长评估 `quotient_error(loss, 1, 2, ...)`，并叠加截断误差直线 $3h$ 与 `float32` 舍入渐近线 $\epsilon / h$：
 
 <!--en:0937cbaa-->
-令 $3h \approx \epsilon / h$ 平衡两项误差，可得最优步长 $h^* \approx \sqrt{\epsilon / 3}$，损失了该浮点格式一半的有效位数（`float64` 在 $h \approx 10^{-8}$ 处取得最佳误差 $\sim 10^{-8}$，`float32` 在 $h \approx 10^{-4}$ 处取得最佳误差 $\sim 10^{-4}$）。基于链式法则的解析微分既避免了 $O(n)$ 的计算代价，又避免了 $\sqrt{\epsilon}$ 的精度损失，从而把 `float64` 有限差分专门留给单元测试中的梯度校验。
+令 $3h \approx \epsilon / h$ 平衡两项误差，可得最优步长 $h^* \approx \sqrt{\epsilon / 3}$，损失了该浮点格式一半的有效位数（`float64` 在 $h \approx 10^{-8}$ 处取得最佳误差 $\sim 10^{-8}$，`float32` 在 $h \approx 10^{-4}$ 处取得最佳误差 $\sim 10^{-4}$）。基于链式法则的解析微分既避免了 $O(n)$ 的计算代价，又避免了 $\sqrt{\epsilon}$ 的精度损失，从而把 `float64` 有限差分专门留给单元测试中的梯度检验。
 
 <!--en:4f6e3e89-->
 ### 梯度与最速下降
@@ -125,7 +125,7 @@
 ![直线模型损失 $L(w_1, w_2)$ 的等值线。梯度（红色）垂直于其起点处的等值线并指向上坡方向。从 $\mathbf{w} = (1, 0)$（黑点）出发，学习率 $\eta = 0.1$ 的梯度下降（橙色）沿 $-\nabla L$ 起步——并不直接指向极小值点——而是呈之字形逼近极小值。](../img/calculus-gradient-field.svg)
 
 <!--en:5b0e695d-->
-这正是*梯度下降* $\mathbf{w} \leftarrow \mathbf{w} - \eta \nabla L(\mathbf{w})$ 的出发点：从 $\mathbf{w} = (1, 0)$ 出发，取学习率 $\eta = 0.1$，一步便移动到 $(1, 0) - 0.1(2, 4) = (0.8, -0.4)$，使损失从 $1.0$ 降至 $0.4$。为什么 :numref:`fig_calc_gradient_field` 中的最速下降会在山谷里呈之字形振荡，而不直指全局极小值 $\mathbf{w}^* = (7/6, -1/2)$？因为“最速”是按单位欧几里得步长 $\|\mathbf{h}\|_2$ 衡量的，而它依赖于各坐标的量纲：拉伸某一特征轴会压扁其等值线，使 $-\nabla L$ 偏离极小值点。正因如此，特征标准化（:numref:`sec_pandas`）与曲率预条件处理（:numref:`chap_optimization`）在实践中至关重要。
+这正是*梯度下降* $\mathbf{w} \leftarrow \mathbf{w} - \eta \nabla L(\mathbf{w})$ 的出发点：从 $\mathbf{w} = (1, 0)$ 出发，取学习率 $\eta = 0.1$，一步便移动到 $(1, 0) - 0.1(2, 4) = (0.8, -0.4)$，使损失从 $1.0$ 降至 $0.4$。为什么 :numref:`fig_calc_gradient_field` 中的最速下降会在山谷里呈之字形振荡，而不直指全局极小值 $\mathbf{w}^* = (7/6, -1/2)$？因为“最速”是按单位欧几里得步长 $\|\mathbf{h}\|_2$ 衡量的，而它依赖于各坐标的量纲：拉伸某一特征轴会压扁其等值线，使 $-\nabla L$ 偏离极小值点。正因如此，特征标准化（:numref:`sec_pandas`）与曲率预条件（:numref:`chap_optimization`）在实践中至关重要。
 
 <!--en:dba3e234-->
 ### 矩阵微积分恒等式
@@ -202,7 +202,7 @@
     1. 现在在非二次函数 $f(x) = e^x$ 于 $x = 0$ 处（$f'(0) = 1$）重复上述对比。比较中心差分曲线大 $h$ 截断分支的斜率与前向差分斜率为 $1$ 的分支，找出两种方法各自的最优步长 $h^*$ 与最小可达误差，并利用泰勒展开 $e^{\pm h} = 1 \pm h + \frac{h^2}{2} \pm \frac{h^3}{6} + \cdots$ 给出解释。
 
 <!--en:d457ddb3-->
-1. [code] **`float64` 与 `float32` 下的梯度校验**。● 虽然有限差分用于训练实在太慢，但中心有限差分是对人工推导或自定义内核梯度进行单元测试的黄金标准。
+1. [code] **`float64` 与 `float32` 下的梯度检验**。● 虽然有限差分用于训练实在太慢，但中心有限差分是对人工推导或自定义内核梯度进行单元测试的黄金标准。
     1. 编写函数 `central_gradient(f, x, h=1e-5)`，通过中心差分估计 $f: \mathbb{R}^n \to \mathbb{R}$ 的梯度 $\nabla f(\mathbf{x})$。在 `float64` 下用它检验随机*非对称* $5 \times 5$ 矩阵 $\mathbf{A}$ 在随机向量 $\mathbf{x} \in \mathbb{R}^5$ 处的二次型梯度恒等式 $\nabla_{\mathbf{x}}(\mathbf{x}^\top \mathbf{A} \mathbf{x}) = (\mathbf{A} + \mathbf{A}^\top)\mathbf{x}$，并报告五个坐标上的最大相对误差。
     1. 现在改用*错误*公式 $2\mathbf{A}\mathbf{x}$（忘记 $\mathbf{A}$ 非对称时的常见错误）运行同一校验。此时的相对误差有多大？
     1. 最后，使用框架张量在 32 位 `float32` 下、遍历 $h \in \{10^{-1}, 10^{-2}, \ldots, 10^{-6}\}$ 重复检验正确公式 $(\mathbf{A} + \mathbf{A}^\top)\mathbf{x}$。哪个 $h$ 在 `float32` 下取得最小相对误差？为何它不同于前向差分的最优步长 $h^* \approx 10^{-4}$？在 `float32` 下应选用多大的相对误差阈值来清晰区分正确的梯度实现与错误实现？
@@ -300,7 +300,7 @@
   $$\frac{\partial f}{\partial x_i} = \lim_{h \to 0} \frac{f(x_1, \ldots, x_i + h, \ldots, x_n) - f(x_1, \ldots, x_n)}{h}$$
 
 <!--en:9747374f-->
-- 对直线损失 $L(w_1, w_2) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2$ 在 $\mathbf{w} = (1, 0)$ 处切片，得 $L(w_1, 0) = 3w_1^2 - 4w_1 + 2$ 与 $L(1, w_2) = 5w_2^2 + 4w_2 + 1$，故 $\frac{\partial L}{\partial w_1} = 2$、$\frac{\partial L}{\partial w_2} = 4$：
+- 对直线损失 $L(w_1, w_2) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2$ 在 $\mathbf{w} = (1, 0)$ 处切片，得 $L(w_1, 0) = 3w_1^2 - 4w_1 + 2$ 与 $L(1, w_2) = 5w_2^2 + 4w_2 + 1$，因此 $\frac{\partial L}{\partial w_1} = 2$、$\frac{\partial L}{\partial w_2} = 4$：
 
 <!--en:4ea1b61f-->
 ::: {.slide title="梯度向量：最速上升、最速下降与等值线"}
@@ -484,4 +484,4 @@
 | **链式法则（VJP）** | $\nabla_{\mathbf{x}} y = \mathbf{J}_{\mathbf{u}}(\mathbf{x})^\top \nabla_{\mathbf{u}} y$ | `(n,)` | 对所有 DAG 路径求和 | 反向模式反向传播（§{sec_autograd}） |
 
 <!--en:bde749dc-->
-| **有限差分** | $\frac{f(x+h)-f(x-h)}{2h}$ | $2d$ 次求值 | $[x-h, x+h]$ 上的割线斜率 | `float64` 单元测试梯度校验 |
+| **有限差分** | $\frac{f(x+h)-f(x-h)}{2h}$ | $2d$ 次求值 | $[x-h, x+h]$ 上的割线斜率 | `float64` 单元测试梯度检验 |

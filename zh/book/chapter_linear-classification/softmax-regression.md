@@ -8,7 +8,7 @@
 假设一家在线零售商要把商品照片分入十个服饰类别：T 恤、裤子、套衫、连衣裙、外套、凉鞋、衬衫、运动鞋、包和短靴。为什么不能把这些类别编号为 $1$ 到 $10$ 并直接套用线性回归？因为无序类别的整数编号只是任意名称，并非数值量：预测值 $5.5$ 会把一张照片放在外套和凉鞋的正中间，而且平方误差对把 T 恤（$1$）误判为短靴（$10$）的惩罚，会是误判为裤子（$2$）的 $81$ 倍。此外，即便最终只需要*硬分配*（hard assignment，只选一个类别），我们也几乎总是希望模型输出*软分配*（soft assignment，为每个候选类别给出校准后的概率），以便下游决策权衡置信度与误判代价。
 
 <!--en:398e0bfc-->
-*softmax 回归*（softmax regression，亦称*多项逻辑回归*，multinomial logistic regression）干净利落地解决了这两个问题：它为每个类别计算一个仿射分数，再通过 softmax 算子将这些分数映射为合法的概率分布。沿用 :numref:`sec_linear_regression` 的最大似然思路，最小化观测类别的负对数似然即得到*交叉熵损失*（cross-entropy loss）。
+*softmax 回归*（softmax regression，又称*多项逻辑回归*，multinomial logistic regression）干净利落地解决了这两个问题：它为每个类别计算一个仿射分数，再通过 softmax 算子将这些分数映射为合法的概率分布。沿用 :numref:`sec_linear_regression` 的最大似然思路，最小化观测类别的负对数似然即得到*交叉熵损失*（cross-entropy loss）。
 
 <!--en:91e0cf09-->
 ## 模型
@@ -70,10 +70,10 @@
 3. **最大似然下的简洁梯度**：正如下文所示，softmax 中的指数与似然中的对数相抵消，使损失梯度化简为残差 $\hat{\mathbf{y}} - \mathbf{y}$。
 
 <!--en:5573628b-->
-### 小批量矢量化
+### 小批量向量化
 
 <!--en:1b95bf4d-->
-为了对含 $n$ 个样本、$d$ 个特征的小批量做矢量化计算，我们将输入堆叠为 $\mathbf{X} \in \mathbb{R}^{n \times d}$，权重整理为 $\mathbf{W} \in \mathbb{R}^{d \times q}$，偏置整理为 $\mathbf{b} \in \mathbb{R}^{1 \times q}$：
+为了对含 $n$ 个样本、$d$ 个特征的小批量做向量化计算，我们将输入堆叠为 $\mathbf{X} \in \mathbb{R}^{n \times d}$，权重整理为 $\mathbf{W} \in \mathbb{R}^{d \times q}$，偏置整理为 $\mathbf{b} \in \mathbb{R}^{1 \times q}$：
 
 <!--en:ddba6205-->
 其中 $\mathbf{b}$ 沿 $\mathbf{O} \in \mathbb{R}^{n \times q}$ 的 $n$ 行广播，$\mathrm{softmax}$ *按行*施加（对 $\mathbf{O}$ 取指数，并将每行除以其各自的行和）。
@@ -360,7 +360,7 @@ softmax 回归为每个类别 $j \in \{1, \ldots, q\}$ 分配独立的权重向�
 - **冗余参数化**：参数 $(\mathbf{w}_1, b_1), (\mathbf{w}_2, b_2)$ 合并为单个差向量 $(\mathbf{w}_1 - \mathbf{w}_2, b_1 - b_2)$，对数几率为 $o = \log(\hat{y}_1 / \hat{y}_2)$。
 
 <!--en:b9f2713f-->
-::: {.slide title="小批量上的 softmax 矢量化"}
+::: {.slide title="小批量上的 softmax 向量化"}
 
 <!--en:aea699a2-->
 [批量矩阵形式]{.kicker}

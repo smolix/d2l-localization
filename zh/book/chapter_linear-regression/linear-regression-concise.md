@@ -250,7 +250,7 @@ $\hat{\mathbf{w}}$ 和 $\hat{b}$ 的误差同样保持在千分之一左右，�
 **答案**：
 
 <!--en:468759fe-->
-1. 框架 MSE 计算 $\frac{1}{|\mathcal{B}|}\|\hat{\mathbf{y}} - \mathbf{y}\|_2^2$，不含 $\frac{1}{2}$ 因子，故在真实参数处期望为 $\mathbb{E}[\epsilon^2] = \sigma^2 = (0.01)^2 = 10^{-4}$，而非 $\frac{1}{2}\sigma^2 = 5 \times 10^{-5}$。
+1. 框架 MSE 计算 $\frac{1}{|\mathcal{B}|}\|\hat{\mathbf{y}} - \mathbf{y}\|_2^2$，不含 $\frac{1}{2}$ 因子，因此在真实参数处期望为 $\mathbb{E}[\epsilon^2] = \sigma^2 = (0.01)^2 = 10^{-4}$，而非 $\frac{1}{2}\sigma^2 = 5 \times 10^{-5}$。
 
 <!--en:11312eaf-->
 2. 由于 $\mathbb{E}[\mathbf{x}] = \mathbf{0}$，权重仍收敛于 $\mathbf{w}^* = (2, -3.4)^\top$ 附近，未建模的截距 $b^* = 4.2$ 留在每个残差中，将 MSE 下界抬升至 $(b^*)^2 + \sigma^2 = 4.2^2 + 10^{-4} \approx 17.64$。
@@ -279,6 +279,3 @@ $\hat{\mathbf{w}}$ 和 $\hat{b}$ 的误差同样保持在千分之一左右，�
 <!--en:91431fa0-->
 | **噪声下界与参数恢复** | 下界 $\sigma^2/2 = 5 \times 10^{-5}$ | 下界 $\sigma^2 = 10^{-4}$（$\sqrt{\text{MSE}} = \sigma = 0.01$） | 均在 $\sim 3\sigma/\sqrt{n} \approx 10^{-3}$ 内恢复 $(\mathbf{w}^*, b^*)$ |
 
-NOTES
-- ca87da4a, 532140ec: reordered math tokens for natural Chinese modifier-before-noun phrasing.
-- 7929096a: used 海森矩阵 per zh/style.md §5.3 Tier 1; converted "a factor of 100" to "原来的 1/100" to avoid "缩小 100 倍".

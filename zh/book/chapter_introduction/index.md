@@ -134,7 +134,7 @@
 #### 回归
 
 <!--en:be771d9b-->
-每当目标是连续数值，回答*多少？*或*多大？*时，任务就是*回归*。例如，根据 `[square footage, bedrooms, bathrooms, walk-minutes to downtown]`（房屋面积、卧室数、卫生间数、步行至市中心分钟数） 估算房屋售价：曼哈顿可能是 `[600, 1, 1, 60]`，而匹兹堡可能是 `[3000, 4, 3, 10]`。预测住院时长、手术耗时或未来六小时降水量都遵循同一模板。由于未观测因素总会引入随机波动，预测值很少恰好命中目标；正如我们将看到的，最小化平方误差等价于将这些残差建模为高斯噪声。
+每当目标是连续数值，回答*多少？*或*多大？*时，任务就是*回归*。例如，根据 `[square footage, bedrooms, bathrooms, walk-minutes to downtown]`（房屋面积、卧室数、卫生间数、步行至市中心分钟数）估算房屋售价：曼哈顿可能是 `[600, 1, 1, 60]`，而匹兹堡可能是 `[3000, 4, 3, 10]`。预测住院时长、手术耗时或未来六小时降水量都遵循同一模板。由于未观测因素总会引入随机波动，预测值很少恰好命中目标；正如我们将看到的，最小化平方误差等价于将这些残差建模为高斯噪声。
 
 <!--en:d01a300d-->
 #### 分类
@@ -209,13 +209,13 @@
 * **表示学习**：将离散符号或多模态对象嵌入欧几里得空间，使语义关系化作几何关系，经典例子便是向量类比：`"Rome"` $-$ `"Italy"` $+$ `"France"` $\approx$ `"Paris"`。
 
 <!--en:0a544d15-->
-* **生成建模**：*判别*模型将高维数据映射到标签（输入照片，输出 `"cat"`），而*生成*模型则充分学习数据分布，从而合成逼真的新样本（:numref:`fig_discriminative_generative`）。继*变分自编码器* :cite:`Kingma.Welling.2014,rezende2014stochastic`、*生成对抗网络* :cite:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` 和*规范化流* :cite:`dinh2014nice,dinh2017density` 的早期突破之后，如今*扩散*模型与流匹配模型 :cite:`sohl2015deep,song2019generative,ho2020denoising,song2021score` 通过学习将随机噪声逐步转化为结构化数据，已能生成高分辨率图像、音频、视频乃至分子结构。
+* **生成建模**：*判别*模型将高维数据映射到标签（输入照片，输出 `"cat"`），而*生成*模型则充分学习数据分布，从而合成逼真的新样本（:numref:`fig_discriminative_generative`）。继*变分自编码器* :cite:`Kingma.Welling.2014,rezende2014stochastic`、*生成对抗网络* :cite:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` 和*归一化流* :cite:`dinh2014nice,dinh2017density` 的早期突破之后，如今*扩散*模型与流匹配模型 :cite:`sohl2015deep,song2019generative,ho2020denoising,song2021score` 通过学习将随机噪声逐步转化为结构化数据，已能生成高分辨率图像、音频、视频乃至分子结构。
 
 <!--en:012ecf64-->
 ![判别模型将数据映射到标签；生成模型将描述映射到数据。](../img/intro-generative.svg)
 
 <!--en:33fede0b-->
-其中影响最为深远的是*自监督学习*，它直接从无标签数据中构造监督目标：预测网页文本中的下一个词元、补全被掩蔽的词语 :cite:`Devlin.Chang.Lee.ea.2018`，或重建被掩蔽的图像块 :cite:`he2022masked`。在数万亿词上逐一预测下一个词元，迫使单个网络在无需任何人工标签的情况下内化语法、世界知识、代码结构和推理模式。一次性训练出这样一个通用*基础模型*的过程称为*预训练*；随后通过监督*微调*、人类偏好对齐以及接入工具进行适配，便能将同一个预训练骨干转化为分类器、助手或自主编程智能体（:numref:`fig_pretrain_adapt`）。
+其中影响最为深远的是*自监督学习*，它直接从无标签数据中构造监督目标：预测网页文本中的下一个词元、补全被掩蔽的词语 :cite:`Devlin.Chang.Lee.ea.2018`，或重建被掩蔽的图像块 :cite:`he2022masked`。在数万亿词上逐一预测下一个词元，迫使单个网络在无需任何人工标签的情况下内化语法、世界知识、代码结构和推理模式。一次性训练出这样一个通用*基础模型*的过程称为*预训练*；随后通过监督*微调*、人类偏好对齐以及接入工具适配下游任务，便能将同一个预训练骨干转化为分类器、助手或自主编程智能体（:numref:`fig_pretrain_adapt`）。
 
 <!--en:ed1bdfea-->
 ![一次预训练，多次适配。单个模型通过在网页文本上预测下一个词元完成预训练，全程无需标签。随后借助有标签样本微调、从人类偏好中学习以及接入工具，便能将所得基础模型转化为分类器、助手或智能体。](../img/intro-pretrain-adapt.svg)
@@ -287,7 +287,7 @@
 * **注意力机制与 Transformer**。*注意力机制* :cite:`Bahdanau.Cho.Bengio.2014` 将序列模型从“必须把任意长输入压缩进单一固定大小向量”的束缚中解放出来，充当一种可学习的基于内容的检索机制。纯粹围绕注意力构建的 *Transformer* :cite:`Vaswani.Shazeer.Parmar.ea.2017` 统一了语言 :cite:`Devlin.Chang.Lee.ea.2018,brown2020language`、视觉 :cite:`Dosovitskiy.Beyer.Kolesnikov.ea.2021,liu2021swin`、语音 :cite:`gulati2020conformer` 与决策 :cite:`chen2021decision` 等多个领域的建模范式。
 
 <!--en:883d4d1b-->
-* **基础模型、对齐与推理**。在网页规模语料上进行下一词元预训练 :cite:`brown2020language,hoffmann2022training`，再结合偏好对齐 :cite:`Christiano.Leike.Brown.ea.2017,ouyang2022training` 以及面向代码和数学验证器的强化学习 :cite:`DeepSeekAI.2025`，将语言模型塑造成了通用助手与多步推理智能体。
+* **基础模型、对齐与推理**。在网页规模语料上开展下一词元预训练 :cite:`brown2020language,hoffmann2022training`，再结合偏好对齐 :cite:`Christiano.Leike.Brown.ea.2017,ouyang2022training` 以及面向代码和数学验证器的强化学习 :cite:`DeepSeekAI.2025`，将语言模型塑造成了通用助手与多步推理智能体。
 
 <!--en:bad8b7bc-->
 * **深度生成合成**。对抗训练 :cite:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` 以及基于*扩散模型* :cite:`sohl2015deep,ho2020denoising,song2021score` 的迭代去噪，使根据文本描述合成照片级逼真图像、音频与视频成为常态 :cite:`Rombach.Blattmann.Lorenz.ea.2022,ramesh2022hierarchical,saharia2022photorealistic`。

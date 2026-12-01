@@ -197,7 +197,7 @@ TensorFlow 使用 `tf.gather(y_hat, y, batch_dims=1)` 来提取这些元素。
 ## 练习
 
 <!--en:324d790f-->
-1. [code] **基于独热标签的交叉熵**。本节的 `cross_entropy` 通过索引选出真实类别的概率。请严格按定义 $-\sum_j y_j \log \hat{y}_j$ 实现另一个版本：先将 `y` 转为独热矩阵，再按行求内积。
+1. [code] **基于独热标签的交叉熵**。本节的 `cross_entropy` 通过索引选出真实类别的概率。严格按定义 $-\sum_j y_j \log \hat{y}_j$ 实现另一个版本：先将 `y` 转为独热矩阵，再按行求内积。
     1. 将其设为 `SoftmaxRegressionScratch` 的 `loss`，确认训练结果不变。
     1. 在 $256$ 行、$q \in \{10, 10^3, 10^5\}$ 列的随机概率矩阵上分别计时两个版本，并说明各自申请的内存如何随 $q$ 增长。
     1. 举出一个内积形式适用、但索引形式不适用的场景。
@@ -478,7 +478,7 @@ softmax 回归的实现：从零开始到 LogSumExp<br>**按行 softmax · float
 在对数空间代数融合 $\mathrm{softmax}(\mathbf{o})_y$ 与 $-\log(\cdot)$，并减去 $o_{\max} = \max_k o_k$：
 
 <!--en:d622d255-->
-- **杜绝上溢**：每个 $o_k - o_{\max} \le 0$，故 $\exp(o_k - o_{\max}) \in (0, 1]$。
+- **杜绝上溢**：每个 $o_k - o_{\max} \le 0$，因此 $\exp(o_k - o_{\max}) \in (0, 1]$。
 
 <!--en:88730011-->
 - **杜绝 $\log(0)$ 下溢**：在 $k = \operatorname{argmax} o_k$ 处 $\exp(0) = 1$，将和限定在 $[1, q]$、对数限定在 $[0, \log q]$，且梯度精确为 $\mathrm{softmax}(\mathbf{o}) - \mathbf{y}$。

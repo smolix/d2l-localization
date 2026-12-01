@@ -59,7 +59,7 @@
 交换矩阵的行与列得到其*转置* $\mathbf{A}^\top \in \mathbb{R}^{n \times m}$，满足 $[\mathbf{A}^\top]_{ij} = a_{ji}$，在代码中通过 `.T` 访问：
 
 <!--en:ca183af4-->
-在 TensorFlow 中，请使用 `tf.transpose(A)`。
+在 TensorFlow 中，使用 `tf.transpose(A)`。
 
 <!--en:1907be66-->
 如果方阵满足 $\mathbf{S} = \mathbf{S}^\top$（对所有 $i, j$ 均有 $s_{ij} = s_{ji}$），则称其为*对称矩阵*：
@@ -98,7 +98,7 @@
 PyTorch 同时接受 `dim`/`keepdim` 以及 NumPy 风格别名 `axis`/`keepdims`。
 
 <!--en:7ffcb41b-->
-TensorFlow 张量没有 `.sum` 或 `.mean` 方法：请改用 `tf.reduce_sum(A, axis=1)` 和 `tf.reduce_mean(X, axis=1)`。
+TensorFlow 张量没有 `.sum` 或 `.mean` 方法：改用 `tf.reduce_sum(A, axis=1)` 和 `tf.reduce_mean(X, axis=1)`。
 
 <!--en:5519a55b-->
 由于 `sum_A` 的形状为 `(2, 1)`，除法 `A / sum_A` 会将每个行和广播到全部三列，使所得 $2 \times 3$ 矩阵的每一行之和都等于 $1$：
@@ -116,7 +116,7 @@ TensorFlow 张量没有 `.sum` 或 `.mean` 方法：请改用 `tf.reduce_sum(A, 
 ### 点积
 
 <!--en:7ffcd610-->
-给定两个向量 $\mathbf{x}, \mathbf{y} \in \mathbb{R}^d$，它们的*点积*（或*内积*）$\mathbf{x}^\top \mathbf{y}$（亦写作 $\langle \mathbf{x}, \mathbf{y} \rangle$）是对应元素乘积之和：
+给定两个向量 $\mathbf{x}, \mathbf{y} \in \mathbb{R}^d$，它们的*点积*（或*内积*）$\mathbf{x}^\top \mathbf{y}$（也写作 $\langle \mathbf{x}, \mathbf{y} \rangle$）是对应元素乘积之和：
 
 <!--en:d52c7195-->
 在代码中，我们直接用框架的 `dot` 函数计算两个一维向量 `x` 和 `y` 的点积：
@@ -259,18 +259,18 @@ PyTorch 将 `torch.linalg.vector_norm` 与 `torch.linalg.matrix_norm` 区分开�
 <!--en:e403b4d6-->
 1. **转置与矩阵乘积**。证明以下代数恒等式：
     1. 证明矩阵乘积的转置会反转因子顺序：只要 $\mathbf{A}\mathbf{B}$ 有定义，就有 $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top\mathbf{A}^\top$。（利用 :eqref:`eq_matmul` 写出等式两边的第 $(i, j)$ 个元素。）
-    1. 证明对*任意*长方矩阵 $\mathbf{X} \in \mathbb{R}^{m \times n}$，乘积 $\mathbf{X}\mathbf{X}^\top$ 恒为对称方阵（$\mathbf{X}^\top\mathbf{X}$ 亦然）。对于我们 $256 \times 784$ 的图像小批量 $\mathbf{X}$，$\mathbf{X}\mathbf{X}^\top$ 的形状是什么？其第 $(i, j)$ 个元素衡量什么？
+    1. 证明对*任意*长方矩阵 $\mathbf{X} \in \mathbb{R}^{m \times n}$，乘积 $\mathbf{X}\mathbf{X}^\top$ 恒为对称方阵（$\mathbf{X}^\top\mathbf{X}$ 同样如此）。对于我们 $256 \times 784$ 的图像小批量 $\mathbf{X}$，$\mathbf{X}\mathbf{X}^\top$ 的形状是什么？其第 $(i, j)$ 个元素衡量什么？
 
 <!--en:6a7bcb2e-->
 2. [code] **预测归约与广播形状**。先不运行代码，针对形状为 $(256, 1, 28, 28)$ 的 `images` 与形状为 $(256, 784)$ 的 `X`，预测以下每个表达式的形状（或报错），再用代码验证：
-    1. `len(images)` 返回什么？`images.sum(axis=(2, 3))` 在 `keepdims=False` 与 `keepdims=True` 下的形状分别是什么？哪一个可以直接通过广播去除 `images`，而 `images / images.sum(axis=(2, 3), keepdims=True)` 计算的是什么？
+    1. `len(images)` 返回什么？`images.sum(axis=(2, 3))` 在 `keepdims=False` 与 `keepdims=True` 下的形状分别是什么？哪一个可以直接通过广播来除 `images`，而 `images / images.sum(axis=(2, 3), keepdims=True)` 计算的是什么？
     1. 在 $256 \times 784$ 矩阵 `X` 上计算 `X - X.mean(axis=1)` 会发生什么？`keepdims=True` 如何修复这一问题？
     1. 现在假设小批量恰好包含 $n = 784$ 张图像，使 `X` 成为 $784 \times 784$ 的方阵。说明 `X - X.mean(axis=1)` 会在*不抛出任何错误*的情况下运行。用 `X` 的元素写出 `X - X.mean(axis=1)` 的第 $(i, j)$ 个元素实际计算的内容，并解释为何方阵上的静默广播缺陷远比形状报错危险。
    :exlabel:`ex_linear-algebra-shape-prediction`
 
 <!--en:16b2fba5-->
 2. [code] **预测归约与广播形状**。先不运行代码，针对形状为 $(256, 1, 28, 28)$（转换为 `float32`）的 `images` 与形状为 $(256, 784)$ 的 `X`，预测以下每个表达式的形状（或报错），再用代码验证：
-    1. `len(images)` 返回什么？`tf.reduce_sum(images, axis=(2, 3))` 在 `keepdims=False` 与 `keepdims=True` 下的形状分别是什么？哪一个可以直接通过广播去除 `images`，而 `images / tf.reduce_sum(images, axis=(2, 3), keepdims=True)` 计算的是什么？
+    1. `len(images)` 返回什么？`tf.reduce_sum(images, axis=(2, 3))` 在 `keepdims=False` 与 `keepdims=True` 下的形状分别是什么？哪一个可以直接通过广播来除 `images`，而 `images / tf.reduce_sum(images, axis=(2, 3), keepdims=True)` 计算的是什么？
     1. 在 $256 \times 784$ 矩阵 `X` 上计算 `X - tf.reduce_mean(X, axis=1)` 会发生什么？`keepdims=True` 如何修复这一问题？
     1. 现在假设小批量恰好包含 $n = 784$ 张图像，使 `X` 成为 $784 \times 784$ 的方阵。说明 `X - tf.reduce_mean(X, axis=1)` 会在*不抛出任何错误*的情况下运行。用 `X` 的元素写出 `X - tf.reduce_mean(X, axis=1)` 的第 $(i, j)$ 个元素实际计算的内容，并解释为何方阵上的静默广播缺陷远比形状报错危险。
    :exlabel:`ex_linear-algebra-shape-prediction`
@@ -458,7 +458,7 @@ PyTorch 将 `torch.linalg.vector_norm` 与 `torch.linalg.matrix_norm` 区分开�
 <!--en:f40b1d19-->
 - 由于 $\mathbf{A}\mathbf{e}_j$ 取出 $\mathbf{A}$ 的 $j^\textrm{th}$ 列，各列直接展示了标准基向量 $\mathbf{e}_1, \mathbf{e}_2$ 的去向：
   - **旋转、沿轴缩放与错切**将虚线单位正方形变形为由 $\mathbf{A}\mathbf{e}_1$ 和 $\mathbf{A}\mathbf{e}_2$ 张成的平行四边形。
-  - 跨越神经网络各层，每个权重矩阵 $\mathbf{W}$ 对特征空间进行旋转、拉伸与投影，使纠缠在一起的类别变得线性可分。
+  - 跨越神经网络各层，每个权重矩阵 $\mathbf{W}$ 旋转、拉伸并投影特征空间，使纠缠在一起的类别变得线性可分。
 
 <!--en:5a5f4987-->
 ::: {.slide title="矩阵–矩阵乘法：批量执行线性层"}

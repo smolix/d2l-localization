@@ -216,7 +216,7 @@
 [统计极限]{.kicker}
 
 <!--en:0933f563-->
-- **平方根样本缩放**：将估计误差缩小 $10\times$ 需要 $100\times$ 更多训练样本（$n = 100{,}000$），而将 $\sigma$ 缩小 $10\times$ 则立即将误差缩小 $10\times$。
+- **平方根样本缩放**：将估计误差缩减 $10\times$ 需要 $100\times$ 更多训练样本（$n = 100{,}000$），而将 $\sigma$ 缩减 $10\times$ 则立即将误差缩减 $10\times$。
 
 <!--en:ba157fba-->
 - **精确协方差**：$\operatorname{Cov}(\hat{\tilde{\mathbf{w}}} \mid \tilde{\mathbf{X}}) = \sigma^2 (\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}})^{-1}$ 在特征共线时会急剧膨胀。

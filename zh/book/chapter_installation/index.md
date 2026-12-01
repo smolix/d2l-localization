@@ -2,7 +2,7 @@
 # 安装
 
 <!--en:8f3faf64-->
-要充分掌握本书内容，你需要亲手运行、修改代码，并在实践中不断实验。每一章都提供可执行的 Jupyter Notebook。为了让本地配置尽可能省心，我们为每个支持的框架都提供了自包含的 `.zip` 压缩包（可从页面顶部的**记事本**菜单下载）。每个压缩包都包含已保存运行输出与插图的 Jupyter Notebook，方便你直接浏览，同时附带对应版本的 `d2l` 库源代码以及针对 CPU 和 GPU 环境锁定的 [uv](https://docs.astral.sh/uv/) 依赖锁定文件。
+要充分掌握本书内容，你需要亲手运行、修改代码，并在实践中不断实验。每一章都提供可执行的 Jupyter Notebook。为了让本地配置尽可能省心，我们为每个支持的框架都提供了自包含的 `.zip` 压缩包（可从页面顶部的**笔记本**菜单下载）。每个压缩包都包含已保存运行输出与插图的 Jupyter Notebook，方便你直接浏览，同时附带对应版本的 `d2l` 库源代码以及针对 CPU 和 GPU 环境锁定的 [uv](https://docs.astral.sh/uv/) 依赖锁定文件。
 
 <!--en:2e4f21f8-->
 无需安装任何深度学习库，你就可以直接阅读 Jupyter Notebook 中预先计算好的输出；不过，若要运行和修改代码，则需要 Python、JupyterLab 以及你选定的框架。附带的 `uv` 锁定文件只需几条命令即可安装一套完整且经过测试的环境。
@@ -32,7 +32,7 @@
 在 Windows PowerShell 中，运行：
 
 <!--en:42b16734-->
-如果安装程序更新了 `PATH`，请重新打开一个终端窗口并验证 `uv` 是否可用：
+如果安装程序更新了 `PATH`，重新打开一个终端窗口并验证 `uv` 是否可用：
 
 <!--en:37e592a4-->
 本书的 Jupyter Notebook 环境面向 Python 3.12；如果你的机器上尚未安装 Python 3.12，`uv` 会自动下载并管理一个隔离的解释器。
@@ -41,7 +41,7 @@
 ## 下载并解压 Jupyter Notebook
 
 <!--en:10e19672-->
-从页面顶部的**记事本**菜单下载所选框架的压缩包并解压。例如，在 macOS 或 Linux 上，可以在下载目录中运行以下命令解压 PyTorch 压缩包：
+从页面顶部的**笔记本**菜单下载所选框架的压缩包并解压。例如，在 macOS 或 Linux 上，可以在下载目录中运行以下命令解压 PyTorch 压缩包：
 
 <!--en:94faaf8b-->
 在 Windows 上，可以使用文件资源管理器或 PowerShell 解压 `.zip` 压缩包。后续所有命令均需在解压后的文件夹内运行，该文件夹包含 `pyproject.toml`、`d2l/` 包源码以及 `uv` 锁定文件。
@@ -50,31 +50,31 @@
 ## 配置 CPU 环境
 
 <!--en:3f68b305-->
-建议先配置 CPU 环境，以便快速验证安装。进入解压后的 Jupyter Notebook 目录，创建一个隔离的 Python 3.12 虚拟环境，并按锁定的 CPU 依赖文件进行同步：
+建议先配置 CPU 环境，以便快速验证安装。进入解压后的 Jupyter Notebook 目录，创建一个隔离的 Python 3.12 虚拟环境，并按锁定的 CPU 依赖文件同步依赖：
 
 <!--en:0ebc3709-->
-如果你在 Apple Silicon Mac 上使用 MXNet，请改为同步专用的 macOS 锁定文件：
+如果你在 Apple Silicon Mac 上使用 MXNet，改用专用的 macOS 锁定文件同步：
 
 <!--en:ea000e91-->
-在 Linux 上使用 MXNet 时，`pylock.cpu.toml` 会采用我们[维护的 MXNet 2.0 发布版本](https://github.com/smolix/mxnet/releases/tag/mxnet-2.0.0.zombie.1)所分发的 Linux `x86-64` wheel 包。请注意，MXNet 构建仅支持 Linux（`x86-64`）和 macOS（Apple Silicon）；在 Windows 上，请使用 PyTorch、JAX 或 TensorFlow，或在托管云环境中运行 Jupyter Notebook。对于 PyTorch、JAX 和 TensorFlow，`pylock.cpu.toml` 会自动为你的操作系统和硬件架构选择合适的软件包。
+在 Linux 上使用 MXNet 时，`pylock.cpu.toml` 会采用我们[维护的 MXNet 2.0 发布版本](https://github.com/smolix/mxnet/releases/tag/mxnet-2.0.0.zombie.1)所分发的 Linux `x86-64` wheel 包。注意，MXNet 构建仅支持 Linux（`x86-64`）和 macOS（Apple Silicon）；在 Windows 上，使用 PyTorch、JAX 或 TensorFlow，或在托管云环境中运行 Jupyter Notebook。对于 PyTorch、JAX 和 TensorFlow，`pylock.cpu.toml` 会自动为你的操作系统和硬件架构选择合适的软件包。
 
 <!--en:4d95a546-->
 环境同步完成后，启动 JupyterLab：
 
 <!--en:28f23ec3-->
-JupyterLab 通常会在默认浏览器中自动打开一个标签页；如果没有自动打开，请复制并粘贴终端中打印的本地 `http://localhost:...` 地址。传入 `--no-sync` 会告知 `uv` 直接在你刚刚用 `uv pip sync` 同步好的 CPU 或 GPU 环境中运行。
+JupyterLab 通常会在默认浏览器中自动打开一个标签页；如果没有自动打开，复制并粘贴终端中打印的本地 `http://localhost:...` 地址。传入 `--no-sync` 会告知 `uv` 直接在你刚刚用 `uv pip sync` 同步好的 CPU 或 GPU 环境中运行。
 
 <!--en:0c4d418d-->
-针对语言模型部分（:numref:`chap_lm_pretrained` 及之后），PyTorch 压缩包（`d2l-pytorch.zip`）还包含 `pylock.lm-cpu.toml` 和 `pylock.lm-gpu.toml`，它们在 PyTorch 之上额外加入了 Hugging Face `transformers`、`accelerate`、OpenAI 客户端以及检索和数据整理库。请将这些额外依赖放在单独的 `.venv-lm` 虚拟环境中，以保持主环境 `.venv` 轻量精简：
+针对语言模型部分（:numref:`chap_lm_pretrained` 及之后），PyTorch 压缩包（`d2l-pytorch.zip`）还包含 `pylock.lm-cpu.toml` 和 `pylock.lm-gpu.toml`，它们在 PyTorch 之上额外加入了 Hugging Face `transformers`、`accelerate`、OpenAI 客户端以及检索和数据整理库。建议将这些额外依赖放在单独的 `.venv-lm` 虚拟环境中，以保持主环境 `.venv` 轻量精简：
 
 <!--en:ecf475a5-->
 ## 配置 GPU 环境
 
 <!--en:48c6eb2f-->
-附带的 GPU 锁定文件复现了本书执行代码时所用的硬件加速环境，面向配备 NVIDIA GPU 的 Linux（`x86-64`）机器。安装 GPU 环境前，请先确认 NVIDIA 驱动程序已启用且可见：
+附带的 GPU 锁定文件复现了本书执行代码时所用的硬件加速环境，面向配备 NVIDIA GPU 的 Linux（`x86-64`）机器。安装 GPU 环境前，先确认 NVIDIA 驱动程序已启用且可见：
 
 <!--en:8c2464eb-->
-在解压后的 Jupyter Notebook 目录中，创建虚拟环境（如果尚未创建）并按 GPU 锁定文件进行同步：
+在解压后的 Jupyter Notebook 目录中，创建虚拟环境（如果尚未创建）并按 GPU 锁定文件同步依赖：
 
 <!--en:a65ba9af-->
 从 CPU 切换到 GPU 无需另建虚拟环境：在现有环境中运行 `uv pip sync pylock.gpu.toml` 即可干净地将 CPU 软件包替换为对应的 GPU 版本（同样，运行 `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-gpu.toml` 即可升级 PyTorch 压缩包中的语言模型环境）。GPU 锁定文件固定的加速软件栈如下：
@@ -92,7 +92,7 @@ JupyterLab 通常会在默认浏览器中自动打开一个标签页；如果没
 * **MXNet**：来自 `smolix/mxnet` 的维护版 CUDA 13.3 构建。
 
 <!--en:47e45ce5-->
-由于 GPU 软件栈取决于操作系统、内核驱动和 GPU 架构，锁定的依赖文件偶尔可能与具体机器的要求不符。如果 `pylock.gpu.toml` 与你的硬件或操作系统不匹配，请查阅 [PyTorch](https://pytorch.org/get-started/locally/)、[JAX](https://docs.jax.dev/en/latest/installation.html) 或 [TensorFlow](https://www.tensorflow.org/install/pip) 的官方安装指南。你随时可以先用 CPU 锁定文件学习前面的章节，待进入后文计算量更大的章节时，再切换到托管笔记本（见 :numref:`sec_hosted_notebooks`）或云端 GPU 实例（见 :numref:`sec_cloud_instances`）。
+由于 GPU 软件栈取决于操作系统、内核驱动和 GPU 架构，锁定的依赖文件偶尔可能与具体机器的要求不符。如果 `pylock.gpu.toml` 与你的硬件或操作系统不匹配，可查阅 [PyTorch](https://pytorch.org/get-started/locally/)、[JAX](https://docs.jax.dev/en/latest/installation.html) 或 [TensorFlow](https://www.tensorflow.org/install/pip) 的官方安装指南。你随时可以先用 CPU 锁定文件学习前面的章节，待进入后文计算量更大的章节时，再切换到托管笔记本（见 :numref:`sec_hosted_notebooks`）或云端 GPU 实例（见 :numref:`sec_cloud_instances`）。
 
 <!--en:707e075f-->
 ## 验证安装
@@ -122,7 +122,7 @@ JupyterLab 通常会在默认浏览器中自动打开一个标签页；如果没
 这里的 `torch` 是 PyTorch 的核心包。其 `nn` 模块以有状态类的形式提供神经网络层和损失函数，而 `F`（`torch.nn.functional`）则以无状态函数的形式提供相应运算，例如 `F.relu` 和 `F.cross_entropy`。
 
 <!--en:f0b6ed27-->
-这里的 `jax` 提供函数变换（如 `jax.grad` 和 `jax.jit`）与显式伪随机数生成器（PRNG）密钥管理，而 `jnp` 则提供支持加速器且兼容 NumPy 的数组接口。我们使用 Flax 的 `nnx` 模块构建神经网络层与模型，并使用 `optax` 提供的优化器和调度器进行训练。
+这里的 `jax` 提供函数变换（如 `jax.grad` 和 `jax.jit`）与显式伪随机数生成器（PRNG）密钥管理，而 `jnp` 则提供支持加速器且兼容 NumPy 的数组接口。我们使用 Flax 的 `nnx` 模块构建神经网络层与模型，并使用 `optax` 提供的优化器和调度器训练模型。
 
 <!--en:037884d1-->
 这里按惯例将 TensorFlow 以别名 `tf` 导入，其高层神经网络层和模型抽象位于 `tf.keras` 中。

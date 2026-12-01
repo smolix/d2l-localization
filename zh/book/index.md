@@ -86,7 +86,7 @@ pagetitle: "动手学深度学习"
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">在线阅读</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">下载 PDF</a></p>
 
 <!--en:1f760e42-->
-  <p class="d2l-also">另外还有两部分正处于过渡阶段。<a href="chapter_image-models/index.html">图像模型</a>（第 32 章，沿用自第一版的计算机视觉章节）计划进行全面重写与扩充。同时，<a href="chapter_attic/index.html">历史归档</a>（第 40–44 章：高斯过程、超参数优化与推荐系统）保留了尚未针对第二版更新的第一版章节。</p>
+  <p class="d2l-also">另外还有两部分正处于过渡阶段。<a href="chapter_image-models/index.html">图像模型</a>（第 32 章，沿用自第一版的计算机视觉章节）计划全面重写与扩充。同时，<a href="chapter_attic/index.html">历史归档</a>（第 40–44 章：高斯过程、超参数优化与推荐系统）保留了尚未针对第二版更新的第一版章节。</p>
 
 <!--en:0a2e274a-->
   <h2>立即体验一节</h2>
@@ -155,7 +155,7 @@ pagetitle: "动手学深度学习"
         <li><strong>与时俱进、全面验证的代码</strong>：每一份笔记本都在最新框架版本上运行，且同一章节支持的各个框架均经过验证，在同一基准上达到相当的表现。</li>
 
 <!--en:72311b8e-->
-        <li><strong>社区驱动的全面打磨</strong>：已处理积压的 GitHub issue、pull request 和论坛错误报告，并对代码、行文、实验和公式进行了端到端的一致性核查。</li>
+        <li><strong>社区驱动的全面打磨</strong>：已处理积压的 GitHub issue、pull request 和论坛错误报告，并对代码、行文、实验和公式完成了端到端的一致性核查。</li>
 
 <!--en:d422d4fb-->
       <h3>仍在持续建设</h3>

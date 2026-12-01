@@ -53,7 +53,7 @@
 如何选择初始权重方差 $\tau^2$，使每层倍率都等于 $1$？考虑含 $n_{\textrm{in}}$ 个输入（层的*扇入*，fan-in）和 $n_{\textrm{out}}$ 个输出（*扇出*，fan-out）的线性层 $o_j = \sum_{i=1}^{n_{\textrm{in}}} x_i w_{ij}$，其中权重 $w_{ij}$ 独立同分布且均值为 $0$、方差为 $\tau^2$，输入 $x_i$ 不相关且均值为 $0$、方差为 $\gamma^2$。在前向传播中，$\mathbb{E}[o_j] = 0$，且
 
 <!--en:e5af2726-->
-跨层保持前向方差需要 $n_{\textrm{in}}\tau^2 = 1$；由单位斜率下的 :eqref:`eq_grad-factor`，保持反向梯度方差需要 $n_{\textrm{out}}\tau^2 = 1$。当 $n_{\textrm{in}} \neq n_{\textrm{out}}$ 时，*Xavier 初始化*（亦称 *Glorot 初始化* :cite:`Glorot.Bengio.2010`）取两者的平均：
+跨层保持前向方差需要 $n_{\textrm{in}}\tau^2 = 1$；由单位斜率下的 :eqref:`eq_grad-factor`，保持反向梯度方差需要 $n_{\textrm{out}}\tau^2 = 1$。当 $n_{\textrm{in}} \neq n_{\textrm{out}}$ 时，*Xavier 初始化*（又称 *Glorot 初始化* :cite:`Glorot.Bengio.2010`）取两者的平均：
 
 <!--en:ef2affa7-->
 即从 $\mathcal{N}\!\left(0, \frac{2}{n_{\textrm{in}} + n_{\textrm{out}}}\right)$ 或方差匹配的均匀分布 $U\!\left(-\sqrt{\frac{6}{n_{\textrm{in}} + n_{\textrm{out}}}},\, \sqrt{\frac{6}{n_{\textrm{in}} + n_{\textrm{out}}}}\right)$ 中采样权重。Xavier 初始化是线性层以及零中心单位斜率激活函数（如 $\tanh$）的标准选择。
@@ -68,7 +68,7 @@
 因此，要使 $v^{(k)} = v^{(k-1)}$ 随深度保持不变，必须将方差加倍：
 
 <!--en:edd302ce-->
-这就是 *He 初始化*（亦称 *Kaiming 初始化* :cite:`He.Zhang.Ren.ea.2015`），是 ReLU 网络的默认方案（注意，除非显式指定 He 初始化，否则框架标准线性层往往默认使用 $1/(3n_{\textrm{in}})$、$1/n_{\textrm{in}}$ 或 Xavier）。
+这就是 *He 初始化*（又称 *Kaiming 初始化* :cite:`He.Zhang.Ren.ea.2015`），是 ReLU 网络的默认方案（注意，除非显式指定 He 初始化，否则框架标准线性层往往默认使用 $1/(3n_{\textrm{in}})$、$1/n_{\textrm{in}}$ 或 Xavier）。
 
 <!--en:982ea333-->
 ### 跨深度的激活值、梯度与训练

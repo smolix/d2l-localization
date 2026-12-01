@@ -125,7 +125,7 @@
 * $\langle \mathbf{x}, \mathbf{y} \rangle$：向量 $\mathbf{x}$ 与 $\mathbf{y}$ 的内积（点积），也写作 $\mathbf{x}^\top \mathbf{y}$
 
 <!--en:cc0f7397-->
-* $\odot$：哈达玛（按元素）积
+* $\odot$：Hadamard（按元素）积
 
 <!--en:2e0e7e5c-->
 * $[\cdot, \cdot]$：向量或矩阵的连结
@@ -140,7 +140,7 @@
 * $\|\mathbf{X}\|_2$：矩阵 $\mathbf{X}$ 的谱范数（算子范数），等于其最大奇异值
 
 <!--en:59374292-->
-* $\|\mathbf{X}\|_F$：矩阵 $\mathbf{X}$ 的弗罗贝尼乌斯（Frobenius）范数，等于其所有元素的 $\ell_2$ 范数
+* $\|\mathbf{X}\|_F$：矩阵 $\mathbf{X}$ 的Frobenius 范数，等于其所有元素的 $\ell_2$ 范数
 
 <!--en:c08cca10-->
 * $\|\mathbf{X}\|_*$：矩阵 $\mathbf{X}$ 的核范数（迹范数），等于其所有奇异值之和
@@ -416,7 +416,7 @@
 * $z$、$G$：潜在噪声变量与生成器网络，生成样本 $x' = G(z)$
 
 <!--en:36103bee-->
-* $D$：评论器（或判别器）输出的真实度 logit，使得 $\sigma(D(x))$ 表示样本 $x$ 为真实的估计概率
+* $D$：评判器（或判别器）输出的真实度 logit，使得 $\sigma(D(x))$ 表示样本 $x$ 为真实的估计概率
 
 <!--en:08d42f7f-->
 * $V$：极小极大对数损失博弈的价值函数
@@ -431,7 +431,7 @@
 * $f$、$D_f$：某散度函数及其 $f$-散度
 
 <!--en:2d61659e-->
-* $\Phi$、$d_{\mathrm{Rp}}$：配对（相对论）目标函数及其在最优评论器处的取值
+* $\Phi$、$d_{\mathrm{Rp}}$：配对（相对论）目标函数及其在最优评判器处的取值
 
 <!--en:f0ad3ecb-->
 * $\gamma$、$R_1$、$R_2$：梯度惩罚权重，以及分别在真实数据（$R_1$）和生成样本（$R_2$）上计算的零中心梯度惩罚
@@ -464,7 +464,7 @@
 * $\lambda_t = \log(\alpha_t^2 / \sigma_t^2)$：对数信噪比（log-SNR），从干净数据（$t=0$）处的 $+\infty$ 单调递减至纯噪声（$t=1$）处的 $-\infty$
 
 <!--en:83b101f7-->
-* $p_t$、$\nabla \log p_t$：时间 $t$ 处 $\mathbf{x}_t$ 的边缘密度及其得分函数
+* $p_t$、$\nabla \log p_t$：时间 $t$ 处 $\mathbf{x}_t$ 的边缘密度及其分数函数
 
 <!--en:871a4b2a-->
 * $\hat{\mathbf{x}}_0$、$\hat{\boldsymbol{\epsilon}}$：去噪网络预测的后验期望 $\mathbb{E}[\mathbf{x}_0 \mid \mathbf{x}_t]$ 与 $\mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{x}_t]$

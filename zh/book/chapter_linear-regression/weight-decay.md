@@ -226,7 +226,7 @@ Keras 优化器接受 `weight_decay` 参数，在每次更新前将每个变量�
 <!--en:45bb8ce5-->
 1. **收缩与惩罚**。权重衰减既可以在梯度步之前收缩权重，也可以在损失 $L$ 中加入 $\frac{\lambda}{2}\|\mathbf{w}\|^2$。
     1. 证明更新 $\mathbf{w} \leftarrow (1-\eta\lambda)\mathbf{w} - \eta\nabla L$ 与对带惩罚损失 $L + \frac{\lambda}{2}\|\mathbf{w}\|^2$ 做一步梯度下降完全等价。
-    1. 假设在更新前，梯度按坐标乘以固定常数 $a_j > 0$ 进行缩放。先收缩再更新得到下方第一个式子，按带惩罚梯度更新得到第二个式子：
+    1. 假设在更新前，梯度按坐标乘以固定常数 $a_j > 0$ 缩放。先收缩再更新得到下方第一个式子，按带惩罚梯度更新得到第二个式子：
 
        $$w_j \leftarrow (1-\eta\lambda)\, w_j - \eta a_j \,\partial_{w_j} L
        \qquad \textrm{and} \qquad
@@ -401,7 +401,7 @@ Keras 优化器接受 `weight_decay` 参数，在每次更新前将每个变量�
 [误差分布在何处]{.kicker}
 
 <!--en:6a2c0ce3-->
-- **选择性去噪**：约 $k \approx 55$ 个特征值低于 $\lambda = 1/3$（$\operatorname{df} \approx 127$）；开启 $\lambda = 1/3$ 后，这些噪声方向上的平方误差缩小 $2\times$–$6\times$。
+- **选择性去噪**：约 $k \approx 55$ 个特征值低于 $\lambda = 1/3$（$\operatorname{df} \approx 127$）；开启 $\lambda = 1/3$ 后，这些噪声方向上的平方误差降幅达 $2\times$–$6\times$。
 
 <!--en:3f1b23b9-->
 ::: {.slide title="无正则化 SGD 为何过早见顶：早停"}
