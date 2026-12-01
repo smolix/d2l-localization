@@ -1,0 +1,22 @@
+# Notes on chapter_attention/positional-information.md#u01 (codex gpt-6.2-astra (low))
+
+- 81c8f7a4, 04bc160b: «Orden» se refiere al orden de las palabras. Una coincidencia con la entrada «order (tensor)» sería un falso positivo. Las dos citas conservan las mismas tres palabras.
+- 7794bbee, 0a33d6a6: El original llama «predecesoras» a las posiciones visibles. La máscara causal incluye la posición actual y, en la diapositiva, la media se pondera con los pesos de atención.
+- 5fdb4a90, 220abbf2: La forma canónica real de una matriz ortogonal también admite bloques unidimensionales de signo. La descomposición exclusivamente en rotaciones planas se atribuye a la construcción de RoPE.
+- 1e186a78, a448c398, a32739ea, 5b455e43, 97ca71f3, f7b00ff2, 2fe4c0bc, 463de279: «Head» designa una cabeza de atención. Una exigencia de «cabezal» por las entradas de clasificación o detección sería un falso positivo. En 02e9aeb1, «output head» sí designa el cabezal de salida.
+- bc8f79b0: La implementación cambia la representación de entrada y puede cambiar los logits. El factor deja intactos los pesos compartidos de la proyección de salida. La distribución indicada corresponde a la inicialización de los embeddings.
+- 9d0ab10b, cd2e6a1f, b7f585cf: «Baseline» designa el modelo de referencia de bigramas. Una exigencia de «nivel de referencia» sería un falso positivo.
+- 7a33f43c, 2fe4c0bc: El código excluye claves desde la distancia 128 inclusive, tal como indica la desigualdad. La expresión inglesa «beyond 128» oscurece la inclusión del límite. El peso $0.000$ se muestra redondeado a tres decimales.
+- 16186e4c, 5704506c, 6d49bda8: El experimento aplica un factor solo a los pares lentos. El cambio de base según la fórmula del NTK modifica todas las frecuencias salvo la primera. YaRN también combina tratamientos en una zona intermedia.
+- 5b455e43: El código compara la salida original permutada con la salida de la entrada permutada. La coincidencia se comprueba después de alinear el orden.
+- 220abbf2: «Generator» se usa en el sentido de teoría de grupos. Una coincidencia con el generador de Python o de muestras sintéticas sería un falso positivo.
+- a2f437e0: El código calcula los ángulos, sus senos y sus cosenos en `float32`. La conversión a `x.dtype` se aplica a las tablas de senos y cosenos.
+- 60825335: El código de la comparación sinusoidal aditiva mide el cambio máximo solo para el desplazamiento de 17. Los otros desplazamientos pertenecen a la comprobación de RoPE.
+- f8f859e3: La igualdad de logits para el prefijo se cumple en los cinco esquemas de TinyCharLM evaluados aquí. Además de la máscara causal, el cálculo de la señal posicional en esas posiciones es independiente de la longitud total.
+- 92dc3930: Completar una vuelta en posiciones discretas garantiza un ángulo cercano, módulo $2\pi$. El ejercicio de interpolación posicional precisa la tolerancia angular.
+- d280c1fc: El código aplica el factor a todos los ángulos de los pares lentos, incluidos los que quedan fuera de la distribución de entrenamiento.
+- 6d49bda8: «Ramp» designa una transición de interpolación. Una coincidencia con la entrada de intensidad de imagen sería un falso positivo.
+- 88789151: La expresión de la base se redondea a 41 829. La fórmula protegida conserva el valor 41 826 del original, pendiente de corrección en la fuente.
+- 5339050d, 588907e2. El original presenta el mismo resultado como «Theorem» en la diapositiva y «Proposition» en el texto. Se conservan los dos rótulos para que el editor pueda conciliar la fuente.
+- 7a33f43c. La comparación con `WindowedALiBi` mide el efecto de excluir claves lejanas sobre la perplejidad. La versión anterior atribuía el resultado a una mejora de la media ponderada.
+- e797bed4. La caída de perplejidad de aproximadamente 27 a 9 corresponde al cambio de escala selectivo del experimento. YaRN aparece como método relacionado de ampliación del contexto.

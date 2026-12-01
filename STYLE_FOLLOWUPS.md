@@ -1,6 +1,6 @@
 # Style-guide follow-ups (2026-11-26)
 
-Settings, string overrides, checker/build code and glossary corrections proposed by the Fable-written style guides (`<code>/style.md`). None is applied yet. Each guide's final sections hold the details and the questions for a native reviewer.
+Settings, string overrides, checker/build code and glossary corrections proposed by the Fable-written style guides (`<code>/style.md`). The language entries record implementation status. Each guide's final sections hold the details and the questions for a native reviewer.
 
 ## ja (ja/style.md; reviewed by a native speaker, PR #2, 2026-11-27)
 - languages.yml ja: translator gemini-4-carbon (done). No check/typography settings needed.
@@ -21,12 +21,12 @@ Settings, string overrides, checker/build code and glossary corrections proposed
 - Decisions to flag: decimal point (vs Brazilian comma); article+contraction before :numref: (na Seção) — departs from all 3 test translators; loans not italic; SGD masculine.
 - Glossary: strided-convolution → convolução com stride; new: exploitation (explotação), patch, deep/machine learning, built-in/entry/edge.
 - NOTE: evals/pt-conv-layer/answers-sol, -astra, -terra appeared (Alex's own runs) — never touch/commit.
-## es (es/style.md, 704 lines; 13 to-confirm)
-- languages.yml es: check {thousands: space}; typography {nbsp: true}.
+## es (es/style.md, author decisions of 2026-11-30)
+- Spanish prose uses a decimal point, spaced thousands and a space before `%`. The number checker and no-break typography settings are active in `languages.yml`.
 - es/strings.yml: pdf.lang "es"; quarto.callout-tip-title "Consejo"; optional lower-case in-text crossref prefixes (after build test).
-- New code: nbsp for multi-letter abbreviations (p. ej., EE. UU., n.º); babel-spanish PDF options (decimal point in math, lím/máx, "Cuadro" for tables) — untested; optional ¿ check; optional article-before-ref check.
-- Decisions to flag: usted (2 of 3 translators chose tú); decimal point; article before refs (la Sección) — departs from German no-article ruling and all 3 translators; loans roman not italic.
-- Glossary: transformador→Transformer; incrustación compounds→embedding; agrupación→pooling; coma flotante→punto flotante; temperatura de softmax→temperatura; drop alt coste; add elemento, parche, aprendizaje profundo, posentrenamiento.
+- New code: nbsp for multi-letter abbreviations (p. ej., EE. UU., n.º); babel-spanish PDF options (decimal point in math, lím/máx, "Cuadro" for tables) — untested; optional ¿ check; optional article check for numbered references, exempting title-only front matter.
+- The author confirmed the articles for numbered references and the capital after a bold lead-in. Lowercase reference prefixes remain an optional build experiment. The other editorial rulings are in [§11](es/style.md#11-author-decisions-2026-11-30).
+- The initial glossary corrections are recorded in [the Spanish change log](glossary/notes/es-style-guide-corrections.md). The merged terminology includes all 14 previously unresolved entries and the additional Spanish style-guide terms. Published examples are in [the Spanish usage review](glossary/review/es-usage-2026-11-30.md).
 - evals/es-conv-layer also has answers-astra/-sol/-terra (Alex's).
 ## ko (ko/style.md, 584 lines; 15 to-confirm, 12 glossary rows)
 - languages.yml ko: none.

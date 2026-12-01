@@ -136,7 +136,9 @@ attribute list unchanged.
 Inline code stays English even when it reads like a word (`` `loss` ``). Code,
 display equations and slide placeholders are never in the unit; read them in
 the English page in CONTEXT. Keep `0.5` as written unless `style.md` says
-otherwise for prose numbers.
+otherwise for prose numbers. In Spanish prose write `92.3 %` for English
+`92.3%`. The space is Spanish typography. Copy percentages inside math,
+code and markup attributes exactly.
 
 A reference into a chapter your language does not translate yet (the
 translation scope, DESIGN.md section 13) is copied like any other: the build

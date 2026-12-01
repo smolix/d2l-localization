@@ -1,0 +1,10 @@
+# Notes on chapter_reinforcement-learning/optimal-control.md#u04 (codex gpt-6.2-astra (low))
+
+- 74c7b621: Las decisiones de página recogen «recurrencia de Riccati» y «recursión de Riccati» para «Riccati recursion». Se aplicó «recursión de Riccati hacia atrás», la decisión específica para «backward Riccati recursion», que también coincide con la diapositiva de resumen.
+- feed7733: Se adelantaron los vectores de ruido a la referencia de la ecuación para expresar en voz activa que perturban la dinámica. Se conservaron la referencia y todas las fórmulas.
+- 36b5f72e: El original asigna un vector nulo «a la primera coordenada» y también especifica una matriz de entrada cuya segunda componente vale uno. Se conservan ambas fórmulas y se interpreta el vector nulo como una variante. Para la ejecución se eligió el sistema con la matriz de entrada dada explícitamente. En ambos casos la primera coordenada inestable es incontrolable. Conviene que el original precise qué matriz usar.
+- 36b5f72e: «Estado objetivo» traduce «target state» en control. Una comprobación que exija «valor objetivo» aplicaría por error la entrada de aprendizaje supervisado.
+- 62e380fc: «Tiny initial kick» se interpreta como un impulso breve, pues el par inicial indicado alcanza el máximo permitido. La traducción conserva la afirmación de monotonía sin añadir convergencia a cero.
+- 3ae20b74: La identidad exacta con el control de horizonte infinito corresponde al LQR lineal sin saturación. El borrador explicita que se trata del modelo lineal. Para el péndulo no lineal, la cota angular por sí sola tampoco garantiza que el par permanezca dentro de sus límites, pues el control depende de la velocidad angular.
+- b2493278: El original llama vectores a ambas cantidades de primer orden. Se conserva la distinción del borrador entre el vector de estado y el escalar $q_{v,t}$, ya que `ilqr_swingup` tiene una sola entrada de control.
+- 74c7b621 — Se usa «cuenca de captura directa» para la estabilización local cerca de la vertical superior, donde el par disponible delimita los estados desde los que se puede estabilizar el péndulo sin otra oscilación.

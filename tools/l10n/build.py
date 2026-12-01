@@ -27,7 +27,7 @@ from pathlib import Path
 
 import yaml
 
-from . import config, labels, rtl, scope as scopes, tfile, xref
+from . import config, labels, landing, rtl, scope as scopes, tfile, xref
 from .pseudo import L as PL, R as PR
 from .protect import nbsp
 from .segment import reconstruct
@@ -62,6 +62,8 @@ def translated_pages(lang, rev: str, stale: str = 'english', scope=None) -> dict
         if (lang.raw.get('typography') or {}).get('nbsp'):
             tr = {a: nbsp(t) for a, t in tr.items()}
         out[rel] = reconstruct(blocks, tr)
+        if rel == 'index.md':
+            out[rel] = landing.localize(out[rel], scopes.ui_strings(lang))
     return out
 
 
@@ -452,6 +454,14 @@ def setup_labels(lang, wt: Path) -> dict | None:
     flat = (scopes._flatten(yaml.safe_load(path.read_text(encoding='utf-8')) or {})
             if path.exists() else {})
     flat.setdefault('code', lang.code)
+    if flat.get('pdf.lang') == 'es':
+        # babel-spanish accents \lim, \max and \min by default. The full and
+        # per-part PDFs both inherit this worktree preamble.
+        preamble = wt / 'static' / 'd2l-preamble.tex'
+        operators = r'\AtBeginDocument{\ifdefined\unaccentedoperators\unaccentedoperators\fi}'
+        text = preamble.read_text(encoding='utf-8')
+        if operators not in text:
+            preamble.write_text(text.rstrip('\n') + '\n\n' + operators + '\n', encoding='utf-8')
     cfg = None if native_labels(wt) else labels.settings(
         flat, labels.quarto_language_dir(wt))
     if not cfg:

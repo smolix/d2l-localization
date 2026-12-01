@@ -1,0 +1,11 @@
+# Notes on chapter_transformers/vision-transformer.md#u02 (codex gpt-6.2-astra (low))
+
+- a0fe5dc4: Falso positivo del glosario. En «codificador bidireccional del Transformer», el adjetivo «bidireccional» modifica a «codificador» e interrumpe la coincidencia literal con «codificador del Transformer».
+- dd9df7c7: Las 36 filas que se permutan corresponden a los parches. La tabla completa de `model.pos_embedding` incluye además la posición del token `<cls>`, que el código excluye antes de llamar a `grid_similarity`.
+- dd9df7c7: `grid_similarity` devuelve una media por distancia. El original deja abierto si para las distancias $\ge 4$ se deben promediar esas medias o agrupar todos los pares antes de calcular la media.
+- 676e510d: La afirmación del original sobre la traslación de los mapas de características requiere salvedades. Con un stride acumulado mayor que uno, el desplazamiento exacto en la cuadrícula del mapa solo se obtiene para traslaciones alineadas con ese stride y fuera de los efectos de borde.
+a0fe5dc4 — «Codificador del Transformer» aparece ahora como término continuo y se conserva el carácter bidireccional de la atención. Se puede retirar la nota previa sobre la coincidencia literal.
+chapter_transformers/gpt.md — Cambiar «La receta moderna» por «La configuración moderna» y «La receta arquitectónica de los LLM modernos con pesos abiertos» por «La configuración moderna de los LLM de pesos abiertos». «Receta de entrenamiento (`LMOptimizer`)» conserva el término que corresponde al procedimiento de entrenamiento.
+chapter_transformers/transformer-block.md — Para «One Configurable TransformerBlock & Parameter Census», usar «Un TransformerBlock configurable y el recuento de sus parámetros». «Recuento de parámetros» designa el cálculo y coincide con el rótulo de las leyes de escalado.
+chapter_transformers/vision-transformer.md — Para «The Role of Spatial Position and Learned 2D Grid Topology», usar «El papel de la posición espacial y de la topología aprendida de la cuadrícula 2D». El original presenta la topología como resultado del aprendizaje.
+chapter_transformers/moe.md — Para «Expert Configurations of Frontier Open-Weights MoEs», usar «Configuraciones de expertos en modelos MoE de vanguardia y de pesos abiertos».

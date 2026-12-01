@@ -1,0 +1,7 @@
+# Notes on chapter_linear-regression/generalization.md#u02 (codex gpt-6.2-astra (medium))
+
+- 77649078: El original afirma que todo punto de validación cercano a un extremo queda fuera del intervalo de entrenamiento. Esto depende de los puntos de cada ronda, por lo que se conserva «pueden quedar fuera». En este bloque, «edges» designa los extremos de un intervalo.
+- c66f09e5: Los cinco errores estándar se refieren a la fluctuación de la pérdida media de validación para el modelo ya ajustado. La respuesta expresa la conclusión respecto a esa fuente de variación.
+- a221614a, cef60fdd: El recuento de 19 ajustes supone que la identidad se aplica a todos los grados. En grado 19, con 20 entradas distintas, la matriz de diseño es cuadrada e invertible y la matriz de proyección es la identidad. El cociente para cada residuo es 0/0. La respuesta señala la excepción. Para conservar el recuento previsto, el original podría usar 19 grados del 0 al 18 y especificarlos en la pregunta. Las cifras adicionales del bloque cef60fdd identifican el caso singular.
+37bff4b9, 6198c14f: La afirmación general sobre el cálculo de todos los residuos a partir de un único ajuste requiere la misma condición que se explicita en cef60fdd. Conviene precisarla en el original cuando se presenta la identidad por primera vez.
+ccb0de51: La aproximación de la varianza por σ²p/n solo da un valor mucho mayor que σ² si p es mucho mayor que n. En el ejemplo de grado 19 con 20 puntos, p y n son iguales si se cuenta el término constante. Conviene revisar la expresión matemática del original.

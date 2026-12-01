@@ -1,0 +1,21 @@
+# Notes on chapter_optimization/gd.md#u01 (codex gpt-6.2-astra (low))
+
+- 03ac74cf: Falso positivo de «convergence → convergencia». «Se alcanza el umbral» expresa aquí la llegada al criterio de convergencia del $1\%$ definido en el bloque anterior.
+- 15c7183b: Se explicita que la dependencia exclusiva del número de condición supone la tasa constante óptima que se deduce a continuación. Con una tasa estable arbitraria, el ritmo también depende de la tasa elegida.
+- ee1ae004: Se circunscribe la limitación a una tasa escalar constante, que es el caso analizado. El argumento no abarca programaciones de la tasa de aprendizaje.
+- 4f246c5d: El extremo y el punto de inflexión son ejemplos. Un punto crítico degenerado también puede ser un punto de silla, y las derivadas de orden superior no siempre bastan para clasificar un punto de una función suave.
+- a7df9d17: Se precisa «no degenerado» porque un mínimo local puede tener valores propios nulos. La estimación $2^{-d}$ presupone signos independientes y equiprobables. El ejercicio respalda la analogía con matrices aleatorias simétricas, pero no establece un umbral de pérdida ni simetría espectral para hessianas de redes neuronales.
+- 7a9b13c5: Se aclara que el tiempo crece de forma logarítmica cuando disminuye $\delta$ y que la proporcionalidad inversa corresponde a la aproximación. La afirmación probabilística del original presupone una inicialización con densidad y las condiciones sobre la tasa de aprendizaje del resultado citado.
+- 88102d7b: En el ejemplo se satura la función de activación y su derivada se acerca a cero. El original atribuye la saturación a la derivada.
+- 756fffb4: El ejemplo de no convexidad requiere un caso en que la media tenga mayor pérdida. El recuento de $d!$ vectores distintos presupone que las permutaciones producen parámetros distintos, como especifica el ejercicio.
+- 3558836f: Los factores son constantes. El cambio de signo y la aproximación monótona a cero describen las coordenadas respectivas.
+- e9e5fc20: El código admite una distancia igual al 1 % de la inicial. La ecuación iguala las magnitudes de los factores de contracción para hallar el paso óptimo.
+- 9dcbfe02: Las coordenadas alcanzan el umbral del 1 %. Los factores multiplicativos conservan su magnitud.
+- 018a23dd: El factor multiplica la componente del error en la dirección de cada vector propio. Los vectores propios de la hessiana son fijos.
+- 694c6396: La simetría de los signos por sí sola no justifica la estimación $\sim 2^{-d}$. Se hace explícita la independencia aproximada que requiere la heurística.
+- f6b484df: Se conserva la condición «desde un punto no crítico» del texto principal. En un punto crítico, el paso es nulo y la función no disminuye estrictamente.
+- 7cc06f81: El factor se obtiene al linealizar el paso cerca del mínimo. La inestabilidad lineal implica repulsión local de los puntos desplazados, sin determinar su destino una vez que salen del entorno.
+- b20f8be8: Falso positivo de «convergence → convergencia». El verbo «converge al» expresa el mismo concepto que el sustantivo inglés. La convergencia al mínimo plano se refiere a la trayectoria del ejemplo, que empieza en $x = 10$.
+- c74a46d7: El paso exactamente opuesto al gradiente corresponde al descenso de gradiente básico. El momentum incorpora gradientes anteriores y el precondicionamiento puede cambiar la dirección del paso.
+- 7a9b13c5 y f614500b: Se expresa la conclusión probabilística en función de la variedad estable y se explicitan las condiciones sobre la tasa y la distribución inicial. Cerca de un punto de silla no cuadrático, la variedad estable puede ser curva.
+- 7a9b13c5 y 70cc3e66: El ruido de minilote puede sacar al iterado de la cresta si introduce una componente en una dirección inestable.

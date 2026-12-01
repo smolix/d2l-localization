@@ -1,0 +1,8 @@
+# Notes on chapter_optimization/sgd.md#u02 (codex gpt-6.2-astra (low))
+
+73a77c60: La convergencia a la bola de ruido se refiere al régimen estacionario de las fluctuaciones. La dependencia exclusiva del cociente entre la tasa de aprendizaje y el tamaño del lote corresponde a la aproximación de pasos pequeños. La condición para que se anule el exceso de pérdida en la fórmula es que todos los gradientes por ejemplo se anulen en el óptimo. La interpolación es un caso que cumple esa condición.
+7a1d1555: «Unidimensional» conserva el significado de «1D». Si el verificador señala la ausencia del dígito 1, es un falso positivo. «Schedule» se refiere aquí al programa de la tasa de aprendizaje.
+f290484c: Si el glosario señala «Extraiga» para «Draw», es un falso positivo. Aquí «draw» es el verbo de muestreo. La entrada «realización aleatoria» corresponde al sustantivo.
+9477e62a: Las decisiones de la página registran «regla de escala lineal» y «escalado lineal» para el mismo sentido. Se conserva «escalado lineal» en el ejercicio, en paralelo con «escalado por raíz cuadrada». «Size» se refiere al tamaño del lote.
+9477e62a: La expresión de la varianza estacionaria es exacta para el modelo cuadrático con ruido aditivo de varianza constante. En la regresión con minilotes también fluctúa la hessiana de cada minilote, por lo que la suma de las contribuciones predice el exceso de pérdida observado.
+- `73a77c60` conserva la precisión matemática de la traducción. Para una tasa positiva y un tamaño de lote finito, la fórmula aproximada da cero cuando la covarianza del gradiente se anula en el óptimo. La interpolación satisface esa condición en el contexto de la sección. El inglés la presenta como necesaria.

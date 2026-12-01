@@ -1,0 +1,21 @@
+# Notes on chapter_optimization/sgd.md#u01 (codex gpt-6.2-astra (low))
+
+- 130b7049, fc91a634: La dependencia inversa de la curvatura y la reducción a la mitad de la varianza son aproximaciones para pasos pequeños. La fórmula exacta incluye el factor $(2 - \eta\lambda)$ en el denominador.
+- 0ee29bdd, 6c3053f2: Las proporcionalidades del original se refieren a la varianza de las coordenadas. El radio característico varía con la raíz cuadrada de esa varianza.
+- 7feea5a7, 9ac2de5a, d8e155e8: La invariancia a cociente fijo y la equivalencia entre duplicar el lote y reducir a la mitad la tasa de aprendizaje corresponden a la aproximación de paso pequeño. La fórmula exacta conserva una dependencia adicional de la tasa. En d8e155e8 se presentan las dos operaciones como alternativas equivalentes, tal como requiere la fórmula.
+- 70bea9ba: Falso positivo del glosario para «batch sizes». «Los cuatro tamaños de lote» es la pluralización natural cuando se comparan cuatro valores.
+- 3d53bde8: Falso positivo del glosario para «batch size». «Cualquier tamaño de lote» emplea el sustantivo sin artículo en una construcción genérica.
+- 3d53bde8, bc88d1be: El original llama denominador al factor con exponente $-1$. Aumenta el factor inverso y disminuye el denominador.
+- 3d53bde8: El original afirma que la curva es exactamente la misma. La comparación de la última época en bc88d1be da $0.248$ frente a $0.246$, por lo que se tradujo como una coincidencia aproximada.
+- d2043201: El código añade el ruido a las componentes del gradiente. La traducción especifica dónde se añade y llama «magnitud del gradiente» a la norma de la primera fase.
+- 48aa7909: La magnitud que se reduce aproximadamente a la mitad es la varianza en cada dirección. El radio característico varía con la raíz cuadrada de esa varianza.
+- fc1a40a4, fb727913: La tasa $O(1/t)$ requiere una condición sobre la constante. El texto principal da $c > 1/(2\lambda_{\min})$. Las dos condiciones de Robbins-Monro por sí solas no garantizan esa tasa.
+- 50224b03: La curvatura se cancela exactamente al sustituir la expresión aproximada de la varianza. Se conserva el signo de igualdad del original y se identifica la aproximación en la frase.
+- 6dc0a6f1: La fórmula de la diapositiva da una aproximación del exceso de pérdida. El decaimiento de la tasa se requiere para eliminar ese exceso en el régimen limitado por el ruido.
+- ac1fa555: Falso positivo del glosario para «slice». El original usa un verbo que describe cómo se forman los minilotes disjuntos. «Los agrupan» conserva ese sentido, mientras que «rebanada» designa una porción como sustantivo.
+- ac28137c: El paso de tamaño $\eta$ se aplica a todo el minilote de esta comparación. Ambas opciones procesan el mismo número de ejemplos y sus factores de contracción coinciden de forma aproximada.
+- e619d524: El cociente de veinte corresponde a las varianzas. El cociente entre las desviaciones estándar sería la raíz cuadrada de ese factor.
+- c779ed4a: Las relaciones de escala y el factor de reducción de la desviación estándar son exactos con reemplazo. Sin reemplazo, la corrección por población finita puede ser importante cuando el lote representa una parte considerable de la población.
+- 0ee29bdd, 7feea5a7, b85b14de y 1bb7e23e: «Noise floor» se refiere aquí al nivel de ruido estacionario, medido por la varianza de los iterados. La pérdida mínima debida al ruido designa otra magnitud.
+- 3d53bde8: El valor aproximado de 190 se obtiene del límite de estabilidad para la regla lineal ensayada. La remisión a Tamaño del lote distingue ese umbral del tamaño crítico definido mediante la eficiencia por paso.
+- fc1a40a4: La conclusión sobre la varianza se atribuye a las dos condiciones de Robbins-Monro en el marco expuesto. La tasa de convergencia indicada requiere además una elección adecuada de la constante.

@@ -39,10 +39,17 @@ touched.
 | cost | costo; alt. coste | costo | §1.1 fixes one form. |
 | image-patch ("patch") | parche de imagen | unchanged (skipped) | Existing entry already agrees with *parche*; English *patch* alone would need an alias on the concept. |
 
-New concepts (not added; reported to the coordinator): matrix-entry
+Concepts referred to the coordinator on 2026-11-26: matrix-entry
 (elemento), image-edge (borde), edge-map (mapa de bordes), flatten (aplanar),
 banded-matrix (matriz banda), built-in (integrado), deep-learning (aprendizaje
 profundo), machine-learning (aprendizaje automático), framework (framework,
 m.), array (array, m.), optimizer (optimizador), post-training
-(posentrenamiento), standard-normal-distribution (distribución normal
+(see the final spelling below), standard-normal-distribution (distribución normal
 estándar).
+
+## Merge of 2026-11-30
+
+The author approved the edition choices in [§11 of the Spanish guide](../../es/style.md#11-author-decisions-2026-11-30).
+The final Spanish spelling for *post-training* is *postentrenamiento*. The glossary now includes the terms listed above. The existing `edge` and `framework` entries cover those two requests. The matrix-entry sense uses the shared ID `element`. Eleven concepts received new English entries with D2L source passages. The other thirteen language shards have unresolved rows for those additions.
+
+The [usage review](../review/es-usage-2026-11-30.md) supplies the published evidence for all fourteen previously unresolved Spanish entries and the reviewed metric, CNN, language-model and numeric terms. Author decisions carry their own source ID. The personal-name ruling corrects *Kolmogorov* in the forward equation entry. Its full Spanish wording retains its proposed status.

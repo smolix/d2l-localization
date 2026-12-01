@@ -1,0 +1,22 @@
+# Notes on chapter_transformers/transformer-block.md#u01 (codex gpt-6.2-astra (low))
+
+- 9135e9ae, 091bf24c, 37fb06bc, aea5dd9f: La igualdad del presupuesto se refiere a la anchura teórica. El redondeo produce los recuentos distintos que muestra 9ff50588. La igualdad de operaciones se refiere a las multiplicaciones matriciales con las anchuras teóricas. SwiGLU también añade un producto elemento a elemento.
+- bdc8c7f7: Falso positivo del comprobador de glosario. El original dice «standard deviation», pero el código calcula la raíz de la media de los cuadrados sin restar la media. «Media cuadrática» identifica la magnitud que se mide.
+- 57f46e3e: Falso positivo del comprobador de glosario. El original dice «standard deviation», pero el código y la definición posterior emplean la norma de las desviaciones respecto a la media de las posiciones dividida por la norma del flujo.
+- 50534d1d: El código llama a la retropropagación sobre una pérdida escalar cuyo valor no tiene por qué ser uno. El adjetivo «unit» solo puede describir el gradiente inicial implícito de la pérdida respecto a sí misma. La traducción describe la pérdida escalar que usa el código.
+- 6e39a545: El aviso del glosario correspondía al uso de «inicial» para «initialization». La redacción corregida nombra la inicialización. Para conservar el orden natural de la frase se adelanta el factor protegido $1/\sqrt{2L}$ respecto a `W_o` y `W_2`.
+- 32430eb0, a02928ae: Con tokens casi coincidentes, las puntuaciones y los valores son aproximadamente iguales. La salida apenas cambia y el gradiente medido es pequeño pero distinto de cero. La invariancia exacta corresponde al caso límite.
+- beb09a8e: Las ecuaciones muestran que las matrices de proyección se aplican a la entrada normalizada para producir las consultas y las claves. La redacción inglesa sugiere una segunda multiplicación.
+- 37339a69, 0d385a2e: La cota se deduce para vectores de media cuadrática unitaria. La igualdad de las normas en la diapositiva presupone ganancia unitaria, término de estabilización nulo y vectores no nulos. Con ganancia unitaria y el término positivo del ejemplo, la cota sigue siendo válida.
+- 3cc4f5fd, df5cff3c: El término de estabilización positivo de `rms_norm` hace que la invariancia ante cambios de escala sea aproximada. Los resultados son constantes a la precisión mostrada.
+- 5d873470: Ambas configuraciones usan la misma estructura de pesos. Cada llamada a `signal_stats` inicializa una pila nueva, de modo que el experimento no garantiza pesos numéricamente idénticos entre configuraciones.
+- 517d8b6d: Dividir todos los tokens por el mismo factor reduce las desviaciones en valor absoluto y conserva su proporción respecto a la media. La proporción cambia al sumar la actualización común a la media.
+- 0c156638: La escala de los pesos se mantiene fija en 0.02. La magnitud que crece con la anchura es la ganancia de varianza por proyección, como muestra la ecuación de la diapositiva.
+- 10844088: La invariancia de escala es exacta para vectores con denominador no nulo cuando el término de estabilización es cero. Con el valor positivo del código es aproximada.
+- df5cff3c: «Casi one-hot» es coherente con la entropía positiva medida. Una distribución exactamente one-hot tiene entropía cero.
+- 62aa7037: La fórmula anterior muestra que las matrices tienen dimensiones transpuestas entre sí. Se conserva la expresión protegida y se identifica la forma de la segunda matriz en el texto.
+- 6e39a545. La redacción recupera el orden de `W_o`, `W_2` y $1/\sqrt{2L}$ del original. La fórmula de crecimiento usa $\ell$ para la profundidad del bloque y el pasaje usa $L$ para la profundidad total.
+- 32430eb0. La comparación de los dos gradientes de valor y de salida se limita al orden de magnitud que muestran los resultados del bloque 32. La afirmación inglesa sobre todos los demás pesos excede esa comprobación.
+- 37339a69. La varianza unitaria del logit presupone direcciones uniformes e independientes.
+- f7c75717. El aumento de ambas normas espectrales por el mismo factor determina el crecimiento de la cota. El escalado directo de las consultas y las claves, que se prueba en 3cc4f5fd, sí multiplica cada logit por el cuadrado del factor.
+- En los títulos de contexto de `gpt.md`, «La receta moderna» debe armonizarse como «La configuración moderna» y «La receta arquitectónica de los LLM modernos con pesos abiertos» como «La configuración moderna de los LLM de pesos abiertos». Ambos títulos están fuera de las filas con ancla de esta unidad.

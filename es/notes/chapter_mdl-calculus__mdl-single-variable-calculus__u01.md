@@ -1,0 +1,3 @@
+# Notes on chapter_mdl-calculus/mdl-single-variable-calculus.md#u01 (gemini gemini-4-neon (medium), 2026-12-01 16:36 UTC)
+
+- False-positive glossary matches: `slice` in `983f1702` and `2a77d3bc` refers to a 1D mathematical slice of a function (translated as *corte*), not an array slice (*rebanada*); `return` in `388165f1` and `24672212` is an ordinary verb (*devolver*, *volver*), not RL *retorno*; `entry` in `4ab56f4d`, `fb8b2403`, `ad47d45a`, and `3179a34a` refers to an entry in a table of derivatives (translated as *fórmula* / *derivada*), not a matrix *elemento*; `drift` in `18aef9f4` and `878a47c1` refers to deviation of the linear prediction from the curve (translated as *se desvía* / *desviación*), not stochastic *deriva*.

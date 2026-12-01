@@ -4,7 +4,7 @@
   "local_git_head": "6c51fd3c5857bb23a6ff2e8bd0ef71e8b2aa2a77",
   "live_toc_html_sha256": "9217cdcc078e879ccbd7cecdfb05192fe634a6c829accce3276bb4900da5ea35",
   "scope_note": "Live navigation mapped by URL stem to local .md, then .qmd. Matching a path does not prove content identity. Counts reflect references, not completeness or semantic review.",
-  "concept_count": 1203,
+  "concept_count": 1216,
   "live_pages": [
     {
       "title": "Preface",
@@ -32,7 +32,7 @@
       "url": "https://d2l.smola.org/chapter_introduction/index.html",
       "local_source": "chapter_introduction/index.md",
       "sha256": "492e372eb18d565e2da7c38cfd3c5dfe508812417ab0fe52d0258bbbec623f33",
-      "referenced_concepts": 3
+      "referenced_concepts": 5
     },
     {
       "title": "Basics",
@@ -53,7 +53,7 @@
       "url": "https://d2l.smola.org/chapter_preliminaries/ndarray.html",
       "local_source": "chapter_preliminaries/ndarray.md",
       "sha256": "88a83fee19375787f0bb0d183bdbd2e3a6faef4caed1242ba4f76a63546deb04",
-      "referenced_concepts": 3
+      "referenced_concepts": 4
     },
     {
       "title": "1.2 Data Preprocessing",
@@ -340,14 +340,14 @@
       "url": "https://d2l.smola.org/chapter_convolutional-neural-networks/why-conv.html",
       "local_source": "chapter_convolutional-neural-networks/why-conv.md",
       "sha256": "3c68161beb02d7e9eaf5b31626679de2f61a23d6c0ae987040f13ecce516e6dc",
-      "referenced_concepts": 3
+      "referenced_concepts": 4
     },
     {
       "title": "6.2 Convolutions for Images",
       "url": "https://d2l.smola.org/chapter_convolutional-neural-networks/conv-layer.html",
       "local_source": "chapter_convolutional-neural-networks/conv-layer.md",
       "sha256": "acf2e65d147bb40fa331c705cf4f7765369b5414a2e4af491a66e49220921297",
-      "referenced_concepts": 14
+      "referenced_concepts": 21
     },
     {
       "title": "6.3 Padding, Stride, and Dilation",

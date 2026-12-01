@@ -1,0 +1,15 @@
+# Notes on chapter_optimization/momentum.md#u02 (codex gpt-6.2-astra (low))
+
+- 814d3202: «The $\sqrt{\kappa}$ rate» expresa cómo crece el número de iteraciones con el número de condición. La tasa de convergencia en función del paso se expresa por separado como $O(1/t^2)$.
+- c05f895f: Los pesos de los gradientes anteriores en la velocidad son los que decrecen exponencialmente. «Prácticamente igual» recoge la comparación de varianzas estacionarias casi idénticas que hace el texto precedente.
+- 3036a06c: El original atribuye al método una evaluación anticipada de la curvatura. La ecuación evalúa el gradiente en el punto anticipado y la traducción distingue esa operación de su efecto.
+- 0e4a1be0, b4b6c3b9: «Shrink error by $10^{-2}$» se entiende como reducir el error a esa fracción del valor inicial. Los recuentos de la respuesta corresponden a una reducción por un factor de cien.
+- ce449060: En el umbral crítico coinciden dos raíces reales. La formulación «las raíces» conserva la afirmación sobre el módulo en todo el intervalo indicado.
+- fc134325: El original habla de evaluar la curvatura. La ecuación y el cuerpo de la sección especifican que se evalúa el gradiente en la posición prevista.
+- e63032a0: Una coincidencia de «target» con «valor objetivo» sería un falso positivo del glosario. «Target loss» designa un umbral de pérdida del experimento.
+- 25d3708d, 7c83754d: Una coincidencia de «grid» con «cuadrícula» sería un falso positivo. En ambos bloques se trata de valores de hiperparámetros, dentro de un barrido o combinados para un ejercicio.
+- 0382e49d, 90440225: Las coincidencias de «key» con «clave» en el sentido de atención y de «state» con el estado de un proceso de decisión serían falsos positivos. «Key» califica la propiedad y «state» designa los datos que conserva el optimizador.
+- `d73ceef7` — Falso positivo del verificador. Los marcadores «(1)» y «(2)» enumeran los casos y se conservan como «El primero» y «El segundo», en el mismo orden.
+- 06afa5d5, c05f895f, 44281f24 y título «Momentum Under Minibatch Noise: Same Noise Floor». A igual tamaño de paso efectivo, las varianzas estacionarias del SGD sin momentum y del método de bola pesada coinciden a primer orden cuando el paso es pequeño. Para un paso finito, en general difieren incluso en la cuadrática con ruido aditivo. El título «nivel de ruido estacionario comparable» es adecuado y «conserva la bola de ruido» en la pregunta se entiende en ese sentido aproximado.
+- 25d3708d y 7c83754d. La decisión editorial sobre «grid» se aplica a ambos bloques porque la cuadrícula fija los valores que se prueban.
+- Muon, diapositiva «Under the Spectral Norm, Steepest Descent Is UVᵀ». Si el gradiente tiene descomposición $G=U\Sigma V^\top$, $UV^\top$ es el gradiente ortogonalizado y $-UV^\top$ minimiza la función objetivo linealizada sobre la bola espectral unitaria. El paso con radio positivo es proporcional a $-UV^\top$. La derivación de esa página no figura entre los bloques suministrados. Conviene comprobar qué magnitud rotula la diapositiva y armonizar ambos títulos.

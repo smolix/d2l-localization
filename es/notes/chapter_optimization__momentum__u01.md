@@ -1,0 +1,15 @@
+# Notes on chapter_optimization/momentum.md#u01 (codex gpt-6.2-astra (low))
+
+- 97ad41ef: La expresión logarítmica de la semivida se aplica directamente para 0 < β < 1. Si β = 0, los gradientes anteriores pierden todo su peso en el paso siguiente.
+- 756f357f y 600f704d: La suma geométrica da la contribución directa de la perturbación a las actualizaciones. El signo es positivo en el término que se resta de la posición y negativo en el desplazamiento de la diapositiva. La suma no incluye el efecto indirecto de la perturbación sobre los gradientes posteriores.
+- fa1b1dbe: Falso positivo del glosario para «accuracy → exactitud». «Relative accuracy» indica aquí un umbral de error relativo. Las fórmulas del número de pasos son estimaciones asintóticas a partir de los factores de contracción. En el amortiguamiento crítico, una raíz doble también puede dar lugar a un factor polinómico transitorio.
+- c97db829, 6a7365e2 y 28a82da9: Con discriminante cero, las raíces son reales y coinciden. Con discriminante negativo, son complejas conjugadas. La condición sobre β se entiende dentro del intervalo admisible del coeficiente de momentum.
+- 952b3f5a: «Valor propio intermedio» se refiere a los valores estrictamente interiores del intervalo protegido. Los dos extremos presentan amortiguamiento crítico.
+- c4df96af: «Within 1% of the origin» carece de una base porcentual definida. El párrafo 7f63dedf describe la misma ejecución con una tolerancia absoluta de 0.01 por coordenada. La diapositiva usa el 1 % de una unidad para conservar ambas magnitudes.
+- e9fabbcd, 5e33461b, a3595806 y 38ec5240: Las desigualdades de estabilidad son estrictas. Los valores tabulados y el factor comparativo se refieren a los límites superiores de los pasos estables.
+- 63e6d8af: La velocidad de esta formulación es una suma ponderada sin normalizar. El original la describe como un promedio.
+- a0ba2b60: El intervalo aproximado del 63 al 75 % corresponde a los valores de β que evalúa la tabla y puede superarse para β inferior a 0.5. Las aproximaciones a 0.693τ y a 1 − e⁻¹ son asintóticas cuando β tiende a 1. Se conservan las fórmulas protegidas.
+- 02b8cece, 756f357f y bd79a7bc: Igualar el tamaño de paso efectivo da varianzas estacionarias comparables en el régimen de pasos efectivos pequeños respecto a la escala de curvatura. La igualdad exacta que afirma la diapositiva original no se cumple en general.
+- 17ef1ef4: Las oscilaciones y el decaimiento corresponden al modo, pues las raíces son constantes. En el umbral crítico, la raíz doble es positiva si ηλ < 1, negativa si ηλ > 1 y nula si ηλ = 1. La fórmula protegida para la raíz positiva se conserva con esa salvedad.
+- fa1b1dbe. Al iniciar una oración después de la ecuación, cerrar con punto la frase que empieza en 7ccb4310 y continúa en e5dcb3f6. La puntuación de la ecuación se conserva en esta revisión.
+- b5780800. El factor común describe el decaimiento de la envolvente de cada modo. El cociente entre dos valores consecutivos también depende de la fase de la oscilación.

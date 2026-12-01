@@ -25,7 +25,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | squared error | error cuadrático | proposed | squared-error: The square of the difference between a prediction and its target. |  |
 | mean squared error | error cuadrático medio | proposed | mean-squared-error: The average squared difference between predictions and targets. |  |
 | empirical risk | riesgo empírico | proposed | empirical-risk: The average loss measured on a finite dataset. |  |
-| minibatch | minilote | verified_external | minibatch: A subset of examples processed together in an update. | [google-ml-fundamentals-es](https://developers.google.com/machine-learning/glossary/fundamentals?hl=es#mini-batch) |
+| minibatch | minilote | verified_external | minibatch: A subset of examples processed together in an update. | [google-ml-fundamentals-es](https://developers.google.com/machine-learning/glossary/fundamentals?hl=es#mini-batch); author-ruling-es-2026-11-30: es/style.md §11.7 |
 | batch size | tamaño del lote | verified_external | batch-size: The number of examples processed in a batch. | [google-ml-fundamentals-es](https://developers.google.com/machine-learning/glossary/fundamentals?hl=es#batch-size) |
 | epoch | época | proposed | epoch: A pass through the training dataset. |  |
 | gradient descent | descenso de gradiente | verified_external | gradient-descent: An optimization method that moves parameters against the objective gradient. | review-es-7bf7d80abc: page; review-es-f42a70ac35: page; [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L38) |
@@ -36,7 +36,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | derivative | derivada | verified_d2l | derivative: The rate of change of a function with respect to an input. | [d2l-es-acca3003](https://github.com/acca3003/d2l-es/blob/1d65b3d1e8b9789f1d9d4b00bc2a0fbaf1c9cd9a/chapter_notation/index.md#L66) |
 | partial derivative | derivada parcial | verified_d2l | partial-derivative: A derivative with respect to one variable while others are held fixed. | [d2l-es-acca3003](https://github.com/acca3003/d2l-es/blob/1d65b3d1e8b9789f1d9d4b00bc2a0fbaf1c9cd9a/chapter_notation/index.md#L67) |
 | chain rule | regla de la cadena | proposed | chain-rule: A rule for differentiating compositions of functions. |  |
-| backpropagation | retropropagación | verified_external | backpropagation: An algorithm that propagates derivatives backward through a computation. | review-es-92cae49e37: page; review-es-6f0ed04351: page |
+| backpropagation | retropropagación | verified_external | backpropagation: An algorithm that propagates derivatives backward through a computation. | review-es-92cae49e37: page; review-es-6f0ed04351: page; author-ruling-es-2026-11-30: es/style.md §11.7 |
 | automatic differentiation | diferenciación automática | verified_external | automatic-differentiation: The systematic computation of derivatives by composing elementary operations. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/web/2022/01_CONTENIDOS.md#L46) |
 | computational graph | grafo computacional | proposed | computational-graph: A representation of a computation as connected operations and values. |  |
 | vector | vector | verified_d2l | vector: An ordered collection of numerical components. | [d2l-es-acca3003](https://github.com/acca3003/d2l-es/blob/1d65b3d1e8b9789f1d9d4b00bc2a0fbaf1c9cd9a/chapter_notation/index.md#L17) |
@@ -87,13 +87,13 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | entropy | entropía | verified_external | entropy: A measure of uncertainty in a probability distribution. | [google-ml-metrics-es](https://developers.google.com/machine-learning/glossary/metrics?hl=es#entropy); [d2l-es-acca3003](https://github.com/acca3003/d2l-es/blob/1d65b3d1e8b9789f1d9d4b00bc2a0fbaf1c9cd9a/chapter_notation/index.md#L89); [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L86) |
 | cross-entropy | entropía cruzada | verified_external | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. | [stanford-paired-es-cs-229-supervised-learning](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/es/cs-229-supervised-learning.md#L75) |
 | mutual information | información mutua | proposed | mutual-information: A measure of statistical dependence between random variables. |  |
-| softmax | softmax | proposed | softmax: A function converting real-valued scores into a probability distribution. |  |
+| softmax | softmax | verified_external | softmax: A function converting real-valued scores into a probability distribution. | author-ruling-es-2026-11-30: es/style.md §11.7 |
 | logistic regression | regresión logística | verified_external | logistic-regression: A probabilistic linear model commonly used for binary classification. | [google-ml-fundamentals-es](https://developers.google.com/machine-learning/glossary/fundamentals?hl=es#logistic-regression) |
 | sigmoid | sigmoide | verified_external | sigmoid: A bounded nonlinear function often used to map real values to probabilities. | [stanford-paired-es-cs-229-deep-learning](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/es/cs-229-deep-learning.md#L51) |
 | cross-entropy loss | pérdida de entropía cruzada | verified_external | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. | [stanford-paired-es-cs-229-deep-learning](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/es/cs-229-deep-learning.md#L57) |
-| accuracy | exactitud | proposed | accuracy: The proportion of predictions that are correct. |  |
-| precision | precisión | proposed | precision: The fraction of predicted positives that are true positives. |  |
-| recall | exhaustividad | proposed | recall: The fraction of actual positives that are correctly identified. |  |
+| accuracy | exactitud | verified_external | accuracy: The proportion of predictions that are correct. | [stanford-paired-es-cs-229-machine-learning-tips-and-tricks](https://web.stanford.edu/~shervine/l/es/teaching/cs-229/hoja-referencia-aprendizaje-automatico-consejos-trucos/) |
+| precision | precisión | verified_external | precision: The fraction of predicted positives that are true positives. | [stanford-paired-es-cs-229-machine-learning-tips-and-tricks](https://web.stanford.edu/~shervine/l/es/teaching/cs-229/hoja-referencia-aprendizaje-automatico-consejos-trucos/) |
+| recall | exhaustividad | verified_external | recall: The fraction of actual positives that are correctly identified. | [stanford-paired-es-cs-229-machine-learning-tips-and-tricks](https://web.stanford.edu/~shervine/l/es/teaching/cs-229/hoja-referencia-aprendizaje-automatico-consejos-trucos/); [stanford-paired-es-cs-229-machine-learning-tips-and-tricks](https://web.stanford.edu/~shervine/l/es/teaching/cs-229/hoja-referencia-aprendizaje-automatico-consejos-trucos/) |
 | confusion matrix | matriz de confusión | verified_external | confusion-matrix: A table comparing predicted and actual class counts. | [google-ml-fundamentals-es](https://developers.google.com/machine-learning/glossary/fundamentals?hl=es#confusion-matrix) |
 | neural network | red neuronal | verified_external | neural-network: A model composed of interconnected parameterized transformations. | [stanford-paired-es-cs-229-supervised-learning](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/es/cs-229-supervised-learning.md#L81); [d2l-es-acca3003](https://github.com/acca3003/d2l-es/blob/1d65b3d1e8b9789f1d9d4b00bc2a0fbaf1c9cd9a/chapter_preface/index.md#L14) |
 | neuron | neurona | verified_external | neuron: A computational unit that transforms inputs into an output. | [google-ml-fundamentals-es](https://developers.google.com/machine-learning/glossary/fundamentals?hl=es#neuron) |
@@ -107,9 +107,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | underfitting | subajuste | proposed | underfitting: Failing to capture important structure even in the training data. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/Trabajos.md#L19) |
 | generalization | generalización | verified_external | generalization: The ability of a learned model to perform well on unseen examples. | [google-ml-fundamentals-es](https://developers.google.com/machine-learning/glossary/fundamentals?hl=es#generalization) |
 | regularization | regularización | verified_external | regularization: A method that constrains or modifies learning to improve generalization. | [google-ml-fundamentals-es](https://developers.google.com/machine-learning/glossary/fundamentals?hl=es#regularization); [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/web/2022/01_CONTENIDOS.md#L45) |
-| weight decay | decaimiento de pesos | proposed | weight-decay: A regularization method that shrinks model weights during training. |  |
-| dropout | dropout | verified_external | dropout: A training method that randomly masks activations to regularize a network. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L50) |
-| early stopping | parada temprana | proposed | early-stopping: Stopping training based on validation performance before fitting continues too far. |  |
+| weight decay | decaimiento de pesos | verified_external | weight-decay: A regularization method that shrinks model weights during training. | author-ruling-es-2026-11-30: es/style.md §11.7 |
+| dropout | dropout | verified_external | dropout: A training method that randomly masks activations to regularize a network. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L50); [es-uba-2026-11](https://www.dc.uba.ar/wp-content/uploads/2024/12/CD-24-1429.pdf#page=3); author-ruling-es-2026-11-30: es/style.md §11.7 |
+| early stopping | parada temprana | verified_external | early-stopping: Stopping training based on validation performance before fitting continues too far. | author-ruling-es-2026-11-30: es/style.md §11.7 |
 | hyperparameter | hiperparámetro | verified_external | hyperparameter: A setting chosen outside the ordinary parameter-learning process. | [google-ml-fundamentals-es](https://developers.google.com/machine-learning/glossary/fundamentals?hl=es#hyperparameter) |
 | model selection | selección de modelos | verified_external | model-selection: The process of choosing a model or configuration using available evidence. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L46) |
 | cross-validation | validación cruzada | verified_external | cross-validation: A method for evaluating configurations across different train-validation splits. | [stanford-paired-es-cs-229-machine-learning-tips-and-tricks](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/es/cs-229-machine-learning-tips-and-tricks.md#L171) |
@@ -121,14 +121,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | layer normalization | normalización por capas | verified_external | layer-normalization: A normalization method using activation statistics within an example. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L119) |
 | convolution | convolución | verified_external | convolution: An operation that combines local input values with shared kernel weights. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L53) |
 | convolutional neural network | red neuronal convolucional | verified_external | convolutional-neural-network: A neural network using convolutional layers to process structured data. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/web/2022/01_CONTENIDOS.md#L53) |
-| kernel | núcleo | proposed | kernel: A set of weights applied locally in a convolution. |  |
+| kernel | núcleo | verified_external | kernel: A set of weights applied locally in a convolution. | [es-zaragoza-2026-11](https://zaguan.unizar.es/record/87398/files/TAZ-TFG-2019-3085.pdf#page=26); author-ruling-es-2026-11-30: es/style.md §11.7 |
 | filter | filtro | proposed | filter: A learned set of local weights used to extract a pattern. |  |
 | channel | canal | proposed | channel: A feature dimension in a structured representation such as an image. |  |
-| stride | stride | proposed | stride: The spacing between successive positions of an operation on an input. |  |
-| padding | relleno | proposed | padding: Extra values added around an input to control an operation's boundary or output size. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L55) |
-| pooling | pooling | verified_external | pooling: An operation that aggregates values over local regions. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L54) |
-| max pooling | max pooling | proposed | max-pooling: Pooling that selects the maximum value in each region. |  |
-| average pooling | average pooling | proposed | average-pooling: Pooling that averages values in each region. |  |
+| stride | stride | verified_external | stride: The spacing between successive positions of an operation on an input. | [es-zaragoza-2026-11](https://zaguan.unizar.es/record/87398/files/TAZ-TFG-2019-3085.pdf#page=26); [es-unsd-2026-11](https://unstats.un.org/capacity-development/data-for-now/training-materials/Redes-Neuronales-Convolucionales.pdf#page=36); author-ruling-es-2026-11-30: es/style.md §11.7 |
+| padding | relleno | verified_external | padding: Extra values added around an input to control an operation's boundary or output size. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L55); [es-unsd-2026-11](https://unstats.un.org/capacity-development/data-for-now/training-materials/Redes-Neuronales-Convolucionales.pdf#page=36); author-ruling-es-2026-11-30: es/style.md §11.7 |
+| pooling | pooling | verified_external | pooling: An operation that aggregates values over local regions. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L54); [es-uba-2026-11](https://www.dc.uba.ar/wp-content/uploads/2024/12/CD-24-1429.pdf#page=3); author-ruling-es-2026-11-30: es/style.md §11.7 |
+| max pooling | max pooling | verified_external | max-pooling: Pooling that selects the maximum value in each region. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
+| average pooling | average pooling | verified_external | average-pooling: Pooling that averages values in each region. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | receptive field | campo receptivo | proposed | receptive-field: The region of an input that can influence a particular activation. |  |
 | translation equivariance | equivarianza a traslaciones | proposed | translation-equivariance: The property that translating an input translates its representation correspondingly. |  |
 | residual connection | conexión residual | verified_external | residual-connection: A connection that adds an earlier representation to a later transformation. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L65) |
@@ -136,8 +136,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | skip connection | conexión de salto | proposed | skip-connection: A connection that bypasses one or more intermediate layers. |  |
 | image augmentation | aumento de imágenes | proposed | image-augmentation: A technique that creates varied training images through transformations. |  |
 | transfer learning | aprendizaje por transferencia | proposed | transfer-learning: Reusing knowledge learned on one task to improve learning on another. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/web/2022/01_CONTENIDOS.md#L57) |
-| fine-tuning | ajuste fino | proposed | fine-tuning: Further training a pretrained model for a particular task or dataset. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/web/2022/01_CONTENIDOS.md#L57) |
-| pretraining | preentrenamiento | proposed | pretraining: Training a model on an initial task or dataset before adaptation. |  |
+| fine-tuning | ajuste fino | verified_external | fine-tuning: Further training a pretrained model for a particular task or dataset. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/web/2022/01_CONTENIDOS.md#L57); [es-iberlef-2026-11](https://journal.sepln.org/sepln/ojs/ojs/index.php/pln/article/download/6761/4133#page=1); author-ruling-es-2026-11-30: es/style.md §11.7 |
+| pretraining | preentrenamiento | verified_external | pretraining: Training a model on an initial task or dataset before adaptation. | author-ruling-es-2026-11-30: es/style.md §11.7 |
 | object detection | detección de objetos | verified_external | object-detection: The task of locating and classifying objects in an image. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L73) |
 | bounding box | cuadro delimitador | proposed | bounding-box: A rectangle specifying the location and extent of an object. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L74) |
 | intersection over union | intersección sobre unión | proposed | intersection-over-union: The ratio of the overlap area to the union area of two regions. |  |
@@ -150,11 +150,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | time step | paso temporal | proposed | time-step: A position in a sequential or temporal computation. |  |
 | sequence | secuencia | proposed | sequence: An ordered collection of elements. |  |
 | language model | modelo de lenguaje | proposed | language-model: A model assigning probabilities to sequences of language tokens. |  |
-| token | token | proposed | token: A unit into which text is divided for processing. |  |
+| token | token | verified_external | token: A unit into which text is divided for processing. | [es-laguna-vit-2026-11](https://riull.ull.es/xmlui/bitstream/handle/915/30330/Comparacion%20de%20modelos%20de%20machine%20learning%20para%20la%20clasificacion%20de%20imagenes.%20ViT%20vs.%20gMLP.pdf?sequence=1#page=19); author-ruling-es-2026-11-30: es/style.md §11.7 |
 | tokenization | tokenización | proposed | tokenization: The process of dividing text into tokens. |  |
 | vocabulary | vocabulario | proposed | vocabulary: The set of tokens available to a language model. |  |
-| embedding | embedding | verified_external | embedding: A learned numerical representation of a discrete item or other object. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/Trabajos.md#L59) |
-| word embedding | embedding de palabras | verified_external | word-embedding: A numerical vector representing a word. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L102) |
+| embedding | embedding | verified_external | embedding: A learned numerical representation of a discrete item or other object. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/Trabajos.md#L59); [es-navarra-2026-11](https://academica-e.unavarra.es/bitstreams/0cfba7dc-ca71-4442-ad9e-4376f52f76a1/download#page=25); author-ruling-es-2026-11-30: es/style.md §11.7 |
+| word embedding | embedding de palabras | verified_external | word-embedding: A numerical vector representing a word. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L102); [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | sequence-to-sequence | secuencia a secuencia | verified_external | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L101) |
 | encoder | codificador | proposed | encoder: A component that converts an input into an internal representation. |  |
 | decoder | decodificador | proposed | decoder: A component that produces an output from an internal representation or context. |  |
@@ -163,14 +163,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | perplexity | perplejidad | verified_external | perplexity: An exponentiated average negative log-likelihood used to evaluate language models. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L86) |
 | long short-term memory | memoria larga a corto plazo | verified_external | long-short-term-memory: A gated recurrent architecture designed to retain information over long intervals. | review-es-0521b9ee20: page |
 | gated recurrent unit | unidad recurrente con puertas | proposed | gated-recurrent-unit: A recurrent architecture that uses gates to control state updates. |  |
-| attention | atención | verified_external | attention: A mechanism that forms a context-dependent weighted combination of values. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/web/2022/01_CONTENIDOS.md#L67) |
+| attention | atención | verified_external | attention: A mechanism that forms a context-dependent weighted combination of values. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/web/2022/01_CONTENIDOS.md#L67); author-ruling-es-2026-11-30: es/style.md §11.7 |
 | self-attention | autoatención | proposed | self-attention: Attention in which queries, keys, and values are derived from the same sequence. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L115) |
 | multi-head attention | atención multicabeza | proposed | multi-head-attention: Attention computed in several learned representation subspaces and then combined. |  |
 | query | consulta | proposed | query: A representation used to select relevant information in attention. |  |
 | key | clave | proposed | key: A representation compared with a query to determine attention weights. |  |
 | value | valor | proposed | value: A representation combined according to attention weights. |  |
 | positional encoding | codificación posicional | verified_external | positional-encoding: Information added to representations to communicate sequence position. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L121) |
-| transformer | Transformer | proposed | transformer: A neural architecture built around attention and feedforward layers. |  |
+| transformer | Transformer | verified_external | transformer: A neural architecture built around attention and feedforward layers. | [es-laguna-vit-2026-11](https://riull.ull.es/xmlui/bitstream/handle/915/30330/Comparacion%20de%20modelos%20de%20machine%20learning%20para%20la%20clasificacion%20de%20imagenes.%20ViT%20vs.%20gMLP.pdf?sequence=1#page=19); author-ruling-es-2026-11-30: es/style.md §11.7 |
 | masked language model | modelo de lenguaje enmascarado | proposed | masked-language-model: A language model trained to predict hidden tokens from context. |  |
 | BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
 | generative model | modelo generativo | verified_external | generative-model: A model that describes or generates samples from a data distribution. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L81) |
@@ -183,7 +183,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | diffusion model | modelo de difusión | proposed | diffusion-model: A generative model that learns to reverse a gradual noising process. |  |
 | noise schedule | programación del ruido | proposed | noise-schedule: A specification of how noise levels change across diffusion steps. |  |
 | denoising | eliminación de ruido | proposed | denoising: Recovering a cleaner signal from a noisy observation. |  |
-| score function | función score | proposed | score-function: The gradient of the log probability density with respect to its input. |  |
+| score function | función score | verified_external | score-function: The gradient of the log probability density with respect to its input. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | Markov chain | cadena de Markov | proposed | markov-chain: A stochastic process whose next state depends on the present state. |  |
 | Markov decision process | proceso de decisión de Markov | proposed | markov-decision-process: A framework for sequential decisions with states, actions, rewards, and transitions. |  |
 | reinforcement learning | aprendizaje por refuerzo | verified_d2l | reinforcement-learning: Learning behavior through interaction with an environment and reward feedback. | [d2l-es-acca3003](https://github.com/acca3003/d2l-es/blob/1d65b3d1e8b9789f1d9d4b00bc2a0fbaf1c9cd9a/chapter_preface/index.md#L19) |
@@ -209,7 +209,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | saddle point | punto de silla | proposed | saddle-point: A stationary point that is not a local extremum in all directions. |  |
 | Hessian | hessiana | verified_external | hessian: The matrix of second partial derivatives of a scalar function. | [stanford-paired-es-cs-229-linear-algebra](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/es/cs-229-linear-algebra.md#L303) |
 | Jacobian | matriz jacobiana | proposed | jacobian: The matrix of first partial derivatives of a vector-valued function. |  |
-| momentum | momentum | verified_external | momentum: An optimization technique that accumulates past gradients in an update direction. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L40) |
+| momentum | momentum | verified_external | momentum: An optimization technique that accumulates past gradients in an update direction. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L40); [es-uba-2026-11](https://www.dc.uba.ar/wp-content/uploads/2024/12/CD-24-1429.pdf#page=3); author-ruling-es-2026-11-30: es/style.md §11.7 |
 | learning rate schedule | programación de la tasa de aprendizaje | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
 | Adam | Adam | proposed | adam: An optimization algorithm using adaptive estimates of gradient moments. |  |
 | AdaGrad | AdaGrad | proposed | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. |  |
@@ -307,7 +307,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | log probability | log-probabilidad | proposed | log-probability: The logarithm of a probability or probability density. |  |
 | log-sum-exp | log-sum-exp | proposed | log-sum-exp: A numerically stable expression for the logarithm of a sum of exponentials. |  |
 | numerical stability | estabilidad numérica | proposed | numerical-stability: The ability of a computation to avoid excessive error from finite-precision arithmetic. |  |
-| floating point | punto flotante | proposed | floating-point: A finite-precision numerical representation using a significand and exponent. |  |
+| floating point | punto flotante | verified_external | floating-point: A finite-precision numerical representation using a significand and exponent. | [es-unam-2026-11](https://odin.fi-b.unam.mx/labdsp/aplicaciones/plataforma/temas/tema2/flotante.pdf#page=1); [es-misiones-2026-11](https://aulavirtual.fio.unam.edu.ar/mod/book/view.php?chapterid=7902&id=35570&lang=es_ar); author-ruling-es-2026-11-30: es/style.md §11.6 |
 | underflow | subdesbordamiento | proposed | underflow: A numerical condition in which a magnitude is too small to represent accurately. |  |
 | overflow | desbordamiento | proposed | overflow: A numerical condition in which a magnitude exceeds the representable range. |  |
 | condition number | número de condición | proposed | condition-number: A measure of how sensitive a mathematical problem is to perturbations. |  |
@@ -343,7 +343,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | supervised learning | aprendizaje supervisado | verified_d2l | supervised-learning: Learning a mapping from inputs to observed targets. | [d2l-es-acca3003](https://github.com/acca3003/d2l-es/blob/1d65b3d1e8b9789f1d9d4b00bc2a0fbaf1c9cd9a/chapter_introduction/index.md#L471) |
 | unsupervised learning | aprendizaje no supervisado | verified_d2l | unsupervised-learning: Learning structure from data without task labels. | [d2l-es-acca3003](https://github.com/acca3003/d2l-es/blob/1d65b3d1e8b9789f1d9d4b00bc2a0fbaf1c9cd9a/chapter_introduction/index.md#L992) |
 | in-context learning | aprendizaje en contexto | proposed | in-context-learning: Conditioning a model on examples or instructions supplied in its input context. |  |
-| prompt | prompt | proposed | prompt: An input that guides a model's response or behavior. |  |
+| prompt | prompt | verified_external | prompt: An input that guides a model's response or behavior. | author-ruling-es-2026-11-30: es/style.md §11.7 |
 | context window | ventana de contexto | verified_external | context-window: The amount of context a model can process in a single input. | [google-ml-generative-es](https://developers.google.com/machine-learning/glossary/generative?hl=es#context-window) |
 | next-token prediction | predicción del siguiente token | proposed | next-token-prediction: Predicting the next token given preceding context. |  |
 | autoregressive model | modelo autorregresivo | verified_external | autoregressive-model: A model that factors a sequence distribution into conditional predictions of successive elements. | [google-ml-generative-es](https://developers.google.com/machine-learning/glossary/generative?hl=es#auto-regressive-model) |
@@ -352,8 +352,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | cross-attention | atención cruzada | proposed | cross-attention: Attention in which queries and key-value representations come from different sources. |  |
 | scaled dot-product attention | atención de producto escalar escalado | proposed | scaled-dot-product-attention: Attention using query-key dot products scaled before normalization. |  |
 | softmax attention | atención softmax | proposed | softmax-attention: Attention that converts relevance scores into weights using softmax. |  |
-| position embedding | embedding posicional | proposed | position-embedding: A representation of position used in a sequence model. |  |
-| rotary position embedding | embedding posicional rotatorio | proposed | rotary-position-embedding: A positional method that rotates query and key representations according to position. |  |
+| position embedding | embedding posicional | verified_external | position-embedding: A representation of position used in a sequence model. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
+| rotary position embedding | embedding posicional rotatorio | verified_external | rotary-position-embedding: A positional method that rotates query and key representations according to position. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | feedforward network | red prealimentada | verified_external | feedforward-network: A network whose computation proceeds from input to output without recurrent cycles. | review-es-4e8d853777: page |
 | residual block | bloque residual | proposed | residual-block: A network block combining a transformation with a shortcut connection. |  |
 | normalization layer | capa de normalización | proposed | normalization-layer: A layer that rescales or centers activations according to specified statistics. |  |
@@ -361,7 +361,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | encoder-decoder | codificador-decodificador | proposed | encoder-decoder: An architecture that encodes an input and decodes a corresponding output. |  |
 | sequence length | longitud de secuencia | proposed | sequence-length: The number of elements in a sequence. |  |
 | attention score | puntuación de atención | proposed | attention-score: A numerical measure of compatibility between a query and a key. |  |
-| attention pooling | pooling por atención | proposed | attention-pooling: Combining values using weights determined by an attention mechanism. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L109) |
+| attention pooling | pooling por atención | verified_external | attention-pooling: Combining values using weights determined by an attention mechanism. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L109); [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | additive attention | atención aditiva | proposed | additive-attention: An attention mechanism that computes relevance using a learned additive transformation. |  |
 | dot-product attention | atención por producto escalar | proposed | dot-product-attention: Attention based on dot products between queries and keys. |  |
 | masked attention | atención enmascarada | proposed | masked-attention: Attention that prevents selected positions from contributing. |  |
@@ -370,7 +370,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | n-gram | n-grama | proposed | n-gram: A contiguous sequence of n items, often words or tokens. |  |
 | corpus | corpus | proposed | corpus: A collection of texts used for language analysis or model training. |  |
 | word frequency | frecuencia de palabra | proposed | word-frequency: The number or rate of occurrences of a word in a corpus. |  |
-| embedding matrix | matriz de embeddings | proposed | embedding-matrix: A matrix whose rows or columns represent learned embeddings of discrete items. |  |
+| embedding matrix | matriz de embeddings | verified_external | embedding-matrix: A matrix whose rows or columns represent learned embeddings of discrete items. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | cosine similarity | similitud coseno | proposed | cosine-similarity: A similarity measure based on the angle between vectors. |  |
 | nearest neighbor | vecino más cercano | proposed | nearest-neighbor: An item closest to a query according to a chosen distance or similarity measure. |  |
 | word analogy | analogía de palabras | proposed | word-analogy: A relationship between words expressed by corresponding semantic or vector differences. |  |
@@ -384,14 +384,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | semantic similarity | similitud semántica | proposed | semantic-similarity: The degree to which expressions have similar meanings. |  |
 | convolutional layer | capa convolucional | proposed | convolutional-layer: A layer that applies learned convolutional filters to its input. |  |
 | feature map | mapa de características | proposed | feature-map: An array of activations representing features across positions. |  |
-| pooling layer | capa de pooling | proposed | pooling-layer: A layer that aggregates local groups of activations. |  |
+| pooling layer | capa de pooling | verified_external | pooling-layer: A layer that aggregates local groups of activations. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | strided convolution | convolución con stride | proposed | strided-convolution: A convolution evaluated at positions separated by a stride greater than one. |  |
 | transposed convolution | convolución transpuesta | verified_external | transposed-convolution: An operation related to the transpose of a convolution's linear map, often used for upsampling. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/Trabajos.md#L41) |
 | dilated convolution | convolución dilatada | proposed | dilated-convolution: A convolution whose kernel samples input positions with gaps between them. |  |
 | depthwise convolution | convolución por canal | proposed | depthwise-convolution: A convolution applied separately to individual input channels. |  |
 | pointwise convolution | convolución puntual | proposed | pointwise-convolution: A convolution using a kernel with one spatial position. |  |
 | image resolution | resolución de imagen | proposed | image-resolution: The number of pixels or samples along an image's spatial dimensions. |  |
-| pixel | píxel | proposed | pixel: An individual sample in a digital image. |  |
+| pixel | píxel | verified_external | pixel: An individual sample in a digital image. | author-ruling-es-2026-11-30: es/style.md §11.6 |
 | image recognition | reconocimiento de imágenes | proposed | image-recognition: The task of identifying visual content in images. |  |
 | image segmentation | segmentación de imágenes | proposed | image-segmentation: Partitioning an image into regions or pixel-level categories. |  |
 | region proposal | propuesta de región | proposed | region-proposal: A candidate image region that may contain an object. |  |
@@ -530,9 +530,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | KV cache | caché KV | proposed | kv-cache: Stored attention keys and values reused during autoregressive generation. |  |
 | grouped-query attention | atención de consultas agrupadas | proposed | grouped-query-attention: An attention design in which groups of query heads share key and value heads. |  |
 | attention sink | sumidero de atención | proposed | attention-sink: A token or position receiving substantial attention weight across many queries. |  |
-| transformer block | bloque Transformer | proposed | transformer-block: A repeated transformer component combining attention and feedforward transformations. |  |
+| transformer block | bloque Transformer | verified_external | transformer-block: A repeated transformer component combining attention and feedforward transformations. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | residual stream | flujo residual | proposed | residual-stream: The sequence of representations passed between transformer blocks through residual connections. |  |
-| vision transformer | Vision Transformer | proposed | vision-transformer: A transformer architecture that processes images as sequences of patches. |  |
+| vision transformer | Vision Transformer | verified_external | vision-transformer: A transformer architecture that processes images as sequences of patches. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | position interpolation | interpolación posicional | proposed | position-interpolation: A technique that rescales positional coordinates to extend a model's usable context. |  |
 | relative position | posición relativa | proposed | relative-position: The displacement between positions in a sequence. |  |
 | prefill | prefill | proposed | prefill: The initial processing of a prompt before autoregressive decoding. |  |
@@ -546,7 +546,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | data loader | cargador de datos | proposed | data-loader: A component that prepares and supplies batches of data to a training process. |  |
 | input pipeline | canalización de entrada | proposed | input-pipeline: The sequence of operations that reads and prepares data for computation. |  |
 | stochastic depth | profundidad estocástica | proposed | stochastic-depth: A training technique that randomly skips network layers or blocks. |  |
-| global average pooling | global average pooling | proposed | global-average-pooling: Pooling that averages each feature channel over its spatial positions. |  |
+| global average pooling | global average pooling | verified_external | global-average-pooling: Pooling that averages each feature channel over its spatial positions. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | grouped convolution | convolución agrupada | proposed | grouped-convolution: A convolution that partitions input and output channels into groups. |  |
 | exponential moving average | media móvil exponencial | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
 | inverted dropout | dropout invertido | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
@@ -558,7 +558,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | VC dimension | dimensión VC | verified_external | vc-dimension: A measure of the capacity of a class of binary classifiers. | [stanford-paired-es-cs-229-supervised-learning](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/es/cs-229-supervised-learning.md#L506) |
 | adaptive overfitting | sobreajuste adaptativo | proposed | adaptive-overfitting: Overfitting that arises from repeatedly making decisions using the same evaluation data. |  |
 | interpolation threshold | umbral de interpolación | proposed | interpolation-threshold: A model-capacity threshold at which a model can fit the training data exactly. |  |
-| logit | logit | proposed | logit: An unnormalized score used as an input to a probability transformation. |  |
+| logit | logit | verified_external | logit: An unnormalized score used as an input to a probability transformation. | author-ruling-es-2026-11-30: es/style.md §11.7 |
 | margin | margen | proposed | margin: A measure of separation between a prediction and a decision boundary or competing class. |  |
 | calibration | calibración | proposed | calibration: Agreement between predicted probabilities and observed frequencies. |  |
 | softplus | softplus | proposed | softplus: A smooth function commonly used as an approximation to the rectified linear unit. |  |
@@ -590,7 +590,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | capacity factor | factor de capacidad | proposed | capacity-factor: A setting controlling how many tokens each expert can receive relative to average load. |  |
 | scaling law | ley de escalado | proposed | scaling-law: An empirical or theoretical relationship describing how performance changes with scale. |  |
 | compute-optimal | óptimo para el presupuesto de cómputo | proposed | compute-optimal: Describing a choice that optimizes performance for a given computational budget. |  |
-| floating-point precision | precisión de punto flotante | proposed | floating-point-precision: The representational accuracy available in a floating-point format. |  |
+| floating-point precision | precisión de punto flotante | verified_external | floating-point-precision: The representational accuracy available in a floating-point format. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | memory footprint | huella de memoria | proposed | memory-footprint: The amount of memory occupied by data or a computation. |  |
 | memory hierarchy | jerarquía de memoria | proposed | memory-hierarchy: The organization of memory into levels with differing capacities and access speeds. |  |
 | memory access | acceso a memoria | proposed | memory-access: A read from or write to a memory location. |  |
@@ -820,8 +820,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | downsampling | submuestreo | proposed | downsampling: Reducing the spatial or temporal resolution of a representation. |  |
 | upsampling | sobremuestreo | proposed | upsampling: Increasing the spatial or temporal resolution of a representation. |  |
 | aliasing | aliasing | verified_external | aliasing: Distortion caused when different signals become indistinguishable after sampling. | review-es-c3fe3ca9d9: page |
-| pooling window | ventana de pooling | proposed | pooling-window: The local region over which a pooling operation aggregates values. |  |
-| global pooling | pooling global | proposed | global-pooling: Pooling over all positions in a spatial or temporal dimension. |  |
+| pooling window | ventana de pooling | verified_external | pooling-window: The local region over which a pooling operation aggregates values. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
+| global pooling | pooling global | verified_external | global-pooling: Pooling over all positions in a spatial or temporal dimension. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | fully convolutional network | red totalmente convolucional | proposed | fully-convolutional-network: A network using convolutional operations to produce spatially structured predictions. |  |
 | bilinear interpolation | interpolación bilineal | proposed | bilinear-interpolation: Interpolation that combines nearby grid values linearly along two axes. |  |
 | nearest-neighbor interpolation | interpolación por vecino más cercano | proposed | nearest-neighbor-interpolation: Interpolation that uses the value of the nearest sampled point. |  |
@@ -835,7 +835,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | convolutional block | bloque convolucional | proposed | convolutional-block: A network component grouping convolutional and often other operations. |  |
 | network in network | Network in Network (NiN) | proposed | network-in-network: An architecture using learned channelwise transformations within convolutional networks. |  |
 | image patch | parche de imagen | proposed | image-patch: A local region of an image used as an input unit or representation. |  |
-| patch embedding | embedding de parches | proposed | patch-embedding: A vector representation computed from an image patch. |  |
+| patch embedding | embedding de parches | verified_external | patch-embedding: A vector representation computed from an image patch. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | image classifier | clasificador de imágenes | proposed | image-classifier: A model that assigns categories to images. |  |
 | ground truth | verdad de referencia | proposed | ground-truth: Observed or reference annotations treated as targets for a task. |  |
 | ground-truth bounding box | cuadro delimitador de referencia | proposed | ground-truth-bounding-box: A reference bounding box describing an annotated object. |  |
@@ -851,8 +851,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | recommendation | recomendación | proposed | recommendation: Selecting or ranking items to present to a user. |  |
 | user-item interaction | interacción usuario-elemento | proposed | user-item-interaction: An observed relationship or action involving a user and an item. |  |
 | explicit feedback | retroalimentación explícita | proposed | explicit-feedback: Directly supplied preference information such as a rating. |  |
-| user embedding | embedding de usuario | proposed | user-embedding: A learned vector representation of a user. |  |
-| item embedding | embedding de elemento | proposed | item-embedding: A learned vector representation of an item. |  |
+| user embedding | embedding de usuario | verified_external | user-embedding: A learned vector representation of a user. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
+| item embedding | embedding de elemento | verified_external | item-embedding: A learned vector representation of an item. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | latent factor | factor latente | proposed | latent-factor: An unobserved component used to represent users, items, or their interactions. |  |
 | rating prediction | predicción de calificaciones | proposed | rating-prediction: Estimating a user's numerical rating for an item. |  |
 | ranking | ordenación | proposed | ranking: Ordering items according to a relevance or preference score. | [datitos-curso-ap](https://github.com/datitos/curso-aprendizaje-profundo/blob/3bc0fd2d396ab3e85c967e901319b2fe11f16deb/README.md#L140) |
@@ -870,8 +870,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | unknown token | token desconocido | proposed | unknown-token: A special token representing an item not present in a vocabulary. |  |
 | beginning-of-sequence token | token de inicio de secuencia | proposed | beginning-of-sequence-token: A special token indicating the start of a sequence. |  |
 | end-of-sequence token | token de fin de secuencia | proposed | end-of-sequence-token: A special token indicating the end of a sequence. |  |
-| embedding layer | capa de embedding | proposed | embedding-layer: A layer mapping discrete indices to learned vector representations. |  |
-| embedding dimension | dimensión del embedding | proposed | embedding-dimension: The number of components in each embedding vector. |  |
+| embedding layer | capa de embedding | verified_external | embedding-layer: A layer mapping discrete indices to learned vector representations. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
+| embedding dimension | dimensión del embedding | verified_external | embedding-dimension: The number of components in each embedding vector. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | center word | palabra central | proposed | center-word: The word used as the central item in a word-context training example. |  |
 | context word | palabra de contexto | proposed | context-word: A word appearing near a selected center word in a corpus. |  |
 | co-occurrence | coocurrencia | proposed | co-occurrence: The occurrence of two items within a defined context or window. |  |
@@ -896,13 +896,13 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | hypothesis | hipótesis | proposed | hypothesis: A statement whose relationship to a premise is assessed in natural language inference. |  |
 | contradiction | contradicción | proposed | contradiction: A relationship in which one statement is incompatible with another. |  |
 | attention weight | peso de atención | proposed | attention-weight: A coefficient controlling a value's contribution to an attention output. |  |
-| softmax temperature | temperatura de softmax | proposed | softmax-temperature: A scale parameter controlling the sharpness of a softmax distribution. |  |
+| softmax temperature | temperatura de softmax | verified_external | softmax-temperature: A scale parameter controlling the sharpness of a softmax distribution. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | attention masking | enmascaramiento de atención | proposed | attention-masking: Restricting which positions can contribute to attention outputs. |  |
 | causal masking | enmascaramiento causal | proposed | causal-masking: Preventing a sequence position from using information from future positions. |  |
 | padding mask | máscara de relleno | proposed | padding-mask: A mask preventing padding positions from contributing to a computation. |  |
 | absolute position | posición absoluta | proposed | absolute-position: A position represented relative to the beginning or another fixed reference. |  |
-| transformer encoder | codificador del Transformer | proposed | transformer-encoder: A transformer component that builds contextual representations of an input sequence. |  |
-| transformer decoder | decodificador del Transformer | proposed | transformer-decoder: A transformer component that generates output using causal attention, often with cross-attention. |  |
+| transformer encoder | codificador del Transformer | verified_external | transformer-encoder: A transformer component that builds contextual representations of an input sequence. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
+| transformer decoder | decodificador del Transformer | verified_external | transformer-decoder: A transformer component that generates output using causal attention, often with cross-attention. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | autoregressive decoding | decodificación autorregresiva | proposed | autoregressive-decoding: Generating a sequence one element at a time using previously generated elements as context. |  |
 | text generation | generación de texto | proposed | text-generation: Producing text with a model, optionally conditioned on a prompt or context. |  |
 | sequence generation | generación de secuencias | proposed | sequence-generation: Producing an ordered sequence of model outputs. |  |
@@ -967,7 +967,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | conditional denoising | eliminación condicional de ruido | proposed | conditional-denoising: Denoising while using additional conditioning information. |  |
 | guidance scale | escala de guiado | proposed | guidance-scale: A parameter controlling the strength of conditional guidance during generation. |  |
 | class conditioning | condicionamiento por clase | proposed | class-conditioning: Using a class label to guide a model's predictions or generation. |  |
-| diffusion transformer | Diffusion Transformer | proposed | diffusion-transformer: A transformer architecture used as a network in a diffusion model. |  |
+| diffusion transformer | Diffusion Transformer | verified_external | diffusion-transformer: A transformer architecture used as a network in a diffusion model. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | variational autoencoder | autocodificador variacional | proposed | variational-autoencoder: A latent-variable generative model trained using a variational objective. |  |
 | reconstruction error | error de reconstrucción | proposed | reconstruction-error: A measure of the difference between a reconstruction and the original or target. |  |
 | bottleneck | cuello de botella | proposed | bottleneck: A constrained intermediate representation that limits information or computation. |  |
@@ -1136,7 +1136,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | continuous normalizing flow | flujo normalizante continuo | proposed | continuous-normalizing-flow: A generative model using continuous-time invertible dynamics to transform a distribution. |  |
 | Jacobian determinant | determinante jacobiano | proposed | jacobian-determinant: The determinant of a transformation's Jacobian, describing local volume scaling. |  |
 | continuity equation | ecuación de continuidad | proposed | continuity-equation: An equation describing conservation of probability or mass as it flows through space. |  |
-| Kolmogorov forward equation | ecuación de Kolmogórov hacia adelante | proposed | kolmogorov-forward-equation: An equation describing the evolution of a stochastic process's probability distribution. |  |
+| Kolmogorov forward equation | ecuación de Kolmogorov hacia adelante | proposed | kolmogorov-forward-equation: An equation describing the evolution of a stochastic process's probability distribution. | author-ruling-es-2026-11-30: es/style.md §11.10 |
 | multi-query attention | atención de consulta múltiple | proposed | multi-query-attention: An attention variant in which multiple query heads share a single key-value head. |  |
 | query head | cabeza de consulta | proposed | query-head: An attention head that produces queries used to weight values. |  |
 | induction head | cabeza de inducción | proposed | induction-head: An attention head associated with continuing a repeated token pattern from earlier context. |  |
@@ -1151,7 +1151,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | tokens per second | tokens por segundo | proposed | tokens-per-second: A throughput measure counting tokens processed or generated per unit time. |  |
 | head dimension | dimensión de la cabeza | proposed | head-dimension: The dimension of the representation associated with an attention head. |  |
 | weight tying | vinculación de pesos | proposed | weight-tying: Sharing parameters between two or more model components, such as input and output embeddings. |  |
-| embedding table | tabla de embeddings | proposed | embedding-table: A table mapping discrete items to learned vectors. |  |
+| embedding table | tabla de embeddings | verified_external | embedding-table: A table mapping discrete items to learned vectors. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | output projection | proyección de salida | proposed | output-projection: A learned transformation mapping internal representations to an output space. |  |
 | induction circuit | circuito de inducción | proposed | induction-circuit: A mechanism associated with retrieving and continuing repeated patterns in a sequence. |  |
 | attention pattern | patrón de atención | proposed | attention-pattern: The distribution of attention weights across sequence positions. |  |
@@ -1170,7 +1170,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | half precision | media precisión | verified_external | half-precision: A floating-point format using fewer bits than single precision, commonly 16 bits. | review-es-bdf87e83e3: page |
 | single precision | precisión simple | proposed | single-precision: A floating-point format commonly represented using 32 bits. |  |
 | double precision | precisión doble | proposed | double-precision: A floating-point format commonly represented using 64 bits. |  |
-| floating-point format | formato de punto flotante | proposed | floating-point-format: A representation specifying how floating-point values are encoded. |  |
+| floating-point format | formato de punto flotante | verified_external | floating-point-format: A representation specifying how floating-point values are encoded. | [author-ruling-es-2026-11-30](https://github.com/smolix/d2l-localization/blob/main/glossary/notes/es-style-guide-corrections.md) |
 | loss scaling | escalado de la pérdida | proposed | loss-scaling: Scaling a loss during mixed-precision training to preserve small gradient values. |  |
 | activation memory | memoria de activaciones | proposed | activation-memory: Memory occupied by intermediate activations during a computation. |  |
 | all-gather | all-gather | proposed | all-gather: A collective operation that gathers contributions from all workers and distributes them to each. |  |
@@ -1194,20 +1194,31 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sample | muestra | proposed | sample: One draw from a probability distribution: a data example drawn from the data distribution, or an output drawn from a generative model. (A set of observations is a statistical sample; see random-sample.) |  |
 | loss | pérdida | proposed | loss: The value of the loss function for a prediction, an example or a minibatch; the quantity training minimizes. |  |
 | score | puntuación | proposed | score: A scalar that rates a candidate (a token, a key, an item, an output), as in an attention, ranking or evaluation score; not the score function of a density. |  |
-| batch | lote | proposed | batch: A set of examples processed together in one forward/backward pass (the full dataset in batch gradient descent, or a minibatch). |  |
+| batch | lote | verified_external | batch: A set of examples processed together in one forward/backward pass (the full dataset in batch gradient descent, or a minibatch). | author-ruling-es-2026-11-30: es/style.md §11.7 |
 | advantage | ventaja | proposed | advantage: In reinforcement learning, how much better an action is than the policy's average action in a state: A(s, a) = Q(s, a) - V(s). |  |
-| cost | costo | proposed | cost: The resources an operation consumes: time, memory, energy or money (computational cost). |  |
-| input |  | unresolved | input: The data or values fed into a model, layer or operation. |  |
-| output |  | unresolved | output: The values a model, layer or operation produces. |  |
-| parameter |  | unresolved | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. |  |
-| window |  | unresolved | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
-| patch |  | unresolved | patch: A small rectangular region of an input image or feature map. |  |
-| edge |  | unresolved | edge: A boundary in an image where intensity changes sharply. |  |
-| stack |  | unresolved | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
-| framework |  | unresolved | framework: A software library for building and training models, such as PyTorch or JAX. |  |
-| code |  | unresolved | program-code: Program text written in a programming language. |  |
-| dense layer |  | unresolved | dense-layer: A layer in which every output depends on every input through a learned weight. |  |
-| vertical |  | unresolved | vertical: Running from top to bottom, as a vertical edge or axis. |  |
-| notebook |  | unresolved | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
-| image |  | unresolved | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
-| locality |  | unresolved | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
+| cost | costo | verified_external | cost: The resources an operation consumes: time, memory, energy or money (computational cost). | author-ruling-es-2026-11-30: es/style.md §11.6 |
+| input | entrada | verified_external | input: The data or values fed into a model, layer or operation. | [es-laguna-vit-2026-11](https://riull.ull.es/xmlui/bitstream/handle/915/30330/Comparacion%20de%20modelos%20de%20machine%20learning%20para%20la%20clasificacion%20de%20imagenes.%20ViT%20vs.%20gMLP.pdf?sequence=1#page=19) |
+| output | salida | verified_external | output: The values a model, layer or operation produces. | [es-laguna-vit-2026-11](https://riull.ull.es/xmlui/bitstream/handle/915/30330/Comparacion%20de%20modelos%20de%20machine%20learning%20para%20la%20clasificacion%20de%20imagenes.%20ViT%20vs.%20gMLP.pdf?sequence=1#page=19) |
+| parameter | parámetro | verified_external | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. | [datitos-curso-ap](https://datitos.github.io/curso-aprendizaje-profundo/2021/); [review-es-7714442fb4](https://docs.python.org/es/3/glossary.html#term-parameter) |
+| window | ventana | verified_external | window: A region of fixed shape that slides over an input, or the span of context a model sees. | [es-cacic-2026-11](https://sedici.unlp.edu.ar/bitstream/handle/10915/113243/Documento_completo.pdf-PDFA.pdf?isAllowed=y&sequence=4#page=651) |
+| patch | parche | verified_external | patch: A small rectangular region of an input image or feature map. | [es-laguna-vit-2026-11](https://riull.ull.es/xmlui/bitstream/handle/915/30330/Comparacion%20de%20modelos%20de%20machine%20learning%20para%20la%20clasificacion%20de%20imagenes.%20ViT%20vs.%20gMLP.pdf?sequence=1#page=19) |
+| edge | borde | verified_external | edge: A boundary in an image where intensity changes sharply. | [es-mardel-2026-11](https://rinfi.fi.mdp.edu.ar/bitstream/handle/123456789/414/SAGregoracci%2BJPValeo-TFG-IEe-2020.pdf?isAllowed=y&sequence=3#page=67) |
+| stack | apilar | verified_external | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. | [es-carazo-2026-11](https://cienciadedatos.net/documentos/pydl01-introduccion-pytorch); [es-huawei-2026-11](https://res-static.hc-cdn.cn/cloudbu-site/intl/en-us/HCEDU/Certification%20Materials/HCIA-AIV3.0LabGuide%28SpanishVersion%29.pdf#page=47); [es-huawei-2026-11](https://res-static.hc-cdn.cn/cloudbu-site/intl/en-us/HCEDU/Certification%20Materials/HCIA-AIV3.0LabGuide%28SpanishVersion%29.pdf#page=47) |
+| framework | framework | verified_external | framework: A software library for building and training models, such as PyTorch or JAX. | [es-uba-2026-11](https://www.dc.uba.ar/wp-content/uploads/2024/12/CD-24-1429.pdf#page=3); [datitos-curso-ap](https://datitos.github.io/curso-aprendizaje-profundo/2021/); author-ruling-es-2026-11-30: es/style.md §11.7 |
+| code | código | verified_external | program-code: Program text written in a programming language. | [es-chile-2026-11](https://revistasdex.uchile.cl/index.php/int/article/download/15668/15695/41079#page=1) |
+| dense layer | capa densa | verified_external | dense-layer: A layer in which every output depends on every input through a learned weight. | [es-panama-2026-11](https://ridda2.utp.ac.pa/server/api/core/bitstreams/fbaf1b36-5b6b-4f49-8843-9f3d03148ab2/content#page=48) |
+| vertical | vertical | verified_external | vertical: Running from top to bottom, as a vertical edge or axis. | [es-mardel-2026-11](https://rinfi.fi.mdp.edu.ar/bitstream/handle/123456789/414/SAGregoracci%2BJPValeo-TFG-IEe-2020.pdf?isAllowed=y&sequence=3#page=67) |
+| notebook | cuaderno de Jupyter | verified_external | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. | [es-chile-2026-11](https://revistasdex.uchile.cl/index.php/int/article/download/15668/15695/41079#page=1) |
+| image | imagen | verified_external | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. | [es-laguna-vit-2026-11](https://riull.ull.es/xmlui/bitstream/handle/915/30330/Comparacion%20de%20modelos%20de%20machine%20learning%20para%20la%20clasificacion%20de%20imagenes.%20ViT%20vs.%20gMLP.pdf?sequence=1#page=19) |
+| locality | localidad | verified_external | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. | [es-laguna-cnn-2026-11](https://riull.ull.es/xmlui/bitstream/handle/915/30312/Sistema%20de%20deteccion%20de%20somnolencia.pdf?sequence=1#page=23) |
+| entry | elemento | verified_external | element: A single value at an index of a matrix or tensor. | author-ruling-es-2026-11-30: es/style.md §11.11 |
+| edge map | mapa de bordes | verified_external | edge-map: An image whose values indicate the locations or strengths of detected edges. | author-ruling-es-2026-11-30: es/style.md §12 |
+| flatten | aplanar | verified_external | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. | author-ruling-es-2026-11-30: es/style.md §12 |
+| banded matrix | matriz banda | verified_external | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. | author-ruling-es-2026-11-30: es/style.md §12 |
+| built-in | integrado | verified_external | built-in: Provided by the language or framework as part of its standard implementation. | author-ruling-es-2026-11-30: es/style.md §12 |
+| deep learning | aprendizaje profundo | verified_external | deep-learning: Machine learning with multiple layers of learned representations. | author-ruling-es-2026-11-30: es/style.md §12 |
+| machine learning | aprendizaje automático | verified_external | machine-learning: The study of algorithms that improve at a task through experience. | author-ruling-es-2026-11-30: es/style.md §12 |
+| array | array | verified_external | array: An indexed container of values arranged along one or more axes. | author-ruling-es-2026-11-30: es/style.md §12 |
+| optimizer | optimizador | verified_external | optimizer: An algorithm that updates model parameters to optimize an objective. | author-ruling-es-2026-11-30: es/style.md §12 |
+| post-training | postentrenamiento | verified_external | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. | author-ruling-es-2026-11-30: es/style.md §11.13 |
+| standard normal distribution | distribución normal estándar | verified_external | standard-normal-distribution: The normal distribution with mean zero and variance one. | author-ruling-es-2026-11-30: es/style.md §12 |

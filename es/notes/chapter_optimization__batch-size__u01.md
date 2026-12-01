@@ -1,0 +1,22 @@
+# Notes on chapter_optimization/batch-size.md#u01 (codex gpt-6.2-astra (low))
+
+- 754e990d, 9f953a45, ab6caecc, f7017527, cafa72dc, 353e1abf y 69e5acbb: Falsos positivos de «batch size» dentro de «critical batch size». El término completo es «tamaño crítico del lote», con la concordancia de número que corresponda.
+- c165652c y 0802a335: Falsos positivos de «batch sizes». Con «dos», la forma idiomática es «dos tamaños de lote».
+- 4249b65b, 1fd356fa y 9c4ab989: Falsos positivos de «initialization». «Al inicializar» conserva el sentido temporal con una construcción verbal.
+- b16a653f: El aviso de «batch size» correspondía a la variante «tamaño de lote». El texto revisado emplea «tamaño del lote».
+- 2d22cced y dbd79c7e: Falsos positivos de «batch size». Al indicar el tamaño asignado a uno o más lotes, se usa «lote de tamaño» o «lotes de tamaño».
+- d180120e: Falso positivo de «batch size». «Un lote de tamaño» introduce el valor en esa construcción. Además, la expresión protegida de la deriva acumulada carece del signo negativo de la ecuación anterior. La traducción se refiere a la magnitud de la expresión.
+- 829be3bc: El texto dice que se cargan ambos conjuntos en el acelerador. En el código de PyTorch, las imágenes y etiquetas de entrenamiento de Fashion-MNIST se transfieren al principio y las ventanas de WikiText-103 se transfieren conforme se extraen.
+- 9f953a45: El paréntesis de apertura de la ecuación de la frontera de Pareto queda dentro del bloque matemático y el de cierre queda fuera. Se conserva la delimitación del original.
+- dbd79c7e y dd7a785c: El original equipara $12{,}800$ imágenes con $1/5$ de época. Con 60 000 imágenes de entrenamiento, una quinta parte son 12 000. Se conservan ambas cantidades protegidas.
+- add7615f: El original dice «signal norm», pero la fórmula estima el cuadrado de la norma de la señal. La traducción nombra la magnitud de la fórmula.
+- cb84686c: El extremo inferior del intervalo de la diapositiva, 50 secuencias, equivale a unas 25 veces el valor inicial de 2. Se conservan el intervalo y el factor protegido $>30\times$.
+- d16b6c14: La fórmula muestra que el denominador de Adam es aproximadamente inversamente proporcional a la raíz cuadrada del tamaño del lote. En la etiqueta protegida «Unit-variance step noise», la varianza unitaria corresponde a $z$. El término completo tiene varianza $\eta^2$.
+- 5814ab3c: La diapositiva abrevia la unidad a «nats». Se especifica «nats por byte» de acuerdo con la descripción del mismo experimento en e0019e25.
+- 353e1abf: El original llama «asíntotas» a ambos valores. El número mínimo de pasos es un límite asintótico y el tamaño crítico del lote es el cociente entre la pendiente y el intercepto. La traducción usa «parámetros».
+- 1f81038b: El porcentaje de tiempo transcurrido supone que la duración de cada paso se mantiene al repartir el lote entre dos GPU. El cociente que aparece en la respuesta solo determina la proporción de pasos.
+- 0802a335: El rótulo identifica la esperanza del cuadrado de la norma del gradiente de minilote, que es la magnitud de la fórmula. En la última celda se conserva el orden original de los símbolos.
+- ed60f0a8: El desarrollo de la sección da una pérdida mínima debida al ruido proporcional a $\eta/b$. La traducción explicita esa proporcionalidad.
+- 9dfd9547 y 622e330d. La cota garantiza una disminución en esperanza. La traducción hace explícita la magnitud, porque la pérdida de un paso concreto puede aumentar.
+- ce4492b4 y 1f81038b. El ejercicio aplica la regla de la raíz cuadrada al pasar de $b = 64$ a $b = 128$ con $b_{\text{crit}} = 100$. La respuesta extrapola la regla más allá del umbral hasta el que la recomienda el procedimiento de la sección.
+- Los títulos de Momentum y Muon figuran como contexto sin bloques editables. La igualdad del nivel de ruido estacionario en Momentum y el signo y la normalización del paso espectral en Muon quedan pendientes de cotejo con sus derivaciones.

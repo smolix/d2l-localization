@@ -1,0 +1,10 @@
+# Notes on chapter_recurrent-modern/lstm.md#u02 (codex gpt-6.2-astra (low))
+
+- db300ba9: Falso positivo del glosario para «input gates». En «las puertas de olvido y de entrada», el sustantivo «puertas» se comparte entre los dos complementos coordinados. «De entrada» designa las puertas de entrada.
+- 517ea473, d27dfe23 y 16a6fdb9: Las cotas se deducen con los valores de puerta fijados por los sesgos y con la celda inicialmente en cero, como en la implementación. Cuando las proyecciones de entrada y del estado anterior contribuyen a las preactivaciones, los sesgos opuestos por sí solos no garantizan el acoplamiento ni la cota.
+- 4c82f655, 60de47a1 y 7c18aee3: El factor de atenuación y la semivida indicados suponen que la puerta del camino directo mantiene su valor inicial durante los pasos que se analizan. La traducción explicita ese supuesto.
+- 44b8bb72 y b02d74d4: Los valores pequeños indicados son representables en `float32`. Lo que se pierde por redondeo es su contribución al sumarlos a términos mucho mayores. El rótulo «Límite de precisión» y la respuesta describen ese mecanismo.
+- ea14933f: El símbolo de la matriz precede a sus dimensiones en español, por lo que se invierte el orden de los dos tokens matemáticos.
+- 445b54d6: El original atribuye el factor de contracción a toda señal. El radio espectral describe la tasa asintótica de los modos dominantes y no impone ese mismo factor a cada dirección ni en cada paso. Se conserva la formulación asintótica del borrador.
+- 26989872: Se aplica la misma precisión técnica que en 445b54d6. El factor deducido del radio espectral describe el decaimiento asintótico de los modos dominantes.
+- `29f7f6f1` — Falso positivo para «variance». La expresión «large variance between seeds» describe de forma cualitativa cuánto difieren los resultados entre semillas. «Grandes diferencias entre semillas» conserva ese sentido. La entrada «varianza» corresponde al estadístico definido como la esperanza de la desviación cuadrática respecto a la media.
