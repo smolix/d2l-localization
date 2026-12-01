@@ -72,7 +72,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - downsampling (spatial / temporal resolution) → 下采样 — 降低空间或时间分辨率；不用“降采样”
 - draft model (speculative decoding) → 草稿模型 — 投机解码中快速提议候选词元的小模型，配对“目标模型”（target model）
 - dropout → 暂退法 — 暂退层 / 暂退概率；每页首次出现注（dropout）
+- early stopping → 早停 — 依据验证集表现提前终止训练的正则化方法
 - Eckart–Young–Mirsky theorem → Eckart–Young–Mirsky 定理 — 截断奇异值分解最优低秩逼近定理
+- effective number of parameters → 有效参数量 — $\textrm{df}(\lambda) = \sum_j \mu_j / (\mu_j + \lambda)$
 - elementwise → 按元素 — 与“按行”（rowwise）、“按列”（columnwise）配对
 - epistemic uncertainty → 认知不确定性 — 因有限样本导致的模型参数不确定性，按 $1/\sqrt{n}$ 缩小
 - Euler–Maruyama scheme → 欧拉–丸山格式 — 随机微分方程一阶离散化格式（丸山恢复日文汉字）
@@ -95,6 +97,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Fréchet Inception distance / FID → Fréchet Inception 距离 — 保留缩写 FID
 - fully sharded data parallel / FSDP → 完全分片数据并行 — 将参数、梯度与优化器状态跨卡分片，保留缩写 FSDP
 - gated linear attention / GLA → 门控线性注意力 — 带数据相关遗忘门控的矩阵状态递推，保留缩写 GLA
+- generalization gap → 泛化差距 — $R[\hat{f}] - R_{\textrm{emp}}[\hat{f}]$
 - generalized advantage estimation / GAE → 广义优势估计 — 指数加权多步 TD 残差优势估计，保留缩写 GAE
 - goodput (training / serving systems) → 有效吞吐量 — 满足容错或延迟 SLO 的有效吞吐率；首次出现注（goodput）
 - gradient-noise scale → 梯度噪声尺度 — 衡量随机梯度信噪比并决定临界批量的标量指标
@@ -126,9 +129,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - L-smooth / L-smoothness → $L$-光滑 / $L$-光滑性 — 梯度满足利普希茨连续的优化光滑性条件
 - Langevin dynamics → 朗之万动力学 — 沿对数密度梯度加布朗噪声演化的随机动力学
 - Language Models (book part) → 语言模型
+- Lasso → Lasso — 保留英文原名，$\ell_1$ 范数稀疏回归方法
 - latent diffusion model / LDM → 潜在扩散模型 — 在自编码器潜在空间训练扩散模型，保留缩写 LDM
 - lazy initialization → 延迟初始化 — PyTorch `LazyLinear` 等在首次前向传播推断输入维度后初始化参数
 - learning-rate transfer → 学习率迁移 — 在小宽度代理模型调优超参数并零样本迁移至大模型（$\mu$P）
+- leave-one-out cross-validation → 留一法交叉验证 — $K = n$ 折交叉验证的极端情形
 - linear attention → 线性注意力 — 用核特征映射交换矩阵乘法结合律以实现线性复杂度注意力
 - linear–quadratic regulator / LQR → 线性二次型调节器 — 线性动力学与二次代价最优反馈控制器，保留缩写 LQR
 - load-balancing loss (MoE) → 负载均衡损失 — 防止混合专家路由器坍缩到少数专家的辅助损失
@@ -203,6 +208,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - reverse-time SDE → 逆时随机微分方程 — 依赖边缘分数函数从纯噪声逆向生成样本的随机微分方程
 - reward hacking → 奖励投机 — 策略利用奖励模型漏洞刷高代理分数而偏离真实意图的现象
 - ridge point (Roofline) → 屋脊拐点 — 算力屋顶与访存带宽斜线相交的临界算术强度 $I^* = P/\beta$；勿译“岭点”
+- ridge regression → 岭回归 — 统计学中的 $\ell_2$ 范数平方惩罚线性回归
 - RMSNorm / root mean square layer normalization → 均方根层规范化 — 省略均值中心化仅按均方根缩放的层规范化，简称 RMSNorm
 - Roofline model → Roofline 模型 — 以算术强度为横轴刻画算力上限与带宽上限的性能包络模型
 - rotary position embedding / RoPE → 旋转位置编码 — 对查询与键施加相对位置复平面旋转的位置编码，保留缩写 RoPE
@@ -213,10 +219,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - score function (diffusion density gradient) → 分数函数 — 对数数据密度关于样本的梯度 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$
 - score function (likelihood parameter gradient) → 计分函数 — 对数似然关于模型参数的梯度 $\nabla_\theta \log p_\theta(\mathbf{x})$
 - sharding (distributed training state) → 分片 — 分布式状态切分（ZeRO/FSDP）；与张量下标“切片”（slicing）严格区分
+- shrinkage factor → 收缩因子 — 岭回归沿特征向量方向的系数 $\mu_j / (\mu_j + \lambda)$
 - skip-gram → 跳元模型 — 每页首次出现注（skip-gram）
 - Slater's condition → Slater 条件 — 存在严格可行内点以保证凸优化强对偶成立的约束规范条件
 - sliding-window attention / SWA → 滑动窗口注意力 — 每个词元仅关注固定局部窗口内前序词元的稀疏注意力，保留缩写 SWA
 - soft actor–critic / SAC → 柔性演员–评论员 — 最大熵异轨策略演员–评论员算法，保留缩写 SAC
+- soft-thresholding → 软阈值化 — $\ell_1$ 范数的近端算子更新步
 - spectral normalization → 谱规范化 — 将权重矩阵除以其最大奇异值以约束利普希茨常数的规范化方法
 - spectral steepest descent → 谱范数最速下降 — 在谱范数（算子诱导范数）约束下求最速下降方向的矩阵优化框架
 - speculative decoding → 投机解码 — 草稿模型串行提议、目标模型单次并行验证的无损加速解码（亦称推测解码）
@@ -229,6 +237,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - SwiGLU → SwiGLU — 基于 Swish 门控线性单元的前馈网络激活层，专名保留英文
 - temporal-difference learning / TD learning → 时序差分学习 — 结合蒙特卡罗采样与动态规划自举的强化学习方法，保留缩写 TD
 - Thompson sampling → 汤普森采样 — 按参数后验分布采样并执行贪心最优动作的贝叶斯探索策略
+- Tikhonov regularization → Tikhonov 正则化 — 保持人名拉丁字母 + 空格 + 正则化
 - time per output token / TPOT → 每输出词元耗时 — 自回归解码阶段生成相邻词元的平均间隔延迟，保留缩写 TPOT
 - time to first token / TTFT → 首词元延迟 — 从请求到达至返回首个生成词元的端到端耗时，保留缩写 TTFT
 - token → 词元 — 衍生词：词元化（tokenize）、词表（vocabulary）
