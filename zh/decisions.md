@@ -12,6 +12,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - adaptive layer norm zero / adaLN-Zero → 零初始化自适应层规范化 — DiT 条件注入层，保留缩写 adaLN-Zero
 - Advanced (book part) → 进阶篇
 - agentic AI → 智能体式 AI — 前言与正文统一译法，首次出现可括号附英文
+- aleatoric uncertainty → 偶然不确定性 — 数据本身固有的不可约随机性，与认知不确定性配对
 - all-gather / All-Gather → 全收集 — 集合通信原语，首次出现可注（All-Gather）
 - all-reduce / All-Reduce → 全归约 — 集合通信原语，环形变体为环形全归约（Ring All-Reduce）
 - all-to-all / All-to-All → 全对全通信 — MoE 专家并行跨卡路由原语，首次出现可注（All-to-All）
@@ -21,6 +22,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - attention sink → 注意力汇点 — 第 11 章 KV 缓存初始词元汇点；严禁译为“注意力汇聚”
 - attention with linear biases / ALiBi → 线性偏置注意力 — 保留缩写 ALiBi
 - Attic (book part) → 历史归档 — 收录第一版待重构更新的章节
+- base-rate neglect → 基准率谬误 — 贝叶斯推断中忽略先验患病率/基准率的常见谬误
 - Basics (book part) → 基础篇
 - behavior cloning / BC → 行为克隆 — 第 14.5 节示范学习基线方法
 - Bellman expectation equation → 贝尔曼期望方程 — 给定策略下的状态或动作价值递推方程
@@ -72,10 +74,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - dropout → 暂退法 — 暂退层 / 暂退概率；每页首次出现注（dropout）
 - Eckart–Young–Mirsky theorem → Eckart–Young–Mirsky 定理 — 截断奇异值分解最优低秩逼近定理
 - elementwise → 按元素 — 与“按行”（rowwise）、“按列”（columnwise）配对
+- epistemic uncertainty → 认知不确定性 — 因有限样本导致的模型参数不确定性，按 $1/\sqrt{n}$ 缩小
 - Euler–Maruyama scheme → 欧拉–丸山格式 — 随机微分方程一阶离散化格式（丸山恢复日文汉字）
 - evidence lower bound / ELBO → 证据下界 — 变分推断目标下界，保留缩写 ELBO
 - expectation–maximization / EM → 期望最大化算法 — 含潜在变量模型的迭代极大似然算法，保留缩写 EM
 - experience replay / replay buffer → 经验回放 / 经验回放池 — 异轨策略强化学习存储与重采样历史转移
+- explaining away → 解释消除 — 在共同结果被观测到后，原本独立的多个原因之间产生负相关
 - exponential family → 指数族 — 具有自然参数与充分统计量的概率分布族
 - f-divergence → $f$-散度 — 凸生成函数定义的概率散度族
 - false discovery rate / FDR → 错误发现率 — 多重假设检验中错误拒绝占总拒绝比例的期望，保留缩写 FDR
@@ -87,6 +91,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - flow matching → 流匹配 — 直接回归生成概率路径边缘速度场的连续生成建模框架
 - flow-map distillation → 流映射蒸馏 — 学习任意两时刻间积分流映射的少步扩散蒸馏
 - Fokker–Planck equation → 福克–普朗克方程 — 刻画扩散过程边缘概率密度演化的偏微分方程
+- Frobenius norm → Frobenius 范数 — 与 glossary 一致，保留英文人名 Frobenius
 - Fréchet Inception distance / FID → Fréchet Inception 距离 — 保留缩写 FID
 - fully sharded data parallel / FSDP → 完全分片数据并行 — 将参数、梯度与优化器状态跨卡分片，保留缩写 FSDP
 - gated linear attention / GLA → 门控线性注意力 — 带数据相关遗忘门控的矩阵状态递推，保留缩写 GLA
@@ -95,6 +100,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - gradient-noise scale → 梯度噪声尺度 — 衡量随机梯度信噪比并决定临界批量的标量指标
 - group relative policy optimization / GRPO → 组相对策略优化 — 以同提示组内平均奖励为基线的无评论员策略优化，保留缩写 GRPO
 - grouped-query attention / GQA → 分组查询注意力 — 多个查询头共享一组键值头以压缩 KV 缓存，保留缩写 GQA
+- Hadamard product → Hadamard 积 — 与 glossary 一致，保留英文人名 Hadamard
 - Hamiltonian Monte Carlo / HMC → 哈密顿蒙特卡罗 — 利用哈密顿动力学提议远距离样本的 MCMC 方法，保留缩写 HMC
 - high-bandwidth memory / HBM → 高带宽显存 — GPU 主显存，保留缩写 HBM
 - Hoeffding's inequality → 霍夫丁不等式 — 有界独立随机变量之和的指数集中不等式
@@ -214,6 +220,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - spectral normalization → 谱规范化 — 将权重矩阵除以其最大奇异值以约束利普希茨常数的规范化方法
 - spectral steepest descent → 谱范数最速下降 — 在谱范数（算子诱导范数）约束下求最速下降方向的矩阵优化框架
 - speculative decoding → 投机解码 — 草稿模型串行提议、目标模型单次并行验证的无损加速解码（亦称推测解码）
+- standard error / SE → 标准误 — 样本估计量的标准差 $\sigma/\sqrt{n}$，与样本标准差 $\sigma$ 区分
 - standardization (zero-mean unit-variance) → 标准化 — 减均值除标准差 $(x-\mu)/\sigma$；与神经网络层“规范化”区分
 - stationary (stochastic process) → 平稳 — 平稳过程 / 平稳分布；严禁误译为力学“静止”
 - structured preconditioner → 结构化预条件子 — 利用克罗内克积等结构近似曲率矩阵的二阶预条件子（如 K-FAC、Shampoo）
