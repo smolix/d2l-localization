@@ -1,0 +1,238 @@
+# Decisions log: 中文 (zh)
+
+Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below has one line per English term and sense, `- english / variant (sense) → term — note`; a work file shows only the lines whose English occurs in its unit. `l10n apply` appends a section per unit after the lexicon; each chapter's editorial pass folds them in with `bin/l10n fold zh <lines>` (DESIGN.md §5).
+
+## Lexicon
+
+<!-- l10n:lexicon -->
+- accuracy (classification metric) → 准确率 — 分类正确比例；禁用裸“精度”（留给浮点精度）
+- activation checkpointing / gradient checkpointing → 激活检查点 — 反向传播时重计算中间激活（亦称激活重计算）
+- active parameters (MoE) → 激活参数量 — 单个词元实际路由触发的参数规模，区别于总参数量
+- actor-critic / Actor–Critic → 演员–评论员 — 策略网络为演员（actor），价值评估网络为评论员（critic）
+- adaptive layer norm zero / adaLN-Zero → 零初始化自适应层规范化 — DiT 条件注入层，保留缩写 adaLN-Zero
+- Advanced (book part) → 进阶篇
+- all-gather / All-Gather → 全收集 — 集合通信原语，首次出现可注（All-Gather）
+- all-reduce / All-Reduce → 全归约 — 集合通信原语，环形变体为环形全归约（Ring All-Reduce）
+- all-to-all / All-to-All → 全对全通信 — MoE 专家并行跨卡路由原语，首次出现可注（All-to-All）
+- arithmetic intensity (Roofline) → 算术强度 — 每字节访存对应的浮点运算次数（FLOPs/Byte）
+- attention pooling → 注意力汇聚 — 第 10 章 Nadaraya–Watson 与 QKV 加权汇聚
+- attention scoring function → 注意力评分函数 — 第 10 章查询与键的相容性打分函数 $a(\mathbf{q}, \mathbf{k})$
+- attention sink → 注意力汇点 — 第 11 章 KV 缓存初始词元汇点；严禁译为“注意力汇聚”
+- attention with linear biases / ALiBi → 线性偏置注意力 — 保留缩写 ALiBi
+- Attic (book part) → 历史归档 — 收录第一版待重构更新的章节
+- Basics (book part) → 基础篇
+- behavior cloning / BC → 行为克隆 — 第 14.5 节示范学习基线方法
+- Bellman expectation equation → 贝尔曼期望方程 — 给定策略下的状态或动作价值递推方程
+- Bellman optimality equation → 贝尔曼最优方程 — 最优价值函数满足的不动点方程
+- Benamou–Brenier theorem → Benamou–Brenier 定理 — 最优传输的流体力学动态刻画定理
+- benign overfitting → 良性过拟合 — 插值噪声标签但测试风险仍保持低位的现象
+- Benjamini–Hochberg procedure → Benjamini–Hochberg 过程 — 控制错误发现率（FDR）的多重检验方法
+- Bernstein inequality → 伯恩斯坦不等式 — 含方差项的有界随机变量集中不等式
+- bias (layer parameter) → 偏置 — 仿射变换加性参数 $b$
+- bias (statistical estimator) → 偏差 — $\mathbb{E}[\hat{\theta}] - \theta$，用于偏差–方差分解
+- bias–variance decomposition → 偏差–方差分解 — 用一字线 `–` 连接
+- blockwise online softmax → 分块在线 softmax — FlashAttention 核心分块递推归一化算法
+- bootstrap (statistical resampling) → 自助法 — 第 36.5 节有放回重采样；严格区别于强化学习“自举”
+- bootstrapping (TD reinforcement learning) → 自举 — 第 14.3 节用当前价值估计更新目标值
+- Cauchy–Schwarz inequality → 柯西–施瓦茨不等式 — 内积空间基本不等式
+- Chinchilla scaling law / compute-optimal scaling → 计算最优缩放定律 — 固定算力预算下模型规模与训练词元数的最优分配
+- chunked prefill → 分块预填充 — 将长提示拆分为固定词元块与解码请求交错批处理
+- classifier-free guidance / CFG → 无分类器引导 — 保留缩写 CFG
+- compute-bound (Roofline) → 计算受限 — 受算力屋顶限制；严禁译为“计算绑定”
+- concatenate (tensor operation) → 连结 — 沿轴拼接张量；与拓扑“连接”（connection）严格区分
+- conditional flow matching / CFM → 条件流匹配 — 保留缩写 CFM
+- conservative Q-learning / CQL → 保守 Q 学习 — 离线强化学习悲观价值正则化算法，保留缩写 CQL
+- consistency model → 一致性模型 — 将扩散轨迹上任意点直接映射回干净起点的少步生成模型
+- continuous adjoint method → 连续伴随法 — 神经常微分方程反向传播伴随状态法
+- continuous batching → 连续批处理 — 服务系统按迭代步动态插入新请求并移出已完成序列
+- Cramér–Rao lower bound / CRLB → 克拉美–罗下界 — 无偏估计量方差下界，保留缩写 CRLB
+- credit assignment (reinforcement learning) → 信用分配 — 严禁误译为“学分分配”
+- critic (actor-critic RL) → 评论员 — 亦称价值评估器
+- critic (WGAN / IPM) → 评判器 — 无约束实值打分网络，严格区别于二分类“判别器”
+- critical batch size → 临界批量大小 — 数据并行线性加速开始饱和的转折批量规模
+- CUDA graph → CUDA 图 — 将一串 GPU 内核捕获为单次重放图的降开销机制
+- dataset aggregation / DAgger → 数据集聚合算法 — 交互式模仿学习算法，保留缩写 DAgger
+- decode (LLM autoregressive generation) → 解码 — 与“预填充”（prefill）配对使用
+- decoupled weight decay → 解耦权重衰减 — AdamW 将权重衰减与自适应梯度缩放分离
+- DeltaNet / gated DeltaNet → DeltaNet / 门控 DeltaNet — 基于 Delta 纠错法则的线性注意力架构，专名保留英文
+- denoising diffusion implicit model / DDIM → 去噪扩散隐式模型 — 确定性非马尔可夫扩散采样器，保留缩写 DDIM
+- denoising diffusion probabilistic model / DDPM → 去噪扩散概率模型 — 保留缩写 DDPM
+- denoising score matching / DSM → 去噪分数匹配 — 从加噪样本回归分数函数的训练目标
+- diffusion Transformer / DiT → 扩散 Transformer — 保留缩写 DiT
+- direct preference optimization / DPO → 直接偏好优化 — 保留缩写 DPO
+- discrete masked diffusion → 离散掩码扩散 — 在离散词元空间按掩码转移核去噪的扩散模型
+- double descent → 双下降现象 — 测试风险随模型容量越过插值阈值再次下降的现象
+- Double DQN → 双重深度 Q 网络 — 解耦动作选择与动作评估以消除最大化偏差，简称 Double DQN
+- downsampling (spatial / temporal resolution) → 下采样 — 降低空间或时间分辨率；不用“降采样”
+- draft model (speculative decoding) → 草稿模型 — 投机解码中快速提议候选词元的小模型，配对“目标模型”（target model）
+- dropout → 暂退法 — 暂退层 / 暂退概率；每页首次出现注（dropout）
+- Eckart–Young–Mirsky theorem → Eckart–Young–Mirsky 定理 — 截断奇异值分解最优低秩逼近定理
+- elementwise → 按元素 — 与“按行”（rowwise）、“按列”（columnwise）配对
+- Euler–Maruyama scheme → 欧拉–丸山格式 — 随机微分方程一阶离散化格式（丸山恢复日文汉字）
+- evidence lower bound / ELBO → 证据下界 — 变分推断目标下界，保留缩写 ELBO
+- expectation–maximization / EM → 期望最大化算法 — 含潜在变量模型的迭代极大似然算法，保留缩写 EM
+- experience replay / replay buffer → 经验回放 / 经验回放池 — 异轨策略强化学习存储与重采样历史转移
+- exponential family → 指数族 — 具有自然参数与充分统计量的概率分布族
+- f-divergence → $f$-散度 — 凸生成函数定义的概率散度族
+- false discovery rate / FDR → 错误发现率 — 多重假设检验中错误拒绝占总拒绝比例的期望，保留缩写 FDR
+- false sharing (CPU cache line) → 伪共享 — 多核缓存行伪共享；严禁直译为“错误共享”
+- feature map (CNN spatial tensor) → 特征图 — 卷积层空间激活张量；“特征映射”仅用于核方法 $\phi(\mathbf{x})$
+- Fisher divergence → 费希尔散度 — 两个概率分布分数函数之差的均方距离
+- Fisher information matrix / FIM → 费希尔信息矩阵 — 对数似然计分函数的协方差矩阵
+- FlashAttention → FlashAttention — 分块片上融合精确注意力算法，专名保留英文
+- flow matching → 流匹配 — 直接回归生成概率路径边缘速度场的连续生成建模框架
+- flow-map distillation → 流映射蒸馏 — 学习任意两时刻间积分流映射的少步扩散蒸馏
+- Fokker–Planck equation → 福克–普朗克方程 — 刻画扩散过程边缘概率密度演化的偏微分方程
+- Fréchet Inception distance / FID → Fréchet Inception 距离 — 保留缩写 FID
+- fully sharded data parallel / FSDP → 完全分片数据并行 — 将参数、梯度与优化器状态跨卡分片，保留缩写 FSDP
+- gated linear attention / GLA → 门控线性注意力 — 带数据相关遗忘门控的矩阵状态递推，保留缩写 GLA
+- generalized advantage estimation / GAE → 广义优势估计 — 指数加权多步 TD 残差优势估计，保留缩写 GAE
+- goodput (training / serving systems) → 有效吞吐量 — 满足容错或延迟 SLO 的有效吞吐率；首次出现注（goodput）
+- gradient-noise scale → 梯度噪声尺度 — 衡量随机梯度信噪比并决定临界批量的标量指标
+- group relative policy optimization / GRPO → 组相对策略优化 — 以同提示组内平均奖励为基线的无评论员策略优化，保留缩写 GRPO
+- grouped-query attention / GQA → 分组查询注意力 — 多个查询头共享一组键值头以压缩 KV 缓存，保留缩写 GQA
+- Hamiltonian Monte Carlo / HMC → 哈密顿蒙特卡罗 — 利用哈密顿动力学提议远距离样本的 MCMC 方法，保留缩写 HMC
+- high-bandwidth memory / HBM → 高带宽显存 — GPU 主显存，保留缩写 HBM
+- Hoeffding's inequality → 霍夫丁不等式 — 有界独立随机变量之和的指数集中不等式
+- hybrid SSM–attention architecture → 混合状态空间–注意力架构 — 交替堆叠线性递推层与精确自注意力层的架构
+- Image Models (book part) → 图像模型
+- induction head → 归纳头 — 检索历史上下文中 `[A][B] ... [A]` 模式并预测 `[B]` 的双层注意力回路
+- inductive bias → 归纳偏置 — 模型架构内建的先验假设
+- InfoNCE → InfoNCE — 噪声对比估计互信息下界损失，专名保留英文
+- integral probability metric / IPM → 积分概率度量 — 基于检验函数族上确界定义的分布距离，保留缩写 IPM
+- Itô's lemma / Itô SDE → 伊藤引理 / 伊藤随机微分方程 — 恢复日文汉字“伊藤”
+- Jacobian–vector product / JVP → 雅可比向量积 — 前向模式自动微分基本运算，保留缩写 JVP
+- Karush–Kuhn–Tucker conditions / KKT conditions → KKT 条件 — 约束优化一阶必要条件，首次出现可展开为卡鲁什–库恩–塔克条件
+- kernel (convolution) → 卷积核 — 严禁误译为操作系统“内核”
+- kernel (GPU / CUDA / OS) → 内核 — 用于 CUDA 内核、内核启动、内核融合
+- kernel (kernel methods / covariance) → 核函数 — 用于核矩阵、核技巧、高斯过程协方差核
+- kernel (null space of linear map) → 核 — 线性映射的零空间
+- kernel fusion / operator fusion → 算子融合 / 内核融合 — 将多个逐元素或归约算子合并为单次片上内核执行
+- kernel Inception distance / KID → 核 Inception 距离 — 无偏多项式核 MMD 图像生成评估指标，保留缩写 KID
+- kernel launch → 内核启动 — CPU 向 GPU 提交 CUDA 内核的启动过程；严禁译为“核函数启动”
+- kernelized Stein discrepancy / KSD → 核化 Stein 差异 — 无需归一化常数的再生核希尔伯特空间拟合优度度量
+- KL-regularized reinforcement learning → KL 正则化强化学习 — 在策略目标中惩罚相对参考策略的 KL 散度
+- KV cache → KV 缓存 — 自回归解码缓存历史键值张量，首次出现可注（键值缓存）
+- L-smooth / L-smoothness → $L$-光滑 / $L$-光滑性 — 梯度满足利普希茨连续的优化光滑性条件
+- Langevin dynamics → 朗之万动力学 — 沿对数密度梯度加布朗噪声演化的随机动力学
+- Language Models (book part) → 语言模型
+- latent diffusion model / LDM → 潜在扩散模型 — 在自编码器潜在空间训练扩散模型，保留缩写 LDM
+- lazy initialization → 延迟初始化 — PyTorch `LazyLinear` 等在首次前向传播推断输入维度后初始化参数
+- learning-rate transfer → 学习率迁移 — 在小宽度代理模型调优超参数并零样本迁移至大模型（$\mu$P）
+- linear attention → 线性注意力 — 用核特征映射交换矩阵乘法结合律以实现线性复杂度注意力
+- linear–quadratic regulator / LQR → 线性二次型调节器 — 线性动力学与二次代价最优反馈控制器，保留缩写 LQR
+- load-balancing loss (MoE) → 负载均衡损失 — 防止混合专家路由器坍缩到少数专家的辅助损失
+- log-partition function → 对数配分函数 — 指数族归一化常数的对数 $A(\theta) = \log Z(\theta)$
+- log-SNR → 对数信噪比 — 高斯概率路径参数化标量 $\lambda_t = \log(\alpha_t^2/\sigma_t^2)$
+- logit / logits → logit — 保留英文单数 `logit`；首次出现注（对数几率，即未规范化的预测分数）
+- low-rank adaptation / LoRA → 低秩适配 — 冻结预训练权重并训练低秩增量矩阵的参数高效微调，保留缩写 LoRA
+- Mamba / selective state space model → Mamba / 选择性状态空间模型 — 参数随输入动态变化的状态空间模型
+- Markov decision process / MDP → 马尔可夫决策过程 — 保留缩写 MDP
+- Mathematics for Deep Learning (book part) → 深度学习数学基础
+- matrix-state recurrence → 矩阵状态递推 — 以矩阵外积累加更新固定大小记忆状态的序列递推层
+- maximal update parametrization / muP → 最大更新参数化 — 跨宽度保持特征学习与最优学习率稳定的参数化，保留符号 $\mu$P
+- maximum-entropy reinforcement learning → 最大熵强化学习 — 同时最大化累积奖励与策略熵的强化学习框架
+- maximum mean discrepancy / MMD → 最大均值差异 — 再生核希尔伯特空间均值嵌入距离，保留缩写 MMD
+- McDiarmid's inequality → 麦克迪尔米德不等式 — 满足有界差分性质多元函数的集中不等式
+- MeanFlow → MeanFlow — 直接学习区间平均速度场的单步生成模型，专名保留英文
+- memory footprint → 显存占用 / 内存占用 — GPU 场景用“显存占用”，主机内存用“内存占用”；勿用裸“显存”
+- memory-bandwidth-bound / bandwidth-bound (Roofline) → 访存带宽受限 — 简称“访存受限”；严禁译为“内存绑定”
+- mixed-precision training → 混合精度训练 — 以 `bf16`/`fp16`/`fp8` 执行矩阵乘并以 `fp32` 维护主权重与累加器
+- mixture of experts / MoE → 混合专家模型 — 保留缩写 MoE
+- model predictive control / MPC → 模型预测控制 — 滚动时域在线规划与首步执行控制方法，保留缩写 MPC
+- multi-head latent attention / MLA → 多头潜在注意力 — 低秩联合压缩键值缓存的注意力机制，保留缩写 MLA
+- multi-query attention / MQA → 多查询注意力 — 所有查询头共享单一键值头的注意力变体，保留缩写 MQA
+- Muon → Muon — 基于 Newton–Schulz 矩阵正交化的谱范数最速下降优化器，专名保留英文
+- mutual information neural estimation / MINE → 互信息神经估计 — 基于 Donsker–Varadhan 表示的互信息下界估计，保留缩写 MINE
+- neural ODE → 神经常微分方程 — 用神经网络参数化连续时间向量场的模型
+- Newton–Schulz iteration → Newton–Schulz 迭代 — 仅用矩阵乘法快速逼近极分解正交因子的多项式迭代
+- normalization (neural network layer) → 规范化 — 本书统一用批量规范化 / 层规范化 / 组规范化 / 谱规范化；§7.3 首见注“亦称归一化”
+- normalizing flow → 归一化流 — 基于可逆变换与雅可比行列式的精确似然生成模型
+- off-policy → 异轨策略 — 行为策略与目标策略不同；严禁译为“离线策略”（避免与离线强化学习冲突）
+- offline reinforcement learning / offline RL → 离线强化学习 — 仅从静态历史交互数据集中学习策略，无在线环境交互
+- on-chip SRAM → 片上 SRAM — GPU 流式多处理器高速共享存储与寄存器级缓存
+- on-policy → 同轨策略 — 使用当前目标策略自身采集的数据进行更新
+- optimal transport → 最优传输 — 最小化分布间搬运代价的耦合与度量理论
+- Ornstein–Uhlenbeck process / OU process → Ornstein–Uhlenbeck 过程 / OU 过程 — 均值回复线性随机微分方程过程
+- overhead-bound (Roofline) → 开销受限 — 受 Python 调度或 CUDA 内核启动延迟限制
+- PagedAttention → PagedAttention — 以虚拟内存分页管理非连续 KV 缓存块的注意力机制，专名保留英文
+- parallel associative scan / parallel prefix scan → 并行结合扫描 — 利用结合律在 $\mathcal{O}(\log T)$ 并行深度内求线性递推前缀和
+- partition function → 配分函数 — 概率模型归一化常数 $Z(\theta)$
+- permutation test → 置换检验 — 基于可交换性重排样本标签的精确非参数假设检验
+- Pinsker's inequality → Pinsker 不等式 — 用 KL 散度给出全变分距离上界的不等式
+- pooling → 汇聚 — 本书统一用汇聚层 / 最大汇聚 / 平均汇聚 / 注意力汇聚；§6.5 首见注“亦称池化”
+- post-training → 后训练 — 预训练之后的指令微调、偏好对齐与强化学习阶段统称
+- Post-Norm → 后置规范化 — 残差相加之后施加层规范化，保留英文对照 Post-Norm
+- Pre-Norm → 前置规范化 — 子层入口处施加层规范化以保持残差主干恒等畅通，保留英文对照 Pre-Norm
+- precision (classification metric) → 精确率 — 阳性预测值 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$；定义处可注“亦称查准率”，禁用裸“精度”
+- precision (floating-point format) → 精度 — 用于单精度、半精度、混合精度、低精度
+- preconditioner → 预条件子 — 改善海森矩阵条件数的缩放矩阵或算子；严禁译为“预处理器”
+- preconditioning (numerical optimization) → 预条件 — 数值优化曲率重缩放；严禁译为“预处理”（数据预处理）
+- prefill (LLM inference) → 预填充 — 并行处理输入提示词元并构建初始 KV 缓存的计算密集阶段
+- prefill–decode disaggregation / PD disaggregation → 预填充–解码分离 — 将预填充与解码部署在不同硬件实例池的服务架构
+- probability-flow ODE → 概率流常微分方程 — 与扩散随机微分方程共享完全相同边缘分布族的确定性常微分方程
+- proximal policy optimization / PPO → 近端策略优化 — 基于截断概率比代理目标的一阶策略优化算法，保留缩写 PPO
+- pseudospectrum → 伪谱 — 非正规矩阵在微小扰动下特征值可能漂移到的复平面区域
+- Q-learning → Q 学习 — 异轨策略时序差分控制算法
+- QK circuit / OV circuit → QK 回路 / OV 回路 — Transformer 注意力头决定“关注何处”与“写入何值”的低秩双回路分解
+- QK-Norm / query–key normalization → 查询–键规范化 — 在点积注意力前对查询和键施加规范化，简称 QK-Norm
+- quantized LoRA / QLoRA → 量化低秩适配 — 4 位 NF4 量化底座配对高精度 LoRA 适配器的微调方法，保留缩写 QLoRA
+- quasi-Newton method → 拟牛顿法 — 仅利用一阶梯度差迭代逼近逆海森矩阵的二阶优化方法（如 BFGS、L-BFGS）
+- Rademacher complexity → Rademacher 复杂度 — 度量假设类拟合随机正负号能力的泛化容量指标
+- recall (classification metric) → 召回率 — 真正例率 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$；定义处可注“亦称查全率”
+- rectified flow → 整流流 — 沿直线插值路径训练常微分方程速度场的流匹配方法；首次出现注（Rectified Flow）
+- reduce-scatter / Reduce-Scatter → 归约散播 — 先跨卡归约再按分片散播结果的集合通信原语
+- reflow → 重整流 — 用耦合样本对重训整流流以拉直采样轨迹的过程
+- REINFORCE → REINFORCE 算法 — 蒙特卡罗策略梯度基础算法，专名保留大写英文
+- reinforcement learning with verifiable rewards / RLVR → 可验证奖励强化学习 — 使用数学答案或单元测试等确定性验证器提供奖励的后训练范式，保留缩写 RLVR
+- relativistic pairing GAN / RpGAN → 相对论配对生成对抗网络 — 判别真假样本对相对真实度的对抗训练目标，保留缩写 RpGAN
+- relaxed smoothness / (L_0, L_1)-smoothness → $(L_0, L_1)$-松弛光滑性 — 海森范数随梯度范数线性增长的光滑性假设
+- residual stream → 残差流 — Transformer 各层注意力头与前馈网络共同读写的主干表示通道
+- reverse-time SDE → 逆时随机微分方程 — 依赖边缘分数函数从纯噪声逆向生成样本的随机微分方程
+- reward hacking → 奖励投机 — 策略利用奖励模型漏洞刷高代理分数而偏离真实意图的现象
+- ridge point (Roofline) → 屋脊拐点 — 算力屋顶与访存带宽斜线相交的临界算术强度 $I^* = P/\beta$；勿译“岭点”
+- RMSNorm / root mean square layer normalization → 均方根层规范化 — 省略均值中心化仅按均方根缩放的层规范化，简称 RMSNorm
+- Roofline model → Roofline 模型 — 以算术强度为横轴刻画算力上限与带宽上限的性能包络模型
+- rotary position embedding / RoPE → 旋转位置编码 — 对查询与键施加相对位置复平面旋转的位置编码，保留缩写 RoPE
+- router (MoE) → 路由器 — 混合专家层将词元分配给 Top-$k$ 专家的门控模块
+- Runge–Kutta method → 龙格–库塔法 — 多阶段高阶常微分方程数值积分方法（如四阶 RK4）
+- SARSA → SARSA — 同轨策略时序差分控制算法，专名保留大写英文
+- score function (diffusion density gradient) → 分数函数 — 对数数据密度关于样本的梯度 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$
+- score function (likelihood parameter gradient) → 计分函数 — 对数似然关于模型参数的梯度 $\nabla_\theta \log p_\theta(\mathbf{x})$
+- sharding (distributed training state) → 分片 — 分布式状态切分（ZeRO/FSDP）；与张量下标“切片”（slicing）严格区分
+- skip-gram → 跳元模型 — 每页首次出现注（skip-gram）
+- Slater's condition → Slater 条件 — 存在严格可行内点以保证凸优化强对偶成立的约束规范条件
+- sliding-window attention / SWA → 滑动窗口注意力 — 每个词元仅关注固定局部窗口内前序词元的稀疏注意力，保留缩写 SWA
+- soft actor–critic / SAC → 柔性演员–评论员 — 最大熵异轨策略演员–评论员算法，保留缩写 SAC
+- spectral normalization → 谱规范化 — 将权重矩阵除以其最大奇异值以约束利普希茨常数的规范化方法
+- spectral steepest descent → 谱范数最速下降 — 在谱范数（算子诱导范数）约束下求最速下降方向的矩阵优化框架
+- speculative decoding → 投机解码 — 草稿模型串行提议、目标模型单次并行验证的无损加速解码（亦称推测解码）
+- standardization (zero-mean unit-variance) → 标准化 — 减均值除标准差 $(x-\mu)/\sigma$；与神经网络层“规范化”区分
+- stationary (stochastic process) → 平稳 — 平稳过程 / 平稳分布；严禁误译为力学“静止”
+- structured preconditioner → 结构化预条件子 — 利用克罗内克积等结构近似曲率矩阵的二阶预条件子（如 K-FAC、Shampoo）
+- structured state space sequence model / S4 → 结构化状态空间序列模型 — 基于 HiPPO 初始化的连续时间线性状态空间层，保留缩写 S4
+- subsampling (frequent words / statistics) → 子采样 — 高频词随机丢弃或统计子样本抽取；与空间“下采样”严格区分
+- SwiGLU → SwiGLU — 基于 Swish 门控线性单元的前馈网络激活层，专名保留英文
+- temporal-difference learning / TD learning → 时序差分学习 — 结合蒙特卡罗采样与动态规划自举的强化学习方法，保留缩写 TD
+- Thompson sampling → 汤普森采样 — 按参数后验分布采样并执行贪心最优动作的贝叶斯探索策略
+- time per output token / TPOT → 每输出词元耗时 — 自回归解码阶段生成相邻词元的平均间隔延迟，保留缩写 TPOT
+- time to first token / TTFT → 首词元延迟 — 从请求到达至返回首个生成词元的端到端耗时，保留缩写 TTFT
+- token → 词元 — 衍生词：词元化（tokenize）、词表（vocabulary）
+- tokenizer → 分词器 — 亦称词元分析器
+- Tools for Deep Learning (book part) → 深度学习工具
+- trust region policy optimization / TRPO → 信赖域策略优化 — 在 KL 散度信赖域球内单调改进策略的二阶强化学习算法，保留缩写 TRPO
+- trust-region method → 信赖域法 — 在局部二次模型可信球半径内求解子问题的非线性优化方法
+- Tweedie's formula → Tweedie 公式 — 连接高斯加噪边缘分数函数与干净样本后验均值的恒等式
+- union bound → 并集界 — 亦称布尔不等式；严禁机器误译为“联盟”
+- upper confidence bound / UCB → 置信上界 — 乐观面对不确定性的多臂老虎机探索准则，保留缩写 UCB
+- v-prediction / velocity prediction → 速度预测 — 扩散与流匹配模型直接预测速度场的参数化目标
+- variance-preserving path / VP path → 方差保持路径 — 总方差保持恒定的高斯扩散插值路径（配对方差爆炸路径 VE path）
+- VC dimension → VC 维 — Vapnik–Chervonenkis 维数
+- vector–Jacobian product / VJP → 向量雅可比积 — 反向模式自动微分基本运算，保留缩写 VJP
+- warmup–stable–decay schedule / WSD → 预热–稳定–衰减调度 — 恒定峰值学习率配合末期快速退火的大模型学习率调度，保留缩写 WSD
+- Wasserstein distance → Wasserstein 距离 — 最优传输度量（如 $1$-Wasserstein 距离、$2$-Wasserstein 距离）
+- WGAN-GP → 带梯度惩罚的 WGAN — 用梯度范数惩罚替代权重裁剪的 Wasserstein GAN，保留缩写 WGAN-GP
+- zero-centered gradient penalty → 零中心梯度惩罚 — 在真实或生成分布上直接惩罚判别器梯度平方范数的 $R_1$/$R_2$ 正则项
+- zero-order hold / ZOH → 零阶保持 — 假设采样步内输入恒定的连续状态空间精确离散化方法，保留缩写 ZOH
+- ZeRO / Zero Redundancy Optimizer → 零冗余优化器 — 按阶段（ZeRO-1/2/3）消除数据并行状态冗余的分布式优化器，保留缩写 ZeRO
+<!-- l10n:lexicon-end -->

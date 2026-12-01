@@ -1,606 +1,363 @@
 # Style guide: Simplified Chinese (zh, zh-Hans)
 
-Draft of 2026-11-26 (Fable 5.2) for native-speaker review. Translators read this with every
-unit (TRANSLATING.md §7–§8). Each rule has one reason and one example
-(English → Chinese, or ✗ wrong / ✓ right). Points that need the author's or a
-native reviewer's ruling are marked "(to confirm)" and collected in §10.
-
-Order of authority: the decisions log, then this guide, then the glossary. The
-glossary says *what* a term is; this guide says *how to choose, write and
-space* terms. Where the two disagree today, §11 lists the entry.
-
-The earlier Chinese edition (*动手学深度学习*, zh.d2l.ai, `d2l-ai/d2l-zh`) is a
-human translation published in print. This guide keeps its register, its way of
-introducing terms (`*术语*（english）`), its section names (小结, 练习) and most
-of its vocabulary, and departs from it in spacing (§2.2) and in a few house
-coinages (§3.2).
-
-Write Simplified Chinese in mainland usage (§7.3), as plain modern written
-Chinese (现代汉语书面语): no classical particles for effect, no colloquial
-filler, no internet slang.
-
-## 1. Register
-
-**Decision: authorial 我们, the reader as 你 where the English really says
-"you", never 您.** Reason: 我们 is the register of d2l-zh and of mainland
-university textbooks and carries the book's "we work through this together"
-tone (TRANSLATING.md §8); 您 is the register of manuals and customer service,
-and 笔者, 咱们, 大家 belong to essays and lectures.
-
-| English | Chinese | Example |
-|---|---|---|
-| we + action in the text | 我们 + verb; drop a repeated 我们 in the next clause | "We define the kernel and compute the output." → 我们定义卷积核，然后计算输出。 |
-| "let us", "let's", "we now turn to" | 我们来…, 下面…, 现在…, 先看… | "Let us look at the gradient." → 我们来看梯度。 ✗ 让我们看一看梯度吧。 |
-| "we will see", "we will use" | bare verb or 会; 将 only for a real contrast with now | "We will return to this in …" → 我们会在 … 中回到这一点。 |
-| "in this section/chapter/book, we …" | 本节, 本章, 本书 (+ 我们) | "In this section, we implement cross-correlation." → 本节中，我们实现互相关。 |
-| "you" = the reader (advice, a question, exercises) | 你 | "How would you design a blur kernel?" → 你会如何设计一个模糊卷积核？ |
-| "you can", "one can" = anyone | no subject, 可以, or 我们 | "You can verify this numerically." → 这一点可以用数值方法验证。 |
-| "we recommend", "we believe" | 我们建议, 我们认为 | "We recommend AdamW." → 我们建议使用 AdamW。 |
-| "our model", "our dataset" | 这个, 该, or nothing; 我们的 only for something the text built itself | "our model overfits" → 这个模型过拟合了 |
-| "we" = people, the field | 人们, 我们人类, 研究者 | "We humans attend selectively." → 我们人类会有选择地分配注意力。 |
-
-**Sentence shape** (each point is checkable):
-
-- **Verbs, not 进行.** No 进行, 加以, 做出, 予以 + verbal noun where the verb
-  alone works. ✗ 对参数进行更新 ✓ 更新参数. ✗ 对输入进行填充 ✓ 填充输入.
-- **No 被 where Chinese needs none.** "is called" → 称为; "is defined as" →
-  定义为; "is given by" → 由 … 给出; "is computed" → an active clause.
-  ✗ 损失被计算，然后梯度被反向传播。 ✓ 先计算损失，再反向传播梯度。
-- **At most two 的 in one noun phrase.** Turn the rest into a verb or a clause.
-  "the shape of the output of the first layer of the network" ✗
-  网络的第一层的输出的形状 ✓ 网络第一层输出的形状.
-- **Short modifiers before the noun.** An English relative clause that would
-  put more than about twenty characters before 的 becomes a second clause or
-  sentence (TRANSLATING.md §3 allows splitting within a block).
-  ✗ 我们在上一节中用学习率 0.1 在 Fashion-MNIST 上训练了 10 轮的模型 ✓
-  上一节的模型用学习率 0.1 在 Fashion-MNIST 上训练了 10 轮；现在我们评估它。
-- **No 一个 for every "a".** Keep 一个 where it counts or introduces a new
-  object; drop it in definitions and after 是. ✗ 一个卷积层是一个将输入与一个卷积核做互相关的层。
-  ✓ 卷积层将输入与卷积核做互相关。
-- **No 和 between clauses or verbs.** 和 joins nouns; clauses take 并, 而, 再
-  or a comma. ✗ 我们计算损失和更新参数。 ✓ 我们计算损失并更新参数。
-- **No 们 on things, no 它们 chains.** ✗ 模型们, ✗ 它们的它们; repeat the noun.
-  "they overfit" (models) → 这些模型会过拟合.
-- **Not every "when" is 当 … 时, not every "if" 如果 … 的话, not every "by
-  doing" 通过 … 来.** "By minimizing the loss, we obtain …" → 最小化损失，就得到 ….
-- **Modal particles:** only 吗 and 呢 in questions. No 吧, 啦, 哦, 嘛, 哈.
-- **Classical words:** 也, 所以, 它的, 就 in body text, not 亦, 故, 其, 乃, 便.
-  The fixed words of mathematical Chinese stay: 设, 令, 若 … 则 …, 即, 其中,
-  记作, 当且仅当.
-- **Four-character idioms** only where they are the plain way to say it
-  (成千上万, 一目了然); never two in one sentence.
-- **Characters:** 的 before nouns, 地 before verbs, 得 after verbs
-  (对称地居中, 训练得更快); 其他 (not 其它); 图像 (not 图象); 做卷积, 做互相关
-  but 作为, 称作; 账号, 部署, 阈值 (not 阀值).
-
-## 2. Punctuation and spacing
-
-### 2.1 Punctuation
-
-Full-width Chinese punctuation in Chinese text (GB/T 15834—2011); half-width
-punctuation only inside math, code, numbers, URLs and Latin-only expressions.
-
-| Item | Rule | Example |
-|---|---|---|
-| Comma, full stop | ， and 。 (never `,` `.` or ．as Chinese punctuation), also after a sentence that ends in math, code or a Latin word. | "…is the sum of `X[i:i+h, j:j+w] * K`." → … 是 `X[i:i+h, j:j+w] * K` 的和。 ; … $= 19$。 |
-| Enumeration comma | 、 between parallel words and short phrases, with 和 or 或 before the last; ， between clauses. No comma before 和. Latin items take 、 too. | "strides, padding, and dilation" → 步幅、填充和空洞率 ; "Adam, RMSProp, and SGD" → Adam、RMSProp 和 SGD |
-| Colon, semicolon | ： and ；. A paragraph that ends in `:` before code or an equation ends in ：; one that ends without punctuation before a display equation stays without. | "returning outputs of shapes $2 \times 2$ and $5 \times 7$:" → … 输出形状分别为 $2 \times 2$ 和 $5 \times 7$： |
-| Question, exclamation | ？ for every question. ！ only where the English has `!`. | "Why does this work?" → 这为什么可行？ |
-| Parentheses | Full-width （） around anything set inside Chinese text: Chinese words, an English gloss, a reference, math, code. Half-width `()` only where they belong to math, code, a panel marker `(a)`, or sit inside a Latin-only phrase. | "black (`0`)" → 黑色（`0`） ; "(see :numref:`sec_padding`)" → （见 :numref:`sec_padding`） ; panel (c) → 子图 (c) |
-| Quotation marks | “…”, inside them ‘…’ (U+201C/D, U+2018/9). Never 「」『』 (Traditional and Japanese usage) and never ASCII `"…"`. | "and call cross-correlation "convolution"" → 把互相关称为“卷积” |
-| Quotes in attributes | A slide `title="…"` is delimited by ASCII `"`; inside it use “…” only. | `title="“深”是什么意思？"` |
-| Titles | 《》 for a work whose title is given in Chinese. A title kept in English stays as the source has it (italic or link text), without 《》. | 《动手学深度学习》 ; [Neural Networks and Deep Learning](http://…) |
-| Dash | The English em dash `—` becomes a comma, a colon or （）; ——(two U+2014) at most once per paragraph. Never a single `—`, `--` or a spaced hyphen. | "the bias—an offset—shifts the plane" → 偏置（一个偏移量）会平移这个平面 |
-| Connecting dash | An en dash `–` without spaces between paired names, as in the glossary. | 偏差–方差权衡, 欧拉–丸山法 |
-| Ellipsis | …… (two U+2026) in prose; `\ldots` and `...` in math and code are untouched. | |
-| Interpunct, slash | `·` and `/` are copied from the source. | 二维互相关 · 边缘检测 · 感受野 |
-| Width | Latin letters and digits are always half-width. No full-width Ａ, １, no ideographic space (U+3000). | ✗ ＧＰＵ ✗ １０ |
-
-### 2.2 Spacing: one rule
-
-**Put one half-width space between a Chinese character and any half-width run:
-a Latin word, a number, inline math `$…$`, inline code, or a reference role
-(``:numref:`…` ``, ``:eqref:`…` ``, ``:cite:`…` ``, `§{…}`). Put no space next
-to full-width punctuation or brackets (，。、；：？！（）“”《》).** Markup
-characters (`*`, `**`, `[`, `]`) do not count: look at the characters they
-enclose.
-
-Reasons: (1) the build requires it around references and math: a role or `$…$`
-that touches a Chinese character is an error in `l10n check`, because pandoc
-does not recognise ``:numref:`sec_sgd`中`` (the form d2l-zh's source has);
-(2) with the space typed, every output (HTML,
-notebooks, slides, PowerPoint, PDF) shows the same gap, where automatic CJK–
-Latin spacing exists only in some renderers; (3) one rule for all half-width
-runs can be checked mechanically. All three test translators chose this rule
-independently. It departs from d2l-zh and from print practice (GB/T 15834
-types no space; the typesetter adds the gap).
-
-| English | Chinese |
-|---|---|
-| "In :numref:`sec_why-conv`, we derived …" | 在 :numref:`sec_why-conv` 中，我们推导出了 … |
-| "a $28 \times 28$ Fashion-MNIST image with a $5 \times 5$ kernel" | $28 \times 28$ 的 Fashion-MNIST 图像配上 $5 \times 5$ 的卷积核 |
-| "(5 parameters total)" | （共 5 个参数） |
-| "an accuracy of 92.3%" | 92.3% 的准确率 |
-| "a 180° flipped kernel $\mathbf{K}'$" | 翻转 180° 的卷积核 $\mathbf{K}'$ |
-| "`Conv2D` registers both parameters" | `Conv2D` 注册了这两个参数 |
-| "a sliding *window*" | 滑动*窗口* |
-| "let gradient descent *learn* $(1, -1)$" | 让梯度下降*学出* $(1, -1)$ |
-| "ResNet appeared in 2015." | ResNet 于 2015 年问世。 |
-| "the Transformer block", "GPU memory" | Transformer 块, GPU 显存 |
-
-- Measure words, ordinals and units in Chinese follow the same rule: 5 个,
-  第 3 章, 10 轮, 2 倍, $d$ 维, 4 列宽.
-- Between two half-width runs keep the single space of the English: 卷积核 `K`
-  与张量 `X`; 24 GiB.
-- No space inside `%`, `°` and the number before them (92.3%, 180°), and none
-  between a full-width bracket and what it encloses: （`0`）, （$\mathbf{K}'$）.
-- **One block, one line.** Do not wrap a paragraph, caption or list item
-  inside a sentence: pandoc turns a line break into a space, which then stands
-  between two Chinese characters. Keep only the line breaks that carry
-  structure (a sub-list, a continuation line that the English block also has).
-  ✗ `*改编自 Stanford CS231n 的⏎[作业 2](…)` (a visible gap after 的) ✓ the same
-  on one line.
-
-### 2.3 Emphasis markers and punctuation
-
-**Punctuation that follows an emphasised phrase goes outside the markers:
-`**小标题**：正文`, `**题名**。正文`, `*术语*（english）`.** Reason: CommonMark
-renderers (Jupyter, Colab, which show the notebooks) do not close `**…：**`
-when a Chinese character follows directly; tested with the repository's
-pandoc, whose own Markdown reader accepts both forms, so only the outside form
-is safe everywhere. Two of the three test translators found this on their own.
-
-| English | Chinese |
-|---|---|
-| `- **Top-left anchor:** Zero-based indices …` | `- **左上角锚点**：从零开始的下标 …` ✗ `**左上角锚点：**从零…` ✗ `**左上角锚点：** 从零…` (a stray space) |
-| `1. [code] **Designing kernels by hand.** Hand-design a few kernels.` | `1. [code] **手工设计卷积核**。手工设计几个卷积核。` |
-| `**Proposition.** Let …` / `**Proof.** …` | `**命题**。设 …` / `**证明**。…` (to confirm) |
-
-Keep `*…*` and `**…**` on the corresponding word(s) and add none. Do not
-replace emphasis with quotation marks. An opening quotation mark or bracket
-never stands directly inside the markers (✗ `*“卷积”*是` ✓ `“*卷积*”是`).
-
-### 2.4 References and citations
-
-The build prints the prefix; translators do not control it. For `zh` Quarto
-prints 图 4.1, 表 2.1, 式 3.1, 小节 5.1 and 章节 3 (Quarto's
-`_language-zh.yml`; §9 proposes §5.1 and 第 3 章). **Write no noun of your
-own before or after a reference role, and no measure word or demonstrative
-before it**: the text must read correctly whichever noun is printed, and
-before or after the number.
-
-| English | Chinese |
-|---|---|
-| "In :numref:`fig_correlation`, we slide …" | 在 :numref:`fig_correlation` 中，我们让 … 滑动 |
-| "as shown in :numref:`sec_why-conv`" | 如 :numref:`sec_why-conv` 所示 ; 正如 :numref:`sec_why-conv` 所示 |
-| "see :numref:`sec_padding`" | 见 :numref:`sec_padding` ✗ 见第 :numref:`sec_padding` 节 ✗ 见图 :numref:`fig_x` ✗ 这张 :numref:`fig_x` |
-| "We implement :eqref:`eq_corr2d` directly" | 我们直接按 :eqref:`eq_corr2d` 实现 ✗ 公式 :eqref:`eq_corr2d` |
-| ":numref:`sec_a` and :numref:`sec_b`" | :numref:`sec_a` 和 :numref:`sec_b` |
-| ":citet:`Luo.Li.Urtasun.ea.2016` showed that …" | :citet:`Luo.Li.Urtasun.ea.2016` 指出，… (no 等, no 的 directly on the role: ✓ :citet:`…` 提出的模型) |
-| "least squares :cite:`Legendre.1805`." | 最小二乘法 :cite:`Legendre.1805`。 (at the end of its clause, before the ，or 。) |
-| `§{sec_sgd}` (prints "§9.3") | 见 §{sec_sgd} |
-| "Chapter §{num:chap_x}" (prints the bare number) | 第 §{num:chap_x} 章 (here, and only here, the noun is yours) |
-
-A range such as `§{sec_a}–§{num:sec_b}` is copied as it is. A citation written
-by hand in a slide ("Luo et al., 2016") is copied in the English form, to match
-what `:citet:` prints: （Luo et al., 2016）.
-
-### 2.5 Math and code in a sentence
-
-- A sentence may start with math, code or a reference; no filler is needed.
-- Give a symbol its noun where the sentence would otherwise be unclear:
-  卷积核 $\mathbf{K}$, 学习率 $\eta$, 张量 `X`.
-- A dimension before a noun takes 的 in body text and may drop it in slides:
-  一个 $2 \times 2$ 的卷积核 ; slide: $2 \times 2$ 卷积核.
-- Protected math is copied as it is, even when it contains English: "the
-  $i^{\textrm{th}}$ layer" → $i^{\textrm{th}}$ 层 (no 第 added; do not report
-  it in NOTES) (to confirm).
-- **Token order.** Chinese puts modifiers before the noun, so a faithful
-  sentence sometimes needs the protected tokens in another order ("the kernel
-  $\mathbf{K}$ of shape $h \times w$" → 形状为 $h \times w$ 的卷积核
-  $\mathbf{K}$). Write correct Chinese first. Where an equally natural sentence
-  keeps the English order, prefer it; never bend a sentence only to keep the
-  order (the test's Opus run did, and RESULTS.md records it as a fault). A
-  reorder is a warning: name the block in NOTES.
-- End the sentence before a display equation if the Chinese verb would
-  otherwise have to follow it; continue after it with 其中 …: "… is given by
-  $$…$$ where $n$ is …" → … 由下式给出： $$…$$ 其中 $n$ 是 …。
-
-## 3. Terminology
-
-### 3.1 Chinese term or English
-
-**Use the Chinese term wherever mainland textbooks and papers have one. Leave
-in English only names, acronyms and the few words that Chinese practice itself
-leaves in Latin. Never mix an English common noun into a Chinese sentence
-(中英夹杂), and never coin a Chinese word for a name.** The glossary decides
-each case; for a term without an entry, apply this table, check a mainland
-textbook or Chinese Wikipedia, and record the choice in DECISIONS.
-
-| Case | Rule | Examples |
-|---|---|---|
-| Established Chinese term | Use it. | 层 (✗ layer), 损失 (✗ loss), 批量大小 (✗ batch size), 权重, 梯度下降, 过拟合, 正则化, 嵌入, 学习率, 卷积核, 步幅, 填充, 池化, 注意力, 微调, 预训练, 词元, 提示 |
-| Names of models, architectures, optimizers, libraries, datasets, metrics, hardware; acronyms; code | Leave in English, in the source's capitalisation; never translate or transliterate a name, in whole or in part. | Transformer (✗ 变换器, ✗ 变压器), ResNet, BERT, Adam, AdamW, PyTorch, ImageNet, Fashion-MNIST, BLEU, ReLU, SGD, MLP, CNN, RNN, LSTM, GPU, KL, Tensor Core (✗ 张量核心), Toeplitz (✗ 托普利茨) |
-| Words Chinese ML writing keeps in Latin | As in the glossary, lower case. | softmax, logit, im2col, notebook (Jupyter notebook) |
-| Name or acronym + Chinese noun | Name, space, noun (§2.2). | Adam 优化器, ReLU 函数, softmax 回归, Transformer 块, GPU 显存, KV 缓存, Toeplitz 矩阵, Xavier 初始化 |
-| Descriptive multi-word names with an established Chinese form | Chinese, as in the glossary. | 多层感知机, 卷积神经网络, 长短期记忆网络, 随机梯度下降, 批量归一化 |
-
-- **Acronyms:** write what the English writes. Where the English has "CNN",
-  "SGD" or "MLP", keep the acronym; where it writes the words out, use the
-  Chinese term. ✗ expanding "Deep CNNs" on a slide to 深层卷积神经网络 ✓ 深层
-  CNN. Reason: slides must stay as short as the English, and the acronym is
-  what readers meet in code and papers. No plural -s: CNNs → CNN.
-- **Word forms:** Chinese terms serve as noun and verb (正则化, 采样, 填充,
-  归一化, 微调, 预训练); do not add 化 or 性 to a glossary term unless the
-  glossary has that form, and do not use an English verb stem (✗ fine-tune
-  一下, ✗ dropout 掉).
-- **One term per concept**, also across near-synonyms the glossary lists as
-  alternatives: 准确率 (not 精度, 准确性), 学习率 (not 学习速率), 批量大小 (not
-  批次大小), 特征图 (not 特征映射).
-
-### 3.2 What is kept from d2l-zh, and what is not
-
-| Kept | Reason |
-|---|---|
-| 词元 (token), 小批量, 批量大小, 多层感知机, 隐藏层, 隐状态, 步幅, 填充, 感受野, 特征图, 权重衰减, 束搜索, 智能体, 策略, 回报, 独热编码, 真实值 (ground truth) | Sound terms; 词元 has since become the accepted translation of *token*. |
-| 暂退法 (dropout), 跳元模型 (skip-gram), always with the English gloss on first use (§3.3) (to confirm) | d2l-zh coinages with little use outside the book; `verified_d2l` in the glossary, so they bind until the author rules. |
-| 轮 for *epoch* (训练 10 轮, 第 3 轮), not 迭代周期 | Short, and it is its own measure word. |
-| 小结, 练习, 讨论 for Summary, Exercises, Discussions | Readers of the earlier edition know them. |
-| `*术语*（english）` for introducing a term | §3.3. |
-
-| Not kept | Now |
-|---|---|
-| 汇聚 (pooling), 规范化 (normalization layers) | 池化, 归一化: mainland textbooks, papers and framework documentation; the glossary has been changed (`glossary/review/zh-Hans.md`). |
-| No space around Latin, numbers and math (在PyTorch中, $\mathbf{V}$被称为) | §2.2. |
-| 精度 for accuracy | 准确率; 精度 is numeric precision (混合精度, 单精度). |
-| 未规范化的预测 for logit | logit. |
-
-### 3.3 The English term in parentheses
-
-**Add the English once per page (one numbered section of the book), in
-full-width parentheses directly after the Chinese term, lower case as in the
-glossary, outside the emphasis markers: `*边缘图*（edge map）`.** Reason: readers
-go on to English papers, documentation and code; d2l-zh does the same, and
-once per page keeps the text clean. Check the English page in CONTEXT: if an
-earlier unit of the page introduced the term, do not repeat it.
-
-Gloss a term at its first occurrence in body text when
-
-1. the English introduces it there with emphasis (`*edge map*`, `*finite
-   difference*`): *有限差分*（finite difference）; or
-2. it is a term whose English a reader cannot recover from the Chinese: the
-   d2l-zh coinages and the short words with several competing translations:
-   暂退法（dropout）, 词元（token）, 轮（epoch）, 步幅（stride）, 回报（return）,
-   提示（prompt）, 池化（pooling）, 鲁棒性（robustness）.
-
-Do not gloss terms left in English, school vocabulary (函数, 矩阵, 概率, 导数,
-均值, 向量), or a term the page only mentions in passing.
-
-- With an acronym: *随机梯度下降*（stochastic gradient descent，SGD）, with a
-  full-width comma; afterwards write what the English writes (SGD).
-- Where the English term already stands in parentheses, put the gloss inside
-  them after a full-width comma: "a border of zeros (*padding*)" →
-  补上一圈零（*填充*，padding）.
-- Where the English explains an abbreviation by its words, keep the English
-  words and add the meaning: "*im2col* (image to columns)" → *im2col*（image to
-  columns，图像到列）.
-- Never in headings, captions, slides, exercises or table cells.
-
-## 4. Numbers, measure words and units
-
-**Decision: digits where the English has digits, Chinese numerals where the
-English spells the number out; the decimal point and the thousands comma as in
-the source.** Reason: `l10n check` looks for every English numeral in the
-translation, mainland usage (GB/T 15835—2011) writes measured values in Arabic
-digits with `.` and allows `,` grouping, and code, outputs and figures show the
-same form.
-
-| Item | Rule | Example |
-|---|---|---|
-| Digits or characters | As the English. Spelled-out counts take 两 before a measure word, 二 in ordinals and set terms. | "two hidden layers" → 两个隐藏层 ; "(5 parameters total)" → （共 5 个参数） ; "four positions" → 四个位置 ; "initialize to zero" → 初始化为零 |
-| Set terms | Chinese numerals whatever the English writes. | "2D", "3D", "4D" → 二维, 三维, 四维 ; 二阶导数, 一维, 二元, 三元组, 一方面 |
-| Decimal, thousands | `0.5`, `10,000`, as in the source. No space grouping, no 千分空. | "10,000 images" → 10,000 张图像 |
-| Number words | 万 and 亿, without a comma: million → 100 万, billion → 10 亿, trillion → 万亿 (not 兆, which also means mega). The digits change, so `l10n check` warns "numbers not found"; name the block in NOTES. | "3 million parameters" → 300 万个参数 ; "1.5 billion tokens" → 15 亿个词元 ; "thousands of kernels" → 成千上万个卷积核 |
-| Percent | Half-width `%` attached to the number; "percentage point" → 个百分点. | "an accuracy of 92.3%" → 92.3% 的准确率 ; ✗ 92.3 ％ ✗ 百分之 92.3 |
-| Units | Symbols as in the source, with the source's space; never Chinese unit names for symbols (✗ 24 吉字节). Time words written out become 秒, 分钟, 小时, 天, 年. | 24 GiB, 5 ms ; "3 hours" → 3 小时 |
-| Ranges | ～ (U+FF5E) without spaces; the unit once, but `%` and 万/亿 on both numbers (GB/T 15835). Math keeps its own notation. (to confirm) | "40–55" → 40～55 ; "45–50%" → 45%～50% ; "2017–2024" → 2017～2024 年 |
-| Multipliers | "N× as large/fast" → 是 … 的 N 倍, N 倍于; for speed also 快 N 倍 only with 约. A reduction is never 减少 N 倍: "2× smaller" → 缩小到二分之一, 减半. Keep `×` in slides, tables, captions and math. | "about 2× faster" → 速度约为原来的 2 倍 ; "3× larger" → 是 … 的 3 倍 ; slide: 快 2× |
-| Approximation | 约, 大约 before the number (not both 约 and 左右); "an order of magnitude" → 一个数量级. | "roughly 90%" → 约 90% |
-| Ordinals | 第 + numeral + measure word. | "the third epoch" → 第三轮 ; "layer 3" → 第 3 层 |
-| Years, decades | "in 2017" → 2017 年; "the 2010s" → 2010 年代. | ResNet 于 2015 年问世。 |
-| Money | Amount, space, currency name, in the source's currency. | "\$2.50" → 2.50 美元 |
-
-**Measure words.** A count before a noun needs one; pick from this table and
-record any other in DECISIONS. With a symbol: $n$ 个样本, $k$ 层.
-
-| Measure word | For |
-|---|---|
-| 个 | 参数, 样本, 词元, 通道, 卷积核, 单元, 位置, 元素, 批量, 模型, 函数, 类别, GPU (4 个 GPU) |
-| 层 | layers as depth: 3 层, 两层的网络; but 两个隐藏层, 一个卷积层 when the layer is an object |
-| 张, 幅 | 张 for 图像, 照片, 图, 表, 幻灯片, 显卡; 幅 also for 图像 (not both in one page) |
-| 轮, 步, 次 | 轮 epochs; 步 optimization or time steps (1000 步); 次 iterations, runs, calls, multiplications |
-| 维, 阶, 倍, 位 | $d$ 维; 二阶; 2 倍; 32 位 (bits), 两位小数 |
-| 行, 列, 项, 对, 组, 种, 类, 条, 篇, 段 | rows, columns; terms of a sum; pairs; groups; kinds; classes; 路径, 序列, 规则, 曲线; 论文; 代码, 文本 |
-
-Quantities, signs and orders of magnitude stay exact; do not round or convert
-units or currencies.
-
-## 5. Names
-
-- **Models, libraries, datasets, companies, universities, courses, hardware,
-  benchmarks:** exactly as in English: Fashion-MNIST, RTX 4090, OpenAI,
-  Stanford CS231n (✗ 斯坦福 CS231n), CMU 11-785.
-- **People:** Latin script as in the source, no title (no 教授, 博士, 先生).
-  Never turn a romanised Chinese, Japanese or Korean name back into characters
-  (Kaiming He stays Kaiming He): the guess is often wrong, and citations and
-  searches use the Latin form. "Gauss grounded least squares in probability
-  theory." → Gauss 把最小二乘法建立在概率论的基础上。 (to confirm)
-- **Terms named after people:** as in the glossary. The household names of
-  mathematics are transliterated inside terms: 高斯分布, 贝叶斯定理, 马尔可夫链,
-  拉格朗日乘子, 牛顿法, 泰勒展开, 伯努利分布, 泊松分布, 欧拉法, 傅里叶变换,
-  香农熵, 玻尔兹曼分布, 朗之万动力学, 伊藤积分, 雅可比矩阵, 海森矩阵,
-  利普希茨连续, 贝尔曼方程, 蒙特卡罗. All others stay in Latin with a space:
-  Frobenius 范数, Hadamard 积, Jensen 不等式, Cholesky 分解, Nesterov 动量,
-  Wasserstein 距离, Huber 损失, Xavier 初始化, He 初始化. A name not in the
-  glossary: Latin, and record it in DECISIONS.
-- **The book:** *Dive into Deep Learning* stays in English; "this book" → 本书.
-- **Languages and places:** Chinese (英语, 美国); programming languages stay
-  (Python).
-- **Link text:** translate descriptive words, keep titles: "[Assignment 2](…)"
-  → [作业 2](…), "Homework 2 Part 1" → 作业 2 第 1 部分; "Adapted from" →
-  改编自.
-- **Structure words:** chapter 章, section 节, subsection 小节, appendix 附录,
-  part 部分; Summary → 小结, Exercises → 练习, Discussions → 讨论; Theorem 定理,
-  Proposition 命题, Lemma 引理, Corollary 推论, Definition 定义, Proof 证明,
-  Remark 注, Example 例.
-
-## 6. Headings, captions, slides, exercises, notes
-
-| Kind | Rule | Example |
-|---|---|---|
-| `heading` | A noun phrase or a verb–object phrase; no final punctuation, no English gloss, no 的 chain. English "-ing + object" becomes verb + object or object + 的 + noun. A question keeps ？. Not a single character: add the noun that makes it a title. | "Cross-Correlation" → 互相关 ; "Training the Model" → 训练模型 ; "The Layer" → 层的定义 (✗ 层) ; "Why Depth Helps" → 为什么深度有用？ |
-| `caption` | Body register without 我们; 。 exactly when the English caption has a full stop. Keep `(a)`, `(b)`. | "Two-dimensional cross-correlation. The shaded portions are …" → 二维互相关。阴影部分是 … |
-| `slide_title`, `kicker` | A short phrase, as short as the English, no final punctuation; "A vs. B" → A 与 B; `&` → 与. | `title="The 2D Cross-Correlation Operation"` → `title="二维互相关运算"` ; `[Sliding-Window Inner Products]{.kicker}` → `[滑动窗口内积]{.kicker}` |
-| `slide_text` | Short statements; no 我们, no 你; drop 的, 一个, 了 where the phrase still reads; one line where the English is one line; 。 exactly when the English bullet ends in a full stop. A bold lead-in keeps its bold; its colon goes outside (§2.3). | "- **Learning vs. hand-crafting:** Deep CNNs discover thousands of such kernels automatically via gradient descent." → - **学习与手工设计**：深层 CNN 通过梯度下降自动发现成千上万个这样的卷积核。 |
-| `exercise` | Imperative without subject and without 请 (证明, 推导, 实现, 计算, 说明); direct questions with ？; 你 where the English says "you". A bold title stays bold, its 。 outside. `[code]`, `●` and `:exlabel:` are copied. | "Derive the finite-difference operator for the second derivative. Which structures respond most strongly?" → 推导二阶导数的有限差分算子。图像中的哪些结构对它的响应最强？ |
-| `tab_note` | Body register. Describe this framework only; never compare frameworks. API names stay in code. | "PyTorch's `nn.LazyLinear(1)` requires only the output dimension." → PyTorch 的 `nn.LazyLinear(1)` 只需要给出输出维度。 |
-| `note` | Register of its surroundings. Labels: **Note:** → **注意**：, **Warning:** → **警告**：, **Tip:** → **技巧**： (not 提示, which is *prompt*), **Answers:** → **答案**：, "Concept Check" → 概念检查. | |
-| `table_row` | Noun phrases; numbers and units as in §4. | "Training time" → 训练时间 |
-
-The cover kicker `[Dive into Deep Learning · §2.1]{.kicker}` is rewritten by the
-build; copy it unchanged.
-
-## 7. Known pitfalls
-
-### 7.1 Words with more than one sense
-
-| English | Sense → Chinese | Not |
-|---|---|---|
-| bias | parameter $b$ → 偏置; of an estimator → 偏差 (偏差–方差); inductive bias → 归纳偏置; social → 偏见 | 偏差 for $b$; 偏见 for an estimator |
-| kernel | convolution → 卷积核 (卷积核大小); kernel methods, covariance → 核函数, 核矩阵; Markov → 转移核; GPU or OS code → 内核; of a linear map → 核 (null space → 零空间) | 核函数 for a GPU kernel; 内核 for a convolution |
-| return | RL → 回报; of a function → 返回, 返回值 | 回报 for "returns outputs" (the checker may warn; a false match, name it in NOTES) |
-| recall | metric → 召回率; "recall that" → 回想一下, 前面讲过 | 召回 for the verb |
-| score | $\nabla \log p$ → 分数函数 (always the compound); attention → 注意力分数; a metric → 分数 (F1 分数, BLEU 分数) | 得分 and 分数 mixed in one page |
-| sample | noun → 样本 (样本均值, 生成的样本); to sample → 采样 | 抽样 for drawing from a distribution; 取样 |
-| example | a data point → 样本 (训练样本); "for example" → 例如; a worked example → 例子 | 实例, 样例 |
-| feature | → 特征 (特征图, 特征向量); of a library or product → 功能 | 功能 for an input feature |
-| eigenvector, feature vector | both 特征向量. On a page that uses both, gloss each on first use and afterwards write 特征值对应的特征向量 or 样本的特征向量 where the sentence alone does not decide. | 本征向量 |
-| value | RL → 价值 (价值函数); attention → 值; a number → 值 | 价值 for an attention value |
-| state | → 状态 (隐状态, 状态空间); "state of the art" → 最先进的, 当前最好的 | 州 |
-| policy, action, reward, agent | 策略, 动作, 奖励, 智能体 | 政策, 行动, 报酬, 代理 |
-| loss, cost, objective, error, risk | Five words, five terms: 损失, 代价 (cost function 代价函数), 目标函数, 误差, 风险. Resource cost → 成本 (推理成本); "at the cost of" → 以 … 为代价. | merging them |
-| error | 误差 (训练误差, 泛化误差, 舍入误差); error rate → 错误率; a bug or exception → 错误 | 错误 for 误差 |
-| accuracy, precision, recall | 准确率, 精确率, 召回率; numeric precision → 精度 (双精度, 混合精度) | 精度 for accuracy |
-| generalization | ML → 泛化 (泛化误差); of a theorem or formula → 推广; *generalized* linear model → 广义线性模型 | 泛化 for a theorem |
-| normal, norm, normalization | normal distribution → 正态分布 (标准正态分布; "Gaussian" → 高斯分布); norm → 范数; normalization → 归一化 (批量归一化, 归一化常数); standardization → 标准化; regularization → 正则化; normal equations → 正规方程; normal vector → 法向量 | 标准高斯分布 for "standard normal"; 规范化 |
-| inference | running a trained model → 推理; statistics → 推断 (贝叶斯推断, 变分推断); "the layer infers its input size" → 自动推断出 | 推理 for Bayesian inference |
-| translation | of an image or function → 平移 (平移不变性, 平移等变性); of language → 翻译 | 翻译不变性 |
-| activation | values → 激活值; the function → 激活函数; "nonlinear activations between layers" → 非线性激活 | 激活值 for the function (the checker may warn; a false match) |
-| memory | host RAM → 内存; GPU → 显存; LSTM, cognition → 记忆 | 记忆体 |
-| attention | 注意力 (自注意力, 多头注意力) | 注意 (it means "note") |
-| step size, stride, learning rate | 步长; 步幅; 学习率 | 步长 for a convolution stride |
-| batch, epoch, iteration | 批量 (一个批量, 小批量); 轮; 迭代. batching → 批处理 | 批次 and 批量 mixed |
-| dense | dense layer → 全连接层 (the same term as *fully connected layer*); dense array, matrix → 稠密 | 密集层 |
-| patch, window | image patch → 图像块; sliding window → 窗口 | 补丁 |
-| mask | noun → 掩码; verb → 掩蔽, 遮住 | 面具, 口罩 |
-| map, mapping | → 映射; feature map → 特征图; edge map → 边缘图 | 地图 |
-| model | → 模型; "mental model" → 心智模型 (the checker sees 模型; fine) | |
-| likelihood, evidence | 似然; Bayesian → 证据 (证据下界); "empirical evidence" → 实验证据, 依据 | 可能性 |
-| rank, trace, order | 秩; 迹; second-order → 二阶; ordering → 顺序; order of magnitude → 数量级; ranking → 排序 | 排名 for matrix rank |
-| domain, support | of a function → 定义域, 支撑集; of data → 领域 | |
-| performance | of a model → 性能, 效果; of code → 性能, 速度 | 表现 for every case |
-| number | a count → 数量, 个数; a number → 数; an identifier → 编号 | 号码 |
-| downsample | 下采样 (not 降采样; one form per book) | |
-| trade-off | 权衡; where the sentence names what is paid → 代价 | 折中 and 权衡 mixed |
-| entry, element, unit | of a matrix or tensor → 元素; of a network → 单元 | 条目, 入口 |
-
-### 7.2 Translationese
-
-| Pattern | Write instead | Example |
-|---|---|---|
-| "Note that", "It is important to note that" | Drop it, or 注意，… ; 需要注意的是 at most once per page | "Notice that the output shrinks slightly along each axis." → 注意，输出在每个轴上都略有缩小。 |
-| "Recall that" | 回想一下，… ; 前面讲过，… | "Recall that $b$ is the bias." → 前面讲过，$b$ 是偏置。 |
-| Inanimate subject + "tells us", "allows us to" | 由此可见, 这说明, 这样就可以 | "This result tells us that depth helps." ✗ 这个结果告诉我们深度是有帮助的。 ✓ 由此可见，深度是有用的。 |
-| "we can" every time as 我们可以 | The verb itself, or 可以 without subject | "we can compute" → 可以算出 ; 我们算出 |
-| "there is / there are" as 存在着, 有着 | 有, or a full verb | "There are three reasons." → 原因有三个。 |
-| "is able to", "in order to" | 能, 为了 or nothing | ✗ 为了能够去验证 ✓ 为了验证 |
-| "based on" as 基于 every time | 根据, 按, 用, 以 … 为基础 | "a model based on attention" → 以注意力为基础的模型 |
-| "in terms of" | 就 … 而言, 用 … 表示 | "derive … in terms of $\partial \ell / \partial \mathbf{Y}$" → 用 $\partial \ell / \partial \mathbf{Y}$ 表示 … |
-| "respectively" at the end | 分别 before the verb | 输出形状分别为 $2 \times 2$ 和 $5 \times 7$ |
-| "one of the most widely used" | 最常用的 … 之一 | 最常用的优化器之一 |
-| "for 10 epochs" | 训练 10 轮 | ✗ 为 10 个轮训练 |
-| "more and more", "as … as possible" | 越来越, 尽可能 | |
-| Stacked 的 and 性: "the effectiveness of the scalability of" | A verb or adjective | ✗ 可扩展性的有效性 ✓ 是否容易扩展 |
-| Idioms translated by image | The meaning | "under the hood" → 在内部 ; "from scratch" → 从零开始 ; "out of the box" → 开箱即用 ; "rule of thumb" → 经验法则 ; "sanity check" → 合理性检查 |
-| English punctuation habits | Chinese ones | ✗ 然而, ✗ 因此，， ✗ a comma before 和 ✗ `“卷积.”` ✓ `“卷积”。` |
-
-Logical and mathematical phrases are fixed: because → 因为, 由于; therefore →
-因此, 所以; however → 然而, 但是; if … then → 如果 … 那么, 若 … 则; only if →
-仅当; if and only if → 当且仅当; at most → 至多; at least → 至少; "let $x$ be
-…" → 设 $x$ 为 …, 令 $x = …$; such that → 使得; with respect to → 关于
-(derivative: 对 $x$ 求导, 关于 $x$ 的导数); without loss of generality →
-不失一般性; for all → 对任意, 对所有; there exists → 存在; respectively → 分别;
-almost surely → 几乎必然; i.i.d. → 独立同分布; in expectation → 在期望意义下;
-converges to → 收敛到; up to (a sign, a constant) → 至多相差一个 …; bounded →
-有界; smooth → 光滑; elementwise → 逐元素; end to end → 端到端; denoted →
-记作; dot product → 点积.
-
-### 7.3 Mainland usage, not Taiwan usage
-
-行 is a row and 列 a column (Taiwan usage is the reverse). Write 网络, 程序,
-软件, 硬件, 信息, 数据, 内存, 默认, 函数, 变量, 对象, 数组, 文件, 字符串, 算法,
-优化, 概率, 标量, 采样, 调用, 代码, 线程, 链接; not 网路, 程式, 软体, 硬体, 资讯,
-资料, 记忆体, 预设, 函式, 变数, 物件, 阵列, 档案, 字串, 演算法, 最佳化, 机率,
-纯量, 取样, 呼叫, 程式码, 执行绪, 连结.
-
-## 8. Sources
-
-Read for this draft, in this repository, on 2026-11-26:
-
-- `glossary/terms/zh-Hans.jsonl`, `glossary/review/zh-Hans.md` (the glossary
-  review with its open decisions) and `glossary/notes/east-asian.md`, which
-  record what d2l-zh attests (`TERMINOLOGY.md` and chapter prose at commit
-  `e6b18cce`), the term list of the Chinese translation of Goodfellow et al.
-  (花书) and Easy RL.
-- `evals/zh-conv-layer/`: the three answer sets (Fable, Opus, Sonnet) with
-  their DECISIONS and NOTES; the examples in §2 and §6 are taken from them.
-- Quarto's `share/language/_language-zh.yml` in d2l-neu's `.venv-build` for the
-  reference prefixes (§2.4); `tools/l10n/protect.py` for what the check
-  enforces.
-- Emphasis and reference behaviour (§2.2–§2.4): tested with the pandoc bundled
-  in d2l-neu's `.venv-build`, as pandoc Markdown and as CommonMark.
-
-Not checked (stated from the drafter's knowledge, not from a fetched copy):
-
-- GB/T 15834—2011 《标点符号用法》 and GB/T 15835—2011 《出版物上数字用法》: the
-  rules on full-width punctuation, “ ” quotation marks, the 浪纹线 ～ for
-  ranges and the repetition of % and 万/亿 in ranges.
-- The printed 《动手学深度学习》, 周志华《机器学习》, 李航《统计学习方法》: no
-  page was read for this draft.
-- W3C *Requirements for Chinese Text Layout* (CLREQ) on Chinese–Latin spacing.
-- How the Chinese build prints `:citet:` and `:eqref:`; §2.4 phrases around
-  both so that either form reads correctly.
-
-## 9. Settings
-
-`languages.yml` (existing keys, `tools/l10n/config.py` and `CheckOptions`): the
-`zh` entry needs **no change**. The defaults are the right ones:
-
-- `check.cjk_adjacent: letters` (default): a role or inline math touching a
-  Chinese character is an error; full-width punctuation next to it is fine.
-- `check.thousands: keep` (default): `10,000` stays.
-- `check.numbers: warning`, `check.order: warning` (defaults).
-- no `typography: {nbsp: true}`: its rules are German.
-- `forum: own`, `forum_category: 16` are already set; fonts (Noto Sans SC,
-  Noto Serif/Sans/Mono CJK SC) are already preset for `zh` in
-  `tools/l10n/build.py`.
-
-`zh/strings.yml` (existing mechanism, the `quarto.*` overrides):
-
-- `quarto.crossref-sec-prefix: "§"` so that a section reference prints §5.1,
-  the same form `§{sec_x}` prints, instead of Quarto's 小节 5.1 (to confirm).
-- `quarto.crossref-fig-prefix: "图"`, `quarto.crossref-tbl-prefix: "表"`,
-  `quarto.crossref-eq-prefix: "式"`: Quarto's values, stated so that an
-  upgrade does not change them.
-
-Would need new code:
-
-1. **第 3 章 for chapter references.** Quarto has a prefix only (now 章节 3);
-   Chinese needs a suffix (第 … 章). A `crossref-ch-suffix` handled in
-   `fix_crossref_numbers.py` would do it.
-2. **Glossary check across the §2.2 space.** `glossary._present` looks for the
-   exact term, so a `verified` mixed-script entry written without a space
-   (Xavier初始化) is reported missing when the translator writes Xavier 初始化.
-   Either respell the entries (§11) or let the check ignore spaces between a
-   Chinese character and a Latin letter or digit.
-3. **A spacing check.** `l10n check` enforces §2.2 only for roles and math. A
-   warning for a Chinese character directly next to a Latin letter, digit or
-   backtick (outside protected tokens), and for a line break between two
-   Chinese characters, would make the rule mechanical.
-4. **Emphasis style.** Chinese fonts have no italic. The Chinese HTML, slide
-   and PDF styles should render `*…*` in a Kai face (楷体) or bold instead of a
-   slanted Song face (a build setting, not a translator rule).
-5. Optional: `east_asian_line_breaks` in the pandoc reader for `zh`, so that a
-   stray line break inside a paragraph does not print a space (§2.2).
-
-## 10. For the author to confirm
-
-1. **Spaces between Chinese and Latin, digits, math, code** (§2.2). Proposed:
-   yes, one typed space everywhere, as all three test translators did and as
-   the build already requires around references and math. The alternative is
-   d2l-zh's no-space text with spaces only where the build needs them.
-2. **Reader address** (§1). Proposed: 我们 for the authors, 你 for the reader,
-   never 您; exercises as bare imperatives without 请.
-3. **Quotation marks** (§2.1). Proposed: “ ” and ‘ ’ (mainland standard), never
-   「」.
-4. **Punctuation outside emphasis** (§2.3): `**小标题**：` and `**题名**。`.
-   Proposed as written; for **Proof.** and **Proposition.** the alternative
-   is the textbook form `**证明** ` with a space and no 。.
-5. **English gloss** (§3.3). Proposed: once per page, for terms the English
-   introduces with emphasis and for the short list of coined or contested
-   terms; never in headings, captions, slides, exercises.
-6. **Acronyms** (§3.1). Proposed: keep CNN, SGD, MLP wherever the English
-   writes the acronym, also in body text.
-7. **暂退法 and 跳元模型** (§3.2). Proposed: keep both d2l-zh terms with the
-   English gloss on first use. The alternative, which most mainland texts
-   follow, is dropout and skip-gram in Latin.
-8. **People's names in Latin script** (§5), including Gauss, Bayes, Newton in
-   running text (高斯, 贝叶斯, 牛顿 only inside terms). Proposed: yes, one rule;
-   the alternative is to write the household names in Chinese everywhere.
-9. **Person names inside terms** (§5). Proposed: the transliterated list in §5
-   and Latin for all others; open cases are 利普希茨 or Lipschitz, 费希尔 or
-   Fisher, 海森 or 黑塞 (Wikipedia) or Hessian (花书), 蒙特卡罗 or 蒙特卡洛.
-10. **Ranges with ～** (§4): 40～55, 45%～50%. Proposed: yes (GB/T 15835); the
-    alternative is to keep the English en dash, as tables and figures do.
-11. **Numbers** (§4). Proposed: digits where the English has digits, Chinese
-    numerals where it spells them; 万/亿 for million/billion; `10,000` with
-    the comma.
-12. **Reference prefixes** (§2.4, §9). Proposed: §5.1 for sections now, 第 3 章
-    for chapters once the build can print a suffix; translators write no noun
-    around `:numref:` either way.
-13. **`$i^{\textrm{th}}$`** (§2.5). Proposed: copy it and add no 第, as ruled
-    for German and Japanese; $i^{\textrm{th}}$ 层 reads less well in Chinese
-    than 第 $i$ 层, which only a change of the English source could give.
-14. **Hand-written citations in slides** (§2.4): （Luo et al., 2016） as in
-    English, or Luo 等，2016.
-15. **图像块 for *patch*** (§7.1, glossary `image-patch`), against the shorter
-    图块 that the Fable test run used; and 下采样 against 降采样.
-16. **Section names** (§5): 小结, 练习, 讨论 as in d2l-zh.
-17. **Notes** (§6): **Tip:** → **技巧**： because 提示 is *prompt*.
-
-## 11. Proposed glossary corrections
-
-1. **Mixed-script entries need the §2.2 space** (30 entries; the six binding
-   ones first): Xavier初始化 → Xavier 初始化, Frobenius范数 → Frobenius 范数,
-   Hadamard积 → Hadamard 积, softmax回归 → softmax 回归, VC维 → VC 维,
-   Nesterov动量 → Nesterov 动量; likewise the 24 proposed entries of the same
-   shape (Q学习, p值, n元语法, F1分数, Jensen不等式, Transformer块,
-   视觉Transformer, softmax温度, QK电路, …). Or change the check instead (§9,
-   item 2).
-2. `frechet-inception-distance`: Fréchet Inception距离（FID） → Fréchet
-   Inception 距离; the acronym is not part of the term.
-3. `kernel-launch`: 核函数启动 → 内核启动. A GPU kernel is 内核; 核函数 is the
-   kernel of kernel methods (§7.1).
-4. `kv-cache`: 键值缓存 → KV 缓存. The English writes the acronym, and §3.1
-   keeps acronyms.
-5. `sampling-error`: 抽样误差, while the note on `sample` says the act of
-   drawing is "采样, never 抽样". 抽样误差 is the statistics term and may stay;
-   then the note on `sample` should name the exception.
-6. `normalizing-flow`, `continuous-normalizing-flow`: 标准化流 → 归一化流, to
-   keep one family with 归一化, 归一化常数 (open in the glossary review,
-   decision 8).
-7. `long-short-term-memory`: 长短期记忆网络 is right for the network; the
-   English mostly writes LSTM, which stays LSTM (§3.1). Add 长短期记忆 as an
-   alternative for "long short-term memory" used as the mechanism.
-8. `activation`: 激活值 is `verified_d2l` and is reported for "nonlinear
-   activations" (the functions between layers); all three test translators
-   noted the false match. Add 激活 and 非线性激活 as alternatives.
-9. `dropout`: the alternative 暂退法（Dropout） has a capital and parentheses;
-   drop it (the gloss is §3.3's job, lower case).
-10. `precision`, `accuracy`: remove the alternatives 精确度, 精度, 准确性; they
-    let the check accept the forms §3.1 excludes.
-11. Missing concepts the guide's §7.1 decides and the glossary does not
-    control: error (误差), inference (推理 / 推断), dense layer (全连接层),
-    patch (图像块), window (窗口), entry/element (元素), unit (单元),
-    edge map (边缘图), trade-off (权衡), optimizer (优化器), memory
-    (内存 / 显存 / 记忆).
+Authoritative translation and editorial guide for the Simplified Chinese edition of *Dive into Deep Learning* ([d2l.ai](https://d2l.ai/), `smolix/d2l-neu`). Read this guide alongside `TRANSLATING.md` (§7–§8) before translating or editing any unit. Every rule states one decision, one reason, and concrete `English → Chinese` or `✗ wrong / ✓ right` examples grounded in the earlier Chinese edition ([zh.d2l.ai](https://zh.d2l.ai/), [`d2l-ai/d2l-zh`](https://github.com/d2l-ai/d2l-zh)), the first-edition English baseline ([en-v2.d2l.ai](https://en-v2.d2l.ai/), [`d2l-ai/d2l-en`](https://github.com/d2l-ai/d2l-en)), the nine-model `conv-layer` evaluation benchmark, and the `bin/l10n` Quarto/XeLaTeX/Reveal.js/Beamer/PowerPoint build pipeline.
+
+**Order of authority:** `zh/decisions.md` (the running lexicon), then this guide (`zh/style.md`), then the canonical glossary (`glossary/terms/zh-Hans.jsonl` and `glossary/exports/zh-Hans.md`). Verified glossary entries (`verified_d2l`, `verified_external`, `invariant`) and lexicon entries are binding (`TRANSLATING.md` §7).
+
+**Variety and publishing standard:** Write Mainland Simplified Chinese (`zh-Hans-CN`) in plain, idiomatic modern written Chinese (现代汉语书面语), following [GB/T 15834—2011](http://www.moe.gov.cn/jyb_sjzl/ziliao/A19/201001/t20100115_75611.html) (*标点符号用法*) and GB/T 15835—2011 (*出版物上数字用法*) except where the digital/multi-target `d2l-neu` build specifies an explicit rule below (§2.2, §4). Never use classical particles for ornament (`亦`, `故`, `乃`, `便`), spoken filler (`吧`, `啦`, `哦`, `咱们`), internet slang, or Traditional/Taiwan IT vocabulary (§7.4).
+
+## 0. Provenance: How to Use `zh.d2l.ai` (`d2l-ai/d2l-zh`)
+
+The earlier Chinese edition (*《动手学深度学习》*, [zh.d2l.ai](https://zh.d2l.ai/), published in print by Posts & Telecom Press / 人民邮电出版社) is our primary stylistic and terminological anchor—with one essential caveat discovered by auditing all 16 chapters of [`d2l-ai/d2l-zh`](https://github.com/d2l-ai/d2l-zh) against [`d2l-ai/d2l-en`](https://github.com/d2l-ai/d2l-en):
+
+1. **Emulate Stratum A (Native Chinese Core & Copyedited Prose):** Sections originally drafted in Chinese for v1 and copyedited for print—such as [§2.1 `ndarray`](https://zh.d2l.ai/chapter_preliminaries/ndarray.html), [§3.2 `linear-regression-scratch`](https://zh.d2l.ai/chapter_linear-networks/linear-regression-scratch.html), [§5.1 `model-construction`](https://zh.d2l.ai/chapter_deep-learning-computation/model-construction.html), [§6.2 `conv-layer`](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html), [§6.4 `channels`](https://zh.d2l.ai/chapter_convolutional-neural-networks/channels.html), [§7.4 `googlenet`](https://zh.d2l.ai/chapter_convolutional-modern/googlenet.html), [§7.6 `resnet`](https://zh.d2l.ai/chapter_convolutional-modern/resnet.html), and [§9.8 `beam-search`](https://zh.d2l.ai/chapter_recurrent-modern/beam-search.html)—use crisp topic–comment clauses, natural zero-pronoun subjects, and brisk code transitions. That is the voice of this edition.
+2. **Filter Out Stratum B (Rushed v2 Back-Translations & Extraction Bugs):** Sections rewritten in English during the 2022 v2 sprint and translated back under deadline pressure—such as [Preface](https://zh.d2l.ai/chapter_preface/index.html), [Ch. 1 `introduction`](https://zh.d2l.ai/chapter_introduction/index.html), [§3.4 `softmax-regression`](https://zh.d2l.ai/chapter_linear-networks/softmax-regression.html), [§4.6 `dropout`](https://zh.d2l.ai/chapter_multilayer-perceptrons/dropout.html), and [§7.5 `batch-norm`](https://zh.d2l.ai/chapter_convolutional-modern/batch-norm.html)—contain English calques and localized terminology bugs (§7.3). Never copy Stratum B errors into the new edition.
+3. **Respect `d2l-localization` Scope Rules (`DESIGN.md` §3):** Unlike `d2l-ai/d2l-zh`, where translators edited `.md` code cells directly, `d2l-localization` stores **prose blocks only**. Fenced code blocks, `#` comments inside code cells, standalone display equations (`$$...$$`), and SVG figure labels stay in English and never appear in translation slots (`[ruled]`). Translate prose, headings, list items, table cells, figure/table captions, `:begin_tab:` notes, callout boxes, slides, and exercises.
+
+## 1. Register, Voice, and Sentence Architecture
+
+### 1.1 Authorial `我们` and Reader Address `你`
+
+**Decision: Use authorial `我们` (dropping repeated `我们` across coordinated clauses), address the reader as `你` only where the English genuinely addresses the reader individually, never write `您`, and use bare imperatives without `请` in exercises.**
+Reason: `我们` matches [zh.d2l.ai](https://zh.d2l.ai/) and Mainland university textbooks while carrying the book's collegial *"we derive and build this together"* voice; `您` belongs to customer-service manuals, and [`d2l-zh/STYLE_GUIDE.md`](https://github.com/amikey/d2l-zh/blob/master/STYLE_GUIDE.md) explicitly strips `请` (`"去掉‘请’"`).
+
+| English Pattern | Chinese Rule | Example |
+| :--- | :--- | :--- |
+| `We` + action in running text | `我们` + verb on the first clause; omit repeated `我们` in subsequent clauses | `"We first construct a convolutional layer and initialize its kernel as a random tensor."` → `我们先构造一个卷积层，并将其卷积核初始化为随机张量。` ([§6.2.4](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html)) |
+| `"Now that we understand…, we are ready to see…"` | Drop English verbal scaffolding (`ready to`, `take a moment to parse`); use topic–comment transition | `"Now that we understand how convolutional layers work in theory, we are ready to see how they work in practice."` → `上节我们解析了卷积层的原理，现在我们看看它的实际应用。` ([§6.2](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html)) ✗ `既然我们在理论上理解了……我们现在准备好看看……` |
+| `"Let us"`, `"Let's"`, `"We now turn to"` | `我们来…`, `下面…`, `接下来…`, `先看…` | `"We are now ready to implement a 2D convolutional layer based on corr2d."` → `下面基于上面定义的 corr2d 函数实现二维卷积层。` ([§6.2.2](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html)) ✗ `让我们来看一看吧。` |
+| `"We will see"`, `"We will use"` | Bare verb, `会`, or `稍后…将` only for a genuine contrast with later sections | `"Later we will see how to keep the size unchanged by padding…"` → `稍后，我们将看到如何通过在图像边界周围填充零来保持输出大小不变。` ([§6.2.1](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html)) |
+| `"In this section / chapter / book, we…"` | `本节`, `本章`, `本书` (+ optional `我们`) | `"In this section, we introduce stochastic gradient descent."` → `本节将详细介绍随机梯度下降。` |
+| `"you"` = direct question or advice to the reader | `你` | `"How would you design a blur kernel?"` → `你会如何设计一个模糊卷积核？` |
+| `"you can"`, `"one can"`, `"as you can see"` | Zero subject, `可以`, or `如下所示` | `"As you can see, we detect 1 for the edge…"` → `如下所示，输出 Y 中的 1 代表从白色到黑色的边缘……` ([§6.2.3](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html)) |
+| `"our model"`, `"our dataset"` | `该`, `这个`, or bare noun; `我们的` only for an artifact just built in-text | `"our model overfits"` → `这个模型过拟合了` |
+| `"we"` = humanity or researchers | `人们`, `我们人类`, `研究者` | `"We humans attend selectively."` → `我们人类会有选择地分配注意力。` |
+
+### 1.2 Sentence Shape (Checkable Structural Rules)
+
+- **Use direct verbs, never empty light-verb wrappers (`进行`, `加以`, `予以`, `做出`).**
+  ✗ `对参数进行更新` / `对输入进行填充` → ✓ `更新参数` / `填充输入`. (Exception: fixed multi-syllable objects that cannot take a bare verb or require `执行`/`做`, e.g., `做互相关运算` or `执行严格卷积运算`.)
+- **Avoid gratuitous `被` passives.** Render English passives with active clauses, topic–comment order, or unmarked notional passives: `"is called"` → `称为`; `"is defined as"` → `定义为`; `"is denoted by"` → `记作`; `"is given by"` → `由……给出`.
+  ✗ `损失被计算，然后梯度被反向传播。` → ✓ `先计算损失，再反向传播梯度。`
+- **Cap `的` chains at two per noun phrase.** Convert stacked English `of` phrases into verbs or sequential clauses.
+  ✗ `网络的第一层的输出的形状` → ✓ `网络第一层输出的形状`.
+- **Unpack long English relative clauses (> 20 Hanzi before `的`).** `TRANSLATING.md` §3 permits splitting or joining sentences within a single `<!--en:...-->` block (never across blocks).
+  ✗ `我们在上一节中用学习率 0.1 在 Fashion-MNIST 上训练了 10 轮的模型` → ✓ `上一节的模型以 0.1 的学习率在 Fashion-MNIST 上训练了 10 轮；下面我们来评估它。`
+- **Drop calqued `一个` articles.** Keep `一个` only where quantity (`1`) matters or when introducing a concrete countable instance; omit it in definitions and predicate nominals.
+  ✗ `一个卷积层是一个将输入与一个卷积核做互相关的层。` → ✓ `卷积层对输入和卷积核做互相关运算，并加上标量偏置来产生输出。`
+- **Never join verbs or clauses with `和`.** `和` / `与` join noun phrases; verb phrases and clauses take `并`, `而`, `再`, or a comma `，`.
+  ✗ `我们计算损失和更新参数。` → ✓ `我们计算损失并更新参数。`
+- **Never attach plural `-们` to inanimate nouns or chain `它们`.** Repeat the noun or use `这些` + noun.
+  ✗ `模型们`, `它们的参数和它们的梯度` → ✓ `这些模型`, `各模型的参数及其梯度`.
+- **Strip `当……时`, `如果……的话`, and `通过……来` boilerplate where plain clauses suffice.**
+  `"By minimizing the loss, we obtain…"` → `最小化损失，即可得到……`.
+- **Preserve fixed mathematical Chinese connectives verbatim:**
+  - Definitions & setup: `设 $x$ 为…`, `令 $x = …$`, `给定…`, `不妨设…` (*without loss of generality* → `不失一般性`), `记作` (*denoted*).
+  - Logic & quantifiers: `若……则……`, `仅当` (*only if*), `当且仅当` (*if and only if*), `使得` (*such that*), `对任意` / `对所有` (*for all*), `存在` (*there exists*), `至多` (*at most*), `至少` (*at least*), `至多相差一个常数因子` (*up to a constant factor*).
+  - Derivations & probability: `关于 $x$ 的导数` / `对 $x$ 求导` (*with respect to $x$*), `对两边取期望可得` ([§11.2](https://zh.d2l.ai/chapter_optimization/convexity.html)), `由此可得` / `由此可知`, `分别` (*respectively*, placed before the verb), `独立同分布` (*i.i.d.*), `几乎必然` (*almost surely*), `依概率收敛到` (*converges in probability to*), `在期望意义下` (*in expectation*).
+- **Orthographic character standard:** Distinguish `的` (attributive), `地` (adverbial: `对称地居中`), `得` (complement: `收敛得更快`); write `其他` (not `其它`), `图像` (not `图象`), `阈值` (not `阀值`), `账号` (not `帐号`), `黏性` / `鲁棒性`, `做互相关` / `做卷积` vs. `作为` / `称作`.
+
+## 2. Punctuation, Spacing, Emphasis, and Cross-References
+
+### 2.1 Punctuation ([GB/T 15834—2011](http://www.moe.gov.cn/jyb_sjzl/ziliao/A19/201001/t20100115_75611.html))
+
+Use full-width Chinese punctuation in Chinese prose; use half-width ASCII punctuation strictly inside math, code spans, numbers, URLs, and pure Latin expressions.
+
+| Mark | Rule | Example |
+| :--- | :--- | :--- |
+| Comma `，` & Period `。` | Full-width `，` and `。` in prose, including after inline math, inline code, or Latin words. Never `.` or `．` as a Chinese full stop; never put full-width `。` or `，` *inside* `$...$` or `$$...$$` (fixes the [zh.d2l.ai §6.3.1](https://zh.d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html) bug). | `… 是 X[i:i+h, j:j+w] * K 的和。` ; `… $= 19$。` |
+| Enumeration comma `、` | `、` between parallel nouns or short phrases (including Latin items), with `和` or `或` before the final item and **no `、` before `和`/`或`**. Omit `、` between adjacent quoted strings (`“猫”“鸡”和“狗”`, [§3.4.1](https://zh.d2l.ai/chapter_linear-networks/softmax-regression.html)). | `"strides, padding, and dilation"` → `步幅、填充和空洞率` ; `"Adam, RMSProp, and SGD"` → `Adam、RMSProp 和 SGD` |
+| Colon `：` & Semicolon `；` | Full-width `：` and `；`. A clause ending with `:` before code or a display equation takes `：`; a clause without punctuation before `$$` stays unpunctuated. | `输出形状分别为 $2 \times 2$ 和 $5 \times 7$：` |
+| Question `？` & Exclamation `！` | `？` for direct and rhetorical questions (soften motivation pivots naturally with `呢？`, [§7.5.1](https://zh.d2l.ai/chapter_convolutional-modern/batch-norm.html)). Use `！` only if the English has `!`. | `"Why does this work?"` → `这为什么可行？` |
+| Parentheses `（）` vs. `()` | Full-width `（）` around glosses, references, math, or code embedded in Chinese prose, with **no inner spaces**. Half-width `()` only inside math/code, figure panel labels `(a)`, or pure Latin strings. | `"black (`0`)"` → `黑色（`0`）` ; `子图 (a)` |
+| Shape tuples | Wrap symbolic or named tensor shape tuples in inline code or math using **half-width ASCII `(a, b, c)`** per [`d2l-zh/STYLE_GUIDE.md`](https://github.com/amikey/d2l-zh/blob/master/STYLE_GUIDE.md), never full-width `（批量大小，词数）`. | ``形状为 `(批量大小, 时间步数, 词表大小)` `` or `形状为 $(B, T, \lvert\mathcal{V}\rvert)$` |
+| Quotation marks `“…”` & `‘…’` | Curved double `“…”` (`U+201C`/`U+201D`) and nested single `‘…’` (`U+2018`/`U+2019`). Never `「」` / `『』`, never straight `"..."` in prose, and watch orientation (`”训练模式“` in [§7.5.1](https://zh.d2l.ai/chapter_convolutional-modern/batch-norm.html) is a bug). Inside `title="..."` slide attributes, use `“…”` only. | `把互相关称为“卷积”` ; `title="“深”是什么意思？"` |
+| Book/paper titles `《》` | `《》` for Chinese works or works cited by an established Chinese title (`《动手学深度学习》`, `《计算机器与智能》`). English titles and link texts stay italicized or linked as in the source, without `《》`. | `[Neural Networks and Deep Learning](http://…)` |
+| Em dash `——` vs. En dash `–` | Convert most English `—` asides to `，`, `：`, or `（）`; use two-char `——` (`U+2014 U+2014`, unspaced) at most once per paragraph, never single `—` or Pandoc `---`. Use unspaced en dash `–` (`U+2013`) between co-authors/paired concepts (`Nadaraya–Watson`, `偏差–方差分解`) and year/page spans (`1777–1855`). | `偏置（一个偏移量）会平移该超平面` |
+| Ellipsis `……` & Middle dot `·` | Two-char `……` (`U+2026 U+2026`) in Chinese prose; keep `\ldots` / `...` in math/code. Use `·` (`U+00B7`) for transliterated names and slide kickers, never bullet `•` (`U+2022`). | `卡尔·弗里德里希·高斯` |
+
+### 2.2 CJK–Half-Width Spacing: One Uniform Rule
+
+**Decision: Put exactly one half-width ASCII space between any Chinese character and any half-width run—a Latin word, an Arabic numeral, inline math `$...$`, inline code `` `...` ``, or a reference token (``:numref:`...` ``, ``:eqref:`...` ``, ``:exref:`...` ``, ``:cite:`...` ``, ``:citet:`...` ``, `§{...}`). Put NO space adjacent to full-width Chinese punctuation (`，。、；：？！（）“”‘’《》——……`).** Markdown emphasis/link delimiters (`*`, `**`, `[`, `]`) are transparent: apply the rule to the characters they enclose.
+
+**Why this departs from `d2l-ai/d2l-zh` raw `.md` files:**
+1. **Hard pipeline gate (`tools/l10n/protect.py` & `TRANSLATING.md` §4):** Pandoc's role reader fails when `:numref:` or `$...$` touches a CJK character, so `l10n check` and `l10n apply` **hard-reject** any unit where a reference role or inline math touches Hanzi (`role or inline math touching a CJK character (add a space)`).
+2. **Cross-surface visual consistency:** On [zh.d2l.ai](https://zh.d2l.ai/), Sphinx's CSS artificially padded MathJax and `<code>` spans in HTML while leaving Latin words and digits unspaced. In `d2l-neu`, every unit compiles simultaneously to Quarto HTML, Jupyter/Colab notebooks, Reveal.js slides, editable PowerPoint, Beamer, and XeLaTeX PDFs; typing one space around all half-width runs gives uniform spacing across all six outputs (and `xeCJK` absorbs redundant inter-script spaces cleanly in PDF).
+3. **Zero false-positive glossary warnings:** All mixed-script entries in `glossary/terms/zh-Hans.jsonl` carry the spaced canonical form (`Xavier 初始化`, `Frobenius 范数`, `Hadamard 积`, `softmax 回归`, `VC 维`, `KV 缓存`) as `preferred` and retain the unspaced `d2l-zh` form (`Xavier初始化`, etc.) in `alternatives`.
+
+| English | Chinese (`✓` Correct) | Forbidden (`✗`) |
+| :--- | :--- | :--- |
+| `"In :numref:`sec_why-conv`, we derived…"` | ``在 :numref:`sec_why-conv` 中，我们推导了……`` | ``在:numref:`sec_why-conv`中……`` (hard build error) |
+| `"a $28 \times 28$ Fashion-MNIST image"` | `$28 \times 28$ 的 Fashion-MNIST 图像` | `$28 \times 28$的Fashion-MNIST图像` |
+| `"(5 parameters total)"` | `（共 5 个参数）` | `（ 共 5 个参数 ）` / `（共5个参数）` |
+| `"an accuracy of 92.3%"` | `92.3% 的准确率` | `92.3 % 的准确率` / `92.3%的准确率` |
+| `"`Conv2D` registers both parameters"` | `` `Conv2D` 注册了这两个参数 `` | `` `Conv2D`注册了这两个参数 `` |
+| `"the Transformer block, GPU memory"` | `Transformer 块`、`GPU 显存` | `Transformer块`、`GPU显存` |
+
+- **No space inside `92.3%` or `180°`**, and **no space touching full-width brackets**: `黑色（`0`）`, `翻转（$\mathbf{K}'$）`.
+- **Symbolic hyphenated modifiers (`$L$-光滑`, `$f$-散度`, `$2$-Wasserstein 距离`):** Keep the ASCII hyphen `-` attached directly between the closing `$` and the Chinese modifier when rendering symbolic mathematical prefixes (`$L$-光滑性`, `$(L_0, L_1)$-松弛光滑性`, `$f$-散度`, `Top-$k$ 路由`)—never write `$s$2` (closing `$` followed immediately by a digit is rejected by `protect.py`).
+- **One block, one line (no soft line wraps):** Never insert hard newlines mid-paragraph, mid-caption, or mid-bullet in Chinese; Pandoc converts soft newlines between Hanzi into visible ASCII spaces (`改编自 作业 2`). Keep newlines only where structural (numbered sub-items inside an exercise block).
+
+### 2.3 Emphasis Markers & CommonMark Flanking-Delimiter Guardrails
+
+**Decision: Keep `*...*` and `**...**` on the exact semantic target, never add unprompted emphasis, and ALWAYS place trailing punctuation, quotes, and full-width parentheticals OUTSIDE the emphasis markers.**
+
+**Critical CommonMark / Jupyter / Pandoc CJK Parser Trap:** Under CommonMark's right-flanking delimiter rules, a closing `**` or `*` preceded by punctuation (`：`, `。`, `）`, `)`, `”`) **fails to close** if followed immediately by a CJK character (Unicode Category `Lo`, which is neither whitespace nor punctuation)!
+
+| Pattern | Correct (`✓` Safe Everywhere) | Broken (`✗` Fails in CommonMark / Colab / Pandoc) |
+| :--- | :--- | :--- |
+| Bold lead-in + colon | `- **左上角锚点**：从零开始的下标……` | `- **左上角锚点：**从零开始的下标……` |
+| Bold exercise title + period | `1. [code] **手工设计卷积核**。设计几个卷积核。` | `1. [code] **手工设计卷积核。**设计几个卷积核。` |
+| Bold term + parenthetical before CJK | `**随机梯度下降**（SGD）是核心算法` | `**随机梯度下降（SGD）**是核心算法` (renders literal `**`!) |
+| Quoted emphasized term | `“*卷积*”其实是互相关` | `*“卷积”*其实是互相关` (opening/closing fails!) |
+| First-mention gloss | `*边缘图*（edge map）` | `*边缘图（edge map）*` |
+
+*(Note on rendering: Chinese fonts lack true italics. `zh/strings.yml` sets `fonts.emphasis: "bold"`, which renders `*...*` cleanly in bold across HTML, PDFs, and Beamer via `fonts-emphasis.patch` without synthetic oblique shearing. Keep single `*...*` in Markdown where English uses `*...*`.)*
+
+### 2.4 Cross-References and Citations (`xref.py` & Quarto Verified Matrix)
+
+In `d2l-localization`, `zh/strings.yml` configures `xref.ch: "第 {n} 章"`, `xref.sec: "{n} 节"`, `quarto.crossref-fig-prefix: "图"`, `quarto.crossref-tbl-prefix: "表"`, `quarto.crossref-eq-prefix: "式"`, and `quarto.crossref-exr-title: "练习"`. Because the build injects these nouns automatically across HTML, `xeCJK` PDF, Reveal.js, Beamer, and PowerPoint, **translators must NEVER write `第`, `章`, `节`, `小节`, `图`, `表`, `式`, `公式`, or `练习` around `:numref:`, `:eqref:`, or `:exref:`** (doing so produced `如图图7.6.2所示` on [zh.d2l.ai §7.6.2](https://zh.d2l.ai/chapter_convolutional-modern/resnet.html) and `Equation Equation` in English).
+
+| Source Token | Chinese Prose Wrapper (`✓`) | Rendered Output | Forbidden (`✗`) |
+| :--- | :--- | :--- | :--- |
+| ``:numref:`chap_opt` `` | ``在 :numref:`chap_opt` 中`` | `在第 9 章中` | ``在第 :numref:`chap_opt` 章中`` |
+| ``:numref:`sec_sgd` `` / `subsec_...` | ``在 :numref:`sec_sgd` 中`` / ``（见 :numref:`sec_sgd`）`` | `在 9.2 节中` / `（见 9.2 节）` | ``在第 :numref:`sec_sgd` 节中`` |
+| ``:numref:`fig_corr` `` | ``如 :numref:`fig_corr` 所示`` | `如图 6.2.1 所示` | ``如图 :numref:`fig_corr` 所示`` |
+| ``:numref:`tab_x` `` | ``见 :numref:`tab_x` `` | `见表 7.6.1` | ``见表 :numref:`tab_x` `` |
+| ``:eqref:`eq_loss` `` | ``由 :eqref:`eq_loss` 可知`` / ``代入 :eqref:`eq_loss` `` | `由 式 3.1.5 可知` / `代入 式 3.1.5` | ``由公式 :eqref:`eq_loss` `` / ``式 :eqref:`eq_loss` `` |
+| ``:exref:`ex_x` `` | ``（见 :exref:`ex_x`）`` | `（见练习 4）` | ``（见练习 :exref:`ex_x`）`` |
+| ``:cite:`He.2016` `` | ``残差连接 :cite:`He.2016`。`` (before `，` or `。`) | `残差连接 (He 等, 2016)。` | Placing `:cite:` after `。` |
+| ``:citet:`He.2016` `` | ``:citet:`He.2016` 提出了……`` (no `等`, no bare `的` attached) | `He 等 (2016) 提出了……` | ``:citet:`He.2016` 等人`` |
+| Slide `§{sec_sgd}` | `见 §{sec_sgd}` (copies `§{...}` range `§{sec_a}–§{num:sec_b}` verbatim) | `见 §9.2` | `:numref:` inside slides |
+| Slide `§{num:chap_opt}` | `第 §{num:chap_opt} 章` (**only** `num:` prints a bare number!) | `第 9 章` | Bare `§{num:chap_opt}` without `第…章` |
+
+- **Unnumbered front-matter references (`chap_preface`, `chap_installation`, `chap_notation`, `chap_introduction`):** Because unnumbered targets print their page title (`前言`, `安装`, `符号`, `引言`), `在 :numref:\`chap_notation\` 中` (`在符号中` or `（见 :numref:\`chap_notation\`）`) reads cleanly—prefer parenthetical `（见 :numref:\`chap_installation\`）` when `在……中` would sound abrupt.
+- **Hand-written citations on slides:** Keep `(Luo et al., 2016)` in full-width parentheses `（Luo et al., 2016）` as in English.
+
+### 2.5 Math, Code Spans, and Token Order in Sentences
+
+- **Attach clarifying category nouns to bare symbols/identifiers where helpful:** `卷积核 $\mathbf{K}$`, `学习率 $\eta$`, ``张量 `X` ``.
+- **Dimensions before nouns:** Include `的` in body prose (`一个 $2 \times 2$ 的卷积核`), and omit `的` on slides (`$2 \times 2$ 卷积核`).
+- **Protected math containing English (`$i^{\textrm{th}}$`, `$\text{gap}_{\text{obs}}$`):** Copy every `$...$` token byte-for-byte (`TRANSLATING.md` §4). Write `$i^{\textrm{th}}$ 层` (do not prepend `第`, which would duplicate `-th`, and do not report it in `NOTES`).
+- **Natural Chinese modifier-before-noun token reordering:** Chinese places relative/shape modifiers before the head noun (`"the kernel $\mathbf{K}$ of shape $h \times w$"` → `形状为 $h \times w$ 的卷积核 $\mathbf{K}$`). Keep the English token order when Chinese is equally natural; when keeping English order produces translationese (as flagged against Opus in `evals/zh-conv-layer/RESULTS.md`), **reorder into idiomatic Chinese and list the block hash in `NOTES`** so `l10n apply` accepts the warning cleanly.
+- **Display equations (`$$...$$`):** End the preceding Chinese clause cleanly (`由下式给出：` or `满足` without punctuation where English has none) so no main verb dangles after `$$...$$`. Begin post-equation definitions with `其中 $n$ 表示……` (no comma after `其中` for short clauses; never start a post-equation paragraph with lone punctuation or a bare `（:numref:...）。`).
+- **Break inline math chains on slides:** Because `.reveal .math.inline` sets `white-space: nowrap`, split multi-step inline chains across separate math spans (`$u = x^2$ $\to$ $y = 3u$`, not `$u = x^2 \to y = 3u$`).
+
+## 3. Terminology Policy
+
+### 3.1 Chinese Term vs. Retained English
+
+**Decision: Use established Mainland Chinese technical terms everywhere they exist; retain original English capitalization for proper names of architectures, optimizers, datasets, hardware, software libraries, and acronyms; retain lowercase Latin only for the small set of standard untranslated ML tokens (`softmax`, `logit`, `im2col`, low-bit dtype tags). Never write casual 中英夹杂 (`计算 loss`, `加一个 layer`, `做 fine-tune`), and never invent Chinese calques for proper names (`Transformer` ✗ `变换器`/`变压器`, `Muon` ✗ `缪子优化器`, `Tensor Core` ✗ `张量核心`).**
+
+| Category | Rule | Examples |
+| :--- | :--- | :--- |
+| Established Chinese ML/math terms | Always use the Chinese term | `张量`, `层`, `权重`, `偏置`, `损失函数`, `梯度下降`, `过拟合`, `正则化`, `词元`, `嵌入`, `预训练`, `微调`, `后训练`, `汇聚`, `规范化`, `注意力`, `智能体`, `策略`, `回报` |
+| Proper names of architectures, methods, optimizers, datasets, metrics, hardware & acronyms | Keep exact English spelling/casing; **never add plural `-s`** (`CNNs` → `CNN`, `GPUs` → `GPU`, `Tensor Cores` → `Tensor Core`) | `Transformer`, `ResNet`, `ConvNeXt`, `ViT`, `BERT`, `GPT`, `Mamba`, `DeltaNet`, `Muon`, `Adam`, `AdamW`, `SwiGLU`, `RoPE`, `ALiBi`, `FlashAttention`, `PagedAttention`, `LoRA`, `QLoRA`, `DPO`, `GRPO`, `GPTQ`, `AWQ`, `SmoothQuant`, `MeanFlow`, `InfoNCE`, `adaLN-Zero`, `ImageNet`, `BLEU`, `FID`, `KID`, `GPU`, `HBM`, `SRAM`, `Tensor Core`, `NVLink` |
+| Untranslated lowercase ML tokens & dtype formats | Keep lowercase Latin (code-formatted when naming an API dtype) | `softmax`, `logit` (singular in Chinese even for plural *logits*: `输出 logit` or `logit 值`), `im2col`, `` `bf16` ``, `` `fp16` ``, `` `fp8` ``, `` `tf32` ``, `NF4` |
+| Proper name / acronym + Chinese head noun | Latin + 1 space + Chinese head noun (§2.2) | `Transformer 块`, `AdamW 优化器`, `ReLU 激活函数`, `softmax 回归`, `KV 缓存`, `GPU 显存`, `Toeplitz 矩阵`, `Xavier 初始化`, `Roofline 模型` |
+| Acronym fidelity | Match the English surface: keep `CNN`/`SGD`/`MLP`/`LLM`/`MoE`/`MDP`/`ODE`/`SDE` where English writes the acronym; write out the Chinese term where English spells the words out | Slide `"Deep CNNs"` → `深层 CNN` (✗ `深层卷积神经网络`, which overflows slide width) |
+
+### 3.2 Continuity with `zh.d2l.ai` (`《动手学深度学习》`) and Harmonized Families
+
+To honor the established voice of [zh.d2l.ai](https://zh.d2l.ai/) and [`d2l-ai/d2l-zh/TERMINOLOGY.md`](https://github.com/d2l-ai/d2l-zh/blob/master/TERMINOLOGY.md) while eliminating internal drift across the 42-chapter second edition, this edition locks the following canonical term families (while registering mainstream synonyms in `glossary/terms/zh-Hans.jsonl` `alternatives` so `l10n check` never raises false-positive warnings):
+
+| Concept Family | Canonical Preferred (`zh-Hans`) | First-Mention Gloss & Mainstream Note | Rationale |
+| :--- | :--- | :--- | :--- |
+| **Pooling (`pooling`)** | **`汇聚`** (`汇聚层`, `最大汇聚`, `平均汇聚`, `全局平均汇聚`, `注意力汇聚`) | Gloss at §6.5 intro as `*汇聚层*（pooling layer，亦称*池化层*）`; `池化` in `alternatives`. | Matches [`TERMINOLOGY.md`](https://github.com/d2l-ai/d2l-zh/blob/master/TERMINOLOGY.md), 周志华《机器学习》, CNCTST national standard, and Ch. 10 `注意力汇聚` (*attention pooling*). Never write `池运算`/`池操作`. |
+| **Normalization (`normalization`) vs. Standardization** | **`规范化`** (`批量规范化`, `层规范化`, `组规范化`, `谱规范化`, `均方根层规范化（RMSNorm）`, `前置规范化（Pre-Norm）`, `后置规范化（Post-Norm）`) | Gloss at §7.3 intro as `*规范化*（normalization，常称*归一化*）`; `归一化` in `alternatives`. Reserve **`标准化`** strictly for zero-mean unit-variance $(x-\mu)/\sigma$, and keep **`归一化常数`** / **`配分函数`** and **`归一化流`** (*normalizing flow*) for probability mass/density integration to $1$. | Matches [`TERMINOLOGY.md`](https://github.com/d2l-ai/d2l-zh/blob/master/TERMINOLOGY.md), [§7.5](https://zh.d2l.ai/chapter_convolutional-modern/batch-norm.html), and [§10.7](https://zh.d2l.ai/chapter_attention-mechanisms/transformer.html), keeping layer/norm scaling distinct from unit-sum probability normalization and $(x-\mu)/\sigma$ standardization. |
+| **Dropout & Skip-gram** | **`暂退法`** (`暂退层`, `暂退概率`), **`跳元模型`** (`连续词袋` for CBOW) | Always gloss on first use per page: `*暂退法*（dropout）`, `*跳元模型*（skip-gram）`. | Signature `zh.d2l.ai` v2 terms; enforce consistently so raw `dropout` does not leak into captions. |
+| **Tokenization (`token`, `vocabulary`, `tokenizer`)** | **`词元`**, **`词表`**, **`词元化`**, **`分词器`** (or `词元分析器`) | `*词元*（token）`, `*分词器*（tokenizer，亦称词元分析器）` | `词元` is `d2l-zh`'s widely adopted standard across Mainland LLM texts; `分词器` is standard in modern Ch. 18–31 LLM engineering. |
+| **Elementwise & Concatenation** | **`按元素`** (`按元素相乘`, paired with `按行`/`按列`); **`连结`** (`concatenate`) | `*连结*（concatenate，亦称拼接）`; `逐元素` and `拼接` in `alternatives`. | 100% consistent in [Notation](https://zh.d2l.ai/chapter_notation/index.html) and Ch. 2–10; `连结` visually contrasts with topological graph/layer **`连接`** (*connection* in `残差连接`, `稠密连接`, `全连接`). Never translate `concatenate` as `连接` or `串联`. |
+| **Epoch (`epoch`)** | **`轮`** (`训练 10 轮`, `第 3 轮`, `每轮`) | Gloss once in Ch. 2/3 as `*轮*（epoch）`. | Concise, native measure word from `TERMINOLOGY.md` (avoid clumsy `迭代周期`). |
+| **Feature map (`feature map`)** | **`特征图`** (CNN spatial tensor) | Reserve `特征映射` strictly for kernel maps $\phi(\mathbf{x})$ (Ch. 33/40). | Fixes [zh.d2l.ai §6.2.6](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html)'s mid-section flip between `特征映射` and `特征图`. |
+| **Lazy initialization (`LazyLinear`)** | **`延迟初始化`** | `*延迟初始化*（lazy initialization）` (`延后初始化` in `alternatives` for legacy *deferred*). | Matches modern PyTorch/JAX `Lazy*` semantics in Ch. 5.3. |
+| **Image augmentation** | **`图像增广`** (and `数据增广`) | `*图像增广*（image augmentation，亦称图像增强）` | Matches [`TERMINOLOGY.md`](https://github.com/d2l-ai/d2l-zh/blob/master/TERMINOLOGY.md) and [§13.1](https://zh.d2l.ai/chapter_computer-vision/image-augmentation.html) consistently. |
+
+### 3.3 Bilingual Glosses (`*术语*（english）`)
+
+**Decision: Add the lowercase English term in full-width parentheses immediately after the Chinese term (outside `*...*`) at most ONCE per numbered section page—never in headings, figure/table captions, slides, exercises, or table cells.**
+
+1. **When to gloss:**
+   - Whenever the English introduces a defined concept with emphasis (`*finite difference*` → `*有限差分*（finite difference）`);
+   - At the first body occurrence on a page of D2L-specific or contested terms whose English original a reader needs for papers/APIs (`暂退法（dropout）`, `汇聚（pooling）`, `规范化（normalization）`, `词元（token）`, `步幅（stride）`, `感受野（receptive field）`, `注意力汇点（attention sink）`, `预填充（prefill）`, `有效吞吐量（goodput）`, `投机解码（speculative decoding）`, `异轨策略（off-policy）`, `自助法（bootstrap）`).
+   - Before adding a gloss, check `=== CONTEXT ===`: if an earlier unit of the **same page** already glossed the term, do not repeat it.
+2. **Do NOT gloss:** Terms kept in English (`Transformer`, `softmax`, `logit`), basic mathematics/CS vocabulary (`函数`, `矩阵`, `向量`, `导数`, `概率`, `均值`, `方差`, `数组`), or casual passing mentions.
+3. **Formatting combinations:**
+   - Term + acronym: `*随机梯度下降*（stochastic gradient descent，SGD）` (full-width comma `，` inside `（）`); thereafter use `SGD` wherever English writes `SGD`.
+   - Already parenthesized in English: `"a border of zeros (*padding*)"` → `补上一圈零（*填充*，padding）`.
+   - Acronym expansion of a retained English name: `*im2col*（image to columns，图像到列）` or `FlashAttention` (no gloss needed when unexpanded).
+
+## 4. Numbers, Measure Words, Units, and Mathematical Orders
+
+**Decision: Preserve Arabic digits where English uses digits and Chinese numerals where English spells counts out; preserve `.` decimals and `,` thousands separators (`10,000`) as in the English source; convert English verbal `million`/`billion`/`trillion` to `万`/`亿`/`万亿`.**
+Reason: `tools/l10n/protect.py` (`check.thousands: keep`) checks Arabic numerals directly against the English block, and figures/code outputs display `0.5` and `10,000`.
+
+| Construct | Rule | Example |
+| :--- | :--- | :--- |
+| Digits vs. spelled-out counts | Match English. Use `两` before measure words (`两个隐藏层`) and `二` in ordinals/math compounds (`第二轮`, `二维`, `二元`, `二阶`). | `"two hidden layers"` → `两个隐藏层` ; `"(5 parameters)"` → `（5 个参数）` |
+| Fixed dimensional/order compounds | Always Chinese numerals in prose compounds (`一维`, `二维`, `三维`, `四维`, `一阶近似`, `二阶导数`, `二次收敛`), except on compact slides/tables where `1D`/`2D`/`3D`/`4D` may stay if space-constrained (`二维互相关` preferred when it fits). Counted tensor/Markov/solver orders with digits or symbols take `阶`: `$k$ 阶张量`, `4 阶张量`. | `"2D cross-correlation"` → `二维互相关` ; `"4th-order tensor"` → `4 阶张量` |
+| Decimals & thousands | Copy `0.5`, `10,000`, `200,704` unchanged. | `"10,000 images"` → `10,000 张图像` |
+| Verbal `million` / `billion` / `trillion` | Convert to `万` / `亿` / `万亿` without commas (`1 million` = `100 万`, `1 billion` = `10 亿`, `1 trillion` = `1 万亿`; never `兆`, which means $10^6$ in Mainland SI). Because digits change (`1.5` → `15`), **list the block hash in `NOTES`** to acknowledge `l10n check`'s number warning. | `"3 million parameters"` → `300 万个参数` ; `"1.5 billion tokens"` → `15 亿个词元` |
+| Percentages & percentage points | Half-width `%` attached to the number (`92.3%`); `"percentage points"` → `个百分点`. | `"0.9 percentage points"` → `0.9 个百分点` |
+| Units | Keep international unit symbols with 1 space (`24 GiB`, `5 ms`, `300 GB/s`, `312 TFLOPS`, `2.1 nat/byte`); translate spelled-out time words (`秒`, `分钟`, `小时`, `天`, `年`). | `"3 hours"` → `3 小时` ; `24 GiB` (✗ `24 吉字节`) |
+| Numeric ranges | Use full-width wave dash `～` (`U+FF5E`, unspaced) in prose, repeating `%` and `万`/`亿` on both ends per GB/T 15835 (`45%～50%`, `10 万～20 万`). Use en dash `–` for year/page spans (`2017–2026 年`). **Never** use LaTeX `$\sim$` for ranges ($\sim$ means "distributed as"). | `"40–55"` → `40～55` ; `"87–90%"` → `87%～90%` |
+| Multipliers & reductions | `"N× larger / as large"` → `是……的 N 倍` or `为原来的 N 倍`; speedups: `速度约为原来的 2 倍` (or `快约 1 倍`—avoid ambiguous bare `快 2 倍` in prose; keep `快 2×` or `2× 加速` on slides/tables). **Never write `减少/缩小 N 倍`**: `"4× smaller"` → `缩小到原来的四分之一` / `减小为原来的 1/4` (`2× smaller` → `减半`). | `"cuts the standard error in half"` → `将标准误减半` |
+| Approximations & ordinals | `约` or `大约` before the number (never `约……左右` together); `"an order of magnitude"` → `一个数量级`; ordinals: `第` + numeral + measure word (`第三轮`, `第 3 层`). | `"roughly 90%"` → `约 90%` |
+
+**Standard Measure Words:**
+- `个`: `参数`, `超参数`, `样本`, `词元`, `通道`, `卷积核`, `隐藏单元`, `头` (`8 个注意力头`), `专家` (`8 个专家`), `元素`, `位置`, `批量`, `模型`, `类别`, `GPU` (`8 个 GPU` or `8 张 GPU`).
+- `层`: network depth (`3 层网络`, `$L$ 层`), vs. `个` when referring to layer objects (`两个隐藏层`, `一个卷积层`).
+- `张`: `图像`, `图片`, `照片`, `表`, `幻灯片`, `显卡` (do not mix `张` and `幅` on the same page).
+- `轮` (*epochs*), `步` (*time/optimization steps*: `1,000 步`), `次` (*iterations, runs, evaluations, passes*: `10 次迭代`, `200 次独立运行`).
+- `维` (`$d$ 维`), `阶` (`二阶`, `$k$ 阶`), `倍` (`4 倍`), `位` (`32 位浮点数`, `8 位无符号整数`), `行` / `列`, `项` (sum/loss terms: `交叉项`, `惩罚项`—never `术语`!), `组`, `对` (`输入–输出对`), `条` (`曲线`, `路径`, `序列`, `规则`), `篇` (`论文`, `文档`), `段` (`文本`, `代码`).
+
+## 5. Proper Names and Eponymous Terms
+
+1. **Models, libraries, datasets, organizations, courses, hardware, benchmarks:** Keep exact English (`Fashion-MNIST`, `RTX 4090`, `Hugging Face`, `Stanford CS231n` — ✗ `斯坦福 CS231n`). Exception: pedagogical toy datasets coined by D2L keep their established `zh.d2l.ai` names (`时光机器数据集` for *The Time Machine*, `香蕉检测数据集` for *Banana Detection*, `热狗数据集` for *Hot Dog Recognition*).
+2. **People's names in running prose and citations:** Keep Latin script as in the English source, with no honorifics (`教授`, `博士`, `先生`), and **never guess Chinese characters back from romanized names** (`Kaiming He`, `Yann LeCun`, `Srivastava` stay in Latin, avoiding awkward `斯里瓦斯塔瓦等人` in [zh.d2l.ai §4.6.2](https://zh.d2l.ai/chapter_multilayer-perceptrons/dropout.html) and matching `:citet:` output). Even classical names in prose sentences (`Gauss`, `Bayes`, `Fisher`, `Neyman`) stay Latin in running narrative (`Gauss 把最小二乘法建立在概率论基础上`), using Chinese transliterations strictly inside established eponymous mathematical terms below.
+3. **Two-Tier Rule for Eponymous Terms:**
+   - **Tier 1 — Classical mathematical/statistical household names (transliterated inside terms, joined by unspaced en dash `–` when paired):**
+     `高斯` (`高斯分布`, `高斯过程`, `高斯核`), `贝叶斯` (`贝叶斯定理` — never `Bayes定理`, `朴素贝叶斯`), `马尔可夫` (`马尔可夫链`, `马尔可夫决策过程`, `马尔可夫不等式`), `拉格朗日` (`拉格朗日函数`, `拉格朗日乘子`), `牛顿` (`牛顿法`, `拟牛顿法`), `泰勒` (`泰勒展开`), `伯努利` (`伯努利分布`), `泊松` (`泊松分布`), `欧拉` (`欧拉法`), `傅里叶` (`傅里叶变换`), `拉普拉斯` (`拉普拉斯分布`, `拉普拉斯平滑`), `欧几里得` (`欧几里得距离`, `欧氏距离`), `香农` (`香农熵`), `玻尔兹曼` (`玻尔兹曼分布`), `朗之万` (`朗之万动力学`), `雅可比` (`雅可比矩阵`, `雅可比向量积`), `海森` (`海森矩阵`; `黑塞矩阵` in `alternatives`), `利普希茨` (`利普希茨连续`, `利普希茨常数`), `贝尔曼` (`贝尔曼方程`, `贝尔曼最优方程`), `蒙特卡罗` (`蒙特卡罗估计`, `哈密顿蒙特卡罗`), `费希尔` (`费希尔信息矩阵`), `柯西–施瓦茨不等式`, `克拉美–罗下界`, `霍夫丁不等式`, `伯恩斯坦不等式`, `切比雪夫不等式`, `福克–普朗克方程`, `龙格–库塔法`, `卡鲁什–库恩–塔克条件` (`KKT 条件`), `格拉姆矩阵` (`Gram 矩阵`), `齐普夫定律`.
+   - **East Asian names inside mathematical terms (kanji/hanzi restored):** `伊藤积分` / `伊藤引理` / `伊藤随机微分方程` (*Itô*), `欧拉–丸山格式` (*Euler–Maruyama* — never `马鲁亚马`).
+   - **Tier 2 — Matrix products/norms, modern ML/DL methods, and 3-author or recent theorems (keep Latin + 1 space before Chinese head noun):**
+     `Frobenius 范数`, `Hadamard 积`, `Jensen 不等式`, `Cholesky 分解`, `Toeplitz 矩阵`, `Krylov 子空间`, `Rademacher 复杂度`, `Wasserstein 距离` (`$2$-Wasserstein 距离`), `Total Variation` → `全变分`, `Nesterov 动量`, `Huber 损失`, `Tikhonov 正则化`, `Xavier 初始化`, `He 初始化` (`Kaiming 初始化`), `Nadaraya–Watson 核回归`, `Bahdanau 注意力`, `Luong 注意力`, `Newton–Schulz 迭代`, `Tweedie 公式`, `Stein 引理` / `Stein 悖论` / `核化 Stein 差异`, `McNemar 检验`, `Welch t 检验`, `Bonferroni 校正`, `Benjamini–Hochberg 过程`, `Wald 区间`, `Student t 分布` (`t 分布`), `Eckart–Young–Mirsky 定理`, `Gershgorin 圆盘定理`, `Marchenko–Pastur 定律`, `Benamou–Brenier 定理`, `Donsker–Varadhan 表示`, `Barber–Agakov 下界`, `Ville 不等式`, `Slater 条件`, `Armijo 条件`, `Polyak 平均`.
+4. **Book title & structural labels:** Keep *Dive into Deep Learning* in English where citing the English edition (or `《动手学深度学习》` on the Chinese landing page/chrome); `"this book"` → `本书`. Translate structural headings with fixed terms: `前言` (*Preface*), `安装` (*Installation*), `符号` (*Notation*), `引言` (*Introduction*), `小结` (*Summary*), `练习` (*Exercises*), `讨论` (*Discussions*), `延伸阅读` (*Further Reading*), `参考文献` (*References*), `定理` (*Theorem*), `命题` (*Proposition*), `引理` (*Lemma*), `推论` (*Corollary*), `定义` (*Definition*), `证明` (*Proof*), `注` (*Remark*), `例` (*Example*).
+
+## 6. Block Kinds, Slides (`<= 720 px`), Captions, Exercises, and Callouts
+
+Every deck in `d2l-neu` builds Reveal.js HTML, editable PowerPoint (`pptx-scripts.patch` measures East Asian Wide glyphs at full CJK width with 1.45×/1.6× line pitch), and XeLaTeX Beamer PDFs, gated at `scrollHeight <= 720 px`.
+
+| Block `kind` | Formatting & Density Rule | Example |
+| :--- | :--- | :--- |
+| `heading` | Concise noun phrase or verb–object phrase (`训练模型`, `从零开始实现`, `简洁实现`); no trailing `。`, no English gloss, no stacked `的`. Questions keep `？`. Avoid 1-character headings (`"The Layer"` → `卷积层` or `层的定义`, never bare `层`). | `"Convolutions for Images"` → `图像卷积` ; `"Why Depth Helps"` → `为什么深度有效` |
+| `caption` | Body register without `我们`/`你`; keep `(a)`, `(b)` panel markers; end with `。` if and only if the English caption ends with `.`. | `"Two-dimensional cross-correlation. The shaded portions are…"` → `二维互相关运算。阴影部分是……` |
+| `slide_title` & `kicker` | Crisp noun/action phrase **≤ 18–20 CJK chars**; no trailing `。`. Render `"A vs. B"` as `A 与 B` (or `A 对比 B`), `"&"` as `与`, `"<Title> (cont.)"` as `<标题>（续）` (full-width parens, no space), `"Summary & Key Takeaways"` as `小结与核心要点`, `"Summary: X"` as `小结：X`, `"Concept Check"` as `概念自测`. Copy cover kickers `[Dive into Deep Learning · §N.M]{.kicker}` unchanged (rewritten by `gen_slides.py`). | `title="The 2D Cross-Correlation Operation"` → `title="二维互相关运算"` ; `title="Backpropagation (cont.)"` → `title="反向传播（续）"` |
+| `slide_text` | Compact statements; drop `我们`, `你`, and dispensable `的`/`一个`/`了`; match 1-line English bullets in 1 line (**≤ 24–28 CJK-equiv. chars/line** full-width slide; **≤ 13–15 CJK-equiv. chars/line** inside `::: {.cols}` two-column slides); end with `。` iff the English bullet ends with `.`. Bold lead-in colon goes **outside** `**...**` (`- **学习与手工设计**：…`). | `"- **Absorbing the bias:** Appending a ones column reduces the affine map to a single matrix product."` → `- **吸收偏置项**：附加全 1 列可将仿射映射简化为单次矩阵乘法。` |
+| `exercise` | Bare imperative without `请` (`证明`, `推导`, `实现`, `计算`, `比较`, `说明`, `验证`); direct questions end with `？`; use `你` where English writes `"you"`. Keep `[code]`, `[extended]`, `●` / `●●`, and indented `:exlabel:` unchanged; place `。` outside bold exercise titles (`1. [code] **缩小样本均值**。…`). Render `"Hint:"` / `"Hint for (b):"` as `提示：` / `（b）的提示：` and `"Adapted from…"` as `改编自……`. | `"1. [code] **Shrinking the sample mean.** Extend the simulation…"` → `1. [code] **收缩样本均值**。将正文中的模拟扩展到……` |
+| `tab_note` | Body register describing **only** that tab's framework; never compare frameworks (`GEMINI.md` Rule 1); keep API names in inline code. | `"In PyTorch, this method is called permute."` → ``在 PyTorch 中，该方法称为 `permute`。`` |
+| `note` / `div_title` | Match surrounding register. Fixed callout labels: `**Note:**` → `**注记**：` (or `**注意**：`), `**Warning:**` → `**警告**：`, `**Tip:**` → `**技巧**：` (**never `提示`**, which collides with LLM *prompt* and exercise *Hint*!), `**Answers:**` → `**答案**：`. | `Tip: Exploring Framework APIs.` → `技巧：探索框架 API。` |
+| `table_row` | Concise noun phrases; preserve pipe (`&#124;`) cell count (`protect.py` hard error) and format numbers/units per §4. | `Training time` / `24 GiB` → `训练时间` / `24 GiB` |
+
+## 7. Known Pitfalls, Sense Disambiguations, and `zh.d2l.ai` Errata
+
+### 7.1 Polysemous English Terms (Sense-by-Sense Mandatory Mappings)
+
+| English | Sense → Mandatory Chinese | Never Write (`✗` Collision / Mistranslation) |
+| :--- | :--- | :--- |
+| **accuracy / precision / recall** | Classification accuracy → `准确率`; positive predictive value → `精确率` (`查准率` in `alternatives`); sensitivity/TPR → `召回率` (`查全率`); floating-point numeric precision → `精度` (`单精度`, `半精度`, `混合精度`, `低精度训练`) | Bare `精度` for classification accuracy or precision |
+| **activation** | Layer output values → `激活值` (`活性值` in `alternatives`); nonlinear function → `激活函数`; `"3 nonlinear activations"` (counting operations) → `3 次非线性激活` (note in `NOTES` if `glossary.py` warns) | `激活值` for the function; `激活参数` confusion (`active parameters` in MoE → `激活参数量` / `活跃参数`) |
+| **attention pooling vs. attention sink** | Nadaraya–Watson / Ch. 10 weighted value aggregation → `注意力汇聚`; Ch. 11 KV-cache initial-token sink → **`注意力汇点`** | `注意力汇聚` for *attention sink* (fatal Ch. 10/11 collision!); `注意力水槽` |
+| **bias** | Layer intercept $b$ → `偏置`; estimator $\mathbb{E}[\hat\theta]-\theta$ → `偏差` (`无偏`, `偏差–方差分解`); architectural assumption → `归纳偏置`; social/dataset → `偏见` | `偏差` for layer $b$; `偏见` for statistical bias |
+| **bootstrap / bootstrapping** | Statistical resampling (Ch. 36.5) → **`自助法`** (`自助重采样`); RL TD target update from an estimate (Ch. 14.3) → **`自举`** | Mixing `自助法` and `自举` |
+| **bound (`*-bound` systems)** | Roofline hardware bottlenecks (Ch. 13 / Ch. 22): `compute-bound` → **`计算受限`**, `memory-bandwidth-bound` → **`访存带宽受限`** (`访存受限`), `overhead-bound` → **`开销受限`**, `latency-bound` → **`延迟受限`**; mathematical inequality → `上界` / `下界` (`并集界` for *union bound*) | `计算绑定` / `内存绑定` (`绑定` = CPU core affinity); `联盟` for *union bound* |
+| **checkpointing** | Saving weights to disk → `检查点` (`保存检查点`); backward-pass activation recomputation (Ch. 13.4) → **`激活检查点`** (`激活重计算` / `梯度检查点`) | `模型检查点` for activation recomputation |
+| **critic vs. discriminator** | Actor–Critic RL value network (Ch. 15) → `评论员` / `价值评估器` (`演员–评论员`, *Actor–Critic*); WGAN / IPM unconstrained real-valued network (Ch. 16) → **`评判器`**; binary real/fake classifier → **`判别器`** | Calling WGAN's unconstrained critic `判别器` |
+| **dense** | `dense layer` → `全连接层` (or `稠密层`); `dense matrix / retrieval / block` → `稠密矩阵` / `稠密检索` / `稠密块` | `密集层` in formal definitions |
+| **downsample vs. subsample** | Spatial/temporal resolution reduction (CNN/audio) → **`下采样`**; frequent-word / dataset random subsampling (NLP/statistics) → **`子采样`** | Collapsing both into `下采样` ([zh.d2l.ai §14.3.2](https://zh.d2l.ai/chapter_natural-language-processing-pretraining/word-embedding-dataset.html) bug) |
+| **edge vs. border vs. boundary** | Image intensity discontinuity → `边缘` (`边缘检测`, `边缘图`); graph edge → `边`; outer image frame → `图像边界` (`填充一圈零`); classification surface → `决策边界` | `边` for image edges; `边缘` for decision boundary |
+| **eigenvector vs. feature vector** | Both are `特征向量` in Chinese! On any page where both appear, gloss both on first use and disambiguate explicitly as `矩阵的特征向量` vs. `样本的特征向量` | Unexplained collision in PCA/spectral ML sections |
+| **entry / element / component / term / unit** | Tensor/matrix entry → `元素`; vector coordinate → `分量` (or `元素`); algebraic sum/loss term → `项` (`交叉项`, `正则化项`); neural unit → `单元` (`隐藏单元`) | `条目`/`入口` for matrix entry; `术语` for algebraic *term*! |
+| **error vs. mistake / bug** | Quantitative discrepancy → `误差` (`训练误差`, `泛化误差`, `标准误` for *standard error*, `均方误差`); classification error rate → `错误率`; Type I / II error → `第一类错误` / `第二类错误`; code exception/bug → `错误` / `缺陷` | `标准误差` where statistical *standard error* (`标准误`, `se`) is contrasted with population SD (`标准差`) |
+| **example / sample / instance** | Dataset item → `样本` (`训练样本`); `"for example"` → `例如`; worked pedagogical example → `例子` / `示例`; random draw verb → `采样` (exception: fixed statistical noun `抽样分布` *sampling distribution*, `抽样误差` *sampling error*) | `取样`; `样本分布` for *sampling distribution* (`抽样分布`!) |
+| **feature** | ML input/learned representation → `特征` (`特征图`, `特征向量`, `特征工程`); software capability → `功能` / `特性` | `功能` for ML features ([zh.d2l.ai §11.7](https://zh.d2l.ai/chapter_optimization/adagrad.html) bug) |
+| **goodput vs. throughput** | Raw tokens/examples per second → `吞吐量`; useful fault-free / SLO-compliant throughput (Ch. 23.10, Ch. 30, Ch. 39.7) → **`有效吞吐量`** (`goodput`) | `好吞吐量` or bare `吞吐量` |
+| **hidden vs. latent** | Network layer/RNN state → `隐藏层`, `隐状态`, `隐藏单元`; probabilistic unobserved variable/space (EM, VAE, LDM, MLA) → **`潜在`** (`潜在变量`, `潜在空间`, `潜在扩散`, `多头潜在注意力`) | Collapsing `latent` and `hidden` on pages contrasting both |
+| **inference** | Running a trained model (Ch. 5, Ch. 29–30) → **`推理`** (`推理延迟`, `投机解码`); statistical/Bayesian/causal/NLI reasoning (Ch. 15, Ch. 36) → **`推断`** (`统计推断`, `贝叶斯推断`, `变分推断`, `自然语言推断`); shape auto-deduction → `自动推断` | `自然语言推理` (D2L locks `自然语言推断`); `贝叶斯推理` |
+| **kernel** | Convolution → `卷积核` (`核大小`); kernel methods / GP covariance → `核函数`, `核矩阵`, `核技巧`; Markov transition → `转移核`; GPU / CUDA / OS execution code → **`内核`** (`CUDA 内核`, `内核融合` / `算子融合`, `内核启动`); linear-map null space → `核` (`零空间`) | `内核` for convolution kernel ([zh.d2l.ai §6.2.1](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html) bug); `核函数启动` for GPU *kernel launch* |
+| **loss / cost / objective / risk** | Four distinct terms: `损失` (`损失函数`), `代价` (`代价函数`; hardware/financial expense → `成本`, e.g., `推理成本`), `目标函数`, `风险` (`经验风险`, `结构风险`) | Merging `损失`, `代价`, and `风险` |
+| **memory** | Host CPU RAM → `内存` (`主存`); GPU device memory → `显存` (`高带宽显存 HBM`, `显存占用`); recurrent/cognitive memory → `记忆` (`记忆元` in LSTM, `长短期记忆网络`) | `记忆体` (Taiwan usage); bare `显存` for *memory footprint* (`显存占用`) |
+| **off-policy vs. offline RL** | `on-policy` / `off-policy` → **`同轨策略`** / **`异轨策略`** (`同策略` / `异策略` in `alternatives`); `offline RL` (Ch. 15.7) → **`离线强化学习`** | `离线策略` for *off-policy* (collides head-on with `离线强化学习`!) |
+| **patch** | Image/spacetime ViT/DiT token region → **`图像块`** (subsequent short reference in the same paragraph: `块`, `分块化` for *patchify*); code diff → `补丁` | `补丁` for ViT *image patch* |
+| **preconditioning vs. preprocessing** | Matrix/gradient curvature rescaling (Ch. 9, Ch. 11, Ch. 35) → **`预条件`** / **`预条件子`** (*preconditioner*); data cleaning/feature preparation → **`预处理`** (`数据预处理`) | `预处理` / `预处理器` for *preconditioning* ([zh.d2l.ai Ch. 11](https://zh.d2l.ai/chapter_optimization/adam.html) bug) |
+| **prefill & decode** | LLM serving prompt pass → **`预填充`** (`分块预填充` *chunked prefill*, `预填充–解码分离` *PD disaggregation*); autoregressive token generation → **`解码`** | `预填` or leaving `prefill` untranslated in prose |
+| **return / recall / state (verbs/adjectives)** | RL discounted sum → `回报`, function output → `返回` / `返回值`; `"recall that"` → `回想一下` / `前面讲过`; `"state of the art"` → `最先进的` / `当前最优的`; stochastic `"stationary"` → **`平稳`** (never `静止`!) | `回报` for Python `returns`; `州` for `state`; `静止` for stationary process |
+| **ridge point (Roofline)** | Roofline knee $I^* = P/\beta$ (Ch. 13.1) → **`屋脊拐点`** (short `拐点`, paired with `Roofline 模型` and `算术强度` *arithmetic intensity*) | `岭点` (confuses with ridge regression `岭回归`) |
+| **score / score function** | Stein/Hyvärinen density gradient $\nabla_{\mathbf{x}}\log p(\mathbf{x})$ (Ch. 17, Ch. 37–38) → **`分数函数`** (`去噪分数匹配`); Fisher likelihood gradient $\nabla_\theta \log p_\theta$ (Ch. 14.7, Ch. 36.6) → **`计分函数`** (`得分函数` in `alternatives`); attention compatibility $a(\mathbf{q},\mathbf{k})$ (Ch. 10) → **`注意力评分函数`** / **`注意力分数`**; benchmark metric → `分数` (`BLEU 分数`, `F1 分数`) | Mixing `得分` and `分数` randomly within one chapter |
+| **sharding vs. slicing vs. partition** | Distributed state partitioning (ZeRO/FSDP, Ch. 13.7, Ch. 23.2) → **`分片`** (`完全分片数据并行`); tensor indexing `X[1:3]` → **`切片`**; statistical `partition function` $Z(\theta)$ → **`配分函数`** | `切片` for sharding; `分区函数` / `分割函数` for *partition function* |
+| **smooth vs. smoothing** | Differentiability / Lipschitz gradient curvature (`$L$-smooth`, Ch. 35) → **`光滑`** (`$L$-光滑`); statistical averaging/regularization (`label smoothing`, `Laplace smoothing`) → **`平滑`** (`标签平滑`, `拉普拉斯平滑`) | Mixing `光滑` and `平滑` in optimization proofs |
+| **step size vs. stride vs. learning rate** | Optimization step length → `步长`; convolution/pooling slide interval → `步幅`; gradient multiplier $\eta$ → `学习率` | `步长` for convolution *stride* |
+| **translation** | Spatial shift (Ch. 6) → **`平移`** (`平移不变性`, `平移等变性`); natural language (Ch. 9/10) → **`翻译`** (`机器翻译`) | `翻译不变性` |
+| **value** | RL state/action value → `价值` (`状态价值函数`, `动作价值函数`); attention $\mathbf{V}$ or scalar quantity → `值` | `价值` for attention $\mathbf{V}$ |
+
+### 7.2 Anti-Translationese Patterns
+
+| English Calque Trap | Idiomatic Chinese Replacement | Example |
+| :--- | :--- | :--- |
+| `"Note that"`, `"It is worth noting that"` every paragraph | Drop it, or write `注意，……` (`需要注意的是` at most once per page; never `请注意`) | `"Notice that the output shrinks slightly."` → `注意，输出沿每个轴都略有缩小。` |
+| Inanimate subject + `"tells us"`, `"allows us to"` | `由此可见`, `这说明`, `借此我们可以`, `从而能够` | ✗ `这个结果告诉我们深度是有帮助的。` → ✓ `由此可见，增加深度确实有效。` |
+| Overused `"based on"` → `基于` | `根据`, `利用`, `按`, `以……为基础` | `"implement Conv2D based on corr2d"` → ``基于 `corr2d` 实现二维卷积层`` or ``利用 `corr2d` 构造……`` |
+| `"in terms of"` | `用……表示`, `就……而言`, `按……度量` | `"express … in terms of $\mathbf{Y}$"` → `用 $\mathbf{Y}$ 表示……` |
+| `"respectively"` at clause end | Place `分别` **before** the verb or predicate | `"heights and widths are $h$ and $w$, respectively"` → `高度和宽度分别为 $h$ 和 $w$` |
+| `"one of the most widely used…"` | `最常用的……之一` | `最常用的优化器之一` |
+| `"for 10 epochs"` | `训练 10 轮` | ✗ `为 10 个轮训练` |
+| English idioms translated literally | Translate the technical meaning | `"from scratch"` → `从零开始` ; `"under the hood"` → `在底层` / `在内部` ; `"out of the box"` → `开箱即用` ; `"rule of thumb"` → `经验法则` ; `"sanity check"` → `合理性检查` ; `"cherry-picking"` → `挑拣有利结果` ; `"workhorse"` → `主力方法` / `常用工具` |
+
+### 7.3 Twenty Verifiable Bugs in `zh.d2l.ai` Never to Copy Forward
+
+When consulting [zh.d2l.ai](https://zh.d2l.ai/) (`d2l-ai/d2l-zh`) for parallel phrasing, **never** carry over these documented v2 defects:
+1. [Notation](https://zh.d2l.ai/chapter_notation/index.html): `‖⋅‖_p : ： L_p 正则` → must be **`$L_p$ 范数`** (not `正则`).
+2. [§1.3.1.2](https://zh.d2l.ai/chapter_introduction/index.html): `二项分类` / `多项分类` → must be **`二元分类`** / **`多类分类`**.
+3. [§1.3.4](https://zh.d2l.ai/chapter_introduction/index.html): `学分分配（credit assignment）` → must be **`信用分配`** (or `信度分配`).
+4. [§2.6.2](https://zh.d2l.ai/chapter_preliminaries/probability.html): `Bayes定理` mixed with `贝叶斯定理` → always **`贝叶斯定理`**.
+5. [§3.4.2](https://zh.d2l.ai/chapter_linear-networks/softmax-regression.html): `未规范化的预测（logit）` treated as a lemma → lemma is **`logit`** (gloss `对数几率，即未规范化的预测分数` on first introduction).
+6. [§4.7.3](https://zh.d2l.ai/chapter_multilayer-perceptrons/backprop.html): `换位（transposition）` → must be **`转置`**.
+7. [§6.2.1](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html): `由内核的高度和宽度决定` → must be **`卷积核`** (not OS `内核`).
+8. [§6.2.4](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html): incomplete `边缘检测器足以。` → must be **`边缘检测器就足够了。`**
+9. [§6.2.6](https://zh.d2l.ai/chapter_convolutional-neural-networks/conv-layer.html): `输出的卷积层有时被称为特征映射` → mistranslates *"convolutional layer output"* and flips to `特征图`; write **`卷积层的输出有时称为特征图`**.
+10. [§6.5](https://zh.d2l.ai/chapter_convolutional-neural-networks/pooling.html): `降低对空间降采样表示的敏感性` → misparses *"and of spatially downsampling representations"*; write **`并对表示进行空间下采样`**.
+11. [§7.6.2](https://zh.d2l.ai/chapter_convolutional-modern/resnet.html) & [§4.7.3](https://zh.d2l.ai/chapter_multilayer-perceptrons/backprop.html): `如图图7.6.2所示` / `计算图图4.7.1` → never prepend `图` before `:numref:`.
+12. [§7.7.1](https://zh.d2l.ai/chapter_convolutional-modern/densenet.html): `不需要添加术语，而是将它们连接起来` → algebraic *terms* = **`将各项相加`**, and `concatenate` = **`连结`** (not `添加术语` / `连接`!).
+13. [§8.1.1](https://zh.d2l.ai/chapter_recurrent-neural-networks/sequence.html): `静止的（stationary）` → must be **`平稳的`**.
+14. [§8.4.4](https://zh.d2l.ai/chapter_recurrent-neural-networks/rnn.html): `调和平均数` for perplexity's *geometric mean* → must be **`几何平均数`**.
+15. [§9.2.1](https://zh.d2l.ai/chapter_recurrent-modern/lstm.html): heading `忘记门` vs. body `遗忘门` → always **`遗忘门`**.
+16. [§10.4](https://zh.d2l.ai/chapter_attention-mechanisms/bahdanau-attention.html): `注意力集中` / `注意力池` / `注意力池化` drift → always **`注意力汇聚`**.
+17. [§11.3–11.10](https://zh.d2l.ai/chapter_optimization/adam.html): `预处理（preconditioning）` / `功能（feature）` → must be **`预条件` / `预条件子`** and **`特征`**.
+18. [§12.4–12.5](https://zh.d2l.ai/chapter_computational-performance/hardware.html): `错误共享（false sharing）` and bare `显存（memory footprint）` → must be **`伪共享`** and **`显存占用` / `内存占用`**.
+19. [§14.3–14.8](https://zh.d2l.ai/chapter_natural-language-processing-pretraining/bert.html): `下采样` for word *subsampling* and `训练前准备` for *pretraining* → must be **`子采样`** and **`预训练`**; unify `masked` on **`掩蔽`** (`掩蔽语言模型`, `掩蔽自注意力`).
+20. [§16.1.1](https://zh.d2l.ai/chapter_appendix-tools-for-deep-learning/jupyter.html): `标记单元格` for *Markdown cell* → must be **`Markdown 单元格`**.
+
+### 7.4 Mainland Simplified Chinese vs. Taiwan/HK Usage
+
+In Mainland linear algebra, **`行` is a horizontal row and `列` is a vertical column** (Taiwan usage reverses them—never confuse row/column orientations!). Always use Mainland IT/math terms:
+
+| Mainland (`✓` Use) | Taiwan/HK (`✗` Never Use) | Mainland (`✓` Use) | Taiwan/HK (`✗` Never Use) |
+| :--- | :--- | :--- | :--- |
+| `网络`, `程序`, `代码` | `网路`, `程式`, `程式码` | `软件`, `硬件`, `内存`, `显存` | `软体`, `硬体`, `记忆体`, `显示记忆体` |
+| `信息`, `数据`, `文件`, `字节` | `资讯`, `资料`, `档案`, `位元组` | `默认`, `调用`, `线程`, `链接` | `预设`, `呼叫`, `执行绪`, `连结` (for URL link) |
+| `函数`, `变量`, `对象`, `数组`, `字符串` | `函式`, `变数`, `物件`, `阵列` (except hardware `脉动阵列`), `字串` | `算法`, `优化`, `概率`, `标量`, `采样`, `向量` | `演算法`, `最佳化`, `机率`, `纯量`, `取样`, `矢量` (except fixed `矢量化` alt) |
+
+## 8. Canonical Part and Chapter Titles (2nd Edition, Ch. 1–42)
+
+Repeat these exact part and chapter titles everywhere they are named across headings, prose, slides, and tables:
+
+- **Front matter:** `前言` (*Preface*) · `安装` (*Installation*) · `符号` (*Notation*) · `引言` (*Introduction*).
+- **基础篇 (*Basics*, Ch. 1–8):** `1 预备知识` · `2 线性回归` · `3 线性分类` · `4 多层感知机` · `5 深度学习计算` (*Computation*) · `6 卷积神经网络` · `7 现代卷积神经网络` · `8 序列模型`.
+- **进阶篇 (*Advanced*, Ch. 9–17):** `9 优化算法` · `10 注意力机制` · `11 Transformer` · `12 状态空间模型` · `13 计算性能` · `14 强化学习` · `15 深度强化学习` · `16 生成对抗网络` · `17 扩散模型`.
+- **语言模型 (*Language Models*, Ch. 18–31):** `18 使用预训练语言模型` · `19 编码器、嵌入与检索` · `20 语言模型数据` · `21 预训练` · `22 训练与推理硬件` · `23 跨节点并行` · `24 微调` · `25 偏好优化与强化学习` · `26 蒸馏与推理` · `27 智能体与工具调用` · `28 模型压缩` · `29 高效推理` · `30 服务系统` · `31 前沿架构`.
+- **图像模型 (*Image Models*, Ch. 32):** `32 计算机视觉`.
+- **深度学习数学基础 (*Mathematics for Deep Learning*, Ch. 33–38):** `33 线性代数` · `34 微积分与自动微分` · `35 优化理论` (distinct from Ch. 9 `优化算法`) · `36 概率与统计学习` · `37 信息论与散度` · `38 动力学：微分方程与生成流`.
+- **深度学习工具 (*Tools for Deep Learning*, Ch. 39):** `39 深度学习工具`.
+- **历史归档 (*Attic*, Ch. 40–42):** `40 高斯过程` · `41 超参数优化` · `42 推荐系统`.
+
+## 9. Conventions from Chapter & Slide Patterns
+
+1. **Recurring section titles:** Fix recurring titles across the whole book: `"Implementation from Scratch"` → `从零开始实现` (`线性回归的从零开始实现`); `"Concise Implementation"` → `简洁实现`; `"Further Reading"` → `延伸阅读`; `"Summary"` → `小结`; `"Exercises"` → `练习`; `"Discussions"` → `讨论`.
+2. **Architecture chapter titles:** Keep Latin proper names singular (`"Transformers"` → `Transformer`, `"Vision Transformer (ViT)"` → `视觉 Transformer（ViT）` in prose, `Vision Transformer (ViT)` or `视觉 Transformer` in headings).
+3. **Controlled comparisons on slides and figures:** Preserve the exact controlled quantity from the English source—distinguish `参数量相同` (*matched parameter count*), `激活参数量相同` (*matched active parameters* in MoE), and `每词元浮点运算量（FLOPs）相同` (*matched FLOPs per token*).
+4. **Collective communication & distributed systems:** Pair standard Chinese terms with the canonical English collective name at first mention per section: `全归约（All-Reduce）`, `环形全归约（Ring All-Reduce）`, `归约散播（Reduce-Scatter）`, `全收集（All-Gather）`, `全对全通信（All-to-All）`. Distinguish per-GPU metrics (`单卡吞吐量`) from cluster-wide metrics (`集群总吞吐量`).
+5. **LLM serving & quantization:** Pair `预填充` (*prefill*) and `解码` (*decode*); define `首词元延迟（time to first token，TTFT）` and `每输出词元耗时（time per output token，TPOT）` once at chapter entry and use `TTFT` / `TPOT` thereafter; distinguish `权重量化` (*weight-only quantization*), `激活量化` (*activation quantization*), `KV 缓存量化` (*KV-cache quantization*), `训练后量化（PTQ）`, and `量化感知训练（QAT）`.
+6. **Inclusive chapter/section ranges in prose:** Write ``从 :numref:`chap_preliminaries` 到 :numref:`chap_computation` `` (rendering `从第 1 章到第 5 章`) rather than `–` between two `:numref:` roles; for two separate items, write ``:numref:`sec_a` 和 :numref:`sec_b` ``.
+
+## 10. Verified Build & Localization Settings (`languages.yml` & `zh/strings.yml`)
+
+All CJK build features flagged as pending in the 2026-11-26 draft are **implemented and active** in `tools/l10n/`:
+
+1. **`languages.yml` (`zh` entry):** Uses the standard `CheckOptions` defaults (`dir: ltr`, `check.cjk_adjacent: letters`, `check.thousands: keep`, `check.numbers: warning`, `check.order: warning`, `forum: own`, `forum_category: 16`, `typography` unset).
+2. **`zh/strings.yml` (`D2L_LOCALE_FILE`):**
+   - **Fonts:** `fonts.html.sans` loads `'Source Sans 3', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif` (`fonts.html.google: ["Noto Sans SC:wght@400;500;700"]`); `fonts.pdf.cjk: "Noto Serif CJK SC"`, `fonts.pdf.cjk_sans: "Noto Sans CJK SC"`, `fonts.pdf.cjk_mono: "Noto Sans Mono CJK SC"`; `fonts.emphasis: "bold"` (via `fonts-emphasis.patch`); `pdf.lang: null` (XeLaTeX `xeCJK` handles CJK line breaking and spacing directly without `babel`).
+   - **Cross-reference templates (`tools/l10n/xref.py` & `labels.py`):**
+     - `xref.sec: "{n} 节"` → rewrites section/subsection links to `9.2 节` and `9.1.1 节` across HTML, search index, and XeLaTeX PDFs (while slides retain `§9.2` via `§{sec_...}`).
+     - `xref.ch: "第 {n} 章"` → rewrites chapter links, chapter openings, and PDF running heads to `第 3 章`.
+     - `quarto.crossref-fig-prefix: "图"`, `quarto.crossref-tbl-prefix: "表"`, `quarto.crossref-eq-prefix: "式"`, `quarto.callout-tip-title: "技巧"`.
+   - **PowerPoint CJK metrics:** Handled automatically by `tools/l10n/tag-patches/pptx-scripts.patch` using `fonts.pdf.cjk_sans` and East Asian Wide character widths.
+   - **Scope placeholders (`tools/l10n/scope.py`):** `l10n.english_marker: "（英文版）"`, `l10n.chapter_not_translated: "本章尚未翻译，可阅读英文原版："`, `l10n.part_not_translated: "本分篇尚未翻译，各章可阅读英文原版："`.
