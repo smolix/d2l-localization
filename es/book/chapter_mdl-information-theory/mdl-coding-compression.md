@@ -64,11 +64,11 @@ recuperar la secuencia original sin ambigüedad.
 
 <!--en:4691b3f7-->
 En un código de símbolos, a cada resultado $i$ se le asigna una cadena
-binaria, su *palabra código* (en inglés, codeword), de longitud $\ell_i$.
+binaria, su *palabra código* (codeword), de longitud $\ell_i$.
 ¿Cómo puede saber el receptor dónde termina una palabra código y dónde
 empieza la siguiente sin un delimitador? La garantía más sencilla es que
 ninguna palabra código sea prefijo de ninguna otra; un código así se llama
-*libre de prefijos* (en inglés, prefix-free) o, simplemente, *código
+*libre de prefijos* (prefix-free) o, simplemente, *código
 prefijo*. Los números de teléfono siguen la misma regla: una vez que los
 dígitos marcados coinciden con un número válido, ningún número más largo
 comienza con esa misma secuencia, de modo que la central sabe de inmediato
@@ -180,7 +180,7 @@ resulta $c = 1$, lo que produce las longitudes reales óptimas y la longitud
 esperada correspondiente:
 
 <!--en:459e951b-->
-La longitud ideal de cada símbolo es su *sorpresa* (en inglés, surprisal)
+La longitud ideal de cada símbolo es su *sorpresa* (surprisal)
 $\log_2(1/p_i)$, es decir, la autoinformación de la
 :numref:`sec_mdl-information_theory` medida en bits, y la longitud esperada
 resultante es la entropía binaria $H_2(P)$. Por supuesto, las palabras
@@ -412,7 +412,7 @@ Un modelo adaptativo evita enviar parámetros, a costa de predecir mal al princi
 ### Longitud mínima de descripción
 
 <!--en:a2db1bd7-->
-En nuestro experimento con *The Time Machine*, cada modelo adaptativo pagó por aprender sus recuentos sobre la marcha. Si eliminamos ese cargo, la ordenación se invierte por completo: si primero recopilamos los recuentos de toda la novela y luego evaluamos la misma novela con esos recuentos, el orden $4$ supera al orden $3$, el orden $5$ supera al orden $4$, y así sucesivamente, porque una tabla de consulta más grande puede memorizar el texto (ejercicio :exref:`ex_mdl-information-theory-adaptive-compression`). Juzgado únicamente por lo bien que se ajusta a los datos a posteriori, un modelo más rico nunca pierde. Sin embargo, a un receptor que no posea ya el modelo hay que enviarle primero su descripción. El principio de *longitud mínima de descripción* (en inglés, minimum description length, MDL) resuelve este problema al elegir el modelo $\mathcal{M}$ que minimiza la longitud total del código del modelo y los datos juntos:
+En nuestro experimento con *The Time Machine*, cada modelo adaptativo pagó por aprender sus recuentos sobre la marcha. Si eliminamos ese cargo, la ordenación se invierte por completo: si primero recopilamos los recuentos de toda la novela y luego evaluamos la misma novela con esos recuentos, el orden $4$ supera al orden $3$, el orden $5$ supera al orden $4$, y así sucesivamente, porque una tabla de consulta más grande puede memorizar el texto (ejercicio :exref:`ex_mdl-information-theory-adaptive-compression`). Juzgado únicamente por lo bien que se ajusta a los datos a posteriori, un modelo más rico nunca pierde. Sin embargo, a un receptor que no posea ya el modelo hay que enviarle primero su descripción. El principio de *longitud mínima de descripción* (minimum description length, MDL) resuelve este problema al elegir el modelo $\mathcal{M}$ que minimiza la longitud total del código del modelo y los datos juntos:
 
 <!--en:024a6e2e-->
 donde $L(\mathcal{M})$ es el número de bits necesarios para especificar el modelo y $L(\mathcal{D}\mid\mathcal{M})$ es la pérdida logarítmica de los datos $\mathcal{D}$ bajo ese modelo, es decir, la longitud de su código en bits según las subsecciones anteriores. Con MDL, solo se prefiere un modelo más elaborado si ahorra más bits en los datos de lo que cuesta describirlo. En este sentido, MDL es la navaja de Occam cuantificada en bits. Además, cuando la descripción del modelo proviene de una distribución a priori mediante $L(\mathcal{M}) = -\log_2 P(\mathcal{M})$, minimizar la suma equivale a minimizar menos el logaritmo de la distribución a priori menos la log-verosimilitud, por lo que MDL coincide con la estimación de máximo a posteriori (:numref:`subsec_mdl-map`).
@@ -571,7 +571,7 @@ esperanza:
 Por tanto, para cualquier tolerancia fija $\delta > 0$, un mensaje largo
 tiene una sorpresa a una distancia menor que $n\delta$ de $nH$ bits con una
 probabilidad que tiende a uno. Este fenómeno es la *propiedad de
-equipartición asintótica* (en inglés, asymptotic equipartition property,
+equipartición asintótica* (asymptotic equipartition property,
 AEP), y los mensajes que reúne forman el *conjunto típico* con tolerancia
 $\delta$:
 
@@ -691,8 +691,7 @@ extraídos de la fuente es la entropía cruzada entre la fuente y el modelo.
 La segunda expresión muestra que la perplejidad es la inversa de la media
 geométrica de las probabilidades asignadas a los tokens observados. Como se
 introdujo en la :numref:`subsec_perplexity`, la perplejidad admite una
-interpretación inmediata como un *factor de ramificación efectivo* (en
-inglés, effective branching factor): un modelo que reparte su probabilidad
+interpretación inmediata como un *factor de ramificación efectivo* (effective branching factor): un modelo que reparte su probabilidad
 de manera uniforme entre $k$ tokens en cada paso tiene perplejidad $k$,
 mientras que un predictor perfecto en una secuencia determinista tiene
 perplejidad $1$.

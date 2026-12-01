@@ -151,7 +151,7 @@ AdaGrad la sustituye por el historial de gradientes (ejercicio
 **optimización convexa en línea**, en la que llegan pérdidas convexas
 $f_1, f_2, \ldots$ de una en una y el algoritmo debe elegir $\mathbf{x}_t$
 antes de ver $f_t$. El rendimiento a lo largo de $T$ rondas se mide mediante el
-**arrepentimiento** (en inglés, regret),
+**arrepentimiento** (regret),
 $\sum_{t=1}^T f_t(\mathbf{x}_t) - \min_{\mathbf{x}} \sum_{t=1}^T f_t(\mathbf{x})$:
 el exceso de pérdida acumulado respecto al mejor punto fijo elegido a
 posteriori. Un algoritmo aprende en este marco cuando su arrepentimiento
@@ -353,7 +353,7 @@ rompe la simetría en cuanto los gradientes de una coordenada se reducen al
 orden de $\epsilon$. Segundo, la proposición no dice nada sobre un cambio de
 base que mezcle coordenadas, algo que probaremos a continuación en el valle
 rotado. Tercero, Adam no es en general descenso por signo: su actualización se
-reduce al **paso de signo** (en inglés, sign step)
+reduce al **paso de signo** (sign step)
 $\eta\,\mathrm{sign}(\mathbf{g}_t)$ únicamente en tres casos especiales: en
 $t = 1$; cuando $\beta_1 = \beta_2 = 0$ (ejercicio
 :exref:`ex_mdl-adaptive-stochastic-methods-rotation-sensitivity`d); y, para
@@ -591,7 +591,7 @@ caja con la optimización con restricciones.
 ## Calentamiento
 
 <!--en:662df56c-->
-En el paso $t = 1$, los momentos con corrección de sesgo de Adam son $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ y $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$, por lo que la actualización es $\eta\,\mathrm{sign}(\mathbf{g}_1)$, es decir, un paso de tamaño completo $\eta$ en cada coordenada. Una coordenada cuyo gradiente es $10^{-6}$ se desplaza tanto como una cuyo gradiente es $10^3$, a partir de un solo minilote. El **calentamiento** (en inglés, warmup) incrementa progresivamente el tamaño de paso desde un valor cercano a cero durante los primeros pasos del entrenamiento :cite:`Goyal.Dollar.Girshick.ea.2017`, para mantener pequeñas estas actualizaciones iniciales. Resulta tentador atribuir esta inestabilidad temprana al precondicionador $\hat{\mathbf{v}}_t$, que en $t = 1$ se apoya en una sola muestra. Un experimento sencillo muestra que interviene otro factor.
+En el paso $t = 1$, los momentos con corrección de sesgo de Adam son $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ y $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$, por lo que la actualización es $\eta\,\mathrm{sign}(\mathbf{g}_1)$, es decir, un paso de tamaño completo $\eta$ en cada coordenada. Una coordenada cuyo gradiente es $10^{-6}$ se desplaza tanto como una cuyo gradiente es $10^3$, a partir de un solo minilote. El **calentamiento** (warmup) incrementa progresivamente el tamaño de paso desde un valor cercano a cero durante los primeros pasos del entrenamiento :cite:`Goyal.Dollar.Girshick.ea.2017`, para mantener pequeñas estas actualizaciones iniciales. Resulta tentador atribuir esta inestabilidad temprana al precondicionador $\hat{\mathbf{v}}_t$, que en $t = 1$ se apoya en una sola muestra. Un experimento sencillo muestra que interviene otro factor.
 
 <!--en:91368d6f-->
 ¿Es en realidad demasiado grande un paso de tamaño $\eta$? No para una coordenada con un gradiente coherente, cuyo paso en régimen estacionario también es $\eta$. Sin embargo, para una coordenada cuyo gradiente es ruido puro, supone un desplazamiento inútil. Para medir la magnitud de ese desplazamiento, extraemos $2 \times 10^4$ coordenadas de gradiente independientes de $\mathcal{N}(0, 1)$ en cada paso, ejecutamos Adam con su configuración predeterminada y registramos la media cuadrática de la actualización en unidades de $\eta$. Comparamos cuatro curvas: Adam estándar; Adam con $\hat{\mathbf{v}}_t$ sustituido por la varianza exacta $\sigma^2 = 1$ (lo que elimina por completo el error de estimación del precondicionador); Adam sin ninguna de las dos correcciones de sesgo; y Adam multiplicado por un calentamiento lineal durante los primeros $20$ pasos.

@@ -2,7 +2,7 @@
 # Aprendizaje por refuerzo para la generación de secuencias
 
 <!--en:de3f025a-->
-Todos los modelos de lenguaje de este libro se entrenaron para imitar texto, lo que constituye una clonación de comportamiento (en inglés, behavior cloning; :numref:`sec_imitation`) de quien escribió el corpus. Los modelos que se utilizan hoy en día reciben un entrenamiento adicional, con una señal que ningún corpus contiene: un comprobador indica si la respuesta final de una solución es correcta, o un lector decide cuál de dos respuestas es mejor. La puntuación llega una sola vez, al término de una respuesta completa que escribió el propio modelo, sin ningún token objetivo que copiar. En la :numref:`sec_policygradient` y la :numref:`sec_baselines` entrenamos una política en este entorno, con cuatro prompts aritméticos y un comprobador.
+Todos los modelos de lenguaje de este libro se entrenaron para imitar texto, lo que constituye una clonación de comportamiento (behavior cloning; :numref:`sec_imitation`) de quien escribió el corpus. Los modelos que se utilizan hoy en día reciben un entrenamiento adicional, con una señal que ningún corpus contiene: un comprobador indica si la respuesta final de una solución es correcta, o un lector decide cuál de dos respuestas es mejor. La puntuación llega una sola vez, al término de una respuesta completa que escribió el propio modelo, sin ningún token objetivo que copiar. En la :numref:`sec_policygradient` y la :numref:`sec_baselines` entrenamos una política en este entorno, con cuatro prompts aritméticos y un comprobador.
 
 <!--en:4eda153a-->
 La idea es anterior a estos modelos. :citet:`Christiano.Leike.Brown.ea.2017` ajustaron una recompensa a comparaciones humanas y la optimizaron mediante un gradiente de política; :citet:`ouyang2022training` hicieron lo mismo en un modelo de lenguaje de gran tamaño, con una penalización por alejarse del modelo supervisado; :citet:`Shao.Wang.Zhu.ea.2024` sustituyeron la red de valor por un grupo de muestras, y :citet:`DeepSeekAI.2025`, la recompensa aprendida por un comprobador.
@@ -47,7 +47,7 @@ Una respuesta $y = (a_1, \ldots, a_T)$ a un prompt $x$ es una trayectoria cuyas 
 | puntuación del verificador o del modelo de recompensa $r(x, y)$ | recompensa terminal |
 
 <!--en:b4a3d415-->
-El lado izquierdo de la :eqref:`eq_seq_factorization` trata la respuesta como una sola acción y el lado derecho, como $T$ acciones de token. Con una única recompensa $r(x, y)$ al final y sin descuento, la recompensa futura acumulada (en inglés, reward-to-go) de cada token es $r(x, y)$, por lo que ambas perspectivas multiplican el score de cada token por el mismo *peso de respuesta* $r(x, y) - b(x)$, para cualquier nivel de referencia (en inglés, baseline) $b(x)$ que dependa solo del prompt.
+El lado izquierdo de la :eqref:`eq_seq_factorization` trata la respuesta como una sola acción y el lado derecho, como $T$ acciones de token. Con una única recompensa $r(x, y)$ al final y sin descuento, la recompensa futura acumulada (reward-to-go) de cada token es $r(x, y)$, por lo que ambas perspectivas multiplican el score de cada token por el mismo *peso de respuesta* $r(x, y) - b(x)$, para cualquier nivel de referencia (baseline) $b(x)$ que dependa solo del prompt.
 
 <!--en:72d1ec15-->
 ### Crédito dentro de una respuesta
@@ -74,7 +74,7 @@ Las transiciones conocidas y una única recompensa terminal hacen innecesaria bu
 ## Verificadores, modelos de recompensa y sus resquicios
 
 <!--en:cab4da86-->
-La recompensa procede de un modelo ajustado a comparaciones humanas (:numref:`sec_regularized`), menos fiable en las regiones que las comparaciones nunca cubrieron, o de una comprobación como un banco de pruebas o un evaluador de coincidencia exacta. El entrenamiento frente a comprobaciones, denominado *aprendizaje por refuerzo a partir de recompensas verificables* (en inglés, reinforcement learning from verifiable rewards, RLVR), es la forma en que se entrenan los modelos de razonamiento recientes :cite:`DeepSeekAI.2025`. Un comprobador es exacto respecto a la propiedad que verifica, que puede no coincidir con la propiedad deseada.
+La recompensa procede de un modelo ajustado a comparaciones humanas (:numref:`sec_regularized`), menos fiable en las regiones que las comparaciones nunca cubrieron, o de una comprobación como un banco de pruebas o un evaluador de coincidencia exacta. El entrenamiento frente a comprobaciones, denominado *aprendizaje por refuerzo a partir de recompensas verificables* (reinforcement learning from verifiable rewards, RLVR), es la forma en que se entrenan los modelos de razonamiento recientes :cite:`DeepSeekAI.2025`. Un comprobador es exacto respecto a la propiedad que verifica, que puede no coincidir con la propiedad deseada.
 
 <!--en:80aa4186-->
 ### El paso de grupo con penalización KL

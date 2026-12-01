@@ -2,7 +2,7 @@
 # Instalación
 
 <!--en:8f3faf64-->
-Para aprovechar al máximo este libro, ejecute el código, modifíquelo y experimente con él por su cuenta. Cada capítulo está disponible como cuaderno de Jupyter ejecutable. Para facilitar la instalación local, distribuimos un paquete de cuadernos independiente para cada framework compatible. Puede descargar el archivo `.zip` correspondiente desde el menú **Cuadernos** de la parte superior de la página. Cada paquete incluye los cuadernos con sus salidas y figuras ya guardadas, de modo que puede consultarlos de inmediato. También contiene el código fuente de la versión correspondiente de la biblioteca `d2l` y los archivos de bloqueo (en inglés, lock files) de [uv](https://docs.astral.sh/uv/) que fijan las versiones de las dependencias para los entornos de CPU y GPU.
+Para aprovechar al máximo este libro, ejecute el código, modifíquelo y experimente con él por su cuenta. Cada capítulo está disponible como cuaderno de Jupyter ejecutable. Para facilitar la instalación local, distribuimos un paquete de cuadernos independiente para cada framework compatible. Puede descargar el archivo `.zip` correspondiente desde el menú **Cuadernos** de la parte superior de la página. Cada paquete incluye los cuadernos con sus salidas y figuras ya guardadas, de modo que puede consultarlos de inmediato. También contiene el código fuente de la versión correspondiente de la biblioteca `d2l` y los archivos de bloqueo (lock files) de [uv](https://docs.astral.sh/uv/) que fijan las versiones de las dependencias para los entornos de CPU y GPU.
 
 <!--en:2e4f21f8-->
 Puede consultar las salidas precalculadas de los cuadernos sin instalar ninguna biblioteca de aprendizaje profundo. Para ejecutar y modificar el código necesita Python, JupyterLab y el framework que haya elegido. Con los archivos de bloqueo de `uv` que incluye el paquete, basta un par de comandos para instalar un entorno completo que ya hemos probado.
@@ -122,7 +122,7 @@ Cada cuaderno del libro comienza con una celda de importaciones estándar. En el
 Aquí `torch` es el paquete principal de PyTorch. Su módulo `nn` ofrece capas de redes neuronales y funciones de pérdida como clases con estado. Por su parte, `F` (`torch.nn.functional`) ofrece las operaciones correspondientes como funciones sin estado, entre ellas `F.relu` y `F.cross_entropy`.
 
 <!--en:f0b6ed27-->
-Aquí `jax` permite transformar funciones (por ejemplo, con `jax.grad` y `jax.jit`) y gestionar explícitamente las claves del generador de números pseudoaleatorios (en inglés, pseudorandom number generator, PRNG). Por su parte, `jnp` ofrece una interfaz de arrays compatible con NumPy que aprovecha los aceleradores. Construimos las capas y los modelos de redes neuronales con el módulo `nnx` de Flax y los entrenamos con los optimizadores y las funciones de programación de hiperparámetros de `optax`.
+Aquí `jax` permite transformar funciones (por ejemplo, con `jax.grad` y `jax.jit`) y gestionar explícitamente las claves del generador de números pseudoaleatorios (pseudorandom number generator, PRNG). Por su parte, `jnp` ofrece una interfaz de arrays compatible con NumPy que aprovecha los aceleradores. Construimos las capas y los modelos de redes neuronales con el módulo `nnx` de Flax y los entrenamos con los optimizadores y las funciones de programación de hiperparámetros de `optax`.
 
 <!--en:037884d1-->
 Aquí importamos TensorFlow con su alias habitual `tf`. La interfaz de alto nivel de `tf.keras` ofrece las capas de redes neuronales y las abstracciones para definir modelos.

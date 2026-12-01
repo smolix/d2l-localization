@@ -134,7 +134,7 @@ momentos.
 Para ver cómo aprovechar los momentos superiores, fijémonos en lo que tienen en
 común las desigualdades de Markov y de Chebyshev. Supongamos que una función $g$
 queda en todas partes por encima de la indicadora $\mathbf 1\{x\geq t\}$, es
-decir, es un *mayorante* (en inglés, majorant) de la indicadora. Al tomar
+decir, es un *mayorante* (majorant) de la indicadora. Al tomar
 esperanzas obtenemos de inmediato
 $P(X\geq t)=\mathbb{E}[\mathbf 1\{X\geq t\}]\leq\mathbb{E}[g(X)]$. La
 desigualdad de Markov elige el mayorante lineal $g(x)=x/t$ para una $X$ no
@@ -152,7 +152,7 @@ probabilidad de $X$.
 
 <!--en:f86ac4d1-->
 La esperanza de esta exponencial tiene un nombre estándar. La *función
-generadora de momentos* (en inglés, moment generating function, MGF) de $X$ es
+generadora de momentos* (moment generating function, MGF) de $X$ es
 $\mathbb{E}[e^{\lambda X}]$, considerada como función de $\lambda$ donde la
 esperanza sea finita. Para una moneda equilibrada centrada en cero,
 $Z\in\{-\tfrac12,\tfrac12\}$, vale
@@ -292,7 +292,7 @@ $\psi(0)=\log 1=0$ y
 <!--en:acfe3fa8-->
 Al igual que en la función log-partición de una familia exponencial
 (:numref:`sec_mdl-exponential-family`), la segunda derivada de $\psi$ es una
-varianza. Definamos la distribución *inclinada* (en inglés, tilted) $q_\lambda$
+varianza. Definamos la distribución *inclinada* (tilted) $q_\lambda$
 reponderando la distribución de $X$ por $e^{\lambda x}$ y normalizándola. Bajo
 $q_\lambda$, $\psi'(\lambda)$ es la media de $X$, y al derivar una vez más se
 obtiene
@@ -500,7 +500,7 @@ propiedad de los sumandos: sus funciones generadoras de momentos estaban
 acotadas por la de una gaussiana. Dar nombre a esta propiedad permite extender
 la misma demostración a variables aleatorias no acotadas y aclara dónde deja de
 funcionar. Una variable aleatoria $X$ es **subgaussiana** con *proxy de
-varianza* (en inglés, variance proxy) $\sigma^2$ si su MGF centrada nunca supera
+varianza* (variance proxy) $\sigma^2$ si su MGF centrada nunca supera
 la de $\mathcal N(0,\sigma^2)$:
 
 <!--en:6a7264a1-->
@@ -728,7 +728,7 @@ $\|\mathbf x\|$ a un pequeño porcentaje de $\sqrt d$.
 
 <!--en:db8defef-->
 Gracias a esta cola exponencial, podemos controlar *muchos* pares a la vez
-mediante una herramienta adicional: la *cota de la unión* (en inglés, union
+mediante una herramienta adicional: la *cota de la unión* (union
 bound), que establece que la probabilidad de que ocurra al menos uno de varios
 sucesos es como máximo la suma de sus probabilidades individuales, sean o no
 independientes esos sucesos. Tomemos $m$ vectores independientes de signos

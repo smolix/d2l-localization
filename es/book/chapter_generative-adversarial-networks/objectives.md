@@ -2,10 +2,10 @@
 # Objetivos adversariales y divergencias
 
 <!--en:f7a226f3-->
-La mayoría de las implementaciones de GAN ofrecen varios objetivos de entrenamiento intercambiables: la pérdida logística no saturante, la de mínimos cuadrados (LSGAN), la pérdida de bisagra (en inglés, hinge loss) y la pérdida de Wasserstein. En la :numref:`sec_basic_gan` analizamos el objetivo logístico y mostramos que su discriminador óptimo recupera el logaritmo de la razón de densidades $\lambda(x) = \log(p(x)/q(x))$ y que su valor minimax es la divergencia de Jensen-Shannon, una magnitud que se satura en cuanto los soportes de $p$ y $q$ dejan de solaparse. ¿Qué divergencias miden los demás objetivos? Y cuando las muestras generadas están lejos de los datos, ¿el desvanecimiento del gradiente proviene de la función de pérdida, de la arquitectura del crítico o de la divergencia subyacente?
+La mayoría de las implementaciones de GAN ofrecen varios objetivos de entrenamiento intercambiables: la pérdida logística no saturante, la de mínimos cuadrados (LSGAN), la pérdida de bisagra (hinge loss) y la pérdida de Wasserstein. En la :numref:`sec_basic_gan` analizamos el objetivo logístico y mostramos que su discriminador óptimo recupera el logaritmo de la razón de densidades $\lambda(x) = \log(p(x)/q(x))$ y que su valor minimax es la divergencia de Jensen-Shannon, una magnitud que se satura en cuanto los soportes de $p$ y $q$ dejan de solaparse. ¿Qué divergencias miden los demás objetivos? Y cuando las muestras generadas están lejos de los datos, ¿el desvanecimiento del gradiente proviene de la función de pérdida, de la arquitectura del crítico o de la divergencia subyacente?
 
 <!--en:1f477316-->
-Cada objetivo de esta familia modifica bien las funciones de puntuación aplicadas a las salidas del crítico, bien la clase de funciones $\mathcal{T}$ sobre la que optimiza el crítico. Los críticos sin restricciones combinados con pérdidas de clasificación evalúan $f$-divergencias, que dependen solo de la razón de densidades puntual $p(x)/q(x)$. En cambio, restringir el crítico a una clase de funciones suaves con pagos lineales produce *métricas integrales de probabilidad* (en inglés, integral probability metrics, IPM), como la discrepancia máxima de medias (en inglés, maximum mean discrepancy, MMD) y la distancia de Wasserstein-1 ($W_1$), que siguen siendo sensibles a las distancias espaciales incluso cuando los soportes son disjuntos. A continuación, deducimos ambas familias y comparamos su comportamiento en distribuciones gaussianas 1D separadas y en una mezcla de gaussianas 2D.
+Cada objetivo de esta familia modifica bien las funciones de puntuación aplicadas a las salidas del crítico, bien la clase de funciones $\mathcal{T}$ sobre la que optimiza el crítico. Los críticos sin restricciones combinados con pérdidas de clasificación evalúan $f$-divergencias, que dependen solo de la razón de densidades puntual $p(x)/q(x)$. En cambio, restringir el crítico a una clase de funciones suaves con pagos lineales produce *métricas integrales de probabilidad* (integral probability metrics, IPM), como la discrepancia máxima de medias (maximum mean discrepancy, MMD) y la distancia de Wasserstein-1 ($W_1$), que siguen siendo sensibles a las distancias espaciales incluso cuando los soportes son disjuntos. A continuación, deducimos ambas familias y comparamos su comportamiento en distribuciones gaussianas 1D separadas y en una mezcla de gaussianas 2D.
 
 <!--en:7e9338cb-->
 ## Una plantilla general
@@ -65,7 +65,7 @@ Las pérdidas de clasificación simétricas aplican una única función de pago 
 Aquí la puntuación con signo $t$ ($+D(x)$ en los datos reales y $-D(x')$ en los datos generados) es el *margen* de clasificación. En cada punto $x$, $p(x)\ell(t) + q(x)\ell(-t) = 2m(x)\big[\eta(x)\ell(t) + (1 - \eta(x))\ell(-t)\big]$, donde $m = (p+q)/2$ y $\eta(x) = p(x)/(p(x)+q(x))$. La pérdida esperada puntual mínima para una probabilidad a posteriori $\eta$ es el *riesgo de Bayes condicional*:
 
 <!--en:d1b97b41-->
-Como ínfimo de funciones afines de $\eta$, la función $L(\eta)$ es cóncava en $[0, 1]$. Un crítico constante ($t = 0$) alcanza un riesgo $L(\tfrac12)$. La reducción del riesgo al observar $x$ es la *brecha del riesgo de Bayes* (en inglés, Bayes-risk gap):
+Como ínfimo de funciones afines de $\eta$, la función $L(\eta)$ es cóncava en $[0, 1]$. Un crítico constante ($t = 0$) alcanza un riesgo $L(\tfrac12)$. La reducción del riesgo al observar $x$ es la *brecha del riesgo de Bayes* (Bayes-risk gap):
 
 <!--en:ebfced29-->
 que determina el valor óptimo $\sup_D V_\ell(D) = 2\Delta_\ell(p, q) - 2L(\tfrac12)$. Por la desigualdad de Jensen y $\mathbb{E}_m[\eta] = \tfrac12$, se cumple $\Delta_\ell(p, q) \geq 0$.
@@ -89,7 +89,7 @@ Recordemos de la :numref:`sec_mdl-f-divergences` que una $f$-divergencia promedi
 y al introducir $L(\tfrac12) = \int q\, L(\tfrac12)$ en la integral obtenemos $\Delta_\ell(p, q) = \mathbb{E}_q[f(\rho)]$. Si escribimos la función cóncava $L(v) = \inf_j \{\alpha_j v + \beta_j\}$ como la envolvente inferior de sus rectas tangentes, vemos que $(u+1)L(u/(u+1)) = \inf_j \{\alpha_j u + \beta_j(u+1)\}$ es cóncava en $u$; por tanto, $f(u)$ es convexa y $f(1) = L(\tfrac12) - L(\tfrac12) = 0$. $\blacksquare$
 
 <!--en:891a5aec-->
-Así, toda pérdida de clasificación simétrica con un crítico sin restricciones evalúa una $f$-divergencia, y su crítico óptimo $D^\star(x)$ es una *función de enlace* (en inglés, link function) monótona del logaritmo de la razón de densidades $\lambda(x) = \log(p(x)/q(x))$.
+Así, toda pérdida de clasificación simétrica con un crítico sin restricciones evalúa una $f$-divergencia, y su crítico óptimo $D^\star(x)$ es una *función de enlace* (link function) monótona del logaritmo de la razón de densidades $\lambda(x) = \log(p(x)/q(x))$.
 
 <!--en:1c965359-->
 ### Divergencias de pérdidas de clasificación habituales
@@ -170,13 +170,13 @@ Sin una restricción sobre $\mathcal{F}$, escalar $T$ por una constante positiva
 Dado un núcleo definido positivo $k(x, x')$, como el núcleo gaussiano RBF $k(x, x') = \exp(-\|x - x'\|^2/(2s^2))$ con ancho de banda $s$, elegir $\mathcal{F}$ como la bola unitaria del espacio de Hilbert con núcleo reproductor (RKHS) asociado a $k$ da lugar a la *discrepancia máxima de medias* :cite:`Gretton.Borgwardt.Rasch.ea.2012` (:numref:`sec_mdl-ipm-mmd`), cuyo cuadrado admite una forma cerrada en función de esperanzas del núcleo por pares:
 
 <!--en:77f3fd92-->
-La función de prueba óptima (salvo un factor de escala) es la *función testigo* (en inglés, witness function) $w(x) = \mathbb{E}_{\tilde x \sim p}[k(x, \tilde x)] - \mathbb{E}_{\tilde x' \sim q}[k(x, \tilde x')]$, que mide la diferencia entre la similitud media de un punto con $p$ y su similitud media con $q$. Como la :eqref:`eq_gan_mmd2` no requiere una red crítica, el generador puede minimizar directamente el estimador insesgado de muestra finita `mmd2_unbiased` (que también se usa en la :numref:`sec_dcgan` para calcular KID).
+La función de prueba óptima (salvo un factor de escala) es la *función testigo* (witness function) $w(x) = \mathbb{E}_{\tilde x \sim p}[k(x, \tilde x)] - \mathbb{E}_{\tilde x' \sim q}[k(x, \tilde x')]$, que mide la diferencia entre la similitud media de un punto con $p$ y su similitud media con $q$. Como la :eqref:`eq_gan_mmd2` no requiere una red crítica, el generador puede minimizar directamente el estimador insesgado de muestra finita `mmd2_unbiased` (que también se usa en la :numref:`sec_dcgan` para calcular KID).
 
 <!--en:3822fbdf-->
 ### Distancia de Wasserstein-1 ($W_1$)
 
 <!--en:730a3889-->
-Elegir $\mathcal{F}$ como la clase de funciones *1-Lipschitz* ($|T(x) - T(y)| \leq \|x - y\|$ para todo $x, y$) da lugar a la distancia de *Wasserstein-1* (o *distancia de transporte de tierra*; en inglés, Earth Mover's distance) mediante la dualidad de Kantorovich-Rubinstein (:numref:`sec_mdl-optimal-transport`):
+Elegir $\mathcal{F}$ como la clase de funciones *1-Lipschitz* ($|T(x) - T(y)| \leq \|x - y\|$ para todo $x, y$) da lugar a la distancia de *Wasserstein-1* (o *distancia de transporte de tierra*; Earth Mover's distance) mediante la dualidad de Kantorovich-Rubinstein (:numref:`sec_mdl-optimal-transport`):
 
 <!--en:58e2ba42-->
 donde $\Pi(p, q)$ es el conjunto de planes de transporte conjunto con marginales $p$ y $q$. Un crítico 1-Lipschitz óptimo (un *potencial de Kantorovich*) tiene norma del gradiente unitaria a lo largo de los rayos de transporte óptimo de $q$ a $p$. En 1D, $W_1(p, q) = \int_{-\infty}^\infty |F_p(t) - F_q(t)|\,dt$, de modo que desplazar una distribución en $\mu$ da $W_1(p, q) = |\mu|$ con pendiente unitaria constante para cualquier separación.
@@ -185,7 +185,7 @@ donde $\Pi(p, q)$ es el conjunto de planes de transporte conjunto con marginales
 En dimensiones más altas, las GAN de Wasserstein (WGAN) aproximan la restricción 1-Lipschitz en un crítico de red neuronal $T$ mediante tres mecanismos principales:
 
 <!--en:1a69e02c-->
-1. El *recorte de pesos* (en inglés, weight clipping) :cite:`Arjovsky.Chintala.Bottou.2017` recorta los pesos al intervalo $[-c, c]$, lo que impone la condición $\kappa$-Lipschitz para una constante $\kappa$ que depende de la arquitectura, a costa de restringir la capacidad.
+1. El *recorte de pesos* (weight clipping) :cite:`Arjovsky.Chintala.Bottou.2017` recorta los pesos al intervalo $[-c, c]$, lo que impone la condición $\kappa$-Lipschitz para una constante $\kappa$ que depende de la arquitectura, a costa de restringir la capacidad.
 
 <!--en:2fc08a11-->
 2. La *penalización del gradiente* (WGAN-GP) :cite:`Gulrajani.Ahmed.Arjovsky.ea.2017` añade $\gamma\,\mathbb{E}[(\|\nabla_x T(\tilde x)\| - 1)^2]$ en interpolaciones aleatorias $\tilde x = u x + (1-u)x'$ entre muestras reales y generadas.

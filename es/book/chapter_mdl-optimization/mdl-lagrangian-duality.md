@@ -52,13 +52,13 @@ optimalidad en el problema de recorte y enunciamos la *dualidad débil*, un
 argumento de dos líneas válido para todo problema de optimización. Después
 establecemos la *dualidad fuerte* para problemas convexos, cuya demostración
 contiene el único paso geométrico sutil de la sección, e interpretamos los
-multiplicadores óptimos como *precios sombra* (en inglés, shadow prices), lo
+multiplicadores óptimos como *precios sombra* (shadow prices), lo
 que conecta directamente el decaimiento de pesos con las restricciones de
 norma. Tras presentar la *conjugada convexa* como una herramienta práctica para
 calcular duales de problemas con restricciones lineales (que se puede leer por
 encima en una primera lectura), desarrollamos tres ejemplos reveladores: la
 máquina de vectores de soporte, la asignación de potencia por llenado de agua
-(en inglés, water-filling) y un problema no convexo cuya mejor cota dual queda
+(water-filling) y un problema no convexo cuya mejor cota dual queda
 estrictamente por debajo de su óptimo. Todos los cálculos son lo bastante
 pequeños para NumPy, y `d2l` se encarga de las gráficas.
 

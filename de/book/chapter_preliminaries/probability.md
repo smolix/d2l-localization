@@ -8,7 +8,7 @@ Beim maschinellen Lernen ziehen wir Schlüsse unter Unsicherheit. Wie wahrschein
 Der Münzwurf ist noch immer das einfachste Gedankenexperiment der Wahrscheinlichkeitstheorie. Eine Münze zeigt $56$-mal Kopf bei $100$ Würfen. Sollten wir vermuten, dass sie unfair ist? Selbst eine faire Münze zeigt selten genau $50$-mal Kopf. Wir müssen also fragen, ob eine Abweichung von $6$ Köpfen größer ist, als wir sie durch Zufall regelmäßig beobachten. Die *Wahrscheinlichkeitstheorie* geht von einem bekannten Modell (einer fairen Münze) aus und bestimmt, wie wahrscheinlich die möglichen Ergebnisse sind. Die *Statistik* geht den umgekehrten Weg. Sie schließt aus beobachteten Daten ($56$-mal Kopf bei $100$ Würfen) auf Eigenschaften des zugrunde liegenden Prozesses.
 
 <!--en:64f8ff51-->
-In diesem Abschnitt simulieren wir Münzwürfe und beobachten, wie die Ergebnisse von Stichprobe zu Stichprobe schwanken. Wir führen Ergebnisräume, Ereignisse, Zufallsvariablen (engl. random variables), gemeinsame Verteilungen (engl. joint distributions) und Unabhängigkeit ein. Aus Erwartungswert und Varianz leiten wir den *Standardfehler* (engl. standard error) $\sigma/\sqrt{n}$ her, um die Frage zur Münze zu beantworten. Anschließend erarbeiten wir die bedingte Wahrscheinlichkeit und den Satz von Bayes anhand eines zweistufigen medizinischen Tests.
+In diesem Abschnitt simulieren wir Münzwürfe und beobachten, wie die Ergebnisse von Stichprobe zu Stichprobe schwanken. Wir führen Ergebnisräume, Ereignisse, Zufallsvariablen (random variables), gemeinsame Verteilungen (joint distributions) und Unabhängigkeit ein. Aus Erwartungswert und Varianz leiten wir den *Standardfehler* (standard error) $\sigma/\sqrt{n}$ her, um die Frage zur Münze zu beantworten. Anschließend erarbeiten wir die bedingte Wahrscheinlichkeit und den Satz von Bayes anhand eines zweistufigen medizinischen Tests.
 
 <!--en:21d45b56-->
 ## Sampling
@@ -26,13 +26,13 @@ In JAX teilen wir einen expliziten PRNG-Schlüssel auf, den wir mit einem Startw
 ### Häufigkeiten und Wahrscheinlichkeiten
 
 <!--en:ecd75a0b-->
-Teilen wir die beobachteten Anzahlen durch $n$, erhalten wir die relative *Häufigkeit* $\hat{p}$. Sie ist ein *Schätzer* (engl. estimator) für die wahre Wahrscheinlichkeit $p = P(\textrm{heads}) = 0.5$. Führen wir das Experiment mit 100 Würfen fünfmal parallel aus, erhalten wir eine $5 \times 2$-Matrix relativer Häufigkeiten. Sie schwanken merklich um $0.5$:
+Teilen wir die beobachteten Anzahlen durch $n$, erhalten wir die relative *Häufigkeit* $\hat{p}$. Sie ist ein *Schätzer* (estimator) für die wahre Wahrscheinlichkeit $p = P(\textrm{heads}) = 0.5$. Führen wir das Experiment mit 100 Würfen fünfmal parallel aus, erhalten wir eine $5 \times 2$-Matrix relativer Häufigkeiten. Sie schwanken merklich um $0.5$:
 
 <!--en:433a88e9-->
-Verhundertfachen wir den Stichprobenumfang auf $n = 10{,}000$ Würfe, sinkt der typische Stichprobenfehler (engl. sampling error) um den Faktor $\sqrt{100} = 10$. Die relativen Häufigkeiten von Kopf und Zahl liegen dann viel näher bei $(0.5, 0.5)$:
+Verhundertfachen wir den Stichprobenumfang auf $n = 10{,}000$ Würfe, sinkt der typische Stichprobenfehler (sampling error) um den Faktor $\sqrt{100} = 10$. Die relativen Häufigkeiten von Kopf und Zahl liegen dann viel näher bei $(0.5, 0.5)$:
 
 <!--en:6d42a65e-->
-Verfolgen wir nach jedem Wurf von $1$ bis $10{,}000$ mit `cumsum` die relative Häufigkeit, sehen wir das *Gesetz der großen Zahlen* (engl. law of large numbers) in Aktion (:numref:`sec_mdl-statistics`). Es garantiert $\hat{p} \to p$ für $n \to \infty$:
+Verfolgen wir nach jedem Wurf von $1$ bis $10{,}000$ mit `cumsum` die relative Häufigkeit, sehen wir das *Gesetz der großen Zahlen* (law of large numbers) in Aktion (:numref:`sec_mdl-statistics`). Es garantiert $\hat{p} \to p$ für $n \to \infty$:
 
 <!--en:bcf814a9-->
 Um zu verstehen, *wie schnell* sich $\hat{p}$ stabilisiert und ob $56/100$ auffällig ist, beschreiben wir nun Zufallsvariablen und ihre Streuung mathematisch.
@@ -44,7 +44,7 @@ Um zu verstehen, *wie schnell* sich $\hat{p}$ stabilisiert und ob $56/100$ auff�
 ### Ergebnisräume und Ereignisse
 
 <!--en:9ebdac3a-->
-Die Menge aller möglichen Ergebnisse eines Zufallsexperiments heißt *Ergebnisraum* (engl. sample space) $\mathcal{S}$. Für einen Würfelwurf gilt $\mathcal{S} = \{1, 2, 3, 4, 5, 6\}$. Jede Teilmenge $\mathcal{A} \subseteq \mathcal{S}$ heißt *Ereignis*. Beispiele sind „eine gerade Zahl würfeln“, $\mathcal{A} = \{2, 4, 6\}$, und „mindestens $5$ würfeln“, $\mathcal{B} = \{5, 6\}$. Ein *Wahrscheinlichkeitsmaß* $P$ ordnet jedem Ereignis $\mathcal{A} \subseteq \mathcal{S}$ eine reelle Zahl zu. Dabei gelten die drei Axiome von Kolmogorov :cite:`Kolmogorov.1933`:
+Die Menge aller möglichen Ergebnisse eines Zufallsexperiments heißt *Ergebnisraum* (sample space) $\mathcal{S}$. Für einen Würfelwurf gilt $\mathcal{S} = \{1, 2, 3, 4, 5, 6\}$. Jede Teilmenge $\mathcal{A} \subseteq \mathcal{S}$ heißt *Ereignis*. Beispiele sind „eine gerade Zahl würfeln“, $\mathcal{A} = \{2, 4, 6\}$, und „mindestens $5$ würfeln“, $\mathcal{B} = \{5, 6\}$. Ein *Wahrscheinlichkeitsmaß* $P$ ordnet jedem Ereignis $\mathcal{A} \subseteq \mathcal{S}$ eine reelle Zahl zu. Dabei gelten die drei Axiome von Kolmogorov :cite:`Kolmogorov.1933`:
 
 <!--en:e0616503-->
 * **Nichtnegativität:** $P(\mathcal{A}) \geq 0$.
@@ -86,7 +86,7 @@ Die *gemeinsame Verteilung* $P(X = x, Y = y)$ zweier Zufallsvariablen gibt an, m
 | kein Regen | 0.10 | 0.60 |
 
 <!--en:60710b96-->
-Summieren wir über alle Werte einer Variablen, erhalten wir die *Randverteilung* (engl. marginal distribution) der anderen (*Marginalisierung*, :numref:`fig_prob_joint`):
+Summieren wir über alle Werte einer Variablen, erhalten wir die *Randverteilung* (marginal distribution) der anderen (*Marginalisierung*, :numref:`fig_prob_joint`):
 
 <!--en:7dc9e814-->
 Damit gilt $P(\textrm{rain}) = 0.25 + 0.05 = 0.30$ und $P(\textrm{umbrella}) = 0.25 + 0.10 = 0.35$.
@@ -107,13 +107,13 @@ Aufeinanderfolgende Münzwürfe sind unabhängig. Ob es regnet und ob jemand ein
 ### Erwartungswert
 
 <!--en:9be8230c-->
-Der *Erwartungswert* (engl. expectation) oder *Mittelwert* einer diskreten Zufallsvariablen $X$ ist der mit den Wahrscheinlichkeiten gewichtete Durchschnitt ihrer Werte:
+Der *Erwartungswert* (expectation) oder *Mittelwert* einer diskreten Zufallsvariablen $X$ ist der mit den Wahrscheinlichkeiten gewichtete Durchschnitt ihrer Werte:
 
 <!--en:8087d91f-->
 Für jede Funktion $f$ gilt entsprechend $\mathbb{E}[f(X)] = \sum_x f(x)\,P(X = x)$. Eine Anlage zahlt $0\times$ den Einsatz mit Wahrscheinlichkeit $0.5$ aus, $2\times$ mit Wahrscheinlichkeit $0.4$ und $10\times$ mit Wahrscheinlichkeit $0.1$. Ihr Erwartungswert beträgt $\mathbb{E}[X] = 0.5(0) + 0.4(2) + 0.1(10) = 1.8$. Für die Indikatorvariable $X = \mathbf{1}(\textrm{heads}) \in \{0, 1\}$ eines Münzwurfs gilt $\mathbb{E}[X] = 1\cdot p + 0\cdot(1-p) = p$.
 
 <!--en:e4c01879-->
-Der Erwartungswert ist stets *linear*. Die Gleichung $\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]$ gilt unabhängig davon, ob $X$ und $Y$ unabhängig sind. Für die relative Häufigkeit $\hat{p} = \frac{1}{n}\sum_{i=1}^n X_i$ folgt daraus $\mathbb{E}[\hat{p}] = \frac{1}{n}\sum_{i=1}^n \mathbb{E}[X_i] = p$. Also ist $\hat{p}$ ein *erwartungstreuer* (engl. unbiased) Schätzer für $p$.
+Der Erwartungswert ist stets *linear*. Die Gleichung $\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]$ gilt unabhängig davon, ob $X$ und $Y$ unabhängig sind. Für die relative Häufigkeit $\hat{p} = \frac{1}{n}\sum_{i=1}^n X_i$ folgt daraus $\mathbb{E}[\hat{p}] = \frac{1}{n}\sum_{i=1}^n \mathbb{E}[X_i] = p$. Also ist $\hat{p}$ ein *erwartungstreuer* (unbiased) Schätzer für $p$.
 
 <!--en:95c6df73-->
 ### Varianz und Summen unabhängiger Variablen
@@ -158,7 +158,7 @@ Ziehen wir die Quadratwurzel, erhalten wir den *Standardfehler* von $\hat{p}$. E
 Nun können wir die Frage zur Münze beantworten. Bei $100$ Würfen liegt $\hat{p} = 0.56$ um $0.06 / 0.05 = 1.2$ Standardfehler von $0.5$ entfernt. Bei $10{,}000$ Würfen weicht dieselbe relative Häufigkeit $\hat{p} = 0.56$ ($5{,}600$-mal Kopf) um $0.06 / 0.005 = 12$ Standardfehler ab. Wir simulieren $1000$ Versuche mit einer fairen Münze. Wie oft die Abweichung mindestens so groß ausfällt, liefert uns einen Schätzwert für den *p-Wert*:
 
 <!--en:b72daa07-->
-Bei rund einem Viertel der Versuche mit 100 Würfen einer fairen Münze weicht die Anzahl der Köpfe um $6$ oder mehr vom Erwartungswert ab. Damit spricht $56/100$ noch nicht für eine unfaire Münze. Bei keinem der $1000$ Versuche mit je 10 000 Würfen einer fairen Münze kommt die Anzahl der Köpfe dagegen auch nur in die Nähe von $5{,}600$. Zwei allgemeine Sätze beschreiben die Wahrscheinlichkeit solcher Abweichungen. Die *Chebyshev-Ungleichung* (:numref:`sec_mdl-random_variables`) garantiert $P(|X - \mu| \geq k\sigma) \leq 1/k^2$ für jede Verteilung mit endlicher Varianz. Nach dem *zentralen Grenzwertsatz* (engl. central limit theorem, :numref:`sec_mdl-distributions`) nähert sich die Verteilung der Mittelwerte unabhängiger Ziehungen einer gaußschen Glockenkurve. Innerhalb von $2$ Standardfehlern um den Erwartungswert liegen dann ungefähr $95\%$ der Mittelwerte. Dieselbe Rechnung gilt bei der Modellauswertung. Hat ein Klassifikator die wahre Genauigkeit $0.9$, beträgt der Standardfehler $\sqrt{0.9 \cdot 0.1 / 256} \approx 0.019$ bei einem einzelnen Minibatch mit $256$ Bildern (Schwankungen um $\pm 2\%$ sind also gewöhnliches Rauschen). Dagegen beträgt er nur $0.003$ bei einem Testdatensatz mit $10{,}000$ Bildern.
+Bei rund einem Viertel der Versuche mit 100 Würfen einer fairen Münze weicht die Anzahl der Köpfe um $6$ oder mehr vom Erwartungswert ab. Damit spricht $56/100$ noch nicht für eine unfaire Münze. Bei keinem der $1000$ Versuche mit je 10 000 Würfen einer fairen Münze kommt die Anzahl der Köpfe dagegen auch nur in die Nähe von $5{,}600$. Zwei allgemeine Sätze beschreiben die Wahrscheinlichkeit solcher Abweichungen. Die *Chebyshev-Ungleichung* (:numref:`sec_mdl-random_variables`) garantiert $P(|X - \mu| \geq k\sigma) \leq 1/k^2$ für jede Verteilung mit endlicher Varianz. Nach dem *zentralen Grenzwertsatz* (central limit theorem, :numref:`sec_mdl-distributions`) nähert sich die Verteilung der Mittelwerte unabhängiger Ziehungen einer gaußschen Glockenkurve. Innerhalb von $2$ Standardfehlern um den Erwartungswert liegen dann ungefähr $95\%$ der Mittelwerte. Dieselbe Rechnung gilt bei der Modellauswertung. Hat ein Klassifikator die wahre Genauigkeit $0.9$, beträgt der Standardfehler $\sqrt{0.9 \cdot 0.1 / 256} \approx 0.019$ bei einem einzelnen Minibatch mit $256$ Bildern (Schwankungen um $\pm 2\%$ sind also gewöhnliches Rauschen). Dagegen beträgt er nur $0.003$ bei einem Testdatensatz mit $10{,}000$ Bildern.
 
 <!--en:c1f39df0-->
 Mit mehr Daten sinkt also die *epistemische Unsicherheit* über den Modellparameter $p$ proportional zu $1/\sqrt{n}$. Die *aleatorische Unsicherheit* nimmt dadurch nie ab. Beispiele sind die zufällige 50/50-Entscheidung beim nächsten Münzwurf und ein von sich aus mehrdeutiges Bild :cite:`Der-Kiureghian.Ditlevsen.2009`.
@@ -176,10 +176,10 @@ Wir beschränken uns auf Ergebnisse mit $X = x$ ($P(X = x) > 0$) und normieren d
 In unserer Wettertabelle teilen wir unter der Bedingung „Regen“ die Regenzeile $(0.25, 0.05)$ durch $0.30$. Wir erhalten $P(\textrm{umbrella} \mid \textrm{rain}) = 0.25/0.30 \approx 0.83$ (ohne die Bedingung sind es $0.35$). Schreiben wir die gemeinsame Wahrscheinlichkeit in beiden Reihenfolgen, gilt $P(X, Y) = P(Y \mid X)P(X) = P(X \mid Y)P(Y)$. Teilen wir durch $P(Y) = \sum_x P(Y \mid X = x)P(X = x)$, erhalten wir den *Satz von Bayes* :cite:`Bayes.1763`:
 
 <!--en:4234dfe3-->
-Für eine Hypothese $H$ und beobachtete Daten $D$ aktualisiert der Satz von Bayes die *A-priori-Wahrscheinlichkeit* (engl. prior) $P(H)$. Aus der *Likelihood* $P(D \mid H)$ und der Evidenz $P(D)$ ergibt sich die *A-posteriori-Wahrscheinlichkeit* (engl. posterior) $P(H \mid D) \propto P(D \mid H)P(H)$.
+Für eine Hypothese $H$ und beobachtete Daten $D$ aktualisiert der Satz von Bayes die *A-priori-Wahrscheinlichkeit* (prior) $P(H)$. Aus der *Likelihood* $P(D \mid H)$ und der Evidenz $P(D)$ ergibt sich die *A-posteriori-Wahrscheinlichkeit* (posterior) $P(H \mid D) \propto P(D \mid H)P(H)$.
 
 <!--en:1382fa82-->
-Zwei Variablen $X$ und $Y$ sind gegeben $Z$ *bedingt unabhängig* ($X \perp Y \mid Z$), wenn $P(X, Y \mid Z) = P(X \mid Z)P(Y \mid Z)$ gilt. Durch Bedingen kann eine Abhängigkeit verschwinden oder entstehen (:numref:`fig_prob_explaining_away`). Beobachten wir eine *gemeinsame Ursache* $Z$, etwa das Alter eines Kindes, verschwindet die Korrelation zwischen Schuhgröße und Lesefähigkeit. Kennen wir den gegenwärtigen Zustand $Y$ in einer *Markov-Kette* $X \to Y \to Z$, sind Vergangenheit $X$ und Zukunft $Z$ unabhängig. Umgekehrt entsteht zwischen zwei unabhängigen Ursachen eine Abhängigkeit, wenn wir auf eine *gemeinsame Wirkung* $Z$ bedingen (*Wegerklären*, engl. explaining away). Erfahren wir zum Beispiel, dass ein Patient im Krankenhaus einen Knochenbruch hat, sinkt die Wahrscheinlichkeit, dass Lungenkrebs der Grund für die Aufnahme war.
+Zwei Variablen $X$ und $Y$ sind gegeben $Z$ *bedingt unabhängig* ($X \perp Y \mid Z$), wenn $P(X, Y \mid Z) = P(X \mid Z)P(Y \mid Z)$ gilt. Durch Bedingen kann eine Abhängigkeit verschwinden oder entstehen (:numref:`fig_prob_explaining_away`). Beobachten wir eine *gemeinsame Ursache* $Z$, etwa das Alter eines Kindes, verschwindet die Korrelation zwischen Schuhgröße und Lesefähigkeit. Kennen wir den gegenwärtigen Zustand $Y$ in einer *Markov-Kette* $X \to Y \to Z$, sind Vergangenheit $X$ und Zukunft $Z$ unabhängig. Umgekehrt entsteht zwischen zwei unabhängigen Ursachen eine Abhängigkeit, wenn wir auf eine *gemeinsame Wirkung* $Z$ bedingen (*Wegerklären*; explaining away). Erfahren wir zum Beispiel, dass ein Patient im Krankenhaus einen Knochenbruch hat, sinkt die Wahrscheinlichkeit, dass Lungenkrebs der Grund für die Aufnahme war.
 
 <!--en:f6a16d94-->
 ![Bedingen verändert Abhängigkeiten. Eine gemeinsame Ursache $Z$ macht $X$ und $Y$ abhängig. Bei beobachtetem $Z$ verschwindet die Abhängigkeit. In einer Kette sind $X$ und $Z$ unabhängig, wenn $Y$ gegeben ist. Zwei unabhängige Ursachen mit gemeinsamer Wirkung $Z$ werden abhängig, sobald $Z$ beobachtet wird.](../img/probability-explaining-away.svg)

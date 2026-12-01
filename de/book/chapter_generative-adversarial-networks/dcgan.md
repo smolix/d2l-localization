@@ -14,7 +14,7 @@ Das mehrschichtige Perzeptron aus :numref:`sec_basic_gan` erzeugte auf einem Ras
 Mit dem Deep Convolutional GAN (DCGAN) von :citet:`Radford.Metz.Chintala.2015` ließen sich GANs dank konvolutionärer Generatoren und Diskriminatoren erstmals auf natürliche Bilder skalieren. Inzwischen sind Diffusionsmodelle (:numref:`chap_diffusion`) das wichtigste Verfahren zur allgemeinen Bilderzeugung. Für moderne Bild-Tokenizer und destillierte Einschrittgeneratoren spielen konvolutionäre Diskriminatoren und Bewertungsmaße im Merkmalsraum aber weiterhin eine zentrale Rolle (:numref:`sec_gan_beyond`).
 
 <!--en:223f61a6-->
-In diesem Abschnitt trainieren wir mit einem Datensatz aus 40 597 Pokémon-Sprites der Größe $64 \times 64$. Zunächst implementieren wir die klassische DCGAN-Architektur von 2015. Anschließend bauen wir nach dem Vorbild von R3GAN :cite:`Huang.Gokaslan.Kuleshov.ea.2024` ein minimalistisches konvolutionäres Basisnetz (engl. backbone) ohne Normalisierung. Wir trainieren es mit drei Zielfunktionen: dem klassischen logistischen Verlust ohne Strafterme, demselben Verlust mit den Straftermen $R_1 + R_2$ und dem Verlust für relativistische Paarbildung mit den Straftermen $R_1 + R_2$. So prüfen wir, ob um null zentrierte Gradientenstrafterme (engl. zero-centered gradient penalties, :numref:`sec_gan_convergence`) die Batchnormalisierung (engl. batch normalization) und andere Architekturheuristiken ersetzen. Danach implementieren wir die gängigen Bewertungsmaße im Merkmalsraum: Fréchet Inception Distance (FID), Kernel Inception Distance (KID) sowie $k$-NN-Präzision und -Trefferquote (engl. precision and recall). Abschließend untersuchen wir die Interpolation im latenten Raum und die Überanpassung (engl. overfitting) des Diskriminators.
+In diesem Abschnitt trainieren wir mit einem Datensatz aus 40 597 Pokémon-Sprites der Größe $64 \times 64$. Zunächst implementieren wir die klassische DCGAN-Architektur von 2015. Anschließend bauen wir nach dem Vorbild von R3GAN :cite:`Huang.Gokaslan.Kuleshov.ea.2024` ein minimalistisches konvolutionäres Basisnetz (backbone) ohne Normalisierung. Wir trainieren es mit drei Zielfunktionen: dem klassischen logistischen Verlust ohne Strafterme, demselben Verlust mit den Straftermen $R_1 + R_2$ und dem Verlust für relativistische Paarbildung mit den Straftermen $R_1 + R_2$. So prüfen wir, ob um null zentrierte Gradientenstrafterme (zero-centered gradient penalties, :numref:`sec_gan_convergence`) die Batchnormalisierung (batch normalization) und andere Architekturheuristiken ersetzen. Danach implementieren wir die gängigen Bewertungsmaße im Merkmalsraum: Fréchet Inception Distance (FID), Kernel Inception Distance (KID) sowie $k$-NN-Präzision und -Trefferquote (precision and recall). Abschließend untersuchen wir die Interpolation im latenten Raum und die Überanpassung (overfitting) des Diskriminators.
 
 <!--en:f34a8962-->
 ## Die DCGAN-Architektur
@@ -23,7 +23,7 @@ In diesem Abschnitt trainieren wir mit einem Datensatz aus 40 597 Pokémon-Sprit
 DCGAN :cite:`Radford.Metz.Chintala.2015` behält die klassische nicht sättigende logistische Zielfunktion aus :numref:`sec_basic_gan` bei. Mehrere Architekturkonventionen stabilisieren das Training der konvolutionären Netze:
 
 <!--en:5de4940a-->
-- Für das räumliche Upsampling nutzt der Generator *transponierte Faltungen* (engl. transposed convolutions, auch Faltungen mit gebrochenem Stride). Für das Downsampling nutzt der Diskriminator Faltungen mit Stride anstelle von Pooling-Schichten.
+- Für das räumliche Upsampling nutzt der Generator *transponierte Faltungen* (transposed convolutions, auch Faltungen mit gebrochenem Stride). Für das Downsampling nutzt der Diskriminator Faltungen mit Stride anstelle von Pooling-Schichten.
 
 <!--en:1f14b42f-->
 - Auf jede Faltung folgt eine *Batchnormalisierung*, außer in der Ausgabeschicht des Generators und der Eingabeschicht des Diskriminators.
@@ -47,7 +47,7 @@ Mit einer festen Permutation reservieren wir ein Zehntel der Bilder und verwende
 ### Transponierte Faltungen und Batchnormalisierung
 
 <!--en:7944a414-->
-Für das Upsampling einer $1 \times 1$-Merkmalskarte (engl. feature map) mit 100 Kanälen zu einem $64 \times 64$-Bild verwendet DCGAN *transponierte Faltungen* (:numref:`sec_transposed_conv`). Eine transponierte Faltung mit Kerngröße $k$, Stride $s$ und Padding $p$ bildet ein $n \times n$-Gitter auf eine Ausgabe mit folgender Seitenlänge ab:
+Für das Upsampling einer $1 \times 1$-Merkmalskarte (feature map) mit 100 Kanälen zu einem $64 \times 64$-Bild verwendet DCGAN *transponierte Faltungen* (:numref:`sec_transposed_conv`). Eine transponierte Faltung mit Kerngröße $k$, Stride $s$ und Padding $p$ bildet ein $n \times n$-Gitter auf eine Ausgabe mit folgender Seitenlänge ab:
 
 <!--en:699a7d9e-->
 Mit $k = 4, s = 2, p = 1$ verdoppelt jede Schicht die räumliche Auflösung ($n \to 2n$). In der ersten Schicht ($k = 4, s = 1, p = 0$) wächst die Eingabe von $1 \times 1$ auf $4 \times 4$. Umgekehrt halbiert eine Faltung mit Stride bei $k = 4, s = 2, p = 1$ die räumliche Auflösung.
@@ -68,7 +68,7 @@ Vier `G_block`-Stufen mit einer abschließenden transponierten Faltung und `tanh
 Die Schleife `d2l.train_gan` aus :numref:`sec_basic_gan` funktioniert für Bilder unverändert. Sie wechselt zwischen einem Schritt der logistischen Regression für den Kritiker und einem nicht sättigenden Schritt für den Generator. Wir verwenden die DCGAN-Einstellungen mit einem größeren Minibatch: 256 Bilder anstelle der 128 aus der Veröffentlichung. Die Lernrate beträgt $2 \cdot 10^{-4}$, es gilt $\beta_1 = 0.5$, und die Faltungskerne ziehen wir aus $\mathcal{N}(0, 0.02^2)$. Wie im veröffentlichten Code der Autoren initialisieren wir die Skalierungsfaktoren der Batchnormalisierung aus $\mathcal{N}(1, 0.02^2)$ und die Verschiebungen mit null.
 
 <!--en:46765edb-->
-Zum Erzeugen von Samples verwenden wir einen Mittelwert der jüngsten Generatorgewichte statt der letzten Gewichte. `EMA` berechnet einen exponentiellen gleitenden Mittelwert (engl. exponential moving average) der Parameter. Nach jedem Schritt aktualisieren wir ihn nach der Regel
+Zum Erzeugen von Samples verwenden wir einen Mittelwert der jüngsten Generatorgewichte statt der letzten Gewichte. `EMA` berechnet einen exponentiellen gleitenden Mittelwert (exponential moving average) der Parameter. Nach jedem Schritt aktualisieren wir ihn nach der Regel
 
 <!--en:df4704de-->
 sodass sich der Beitrag eines früheren Schritts alle $n_{1/2}$ Schritte halbiert. Diesen Zeitraum nennen wir *Halbwertszeit*. Die Iterierten des Spiels kreisen um das Gleichgewicht (:numref:`sec_gan_convergence`). Ihr Mittelwert liegt deshalb näher am Gleichgewicht als die einzelnen Iterierten. Die Statistiken der Batchnormalisierung gehören nicht zu den Parametern. Das gemittelte Netz übernimmt sie vom aktuellen Netz. Da die kopierten Statistiken zu den aktuellen Gewichten gehören, schätzen wir sie nach dem Training für die gemittelten Gewichte neu.
@@ -86,7 +86,7 @@ In der nächsten Zelle schätzen wir die Statistiken der Batchnormalisierung fü
 Wir erzeugen Samples im Auswertungsmodus, damit jedes Bild nur von seinem eigenen latenten Code abhängt.
 
 <!--en:29851e2c-->
-Die erzeugten Sprites zeigen vielfältige Silhouetten und Farbpaletten auf weißem Hintergrund, ihre Texturen wirken allerdings etwas fleckig. Der Diskriminatorverlust ($\sim 0.25\text{--}0.45$) bleibt deutlich unter $2\log 2 \approx 1.39$, ohne einen Moduskollaps (engl. mode collapse) auszulösen.
+Die erzeugten Sprites zeigen vielfältige Silhouetten und Farbpaletten auf weißem Hintergrund, ihre Texturen wirken allerdings etwas fleckig. Der Diskriminatorverlust ($\sim 0.25\text{--}0.45$) bleibt deutlich unter $2\log 2 \approx 1.39$, ohne einen Moduskollaps (mode collapse) auszulösen.
 
 <!--en:b69ac394-->
 ## Ein Basisnetz ohne Normalisierung
@@ -273,7 +273,7 @@ Die Bilder aus den interpolierten latenten Codes erreichen dieselbe Präzision i
 ### Überanpassung des Kritikers und Augmentierung ohne Durchschlagen auf den Generator
 
 <!--en:42f4e159-->
-Mit $1.6\text{M}$ Parametern und $36{,}538$ Trainings-Sprites sieht der Kritiker jedes Trainingsbild in 12 000 Schritten etwa 20-mal. Bei den Kritikern mit Straftermen unterscheiden sich die Scores für Trainingsbilder und zurückgehaltene Bilder nur wenig ($+0.02$ bis $+0.05$ gegenüber einem Abstand von $\sim 0.7$ zwischen echten und erzeugten Bildern, siehe Aufgabe :exref:`ex_dcgan-scale-free-overfitting-statistic`). Bei kleineren Datensätzen oder längeren Läufen kann sich die FID jedoch verschlechtern, wenn der Diskriminator Trainingsbilder auswendig lernt :cite:`Karras.Aittala.Hellsten.ea.2020`. Die gängigen Gegenmaßnahmen, Adaptive Discriminator Augmentation (ADA, :citet:`Karras.Aittala.Hellsten.ea.2020`) und DiffAugment :cite:`Zhao.Liu.Lin.ea.2020`, wenden innerhalb des Gradientenpfads invertierbare Augmentierungen auf echte und erzeugte Bilder an. Diese Augmentierungen *schlagen nicht auf den Generator durch* (engl. non-leaking). Augmentieren wir hingegen nur echte Bilder, wie bei unseren horizontalen Spiegelungen, lernt der Generator die augmentierte Verteilung (Aufgabe :exref:`ex_dcgan-augmentation-leaks`).
+Mit $1.6\text{M}$ Parametern und $36{,}538$ Trainings-Sprites sieht der Kritiker jedes Trainingsbild in 12 000 Schritten etwa 20-mal. Bei den Kritikern mit Straftermen unterscheiden sich die Scores für Trainingsbilder und zurückgehaltene Bilder nur wenig ($+0.02$ bis $+0.05$ gegenüber einem Abstand von $\sim 0.7$ zwischen echten und erzeugten Bildern, siehe Aufgabe :exref:`ex_dcgan-scale-free-overfitting-statistic`). Bei kleineren Datensätzen oder längeren Läufen kann sich die FID jedoch verschlechtern, wenn der Diskriminator Trainingsbilder auswendig lernt :cite:`Karras.Aittala.Hellsten.ea.2020`. Die gängigen Gegenmaßnahmen, Adaptive Discriminator Augmentation (ADA, :citet:`Karras.Aittala.Hellsten.ea.2020`) und DiffAugment :cite:`Zhao.Liu.Lin.ea.2020`, wenden innerhalb des Gradientenpfads invertierbare Augmentierungen auf echte und erzeugte Bilder an. Diese Augmentierungen *schlagen nicht auf den Generator durch* (non-leaking). Augmentieren wir hingegen nur echte Bilder, wie bei unseren horizontalen Spiegelungen, lernt der Generator die augmentierte Verteilung (Aufgabe :exref:`ex_dcgan-augmentation-leaks`).
 
 <!--en:30ac03ff-->
 ## Zusammenfassung

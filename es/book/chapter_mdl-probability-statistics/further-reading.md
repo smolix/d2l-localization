@@ -139,7 +139,7 @@ estos métodos.
 Una red neuronal entrenada produce una predicción puntual, pero no ofrece un
 intervalo de predicción con cobertura garantizada salvo que estemos dispuestos
 a suponer un modelo paramétrico para los errores. La *predicción conforme
-dividida* (en inglés, split conformal prediction) evita por completo los
+dividida* (split conformal prediction) evita por completo los
 supuestos de modelado. Con $n$ puntos de calibración reservados, puntuamos
 cuánto falla el modelo en cada uno, por ejemplo mediante el residuo
 $|y - f(\mathbf{x})|$. Para una nueva entrada, devolvemos todas las etiquetas
@@ -287,8 +287,7 @@ esos etiquetados da una brecha de generalización de orden
 $\sqrt{d \log n / n}$, el célebre argumento de
 :citet:`Vapnik.Chervonenkis.1971`. Para clases de funciones con valores reales,
 en cambio, se recubre la clase a cada resolución $\epsilon$ mediante un número
-finito de representantes; una técnica llamada *encadenamiento* (en inglés,
-chaining) suma a través de las escalas y elimina el factor adicional $\log n$
+finito de representantes; una técnica llamada *encadenamiento* (chaining) suma a través de las escalas y elimina el factor adicional $\log n$
 :cite:`Vershynin.2018`.
 
 <!--en:5a925ffc-->

@@ -53,7 +53,7 @@ Cada cambio en el libro viaja como un commit de Git en una rama de su propia cop
 Edite el archivo fuente `.md` y, a continuación, registre y publique el cambio:
 
 <!--en:85f8e70e-->
-GitHub le ofrecerá abrir una *solicitud de incorporación de cambios* (en inglés, pull request): su rama, propuesta para integrarse, con un diff que quienes mantienen el proyecto pueden revisar y comentar (la [herramienta de línea de comandos `gh`](https://cli.github.com/) hace lo mismo con `gh pr create`). Las solicitudes de incorporación de cambios pequeñas y acotadas son más fáciles de revisar que los cambios que abarcan varios capítulos.
+GitHub le ofrecerá abrir una *solicitud de incorporación de cambios* (pull request): su rama, propuesta para integrarse, con un diff que quienes mantienen el proyecto pueden revisar y comentar (la [herramienta de línea de comandos `gh`](https://cli.github.com/) hace lo mismo con `gh pr create`). Las solicitudes de incorporación de cambios pequeñas y acotadas son más fáciles de revisar que los cambios que abarcan varios capítulos.
 
 <!--en:0c45ff19-->
 ## Agentes de programación

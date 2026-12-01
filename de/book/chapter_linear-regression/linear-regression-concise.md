@@ -2,16 +2,16 @@
 # Kompakte Implementierung der linearen Regression
 
 <!--en:3cb13709-->
-In :numref:`sec_linear_scratch` haben wir die lineare Regression allein mit Tensoren implementiert. Wir haben Speicher für die Parameter reserviert, den affinen Vorwärtsdurchlauf (engl. forward pass) und den quadratischen Verlust (engl. squared loss) berechnet, im Rückwärtsmodus differenziert, einen Generator für Minibatches geschrieben und den Aktualisierungsschritt des stochastischen Gradientenabstiegs (engl. stochastic gradient descent, SGD) umgesetzt. In :numref:`sec_oo-design` haben wir diese Komponenten in wiederverwendbaren Basisklassen zusammengefasst (`d2l.Module`, `d2l.DataModule` und `d2l.Trainer`). Wir haben überprüft, dass das Training von `LinearRegressionScratch` mit `trainer.fit(model, data)` unsere Benchmark-Ergebnisse reproduziert.
+In :numref:`sec_linear_scratch` haben wir die lineare Regression allein mit Tensoren implementiert. Wir haben Speicher für die Parameter reserviert, den affinen Vorwärtsdurchlauf (forward pass) und den quadratischen Verlust (squared loss) berechnet, im Rückwärtsmodus differenziert, einen Generator für Minibatches geschrieben und den Aktualisierungsschritt des stochastischen Gradientenabstiegs (stochastic gradient descent, SGD) umgesetzt. In :numref:`sec_oo-design` haben wir diese Komponenten in wiederverwendbaren Basisklassen zusammengefasst (`d2l.Module`, `d2l.DataModule` und `d2l.Trainer`). Wir haben überprüft, dass das Training von `LinearRegressionScratch` mit `trainer.fit(model, data)` unsere Benchmark-Ergebnisse reproduziert.
 
 <!--en:491c2121-->
-Für ein lineares Modell mit 3 Parametern war es leicht, die Parametertensoren und Aktualisierungsregeln selbst zu implementieren und zu testen. Moderne Architekturen wie ResNet-50 (:numref:`sec_resnet`) oder GPT (:numref:`sec_gpt`) verwalten jedoch Millionen bis Milliarden von Parametern in Dutzenden von Schichten. Beim Training kommen adaptive Optimierer zum Einsatz, die ihren Zustand über mehrere Schritte hinweg speichern. Deshalb bieten Deep-Learning-Frameworks wie PyTorch :cite:`Paszke.Gross.Massa.ea.2019`, JAX :cite:`Frostig.Johnson.Leary.2018` (mit Flax und Optax), TensorFlow :cite:`Abadi.Barham.Chen.ea.2016` und MXNet :cite:`Chen.Li.Li.ea.2015` bereits an die Hardware angepasste Schichten, numerisch getestete Verlustfunktionen (engl. loss functions) und Standardoptimierer. In diesem Abschnitt sehen wir, wie wenig Code wir für die lineare Regression brauchen, wenn wir diese Bausteine in `d2l.Module` und `d2l.Trainer` einsetzen.
+Für ein lineares Modell mit 3 Parametern war es leicht, die Parametertensoren und Aktualisierungsregeln selbst zu implementieren und zu testen. Moderne Architekturen wie ResNet-50 (:numref:`sec_resnet`) oder GPT (:numref:`sec_gpt`) verwalten jedoch Millionen bis Milliarden von Parametern in Dutzenden von Schichten. Beim Training kommen adaptive Optimierer zum Einsatz, die ihren Zustand über mehrere Schritte hinweg speichern. Deshalb bieten Deep-Learning-Frameworks wie PyTorch :cite:`Paszke.Gross.Massa.ea.2019`, JAX :cite:`Frostig.Johnson.Leary.2018` (mit Flax und Optax), TensorFlow :cite:`Abadi.Barham.Chen.ea.2016` und MXNet :cite:`Chen.Li.Li.ea.2015` bereits an die Hardware angepasste Schichten, numerisch getestete Verlustfunktionen (loss functions) und Standardoptimierer. In diesem Abschnitt sehen wir, wie wenig Code wir für die lineare Regression brauchen, wenn wir diese Bausteine in `d2l.Module` und `d2l.Trainer` einsetzen.
 
 <!--en:4d13c0fd-->
 ## Die vollständig verbundene Schicht
 
 <!--en:64f7f409-->
-In unserer kompakten Implementierung kapselt die Unterklasse `LinearRegression(d2l.Module)` eine einzige eingebaute vollständig verbundene Schicht (engl. fully connected layer) mit einer Ausgabeeinheit. Die Anfangswerte ihrer Gewichte ziehen wir aus $\mathcal{N}(0, 0.01^2)$, den Bias setzen wir auf null.
+In unserer kompakten Implementierung kapselt die Unterklasse `LinearRegression(d2l.Module)` eine einzige eingebaute vollständig verbundene Schicht (fully connected layer) mit einer Ausgabeeinheit. Die Anfangswerte ihrer Gewichte ziehen wir aus $\mathcal{N}(0, 0.01^2)$, den Bias setzen wir auf null.
 
 <!--en:a8c98ebc-->
 In PyTorch benötigt `nn.LazyLinear(1)` beim Erzeugen nur die Ausgabedimension. Die Anzahl der Eingabemerkmale $d$ bestimmt die Schicht automatisch beim ersten Vorwärtsdurchlauf.
@@ -32,7 +32,7 @@ Die Klasse `LinearRegression` braucht `forward` nicht einmal zu definieren. Sie 
 ## Die Verlustfunktion
 
 <!--en:94bd9db2-->
-Statt $(\hat{y} - y)^2 / 2$ selbst zu implementieren, greifen wir in `loss` auf die Framework-Funktion für den mittleren quadratischen Fehler (engl. mean squared error, MSE) zurück. In der üblichen Definition des mittleren quadratischen Fehlers fehlt der Faktor $\frac{1}{2}$ aus unserer eigenen Verlustfunktion. Der Verlust ist daher doppelt so groß und pendelt sich bei $\sigma^2 = 10^{-4}$ statt bei $\sigma^2 / 2$ ein.
+Statt $(\hat{y} - y)^2 / 2$ selbst zu implementieren, greifen wir in `loss` auf die Framework-Funktion für den mittleren quadratischen Fehler (mean squared error, MSE) zurück. In der üblichen Definition des mittleren quadratischen Fehlers fehlt der Faktor $\frac{1}{2}$ aus unserer eigenen Verlustfunktion. Der Verlust ist daher doppelt so groß und pendelt sich bei $\sigma^2 = 10^{-4}$ statt bei $\sigma^2 / 2$ ein.
 
 <!--en:0d66f2a1-->
 In MXNet enthält `gluon.loss.L2Loss` bereits den Faktor $\frac{1}{2}$. Deshalb multiplizieren wir das Ergebnis mit $2$ und erhalten den üblichen mittleren quadratischen Fehler.
@@ -41,7 +41,7 @@ In MXNet enthält `gluon.loss.L2Loss` bereits den Faktor $\frac{1}{2}$. Deshalb 
 ## Der Optimierer
 
 <!--en:73e27925-->
-Entsprechend gibt `configure_optimizers` den eingebauten SGD-Optimierer des Frameworks für Minibatches zurück. Er arbeitet mit den registrierten Parametern des Moduls und der Lernrate (engl. learning rate) `self.lr`:
+Entsprechend gibt `configure_optimizers` den eingebauten SGD-Optimierer des Frameworks für Minibatches zurück. Er arbeitet mit den registrierten Parametern des Moduls und der Lernrate (learning rate) `self.lr`:
 
 <!--en:ae027837-->
 ## Training mit Framework-Komponenten
@@ -50,13 +50,13 @@ Entsprechend gibt `configure_optimizers` den eingebauten SGD-Optimierer des Fram
 Nachdem wir `LinearRegression` definiert haben, brauchen wir für das Training nur wenige Schritte. Wir erzeugen das Datenmodul und das Modell mit der Lernrate $\eta = 0.015$. Gegenüber unserer ursprünglichen Lernrate $\eta = 0.03$ ist das die Hälfte, weil sich der MSE-Gradient verdoppelt hat. Anschließend erzeugen wir den Trainer mit `d2l.Trainer(max_epochs=10)` und rufen `trainer.fit(model, data)` auf:
 
 <!--en:0e49b824-->
-Wie bei unserer eigenen Implementierung weicht der Validierungsverlust (engl. validation loss) am Ende um höchstens etwa $3\%$ von der theoretischen Rauschgrenze $\sigma^2 = 10^{-4}$ ab. Ergänzen wir eine kleine Hilfsmethode `get_w_b`. Damit lesen wir den gelernten Gewichtstensor und den Bias aus der Framework-Schicht aus und vergleichen sie mit $(\mathbf{w}^*, b^*)$:
+Wie bei unserer eigenen Implementierung weicht der Validierungsverlust (validation loss) am Ende um höchstens etwa $3\%$ von der theoretischen Rauschgrenze $\sigma^2 = 10^{-4}$ ab. Ergänzen wir eine kleine Hilfsmethode `get_w_b`. Damit lesen wir den gelernten Gewichtstensor und den Bias aus der Framework-Schicht aus und vergleichen sie mit $(\mathbf{w}^*, b^*)$:
 
 <!--en:89073002-->
 Wieder betragen die Fehler in $\hat{\mathbf{w}}$ und $\hat{b}$ höchstens etwa ein Tausendstel, wie beim Training mit unserer eigenen Implementierung. Unabhängig davon, wer die Schicht implementiert hat, überwiegen dieselben beiden Fehlerquellen: das Labelrauschen in den $1{,}000$ Beispielen und der verbleibende Abstand zum Minimum nach $10$ Epochen.
 
 <!--en:632d52e1-->
-Bei allen Überprüfungen in den letzten drei Abschnitten kannten wir die wahren Parameter. Bei realen Datensätzen haben wir diesen Vorteil nie. In :numref:`sec_generalization_basics` untersuchen wir, wie wir Modelle ausschließlich anhand zurückgehaltener Daten (engl. held-out data) beurteilen.
+Bei allen Überprüfungen in den letzten drei Abschnitten kannten wir die wahren Parameter. Bei realen Datensätzen haben wir diesen Vorteil nie. In :numref:`sec_generalization_basics` untersuchen wir, wie wir Modelle ausschließlich anhand zurückgehaltener Daten (held-out data) beurteilen.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung

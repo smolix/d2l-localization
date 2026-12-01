@@ -275,7 +275,7 @@ $-\tilde x/(v + \sigma^2)$. El teorema de Bayes para dos gaussianas da la
 distribución a posteriori del punto limpio,
 
 <!--en:c8653e1f-->
-una contracción (en inglés, shrinkage) del punto ruidoso hacia la media de los
+una contracción (shrinkage) del punto ruidoso hacia la media de los
 datos, con una dispersión que no depende de $\tilde x$. Cada afirmación de
 esta subsección se convierte en una fórmula. La media condicional del valor
 objetivo $Y = (x - \tilde x)/\sigma^2$ es
@@ -305,7 +305,7 @@ $\mathbb{E}[(\mathbf{x} - \tilde{\mathbf{x}})/\sigma^2 \mid \tilde{\mathbf{x}}] 
 se obtiene
 
 <!--en:38b03cfb-->
-El mejor eliminador de ruido (en inglés, denoiser) bajo el error cuadrático
+El mejor eliminador de ruido (denoiser) bajo el error cuadrático
 desplaza el punto ruidoso un paso de tamaño $\sigma^2$ en la dirección del
 score de los datos con ruido (:numref:`fig_mdl-dyn-tweedie`). En el caso
 gaussiano resulta
@@ -587,7 +587,7 @@ aprendido sobre tres modas).
 
 <!--en:587a7600-->
 El tiempo que una cadena necesita para olvidar dónde empezó es su *tiempo de
-mezcla* (en inglés, mixing time). La lentitud de mezcla es una propiedad de la
+mezcla* (mixing time). La lentitud de mezcla es una propiedad de la
 propia SDE, así que un paso más pequeño no la corrige: solo elimina el sesgo
 de discretización.
 
@@ -628,7 +628,7 @@ muestreador que ya ha repartido su masa entre ambas modas solo necesita
 refinarla.
 
 <!--en:ab960d69-->
-La *dinámica de Langevin con recocido* (en inglés, annealed Langevin dynamics)
+La *dinámica de Langevin con recocido* (annealed Langevin dynamics)
 :cite:`song2019generative` ejecuta el muestreador a lo largo de una secuencia
 así, cada nivel con su propio score. El ejercicio
 :exref:`ex_mdl-score-matching-diffusion-flow-annealing` libera cadenas de una
@@ -666,7 +666,7 @@ El coeficiente $\alpha_t$ atenúa la señal y $\sigma_t$ escala el ruido. Los do
 procesos solo difieren en estos dos números.
 
 <!--en:b5a1a6b8-->
-* La SDE de **explosión de varianza** (en inglés, variance-exploding, VE)
+* La SDE de **explosión de varianza** (variance-exploding, VE)
   $d\mathbf{X} = \sqrt{\tfrac{d}{dt}\sigma^2(t)}\; d\mathbf{W}$, con
   $\sigma^2(t)$ creciente y $\sigma(0) = 0$, añade ruido sin atenuar los datos:
   $\alpha_t = 1$ y $\sigma_t = \sigma(t)$. Es la versión continua de la
@@ -878,7 +878,7 @@ El muestreo ancestral invoca la red una vez por nivel, es decir, $N = 1000$ vece
 ### Modelos implícitos de difusión con eliminación de ruido
 
 <!--en:92be2562-->
-La ecuación diferencial ordinaria de flujo de probabilidad es determinista y suave, por lo que una cuadrícula gruesa de niveles debería bastar para integrarla. Los modelos implícitos de difusión con eliminación de ruido (en inglés, denoising diffusion implicit models, DDIM) :cite:`Song.Meng.Ermon.2020` aprovechan este hecho con una actualización que reutiliza la red de predicción del ruido entrenada y salta niveles. En el nivel $t$, la estimación de ruido de la red proporciona una estimación de la muestra limpia al invertir la distribución marginal de la :eqref:`eq_mdl-ddpm-marginal`,
+La ecuación diferencial ordinaria de flujo de probabilidad es determinista y suave, por lo que una cuadrícula gruesa de niveles debería bastar para integrarla. Los modelos implícitos de difusión con eliminación de ruido (denoising diffusion implicit models, DDIM) :cite:`Song.Meng.Ermon.2020` aprovechan este hecho con una actualización que reutiliza la red de predicción del ruido entrenada y salta niveles. En el nivel $t$, la estimación de ruido de la red proporciona una estimación de la muestra limpia al invertir la distribución marginal de la :eqref:`eq_mdl-ddpm-marginal`,
 
 <!--en:f56f70f6-->
 Para pasar a cualquier nivel anterior $t' < t$, DDIM reconstruye la muestra a partir de esa estimación y de la *misma* estimación de ruido, con los coeficientes del nivel $t'$:
@@ -953,16 +953,16 @@ Un modelo de difusión no ajusta cada nivel por separado. Su red recibe el nivel
 ### Guiado con la regla de Bayes
 
 <!--en:bf738c32-->
-Un muestreador de $p$ devuelve muestras de todos los tipos que contiene $p$. A menudo queremos solo un tipo: imágenes de una clase concreta o que se ajusten a una descripción. El *guiado* (en inglés, guidance) orienta al muestreador hacia una clase $y$ modificando el score que sigue. En la :numref:`sec_diffusion-images` construimos muestreadores guiados y los evaluamos con imágenes. Aquí nos centramos en los dos hechos que la mezcla permite comprobar a mano: el guiado es la regla de Bayes aplicada a los scores y, con una escala superior a uno, el muestreador sigue densidades que ningún dato con ruido podría tener.
+Un muestreador de $p$ devuelve muestras de todos los tipos que contiene $p$. A menudo queremos solo un tipo: imágenes de una clase concreta o que se ajusten a una descripción. El *guiado* (guidance) orienta al muestreador hacia una clase $y$ modificando el score que sigue. En la :numref:`sec_diffusion-images` construimos muestreadores guiados y los evaluamos con imágenes. Aquí nos centramos en los dos hechos que la mezcla permite comprobar a mano: el guiado es la regla de Bayes aplicada a los scores y, con una escala superior a uno, el muestreador sigue densidades que ningún dato con ruido podría tener.
 
 <!--en:bc1aded3-->
 En la mezcla estandarizada con pesos iguales, sea $y$ «la moda derecha», de modo que buscamos muestras únicamente de la clase $\mathcal{N}(m, v_0)$, con $m = 0.970$ y $v_0 = 0.243^2$. La regla de Bayes en el nivel de ruido $t$, $p_t(\mathbf{x} \mid y) \propto p_t(\mathbf{x})\, p_t(y \mid \mathbf{x})$, se vuelve aditiva para los scores porque la evidencia $p(y)$ no depende de $\mathbf{x}$:
 
 <!--en:1cd41e75-->
-El score condicional es el score no condicional más el gradiente de la log-probabilidad de un clasificador, y todos los muestreadores de esta sección funcionan sin cambios con él. El **guiado por clasificador** (en inglés, classifier guidance) :cite:`Dhariwal.Nichol.2021` obtiene el segundo término de un clasificador $p_{\boldsymbol{\phi}}(y \mid \mathbf{x}, t)$ de entradas con ruido y lo multiplica por una **escala de guiado** $\gamma$:
+El score condicional es el score no condicional más el gradiente de la log-probabilidad de un clasificador, y todos los muestreadores de esta sección funcionan sin cambios con él. El **guiado por clasificador** (classifier guidance) :cite:`Dhariwal.Nichol.2021` obtiene el segundo término de un clasificador $p_{\boldsymbol{\phi}}(y \mid \mathbf{x}, t)$ de entradas con ruido y lo multiplica por una **escala de guiado** $\gamma$:
 
 <!--en:983d47be-->
-Con $\gamma = 1$ recuperamos la regla de Bayes. Con $\gamma > 1$, el campo guiado es el score de una densidad *inclinada* (en inglés, tilted) que eleva a una potencia la probabilidad del clasificador. El **guiado sin clasificador** (en inglés, classifier-free guidance, CFG) :cite:`Ho.Salimans.2022` lee la :eqref:`eq_mdl-guidance-bayes` de derecha a izquierda, $\nabla \log p_t(y \mid \mathbf{x}) = \nabla \log p_t(\mathbf{x} \mid y) - \nabla \log p_t(\mathbf{x})$, y así prescinde de clasificador: solo necesita un modelo de score condicional $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}, t, y)$ y uno no condicional $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}, t, \varnothing)$, que una misma red puede proporcionar (:numref:`subsec_diffusion-images-guided`):
+Con $\gamma = 1$ recuperamos la regla de Bayes. Con $\gamma > 1$, el campo guiado es el score de una densidad *inclinada* (tilted) que eleva a una potencia la probabilidad del clasificador. El **guiado sin clasificador** (classifier-free guidance, CFG) :cite:`Ho.Salimans.2022` lee la :eqref:`eq_mdl-guidance-bayes` de derecha a izquierda, $\nabla \log p_t(y \mid \mathbf{x}) = \nabla \log p_t(\mathbf{x} \mid y) - \nabla \log p_t(\mathbf{x})$, y así prescinde de clasificador: solo necesita un modelo de score condicional $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}, t, y)$ y uno no condicional $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}, t, \varnothing)$, que una misma red puede proporcionar (:numref:`subsec_diffusion-images-guided`):
 
 <!--en:0e102b10-->
 o, de forma equivalente, $(1 - \gamma)\, \mathbf{s}_\varnothing + \gamma\, \mathbf{s}_y$, que para $\gamma > 1$ extrapola más allá del score condicional.

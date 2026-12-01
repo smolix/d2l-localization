@@ -2,7 +2,7 @@
 # Baselines und Varianzreduktion
 
 <!--en:33079fe0-->
-Im vorigen Abschnitt haben wir eine Strategie (engl. policy) trainiert, indem wir die Log-Wahrscheinlichkeit jeder gezogenen Aktion proportional zum Ertrag (engl. return) ihrer Trajektorie erhöht haben,
+Im vorigen Abschnitt haben wir eine Strategie (policy) trainiert, indem wir die Log-Wahrscheinlichkeit jeder gezogenen Aktion proportional zum Ertrag (return) ihrer Trajektorie erhöht haben,
 
 <!--en:b28bd62a-->
 Im Mittel ergibt diese Schätzung den Gradienten des erwarteten Ertrags $J(\theta)$. Eine einzelne Stichprobe kann erheblich davon abweichen. Bei vier Episoden pro Aktualisierung war der Fehler einer einzelnen Schätzung für eine teilweise trainierte Strategie typischerweise mehr als dreimal so groß wie die Länge des Gradienten. Ein Batch ohne Erfolg führte zu gar keiner Aktualisierung. Das liegt zu einem großen Teil an den Gewichten. Auf griffigem Eis beträgt jeder Ertrag entweder null oder $\gamma^{T-1}$. Eine Aktion bleibt also entweder unberücksichtigt oder wird belohnt. Ein Umweg in einer erfolgreichen Episode wird wahrscheinlicher, während ein Schritt in ein Loch in einer gescheiterten Episode nie unwahrscheinlicher wird.
@@ -62,7 +62,7 @@ Im REINFORCE-Schätzer multiplizieren wir den Score in Schritt $t$ mit dem Ertra
 Das ist *Kausalität*: Eine Aktion kann nur die Zukunft beeinflussen, die Vergangenheit steht fest. Die innere Summe ist gleich $\gamma^t \hat{G}_t$. Dabei bezeichnet
 
 <!--en:60db3d61-->
-den *künftigen Ertrag* (engl. reward-to-go) ab Schritt $t$, also den diskontierten Ertrag der verbleibenden Episode. Der einfache Schätzer multipliziert eine Summe aus $T$ Scores mit einem Ertrag, der selbst eine Summe über $T$ Schritte ist. Gibt es bei jedem Schritt eine Belohnung, wächst seine Varianz daher rasch mit der Länge der Episode. Lassen wir frühere Belohnungen weg, verkürzt sich die Summe, mit der wir jeden Score multiplizieren. Einen Term mit Mittelwert null wegzulassen, senkt jedoch nicht zwangsläufig die Varianz. Der Term kann mit dem Rest korrelieren. Die Messungen weiter unten zeigen beide Fälle.
+den *künftigen Ertrag* (reward-to-go) ab Schritt $t$, also den diskontierten Ertrag der verbleibenden Episode. Der einfache Schätzer multipliziert eine Summe aus $T$ Scores mit einem Ertrag, der selbst eine Summe über $T$ Schritte ist. Gibt es bei jedem Schritt eine Belohnung, wächst seine Varianz daher rasch mit der Länge der Episode. Lassen wir frühere Belohnungen weg, verkürzt sich die Summe, mit der wir jeden Score multiplizieren. Einen Term mit Mittelwert null wegzulassen, senkt jedoch nicht zwangsläufig die Varianz. Der Term kann mit dem Rest korrelieren. Die Messungen weiter unten zeigen beide Fälle.
 
 <!--en:633fae28-->
 In der Praxis lassen Implementierungen, auch unsere, zusätzlich den Faktor $\gamma^t$ weg und gewichten den Score in Schritt $t$ allein mit $\hat{G}_t$:
@@ -113,7 +113,7 @@ Schon der einfachste Fall zeigt, wie groß der Effekt ist. Betrachten wir das Pr
 ### Der Vorteil und die gelernte Baseline
 
 <!--en:eb3c70c4-->
-Auf dem See passt keine einzelne Konstante zu jedem Zustand. Auf einem Feld neben dem Ziel ist der erwartete künftige Ertrag viel höher als am Start. Als zustandsabhängige Baseline bietet sich der Zustandswert an. Nach :numref:`sec_valueiter` gilt $V^\pi(s) = \sum_a \pi(a \mid s)\, Q^\pi(s, a)$. Das ist der Mittelwert der Aktionswerte unter der Strategie. Der *Vorteil* (engl. advantage) einer Aktion gibt an, um wie viel sie diesen Mittelwert übertrifft,
+Auf dem See passt keine einzelne Konstante zu jedem Zustand. Auf einem Feld neben dem Ziel ist der erwartete künftige Ertrag viel höher als am Start. Als zustandsabhängige Baseline bietet sich der Zustandswert an. Nach :numref:`sec_valueiter` gilt $V^\pi(s) = \sum_a \pi(a \mid s)\, Q^\pi(s, a)$. Das ist der Mittelwert der Aktionswerte unter der Strategie. Der *Vorteil* (advantage) einer Aktion gibt an, um wie viel sie diesen Mittelwert übertrifft,
 
 <!--en:eb12b62b-->
 Nach der eben angegebenen Beziehung beträgt der Mittelwert null. Ein positiver Vorteil kennzeichnet eine Aktion, die den Mittelwert der Strategie in $s$ übertrifft. Wegen $\mathbb{E}[\hat{G}_t \mid s_t, a_t] = Q^{\pi_\theta}(s_t, a_t)$ ist das Gewicht $\hat G_t - V^{\pi_\theta}(s_t)$ ein Sample des Vorteils der gewählten Aktion. Die Aktualisierung macht somit Aktionen wahrscheinlicher, die den Mittelwert des Zustands übertreffen, und alle anderen unwahrscheinlicher.

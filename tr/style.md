@@ -89,7 +89,7 @@ limit teoremi*). Written apart: the conjunctions *de/da* (never *te/ta*) and
 | Abbreviations | In body text write *örneğin*, *yani*, *yaklaşık*; *vb.* is allowed in body text. *bkz.*, *örn.*, *yak.*, *krş.* only inside parentheses, captions, slides and tables. "i.e." → yani; "e.g." → örneğin; "etc." → vb. (✗ vs., ✗ v.s.); "cf." → krş.; "et al." in visible text → vd.; "vs." → *ve*, *ile* or *karşısında*. | "Theoretical vs. Effective Receptive Fields" → Kuramsal ve Etkin Alıcı Alanlar |
 | `&` | → *ve* | "Summary & Key Takeaways" → Özet ve Çıkarımlar |
 | Spaces | No invisible characters (TRANSLATING.md §8). Type ordinary spaces in `10 000` and `24 GiB`; see §11 for the build setting that keeps them on one line. No space after `%` (§5). | ✓ `%92.3`, `24 GiB` |
-| Emphasis | Keep `*…*` and `**…**` on the corresponding word(s), around the whole inflected word; add none. Where the English defines a term, phrase the sentence so the term stands in its dictionary form. The English gloss stays outside the markers. | ✓ `*çekirdeğin*` ✗ `*çekirdek*in`, ✗ `*çekirdeğ*in` ; … buna `*dolgu* (İng. padding)` denir |
+| Emphasis | Keep `*…*` and `**…**` on the corresponding word(s), around the whole inflected word; add none. Where the English defines a term, phrase the sentence so the term stands in its dictionary form. The English gloss stays outside the markers. | ✓ `*çekirdeğin*` ✗ `*çekirdek*in`, ✗ `*çekirdeğ*in` ; … buna `*dolgu* (padding)` denir |
 | Headline case | §8. | |
 | Line starts | Never begin a line or a block with a number and a full stop, or with `-`, `+`, `#`, `>`: Markdown reads a list item, a heading or a quotation. Opus hit this in the test with "6. Bölüm". | ✗ `6. Bölüm ve …` at a line start ✓ `Bölüm 6 ve …` |
 
@@ -308,33 +308,34 @@ olmak*: ✗ Katman 10 birime sahiptir. ✓ Katmanın 10 birimi vardır.
 ### 4.4 The English term in parentheses
 
 Add the English once per page (one numbered section of the book), at the first
-occurrence of a key term in body text, as `(İng. …)`, lower case as in the
+occurrence of a key term in body text, as the bare English in parentheses,
+`(…)`, with no label (never `(İng. …)`; the reader sees that the word is English
+**[ruled 2026-12-01]**), lower case as in the
 glossary, after the inflected word and outside the emphasis markers. Check the
 English page in CONTEXT: if an earlier unit of the page introduced the term,
 do not repeat it.
 
-- Gloss Turkish terms whose English a reader cannot guess, which in Turkish
-  is most native terms; readers know the English words from work and from
-  papers: *ek girdi* (İng. bias), *seyreltme* (İng. dropout), *belirteç* (İng.
-  token), *ortaklama* (İng. pooling), *dolgu* (İng. padding), *adım aralığı*
-  (İng. stride), *yığın* (İng. batch), *dönem* (İng. epoch), *öznitelik*
-  (İng. feature), *gömme* (İng. embedding), *dikkat* (İng. attention),
-  *kerte* (İng. rank), *ilkleme* (İng. initialization), *nicemleme* (İng.
-  quantization), *istem* (İng. prompt), *etmen* (İng. agent).
+- Gloss Turkish terms whose English a reader cannot guess, which in Turkish is
+  most native terms; readers know the English words from work and from papers:
+  *ek girdi* (bias), *seyreltme* (dropout), *belirteç* (token), *ortaklama*
+  (pooling), *dolgu* (padding), *adım aralığı* (stride), *yığın* (batch),
+  *dönem* (epoch), *öznitelik* (feature), *gömme* (embedding), *dikkat*
+  (attention), *kerte* (rank), *ilkleme* (initialization), *nicemleme*
+  (quantization), *istem* (prompt), *etmen* (agent).
 - Do not gloss loans a reader recognises (gradyan, matris, tensör,
   optimizasyon, regresyon, entropi, aktivasyon, momentum), names, or school
   vocabulary (türev, olasılık, ortalama, vektör).
-- With an acronym: *stokastik gradyan inişi* (İng. stochastic gradient
-  descent, SGD), *evrişimli sinir ağı* (İng. convolutional neural network,
+- With an acronym: *stokastik gradyan inişi* (stochastic gradient
+  descent, SGD), *evrişimli sinir ağı* (convolutional neural network,
   CNN); afterwards write what the English writes (SGD, CNN). Do not expand an
   acronym the English leaves short (✗ "SGD recovers …" → Stokastik gradyan
   inişi …, Opus).
 - Never in headings, captions, slides, exercises or table cells.
 
-"… a border of zeros (*padding*)" → … buna *dolgu* (İng. padding) denir.
-(Fable) Reason: Opus, Astra and Sol added no English at all in the test and Fable
-added it as `(İng. …)`; a reader who meets *ek girdi* or *seyreltme* for
-the first time needs the bridge once, and no more than once.
+"… a border of zeros (*padding*)" → … buna *dolgu* (padding) denir. (Fable)
+Reason: Opus, Astra and Sol added no English at all in the test and Fable added
+it (then as `(İng. …)`, now bare); a reader who meets *ek girdi* or *seyreltme*
+for the first time needs the bridge once, and no more than once.
 
 ## 5. Numbers and units
 
@@ -654,7 +655,7 @@ Needs new code:
    BLEU, Newton, OpenAI. A native reviewer should confirm the list in §3.
 9. **Function names in English spelling are not inflected** (softmax
    fonksiyonunun, never softmax'ın). Proposed: yes.
-10. **The English gloss `(İng. …)` once per page for native Turkish terms**
+10. **The English gloss, bare in parentheses (no "İng." label; ruled 2026-12-01), once per page for native Turkish terms**
     (§4.4), a wider set than in the German guide because the glossary's
     Turkish terms (ek girdi, seyreltme, belirteç, kerte, etmen) are far from
     the English ones. Proposed: yes.

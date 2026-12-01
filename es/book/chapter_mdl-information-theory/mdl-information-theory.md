@@ -132,7 +132,7 @@ mediante la *autoinformación* de un resultado $x$ que ocurre con probabilidad
 $p(x)$,
 
 <!--en:3873a44b-->
-Esta magnitud también se denomina *sorpresa* (en inglés, surprisal) del
+Esta magnitud también se denomina *sorpresa* (surprisal) del
 resultado, el término usado en la :numref:`subsec_info_theory_basics`: cuanto
 menos esperábamos un resultado, más nos sorprende. Cabe destacar que la sorpresa
 corresponde a quien asignó la probabilidad, por lo que un modelo que se equivoca
@@ -670,7 +670,7 @@ números reales.
 La pérdida mínima solo se alcanza con las probabilidades condicionales
 verdaderas, que es justo la propiedad deseada si queremos interpretar las
 salidas de un clasificador como probabilidades. La teoría de la decisión da un
-nombre a esta propiedad. Una *regla de puntuación* (en inglés, scoring rule)
+nombre a esta propiedad. Una *regla de puntuación* (scoring rule)
 asigna una penalización $S(\mathbf{q}, y)$ por declarar el vector de
 probabilidades $\mathbf{q}$ cuando ocurre la clase $y$. La regla es *propia* si
 declarar la verdad resulta óptimo: cuando las etiquetas siguen $\mathbf{p}$, la
@@ -714,7 +714,7 @@ puede producir en realidad: asignar probabilidad $1$ a la clase verdadera
 requiere que su logit sea infinitamente mayor que todos los demás. En
 consecuencia, la pérdida no tiene un minimizador finito y el descenso de
 gradiente sigue separando los logits mientras dure el entrenamiento. El
-*suavizado de etiquetas* (en inglés, label smoothing)
+*suavizado de etiquetas* (label smoothing)
 :cite:`Szegedy.Vanhoucke.Ioffe.ea.2016` corrige esto al mezclar el valor
 objetivo one-hot $\mathbf{e}_y$ con una fracción $\epsilon$ de la distribución
 uniforme sobre las $k$ clases:
@@ -781,7 +781,7 @@ suavizado de etiquetas sobre los logits de las clases incorrectas.
 
 <!--en:29956a40-->
 Los valores objetivo suaves también pueden proceder de otro modelo ya entrenado.
-La *destilación de conocimiento* (en inglés, knowledge distillation)
+La *destilación de conocimiento* (knowledge distillation)
 :cite:`Hinton.Vinyals.Dean.2015` entrena una red *estudiante* compacta para
 imitar a una red *maestro* más grande, un enfoque que se aplica a los modelos de
 lenguaje en la :numref:`sec_lm_distillation`. En lugar de entrenarse con una

@@ -20,13 +20,13 @@ El alquiler de GPU lo ofrecen tres tipos de empresas, que se diferencian menos p
 ![Las opciones en la nube intercambian integración gestionada y gobernanza por dispersión de precios y responsabilidad operativa.](../img/tools-cloud-spectrum.svg)
 
 <!--en:6c780629-->
-* **Hiperescaladores** (en inglés, hyperscalers) como AWS, Google Cloud y Microsoft Azure venden GPU dentro de una nube completa: gestión de identidades, redes virtuales, almacenamiento gestionado y todos los servicios complementarios. Sus precios de GPU bajo demanda son los más altos, y las instancias más grandes suelen requerir una solicitud de cuota o contacto con el equipo comercial. Resultan adecuados para trabajos cuyos datos ya residen en esa nube, proyectos con requisitos de cumplimiento normativo y entrenamientos que forman parte de un sistema gestionado más amplio. Google también alquila TPU, que ejecutan el código JAX de este libro; un chip v5e cuesta 1.20 dólares por hora en noviembre de 2026.
+* **Hiperescaladores** (hyperscalers) como AWS, Google Cloud y Microsoft Azure venden GPU dentro de una nube completa: gestión de identidades, redes virtuales, almacenamiento gestionado y todos los servicios complementarios. Sus precios de GPU bajo demanda son los más altos, y las instancias más grandes suelen requerir una solicitud de cuota o contacto con el equipo comercial. Resultan adecuados para trabajos cuyos datos ya residen en esa nube, proyectos con requisitos de cumplimiento normativo y entrenamientos que forman parte de un sistema gestionado más amplio. Google también alquila TPU, que ejecutan el código JAX de este libro; un chip v5e cuesta 1.20 dólares por hora en noviembre de 2026.
 
 <!--en:0444c838-->
 * **Proveedores especializados en GPU** como Lambda, Nebius, Voltage Park y CoreWeave alquilan aceleradores con interconexión rápida e imágenes de aprendizaje automático, y poco más. En noviembre de 2026, una H100 cuesta entre 2 y 6 dólares por hora de GPU en este nivel, y Lambda, Nebius y Voltage Park permiten que una cuenta nueva lance una instancia sin contactar con ventas. Este nivel resulta adecuado para ejecuciones de entrenamiento considerables que no necesitan los demás servicios de un hiperescalador.
 
 <!--en:821cbf86-->
-* **Mercados de cómputo** (en inglés, marketplaces) como Vast.ai y RunPod agrupan máquinas de numerosos operadores independientes, incluidas GPU de consumo que las grandes nubes no ofrecen. Presentan los precios por hora más bajos: en noviembre de 2026, una RTX 4090 cuesta de 0.30 a 0.50 dólares por hora y una H100 parte de unos 1.80 dólares. La calidad varía según la oferta. La fiabilidad del anfitrión, la velocidad del disco y la calidad de la red cambian de un equipo a otro, y el código se ejecuta en la máquina de un tercero. Esto basta para prácticas de curso y datos públicos, pero no es apropiado para información sensible salvo que el trabajo se ejecute en un nivel de centro de datos verificado, como Secure Cloud de RunPod.
+* **Mercados de cómputo** (marketplaces) como Vast.ai y RunPod agrupan máquinas de numerosos operadores independientes, incluidas GPU de consumo que las grandes nubes no ofrecen. Presentan los precios por hora más bajos: en noviembre de 2026, una RTX 4090 cuesta de 0.30 a 0.50 dólares por hora y una H100 parte de unos 1.80 dólares. La calidad varía según la oferta. La fiabilidad del anfitrión, la velocidad del disco y la calidad de la red cambian de un equipo a otro, y el código se ejecuta en la máquina de un tercero. Esto basta para prácticas de curso y datos públicos, pero no es apropiado para información sensible salvo que el trabajo se ejecute en un nivel de centro de datos verificado, como Secure Cloud de RunPod.
 
 <!--en:e7ccf5d8-->
 ### Una instantánea fechada de precios
@@ -74,7 +74,7 @@ Conviene hacer dos matices. Primero, el precio de los nodos multi-GPU escala apr
 ### Costo por resultado completo
 
 <!--en:af6755f3-->
-El precio por hora es el término más visible de una suma mayor que también incluye el tiempo de configuración, el tiempo de inactividad mientras se depura, el almacenamiento que sigue facturándose tras la ejecución, el egreso de datos (en inglés, data egress) y el tiempo de ingeniería. Por tanto, una GPU más rápida y cara puede reducir el costo de un experimento *completo*. El modelo siguiente calcula cuál de tres GPU de un mercado de cómputo completa un trabajo al menor costo cuando este tarda ocho horas en la más lenta. Puede volver a ejecutarlo con sus propios supuestos:
+El precio por hora es el término más visible de una suma mayor que también incluye el tiempo de configuración, el tiempo de inactividad mientras se depura, el almacenamiento que sigue facturándose tras la ejecución, el egreso de datos (data egress) y el tiempo de ingeniería. Por tanto, una GPU más rápida y cara puede reducir el costo de un experimento *completo*. El modelo siguiente calcula cuál de tres GPU de un mercado de cómputo completa un trabajo al menor costo cuando este tarda ocho horas en la más lenta. Puede volver a ejecutarlo con sus propios supuestos:
 
 <!--en:d4185e1b-->
 Las facturas ascienden a 5.40, 8.60 y 9.92 dólares, de modo que la factura favorece a la tarjeta económica. Media hora de tiempo de ingeniería lleva los totales a 35.40, 38.60 y 39.92 dólares, mucho más próximos aunque en el mismo orden. Si la tarjeta lenta requiere una ronda de depuración adicional de media hora frente a la rápida, su total supera los 65 dólares y el orden se invierte; por ello, el número de rondas debe figurar en el modelo de costos tanto como el precio por hora. El tamaño de la carga de trabajo importa aún más: un ajuste fino con LoRA de un modelo de 7B puede tardar horas en una sola GPU de consumo, mientras que el preentrenamiento de un modelo de lenguaje pequeño puede requerir miles de horas de GPU. Estime la carga de trabajo antes de comparar pequeñas diferencias en el precio por hora.
@@ -107,7 +107,7 @@ proveedores, o con VS Code Remote SSH. Ejecute las tareas largas dentro de
 compruebe primero la máquina:
 
 <!--en:501c4493-->
-Una prueba rápida de verificación (en inglés, smoke test) —pasar un lote por el
+Una prueba rápida de verificación (smoke test) —pasar un lote por el
 modelo, escribir un checkpoint y volver a leerlo— detecta problemas que los
 indicadores de estado del proveedor pasan por alto: controladores defectuosos,
 discos llenos, montajes de solo lectura y conjuntos de datos que se transmiten

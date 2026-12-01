@@ -128,14 +128,14 @@ independientes. En sentido contrario, una matriz de $3 \times 2$ lleva el plano
 a $\mathbb{R}^3$, donde sus salidas forman un plano que pasa por el origen, una
 recta o solo el origen, según sus dos columnas. Cada capa totalmente conectada
 de una red neuronal es una transformación rectangular de este tipo, seguida de
-un desplazamiento por el sesgo (en inglés, bias) y una no linealidad.
+un desplazamiento por el sesgo (bias) y una no linealidad.
 
 <!--en:29ed95bc-->
 Para construir intuición visual, la :numref:`fig_mdl-la-map-gallery` muestra
 seis matrices de $2 \times 2$ mediante su efecto sobre el cuadrado unitario. Una
 rotación de $90^\circ$ en sentido antihorario envía $\mathbf{e}_1$ a
 $\mathbf{e}_2$ y $\mathbf{e}_2$ a $-\mathbf{e}_1$, por lo que sus columnas son
-$(0, 1)$ y $(-1, 0)$. Un cizallamiento (en inglés, shear) horizontal deja
+$(0, 1)$ y $(-1, 0)$. Un cizallamiento (shear) horizontal deja
 intacto $\mathbf{e}_1$ e inclina $\mathbf{e}_2$ hasta $(1, 1)$, desplazando
 lateralmente cada recta horizontal en proporción a su altura. Los dos últimos
 paneles son cualitativamente distintos: pierden una dimensión y aplanan todo el
@@ -291,7 +291,7 @@ vistazo las rotaciones de las reflexiones (:numref:`subsec_mdl-multiplicativity`
 
 <!--en:e42e6072-->
 En un Transformer, la autoatención compara cada consulta con cada clave en todas
-las cabezas de atención y todas las secuencias de un lote (en inglés, batch). Si
+las cabezas de atención y todas las secuencias de un lote (batch). Si
 etiquetamos el lote con $b$, la cabeza con $h$, la posición de la consulta con
 $i$, la posición de la clave con $t$ y la dimensión de características dentro de
 una cabeza con $j$, las puntuaciones de atención son
@@ -543,7 +543,7 @@ rango por columnas es a lo sumo el rango por filas, de modo que ambos deben ser 
 <!--en:a38c1a44-->
 La factorización $\mathbf{A} = \mathbf{G}\mathbf{H}$ es más que un recurso de
 demostración. Revela que toda matriz de rango $r$ hace pasar su entrada por un
-cuello de botella (en inglés, bottleneck) de anchura $r$: $\mathbf{H}$ comprime $\mathbf{x} \in \mathbb{R}^n$
+cuello de botella (bottleneck) de anchura $r$: $\mathbf{H}$ comprime $\mathbf{x} \in \mathbb{R}^n$
 en $r$ números, y $\mathbf{G}$ vuelve a expandir esos $r$ números a
 $\mathbb{R}^m$. Cuando $r$ es mucho menor que $m$ y $n$, almacenar
 $\mathbf{G}$ y $\mathbf{H}$ solo requiere $r(m + n)$ parámetros en lugar de
@@ -670,7 +670,7 @@ $\mathbf{A}$ una sola vez en matrices triangulares (una *factorización LU*, con
 aproximadamente $n^3/3$ operaciones de multiplicación y suma) y resuelve dos sistemas triangulares rápidos. Formar
 $\mathbf{A}^{-1}$ explícitamente cuesta alrededor de $n^3$ operaciones de multiplicación y suma, el triple
 de trabajo, incluso antes de multiplicar por $\mathbf{b}$. En segundo lugar, `solve` es
-*estable hacia atrás* (en inglés, backward stable): la solución calculada es la solución exacta de un sistema ligeramente
+*estable hacia atrás* (backward stable): la solución calculada es la solución exacta de un sistema ligeramente
 perturbado cuyos elementos difieren de $\mathbf{A}$ y $\mathbf{b}$ solo
 en la escala del redondeo de punto flotante. En consecuencia, su residuo
 $\|\mathbf{A}\mathbf{x} - \mathbf{b}\|$ se mantiene del orden de la precisión de
@@ -720,7 +720,7 @@ elementos.
 cuadrado unitario (de lados $\mathbf{e}_1$ y $\mathbf{e}_2$, y área $1$) al
 paralelogramo de lados $\mathbf{a}_1 = (1, -1)$ y $\mathbf{a}_2 = (2, 3)$, con
 vértices $(0, 0)$, $(1, -1)$, $(3, 2)$ y $(2, 3)$. Ese paralelogramo encaja
-exactamente dentro del cuadro delimitador (en inglés, bounding box)
+exactamente dentro del cuadro delimitador (bounding box)
 $[0, 3] \times [-1, 3]$, de área $12$. La parte sobrante del rectángulo consta
 de cuatro triángulos rectángulos de catetos $1$ y $1$, $2$ y $3$, $1$ y $1$, y
 $2$ y $3$, cuyas áreas suman $\tfrac12 + 3 + \tfrac12 + 3 = 7$. Al restarlas
@@ -943,7 +943,7 @@ cada caso.
 
 <!--en:fb686b2e-->
 Estas dos reglas son esenciales en el aprendizaje automático moderno, no solo
-en los cálculos a mano. Un flujo normalizante (en inglés, normalizing flow)
+en los cálculos a mano. Un flujo normalizante (normalizing flow)
 transforma una variable aleatoria sencilla mediante una red neuronal invertible
 y debe evaluar en cada paso el log-determinante de la matriz jacobiana de la
 red, ya que un cambio de variables divide la densidad de probabilidad por el
@@ -1185,8 +1185,7 @@ pero no dice nada sobre cuán *cerca* está de colapsar el espacio ni en qué
 direcciones. Dos ejemplos contundentes lo muestran desde extremos opuestos. En
 primer lugar, la identidad escalada $0.1\,\mathbf{I}_{400}$ tiene un
 comportamiento inmejorable, con inversa $10\,\mathbf{I}_{400}$, pero su
-determinante $10^{-400}$ es tan diminuto que sufre subdesbordamiento (en
-inglés, underflow) por debajo del menor número positivo de punto flotante en
+determinante $10^{-400}$ es tan diminuto que sufre subdesbordamiento (underflow) por debajo del menor número positivo de punto flotante en
 precisión doble. En segundo lugar, el cizallamiento extremo
 $\left(\begin{smallmatrix}1 & 10^8\\ 0 & 1\end{smallmatrix}\right)$ tiene
 determinante $1$, pero cambiar su elemento inferior izquierdo en solo $10^{-8}$

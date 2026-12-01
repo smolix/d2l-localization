@@ -2,16 +2,16 @@
 # Retropropagación
 
 <!--en:93f840b7-->
-En la :numref:`sec_mlp-implementation` entrenamos los $203{,}530$ parámetros del perceptrón multicapa (en inglés, multilayer perceptron, MLP) para Fashion-MNIST sin escribir a mano una sola derivada. La diferenciación automática calculó todos los gradientes. En la :numref:`sec_autograd` vimos el principio general. La diferenciación automática en modo inverso registra la pasada hacia adelante (en inglés, forward pass) como un grafo computacional y, a partir de la pérdida escalar, aplica la regla de la cadena en sentido inverso.
+En la :numref:`sec_mlp-implementation` entrenamos los $203{,}530$ parámetros del perceptrón multicapa (multilayer perceptron, MLP) para Fashion-MNIST sin escribir a mano una sola derivada. La diferenciación automática calculó todos los gradientes. En la :numref:`sec_autograd` vimos el principio general. La diferenciación automática en modo inverso registra la pasada hacia adelante (forward pass) como un grafo computacional y, a partir de la pérdida escalar, aplica la regla de la cadena en sentido inverso.
 
 <!--en:3c8bfbcf-->
 En esta sección veremos cómo funciona ese cálculo en los perceptrones multicapa. Para un MLP completo bastan **tres reglas locales de cálculo matricial**, una para la multiplicación de matrices, otra para la suma de sesgo con broadcasting y otra para la activación elemento a elemento. Al examinarlas podremos responder tres preguntas fundamentales de ingeniería:
 
 <!--en:6130e6f7-->
-1. ¿Cómo puede una sola pasada hacia atrás (en inglés, backward pass) calcular cientos de miles de derivadas parciales con un costo aritmético de, a lo sumo, unas $2\times$ el de una pasada hacia adelante?
+1. ¿Cómo puede una sola pasada hacia atrás (backward pass) calcular cientos de miles de derivadas parciales con un costo aritmético de, a lo sumo, unas $2\times$ el de una pasada hacia adelante?
 
 <!--en:68bc102c-->
-2. ¿Por qué el entrenamiento consume mucha más memoria de la GPU que la inferencia? ¿Por qué ese consumo crece linealmente con el tamaño del minilote (en inglés, minibatch) $n$ y con la profundidad $K$?
+2. ¿Por qué el entrenamiento consume mucha más memoria de la GPU que la inferencia? ¿Por qué ese consumo crece linealmente con el tamaño del minilote (minibatch) $n$ y con la profundidad $K$?
 
 <!--en:6ee47c78-->
 3. ¿Cómo explica la recurrencia hacia atrás que haya unidades ReLU muertas y que se produzca el desvanecimiento o la explosión del gradiente?
@@ -41,7 +41,7 @@ En este ejemplo ya se aprecian dos reglas generales. (i) Un nodo de suma transmi
 ### El grafo de un MLP
 
 <!--en:f1ab404a-->
-Consideremos ahora el MLP con una sola capa oculta (véase la :numref:`fig_forward`) para un minilote $\mathbf{X} \in \mathbb{R}^{n \times d}$. Sus parámetros son $\mathbf{W}^{(1)} \in \mathbb{R}^{d \times h}$, $\mathbf{b}^{(1)} \in \mathbb{R}^h$, $\mathbf{W}^{(2)} \in \mathbb{R}^{h \times q}$ y $\mathbf{b}^{(2)} \in \mathbb{R}^q$. Con la penalización $\ell_2$ por decaimiento de pesos (en inglés, weight decay) $s = \frac{\lambda}{2}(\|\mathbf{W}^{(1)}\|_{\textrm{F}}^2 + \|\mathbf{W}^{(2)}\|_{\textrm{F}}^2)$, la pasada hacia adelante se expresa así:
+Consideremos ahora el MLP con una sola capa oculta (véase la :numref:`fig_forward`) para un minilote $\mathbf{X} \in \mathbb{R}^{n \times d}$. Sus parámetros son $\mathbf{W}^{(1)} \in \mathbb{R}^{d \times h}$, $\mathbf{b}^{(1)} \in \mathbb{R}^h$, $\mathbf{W}^{(2)} \in \mathbb{R}^{h \times q}$ y $\mathbf{b}^{(2)} \in \mathbb{R}^q$. Con la penalización $\ell_2$ por decaimiento de pesos (weight decay) $s = \frac{\lambda}{2}(\|\mathbf{W}^{(1)}\|_{\textrm{F}}^2 + \|\mathbf{W}^{(2)}\|_{\textrm{F}}^2)$, la pasada hacia adelante se expresa así:
 
 <!--en:0d0c3a5d-->
 donde $L$ es la media de la pérdida de entropía cruzada en el minilote y $\|\mathbf{W}\|_{\textrm{F}}^2 = \sum_{r,j} w_{rj}^2$ es el cuadrado de la norma de Frobenius.
@@ -59,7 +59,7 @@ donde $L$ es la media de la pérdida de entropía cruzada en el minilote y $\|\m
 Para cualquier matriz $\mathbf{A}$, denotamos por $\partial J / \partial \mathbf{A}$ la matriz de derivadas parciales $(\partial J / \partial a_{ij})$, que tiene *exactamente la misma forma* que $\mathbf{A}$. Tres reglas locales para el producto vector-jacobiana (:numref:`subsec_mdl-layer-vjp`) bastan para calcular los gradientes en todas las capas de un MLP:
 
 <!--en:7fd937bb-->
-1. **Multiplicación de matrices ($\mathbf{A} = \mathbf{X}\mathbf{W}$ con $\mathbf{X} \in \mathbb{R}^{n \times d}, \mathbf{W} \in \mathbb{R}^{d \times h}$):** Partimos del gradiente entrante (en inglés, upstream gradient) $\mathbf{G} = \partial J / \partial \mathbf{A} \in \mathbb{R}^{n \times h}$. Como $a_{ij} = \sum_r x_{ir} w_{rj}$, la regla de la cadena da $\partial J / \partial w_{rj} = \sum_i x_{ir} g_{ij}$ y $\partial J / \partial x_{ir} = \sum_j g_{ij} w_{rj}$. En forma matricial,
+1. **Multiplicación de matrices ($\mathbf{A} = \mathbf{X}\mathbf{W}$ con $\mathbf{X} \in \mathbb{R}^{n \times d}, \mathbf{W} \in \mathbb{R}^{d \times h}$):** Partimos del gradiente entrante (upstream gradient) $\mathbf{G} = \partial J / \partial \mathbf{A} \in \mathbb{R}^{n \times h}$. Como $a_{ij} = \sum_r x_{ir} w_{rj}$, la regla de la cadena da $\partial J / \partial w_{rj} = \sum_i x_{ir} g_{ij}$ y $\partial J / \partial x_{ir} = \sum_j g_{ij} w_{rj}$. En forma matricial,
    $$
    \frac{\partial J}{\partial \mathbf{W}} = \mathbf{X}^\top \mathbf{G}, \qquad
    \frac{\partial J}{\partial \mathbf{X}} = \mathbf{G}\,\mathbf{W}^\top.

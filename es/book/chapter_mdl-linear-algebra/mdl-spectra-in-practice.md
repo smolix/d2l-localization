@@ -32,7 +32,7 @@ instancia, los valores singulares de la :numref:`sec_mdl-svd-low-rank`.
 <!--en:4ef0bfe2-->
 No todos los temas que siguen tienen el mismo peso en el aprendizaje profundo,
 y conviene saber dónde centrar la atención. Tres ideas reaparecen a lo largo
-del libro. La iteración de la potencia (en inglés, power iteration;
+del libro. La iteración de la potencia (power iteration;
 :numref:`subsec_mdl-power-iteration`) estima el mayor estiramiento de una capa
 y constituye el motor de la normalización espectral
 (:numref:`subsec_mdl-spectrum-control`). El crecimiento transitorio y los

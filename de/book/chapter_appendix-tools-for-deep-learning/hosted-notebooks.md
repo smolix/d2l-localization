@@ -8,13 +8,13 @@ Im vorigen Abschnitt haben wir die Notebooks zum Buch auf dem eigenen Rechner ei
 Bei einem geliehenen Rechner stellt sich eine Frage, die sich beim eigenen Rechner erübrigt. Was ist morgen noch da? Angenommen, Sie installieren ein Paket, laden Fashion-MNIST herunter und trainieren eine Stunde lang einen Klassifikator. Der Anbieter hat die Maschine beim Verbindungsaufbau erstellt und löscht sie, sobald die Sitzung nach längerer Inaktivität oder beim Erreichen einer Nutzungsgrenze endet. Am nächsten Morgen finden Sie das Notebook und alle Dateien wieder, die Sie auf einem dauerhaften Speicher gesichert haben. Das Paket, der Datensatz und die lokal gespeicherten Checkpoints sind verschwunden.
 
 <!--en:df108e15-->
-Die Lösung besteht darin, die Laufzeitumgebung (engl. runtime) als austauschbar zu behandeln. Ein Notebook hält dazu fest, wie sich seine Umgebung wiederherstellen lässt, und speichert alles, was erhalten bleiben muss. So läuft es auf Colab und Kaggle ebenso wie mit einem lokalen Kernel, selbst wenn der Anbieter sein Softwareabbild aktualisiert. Im Folgenden sehen wir uns an, wie die Startschaltflächen des Buchs zu den beiden Anbietern führen und worin sich deren Angebote unterscheiden. Anschließend schreiben wir Zellen, die die Umgebung auch auf einer neuen Maschine einrichten.
+Die Lösung besteht darin, die Laufzeitumgebung (runtime) als austauschbar zu behandeln. Ein Notebook hält dazu fest, wie sich seine Umgebung wiederherstellen lässt, und speichert alles, was erhalten bleiben muss. So läuft es auf Colab und Kaggle ebenso wie mit einem lokalen Kernel, selbst wenn der Anbieter sein Softwareabbild aktualisiert. Im Folgenden sehen wir uns an, wie die Startschaltflächen des Buchs zu den beiden Anbietern führen und worin sich deren Angebote unterscheiden. Anschließend schreiben wir Zellen, die die Umgebung auch auf einer neuen Maschine einrichten.
 
 <!--en:5f7e7c77-->
 ![Eine gehostete Laufzeitumgebung besteht nur vorübergehend. Notebooks, Daten und Checkpoints bleiben nur erhalten, wenn sie ausdrücklich dauerhaft gespeichert werden.](../img/tools-hosted-lifecycle.svg)
 
 <!--en:70177e12-->
-:numref:`fig_tools_hosted_lifecycle` zeigt diesen Lebenszyklus. Eine Laufzeitumgebung kann nach längerer Inaktivität anhalten, eine Sitzungsgrenze erreichen oder beim nächsten Start ein anderes Softwareabbild verwenden. Eine Einrichtungszelle (engl. setup cell) erneut auszuführen kostet wenig, wenn das Notebook alles enthält, was zum Wiederherstellen der Umgebung nötig ist. Die Notebooks zum Buch sind so aufgebaut.
+:numref:`fig_tools_hosted_lifecycle` zeigt diesen Lebenszyklus. Eine Laufzeitumgebung kann nach längerer Inaktivität anhalten, eine Sitzungsgrenze erreichen oder beim nächsten Start ein anderes Softwareabbild verwenden. Eine Einrichtungszelle (setup cell) erneut auszuführen kostet wenig, wenn das Notebook alles enthält, was zum Wiederherstellen der Umgebung nötig ist. Die Notebooks zum Buch sind so aufgebaut.
 
 <!--en:59e06a93-->
 ## Start eines Notebooks zum Buch
@@ -53,7 +53,7 @@ Das Menü zeigt, welche Hardware Sie angefordert haben. Welche Sie erhalten habe
 Die Zelle erkennt Colab am Modul `google.colab`, das Colab beim Start lädt, und Kaggle am Arbeitsverzeichnis. Auskunft über den Beschleuniger geben bei PyTorch `torch.cuda.is_available()` und `torch.cuda.get_device_properties(0)`, bei TensorFlow `tf.config.list_physical_devices("GPU")` und bei JAX `jax.devices()`. Auch wenn ein Beschleuniger gemeldet wird, reicht sein Speicher möglicherweise für Ihre Berechnung nicht aus.
 
 <!--en:c365252c-->
-Über den kostenlosen Tarif hinaus verkauft Colab *Recheneinheiten* (engl. compute units), sowohl einzeln über Pay As You Go als auch über die Abonnements Pro und Pro+. Ein Guthaben verbessert den Zugang zu Beschleunigern, garantiert aber keinen bestimmten Typ. Preise und Verbrauchsraten ändern sich. Lesen Sie deshalb die Angaben auf der Kaufseite, bevor Sie die Kosten abschätzen.
+Über den kostenlosen Tarif hinaus verkauft Colab *Recheneinheiten* (compute units), sowohl einzeln über Pay As You Go als auch über die Abonnements Pro und Pro+. Ein Guthaben verbessert den Zugang zu Beschleunigern, garantiert aber keinen bestimmten Typ. Preise und Verbrauchsraten ändern sich. Lesen Sie deshalb die Angaben auf der Kaufseite, bevor Sie die Kosten abschätzen.
 
 <!--en:581c7d5d-->
 ### Versionen der Laufzeitumgebung und die Kommandozeile
@@ -146,7 +146,7 @@ Wenn Sie den Code eines Buchabschnitts ausführen möchten, ist das direkte Öff
 Da die Laufzeitumgebung austauschbar ist, muss das Notebook seine Einrichtung selbst übernehmen. Eine gute Einrichtungszelle ist kurz, idempotent und gibt jeden Schritt ausdrücklich vor. Sie legt Versionen fest, installiert nur fehlende Pakete und enthält keine Zugangsdaten.
 
 <!--en:15461d5b-->
-Vermeiden Sie es, am Anfang eines Notebooks bedingungslos `pip install --upgrade ...` auszuführen. Damit verwerfen Sie die getestete Umgebung des Anbieters und verlangsamen jeden Start. Dasselbe Notebook kann dann heute bei der Auflösung der Abhängigkeiten andere Pakete auswählen als gestern. Installieren Sie gezielt das fehlende Paket in einer festgelegten Version. Auch bei unverändertem Notebook kann der Anbieter sein Softwareabbild austauschen. Gibt das Notebook einen kurzen Fingerabdruck der Umgebung (engl. environment fingerprint) aus, lassen sich Ergebnisse einordnen und Fehlerberichte besser auswerten:
+Vermeiden Sie es, am Anfang eines Notebooks bedingungslos `pip install --upgrade ...` auszuführen. Damit verwerfen Sie die getestete Umgebung des Anbieters und verlangsamen jeden Start. Dasselbe Notebook kann dann heute bei der Auflösung der Abhängigkeiten andere Pakete auswählen als gestern. Installieren Sie gezielt das fehlende Paket in einer festgelegten Version. Auch bei unverändertem Notebook kann der Anbieter sein Softwareabbild austauschen. Gibt das Notebook einen kurzen Fingerabdruck der Umgebung (environment fingerprint) aus, lassen sich Ergebnisse einordnen und Fehlerberichte besser auswerten:
 
 <!--en:a4385794-->
 ### Pfade und Zugangsdaten

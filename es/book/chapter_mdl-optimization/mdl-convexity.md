@@ -143,7 +143,7 @@ los elementos de $\mathbf{A}$.
 
 <!--en:44646dcb-->
 También podemos construir un conjunto convexo desde dentro hacia fuera. La
-**envolvente convexa** (en inglés, convex hull) de un conjunto $S$ es la
+**envolvente convexa** (convex hull) de un conjunto $S$ es la
 colección de todos los promedios ponderados $\sum_i \theta_i \mathbf{x}_i$ de
 puntos $\mathbf{x}_i \in S$ con $\theta_i \ge 0$ y $\sum_i \theta_i = 1$. Es un
 conjunto convexo y, de hecho, el menor conjunto convexo que contiene a $S$
@@ -171,7 +171,7 @@ sección.
 
 <!--en:e91f5187-->
 El primer criterio no necesita derivadas, por lo que se aplica con la misma
-facilidad al valor absoluto y a la pérdida de bisagra (en inglés, hinge loss)
+facilidad al valor absoluto y a la pérdida de bisagra (hinge loss)
 que a objetivos suaves. Una función $f : C \to \mathbb{R}$ definida en un
 dominio convexo $C$ es **convexa** si su gráfica queda sobre o por debajo de
 toda cuerda que une dos de sus puntos:
@@ -952,8 +952,7 @@ decir nada sobre la generalización.
 
 <!--en:df0273ff-->
 Cuando una pérdida tiene muchos minimizadores globales, sea convexa o no, el
-optimizador decide a cuál llega: posee un **sesgo implícito** (en inglés,
-implicit bias). En el aprendizaje profundo esto no es una mera curiosidad. Una
+optimizador decide a cuál llega: posee un **sesgo implícito** (implicit bias). En el aprendizaje profundo esto no es una mera curiosidad. Una
 red con más pesos que ejemplos de entrenamiento puede ajustar los datos de
 muchas maneras, todas con la misma pérdida de entrenamiento pero con
 predicciones distintas fuera de ellos, de modo que la elección entre ellas

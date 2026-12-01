@@ -2,10 +2,10 @@
 # Datenparallelität in der Praxis
 
 <!--en:0ee7f281-->
-In :numref:`sec_multi_gpu` verlangsamte unsere selbst geschriebene datenparallele Schleife LeNet auf zwei GPUs aus zwei Gründen. Ein einzelner Python-Thread startete die Kernel auf beiden GPUs nacheinander. Außerdem wartete der Allreduce auf das Ende des gesamten Rückwärtsdurchlaufs (engl. backward pass), obwohl die Gradienten der letzten Schichten schon viel früher vorlagen.
+In :numref:`sec_multi_gpu` verlangsamte unsere selbst geschriebene datenparallele Schleife LeNet auf zwei GPUs aus zwei Gründen. Ein einzelner Python-Thread startete die Kernel auf beiden GPUs nacheinander. Außerdem wartete der Allreduce auf das Ende des gesamten Rückwärtsdurchlaufs (backward pass), obwohl die Gradienten der letzten Schichten schon viel früher vorlagen.
 
 <!--en:b84b4541-->
-Werkzeuge für datenparalleles Training im Produktivbetrieb beseitigen beide Engpässe. Sie starten entweder einen Host-Prozess pro GPU oder kompilieren ein einziges Programm, das sie auf alle GPUs verteilen. Außerdem fassen sie Gradienten zu *Bündeln* (engl. buckets) zusammen. Sobald ein Bündel im Rückwärtsdurchlauf voll ist, startet sein Allreduce. Wie viel vom Gradientenaustausch lässt sich so durch Berechnung überdecken? Um das zu testen, wechseln wir von LeNet zu ResNet-18 und verwenden Fashion-MNIST-Bilder der Größe $64 \times 64$. Pro Bild fallen 2.2 Milliarden Multiplikationsadditionen an, also rund 300 Trainings-FLOPs pro Byte des 45 MB großen Gradienten. Ein Schritt mit 256 Bildern lastet eine RTX 4090 damit rund 100 ms lang aus. Anhand eines einzelnen Schritts prüfen wir, was der parallele Trainingsschritt berechnet. Wir messen die schwache und die starke Skalierung (engl. weak scaling und strong scaling) auf einer, zwei und vier GPUs und vergleichen die Ergebnisse mit unserem Kostenmodell.
+Werkzeuge für datenparalleles Training im Produktivbetrieb beseitigen beide Engpässe. Sie starten entweder einen Host-Prozess pro GPU oder kompilieren ein einziges Programm, das sie auf alle GPUs verteilen. Außerdem fassen sie Gradienten zu *Bündeln* (buckets) zusammen. Sobald ein Bündel im Rückwärtsdurchlauf voll ist, startet sein Allreduce. Wie viel vom Gradientenaustausch lässt sich so durch Berechnung überdecken? Um das zu testen, wechseln wir von LeNet zu ResNet-18 und verwenden Fashion-MNIST-Bilder der Größe $64 \times 64$. Pro Bild fallen 2.2 Milliarden Multiplikationsadditionen an, also rund 300 Trainings-FLOPs pro Byte des 45 MB großen Gradienten. Ein Schritt mit 256 Bildern lastet eine RTX 4090 damit rund 100 ms lang aus. Anhand eines einzelnen Schritts prüfen wir, was der parallele Trainingsschritt berechnet. Wir messen die schwache und die starke Skalierung (weak scaling und strong scaling) auf einer, zwei und vier GPUs und vergleichen die Ergebnisse mit unserem Kostenmodell.
 
 <!--en:607aceb6-->
 ## Datenparallelität im Produktivbetrieb
@@ -17,10 +17,10 @@ Werkzeuge für datenparalleles Training im Produktivbetrieb beseitigen beide Eng
 Jedes moderne Framework steuert $k$ GPUs nach einem von zwei Ausführungsmodellen an. Beide folgen dem Prinzip *Single Program, Multiple Data* (SPMD):
 
 <!--en:88ca6568-->
-1. **Mehrere Prozesse ($k$ Kopien + Bibliothek für kollektive Operationen):** Ein Startprogramm erzeugt $k$ unabhängige Python-Prozesse, einen pro GPU. Jeder Prozess hat einen eigenen *Rang* (engl. rank) aus $\{0, \ldots, k-1\}$ und einen eigenen CPU-Thread. Die Prozesse synchronisieren ihre Gradienten über NCCL. In jedem Prozess kann beliebiger Python-Code laufen.
+1. **Mehrere Prozesse ($k$ Kopien + Bibliothek für kollektive Operationen):** Ein Startprogramm erzeugt $k$ unabhängige Python-Prozesse, einen pro GPU. Jeder Prozess hat einen eigenen *Rang* (rank) aus $\{0, \ldots, k-1\}$ und einen eigenen CPU-Thread. Die Prozesse synchronisieren ihre Gradienten über NCCL. In jedem Prozess kann beliebiger Python-Code laufen.
 
 <!--en:491cd6bd-->
-2. **Ein Programm, das der Compiler partitioniert:** Wir schreiben einen Schritt für ein einzelnes Gerät und geben an, wie sich seine Eingaben auf ein Gerätegitter (engl. device mesh) verteilen. Der Compiler teilt die Berechnung auf, fügt die kollektiven Operationen ein und plant ihre Ausführung automatisch :cite:`Xu.Lee.Chen.ea.2021`.
+2. **Ein Programm, das der Compiler partitioniert:** Wir schreiben einen Schritt für ein einzelnes Gerät und geben an, wie sich seine Eingaben auf ein Gerätegitter (device mesh) verteilen. Der Compiler teilt die Berechnung auf, fügt die kollektiven Operationen ein und plant ihre Ausführung automatisch :cite:`Xu.Lee.Chen.ea.2021`.
 
 <!--en:ced4e3e3-->
 PyTorch verwendet mehrere Prozesse. `torchrun` startet $k$ Prozesse, und `DistributedDataParallel` (DDP) kapselt das Modell. Da ein Notebook in einem einzigen Prozess läuft, schreibt unsere Hilfsfunktion `torchrun` ein eigenständiges Skript in eine temporäre Datei. Anschließend führt sie `torchrun --standalone --nproc-per-node=k` aus und liest die JSON-Ausgabe jedes Rangs ein.

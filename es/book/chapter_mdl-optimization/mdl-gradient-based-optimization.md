@@ -2,7 +2,7 @@
 # Descenso de gradiente y curvatura
 
 <!--en:384ebabe-->
-En la práctica, la tasa de aprendizaje (en inglés, learning rate) suele elegirse
+En la práctica, la tasa de aprendizaje (learning rate) suele elegirse
 por ensayo y error: escogemos un valor, observamos la pérdida y lo reducimos si
 el entrenamiento diverge. Como cada paso avanza en sentido opuesto al gradiente
 de la pérdida, el gradiente fija la dirección y la tasa de aprendizaje determina
@@ -157,7 +157,7 @@ hessiana constante $\mathrm{diag}(1, 10)$, por lo que $L = 10$. En cambio, una
 función cuya curvatura crece sin cota carece de una constante de suavidad global:
 $\tfrac14 x^4$ tiene $f''(x) = 3x^2$, de modo que no existe ningún $L$ global
 finito. Abordaremos ese caso enseguida mediante la búsqueda lineal con retroceso
-(en inglés, backtracking line search).
+(backtracking line search).
 
 <!--en:71281cbf-->
 La suavidad convierte el plano tangente local en una cota superior global, un
@@ -273,7 +273,7 @@ $f(x, y) = \tfrac12 x^2 + \cos y$, acotada inferiormente por $-1$ y $1$-suave
 Iniciar el descenso de gradiente con $\eta = 1$ en $(1, 0)$ lleva $x$ a $0$ en
 un solo paso y nunca modifica $y$, ya que $\partial f/\partial y = -\sin y$ se
 anula en $y = 0$. El algoritmo se detiene en $(0, 0)$ con $f = 1$: un punto de
-silla (en inglés, saddle point) donde $f$ se curva hacia arriba a lo largo de $x$
+silla (saddle point) donde $f$ se curva hacia arriba a lo largo de $x$
 y hacia abajo a lo largo de $y$, lejos del verdadero valor mínimo $-1$ en
 $(0, \pi)$. El teorema sigue siendo válido porque el gradiente se anula en el
 punto de silla, pero no puede indicarnos a qué tipo de punto estacionario
@@ -295,7 +295,7 @@ no se plantea: todo punto estacionario es automáticamente un mínimo global
 Usar $\eta = 1/L$ presupone que conocemos $L$. En la práctica rara vez lo
 conocemos e incluso cuando existe un $L$ global, la curvatura local varía a lo
 largo del paisaje de la función de pérdida, lo que vuelve demasiado conservadora
-una única constante global. Una **búsqueda lineal** (en inglés, line search)
+una única constante global. Una **búsqueda lineal** (line search)
 adapta el tamaño de paso durante la ejecución. Dado un paso candidato $\eta$,
 solo lo acepta si la disminución real alcanza al menos una fracción fija
 $c \in (0, 1)$ de la disminución predicha por el modelo de primer orden: la
@@ -357,7 +357,7 @@ antemano mediante una programación (:numref:`sec_scheduler`).
 <!--en:74d2d8d9-->
 Una programación no puede reaccionar cuando el iterado entra en una región de
 alta curvatura. La salvaguarda que emplea el entrenamiento ante esto es el
-recorte de gradientes (en inglés, gradient clipping), y la función cuártica
+recorte de gradientes (gradient clipping), y la función cuártica
 muestra por qué funciona. La curvatura $f''(x) = 3x^2$ no está acotada, pero solo
 es grande donde el gradiente $f'(x) = x^3$ también lo es: $3x^2 \le 4 + |x|^3$
 para todo $x$. Una función dos veces diferenciable es **$(L_0, L_1)$-suave** si
@@ -576,7 +576,7 @@ $(\kappa-1)/(\kappa+1)$ en cada paso, no solo en promedio.
 
 <!--en:2d254bb2-->
 El límite de estabilidad sugiere una receta sencilla para las redes neuronales:
-calcular la **agudeza** (en inglés, sharpness), es decir, el mayor valor propio
+calcular la **agudeza** (sharpness), es decir, el mayor valor propio
 de la hessiana $\lambda_{\max}(\nabla^2 f)$, y fijar $\eta < 2/\lambda_{\max}$.
 En la práctica, el entrenamiento de una red neuronal no coopera, porque la
 hessiana evoluciona a lo largo de la trayectoria. Con descenso de gradiente con
@@ -648,7 +648,7 @@ que promediar los gradientes recientes cancela la oscilación. A lo largo del
 fondo plano, los gradientes consecutivos son pequeños pero siempre están
 alineados, de modo que acumularlos aumenta la velocidad. Un mecanismo sencillo
 logra ambas cosas: dotar al iterado de una velocidad con memoria. El **momentum
-de bola pesada** (en inglés, heavy-ball momentum) :cite:`Polyak.1964` sustituye
+de bola pesada** (heavy-ball momentum) :cite:`Polyak.1964` sustituye
 el paso de gradiente estándar por
 
 <!--en:c166b355-->
@@ -795,8 +795,7 @@ local y en el éxito empírico más que en un teorema de convergencia global.
 
 <!--en:80323b27-->
 Una pequeña modificación recupera una garantía global: evaluar el gradiente no en
-la posición actual $\mathbf{x}_k$, sino en el punto adelantado (en inglés,
-look-ahead) $\mathbf{x}_k + \beta\,\mathbf{v}_k$ al que está a punto de
+la posición actual $\mathbf{x}_k$, sino en el punto adelantado (look-ahead) $\mathbf{x}_k + \beta\,\mathbf{v}_k$ al que está a punto de
 llevarnos el momentum. El **gradiente acelerado de Nesterov**
 :cite:`Nesterov.1983` se actualiza mediante
 

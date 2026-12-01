@@ -23,7 +23,7 @@ En el paralelismo de datos estándar, las $k$ GPU conservan copias idénticas de
 * La **etapa 2 de ZeRO** reparte también los gradientes ($4 + 12/k$ bytes por parámetro). En cuanto se completa un grupo de gradientes durante la pasada hacia atrás, las GPU le aplican reduce-scatter y cada GPU libera la fracción $1 - 1/k$ de los gradientes que corresponde a las demás. Tampoco en esta etapa se transfiere ningún byte adicional respecto al paralelismo de datos.
 
 <!--en:146dff2a-->
-* La **etapa 3 de ZeRO**, o *paralelismo de datos con fragmentación completa* (en inglés, fully sharded data parallelism, FSDP) :cite:`Zhao.Gu.Varma.ea.2023`, reparte también los pesos ($16/k$ bytes por parámetro). Antes de ejecutar un bloque en la pasada hacia adelante o hacia atrás, una operación all-gather reúne todos sus pesos. En cuanto termina el bloque, cada GPU libera los fragmentos de pesos que corresponden a las demás. Al terminar la pasada hacia atrás del bloque, las GPU aplican también reduce-scatter a sus gradientes (véase la :numref:`fig_fsdp_lifecycle`).
+* La **etapa 3 de ZeRO**, o *paralelismo de datos con fragmentación completa* (fully sharded data parallelism, FSDP) :cite:`Zhao.Gu.Varma.ea.2023`, reparte también los pesos ($16/k$ bytes por parámetro). Antes de ejecutar un bloque en la pasada hacia adelante o hacia atrás, una operación all-gather reúne todos sus pesos. En cuanto termina el bloque, cada GPU libera los fragmentos de pesos que corresponden a las demás. Al terminar la pasada hacia atrás del bloque, las GPU aplican también reduce-scatter a sus gradientes (véase la :numref:`fig_fsdp_lifecycle`).
 
 <!--en:d07e7ede-->
 :Estado de entrenamiento por GPU al final de la pasada hacia atrás con Adam en fp32 para $k$ GPU y, en el caso del GPT de 36 bloques y 1920 millones de parámetros, para $k = 2$.
@@ -74,7 +74,7 @@ En cada paso, FSDP ejecuta dos operaciones all-gather (una en la pasada hacia ad
 ## Memoria y comunicación
 
 <!--en:4706d640-->
-Estimemos el pico de memoria y la duración de un paso del GPT de 36 bloques con FSDP en $k = 2$ GPU. Usamos 2 secuencias de 1024 tokens por GPU y aplicamos el guardado selectivo de activaciones (en inglés, activation checkpointing) por bloque (véase la :numref:`subsec_mp-checkpointing`).
+Estimemos el pico de memoria y la duración de un paso del GPT de 36 bloques con FSDP en $k = 2$ GPU. Usamos 2 secuencias de 1024 tokens por GPU y aplicamos el guardado selectivo de activaciones (activation checkpointing) por bloque (véase la :numref:`subsec_mp-checkpointing`).
 
 <!--en:3b593ca0-->
 * **Memoria:** El estado de entrenamiento particionado ocupa $16N/2 = 14.3$ GiB por GPU. Las activaciones guardadas ocupan aproximadamente 1 MiB/token (unos 2 GiB para 2048 tokens). A eso se suman los pesos reunidos de uno o dos bloques a la vez (unos 0.2 GB por bloque). El pico de memoria por GPU no supera **unos 17 GiB**, por debajo de los 24 GiB disponibles.
@@ -135,7 +135,7 @@ Por último, mostramos el pico de memoria medido por GPU, la mediana de las dura
 El modelo de 36 bloques cabe entre las dos GPU, con un pico de unos 16 GiB por GPU, por debajo de la cota de 17 GiB. Cada paso dura unos 5.5 s y la GPU 0 dedica más del 90 % de ese tiempo a los kernels de comunicación de NCCL. La diferencia respecto a la estimación teórica de 5 s no supera una sexta parte de ese valor. Con NVLink 5 (900 GB/s en cada sentido), transferir los mismos 11.5 GB mediante operaciones colectivas tarda solo unos 13 ms, menos de una trigésima parte de los 0.4 s de cálculo.
 
 <!--en:57aba994-->
-Esta comparación también muestra *cuándo* conviene repartir el estado de entrenamiento. Si el estado cabe en una sola GPU junto con un microlote (en inglés, micro-batch) de tamaño razonable, como ocurre con el GPT de 18 bloques, el modelo se entrena mucho más rápido con paralelismo de datos y acumulación de gradientes que con FSDP sobre PCIe. En el primer caso, las GPU se comunican una sola vez por paso global. Con FSDP vuelven a reunir los pesos dos veces por microlote.
+Esta comparación también muestra *cuándo* conviene repartir el estado de entrenamiento. Si el estado cabe en una sola GPU junto con un microlote (micro-batch) de tamaño razonable, como ocurre con el GPT de 18 bloques, el modelo se entrena mucho más rápido con paralelismo de datos y acumulación de gradientes que con FSDP sobre PCIe. En el primer caso, las GPU se comunican una sola vez por paso global. Con FSDP vuelven a reunir los pesos dos veces por microlote.
 
 <!--en:30ac03ff-->
 ## Resumen

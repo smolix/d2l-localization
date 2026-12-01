@@ -2,7 +2,7 @@
 # Implementación
 
 <!--en:ac1d7b3f-->
-En la :numref:`sec_mlp` diseñamos a mano los pesos de una red de dos unidades ReLU para resolver XOR. Usemos ahora SGD con minilotes (en inglés, minibatch SGD) para que la red aprenda características ocultas directamente de las imágenes de Fashion-MNIST. Al insertar una sola capa oculta de $h = 256$ unidades ReLU entre los $d = 784$ píxeles de entrada y los $q = 10$ logits de clase, multiplicamos por 26 tanto el número de parámetros como el de operaciones de punto flotante por imagen ($203{,}530$ parámetros frente a $7{,}850$ en la regresión softmax).
+En la :numref:`sec_mlp` diseñamos a mano los pesos de una red de dos unidades ReLU para resolver XOR. Usemos ahora SGD con minilotes (minibatch SGD) para que la red aprenda características ocultas directamente de las imágenes de Fashion-MNIST. Al insertar una sola capa oculta de $h = 256$ unidades ReLU entre los $d = 784$ píxeles de entrada y los $q = 10$ logits de clase, multiplicamos por 26 tanto el número de parámetros como el de operaciones de punto flotante por imagen ($203{,}530$ parámetros frente a $7{,}850$ en la regresión softmax).
 
 <!--en:880fe95e-->
 En esta sección implementamos el MLP de dos capas de dos maneras: desde cero (`MLPScratch`) y de forma concisa (`MLP`) con los contenedores `Sequential` de los frameworks. Antes de entrenar la red, hacemos tres comprobaciones básicas rápidas. Después comparamos su curva de aprendizaje y su tiempo por época en la GPU con los de la regresión softmax. Por último, examinamos los patrones de pesos que las unidades ocultas aprenden en $\mathbf{W}^{(1)}$.
@@ -50,7 +50,7 @@ Antes de iniciar una ejecución de entrenamiento larga, pasamos una rebanada de 
 ### Entrenamiento
 
 <!--en:b7ccf386-->
-Ahora entrenamos `MLPScratch` durante $30$ épocas con Fashion-MNIST. Usamos un tamaño de minilote de $256$ y una tasa de aprendizaje (en inglés, learning rate) de $\eta = 0.1$. Pasamos `num_gpus=1` para que `Trainer` use una GPU si hay alguna disponible:
+Ahora entrenamos `MLPScratch` durante $30$ épocas con Fashion-MNIST. Usamos un tamaño de minilote de $256$ y una tasa de aprendizaje (learning rate) de $\eta = 0.1$. Pasamos `num_gpus=1` para que `Trainer` use una GPU si hay alguna disponible:
 
 <!--en:d52bb9d8-->
 ## Implementación concisa
@@ -65,7 +65,7 @@ Con el contenedor `Sequential` de cada framework y sus capas lineales y ReLU int
 ### Exactitud
 
 <!--en:607f56cb-->
-Entrenemos la implementación concisa `MLP` y `d2l.SoftmaxRegression` durante $30$ épocas con la misma configuración. Para cada modelo, guardamos el tiempo medio transcurrido por época en `seconds` y la evolución de la exactitud de validación (en inglés, validation accuracy) en `curves`:
+Entrenemos la implementación concisa `MLP` y `d2l.SoftmaxRegression` durante $30$ épocas con la misma configuración. Para cada modelo, guardamos el tiempo medio transcurrido por época en `seconds` y la evolución de la exactitud de validación (validation accuracy) en `curves`:
 
 <!--en:b53d9f1c-->
 Trazamos las tres curvas de exactitud de validación que guardamos en `curves`, desde la época 1 hasta la 30. Así comparamos directamente las dos implementaciones del MLP (desde cero y concisa) con el modelo lineal de referencia, la regresión softmax:
@@ -122,7 +122,7 @@ En el hardware moderno, especialmente en una GPU, ambos modelos tardan casi lo m
 ## Resumen
 
 <!--en:29b0ad35-->
-Antes de iniciar el entrenamiento, basta con una pasada hacia adelante con un pequeño lote (en inglés, batch) para comprobar las formas de los tensores intermedios y del tensor de salida. En esa misma pasada comprobamos que la pérdida de entropía cruzada inicial está cerca de $\log q \approx 2.30$ y que se activa aproximadamente la mitad de las unidades ReLU de la capa oculta. En Fashion-MNIST, añadir una capa oculta de 256 unidades ReLU eleva la exactitud de validación del $\sim 84\%$ al $\sim 87\%$. Así, la tasa de error disminuye en casi una quinta parte y el tiempo transcurrido por época en la GPU apenas cambia respecto al de la regresión softmax. En lugar de formar plantillas borrosas de prendas completas, las unidades ocultas aprenden patrones de contraste que asignan pesos de signos opuestos a regiones vecinas. La capa de salida combina esos patrones.
+Antes de iniciar el entrenamiento, basta con una pasada hacia adelante con un pequeño lote (batch) para comprobar las formas de los tensores intermedios y del tensor de salida. En esa misma pasada comprobamos que la pérdida de entropía cruzada inicial está cerca de $\log q \approx 2.30$ y que se activa aproximadamente la mitad de las unidades ReLU de la capa oculta. En Fashion-MNIST, añadir una capa oculta de 256 unidades ReLU eleva la exactitud de validación del $\sim 84\%$ al $\sim 87\%$. Así, la tasa de error disminuye en casi una quinta parte y el tiempo transcurrido por época en la GPU apenas cambia respecto al de la regresión softmax. En lugar de formar plantillas borrosas de prendas completas, las unidades ocultas aprenden patrones de contraste que asignan pesos de signos opuestos a regiones vecinas. La capa de salida combina esos patrones.
 
 <!--en:2294243a-->
 ## Ejercicios

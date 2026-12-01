@@ -75,7 +75,7 @@ Kodierung, kodieren, dekodieren (but Encoder, Decoder, Code); Perzeptron; Gauß.
 | Abbreviations | In body text write them out: zum Beispiel, das heißt, unter anderem, beziehungsweise, und so weiter. Abbreviations (z. B., d. h., u. a., bzw., usw., ca., vgl., Mio., Mrd.) only inside parentheses, captions, slides and tables, with a space inside multi-part ones. "i.e." → das heißt; "e.g." → zum Beispiel; "cf." → vgl.; "etc." → usw.; "et al." stays. | ✗ z.B., d.h. ✓ (z. B. Adam) |
 | Spaces | Type ordinary spaces in `z. B.`, `24 GiB`, `10 000`; the German build turns them into no-break spaces. Do not type no-break or narrow spaces or soft hyphens yourself (TRANSLATING.md §8, no invisible characters). No space before `%` (§4). | ✓ `z. B.`, `24 GiB`, `92.3%` ✗ `92.3 %` |
 | Apostrophe | No genitive apostrophe (✗ Adam's Lernrate ✓ die Lernrate von Adam); no plural apostrophe (✗ GPU's ✓ GPUs). | |
-| Emphasis | Keep `*…*` and `**…**` on the corresponding word(s), around the whole inflected word; add none. The English gloss stays outside the markers. | "*regression* predicts …" → *Regression* sagt … vorher ; `*Überanpassung* (engl. overfitting)` |
+| Emphasis | Keep `*…*` and `**…**` on the corresponding word(s), around the whole inflected word; add none. The English gloss stays outside the markers. | "*regression* predicts …" → *Regression* sagt … vorher ; `*Überanpassung* (overfitting)` |
 | Headline case | German has no title case: capitalise the first word and nouns only. | "The Model and the Loss" → Das Modell und der Verlust |
 
 **References.** The German build prints the prefix: Kapitel 3, Abschnitt 5.1,
@@ -250,20 +250,23 @@ established. Never an English participle (✗ gefinetunt, ✗ gepoolt, ✗ gesam
 ### 3.6 The English term in parentheses
 
 Add the English once per page (one numbered section of the book), at the first
-occurrence of a key term in body text, as `(engl. …)`, lower case as in the
-glossary, outside the emphasis markers. Check the English page in CONTEXT: if
-an earlier unit of the page introduced the term, do not repeat it.
+occurrence of a key term in body text, as the bare English in parentheses,
+`(…)`, lower case as in the glossary, outside the emphasis markers. No label:
+write *Überanpassung* (overfitting), never *Überanpassung* (engl. overfitting);
+the reader sees that the word is English **[ruled 2026-12-01]**. Where the term
+already stands in a parenthesis, a semicolon separates the gloss:
+(*Kalibrierung*; calibration). Check the English page in CONTEXT: if an earlier
+unit of the page introduced the term, do not repeat it.
 
-- Gloss German terms whose English differs: *Überanpassung* (engl.
-  overfitting), *Faltung* (engl. convolution), *Strategie* (engl. policy),
-  *Verlustfunktion* (engl. loss function).
+- Gloss German terms whose English differs: *Überanpassung* (overfitting),
+  *Faltung* (convolution), *Strategie* (policy), *Verlustfunktion* (loss
+  function).
 - Do not gloss loans (Dropout, Token), cognates a reader recognises
   (Regularisierung, Gradient, Tensor, Matrix), or school vocabulary (Ableitung,
   Wahrscheinlichkeit, Mittelwert).
-- With an acronym: *stochastischer Gradientenabstieg* (engl. stochastic
-  gradient descent, SGD), *konvolutionäres neuronales Netz* (engl.
-  convolutional neural network, CNN); afterwards write what the English writes
-  (SGD, CNN).
+- With an acronym: *stochastischer Gradientenabstieg* (stochastic gradient
+  descent, SGD), *konvolutionäres neuronales Netz* (convolutional neural
+  network, CNN); afterwards write what the English writes (SGD, CNN).
 - Never in headings, captions, slides, exercises or table cells.
 
 Reason: readers go on to English papers, documentation and code; once per page
@@ -575,7 +578,7 @@ in the section named.
     Abbildung 4, Abschnitt 5.1; translators write no prefix and no article (§2).
 18. **Abbreviations:** written out in body text; z. B., d. h. only in
     parentheses, captions, slides and tables (§2).
-19. **English gloss:** `(engl. …)` once per page, only for German terms whose
+19. **English gloss:** the bare English in parentheses, `(…)`, no "engl." label (ruled 2026-12-01), once per page, only for German terms whose
     English differs (§3.6).
 20. **Follow-up the same day:** *das Netz* for every network or net, including
     the convolutional family (konvolutionäres neuronales Netz); *Kern* stays in
@@ -628,7 +631,7 @@ the glossary and the lexicon (de/decisions.md).
   form" → jordansche Normalform.
 - **A translated named result keeps its English name as gloss at first
   mention** (§3.6): "law of the unconscious statistician" → Transformationssatz
-  für Erwartungswerte (engl. law of the unconscious statistician).
+  für Erwartungswerte (law of the unconscious statistician).
 
 ### 11.3 Loans, acronyms and compounds
 

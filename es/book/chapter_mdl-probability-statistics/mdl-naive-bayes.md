@@ -20,7 +20,7 @@ implica asignar una probabilidad a cada imagen posible. Incluso si
 simplificamos cada píxel a un solo bit (con tinta o en blanco), hay muchas
 más imágenes posibles de $28\times28$ que átomos en el universo observable,
 mientras que solo disponemos de 60 000 imágenes de entrenamiento. El
-clasificador de *Bayes ingenuo* (en inglés, naive Bayes) sortea este
+clasificador de *Bayes ingenuo* (naive Bayes) sortea este
 obstáculo con un único supuesto audaz: una vez conocida la clase, las
 características no aportan información unas sobre otras.
 
@@ -228,8 +228,7 @@ característica se cuente dos veces.
 La regla de Bayes ingenuo requiere la probabilidad a priori de la clase y una
 probabilidad por cada clase y característica. ¿De dónde provienen estas
 estimaciones y cómo puede una computadora evaluar un producto de 785
-probabilidades sin que se pierdan por subdesbordamiento numérico (en inglés,
-underflow)?
+probabilidades sin que se pierdan por subdesbordamiento numérico (underflow)?
 
 <!--en:4b6feeb1-->
 ### Máxima verosimilitud y suavizado
@@ -267,7 +266,7 @@ normal con total certeza. Más adelante comprobaremos con qué frecuencia un
 píxel de Fashion-MNIST nunca aparece entintado en una clase dada.
 
 <!--en:8a6cb7da-->
-El remedio estándar es el *suavizado de Laplace* (en inglés, Laplace
+El remedio estándar es el *suavizado de Laplace* (Laplace
 smoothing) :cite:`Laplace.1814`: añadir un ejemplo imaginario con la
 característica activa y otro con ella inactiva, lo que da
 
@@ -337,7 +336,7 @@ los términos que multiplican a $x_i$ y los que no lo hacen obtenemos
 
 <!--en:2a520fa6-->
 Cada píxel entintado suma $w_{iy}$, el logaritmo del cociente de probabilidades
-(en inglés, log-odds) de que el píxel $i$ tenga tinta en la clase $y$, y el término
+(log-odds) de que el píxel $i$ tenga tinta en la clase $y$, y el término
 constante $b_y$ es la puntuación de una imagen completamente en blanco. Como
 cada puntuación de clase es afín en $\mathbf x$, la frontera de decisión entre
 dos clases cualesquiera, donde sus puntuaciones empatan, es un hiperplano
@@ -617,7 +616,7 @@ Las puntuaciones de clase hacen más que ordenar las diez clases. Al exponenciar
 Cada predicción viene acompañada, por tanto, de una confianza declarada: la mayor de esas probabilidades a posteriori. Como en la :numref:`sec_classification`, un clasificador está *calibrado* cuando sus confianzas declaradas coinciden con las frecuencias empíricas: entre todas las predicciones hechas con confianza $c$, una fracción $c$ debería ser realmente correcta. Para evaluar la calibración, agrupamos las imágenes de prueba en intervalos de confianza predicha y comparamos la confianza media declarada con la exactitud real en cada intervalo.
 
 <!--en:e374e2c6-->
-El *error de calibración esperado* (en inglés, expected calibration error, ECE) condensa esta tabla en un solo número: el promedio ponderado de la brecha entre la confianza declarada y la exactitud alcanzada en cada intervalo, ponderado por la fracción de imágenes de prueba en ese intervalo. A continuación calculamos la función softmax en su forma numéricamente estable restando primero la puntuación más alta (:numref:`subsec_mdl-stable-softmax`), e imprimimos también la brecha mediana entre la primera y la segunda puntuación de clase más altas.
+El *error de calibración esperado* (expected calibration error, ECE) condensa esta tabla en un solo número: el promedio ponderado de la brecha entre la confianza declarada y la exactitud alcanzada en cada intervalo, ponderado por la fracción de imágenes de prueba en ese intervalo. A continuación calculamos la función softmax en su forma numéricamente estable restando primero la puntuación más alta (:numref:`subsec_mdl-stable-softmax`), e imprimimos también la brecha mediana entre la primera y la segunda puntuación de clase más altas.
 
 <!--en:30976603-->
 El resultado llama la atención: en promedio, el modelo declara un 99 % de confianza cuando solo acierta el 71 % de sus predicciones. Aproximadamente el 92 % de todas las imágenes de prueba cae en el intervalo superior, donde el modelo declara certeza hasta la tercera cifra decimal pero solo acierta alrededor del 73 % de las veces. En los tres intervalos inferiores, declara entre un 73 % y un 99.6 % de confianza mientras alcanza apenas entre un 35 % y un 42 % de exactitud. Como todos los intervalos presentan exceso de confianza, el error de calibración esperado coincide con la diferencia entre la confianza media y la exactitud, alrededor de 0.29, frente a menos de 0.03 para la regresión softmax en la :numref:`sec_classification`. La ordenación de las confianzas aún contiene señal útil, ya que la exactitud crece de un intervalo a otro, pero las probabilidades declaradas no se pueden tomar al pie de la letra.
@@ -638,7 +637,7 @@ Conviene no exagerar hasta qué punto queda a salvo la ordenación: el argumento
 En Fashion-MNIST, los 784 píxeles no son copias literales unos de otros, pero amplios parches de ellos están estrechamente correlacionados. Los dos píxeles del dobladillo se comportaron casi como una misma característica contada dos veces, y decenas de esas regiones correlacionadas se acumulan hasta crear una brecha mediana de unos 60 nats entre la primera y la segunda puntuación de clase más altas. Como $e^{-60}\approx10^{-26}$, la función softmax convierte una brecha de 60 nats en una confianza declarada de $1.000$. El hecho de que Bayes ingenuo siga ordenando las clases de forma útil pese a un exceso de confianza extremo es una propiedad clásica del modelo :cite:`Domingos.Pazzani.1997`. Aun así, la ordenación no sale del todo indemne: los parches correlacionados varían de tamaño, por lo que una región amplia de píxeles redundantes puede imponerse fácilmente a una región menor que aporta información independiente. Este desequilibrio ofrece una explicación plausible de los doce puntos porcentuales perdidos frente a la regresión softmax, que puede reducir el peso de los píxeles que solo repiten a sus vecinos, aunque nuestro experimento por sí solo no aísla ese mecanismo.
 
 <!--en:50b9c716-->
-El exceso de confianza tiene una corrección a posteriori notablemente sencilla, que aquí solo nombramos. El escalado por temperatura (en inglés, temperature scaling; :numref:`sec_classification`) divide todas las puntuaciones de clase por un único escalar $T$ ajustado sobre datos de validación reservados, sin alterar en absoluto la ordenación de las clases; para $k$ copias idénticas y probabilidades a priori iguales, fijar $T=k$ recupera la distribución a posteriori exacta. El ejercicio :exref:`ex_mdl-naive-bayes-temperature-scaling` ajusta $T$ para nuestro modelo por recuento. El exceso de confianza tampoco es exclusivo de Bayes ingenuo: las redes neuronales profundas pueden padecer el mismo sesgo, aunque por lo general en menor grado y según su arquitectura y su receta de entrenamiento :cite:`Guo.Pleiss.Sun.Weinberger.2017`, de modo que comprobar la fiabilidad es una buena práctica para cualquier clasificador cuyas probabilidades vayan a guiar decisiones.
+El exceso de confianza tiene una corrección a posteriori notablemente sencilla, que aquí solo nombramos. El escalado por temperatura (temperature scaling; :numref:`sec_classification`) divide todas las puntuaciones de clase por un único escalar $T$ ajustado sobre datos de validación reservados, sin alterar en absoluto la ordenación de las clases; para $k$ copias idénticas y probabilidades a priori iguales, fijar $T=k$ recupera la distribución a posteriori exacta. El ejercicio :exref:`ex_mdl-naive-bayes-temperature-scaling` ajusta $T$ para nuestro modelo por recuento. El exceso de confianza tampoco es exclusivo de Bayes ingenuo: las redes neuronales profundas pueden padecer el mismo sesgo, aunque por lo general en menor grado y según su arquitectura y su receta de entrenamiento :cite:`Guo.Pleiss.Sun.Weinberger.2017`, de modo que comprobar la fiabilidad es una buena práctica para cualquier clasificador cuyas probabilidades vayan a guiar decisiones.
 
 <!--en:9d34a5aa-->
 Queda abierta una pregunta natural. Con 6000 imágenes por clase, el ajuste discriminativo ganó con holgura. Con muy pocos ejemplos de entrenamiento, sin embargo, el orden suele invertirse: :citet:`Ng.Jordan.2002` demostraron que los parámetros de Bayes ingenuo convergen tras un número de ejemplos logarítmico en la dimensión $d$, mientras que la regresión logística puede requerir un número lineal en $d$. El ejercicio :exref:`ex_mdl-naive-bayes-generative-vs-discriminative` explora este cruce en suéteres y abrigos.

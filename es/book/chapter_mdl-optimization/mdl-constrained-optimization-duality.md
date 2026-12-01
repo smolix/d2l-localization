@@ -2,7 +2,7 @@
 # Optimización con restricciones
 
 <!--en:0e94fa30-->
-Hasta ahora, cada parámetro que optimizamos podía tomar cualquier valor real, por lo que encontrar un mínimo consistía en buscar un punto donde se anulara el gradiente. Muchas magnitudes en aprendizaje profundo no tienen esa libertad. Los pesos de atención deben ser no negativos y sumar uno, el recorte de gradientes (en inglés, gradient clipping) limita la norma de una actualización a un umbral, un presupuesto de norma restringe el tamaño de un vector de pesos y una máquina de vectores de soporte exige que todo margen de entrenamiento sea al menos uno. Cuando las variables deben permanecer dentro de una región factible, el gradiente rara vez se anula en el óptimo y el criterio del gradiente nulo de las secciones anteriores deja de funcionar. ¿Cómo reconocemos un punto óptimo bajo restricciones y cómo lo calculamos?
+Hasta ahora, cada parámetro que optimizamos podía tomar cualquier valor real, por lo que encontrar un mínimo consistía en buscar un punto donde se anulara el gradiente. Muchas magnitudes en aprendizaje profundo no tienen esa libertad. Los pesos de atención deben ser no negativos y sumar uno, el recorte de gradientes (gradient clipping) limita la norma de una actualización a un umbral, un presupuesto de norma restringe el tamaño de un vector de pesos y una máquina de vectores de soporte exige que todo margen de entrenamiento sea al menos uno. Cuando las variables deben permanecer dentro de una región factible, el gradiente rara vez se anula en el óptimo y el criterio del gradiente nulo de las secciones anteriores deja de funcionar. ¿Cómo reconocemos un punto óptimo bajo restricciones y cómo lo calculamos?
 
 <!--en:40c9fac7-->
 El recorte de gradientes ofrece el ejemplo concreto más sencillo. Supongamos que queremos recortar el vector $\mathbf{y} = (3, 4)$ para que su norma sea como máximo $1$. Un cambio de escala a longitud unitaria devuelve $(0.6, 0.8)$, que es el punto del disco unitario más cercano a $\mathbf{y}$. En otras palabras, $(0.6, 0.8)$ minimiza la distancia al cuadrado $f(\mathbf{x}) = \tfrac12\|\mathbf{x} - \mathbf{y}\|^2$ sobre el disco $\|\mathbf{x}\| \le 1$, y alcanza el valor óptimo $f = 8$. Sin embargo, allí el gradiente es $(-2.4, -3.2)$, lejos de cero. Lo que hace que $(0.6, 0.8)$ sea óptimo es que ninguna dirección *permitida* reduce $f$: todo desplazamiento que mantiene $\|\mathbf{x}\| \le 1$ o bien aumenta $f$, o bien lo deja inalterado a primer orden. Para abordar problemas como este necesitamos tanto un sustituto para la condición de gradiente nulo como un sustituto para el descenso de gradiente ordinario, que por sí solo se saldría directamente de la región factible.
@@ -11,7 +11,7 @@ El recorte de gradientes ofrece el ejemplo concreto más sencillo. Supongamos qu
 El sustituto de «el gradiente es cero» introduce un escalar por cada restricción, denominado su *multiplicador*, que mide con qué intensidad presiona el óptimo contra esa restricción. En $(0.6, 0.8)$, la frontera empuja en sentido contrario con intensidad $4$ a lo largo de la normal exterior, de modo que $(-2.4, -3.2) + 4\,(0.6, 0.8) = \mathbf{0}$. Los multiplicadores proporcionan las condiciones de optimalidad de primer orden: la condición de Lagrange para restricciones de igualdad y las condiciones de Karush-Kuhn-Tucker (KKT) para desigualdades. Por su parte, la proyección que llevó $(3, 4)$ a $(0.6, 0.8)$ sugiere un algoritmo directo: dar un paso ordinario de gradiente y proyectar después sobre el punto factible más cercano. Cuando una frontera rígida se reemplaza por una penalización con vértice, como la penalización de valor absoluto que el lasso impone a cada peso, la proyección se generaliza a un *paso proximal*, que lleva los pesos pequeños a ceros exactos. A lo largo de toda la sección, la convexidad (:numref:`sec_mdl-convexity`) es lo que convierte estas condiciones en garantías de optimalidad global y asegura que los algoritmos converjan.
 
 <!--en:c13c2743-->
-Tres ideas articulan la sección: las condiciones KKT y su suficiencia para problemas convexos, la desigualdad del ángulo obtuso que caracteriza a una proyección y la umbralización suave (en inglés, soft-thresholding).
+Tres ideas articulan la sección: las condiciones KKT y su suficiencia para problemas convexos, la desigualdad del ángulo obtuso que caracteriza a una proyección y la umbralización suave (soft-thresholding).
 
 <!--en:44420906-->
 ## Restricciones de igualdad y multiplicadores de Lagrange
@@ -41,7 +41,7 @@ En palabras, el gradiente de la función objetivo queda equilibrado por un múlt
 Al comprobar el punto de tangencia $(0.6, 0.8)$ en la :numref:`fig_mdl-opt-lagrange-tangency`, obtenemos $\nabla f = \mathbf{x} - \mathbf{y} = (-2.4, -3.2)$ y $\nabla h = \mathbf{x} = (0.6, 0.8)$. Los dos vectores son efectivamente paralelos, con $\nabla f = -4\,\nabla h$, lo que da $\nu^\star = 4$.
 
 <!--en:45f64196-->
-El supuesto $\nabla h(\mathbf{x}^\star) \neq \mathbf{0}$ es el primer ejemplo de una **calificación de restricciones** (en inglés, constraint qualification), y resulta esencial, no un mero tecnicismo. Consideremos la minimización de $f(\mathbf{x}) = x_1$ sujeta a $h(\mathbf{x}) = x_1^2 + x_2^2 = 0$. La región factible consta del único punto $\mathbf{0}$, que es automáticamente el mínimo. Sin embargo, $\nabla f(\mathbf{0}) = (1, 0)$ mientras que $\nabla h(\mathbf{0}) = \mathbf{0}$, de modo que ningún multiplicador $\nu^\star$ puede satisfacer la :eqref:`eq_mdl-opt-lagrange-condition`. Como la región factible se ha reducido a un único punto sin direcciones tangentes, el argumento de tangencia no tiene de dónde sujetarse.
+El supuesto $\nabla h(\mathbf{x}^\star) \neq \mathbf{0}$ es el primer ejemplo de una **calificación de restricciones** (constraint qualification), y resulta esencial, no un mero tecnicismo. Consideremos la minimización de $f(\mathbf{x}) = x_1$ sujeta a $h(\mathbf{x}) = x_1^2 + x_2^2 = 0$. La región factible consta del único punto $\mathbf{0}$, que es automáticamente el mínimo. Sin embargo, $\nabla f(\mathbf{0}) = (1, 0)$ mientras que $\nabla h(\mathbf{0}) = \mathbf{0}$, de modo que ningún multiplicador $\nu^\star$ puede satisfacer la :eqref:`eq_mdl-opt-lagrange-condition`. Como la región factible se ha reducido a un único punto sin direcciones tangentes, el argumento de tangencia no tiene de dónde sujetarse.
 
 <!--en:9cb507a0-->
 ### El lagrangiano
@@ -179,7 +179,7 @@ multiplicadores que satisfacen las cuatro **condiciones de Karush-Kuhn-Tucker
 Ya vimos las tres primeras condiciones en los ejemplos anteriores: un equilibrio
 de gradientes, el cumplimiento de las propias restricciones y la restricción de
 signo unilateral sobre los multiplicadores de desigualdad. La cuarta, la
-**holgura complementaria** (en inglés, complementary slackness), establece que
+**holgura complementaria** (complementary slackness), establece que
 para cada $i$ al menos uno entre $\lambda_i^\star$ y $g_i(\mathbf{x}^\star)$
 debe anularse. En consecuencia, toda restricción inactiva
 ($g_i(\mathbf{x}^\star) < 0$) recibe automáticamente $\lambda_i^\star = 0$ y
@@ -223,7 +223,7 @@ un mínimo local satisfaga las condiciones KKT? Segundo, ¿cuándo está
 Para la primera pregunta, la respuesta es análoga al caso con igualdades: un
 mínimo debe satisfacer las condiciones KKT siempre que se cumpla una
 calificación de restricciones. La condición general más habitual es la
-*calificación de restricciones por independencia lineal* (en inglés, linear
+*calificación de restricciones por independencia lineal* (linear
 independence constraint qualification, LICQ). Supongamos que $\mathbf{x}^\star$
 es un mínimo local del problema de la :eqref:`eq_mdl-opt-standard-problem` con
 $f$, $g_i$ y $h_j$ continuamente diferenciables. Si los gradientes de todas las
@@ -417,7 +417,7 @@ puede ser discontinua y multivaluada.
 ### Descenso de gradiente proyectado
 
 <!--en:6b02b539-->
-El **descenso de gradiente proyectado** (en inglés, projected gradient descent,
+El **descenso de gradiente proyectado** (projected gradient descent,
 PGD) convierte la proyección en un método iterativo al proyectar después de cada
 paso de gradiente:
 
@@ -563,7 +563,7 @@ Dado un vector de puntuaciones reales $\mathbf{y}$, ¿cómo encontramos el punto
 más cercano en $\Delta$? El problema
 
 <!--en:e2a099d1-->
-es un pequeño **programa cuadrático** (en inglés, quadratic program, QP), es
+es un pequeño **programa cuadrático** (quadratic program, QP), es
 decir, un objetivo cuadrático convexo sujeto a restricciones afines, y las
 condiciones KKT lo reducen a hallar un único escalar. Introduzcamos un
 multiplicador $\tau$ para la restricción de suma y multiplicadores
@@ -811,8 +811,7 @@ que consiste en un paso de gradiente ordinario sobre la parte suave seguido de
 un paso proximal sobre la parte con punto anguloso. Al iterar esta actualización,
 
 <!--en:e22965fb-->
-obtenemos el **descenso de gradiente proximal**, conocido como **ISTA** (en
-inglés, iterative shrinkage-thresholding algorithm) cuando
+obtenemos el **descenso de gradiente proximal**, conocido como **ISTA** (iterative shrinkage-thresholding algorithm) cuando
 $\psi = \lambda\|\cdot\|_1$. Este método engloba tanto el descenso de gradiente
 proyectado (si se toma $\psi$ como la indicadora de $C$) como el descenso de
 gradiente ordinario (si se toma $\psi = 0$).

@@ -23,7 +23,7 @@ Wir beurteilen jede Änderung in diesem Abschnitt anhand derselben Messung. Mode
 Wir trainieren `d2l.GPT` (:numref:`sec_gpt`). Das Modell hat sechs Blöcke mit vorgeschalteter Normalisierung und je acht Attention-Köpfen. Es verwendet Rotary Position Embedding, RMSNorm, SwiGLU und eine Eingabeeinbettung, die ihre Gewichte mit der Ausgabeschicht teilt. Aus WikiText-103 ziehen wir an zufälligen Positionen Fenster von je 128 Byte. Das Vokabular umfasst alle 256 Bytewerte (`d2l.WikiText103`, :numref:`sec_test_models`).
 
 <!--en:b619a793-->
-Wir verdoppeln die Breite von 256 auf 512, damit die Matrixprodukte deutlich im rechenbegrenzten Bereich liegen (engl. compute-bound, :numref:`sec_perf_model`). Die Multiplikation einer Aktivierungsmatrix der Größe $n \times d$ mit einer Gewichtsmatrix der Größe $d \times d'$ benötigt $2ndd'$ FLOPs und bewegt $b(nd + dd' + nd')$ Byte ($b$ Byte je Element). Bei $n = 8{,}192$ Token und einer Breite von $d = 512$ erreichen die Projektionen der Blöcke $125\text{--}185\text{ FLOP/byte}$ in tf32 ($b = 4$) und $250\text{--}370\text{ FLOP/byte}$ in bf16 ($b = 2$). Das liegt weit über den Knickpunkten der RTX 4090 ($82\text{ FLOP/byte}$ für tf32 und $164\text{ FLOP/byte}$ für bf16). Ein schnelleres Zahlenformat verkürzt daher unmittelbar die Rechenzeit für diese Produkte. Bei einer Breite von 256 liegen sie teils oberhalb, teils unterhalb des Knickpunkts (Aufgabe :exref:`ex_ft-width`).
+Wir verdoppeln die Breite von 256 auf 512, damit die Matrixprodukte deutlich im rechenbegrenzten Bereich liegen (compute-bound, :numref:`sec_perf_model`). Die Multiplikation einer Aktivierungsmatrix der Größe $n \times d$ mit einer Gewichtsmatrix der Größe $d \times d'$ benötigt $2ndd'$ FLOPs und bewegt $b(nd + dd' + nd')$ Byte ($b$ Byte je Element). Bei $n = 8{,}192$ Token und einer Breite von $d = 512$ erreichen die Projektionen der Blöcke $125\text{--}185\text{ FLOP/byte}$ in tf32 ($b = 4$) und $250\text{--}370\text{ FLOP/byte}$ in bf16 ($b = 2$). Das liegt weit über den Knickpunkten der RTX 4090 ($82\text{ FLOP/byte}$ für tf32 und $164\text{ FLOP/byte}$ für bf16). Ein schnelleres Zahlenformat verkürzt daher unmittelbar die Rechenzeit für diese Produkte. Bei einer Breite von 256 liegen sie teils oberhalb, teils unterhalb des Knickpunkts (Aufgabe :exref:`ex_ft-width`).
 
 <!--en:88dd9141-->
 Das Trainingskorpus von 270 MB passt als eindimensionales Byte-Array in den GPU-Speicher. Die nächste Zelle kopiert es auf die GPU, definiert `windows` zum Ziehen von Minibatches direkt auf dem Gerät ohne Übertragung vom Host und erstellt das Modell.
@@ -35,7 +35,7 @@ Bei 16 Byte pro Parameter (Gewicht, Gradient und zwei Adam-Momente) belegt der T
 ### Durchsatzmessung
 
 <!--en:f2f7d6b5-->
-Wir messen den Trainingsdurchsatz (engl. training throughput) in Token pro Sekunde über den gesamten Schritt hinweg. Die Messung umfasst das Ziehen des Minibatchs, den Vorwärts- und Rückwärtsdurchlauf sowie das Update des Optimierers:
+Wir messen den Trainingsdurchsatz (training throughput) in Token pro Sekunde über den gesamten Schritt hinweg. Die Messung umfasst das Ziehen des Minibatchs, den Vorwärts- und Rückwärtsdurchlauf sowie das Update des Optimierers:
 
 <!--en:dc883e31-->
 | Einstellung | Wert |
@@ -143,7 +143,7 @@ Die Kernel-Laufzeiten auf dem Gerät bleiben gleich, da `nnx.jit_partial` nur di
 Die GPU ist ausgelastet, und Matrixprodukte beanspruchen den größten Teil der Gerätezeit. Als Nächstes beschleunigen wir daher die Matrixprodukte. Der Wechsel von tf32 zu bf16 verdoppelt den Spitzendurchsatz der Tensor Cores auf der RTX 4090 auf $165\text{ TFLOP/s}$ und halbiert den Speicherbedarf der bf16-Aktivierungen (:numref:`sec_memory_precision`). Entfällt der Anteil $f \in [2/3, 0.7]$ der Schrittzeit auf die Matrixprodukte und verdoppelt sich nur deren Geschwindigkeit, so sinkt die Schrittzeit auf den Anteil $1 - f/2$. Das entspricht einem Beschleunigungsfaktor von etwa $1.5\times$. Er nähert sich $2\times$, wenn auch die übrigen Kernel nur halb so viele Byte bewegen.
 
 <!--en:42c8a73f-->
-Wir verwenden gemischte Genauigkeit (engl. mixed precision) nach dem Verfahren aus :numref:`subsec_mp-mixed`. Matrixprodukte einschließlich Attention und die dazwischenliegenden elementweisen Operationen laufen in bf16. Hauptgewichte, Gradienten, Adam-Momente, Normalisierungen, Verlust und Residualstrom bleiben in fp32. So gehen kleine Änderungen eines Blocks im Residualstrom nicht durch Rundung auf die 8-Bit-Mantisse von bf16 verloren. Da bf16 denselben Exponentenbereich wie fp32 hat, ist kein Loss-Scaling nötig. Vor der Zeitmessung prüfen wir, ob der bf16-Vorwärtsdurchlauf innerhalb der bf16-Genauigkeit (etwa 1%) mit den fp32-Logits übereinstimmt.
+Wir verwenden gemischte Genauigkeit (mixed precision) nach dem Verfahren aus :numref:`subsec_mp-mixed`. Matrixprodukte einschließlich Attention und die dazwischenliegenden elementweisen Operationen laufen in bf16. Hauptgewichte, Gradienten, Adam-Momente, Normalisierungen, Verlust und Residualstrom bleiben in fp32. So gehen kleine Änderungen eines Blocks im Residualstrom nicht durch Rundung auf die 8-Bit-Mantisse von bf16 verloren. Da bf16 denselben Exponentenbereich wie fp32 hat, ist kein Loss-Scaling nötig. Vor der Zeitmessung prüfen wir, ob der bf16-Vorwärtsdurchlauf innerhalb der bf16-Genauigkeit (etwa 1%) mit den fp32-Logits übereinstimmt.
 
 <!--en:257a48f7-->
 `torch.autocast` wählt die Rechengenauigkeit für jede Operation einzeln (:numref:`sec_numerics`). Matrixprodukte und Eingaben der Attention werden in bf16 umgewandelt. Einbettungen, Normalisierungen, Residualstrom und die Softmax-Funktion für den Verlust bleiben in fp32.
@@ -230,7 +230,7 @@ Checkpointing ist unverzichtbar, wenn das Modell oder die gewählte Batchgröße
 ## Datenparallelität
 
 <!--en:2a9c3ff4-->
-Bei unserem schnellsten Schritt auf einer GPU bleiben drei der vier RTX 4090 des Rechners ungenutzt. Bevor wir mehrere GPUs einsetzen, sagen wir mit dem Kostenmodell aus :numref:`subsec_mg-accounting` den Beschleunigungsfaktor durch Datenparallelität (engl. data parallelism) vorher.
+Bei unserem schnellsten Schritt auf einer GPU bleiben drei der vier RTX 4090 des Rechners ungenutzt. Bevor wir mehrere GPUs einsetzen, sagen wir mit dem Kostenmodell aus :numref:`subsec_mg-accounting` den Beschleunigungsfaktor durch Datenparallelität (data parallelism) vorher.
 
 <!--en:88d16aaa-->
 ### Vorhergesagter Beschleunigungsfaktor
@@ -284,7 +284,7 @@ Wir stellen nun alle Optimierungen für eine einzelne GPU gegenüber, prüfen, o
 ### Vergleich der aufeinanderfolgenden Optimierungen
 
 <!--en:3e1a2793-->
-Die folgende Tabelle zeigt die Konfigurationen für eine GPU in ihrer Reihenfolge. Jeder Faktor unter `step` bezieht sich auf die Zeile darüber. `total` gibt den kumulierten Beschleunigungsfaktor gegenüber der Baseline an. Unter dem Trennstrich steht Checkpointing als Variante, die wir nicht beibehalten haben. Für `TFLOP/s` rechnen wir den Durchsatz mit $6\text{ FLOPs}$ pro Parameter und Token in eine Rechenrate um. Für `MFU` teilen wir diese durch die bf16-Spitzenleistung der RTX 4090 von $165.2\text{ TFLOP/s}$ (*Auslastung durch Modell-FLOPs*, engl. model FLOPs utilization, :citet:`chowdhery2022palm`). In Aufgabe :exref:`ex_ft-mfu` kommen die FLOPs für die Attention-Scores hinzu.
+Die folgende Tabelle zeigt die Konfigurationen für eine GPU in ihrer Reihenfolge. Jeder Faktor unter `step` bezieht sich auf die Zeile darüber. `total` gibt den kumulierten Beschleunigungsfaktor gegenüber der Baseline an. Unter dem Trennstrich steht Checkpointing als Variante, die wir nicht beibehalten haben. Für `TFLOP/s` rechnen wir den Durchsatz mit $6\text{ FLOPs}$ pro Parameter und Token in eine Rechenrate um. Für `MFU` teilen wir diese durch die bf16-Spitzenleistung der RTX 4090 von $165.2\text{ TFLOP/s}$ (*Auslastung durch Modell-FLOPs*; model FLOPs utilization, :citet:`chowdhery2022palm`). In Aufgabe :exref:`ex_ft-mfu` kommen die FLOPs für die Attention-Scores hinzu.
 
 <!--en:45c016b6-->
 Zusammen verdoppeln die Optimierungen auf einer GPU den Trainingsdurchsatz. Wir erreichen rund 50% der bf16-Spitzenleistung der RTX 4090. Fast der gesamte Gewinn stammt aus schnelleren Matrixprodukten (bf16) und geringerem Speicherverkehr zwischen ihnen (Kernel-Fusion). Der Abbau der Startkosten auf dem Host und der größere Minibatch tragen jeweils einige Prozent bei, wie die Laufzeitprofile vorhersagten.

@@ -39,7 +39,7 @@ Settings, string overrides, checker/build code and glossary corrections proposed
 - languages.yml fr: check {thousands: space}; typography {nbsp: true}.
 - fr/strings.yml: quarto.crossref-tbl-title + crossref-tbl-prefix "Tableau" (Quarto fr prints "Table"); pdf.lang "fr"; book.exercises_heading "Exercices"; book.discussions_link "Discussions".
 - New code: French punctuation nbsp (before : ; ? ! », after «; skip table align rows, ::: fences, lines starting ':'); glossary._present doesn't inflect terms with ' or - (jeux d'entraînement false-missing; typed ’ breaks match); nbsp for "p. ex.".
-- Decisions to flag: decimal point; "45 %" (vs German no-space); article before refs; (angl. …) gloss; jeton/plongement/réglage fin/transformeur vs loans.
+- Decisions to flag: decimal point; "45 %" (vs German no-space); article before refs; (angl. …) gloss (settled 2026-12-01: bare parenthesis, no label); jeton/plongement/réglage fin/transformeur vs loans.
 ## ar (ar/style.md, 628 lines; 18 to-confirm, 9 glossary corrections)
 - languages.yml ar: none (dir rtl set).
 - ar/strings.yml: Quarto 1.9.37 has NO _language-ar.yml → refs print English. Set quarto.crossref-ch-prefix "الفصل", sec "القسم", fig prefix+title "الشكل", tbl prefix+title "الجدول", eq "المعادلة", apx "الملحق", section-title-references "المراجع"; book.exercises_heading "تمارين"; book.discussions_link "النقاشات"; fonts.html.sans/google Arabic family; pdf.lang null.

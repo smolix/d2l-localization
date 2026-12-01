@@ -29,7 +29,7 @@ La configuración depende de qué tokens están disponibles al inicio del cálcu
 ### Un codificador bidireccional
 
 <!--en:07f8da1a-->
-Al quitar la máscara causal de `d2l.TransformerBlock`, convertimos una pila causal en un **codificador del Transformer con autoatención bidireccional** (`TransformerEncoder`). Este recibe un lote (en inglés, batch) de identificadores de tokens y, opcionalmente, una máscara de relleno (en inglés, padding mask). A partir de esa entrada produce representaciones contextuales de forma $(B, n, d)$:
+Al quitar la máscara causal de `d2l.TransformerBlock`, convertimos una pila causal en un **codificador del Transformer con autoatención bidireccional** (`TransformerEncoder`). Este recibe un lote (batch) de identificadores de tokens y, opcionalmente, una máscara de relleno (padding mask). A partir de esa entrada produce representaciones contextuales de forma $(B, n, d)$:
 
 <!--en:9ad2ca11-->
 ### Función objetivo del modelado de lenguaje enmascarado (MLM)
@@ -41,7 +41,7 @@ Al quitar la máscara causal de `d2l.TransformerBlock`, convertimos una pila cau
 ![Predicción del siguiente token en un solo bloque. Sin máscara, la posición 3 atiende a todas las entradas, incluido el token $x_4$, que es su propio valor objetivo. Con la máscara causal, solo lee las posiciones de la 1 a la 3.](../img/mdl-transformers-leakage.svg)
 
 <!--en:4d28580d-->
-El **modelado de lenguaje enmascarado** (en inglés, masked language modeling, MLM) se introdujo en **BERT** :cite:`Devlin.Chang.Lee.ea.2018` y sustituye la predicción del siguiente token por una tarea de completar huecos. Seleccionamos al azar un subconjunto de posiciones $M \subset \{1, \dots, n\}$ (por lo general, una fracción $p = 15\%$ de los tokens). Sustituimos cada $x_i$ ($i \in M$) por el identificador del token especial `<mask>` en la entrada alterada $\tilde{\mathbf{x}}$. Minimizamos la entropía cruzada al reconstruir los tokens originales *solo en las posiciones enmascaradas* $i \in M$:
+El **modelado de lenguaje enmascarado** (masked language modeling, MLM) se introdujo en **BERT** :cite:`Devlin.Chang.Lee.ea.2018` y sustituye la predicción del siguiente token por una tarea de completar huecos. Seleccionamos al azar un subconjunto de posiciones $M \subset \{1, \dots, n\}$ (por lo general, una fracción $p = 15\%$ de los tokens). Sustituimos cada $x_i$ ($i \in M$) por el identificador del token especial `<mask>` en la entrada alterada $\tilde{\mathbf{x}}$. Minimizamos la entropía cruzada al reconstruir los tokens originales *solo en las posiciones enmascaradas* $i \in M$:
 
 <!--en:d0503cbc-->
 Entrenamos un `MaskedLM` de 4 bloques que opera byte a byte ($d = 128, H = 4, L = 4$) con el mismo flujo de bytes de WikiText-103 que usamos en la :numref:`sec_gpt`. Reservamos el identificador de token `MASK = len(data.vocab)` ($256$) para `<mask>`:
@@ -77,7 +77,7 @@ Un `DecoderBlock` intercala una subcapa de **atención cruzada** (`d2l.MultiHead
 ### Entrenamiento y decodificación autorregresiva
 
 <!--en:bc142ac2-->
-Entrenamos `EncoderDecoder` durante 300 pasos con lotes aleatorios de 128 cadenas. Con la decodificación autorregresiva voraz (en inglés, greedy autoregressive decoding) de `reverse`, el modelo invierte sin errores casi todas las cadenas:
+Entrenamos `EncoderDecoder` durante 300 pasos con lotes aleatorios de 128 cadenas. Con la decodificación autorregresiva voraz (greedy autoregressive decoding) de `reverse`, el modelo invierte sin errores casi todas las cadenas:
 
 <!--en:baf87237-->
 Durante la inferencia, `reverse(model, src)` codifica la secuencia de origen una sola vez y, a partir de `<bos>`, elige en cada paso el token de destino más probable. La predicción coincide exactamente con la cadena invertida en casi todas las $1{,}000$ cadenas aleatorias reservadas para la prueba:

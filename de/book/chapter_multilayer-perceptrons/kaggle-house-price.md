@@ -5,7 +5,7 @@
 Bilddatensätze für Benchmarks wie Fashion-MNIST sind sauber aufbereitet. Die Bilder haben ein einheitliches Pixelraster mit Werten in $[0, 1]$, und kein Wert fehlt. Tabellendaten aus der Praxis sind selten so ordentlich. Zum Abschluss des Kapitels nehmen wir uns den Kaggle-Wettbewerb [Hauspreise – fortgeschrittene Regressionsverfahren](https://www.kaggle.com/c/house-prices-advanced-regression-techniques) vor. Die Daten hat :citet:`De-Cock.2011` aus Immobilienverkäufen in Ames im US-Bundesstaat Iowa (2006–2010) zusammengestellt. Für $1{,}460$ Häuser im Trainingsdatensatz kennen wir den Verkaufspreis, für $1{,}459$ Häuser im Testdatensatz ist er unbekannt. Jedes Haus ist durch $79$ unterschiedliche numerische und kategoriale Attribute beschrieben. Ihre Skalen erstrecken sich über fünf Größenordnungen, und in $19$ Spalten fehlen Werte.
 
 <!--en:143bd6dc-->
-Auf dem Weg von den Rohtabellen bis zur fertigen Vorhersage verbinden wir Werkzeuge aus :numref:`chap_preliminaries` bis :numref:`chap_perceptrons`. Wir verarbeiten die Daten mit `pandas` ohne Datenleckage (engl. data leakage), logarithmieren die Zielwerte und verwenden eine $K$-fache Kreuzvalidierung (engl. cross-validation) mit gemeinsamen Gruppen. Als Referenz dient die lineare Regression. Damit vergleichen wir MLPs mit He-Initialisierung, die wir durch Gewichtszerfall (engl. weight decay) regularisieren.
+Auf dem Weg von den Rohtabellen bis zur fertigen Vorhersage verbinden wir Werkzeuge aus :numref:`chap_preliminaries` bis :numref:`chap_perceptrons`. Wir verarbeiten die Daten mit `pandas` ohne Datenleckage (data leakage), logarithmieren die Zielwerte und verwenden eine $K$-fache Kreuzvalidierung (cross-validation) mit gemeinsamen Gruppen. Als Referenz dient die lineare Regression. Damit vergleichen wir MLPs mit He-Initialisierung, die wir durch Gewichtszerfall (weight decay) regularisieren.
 
 <!--en:0b0e4c29-->
 ## Der Datensatz und die Log-RMSE
@@ -89,7 +89,7 @@ Für `wd` probieren wir nun alle Werte aus `wds = [0.001, 0.003, 0.01, 0.03, 0.1
 Wir wählen den Gewichtszerfall `best` mit der niedrigsten mittleren Validierungs-RMSE über die 5 Gruppen. Nun können wir auch die gepaarte Differenz `mlp[best][1] - linear[1]` für jede Gruppe betrachten. Dabei heben sich die zufälligen Schwankungen durch die Gruppeneinteilung auf:
 
 <!--en:2889386f-->
-Die Kurve der Kreuzvalidierung zeigt die typische U-Form. Bei schwachem Gewichtszerfall (`wd = 0.001`) kommt es zur Überanpassung (engl. overfitting) an die Trainingsgruppen. Die Trainings-RMSE liegt bei $\sim 0.09$, die Validierungs-RMSE bei $\sim 0.15$–$0.18$ und damit höher als bei der linearen Regression. Mittlerer Gewichtszerfall (`wd = 0.03` oder `0.1`) liefert mit einer Validierungs-RMSE von $\sim 0.13$–$0.14$ die besten Ergebnisse und schlägt das lineare Referenzmodell in den meisten Gruppen. Zu starker Gewichtszerfall (`wd = 0.3`) führt zur Unteranpassung (engl. underfitting).
+Die Kurve der Kreuzvalidierung zeigt die typische U-Form. Bei schwachem Gewichtszerfall (`wd = 0.001`) kommt es zur Überanpassung (overfitting) an die Trainingsgruppen. Die Trainings-RMSE liegt bei $\sim 0.09$, die Validierungs-RMSE bei $\sim 0.15$–$0.18$ und damit höher als bei der linearen Regression. Mittlerer Gewichtszerfall (`wd = 0.03` oder `0.1`) liefert mit einer Validierungs-RMSE von $\sim 0.13$–$0.14$ die besten Ergebnisse und schlägt das lineare Referenzmodell in den meisten Gruppen. Zu starker Gewichtszerfall (`wd = 0.3`) führt zur Unteranpassung (underfitting).
 
 <!--en:6de16f63-->
 ## Einreichen der Vorhersagen

@@ -5,10 +5,10 @@
 La autoatención (véase el :numref:`chap_attention`) mezcla información de distintas posiciones de la secuencia. La salida de cada token es una media ponderada de los vectores de valor de las posiciones a las que presta atención. Por sí sola, una capa de atención solo aplica proyecciones lineales ($W_Q, W_K, W_V, W_O$) antes y después de la suma ponderada. Sin una no linealidad por posición, conexiones residuales y normalización, apilar capas de atención no permite construir características jerárquicas para cada token ni propagar la señal de forma fiable a través de decenas de capas.
 
 <!--en:dd0fd990-->
-El **bloque Transformer** :cite:`Vaswani.Shazeer.Parmar.ea.2017` combina la atención multicabeza con una **red prealimentada** (en inglés, feed-forward network, FFN) por posición. Cada subcapa suma su salida a la entrada mediante una **conexión residual** aditiva :cite:`He.Zhang.Ren.ea.2016`. La **normalización por capas** estabiliza las activaciones (véase la :numref:`fig_transformer-block`). Tres mejoras de diseño distinguen los bloques modernos del Transformer original de 2017:
+El **bloque Transformer** :cite:`Vaswani.Shazeer.Parmar.ea.2017` combina la atención multicabeza con una **red prealimentada** (feed-forward network, FFN) por posición. Cada subcapa suma su salida a la entrada mediante una **conexión residual** aditiva :cite:`He.Zhang.Ren.ea.2016`. La **normalización por capas** estabiliza las activaciones (véase la :numref:`fig_transformer-block`). Tres mejoras de diseño distinguen los bloques modernos del Transformer original de 2017:
 
 <!--en:b735c7dc-->
-1. **Ubicación de la normalización:** Al trasladar la normalización del propio flujo residual (**normalización posterior**, en inglés, post-norm) a la entrada de cada subcapa (**normalización previa**, en inglés, pre-norm), se conserva un camino de identidad que atraviesa todas las capas sin atenuación.
+1. **Ubicación de la normalización:** Al trasladar la normalización del propio flujo residual (**normalización posterior**; post-norm) a la entrada de cada subcapa (**normalización previa**; pre-norm), se conserva un camino de identidad que atraviesa todas las capas sin atenuación.
 
 <!--en:e85f95c2-->
 2. **Forma de normalización:** Se sustituye `LayerNorm`, que resta la media, por la normalización mediante la media cuadrática (**`RMSNorm`**). Junto con la **normalización de consultas y claves (`QK-Norm`)**, que se puede aplicar por cabeza, este cambio acota las activaciones y los logits de atención y reduce el costo adicional en ancho de banda de memoria.
@@ -50,13 +50,13 @@ El Transformer original de 2017 :cite:`Vaswani.Shazeer.Parmar.ea.2017` y BERT :c
 ### Propagación de la señal y colapso de los tokens en la inicialización
 
 <!--en:11e790d5-->
-Hagamos pasar un lote (en inglés, batch) de vectores aleatorios de tokens con varianza unitaria $\mathbf{X}^{(0)} \in \mathbb{R}^{B \times n \times d}$ por $L = 32$ bloques recién inicializados. La función `signal_stats` que aparece a continuación genera de nuevo cada matriz de pesos de la pila. Usa la inicialización de Xavier, como en el Transformer de 2017, o extrae los elementos de $\mathcal{N}(0, \textrm{std}^2)$ si se especifica `std`. En cada bloque $\ell \in \{1, \dots, L\}$, medimos tres magnitudes:
+Hagamos pasar un lote (batch) de vectores aleatorios de tokens con varianza unitaria $\mathbf{X}^{(0)} \in \mathbb{R}^{B \times n \times d}$ por $L = 32$ bloques recién inicializados. La función `signal_stats` que aparece a continuación genera de nuevo cada matriz de pesos de la pila. Usa la inicialización de Xavier, como en el Transformer de 2017, o extrae los elementos de $\mathcal{N}(0, \textrm{std}^2)$ si se especifica `std`. En cada bloque $\ell \in \{1, \dots, L\}$, medimos tres magnitudes:
 
 <!--en:bdc8c7f7-->
 1. La **media cuadrática del flujo**, calculada sobre todos los elementos de $\mathbf{X}^{(\ell)}$.
 
 <!--en:57f46e3e-->
-2. La **dispersión de los tokens** (en inglés, token spread), medida como el cociente entre la norma de las desviaciones respecto a la media de las $n$ posiciones de la secuencia y la norma del flujo. Se anula si los $n$ tokens convergen a un mismo vector.
+2. La **dispersión de los tokens** (token spread), medida como el cociente entre la norma de las desviaciones respecto a la media de las $n$ posiciones de la secuencia y la norma del flujo. Se anula si los $n$ tokens convergen a un mismo vector.
 
 <!--en:50534d1d-->
 3. La **norma del gradiente de la pérdida respecto a los pesos de la proyección de consultas** $\|\partial \mathcal{L} / \partial W_q^{(\ell)}\|_F$. El gradiente se retropropaga desde una pérdida escalar calculada a la salida de la pila:

@@ -8,7 +8,7 @@ Una notación clara y coherente facilita mucho la tarea de relacionar las ideas 
 En las listas de consulta que siguen, el artículo indefinido (*«un»* o *«una»*) indica una convención tipográfica general. Por ejemplo, «$x$: un escalar» significa que las minúsculas en cursiva suelen representar escalares. En cambio, el artículo definido (*«el»*, *«la»*, *«los»* o *«las»*) indica que el símbolo tiene un significado fijo y específico, como en «$\mathbb{R}$: el conjunto de los números reales».
 
 <!--en:38fc2576-->
-Como el alfabeto es finito, algunas letras de uso habitual tienen significados distintos según el campo. En cada caso, la forma sintáctica del símbolo y el contexto aclaran su significado. Por ejemplo, la función sigmoide $\sigma(\cdot)$ lleva un argumento entre paréntesis, mientras que una desviación estándar $\sigma_X$ lleva una variable aleatoria como subíndice. La notación para un valor singular $\sigma_i(\mathbf{X})$ incluye un índice y se aplica a una matriz. En la programación del ruido (en inglés, noise schedule) de un modelo de difusión, el símbolo $\sigma_t$ lleva como índice el tiempo $t$. A continuación señalamos explícitamente las posibles ambigüedades. Los capítulos que introducen un vocabulario especializado más amplio también comienzan con una tabla de notación propia. Es el caso de los capítulos sobre optimización (:numref:`tab_mdl-opt-notation`), teoría de la información (:numref:`tab_mdl-it-notation`), dinámica (:numref:`tab_mdl-dyn-notation`), aprendizaje por refuerzo (:numref:`tab_rl_notation`), redes generativas antagónicas (:numref:`tab_gan_notation`) y modelos de difusión (:numref:`tab_diffusion-notation`). Las últimas secciones de este capítulo resumen la notación esencial de varios temas avanzados.
+Como el alfabeto es finito, algunas letras de uso habitual tienen significados distintos según el campo. En cada caso, la forma sintáctica del símbolo y el contexto aclaran su significado. Por ejemplo, la función sigmoide $\sigma(\cdot)$ lleva un argumento entre paréntesis, mientras que una desviación estándar $\sigma_X$ lleva una variable aleatoria como subíndice. La notación para un valor singular $\sigma_i(\mathbf{X})$ incluye un índice y se aplica a una matriz. En la programación del ruido (noise schedule) de un modelo de difusión, el símbolo $\sigma_t$ lleva como índice el tiempo $t$. A continuación señalamos explícitamente las posibles ambigüedades. Los capítulos que introducen un vocabulario especializado más amplio también comienzan con una tabla de notación propia. Es el caso de los capítulos sobre optimización (:numref:`tab_mdl-opt-notation`), teoría de la información (:numref:`tab_mdl-it-notation`), dinámica (:numref:`tab_mdl-dyn-notation`), aprendizaje por refuerzo (:numref:`tab_rl_notation`), redes generativas antagónicas (:numref:`tab_gan_notation`) y modelos de difusión (:numref:`tab_diffusion-notation`). Las últimas secciones de este capítulo resumen la notación esencial de varios temas avanzados.
 
 <!--en:b543a219-->
 ## Objetos numéricos
@@ -152,7 +152,7 @@ Como el alfabeto es finito, algunas letras de uso habitual tienen significados d
 * $\operatorname{rank}\mathbf{X}$, $\operatorname{tr}\mathbf{X}$, $\det\mathbf{X}$: el rango, la traza y el determinante de la matriz $\mathbf{X}$
 
 <!--en:02170e28-->
-* $\lambda_i$, $\lambda_{\max}(\mathbf{X})$: un valor propio (en inglés, eigenvalue) de una matriz cuadrada y el mayor valor propio de una matriz simétrica $\mathbf{X}$
+* $\lambda_i$, $\lambda_{\max}(\mathbf{X})$: un valor propio (eigenvalue) de una matriz cuadrada y el mayor valor propio de una matriz simétrica $\mathbf{X}$
 
 <!--en:e198b385-->
 * $\sigma_i(\mathbf{X})$: el valor singular que ocupa la posición $i^\textrm{th}$ al ordenar de mayor a menor los valores singulares de la matriz $\mathbf{X}$ (no debe confundirse con la función sigmoide $\sigma(\cdot)$)
@@ -212,7 +212,7 @@ Como el alfabeto es finito, algunas letras de uso habitual tienen significados d
 * $P(X \mid Y)$: la distribución de probabilidad condicional de $X$ dado $Y$
 
 <!--en:e56da4d5-->
-* $p(\cdot)$: una función de densidad de probabilidad (en inglés, probability density function, PDF) o una función de masa de probabilidad (en inglés, probability mass function, PMF) asociada a la distribución $P$
+* $p(\cdot)$: una función de densidad de probabilidad (probability density function, PDF) o una función de masa de probabilidad (probability mass function, PMF) asociada a la distribución $P$
 
 <!--en:c24c492c-->
 * $\mathbb{E}[X]$: la esperanza de la variable aleatoria $X$
@@ -257,7 +257,7 @@ Como el alfabeto es finito, algunas letras de uso habitual tienen significados d
 ## Datos, modelos y entrenamiento
 
 <!--en:a07a11bd-->
-* $n$: el número de ejemplos de un conjunto de datos (en inglés, dataset)
+* $n$: el número de ejemplos de un conjunto de datos (dataset)
 
 <!--en:03fa9b0e-->
 * $d$: el número de características de entrada (la dimensionalidad de un ejemplo)
@@ -269,7 +269,7 @@ Como el alfabeto es finito, algunas letras de uso habitual tienen significados d
 * $\mathcal{D}$: un conjunto de datos, como $\{(\mathbf{x}^{(i)}, y^{(i)})\}_{i=1}^n$
 
 <!--en:75138db0-->
-* $\mathbf{X} \in \mathbb{R}^{n \times d}$: una matriz de diseño o una matriz de minilote (en inglés, minibatch matrix), con un ejemplo por fila
+* $\mathbf{X} \in \mathbb{R}^{n \times d}$: una matriz de diseño o una matriz de minilote (minibatch matrix), con un ejemplo por fila
 
 <!--en:7a656ac6-->
 * $\mathcal{B}$: un minilote de ejemplos de tamaño $|\mathcal{B}|$
@@ -287,7 +287,7 @@ Como el alfabeto es finito, algunas letras de uso habitual tienen significados d
 * $\theta$, $\boldsymbol{\theta}$: los parámetros de un modelo (se usa la notación en negrita $\boldsymbol{\theta}$ cuando se agrupan en un solo vector)
 
 <!--en:e3d2f287-->
-* $l$, $\ell$: una función de pérdida (en inglés, loss function) que se evalúa por separado para cada ejemplo
+* $l$, $\ell$: una función de pérdida (loss function) que se evalúa por separado para cada ejemplo
 
 <!--en:c50e10e7-->
 * $L$: la pérdida empírica promediada sobre los ejemplos de un conjunto de datos o de un minilote
@@ -296,7 +296,7 @@ Como el alfabeto es finito, algunas letras de uso habitual tienen significados d
 * $\eta$: la tasa de aprendizaje (tamaño de paso) de un optimizador basado en el gradiente
 
 <!--en:08a8c7c8-->
-* $\lambda$: la intensidad de regularización de una penalización $\ell_2$ por decaimiento de pesos (en inglés, weight decay), dada por $\frac{\lambda}{2}\|\mathbf{w}\|^2$
+* $\lambda$: la intensidad de regularización de una penalización $\ell_2$ por decaimiento de pesos (weight decay), dada por $\frac{\lambda}{2}\|\mathbf{w}\|^2$
 
 <!--en:77407414-->
 * $t$, $T$: un índice de paso temporal en tiempo discreto o un instante en tiempo continuo ($t$) y la longitud total $T$ de una secuencia
@@ -377,7 +377,7 @@ Usamos estos símbolos a lo largo del :numref:`chap_reinforcement_learning` y de
 * $\tau$, $R(\tau)$: una trayectoria $(s_0, a_0, r_0, s_1, \ldots)$ y su retorno descontado $R(\tau) = \sum_t \gamma^t r_t$
 
 <!--en:ac408b2c-->
-* $\pi(a \mid s)$: una política estocástica (en inglés, stochastic policy) que da la probabilidad de elegir la acción $a$ en el estado $s$. Si la política es determinista, $\pi(s)$ denota la acción elegida
+* $\pi(a \mid s)$: una política estocástica (stochastic policy) que da la probabilidad de elegir la acción $a$ en el estado $s$. Si la política es determinista, $\pi(s)$ denota la acción elegida
 
 <!--en:5f6b338a-->
 * $\pi_\theta$, $J(\theta)$: una política parametrizada por $\theta$ y su retorno descontado esperado
@@ -392,7 +392,7 @@ Usamos estos símbolos a lo largo del :numref:`chap_reinforcement_learning` y de
 * $A^\pi(s, a)$: la función de ventaja, $A^\pi(s, a) = Q^\pi(s, a) - V^\pi(s)$
 
 <!--en:dc80fa03-->
-* $\delta_t$: el error de diferencia temporal (en inglés, temporal-difference error) en el paso $t$. La sigla TD abrevia «temporal difference»
+* $\delta_t$: el error de diferencia temporal (temporal-difference error) en el paso $t$. La sigla TD abrevia «temporal difference»
 
 <!--en:c3a2bb6c-->
 * $\epsilon$: la probabilidad de exploración en la selección de acciones con una política $\epsilon$-voraz

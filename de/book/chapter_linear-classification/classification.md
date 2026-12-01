@@ -2,10 +2,10 @@
 # Bewertung von Klassifikatoren
 
 <!--en:121a3d5c-->
-Unsere Softmax-Regression für Fashion-MNIST klassifiziert rund $83\%$ der Validierungsbilder richtig. Ist ein Klassifikator mit höherer Genauigkeit (engl. accuracy) immer besser? Nur wenn jede Klasse gleich wichtig ist und jede Art von Fehler genau gleich viel kostet. In der Praxis gibt es drei häufige Gründe, warum diese Symmetrie verloren geht:
+Unsere Softmax-Regression für Fashion-MNIST klassifiziert rund $83\%$ der Validierungsbilder richtig. Ist ein Klassifikator mit höherer Genauigkeit (accuracy) immer besser? Nur wenn jede Klasse gleich wichtig ist und jede Art von Fehler genau gleich viel kostet. In der Praxis gibt es drei häufige Gründe, warum diese Symmetrie verloren geht:
 
 <!--en:7a43f517-->
-1. **Klassenungleichgewicht** (engl. class imbalance): Oft ist die positive Klasse, die uns interessiert, selten. So haben etwa nur $1\%$ der untersuchten Personen eine bestimmte Krankheit, oder nur $0.1\%$ der Transaktionen sind betrügerisch. Ein nutzloser Klassifikator, der immer die häufigste Klasse vorhersagt, erreicht dann eine Genauigkeit von $99\%$ beziehungsweise $99.9\%$, ohne einen einzigen positiven Fall zu erkennen.
+1. **Klassenungleichgewicht** (class imbalance): Oft ist die positive Klasse, die uns interessiert, selten. So haben etwa nur $1\%$ der untersuchten Personen eine bestimmte Krankheit, oder nur $0.1\%$ der Transaktionen sind betrügerisch. Ein nutzloser Klassifikator, der immer die häufigste Klasse vorhersagt, erreicht dann eine Genauigkeit von $99\%$ beziehungsweise $99.9\%$, ohne einen einzigen positiven Fall zu erkennen.
 
 <!--en:d8351fee-->
 2. **Asymmetrische Fehlerkosten:** Eine lebensbedrohliche Krankheit zu übersehen (ein falsch negatives Ergebnis) kostet weitaus mehr, als einen Folgetest zu veranlassen (bei einem falsch positiven Ergebnis).
@@ -14,7 +14,7 @@ Unsere Softmax-Regression für Fashion-MNIST klassifiziert rund $83\%$ der Valid
 3. **Entscheidungen anhand von Wahrscheinlichkeiten:** Nachgelagerte Entscheidungsregeln verwenden unmittelbar die Zahlenwerte der vorhergesagten Wahrscheinlichkeiten $\hat{\mathbf{y}}$. Auf diese Werte können wir uns nur verlassen, wenn der Klassifikator *kalibriert* ist.
 
 <!--en:14a27c94-->
-Für diese drei Fälle leiten wir in diesem Abschnitt Kennzahlen und Diagnoseverfahren her. Wir betrachten *Präzision* und *Trefferquote* (engl. recall), *kostensensitive Entscheidungsschwellen*, *Zuverlässigkeitsdiagramme* (engl. reliability diagrams) und den *erwarteten Kalibrierungsfehler* (engl. expected calibration error, ECE) sowie die nachträgliche *Temperaturskalierung* (engl. temperature scaling).
+Für diese drei Fälle leiten wir in diesem Abschnitt Kennzahlen und Diagnoseverfahren her. Wir betrachten *Präzision* und *Trefferquote* (recall), *kostensensitive Entscheidungsschwellen*, *Zuverlässigkeitsdiagramme* (reliability diagrams) und den *erwarteten Kalibrierungsfehler* (expected calibration error, ECE) sowie die nachträgliche *Temperaturskalierung* (temperature scaling).
 
 <!--en:a1da9ee3-->
 ## Grenzen der Genauigkeit
@@ -68,7 +68,7 @@ Bei gleichen Kosten ($\kappa_{\textrm{FN}} = \kappa_{\textrm{FP}}$) ergibt sich 
 ### Zuverlässigkeitsdiagramme
 
 <!--en:9a6aa76c-->
-Kostensensitive Entscheidungsregeln wie :eqref:`eq_cost-threshold` verwenden unmittelbar den Zahlenwert von $p$. Sie setzen daher voraus, dass der Klassifikator *kalibriert* ist. Von allen Vorhersagen, denen er eine Konfidenz (engl. confidence) von $\hat{p} \approx 0.80$ zuweist, sollten etwa $80\%$ tatsächlich richtig sein.
+Kostensensitive Entscheidungsregeln wie :eqref:`eq_cost-threshold` verwenden unmittelbar den Zahlenwert von $p$. Sie setzen daher voraus, dass der Klassifikator *kalibriert* ist. Von allen Vorhersagen, denen er eine Konfidenz (confidence) von $\hat{p} \approx 0.80$ zuweist, sollten etwa $80\%$ tatsächlich richtig sein.
 
 <!--en:7637c572-->
 Bei einer Aufgabe mit $q$ Klassen prüfen wir die Kalibrierung der jeweils wahrscheinlichsten Klasse. Dazu erfassen wir für jede Vorhersage auf den Validierungsdaten die *Konfidenz* $\hat{p}^{(i)} = \max_j \hat{y}^{(i)}_j$ und mit dem Indikator $c^{(i)} = \mathbf{1}(\operatorname{argmax}_j \hat{y}^{(i)}_j = y^{(i)})$, ob die Vorhersage richtig ist. Wir gruppieren die Beispiele nach ihrer Konfidenz in die Intervalle $[0, 0.1), [0.1, 0.2), \ldots, [0.9, 1.0]$. Für jedes Intervall vergleichen wir die mittlere Konfidenz $\bar{p}_b$ mit der empirischen Genauigkeit $a_b$. Tragen wir $a_b$ gegen $\bar{p}_b$ auf, erhalten wir ein *Zuverlässigkeitsdiagramm*. Bei einem perfekt kalibrierten Modell liegen die Punkte auf der Diagonalen $a_b = \bar{p}_b$. Der *erwartete Kalibrierungsfehler* (ECE) ist der Mittelwert der absoluten Differenzen, gewichtet nach der Anzahl der Beispiele je Intervall:

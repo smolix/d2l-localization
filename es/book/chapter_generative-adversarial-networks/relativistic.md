@@ -23,7 +23,7 @@ Dado que la receta de R3GAN que construiremos en la :numref:`sec_gan_convergence
 ### El crítico de emparejamiento de Bradley-Terry
 
 <!--en:40a9ff30-->
-Dado un par independiente $(x, x')$ con $x \sim p$ y $x' \sim q$, el objetivo de *emparejamiento relativista* (en inglés, relativistic pairing; RpGAN, :citet:`Jolicoeur-Martineau.2019,Jolicoeur-Martineau.2020`) modela la probabilidad de que $x$ sea más realista que $x'$ mediante la verosimilitud de Bradley-Terry $\sigma(D(x) - D(x'))$ :cite:`Bradley.Terry.1952`:
+Dado un par independiente $(x, x')$ con $x \sim p$ y $x' \sim q$, el objetivo de *emparejamiento relativista* (relativistic pairing; RpGAN, :citet:`Jolicoeur-Martineau.2019,Jolicoeur-Martineau.2020`) modela la probabilidad de que $x$ sea más realista que $x'$ mediante la verosimilitud de Bradley-Terry $\sigma(D(x) - D(x'))$ :cite:`Bradley.Terry.1952`:
 
 <!--en:e2056be1-->
 El crítico maximiza $\Phi(D)$ (minimiza $-\Phi(D)$). En un minilote, `rpgan_loss_D` promedia $-\log \sigma(D(x_i) - D(x'_i)) = \operatorname{softplus}(D(x'_i) - D(x_i))$ sobre pares alineados $(x_i, x'_i)$, mientras que `rpgan_loss_G` implementa la pérdida no saturante del generador intercambiando los argumentos:

@@ -2,19 +2,19 @@
 # Batchgröße
 
 <!--en:2bacf06e-->
-In der Praxis wählen wir die Minibatchgröße (engl. minibatch size) $b$ oft so, dass der Speicher des Beschleunigers voll ausgelastet ist, und behalten sie dann bei. Sobald wir das Training auf mehrere GPUs verteilen oder die Laufzeit gegen den gesamten Rechenaufwand in FLOPs abwägen, stellt sich eine grundlegende Frage. Wenn wir die Minibatchgröße $b$ verdoppeln und damit pro Schritt doppelt so viel parallel berechnen, erreichen wir den angestrebten Verlust mit halb so vielen Schritten?
+In der Praxis wählen wir die Minibatchgröße (minibatch size) $b$ oft so, dass der Speicher des Beschleunigers voll ausgelastet ist, und behalten sie dann bei. Sobald wir das Training auf mehrere GPUs verteilen oder die Laufzeit gegen den gesamten Rechenaufwand in FLOPs abwägen, stellt sich eine grundlegende Frage. Wenn wir die Minibatchgröße $b$ verdoppeln und damit pro Schritt doppelt so viel parallel berechnen, erreichen wir den angestrebten Verlust mit halb so vielen Schritten?
 
 <!--en:169b74b1-->
 In :numref:`sec_sgd` haben wir gesehen, dass ein Minibatch aus $b$ Beispielen die Stichprobenvarianz des Gradienten auf $\operatorname{tr}(\boldsymbol{\Sigma})/b$ senkt. Daraus ergeben sich zwei unterschiedliche Regime:
 
 <!--en:62d29a2a-->
-1. **Kleine Batches (rauschdominiertes Regime):** Ist das Stichprobenrauschen größer als der wahre Gradient, so halbiert eine Verdopplung von $b$ die Rauschvarianz. Das erlaubt eine höhere Lernrate (engl. learning rate), mit der sich die benötigte Schrittzahl $S(b)$ halbiert. Die Gesamtzahl der verarbeiteten Beispiele $E(b) = b\,S(b)$ bleibt dabei konstant (*perfekte lineare Skalierung*).
+1. **Kleine Batches (rauschdominiertes Regime):** Ist das Stichprobenrauschen größer als der wahre Gradient, so halbiert eine Verdopplung von $b$ die Rauschvarianz. Das erlaubt eine höhere Lernrate (learning rate), mit der sich die benötigte Schrittzahl $S(b)$ halbiert. Die Gesamtzahl der verarbeiteten Beispiele $E(b) = b\,S(b)$ bleibt dabei konstant (*perfekte lineare Skalierung*).
 
 <!--en:1c4d282c-->
 2. **Große Batches (krümmungsdominiertes Regime):** Ist $b$ so groß, dass der Minibatch-Gradient den wahren Gradienten auf dem gesamten Datensatz gut annähert, bringt eine weitere Erhöhung von $b$ immer weniger. Die Schrittzahl $S(b)$ sinkt nur noch wenig, während der Daten- und Rechenaufwand $E(b)$ linear wächst.
 
 <!--en:754e990d-->
-:citet:`McCandlish.Kaplan.Amodei.ea.2018` zeigten, dass der Übergang zwischen den beiden Regimen bei der **kritischen Batchgröße** (engl. critical batch size) $b_{\text{crit}}$ liegt. Sie lässt sich anhand der **Skala des Gradientenrauschens** (engl. gradient-noise scale) $b_{\text{noise}} = \operatorname{tr}(\boldsymbol{\Sigma}) / \|\nabla f\|^2$ vorhersagen. Wir entwickeln einen Schätzer für $b_{\text{noise}}$, der zwei Batchgrößen verwendet. Anschließend leiten wir die Grenzkurve für Schrittzahl und Datenbedarf sowie die Regeln zur Skalierung der Lernrate für SGD ($\eta \propto b$) und Adam ($\eta \propto \sqrt{b}$) her. Beide Vorhersagen prüfen wir an `TinyLM` und `FashionCNN`.
+:citet:`McCandlish.Kaplan.Amodei.ea.2018` zeigten, dass der Übergang zwischen den beiden Regimen bei der **kritischen Batchgröße** (critical batch size) $b_{\text{crit}}$ liegt. Sie lässt sich anhand der **Skala des Gradientenrauschens** (gradient-noise scale) $b_{\text{noise}} = \operatorname{tr}(\boldsymbol{\Sigma}) / \|\nabla f\|^2$ vorhersagen. Wir entwickeln einen Schätzer für $b_{\text{noise}}$, der zwei Batchgrößen verwendet. Anschließend leiten wir die Grenzkurve für Schrittzahl und Datenbedarf sowie die Regeln zur Skalierung der Lernrate für SGD ($\eta \propto b$) und Adam ($\eta \propto \sqrt{b}$) her. Beide Vorhersagen prüfen wir an `TinyLM` und `FashionCNN`.
 
 <!--en:0bfe3da5-->
 ## Die Skala des Gradientenrauschens

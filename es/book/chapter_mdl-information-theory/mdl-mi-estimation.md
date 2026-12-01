@@ -17,7 +17,7 @@ Una pérdida contrastiva bien conocida concreta el desafío. Sistemas como SimCL
 y CLIP se entrenan con *vistas* emparejadas de un mismo ejemplo, como dos
 recortes aleatorios de una fotografía o una imagen junto con su pie de foto.
 Dada una vista, el modelo aprende a identificar su pareja verdadera entre un
-lote (en inglés, batch) de candidatos, por ejemplo $128$, al minimizar una
+lote (batch) de candidatos, por ejemplo $128$, al minimizar una
 pérdida de entropía cruzada conocida como pérdida InfoNCE. En los artículos
 es frecuente restar esta pérdida de $\ln 128 = 4.85$ y presentar la diferencia
 como la información mutua entre ambas vistas. Sin embargo, esa diferencia nunca
@@ -25,13 +25,13 @@ puede superar $4.85$ nats, por mucha información que compartan en realidad las
 vistas: un modelo que acierta siempre la pareja correcta solo ha demostrado que
 puede distinguir $128$ candidatos. Como entrenamos modelos con estas magnitudes y
 a la vez las interpretamos como mediciones, necesitamos distinguir una medición
-genuina de una cota inferior, y separar la holgura (en inglés, slack) de una
+genuina de una cota inferior, y separar la holgura (slack) de una
 cota del error de un modelo aprendido.
 
 <!--en:6779c040-->
 Existen dos enfoques principales para estimar la información mutua a partir de
 muestras. El enfoque directo cuenta muestras, ya sea dentro de los intervalos de
-un histograma o en regiones de vecinos más cercanos (en inglés, nearest
+un histograma o en regiones de vecinos más cercanos (nearest
 neighbors); funciona bien para cantidades pequeñas de información entre
 variables de baja dimensión, pero fracasa con vectores. El segundo enfoque
 reemplaza las densidades desconocidas por un modelo aprendido diseñado de modo
@@ -71,7 +71,7 @@ sobre realizaciones *independientes* de $x$ e $y$ da $1$, porque
 $p(x)\,p(y)\,e^{\textrm{pmi}(x, y)} = p(x, y)$ integra a $1$. Verifiquemos ambas
 identidades con muestras. Para la segunda identidad, rompemos la dependencia
 emparejando cada $x$ con el valor $y$ de la siguiente muestra del array.
-Los llamamos *pares desemparejados* (en inglés, mismatched pairs); cada uno es
+Los llamamos *pares desemparejados* (mismatched pairs); cada uno es
 una muestra independiente de $P_X \otimes P_Y$, y reutilizaremos este recurso
 sencillo cada vez que una cota requiera pares independientes.
 
@@ -119,7 +119,7 @@ veces más anchas que la dispersión condicional.
 
 <!--en:f061c66c-->
 El segundo sesgo empuja la estimación *hacia arriba*. La estimación por
-sustitución (en inglés, plug-in) es la divergencia KL entre la tabla conjunta
+sustitución (plug-in) es la divergencia KL entre la tabla conjunta
 empírica y el producto de sus marginales por filas y por columnas. Por tanto, es
 siempre no negativa y solo vale cero si la tabla se factoriza de manera exacta.
 Incluso cuando $X$ e $Y$ son completamente independientes, las fluctuaciones
@@ -364,7 +364,7 @@ decisivo:
 <!--en:c712b58c-->
 1. Sea $X$ uniforme sobre $M$ símbolos y extraigamos $n$ muestras. Cualquier par
    dado de realizaciones coincide con probabilidad $1/M$, por lo que, mediante
-   la cota de la unión (en inglés, union bound), la probabilidad de que *algún*
+   la cota de la unión (union bound), la probabilidad de que *algún*
    par entre los $n(n-1)/2$ posibles coincida es como máximo $n(n-1)/(2M)$.
 
 <!--en:874ebf9a-->
@@ -573,8 +573,7 @@ divergencia KL* :cite:`Donsker.Varadhan.1983`.
 <!--en:d0bcebbb-->
 **Demostración.** Si $P$ no es absolutamente continua respecto a $Q$, el miembro
 izquierdo es infinito y la desigualdad es trivial. En caso contrario, usamos el
-crítico para reponderar $Q$: definimos la *distribución inclinada* (en inglés,
-tilted distribution) $\tilde{Q}$ con densidad $\tilde{q}(x) = q(x)\, e^{T(x)} / Z$,
+crítico para reponderar $Q$: definimos la *distribución inclinada* (tilted distribution) $\tilde{Q}$ con densidad $\tilde{q}(x) = q(x)\, e^{T(x)} / Z$,
 donde $Z = \mathbb{E}_Q[e^T]$ es la constante de normalización. Entonces
 
 <!--en:47a0418a-->
@@ -595,7 +594,7 @@ cuyo crítico óptimo es $\textrm{pmi}(x, y)$ salvo una constante aditiva
 arbitraria. En la práctica, estimamos la primera esperanza promediando $T$ sobre
 los pares observados y la segunda promediando $e^T$ sobre los pares
 desemparejados del mismo minilote. Al parametrizar $T$ con una red neuronal se
-obtiene *MINE* (estimación neuronal de la información mutua; en inglés, mutual
+obtiene *MINE* (estimación neuronal de la información mutua; mutual
 information neural estimation) :cite:`Belghazi.Baratin.Rajeshwar.ea.2018`.
 
 <!--en:76a55418-->
@@ -648,7 +647,7 @@ Cuantificaremos y mediremos este comportamiento en la
 ### La pérdida contrastiva
 
 <!--en:99929156-->
-Como el término exponencial $e^T$ de las cotas DV y NWJ no está normalizado, un solo par extremo puede dominar todo un lote. InfoNCE evita esta inestabilidad al normalizar *dentro* del lote, lo que obliga a los candidatos a competir entre sí. En concreto, extraemos un par *positivo* $(x, y^+) \sim P_{X,Y}$, donde llamamos *ancla* (en inglés, anchor) a $x$, junto con $N - 1$ *negativos* $y_2, \ldots, y_N$ extraídos de forma independiente de la marginal $P_Y$. Puntuamos los $N$ candidatos con un crítico $T(x, y)$ y pasamos las puntuaciones por una función softmax para predecir qué candidato es la pareja verdadera. La *pérdida InfoNCE* :cite:`Oord.Li.Vinyals.2018` es la entropía cruzada resultante:
+Como el término exponencial $e^T$ de las cotas DV y NWJ no está normalizado, un solo par extremo puede dominar todo un lote. InfoNCE evita esta inestabilidad al normalizar *dentro* del lote, lo que obliga a los candidatos a competir entre sí. En concreto, extraemos un par *positivo* $(x, y^+) \sim P_{X,Y}$, donde llamamos *ancla* (anchor) a $x$, junto con $N - 1$ *negativos* $y_2, \ldots, y_N$ extraídos de forma independiente de la marginal $P_Y$. Puntuamos los $N$ candidatos con un crítico $T(x, y)$ y pasamos las puntuaciones por una función softmax para predecir qué candidato es la pareja verdadera. La *pérdida InfoNCE* :cite:`Oord.Li.Vinyals.2018` es la entropía cruzada resultante:
 
 <!--en:fedf1620-->
 donde la esperanza se toma tanto sobre el par positivo como sobre los $N - 1$ negativos. La estimación correspondiente de la información mutua resta esta pérdida de $\log N$:
@@ -735,10 +734,10 @@ Ahora podemos comparar DV, NWJ e InfoNCE en igualdad de condiciones: tamaño del
 Un par conjunto típico tiene una pmi cercana a $I$. Bajo la distribución producto $P_X \otimes P_Y$, un par así ocurre con probabilidad aproximada de $e^{-I}$, ya que $p(x)\,p(y) = p(x, y)\,e^{-\textrm{pmi}}$. En otras palabras, aproximadamente uno de cada $e^I$ pares desemparejados parece lo bastante verosímil como para pasar por un par genuino. Cada uno de estos *pares raros* lleva un peso enorme $e^{\textrm{pmi}} \approx e^I$, y entre todos explican la totalidad de la esperanza $\mathbb{E}[e^{\textrm{pmi}}] = 1$. Un lote de tamaño $N$ contiene en promedio alrededor de $N e^{-I}$ pares de este tipo: unos seis en $I = 3$, dos en $I = 4$ y solo $0.3$ en $I = 6$.
 
 <!--en:19a0e6c5-->
-Mientras un lote contenga varios pares raros, su media muestral de $e^{\textrm{pmi}}$ se mantiene cerca de $1$ y las tres cotas deberían coincidir. Cuando el recuento esperado $N e^{-I}$ cae por debajo de $1$, la mayoría de los lotes no contiene ningún par raro. Llamemos *desabastecido* (en inglés, starved) a un lote así. En un lote desabastecido, el promedio de $e^{\textrm{pmi}}$ es cercano a cero: NWJ devuelve entonces la media del lote de $T^*$ menos casi nada (alrededor de $I + 1$, un nat por encima), mientras que DV resta el logaritmo de un número diminuto y sobreestima el valor en muchos nats.
+Mientras un lote contenga varios pares raros, su media muestral de $e^{\textrm{pmi}}$ se mantiene cerca de $1$ y las tres cotas deberían coincidir. Cuando el recuento esperado $N e^{-I}$ cae por debajo de $1$, la mayoría de los lotes no contiene ningún par raro. Llamemos *desabastecido* (starved) a un lote así. En un lote desabastecido, el promedio de $e^{\textrm{pmi}}$ es cercano a cero: NWJ devuelve entonces la media del lote de $T^*$ menos casi nada (alrededor de $I + 1$, un nat por encima), mientras que DV resta el logaritmo de un número diminuto y sobreestima el valor en muchos nats.
 
 <!--en:94d14f76-->
-Como NWJ es insesgado, algo debe compensar esos lotes desabastecidos. Ese contrapeso es un lote *con acierto* (en inglés, hit), es decir, uno que por azar contiene un par desemparejado con $e^{\textrm{pmi}} \geq N$. Un solo par así suma al menos $1$ a la media de $e^{\textrm{pmi}}$ en el lote y arrastra NWJ hacia abajo al menos un nat, dejándolo cerca de $I$ o, en ocasiones, muy por debajo. En $I = 6$, un par raro tiene $e^{\textrm{pmi}} \approx e^6 = 403 > N$, de modo que todo lote que contenga uno es un lote con acierto. Con un promedio de $0.3$ pares raros por lote, aproximadamente uno de cada cuatro lotes debería registrar un acierto, mientras que la mayoría de los restantes queda desabastecida.
+Como NWJ es insesgado, algo debe compensar esos lotes desabastecidos. Ese contrapeso es un lote *con acierto* (hit), es decir, uno que por azar contiene un par desemparejado con $e^{\textrm{pmi}} \geq N$. Un solo par así suma al menos $1$ a la media de $e^{\textrm{pmi}}$ en el lote y arrastra NWJ hacia abajo al menos un nat, dejándolo cerca de $I$ o, en ocasiones, muy por debajo. En $I = 6$, un par raro tiene $e^{\textrm{pmi}} \approx e^6 = 403 > N$, de modo que todo lote que contenga uno es un lote con acierto. Con un promedio de $0.3$ pares raros por lote, aproximadamente uno de cada cuatro lotes debería registrar un acierto, mientras que la mayoría de los restantes queda desabastecida.
 
 <!--en:2b5330df-->
 InfoNCE se comporta de una manera por completo distinta. Al normalizar dentro del lote, un negativo convincente afecta como máximo a una fila de la función softmax. Debería mantenerse estable justo donde predice la :eqref:`eq_mdl-infonce-smooth-min`, alrededor de $4.6$ nats en $I = 6$. Observemos que la transición $N e^{-I} \approx 1$ se produce en $I \approx \ln N$. El logaritmo del tamaño del lote limita a DV y NWJ tanto como a InfoNCE; DV y NWJ solo ocultan ese límite tras una varianza explosiva en lugar de un techo visible.

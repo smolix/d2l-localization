@@ -319,23 +319,28 @@ where the dictionary (DLE) or settled technical usage has it.
 ### 3.5 The English term in parentheses
 
 Add the English once per page (one numbered section of the book), at the first
-occurrence of a key term in body text, as `(en inglés, …)`, lower case as in
-the glossary, roman, outside the emphasis markers. Check the English page in
-CONTEXT: if an earlier unit of the page introduced the term, do not repeat it.
+occurrence of a key term in body text, as the bare English in parentheses,
+`(…)`, lower case as in the glossary, roman, outside the emphasis markers. No
+label: write *relleno* (padding), never *relleno* (en inglés, padding); the
+reader sees that the word is English **[ruled 2026-12-01]**. Check the English
+page in CONTEXT: if an earlier unit of the page introduced the term, do not
+repeat it.
 
 - Gloss Spanish terms whose English form the reader meets in code and papers
-  and would not guess: *relleno* (en inglés, padding), *núcleo* (en inglés,
-  kernel), *sobreajuste* (en inglés, overfitting), *ajuste fino* (en inglés,
-  fine-tuning), *política* (en inglés, policy), *lote* (en inglés, batch).
+  and would not guess: *relleno* (padding), *núcleo* (kernel), *sobreajuste*
+  (overfitting), *ajuste fino* (fine-tuning), *política* (policy), *lote*
+  (batch).
 - Do not gloss loans (dropout, token), cognates (regularización, gradiente,
   tensor, matriz, convolución, correlación cruzada), or school vocabulary
   (derivada, probabilidad, media). ✗ correlación cruzada bidimensional
   (two-dimensional cross-correlation) *(test)*.
-- With an acronym: *descenso de gradiente estocástico* (en inglés, stochastic
+- With an acronym: *descenso de gradiente estocástico* (stochastic
   gradient descent, SGD); afterwards write what the English writes (SGD).
 - Where the English itself names the term in emphasis, the emphasis goes on
   the Spanish term: "a border of zeros (*padding*)" → un marco de ceros
-  (*relleno*; en inglés, padding) *(test)*.
+  (*relleno*; padding) *(test)*. A gloss inside a parenthesis that goes on
+  after it is separated by semicolons: (*calentamiento de la tasa de
+  aprendizaje*; learning-rate warmup; véase la :numref:`sec_scheduler`).
 - Never in headings, captions, slides, exercises or table cells.
 
 Reason: readers go on to English papers, documentation and code; once per page
@@ -603,7 +608,7 @@ Would need new code:
 6. Keep *computadora*, *archivo*, *costo*, *video*, *píxel*, *bucle* and *punto flotante* unless the live glossary specifies a different preferred term in that sense.
 7. Keep *dropout*, *stride*, *token*, *prompt*, *embedding*, *logit*, *softmax*, *momentum*, *framework*, *pooling* and *Transformer*. Use *relleno*, *núcleo*, *lote*, *minilote*, *ajuste fino*, *preentrenamiento*, *atención*, *retropropagación*, *parada temprana* and *decaimiento de pesos* for their respective concepts.
 8. Set loans in roman type. Preserve emphasis present in the English.
-9. At the first eligible occurrence per page, gloss the term as `(en inglés, …)`, following §3.5.
+9. At the first eligible occurrence per page, gloss the term with the bare English in parentheses, `(…)`, following §3.5 (no "en inglés," label; ruled 2026-12-01).
 10. Preserve the source spelling of people's names, including Markov, Chebyshev and Kolmogorov.
 11. A matrix entry is an *elemento*. Acronyms take their number from the article (*las GPU*). Countable loans take the plural forms in §3.3 (*los tokens*, *los Transformers*).
 12. Use the *usted* imperative for exercises, the infinitive for slide instructions and impersonal wording for concept checks.

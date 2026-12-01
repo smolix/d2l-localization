@@ -322,26 +322,28 @@ performar, rodar for "run" in prose).
 ### 3.6 The English term in parentheses
 
 Add the English once per page (one numbered section of the book), at the first
-occurrence of a key term in body text, as `(em inglês, …)`, lower case, no
-italics, outside the emphasis markers. Check the English page in CONTEXT: if
-an earlier unit of the page introduced the term, do not repeat it.
+occurrence of a key term in body text, as the bare English in parentheses,
+`(…)`, lower case, no italics, outside the emphasis markers. No label: write
+*sobreajuste* (overfitting), never *sobreajuste* (em inglês, overfitting); the
+reader sees that the word is English **[ruled 2026-12-01]**. Check the English
+page in CONTEXT: if an earlier unit of the page introduced the term, do not
+repeat it.
 
 - Gloss Portuguese terms whose English differs and that the reader meets in
-  code and papers: *sobreajuste* (em inglês, overfitting), *preenchimento* (em
-  inglês, padding), *taxa de aprendizado* (em inglês, learning rate),
-  *ajuste fino* (em inglês, fine-tuning).
+  code and papers: *sobreajuste* (overfitting), *preenchimento* (padding),
+  *taxa de aprendizado* (learning rate), *ajuste fino* (fine-tuning).
 - Do not gloss loans (kernel, dropout), cognates a reader recognises
   (regularização, gradiente, tensor, convolução), descriptive phrases (✗ O:
   "um *mapa de bordas* (edge map)", "*correlação cruzada bidimensional*
   (two-dimensional cross-correlation)"), or school vocabulary (derivada,
   probabilidade, média).
-- With an acronym: *rede neural convolucional* (em inglês, convolutional
+- With an acronym: *rede neural convolucional* (convolutional
   neural network, CNN); afterwards write what the English writes (CNN).
 - An English name that abbreviates English words keeps them and adds the
   meaning: im2col (de "image to columns", imagem para colunas).
 - Never in headings, captions, slides, exercises or table cells.
 
-✓ "(*preenchimento*; em inglês, padding)" follows the rule when the term sits
+✓ "(*preenchimento*; padding)" follows the rule when the term sits
 inside a parenthesis already. ✗ F: "(*preenchimento*, do inglês padding)" (*do
 inglês* gives an etymology) ✗ S: "(*preenchimento*, ou *padding*)" (adds
 emphasis and a second term).
@@ -651,7 +653,7 @@ section named.
 11. **exploitation** → explotação, to keep it apart from exploração
     (exploration) (§8.1)? Proposed: explotação; the alternative is
     *aproveitamento*.
-12. **The English gloss** as `(em inglês, …)`, once per page, only for
+12. **The English gloss** as the bare English in parentheses, `(…)` (no "em inglês" label; ruled 2026-12-01), once per page, only for
     Portuguese terms whose English differs (§3.6)? Proposed: yes.
 13. **Capital after a bold lead-in** on slides (`**Rótulo:** Texto …`), lower
     case after every other colon (§2)? Proposed: yes.

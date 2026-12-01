@@ -9,8 +9,7 @@ parámetros del modelo, derivar un promedio de este tipo resulta sencillo. La
 derivada de un promedio es igual al promedio de las derivadas, por lo que el
 descenso de gradiente con minilotes la calcula directamente sin maquinaria
 adicional. La dificultad aparece cuando los parámetros controlan la propia
-distribución de probabilidad. Un autocodificador variacional (en inglés,
-variational autoencoder, VAE) extrae su código latente de una distribución cuya
+distribución de probabilidad. Un autocodificador variacional (variational autoencoder, VAE) extrae su código latente de una distribución cuya
 media y varianza produce su codificador; un agente de gradiente de política
 (:numref:`sec_policygradient`) muestrea acciones de la misma política que
 intenta mejorar. En ambos casos, el objetivo es una esperanza sobre muestras
@@ -37,7 +36,7 @@ El cálculo ofrece dos respuestas fundamentalmente distintas. Ambas expresan la
 esperanza como una integral (:numref:`sec_mdl-integral_calculus`) e introducen
 la derivada dentro de ella. A partir de ahí divergen: el estimador de *función
 score* deriva la densidad de probabilidad sin tocar las muestras, mientras que
-el estimador *por trayectoria* (en inglés, pathwise) deriva las muestras sin
+el estimador *por trayectoria* (pathwise) deriva las muestras sin
 tocar la densidad del ruido. Ninguno de los dos métodos domina en todos los
 escenarios, y compararlos (:numref:`subsec_mdl-stochastic-gradient-estimators`)
 es el objetivo central de esta sección. Primero recordamos brevemente cómo se
@@ -179,7 +178,7 @@ obtenemos
 
 <!--en:e600e67b-->
 El miembro derecho es la media de $x$ bajo la densidad *inclinada*
-exponencialmente (en inglés, tilted), proporcional a $e^{\theta x}p(x)$. Para la
+exponencialmente (tilted), proporcional a $e^{\theta x}p(x)$. Para la
 densidad normal estándar, completar el cuadrado mediante
 $\theta z-\tfrac12z^2=\tfrac12\theta^2-\tfrac12(z-\theta)^2$ muestra que la
 densidad inclinada es $\mathcal N(\theta,1)$ y que
@@ -244,7 +243,7 @@ $\mathbb{E}[\nabla_{\boldsymbol\theta}g(X,\boldsymbol\theta)]$).
 
 <!--en:20003492-->
 Como el score tiene media cero, podemos restar a $g(X)$ cualquier **nivel de
-referencia** (en inglés, baseline) constante $b$ (independiente de $x$) sin
+referencia** (baseline) constante $b$ (independiente de $x$) sin
 sesgar el estimador (:numref:`sec_baselines`):
 $\mathbb{E}[(g(X)-b)\nabla_{\boldsymbol\theta}\log p_{\boldsymbol\theta}(X)]=\mathbb{E}[g(X)\nabla_{\boldsymbol\theta}\log p_{\boldsymbol\theta}(X)]$.
 Una buena elección de $b$ puede reducir considerablemente la varianza de la

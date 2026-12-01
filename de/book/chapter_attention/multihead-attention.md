@@ -2,7 +2,7 @@
 # Self-Attention mit mehreren Köpfen
 
 <!--en:cc5898f1-->
-In den Beispielen aus :numref:`sec_attention-scoring-functions` stammten die Abfragen (engl. query) aus einer Sequenz, die Schlüssel (engl. key) und Werte (engl. value) aus einer anderen. Ein Sprachmodell, das nur aus einem Decoder besteht, hat nur eine Sequenz. Um jedes Token in seinen Kontext einzuordnen, muss das Modell Abfragen, Schlüssel und Werte aus dieser Sequenz selbst ableiten.
+In den Beispielen aus :numref:`sec_attention-scoring-functions` stammten die Abfragen (query) aus einer Sequenz, die Schlüssel (key) und Werte (value) aus einer anderen. Ein Sprachmodell, das nur aus einem Decoder besteht, hat nur eine Sequenz. Um jedes Token in seinen Kontext einzuordnen, muss das Modell Abfragen, Schlüssel und Werte aus dieser Sequenz selbst ableiten.
 
 <!--en:8d797dd7-->
 Betrachten wir den Satz *„Alice gave Bob the book“*. Um *gave* zu verstehen, muss klar sein, wer gibt (*Alice*), wer etwas erhält (*Bob*) und welcher Gegenstand den Besitzer wechselt (*book*). Bei der *Self-Attention* :cite:`Cheng.Dong.Lapata.2016,Lin.Feng.Santos.ea.2017,Vaswani.Shazeer.Parmar.ea.2017` projiziert jedes Token seine Darstellung in eine Abfrage, einen Schlüssel und einen Wert. So kann *gave* die anderen Wörter im Satz abfragen und deren Werte zusammenführen.
@@ -58,7 +58,7 @@ Warum verwenden wir getrennte Matrizen $\mathbf{W}_q$ und $\mathbf{W}_k$? Diente
 ## Grenzen eines einzelnen Kopfes
 
 <!--en:07b351d6-->
-In unserem Satz aus fünf Wörtern fasste *gave* die Wörter *Alice*, *Bob* und *book* zu einem einzigen gewichteten Mittelwert zusammen. Wie stark schränkt uns eine einzige Attention-Verteilung pro Abfrage ein? Um diesen Flaschenhals zu quantifizieren, betrachten wir die *Aufgabe, beide Werte zu kopieren* (engl. copy-both task). An zwei Quellpositionen stehen unabhängige standardnormalverteilte Wertvektoren $\mathbf{v}_1,
+In unserem Satz aus fünf Wörtern fasste *gave* die Wörter *Alice*, *Bob* und *book* zu einem einzigen gewichteten Mittelwert zusammen. Wie stark schränkt uns eine einzige Attention-Verteilung pro Abfrage ein? Um diesen Flaschenhals zu quantifizieren, betrachten wir die *Aufgabe, beide Werte zu kopieren* (copy-both task). An zwei Quellpositionen stehen unabhängige standardnormalverteilte Wertvektoren $\mathbf{v}_1,
 \mathbf{v}_2 \in \mathbb{R}^{d_v}$. Ihre Schlüssel sind fest und hängen nur von der Position ab. Eine einzige Abfrage soll durch lineares Auslesen die Verkettung $\mathbf{t} = [\mathbf{v}_1;
 \mathbf{v}_2] \in \mathbb{R}^{2d_v}$ ausgeben.
 

@@ -14,7 +14,7 @@ La regresión de velocidad, la ecuación diferencial ordinaria de flujo de proba
 3. **Evaluación:** La distancia de Fréchet (FD) :cite:`Heusel.Ramsauer.Unterthiner.ea.2017` entre las distribuciones de características reales y generadas que extrae un clasificador de dominio, calibrada respecto a su suelo de referencia para muestras finitas.
 
 <!--en:579cb42d-->
-4. **Guiado:** *Guiado sin clasificador* (en inglés, classifier-free guidance, CFG) :cite:`Dhariwal.Nichol.2021,Ho.Salimans.2022`, que extrapola a lo largo de la diferencia entre las predicciones condicional y no condicional para intercambiar diversidad de las muestras por tipicidad de clase.
+4. **Guiado:** *Guiado sin clasificador* (classifier-free guidance, CFG) :cite:`Dhariwal.Nichol.2021,Ho.Salimans.2022`, que extrapola a lo largo de la diferencia entre las predicciones condicional y no condicional para intercambiar diversidad de las muestras por tipicidad de clase.
 
 <!--en:4b6d1696-->
 Implementamos y medimos los cuatro componentes en Fashion-MNIST con una U-Net de 1.2 millones de parámetros que se puede entrenar en una sola GPU.
@@ -29,7 +29,7 @@ Implementamos y medimos los cuatro componentes en Fashion-MNIST con una U-Net de
 La red de la :numref:`sec_diffusion-gaussian-paths`, `TimeMLP`, recibía un punto y un instante de tiempo y devolvía un punto del mismo tamaño. Una red para imágenes mantiene este contrato: recibe una imagen ruidosa $\mathbf{x}_t$ y el tiempo $t$, y devuelve una predicción de la misma forma, en este caso la velocidad. Las convoluciones se adaptan bien a las imágenes, pero una pila de convoluciones de $3 \times 3$ a resolución completa hace que cada píxel de salida dependa de una ventana pequeña de la entrada, mientras que con mucho ruido la red debe decidir a partir de toda la imagen si una mancha borrosa es un zapato o un bolso.
 
 <!--en:ad467f8a-->
-La U-Net trabaja a varias resoluciones. Un codificador reduce la resolución a la mitad dos veces, de $28 \times 28$ a $14 \times 14$ y luego a $7 \times 7$, y duplica los canales una vez, de 64 a 128, de modo que una convolución de $3 \times 3$ en el nivel inferior abarca casi toda la imagen; un decodificador vuelve a aumentar la resolución hasta $28 \times 28$. El cuello de botella por sí solo perdería el detalle fino, como el borde de una manga o las rayas de una zapatilla, por lo que en cada resolución el decodificador recibe además las características del codificador de esa misma resolución, concatenadas con las suyas propias. Estas *conexiones de salto* (en inglés, skip connections) dan a la red su forma de U (:numref:`fig_diffusion-unet`). Ronneberger et al. la diseñaron para segmentar estructuras en imágenes de microscopio, una tarea que pide una etiqueta por píxel: una salida del tamaño de la entrada que depende tanto de la imagen completa como del detalle en cada píxel. Un modelo de eliminación de ruido exige lo mismo.
+La U-Net trabaja a varias resoluciones. Un codificador reduce la resolución a la mitad dos veces, de $28 \times 28$ a $14 \times 14$ y luego a $7 \times 7$, y duplica los canales una vez, de 64 a 128, de modo que una convolución de $3 \times 3$ en el nivel inferior abarca casi toda la imagen; un decodificador vuelve a aumentar la resolución hasta $28 \times 28$. El cuello de botella por sí solo perdería el detalle fino, como el borde de una manga o las rayas de una zapatilla, por lo que en cada resolución el decodificador recibe además las características del codificador de esa misma resolución, concatenadas con las suyas propias. Estas *conexiones de salto* (skip connections) dan a la red su forma de U (:numref:`fig_diffusion-unet`). Ronneberger et al. la diseñaron para segmentar estructuras en imágenes de microscopio, una tarea que pide una etiqueta por píxel: una salida del tamaño de la entrada que depende tanto de la imagen completa como del detalle en cada píxel. Un modelo de eliminación de ruido exige lo mismo.
 
 <!--en:74a12e60-->
 ![La U-Net de esta sección. Dos etapas de submuestreo, un cuello de botella de $7 \times 7$ y dos etapas de sobremuestreo, con conexiones de salto que concatenan las características del codificador con las del decodificador en la misma resolución. El tiempo y la etiqueta de clase se convierten en embeddings, pasan por un pequeño MLP y se suman dentro de cada bloque.](../img/mdl-diffusion-unet.svg)
@@ -38,7 +38,7 @@ La U-Net trabaja a varias resoluciones. Un codificador reduce la resolución a l
 Una sola red elimina el ruido en todos los niveles de ruido, y la mejor predicción cambia según ese nivel: cerca de $t = 0$ la imagen limpia es casi igual a la entrada, mientras que en $t = 1$ solo se puede estimar como un promedio de muchas imágenes. Por tanto, el tiempo entra en cada bloque. La función `d2l.time_embedding` de la :numref:`sec_diffusion-denoising` transforma $t$ en senos y cosenos a 64 frecuencias, espaciadas geométricamente de 1 a 64 radianes por unidad de tiempo. Es la misma construcción que las codificaciones posicionales de la :numref:`sec_positional-information`, pero con frecuencias elegidas para tiempos entre 0 y 1 en lugar de posiciones de hasta miles, de modo que niveles de ruido cercanos obtengan características claramente distintas. Un MLP de dos capas las convierte en un único vector, y cada bloque suma una proyección aprendida de ese vector a sus mapas de características, con un sesgo por canal.
 
 <!--en:02724180-->
-Cada bloque aplica dos convoluciones de $3 \times 3$ con normalización por grupos (en inglés, group normalization), suma entre ambas una proyección del embedding de condicionamiento y mantiene una conexión residual alrededor de las dos. La normalización por grupos calcula sus estadísticas sobre grupos de canales dentro de una misma imagen, de modo que, a diferencia de la normalización por lotes, no mezcla las estadísticas de imágenes con distintos niveles de ruido.
+Cada bloque aplica dos convoluciones de $3 \times 3$ con normalización por grupos (group normalization), suma entre ambas una proyección del embedding de condicionamiento y mantiene una conexión residual alrededor de las dos. La normalización por grupos calcula sus estadísticas sobre grupos de canales dentro de una misma imagen, de modo que, a diferencia de la normalización por lotes, no mezcla las estadísticas de imágenes con distintos niveles de ruido.
 
 <!--en:eb29fac0-->
 `d2l.Conv` es `nnx.Conv` con pesos y sesgos extraídos de $U(-a, a)$, donde $a = 1/\sqrt{\textrm{fan-in}}$, igual que hace `d2l.Linear` en las capas densas, en lugar de la configuración predeterminada de Flax con pesos de distribución normal de LeCun y sesgos nulos.
@@ -189,10 +189,10 @@ actualización, desplaza la media un pequeño paso hacia los pesos actuales,
 
 <!--en:7b84e9b9-->
 de modo que los pesos de hace $n_{1/2}$ actualizaciones pesan la mitad que los
-actuales; $n_{1/2}$ es la *semivida* (en inglés, half-life). Usamos
+actuales; $n_{1/2}$ es la *semivida* (half-life). Usamos
 $n_{1/2} = 1000$, lo que reduce la diferencia en un 0.07 % en cada
 actualización. Los artículos y bibliotecas suelen especificar en su lugar el
-*decaimiento* (en inglés, decay) $2^{-1/n_{1/2}}$, aquí 0.9993, por lo que
+*decaimiento* (decay) $2^{-1/n_{1/2}}$, aquí 0.9993, por lo que
 conviene saber convertir entre ambos.
 
 <!--en:cae34e39-->
@@ -251,8 +251,7 @@ imagen.
 La red de características clasifica correctamente alrededor del 93 % de las
 imágenes de prueba, de modo que sus características separan bien las clases.
 `fd_and_agreement` calcula la FD de un conjunto de muestras respecto a las
-características de referencia, junto con su *concordancia de clase* (en
-inglés, class agreement), es decir, la fracción de muestras que la red de
+características de referencia, junto con su *concordancia de clase* (class agreement), es decir, la fracción de muestras que la red de
 características asigna a la clase solicitada. Evaluamos 5000 muestras frente a
 las primeras 5000 imágenes de prueba.
 
@@ -277,8 +276,7 @@ $n$ imágenes de prueba, el conjunto de referencia de las muestras, con
 $n = 1{,}000$ y con $n = 5{,}000$. Llamamos al resultado el *valor de
 referencia* de la FD para ese tamaño. Si el sesgo varía como $1/n$, el valor
 con 5000 imágenes debería ser aproximadamente una quinta parte del obtenido
-con 1000. Junto a él mostramos la distancia Inception con núcleo (en inglés,
-kernel inception distance, KID) de :citet:`Binkowski.Sutherland.Arbel.ea.2018`,
+con 1000. Junto a él mostramos la distancia Inception con núcleo (kernel inception distance, KID) de :citet:`Binkowski.Sutherland.Arbel.ea.2018`,
 una estimación insesgada del cuadrado de la discrepancia máxima de medias con
 un núcleo cúbico sobre las mismas características (:numref:`sec_dcgan`), cuyo
 valor esperado para dos conjuntos de imágenes reales es cero para todo $n$.
@@ -298,7 +296,7 @@ número de imágenes y la misma red de características. Se consideran iguales
 dos FD de 5000 imágenes que difieran en menos de unos 0.05, la dispersión de
 los cinco conjuntos reales; con 1000 imágenes esa dispersión es de 0.15 a 0.2.
 Las secciones siguientes muestran el valor de referencia junto a sus
-puntuaciones como el *suelo* (en inglés, floor), la puntuación que
+puntuaciones como el *suelo* (floor), la puntuación que
 alcanzaría en promedio un generador perfecto.
 
 <!--en:3fba772a-->
@@ -363,11 +361,10 @@ la clase $c$, y $p(c)$ desaparece al tomar el gradiente del logaritmo:
 
 <!--en:ca5f46d7-->
 El score de la clase es el score de todos los datos más el gradiente de la
-log-probabilidad de un clasificador. El *guiado por clasificador* (en inglés,
-classifier guidance) :cite:`Dhariwal.Nichol.2021` aporta el segundo término
+log-probabilidad de un clasificador. El *guiado por clasificador* (classifier guidance) :cite:`Dhariwal.Nichol.2021` aporta el segundo término
 mediante un clasificador independiente
 $p_{\boldsymbol{\phi}}(c \mid \mathbf{x}, t)$ y lo multiplica por una *escala
-de guiado* (en inglés, guidance scale) $\gamma$:
+de guiado* (guidance scale) $\gamma$:
 
 <!--en:32135e85-->
 Con $\gamma = 1$ se recupera la regla de Bayes; :citet:`Dhariwal.Nichol.2021`
@@ -455,7 +452,7 @@ de todas las imágenes; para cualquier otra escala, la regla de la
 :eqref:`eq_diffusion-cfg` nunca se dedujo a partir de una distribución.
 Busquemos una de todos modos. El score guiado
 $\nabla \log p_t(\mathbf{x}) + \gamma\, \nabla \log p_t(c \mid \mathbf{x})$
-es el gradiente del logaritmo de la densidad *inclinada* (en inglés, tilted)
+es el gradiente del logaritmo de la densidad *inclinada* (tilted)
 
 <!--en:cc8fa6e1-->
 Para $\gamma > 1$, la probabilidad del clasificador se eleva a una potencia,

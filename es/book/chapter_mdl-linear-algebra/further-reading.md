@@ -35,7 +35,7 @@ A gran escala, los métodos para matrices dispersas nunca forman $\mathbf{A}^{-1
 La notación `einsum` de la :numref:`subsec_mdl-einsum` especifica el resultado matemático de contraer varios tensores, pero deja abierto el orden en que se calculan las contracciones por pares. Esa elección puede marcar una diferencia enorme: para matrices de $n\times n$, calcular $(\mathbf{A}\mathbf{B})\mathbf{x}$ requiere aproximadamente $n^3$ multiplicaciones, mientras que $\mathbf{A}(\mathbf{B}\mathbf{x})$ solo necesita $2n^2$. Cuando intervienen muchos factores, elegir el orden más económico se convierte en una búsqueda sobre parentizaciones, que `np.einsum(..., optimize=True)` y el paquete `opt_einsum` :cite:`Smith.Gray.2018` automatizan.
 
 <!--en:efaab0e0-->
-La idea de la aproximación de bajo rango también se extiende más allá de las matrices a los tensores de orden superior, aunque con una salvedad importante. Un tensor de orden tres puede escribirse como una suma de productos exteriores de rango uno $\mathbf{a}_i\otimes\mathbf{b}_i\otimes\mathbf{c}_i$ (la descomposición CP), como un pequeño tensor núcleo multiplicado por una matriz de factores a lo largo de cada modo (la descomposición de Tucker) o como una cadena de núcleos de orden tres (el tren tensorial —en inglés, tensor train— de :citet:`Oseledets.2011`). Por desgracia, en general no existe para los tensores nada tan limpio como el teorema de Eckart-Young: determinar el rango CP es un problema NP-difícil y puede que ni siquiera exista una mejor aproximación de un rango CP dado. El artículo de revisión de :citet:`Kolda.Bader.2009` es la guía de referencia sobre las descomposiciones CP y de Tucker y sus algoritmos.
+La idea de la aproximación de bajo rango también se extiende más allá de las matrices a los tensores de orden superior, aunque con una salvedad importante. Un tensor de orden tres puede escribirse como una suma de productos exteriores de rango uno $\mathbf{a}_i\otimes\mathbf{b}_i\otimes\mathbf{c}_i$ (la descomposición CP), como un pequeño tensor núcleo multiplicado por una matriz de factores a lo largo de cada modo (la descomposición de Tucker) o como una cadena de núcleos de orden tres (el tren tensorial —tensor train— de :citet:`Oseledets.2011`). Por desgracia, en general no existe para los tensores nada tan limpio como el teorema de Eckart-Young: determinar el rango CP es un problema NP-difícil y puede que ni siquiera exista una mejor aproximación de un rango CP dado. El artículo de revisión de :citet:`Kolda.Bader.2009` es la guía de referencia sobre las descomposiciones CP y de Tucker y sus algoritmos.
 
 <!--en:058d0ee7-->
 ## Valores propios y espectros
@@ -90,8 +90,7 @@ rango, con alta probabilidad, a partir de muchos menos de $n^2$ elementos
 observados al azar, siempre que sus vectores singulares estén repartidos entre
 las coordenadas en lugar de concentrarse en unos pocos picos. Soft-Impute
 :cite:`Mazumder.Hastie.Tibshirani.2010` resuelve la versión penalizada de este
-problema alternando un paso de imputación con la umbralización suave (en inglés,
-soft-thresholding) de los valores singulares.
+problema alternando un paso de imputación con la umbralización suave (soft-thresholding) de los valores singulares.
 
 <!--en:b8f801e1-->
 ### Descomposiciones CUR y sketching
@@ -106,8 +105,7 @@ reales $\mathbf{R}$ de la matriz de datos, enlazadas mediante una pequeña matri
 núcleo $\mathbf{U}$. En la :numref:`subsec_mdl-eckart-young` vimos que la
 estrategia ingenua de elegir las columnas con mayor norma queda muy por detrás
 de la SVD truncada. :citet:`Mahoney.Drineas.2009` muestran cómo corregir esto:
-muestrear columnas y filas según sus *puntuaciones de apalancamiento* (en
-inglés, leverage scores), es decir, las longitudes al cuadrado de sus
+muestrear columnas y filas según sus *puntuaciones de apalancamiento* (leverage scores), es decir, las longitudes al cuadrado de sus
 proyecciones sobre los principales vectores singulares, permite situarse dentro de un
 pequeño factor constante del error de Eckart-Young con alta probabilidad.
 
@@ -132,7 +130,7 @@ entrada a través de un subespacio aleatorio de dimensión $k$ sin relación con
 peso preentrenado. Distintas variantes modifican esta inicialización o
 parametrización de forma sencilla. PiSSA :cite:`Meng.Wang.Zhang.2024` inicializa
 $\mathbf{B}\mathbf{A}$ con la SVD truncada de rango $k$ del peso preentrenado y
-congela el residuo, de modo que el ajuste fino (en inglés, fine-tuning) adapta
+congela el residuo, de modo que el ajuste fino (fine-tuning) adapta
 de inmediato las direcciones principales de la matriz original. DoRA
 :cite:`Liu.Wang.Yin.ea.2024` descompone cada columna de pesos en una magnitud
 escalar y una dirección unitaria, entrena las magnitudes directamente y aplica

@@ -2,10 +2,10 @@
 # Vision Transformer (ViT)
 
 <!--en:c6fa6769-->
-Las redes neuronales convolucionales (en inglés, convolutional neural networks, CNN) incorporan en su arquitectura dos supuestos geométricos sobre las imágenes (véanse el :numref:`chap_cnn` y el :numref:`chap_modern_cnn`). El primero es la **localidad espacial**. Un núcleo (en inglés, kernel) de $k \times k$ solo relaciona píxeles vecinos. El segundo es la **equivarianza a traslaciones**. Al deslizar el núcleo, se aplican los mismos pesos en cada posición $(r, c)$. ¿Puede un codificador del Transformer con la configuración bidireccional estándar (véase la :numref:`sec_transformer`) clasificar imágenes con resultados competitivos si *no* incorpora ninguna noción de vecindad en una cuadrícula 2D ni de equivarianza a traslaciones?
+Las redes neuronales convolucionales (convolutional neural networks, CNN) incorporan en su arquitectura dos supuestos geométricos sobre las imágenes (véanse el :numref:`chap_cnn` y el :numref:`chap_modern_cnn`). El primero es la **localidad espacial**. Un núcleo (kernel) de $k \times k$ solo relaciona píxeles vecinos. El segundo es la **equivarianza a traslaciones**. Al deslizar el núcleo, se aplican los mismos pesos en cada posición $(r, c)$. ¿Puede un codificador del Transformer con la configuración bidireccional estándar (véase la :numref:`sec_transformer`) clasificar imágenes con resultados competitivos si *no* incorpora ninguna noción de vecindad en una cuadrícula 2D ni de equivarianza a traslaciones?
 
 <!--en:53060e18-->
-Si aplicamos la autoatención directamente a cada píxel, el número de pares de atención crece con el cuadrado del número de píxeles. Incluso una imagen de $96 \times 96$ tiene $9{,}216$ píxeles ($9216^2 \approx 8.5 \times 10^7$ pares de atención por cabeza). :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021` presentaron el **Vision Transformer (ViT)** (véase la :numref:`fig_vit`), que tokeniza cada imagen al dividirla en una cuadrícula de **parches** (en inglés, patches) de $p \times p$ sin solapamiento. Así, una imagen de $96 \times 96$ con parches de tamaño $p = 16$ se convierte en una secuencia corta de $m = (96 / 16)^2 = 36$ tokens de parche. Se proyecta cada parche a un vector de dimensión $d$, se antepone un token `<cls>` entrenable y se suman los embeddings posicionales 1D aprendidos. Los 37 tokens pasan por $L$ bloques Transformer bidireccionales con normalización previa.
+Si aplicamos la autoatención directamente a cada píxel, el número de pares de atención crece con el cuadrado del número de píxeles. Incluso una imagen de $96 \times 96$ tiene $9{,}216$ píxeles ($9216^2 \approx 8.5 \times 10^7$ pares de atención por cabeza). :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021` presentaron el **Vision Transformer (ViT)** (véase la :numref:`fig_vit`), que tokeniza cada imagen al dividirla en una cuadrícula de **parches** (patches) de $p \times p$ sin solapamiento. Así, una imagen de $96 \times 96$ con parches de tamaño $p = 16$ se convierte en una secuencia corta de $m = (96 / 16)^2 = 36$ tokens de parche. Se proyecta cada parche a un vector de dimensión $d$, se antepone un token `<cls>` entrenable y se suman los embeddings posicionales 1D aprendidos. Los 37 tokens pasan por $L$ bloques Transformer bidireccionales con normalización previa.
 
 <!--en:87b0b119-->
 ## Parches como tokens (`PatchEmbedding`)
@@ -14,7 +14,7 @@ Si aplicamos la autoatención directamente a cada píxel, el número de pares de
 Dividimos un tensor de imágenes de forma $(B, C, H, W)$ en parches de $p \times p$ sin solapamiento y aplicamos a cada parche la misma proyección lineal $\mathbb{R}^{C p^2} \to \mathbb{R}^d$. Esto equivale a aplicar una **convolución 2D con un núcleo de tamaño $p \times p$, stride $p$ y $d$ canales de salida** y luego aplanar la cuadrícula espacial 2D de altura $H/p$ y anchura $W/p$ para obtener una secuencia de $m = (H/p)(W/p)$ vectores de token:
 
 <!--en:3ac60a92-->
-Dado un minilote (en inglés, minibatch) de cuatro imágenes de $96 \times 96$, cada una con un solo canal, y un tamaño de parche $p = 16$, `PatchEmbedding` produce $(96 / 16)^2 = 36$ tokens de parche de dimensión $d = 512$ por imagen:
+Dado un minilote (minibatch) de cuatro imágenes de $96 \times 96$, cada una con un solo canal, y un tamaño de parche $p = 16$, `PatchEmbedding` produce $(96 / 16)^2 = 36$ tokens de parche de dimensión $d = 512$ por imagen:
 
 <!--en:14fec1c0-->
 ## Arquitectura del Vision Transformer
@@ -26,7 +26,7 @@ Dado un minilote (en inglés, minibatch) de cuatro imágenes de $96 \times 96$, 
 ### Bloque del codificador (`ViTBlock`)
 
 <!--en:a7eda102-->
-Siguiendo la propuesta de :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021`, definimos `ViTBlock` como subclase del bloque configurable `d2l.TransformerBlock` (véase la :numref:`sec_transformer-block`). El bloque usa `LayerNorm` para la normalización previa y un perceptrón multicapa (en inglés, multilayer perceptron, MLP) de dos capas con activación `GELU`. El parámetro `mlp_num_hiddens` determina la anchura de la capa oculta. Por defecto, las proyecciones de atención no usan sesgo (`use_bias=False`), mientras que las dos capas lineales del MLP y la capa `LayerNorm` conservan sus sesgos:
+Siguiendo la propuesta de :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021`, definimos `ViTBlock` como subclase del bloque configurable `d2l.TransformerBlock` (véase la :numref:`sec_transformer-block`). El bloque usa `LayerNorm` para la normalización previa y un perceptrón multicapa (multilayer perceptron, MLP) de dos capas con activación `GELU`. El parámetro `mlp_num_hiddens` determina la anchura de la capa oculta. Por defecto, las proyecciones de atención no usan sesgo (`use_bias=False`), mientras que las dos capas lineales del MLP y la capa `LayerNorm` conservan sus sesgos:
 
 <!--en:147edaf3-->
 ### El token `<cls>`, los embeddings posicionales y `ViT`
@@ -41,7 +41,7 @@ Para combinar las $m$ representaciones de los parches en un único vector que re
 ### Primera ejecución de entrenamiento
 
 <!--en:ff8ef1e7-->
-Entrenamos un `ViT` de 2 bloques ($d = 512, d_{\textrm{mlp}} = 2048, H = 8, L = 2, p = 16$, $\approx 6.5\textrm{M}$ parámetros) con imágenes de $96 \times 96$ de Fashion-MNIST durante 10 épocas. Usamos AdamW ($\lambda = 0.05$) con calentamiento lineal (en inglés, linear warmup) seguido de un decaimiento cosenoidal de la tasa de aprendizaje:
+Entrenamos un `ViT` de 2 bloques ($d = 512, d_{\textrm{mlp}} = 2048, H = 8, L = 2, p = 16$, $\approx 6.5\textrm{M}$ parámetros) con imágenes de $96 \times 96$ de Fashion-MNIST durante 10 épocas. Usamos AdamW ($\lambda = 0.05$) con calentamiento lineal (linear warmup) seguido de un decaimiento cosenoidal de la tasa de aprendizaje:
 
 <!--en:865738b7-->
 Antes del entrenamiento, creamos una instancia del modelo con `model = vit()` y guardamos en `pos_init` una copia de los embeddings posicionales de los parches, inicializados al azar. Así podremos medir cuánta estructura espacial añade el entrenamiento respecto a la inicialización:
@@ -83,7 +83,7 @@ Entrenamos `CompactResNet` durante 10 épocas y repetimos el entrenamiento de `C
 Al superponer las curvas de exactitud de validación de `ViT` y `CompactResNet` durante las 10 épocas, se aprecia la diferencia de eficiencia muestral a lo largo de todo el entrenamiento:
 
 <!--en:72ac6143-->
-En un conjunto pequeño de 60 000 imágenes, sin aumento de datos ni preentrenamiento a gran escala, `CompactResNet` converge más rápido y termina con una ventaja de unos 5 puntos porcentuales de exactitud sobre `ViT`. Este resultado ilustra el compromiso fundamental que identificaron :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021`. La localidad 2D y la equivarianza a traslaciones, integradas en la arquitectura de las CNN, aportan un fuerte **sesgo inductivo** (en inglés, inductive bias) cuando hay pocos datos. El Vision Transformer, en cambio, aprende las relaciones espaciales de forma flexible a partir de los datos. Con conjuntos pequeños y sin aumento de datos, queda por detrás de las CNN. Sin embargo, las iguala o supera si se preentrena con decenas de millones de imágenes (o si se entrena con aumento intensivo de datos, destilación :cite:`touvron2021training` o reconstrucción de parches enmascarados :cite:`he2022masked`).
+En un conjunto pequeño de 60 000 imágenes, sin aumento de datos ni preentrenamiento a gran escala, `CompactResNet` converge más rápido y termina con una ventaja de unos 5 puntos porcentuales de exactitud sobre `ViT`. Este resultado ilustra el compromiso fundamental que identificaron :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021`. La localidad 2D y la equivarianza a traslaciones, integradas en la arquitectura de las CNN, aportan un fuerte **sesgo inductivo** (inductive bias) cuando hay pocos datos. El Vision Transformer, en cambio, aprende las relaciones espaciales de forma flexible a partir de los datos. Con conjuntos pequeños y sin aumento de datos, queda por detrás de las CNN. Sin embargo, las iguala o supera si se preentrena con decenas de millones de imágenes (o si se entrena con aumento intensivo de datos, destilación :cite:`touvron2021training` o reconstrucción de parches enmascarados :cite:`he2022masked`).
 
 <!--en:30ac03ff-->
 ## Resumen

@@ -17,7 +17,7 @@ Im Folgenden erklären wir, wo ein Notebook seinen Zustand speichert und wie Sie
 Ein gewöhnliches Python-Skript läuft jedes Mal von Anfang an. Zeitaufwendige Schritte wie das Laden und Vorverarbeiten eines Datensatzes wiederholen sich daher bei jedem Experiment. In einem Notebook läuft zwischen den Ausführungen ein Python-Prozess weiter (der *Kernel*). Sie laden die Daten einmal und können dann das Modell beliebig oft überarbeiten, während die Daten im Speicher bleiben. Eingebettete Diagramme und Erläuterungen zwischen den Codezellen machen dieses Ausführungsmodell für Lehre und Forschung gleichermaßen nützlich.
 
 <!--en:9b8fb374-->
-Der Speicherinhalt überdauert auch den Code, der ihn erzeugt hat. Eine Variable behält ihren Wert, wenn Sie die Zelle mit der Zuweisung bearbeiten oder löschen. Wir müssen daher wissen, wo sich dieser *Zustand* (engl. state) befindet und wie lange er erhalten bleibt.
+Der Speicherinhalt überdauert auch den Code, der ihn erzeugt hat. Eine Variable behält ihren Wert, wenn Sie die Zelle mit der Zuweisung bearbeiten oder löschen. Wir müssen daher wissen, wo sich dieser *Zustand* (state) befindet und wie lange er erhalten bleibt.
 
 <!--en:753d0092-->
 ### Dokument und Kernel
@@ -32,7 +32,7 @@ Ein Notebook besteht aus zwei Teilen. Das *Dokument* speichert Zellen und ihre g
 :numref:`fig_tools_kernel_state` zeigt einen typischen Fehler. Beim Bearbeiten haben Sie zuerst eine Zelle ausgeführt, die Daten lädt. Dann haben Sie *darüber* eine Zelle eingefügt, die das Modell definiert. Alles funktionierte, weil `data` im Kernel bereits vorhanden war. Das Dokument beschreibt jetzt einen Ablauf, den es nie gegeben hat. Wer die Zellen in der dargestellten Reihenfolge ausführt, erhält einen `NameError`. So geht es auch Ihnen, wenn Sie morgen den Kernel neu starten.
 
 <!--en:2810c168-->
-Die Ausführungszähler (engl. execution counters) nummerieren die Zellenausführungen seit dem Start des Kernels, etwa `In [3]`, `In [1]` und so weiter. Sie geben Hinweise auf den bisherigen Ablauf, bilden aber keinen Abhängigkeitsgraphen. Die beiden folgenden Zellen zeigen eine unproblematische Abhängigkeit in der Reihenfolge des Dokuments: Die zweite Zelle funktioniert nur, weil die erste bereits lief.
+Die Ausführungszähler (execution counters) nummerieren die Zellenausführungen seit dem Start des Kernels, etwa `In [3]`, `In [1]` und so weiter. Sie geben Hinweise auf den bisherigen Ablauf, bilden aber keinen Abhängigkeitsgraphen. Die beiden folgenden Zellen zeigen eine unproblematische Abhängigkeit in der Reihenfolge des Dokuments: Die zweite Zelle funktioniert nur, weil die erste bereits lief.
 
 <!--en:7e12c6e4-->
 Diese Abhängigkeit ist unproblematisch, weil sie der Lesereihenfolge folgt. Problematisch ist dagegen eine Zelle, die eine Zuweisung *weiter unten* oder eine inzwischen gelöschte Zelle voraussetzt. Halten Sie Zellen klein, trennen Sie Funktionsdefinitionen von Experimenten und übergeben Sie Daten explizit, statt globale Variablen in vielen Zellen zu verändern.

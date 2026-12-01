@@ -3,7 +3,7 @@
 
 <!--en:3e4889cc-->
 Todo modelo de este libro acaba evaluándose mediante un número calculado sobre
-datos reservados (en inglés, held-out data): una exactitud de prueba, una
+datos reservados (held-out data): una exactitud de prueba, una
 pérdida de validación o una puntuación en un benchmark. Solemos tratar ese
 número como una propiedad intrínseca del modelo, aunque también refleja los
 ejemplos concretos que cayeron en el conjunto de prueba. Supongamos que un
@@ -125,14 +125,14 @@ comparación al aprovechar ese conjunto de prueba compartido.
 <!--en:1ce619a2-->
 Un estimador puede fallar respecto al valor verdadero de dos maneras distintas:
 apuntar fuera del centro en promedio o dispersarse mucho alrededor de su propio
-promedio. El *sesgo* (en inglés, bias) de $\hat\theta_n$ mide el primer tipo de
+promedio. El *sesgo* (bias) de $\hat\theta_n$ mide el primer tipo de
 error, la desviación sistemática entre el valor medio del estimador y el
 parámetro verdadero,
 
 <!--en:f0deca55-->
 donde la esperanza se toma sobre la extracción aleatoria de la muestra. Cuando
 el sesgo es cero para todo valor posible de $\theta$, decimos que el estimador
-es *insesgado* (en inglés, unbiased). La *varianza* mide el segundo tipo de
+es *insesgado* (unbiased). La *varianza* mide el segundo tipo de
 error, cuánto fluctúa $\hat\theta_n$ alrededor de su propio centro, y su raíz
 cuadrada es el *error estándar*,
 
@@ -154,7 +154,7 @@ de sesgo es algo automático. Sin embargo, aparece un estimador sesgado en
 cuanto intentamos calcular un error estándar a partir de los datos. El error
 estándar de una media muestral depende de la varianza poblacional $\sigma^2$,
 que casi nunca se conoce y debe estimarse a partir de la misma muestra. La
-elección más natural es la *varianza de sustitución* (en inglés, plug-in
+elección más natural es la *varianza de sustitución* (plug-in
 variance), el promedio de las desviaciones al cuadrado respecto a la media
 muestral $\bar x$,
 
@@ -220,7 +220,7 @@ desviación estándar en un 20 % en promedio.
 
 <!--en:b9cc5622-->
 En las bibliotecas numéricas, la elección entre estos dos denominadores se
-indica con una opción de «delta de grados de libertad» (en inglés, delta
+indica con una opción de «delta de grados de libertad» (delta
 degrees of freedom): `np.var(x, ddof=0)` divide por $n$, mientras que
 `np.var(x, ddof=1)` divide por $n-1$.
 
@@ -233,7 +233,7 @@ intercambia deliberadamente uno por la otra. Supongamos que observamos $n=30$
 mediciones ruidosas $x_i\sim\mathcal N(\theta,\sigma^2)$ con $\theta=1$ y
 $\sigma=4$. La media muestral ordinaria $\bar x$ es insesgada, con varianza
 $\sigma^2/n=16/30\approx0.533$ (error estándar $0.73$). Consideremos ahora la
-*media contraída* (en inglés, shrunk mean) $c\,\bar x$ para un factor $0<c<1$,
+*media contraída* (shrunk mean) $c\,\bar x$ para un factor $0<c<1$,
 que acerca la media muestral a $0$. Acercarla a cero introduce un sesgo de
 $c\theta-\theta=(c-1)\theta$, pero también comprime la varianza a
 $c^2\sigma^2/n$. Con $c=0.65$, el sesgo es $-0.35$, mientras que el error
@@ -249,7 +249,7 @@ una junto a la otra.
 desviada del objetivo, pero como se dispersa mucho menos, una realización
 individual suele caer más cerca de $\theta$ que $\bar x$. Para zanjar la
 comparación, necesitamos una única medida que tenga en cuenta ambos errores a
-la vez. El *error cuadrático medio* (en inglés, mean squared error, MSE) es la
+la vez. El *error cuadrático medio* (mean squared error, MSE) es la
 distancia cuadrática promedio del estimador al parámetro verdadero,
 
 <!--en:583bd0ff-->
@@ -541,13 +541,13 @@ magnitud.
 ## Contraste de hipótesis
 
 <!--en:ae38a93e-->
-Una barra de error indica cuánta incertidumbre rodea a una sola estimación, pero la mayoría de las decisiones en aprendizaje automático comparan dos: ¿una nueva arquitectura, un nuevo optimizador o una técnica de regularización realmente superó al modelo de referencia (en inglés, baseline)? En esta subsección, primero construiremos desde cero una prueba de comparación mediante simulación, luego deduciremos su equivalente en forma cerrada y, por último, analizaremos cuántos datos necesita un experimento para detectar de forma fiable una mejora real.
+Una barra de error indica cuánta incertidumbre rodea a una sola estimación, pero la mayoría de las decisiones en aprendizaje automático comparan dos: ¿una nueva arquitectura, un nuevo optimizador o una técnica de regularización realmente superó al modelo de referencia (baseline)? En esta subsección, primero construiremos desde cero una prueba de comparación mediante simulación, luego deduciremos su equivalente en forma cerrada y, por último, analizaremos cuántos datos necesita un experimento para detectar de forma fiable una mejora real.
 
 <!--en:5b2aff34-->
 ### Comparación de dos modelos
 
 <!--en:65471322-->
-El entrenamiento de una red neuronal es intrínsecamente aleatorio: la inicialización de pesos, el barajado de los datos y las máscaras de dropout varían con la semilla aleatoria, por lo que ejecutar exactamente el mismo script de entrenamiento dos veces produce exactitudes de prueba ligeramente distintas. Supongamos que entrenamos el modelo A y el modelo B con 20 semillas cada uno y registramos sus exactitudes en el conjunto de prueba. Imaginemos que el ruido entre semillas desplaza una ejecución individual en torno a un punto porcentual, mientras que el modelo B es realmente mejor por 0.8 puntos porcentuales. Con solo esos 40 números, ¿podemos saber si B es mejor? El resumen natural es la diferencia entre las dos exactitudes medias, que servirá como *estadístico de contraste* (en inglés, test statistic).
+El entrenamiento de una red neuronal es intrínsecamente aleatorio: la inicialización de pesos, el barajado de los datos y las máscaras de dropout varían con la semilla aleatoria, por lo que ejecutar exactamente el mismo script de entrenamiento dos veces produce exactitudes de prueba ligeramente distintas. Supongamos que entrenamos el modelo A y el modelo B con 20 semillas cada uno y registramos sus exactitudes en el conjunto de prueba. Imaginemos que el ruido entre semillas desplaza una ejecución individual en torno a un punto porcentual, mientras que el modelo B es realmente mejor por 0.8 puntos porcentuales. Con solo esos 40 números, ¿podemos saber si B es mejor? El resumen natural es la diferencia entre las dos exactitudes medias, que servirá como *estadístico de contraste* (test statistic).
 
 <!--en:920bacf2-->
 Todo contraste de hipótesis comienza formulando la afirmación escéptica que intenta refutar. Aquí, la *hipótesis nula* $H_0$ afirma que ambas listas de exactitudes provienen de la misma distribución, por lo que ambos modelos rinden igual en promedio. La *hipótesis alternativa* $H_A$ afirma que sus distribuciones difieren. A continuación nos preguntamos: si $H_0$ fuera cierta, ¿cuán sorprendente sería observar una diferencia al menos tan grande como la obtenida? Si esa diferencia resultara muy improbable solo por azar, *rechazamos* $H_0$; de lo contrario, *no la rechazamos*. Esta redacción asimétrica es deliberada: no rechazar $H_0$ no demuestra que los modelos sean iguales, del mismo modo que un veredicto de «no culpable» en un juicio no demuestra la inocencia.
@@ -685,7 +685,7 @@ La salvaguarda más sencilla es la *corrección de Bonferroni* :cite:`Bonferroni
 Observemos cuán general es esta cota: limita la probabilidad de cometer *cualquier* falso descubrimiento a $\alpha$ sin suponer nada sobre cómo se correlacionan las $m$ pruebas. Para 20 pruebas independientes ejecutadas con $0.05/20$, la probabilidad de obtener al menos un falso positivo baja de $0.64$ a $1-(1-0.0025)^{20}\approx0.049$.
 
 <!--en:397c9b86-->
-Por desgracia, cuando $m$ alcanza los cientos o miles, dividir por $m$ vuelve el umbral de Bonferroni tan estricto que los descubrimientos genuinos quedan ocultos. En cribados a gran escala, la estadística controla en su lugar la *tasa de falsos descubrimientos* (en inglés, false discovery rate, FDR), es decir, la fracción esperada de falsos positivos entre las hipótesis que rechazamos. El procedimiento de Benjamini-Hochberg :cite:`Benjamini.Hochberg.1995` mantiene esta tasa en $\alpha$ o por debajo siempre que los valores $p$ sean independientes o tengan dependencia positiva; el ejercicio :exref:`ex_mdl-statistics-multiple-comparisons` introduce la regla y la evalúa mediante simulación.
+Por desgracia, cuando $m$ alcanza los cientos o miles, dividir por $m$ vuelve el umbral de Bonferroni tan estricto que los descubrimientos genuinos quedan ocultos. En cribados a gran escala, la estadística controla en su lugar la *tasa de falsos descubrimientos* (false discovery rate, FDR), es decir, la fracción esperada de falsos positivos entre las hipótesis que rechazamos. El procedimiento de Benjamini-Hochberg :cite:`Benjamini.Hochberg.1995` mantiene esta tasa en $\alpha$ o por debajo siempre que los valores $p$ sean independientes o tengan dependencia positiva; el ejercicio :exref:`ex_mdl-statistics-multiple-comparisons` introduce la regla y la evalúa mediante simulación.
 
 <!--en:b5917577-->
 ## Intervalos de confianza
@@ -760,7 +760,7 @@ Esta dualidad sugiere también una mejor práctica al comparar dos modelos: info
 ### El método delta
 
 <!--en:ad317554-->
-A menudo no nos interesa $\hat\theta$ en sí mismo, sino una función suave $g(\hat\theta)$: el logaritmo del cociente de probabilidades (en inglés, log-odds) de una exactitud, el cociente de dos pérdidas o una reducción relativa del error. ¿Cómo propagamos la barra de error a través de $g$? Cuando $g$ es diferenciable en $\theta$, un desarrollo de Taylor de primer orden da
+A menudo no nos interesa $\hat\theta$ en sí mismo, sino una función suave $g(\hat\theta)$: el logaritmo del cociente de probabilidades (log-odds) de una exactitud, el cociente de dos pérdidas o una reducción relativa del error. ¿Cómo propagamos la barra de error a través de $g$? Cuando $g$ es diferenciable en $\theta$, un desarrollo de Taylor de primer orden da
 
 <!--en:8daad20d-->
 Localmente alrededor de $\theta$, la función $g$ reescala las desviaciones pequeñas por su pendiente $|g'(\theta)|$. Al tomar desviaciones estándar y sustituir la $\theta$ desconocida por $\hat\theta$ en $g'$, obtenemos el *método delta* :cite:`Wasserman.2013`:

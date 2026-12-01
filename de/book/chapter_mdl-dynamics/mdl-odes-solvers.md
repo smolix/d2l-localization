@@ -20,7 +20,7 @@ Wir beginnen mit zwei Bewegungen, die wir von Hand berechnen können, beweisen d
 ### Abklingen, Rotation und Spirale
 
 <!--en:8b01ff8c-->
-Die einfachste Bewegung ist das *Abklingen* (engl. decay). Die Regel „Bewege dich mit einer zum Abstand proportionalen Geschwindigkeit auf null zu“ entspricht der Gleichung $\dot x=-x$. Der Punkt bezeichnet die Ableitung nach der Zeit. Mit der Anfangsbedingung $x(0)=x_0$ lautet die Lösung
+Die einfachste Bewegung ist das *Abklingen* (decay). Die Regel „Bewege dich mit einer zum Abstand proportionalen Geschwindigkeit auf null zu“ entspricht der Gleichung $\dot x=-x$. Der Punkt bezeichnet die Ableitung nach der Zeit. Mit der Anfangsbedingung $x(0)=x_0$ lautet die Lösung
 
 <!--en:a9000deb-->
 wie die Ableitung zeigt: $\dot x=-e^{-t}x_0=-x$. Mit jeder Zeiteinheit verringert sich der Abstand zum Ursprung um den Faktor $e^{-1}\approx0.37$.
@@ -51,10 +51,10 @@ Der Rotationsterm lässt die Länge unverändert, der Abklingterm verringert sie
 Die meisten Bewegungsgesetze sind nichtlinear. Wir brauchen daher eine Form, die sie alle erfasst. Das allgemeine Problem gibt ein Geschwindigkeitsfeld und einen Anfangspunkt vor:
 
 <!--en:2370ac69-->
-Hier ist $\mathbf x(t)\in\mathbb R^d$ der Zustand. Die Funktion $\mathbf f:\mathbb R^d\times\mathbb R\to\mathbb R^d$ ist ein **Vektorfeld** (engl. vector field). Sie ordnet jedem Punkt zu jeder Zeit einen Pfeil zu. Eine **Trajektorie** ist eine differenzierbare Bahn, deren Tangentenvektor zu jedem Zeitpunkt mit dem Pfeil am jeweiligen Ort übereinstimmt.
+Hier ist $\mathbf x(t)\in\mathbb R^d$ der Zustand. Die Funktion $\mathbf f:\mathbb R^d\times\mathbb R\to\mathbb R^d$ ist ein **Vektorfeld** (vector field). Sie ordnet jedem Punkt zu jeder Zeit einen Pfeil zu. Eine **Trajektorie** ist eine differenzierbare Bahn, deren Tangentenvektor zu jedem Zeitpunkt mit dem Pfeil am jeweiligen Ort übereinstimmt.
 
 <!--en:bc7cc0b4-->
-Der Vektor $\mathbf x_0$ ist der **Anfangswert** (engl. initial value), und :eqref:`eq_mdl-ode-ivp` heißt **Anfangswertproblem** (engl. initial-value problem). Hängt $\mathbf f$ nicht von $t$ ab, heißt das System **autonom**. Die Pfeile stehen fest, nur der Zustand bewegt sich. Abklingen, Rotation und Spirale entsprechen den autonomen Feldern $\mathbf f(\mathbf x)=-\mathbf x$, $\mathbf K\mathbf x$ und $\mathbf A\mathbf x$. Eine Wetterkarte ist nicht autonom, denn der Wind ändert sich, während der Ballon fliegt.
+Der Vektor $\mathbf x_0$ ist der **Anfangswert** (initial value), und :eqref:`eq_mdl-ode-ivp` heißt **Anfangswertproblem** (initial-value problem). Hängt $\mathbf f$ nicht von $t$ ab, heißt das System **autonom**. Die Pfeile stehen fest, nur der Zustand bewegt sich. Abklingen, Rotation und Spirale entsprechen den autonomen Feldern $\mathbf f(\mathbf x)=-\mathbf x$, $\mathbf K\mathbf x$ und $\mathbf A\mathbf x$. Eine Wetterkarte ist nicht autonom, denn der Wind ändert sich, während der Ballon fliegt.
 
 <!--en:b719a2ba-->
 Integrieren wir beide Seiten von $0$ bis $t$ (:numref:`sec_mdl-integral_calculus`), erhalten wir die äquivalente **Integralform**
@@ -120,7 +120,7 @@ Bei einem Anfangswert $x_0>0$ geht diese Lösung zum endlichen Zeitpunkt $t=1/x_
 Ein generatives Modell bewegt eine ganze Wolke von Anfangspunkten zugleich. Wir halten daher nun das Feld fest und variieren den Anfangspunkt. Beginnen wir mit dem einfachen Fall eines zeitunabhängigen Feldes. Auf den Wind kommen wir am Ende des Unterabschnitts zurück. Für ein autonomes, global Lipschitz-stetiges Feld schreiben wir
 
 <!--en:ab63f527-->
-für den Zustand zur Zeit $t$ auf der einzigen Trajektorie, die in $\mathbf x_0$ startet. Diese **Flussabbildung** (engl. flow map) $\Phi_t:\mathbb R^d\to\mathbb R^d$ bewegt den gesamten Raum um die Zeitspanne $t$ entlang der Pfeile vorwärts.
+für den Zustand zur Zeit $t$ auf der einzigen Trajektorie, die in $\mathbf x_0$ startet. Diese **Flussabbildung** (flow map) $\Phi_t:\mathbb R^d\to\mathbb R^d$ bewegt den gesamten Raum um die Zeitspanne $t$ entlang der Pfeile vorwärts.
 
 <!--en:1d1c4ba7-->
 Beim Abklingen lautet die Flussabbildung $\Phi_t(x)=e^{-t}x$. Folgen wir dem Fluss zunächst für die Dauer $s$ und dann für die Dauer $t$, so ergibt sich $\Phi_t(\Phi_s(x))=e^{-t}e^{-s}x=e^{-(t+s)}x=\Phi_{t+s}(x)$. Die Abbildung $\Phi_{-t}(x)=e^{t}x$ kehrt $\Phi_t$ um. Dasselbe Gesetz gilt für jedes autonome Feld:
@@ -255,10 +255,10 @@ Das Matrixexponential löst auch diese Gleichung. Eine Beobachtung führt uns zu
 =e^{-\mathbf At}\mathbf B\mathbf u$, und die rechte Seite enthält kein $\mathbf x$ mehr. Integrieren wir von $0$ bis $t$ und multiplizieren mit $e^{\mathbf At}$, erhalten wir
 
 <!--en:31f4da8a-->
-Das ist die Formel der **Variation der Konstanten** (engl. variation of constants). Sie heißt so, weil wir in der freien Lösung die Konstante $\mathbf x_0$ aus $e^{\mathbf At}\mathbf x_0$ mit der Zeit variieren lassen. Der Zustand setzt sich aus dem abgeklungenen Anfangswert und den Beiträgen aller bisherigen Eingaben zusammen. Jeder Beitrag ist seit seinem Eintreffen entsprechend abgeklungen.
+Das ist die Formel der **Variation der Konstanten** (variation of constants). Sie heißt so, weil wir in der freien Lösung die Konstante $\mathbf x_0$ aus $e^{\mathbf At}\mathbf x_0$ mit der Zeit variieren lassen. Der Zustand setzt sich aus dem abgeklungenen Anfangswert und den Beiträgen aller bisherigen Eingaben zusammen. Jeder Beitrag ist seit seinem Eintreffen entsprechend abgeklungen.
 
 <!--en:cfb77810-->
-Ein Sequenzmodell erhält pro Schritt einen Abtastwert der Eingabe. Zwischenwerte stehen ihm nicht zur Verfügung. Teilen wir die Zeit in Schritte der Länge $h$ mit Gitterzeitpunkten $t_n=nh$ und Zuständen $\mathbf x_n=\mathbf x(t_n)$. Nehmen wir an, dass die Eingabe während jedes Schritts konstant bleibt, also $\mathbf u(s)=\mathbf u_n$ für $s\in[t_n,t_n+h)$. Das entspricht einem *Halteglied nullter Ordnung* (engl. zero-order hold, ZOH). Wenden wir :eqref:`eq_mdl-ode-variation-of-constants` auf einen Schritt an, der im Zustand $\mathbf x_n$ zur Zeit $t_n$ beginnt. Wir können die Konstante $\mathbf u_n$ vor das Integral ziehen. Mit $\tau=t_{n+1}-s$ bleibt $\int_0^he^{\mathbf A\tau}d\tau$ übrig, für jeden Schritt dieselbe Matrix. Damit erfüllen die Zustände auf dem Gitter ohne jede Näherung die lineare Rekurrenz
+Ein Sequenzmodell erhält pro Schritt einen Abtastwert der Eingabe. Zwischenwerte stehen ihm nicht zur Verfügung. Teilen wir die Zeit in Schritte der Länge $h$ mit Gitterzeitpunkten $t_n=nh$ und Zuständen $\mathbf x_n=\mathbf x(t_n)$. Nehmen wir an, dass die Eingabe während jedes Schritts konstant bleibt, also $\mathbf u(s)=\mathbf u_n$ für $s\in[t_n,t_n+h)$. Das entspricht einem *Halteglied nullter Ordnung* (zero-order hold, ZOH). Wenden wir :eqref:`eq_mdl-ode-variation-of-constants` auf einen Schritt an, der im Zustand $\mathbf x_n$ zur Zeit $t_n$ beginnt. Wir können die Konstante $\mathbf u_n$ vor das Integral ziehen. Mit $\tau=t_{n+1}-s$ bleibt $\int_0^he^{\mathbf A\tau}d\tau$ übrig, für jeden Schritt dieselbe Matrix. Damit erfüllen die Zustände auf dem Gitter ohne jede Näherung die lineare Rekurrenz
 
 <!--en:c336ec23-->
 wobei die letzte Form voraussetzt, dass $\mathbf A$ invertierbar ist. In einer Dimension erhalten wir $\bar a=e^{h\lambda}$ und $\bar b=(e^{h\lambda}-1)\,b/\lambda$. Auf diesen Koeffizienten beruhen die Zustandsraummodelle aus :numref:`subsec_zoh` (dort bezeichnet $\Delta$ die Schrittweite und $h$ den Zustand).
@@ -294,7 +294,7 @@ Der Grund ist derselbe wie in :numref:`subsec_mdl-transient-growth`, wo wir den 
 ### Linearisierung an Fixpunkten
 
 <!--en:4fd8dcc1-->
-Nur wenige nichtlineare Felder haben eine geschlossene Lösung. In der Nähe eines Punktes, an dem das Feld verschwindet, verhalten sie sich jedoch oft wie ein lineares Feld. Ein **Fixpunkt** (engl. fixed point) eines autonomen Feldes ist ein Zustand $\mathbf x^\star$ mit $\mathbf f(\mathbf x^\star)=\mathbf 0$. Ein Teilchen, das wir dort absetzen, bewegt sich nie. Für ein stetig differenzierbares Feld $\mathbf f$ und eine kleine Auslenkung $\boldsymbol\delta(t)=\mathbf x(t)-\mathbf x^\star$ liefert der Satz von Taylor (:numref:`sec_mdl-multivariable_calculus`)
+Nur wenige nichtlineare Felder haben eine geschlossene Lösung. In der Nähe eines Punktes, an dem das Feld verschwindet, verhalten sie sich jedoch oft wie ein lineares Feld. Ein **Fixpunkt** (fixed point) eines autonomen Feldes ist ein Zustand $\mathbf x^\star$ mit $\mathbf f(\mathbf x^\star)=\mathbf 0$. Ein Teilchen, das wir dort absetzen, bewegt sich nie. Für ein stetig differenzierbares Feld $\mathbf f$ und eine kleine Auslenkung $\boldsymbol\delta(t)=\mathbf x(t)-\mathbf x^\star$ liefert der Satz von Taylor (:numref:`sec_mdl-multivariable_calculus`)
 
 <!--en:a98974d9-->
 In der Nähe des Fixpunkts stimmt das Feld bis auf einen Rest mit dem linearen Feld seiner Jacobi-Matrix $\mathbf J$ überein. Der Rest geht schneller gegen null als die Auslenkung. Dürfen wir ihn vernachlässigen? In den meisten Fällen ja. Ein Fixpunkt heißt **hyperbolisch**, wenn kein Eigenwert von $\mathbf J$ den Realteil null hat. Für einen hyperbolischen Fixpunkt gilt der Satz von Hartman–Grobman :cite:`Hartman.1960,Grobman.1959`, den wir ohne Beweis anführen. In der Nähe von $\mathbf x^\star$ stimmen die Trajektorien des nichtlinearen Feldes bis auf einen stetigen Koordinatenwechsel mit denen von $\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta$ überein. Die Eigenwerte der Jacobi-Matrix bestimmen dann die lokale Stabilität nach der obigen Klassifikation.

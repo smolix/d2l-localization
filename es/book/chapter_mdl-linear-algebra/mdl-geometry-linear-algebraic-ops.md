@@ -332,7 +332,7 @@ la siguiente subsección, donde completamos el ajuste de la recta.
 <!--en:bef40482-->
 Una suma ponderada $a_1\mathbf{v}_1 + \cdots + a_k\mathbf{v}_k$ se denomina
 *combinación lineal* de $\mathbf{v}_1, \ldots, \mathbf{v}_k$. El conjunto de
-todas estas combinaciones es su *espacio generado* (en inglés, span),
+todas estas combinaciones es su *espacio generado* (span),
 
 <!--en:a9e21417-->
 En $\mathbb{R}^2$ (:numref:`fig_mdl-la-span`), el espacio generado por un único
@@ -818,7 +818,7 @@ $|b|/\|\mathbf{w}\| = 1/\sqrt{5} \approx 0.45$ del origen.
 En dimensiones superiores no cambia nada. Un *hiperplano* en $\mathbb{R}^d$ es
 un conjunto $\{\mathbf{x} : \mathbf{w}\cdot\mathbf{x} + b = 0\}$ con
 $\mathbf{w} \neq \mathbf{0}$; llamamos a $\mathbf{w}$ su vector *normal* y a $b$
-su *término constante* (en inglés, offset). Es solo una copia desplazada del
+su *término constante* (offset). Es solo una copia desplazada del
 subespacio $\mathbf{w}\cdot\mathbf{x} = 0$, que tiene dimensión $d - 1$
 (:numref:`subsec_mdl-rank`): una recta en $\mathbb{R}^2$, un plano en
 $\mathbb{R}^3$ y una lámina plana de dimensión $783$ dentro del espacio de

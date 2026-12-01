@@ -5,13 +5,13 @@
 Los conjuntos de datos reales son difíciles de manejar y nunca vienen con las respuestas. Si entrenamos un algoritmo nuevo con registros reales de viviendas y obtenemos un vector de pesos $\hat{\mathbf{w}}$, no tenemos forma de conocer los parámetros verdaderos $\mathbf{w}^*$ que generaron los datos ni la pérdida mínima debida al ruido. Antes de aplicar una implementación a datos reales, quienes tienen experiencia en investigación la prueban con *datos sintéticos* generados a partir de un modelo conocido.
 
 <!--en:007751a8-->
-En un conjunto de datos sintéticos controlamos la distribución de las características (en inglés, features), los valores verdaderos de los pesos $\mathbf{w}^*$ y del sesgo $b^*$, el tamaño de la muestra $n$ y el nivel de ruido $\sigma$. Así podemos comprobar el código de dos maneras. Primero, verificamos si los parámetros aprendidos $(\hat{\mathbf{w}}, \hat{b})$ se acercan a $(\mathbf{w}^*, b^*)$. Después, comparamos la pérdida final con la pérdida mínima debida al ruido, cuyo valor teórico es $\frac{1}{2}\sigma^2$. En esta sección generamos el conjunto de datos sintéticos que usaremos en las tres secciones siguientes, examinamos sus diagramas de dispersión y calculamos el ajuste por mínimos cuadrados (en inglés, least squares) que nos servirá de referencia.
+En un conjunto de datos sintéticos controlamos la distribución de las características (features), los valores verdaderos de los pesos $\mathbf{w}^*$ y del sesgo $b^*$, el tamaño de la muestra $n$ y el nivel de ruido $\sigma$. Así podemos comprobar el código de dos maneras. Primero, verificamos si los parámetros aprendidos $(\hat{\mathbf{w}}, \hat{b})$ se acercan a $(\mathbf{w}^*, b^*)$. Después, comparamos la pérdida final con la pérdida mínima debida al ruido, cuyo valor teórico es $\frac{1}{2}\sigma^2$. En esta sección generamos el conjunto de datos sintéticos que usaremos en las tres secciones siguientes, examinamos sus diagramas de dispersión y calculamos el ajuste por mínimos cuadrados (least squares) que nos servirá de referencia.
 
 <!--en:ad7b0083-->
 ## Generación de los datos
 
 <!--en:ef4135b1-->
-Para trabajar con el álgebra matricial de varias características y, a la vez, facilitar la visualización, generamos $n = 1{,}000$ ejemplos de entrenamiento con $d = 2$ características. Para obtener la matriz de diseño $\mathbf{X} \in \mathbb{R}^{1000 \times 2}$, extraemos sus elementos de forma independiente de una distribución normal estándar, $X_{ij} \sim \mathcal{N}(0, 1)$. Generamos las etiquetas (en inglés, labels) a partir del modelo lineal
+Para trabajar con el álgebra matricial de varias características y, a la vez, facilitar la visualización, generamos $n = 1{,}000$ ejemplos de entrenamiento con $d = 2$ características. Para obtener la matriz de diseño $\mathbf{X} \in \mathbb{R}^{1000 \times 2}$, extraemos sus elementos de forma independiente de una distribución normal estándar, $X_{ij} \sim \mathcal{N}(0, 1)$. Generamos las etiquetas (labels) a partir del modelo lineal
 
 <!--en:ceffe8eb-->
 con los parámetros verdaderos

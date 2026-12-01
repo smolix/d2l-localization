@@ -2,20 +2,20 @@
 # Autoatención y múltiples cabezas
 
 <!--en:cc5898f1-->
-En los ejemplos de la :numref:`sec_attention-scoring-functions`, las consultas (en inglés, queries) procedían de una secuencia y las claves (en inglés, keys) y los valores, de otra. Un modelo de lenguaje que solo tiene decodificador trabaja con una única secuencia. Para contextualizar cada token, las consultas, las claves y los valores deben obtenerse de esa misma secuencia.
+En los ejemplos de la :numref:`sec_attention-scoring-functions`, las consultas (queries) procedían de una secuencia y las claves (keys) y los valores, de otra. Un modelo de lenguaje que solo tiene decodificador trabaja con una única secuencia. Para contextualizar cada token, las consultas, las claves y los valores deben obtenerse de esa misma secuencia.
 
 <!--en:8d797dd7-->
-Consideremos la oración *«Alice gave Bob the book»*. Para interpretar *gave*, hay que identificar a quien da (*Alice*), a quien recibe (*Bob*) y el objeto que se entrega (*book*). En la *autoatención* (en inglés, self-attention) :cite:`Cheng.Dong.Lapata.2016,Lin.Feng.Santos.ea.2017,Vaswani.Shazeer.Parmar.ea.2017`, cada token proyecta su representación en una consulta, una clave y un valor. Así, *gave* puede consultar las demás palabras de la oración y combinar sus valores.
+Consideremos la oración *«Alice gave Bob the book»*. Para interpretar *gave*, hay que identificar a quien da (*Alice*), a quien recibe (*Bob*) y el objeto que se entrega (*book*). En la *autoatención* (self-attention) :cite:`Cheng.Dong.Lapata.2016,Lin.Feng.Santos.ea.2017,Vaswani.Shazeer.Parmar.ea.2017`, cada token proyecta su representación en una consulta, una clave y un valor. Así, *gave* puede consultar las demás palabras de la oración y combinar sus valores.
 
 <!--en:1a0dcb62-->
-Sin embargo, una búsqueda por atención produce *una sola* distribución de probabilidad por consulta y devuelve un único vector que combina los valores. ¿Cómo puede un token recuperar varios argumentos distintos sin reducirlos a una sola media? Primero veremos paso a paso cómo funciona una sola cabeza de atención en la oración de cinco palabras. Luego demostraremos una cota inferior, mediante un argumento de teoría de la información, que explica por qué una cabeza no puede recuperar dos valores independientes. Por último, construiremos la *atención multicabeza* (en inglés, multi-head attention) y la *atención de consultas agrupadas* (en inglés, grouped-query attention, GQA).
+Sin embargo, una búsqueda por atención produce *una sola* distribución de probabilidad por consulta y devuelve un único vector que combina los valores. ¿Cómo puede un token recuperar varios argumentos distintos sin reducirlos a una sola media? Primero veremos paso a paso cómo funciona una sola cabeza de atención en la oración de cinco palabras. Luego demostraremos una cota inferior, mediante un argumento de teoría de la información, que explica por qué una cabeza no puede recuperar dos valores independientes. Por último, construiremos la *atención multicabeza* (multi-head attention) y la *atención de consultas agrupadas* (grouped-query attention, GQA).
 
 <!--en:0c2e5121-->
 ## Autoatención
 
 <!--en:3f14d969-->
 En la autoatención, el vector $\mathbf{x}_i \in \mathbb{R}^d$ que representa cada token (la fila $i$ de la matriz $\mathbf{X} \in \mathbb{R}^{n \times d}$) desempeña tres funciones mediante las proyecciones lineales aprendidas $\mathbf{W}_q, \mathbf{W}_k \in
-\mathbb{R}^{d \times d_h}$ y $\mathbf{W}_v \in \mathbb{R}^{d \times d_v}$. La *consulta* $\mathbf{x}_i\mathbf{W}_q$ indica qué busca el token. La *clave* $\mathbf{x}_i\mathbf{W}_k$ indica qué ofrece a otras consultas. El *valor* $\mathbf{x}_i\mathbf{W}_v$ indica qué contenido se devuelve al seleccionar el token. Al aplicar la atención de producto escalar escalado (en inglés, scaled dot-product attention), obtenemos una *cabeza* de anchura $d_h$:
+\mathbb{R}^{d \times d_h}$ y $\mathbf{W}_v \in \mathbb{R}^{d \times d_v}$. La *consulta* $\mathbf{x}_i\mathbf{W}_q$ indica qué busca el token. La *clave* $\mathbf{x}_i\mathbf{W}_k$ indica qué ofrece a otras consultas. El *valor* $\mathbf{x}_i\mathbf{W}_v$ indica qué contenido se devuelve al seleccionar el token. Al aplicar la atención de producto escalar escalado (scaled dot-product attention), obtenemos una *cabeza* de anchura $d_h$:
 
 <!--en:2f2a914f-->
 ### Una cabeza aplicada a una oración
@@ -58,8 +58,8 @@ En cambio, la consulta $(1, -1)$ de cada sustantivo da una puntuación de $1.41$
 ## Límites de una sola cabeza
 
 <!--en:07b351d6-->
-En la oración de cinco palabras, *gave* combinó *Alice*, *Bob* y *book* en una sola media ponderada. Para cuantificar el cuello de botella que supone tener una sola distribución de atención por consulta, consideremos la *tarea de copiar ambos valores* (en inglés, copy-both task). Dos posiciones de origen contienen los vectores de valores $\mathbf{v}_1,
-\mathbf{v}_2 \in \mathbb{R}^{d_v}$, gaussianos estándar e independientes. Sus claves son fijas y dependen solo de la posición. Una sola consulta debe producir mediante una lectura lineal (en inglés, linear readout) la concatenación $\mathbf{t} = [\mathbf{v}_1;
+En la oración de cinco palabras, *gave* combinó *Alice*, *Bob* y *book* en una sola media ponderada. Para cuantificar el cuello de botella que supone tener una sola distribución de atención por consulta, consideremos la *tarea de copiar ambos valores* (copy-both task). Dos posiciones de origen contienen los vectores de valores $\mathbf{v}_1,
+\mathbf{v}_2 \in \mathbb{R}^{d_v}$, gaussianos estándar e independientes. Sus claves son fijas y dependen solo de la posición. Una sola consulta debe producir mediante una lectura lineal (linear readout) la concatenación $\mathbf{t} = [\mathbf{v}_1;
 \mathbf{v}_2] \in \mathbb{R}^{2d_v}$.
 
 <!--en:37b9ab15-->
@@ -91,7 +91,7 @@ Para resolver la tarea de copiar ambos valores se necesitan (1) al menos dos *ve
 ### Proyecciones de cada cabeza
 
 <!--en:2d09fb9b-->
-La *atención multicabeza* (en inglés, multi-head attention) :cite:`Vaswani.Shazeer.Parmar.ea.2017` ejecuta en paralelo $H$ cabezas independientes, cada una con sus propias proyecciones de consultas, claves y valores $\mathbf{W}_i^{(q)}, \mathbf{W}_i^{(k)}, \mathbf{W}_i^{(v)}
+La *atención multicabeza* (multi-head attention) :cite:`Vaswani.Shazeer.Parmar.ea.2017` ejecuta en paralelo $H$ cabezas independientes, cada una con sus propias proyecciones de consultas, claves y valores $\mathbf{W}_i^{(q)}, \mathbf{W}_i^{(k)}, \mathbf{W}_i^{(v)}
 \in \mathbb{R}^{d \times d_h}$:
 
 <!--en:212ce8a9-->
@@ -165,8 +165,8 @@ Todas las configuraciones tienen $4 \times 16^2 = 1{,}024$ parámetros. Tal como
 ### Claves y valores compartidos
 
 <!--en:464dc5de-->
-Durante la generación autorregresiva, almacenamos en caché las claves y los valores de las posiciones anteriores. Así, cada nuevo token puede atender a todas esas posiciones sin volver a calcular sus proyecciones (:numref:`sec_kv-cache`). La *atención de consultas agrupadas* (en inglés, grouped-query attention, GQA) :cite:`Ainslie.Lee-Thorp.Jong.ea.2023` divide el tamaño de esta caché por $H / H_\textrm{kv}$. Cada grupo de $H /
-H_\textrm{kv}$ cabezas de consulta comparte una cabeza de claves y valores. Si fijamos $H_\textrm{kv} = 1$, obtenemos la *atención de consulta múltiple* (en inglés, multi-query attention, MQA) :cite:`Shazeer.2019`.
+Durante la generación autorregresiva, almacenamos en caché las claves y los valores de las posiciones anteriores. Así, cada nuevo token puede atender a todas esas posiciones sin volver a calcular sus proyecciones (:numref:`sec_kv-cache`). La *atención de consultas agrupadas* (grouped-query attention, GQA) :cite:`Ainslie.Lee-Thorp.Jong.ea.2023` divide el tamaño de esta caché por $H / H_\textrm{kv}$. Cada grupo de $H /
+H_\textrm{kv}$ cabezas de consulta comparte una cabeza de claves y valores. Si fijamos $H_\textrm{kv} = 1$, obtenemos la *atención de consulta múltiple* (multi-query attention, MQA) :cite:`Shazeer.2019`.
 
 <!--en:bd0eb6e6-->
 En la tarea de copiar ambos valores, las cabezas de valores compartidas abarcan como máximo $H_\textrm{kv}
@@ -178,7 +178,7 @@ d_h = 4$ y el error vuelve a estancarse en $0.71$, aunque las cuatro cabezas de 
 ## Atención cruzada
 
 <!--en:55b15d40-->
-La autoatención usa la misma secuencia $\mathbf{X}$ para las consultas, las claves y los valores (`attention(X, X, X)`). En cambio, la *atención cruzada* (en inglés, cross-attention) toma las consultas de una secuencia de destino $\mathbf{A}$ y las claves y los valores de una secuencia de origen $\mathbf{B}$ (`attention(A, B, B)`). La salida tiene una fila por cada token de $\mathbf{A}$. Los Transformers con arquitectura codificador-decodificador usan la atención cruzada para leer la oración de origen codificada durante la traducción. Los modelos multimodales la usan para que los tokens de texto consulten las características visuales :cite:`alayrac2022flamingo`.
+La autoatención usa la misma secuencia $\mathbf{X}$ para las consultas, las claves y los valores (`attention(X, X, X)`). En cambio, la *atención cruzada* (cross-attention) toma las consultas de una secuencia de destino $\mathbf{A}$ y las claves y los valores de una secuencia de origen $\mathbf{B}$ (`attention(A, B, B)`). La salida tiene una fila por cada token de $\mathbf{A}$. Los Transformers con arquitectura codificador-decodificador usan la atención cruzada para leer la oración de origen codificada durante la traducción. Los modelos multimodales la usan para que los tokens de texto consulten las características visuales :cite:`alayrac2022flamingo`.
 
 <!--en:69f61a19-->
 Incluso con varias cabezas, la autoatención sin máscara ni información posicional sigue sin distinguir el orden de las palabras. Si intercambiamos *Alice* y *Bob* en *«Alice gave Bob the book»*, la salida en la posición de *gave* sigue siendo la misma. En la :numref:`sec_positional-information` veremos cómo incorporar información posicional para distinguir el orden de la secuencia.

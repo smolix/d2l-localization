@@ -2,13 +2,13 @@
 # Regresión softmax
 
 <!--en:b3568888-->
-Recurrimos a la regresión para responder preguntas como *¿cuánto?* o *¿cuántos?* En muchos problemas de aprendizaje supervisado (en inglés, supervised learning), sin embargo, la pregunta es *¿a qué categoría pertenece?* Un filtro de correo no deseado separa los mensajes en dos clases, una herramienta clínica elige entre varios diagnósticos posibles y un modelo de lenguaje predice el siguiente token a partir de un vocabulario de decenas de miles de palabras.
+Recurrimos a la regresión para responder preguntas como *¿cuánto?* o *¿cuántos?* En muchos problemas de aprendizaje supervisado (supervised learning), sin embargo, la pregunta es *¿a qué categoría pertenece?* Un filtro de correo no deseado separa los mensajes en dos clases, una herramienta clínica elige entre varios diagnósticos posibles y un modelo de lenguaje predice el siguiente token a partir de un vocabulario de decenas de miles de palabras.
 
 <!--en:d5763599-->
-Supongamos que una tienda en línea quiere clasificar las fotos de sus productos en diez categorías de ropa y accesorios: camiseta, pantalón, suéter, vestido, abrigo, sandalia, camisa, zapatilla deportiva, bolso y botín. ¿Por qué no numerar esas categorías del $1$ al $10$ y aplicar directamente la regresión lineal? Porque los enteros que usamos como códigos para categorías sin orden son nombres arbitrarios y carecen de significado cuantitativo. Una predicción de $5.5$ situaría una foto a medio camino entre un abrigo y una sandalia. El error cuadrático penalizaría la confusión de una camiseta ($1$) con un botín ($10$) $81$ veces más que la confusión con un pantalón ($2$). Además, incluso cuando al final necesitamos una *asignación dura* (en inglés, hard assignment), es decir, elegir una sola categoría, casi siempre queremos que el modelo produzca *asignaciones blandas* (en inglés, soft assignments). Así disponemos de una probabilidad calibrada para cada clase candidata y, al tomar decisiones posteriores, podemos sopesar la confianza frente al costo de un error.
+Supongamos que una tienda en línea quiere clasificar las fotos de sus productos en diez categorías de ropa y accesorios: camiseta, pantalón, suéter, vestido, abrigo, sandalia, camisa, zapatilla deportiva, bolso y botín. ¿Por qué no numerar esas categorías del $1$ al $10$ y aplicar directamente la regresión lineal? Porque los enteros que usamos como códigos para categorías sin orden son nombres arbitrarios y carecen de significado cuantitativo. Una predicción de $5.5$ situaría una foto a medio camino entre un abrigo y una sandalia. El error cuadrático penalizaría la confusión de una camiseta ($1$) con un botín ($10$) $81$ veces más que la confusión con un pantalón ($2$). Además, incluso cuando al final necesitamos una *asignación dura* (hard assignment), es decir, elegir una sola categoría, casi siempre queremos que el modelo produzca *asignaciones blandas* (soft assignments). Así disponemos de una probabilidad calibrada para cada clase candidata y, al tomar decisiones posteriores, podemos sopesar la confianza frente al costo de un error.
 
 <!--en:398e0bfc-->
-La *regresión softmax* (también llamada *regresión logística multinomial*) resuelve ambos problemas de forma directa. Calcula una puntuación afín por clase y, mediante el operador softmax, transforma esas puntuaciones en una distribución de probabilidad válida. Según el principio de máxima verosimilitud (en inglés, maximum likelihood) de la :numref:`sec_linear_regression`, minimizamos la log-verosimilitud negativa de las categorías observadas. En este modelo, esa función es la *pérdida de entropía cruzada* (en inglés, cross-entropy loss).
+La *regresión softmax* (también llamada *regresión logística multinomial*) resuelve ambos problemas de forma directa. Calcula una puntuación afín por clase y, mediante el operador softmax, transforma esas puntuaciones en una distribución de probabilidad válida. Según el principio de máxima verosimilitud (maximum likelihood) de la :numref:`sec_linear_regression`, minimizamos la log-verosimilitud negativa de las categorías observadas. En este modelo, esa función es la *pérdida de entropía cruzada* (cross-entropy loss).
 
 <!--en:91e0cf09-->
 ## El modelo
@@ -58,7 +58,7 @@ Durante la inferencia, si solo necesitamos la categoría con mayor probabilidad 
 <!--en:b6f95ccb-->
 1. **Invariancia ante desplazamientos (solo importan las diferencias entre logits):** Al sumar una constante escalar cualquiera $c$ a cada elemento de $\mathbf{o}$, tanto el numerador como el denominador de la :eqref:`eq_softmax_y_and_o` se multiplican por $\exp(c)$. Por tanto, las probabilidades se mantienen: $\mathrm{softmax}(\mathbf{o} + c\mathbf{1}) = \mathrm{softmax}(\mathbf{o})$. De forma equivalente, la diferencia entre dos logits cualesquiera es el logaritmo del cociente de las probabilidades predichas para sus respectivas clases:
    $$o_i - o_j = \log \frac{\hat{y}_i}{\hat{y}_j}.$$
-   En el ejemplo, $o_2 - o_1 = 1.2$, por lo que la probabilidad de la clase «gallina» es $e^{1.2} \approx 3.3$ veces la de la clase «gato» ($0.69 / 0.21$). En la :numref:`sec_softmax_scratch` aprovecharemos esta invariancia para evitar el desbordamiento (en inglés, overflow) en punto flotante. Basta con restar $o_{\max} = \max_k o_k$ a cada logit antes de calcular las exponenciales. El resultado de la función softmax se conserva.
+   En el ejemplo, $o_2 - o_1 = 1.2$, por lo que la probabilidad de la clase «gallina» es $e^{1.2} \approx 3.3$ veces la de la clase «gato» ($0.69 / 0.21$). En la :numref:`sec_softmax_scratch` aprovecharemos esta invariancia para evitar el desbordamiento (overflow) en punto flotante. Basta con restar $o_{\max} = \max_k o_k$ a cada logit antes de calcular las exponenciales. El resultado de la función softmax se conserva.
 
 <!--en:929d9656-->
 2. **Reducción a la regresión logística para $q = 2$:** Con dos clases, las probabilidades dependen únicamente de la diferencia $o = o_1 - o_2$:
@@ -73,7 +73,7 @@ Durante la inferencia, si solo necesitamos la categoría con mayor probabilidad 
 ### Minilotes
 
 <!--en:1b95bf4d-->
-Para vectorizar el cálculo en un minilote (en inglés, minibatch) de $n$ ejemplos con $d$ características, apilamos las entradas en la matriz $\mathbf{X} \in \mathbb{R}^{n \times d}$, reunimos los pesos en la matriz $\mathbf{W} \in \mathbb{R}^{d \times q}$ y disponemos los sesgos en el vector fila $\mathbf{b} \in \mathbb{R}^{1 \times q}$:
+Para vectorizar el cálculo en un minilote (minibatch) de $n$ ejemplos con $d$ características, apilamos las entradas en la matriz $\mathbf{X} \in \mathbb{R}^{n \times d}$, reunimos los pesos en la matriz $\mathbf{W} \in \mathbb{R}^{d \times q}$ y disponemos los sesgos en el vector fila $\mathbf{b} \in \mathbb{R}^{1 \times q}$:
 
 <!--en:ddba6205-->
 donde $\mathbf{b}$ se suma mediante broadcasting a las $n$ filas de $\mathbf{O} \in \mathbb{R}^{n \times q}$ y $\mathrm{softmax}$ se aplica *por filas* (calculamos la exponencial de cada elemento de $\mathbf{O}$ y dividimos los valores resultantes de cada fila por su suma).
@@ -88,7 +88,7 @@ Como la función softmax conserva el orden de los logits afines $o_j = \mathbf{w
 ![Regiones de decisión de la regresión softmax en $\mathbb{R}^2$. A la izquierda, con tres clases, el plano se divide en tres regiones convexas que se encuentran a lo largo de las rectas donde coinciden dos logits. A la derecha, con dos clases, las curvas de nivel de la probabilidad $\hat{y}_1 = \sigma(o)$ son rectas paralelas entre sí y perpendiculares a $\mathbf{w}_1 - \mathbf{w}_2$. La frontera de decisión corresponde a $\hat{y}_1 = 1/2$.](../img/mdl-clf-decision-regions.svg)
 
 <!--en:35de5731-->
-Recordemos el supuesto fundamental del modelo. Cada ejemplo pertenece a *una y solo una* clase de un conjunto *sin orden*. Cuando una misma entrada puede tener varias etiquetas a la vez (*clasificación multietiqueta*, en inglés, multi-label classification), se usa una sigmoide binaria independiente por etiqueta en lugar de una función softmax en la que compiten las clases :cite:`Tsoumakas.Katakis.2007`. Cuando las clases siguen un orden natural (*regresión ordinal*), los modelos de umbrales especializados aprovechan ese orden :cite:`Moon.Smola.Chang.ea.2010`.
+Recordemos el supuesto fundamental del modelo. Cada ejemplo pertenece a *una y solo una* clase de un conjunto *sin orden*. Cuando una misma entrada puede tener varias etiquetas a la vez (*clasificación multietiqueta*; multi-label classification), se usa una sigmoide binaria independiente por etiqueta en lugar de una función softmax en la que compiten las clases :cite:`Tsoumakas.Katakis.2007`. Cuando las clases siguen un orden natural (*regresión ordinal*), los modelos de umbrales especializados aprovechan ese orden :cite:`Moon.Smola.Chang.ea.2010`.
 
 <!--en:f85d63ca-->
 ## La pérdida de entropía cruzada
@@ -100,7 +100,7 @@ Recordemos el supuesto fundamental del modelo. Cada ejemplo pertenece a *una y s
 ¿Cómo medimos la discrepancia entre la distribución de probabilidad predicha $\hat{\mathbf{y}}$ y la etiqueta observada $y$? Según el principio de máxima verosimilitud de la :numref:`sec_linear_regression`, interpretamos $\hat{y}_j = P(y = j \mid \mathbf{x})$ como la probabilidad condicional de la clase $j$. Con el vector one-hot $\mathbf{y} \in \{0, 1\}^q$, podemos expresar la probabilidad asignada a la clase observada $y$ como
 
 <!--en:b1575305-->
-Para $n$ ejemplos de entrenamiento independientes, la log-verosimilitud negativa (en inglés, negative log-likelihood, NLL) es la suma de las pérdidas individuales:
+Para $n$ ejemplos de entrenamiento independientes, la log-verosimilitud negativa (negative log-likelihood, NLL) es la suma de las pérdidas individuales:
 
 <!--en:dc041fe5-->
 Esta función objetivo es la *pérdida de entropía cruzada*. Veamos cómo se comporta:
@@ -145,7 +145,7 @@ Al igual que en la regresión lineal con pérdida cuadrática, **el gradiente re
 ### Entropía y entropía cruzada
 
 <!--en:d6790b02-->
-El nombre *entropía cruzada* proviene de la teoría de la información de Claude Shannon (:numref:`sec_mdl-information_theory`). Cuando ocurre un resultado de probabilidad $p$, su *sorpresa* (en inglés, surprisal), o contenido de información, vale $-\log p$ según la definición de Shannon. Se mide en *nats* si usamos logaritmos naturales y en *bits* si usamos $\log_2$, con la equivalencia $1\textrm{ nat} = 1/\log 2 \approx 1.44\textrm{ bits}$. Para una distribución verdadera $\mathbf{p} = (p_1, \ldots, p_q)$ sobre $q$ clases, la sorpresa esperada es su *entropía*:
+El nombre *entropía cruzada* proviene de la teoría de la información de Claude Shannon (:numref:`sec_mdl-information_theory`). Cuando ocurre un resultado de probabilidad $p$, su *sorpresa* (surprisal), o contenido de información, vale $-\log p$ según la definición de Shannon. Se mide en *nats* si usamos logaritmos naturales y en *bits* si usamos $\log_2$, con la equivalencia $1\textrm{ nat} = 1/\log 2 \approx 1.44\textrm{ bits}$. Para una distribución verdadera $\mathbf{p} = (p_1, \ldots, p_q)$ sobre $q$ clases, la sorpresa esperada es su *entropía*:
 
 <!--en:a40ac07f-->
 que varía entre $0$ (cuando un resultado es seguro) y $\log q$ (cuando los $q$ resultados son equiprobables). Si, en cambio, un observador codifica los resultados extraídos de $\mathbf{p}$ con un código optimizado para la distribución del modelo $\hat{\mathbf{p}}$, la longitud media del código (la sorpresa esperada) es la *entropía cruzada*:
@@ -160,7 +160,7 @@ Por la *desigualdad de Gibbs*, $H(\mathbf{p}, \hat{\mathbf{p}}) \geq H(\mathbf{p
 ### La tasa de error
 
 <!--en:a41b981a-->
-Evaluamos los clasificadores por su *exactitud* (en inglés, accuracy) o por su *tasa de error* ($= 1 - \textrm{accuracy}$). Sin embargo, no podemos entrenarlos derivando directamente el error cero-uno. Definimos el *margen* de un ejemplo como la diferencia entre el logit de la clase verdadera y el mayor de los logits de las demás clases:
+Evaluamos los clasificadores por su *exactitud* (accuracy) o por su *tasa de error* ($= 1 - \textrm{accuracy}$). Sin embargo, no podemos entrenarlos derivando directamente el error cero-uno. Definimos el *margen* de un ejemplo como la diferencia entre el logit de la clase verdadera y el mayor de los logits de las demás clases:
 
 <!--en:4897186e-->
 El clasificador se equivoca si $m < 0$ y acierta si $m > 0$. El error es, por tanto, una función escalón discontinua de $m$ (:numref:`fig_mdl-clf-margin-losses`). Su derivada es cero en todos los puntos donde existe, por lo que el descenso de gradiente carece de señal de aprendizaje. La entropía cruzada sustituye ese escalón por una función suave, estrictamente decreciente y convexa ($\log(1 + e^{-m})$ para $q = 2$). Si la expresamos en bits al dividir por $\log 2$, obtenemos una cota superior del error cero-uno. Además, la entropía cruzada proporciona un gradiente distinto de cero para cada ejemplo.
@@ -178,7 +178,7 @@ La curva suave de la :numref:`fig_mdl-clf-margin-losses` muestra que la entropí
 En general, si dividimos todos los logits por una *temperatura* positiva $T > 0$ antes de aplicar la función softmax,
 
 <!--en:26c6de6a-->
-la distribución se concentra en la clase con mayor logit cuando $T \to 0$ y tiende a su vector one-hot si el máximo es único. En el otro extremo, se aproxima a la distribución uniforme $(1/q, \ldots, 1/q)$ cuando $T \to \infty$ (:numref:`fig_mdl-clf-temperature`). Para cualquier temperatura positiva se conserva la ordenación de los logits y, por tanto, la exactitud del clasificador. La *calibración* indica hasta qué punto la confianza del modelo en la clase predicha concuerda con la proporción de aciertos observada para ese nivel de confianza. En la :numref:`sec_classification` evaluaremos la calibración de un modelo entrenado con datos reservados (en inglés, held-out data).
+la distribución se concentra en la clase con mayor logit cuando $T \to 0$ y tiende a su vector one-hot si el máximo es único. En el otro extremo, se aproxima a la distribución uniforme $(1/q, \ldots, 1/q)$ cuando $T \to \infty$ (:numref:`fig_mdl-clf-temperature`). Para cualquier temperatura positiva se conserva la ordenación de los logits y, por tanto, la exactitud del clasificador. La *calibración* indica hasta qué punto la confianza del modelo en la clase predicha concuerda con la proporción de aciertos observada para ese nivel de confianza. En la :numref:`sec_classification` evaluaremos la calibración de un modelo entrenado con datos reservados (held-out data).
 
 <!--en:fca0e31e-->
 ![Probabilidades de las clases para los logits $\mathbf{o} = (1.0, 2.2, 0.3)$ al aplicar la función softmax a tres temperaturas: $T = 0.25$ (distribución concentrada), $T = 1$ (función softmax estándar) y $T = 4$ (distribución casi uniforme).](../img/mdl-clf-temperature.svg)

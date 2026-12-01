@@ -23,11 +23,10 @@ falla y cuánta información de curvatura se puede recuperar solo a partir de lo
 gradientes cuando no se dispone de segundas derivadas. Cerca de un mínimo, el
 método de Newton es extraordinariamente rápido; en una red neuronal, sin
 embargo, construir la hessiana resulta demasiado costoso y, en funciones no
-convexas, el método se ve atraído hacia puntos de silla (en inglés, saddle
+convexas, el método se ve atraído hacia puntos de silla (saddle
 points) con la misma facilidad que hacia mínimos. Después examinamos dos
 remedios: los métodos cuasi-Newton, que reconstruyen la curvatura a partir de
-diferencias sucesivas de gradientes, y los métodos de región de confianza (en
-inglés, trust-region methods), que restringen cada paso a un entorno donde el
+diferencias sucesivas de gradientes, y los métodos de región de confianza (trust-region methods), que restringen cada paso a un entorno donde el
 modelo cuadrático coincide realmente con la función.
 
 <!--en:f655f1b2-->
@@ -45,8 +44,7 @@ convergencia cuadrática del método de Newton en la
 :eqref:`eq_mdl-opt-newton-error`; la subsección sobre métodos cuasi-Newton se
 puede omitir en una primera lectura. De la
 :numref:`sec_mdl-gradient-based-optimization` retomamos dos ingredientes: la
-condición de Armijo para la búsqueda lineal con retroceso (en inglés,
-backtracking line search) y la función de prueba $\tfrac12 x^2 + \cos y$, cuyo
+condición de Armijo para la búsqueda lineal con retroceso (backtracking line search) y la función de prueba $\tfrac12 x^2 + \cos y$, cuyo
 punto de silla detuvo al descenso de gradiente.
 
 <!--en:5e0e312d-->
@@ -168,7 +166,7 @@ de $\mathbf{x}^\star$.
 <!--en:00daebf2-->
 Lejos de $\mathbf{x}^\star$, el paso de Newton puro puede pasarse de largo
 incluso cuando la hessiana es definida positiva. La salvaguarda habitual es la
-**amortiguación** (en inglés, damping): actualizamos mediante
+**amortiguación** (damping): actualizamos mediante
 $\mathbf{x}_k + \alpha_k\mathbf{p}_k$ en la dirección de Newton
 $\mathbf{p}_k = -(\nabla^2 f(\mathbf{x}_k))^{-1}\mathbf{g}_k$ y elegimos
 $\alpha_k \le 1$ por retroceso hasta que se cumpla la condición de Armijo
@@ -329,7 +327,7 @@ Aquí $\mathbf{B}_k$ es la hessiana exacta o una aproximación simétrica a ella
 Este resultado es el teorema 4.1 de :citet:`Nocedal.Wright.2006`; el ejercicio :exref:`ex_mdl-gradient-based-optimization-trust-region-saddle` demuestra la suficiencia de estas condiciones. Geométricamente, la región de confianza suma un desplazamiento uniforme $\tau$ a cada valor propio de $\mathbf{B}$, lo justo para que la cuadrática desplazada sea convexa. Se presentan dos casos. Cuando $\mathbf{B}$ es definida positiva y el paso de Newton sin restricciones ya cae dentro de la bola, tenemos $\tau = 0$ y damos el paso de Newton. En caso contrario, la solución se sitúa en la frontera $\|\mathbf{p}\| = \Delta$, y $\tau$ es la raíz de la ecuación escalar $\|(\mathbf{B} + \tau\mathbf{I})^{-1}\mathbf{g}\| = \Delta$ en $\tau > -\lambda_{\min}(\mathbf{B})$, donde el miembro izquierdo decrece estrictamente a medida que $\tau$ crece.
 
 <!--en:004edda7-->
-Esta ecuación escalar solo carece de raíz en el *caso difícil* (en inglés, hard case) degenerado, cuando $\mathbf{g}$ es ortogonal a los vectores propios asociados al menor valor propio de $\mathbf{B}$ (que se explora en el apartado d del ejercicio :exref:`ex_mdl-gradient-based-optimization-trust-region-saddle`). Como veremos en la :numref:`sec_mdl-constrained-optimization-duality`, el desplazamiento $\tau$ es el multiplicador de Lagrange que impone la restricción $\tfrac12\|\mathbf{p}\|^2 \le \tfrac12\Delta^2$.
+Esta ecuación escalar solo carece de raíz en el *caso difícil* (hard case) degenerado, cuando $\mathbf{g}$ es ortogonal a los vectores propios asociados al menor valor propio de $\mathbf{B}$ (que se explora en el apartado d del ejercicio :exref:`ex_mdl-gradient-based-optimization-trust-region-saddle`). Como veremos en la :numref:`sec_mdl-constrained-optimization-duality`, el desplazamiento $\tau$ es el multiplicador de Lagrange que impone la restricción $\tfrac12\|\mathbf{p}\|^2 \le \tfrac12\Delta^2$.
 
 <!--en:4b290ee5-->
 Entre iteraciones, el radio $\Delta_k$ se adapta según lo bien que el modelo haya predicho el descenso real de $f$. Tras resolver la :eqref:`eq_mdl-opt-trust-region`, formamos el cociente entre el descenso real y el descenso predicho:

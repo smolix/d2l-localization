@@ -5,7 +5,7 @@
 Die Sätze *„Hund beißt Mann“* und *„Mann beißt Hund“* enthalten dieselben drei Wörter. Die unmaskierte Self-Attention-Schicht aus :numref:`sec_multihead-attention` liefert für beide exakt dieselben Ausgabevektoren in vertauschter Reihenfolge, denn die Attention-Gewichte hängen allein vom Token-Inhalt ab. Damit das Modell die Wortreihenfolge unterscheiden kann, muss die Positionsinformation in die Darstellung oder in die Berechnung der Scores eingehen.
 
 <!--en:9437f17f-->
-Die Verfahren lassen sich in drei Gruppen einteilen. Die erste addiert einen Positionsvektor $\mathbf{p}_i$ zu jeder Token-Einbettung (engl. token embedding). Die zweite dreht Abfragen (engl. queries) und Schlüssel (engl. keys) um positionsabhängige Winkel (*Rotary Position Embeddings*, RoPE). Die dritte verringert die Attention-Scores um eine Abstandsstrafe (engl. distance penalty) (*ALiBi*). Alle drei unterscheiden Positionen innerhalb der Kontextlänge des Trainings. Bei der Extrapolation auf längere Sequenzen verhalten sie sich jedoch sehr unterschiedlich. Zunächst formulieren wir die Permutationssymmetrie der Self-Attention mathematisch. Anschließend konstruieren und vergleichen wir fünf Verfahren anhand eines Byte-Sprachmodells mit zwei reinen Attention-Schichten (`TinyCharLM`). Wir trainieren es bei Länge $128$ und werten es bis zur Länge $512$ aus.
+Die Verfahren lassen sich in drei Gruppen einteilen. Die erste addiert einen Positionsvektor $\mathbf{p}_i$ zu jeder Token-Einbettung (token embedding). Die zweite dreht Abfragen (queries) und Schlüssel (keys) um positionsabhängige Winkel (*Rotary Position Embeddings*, RoPE). Die dritte verringert die Attention-Scores um eine Abstandsstrafe (distance penalty) (*ALiBi*). Alle drei unterscheiden Positionen innerhalb der Kontextlänge des Trainings. Bei der Extrapolation auf längere Sequenzen verhalten sie sich jedoch sehr unterschiedlich. Zunächst formulieren wir die Permutationssymmetrie der Self-Attention mathematisch. Anschließend konstruieren und vergleichen wir fünf Verfahren anhand eines Byte-Sprachmodells mit zwei reinen Attention-Schichten (`TinyCharLM`). Wir trainieren es bei Länge $128$ und werten es bis zur Länge $512$ aus.
 
 <!--en:d55116c7-->
 ## Permutationsäquivarianz
@@ -25,7 +25,7 @@ f(\mathbf{X})$.
 Wir überprüfen die Permutationsäquivarianz numerisch an einer `MultiHeadAttention`-Schicht mit vier Köpfen:
 
 <!--en:7794bbee-->
-Auch wenn wir äquivariante Schichten oder auf einzelne Token wirkende mehrschichtige Perzeptrons (engl. multilayer perceptrons, MLPs) stapeln, bleibt die Äquivarianz erhalten. Eine *kausale Maske* bricht jedoch die Permutationssymmetrie, denn die Attention an Position $i$ berücksichtigt $i+1$ Positionen einschließlich der eigenen. Diese Asymmetrie nutzt weiter unten *NoPE*.
+Auch wenn wir äquivariante Schichten oder auf einzelne Token wirkende mehrschichtige Perzeptrons (multilayer perceptrons, MLPs) stapeln, bleibt die Äquivarianz erhalten. Eine *kausale Maske* bricht jedoch die Permutationssymmetrie, denn die Attention an Position $i$ berücksichtigt $i+1$ Positionen einschließlich der eigenen. Diese Asymmetrie nutzt weiter unten *NoPE*.
 
 <!--en:8ed36138-->
 ## Absolute Positionseinbettungen

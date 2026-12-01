@@ -11,7 +11,7 @@ En una red moderna se aprecia de inmediato cuánto ahorra el orden más barato. 
 La idea central es sorprendentemente sencilla: un producto de matrices jacobianas se puede evaluar desde cualquiera de los dos extremos. Si partimos del extremo de entrada, cada pasada propaga hacia adelante una dirección de entrada, de modo que $10^8$ entradas exigen $10^8$ pasadas. Si partimos del extremo de la pérdida, cada pasada propaga hacia atrás una dirección de salida, y una pérdida escalar tiene una única salida.
 
 <!--en:625eb165-->
-En la :numref:`sec_autograd` vimos cómo invocar ambos modos en un framework de aprendizaje profundo. Aquí veremos cómo funcionan internamente. Construiremos desde cero el modo directo (en inglés, forward mode) y el modo inverso (en inglés, reverse mode) en unas pocas decenas de líneas de Python, demostraremos que devuelven derivadas verdaderas, seguiremos a mano una pasada hacia atrás y mediremos el costo de cada modo. Después combinaremos ambos modos para calcular la curvatura de segundo orden a lo largo de una dirección y para derivar la solución de una ecuación sin diferenciar a través del propio solucionador. Dos ideas destacan sobre el resto: evaluar un programa sobre *números duales* produce derivadas de forma automática (la única proposición de esta sección), y cada barrido cuesta solo un pequeño múltiplo de una evaluación del programa, ya que el modo directo necesita un barrido por dirección de entrada y el modo inverso uno por dirección de salida. Quien lea el texto por primera vez puede dejar la :numref:`subsec_mdl-composing-products` para una segunda lectura.
+En la :numref:`sec_autograd` vimos cómo invocar ambos modos en un framework de aprendizaje profundo. Aquí veremos cómo funcionan internamente. Construiremos desde cero el modo directo (forward mode) y el modo inverso (reverse mode) en unas pocas decenas de líneas de Python, demostraremos que devuelven derivadas verdaderas, seguiremos a mano una pasada hacia atrás y mediremos el costo de cada modo. Después combinaremos ambos modos para calcular la curvatura de segundo orden a lo largo de una dirección y para derivar la solución de una ecuación sin diferenciar a través del propio solucionador. Dos ideas destacan sobre el resto: evaluar un programa sobre *números duales* produce derivadas de forma automática (la única proposición de esta sección), y cada barrido cuesta solo un pequeño múltiplo de una evaluación del programa, ya que el modo directo necesita un barrido por dirección de entrada y el modo inverso uno por dirección de salida. Quien lea el texto por primera vez puede dejar la :numref:`subsec_mdl-composing-products` para una segunda lectura.
 
 <!--en:1f40d413-->
 Tres pequeños ejemplos recurrentes servirán de hilo conductor: la función log-sum-exp del capítulo $\ell(\mathbf x)=\log\sum_j e^{x_j}$, cuyo gradiente es la función softmax; la aplicación del plano $\mathbf f(x,y)=(x+\sin y,\ y+x^2/2)$ de la sección anterior; y la expresión polinómica $y=(uv+u)^2$, lo bastante pequeña como para seguirla por completo a mano.
@@ -56,7 +56,7 @@ Así, la propia álgebra impone que $e^{a+b\varepsilon}=e^a+e^a b\,\varepsilon$ 
 **Demostración.** Procedemos por inducción estructural sobre la expresión. Una constante $c$ se representa como $c+0\varepsilon$ y la identidad como $x+1\varepsilon$, por lo que sus partes en $\varepsilon$ son sus derivadas, $0$ y $1$. Supongamos ahora que dos subexpresiones satisfacen $g(x+\varepsilon)=g(x)+g'(x)\varepsilon$ y $h(x+\varepsilon)=h(x)+h'(x)\varepsilon$. Su suma tiene parte en $\varepsilon$ igual a $g'+h'=(g+h)'$. Por la :eqref:`eq_mdl-dual-mul`, su producto tiene parte en $\varepsilon$ igual a $g'h+gh'=(gh)'$. Por último, aplicar una primitiva $\varphi$ a $g$ produce, por la regla anterior con $a=g(x)$ y $b=g'(x)$, la parte en $\varepsilon$ dada por $\varphi'(g(x))\,g'(x)=(\varphi\circ g)'(x)$. Toda forma de combinar subexpresiones conserva la propiedad, por lo que la expresión completa satisface la :eqref:`eq_mdl-dual-eval`. $\blacksquare$
 
 <!--en:6948668f-->
-Por tanto, para derivar un programa lo ejecutamos sobre $x+\varepsilon$ y leemos la parte en $\varepsilon$ de la salida. Los programas con bucles y ramificaciones también se manejan de forma automática: para cualquier entrada fija, el programa ejecuta una única secuencia concreta de operaciones elementales, que es una expresión exactamente de esta forma, y la ejecución con números duales deriva ese camino de ejecución (la :numref:`subsec_autograd_control_flow` lo demuestra en los frameworks). Conviene tener en cuenta, sin embargo, que el resultado es la derivada del camino ejecutado, que coincide con $f'(x)$ solo si todas las entradas cercanas toman las mismas ramas. Un programa que devuelve `x` si `x != 0` y `0.0` en caso contrario calcula la identidad, pero en $x=0$ ejecuta la rama constante y la ejecución con números duales devuelve una pendiente $0$. Este es el mismo fallo que encontramos con $\mathrm{ReLU}(x)-\mathrm{ReLU}(-x)$ en la :numref:`subsec_mdl-nonsmooth-training`. La parte en $\varepsilon$ de la entrada, aquí $1$, se llama *semilla* (en inglés, seed). Nunca se construye una expresión simbólica para $f'$ ni se elige ningún tamaño de paso; el único error es el redondeo de punto flotante.
+Por tanto, para derivar un programa lo ejecutamos sobre $x+\varepsilon$ y leemos la parte en $\varepsilon$ de la salida. Los programas con bucles y ramificaciones también se manejan de forma automática: para cualquier entrada fija, el programa ejecuta una única secuencia concreta de operaciones elementales, que es una expresión exactamente de esta forma, y la ejecución con números duales deriva ese camino de ejecución (la :numref:`subsec_autograd_control_flow` lo demuestra en los frameworks). Conviene tener en cuenta, sin embargo, que el resultado es la derivada del camino ejecutado, que coincide con $f'(x)$ solo si todas las entradas cercanas toman las mismas ramas. Un programa que devuelve `x` si `x != 0` y `0.0` en caso contrario calcula la identidad, pero en $x=0$ ejecuta la rama constante y la ejecución con números duales devuelve una pendiente $0$. Este es el mismo fallo que encontramos con $\mathrm{ReLU}(x)-\mathrm{ReLU}(-x)$ en la :numref:`subsec_mdl-nonsmooth-training`. La parte en $\varepsilon$ de la entrada, aquí $1$, se llama *semilla* (seed). Nunca se construye una expresión simbólica para $f'$ ni se elige ningún tamaño de paso; el único error es el redondeo de punto flotante.
 
 <!--en:eacd806e-->
 ### Un motor de modo directo
@@ -80,7 +80,7 @@ Hacen falta tres pasadas. Cada pasada vuelve a calcular el mismo valor $2.371539
 ### Tangentes vectoriales y columnas de la matriz jacobiana
 
 <!--en:7c11e887-->
-Consideremos ahora una aplicación con valores vectoriales $\mathbf f:\mathbb R^n\to\mathbb R^m$ con matriz jacobiana $\mathbf J$ de $m\times n$. ¿Qué calcula una sola pasada hacia adelante? Supongamos que inicializamos las semillas de las entradas con una dirección arbitraria $\mathbf v$, asignando $x_j+v_j\varepsilon$ a la entrada $j$. Al aplicar nuestra proposición al corte unidimensional $t\mapsto f_i(\mathbf x+t\mathbf v)$ se ve que la salida $i$ resulta ser $f_i(\mathbf x)+(\nabla f_i\cdot\mathbf v)\,\varepsilon$. Por tanto, reunir las partes en $\varepsilon$ de las $m$ salidas produce el vector $\mathbf J\mathbf v$, conocido como *producto jacobiana-vector* (en inglés, Jacobian-vector product, JVP). Cuando $\mathbf v$ es el $j$-ésimo vector de la base canónica $\mathbf e_j$, el JVP extrae la columna $j$ de $\mathbf J$. Una pasada hacia adelante transporta una dirección de entrada a través de toda la aplicación.
+Consideremos ahora una aplicación con valores vectoriales $\mathbf f:\mathbb R^n\to\mathbb R^m$ con matriz jacobiana $\mathbf J$ de $m\times n$. ¿Qué calcula una sola pasada hacia adelante? Supongamos que inicializamos las semillas de las entradas con una dirección arbitraria $\mathbf v$, asignando $x_j+v_j\varepsilon$ a la entrada $j$. Al aplicar nuestra proposición al corte unidimensional $t\mapsto f_i(\mathbf x+t\mathbf v)$ se ve que la salida $i$ resulta ser $f_i(\mathbf x)+(\nabla f_i\cdot\mathbf v)\,\varepsilon$. Por tanto, reunir las partes en $\varepsilon$ de las $m$ salidas produce el vector $\mathbf J\mathbf v$, conocido como *producto jacobiana-vector* (Jacobian-vector product, JVP). Cuando $\mathbf v$ es el $j$-ésimo vector de la base canónica $\mathbf e_j$, el JVP extrae la columna $j$ de $\mathbf J$. Una pasada hacia adelante transporta una dirección de entrada a través de toda la aplicación.
 
 <!--en:cc2575ea-->
 Comprobémoslo en la aplicación del plano $\mathbf f(x,y)=(x+\sin y,\ y+x^2/2)$ en $(0.5,0.5)$. Su matriz jacobiana, cuya fila $i$ contiene las derivadas parciales de la salida $i$, es
@@ -120,7 +120,7 @@ multiplica por la izquierda un vector fila $\mathbf u^\top$:
 Como hay un vector semilla desde el principio, cada paso es un producto matriz-vector
 y nunca un producto matriz-matriz. A la izquierda, una dirección de entrada
 avanza para producir el JVP $\mathbf J\mathbf v$. A la derecha, una dirección de salida
-retrocede para producir el *producto vector-jacobiana* (en inglés, vector-Jacobian product, VJP)
+retrocede para producir el *producto vector-jacobiana* (vector-Jacobian product, VJP)
 $\mathbf u^\top\mathbf J$, una combinación lineal de las filas de $\mathbf J$
 ponderadas por $\mathbf u$. Tomar $\mathbf u=\mathbf e_i$ extrae la fila $i$ de
 $\mathbf J$.
@@ -171,7 +171,7 @@ viajan en sentido contrario al flujo de ejecución: calcular el adjunto de un no
 los adjuntos de todos los nodos que lo consumen, y estos solo existen después de que el
 programa haya alcanzado su salida. Por tanto, el modo inverso se ejecuta en dos fases. Primero
 ejecuta el programa hacia adelante mientras registra cada operación elemental; después
-reproduce ese registro en sentido inverso. Este registro recibe el nombre de *cinta* (en inglés, tape), o lista de
+reproduce ese registro en sentido inverso. Este registro recibe el nombre de *cinta* (tape), o lista de
 Wengert, por la lista de operaciones elementales que :citet:`Wengert.1964`
 introdujo para el modo directo; invertir esa lista da lugar al modo inverso, introducido
 por :citet:`Linnainmaa.1970`.
@@ -245,8 +245,8 @@ tensores completos en lugar de escalares, de modo que cada clausura hacia atrás
 de una operación tensorial completa, como $\bar{\mathbf X}=\bar{\mathbf Y}\mathbf W^\top$ y $\bar{\mathbf W}=\mathbf X^\top\bar{\mathbf Y}$ (:numref:`subsec_mdl-layer-vjp`) para la multiplicación
 de matrices. En segundo lugar, su biblioteca de primitivas es mucho mayor, y cada una viene acompañada
 de una regla VJP optimizada a mano. En tercer lugar, los frameworks construyen el grafo de cálculo de
-una de dos maneras. Una *cinta inmediata* (en inglés, eager tape) registra las operaciones dinámicamente a medida que se ejecuta el programa,
-tal como hace `Var`. Un *trazador* (en inglés, tracer), en cambio, ejecuta el programa una vez sobre
+una de dos maneras. Una *cinta inmediata* (eager tape) registra las operaciones dinámicamente a medida que se ejecuta el programa,
+tal como hace `Var`. Un *trazador* (tracer), en cambio, ejecuta el programa una vez sobre
 entradas abstractas (marcadores de posición) para capturar su secuencia de operaciones, construye la
 regla linealizada de modo directo para cada paso y luego transpone e invierte la
 secuencia. Ambas vías producen exactamente el mismo barrido hacia atrás. Aplicado a una red
@@ -274,7 +274,7 @@ que ejecuta el barrido hacia atrás transpuesto.
 Los frameworks también heredan la hipótesis de la proposición sobre números duales: cada
 primitiva debe ser diferenciable en el argumento que recibe. El enmascaramiento es donde
 esta hipótesis falla con mayor frecuencia en la práctica. Supongamos que sumamos $\log x_i$
-sobre los elementos reales de un vector con relleno (en inglés, padding) y que un `where` fija en cero los elementos
+sobre los elementos reales de un vector con relleno (padding) y que un `where` fija en cero los elementos
 de relleno. Un `where` elige entre dos valores que ya se han calculado previamente, por lo que
 $\log$ se ejecuta igualmente sobre el relleno, aquí $x_2=0$. La pasada hacia adelante
 no se ve afectada: el $-\infty$ se descarta y la pérdida es $\log 2\approx0.6931$.
@@ -476,7 +476,7 @@ este en la dirección de $\mathbf v$:
 Un barrido inverso evalúa $\nabla\ell$, y una pasada en modo directo a través de
 ese cálculo del gradiente, inicializada con la tangente $\mathbf v$, lo
 diferencia en la dirección de $\mathbf v$. Esta composición se denomina *directo
-sobre inverso* (en inglés, forward over reverse) :cite:`Pearlmutter.1994`. Con
+sobre inverso* (forward over reverse) :cite:`Pearlmutter.1994`. Con
 independencia de la dimensión $n$, su costo es solo un pequeño múltiplo constante
 del cálculo de un único gradiente.
 

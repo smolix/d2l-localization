@@ -45,7 +45,7 @@ aproxima la integral de la parte aprendida.
 
 <!--en:a0ad20ba-->
 Si mantenemos fija la parte aprendida durante el paso, el resultado es la
-retención de orden cero (en inglés, zero-order hold) de esa subsección, con la
+retención de orden cero (zero-order hold) de esa subsección, con la
 salida de la red como entrada. El paso sería exacto si esa salida no cambiara,
 y es de primer orden precisamente porque sí cambia. Ya dimos este paso una vez
 en el capítulo sin darle nombre: dividir por $\sqrt{\bar\alpha_t}$ en la

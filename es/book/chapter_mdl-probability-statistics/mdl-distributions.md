@@ -395,7 +395,7 @@ Como dicta la intuición, una mayor tasa de llegadas implica esperas más cortas
 **Ausencia de memoria.** Supongamos que ya hemos esperado $s$ minutos sin recibir ninguna petición. ¿Cuál es la probabilidad de tener que esperar al menos $t$ minutos más?
 
 <!--en:aa7da7dc-->
-El tiempo que ya se ha esperado no aporta ninguna información sobre la espera restante. Entre todas las distribuciones continuas en $(0,\infty)$, la exponencial es la única con esta propiedad de *ausencia de memoria* (en inglés, memoryless), como demuestra el ejercicio :exref:`ex_mdl-distributions-memoryless-converse`. La ausencia de memoria también marca el límite de aplicabilidad del modelo. Una bombilla cuyo filamento se desgasta con el uso tiene más probabilidades de fallar en la siguiente hora cuanto más tiempo lleva encendida, por lo que su vida útil no es exponencial.
+El tiempo que ya se ha esperado no aporta ninguna información sobre la espera restante. Entre todas las distribuciones continuas en $(0,\infty)$, la exponencial es la única con esta propiedad de *ausencia de memoria* (memoryless), como demuestra el ejercicio :exref:`ex_mdl-distributions-memoryless-converse`. La ausencia de memoria también marca el límite de aplicabilidad del modelo. Una bombilla cuyo filamento se desgasta con el uso tiene más probabilidades de fallar en la siguiente hora cuanto más tiempo lleva encendida, por lo que su vida útil no es exponencial.
 
 <!--en:fe468cfb-->
 **La distribución gamma.** ¿Qué ocurre si preguntamos por el tiempo $T_k$ hasta que llega la $k$-ésima petición? Como $T_k$ es la suma de $k$ esperas exponenciales independientes, la linealidad de la esperanza y la independencia dan de inmediato su media $k/\lambda$ y su varianza $k/\lambda^2$. Su densidad también se obtiene directamente del proceso de Poisson: la $k$-ésima llegada ocurre después del instante $t$ si y solo si en $[0,t]$ se producen a lo sumo $k-1$ sucesos, por lo que
@@ -500,7 +500,7 @@ Sin embargo, el supuesto de varianza finita no puede suprimirse. Como vimos en l
 ### Laplace
 
 <!--en:84a4d796-->
-Como el error cuadrático crece de forma cuadrática, un residuo de $10$ recibe una penalización cien veces mayor que un residuo de $1$, lo que permite que un puñado de valores atípicos (en inglés, outliers) desvíe notablemente el ajuste. Una pérdida que crece solo linealmente, el error absoluto, corresponde a una distribución de ruido con colas más pesadas (:numref:`subsec_linreg-loss-menu`).
+Como el error cuadrático crece de forma cuadrática, un residuo de $10$ recibe una penalización cien veces mayor que un residuo de $1$, lo que permite que un puñado de valores atípicos (outliers) desvíe notablemente el ajuste. Una pérdida que crece solo linealmente, el error absoluto, corresponde a una distribución de ruido con colas más pesadas (:numref:`subsec_linreg-loss-menu`).
 
 <!--en:ec329098-->
 Para construirla, tomemos un signo aleatorio equiprobable $S$ con $P(S=1)=P(S=-1)=\tfrac12$, junto con una variable exponencial independiente $E$ de media $b>0$ (tasa $1/b$), y definamos $X=\mu+SE$. Cuando $S=1$, $X$ queda por encima de $\mu$ con $X-\mu=E$, de modo que para $x>\mu$ la densidad es $\tfrac12\cdot\tfrac1b e^{-(x-\mu)/b}$. Por simetría, la misma expresión vale por debajo de $\mu$ si sustituimos $x-\mu$ por $|x-\mu|$. Esto da la distribución de *Laplace*:

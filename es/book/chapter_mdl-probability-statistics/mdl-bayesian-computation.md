@@ -101,10 +101,10 @@ La cuadrícula pone de manifiesto la asimetría que Laplace pasó por alto. La m
 ### La predicción por sustitución y la predictiva a posteriori
 
 <!--en:b1e61987-->
-Ahora podemos responder directamente a nuestra pregunta inicial. La predicción *por sustitución* (en inglés, plug-in) $\operatorname{sigmoid}(\mathbf z_\star^\top\boldsymbol\theta_{\mathrm{MAP}})$ se apoya únicamente en la moda, mientras que la predictiva a posteriori de la :eqref:`eq_mdl-bayes-predictive` promedia $\operatorname{sigmoid}(\mathbf z_\star^\top\boldsymbol\theta)$ sobre la cuadrícula mediante los pesos a posteriori. Comparemos ambas predicciones en tres entradas de prueba, $x_\star\in\{-3,2,7\}$, situadas por debajo, dentro y por encima de los datos de entrenamiento, junto con el intervalo que contiene el 90 % central de las predicciones de los vectores de parámetros plausibles.
+Ahora podemos responder directamente a nuestra pregunta inicial. La predicción *por sustitución* (plug-in) $\operatorname{sigmoid}(\mathbf z_\star^\top\boldsymbol\theta_{\mathrm{MAP}})$ se apoya únicamente en la moda, mientras que la predictiva a posteriori de la :eqref:`eq_mdl-bayes-predictive` promedia $\operatorname{sigmoid}(\mathbf z_\star^\top\boldsymbol\theta)$ sobre la cuadrícula mediante los pesos a posteriori. Comparemos ambas predicciones en tres entradas de prueba, $x_\star\in\{-3,2,7\}$, situadas por debajo, dentro y por encima de los datos de entrenamiento, junto con el intervalo que contiene el 90 % central de las predicciones de los vectores de parámetros plausibles.
 
 <!--en:93c6f9b2-->
-Dentro del intervalo de entrenamiento, en $x_\star=2$, ambas predicciones ($0.524$ y $0.529$) coinciden con una diferencia menor de $0.01$, y los vectores de parámetros plausibles abarcan un intervalo moderado de $0.32$ a $0.74$. Muy lejos de los datos, en $x_\star=-3$, el 90 % central de las predicciones plausibles se extiende a lo largo de más de tres órdenes de magnitud, desde $4\times10^{-5}$ hasta $0.09$, y la predictiva a posteriori ($0.019$) es $4.6$ veces el valor por sustitución ($0.0041$). En $x_\star=7$ ocurre la misma amplificación para la probabilidad de la etiqueta $0$ ($0.017$ frente a $0.003$). Como las probabilidades tan cercanas a $0$ o a $1$ se comparan mejor en la escala del logaritmo del cociente de probabilidades (en inglés, log-odds), $\log\frac{P}{1-P}$, representamos ambas curvas en un intervalo más amplio con las entradas de entrenamiento marcadas en la parte inferior.
+Dentro del intervalo de entrenamiento, en $x_\star=2$, ambas predicciones ($0.524$ y $0.529$) coinciden con una diferencia menor de $0.01$, y los vectores de parámetros plausibles abarcan un intervalo moderado de $0.32$ a $0.74$. Muy lejos de los datos, en $x_\star=-3$, el 90 % central de las predicciones plausibles se extiende a lo largo de más de tres órdenes de magnitud, desde $4\times10^{-5}$ hasta $0.09$, y la predictiva a posteriori ($0.019$) es $4.6$ veces el valor por sustitución ($0.0041$). En $x_\star=7$ ocurre la misma amplificación para la probabilidad de la etiqueta $0$ ($0.017$ frente a $0.003$). Como las probabilidades tan cercanas a $0$ o a $1$ se comparan mejor en la escala del logaritmo del cociente de probabilidades (log-odds), $\log\frac{P}{1-P}$, representamos ambas curvas en un intervalo más amplio con las entradas de entrenamiento marcadas en la parte inferior.
 
 <!--en:f40090dd-->
 En la escala del logaritmo del cociente de probabilidades, la predicción por sustitución es la recta $\theta_0+\theta_1x$. Dentro de $[0,4]$, la predictiva a posteriori se ciñe a esa recta; fuera de los datos de entrenamiento, se curva de vuelta hacia cero. Dos efectos contrapuestos generan esta brecha. En primer lugar, la media a posteriori tiene una pendiente mayor que la estimación MAP, lo que *aleja* de $\tfrac12$ las predicciones extremas. En segundo lugar, promediar la sigmoide sobre una dispersión de logits *acerca* las predicciones a $\tfrac12$: lejos de los datos, los vectores de parámetros plausibles con pendientes menores producen probabilidades mucho mayores que el vector típico, y esas probabilidades mayores dominan el promedio.
@@ -170,13 +170,13 @@ Dos obstáculos graves limitan el muestreo por rechazo en la práctica. En prime
 El muestreo por rechazo desperdicia la mayoría de las muestras que genera. En lugar de usar el cociente $w=\widetilde p/q$ para lanzar una moneda y descartar candidatos, podemos conservar todas las muestras y ponderar cada una con $w$. Para ver por qué funciona, expresamos cualquier esperanza a posteriori como un cociente de dos integrales y multiplicamos y dividimos por $q$ en ambas:
 
 <!--en:dd7c4a0b-->
-El denominador $\mathbb{E}_q[w]$ coincide con la evidencia desconocida $p(\mathcal D)=\int\widetilde p$, y nunca necesitamos calcularlo de forma explícita porque la misma constante de normalización escala tanto el numerador como el denominador. Al sustituir las dos esperanzas por promedios muestrales sobre las extracciones $\boldsymbol\theta_1,\ldots,\boldsymbol\theta_N\sim q$, obtenemos el **muestreo por importancia autonormalizado**, $\sum_sw_sh(\boldsymbol\theta_s)/\sum_sw_s$. Por la ley de los grandes números, este cociente converge a la esperanza a posteriori exacta cuando $N\to\infty$, aunque para $N$ finito presenta un pequeño sesgo por ser el cociente de dos promedios aleatorios. Dado que los productos de muchos términos de verosimilitud sufren rápidamente subdesbordamiento (en inglés, underflow) en punto flotante, siempre calculamos los logaritmos de los pesos y restamos el mayor antes de aplicar la exponencial, igual que en el truco log-sum-exp. Cuando $q$ es la distribución a priori, el peso de importancia se reduce a la verosimilitud: cada muestra de la distribución a priori se pondera según lo bien que explica los datos observados.
+El denominador $\mathbb{E}_q[w]$ coincide con la evidencia desconocida $p(\mathcal D)=\int\widetilde p$, y nunca necesitamos calcularlo de forma explícita porque la misma constante de normalización escala tanto el numerador como el denominador. Al sustituir las dos esperanzas por promedios muestrales sobre las extracciones $\boldsymbol\theta_1,\ldots,\boldsymbol\theta_N\sim q$, obtenemos el **muestreo por importancia autonormalizado**, $\sum_sw_sh(\boldsymbol\theta_s)/\sum_sw_s$. Por la ley de los grandes números, este cociente converge a la esperanza a posteriori exacta cuando $N\to\infty$, aunque para $N$ finito presenta un pequeño sesgo por ser el cociente de dos promedios aleatorios. Dado que los productos de muchos términos de verosimilitud sufren rápidamente subdesbordamiento (underflow) en punto flotante, siempre calculamos los logaritmos de los pesos y restamos el mayor antes de aplicar la exponencial, igual que en el truco log-sum-exp. Cuando $q$ es la distribución a priori, el peso de importancia se reduce a la verosimilitud: cada muestra de la distribución a priori se pondera según lo bien que explica los datos observados.
 
 <!--en:cd1210d6-->
 ### El tamaño efectivo de la muestra
 
 <!--en:b1c35442-->
-Conservar todas las muestras no significa que todas contribuyan por igual. Una muestra ponderada en la que una sola extracción acapara casi todo el peso equivale en la práctica a una única muestra, por grande que sea $N$. Para cuantificarlo, definimos el **tamaño efectivo de la muestra** (en inglés, effective sample size, ESS) a partir de los pesos normalizados $\bar w_s=w_s/\sum_rw_r$:
+Conservar todas las muestras no significa que todas contribuyan por igual. Una muestra ponderada en la que una sola extracción acapara casi todo el peso equivale en la práctica a una única muestra, por grande que sea $N$. Para cuantificarlo, definimos el **tamaño efectivo de la muestra** (effective sample size, ESS) a partir de los pesos normalizados $\bar w_s=w_s/\sum_rw_r$:
 
 <!--en:fb7dab73-->
 Cuando todos los pesos son iguales ($\bar w_s=1/N$), $N_{\mathrm{eff}}=N$; cuando una sola extracción acapara todo el peso, $N_{\mathrm{eff}}=1$. A grandes rasgos, el ESS estima a cuántas muestras independientes de la distribución a posteriori exacta equivale la muestra ponderada. Sin embargo, como veremos enseguida, todavía puede inducir a error de dos maneras importantes.
@@ -357,7 +357,7 @@ de Laplace, $\boldsymbol\theta_{\mathrm{MAP}}+2\mathbf L\boldsymbol\epsilon$, y
 proponemos pasos de tamaño $1.1\,\mathbf L\boldsymbol\epsilon$. Como los
 primeros estados aún conservan la memoria del punto de partida de cada cadena,
 descartamos las primeras 2000 iteraciones de cada una, el periodo de
-*calentamiento* (en inglés, warm-up), antes de calcular los promedios.
+*calentamiento* (warm-up), antes de calcular los promedios.
 
 <!--en:6caf92ff-->
 En todas las cadenas se acepta aproximadamente la mitad de las propuestas.
@@ -377,7 +377,7 @@ una métrica concreta.
 
 <!--en:fda0e09e-->
 *¿Han olvidado las cadenas sus puntos de partida y han convergido a la misma
-distribución?* Visualmente, un gráfico de traza (en inglés, trace plot) de cada
+distribución?* Visualmente, un gráfico de traza (trace plot) de cada
 cadena pone de manifiesto bloqueos o derivas, mientras que $\widehat R$
 cuantifica el desacuerdo entre cadenas. Dadas varias cadenas de $N$ estados cada
 una, sea $W$ la varianza promedio dentro de cada cadena y sea $B$ igual a $N$
@@ -389,7 +389,7 @@ mientras las cadenas siguen separadas, mientras que $W$ la subestima mientras
 cada cadena haya explorado solo una parte de la distribución a posteriori. Así,
 $\widehat R$ compara dos estimaciones de la varianza y se aproxima a $1$ a
 medida que las cadenas se mezclan. En la práctica, calculamos el **$\widehat R$
-dividido** (en inglés, split R-hat) partiendo primero cada cadena en dos
+dividido** (split R-hat) partiendo primero cada cadena en dos
 mitades, de modo que incluso una sola cadena a la deriva aparece como dos
 cadenas en desacuerdo. Mantenerse a menos de $0.01$ de $1$ es una condición
 necesaria antes de confiar en la salida, aunque nunca suficiente por sí sola:
@@ -428,8 +428,7 @@ separados para el grueso y las colas de la distribución.
 
 <!--en:96064404-->
 *¿Hasta qué punto es exacta la media a posteriori estimada?* Por el teorema del límite
-central para cadenas de Markov, el **error estándar de Monte Carlo** (en inglés,
-Monte Carlo standard error, MCSE) de una media a posteriori estimada es la
+central para cadenas de Markov, el **error estándar de Monte Carlo** (Monte Carlo standard error, MCSE) de una media a posteriori estimada es la
 desviación estándar a posteriori dividida por $\sqrt{N_{\mathrm{eff}}}$.
 
 <!--en:e6ba25a8-->
@@ -508,7 +507,7 @@ $\mathcal D$ como la observación, obtenemos exactamente la misma identidad:
 
 <!--en:b34126f5-->
 Como la divergencia KL es siempre no negativa, $\mathcal L(\psi)$ es la **cota
-inferior de la evidencia** (en inglés, evidence lower bound, ELBO) de $q_\psi$,
+inferior de la evidencia** (evidence lower bound, ELBO) de $q_\psi$,
 
 <!--en:0bd810cb-->
 Como los dos términos del lado derecho de la :eqref:`eq_mdl-bayes-elbo-gap`
@@ -531,11 +530,11 @@ divergencia KL *inversa*, con $q$ en la primera posición. Como su integrando se
 dispara donde $q>0$ mientras $p\approx0$, la KL inversa penaliza con fuerza a
 $q$ si coloca masa donde la distribución a posteriori no tiene ninguna. Como
 resultado, $q$ se retrae de las regiones de baja densidad y tiende a fijarse en
-una única moda: la KL inversa *busca una moda* (en inglés, mode-seeking). En
+una única moda: la KL inversa *busca una moda* (mode-seeking). En
 cambio, la divergencia *directa* $D_{\textrm{KL}}(p\|q)=\int p\log(p/q)$
 penaliza las regiones donde $p>0$ y $q\approx0$, lo que obliga a $q$ a
 extenderse sobre toda la masa de la distribución a posteriori: la KL directa
-*cubre la masa* (en inglés, mass-covering). En una familia gaussiana, minimizar
+*cubre la masa* (mass-covering). En una familia gaussiana, minimizar
 la KL directa iguala la media y la covarianza exactas de la distribución a
 posteriori, pero calcularla exige esperanzas bajo la distribución a posteriori
 intratable $p$, mientras que la KL inversa solo necesita esperanzas bajo $q$. La
@@ -549,8 +548,7 @@ distribución objetivo bimodal.
 ### Un ajuste gaussiano de campo medio
 
 <!--en:67e31f22-->
-La familia variacional más sencilla es la gaussiana de *campo medio* (en inglés,
-mean-field) $q=\mathcal N(\mathbf m,\operatorname{diag}(\mathbf s^2))$, que
+La familia variacional más sencilla es la gaussiana de *campo medio* (mean-field) $q=\mathcal N(\mathbf m,\operatorname{diag}(\mathbf s^2))$, que
 modela los parámetros como independientes. Para calcular los gradientes de la
 ELBO respecto a $\mathbf m$ y $\log\mathbf s$, reparametrizamos una realización
 aleatoria como $\boldsymbol\theta=\mathbf m+\mathbf s\odot\boldsymbol\epsilon$
@@ -670,7 +668,7 @@ El histograma de Metropolis sigue con fidelidad la distribución a posteriori ex
 Conviene ser francos respecto a la escala: ninguno de estos cuatro métodos escala bien a la distribución a posteriori completa de los parámetros de una red neuronal grande. Los pesos de importancia colapsan al crecer la dimensión, MCMC por paseo aleatorio necesita cada vez más pasos por muestra independiente, la hessiana completa tiene $d^2$ elementos y la distribución $q$ de campo medio subestima la incertidumbre según el factor de correlación que acabamos de deducir. Peor aún, las simetrías arquitectónicas de una red neuronal duplican cada moda a posteriori por cada permutación y cambio de signo de sus unidades ocultas (ejercicio :exref:`ex_mdl-bayesian-computation-two-modes`).
 
 <!--en:2a594ba3-->
-En redes grandes, la respuesta más utilizada a la pregunta que abrió esta sección es más sencilla que cualquiera de los cuatro métodos. Entrenamos la misma red varias veces desde distintas inicializaciones aleatorias y promediamos las probabilidades predichas. Este *ensamble profundo* (en inglés, deep ensemble) :cite:`Lakshminarayanan.Pritzel.Blundell.2017` constituye una estimación de Monte Carlo aproximada de la predictiva a posteriori de la :eqref:`eq_mdl-bayes-predictive`, en la que un puñado de redes entrenadas de forma independiente sustituye a las muestras de la distribución a posteriori. Cada ejecución se asienta en una moda distinta, de modo que el promedio abarca varias modas, algo que un único ajuste de Laplace o de campo medio no puede lograr. Donde los miembros discrepan, por lo general lejos de los datos de entrenamiento, la predicción promediada pierde confianza. Sin embargo, los miembros no son muestras a posteriori y nada garantiza que deban ponderarse por igual. Además, sus errores están correlacionados, por lo que añadir miembros solo ayuda hasta cierto punto: con una correlación por pares $\rho$, la varianza del promedio nunca baja de la fracción $\rho$ de la varianza de un solo miembro (ejercicio :exref:`ex_mdl-random-variables-using-textrmvar-x-y` en la :numref:`sec_mdl-joint-distributions`).
+En redes grandes, la respuesta más utilizada a la pregunta que abrió esta sección es más sencilla que cualquiera de los cuatro métodos. Entrenamos la misma red varias veces desde distintas inicializaciones aleatorias y promediamos las probabilidades predichas. Este *ensamble profundo* (deep ensemble) :cite:`Lakshminarayanan.Pritzel.Blundell.2017` constituye una estimación de Monte Carlo aproximada de la predictiva a posteriori de la :eqref:`eq_mdl-bayes-predictive`, en la que un puñado de redes entrenadas de forma independiente sustituye a las muestras de la distribución a posteriori. Cada ejecución se asienta en una moda distinta, de modo que el promedio abarca varias modas, algo que un único ajuste de Laplace o de campo medio no puede lograr. Donde los miembros discrepan, por lo general lejos de los datos de entrenamiento, la predicción promediada pierde confianza. Sin embargo, los miembros no son muestras a posteriori y nada garantiza que deban ponderarse por igual. Además, sus errores están correlacionados, por lo que añadir miembros solo ayuda hasta cierto punto: con una correlación por pares $\rho$, la varianza del promedio nunca baja de la fracción $\rho$ de la varianza de un solo miembro (ejercicio :exref:`ex_mdl-random-variables-using-textrmvar-x-y` en la :numref:`sec_mdl-joint-distributions`).
 
 <!--en:b69318d0-->
 No obstante, las ideas centrales de esta sección reaparecen a lo largo del aprendizaje profundo siempre que una distribución se conoce solo salvo una constante de normalización. La cota inferior de la evidencia entrena autocodificadores variacionales :cite:`Kingma.Welling.2014` (:numref:`sec_diffusion-latent`), donde una red codificadora produce $q$, así como modelos de difusión discretos (:numref:`sec_diffusion-discrete`). Los pesos de importancia y el tamaño efectivo de la muestra permiten que los métodos de gradiente de política reutilicen trayectorias pasadas (:numref:`sec_ppo`). Y las propuestas guiadas por gradiente, desprovistas de su paso de aceptación y rechazo, se convierten en los muestreadores de Langevin que impulsan los modelos generativos basados en el score (:numref:`sec_diffusion-denoising`). Por último, todo método de muestreo devuelve un promedio empírico sobre un número finito de muestras; la siguiente sección analiza con qué precisión se concentran esos promedios de muestra finita en torno a sus esperanzas cuando las muestras son independientes.

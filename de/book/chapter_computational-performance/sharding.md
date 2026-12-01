@@ -14,7 +14,7 @@ Zunächst prüfen wir auf einem Meta-Gerät, das nur die Tensorformen benötigt,
 ## Partitionierung von Optimiererzustand, Gradienten und Gewichten
 
 <!--en:b6eaf86a-->
-Bei herkömmlicher Datenparallelität speichern alle $k$ GPUs identische Kopien der Momentschätzungen von Adam und führen dieselben Optimierungsschritte aus. Die Verfahrensfamilie *ZeRO* (*Zero Redundancy Optimizer*) :cite:`Rajbhandari.Rasley.Ruwase.ea.2020` beseitigt diese Redundanz durch Partitionierung (engl. sharding) in drei aufeinander aufbauenden Stufen (:numref:`tab_mgp-zero`):
+Bei herkömmlicher Datenparallelität speichern alle $k$ GPUs identische Kopien der Momentschätzungen von Adam und führen dieselben Optimierungsschritte aus. Die Verfahrensfamilie *ZeRO* (*Zero Redundancy Optimizer*) :cite:`Rajbhandari.Rasley.Ruwase.ea.2020` beseitigt diese Redundanz durch Partitionierung (sharding) in drei aufeinander aufbauenden Stufen (:numref:`tab_mgp-zero`):
 
 <!--en:c943fe60-->
 * **ZeRO-Stufe 1** partitioniert nur den Optimiererzustand. Jede GPU speichert die beiden Momente von Adam für einen Anteil von $1/k$ der Parameter ($8 + 8/k$ Byte pro Parameter). An die Stelle eines Allreduce ($=\text{reduce-scatter} + \text{all-gather}$, :numref:`subsec_mg-ring`) tritt zunächst ein Reduce-Scatter der Gradienten. Jede GPU erhält so den summierten Gradienten für ihren Anteil von $1/k$ und aktualisiert ihre eigenen Parameter. Anschließend tragen die GPUs die aktualisierten Gewichte mit All-Gather zusammen. Insgesamt übertragen sie genau so viele Byte wie bei Datenparallelität.
@@ -135,7 +135,7 @@ Zum Schluss geben wir den maximal belegten Speicher pro GPU, den Median der Schr
 Auf beiden GPUs belegt das Modell mit 36 Blöcken in der Spitze rund 16 GiB pro Karte. Damit bleibt es unter unserer Obergrenze von 17 GiB. Ein Schritt dauert etwa 5.5 s und weicht damit um weniger als ein Sechstel von unserer theoretischen Vorhersage von 5 s ab. GPU 0 verbringt über 90% der Schrittdauer in NCCL-Kommunikationskerneln. Über NVLink 5 (900 GB/s pro Richtung) dauert die Übertragung derselben 11.5 GB nur rund 13 ms, weniger als ein Dreißigstel der Rechenzeit von 0.4 s.
 
 <!--en:57aba994-->
-Der Vergleich zeigt auch, *wann* sich die Partitionierung lohnt. Bei unserem GPT mit 18 Blöcken passt der Trainingszustand zusammen mit einem ausreichend großen Mikrobatch auf eine GPU. Ein solches Modell trainiert mit Datenparallelität und Gradientenakkumulation (engl. gradient accumulation) wesentlich schneller als mit FSDP über PCIe. Im ersten Fall kommunizieren die GPUs nur einmal pro globalem Schritt. FSDP hingegen trägt die Gewichte bei jedem Mikrobatch zweimal erneut zusammen.
+Der Vergleich zeigt auch, *wann* sich die Partitionierung lohnt. Bei unserem GPT mit 18 Blöcken passt der Trainingszustand zusammen mit einem ausreichend großen Mikrobatch auf eine GPU. Ein solches Modell trainiert mit Datenparallelität und Gradientenakkumulation (gradient accumulation) wesentlich schneller als mit FSDP über PCIe. Im ersten Fall kommunizieren die GPUs nur einmal pro globalem Schritt. FSDP hingegen trägt die Gewichte bei jedem Mikrobatch zweimal erneut zusammen.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung

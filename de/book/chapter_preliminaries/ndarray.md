@@ -14,7 +14,7 @@ Die Tensorklassen aller modernen Deep-Learning-Frameworks lehnen sich eng an Num
 1. **Hardwarebeschleunigung:** Die Frameworks führen Tensoroperationen auf GPUs und spezialisierten KI-Beschleunigern aus. NumPy läuft auf CPUs.
 
 <!--en:445a944f-->
-2. **Automatisches Differenzieren** (engl. automatic differentiation): Die Frameworks zeichnen Berechnungen mit Tensoren auf und berechnen Gradienten automatisch mit Backpropagation (:numref:`sec_autograd`).
+2. **Automatisches Differenzieren** (automatic differentiation): Die Frameworks zeichnen Berechnungen mit Tensoren auf und berechnen Gradienten automatisch mit Backpropagation (:numref:`sec_autograd`).
 
 <!--en:83fa9602-->
 In MXNet heißt die Tensorklasse `ndarray`. Wir importieren das NumPy-kompatible Array-Modul von MXNet als `mnp` und behalten `np` für das reguläre NumPy bei. Außerdem importieren wir `npx` (`numpy_extension`) und aktivieren mit `npx.set_np()` die NumPy-kompatible Tensorsemantik.
@@ -35,7 +35,7 @@ In JAX heißt die Tensorklasse `jax.Array`. Wir importieren `jax` und dessen Num
 ### Form
 
 <!--en:0e43cefb-->
-Ein Tensor ordnet Zahlenwerte entlang einer oder mehrerer *Achsen* an. Ein Tensor mit einer Achse ist ein *Vektor*, mit zwei Achsen eine *Matrix* und mit $k > 2$ Achsen ein *Tensor der Ordnung* $k^\textrm{th}$. Die Anzahl seiner Achsen ist also seine *Ordnung* (im Code `ndim`). Unser Minibatch aus Graustufenbildern ist ein Tensor der Ordnung $4^\textrm{th}$ mit der Form (engl. shape) $(256, 1, 28, 28)$. Achse $0$ indiziert das Bild im Batch, Achse $1$ den Farbkanal ($1$ für Graustufen, $3$ für RGB), Achse $2$ die Pixelzeile in vertikaler Richtung und Achse $3$ die Pixelspalte in horizontaler Richtung.
+Ein Tensor ordnet Zahlenwerte entlang einer oder mehrerer *Achsen* an. Ein Tensor mit einer Achse ist ein *Vektor*, mit zwei Achsen eine *Matrix* und mit $k > 2$ Achsen ein *Tensor der Ordnung* $k^\textrm{th}$. Die Anzahl seiner Achsen ist also seine *Ordnung* (im Code `ndim`). Unser Minibatch aus Graustufenbildern ist ein Tensor der Ordnung $4^\textrm{th}$ mit der Form (shape) $(256, 1, 28, 28)$. Achse $0$ indiziert das Bild im Batch, Achse $1$ den Farbkanal ($1$ für Graustufen, $3$ für RGB), Achse $2$ die Pixelzeile in vertikaler Richtung und Achse $3$ die Pixelspalte in horizontaler Richtung.
 
 <!--en:c9c043b0-->
 Der Aufruf `arange(n)` erzeugt einen eindimensionalen Vektor aus gleichmäßig verteilten Werten von $0$ (einschließlich) bis $n$ (ausschließlich). Neue Tensoren liegen standardmäßig für Berechnungen auf der CPU im Hauptspeicher. Hier geben wir 32-Bit-Gleitkommazahlen als Datentyp an (`float32`):
@@ -86,7 +86,7 @@ Die Funktionen `zeros` und `ones` erzeugen Tensoren beliebiger Form, deren Eleme
 Die Gewichte eines neuronalen Netzes initialisieren wir üblicherweise, indem wir ihre Werte unabhängig aus einer Wahrscheinlichkeitsverteilung ziehen (:numref:`sec_numerical_stability`). Hier ziehen wir die Einträge einer $3 \times 4$-Matrix aus der Standardnormalverteilung (Mittelwert $0$, Standardabweichung $1$):
 
 <!--en:9943c1e2-->
-Vom Computer erzeugte Zufallszahlen sind *Pseudozufallszahlen*: Ein deterministischer Algorithmus berechnet sie aus einem ganzzahligen *Zufallsstartwert* (engl. seed). Beginnen wir erneut mit demselben Startwert, erhalten wir genau dieselbe Folge (unten stimmen `a` und `c` überein, `b` weicht davon ab):
+Vom Computer erzeugte Zufallszahlen sind *Pseudozufallszahlen*: Ein deterministischer Algorithmus berechnet sie aus einem ganzzahligen *Zufallsstartwert* (seed). Beginnen wir erneut mit demselben Startwert, erhalten wir genau dieselbe Folge (unten stimmen `a` und `c` überein, `b` weicht davon ab):
 
 <!--en:f3a59237-->
 MXNet setzt seinen globalen Generator mit `mnp.random.seed` zurück.
@@ -191,7 +191,7 @@ Ob sich ein Tensor an Ort und Stelle überschreiben lässt, hängt vom Framework
 MXNet-Tensoren sind *veränderlich*: `X[i, j] = val` überschreibt den Wert direkt im Speicher. Wir weisen `17` dem Eintrag `X[1, 2]` zu (linearer Index $6$) und betrachten anschließend `X` und `x`:
 
 <!--en:0b9633b1-->
-PyTorch-Tensoren sind *veränderlich*: `X[i, j] = val` überschreibt den Wert direkt im Speicher. Außerdem lieferte `reshape` eine *Sicht* (engl. view) auf den ursprünglichen Puffer, ohne ihn zu kopieren. Eine Änderung an `X` ändert deshalb auch `x`. Wir weisen `17` dem Eintrag `X[1, 2]` zu (linearer Index $6$) und betrachten anschließend `X` und `x`:
+PyTorch-Tensoren sind *veränderlich*: `X[i, j] = val` überschreibt den Wert direkt im Speicher. Außerdem lieferte `reshape` eine *Sicht* (view) auf den ursprünglichen Puffer, ohne ihn zu kopieren. Eine Änderung an `X` ändert deshalb auch `x`. Wir weisen `17` dem Eintrag `X[1, 2]` zu (linearer Index $6$) und betrachten anschließend `X` und `x`:
 
 <!--en:0488a7c8-->
 TensorFlow-Tensoren sind *unveränderlich*. Lernbare Parameter liegen in veränderlichen Containern vom Typ `tf.Variable`. Wir aktualisieren sie mit `.assign()`:

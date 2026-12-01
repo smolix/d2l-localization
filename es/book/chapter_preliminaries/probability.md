@@ -2,7 +2,7 @@
 # Probabilidad y estadística
 
 <!--en:45ce2983-->
-El aprendizaje automático se basa en razonar en condiciones de incertidumbre. Por ejemplo, predecimos la probabilidad de que un paciente sufra un infarto o evaluamos si la lectura de un sensor es anómala. Si la exactitud pasa de $0.90$ ($230/256$ imágenes de prueba clasificadas correctamente) a $0.87$ en el siguiente minilote (en inglés, minibatch), debemos determinar si la diferencia refleja un cambio real o una fluctuación aleatoria del muestreo.
+El aprendizaje automático se basa en razonar en condiciones de incertidumbre. Por ejemplo, predecimos la probabilidad de que un paciente sufra un infarto o evaluamos si la lectura de un sensor es anómala. Si la exactitud pasa de $0.90$ ($230/256$ imágenes de prueba clasificadas correctamente) a $0.87$ en el siguiente minilote (minibatch), debemos determinar si la diferencia refleja un cambio real o una fluctuación aleatoria del muestreo.
 
 <!--en:67be9aaf-->
 El experimento mental más sencillo de la teoría de la probabilidad sigue siendo el lanzamiento de una moneda. Si sale cara $56$ veces en $100$ lanzamientos, ¿deberíamos sospechar que la moneda está sesgada? Incluso con una moneda equilibrada rara vez salen exactamente $50$ caras. Por eso debemos preguntarnos si una desviación de $6$ caras supera lo que suele producir el azar. La *probabilidad* parte de un modelo conocido (una moneda equilibrada) para calcular la probabilidad de los distintos resultados. La *estadística* recorre el camino inverso y parte de los datos observados ($56$ caras en $100$ lanzamientos) para inferir propiedades del proceso que los generó.
@@ -17,7 +17,7 @@ En esta sección simulamos lanzamientos de una moneda para observar cómo fluct�
 ### Simulación de lanzamientos de una moneda
 
 <!--en:2b66d2b6-->
-En una moneda *equilibrada*, la simetría entre cara y cruz implica que $P(\textrm{heads}) = 0.5$. Llamamos *muestreo* (en inglés, sampling) a la obtención de realizaciones de un proceso estocástico. A continuación simulamos $100$ lanzamientos de dos maneras. Primero comprobamos si los valores extraídos de una distribución uniforme en $[0, 1)$ superan $0.5$. Después usamos el generador de muestras de la distribución *multinomial* del framework con $n = 100$ y probabilidades $(0.5, 0.5)$:
+En una moneda *equilibrada*, la simetría entre cara y cruz implica que $P(\textrm{heads}) = 0.5$. Llamamos *muestreo* (sampling) a la obtención de realizaciones de un proceso estocástico. A continuación simulamos $100$ lanzamientos de dos maneras. Primero comprobamos si los valores extraídos de una distribución uniforme en $[0, 1)$ superan $0.5$. Después usamos el generador de muestras de la distribución *multinomial* del framework con $n = 100$ y probabilidades $(0.5, 0.5)$:
 
 <!--en:633c48bd-->
 En JAX, inicializamos una clave explícita del generador de números seudoaleatorios (PRNG) con una semilla obtenida de `random` y dividimos la clave para obtener nuevos recuentos en cada ejecución.
@@ -74,7 +74,7 @@ Una *variable aleatoria* $X$ asigna a cada resultado de $\mathcal{S}$ un valor n
 ### Distribuciones conjuntas, marginales e independientes
 
 <!--en:e30c626d-->
-La *distribución conjunta* (en inglés, joint distribution) $P(X = x, Y = y)$ de dos variables aleatorias da la probabilidad de que $X = x$ e $Y = y$ ocurran a la vez. Por ejemplo, para un día elegido al azar, la tabla indica las probabilidades según si llueve ($X$) y si se lleva paraguas ($Y$):
+La *distribución conjunta* (joint distribution) $P(X = x, Y = y)$ de dos variables aleatorias da la probabilidad de que $X = x$ e $Y = y$ ocurran a la vez. Por ejemplo, para un día elegido al azar, la tabla indica las probabilidades según si llueve ($X$) y si se lleva paraguas ($Y$):
 
 <!--en:460ae05a-->
 | $P(X, Y)$ | con paraguas | sin paraguas |
@@ -113,7 +113,7 @@ La *esperanza* (o *media*) de una variable aleatoria discreta $X$ es la media po
 y, para cualquier función $f$, se cumple $\mathbb{E}[f(X)] = \sum_x f(x)\,P(X = x)$. Supongamos que el rendimiento de una inversión se expresa como múltiplo del capital inicial. Los rendimientos posibles son $0\times$ con probabilidad $0.5$, $2\times$ con probabilidad $0.4$ y $10\times$ con probabilidad $0.1$. Entonces $\mathbb{E}[X] = 0.5(0) + 0.4(2) + 0.1(10) = 1.8$. Para la variable indicadora de que salga cara en un lanzamiento, $X = \mathbf{1}(\textrm{heads}) \in \{0, 1\}$, se tiene $\mathbb{E}[X] = 1\cdot p + 0\cdot(1-p) = p$.
 
 <!--en:e4c01879-->
-La esperanza siempre es *lineal*. La igualdad $\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]$ se cumple sean o no independientes $X$ e $Y$. Por tanto, la frecuencia muestral $\hat{p} = \frac{1}{n}\sum_{i=1}^n X_i$ satisface $\mathbb{E}[\hat{p}] = \frac{1}{n}\sum_{i=1}^n \mathbb{E}[X_i] = p$. Así, $\hat{p}$ es un estimador *insesgado* (en inglés, unbiased) de $p$.
+La esperanza siempre es *lineal*. La igualdad $\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]$ se cumple sean o no independientes $X$ e $Y$. Por tanto, la frecuencia muestral $\hat{p} = \frac{1}{n}\sum_{i=1}^n X_i$ satisface $\mathbb{E}[\hat{p}] = \frac{1}{n}\sum_{i=1}^n \mathbb{E}[X_i] = p$. Así, $\hat{p}$ es un estimador *insesgado* (unbiased) de $p$.
 
 <!--en:95c6df73-->
 ### Varianza y sumas de variables independientes
@@ -176,10 +176,10 @@ Si consideramos solo los resultados en los que $X = x$ (con $P(X = x) > 0$) y re
 En la tabla del ejemplo del tiempo, para condicionar a que llueva dividimos los elementos de la fila «con lluvia», $(0.25, 0.05)$, por $0.30$. Así obtenemos $P(\textrm{umbrella} \mid \textrm{rain}) = 0.25/0.30 \approx 0.83$, frente a $0.35$ sin condicionar. Al escribir la probabilidad conjunta en ambos órdenes, $P(X, Y) = P(Y \mid X)P(X) = P(X \mid Y)P(Y)$, y dividir por $P(Y) = \sum_x P(Y \mid X = x)P(X = x)$, obtenemos el *teorema de Bayes* :cite:`Bayes.1763`:
 
 <!--en:4234dfe3-->
-Para una hipótesis $H$ y unos datos observados $D$, el teorema de Bayes actualiza la *distribución a priori* (en inglés, prior) $P(H)$ mediante la *verosimilitud* (en inglés, likelihood) $P(D \mid H)$ y la evidencia $P(D)$. Así obtenemos la *distribución a posteriori* (en inglés, posterior) $P(H \mid D) \propto P(D \mid H)P(H)$.
+Para una hipótesis $H$ y unos datos observados $D$, el teorema de Bayes actualiza la *distribución a priori* (prior) $P(H)$ mediante la *verosimilitud* (likelihood) $P(D \mid H)$ y la evidencia $P(D)$. Así obtenemos la *distribución a posteriori* (posterior) $P(H \mid D) \propto P(D \mid H)P(H)$.
 
 <!--en:1382fa82-->
-Dos variables $X$ e $Y$ son *condicionalmente independientes* dado $Z$ ($X \perp Y \mid Z$) si $P(X, Y \mid Z) = P(X \mid Z)P(Y \mid Z)$. El condicionamiento puede eliminar o introducir dependencia (:numref:`fig_prob_explaining_away`). Por ejemplo, observar una *causa común* $Z$, como la edad de un niño, elimina la correlación entre la talla de calzado y el nivel de lectura. Si observamos el estado presente $Y$ en una *cadena de Markov* $X \to Y \to Z$, el pasado $X$ y el futuro $Z$ son condicionalmente independientes. A la inversa, condicionar a un *efecto común* $Z$ introduce dependencia entre dos causas independientes. Este fenómeno se conoce como *competencia entre causas* (en inglés, explaining away). Por ejemplo, saber que un paciente hospitalizado tiene una fractura reduce la probabilidad de que haya ingresado por cáncer de pulmón.
+Dos variables $X$ e $Y$ son *condicionalmente independientes* dado $Z$ ($X \perp Y \mid Z$) si $P(X, Y \mid Z) = P(X \mid Z)P(Y \mid Z)$. El condicionamiento puede eliminar o introducir dependencia (:numref:`fig_prob_explaining_away`). Por ejemplo, observar una *causa común* $Z$, como la edad de un niño, elimina la correlación entre la talla de calzado y el nivel de lectura. Si observamos el estado presente $Y$ en una *cadena de Markov* $X \to Y \to Z$, el pasado $X$ y el futuro $Z$ son condicionalmente independientes. A la inversa, condicionar a un *efecto común* $Z$ introduce dependencia entre dos causas independientes. Este fenómeno se conoce como *competencia entre causas* (explaining away). Por ejemplo, saber que un paciente hospitalizado tiene una fractura reduce la probabilidad de que haya ingresado por cáncer de pulmón.
 
 <!--en:f6a16d94-->
 ![El condicionamiento modifica la dependencia. Una causa común $Z$ hace que $X$ e $Y$ sean dependientes. Al observar $Z$, desaparece esa dependencia. En una cadena, $X$ y $Z$ son independientes dado $Y$. Un efecto común $Z$ tiene causas independientes que pasan a ser dependientes al observar $Z$.](../img/probability-explaining-away.svg)

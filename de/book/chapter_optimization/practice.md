@@ -2,19 +2,19 @@
 # Optimierung in der Praxis
 
 <!--en:060e9ca8-->
-In unseren bisherigen kleinen Experimenten dauerte ein Trainingslauf nur wenige Sekunden. Wir konnten ganze Raster von Lernraten (engl. learning rates) durchprobieren und einen Lauf wiederholen, sobald ein Update zur Divergenz führte. Dauert ein Trainingslauf im produktiven Einsatz dagegen Tage oder Wochen, müssen die meisten Einstellungen vorab feststehen. Eine einzige ungebremste Gradientenspitze kann Stunden an Arbeit zunichtemachen. Und der letzte Checkpoint darf nicht davon abhängen, welchen Minibatch wir zufällig zuletzt ziehen.
+In unseren bisherigen kleinen Experimenten dauerte ein Trainingslauf nur wenige Sekunden. Wir konnten ganze Raster von Lernraten (learning rates) durchprobieren und einen Lauf wiederholen, sobald ein Update zur Divergenz führte. Dauert ein Trainingslauf im produktiven Einsatz dagegen Tage oder Wochen, müssen die meisten Einstellungen vorab feststehen. Eine einzige ungebremste Gradientenspitze kann Stunden an Arbeit zunichtemachen. Und der letzte Checkpoint darf nicht davon abhängen, welchen Minibatch wir zufällig zuletzt ziehen.
 
 <!--en:39b19ec8-->
 Selbst bei extrem großen Modellen beruht zuverlässiges Training auf drei Maßnahmen. Ein Beispiel ist PaLM mit $540$ Milliarden Parametern: Beim Training auf $6{,}144$ TPU-Chips traten trotz aktivem Gradienten-Clipping rund $20$ plötzliche Verlustspitzen auf :cite:`chowdhery2022palm`. Die drei Maßnahmen sind:
 
 <!--en:01e4dbf6-->
-1. **Schutz vor vorübergehenden Instabilitäten:** **Gradienten-Clipping** anhand der globalen Norm (:numref:`sec_rnn-scratch`) begrenzt ungewöhnlich große Schritte beim stochastischen Gradientenabstieg (engl. stochastic gradient descent, SGD). Bei AdamW schützt es den Speicher für das zweite Moment $\mathbf{v}_t$ vor kurzzeitigen Gradientenspitzen. Hinzu kommt die Möglichkeit, zu einem früheren Checkpoint zurückzukehren.
+1. **Schutz vor vorübergehenden Instabilitäten:** **Gradienten-Clipping** anhand der globalen Norm (:numref:`sec_rnn-scratch`) begrenzt ungewöhnlich große Schritte beim stochastischen Gradientenabstieg (stochastic gradient descent, SGD). Bei AdamW schützt es den Speicher für das zweite Moment $\mathbf{v}_t$ vor kurzzeitigen Gradientenspitzen. Hinzu kommt die Möglichkeit, zu einem früheren Checkpoint zurückzukehren.
 
 <!--en:9253ca9b-->
-2. **Glättung der Iterierten:** Ein **exponentieller gleitender Mittelwert** (engl. exponential moving average, EMA) der Modellgewichte beseitigt schnelle Schwankungen innerhalb der Rauschkugel (engl. noise ball). Dazu muss die Lernrate nicht bis auf null sinken.
+2. **Glättung der Iterierten:** Ein **exponentieller gleitender Mittelwert** (exponential moving average, EMA) der Modellgewichte beseitigt schnelle Schwankungen innerhalb der Rauschkugel (noise ball). Dazu muss die Lernrate nicht bis auf null sinken.
 
 <!--en:c96c8651-->
-3. **Systematische Kalibrierung mit kurzen Probeläufen:** Wir wählen die Batchgröße (engl. batch size) anhand des Gerätedurchsatzes und der Größe $b_{\text{noise}}$ (:numref:`sec_batch_size`). Für den Optimierer übernehmen wir bewährte Standardwerte. Die maximale Lernrate kalibrieren wir in einem kurzen Lauf ($10\%$ der Trainingsdauer), bevor wir den gesamten Lernratenplan mit Aufwärmphase und anschließendem Abfall ausführen (:numref:`sec_scheduler`).
+3. **Systematische Kalibrierung mit kurzen Probeläufen:** Wir wählen die Batchgröße (batch size) anhand des Gerätedurchsatzes und der Größe $b_{\text{noise}}$ (:numref:`sec_batch_size`). Für den Optimierer übernehmen wir bewährte Standardwerte. Die maximale Lernrate kalibrieren wir in einem kurzen Lauf ($10\%$ der Trainingsdauer), bevor wir den gesamten Lernratenplan mit Aufwärmphase und anschließendem Abfall ausführen (:numref:`sec_scheduler`).
 
 <!--en:b4c5e360-->
 In diesem Abschnitt untersuchen wir diese drei Maßnahmen und verbinden sie zu einer vollständigen Trainingskonfiguration für ein bislang nicht abgestimmtes Modell mit $3.3$ Millionen Parametern und $4$ Blöcken: `TinyLM`.
@@ -62,7 +62,7 @@ Bei konstanter oder von null verschiedener Lernrate schwanken die stochastischen
 Dieser Mittelwert erfasst jeweils die letzten $1/(1-\alpha)$ Schritte. So gleichen sich bei der Auswertung die Schwankungen in der Rauschkugel aus, ohne dass sich die Trajektorie des Trainings ändert.
 
 <!--en:4696c73e-->
-Wir vergleichen SGD bei konstanter Lernrate ($\eta = 0.3$) mit und ohne EMA der Gewichte ($\alpha = 0.999$, Fenster von $1{,}000$ Schritten $\approx 4.2$ Epochen, Beginn nach Epoche $5$, damit der Mittelwert anfangs nicht hinterherhinkt) mit einem Kosinus-Abfall (engl. cosine decay) der Lernrate. Wir trainieren $15$ Epochen ($3{,}525$ Schritte) lang das Modell `FashionCNN`. Zunächst laden wir `FashionMNIST` ($b = 256$) und definieren die Hilfsfunktion `test_acc` für die Validierungsgenauigkeit:
+Wir vergleichen SGD bei konstanter Lernrate ($\eta = 0.3$) mit und ohne EMA der Gewichte ($\alpha = 0.999$, Fenster von $1{,}000$ Schritten $\approx 4.2$ Epochen, Beginn nach Epoche $5$, damit der Mittelwert anfangs nicht hinterherhinkt) mit einem Kosinus-Abfall (cosine decay) der Lernrate. Wir trainieren $15$ Epochen ($3{,}525$ Schritte) lang das Modell `FashionCNN`. Zunächst laden wir `FashionMNIST` ($b = 256$) und definieren die Hilfsfunktion `test_acc` für die Validierungsgenauigkeit:
 
 <!--en:6b98a3f9-->
 Als Nächstes definieren wir die Hilfsfunktion `warmup_cosine` für den Lernratenplan und einen EMA der Gewichte:
@@ -140,13 +140,13 @@ Nach dem Vorbild von :numref:`tab_practice_recipes` wählen wir für unser Model
 1. **Batchgröße:** $b = 256$ Sequenzen. Hier erreicht der Hardwaredurchsatz sein Maximum. Die Batchgröße ist mit der Rauschskala des Gradienten nach der Aufwärmphase vergleichbar ($b_{\text{noise}} \sim 100\text{--}200$).
 
 <!--en:7c87a104-->
-2. **Optimierer und Schutzmaßnahmen:** Wir verwenden AdamW mit $(\beta_1, \beta_2) = (0.9, 0.95)$. Der entkoppelte Gewichtszerfall (engl. decoupled weight decay) mit $\lambda = 0.1$ wirkt ausschließlich auf die zweidimensionalen Matrizen der versteckten Schichten (:numref:`subsec_adamw-what-not-to-decay`). Hinzu kommen Gradienten-Clipping anhand der globalen Norm bei $\theta = 1.0$ und ein EMA der Gewichte mit kurzem Fenster ($\alpha = 0.995$).
+2. **Optimierer und Schutzmaßnahmen:** Wir verwenden AdamW mit $(\beta_1, \beta_2) = (0.9, 0.95)$. Der entkoppelte Gewichtszerfall (decoupled weight decay) mit $\lambda = 0.1$ wirkt ausschließlich auf die zweidimensionalen Matrizen der versteckten Schichten (:numref:`subsec_adamw-what-not-to-decay`). Hinzu kommen Gradienten-Clipping anhand der globalen Norm bei $\theta = 1.0$ und ein EMA der Gewichte mit kurzem Fenster ($\alpha = 0.995$).
 
 <!--en:c44b9075-->
 3. **Kalibrierung der maximalen Lernrate:** Drei Probeläufe über je $300$ Schritte ($10\%$ der Trainingsdauer) mit $\eta \in \{10^{-3}, 3 \times 10^{-3}, 10^{-2}\}$ ergeben $\eta_0 = 3 \times 10^{-3}$ als besten Wert. Bei $<5\%$ der Schritte greift das Clipping. Damit bestätigt sich, dass $\theta = 1.0$ nur als Schutz dient.
 
 <!--en:7c368a3b-->
-4. **Lernratenplan:** Auf eine lineare Aufwärmphase von $60$ Schritten ($2\%$ von $T = 3{,}000$) folgt ein Kosinus-Abfall auf null. Damit liegt der Validierungsverlust (engl. validation loss) um $0.05\text{--}0.06$ Nat unter dem der Baseline mit konstanter Lernrate. Die Spannweite zwischen den Zufallsstartwerten beträgt $<0.01$ Nat.
+4. **Lernratenplan:** Auf eine lineare Aufwärmphase von $60$ Schritten ($2\%$ von $T = 3{,}000$) folgt ein Kosinus-Abfall auf null. Damit liegt der Validierungsverlust (validation loss) um $0.05\text{--}0.06$ Nat unter dem der Baseline mit konstanter Lernrate. Die Spannweite zwischen den Zufallsstartwerten beträgt $<0.01$ Nat.
 
 <!--en:aa305fa2-->
 Zunächst definieren wir `tiny_lm(seed)`. Die Funktion erzeugt das Modell mit $4$ Blöcken, Breite $256$ und $4$ Köpfen, `TinyLM`. Mit `sample_lm(b)` ziehen wir zufällige Trainingsfenster, um die Rauschskala zu schätzen:

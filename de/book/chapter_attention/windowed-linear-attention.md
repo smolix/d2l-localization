@@ -2,13 +2,13 @@
 # Attention mit gleitendem Fenster und lineare Attention
 
 <!--en:41521434-->
-Fusionierte Kernel (engl. fused kernels, :numref:`sec_attention-at-scale`) ersparen uns die Score-Matrix der Größe $O(n^2)$ als Zwischenergebnis. Die Zahl der Rechenoperationen beträgt jedoch $\Theta(n^2 d)$ FLOPs und wächst ebenso wie der KV-Cache mit der Sequenzlänge $n$. Bei einem Dokument mit 100 000 Token hängen die meisten Token vor allem vom lokalen Kontext ab. Nur gelegentlich müssen wir Informationen aus größerer Entfernung abrufen.
+Fusionierte Kernel (fused kernels, :numref:`sec_attention-at-scale`) ersparen uns die Score-Matrix der Größe $O(n^2)$ als Zwischenergebnis. Die Zahl der Rechenoperationen beträgt jedoch $\Theta(n^2 d)$ FLOPs und wächst ebenso wie der KV-Cache mit der Sequenzlänge $n$. Bei einem Dokument mit 100 000 Token hängen die meisten Token vor allem vom lokalen Kontext ab. Nur gelegentlich müssen wir Informationen aus größerer Entfernung abrufen.
 
 <!--en:db30ddfc-->
 Zwei grundlegende Ansätze beim Entwurf der Architektur senken die Rechenkosten der Attention auf $O(n)$:
 
 <!--en:be450e5b-->
-1. **Attention mit gleitendem Fenster** (engl. sliding-window attention) :cite:`child2019generating,beltagy2020longformer` beschränkt jede Abfrage auf die $w$ jüngsten Schlüssel. Dadurch sinkt der Rechenaufwand pro Schicht auf $O(nw)$, und der KV-Cache fasst höchstens $w$ Token.
+1. **Attention mit gleitendem Fenster** (sliding-window attention) :cite:`child2019generating,beltagy2020longformer` beschränkt jede Abfrage auf die $w$ jüngsten Schlüssel. Dadurch sinkt der Rechenaufwand pro Schicht auf $O(nw)$, und der KV-Cache fasst höchstens $w$ Token.
 
 <!--en:44fd3ece-->
 2. **Lineare Attention** :cite:`Katharopoulos.Vyas.Pappas.ea.2020` ersetzt den Softmax-Kernel $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ durch einen faktorisierten Kernel $\phi(\mathbf{q})^\top \phi(\mathbf{k})$. So lassen sich Schlüssel und Werte in einer rekurrenten Zustandsmatrix der festen Größe $d_h \times d_v$ aufsummieren.
@@ -91,7 +91,7 @@ Die Dokumentation von cuDNN gibt nicht an, wie der Kernel die Score-Matrix kache
 ### Ein Kernel für den Score
 
 <!--en:837adff3-->
-Die *lineare Attention* :cite:`Katharopoulos.Vyas.Pappas.ea.2020` beschränkt die Auswahl der bewerteten Paare nicht. Sie ersetzt die exponentielle Ähnlichkeitsfunktion $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ durch einen faktorisierten Kernel $K(\mathbf{q}, \mathbf{k}) = \phi(\mathbf{q})^\top \phi(\mathbf{k})$ mit einer nichtnegativen, elementweise angewandten Merkmalsabbildung (engl. feature map) $\phi: \mathbb{R}^{d_h} \to
+Die *lineare Attention* :cite:`Katharopoulos.Vyas.Pappas.ea.2020` beschränkt die Auswahl der bewerteten Paare nicht. Sie ersetzt die exponentielle Ähnlichkeitsfunktion $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ durch einen faktorisierten Kernel $K(\mathbf{q}, \mathbf{k}) = \phi(\mathbf{q})^\top \phi(\mathbf{k})$ mit einer nichtnegativen, elementweise angewandten Merkmalsabbildung (feature map) $\phi: \mathbb{R}^{d_h} \to
 \mathbb{R}_+^{d_h}$. Wegen der Assoziativität der Matrizenmultiplikation gilt
 
 <!--en:90221679-->

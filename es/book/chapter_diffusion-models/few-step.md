@@ -20,8 +20,7 @@ necesita saber dónde terminará. Por ello, hacemos que la red aprenda la
 solución de la ODE en lugar de su miembro derecho: una aplicación que lleva un
 punto en un instante dado al lugar que ocupa su trayectoria en un instante
 anterior. :citet:`Song.Dhariwal.Chen.ea.2023` aprendieron el salto hasta los
-datos al destilar un modelo de difusión entrenado, el *maestro* (en inglés,
-teacher), en una nueva red, el *estudiante* (en inglés, student), y llamaron a
+datos al destilar un modelo de difusión entrenado, el *maestro* (teacher), en una nueva red, el *estudiante* (student), y llamaron a
 este estudiante *modelo de consistencia*. :citet:`Geng.Deng.Bai.ea.2025`
 aprendieron saltos sobre cualquier intervalo únicamente a partir de los datos y
 llamaron al método *MeanFlow*. El entrenamiento sigue siendo una regresión con
@@ -114,7 +113,7 @@ aplicación de flujo indica adónde llega.
 Integremos la ecuación diferencial ordinaria de flujo de probabilidad
 $d\mathbf{x}_\tau / d\tau = \mathbf{u}_\tau(\mathbf{x}_\tau)$ desde un punto
 $\mathbf{x}$ en el instante $t$ hacia atrás hasta un instante anterior
-$s \leq t$. El punto al que llega es la *aplicación de flujo* (en inglés, flow
+$s \leq t$. El punto al que llega es la *aplicación de flujo* (flow
 map) $\Phi_{t \to s}(\mathbf{x})$. Para un campo lipschitziano en $\mathbf{x}$,
 la aplicación de flujo exacta es una biyección
 (:numref:`sec_mdl-vector-fields-trajectories`), y el muestreador que buscamos
@@ -166,7 +165,7 @@ $\Phi_{r \to s}(\Phi_{t \to r}(\mathbf{x})) = \Phi_{t \to s}(\mathbf{x})$.
 Una pérdida construida a partir de ella no necesita ninguna derivada, solo el
 modelo en un instante intermedio, y su valor objetivo es tan exacto como los
 saltos más cortos a partir de los cuales se construye. La destilación
-progresiva :cite:`Salimans.Ho.2022` y los modelos de atajo (en inglés, shortcut
+progresiva :cite:`Salimans.Ho.2022` y los modelos de atajo (shortcut
 models) :cite:`Frans.Hafner.Levine.ea.2025` la emplean.
 
 <!--en:c9cf5b9f-->
@@ -238,7 +237,7 @@ entrenamiento, la velocidad condicional del flow matching.
 Una sola evaluación de un modelo de consistencia produce una muestra. Una
 segunda evaluación no puede saltar de $t = 1$ a $t = 0.5$, porque el modelo
 solo sabe dónde terminan las trayectorias. En su lugar, *vuelve a añadir ruido*
-(en inglés, re-noising): devuelve la muestra a $t = 0.5$ con ruido nuevo,
+(re-noising): devuelve la muestra a $t = 0.5$ con ruido nuevo,
 $\mathbf{x}_{0.5} = 0.5\, \mathbf{x}_0 + 0.5\, \boldsymbol\epsilon'$, y la
 proyecta de nuevo hacia los datos desde un punto donde las trayectorias se
 curvan menos. Una aplicación de flujo con ambos instantes no necesita volver a
@@ -290,7 +289,7 @@ $\mathbf{u}_{\textrm{ref}}$ la velocidad utilizada, la *velocidad de
 referencia*, la pérdida en un punto de entrenamiento es
 
 <!--en:7879cfa7-->
-donde $\mathrm{sg}$, la *detención del gradiente* (en inglés, stop-gradient),
+donde $\mathrm{sg}$, la *detención del gradiente* (stop-gradient),
 señala una cantidad que se trata como constante al derivar la pérdida. Es
 indispensable para el argumento de promediado anterior, que solo se cumple si
 la red interviene en la pérdida únicamente a través de la predicción. Si se
@@ -576,7 +575,7 @@ una sola pasada el largo cálculo del maestro percibe varios vectores de ruido
 como similares, y el error cuadrático premia la media de sus imágenes
 (:numref:`sec_gan_beyond`). Esa sección también ofreció dos soluciones: un
 crítico frente a imágenes reales :cite:`Sauer.Lorenz.Blattmann.ea.2023` y la
-destilación por emparejamiento de distribuciones (en inglés, distribution
+destilación por emparejamiento de distribuciones (distribution
 matching distillation) :cite:`Yin.Gharbi.Zhang.ea.2024`, que no necesita
 crítico. Esta última añade ruido a las muestras del generador,
 $\mathbf{x}_t = (1 - t)\,

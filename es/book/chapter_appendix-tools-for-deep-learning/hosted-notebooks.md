@@ -53,7 +53,7 @@ El menú muestra lo que se solicitó, no lo que se recibió, así que comprobamo
 La celda reconoce Colab por el módulo `google.colab`, que Colab carga al inicio, y Kaggle por su directorio de trabajo. Para consultar el acelerador, PyTorch ofrece `torch.cuda.is_available()` y `torch.cuda.get_device_properties(0)`, TensorFlow `tf.config.list_physical_devices("GPU")` y JAX `jax.devices()`. Aun así, que el entorno informe de un acelerador no garantiza que la carga de trabajo quepa en su memoria.
 
 <!--en:c365252c-->
-Más allá del nivel gratuito, Colab vende *unidades de cómputo* (en inglés, compute units) mediante Pay As You Go y las suscripciones Pro y Pro+. Disponer de saldo amplía el acceso a aceleradores, pero no garantiza ninguno en concreto. Los precios por unidad y las tasas de consumo cambian, así que conviene consultar la página de compra antes de estimar un costo.
+Más allá del nivel gratuito, Colab vende *unidades de cómputo* (compute units) mediante Pay As You Go y las suscripciones Pro y Pro+. Disponer de saldo amplía el acceso a aceleradores, pero no garantiza ninguno en concreto. Los precios por unidad y las tasas de consumo cambian, así que conviene consultar la página de compra antes de estimar un costo.
 
 <!--en:581c7d5d-->
 ### Versiones del entorno de ejecución y línea de comandos

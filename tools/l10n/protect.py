@@ -31,6 +31,11 @@ _TRANSLATABLE_ATTR_RE = re.compile(r'\b(alt|title|aria-label)="[^"]*"')
 _NUM_WORD = r'0-9A-Za-z_\u00c0-\u024f\u0370-\u03ff\u0400-\u04ff\u1e00-\u1eff'
 NUMBER_RE = re.compile(rf'(?<![{_NUM_WORD}.])\d+(?:[.,]\d+)*(?![{_NUM_WORD}])')
 BIDI_RE = re.compile('[‎‏‪-‮⁦-⁩؜]')
+# An English term gloss with a language label: "(en inglés, padding)",
+# "(*relleno*; engl. padding)". The gloss is the bare English, "(padding)",
+# in every language (ruled 2026-12-01, TRANSLATING.md section 7).
+GLOSS_LABEL_RE = re.compile(
+    r'[(;,]\s*(?:en\s+inglés,|em\s+inglês,|engl\.|angl\.|англ\.|англійською|İng\.)\s+[A-Za-z*]')
 
 
 @dataclass
@@ -248,6 +253,9 @@ def check_block(kind: str, english: str, tr: str, opts: CheckOptions | None = No
 
     if BIDI_RE.search(tr):
         errors.append('bidi control character')
+    if GLOSS_LABEL_RE.search(tr) and not GLOSS_LABEL_RE.search(english):
+        warnings.append('English gloss with a language label (write the bare English: '
+                        '"(padding)"): ' + _short(GLOSS_LABEL_RE.search(tr).group(0), 30))
     if closing_dollar_digit(tr) and not closing_dollar_digit(english):
         errors.append('closing $ followed by a digit: ' + _short(closing_dollar_digit(tr)[0]))
 

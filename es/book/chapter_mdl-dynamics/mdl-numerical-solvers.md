@@ -32,7 +32,7 @@ Los cocientes entre errores consecutivos son $1.53,1.69,1.82,1.90,1.95$: duplica
 Ya nos encontramos antes con este límite lento. La capitalización $(\mathbf I+t\mathbf A/n)^n$ de la :numref:`sec_mdl-odes-solvers` era el método de Euler antes de recibir nombre: $n$ pasos de longitud $t/n$ a lo largo de un campo lineal. El desarrollo que obtuvimos allí, $(1+\lambda t/n)^n\approx e^{\lambda t}\bigl(1-\tfrac{(\lambda t)^2}{2n}\bigr)$, da el error del dólar con $\lambda t=1$: es aproximadamente $e/(2n)=1.36\,h$. A un error proporcional a $h$ lo llamaremos orden uno.
 
 <!--en:82b26256-->
-Para un campo general $\mathbf f(\mathbf x,t)$, con tamaño de paso $h$ y malla $t_n = nh$, donde a partir de aquí $n$ cuenta los pasos dados hasta el momento, el método de **Euler hacia adelante** (en inglés, forward Euler) es
+Para un campo general $\mathbf f(\mathbf x,t)$, con tamaño de paso $h$ y malla $t_n = nh$, donde a partir de aquí $n$ cuenta los pasos dados hasta el momento, el método de **Euler hacia adelante** (forward Euler) es
 
 <!--en:6aeaa37c-->
 El método sigue la flecha en el punto actual durante un tiempo $h$ y luego vuelve a leer el campo. De forma equivalente, es el desarrollo de Taylor de la solución verdadera truncado después del término lineal, y el error de un paso es el primer término descartado. Si $\|\ddot{\mathbf{x}}(t)\| \le M$ a lo largo de la solución, entonces
@@ -147,7 +147,7 @@ $e^{-50}\approx10^{-22}$ y el lento se sitúa en $e^{-1}=0.368$. A partir de
 $t\approx0.1$ solo queda el modo lento, y pasos de $h=0.1$ bastarían para
 seguirlo bien. Sin embargo, la coordenada rápida sigue la ecuación del
 comienzo, $\dot x=-50x$, y Euler la multiplica por $1-50h$ en cada paso
-mientras dure la integración. Un sistema es **rígido** (en inglés, stiff)
+mientras dure la integración. Un sistema es **rígido** (stiff)
 cuando algunos valores propios de la matriz jacobiana tienen partes reales
 negativas grandes en comparación con el ritmo al que varía la solución de
 interés: un modo que ya desapareció hace tiempo sigue fijando el tamaño de
@@ -183,7 +183,7 @@ Acortar el paso es una salida. La otra parece extraña al principio: dar el paso
 de Euler con la pendiente al *final* del paso,
 
 <!--en:06eda6da-->
-Este es el método de **Euler hacia atrás** (en inglés, backward Euler). La
+Este es el método de **Euler hacia atrás** (backward Euler). La
 incógnita $\mathbf x_{n+1}$ aparece en ambos lados, un inconveniente que
 dejaremos para después de ver lo que logra el método.
 

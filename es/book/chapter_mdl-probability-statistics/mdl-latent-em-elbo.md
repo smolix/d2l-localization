@@ -33,8 +33,7 @@ ser acertada. Para *cualquier* conjetura probabilística, el objetivo sencillo
 resultante queda por debajo de la log-verosimilitud verdadera y la toca
 exactamente cuando la conjetura coincide con la distribución a posteriori sobre
 las etiquetas ocultas. Esta cota inferior es el resultado clave que conviene
-recordar. El algoritmo de esperanza-maximización (en inglés,
-expectation-maximization, EM) asciende por ella de forma directa, mientras que
+recordar. El algoritmo de esperanza-maximización (expectation-maximization, EM) asciende por ella de forma directa, mientras que
 la inferencia variacional y los autocodificadores variacionales lo hacen de
 manera aproximada cuando la distribución a posteriori exacta queda fuera de
 nuestro alcance.
@@ -66,7 +65,7 @@ en que podría haber generado $x$, con un término por cada valor de la variable
 oculta.
 
 <!--en:394f126e-->
-El ejemplo canónico es el **modelo de mezclas gaussianas** (en inglés, Gaussian
+El ejemplo canónico es el **modelo de mezclas gaussianas** (Gaussian
 mixture model, GMM). Aquí la variable latente $z \in \{1,\ldots,K\}$ selecciona
 el componente $k$ con probabilidad de mezcla $\pi_k$, y la observación se
 extrae después de la distribución gaussiana de ese componente,
@@ -133,7 +132,7 @@ la regla de Bayes en la :numref:`subsec_mdl-map`) para los parámetros del
 modelo: es la probabilidad de los datos observados tras sumar sobre todo lo no
 observado. Por esa razón también se denomina *evidencia*, y el miembro derecho
 $\mathcal{L}(q, \boldsymbol{\theta})$ se llama **cota inferior de la
-evidencia** (**ELBO**; en inglés, evidence lower bound). Al separar el
+evidencia** (**ELBO**; evidence lower bound). Al separar el
 logaritmo del cociente, la ELBO se divide en dos partes transparentes:
 
 <!--en:b7a8d92b-->
@@ -229,7 +228,7 @@ La proposición garantiza que la log-verosimilitud nunca disminuye, pero no indi
 La log-verosimilitud aumenta en aproximadamente $400$ nats, desde cerca de $-1{,}280$ hasta cerca de $-860$ (ambas cifras varían en unas pocas decenas de nats según la muestra aleatoria). Sorprendentemente, casi toda la ganancia se produce de inmediato: tras solo seis pasos, la log-verosimilitud ya se encuentra a cerca de un nat de su valor final, y los pesos, medias y escalas recuperados quedan a una distancia aproximada de $0.2$ de los parámetros generadores verdaderos $(0.6, 0.4)$, $(-2, 1.5)$ y $(0.8, 0.6)$.
 
 <!--en:1e99e125-->
-A pesar de esta convergencia limpia, EM presenta cuatro limitaciones que conviene conocer. La primera es inofensiva: permutar las etiquetas de los $K$ componentes produce $K!$ copias idénticas de cada máximo. Este *intercambio de etiquetas* (en inglés, label switching) es la misma falta de identificabilidad que aparece al permutar las unidades ocultas de una red neuronal, y no hace que ninguna solución sea peor que otra.
+A pesar de esta convergencia limpia, EM presenta cuatro limitaciones que conviene conocer. La primera es inofensiva: permutar las etiquetas de los $K$ componentes produce $K!$ copias idénticas de cada máximo. Este *intercambio de etiquetas* (label switching) es la misma falta de identificabilidad que aparece al permutar las unidades ocultas de una red neuronal, y no hace que ninguna solución sea peor que otra.
 
 <!--en:6b398a63-->
 La segunda limitación tiene mayores consecuencias: EM se detiene en el primer punto estacionario que encuentra, sea o no un máximo global. Una inicialización simétrica lo ilustra con claridad. Antes de ejecutar la siguiente celda, deténgase y prediga qué hará EM si ambos componentes parten exactamente de la misma media y la misma escala.

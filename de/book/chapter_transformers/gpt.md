@@ -5,10 +5,10 @@
 Ein einzelner `TransformerBlock` (:numref:`sec_transformer-block`) bildet eine Sequenz $d$-dimensionaler Tokenrepräsentationen auf eine Sequenz derselben Form $(B, T, d)$ ab. Für einen autoregressiven **Generative Pre-trained Transformer (GPT)** :cite:`Radford.Narasimhan.Salimans.ea.2018,Radford.Wu.Child.ea.2019,brown2020language` ordnen wir $L$ kausale Transformer-Blöcke zwischen zwei Schichten an (:numref:`fig_gpt-stack`):
 
 <!--en:262e4135-->
-1. **Eingabeeinbettung:** Eine Einbettungstabelle (engl. embedding table) $\mathbf{E} \in \mathbb{R}^{V \times d}$ bildet diskrete Token-IDs $x_1, \dots, x_T \in \{0, \dots, V-1\}$ auf Vektoren in $\mathbb{R}^d$ ab. Verwendet die Attention keine Rotary Position Embeddings, können wir gelernte absolute Positionseinbettungen $\mathbf{P} \in \mathbb{R}^{T_{\max} \times d}$ addieren.
+1. **Eingabeeinbettung:** Eine Einbettungstabelle (embedding table) $\mathbf{E} \in \mathbb{R}^{V \times d}$ bildet diskrete Token-IDs $x_1, \dots, x_T \in \{0, \dots, V-1\}$ auf Vektoren in $\mathbb{R}^d$ ab. Verwendet die Attention keine Rotary Position Embeddings, können wir gelernte absolute Positionseinbettungen $\mathbf{P} \in \mathbb{R}^{T_{\max} \times d}$ addieren.
 
 <!--en:d5a9b5f5-->
-2. **Abschließende Normalisierung und Ausgabekopf des Sprachmodells:** Nach $L$ kausalen `TransformerBlock`-Schichten stabilisiert eine letzte Normalisierungsschicht den Residualstrom (engl. residual stream) $\mathbf{H}^{(L)}$. Ein linearer Kopf berechnet für jede Position $t$ die Logits des nächsten Tokens durch die Projektion $\mathbf{Z} = \textrm{Norm}(\mathbf{H}^{(L)})\mathbf{E}^\top \in \mathbb{R}^{B \times T \times V}$. Dabei **binden** wir die Gewichte der Ausgabeprojektion an die Einbettungstabelle der Eingabe $\mathbf{E}$ :cite:`Press.Wolf.2017,Inan.Khosravi.Socher.2017`.
+2. **Abschließende Normalisierung und Ausgabekopf des Sprachmodells:** Nach $L$ kausalen `TransformerBlock`-Schichten stabilisiert eine letzte Normalisierungsschicht den Residualstrom (residual stream) $\mathbf{H}^{(L)}$. Ein linearer Kopf berechnet für jede Position $t$ die Logits des nächsten Tokens durch die Projektion $\mathbf{Z} = \textrm{Norm}(\mathbf{H}^{(L)})\mathbf{E}^\top \in \mathbb{R}^{B \times T \times V}$. Dabei **binden** wir die Gewichte der Ausgabeprojektion an die Einbettungstabelle der Eingabe $\mathbf{E}$ :cite:`Press.Wolf.2017,Inan.Khosravi.Socher.2017`.
 
 <!--en:81ff1f71-->
 ## Von den Blöcken zum Sprachmodell
@@ -44,7 +44,7 @@ Außerdem definieren wir den Hilfskonstruktor `gpt(...)`. Er erzeugt ein frisch 
 ### Die autoregressive Zielfunktion
 
 <!--en:95a106fa-->
-Für ein Eingabefenster $\mathbf{x} = (x_1, \dots, x_T)$ und das verschobene Zielfenster $\mathbf{y} = (x_2, \dots, x_{T+1})$ stellt die kausale Maske sicher, dass Zeile $t$ der Ausgabelogits $\mathbf{z}_t \in \mathbb{R}^V$ nur von $(x_1, \dots, x_t)$ abhängt. Beim Training minimieren wir den mittleren Kreuzentropieverlust (engl. cross-entropy loss) parallel über alle $T$ Positionen:
+Für ein Eingabefenster $\mathbf{x} = (x_1, \dots, x_T)$ und das verschobene Zielfenster $\mathbf{y} = (x_2, \dots, x_{T+1})$ stellt die kausale Maske sicher, dass Zeile $t$ der Ausgabelogits $\mathbf{z}_t \in \mathbb{R}^V$ nur von $(x_1, \dots, x_t)$ abhängt. Beim Training minimieren wir den mittleren Kreuzentropieverlust (cross-entropy loss) parallel über alle $T$ Positionen:
 
 <!--en:c6c365dc-->
 Unmittelbar nach der Initialisierung, noch vor dem Training, weist das Modell jedem Byte ungefähr dieselbe Wahrscheinlichkeit $1/V$ zu. Der anfängliche Kreuzentropieverlust liegt daher nahe bei $\ln V = \ln 256 \approx 5.55$ Nat pro Byte. Betrachten wir zunächst ein gegeneinander verschobenes Paar aus Eingabe- und Zielfenster `(X[0], Y[0])` zusammen mit einer kausalen $5 \times 5$-Maske in unterer Dreiecksform:
@@ -56,7 +56,7 @@ Wir werten unser frisch initialisiertes `GPT` mit 6 Blöcken ($\approx 4.79\text
 ### Das Trainingsrezept (`LMOptimizer`)
 
 <!--en:e2373fd9-->
-Beim modernen Pre-Training großer Sprachmodelle verwenden wir **AdamW** (:numref:`sec_adam`). Die Standardwerte der Momentum-Parameter sind $\beta_1 = 0.9, \beta_2 = 0.999$, bei Läufen mit großen Batches auch $\beta_2 = 0.95$. Dazu kommt **selektiver Gewichtszerfall** (engl. selective weight decay): Der Gewichtszerfall $\lambda = 0.1$ wirkt nur auf zweidimensionale lineare Projektionsmatrizen. Einbettungen, Bias-Terme und eindimensionale Skalierungsfaktoren der Normalisierung sind ausgenommen. Hinzu kommen eine **lineare Aufwärmphase mit anschließendem Kosinus-Abfall der Lernrate** (:numref:`sec_scheduler`) und **Gradienten-Clipping anhand der globalen Norm** ($\|\nabla \mathcal{L}\|_2 \le 1.0$):
+Beim modernen Pre-Training großer Sprachmodelle verwenden wir **AdamW** (:numref:`sec_adam`). Die Standardwerte der Momentum-Parameter sind $\beta_1 = 0.9, \beta_2 = 0.999$, bei Läufen mit großen Batches auch $\beta_2 = 0.95$. Dazu kommt **selektiver Gewichtszerfall** (selective weight decay): Der Gewichtszerfall $\lambda = 0.1$ wirkt nur auf zweidimensionale lineare Projektionsmatrizen. Einbettungen, Bias-Terme und eindimensionale Skalierungsfaktoren der Normalisierung sind ausgenommen. Hinzu kommen eine **lineare Aufwärmphase mit anschließendem Kosinus-Abfall der Lernrate** (:numref:`sec_scheduler`) und **Gradienten-Clipping anhand der globalen Norm** ($\|\nabla \mathcal{L}\|_2 \le 1.0$):
 
 <!--en:eaaa29d2-->
 Wir trainieren unser bytebasiertes `GPT` mit 6 Blöcken ($d = 256, H = 8, L = 6$, $\approx 4.8\textrm{M}$ Parameter) über 1000 Schritte ($\approx 8.2\textrm{M}$ Byte). Dabei fällt die Kreuzentropie auf den Validierungsdaten deutlich unter die empirische Unigrammentropie ($3.17$ Nat pro Byte) und sogar unter die empirische Bigrammentropie ($2.45$ Nat pro Byte) englischer Wikipedia-Texte:
@@ -101,7 +101,7 @@ An Position $t = 0$, an der nur ein Byte Kontext vorliegt, beginnen `GPT` und `R
 ## Sampling aus dem Sprachmodell
 
 <!--en:0adf0f45-->
-Bei der autoregressiven Generierung (`GPT.generate`) hängen wir in jedem Schritt ein Token an. Dazu verarbeiten wir das aktuelle Präfix mit dem Modell und dividieren die Logits $\mathbf{z}_t$ der letzten Position durch eine **Softmax-Temperatur** $\tau > 0$. Optional setzen wir alle Logits bis auf die **Top-$k$** auf $-\infty$ :cite:`Fan.Lewis.Dauphin.2018`. Das nächste Token ziehen wir aus $\textrm{softmax}(\mathbf{z}_t / \tau)$. Gieriges Dekodieren (engl. greedy decoding), der Grenzfall $\tau \to 0$, entspricht der Einstellung `top_k=1`:
+Bei der autoregressiven Generierung (`GPT.generate`) hängen wir in jedem Schritt ein Token an. Dazu verarbeiten wir das aktuelle Präfix mit dem Modell und dividieren die Logits $\mathbf{z}_t$ der letzten Position durch eine **Softmax-Temperatur** $\tau > 0$. Optional setzen wir alle Logits bis auf die **Top-$k$** auf $-\infty$ :cite:`Fan.Lewis.Dauphin.2018`. Das nächste Token ziehen wir aus $\textrm{softmax}(\mathbf{z}_t / \tau)$. Gieriges Dekodieren (greedy decoding), der Grenzfall $\tau \to 0$, entspricht der Einstellung `top_k=1`:
 
 <!--en:1411ac05-->
 Wir ziehen Fortsetzungen von je 120 Byte für `'The history of the '` mit drei Einstellungen für `(temperature, top_k)`. So sehen wir, wie eine niedrigere Temperatur und ein Top-$k$-Filter die lokale Kohärenz auf Kosten der Vielfalt erhöhen:

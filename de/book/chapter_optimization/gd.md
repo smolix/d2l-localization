@@ -2,13 +2,13 @@
 # Optimierungslandschaften und Gradientenabstieg
 
 <!--en:c74a46d7-->
-Die gängigen Optimierer im Deep Learning unterscheiden sich im Momentum, in der adaptiven Vorkonditionierung (engl. preconditioning) oder im Lernratenplan. Dennoch wiederholen alle denselben Grundschritt: Sie berechnen den Gradienten des Verlusts und gehen einen Schritt in die entgegengesetzte Richtung. Warum kommen sie damit bei manchen Zielfunktionen rasch voran, bei anderen aber nur schleppend? Und warum divergiert das Verfahren plötzlich, sobald die Lernrate eine bestimmte Schwelle überschreitet?
+Die gängigen Optimierer im Deep Learning unterscheiden sich im Momentum, in der adaptiven Vorkonditionierung (preconditioning) oder im Lernratenplan. Dennoch wiederholen alle denselben Grundschritt: Sie berechnen den Gradienten des Verlusts und gehen einen Schritt in die entgegengesetzte Richtung. Warum kommen sie damit bei manchen Zielfunktionen rasch voran, bei anderen aber nur schleppend? Und warum divergiert das Verfahren plötzlich, sobald die Lernrate eine bestimmte Schwelle überschreitet?
 
 <!--en:8d6f7d34-->
-Ein Netz mit $d$ Parametern definiert ein empirisches Risiko $f: \mathbb{R}^d \to \mathbb{R}$ als Funktion eines $d$-dimensionalen Parametervektors $\mathbf{x}$. Für die Generalisierung ist letztlich das erwartete Risiko auf bisher ungesehenen Daten entscheidend (:numref:`subsec_empirical-risk-and-risk`). Ein Optimierungsalgorithmus soll zunächst den empirischen Zielfunktionswert $f(\mathbf{x})$ möglichst schnell und zuverlässig senken. Klassische Darstellungen der nichtkonvexen Optimierung betonen oft die Gefahr, in ungünstigen lokalen Minima stecken zu bleiben. In hochdimensionalen neuronalen Netzen bestimmen jedoch zwei andere geometrische Eigenschaften die Trainingsdynamik: **schlechte Konditionierung** (engl. ill-conditioning), also große Unterschiede in der Krümmung je nach Richtung, und **Sattelpunkte** (engl. saddle points).
+Ein Netz mit $d$ Parametern definiert ein empirisches Risiko $f: \mathbb{R}^d \to \mathbb{R}$ als Funktion eines $d$-dimensionalen Parametervektors $\mathbf{x}$. Für die Generalisierung ist letztlich das erwartete Risiko auf bisher ungesehenen Daten entscheidend (:numref:`subsec_empirical-risk-and-risk`). Ein Optimierungsalgorithmus soll zunächst den empirischen Zielfunktionswert $f(\mathbf{x})$ möglichst schnell und zuverlässig senken. Klassische Darstellungen der nichtkonvexen Optimierung betonen oft die Gefahr, in ungünstigen lokalen Minima stecken zu bleiben. In hochdimensionalen neuronalen Netzen bestimmen jedoch zwei andere geometrische Eigenschaften die Trainingsdynamik: **schlechte Konditionierung** (ill-conditioning), also große Unterschiede in der Krümmung je nach Richtung, und **Sattelpunkte** (saddle points).
 
 <!--en:134ffc29-->
-Wir untersuchen zunächst den Gradientenabstieg (engl. gradient descent) in einem schlecht konditionierten zweidimensionalen quadratischen Tal. Daran leiten wir den genauen Zusammenhang zwischen Krümmung, maximaler stabiler Lernrate und Iterationszahl her. Anschließend betrachten wir kritische Punkte, Sattelpunkte und Plateaus in hochdimensionalen Verlustlandschaften und beweisen die allgemeine Abstiegsgarantie für glatte Funktionen. Wir zeigen, wie die Lernrate lokale Minima nach ihrer Schärfe (engl. sharpness) auswählt und wie das Training neuronaler Netze dadurch an den *Rand der Stabilität* (engl. edge of stability) gelangt. Schließlich lernen wir die *Vorkonditionierung* als Mittel gegen schlechte Konditionierung kennen.
+Wir untersuchen zunächst den Gradientenabstieg (gradient descent) in einem schlecht konditionierten zweidimensionalen quadratischen Tal. Daran leiten wir den genauen Zusammenhang zwischen Krümmung, maximaler stabiler Lernrate und Iterationszahl her. Anschließend betrachten wir kritische Punkte, Sattelpunkte und Plateaus in hochdimensionalen Verlustlandschaften und beweisen die allgemeine Abstiegsgarantie für glatte Funktionen. Wir zeigen, wie die Lernrate lokale Minima nach ihrer Schärfe (sharpness) auswählt und wie das Training neuronaler Netze dadurch an den *Rand der Stabilität* (edge of stability) gelangt. Schließlich lernen wir die *Vorkonditionierung* als Mittel gegen schlechte Konditionierung kennen.
 
 <!--en:c523e94a-->
 ## Optimierungslandschaften und Konditionszahl
@@ -50,7 +50,7 @@ Diese Analyse gilt ebenso für jede $d$-dimensionale positiv definite quadratisc
 Für Stabilität muss $|1 - \eta\lambda_i| < 1$ für alle $i$ gelten. Die Grenze bestimmt also der größte Eigenwert:
 
 <!--en:15c7183b-->
-Unter dieser Beschränkung hängt der Fortschritt entlang des Eigenvektors $\mathbf{v}_1$ in der flachsten Richtung allein von der **Konditionszahl** (engl. condition number) ab:
+Unter dieser Beschränkung hängt der Fortschritt entlang des Eigenvektors $\mathbf{v}_1$ in der flachsten Richtung allein von der **Konditionszahl** (condition number) ab:
 
 <!--en:521a64a5-->
 Multiplizieren wir die Zielfunktion $f$ mit einer Konstanten $c > 0$, so ändern sich alle Eigenwerte um den Faktor $c$. Teilen wir die stabile Lernrate durch $c$, bleibt die Trajektorie gleich. Das dimensionslose Verhältnis $\kappa$ erfasst also, wie schwierig die Optimierung aufgrund der Geometrie der Fläche ist. Setzen wir die extremen Kontraktionsfaktoren dem Betrag nach gleich, gilt $1 - \eta\lambda_{\min} = -(1 - \eta\lambda_{\max})$. Wir erhalten die optimale konstante Lernrate $\eta^\star = 2 / (\lambda_{\min} + \lambda_{\max})$ und für den ungünstigsten Fall den Kontraktionsfaktor $(\kappa - 1)/(\kappa + 1) \approx 1 - 2/\kappa$ pro Schritt (:numref:`subsec_mdl-quadratic-model`). Um den Fehler auf das $\epsilon$-Fache zu senken, benötigen wir also
@@ -104,7 +104,7 @@ Bei einer nichtquadratischen Zielfunktion ändert sich die Krümmung von Punkt z
 Aus der Taylor-Entwicklung erster Ordnung $f(\mathbf{x} + \boldsymbol{\epsilon}) \approx f(\mathbf{x}) + \boldsymbol{\epsilon}^\top \nabla f(\mathbf{x})$ und der Cauchy-Schwarz-Ungleichung folgt, dass der negative Gradient $-\nabla f(\mathbf{x})$ in die Richtung des lokal steilsten Abstiegs zeigt. Damit ein endlicher Schritt zum Punkt $\mathbf{x} - \eta \nabla f(\mathbf{x})$ den Wert von $f$ tatsächlich senkt, nehmen wir an, dass $f$ **$L$-glatt** ist. Der Gradient ist also Lipschitz-stetig mit Konstante $L$ (in einer Variablen gilt $|f'(y) - f'(x)| \le L|y - x|$ beziehungsweise $|f''(x)| \le L$). Integrieren wir die Steigungsdifferenz längs eines Schritts $\epsilon$, so erhalten wir für $f$ eine obere Schranke: eine im Ausgangspunkt tangential anliegende Parabel mit Krümmung $L$.
 
 <!--en:c89c9e7f-->
-Setzen wir den Gradientenschritt $\epsilon = -\eta f'(x)$ ein (oder $\boldsymbol{\epsilon} = -\eta \nabla f(\mathbf{x})$ in $d$ Dimensionen mit $\|\nabla^2 f(\mathbf{x})\|_2 \le L$, siehe :numref:`subsec_mdl-gd-smoothness`), erhalten wir das **Abstiegslemma** (engl. descent lemma):
+Setzen wir den Gradientenschritt $\epsilon = -\eta f'(x)$ ein (oder $\boldsymbol{\epsilon} = -\eta \nabla f(\mathbf{x})$ in $d$ Dimensionen mit $\|\nabla^2 f(\mathbf{x})\|_2 \le L$, siehe :numref:`subsec_mdl-gd-smoothness`), erhalten wir das **Abstiegslemma** (descent lemma):
 
 <!--en:19f11827-->
 Für $0 < \eta < 2/L$ senkt jeder Gradientenschritt den Wert von $f$ an jedem nichtkritischen Punkt strikt. Die größte garantierte Abnahme pro Schritt beträgt $\|\nabla f(\mathbf{x})\|^2 / (2L)$ und ergibt sich bei $\eta = 1/L$.
@@ -149,7 +149,7 @@ Vom Startpunkt $x = 10$ aus konvergiert das Verfahren mit $\eta = 0.5$ ($2/\eta 
 ## Am Rand der Stabilität
 
 <!--en:6f3a90a7-->
-Beim Training neuronaler Netze verändert sich das Verhältnis zwischen der Schärfe $\lambda_{\max}$ und der Stabilitätsgrenze $2/\eta$ im Verlauf des Trainings. :citet:`Cohen.Kaur.Li.ea.2021` zeigten, dass beim Gradientenabstieg auf dem gesamten Trainingssatz die Schärfe $\lambda_{\max}(\nabla^2 f(\mathbf{x}_t))$ der Hesse-Matrix mit sinkendem Verlust stetig steigt (**fortschreitende Zunahme der Schärfe**, engl. progressive sharpening). Sobald sie die Stabilitätsschwelle $2/\eta$ erreicht, pendelt sie sich für den Rest des Trainings in der Nähe von $2/\eta$ ein. Das Verfahren divergiert dabei nicht: Der Verlust sinkt weiter, wenn auch nicht monoton. Man bezeichnet diesen Bereich als **Rand der Stabilität**.
+Beim Training neuronaler Netze verändert sich das Verhältnis zwischen der Schärfe $\lambda_{\max}$ und der Stabilitätsgrenze $2/\eta$ im Verlauf des Trainings. :citet:`Cohen.Kaur.Li.ea.2021` zeigten, dass beim Gradientenabstieg auf dem gesamten Trainingssatz die Schärfe $\lambda_{\max}(\nabla^2 f(\mathbf{x}_t))$ der Hesse-Matrix mit sinkendem Verlust stetig steigt (**fortschreitende Zunahme der Schärfe**; progressive sharpening). Sobald sie die Stabilitätsschwelle $2/\eta$ erreicht, pendelt sie sich für den Rest des Trainings in der Nähe von $2/\eta$ ein. Das Verfahren divergiert dabei nicht: Der Verlust sinkt weiter, wenn auch nicht monoton. Man bezeichnet diesen Bereich als **Rand der Stabilität**.
 
 <!--en:98db8fe3-->
 Wir können dieses Phänomen direkt an einem Netz mit 25 Parametern, einer versteckten Schicht und $\tanh$-Aktivierung messen. Wir passen das Netz an $16$ Punkte von $y = \sin(3x)$ auf dem Intervall $[-2, 2]$ an. Wegen $d = 25$ können wir die exakte $25 \times 25$-Hesse-Matrix und ihren größten Eigenwert $\lambda_{\max}$ alle $500$ Schritte berechnen. Das tun wir für $10$ Zufallsinitialisierungen mit den Lernraten $\eta = 0.4$ ($2/\eta = 5$) und $\eta = 0.25$ ($2/\eta = 8$).
@@ -176,7 +176,7 @@ In diesem Experiment haben wir den Gradientenabstieg auf dem gesamten Trainingss
 Warum kommt der Gradientenabstieg im Tal :eqref:`eq_opt-intro-valley` nur mühsam voran? Am Punkt $(-5, -2)$ zeigt der negative Gradient $(1, 8)$ fast quer zur steilen Talwand und damit kaum in Richtung des Ursprungs $(0, 0)$. Für die steile Koordinate $x_2$ führt nur die Lernrate $\eta = 1/4 = 0.25$ in einem Schritt auf die Talsohle. Die flache Koordinate $x_1$ erreicht ihr Ziel in einem Schritt erst bei $\eta = 1/0.2 = 5$.
 
 <!--en:1e595d30-->
-Das **Newton-Verfahren** (engl. Newton's method) skaliert jede Eigenrichtung mit dem Kehrwert ihrer lokalen Krümmung. Dazu minimiert es die Taylor-Näherung zweiter Ordnung um $\mathbf{x}$:
+Das **Newton-Verfahren** (Newton's method) skaliert jede Eigenrichtung mit dem Kehrwert ihrer lokalen Krümmung. Dazu minimiert es die Taylor-Näherung zweiter Ordnung um $\mathbf{x}$:
 
 <!--en:d6c8fd3b-->
 Setzen wir den Gradienten nach $\boldsymbol{\epsilon}$ gleich null, erhalten wir den Newton-Schritt:

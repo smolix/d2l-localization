@@ -2,7 +2,7 @@
 # Hardware
 
 <!--en:6865db47-->
-La mayoría de quienes leen este libro ejecutan los cuadernos en la GPU que tienen a mano: una computadora portátil, un cuaderno alojado en la nube o una tarjeta alquilada. Tarde o temprano se plantean si conviene comprar una máquina y cuál elegir. Suponga que quiere aplicar un ajuste fino (en inglés, fine-tuning) a un modelo de lenguaje de 8000 millones de parámetros con sus propios documentos. Una ficha técnica enumera decenas de cifras, y la tarjeta que parece más rápida no siempre es capaz de ejecutar el modelo.
+La mayoría de quienes leen este libro ejecutan los cuadernos en la GPU que tienen a mano: una computadora portátil, un cuaderno alojado en la nube o una tarjeta alquilada. Tarde o temprano se plantean si conviene comprar una máquina y cuál elegir. Suponga que quiere aplicar un ajuste fino (fine-tuning) a un modelo de lenguaje de 8000 millones de parámetros con sus propios documentos. Una ficha técnica enumera decenas de cifras, y la tarjeta que parece más rápida no siempre es capaz de ejecutar el modelo.
 
 <!--en:0521de38-->
 Tres magnitudes deciden casi todas estas elecciones: la capacidad de memoria, el ancho de banda de memoria y el throughput de cómputo. La :numref:`sec_hardware` explicó cómo determinan el comportamiento de una máquina; esta sección aborda qué comprar. El método consiste en identificar la magnitud que limita la carga de trabajo y comprar más de ella. Las máquinas y los precios que aparecen a continuación corresponden a una instantánea de noviembre de 2026 y cambiarán; el método, no.
@@ -65,7 +65,7 @@ Los sistemas de consumo con varias GPU, a menudo montados con dos a cuatro 3090 
 ![Las GPU dedicadas copian datos entre la RAM del sistema y la VRAM; los sistemas de memoria unificada comparten un único espacio de direcciones, pero la capacidad y el ancho de banda siguen siendo restricciones distintas.](../img/tools-memory-path.svg)
 
 <!--en:19b5f8b7-->
-Una segunda familia de máquinas responde a una pregunta distinta: no con qué rapidez se puede entrenar, sino qué tamaño de modelo se puede *ejecutar* en casa. Estos sistemas dan a la GPU acceso directo a un gran volumen de memoria LPDDR5X, la memoria habitual en portátiles y teléfonos, que aporta capacidad con una fracción del ancho de banda de la GDDR7 o la HBM (véase la :numref:`fig_tools_memory_path`). La cota de decodificación predice el compromiso: los modelos grandes caben, pero decodifican despacio. Un modelo de mezcla de expertos (en inglés, mixture of experts, MoE) solo ejecuta unas pocas de sus redes de expertos para cada token, por lo que lee únicamente sus parámetros activos y decodifica más rápido que un modelo denso de tamaño total similar.
+Una segunda familia de máquinas responde a una pregunta distinta: no con qué rapidez se puede entrenar, sino qué tamaño de modelo se puede *ejecutar* en casa. Estos sistemas dan a la GPU acceso directo a un gran volumen de memoria LPDDR5X, la memoria habitual en portátiles y teléfonos, que aporta capacidad con una fracción del ancho de banda de la GDDR7 o la HBM (véase la :numref:`fig_tools_memory_path`). La cota de decodificación predice el compromiso: los modelos grandes caben, pero decodifican despacio. Un modelo de mezcla de expertos (mixture of experts, MoE) solo ejecuta unas pocas de sus redes de expertos para cada token, por lo que lee únicamente sus parámetros activos y decodifica más rápido que un modelo denso de tamaño total similar.
 
 <!--en:a22622f7-->
 :Máquinas de memoria unificada para inferencia local (en noviembre de 2026)

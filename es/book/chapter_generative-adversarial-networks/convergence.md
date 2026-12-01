@@ -179,7 +179,7 @@ Las funciones de pérdida son argumentos estáticos de los pasos compilados, por
 ### Cobertura de modos en una cuadrícula de 25 gaussianas
 
 <!--en:bf6d0766-->
-Para comprobar cómo influyen $R_1 + R_2$ y la ordenación por pares en la cobertura de modos en redes neuronales, entrenamos un generador MLP de 3 capas (espacio latente de 64 dimensiones y dos capas ocultas de 256 unidades ReLU) y un crítico MLP de 3 capas con ReLU con fuga (en inglés, leaky ReLU) sobre una cuadrícula de $5 \times 5$ gaussianas 2D (espaciado $2.0$ y desviación estándar $\sigma = 0.05$). Evaluamos 10 000 muestras generadas mediante cuatro métricas:
+Para comprobar cómo influyen $R_1 + R_2$ y la ordenación por pares en la cobertura de modos en redes neuronales, entrenamos un generador MLP de 3 capas (espacio latente de 64 dimensiones y dos capas ocultas de 256 unidades ReLU) y un crítico MLP de 3 capas con ReLU con fuga (leaky ReLU) sobre una cuadrícula de $5 \times 5$ gaussianas 2D (espaciado $2.0$ y desviación estándar $\sigma = 0.05$). Evaluamos 10 000 muestras generadas mediante cuatro métricas:
 
 <!--en:71d36f1a-->
 1. *Modos cubiertos*: número de modos que reciben al menos $1/5$ de una proporción equitativa ($1/25$) de las muestras sobre los modos.

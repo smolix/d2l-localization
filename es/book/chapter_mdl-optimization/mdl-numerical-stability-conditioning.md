@@ -118,7 +118,7 @@ número normal satisface
 En palabras, cada redondeo perturba un número en como máximo una parte de cada
 $2^{p+1}$: una de cada $8$ para nuestro formato de juguete, aproximadamente una
 de cada 17 millones para fp32 ($p=23$) y una de cada $256$ para bf16 ($p=7$).
-La cota $u$ se llama *unidad de redondeo* (en inglés, unit roundoff).
+La cota $u$ se llama *unidad de redondeo* (unit roundoff).
 La aritmética estándar IEEE redondea el resultado de cada operación básica al
 valor representable más cercano, de modo que la suma calculada $x\oplus y$ es
 igual a $(x+y)(1+\delta)$ con $|\delta|\le u$, y la misma garantía se cumple
@@ -126,9 +126,9 @@ para $-$, $\times$ y $/$ :cite:`IEEE.754.2019,Goldberg.1991`.
 
 <!--en:b6e3c76c-->
 Este modelo relativo tan claro tiene tres excepciones. Los resultados mayores de
-lo que el formato puede almacenar *se desbordan* (en inglés, overflow) a
+lo que el formato puede almacenar *se desbordan* (overflow) a
 $\infty$. Los resultados menores que el menor número normal sufren
-*subdesbordamiento* (en inglés, underflow) y descienden gradualmente a través
+*subdesbordamiento* (underflow) y descienden gradualmente a través
 de números *subnormales* que llenan el espacio restante hasta cero. Las
 operaciones indefinidas, como $0/0$ o $\infty/\infty$, producen `NaN`. Las
 tres son efectos de escala absoluta y no relativa, y volveremos sobre ellas
@@ -310,7 +310,7 @@ Dados unos logits $\mathbf z\in\mathbb R^n$, el vector softmax se define como
 En $t=100$, evaluar esta fórmula directamente calcula $e^{100}$, lo que supera el límite de desbordamiento de fp32, situado en $88.72$. El segundo elemento se convierte en `inf/inf` (`NaN`), y el primero colapsa a $1/\infty=0$. Observemos que las probabilidades verdaderas caben sin problemas en fp32; solo la exponencial intermedia queda fuera del intervalo representable.
 
 <!--en:a67ec9f0-->
-Por suerte, multiplicar el numerador y el denominador por la misma constante positiva $e^{-c}$ deja intacto el cociente, por lo que la función softmax es *invariante ante desplazamientos* (en inglés, shift-invariant):
+Por suerte, multiplicar el numerador y el denominador por la misma constante positiva $e^{-c}$ deja intacto el cociente, por lo que la función softmax es *invariante ante desplazamientos* (shift-invariant):
 
 <!--en:9386abc8-->
 Sacar $e^c$ como factor común de la suma dentro del logaritmo produce la identidad análoga para **log-sum-exp**, $\mathrm{lse}(\mathbf{z}) = \log \sum_j e^{z_j}$, que es el logaritmo del denominador de la función softmax:
@@ -335,7 +335,7 @@ $\mathbf{z} \in \mathbb{R}^n$,*
 **Demostración.** Tomemos $c = \max_j z_j$ en la :eqref:`eq_mdl-opt-stable-lse`. Cada exponencial $e^{z_j - c}$ pertenece a $(0, 1]$ y el término que alcanza el máximo vale $1$, por lo que la suma pertenece a $[1, n]$ y su logaritmo a $[0, \log n]$. Al sumar $c$ se obtienen ambas cotas. $\blacksquare$
 
 <!--en:28d87fc7-->
-Por tanto, log-sum-exp es un *máximo suavizado* (en inglés, soft maximum). En nuestro ejemplo de dos clases, $\mathrm{lse}(0,t)=\log(1+e^t)$ se mantiene a una distancia máxima de $\log 2\approx0.69$ respecto a $\max(0,t)$: alcanza toda esa diferencia en $t=0$, donde los dos logits empatan, y se ciñe al máximo a medida que crece $|t|$ (:numref:`fig_mdl-opt-softplus-max`).
+Por tanto, log-sum-exp es un *máximo suavizado* (soft maximum). En nuestro ejemplo de dos clases, $\mathrm{lse}(0,t)=\log(1+e^t)$ se mantiene a una distancia máxima de $\log 2\approx0.69$ respecto a $\max(0,t)$: alcanza toda esa diferencia en $t=0$, donde los dos logits empatan, y se ciñe al máximo a medida que crece $|t|$ (:numref:`fig_mdl-opt-softplus-max`).
 
 <!--en:5d4fa22b-->
 ![Log-sum-exp como máximo suavizado: $\mathrm{lse}(0,t)=\log(1+e^t)$ se mantiene a una distancia máxima de $\log 2$ respecto a $\max(0,t)$, de acuerdo con la acotación doble para $n=2$. La diferencia alcanza su máximo en $t=0$, donde los dos logits empatan, y desaparece a medida que crece $|t|$.](../img/mdl-opt-softplus-max.svg)
@@ -745,11 +745,10 @@ de intersección muy lejos a lo largo de la otra
 <!--en:f1eb4ff3-->
 Leamos las mismas cifras en sentido contrario. Supongamos que un algoritmo de
 resolución devuelve $\hat{\mathbf x}=(0,2)$ para el sistema original. Su
-**error hacia adelante** (en inglés, forward error), es decir, la distancia a
+**error hacia adelante** (forward error), es decir, la distancia a
 la solución verdadera, es del 100 %. Sin embargo, $(0,2)$ es la solución exacta
 de un problema cercano: aquel en el que $b_2$ cambia en $10^{-4}$. El menor
-cambio de los datos con esa propiedad es el **error hacia atrás** (en inglés,
-backward error). Un algoritmo con un error hacia atrás diminuto ha resuelto con
+cambio de los datos con esa propiedad es el **error hacia atrás** (backward error). Un algoritmo con un error hacia atrás diminuto ha resuelto con
 exactitud un problema cercano, y aun así puede quedar lejos de la respuesta.
 
 <!--en:80af0f46-->
@@ -774,7 +773,7 @@ Para un sistema lineal $\mathbf A\mathbf x=\mathbf b$ y una solución calculada
 $\hat{\mathbf x}$, el error hacia adelante es
 $\|\hat{\mathbf x}-\mathbf x\|/\|\mathbf x\|$, y el error hacia atrás es el
 tamaño del menor cambio en los datos que hace exacta a $\hat{\mathbf x}$. Un
-algoritmo es **estable hacia atrás** (en inglés, backward stable) si su error
+algoritmo es **estable hacia atrás** (backward stable) si su error
 hacia atrás es del orden de $u$, de modo que devuelve la respuesta exacta de un
 problema que difiere del dado en aproximadamente un redondeo de los datos. La
 SVD y la descomposición QR son estables hacia atrás, y en la práctica también

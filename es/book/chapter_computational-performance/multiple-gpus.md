@@ -2,7 +2,7 @@
 # Fundamentos del entrenamiento con varias GPU
 
 <!--en:05736597-->
-Hasta ahora, cada ejecución de entrenamiento ha usado una sola GPU, aunque la estación de trabajo donde compilamos el libro tiene cuatro. La forma más sencilla de usar las $k$ GPU es el *paralelismo de datos*. Cada GPU recibe una réplica completa del modelo y una fracción $1/k$ de cada minilote (en inglés, minibatch). Sumamos los gradientes de todas las GPU mediante una operación *allreduce* y aplicamos la misma actualización de parámetros en cada tarjeta.
+Hasta ahora, cada ejecución de entrenamiento ha usado una sola GPU, aunque la estación de trabajo donde compilamos el libro tiene cuatro. La forma más sencilla de usar las $k$ GPU es el *paralelismo de datos*. Cada GPU recibe una réplica completa del modelo y una fracción $1/k$ de cada minilote (minibatch). Sumamos los gradientes de todas las GPU mediante una operación *allreduce* y aplicamos la misma actualización de parámetros en cada tarjeta.
 
 <!--en:a71dde4f-->
 En nuestra estación de trabajo, las GPU se comunican por PCIe 4.0 a través de la DRAM del sistema anfitrión (véase la :numref:`subsec_hw-interconnects`). Esto limita cada enlace a un ancho de banda nominal de 32 GB/s. La memoria de la propia tarjeta ofrece cerca de $30\times$ ese ancho de banda, con 1 TB/s. Una segunda GPU puede acortar un paso solo si el tiempo de cálculo que ahorra supera el tiempo adicional que requieren el intercambio de gradientes y el envío de operaciones desde el anfitrión. En esta sección implementamos a mano el paralelismo de datos y deducimos el algoritmo de *allreduce en anillo* que usan las bibliotecas de comunicación colectiva. También construimos un modelo de costo que predice la duración de un paso con varias GPU a partir de constantes que medimos por separado. Ponemos a prueba el modelo al entrenar LeNet en Fashion-MNIST. Los pasos son tan breves que dejan ver con claridad los costos fijos de envío desde el anfitrión y de comunicación.
@@ -47,13 +47,13 @@ Implementamos LeNet (véase la :numref:`sec_lenet`) con activaciones ReLU e inic
 Comprobamos que hay al menos dos GPU disponibles y copiamos la partición de entrenamiento de Fashion-MNIST en ambos dispositivos (`train_data`). Generamos una sola inicialización aleatoria de los parámetros, `base`, que usaremos en todos los experimentos que siguen:
 
 <!--en:284f4fee-->
-En JAX, distribuimos los arrays que abarcan varios dispositivos sobre una *malla* (en inglés, mesh) de dispositivos con ejes identificados por nombre. Para ello usamos `NamedSharding` y `PartitionSpec`. Con `P('data')` se reparte el array por su primer eje entre los dispositivos del eje `'data'` de la malla. Con `P()` se replica el array completo en cada dispositivo.
+En JAX, distribuimos los arrays que abarcan varios dispositivos sobre una *malla* (mesh) de dispositivos con ejes identificados por nombre. Para ello usamos `NamedSharding` y `PartitionSpec`. Con `P('data')` se reparte el array por su primer eje entre los dispositivos del eje `'data'` de la malla. Con `P()` se replica el array completo en cada dispositivo.
 
 <!--en:24c16821-->
 ### Difusión y allreduce
 
 <!--en:56eaa878-->
-La *difusión* (en inglés, broadcast) copia los parámetros iniciales en todos los dispositivos una sola vez. La operación *allreduce* suma los tensores, uno por dispositivo, y deja el total en cada dispositivo.
+La *difusión* (broadcast) copia los parámetros iniciales en todos los dispositivos una sola vez. La operación *allreduce* suma los tensores, uno por dispositivo, y deja el total en cada dispositivo.
 
 <!--en:e8dd4a50-->
 Implementamos una operación allreduce sencilla en *estrella*. El dispositivo 0 reúne todos los tensores, los suma y envía una copia de la suma a cada uno de los demás dispositivos.
@@ -134,7 +134,7 @@ donde $c = 0$ cuando $k = 1$. Un segundo dispositivo acorta el paso solo si $t_{
 Medimos $\alpha$ con un allreduce de un solo número de punto flotante y $\beta_{\textrm{link}}$ con un allreduce de $2^{26}$ números de punto flotante (268 MB). En ambos casos usamos dos GPU:
 
 <!--en:c49eb477-->
-Para comprobar si la :eqref:`eq_dp_cost` predice el ahorro de tiempo que aporta la fusión de gradientes (en inglés, gradient fusion), aplicamos allreduce a los 10 tensores de gradientes de LeNet ($S = 247$ KB en total) de dos formas. Primero aplicamos un allreduce a cada tensor por separado ($c = 10$). Luego concatenamos los tensores en un único vector plano y aplicamos un solo allreduce ($c = 1$). La diferencia de tiempo debería ser de $9\alpha$:
+Para comprobar si la :eqref:`eq_dp_cost` predice el ahorro de tiempo que aporta la fusión de gradientes (gradient fusion), aplicamos allreduce a los 10 tensores de gradientes de LeNet ($S = 247$ KB en total) de dos formas. Primero aplicamos un allreduce a cada tensor por separado ($c = 10$). Luego concatenamos los tensores en un único vector plano y aplicamos un solo allreduce ($c = 1$). La diferencia de tiempo debería ser de $9\alpha$:
 
 <!--en:5ebeb0fe-->
 Para un gradiente de 247 KB, iniciar nueve mensajes adicionales ($9\alpha$) lleva más tiempo que transferir todos los bytes del gradiente. Por eso las bibliotecas de paralelismo de datos que se usan en producción reúnen los gradientes pequeños en grupos grandes antes de comunicarlos (véase la :numref:`sec_multi_gpu_concise`).
@@ -167,7 +167,7 @@ Ambas ejecuciones alcanzan la misma exactitud de prueba. La :eqref:`eq_dp_one-la
 ### Escalado fuerte y débil y uso de minilotes más grandes
 
 <!--en:3271f9db-->
-Los benchmarks con varias GPU siguen una de dos convenciones. En el *escalado fuerte* (en inglés, strong scaling), el tamaño del lote global $B$ se mantiene fijo al aumentar $k$ para completar el mismo paso en menos tiempo. En el *escalado débil* (en inglés, weak scaling), se mantiene fijo el tamaño del lote por GPU $b$, de modo que el tamaño del lote global crece como $kb$. Se busca alcanzar $k\times$ el throughput de referencia, medido en ejemplos/s, aunque los lotes globales más grandes alteran la dinámica de optimización (véase la :numref:`sec_batch_size`). El escalado fuerte corresponde al régimen de la *ley de Amdahl* :cite:`Amdahl.1967`. La parte del paso que no se puede paralelizar (aquí, el envío desde el anfitrión y el intercambio de gradientes) limita la aceleración por muchas GPU que añadamos. El escalado débil corresponde al régimen de la *ley de Gustafson* :cite:`Gustafson.1988`. Cuando el trabajo crece con el número de procesadores, la parte secuencial representa una fracción cada vez menor del total y el throughput puede seguir creciendo.
+Los benchmarks con varias GPU siguen una de dos convenciones. En el *escalado fuerte* (strong scaling), el tamaño del lote global $B$ se mantiene fijo al aumentar $k$ para completar el mismo paso en menos tiempo. En el *escalado débil* (weak scaling), se mantiene fijo el tamaño del lote por GPU $b$, de modo que el tamaño del lote global crece como $kb$. Se busca alcanzar $k\times$ el throughput de referencia, medido en ejemplos/s, aunque los lotes globales más grandes alteran la dinámica de optimización (véase la :numref:`sec_batch_size`). El escalado fuerte corresponde al régimen de la *ley de Amdahl* :cite:`Amdahl.1967`. La parte del paso que no se puede paralelizar (aquí, el envío desde el anfitrión y el intercambio de gradientes) limita la aceleración por muchas GPU que añadamos. El escalado débil corresponde al régimen de la *ley de Gustafson* :cite:`Gustafson.1988`. Cuando el trabajo crece con el número de procesadores, la parte secuencial representa una fracción cada vez menor del total y el throughput puede seguir creciendo.
 
 <!--en:d63a11c9-->
 Según la :eqref:`eq_dp_one-launcher`, una segunda GPU aumenta el throughput en el escalado débil ($2\,t(1)/t(2) > 1$) cuando

@@ -2,13 +2,13 @@
 # Objektorientierter Entwurf für die Implementierung
 
 <!--en:0b062db3-->
-In :numref:`sec_linear_scratch` haben wir die lineare Regression direkt mit Tensoren implementiert. Für das Training genügte eine eigenständige Funktion `train` mit zwölf Zeilen, zugeschnitten auf ein Modell und einen Datensatz. Als Nächstes befassen wir uns mit mehrschichtigen Perzeptronen, konvolutionären Netzen, rekurrenten Netzen und Transformern. Würden wir in jedem Abschnitt erneut Datenlader (engl. data loader), Epochenschleifen, Hilfsfunktionen zum Mitteln von Metriken und die laufende grafische Darstellung programmieren, gingen die neuen Ideen in all den Wiederholungen unter.
+In :numref:`sec_linear_scratch` haben wir die lineare Regression direkt mit Tensoren implementiert. Für das Training genügte eine eigenständige Funktion `train` mit zwölf Zeilen, zugeschnitten auf ein Modell und einen Datensatz. Als Nächstes befassen wir uns mit mehrschichtigen Perzeptronen, konvolutionären Netzen, rekurrenten Netzen und Transformern. Würden wir in jedem Abschnitt erneut Datenlader (data loader), Epochenschleifen, Hilfsfunktionen zum Mitteln von Metriken und die laufende grafische Darstellung programmieren, gingen die neuen Ideen in all den Wiederholungen unter.
 
 <!--en:5bbb8438-->
-Wir wollen uns auf die Modellierung konzentrieren und dennoch jede Zeile unseres Trainingsgerüsts (engl. training harness) nachvollziehen und ändern können. Deshalb gliedern wir die Bibliothek `d2l` in drei objektorientierte Abstraktionen mit klaren Aufgaben (:numref:`fig_oo_design`). Als Vorbild dienen Frameworks wie PyTorch Lightning :cite:`Falcon.ea.2019`.
+Wir wollen uns auf die Modellierung konzentrieren und dennoch jede Zeile unseres Trainingsgerüsts (training harness) nachvollziehen und ändern können. Deshalb gliedern wir die Bibliothek `d2l` in drei objektorientierte Abstraktionen mit klaren Aufgaben (:numref:`fig_oo_design`). Als Vorbild dienen Frameworks wie PyTorch Lightning :cite:`Falcon.ea.2019`.
 
 <!--en:2af4f292-->
-1. **`Module` (Modelle):** Enthält die trainierbaren Parameter, definiert den Vorwärtsdurchlauf (engl. forward pass) mit `forward` und berechnet den Verlust mit `loss`. Die Klasse legt `training_step` und `validation_step` fest und gibt über `configure_optimizers` ihren Optimierer zurück.
+1. **`Module` (Modelle):** Enthält die trainierbaren Parameter, definiert den Vorwärtsdurchlauf (forward pass) mit `forward` und berechnet den Verlust mit `loss`. Die Klasse legt `training_step` und `validation_step` fest und gibt über `configure_optimizers` ihren Optimierer zurück.
 
 <!--en:c0ea323f-->
 2. **`DataModule` (Daten):** Kapselt das Herunterladen, Vorverarbeiten und Aufteilen des Datensatzes. Über `train_dataloader()` und `val_dataloader()` stellt die Klasse iterierbare Objekte bereit.

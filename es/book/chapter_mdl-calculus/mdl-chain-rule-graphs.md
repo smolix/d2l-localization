@@ -44,13 +44,13 @@ Esta deducción refleja la demostración de la regla de la cadena en una variabl
 ### Derivadas de arista y derivadas totales
 
 <!--en:f322f94e-->
-El mismo razonamiento se extiende por inducción a cualquier grafo dirigido acíclico. Definimos la *derivada de arista* (en inglés, edge derivative) de un nodo respecto a uno de sus padres como la derivada parcial de la función de ese nodo respecto a dicho padre, con todos los demás padres fijos. Entonces la derivada total de una salida $f$ respecto a una entrada $x$ es
+El mismo razonamiento se extiende por inducción a cualquier grafo dirigido acíclico. Definimos la *derivada de arista* (edge derivative) de un nodo respecto a uno de sus padres como la derivada parcial de la función de ese nodo respecto a dicho padre, con todos los demás padres fijos. Entonces la derivada total de una salida $f$ respecto a una entrada $x$ es
 
 <!--en:61a80f28-->
 En palabras, cada camino dirigido de $x$ a $f$ multiplica las tasas locales de cambio a lo largo de sus aristas, y la derivada total suma esos productos.
 
 <!--en:8dbb8527-->
-Un grafo con una conexión de salto (en inglés, skip connection) deja claro por qué nunca deben confundirse las derivadas de arista y las derivadas totales. Consideremos el sistema de cinco nodos
+Un grafo con una conexión de salto (skip connection) deja claro por qué nunca deben confundirse las derivadas de arista y las derivadas totales. Consideremos el sistema de cinco nodos
 
 <!--en:aef4de5c-->
 Aquí $f$ depende de $r$ y $s$, y también directamente de $p$ mediante una arista de salto (:numref:`fig_mdl-chain-2`). En consecuencia, la entrada $y$ llega a $f$ por tres caminos distintos: $y \to p \to r \to f$, el atajo $y \to p \to f$ y $y \to q \to s \to f$. Las derivadas de arista locales son $\partial f/\partial r = \partial f/\partial p = \partial f/\partial s = 1$, $\partial r/\partial p = 2p$, $\partial s/\partial q = 2q$, $\partial p/\partial y = 1$ y $\partial q/\partial y = -1$. Al sumar los productos de los tres caminos obtenemos
@@ -83,7 +83,7 @@ productos parciales compartidos determina el costo computacional.
 <!--en:0d53ea45-->
 Comparemos dos formas de factorizar la suma en la función de cuatro entradas de la
 :eqref:`eq_mdl-multi_func_def` en el punto $(w, x, y, z) = (1, 1, -2, 1)$. Una
-*pasada hacia adelante* (en inglés, forward pass) evalúa los nodos en orden topológico: $a = 1^2 = 1$,
+*pasada hacia adelante* (forward pass) evalúa los nodos en orden topológico: $a = 1^2 = 1$,
 $b = 3^2 = 9$, $u = 10^2 = 100$, $v = (-8)^2 = 64$ y $f = 164^2 = 26896$.
 A partir de estos valores de los nodos obtenemos todas las derivadas de arista locales:
 
@@ -100,7 +100,7 @@ desde la entrada $w$ hacia adelante por el grafo obtenemos
 Las dos sumas entre paréntesis son $\mathrm{d}u/\mathrm{d}w = 160$ y
 $\mathrm{d}v/\mathrm{d}w = 64$, las derivadas totales de los nodos intermedios
 respecto a $w$. Propagar de este modo la sensibilidad a una entrada hacia adelante por
-el grafo se denomina *modo directo* (en inglés, forward mode). Podemos verificar este cálculo
+el grafo se denomina *modo directo* (forward mode). Podemos verificar este cálculo
 en Python puro:
 
 <!--en:01324504-->
@@ -118,7 +118,7 @@ la mayor parte de la estructura compartida.
 La solución consiste en invertir la perspectiva: fijar la salida en lugar de la
 entrada. En el modo directo fijábamos una entrada y nos preguntábamos cómo respondía a ella cada nodo
 posterior. Ahora fijamos la única salida $f$ y nos preguntamos cómo responde esta a
-cada nodo anterior. Definimos el *adjunto* (en inglés, adjoint) $\bar{n}$ de un nodo $n$ como la derivada
+cada nodo anterior. Definimos el *adjunto* (adjoint) $\bar{n}$ de un nodo $n$ como la derivada
 total $\mathrm{d}f/\mathrm{d}n$ de la salida respecto a $n$, es decir,
 la suma de los productos de derivadas de arista sobre todos los caminos dirigidos de $n$ a
 $f$. Cada uno de esos caminos debe salir de $n$ por uno de sus hijos inmediatos $c$,
@@ -144,7 +144,7 @@ que hallamos antes. Al aplicar el mismo barrido al grafo de cuatro entradas obte
   $\bar{y} = \bar{z} = \bar{a}\cdot 2 - \bar{b}\cdot 6 = -68224$.
 
 <!--en:f6c81987-->
-Así, una sola *pasada hacia atrás* (en inglés, backward pass) produce las derivadas parciales respecto a
+Así, una sola *pasada hacia atrás* (backward pass) produce las derivadas parciales respecto a
 las cuatro entradas a la vez (:numref:`fig_mdl-cal-backward-sweep`). Ejecutemos este
 barrido hacia atrás en Python, reutilizando las derivadas de arista de la celda anterior.
 

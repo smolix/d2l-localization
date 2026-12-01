@@ -208,7 +208,7 @@ variables en aprendizaje profundo (activaciones, gradientes y embeddings) son
 continuas. Hay un caso continuo que se puede calcular por completo a mano: la
 gaussiana bivariada. Servirá como nuestro segundo ejemplo a lo largo de la
 sección y constituirá la base tanto de la curva de tasa-distorsión como del
-cuello de botella de información (en inglés, information bottleneck) más
+cuello de botella de información (information bottleneck) más
 adelante. Para densidades continuas, las entropías discretas se sustituyen por
 las entropías diferenciales $h$ de la :numref:`subsec_mdl-differential-entropy`,
 que pueden ser negativas y dependen de las unidades de medida. La definición KL

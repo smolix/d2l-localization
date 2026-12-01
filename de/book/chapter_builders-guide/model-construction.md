@@ -2,13 +2,13 @@
 # Module und Modellaufbau
 
 <!--en:7d9b893f-->
-Das mehrschichtige Perzeptron (engl. multilayer perceptron, MLP) in :numref:`sec_mlp-implementation` hatte nur vier Parameterarrays. Die konnten wir von Hand verwalten. Architekturen aus der Praxis sind weit komplexer. Ein modernes Residualnetz für Computer Vision umfasst Dutzende oder Hunderte aufeinanderfolgender Schichten. Ein Sprachmodell wie Llama 3 8B :cite:`Grattafiori.Dubey.Jauhri.ea.2024` hat 8 Milliarden Parameter in 32 identischen Transformer-Blöcken. Seine Gewichte verteilen sich auf 291 separate Arrays. Jedes einzelne Array muss den Optimierer erreichen, in Checkpoints gespeichert und auf die GPU übertragen werden. Besonders tückisch ist, dass ein vergessenes Array keinen Syntaxfehler auslöst. Es bleibt unbemerkt untrainiert oder ungespeichert.
+Das mehrschichtige Perzeptron (multilayer perceptron, MLP) in :numref:`sec_mlp-implementation` hatte nur vier Parameterarrays. Die konnten wir von Hand verwalten. Architekturen aus der Praxis sind weit komplexer. Ein modernes Residualnetz für Computer Vision umfasst Dutzende oder Hunderte aufeinanderfolgender Schichten. Ein Sprachmodell wie Llama 3 8B :cite:`Grattafiori.Dubey.Jauhri.ea.2024` hat 8 Milliarden Parameter in 32 identischen Transformer-Blöcken. Seine Gewichte verteilen sich auf 291 separate Arrays. Jedes einzelne Array muss den Optimierer erreichen, in Checkpoints gespeichert und auf die GPU übertragen werden. Besonders tückisch ist, dass ein vergessenes Array keinen Syntaxfehler auslöst. Es bleibt unbemerkt untrainiert oder ungespeichert.
 
 <!--en:bf206375-->
 Deep-Learning-Frameworks lösen dieses Verwaltungsproblem mit einer einzigen rekursiven Abstraktion, dem *Modul*. Ein Modul kann eine einzelne Schicht, eine Gruppe von Schichten oder ein ganzes Modell darstellen. Es verwaltet eigene Parameter und Kindmodule und definiert eine Vorwärtsberechnung, die Eingaben auf Ausgaben abbildet. Da Module weitere Module enthalten können, bildet jede Architektur einen Modulbaum (:numref:`fig_blocks`). Jedes Framework findet beim Durchlaufen dieses Baums sämtliche Parameter, sofern jedes Kindmodul bei seinem übergeordneten Modul korrekt *registriert* ist.
 
 <!--en:7d26260e-->
-In diesem Abschnitt arbeiten wir mit praktischen Beispielen. Wenn Sie bereits eigene Module geschrieben haben, können Sie die Grundlagen überfliegen. Lesen Sie aber, wie die Registrierung funktioniert und wann sie unbemerkt fehlschlägt. Dieser Fehler unterläuft einem besonders leicht. Wir zeigen auch, wie wir eigene Vorwärtsberechnungen wie Residualverbindungen (engl. residual connections) formulieren, wie die verzögerte Initialisierung (engl. lazy initialization) Formen zur Laufzeit erschließt und wie wir die Hyperparameter der Architektur in einem kompakten Konfigurationsobjekt zusammenfassen. In späteren Abschnitten durchlaufen wir denselben Baum, um Parameter zu zählen (:numref:`sec_parameters`), Gewichte zu initialisieren (:numref:`sec_init_param`), Checkpoints zu speichern (:numref:`sec_read_write`) und Modelle auf GPUs zu übertragen (:numref:`sec_use_gpu`).
+In diesem Abschnitt arbeiten wir mit praktischen Beispielen. Wenn Sie bereits eigene Module geschrieben haben, können Sie die Grundlagen überfliegen. Lesen Sie aber, wie die Registrierung funktioniert und wann sie unbemerkt fehlschlägt. Dieser Fehler unterläuft einem besonders leicht. Wir zeigen auch, wie wir eigene Vorwärtsberechnungen wie Residualverbindungen (residual connections) formulieren, wie die verzögerte Initialisierung (lazy initialization) Formen zur Laufzeit erschließt und wie wir die Hyperparameter der Architektur in einem kompakten Konfigurationsobjekt zusammenfassen. In späteren Abschnitten durchlaufen wir denselben Baum, um Parameter zu zählen (:numref:`sec_parameters`), Gewichte zu initialisieren (:numref:`sec_init_param`), Checkpoints zu speichern (:numref:`sec_read_write`) und Modelle auf GPUs zu übertragen (:numref:`sec_use_gpu`).
 
 <!--en:3e7fa56c-->
 ![Modulbaum des residualen MLP aus dem letzten Teil dieses Abschnitts. Jede Kante trägt den Namen, unter dem das übergeordnete Modul sein Kindmodul registriert hat. Die Namen auf dem Pfad von der Wurzel bis zu einem Parameter ergeben dessen Namen, hier `1.body.0.weight`. Die Blöcke 2 bis 4 wiederholen Block 1.](../img/bg-module-names.svg)
@@ -35,7 +35,7 @@ In Keras heißt die Basisklasse `tf.keras.layers.Layer` (die Trainingsmethoden g
 In Flax NNX heißt die Basisklasse `nnx.Module`. `nnx.Sequential` verkettet seine Argumente. Die Schichten legen ihre Parameter bereits im Konstruktor mithilfe von `rngs` an.
 
 <!--en:52e05fa0-->
-Intern speichert der Container seine Kindmodule in einem geordneten *Register* (engl. registry), das jedem Namen ein Kindmodul zuordnet. Beim Vorwärtsdurchlauf (engl. forward pass) durchläuft er diese Tabelle in Einfügereihenfolge.
+Intern speichert der Container seine Kindmodule in einem geordneten *Register* (registry), das jedem Namen ein Kindmodul zuordnet. Beim Vorwärtsdurchlauf (forward pass) durchläuft er diese Tabelle in Einfügereihenfolge.
 
 <!--en:a044a938-->
 Die Ausgabe des Blocks zeigt seine Kindmodule mit ihrem Index als Schlüssel (`0`, `1`).
@@ -188,7 +188,7 @@ Für $f(\mathbf{x}) = \mathbf{0}$ ergibt sich die identische Abbildung. Signale 
 Keras leitet die Eingabebreite beim Aufbau der Schicht ab. Daher muss der aufrufende Code die passende Eingabe liefern. Hat sie mehr oder weniger als `num_hiddens` Spalten, schlägt die Addition fehl.
 
 <!--en:b3997517-->
-Eine Vorwärtsmethode kann auch auf Werte zugreifen, die weder Eingaben noch trainierbare Parameter sind. Eine skalare Konstante lässt sich als gewöhnliches Python-Attribut speichern. Ein Tensor, dessen Werte wir aus Daten fortschreiben (etwa laufende Statistiken der Eingaben), muss dagegen zusammen mit dem Modell in Checkpoints gespeichert und auf andere Geräte übertragen werden. Der Optimierer darf ihn dabei nicht aktualisieren. Wie wir solche nicht trainierbaren *Puffer* (engl. buffers) registrieren, behandeln wir in :numref:`subsec_params_buffers`.
+Eine Vorwärtsmethode kann auch auf Werte zugreifen, die weder Eingaben noch trainierbare Parameter sind. Eine skalare Konstante lässt sich als gewöhnliches Python-Attribut speichern. Ein Tensor, dessen Werte wir aus Daten fortschreiben (etwa laufende Statistiken der Eingaben), muss dagegen zusammen mit dem Modell in Checkpoints gespeichert und auf andere Geräte übertragen werden. Der Optimierer darf ihn dabei nicht aktualisieren. Wie wir solche nicht trainierbaren *Puffer* (buffers) registrieren, behandeln wir in :numref:`subsec_params_buffers`.
 
 <!--en:df0d8080-->
 ### Sofortige und kompilierte Ausführung
@@ -197,7 +197,7 @@ Eine Vorwärtsmethode kann auch auf Werte zugreifen, die weder Eingaben noch tra
 Bisher liefen unsere Vorwärtsdurchläufe wie gewöhnlicher Python-Code ab, eine Operation nach der anderen. Um den Zusatzaufwand durch Python zu vermeiden und Operationen zusammenzufassen, können Frameworks die Berechnung einmal aufzeichnen und bei späteren Aufrufen den kompilierten Graphen ausführen. Dieser Geschwindigkeitsgewinn hat seinen Preis: Die kompilierte Ausführung schränkt den datenabhängigen Kontrollfluss in Python innerhalb des Vorwärtsdurchlaufs ein.
 
 <!--en:0f653f04-->
-Sowohl `Block` in Gluon als auch `nn.Module` in PyTorch verwenden standardmäßig die *sofortige Ausführung* (engl. eager execution). Python führt eine Anweisung nach der anderen aus. Datenabhängiger Kontrollfluss funktioniert daher wie in NumPy (die Graphkompilierung behandeln wir in :numref:`chap_performance`).
+Sowohl `Block` in Gluon als auch `nn.Module` in PyTorch verwenden standardmäßig die *sofortige Ausführung* (eager execution). Python führt eine Anweisung nach der anderen aus. Datenabhängiger Kontrollfluss funktioniert daher wie in NumPy (die Graphkompilierung behandeln wir in :numref:`chap_performance`).
 
 <!--en:fecd9d53-->
 Direkte Aufrufe werden sofort ausgeführt. Dagegen kompiliert `d2l.Trainer` die Trainingsschritte mit `tf.function`. Dazu zeichnet es `call` einmal anhand symbolischer Tensoren ohne konkrete Werte auf. Da Keras innerhalb von `Layer.call` kein AutoGraph verwendet, schlägt eine Python-Schleife mit `while` beim Aufzeichnen fehl, wenn ihre Bedingung von Tensorwerten abhängt:
@@ -236,7 +236,7 @@ Wenn wir den ersten Minibatch `X` durch das Netz schicken, ergibt sich die Form 
 ### Initialisierung nach einem Probelauf
 
 <!--en:c9e15c74-->
-Bei Schichten mit verzögerter Initialisierung brauchen wir die Eingabedimensionen nicht von Hand von Schicht zu Schicht weiterzureichen. Gerade bei tiefen Modellen schleichen sich dabei leicht Fehler ein. Dafür stehen die Parameter erst zur Verfügung, wenn Daten durch das Netz fließen. Vor dem ersten Durchlauf können wir weder die Parameteranzahl prüfen noch formabhängige Verfahren wie die Xavier-Initialisierung anwenden (:numref:`subsec_xavier`). Für ein solches Modell müssen wir das Initialisierungsverfahren daher vorab hinterlegen oder nach einem *Probelauf* (engl. dry run) anwenden. Das ist ein einzelner Vorwärtsdurchlauf mit einem Minibatch aus Testwerten, der alle Formen festlegt und dessen Ausgabe wir verwerfen.
+Bei Schichten mit verzögerter Initialisierung brauchen wir die Eingabedimensionen nicht von Hand von Schicht zu Schicht weiterzureichen. Gerade bei tiefen Modellen schleichen sich dabei leicht Fehler ein. Dafür stehen die Parameter erst zur Verfügung, wenn Daten durch das Netz fließen. Vor dem ersten Durchlauf können wir weder die Parameteranzahl prüfen noch formabhängige Verfahren wie die Xavier-Initialisierung anwenden (:numref:`subsec_xavier`). Für ein solches Modell müssen wir das Initialisierungsverfahren daher vorab hinterlegen oder nach einem *Probelauf* (dry run) anwenden. Das ist ein einzelner Vorwärtsdurchlauf mit einem Minibatch aus Testwerten, der alle Formen festlegt und dessen Ausgabe wir verwerfen.
 
 <!--en:c69436d6-->
 `net.initialize(init.Xavier())` hinterlegt das Initialisierungsverfahren im Voraus und wendet es beim ersten Vorwärtsdurchlauf automatisch an.

@@ -84,7 +84,7 @@ tutorials and blogs. All three test translators chose it.
 | Semicolon | Allowed, and often the right rendering of an English "so", "and" or dash between two main clauses. | … laisse $n - k + 1$ positions valides ; la forme de la sortie est donc (*fable*) |
 | Abbreviations | In body text write them out: par exemple, c'est-à-dire, environ, et ainsi de suite. Only in parentheses, captions, slides and tables: p. ex., c.-à-d., env., cf., etc. (one full stop, never « etc… »). "i.e." → c'est-à-dire; "e.g." → par exemple; "vs." → et, contre, face à; "et al." stays. | "Learning vs. hand-crafting" → Apprendre plutôt que concevoir à la main (*fable*) |
 | Invisible characters | Do not type no-break or narrow spaces or soft hyphens (TRANSLATING.md §8). | ✓ `45 %`, `10 000`, `24 GiB` with ordinary spaces |
-| Emphasis | Keep `*…*` and `**…**` on the corresponding word(s), around the whole inflected word; add none. The English gloss stays outside the markers. In a bold lead-in the space and colon stay inside the bold, as the colon does in English. | "*regression* predicts …" → la *régression* prédit … ; `*remplissage* (angl. padding)` ; `**Convergence en 9 pas :** la SGD retrouve …` |
+| Emphasis | Keep `*…*` and `**…**` on the corresponding word(s), around the whole inflected word; add none. The English gloss stays outside the markers. In a bold lead-in the space and colon stay inside the bold, as the colon does in English. | "*regression* predicts …" → la *régression* prédit … ; `*remplissage* (padding)` ; `**Convergence en 9 pas :** la SGD retrouve …` |
 | Capitals | French has no title case: a capital on the first word and on proper nouns only, in headings, slide titles, captions and table headers. Names of theorems, laws, languages, days and months are lower case. | "Convolutions for Images" → Convolutions pour les images ; le théorème de Bayes ; l'anglais |
 
 ### 2.1 References
@@ -284,30 +284,33 @@ French verbs for actions. Never an English stem with a French ending
 ### 3.6 The English term in parentheses
 
 Add the English once per page (one numbered section of the book), at the first
-occurrence of a key term in body text, as `(angl. …)`, lower case as in the
-glossary, in roman, outside the emphasis markers. Check the English page in
-CONTEXT: if an earlier unit of the page introduced the term, do not repeat it.
+occurrence of a key term in body text, as the bare English in parentheses,
+`(…)`, lower case as in the glossary, in roman, outside the emphasis markers.
+No label: write *remplissage* (padding), never *remplissage* (angl. padding);
+the reader sees that the word is English **[ruled 2026-12-01]**. Check the
+English page in CONTEXT: if an earlier unit of the page introduced the term, do
+not repeat it.
 
 - Gloss French terms that practitioners know under an English name that looks
-  different: *remplissage* (angl. padding), *pas* (angl. stride), *plongement*
-  (angl. embedding), *jeton* (angl. token), *réglage fin* (angl. fine-tuning),
-  *surapprentissage* (angl. overfitting), *mini-lot* (angl. minibatch),
-  *décroissance des poids* (angl. weight decay), *arrêt anticipé* (angl. early
-  stopping), *carte de caractéristiques* (angl. feature map), *champ
-  récepteur* (angl. receptive field), *politique* (angl. policy), *retour*
-  (angl. return), *recherche en faisceau* (angl. beam search).
+  different: *remplissage* (padding), *pas* (stride), *plongement*
+  (embedding), *jeton* (token), *réglage fin* (fine-tuning),
+  *surapprentissage* (overfitting), *mini-lot* (minibatch),
+  *décroissance des poids* (weight decay), *arrêt anticipé* (early
+  stopping), *carte de caractéristiques* (feature map), *champ
+  récepteur* (receptive field), *politique* (policy), *retour*
+  (return), *recherche en faisceau* (beam search).
 - Do not gloss loans (dropout, pooling), transparent cognates (régularisation,
   gradient, tenseur, convolution, attention, corrélation croisée, entropie
   croisée), or school vocabulary (dérivée, probabilité, moyenne).
-- With an acronym: *descente de gradient stochastique* (angl. stochastic
-  gradient descent, SGD), *réseau de neurones convolutif* (angl. convolutional
+- With an acronym: *descente de gradient stochastique* (stochastic
+  gradient descent, SGD), *réseau de neurones convolutif* (convolutional
   neural network, CNN); afterwards write what the English writes (SGD, CNN).
 - Never in headings, captions, slides, exercises or table cells.
 - If the English sentence already has a parenthesis at that place, keep one of
   the two as an apposition; do not stack parentheses.
 
 "we surround the input with a border of zeros (*padding*)" → nous entourons
-l'entrée d'une bordure de zéros, le *remplissage* (angl. padding).
+l'entrée d'une bordure de zéros, le *remplissage* (padding).
 ✗ (le *remplissage*, padding en anglais) ✗ (*remplissage*) with no English
 (*opus*: the reader loses the word used in every paper and API).
 
@@ -628,9 +631,9 @@ Needs new code:
 6. **Article before references** (§2.1): translators write *à la*, *au*, *l'*
    by the label's prefix. This ties the text to the printed words; a change of
    a word's gender in `strings.yml` would need a pass over the translation.
-7. **English gloss** (§3.6): `(angl. …)` once per page, parallel to the German
-   `(engl. …)`. The alternative is a bare parenthesis, as the test translators
-   wrote: *carte de caractéristiques* (feature map).
+7. **English gloss** (§3.6): settled (2026-12-01): a bare parenthesis, as the
+   test translators wrote, *carte de caractéristiques* (feature map); no
+   `(angl. …)` label, in every language.
 8. **jeton, plongement, réglage fin, transformeur** (§3.1): the glossary's
    French terms rather than the loans token, embedding, fine-tuning,
    Transformer, which many French papers use. Verb for "tokenize": segmenter

@@ -9,8 +9,7 @@ método de Euler (:numref:`sec_mdl-euler-runge-kutta`). Si una red residual
 
 <!--en:280e6a9e-->
 El modelado generativo ofrece una respuesta. La máxima verosimilitud requiere
-la densidad de lo que produce un modelo. Un flujo normalizante (en inglés,
-normalizing flow) es una red invertible, de modo que esta densidad se obtiene
+la densidad de lo que produce un modelo. Un flujo normalizante (normalizing flow) es una red invertible, de modo que esta densidad se obtiene
 mediante la fórmula del cambio de variables. Dicha fórmula exige calcular el
 determinante de la matriz jacobiana de la red en cada muestra, una matriz con
 $3072$ filas para una imagen en color de $32\times32$ píxeles. En tiempo
@@ -18,7 +17,7 @@ continuo el determinante se convierte en una traza, y esta se puede estimar
 con una sola pasada hacia atrás.
 
 <!--en:e28a9e26-->
-Una *ecuación diferencial ordinaria neuronal* (en inglés, Neural ODE)
+Una *ecuación diferencial ordinaria neuronal* (Neural ODE)
 :cite:`Chen.Rubanova.Bettencourt.ea.2018` toma la ecuación misma como modelo:
 una ecuación diferencial
 $\dot{\mathbf{x}}=\mathbf{f}_{\boldsymbol\theta}(\mathbf{x},t)$ cuyo campo es
@@ -178,7 +177,7 @@ $\dot{\mathbf{x}}=\pi \mathbf K\mathbf{x}$, tiene como aplicación en tiempo uno
 Lleva $(x,0)$ a $(-x,0)$ a lo largo de semicircunferencias, y las trayectorias
 pasan una junto a la otra en el plano sin encontrarse (panel (c) de la
 :numref:`fig_mdl-dyn-flow-order`). Añadir dimensiones de esta manera se llama
-*aumento* (en inglés, augmentation) :cite:`Dupont.Doucet.Teh.2019`: la entrada
+*aumento* (augmentation) :cite:`Dupont.Doucet.Teh.2019`: la entrada
 $x$ se incrusta como $(x,0)$, el flujo evoluciona en el plano y se lee la
 primera coordenada. Un flujo es una reorganización continua del espacio, y en
 una recta no hay espacio para que dos puntos pasen uno junto al otro.
@@ -425,10 +424,8 @@ La suma de la :eqref:`eq_mdl-ode-discrete-adjoint` es una regla del rectángulo
 para la integral de la :eqref:`eq_mdl-ode-adjoint-grad`. Así, la retropropagación a
 través de un solucionador es un *adjunto discreto*, mientras que un solucionador
 aplicado a la ODE adjunta es el *adjunto continuo* discretizado. La literatura
-denomina a estas dos vías «discretizar y luego optimizar» (en inglés,
-discretize-then-optimize), que corresponde al «discretizar y luego diferenciar» de
-nuestra ejecución de entrenamiento, y «optimizar y luego discretizar» (en
-inglés, optimize-then-discretize) :cite:`Kidger.2022`. La primera produce el
+denomina a estas dos vías «discretizar y luego optimizar» (discretize-then-optimize), que corresponde al «discretizar y luego diferenciar» de
+nuestra ejecución de entrenamiento, y «optimizar y luego discretizar» (optimize-then-discretize) :cite:`Kidger.2022`. La primera produce el
 gradiente exacto del programa, la segunda aproxima el gradiente del flujo y,
 para Euler, ambos gradientes difieren en primer orden en $h$. De todo lo visto
 en esta subsección, esta es la afirmación clave.
@@ -589,7 +586,7 @@ Las hipótesis parecen más exigentes de lo que son. Solo piden que toda aplicac
 La traza de la matriz jacobiana es la *divergencia* $\nabla\cdot\mathbf{f}$ del campo, es decir, la tasa local a la que el flujo expande el volumen. Donde el campo separa las muestras ($\operatorname{tr}\mathbf J>0$), la log-densidad a lo largo de cada trayectoria disminuye, y donde las comprime, aumenta. Al integrar la :eqref:`eq_mdl-ode-instant-cov` a lo largo de una trayectoria se obtiene
 
 <!--en:fb553e40-->
-La suma de log-determinantes por capa de un flujo discreto se ha convertido en una integral de trazas. Un modelo que la calcula integrando el par $(\mathbf{x},\log p)$ con cualquier solucionador de ecuaciones diferenciales ordinarias es un **flujo normalizante continuo** (en inglés, continuous normalizing flow, CNF) :cite:`Chen.Rubanova.Bettencourt.ea.2018`. No exige ninguna restricción sobre la arquitectura de $\mathbf{f}$. Para evaluar la densidad de un punto dado $\mathbf{x}(T)$, integramos el campo hacia atrás desde ese punto hasta $\mathbf{x}(0)$, acumulamos la traza en el camino y evaluamos $p_0$ allí. Las verosimilitudes de los modelos de difusión se calculan así (:numref:`sec_diffusion-design-space`). Nada en la fórmula privilegia un sentido del tiempo: los generadores de la :numref:`sec_mdl-score-matching-diffusion-flow` y la :numref:`sec_mdl-flow-matching-transport` sitúan el ruido en el tiempo final y los datos en $t=0$, y la misma fórmula sirve para ellos.
+La suma de log-determinantes por capa de un flujo discreto se ha convertido en una integral de trazas. Un modelo que la calcula integrando el par $(\mathbf{x},\log p)$ con cualquier solucionador de ecuaciones diferenciales ordinarias es un **flujo normalizante continuo** (continuous normalizing flow, CNF) :cite:`Chen.Rubanova.Bettencourt.ea.2018`. No exige ninguna restricción sobre la arquitectura de $\mathbf{f}$. Para evaluar la densidad de un punto dado $\mathbf{x}(T)$, integramos el campo hacia atrás desde ese punto hasta $\mathbf{x}(0)$, acumulamos la traza en el camino y evaluamos $p_0$ allí. Las verosimilitudes de los modelos de difusión se calculan así (:numref:`sec_diffusion-design-space`). Nada en la fórmula privilegia un sentido del tiempo: los generadores de la :numref:`sec_mdl-score-matching-diffusion-flow` y la :numref:`sec_mdl-flow-matching-transport` sitúan el ruido en el tiempo final y los datos en $t=0$, y la misma fórmula sirve para ellos.
 
 <!--en:f988200a-->
 Para un campo lineal, la integral de la traza es $t\operatorname{tr}\mathbf A$, y al comparar la :eqref:`eq_mdl-ode-cnf-likelihood` con la :eqref:`eq_mdl-ode-discrete-cov` para la aplicación $e^{\mathbf At}$ resulta $\log\det e^{\mathbf At}=t\operatorname{tr}\mathbf A$. Para una matriz diagonalizable $\mathbf A=\mathbf V\boldsymbol\Lambda \mathbf V^{-1}$, la identidad también se deduce en una línea a partir de los valores propios,

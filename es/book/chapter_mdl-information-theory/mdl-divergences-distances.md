@@ -80,7 +80,7 @@ En toda esta sección los logaritmos son naturales, de modo que las divergencias
 KL y de Jensen-Shannon se miden en nats. Escribimos $P$ para la distribución de
 los datos o distribución objetivo y $Q$ para el modelo, $p$ y $q$ para sus
 funciones de masa de probabilidad o densidades, y $u = p/q$ para su *razón de
-densidades* (en inglés, density ratio).
+densidades* (density ratio).
 
 <!--en:d91be9ae-->
 Podemos comprobar directamente en código cada elemento de la
@@ -487,8 +487,7 @@ modelo en direcciones opuestas:
   toma su esperanza respecto a la *distribución real*. Siempre que
   $q_{\boldsymbol{\theta}}(x) \to 0$ en un punto donde $p(x) > 0$, la
   divergencia se dispara hacia infinito. Por tanto, la KL directa *evita los
-  ceros* (en inglés, zero-avoiding) o *cubre los modos* (en inglés,
-  mode-covering): el modelo debe estirarse para abarcar todos los modos de los
+  ceros* (zero-avoiding) o *cubre los modos* (mode-covering): el modelo debe estirarse para abarcar todos los modos de los
   datos, es decir, todas las regiones donde se concentra $p$, aunque eso lo
   obligue a repartir masa sobre regiones vacías que $P$ nunca visita.
 
@@ -497,8 +496,8 @@ modelo en direcciones opuestas:
   toma su esperanza respecto al *modelo*. Aquí se penaliza fuertemente al modelo
   por colocar masa donde la distribución real no tiene ninguna, mientras que
   cualquier modo ignorado por el modelo no aporta nada a la función objetivo.
-  Por tanto, la KL inversa *fuerza los ceros* (en inglés, zero-forcing) o *busca
-  los modos* (en inglés, mode-seeking): el modelo se fija en la parte de la
+  Por tanto, la KL inversa *fuerza los ceros* (zero-forcing) o *busca
+  los modos* (mode-seeking): el modelo se fija en la parte de la
   distribución objetivo que puede explicar bien.
 
 <!--en:32b740e5-->
@@ -528,8 +527,7 @@ la política de referencia nunca toma.
 
 <!--en:96ffbb83-->
 Si la familia de modelos contiene a $P$, ambos sentidos recuperan $P$. Sus
-caminos se separan cuando el modelo está *mal especificado* (en inglés,
-misspecified), y el ejemplo más claro consiste en ajustar una sola gaussiana a
+caminos se separan cuando el modelo está *mal especificado* (misspecified), y el ejemplo más claro consiste en ajustar una sola gaussiana a
 una mezcla bimodal. Con la KL directa ni siquiera hace falta optimizar. Como la
 KL directa es igual a una constante menos $\mathbb{E}_P[\log q(X)]$, su
 minimizador es la gaussiana de máxima verosimilitud con $P$ en lugar de la

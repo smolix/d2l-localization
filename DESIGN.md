@@ -88,6 +88,11 @@ A stale translation: it translates English block 1b77a2f9 of en-2026.11.01.
   math, comments and structure are never stored or edited in this
   repository**, so there is nothing to keep in sync and no cell IDs to
   reference. Code comments stay English **[ruled]**.
+- The English gloss of a term is the bare English in parentheses,
+  *relleno* (padding), with no language label ("en inglés,", "engl.") in any
+  language **[ruled 2026-12-01]** (TRANSLATING.md section 7). es and de were
+  converted in their `book/` files (es deployed with it on 2026-12-01; de
+  shows it from its next build).
 - `was=`/`from=` (and `src=` when the English file was renamed) mark a stale
   translation left by `l10n bump`; an update unit refreshes it.
 - Math, labels (`:label:`), references (`:numref:`, `:ref:`, `:cite:`,

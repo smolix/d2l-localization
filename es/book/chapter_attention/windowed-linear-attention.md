@@ -2,19 +2,19 @@
 # Atención con ventana y atención lineal
 
 <!--en:41521434-->
-Los kernels fusionados (véase la :numref:`sec_attention-at-scale`) evitan materializar la matriz intermedia de puntuaciones de tamaño $O(n^2)$. Aun así, tanto el recuento de operaciones de punto flotante, $\Theta(n^2 d)$, como la caché de claves y valores (en inglés, key–value cache) siguen creciendo con la longitud de la secuencia $n$. En un documento de 100 000 tokens, la mayoría de los tokens dependen principalmente del contexto local. Solo algunas búsquedas requieren recuperar información a larga distancia.
+Los kernels fusionados (véase la :numref:`sec_attention-at-scale`) evitan materializar la matriz intermedia de puntuaciones de tamaño $O(n^2)$. Aun así, tanto el recuento de operaciones de punto flotante, $\Theta(n^2 d)$, como la caché de claves y valores (key–value cache) siguen creciendo con la longitud de la secuencia $n$. En un documento de 100 000 tokens, la mayoría de los tokens dependen principalmente del contexto local. Solo algunas búsquedas requieren recuperar información a larga distancia.
 
 <!--en:db30ddfc-->
 Dos estrategias principales de diseño reducen el costo computacional de la atención a $O(n)$:
 
 <!--en:be450e5b-->
-1. La **atención con ventana deslizante** (en inglés, sliding-window attention) :cite:`child2019generating,beltagy2020longformer` limita cada consulta a las $w$ claves más recientes. Así reduce el trabajo por capa a $O(nw)$ y limita la caché de claves y valores a $w$ tokens.
+1. La **atención con ventana deslizante** (sliding-window attention) :cite:`child2019generating,beltagy2020longformer` limita cada consulta a las $w$ claves más recientes. Así reduce el trabajo por capa a $O(nw)$ y limita la caché de claves y valores a $w$ tokens.
 
 <!--en:44fd3ece-->
-2. La **atención lineal** :cite:`Katharopoulos.Vyas.Pappas.ea.2020` sustituye la función núcleo (en inglés, kernel) de la atención softmax $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ por una función núcleo factorizada $\phi(\mathbf{q})^\top \phi(\mathbf{k})$. Así se pueden acumular las claves y los valores en una matriz de estado recurrente de dimensiones fijas $d_h \times d_v$.
+2. La **atención lineal** :cite:`Katharopoulos.Vyas.Pappas.ea.2020` sustituye la función núcleo (kernel) de la atención softmax $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ por una función núcleo factorizada $\phi(\mathbf{q})^\top \phi(\mathbf{k})$. Así se pueden acumular las claves y los valores en una matriz de estado recurrente de dimensiones fijas $d_h \times d_v$.
 
 <!--en:535cd64b-->
-Ambos métodos calculan una función distinta de la atención softmax densa. En esta sección analizamos cómo las ventanas deslizantes limitan el alcance en un solo salto y permiten omitir bloques enteros gracias a la dispersidad por bloques (en inglés, tile sparsity). Deducimos las formas paralela, recurrente y por bloques de la atención lineal. También mostramos por qué, con los mapas de características de la factorización, el cambio de temperatura no permite concentrar los pesos como en la función softmax.
+Ambos métodos calculan una función distinta de la atención softmax densa. En esta sección analizamos cómo las ventanas deslizantes limitan el alcance en un solo salto y permiten omitir bloques enteros gracias a la dispersidad por bloques (tile sparsity). Deducimos las formas paralela, recurrente y por bloques de la atención lineal. También mostramos por qué, con los mapas de características de la factorización, el cambio de temperatura no permite concentrar los pesos como en la función softmax.
 
 <!--en:bb9568e1-->
 ## Atención con ventana deslizante
@@ -29,7 +29,7 @@ En la *atención con ventana deslizante* causal de anchura $w$, la consulta $i$ 
 ### Crecimiento del campo receptivo con la profundidad
 
 <!--en:32100ae2-->
-Al apilar convoluciones, el campo receptivo (en inglés, receptive field) crece con la profundidad (véase el :numref:`chap_cnn`). De igual modo, al apilar $L$ capas con ventana deslizante de anchura $w$, cada capa amplía el alcance hasta $w - 1$ posiciones anteriores. Así obtenemos un campo receptivo teórico de
+Al apilar convoluciones, el campo receptivo (receptive field) crece con la profundidad (véase el :numref:`chap_cnn`). De igual modo, al apilar $L$ capas con ventana deslizante de anchura $w$, cada capa amplía el alcance hasta $w - 1$ posiciones anteriores. Así obtenemos un campo receptivo teórico de
 
 <!--en:1878f4e7-->
 tokens. Por ejemplo, Mistral 7B v0.1 :cite:`Jiang.Sablayrolles.Mensch.ea.2023` usó ventanas de anchura $w = 4{,}096$ en $L = 32$ capas, con un alcance teórico de hasta $131{,}041$ tokens. Sin embargo, el alcance teórico difiere de la recuperación directa. La autoatención completa conecta dos tokens cualesquiera en un solo salto, mientras que una pila de capas con ventana necesita $\lceil \Delta / (w - 1) \rceil$ saltos sucesivos entre capas para transmitir un dato a una distancia $\Delta$. Además, la contribución de ese dato se atenúa en cada salto. La :numref:`fig_window-receptive-field` muestra el caso más pequeño. Si en cada ventana se calcula la media con pesos uniformes ($w = 4$, $L = 4$), un token situado en el límite, a distancia $\Delta = 12$, llega a la salida por un único camino de cuatro saltos con peso $(1/4)^4 = 1/256$, frente a $1/13$ en una sola capa global.
@@ -99,11 +99,11 @@ lo que evita formar la matriz de $n \times n$ dada por $\phi(\mathbf{Q})\phi(\ma
 
 <!--en:ca86aed8-->
 Como en el trabajo de :citet:`Katharopoulos.Vyas.Pappas.ea.2020`, elegimos $\phi(x) =
-\mathrm{elu}(x) + 1 > 0$ y aplicamos esta función elemento a elemento. Sumamos una pequeña constante $\epsilon = 10^{-6}$ al denominador para evitar el subdesbordamiento (en inglés, underflow) en float32. Las sumas acumuladas (en inglés, prefix sums) $(\mathbf{S}_t,
+\mathrm{elu}(x) + 1 > 0$ y aplicamos esta función elemento a elemento. Sumamos una pequeña constante $\epsilon = 10^{-6}$ al denominador para evitar el subdesbordamiento (underflow) en float32. Las sumas acumuladas (prefix sums) $(\mathbf{S}_t,
 \mathbf{z}_t)$ satisfacen la recurrencia lineal
 
 <!--en:715e1249-->
-que convierte la atención causal en una red neuronal recurrente (en inglés, recurrent neural network, RNN). Su estado oculto incluye una matriz de memoria asociativa de $d_h \times d_v$ que se actualiza mediante productos exteriores (en inglés, outer products). Se trata de un *programador de pesos rápidos* (en inglés, fast weight programmer) :cite:`Schlag.Irie.Schmidhuber.2021`. Podemos evaluar la :eqref:`eq_linear-attn` en paralelo mediante sumas acumuladas (`cumsum`) o de forma recurrente, paso a paso, en cuyo caso se usa $O(d_h d_v)$ de memoria:
+que convierte la atención causal en una red neuronal recurrente (recurrent neural network, RNN). Su estado oculto incluye una matriz de memoria asociativa de $d_h \times d_v$ que se actualiza mediante productos exteriores (outer products). Se trata de un *programador de pesos rápidos* (fast weight programmer) :cite:`Schlag.Irie.Schmidhuber.2021`. Podemos evaluar la :eqref:`eq_linear-attn` en paralelo mediante sumas acumuladas (`cumsum`) o de forma recurrente, paso a paso, en cuyo caso se usa $O(d_h d_v)$ de memoria:
 
 <!--en:5dbd7fcc-->
 ### Cálculo por bloques

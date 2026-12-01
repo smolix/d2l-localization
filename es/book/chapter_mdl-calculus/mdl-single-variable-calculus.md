@@ -8,7 +8,7 @@ Todos los modelos de la parte de Fundamentos se entrenaron mediante descenso de 
 Un solo peso basta para ver qué forma tiene la respuesta. Consideremos un ejemplo de entrenamiento, un peso escalar $w$ y la pérdida logística $\ell(w)=\log(1+e^{-w})$. En $w=0$, la pérdida es $0.693147$ y su pendiente es $-\tfrac12$. Si desplazamos el peso a $w=0.1$, una recta que pase por $w=0$ con esa pendiente predice una pérdida de $0.693147-0.05=0.643147$. La pérdida real es $0.644397$, por lo que la predicción lineal solo se desvía en $0.00125$. Lo notable es que esa pequeña diferencia tiene una estructura sencilla: hasta los dígitos mostrados, es igual a $\tfrac12\cdot\tfrac14\cdot0.1^2$, donde el factor $\tfrac14$ mide con qué intensidad se curva la gráfica de $\ell$ en $w=0$. La pendiente genera la predicción, y la curvatura indica con qué rapidez se desvía esa predicción a medida que crece el paso. Deduciremos ambas constantes en breve, en cuanto dispongamos de las reglas de derivación.
 
 <!--en:388165f1-->
-En esta sección desarrollamos el modelo lineal local a partir de la primera derivada y lo extendemos, mediante la segunda derivada, a una parábola que también capta la curvatura. Tres resultados articulan el desarrollo: el teorema del valor medio, que conecta las pendientes puntuales con los cambios en intervalos; el resto de Lagrange, que acota el error tanto de la recta como de la parábola; y el lema de descenso, que convierte una cota sobre la curvatura en un tamaño de paso seguro y garantizado para el descenso de gradiente. También veremos el método de Newton y el vértice de $\mathrm{ReLU}$, donde no existe recta tangente pero la retropropagación (en inglés, backpropagation) debe devolver un número de todos modos. Aquí estudiamos todas estas ideas en una variable; su teoría de optimización multivariable corresponde al :numref:`chap_mdl-optimization`.
+En esta sección desarrollamos el modelo lineal local a partir de la primera derivada y lo extendemos, mediante la segunda derivada, a una parábola que también capta la curvatura. Tres resultados articulan el desarrollo: el teorema del valor medio, que conecta las pendientes puntuales con los cambios en intervalos; el resto de Lagrange, que acota el error tanto de la recta como de la parábola; y el lema de descenso, que convierte una cota sobre la curvatura en un tamaño de paso seguro y garantizado para el descenso de gradiente. También veremos el método de Newton y el vértice de $\mathrm{ReLU}$, donde no existe recta tangente pero la retropropagación (backpropagation) debe devolver un número de todos modos. Aquí estudiamos todas estas ideas en una variable; su teoría de optimización multivariable corresponde al :numref:`chap_mdl-optimization`.
 
 <!--en:983f1702-->
 Anteriormente, la :numref:`sec_calculus` introdujo la derivada, enumeró las reglas de derivación y utilizó la diferenciación automática como herramienta práctica. Aquí repasamos brevemente esas reglas y nos centramos en las demostraciones, la intuición geométrica y las cotas de error. Si ya domina las reglas de derivación, puede pasar directamente a la :numref:`sec_mdl-mvt`. Una variable es el punto de partida natural porque toda pérdida multivariable la contiene: al mantener fijos todos los pesos de $\ell(w_1,\ldots,w_n)$ salvo $w_i$ se obtiene un corte unidimensional, y el cálculo de una variable es el estudio de tales cortes.
@@ -506,7 +506,7 @@ para algún $\xi_t$ entre $x_t$ y $x^\star$, siempre que $f$ sea tres veces dife
 Esa precisión de «suficientemente cercano» es esencial, incluso para una función estrictamente convexa. Consideremos $f(x)=x\arctan x-\tfrac12\log(1+x^2)$, que tiene $f'(x)=\arctan x$ y $f''(x)=1/(1+x^2)>0$, de modo que es estrictamente convexa con un único mínimo global en $0$. Al partir de $x_0=1.4$, el segundo bucle anterior imprime $-1.41, 1.45, -1.55, 1.85, -2.89, 8.71$: el método de Newton diverge de forma descontrolada. Si partimos un poco más cerca, en $x_0=1.3$, converge con suavidad ($-1.16$, $0.86$, $-0.37$, $0.03$, …), con el umbral entre convergencia y divergencia situado cerca de $x_0\approx1.39$.
 
 <!--en:bc982c8c-->
-La parábola local explica qué salió mal. Lejos del origen, la curvatura $1/(1+x^2)$ se vuelve diminuta, de modo que la parábola aproximante $q$ es casi plana y sitúa su minimizador mucho más allá de $x^\star$. La solución habitual consiste en acortar el paso mediante un factor elegido para asegurar que $f$ realmente disminuya, una técnica llamada *amortiguamiento* (en inglés, damping). Desarrollamos los pasos de Newton amortiguados y examinamos el costo de calcularlos en dimensiones altas en la :numref:`subsec_mdl-why-not-newton`.
+La parábola local explica qué salió mal. Lejos del origen, la curvatura $1/(1+x^2)$ se vuelve diminuta, de modo que la parábola aproximante $q$ es casi plana y sitúa su minimizador mucho más allá de $x^\star$. La solución habitual consiste en acortar el paso mediante un factor elegido para asegurar que $f$ realmente disminuya, una técnica llamada *amortiguamiento* (damping). Desarrollamos los pasos de Newton amortiguados y examinamos el costo de calcularlos en dimensiones altas en la :numref:`subsec_mdl-why-not-newton`.
 
 <!--en:355856d9-->
 ## Puntos no diferenciables
@@ -614,7 +614,7 @@ su tamaño de paso en lugar de garantizar un avance en cada paso
 
 <!--en:b48aa6cb-->
 Cada punto anguloso de una red neuronal proviene de un bloque convexo simple
-como $|x|$, $\mathrm{ReLU}$ o la pérdida de bisagra (en inglés, hinge loss). En
+como $|x|$, $\mathrm{ReLU}$ o la pérdida de bisagra (hinge loss). En
 ese punto, la diferenciación automática elige un elemento fijo del
 subdiferencial de ese bloque (por ejemplo, $\mathrm{ReLU}'(0)=0$) y lo propaga
 a través de la composición circundante mediante la regla de la cadena. Por
@@ -646,7 +646,7 @@ cifras de la fe de erratas de 2023 de los autores (la versión revisada del
 artículo en arXiv), que corrige un error en los experimentos publicados e
 invierte algunas de sus conclusiones. La retropropagación con
 $\mathrm{ReLU}'(0)=0$ y con $\mathrm{ReLU}'(0)=1$ produjo gradientes distintos
-en al menos un minilote (en inglés, minibatch) para todas las inicializaciones
+en al menos un minilote (minibatch) para todas las inicializaciones
 en precisión de 16 bits, para algo menos de la mitad de las inicializaciones en
 precisión de 32 bits y para ninguna en precisión de 64 bits.
 
@@ -659,7 +659,7 @@ En los experimentos corregidos, cualquier elección de $\mathrm{ReLU}'(0)$ en
 $[0,1]$ produce una pérdida de entrenamiento y una exactitud en prueba
 prácticamente idénticas; el entrenamiento solo se degrada con elecciones
 extremas como $\mathrm{ReLU}'(0)=10^4$, e incluso estas quedan controladas por
-la normalización por lotes (en inglés, batch normalization) y por Adam. La
+la normalización por lotes (batch normalization) y por Adam. La
 convención es, por tanto, una fuente real de pequeñas diferencias numéricas
 entre ejecuciones, pero inofensiva. El ejercicio
 :exref:`ex_mdl-single-variable-calculus-chained-subgradients` examina este

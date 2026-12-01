@@ -5,7 +5,7 @@
 En la :numref:`sec_multi_gpu`, el bucle de paralelismo de datos que escribimos a mano ralentizó LeNet con dos GPU. Un solo hilo de Python enviaba los kernels primero a una GPU y luego a la otra. Además, la operación allreduce esperaba hasta el final de la pasada hacia atrás, aunque los gradientes de las últimas capas ya estaban listos mucho antes.
 
 <!--en:b84b4541-->
-Las herramientas de paralelismo de datos en producción eliminan ambos cuellos de botella. Ejecutan un proceso en el sistema anfitrión por GPU o compilan un único programa que se reparte entre todas las GPU. Además, reúnen los gradientes en *grupos* (en inglés, buckets). El allreduce de cada grupo empieza en cuanto este se llena durante la pasada hacia atrás. Para medir cuánto tiempo de intercambio de gradientes se puede ocultar al solaparlo con el cálculo de la pasada hacia atrás, pasamos de LeNet a ResNet-18 con imágenes de Fashion-MNIST de $64 \times 64$. Cada imagen requiere 2200 millones de operaciones de multiplicación y suma. El entrenamiento requiere unas 300 operaciones de punto flotante por cada byte de los 45 MB de gradientes. Cada paso de 256 imágenes mantiene ocupada una RTX 4090 durante unos 100 ms. Verificamos el resultado del cálculo en paralelo con una comprobación con un solo paso. Después medimos el escalado débil y el escalado fuerte con una, dos y cuatro GPU y comparamos los resultados con las predicciones del modelo de costo.
+Las herramientas de paralelismo de datos en producción eliminan ambos cuellos de botella. Ejecutan un proceso en el sistema anfitrión por GPU o compilan un único programa que se reparte entre todas las GPU. Además, reúnen los gradientes en *grupos* (buckets). El allreduce de cada grupo empieza en cuanto este se llena durante la pasada hacia atrás. Para medir cuánto tiempo de intercambio de gradientes se puede ocultar al solaparlo con el cálculo de la pasada hacia atrás, pasamos de LeNet a ResNet-18 con imágenes de Fashion-MNIST de $64 \times 64$. Cada imagen requiere 2200 millones de operaciones de multiplicación y suma. El entrenamiento requiere unas 300 operaciones de punto flotante por cada byte de los 45 MB de gradientes. Cada paso de 256 imágenes mantiene ocupada una RTX 4090 durante unos 100 ms. Verificamos el resultado del cálculo en paralelo con una comprobación con un solo paso. Después medimos el escalado débil y el escalado fuerte con una, dos y cuatro GPU y comparamos los resultados con las predicciones del modelo de costo.
 
 <!--en:607aceb6-->
 ## Paralelismo de datos en producción
@@ -14,10 +14,10 @@ Las herramientas de paralelismo de datos en producción eliminan ambos cuellos d
 ### Modelo de ejecución
 
 <!--en:ea6097a1-->
-Todo framework moderno controla $k$ GPU con uno de estos dos diseños de *un solo programa con múltiples datos* (en inglés, single program, multiple data, SPMD):
+Todo framework moderno controla $k$ GPU con uno de estos dos diseños de *un solo programa con múltiples datos* (single program, multiple data, SPMD):
 
 <!--en:88ca6568-->
-1. **Multiproceso ($k$ copias + biblioteca de operaciones colectivas):** Un programa lanzador inicia $k$ procesos independientes de Python, uno por GPU. Cada proceso tiene su propio *rango* (en inglés, rank) en $\{0, \ldots, k-1\}$ y su propio hilo de CPU. Los procesos sincronizan los gradientes mediante NCCL. En cada proceso se puede ejecutar cualquier código de Python.
+1. **Multiproceso ($k$ copias + biblioteca de operaciones colectivas):** Un programa lanzador inicia $k$ procesos independientes de Python, uno por GPU. Cada proceso tiene su propio *rango* (rank) en $\{0, \ldots, k-1\}$ y su propio hilo de CPU. Los procesos sincronizan los gradientes mediante NCCL. En cada proceso se puede ejecutar cualquier código de Python.
 
 <!--en:491cd6bd-->
 2. **Programa único particionado por el compilador:** Se escribe un paso para un solo dispositivo y se indica mediante anotaciones cómo se reparten las entradas en una malla de dispositivos. El compilador divide el cálculo e inserta y programa automáticamente las operaciones colectivas :cite:`Xu.Lee.Chen.ea.2021`.
@@ -65,13 +65,13 @@ Definimos ahora el paso de entrenamiento con paralelismo de datos para imágenes
 `TRAIN_DDP` encapsula `resnet18` en `DDP` y mide el tiempo de ejecución de `train_step` en los distintos procesos. También permite usar `model.no_sync()` y obtener el perfil de rendimiento de los kernels.
 
 <!--en:45b09c1b-->
-`setup` replica el modelo y el conjunto de datos en la malla `'data'`. Con compilación justo a tiempo, `train_step` ejecuta una actualización por descenso de gradiente estocástico (en inglés, stochastic gradient descent, SGD) sobre los índices `idx` del minilote (en inglés, minibatch), repartidos entre las GPU.
+`setup` replica el modelo y el conjunto de datos en la malla `'data'`. Con compilación justo a tiempo, `train_step` ejecuta una actualización por descenso de gradiente estocástico (stochastic gradient descent, SGD) sobre los índices `idx` del minilote (minibatch), repartidos entre las GPU.
 
 <!--en:6b9ff784-->
 ### Comprobación con un solo paso
 
 <!--en:9588c6d3-->
-A diferencia de LeNet, ResNet-18 usa normalización por lotes (en inglés, batch normalization) (:numref:`sec_batch_norm`). Esta operación normaliza cada canal con la media y la varianza de ese canal en el minilote. Al repartir un minilote de 256 ejemplos entre dos GPU, ¿usa cada GPU las estadísticas de sus propios 128 ejemplos, como al acumular gradientes de dos microlotes de 128 ejemplos en una sola GPU? ¿O sincronizan las dos GPU las estadísticas globales de los 256 ejemplos? Comparemos la actualización en dos GPU con ambas referencias de una sola GPU.
+A diferencia de LeNet, ResNet-18 usa normalización por lotes (batch normalization) (:numref:`sec_batch_norm`). Esta operación normaliza cada canal con la media y la varianza de ese canal en el minilote. Al repartir un minilote de 256 ejemplos entre dos GPU, ¿usa cada GPU las estadísticas de sus propios 128 ejemplos, como al acumular gradientes de dos microlotes de 128 ejemplos en una sola GPU? ¿O sincronizan las dos GPU las estadísticas globales de los 256 ejemplos? Comparemos la actualización en dos GPU con ambas referencias de una sola GPU.
 
 <!--en:3f4081f7-->
 De forma predeterminada, DDP de PyTorch normaliza el fragmento de cada GPU con las estadísticas de ese fragmento. La actualización difiere en unos $10^{-7}$ de la que se obtiene al acumular los gradientes de las dos mitades. La diferencia respecto a la actualización con estadísticas del lote completo es de varios puntos porcentuales de la magnitud de la actualización. La conversión a `nn.SyncBatchNorm` sincroniza las estadísticas globales a costa de operaciones colectivas adicionales (véase :exref:`ex_mgp-syncbn`).

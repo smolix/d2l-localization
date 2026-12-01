@@ -4,8 +4,7 @@
 <!--en:68dc6425-->
 El entrenamiento de una red neuronal casi nunca utiliza el gradiente exacto de
 su pérdida. En lugar de recorrer todo el conjunto de datos en cada
-actualización, cada paso calcula el gradiente sobre un minilote (en inglés,
-minibatch) aleatorio de unos pocos cientos de ejemplos. En todas las secciones
+actualización, cada paso calcula el gradiente sobre un minilote (minibatch) aleatorio de unos pocos cientos de ejemplos. En todas las secciones
 anteriores supusimos gradientes exactos, donde la curvatura determina el número
 de pasos y la convexidad convierte cualquier punto estacionario en un
 minimizador global. Un gradiente de minilote apunta en promedio en la dirección
@@ -62,7 +61,7 @@ capítulo, $\tfrac12(x_1^2 + 1000\,x_2^2)$, cuyas curvaturas difieren en un
 factor de $1000$, el paso fijo óptimo requiere alrededor de $7{,}000$
 iteraciones para reducir el error un millón de veces
 (:numref:`sec_mdl-gradient-based-optimization`). El **descenso de gradiente
-estocástico** (en inglés, stochastic gradient descent, SGD) evita este costo al
+estocástico** (stochastic gradient descent, SGD) evita este costo al
 sustituir el promedio completo por el promedio sobre un **minilote** aleatorio
 $\mathcal{B}$ de $b$ índices,
 
@@ -124,8 +123,7 @@ veces más ejemplos por paso. Mientras tanto, la señal del gradiente verdadero
 tiene norma al cuadrado $\|\nabla f\|^2$ con independencia del tamaño del lote.
 La señal y el ruido alcanzan la misma potencia en el tamaño del lote
 $b_{\textrm{noise}} = \operatorname{tr}\boldsymbol{\Sigma}/\|\nabla f\|^2$, que
-en el texto principal se denomina *escala del ruido del gradiente* (en inglés,
-gradient-noise scale) (:numref:`sec_batch_size`); en el ejercicio
+en el texto principal se denomina *escala del ruido del gradiente* (gradient-noise scale) (:numref:`sec_batch_size`); en el ejercicio
 :exref:`ex_mdl-gradient-based-optimization-use-eqref-eq-mdl` se deduce su
 versión ponderada por la curvatura.
 
@@ -464,8 +462,7 @@ formas sobre el mismo presupuesto $K$, ilustradas en la
 :numref:`fig_mdl-opt-schedule-zoo`: un paso constante $\eta_0$; la programación
 $1/k$ dada por $c/(k + k_0)$ con $c = \eta_0 k_0$ para que también parta de
 $\eta_0$; el **decaimiento cosenoidal** :cite:`Loshchilov.Hutter.2016`; y la
-programación de **calentamiento-estable-decaimiento** (en inglés,
-warmup-stable-decay, WSD) :cite:`Hu.Tu.Han.ea.2024`, que mantiene $\eta_0$
+programación de **calentamiento-estable-decaimiento** (warmup-stable-decay, WSD) :cite:`Hu.Tu.Han.ea.2024`, que mantiene $\eta_0$
 constante durante el primer $80\%$ del presupuesto y después decae linealmente
 hasta cero:
 
@@ -473,7 +470,7 @@ hasta cero:
 Tanto el decaimiento cosenoidal como WSD empiezan en $\eta_0$ y terminan en
 cero, pero el cosenoidal decae de forma continua durante toda la ejecución,
 mientras que WSD aplaza todo el decaimiento hasta el último quinto. Omitimos la
-breve rampa inicial de calentamiento (en inglés, warmup; analizada en la
+breve rampa inicial de calentamiento (warmup; analizada en la
 :numref:`subsec_mdl-schedules-warmup`) porque el modelo cuadrático ya es
 estable en $\eta_0$ desde el paso cero. WSD resulta popular en el
 preentrenamiento a gran escala por un motivo operativo: cualquier checkpoint de
@@ -545,7 +542,7 @@ Tomamos ahora la esperanza condicional dado $\mathbf{x}_k$. Si escribimos $\math
 Al sumar sobre $k = 0, \ldots, K-1$, las distancias forman una suma telescópica y, como $r_0 - r_K \le r_0 \le D^2$, resulta $2\eta \sum_{k<K} \mathbb{E}[f(\mathbf{x}_k) - f^\star] \le D^2 + K\eta^2 G^2$. Al dividir entre $2\eta K$ y aplicar la desigualdad de Jensen a la función convexa $f$, $f(\bar{\mathbf{x}}_K) \le \frac1K \sum_{k<K} f(\mathbf{x}_k)$, se obtiene la :eqref:`eq_mdl-opt-convex-averaged`. Ambos términos coinciden en $\eta = D/(G\sqrt{K})$, donde cada uno vale $DG/(2\sqrt{K})$. $\blacksquare$
 
 <!--en:fb34963d-->
-El significado de los dos términos es transparente: $D^2/(2\eta K)$ es el costo transitorio de recorrer una distancia $D$ en $K$ pasos de tamaño $\eta$, mientras que $\eta G^2/2$ es la pérdida mínima debida al ruido inyectada en cada paso. Cabe destacar que la demostración no exige ninguna suavidad, por lo que la cota vale incluso para pérdidas no suaves con vértices, como la pérdida de bisagra (en inglés, hinge loss). Multiplicar el presupuesto por $100$ reduce tanto el tamaño de paso óptimo como el error garantizado en un factor de $10$. Esta tasa de $O(1/\sqrt{K})$ es inmejorable en el peor caso: sobre la clase de problemas de la proposición, ningún algoritmo que solo observe gradientes estocásticos insesgados con $\mathbb{E}\|\mathbf{g}\|^2 \le G^2$ puede garantizar una cota mejor que un múltiplo constante de $DG/\sqrt{K}$ :cite:`Nemirovski.Yudin.1983`.
+El significado de los dos términos es transparente: $D^2/(2\eta K)$ es el costo transitorio de recorrer una distancia $D$ en $K$ pasos de tamaño $\eta$, mientras que $\eta G^2/2$ es la pérdida mínima debida al ruido inyectada en cada paso. Cabe destacar que la demostración no exige ninguna suavidad, por lo que la cota vale incluso para pérdidas no suaves con vértices, como la pérdida de bisagra (hinge loss). Multiplicar el presupuesto por $100$ reduce tanto el tamaño de paso óptimo como el error garantizado en un factor de $10$. Esta tasa de $O(1/\sqrt{K})$ es inmejorable en el peor caso: sobre la clase de problemas de la proposición, ningún algoritmo que solo observe gradientes estocásticos insesgados con $\mathbb{E}\|\mathbf{g}\|^2 \le G^2$ puede garantizar una cota mejor que un múltiplo constante de $DG/\sqrt{K}$ :cite:`Nemirovski.Yudin.1983`.
 
 <!--en:3cdda828-->
 Añadir convexidad fuerte cambia drásticamente el escalado. En nuestra función cuadrática escalar, el paso constante óptimo para un presupuesto $K$ alcanza $e_K = \Theta(\log K / K)$, porque la convexidad fuerte reduce el término transitorio de forma geométrica como $\rho^{2K}$ en lugar de algebraica como $1/(\eta K)$.
@@ -617,7 +614,7 @@ Reducir gradualmente el tamaño de paso elimina el error mínimo debido al ruido
 Un régimen importante no necesita remedio alguno. Si un modelo interpola el conjunto de entrenamiento (es decir, ajusta cada ejemplo con pérdida cero), entonces todo $\nabla f_i(\mathbf{x}^\star)$ se anula en el minimizador, y el SGD con tamaño de paso constante sobre un objetivo fuertemente convexo converge linealmente sin error mínimo debido al ruido (ejercicio :exref:`ex_mdl-stochastic-gradient-methods-interpolation`). Las redes neuronales grandes suelen interpolar sus conjuntos de entrenamiento, lo que ayuda a explicar por qué el SGD con tamaño de paso constante rinde mucho mejor en ellas de lo que predice el error mínimo debido al ruido aditivo.
 
 <!--en:ed1bdd42-->
-Cuando los gradientes de las componentes no se anulan en $\mathbf{x}^\star$, debemos cancelar su varianza directamente. Un truco estándar de Monte Carlo logra esto: al estimador ruidoso $\nabla f_i(\mathbf{x})$ le restamos una variable aleatoria correlacionada cuya media exacta conocemos, y luego volvemos a sumar esa media. Una corrección de este tipo se denomina **variable de control** (en inglés, control variate); volveremos a encontrarla en el nivel de referencia de los gradientes de política (:numref:`sec_baselines`). En una suma finita, una variable de control natural es el gradiente $\nabla f_i(\tilde{\mathbf{x}})$ del mismo ejemplo evaluado en una instantánea guardada $\tilde{\mathbf{x}}$, cuyo promedio sobre todos los $i$ es el gradiente completo $\nabla f(\tilde{\mathbf{x}})$, calculado una vez por pasada sobre el conjunto de datos. Esto produce el estimador **SVRG** (gradiente estocástico con reducción de varianza; en inglés, stochastic variance-reduced gradient) :cite:`Johnson.Zhang.2013`,
+Cuando los gradientes de las componentes no se anulan en $\mathbf{x}^\star$, debemos cancelar su varianza directamente. Un truco estándar de Monte Carlo logra esto: al estimador ruidoso $\nabla f_i(\mathbf{x})$ le restamos una variable aleatoria correlacionada cuya media exacta conocemos, y luego volvemos a sumar esa media. Una corrección de este tipo se denomina **variable de control** (control variate); volveremos a encontrarla en el nivel de referencia de los gradientes de política (:numref:`sec_baselines`). En una suma finita, una variable de control natural es el gradiente $\nabla f_i(\tilde{\mathbf{x}})$ del mismo ejemplo evaluado en una instantánea guardada $\tilde{\mathbf{x}}$, cuyo promedio sobre todos los $i$ es el gradiente completo $\nabla f(\tilde{\mathbf{x}})$, calculado una vez por pasada sobre el conjunto de datos. Esto produce el estimador **SVRG** (gradiente estocástico con reducción de varianza; stochastic variance-reduced gradient) :cite:`Johnson.Zhang.2013`,
 
 <!--en:006d52a0-->
 En palabras, SVRG parte del gradiente completo exacto en la instantánea y lo ajusta según cuánto haya cambiado el gradiente de un solo ejemplo entre $\tilde{\mathbf{x}}$ y $\mathbf{x}$. Para un índice $i$ extraído de manera uniforme, el estimador sigue siendo insesgado,

@@ -2,7 +2,7 @@
 # Lineare Rekurrenzen und parallele Scans
 
 <!--en:4ac014eb-->
-Die Netze mit Gattern (engl. gates) aus :numref:`sec_lstm` können Informationen über Hunderte von Schritten bewahren. Dennoch verarbeiten sie eine Sequenz Token für Token, weil die Gatter und der Kandidat für den neuen Zustand in jedem Schritt vom vorherigen Zustand $\mathbf{h}_{t-1}$ abhängen. Bei einer Sequenz von $4{,}096$ Token führt eine GRU $4{,}096$ Aktualisierungen nacheinander aus. Dadurch bleibt ein Großteil der GPU beim Training ungenutzt. Ein Transformer verarbeitet dagegen alle Positionen parallel mit großen Matrizenmultiplikationen. Kann ein rekurrentes Netz bei der autoregressiven Generierung weiterhin mit $O(1)$ Speicher für den Zustand auskommen und beim Training alle Positionen parallel verarbeiten?
+Die Netze mit Gattern (gates) aus :numref:`sec_lstm` können Informationen über Hunderte von Schritten bewahren. Dennoch verarbeiten sie eine Sequenz Token für Token, weil die Gatter und der Kandidat für den neuen Zustand in jedem Schritt vom vorherigen Zustand $\mathbf{h}_{t-1}$ abhängen. Bei einer Sequenz von $4{,}096$ Token führt eine GRU $4{,}096$ Aktualisierungen nacheinander aus. Dadurch bleibt ein Großteil der GPU beim Training ungenutzt. Ein Transformer verarbeitet dagegen alle Positionen parallel mit großen Matrizenmultiplikationen. Kann ein rekurrentes Netz bei der autoregressiven Generierung weiterhin mit $O(1)$ Speicher für den Zustand auskommen und beim Training alle Positionen parallel verarbeiten?
 
 <!--en:67051a91-->
 Ja, sobald die Gatter und der Kandidat nur von der aktuellen Eingabe $\mathbf{x}_t$ abhängen. Dann ist die Rekurrenz *linear* (genauer gesagt *affin*) in $\mathbf{h}_{t-1}$. Affine Aktualisierungen lassen sich wie bei der Berechnung von Präfixsummen assoziativ verknüpfen :cite:`Hillis.Steele.1986`. Damit lassen sich alle $T$ Zustände in $\lceil \log_2 T \rceil$ parallelen Runden berechnen. Wir beginnen mit einem skalaren Abklingfaktor und leiten die minimale GRU (`MinGRU`) von :citet:`Feng.Tung.Ahmed.ea.2024` her. Anschließend implementieren wir den parallelen assoziativen Scan und werten `MinGRU` auf WikiText-103 auf Byte-Ebene aus. Für Sequenzen mit bis zu $16{,}384$ Token vergleichen wir, wie die Laufzeiten des Scans, der sequenziellen GRU und der kausalen Attention mit der Länge wachsen.
@@ -26,7 +26,7 @@ Jeder Zustand $h_t$ ist eine exponentiell gewichtete gleitende Summe der bisheri
 ### Eingabeabhängiges Abklingen
 
 <!--en:3f17df55-->
-Verallgemeinern wir den Zustand zu einem Vektor $\mathbf{h}_t \in \mathbb{R}^d$ mit eingabeabhängigen Abklingfaktoren $\mathbf{a}_t \in (0, 1)^d$ für die einzelnen Komponenten und einem *Schreibvektor* (engl. write vector) $\mathbf{b}_t \in \mathbb{R}^d$. Das ergibt die affine Rekurrenz:
+Verallgemeinern wir den Zustand zu einem Vektor $\mathbf{h}_t \in \mathbb{R}^d$ mit eingabeabhängigen Abklingfaktoren $\mathbf{a}_t \in (0, 1)^d$ für die einzelnen Komponenten und einem *Schreibvektor* (write vector) $\mathbf{b}_t \in \mathbb{R}^d$. Das ergibt die affine Rekurrenz:
 
 <!--en:46afd3b3-->
 Entwickeln wir :eqref:`eq_affine_recurrence` durch wiederholtes Einsetzen, so tritt an die Stelle der Potenz $a^{t-s}$ das kumulative Produkt der dazwischenliegenden Abklingfaktoren:

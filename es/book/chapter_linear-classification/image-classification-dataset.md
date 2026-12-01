@@ -14,7 +14,7 @@ Para entrenar y poner a prueba la regresión softmax, necesitamos un benchmark d
 Fashion-MNIST contiene $6{,}000$ imágenes de entrenamiento y $1{,}000$ de prueba por cada una de sus $10$ categorías de artículos de vestir ($60{,}000$ y $10{,}000$ en total, respectivamente). Los valores de los píxeles se almacenan como enteros de 8 bits sin signo en el intervalo $[0, 255]$ ($0$ corresponde al fondo oscuro). De acuerdo con el diseño orientado a objetos de la :numref:`sec_oo-design`, `FashionMNIST` hereda de `d2l.DataModule` y acepta `batch_size` y una tupla opcional `resize` que especifica las dimensiones espaciales (por defecto, $(28, 28)$):
 
 <!--en:87d23308-->
-`torchvision.datasets.FashionMNIST` descarga el conjunto de datos y conserva todas las imágenes de una partición en un único tensor de tipo `uint8`. El cargador de datos (en inglés, data loader) que definimos más adelante lee este tensor y convierte un minilote (en inglés, minibatch) completo a la vez. El pipeline `transforms.Compose` cambia el tamaño de una imagen y reescala las intensidades de sus píxeles para obtener un tensor de tipo float32 con valores en $[0, 1]$. Este pipeline se aplica cada vez que accedemos directamente al conjunto de datos por índice, como en `data.train[i]`, o pasamos `data.train` a un cargador propio.
+`torchvision.datasets.FashionMNIST` descarga el conjunto de datos y conserva todas las imágenes de una partición en un único tensor de tipo `uint8`. El cargador de datos (data loader) que definimos más adelante lee este tensor y convierte un minilote (minibatch) completo a la vez. El pipeline `transforms.Compose` cambia el tamaño de una imagen y reescala las intensidades de sus píxeles para obtener un tensor de tipo float32 con valores en $[0, 1]$. Este pipeline se aplica cada vez que accedemos directamente al conjunto de datos por índice, como en `data.train[i]`, o pasamos `data.train` a un cargador propio.
 
 <!--en:ec960caa-->
 La herramienta integrada de Gluon para Fashion-MNIST usa una partición de entrenamiento y otra de prueba que difieren de las oficiales. Por eso, `FashionMNIST.read` descarga y lee directamente los archivos binarios IDX oficiales comprimidos con gzip. Al leerlos, omite la cabecera de 16 bytes de las imágenes y la de 8 bytes de las etiquetas. A continuación, `to_dataset` reescala los valores de los píxeles al intervalo $[0, 1]$ y los expresa en float32.
@@ -32,7 +32,7 @@ Como Fashion-MNIST solo incluye dos particiones, usamos la de prueba, de $10{,}0
 ## Lectura de minilotes
 
 <!--en:246f68c9-->
-Consideremos un minilote de tamaño $n$ en el que cada imagen tiene $c$ canales ($c = 1$ para imágenes en escala de grises y $c = 3$ para imágenes en color RGB), altura $h$ y anchura $w$. Según el framework de aprendizaje profundo, el eje de canales se sitúa antes o después de los ejes espaciales. En el formato con los *canales al principio* (en inglés, channel-first), el minilote tiene la forma $(n, c, h, w)$. En el formato con los *canales al final* (en inglés, channel-last), tiene la forma $(n, h, w, c)$.
+Consideremos un minilote de tamaño $n$ en el que cada imagen tiene $c$ canales ($c = 1$ para imágenes en escala de grises y $c = 3$ para imágenes en color RGB), altura $h$ y anchura $w$. Según el framework de aprendizaje profundo, el eje de canales se sitúa antes o después de los ejes espaciales. En el formato con los *canales al principio* (channel-first), el minilote tiene la forma $(n, c, h, w)$. En el formato con los *canales al final* (channel-last), tiene la forma $(n, h, w, c)$.
 
 <!--en:78e754d8-->
 MXNet almacena las imágenes en el formato con los canales al principio, $(n, c, h, w)$.
@@ -59,7 +59,7 @@ El método auxiliar `batchify` convierte los píxeles de cada minilote a float32
 Extraigamos un minilote `(X, y)` de `train_dataloader()` y examinemos tanto la disposición de los ejes de una imagen como las formas y los tipos de datos de los tensores del minilote completo:
 
 <!--en:e7d36e8d-->
-Al apilar los ejemplos en un minilote, añadimos un eje de lote (en inglés, batch axis) delante de los ejes de las imágenes. Las etiquetas, por su parte, forman un vector unidimensional con un elemento por imagen.
+Al apilar los ejemplos en un minilote, añadimos un eje de lote (batch axis) delante de los ejes de las imágenes. Las etiquetas, por su parte, forman un vector unidimensional con un elemento por imagen.
 
 <!--en:c4629ba6-->
 Con $64 \times 28 \times 28 \times 4 \approx 200\textrm{ KB}$ por minilote (y $\sim 190\textrm{ MB}$ para las $60{,}000$ imágenes de entrenamiento en float32), el conjunto de datos completo cabe con holgura en la RAM. Aun así, conviene acostumbrarse a medir el rendimiento del cargador de datos por separado. Para ello, cronometramos una pasada completa por `train_dataloader()` sin conectar ningún modelo. Esta medición es fundamental porque ninguna época de entrenamiento puede completarse en menos tiempo del que necesita el pipeline de datos.

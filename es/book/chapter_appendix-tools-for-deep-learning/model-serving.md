@@ -26,11 +26,11 @@ las técnicas que los hacen rápidos.
 <!--en:94a4c9ff-->
 Quien usa un asistente de chat percibe dos demoras: la espera hasta que
 aparece la primera palabra y el ritmo de las palabras siguientes. La primera
-es el **tiempo hasta el primer token** (en inglés, time to first token,
+es el **tiempo hasta el primer token** (time to first token,
 TTFT), medido desde la llegada de la solicitud. En un servidor inactivo está
 dominado por el *prefill*, que procesa todos los tokens del prompt en
 paralelo y está limitado por cómputo. La segunda es el **tiempo por token de
-salida** (en inglés, time per output token, TPOT), dominado por la
+salida** (time per output token, TPOT), dominado por la
 *decodificación*, que produce un token por secuencia y paso y está limitada
 por el ancho de banda de memoria. El throughput, es decir, los tokens por
 segundo sumados entre todos los usuarios, presenta un compromiso frente a
@@ -65,7 +65,7 @@ herramienta:
 | Máximo throughput en una flota fija de NVIDIA | throughput por GPU | TensorRT-LLM |
 
 <!--en:179436d5-->
-Un objetivo de nivel de servicio (en inglés, service level objective, SLO)
+Un objetivo de nivel de servicio (service level objective, SLO)
 fija una meta de latencia, como un TTFT inferior a 1 s. El *goodput*, es
 decir, la tasa de solicitudes completadas que además cumplieron su meta, es
 la métrica de producción. La sobrecarga puede elevar el throughput bruto
@@ -81,7 +81,7 @@ las preguntas son si el modelo cabe en memoria y con qué rapidez responde.
 Muchas herramientas de inferencia local usan **llama.cpp** y su formato de
 archivo **GGUF**, y los repositorios de la comunidad suelen publicar
 conversiones a GGUF de modelos de pesos abiertos. Por lo general, se accede
-a llama.cpp mediante un envoltorio (en inglés, wrapper):
+a llama.cpp mediante un envoltorio (wrapper):
 
 <!--en:aff32ff0-->
 * **Ollama** se apoya en llama.cpp y, en procesadores Apple Silicon, también
@@ -123,9 +123,8 @@ siga cabiendo.
 <!--en:518ac29a-->
 Un servidor compartido necesita un motor que planifique las solicitudes de
 forma conjunta. Para un servidor GPU de código abierto, **vLLM** ofrece
-procesamiento por lotes continuo (en inglés, continuous batching), gestión
-paginada de la caché KV, almacenamiento en caché de prefijos (en inglés,
-prefix caching), paralelismo de tensores, compatibilidad con modelos
+procesamiento por lotes continuo (continuous batching), gestión
+paginada de la caché KV, almacenamiento en caché de prefijos (prefix caching), paralelismo de tensores, compatibilidad con modelos
 cuantizados y un servidor compatible con OpenAI en un solo comando:
 
 <!--en:4c2eaadf-->

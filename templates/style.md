@@ -13,7 +13,9 @@ script and Latin letters, digits and inline math.
 
 ## English terms
 When to add the English term in parentheses (e.g. first use per section), and
-how to write it.
+how to write it. The gloss is the bare English, `(padding)`, with no language
+label such as "en inglés," or "engl." (ruled 2026-12-01, TRANSLATING.md
+section 7).
 
 ## Numbers and units
 Decimal separator in prose (math and code keep `0.5`), thousands separator,

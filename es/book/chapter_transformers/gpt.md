@@ -8,7 +8,7 @@ Un solo `TransformerBlock` (véase la :numref:`sec_transformer-block`) transform
 1. **Embedding de entrada:** Una tabla de embeddings de tokens $\mathbf{E} \in \mathbb{R}^{V \times d}$ asigna a cada identificador discreto de token $x_1, \dots, x_T \in \{0, \dots, V-1\}$ un vector en $\mathbb{R}^d$. Si el mecanismo de atención prescinde de los embeddings posicionales rotatorios, a esos vectores se les pueden sumar embeddings posicionales absolutos aprendidos $\mathbf{P} \in \mathbb{R}^{T_{\max} \times d}$.
 
 <!--en:d5a9b5f5-->
-2. **Normalización final y cabezal del modelo de lenguaje:** Tras las $L$ capas causales `TransformerBlock`, una capa de normalización final estabiliza el flujo residual (en inglés, residual stream) $\mathbf{H}^{(L)}$. Un cabezal lineal proyecta la representación de cada posición $t$ para obtener los logits del siguiente token $\mathbf{Z} = \textrm{Norm}(\mathbf{H}^{(L)})\mathbf{E}^\top \in \mathbb{R}^{B \times T \times V}$. La proyección de salida **comparte** sus pesos con la tabla de embeddings de entrada $\mathbf{E}$ :cite:`Press.Wolf.2017,Inan.Khosravi.Socher.2017`.
+2. **Normalización final y cabezal del modelo de lenguaje:** Tras las $L$ capas causales `TransformerBlock`, una capa de normalización final estabiliza el flujo residual (residual stream) $\mathbf{H}^{(L)}$. Un cabezal lineal proyecta la representación de cada posición $t$ para obtener los logits del siguiente token $\mathbf{Z} = \textrm{Norm}(\mathbf{H}^{(L)})\mathbf{E}^\top \in \mathbb{R}^{B \times T \times V}$. La proyección de salida **comparte** sus pesos con la tabla de embeddings de entrada $\mathbf{E}$ :cite:`Press.Wolf.2017,Inan.Khosravi.Socher.2017`.
 
 <!--en:81ff1f71-->
 ## De los bloques a un modelo de lenguaje
@@ -17,7 +17,7 @@ Un solo `TransformerBlock` (véase la :numref:`sec_transformer-block`) transform
 ![Un GPT de abajo arriba. La tabla $\mathbf{E}$ convierte los identificadores de tokens en vectores del flujo residual. Las $L$ capas causales `TransformerBlock` leen del flujo y escriben en él. Una normalización final y la tabla transpuesta $\mathbf{E}^\top$ transforman el vector de cada posición en logits para todo el vocabulario. La configuración moderna de la figura usa RoPE para rotar las consultas y las claves dentro de cada capa de atención. GPT-2, en cambio, suma vectores de posición aprendidos una sola vez, en la base de la pila.](../img/mdl-transformers-gpt-stack.svg)
 
 <!--en:b237ddab-->
-Dentro de cada bloque, `CausalAttention` fusiona las proyecciones de consultas, claves y valores. Admite la **atención de consultas agrupadas** (en inglés, grouped-query attention) cuando `num_kv_heads` $\le$ `num_heads` (véase la :numref:`sec_multihead-attention`) y permite rotar las consultas y las claves mediante **RoPE** (`rope=True`, véase la :numref:`sec_positional-information`). Además, aplica la máscara causal para que la posición $t$ solo atienda a las posiciones $s \le t$:
+Dentro de cada bloque, `CausalAttention` fusiona las proyecciones de consultas, claves y valores. Admite la **atención de consultas agrupadas** (grouped-query attention) cuando `num_kv_heads` $\le$ `num_heads` (véase la :numref:`sec_multihead-attention`) y permite rotar las consultas y las claves mediante **RoPE** (`rope=True`, véase la :numref:`sec_positional-information`). Además, aplica la máscara causal para que la posición $t$ solo atienda a las posiciones $s \le t$:
 
 <!--en:e7d6e73a-->
 La clase `GPT` apila `num_blks` módulos `TransformerBlock` configurables. Los valores predeterminados son `norm='rms'`, `act='swiglu'`, `pos='rope'` y `pre_norm=True`. También admite la configuración de GPT-2 (`norm='layer'`, `act='gelu'`, `pos='learned'`, `bias=True`). La proyección de salida comparte sus pesos con la tabla de embeddings de tokens `token_emb`:
@@ -29,7 +29,7 @@ Según el esquema de inicialización de GPT-2 :cite:`Radford.Wu.Child.ea.2019` y
 ## Entrenamiento de un GPT byte a byte con WikiText-103
 
 <!--en:9cc86c11-->
-Para que los experimentos de entrenamiento desde cero sean autónomos y evitar que el tokenizador condicione los resultados, entrenamos el modelo directamente con los bytes UTF-8 sin procesar ($V = 256$) de **WikiText-103** :cite:`Merity.Xiong.Bradbury.ea.2016`. Usamos minilotes (en inglés, mini-batches) de $B = 64$ ventanas de $T = 128$ bytes cada una ($8{,}192$ tokens por paso):
+Para que los experimentos de entrenamiento desde cero sean autónomos y evitar que el tokenizador condicione los resultados, entrenamos el modelo directamente con los bytes UTF-8 sin procesar ($V = 256$) de **WikiText-103** :cite:`Merity.Xiong.Bradbury.ea.2016`. Usamos minilotes (mini-batches) de $B = 64$ ventanas de $T = 128$ bytes cada una ($8{,}192$ tokens por paso):
 
 <!--en:814b7e8f-->
 También definimos un constructor auxiliar `gpt(...)` que crea un `GPT` recién inicializado y listo para el entrenamiento:
@@ -56,7 +56,7 @@ Al evaluar el `GPT` de 6 bloques recién inicializado ($\approx 4.79\textrm{M}$ 
 ### Receta de entrenamiento (`LMOptimizer`)
 
 <!--en:e2373fd9-->
-En el preentrenamiento moderno de modelos de lenguaje de gran tamaño (en inglés, large language models, LLM) se usa **AdamW** (véase la :numref:`sec_adam`) con los parámetros de momentum habituales $\beta_1 = 0.9, \beta_2 = 0.999$ de forma predeterminada, o con $\beta_2 = 0.95$ en entrenamientos con lotes grandes. Se aplica un **decaimiento selectivo de pesos** (en inglés, selective weight decay) con $\lambda = 0.1$ solo a las matrices 2D de proyección lineal. Quedan exentos los embeddings, los sesgos y los factores de escala 1D de la normalización. Completan la receta el **calentamiento lineal seguido de un decaimiento cosenoidal de la tasa de aprendizaje** (véase la :numref:`sec_scheduler`) y el **recorte de gradientes por norma global** ($\|\nabla \mathcal{L}\|_2 \le 1.0$):
+En el preentrenamiento moderno de modelos de lenguaje de gran tamaño (large language models, LLM) se usa **AdamW** (véase la :numref:`sec_adam`) con los parámetros de momentum habituales $\beta_1 = 0.9, \beta_2 = 0.999$ de forma predeterminada, o con $\beta_2 = 0.95$ en entrenamientos con lotes grandes. Se aplica un **decaimiento selectivo de pesos** (selective weight decay) con $\lambda = 0.1$ solo a las matrices 2D de proyección lineal. Quedan exentos los embeddings, los sesgos y los factores de escala 1D de la normalización. Completan la receta el **calentamiento lineal seguido de un decaimiento cosenoidal de la tasa de aprendizaje** (véase la :numref:`sec_scheduler`) y el **recorte de gradientes por norma global** ($\|\nabla \mathcal{L}\|_2 \le 1.0$):
 
 <!--en:eaaa29d2-->
 Al entrenar el `GPT` byte a byte de 6 bloques ($d = 256, H = 8, L = 6$, $\approx 4.8\textrm{M}$ parámetros) durante 1000 pasos ($\approx 8.2\textrm{M}$ bytes), la entropía cruzada de validación cae muy por debajo de la entropía empírica de unigramas ($3.17$ nats por byte) y de la de bigramas ($2.45$ nats por byte) del texto de Wikipedia en inglés:
@@ -101,7 +101,7 @@ En la posición $t = 0$, con un solo byte de contexto, `GPT` y `RNNLM` tienen ca
 ## Muestreo a partir del modelo
 
 <!--en:0adf0f45-->
-La generación autorregresiva (`GPT.generate`) añade un token en cada paso. El modelo procesa el prefijo actual y divide los logits $\mathbf{z}_t$ de la última posición por una **temperatura de softmax** $\tau > 0$. Si se aplica el filtro, conserva solo los **$k$ logits más altos** y fija los demás en $-\infty$ :cite:`Fan.Lewis.Dauphin.2018`. A continuación, extrae el siguiente token de la distribución $\textrm{softmax}(\mathbf{z}_t / \tau)$ (la decodificación voraz, en inglés, greedy decoding, corresponde al límite $\tau \to 0$ y se obtiene con `top_k=1`):
+La generación autorregresiva (`GPT.generate`) añade un token en cada paso. El modelo procesa el prefijo actual y divide los logits $\mathbf{z}_t$ de la última posición por una **temperatura de softmax** $\tau > 0$. Si se aplica el filtro, conserva solo los **$k$ logits más altos** y fija los demás en $-\infty$ :cite:`Fan.Lewis.Dauphin.2018`. A continuación, extrae el siguiente token de la distribución $\textrm{softmax}(\mathbf{z}_t / \tau)$ (la decodificación voraz —greedy decoding— corresponde al límite $\tau \to 0$ y se obtiene con `top_k=1`):
 
 <!--en:1411ac05-->
 Generamos por muestreo continuaciones de 120 bytes a partir de `'The history of the '` con tres configuraciones de `(temperature, top_k)`. Así vemos que reducir la temperatura y conservar solo los $k$ candidatos más probables mejora la coherencia local a costa de la diversidad:

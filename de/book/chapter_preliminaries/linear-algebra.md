@@ -170,7 +170,7 @@ Das Ergebnis enthält drei $2 \times 4$-Produkte, eines pro Matrix im Stapel. Da
 ## Normen
 
 <!--en:9cdebe33-->
-*Normen* messen die Größe eines Vektors oder einer Matrix. Im maschinellen Lernen dienen sie sowohl als *Verlustfunktionen* (engl. loss functions), um den Vorhersagefehler $\hat{\mathbf{y}} - \mathbf{y}$ zu messen, als auch als *Regularisierungsterme*, um die Größe der Gewichte zu beschränken.
+*Normen* messen die Größe eines Vektors oder einer Matrix. Im maschinellen Lernen dienen sie sowohl als *Verlustfunktionen* (loss functions), um den Vorhersagefehler $\hat{\mathbf{y}} - \mathbf{y}$ zu messen, als auch als *Regularisierungsterme*, um die Größe der Gewichte zu beschränken.
 
 <!--en:5343bea0-->
 ### Euklidische Länge und Winkel
@@ -182,7 +182,7 @@ Die *$\ell_2$-Norm* (oder *euklidische Norm*) von $\mathbf{x} \in \mathbb{R}^n$ 
 Wir schreiben dafür oft kurz $\|\mathbf{x}\|$. Für zwei Vektoren $\mathbf{x}, \mathbf{y}$ in der Ebene mit eingeschlossenem Winkel $\theta$ setzen wir den Kosinussatz $\|\mathbf{x} - \mathbf{y}\|^2 = \|\mathbf{x}\|^2 + \|\mathbf{y}\|^2 - 2\|\mathbf{x}\|\|\mathbf{y}\|\cos\theta$ mit der bilinearen Entwicklung $(\mathbf{x} - \mathbf{y})^\top(\mathbf{x} - \mathbf{y}) = \|\mathbf{x}\|^2 - 2\mathbf{x}^\top\mathbf{y} + \|\mathbf{y}\|^2$ gleich und erhalten (:numref:`fig_la_dot`)
 
 <!--en:9894b2b0-->
-In beliebiger Dimension $d$ lesen wir :eqref:`eq_dot_cos` von rechts nach links und definieren so die *Kosinusähnlichkeit* (engl. cosine similarity) zweier von null verschiedener Vektoren:
+In beliebiger Dimension $d$ lesen wir :eqref:`eq_dot_cos` von rechts nach links und definieren so die *Kosinusähnlichkeit* (cosine similarity) zweier von null verschiedener Vektoren:
 
 <!--en:a0f8c0a5-->
 Sie hängt nur von der Richtung ab und reicht von $+1$ (gleichgerichtet) über $0$ (orthogonal) bis $-1$ (entgegengesetzt gerichtet) (:numref:`fig_la_cosine`).

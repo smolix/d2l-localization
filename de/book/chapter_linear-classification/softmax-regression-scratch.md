@@ -2,7 +2,7 @@
 # Implementierung der Softmax-Regression
 
 <!--en:263d3f8d-->
-In :numref:`chap_regression` haben wir die lineare Regression auf zwei Arten implementiert, einmal von Grund auf und einmal in kompakter Form. Nun gehen wir für die Softmax-Regression auf Fashion-MNIST ebenso vor. Ausgehend von Tensoren implementieren wir die zeilenweise Softmax-Funktion, den vektorisierten Kreuzentropieverlust (engl. cross-entropy loss) und die Parameter von `SoftmaxRegressionScratch` ($\mathbf{W} \in \mathbb{R}^{784 \times 10}, \mathbf{b} \in \mathbb{R}^{10}$). Dazu definieren wir die wiederverwendbare Basisklasse `Classifier(d2l.Module)`. Wir trainieren das Modell bis zu einer Validierungsgenauigkeit (engl. validation accuracy) von etwa $83\%$. An seiner $10 \times 10$-Konfusionsmatrix (engl. confusion matrix) und seinen $28 \times 28$-Gewichtsschablonen sehen wir, was das lineare Modell gelernt hat. In :numref:`sec_softmax_concise` ersetzen wir die manuell verwalteten Tensoren durch eine eingebaute lineare Schicht. Statt die Wahrscheinlichkeiten nach unten zu begrenzen, berechnen wir den Kreuzentropieverlust mit der verschobenen *Log-Sum-Exp*-Formel direkt aus den unnormalisierten Logits. Damit vermeiden wir sowohl Gleitkommaüberläufe (engl. overflow) als auch Gleitkommaunterläufe (engl. underflow).
+In :numref:`chap_regression` haben wir die lineare Regression auf zwei Arten implementiert, einmal von Grund auf und einmal in kompakter Form. Nun gehen wir für die Softmax-Regression auf Fashion-MNIST ebenso vor. Ausgehend von Tensoren implementieren wir die zeilenweise Softmax-Funktion, den vektorisierten Kreuzentropieverlust (cross-entropy loss) und die Parameter von `SoftmaxRegressionScratch` ($\mathbf{W} \in \mathbb{R}^{784 \times 10}, \mathbf{b} \in \mathbb{R}^{10}$). Dazu definieren wir die wiederverwendbare Basisklasse `Classifier(d2l.Module)`. Wir trainieren das Modell bis zu einer Validierungsgenauigkeit (validation accuracy) von etwa $83\%$. An seiner $10 \times 10$-Konfusionsmatrix (confusion matrix) und seinen $28 \times 28$-Gewichtsschablonen sehen wir, was das lineare Modell gelernt hat. In :numref:`sec_softmax_concise` ersetzen wir die manuell verwalteten Tensoren durch eine eingebaute lineare Schicht. Statt die Wahrscheinlichkeiten nach unten zu begrenzen, berechnen wir den Kreuzentropieverlust mit der verschobenen *Log-Sum-Exp*-Formel direkt aus den unnormalisierten Logits. Damit vermeiden wir sowohl Gleitkommaüberläufe (overflow) als auch Gleitkommaunterläufe (underflow).
 
 <!--en:bbc94b68-->
 ## Die Softmax-Funktion
@@ -38,7 +38,7 @@ Beim folgenden Training unserer eigenen Implementierung auf Fashion-MNIST liegen
 ### Zwei Verwendungen der Logits
 
 <!--en:72aa17fc-->
-Der Gradientenabstieg (engl. gradient descent) minimiert den glatten Kreuzentropieverlust. Wir beurteilen einen Klassifikator hingegen nach seiner *Genauigkeit*: Bei welchem Anteil der Beispiele stimmt die Klasse mit dem höchsten Score mit dem wahren Label $y^{(i)}$ überein?
+Der Gradientenabstieg (gradient descent) minimiert den glatten Kreuzentropieverlust. Wir beurteilen einen Klassifikator hingegen nach seiner *Genauigkeit*: Bei welchem Anteil der Beispiele stimmt die Klasse mit dem höchsten Score mit dem wahren Label $y^{(i)}$ überein?
 
 <!--en:c09debcf-->
 Beide Metriken ergeben sich aus demselben Logit-Vektor (:numref:`fig_mdl-clf-loss-accuracy`). Bei der Validierung müssen wir beide verfolgen: Ordnet das Modell bei einigen Fehlentscheidungen der falschen Klasse eine immer höhere Wahrscheinlichkeit zu, kann der Kreuzentropieverlust auf den Validierungsdaten steigen, selbst wenn die Validierungsgenauigkeit weiter zunimmt.
@@ -56,7 +56,7 @@ Wir bündeln die Validierung anhand beider Metriken in `Classifier(d2l.Module)`,
 Als Nächstes ergänzen wir die Methode `accuracy(self, Y_hat, Y, averaged=True)` in `Classifier`. Sie formt `Y_hat` so um, dass die Klassen-Scores jedes Beispiels in einer Zeile stehen. Mit `argmax` entlang `axis=1` bestimmt sie den Index der vorhergesagten Klasse und wandelt ihn in den Typ `Y.dtype` um. Aus dem Vergleich entsteht für jedes Beispiel ein float32-Wert. Die Methode gibt entweder den Mittelwert oder die gesamte Gleichheitsmaske `preds == Y` zurück:
 
 <!--en:a6334316-->
-Schließlich verwenden wir den stochastischen Gradientenabstieg (engl. stochastic gradient descent, SGD) mit Minibatches und der Lernrate `self.lr` als Standard für die Methode `configure_optimizers` von `d2l.Module`. So erbt jeder Klassifikator einen unmittelbar einsetzbaren Optimierer:
+Schließlich verwenden wir den stochastischen Gradientenabstieg (stochastic gradient descent, SGD) mit Minibatches und der Lernrate `self.lr` als Standard für die Methode `configure_optimizers` von `d2l.Module`. So erbt jeder Klassifikator einen unmittelbar einsetzbaren Optimierer:
 
 <!--en:12b218dc-->
 ## Das Modell und der Verlust
@@ -104,7 +104,7 @@ Damit wir ein trainiertes Modell jederzeit auf dem gesamten Validierungs- oder T
 Unser Klassifikator erkennt etwa $83\%$ der Validierungsbilder richtig. Mit `train=True` werten wir dieselben Gewichte auf allen $60{,}000$ Trainingsbildern aus:
 
 <!--en:4e93e02e-->
-Nach 10 Epochen pendelt sich die Validierungsgenauigkeit bei etwa $83\%$ ein (mit Schwankungen von $\pm 1\%$ je nach Zufallsstartwert). Die Trainingsgenauigkeit liegt bei etwa $84\%$. Die geringe Generalisierungslücke (engl. generalization gap) von $1\%$ spiegelt die begrenzte Kapazität eines linearen Klassifikators wider: Mit $7{,}850$ Parametern kann er sich $60{,}000$ Bilder nicht einprägen (:numref:`chap_classification_generalization`).
+Nach 10 Epochen pendelt sich die Validierungsgenauigkeit bei etwa $83\%$ ein (mit Schwankungen von $\pm 1\%$ je nach Zufallsstartwert). Die Trainingsgenauigkeit liegt bei etwa $84\%$. Die geringe Generalisierungslücke (generalization gap) von $1\%$ spiegelt die begrenzte Kapazität eines linearen Klassifikators wider: Mit $7{,}850$ Parametern kann er sich $60{,}000$ Bilder nicht einprägen (:numref:`chap_classification_generalization`).
 
 <!--en:0aa5c03e-->
 ### Falsch klassifizierte Bilder
@@ -137,7 +137,7 @@ Die Konfusionsmatrix bestätigt, was die Betrachtung der Bilder in :numref:`sec_
 ### Die erlernten Schablonen
 
 <!--en:8aad19ed-->
-Jedes Logit $o_j = \mathbf{w}_j^\top\mathbf{x} + b_j$ ergibt sich aus dem inneren Produkt des zum Vektor umgeformten Bildes $\mathbf{x}$ mit Spalte $j$ von $\mathbf{W}$ und dem additiven Bias. Formen wir jede Spalte $\mathbf{w}_j$ mit ihren 784 Elementen wieder auf $28 \times 28$ um, sehen wir den gesamten Klassifikator als zehn bildliche *Schablonen* (engl. templates). Rot steht für positive, Blau für negative Gewichte:
+Jedes Logit $o_j = \mathbf{w}_j^\top\mathbf{x} + b_j$ ergibt sich aus dem inneren Produkt des zum Vektor umgeformten Bildes $\mathbf{x}$ mit Spalte $j$ von $\mathbf{W}$ und dem additiven Bias. Formen wir jede Spalte $\mathbf{w}_j$ mit ihren 784 Elementen wieder auf $28 \times 28$ um, sehen wir den gesamten Klassifikator als zehn bildliche *Schablonen* (templates). Rot steht für positive, Blau für negative Gewichte:
 
 <!--en:dc7bfec3-->
 Jede Schablone zeigt schemenhaft die Silhouette ihres Kleidungsstücks. Der blaue Streifen zwischen den Hosenbeinen trägt mit negativen Gewichten dazu bei, dass Kleider einen niedrigeren Score für die Klasse Hose erhalten. Die vier Oberteile haben am Rumpf ähnliche Formen und unterscheiden sich hauptsächlich an Kragen und Ärmeln. Eine lineare Schicht kann pro Klasse nur ein einziges festes, globales Skalarprodukt bilden. Feine lokale Merkmale wie Kragen oder Knöpfe fallen daher gegenüber den ähnlichen Gesamtumrissen zu wenig ins Gewicht. Um über $\sim 83\%$ hinauszukommen, benötigen wir nichtlineare versteckte Schichten (:numref:`chap_perceptrons`) und räumliche Faltungen (:numref:`chap_cnn`).
@@ -170,7 +170,7 @@ Warum endet `SoftmaxRegression.forward` bei den Logits, statt Wahrscheinlichkeit
 Wir vermeiden sowohl Überlauf als auch Unterlauf, indem wir *Wahrscheinlichkeiten gar nicht erst als Zwischenergebnis berechnen*. Mit dem *Log-Sum-Exp-Trick* fassen wir den Logarithmus und die verschobene Softmax-Funktion algebraisch zusammen. So wird aus der Division eine Subtraktion:
 
 <!--en:01c1bb48-->
-Jeder verschobene Exponent $o_k - o_{\max}$ ist $\leq 0$ und mindestens einer ist gleich $0$. Daher liegt die Summe im Logarithmus im Intervall $[1, q]$ und ihr Logarithmus im Intervall $[0, \log q]$. Weder ein Überlauf noch $\log 0$ können auftreten. Automatisches Differenzieren (engl. automatic differentiation) liefert den endlichen Gradienten $\mathrm{softmax}(\mathbf{o}) - \mathbf{y}$.
+Jeder verschobene Exponent $o_k - o_{\max}$ ist $\leq 0$ und mindestens einer ist gleich $0$. Daher liegt die Summe im Logarithmus im Intervall $[1, q]$ und ihr Logarithmus im Intervall $[0, \log q]$. Weder ein Überlauf noch $\log 0$ können auftreten. Automatisches Differenzieren (automatic differentiation) liefert den endlichen Gradienten $\mathrm{softmax}(\mathbf{o}) - \mathbf{y}$.
 
 <!--en:30b339cb-->
 Jedes Framework stellt diese kombinierte Log-Sum-Exp-Berechnung für die Kreuzentropie bereit. Wir verwenden sie einmalig als `d2l.Classifier.loss`. So erben sie alle Klassifikatoren im weiteren Verlauf des Buches:

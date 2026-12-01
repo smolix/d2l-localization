@@ -608,8 +608,7 @@ sin signo se generaliza.
 <!--en:040fad8b-->
 Cuando $f$ es una densidad de probabilidad, la :eqref:`eq_mdl-change_var_nd`
 indica cómo se transforma una densidad bajo una aplicación suave e invertible,
-que es precisamente la manera en que un flujo normalizante (en inglés,
-normalizing flow) calcula la densidad de su salida
+que es precisamente la manera en que un flujo normalizante (normalizing flow) calcula la densidad de su salida
 (:numref:`sec_mdl-joint-distributions`).
 
 <!--en:b84cc57e-->

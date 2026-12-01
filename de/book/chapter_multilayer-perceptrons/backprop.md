@@ -2,13 +2,13 @@
 # Backpropagation
 
 <!--en:93f840b7-->
-In :numref:`sec_mlp-implementation` haben wir alle $203{,}530$ Parameter unseres Fashion-MNIST-MLP trainiert, ohne eine einzige Ableitung von Hand zu bestimmen. Automatisches Differenzieren (engl. automatic differentiation) hat uns sämtliche Gradienten geliefert. Das Prinzip kennen wir aus :numref:`sec_autograd`. Beim automatischen Differenzieren im Rückwärtsmodus (engl. reverse mode) zeichnen wir den Vorwärtsdurchlauf (engl. forward pass) als Berechnungsgraphen (engl. computational graph) auf. Ausgehend vom skalaren Verlust wenden wir die Kettenregel rückwärts an.
+In :numref:`sec_mlp-implementation` haben wir alle $203{,}530$ Parameter unseres Fashion-MNIST-MLP trainiert, ohne eine einzige Ableitung von Hand zu bestimmen. Automatisches Differenzieren (automatic differentiation) hat uns sämtliche Gradienten geliefert. Das Prinzip kennen wir aus :numref:`sec_autograd`. Beim automatischen Differenzieren im Rückwärtsmodus (reverse mode) zeichnen wir den Vorwärtsdurchlauf (forward pass) als Berechnungsgraphen (computational graph) auf. Ausgehend vom skalaren Verlust wenden wir die Kettenregel rückwärts an.
 
 <!--en:3c8bfbcf-->
-Sehen wir uns an, wie das bei einem mehrschichtigen Perzeptron (engl. multilayer perceptron, MLP) funktioniert. Für das gesamte MLP genügen **drei lokale Ableitungsregeln für Matrizen**. Je eine Regel gilt für die Matrizenmultiplikation, die Addition eines Bias durch Broadcasting und die elementweise Aktivierung. Mit ihnen können wir drei für die Praxis zentrale Fragen beantworten.
+Sehen wir uns an, wie das bei einem mehrschichtigen Perzeptron (multilayer perceptron, MLP) funktioniert. Für das gesamte MLP genügen **drei lokale Ableitungsregeln für Matrizen**. Je eine Regel gilt für die Matrizenmultiplikation, die Addition eines Bias durch Broadcasting und die elementweise Aktivierung. Mit ihnen können wir drei für die Praxis zentrale Fragen beantworten.
 
 <!--en:6130e6f7-->
-1. Wie kann ein einziger Rückwärtsdurchlauf (engl. backward pass) Hunderttausende partielle Ableitungen berechnen, wenn seine Rechenkosten höchstens etwa $2\times$ so hoch sind wie die eines Vorwärtsdurchlaufs?
+1. Wie kann ein einziger Rückwärtsdurchlauf (backward pass) Hunderttausende partielle Ableitungen berechnen, wenn seine Rechenkosten höchstens etwa $2\times$ so hoch sind wie die eines Vorwärtsdurchlaufs?
 
 <!--en:68bc102c-->
 2. Warum braucht das Training so viel mehr GPU-Speicher als die Inferenz, und warum wächst der Speicherbedarf linear mit der Minibatchgröße $n$ und der Tiefe $K$?
@@ -41,7 +41,7 @@ Schon hier erkennen wir zwei allgemeine Regeln. (i) Ein Additionsknoten gibt den
 ### Der Berechnungsgraph eines MLP
 
 <!--en:f1ab404a-->
-Betrachten wir nun unser MLP mit einer versteckten Schicht (:numref:`fig_forward`) für einen Minibatch $\mathbf{X} \in \mathbb{R}^{n \times d}$. Die Parameter sind $\mathbf{W}^{(1)} \in \mathbb{R}^{d \times h}$, $\mathbf{b}^{(1)} \in \mathbb{R}^h$, $\mathbf{W}^{(2)} \in \mathbb{R}^{h \times q}$ und $\mathbf{b}^{(2)} \in \mathbb{R}^q$. Für den $\ell_2$-Gewichtszerfall (engl. weight decay) verwenden wir den Strafterm $s = \frac{\lambda}{2}(\|\mathbf{W}^{(1)}\|_{\textrm{F}}^2 + \|\mathbf{W}^{(2)}\|_{\textrm{F}}^2)$. Damit ergibt sich
+Betrachten wir nun unser MLP mit einer versteckten Schicht (:numref:`fig_forward`) für einen Minibatch $\mathbf{X} \in \mathbb{R}^{n \times d}$. Die Parameter sind $\mathbf{W}^{(1)} \in \mathbb{R}^{d \times h}$, $\mathbf{b}^{(1)} \in \mathbb{R}^h$, $\mathbf{W}^{(2)} \in \mathbb{R}^{h \times q}$ und $\mathbf{b}^{(2)} \in \mathbb{R}^q$. Für den $\ell_2$-Gewichtszerfall (weight decay) verwenden wir den Strafterm $s = \frac{\lambda}{2}(\|\mathbf{W}^{(1)}\|_{\textrm{F}}^2 + \|\mathbf{W}^{(2)}\|_{\textrm{F}}^2)$. Damit ergibt sich
 
 <!--en:0d0c3a5d-->
 Dabei ist $L$ der über den Minibatch gemittelte Kreuzentropieverlust und $\|\mathbf{W}\|_{\textrm{F}}^2 = \sum_{r,j} w_{rj}^2$ das Quadrat der Frobeniusnorm.
@@ -120,13 +120,13 @@ Jeder Parametergradient stimmt bis auf einen relativen Fehler von höchstens $10
 Aus :eqref:`eq_backprop-mlp` geht hervor, welche Werte wir für $\partial J / \partial \mathbf{W}^{(2)}$ und $\partial J / \partial \mathbf{W}^{(1)}$ im Rückwärtsdurchlauf benötigen. Der Vorwärtsdurchlauf muss $\mathbf{X}$, $\mathbf{H}$ (worin bei ReLU auch die Maske $\mathbf{Z} > 0$ kodiert ist) und $\hat{\mathbf{Y}}$ speichern. In unserem Fashion-MNIST-MLP ($d = 784, h = 256, q = 10$) enthalten diese zwischengespeicherten Tensoren bei einer Minibatchgröße von $n = 256$ insgesamt
 
 <!--en:266b7ecd-->
-also bereits mehr Werte als die $203{,}530$ Parameter ($\approx 0.8\textrm{ MB}$). In einem Netz mit $K$ Schichten wächst der Aktivierungsspeicher (engl. activation memory) linear *sowohl* mit der Batchgröße $n$ *als auch* mit der Tiefe $K$. Bei der Inferenz hingegen können wir die Aktivierungen jeder Schicht verwerfen, sobald wir die nächste Schicht berechnet haben.
+also bereits mehr Werte als die $203{,}530$ Parameter ($\approx 0.8\textrm{ MB}$). In einem Netz mit $K$ Schichten wächst der Aktivierungsspeicher (activation memory) linear *sowohl* mit der Batchgröße $n$ *als auch* mit der Tiefe $K$. Bei der Inferenz hingegen können wir die Aktivierungen jeder Schicht verwerfen, sobald wir die nächste Schicht berechnet haben.
 
 <!--en:bb419b69-->
 ### Rechenkosten
 
 <!--en:45c6d9f1-->
-Im Vorwärtsdurchlauf fallen pro Beispiel $d h + h q = 784 \times 256 + 256 \times 10 = 203{,}264$ Multiplikationen mit Addition an. Im Rückwärtsdurchlauf erfordert jedes Matrixprodukt $\mathbf{H}^{(k-1)}\mathbf{W}^{(k)}$ im Inneren des Netzes *zwei* Matrixprodukte derselben Größe ($\mathbf{H}^{(k-1)\top}\mathbf{G}$ für die Gewichte und $\mathbf{G}\mathbf{W}^{(k)\top}$ für die Aktivierungen der darunterliegenden Schicht). Für die erste Schicht genügt $\mathbf{X}^\top\mathbf{G}_Z$, da wir $\partial J / \partial \mathbf{X}$ nicht benötigen. Der Rückwärtsdurchlauf unseres zweischichtigen MLP erfordert daher $d h + 2 h q = 205{,}824$ Multiplikationen mit Addition, also etwa so viele wie der Vorwärtsdurchlauf. Fast der gesamte Rechenaufwand entfällt auf die erste Schicht, für die rückwärts ein einziges Matrixprodukt genügt. In einem tiefen Netz liegen fast alle Schichten im Inneren. Daher kostet der Rückwärtsdurchlauf $\sim 2\times$ so viel wie der Vorwärtsdurchlauf und ein vollständiger Trainingsschritt rund $3\times$ so viel wie die Inferenz. In beiden Fällen entsprechen die Rechenkosten für alle $203{,}530$ Ableitungen denen von ein oder zwei zusätzlichen Vorwärtsdurchläufen. Bei einer einseitigen endlichen Differenz (engl. finite difference) kostet dagegen schon ein *einziger* skalarer Parameter einen zusätzlichen Vorwärtsdurchlauf.
+Im Vorwärtsdurchlauf fallen pro Beispiel $d h + h q = 784 \times 256 + 256 \times 10 = 203{,}264$ Multiplikationen mit Addition an. Im Rückwärtsdurchlauf erfordert jedes Matrixprodukt $\mathbf{H}^{(k-1)}\mathbf{W}^{(k)}$ im Inneren des Netzes *zwei* Matrixprodukte derselben Größe ($\mathbf{H}^{(k-1)\top}\mathbf{G}$ für die Gewichte und $\mathbf{G}\mathbf{W}^{(k)\top}$ für die Aktivierungen der darunterliegenden Schicht). Für die erste Schicht genügt $\mathbf{X}^\top\mathbf{G}_Z$, da wir $\partial J / \partial \mathbf{X}$ nicht benötigen. Der Rückwärtsdurchlauf unseres zweischichtigen MLP erfordert daher $d h + 2 h q = 205{,}824$ Multiplikationen mit Addition, also etwa so viele wie der Vorwärtsdurchlauf. Fast der gesamte Rechenaufwand entfällt auf die erste Schicht, für die rückwärts ein einziges Matrixprodukt genügt. In einem tiefen Netz liegen fast alle Schichten im Inneren. Daher kostet der Rückwärtsdurchlauf $\sim 2\times$ so viel wie der Vorwärtsdurchlauf und ein vollständiger Trainingsschritt rund $3\times$ so viel wie die Inferenz. In beiden Fällen entsprechen die Rechenkosten für alle $203{,}530$ Ableitungen denen von ein oder zwei zusätzlichen Vorwärtsdurchläufen. Bei einer einseitigen endlichen Differenz (finite difference) kostet dagegen schon ein *einziger* skalarer Parameter einen zusätzlichen Vorwärtsdurchlauf.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung

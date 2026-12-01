@@ -2,7 +2,7 @@
 # Evaluación de clasificadores
 
 <!--en:121a3d5c-->
-El modelo de regresión softmax para Fashion-MNIST clasifica correctamente alrededor del $83\%$ de las imágenes de validación. ¿Una mayor exactitud (en inglés, accuracy) implica siempre que el clasificador es mejor? Solo cuando todas las clases tienen la misma importancia y todos los tipos de error tienen exactamente el mismo costo. En la práctica, tres situaciones frecuentes rompen esa simetría:
+El modelo de regresión softmax para Fashion-MNIST clasifica correctamente alrededor del $83\%$ de las imágenes de validación. ¿Una mayor exactitud (accuracy) implica siempre que el clasificador es mejor? Solo cuando todas las clases tienen la misma importancia y todos los tipos de error tienen exactamente el mismo costo. En la práctica, tres situaciones frecuentes rompen esa simetría:
 
 <!--en:7a43f517-->
 1. **Desequilibrio de clases:** Cuando la clase positiva que nos interesa es poco frecuente (por ejemplo, si el $1\%$ de los pacientes tiene una enfermedad o el $0.1\%$ de las transacciones son fraudulentas), un clasificador inútil que predice siempre la clase mayoritaria alcanza una exactitud del $99\%$ o del $99.9\%$ sin detectar un solo positivo.
@@ -14,7 +14,7 @@ El modelo de regresión softmax para Fashion-MNIST clasifica correctamente alred
 3. **Decisiones basadas en probabilidades:** Las reglas de decisión que se aplican a continuación utilizan directamente los valores numéricos de las probabilidades predichas $\hat{\mathbf{y}}$. Estas probabilidades solo son fiables si el clasificador está *calibrado*.
 
 <!--en:14a27c94-->
-En esta sección desarrollamos métricas y herramientas de diagnóstico para las tres situaciones. Estudiamos la *precisión* y la *exhaustividad* (en inglés, recall), los *umbrales de decisión según los costos*, los *diagramas de fiabilidad* (en inglés, reliability diagrams) y el *error de calibración esperado* (en inglés, expected calibration error, ECE). También estudiamos el *escalado por temperatura* (en inglés, temperature scaling), que se aplica después del entrenamiento.
+En esta sección desarrollamos métricas y herramientas de diagnóstico para las tres situaciones. Estudiamos la *precisión* y la *exhaustividad* (recall), los *umbrales de decisión según los costos*, los *diagramas de fiabilidad* (reliability diagrams) y el *error de calibración esperado* (expected calibration error, ECE). También estudiamos el *escalado por temperatura* (temperature scaling), que se aplica después del entrenamiento.
 
 <!--en:a1da9ee3-->
 ## Límites de la exactitud

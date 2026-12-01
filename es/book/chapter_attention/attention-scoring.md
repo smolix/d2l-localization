@@ -2,13 +2,13 @@
 # Cálculo de puntuaciones y enmascaramiento en la atención
 
 <!--en:79bcc1ee-->
-En la :numref:`sec_attention-pooling`, un núcleo gaussiano fijo (en inglés, gaussian kernel) determinaba los pesos de atención a partir de la distancia euclidiana en el espacio de entrada. En un modelo de secuencias, en cambio, la similitud debe aprenderse. Para identificar el sujeto de un verbo, el modelo debe encontrar la palabra que cumple esa función sintáctica, aunque otra tenga el embedding original más cercano. Al convertir la búsqueda suave (en inglés, soft lookup) en una capa entrenable de la red, surgen dos preguntas. ¿Qué función de puntuación $a(\mathbf{q}, \mathbf{k})$ debe calcular la capa? ¿Qué pares consulta-clave (en inglés, query–key pairs) deben excluirse de la búsqueda?
+En la :numref:`sec_attention-pooling`, un núcleo gaussiano fijo (gaussian kernel) determinaba los pesos de atención a partir de la distancia euclidiana en el espacio de entrada. En un modelo de secuencias, en cambio, la similitud debe aprenderse. Para identificar el sujeto de un verbo, el modelo debe encontrar la palabra que cumple esa función sintáctica, aunque otra tenga el embedding original más cercano. Al convertir la búsqueda suave (soft lookup) en una capa entrenable de la red, surgen dos preguntas. ¿Qué función de puntuación $a(\mathbf{q}, \mathbf{k})$ debe calcular la capa? ¿Qué pares consulta-clave (query–key pairs) deben excluirse de la búsqueda?
 
 <!--en:765f696d-->
-Una cabeza de atención que lee $n = 1{,}024$ tokens evalúa $n^2 = 1{,}048{,}576$ pares consulta-clave por secuencia. Por eso, el cálculo de las puntuaciones debe ser poco costoso y aprovechar directamente el hardware de multiplicación de matrices. Además, enmascaramos los pares no válidos antes de la normalización para que reciban peso cero. Es el caso de los pares que incluyen tokens de relleno (en inglés, padding) en un minilote (en inglés, minibatch) de secuencias de distinta longitud o tokens futuros en un modelo de lenguaje autorregresivo.
+Una cabeza de atención que lee $n = 1{,}024$ tokens evalúa $n^2 = 1{,}048{,}576$ pares consulta-clave por secuencia. Por eso, el cálculo de las puntuaciones debe ser poco costoso y aprovechar directamente el hardware de multiplicación de matrices. Además, enmascaramos los pares no válidos antes de la normalización para que reciban peso cero. Es el caso de los pares que incluyen tokens de relleno (padding) en un minilote (minibatch) de secuencias de distinta longitud o tokens futuros en un modelo de lenguaje autorregresivo.
 
 <!--en:360b0c97-->
-En esta sección deducimos la fórmula de la *atención de producto escalar escalado* (en inglés, scaled dot-product attention), cuya puntuación es $\mathbf{q}^\top\mathbf{k}/\sqrt{d}$. Explicamos cómo el factor $1/\sqrt{d}$ evita la saturación de la función softmax en la inicialización. Implementamos el enmascaramiento booleano y la composición de máscaras. Por último, mostramos cómo la atención recupera alineaciones entre secuencias a partir de la supervisión en la salida como única señal de entrenamiento.
+En esta sección deducimos la fórmula de la *atención de producto escalar escalado* (scaled dot-product attention), cuya puntuación es $\mathbf{q}^\top\mathbf{k}/\sqrt{d}$. Explicamos cómo el factor $1/\sqrt{d}$ evita la saturación de la función softmax en la inicialización. Implementamos el enmascaramiento booleano y la composición de máscaras. Por último, mostramos cómo la atención recupera alineaciones entre secuencias a partir de la supervisión en la salida como única señal de entrenamiento.
 
 <!--en:cc1a6ca7-->
 ## Atención por producto escalar
@@ -86,7 +86,7 @@ La tabla siguiente muestra, para cinco anchuras, la entropía, la media del peso
 
 <!--en:72db801b-->
 Con el factor de escala $1/\sqrt{d}$, la entropía se mantiene cerca de $\log 64 - \tfrac{1}{2}
-\approx 3.66$ nats en todas las anchuras (ejercicio :exref:`ex_attention-scoring-entropy-of-random-scores`). La media del peso máximo es $\approx 0.11$ y la media de la norma de la matriz jacobiana es $\approx 0.18$. Sin ese factor, la desviación estándar de las puntuaciones crece como $\sqrt{d}$. Para $d = 512$, la entropía cae a $\approx 0.2$ nats. Ya en la inicialización aleatoria, la clave con mayor puntuación recibe en promedio más del $90\%$ del peso y la norma media de la matriz jacobiana se reduce a la mitad. Con el factor $1/\sqrt{d}$, la concentración inicial de los pesos de la función softmax es independiente de la anchura de la cabeza, aunque las proyecciones aprendidas pueden concentrar más el peso durante el entrenamiento. Una vez que las consultas y las claves se alinean, los productos escalares crecen como $O(d)$. Esto motiva el uso del factor de escala $1/d$ en la parametrización de actualización máxima (en inglés, maximal update parametrization) de la :numref:`sec_scaling`. En muchos modelos recientes, la temperatura es independiente de las proyecciones. Estos modelos normalizan las consultas y las claves para que tengan norma unitaria y aprenden la escala de las puntuaciones como un parámetro aparte. Veremos este diseño, llamado *QK-norm*, en la :numref:`sec_transformer-block`.
+\approx 3.66$ nats en todas las anchuras (ejercicio :exref:`ex_attention-scoring-entropy-of-random-scores`). La media del peso máximo es $\approx 0.11$ y la media de la norma de la matriz jacobiana es $\approx 0.18$. Sin ese factor, la desviación estándar de las puntuaciones crece como $\sqrt{d}$. Para $d = 512$, la entropía cae a $\approx 0.2$ nats. Ya en la inicialización aleatoria, la clave con mayor puntuación recibe en promedio más del $90\%$ del peso y la norma media de la matriz jacobiana se reduce a la mitad. Con el factor $1/\sqrt{d}$, la concentración inicial de los pesos de la función softmax es independiente de la anchura de la cabeza, aunque las proyecciones aprendidas pueden concentrar más el peso durante el entrenamiento. Una vez que las consultas y las claves se alinean, los productos escalares crecen como $O(d)$. Esto motiva el uso del factor de escala $1/d$ en la parametrización de actualización máxima (maximal update parametrization) de la :numref:`sec_scaling`. En muchos modelos recientes, la temperatura es independiente de las proyecciones. Estos modelos normalizan las consultas y las claves para que tengan norma unitaria y aprenden la escala de las puntuaciones como un parámetro aparte. Veremos este diseño, llamado *QK-norm*, en la :numref:`sec_transformer-block`.
 
 <!--en:a2344bb8-->
 Con este factor de escala, la concentración de los pesos es independiente de la anchura $d$, pero sigue dependiendo del número de claves $m$. Si las puntuaciones tienen varianza unitaria, la entropía es de unos $\log m -
@@ -99,7 +99,7 @@ Con este factor de escala, la concentración de los pesos es independiente de la
 Dos condiciones habituales excluyen determinados pares de consulta y clave del cálculo de la atención:
 
 <!--en:41702b19-->
-1. **Relleno:** Cuando rellenamos secuencias de distinta longitud con tokens `<blank>` para formar un minilote, ninguna consulta debe atender a las posiciones de relleno (en inglés, padding).
+1. **Relleno:** Cuando rellenamos secuencias de distinta longitud con tokens `<blank>` para formar un minilote, ninguna consulta debe atender a las posiciones de relleno (padding).
 
 <!--en:1ba4e8fa-->
 2. **Causalidad:** En el modelado autorregresivo del lenguaje, la consulta en la posición $t$ solo puede atender a las claves en posiciones $j \le t$.
@@ -111,7 +111,7 @@ Representamos ambas restricciones mediante una *máscara* booleana. Este tensor 
 ### La función softmax enmascarada
 
 <!--en:f87fde03-->
-Para conservar la forma de los tensores densos, la *función softmax enmascarada* (en inglés, masked softmax) sustituye las puntuaciones excluidas (`~mask`) por un número negativo de gran magnitud antes de llamar a `softmax`. Al elegir el valor de relleno, debemos tener en cuenta las diferencias entre los formatos de punto flotante:
+Para conservar la forma de los tensores densos, la *función softmax enmascarada* (masked softmax) sustituye las puntuaciones excluidas (`~mask`) por un número negativo de gran magnitud antes de llamar a `softmax`. Al elegir el valor de relleno, debemos tener en cuenta las diferencias entre los formatos de punto flotante:
 
 <!--en:441091d6-->
 * Una constante fijada en el código, como $-10^6$, provoca un desbordamiento en float16, cuya magnitud finita máxima es $65{,}504$.
@@ -126,7 +126,7 @@ Para conservar la forma de los tensores densos, la *función softmax enmascarada
 Como basta con que `mask` sea compatible con `X` mediante broadcasting, podemos almacenar la máscara de relleno que comparten todas las consultas de una secuencia con la forma `(batch, 1, keys)`.
 
 <!--en:774c6325-->
-Consideremos un lote (en inglés, batch) de dos secuencias de longitud $4$, con longitudes válidas de $2$ y $3$, respectivamente. Si todas las puntuaciones son cero, `masked_softmax` reparte el peso de manera uniforme entre las claves del prefijo válido de cada fila:
+Consideremos un lote (batch) de dos secuencias de longitud $4$, con longitudes válidas de $2$ y $3$, respectivamente. Si todas las puntuaciones son cero, `masked_softmax` reparte el peso de manera uniforme entre las claves del prefijo válido de cada fila:
 
 <!--en:7e834401-->
 ### Enmascaramiento causal
@@ -147,10 +147,10 @@ Cuando se aplican varias restricciones a la vez, un par es válido solo si todas
 Si todas las puntuaciones son iguales, al combinar una máscara de relleno (con longitudes válidas $6$ y $3$) con una máscara causal obtenemos un triángulo causal completo para la primera secuencia. En la segunda, todas las filas quedan truncadas en la clave $3$:
 
 <!--en:ae1132a4-->
-En la secuencia más corta, las consultas de $4$ a $6$ también ocupan posiciones de relleno. Aun así, cada una conserva claves válidas porque cada fila del triángulo causal abarca desde la clave $1$. Esta propiedad depende de la forma de la máscara causal. Supongamos que combinamos la máscara de relleno con una *ventana deslizante* (en inglés, sliding window). Cada consulta solo puede acceder a las pocas claves más recientes. Si la ventana queda por completo dentro del relleno, la consulta se queda sin claves válidas. Dos máscaras que por separado dejan claves válidas en cada fila pueden dejar una fila vacía al combinarse. En ese caso, `masked_softmax` pone a cero los pesos de esa fila.
+En la secuencia más corta, las consultas de $4$ a $6$ también ocupan posiciones de relleno. Aun así, cada una conserva claves válidas porque cada fila del triángulo causal abarca desde la clave $1$. Esta propiedad depende de la forma de la máscara causal. Supongamos que combinamos la máscara de relleno con una *ventana deslizante* (sliding window). Cada consulta solo puede acceder a las pocas claves más recientes. Si la ventana queda por completo dentro del relleno, la consulta se queda sin claves válidas. Dos máscaras que por separado dejan claves válidas en cada fila pueden dejar una fila vacía al combinarse. En ese caso, `masked_softmax` pone a cero los pesos de esa fila.
 
 <!--en:8ad5fdf3-->
-La misma álgebra booleana sirve para las *secuencias empaquetadas* (en inglés, packed sequences). En ellas se concatenan varios documentos cortos en una sola fila para evitar el costo adicional del relleno. El indicador `doc[:, None] == doc[None, :]` comprueba si dos posiciones pertenecen al mismo documento. Al combinarlo con `causal_mask` mediante un Y lógico, obtenemos una máscara causal diagonal por bloques:
+La misma álgebra booleana sirve para las *secuencias empaquetadas* (packed sequences). En ellas se concatenan varios documentos cortos en una sola fila para evitar el costo adicional del relleno. El indicador `doc[:, None] == doc[None, :]` comprueba si dos posiciones pertenecen al mismo documento. Al combinarlo con `causal_mask` mediante un Y lógico, obtenemos una máscara causal diagonal por bloques:
 
 <!--en:03ac08ca-->
 ## Atención para un minilote
@@ -191,7 +191,7 @@ Se distinguen tres comportamientos:
 2. Cuando hay varias coincidencias (`a`, `t`, `n`), la consulta reparte el peso por igual entre todas las apariciones de la letra en `"translation"`, porque las claves que solo representan el contenido no distinguen las posiciones.
 
 <!--en:4c759120-->
-3. Las consultas sin coincidencia (`e`) reparten su masa de probabilidad entre claves con puntuaciones aleatorias. Los pesos de la función softmax deben sumar uno incluso cuando ninguna clave es pertinente. En los modelos de lenguaje entrenados, el token inicial suele absorber esa masa sobrante y actúa como *sumidero de atención* (en inglés, attention sink) :cite:`Xiao.Tian.Chen.ea.2024`.
+3. Las consultas sin coincidencia (`e`) reparten su masa de probabilidad entre claves con puntuaciones aleatorias. Los pesos de la función softmax deben sumar uno incluso cuando ninguna clave es pertinente. En los modelos de lenguaje entrenados, el token inicial suele absorber esa masa sobrante y actúa como *sumidero de atención* (attention sink) :cite:`Xiao.Tian.Chen.ea.2024`.
 
 <!--en:63642c6b-->
 ## La atención como alineación aprendida
@@ -203,7 +203,7 @@ La atención aprendida surgió en la traducción automática neuronal :cite:`Bah
 Podemos observar cómo surge la alineación en un modelo mínimo llamado `ToyAligner`. Cada secuencia de origen consta de $8$ tokens extraídos de un vocabulario de tamaño $16$. Para obtener la secuencia de destino, aplicamos una permutación fija $\pi$ que intercambia las posiciones $3$ y $4$. Cada posición de salida $j$ tiene un vector de consulta aprendido. Para obtener cada clave de origen, concatenamos los vectores one-hot del token y de su posición y aplicamos una proyección lineal. Los valores son los vectores one-hot de los tokens de origen.
 
 <!--en:6c8b229e-->
-Entrenamos `ToyAligner` con Adam durante 100 pasos para minimizar la log-verosimilitud negativa (en inglés, negative log-likelihood) de los tokens de destino en el orden permutado.
+Entrenamos `ToyAligner` con Adam durante 100 pasos para minimizar la log-verosimilitud negativa (negative log-likelihood) de los tokens de destino en el orden permutado.
 
 <!--en:16659da1-->
 Comparamos un modelo sin entrenar con los modelos de tres ejecuciones de entrenamiento independientes. Los evaluamos en $1{,}000$ secuencias de prueba. En las tres ejecuciones, el descenso de gradiente converge a una exactitud del $100\%$. Cada modelo entrenado asigna más del $99\%$ del peso a la posición $\pi(j)$, en promedio sobre las posiciones de salida:

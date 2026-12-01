@@ -200,11 +200,11 @@ mientras que Hoeffding da $t=0.024$.
 <!--en:a950a4c0-->
 La demostración se apoya en una hipótesis crucial desde su primer paso: la
 clase candidata $\mathcal F$ debe fijarse antes de extraer la muestra. Una
-tabla de clasificación (en inglés, leaderboard) de un benchmark público viola
+tabla de clasificación (leaderboard) de un benchmark público viola
 este supuesto cada vez que se elige un nuevo envío tras inspeccionar las
 puntuaciones de prueba de envíos anteriores
 :cite:`Dwork.Feldman.Hardt.ea.2015`. En cuanto las candidatas se adaptan al
-conjunto reservado (en inglés, holdout set), la garantía de error se degrada
+conjunto reservado (holdout set), la garantía de error se degrada
 de orden $\sqrt{\log k/n}$ para $k$ candidatas fijas a orden $\sqrt{k/n}$
 para un voto mayoritario adaptativo construido a partir de $k$ predictores
 aleatorios (ejercicio
@@ -265,7 +265,7 @@ Observemos que esta cota presenta exactamente la misma estructura en tres partes
 **Demostración.** Acotamos primero la brecha esperada en el peor caso, $\mathbb{E}_S\bigl[\sup_g(R(g)-\hat R_S(g))\bigr]\le2\mathfrak R_n(\mathcal G)$, en tres pasos; la afirmación con alta probabilidad se sigue por concentración.
 
 <!--en:50bc79b0-->
-I. *Muestra fantasma* (en inglés, ghost sample). Introducimos una copia independiente $S'=(z'_1,\ldots,z'_n)$ de la muestra $S$, que actúa únicamente como recurso analítico dentro de la demostración. Como $R(g)=\mathbb{E}_{S'}[\hat R_{S'}(g)]$, y el supremo de una esperanza es siempre como máximo la esperanza del supremo, obtenemos
+I. *Muestra fantasma* (ghost sample). Introducimos una copia independiente $S'=(z'_1,\ldots,z'_n)$ de la muestra $S$, que actúa únicamente como recurso analítico dentro de la demostración. Como $R(g)=\mathbb{E}_{S'}[\hat R_{S'}(g)]$, y el supremo de una esperanza es siempre como máximo la esperanza del supremo, obtenemos
 
 <!--en:e9708118-->
 El riesgo poblacional desconocido ha quedado sustituido por el riesgo empírico en una muestra nueva.
@@ -337,7 +337,7 @@ Queda un último eslabón antes de poder convertir la :eqref:`eq_mdl-linear-rade
 En términos sencillos, componer una clase de funciones con transformaciones que estiran las distancias en un factor de como máximo $L$ puede multiplicar su complejidad de Rademacher como máximo por $L$. Permitir que cada $\phi_i$ sea distinta es exactamente lo que exige una pérdida supervisada: en el ejemplo $i$, $\phi_i$ es la aplicación $u\mapsto\ell(u,y_i)$ con la etiqueta $y_i$ fija. No se necesita ninguna condición de centrado, porque sumar una constante $c$ a $\phi_i$ desplaza la suma en $c\,\varepsilon_i$, cuya esperanza es cero. Enunciamos el lema de contracción sin demostración.
 
 <!--en:802b4f9f-->
-El teorema de convergencia uniforme también exige pérdidas acotadas en $[0,1]$. Las pérdidas de entrenamiento habituales, como la pérdida bisagra (en inglés, hinge loss) y la pérdida logística, no están acotadas: en la clase lineal de norma acotada pueden alcanzar aproximadamente $1+Br$, de modo que aplicar el teorema directamente exigiría dividir por ese máximo y acotar una pérdida reescalada. Una opción más limpia para el análisis es una pérdida acotada desde el principio: la *pérdida rampa* (en inglés, ramp loss) aplicada al margen de clasificación $u=yf(\mathbf x)$,
+El teorema de convergencia uniforme también exige pérdidas acotadas en $[0,1]$. Las pérdidas de entrenamiento habituales, como la pérdida bisagra (hinge loss) y la pérdida logística, no están acotadas: en la clase lineal de norma acotada pueden alcanzar aproximadamente $1+Br$, de modo que aplicar el teorema directamente exigiría dividir por ese máximo y acotar una pérdida reescalada. Una opción más limpia para el análisis es una pérdida acotada desde el principio: la *pérdida rampa* (ramp loss) aplicada al margen de clasificación $u=yf(\mathbf x)$,
 
 <!--en:699da616-->
 La pérdida rampa vale $1$ en un error ($u\le0$), cae a $0$ cuando la predicción es correcta con al menos el margen $\gamma$ ($u\ge\gamma$) e interpola linealmente en el intervalo intermedio. Acota superiormente la pérdida 0-1 en todo punto y es $(1/\gamma)$-Lipschitz, como muestra la :numref:`fig_mdl-gen-ramp-margin`.
@@ -386,7 +386,7 @@ descomposición del error de prueba en la parte debida al valor objetivo real y
 la parte debida al ruido en las etiquetas. Las características son
 $\boldsymbol\phi(\mathbf x)=\mathrm{ReLU}(\mathbf V\mathbf x)$ con una matriz
 aleatoria congelada $\mathbf V$, lo que se conoce como un modelo de
-*características aleatorias* (en inglés, random features)
+*características aleatorias* (random features)
 :cite:`Rahimi.Recht.2007`, y ajustamos únicamente el cabezal lineal de salida
 $\mathbf w$. En una primera lectura se puede omitir esta parte sin perder el
 hilo del capítulo.
@@ -413,7 +413,7 @@ el espacio fila de $\boldsymbol\Phi$. El único interpolador en ese espacio fila
 es $\boldsymbol\Phi^+\mathbf y$, y el descenso de gradiente converge a él sin
 ninguna penalización sobre la norma. Esta preferencia de un optimizador por
 una solución entre muchas que ajustan los datos igual de bien se denomina su
-*sesgo implícito* (en inglés, implicit bias).
+*sesgo implícito* (implicit bias).
 
 <!--en:349521ab-->
 La descomposición en valores singulares aclara los tres regímenes: por debajo
@@ -640,7 +640,7 @@ puntos de entrenamiento como para los de prueba. Las dos últimas columnas de la
 tabla lo confirman: `ratio_q` (a lo largo de $\mathbf v_q$) es solo de unos
 $2$, y `ratio` (promediado sobre todas las direcciones) se sitúa justo por
 debajo de $1$, de modo que el denominador pequeño se compensa con un numerador
-pequeño. En este sentido el sobreajuste (en inglés, overfitting) se denomina
+pequeño. En este sentido el sobreajuste (overfitting) se denomina
 *benigno*. Conviene notar que benigno significa *acotado*, no nulo: en $p=400$,
 las predicciones siguen arrastrando aproximadamente la varianza de una sola
 etiqueta de entrenamiento ruidosa.

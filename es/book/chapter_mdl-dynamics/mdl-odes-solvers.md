@@ -326,7 +326,7 @@ aparece en la :numref:`subsec_mdl-complex-rotation`.
 En dos dimensiones esto deja seis configuraciones, y la
 :numref:`fig_mdl-dyn-phase-portraits` muestra un campo de cada tipo. Con valores
 propios reales, el origen es un **nodo estable** (ambos negativos), un
-**nodo inestable** (ambos positivos) o un **punto de silla** (en inglés, saddle;
+**nodo inestable** (ambos positivos) o un **punto de silla** (saddle;
 uno de cada signo). Con un par complejo es una **espiral estable**, una
 **espiral inestable** o, cuando la parte real es cero, un **centro** (se excluye
 el valor propio nulo, pues produce toda una recta de puntos en reposo). La
@@ -388,7 +388,7 @@ cada instante. Dividamos entonces el tiempo en pasos de longitud $h$, con
 tiempos de la cuadrícula $t_n=nh$ y estados $\mathbf x_n=\mathbf x(t_n)$, y
 supongamos que la entrada permanece constante durante cada paso,
 $\mathbf u(s)=\mathbf u_n$ para $s\in[t_n,t_n+h)$. Esto se denomina *retención
-de orden cero* (en inglés, zero-order hold). Aplicamos la
+de orden cero* (zero-order hold). Aplicamos la
 :eqref:`eq_mdl-ode-variation-of-constants` a un paso que parte de $\mathbf x_n$
 en el instante $t_n$. La constante $\mathbf u_n$ sale de la integral y, con el
 cambio $\tau=t_{n+1}-s$, queda $\int_0^he^{\mathbf A\tau}d\tau$, la misma matriz

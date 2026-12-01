@@ -4,8 +4,7 @@
 <!--en:d2ffd1d7-->
 A lo largo de este capítulo demostramos los resultados principales bajo
 supuestos limpios que la práctica del aprendizaje profundo suele forzar: una red
-ReLU está llena de puntos angulosos (en inglés, kinks), una cinta (en inglés,
-tape) de modo inverso puede desbordar con facilidad la memoria de la GPU y una
+ReLU está llena de puntos angulosos (kinks), una cinta (tape) de modo inverso puede desbordar con facilidad la memoria de la GPU y una
 integral de mil dimensiones no cabe en una cuadrícula. Las breves notas
 siguientes resumen qué ocurre cuando esos supuestos dejan de cumplirse, seguidas
 de una selección de libros de texto, cursos y tutoriales sobre el contenido

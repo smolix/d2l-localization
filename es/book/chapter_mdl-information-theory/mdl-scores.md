@@ -371,13 +371,13 @@ Consideremos funciones de prueba de la forma $g(x) = \langle \mathbf{w}, \boldsy
 Al reunir estos cuatro términos con los pesos del score se define el **núcleo de Stein** de $Q$:
 
 <!--en:331c1efb-->
-La **discrepancia de Stein con núcleo** (en inglés, kernel Stein discrepancy, KSD) al cuadrado es entonces la esperanza del núcleo de Stein sobre dos realizaciones aleatorias independientes de los datos:
+La **discrepancia de Stein con núcleo** (kernel Stein discrepancy, KSD) al cuadrado es entonces la esperanza del núcleo de Stein sobre dos realizaciones aleatorias independientes de los datos:
 
 <!--en:5ff25df0-->
 Como esta esperanza solo depende de $P$, una muestra $x_1, \ldots, x_N$ de $P$ proporciona el estimador insesgado
 
 <!--en:188f3662-->
-que es el mismo promedio por pares fuera de la diagonal empleado en la MMD. En estadística, un promedio de esta forma sobre tuplas distintas se denomina estadístico U (en inglés, U-statistic), de ahí el nombre de la función `ksd2_ustat` más abajo.
+que es el mismo promedio por pares fuera de la diagonal empleado en la MMD. En estadística, un promedio de esta forma sobre tuplas distintas se denomina estadístico U (U-statistic), de ahí el nombre de la función `ksd2_ustat` más abajo.
 
 <!--en:c96d0938-->
 Para entender qué mide en realidad la KSD, aplicamos la :eqref:`eq_mdl-stein-score-diff` a cada coordenada de $\boldsymbol{\varphi}$. Así obtenemos $\mathbb{E}_P[\boldsymbol{\psi}] = \mathbb{E}_P[(s_Q - s_P)\, \boldsymbol{\varphi}]$, y al elevar la norma al cuadrado resulta
@@ -404,7 +404,7 @@ Observemos que en las tres pruebas solo cambió la función score. La muestra de
 Con el núcleo RBF, un valor poblacional nulo es fiable: para densidades de datos suaves bajo condiciones leves de regularidad sobre los scores, $\mathrm{KSD}^2(P, Q) = 0$ si y solo si $P = Q$ :cite:`Liu.Lee.Jordan.2016,Chwialkowski.Strathmann.Gretton.2016`. Aun así, el ejemplo de las dos mezclas sirve de advertencia: «distinto de cero en teoría» no impide que el valor sea astronómicamente pequeño para distribuciones muy alejadas entre sí.
 
 <!--en:b6703a37-->
-Extender la KSD a $\mathbb{R}^n$ solo cambia la notación: $g$ pasa a ser un campo vectorial, el operador de Stein se convierte en $s_Q^\top g + \nabla \cdot g$, los productos de escalares de la :eqref:`eq_mdl-stein-kernel` se convierten en productos internos de vectores y el último término pasa a ser $\sum_i \partial_{x_i} \partial_{x'_i} k$. En la práctica, la KSD sirve como prueba de bondad de ajuste para modelos no normalizados y como herramienta de diagnóstico para muestreadores MCMC. Aplicar el operador de Stein al propio núcleo también proporciona una dirección de actualización determinista que desplaza partículas hacia $Q$, un algoritmo conocido como descenso de gradiente variacional de Stein (en inglés, Stein variational gradient descent) :cite:`Liu.Wang.2016`. Ninguno de los objetivos de entrenamiento de este libro utiliza la KSD directamente.
+Extender la KSD a $\mathbb{R}^n$ solo cambia la notación: $g$ pasa a ser un campo vectorial, el operador de Stein se convierte en $s_Q^\top g + \nabla \cdot g$, los productos de escalares de la :eqref:`eq_mdl-stein-kernel` se convierten en productos internos de vectores y el último término pasa a ser $\sum_i \partial_{x_i} \partial_{x'_i} k$. En la práctica, la KSD sirve como prueba de bondad de ajuste para modelos no normalizados y como herramienta de diagnóstico para muestreadores MCMC. Aplicar el operador de Stein al propio núcleo también proporciona una dirección de actualización determinista que desplaza partículas hacia $Q$, un algoritmo conocido como descenso de gradiente variacional de Stein (Stein variational gradient descent) :cite:`Liu.Wang.2016`. Ninguno de los objetivos de entrenamiento de este libro utiliza la KSD directamente.
 
 <!--en:5598e5d6-->
 ## Objetivos de entrenamiento y sus divergencias

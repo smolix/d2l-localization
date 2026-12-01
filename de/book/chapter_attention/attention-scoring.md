@@ -2,13 +2,13 @@
 # Attention-Scores und Maskierung
 
 <!--en:79bcc1ee-->
-In :numref:`sec_attention-pooling` bestimmte ein fester Gauß-Kern (engl. Gaussian kernel) die Attention-Gewichte anhand des euklidischen Abstands im Eingaberaum. In einem Sequenzmodell muss das Modell die Ähnlichkeit jedoch lernen. Sucht ein Verb sein Subjekt, braucht es das Wort mit dieser syntaktischen Rolle. Dessen ursprüngliche Einbettung liegt der des Verbs nicht unbedingt am nächsten. Wollen wir den weichen Zugriff (engl. soft lookup) als trainierbare Schicht eines Netzes umsetzen, stellen sich zwei Fragen. Welche Score-Funktion $a(\mathbf{q}, \mathbf{k})$ soll die Schicht berechnen? Welche Paare aus Abfrage (engl. query) und Schlüssel (engl. key) sollen vom Zugriff ausgeschlossen sein?
+In :numref:`sec_attention-pooling` bestimmte ein fester Gauß-Kern (Gaussian kernel) die Attention-Gewichte anhand des euklidischen Abstands im Eingaberaum. In einem Sequenzmodell muss das Modell die Ähnlichkeit jedoch lernen. Sucht ein Verb sein Subjekt, braucht es das Wort mit dieser syntaktischen Rolle. Dessen ursprüngliche Einbettung liegt der des Verbs nicht unbedingt am nächsten. Wollen wir den weichen Zugriff (soft lookup) als trainierbare Schicht eines Netzes umsetzen, stellen sich zwei Fragen. Welche Score-Funktion $a(\mathbf{q}, \mathbf{k})$ soll die Schicht berechnen? Welche Paare aus Abfrage (query) und Schlüssel (key) sollen vom Zugriff ausgeschlossen sein?
 
 <!--en:765f696d-->
 Liest ein Attention-Kopf $n = 1{,}024$ Token, wertet er pro Sequenz $n^2 = 1{,}048{,}576$ Abfrage-Schlüssel-Paare aus. Der Score muss sich daher mit wenig Aufwand auf Hardware für Matrizenmultiplikation berechnen lassen. Außerdem müssen wir ungültige Paare vor der Normalisierung ausschließen, damit sie Gewicht null erhalten. Dazu gehören Paare mit Padding-Token in einem Minibatch aus unterschiedlich langen Sequenzen oder mit zukünftigen Token in einem autoregressiven Sprachmodell.
 
 <!--en:360b0c97-->
-Wir leiten die *skalierte Skalarprodukt-Attention* (engl. scaled dot-product attention) mit dem Score $\mathbf{q}^\top\mathbf{k}/\sqrt{d}$ her und erklären, wie der Faktor $1/\sqrt{d}$ bei der Initialisierung eine Sättigung der Softmax-Funktion verhindert. Wir implementieren boolesche Masken, verknüpfen sie miteinander und zeigen, wie Attention allein aus den Zielausgaben Alignments zwischen Sequenzen lernt.
+Wir leiten die *skalierte Skalarprodukt-Attention* (scaled dot-product attention) mit dem Score $\mathbf{q}^\top\mathbf{k}/\sqrt{d}$ her und erklären, wie der Faktor $1/\sqrt{d}$ bei der Initialisierung eine Sättigung der Softmax-Funktion verhindert. Wir implementieren boolesche Masken, verknüpfen sie miteinander und zeigen, wie Attention allein aus den Zielausgaben Alignments zwischen Sequenzen lernt.
 
 <!--en:cc1a6ca7-->
 ## Skalarprodukt-Attention
@@ -21,7 +21,7 @@ Da $-\tfrac{1}{2}\|\mathbf{q}\|^2$ für alle Schlüssel $i$ konstant ist, fällt
 \mathbf{k}_i$. Der Gauß-Kern bestraft große Werte von $\|\mathbf{k}_i\|$. Beim Skalarprodukt wirkt die Schlüsselnorm dagegen als multiplikativer A-priori-Faktor. Jede gleichgerichtete Abfrage weist einem längeren Schlüssel mehr Gewicht zu (Übung :exref:`ex_queries-keys-values-average-two-values`c).
 
 <!--en:eedb06e3-->
-Frühe neuronale Modelle für maschinelle Übersetzung verwendeten stattdessen ein mehrschichtiges Perzeptron (engl. multilayer perceptron, MLP) mit einer versteckten Schicht. Dieses Verfahren heißt *additive Attention* :cite:`Bahdanau.Cho.Bengio.2014`:
+Frühe neuronale Modelle für maschinelle Übersetzung verwendeten stattdessen ein mehrschichtiges Perzeptron (multilayer perceptron, MLP) mit einer versteckten Schicht. Dieses Verfahren heißt *additive Attention* :cite:`Bahdanau.Cho.Bengio.2014`:
 
 <!--en:8f9827da-->
 mit den gelernten Matrizen $\mathbf{W}_q \in \mathbb{R}^{r \times d_q}$ und $\mathbf{W}_k \in \mathbb{R}^{r \times d_k}$ sowie dem Gewichtsvektor $\mathbf{w}_v \in \mathbb{R}^{r}$. Additive Scores und Skalarprodukt-Scores benötigen asymptotisch ähnlich viele Rechenoperationen ($O(nmr)$ gegenüber $O(nmd)$ für $n$ Abfragen und $m$ Schlüssel). Die additive Attention muss jedoch die versteckten Aktivierungen in einem Tensor der Form $n \times m
@@ -145,10 +145,10 @@ Gelten mehrere Nebenbedingungen zugleich, ist ein Paar nur gültig, wenn jede vo
 Verknüpfen wir bei gleichen Scores eine Padding-Maske (gültige Längen $6$ und $3$) mit einer kausalen Maske, ergibt sich für die erste Sequenz das vollständige kausale Dreieck. In der zweiten Sequenz enden alle Zeilen spätestens bei Schlüssel $3$:
 
 <!--en:ae1132a4-->
-In der kürzeren Sequenz liegen die Abfragen $4$ bis $6$ selbst im Padding. Dennoch hat jede gültige Schlüssel, denn ein kausales Dreieck reicht stets bis zu Schlüssel $1$ zurück. Das liegt an der Form der Maske. Bei einer UND-Verknüpfung ist das nicht generell der Fall. Verknüpfen wir die Padding-Maske etwa mit einem *gleitenden Fenster* (engl. sliding window), sieht jede Abfrage nur ihre wenigen jüngsten Schlüssel. Liegt ihr Fenster ganz im Padding, bleibt kein gültiger Schlüssel übrig. Zwei Masken, die für sich genommen unproblematisch sind, können also zusammen eine leere Zeile ergeben. Genau diese Zeilen setzt `masked_softmax` auf null.
+In der kürzeren Sequenz liegen die Abfragen $4$ bis $6$ selbst im Padding. Dennoch hat jede gültige Schlüssel, denn ein kausales Dreieck reicht stets bis zu Schlüssel $1$ zurück. Das liegt an der Form der Maske. Bei einer UND-Verknüpfung ist das nicht generell der Fall. Verknüpfen wir die Padding-Maske etwa mit einem *gleitenden Fenster* (sliding window), sieht jede Abfrage nur ihre wenigen jüngsten Schlüssel. Liegt ihr Fenster ganz im Padding, bleibt kein gültiger Schlüssel übrig. Zwei Masken, die für sich genommen unproblematisch sind, können also zusammen eine leere Zeile ergeben. Genau diese Zeilen setzt `masked_softmax` auf null.
 
 <!--en:8ad5fdf3-->
-Dieselbe boolesche Algebra eignet sich für *gepackte Sequenzen* (engl. packed sequences). Dabei verketten wir mehrere kurze Dokumente zu einer einzigen Zeile, um den Mehraufwand durch Padding zu vermeiden. Der Ausdruck `doc[:, None] == doc[None, :]` zeigt an, ob zwei Positionen zum selben Dokument gehören. Seine UND-Verknüpfung mit `causal_mask` ergibt eine blockdiagonale kausale Maske:
+Dieselbe boolesche Algebra eignet sich für *gepackte Sequenzen* (packed sequences). Dabei verketten wir mehrere kurze Dokumente zu einer einzigen Zeile, um den Mehraufwand durch Padding zu vermeiden. Der Ausdruck `doc[:, None] == doc[None, :]` zeigt an, ob zwei Positionen zum selben Dokument gehören. Seine UND-Verknüpfung mit `causal_mask` ergibt eine blockdiagonale kausale Maske:
 
 <!--en:03ac08ca-->
 ## Attention für einen Minibatch

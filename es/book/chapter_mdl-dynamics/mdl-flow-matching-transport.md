@@ -206,7 +206,7 @@ desde $t = 1$ hasta $t = 0$ es lo que garantiza la proposición anterior. La
 constante $C$ es la varianza condicional del objetivo. Mide cuánto discrepan
 las velocidades por muestra que pasan por un mismo punto, de modo que la
 pérdida CFM de un campo perfecto vale $C$, no cero. Llamamos a $C$ el *suelo*
-(en inglés, floor) de la pérdida. El denoising score matching tiene la misma
+(floor) de la pérdida. El denoising score matching tiene la misma
 estructura, con el score del núcleo de adición de ruido como cantidad por
 muestra y el score marginal como su media a posteriori.
 
@@ -808,7 +808,7 @@ desplazar la masa más lejos de lo necesario.
 <!--en:edf38578-->
 Reflow redujo el costo de transporte. ¿Hasta dónde puede bajar? ¿Es recto el
 flujo del emparejamiento más económico? Retomamos el vocabulario de la
-:numref:`sec_mdl-optimal-transport`. Un **acoplamiento** (en inglés, coupling)
+:numref:`sec_mdl-optimal-transport`. Un **acoplamiento** (coupling)
 $\pi$ de $p_0$ y $p_1$ es una ley conjunta de pares con esas marginales, es
 decir, un plan que indica cuánta masa viaja desde cada punto de origen hasta
 cada punto de destino. La **distancia de Wasserstein de orden 2** es el costo

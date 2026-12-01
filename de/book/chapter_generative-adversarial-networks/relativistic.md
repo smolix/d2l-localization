@@ -8,13 +8,13 @@ Ein Kritiker, der als gewöhnlicher Klassifikator arbeitet, vergleicht den Score
 Das R3GAN-Verfahren, das wir in :numref:`sec_gan_convergence` entwickeln und im weiteren Kapitel verwenden, beruht auf dieser paarweisen Zielfunktion. Deshalb untersuchen wir drei Fragen:
 
 <!--en:78595a6f-->
-1. Liefert der optimale Kritiker für das paarweise Ranking weiterhin das logarithmierte Dichteverhältnis (engl. log density ratio) $\lambda(x) = \log(p(x)/q(x))$?
+1. Liefert der optimale Kritiker für das paarweise Ranking weiterhin das logarithmierte Dichteverhältnis (log density ratio) $\lambda(x) = \log(p(x)/q(x))$?
 
 <!--en:01ace11a-->
 2. Welche Divergenz misst die paarweise Zielfunktion an ihrem Optimum, und wie verhält sie sich zu $\mathrm{JS}(p, q)$?
 
 <!--en:7537a329-->
-3. Unter welchen Bedingungen beseitigt paarweises Ranking lokale Minima mit Modusausfall (engl. mode dropping)?
+3. Unter welchen Bedingungen beseitigt paarweises Ranking lokale Minima mit Modusausfall (mode dropping)?
 
 <!--en:f37648b9-->
 ## Bewertung von Paaren
@@ -23,7 +23,7 @@ Das R3GAN-Verfahren, das wir in :numref:`sec_gan_convergence` entwickeln und im 
 ### Der Paarkritiker nach Bradley und Terry
 
 <!--en:40a9ff30-->
-Betrachten wir ein Paar $(x, x')$ mit unabhängig gezogenen Elementen $x \sim p$ und $x' \sim q$. Die Zielfunktion für die *relativistische Paarbildung* (engl. relativistic pairing, RpGAN, :citet:`Jolicoeur-Martineau.2019,Jolicoeur-Martineau.2020`) modelliert die Wahrscheinlichkeit, dass $x$ realistischer ist als $x'$. Dazu nutzt sie die Bradley-Terry-Likelihood $\sigma(D(x) - D(x'))$ :cite:`Bradley.Terry.1952`:
+Betrachten wir ein Paar $(x, x')$ mit unabhängig gezogenen Elementen $x \sim p$ und $x' \sim q$. Die Zielfunktion für die *relativistische Paarbildung* (relativistic pairing, RpGAN, :citet:`Jolicoeur-Martineau.2019,Jolicoeur-Martineau.2020`) modelliert die Wahrscheinlichkeit, dass $x$ realistischer ist als $x'$. Dazu nutzt sie die Bradley-Terry-Likelihood $\sigma(D(x) - D(x'))$ :cite:`Bradley.Terry.1952`:
 
 <!--en:e2056be1-->
 Der Kritiker maximiert $\Phi(D)$ (minimiert also $-\Phi(D)$). Für einen Minibatch mittelt `rpgan_loss_D` den Ausdruck $-\log \sigma(D(x_i) - D(x'_i)) = \operatorname{softplus}(D(x'_i) - D(x_i))$ über die einander zugeordneten Paare $(x_i, x'_i)$. Die Funktion `rpgan_loss_G` vertauscht die Argumente und berechnet so den nicht sättigenden Generatorverlust:
@@ -95,7 +95,7 @@ Für den allgemeinen Beweis dieser Äquivalenz betrachten wir das geordnete Paar
 (Eigenschaft 3 beruht auf der logarithmischen Verknüpfung in der logistischen Auszahlungsfunktion. Bei anderen Auszahlungsfunktionen, etwa der Methode der kleinsten Quadrate, ist der optimale Paarkritiker eine nichtlineare Funktion von $\lambda(a_1) - \lambda(a_2)$ und lässt sich nicht additiv zerlegen. Siehe Übung :exref:`ex_relativistic-separability-choice-loss-replace`.)
 
 <!--en:37effc34-->
-**Satz.** *Für die kalibrierte Paardivergenz (engl. pairing divergence) $d_{\mathrm{Rp}}(p, q) := \sup_D \Phi(D) + \log 2$ gilt*
+**Satz.** *Für die kalibrierte Paardivergenz (pairing divergence) $d_{\mathrm{Rp}}(p, q) := \sup_D \Phi(D) + \log 2$ gilt*
 
 <!--en:e32df4d0-->
 **Beweis.** Aus den Teilen 2 und 3 des Lemmas zum Produktraum und der Minimax-Identität für die Jensen-Shannon-Divergenz $\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = 2\,\mathrm{JS}(P, Q) - 2\log 2$ (:numref:`sec_basic_gan`) folgt $2\sup_D \Phi(D) = \sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = 2\,\mathrm{JS}(P, Q) - 2\log 2$. Damit ist die erste Gleichheit bewiesen. Die zweite ergibt sich aus der Identität für die Entropiedifferenz $\mathrm{JS}(P, Q) = H(\tfrac{1}{2}(P + Q)) - \tfrac{1}{2}(H(P) + H(Q))$ (:numref:`sec_basic_gan`) zusammen mit $H(p \otimes q) = H(q \otimes p) = H(p) + H(q)$. $\blacksquare$
@@ -104,7 +104,7 @@ Für den allgemeinen Beweis dieser Äquivalenz betrachten wir das geordnete Paar
 Setzen wir $D^\star = \lambda$ direkt in :eqref:`eq_gan_rp` ein, so erhalten wir auch eine explizite Darstellung als Erwartungswert:
 
 <!--en:2d7c6be6-->
-und die Identität für die gegenseitige Information (engl. mutual information) $\mathrm{JS}(P, Q) = I((a_1, a_2); y)$ (:numref:`sec_basic_gan`) auf dem Raum der Paare zeigt außerdem: Für ein zufällig angeordnetes Paar $(a_1, a_2)$ mit dem Label $y \in \{0, 1\}$ für die Reihenfolge gilt
+und die Identität für die gegenseitige Information (mutual information) $\mathrm{JS}(P, Q) = I((a_1, a_2); y)$ (:numref:`sec_basic_gan`) auf dem Raum der Paare zeigt außerdem: Für ein zufällig angeordnetes Paar $(a_1, a_2)$ mit dem Label $y \in \{0, 1\}$ für die Reihenfolge gilt
 
 <!--en:efe739f7-->
 ### Informationsschranken
@@ -128,7 +128,7 @@ Nahe dem Gleichgewicht ($q \to p$) ist $I(a_1; a_2)$ von vierter Ordnung in $p -
 Leiten wir $\Phi(D)$ nach den Generatorparametern $\theta$ ab und berücksichtigen dabei die Abhängigkeit über $x' = G(z)$, so erhalten wir:
 
 <!--en:bbf42228-->
-In der sättigenden Nullsummenformulierung minimieren wir $\Phi$. Jedes generierte Sample bewegt sich in Richtung $\nabla_\theta D(G(z))$ mit dem Gewicht $w_{\textrm{Rp}}(x')$. Dieses Ranggewicht (engl. rank weight) ist die geglättete Wahrscheinlichkeit dafür, dass $x'$ einen höheren Rang erhält als ein zufällig gezogenes echtes Beispiel $x \sim p$. In der nicht sättigenden Formulierung (`rpgan_loss_G`, Minimierung von $-\mathbb{E}[\log \sigma(D(x') - D(x))]$) beträgt das Gewicht $1 - w_{\textrm{Rp}}(x') = \mathbb{E}_{x \sim p}[\sigma(D(x) - D(x'))]$. Die Gewichte $\sigma(\pm D(x'))$ für einzelne Samples vergleichen $D(x')$ nur mit null. Das relativistische Gewicht hingegen vergleicht $D(x')$ mit der Verteilung der Scores $D(x)$ echter Beispiele und ist invariant gegenüber konstanten Verschiebungen von $D$.
+In der sättigenden Nullsummenformulierung minimieren wir $\Phi$. Jedes generierte Sample bewegt sich in Richtung $\nabla_\theta D(G(z))$ mit dem Gewicht $w_{\textrm{Rp}}(x')$. Dieses Ranggewicht (rank weight) ist die geglättete Wahrscheinlichkeit dafür, dass $x'$ einen höheren Rang erhält als ein zufällig gezogenes echtes Beispiel $x \sim p$. In der nicht sättigenden Formulierung (`rpgan_loss_G`, Minimierung von $-\mathbb{E}[\log \sigma(D(x') - D(x))]$) beträgt das Gewicht $1 - w_{\textrm{Rp}}(x') = \mathbb{E}_{x \sim p}[\sigma(D(x) - D(x'))]$. Die Gewichte $\sigma(\pm D(x'))$ für einzelne Samples vergleichen $D(x')$ nur mit null. Das relativistische Gewicht hingegen vergleicht $D(x')$ mit der Verteilung der Scores $D(x)$ echter Beispiele und ist invariant gegenüber konstanten Verschiebungen von $D$.
 
 <!--en:64e667b5-->
 ### Verlustlandschaften bei fester Paarbildung und bei Mittelung über alle Paare
@@ -137,7 +137,7 @@ In der sättigenden Nullsummenformulierung minimieren wir $\Phi$. Jedes generier
 Beseitigt paarweises Ranking lokale Minima mit Modusausfall? :citet:`Sun.Fang.Schwing.2020` untersuchten den diskreten Fall mit $n$ verschiedenen echten Punkten $x_1, \ldots, x_n$ und $n$ frei beweglichen generierten Punkten $x'_1, \ldots, x'_n$. Sie werteten die Zielfunktionen jeweils beim Kritiker $D$ aus, der die exakte beste Antwort liefert:
 
 <!--en:c88714c2-->
-Dabei bezeichnet $\mathcal{E}_{\mathrm{GAN}}$ die klassische Zielfunktion für einzelne Beispiele. Bei der Zielfunktion $\mathcal{E}_{\mathrm{diag}}$ mit *fester Paarbildung* (engl. fixed pairing) bleibt jeder echte Punkt $x_i$ dauerhaft mit dem generierten Punkt $x'_i$ gepaart. Dagegen mittelt $\mathcal{E}_{\mathrm{all}}$ über alle $n^2$ Paare aus einem echten und einem generierten Punkt. Liegen alle $x'_i$ auf echten Punkten und fallen mindestens zwei generierte Punkte zusammen, so bleibt mindestens ein echter Punkt unbesetzt. Wir nennen diese Konfiguration eine *Kollision* (engl. collision). :citet:`Sun.Fang.Schwing.2020` bewiesen, dass jede der $n^n - n!$ Kollisionen ein striktes lokales Minimum von $\mathcal{E}_{\mathrm{GAN}}$ ist. Bei $\mathcal{E}_{\mathrm{diag}}$ führt dagegen aus jeder Kollision ein Weg zum globalen Minimum $-\log 2$, auf dem der Zielfunktionswert nie steigt.
+Dabei bezeichnet $\mathcal{E}_{\mathrm{GAN}}$ die klassische Zielfunktion für einzelne Beispiele. Bei der Zielfunktion $\mathcal{E}_{\mathrm{diag}}$ mit *fester Paarbildung* (fixed pairing) bleibt jeder echte Punkt $x_i$ dauerhaft mit dem generierten Punkt $x'_i$ gepaart. Dagegen mittelt $\mathcal{E}_{\mathrm{all}}$ über alle $n^2$ Paare aus einem echten und einem generierten Punkt. Liegen alle $x'_i$ auf echten Punkten und fallen mindestens zwei generierte Punkte zusammen, so bleibt mindestens ein echter Punkt unbesetzt. Wir nennen diese Konfiguration eine *Kollision* (collision). :citet:`Sun.Fang.Schwing.2020` bewiesen, dass jede der $n^n - n!$ Kollisionen ein striktes lokales Minimum von $\mathcal{E}_{\mathrm{GAN}}$ ist. Bei $\mathcal{E}_{\mathrm{diag}}$ führt dagegen aus jeder Kollision ein Weg zum globalen Minimum $-\log 2$, auf dem der Zielfunktionswert nie steigt.
 
 <!--en:cf90bd07-->
 Für $n = 2$ und $n = 3$ können wir das direkt überprüfen. Für die empirischen Verteilungen $\hat p$ und $\hat q$ gilt $\mathcal{E}_{\mathrm{GAN}} = \mathrm{JS}(\hat p, \hat q) - \log 2$ und $\mathcal{E}_{\mathrm{all}} = \mathrm{JS}(\hat p \otimes \hat q, \hat q \otimes \hat p) - \log 2$. Dagegen ist $\mathcal{E}_{\mathrm{diag}}$ gleich $-\log 2$ mal dem Anteil der gerichteten Kanten $i \to \text{gen}[i]$, die auf einem Zyklus liegen (Übung :exref:`ex_relativistic-random-repairing`).
@@ -149,7 +149,7 @@ Verschieben wir $x'_2$ von $0$ nach $0.1$, so steigen sowohl der klassische Verl
 Ein Aufruf von `count_bad_minima` für $n \in \{2, 3\}$ vergleicht die Anzahl suboptimaler strikter lokaler Minima jeder Zielfunktion mit der theoretischen Anzahl der Kollisionen $n^n - n!$:
 
 <!--en:108672dd-->
-Die vollständige Aufzählung zeigt: Der Verlust bei fester Kopplung $\mathcal{E}_{\mathrm{diag}}$ hat kein Kollisionsminimum. Der Verlust über alle Paare $\mathcal{E}_{\mathrm{all}}$ besitzt dagegen alle $n^n - n!$ Kollisionsminima, ebenso wie $\mathcal{E}_{\mathrm{GAN}}$. Beim üblichen Minibatch-Training ziehen wir in jedem Schritt unabhängig voneinander neue Minibatches mit echten Beispielen und generierten Samples. Im Erwartungswert über die zufälligen Paarungen ergibt sich deshalb die Zielfunktion $\mathcal{E}_{\mathrm{all}}$ statt $\mathcal{E}_{\mathrm{diag}}$ (Übung :exref:`ex_relativistic-random-repairing`). Der Satz von :citet:`Sun.Fang.Schwing.2020` über die Verlustlandschaft gilt also nur für eine feste Eins-zu-eins-Kopplung. Ob RpGAN mit Minibatches die Modusabdeckung (engl. mode coverage) verbessert, müssen wir empirisch prüfen (:numref:`sec_gan_convergence`).
+Die vollständige Aufzählung zeigt: Der Verlust bei fester Kopplung $\mathcal{E}_{\mathrm{diag}}$ hat kein Kollisionsminimum. Der Verlust über alle Paare $\mathcal{E}_{\mathrm{all}}$ besitzt dagegen alle $n^n - n!$ Kollisionsminima, ebenso wie $\mathcal{E}_{\mathrm{GAN}}$. Beim üblichen Minibatch-Training ziehen wir in jedem Schritt unabhängig voneinander neue Minibatches mit echten Beispielen und generierten Samples. Im Erwartungswert über die zufälligen Paarungen ergibt sich deshalb die Zielfunktion $\mathcal{E}_{\mathrm{all}}$ statt $\mathcal{E}_{\mathrm{diag}}$ (Übung :exref:`ex_relativistic-random-repairing`). Der Satz von :citet:`Sun.Fang.Schwing.2020` über die Verlustlandschaft gilt also nur für eine feste Eins-zu-eins-Kopplung. Ob RpGAN mit Minibatches die Modusabdeckung (mode coverage) verbessert, müssen wir empirisch prüfen (:numref:`sec_gan_convergence`).
 
 <!--en:b7bf1cc2-->
 ### Sättigender und nicht sättigender Verlust bei paarweisem Training

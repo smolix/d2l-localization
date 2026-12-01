@@ -2,7 +2,7 @@
 # Diferenciación automática
 
 <!--en:c6fa9d57-->
-En la :numref:`sec_calculus` calculamos sin dificultad el gradiente $\nabla_{\mathbf{w}} L = \mathbf{X}^\top (2\mathbf{r}) = (2, 4)$ del modelo de una recta con dos parámetros. Repetir ese cálculo a mano con decenas de capas y miles de millones de parámetros sería inviable. Los frameworks modernos de aprendizaje profundo automatizan el cálculo mediante la *diferenciación automática* (en inglés, *autograd*). Mientras el programa evalúa una pérdida escalar, el framework registra las operaciones elementales en un *grafo computacional*. Luego recorre el grafo en sentido inverso y aplica en cada operación la regla de la cadena (*retropropagación*, en inglés, backpropagation). Tanto si el modelo tiene dos parámetros como si tiene mil millones, basta un solo barrido hacia atrás para calcular el gradiente exacto respecto a *todos* ellos. El costo de ese barrido equivale al de la pasada hacia adelante (en inglés, forward pass) multiplicado por un pequeño factor constante.
+En la :numref:`sec_calculus` calculamos sin dificultad el gradiente $\nabla_{\mathbf{w}} L = \mathbf{X}^\top (2\mathbf{r}) = (2, 4)$ del modelo de una recta con dos parámetros. Repetir ese cálculo a mano con decenas de capas y miles de millones de parámetros sería inviable. Los frameworks modernos de aprendizaje profundo automatizan el cálculo mediante la *diferenciación automática* (*autograd*). Mientras el programa evalúa una pérdida escalar, el framework registra las operaciones elementales en un *grafo computacional*. Luego recorre el grafo en sentido inverso y aplica en cada operación la regla de la cadena (*retropropagación*; backpropagation). Tanto si el modelo tiene dos parámetros como si tiene mil millones, basta un solo barrido hacia atrás para calcular el gradiente exacto respecto a *todos* ellos. El costo de ese barrido equivale al de la pasada hacia adelante (forward pass) multiplicado por un pequeño factor constante.
 
 <!--en:cf8ffdd8-->
 ## Cálculo de gradientes
@@ -17,13 +17,13 @@ Primero implementamos con tensores del framework el modelo de una recta con pér
 Registrar operaciones y guardar activaciones intermedias consume memoria. Por eso, el framework solo registra las operaciones que dependen de parámetros marcados explícitamente para el cálculo de gradientes.
 
 <!--en:85210098-->
-La llamada a `w.attach_grad()` marca `w` para el seguimiento de gradientes (en inglés, gradient tracking) y reserva memoria para su búfer de gradiente `w.grad`, que se inicializa con ceros:
+La llamada a `w.attach_grad()` marca `w` para el seguimiento de gradientes (gradient tracking) y reserva memoria para su búfer de gradiente `w.grad`, que se inicializa con ceros:
 
 <!--en:4291d98a-->
 La llamada a `w.requires_grad_(True)` activa el seguimiento de gradientes en el propio tensor `w`. A partir de ese momento, PyTorch registra las operaciones en las que interviene `w` y guarda el gradiente resultante en `w.grad`:
 
 <!--en:c7aea1f1-->
-Al encapsular `w` en `tf.Variable`, lo marcamos como un parámetro entrenable que las cintas de gradientes (en inglés, gradient tapes) siguen automáticamente:
+Al encapsular `w` en `tf.Variable`, lo marcamos como un parámetro entrenable que las cintas de gradientes (gradient tapes) siguen automáticamente:
 
 <!--en:117f3d1f-->
 Ahora evaluamos `L = loss(w)` dentro de un bloque `with autograd.record():` para que MXNet registre las operaciones que conectan `w` con `L`:
@@ -50,7 +50,7 @@ La traza de ejecución forma el *grafo computacional* de la :numref:`fig_autogra
 ### La pasada hacia atrás
 
 <!--en:cab06b1c-->
-La pasada hacia atrás (en inglés, backward pass) propaga las sensibilidades desde la salida, donde $\partial L/\partial L = 1$, hasta $\mathbf{w}$. En cada nodo se aplica la regla local de derivación,
+La pasada hacia atrás (backward pass) propaga las sensibilidades desde la salida, donde $\partial L/\partial L = 1$, hasta $\mathbf{w}$. En cada nodo se aplica la regla local de derivación,
 
 <!--en:687852ac-->
 con lo que obtenemos de nuevo $(2, 4)$:
@@ -92,7 +92,7 @@ En PyTorch, `w.grad` pasa a valer `(4, 8)` porque el framework *suma* cada nuevo
 ### Funciones con valores vectoriales
 
 <!--en:685fbefd-->
-Consideremos una operación que produce un vector de $m$ salidas $\mathbf{u} \in \mathbb{R}^m$ a partir de $n$ entradas $\mathbf{x} \in \mathbb{R}^n$. Su matriz jacobiana $\mathbf{J}$ es de $m \times n$. Si iniciamos la pasada hacia atrás con un vector de pesos $\mathbf{v} \in \mathbb{R}^m$, calculamos la transpuesta del *producto vector-jacobiana* (en inglés, vector–Jacobian product, VJP), $\mathbf{J}^\top \mathbf{v} = \nabla_{\mathbf{x}}(\mathbf{v}^\top \mathbf{u})$, sin construir explícitamente $\mathbf{J}$. Si pasamos $\mathbf{v} = \mathbf{1}$ al diferenciar el vector de errores cuadráticos $(r_1^2, r_2^2, r_3^2)$, uno por ejemplo, obtenemos el gradiente de su suma:
+Consideremos una operación que produce un vector de $m$ salidas $\mathbf{u} \in \mathbb{R}^m$ a partir de $n$ entradas $\mathbf{x} \in \mathbb{R}^n$. Su matriz jacobiana $\mathbf{J}$ es de $m \times n$. Si iniciamos la pasada hacia atrás con un vector de pesos $\mathbf{v} \in \mathbb{R}^m$, calculamos la transpuesta del *producto vector-jacobiana* (vector–Jacobian product, VJP), $\mathbf{J}^\top \mathbf{v} = \nabla_{\mathbf{x}}(\mathbf{v}^\top \mathbf{u})$, sin construir explícitamente $\mathbf{J}$. Si pasamos $\mathbf{v} = \mathbf{1}$ al diferenciar el vector de errores cuadráticos $(r_1^2, r_2^2, r_3^2)$, uno por ejemplo, obtenemos el gradiente de su suma:
 
 <!--en:012c6d66-->
 `losses.backward(v)` acepta $\mathbf{v}$ (si se omite, usa $\mathbf{1}$).
@@ -113,7 +113,7 @@ Al llamar a `backward()` sobre un tensor no escalar, hay que pasar $\mathbf{v}$ 
 ### Desconexión de valores
 
 <!--en:a12480a2-->
-Al *desconectar* (en inglés, detach) un tensor, se crea una vista o una copia con los mismos valores numéricos y sin conexión con sus antecesores en el grafo computacional. Por eso, la retropropagación trata el resultado como una constante. Consideremos $u = x^2$ y $z = u x$ para $\mathbf{x} = (0, 1, 2, 3)$ (:numref:`fig_autograd_detach`). Cuando $u$ sigue conectado al grafo, el gradiente se propaga por ambos caminos y obtenemos $\partial z/\partial x = 3x^2$. Si desconectamos $u$ y llamamos $c$ al resultado, al derivar $z = c x$ tratamos $c$ como una constante y obtenemos $\partial z/\partial x = c = x^2$. Esta desconexión es esencial cuando una red calcula su propio objetivo de bootstrap, como en el Q-learning profundo (véase la :numref:`sec_dqn`).
+Al *desconectar* (detach) un tensor, se crea una vista o una copia con los mismos valores numéricos y sin conexión con sus antecesores en el grafo computacional. Por eso, la retropropagación trata el resultado como una constante. Consideremos $u = x^2$ y $z = u x$ para $\mathbf{x} = (0, 1, 2, 3)$ (:numref:`fig_autograd_detach`). Cuando $u$ sigue conectado al grafo, el gradiente se propaga por ambos caminos y obtenemos $\partial z/\partial x = 3x^2$. Si desconectamos $u$ y llamamos $c$ al resultado, al derivar $z = c x$ tratamos $c$ como una constante y obtenemos $\partial z/\partial x = c = x^2$. Esta desconexión es esencial cuando una red calcula su propio objetivo de bootstrap, como en el Q-learning profundo (véase la :numref:`sec_dqn`).
 
 <!--en:1fe60a00-->
 ![El producto $z = ux$ con $u = x^2$ en dos casos: (a) el primer factor sigue conectado al grafo y (b) se desconecta ese factor. Las flechas azules representan las operaciones de la pasada hacia adelante. Las rojas muestran la pasada hacia atrás y sus etiquetas indican la derivada local por la que se multiplica el gradiente en cada paso. Al desconectar $u$, se crea una constante $c$ con el mismo valor y sin conexión con $x$.](../img/autograd-detach.svg)
@@ -179,7 +179,7 @@ Para una aplicación $\mathbf{f} : \mathbb{R}^n \to \mathbb{R}^m$ con matriz jac
 * **Modo inverso (producto vector-jacobiana, VJP):** Un barrido inverso que parte del vector $\mathbf{v} \in \mathbb{R}^m$ en las salidas calcula $\mathbf{J}^\top \mathbf{v}$. Si partimos del vector $j^\textrm{th}$ de la base canónica, $\mathbf{v} = \mathbf{e}_j$, obtenemos la fila $j$ de $\mathbf{J}$ (se necesitan $m$ barridos para obtener la matriz jacobiana completa).
 
 <!--en:66ded8ad-->
-* **Modo directo (producto jacobiana-vector, en inglés, Jacobian–vector product, JVP):** Un barrido directo que parte de un vector tangente $\mathbf{d} \in \mathbb{R}^n$ en las entradas propaga las derivadas hacia adelante junto con los valores para calcular $\mathbf{J}\mathbf{d}$. Si partimos de $\mathbf{d} = \mathbf{e}_i$, obtenemos la columna $i$ de $\mathbf{J}$ (se necesitan $n$ barridos para obtener la matriz jacobiana completa, con un factor constante de $2\times$ en el uso de memoria).
+* **Modo directo (producto jacobiana-vector; Jacobian–vector product, JVP):** Un barrido directo que parte de un vector tangente $\mathbf{d} \in \mathbb{R}^n$ en las entradas propaga las derivadas hacia adelante junto con los valores para calcular $\mathbf{J}\mathbf{d}$. Si partimos de $\mathbf{d} = \mathbf{e}_i$, obtenemos la columna $i$ de $\mathbf{J}$ (se necesitan $n$ barridos para obtener la matriz jacobiana completa, con un factor constante de $2\times$ en el uso de memoria).
 
 <!--en:ffb242db-->
 ![Dos formas de completar la matriz jacobiana $\mathbf{J}$ de $m \times n$ de una función con $n$ entradas y $m$ salidas. (a) En modo directo se necesitan $n$ barridos en total. (b) En modo inverso se necesitan $m$ barridos en total.](../img/autograd-fwd-vs-rev.svg)

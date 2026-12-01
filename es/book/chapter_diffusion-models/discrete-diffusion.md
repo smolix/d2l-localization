@@ -5,7 +5,7 @@
 Todos los modelos de las secciones anteriores se basaban en añadir ruido gaussiano a vectores continuos: puntos en $\mathbb{R}^2$, intensidades de píxeles o representaciones latentes de un autocodificador. Las secuencias discretas, como los tokens de texto, el código fuente o los tokens de imagen cuantizados, no pueden perturbarse sumándoles pequeños números reales. Mientras que los modelos autorregresivos (:numref:`sec_gpt`) generan $L$ tokens en $L$ pasadas hacia adelante secuenciales de izquierda a derecha, los modelos de difusión discreta generan varios tokens en paralelo en cada evaluación de la red y con contexto bidireccional.
 
 <!--en:26a59434-->
-Para definir la difusión sobre un vocabulario finito, :citet:`Hoogeboom.Nielsen.Jaini.ea.2021` y :citet:`Austin.Johnson.Ho.ea.2021` sustituyeron la perturbación gaussiana por una cadena de Markov de estados discretos regida por matrices de transición $\mathbf{Q}_t$. En texto y códigos discretos, el proceso de corrupción más eficaz es el *núcleo absorbente (de enmascaramiento)* (en inglés, absorbing kernel), que sustituye de forma independiente los tokens por un símbolo de máscara $[\textrm{M}]$ hasta borrar la secuencia por completo. Bajo esta cadena absorbente, la cota inferior variacional de la :numref:`sec_diffusion-design-space` se simplifica a un objetivo de entropía cruzada enmascarada y ponderada :cite:`Sahoo.Arriola.Schiff.ea.2024,Shi.Han.Wang.ea.2024`. En esta sección deducimos la cadena de Markov absorbente y su cota variacional, analizamos el error de independencia que aparece al desenmascarar varios tokens en paralelo en una versión cuantizada de dos tokens de la mezcla de tres modos y en imágenes binarias de Fashion-MNIST, y conectamos la difusión enmascarada con los modelos de lenguaje autorregresivos y enmascarados (la :numref:`sec_transformer` y la :numref:`sec_gpt`).
+Para definir la difusión sobre un vocabulario finito, :citet:`Hoogeboom.Nielsen.Jaini.ea.2021` y :citet:`Austin.Johnson.Ho.ea.2021` sustituyeron la perturbación gaussiana por una cadena de Markov de estados discretos regida por matrices de transición $\mathbf{Q}_t$. En texto y códigos discretos, el proceso de corrupción más eficaz es el *núcleo absorbente (de enmascaramiento)* (absorbing kernel), que sustituye de forma independiente los tokens por un símbolo de máscara $[\textrm{M}]$ hasta borrar la secuencia por completo. Bajo esta cadena absorbente, la cota inferior variacional de la :numref:`sec_diffusion-design-space` se simplifica a un objetivo de entropía cruzada enmascarada y ponderada :cite:`Sahoo.Arriola.Schiff.ea.2024,Shi.Han.Wang.ea.2024`. En esta sección deducimos la cadena de Markov absorbente y su cota variacional, analizamos el error de independencia que aparece al desenmascarar varios tokens en paralelo en una versión cuantizada de dos tokens de la mezcla de tres modos y en imágenes binarias de Fashion-MNIST, y conectamos la difusión enmascarada con los modelos de lenguaje autorregresivos y enmascarados (la :numref:`sec_transformer` y la :numref:`sec_gpt`).
 
 <!--en:a18c4881-->
 ## Corrupción de tokens
@@ -168,7 +168,7 @@ El muestreador de un paso coloca erróneamente $0.314$ de la masa, algo menos qu
 ### Revelado ordenado por confianza
 
 <!--en:9db219f4-->
-Muchos muestreadores prácticos no revelan al azar. MaskGIT :cite:`Chang.Zhang.Jiang.ea.2022` y el modelo de lenguaje por difusión LLaDA :cite:`Nie.Zhu.You.ea.2025` extraen un candidato en cada posición enmascarada, conservan los candidatos más probables según sus propias distribuciones predichas y vuelven a enmascarar los demás. Este *reenmascaramiento por confianza* (en inglés, confidence remasking) elige qué tokens revelar a partir de los valores extraídos. ¿Es eso mejor que un orden aleatorio? La tabla de dos tokens responde sin necesidad de entrenamiento. Para dos tokens, el reenmascaramiento por confianza extrae ambos de sus marginales, $A \sim p^1$ y $B \sim p^2$, conserva la realización más probable bajo su propia marginal y vuelve a extraer el otro de su condicional dado el token conservado. Su tabla de salida es
+Muchos muestreadores prácticos no revelan al azar. MaskGIT :cite:`Chang.Zhang.Jiang.ea.2022` y el modelo de lenguaje por difusión LLaDA :cite:`Nie.Zhu.You.ea.2025` extraen un candidato en cada posición enmascarada, conservan los candidatos más probables según sus propias distribuciones predichas y vuelven a enmascarar los demás. Este *reenmascaramiento por confianza* (confidence remasking) elige qué tokens revelar a partir de los valores extraídos. ¿Es eso mejor que un orden aleatorio? La tabla de dos tokens responde sin necesidad de entrenamiento. Para dos tokens, el reenmascaramiento por confianza extrae ambos de sus marginales, $A \sim p^1$ y $B \sim p^2$, conserva la realización más probable bajo su propia marginal y vuelve a extraer el otro de su condicional dado el token conservado. Su tabla de salida es
 
 <!--en:2dd998ac-->
 donde el primer término conserva la realización $a$ del primer token y el segundo conserva la realización $b$ del segundo. La celda compara esta tabla con las de un paso, dos saltos aleatorios y un orden fijo (el primer token de su marginal y el segundo de su condicional).
@@ -335,7 +335,7 @@ contorno de una prenda, más a menudo el de una prenda promedio que el de alguna
 relleno de textura.
 
 <!--en:423a8961-->
-Para medir lo que pierden cuatro pasos, contamos las *motas* (en inglés, speckles), es decir, los píxeles que difieren
+Para medir lo que pierden cuatro pasos, contamos las *motas* (speckles), es decir, los píxeles que difieren
 de sus cuatro vecinos, en 1000 imágenes de cada tipo, e imprimimos
 cada fracción con su error estándar sobre las 1000 imágenes. Un tercer
 lote realiza 784 saltos, un píxel por salto en promedio, para mostrar lo que
@@ -398,8 +398,7 @@ un token por paso es exacta y su pérdida coincide con la entropía.
 
 <!--en:2e15e121-->
 Si revelamos un token por paso en un orden aleatorio uniforme, el muestreador
-es un *modelo autorregresivo independiente del orden* (en inglés,
-order-agnostic autoregressive model) :cite:`Uria.Murray.Larochelle.2014`, cuya
+es un *modelo autorregresivo independiente del orden* (order-agnostic autoregressive model) :cite:`Uria.Murray.Larochelle.2014`, cuya
 pérdida promedia las log-verosimilitudes negativas de todos los órdenes.
 :citet:`Hoogeboom.Gritsenko.Bastings.ea.2022` demostraron que esta pérdida
 coincide con la cota en tiempo continuo de la
@@ -466,7 +465,7 @@ Cuando los datos escasean y se repiten muchas veces, puede resultar superior
 máscaras aleatorias actúan como aumento de datos. El atractivo de estos
 modelos reside en la decodificación en paralelo, que escribe muchos tokens por
 evaluación de la red y requiere menos pasos secuenciales, y en el rellenado de
-huecos (en inglés, infilling), que condiciona la generación al texto a
+huecos (infilling), que condiciona la generación al texto a
 ambos lados de un espacio vacío.
 
 <!--en:f855e60b-->

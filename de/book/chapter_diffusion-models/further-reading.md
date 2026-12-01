@@ -23,7 +23,7 @@ Dieser Abschnitt versammelt Monografien, Tutorials, Referenzimplementierungen un
 - [*Step-by-Step Diffusion*](https://arxiv.org/abs/2406.08929) :cite:`Nakkiran.Bradley.Zhou.ea.2025` leitet deterministische und stochastische Sampler (:numref:`sec_diffusion-integration` und :numref:`sec_diffusion-samplers`) allein mit elementarer Wahrscheinlichkeitsrechnung her und kommt dabei ohne stochastische Analysis aus.
 
 <!--en:292b57c7-->
-- In seinem [Blog](https://sander.ai/) untersucht Sander Dieleman die Entrauschung (engl. denoising) im Frequenzraum :cite:`Dieleman.2024`, latente Darstellungen (engl. latent representations) :cite:`Dieleman.2025` und Flussabbildungen (engl. flow maps) :cite:`Dieleman.2026`. Außerdem vergleicht er kontinuierliche und diskrete Diffusion für die Sprachmodellierung :cite:`Dieleman.2026b`.
+- In seinem [Blog](https://sander.ai/) untersucht Sander Dieleman die Entrauschung (denoising) im Frequenzraum :cite:`Dieleman.2024`, latente Darstellungen (latent representations) :cite:`Dieleman.2025` und Flussabbildungen (flow maps) :cite:`Dieleman.2026`. Außerdem vergleicht er kontinuierliche und diskrete Diffusion für die Sprachmodellierung :cite:`Dieleman.2026b`.
 
 <!--en:f4863c1d-->
 - Referenzimplementierungen finden sich etwa im [offiziellen DDPM-Repository](https://github.com/hojonathanho/diffusion) :cite:`ho2020denoising`, im [Repository zu Score SDE](https://github.com/yang-song/score_sde_pytorch) :cite:`song2021score` und im [MDLM-Repository](https://github.com/kuleshov-group/mdlm) :cite:`Sahoo.Arriola.Schiff.ea.2024`.
@@ -71,7 +71,7 @@ Fünf Originalarbeiten sind besonders grundlegend. :citet:`Karras.Aittala.Aila.e
 **Übereinstimmung mit dem Prompt.** Der Fréchet-Abstand erfasst die Ähnlichkeit von Verteilungen und gibt daher keinen Aufschluss darüber, wie gut ein Bild zum Prompt passt. CLIPScore :cite:`Hessel.Holtzman.Forbes.ea.2021` misst dazu die Ähnlichkeit zwischen Bild und Bildbeschreibung in einem gemeinsamen Einbettungsraum. GenEval :cite:`Ghosh.Hajishirzi.Schmidt.2023` prüft mit einem Objektdetektor Anzahl, Positionen und Eigenschaften der Objekte.
 
 <!--en:26873971-->
-**Auswendiglernen.** :citet:`Carlini.Hayes.Nasr.ea.2023` extrahieren aus großen Text-zu-Bild-Modellen Bilder, die mit Trainingsbildern nahezu identisch sind. :citet:`Biroli.Bonnaire.deBortoli.ea.2024` unterscheiden im Rückwärtsprozess zwei dynamische Regime: die Festlegung auf eine Klasse (Artbildung) und das Auswendiglernen (engl. memorization) einzelner Trainingspunkte (Kollaps).
+**Auswendiglernen.** :citet:`Carlini.Hayes.Nasr.ea.2023` extrahieren aus großen Text-zu-Bild-Modellen Bilder, die mit Trainingsbildern nahezu identisch sind. :citet:`Biroli.Bonnaire.deBortoli.ea.2024` unterscheiden im Rückwärtsprozess zwei dynamische Regime: die Festlegung auf eine Klasse (Artbildung) und das Auswendiglernen (memorization) einzelner Trainingspunkte (Kollaps).
 
 <!--en:f95f5085-->
 **Generalisierung von Entrauschern.** Der exakte empirische Minimierer des Entrauschungsziels lernt einen endlichen Trainingsdatensatz auswendig. Dennoch zeigen :citet:`Bertrand.Gagneux.Massias.ea.2025`, dass das Rauschen der Zielgrößen allein die Generalisierung nicht erklärt. Auf disjunkten Teilmengen trainierte Entrauscher lernen nahezu identische Score-Felder :cite:`Kadkhodaie.Guth.Simoncelli.ea.2024`. Diese sind weitgehend durch die Lokalität und Äquivarianz der Faltung bestimmt :cite:`Kamb.Ganguli.2025`. Einen Überblick geben :citet:`Massias.Bertrand.2026`.

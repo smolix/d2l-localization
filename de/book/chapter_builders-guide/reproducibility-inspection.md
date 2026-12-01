@@ -2,7 +2,7 @@
 # Reproduzierbarkeit und Modellinspektion
 
 <!--en:8d1c4c05-->
-Angenommen, Sie ändern eine Zeile in einem Trainingsskript, und die Validierungsgenauigkeit auf Fashion-MNIST steigt um 0.3 Prozentpunkte. Um den Erfolg zu beurteilen, müssen Sie wissen, wie stark die Ergebnisse zweier Läufe des *unveränderten* Skripts von sich aus schwanken. In :numref:`subsec_seed_spread` trainieren wir eine Softmax-Regression fünfmal und ändern dabei nur den Zufallsstartwert (engl. random seed). Allein durch andere Anfangsgewichte und eine andere Mischreihenfolge der Batches liegen die endgültigen Genauigkeiten einen bis vier Prozentpunkte auseinander. Darin geht ein Gewinn von 0.3 Punkten völlig unter.
+Angenommen, Sie ändern eine Zeile in einem Trainingsskript, und die Validierungsgenauigkeit auf Fashion-MNIST steigt um 0.3 Prozentpunkte. Um den Erfolg zu beurteilen, müssen Sie wissen, wie stark die Ergebnisse zweier Läufe des *unveränderten* Skripts von sich aus schwanken. In :numref:`subsec_seed_spread` trainieren wir eine Softmax-Regression fünfmal und ändern dabei nur den Zufallsstartwert (random seed). Allein durch andere Anfangsgewichte und eine andere Mischreihenfolge der Batches liegen die endgültigen Genauigkeiten einen bis vier Prozentpunkte auseinander. Darin geht ein Gewinn von 0.3 Punkten völlig unter.
 
 <!--en:413b2575-->
 Bei der Fehlersuche nach einem Trainingsabbruch stellt sich die umgekehrte Frage. Wenn der Verlust nach Stunden des Trainings explodiert und NaN wird, möchten wir die Schritte bis zum Absturz exakt reproduzieren. Dann können wir im laufenden Netz ermitteln, welche Schicht zuerst einen nicht endlichen Wert ausgegeben hat.
@@ -14,7 +14,7 @@ Hier behandeln wir beide Fragen zusammen. Zunächst machen wir Trainingsläufe w
 ## Startwerte und Zufallszahlengeneratoren
 
 <!--en:0127875f-->
-Der Zufall spielt beim Training an mehr Stellen eine Rolle, als viele in der Praxis vermuten: bei der Gewichtsinitialisierung (:numref:`sec_init_param`), bei den Dropout-Masken in jedem Schritt, beim Mischen der Minibatches in jeder Epoche, bei der zufälligen Datenaugmentierung (Ausschnitte, Spiegelungen, Farbjitter) und in den parallelen Arbeitsprozessen des Datenladers. Jede Zufallszahl stammt aus einem *Pseudozufallszahlengenerator* (engl. pseudorandom number generator, PRNG). Dieser Algorithmus ist deterministisch: Sein anfänglicher *Startwert* legt die gesamte Zahlenfolge fest. Setzen wir für jeden Generator in der Pipeline einen Startwert, liegt damit jede einzelne Ziehung fest.
+Der Zufall spielt beim Training an mehr Stellen eine Rolle, als viele in der Praxis vermuten: bei der Gewichtsinitialisierung (:numref:`sec_init_param`), bei den Dropout-Masken in jedem Schritt, beim Mischen der Minibatches in jeder Epoche, bei der zufälligen Datenaugmentierung (Ausschnitte, Spiegelungen, Farbjitter) und in den parallelen Arbeitsprozessen des Datenladers. Jede Zufallszahl stammt aus einem *Pseudozufallszahlengenerator* (pseudorandom number generator, PRNG). Dieser Algorithmus ist deterministisch: Sein anfänglicher *Startwert* legt die gesamte Zahlenfolge fest. Setzen wir für jeden Generator in der Pipeline einen Startwert, liegt damit jede einzelne Ziehung fest.
 
 <!--en:2ba98bfe-->
 ### Globale Startwerte

@@ -5,7 +5,7 @@
 In :numref:`sec_perf_model` dauerte die Aktivierungskette `gelu_ish` mit acht Operationen acht- bis neunmal so lange wie eine einzelne Addition auf demselben Tensor. Jede Operation lief als eigener GPU-Kernel, las ihre Eingaben aus dem DRAM und schrieb ihre Ausgabe dorthin zurück (18 Array-Transfers statt 2). Bei einem kleinen Tensor ist dieselbe Kette aus einem zweiten Grund langsam. Python stößt jede Operation einzeln an, und der Host braucht für den Start jedes Kernels länger als die GPU für dessen Ausführung.
 
 <!--en:b6b2f57c-->
-Beide Kosten entstehen bei der *sofortigen Ausführung* (engl. eager execution). Dabei läuft jede Operation einzeln, sobald Python sie erreicht. Übergeben wir das gesamte Programm vor der Ausführung einem Compiler, können wir beide Kosten senken. Die *Operatorfusion* (engl. operation fusion) fasst Ketten elementweiser Operationen zu einem Kernel zusammen. Er liest die Eingabe einmal und schreibt die Ausgabe einmal. Das senkt die Kosten bei begrenzter Bandbreite. Die *Wiedergabe von Kernelstarts* (engl. kernel replay) zeichnet eine Folge von Kernelstarts auf und wiederholt sie mit einem einzigen Aufruf des Hosts. Damit entfällt der Aufwand für die einzelnen Starts. Ein großes, rechenbegrenztes Matrixprodukt allein profitiert von keinem der beiden Verfahren. Es lohnt sich jedoch, die elementweisen Operationen davor und danach zu kompilieren.
+Beide Kosten entstehen bei der *sofortigen Ausführung* (eager execution). Dabei läuft jede Operation einzeln, sobald Python sie erreicht. Übergeben wir das gesamte Programm vor der Ausführung einem Compiler, können wir beide Kosten senken. Die *Operatorfusion* (operation fusion) fasst Ketten elementweiser Operationen zu einem Kernel zusammen. Er liest die Eingabe einmal und schreibt die Ausgabe einmal. Das senkt die Kosten bei begrenzter Bandbreite. Die *Wiedergabe von Kernelstarts* (kernel replay) zeichnet eine Folge von Kernelstarts auf und wiederholt sie mit einem einzigen Aufruf des Hosts. Damit entfällt der Aufwand für die einzelnen Starts. Ein großes, rechenbegrenztes Matrixprodukt allein profitiert von keinem der beiden Verfahren. Es lohnt sich jedoch, die elementweisen Operationen davor und danach zu kompilieren.
 
 <!--en:5a3b2d23-->
 ## Grapherfassung
@@ -14,7 +14,7 @@ Beide Kosten entstehen bei der *sofortigen Ausführung* (engl. eager execution).
 ### Berechnungsgraphen
 
 <!--en:55d99e6e-->
-Die Operationen eines neuronalen Netzes bilden einen gerichteten *Berechnungsgraphen* (engl. computation graph). Seine Knoten sind elementare Operationen, seine Kanten transportieren Tensoren (:numref:`fig_compute_graph`). Bei sofortiger Ausführung zeichnet Autograd (:numref:`sec_autograd`) während des Vorwärtsdurchlaufs die Operationen für den Rückwärtsdurchlauf auf. Für die Optimierung des Vorwärtsdurchlaufs selbst kommt diese Aufzeichnung zu spät. Bis sie vorliegt, hat jede Operation bereits die Zeit $h$ für den Start durch den Host benötigt und Daten aus dem GPU-Speicher gelesen und dorthin zurückgeschrieben. Um das Programm zu optimieren, brauchen wir die *Grapherfassung* (engl. graph capture). Der Berechnungsgraph muss vorliegen, bevor die Operationen laufen.
+Die Operationen eines neuronalen Netzes bilden einen gerichteten *Berechnungsgraphen* (computation graph). Seine Knoten sind elementare Operationen, seine Kanten transportieren Tensoren (:numref:`fig_compute_graph`). Bei sofortiger Ausführung zeichnet Autograd (:numref:`sec_autograd`) während des Vorwärtsdurchlaufs die Operationen für den Rückwärtsdurchlauf auf. Für die Optimierung des Vorwärtsdurchlaufs selbst kommt diese Aufzeichnung zu spät. Bis sie vorliegt, hat jede Operation bereits die Zeit $h$ für den Start durch den Host benötigt und Daten aus dem GPU-Speicher gelesen und dorthin zurückgeschrieben. Um das Programm zu optimieren, brauchen wir die *Grapherfassung* (graph capture). Der Berechnungsgraph muss vorliegen, bevor die Operationen laufen.
 
 <!--en:27d8c413-->
 ![Berechnungsgraph eines zweischichtigen Netzes mit Verlustfunktion. Das automatische Differenzieren durchläuft ihn rückwärts. Liegt der gesamte Graph bereits vor dem Vorwärtsdurchlauf vor, kann ein Compiler ihn umformen.](../img/mdl-perf-compute-graph.svg)
@@ -23,13 +23,13 @@ Die Operationen eines neuronalen Netzes bilden einen gerichteten *Berechnungsgra
 ### Tracing
 
 <!--en:7cb3ecc9-->
-Moderne Frameworks erfassen Graphen durch *Tracing*. Dazu führen sie die Python-Funktion einmal mit symbolischen *Platzhaltern* (engl. placeholders) aus. Diese haben eine Form und einen Datentyp, aber keine konkreten Zahlenwerte (:numref:`fig_compile_pipelines`). Jede Tensoroperation auf einem Platzhalter ergibt einen Knoten im Graphen. Gewöhnlichen Python-Kontrollfluss, der nur von statischen Formen oder Schleifengrenzen abhängt, löst das Framework beim Tracing auf. Ein Compiler übersetzt den erfassten Graphen anschließend in fusionierte GPU-Kernel und speichert sie zwischen. Spätere Aufrufe mit passenden Eingabeformen und Datentypen verwenden sie erneut.
+Moderne Frameworks erfassen Graphen durch *Tracing*. Dazu führen sie die Python-Funktion einmal mit symbolischen *Platzhaltern* (placeholders) aus. Diese haben eine Form und einen Datentyp, aber keine konkreten Zahlenwerte (:numref:`fig_compile_pipelines`). Jede Tensoroperation auf einem Platzhalter ergibt einen Knoten im Graphen. Gewöhnlichen Python-Kontrollfluss, der nur von statischen Formen oder Schleifengrenzen abhängt, löst das Framework beim Tracing auf. Ein Compiler übersetzt den erfassten Graphen anschließend in fusionierte GPU-Kernel und speichert sie zwischen. Spätere Aufrufe mit passenden Eingabeformen und Datentypen verwenden sie erneut.
 
 <!--en:1c591a15-->
 ![Grapherfassung. Beim ersten Aufruf zeichnet das Framework die Funktion anhand von Platzhaltern auf. Ein Compiler übersetzt den Graphen in Kernel, die spätere Aufrufe mit denselben Formen und Datentypen wiederverwenden. Eine Verzweigung anhand eines Tensorwerts lässt sich so nicht aufzeichnen. Eine neue Form oder ein neuer Datentyp kann eine neue Erfassung auslösen.](../img/mdl-perf-compile-pipelines.svg)
 
 <!--en:8db0d260-->
-In PyTorch fängt `torch.compile` über TorchDynamo den Python-Bytecode ab :cite:`Ansel.Yang.He.ea.2024` und zeichnet die Tensoroperationen als Graphen auf. AOTAutograd erfasst vorab den Graphen für den Rückwärtsdurchlauf. Inductor kompiliert beide Graphen zu fusionierten Triton- und C++-Kerneln. Dynamo fügt *Prüfbedingungen* (engl. guards) für Eingabeformen und Datentypen hinzu. Sind sie erfüllt, springen spätere Aufrufe direkt zu den kompilierten Kerneln.
+In PyTorch fängt `torch.compile` über TorchDynamo den Python-Bytecode ab :cite:`Ansel.Yang.He.ea.2024` und zeichnet die Tensoroperationen als Graphen auf. AOTAutograd erfasst vorab den Graphen für den Rückwärtsdurchlauf. Inductor kompiliert beide Graphen zu fusionierten Triton- und C++-Kerneln. Dynamo fügt *Prüfbedingungen* (guards) für Eingabeformen und Datentypen hinzu. Sind sie erfüllt, springen spätere Aufrufe direkt zu den kompilierten Kerneln.
 
 <!--en:5d9858b6-->
 In JAX zeichnet `jax.jit` die Funktion mit abstrakten Tracer-Objekten in einer typisierten Zwischendarstellung auf (*jaxpr*, einsehbar mit `jax.make_jaxpr`) :cite:`Frostig.Johnson.Leary.2018`. Der XLA-Compiler übersetzt sie in fusionierte GPU-Kernel und speichert diese nach Eingabeform und Datentyp zwischen.
@@ -47,7 +47,7 @@ Da Platzhalter keine Zahlenwerte enthalten, kann ein Tracer eine datenabhängige
 2. Die Erfassung mit einer Fehlermeldung **ablehnen**. Dann muss die Verzweigung als elementare Graphoperation formuliert werden, entweder als *Auswahl* (sie wertet beide Zweige aus und wählt einen aus) oder als *bedingte Operation*.
 
 <!--en:d69e06ac-->
-3. Durch eine *Graphunterbrechung* (engl. graph break) **auf Python zurückgreifen**. Der erste Graph endet an der Bedingung. Python wertet die Verzweigung anhand des tatsächlich berechneten Werts aus, dann geht die Ausführung in einem zweiten kompilierten Graphen weiter.
+3. Durch eine *Graphunterbrechung* (graph break) **auf Python zurückgreifen**. Der erste Graph endet an der Bedingung. Python wertet die Verzweigung anhand des tatsächlich berechneten Werts aus, dann geht die Ausführung in einem zweiten kompilierten Graphen weiter.
 
 <!--en:a7fa1d29-->
 Bei Verzweigungen anhand statischer Tensorformen (`if x.shape[0] > 4:`) steht der Zweig schon beim Tracing fest. Sie brauchen keine Sonderbehandlung. Sehen wir uns an, wie unser Framework mit einer datenabhängigen Verzweigung umgeht.

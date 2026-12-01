@@ -6,16 +6,16 @@ Los modelos de lenguaje basados en recuentos de la :numref:`sec_language-model` 
 10^{60}$ contextos. Incluso una red neuronal que toma como entrada una ventana fija de $m$ embeddings de tokens concatenados :cite:`Bengio.Ducharme.Vincent.ea.2003` carece de información sobre los tokens situados $m + 1$ pasos atrás o más. Además, su número de parámetros crece linealmente con $m$.
 
 <!--en:c144152d-->
-En la :numref:`sec_sequence` presentamos un enfoque fundamentalmente distinto. Un modelo autorregresivo *latente* comprime todo el historial en un vector de tamaño fijo, el *estado oculto* (en inglés, hidden state) $\mathbf{h}_{t-1}$, y predice el siguiente token a partir de ese resumen,
+En la :numref:`sec_sequence` presentamos un enfoque fundamentalmente distinto. Un modelo autorregresivo *latente* comprime todo el historial en un vector de tamaño fijo, el *estado oculto* (hidden state) $\mathbf{h}_{t-1}$, y predice el siguiente token a partir de ese resumen,
 
 <!--en:41496a8b-->
-Con esta recurrencia, el costo computacional por paso se mantiene constante por mucho que crezca el prefijo. Una *red neuronal recurrente* (en inglés, recurrent neural network, RNN) parametriza la función de transición $g$ mediante una capa de red neuronal que usa los mismos pesos en todos los pasos temporales :cite:`elman1990finding`. El *estado oculto* pasa de un paso temporal al siguiente. En cambio, en una red prealimentada, una *capa oculta* (en inglés, hidden layer) se sitúa entre la entrada y la salida dentro de un mismo paso. En esta sección formulamos el modelo de lenguaje con RNN, contamos sus parámetros y calculamos cuántas operaciones requiere. Lo implementamos tanto desde cero como con capas de alto nivel de los frameworks y usamos el texto de *The Time Machine* en ambos casos.
+Con esta recurrencia, el costo computacional por paso se mantiene constante por mucho que crezca el prefijo. Una *red neuronal recurrente* (recurrent neural network, RNN) parametriza la función de transición $g$ mediante una capa de red neuronal que usa los mismos pesos en todos los pasos temporales :cite:`elman1990finding`. El *estado oculto* pasa de un paso temporal al siguiente. En cambio, en una red prealimentada, una *capa oculta* (hidden layer) se sitúa entre la entrada y la salida dentro de un mismo paso. En esta sección formulamos el modelo de lenguaje con RNN, contamos sus parámetros y calculamos cuántas operaciones requiere. Lo implementamos tanto desde cero como con capas de alto nivel de los frameworks y usamos el texto de *The Time Machine* en ambos casos.
 
 <!--en:f018dd4c-->
 ## Redes neuronales recurrentes con estados ocultos
 
 <!--en:12c00de7-->
-La forma más sencilla de entender una RNN es partir de un perceptrón multicapa (en inglés, multilayer perceptron, MLP) con una sola capa oculta (:numref:`sec_mlp`) y añadir una conexión recurrente. Consideremos un minilote (en inglés, minibatch) de $b$ ejemplos con $d$ características cada uno, representado por la matriz $\mathbf{X} \in \mathbb{R}^{b \times d}$. En todo el capítulo usamos $b$ para el tamaño del lote (en inglés, batch size) porque $n$ indica el orden del $n$-grama. Con esta entrada, una capa oculta ordinaria con función de activación $\phi$ calcula
+La forma más sencilla de entender una RNN es partir de un perceptrón multicapa (multilayer perceptron, MLP) con una sola capa oculta (:numref:`sec_mlp`) y añadir una conexión recurrente. Consideremos un minilote (minibatch) de $b$ ejemplos con $d$ características cada uno, representado por la matriz $\mathbf{X} \in \mathbb{R}^{b \times d}$. En todo el capítulo usamos $b$ para el tamaño del lote (batch size) porque $n$ indica el orden del $n$-grama. Con esta entrada, una capa oculta ordinaria con función de activación $\phi$ calcula
 
 <!--en:cf3f1e54-->
 con $\mathbf{W}_{\textrm{xh}} \in \mathbb{R}^{d \times h}$ y $\mathbf{b}_\textrm{h} \in \mathbb{R}^{1 \times h}$. A continuación, la proyección de salida $\mathbf{O} = \mathbf{H} \mathbf{W}_{\textrm{hq}} +
@@ -85,7 +85,7 @@ Un modelo de lenguaje con RNN recibe un identificador de token por paso y predic
 La capa recurrente tiene solo 24 704 parámetros (el 11 % del total del modelo) y requiere $24{,}576$ operaciones de multiplicación y suma por token. En cambio, la capa de embedding y la de salida tienen, respectivamente, una fila y un logit por token del vocabulario. Entre las dos reúnen el 89 % de los parámetros. Solo la proyección de salida requiere $128 \cdot 1{,}027 = 131{,}456$ operaciones de multiplicación y suma por token.
 
 <!--en:7d5acca7-->
-Durante el entrenamiento, en cada paso usamos como entrada el token *de referencia* (en inglés, ground-truth token) del corpus, independientemente de lo que haya predicho el modelo en el paso anterior. Este método se conoce como *teacher forcing*. Como conocemos de antemano todas las entradas de referencia de la ventana, calculamos la pérdida media de entropía cruzada de la ventana (el logaritmo de la perplejidad) en una sola pasada hacia adelante. Durante la generación, en cambio, cada token que elegimos por muestreo o por decodificación voraz sirve de entrada en el paso siguiente. Así, los errores pueden acumularse durante la predicción iterada, como vimos en la predicción iterada a varios pasos de la onda sinusoidal en la :numref:`sec_sequence`.
+Durante el entrenamiento, en cada paso usamos como entrada el token *de referencia* (ground-truth token) del corpus, independientemente de lo que haya predicho el modelo en el paso anterior. Este método se conoce como *teacher forcing*. Como conocemos de antemano todas las entradas de referencia de la ventana, calculamos la pérdida media de entropía cruzada de la ventana (el logaritmo de la perplejidad) en una sola pasada hacia adelante. Durante la generación, en cambio, cada token que elegimos por muestreo o por decodificación voraz sirve de entrada en el paso siguiente. Así, los errores pueden acumularse durante la predicción iterada, como vimos en la predicción iterada a varios pasos de la onda sinusoidal en la :numref:`sec_sequence`.
 
 <!--en:6e98ae08-->
 ## Un modelo de lenguaje con RNN desde cero
@@ -136,7 +136,7 @@ Pasamos un minilote ficticio de índices de token de forma `(batch_size, num_ste
 ## Recorte de gradientes
 
 <!--en:22d48032-->
-Una RNN desenrollada reutiliza la misma función de transición en cada uno de los $T$ pasos. Al multiplicar las matrices jacobianas correspondientes, los gradientes pueden disminuir o crecer exponencialmente con $T$ (:numref:`sec_bptt`). Un pico del gradiente desplaza los parámetros una distancia euclidiana de $\eta\|\mathbf{g}\|$. Ese paso rebasa la región donde es válida la aproximación de Taylor de primer orden y deshace de una vez decenas de actualizaciones. El *recorte de gradientes* (en inglés, gradient clipping) permite conservar $\eta$ y limitar la norma global del gradiente, que se calcula sobre todos los parámetros del modelo. Para imponer el umbral $\theta$, proyectamos $\mathbf{g}$ sobre la bola de radio $\theta$:
+Una RNN desenrollada reutiliza la misma función de transición en cada uno de los $T$ pasos. Al multiplicar las matrices jacobianas correspondientes, los gradientes pueden disminuir o crecer exponencialmente con $T$ (:numref:`sec_bptt`). Un pico del gradiente desplaza los parámetros una distancia euclidiana de $\eta\|\mathbf{g}\|$. Ese paso rebasa la región donde es válida la aproximación de Taylor de primer orden y deshace de una vez decenas de actualizaciones. El *recorte de gradientes* (gradient clipping) permite conservar $\eta$ y limitar la norma global del gradiente, que se calcula sobre todos los parámetros del modelo. Para imponer el umbral $\theta$, proyectamos $\mathbf{g}$ sobre la bola de radio $\theta$:
 
 <!--en:39f3c49c-->
 Si la norma del gradiente supera $\theta$, se reduce a $\theta$ sin cambiar su dirección. Dentro de la bola se conserva el gradiente original (:numref:`fig_grad-clipping`).
@@ -145,7 +145,7 @@ Si la norma del gradiente supera $\theta$, se reduce a $\theta$ sin cambiar su d
 ![Recorte de gradientes como proyección sobre la bola de radio $\theta$. La norma del gradiente $\mathbf{g}$ se reduce a $\theta$ sin cambiar su dirección. El gradiente $\mathbf{g}'$ se conserva porque está dentro de la bola.](../img/mdl-rnn-grad-clipping.svg)
 
 <!--en:456e09f6-->
-Siempre que `gradient_clip_val` sea positivo, `d2l.Trainer` (:numref:`sec_oo-design`) aplica la :eqref:`eq_grad_clipping` justo después de la retropropagación (en inglés, backpropagation) y antes del paso del optimizador.
+Siempre que `gradient_clip_val` sea positivo, `d2l.Trainer` (:numref:`sec_oo-design`) aplica la :eqref:`eq_grad_clipping` justo después de la retropropagación (backpropagation) y antes del paso del optimizador.
 
 <!--en:3b9ad0e3-->
 El siguiente método reescala el gradiente de cada parámetro en la misma zona de memoria.
@@ -166,7 +166,7 @@ El entrenador de JAX actualiza los parámetros mediante una transformación de O
 ### Un modelo sencillo y el papel del recorte de gradientes
 
 <!--en:c57174fa-->
-Primero creamos una instancia del modelo de referencia de 222 915 parámetros ($d = 64$, $h = 128$, sin dropout). Para el descenso de gradiente estocástico (en inglés, stochastic gradient descent, SGD) usamos una tasa de aprendizaje de $\eta = 4$.
+Primero creamos una instancia del modelo de referencia de 222 915 parámetros ($d = 64$, $h = 128$, sin dropout). Para el descenso de gradiente estocástico (stochastic gradient descent, SGD) usamos una tasa de aprendizaje de $\eta = 4$.
 
 <!--en:ee526c68-->
 Antes del entrenamiento, copiamos la matriz de embeddings inicializada al azar, `model.E`, y guardamos la copia como array de NumPy en `E_init`. Así podremos medir cuánto la modifica el SGD.
@@ -247,7 +247,7 @@ La curva explica el empate. Casi toda la mejora se obtiene con el segundo token 
 Una vez entrenado, el modelo de lenguaje genera texto de forma autorregresiva con `predict`. Primero prepara el estado oculto con los tokens del prefijo que proporciona el usuario. Después genera una continuación de `num_tokens` tokens y usa cada token elegido como entrada del paso siguiente. Si `temperature=0.0`, elige el token de mayor puntuación mediante argmax. En los demás casos, muestrea un token de la distribución que resulta de dividir los logits por la temperatura y aplicar la función softmax (véase la :numref:`sec_decoding`).
 
 <!--en:d510cc22-->
-Probemos `model.predict` con decodificación voraz (en inglés, greedy decoding) (`temperature=0.0`). Para ello, generemos una continuación de 50 tokens a partir del prompt `'The Time Traveller'`.
+Probemos `model.predict` con decodificación voraz (greedy decoding) (`temperature=0.0`). Para ello, generemos una continuación de 50 tokens a partir del prompt `'The Time Traveller'`.
 
 <!--en:d85ce0df-->
 La decodificación voraz es determinista. Si al volver a una frase reciente el modelo recupera exactamente el mismo estado oculto y recibe el mismo token de entrada, repite ese ciclo indefinidamente. En la :numref:`sec_decoding` estudiaremos y corregiremos este fallo.

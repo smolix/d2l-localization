@@ -2,13 +2,13 @@
 # Módulos y construcción de modelos
 
 <!--en:7d9b893f-->
-El perceptrón multicapa (en inglés, multilayer perceptron, MLP) de la :numref:`sec_mlp-implementation` tenía solo cuatro arrays de parámetros, tan pocos que podíamos gestionarlos a mano. Las arquitecturas que se usan en la práctica son mucho más complejas. Una red residual moderna para visión artificial apila decenas o cientos de capas. Un modelo de lenguaje como Llama 3 8B :cite:`Grattafiori.Dubey.Jauhri.ea.2024` tiene 8000 millones de parámetros repartidos en 32 bloques Transformer idénticos y distribuye sus pesos en 291 arrays distintos. Cada uno de esos arrays debe llegar al optimizador, guardarse en los checkpoints y transferirse a la GPU. Peor aún, si omitimos un array, no se produce ningún error de sintaxis y sus parámetros quedan sin entrenar o sin guardar, sin aviso alguno.
+El perceptrón multicapa (multilayer perceptron, MLP) de la :numref:`sec_mlp-implementation` tenía solo cuatro arrays de parámetros, tan pocos que podíamos gestionarlos a mano. Las arquitecturas que se usan en la práctica son mucho más complejas. Una red residual moderna para visión artificial apila decenas o cientos de capas. Un modelo de lenguaje como Llama 3 8B :cite:`Grattafiori.Dubey.Jauhri.ea.2024` tiene 8000 millones de parámetros repartidos en 32 bloques Transformer idénticos y distribuye sus pesos en 291 arrays distintos. Cada uno de esos arrays debe llegar al optimizador, guardarse en los checkpoints y transferirse a la GPU. Peor aún, si omitimos un array, no se produce ningún error de sintaxis y sus parámetros quedan sin entrenar o sin guardar, sin aviso alguno.
 
 <!--en:bf206375-->
 Los frameworks de aprendizaje profundo resuelven este problema de gestión con una sola abstracción recursiva, el *módulo*. Un módulo puede representar una capa, un grupo de capas o un modelo completo. Tiene sus propios parámetros y módulos hijos, y define un cálculo hacia adelante que transforma las entradas en salidas. Como los módulos se anidan unos dentro de otros, toda arquitectura forma un árbol de módulos (:numref:`fig_blocks`). Al recorrer este árbol, cada framework encuentra todos los parámetros, siempre que cada hijo esté correctamente *registrado* en su módulo padre.
 
 <!--en:7d26260e-->
-Esta sección es práctica. Si ya ha construido módulos personalizados, puede repasar brevemente los fundamentos. Deténgase, sin embargo, en cómo funciona el registro y qué ocurre si se omite un módulo. Es fácil cometer ese error sin advertirlo. Veremos cómo programar cálculos hacia adelante personalizados, como los de las conexiones residuales, y cómo la inicialización diferida (en inglés, lazy initialization) determina las formas al recibir los datos. También agruparemos los hiperparámetros de la arquitectura en un objeto de configuración compacto. En secciones posteriores usaremos el mismo recorrido del árbol para contar parámetros (:numref:`sec_parameters`), inicializar pesos (:numref:`sec_init_param`), guardar checkpoints (:numref:`sec_read_write`) y colocar modelos en las GPU (:numref:`sec_use_gpu`).
+Esta sección es práctica. Si ya ha construido módulos personalizados, puede repasar brevemente los fundamentos. Deténgase, sin embargo, en cómo funciona el registro y qué ocurre si se omite un módulo. Es fácil cometer ese error sin advertirlo. Veremos cómo programar cálculos hacia adelante personalizados, como los de las conexiones residuales, y cómo la inicialización diferida (lazy initialization) determina las formas al recibir los datos. También agruparemos los hiperparámetros de la arquitectura en un objeto de configuración compacto. En secciones posteriores usaremos el mismo recorrido del árbol para contar parámetros (:numref:`sec_parameters`), inicializar pesos (:numref:`sec_init_param`), guardar checkpoints (:numref:`sec_read_write`) y colocar modelos en las GPU (:numref:`sec_use_gpu`).
 
 <!--en:3e7fa56c-->
 ![Árbol de módulos del MLP residual que se construye al final de esta sección. Cada arista lleva el nombre con el que el módulo padre registró al hijo. La ruta desde la raíz hasta un parámetro determina su nombre, en este caso `1.body.0.weight`. Los bloques del 2 al 4 repiten el bloque 1.](../img/bg-module-names.svg)
@@ -20,7 +20,7 @@ Esta sección es práctica. Si ya ha construido módulos personalizados, puede r
 ### Contenedores secuenciales y registro
 
 <!--en:66d0b2e9-->
-Todos los modelos que escribimos desde la :numref:`sec_oo-design` son módulos, porque `d2l.Module` hereda de la clase base de módulos de cada framework. La forma más rápida de montar un pipeline de capas es usar un *contenedor secuencial*, que encadena sus módulos hijos. A continuación construimos un MLP con una capa oculta de 256 unidades ReLU y 10 salidas, igual que en la :numref:`sec_mlp-implementation`. Le pasamos un minilote (en inglés, minibatch) de dos ejemplos con 20 características cada uno.
+Todos los modelos que escribimos desde la :numref:`sec_oo-design` son módulos, porque `d2l.Module` hereda de la clase base de módulos de cada framework. La forma más rápida de montar un pipeline de capas es usar un *contenedor secuencial*, que encadena sus módulos hijos. A continuación construimos un MLP con una capa oculta de 256 unidades ReLU y 10 salidas, igual que en la :numref:`sec_mlp-implementation`. Le pasamos un minilote (minibatch) de dos ejemplos con 20 características cada uno.
 
 <!--en:47fb3413-->
 En Gluon, la clase base es `nn.Block`. El contenedor `nn.Sequential` añade capas mediante `add`, y `initialize()` prepara los parámetros antes de la primera llamada (:numref:`sec_lazy_init`).
@@ -35,7 +35,7 @@ En Keras, la clase base es `tf.keras.layers.Layer` (los métodos de entrenamient
 En Flax NNX, la clase base es `nnx.Module` y el contenedor `nnx.Sequential` encadena las capas que recibe como argumentos. Al construirse, las capas reservan memoria para sus parámetros con `rngs`.
 
 <!--en:52e05fa0-->
-El contenedor guarda sus módulos hijos en un *registro* ordenado que asocia cada nombre con un módulo hijo. Durante la pasada hacia adelante (en inglés, forward pass), recorre esa tabla en el orden de inserción.
+El contenedor guarda sus módulos hijos en un *registro* ordenado que asocia cada nombre con un módulo hijo. Durante la pasada hacia adelante (forward pass), recorre esa tabla en el orden de inserción.
 
 <!--en:a044a938-->
 Al imprimir el bloque, aparecen sus módulos hijos con sus índices como claves (`0`, `1`).
@@ -74,7 +74,7 @@ En Flax NNX, el método de pasada hacia adelante es `__call__`.
 Veamos de nuevo el mismo MLP:
 
 <!--en:1edf8555-->
-Creamos una instancia de `MLP` y llamamos a `net(X)`. Así se ejecuta el método de pasada hacia adelante que definimos. El método transforma el lote (en inglés, batch) de entrada `X`, de forma $2 \times 20$, en un tensor de salida de forma `(2, 10)`:
+Creamos una instancia de `MLP` y llamamos a `net(X)`. Así se ejecuta el método de pasada hacia adelante que definimos. El método transforma el lote (batch) de entrada `X`, de forma $2 \times 20$, en un tensor de salida de forma `(2, 10)`:
 
 <!--en:c1205484-->
 En MXNet, `net.initialize()` crea primero los parámetros.
@@ -131,10 +131,10 @@ El siguiente bloque guarda sus capas en una lista común. Cuando `net.initialize
 En Keras, lo habitual es guardar una pila de capas en una lista común porque, al examinar los atributos, Keras también inspecciona el contenido de las listas:
 
 <!--en:6b853614-->
-La pasada hacia adelante se completa, pero `collect_params()` devuelve un diccionario vacío. Si el diccionario de parámetros está completamente vacío, `Trainer` falla de inmediato. En este ejemplo, el modelo está *parcialmente* registrado porque las capas externas son atributos y las internas están en una lista común. En ese caso, el fallo pasa inadvertido durante el entrenamiento. Damos un paso de descenso de gradiente estocástico (en inglés, stochastic gradient descent, SGD) con ese modelo y comprobamos qué pesos cambian:
+La pasada hacia adelante se completa, pero `collect_params()` devuelve un diccionario vacío. Si el diccionario de parámetros está completamente vacío, `Trainer` falla de inmediato. En este ejemplo, el modelo está *parcialmente* registrado porque las capas externas son atributos y las internas están en una lista común. En ese caso, el fallo pasa inadvertido durante el entrenamiento. Damos un paso de descenso de gradiente estocástico (stochastic gradient descent, SGD) con ese modelo y comprobamos qué pesos cambian:
 
 <!--en:07dcffb0-->
-La pasada hacia adelante se completa, pero `net.parameters()` no devuelve ningún parámetro porque `__setattr__` trata una `list` común de Python como un atributo ordinario y no la reconoce como contenedor de módulos. Si el modelo no tiene ningún parámetro registrado, `torch.optim.SGD` lo rechaza. El caso de un modelo *parcialmente* registrado es más problemático. Aquí las capas externas son atributos y las internas están en una lista común. Damos un paso de descenso de gradiente estocástico (en inglés, stochastic gradient descent, SGD) y comprobamos qué pesos cambian:
+La pasada hacia adelante se completa, pero `net.parameters()` no devuelve ningún parámetro porque `__setattr__` trata una `list` común de Python como un atributo ordinario y no la reconoce como contenedor de módulos. Si el modelo no tiene ningún parámetro registrado, `torch.optim.SGD` lo rechaza. El caso de un modelo *parcialmente* registrado es más problemático. Aquí las capas externas son atributos y las internas están en una lista común. Damos un paso de descenso de gradiente estocástico (stochastic gradient descent, SGD) y comprobamos qué pesos cambian:
 
 <!--en:67d15464-->
 Como Keras examina el contenido de las listas de Python que se asignan a atributos, registra automáticamente los 7946 parámetros ($20 \cdot 256 + 256 + 256 \cdot 10 + 10$). El error estructural que Keras sí impide es añadir una capa *después* de construir el modelo:
@@ -188,7 +188,7 @@ La :numref:`fig_bg_residual-block` muestra estas conexiones. Para sumar $\mathbf
 Keras determina automáticamente la anchura de entrada al construir la capa. Quien invoca la capa debe proporcionar una entrada con `num_hiddens` columnas para que la suma pueda efectuarse.
 
 <!--en:b3997517-->
-Un método de pasada hacia adelante también puede depender de valores que no son entradas ni parámetros entrenables. Podemos guardar una constante escalar como atributo ordinario de Python. En cambio, un tensor que mantiene estadísticas móviles de las entradas se actualiza a partir de los datos. Hay que guardarlo en los checkpoints y transferirlo junto con el modelo al cambiar de dispositivo. El optimizador no debe actualizarlo. En la :numref:`subsec_params_buffers` veremos cómo registrar estos *búferes* (en inglés, buffers) no entrenables.
+Un método de pasada hacia adelante también puede depender de valores que no son entradas ni parámetros entrenables. Podemos guardar una constante escalar como atributo ordinario de Python. En cambio, un tensor que mantiene estadísticas móviles de las entradas se actualiza a partir de los datos. Hay que guardarlo en los checkpoints y transferirlo junto con el modelo al cambiar de dispositivo. El optimizador no debe actualizarlo. En la :numref:`subsec_params_buffers` veremos cómo registrar estos *búferes* (buffers) no entrenables.
 
 <!--en:df0d8080-->
 ### Ejecución inmediata y compilada
@@ -197,13 +197,13 @@ Un método de pasada hacia adelante también puede depender de valores que no so
 Hasta ahora, las pasadas hacia adelante se han ejecutado como cualquier otro código de Python, una operación a la vez. Sin embargo, para eliminar el costo adicional de Python y fusionar operaciones, los frameworks pueden registrar un cálculo una sola vez y ejecutar el grafo compilado en las llamadas posteriores. Esta ganancia de velocidad tiene una contrapartida. Durante la pasada hacia adelante, la ejecución compilada restringe el uso de estructuras de flujo de control de Python que dependen de los datos.
 
 <!--en:0f653f04-->
-Tanto `Block` de Gluon como `nn.Module` de PyTorch usan por defecto la *ejecución inmediata* (en inglés, eager execution). Las instrucciones de Python se ejecutan una a una, de modo que el flujo de control que depende de los datos funciona igual que en NumPy (veremos la compilación de grafos en el :numref:`chap_performance`).
+Tanto `Block` de Gluon como `nn.Module` de PyTorch usan por defecto la *ejecución inmediata* (eager execution). Las instrucciones de Python se ejecutan una a una, de modo que el flujo de control que depende de los datos funciona igual que en NumPy (veremos la compilación de grafos en el :numref:`chap_performance`).
 
 <!--en:fecd9d53-->
 Las llamadas directas usan la ejecución inmediata, pero `d2l.Trainer` compila los pasos de entrenamiento con `tf.function`. Para ello, registra una sola vez las operaciones de `call` con tensores simbólicos sin valores concretos. Como Keras no aplica AutoGraph dentro de `Layer.call`, un bucle `while` de Python cuya condición depende de los valores de los tensores falla al registrar las operaciones:
 
 <!--en:dd8fde7b-->
-Las llamadas directas usan la ejecución inmediata, pero `d2l.Trainer` compila los pasos de entrenamiento con `nnx.jit`. Para ello, registra una sola vez las operaciones de `__call__` con *trazadores* abstractos (en inglés, tracers) que representan formas y tipos de datos, pero carecen de valores concretos. Si la condición de un bucle `while` de Python depende de un trazador, se produce un error:
+Las llamadas directas usan la ejecución inmediata, pero `d2l.Trainer` compila los pasos de entrenamiento con `nnx.jit`. Para ello, registra una sola vez las operaciones de `__call__` con *trazadores* abstractos (tracers) que representan formas y tipos de datos, pero carecen de valores concretos. Si la condición de un bucle `while` de Python depende de un trazador, se produce un error:
 
 <!--en:0c994920-->
 La ejecución inmediata admite el bucle que depende de los datos. En cambio, al registrar las operaciones no se puede convertir un tensor simbólico o un trazador en un `bool` de Python, por lo que se necesita `tf.while_loop` o `jax.lax.while_loop`. Los bucles que recorren la estructura estática del modelo, como el que recorre `self.modules`, se desenrollan sin dificultad durante el registro.
@@ -236,7 +236,7 @@ Al pasar el primer minilote `X` por la red, las formas se propagan de una capa a
 ### Inicialización tras una pasada de prueba
 
 <!--en:c9e15c74-->
-Con las capas de inicialización diferida evitamos propagar a mano las dimensiones de entrada de una capa a la siguiente, una tarea en la que es fácil cometer errores en modelos profundos. La contrapartida es que los tensores de parámetros solo adquieren su forma definitiva cuando los datos pasan por la red. Antes de esa primera pasada no podemos consultar el número de parámetros ni aplicar inicializadores que dependan de la forma, como el que se usa en la inicialización de Xavier (:numref:`subsec_xavier`). Por tanto, en un modelo de inicialización diferida debemos registrar el inicializador de antemano o aplicarlo después de una *pasada de prueba* (en inglés, dry run). En esa única pasada hacia adelante usamos un minilote ficticio para determinar todas las formas y descartamos la salida.
+Con las capas de inicialización diferida evitamos propagar a mano las dimensiones de entrada de una capa a la siguiente, una tarea en la que es fácil cometer errores en modelos profundos. La contrapartida es que los tensores de parámetros solo adquieren su forma definitiva cuando los datos pasan por la red. Antes de esa primera pasada no podemos consultar el número de parámetros ni aplicar inicializadores que dependan de la forma, como el que se usa en la inicialización de Xavier (:numref:`subsec_xavier`). Por tanto, en un modelo de inicialización diferida debemos registrar el inicializador de antemano o aplicarlo después de una *pasada de prueba* (dry run). En esa única pasada hacia adelante usamos un minilote ficticio para determinar todas las formas y descartamos la salida.
 
 <!--en:c69436d6-->
 `net.initialize(init.Xavier())` registra el inicializador de antemano y lo aplica automáticamente en la primera pasada hacia adelante.
@@ -266,7 +266,7 @@ Las capas de Keras reciben `kernel_initializer` al construirse y lo aplican cuan
 ¿Podemos reconstruir un modelo entrenado solo a partir de los tensores de pesos que guardamos? No del todo. Un modelo entrenado consta tanto de los arrays numéricos como del código que los interpreta. En los ejemplos anteriores fijamos cada anchura y cada profundidad directamente en las llamadas a los constructores. Un archivo de pesos solo refleja esas decisiones de forma indirecta. Las formas de los tensores revelan las anchuras de las capas, pero los arrays no indican qué opción se eligió cuando esta no tiene parámetros, como ocurre con ReLU y tanh.
 
 <!--en:7b055e8e-->
-Por tanto, conviene reunir los hiperparámetros de la arquitectura que varían entre experimentos en un objeto de *configuración* (en inglés, *config*). Podemos registrar la configuración junto con las métricas y guardarla junto a los checkpoints. El código define la topología, es decir, qué calcula cada bloque y cómo se conectan los bloques entre sí. En el ejemplo siguiente, una clase de datos de Python (`dataclass`) reúne cuatro campos de la arquitectura. La función de construcción `build` crea un árbol de módulos completo a partir de cualquier configuración:
+Por tanto, conviene reunir los hiperparámetros de la arquitectura que varían entre experimentos en un objeto de *configuración* (*config*). Podemos registrar la configuración junto con las métricas y guardarla junto a los checkpoints. El código define la topología, es decir, qué calcula cada bloque y cómo se conectan los bloques entre sí. En el ejemplo siguiente, una clase de datos de Python (`dataclass`) reúne cuatro campos de la arquitectura. La función de construcción `build` crea un árbol de módulos completo a partir de cualquier configuración:
 
 <!--en:e0efcad6-->
 Una sola configuración especifica por completo una instancia de la arquitectura con una proyección de entrada que pasa de `num_inputs` a `num_hiddens`, `num_blocks` bloques residuales y un cabezal de salida. Al principio, `blocks` es una lista temporal de Python. Aquí podemos usarla sin riesgo porque, al desempaquetarla en el contenedor secuencial, cada bloque se registra de inmediato. Como cada capa especifica tanto la anchura de entrada como la de salida, podemos inspeccionar y contar los parámetros de inmediato sin hacer una pasada de prueba.

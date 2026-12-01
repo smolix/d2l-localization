@@ -88,6 +88,20 @@ class TestCheck(unittest.TestCase):
         errors, _ = self.check('$x$2 とします。', en)
         self.assertTrue(any('closing $' in e for e in errors))
 
+    def test_gloss_label_is_warning(self):
+        en = 'We surround the input with a border of zeros (*padding*).'
+        for tr in ('Rodeamos la entrada con un marco de ceros (*relleno*; en inglés, padding).',
+                   'Wir umgeben die Eingabe mit einem Rand aus Nullen (*Auffüllen*, engl. padding).',
+                   'Rodeamos la entrada con ceros (en inglés, padding).'):
+            err, warn = self.check(tr, en)
+            self.assertEqual(err, [], tr)
+            self.assertTrue(any('language label' in w for w in warn), tr)
+        err, warn = self.check('Rodeamos la entrada con un marco de ceros (*relleno*; padding).', en)
+        self.assertFalse(any('language label' in w for w in warn))
+        # prose that mentions the language is not a gloss
+        err, warn = self.check('Textos en inglés, y más.', 'Text in English, and more.')
+        self.assertFalse(any('language label' in w for w in warn))
+
     def test_structure(self):
         self.assertTrue(self.check('## 損失関数', '# The Loss', 'heading')[0])
         self.assertEqual(self.check('## 損失関数 {.unnumbered}', '## The Loss {.unnumbered}',

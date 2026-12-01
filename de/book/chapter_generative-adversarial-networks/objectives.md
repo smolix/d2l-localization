@@ -2,10 +2,10 @@
 # Adversariale Zielfunktionen und Divergenzen
 
 <!--en:f7a226f3-->
-Die meisten GAN-Implementierungen bieten mehrere austauschbare Zielfunktionen für das Training an: den nicht sättigenden logistischen Verlust, kleinste Quadrate (LSGAN), den Hinge-Verlust und den Wasserstein-Verlust. In :numref:`sec_basic_gan` haben wir die logistische Zielfunktion untersucht. Ihr optimaler Diskriminator liefert das logarithmische Dichteverhältnis (engl. log density ratio) $\lambda(x) = \log(p(x)/q(x))$. Ihr Minimax-Wert entspricht bis auf Skalierung und Verschiebung der Jensen-Shannon-Divergenz. Diese sättigt, sobald sich die Träger von $p$ und $q$ nicht mehr überlappen. Welche Divergenzen messen die anderen Zielfunktionen? Wenn die generierten Samples weit von den Daten entfernt liegen, woran liegt dann ein verschwindender Gradient: an der Verlustfunktion (engl. loss function), der Architektur des Kritikers oder der zugrunde liegenden Divergenz?
+Die meisten GAN-Implementierungen bieten mehrere austauschbare Zielfunktionen für das Training an: den nicht sättigenden logistischen Verlust, kleinste Quadrate (LSGAN), den Hinge-Verlust und den Wasserstein-Verlust. In :numref:`sec_basic_gan` haben wir die logistische Zielfunktion untersucht. Ihr optimaler Diskriminator liefert das logarithmische Dichteverhältnis (log density ratio) $\lambda(x) = \log(p(x)/q(x))$. Ihr Minimax-Wert entspricht bis auf Skalierung und Verschiebung der Jensen-Shannon-Divergenz. Diese sättigt, sobald sich die Träger von $p$ und $q$ nicht mehr überlappen. Welche Divergenzen messen die anderen Zielfunktionen? Wenn die generierten Samples weit von den Daten entfernt liegen, woran liegt dann ein verschwindender Gradient: an der Verlustfunktion (loss function), der Architektur des Kritikers oder der zugrunde liegenden Divergenz?
 
 <!--en:1f477316-->
-Die Zielfunktionen dieser Familie unterscheiden sich entweder darin, wie sie die Ausgaben des Kritikers bewerten, oder in der Funktionenklasse $\mathcal{T}$, über die der Kritiker optimiert. Ohne Nebenbedingungen messen Kritiker mit Klassifikationsverlusten (engl. classification losses) $f$-Divergenzen. Diese hängen nur vom punktweisen Dichteverhältnis $p(x)/q(x)$ ab. Beschränken wir den Kritiker auf eine Klasse glatter Funktionen und verwenden lineare Auszahlungen, erhalten wir *integrale Wahrscheinlichkeitsmetriken* (engl. integral probability metrics, IPMs). Dazu zählen die Maximum Mean Discrepancy (MMD) und die Wasserstein-1-Distanz ($W_1$). Beide erfassen räumliche Abstände auch bei disjunkten Trägern. Wir leiten beide Familien her und vergleichen ihr Verhalten an weit auseinanderliegenden eindimensionalen Gauß-Verteilungen und einer zweidimensionalen Gauß-Mischung.
+Die Zielfunktionen dieser Familie unterscheiden sich entweder darin, wie sie die Ausgaben des Kritikers bewerten, oder in der Funktionenklasse $\mathcal{T}$, über die der Kritiker optimiert. Ohne Nebenbedingungen messen Kritiker mit Klassifikationsverlusten (classification losses) $f$-Divergenzen. Diese hängen nur vom punktweisen Dichteverhältnis $p(x)/q(x)$ ab. Beschränken wir den Kritiker auf eine Klasse glatter Funktionen und verwenden lineare Auszahlungen, erhalten wir *integrale Wahrscheinlichkeitsmetriken* (integral probability metrics, IPMs). Dazu zählen die Maximum Mean Discrepancy (MMD) und die Wasserstein-1-Distanz ($W_1$). Beide erfassen räumliche Abstände auch bei disjunkten Trägern. Wir leiten beide Familien her und vergleichen ihr Verhalten an weit auseinanderliegenden eindimensionalen Gauß-Verteilungen und einer zweidimensionalen Gauß-Mischung.
 
 <!--en:7e9338cb-->
 ## Allgemeine Formulierung
@@ -62,10 +62,10 @@ Jeder Verlust ordnet demselben Paar $(p, q)$ auf Grundlage derselben A-posterior
 Symmetrische Klassifikationsverluste verwenden dieselbe Auszahlungsfunktion $\ell$ für die Margin. Bei echten Samples wenden sie diese auf $D(x)$ an, bei generierten auf $-D(x')$ ($\ell_p(t) = \ell(t)$, $\ell_q(t) = \ell(-t)$):
 
 <!--en:28a91d63-->
-Der vorzeichenbehaftete Score $t$ ($+D(x)$ für echte Daten, $-D(x')$ für generierte Daten) ist die *Margin* der Klassifikation. An jedem Punkt $x$ gilt $p(x)\ell(t) + q(x)\ell(-t) = 2m(x)\big[\eta(x)\ell(t) + (1 - \eta(x))\ell(-t)\big]$ mit $m = (p+q)/2$ und $\eta(x) = p(x)/(p(x)+q(x))$. Der kleinste punktweise erwartete Verlust bei gegebener A-posteriori-Wahrscheinlichkeit $\eta$ heißt *bedingtes Bayes-Risiko* (engl. conditional Bayes risk):
+Der vorzeichenbehaftete Score $t$ ($+D(x)$ für echte Daten, $-D(x')$ für generierte Daten) ist die *Margin* der Klassifikation. An jedem Punkt $x$ gilt $p(x)\ell(t) + q(x)\ell(-t) = 2m(x)\big[\eta(x)\ell(t) + (1 - \eta(x))\ell(-t)\big]$ mit $m = (p+q)/2$ und $\eta(x) = p(x)/(p(x)+q(x))$. Der kleinste punktweise erwartete Verlust bei gegebener A-posteriori-Wahrscheinlichkeit $\eta$ heißt *bedingtes Bayes-Risiko* (conditional Bayes risk):
 
 <!--en:d1b97b41-->
-Als Infimum affiner Funktionen von $\eta$ ist $L(\eta)$ auf $[0, 1]$ konkav. Ein konstanter Kritiker ($t = 0$) erreicht das Risiko $L(\tfrac12)$. Um wie viel die Beobachtung von $x$ das Risiko senkt, misst die *Differenz der Bayes-Risiken* (engl. Bayes-risk gap):
+Als Infimum affiner Funktionen von $\eta$ ist $L(\eta)$ auf $[0, 1]$ konkav. Ein konstanter Kritiker ($t = 0$) erreicht das Risiko $L(\tfrac12)$. Um wie viel die Beobachtung von $x$ das Risiko senkt, misst die *Differenz der Bayes-Risiken* (Bayes-risk gap):
 
 <!--en:ebfced29-->
 Diese Differenz bestimmt den optimalen Wert $\sup_D V_\ell(D) = 2\Delta_\ell(p, q) - 2L(\tfrac12)$. Aus der Jensen-Ungleichung und $\mathbb{E}_m[\eta] = \tfrac12$ folgt $\Delta_\ell(p, q) \geq 0$.
@@ -167,10 +167,10 @@ Ohne Nebenbedingung an $\mathcal{F}$ könnten wir $T$ mit einer beliebig großen
 ### Maximum Mean Discrepancy (MMD)
 
 <!--en:9ee89f9c-->
-Gegeben sei ein positiv definiter Kernel $k(x, x')$, zum Beispiel der gaußsche RBF-Kernel $k(x, x') = \exp(-\|x - x'\|^2/(2s^2))$ mit Bandbreite $s$. Wählen wir für $\mathcal{F}$ die Einheitskugel des Hilbertraums mit reproduzierendem Kern $k$ (engl. reproducing kernel Hilbert space, RKHS), so erhalten wir die *Maximum Mean Discrepancy* :cite:`Gretton.Borgwardt.Rasch.ea.2012` (:numref:`sec_mdl-ipm-mmd`). Ihr Quadrat lässt sich in geschlossener Form durch Erwartungswerte paarweiser Kernel-Auswertungen ausdrücken:
+Gegeben sei ein positiv definiter Kernel $k(x, x')$, zum Beispiel der gaußsche RBF-Kernel $k(x, x') = \exp(-\|x - x'\|^2/(2s^2))$ mit Bandbreite $s$. Wählen wir für $\mathcal{F}$ die Einheitskugel des Hilbertraums mit reproduzierendem Kern $k$ (reproducing kernel Hilbert space, RKHS), so erhalten wir die *Maximum Mean Discrepancy* :cite:`Gretton.Borgwardt.Rasch.ea.2012` (:numref:`sec_mdl-ipm-mmd`). Ihr Quadrat lässt sich in geschlossener Form durch Erwartungswerte paarweiser Kernel-Auswertungen ausdrücken:
 
 <!--en:77f3fd92-->
-Die bis auf Skalierung optimale Testfunktion ist die *Zeugenfunktion* (engl. witness function) $w(x) = \mathbb{E}_{\tilde x \sim p}[k(x, \tilde x)] - \mathbb{E}_{\tilde x' \sim q}[k(x, \tilde x')]$. Sie misst für einen Punkt die Differenz seiner mittleren Ähnlichkeit zu Punkten aus $p$ und seiner mittleren Ähnlichkeit zu Punkten aus $q$. Da :eqref:`eq_gan_mmd2` kein Kritikernetz erfordert, kann der Generator den erwartungstreuen Schätzer `mmd2_unbiased` für endliche Stichproben direkt minimieren. In :numref:`sec_dcgan` berechnen wir damit auch die KID.
+Die bis auf Skalierung optimale Testfunktion ist die *Zeugenfunktion* (witness function) $w(x) = \mathbb{E}_{\tilde x \sim p}[k(x, \tilde x)] - \mathbb{E}_{\tilde x' \sim q}[k(x, \tilde x')]$. Sie misst für einen Punkt die Differenz seiner mittleren Ähnlichkeit zu Punkten aus $p$ und seiner mittleren Ähnlichkeit zu Punkten aus $q$. Da :eqref:`eq_gan_mmd2` kein Kritikernetz erfordert, kann der Generator den erwartungstreuen Schätzer `mmd2_unbiased` für endliche Stichproben direkt minimieren. In :numref:`sec_dcgan` berechnen wir damit auch die KID.
 
 <!--en:3822fbdf-->
 ### Wasserstein-1-Distanz ($W_1$)
@@ -185,10 +185,10 @@ Dabei bezeichnet $\Pi(p, q)$ die Menge der gemeinsamen Transportpläne mit Randv
 In höheren Dimensionen verwenden Wasserstein-GANs (WGANs) vor allem drei Verfahren, um die 1-Lipschitz-Bedingung für einen durch ein neuronales Netz dargestellten Kritiker $T$ näherungsweise durchzusetzen:
 
 <!--en:1a69e02c-->
-1. Die *Gewichtsbegrenzung* (engl. weight clipping) :cite:`Arjovsky.Chintala.Bottou.2017` beschränkt die Gewichte auf $[-c, c]$. Damit erzwingt sie $\kappa$-Lipschitz-Stetigkeit mit einer architekturabhängigen Konstanten $\kappa$, schränkt aber die Kapazität des Netzes ein.
+1. Die *Gewichtsbegrenzung* (weight clipping) :cite:`Arjovsky.Chintala.Bottou.2017` beschränkt die Gewichte auf $[-c, c]$. Damit erzwingt sie $\kappa$-Lipschitz-Stetigkeit mit einer architekturabhängigen Konstanten $\kappa$, schränkt aber die Kapazität des Netzes ein.
 
 <!--en:2fc08a11-->
-2. Die *Gradientenstrafe* (engl. gradient penalty, WGAN-GP) :cite:`Gulrajani.Ahmed.Arjovsky.ea.2017` addiert den Term $\gamma\,\mathbb{E}[(\|\nabla_x T(\tilde x)\| - 1)^2]$ für zufällig gewählte Zwischenpunkte $\tilde x = u x + (1-u)x'$ auf den Strecken zwischen echten und generierten Samples.
+2. Die *Gradientenstrafe* (gradient penalty, WGAN-GP) :cite:`Gulrajani.Ahmed.Arjovsky.ea.2017` addiert den Term $\gamma\,\mathbb{E}[(\|\nabla_x T(\tilde x)\| - 1)^2]$ für zufällig gewählte Zwischenpunkte $\tilde x = u x + (1-u)x'$ auf den Strecken zwischen echten und generierten Samples.
 
 <!--en:7f48a98e-->
 3. Die *spektrale Normalisierung* :cite:`Miyato.Kataoka.Koyama.ea.2018` teilt jede Gewichtsmatrix durch ihren größten Singulärwert $\sigma_{\max}(W)$. Damit beschränkt sie die Lipschitz-Konstante jeder linearen Schicht nach oben durch $1$.
@@ -200,7 +200,7 @@ Der Hinge-Verlust verbindet beide Familien: Für $|D(x)| \leq 1$ sind seine Ausz
 ### Stichprobenkomplexität in hohen Dimensionen
 
 <!--en:63570ae4-->
-Die MMD mit festem Kernel und die empirische Distanz $W_1$ unterscheiden sich deutlich in ihrer Stichprobenkomplexität (engl. sample complexity). Der erwartungstreue Schätzer für $\mathrm{MMD}^2$ konvergiert mit der dimensionsunabhängigen Rate $O(n^{-1/2})$ :cite:`Gretton.Borgwardt.Rasch.ea.2012`. Die geschätzte Größe selbst, also $\mathrm{MMD}^2$ für eine gegebene Verschiebung bei festem Kernel, kann allerdings mit wachsender Dimension abnehmen :cite:`Ramdas.Reddi.Poczos.ea.2015`. Die empirische $W_1$-Distanz, bei der wir die empirischen Verteilungen einsetzen, leidet in Dimension $d_x > 2$ mit der Rate $O(n^{-1/d_x})$ unter dem Fluch der Dimensionalität :cite:`Weed.Bach.2019`. Variationsschätzer für $f$-Divergenzen können wiederum eine hohe Varianz aufweisen, wenn $\rho = p/q$ groß ist. In der dualen Schranke für die Vorwärts-KL-Divergenz hat etwa $e^{T^\star(x') - 1} = \rho(x')$ unter $q$ die Varianz $\chi^2(p \,\|\, q)$. Sie kann selbst dann unendlich sein, wenn $D_{\textrm{KL}}(p \,\|\, q) < \infty$ gilt (Aufgabe :exref:`ex_objectives-estimation-and-dimension`).
+Die MMD mit festem Kernel und die empirische Distanz $W_1$ unterscheiden sich deutlich in ihrer Stichprobenkomplexität (sample complexity). Der erwartungstreue Schätzer für $\mathrm{MMD}^2$ konvergiert mit der dimensionsunabhängigen Rate $O(n^{-1/2})$ :cite:`Gretton.Borgwardt.Rasch.ea.2012`. Die geschätzte Größe selbst, also $\mathrm{MMD}^2$ für eine gegebene Verschiebung bei festem Kernel, kann allerdings mit wachsender Dimension abnehmen :cite:`Ramdas.Reddi.Poczos.ea.2015`. Die empirische $W_1$-Distanz, bei der wir die empirischen Verteilungen einsetzen, leidet in Dimension $d_x > 2$ mit der Rate $O(n^{-1/d_x})$ unter dem Fluch der Dimensionalität :cite:`Weed.Bach.2019`. Variationsschätzer für $f$-Divergenzen können wiederum eine hohe Varianz aufweisen, wenn $\rho = p/q$ groß ist. In der dualen Schranke für die Vorwärts-KL-Divergenz hat etwa $e^{T^\star(x') - 1} = \rho(x')$ unter $q$ die Varianz $\chi^2(p \,\|\, q)$. Sie kann selbst dann unendlich sein, wenn $D_{\textrm{KL}}(p \,\|\, q) < \infty$ gilt (Aufgabe :exref:`ex_objectives-estimation-and-dimension`).
 
 <!--en:fee94940-->
 ## Gradienten fern und nah an den Daten

@@ -83,7 +83,7 @@ Hacer tender $a\to-\infty$ y $b\to\infty$ confirma que el área total bajo cualq
 ### La función de distribución acumulada
 
 <!--en:079a7c09-->
-A menudo conviene trabajar con una función cuyos valores sean verdaderas probabilidades y que sirva por igual para variables discretas y continuas. La *función de distribución acumulada* (en inglés, cumulative distribution function, c.d.f.) de $X$ da la probabilidad de que $X$ tome un valor menor o igual que $x$. Cuando $X$ tiene densidad, esto es el área bajo la densidad a la izquierda de $x$:
+A menudo conviene trabajar con una función cuyos valores sean verdaderas probabilidades y que sirva por igual para variables discretas y continuas. La *función de distribución acumulada* (cumulative distribution function, c.d.f.) de $X$ da la probabilidad de que $X$ tome un valor menor o igual que $x$. Cuando $X$ tiene densidad, esto es el área bajo la densidad a la izquierda de $x$:
 
 <!--en:d09f4650-->
 En otras palabras, $F$ recorre la recta real de izquierda a derecha acumulando probabilidad a su paso. Empieza en $0$ cuando $x\to-\infty$ y asciende hasta $1$ cuando $x\to\infty$. Nunca puede decrecer, porque la densidad no negativa $p$ solo añade área, y siempre que $X$ tiene densidad, $F$ es continua. Para nuestro dardo la calculamos desde el principio: $F(r)=0$ para $r<0$, $F(r)=r^2$ para $0\le r\le 1$ y $F(r)=1$ para $r>1$. De esa función partimos, y la densidad $2r$ salió directamente de ella.

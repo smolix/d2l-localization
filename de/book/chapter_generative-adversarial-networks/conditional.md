@@ -2,7 +2,7 @@
 # Bedingte Generierung
 
 <!--en:e739237a-->
-Die Generatoren in :numref:`sec_basic_gan` und :numref:`sec_dcgan` sind *unbedingt* (engl. unconditional). Sie ziehen zufällige Samples aus der Randverteilung der Daten $p(x)$. Eine gewünschte Klasse, ein Textprompt oder ein Eingabebild lässt sich dabei nicht vorgeben. Kurz nach der ursprünglichen Arbeit über GANs führten :citet:`Mirza.Osindero.2014` *bedingte GANs* (engl. conditional GANs, cGANs) ein. Dabei erhalten sowohl der Generator als auch der Diskriminator eine Bedingungsvariable $c$ als Eingabe. Wir schreiben dafür $G(z, c)$ und $D(x, c)$.
+Die Generatoren in :numref:`sec_basic_gan` und :numref:`sec_dcgan` sind *unbedingt* (unconditional). Sie ziehen zufällige Samples aus der Randverteilung der Daten $p(x)$. Eine gewünschte Klasse, ein Textprompt oder ein Eingabebild lässt sich dabei nicht vorgeben. Kurz nach der ursprünglichen Arbeit über GANs führten :citet:`Mirza.Osindero.2014` *bedingte GANs* (conditional GANs, cGANs) ein. Dabei erhalten sowohl der Generator als auch der Diskriminator eine Bedingungsvariable $c$ als Eingabe. Wir schreiben dafür $G(z, c)$ und $D(x, c)$.
 
 <!--en:2b358c20-->
 In diesem Abschnitt gehen wir drei Fragen nach:
@@ -56,10 +56,10 @@ Andererseits bestimmt für jede Bedingung $c$ ihre A-priori-Wahrscheinlichkeit $
 :numref:`fig_gan_conditioning` zeigt die drei wichtigsten Möglichkeiten, einem Generator oder Diskriminator eine Bedingung $c$ zu übergeben:
 
 <!--en:2cac0d6b-->
-1. Bei der *Verkettung* (engl. concatenation) :cite:`Mirza.Osindero.2014` betten wir $c$ in einen Vektor $e_c$ ein. Diesen verketten wir mit dem latenten Vektor $z$ oder erweitern ihn durch Broadcasting und verketten ihn mit den räumlichen Merkmalskarten.
+1. Bei der *Verkettung* (concatenation) :cite:`Mirza.Osindero.2014` betten wir $c$ in einen Vektor $e_c$ ein. Diesen verketten wir mit dem latenten Vektor $z$ oder erweitern ihn durch Broadcasting und verketten ihn mit den räumlichen Merkmalskarten.
 
 <!--en:f9729191-->
-2. Die *Merkmalsmodulation* (engl. feature modulation) skaliert und verschiebt jeden Kanal einer intermediären Merkmalskarte $h$ mithilfe erlernter Funktionen von $c$ gemäß $a(c) \odot h + b(c)$. Normalisieren wir $h$ zuerst, erhalten wir die *bedingte Batchnormalisierung* :cite:`De-Vries.Strub.Mary.ea.2017,Brock.Donahue.Simonyan.2019` (oder AdaIN / FiLM). So fließt die Bedingung bei jeder Auflösung in den Generator ein.
+2. Die *Merkmalsmodulation* (feature modulation) skaliert und verschiebt jeden Kanal einer intermediären Merkmalskarte $h$ mithilfe erlernter Funktionen von $c$ gemäß $a(c) \odot h + b(c)$. Normalisieren wir $h$ zuerst, erhalten wir die *bedingte Batchnormalisierung* :cite:`De-Vries.Strub.Mary.ea.2017,Brock.Donahue.Simonyan.2019` (oder AdaIN / FiLM). So fließt die Bedingung bei jeder Auflösung in den Generator ein.
 
 <!--en:6a3fc184-->
 3. Der *Projektionskopf des Diskriminators* :cite:`Miyato.Koyama.2018` bildet das innere Produkt einer Klasseneinbettung $e_c$ mit dem durch Pooling gewonnenen Merkmalsvektor $\phi(x)$ des Diskriminators und addiert einen unbedingten Score $\psi_0(x)$.
@@ -80,7 +80,7 @@ Bevor wir die Schicht ausführen, können wir zwei Vorhersagen treffen. Bei der 
 Wenden wir den Satz von Bayes $p(x \mid c) = p(c \mid x)p(x)/p(c)$ auf Zähler und Nenner von :eqref:`eq_gan_cond_dstar` an (mit gemeinsamer A-priori-Verteilung $p(c)$), so zerfällt der optimale bedingte Kritiker in zwei Terme:
 
 <!--en:aaed50b8-->
-Der erste Term misst die *Klassenübereinstimmung* (engl. class alignment) anhand des logarithmierten Verhältnisses der A-posteriori-Wahrscheinlichkeiten der Klasse bei $x$ für echte und generierte Daten. Der zweite Term misst, *wie realistisch das Sample unabhängig von der Klasse ist*. Wir modellieren beide A-posteriori-Verteilungen als Softmax-Klassifikatoren mit gemeinsamer Merkmalsdarstellung $\phi(x)$, nämlich $p(c \mid x) \propto \exp(u_c^\top \phi(x))$ und $q(c \mid x) \propto \exp(w_c^\top \phi(x))$. Ihr logarithmiertes Verhältnis ist dann $(u_c - w_c)^\top \phi(x)$ zuzüglich der von $c$ unabhängigen Differenz der logarithmierten Zustandssummen. Wir fassen diese Differenz und $\log(p(x)/q(x))$ in einem einzigen skalaren Ausgabekopf $\psi_0(x)$ zusammen und setzen $e_c = u_c - w_c$. So erhalten wir den *Projektionsdiskriminator* von :citet:`Miyato.Koyama.2018` (Aufgabe :exref:`ex_conditional-projection-derivation-modeled-both`, zum Vergleich siehe das GAN mit Hilfsklassifikator in Aufgabe :exref:`ex_conditional-auxiliary-classifier-bias`):
+Der erste Term misst die *Klassenübereinstimmung* (class alignment) anhand des logarithmierten Verhältnisses der A-posteriori-Wahrscheinlichkeiten der Klasse bei $x$ für echte und generierte Daten. Der zweite Term misst, *wie realistisch das Sample unabhängig von der Klasse ist*. Wir modellieren beide A-posteriori-Verteilungen als Softmax-Klassifikatoren mit gemeinsamer Merkmalsdarstellung $\phi(x)$, nämlich $p(c \mid x) \propto \exp(u_c^\top \phi(x))$ und $q(c \mid x) \propto \exp(w_c^\top \phi(x))$. Ihr logarithmiertes Verhältnis ist dann $(u_c - w_c)^\top \phi(x)$ zuzüglich der von $c$ unabhängigen Differenz der logarithmierten Zustandssummen. Wir fassen diese Differenz und $\log(p(x)/q(x))$ in einem einzigen skalaren Ausgabekopf $\psi_0(x)$ zusammen und setzen $e_c = u_c - w_c$. So erhalten wir den *Projektionsdiskriminator* von :citet:`Miyato.Koyama.2018` (Aufgabe :exref:`ex_conditional-projection-derivation-modeled-both`, zum Vergleich siehe das GAN mit Hilfsklassifikator in Aufgabe :exref:`ex_conditional-auxiliary-classifier-bias`):
 
 <!--en:c8f97d50-->
 ## Klassenbedingte Generierung mit CIFAR-10
@@ -146,7 +146,7 @@ Ein bedingter Generator kann in drei verschiedenen Punkten versagen:
 3. *mangelnde Vielfalt innerhalb der Klassen* (Modusausfall innerhalb jeder Klasse).
 
 <!--en:78fb2bb0-->
-Wie :numref:`tab_gan_cond_failures` zeigt, erfasst keine einzelne Metrik alle drei Fehlerarten. Wir kombinieren deshalb einen *Prüfklassifikator* (engl. referee classifier) zur Messung der Klassenübereinstimmung mit marginalen Merkmalsabständen (FD und $\mathrm{MMD}^2$). Hinzu kommen *klassenweise* bestimmte $K$-NN-Präzision und -Trefferquote.
+Wie :numref:`tab_gan_cond_failures` zeigt, erfasst keine einzelne Metrik alle drei Fehlerarten. Wir kombinieren deshalb einen *Prüfklassifikator* (referee classifier) zur Messung der Klassenübereinstimmung mit marginalen Merkmalsabständen (FD und $\mathrm{MMD}^2$). Hinzu kommen *klassenweise* bestimmte $K$-NN-Präzision und -Trefferquote.
 
 <!--en:facee8cb-->
 :Welche Metriken welche Fehler bei der bedingten Generierung erkennen.

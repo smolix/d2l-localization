@@ -2,10 +2,10 @@
 # Recurrencias lineales y barridos paralelos
 
 <!--en:4ac014eb-->
-Las redes recurrentes con puertas de la :numref:`sec_lstm` pueden conservar información durante cientos de pasos. Sin embargo, siguen procesando cada secuencia token a token porque las puertas y el estado candidato de cada paso dependen del estado anterior $\mathbf{h}_{t-1}$. Para una secuencia de $4{,}096$ tokens, una unidad recurrente con puertas (en inglés, gated recurrent unit, GRU) ejecuta $4{,}096$ actualizaciones secuenciales. Durante el entrenamiento, esta ejecución en serie deja inactiva gran parte de la GPU. En cambio, un Transformer procesa todas las posiciones en paralelo mediante grandes multiplicaciones de matrices. ¿Puede una red recurrente mantener un estado de tamaño $O(1)$ durante la generación autorregresiva y procesar todas las posiciones en paralelo durante el entrenamiento?
+Las redes recurrentes con puertas de la :numref:`sec_lstm` pueden conservar información durante cientos de pasos. Sin embargo, siguen procesando cada secuencia token a token porque las puertas y el estado candidato de cada paso dependen del estado anterior $\mathbf{h}_{t-1}$. Para una secuencia de $4{,}096$ tokens, una unidad recurrente con puertas (gated recurrent unit, GRU) ejecuta $4{,}096$ actualizaciones secuenciales. Durante el entrenamiento, esta ejecución en serie deja inactiva gran parte de la GPU. En cambio, un Transformer procesa todas las posiciones en paralelo mediante grandes multiplicaciones de matrices. ¿Puede una red recurrente mantener un estado de tamaño $O(1)$ durante la generación autorregresiva y procesar todas las posiciones en paralelo durante el entrenamiento?
 
 <!--en:67051a91-->
-Sí, basta con que las puertas y el estado candidato dependan solo de la entrada actual $\mathbf{x}_t$. Así, la recurrencia es *lineal* (o, más precisamente, *afín*) respecto a $\mathbf{h}_{t-1}$. Las actualizaciones afines se pueden componer de forma asociativa, como en las sumas de prefijos :cite:`Hillis.Steele.1986`. De este modo se obtienen los $T$ estados en $\lceil \log_2 T \rceil$ rondas paralelas. Partiremos de un decaimiento escalar para llegar a la GRU mínima (`MinGRU`) de :citet:`Feng.Tung.Ahmed.ea.2024`. Implementaremos el barrido asociativo paralelo (en inglés, parallel associative scan) y evaluaremos `MinGRU` en el modelado del lenguaje byte a byte con WikiText-103. Para secuencias de hasta $16{,}384$ tokens, compararemos cómo varía con la longitud el tiempo transcurrido para este modelo, las GRU secuenciales y la atención causal.
+Sí, basta con que las puertas y el estado candidato dependan solo de la entrada actual $\mathbf{x}_t$. Así, la recurrencia es *lineal* (o, más precisamente, *afín*) respecto a $\mathbf{h}_{t-1}$. Las actualizaciones afines se pueden componer de forma asociativa, como en las sumas de prefijos :cite:`Hillis.Steele.1986`. De este modo se obtienen los $T$ estados en $\lceil \log_2 T \rceil$ rondas paralelas. Partiremos de un decaimiento escalar para llegar a la GRU mínima (`MinGRU`) de :citet:`Feng.Tung.Ahmed.ea.2024`. Implementaremos el barrido asociativo paralelo (parallel associative scan) y evaluaremos `MinGRU` en el modelado del lenguaje byte a byte con WikiText-103. Para secuencias de hasta $16{,}384$ tokens, compararemos cómo varía con la longitud el tiempo transcurrido para este modelo, las GRU secuenciales y la atención causal.
 
 <!--en:553186e2-->
 ## Recurrencias lineales
@@ -20,7 +20,7 @@ Partamos de un estado escalar $h_t$ que conserva una fracción fija $a \in (0, 1
 Al desenrollar la :eqref:`eq_lr-scalar`, expresamos $h_t$ directamente en función de las entradas anteriores:
 
 <!--en:734ee400-->
-Cada $h_t$ es una suma móvil con ponderación exponencial de las entradas hasta el paso actual. Los pesos tienen una semivida (en inglés, half-life) de $\ln 2 / \ln(1/a)$ pasos ($\approx 7$ pasos para $a = 0.9$ y $\approx 693$ pasos para $a = 0.999$). El gradiente $\partial h_t / \partial x_s = a^{t-s}$ decae exactamente al mismo ritmo.
+Cada $h_t$ es una suma móvil con ponderación exponencial de las entradas hasta el paso actual. Los pesos tienen una semivida (half-life) de $\ln 2 / \ln(1/a)$ pasos ($\approx 7$ pasos para $a = 0.9$ y $\approx 693$ pasos para $a = 0.999$). El gradiente $\partial h_t / \partial x_s = a^{t-s}$ decae exactamente al mismo ritmo.
 
 <!--en:c91506e0-->
 ### Decaimiento dependiente de la entrada
@@ -41,10 +41,10 @@ Como $\mathbf{a}_t$ y $\mathbf{b}_t$ dependen solo de $\mathbf{x}_t$, podemos ca
 Veamos los tres términos en los que interviene el estado anterior $\mathbf{h}_{t-1}$ en la GRU estándar de la :numref:`sec_gru`:
 
 <!--en:4f6d73de-->
-y, a continuación, calculamos $\mathbf{h}_t = \mathbf{z}_t \odot \mathbf{h}_{t-1} + (1 - \mathbf{z}_t) \odot \tilde{\mathbf{h}}_t$. Al suprimir las tres dependencias recurrentes señaladas, desaparece por completo la puerta de reinicio (en inglés, reset gate) $\mathbf{r}_t$ y obtenemos la *GRU mínima* (*minGRU*) de :citet:`Feng.Tung.Ahmed.ea.2024`:
+y, a continuación, calculamos $\mathbf{h}_t = \mathbf{z}_t \odot \mathbf{h}_{t-1} + (1 - \mathbf{z}_t) \odot \tilde{\mathbf{h}}_t$. Al suprimir las tres dependencias recurrentes señaladas, desaparece por completo la puerta de reinicio (reset gate) $\mathbf{r}_t$ y obtenemos la *GRU mínima* (*minGRU*) de :citet:`Feng.Tung.Ahmed.ea.2024`:
 
 <!--en:cd1cdd19-->
-Esta recurrencia afín tiene la forma de la :eqref:`eq_affine_recurrence`, con vector de decaimiento $\mathbf{a}_t = \mathbf{z}_t$ y vector de escritura $\mathbf{b}_t = (1 - \mathbf{z}_t) \odot \tilde{\mathbf{h}}_t$. Si contamos solo los pesos de las matrices, el número de parámetros de la capa pasa de $6d^2$ a $2d^2$. En una sola capa minGRU, la puerta no puede depender de la información que ya contiene $\mathbf{h}_{t-1}$. Al apilar varios bloques minGRU con perceptrones multicapa (en inglés, multilayer perceptron, MLP) aplicados por separado en cada posición, recuperamos parte de esa capacidad y mantenemos la evaluación en paralelo a lo largo de la secuencia. Las puertas de cada capa tienen acceso a los estados de la capa anterior. Así obtenemos una ronda de cálculo de puertas dependientes del estado por capa. En una GRU, hay una ronda en cada paso. En la :numref:`subsec_dn-state-tracking` medimos las limitaciones que impone un número fijo de rondas.
+Esta recurrencia afín tiene la forma de la :eqref:`eq_affine_recurrence`, con vector de decaimiento $\mathbf{a}_t = \mathbf{z}_t$ y vector de escritura $\mathbf{b}_t = (1 - \mathbf{z}_t) \odot \tilde{\mathbf{h}}_t$. Si contamos solo los pesos de las matrices, el número de parámetros de la capa pasa de $6d^2$ a $2d^2$. En una sola capa minGRU, la puerta no puede depender de la información que ya contiene $\mathbf{h}_{t-1}$. Al apilar varios bloques minGRU con perceptrones multicapa (multilayer perceptron, MLP) aplicados por separado en cada posición, recuperamos parte de esa capacidad y mantenemos la evaluación en paralelo a lo largo de la secuencia. Las puertas de cada capa tienen acceso a los estados de la capa anterior. Así obtenemos una ronda de cálculo de puertas dependientes del estado por capa. En una GRU, hay una ronda en cada paso. En la :numref:`subsec_dn-state-tracking` medimos las limitaciones que impone un número fijo de rondas.
 
 <!--en:ab53b684-->
 ## Barridos paralelos
@@ -68,7 +68,7 @@ La :numref:`fig_scan_tree` ilustra el esquema paralelo de duplicación del strid
 ![Barrido paralelo de ocho pasos. Cada recuadro indica qué pasos se combinan para obtener su valor. La notación $(1{:}4)$ representa los pasos del 1 al 4. En cada ronda, cada posición se combina con la que está un stride fijo más atrás, si existe (flechas azules). El stride se duplica de una ronda a la siguiente. Las flechas discontinuas indican que el valor se copia sin cambios. Los recuadros de color verde azulado contienen prefijos completos. Tras $\log_2 8 = 3$ rondas, cada posición contiene su prefijo completo.](../img/mdl-modernrnn-scan-tree.svg)
 
 <!--en:c677c2e4-->
-El esquema de duplicación del stride de Hillis y Steele requiere $O(T \log_2 T)$ combinaciones en $\lceil \log_2 T \rceil$ rondas paralelas. El barrido en árbol *de trabajo óptimo* (en inglés, work-efficient) de :citet:`Blelloch.1990` requiere $\sim 2T$ combinaciones en $2\lceil \log_2 T \rceil$ rondas. El número de combinaciones por ronda disminuye durante el barrido ascendente y aumenta durante el descendente.
+El esquema de duplicación del stride de Hillis y Steele requiere $O(T \log_2 T)$ combinaciones en $\lceil \log_2 T \rceil$ rondas paralelas. El barrido en árbol *de trabajo óptimo* (work-efficient) de :citet:`Blelloch.1990` requiere $\sim 2T$ combinaciones en $2\lceil \log_2 T \rceil$ rondas. El número de combinaciones por ronda disminuye durante el barrido ascendente y aumenta durante el descendente.
 
 <!--en:507bf689-->
 Implementamos el esquema de duplicación del stride en unas pocas líneas en `associative_scan`.
@@ -95,7 +95,7 @@ Los resultados del barrido paralelo y del bucle secuencial coinciden dentro de l
 ### La minGRU para el modelado de texto
 
 <!--en:f66dc32e-->
-Aplicamos `linear_scan` a los coeficientes que obtenemos con dos proyecciones lineales ($\mathbf{W}_\textrm{z}$ y $\mathbf{W}_\textrm{h}$). Así implementamos `MinGRU` según la :eqref:`eq_mingru` como sustituto directo de otros mezcladores de secuencias (en inglés, sequence mixer) en `d2l.SeqLM`.
+Aplicamos `linear_scan` a los coeficientes que obtenemos con dos proyecciones lineales ($\mathbf{W}_\textrm{z}$ y $\mathbf{W}_\textrm{h}$). Así implementamos `MinGRU` según la :eqref:`eq_mingru` como sustituto directo de otros mezcladores de secuencias (sequence mixer) en `d2l.SeqLM`.
 
 <!--en:c39b4c56-->
 En el modelado de WikiText-103 byte a byte, ¿cuánto disminuye la calidad del modelo si se elimina $\mathbf{h}_{t-1}$ de las entradas de las puertas? Usamos exactamente la configuración de la :numref:`subsec_deep-rnn` (4 bloques de `d2l.SeqLM`, ventanas de 128 bytes y 1000 pasos). Primero definimos `text_model` y agrupamos en `arms` las tres variantes de la comparación. Comparamos `GRU` ($d = 256$, $3.81\textrm{M}$ parámetros) con una `minGRU` de igual anchura ($d = 256$, $2.76\textrm{M}$ parámetros) y con una `minGRU` más ancha, de igual número de parámetros que la GRU (`minGRU, d=302`, $3.81\textrm{M}$ parámetros):
@@ -104,7 +104,7 @@ En el modelado de WikiText-103 byte a byte, ¿cuánto disminuye la calidad del m
 Cargamos el conjunto de datos `WikiText103` con ventanas de 128 bytes, ejecutamos `d2l.text_table` con las tres variantes y conservamos el primer modelo `minGRU` entrenado para examinarlo:
 
 <!--en:78a5f29d-->
-A igual anchura ($d = 256$), la pérdida final de `minGRU` supera en $\sim 0.05$ nats por byte la de `GRU` ($1.35$ frente a $1.30$). Con el mismo número de parámetros (`minGRU, d=302`), la diferencia se reduce en unas dos quintas partes y la pérdida baja a $\sim 1.33$. Así, el modelo queda a la par de la red neuronal recurrente simple (en inglés, recurrent neural network, RNN) con activación $\tanh$ de la :numref:`subsec_deep-rnn`. Su pérdida queda por debajo de la del modelo de referencia con atención ($1.38$). Además, se entrena con un barrido paralelo en lugar de un bucle secuencial.
+A igual anchura ($d = 256$), la pérdida final de `minGRU` supera en $\sim 0.05$ nats por byte la de `GRU` ($1.35$ frente a $1.30$). Con el mismo número de parámetros (`minGRU, d=302`), la diferencia se reduce en unas dos quintas partes y la pérdida baja a $\sim 1.33$. Así, el modelo queda a la par de la red neuronal recurrente simple (recurrent neural network, RNN) con activación $\tanh$ de la :numref:`subsec_deep-rnn`. Su pérdida queda por debajo de la del modelo de referencia con atención ($1.38$). Además, se entrena con un barrido paralelo en lugar de un bucle secuencial.
 
 <!--en:6f13ac1c-->
 ### Análisis del modelo entrenado
@@ -119,7 +119,7 @@ Al poner el estado a cero, la pérdida de validación aumenta de $1.35$ a $2.48$
 También podemos examinar la distribución de los factores de decaimiento $\mathbf{z}_t$ de las puertas de actualización del primer bloque antes y después del entrenamiento. Añadimos `first_mixer_input` a `d2l.SeqLM` para extraer los embeddings normalizados de los tokens que recibe el primer mezclador.
 
 <!--en:4eaa1a18-->
-Pasamos un minilote (en inglés, minibatch) de validación por `first_gates` tanto con una `minGRU` sin entrenar como con el modelo entrenado `model`. Para cada modelo, la tabla muestra qué fracción de las puertas de actualización supera cada umbral ($0.5$, $0.9$ y $0.99$):
+Pasamos un minilote (minibatch) de validación por `first_gates` tanto con una `minGRU` sin entrenar como con el modelo entrenado `model`. Para cada modelo, la tabla muestra qué fracción de las puertas de actualización supera cada umbral ($0.5$, $0.9$ y $0.99$):
 
 <!--en:09683d25-->
 El entrenamiento multiplica por más de diez la proporción de puertas con una semivida de $\ge 7$ bytes ($g > 0.9$), que pasa del $\sim 1\%$ a cerca del $18\%$. Estas semividas corresponden a las escalas temporales que se necesitan para captar palabras en ventanas de 128 bytes. En cambio, con los sesgos inicializados en cero, casi ninguna puerta llega a $g > 0.99$ (semivida de 69 bytes).
@@ -158,7 +158,7 @@ Tanto `GRU` como `minGRU` requieren $O(Td^2)$ operaciones para las proyecciones 
 ### Costo medido
 
 <!--en:388695b3-->
-Para ver dónde se cruzan estas leyes de escalado en hardware real, medimos el tiempo conjunto de una pasada hacia adelante y una pasada hacia atrás en float16 con una anchura de $d = 256$. Mantenemos fijo el número total de tokens por lote (en inglés, batch) en $B \times T = 65{,}536$ y variamos la longitud de secuencia $T$ de $512$ a $16{,}384$. Con un número total de tokens fijo, la curva de tiempo será horizontal para cualquier capa cuyo costo por secuencia sea estrictamente lineal en $T$. En cambio, si predominan los $O(T)$ pasos secuenciales o el trabajo de $O(T^2)$ en operaciones por pares, el tiempo de ejecución se duplicará cada vez que se duplique $T$.
+Para ver dónde se cruzan estas leyes de escalado en hardware real, medimos el tiempo conjunto de una pasada hacia adelante y una pasada hacia atrás en float16 con una anchura de $d = 256$. Mantenemos fijo el número total de tokens por lote (batch) en $B \times T = 65{,}536$ y variamos la longitud de secuencia $T$ de $512$ a $16{,}384$. Con un número total de tokens fijo, la curva de tiempo será horizontal para cualquier capa cuyo costo por secuencia sea estrictamente lineal en $T$. En cambio, si predominan los $O(T)$ pasos secuenciales o el trabajo de $O(T^2)$ en operaciones por pares, el tiempo de ejecución se duplicará cada vez que se duplique $T$.
 
 <!--en:83efca2c-->
 Ejecutamos `time_call` para las longitudes de secuencia $T \in \{512, 1024, 2048, 4096, 8192, 16384\}$ y comparamos el tiempo transcurrido de `GRU`, `minGRU` y `attention` en una gráfica con ambos ejes en escala logarítmica:

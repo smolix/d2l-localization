@@ -2,7 +2,7 @@
 # Lineare Regression von Grund auf
 
 <!--en:6c096796-->
-Wir kennen nun die Theorie der linearen Regression (:numref:`sec_linear_regression`) und haben einen synthetischen Datensatz, dessen wahre Parameter wir kennen (:numref:`sec_synthetic-regression-data`). Damit können wir die Theorie in Code umsetzen und an den Daten erproben. In diesem Abschnitt schreiben wir alle Bestandteile des Trainings selbst: die Initialisierung der Parameter, den linearen Vorwärtsdurchlauf (engl. forward pass), den quadratischen Verlust (engl. squared loss), die Ableitungsberechnung, den Minibatch-Iterator und die Schleife für den stochastischen Gradientenabstieg (engl. stochastic gradient descent, SGD). Dazu genügen elementare Tensoroperationen und automatisches Differenzieren (engl. automatic differentiation). Da wir jeden Schritt selbst schreiben, sehen wir, wie die Gradienten fließen und wie Hyperparameter wie die Lernrate (engl. learning rate) die Konvergenz beeinflussen. Sobald wir die einzelnen Schritte verstehen, fassen wir sie in :numref:`sec_oo-design` zu wiederverwendbaren Klassen zusammen (`Module`, `DataModule` und `Trainer`). In :numref:`sec_linear_concise` genügen für dasselbe Modell wenige Zeilen Code, weil wir Schichten, eingebaute Verlustfunktionen (engl. loss functions) und Optimierer des Frameworks nutzen.
+Wir kennen nun die Theorie der linearen Regression (:numref:`sec_linear_regression`) und haben einen synthetischen Datensatz, dessen wahre Parameter wir kennen (:numref:`sec_synthetic-regression-data`). Damit können wir die Theorie in Code umsetzen und an den Daten erproben. In diesem Abschnitt schreiben wir alle Bestandteile des Trainings selbst: die Initialisierung der Parameter, den linearen Vorwärtsdurchlauf (forward pass), den quadratischen Verlust (squared loss), die Ableitungsberechnung, den Minibatch-Iterator und die Schleife für den stochastischen Gradientenabstieg (stochastic gradient descent, SGD). Dazu genügen elementare Tensoroperationen und automatisches Differenzieren (automatic differentiation). Da wir jeden Schritt selbst schreiben, sehen wir, wie die Gradienten fließen und wie Hyperparameter wie die Lernrate (learning rate) die Konvergenz beeinflussen. Sobald wir die einzelnen Schritte verstehen, fassen wir sie in :numref:`sec_oo-design` zu wiederverwendbaren Klassen zusammen (`Module`, `DataModule` und `Trainer`). In :numref:`sec_linear_concise` genügen für dasselbe Modell wenige Zeilen Code, weil wir Schichten, eingebaute Verlustfunktionen (loss functions) und Optimierer des Frameworks nutzen.
 
 <!--en:1396cf9a-->
 ## Modell, Verlust und Gradient
@@ -95,7 +95,7 @@ Der Kern der Trainingsschleife umfasst nur ein Dutzend Codezeilen. Mit denselben
 ### Der erwartete Verlust
 
 <!--en:8504ecd2-->
-Wie klein sollte der Verlust bei erfolgreichem Training werden? Selbst bei den wahren Parametern $(\mathbf{w}^*, b^*)$ entsprechen die Residuen dem gaußschen Rauschen $\hat{y}^{(i)} - y^{(i)} = -\epsilon^{(i)} \sim \mathcal{N}(0, \sigma^2)$. Der erwartete Verlust erreicht hier also die *durch das Rauschen gesetzte Untergrenze* (engl. irreducible noise floor):
+Wie klein sollte der Verlust bei erfolgreichem Training werden? Selbst bei den wahren Parametern $(\mathbf{w}^*, b^*)$ entsprechen die Residuen dem gaußschen Rauschen $\hat{y}^{(i)} - y^{(i)} = -\epsilon^{(i)} \sim \mathcal{N}(0, \sigma^2)$. Der erwartete Verlust erreicht hier also die *durch das Rauschen gesetzte Untergrenze* (irreducible noise floor):
 
 <!--en:bac96f95-->
 Bei der Initialisierung ($\mathbf{w} \approx \mathbf{0}, b = 0$) ist das Residuum dagegen näherungsweise $-y = -(\mathbf{x}^\top\mathbf{w}^* + b^* + \epsilon)$. Unter dieser Näherung hat es den Mittelwert $-b^* = -4.2$ und die Varianz $\|\mathbf{w}^*\|_2^2 + \sigma^2 = 2^2 + (-3.4)^2 + 0.01^2 = 15.5601$. Damit beträgt der erwartete Anfangsverlust
@@ -107,13 +107,13 @@ Im Laufe des Trainings sollte der Verlust demnach um fünf Größenordnungen fal
 Mit derselben Rechnung lässt sich auch vorhersagen, wie *schnell* der Verlust sinken sollte. Bei beliebigen Parameterwerten beträgt das Residuum $r = \mathbf{x}^\top(\mathbf{w} - \mathbf{w}^*) + (b - b^*) - \epsilon$. Die beiden Merkmale sind unabhängige standardnormalverteilte Zufallsvariablen, und das Rauschen ist von beiden unabhängig. Deshalb hat jeder gemischte Term den Erwartungswert null, und es gilt
 
 <!--en:7de38882-->
-Der Gradient dieses erwarteten Verlusts nach $(\mathbf{w}, b)$ ist genau der *Parameterfehler* $(\mathbf{w} - \mathbf{w}^*, b - b^*)$. Bei einem Gradientenschritt der Schrittweite $\eta$ bleibt vom Parameterfehler nur der Anteil $1 - \eta$ und vom *Überschussverlust* (engl. excess loss) oberhalb der Untergrenze nur der Anteil $(1 - \eta)^2$. Minibatch-Gradienten stimmen nur im Mittel mit dem erwarteten Gradienten überein. Die Rechnung beschreibt die Trajektorie daher nur näherungsweise. Bei $\eta = 0.03$ sollte eine Epoche mit $32$ Minibatch-Updates den Überschussverlust ungefähr um den Faktor $1 / (1 - 0.03)^{64} \approx 7$ verringern.
+Der Gradient dieses erwarteten Verlusts nach $(\mathbf{w}, b)$ ist genau der *Parameterfehler* $(\mathbf{w} - \mathbf{w}^*, b - b^*)$. Bei einem Gradientenschritt der Schrittweite $\eta$ bleibt vom Parameterfehler nur der Anteil $1 - \eta$ und vom *Überschussverlust* (excess loss) oberhalb der Untergrenze nur der Anteil $(1 - \eta)^2$. Minibatch-Gradienten stimmen nur im Mittel mit dem erwarteten Gradienten überein. Die Rechnung beschreibt die Trajektorie daher nur näherungsweise. Bei $\eta = 0.03$ sollte eine Epoche mit $32$ Minibatch-Updates den Überschussverlust ungefähr um den Faktor $1 / (1 - 0.03)^{64} \approx 7$ verringern.
 
 <!--en:cd477beb-->
 ### Der Trainingslauf
 
 <!--en:b042a525-->
-Führen wir `train` über 10 Epochen mit der Lernrate $\eta = 0.03$ und der Minibatch-Größe $|\mathcal{B}| = 32$ aus. Nach jeder Epoche tragen wir den Validierungsverlust (engl. validation loss) auf einer logarithmischen Skala auf:
+Führen wir `train` über 10 Epochen mit der Lernrate $\eta = 0.03$ und der Minibatch-Größe $|\mathcal{B}| = 32$ aus. Nach jeder Epoche tragen wir den Validierungsverlust (validation loss) auf einer logarithmischen Skala auf:
 
 <!--en:4c17ff8c-->
 Tatsächlich fällt der Validierungsverlust entlang einer Geraden. Der Wert ist nach jeder Epoche rund $7\times$ kleiner als zuvor. Um Epoche 7 oder 8 flacht die Kurve nahe der vorhergesagten Untergrenze von $5 \times 10^{-5}$ ab. Vergleichen wir für jede der ersten sieben Epochen den gemessenen Überschussverlust mit der Vorhersage aus unserer geschlossenen Formel.

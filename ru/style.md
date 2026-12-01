@@ -90,7 +90,7 @@ have no ё). Reason: the glossary writes ё, a missing ё changes meaning (вс�
 | Abbreviations | In body text write out «то есть», «например», «так как», «так называемый». «и т. д.», «и т. п.», «и др.» may close a list anywhere; «см.», «ср.» only in parentheses. Tables and slides may also use т. е., напр., тыс., млн, млрд (млн and млрд without a full stop). "i.e." → то есть; "e.g." → например; "cf." → ср.; "etc." → и т. д.; "vs." → и, против, по сравнению с. | ✗ т.е., т.к., и т.д. ✓ и т. д. |
 | Spaces | Type ordinary spaces everywhere (`и т. д.`, `10 000`, `24 GiB`, before and after `—`). Do not type no-break or narrow spaces or soft hyphens (TRANSLATING.md §8); the build adds them (§11). No space before `%` (§6), none before `,` `.` `:` `;` `?` `!`. | ✓ `92.3%` ✗ `92.3 %` |
 | Apostrophe | Never: no ending is attached to a Latin word (§5.3). | ✗ Adam'а, ✗ GPU'шки |
-| Emphasis | Keep `*…*` and `**…**` on the corresponding word(s), around the whole inflected word; add none. The English gloss stays outside the markers. | "*regression* predicts …" → *регрессия* предсказывает … ; `*взаимная корреляция* (англ. cross-correlation)` |
+| Emphasis | Keep `*…*` and `**…**` on the corresponding word(s), around the whole inflected word; add none. The English gloss stays outside the markers. | "*regression* predicts …" → *регрессия* предсказывает … ; `*взаимная корреляция* (cross-correlation)` |
 | Headline case | Russian has no title case: capitalise the first word and proper names only. | "The Model and the Loss" → Модель и функция потерь |
 | ? and ! | A question stays a question. Drop the English "!" except in a real exclamation. | "Why does this work?" → Почему это работает? |
 
@@ -293,25 +293,26 @@ Russian verbs for actions; a loan verb only where it is the written norm.
 ### 5.6 The English term in parentheses
 
 Add the English once per page (one numbered section of the book), at the first
-occurrence of a key term in body text, as `(англ. …)`, lower case as in the
-glossary, outside the emphasis markers. Check the English page in CONTEXT: if an
-earlier unit of the page introduced the term, do not repeat it.
+occurrence of a key term in body text, as the bare English in parentheses,
+`(…)`, lower case as in the glossary, outside the emphasis markers. No label:
+write *дополнение* (padding), never *дополнение* (англ. padding); the reader
+sees that the word is English **[ruled 2026-12-01]**. Check the English page in
+CONTEXT: if an earlier unit of the page introduced the term, do not repeat it.
 
-- Gloss Russian terms whose English differs: *взаимная корреляция* (англ.
-  cross-correlation), *рецептивное поле* (англ. receptive field), *дополнение*
-  (англ. padding), *переобучение* (англ. overfitting), *стратегия* (англ.
-  policy).
+- Gloss Russian terms whose English differs: *взаимная корреляция*
+  (cross-correlation), *рецептивное поле* (receptive field), *дополнение*
+  (padding), *переобучение* (overfitting), *стратегия* (policy).
 - Do not gloss loans that transliterate the English (батч, токен, дропаут),
   cognates (регуляризация, градиент, тензор) or school vocabulary (производная,
   вероятность, среднее).
-- With an acronym: *стохастический градиентный спуск* (англ. stochastic gradient
+- With an acronym: *стохастический градиентный спуск* (stochastic gradient
   descent, SGD); afterwards write what the English writes (SGD).
 - Never in headings, captions, slides, exercises or table cells.
 
-Reason: readers go on to English papers, documentation and code; «англ.» is the
-form of Russian reference works, and once per page keeps the text clean. The
-test translators wrote the bare English word («(cross-correlation)»); add
-«англ.».
+Reason: readers go on to English papers, documentation and code, and once per
+page keeps the text clean. The test translators wrote the bare English word
+(«(cross-correlation)»), which is the ruled form; the earlier «англ.» label is
+dropped.
 
 ## 6. Numbers and units
 
@@ -618,8 +619,8 @@ Settings that need new code or a test:
    Russian also has it feminine, after «видеокарта»), networks feminine (CNN,
    LSTM), model names feminine with the head noun preferred (модель BERT
    обучена; usage also has «BERT обучен»), softmax masculine.
-8. **English gloss as `(англ. …)`** (§5.6), where the three test translators
-   wrote the bare word.
+8. **English gloss, bare in parentheses** (§5.6), as the three test translators
+   wrote it; the «англ.» label was dropped (ruled 2026-12-01).
 9. **Math token order** (§4): Russian order with a NOTE, as Fable did. If the
    NOTES become noise, `check: {order: off}` for `ru` removes the warning.
 10. **Structure words** (§7): «Итоги» for Summary (Fable wrote «Резюме», Opus

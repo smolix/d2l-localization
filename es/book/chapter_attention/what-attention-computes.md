@@ -2,11 +2,11 @@
 # Circuitos de atención
 
 <!--en:8fb72da2-->
-Como vimos en la :numref:`sec_queries-keys-values`, un mapa de calor de los pesos de atención (en inglés, attention heatmap) solo permite formular una hipótesis sobre lo que calcula una capa. El mapa muestra a qué posiciones atiende una cabeza de atención (en inglés, attention head), lo que revela solo la mitad del cálculo. El vector que la cabeza aporta a la salida depende de sus proyecciones de valores y de salida. Una cabeza que concentra la atención en un token puede copiar su identidad, extraer una sola característica de un subespacio o aportar un vector de magnitud insignificante.
+Como vimos en la :numref:`sec_queries-keys-values`, un mapa de calor de los pesos de atención (attention heatmap) solo permite formular una hipótesis sobre lo que calcula una capa. El mapa muestra a qué posiciones atiende una cabeza de atención (attention head), lo que revela solo la mitad del cálculo. El vector que la cabeza aporta a la salida depende de sus proyecciones de valores y de salida. Una cabeza que concentra la atención en un token puede copiar su identidad, extraer una sola característica de un subespacio o aportar un vector de magnitud insignificante.
 
 <!--en:5483a8f3-->
-Para entender qué calculan las cabezas una vez entrenadas, aplicamos la formulación mecanicista de circuitos de :citet:`Elhage.Nanda.Olsson.ea.2021` al modelo de lenguaje `TinyCharLM`, que solo usa atención (véase la :numref:`sec_positional-information`). El cálculo de cada cabeza se descompone en dos operadores de rango a lo sumo $d_h$ que actúan sobre el *flujo residual* (en inglés, residual stream). El *circuito consulta-clave* (en inglés, QK circuit) es bilineal y determina a qué posiciones atiende la cabeza. El *circuito valor-salida* (en inglés, OV circuit) es lineal y determina cómo los vectores de esas posiciones modifican los logits de salida. Con esta descomposición mostramos por qué un modelo de una capa puede representar bigramas y trigramas con saltos (en inglés, skip-trigrams), incluida la copia de un solo token. Para completar patrones en contexto a partir del contenido ($[\mathrm{A}][\mathrm{B}] \ldots
-[\mathrm{A}] \to [\mathrm{B}]$), un modelo de dos capas puede combinar una *cabeza del token anterior* (en inglés, previous-token head) con una *cabeza de búsqueda de coincidencias y copia* (en inglés, match-and-copy head) para formar una *cabeza de inducción* (en inglés, induction head) :cite:`Olsson.Elhage.Nanda.ea.2022`. Una sola capa carece de esa posibilidad. Por último, ponemos a prueba la hipótesis sobre el circuito mediante la inspección de los pesos y la ablación de cabezas (en inglés, head ablation) para evaluar su efecto causal.
+Para entender qué calculan las cabezas una vez entrenadas, aplicamos la formulación mecanicista de circuitos de :citet:`Elhage.Nanda.Olsson.ea.2021` al modelo de lenguaje `TinyCharLM`, que solo usa atención (véase la :numref:`sec_positional-information`). El cálculo de cada cabeza se descompone en dos operadores de rango a lo sumo $d_h$ que actúan sobre el *flujo residual* (residual stream). El *circuito consulta-clave* (QK circuit) es bilineal y determina a qué posiciones atiende la cabeza. El *circuito valor-salida* (OV circuit) es lineal y determina cómo los vectores de esas posiciones modifican los logits de salida. Con esta descomposición mostramos por qué un modelo de una capa puede representar bigramas y trigramas con saltos (skip-trigrams), incluida la copia de un solo token. Para completar patrones en contexto a partir del contenido ($[\mathrm{A}][\mathrm{B}] \ldots
+[\mathrm{A}] \to [\mathrm{B}]$), un modelo de dos capas puede combinar una *cabeza del token anterior* (previous-token head) con una *cabeza de búsqueda de coincidencias y copia* (match-and-copy head) para formar una *cabeza de inducción* (induction head) :cite:`Olsson.Elhage.Nanda.ea.2022`. Una sola capa carece de esa posibilidad. Por último, ponemos a prueba la hipótesis sobre el circuito mediante la inspección de los pesos y la ablación de cabezas (head ablation) para evaluar su efecto causal.
 
 <!--en:a0d5299d-->
 ## Los circuitos y el flujo residual
@@ -16,7 +16,7 @@ Para entender qué calculan las cabezas una vez entrenadas, aplicamos la formula
 
 <!--en:6520a2c0-->
 En `TinyCharLM` (véase la :numref:`subsec_tinycharlm`), los embeddings de los tokens $\mathbf{e}_{x_i} \in \mathbb{R}^d$ ($d = 128$) pasan por $N$ bloques residuales. Cada bloque consta de $H = 4$ cabezas de atención causal de anchura $d_h =
-d/H = 32$, sin MLP, normalización ni términos de sesgo. Tras el último bloque se aplica una proyección al vocabulario (en inglés, unembedding) que comparte la matriz de pesos $\mathbf{E} \in \mathbb{R}^{|\mathcal{V}| \times d}$ con los embeddings.
+d/H = 32$, sin MLP, normalización ni términos de sesgo. Tras el último bloque se aplica una proyección al vocabulario (unembedding) que comparte la matriz de pesos $\mathbf{E} \in \mathbb{R}^{|\mathcal{V}| \times d}$ con los embeddings.
 
 <!--en:fc500027-->
 Escribimos los vectores de los tokens como vectores columna $\mathbf{h}_j \in \mathbb{R}^d$. Cada cabeza proyecta $\mathbf{h}_j$ mediante $\mathbf{W}_v \in \mathbb{R}^{d_h \times d}$ y calcula la suma ponderada $\sum_{j \le i} \alpha_{ij} \mathbf{W}_v
@@ -35,7 +35,7 @@ De igual modo, antes de aplicar la función softmax, la puntuación entre la pos
 * El **circuito valor-salida** $\mathbf{W}_{\mathrm{OV}}$ determina *qué* vector escribe la cabeza en la posición de destino cuando atiende a una posición de origen.
 
 <!--en:884a1a25-->
-Al estudiar los productos $\mathbf{W}_{\mathrm{QK}}$ y $\mathbf{W}_{\mathrm{OV}}$ en lugar de los factores individuales, eliminamos la libertad de calibre (en inglés, gauge freedom). En efecto, $\mathbf{W}_o \mathbf{G}^{-1}$ y $\mathbf{G}\mathbf{W}_v$ dan exactamente el mismo producto $\mathbf{W}_{\mathrm{OV}}$ para cualquier matriz invertible $\mathbf{G} \in \mathbb{R}^{d_h \times d_h}$. Así también queda explícito el cuello de botella que impone un subespacio de dimensión a lo sumo $d_h$.
+Al estudiar los productos $\mathbf{W}_{\mathrm{QK}}$ y $\mathbf{W}_{\mathrm{OV}}$ en lugar de los factores individuales, eliminamos la libertad de calibre (gauge freedom). En efecto, $\mathbf{W}_o \mathbf{G}^{-1}$ y $\mathbf{G}\mathbf{W}_v$ dan exactamente el mismo producto $\mathbf{W}_{\mathrm{OV}}$ para cualquier matriz invertible $\mathbf{G} \in \mathbb{R}^{d_h \times d_h}$. Así también queda explícito el cuello de botella que impone un subespacio de dimensión a lo sumo $d_h$.
 
 <!--en:7e9f97de-->
 ### Representaciones residuales a lo largo de las capas
@@ -73,9 +73,9 @@ Al desarrollar la :eqref:`eq_stream-update` capa por capa, vemos qué funciones 
   x_i \to x_{\textrm{next}}$. Por ejemplo, desde *«in»*, la cabeza puede atender a una aparición anterior de *«keep»* y aumentar el logit de *«mind»*. También puede *copiar* el propio token $x_j$ al aumentar su logit.
 
 <!--en:da2791f3-->
-* **Dos bloques ($N = 2$) y la cabeza de inducción:** Supongamos que el contexto contiene $[\mathrm{A}][\mathrm{B}] \ldots [\mathrm{A}]$ y que el modelo debe predecir $[\mathrm{B}]$ mediante una búsqueda en el contexto (en inglés, in-context lookup). Un modelo de un bloque no puede hacerlo mediante coincidencias de contenido. Para copiar $[\mathrm{B}]$ de la posición $j$, una cabeza debe atender a la posición $j$. Sin embargo, en la :eqref:`eq_one-layer-paths`, la clave de la posición $j$ depende solo de $\mathbf{e}_{x_j} = \mathbf{e}_{[\mathrm{B}]}$ y no contiene información sobre el token anterior $x_{j-1} = [\mathrm{A}]$.
+* **Dos bloques ($N = 2$) y la cabeza de inducción:** Supongamos que el contexto contiene $[\mathrm{A}][\mathrm{B}] \ldots [\mathrm{A}]$ y que el modelo debe predecir $[\mathrm{B}]$ mediante una búsqueda en el contexto (in-context lookup). Un modelo de un bloque no puede hacerlo mediante coincidencias de contenido. Para copiar $[\mathrm{B}]$ de la posición $j$, una cabeza debe atender a la posición $j$. Sin embargo, en la :eqref:`eq_one-layer-paths`, la clave de la posición $j$ depende solo de $\mathbf{e}_{x_j} = \mathbf{e}_{[\mathrm{B}]}$ y no contiene información sobre el token anterior $x_{j-1} = [\mathrm{A}]$.
 
-  Dos bloques resuelven el problema mediante la *composición por claves* (en inglés, K-composition). Véanse la :numref:`fig_induction-circuit` y el ejercicio :exref:`ex_what-attention-computes-paths`. En el bloque 1, una *cabeza del token anterior* atiende a la posición con desplazamiento $-1$ y escribe $x_{j-1} =
+  Dos bloques resuelven el problema mediante la *composición por claves* (K-composition). Véanse la :numref:`fig_induction-circuit` y el ejercicio :exref:`ex_what-attention-computes-paths`. En el bloque 1, una *cabeza del token anterior* atiende a la posición con desplazamiento $-1$ y escribe $x_{j-1} =
   [\mathrm{A}]$ en el flujo residual $\mathbf{h}_j^{(1)}$ de la posición $j$. En el bloque 2, una *cabeza de inducción* detecta la coincidencia entre su consulta $[\mathrm{A}]$ y esa característica de la clave en $\mathbf{h}_j^{(1)}$. Su circuito valor-salida copia $x_j = [\mathrm{B}]$ en los logits de la predicción.
 
 <!--en:ec65f413-->
@@ -169,7 +169,7 @@ Al eliminar las cabezas del token anterior del bloque 1, la exactitud en las cop
 ### Generalización a patrones no vistos
 
 <!--en:8684f784-->
-Como hay $64^{16} \approx 8 \times 10^{28}$ patrones posibles, cada secuencia de prueba es nueva. Además, todos los pares de tokens son igual de probables en la distribución de entrenamiento. Al procesar la secuencia, al circuito de inducción le basta con observar una vez cada par en la ventana de contexto para asociar cada token con su sucesor. Este es un ejemplo mínimo de *aprendizaje en contexto* (en inglés, in-context learning):
+Como hay $64^{16} \approx 8 \times 10^{28}$ patrones posibles, cada secuencia de prueba es nueva. Además, todos los pares de tokens son igual de probables en la distribución de entrenamiento. Al procesar la secuencia, al circuito de inducción le basta con observar una vez cada par en la ventana de contexto para asociar cada token con su sucesor. Este es un ejemplo mínimo de *aprendizaje en contexto* (in-context learning):
 
 <!--en:52f1826f-->
 En la primera copia, la exactitud es de $1/64$. Se mantiene en ese nivel en el punto de reinicio $t = 24$, cuando el modelo aún no dispone del primer token de la segunda copia para buscar una coincidencia por contenido. La exactitud sube a cerca de $0.8$ en la posición $25$ y supera $0.9$ unas posiciones después.
@@ -199,7 +199,7 @@ Los experimentos muestran por qué los mapas de calor de los pesos de atención 
 * **Las cabezas importantes pueden pasar inadvertidas en los mapas:** En los mapas de calor, las cabezas del bloque 1 que no se especializaron en el token anterior parecían inactivas. Sin embargo, al eliminarlas, el bloque 2 dejó de recuperar el token buscado.
 
 <!--en:74426518-->
-* **La atención muy concentrada puede tener un efecto insignificante:** En los modelos de lenguaje preentrenados, las cabezas inactivas suelen asignar la mayor parte de su peso de atención al primer token. Ese token actúa como *sumidero de atención* (en inglés, attention sink). El vector que produce el circuito valor-salida para ese token tiene una norma cercana a cero :cite:`Xiao.Tian.Chen.ea.2024,Gu.Pang.Du.ea.2025`.
+* **La atención muy concentrada puede tener un efecto insignificante:** En los modelos de lenguaje preentrenados, las cabezas inactivas suelen asignar la mayor parte de su peso de atención al primer token. Ese token actúa como *sumidero de atención* (attention sink). El vector que produce el circuito valor-salida para ese token tiene una norma cercana a cero :cite:`Xiao.Tian.Chen.ea.2024,Gu.Pang.Du.ea.2025`.
 
 <!--en:c4d031e1-->
 La :numref:`tab_induction-evidence` resume la jerarquía de pruebas que usamos para validar el circuito de inducción.

@@ -20,7 +20,7 @@ Todo lo que podríamos querer saber sobre un par de variables aleatorias continu
 ### Densidades conjuntas y marginales
 
 <!--en:fcbb61a4-->
-Así como una densidad unidimensional mide la probabilidad por unidad de longitud en intervalos cortos, su equivalente bidimensional mide la probabilidad por unidad de área en cuadrados pequeños. La *densidad conjunta* (en inglés, joint density) $p_{X,Y}$ de un par $(X,Y)$ da la probabilidad de caer en un cuadrado pequeño de lado $\epsilon$ en $(x,y)$ aproximadamente como el producto de su área por la densidad,
+Así como una densidad unidimensional mide la probabilidad por unidad de longitud en intervalos cortos, su equivalente bidimensional mide la probabilidad por unidad de área en cuadrados pequeños. La *densidad conjunta* (joint density) $p_{X,Y}$ de un par $(X,Y)$ da la probabilidad de caer en un cuadrado pequeño de lado $\epsilon$ en $(x,y)$ aproximadamente como el producto de su área por la densidad,
 
 <!--en:cd5b1892-->
 Como en una dimensión, cubrir una región $\mathcal D$ del plano con tales cuadrados conduce a la propiedad que tomamos como definición formal: $p_{X,Y}\ge0$ y $P((X,Y)\in\mathcal{D})=\iint_{\mathcal{D}} p_{X,Y}(x,y)\,dx\,dy$, de modo que el volumen total bajo la densidad conjunta sobre todo el plano es igual a $1$. Para $n$ variables, la misma definición se cumple con cajas de dimensión $n$ e integrales múltiples de orden $n$.
@@ -98,7 +98,7 @@ Intuitivamente, promediar las medias de las franjas debería recuperar la media 
 **Proposición (leyes de la esperanza total y de la varianza total).** *Sean $X,Y$ variables con densidad conjunta, y supongamos que $X$ tiene varianza finita (para pares discretos se cumplen las mismas identidades sustituyendo las integrales por sumas). Entonces*
 
 <!--en:5037c2b1-->
-**Demostración.** Para la primera identidad, conocida como la *propiedad de la torre* (en inglés, tower property), desarrollamos la esperanza interior y aplicamos la regla de la cadena $p_{X\mid Y}(x\mid y)\,p_Y(y)=p_{X,Y}(x,y)$ para reconstruir la densidad conjunta a partir de las franjas:
+**Demostración.** Para la primera identidad, conocida como la *propiedad de la torre* (tower property), desarrollamos la esperanza interior y aplicamos la regla de la cadena $p_{X\mid Y}(x\mid y)\,p_Y(y)=p_{X,Y}(x,y)$ para reconstruir la densidad conjunta a partir de las franjas:
 
 <!--en:957b0169-->
 Los valores de $y$ con $p_Y(y)=0$, donde la densidad condicional no está definida, no contribuyen a ninguno de los dos lados porque $Y$ cae allí con probabilidad cero. El mismo cálculo con $g(x,y)$ en lugar de $x$ da $\mathbb{E}\bigl[\mathbb{E}[g(X,Y)\mid Y]\bigr]=\mathbb{E}[g(X,Y)]$. Para la segunda identidad, desarrollamos ambos términos del lado derecho. Al aplicar la propiedad de la torre a $X^2$ obtenemos
@@ -510,7 +510,7 @@ una muestra por $g$, se resta el logaritmo del estiramiento local de volumen a
 su log-densidad. Como
 $\log|\det(J_2 J_1)| = \log|\det J_1| + \log|\det J_2|$, una composición de
 aplicaciones resta la suma de sus log-determinantes. Este es exactamente el
-mecanismo mediante el cual los *flujos normalizantes* (en inglés, normalizing
+mecanismo mediante el cual los *flujos normalizantes* (normalizing
 flows) calculan verosimilitudes exactas: apilan capas invertibles cuyos
 log-determinantes son baratos de evaluar :cite:`rezende2015variational`, y en la
 :numref:`sec_mdl-continuous-normalizing-flows` se construye uno cuyas capas son

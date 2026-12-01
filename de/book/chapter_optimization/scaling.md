@@ -2,13 +2,13 @@
 # Skalierung auf größere Modelle
 
 <!--en:408dded7-->
-Neuronale Netze werden im Kleinen entwickelt und im Großen eingesetzt. Beim Pre-Training eines Modells mit mehreren Milliarden Parametern ist eine Gittersuche über Lernraten zu teuer. In der Praxis stimmt man die Hyperparameter deshalb an einem kleinen **Stellvertretermodell** (engl. proxy model) derselben Architekturfamilie ab und überträgt sie auf das Zielmodell.
+Neuronale Netze werden im Kleinen entwickelt und im Großen eingesetzt. Beim Pre-Training eines Modells mit mehreren Milliarden Parametern ist eine Gittersuche über Lernraten zu teuer. In der Praxis stimmt man die Hyperparameter deshalb an einem kleinen **Stellvertretermodell** (proxy model) derselben Architekturfamilie ab und überträgt sie auf das Zielmodell.
 
 <!--en:4a3d2cb3-->
-Deep-Learning-Frameworks verwenden standardmäßig die **Standardparametrisierung** (engl. standard parametrization, SP). Dabei werden die Gewichte jeder Schicht mit der Varianz $1/\text{fan-in}$ initialisiert, und alle Schichten verwenden dieselbe globale Lernrate $\eta$. Die optimale Lernrate *lässt sich nicht auf andere Modellbreiten übertragen*. Mit zunehmender Schichtbreite $n$ verändert ein einziger Adam-Schritt die Präaktivierungen versteckter Schichten um $O(\eta n)$. Denn die Vorzeichen der Updates in den $n$ Termen des Matrix-Vektor-Produkts $\Delta\mathbf{W}\,\mathbf{h}$ richten sich nach den Vorzeichen der eingehenden Aktivierungen $\mathbf{h}$. Deshalb sinkt die optimale Lernrate mit wachsender Modellbreite.
+Deep-Learning-Frameworks verwenden standardmäßig die **Standardparametrisierung** (standard parametrization, SP). Dabei werden die Gewichte jeder Schicht mit der Varianz $1/\text{fan-in}$ initialisiert, und alle Schichten verwenden dieselbe globale Lernrate $\eta$. Die optimale Lernrate *lässt sich nicht auf andere Modellbreiten übertragen*. Mit zunehmender Schichtbreite $n$ verändert ein einziger Adam-Schritt die Präaktivierungen versteckter Schichten um $O(\eta n)$. Denn die Vorzeichen der Updates in den $n$ Termen des Matrix-Vektor-Produkts $\Delta\mathbf{W}\,\mathbf{h}$ richten sich nach den Vorzeichen der eingehenden Aktivierungen $\mathbf{h}$. Deshalb sinkt die optimale Lernrate mit wachsender Modellbreite.
 
 <!--en:c36434dd-->
-Die **Maximal Update Parametrization** ($\mu\text{P}$, :citet:`Yang.Hu.2021,Yang.Hu.Babuschkin.ea.2022`) beseitigt diese Drift. Sie skaliert die Lernrate und den Ausgabefaktor jeder Schicht danach, wie deren Fan-in und Fan-out wachsen. So bleiben die Merkmalsänderungen in jeder versteckten Schicht von der Größenordnung $\Theta(1)$, wenn die Breite gegen unendlich geht ($n \to \infty$). Wir messen die Lernratendrift unter SP bei MLPs, deren Breite um einen Faktor $64\times$ variiert ($n = 128$ bis $8{,}192$). Wir leiten die Skalierungsregel für den ersten Schritt her, implementieren $\mu\text{P}$ und überprüfen die Implementierung mit einem **Koordinatentest** (engl. coordinate check) über einen einzigen Schritt :cite:`Yang.Hu.Babuschkin.ea.2022,Dey.Anthony.Hestness.2024`. Anschließend zeigen wir, wie sich die Lernrate ohne erneute Abstimmung auf andere Breiten übertragen lässt, und erweitern die Regeln auf Transformer, Optimierer auf Basis der Spektralnorm und die Netztiefe.
+Die **Maximal Update Parametrization** ($\mu\text{P}$, :citet:`Yang.Hu.2021,Yang.Hu.Babuschkin.ea.2022`) beseitigt diese Drift. Sie skaliert die Lernrate und den Ausgabefaktor jeder Schicht danach, wie deren Fan-in und Fan-out wachsen. So bleiben die Merkmalsänderungen in jeder versteckten Schicht von der Größenordnung $\Theta(1)$, wenn die Breite gegen unendlich geht ($n \to \infty$). Wir messen die Lernratendrift unter SP bei MLPs, deren Breite um einen Faktor $64\times$ variiert ($n = 128$ bis $8{,}192$). Wir leiten die Skalierungsregel für den ersten Schritt her, implementieren $\mu\text{P}$ und überprüfen die Implementierung mit einem **Koordinatentest** (coordinate check) über einen einzigen Schritt :cite:`Yang.Hu.Babuschkin.ea.2022,Dey.Anthony.Hestness.2024`. Anschließend zeigen wir, wie sich die Lernrate ohne erneute Abstimmung auf andere Breiten übertragen lässt, und erweitern die Regeln auf Transformer, Optimierer auf Basis der Spektralnorm und die Netztiefe.
 
 <!--en:bcccc463-->
 ## Lernrate und Breite bei Standardparametrisierung
@@ -17,7 +17,7 @@ Die **Maximal Update Parametrization** ($\mu\text{P}$, :citet:`Yang.Hu.2021,Yang
 ### Lernratendrift in einer Familie unterschiedlich breiter Netze
 
 <!--en:7589d0a5-->
-Betrachten wir ein mehrschichtiges Perzeptron (engl. multilayer perceptron, MLP) mit ReLU und drei versteckten Schichten für Fashion-MNIST. Für die Breite $n$ dieser Schichten wählen wir Werte aus $\{128, 512, 2048, 8192\}$. Damit reicht die Parameteranzahl von $1.35 \times 10^5$ bis $1.41 \times 10^8$. Die Gewichtsmatrizen skalieren unterschiedlich mit $n$:
+Betrachten wir ein mehrschichtiges Perzeptron (multilayer perceptron, MLP) mit ReLU und drei versteckten Schichten für Fashion-MNIST. Für die Breite $n$ dieser Schichten wählen wir Werte aus $\{128, 512, 2048, 8192\}$. Damit reicht die Parameteranzahl von $1.35 \times 10^5$ bis $1.41 \times 10^8$. Die Gewichtsmatrizen skalieren unterschiedlich mit $n$:
 
 <!--en:1835b8eb-->
 * **Eingabeschicht (`fc_in`, $784 \to n$):** Der Fan-in ist fest ($784$), der Fan-out wächst mit $n$.
@@ -65,7 +65,7 @@ wobei $\overline{|h|} = \frac{1}{n}\sum_{j=1}^n |h_j| = \Theta(1)$ gilt. Da $\De
 ### Skalierungsregeln für $\mu\text{P}$
 
 <!--en:3045c227-->
-Eine einzige globale Lernrate trägt dem unterschiedlichen Wachstum des Fan-in der Schichten nicht Rechnung. Die **Maximal Update Parametrization** ($\mu\text{P}$, :citet:`Yang.Hu.2021,Yang.Hu.Babuschkin.ea.2022`) skaliert jede Schicht relativ zu einer **Basisbreite** (engl. base width) $n_{\text{base}}$. Dazu dient der **Breitenfaktor** (engl. width multiplier) $m = n / n_{\text{base}}$ (:numref:`tab_mup-rules`):
+Eine einzige globale Lernrate trägt dem unterschiedlichen Wachstum des Fan-in der Schichten nicht Rechnung. Die **Maximal Update Parametrization** ($\mu\text{P}$, :citet:`Yang.Hu.2021,Yang.Hu.Babuschkin.ea.2022`) skaliert jede Schicht relativ zu einer **Basisbreite** (base width) $n_{\text{base}}$. Dazu dient der **Breitenfaktor** (width multiplier) $m = n / n_{\text{base}}$ (:numref:`tab_mup-rules`):
 
 <!--en:eeb982ac-->
 1. **Eingabegewichte und eindimensionale Bias- und Normierungsparameter (fester Fan-in):** Die Anfangsvarianz $1/\text{fan-in}$ und die Lernrate $\eta$ bleiben unverändert.
@@ -161,7 +161,7 @@ Für eine quadratische $n \times n$-Gewichtsmatrix einer versteckten Schicht ver
 ### Tiefe, Gewichtszerfall und endliche Modellgröße
 
 <!--en:9e0d2250-->
-Bislang haben wir allein die Breite variiert. In der Praxis kommen bei der Skalierung auch Schichten hinzu. Bei AdamW muss außerdem der Gewichtszerfall (engl. weight decay) jeder Änderung der Lernrate folgen. Für beides brauchen wir eine eigene Regel.
+Bislang haben wir allein die Breite variiert. In der Praxis kommen bei der Skalierung auch Schichten hinzu. Bei AdamW muss außerdem der Gewichtszerfall (weight decay) jeder Änderung der Lernrate folgen. Für beides brauchen wir eine eigene Regel.
 
 <!--en:dba6e1cd-->
 Betrachten wir zunächst die Tiefe. In einem Netz mit $L$ Residualblöcken ist der Residualstrom die Summe von $L$ Zweigausgaben. Trägt jeder Zweig $\Theta(1)$ bei, wächst die Summe mit $L$. Auch die Wirkung eines einzelnen Optimierungsschritts wächst, denn jeder Block verändert die Ausgabe. Abhilfe schafft ein Faktor nach demselben Prinzip wie bei den Logits: Wir multiplizieren jeden Residualzweig mit $(L_{\text{base}}/L)^{\alpha}$. Dafür wurden zwei Exponenten vorgeschlagen. Bei $\alpha = 1/2$ addieren sich die Zweigausgaben wie unabhängige Zufallsterme, wie sie bei der Initialisierung vorliegen :cite:`Bordelon.Noci.Li.ea.2024,Yang.Yu.Zhu.ea.2024`. Bei $\alpha = 1$ addieren sie sich wie gleichgerichtete Terme, wie sie entstehen, sobald das Training die Ausgaben miteinander korreliert. Aus demselben Grund ergab sich für die Ausgabematrix der Faktor $1/n$ statt $1/\sqrt{n}$. Nach :citet:`Dey.Zhang.Noci.ea.2025` lernt in Transformern nur bei $\alpha = 1$ jeder Block auch mit wachsender Tiefe $L$ weiterhin Merkmale. Die Lernrate lässt sich dann ebenso auf andere Tiefen übertragen wie auf andere Breiten.

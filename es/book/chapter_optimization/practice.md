@@ -2,19 +2,19 @@
 # Optimización en la práctica
 
 <!--en:060e9ca8-->
-En los experimentos a pequeña escala de las secciones anteriores, cada ejecución de entrenamiento duraba unos segundos. Así podíamos recorrer cuadrículas de tasas de aprendizaje (en inglés, learning rates) y repetir una ejecución si una actualización provocaba la divergencia. En producción, una sola ejecución puede durar días o semanas, por lo que hay que fijar de antemano la mayoría de los ajustes. Sin protección, un solo pico del gradiente puede echar a perder horas de trabajo. El checkpoint final no debe depender de la elección aleatoria del último minilote (en inglés, minibatch).
+En los experimentos a pequeña escala de las secciones anteriores, cada ejecución de entrenamiento duraba unos segundos. Así podíamos recorrer cuadrículas de tasas de aprendizaje (learning rates) y repetir una ejecución si una actualización provocaba la divergencia. En producción, una sola ejecución puede durar días o semanas, por lo que hay que fijar de antemano la mayoría de los ajustes. Sin protección, un solo pico del gradiente puede echar a perder horas de trabajo. El checkpoint final no debe depender de la elección aleatoria del último minilote (minibatch).
 
 <!--en:39b19ec8-->
-Incluso a escalas extremas, el entrenamiento fiable se apoya en tres prácticas. Por ejemplo, PaLM, un modelo de $540$ mil millones de parámetros, se entrenó con $6{,}144$ chips TPU. Pese a que se aplicó el recorte de gradientes (en inglés, gradient clipping), la pérdida registró unos $20$ picos repentinos :cite:`chowdhery2022palm`. Las tres prácticas son las siguientes:
+Incluso a escalas extremas, el entrenamiento fiable se apoya en tres prácticas. Por ejemplo, PaLM, un modelo de $540$ mil millones de parámetros, se entrenó con $6{,}144$ chips TPU. Pese a que se aplicó el recorte de gradientes (gradient clipping), la pérdida registró unos $20$ picos repentinos :cite:`chowdhery2022palm`. Las tres prácticas son las siguientes:
 
 <!--en:01e4dbf6-->
 1. **Protección frente a inestabilidades transitorias:** El **recorte de gradientes** por norma global (véase la :numref:`sec_rnn-scratch`) limita la longitud de los pasos anómalos del SGD y protege el acumulador del segundo momento de AdamW, $\mathbf{v}_t$, frente a picos transitorios del gradiente. El procedimiento de recuperación complementa el recorte y permite reanudar el entrenamiento desde un checkpoint anterior.
 
 <!--en:9253ca9b-->
-2. **Suavizado de los iterados:** Mantener una **media móvil exponencial (EMA)** (en inglés, exponential moving average) de los pesos del modelo elimina las fluctuaciones de alta frecuencia dentro de la bola de ruido (en inglés, noise ball) sin necesidad de reducir la tasa de aprendizaje hasta cero.
+2. **Suavizado de los iterados:** Mantener una **media móvil exponencial (EMA)** (exponential moving average) de los pesos del modelo elimina las fluctuaciones de alta frecuencia dentro de la bola de ruido (noise ball) sin necesidad de reducir la tasa de aprendizaje hasta cero.
 
 <!--en:c96c8651-->
-3. **Calibración sistemática mediante ensayos breves:** Elegimos el tamaño del lote (en inglés, batch size) según el throughput del dispositivo y $b_{\text{noise}}$ (véase la :numref:`sec_batch_size`). Usamos valores predeterminados del optimizador que han dado buenos resultados en la práctica. Calibramos la tasa de aprendizaje máxima en un ensayo breve que abarca el $10\%$ de los pasos previstos. Después ejecutamos el programa completo con calentamiento y decaimiento (véase la :numref:`sec_scheduler`).
+3. **Calibración sistemática mediante ensayos breves:** Elegimos el tamaño del lote (batch size) según el throughput del dispositivo y $b_{\text{noise}}$ (véase la :numref:`sec_batch_size`). Usamos valores predeterminados del optimizador que han dado buenos resultados en la práctica. Calibramos la tasa de aprendizaje máxima en un ensayo breve que abarca el $10\%$ de los pasos previstos. Después ejecutamos el programa completo con calentamiento y decaimiento (véase la :numref:`sec_scheduler`).
 
 <!--en:b4c5e360-->
 En esta sección examinamos las tres prácticas y las combinamos en una configuración de extremo a extremo. La aplicamos a un modelo de $3.3$ millones de parámetros y $4$ bloques, `TinyLM`, cuyos hiperparámetros aún no hemos ajustado.

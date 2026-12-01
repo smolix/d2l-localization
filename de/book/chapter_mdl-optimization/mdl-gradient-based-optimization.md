@@ -26,7 +26,7 @@ Bei jedem Gradientenschritt entscheiden wir, in welche Richtung wir gehen und wi
 Im Eingangsbeispiel sind wir in Richtung $-\nabla f$ gegangen, ohne zu fragen, ob eine andere Richtung besser wäre. Warum der negative Gradient naheliegt, zeigt die Entwicklung von $f : \mathbb{R}^d \to \mathbb{R}$ bis zur ersten Ordnung. Ein kleiner Schritt der Weite $\eta > 0$ in Richtung $\mathbf{d}$ ändert den Funktionswert um
 
 <!--en:085324e4-->
-In erster Ordnung ist die Änderung gleich $\eta$ mal der Richtungsableitung $\nabla f(\mathbf{x})^\top \mathbf{d}$. Wir nennen $\mathbf{d}$ eine **Abstiegsrichtung** (engl. descent direction) im Punkt $\mathbf{x}$, wenn $\nabla f(\mathbf{x})^\top \mathbf{d} < 0$ gilt.
+In erster Ordnung ist die Änderung gleich $\eta$ mal der Richtungsableitung $\nabla f(\mathbf{x})^\top \mathbf{d}$. Wir nennen $\mathbf{d}$ eine **Abstiegsrichtung** (descent direction) im Punkt $\mathbf{x}$, wenn $\nabla f(\mathbf{x})^\top \mathbf{d} < 0$ gilt.
 
 <!--en:f16c6ba1-->
 **Satz (Abstiegsrichtungen und Richtung des steilsten Abstiegs).** *Sei $f$ im Punkt $\mathbf{x}$ differenzierbar mit $\nabla f(\mathbf{x}) \neq \mathbf{0}$.*
@@ -50,7 +50,7 @@ Bei $\eta = 0.01$ weicht die tatsächliche Änderung in allen vier Fällen um h�
 ### Glattheit und Abstiegslemma
 
 <!--en:da9c59ce-->
-Der **Gradientenabstieg** (engl. gradient descent) wiederholt den Schritt in Richtung des steilsten Abstiegs mit fester **Schrittweite** (oder Lernrate) $\eta > 0$:
+Der **Gradientenabstieg** (gradient descent) wiederholt den Schritt in Richtung des steilsten Abstiegs mit fester **Schrittweite** (oder Lernrate) $\eta > 0$:
 
 <!--en:7a5226f7-->
 In diesem Abschnitt bezeichnet $k$ den Iterationsindex, und wir schreiben kurz $\mathbf{g}_k = \nabla f(\mathbf{x}_k)$. Die Taylor-Entwicklung erster Ordnung begründet die Wahl der Richtung $-\mathbf{g}_k$. Wie weit wir ihr trauen können, sagt sie jedoch nicht. Bewegen wir uns so weit, dass sich der Gradient merklich ändert, beschreibt $\mathbf{g}_k$ die Funktion $f$ nicht mehr zuverlässig. Um eine endliche Schrittweite abzusichern, brauchen wir eine Schranke dafür, wie schnell sich der Gradient ändern kann.
@@ -116,7 +116,7 @@ Ein kleiner Gradient garantiert allerdings kein Minimum. Betrachten wir $f(x, y)
 ### Backtracking-Liniensuche
 
 <!--en:4462ad16-->
-Die Wahl $\eta = 1/L$ setzt voraus, dass wir $L$ kennen. Das ist in der Praxis selten der Fall. Selbst wenn ein globales $L$ existiert, variiert die lokale Krümmung in der Verlustlandschaft. Eine einzige globale Konstante ist dann zu vorsichtig. Eine **Liniensuche** (engl. line search) passt die Schrittweite zur Laufzeit an. Sie akzeptiert einen Probeschritt $\eta$ nur, wenn die tatsächliche Abnahme mindestens einen festen Anteil $c \in (0, 1)$ der Abnahme erreicht, die das Modell erster Ordnung vorhersagt. Das ist die **Armijo-Bedingung** oder Bedingung für hinreichende Abnahme :cite:`Armijo.1966`:
+Die Wahl $\eta = 1/L$ setzt voraus, dass wir $L$ kennen. Das ist in der Praxis selten der Fall. Selbst wenn ein globales $L$ existiert, variiert die lokale Krümmung in der Verlustlandschaft. Eine einzige globale Konstante ist dann zu vorsichtig. Eine **Liniensuche** (line search) passt die Schrittweite zur Laufzeit an. Sie akzeptiert einen Probeschritt $\eta$ nur, wenn die tatsächliche Abnahme mindestens einen festen Anteil $c \in (0, 1)$ der Abnahme erreicht, die das Modell erster Ordnung vorhersagt. Das ist die **Armijo-Bedingung** oder Bedingung für hinreichende Abnahme :cite:`Armijo.1966`:
 
 <!--en:dc35ef3d-->
 Die rechte Seite ist die lineare Taylor-Näherung, deren Steigung wir mit dem Faktor $c$ verkleinern. Beim **Backtracking** beginnen wir mit einer großzügig gewählten Schrittweite $\eta_0$ und halbieren $\eta$ so oft, bis :eqref:`eq_mdl-opt-armijo` erfüllt ist. Nach dem Abstiegslemma gelingt der Test spätestens dann, wenn $1 - L\eta/2 \ge c$ oder gleichbedeutend $\eta \le 2(1-c)/L$ gilt. Die Schleife endet daher nach endlich vielen Halbierungen und liefert eine Schrittweite $\eta \ge \min\big(\eta_0,\, (1-c)/L\big)$. So erreichen wir die theoretische Schwelle bis auf einen Faktor zwei, ohne $L$ vorab kennen zu müssen.
@@ -161,7 +161,7 @@ Quadratische Funktionen verdienen eine eingehende Analyse, denn jede glatte Funk
 Der Gradient ist $\mathbf{A}\mathbf{x}$ und die Hesse-Matrix ist $\mathbf{A}$. Die Glattheitskonstante beträgt daher einfach $L = \lambda_{\max}$. Das Verhältnis der größten zur kleinsten Krümmung
 
 <!--en:ac051a53-->
-heißt **Konditionszahl** (engl. condition number) des Problems. Sie beträgt $10$ für unsere erste Mulde $\mathrm{diag}(1, 10)$ und $10^3$ für das wiederkehrende Beispiel des Kapitels. Da $\mathbf{A}$ symmetrisch und positiv definit ist, stimmt $\kappa$ mit dem Verhältnis der Singulärwerte $\kappa(\mathbf{A})$ aus :numref:`subsec_mdl-condition-number` überein.
+heißt **Konditionszahl** (condition number) des Problems. Sie beträgt $10$ für unsere erste Mulde $\mathrm{diag}(1, 10)$ und $10^3$ für das wiederkehrende Beispiel des Kapitels. Da $\mathbf{A}$ symmetrisch und positiv definit ist, stimmt $\kappa$ mit dem Verhältnis der Singulärwerte $\kappa(\mathbf{A})$ aus :numref:`subsec_mdl-condition-number` überein.
 
 <!--en:b2a1dc71-->
 ### Kontraktion der Eigenkomponenten und Stabilitätsgrenze
@@ -182,10 +182,10 @@ Die $d$-dimensionale quadratische Funktion hat genau dieselbe Struktur. Wegen $\
 Jeder Schritt wendet denselben linearen Operator an. Nach $k$ Schritten gilt also $\mathbf{x}_k = (\mathbf{I} - \eta\mathbf{A})^k\mathbf{x}_0$. Da $\mathbf{A}$ symmetrisch ist, besitzt die Matrix eine Orthonormalbasis aus Eigenvektoren (:numref:`sec_mdl-eigendecompositions`). Stellen wir $\mathbf{x}_k$ in dieser Eigenbasis mit den Koordinaten $u_i^{(k)}$ dar. Die Matrix $\mathbf{I} - \eta\mathbf{A}$ hat dieselben Eigenvektoren mit den Eigenwerten $1 - \eta\lambda_i$. Damit entkoppeln sich die Koordinaten vollständig und entwickeln sich unabhängig voneinander:
 
 <!--en:fde67aa1-->
-Der Gradientenabstieg für eine $d$-dimensionale quadratische Funktion besteht also aus $d$ unabhängigen Kopien der Rekursion für eine Variable, je einer pro Eigenwert bzw. **Eigenkomponente** (engl. mode). Aus den Faktoren $1 - \eta\lambda_i$ folgen unmittelbar zwei Aussagen:
+Der Gradientenabstieg für eine $d$-dimensionale quadratische Funktion besteht also aus $d$ unabhängigen Kopien der Rekursion für eine Variable, je einer pro Eigenwert bzw. **Eigenkomponente** (mode). Aus den Faktoren $1 - \eta\lambda_i$ folgen unmittelbar zwei Aussagen:
 
 <!--en:e66e3b1a-->
-* **Konvergenz** erfordert $|1 - \eta \lambda_i| < 1$ für jede Eigenkomponente. Das vereinfacht sich zu $0 < \eta < 2/\lambda_{\max} = 2/L$. Die obere Grenze heißt **Stabilitätsgrenze** (engl. stability ceiling). Für quadratische Funktionen ist die nach dem Abstiegslemma hinreichende Schranke $2/L$ auch notwendig. Erhöhen wir $\eta$ über diese Grenze hinaus, fällt der Faktor der steifsten Komponente unter $-1$. Diese Koordinate schwingt mit wachsender Amplitude, selbst wenn alle anderen Komponenten abklingen.
+* **Konvergenz** erfordert $|1 - \eta \lambda_i| < 1$ für jede Eigenkomponente. Das vereinfacht sich zu $0 < \eta < 2/\lambda_{\max} = 2/L$. Die obere Grenze heißt **Stabilitätsgrenze** (stability ceiling). Für quadratische Funktionen ist die nach dem Abstiegslemma hinreichende Schranke $2/L$ auch notwendig. Erhöhen wir $\eta$ über diese Grenze hinaus, fällt der Faktor der steifsten Komponente unter $-1$. Diese Koordinate schwingt mit wachsender Amplitude, selbst wenn alle anderen Komponenten abklingen.
 
 <!--en:83bb6276-->
 * **Geschwindigkeit.** Die langsamste Eigenkomponente gibt das Tempo vor. Die Fehlernorm fällt wie $\rho(\eta)^k$. Dabei ist $\rho(\eta) = \max_i |1 - \eta\lambda_i|$ der **Spektralradius** von $\mathbf{I} - \eta\mathbf{A}$, also der größte Betrag eines Eigenwerts.
@@ -227,7 +227,7 @@ Bei $\eta^\star$ sagt der Faktor $\rho$ sogar mehr aus als eine asymptotische Ra
 ### Am Rand der Stabilität
 
 <!--en:2d254bb2-->
-Die Stabilitätsgrenze legt für neuronale Netze ein einfaches Vorgehen nahe. Wir berechnen die **Schärfe** (engl. sharpness), den größten Eigenwert $\lambda_{\max}(\nabla^2 f)$ der Hesse-Matrix, und setzen $\eta < 2/\lambda_{\max}$. Beim Training eines neuronalen Netzes ändert sich die Hesse-Matrix allerdings entlang der Trajektorie. Beim Gradientenabstieg auf dem gesamten Datensatz wächst die Schärfe typischerweise bis etwa $2/\eta$ und pendelt dann um diese Schwelle. Der Verlust sinkt dabei langfristig, obwohl er bei vielen einzelnen Schritten sprunghaft steigt :cite:`Cohen.Kaur.Li.ea.2021`. In :numref:`subsec_gd-edge-of-stability` führen wir diesen Versuch an einem kleinen $\tanh$-Netz durch und untersuchen ihn im Detail. Hier fragen wir genauer, welchen Teil dieses Verhaltens unser quadratisches Modell erklärt.
+Die Stabilitätsgrenze legt für neuronale Netze ein einfaches Vorgehen nahe. Wir berechnen die **Schärfe** (sharpness), den größten Eigenwert $\lambda_{\max}(\nabla^2 f)$ der Hesse-Matrix, und setzen $\eta < 2/\lambda_{\max}$. Beim Training eines neuronalen Netzes ändert sich die Hesse-Matrix allerdings entlang der Trajektorie. Beim Gradientenabstieg auf dem gesamten Datensatz wächst die Schärfe typischerweise bis etwa $2/\eta$ und pendelt dann um diese Schwelle. Der Verlust sinkt dabei langfristig, obwohl er bei vielen einzelnen Schritten sprunghaft steigt :cite:`Cohen.Kaur.Li.ea.2021`. In :numref:`subsec_gd-edge-of-stability` führen wir diesen Versuch an einem kleinen $\tanh$-Netz durch und untersuchen ihn im Detail. Hier fragen wir genauer, welchen Teil dieses Verhaltens unser quadratisches Modell erklärt.
 
 <!--en:6f4c89ba-->
 Etwa die Hälfte. In der Eigenbasis der Hesse-Matrix hat die Komponente zum größten Eigenwert den Faktor $1 - \eta\lambda_{\max}$. Dieser fällt genau dann unter $-1$, wenn $\lambda_{\max} > 2/\eta$ gilt. Die Koordinate wechselt dann mit wachsender Amplitude das Vorzeichen. Das erklärt, warum ein langfristig sinkender Verlust bei einzelnen Schritten in die Höhe schnellen kann. Bei einer festen quadratischen Funktion würde die Amplitude jedoch unbegrenzt wachsen. Was die Schärfe wieder senkt, liegt außerhalb der quadratischen Näherung. Der dort vernachlässigte Taylor-Term dritter Ordnung bewirkt, dass die Schwingung die Iterierten allmählich in flachere Gebiete geringerer Schärfe führt :cite:`Damian.Nichani.Lee.2023`. Aufgabe :exref:`ex_mdl-gradient-based-optimization-edge-of-stability-momentum` zeigt, dass Momentum die Stabilitätsschwelle auf $(2 + 2\beta)/\eta$ verschiebt.

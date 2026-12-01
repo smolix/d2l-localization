@@ -14,7 +14,7 @@ El perceptrón multicapa de la :numref:`sec_basic_gan` generó siluetas reconoci
 Los generadores y discriminadores convolucionales llevaron por primera vez las GAN a imágenes naturales con la Deep Convolutional GAN (DCGAN) de :citet:`Radford.Metz.Chintala.2015`. Aunque los modelos de difusión (:numref:`chap_diffusion`) se han convertido desde entonces en el método principal para la generación de imágenes de propósito general, los discriminadores convolucionales y las métricas de evaluación en el espacio de características siguen siendo fundamentales en los tokenizadores de imágenes modernos y en los generadores destilados de un solo paso (:numref:`sec_gan_beyond`).
 
 <!--en:223f61a6-->
-En esta sección entrenamos con un conjunto de datos de 40 597 sprites de Pokémon de $64 \times 64$. Primero implementamos la arquitectura DCGAN clásica de 2015 y luego construimos una red troncal (en inglés, backbone) convolucional minimalista sin normalización, inspirada en R3GAN :cite:`Huang.Gokaslan.Kuleshov.ea.2024`. Al entrenar esta red troncal sin normalización con tres objetivos (la pérdida logística clásica sin penalización, la pérdida logística clásica con penalizaciones $R_1 + R_2$ y la pérdida de emparejamiento relativista con penalizaciones $R_1 + R_2$), comprobamos si las penalizaciones de gradiente centradas en cero (:numref:`sec_gan_convergence`) sustituyen a la normalización por lotes y a otras heurísticas arquitectónicas. A continuación implementamos las métricas estándar de evaluación en el espacio de características —la distancia de Fréchet (FID), la Kernel Inception Distance (KID) y la precisión y exhaustividad (en inglés, recall) de $k$-NN— y examinamos la interpolación en el espacio latente y el sobreajuste (en inglés, overfitting) del discriminador.
+En esta sección entrenamos con un conjunto de datos de 40 597 sprites de Pokémon de $64 \times 64$. Primero implementamos la arquitectura DCGAN clásica de 2015 y luego construimos una red troncal (backbone) convolucional minimalista sin normalización, inspirada en R3GAN :cite:`Huang.Gokaslan.Kuleshov.ea.2024`. Al entrenar esta red troncal sin normalización con tres objetivos (la pérdida logística clásica sin penalización, la pérdida logística clásica con penalizaciones $R_1 + R_2$ y la pérdida de emparejamiento relativista con penalizaciones $R_1 + R_2$), comprobamos si las penalizaciones de gradiente centradas en cero (:numref:`sec_gan_convergence`) sustituyen a la normalización por lotes y a otras heurísticas arquitectónicas. A continuación implementamos las métricas estándar de evaluación en el espacio de características —la distancia de Fréchet (FID), la Kernel Inception Distance (KID) y la precisión y exhaustividad (recall) de $k$-NN— y examinamos la interpolación en el espacio latente y el sobreajuste (overfitting) del discriminador.
 
 <!--en:f34a8962-->
 ## La arquitectura DCGAN
@@ -23,13 +23,13 @@ En esta sección entrenamos con un conjunto de datos de 40 597 sprites de Pokém
 DCGAN :cite:`Radford.Metz.Chintala.2015` conserva el objetivo logístico clásico no saturante de la :numref:`sec_basic_gan` y estabiliza el entrenamiento convolucional mediante un conjunto de convenciones arquitectónicas:
 
 <!--en:5de4940a-->
-- El sobremuestreo (en inglés, upsampling) espacial en el generador emplea *convoluciones transpuestas* (convoluciones de stride fraccionario), mientras que el submuestreo (en inglés, downsampling) en el discriminador utiliza convoluciones con stride en lugar de capas de pooling.
+- El sobremuestreo (upsampling) espacial en el generador emplea *convoluciones transpuestas* (convoluciones de stride fraccionario), mientras que el submuestreo (downsampling) en el discriminador utiliza convoluciones con stride en lugar de capas de pooling.
 
 <!--en:1f14b42f-->
 - La *normalización por lotes* se aplica después de cada convolución, excepto en la capa de salida del generador y en la capa de entrada del discriminador.
 
 <!--en:fcfb6174-->
-- El generador utiliza activaciones ReLU en las capas ocultas y una activación $\tanh$ en la salida (acorde con los valores de píxeles en $[-1, 1]$), mientras que el discriminador utiliza ReLU con fuga (en inglés, leaky ReLU; $\text{slope} = 0.2$) en todas sus capas para evitar zonas muertas de gradiente nulo.
+- El generador utiliza activaciones ReLU en las capas ocultas y una activación $\tanh$ en la salida (acorde con los valores de píxeles en $[-1, 1]$), mientras que el discriminador utiliza ReLU con fuga (leaky ReLU; $\text{slope} = 0.2$) en todas sus capas para evitar zonas muertas de gradiente nulo.
 
 <!--en:416195ca-->
 - Los pesos se inicializan a partir de $\mathcal{N}(0, 0.02^2)$ y Adam utiliza un momentum reducido $\beta_1 = 0.5$.
@@ -47,7 +47,7 @@ Una permutación fija aparta una décima parte de las imágenes, que nunca se us
 ### Convoluciones transpuestas y normalización por lotes
 
 <!--en:7944a414-->
-Para sobremuestrear un mapa de características de $1 \times 1$ con 100 canales hasta obtener una imagen de $64 \times 64$, DCGAN utiliza *convoluciones transpuestas* (:numref:`sec_transposed_conv`). Una convolución transpuesta con tamaño del núcleo (en inglés, kernel) $k$, stride $s$ y relleno (en inglés, padding) $p$ transforma una cuadrícula espacial de $n \times n$ en una salida de lado
+Para sobremuestrear un mapa de características de $1 \times 1$ con 100 canales hasta obtener una imagen de $64 \times 64$, DCGAN utiliza *convoluciones transpuestas* (:numref:`sec_transposed_conv`). Una convolución transpuesta con tamaño del núcleo (kernel) $k$, stride $s$ y relleno (padding) $p$ transforma una cuadrícula espacial de $n \times n$ en una salida de lado
 
 <!--en:699a7d9e-->
 Con $k = 4, s = 2, p = 1$, cada capa duplica la resolución espacial ($n \to 2n$); en la capa inicial ($k = 4, s = 1, p = 0$), una entrada de $1 \times 1$ se expande a $4 \times 4$. A la inversa, una convolución con stride con $k = 4, s = 2, p = 1$ reduce a la mitad la resolución espacial.
@@ -71,7 +71,7 @@ El bucle `d2l.train_gan` de la :numref:`sec_basic_gan`, que alterna un paso de r
 Muestreamos a partir de un promedio de los pesos recientes del generador en lugar de los últimos. `EMA` mantiene una media móvil exponencial de los parámetros, que se actualiza tras cada paso como
 
 <!--en:df4704de-->
-de modo que el peso de un paso anterior se reduce a la mitad cada $n_{1/2}$ pasos, la *vida media* (en inglés, half-life). Los iterados del juego rotan alrededor del equilibrio (:numref:`sec_gan_convergence`), por lo que su promedio se sitúa más cerca de él que los propios iterados. Las estadísticas de la normalización por lotes no son parámetros y la media móvil las copia de la red activa. Esas copias corresponden a los pesos activos, no a los promediados, así que las reestimamos al terminar el entrenamiento.
+de modo que el peso de un paso anterior se reduce a la mitad cada $n_{1/2}$ pasos, la *vida media* (half-life). Los iterados del juego rotan alrededor del equilibrio (:numref:`sec_gan_convergence`), por lo que su promedio se sitúa más cerca de él que los propios iterados. Las estadísticas de la normalización por lotes no son parámetros y la media móvil las copia de la red activa. Esas copias corresponden a los pesos activos, no a los promediados, así que las reestimamos al terminar el entrenamiento.
 
 <!--en:55993539-->
 Las ejecuciones posteriores de esta sección promedian sobre 32 000 imágenes, una vida media de 500 pasos con tamaño del lote 64. Con tamaño del lote 256, esas mismas 32 000 imágenes equivalen a 125 pasos, menos de una vigésima parte de los 2840 pasos de esta ejecución (20 épocas de 142).
@@ -86,7 +86,7 @@ La celda siguiente reestima las estadísticas de normalización por lotes del pr
 Muestreamos en modo de evaluación para que cada imagen dependa únicamente de su propio código latente.
 
 <!--en:29851e2c-->
-Los sprites generados muestran siluetas y paletas de colores diversas sobre fondos blancos, aunque con texturas algo manchadas. Observemos que la pérdida del discriminador ($\sim 0.25\text{--}0.45$) permanece muy por debajo de $2\log 2 \approx 1.39$ sin provocar colapso de modos (en inglés, mode collapse).
+Los sprites generados muestran siluetas y paletas de colores diversas sobre fondos blancos, aunque con texturas algo manchadas. Observemos que la pérdida del discriminador ($\sim 0.25\text{--}0.45$) permanece muy por debajo de $2\log 2 \approx 1.39$ sin provocar colapso de modos (mode collapse).
 
 <!--en:b69ac394-->
 ## Una red troncal sin normalización
@@ -273,7 +273,7 @@ Las interpolaciones latentes intermedias mantienen la misma precisión en caract
 ### Sobreajuste del crítico y aumento de datos sin fugas
 
 <!--en:42f4e159-->
-Con $1.6\text{M}$ de parámetros y $36{,}538$ sprites de entrenamiento, el crítico ve cada imagen de entrenamiento unas 20 veces a lo largo de 12 000 pasos. Los críticos penalizados muestran una brecha de puntuación muy pequeña entre entrenamiento y reserva (de $+0.02$ a $+0.05$, frente a un margen entre reales y generadas de $\sim 0.7$; ejercicio :exref:`ex_dcgan-scale-free-overfitting-statistic`). Sin embargo, en conjuntos de datos más pequeños o en entrenamientos más largos, la memorización del discriminador puede degradar la FID :cite:`Karras.Aittala.Hellsten.ea.2020`. El remedio habitual, Adaptive Discriminator Augmentation (ADA, :citet:`Karras.Aittala.Hellsten.ea.2020`) y DiffAugment :cite:`Zhao.Liu.Lin.ea.2020`, aplica aumentos invertibles *sin fugas* (en inglés, non-leaking) tanto a las imágenes reales como a las generadas dentro del camino del gradiente (mientras que aumentar solo las imágenes reales, como con nuestros volteos horizontales, entrena al generador para que reproduzca la distribución aumentada; ejercicio :exref:`ex_dcgan-augmentation-leaks`).
+Con $1.6\text{M}$ de parámetros y $36{,}538$ sprites de entrenamiento, el crítico ve cada imagen de entrenamiento unas 20 veces a lo largo de 12 000 pasos. Los críticos penalizados muestran una brecha de puntuación muy pequeña entre entrenamiento y reserva (de $+0.02$ a $+0.05$, frente a un margen entre reales y generadas de $\sim 0.7$; ejercicio :exref:`ex_dcgan-scale-free-overfitting-statistic`). Sin embargo, en conjuntos de datos más pequeños o en entrenamientos más largos, la memorización del discriminador puede degradar la FID :cite:`Karras.Aittala.Hellsten.ea.2020`. El remedio habitual, Adaptive Discriminator Augmentation (ADA, :citet:`Karras.Aittala.Hellsten.ea.2020`) y DiffAugment :cite:`Zhao.Liu.Lin.ea.2020`, aplica aumentos invertibles *sin fugas* (non-leaking) tanto a las imágenes reales como a las generadas dentro del camino del gradiente (mientras que aumentar solo las imágenes reales, como con nuestros volteos horizontales, entrena al generador para que reproduzca la distribución aumentada; ejercicio :exref:`ex_dcgan-augmentation-leaks`).
 
 <!--en:30ac03ff-->
 ## Resumen

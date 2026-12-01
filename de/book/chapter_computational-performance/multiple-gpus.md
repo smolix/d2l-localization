@@ -2,7 +2,7 @@
 # Grundlagen des Trainings mit mehreren GPUs
 
 <!--en:05736597-->
-Bisher haben wir bei jedem Trainingslauf nur eine GPU genutzt, obwohl unser Build-Rechner vier hat. Am einfachsten nutzen wir alle $k$ GPUs mit *Datenparallelität* (engl. data parallelism). Jede GPU erhält eine vollständige Kopie des Modells und $1/k$ jedes Minibatchs. Mit einem *Allreduce* summieren wir die Gradienten über alle GPUs und wenden auf jeder Karte dasselbe Parameterupdate an.
+Bisher haben wir bei jedem Trainingslauf nur eine GPU genutzt, obwohl unser Build-Rechner vier hat. Am einfachsten nutzen wir alle $k$ GPUs mit *Datenparallelität* (data parallelism). Jede GPU erhält eine vollständige Kopie des Modells und $1/k$ jedes Minibatchs. Mit einem *Allreduce* summieren wir die Gradienten über alle GPUs und wenden auf jeder Karte dasselbe Parameterupdate an.
 
 <!--en:a71dde4f-->
 Auf unserem Rechner tauschen die GPUs Daten über PCIe 4.0 aus, mit einem Zwischenstopp im DRAM des Hosts (:numref:`subsec_hw-interconnects`). Damit ist jede Verbindung auf nominell 32 GB/s begrenzt und rund $30\times$ langsamer als der Speicher auf der Karte mit 1 TB/s. Eine zweite GPU kann einen Schritt nur verkürzen, wenn die Rechenzeit, die sie der ersten abnimmt, den zusätzlichen Zeitaufwand für den Gradientenaustausch und die Kernel-Starts durch den Host übersteigt. In diesem Abschnitt implementieren wir Datenparallelität selbst und leiten den *Ring-Allreduce* her, den Bibliotheken für kollektive Kommunikation verwenden. Aus einzeln gemessenen Konstanten erstellen wir ein Kostenmodell, das die Schrittdauer auf mehreren GPUs vorhersagt. Wir prüfen unser Modell mit LeNet auf Fashion-MNIST. An den sehr kurzen Schritten fallen die festen Kosten für den Host und die Kommunikation besonders deutlich auf.
@@ -32,7 +32,7 @@ Ein Modell und sein Minibatch lassen sich auf drei grundlegende Arten auf mehrer
 ## Datenparallelität von Hand
 
 <!--en:3dd20e5e-->
-Ein datenparalleler Schritt auf $k$ Geräten besteht aus vier Phasen (:numref:`fig_data_parallel`). Wir teilen den Minibatch in $k$ gleich große Partitionen (engl. shards) und berechnen den Gradienten jeder Partition auf ihrem Gerät. Dann summieren wir die $k$ Gradienten per Allreduce, sodass jedes Gerät die Summe erhält. Schließlich wenden wir auf jedem Gerät dasselbe Parameterupdate an. Alle Modellkopien starten mit identischen Parametern und erhalten identische Updates. So bleiben sie synchron, ohne dass wir die Gewichte erneut kopieren müssen.
+Ein datenparalleler Schritt auf $k$ Geräten besteht aus vier Phasen (:numref:`fig_data_parallel`). Wir teilen den Minibatch in $k$ gleich große Partitionen (shards) und berechnen den Gradienten jeder Partition auf ihrem Gerät. Dann summieren wir die $k$ Gradienten per Allreduce, sodass jedes Gerät die Summe erhält. Schließlich wenden wir auf jedem Gerät dasselbe Parameterupdate an. Alle Modellkopien starten mit identischen Parametern und erhalten identische Updates. So bleiben sie synchron, ohne dass wir die Gewichte erneut kopieren müssen.
 
 <!--en:e294a3f3-->
 ![Ein datenparalleler Schritt auf zwei GPUs. Nach der Aufteilung des Minibatchs folgen auf jeder Modellkopie identische Vorwärts- und Rückwärtsdurchläufe. Ein Allreduce summiert die Gradienten. Anschließend erhält jede Kopie dasselbe Update.](../img/mdl-perf-data-parallel.svg)
@@ -47,7 +47,7 @@ Wir schreiben LeNet (:numref:`sec_lenet`, mit ReLU-Aktivierungen und He-Initiali
 Wir prüfen, ob mindestens zwei GPUs verfügbar sind, und kopieren den Trainingsteil von Fashion-MNIST auf beide Geräte (`train_data`). Für alle folgenden Experimente ziehen wir einmal gemeinsame Anfangswerte `base` für die Parameter.
 
 <!--en:284f4fee-->
-In JAX liegen geräteübergreifende Arrays auf einem *Gerätegitter* (engl. mesh) mit benannten Achsen. Die Verteilung legen `NamedSharding` und `PartitionSpec` fest. Dabei partitioniert `P('data')` die erste Array-Achse entlang der Gitterachse `'data'`, während `P()` das gesamte Array auf jedem Gerät repliziert.
+In JAX liegen geräteübergreifende Arrays auf einem *Gerätegitter* (mesh) mit benannten Achsen. Die Verteilung legen `NamedSharding` und `PartitionSpec` fest. Dabei partitioniert `P('data')` die erste Array-Achse entlang der Gitterachse `'data'`, während `P()` das gesamte Array auf jedem Gerät repliziert.
 
 <!--en:24c16821-->
 ### Broadcast und Allreduce
@@ -122,7 +122,7 @@ Das Sendevolumen pro Gerät bleibt zwar durch $2S$ beschränkt, doch der Ring be
 ### Ein Kostenmodell für einen Schritt
 
 <!--en:6778fe69-->
-Nach dem Latenz-Bandbreiten-Modell :cite:`Hockney.1994,Thakur.Rabenseifner.Gropp.2005` verursacht jeder Allreduce-Aufruf eine feste Anlauflatenz $\alpha$. Hinzu kommt die Zeit $\beta_{\textrm{link}}$ pro Byte, das ein Gerät sendet. Sie ist der Kehrwert der *Busbandbreite* (engl. bus bandwidth) des Allreduce. Ohne Überlappung ergibt sich für einen Schritt auf $k$ Geräten mit globaler Batchgröße $B$ und $c$ Allreduce-Aufrufen folgende Dauer:
+Nach dem Latenz-Bandbreiten-Modell :cite:`Hockney.1994,Thakur.Rabenseifner.Gropp.2005` verursacht jeder Allreduce-Aufruf eine feste Anlauflatenz $\alpha$. Hinzu kommt die Zeit $\beta_{\textrm{link}}$ pro Byte, das ein Gerät sendet. Sie ist der Kehrwert der *Busbandbreite* (bus bandwidth) des Allreduce. Ohne Überlappung ergibt sich für einen Schritt auf $k$ Geräten mit globaler Batchgröße $B$ und $c$ Allreduce-Aufrufen folgende Dauer:
 
 <!--en:373725b9-->
 Dabei gilt $c = 0$ für $k = 1$. Ein zweites Gerät verkürzt den Schritt nur dann, wenn $t_{\textrm{compute}}(B) - t_{\textrm{compute}}(B/2) > c\alpha + S\,\beta_{\textrm{link}}$ gilt.
@@ -134,7 +134,7 @@ Dabei gilt $c = 0$ für $k = 1$. Ein zweites Gerät verkürzt den Schritt nur da
 Wir messen $\alpha$ mit einem Allreduce für eine einzelne Gleitkommazahl und $\beta_{\textrm{link}}$ mit einem Allreduce für $2^{26}$ Gleitkommazahlen (268 MB), jeweils auf zwei GPUs.
 
 <!--en:c49eb477-->
-Wir prüfen, ob :eqref:`eq_dp_cost` den Zeitgewinn durch Gradientenfusion (engl. gradient fusion) vorhersagt. Dazu summieren wir die 10 Gradiententensoren von LeNet (insgesamt $S = 247$ KB) zunächst mit einzelnen Allreduce-Aufrufen ($c = 10$). Anschließend verketten wir die Tensoren zu einem flachen Vektor und summieren ihn mit einem einzigen Aufruf ($c = 1$). Die Zeiten sollten sich um $9\alpha$ unterscheiden.
+Wir prüfen, ob :eqref:`eq_dp_cost` den Zeitgewinn durch Gradientenfusion (gradient fusion) vorhersagt. Dazu summieren wir die 10 Gradiententensoren von LeNet (insgesamt $S = 247$ KB) zunächst mit einzelnen Allreduce-Aufrufen ($c = 10$). Anschließend verketten wir die Tensoren zu einem flachen Vektor und summieren ihn mit einem einzigen Aufruf ($c = 1$). Die Zeiten sollten sich um $9\alpha$ unterscheiden.
 
 <!--en:5ebeb0fe-->
 Bei einem Gradienten von 247 KB kosten allein die neun zusätzlichen Nachrichten ($9\alpha$) mehr Zeit als die Übertragung sämtlicher Nutzdaten. Deshalb bündeln Bibliotheken für datenparalleles Training im Produktiveinsatz kleine Gradienten vor der Übertragung in großen Puffern (:numref:`sec_multi_gpu_concise`).
@@ -167,7 +167,7 @@ Beide Läufe erreichen dieselbe Testgenauigkeit. Das Modell :eqref:`eq_dp_one-la
 ### Starke und schwache Skalierung sowie größere Minibatches
 
 <!--en:3271f9db-->
-Für Benchmarks mit mehreren GPUs gibt es zwei Konventionen. Bei *starker Skalierung* (engl. strong scaling) bleibt die globale Batchgröße $B$ konstant, während $k$ wächst. Ziel ist es, denselben Schritt schneller abzuschließen. Bei *schwacher Skalierung* (engl. weak scaling) bleibt die Batchgröße $b$ pro GPU konstant, und die globale Batchgröße wächst auf $kb$. Ziel ist ein $k\times$ so hoher Durchsatz in Beispielen pro Sekunde, wobei größere globale Batches die Dynamik der Optimierung verändern (:numref:`sec_batch_size`). Für starke Skalierung gilt das *Gesetz von Amdahl* :cite:`Amdahl.1967`. Der nicht parallelisierbare Anteil des Schritts begrenzt die Beschleunigung unabhängig von der Zahl der GPUs. Hier besteht er aus den Kernel-Starts durch den Host und dem Gradientenaustausch. Für schwache Skalierung gilt das *Gesetz von Gustafson* :cite:`Gustafson.1988`. Wächst die Arbeit mit der Anzahl der Prozessoren, sinkt der relative Anteil der seriellen Arbeit, und der Durchsatz kann weiter steigen.
+Für Benchmarks mit mehreren GPUs gibt es zwei Konventionen. Bei *starker Skalierung* (strong scaling) bleibt die globale Batchgröße $B$ konstant, während $k$ wächst. Ziel ist es, denselben Schritt schneller abzuschließen. Bei *schwacher Skalierung* (weak scaling) bleibt die Batchgröße $b$ pro GPU konstant, und die globale Batchgröße wächst auf $kb$. Ziel ist ein $k\times$ so hoher Durchsatz in Beispielen pro Sekunde, wobei größere globale Batches die Dynamik der Optimierung verändern (:numref:`sec_batch_size`). Für starke Skalierung gilt das *Gesetz von Amdahl* :cite:`Amdahl.1967`. Der nicht parallelisierbare Anteil des Schritts begrenzt die Beschleunigung unabhängig von der Zahl der GPUs. Hier besteht er aus den Kernel-Starts durch den Host und dem Gradientenaustausch. Für schwache Skalierung gilt das *Gesetz von Gustafson* :cite:`Gustafson.1988`. Wächst die Arbeit mit der Anzahl der Prozessoren, sinkt der relative Anteil der seriellen Arbeit, und der Durchsatz kann weiter steigen.
 
 <!--en:d63a11c9-->
 Nach :eqref:`eq_dp_one-launcher` erhöht eine zweite GPU bei schwacher Skalierung den Durchsatz ($2\,t(1)/t(2) > 1$), wenn folgende Bedingung gilt:

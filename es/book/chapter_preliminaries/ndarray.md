@@ -5,7 +5,7 @@
 Para trabajar en aprendizaje automático, necesitamos almacenar y manipular datos de forma eficiente en memoria. Empecemos por los arrays de $n$ dimensiones, que en aprendizaje profundo se llaman *tensores*.
 
 <!--en:b52a1394-->
-Para entender por qué son indispensables los contenedores especializados para arrays, consideremos un solo *minilote* (en inglés, minibatch) de $256$ fotografías en escala de grises con una resolución de $28 \times 28$ píxeles. En total, el minilote contiene $256 \times 28 \times 28 = 200{,}704$ números. Los archivos de imagen almacenan cada píxel como un entero de $\{0, \ldots, 255\}$. Para llevar esos valores al intervalo $[0, 1]$, los dividimos por $255$. Solo con Python, tres bucles anidados ejecutarían $200{,}704$ divisiones escalares por separado en el intérprete. Con una biblioteca de tensores, basta la expresión `images / 255` para invocar kernels compilados de C++ o CUDA que dividen los $200{,}704$ números en paralelo en una CPU o GPU. En aprendizaje profundo operamos con tensores completos de una sola vez, en lugar de recorrer sus elementos escalares uno por uno con bucles de Python.
+Para entender por qué son indispensables los contenedores especializados para arrays, consideremos un solo *minilote* (minibatch) de $256$ fotografías en escala de grises con una resolución de $28 \times 28$ píxeles. En total, el minilote contiene $256 \times 28 \times 28 = 200{,}704$ números. Los archivos de imagen almacenan cada píxel como un entero de $\{0, \ldots, 255\}$. Para llevar esos valores al intervalo $[0, 1]$, los dividimos por $255$. Solo con Python, tres bucles anidados ejecutarían $200{,}704$ divisiones escalares por separado en el intérprete. Con una biblioteca de tensores, basta la expresión `images / 255` para invocar kernels compilados de C++ o CUDA que dividen los $200{,}704$ números en paralelo en una CPU o GPU. En aprendizaje profundo operamos con tensores completos de una sola vez, en lugar de recorrer sus elementos escalares uno por uno con bucles de Python.
 
 <!--en:39c908fa-->
 En todos los frameworks modernos de aprendizaje profundo, la clase que representa los tensores sigue de cerca el diseño de `ndarray` de NumPy :cite:`Harris.Millman.Walt.ea.2020` e incorpora dos funciones fundamentales:
@@ -14,7 +14,7 @@ En todos los frameworks modernos de aprendizaje profundo, la clase que represent
 1. **Aceleración por hardware:** Los frameworks pueden ejecutar operaciones con tensores en GPU y en aceleradores especializados de IA, mientras que NumPy se ejecuta en CPU.
 
 <!--en:445a944f-->
-2. **Diferenciación automática:** Los frameworks registran las operaciones con tensores y calculan los gradientes automáticamente mediante retropropagación (en inglés, backpropagation) (:numref:`sec_autograd`).
+2. **Diferenciación automática:** Los frameworks registran las operaciones con tensores y calculan los gradientes automáticamente mediante retropropagación (backpropagation) (:numref:`sec_autograd`).
 
 <!--en:83fa9602-->
 En MXNet, la clase que representa los tensores es `ndarray`. Importamos el módulo de arrays de MXNet compatible con NumPy como `mnp` (reservamos `np` para NumPy estándar), junto con `npx` (`numpy_extension`). Llamamos a `npx.set_np()` para que las operaciones con tensores sigan las reglas de NumPy.
@@ -35,7 +35,7 @@ En JAX, la clase que representa los tensores es `jax.Array`. Importamos `jax` y 
 ### Forma
 
 <!--en:0e43cefb-->
-Un tensor organiza valores numéricos a lo largo de sus *ejes*. Un tensor con un eje es un *vector*, uno con dos ejes es una *matriz* y uno con $k > 2$ ejes es un *tensor de orden* $k^\textrm{th}$. El número de ejes es el *orden* del tensor y en el código se consulta con `ndim`. El minilote de imágenes en escala de grises de nuestro ejemplo es un tensor de orden $4^\textrm{th}$ y forma $(256, 1, 28, 28)$. El eje $0$ indica la posición de la imagen en el lote (en inglés, batch) y el eje $1$ indica el canal de color ($1$ para la escala de grises, $3$ para RGB). El eje $2$ indica la fila del píxel (posición vertical) y el eje $3$ indica la columna (posición horizontal).
+Un tensor organiza valores numéricos a lo largo de sus *ejes*. Un tensor con un eje es un *vector*, uno con dos ejes es una *matriz* y uno con $k > 2$ ejes es un *tensor de orden* $k^\textrm{th}$. El número de ejes es el *orden* del tensor y en el código se consulta con `ndim`. El minilote de imágenes en escala de grises de nuestro ejemplo es un tensor de orden $4^\textrm{th}$ y forma $(256, 1, 28, 28)$. El eje $0$ indica la posición de la imagen en el lote (batch) y el eje $1$ indica el canal de color ($1$ para la escala de grises, $3$ para RGB). El eje $2$ indica la fila del píxel (posición vertical) y el eje $3$ indica la columna (posición horizontal).
 
 <!--en:c9c043b0-->
 La llamada a `arange(n)` crea un vector 1D de valores equiespaciados desde $0$ (incluido) hasta $n$ (excluido). De forma predeterminada, los tensores se crean en la memoria principal para operar con ellos en la CPU. Aquí solicitamos valores de punto flotante de 32 bits (`float32`):
@@ -44,13 +44,13 @@ La llamada a `arange(n)` crea un vector 1D de valores equiespaciados desde $0$ (
 En TensorFlow, esta función se llama `tf.range`.
 
 <!--en:06cf7339-->
-Cada valor de un tensor es un *elemento*. Podemos consultar el número total de elementos de `x`, es decir, su *tamaño* (en inglés, size):
+Cada valor de un tensor es un *elemento*. Podemos consultar el número total de elementos de `x`, es decir, su *tamaño* (size):
 
 <!--en:0f848b6d-->
 En PyTorch, `numel()` devuelve el número total de elementos.
 
 <!--en:81342bbc-->
-A continuación, consultamos la *forma* (en inglés, shape) del tensor con `x.shape`. El resultado es una tupla que indica la longitud de cada eje. Para el vector de 12 elementos, obtenemos la tupla `(12,)`, cuyo único componente es la longitud del vector:
+A continuación, consultamos la *forma* (shape) del tensor con `x.shape`. El resultado es una tupla que indica la longitud de cada eje. Para el vector de 12 elementos, obtenemos la tupla `(12,)`, cuyo único componente es la longitud del vector:
 
 <!--en:406bcdec-->
 La :numref:`fig_ndarray_shapes` muestra tensores de órdenes del $0$ al $3$. Un solo número (un *escalar*) es un tensor de orden $0^\textrm{th}$ cuya forma es la tupla vacía `()`. El tamaño de cualquier tensor es el producto de las longitudes de sus ejes, que figuran en la tupla de forma ($256 \times 1 \times 28 \times 28 = 200{,}704$ para el minilote de imágenes).
@@ -86,7 +86,7 @@ Las funciones `zeros` y `ones` crean tensores de cualquier forma con todos sus e
 Para inicializar los pesos de una red neuronal, se suele muestrear cada elemento de forma independiente a partir de una distribución de probabilidad (:numref:`sec_numerical_stability`). A continuación, generamos una matriz de $3 \times 4$ cuyos elementos se extraen de una distribución gaussiana estándar (media $0$ y desviación estándar $1$):
 
 <!--en:9943c1e2-->
-Los números aleatorios que genera una computadora son *seudoaleatorios*. Un algoritmo determinista los calcula a partir de un entero llamado *semilla* (en inglés, seed). Por eso, al volver a partir de la misma semilla se reproduce exactamente la misma secuencia. En el siguiente ejemplo, `a` y `c` coinciden, mientras que `b` es diferente:
+Los números aleatorios que genera una computadora son *seudoaleatorios*. Un algoritmo determinista los calcula a partir de un entero llamado *semilla* (seed). Por eso, al volver a partir de la misma semilla se reproduce exactamente la misma secuencia. En el siguiente ejemplo, `a` y `c` coinciden, mientras que `b` es diferente:
 
 <!--en:f3a59237-->
 MXNet reinicia su generador global con `mnp.random.seed`.
@@ -98,7 +98,7 @@ PyTorch reinicia su generador global con `torch.manual_seed`.
 TensorFlow restablece la semilla global con `tf.random.set_seed`.
 
 <!--en:847f739a-->
-JAX es puramente funcional y no mantiene un estado aleatorio global. Cada función aleatoria recibe una *clave* explícita del generador de números seudoaleatorios (en inglés, pseudorandom number generator, PRNG). La función `jax.random.split` genera nuevas subclaves independientes de forma determinista. En el ejemplo siguiente, `c` reutiliza `key_a` y, por tanto, reproduce los valores de `a`.
+JAX es puramente funcional y no mantiene un estado aleatorio global. Cada función aleatoria recibe una *clave* explícita del generador de números seudoaleatorios (pseudorandom number generator, PRNG). La función `jax.random.split` genera nuevas subclaves independientes de forma determinista. En el ejemplo siguiente, `c` reutiliza `key_a` y, por tanto, reproduce los valores de `a`.
 
 <!--en:2784729a-->
 Si conocemos de antemano los valores exactos de los elementos de un tensor pequeño, podemos construirlo directamente a partir de listas anidadas de Python. Aquí creamos una matriz de $3 \times 4$. La lista exterior contiene las tres filas y cada lista interior aporta los valores de las cuatro columnas de una fila:
@@ -149,7 +149,7 @@ Ambas matrices son de $4 \times 3$. Tras el cambio de forma, los valores siguen 
 ### Indexación y selección de rebanadas
 
 <!--en:48cffdf7-->
-Para acceder a elementos y subtensores usamos índices enteros a partir de $0$ (los índices negativos cuentan hacia atrás desde el final) y rebanadas (en inglés, slices). Cada rebanada `start:stop` corresponde a un intervalo semiabierto que incluye `start` y excluye `stop`. Separamos con comas los índices o las rebanadas de los distintos ejes:
+Para acceder a elementos y subtensores usamos índices enteros a partir de $0$ (los índices negativos cuentan hacia atrás desde el final) y rebanadas (slices). Cada rebanada `start:stop` corresponde a un intervalo semiabierto que incluye `start` y excluye `stop`. Separamos con comas los índices o las rebanadas de los distintos ejes:
 
 <!--en:9df70605-->
 Observemos la diferencia de forma (:numref:`fig_ndarray_index`). Un índice entero (`X[-1]`) elimina ese eje y devuelve un vector de forma `(4,)`. En cambio, una rebanada (`X[1:3]`) conserva el eje y devuelve una matriz de forma `(2, 4)`.
@@ -161,16 +161,16 @@ Observemos la diferencia de forma (:numref:`fig_ndarray_index`). Un índice ente
 En el minilote de imágenes de forma $(256, 1, 28, 28)$, `images[0]` extrae la primera imagen, de forma $(1, 28, 28)$. Con `images[:32]` seleccionamos las primeras $32$ imágenes y obtenemos un tensor de forma $(32, 1, 28, 28)$. Con `images[:, 0, 14, 14]` extraemos el píxel central de cada una de las $256$ imágenes y obtenemos un vector de forma $(256,)$:
 
 <!--en:ed556481-->
-También podemos indexar un tensor con *tensores de índices enteros*. Esta operación se llama *selección por índices* (en inglés, gather). Al pasar los dos tensores 1D de enteros `rows = (0, 1, 2)` y `cols = (3, 0, 2)`, seleccionamos los elementos `(0, 3)`, `(1, 0)` y `(2, 2)`:
+También podemos indexar un tensor con *tensores de índices enteros*. Esta operación se llama *selección por índices* (gather). Al pasar los dos tensores 1D de enteros `rows = (0, 1, 2)` y `cols = (3, 0, 2)`, seleccionamos los elementos `(0, 3)`, `(1, 0)` y `(2, 2)`:
 
 <!--en:2d74d7e4-->
 En TensorFlow, `tf.gather(X, cols, batch_dims=1)` extrae el elemento `cols[i]` de cada fila `i` de `X`:
 
 <!--en:5937e24b-->
-De manera similar, una comparación elemento a elemento produce una *máscara booleana* (en inglés, Boolean mask) con valores `True` o `False` que podemos combinar con los operadores `&`, `|` y `~`. La expresión `X[mask]` extrae todos los elementos para los que `mask` vale `True` y los aplana en un vector 1D:
+De manera similar, una comparación elemento a elemento produce una *máscara booleana* (Boolean mask) con valores `True` o `False` que podemos combinar con los operadores `&`, `|` y `~`. La expresión `X[mask]` extrae todos los elementos para los que `mask` vale `True` y los aplana en un vector 1D:
 
 <!--en:dcd81acb-->
-Como la longitud de la salida de `X[mask]` depende de los datos, la indexación con máscaras booleanas solo funciona en modo de ejecución inmediata (en inglés, eager mode). Dentro de las funciones compiladas con `jax.jit`, use `jnp.where`.
+Como la longitud de la salida de `X[mask]` depende de los datos, la indexación con máscaras booleanas solo funciona en modo de ejecución inmediata (eager mode). Dentro de las funciones compiladas con `jax.jit`, use `jnp.where`.
 
 <!--en:bafd1481-->
 Si queremos conservar la forma de $3 \times 4$ que tiene `X`, la expresión `where(mask, X, 0)` toma los valores de `X` en las posiciones donde `mask` vale `True` y rellena las demás posiciones con `0`:
@@ -185,13 +185,13 @@ La :numref:`fig_ndarray_gather_mask` compara las tres selecciones. En este ejemp
 ### Escritura de elementos
 
 <!--en:b6598b00-->
-El diseño del framework determina si podemos sobrescribir un tensor en la misma zona de memoria (en inglés, in place):
+El diseño del framework determina si podemos sobrescribir un tensor en la misma zona de memoria (in place):
 
 <!--en:50b5bbc2-->
 Los tensores de MXNet son *mutables*. La asignación `X[i, j] = val` sobrescribe el valor en la misma zona de memoria. Asignamos `17` a `X[1, 2]` (índice lineal $6$) y examinamos tanto `X` como `x`:
 
 <!--en:0b9633b1-->
-Los tensores de PyTorch son *mutables*. La asignación `X[i, j] = val` sobrescribe el valor en la misma zona de memoria. Además, `reshape` devolvió una *vista* (en inglés, view) que comparte el búfer original sin copiar los datos. Por eso, al modificar `X` también se modifica `x`. Asignamos `17` a `X[1, 2]` (índice lineal $6$) y examinamos tanto `X` como `x`:
+Los tensores de PyTorch son *mutables*. La asignación `X[i, j] = val` sobrescribe el valor en la misma zona de memoria. Además, `reshape` devolvió una *vista* (view) que comparte el búfer original sin copiar los datos. Por eso, al modificar `X` también se modifica `x`. Asignamos `17` a `X[1, 2]` (índice lineal $6$) y examinamos tanto `X` como `x`:
 
 <!--en:0488a7c8-->
 Los tensores de TensorFlow son *inmutables*. Los parámetros entrenables se almacenan en contenedores mutables de tipo `tf.Variable` y se actualizan con `.assign()`:
@@ -293,7 +293,7 @@ En cambio, `stack` une tensores de la misma forma a lo largo de un eje *nuevo*. 
 Expresiones habituales como `Y = Y + X` reservan un búfer nuevo. El nombre `Y` pasa a referirse al tensor que contiene el resultado. Con la función `id()` de Python podemos comprobar que se trata de otro objeto:
 
 <!--en:8904224b-->
-En modelos cuyos parámetros ocupan gigabytes, las reservas innecesarias desperdician ancho de banda de memoria. Además, otras referencias pueden seguir apuntando a búferes con valores desactualizados. Durante la pasada hacia adelante (en inglés, forward pass), evite sobrescribir las activaciones que la diferenciación automática aún necesita (véase la :numref:`sec_autograd`).
+En modelos cuyos parámetros ocupan gigabytes, las reservas innecesarias desperdician ancho de banda de memoria. Además, otras referencias pueden seguir apuntando a búferes con valores desactualizados. Durante la pasada hacia adelante (forward pass), evite sobrescribir las activaciones que la diferenciación automática aún necesita (véase la :numref:`sec_autograd`).
 
 <!--en:bf156b68-->
 En MXNet y PyTorch, la asignación a una rebanada `Z[:] = X + Y` escribe el resultado en el búfer `Z`, que ya está reservado. Por eso, `id(Z)` nunca cambia:
@@ -305,7 +305,7 @@ En TensorFlow, `Z.assign(X + Y)` escribe el resultado en la misma zona de memori
 En JAX, los arrays son inmutables. Con `@jax.jit`, el compilador XLA gestiona automáticamente la reutilización de los búferes.
 
 <!--en:b07ca996-->
-Cuando ya no necesitamos el valor anterior de `X`, la asignación aumentada (en inglés, augmented assignment) `X += Y` solicita que se escriba la suma en el propio tensor `X`. Con `id(X)` comprobamos si el framework pudo hacerlo:
+Cuando ya no necesitamos el valor anterior de `X`, la asignación aumentada (augmented assignment) `X += Y` solicita que se escriba la suma en el propio tensor `X`. Con `id(X)` comprobamos si el framework pudo hacerlo:
 
 <!--en:b2f311d8-->
 `id(X) == before` da `True` porque `X` se actualizó en la misma zona de memoria.

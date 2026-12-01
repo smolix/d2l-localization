@@ -2,10 +2,10 @@
 # Implementierung
 
 <!--en:ac1d7b3f-->
-In :numref:`sec_mlp` haben wir die Gewichte eines ReLU-Netzes mit zwei Einheiten von Hand so gewählt, dass es XOR berechnet. Nun lernt das Netz mit stochastischem Gradientenabstieg (engl. stochastic gradient descent, SGD) auf Minibatches versteckte Merkmale direkt aus Fashion-MNIST-Bildern. Zwischen die Eingabepixel und die Klassenlogits fügen wir eine einzige versteckte Schicht (engl. hidden layer) mit $h = 256$ ReLU-Einheiten ein. Bei $d = 784$ Eingabepixeln und $q = 10$ Klassenlogits steigen die Parameteranzahl und die Anzahl der Gleitkommaoperationen (FLOPs) pro Bild auf das 26-Fache ($203{,}530$ Parameter gegenüber $7{,}850$ bei der Softmax-Regression).
+In :numref:`sec_mlp` haben wir die Gewichte eines ReLU-Netzes mit zwei Einheiten von Hand so gewählt, dass es XOR berechnet. Nun lernt das Netz mit stochastischem Gradientenabstieg (stochastic gradient descent, SGD) auf Minibatches versteckte Merkmale direkt aus Fashion-MNIST-Bildern. Zwischen die Eingabepixel und die Klassenlogits fügen wir eine einzige versteckte Schicht (hidden layer) mit $h = 256$ ReLU-Einheiten ein. Bei $d = 784$ Eingabepixeln und $q = 10$ Klassenlogits steigen die Parameteranzahl und die Anzahl der Gleitkommaoperationen (FLOPs) pro Bild auf das 26-Fache ($203{,}530$ Parameter gegenüber $7{,}850$ bei der Softmax-Regression).
 
 <!--en:880fe95e-->
-Für dieses mehrschichtige Perzeptron (engl. multilayer perceptron, MLP) mit zwei Schichten schreiben wir eine eigene Implementierung (`MLPScratch`) und eine kompakte Implementierung (`MLP`) mit den `Sequential`-Containern der Frameworks. Vor dem Training prüfen wir das untrainierte Netz mit drei kurzen Plausibilitätstests. Wir vergleichen seine Lernkurve und die Laufzeit pro Epoche auf der GPU direkt mit denen der Softmax-Regression. Anschließend betrachten wir die Gewichtsmuster, die die versteckten Einheiten (engl. hidden units) in $\mathbf{W}^{(1)}$ lernen.
+Für dieses mehrschichtige Perzeptron (multilayer perceptron, MLP) mit zwei Schichten schreiben wir eine eigene Implementierung (`MLPScratch`) und eine kompakte Implementierung (`MLP`) mit den `Sequential`-Containern der Frameworks. Vor dem Training prüfen wir das untrainierte Netz mit drei kurzen Plausibilitätstests. Wir vergleichen seine Lernkurve und die Laufzeit pro Epoche auf der GPU direkt mit denen der Softmax-Regression. Anschließend betrachten wir die Gewichtsmuster, die die versteckten Einheiten (hidden units) in $\mathbf{W}^{(1)}$ lernen.
 
 <!--en:6275dcac-->
 ## Eigene Implementierung
@@ -41,7 +41,7 @@ Bevor wir ein langes Training starten, schicken wir einen Slice mit nur 8 Bilder
 1. **Formen:** `H` hat die Form `(8, 256)` und `O` die Form `(8, 10)`.
 
 <!--en:f11edd71-->
-2. **Anfangsverlust:** Gewichte nahe null ergeben Logits nahe null und damit fast gleiche Klassenwahrscheinlichkeiten ($\hat{y}_j \approx 1/10$). Der anfängliche Kreuzentropieverlust (engl. cross-entropy loss) liegt daher nahe bei $\log 10 \approx 2.303$.
+2. **Anfangsverlust:** Gewichte nahe null ergeben Logits nahe null und damit fast gleiche Klassenwahrscheinlichkeiten ($\hat{y}_j \approx 1/10$). Der anfängliche Kreuzentropieverlust (cross-entropy loss) liegt daher nahe bei $\log 10 \approx 2.303$.
 
 <!--en:90efbaf9-->
 3. **Anteil aktiver ReLU-Einheiten:** Sind die Bias-Terme null und die Gewichte symmetrisch verteilt, so sind etwa $50\%$ der Voraktivierungen in der versteckten Schicht positiv.
@@ -65,7 +65,7 @@ Mit dem `Sequential`-Container und den eingebauten linearen Schichten und ReLU-S
 ### Genauigkeit
 
 <!--en:607f56cb-->
-Trainieren wir die kompakte Implementierung `MLP` und `d2l.SoftmaxRegression` für $30$ Epochen mit denselben Einstellungen. Für jedes Modell speichern wir die mittlere Laufzeit pro Epoche in `seconds` und den Verlauf der Validierungsgenauigkeit (engl. validation accuracy) in `curves`:
+Trainieren wir die kompakte Implementierung `MLP` und `d2l.SoftmaxRegression` für $30$ Epochen mit denselben Einstellungen. Für jedes Modell speichern wir die mittlere Laufzeit pro Epoche in `seconds` und den Verlauf der Validierungsgenauigkeit (validation accuracy) in `curves`:
 
 <!--en:b53d9f1c-->
 Wir zeichnen alle drei Verläufe der Validierungsgenauigkeit aus `curves` für die Epochen 1 bis 30. So können wir unsere eigene und die kompakte MLP-Implementierung direkt mit der Softmax-Regression als linearer Baseline vergleichen:
@@ -113,7 +113,7 @@ Diese Bilder sehen anders aus als Schablonen für ganze Kleidungsstücke. Jede v
 | MLP ($h = 256$ ReLU-Einheiten) | $203{,}530$ | $203{,}264$ | $\sim 87\%$ |
 
 <!--en:8ce67db2-->
-Unser MLP führt pro Bild 26-mal so viele Multiplikationsadditionen (engl. multiply-adds) aus wie die Softmax-Regression. Vergleichen wir nun die tatsächlichen Laufzeiten pro Epoche:
+Unser MLP führt pro Bild 26-mal so viele Multiplikationsadditionen (multiply-adds) aus wie die Softmax-Regression. Vergleichen wir nun die tatsächlichen Laufzeiten pro Epoche:
 
 <!--en:143eead1-->
 Auf moderner Hardware, insbesondere auf einer GPU, brauchen beide Modelle pro Epoche fast gleich lange. Bei einer Breite von $h = 256$ entfällt der größte Teil der Laufzeit auf das Laden der Daten und den Zusatzaufwand durch Python oder Kernelstarts. Obwohl der Rechenaufwand für die dichten Matrizen auf das 26-Fache steigt, kostet das kaum zusätzliche Zeit. In Übung :exref:`ex_mlp-implementation-width` untersuchen Sie, ab welcher Breite die Matrixoperationen mehr Zeit beanspruchen als das Laden der Daten.

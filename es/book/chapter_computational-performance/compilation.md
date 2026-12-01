@@ -5,7 +5,7 @@
 En la :numref:`sec_perf_model`, la cadena de ocho operaciones de la activación `gelu_ish` tardó entre ocho y nueve veces lo que tardó una sola suma sobre el mismo tensor. Cada operación se ejecutó en un kernel de GPU independiente. El kernel leyó sus entradas de la DRAM y escribió allí su salida (18 transferencias de arrays en lugar de 2). Con un tensor pequeño, la misma cadena es lenta por otra razón. Cada operación se envía desde Python y el sistema anfitrión tarda más en lanzar cada kernel que la GPU en ejecutarlo.
 
 <!--en:b6b2f57c-->
-Ambos costos se deben a la *ejecución inmediata* (en inglés, eager execution). Las operaciones se ejecutan una a una conforme Python las encuentra. Si entregamos el programa completo al compilador antes de ejecutarlo, podemos reducir ambos costos. La *fusión de operaciones* combina una cadena de operaciones elemento a elemento en un solo kernel que lee la entrada y escribe la salida una sola vez en cada caso. Así se eliminan las transferencias intermedias que encarecen el cálculo cuando el ancho de banda limita el rendimiento. Con la *reejecución de kernels* (en inglés, kernel replay), se registra una secuencia de lanzamientos de kernels y se vuelve a ejecutar con una sola llamada desde el anfitrión. Así se reduce el costo adicional de los lanzamientos individuales. Ninguna de las dos técnicas acelera por sí sola un producto matricial de gran tamaño limitado por cómputo. Aun así, conviene compilar las operaciones elemento a elemento que lo preceden y lo siguen.
+Ambos costos se deben a la *ejecución inmediata* (eager execution). Las operaciones se ejecutan una a una conforme Python las encuentra. Si entregamos el programa completo al compilador antes de ejecutarlo, podemos reducir ambos costos. La *fusión de operaciones* combina una cadena de operaciones elemento a elemento en un solo kernel que lee la entrada y escribe la salida una sola vez en cada caso. Así se eliminan las transferencias intermedias que encarecen el cálculo cuando el ancho de banda limita el rendimiento. Con la *reejecución de kernels* (kernel replay), se registra una secuencia de lanzamientos de kernels y se vuelve a ejecutar con una sola llamada desde el anfitrión. Así se reduce el costo adicional de los lanzamientos individuales. Ninguna de las dos técnicas acelera por sí sola un producto matricial de gran tamaño limitado por cómputo. Aun así, conviene compilar las operaciones elemento a elemento que lo preceden y lo siguen.
 
 <!--en:5a3b2d23-->
 ## Captura de grafos
@@ -23,16 +23,16 @@ Las operaciones de una red neuronal forman un *grafo de cálculo* dirigido. Los 
 ### Registro de operaciones
 
 <!--en:7cb3ecc9-->
-Los frameworks actuales capturan grafos mediante el *registro de operaciones* (en inglés, tracing). Para ello ejecutan la función de Python una vez con *marcadores de posición* simbólicos (en inglés, placeholders) que tienen forma y tipo de datos, pero carecen de valores numéricos concretos (véase la :numref:`fig_compile_pipelines`). Cada operación tensorial sobre un marcador de posición se registra como un nodo del grafo. Si el flujo de control de Python depende solo de formas estáticas o de los límites de los bucles, las bifurcaciones se resuelven y los bucles se desenrollan durante el registro. A continuación, un compilador traduce el grafo capturado a kernels fusionados de GPU y los almacena en caché para reutilizarlos en llamadas con las mismas formas y tipos de datos de entrada.
+Los frameworks actuales capturan grafos mediante el *registro de operaciones* (tracing). Para ello ejecutan la función de Python una vez con *marcadores de posición* simbólicos (placeholders) que tienen forma y tipo de datos, pero carecen de valores numéricos concretos (véase la :numref:`fig_compile_pipelines`). Cada operación tensorial sobre un marcador de posición se registra como un nodo del grafo. Si el flujo de control de Python depende solo de formas estáticas o de los límites de los bucles, las bifurcaciones se resuelven y los bucles se desenrollan durante el registro. A continuación, un compilador traduce el grafo capturado a kernels fusionados de GPU y los almacena en caché para reutilizarlos en llamadas con las mismas formas y tipos de datos de entrada.
 
 <!--en:1c591a15-->
 ![Captura de grafos. En la primera llamada se registran las operaciones de la función con marcadores de posición. Un compilador convierte el grafo registrado en kernels que se reutilizan en llamadas posteriores con las mismas formas y tipos de datos. No se puede registrar una bifurcación que dependa del valor de un tensor. Una forma o un tipo de datos nuevos pueden dar lugar a otra captura.](../img/mdl-perf-compile-pipelines.svg)
 
 <!--en:8db0d260-->
-En PyTorch, `torch.compile` intercepta el código de bytes de Python mediante TorchDynamo :cite:`Ansel.Yang.He.ea.2024` y registra las operaciones tensoriales en un grafo. Con AOTAutograd captura de antemano el grafo de la pasada hacia atrás y con Inductor compila ambos grafos en kernels fusionados de Triton y C++. Dynamo añade *condiciones de validez* (en inglés, guards) sobre las formas y los tipos de datos de entrada. Si se cumplen, las llamadas posteriores pasan directamente a los kernels compilados.
+En PyTorch, `torch.compile` intercepta el código de bytes de Python mediante TorchDynamo :cite:`Ansel.Yang.He.ea.2024` y registra las operaciones tensoriales en un grafo. Con AOTAutograd captura de antemano el grafo de la pasada hacia atrás y con Inductor compila ambos grafos en kernels fusionados de Triton y C++. Dynamo añade *condiciones de validez* (guards) sobre las formas y los tipos de datos de entrada. Si se cumplen, las llamadas posteriores pasan directamente a los kernels compilados.
 
 <!--en:5d9858b6-->
-En JAX, `jax.jit` usa trazadores abstractos (en inglés, tracers) para registrar las operaciones de la función en una representación intermedia tipada (*jaxpr*, que se puede examinar con `jax.make_jaxpr`) :cite:`Frostig.Johnson.Leary.2018`. El compilador XLA traduce esa representación a kernels fusionados de GPU que se almacenan en caché según la forma y el tipo de datos de las entradas.
+En JAX, `jax.jit` usa trazadores abstractos (tracers) para registrar las operaciones de la función en una representación intermedia tipada (*jaxpr*, que se puede examinar con `jax.make_jaxpr`) :cite:`Frostig.Johnson.Leary.2018`. El compilador XLA traduce esa representación a kernels fusionados de GPU que se almacenan en caché según la forma y el tipo de datos de las entradas.
 
 <!--en:cca46009-->
 ### Bifurcaciones que dependen de los valores
@@ -47,7 +47,7 @@ Como los marcadores de posición carecen de valores numéricos, el trazador no p
 2. **Rechazar** la bifurcación y señalar un error. En ese caso, quien programa debe expresar la bifurcación mediante una primitiva del grafo, ya sea una *selección* (que evalúa ambas ramas y elige uno de los resultados) o una *operación condicional*.
 
 <!--en:d69e06ac-->
-3. **Volver** a Python mediante un *corte en el grafo* (en inglés, graph break). El sistema da por terminado el primer grafo al llegar a la condición. Deja que Python evalúe la bifurcación con el valor materializado y reanuda la ejecución en un segundo grafo compilado.
+3. **Volver** a Python mediante un *corte en el grafo* (graph break). El sistema da por terminado el primer grafo al llegar a la condición. Deja que Python evalúe la bifurcación con el valor materializado y reanuda la ejecución en un segundo grafo compilado.
 
 <!--en:a7fa1d29-->
 Cuando la condición depende de la forma estática de un tensor (`if x.shape[0] > 4:`), ya se sabe qué rama seguir durante el registro de las operaciones. Estas bifurcaciones no requieren ningún tratamiento especial. Veamos cómo maneja el framework una bifurcación que depende de los datos.
@@ -113,7 +113,7 @@ Los compiladores no inventan algoritmos nuevos. No pueden acelerar un producto d
 ## Compilación de un paso de entrenamiento
 
 <!--en:cdb85962-->
-Compilemos ahora un paso completo de entrenamiento (pasada hacia adelante, pérdida cuadrática, pasada hacia atrás y actualización con SGD) para un MLP de 4 capas de anchura 1024 con activaciones `gelu_ish`. Usaremos un lote (en inglés, batch) de 512 ejemplos.
+Compilemos ahora un paso completo de entrenamiento (pasada hacia adelante, pérdida cuadrática, pasada hacia atrás y actualización con SGD) para un MLP de 4 capas de anchura 1024 con activaciones `gelu_ish`. Usaremos un lote (batch) de 512 ejemplos.
 
 <!--en:108b545e-->
 Estimemos cuánto tarda el paso. Los cuatro productos matriciales de la pasada hacia adelante y los siete de la pasada hacia atrás (la primera capa no necesita el gradiente respecto a la entrada) requieren unas $11 \times 2

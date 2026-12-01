@@ -215,6 +215,12 @@ The glossary entries in the BRIEF decide technical terms:
   *return* and a function's return value are different concepts.
 - On the first use of a key term in a section, follow `style.md` on adding the
   English in parentheses, e.g. 確率的勾配降下法（stochastic gradient descent）.
+  The gloss is the bare English, with no language label: *relleno* (padding),
+  *Überanpassung* (overfitting), never "(en inglés, padding)", "(engl.
+  overfitting)", "(em inglês, …)", "(angl. …)", "(англ. …)" or "(İng. …)"; the
+  reader sees that the word is English **[ruled 2026-12-01]**. Where the term
+  itself already stands in a parenthesis, a semicolon separates the gloss:
+  (*relleno*; padding).
 - Names of models, libraries, datasets and people stay as in English (`ResNet`,
   `PyTorch`, `ImageNet`) unless `style.md` lists a transliteration.
 

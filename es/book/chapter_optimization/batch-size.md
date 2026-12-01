@@ -2,7 +2,7 @@
 # Tamaño del lote
 
 <!--en:2bacf06e-->
-En la práctica, solemos elegir el tamaño $b$ del minilote (en inglés, minibatch) para ocupar toda la memoria del acelerador y luego lo mantenemos fijo. Sin embargo, cuando ampliamos el entrenamiento a varias GPU o sopesamos el tiempo transcurrido durante el entrenamiento frente al total de operaciones de punto flotante (FLOPs), surge una pregunta fundamental. Si duplicamos el tamaño $b$ del minilote y, con ello, el cómputo paralelo por paso, ¿alcanzamos la pérdida objetivo con la mitad de los pasos?
+En la práctica, solemos elegir el tamaño $b$ del minilote (minibatch) para ocupar toda la memoria del acelerador y luego lo mantenemos fijo. Sin embargo, cuando ampliamos el entrenamiento a varias GPU o sopesamos el tiempo transcurrido durante el entrenamiento frente al total de operaciones de punto flotante (FLOPs), surge una pregunta fundamental. Si duplicamos el tamaño $b$ del minilote y, con ello, el cómputo paralelo por paso, ¿alcanzamos la pérdida objetivo con la mitad de los pasos?
 
 <!--en:169b74b1-->
 En la :numref:`sec_sgd` vimos que un minilote de $b$ ejemplos reduce a $\operatorname{tr}(\boldsymbol{\Sigma})/b$ la varianza del gradiente debida al muestreo. De aquí se desprenden dos regímenes:
@@ -14,7 +14,7 @@ En la :numref:`sec_sgd` vimos que un minilote de $b$ ejemplos reduce a $\operato
 2. **Régimen de lotes grandes (dominado por la curvatura):** Cuando $b$ es lo bastante grande, el gradiente de minilote se aproxima al gradiente exacto del lote completo. A partir de ahí, aumentar $b$ ahorra cada vez menos pasos $S(b)$ y hace crecer linealmente el costo en datos y cómputo $E(b)$.
 
 <!--en:754e990d-->
-:citet:`McCandlish.Kaplan.Amodei.ea.2018` mostraron que la transición entre ambos regímenes ocurre en el **tamaño crítico del lote** (en inglés, critical batch size) $b_{\text{crit}}$. Podemos predecirlo a partir de la **escala del ruido del gradiente** (en inglés, gradient-noise scale) $b_{\text{noise}} = \operatorname{tr}(\boldsymbol{\Sigma}) / \|\nabla f\|^2$. En esta sección construimos un estimador con dos tamaños de lote para $b_{\text{noise}}$. Deducimos la frontera de eficiencia entre el número de pasos y el de ejemplos procesados, junto con las reglas de escalado de la tasa de aprendizaje para SGD ($\eta \propto b$) y Adam ($\eta \propto \sqrt{b}$). Ponemos a prueba ambas predicciones en `TinyLM` y `FashionCNN`.
+:citet:`McCandlish.Kaplan.Amodei.ea.2018` mostraron que la transición entre ambos regímenes ocurre en el **tamaño crítico del lote** (critical batch size) $b_{\text{crit}}$. Podemos predecirlo a partir de la **escala del ruido del gradiente** (gradient-noise scale) $b_{\text{noise}} = \operatorname{tr}(\boldsymbol{\Sigma}) / \|\nabla f\|^2$. En esta sección construimos un estimador con dos tamaños de lote para $b_{\text{noise}}$. Deducimos la frontera de eficiencia entre el número de pasos y el de ejemplos procesados, junto con las reglas de escalado de la tasa de aprendizaje para SGD ($\eta \propto b$) y Adam ($\eta \propto \sqrt{b}$). Ponemos a prueba ambas predicciones en `TinyLM` y `FashionCNN`.
 
 <!--en:0bfe3da5-->
 ## Escala del ruido del gradiente

@@ -5,7 +5,7 @@
 La regresión lineal, la regresión logística y la regresión softmax minimizan cada una su propia función de pérdida. Sin embargo, al derivar esas pérdidas respecto a los pesos del modelo, las tres producen exactamente la misma regla de entrenamiento: la entrada multiplicada por la diferencia entre la predicción y la observación. Cuando tres deducciones en apariencia independientes convergen en una misma fórmula, suele haber una única estructura subyacente. El catálogo de la :numref:`sec_mdl-distributions`, donde la media y la varianza de cada distribución parecían exigir su propio truco algebraico ingenioso, apunta a la misma sospecha.
 
 <!--en:87ff74cf-->
-Consideremos la moneda que recorre este capítulo, que cayó en cara 9 veces en 13 lanzamientos. La estimación natural de su sesgo es $9/13\approx0.69$. Si ajustamos un modelo de regresión logística con solo un término de sesgo a esos mismos 13 lanzamientos, este llega a $9/13$ por una vía indirecta: su capa final calcula el logaritmo del cociente de probabilidades (en inglés, log-odds), $\log(9/4)\approx0.81$, y una sigmoide transforma ese número de nuevo en $9/13$. ¿Por qué dar este rodeo por el logaritmo del cociente de probabilidades en lugar de trabajar directamente con la probabilidad?
+Consideremos la moneda que recorre este capítulo, que cayó en cara 9 veces en 13 lanzamientos. La estimación natural de su sesgo es $9/13\approx0.69$. Si ajustamos un modelo de regresión logística con solo un término de sesgo a esos mismos 13 lanzamientos, este llega a $9/13$ por una vía indirecta: su capa final calcula el logaritmo del cociente de probabilidades (log-odds), $\log(9/4)\approx0.81$, y una sigmoide transforma ese número de nuevo en $9/13$. ¿Por qué dar este rodeo por el logaritmo del cociente de probabilidades en lugar de trabajar directamente con la probabilidad?
 
 <!--en:eabb1d2a-->
 Una sola idea explica ambos enigmas. Casi todas las distribuciones de nuestro catálogo pueden escribirse en una única forma canónica, en la que los parámetros intervienen únicamente a través de la exponencial de una combinación lineal de unos pocos estadísticos de los datos. Las distribuciones con esta estructura conforman la *familia exponencial* y, para una moneda, el parámetro que aparece en el exponente es precisamente el logaritmo del cociente de probabilidades. De forma notable, cuatro propiedades centrales se siguen únicamente de esta forma: la media y la varianza son las dos primeras derivadas de una sola función; la máxima verosimilitud se convierte en un problema de optimización convexa cuyo gradiente es siempre la predicción menos la observación; la función softmax surge automáticamente al modelar etiquetas de clase; y una distribución a priori de la misma forma se actualiza sumando recuentos.
@@ -159,7 +159,7 @@ El *principio de entropía máxima* de Jaynes selecciona, entre todas las
 distribuciones que reproducen las medias conocidas, la que tiene mayor
 entropía, es decir, la elección menos comprometida acorde con nuestro
 conocimiento. Enunciemos la respuesta antes de demostrarla. El único
-maximizador es una *inclinación exponencial* (en inglés, exponential tilt) de
+maximizador es una *inclinación exponencial* (exponential tilt) de
 la distribución uniforme,
 
 <!--en:115b6a04-->
@@ -392,7 +392,7 @@ momentos de la :eqref:`eq_mdl-exp_family_moment` se obtiene
 <!--en:a9492f94-->
 Por tanto, la máxima verosimilitud iguala el estadístico suficiente esperado
 del modelo a su promedio muestral observado, un principio llamado *igualación
-de momentos* (en inglés, moment matching). Además, como la función objetivo es
+de momentos* (moment matching). Además, como la función objetivo es
 convexa, cualquier solución de esta ecuación es automáticamente un minimizador
 global.
 
@@ -482,7 +482,7 @@ transformación lineal $\mathbf W^\top\mathbf x$ (donde cualquier término de
 sesgo se absorbe en una característica constante). La elección más limpia
 iguala directamente esta transformación lineal al parámetro natural,
 $\boldsymbol\eta = \mathbf W^\top\mathbf x$, un emparejamiento conocido como
-*enlace canónico* (en inglés, canonical link). Si escribimos
+*enlace canónico* (canonical link). Si escribimos
 $\boldsymbol\mu(\mathbf x) = \nabla A(\boldsymbol\eta) = \mathbb{E}[T(y)\mid\mathbf x]$
 para la media del estadístico suficiente predicha por el modelo, la
 log-verosimilitud negativa de un solo ejemplo es
@@ -791,8 +791,7 @@ resultado que, una vez normalizado, vuelve a ser una densidad beta con los
 parámetros desplazados por los recuentos observados:
 
 <!--en:800066a4-->
-Esta actualización tiene una interpretación clara como *pseudorrecuento* (en
-inglés, pseudo-count): $a$ y $b$ actúan como recuentos previos de caras y
+Esta actualización tiene una interpretación clara como *pseudorrecuento* (pseudo-count): $a$ y $b$ actúan como recuentos previos de caras y
 cruces, y observar $x$ caras y $n-x$ cruces solo los suma al total. La media a
 posteriori,
 
@@ -951,8 +950,7 @@ observada, lo que haría parecer imposible cualquier documento futuro que la
 contenga. Colocar una distribución a priori uniforme $\mathrm{Dir}(1,1,1)$ sobre
 $\mathbf p$ produce la distribución a posteriori $\mathrm{Dir}(4,1,2)$, cuya
 media es $(4/7,1/7,2/7)\approx(0.571,0.143,0.286)$. Sumar uno a cada recuento
-antes de normalizar, lo que se conoce como *suavizado de suma uno* (en inglés,
-add-one smoothing), no es más que la media a posteriori bajo esta distribución a
+antes de normalizar, lo que se conoce como *suavizado de suma uno* (add-one smoothing), no es más que la media a posteriori bajo esta distribución a
 priori de Dirichlet; el clasificador de Bayes ingenuo de la
 :numref:`sec_mdl-naive_bayes` utiliza el caso de dos clases.
 

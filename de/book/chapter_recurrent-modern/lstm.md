@@ -5,7 +5,7 @@
 Das einfache rekurrente Netz aus :numref:`sec_rnn-scratch` erzeugt erkennbare Wörter und Satzzeichen. Über mehr als ein paar Wörter hinweg gerät seine Grammatik jedoch durcheinander. Welches Verb folgt zum Beispiel auf *„the keys to the cabinet in the hall“*? Um *„are“* statt *„is“* zu wählen, muss sich das Netz daran erinnern, dass *„keys“* 30 Zeichen zuvor im Plural steht. Ein einfaches RNN überschreibt bei jedem Schritt seinen gesamten Zustand mit derselben rekurrenten Matrix und derselben $\tanh$-Nichtlinearität. Dadurch klingen sowohl das Signal im Vorwärtsdurchlauf als auch der Gradient im Rückwärtsdurchlauf über einige Dutzend Schritte rasch ab. Wie kann ein rekurrentes Netz das Gelesene über Hunderte von Schritten behalten?
 
 <!--en:627e119b-->
-Die Lösung aus den späten 1990er-Jahren lässt das Netz für jede Einheit bei jedem Schritt entscheiden, welchen Anteil ihres Zustands sie behält. Dazu dient ein *Gatter* (engl. gate), ein Vektor mit Werten in $(0, 1)$, den das Netz aus der aktuellen Eingabe und dem vorherigen Zustand berechnet. Bleibt das Gatter einer Einheit nahe bei $1$, gibt sie sowohl den gespeicherten Inhalt als auch den rückwärts fließenden Gradienten praktisch unverändert über diesen Schritt weiter. Wir bauen die beiden klassischen Architekturen mit Gattern auf, das Long Short-Term Memory (LSTM) und die Gated Recurrent Unit (GRU). Wir testen sie an einer synthetischen Aufgabe zum verzögerten Abruf (engl. delayed recall) und am WikiText-103-Benchmark auf Byte-Ebene aus :numref:`chap_transformers`. Mit Gattern kann das Netz Informationen langfristig behalten. Da die Gatter aber vom vorherigen Zustand abhängen, muss das Training weiterhin Schritt für Schritt ablaufen. :numref:`sec_linear-recurrence` zeigt, wie sich dieser Flaschenhals beseitigen lässt.
+Die Lösung aus den späten 1990er-Jahren lässt das Netz für jede Einheit bei jedem Schritt entscheiden, welchen Anteil ihres Zustands sie behält. Dazu dient ein *Gatter* (gate), ein Vektor mit Werten in $(0, 1)$, den das Netz aus der aktuellen Eingabe und dem vorherigen Zustand berechnet. Bleibt das Gatter einer Einheit nahe bei $1$, gibt sie sowohl den gespeicherten Inhalt als auch den rückwärts fließenden Gradienten praktisch unverändert über diesen Schritt weiter. Wir bauen die beiden klassischen Architekturen mit Gattern auf, das Long Short-Term Memory (LSTM) und die Gated Recurrent Unit (GRU). Wir testen sie an einer synthetischen Aufgabe zum verzögerten Abruf (delayed recall) und am WikiText-103-Benchmark auf Byte-Ebene aus :numref:`chap_transformers`. Mit Gattern kann das Netz Informationen langfristig behalten. Da die Gatter aber vom vorherigen Zustand abhängen, muss das Training weiterhin Schritt für Schritt ablaufen. :numref:`sec_linear-recurrence` zeigt, wie sich dieser Flaschenhals beseitigen lässt.
 
 <!--en:7ccd7d65-->
 In diesem Kapitel schreiben wir die Gleichungen für eine einzelne Sequenz mit Spaltenvektoren. Der Code verarbeitet dagegen Minibatches von Sequenzen mit Zeilenvektoren.
@@ -17,7 +17,7 @@ In diesem Kapitel schreiben wir die Gleichungen für eine einzelne Sequenz mit S
 ### Verschwindende Gradienten
 
 <!--en:3c9e608e-->
-Erinnern wir uns an :numref:`subsec_bptt_analysis`: Wie breiten sich Gradienten in einem einfachen RNN mit verstecktem Zustand (engl. hidden state) $\mathbf{h}_t \in \mathbb{R}^d$ aus?
+Erinnern wir uns an :numref:`subsec_bptt_analysis`: Wie breiten sich Gradienten in einem einfachen RNN mit verstecktem Zustand (hidden state) $\mathbf{h}_t \in \mathbb{R}^d$ aus?
 
 <!--en:eb3d6908-->
 Eine Störung von $\mathbf{h}_{t-k}$ erreicht $\mathbf{h}_t$ multipliziert mit dem Produkt der $k$ Jacobi-Matrizen $\mathbf{J}_s = \textrm{diag}(1 - \mathbf{h}_s^2)\,\mathbf{W}_\textrm{hh}$ der einzelnen Schritte:
@@ -41,7 +41,7 @@ Die einfachste Rekursion mit Ableitung eins ist die laufende Summe $c_t = c_{t-1
 Damit das Netz relevante Eingaben behält und irrelevante verwirft, wählt es bei jedem Schritt den Anteil $f_t \in (0, 1)$ des alten Inhalts, den es behält, und den Eingabeanteil $i_t \in (0, 1)$, mit dem es den vorgeschlagenen neuen Inhalt $\tilde{c}_t$ multipliziert:
 
 <!--en:d2da23ff-->
-Entlang des direkten Speicherpfads ergibt sich die Ableitung über $k$ Schritte als Produkt der jeweils beibehaltenen Anteile: $\partial c_t / \partial c_{t-k} = \prod_{s=t-k+1}^t f_s$. Bei konstantem Anteil $f$ klingt ein gespeicherter Wert wie $f^k$ ab. Seine *Halbwertszeit* (engl. half-life) beträgt $\ln 2 / \ln(1/f)$ Schritte, also rund 7 Schritte bei $f = 0.9$, 69 bei $f = 0.99$ und 693 bei $f = 0.999$. Für $f_t \to 1$ bleiben der Wert und sein Gradient beliebig lange erhalten. Für $f_t \to 0$ leert sich die Zelle in einem einzigen Schritt.
+Entlang des direkten Speicherpfads ergibt sich die Ableitung über $k$ Schritte als Produkt der jeweils beibehaltenen Anteile: $\partial c_t / \partial c_{t-k} = \prod_{s=t-k+1}^t f_s$. Bei konstantem Anteil $f$ klingt ein gespeicherter Wert wie $f^k$ ab. Seine *Halbwertszeit* (half-life) beträgt $\ln 2 / \ln(1/f)$ Schritte, also rund 7 Schritte bei $f = 0.9$, 69 bei $f = 0.99$ und 693 bei $f = 0.999$. Für $f_t \to 1$ bleiben der Wert und sein Gradient beliebig lange erhalten. Für $f_t \to 0$ leert sich die Zelle in einem einzigen Schritt.
 
 <!--en:54b03ac8-->
 In einer Schicht der Breite $d$ wird das Gedächtnis zu einem Vektor $\mathbf{c}_t \in \mathbb{R}^d$. Hinzu kommt ein nach außen sichtbarer versteckter Zustand $\mathbf{h}_t \in \mathbb{R}^d$. Jedes *Gatter* berechnet einen Vektor in $(0, 1)^d$ mit einer Schicht, die die Sigmoidfunktion verwendet. Sie verarbeitet die aktuelle Eingabe $\mathbf{x}_t$ und die vorherige Ausgabe $\mathbf{h}_{t-1}$:
@@ -59,13 +59,13 @@ Für die Praxis sind noch zwei Punkte wichtig. Erstens kann bei $f_t \approx 1$ 
 ### Die Speicherzelle
 
 <!--en:ad235184-->
-Das *Long Short-Term Memory* (LSTM) von :citet:`Hochreiter.Schmidhuber.1997`, ergänzt um das Vergessensgatter (engl. forget gate) von :citet:`Gers.Schmidhuber.Cummins.2000`, baut auf :eqref:`eq_lstm-gated-sum` eine rekurrente Schicht auf. Sie führt zwei Vektoren der Breite $d$ mit. Die interne *Speicherzelle* (engl. memory cell) $\mathbf{c}_t$ ändert sich ausschließlich durch elementweise Gewichtung mit Gattern und Addition. Der nach außen sichtbare *versteckte Zustand* $\mathbf{h}_t$ gibt den nachfolgenden Schichten und den Gattern des nächsten Schritts eine durch ein Gatter gewichtete, im Wertebereich begrenzte Darstellung von $\mathbf{c}_t$.
+Das *Long Short-Term Memory* (LSTM) von :citet:`Hochreiter.Schmidhuber.1997`, ergänzt um das Vergessensgatter (forget gate) von :citet:`Gers.Schmidhuber.Cummins.2000`, baut auf :eqref:`eq_lstm-gated-sum` eine rekurrente Schicht auf. Sie führt zwei Vektoren der Breite $d$ mit. Die interne *Speicherzelle* (memory cell) $\mathbf{c}_t$ ändert sich ausschließlich durch elementweise Gewichtung mit Gattern und Addition. Der nach außen sichtbare *versteckte Zustand* $\mathbf{h}_t$ gibt den nachfolgenden Schichten und den Gattern des nächsten Schritts eine durch ein Gatter gewichtete, im Wertebereich begrenzte Darstellung von $\mathbf{c}_t$.
 
 <!--en:f0a5121d-->
-Drei Gatter mit Sigmoidfunktion steuern den Zugriff auf die Zelle: das *Eingabegatter* (engl. input gate) $\mathbf{i}_t$, das *Vergessensgatter* $\mathbf{f}_t$ und das *Ausgabegatter* (engl. output gate) $\mathbf{o}_t$:
+Drei Gatter mit Sigmoidfunktion steuern den Zugriff auf die Zelle: das *Eingabegatter* (input gate) $\mathbf{i}_t$, das *Vergessensgatter* $\mathbf{f}_t$ und das *Ausgabegatter* (output gate) $\mathbf{o}_t$:
 
 <!--en:999ac456-->
-Eine vierte Projektion mit $\tanh$-Aktivierung liefert am *Eingabeknoten* (engl. input node) den Kandidaten $\tilde{\mathbf{c}}_t = \tanh(\mathbf{W}_\textrm{xc} \mathbf{x}_t + \mathbf{W}_\textrm{hc} \mathbf{h}_{t-1} + \mathbf{b}_\textrm{c})$. Zelle und versteckter Zustand aktualisieren sich dann mithilfe elementweiser Multiplikation ($\odot$):
+Eine vierte Projektion mit $\tanh$-Aktivierung liefert am *Eingabeknoten* (input node) den Kandidaten $\tilde{\mathbf{c}}_t = \tanh(\mathbf{W}_\textrm{xc} \mathbf{x}_t + \mathbf{W}_\textrm{hc} \mathbf{h}_{t-1} + \mathbf{b}_\textrm{c})$. Zelle und versteckter Zustand aktualisieren sich dann mithilfe elementweiser Multiplikation ($\odot$):
 
 <!--en:3702a3c0-->
 Die Trennung von $\mathbf{c}_t$ und $\mathbf{h}_t$ erlaubt es einer Einheit, Informationen bis zum Abruf intern zu behalten. Gilt zum Beispiel $c_{t-1} = 0.8$ mit $f_t = 0.95$, $i_t = 0.1$, $\tilde{c}_t = -0.5$ und $o_t = 0.2$, so hält die Zelle den Wert $c_t = 0.71$, gibt aber nur $h_t = 0.2\tanh(0.71) = 0.12$ aus (:numref:`fig_lstm_cell`).
@@ -101,7 +101,7 @@ Die Ausgaben stimmen bis auf Rundungsfehler im Format float32 ($\sim 10^{-7}$) �
 Braucht eine Schicht mit Gattern tatsächlich zwei Zustandsvektoren und drei Gatter? Die *Gated Recurrent Unit* (GRU) von :citet:`Cho.Van-Merrienboer.Gulcehre.ea.2014` fasst die Zelle und den versteckten Zustand in einem einzigen Vektor $\mathbf{h}_t$ zusammen. Ihn steuern nur zwei Gatter: ein *Reset-Gatter* $\mathbf{r}_t$ und ein *Update-Gatter* $\mathbf{z}_t$. Dennoch erreicht die GRU bei vielen Sequenzaufgaben die gleiche Güte wie das LSTM :cite:`Chung.Gulcehre.Cho.ea.2014`:
 
 <!--en:dbe59dd3-->
-Das Reset-Gatter bestimmt, wie viel von $\mathbf{h}_{t-1}$ in den vorgeschlagenen *Kandidatenzustand* (engl. candidate state) eingeht:
+Das Reset-Gatter bestimmt, wie viel von $\mathbf{h}_{t-1}$ in den vorgeschlagenen *Kandidatenzustand* (candidate state) eingeht:
 
 <!--en:2cd76dc6-->
 Das Update-Gatter $\mathbf{z}_t$ bildet dann eine Konvexkombination aus dem alten Zustand und dem Kandidaten:

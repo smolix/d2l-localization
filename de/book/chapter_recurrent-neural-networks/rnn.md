@@ -2,14 +2,14 @@
 # Rekurrente neuronale Netze
 
 <!--en:9010c297-->
-Die häufigkeitsbasierten Sprachmodelle (engl. count-based language models) aus :numref:`sec_language-model` sagen jedes Token anhand eines kurzen Fensters unmittelbar vorausgehender Token vorher. Bei einem Trigrammmodell hängt die Vorhersage nur von den beiden vorangegangenen Token ab. Was im Dokument weiter zurückliegt, hat keinen Einfluss. Ein größeres Fenster stößt schnell an Grenzen. Eine Häufigkeitstabelle für 20 BPE-Token müsste $1024^{20} \approx
+Die häufigkeitsbasierten Sprachmodelle (count-based language models) aus :numref:`sec_language-model` sagen jedes Token anhand eines kurzen Fensters unmittelbar vorausgehender Token vorher. Bei einem Trigrammmodell hängt die Vorhersage nur von den beiden vorangegangenen Token ab. Was im Dokument weiter zurückliegt, hat keinen Einfluss. Ein größeres Fenster stößt schnell an Grenzen. Eine Häufigkeitstabelle für 20 BPE-Token müsste $1024^{20} \approx
 10^{60}$ Kontexte erfassen. Selbst ein neuronales Netz, das in einem festen Fenster $m$ Tokeneinbettungen verkettet und verarbeitet :cite:`Bengio.Ducharme.Vincent.ea.2003`, sieht kein Token, das $m + 1$ Schritte zurückliegt. Zugleich wächst seine Parameteranzahl linear mit $m$.
 
 <!--en:c144152d-->
-In :numref:`sec_sequence` haben wir einen grundlegend anderen Ansatz kennengelernt. Ein *latentes* autoregressives Modell verdichtet die gesamte Vorgeschichte zu einem Vektor fester Größe, dem *versteckten Zustand* (engl. hidden state) $\mathbf{h}_{t-1}$. Aus dieser Zusammenfassung sagt es das nächste Token vorher:
+In :numref:`sec_sequence` haben wir einen grundlegend anderen Ansatz kennengelernt. Ein *latentes* autoregressives Modell verdichtet die gesamte Vorgeschichte zu einem Vektor fester Größe, dem *versteckten Zustand* (hidden state) $\mathbf{h}_{t-1}$. Aus dieser Zusammenfassung sagt es das nächste Token vorher:
 
 <!--en:41496a8b-->
-Bei dieser Rekursion bleibt der Rechenaufwand pro Schritt konstant, unabhängig von der Länge des Präfixes. Ein *rekurrentes neuronales Netz* (engl. recurrent neural network, RNN) parametrisiert die Übergangsfunktion $g$ durch eine Schicht, die in allen Zeitschritten dieselben Gewichte verwendet :cite:`elman1990finding`. (Der *versteckte Zustand* wird von Zeitschritt zu Zeitschritt weitergegeben. Eine *versteckte Schicht* eines Feedforward-Netzes liegt innerhalb eines einzelnen Schritts zwischen Eingabe und Ausgabe.) In diesem Abschnitt formulieren wir das RNN-Sprachmodell und bestimmen seine Parameteranzahl und seinen Rechenaufwand. Wir implementieren es für *The Time Machine* sowohl von Grund auf als auch mit den vorgefertigten Schichten der Frameworks.
+Bei dieser Rekursion bleibt der Rechenaufwand pro Schritt konstant, unabhängig von der Länge des Präfixes. Ein *rekurrentes neuronales Netz* (recurrent neural network, RNN) parametrisiert die Übergangsfunktion $g$ durch eine Schicht, die in allen Zeitschritten dieselben Gewichte verwendet :cite:`elman1990finding`. (Der *versteckte Zustand* wird von Zeitschritt zu Zeitschritt weitergegeben. Eine *versteckte Schicht* eines Feedforward-Netzes liegt innerhalb eines einzelnen Schritts zwischen Eingabe und Ausgabe.) In diesem Abschnitt formulieren wir das RNN-Sprachmodell und bestimmen seine Parameteranzahl und seinen Rechenaufwand. Wir implementieren es für *The Time Machine* sowohl von Grund auf als auch mit den vorgefertigten Schichten der Frameworks.
 
 <!--en:f018dd4c-->
 ## Rekurrente neuronale Netze mit versteckten Zuständen
@@ -18,7 +18,7 @@ Bei dieser Rekursion bleibt der Rechenaufwand pro Schritt konstant, unabhängig 
 Ein RNN lässt sich am leichtesten verstehen, wenn wir einem MLP mit einer einzigen versteckten Schicht (:numref:`sec_mlp`) eine rekurrente Verbindung hinzufügen. Betrachten wir einen Minibatch aus $b$ Beispielen mit je $d$ Merkmalen, dargestellt durch $\mathbf{X} \in \mathbb{R}^{b \times d}$. (In diesem Kapitel steht $b$ für die Batchgröße, weil $n$ die Ordnung eines $n$-Gramms bezeichnet.) Eine gewöhnliche versteckte Schicht mit der Aktivierungsfunktion $\phi$ berechnet
 
 <!--en:cf3f1e54-->
-mit $\mathbf{W}_{\textrm{xh}} \in \mathbb{R}^{d \times h}$ und $\mathbf{b}_\textrm{h} \in \mathbb{R}^{1 \times h}$. Darauf folgt die Ausgabeprojektion (engl. output projection) $\mathbf{O} = \mathbf{H} \mathbf{W}_{\textrm{hq}} +
+mit $\mathbf{W}_{\textrm{xh}} \in \mathbb{R}^{d \times h}$ und $\mathbf{b}_\textrm{h} \in \mathbb{R}^{1 \times h}$. Darauf folgt die Ausgabeprojektion (output projection) $\mathbf{O} = \mathbf{H} \mathbf{W}_{\textrm{hq}} +
 \mathbf{b}_\textrm{q}$ auf $q$ Logits.
 
 <!--en:84910a69-->
@@ -85,7 +85,7 @@ Wie verteilen sich Parameter und FLOPs? Für unser BPE-Vokabular mit $|\mathcal{
 Auf die rekurrente Schicht entfallen nur 24 704 Parameter (11% des Modells) und $24{,}576$ Multiplikationsadditionen pro Token. Die Einbettungs- und Ausgabeschicht, deren Größe vom Vokabular abhängt, enthalten dagegen 89% der Parameter. Allein die Ausgabeprojektion benötigt $128 \cdot 1{,}027 = 131{,}456$ Multiplikationsadditionen.
 
 <!--en:7d5acca7-->
-Beim Training erhält das Modell in jedem Schritt das *Ground-Truth*-Token aus dem Korpus, unabhängig von seiner Vorhersage im vorigen Schritt. Dieses Verfahren heißt *Teacher-Forcing*. Da alle Ground-Truth-Eingaben eines Fensters im Voraus bekannt sind, lässt sich der Kreuzentropieverlust (engl. cross-entropy loss) des gesamten Fensters in einem Vorwärtsdurchlauf berechnen. Dieser Verlust ist der Logarithmus der Perplexität. Bei der Generierung dient dagegen jedes durch Sampling oder gieriges Dekodieren ausgewählte Token als nächste Eingabe. So wirken sich eigene Fehler auf die rekursive Vorhersage aus, wie bei unserer Mehrschrittvorhersage der Sinuskurve in :numref:`sec_sequence`.
+Beim Training erhält das Modell in jedem Schritt das *Ground-Truth*-Token aus dem Korpus, unabhängig von seiner Vorhersage im vorigen Schritt. Dieses Verfahren heißt *Teacher-Forcing*. Da alle Ground-Truth-Eingaben eines Fensters im Voraus bekannt sind, lässt sich der Kreuzentropieverlust (cross-entropy loss) des gesamten Fensters in einem Vorwärtsdurchlauf berechnen. Dieser Verlust ist der Logarithmus der Perplexität. Bei der Generierung dient dagegen jedes durch Sampling oder gieriges Dekodieren ausgewählte Token als nächste Eingabe. So wirken sich eigene Fehler auf die rekursive Vorhersage aus, wie bei unserer Mehrschrittvorhersage der Sinuskurve in :numref:`sec_sequence`.
 
 <!--en:6e98ae08-->
 ## Ein RNN-Sprachmodell von Grund auf
@@ -166,7 +166,7 @@ Der JAX-Trainer aktualisiert die Parameter in seinem kompilierten Trainingsschri
 ### Ein einfaches Modell und die Rolle des Gradienten-Clippings
 
 <!--en:c57174fa-->
-Zunächst erzeugen wir eine Instanz unseres Basismodells mit 222 915 Parametern ($d = 64$, $h = 128$, ohne Dropout). Für den stochastischen Gradientenabstieg (engl. stochastic gradient descent, SGD) verwenden wir die Lernrate $\eta = 4$.
+Zunächst erzeugen wir eine Instanz unseres Basismodells mit 222 915 Parametern ($d = 64$, $h = 128$, ohne Dropout). Für den stochastischen Gradientenabstieg (stochastic gradient descent, SGD) verwenden wir die Lernrate $\eta = 4$.
 
 <!--en:ee526c68-->
 Vor dem Training speichern wir eine NumPy-Kopie der zufällig initialisierten Einbettungsmatrix `model.E` in `E_init`. So können wir messen, wie weit SGD ihre Zeilen verschiebt.
@@ -178,7 +178,7 @@ Als Nächstes bestimmen wir die anfängliche Validierungsperplexität `ppl_init`
 Wenden wir die Exponentialfunktion auf den abschließenden Kreuzentropieverlust `trainer.history['val_loss'][-1]` der Validierung an, erhalten wir die Validierungsperplexität `ppl_plain` des trainierten Basismodells.
 
 <!--en:24a5e874-->
-Anfangs liegt die Validierungsperplexität nahe bei $|\mathcal{V}| = 1{,}027$. Nach zehn Epochen erreicht das Modell mit Gradienten-Clipping eine Validierungsperplexität von etwa 85 bis 100, obwohl der Verlust in der ersten Epoche oft deutlich über den Anfangswert springt. Die Trainingsperplexität sinkt auf weniger als die Hälfte der erreichten Validierungsperplexität, da bei 222 915 Parametern und 50 000 Trainingstoken die Überanpassung (engl. overfitting) einsetzt.
+Anfangs liegt die Validierungsperplexität nahe bei $|\mathcal{V}| = 1{,}027$. Nach zehn Epochen erreicht das Modell mit Gradienten-Clipping eine Validierungsperplexität von etwa 85 bis 100, obwohl der Verlust in der ersten Epoche oft deutlich über den Anfangswert springt. Die Trainingsperplexität sinkt auf weniger als die Hälfte der erreichten Validierungsperplexität, da bei 222 915 Parametern und 50 000 Trainingstoken die Überanpassung (overfitting) einsetzt.
 
 <!--en:ec1de8a8-->
 Um zu sehen, warum Gradienten-Clipping bei $\eta = 4$ entscheidend ist, definieren wir die Hilfsfunktion `unclipped_model()`. Sie erzeugt eine neue Instanz des Basismodells mit genau derselben Architektur und Lernrate.
@@ -247,7 +247,7 @@ Warum so wenige? Eine Erklärung liegt in der Optimierung. Der Gradient, durch d
 Nach dem Training erzeugt unser Sprachmodell mit `predict` autoregressiv Text. Zunächst verarbeitet es die Token des vorgegebenen Präfixes, um den versteckten Zustand aufzubauen. Dann erzeugt es `num_tokens` weitere Token. Dabei dient jedes gewählte Token als nächste Eingabe. Bei `temperature=0.0` wählt das Modell mit Argmax das wahrscheinlichste Token. Andernfalls zieht es ein Token aus der Verteilung, die die Softmax-Funktion aus den temperaturskalierten Logits berechnet (siehe :numref:`sec_decoding`).
 
 <!--en:d510cc22-->
-Testen wir `model.predict` mit gierigem Dekodieren (engl. greedy decoding, `temperature=0.0`). Dazu erzeugen wir eine Fortsetzung von 50 Token für den Prompt `'The Time Traveller'`.
+Testen wir `model.predict` mit gierigem Dekodieren (greedy decoding, `temperature=0.0`). Dazu erzeugen wir eine Fortsetzung von 50 Token für den Prompt `'The Time Traveller'`.
 
 <!--en:d85ce0df-->
 Gieriges Dekodieren ist deterministisch. Kehrt der versteckte Zustand zu einer gerade erzeugten Wortfolge zurück, wiederholt sich diese daher endlos. In :numref:`sec_decoding` untersuchen und beheben wir dieses Problem.

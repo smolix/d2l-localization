@@ -2,10 +2,10 @@
 # Convoluciones para imágenes
 
 <!--en:852f5868-->
-En la :numref:`sec_why-conv` dedujimos la fórmula de la capa convolucional a partir de dos principios geométricos: la equivarianza a traslaciones y la localidad. Ahora veremos qué calcula esa fórmula al aplicarla a una imagen y si el descenso de gradiente puede aprender núcleos (en inglés, kernels) útiles a partir de los datos.
+En la :numref:`sec_why-conv` dedujimos la fórmula de la capa convolucional a partir de dos principios geométricos: la equivarianza a traslaciones y la localidad. Ahora veremos qué calcula esa fórmula al aplicarla a una imagen y si el descenso de gradiente puede aprender núcleos (kernels) útiles a partir de los datos.
 
 <!--en:55f0a41b-->
-Consideremos cómo localizar los bordes verticales que separan una región clara de otra oscura. Si al valor de cada píxel le restamos el de su vecino de la derecha ($[\mathbf{X}]_{i,j} - [\mathbf{X}]_{i,j+1}$), obtenemos cero en el interior de las regiones uniformes, $+1$ al pasar del blanco al negro y $-1$ al volver del negro al blanco. Al deslizar el detector de dos pesos $(1, -1)$ por todas las posiciones válidas de la imagen, obtenemos un *mapa de bordes* (en inglés, edge map). En esta sección implementamos la correlación cruzada bidimensional, probamos el detector de bordes diseñado a mano y dejamos que el descenso de gradiente *aprenda* $(1, -1)$ directamente de los datos. Después mostramos cómo expresar una convolución como una sola multiplicación de matrices (*im2col*) y deducimos cómo se amplía el campo receptivo de una unidad al apilar capas.
+Consideremos cómo localizar los bordes verticales que separan una región clara de otra oscura. Si al valor de cada píxel le restamos el de su vecino de la derecha ($[\mathbf{X}]_{i,j} - [\mathbf{X}]_{i,j+1}$), obtenemos cero en el interior de las regiones uniformes, $+1$ al pasar del blanco al negro y $-1$ al volver del negro al blanco. Al deslizar el detector de dos pesos $(1, -1)$ por todas las posiciones válidas de la imagen, obtenemos un *mapa de bordes* (edge map). En esta sección implementamos la correlación cruzada bidimensional, probamos el detector de bordes diseñado a mano y dejamos que el descenso de gradiente *aprenda* $(1, -1)$ directamente de los datos. Después mostramos cómo expresar una convolución como una sola multiplicación de matrices (*im2col*) y deducimos cómo se amplía el campo receptivo de una unidad al apilar capas.
 
 <!--en:47958ed8-->
 ## Correlación cruzada
@@ -29,7 +29,7 @@ En la :numref:`fig_correlation` deslizamos un núcleo de $2 \times 2$ sobre una 
 La salida se reduce ligeramente en cada eje porque el núcleo debe quedar por completo dentro de la entrada. Una ventana de anchura $k$ cabe en un eje de longitud $n$ en $n - k + 1$ posiciones. Por tanto, la forma de la salida es
 
 <!--en:12d81c14-->
-Así, una entrada de $3 \times 3$ con un núcleo de $2 \times 2$ produce una salida de $2 \times 2$. Una imagen de $6 \times 8$ con un núcleo de $1 \times 2$ produce una salida de $6 \times 7$, y una imagen de Fashion-MNIST de $28 \times 28$ con un núcleo de $5 \times 5$ produce una de $24 \times 24$. Cuando queremos conservar las dimensiones espaciales, rodeamos la entrada con un marco de ceros (*relleno*; en inglés, padding). En la :numref:`sec_padding` estudiaremos el relleno junto con los strides y la dilatación.
+Así, una entrada de $3 \times 3$ con un núcleo de $2 \times 2$ produce una salida de $2 \times 2$. Una imagen de $6 \times 8$ con un núcleo de $1 \times 2$ produce una salida de $6 \times 7$, y una imagen de Fashion-MNIST de $28 \times 28$ con un núcleo de $5 \times 5$ produce una de $24 \times 24$. Cuando queremos conservar las dimensiones espaciales, rodeamos la entrada con un marco de ceros (*relleno*; padding). En la :numref:`sec_padding` estudiaremos el relleno junto con los strides y la dilatación.
 
 <!--en:869d223f-->
 ### Implementación
@@ -50,7 +50,7 @@ La salida reproduce el resultado de la :numref:`fig_correlation` elemento a elem
 ### La capa
 
 <!--en:c6371ece-->
-Una capa convolucional bidimensional calcula la correlación cruzada de la entrada con un núcleo aprendido y suma un sesgo escalar. Como hicimos con los pesos de los MLP en el :numref:`chap_perceptrons`, inicializamos el núcleo con valores extraídos de $\mathcal{N}(0, 0.01^2)$ y el sesgo a cero. En el código siguiente, `Conv2D` registra ambos parámetros y llama a `corr2d` en la pasada hacia adelante (en inglés, forward pass). Una capa cuyo núcleo tiene altura $h$ y anchura $w$ se denomina capa convolucional de $h \times w$.
+Una capa convolucional bidimensional calcula la correlación cruzada de la entrada con un núcleo aprendido y suma un sesgo escalar. Como hicimos con los pesos de los MLP en el :numref:`chap_perceptrons`, inicializamos el núcleo con valores extraídos de $\mathcal{N}(0, 0.01^2)$ y el sesgo a cero. En el código siguiente, `Conv2D` registra ambos parámetros y llama a `corr2d` en la pasada hacia adelante (forward pass). Una capa cuyo núcleo tiene altura $h$ y anchura $w$ se denomina capa convolucional de $h \times w$.
 
 <!--en:29cd9061-->
 A diferencia de una capa densa, una capa convolucional admite distintas resoluciones de entrada porque el número de parámetros solo depende del tamaño del núcleo. La misma capa de $2 \times 2$ (5 parámetros en total) procesa tanto el tensor `X` de $3 \times 3$ como una imagen de $6 \times 8$. Las salidas tienen formas de $2 \times 2$ y $5 \times 7$, respectivamente:
@@ -80,13 +80,13 @@ En este ejemplo, `[1, -1]` solo responde a los bordes verticales. Para detectar 
 ### Aprendizaje de un núcleo
 
 <!--en:61cacfaf-->
-Es fácil diseñar `[1, -1]` a mano cuando sabemos exactamente qué característica queremos detectar. Sin embargo, nadie puede especificar a mano los miles de filtros intermedios de una red profunda. ¿Puede el descenso de gradiente recuperar el núcleo `[1, -1]` solo a partir del par de entrada y salida `(X, Y)`? Para comprobarlo, usamos la capa convolucional 2D integrada de cada framework, omitimos el sesgo e inicializamos los pesos con valores extraídos de $\mathcal{N}(0, 0.01^2)$. Minimizamos la suma de los errores cuadráticos de los 42 elementos de salida mediante 10 pasos de gradiente con una tasa de aprendizaje de $0.03$. Las capas integradas esperan tensores 4D con un eje de lote (en inglés, batch) y otro de canales (:numref:`sec_channels`), por lo que cambiamos la forma de `X` y de `Y` para incluir ambos ejes.
+Es fácil diseñar `[1, -1]` a mano cuando sabemos exactamente qué característica queremos detectar. Sin embargo, nadie puede especificar a mano los miles de filtros intermedios de una red profunda. ¿Puede el descenso de gradiente recuperar el núcleo `[1, -1]` solo a partir del par de entrada y salida `(X, Y)`? Para comprobarlo, usamos la capa convolucional 2D integrada de cada framework, omitimos el sesgo e inicializamos los pesos con valores extraídos de $\mathcal{N}(0, 0.01^2)$. Minimizamos la suma de los errores cuadráticos de los 42 elementos de salida mediante 10 pasos de gradiente con una tasa de aprendizaje de $0.03$. Las capas integradas esperan tensores 4D con un eje de lote (batch) y otro de canales (:numref:`sec_channels`), por lo que cambiamos la forma de `X` y de `Y` para incluir ambos ejes.
 
 <!--en:c29c5d61-->
 Al principio, los pesos aleatorios del núcleo son cercanos a cero. El error tiene una magnitud de aproximadamente 1 en cada uno de los 12 píxeles de borde con valor $\pm 1$, por lo que la pérdida inicial es cercana a 12. En apenas nueve pasos, la pérdida baja de 0.01. Al examinar el núcleo aprendido, comprobamos qué valores alcanzaron los pesos:
 
 <!--en:67d25b0b-->
-Cada uno de los dos elementos difiere de su valor correspondiente en `[1, -1]` en aproximadamente 0.02 o menos. El bucle no contenía información sobre los bordes. A partir de la señal de pérdida, el descenso de gradiente descubrió el filtro por sí solo. Aquí supervisamos la única capa directamente con `Y`. En una CNN profunda, la retropropagación (en inglés, backpropagation) permite aprender de extremo a extremo los núcleos de todas las capas a partir de la pérdida final de la tarea como única señal.
+Cada uno de los dos elementos difiere de su valor correspondiente en `[1, -1]` en aproximadamente 0.02 o menos. El bucle no contenía información sobre los bordes. A partir de la señal de pérdida, el descenso de gradiente descubrió el filtro por sí solo. Aquí supervisamos la única capa directamente con `Y`. En una CNN profunda, la retropropagación (backpropagation) permite aprender de extremo a extremo los núcleos de todas las capas a partir de la pérdida final de la tarea como única señal.
 
 <!--en:0b85caf9-->
 ## La convolución como multiplicación de matrices
@@ -110,7 +110,7 @@ Otra forma de obtener el mismo resultado consiste en desenrollar el *núcleo* en
 ## Mapas de características y campos receptivos
 
 <!--en:e7983df8-->
-Una sola capa convolucional solo ve un parche del tamaño del núcleo. Para reconocer objetos enteros, en cambio, hace falta integrar información de regiones mucho más amplias. Como vimos en la :numref:`subsec_why-conv-channels`, la salida de una capa convolucional se llama *mapa de características* (en inglés, feature map). El mapa de bordes verticales `Y` es un ejemplo. Para cualquier elemento $x$ de un mapa de características, el *campo receptivo* es la región de la imagen de entrada (o de una capa anterior) cuyos valores pueden influir en $x$ durante la pasada hacia adelante. El término procede de la neurofisiología (véase :numref:`field_visual`).
+Una sola capa convolucional solo ve un parche del tamaño del núcleo. Para reconocer objetos enteros, en cambio, hace falta integrar información de regiones mucho más amplias. Como vimos en la :numref:`subsec_why-conv-channels`, la salida de una capa convolucional se llama *mapa de características* (feature map). El mapa de bordes verticales `Y` es un ejemplo. Para cualquier elemento $x$ de un mapa de características, el *campo receptivo* es la región de la imagen de entrada (o de una capa anterior) cuyos valores pueden influir en $x$ durante la pasada hacia adelante. El término procede de la neurofisiología (véase :numref:`field_visual`).
 
 <!--en:b36f221e-->
 ### Capas apiladas

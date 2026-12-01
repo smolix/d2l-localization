@@ -2,19 +2,19 @@
 # Hardware
 
 <!--en:036ff085-->
-Im vorigen Abschnitt haben wir eine GPU durch zwei Konstanten beschrieben, ihre Spitzenrechenleistung $P$ und ihre Speicherbandbreite (engl. memory bandwidth) $\beta$. Eine Operation mit $I$ FLOPs pro Byte erreicht höchstens $\min(P, I\beta)$. Auf der RTX 4090 gilt für bf16-Matrixprodukte $P = 165$ TFLOP/s, die Speicherbandbreite beträgt $\beta \approx 1$ TB/s. In der Zeit, in der die Karte ein Byte aus dem Speicher liest, kann sie 165 Gleitkommaoperationen ausführen. Woher kommen diese beiden Zahlen, und warum dauert die Übertragung eines Bytes so viel länger als ein FLOP?
+Im vorigen Abschnitt haben wir eine GPU durch zwei Konstanten beschrieben, ihre Spitzenrechenleistung $P$ und ihre Speicherbandbreite (memory bandwidth) $\beta$. Eine Operation mit $I$ FLOPs pro Byte erreicht höchstens $\min(P, I\beta)$. Auf der RTX 4090 gilt für bf16-Matrixprodukte $P = 165$ TFLOP/s, die Speicherbandbreite beträgt $\beta \approx 1$ TB/s. In der Zeit, in der die Karte ein Byte aus dem Speicher liest, kann sie 165 Gleitkommaoperationen ausführen. Woher kommen diese beiden Zahlen, und warum dauert die Übertragung eines Bytes so viel länger als ein FLOP?
 
 <!--en:8c1d525f-->
 Betrachten wir ein GPT mit einer Milliarde Parametern, das Text Token für Token erzeugt (:numref:`sec_kv-cache`). Seine Gewichte belegen in bf16 insgesamt 2 GB. Für jedes neue Token muss das Modell alle Gewichte lesen. Für die Berechnung eines Tokens ($2 \times 10^9$ FLOPs) brauchen die Tensor Cores 12 µs. Das Lesen der 2 GB an Gewichten dauert bei den erreichten 0.9 TB/s dagegen 2.2 ms. Eine einzelne Sequenz lässt sich daher mit höchstens rund 450 Token/s dekodieren. Die Recheneinheiten bleiben über 99% der Zeit untätig.
 
 <!--en:e523b495-->
-Drei physikalische Gegebenheiten erklären diesen Unterschied. Daten müssen Chipgrenzen überwinden. Die Zahl der Leitungen zwischen Chips wächst langsamer als die Zahl der Transistoren auf dem Chip. Und ein Byte zu übertragen kostet um Größenordnungen mehr Energie, als mit ihm zu rechnen. Zusammengenommen erklärt das, warum der Knickpunkt (engl. ridge point) $P/\beta$ im Bereich einiger Hundert liegt und über mehrere Hardwaregenerationen gestiegen ist. Als Beispiel dient uns die Workstation, auf der die Notebooks dieses Buchs laufen (vier GPUs vom Typ RTX 4090, Stand Ende 2026). :citet:`Hennessy.Patterson.2011` behandeln die Rechnerarchitektur ausführlich. Die Auswahl der Hardware besprechen wir in :numref:`sec_hardware_buyers`.
+Drei physikalische Gegebenheiten erklären diesen Unterschied. Daten müssen Chipgrenzen überwinden. Die Zahl der Leitungen zwischen Chips wächst langsamer als die Zahl der Transistoren auf dem Chip. Und ein Byte zu übertragen kostet um Größenordnungen mehr Energie, als mit ihm zu rechnen. Zusammengenommen erklärt das, warum der Knickpunkt (ridge point) $P/\beta$ im Bereich einiger Hundert liegt und über mehrere Hardwaregenerationen gestiegen ist. Als Beispiel dient uns die Workstation, auf der die Notebooks dieses Buchs laufen (vier GPUs vom Typ RTX 4090, Stand Ende 2026). :citet:`Hennessy.Patterson.2011` behandeln die Rechnerarchitektur ausführlich. Die Auswahl der Hardware besprechen wir in :numref:`sec_hardware_buyers`.
 
 <!--en:e4c07350-->
 ## Die Speicherhierarchie
 
 <!--en:27b5060f-->
-Jedes Byte, auf das ein Programm zugreift, liegt in einer Speicherhierarchie (engl. memory hierarchy). Je schneller der Speicher, desto kleiner ist seine Kapazität (:numref:`fig_memory_hierarchy`). Register und SRAM-Caches auf dem Chip fassen rund 0.1 GB und liefern einige Dutzend TB/s. Das DRAM außerhalb des GPU-Chips fasst einige Dutzend bis einige Hundert GB bei 1–8 TB/s. Rechenzentrumskarten verwenden dafür *High Bandwidth Memory* (HBM), Karten für den Endkundenmarkt GDDR. Das DRAM des Hosts fasst Hunderte GB bei rund 0.5 TB/s pro CPU-Sockel. NVMe-Flashspeicher fasst Terabytes bei rund 14 GB/s. Noch weiter außen liegt der Netzwerkspeicher.
+Jedes Byte, auf das ein Programm zugreift, liegt in einer Speicherhierarchie (memory hierarchy). Je schneller der Speicher, desto kleiner ist seine Kapazität (:numref:`fig_memory_hierarchy`). Register und SRAM-Caches auf dem Chip fassen rund 0.1 GB und liefern einige Dutzend TB/s. Das DRAM außerhalb des GPU-Chips fasst einige Dutzend bis einige Hundert GB bei 1–8 TB/s. Rechenzentrumskarten verwenden dafür *High Bandwidth Memory* (HBM), Karten für den Endkundenmarkt GDDR. Das DRAM des Hosts fasst Hunderte GB bei rund 0.5 TB/s pro CPU-Sockel. NVMe-Flashspeicher fasst Terabytes bei rund 14 GB/s. Noch weiter außen liegt der Netzwerkspeicher.
 
 <!--en:c4043676-->
 ![Die Speicherhierarchie Ende 2026. Jede Stufe nach unten fasst um Größenordnungen mehr Bytes und liefert pro Sekunde um Größenordnungen weniger Bytes.](../img/mdl-perf-memory-hierarchy.svg)
@@ -38,7 +38,7 @@ Die Bandbreite bestimmt den Durchsatz bei kontinuierlicher Übertragung. Die *La
 ![Latenzen auf einer logarithmischen Skala. Der hervorgehobene Eintrag zeigt die Zeit, die eine aus Python gestartete Framework-Operation auf dem Host beansprucht. Der Kernelstart macht einen Teil davon aus.](../img/mdl-perf-latency-ladder.svg)
 
 <!--en:72a70315-->
-Wie Latenz und Bandbreite zusammenspielen, hängt vom *Zugriffsmuster* (engl. access pattern) ab. DRAM erreicht seine Nennbandbreite nur bei aufeinanderfolgenden Adressen. Lesen wir einen 1 GiB großen fp32-Vektor mit `x[idx]` aus. Für `idx` verwenden wir einmal die identische Permutation und einmal eine Zufallspermutation. Der GPU-Speicher überträgt Daten in *Sektoren* von 32 Byte. Jeder zufällige Lesezugriff auf 4 Byte holt daher einen ganzen Sektor von 32 Byte. Der Zugriff auf Index- und Ausgabevektor bleibt sequenziell (insgesamt etwa $3\times$ so viele übertragene Bytes).
+Wie Latenz und Bandbreite zusammenspielen, hängt vom *Zugriffsmuster* (access pattern) ab. DRAM erreicht seine Nennbandbreite nur bei aufeinanderfolgenden Adressen. Lesen wir einen 1 GiB großen fp32-Vektor mit `x[idx]` aus. Für `idx` verwenden wir einmal die identische Permutation und einmal eine Zufallspermutation. Der GPU-Speicher überträgt Daten in *Sektoren* von 32 Byte. Jeder zufällige Lesezugriff auf 4 Byte holt daher einen ganzen Sektor von 32 Byte. Der Zugriff auf Index- und Ausgabevektor bleibt sequenziell (insgesamt etwa $3\times$ so viele übertragene Bytes).
 
 <!--en:9e6597e0-->
 Mit der identischen Permutation erreicht der Gather-Zugriff rund 0.9 TB/s. Mit der Zufallspermutation dauert er rund 37 ms ($8\text{--}11\times$ so lange). Selbst wenn wir für jeden Lesezugriff einen vollen Sektor von 32 Byte anrechnen, ergibt das nur ein Drittel der Spitzenbandbreite. Neben den 32-Byte-Sektoren spielt eine größere Einheit eine Rolle. DRAM liefert die Daten aus geöffneten *Zeilen* von einigen Kilobyte. Aufeinanderfolgende Adressen nutzen dieselbe offene Zeile. Bei zufälligen Adressen fällt immer wieder die Latenz für das Öffnen einer neuen Zeile an. Auch die Caches für die Adressübersetzung verzeichnen Fehlzugriffe.
@@ -53,7 +53,7 @@ Dichte Matrixprodukte und das Nachschlagen von Einbettungen nutzen die Bandbreit
 ### Fläche und Umfang
 
 <!--en:8aba480d-->
-Recheneinheiten füllen das Innere eines Siliziumchips. Ihre Zahl wächst mit der Fläche, also wie $O(n^2)$. Die I/O-Kontakte liegen dagegen am *Chiprand* (engl. shoreline). Ihre Zahl wächst mit der Kantenlänge, also wie $O(n)$ (:numref:`fig_shoreline`). Kleinere Transistoren haben denselben Effekt. Halbiert sich die Strukturgröße, vervierfacht sich die Dichte der Logik, während der Abstand der Lötkontakte am Chiprand viel langsamer schrumpft.
+Recheneinheiten füllen das Innere eines Siliziumchips. Ihre Zahl wächst mit der Fläche, also wie $O(n^2)$. Die I/O-Kontakte liegen dagegen am *Chiprand* (shoreline). Ihre Zahl wächst mit der Kantenlänge, also wie $O(n)$ (:numref:`fig_shoreline`). Kleinere Transistoren haben denselben Effekt. Halbiert sich die Strukturgröße, vervierfacht sich die Dichte der Logik, während der Abstand der Lötkontakte am Chiprand viel langsamer schrumpft.
 
 <!--en:8e1beade-->
 ![Die Rechenleistung wächst mit der Fläche, die Zahl der I/O-Kontakte mit dem Umfang. Verdoppelt sich die Seitenlänge des Chips, vervierfacht sich seine Rechenleistung. Der Platz für I/O verdoppelt sich nur.](../img/mdl-perf-shoreline.svg)
@@ -65,7 +65,7 @@ Beim Chipentwurf lässt sich der Engpass am Chiprand auf zwei Arten entschärfen
 1. **HBM auf einem Silizium-Interposer:** Neben dem GPU-Chip liegen mehrere DRAM-Chips übereinander. Tausende kurze, dicht gepackte Leitungen auf dem Interposer ersetzen einige Hundert Leiterbahnen auf der Platine. So erreicht eine B200 8 TB/s gegenüber rund 0.5 TB/s bei einem CPU-Sockel.
 
 <!--en:eca8a252-->
-2. **Mehrere Chips in einem Gehäuse:** In der Lithografie begrenzt das *Belichtungsfeld* (engl. reticle limit) die Fläche eines einzelnen Chips auf etwa $858\,\textrm{mm}^2$. Spitzenbeschleuniger wie die B200 verbinden zwei Chips dieser maximalen Größe in einem Gehäuse. So verdoppelt sich der verfügbare Umfang und reicht für acht HBM-Stapel.
+2. **Mehrere Chips in einem Gehäuse:** In der Lithografie begrenzt das *Belichtungsfeld* (reticle limit) die Fläche eines einzelnen Chips auf etwa $858\,\textrm{mm}^2$. Spitzenbeschleuniger wie die B200 verbinden zwei Chips dieser maximalen Größe in einem Gehäuse. So verdoppelt sich der verfügbare Umfang und reicht für acht HBM-Stapel.
 
 <!--en:4fadae63-->
 ### Entwicklung über die Hardwaregenerationen
@@ -119,7 +119,7 @@ Wie :numref:`fig_float_formats` zeigt, wirkt sich ein schmaleres Format auf zwei
 2. **Eine Halbierung der Bitbreite verdoppelt in der Regel die Spitzenrechenleistung $P$ der Tensor Cores.**
 
 <!--en:227b7338-->
-Formate mit höchstens 8 Bit brauchen explizite Skalierungsfaktoren. fp8 nutzt E4M3 für Aktivierungen und Gewichte im Vorwärtsdurchlauf und E5M2 für Gradienten. Dabei gilt jeweils ein Skalierungsfaktor pro Tensor oder Block :cite:`Micikevicius.Stosic.Burgess.ea.2022`. Bei 4 Bit (fp4 / E2M1, nur 15 darstellbare Werte von $-6$ bis $6$) versagt die Skalierung pro Tensor bei Ausreißern. Deshalb verwendet die Hardware *Mikroskalierung* (engl. microscaling). Je ein Skalierungsfaktor gilt für einen Block von 16 (NVFP4) oder 32 (OCP MX) Elementen :cite:`Rouhani.Zhao.More.ea.2023`.
+Formate mit höchstens 8 Bit brauchen explizite Skalierungsfaktoren. fp8 nutzt E4M3 für Aktivierungen und Gewichte im Vorwärtsdurchlauf und E5M2 für Gradienten. Dabei gilt jeweils ein Skalierungsfaktor pro Tensor oder Block :cite:`Micikevicius.Stosic.Burgess.ea.2022`. Bei 4 Bit (fp4 / E2M1, nur 15 darstellbare Werte von $-6$ bis $6$) versagt die Skalierung pro Tensor bei Ausreißern. Deshalb verwendet die Hardware *Mikroskalierung* (microscaling). Je ein Skalierungsfaktor gilt für einen Block von 16 (NVFP4) oder 32 (OCP MX) Elementen :cite:`Rouhani.Zhao.More.ea.2023`.
 
 <!--en:6cb67747-->
 ### Technische Daten der Beschleuniger
@@ -167,7 +167,7 @@ Formate mit höchstens 8 Bit brauchen explizite Skalierungsfaktoren. fp8 nutzt E
 Während die GPU rechnet, übernimmt die Host-CPU weiterhin drei Aufgaben, die das Training ausbremsen können. Sie startet Kernel ($h$ pro Aufruf), führt die Pipeline zum Laden und Vorverarbeiten der Daten aus und stellt die Daten für den Transfer über PCIe zur GPU bereit.
 
 <!--en:8d1e251e-->
-Die *Kopiereinheit* (engl. copy engine) der GPU kann Daten per DMA über PCIe übertragen, während die SMs rechnen. Das geht nur aus *auslagerungsgesperrtem* Host-Speicher (engl. pinned memory). Bei gewöhnlichem *auslagerbarem* Speicher muss die CPU die Daten zuerst in einen internen auslagerungsgesperrten Puffer kopieren. Vergleichen wir die Übertragungsraten für ein 256 MiB großes Array in beiden Speicherarten.
+Die *Kopiereinheit* (copy engine) der GPU kann Daten per DMA über PCIe übertragen, während die SMs rechnen. Das geht nur aus *auslagerungsgesperrtem* Host-Speicher (pinned memory). Bei gewöhnlichem *auslagerbarem* Speicher muss die CPU die Daten zuerst in einen internen auslagerungsgesperrten Puffer kopieren. Vergleichen wir die Übertragungsraten für ein 256 MiB großes Array in beiden Speicherarten.
 
 <!--en:d65690a3-->
 Mit auslagerungsgesperrtem Speicher erreicht der Transfer rund 23 GB/s. Das sind etwa drei Viertel der theoretischen Obergrenze von 32 GB/s für PCIe 4.0 ×16. Der Transfer ist damit $40\times$ langsamer als der Zugriff auf den GPU-Speicher. Mit auslagerbarem Speicher dauert er wegen der zusätzlichen Kopie im Host-Speicher noch länger. Datensätze, die in den GPU-Speicher passen, sollten dort bleiben. Minibatches vom Host sollten aus auslagerungsgesperrtem Speicher kommen, sodass sich Übertragung und Berechnung überlappen.
@@ -203,7 +203,7 @@ Die Inferenz eines Sprachmodells umfasst zwei Bereiche der Roofline (:numref:`su
 Die Dekodierung einer einzelnen Sequenz ist bandbreitenbegrenzt. Für ihre Tokenrate gilt daher die Obergrenze
 
 <!--en:c819778b-->
-Füllen die Gewichte eines Modells die gesamte Speicherkapazität $C$ der Karte, entspricht die maximale Tokenrate für eine einzelne Sequenz dem Kehrwert der *Zeit für einen vollständigen Speicherdurchlauf* (engl. memory sweep time) $C/\beta$. So lange dauert es, jedes Byte des GPU-DRAMs einmal zu lesen. Zwischen den vier GPUs in :numref:`tab_gpu_specs` unterscheiden sich Kapazität und Bandbreite um den Faktor $7\text{--}8\times$. Dennoch liegt $C/\beta$ durchweg nahe bei **20 ms** (24 ms auf H100 und RTX 4090, 22.5 ms auf der B200, 18 ms auf der RTX 5090). Jedes dichte Modell, das seine GPU füllt, dekodiert eine einzelne Sequenz also mit rund 40–55 Token/s. Das gilt für eine Endkundenkarte ebenso wie für ein Spitzenmodell im Rechenzentrum. Diese Grenze setzt voraus, dass das Modell für jedes Token jedes Gewicht liest. Ein Mixture-of-Experts-Modell (:numref:`sec_moe`) liest nur die Experten, die sein Router für das jeweilige Token auswählt. Es dekodiert daher schneller, als $C/\beta$ vermuten lässt.
+Füllen die Gewichte eines Modells die gesamte Speicherkapazität $C$ der Karte, entspricht die maximale Tokenrate für eine einzelne Sequenz dem Kehrwert der *Zeit für einen vollständigen Speicherdurchlauf* (memory sweep time) $C/\beta$. So lange dauert es, jedes Byte des GPU-DRAMs einmal zu lesen. Zwischen den vier GPUs in :numref:`tab_gpu_specs` unterscheiden sich Kapazität und Bandbreite um den Faktor $7\text{--}8\times$. Dennoch liegt $C/\beta$ durchweg nahe bei **20 ms** (24 ms auf H100 und RTX 4090, 22.5 ms auf der B200, 18 ms auf der RTX 5090). Jedes dichte Modell, das seine GPU füllt, dekodiert eine einzelne Sequenz also mit rund 40–55 Token/s. Das gilt für eine Endkundenkarte ebenso wie für ein Spitzenmodell im Rechenzentrum. Diese Grenze setzt voraus, dass das Modell für jedes Token jedes Gewicht liest. Ein Mixture-of-Experts-Modell (:numref:`sec_moe`) liest nur die Experten, die sein Router für das jeweilige Token auswählt. Es dekodiert daher schneller, als $C/\beta$ vermuten lässt.
 
 <!--en:7695a731-->
 Fassen wir $B$ gleichzeitig verarbeitete Sequenzen zu einem Batch zusammen, verteilt sich jeder Lesezugriff auf die Gewichte auf $B$ Token. Bezogen auf die Gewichte steigt die Intensität damit auf $I \approx B$ FLOP/Byte, bis $B$ den Knickpunkt erreicht (siehe die Messung in :numref:`subsec_perf-roofline-test`). Jede Sequenz liest allerdings weiterhin ihren eigenen KV-Cache (:numref:`subsec_kv-cache-batching`).

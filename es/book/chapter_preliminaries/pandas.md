@@ -8,7 +8,7 @@ Hasta ahora trabajamos con datos sintéticos que ya venían en tensores con la f
 Consideremos el ejemplo que usaremos a lo largo de esta sección. Se trata de una pequeña tabla con diez ventas de viviendas. Para cada venta se registran el número de habitaciones (`NumRooms`), el material del techo (`RoofType`), la superficie en pies cuadrados (`Area`) y el precio de venta en dólares (`Price`). Pese a su tamaño, la tabla ilustra los tres obstáculos que impiden usar datos tabulares sin procesar como entrada directa de una red neuronal:
 
 <!--en:aff6de83-->
-1. **Valores faltantes:** En tres de las diez viviendas falta el número de habitaciones y en cuatro falta el tipo de techo. Estos son los valores faltantes (en inglés, missing values) de la tabla.
+1. **Valores faltantes:** En tres de las diez viviendas falta el número de habitaciones y en cuatro falta el tipo de techo. Estos son los valores faltantes (missing values) de la tabla.
 
 <!--en:c8d5ad2d-->
 2. **Campos de texto categóricos:** El tipo de techo se registra con una palabra (`Slate` o `Tile`), mientras que las redes neuronales solo operan con números.
@@ -35,13 +35,13 @@ Como en la sección anterior, importamos el módulo de arrays de MXNet con el al
 ### Archivos CSV
 
 <!--en:85dceda1-->
-Los archivos de *valores separados por comas* (en inglés, comma-separated values, CSV) almacenan datos tabulares en texto plano. La primera línea contiene los encabezados de las columnas y cada línea posterior contiene un registro con los campos separados por comas. Escribimos el conjunto de datos de las diez viviendas en `../data/house_tiny.csv`. Los campos vacíos, como el que precede a la primera coma en `,Tile,2100,290000` o los que quedan entre dos comas consecutivas, indican valores que no se registraron:
+Los archivos de *valores separados por comas* (comma-separated values, CSV) almacenan datos tabulares en texto plano. La primera línea contiene los encabezados de las columnas y cada línea posterior contiene un registro con los campos separados por comas. Escribimos el conjunto de datos de las diez viviendas en `../data/house_tiny.csv`. Los campos vacíos, como el que precede a la primera coma en `,Tile,2100,290000` o los que quedan entre dos comas consecutivas, indican valores que no se registraron:
 
 <!--en:ac8cad5e-->
 Al llamar a `pd.read_csv`, obtenemos un *DataFrame* de pandas a partir del archivo. Es una tabla bidimensional en la que cada columna tiene un nombre y un tipo de datos. En el margen izquierdo aparece el índice de las filas (de $0$ a $9$):
 
 <!--en:1a5030b3-->
-`pandas` sustituyó automáticamente cada campo vacío y ciertos tokens estándar, como `NA`, por `NaN` (*no es un número*, en inglés, not a number). Este es el valor centinela que indica un *valor faltante*.
+`pandas` sustituyó automáticamente cada campo vacío y ciertos tokens estándar, como `NA`, por `NaN` (*no es un número*; not a number). Este es el valor centinela que indica un *valor faltante*.
 
 <!--en:e795d840-->
 ### Tipos de datos y resúmenes estadísticos
@@ -62,7 +62,7 @@ Los valores de `NumRooms` van de $2$ a $5$ (media de $3.29$), mientras que los d
 ### Separación de las entradas y la variable objetivo
 
 <!--en:23501e3d-->
-En el aprendizaje supervisado, usamos las columnas de *entrada* (en inglés, input) para predecir los valores de la *variable objetivo* (en inglés, target). Estos valores también se llaman *etiquetas* (en inglés, labels). En este ejemplo, `Price` es la variable objetivo y cada una de las demás columnas (`NumRooms`, `RoofType` y `Area`) contiene una *característica* (en inglés, feature). Separar la variable objetivo desde el principio evita que, al transformar las características, modifiquemos esa variable o incorporemos información sobre ella a las entradas. Para seleccionar por posición con índices que comienzan en $0$, usamos `.iloc`. Así, `data.iloc[:, :3]` selecciona las tres primeras columnas y `data.iloc[:, 3]` selecciona la cuarta:
+En el aprendizaje supervisado, usamos las columnas de *entrada* (input) para predecir los valores de la *variable objetivo* (target). Estos valores también se llaman *etiquetas* (labels). En este ejemplo, `Price` es la variable objetivo y cada una de las demás columnas (`NumRooms`, `RoofType` y `Area`) contiene una *característica* (feature). Separar la variable objetivo desde el principio evita que, al transformar las características, modifiquemos esa variable o incorporemos información sobre ella a las entradas. Para seleccionar por posición con índices que comienzan en $0$, usamos `.iloc`. Así, `data.iloc[:, :3]` selecciona las tres primeras columnas y `data.iloc[:, 3]` selecciona la cuarta:
 
 <!--en:f2898d23-->
 La selección por posición es concisa, pero depende del orden de las columnas. Si en un pipeline de producción se insertara o reordenara una columna del archivo CSV y cambiara la posición de la variable objetivo, `data.iloc[:, 3]` seleccionaría otra columna sin avisar. La selección por nombre (`targets = data['Price']` e `inputs = data.drop(columns='Price')`) evita este riesgo (ejercicio 1).
@@ -107,7 +107,7 @@ Las filas $1$, $4$ y $8$ contienen ahora $23/7 \approx 3.285714$, la media de lo
 Si contamos la ausencia de datos como un estado distinto, `RoofType` tiene tres categorías sin orden: `Slate`, `Tile` o `NaN`. Asignar a cada categoría un código entero, por ejemplo $\textrm{Slate} = 0$, $\textrm{Tile} = 1$ y $\textrm{missing} = 2$, obligaría a cualquier combinación lineal de las características a situar `Tile` a medio camino entre `Slate` y un techo cuyo material se desconoce. Así impondríamos una métrica y un orden artificiales.
 
 <!--en:8b5673cf-->
-La *codificación one-hot* (*codificación con variables indicadoras*, en inglés, dummy variable encoding) evita este problema al sustituir una columna de $k$ categorías por $k$ columnas indicadoras binarias ($0/1$). En cada fila, el elemento de la categoría activa vale $1.0$ y los otros $k - 1$ elementos valen $0.0$. En `pandas`, `pd.get_dummies` codifica todas las columnas de texto o de tipo categórico y conserva intactas las numéricas. Con `dummy_na=True` se añade un indicador explícito de ausencia de datos, `RoofType_nan`, y con `dtype=float` se almacenan los valores $0.0/1.0$ en punto flotante en lugar de valores booleanos:
+La *codificación one-hot* (*codificación con variables indicadoras*; dummy variable encoding) evita este problema al sustituir una columna de $k$ categorías por $k$ columnas indicadoras binarias ($0/1$). En cada fila, el elemento de la categoría activa vale $1.0$ y los otros $k - 1$ elementos valen $0.0$. En `pandas`, `pd.get_dummies` codifica todas las columnas de texto o de tipo categórico y conserva intactas las numéricas. Con `dummy_na=True` se añade un indicador explícito de ausencia de datos, `RoofType_nan`, y con `dtype=float` se almacenan los valores $0.0/1.0$ en punto flotante en lugar de valores booleanos:
 
 <!--en:cc29cb56-->
 En cada fila, `RoofType_Slate`, `RoofType_Tile` y `RoofType_nan` suman $1.0$. Por eso, si el modelo incluye un término de sesgo como intercepto, una de las columnas es redundante. De igual modo, para una columna con dos estados y sin valores faltantes basta un solo indicador $0/1$. La codificación one-hot es adecuada cuando hay pocas categorías. En cambio, cuando una columna contiene decenas de miles de categorías (como códigos postales, identificadores de usuario o palabras de un vocabulario), cada categoría se representa con un *embedding* compacto que el modelo puede aprender (:numref:`sec_rnn`).
@@ -134,7 +134,7 @@ En la fila $6$ ($5$ habitaciones y $2{,}600$ pies cuadrados), los valores estand
 ![Número de habitaciones antes y después de la imputación con la media. Los tres valores imputados (en naranja) coinciden con la media $\mu$ de los siete valores observados. Por eso, la columna presenta menos dispersión que los datos originales y su desviación estándar baja de $1.11$ a $0.91$.](../img/pandas-imputation-spread.svg)
 
 <!--en:d1b9fb70-->
-Cuando dividimos un conjunto de datos en un *conjunto de entrenamiento* (en inglés, training set) y un *conjunto de prueba* (en inglés, test set), hay una regla metodológica fundamental. **Debemos determinar todos los estadísticos del preprocesamiento, incluidas las medias o medianas de imputación, los vocabularios de categorías y los parámetros de estandarización $(\mu, \sigma)$, exclusivamente a partir del conjunto de entrenamiento** y aplicarlos sin cambios al conjunto de prueba (:numref:`fig_pandas_leakage`). Si calculamos los estadísticos con ambos conjuntos, se filtra al entrenamiento información de los datos reservados para la prueba (*fuga de datos*, en inglés, data leakage) y las puntuaciones de prueba resultan demasiado optimistas. En la :numref:`sec_kaggle_house` aplicaremos esta regla en un benchmark inmobiliario completo (véase también el ejercicio 4).
+Cuando dividimos un conjunto de datos en un *conjunto de entrenamiento* (training set) y un *conjunto de prueba* (test set), hay una regla metodológica fundamental. **Debemos determinar todos los estadísticos del preprocesamiento, incluidas las medias o medianas de imputación, los vocabularios de categorías y los parámetros de estandarización $(\mu, \sigma)$, exclusivamente a partir del conjunto de entrenamiento** y aplicarlos sin cambios al conjunto de prueba (:numref:`fig_pandas_leakage`). Si calculamos los estadísticos con ambos conjuntos, se filtra al entrenamiento información de los datos reservados para la prueba (*fuga de datos*; data leakage) y las puntuaciones de prueba resultan demasiado optimistas. En la :numref:`sec_kaggle_house` aplicaremos esta regla en un benchmark inmobiliario completo (véase también el ejercicio 4).
 
 <!--en:ade36895-->
 ![Orden de la división de los datos y del ajuste de los estadísticos. (a) Si los estadísticos se calculan con todas las filas, ya incorporan información del conjunto de prueba y la puntuación de prueba resulta demasiado optimista. (b) Si se calculan solo con el conjunto de entrenamiento, se aplican sin cambios a ambos conjuntos y los datos de prueba quedan fuera del ajuste.](../img/pandas-leakage-split.svg)

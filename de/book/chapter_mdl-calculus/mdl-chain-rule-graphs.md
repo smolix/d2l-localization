@@ -5,7 +5,7 @@
 Jeder Trainingsschritt in diesem Buch beginnt mit einem einzigen Aufruf von `backward()` oder `grad`. Er liefert für jedes Gewicht im Netz die Steigung des Verlusts bezüglich dieses Gewichts. In :numref:`sec_mdl-multivariable_calculus` haben wir gesehen, was diese Steigungen bedeuten. Zusammen bilden sie den Gradienten, also den Vektor, der für jede kleine gemeinsame Änderung der Parameter vorhersagt, wie sich der Verlust ändert. Offen ist noch, wie ein Programm Millionen solcher Steigungen in etwa der Zeit berechnet, die wenige Auswertungen des Netzes brauchen. Beim naiven Ansatz ändern wir jedes Gewicht einzeln um einen kleinen Betrag und werten das Netz jedes Mal neu aus. Das erfordert einen eigenen Durchlauf pro Gewicht und wird schnell undurchführbar.
 
 <!--en:1cc5c285-->
-Mit der Kettenregel geht es wesentlich schneller. Den Grund erkennen wir auch ohne Formeln. Ein neuronales Netz entsteht durch tiefe Verkettung einfacher Funktionen. Der Einfluss jedes Gewichts auf den Verlust läuft über die nachfolgenden Schichten. Beim Ableiten nach den vielen Gewichten fallen daher fast überall dieselben Rechnungen an. In einer einzigen verschachtelten Formel bleibt diese gemeinsame Struktur verborgen. Ein *Berechnungsgraph* (engl. computational graph) macht sie sichtbar. Für jeden Zwischenwert gibt es einen Knoten und für jede direkte Abhängigkeit eine gerichtete Kante. Im Graphen nimmt die Kettenregel die Form einer Summe über Pfade an. Wie viel Rechenarbeit wir gemeinsam nutzen können, hängt davon ab, wie wir die Summanden gruppieren. Gruppieren wir die Pfade von der Ausgabe aus rückwärts, erhalten wir in einem einzigen Durchlauf die Ableitungen nach sämtlichen Eingaben. Diese Gruppierung ist die Backpropagation.
+Mit der Kettenregel geht es wesentlich schneller. Den Grund erkennen wir auch ohne Formeln. Ein neuronales Netz entsteht durch tiefe Verkettung einfacher Funktionen. Der Einfluss jedes Gewichts auf den Verlust läuft über die nachfolgenden Schichten. Beim Ableiten nach den vielen Gewichten fallen daher fast überall dieselben Rechnungen an. In einer einzigen verschachtelten Formel bleibt diese gemeinsame Struktur verborgen. Ein *Berechnungsgraph* (computational graph) macht sie sichtbar. Für jeden Zwischenwert gibt es einen Knoten und für jede direkte Abhängigkeit eine gerichtete Kante. Im Graphen nimmt die Kettenregel die Form einer Summe über Pfade an. Wie viel Rechenarbeit wir gemeinsam nutzen können, hängt davon ab, wie wir die Summanden gruppieren. Gruppieren wir die Pfade von der Ausgabe aus rückwärts, erhalten wir in einem einzigen Durchlauf die Ableitungen nach sämtlichen Eingaben. Diese Gruppierung ist die Backpropagation.
 
 <!--en:d586f615-->
 Wir arbeiten durchgehend mit kleinen Graphen und skalaren Variablen mit ganzzahligen Werten. So können wir jeden Schritt von Hand nachvollziehen und überprüfen. Die gesamte Herleitung beruht auf einer Erkenntnis aus :numref:`sec_mdl-multivariable_calculus`. In der Nähe jedes Punktes, an dem eine Funktion differenzierbar ist, nähert das Skalarprodukt aus Schritt und Gradient die Änderung der Funktion an. Das ist das lineare Modell aus :numref:`subsec_mdl-gradient`. In den beiden folgenden Abschnitten übertragen wir diesen Ansatz auf Schichten, die Vektoren auf Vektoren abbilden, und messen die Rechenkosten an realen Netzen.
@@ -44,13 +44,13 @@ Die Herleitung folgt dem Beweis der Kettenregel für eine Variable (:numref:`sec
 ### Kantenableitungen und totale Ableitungen
 
 <!--en:f322f94e-->
-Mit Induktion lässt sich diese Überlegung auf jeden gerichteten azyklischen Graphen übertragen. Als *Kantenableitung* (engl. edge derivative) eines Knotens nach einem seiner direkten Vorgänger bezeichnen wir die partielle Ableitung seiner Knotenfunktion nach diesem Vorgänger. Alle anderen direkten Vorgänger halten wir dabei fest. Für die totale Ableitung einer Ausgabe $f$ nach einer Eingabe $x$ gilt dann
+Mit Induktion lässt sich diese Überlegung auf jeden gerichteten azyklischen Graphen übertragen. Als *Kantenableitung* (edge derivative) eines Knotens nach einem seiner direkten Vorgänger bezeichnen wir die partielle Ableitung seiner Knotenfunktion nach diesem Vorgänger. Alle anderen direkten Vorgänger halten wir dabei fest. Für die totale Ableitung einer Ausgabe $f$ nach einer Eingabe $x$ gilt dann
 
 <!--en:61a80f28-->
 In Worten: Für jeden gerichteten Pfad von $x$ nach $f$ multiplizieren wir die lokalen Änderungsraten entlang seiner Kanten. Die Summe dieser Pfadprodukte ist die totale Ableitung.
 
 <!--en:8dbb8527-->
-Ein Graph mit einer Skip-Verbindung (engl. skip connection) zeigt, weshalb wir Kantenableitungen und totale Ableitungen auseinanderhalten müssen. Betrachten wir das System aus fünf Knoten
+Ein Graph mit einer Skip-Verbindung (skip connection) zeigt, weshalb wir Kantenableitungen und totale Ableitungen auseinanderhalten müssen. Betrachten wir das System aus fünf Knoten
 
 <!--en:aef4de5c-->
 Hier hängt $f$ von $r$ und $s$ ab und über eine Skip-Kante auch direkt von $p$ (:numref:`fig_mdl-chain-2`). Damit erreicht die Eingabe $y$ die Ausgabe $f$ auf drei verschiedenen Pfaden, nämlich über $y \to p \to r \to f$, die Abkürzung $y \to p \to f$ und $y \to q \to s \to f$. Die lokalen Kantenableitungen sind $\partial f/\partial r = \partial f/\partial p = \partial f/\partial s = 1$, $\partial r/\partial p = 2p$, $\partial s/\partial q = 2q$, $\partial p/\partial y = 1$ und $\partial q/\partial y = -1$. Die Summe der drei Pfadprodukte ergibt
@@ -74,7 +74,7 @@ Als mathematische Identität gilt die Pfadsumme :eqref:`eq_mdl-chain-rule-paths`
 ### Vorwärtsmodus
 
 <!--en:0d53ea45-->
-Vergleichen wir zwei Arten, die Summe zu faktorisieren. Dazu betrachten wir unsere Funktion mit vier Eingaben aus :eqref:`eq_mdl-multi_func_def` im Punkt $(w, x, y, z) = (1, 1, -2, 1)$. Ein *Vorwärtsdurchlauf* (engl. forward pass) wertet die Knoten in topologischer Reihenfolge aus. Wir erhalten $a = 1^2 = 1$, $b = 3^2 = 9$, $u = 10^2 = 100$, $v = (-8)^2 = 64$ und $f = 164^2 = 26896$. An diesen Knotenwerten lesen wir alle lokalen Kantenableitungen ab:
+Vergleichen wir zwei Arten, die Summe zu faktorisieren. Dazu betrachten wir unsere Funktion mit vier Eingaben aus :eqref:`eq_mdl-multi_func_def` im Punkt $(w, x, y, z) = (1, 1, -2, 1)$. Ein *Vorwärtsdurchlauf* (forward pass) wertet die Knoten in topologischer Reihenfolge aus. Wir erhalten $a = 1^2 = 1$, $b = 3^2 = 9$, $u = 10^2 = 100$, $v = (-8)^2 = 64$ und $f = 164^2 = 26896$. An diesen Knotenwerten lesen wir alle lokalen Kantenableitungen ab:
 
 <!--en:6fe669d2-->
 Jede Kantenableitung ist eine lokale Größe. Zu ihrer Berechnung genügen die Werte des Knotens und seiner direkten Vorgänger.
@@ -83,7 +83,7 @@ Jede Kantenableitung ist eine lokale Größe. Zu ihrer Berechnung genügen die W
 Um $\mathrm{d}f/\mathrm{d}w$ zu bestimmen, betrachten wir die vier Pfade von $w$ nach $f$. Sie führen alle zuerst über $a$ oder $b$ und dann über $u$ oder $v$. Klammern wir gemeinsame Faktoren von der Eingabe $w$ aus vorwärts durch den Graphen aus, erhalten wir
 
 <!--en:fc39b061-->
-Die beiden Summen in Klammern sind $\mathrm{d}u/\mathrm{d}w = 160$ und $\mathrm{d}v/\mathrm{d}w = 64$, also die totalen Ableitungen der Zwischenknoten nach $w$. Wenn wir die Sensitivität bezüglich einer Eingabe auf diese Weise vorwärts durch den Graphen weitergeben, sprechen wir vom *Vorwärtsmodus* (engl. forward mode). Wir können die Rechnung in reinem Python überprüfen:
+Die beiden Summen in Klammern sind $\mathrm{d}u/\mathrm{d}w = 160$ und $\mathrm{d}v/\mathrm{d}w = 64$, also die totalen Ableitungen der Zwischenknoten nach $w$. Wenn wir die Sensitivität bezüglich einer Eingabe auf diese Weise vorwärts durch den Graphen weitergeben, sprechen wir vom *Vorwärtsmodus* (forward mode). Wir können die Rechnung in reinem Python überprüfen:
 
 <!--en:01324504-->
 Der Vorwärtsmodus liefert $\mathrm{d}f/\mathrm{d}w = 73472$. Für $x$, $y$ oder $z$ können wir jedoch keine der Ableitungen an den Zwischenknoten wiederverwenden. Sowohl $\mathrm{d}u/\mathrm{d}w$ als auch $\mathrm{d}v/\mathrm{d}w$ beziehen sich allein auf $w$. Beim Training eines neuronalen Netzes brauchen wir die Ableitung eines einzigen skalaren Verlusts nach jedem Parameter. Rechnen wir für jede Eingabe einzeln, bleibt der größte Teil der gemeinsamen Struktur ungenutzt.
@@ -92,7 +92,7 @@ Der Vorwärtsmodus liefert $\mathrm{d}f/\mathrm{d}w = 73472$. Für $x$, $y$ oder
 ### Adjungierte Variablen und Rückwärtsdurchlauf
 
 <!--en:d99fe186-->
-Wechseln wir die Perspektive und wählen statt einer Eingabe eine feste Ausgabe. Im Vorwärtsmodus hatten wir eine Eingabe gewählt und gefragt, wie jeder nachgelagerte Knoten auf sie reagiert. Nun wählen wir die einzige Ausgabe $f$ und fragen, wie sie auf jeden vorgelagerten Knoten reagiert. Die *adjungierte Variable* (engl. adjoint) $\bar{n}$ eines Knotens $n$ definieren wir als die totale Ableitung $\mathrm{d}f/\mathrm{d}n$ der Ausgabe nach $n$. Sie ist die Summe der Produkte der Kantenableitungen über alle gerichteten Pfade von $n$ nach $f$. Jeder solche Pfad verlässt $n$ über einen seiner direkten Nachfolger $c$. Die Beiträge der verbleibenden Pfade von $c$ nach $f$ summieren sich zu $\bar{c}$. Gruppieren wir die Pfadsumme :eqref:`eq_mdl-chain-rule-paths` nach der ersten Kante, erhalten wir eine einfache Rekursion:
+Wechseln wir die Perspektive und wählen statt einer Eingabe eine feste Ausgabe. Im Vorwärtsmodus hatten wir eine Eingabe gewählt und gefragt, wie jeder nachgelagerte Knoten auf sie reagiert. Nun wählen wir die einzige Ausgabe $f$ und fragen, wie sie auf jeden vorgelagerten Knoten reagiert. Die *adjungierte Variable* (adjoint) $\bar{n}$ eines Knotens $n$ definieren wir als die totale Ableitung $\mathrm{d}f/\mathrm{d}n$ der Ausgabe nach $n$. Sie ist die Summe der Produkte der Kantenableitungen über alle gerichteten Pfade von $n$ nach $f$. Jeder solche Pfad verlässt $n$ über einen seiner direkten Nachfolger $c$. Die Beiträge der verbleibenden Pfade von $c$ nach $f$ summieren sich zu $\bar{c}$. Gruppieren wir die Pfadsumme :eqref:`eq_mdl-chain-rule-paths` nach der ersten Kante, erhalten wir eine einfache Rekursion:
 
 <!--en:d431eb95-->
 Auf der rechten Seite stehen nur lokale Kantenableitungen und die adjungierten Variablen nachgelagerter Knoten. Wir beginnen bei $\bar f = 1$ und durchlaufen die Knoten in umgekehrter topologischer Reihenfolge. Damit kennen wir die adjungierte Variable jedes direkten Nachfolgers bereits, wenn wir sie brauchen. Für den Graphen mit Skip-Kante aus :eqref:`eq_mdl-multi_func_def_2` liefert die Rekursion beispielsweise $\bar r = 1$ und $\bar p = \bar r \cdot 2p + \bar f \cdot 1 = 7$. Das stimmt mit der zuvor berechneten totalen Ableitung überein. Beim gleichen Durchlauf durch unseren Graphen mit vier Eingaben erhalten wir:
@@ -106,7 +106,7 @@ Auf der rechten Seite stehen nur lokale Kantenableitungen und die adjungierten V
   $\bar{y} = \bar{z} = \bar{a}\cdot 2 - \bar{b}\cdot 6 = -68224$.
 
 <!--en:f6c81987-->
-Ein einziger *Rückwärtsdurchlauf* (engl. backward pass) liefert also die partiellen Ableitungen nach allen vier Eingaben zugleich (:numref:`fig_mdl-cal-backward-sweep`). Führen wir den Rückwärtsdurchlauf in Python aus. Dabei verwenden wir die Kantenableitungen aus der vorigen Codezelle.
+Ein einziger *Rückwärtsdurchlauf* (backward pass) liefert also die partiellen Ableitungen nach allen vier Eingaben zugleich (:numref:`fig_mdl-cal-backward-sweep`). Führen wir den Rückwärtsdurchlauf in Python aus. Dabei verwenden wir die Kantenableitungen aus der vorigen Codezelle.
 
 <!--en:154bbe90-->
 ![(a) Der Vorwärtsdurchlauf speichert alle Knotenwerte und lokalen Kantenableitungen. (b) Der Rückwärtsdurchlauf summiert die Beiträge zu den adjungierten Variablen. Ausgehend von $\bar f = 1$ ergeben sich $\bar a = 328\cdot 20 + 328\cdot(-16) = 1312$ und $\bar w = 1312\cdot 2 + 11808\cdot 6 = 73472$.](../img/mdl-cal-backward-sweep.svg)

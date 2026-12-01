@@ -13,7 +13,7 @@ Calcular explícitamente las potencias de la matriz produce los números, pero n
 los explica.
 
 <!--en:0639cfe4-->
-Un paseo aleatorio (en inglés, random walk) entre dos páginas web es la versión
+Un paseo aleatorio (random walk) entre dos páginas web es la versión
 más pequeña de esta cuestión. Supongamos que un navegante que está en la
 página 1 permanece en ella o hace clic hacia la página 2 con probabilidad $1/2$
 en cada caso; desde la página 2 permanece allí con probabilidad $3/4$ y regresa a
@@ -76,9 +76,7 @@ primera dirección, $\mathbf P$ multiplica por $1$; a lo largo de la segunda,
 multiplica por $1/4$.
 
 <!--en:7547fdec-->
-En general, un vector no nulo $\mathbf v$ se denomina *vector propio* (en inglés,
-eigenvector) de una matriz cuadrada $\mathbf A$, con *valor propio* (en inglés,
-eigenvalue) correspondiente $\lambda$, si
+En general, un vector no nulo $\mathbf v$ se denomina *vector propio* (eigenvector) de una matriz cuadrada $\mathbf A$, con *valor propio* (eigenvalue) correspondiente $\lambda$, si
 
 <!--en:8f490631-->
 En términos geométricos, $\mathbf A$ solo estira un vector propio por el factor
@@ -88,7 +86,7 @@ $(\tfrac14,(1,-1))$. Excluimos el vector nulo como vector propio porque
 satisface trivialmente la :eqref:`eq_mdl-eigpair` para todo $\lambda$. Sin
 embargo, todas las soluciones de $\mathbf A\mathbf v=\lambda\mathbf v$ para un
 $\lambda$ fijo, junto con $\mathbf 0$, forman un subespacio lineal denominado
-*espacio propio* (en inglés, eigenspace) de $\lambda$.
+*espacio propio* (eigenspace) de $\lambda$.
 
 <!--en:1ad31c5d-->
 El valor propio $\lambda=0$, en cambio, es perfectamente válido. Significa que
@@ -203,7 +201,7 @@ coordenadas originales ($\mathbf V$). Una matriz cuadrada $\mathbf A$ que puede
 escribirse como $\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}$, con
 $\mathbf V$ invertible y $\boldsymbol\Lambda$ diagonal, se denomina
 *diagonalizable*, y la propia factorización es su *descomposición en valores
-propios* (en inglés, eigendecomposition). Tal factorización existe si y solo si
+propios* (eigendecomposition). Tal factorización existe si y solo si
 $\mathbf A$ posee $n$ vectores propios linealmente independientes con los que
 formar las columnas de $\mathbf V$.
 
@@ -430,7 +428,7 @@ complejos completa, pero ningún vector propio real.
 
 <!--en:8eec5fab-->
 Cuando hay valores propios repetidos, la diagonalizabilidad puede fallar por
-completo. El contraejemplo más sencillo es el *cizallamiento* (en inglés, shear)
+completo. El contraejemplo más sencillo es el *cizallamiento* (shear)
 de la :numref:`subsec_mdl-composition`:
 
 <!--en:414e3129-->
@@ -734,11 +732,11 @@ continuación.
 negativos? Esta sola pregunta decide si un punto crítico de una superficie de
 pérdida es un mínimo, si una matriz es una covarianza válida y si un
 problema de mínimos cuadrados tiene solución única. Una matriz simétrica
-$\mathbf{A}$ es *semidefinida positiva* (en inglés, positive semidefinite, PSD),
+$\mathbf{A}$ es *semidefinida positiva* (positive semidefinite, PSD),
 lo que se escribe $\mathbf{A}\succeq0$, si
 
 <!--en:3cbccb37-->
-y *definida positiva* (en inglés, positive definite, PD), lo que se escribe
+y *definida positiva* (positive definite, PD), lo que se escribe
 $\mathbf{A}\succ0$, si la desigualdad es estricta para todo $\mathbf{x}$ no
 nulo. Por ejemplo,
 $\mathbf x^\top\mathbf S\mathbf x=2x_1^2+2x_1x_2+2x_2^2=x_1^2+x_2^2+(x_1+x_2)^2$
@@ -941,7 +939,7 @@ el histograma de valores propios de $\mathbf C$ converge a una densidad
 determinista con soporte en el intervalo
 
 <!--en:76069afe-->
-conocido como el *grueso de Marchenko-Pastur* (en inglés, Marchenko-Pastur
+conocido como el *grueso de Marchenko-Pastur* (Marchenko-Pastur
 bulk) :cite:`Marchenko.Pastur.1967`, y siempre que el ruido tenga un cuarto
 momento finito, los valores propios extremos convergen exactamente a sus bordes.
 Cuando $c>1$, la matriz $\mathbf C$ tiene rango como máximo $n<d$, por lo que al

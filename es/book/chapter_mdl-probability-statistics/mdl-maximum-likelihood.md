@@ -5,7 +5,7 @@
 Supongamos que lanzamos una moneda trece veces y obtenemos nueve caras y cuatro cruces. Cualquiera estimaría la probabilidad de cara como $9/13\approx 0.69$. Sin embargo, surgen de inmediato dos preguntas naturales: ¿por qué ese número en concreto y cuánto deberíamos confiar en él? ¿Podría seguir siendo equilibrada la moneda?
 
 <!--en:c68c9c18-->
-Un solo principio responde a ambas preguntas: elegir los parámetros bajo los cuales los datos observados son más probables. Este es el principio de *máxima verosimilitud* (en inglés, maximum likelihood), y subyace a casi todas las pérdidas de entrenamiento de este libro. En el caso de la moneda, devuelve $9/13$. En una red neuronal, convierte un supuesto sobre el ruido en los valores objetivo en la pérdida que minimizamos: tanto el error cuadrático como la entropía cruzada, que los capítulos anteriores adoptaron porque funcionan bien, surgen de este modo. Resulta notable que la misma pérdida también indique con qué precisión fijan los datos los parámetros. Cuanto más acusada sea la curvatura de la pérdida en torno a su mínimo, más pequeña será la barra de error; en nuestra moneda, esa curvatura determinará si trece lanzamientos bastan para descartar que sea equilibrada.
+Un solo principio responde a ambas preguntas: elegir los parámetros bajo los cuales los datos observados son más probables. Este es el principio de *máxima verosimilitud* (maximum likelihood), y subyace a casi todas las pérdidas de entrenamiento de este libro. En el caso de la moneda, devuelve $9/13$. En una red neuronal, convierte un supuesto sobre el ruido en los valores objetivo en la pérdida que minimizamos: tanto el error cuadrático como la entropía cruzada, que los capítulos anteriores adoptaron porque funcionan bien, surgen de este modo. Resulta notable que la misma pérdida también indique con qué precisión fijan los datos los parámetros. Cuanto más acusada sea la curvatura de la pérdida en torno a su mínimo, más pequeña será la barra de error; en nuestra moneda, esa curvatura determinará si trece lanzamientos bastan para descartar que sea equilibrada.
 
 <!--en:cc540d0a-->
 Antes, en la :numref:`sec_mdl-statistics` medimos el error de estimadores dados en forma cerrada, como una media muestral o una proporción muestral. Aquí el estimador queda definido por un problema de optimización, y su barra de error se obtiene directamente de la propia pérdida. Primero mostramos cómo las pérdidas habituales de capítulos anteriores se deducen de la máxima verosimilitud. Después pasamos al núcleo de la sección: ¿qué exactitud tiene la estimación de máxima verosimilitud? Su resultado principal —que el error de estimación se vuelve gaussiano a medida que crece la muestra, con una varianza determinada por la curvatura de la pérdida— es el que conviene recordar. Por último, observar tres caras seguidas muestra qué falla cuando los datos son escasos y cómo una creencia previa antes de ver los datos se convierte en un regularizador. Los modelos en los que parte de cada observación está oculta se tratan en la :numref:`sec_mdl-latent-em-elbo`.
@@ -17,7 +17,7 @@ Antes, en la :numref:`sec_mdl-statistics` medimos el error de estimadores dados 
 Un modelo probabilístico asigna una probabilidad a cada conjunto de datos que podría haber generado. Una vez que tenemos los datos en la mano, invertimos este punto de vista: mantenemos fijos los datos observados y preguntamos cuán probables son bajo cada configuración candidata de los parámetros.
 
 <!--en:08a25fd0-->
-Sea $\boldsymbol{\theta}$ el conjunto de parámetros de un modelo y $X$ el conjunto de datos observado. La **verosimilitud** (en inglés, likelihood) es la probabilidad de los datos observados (o, para datos continuos, su densidad) vista como una función de los parámetros, $P(X\mid\boldsymbol{\theta})$. La **estimación de máxima verosimilitud** (en inglés, maximum likelihood estimate, MLE) es la configuración de parámetros que maximiza esta función,
+Sea $\boldsymbol{\theta}$ el conjunto de parámetros de un modelo y $X$ el conjunto de datos observado. La **verosimilitud** (likelihood) es la probabilidad de los datos observados (o, para datos continuos, su densidad) vista como una función de los parámetros, $P(X\mid\boldsymbol{\theta})$. La **estimación de máxima verosimilitud** (maximum likelihood estimate, MLE) es la configuración de parámetros que maximiza esta función,
 
 <!--en:87107ceb-->
 Entre todos los parámetros candidatos, la estimación MLE es aquella bajo la cual lo que observamos en realidad resultaba más probable. Observemos que esta regla trata $\boldsymbol{\theta}$ como una constante desconocida y no como una variable aleatoria: asigna probabilidades a conjuntos de datos, nunca a valores de los parámetros. Esa distinción cobrará importancia cuando introduzcamos distribuciones a priori en la :numref:`subsec_mdl-map`.
@@ -59,7 +59,7 @@ cada una en $[0,1]$. El producto de mil millones de factores cercanos a $1/2$ es
 Al tomar el logaritmo, ese producto se convierte en una suma que se mantiene holgadamente dentro del intervalo representable:
 
 <!--en:422baa99-->
-Maximizar la verosimilitud equivale, por tanto, a maximizar la *log-verosimilitud* $\log P(X\mid\boldsymbol{\theta})$. Como las rutinas de optimización están pensadas para minimizar pérdidas en lugar de maximizar objetivos, invertimos el signo y definimos la **log-verosimilitud negativa** (en inglés, negative log-likelihood, NLL):
+Maximizar la verosimilitud equivale, por tanto, a maximizar la *log-verosimilitud* $\log P(X\mid\boldsymbol{\theta})$. Como las rutinas de optimización están pensadas para minimizar pérdidas en lugar de maximizar objetivos, invertimos el signo y definimos la **log-verosimilitud negativa** (negative log-likelihood, NLL):
 
 <!--en:bd443aad-->
 La NLL es una suma de un término por observación que mide la sorpresa del modelo ante cada punto de datos. Para la moneda adopta la forma $\ell(\theta) = -\big(n_H\log\theta + n_T\log(1-\theta)\big)$, y nada nos impide minimizarla mediante descenso de gradiente como si no existiera forma cerrada. A continuación ejecutamos descenso de gradiente sobre casi nueve millones de lanzamientos y comparamos el resultado con $n_H/(n_H+n_T)$.
@@ -416,7 +416,7 @@ cuesta entonces $-\log(1/5)=1.6$ nats, una sorpresa finita en lugar de infinita.
 ### Distribución a priori gaussiana y decaimiento de pesos
 
 <!--en:6cc7c691-->
-El decaimiento de pesos (en inglés, weight decay), el regularizador estándar en
+El decaimiento de pesos (weight decay), el regularizador estándar en
 el aprendizaje profundo, es la penalización MAP de una distribución a priori
 gaussiana. Esto se cumple para el decaimiento de pesos en su forma de
 penalización $L_2$; la variante desacoplada que se usa con Adam
@@ -501,8 +501,7 @@ lanzamientos observados superan sus $58$ lanzamientos imaginarios.
 Estos dos resúmenes confluyen en una fórmula clásica. Bajo la distribución a
 priori plana $\mathrm{Beta}(1,1)$, la media a posteriori es la regla de sucesión
 de Laplace, $(n_H+1)/(n+2)$ :cite:`Laplace.1814`, ampliamente conocida en
-clasificadores basados en recuentos como suavizado de suma uno (en inglés,
-add-one smoothing). Ese mismo cociente es la estimación MAP bajo
+clasificadores basados en recuentos como suavizado de suma uno (add-one smoothing). Ese mismo cociente es la estimación MAP bajo
 $\mathrm{Beta}(2,2)$, mientras que la estimación MAP bajo la distribución a
 priori plana $\mathrm{Beta}(1,1)$ devuelve sin más el MLE. El suavizado de suma
 uno es, por tanto, una media a posteriori bajo una distribución a priori plana,
@@ -517,8 +516,7 @@ el modelo. Bajo un cambio de variables no lineal, una densidad de probabilidad
 se multiplica por un factor jacobiano, lo que desplaza su máximo aunque las
 probabilidades de todas las regiones permanezcan idénticas. Una distribución a
 priori $\mathrm{Beta}(1,1)$ es plana en $\theta$, pero exactamente la misma
-creencia expresada en función del logaritmo del cociente de probabilidades (en
-inglés, log-odds) $\eta=\log\frac{\theta}{1-\theta}$ no es plana, y calcular la
+creencia expresada en función del logaritmo del cociente de probabilidades (log-odds) $\eta=\log\frac{\theta}{1-\theta}$ no es plana, y calcular la
 estimación MAP en $\eta$ produce $10/15$ en lugar de $9/13$ (ejercicio
 :exref:`ex_mdl-maximum-likelihood-map-log-odds`). La verosimilitud no lleva
 factor jacobiano porque sus valores son probabilidades de los datos asociadas

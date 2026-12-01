@@ -8,7 +8,7 @@ pagetitle: "Dive into Deep Learning"
     <p class="edition">Versión <span class="d2l-build-date">2026.11.23</span></p>
 
 <!--en:0e87ab32-->
-    <p class="lede">Domine la teoría, el diseño y la ingeniería del aprendizaje profundo (en inglés, deep learning) construyendo modelos desde cero. Cada sección combina intuición, matemáticas, código que funciona y aplicaciones. A la vez, es un cuaderno de Jupyter interactivo que puede ejecutar y modificar para experimentar directamente con las ideas.</p>
+    <p class="lede">Domine la teoría, el diseño y la ingeniería del aprendizaje profundo (deep learning) construyendo modelos desde cero. Cada sección combina intuición, matemáticas, código que funciona y aplicaciones. A la vez, es un cuaderno de Jupyter interactivo que puede ejecutar y modificar para experimentar directamente con las ideas.</p>
 
 <!--en:a4e99dee-->
     <p>Por <strong>Alexander&nbsp;J.&nbsp;Smola</strong>. La primera edición es obra de Aston Zhang, Zachary&nbsp;C. Lipton, Mu&nbsp;Li y Alexander&nbsp;J. Smola (Cambridge University Press, 2023).</p>
@@ -35,7 +35,7 @@ pagetitle: "Dive into Deep Learning"
       <p>Empiece aquí si da sus primeros pasos en el aprendizaje profundo. A partir de los tensores y la diferenciación automática, construirá desde cero modelos lineales, perceptrones multicapa, redes convolucionales y modelos de secuencias.</p>
 
 <!--en:bd66f817-->
-      <p class="after">Al terminar, podrá entrenar, depurar y evaluar redes neuronales con imágenes y texto, y dominará técnicas fundamentales como el dropout y la normalización por lotes (en inglés, batch normalization).</p>
+      <p class="after">Al terminar, podrá entrenar, depurar y evaluar redes neuronales con imágenes y texto, y dominará técnicas fundamentales como el dropout y la normalización por lotes (batch normalization).</p>
 
 <!--en:726d1c2d-->
       <p class="links"><a href="chapter_basics/index.html">Leer en línea</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-basics-pytorch.pdf">Descargar el PDF</a></p>
@@ -47,7 +47,7 @@ pagetitle: "Dive into Deep Learning"
       <p class="range">Capítulos 9-17 &middot; PyTorch, JAX</p>
 
 <!--en:4c83f596-->
-      <p>Continúe aquí cuando ya sepa entrenar redes neuronales con soltura. Estudiará la optimización moderna, hasta llegar a Muon, la atención y los Transformers, los modelos de espacio de estados (desde Mamba hasta las arquitecturas híbridas), el rendimiento de las GPU y el entrenamiento distribuido, el aprendizaje por refuerzo (en inglés, reinforcement learning, RL), las GAN y los modelos de difusión.</p>
+      <p>Continúe aquí cuando ya sepa entrenar redes neuronales con soltura. Estudiará la optimización moderna, hasta llegar a Muon, la atención y los Transformers, los modelos de espacio de estados (desde Mamba hasta las arquitecturas híbridas), el rendimiento de las GPU y el entrenamiento distribuido, el aprendizaje por refuerzo (reinforcement learning, RL), las GAN y los modelos de difusión.</p>
 
 <!--en:933fb882-->
       <p class="after">Al terminar, podrá construir y entrenar un Transformer, diagnosticar cuellos de botella que limitan el rendimiento con una o varias GPU, y entrenar tanto agentes de RL como modelos generativos modernos.</p>

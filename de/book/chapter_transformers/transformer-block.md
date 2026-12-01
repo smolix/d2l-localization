@@ -2,13 +2,13 @@
 # Der Transformer-Block
 
 <!--en:243267c5-->
-Self-Attention (:numref:`chap_attention`) mischt Informationen zwischen den Positionen einer Sequenz. Die Ausgabe für jedes Token ist ein gewichteter Mittelwert der Wertvektoren an den Positionen, auf die das Token zugreift. Vor und nach der gewichteten Summe nutzt eine Attention-Schicht für sich genommen jedoch nur lineare Projektionen ($W_Q, W_K, W_V, W_O$). Ohne positionsweise Nichtlinearität, Residualverbindungen (engl. residual connections) und Normalisierung können gestapelte Attention-Schichten weder hierarchische Merkmale für einzelne Token bilden noch Signale zuverlässig über Dutzende von Schichten weitergeben.
+Self-Attention (:numref:`chap_attention`) mischt Informationen zwischen den Positionen einer Sequenz. Die Ausgabe für jedes Token ist ein gewichteter Mittelwert der Wertvektoren an den Positionen, auf die das Token zugreift. Vor und nach der gewichteten Summe nutzt eine Attention-Schicht für sich genommen jedoch nur lineare Projektionen ($W_Q, W_K, W_V, W_O$). Ohne positionsweise Nichtlinearität, Residualverbindungen (residual connections) und Normalisierung können gestapelte Attention-Schichten weder hierarchische Merkmale für einzelne Token bilden noch Signale zuverlässig über Dutzende von Schichten weitergeben.
 
 <!--en:dd0fd990-->
-Der **Transformer-Block** :cite:`Vaswani.Shazeer.Parmar.ea.2017` verbindet Multi-Head-Attention mit einem positionsweisen **Feedforward-Netz (FFN)** (engl. feed-forward network). Er umgibt jede Teilschicht mit einer additiven **Residualverbindung** :cite:`He.Zhang.Ren.ea.2016` und stabilisiert die Aktivierungen durch **Schichtnormalisierung** (engl. layer normalization, :numref:`fig_transformer-block`). Moderne Blöcke unterscheiden sich in drei Punkten vom ursprünglichen Transformer aus dem Jahr 2017:
+Der **Transformer-Block** :cite:`Vaswani.Shazeer.Parmar.ea.2017` verbindet Multi-Head-Attention mit einem positionsweisen **Feedforward-Netz (FFN)** (feed-forward network). Er umgibt jede Teilschicht mit einer additiven **Residualverbindung** :cite:`He.Zhang.Ren.ea.2016` und stabilisiert die Aktivierungen durch **Schichtnormalisierung** (layer normalization, :numref:`fig_transformer-block`). Moderne Blöcke unterscheiden sich in drei Punkten vom ursprünglichen Transformer aus dem Jahr 2017:
 
 <!--en:b735c7dc-->
-1. **Position der Normalisierung:** Verlagert man die Normalisierung vom Residualstrom (engl. residual stream) selbst (**Post-Norm**) an den Eingang jeder Teilschicht (**Pre-Norm**), bleibt über alle Schichten ein Identitätspfad ohne Abschwächung erhalten.
+1. **Position der Normalisierung:** Verlagert man die Normalisierung vom Residualstrom (residual stream) selbst (**Post-Norm**) an den Eingang jeder Teilschicht (**Pre-Norm**), bleibt über alle Schichten ein Identitätspfad ohne Abschwächung erhalten.
 
 <!--en:e85f95c2-->
 2. **Form der Normalisierung:** An die Stelle von `LayerNorm` mit Mittelwertzentrierung tritt die Normalisierung mit dem quadratischen Mittel (**`RMSNorm`**), optional ergänzt um eine **Normalisierung von Abfragen und Schlüsseln (`QK-Norm`)** je Kopf. Das begrenzt Aktivierungen und Attention-Logits und beansprucht weniger zusätzliche Speicherbandbreite.
@@ -56,7 +56,7 @@ Wir leiten einen Batch zufälliger Tokenvektoren $\mathbf{X}^{(0)} \in \mathbb{R
 1. die **Standardabweichung des Residualstroms** über alle Einträge von $\mathbf{X}^{(\ell)}$,
 
 <!--en:57f46e3e-->
-2. die **Tokenstreuung** (engl. token spread), gemessen als Standardabweichung über die $n$ Sequenzpositionen (sie verschwindet, wenn alle $n$ Token auf denselben Vektor zusammenfallen), und
+2. die **Tokenstreuung** (token spread), gemessen als Standardabweichung über die $n$ Sequenzpositionen (sie verschwindet, wenn alle $n$ Token auf denselben Vektor zusammenfallen), und
 
 <!--en:50534d1d-->
 3. die **Gradientennorm der Abfrageprojektion** $\|\partial \mathcal{L} / \partial W_q^{(\ell)}\|_F$ bei der Rückpropagation ausgehend von einem skalaren Verlust mit Einheitsgradienten am Ende des Stapels:

@@ -7,7 +7,7 @@ crecen el modelo, el lote o el contexto. La siguiente decisión no es
 automáticamente comprar el acelerador con el mayor throughput anunciado. Primero
 determine si la carga de trabajo cabe en memoria, si la limita el cómputo o el
 movimiento de datos y cuánto costará un experimento completo. A partir de ahí,
-el entrenamiento y la atención de solicitudes de inferencia (en inglés, serving)
+el entrenamiento y la atención de solicitudes de inferencia (serving)
 imponen restricciones distintas: el entrenamiento distribuido conlleva costos de
 comunicación entre aceleradores, mientras que la atención de solicitudes debe
 cumplir además objetivos de latencia y throughput, al tiempo que almacena el

@@ -2,13 +2,13 @@
 # Ecuaciones diferenciales estocásticas
 
 <!--en:7c0f24b1-->
-En las secciones anteriores, cada trayectoria quedaba determinada por su punto de partida, y un flujo nunca olvida de dónde viene: dos puntos iniciales distintos llegan siempre a dos destinos distintos. Los modelos de difusión del :numref:`chap_diffusion` se basan en un proceso que sí olvida. Su *proceso directo* (en inglés, forward process) mezcla poco a poco ruido nuevo en el estado hasta que no queda rastro del punto inicial; así, la generación, que lo recorre en sentido inverso, dispone de un punto de partida conocido. Un proceso así también resuelve una ecuación diferencial, pero no una que el cálculo ordinario pueda abordar.
+En las secciones anteriores, cada trayectoria quedaba determinada por su punto de partida, y un flujo nunca olvida de dónde viene: dos puntos iniciales distintos llegan siempre a dos destinos distintos. Los modelos de difusión del :numref:`chap_diffusion` se basan en un proceso que sí olvida. Su *proceso directo* (forward process) mezcla poco a poco ruido nuevo en el estado hasta que no queda rastro del punto inicial; así, la generación, que lo recorre en sentido inverso, dispone de un punto de partida conocido. Un proceso así también resuelve una ecuación diferencial, pero no una que el cálculo ordinario pueda abordar.
 
 <!--en:b435d507-->
 Empecemos por un caso lo bastante sencillo como para seguirlo a mano. Tomemos un único número, $x_0 = 2$. En cada paso conservamos el $99\%$ de su valor y le sumamos una realización aleatoria gaussiana independiente con desviación estándar $\sqrt{0.02} \approx 0.14$:
 
 <!--en:e2f2b0d5-->
-Tras $400$ pasos, la media es $2 \cdot 0.99^{400} \approx 0.036$ y la varianza se acerca a $1$, punto en el que el $2\%$ que elimina cada paso compensa el $0.02$ que añade. Cualquier otro punto de partida termina en el mismo lugar: casi una realización aleatoria de $\mathcal{N}(0, 1)$. Hay un aspecto extraño en esta recurrencia. Si describe un proceso en tiempo continuo con paso temporal $h = 0.01$, el decaimiento $0.99 = 1 - h$ cambia $x$ en una cantidad de orden $h$, mientras que el ruido tiene tamaño $\sqrt{h}$, no $h$. Esta elección es obligada. Un ruido de tamaño $h$ desaparecería cuando $h \to 0$, mientras que uno de tamaño $\sqrt{h}$ sobrevive y su cuadrado es de orden $h$, el mismo orden que la deriva (en inglés, drift). Como el cálculo ordinario descarta los cuadrados de cambios pequeños, este único hecho exige un cálculo nuevo.
+Tras $400$ pasos, la media es $2 \cdot 0.99^{400} \approx 0.036$ y la varianza se acerca a $1$, punto en el que el $2\%$ que elimina cada paso compensa el $0.02$ que añade. Cualquier otro punto de partida termina en el mismo lugar: casi una realización aleatoria de $\mathcal{N}(0, 1)$. Hay un aspecto extraño en esta recurrencia. Si describe un proceso en tiempo continuo con paso temporal $h = 0.01$, el decaimiento $0.99 = 1 - h$ cambia $x$ en una cantidad de orden $h$, mientras que el ruido tiene tamaño $\sqrt{h}$, no $h$. Esta elección es obligada. Un ruido de tamaño $h$ desaparecería cuando $h \to 0$, mientras que uno de tamaño $\sqrt{h}$ sobrevive y su cuadrado es de orden $h$, el mismo orden que la deriva (drift). Como el cálculo ordinario descarta los cuadrados de cambios pequeños, este único hecho exige un cálculo nuevo.
 
 <!--en:0538cde5-->
 El límite de este tipo de ruido es el movimiento browniano, llamado así por el botánico Robert Brown, quien en 1827 observó agitarse en el agua partículas procedentes de granos de polen. Norbert Wiener lo convirtió en un objeto matemático en 1923, y Kiyoshi Itô construyó su cálculo en la década de 1940 :cite:`Ito.1944` a partir de una sola regla: los cuadrados de los incrementos brownianos breves suman el tiempo transcurrido, de modo que la regla de la cadena adquiere un término de segunda derivada.
@@ -44,7 +44,7 @@ Probemos tres procesos sobre dos «conjuntos de datos» tan simples como es posi
 ![Un proceso fallido, uno utilizable y el que se emplea en el texto, a partir de los dos puntos iniciales $x_0=\pm2$. La deriva por sí sola lleva todo punto inicial al punto $0$. El ruido por sí solo mantiene cada punto inicial como centro de una nube cuya envolvente de dos desviaciones estándar $x_0\pm2\sqrt{2t}$ (línea discontinua) crece sin límite. Ambos combinados llevan todo punto inicial a la misma ley límite $\mathcal N(0,1)$, dibujada de costado a la derecha. Las líneas verdes muestran las medias.](../img/mdl-dyn-sde-paths.svg)
 
 <!--en:cf1ad5c4-->
-La :numref:`fig_mdl-dyn-sde-paths` muestra los tres procesos. Solo el primero fracasa por completo. El segundo es utilizable y se emplea en la práctica: una vez que su varianza $2t$ es mucho mayor que la de los datos, el punto de partida apenas importa. Los procesos de este tipo se denominan de *explosión de varianza* (en inglés, variance-exploding), porque al carecer de ley límite necesitan que su varianza final sea enorme. El tercero es el ejemplo que seguiremos a lo largo de esta sección, y la recurrencia del inicio lo simula. Su deriva atrae cada punto inicial hacia cero mientras el ruido repone la varianza que la deriva elimina, y ambos se equilibran en varianza $1$.
+La :numref:`fig_mdl-dyn-sde-paths` muestra los tres procesos. Solo el primero fracasa por completo. El segundo es utilizable y se emplea en la práctica: una vez que su varianza $2t$ es mucho mayor que la de los datos, el punto de partida apenas importa. Los procesos de este tipo se denominan de *explosión de varianza* (variance-exploding), porque al carecer de ley límite necesitan que su varianza final sea enorme. El tercero es el ejemplo que seguiremos a lo largo de esta sección, y la recurrencia del inicio lo simula. Su deriva atrae cada punto inicial hacia cero mientras el ruido repone la varianza que la deriva elimina, y ambos se equilibran en varianza $1$.
 
 <!--en:45d6d527-->
 En general, un proceso directo de este tipo consiste en un campo vectorial determinista más un término de ruido. Para datos en $\mathbb{R}^d$, escribimos
@@ -296,7 +296,7 @@ $1 - \theta h = 0.99$ y suma un ruido de desviación estándar $g\sqrt{h} = \sqr
 El proceso OU es una de las pocas SDE cuya distribución se conoce en forma cerrada en
 todo instante, y por eso los modelos de difusión se construyen sobre él. La distribución
 de $X_t$ dado el valor inicial $X_0 = x_0$, vista como función de dicho inicio, se
-denomina *núcleo de transición* (en inglés, transition kernel; sin relación con los
+denomina *núcleo de transición* (transition kernel; sin relación con los
 núcleos de una convolución). Para el proceso OU es gaussiana. De todos los resultados
 de esta sección, este es el que más se utiliza en el resto del libro.
 
@@ -427,7 +427,7 @@ cuadrados suman uno. Supongamos que los datos tienen media cero y varianza unita
 tomar varianzas de los dos términos independientes obtenemos
 
 <!--en:5752e78a-->
-Esto es lo que significa **preservación de varianza** (en inglés, variance-preserving,
+Esto es lo que significa **preservación de varianza** (variance-preserving,
 VP). Para datos de varianza unitaria, la varianza marginal es igual a $1$ en todo
 instante, no solo en el límite. El proceso transfiere varianza de los datos al ruido
 (una fracción $\bar{\alpha}_t$ aún aportada por los datos y $1 - \bar{\alpha}_t$ ya
