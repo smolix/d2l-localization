@@ -15,6 +15,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Advanced (book part) → 进阶篇
 - agentic AI → 智能体式 AI — 前言与正文统一译法，首次出现可括号附英文
 - aleatoric uncertainty → 偶然不确定性 — 数据本身固有的不可约随机性，与认知不确定性配对
+- aliasing → 混叠 — 步幅下采样产生的高频信号失真
 - all-gather / All-Gather → 全收集 — 集合通信原语，首次出现可注（All-Gather）
 - all-reduce / All-Reduce → 全归约 — 集合通信原语，环形变体为环形全归约（Ring All-Reduce）
 - all-to-all / All-to-All → 全对全通信 — MoE 专家并行跨卡路由原语，首次出现可注（All-to-All）
@@ -61,6 +62,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - critic (actor-critic RL) → 评论员 — 亦称价值评估器
 - critic (WGAN / IPM) → 评判器 — 无约束实值打分网络，严格区别于二分类“判别器”
 - critical batch size → 临界批量大小 — 数据并行线性加速开始饱和的转折批量规模
+- cross-correlation → 互相关 — 二维互相关运算；框架中习称卷积
 - CUDA graph → CUDA 图 — 将一串 GPU 内核捕获为单次重放图的降开销机制
 - dataset aggregation / DAgger → 数据集聚合算法 — 交互式模仿学习算法，保留缩写 DAgger
 - decode (LLM autoregressive generation) → 解码 — 与“预填充”（prefill）配对使用
@@ -70,6 +72,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - denoising diffusion probabilistic model / DDPM → 去噪扩散概率模型 — 保留缩写 DDPM
 - denoising score matching / DSM → 去噪分数匹配 — 从加噪样本回归分数函数的训练目标
 - diffusion Transformer / DiT → 扩散 Transformer — 保留缩写 DiT
+- dilation / dilated convolution → 空洞率 / 空洞卷积 — §6.3 首见注“亦称膨胀卷积”；全书统一用空洞率与空洞卷积
 - direct preference optimization / DPO → 直接偏好优化 — 保留缩写 DPO
 - discrete masked diffusion → 离散掩码扩散 — 在离散词元空间按掩码转移核去噪的扩散模型
 - Discussions (forum link) → 讨论 — 各节末尾 Discourse 讨论帖链接的统一锚文本
@@ -93,6 +96,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - f-divergence → $f$-散度 — 凸生成函数定义的概率散度族
 - false discovery rate / FDR → 错误发现率 — 多重假设检验中错误拒绝占总拒绝比例的期望，保留缩写 FDR
 - false sharing (CPU cache line) → 伪共享 — 多核缓存行伪共享；严禁直译为“错误共享”
+- feature map → 特征图 — 禁用“特征映射”（留给核方法特征映射）
 - feature map (CNN spatial tensor) → 特征图 — 卷积层空间激活张量；“特征映射”仅用于核方法 $\phi(\mathbf{x})$
 - Fisher divergence → 费希尔散度 — 两个概率分布分数函数之差的均方距离
 - Fisher information matrix / FIM → 费希尔信息矩阵 — 对数似然计分函数的协方差矩阵
@@ -109,6 +113,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - goodput (training / serving systems) → 有效吞吐量 — 满足容错或延迟 SLO 的有效吞吐率；首次出现注（goodput）
 - gradient checking (finite-difference verification) → 梯度检验 — unified across Ch. 1, 2, 4, 5 (distinguished from gradient inspection 梯度检视)
 - gradient-noise scale → 梯度噪声尺度 — 衡量随机梯度信噪比并决定临界批量的标量指标
+- gridding (dilation) → 网格效应 — 恒定空洞率导致的稀疏格点采样伪影
 - grokking → 顿悟 — 算法任务上先快速记忆训练表、许久后验证准确率骤升至泛化的现象，首见注（grokking）
 - group relative policy optimization / GRPO → 组相对策略优化 — 以同提示组内平均奖励为基线的无评论员策略优化，保留缩写 GRPO
 - grouped-query attention / GQA → 分组查询注意力 — 多个查询头共享一组键值头以压缩 KV 缓存，保留缩写 GQA
@@ -189,6 +194,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - PagedAttention → PagedAttention — 以虚拟内存分页管理非连续 KV 缓存块的注意力机制，专名保留英文
 - parallel associative scan / parallel prefix scan → 并行结合扫描 — 利用结合律在 $\mathcal{O}(\log T)$ 并行深度内求线性递推前缀和
 - partition function → 配分函数 — 概率模型归一化常数 $Z(\theta)$
+- patchify → 分块化 — 步幅等于核大小的无重叠切块投影
 - patience (early stopping) → 耐心 — 早停允许验证指标连续无改善的轮数窗口
 - performative prediction → 施为预测 — 模型预测触发动作并反过来改变未来数据分布的现象
 - permutation test → 置换检验 — 基于可交换性重排样本标签的精确非参数假设检验
@@ -213,8 +219,10 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - quasi-Newton method → 拟牛顿法 — 仅利用一阶梯度差迭代逼近逆海森矩阵的二阶优化方法（如 BFGS、L-BFGS）
 - Rademacher complexity → Rademacher 复杂度 — 度量假设类拟合随机正负号能力的泛化容量指标
 - recall (classification metric) → 召回率 — 真正例率 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$；定义处可注“亦称查全率”
+- receptive field / effective receptive field → 感受野 / 有效感受野 — 区分理论感受野与有效感受野
 - rectified flow → 整流流 — 沿直线插值路径训练常微分方程速度场的流匹配方法；首次出现注（Rectified Flow）
 - reduce-scatter / Reduce-Scatter → 归约散播 — 先跨卡归约再按分片散播结果的集合通信原语
+- reflect padding / replicate padding → 反射填充 / 复制填充 — 镜像填充（mirror padding）为反射填充同义词
 - reflow → 重整流 — 用耦合样本对重训整流流以拉直采样轨迹的过程
 - REINFORCE → REINFORCE 算法 — 蒙特卡罗策略梯度基础算法，专名保留大写英文
 - reinforcement learning with verifiable rewards / RLVR → 可验证奖励强化学习 — 使用数学答案或单元测试等确定性验证器提供奖励的后训练范式，保留缩写 RLVR
@@ -268,6 +276,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - token → 词元 — 衍生词：词元化（tokenize）、词表（vocabulary）
 - tokenizer → 分词器 — 亦称词元分析器
 - Tools for Deep Learning (book part) → 深度学习工具
+- translation equivariance / translation invariance → 平移等变性 / 平移不变性 — 区分保留位置的等变性与丢弃位置的不变性
 - trust region policy optimization / TRPO → 信赖域策略优化 — 在 KL 散度信赖域球内单调改进策略的二阶强化学习算法，保留缩写 TRPO
 - trust-region method → 信赖域法 — 在局部二次模型可信球半径内求解子问题的非线性优化方法
 - Tweedie's formula → Tweedie 公式 — 连接高斯加噪边缘分数函数与干净样本后验均值的恒等式
