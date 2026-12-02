@@ -8,15 +8,14 @@ None. All 127 Chinese topics returned category 16 or one of its subcategories (1
 
 ## Pages that existed in old d2l-zh but kept the English thread
 
-These d2l-neu pages have a counterpart in d2l-zh (same path or same file name) but no Chinese topic could be matched: mostly the JAX tab (d2l-zh has no JAX tabs, so no Chinese JAX thread exists) or a section whose old thread was never linked in d2l-zh. A candidate for a title-matching second pass is any row below that is not JAX.
+Title-matching pass (2026-12-02) added 351 (PyTorch tab, 3836), 36752, 36770, 36788 and 36791 with `how: "title"`. What remains:
+
+- 36844, `chapter_appendix-tools-for-deep-learning/hardware.md`: the only d2l-zh page of that name is the computational-performance hardware page (topic 5717), which is already used for 36788. The tools-appendix page is a different, new page (hardware buying), so it stays English; the author may still choose 5717.
+- All JAX-tab rows below: d2l-zh has no JAX tabs, so no Chinese thread exists.
 
 | d2l-neu page | tab | English ID | d2l-zh page(s) |
 |---|---|---|---|
 | chapter_appendix-tools-for-deep-learning/hardware.md | - | 36844 | chapter_computational-performance/hardware.md |
-| chapter_attention/multihead-attention.md | - | 36770 | chapter_attention-mechanisms/multihead-attention.md |
-| chapter_builders-guide/model-construction.md | - | 36752 | chapter_deep-learning-computation/model-construction.md |
-| chapter_computational-performance/hardware.md | - | 36788 | chapter_computational-performance/hardware.md |
-| chapter_computational-performance/multiple-gpus.md | - | 36791 | chapter_computational-performance/multiple-gpus.md |
 | chapter_convolutional-modern/alexnet.md | jax | 18001 | chapter_convolutional-modern/alexnet.md |
 | chapter_convolutional-modern/batch-norm.md | jax | 18005 | chapter_convolutional-modern/batch-norm.md |
 | chapter_convolutional-modern/blocks.md | jax | 18002 | chapter_convolutional-modern/vgg.md |
@@ -36,7 +35,6 @@ These d2l-neu pages have a counterpart in d2l-zh (same path or same file name) b
 | chapter_multilayer-perceptrons/kaggle-house-price.md | jax | 17988 | chapter_multilayer-perceptrons/kaggle-house-price.md |
 | chapter_multilayer-perceptrons/mlp.md | jax | 17984 | chapter_multilayer-perceptrons/mlp.md |
 | chapter_multilayer-perceptrons/numerical-stability-and-init.md | jax | 17986 | chapter_multilayer-perceptrons/numerical-stability-and-init.md |
-| chapter_optimization/gd.md | - | 351 | chapter_optimization/gd.md |
 | chapter_preface/index.md | jax | 17963 | chapter_installation/index.md, chapter_introduction/index.md, chapter_notation/index.md, chapter_preface/index.md |
 | chapter_preliminaries/autograd.md | jax | 17970 | chapter_preliminaries/autograd.md |
 | chapter_preliminaries/calculus.md | jax | 17969 | chapter_preliminaries/calculus.md |
@@ -48,8 +46,3 @@ These d2l-neu pages have a counterpart in d2l-zh (same path or same file name) b
 | chapter_recurrent-modern/seq2seq.md | jax | 18022 | chapter_recurrent-modern/seq2seq.md |
 | chapter_recurrent-neural-networks/rnn.md | jax | 18014 | chapter_recurrent-neural-networks/rnn-scratch.md, chapter_recurrent-neural-networks/rnn.md |
 | chapter_recurrent-neural-networks/sequence.md | jax | 18010 | chapter_recurrent-neural-networks/sequence.md |
-
-## Moved pages joined by file name
-
-Entries whose `how` starts with `basename+framework` were matched because the page moved between d2l-en/d2l-neu and d2l-zh (for example linear-networks to linear-regression). Their titles and first-post URLs were checked against the forum.
-

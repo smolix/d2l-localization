@@ -696,6 +696,14 @@
    "framework": null,
    "how": "path"
   },
+  "351": {
+   "zh": 3836,
+   "title": "梯度下降",
+   "category": 18,
+   "old_path": "chapter_optimization/gd.md",
+   "framework": "pytorch",
+   "how": "title"
+  },
   "367": {
    "zh": 2828,
    "title": "图像增广",
@@ -1015,6 +1023,38 @@
    "old_path": "chapter_convolutional-modern/resnet.md",
    "framework": "tensorflow",
    "how": "path+framework"
+  },
+  "36752": {
+   "zh": 1827,
+   "title": "层和块",
+   "category": 18,
+   "old_path": "chapter_deep-learning-computation/model-construction.md",
+   "framework": "pytorch",
+   "how": "title"
+  },
+  "36770": {
+   "zh": 5758,
+   "title": "多头注意力",
+   "category": 18,
+   "old_path": "chapter_attention-mechanisms/multihead-attention.md",
+   "framework": "pytorch",
+   "how": "title"
+  },
+  "36788": {
+   "zh": 5717,
+   "title": "硬件",
+   "category": 16,
+   "old_path": "chapter_computational-performance/hardware.md",
+   "framework": null,
+   "how": "title"
+  },
+  "36791": {
+   "zh": 2800,
+   "title": "多GPU训练",
+   "category": 18,
+   "old_path": "chapter_computational-performance/multiple-gpus.md",
+   "framework": "pytorch",
+   "how": "title"
   }
  }
 }

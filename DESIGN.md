@@ -475,6 +475,11 @@ through the `DATA_HUB` URLs and for the language menu.
   link in the worktree's book pages is rewritten to `<lang>/forum.json`'s
   entry; unmapped links stay English. The build logs the swapped and kept
   counts. Another `own` language needs only its own table.
+- Rulings 2026-12-02: a reused English ID maps to the Chinese thread of the
+  page it belonged to in the old books (same as English does), and the old
+  Chinese thread is linked even where the page was rewritten. A title-matching
+  pass (`how: "title"`) covers pages new since d2l-en whose title exists in
+  d2l-zh; doubtful ones stay in `zh/forum-review.md`.
 
 ## 10. Checks
 
