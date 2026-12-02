@@ -96,7 +96,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - characteristic kernel → 特征核 — 使 MMD 成为严格度量的核函数
 - characteristic polynomial → 特征多项式 — $p(\lambda) = \det(\mathbf{A} - \lambda\mathbf{I})$
 - Chinchilla scaling law / compute-optimal scaling → 计算最优缩放定律 — 固定算力预算下模型规模与训练词元数的最优分配
-- chunked prefill → 分块预填充 — 将长提示拆分为固定词元块与解码请求交错批处理
+- chunked prefill → 分块预填充 — Ch. 39 splitting long prefills across steps to protect TPOT
 - Clairaut–Schwarz theorem → Clairaut–Schwarz 定理 — keep person names in Latin with en-dash; Chapter 34
 - classifier-free guidance / CFG → 无分类器引导 / CFG — Ch. 38 standard
 - co-adaptation → 共适应 — 隐藏单元彼此依赖以修补孤立训练误差的现象，首见注（co-adaptation）
@@ -111,7 +111,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - consistency model → 一致性模型 — 学习直达 $s = 0$ 数据端流映射的少步生成模型
 - constraint qualification → 约束规范 — Chapter 35
 - continuous adjoint method → 连续伴随法 — 神经常微分方程反向传播伴随状态法
-- continuous batching → 连续批处理 — 服务系统按迭代步动态插入新请求并移出已完成序列
+- continuous batching → 连续批处理 — Ch. 39 iteration-level request scheduling
 - continuous normalizing flow / CNF → 连续归一化流 / CNF — Ch. 38 standard
 - control variate → 控制变量 — Chapter 35
 - convex conjugate → 凸共轭 — Chapter 35
@@ -126,6 +126,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - curvature condition → 曲率条件 — Chapter 35
 - data-processing inequality / DPI → 数据处理不等式 — 顺序处理不能增大散度或互信息（保留缩写 DPI）
 - dataset aggregation / DAgger → 数据集聚合算法 — 交互式模仿学习算法，保留缩写 DAgger
+- decode → 解码 — Ch. 39 autoregressive token generation phase of LLM inference
 - decode (LLM autoregressive generation) → 解码 — 与“预填充”（prefill）配对使用
 - decoupled weight decay → 解耦权重衰减 — Chapter 35
 - **decoupled weight decay / decay timescale / equilibrium norm / rotational equilibrium** → `解耦权重衰减` / `衰减时间尺度` / `平衡范数` / `旋转平衡`。
@@ -164,6 +165,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - effective number of parameters → 有效参数量 — $\textrm{df}(\lambda) = \sum_j \mu_j / (\mu_j + \lambda)$
 - effective sample size → 有效样本量 — 重要性权重均匀度 $N_{\textrm{eff}} = 1/\sum_j \bar{w}_j^2$
 - effective sample size (ESS) → 有效样本量（ESS） — split-$\widehat R$ `分裂 $\widehat R$`, trace plot `轨迹图`, detailed balance `细致平衡`, importance sampling `重要性采样`, variational inference `变分推断`
+- egress fees → 数据传出费 — Ch. 39 cloud outbound data transfer charges
 - elementwise → 按元素 — 与“按行”（rowwise）、“按列”（columnwise）配对
 - entropic regularization → 熵正则化 — 为最优传输加入熵惩罚以导出 Sinkhorn 迭代
 - entropy rate → 熵率 — 平稳信源的极限条件熵 $H_{\textrm{rate}}$
@@ -202,6 +204,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - generalization gap → 泛化差距 — $R[\hat{f}] - R_{\textrm{emp}}[\hat{f}]$
 - generalized advantage estimation / GAE → 广义优势估计 — 指数加权多步 TD 残差优势估计，保留缩写 GAE
 - **global-norm gradient clipping / guard vs. brake / weight averaging (EMA)** → `全局范数梯度裁剪` / `护栏对比刹车` / `权重平均（EMA）`。
+- goodput → 有效吞吐量 — Ch. 39 model serving SLO-compliant throughput
 - goodput (training / serving systems) → 有效吞吐量 — 满足容错或延迟 SLO 的有效吞吐率；首次出现注（goodput）
 - gradient checking (finite-difference verification) → 梯度检验 — unified across Ch. 1, 2, 4, 5 (distinguished from gradient inspection 梯度检视)
 - gradient checkpointing → 梯度检查点 — memory–compute tradeoff in reverse-mode AD; Chapter 34
@@ -323,6 +326,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - on-chip SRAM → 片上 SRAM — GPU 流式多处理器高速共享存储与寄存器级缓存
 - on-policy → 同轨策略 — 使用当前目标策略自身采集的数据进行更新
 - **online softmax / FlashAttention / FlexAttention** → `在线 softmax` / `FlashAttention` / `FlexAttention`。
+- open language model / open-weight model → 开放语言模型 / 开放权重模型 — Ch. 39 distinction between open-weight and open-source models
 - optimal transport → 最优传输 — 最小化分布间搬运代价的耦合与度量理论
 - **order blindness / permutation equivariance** → `顺序盲性` / `置换等变性`。
 - Ornstein–Uhlenbeck process / OU process → Ornstein–Uhlenbeck 过程 / OU 过程 — 均值回复线性随机微分方程过程
@@ -359,8 +363,10 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - preconditioner → 预条件子 — Chapter 35
 - preconditioning (numerical optimization) → 预条件 — 数值优化曲率重缩放；严禁译为“预处理”（数据预处理）
 - **preconditioning / preconditioner** → `预处理` / `预条件子`（全章统一，不用“预处理器”）。
+- prefill → 预填充 — Ch. 39 prompt processing phase of LLM inference
 - prefill (LLM inference) → 预填充 — 并行处理输入提示词元并构建初始 KV 缓存的计算密集阶段
 - prefill–decode disaggregation / PD disaggregation → 预填充–解码分离 — 将预填充与解码部署在不同硬件实例池的服务架构
+- prefix caching → 前缀缓存 — Ch. 39 KV cache block reuse across shared prompt prefixes
 - prefix-free code / prefix code → 无前缀码 / 前缀码 — 任一码字均非另一码字前缀的编码
 - prequential code → 顺序编码 — 用历史数据拟合的模型在线编码下一数据点的描述长度方案
 - **previous-token head / induction head / K-composition / V-composition** → `前词元头` / `归纳头` / `K-组合` / `V-组合`。
@@ -420,6 +426,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Runge–Kutta method → 龙格–库塔法 — 多阶段高阶常微分方程数值积分方法（如四阶 RK4）
 - SARSA → SARSA — 同轨策略时序差分控制算法，专名保留大写英文
 - **scaled dot-product attention** → `缩放点积注意力`。
+- scaling ladder → 扩展阶梯 — Ch. 39 distributed training progression (single GPU → DDP → FSDP2 → 3D/4D)
 - scaling law → 缩放定律 — 统一不用“缩放规律”
 - Schrodinger bridge → 薛定谔桥 — Ch. 38 standard
 - Schur complement → Schur 补 — 分块消元后剩余的子块 $\mathbf{S} = \mathbf{M}_{22} - \mathbf{M}_{21}\mathbf{M}_{11}^{-1}\mathbf{M}_{12}$
@@ -448,8 +455,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - spectral normalization → 谱规范化 — 将权重矩阵除以其最大奇异值以约束利普希茨常数的规范化方法
 - spectral steepest descent → 谱范数最速下降 — 在谱范数（算子诱导范数）约束下求最速下降方向的矩阵优化框架
 - spectral theorem → 谱定理 — 实对称矩阵恒有实特征值与标准正交特征基 $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$
-- speculative decoding → 投机解码 — 草稿模型串行提议、目标模型单次并行验证的无损加速解码（亦称推测解码）
+- speculative decoding → 投机解码 — Ch. 39 draft-and-verify decoding acceleration
 - spike ratio → 尖峰比 — 选择性 SSM 符号窗口峰值贡献与前邻填充词元贡献之比
+- spot / interruptible capacity → 抢占式与可中断算力 — Ch. 39 preemptible cloud GPU instances
 - squashed Gaussian → 压缩高斯 — SAC 中经 $c\tanh$ 映射的有界高斯策略
 - stability ceiling → 稳定上限 — Chapter 35
 - standard error / SE → 标准误 — 样本估计量的标准差 $\sigma/\sqrt{n}$，与样本标准差 $\sigma$ 区分
@@ -480,8 +488,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - temporal-difference learning / TD learning → 时序差分学习 — 结合蒙特卡罗采样与动态规划自举的强化学习方法，保留缩写 TD
 - Thompson sampling → 汤普森采样 — 按参数后验分布采样并执行贪心最优动作的贝叶斯探索策略
 - Tikhonov regularization → Tikhonov 正则化 — 保持人名拉丁字母 + 空格 + 正则化
-- time per output token / TPOT → 每输出词元耗时 — 自回归解码阶段生成相邻词元的平均间隔延迟，保留缩写 TPOT
-- time to first token / TTFT → 首词元延迟 — 从请求到达至返回首个生成词元的端到端耗时，保留缩写 TTFT
+- time per output token / TPOT → 每输出词元时间 — Ch. 39 model serving decode latency metric
+- time to first token / TTFT → 首词元时间 — Ch. 39 model serving prefill latency metric
 - token → 词元 — 衍生词：词元化（tokenize）、词表（vocabulary）
 - tokenizer → 分词器 — 亦称词元分析器
 - Tools for Deep Learning (book part) → 深度学习工具
@@ -494,6 +502,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - trust-region method → 信赖域方法 — Chapter 35
 - Tweedie's formula → Tweedie 公式 — 联系最优去噪器后验均值与加噪密度的分数：$\mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}] = \tilde{\mathbf{x}} + \sigma^2 \nabla \log p_\sigma(\tilde{\mathbf{x}})$
 - typical set → 典型集 — 渐近均分性质下承载几乎全部概率质量的序列集合
+- unified memory → 统一内存 — Ch. 39 shared CPU/GPU memory pool (e.g., Apple Silicon, DGX Spark)
 - union bound → 并集界 — 亦称布尔不等式；严禁机器误译为“联盟”
 - uniquely decodable → 唯一可译 — 任意码字拼接只有唯一解析方式的编码性质
 - unit roundoff → 单位舍入误差 — Chapter 35
