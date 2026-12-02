@@ -36,6 +36,7 @@ languages:
 old_editions:
   - {code: en, name: English (old), url: https://en-v2.d2l.ai, bucket: d2l-en-v2}
   - {code: zh, name: 中文 (第一版), url: https://zh-v1.d2l.ai}
+  - {code: zh, name: 中文 (第二版), url: https://zh-v2.d2l.ai}
 
 # Test languages: never in the menu, never deployed. `xx` is the pseudo-locale
 # (`l10n pseudo xx`: every translated block wrapped in ⟦…⟧); its files are

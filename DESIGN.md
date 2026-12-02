@@ -441,7 +441,8 @@ through the `DATA_HUB` URLs and for the language menu.
   tr, vi), then the old editions. Each build carries a static copy
   as fallback. Adding a language does not require rebuilding the others.
 - Order: current languages, a divider, then old editions ("English (old)" at
-  en-v2.d2l.ai, "中文 (第一版)" at zh-v1.d2l.ai, later others). In each group
+  en-v2.d2l.ai, "中文 (第一版)" at zh-v1.d2l.ai, "中文 (第二版)" at
+  zh-v2.d2l.ai, later others). In each group
   English comes first and the rest are sorted alphabetically by the language
   code every entry shows first ("ar · العربية", "de · Deutsch", …, "zh · 中文")
   **[ruled 2026-11-29; replaces the 2026-11-27 sort by name, which read as
