@@ -35,6 +35,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - actor-critic / Actor–Critic → 演员–评论员 — 策略网络为演员（actor），价值评估网络为评论员（critic）
 - adaptive layer norm zero / adaLN-Zero → 零初始化自适应层规范化 — DiT 条件注入层，保留缩写 adaLN-Zero
 - adaptive overfitting → 自适应过拟合 — 根据先前测试集反馈反复选择模型导致的测试集过拟合
+- adjoint scan → 伴随扫描 — 通过反向时间线性扫描计算扫描梯度的低显存反向传播
 - Advanced (book part) → 进阶篇
 - **Advanced** (Part title) → `进阶篇`（与 `基础篇` 平行）。
 - agentic AI → 智能体式 AI — 前言与正文统一译法，首次出现可括号附英文
@@ -92,6 +93,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - decode (LLM autoregressive generation) → 解码 — 与“预填充”（prefill）配对使用
 - decoupled weight decay → 解耦权重衰减 — AdamW 将权重衰减与自适应梯度缩放分离
 - **decoupled weight decay / decay timescale / equilibrium norm / rotational equilibrium** → `解耦权重衰减` / `衰减时间尺度` / `平衡范数` / `旋转平衡`。
+- delayed recall / selective copying / associative recall → 延迟回忆 / 选择性复制 / 联想回忆 — 第 12 章合成记忆压力测试基准名称
+- delta rule → Delta 法则 — 先读后写的在线梯度下降矩阵记忆更新规则
 - DeltaNet / gated DeltaNet → DeltaNet / 门控 DeltaNet — 基于 Delta 纠错法则的线性注意力架构，专名保留英文
 - denoising diffusion implicit model / DDIM → 去噪扩散隐式模型 — 确定性非马尔可夫扩散采样器，保留缩写 DDIM
 - denoising diffusion probabilistic model / DDPM → 去噪扩散概率模型 — 保留缩写 DDPM
@@ -104,6 +107,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - domain classifier → 域分类器 — 区分源域输入与无标签目标域输入以估计密度比或检测偏移的二元分类器
 - double descent → 双下降现象 — 测试风险随模型容量越过插值阈值再次下降的现象
 - Double DQN → 双重深度 Q 网络 — 解耦动作选择与动作评估以消除最大化偏差，简称 Double DQN
+- doubling schedule / work-efficient scan → 倍增调度 / 工作高效扫描 — 并行结合前缀扫描的 Hillis-Steele 与 Blelloch 两种调度
 - downsampling (spatial / temporal resolution) → 下采样 — 降低空间或时间分辨率；不用“降采样”
 - draft model (speculative decoding) → 草稿模型 — 投机解码中快速提议候选词元的小模型，配对“目标模型”（target model）
 - dropout → 暂退法 — 暂退层 / 暂退概率；每页首次出现注（dropout）
@@ -121,6 +125,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - f-divergence → $f$-散度 — 凸生成函数定义的概率散度族
 - false discovery rate / FDR → 错误发现率 — 多重假设检验中错误拒绝占总拒绝比例的期望，保留缩写 FDR
 - false sharing (CPU cache line) → 伪共享 — 多核缓存行伪共享；严禁直译为“错误共享”
+- fast weights / slow weights → 快权重 / 慢权重 — 前向传播中在线拟合上下文的状态权重与反向传播训练的网络参数
 - feature map → 特征图 — 禁用“特征映射”（留给核方法特征映射）
 - feature map (CNN spatial tensor) → 特征图 — 卷积层空间激活张量；“特征映射”仅用于核方法 $\phi(\mathbf{x})$
 - Fisher divergence → 费希尔散度 — 两个概率分布分数函数之差的均方距离
@@ -161,6 +166,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Itô's lemma / Itô SDE → 伊藤引理 / 伊藤随机微分方程 — 恢复日文汉字“伊藤”
 - Jacobian–vector product / JVP → 雅可比向量积 — 前向模式自动微分基本运算，保留缩写 JVP
 - Karush–Kuhn–Tucker conditions / KKT conditions → KKT 条件 — 约束优化一阶必要条件，首次出现可展开为卡鲁什–库恩–塔克条件
+- keep gate / chrono initialization → 保持门 / 时间初始化 — 第 12 章门控循环偏置初始化术语
 - kernel (convolution) → 卷积核 — 严禁误译为操作系统“内核”
 - kernel (GPU / CUDA / OS) → 内核 — 用于 CUDA 内核、内核启动、内核融合
 - kernel (kernel methods / covariance) → 核函数 — 用于核矩阵、核技巧、高斯过程协方差核
@@ -169,6 +175,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - kernel Inception distance / KID → 核 Inception 距离 — 无偏多项式核 MMD 图像生成评估指标，保留缩写 KID
 - kernel launch → 内核启动 — CPU 向 GPU 提交 CUDA 内核的启动过程；严禁译为“核函数启动”
 - kernelized Stein discrepancy / KSD → 核化 Stein 差异 — 无需归一化常数的再生核希尔伯特空间拟合优度度量
+- key rebinding → 键重绑定 — 同一键被重新赋值为新值的联想记忆覆盖测试
 - KL-regularized reinforcement learning → KL 正则化强化学习 — 在策略目标中惩罚相对参考策略的 KL 散度
 - KV cache → KV 缓存 — 自回归解码缓存历史键值张量，首次出现可注（键值缓存）
 - L-smooth / L-smoothness → $L$-光滑 / $L$-光滑性 — 梯度满足利普希茨连续的优化光滑性条件
@@ -297,9 +304,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - spectral normalization → 谱规范化 — 将权重矩阵除以其最大奇异值以约束利普希茨常数的规范化方法
 - spectral steepest descent → 谱范数最速下降 — 在谱范数（算子诱导范数）约束下求最速下降方向的矩阵优化框架
 - speculative decoding → 投机解码 — 草稿模型串行提议、目标模型单次并行验证的无损加速解码（亦称推测解码）
+- spike ratio → 尖峰比 — 选择性 SSM 符号窗口峰值贡献与前邻填充词元贡献之比
 - standard error / SE → 标准误 — 样本估计量的标准差 $\sigma/\sqrt{n}$，与样本标准差 $\sigma$ 区分
 - **standard parametrization (SP) / Maximal Update Parametrization ($\mu\text{P}$) / coordinate check** → `标准参数化（SP）` / `最大更新参数化（$\mu\text{P}$）` / `坐标校验`。
 - standardization (zero-mean unit-variance) → 标准化 — 减均值除标准差 $(x-\mu)/\sigma$；与神经网络层“规范化”区分
+- state space duality / SSD → 状态空间对偶 — 衰减矩阵状态循环与因果掩码线性注意力之间的等价关系，保留缩写 SSD
 - stationary (stochastic process) → 平稳 — 平稳过程 / 平稳分布；严禁误译为力学“静止”
 - straight-through estimator (quantization surrogate gradient) → 直通估计器 — STE
 - structured preconditioner → 结构化预条件子 — 利用克罗内克积等结构近似曲率矩阵的二阶预条件子（如 K-FAC、Shampoo）
@@ -333,6 +342,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - warmup–stable–decay schedule / WSD → 预热–稳定–衰减调度 — 恒定峰值学习率配合末期快速退火的大模型学习率调度，保留缩写 WSD
 - Wasserstein distance → Wasserstein 距离 — 最优传输度量（如 $1$-Wasserstein 距离、$2$-Wasserstein 距离）
 - weight tying (shared embedding/head weights) → 权重绑定 — shared parameter reference
+- Welch's bound → Welch 界 — $m > d_k$ 个单位键平均平方内积的几何下界
 - WGAN-GP → 带梯度惩罚的 WGAN — 用梯度范数惩罚替代权重裁剪的 Wasserstein GAN，保留缩写 WGAN-GP
 - ZeRO / Zero Redundancy Optimizer → 零冗余优化器 — 按阶段（ZeRO-1/2/3）消除数据并行状态冗余的分布式优化器，保留缩写 ZeRO
 - **zero ablation / mean ablation / activation patching** → `置零消融` / `均值消融` / `激活修补`。
