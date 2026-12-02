@@ -6,15 +6,26 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 
 <!-- l10n:lexicon -->
 - `arithmetic intensity` → `算术强度`
+- `autoregressive model / latent autoregressive model` → `自回归模型 / 隐变量自回归模型`（`rollout` → `推演` / `多步推演`，`Markov condition` → `马尔可夫条件`，`stationarity` → `平稳性`，`time-homogeneous` → `时间齐次`）
+- `backpropagation through time (BPTT) / truncated BPTT` → `通过时间反向传播（BPTT） / 截断通过时间反向传播`
 - `building block` → `构建块`（避免“模块块”重字）
+- `Byte Pair Encoding (BPE)` → `字节对编码（BPE）`（`merge tree` → `合并树`，`merge rank` → `合并秩`，`fertility` → `切分率`，`glitch token` → `故障词元`，`out-of-vocabulary (OOV)` → `未登录词（OOV）`，`prompt injection` → `提示注入`）
 - `compound scaling` → `复合缩放`
 - `depthwise / pointwise / depthwise-separable convolution` → `深度卷积 / 逐点卷积 / 深度可分离卷积`
+- `gradient clipping` → `梯度裁剪`
+- `greedy decoding / beam search / length normalization` → `贪心解码 / 束搜索 / 长度规范化`（`beam width` → `束宽`，`myopia` → `短视`）
+- `hidden state / latent state` → `隐藏状态`（RNN 具体状态）与 `隐状态`（一般隐变量自回归模型）
 - `inverted bottleneck` → `倒置瓶颈`
 - `layer scale` → `层缩放`；`Global Response Normalization (GRN)` → `全局响应规范化（GRN）`
 - `patchify stem` → `分块输入主干`
+- `perplexity / bits per byte (bpb)` → `困惑度 / 每字节比特数（bpb）`（`absolute discounting` → `绝对折扣`，`continuation count` → `延续计数`，`Zipf's law` → `齐普夫定律`）
 - `squeeze-and-excitation (SE)` → `挤压与激励（SE）`
 - `stem–body–head` → `输入主干–主体–分类头`
 - `structural re-parameterization` → `结构重参数化`
+- `teacher forcing / exposure bias` → `教师强制 / 暴露偏差`（`scheduled sampling` → `计划采样`）
+- `temperature scaling / nucleus (top-p) sampling / min-p sampling` → `温度缩放 / 核（top-p）采样 / min-p 采样`（`unreliable tail` → `不可靠尾部`，`neural text degeneration` → `神经文本退化`）
+- `*The Time Machine*` → `《时间机器》`
+- `token / tokenization / tokenizer` → `词元 / 词元化 / 词元化器`（全书统一；子词为 `子词`，预分词为 `预分词`）
 - `training recipe` → `训练方案`（统一全书表述，不用“训练配方”）
 - `warmup` → `预热`；`label smoothing` → `标签平滑`；`stochastic depth` → `随机深度`
 - accuracy (classification metric) → 准确率 — 分类正确比例；禁用裸“精度”（留给浮点精度）
