@@ -41,6 +41,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - **Advanced** (Part title) → `进阶篇`（与 `基础篇` 平行）。
 - agentic AI → 智能体式 AI — 前言与正文统一译法，首次出现可括号附英文
 - aleatoric uncertainty → 偶然不确定性 — 数据本身固有的不可约随机性，与认知不确定性配对
+- algebraic / geometric multiplicity → 代数重数 / 几何重数 — 特征多项式根重数 $a(\lambda)$ 与特征子空间维数 $g(\lambda)$
 - aliasing → 混叠 — 步幅下采样产生的高频信号失真
 - all-gather / All-Gather → 全收集 — 集合通信原语，首次出现可注（All-Gather）
 - all-reduce / All-Reduce → 全归约 — 集合通信原语，环形变体为环形全归约（Ring All-Reduce）
@@ -77,10 +78,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - calm ice / calm lake → 平静冰面 / 平静冰湖 — unified across Chapter 14 (contrasting with 湿滑冰面)
 - Cauchy–Schwarz inequality → 柯西–施瓦茨不等式 — 内积空间基本不等式
 - channel-first / channel-last (tensor layout) → 通道优先 / 通道在后 — 分别指 `(n, c, h, w)`（NCHW）与 `(n, h, w, c)`（NHWC）图像张量布局
+- characteristic polynomial → 特征多项式 — $p(\lambda) = \det(\mathbf{A} - \lambda\mathbf{I})$
 - Chinchilla scaling law / compute-optimal scaling → 计算最优缩放定律 — 固定算力预算下模型规模与训练词元数的最优分配
 - chunked prefill → 分块预填充 — 将长提示拆分为固定词元块与解码请求交错批处理
 - classifier-free guidance / CFG → 无分类器引导（CFG） — 经随机标签丢弃在单网络内以 $\mathbf{u}_\varnothing + \gamma(\mathbf{u}_c - \mathbf{u}_\varnothing)$ 外推
 - co-adaptation → 共适应 — 隐藏单元彼此依赖以修补孤立训练误差的现象，首见注（co-adaptation）
+- column space / null space (kernel) → 列空间 / 零空间（核） — $\operatorname{col}\mathbf{A}$ 与 $\ker\mathbf{A}$
 - compute-bound (Roofline) → 计算受限 — 受算力屋顶限制；严禁译为“计算绑定”
 - concatenate (tensor operation) → 连结 — 沿轴拼接张量；与拓扑“连接”（connection）严格区分
 - concept shift → 概念偏移 — 条件分布 $p(y \mid \mathbf{x})$ 随时间或空间发生变化的分布偏移
@@ -101,6 +104,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - decode (LLM autoregressive generation) → 解码 — 与“预填充”（prefill）配对使用
 - decoupled weight decay → 解耦权重衰减 — AdamW 将权重衰减与自适应梯度缩放分离
 - **decoupled weight decay / decay timescale / equilibrium norm / rotational equilibrium** → `解耦权重衰减` / `衰减时间尺度` / `平衡范数` / `旋转平衡`。
+- defective matrix → 亏损矩阵 — 存在特征值满足 $g(\lambda) < a(\lambda)$ 的不可对角化方阵
 - delayed recall / selective copying / associative recall → 延迟回忆 / 选择性复制 / 联想回忆 — 第 12 章合成记忆压力测试基准名称
 - delta rule → Delta 法则 — 先读后写的在线梯度下降矩阵记忆更新规则
 - DeltaNet / gated DeltaNet → DeltaNet / 门控 DeltaNet — 基于 Delta 纠错法则的线性注意力架构，专名保留英文
@@ -123,7 +127,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - dropout → 暂退法 — 暂退层 / 暂退概率；每页首次出现注（dropout）
 - dual Sobolev norm → 对偶 Sobolev 范数 — 大 $\gamma$ 极限下 $R_1 + R_2$ 诱导的空间低通散度 $\dot H^{-1}(m)$
 - early stopping → 早停 — 依据验证集表现提前终止训练的正则化方法
-- Eckart–Young–Mirsky theorem → Eckart–Young–Mirsky 定理 — 截断奇异值分解最优低秩逼近定理
+- Eckart–Young–Mirsky theorem → Eckart–Young–Mirsky 定理 — 截断 SVD 给出谱范数与 Frobenius 范数下的最优秩 $k$ 近似
 - effective number of parameters → 有效参数量 — $\textrm{df}(\lambda) = \sum_j \mu_j / (\mu_j + \lambda)$
 - effective sample size → 有效样本量 — 重要性权重均匀度 $N_{\textrm{eff}} = 1/\sum_j \bar{w}_j^2$
 - elementwise → 按元素 — 与“按行”（rowwise）、“按列”（columnwise）配对
@@ -213,6 +217,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - loss scaling (fp16 mixed precision) → 损失缩放 — dynamic loss scaling 动态损失缩放
 - low-rank adaptation / LoRA → 低秩适配 — 冻结预训练权重并训练低秩增量矩阵的参数高效微调，保留缩写 LoRA
 - Mamba / selective state space model → Mamba / 选择性状态空间模型 — 参数随输入动态变化的状态空间模型
+- Marchenko–Pastur law / bulk → Marchenko–Pastur 定律 / 谱体 — 纯噪声样本协方差特征值的渐近分布区间 $[(1-\sqrt{c})^2, (1+\sqrt{c})^2]$
 - Markov decision process / MDP → 马尔可夫决策过程 — 保留缩写 MDP
 - master weights (mixed precision) → 主权重 — fp32 copy in mixed-precision training
 - Mathematics for Deep Learning (book part) → 深度学习数学基础
@@ -233,6 +238,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - model predictive control / MPC → 模型预测控制 — 滚动时域在线规划与首步执行控制方法，保留缩写 MPC
 - modelability → 可建模性 — 自编码器潜在分布易于被扩散模型学习的程度（与码率、失真构成三元权衡）
 - Monte Carlo → 蒙特卡洛 — unified modern PRC Chinese spelling across Chapter 14
+- Moore–Penrose pseudoinverse → Moore–Penrose 伪逆 — $\mathbf{A}^{+} = \mathbf{V}\boldsymbol{\Sigma}^{+}\mathbf{U}^\top$，给出最小范数最小二乘解
 - **multi-head attention / grouped-query attention (GQA) / multi-query attention (MQA)** → `多头注意力` / `分组查询注意力（GQA）` / `多查询注意力（MQA）`。
 - multi-head latent attention / MLA → 多头潜在注意力 — 低秩联合压缩键值缓存的注意力机制，保留缩写 MLA
 - multi-query attention / MQA → 多查询注意力 — 所有查询头共享单一键值头的注意力变体，保留缩写 MQA
@@ -243,6 +249,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - **noise ball / excess loss / interpolating regime** → `噪声球` / `超额损失` / `插值区间`。
 - non-leaking augmentation → 无泄漏增强 — 在评判器梯度路径内对真伪图像同时施加的可逆增强（ADA / DiffAugment）
 - non-saturating loss → 非饱和损失 — $-\mathbb{E}[\log\sigma(D(G(z)))]$，在 $D(x') \ll 0$ 时保持近单位梯度权重
+- normal equations → 正规方程 — 最小二乘正交条件 $\mathbf{A}^\top\mathbf{A}\hat{\mathbf{x}} = \mathbf{A}^\top\mathbf{y}$
 - normalization (neural network layer) → 规范化 — 本书统一用批量规范化 / 层规范化 / 组规范化 / 谱规范化；§7.3 首见注“亦称归一化”
 - normalizing flow → 归一化流 — 基于可逆变换与雅可比行列式的精确似然生成模型
 - off-policy → 异轨策略 — 行为策略与目标策略不同；严禁译为“离线策略”（避免与离线强化学习冲突）
@@ -253,6 +260,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - optimal transport → 最优传输 — 最小化分布间搬运代价的耦合与度量理论
 - **order blindness / permutation equivariance** → `顺序盲性` / `置换等变性`。
 - Ornstein–Uhlenbeck process / OU process → Ornstein–Uhlenbeck 过程 / OU 过程 — 均值回复线性随机微分方程过程
+- orthogonal projection → 正交投影 — 残差与目标直线或子空间正交的最近点投影
+- orthonormal basis → 标准正交基 — 两两正交且为单位长度的基向量组
 - overhead-bound (Roofline) → 开销受限 — 受 Python 调度或 CUDA 内核启动延迟限制
 - PagedAttention → PagedAttention — 以虚拟内存分页管理非连续 KV 缓存块的注意力机制，专名保留英文
 - parallel associative scan / parallel prefix scan → 并行结合扫描 — 利用结合律在 $\mathcal{O}(\log T)$ 并行深度内求线性递推前缀和
@@ -267,8 +276,10 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - pessimism → 悲观主义 — 离线强化学习中按数据稀薄程度惩罚不确定估值（LCB / CQL）
 - pinned memory → 锁页内存 — Chapter 13; page-locked host memory for DMA transfers.
 - Pinsker's inequality → Pinsker 不等式 — 用 KL 散度给出全变分距离上界的不等式
+- polar decomposition / polar factor → 极分解 / 极因子 — $\mathbf{A} = \mathbf{Q}\mathbf{P}$ 中的正交因子 $\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$
 - Polyak averaging → Polyak 平均 — 目标网络指数滑动平均 $w^- \leftarrow \nu w + (1-\nu)w^-$
 - pooling → 汇聚 — 本书统一用汇聚层 / 最大汇聚 / 平均汇聚 / 注意力汇聚；§6.5 首见注“亦称池化”
+- positive definite / positive semidefinite → 正定 / 半正定 — $\mathbf{A}\succ 0$ 与 $\mathbf{A}\succeq 0$
 - Post-Norm → 后置规范化 — 残差相加之后施加层规范化，保留英文对照 Post-Norm
 - post-training → 后训练 — 预训练之后的指令微调、偏好对齐与强化学习阶段统称
 - potential-based shaping → 基于势能的塑形 — 叠加 $\gamma\Phi(s')-\Phi(s)$ 的奖励塑形
@@ -293,6 +304,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - quasi-Newton method → 拟牛顿法 — 仅利用一阶梯度差迭代逼近逆海森矩阵的二阶优化方法（如 BFGS、L-BFGS）
 - Rademacher complexity → Rademacher 复杂度 — 度量假设类拟合随机正负号能力的泛化容量指标
 - random shooting → 随机打靶 — MPC 中采样多条候选动作序列并在世界模型内推演择优
+- rank–nullity theorem → 秩–零度定理 — $\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$
+- Rayleigh quotient → Rayleigh 商 — $R(\mathbf{x}) = \mathbf{x}^\top\mathbf{A}\mathbf{x} / (\mathbf{x}^\top\mathbf{x})$
 - realness logit → 真实度 logit — 判别器/评判器输出的无约束标量打分 $D(x)$
 - recall (classification metric) → 召回率 — 真正例率 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$；定义处可注“亦称查全率”
 - receptive field / effective receptive field → 感受野 / 有效感受野 — 区分理论感受野与有效感受野
@@ -328,12 +341,14 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - SARSA → SARSA — 同轨策略时序差分控制算法，专名保留大写英文
 - **scaled dot-product attention** → `缩放点积注意力`。
 - scaling law → 缩放定律 — 统一不用“缩放规律”
+- Schur complement → Schur 补 — 分块消元后剩余的子块 $\mathbf{S} = \mathbf{M}_{22} - \mathbf{M}_{21}\mathbf{M}_{11}^{-1}\mathbf{M}_{12}$
 - score / score function → 分数 / 分数函数 — 对数密度的梯度 $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$
 - score function (diffusion density gradient) → 分数函数 — 对数数据密度关于样本的梯度 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$
 - score function (likelihood parameter gradient) → 计分函数 — 对数似然关于模型参数的梯度 $\nabla_\theta \log p_\theta(\mathbf{x})$
 - sharding (distributed training state) → 分片 — 分布式状态切分（ZeRO/FSDP）；与张量下标“切片”（slicing）严格区分
 - **sharpness / progressive sharpening / edge of stability** → `锐度` / `渐进锐化` / `稳定性边缘`。
 - shatter → 打散 — 假设类在 $m$ 个点上能实现全部 $2^m$ 种二元标注
+- shear / shear matrix → 错切 / 错切矩阵 — 保持一轴不变并将平行线按高度滑动的线性映射 $\mathbf{T}$
 - shrinkage factor → 收缩因子 — 岭回归沿特征向量方向的系数 $\mu_j / (\mu_j + \lambda)$
 - skip-gram → 跳元模型 — 每页首次出现注（skip-gram）
 - Slater's condition → Slater 条件 — 存在严格可行内点以保证凸优化强对偶成立的约束规范条件
@@ -341,9 +356,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - sliding-window attention / SWA → 滑动窗口注意力 — 每个词元仅关注固定局部窗口内前序词元的稀疏注意力，保留缩写 SWA
 - soft actor–critic / SAC → 柔性演员–评论员 — 最大熵异轨策略演员–评论员算法，保留缩写 SAC
 - soft-thresholding → 软阈值化 — $\ell_1$ 范数的近端算子更新步
+- span → 张成 — 向量组所有线性组合构成的集合
 - **spectral norm / orthogonalized gradient / Newton–Schulz iteration** → `谱范数` / `正交化梯度` / `牛顿–舒尔茨迭代`。
 - spectral normalization → 谱规范化 — 将权重矩阵除以其最大奇异值以约束利普希茨常数的规范化方法
 - spectral steepest descent → 谱范数最速下降 — 在谱范数（算子诱导范数）约束下求最速下降方向的矩阵优化框架
+- spectral theorem → 谱定理 — 实对称矩阵恒有实特征值与标准正交特征基 $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$
 - speculative decoding → 投机解码 — 草稿模型串行提议、目标模型单次并行验证的无损加速解码（亦称推测解码）
 - spike ratio → 尖峰比 — 选择性 SSM 符号窗口峰值贡献与前邻填充词元贡献之比
 - squashed Gaussian → 压缩高斯 — SAC 中经 $c\tanh$ 映射的有界高斯策略
@@ -398,6 +415,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Welch's bound → Welch 界 — $m > d_k$ 个单位键平均平方内积的几何下界
 - WGAN-GP → 带梯度惩罚的 WGAN — 用梯度范数惩罚替代权重裁剪的 Wasserstein GAN，保留缩写 WGAN-GP
 - witness function → 见证函数 — MMD 在 RKHS 单位球上的最优检验函数
+- Woodbury identity / Sherman–Morrison formula → Woodbury 恒等式 / Sherman–Morrison 公式 — 矩阵经低秩或秩 1 改动后的逆更新公式
 - ZeRO / Zero Redundancy Optimizer → 零冗余优化器 — 按阶段（ZeRO-1/2/3）消除数据并行状态冗余的分布式优化器，保留缩写 ZeRO
 - **zero ablation / mean ablation / activation patching** → `置零消融` / `均值消融` / `激活修补`。
 - zero-centered gradient penalty → 零中心梯度惩罚 — $R_1$ 与 $R_2$，惩罚输入梯度平方范数并在 $q = p$ 处为零
