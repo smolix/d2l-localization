@@ -45,6 +45,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - confusion matrix → 혼동 행렬 — q x q contingency table of true vs. predicted classes (TP/FP/FN/TN)
 - consistency model, meanflow, & flow-map distillation → 일관성 모델, MeanFlow 및 플로 맵 증류 — 17.8.2 Flow Maps; abbr: CM, MeanFlow, DMD
 - continuous batching & chunked prefill → 연속 배칭과 청크 프리필 — 30.2 Continuous Batching and Chunked Prefill; 39.7 Model Serving
+- contrast detector (MLP hidden weights) → 대비 패턴 / 대비 검출기 — adjacent excitatory/inhibitory regions in W^{(1)} replacing whole-garment templates
 - covariate shift, label shift, & concept shift → 공변량 이동, 레이블 이동 및 개념 이동 — shifts in p(x) alone, p(y) alone, or conditional p(y | x)
 - credit assignment (reinforcement learning) → 신뢰 할당 — 신용 할당 accepted
 - critic (actor-critic RL) → 크리틱 — 액터–크리틱 (Actor–Critic) 가치 신경망
@@ -84,6 +85,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - exponential family & log-partition function → 지수족과 로그 분배 함수 — 36.4.3 The Log-Partition Function
 - f-divergence & pinsker's inequality → $f$-발산과 Pinsker 부등식 — 37.3 f-Divergences
 - false sharing (CPU cache line) → 거짓 공유 — 의사 공유 accepted
+- fan-in, fan-out, Xavier initialization, & He initialization → 팬인, 팬아웃, Xavier 초기화 및 He 초기화 — n_in, n_out, Glorot 2/(n_in + n_out) vs. Kaiming 2/n_in variance scaling
 - feature → 특성 — 입력 특성, 특성 벡터, 특성 공학 (특징 accepted in CV)
 - feature map (CNN spatial tensor) → 특성 맵 — gloss (feature map, 특징 맵) once in §6.2; reserve 특성 사상 for RKHS kernel map phi(x)
 - fine-tuning → 미세 조정 — 파인튜닝 accepted
@@ -92,6 +94,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - fokker–planck equation & benamou–brenier theorem → 포커–플랑크 방정식과 Benamou–Brenier 정리 — 38.5 & 38.7
 - forward propagation / forward pass → 순전파 — never 역전파 (fixes ko.d2l.ai §3.14.4 inversion)
 - fréchet inception distance & kernel inception distance → Fréchet Inception 거리와 커널 Inception 거리 — 17.4.3.1; abbr: FID, KID
+- Gaussian error linear unit & SiLU → 가우스 오차 선형 유닛과 SiLU — smooth rectifiers z Phi(z) and z sigma(z); abbr: GELU, SiLU
 - Gaussian process (GP) → 가우스 과정 — ko/style.md §5 Tier-1 mathematical eponym (가우시안 프로세스 accepted)
 - generalized advantage estimation → 일반화 어드밴티지 추정 — 15.1 Actor-Critic Methods; abbr: GAE
 - goodput (training / serving systems) → 유효 처리량 — gloss (goodput) on first use; 굿풋 accepted
@@ -106,6 +109,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - homoscedastic → 등분산 — constant conditional noise variance sigma^2 across inputs
 - Huber loss & pinball loss → 후버 손실과 핀볼 손실 — robust quadratic-linear splice and quantile regression loss
 - hyperparameter → 하이퍼파라미터 — 초매개변수 accepted
+- implicit bias (minimum-norm interpolator & maximum-margin separator) → 암묵적 편향 (최소 노름 보간기와 최대 마진 분리기) — unregularized GD geometry under squared vs. logistic loss
 - importance weight, density ratio, & effective sample size → 중요도 가중치, 밀도비 및 유효 표본 크기 — beta(x) = p_T(x)/p_S(x) reweighting and n_eff = (sum beta_i)^2 / sum beta_i^2
 - imputation & missingness indicator → 대체와 결측 지시자 — filling NaNs (평균 대체, 중앙값 대체) plus binary 0/1 missingness column
 - in-context learning & chain-of-thought → 문맥 내 학습과 사고의 사슬 — Ch. 18 & Ch. 26; abbr: ICL, CoT
@@ -114,6 +118,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - inductive bias → 귀납적 편향 — architectural assumption
 - inference → 추론 — model serving inference, Bayesian inference, and natural language inference (자연어 추론)
 - integral probability metric & maximum mean discrepancy → 적분 확률 거리와 최대 평균 불일치 — 37.4 Test Functions and Transport; abbr: IPM, MMD
+- inverted dropout & co-adaptation → 역스케일 드롭아웃과 공적응 — training-time 1/(1 - p) rescaling and fragile multi-unit conspiracies; 몬테카를로 드롭아웃 at test time
 - itô sde, itô's lemma, ornstein–uhlenbeck process, & euler–maruyama → 이토 확률미분방정식, 이토 보조정리, Ornstein–Uhlenbeck 과정 및 오일러–마루야마 기법 — 38.4; abbr: SDE, OU
 - jacobian–vector product & vector–jacobian product → 야코비–벡터 곱과 벡터–야코비 곱 — 34.5 Automatic Differentiation; abbr: JVP, VJP
 - joint probability & joint distribution → 결합 확률과 결합 분포 — never 교차 확률 (ko.d2l.ai §2.6 bug) or 관절 확률 (AWS-MT bug)
@@ -136,6 +141,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - likelihood → 가능도 — KMS/KSS standard; gloss (likelihood, 우도) once at definition; distinguish 최대 가능도 추정량 (estimator) from 추정 (estimation)
 - linear attention → 선형 어텐션 — 10.6.2 Linear Attention
 - linear–quadratic regulator & model predictive control → 선형 이차 조절기와 모델 예측 제어 — 14.6; abbr: LQR, iLQR, MPC
+- log-RMSE, target leakage, & target encoding → 로그 RMSE, 타깃 누수 및 타깃 인코딩 — relative log-price error, post-outcome feature leakage, and out-of-fold category-mean encoding
 - log-sum-exp & softplus → log-sum-exp 함수와 소프트플러스 — smooth convex upper bounds log sum_k exp(o_k) and log(1 + exp(x))
 - logit → 로짓 — unnormalized pre-softmax score
 - low-rank adaptation → 저랭크 적응 — Ch. 24 Fine-Tuning; abbr: LoRA, QLoRA
@@ -150,6 +156,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - mixed-precision training → 혼합 정밀도 훈련 — 13.4.2 Mixed Precision; abbr: bf16, fp16, fp8, tf32
 - mixture of experts, router, active parameters, & load-balancing loss → 전문가 혼합, 라우터, 활성 매개변수 및 부하 분산 손실 — 11.7; abbr: MoE
 - multi-head latent attention → 멀티헤드 잠재 어텐션 — 11.3.3.2 Low-Rank Key–Value Projections; abbr: MLA
+- multilayer perceptron & exclusive-OR → 다층 퍼셉트론과 배타적 논리합 — stacked affine + nonlinear hidden layers overcoming linear monotonicity/XOR limits; abbr: MLP, XOR
 - muon → Muon — 9.6 Muon optimizer; keep Latin script
 - negative sampling → 네거티브 샘플링 — never 음수 샘플링 (AWS-MT bug)
 - newton–schulz iteration → Newton–Schulz 반복 — 9.6.2 Orthogonalization by Newton–Schulz
@@ -174,11 +181,13 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - parameter (learnable model weight/bias) → 매개변수 — 파라미터 and statistical 모수 accepted
 - partial observability → 부분 관측성 — POMDP setting where observations hide part of true state
 - partition function → 분배 함수 — normalizing constant Z(theta)
+- patience & grokking → 인내심과 그로킹 — consecutive non-improving epochs before early stopping vs. delayed sudden generalization under weight decay
 - performative prediction & feedback loop → 수행적 예측과 피드백 루프 — deployment predictions reshaping future data distributions
 - perplexity → 혼란도 — gloss (perplexity, 퍼플렉시티) on first use; never 당혹감
 - pooling → 풀링 — 풀링 층, 최대 풀링, 평균 풀링, 전역 평균 풀링, 어텐션 풀링
 - post-training → 사후 학습 — 포스트 트레이닝 / 사후 훈련 accepted; 학습 후 양자화 for PTQ
 - power iteration → 거듭제곱 반복 — repeated multiplication A^k x aligning with dominant eigenvector
+- pre-activation & activation → 사전 활성화값과 활성화값 — Z = XW + b before phi vs. H = phi(Z) after phi (never 활성홧값)
 - pre-norm and post-norm → 사전 정규화와 사후 정규화 — 11.1.2.1 Pre-Norm vs. Post-Norm; abbr: Pre-Norm, Post-Norm
 - precision (classification metric) → 정밀도 — paired with 재현율 (recall) and 정확도 (accuracy)
 - preconditioner → 선조건자 — never 전처리기
@@ -195,9 +204,11 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - qk circuit and ov circuit → QK 회로와 OV 회로 — 10.7.1.1 QK and OV Circuits; abbr: QK, OV
 - quasi-newton methods & trust-region methods → 준뉴턴법과 신뢰 영역 기법 — 35.2 Curvature Methods; abbr: BFGS, L-BFGS
 - rademacher complexity & vc dimension → Rademacher 복잡도와 VC 차원 — 36.10.2; abbr: VC
+- random-label memorization & interpolation threshold → 무작위 레이블 암기와 보간 임계점 — fitting corrupted labels to zero training error and the ill-conditioned cliff at h = n
 - rank (matrix) → 랭크 — 저랭크 근사, 저랭크 적응; gloss 계수(rank) at Ch. 33 definition so it never collides with polynomial 계수 (coefficient)
 - recall (classification metric) → 재현율 — 민감도 (sensitivity) accepted at definition
 - rectified flow & reflow → 정류 흐름과 리플로 — 17.8.1.2 Reflow & §38.7.2; gloss (Rectified Flow)
+- rectified linear unit, dead ReLU, & leaky ReLU → 정류 선형 유닛, 죽은 ReLU 및 Leaky ReLU — max(z, 0), permanently zeroed unit (z < 0 everywhere), and max(z, alpha z); abbr: ReLU
 - regularization → 정칙화 — KMS & TERMINOLOGY.md standard; gloss (regularization, 규제) once in §2.7; never 정규화!
 - reinforce & variance-reduction baseline → REINFORCE 알고리즘과 분산 감소 베이스라인 — 14.7–14.8; abbr: REINFORCE
 - relativistic pairing gan → 상대론적 페어링 생성적 적대 신경망 — 16.3.1.1; abbr: RpGAN, R3GAN
@@ -205,6 +216,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - residual stream → 잔차 스트림 — 10.7.1 Circuits and the Residual Stream
 - retrieval-augmented generation → 검색 증강 생성 — Ch. 19 & Ch. 27; abbr: RAG
 - return (reinforcement learning) → 수익 — 할인 누적 수익, 몬테카를로 수익; distinct from Python 반환값
+- reverse topological order & Hadamard product → 역위상 순서와 아다마르 곱 — DAG traversal order in backpropagation and elementwise gating G odot phi'(Z)
 - ridge point (Roofline) → 리지 포인트 — I* = P / beta; 전환점 accepted
 - ridge regression → 리지 회귀 — NIKL standard loanword; 릿지 회귀 / 능선 회귀 accepted
 - ring all-reduce, reduce-scatter, all-gather, & all-to-all → 링 올리듀스, 리듀스-스캐터, 올개더 및 올투올 통신 — 13.7.1; abbr: NCCL
@@ -235,6 +247,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - surprisal → 자기 정보량 — -log p(x); gloss (surprisal, 놀람도) on first use
 - surrogate loss → 대리 손실 — smooth proxy objective replacing discontinuous 0-1 error
 - swiglu → SwiGLU — 11.1.3 The Feed-Forward Network: From GELU to SwiGLU; keep Latin script
+- symmetry breaking & permutation symmetry → 대칭 깨기와 순열 대칭 — independent random weight draws preventing identical hidden-unit updates
 - synthetic data → 합성 데이터 — artificial benchmark data generated from known ground-truth parameters
 - temperature scaling → 온도 스케일링 — post-hoc calibration fitting scalar T > 0 on held-out cross-entropy
 - temporal-difference learning, sarsa, & q-learning → 시간차 학습, SARSA 및 Q-러닝 — 14.3 Temporal-Difference Learning; abbr: TD, SARSA
@@ -244,7 +257,9 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - translation invariance → 평행이동 불변성 — never 번역 불변성 (AWS-MT bug)
 - trust region policy optimization & proximal policy optimization → 신뢰 영역 정책 최적화와 근접 정책 최적화 — 15.2; abbr: TRPO, PPO
 - union bound → 합사건 상한 — Boole's inequality (유니언 바운드 accepted); never 합계 상한
+- universal approximation theorem & space folding → 보편 근사 정리와 공간 접기 — 1-hidden-layer density on compact sets vs. exponential 2^m linear pieces across depth via hinges/knots
 - upper confidence bound & thompson sampling → 신뢰 상한과 톰슨 샘플링 — 14.4.2; abbr: UCB
+- vanishing gradients & exploding gradients → 그레이디언트 소실과 그레이디언트 폭주 — exponential decay or blow-up of layer-product moments (h tau^2 E[phi'(z)^2])^t
 - vp / ve gaussian paths & log-snr → 분산 보존/분산 폭발 가우스 경로와 로그 신호 대 잡음비 — 17.2.1.1; abbr: VP, VE, log-SNR
 - wake word → 호출어 — spoken trigger phrase ('Hey Siri', 'Alexa')
 - warmup–stable–decay schedule → 웜업–안정–감쇠 스케줄 — 9.7 Schedules; abbr: WSD
