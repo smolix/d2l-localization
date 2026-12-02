@@ -1,6 +1,20 @@
 # UI strings and settings for 中文 (zh): the D2L_LOCALE_FILE of `l10n build zh`.
-# Matches the exact flat-key schema of `d2l-neu/i18n/en.yml` and `ja/strings.yml`.
-# Validate against d2l-neu via: python3 tools/i18n.py check zh/strings.yml
+# Generated from d2l-neu i18n/en.yml by `l10n strings zh`; edit the values. Keys marked "# TODO translate" still hold the English text.
+
+# UI string catalog of the book: every piece of text the build emits outside
+# the chapter sources (navbar, injected HTML/JS, slide index and templates,
+# PDF front matter, notebook downloads), plus the per-language settings.
+#
+# Read by tools/i18n.py. A localized build sets
+#   D2L_LANG=<code>            ISO 639-1 code of the language (default: en)
+#   D2L_LOCALE_FILE=<path>     YAML file with the same schema; its keys override
+#                              these key by key, a missing key stays English
+# (docs/build-guide.md §4.14). Keys are flat and dotted; a locale file may also
+# nest them (`nav: {slides: スライド}` is `nav.slides`). `{name}` marks a value
+# the emitter fills in; keep every placeholder a key has here. A key ending in
+# `.one` / `.other` is a count (`.one` for n = 1).
+#
+# `python3 tools/i18n.py check FILE` validates a locale file against this one.
 
 # ── Language settings (not strings) ─────────────────────────────────────────
 code: "zh"
@@ -11,51 +25,42 @@ site.languages_url: "https://d2l-data.smola.org/site/languages.json"
 forum.mode: "own"
 forum.category: 16
 forum.url: "https://discuss.d2l.ai"
-# HTML fonts: CSS font-family stacks.
+# HTML fonts: CSS font-family stacks. A locale that changes one gets a style
+# override; fonts.html.google lists extra Google Fonts css2 families to load
+# (e.g. "Noto Sans JP:wght@400;500;700").
 fonts.html.sans: "'Source Sans 3', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
 fonts.html.mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Noto Sans Mono CJK SC', monospace"
 fonts.html.google: ["Noto Sans SC:wght@400;500;700"]
-# PDF fonts (XeLaTeX + xeCJK).
+# PDF fonts (XeLaTeX). The English ones ship in static/fonts/; any other name
+# must be installed on the build host (fc-list). fonts.pdf.cjk (and _sans,
+# _mono) load xeCJK with that font for CJK text in the PDFs and Beamer decks.
 fonts.pdf.main: "SourceSerif4"
 fonts.pdf.sans: "SourceSans3"
 fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: "Noto Serif CJK SC"
 fonts.pdf.cjk_sans: "Noto Sans CJK SC"
 fonts.pdf.cjk_mono: "Noto Sans Mono CJK SC"
+# Arabic-script fonts (system fonts, fc-list): set for a right-to-left locale
+# (ar, fa, ur); its PDFs and Beamer decks then build with LuaLaTeX and babel
+# (tools/rtl.py). fonts.pdf.arabic sets the body text, fonts.pdf.arabic_sans
+# headings, decks and code comments; either one alone serves for both.
 fonts.pdf.arabic: null
 fonts.pdf.arabic_sans: null
-# Render *…* emphasis as bold across HTML, PDFs, and Beamer (Chinese fonts have no true italic).
+# How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
+# italic, or bold for scripts whose fonts have no italic (Japanese).
 fonts.emphasis: "bold"
-# Keep pdf.lang null so XeLaTeX uses xeCJK spacing/linebreak rules directly without babel conflicts.
+# Pandoc/Quarto `lang` for the PDFs (babel hyphenation and LaTeX names).
+# null: not set. Set it only for languages whose babel module works with
+# XeLaTeX (de, fr, es, pt, ...).
 pdf.lang: null
-
-# Explicit Quarto crossref & callout overrides so upgrades never alter Chinese prefixes:
-quarto.crossref-fig-title: "图"
-quarto.crossref-tbl-title: "表"
-quarto.crossref-fig-prefix: "图"
-quarto.crossref-tbl-prefix: "表"
-quarto.crossref-eq-prefix: "式"
-quarto.crossref-apx-prefix: "附录"
-quarto.crossref-thm-title: "定理"
-quarto.crossref-lem-title: "引理"
-quarto.crossref-cor-title: "推论"
-quarto.crossref-prp-title: "命题"
-quarto.crossref-def-title: "定义"
-quarto.crossref-exm-title: "例"
-quarto.crossref-exr-title: "练习"
-quarto.environment-proof-title: "证明"
-quarto.environment-remark-title: "注"
-quarto.section-title-references: "参考文献"
-quarto.toc-title-document: "目录"
-quarto.toc-title-website: "本页目录"
-quarto.callout-tip-title: "技巧"
-quarto.callout-note-title: "注记"
-quarto.callout-warning-title: "警告"
-quarto.callout-important-title: "重要"
-quarto.callout-caution-title: "注意"
+# Overrides of Quarto's own language strings (keys of Quarto's
+# share/language/_language.yml), e.g. quarto.crossref-ch-prefix: 第
+# English needs none.
 
 # ── Book ─────────────────────────────────────────────────────────────────────
 book.title: "动手学深度学习"
+# Headings and link texts the build finds in the chapter sources. A translated
+# source may use the English text or this one.
 book.exercises_heading: "练习"
 book.discussions_link: "讨论"
 
@@ -132,8 +137,10 @@ deck.fullscreen_mobile_title: "切换移动设备 / iPad / 投影仪全屏显示
 deck.fullscreen_mobile_aria: "切换全屏显示"
 deck.presenter_title: "在新窗口打开演讲者视图（快捷键：S）"
 deck.presenter_aria: "演讲者视图"
+# The tags on code cells and their outputs (web decks).
 slides.code_label: "代码"
 slides.output_label: "输出"
+# PowerPoint / Beamer: cover line, footer, LaTeX-bundle README.
 slides.cover: "{book}  ·  {sec}"
 slides.footer: "{sec} {title}  ·  {host}"
 slides.beamer_readme: |2
@@ -177,10 +184,12 @@ slides_index.part_fallback: "该分篇暂无 {fw} 版幻灯片，已为您切换
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "{fw} 版"
 pdf.blurb: "融合可执行代码、数学推导与社区讨论的交互式深度学习教材。"
+# The bibliography's title in the PDFs and the HTML book (references.qmd).
 pdf.references: "参考文献"
 pdf.chapter: "章"
 pdf.section: "§"
 pdf.online_appendix: "在线附录《{title}》"
+# The back of the cover; {book} comes in italics.
 pdf.version: "{book}（{date} 版）。"
 
 # ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
@@ -223,14 +232,12 @@ notebooks.cpu_note_pytorch: |2+
 
 
 
+
 notebooks.cpu_note_mxnet: |2+
   在搭载 Apple Silicon 芯片的 Mac 上，请改用 `pylock.cpu-macos.toml` 替代 `pylock.cpu.toml`。
 
-# ── Localization-side strings (tools/l10n/scope.py, landing.py & xref.py) ────
-l10n.english_marker: "（英文版）"
-l10n.chapter_not_translated: "本章尚未翻译，可阅读英文原版："
-l10n.part_not_translated: "本分篇尚未翻译，各章可阅读英文原版："
-
+# Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
+# the placeholder pages of chapters outside the translation scope and the "(English)" marker.
 l10n.landing.cover: "《动手学深度学习》（第 2 版）封面"
 l10n.landing.basics_cover: "《基础篇》PDF 封面"
 l10n.landing.advanced_cover: "《进阶篇》PDF 封面"
@@ -244,7 +251,6 @@ l10n.landing.colab: "在 Colab 中打开"
 l10n.landing.copied: "已复制"
 l10n.landing.confirmed: "全球 {countries} 个国家和地区的 {n} 所高校在课程主页中采用本书："
 l10n.landing.directory: "全部 {n} 所高校（按国家/地区排列）"
-
 l10n.landing.country.DZ: "阿尔及利亚"
 l10n.landing.country.AR: "阿根廷"
 l10n.landing.country.AU: "澳大利亚"
@@ -315,7 +321,42 @@ l10n.landing.country.GB: "英国"
 l10n.landing.country.US: "美国"
 l10n.landing.country.VN: "越南"
 l10n.landing.country.ZW: "津巴布韦"
+l10n.english_marker: "（英文版）"
+l10n.chapter_not_translated: "本章尚未翻译，可阅读英文原版："
+l10n.part_not_translated: "本分篇尚未翻译，各章可阅读英文原版："
 
-# Section & chapter crossref templates (tools/l10n/xref.py):
+# Quarto language overrides (keys of Quarto share/language/_language.yml)
+quarto.crossref-fig-title: "图"
+quarto.crossref-tbl-title: "表"
+quarto.crossref-fig-prefix: "图"
+quarto.crossref-tbl-prefix: "表"
+quarto.crossref-eq-prefix: "式"
+quarto.crossref-apx-prefix: "附录"
+quarto.crossref-thm-title: "定理"
+quarto.crossref-lem-title: "引理"
+quarto.crossref-cor-title: "推论"
+quarto.crossref-prp-title: "命题"
+quarto.crossref-def-title: "定义"
+quarto.crossref-exm-title: "例"
+quarto.crossref-exr-title: "练习"
+quarto.environment-proof-title: "证明"
+quarto.environment-remark-title: "注"
+quarto.section-title-references: "参考文献"
+quarto.toc-title-document: "目录"
+quarto.toc-title-website: "本页目录"
+quarto.callout-tip-title: "技巧"
+quarto.callout-note-title: "注记"
+quarto.callout-warning-title: "警告"
+quarto.callout-important-title: "重要"
+quarto.callout-caution-title: "注意"
+
+# Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
+# writes word + number ("Section 2.1.3"); a language that puts the word after or
+# around the number sets templates, {n} the number, a space a no-break space:
+#   ja  xref.sec: "{n} 節"    xref.ch: "第 {n} 章"
+#   zh  xref.sec: "{n} 节"    xref.ch: "第 {n} 章"
+#   ko  xref.sec: "{n}절"     xref.ch: "{n}장"
+# Unset: Quarto's form. Applied to the HTML book, search, the PDFs and the
+# links to English chapters; slides keep their "§9.3".
 xref.sec: "{n} 节"
 xref.ch: "第 {n} 章"

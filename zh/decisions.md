@@ -5,22 +5,69 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 ## Lexicon
 
 <!-- l10n:lexicon -->
+- `arithmetic intensity` → `算术强度`
+- `autoregressive model / latent autoregressive model` → `自回归模型 / 隐变量自回归模型`（`rollout` → `推演` / `多步推演`，`Markov condition` → `马尔可夫条件`，`stationarity` → `平稳性`，`time-homogeneous` → `时间齐次`）
+- `backpropagation through time (BPTT) / truncated BPTT` → `通过时间反向传播（BPTT） / 截断通过时间反向传播`
+- `building block` → `构建块`（避免“模块块”重字）
+- `Byte Pair Encoding (BPE)` → `字节对编码（BPE）`（`merge tree` → `合并树`，`merge rank` → `合并秩`，`fertility` → `切分率`，`glitch token` → `故障词元`，`out-of-vocabulary (OOV)` → `未登录词（OOV）`，`prompt injection` → `提示注入`）
+- `compound scaling` → `复合缩放`
+- `depthwise / pointwise / depthwise-separable convolution` → `深度卷积 / 逐点卷积 / 深度可分离卷积`
+- `gradient clipping` → `梯度裁剪`
+- `greedy decoding / beam search / length normalization` → `贪心解码 / 束搜索 / 长度规范化`（`beam width` → `束宽`，`myopia` → `短视`）
+- `hidden state / latent state` → `隐藏状态`（RNN 具体状态）与 `隐状态`（一般隐变量自回归模型）
+- `inverted bottleneck` → `倒置瓶颈`
+- `layer scale` → `层缩放`；`Global Response Normalization (GRN)` → `全局响应规范化（GRN）`
+- `patchify stem` → `分块输入主干`
+- `perplexity / bits per byte (bpb)` → `困惑度 / 每字节比特数（bpb）`（`absolute discounting` → `绝对折扣`，`continuation count` → `延续计数`，`Zipf's law` → `齐普夫定律`）
+- `squeeze-and-excitation (SE)` → `挤压与激励（SE）`
+- `stem–body–head` → `输入主干–主体–分类头`
+- `structural re-parameterization` → `结构重参数化`
+- `teacher forcing / exposure bias` → `教师强制 / 暴露偏差`（`scheduled sampling` → `计划采样`）
+- `temperature scaling / nucleus (top-p) sampling / min-p sampling` → `温度缩放 / 核（top-p）采样 / min-p 采样`（`unreliable tail` → `不可靠尾部`，`neural text degeneration` → `神经文本退化`）
+- `*The Time Machine*` → `《时间机器》`
+- `token / tokenization / tokenizer` → `词元 / 词元化 / 词元化器`（全书统一；子词为 `子词`，预分词为 `预分词`）
+- `training recipe` → `训练方案`（统一全书表述，不用“训练配方”）
+- `warmup` → `预热`；`label smoothing` → `标签平滑`；`stochastic depth` → `随机深度`
+- absorbing kernel → 吸收态核 — 离散扩散中将词元替换为掩码 $[\textrm{M}]$ 且掩码保持不变的转移核
 - accuracy (classification metric) → 准确率 — 分类正确比例；禁用裸“精度”（留给浮点精度）
+- activation checkpointing (memory-compute tradeoff) → 激活检查点 — distinct from disk training checkpoints 训练检查点
 - activation checkpointing / gradient checkpointing → 激活检查点 — 反向传播时重计算中间激活（亦称激活重计算）
+- active / inactive constraint → 活跃 / 非活跃约束 — Chapter 35
 - active parameters (MoE) → 激活参数量 — 单个词元实际路由触发的参数规模，区别于总参数量
 - actor-critic / Actor–Critic → 演员–评论员 — 策略网络为演员（actor），价值评估网络为评论员（critic）
 - adaptive layer norm zero / adaLN-Zero → 零初始化自适应层规范化 — DiT 条件注入层，保留缩写 adaLN-Zero
+- adaptive overfitting → 自适应过拟合 — 根据先前测试集反馈反复选择模型导致的测试集过拟合
+- adjoint → 伴随量 — reverse-mode autodiff adjoint variable; Chapter 34
+- adjoint method → 伴随法 — Ch. 38 standard
+- adjoint scan → 伴随扫描 — 通过反向时间线性扫描计算扫描梯度的低显存反向传播
 - Advanced (book part) → 进阶篇
+- **Advanced** (Part title) → `进阶篇`（与 `基础篇` 平行）。
+- agentic AI → 智能体式 AI — 前言与正文统一译法，首次出现可括号附英文
+- aleatoric uncertainty → 偶然不确定性 — 数据本身固有的不可约随机性，与认知不确定性配对
+- algebraic / geometric multiplicity → 代数重数 / 几何重数 — 特征多项式根重数 $a(\lambda)$ 与特征子空间维数 $g(\lambda)$
+- aliasing → 混叠 — 步幅下采样产生的高频信号失真
 - all-gather / All-Gather → 全收集 — 集合通信原语，首次出现可注（All-Gather）
 - all-reduce / All-Reduce → 全归约 — 集合通信原语，环形变体为环形全归约（Ring All-Reduce）
 - all-to-all / All-to-All → 全对全通信 — MoE 专家并行跨卡路由原语，首次出现可注（All-to-All）
+- ancestral chain / ancestral sampling → 祖先链 / 祖先采样 — DDPM 的随机逆向马尔可夫链采样，一阶分解为 ODE Euler 步加 Langevin 步
+- approximate KL → 近似 KL — PPO 批内监控指标 $\log\pi_{\theta_{\textrm{old}}}-\log\pi_\theta$ 均值
+- area-so-far function → 累积面积函数 — intuition for the Fundamental Theorem of Calculus; Chapter 34
+- arithmetic coding → 算术编码 — 通过连续区间细分实现近似熵率的流编码
 - arithmetic intensity (Roofline) → 算术强度 — 每字节访存对应的浮点运算次数（FLOPs/Byte）
-- attention pooling → 注意力汇聚 — 第 10 章 Nadaraya–Watson 与 QKV 加权汇聚
+- Armijo condition → Armijo 条件 — Chapter 35
+- asymptotic equipartition property / AEP → 渐近均分性质 — 长独立同分布序列经验惊奇度依概率收敛于熵（保留缩写 AEP）
+- **attention pooling** → `注意力汇聚`。
 - attention scoring function → 注意力评分函数 — 第 10 章查询与键的相容性打分函数 $a(\mathbf{q}, \mathbf{k})$
-- attention sink → 注意力汇点 — 第 11 章 KV 缓存初始词元汇点；严禁译为“注意力汇聚”
+- **attention sink** → `注意力汇`。
 - attention with linear biases / ALiBi → 线性偏置注意力 — 保留缩写 ALiBi
 - Attic (book part) → 历史归档 — 收录第一版待重构更新的章节
+- backtracking line search → 回溯线搜索 — Chapter 35
+- backward error / forward error → 后向误差 / 前向误差 — Chapter 35
+- backward stable → 后向稳定 — Chapter 35
+- base-rate neglect → 基准率谬误 — 贝叶斯推断中忽略先验患病率/基准率的常见谬误
 - Basics (book part) → 基础篇
+- Bayes' rule / Bayes' theorem → 贝叶斯法则 / 贝叶斯定理 — consistent across Ch. 36
+- Bayes-risk gap → 贝叶斯风险差 — $L(\tfrac12) - \mathbb{E}_m[L(\eta)]$，决定分类损失诱导的 $f$-散度
 - behavior cloning / BC → 行为克隆 — 第 14.5 节示范学习基线方法
 - Bellman expectation equation → 贝尔曼期望方程 — 给定策略下的状态或动作价值递推方程
 - Bellman optimality equation → 贝尔曼最优方程 — 最优价值函数满足的不动点方程
@@ -31,78 +78,171 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - bias (layer parameter) → 偏置 — 仿射变换加性参数 $b$
 - bias (statistical estimator) → 偏差 — $\mathbb{E}[\hat{\theta}] - \theta$，用于偏差–方差分解
 - bias–variance decomposition → 偏差–方差分解 — 用一字线 `–` 连接
+- binary entropy → 二元熵 — 伯努利分布的熵 $H_b(p)$
+- bits-back coding → 返还比特编码 — 借助栈式编码器使隐变量模型达到负 ELBO 码长的压缩方案
+- bitter lesson → 苦涩的教训 — Rich Sutton (2019) 提出的概念
 - blockwise online softmax → 分块在线 softmax — FlashAttention 核心分块递推归一化算法
+- boilerplate → 样板代码 — 与重复配置代码区分
 - bootstrap (statistical resampling) → 自助法 — 第 36.5 节有放回重采样；严格区别于强化学习“自举”
 - bootstrapping (TD reinforcement learning) → 自举 — 第 14.3 节用当前价值估计更新目标值
+- bucket / gradient bucketing → 桶 / 梯度分桶 — Chapter 13; reverse-order DDP gradient buckets.
+- buffer donation → 缓冲区捐赠 — Chapter 13; JAX/XLA in-place state reuse via donate_argnums.
+- caching allocator (GPU memory pool) → 缓存分配器 — framework-level GPU memory pool above CUDA driver
+- calm ice / calm lake → 平静冰面 / 平静冰湖 — unified across Chapter 14 (contrasting with 湿滑冰面)
+- catastrophic cancellation → 灾难性抵消 — Chapter 35
 - Cauchy–Schwarz inequality → 柯西–施瓦茨不等式 — 内积空间基本不等式
+- channel capacity → 信道容量 — 噪声信道在输入分布上的最大互信息
+- channel-first / channel-last (tensor layout) → 通道优先 / 通道在后 — 分别指 `(n, c, h, w)`（NCHW）与 `(n, h, w, c)`（NHWC）图像张量布局
+- characteristic kernel → 特征核 — 使 MMD 成为严格度量的核函数
+- characteristic polynomial → 特征多项式 — $p(\lambda) = \det(\mathbf{A} - \lambda\mathbf{I})$
 - Chinchilla scaling law / compute-optimal scaling → 计算最优缩放定律 — 固定算力预算下模型规模与训练词元数的最优分配
-- chunked prefill → 分块预填充 — 将长提示拆分为固定词元块与解码请求交错批处理
-- classifier-free guidance / CFG → 无分类器引导 — 保留缩写 CFG
+- chunked prefill → 分块预填充 — Ch. 39 splitting long prefills across steps to protect TPOT
+- Clairaut–Schwarz theorem → Clairaut–Schwarz 定理 — keep person names in Latin with en-dash; Chapter 34
+- classifier-free guidance / CFG → 无分类器引导 / CFG — Ch. 38 standard
+- co-adaptation → 共适应 — 隐藏单元彼此依赖以修补孤立训练误差的现象，首见注（co-adaptation）
+- column space / null space (kernel) → 列空间 / 零空间（核） — $\operatorname{col}\mathbf{A}$ 与 $\ker\mathbf{A}$
+- complementary slackness → 互补松弛性 — Chapter 35
 - compute-bound (Roofline) → 计算受限 — 受算力屋顶限制；严禁译为“计算绑定”
 - concatenate (tensor operation) → 连结 — 沿轴拼接张量；与拓扑“连接”（connection）严格区分
-- conditional flow matching / CFM → 条件流匹配 — 保留缩写 CFM
+- concept shift → 概念偏移 — 条件分布 $p(y \mid \mathbf{x})$ 随时间或空间发生变化的分布偏移
+- conditional flow matching / CFM → 条件流匹配（CFM） — 回归逐样本条件速度以学得边缘速度场 $\mathbf{u}_t(\mathbf{x})$
+- conservative field → 保守场 — vector field expressible as a gradient; Chapter 34
 - conservative Q-learning / CQL → 保守 Q 学习 — 离线强化学习悲观价值正则化算法，保留缩写 CQL
-- consistency model → 一致性模型 — 将扩散轨迹上任意点直接映射回干净起点的少步生成模型
+- consistency model → 一致性模型 — 学习直达 $s = 0$ 数据端流映射的少步生成模型
+- constraint qualification → 约束规范 — Chapter 35
 - continuous adjoint method → 连续伴随法 — 神经常微分方程反向传播伴随状态法
-- continuous batching → 连续批处理 — 服务系统按迭代步动态插入新请求并移出已完成序列
+- continuous batching → 连续批处理 — Ch. 39 iteration-level request scheduling
+- continuous normalizing flow / CNF → 连续归一化流 / CNF — Ch. 38 standard
+- control variate → 控制变量 — Chapter 35
+- convex conjugate → 凸共轭 — Chapter 35
+- cost-to-go → 未来代价 — optimal control counterpart to reward-to-go (未来回报)
 - Cramér–Rao lower bound / CRLB → 克拉美–罗下界 — 无偏估计量方差下界，保留缩写 CRLB
 - credit assignment (reinforcement learning) → 信用分配 — 严禁误译为“学分分配”
 - critic (actor-critic RL) → 评论员 — 亦称价值评估器
 - critic (WGAN / IPM) → 评判器 — 无约束实值打分网络，严格区别于二分类“判别器”
 - critical batch size → 临界批量大小 — 数据并行线性加速开始饱和的转折批量规模
+- cross-correlation → 互相关 — 二维互相关运算；框架中习称卷积
 - CUDA graph → CUDA 图 — 将一串 GPU 内核捕获为单次重放图的降开销机制
+- curvature condition → 曲率条件 — Chapter 35
+- data-processing inequality / DPI → 数据处理不等式 — 顺序处理不能增大散度或互信息（保留缩写 DPI）
 - dataset aggregation / DAgger → 数据集聚合算法 — 交互式模仿学习算法，保留缩写 DAgger
+- decode → 解码 — Ch. 39 autoregressive token generation phase of LLM inference
 - decode (LLM autoregressive generation) → 解码 — 与“预填充”（prefill）配对使用
-- decoupled weight decay → 解耦权重衰减 — AdamW 将权重衰减与自适应梯度缩放分离
+- decoupled weight decay → 解耦权重衰减 — Chapter 35
+- **decoupled weight decay / decay timescale / equilibrium norm / rotational equilibrium** → `解耦权重衰减` / `衰减时间尺度` / `平衡范数` / `旋转平衡`。
+- defective matrix → 亏损矩阵 — 存在特征值满足 $g(\lambda) < a(\lambda)$ 的不可对角化方阵
+- delayed recall / selective copying / associative recall → 延迟回忆 / 选择性复制 / 联想回忆 — 第 12 章合成记忆压力测试基准名称
+- delta rule → Delta 法则 — 先读后写的在线梯度下降矩阵记忆更新规则
 - DeltaNet / gated DeltaNet → DeltaNet / 门控 DeltaNet — 基于 Delta 纠错法则的线性注意力架构，专名保留英文
+- demonstration → 示教 — imitation learning expert trajectory
 - denoising diffusion implicit model / DDIM → 去噪扩散隐式模型 — 确定性非马尔可夫扩散采样器，保留缩写 DDIM
 - denoising diffusion probabilistic model / DDPM → 去噪扩散概率模型 — 保留缩写 DDPM
-- denoising score matching / DSM → 去噪分数匹配 — 从加噪样本回归分数函数的训练目标
-- diffusion Transformer / DiT → 扩散 Transformer — 保留缩写 DiT
+- denoising score matching → 去噪分数匹配 — 回归到高斯扰动核条件分数 $-\boldsymbol\epsilon/\sigma$ 的分数学习目标
+- denoising score matching / DSM → 去噪分数匹配 / DSM — Ch. 38 standard
+- descent lemma → 下降引理 — Chapter 35
+- differential entropy → 微分熵 — 连续随机变量的熵 $h(X)$
+- diffusion transformer / DiT → 扩散 Transformer（DiT） — 将图像或潜在网格切块词元化并通过 `adaLN-Zero` 调制的 Transformer 去噪主干
+- dilation / dilated convolution → 空洞率 / 空洞卷积 — §6.3 首见注“亦称膨胀卷积”；全书统一用空洞率与空洞卷积
 - direct preference optimization / DPO → 直接偏好优化 — 保留缩写 DPO
 - discrete masked diffusion → 离散掩码扩散 — 在离散词元空间按掩码转移核去噪的扩散模型
+- Discussions (forum link) → 讨论 — 各节末尾 Discourse 讨论帖链接的统一锚文本
+- divergence function → 散度函数 — 定义 f-散度的凸函数 $f$（正文不用“生成函数”以免与神经网络生成器混淆）
+- domain classifier → 域分类器 — 区分源域输入与无标签目标域输入以估计密度比或检测偏移的二元分类器
 - double descent → 双下降现象 — 测试风险随模型容量越过插值阈值再次下降的现象
 - Double DQN → 双重深度 Q 网络 — 解耦动作选择与动作评估以消除最大化偏差，简称 Double DQN
+- doubling schedule / work-efficient scan → 倍增调度 / 工作高效扫描 — 并行结合前缀扫描的 Hillis-Steele 与 Blelloch 两种调度
 - downsampling (spatial / temporal resolution) → 下采样 — 降低空间或时间分辨率；不用“降采样”
 - draft model (speculative decoding) → 草稿模型 — 投机解码中快速提议候选词元的小模型，配对“目标模型”（target model）
 - dropout → 暂退法 — 暂退层 / 暂退概率；每页首次出现注（dropout）
-- Eckart–Young–Mirsky theorem → Eckart–Young–Mirsky 定理 — 截断奇异值分解最优低秩逼近定理
+- dual number → 对偶数 — forward-mode autodiff algebraic structure; Chapter 34
+- dual Sobolev norm → 对偶 Sobolev 范数 — 大 $\gamma$ 极限下 $R_1 + R_2$ 诱导的空间低通散度 $\dot H^{-1}(m)$
+- duality gap → 对偶间隙 — Chapter 35
+- dyadic source → 二进信源 — 概率均为 $1/2$ 整数次幂的离散信源
+- early stopping → 早停 — 依据验证集表现提前终止训练的正则化方法
+- Eckart–Young–Mirsky theorem → Eckart–Young–Mirsky 定理 — 截断 SVD 给出谱范数与 Frobenius 范数下的最优秩 $k$ 近似
+- edge derivative / total derivative → 边导数 / 全导数 — computational-graph chain rule terms; Chapter 34
+- Edge of Stability → 稳定性边缘 — Chapter 35
+- effective number of parameters → 有效参数量 — $\textrm{df}(\lambda) = \sum_j \mu_j / (\mu_j + \lambda)$
+- effective sample size → 有效样本量 — 重要性权重均匀度 $N_{\textrm{eff}} = 1/\sum_j \bar{w}_j^2$
+- effective sample size (ESS) → 有效样本量（ESS） — split-$\widehat R$ `分裂 $\widehat R$`, trace plot `轨迹图`, detailed balance `细致平衡`, importance sampling `重要性采样`, variational inference `变分推断`
+- egress fees → 数据传出费 — Ch. 39 cloud outbound data transfer charges
 - elementwise → 按元素 — 与“按行”（rowwise）、“按列”（columnwise）配对
+- entropic regularization → 熵正则化 — 为最优传输加入熵惩罚以导出 Sinkhorn 迭代
+- entropy rate → 熵率 — 平稳信源的极限条件熵 $H_{\textrm{rate}}$
+- epigraph → 上方图 — Chapter 35
+- epistemic uncertainty → 认知不确定性 — 因有限样本导致的模型参数不确定性，按 $1/\sqrt{n}$ 缩小
+- Euler-Maruyama → 欧拉–丸山 — Tier-1 eponym
 - Euler–Maruyama scheme → 欧拉–丸山格式 — 随机微分方程一阶离散化格式（丸山恢复日文汉字）
 - evidence lower bound / ELBO → 证据下界 — 变分推断目标下界，保留缩写 ELBO
 - expectation–maximization / EM → 期望最大化算法 — 含潜在变量模型的迭代极大似然算法，保留缩写 EM
 - experience replay / replay buffer → 经验回放 / 经验回放池 — 异轨策略强化学习存储与重采样历史转移
-- exponential family → 指数族 — 具有自然参数与充分统计量的概率分布族
+- explaining away → 解释消除 — 在共同结果被观测到后，原本独立的多个原因之间产生负相关
+- explicit score matching / ESM → 显式分数匹配 / ESM — Ch. 38 standard
+- exponential family → 指数族 — natural parameters `自然参数`, sufficient statistics `充分统计量`, log-partition function `对数配分函数`, cumulant generating function `累积量生成函数`
+- exponential integrator → 指数积分器 — Ch. 38 standard
 - f-divergence → $f$-散度 — 凸生成函数定义的概率散度族
 - false discovery rate / FDR → 错误发现率 — 多重假设检验中错误拒绝占总拒绝比例的期望，保留缩写 FDR
 - false sharing (CPU cache line) → 伪共享 — 多核缓存行伪共享；严禁直译为“错误共享”
+- fast weights / slow weights → 快权重 / 慢权重 — 前向传播中在线拟合上下文的状态权重与反向传播训练的网络参数
+- feature map → 特征图 — 禁用“特征映射”（留给核方法特征映射）
 - feature map (CNN spatial tensor) → 特征图 — 卷积层空间激活张量；“特征映射”仅用于核方法 $\phi(\mathbf{x})$
-- Fisher divergence → 费希尔散度 — 两个概率分布分数函数之差的均方距离
+- Fermat's lemma → Fermat 引理 — keep person name in Latin; Chapter 34
+- Fisher divergence → Fisher 散度 — 数据与模型分数场之间的期望平方差 $D_{\textrm{F}}(P\|Q)$
 - Fisher information matrix / FIM → 费希尔信息矩阵 — 对数似然计分函数的协方差矩阵
+- fitted TD → 拟合时序差分 — 评论员向包含自身预测的目标反复回归（拟合 TD）
 - FlashAttention → FlashAttention — 分块片上融合精确注意力算法，专名保留英文
+- flow map → 流映射 — 将时刻 $t$ 的状态直接映射至轨迹在更早时刻 $s \le t$ 位置的积分映射 $\Phi_{t \to s}$
 - flow matching → 流匹配 — 直接回归生成概率路径边缘速度场的连续生成建模框架
+- flow matching / conditional flow matching / CFM → 流匹配 / 条件流匹配 / CFM — Ch. 38 standard
 - flow-map distillation → 流映射蒸馏 — 学习任意两时刻间积分流映射的少步扩散蒸馏
+- Fokker-Planck equation → 福克–普朗克方程 — Tier-1 eponym
 - Fokker–Planck equation → 福克–普朗克方程 — 刻画扩散过程边缘概率密度演化的偏微分方程
+- Frobenius norm → Frobenius 范数 — 与 glossary 一致，保留英文人名 Frobenius
 - Fréchet Inception distance / FID → Fréchet Inception 距离 — 保留缩写 FID
 - fully sharded data parallel / FSDP → 完全分片数据并行 — 将参数、梯度与优化器状态跨卡分片，保留缩写 FSDP
 - gated linear attention / GLA → 门控线性注意力 — 带数据相关遗忘门控的矩阵状态递推，保留缩写 GLA
+- generalization gap → 泛化差距 — $R[\hat{f}] - R_{\textrm{emp}}[\hat{f}]$
 - generalized advantage estimation / GAE → 广义优势估计 — 指数加权多步 TD 残差优势估计，保留缩写 GAE
+- **global-norm gradient clipping / guard vs. brake / weight averaging (EMA)** → `全局范数梯度裁剪` / `护栏对比刹车` / `权重平均（EMA）`。
+- goodput → 有效吞吐量 — Ch. 39 model serving SLO-compliant throughput
 - goodput (training / serving systems) → 有效吞吐量 — 满足容错或延迟 SLO 的有效吞吐率；首次出现注（goodput）
-- gradient-noise scale → 梯度噪声尺度 — 衡量随机梯度信噪比并决定临界批量的标量指标
+- gradient checking (finite-difference verification) → 梯度检验 — unified across Ch. 1, 2, 4, 5 (distinguished from gradient inspection 梯度检视)
+- gradient checkpointing → 梯度检查点 — memory–compute tradeoff in reverse-mode AD; Chapter 34
+- gradient-noise scale → 梯度噪声尺度 — Chapter 35
+- **gradient-noise scale / critical batch size / linear scaling / square-root scaling** → `梯度噪声尺度` / `临界批量大小` / `线性缩放` / `平方根缩放`。
+- gridding (dilation) → 网格效应 — 恒定空洞率导致的稀疏格点采样伪影
+- grokking → 顿悟 — 算法任务上先快速记忆训练表、许久后验证准确率骤升至泛化的现象，首见注（grokking）
 - group relative policy optimization / GRPO → 组相对策略优化 — 以同提示组内平均奖励为基线的无评论员策略优化，保留缩写 GRPO
 - grouped-query attention / GQA → 分组查询注意力 — 多个查询头共享一组键值头以压缩 KV 缓存，保留缩写 GQA
+- guidance scale → 引导强度 — Ch. 38 standard
+- Hadamard product → Hadamard 积 — 与 glossary 一致，保留英文人名 Hadamard
 - Hamiltonian Monte Carlo / HMC → 哈密顿蒙特卡罗 — 利用哈密顿动力学提议远距离样本的 MCMC 方法，保留缩写 HMC
+- heavy-ball momentum → 重球动量 — Chapter 35
+- **heavy-ball momentum / critical damping / Nesterov momentum** → `重球动量` / `临界阻尼` / `Nesterov 动量`。
 - high-bandwidth memory / HBM → 高带宽显存 — GPU 主显存，保留缩写 HBM
 - Hoeffding's inequality → 霍夫丁不等式 — 有界独立随机变量之和的指数集中不等式
+- hook (module callback) → 钩子 — forward/backward hooks 前向/反向钩子
 - hybrid SSM–attention architecture → 混合状态空间–注意力架构 — 交替堆叠线性递推层与精确自注意力层的架构
+- **ill-conditioning / condition number** → `病态条件` / `条件数`。
 - Image Models (book part) → 图像模型
+- implicit bias → 隐式偏置 — Chapter 35
+- implicit differentiation → 隐式微分 — differentiating fixed points/optima without unrolling; Chapter 34
+- implicit generator → 隐式生成器 — 仅定义采样过程 $x' = G(z)$ 而无显式可算密度的生成模型
+- implicit score matching / ISM → 隐式分数匹配 / ISM — Ch. 38 standard
+- improper integral → 反常积分 — standard calculus term; Chapter 34
 - induction head → 归纳头 — 检索历史上下文中 `[A][B] ... [A]` 模式并预测 `[B]` 的双层注意力回路
 - inductive bias → 归纳偏置 — 模型架构内建的先验假设
 - InfoNCE → InfoNCE — 噪声对比估计互信息下界损失，专名保留英文
-- integral probability metric / IPM → 积分概率度量 — 基于检验函数族上确界定义的分布距离，保留缩写 IPM
+- information bottleneck → 信息瓶颈 — 平衡输入压缩 $I(X;Z)$ 与标签信息保留 $I(Y;Z)$ 的表示学习目标
+- instance noise → 实例噪声 — 向真实与生成样本同时加高斯噪声以使支集重叠
+- integral probability metric / IPM → 积分概率度量 — 检验函数类上的最大期望差（保留缩写 IPM）
+- inverted dropout → 反向暂退法 — 训练期将保留激活值除以 $1 - p$ 以保持期望无偏的暂退实现
+- Ito integral / Ito's lemma → 伊藤积分 / 伊藤引理 — Tier-1 eponym
 - Itô's lemma / Itô SDE → 伊藤引理 / 伊藤随机微分方程 — 恢复日文汉字“伊藤”
+- Jacobian–vector product (JVP) / vector–Jacobian product (VJP) / Hessian–vector product (HVP) → 雅可比–向量积（JVP）/ 向量–雅可比积（VJP）/ Hessian–向量积（HVP） — en-dash in compound modifiers; Chapter 34
 - Jacobian–vector product / JVP → 雅可比向量积 — 前向模式自动微分基本运算，保留缩写 JVP
 - Karush–Kuhn–Tucker conditions / KKT conditions → KKT 条件 — 约束优化一阶必要条件，首次出现可展开为卡鲁什–库恩–塔克条件
+- keep gate / chrono initialization → 保持门 / 时间初始化 — 第 12 章门控循环偏置初始化术语
 - kernel (convolution) → 卷积核 — 严禁误译为操作系统“内核”
 - kernel (GPU / CUDA / OS) → 内核 — 用于 CUDA 内核、内核启动、内核融合
 - kernel (kernel methods / covariance) → 核函数 — 用于核矩阵、核技巧、高斯过程协方差核
@@ -111,66 +251,132 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - kernel Inception distance / KID → 核 Inception 距离 — 无偏多项式核 MMD 图像生成评估指标，保留缩写 KID
 - kernel launch → 内核启动 — CPU 向 GPU 提交 CUDA 内核的启动过程；严禁译为“核函数启动”
 - kernelized Stein discrepancy / KSD → 核化 Stein 差异 — 无需归一化常数的再生核希尔伯特空间拟合优度度量
+- key rebinding → 键重绑定 — 同一键被重新赋值为新值的联想记忆覆盖测试
+- kink → 尖角 — unified across Chapter 34 (avoids confusion with inflection point 拐点)
 - KL-regularized reinforcement learning → KL 正则化强化学习 — 在策略目标中惩罚相对参考策略的 KL 散度
+- Kronecker product → Kronecker 积 — Chapter 35
 - KV cache → KV 缓存 — 自回归解码缓存历史键值张量，首次出现可注（键值缓存）
 - L-smooth / L-smoothness → $L$-光滑 / $L$-光滑性 — 梯度满足利普希茨连续的优化光滑性条件
-- Langevin dynamics → 朗之万动力学 — 沿对数密度梯度加布朗噪声演化的随机动力学
+- Lagrange remainder → Lagrange 余项 — keep person name in Latin; Chapter 34
+- Langevin dynamics → 朗之万动力学 — Tier-1 eponym
 - Language Models (book part) → 语言模型
+- Lasso → Lasso — 保留英文原名，$\ell_1$ 范数稀疏回归方法
 - latent diffusion model / LDM → 潜在扩散模型 — 在自编码器潜在空间训练扩散模型，保留缩写 LDM
 - lazy initialization → 延迟初始化 — PyTorch `LazyLinear` 等在首次前向传播推断输入维度后初始化参数
 - learning-rate transfer → 学习率迁移 — 在小宽度代理模型调优超参数并零样本迁移至大模型（$\mu$P）
+- leave-one-out cross-validation → 留一法交叉验证 — $K = n$ 折交叉验证的极端情形
 - linear attention → 线性注意力 — 用核特征映射交换矩阵乘法结合律以实现线性复杂度注意力
 - linear–quadratic regulator / LQR → 线性二次型调节器 — 线性动力学与二次代价最优反馈控制器，保留缩写 LQR
 - load-balancing loss (MoE) → 负载均衡损失 — 防止混合专家路由器坍缩到少数专家的辅助损失
 - log-partition function → 对数配分函数 — 指数族归一化常数的对数 $A(\theta) = \log Z(\theta)$
-- log-SNR → 对数信噪比 — 高斯概率路径参数化标量 $\lambda_t = \log(\alpha_t^2/\sigma_t^2)$
+- log-RMSE → 对数 RMSE — 对数价格的均方根误差，衡量相对预测误差
+- log-SNR → 对数信噪比（log-SNR） — $\lambda_t = \log(\alpha_t^2 / \sigma_t^2)$，所有高斯路径共享的规范时钟
+- logistic regression → 逻辑回归 — consistent with Ch. 3 and across all Ch. 36 notebooks (keep `logistic 分布` / `logistic 损失` / `logistic sigmoid` for the distribution/loss/link)
 - logit / logits → logit — 保留英文单数 `logit`；首次出现注（对数几率，即未规范化的预测分数）
+- loss scaling (fp16 mixed precision) → 损失缩放 — dynamic loss scaling 动态损失缩放
 - low-rank adaptation / LoRA → 低秩适配 — 冻结预训练权重并训练低秩增量矩阵的参数高效微调，保留缩写 LoRA
 - Mamba / selective state space model → Mamba / 选择性状态空间模型 — 参数随输入动态变化的状态空间模型
+- Marchenko–Pastur law / bulk → Marchenko–Pastur 定律 / 谱体 — 纯噪声样本协方差特征值的渐近分布区间 $[(1-\sqrt{c})^2, (1+\sqrt{c})^2]$
+- marginal velocity → 边缘速度 — Ch. 38 standard
 - Markov decision process / MDP → 马尔可夫决策过程 — 保留缩写 MDP
+- master weights (mixed precision) → 主权重 — fp32 copy in mixed-precision training
 - Mathematics for Deep Learning (book part) → 深度学习数学基础
 - matrix-state recurrence → 矩阵状态递推 — 以矩阵外积累加更新固定大小记忆状态的序列递推层
 - maximal update parametrization / muP → 最大更新参数化 — 跨宽度保持特征学习与最优学习率稳定的参数化，保留符号 $\mu$P
-- maximum-entropy reinforcement learning → 最大熵强化学习 — 同时最大化累积奖励与策略熵的强化学习框架
+- maximum likelihood / MLE → 最大似然 / 最大似然估计 — consistent across Ch. 36 (avoid `极大似然`)
 - maximum mean discrepancy / MMD → 最大均值差异 — 再生核希尔伯特空间均值嵌入距离，保留缩写 MMD
+- maximum-entropy reinforcement learning → 最大熵强化学习 — 同时最大化累积奖励与策略熵的强化学习框架
 - McDiarmid's inequality → 麦克迪尔米德不等式 — 满足有界差分性质多元函数的集中不等式
+- Mean Value Theorem → 中值定理 — standard calculus term; Chapter 34
 - MeanFlow → MeanFlow — 直接学习区间平均速度场的单步生成模型，专名保留英文
 - memory footprint → 显存占用 / 内存占用 — GPU 场景用“显存占用”，主机内存用“内存占用”；勿用裸“显存”
 - memory-bandwidth-bound / bandwidth-bound (Roofline) → 访存带宽受限 — 简称“访存受限”；严禁译为“内存绑定”
+- missing keys / unexpected keys (checkpoint loading) → 缺失键 / 多余键 — unified across Ch. 5
 - mixed-precision training → 混合精度训练 — 以 `bf16`/`fp16`/`fp8` 执行矩阵乘并以 `fp32` 维护主权重与累加器
 - mixture of experts / MoE → 混合专家模型 — 保留缩写 MoE
+- mode (of a distribution) → 众数 — avoid `模态` when referring to distribution modes in Bayesian computation
+- mode dropping / mode collapse → 模式遗漏 / 模式坍缩 — 生成器仅覆盖多峰数据分布的部分模式
+- model family → 模型族 — 通过调节参数所能覆盖的全部映射集合
+- Model FLOPs Utilization / MFU → 模型浮点运算利用率（MFU） — Chapter 13; standard training utilization metric.
 - model predictive control / MPC → 模型预测控制 — 滚动时域在线规划与首步执行控制方法，保留缩写 MPC
+- modelability → 可建模性 — 自编码器潜在分布易于被扩散模型学习的程度（与码率、失真构成三元权衡）
+- Monte Carlo → 蒙特卡洛 — consistent across Ch. 36 (including `Hamiltonian 蒙特卡洛`)
+- Moore–Penrose pseudoinverse → Moore–Penrose 伪逆 — $\mathbf{A}^{+} = \mathbf{V}\boldsymbol{\Sigma}^{+}\mathbf{U}^\top$，给出最小范数最小二乘解
+- **multi-head attention / grouped-query attention (GQA) / multi-query attention (MQA)** → `多头注意力` / `分组查询注意力（GQA）` / `多查询注意力（MQA）`。
 - multi-head latent attention / MLA → 多头潜在注意力 — 低秩联合压缩键值缓存的注意力机制，保留缩写 MLA
 - multi-query attention / MQA → 多查询注意力 — 所有查询头共享单一键值头的注意力变体，保留缩写 MQA
 - Muon → Muon — 基于 Newton–Schulz 矩阵正交化的谱范数最速下降优化器，专名保留英文
+- mutual information → 互信息 — 联合分布到边缘乘积的 KL 散度 $I(X; Y)$
 - mutual information neural estimation / MINE → 互信息神经估计 — 基于 Donsker–Varadhan 表示的互信息下界估计，保留缩写 MINE
+- Nesterov's accelerated gradient → Nesterov 加速梯度 — Chapter 35
 - neural ODE → 神经常微分方程 — 用神经网络参数化连续时间向量场的模型
 - Newton–Schulz iteration → Newton–Schulz 迭代 — 仅用矩阵乘法快速逼近极分解正交因子的多项式迭代
+- noise ball → 噪声球 — Chapter 35
+- **noise ball / excess loss / interpolating regime** → `噪声球` / `超额损失` / `插值区间`。
+- noise floor → 噪声下限 — Chapter 35
+- non-leaking augmentation → 无泄漏增强 — 在评判器梯度路径内对真伪图像同时施加的可逆增强（ADA / DiffAugment）
+- non-saturating loss → 非饱和损失 — $-\mathbb{E}[\log\sigma(D(G(z)))]$，在 $D(x') \ll 0$ 时保持近单位梯度权重
+- nonexpansive → 非扩张 — Chapter 35
+- normal equations → 正规方程 — 最小二乘正交条件 $\mathbf{A}^\top\mathbf{A}\hat{\mathbf{x}} = \mathbf{A}^\top\mathbf{y}$
 - normalization (neural network layer) → 规范化 — 本书统一用批量规范化 / 层规范化 / 组规范化 / 谱规范化；§7.3 首见注“亦称归一化”
 - normalizing flow → 归一化流 — 基于可逆变换与雅可比行列式的精确似然生成模型
+- obtuse-angle inequality → 钝角不等式 — Chapter 35
 - off-policy → 异轨策略 — 行为策略与目标策略不同；严禁译为“离线策略”（避免与离线强化学习冲突）
 - offline reinforcement learning / offline RL → 离线强化学习 — 仅从静态历史交互数据集中学习策略，无在线环境交互
 - on-chip SRAM → 片上 SRAM — GPU 流式多处理器高速共享存储与寄存器级缓存
 - on-policy → 同轨策略 — 使用当前目标策略自身采集的数据进行更新
+- **online softmax / FlashAttention / FlexAttention** → `在线 softmax` / `FlashAttention` / `FlexAttention`。
+- open language model / open-weight model → 开放语言模型 / 开放权重模型 — Ch. 39 distinction between open-weight and open-source models
 - optimal transport → 最优传输 — 最小化分布间搬运代价的耦合与度量理论
+- **order blindness / permutation equivariance** → `顺序盲性` / `置换等变性`。
 - Ornstein–Uhlenbeck process / OU process → Ornstein–Uhlenbeck 过程 / OU 过程 — 均值回复线性随机微分方程过程
+- orthogonal projection → 正交投影 — 残差与目标直线或子空间正交的最近点投影
+- orthonormal basis → 标准正交基 — 两两正交且为单位长度的基向量组
 - overhead-bound (Roofline) → 开销受限 — 受 Python 调度或 CUDA 内核启动延迟限制
 - PagedAttention → PagedAttention — 以虚拟内存分页管理非连续 KV 缓存块的注意力机制，专名保留英文
 - parallel associative scan / parallel prefix scan → 并行结合扫描 — 利用结合律在 $\mathcal{O}(\log T)$ 并行深度内求线性递推前缀和
 - partition function → 配分函数 — 概率模型归一化常数 $Z(\theta)$
+- patchify → 分块化 — 步幅等于核大小的无重叠切块投影
+- pathwise estimator → 路径估计器 — reparameterization-trick gradient estimator; Chapter 34
+- pathwise gradient / reparameterization gradient → 路径梯度 / 重参数化梯度 — continuous-action gradient through a differentiable critic
+- patience (early stopping) → 耐心 — 早停允许验证指标连续无改善的轮数窗口
+- perception–distortion trade-off → 感知–失真权衡 — 完美条件采样器的 MSE 为条件均值的两倍（PSNR 低 3 dB）
+- performance difference lemma → 性能差异引理 — Kakade–Langford 策略回报差恒等式
+- performative prediction → 施为预测 — 模型预测触发动作并反过来改变未来数据分布的现象
 - permutation test → 置换检验 — 基于可交换性重排样本标签的精确非参数假设检验
+- perplexity → 困惑度 — 指数化的平均交叉熵损失（有效分支因子）
+- pessimism → 悲观主义 — 离线强化学习中按数据稀薄程度惩罚不确定估值（LCB / CQL）
+- pinned memory → 锁页内存 — Chapter 13; page-locked host memory for DMA transfers.
 - Pinsker's inequality → Pinsker 不等式 — 用 KL 散度给出全变分距离上界的不等式
+- pointwise mutual information / pmi → 点互信息 — 单个结果对的联合与边缘乘积对数比（保留缩写 pmi / PMI）
+- polar decomposition / polar factor → 极分解 / 极因子 — $\mathbf{A} = \mathbf{Q}\mathbf{P}$ 中的正交因子 $\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$
+- Polyak averaging → Polyak 平均 — 目标网络指数滑动平均 $w^- \leftarrow \nu w + (1-\nu)w^-$
+- Polyak–Łojasiewicz (PL) inequality → Polyak–Łojasiewicz（PL）不等式 — Chapter 35
 - pooling → 汇聚 — 本书统一用汇聚层 / 最大汇聚 / 平均汇聚 / 注意力汇聚；§6.5 首见注“亦称池化”
-- post-training → 后训练 — 预训练之后的指令微调、偏好对齐与强化学习阶段统称
+- positive definite / positive semidefinite → 正定 / 半正定 — $\mathbf{A}\succ 0$ 与 $\mathbf{A}\succeq 0$
 - Post-Norm → 后置规范化 — 残差相加之后施加层规范化，保留英文对照 Post-Norm
+- post-training → 后训练 — 预训练之后的指令微调、偏好对齐与强化学习阶段统称
+- potential-based shaping → 基于势能的塑形 — 叠加 $\gamma\Phi(s')-\Phi(s)$ 的奖励塑形
 - Pre-Norm → 前置规范化 — 子层入口处施加层规范化以保持残差主干恒等畅通，保留英文对照 Pre-Norm
 - precision (classification metric) → 精确率 — 阳性预测值 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$；定义处可注“亦称查准率”，禁用裸“精度”
 - precision (floating-point format) → 精度 — 用于单精度、半精度、混合精度、低精度
-- preconditioner → 预条件子 — 改善海森矩阵条件数的缩放矩阵或算子；严禁译为“预处理器”
+- preconditioner → 预条件子 — Chapter 35
 - preconditioning (numerical optimization) → 预条件 — 数值优化曲率重缩放；严禁译为“预处理”（数据预处理）
+- **preconditioning / preconditioner** → `预处理` / `预条件子`（全章统一，不用“预处理器”）。
+- prefill → 预填充 — Ch. 39 prompt processing phase of LLM inference
 - prefill (LLM inference) → 预填充 — 并行处理输入提示词元并构建初始 KV 缓存的计算密集阶段
 - prefill–decode disaggregation / PD disaggregation → 预填充–解码分离 — 将预填充与解码部署在不同硬件实例池的服务架构
-- probability-flow ODE → 概率流常微分方程 — 与扩散随机微分方程共享完全相同边缘分布族的确定性常微分方程
+- prefix caching → 前缀缓存 — Ch. 39 KV cache block reuse across shared prompt prefixes
+- prefix-free code / prefix code → 无前缀码 / 前缀码 — 任一码字均非另一码字前缀的编码
+- prequential code → 顺序编码 — 用历史数据拟合的模型在线编码下一数据点的描述长度方案
+- **previous-token head / induction head / K-composition / V-composition** → `前词元头` / `归纳头` / `K-组合` / `V-组合`。
+- primacy bias → 首因偏差 — 高更新比下过度拟合早期转移导致后续学习能力退化
+- probability flow ODE → 概率流 ODE — Ch. 38 standard
+- probability path → 概率路径 — Ch. 38 standard
+- probability-flow ODE → 概率流 ODE — 与前向加噪共享相同边缘密度 $p_t$ 的确定性逆时常微分方程
+- projection discriminator → 投影判别器 — Miyato–Koyama 条件评判器头 $e_c^\top \phi(x) + \psi_0(x)$
+- proposal (distribution) → 提议（分布） — consistent across importance sampling and MCMC (avoid `提案`)
+- proximal operator → 近端算子 — Chapter 35
 - proximal policy optimization / PPO → 近端策略优化 — 基于截断概率比代理目标的一阶策略优化算法，保留缩写 PPO
 - pseudospectrum → 伪谱 — 非正规矩阵在微小扰动下特征值可能漂移到的复平面区域
 - Q-learning → Q 学习 — 异轨策略时序差分控制算法
@@ -178,61 +384,152 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - QK-Norm / query–key normalization → 查询–键规范化 — 在点积注意力前对查询和键施加规范化，简称 QK-Norm
 - quantized LoRA / QLoRA → 量化低秩适配 — 4 位 NF4 量化底座配对高精度 LoRA 适配器的微调方法，保留缩写 QLoRA
 - quasi-Newton method → 拟牛顿法 — 仅利用一阶梯度差迭代逼近逆海森矩阵的二阶优化方法（如 BFGS、L-BFGS）
-- Rademacher complexity → Rademacher 复杂度 — 度量假设类拟合随机正负号能力的泛化容量指标
+- Rademacher complexity → Rademacher 复杂度 — empirical `经验 Rademacher 复杂度`, symmetrization `对称化`, contraction lemma `收缩引理`, covering number `覆盖数`, VC dimension `VC 维`
+- random shooting → 随机打靶 — MPC 中采样多条候选动作序列并在世界模型内推演择优
+- rank–nullity theorem → 秩–零度定理 — $\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$
+- rate–distortion → 率失真 — 有损压缩码率与失真预算之间的基本权衡
+- Rayleigh quotient → Rayleigh 商 — $R(\mathbf{x}) = \mathbf{x}^\top\mathbf{A}\mathbf{x} / (\mathbf{x}^\top\mathbf{x})$
+- realness logit → 真实度 logit — 判别器/评判器输出的无约束标量打分 $D(x)$
 - recall (classification metric) → 召回率 — 真正例率 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$；定义处可注“亦称查全率”
-- rectified flow → 整流流 — 沿直线插值路径训练常微分方程速度场的流匹配方法；首次出现注（Rectified Flow）
+- receptive field / effective receptive field → 感受野 / 有效感受野 — 区分理论感受野与有效感受野
+- rectified flow → 矫正流 — Ch. 38 standard
 - reduce-scatter / Reduce-Scatter → 归约散播 — 先跨卡归约再按分片散播结果的集合通信原语
-- reflow → 重整流 — 用耦合样本对重训整流流以拉直采样轨迹的过程
+- reflect padding / replicate padding → 反射填充 / 复制填充 — 镜像填充（mirror padding）为反射填充同义词
+- reflow → 重流 — Ch. 38 standard (gloss 重流（Reflow） on first mention in slides)
+- regret → 遗憾 — Chapter 35
 - REINFORCE → REINFORCE 算法 — 蒙特卡罗策略梯度基础算法，专名保留大写英文
 - reinforcement learning with verifiable rewards / RLVR → 可验证奖励强化学习 — 使用数学答案或单元测试等确定性验证器提供奖励的后训练范式，保留缩写 RLVR
+- relativistic pairing / RpGAN → 相对配对（RpGAN） — 基于 Bradley–Terry 分数差 $D(x) - D(x')$ 的成对评判器
 - relativistic pairing GAN / RpGAN → 相对论配对生成对抗网络 — 判别真假样本对相对真实度的对抗训练目标，保留缩写 RpGAN
 - relaxed smoothness / (L_0, L_1)-smoothness → $(L_0, L_1)$-松弛光滑性 — 海森范数随梯度范数线性增长的光滑性假设
+- reliability diagram → 可靠性图 — 以分箱平均置信度为横轴、经验准确率为纵轴的校准诊断图
+- representation learning → 表示学习 — 与 glossary 一致，全书统一不用“表征学习”
+- residual block body (non-skip branch) → 主体 — unified across Ch. 5
 - residual stream → 残差流 — Transformer 各层注意力头与前馈网络共同读写的主干表示通道
-- reverse-time SDE → 逆时随机微分方程 — 依赖边缘分数函数从纯噪声逆向生成样本的随机微分方程
+- **residual stream / QK circuit / OV circuit** → `残差流` / `QK 电路` / `OV 电路`。
+- responsibility / posterior weight → 后验权重 — unified across Ch. 38 (avoid 响应度)
+- return conditioning → 回报条件化 — Decision Transformer 等以目标未来回报为条件的序列策略建模
+- reverse-time SDE → 反向时间 SDE — unified across Ch. 38 (avoid 逆时 SDE)
 - reward hacking → 奖励投机 — 策略利用奖励模型漏洞刷高代理分数而偏离真实意图的现象
+- reward-to-go → 未来回报 — discounted return from step t onward
+- Riccati recursion → 里卡蒂递推 — unified across Chapter 14 (replaces untranslated Riccati)
 - ridge point (Roofline) → 屋脊拐点 — 算力屋顶与访存带宽斜线相交的临界算术强度 $I^* = P/\beta$；勿译“岭点”
+- ridge regression → 岭回归 — 统计学中的 $\ell_2$ 范数平方惩罚线性回归
+- ring allreduce → 环形全归约 — Chapter 13; reduce-scatter followed by all-gather.
+- RLVR → 基于可验证奖励的强化学习（RLVR） — 针对确定性验证器/测试套件的序列强化学习后训练
 - RMSNorm / root mean square layer normalization → 均方根层规范化 — 省略均值中心化仅按均方根缩放的层规范化，简称 RMSNorm
+- Rolle's theorem → Rolle 定理 — keep person name in Latin; Chapter 34
 - Roofline model → Roofline 模型 — 以算术强度为横轴刻画算力上限与带宽上限的性能包络模型
 - rotary position embedding / RoPE → 旋转位置编码 — 对查询与键施加相对位置复平面旋转的位置编码，保留缩写 RoPE
+- **Rotary Position Embeddings (RoPE)** → `旋转位置嵌入（RoPE）`（全章统一）。
 - router (MoE) → 路由器 — 混合专家层将词元分配给 Top-$k$ 专家的门控模块
 - Runge–Kutta method → 龙格–库塔法 — 多阶段高阶常微分方程数值积分方法（如四阶 RK4）
 - SARSA → SARSA — 同轨策略时序差分控制算法，专名保留大写英文
+- **scaled dot-product attention** → `缩放点积注意力`。
+- scaling ladder → 扩展阶梯 — Ch. 39 distributed training progression (single GPU → DDP → FSDP2 → 3D/4D)
+- scaling law → 缩放定律 — 统一不用“缩放规律”
+- Schrodinger bridge → 薛定谔桥 — Ch. 38 standard
+- Schur complement → Schur 补 — 分块消元后剩余的子块 $\mathbf{S} = \mathbf{M}_{22} - \mathbf{M}_{21}\mathbf{M}_{11}^{-1}\mathbf{M}_{12}$
+- score / score function → 分数 / 分数函数 — 对数密度的梯度 $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$
 - score function (diffusion density gradient) → 分数函数 — 对数数据密度关于样本的梯度 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$
 - score function (likelihood parameter gradient) → 计分函数 — 对数似然关于模型参数的梯度 $\nabla_\theta \log p_\theta(\mathbf{x})$
+- score-function estimator → 分数函数估计器 — REINFORCE / log-derivative trick estimator; Chapter 34
+- secant equation → 割线方程 — Chapter 35
+- self-information → 自信息 — 单个事件的负对数概率 $-\log p(x)$
+- shadow price → 影子价格 — Chapter 35
 - sharding (distributed training state) → 分片 — 分布式状态切分（ZeRO/FSDP）；与张量下标“切片”（slicing）严格区分
+- sharpness → 锐度 — Chapter 35
+- **sharpness / progressive sharpening / edge of stability** → `锐度` / `渐进锐化` / `稳定性边缘`。
+- shatter → 打散 — 假设类在 $m$ 个点上能实现全部 $2^m$ 种二元标注
+- shear / shear matrix → 错切 / 错切矩阵 — 保持一轴不变并将平行线按高度滑动的线性映射 $\mathbf{T}$
+- shrinkage factor → 收缩因子 — 岭回归沿特征向量方向的系数 $\mu_j / (\mu_j + \lambda)$
 - skip-gram → 跳元模型 — 每页首次出现注（skip-gram）
-- Slater's condition → Slater 条件 — 存在严格可行内点以保证凸优化强对偶成立的约束规范条件
+- Slater's condition → Slater 条件 — Chapter 35
+- sliced score matching → 切片分数匹配 — Ch. 38 standard
+- **sliding-window attention / linear attention** → `滑动窗口注意力` / `线性注意力`。
 - sliding-window attention / SWA → 滑动窗口注意力 — 每个词元仅关注固定局部窗口内前序词元的稀疏注意力，保留缩写 SWA
 - soft actor–critic / SAC → 柔性演员–评论员 — 最大熵异轨策略演员–评论员算法，保留缩写 SAC
+- soft-thresholding → 软阈值化 — Chapter 35
+- span → 张成 — 向量组所有线性组合构成的集合
+- **spectral norm / orthogonalized gradient / Newton–Schulz iteration** → `谱范数` / `正交化梯度` / `牛顿–舒尔茨迭代`。
 - spectral normalization → 谱规范化 — 将权重矩阵除以其最大奇异值以约束利普希茨常数的规范化方法
 - spectral steepest descent → 谱范数最速下降 — 在谱范数（算子诱导范数）约束下求最速下降方向的矩阵优化框架
-- speculative decoding → 投机解码 — 草稿模型串行提议、目标模型单次并行验证的无损加速解码（亦称推测解码）
+- spectral theorem → 谱定理 — 实对称矩阵恒有实特征值与标准正交特征基 $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$
+- speculative decoding → 投机解码 — Ch. 39 draft-and-verify decoding acceleration
+- spike ratio → 尖峰比 — 选择性 SSM 符号窗口峰值贡献与前邻填充词元贡献之比
+- spot / interruptible capacity → 抢占式与可中断算力 — Ch. 39 preemptible cloud GPU instances
+- squashed Gaussian → 压缩高斯 — SAC 中经 $c\tanh$ 映射的有界高斯策略
+- stability ceiling → 稳定上限 — Chapter 35
+- standard error / SE → 标准误 — 样本估计量的标准差 $\sigma/\sqrt{n}$，与样本标准差 $\sigma$ 区分
+- **standard parametrization (SP) / Maximal Update Parametrization ($\mu\text{P}$) / coordinate check** → `标准参数化（SP）` / `最大更新参数化（$\mu\text{P}$）` / `坐标校验`。
 - standardization (zero-mean unit-variance) → 标准化 — 减均值除标准差 $(x-\mu)/\sigma$；与神经网络层“规范化”区分
+- state space duality / SSD → 状态空间对偶 — 衰减矩阵状态循环与因果掩码线性注意力之间的等价关系，保留缩写 SSD
 - stationary (stochastic process) → 平稳 — 平稳过程 / 平稳分布；严禁误译为力学“静止”
+- straight-through estimator (quantization surrogate gradient) → 直通估计器 — STE
+- stream code → 流编码 — 将整条消息在线映射为单个码字的编码（如算术编码）
+- Streaming Multiprocessor / SM → 流式多处理器（SM） — Chapter 13; standard NVIDIA terminology (unify from 流多处理器).
+- strong scaling / weak scaling → 强扩展 / 弱扩展 — Chapter 13; fixed global batch vs. fixed per-GPU batch.
 - structured preconditioner → 结构化预条件子 — 利用克罗内克积等结构近似曲率矩阵的二阶预条件子（如 K-FAC、Shampoo）
 - structured state space sequence model / S4 → 结构化状态空间序列模型 — 基于 HiPPO 初始化的连续时间线性状态空间层，保留缩写 S4
+- subgradient / subdifferential → 次梯度 / 次微分 — Chapter 35
+- sublevel set → 下水平集 — Chapter 35
 - subsampling (frequent words / statistics) → 子采样 — 高频词随机丢弃或统计子样本抽取；与空间“下采样”严格区分
+- support overlap → 支集重叠 — 凡 $p_T(\mathbf{x}) > 0$ 处均有 $p_S(\mathbf{x}) > 0$ 的重要性加权前提条件
+- surprisal → 惊奇度 — 自信息 $-\log p(x)$ 的别称
+- surrogate loss → 替代损失 — scalar objective whose gradient equals the policy gradient estimator
 - SwiGLU → SwiGLU — 基于 Swish 门控线性单元的前馈网络激活层，专名保留英文
+- symplectic Euler / leapfrog → 辛欧拉法 / 蛙跳法 — Ch. 38 standard
+- tangent kernel / neural tangent kernel → 切线核 / 神经切线核 — state-coupling kernel for function approximation
+- tape / Wengert list → 磁带 / Wengert 列表 — reverse-mode autodiff trace; Chapter 34
+- target encoding → 目标编码 — 用各类别训练行目标均值替代类别特征的编码方式
+- target leakage → 目标泄漏 — 仅在被预测事件发生后才可得的特征导致验证分数虚高
+- telescoping sum / telescoping argument → 裂项相消 / 裂项相消论证 — standard Chinese mathematical phrasing (replaces 望远镜抵消)
+- temperature scaling → 温度缩放 — 固定权重、仅在留出验证集上拟合标量温度 $T > 0$ 的事后校准方法
 - temporal-difference learning / TD learning → 时序差分学习 — 结合蒙特卡罗采样与动态规划自举的强化学习方法，保留缩写 TD
 - Thompson sampling → 汤普森采样 — 按参数后验分布采样并执行贪心最优动作的贝叶斯探索策略
-- time per output token / TPOT → 每输出词元耗时 — 自回归解码阶段生成相邻词元的平均间隔延迟，保留缩写 TPOT
-- time to first token / TTFT → 首词元延迟 — 从请求到达至返回首个生成词元的端到端耗时，保留缩写 TTFT
+- Tikhonov regularization → Tikhonov 正则化 — 保持人名拉丁字母 + 空格 + 正则化
+- time per output token / TPOT → 每输出词元时间 — Ch. 39 model serving decode latency metric
+- time to first token / TTFT → 首词元时间 — Ch. 39 model serving prefill latency metric
 - token → 词元 — 衍生词：词元化（tokenize）、词表（vocabulary）
 - tokenizer → 分词器 — 亦称词元分析器
 - Tools for Deep Learning (book part) → 深度学习工具
+- total variation → 全变差 — 概率分布间最大事件概率差 $\textrm{TV}(P, Q)$
+- trajectory stitching / stitching → 轨迹拼接 — 离线 Q 学习跨回合拼接子轨迹以超越采集策略
+- translation equivariance / translation invariance → 平移等变性 / 平移不变性 — 区分保留位置的等变性与丢弃位置的不变性
+- transport plan / coupling → 传输计划 / 耦合 — 具有给定边缘分布的联合分布 $\gamma$
+- truncation bootstrap → 截断自举 — bootstrapping value at time-limit truncation
 - trust region policy optimization / TRPO → 信赖域策略优化 — 在 KL 散度信赖域球内单调改进策略的二阶强化学习算法，保留缩写 TRPO
-- trust-region method → 信赖域法 — 在局部二次模型可信球半径内求解子问题的非线性优化方法
-- Tweedie's formula → Tweedie 公式 — 连接高斯加噪边缘分数函数与干净样本后验均值的恒等式
+- trust-region method → 信赖域方法 — Chapter 35
+- Tweedie's formula → Tweedie 公式 — 联系最优去噪器后验均值与加噪密度的分数：$\mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}] = \tilde{\mathbf{x}} + \sigma^2 \nabla \log p_\sigma(\tilde{\mathbf{x}})$
+- typical set → 典型集 — 渐近均分性质下承载几乎全部概率质量的序列集合
+- unified memory → 统一内存 — Ch. 39 shared CPU/GPU memory pool (e.g., Apple Silicon, DGX Spark)
 - union bound → 并集界 — 亦称布尔不等式；严禁机器误译为“联盟”
+- uniquely decodable → 唯一可译 — 任意码字拼接只有唯一解析方式的编码性质
+- unit roundoff → 单位舍入误差 — Chapter 35
+- update-to-data ratio / UTD → 更新–数据比 — 每步环境交互对应的梯度更新次数
 - upper confidence bound / UCB → 置信上界 — 乐观面对不确定性的多臂老虎机探索准则，保留缩写 UCB
 - v-prediction / velocity prediction → 速度预测 — 扩散与流匹配模型直接预测速度场的参数化目标
+- variance-exploding (VE) path → 方差爆炸（VE）路径 — 保持 $\alpha_t = 1$ 且令 $\sigma_t$ 随时间增长的高斯路径
+- variance-exploding SDE / VE-SDE → 方差爆炸 SDE / VE-SDE — Ch. 38 standard
+- variance-preserving (VP) path → 保方差（VP）路径 — 满足 $\alpha_t^2 + \sigma_t^2 = 1$ 的高斯加噪路径（DDPM）
 - variance-preserving path / VP path → 方差保持路径 — 总方差保持恒定的高斯扩散插值路径（配对方差爆炸路径 VE path）
+- variance-preserving SDE / VP-SDE → 保方差 SDE / VP-SDE — Ch. 38 standard
 - VC dimension → VC 维 — Vapnik–Chervonenkis 维数
 - vector–Jacobian product / VJP → 向量雅可比积 — 反向模式自动微分基本运算，保留缩写 VJP
+- wake word → 唤醒词 — 语音助手触发词（如 Hey Siri / Alexa）
+- wall-clock time → 挂钟时间 — Chapter 13; prefer 挂钟时间 over 墙钟时间 across all chapters.
+- **warmup–stable–decay (WSD) / cumulative learning-rate budget / frozen noise** → `预热–平稳–衰减（WSD）` / `累积学习率预算` / `冻结噪声`。
 - warmup–stable–decay schedule / WSD → 预热–稳定–衰减调度 — 恒定峰值学习率配合末期快速退火的大模型学习率调度，保留缩写 WSD
 - Wasserstein distance → Wasserstein 距离 — 最优传输度量（如 $1$-Wasserstein 距离、$2$-Wasserstein 距离）
+- Wasserstein gradient flow → Wasserstein 梯度流 — Ch. 38 standard
+- weight tying (shared embedding/head weights) → 权重绑定 — shared parameter reference
+- Welch's bound → Welch 界 — $m > d_k$ 个单位键平均平方内积的几何下界
 - WGAN-GP → 带梯度惩罚的 WGAN — 用梯度范数惩罚替代权重裁剪的 Wasserstein GAN，保留缩写 WGAN-GP
-- zero-centered gradient penalty → 零中心梯度惩罚 — 在真实或生成分布上直接惩罚判别器梯度平方范数的 $R_1$/$R_2$ 正则项
-- zero-order hold / ZOH → 零阶保持 — 假设采样步内输入恒定的连续状态空间精确离散化方法，保留缩写 ZOH
+- witness (MMD) → 见证函数 — 达到 MMD 上确界的最优检验函数
+- witness function → 见证函数 — MMD 在 RKHS 单位球上的最优检验函数
+- Woodbury identity / Sherman–Morrison formula → Woodbury 恒等式 / Sherman–Morrison 公式 — 矩阵经低秩或秩 1 改动后的逆更新公式
 - ZeRO / Zero Redundancy Optimizer → 零冗余优化器 — 按阶段（ZeRO-1/2/3）消除数据并行状态冗余的分布式优化器，保留缩写 ZeRO
+- **zero ablation / mean ablation / activation patching** → `置零消融` / `均值消融` / `激活修补`。
+- zero-centered gradient penalty → 零中心梯度惩罚 — $R_1$ 与 $R_2$，惩罚输入梯度平方范数并在 $q = p$ 处为零
+- zero-order hold / ZOH → 零阶保持 — 假设采样步内输入恒定的连续状态空间精确离散化方法，保留缩写 ZOH
 <!-- l10n:lexicon-end -->
