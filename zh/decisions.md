@@ -44,6 +44,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - all-gather / All-Gather → 全收集 — 集合通信原语，首次出现可注（All-Gather）
 - all-reduce / All-Reduce → 全归约 — 集合通信原语，环形变体为环形全归约（Ring All-Reduce）
 - all-to-all / All-to-All → 全对全通信 — MoE 专家并行跨卡路由原语，首次出现可注（All-to-All）
+- approximate KL → 近似 KL — PPO 批内监控指标 $\log\pi_{\theta_{\textrm{old}}}-\log\pi_\theta$ 均值
 - arithmetic intensity (Roofline) → 算术强度 — 每字节访存对应的浮点运算次数（FLOPs/Byte）
 - **attention pooling** → `注意力汇聚`。
 - attention scoring function → 注意力评分函数 — 第 10 章查询与键的相容性打分函数 $a(\mathbf{q}, \mathbf{k})$
@@ -119,6 +120,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - early stopping → 早停 — 依据验证集表现提前终止训练的正则化方法
 - Eckart–Young–Mirsky theorem → Eckart–Young–Mirsky 定理 — 截断奇异值分解最优低秩逼近定理
 - effective number of parameters → 有效参数量 — $\textrm{df}(\lambda) = \sum_j \mu_j / (\mu_j + \lambda)$
+- effective sample size → 有效样本量 — 重要性权重均匀度 $N_{\textrm{eff}} = 1/\sum_j \bar{w}_j^2$
 - elementwise → 按元素 — 与“按行”（rowwise）、“按列”（columnwise）配对
 - epistemic uncertainty → 认知不确定性 — 因有限样本导致的模型参数不确定性，按 $1/\sqrt{n}$ 缩小
 - Euler–Maruyama scheme → 欧拉–丸山格式 — 随机微分方程一阶离散化格式（丸山恢复日文汉字）
@@ -135,6 +137,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - feature map (CNN spatial tensor) → 特征图 — 卷积层空间激活张量；“特征映射”仅用于核方法 $\phi(\mathbf{x})$
 - Fisher divergence → 费希尔散度 — 两个概率分布分数函数之差的均方距离
 - Fisher information matrix / FIM → 费希尔信息矩阵 — 对数似然计分函数的协方差矩阵
+- fitted TD → 拟合时序差分 — 评论员向包含自身预测的目标反复回归（拟合 TD）
 - FlashAttention → FlashAttention — 分块片上融合精确注意力算法，专名保留英文
 - flow matching → 流匹配 — 直接回归生成概率路径边缘速度场的连续生成建模框架
 - flow-map distillation → 流映射蒸馏 — 学习任意两时刻间积分流映射的少步扩散蒸馏
@@ -244,13 +247,17 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - patchify → 分块化 — 步幅等于核大小的无重叠切块投影
 - pathwise gradient / reparameterization gradient → 路径梯度 / 重参数化梯度 — continuous-action gradient through a differentiable critic
 - patience (early stopping) → 耐心 — 早停允许验证指标连续无改善的轮数窗口
+- performance difference lemma → 性能差异引理 — Kakade–Langford 策略回报差恒等式
 - performative prediction → 施为预测 — 模型预测触发动作并反过来改变未来数据分布的现象
 - permutation test → 置换检验 — 基于可交换性重排样本标签的精确非参数假设检验
+- pessimism → 悲观主义 — 离线强化学习中按数据稀薄程度惩罚不确定估值（LCB / CQL）
 - pinned memory → 锁页内存 — Chapter 13; page-locked host memory for DMA transfers.
 - Pinsker's inequality → Pinsker 不等式 — 用 KL 散度给出全变分距离上界的不等式
+- Polyak averaging → Polyak 平均 — 目标网络指数滑动平均 $w^- \leftarrow \nu w + (1-\nu)w^-$
 - pooling → 汇聚 — 本书统一用汇聚层 / 最大汇聚 / 平均汇聚 / 注意力汇聚；§6.5 首见注“亦称池化”
 - Post-Norm → 后置规范化 — 残差相加之后施加层规范化，保留英文对照 Post-Norm
 - post-training → 后训练 — 预训练之后的指令微调、偏好对齐与强化学习阶段统称
+- potential-based shaping → 基于势能的塑形 — 叠加 $\gamma\Phi(s')-\Phi(s)$ 的奖励塑形
 - Pre-Norm → 前置规范化 — 子层入口处施加层规范化以保持残差主干恒等畅通，保留英文对照 Pre-Norm
 - precision (classification metric) → 精确率 — 阳性预测值 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$；定义处可注“亦称查准率”，禁用裸“精度”
 - precision (floating-point format) → 精度 — 用于单精度、半精度、混合精度、低精度
@@ -260,6 +267,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - prefill (LLM inference) → 预填充 — 并行处理输入提示词元并构建初始 KV 缓存的计算密集阶段
 - prefill–decode disaggregation / PD disaggregation → 预填充–解码分离 — 将预填充与解码部署在不同硬件实例池的服务架构
 - **previous-token head / induction head / K-composition / V-composition** → `前词元头` / `归纳头` / `K-组合` / `V-组合`。
+- primacy bias → 首因偏差 — 高更新比下过度拟合早期转移导致后续学习能力退化
 - probability-flow ODE → 概率流常微分方程 — 与扩散随机微分方程共享完全相同边缘分布族的确定性常微分方程
 - proximal policy optimization / PPO → 近端策略优化 — 基于截断概率比代理目标的一阶策略优化算法，保留缩写 PPO
 - pseudospectrum → 伪谱 — 非正规矩阵在微小扰动下特征值可能漂移到的复平面区域
@@ -269,6 +277,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - quantized LoRA / QLoRA → 量化低秩适配 — 4 位 NF4 量化底座配对高精度 LoRA 适配器的微调方法，保留缩写 QLoRA
 - quasi-Newton method → 拟牛顿法 — 仅利用一阶梯度差迭代逼近逆海森矩阵的二阶优化方法（如 BFGS、L-BFGS）
 - Rademacher complexity → Rademacher 复杂度 — 度量假设类拟合随机正负号能力的泛化容量指标
+- random shooting → 随机打靶 — MPC 中采样多条候选动作序列并在世界模型内推演择优
 - recall (classification metric) → 召回率 — 真正例率 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$；定义处可注“亦称查全率”
 - receptive field / effective receptive field → 感受野 / 有效感受野 — 区分理论感受野与有效感受野
 - rectified flow → 整流流 — 沿直线插值路径训练常微分方程速度场的流匹配方法；首次出现注（Rectified Flow）
@@ -284,6 +293,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - residual block body (non-skip branch) → 主体 — unified across Ch. 5
 - residual stream → 残差流 — Transformer 各层注意力头与前馈网络共同读写的主干表示通道
 - **residual stream / QK circuit / OV circuit** → `残差流` / `QK 电路` / `OV 电路`。
+- return conditioning → 回报条件化 — Decision Transformer 等以目标未来回报为条件的序列策略建模
 - reverse-time SDE → 逆时随机微分方程 — 依赖边缘分数函数从纯噪声逆向生成样本的随机微分方程
 - reward hacking → 奖励投机 — 策略利用奖励模型漏洞刷高代理分数而偏离真实意图的现象
 - reward-to-go → 未来回报 — discounted return from step t onward
@@ -291,6 +301,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - ridge point (Roofline) → 屋脊拐点 — 算力屋顶与访存带宽斜线相交的临界算术强度 $I^* = P/\beta$；勿译“岭点”
 - ridge regression → 岭回归 — 统计学中的 $\ell_2$ 范数平方惩罚线性回归
 - ring allreduce → 环形全归约 — Chapter 13; reduce-scatter followed by all-gather.
+- RLVR → 基于可验证奖励的强化学习（RLVR） — 针对确定性验证器/测试套件的序列强化学习后训练
 - RMSNorm / root mean square layer normalization → 均方根层规范化 — 省略均值中心化仅按均方根缩放的层规范化，简称 RMSNorm
 - Roofline model → Roofline 模型 — 以算术强度为横轴刻画算力上限与带宽上限的性能包络模型
 - rotary position embedding / RoPE → 旋转位置编码 — 对查询与键施加相对位置复平面旋转的位置编码，保留缩写 RoPE
@@ -317,6 +328,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - spectral steepest descent → 谱范数最速下降 — 在谱范数（算子诱导范数）约束下求最速下降方向的矩阵优化框架
 - speculative decoding → 投机解码 — 草稿模型串行提议、目标模型单次并行验证的无损加速解码（亦称推测解码）
 - spike ratio → 尖峰比 — 选择性 SSM 符号窗口峰值贡献与前邻填充词元贡献之比
+- squashed Gaussian → 压缩高斯 — SAC 中经 $c\tanh$ 映射的有界高斯策略
 - standard error / SE → 标准误 — 样本估计量的标准差 $\sigma/\sqrt{n}$，与样本标准差 $\sigma$ 区分
 - **standard parametrization (SP) / Maximal Update Parametrization ($\mu\text{P}$) / coordinate check** → `标准参数化（SP）` / `最大更新参数化（$\mu\text{P}$）` / `坐标校验`。
 - standardization (zero-mean unit-variance) → 标准化 — 减均值除标准差 $(x-\mu)/\sigma$；与神经网络层“规范化”区分
@@ -344,12 +356,14 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - token → 词元 — 衍生词：词元化（tokenize）、词表（vocabulary）
 - tokenizer → 分词器 — 亦称词元分析器
 - Tools for Deep Learning (book part) → 深度学习工具
+- trajectory stitching / stitching → 轨迹拼接 — 离线 Q 学习跨回合拼接子轨迹以超越采集策略
 - translation equivariance / translation invariance → 平移等变性 / 平移不变性 — 区分保留位置的等变性与丢弃位置的不变性
 - truncation bootstrap → 截断自举 — bootstrapping value at time-limit truncation
 - trust region policy optimization / TRPO → 信赖域策略优化 — 在 KL 散度信赖域球内单调改进策略的二阶强化学习算法，保留缩写 TRPO
 - trust-region method → 信赖域法 — 在局部二次模型可信球半径内求解子问题的非线性优化方法
 - Tweedie's formula → Tweedie 公式 — 连接高斯加噪边缘分数函数与干净样本后验均值的恒等式
 - union bound → 并集界 — 亦称布尔不等式；严禁机器误译为“联盟”
+- update-to-data ratio / UTD → 更新–数据比 — 每步环境交互对应的梯度更新次数
 - upper confidence bound / UCB → 置信上界 — 乐观面对不确定性的多臂老虎机探索准则，保留缩写 UCB
 - v-prediction / velocity prediction → 速度预测 — 扩散与流匹配模型直接预测速度场的参数化目标
 - variance-preserving path / VP path → 方差保持路径 — 总方差保持恒定的高斯扩散插值路径（配对方差爆炸路径 VE path）
