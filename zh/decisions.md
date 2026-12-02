@@ -36,6 +36,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - adaptive layer norm zero / adaLN-Zero → 零初始化自适应层规范化 — DiT 条件注入层，保留缩写 adaLN-Zero
 - adaptive overfitting → 自适应过拟合 — 根据先前测试集反馈反复选择模型导致的测试集过拟合
 - Advanced (book part) → 进阶篇
+- **Advanced** (Part title) → `进阶篇`（与 `基础篇` 平行）。
 - agentic AI → 智能体式 AI — 前言与正文统一译法，首次出现可括号附英文
 - aleatoric uncertainty → 偶然不确定性 — 数据本身固有的不可约随机性，与认知不确定性配对
 - aliasing → 混叠 — 步幅下采样产生的高频信号失真
@@ -90,6 +91,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - dataset aggregation / DAgger → 数据集聚合算法 — 交互式模仿学习算法，保留缩写 DAgger
 - decode (LLM autoregressive generation) → 解码 — 与“预填充”（prefill）配对使用
 - decoupled weight decay → 解耦权重衰减 — AdamW 将权重衰减与自适应梯度缩放分离
+- **decoupled weight decay / decay timescale / equilibrium norm / rotational equilibrium** → `解耦权重衰减` / `衰减时间尺度` / `平衡范数` / `旋转平衡`。
 - DeltaNet / gated DeltaNet → DeltaNet / 门控 DeltaNet — 基于 Delta 纠错法则的线性注意力架构，专名保留英文
 - denoising diffusion implicit model / DDIM → 去噪扩散隐式模型 — 确定性非马尔可夫扩散采样器，保留缩写 DDIM
 - denoising diffusion probabilistic model / DDPM → 去噪扩散概率模型 — 保留缩写 DDPM
@@ -133,19 +135,23 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - gated linear attention / GLA → 门控线性注意力 — 带数据相关遗忘门控的矩阵状态递推，保留缩写 GLA
 - generalization gap → 泛化差距 — $R[\hat{f}] - R_{\textrm{emp}}[\hat{f}]$
 - generalized advantage estimation / GAE → 广义优势估计 — 指数加权多步 TD 残差优势估计，保留缩写 GAE
+- **global-norm gradient clipping / guard vs. brake / weight averaging (EMA)** → `全局范数梯度裁剪` / `护栏对比刹车` / `权重平均（EMA）`。
 - goodput (training / serving systems) → 有效吞吐量 — 满足容错或延迟 SLO 的有效吞吐率；首次出现注（goodput）
 - gradient checking (finite-difference verification) → 梯度检验 — unified across Ch. 1, 2, 4, 5 (distinguished from gradient inspection 梯度检视)
 - gradient-noise scale → 梯度噪声尺度 — 衡量随机梯度信噪比并决定临界批量的标量指标
+- **gradient-noise scale / critical batch size / linear scaling / square-root scaling** → `梯度噪声尺度` / `临界批量大小` / `线性缩放` / `平方根缩放`。
 - gridding (dilation) → 网格效应 — 恒定空洞率导致的稀疏格点采样伪影
 - grokking → 顿悟 — 算法任务上先快速记忆训练表、许久后验证准确率骤升至泛化的现象，首见注（grokking）
 - group relative policy optimization / GRPO → 组相对策略优化 — 以同提示组内平均奖励为基线的无评论员策略优化，保留缩写 GRPO
 - grouped-query attention / GQA → 分组查询注意力 — 多个查询头共享一组键值头以压缩 KV 缓存，保留缩写 GQA
 - Hadamard product → Hadamard 积 — 与 glossary 一致，保留英文人名 Hadamard
 - Hamiltonian Monte Carlo / HMC → 哈密顿蒙特卡罗 — 利用哈密顿动力学提议远距离样本的 MCMC 方法，保留缩写 HMC
+- **heavy-ball momentum / critical damping / Nesterov momentum** → `重球动量` / `临界阻尼` / `Nesterov 动量`。
 - high-bandwidth memory / HBM → 高带宽显存 — GPU 主显存，保留缩写 HBM
 - Hoeffding's inequality → 霍夫丁不等式 — 有界独立随机变量之和的指数集中不等式
 - hook (module callback) → 钩子 — forward/backward hooks 前向/反向钩子
 - hybrid SSM–attention architecture → 混合状态空间–注意力架构 — 交替堆叠线性递推层与精确自注意力层的架构
+- **ill-conditioning / condition number** → `病态条件` / `条件数`。
 - Image Models (book part) → 图像模型
 - induction head → 归纳头 — 检索历史上下文中 `[A][B] ... [A]` 模式并预测 `[B]` 的双层注意力回路
 - inductive bias → 归纳偏置 — 模型架构内建的先验假设
@@ -205,6 +211,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - mutual information neural estimation / MINE → 互信息神经估计 — 基于 Donsker–Varadhan 表示的互信息下界估计，保留缩写 MINE
 - neural ODE → 神经常微分方程 — 用神经网络参数化连续时间向量场的模型
 - Newton–Schulz iteration → Newton–Schulz 迭代 — 仅用矩阵乘法快速逼近极分解正交因子的多项式迭代
+- **noise ball / excess loss / interpolating regime** → `噪声球` / `超额损失` / `插值区间`。
 - normalization (neural network layer) → 规范化 — 本书统一用批量规范化 / 层规范化 / 组规范化 / 谱规范化；§7.3 首见注“亦称归一化”
 - normalizing flow → 归一化流 — 基于可逆变换与雅可比行列式的精确似然生成模型
 - off-policy → 异轨策略 — 行为策略与目标策略不同；严禁译为“离线策略”（避免与离线强化学习冲突）
@@ -230,6 +237,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - precision (floating-point format) → 精度 — 用于单精度、半精度、混合精度、低精度
 - preconditioner → 预条件子 — 改善海森矩阵条件数的缩放矩阵或算子；严禁译为“预处理器”
 - preconditioning (numerical optimization) → 预条件 — 数值优化曲率重缩放；严禁译为“预处理”（数据预处理）
+- **preconditioning / preconditioner** → `预处理` / `预条件子`（全章统一，不用“预处理器”）。
 - prefill (LLM inference) → 预填充 — 并行处理输入提示词元并构建初始 KV 缓存的计算密集阶段
 - prefill–decode disaggregation / PD disaggregation → 预填充–解码分离 — 将预填充与解码部署在不同硬件实例池的服务架构
 - probability-flow ODE → 概率流常微分方程 — 与扩散随机微分方程共享完全相同边缘分布族的确定性常微分方程
@@ -269,6 +277,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - score function (diffusion density gradient) → 分数函数 — 对数数据密度关于样本的梯度 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$
 - score function (likelihood parameter gradient) → 计分函数 — 对数似然关于模型参数的梯度 $\nabla_\theta \log p_\theta(\mathbf{x})$
 - sharding (distributed training state) → 分片 — 分布式状态切分（ZeRO/FSDP）；与张量下标“切片”（slicing）严格区分
+- **sharpness / progressive sharpening / edge of stability** → `锐度` / `渐进锐化` / `稳定性边缘`。
 - shatter → 打散 — 假设类在 $m$ 个点上能实现全部 $2^m$ 种二元标注
 - shrinkage factor → 收缩因子 — 岭回归沿特征向量方向的系数 $\mu_j / (\mu_j + \lambda)$
 - skip-gram → 跳元模型 — 每页首次出现注（skip-gram）
@@ -276,10 +285,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - sliding-window attention / SWA → 滑动窗口注意力 — 每个词元仅关注固定局部窗口内前序词元的稀疏注意力，保留缩写 SWA
 - soft actor–critic / SAC → 柔性演员–评论员 — 最大熵异轨策略演员–评论员算法，保留缩写 SAC
 - soft-thresholding → 软阈值化 — $\ell_1$ 范数的近端算子更新步
+- **spectral norm / orthogonalized gradient / Newton–Schulz iteration** → `谱范数` / `正交化梯度` / `牛顿–舒尔茨迭代`。
 - spectral normalization → 谱规范化 — 将权重矩阵除以其最大奇异值以约束利普希茨常数的规范化方法
 - spectral steepest descent → 谱范数最速下降 — 在谱范数（算子诱导范数）约束下求最速下降方向的矩阵优化框架
 - speculative decoding → 投机解码 — 草稿模型串行提议、目标模型单次并行验证的无损加速解码（亦称推测解码）
 - standard error / SE → 标准误 — 样本估计量的标准差 $\sigma/\sqrt{n}$，与样本标准差 $\sigma$ 区分
+- **standard parametrization (SP) / Maximal Update Parametrization ($\mu\text{P}$) / coordinate check** → `标准参数化（SP）` / `最大更新参数化（$\mu\text{P}$）` / `坐标校验`。
 - standardization (zero-mean unit-variance) → 标准化 — 减均值除标准差 $(x-\mu)/\sigma$；与神经网络层“规范化”区分
 - stationary (stochastic process) → 平稳 — 平稳过程 / 平稳分布；严禁误译为力学“静止”
 - straight-through estimator (quantization surrogate gradient) → 直通估计器 — STE
@@ -310,6 +321,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - VC dimension → VC 维 — Vapnik–Chervonenkis 维数
 - vector–Jacobian product / VJP → 向量雅可比积 — 反向模式自动微分基本运算，保留缩写 VJP
 - wake word → 唤醒词 — 语音助手触发词（如 Hey Siri / Alexa）
+- **warmup–stable–decay (WSD) / cumulative learning-rate budget / frozen noise** → `预热–平稳–衰减（WSD）` / `累积学习率预算` / `冻结噪声`。
 - warmup–stable–decay schedule / WSD → 预热–稳定–衰减调度 — 恒定峰值学习率配合末期快速退火的大模型学习率调度，保留缩写 WSD
 - Wasserstein distance → Wasserstein 距离 — 最优传输度量（如 $1$-Wasserstein 距离、$2$-Wasserstein 距离）
 - weight tying (shared embedding/head weights) → 权重绑定 — shared parameter reference
