@@ -12,6 +12,8 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - aleatoric uncertainty & epistemic uncertainty → 우연적 불확실성과 인식적 불확실성 — irreducible data noise vs. 1/sqrt(n)-reducible parameter ignorance
 - argument (Python function call) → 인자 — distinct from learnable model parameter 매개변수
 - arithmetic intensity (Roofline) → 산술 강도 — FLOPs per byte transferred (연산 강도 accepted)
+- asynchronous command queue, synchronization point, & pinned memory → 비동기 명령 큐, 동기화 지점 및 고정 메모리 — non-blocking GPU kernel dispatch, host scalar readout stalls, and page-locked DMA host buffers
+- atomic five-compartment training checkpoint → 원자적 5개 구획 훈련 체크포인트 — crash-safe .tmp + os.replace archive of model state, optimizer moments, PRNG state, step, and config
 - attention pooling → 어텐션 풀링 — Ch. 10 Nadaraya–Watson & QKV value aggregation
 - attention scoring function → 어텐션 스코어 함수 — Ch. 10 compatibility function a(q, k)
 - attention sink → 어텐션 싱크 — Ch. 11 KV-cache initial-token sink; never 어텐션 풀링
@@ -31,6 +33,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - bootstrap (statistical resampling) → 부트스트랩 — Ch. 36.5 resampling; distinct from RL TD 부트스트래핑
 - bootstrap, permutation test, & benjamini–hochberg fdr → 부트스트랩, 순열 검정 및 Benjamini–Hochberg 거짓 발견율 제어 — 36.5 Statistics; abbr: FDR, BH
 - bootstrapping (TD reinforcement learning) → 부트스트래핑 — Ch. 14.3 TD target update from an estimate
+- caching allocator (three GPU memory views) → 캐싱 할당자 — live tensor bytes nested inside the framework's reserved slab pool and CUDA driver allocation (nvidia-smi)
 - catastrophic cancellation → 파국적 상쇄 — leading-digit loss when subtracting nearly equal floats
 - central difference & forward difference → 중심 차분과 전방 차분 — O(h^2) vs. O(h) finite-difference approximations
 - channel-first & channel-last → 채널 우선과 채널 후위 — (B, C, H, W) PyTorch layout vs. (B, H, W, C) JAX/TensorFlow layout
@@ -42,6 +45,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - concatenate (tensor operation) → 이어붙이기 — verb 이어붙이다 (연접 / 결합 accepted); distinct from topological 연결 (connection)
 - conditional flow matching & v-prediction → 조건부 플로 매칭과 속도 예측 — 17.2.2 Conditional Flow Matching; abbr: FM, CFM
 - conditional independence → 조건부 독립 — X perp Y | Z
+- configuration object & builder function → 설정 객체와 빌더 함수 — serializable @dataclass hyperparameters paired with a build(cfg) factory
 - confusion matrix → 혼동 행렬 — q x q contingency table of true vs. predicted classes (TP/FP/FN/TN)
 - consistency model, meanflow, & flow-map distillation → 일관성 모델, MeanFlow 및 플로 맵 증류 — 17.8.2 Flow Maps; abbr: CM, MeanFlow, DMD
 - continuous batching & chunked prefill → 연속 배칭과 청크 프리필 — 30.2 Continuous Batching and Chunked Prefill; 39.7 Model Serving
@@ -70,6 +74,9 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - double descent & benign overfitting → 이중 하강과 양성 과적합 — 36.10.3 Interpolation and Double Descent
 - downsampling (spatial / temporal resolution) → 다운샘플링 — distinct from statistical/NLP 서브샘플링 (subsampling)
 - dropout → 드롭아웃 — gloss (dropout) at most once per page
+- dry run (lazy shape materialization) → 드라이런 — single dummy forward pass materializing deferred input dimensions before custom initialization
+- dynamic range, subnormal numbers, master weights, & dynamic loss scaling → 동적 범위, 비정규수, 마스터 가중치 및 동적 손실 스케일링 — exponent vs. mantissa trade-off, fp32 master copy preventing update swamping, and S-scaled fp16 backward pass
+- eager execution & compiled execution (graph tracing) → 즉시 실행과 컴파일 실행 (그래프 추적) — statement-by-statement Python execution vs. traced symbolic computation graph
 - early stopping → 조기 종료 — halting training when validation loss stops improving
 - eckart–young–mirsky theorem & pseudospectrum → Eckart–Young–Mirsky 정리와 유사 스펙트럼 — 33.4–33.5
 - edge (computer vision) → 에지 — 에지 검출, 에지 맵; distinct from graph 간선 and image border 테두리/경계
@@ -78,6 +85,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - elementwise → 원소별 — 요소별 accepted; paired with 행별 (rowwise) and 열별 (columnwise)
 - empirical risk & population risk → 경험적 위험과 모집단 위험 — finite-sample training average vs. expected test loss; 일반화 격차 (generalization gap)
 - epoch → 에포크 — NIKL standard loanword; 에폭 accepted
+- execution hooks & GPU atomic-addition non-associativity → 실행 훅과 GPU 원자적 덧셈 비결합법칙 — non-invasive forward/backward callbacks and thread-order floating-point variance on GPUs
 - expectation–maximization & evidence lower bound → 기댓값 최대화 알고리즘과 증거 하한 — 36.7 Latent Variables, EM, and the ELBO; abbr: EM, ELBO
 - experience replay buffer & target network → 경험 리플레이 버퍼와 타깃 네트워크 — 15.4 Deep Q-Networks; abbr: DQN
 - explaining away → 설명해 버리기 — coupling of independent causes when conditioning on a common effect
@@ -151,10 +159,13 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - maximal update parametrization → 최대 업데이트 매개변수화 — 9.9.2 Maximal Update Parametrization (μP); abbr: μP, muP
 - memory footprint → 메모리 사용량 — 메모리 점유량 accepted; never bare 메모리
 - memory-bandwidth-bound (Roofline) → 메모리 대역폭 병목 — short form 메모리 병목
+- meta device (zero-allocation shape inspection) → 메타 장치 — abstract shape/dtype tracing (torch.device('meta'), nnx.eval_shape) without allocating tensor storage
 - mine & infonce → 상호정보량 신경망 추정과 InfoNCE — 37.7 Estimating Mutual Information; abbr: MINE, InfoNCE
 - minimizer / minimum point → 최소화점 / 최소점 — never 최솟점 (한자어 + 점 takes no 사이시옷; contrast 최솟값)
+- missing keys & unexpected keys (partial checkpoint audit) → 누락된 키와 예상치 못한 키 — diagnostic key-set differences audited when loading pretrained backbones
 - mixed-precision training → 혼합 정밀도 훈련 — 13.4.2 Mixed Precision; abbr: bf16, fp16, fp8, tf32
 - mixture of experts, router, active parameters, & load-balancing loss → 전문가 혼합, 라우터, 활성 매개변수 및 부하 분산 손실 — 11.7; abbr: MoE
+- module tree & registry → 모듈 트리와 레지스트리 — hierarchical module container table traversed recursively by optimizers, checkpoints, and device moves
 - multi-head latent attention → 멀티헤드 잠재 어텐션 — 11.3.3.2 Low-Rank Key–Value Projections; abbr: MLA
 - multilayer perceptron & exclusive-OR → 다층 퍼셉트론과 배타적 논리합 — stacked affine + nonlinear hidden layers overcoming linear monotonicity/XOR limits; abbr: MLP, XOR
 - muon → Muon — 9.6 Muon optimizer; keep Latin script
@@ -204,6 +215,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - qk circuit and ov circuit → QK 회로와 OV 회로 — 10.7.1.1 QK and OV Circuits; abbr: QK, OV
 - quasi-newton methods & trust-region methods → 준뉴턴법과 신뢰 영역 기법 — 35.2 Curvature Methods; abbr: BFGS, L-BFGS
 - rademacher complexity & vc dimension → Rademacher 복잡도와 VC 차원 — 36.10.2; abbr: VC
+- random Fourier features → 무작위 푸리에 특성 — fixed buffer projection cos(XW + b) approximating shift-invariant kernels (Rahimi & Recht, 2007)
 - random-label memorization & interpolation threshold → 무작위 레이블 암기와 보간 임계점 — fitting corrupted labels to zero training error and the ill-conditioned cliff at h = n
 - rank (matrix) → 랭크 — 저랭크 근사, 저랭크 적응; gloss 계수(rank) at Ch. 33 definition so it never collides with polynomial 계수 (coefficient)
 - recall (classification metric) → 재현율 — 민감도 (sensitivity) accepted at definition
@@ -213,6 +225,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - reinforce & variance-reduction baseline → REINFORCE 알고리즘과 분산 감소 베이스라인 — 14.7–14.8; abbr: REINFORCE
 - relativistic pairing gan → 상대론적 페어링 생성적 적대 신경망 — 16.3.1.1; abbr: RpGAN, R3GAN
 - reliability diagram & expected calibration error → 신뢰도 다이어그램과 기대 보정 오차 — binned accuracy-vs-confidence plot and weighted calibration gap; abbr: ECE
+- residual branch output-projection scaling → 잔차 분기 출력 투영 스케일링 — g = 1/sqrt(N) (GPT-2) or g = 0 zero output projection (Fixup) bounding (1 + g^2)^N variance growth
 - residual stream → 잔차 스트림 — 10.7.1 Circuits and the Residual Stream
 - retrieval-augmented generation → 검색 증강 생성 — Ch. 19 & Ch. 27; abbr: RAG
 - return (reinforcement learning) → 수익 — 할인 누적 수익, 몬테카를로 수익; distinct from Python 반환값
@@ -225,6 +238,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - roofline model → Roofline 모델 — 13.1.1.2 The Roofline Model; 루프라인 모델 accepted
 - rotary position embedding → 회전 위치 임베딩 — 10.4 Positional Information; abbr: RoPE
 - runge–kutta solvers, neural ode, & continuous adjoint method → 룽게–쿠타 솔버, 신경망 상미분방정식 및 연속 수반 기법 — 38.2–38.3; abbr: RK4, ODE
+- safetensors & zero-copy memory mapping → safetensors와 제로카피 메모리 매핑 — code-free 8-byte header-length + JSON + raw-bytes weight format preventing pickle RCE; abbr: mmap
 - score function (diffusion density gradient) → 스코어 함수 — nabla_x log p(x); 디노이징 스코어 매칭
 - selective state space model → 선택적 상태 공간 모델 — 12.5 Selective State Space Models; abbr: Mamba
 - sharding (distributed training state) → 샤딩 — ZeRO / FSDP; distinct from tensor 슬라이싱 (slicing)
@@ -238,8 +252,10 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - speculative decoding → 추측 디코딩 — 투기적 디코딩 / 추측적 디코딩 accepted
 - standard error → 표준 오차 — sigma / sqrt(n) of an estimator, distinct from population/sample 표준 편차; abbr: SE
 - standardization (zero-mean unit-variance) → 표준화 — (x - mu) / sigma; distinct from 정규화
+- state tree, trainable parameter, & non-trainable buffer → 상태 트리, 훈련 가능한 매개변수 및 비훈련 버퍼 — persistent module-tree leaves updated vs. skipped by optimizers
 - stationary (stochastic process) → 정상 — 정상 과정, 정상 분포; never 정지된
 - stein discrepancy & fisher divergence → Stein 불일치와 피셔 발산 — 37.5 Score-Based Comparisons; abbr: KSD
+- straight-through estimator, surrogate gradient, & stop-gradient → 직통 추정기, 대리 그레이디언트 및 그레이디언트 차단 — identity backward pass through discrete rounding and X + stop_gradient(f(X) - X); abbr: STE
 - structured preconditioner → 구조화 선조건자 — 35.5.5 Structured Preconditioners; abbr: K-FAC, Shampoo
 - structured state space sequence model & hippo → 구조화 상태 공간 시퀀스 모델과 HiPPO — 12.4.2; abbr: S4, S4D, HiPPO
 - subgradient → 부분 그레이디언트 — generalized gradient for nondifferentiable convex losses
@@ -255,6 +271,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - token / tokenization / vocabulary / tokenizer → 토큰 / 토큰화 / 어휘 사전 / 토크나이저 — 단어 집합 accepted for vocabulary
 - trace (matrix) → 대각합 — 트레이스 accepted
 - translation invariance → 평행이동 불변성 — never 번역 불변성 (AWS-MT bug)
+- truncated normal & gain-scaled initialization → 절단 정규 분포와 이득 스케일링 초기화 — redrawing tail samples beyond +-2 sigma and scaling std by g / sqrt(n_in)
 - trust region policy optimization & proximal policy optimization → 신뢰 영역 정책 최적화와 근접 정책 최적화 — 15.2; abbr: TRPO, PPO
 - union bound → 합사건 상한 — Boole's inequality (유니언 바운드 accepted); never 합계 상한
 - universal approximation theorem & space folding → 보편 근사 정리와 공간 접기 — 1-hidden-layer density on compact sets vs. exponential 2^m linear pieces across depth via hinges/knots
@@ -263,6 +280,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - vp / ve gaussian paths & log-snr → 분산 보존/분산 폭발 가우스 경로와 로그 신호 대 잡음비 — 17.2.1.1; abbr: VP, VE, log-SNR
 - wake word → 호출어 — spoken trigger phrase ('Hey Siri', 'Alexa')
 - warmup–stable–decay schedule → 웜업–안정–감쇠 스케줄 — 9.7 Schedules; abbr: WSD
+- weight tying & parameter freezing → 가중치 공유와 매개변수 동결 — aliasing one parameter tensor across call sites vs. disabling gradient updates on a pretrained backbone
 - wgan-gp & r1/r2 gradient penalties → 그레이디언트 페널티 WGAN과 영중심 그레이디언트 페널티 — 16.7; abbr: WGAN-GP, R1, R2
 - window → 윈도 — NIKL standard loanword (슬라이딩 윈도, 컨텍스트 윈도, 풀링 윈도); 윈도우 accepted
 - zero-1/2/3 & fully sharded data parallel → 무중복 옵티마이저(ZeRO)와 완전 샤딩 데이터 병렬화(FSDP) — 13.7.1; abbr: ZeRO, FSDP, DDP
