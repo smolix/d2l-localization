@@ -67,6 +67,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - boilerplate → 样板代码 — 与重复配置代码区分
 - bootstrap (statistical resampling) → 自助法 — 第 36.5 节有放回重采样；严格区别于强化学习“自举”
 - bootstrapping (TD reinforcement learning) → 自举 — 第 14.3 节用当前价值估计更新目标值
+- bucket / gradient bucketing → 桶 / 梯度分桶 — Chapter 13; reverse-order DDP gradient buckets.
+- buffer donation → 缓冲区捐赠 — Chapter 13; JAX/XLA in-place state reuse via donate_argnums.
 - caching allocator (GPU memory pool) → 缓存分配器 — framework-level GPU memory pool above CUDA driver
 - Cauchy–Schwarz inequality → 柯西–施瓦茨不等式 — 内积空间基本不等式
 - channel-first / channel-last (tensor layout) → 通道优先 / 通道在后 — 分别指 `(n, c, h, w)`（NCHW）与 `(n, h, w, c)`（NHWC）图像张量布局
@@ -211,6 +213,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - mixed-precision training → 混合精度训练 — 以 `bf16`/`fp16`/`fp8` 执行矩阵乘并以 `fp32` 维护主权重与累加器
 - mixture of experts / MoE → 混合专家模型 — 保留缩写 MoE
 - model family → 模型族 — 通过调节参数所能覆盖的全部映射集合
+- Model FLOPs Utilization / MFU → 模型浮点运算利用率（MFU） — Chapter 13; standard training utilization metric.
 - model predictive control / MPC → 模型预测控制 — 滚动时域在线规划与首步执行控制方法，保留缩写 MPC
 - **multi-head attention / grouped-query attention (GQA) / multi-query attention (MQA)** → `多头注意力` / `分组查询注意力（GQA）` / `多查询注意力（MQA）`。
 - multi-head latent attention / MLA → 多头潜在注意力 — 低秩联合压缩键值缓存的注意力机制，保留缩写 MLA
@@ -238,6 +241,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - patience (early stopping) → 耐心 — 早停允许验证指标连续无改善的轮数窗口
 - performative prediction → 施为预测 — 模型预测触发动作并反过来改变未来数据分布的现象
 - permutation test → 置换检验 — 基于可交换性重排样本标签的精确非参数假设检验
+- pinned memory → 锁页内存 — Chapter 13; page-locked host memory for DMA transfers.
 - Pinsker's inequality → Pinsker 不等式 — 用 KL 散度给出全变分距离上界的不等式
 - pooling → 汇聚 — 本书统一用汇聚层 / 最大汇聚 / 平均汇聚 / 注意力汇聚；§6.5 首见注“亦称池化”
 - Post-Norm → 后置规范化 — 残差相加之后施加层规范化，保留英文对照 Post-Norm
@@ -279,6 +283,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - reward hacking → 奖励投机 — 策略利用奖励模型漏洞刷高代理分数而偏离真实意图的现象
 - ridge point (Roofline) → 屋脊拐点 — 算力屋顶与访存带宽斜线相交的临界算术强度 $I^* = P/\beta$；勿译“岭点”
 - ridge regression → 岭回归 — 统计学中的 $\ell_2$ 范数平方惩罚线性回归
+- ring allreduce → 环形全归约 — Chapter 13; reduce-scatter followed by all-gather.
 - RMSNorm / root mean square layer normalization → 均方根层规范化 — 省略均值中心化仅按均方根缩放的层规范化，简称 RMSNorm
 - Roofline model → Roofline 模型 — 以算术强度为横轴刻画算力上限与带宽上限的性能包络模型
 - rotary position embedding / RoPE → 旋转位置编码 — 对查询与键施加相对位置复平面旋转的位置编码，保留缩写 RoPE
@@ -311,6 +316,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - state space duality / SSD → 状态空间对偶 — 衰减矩阵状态循环与因果掩码线性注意力之间的等价关系，保留缩写 SSD
 - stationary (stochastic process) → 平稳 — 平稳过程 / 平稳分布；严禁误译为力学“静止”
 - straight-through estimator (quantization surrogate gradient) → 直通估计器 — STE
+- Streaming Multiprocessor / SM → 流式多处理器（SM） — Chapter 13; standard NVIDIA terminology (unify from 流多处理器).
+- strong scaling / weak scaling → 强扩展 / 弱扩展 — Chapter 13; fixed global batch vs. fixed per-GPU batch.
 - structured preconditioner → 结构化预条件子 — 利用克罗内克积等结构近似曲率矩阵的二阶预条件子（如 K-FAC、Shampoo）
 - structured state space sequence model / S4 → 结构化状态空间序列模型 — 基于 HiPPO 初始化的连续时间线性状态空间层，保留缩写 S4
 - subsampling (frequent words / statistics) → 子采样 — 高频词随机丢弃或统计子样本抽取；与空间“下采样”严格区分
@@ -338,6 +345,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - VC dimension → VC 维 — Vapnik–Chervonenkis 维数
 - vector–Jacobian product / VJP → 向量雅可比积 — 反向模式自动微分基本运算，保留缩写 VJP
 - wake word → 唤醒词 — 语音助手触发词（如 Hey Siri / Alexa）
+- wall-clock time → 挂钟时间 — Chapter 13; prefer 挂钟时间 over 墙钟时间 across all chapters.
 - **warmup–stable–decay (WSD) / cumulative learning-rate budget / frozen noise** → `预热–平稳–衰减（WSD）` / `累积学习率预算` / `冻结噪声`。
 - warmup–stable–decay schedule / WSD → 预热–稳定–衰减调度 — 恒定峰值学习率配合末期快速退火的大模型学习率调度，保留缩写 WSD
 - Wasserstein distance → Wasserstein 距离 — 最优传输度量（如 $1$-Wasserstein 距离、$2$-Wasserstein 距离）
