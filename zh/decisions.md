@@ -5,6 +5,18 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 ## Lexicon
 
 <!-- l10n:lexicon -->
+- `arithmetic intensity` → `算术强度`
+- `building block` → `构建块`（避免“模块块”重字）
+- `compound scaling` → `复合缩放`
+- `depthwise / pointwise / depthwise-separable convolution` → `深度卷积 / 逐点卷积 / 深度可分离卷积`
+- `inverted bottleneck` → `倒置瓶颈`
+- `layer scale` → `层缩放`；`Global Response Normalization (GRN)` → `全局响应规范化（GRN）`
+- `patchify stem` → `分块输入主干`
+- `squeeze-and-excitation (SE)` → `挤压与激励（SE）`
+- `stem–body–head` → `输入主干–主体–分类头`
+- `structural re-parameterization` → `结构重参数化`
+- `training recipe` → `训练方案`（统一全书表述，不用“训练配方”）
+- `warmup` → `预热`；`label smoothing` → `标签平滑`；`stochastic depth` → `随机深度`
 - accuracy (classification metric) → 准确率 — 分类正确比例；禁用裸“精度”（留给浮点精度）
 - activation checkpointing (memory-compute tradeoff) → 激活检查点 — distinct from disk training checkpoints 训练检查点
 - activation checkpointing / gradient checkpointing → 激活检查点 — 反向传播时重计算中间激活（亦称激活重计算）
