@@ -38,6 +38,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - adaptive layer norm zero / adaLN-Zero → 零初始化自适应层规范化 — DiT 条件注入层，保留缩写 adaLN-Zero
 - adaptive overfitting → 自适应过拟合 — 根据先前测试集反馈反复选择模型导致的测试集过拟合
 - adjoint → 伴随量 — reverse-mode autodiff adjoint variable; Chapter 34
+- adjoint method → 伴随法 — Ch. 38 standard
 - adjoint scan → 伴随扫描 — 通过反向时间线性扫描计算扫描梯度的低显存反向传播
 - Advanced (book part) → 进阶篇
 - **Advanced** (Part title) → `进阶篇`（与 `基础篇` 平行）。
@@ -97,7 +98,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Chinchilla scaling law / compute-optimal scaling → 计算最优缩放定律 — 固定算力预算下模型规模与训练词元数的最优分配
 - chunked prefill → 分块预填充 — 将长提示拆分为固定词元块与解码请求交错批处理
 - Clairaut–Schwarz theorem → Clairaut–Schwarz 定理 — keep person names in Latin with en-dash; Chapter 34
-- classifier-free guidance / CFG → 无分类器引导（CFG） — 经随机标签丢弃在单网络内以 $\mathbf{u}_\varnothing + \gamma(\mathbf{u}_c - \mathbf{u}_\varnothing)$ 外推
+- classifier-free guidance / CFG → 无分类器引导 / CFG — Ch. 38 standard
 - co-adaptation → 共适应 — 隐藏单元彼此依赖以修补孤立训练误差的现象，首见注（co-adaptation）
 - column space / null space (kernel) → 列空间 / 零空间（核） — $\operatorname{col}\mathbf{A}$ 与 $\ker\mathbf{A}$
 - complementary slackness → 互补松弛性 — Chapter 35
@@ -111,6 +112,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - constraint qualification → 约束规范 — Chapter 35
 - continuous adjoint method → 连续伴随法 — 神经常微分方程反向传播伴随状态法
 - continuous batching → 连续批处理 — 服务系统按迭代步动态插入新请求并移出已完成序列
+- continuous normalizing flow / CNF → 连续归一化流 / CNF — Ch. 38 standard
 - control variate → 控制变量 — Chapter 35
 - convex conjugate → 凸共轭 — Chapter 35
 - cost-to-go → 未来代价 — optimal control counterpart to reward-to-go (未来回报)
@@ -135,7 +137,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - denoising diffusion implicit model / DDIM → 去噪扩散隐式模型 — 确定性非马尔可夫扩散采样器，保留缩写 DDIM
 - denoising diffusion probabilistic model / DDPM → 去噪扩散概率模型 — 保留缩写 DDPM
 - denoising score matching → 去噪分数匹配 — 回归到高斯扰动核条件分数 $-\boldsymbol\epsilon/\sigma$ 的分数学习目标
-- denoising score matching / DSM → 去噪分数匹配 — 从加噪样本回归分数函数的训练目标
+- denoising score matching / DSM → 去噪分数匹配 / DSM — Ch. 38 standard
 - descent lemma → 下降引理 — Chapter 35
 - differential entropy → 微分熵 — 连续随机变量的熵 $h(X)$
 - diffusion transformer / DiT → 扩散 Transformer（DiT） — 将图像或潜在网格切块词元化并通过 `adaLN-Zero` 调制的 Transformer 去噪主干
@@ -167,13 +169,15 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - entropy rate → 熵率 — 平稳信源的极限条件熵 $H_{\textrm{rate}}$
 - epigraph → 上方图 — Chapter 35
 - epistemic uncertainty → 认知不确定性 — 因有限样本导致的模型参数不确定性，按 $1/\sqrt{n}$ 缩小
+- Euler-Maruyama → 欧拉–丸山 — Tier-1 eponym
 - Euler–Maruyama scheme → 欧拉–丸山格式 — 随机微分方程一阶离散化格式（丸山恢复日文汉字）
 - evidence lower bound / ELBO → 证据下界 — 变分推断目标下界，保留缩写 ELBO
 - expectation–maximization / EM → 期望最大化算法 — 含潜在变量模型的迭代极大似然算法，保留缩写 EM
 - experience replay / replay buffer → 经验回放 / 经验回放池 — 异轨策略强化学习存储与重采样历史转移
 - explaining away → 解释消除 — 在共同结果被观测到后，原本独立的多个原因之间产生负相关
+- explicit score matching / ESM → 显式分数匹配 / ESM — Ch. 38 standard
 - exponential family → 指数族 — natural parameters `自然参数`, sufficient statistics `充分统计量`, log-partition function `对数配分函数`, cumulant generating function `累积量生成函数`
-- exponential integrator → 指数积分器 — 解析积分 ODE 线性漂移、仅数值近似网络项的求解器（DDIM / DPM-Solver）
+- exponential integrator → 指数积分器 — Ch. 38 standard
 - f-divergence → $f$-散度 — 凸生成函数定义的概率散度族
 - false discovery rate / FDR → 错误发现率 — 多重假设检验中错误拒绝占总拒绝比例的期望，保留缩写 FDR
 - false sharing (CPU cache line) → 伪共享 — 多核缓存行伪共享；严禁直译为“错误共享”
@@ -187,7 +191,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - FlashAttention → FlashAttention — 分块片上融合精确注意力算法，专名保留英文
 - flow map → 流映射 — 将时刻 $t$ 的状态直接映射至轨迹在更早时刻 $s \le t$ 位置的积分映射 $\Phi_{t \to s}$
 - flow matching → 流匹配 — 直接回归生成概率路径边缘速度场的连续生成建模框架
+- flow matching / conditional flow matching / CFM → 流匹配 / 条件流匹配 / CFM — Ch. 38 standard
 - flow-map distillation → 流映射蒸馏 — 学习任意两时刻间积分流映射的少步扩散蒸馏
+- Fokker-Planck equation → 福克–普朗克方程 — Tier-1 eponym
 - Fokker–Planck equation → 福克–普朗克方程 — 刻画扩散过程边缘概率密度演化的偏微分方程
 - Frobenius norm → Frobenius 范数 — 与 glossary 一致，保留英文人名 Frobenius
 - Fréchet Inception distance / FID → Fréchet Inception 距离 — 保留缩写 FID
@@ -205,6 +211,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - grokking → 顿悟 — 算法任务上先快速记忆训练表、许久后验证准确率骤升至泛化的现象，首见注（grokking）
 - group relative policy optimization / GRPO → 组相对策略优化 — 以同提示组内平均奖励为基线的无评论员策略优化，保留缩写 GRPO
 - grouped-query attention / GQA → 分组查询注意力 — 多个查询头共享一组键值头以压缩 KV 缓存，保留缩写 GQA
+- guidance scale → 引导强度 — Ch. 38 standard
 - Hadamard product → Hadamard 积 — 与 glossary 一致，保留英文人名 Hadamard
 - Hamiltonian Monte Carlo / HMC → 哈密顿蒙特卡罗 — 利用哈密顿动力学提议远距离样本的 MCMC 方法，保留缩写 HMC
 - heavy-ball momentum → 重球动量 — Chapter 35
@@ -218,6 +225,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - implicit bias → 隐式偏置 — Chapter 35
 - implicit differentiation → 隐式微分 — differentiating fixed points/optima without unrolling; Chapter 34
 - implicit generator → 隐式生成器 — 仅定义采样过程 $x' = G(z)$ 而无显式可算密度的生成模型
+- implicit score matching / ISM → 隐式分数匹配 / ISM — Ch. 38 standard
 - improper integral → 反常积分 — standard calculus term; Chapter 34
 - induction head → 归纳头 — 检索历史上下文中 `[A][B] ... [A]` 模式并预测 `[B]` 的双层注意力回路
 - inductive bias → 归纳偏置 — 模型架构内建的先验假设
@@ -226,6 +234,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - instance noise → 实例噪声 — 向真实与生成样本同时加高斯噪声以使支集重叠
 - integral probability metric / IPM → 积分概率度量 — 检验函数类上的最大期望差（保留缩写 IPM）
 - inverted dropout → 反向暂退法 — 训练期将保留激活值除以 $1 - p$ 以保持期望无偏的暂退实现
+- Ito integral / Ito's lemma → 伊藤积分 / 伊藤引理 — Tier-1 eponym
 - Itô's lemma / Itô SDE → 伊藤引理 / 伊藤随机微分方程 — 恢复日文汉字“伊藤”
 - Jacobian–vector product (JVP) / vector–Jacobian product (VJP) / Hessian–vector product (HVP) → 雅可比–向量积（JVP）/ 向量–雅可比积（VJP）/ Hessian–向量积（HVP） — en-dash in compound modifiers; Chapter 34
 - Jacobian–vector product / JVP → 雅可比向量积 — 前向模式自动微分基本运算，保留缩写 JVP
@@ -246,7 +255,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - KV cache → KV 缓存 — 自回归解码缓存历史键值张量，首次出现可注（键值缓存）
 - L-smooth / L-smoothness → $L$-光滑 / $L$-光滑性 — 梯度满足利普希茨连续的优化光滑性条件
 - Lagrange remainder → Lagrange 余项 — keep person name in Latin; Chapter 34
-- Langevin dynamics → 朗之万动力学 — 沿对数密度梯度加布朗噪声演化的随机动力学
+- Langevin dynamics → 朗之万动力学 — Tier-1 eponym
 - Language Models (book part) → 语言模型
 - Lasso → Lasso — 保留英文原名，$\ell_1$ 范数稀疏回归方法
 - latent diffusion model / LDM → 潜在扩散模型 — 在自编码器潜在空间训练扩散模型，保留缩写 LDM
@@ -265,6 +274,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - low-rank adaptation / LoRA → 低秩适配 — 冻结预训练权重并训练低秩增量矩阵的参数高效微调，保留缩写 LoRA
 - Mamba / selective state space model → Mamba / 选择性状态空间模型 — 参数随输入动态变化的状态空间模型
 - Marchenko–Pastur law / bulk → Marchenko–Pastur 定律 / 谱体 — 纯噪声样本协方差特征值的渐近分布区间 $[(1-\sqrt{c})^2, (1+\sqrt{c})^2]$
+- marginal velocity → 边缘速度 — Ch. 38 standard
 - Markov decision process / MDP → 马尔可夫决策过程 — 保留缩写 MDP
 - master weights (mixed precision) → 主权重 — fp32 copy in mixed-precision training
 - Mathematics for Deep Learning (book part) → 深度学习数学基础
@@ -355,6 +365,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - prequential code → 顺序编码 — 用历史数据拟合的模型在线编码下一数据点的描述长度方案
 - **previous-token head / induction head / K-composition / V-composition** → `前词元头` / `归纳头` / `K-组合` / `V-组合`。
 - primacy bias → 首因偏差 — 高更新比下过度拟合早期转移导致后续学习能力退化
+- probability flow ODE → 概率流 ODE — Ch. 38 standard
+- probability path → 概率路径 — Ch. 38 standard
 - probability-flow ODE → 概率流 ODE — 与前向加噪共享相同边缘密度 $p_t$ 的确定性逆时常微分方程
 - projection discriminator → 投影判别器 — Miyato–Koyama 条件评判器头 $e_c^\top \phi(x) + \psi_0(x)$
 - proposal (distribution) → 提议（分布） — consistent across importance sampling and MCMC (avoid `提案`)
@@ -374,10 +386,10 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - realness logit → 真实度 logit — 判别器/评判器输出的无约束标量打分 $D(x)$
 - recall (classification metric) → 召回率 — 真正例率 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$；定义处可注“亦称查全率”
 - receptive field / effective receptive field → 感受野 / 有效感受野 — 区分理论感受野与有效感受野
-- rectified flow → 校正流 — 沿直线连接数据与噪声并通过重流拉直轨迹的流匹配方法
+- rectified flow → 矫正流 — Ch. 38 standard
 - reduce-scatter / Reduce-Scatter → 归约散播 — 先跨卡归约再按分片散播结果的集合通信原语
 - reflect padding / replicate padding → 反射填充 / 复制填充 — 镜像填充（mirror padding）为反射填充同义词
-- reflow → 重整流 — 用耦合样本对重训整流流以拉直采样轨迹的过程
+- reflow → 重流 — Ch. 38 standard (gloss 重流（Reflow） on first mention in slides)
 - regret → 遗憾 — Chapter 35
 - REINFORCE → REINFORCE 算法 — 蒙特卡罗策略梯度基础算法，专名保留大写英文
 - reinforcement learning with verifiable rewards / RLVR → 可验证奖励强化学习 — 使用数学答案或单元测试等确定性验证器提供奖励的后训练范式，保留缩写 RLVR
@@ -389,8 +401,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - residual block body (non-skip branch) → 主体 — unified across Ch. 5
 - residual stream → 残差流 — Transformer 各层注意力头与前馈网络共同读写的主干表示通道
 - **residual stream / QK circuit / OV circuit** → `残差流` / `QK 电路` / `OV 电路`。
+- responsibility / posterior weight → 后验权重 — unified across Ch. 38 (avoid 响应度)
 - return conditioning → 回报条件化 — Decision Transformer 等以目标未来回报为条件的序列策略建模
-- reverse-time SDE → 逆时随机微分方程 — 依赖边缘分数函数从纯噪声逆向生成样本的随机微分方程
+- reverse-time SDE → 反向时间 SDE — unified across Ch. 38 (avoid 逆时 SDE)
 - reward hacking → 奖励投机 — 策略利用奖励模型漏洞刷高代理分数而偏离真实意图的现象
 - reward-to-go → 未来回报 — discounted return from step t onward
 - Riccati recursion → 里卡蒂递推 — unified across Chapter 14 (replaces untranslated Riccati)
@@ -408,6 +421,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - SARSA → SARSA — 同轨策略时序差分控制算法，专名保留大写英文
 - **scaled dot-product attention** → `缩放点积注意力`。
 - scaling law → 缩放定律 — 统一不用“缩放规律”
+- Schrodinger bridge → 薛定谔桥 — Ch. 38 standard
 - Schur complement → Schur 补 — 分块消元后剩余的子块 $\mathbf{S} = \mathbf{M}_{22} - \mathbf{M}_{21}\mathbf{M}_{11}^{-1}\mathbf{M}_{12}$
 - score / score function → 分数 / 分数函数 — 对数密度的梯度 $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$
 - score function (diffusion density gradient) → 分数函数 — 对数数据密度关于样本的梯度 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$
@@ -424,6 +438,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - shrinkage factor → 收缩因子 — 岭回归沿特征向量方向的系数 $\mu_j / (\mu_j + \lambda)$
 - skip-gram → 跳元模型 — 每页首次出现注（skip-gram）
 - Slater's condition → Slater 条件 — Chapter 35
+- sliced score matching → 切片分数匹配 — Ch. 38 standard
 - **sliding-window attention / linear attention** → `滑动窗口注意力` / `线性注意力`。
 - sliding-window attention / SWA → 滑动窗口注意力 — 每个词元仅关注固定局部窗口内前序词元的稀疏注意力，保留缩写 SWA
 - soft actor–critic / SAC → 柔性演员–评论员 — 最大熵异轨策略演员–评论员算法，保留缩写 SAC
@@ -455,6 +470,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - surprisal → 惊奇度 — 自信息 $-\log p(x)$ 的别称
 - surrogate loss → 替代损失 — scalar objective whose gradient equals the policy gradient estimator
 - SwiGLU → SwiGLU — 基于 Swish 门控线性单元的前馈网络激活层，专名保留英文
+- symplectic Euler / leapfrog → 辛欧拉法 / 蛙跳法 — Ch. 38 standard
 - tangent kernel / neural tangent kernel → 切线核 / 神经切线核 — state-coupling kernel for function approximation
 - tape / Wengert list → 磁带 / Wengert 列表 — reverse-mode autodiff trace; Chapter 34
 - target encoding → 目标编码 — 用各类别训练行目标均值替代类别特征的编码方式
@@ -485,8 +501,10 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - upper confidence bound / UCB → 置信上界 — 乐观面对不确定性的多臂老虎机探索准则，保留缩写 UCB
 - v-prediction / velocity prediction → 速度预测 — 扩散与流匹配模型直接预测速度场的参数化目标
 - variance-exploding (VE) path → 方差爆炸（VE）路径 — 保持 $\alpha_t = 1$ 且令 $\sigma_t$ 随时间增长的高斯路径
+- variance-exploding SDE / VE-SDE → 方差爆炸 SDE / VE-SDE — Ch. 38 standard
 - variance-preserving (VP) path → 保方差（VP）路径 — 满足 $\alpha_t^2 + \sigma_t^2 = 1$ 的高斯加噪路径（DDPM）
 - variance-preserving path / VP path → 方差保持路径 — 总方差保持恒定的高斯扩散插值路径（配对方差爆炸路径 VE path）
+- variance-preserving SDE / VP-SDE → 保方差 SDE / VP-SDE — Ch. 38 standard
 - VC dimension → VC 维 — Vapnik–Chervonenkis 维数
 - vector–Jacobian product / VJP → 向量雅可比积 — 反向模式自动微分基本运算，保留缩写 VJP
 - wake word → 唤醒词 — 语音助手触发词（如 Hey Siri / Alexa）
@@ -494,6 +512,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - **warmup–stable–decay (WSD) / cumulative learning-rate budget / frozen noise** → `预热–平稳–衰减（WSD）` / `累积学习率预算` / `冻结噪声`。
 - warmup–stable–decay schedule / WSD → 预热–稳定–衰减调度 — 恒定峰值学习率配合末期快速退火的大模型学习率调度，保留缩写 WSD
 - Wasserstein distance → Wasserstein 距离 — 最优传输度量（如 $1$-Wasserstein 距离、$2$-Wasserstein 距离）
+- Wasserstein gradient flow → Wasserstein 梯度流 — Ch. 38 standard
 - weight tying (shared embedding/head weights) → 权重绑定 — shared parameter reference
 - Welch's bound → Welch 界 — $m > d_k$ 个单位键平均平方内积的几何下界
 - WGAN-GP → 带梯度惩罚的 WGAN — 用梯度范数惩罚替代权重裁剪的 Wasserstein GAN，保留缩写 WGAN-GP
