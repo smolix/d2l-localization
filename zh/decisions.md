@@ -28,6 +28,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - `token / tokenization / tokenizer` → `词元 / 词元化 / 词元化器`（全书统一；子词为 `子词`，预分词为 `预分词`）
 - `training recipe` → `训练方案`（统一全书表述，不用“训练配方”）
 - `warmup` → `预热`；`label smoothing` → `标签平滑`；`stochastic depth` → `随机深度`
+- absorbing kernel → 吸收态核 — 离散扩散中将词元替换为掩码 $[\textrm{M}]$ 且掩码保持不变的转移核
 - accuracy (classification metric) → 准确率 — 分类正确比例；禁用裸“精度”（留给浮点精度）
 - activation checkpointing (memory-compute tradeoff) → 激活检查点 — distinct from disk training checkpoints 训练检查点
 - activation checkpointing / gradient checkpointing → 激活检查点 — 反向传播时重计算中间激活（亦称激活重计算）
@@ -44,6 +45,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - all-gather / All-Gather → 全收集 — 集合通信原语，首次出现可注（All-Gather）
 - all-reduce / All-Reduce → 全归约 — 集合通信原语，环形变体为环形全归约（Ring All-Reduce）
 - all-to-all / All-to-All → 全对全通信 — MoE 专家并行跨卡路由原语，首次出现可注（All-to-All）
+- ancestral chain / ancestral sampling → 祖先链 / 祖先采样 — DDPM 的随机逆向马尔可夫链采样，一阶分解为 ODE Euler 步加 Langevin 步
 - approximate KL → 近似 KL — PPO 批内监控指标 $\log\pi_{\theta_{\textrm{old}}}-\log\pi_\theta$ 均值
 - arithmetic intensity (Roofline) → 算术强度 — 每字节访存对应的浮点运算次数（FLOPs/Byte）
 - **attention pooling** → `注意力汇聚`。
@@ -77,14 +79,14 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - channel-first / channel-last (tensor layout) → 通道优先 / 通道在后 — 分别指 `(n, c, h, w)`（NCHW）与 `(n, h, w, c)`（NHWC）图像张量布局
 - Chinchilla scaling law / compute-optimal scaling → 计算最优缩放定律 — 固定算力预算下模型规模与训练词元数的最优分配
 - chunked prefill → 分块预填充 — 将长提示拆分为固定词元块与解码请求交错批处理
-- classifier-free guidance / CFG → 无分类器引导 — 保留缩写 CFG
+- classifier-free guidance / CFG → 无分类器引导（CFG） — 经随机标签丢弃在单网络内以 $\mathbf{u}_\varnothing + \gamma(\mathbf{u}_c - \mathbf{u}_\varnothing)$ 外推
 - co-adaptation → 共适应 — 隐藏单元彼此依赖以修补孤立训练误差的现象，首见注（co-adaptation）
 - compute-bound (Roofline) → 计算受限 — 受算力屋顶限制；严禁译为“计算绑定”
 - concatenate (tensor operation) → 连结 — 沿轴拼接张量；与拓扑“连接”（connection）严格区分
 - concept shift → 概念偏移 — 条件分布 $p(y \mid \mathbf{x})$ 随时间或空间发生变化的分布偏移
-- conditional flow matching / CFM → 条件流匹配 — 保留缩写 CFM
+- conditional flow matching / CFM → 条件流匹配（CFM） — 回归逐样本条件速度以学得边缘速度场 $\mathbf{u}_t(\mathbf{x})$
 - conservative Q-learning / CQL → 保守 Q 学习 — 离线强化学习悲观价值正则化算法，保留缩写 CQL
-- consistency model → 一致性模型 — 将扩散轨迹上任意点直接映射回干净起点的少步生成模型
+- consistency model → 一致性模型 — 学习直达 $s = 0$ 数据端流映射的少步生成模型
 - continuous adjoint method → 连续伴随法 — 神经常微分方程反向传播伴随状态法
 - continuous batching → 连续批处理 — 服务系统按迭代步动态插入新请求并移出已完成序列
 - cost-to-go → 未来代价 — optimal control counterpart to reward-to-go (未来回报)
@@ -105,8 +107,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - demonstration → 示教 — imitation learning expert trajectory
 - denoising diffusion implicit model / DDIM → 去噪扩散隐式模型 — 确定性非马尔可夫扩散采样器，保留缩写 DDIM
 - denoising diffusion probabilistic model / DDPM → 去噪扩散概率模型 — 保留缩写 DDPM
+- denoising score matching → 去噪分数匹配 — 回归到高斯扰动核条件分数 $-\boldsymbol\epsilon/\sigma$ 的分数学习目标
 - denoising score matching / DSM → 去噪分数匹配 — 从加噪样本回归分数函数的训练目标
-- diffusion Transformer / DiT → 扩散 Transformer — 保留缩写 DiT
+- diffusion transformer / DiT → 扩散 Transformer（DiT） — 将图像或潜在网格切块词元化并通过 `adaLN-Zero` 调制的 Transformer 去噪主干
 - dilation / dilated convolution → 空洞率 / 空洞卷积 — §6.3 首见注“亦称膨胀卷积”；全书统一用空洞率与空洞卷积
 - direct preference optimization / DPO → 直接偏好优化 — 保留缩写 DPO
 - discrete masked diffusion → 离散掩码扩散 — 在离散词元空间按掩码转移核去噪的扩散模型
@@ -131,6 +134,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - experience replay / replay buffer → 经验回放 / 经验回放池 — 异轨策略强化学习存储与重采样历史转移
 - explaining away → 解释消除 — 在共同结果被观测到后，原本独立的多个原因之间产生负相关
 - exponential family → 指数族 — 具有自然参数与充分统计量的概率分布族
+- exponential integrator → 指数积分器 — 解析积分 ODE 线性漂移、仅数值近似网络项的求解器（DDIM / DPM-Solver）
 - f-divergence → $f$-散度 — 凸生成函数定义的概率散度族
 - false discovery rate / FDR → 错误发现率 — 多重假设检验中错误拒绝占总拒绝比例的期望，保留缩写 FDR
 - false sharing (CPU cache line) → 伪共享 — 多核缓存行伪共享；严禁直译为“错误共享”
@@ -141,6 +145,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Fisher information matrix / FIM → 费希尔信息矩阵 — 对数似然计分函数的协方差矩阵
 - fitted TD → 拟合时序差分 — 评论员向包含自身预测的目标反复回归（拟合 TD）
 - FlashAttention → FlashAttention — 分块片上融合精确注意力算法，专名保留英文
+- flow map → 流映射 — 将时刻 $t$ 的状态直接映射至轨迹在更早时刻 $s \le t$ 位置的积分映射 $\Phi_{t \to s}$
 - flow matching → 流匹配 — 直接回归生成概率路径边缘速度场的连续生成建模框架
 - flow-map distillation → 流映射蒸馏 — 学习任意两时刻间积分流映射的少步扩散蒸馏
 - Fokker–Planck equation → 福克–普朗克方程 — 刻画扩散过程边缘概率密度演化的偏微分方程
@@ -203,7 +208,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - load-balancing loss (MoE) → 负载均衡损失 — 防止混合专家路由器坍缩到少数专家的辅助损失
 - log-partition function → 对数配分函数 — 指数族归一化常数的对数 $A(\theta) = \log Z(\theta)$
 - log-RMSE → 对数 RMSE — 对数价格的均方根误差，衡量相对预测误差
-- log-SNR → 对数信噪比 — 高斯概率路径参数化标量 $\lambda_t = \log(\alpha_t^2/\sigma_t^2)$
+- log-SNR → 对数信噪比（log-SNR） — $\lambda_t = \log(\alpha_t^2 / \sigma_t^2)$，所有高斯路径共享的规范时钟
 - logit / logits → logit — 保留英文单数 `logit`；首次出现注（对数几率，即未规范化的预测分数）
 - loss scaling (fp16 mixed precision) → 损失缩放 — dynamic loss scaling 动态损失缩放
 - low-rank adaptation / LoRA → 低秩适配 — 冻结预训练权重并训练低秩增量矩阵的参数高效微调，保留缩写 LoRA
@@ -226,6 +231,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - model family → 模型族 — 通过调节参数所能覆盖的全部映射集合
 - Model FLOPs Utilization / MFU → 模型浮点运算利用率（MFU） — Chapter 13; standard training utilization metric.
 - model predictive control / MPC → 模型预测控制 — 滚动时域在线规划与首步执行控制方法，保留缩写 MPC
+- modelability → 可建模性 — 自编码器潜在分布易于被扩散模型学习的程度（与码率、失真构成三元权衡）
 - Monte Carlo → 蒙特卡洛 — unified modern PRC Chinese spelling across Chapter 14
 - **multi-head attention / grouped-query attention (GQA) / multi-query attention (MQA)** → `多头注意力` / `分组查询注意力（GQA）` / `多查询注意力（MQA）`。
 - multi-head latent attention / MLA → 多头潜在注意力 — 低秩联合压缩键值缓存的注意力机制，保留缩写 MLA
@@ -276,7 +282,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - prefill–decode disaggregation / PD disaggregation → 预填充–解码分离 — 将预填充与解码部署在不同硬件实例池的服务架构
 - **previous-token head / induction head / K-composition / V-composition** → `前词元头` / `归纳头` / `K-组合` / `V-组合`。
 - primacy bias → 首因偏差 — 高更新比下过度拟合早期转移导致后续学习能力退化
-- probability-flow ODE → 概率流常微分方程 — 与扩散随机微分方程共享完全相同边缘分布族的确定性常微分方程
+- probability-flow ODE → 概率流 ODE — 与前向加噪共享相同边缘密度 $p_t$ 的确定性逆时常微分方程
 - projection discriminator → 投影判别器 — Miyato–Koyama 条件评判器头 $e_c^\top \phi(x) + \psi_0(x)$
 - proximal policy optimization / PPO → 近端策略优化 — 基于截断概率比代理目标的一阶策略优化算法，保留缩写 PPO
 - pseudospectrum → 伪谱 — 非正规矩阵在微小扰动下特征值可能漂移到的复平面区域
@@ -290,7 +296,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - realness logit → 真实度 logit — 判别器/评判器输出的无约束标量打分 $D(x)$
 - recall (classification metric) → 召回率 — 真正例率 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$；定义处可注“亦称查全率”
 - receptive field / effective receptive field → 感受野 / 有效感受野 — 区分理论感受野与有效感受野
-- rectified flow → 整流流 — 沿直线插值路径训练常微分方程速度场的流匹配方法；首次出现注（Rectified Flow）
+- rectified flow → 校正流 — 沿直线连接数据与噪声并通过重流拉直轨迹的流匹配方法
 - reduce-scatter / Reduce-Scatter → 归约散播 — 先跨卡归约再按分片散播结果的集合通信原语
 - reflect padding / replicate padding → 反射填充 / 复制填充 — 镜像填充（mirror padding）为反射填充同义词
 - reflow → 重整流 — 用耦合样本对重训整流流以拉直采样轨迹的过程
@@ -322,6 +328,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - SARSA → SARSA — 同轨策略时序差分控制算法，专名保留大写英文
 - **scaled dot-product attention** → `缩放点积注意力`。
 - scaling law → 缩放定律 — 统一不用“缩放规律”
+- score / score function → 分数 / 分数函数 — 对数密度的梯度 $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$
 - score function (diffusion density gradient) → 分数函数 — 对数数据密度关于样本的梯度 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$
 - score function (likelihood parameter gradient) → 计分函数 — 对数似然关于模型参数的梯度 $\nabla_\theta \log p_\theta(\mathbf{x})$
 - sharding (distributed training state) → 分片 — 分布式状态切分（ZeRO/FSDP）；与张量下标“切片”（slicing）严格区分
@@ -372,11 +379,13 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - truncation bootstrap → 截断自举 — bootstrapping value at time-limit truncation
 - trust region policy optimization / TRPO → 信赖域策略优化 — 在 KL 散度信赖域球内单调改进策略的二阶强化学习算法，保留缩写 TRPO
 - trust-region method → 信赖域法 — 在局部二次模型可信球半径内求解子问题的非线性优化方法
-- Tweedie's formula → Tweedie 公式 — 连接高斯加噪边缘分数函数与干净样本后验均值的恒等式
+- Tweedie's formula → Tweedie 公式 — 联系最优去噪器后验均值与加噪密度的分数：$\mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}] = \tilde{\mathbf{x}} + \sigma^2 \nabla \log p_\sigma(\tilde{\mathbf{x}})$
 - union bound → 并集界 — 亦称布尔不等式；严禁机器误译为“联盟”
 - update-to-data ratio / UTD → 更新–数据比 — 每步环境交互对应的梯度更新次数
 - upper confidence bound / UCB → 置信上界 — 乐观面对不确定性的多臂老虎机探索准则，保留缩写 UCB
 - v-prediction / velocity prediction → 速度预测 — 扩散与流匹配模型直接预测速度场的参数化目标
+- variance-exploding (VE) path → 方差爆炸（VE）路径 — 保持 $\alpha_t = 1$ 且令 $\sigma_t$ 随时间增长的高斯路径
+- variance-preserving (VP) path → 保方差（VP）路径 — 满足 $\alpha_t^2 + \sigma_t^2 = 1$ 的高斯加噪路径（DDPM）
 - variance-preserving path / VP path → 方差保持路径 — 总方差保持恒定的高斯扩散插值路径（配对方差爆炸路径 VE path）
 - VC dimension → VC 维 — Vapnik–Chervonenkis 维数
 - vector–Jacobian product / VJP → 向量雅可比积 — 反向模式自动微分基本运算，保留缩写 VJP
