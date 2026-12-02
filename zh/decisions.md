@@ -53,6 +53,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Attic (book part) → 历史归档 — 收录第一版待重构更新的章节
 - base-rate neglect → 基准率谬误 — 贝叶斯推断中忽略先验患病率/基准率的常见谬误
 - Basics (book part) → 基础篇
+- Bayes-risk gap → 贝叶斯风险差 — $L(\tfrac12) - \mathbb{E}_m[L(\eta)]$，决定分类损失诱导的 $f$-散度
 - behavior cloning / BC → 行为克隆 — 第 14.5 节示范学习基线方法
 - Bellman expectation equation → 贝尔曼期望方程 — 给定策略下的状态或动作价值递推方程
 - Bellman optimality equation → 贝尔曼最优方程 — 最优价值函数满足的不动点方程
@@ -117,6 +118,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - downsampling (spatial / temporal resolution) → 下采样 — 降低空间或时间分辨率；不用“降采样”
 - draft model (speculative decoding) → 草稿模型 — 投机解码中快速提议候选词元的小模型，配对“目标模型”（target model）
 - dropout → 暂退法 — 暂退层 / 暂退概率；每页首次出现注（dropout）
+- dual Sobolev norm → 对偶 Sobolev 范数 — 大 $\gamma$ 极限下 $R_1 + R_2$ 诱导的空间低通散度 $\dot H^{-1}(m)$
 - early stopping → 早停 — 依据验证集表现提前终止训练的正则化方法
 - Eckart–Young–Mirsky theorem → Eckart–Young–Mirsky 定理 — 截断奇异值分解最优低秩逼近定理
 - effective number of parameters → 有效参数量 — $\textrm{df}(\lambda) = \sum_j \mu_j / (\mu_j + \lambda)$
@@ -166,10 +168,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - hybrid SSM–attention architecture → 混合状态空间–注意力架构 — 交替堆叠线性递推层与精确自注意力层的架构
 - **ill-conditioning / condition number** → `病态条件` / `条件数`。
 - Image Models (book part) → 图像模型
+- implicit generator → 隐式生成器 — 仅定义采样过程 $x' = G(z)$ 而无显式可算密度的生成模型
 - induction head → 归纳头 — 检索历史上下文中 `[A][B] ... [A]` 模式并预测 `[B]` 的双层注意力回路
 - inductive bias → 归纳偏置 — 模型架构内建的先验假设
 - InfoNCE → InfoNCE — 噪声对比估计互信息下界损失，专名保留英文
-- integral probability metric / IPM → 积分概率度量 — 基于检验函数族上确界定义的分布距离，保留缩写 IPM
+- instance noise → 实例噪声 — 向真实与生成样本同时加高斯噪声以使支集重叠
+- integral probability metric / IPM → 积分概率度量（IPM） — 受约束函数类 $\mathcal{F}$ 上的线性期望差上确界
 - inverted dropout → 反向暂退法 — 训练期将保留激活值除以 $1 - p$ 以保持期望无偏的暂退实现
 - Itô's lemma / Itô SDE → 伊藤引理 / 伊藤随机微分方程 — 恢复日文汉字“伊藤”
 - Jacobian–vector product / JVP → 雅可比向量积 — 前向模式自动微分基本运算，保留缩写 JVP
@@ -218,6 +222,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - missing keys / unexpected keys (checkpoint loading) → 缺失键 / 多余键 — unified across Ch. 5
 - mixed-precision training → 混合精度训练 — 以 `bf16`/`fp16`/`fp8` 执行矩阵乘并以 `fp32` 维护主权重与累加器
 - mixture of experts / MoE → 混合专家模型 — 保留缩写 MoE
+- mode dropping / mode collapse → 模式遗漏 / 模式坍缩 — 生成器仅覆盖多峰数据分布的部分模式
 - model family → 模型族 — 通过调节参数所能覆盖的全部映射集合
 - Model FLOPs Utilization / MFU → 模型浮点运算利用率（MFU） — Chapter 13; standard training utilization metric.
 - model predictive control / MPC → 模型预测控制 — 滚动时域在线规划与首步执行控制方法，保留缩写 MPC
@@ -230,6 +235,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - neural ODE → 神经常微分方程 — 用神经网络参数化连续时间向量场的模型
 - Newton–Schulz iteration → Newton–Schulz 迭代 — 仅用矩阵乘法快速逼近极分解正交因子的多项式迭代
 - **noise ball / excess loss / interpolating regime** → `噪声球` / `超额损失` / `插值区间`。
+- non-leaking augmentation → 无泄漏增强 — 在评判器梯度路径内对真伪图像同时施加的可逆增强（ADA / DiffAugment）
+- non-saturating loss → 非饱和损失 — $-\mathbb{E}[\log\sigma(D(G(z)))]$，在 $D(x') \ll 0$ 时保持近单位梯度权重
 - normalization (neural network layer) → 规范化 — 本书统一用批量规范化 / 层规范化 / 组规范化 / 谱规范化；§7.3 首见注“亦称归一化”
 - normalizing flow → 归一化流 — 基于可逆变换与雅可比行列式的精确似然生成模型
 - off-policy → 异轨策略 — 行为策略与目标策略不同；严禁译为“离线策略”（避免与离线强化学习冲突）
@@ -247,6 +254,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - patchify → 分块化 — 步幅等于核大小的无重叠切块投影
 - pathwise gradient / reparameterization gradient → 路径梯度 / 重参数化梯度 — continuous-action gradient through a differentiable critic
 - patience (early stopping) → 耐心 — 早停允许验证指标连续无改善的轮数窗口
+- perception–distortion trade-off → 感知–失真权衡 — 完美条件采样器的 MSE 为条件均值的两倍（PSNR 低 3 dB）
 - performance difference lemma → 性能差异引理 — Kakade–Langford 策略回报差恒等式
 - performative prediction → 施为预测 — 模型预测触发动作并反过来改变未来数据分布的现象
 - permutation test → 置换检验 — 基于可交换性重排样本标签的精确非参数假设检验
@@ -269,6 +277,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - **previous-token head / induction head / K-composition / V-composition** → `前词元头` / `归纳头` / `K-组合` / `V-组合`。
 - primacy bias → 首因偏差 — 高更新比下过度拟合早期转移导致后续学习能力退化
 - probability-flow ODE → 概率流常微分方程 — 与扩散随机微分方程共享完全相同边缘分布族的确定性常微分方程
+- projection discriminator → 投影判别器 — Miyato–Koyama 条件评判器头 $e_c^\top \phi(x) + \psi_0(x)$
 - proximal policy optimization / PPO → 近端策略优化 — 基于截断概率比代理目标的一阶策略优化算法，保留缩写 PPO
 - pseudospectrum → 伪谱 — 非正规矩阵在微小扰动下特征值可能漂移到的复平面区域
 - Q-learning → Q 学习 — 异轨策略时序差分控制算法
@@ -278,6 +287,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - quasi-Newton method → 拟牛顿法 — 仅利用一阶梯度差迭代逼近逆海森矩阵的二阶优化方法（如 BFGS、L-BFGS）
 - Rademacher complexity → Rademacher 复杂度 — 度量假设类拟合随机正负号能力的泛化容量指标
 - random shooting → 随机打靶 — MPC 中采样多条候选动作序列并在世界模型内推演择优
+- realness logit → 真实度 logit — 判别器/评判器输出的无约束标量打分 $D(x)$
 - recall (classification metric) → 召回率 — 真正例率 $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$；定义处可注“亦称查全率”
 - receptive field / effective receptive field → 感受野 / 有效感受野 — 区分理论感受野与有效感受野
 - rectified flow → 整流流 — 沿直线插值路径训练常微分方程速度场的流匹配方法；首次出现注（Rectified Flow）
@@ -286,6 +296,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - reflow → 重整流 — 用耦合样本对重训整流流以拉直采样轨迹的过程
 - REINFORCE → REINFORCE 算法 — 蒙特卡罗策略梯度基础算法，专名保留大写英文
 - reinforcement learning with verifiable rewards / RLVR → 可验证奖励强化学习 — 使用数学答案或单元测试等确定性验证器提供奖励的后训练范式，保留缩写 RLVR
+- relativistic pairing / RpGAN → 相对配对（RpGAN） — 基于 Bradley–Terry 分数差 $D(x) - D(x')$ 的成对评判器
 - relativistic pairing GAN / RpGAN → 相对论配对生成对抗网络 — 判别真假样本对相对真实度的对抗训练目标，保留缩写 RpGAN
 - relaxed smoothness / (L_0, L_1)-smoothness → $(L_0, L_1)$-松弛光滑性 — 海森范数随梯度范数线性增长的光滑性假设
 - reliability diagram → 可靠性图 — 以分箱平均置信度为横轴、经验准确率为纵轴的校准诊断图
@@ -377,8 +388,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - weight tying (shared embedding/head weights) → 权重绑定 — shared parameter reference
 - Welch's bound → Welch 界 — $m > d_k$ 个单位键平均平方内积的几何下界
 - WGAN-GP → 带梯度惩罚的 WGAN — 用梯度范数惩罚替代权重裁剪的 Wasserstein GAN，保留缩写 WGAN-GP
+- witness function → 见证函数 — MMD 在 RKHS 单位球上的最优检验函数
 - ZeRO / Zero Redundancy Optimizer → 零冗余优化器 — 按阶段（ZeRO-1/2/3）消除数据并行状态冗余的分布式优化器，保留缩写 ZeRO
 - **zero ablation / mean ablation / activation patching** → `置零消融` / `均值消融` / `激活修补`。
-- zero-centered gradient penalty → 零中心梯度惩罚 — 在真实或生成分布上直接惩罚判别器梯度平方范数的 $R_1$/$R_2$ 正则项
+- zero-centered gradient penalty → 零中心梯度惩罚 — $R_1$ 与 $R_2$，惩罚输入梯度平方范数并在 $q = p$ 处为零
 - zero-order hold / ZOH → 零阶保持 — 假设采样步内输入恒定的连续状态空间精确离散化方法，保留缩写 ZOH
 <!-- l10n:lexicon-end -->
