@@ -63,6 +63,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - backward stable → 后向稳定 — Chapter 35
 - base-rate neglect → 基准率谬误 — 贝叶斯推断中忽略先验患病率/基准率的常见谬误
 - Basics (book part) → 基础篇
+- Bayes' rule / Bayes' theorem → 贝叶斯法则 / 贝叶斯定理 — consistent across Ch. 36
 - Bayes-risk gap → 贝叶斯风险差 — $L(\tfrac12) - \mathbb{E}_m[L(\eta)]$，决定分类损失诱导的 $f$-散度
 - behavior cloning / BC → 行为克隆 — 第 14.5 节示范学习基线方法
 - Bellman expectation equation → 贝尔曼期望方程 — 给定策略下的状态或动作价值递推方程
@@ -150,6 +151,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Edge of Stability → 稳定性边缘 — Chapter 35
 - effective number of parameters → 有效参数量 — $\textrm{df}(\lambda) = \sum_j \mu_j / (\mu_j + \lambda)$
 - effective sample size → 有效样本量 — 重要性权重均匀度 $N_{\textrm{eff}} = 1/\sum_j \bar{w}_j^2$
+- effective sample size (ESS) → 有效样本量（ESS） — split-$\widehat R$ `分裂 $\widehat R$`, trace plot `轨迹图`, detailed balance `细致平衡`, importance sampling `重要性采样`, variational inference `变分推断`
 - elementwise → 按元素 — 与“按行”（rowwise）、“按列”（columnwise）配对
 - epigraph → 上方图 — Chapter 35
 - epistemic uncertainty → 认知不确定性 — 因有限样本导致的模型参数不确定性，按 $1/\sqrt{n}$ 缩小
@@ -158,7 +160,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - expectation–maximization / EM → 期望最大化算法 — 含潜在变量模型的迭代极大似然算法，保留缩写 EM
 - experience replay / replay buffer → 经验回放 / 经验回放池 — 异轨策略强化学习存储与重采样历史转移
 - explaining away → 解释消除 — 在共同结果被观测到后，原本独立的多个原因之间产生负相关
-- exponential family → 指数族 — 具有自然参数与充分统计量的概率分布族
+- exponential family → 指数族 — natural parameters `自然参数`, sufficient statistics `充分统计量`, log-partition function `对数配分函数`, cumulant generating function `累积量生成函数`
 - exponential integrator → 指数积分器 — 解析积分 ODE 线性漂移、仅数值近似网络项的求解器（DDIM / DPM-Solver）
 - f-divergence → $f$-散度 — 凸生成函数定义的概率散度族
 - false discovery rate / FDR → 错误发现率 — 多重假设检验中错误拒绝占总拒绝比例的期望，保留缩写 FDR
@@ -244,6 +246,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - log-partition function → 对数配分函数 — 指数族归一化常数的对数 $A(\theta) = \log Z(\theta)$
 - log-RMSE → 对数 RMSE — 对数价格的均方根误差，衡量相对预测误差
 - log-SNR → 对数信噪比（log-SNR） — $\lambda_t = \log(\alpha_t^2 / \sigma_t^2)$，所有高斯路径共享的规范时钟
+- logistic regression → 逻辑回归 — consistent with Ch. 3 and across all Ch. 36 notebooks (keep `logistic 分布` / `logistic 损失` / `logistic sigmoid` for the distribution/loss/link)
 - logit / logits → logit — 保留英文单数 `logit`；首次出现注（对数几率，即未规范化的预测分数）
 - loss scaling (fp16 mixed precision) → 损失缩放 — dynamic loss scaling 动态损失缩放
 - low-rank adaptation / LoRA → 低秩适配 — 冻结预训练权重并训练低秩增量矩阵的参数高效微调，保留缩写 LoRA
@@ -254,6 +257,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Mathematics for Deep Learning (book part) → 深度学习数学基础
 - matrix-state recurrence → 矩阵状态递推 — 以矩阵外积累加更新固定大小记忆状态的序列递推层
 - maximal update parametrization / muP → 最大更新参数化 — 跨宽度保持特征学习与最优学习率稳定的参数化，保留符号 $\mu$P
+- maximum likelihood / MLE → 最大似然 / 最大似然估计 — consistent across Ch. 36 (avoid `极大似然`)
 - maximum mean discrepancy / MMD → 最大均值差异 — 再生核希尔伯特空间均值嵌入距离，保留缩写 MMD
 - maximum-entropy reinforcement learning → 最大熵强化学习 — 同时最大化累积奖励与策略熵的强化学习框架
 - McDiarmid's inequality → 麦克迪尔米德不等式 — 满足有界差分性质多元函数的集中不等式
@@ -264,12 +268,13 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - missing keys / unexpected keys (checkpoint loading) → 缺失键 / 多余键 — unified across Ch. 5
 - mixed-precision training → 混合精度训练 — 以 `bf16`/`fp16`/`fp8` 执行矩阵乘并以 `fp32` 维护主权重与累加器
 - mixture of experts / MoE → 混合专家模型 — 保留缩写 MoE
+- mode (of a distribution) → 众数 — avoid `模态` when referring to distribution modes in Bayesian computation
 - mode dropping / mode collapse → 模式遗漏 / 模式坍缩 — 生成器仅覆盖多峰数据分布的部分模式
 - model family → 模型族 — 通过调节参数所能覆盖的全部映射集合
 - Model FLOPs Utilization / MFU → 模型浮点运算利用率（MFU） — Chapter 13; standard training utilization metric.
 - model predictive control / MPC → 模型预测控制 — 滚动时域在线规划与首步执行控制方法，保留缩写 MPC
 - modelability → 可建模性 — 自编码器潜在分布易于被扩散模型学习的程度（与码率、失真构成三元权衡）
-- Monte Carlo → 蒙特卡洛 — unified modern PRC Chinese spelling across Chapter 14
+- Monte Carlo → 蒙特卡洛 — consistent across Ch. 36 (including `Hamiltonian 蒙特卡洛`)
 - Moore–Penrose pseudoinverse → Moore–Penrose 伪逆 — $\mathbf{A}^{+} = \mathbf{V}\boldsymbol{\Sigma}^{+}\mathbf{U}^\top$，给出最小范数最小二乘解
 - **multi-head attention / grouped-query attention (GQA) / multi-query attention (MQA)** → `多头注意力` / `分组查询注意力（GQA）` / `多查询注意力（MQA）`。
 - multi-head latent attention / MLA → 多头潜在注意力 — 低秩联合压缩键值缓存的注意力机制，保留缩写 MLA
@@ -334,6 +339,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - primacy bias → 首因偏差 — 高更新比下过度拟合早期转移导致后续学习能力退化
 - probability-flow ODE → 概率流 ODE — 与前向加噪共享相同边缘密度 $p_t$ 的确定性逆时常微分方程
 - projection discriminator → 投影判别器 — Miyato–Koyama 条件评判器头 $e_c^\top \phi(x) + \psi_0(x)$
+- proposal (distribution) → 提议（分布） — consistent across importance sampling and MCMC (avoid `提案`)
 - proximal operator → 近端算子 — Chapter 35
 - proximal policy optimization / PPO → 近端策略优化 — 基于截断概率比代理目标的一阶策略优化算法，保留缩写 PPO
 - pseudospectrum → 伪谱 — 非正规矩阵在微小扰动下特征值可能漂移到的复平面区域
@@ -342,7 +348,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - QK-Norm / query–key normalization → 查询–键规范化 — 在点积注意力前对查询和键施加规范化，简称 QK-Norm
 - quantized LoRA / QLoRA → 量化低秩适配 — 4 位 NF4 量化底座配对高精度 LoRA 适配器的微调方法，保留缩写 QLoRA
 - quasi-Newton method → 拟牛顿法 — 仅利用一阶梯度差迭代逼近逆海森矩阵的二阶优化方法（如 BFGS、L-BFGS）
-- Rademacher complexity → Rademacher 复杂度 — 度量假设类拟合随机正负号能力的泛化容量指标
+- Rademacher complexity → Rademacher 复杂度 — empirical `经验 Rademacher 复杂度`, symmetrization `对称化`, contraction lemma `收缩引理`, covering number `覆盖数`, VC dimension `VC 维`
 - random shooting → 随机打靶 — MPC 中采样多条候选动作序列并在世界模型内推演择优
 - rank–nullity theorem → 秩–零度定理 — $\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$
 - Rayleigh quotient → Rayleigh 商 — $R(\mathbf{x}) = \mathbf{x}^\top\mathbf{A}\mathbf{x} / (\mathbf{x}^\top\mathbf{x})$
