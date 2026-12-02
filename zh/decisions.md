@@ -44,9 +44,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - all-reduce / All-Reduce → 全归约 — 集合通信原语，环形变体为环形全归约（Ring All-Reduce）
 - all-to-all / All-to-All → 全对全通信 — MoE 专家并行跨卡路由原语，首次出现可注（All-to-All）
 - arithmetic intensity (Roofline) → 算术强度 — 每字节访存对应的浮点运算次数（FLOPs/Byte）
-- attention pooling → 注意力汇聚 — 第 10 章 Nadaraya–Watson 与 QKV 加权汇聚
+- **attention pooling** → `注意力汇聚`。
 - attention scoring function → 注意力评分函数 — 第 10 章查询与键的相容性打分函数 $a(\mathbf{q}, \mathbf{k})$
-- attention sink → 注意力汇点 — 第 11 章 KV 缓存初始词元汇点；严禁译为“注意力汇聚”
+- **attention sink** → `注意力汇`。
 - attention with linear biases / ALiBi → 线性偏置注意力 — 保留缩写 ALiBi
 - Attic (book part) → 历史归档 — 收录第一版待重构更新的章节
 - base-rate neglect → 基准率谬误 — 贝叶斯推断中忽略先验患病率/基准率的常见谬误
@@ -205,6 +205,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - mixture of experts / MoE → 混合专家模型 — 保留缩写 MoE
 - model family → 模型族 — 通过调节参数所能覆盖的全部映射集合
 - model predictive control / MPC → 模型预测控制 — 滚动时域在线规划与首步执行控制方法，保留缩写 MPC
+- **multi-head attention / grouped-query attention (GQA) / multi-query attention (MQA)** → `多头注意力` / `分组查询注意力（GQA）` / `多查询注意力（MQA）`。
 - multi-head latent attention / MLA → 多头潜在注意力 — 低秩联合压缩键值缓存的注意力机制，保留缩写 MLA
 - multi-query attention / MQA → 多查询注意力 — 所有查询头共享单一键值头的注意力变体，保留缩写 MQA
 - Muon → Muon — 基于 Newton–Schulz 矩阵正交化的谱范数最速下降优化器，专名保留英文
@@ -218,7 +219,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - offline reinforcement learning / offline RL → 离线强化学习 — 仅从静态历史交互数据集中学习策略，无在线环境交互
 - on-chip SRAM → 片上 SRAM — GPU 流式多处理器高速共享存储与寄存器级缓存
 - on-policy → 同轨策略 — 使用当前目标策略自身采集的数据进行更新
+- **online softmax / FlashAttention / FlexAttention** → `在线 softmax` / `FlashAttention` / `FlexAttention`。
 - optimal transport → 最优传输 — 最小化分布间搬运代价的耦合与度量理论
+- **order blindness / permutation equivariance** → `顺序盲性` / `置换等变性`。
 - Ornstein–Uhlenbeck process / OU process → Ornstein–Uhlenbeck 过程 / OU 过程 — 均值回复线性随机微分方程过程
 - overhead-bound (Roofline) → 开销受限 — 受 Python 调度或 CUDA 内核启动延迟限制
 - PagedAttention → PagedAttention — 以虚拟内存分页管理非连续 KV 缓存块的注意力机制，专名保留英文
@@ -240,6 +243,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - **preconditioning / preconditioner** → `预处理` / `预条件子`（全章统一，不用“预处理器”）。
 - prefill (LLM inference) → 预填充 — 并行处理输入提示词元并构建初始 KV 缓存的计算密集阶段
 - prefill–decode disaggregation / PD disaggregation → 预填充–解码分离 — 将预填充与解码部署在不同硬件实例池的服务架构
+- **previous-token head / induction head / K-composition / V-composition** → `前词元头` / `归纳头` / `K-组合` / `V-组合`。
 - probability-flow ODE → 概率流常微分方程 — 与扩散随机微分方程共享完全相同边缘分布族的确定性常微分方程
 - proximal policy optimization / PPO → 近端策略优化 — 基于截断概率比代理目标的一阶策略优化算法，保留缩写 PPO
 - pseudospectrum → 伪谱 — 非正规矩阵在微小扰动下特征值可能漂移到的复平面区域
@@ -263,6 +267,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - representation learning → 表示学习 — 与 glossary 一致，全书统一不用“表征学习”
 - residual block body (non-skip branch) → 主体 — unified across Ch. 5
 - residual stream → 残差流 — Transformer 各层注意力头与前馈网络共同读写的主干表示通道
+- **residual stream / QK circuit / OV circuit** → `残差流` / `QK 电路` / `OV 电路`。
 - reverse-time SDE → 逆时随机微分方程 — 依赖边缘分数函数从纯噪声逆向生成样本的随机微分方程
 - reward hacking → 奖励投机 — 策略利用奖励模型漏洞刷高代理分数而偏离真实意图的现象
 - ridge point (Roofline) → 屋脊拐点 — 算力屋顶与访存带宽斜线相交的临界算术强度 $I^* = P/\beta$；勿译“岭点”
@@ -270,9 +275,11 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - RMSNorm / root mean square layer normalization → 均方根层规范化 — 省略均值中心化仅按均方根缩放的层规范化，简称 RMSNorm
 - Roofline model → Roofline 模型 — 以算术强度为横轴刻画算力上限与带宽上限的性能包络模型
 - rotary position embedding / RoPE → 旋转位置编码 — 对查询与键施加相对位置复平面旋转的位置编码，保留缩写 RoPE
+- **Rotary Position Embeddings (RoPE)** → `旋转位置嵌入（RoPE）`（全章统一）。
 - router (MoE) → 路由器 — 混合专家层将词元分配给 Top-$k$ 专家的门控模块
 - Runge–Kutta method → 龙格–库塔法 — 多阶段高阶常微分方程数值积分方法（如四阶 RK4）
 - SARSA → SARSA — 同轨策略时序差分控制算法，专名保留大写英文
+- **scaled dot-product attention** → `缩放点积注意力`。
 - scaling law → 缩放定律 — 统一不用“缩放规律”
 - score function (diffusion density gradient) → 分数函数 — 对数数据密度关于样本的梯度 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$
 - score function (likelihood parameter gradient) → 计分函数 — 对数似然关于模型参数的梯度 $\nabla_\theta \log p_\theta(\mathbf{x})$
@@ -282,6 +289,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - shrinkage factor → 收缩因子 — 岭回归沿特征向量方向的系数 $\mu_j / (\mu_j + \lambda)$
 - skip-gram → 跳元模型 — 每页首次出现注（skip-gram）
 - Slater's condition → Slater 条件 — 存在严格可行内点以保证凸优化强对偶成立的约束规范条件
+- **sliding-window attention / linear attention** → `滑动窗口注意力` / `线性注意力`。
 - sliding-window attention / SWA → 滑动窗口注意力 — 每个词元仅关注固定局部窗口内前序词元的稀疏注意力，保留缩写 SWA
 - soft actor–critic / SAC → 柔性演员–评论员 — 最大熵异轨策略演员–评论员算法，保留缩写 SAC
 - soft-thresholding → 软阈值化 — $\ell_1$ 范数的近端算子更新步
@@ -327,6 +335,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - weight tying (shared embedding/head weights) → 权重绑定 — shared parameter reference
 - WGAN-GP → 带梯度惩罚的 WGAN — 用梯度范数惩罚替代权重裁剪的 Wasserstein GAN，保留缩写 WGAN-GP
 - ZeRO / Zero Redundancy Optimizer → 零冗余优化器 — 按阶段（ZeRO-1/2/3）消除数据并行状态冗余的分布式优化器，保留缩写 ZeRO
+- **zero ablation / mean ablation / activation patching** → `置零消融` / `均值消融` / `激活修补`。
 - zero-centered gradient penalty → 零中心梯度惩罚 — 在真实或生成分布上直接惩罚判别器梯度平方范数的 $R_1$/$R_2$ 正则项
 - zero-order hold / ZOH → 零阶保持 — 假设采样步内输入恒定的连续状态空间精确离散化方法，保留缩写 ZOH
 <!-- l10n:lexicon-end -->
