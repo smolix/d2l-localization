@@ -15,11 +15,13 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - attention sink → 어텐션 싱크 — Ch. 11 KV-cache initial-token sink; never 어텐션 풀링
 - attention with linear biases → 선형 편향 어텐션 — 10.4 Positional Information; abbr: ALiBi
 - backpropagation / backward pass → 역전파 — paired with 순전파 (forward propagation / forward pass)
+- base model / foundation model → 기반 모델 / 파운데이션 모델 — pretrained backbone before task adaptation
 - batch normalization → 배치 정규화 — distinct from regularization 정칙화
 - behavior cloning & dagger → 행동 복제와 데이터셋 집계 알고리즘 — 14.5 Learning from Demonstrations; abbr: BC, DAgger
 - bellman expectation & optimality equations → 벨만 기댓값 방정식과 벨만 최적 방정식 — 14.2.1 Value Functions
 - bias (layer parameter) → 편향 — additive parameter b; never 오프셋 (reserved for bounding-box/memory offset)
 - bias (statistical estimator) → 편향 — E[theta_hat] - theta; 불편 추정량 (unbiased), 편향–분산 트레이드오프
+- bitter lesson → 쓰라린 교훈 — Rich Sutton (2019) essay on general methods scaling with compute
 - block → 블록 — never 블럭 (ko.d2l.ai §4.1 orthography fix)
 - blockwise online softmax → 블록 단위 온라인 소프트맥스 — 10.5.2.1 Blockwise Online Softmax
 - bootstrap (statistical resampling) → 부트스트랩 — Ch. 36.5 resampling; distinct from RL TD 부트스트래핑
@@ -45,6 +47,8 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - decoupled weight decay → 분리된 가중치 감쇠 — 35.5.3 Decoupled Weight Decay & §9.5 AdamW; abbr: AdamW
 - deltanet, gated deltanet, & hybrid ssm–attention architectures → Delta 규칙, 게이트형 DeltaNet 및 하이브리드 아키텍처 — 12.7–12.8; abbr: DeltaNet
 - denoising score matching & tweedie's formula → 디노이징 스코어 매칭과 Tweedie 공식 — 17.1 Denoising and the Score; abbr: DSM
+- design matrix → 설계 행렬 — X in R^{n x d} with one example per row
+- differential entropy → 미분 엔트로피 — continuous Shannon entropy h(X)
 - discrete masked diffusion → 이산 마스크 확산 — 17.9 Discrete Diffusion
 - discriminator (GAN) → 판별자 — paired with 생성자 (generator)
 - double descent & benign overfitting → 이중 하강과 양성 과적합 — 36.10.3 Interpolation and Double Descent
@@ -69,6 +73,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - fokker–planck equation & benamou–brenier theorem → 포커–플랑크 방정식과 Benamou–Brenier 정리 — 38.5 & 38.7
 - forward propagation / forward pass → 순전파 — never 역전파 (fixes ko.d2l.ai §3.14.4 inversion)
 - fréchet inception distance & kernel inception distance → Fréchet Inception 거리와 커널 Inception 거리 — 17.4.3.1; abbr: FID, KID
+- Gaussian process (GP) → 가우스 과정 — ko/style.md §5 Tier-1 mathematical eponym (가우시안 프로세스 accepted)
 - generalized advantage estimation → 일반화 어드밴티지 추정 — 15.1 Actor-Critic Methods; abbr: GAE
 - goodput (training / serving systems) → 유효 처리량 — gloss (goodput) on first use; 굿풋 accepted
 - gradient (multivariate derivative vector/tensor) → 그레이디언트 — distinct from 1D slope 기울기; keep 경사 in 경사 하강법 and 정책 경사
@@ -123,6 +128,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - normal distribution → 정규 분포 — never 표준 분포 (ko.d2l.ai §2.8 bug; 표준 정규 분포 = N(0, 1))
 - normalization (neural network layer) → 정규화 — 배치 정규화, 층 정규화, 그룹 정규화, 스펙트럼 정규화; distinct from 정칙화 (regularization)
 - normalizing flow → 정규화 흐름 — probability density transformation
+- nuclear norm → 핵 노름 — KMS standard for trace norm ||X||_* (대각합 노름 accepted)
 - off-policy → 비활성 정책 — gloss (off-policy) on first use (오프폴리시 / 이종 정책 accepted); never 오프라인 정책 (collides with 오프라인 강화 학습)
 - offline reinforcement learning → 오프라인 강화 학습 — Ch. 15.7
 - offline rl & conservative q-learning → 오프라인 강화 학습과 보수적 Q-러닝 — 15.7; abbr: CQL
@@ -132,6 +138,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - overhead-bound (Roofline) → 오버헤드 병목 — kernel launch / Python dispatch bottleneck
 - parallel associative scan → 병렬 결합 스캔 — 12.3 Linear Recurrences and Parallel Scans
 - parameter (learnable model weight/bias) → 매개변수 — 파라미터 and statistical 모수 accepted
+- partial observability → 부분 관측성 — POMDP setting where observations hide part of true state
 - partition function → 분배 함수 — normalizing constant Z(theta)
 - perplexity → 혼란도 — gloss (perplexity, 퍼플렉시티) on first use; never 당혹감
 - pooling → 풀링 — 풀링 층, 최대 풀링, 평균 풀링, 전역 평균 풀링, 어텐션 풀링
@@ -180,6 +187,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - structured state space sequence model & hippo → 구조화 상태 공간 시퀀스 모델과 HiPPO — 12.4.2; abbr: S4, S4D, HiPPO
 - subsampling (frequent words / statistics) → 서브샘플링 — 부분 표집; distinct from spatial 다운샘플링
 - surprisal → 자기 정보량 — -log p(x); gloss (surprisal, 놀람도) on first use
+- surrogate loss → 대리 손실 — smooth proxy objective replacing discontinuous 0-1 error
 - swiglu → SwiGLU — 11.1.3 The Feed-Forward Network: From GELU to SwiGLU; keep Latin script
 - temporal-difference learning, sarsa, & q-learning → 시간차 학습, SARSA 및 Q-러닝 — 14.3 Temporal-Difference Learning; abbr: TD, SARSA
 - time to first token & time per output token → 첫 토큰 지연 시간과 출력 토큰당 소요 시간 — 39.7.1 Workloads and Latency Metrics; abbr: TTFT, TPOT
@@ -190,6 +198,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - union bound → 합사건 상한 — Boole's inequality (유니언 바운드 accepted); never 합계 상한
 - upper confidence bound & thompson sampling → 신뢰 상한과 톰슨 샘플링 — 14.4.2; abbr: UCB
 - vp / ve gaussian paths & log-snr → 분산 보존/분산 폭발 가우스 경로와 로그 신호 대 잡음비 — 17.2.1.1; abbr: VP, VE, log-SNR
+- wake word → 호출어 — spoken trigger phrase ('Hey Siri', 'Alexa')
 - warmup–stable–decay schedule → 웜업–안정–감쇠 스케줄 — 9.7 Schedules; abbr: WSD
 - wgan-gp & r1/r2 gradient penalties → 그레이디언트 페널티 WGAN과 영중심 그레이디언트 페널티 — 16.7; abbr: WGAN-GP, R1, R2
 - window → 윈도 — NIKL standard loanword (슬라이딩 윈도, 컨텍스트 윈도, 풀링 윈도); 윈도우 accepted
