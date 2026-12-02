@@ -8,6 +8,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - activation (layer output tensor) → 활성화값 — never 활성홧값 (no 사이시옷 on 3+ syllable -화 stems)
 - activation checkpointing → 활성화 체크포인팅 — backward-pass recomputation (그레이디언트 체크포인팅 / 활성화 재계산)
 - active parameters (MoE) → 활성 매개변수 — distinct from activation tensor 활성화값; 활성 파라미터 accepted
+- adaptive overfitting → 적응적 과적합 — test-set selection bias when model choices depend on prior test queries
 - aleatoric uncertainty & epistemic uncertainty → 우연적 불확실성과 인식적 불확실성 — irreducible data noise vs. 1/sqrt(n)-reducible parameter ignorance
 - argument (Python function call) → 인자 — distinct from learnable model parameter 매개변수
 - arithmetic intensity (Roofline) → 산술 강도 — FLOPs per byte transferred (연산 강도 accepted)
@@ -32,6 +33,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - bootstrapping (TD reinforcement learning) → 부트스트래핑 — Ch. 14.3 TD target update from an estimate
 - catastrophic cancellation → 파국적 상쇄 — leading-digit loss when subtracting nearly equal floats
 - central difference & forward difference → 중심 차분과 전방 차분 — O(h^2) vs. O(h) finite-difference approximations
+- channel-first & channel-last → 채널 우선과 채널 후위 — (B, C, H, W) PyTorch layout vs. (B, H, W, C) JAX/TensorFlow layout
 - chebyshev's inequality & central limit theorem → 체비쇼프 부등식과 중심 극한 정리 — tail bounds and Gaussian limit for sample averages; abbr: CLT
 - chinchilla compute-optimal scaling law → Chinchilla 연산 최적 스케일링 법칙 — 11.6.3 Compute-Optimal Allocation
 - classifier-free guidance → 분류기 없는 가이던스 — 17.4.4.2 Classifier-Free Guidance; abbr: CFG
@@ -40,8 +42,10 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - concatenate (tensor operation) → 이어붙이기 — verb 이어붙이다 (연접 / 결합 accepted); distinct from topological 연결 (connection)
 - conditional flow matching & v-prediction → 조건부 플로 매칭과 속도 예측 — 17.2.2 Conditional Flow Matching; abbr: FM, CFM
 - conditional independence → 조건부 독립 — X perp Y | Z
+- confusion matrix → 혼동 행렬 — q x q contingency table of true vs. predicted classes (TP/FP/FN/TN)
 - consistency model, meanflow, & flow-map distillation → 일관성 모델, MeanFlow 및 플로 맵 증류 — 17.8.2 Flow Maps; abbr: CM, MeanFlow, DMD
 - continuous batching & chunked prefill → 연속 배칭과 청크 프리필 — 30.2 Continuous Batching and Chunked Prefill; 39.7 Model Serving
+- covariate shift, label shift, & concept shift → 공변량 이동, 레이블 이동 및 개념 이동 — shifts in p(x) alone, p(y) alone, or conditional p(y | x)
 - credit assignment (reinforcement learning) → 신뢰 할당 — 신용 할당 accepted
 - critic (actor-critic RL) → 크리틱 — 액터–크리틱 (Actor–Critic) 가치 신경망
 - critic (WGAN / IPM) → 크리틱 — unconstrained real-valued network (비평기), distinct from binary 판별자
@@ -61,6 +65,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - differential entropy → 미분 엔트로피 — continuous Shannon entropy h(X)
 - discrete masked diffusion → 이산 마스크 확산 — 17.9 Discrete Diffusion
 - discriminator (GAN) → 판별자 — paired with 생성자 (generator)
+- domain classifier & classifier two-sample test → 도메인 분류기와 분류기 이표본 검정 — binary source-vs-target discriminator diagnosing distribution shift and estimating log density ratio
 - double descent & benign overfitting → 이중 하강과 양성 과적합 — 36.10.3 Interpolation and Double Descent
 - downsampling (spatial / temporal resolution) → 다운샘플링 — distinct from statistical/NLP 서브샘플링 (subsampling)
 - dropout → 드롭아웃 — gloss (dropout) at most once per page
@@ -101,6 +106,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - homoscedastic → 등분산 — constant conditional noise variance sigma^2 across inputs
 - Huber loss & pinball loss → 후버 손실과 핀볼 손실 — robust quadratic-linear splice and quantile regression loss
 - hyperparameter → 하이퍼파라미터 — 초매개변수 accepted
+- importance weight, density ratio, & effective sample size → 중요도 가중치, 밀도비 및 유효 표본 크기 — beta(x) = p_T(x)/p_S(x) reweighting and n_eff = (sum beta_i)^2 / sum beta_i^2
 - imputation & missingness indicator → 대체와 결측 지시자 — filling NaNs (평균 대체, 중앙값 대체) plus binary 0/1 missingness column
 - in-context learning & chain-of-thought → 문맥 내 학습과 사고의 사슬 — Ch. 18 & Ch. 26; abbr: ICL, CoT
 - in-place operation → 인플레이스 연산 — mutating an existing storage buffer in place (제자리 갱신)
@@ -130,6 +136,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - likelihood → 가능도 — KMS/KSS standard; gloss (likelihood, 우도) once at definition; distinguish 최대 가능도 추정량 (estimator) from 추정 (estimation)
 - linear attention → 선형 어텐션 — 10.6.2 Linear Attention
 - linear–quadratic regulator & model predictive control → 선형 이차 조절기와 모델 예측 제어 — 14.6; abbr: LQR, iLQR, MPC
+- log-sum-exp & softplus → log-sum-exp 함수와 소프트플러스 — smooth convex upper bounds log sum_k exp(o_k) and log(1 + exp(x))
 - logit → 로짓 — unnormalized pre-softmax score
 - low-rank adaptation → 저랭크 적응 — Ch. 24 Fine-Tuning; abbr: LoRA, QLoRA
 - marginalization & marginal distribution → 주변화와 주변 분포 — summing out variables from a joint distribution
@@ -157,6 +164,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - offline reinforcement learning → 오프라인 강화 학습 — Ch. 15.7
 - offline rl & conservative q-learning → 오프라인 강화 학습과 보수적 Q-러닝 — 15.7; abbr: CQL
 - on-policy → 활성 정책 — gloss (on-policy) on first use (온폴리시 / 동일 정책 accepted)
+- one-hot encoding → 원-핫 인코딩 — binary indicator vector e_y in {0,1}^q for categorical classes
 - optimal transport & p-wasserstein distance → 최적 수송과 $p$-Wasserstein 거리 — 37.4 Test Functions and Transport; abbr: OT
 - order (tensor axes) vs. dimensionality (vector length) → 차수 vs. 차원 — ndim is tensor 차수; len(x) is vector 차원; matrix rank is 랭크
 - orthogonal projection & column space → 정사영과 열공간 — projection of y onto col(X)
@@ -166,6 +174,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - parameter (learnable model weight/bias) → 매개변수 — 파라미터 and statistical 모수 accepted
 - partial observability → 부분 관측성 — POMDP setting where observations hide part of true state
 - partition function → 분배 함수 — normalizing constant Z(theta)
+- performative prediction & feedback loop → 수행적 예측과 피드백 루프 — deployment predictions reshaping future data distributions
 - perplexity → 혼란도 — gloss (perplexity, 퍼플렉시티) on first use; never 당혹감
 - pooling → 풀링 — 풀링 층, 최대 풀링, 평균 풀링, 전역 평균 풀링, 어텐션 풀링
 - post-training → 사후 학습 — 포스트 트레이닝 / 사후 훈련 accepted; 학습 후 양자화 for PTQ
@@ -177,6 +186,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - prefill & decode → 프리필과 디코드 — 22.3 & 11.3.2.1 LLM inference stages
 - prefill–decode disaggregation → 프리필–디코드 분리 — 30.8 Prefill and Decode Disaggregation; abbr: PD disaggregation
 - pretraining → 사전 학습 — 사전 훈련 accepted
+- prevalence → 유병률 — base rate P(Y = 1) in medical screening and rare-event detection
 - probability-flow ode & reverse-time sde → 확률 흐름 상미분방정식과 역시간 확률미분방정식 — 17.3.2; abbr: PF-ODE
 - projection (linear algebra / convex set) → 사영 — 직교 사영, 사영 행렬, 사영 경사 하강법
 - projection (neural network Q/K/V/output layer) → 투영 — 선형 투영, 출력 투영
@@ -191,6 +201,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - regularization → 정칙화 — KMS & TERMINOLOGY.md standard; gloss (regularization, 규제) once in §2.7; never 정규화!
 - reinforce & variance-reduction baseline → REINFORCE 알고리즘과 분산 감소 베이스라인 — 14.7–14.8; abbr: REINFORCE
 - relativistic pairing gan → 상대론적 페어링 생성적 적대 신경망 — 16.3.1.1; abbr: RpGAN, R3GAN
+- reliability diagram & expected calibration error → 신뢰도 다이어그램과 기대 보정 오차 — binned accuracy-vs-confidence plot and weighted calibration gap; abbr: ECE
 - residual stream → 잔차 스트림 — 10.7.1 Circuits and the Residual Stream
 - retrieval-augmented generation → 검색 증강 생성 — Ch. 19 & Ch. 27; abbr: RAG
 - return (reinforcement learning) → 수익 — 할인 누적 수익, 몬테카를로 수익; distinct from Python 반환값
@@ -198,15 +209,18 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - ridge regression → 리지 회귀 — NIKL standard loanword; 릿지 회귀 / 능선 회귀 accepted
 - ring all-reduce, reduce-scatter, all-gather, & all-to-all → 링 올리듀스, 리듀스-스캐터, 올개더 및 올투올 통신 — 13.7.1; abbr: NCCL
 - rmsnorm & qk-norm → 평균 제곱근 층 정규화(RMSNorm)와 쿼리-키 정규화(QK-Norm) — 11.1.2.4–11.1.2.5; abbr: RMSNorm, QK-Norm
+- roc curve & precision–recall curve → ROC 곡선과 정밀도–재현율 곡선 — TPR-vs-FPR and precision-vs-recall threshold sweeps; abbr: ROC, PR, AUC
 - roofline model → Roofline 모델 — 13.1.1.2 The Roofline Model; 루프라인 모델 accepted
 - rotary position embedding → 회전 위치 임베딩 — 10.4 Positional Information; abbr: RoPE
 - runge–kutta solvers, neural ode, & continuous adjoint method → 룽게–쿠타 솔버, 신경망 상미분방정식 및 연속 수반 기법 — 38.2–38.3; abbr: RK4, ODE
 - score function (diffusion density gradient) → 스코어 함수 — nabla_x log p(x); 디노이징 스코어 매칭
 - selective state space model → 선택적 상태 공간 모델 — 12.5 Selective State Space Models; abbr: Mamba
 - sharding (distributed training state) → 샤딩 — ZeRO / FSDP; distinct from tensor 슬라이싱 (slicing)
+- shatter & uniform convergence → 산산조각 내다와 균등 수렴 — realizing all 2^m labelings on m points and bounding sup_{f in F} |eps_D(f) - eps(f)|
 - shrinkage & soft-thresholding → 수축과 소프트 임곗값 처리 — ridge directional shrinkage factor vs. l_1 proximal operator
 - slope (1D line derivative) → 기울기 — distinct from multivariate gradient 그레이디언트
 - soft actor–critic & maximum-entropy rl → 소프트 액터-크리틱과 최대 엔트로피 강화 학습 — 15.5; abbr: SAC
+- softmax regression → 소프트맥스 회귀 — multinomial logistic regression with affine logits and softmax output
 - spectral normalization → 스펙트럼 정규화 — 16.7 Adversarial Losses Beyond GANs
 - spectral steepest descent → 스펙트럼 노름 최대 경사 하강 — 9.6.1.2 Matrices and the Spectral Norm
 - speculative decoding → 추측 디코딩 — 투기적 디코딩 / 추측적 디코딩 accepted
@@ -222,6 +236,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - surrogate loss → 대리 손실 — smooth proxy objective replacing discontinuous 0-1 error
 - swiglu → SwiGLU — 11.1.3 The Feed-Forward Network: From GELU to SwiGLU; keep Latin script
 - synthetic data → 합성 데이터 — artificial benchmark data generated from known ground-truth parameters
+- temperature scaling → 온도 스케일링 — post-hoc calibration fitting scalar T > 0 on held-out cross-entropy
 - temporal-difference learning, sarsa, & q-learning → 시간차 학습, SARSA 및 Q-러닝 — 14.3 Temporal-Difference Learning; abbr: TD, SARSA
 - time to first token & time per output token → 첫 토큰 지연 시간과 출력 토큰당 소요 시간 — 39.7.1 Workloads and Latency Metrics; abbr: TTFT, TPOT
 - token / tokenization / vocabulary / tokenizer → 토큰 / 토큰화 / 어휘 사전 / 토크나이저 — 단어 집합 accepted for vocabulary
