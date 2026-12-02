@@ -6,178 +6,178 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 
 | English | Preferred | Status | Concept / sense | Evidence |
 | --- | --- | --- | --- | --- |
-| linear regression | 선형 회귀 | verified_external | linear-regression: A model that predicts a continuous target using a linear combination of inputs. | [east-stanford-ko-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-supervised-learning.md#L81) |
+| linear regression | 선형 회귀 | verified_d2l | linear-regression: A model that predicts a continuous target using a linear combination of inputs. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/index.html) |
 | regression | 회귀 | verified_d2l | regression: The task of predicting a numerical outcome. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L129) |
 | classification | 분류 | verified_d2l | classification: The task of assigning an input to a category. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L20) |
-| feature | 특징 | proposed | feature: An observed input variable used by a model. |  |
-| label | 레이블 | verified_d2l | label: The target value associated with an example. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L82) |
+| feature | 특성 | verified_d2l | feature: An observed input variable used by a model. | [d2l-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/master/TERMINOLOGY.md) |
+| label | 레이블 | verified_d2l | label: The target value associated with an example. | [d2l-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/master/TERMINOLOGY.md) |
 | training example | 훈련 예제 | proposed | training-example: An observation used to fit a model. |  |
-| dataset | 데이터셋 | verified_d2l | dataset: A collection of examples used for analysis or learning. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L42) |
+| dataset | 데이터셋 | verified_d2l | dataset: A collection of examples used for analysis or learning. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/introduction.html) |
 | training set | 훈련 세트 | proposed | training-set: The portion of data used to fit model parameters. |  |
 | validation set | 검증 세트 | verified_external | validation-set: Data used to select models or tune settings during development. | [east-stanford-ko-cs-229-machine-learning-tips-and-tricks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-machine-learning-tips-and-tricks.md#L141) |
-| test set | 테스트 세트 | verified_d2l | test-set: Data held out to assess a fitted model. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L92) |
-| model parameter | 모델 파라미터 | proposed | model-parameter: A value learned or fitted as part of a model. |  |
-| weight | 가중치 | verified_d2l | weight: A coefficient that scales an input or connection in a model. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L157) |
-| bias | 편향 | verified_d2l | bias: An additive offset in a model or prediction. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L13) |
+| test set | 테스트 세트 | proposed | test-set: Data held out to assess a fitted model. |  |
+| model parameter | 모델 매개변수 | proposed | model-parameter: A value learned or fitted as part of a model. |  |
+| weight | 가중치 | verified_d2l | weight: A coefficient that scales an input or connection in a model. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/linear-regression-scratch.html) |
+| bias | 편향 | verified_d2l | bias: An additive offset in a model or prediction. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/linear-regression-scratch.html) |
 | prediction | 예측 | verified_external | prediction: A model's estimate of an outcome for an input. | [east-google-ml-ko-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ko#prediction) |
-| loss function | 손실 함수 | verified_d2l | loss-function: A function measuring the error of a prediction or model. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L90) |
-| objective function | 목적 함수 | verified_d2l | objective-function: The quantity an optimization procedure seeks to minimize or maximize. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L109) |
+| loss function | 손실 함수 | verified_d2l | loss-function: A function measuring the error of a prediction or model. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/linear-regression-scratch.html) |
+| objective function | 목적 함수 | verified_external | objective-function: The quantity an optimization procedure seeks to minimize or maximize. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | squared error | 제곱 오차 | proposed | squared-error: The square of the difference between a prediction and its target. |  |
-| mean squared error | 평균 제곱 오차 | verified_d2l | mean-squared-error: The average squared difference between predictions and targets. | [east-ko-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/statistics.md#L111) |
-| empirical risk | 경험적 위험 | verified_d2l | empirical-risk: The average loss measured on a finite dataset. | [east-ko-chapter-multilayer-perceptrons-environment-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_multilayer-perceptrons/environment.md#L95) |
-| minibatch | 미니배치 | verified_d2l | minibatch: A subset of examples processed together in an update. | [east-ko-chapter-linear-networks-softmax-regression-concise-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_linear-networks/softmax-regression-concise.md#L109) |
-| batch size | 배치 크기 | verified_external | batch-size: The number of examples processed in a batch. | [east-google-ml-ko-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ko#batch-size) |
-| epoch | 에포크 | verified_d2l | epoch: A pass through the training dataset. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L53) |
-| gradient descent | 경사 하강법 | verified_external | gradient-descent: An optimization method that moves parameters against the objective gradient. | review-ko-bf011c000d: page |
-| stochastic gradient descent | 확률적 경사 하강법 | verified_d2l | stochastic-gradient-descent: A gradient method using a randomly sampled estimate of the gradient. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L137) |
-| learning rate | 학습률 | verified_external | learning-rate: The step-size setting used in an optimization update. | review-ko-ed7b8e9444: page; review-ko-bf011c000d: page |
-| optimization | 최적화 | verified_d2l | optimization: The process of finding values that improve an objective. | [east-ko-chapter-linear-networks-softmax-regression-concise-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_linear-networks/softmax-regression-concise.md#L109) |
-| gradient | 기울기 | verified_external | gradient: The vector of partial derivatives of a scalar function. | review-ko-7267eeb2f6: page |
+| mean squared error | 평균 제곱 오차 | proposed | mean-squared-error: The average squared difference between predictions and targets. |  |
+| empirical risk | 경험적 위험 | verified_external | empirical-risk: The average loss measured on a finite dataset. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| minibatch | 미니배치 | proposed | minibatch: A subset of examples processed together in an update. |  |
+| batch size | 배치 크기 | verified_d2l | batch-size: The number of examples processed in a batch. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/linear-regression-scratch.html) |
+| epoch | 에포크 | verified_external | epoch: A pass through the training dataset. | [nikl-kornorms-2026](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0003) |
+| gradient descent | 경사 하강법 | verified_d2l | gradient-descent: An optimization method that moves parameters against the objective gradient. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/linear-regression-scratch.html) |
+| stochastic gradient descent | 확률적 경사 하강법 | verified_d2l | stochastic-gradient-descent: A gradient method using a randomly sampled estimate of the gradient. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/linear-regression-scratch.html) |
+| learning rate | 학습률 | verified_external | learning-rate: The step-size setting used in an optimization update. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| optimization | 최적화 | proposed | optimization: The process of finding values that improve an objective. |  |
+| gradient | 그레이디언트 | verified_external | gradient: The vector of partial derivatives of a scalar function. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | derivative | 도함수 | verified_external | derivative: The rate of change of a function with respect to an input. | review-ko-c016d2d810: page; review-ko-ed7b8e9444: page |
-| partial derivative | 편미분 | verified_external | partial-derivative: A derivative with respect to one variable while others are held fixed. | review-ko-c016d2d810: page |
-| chain rule | 연쇄 법칙 | verified_external | chain-rule: A rule for differentiating compositions of functions. | review-ko-c016d2d810: page |
-| backpropagation | 역전파 | verified_d2l | backpropagation: An algorithm that propagates derivatives backward through a computation. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L10) |
-| automatic differentiation | 자동 미분 | verified_d2l | automatic-differentiation: The systematic computation of derivatives by composing elementary operations. | [east-ko-chapter-preliminaries-autograd-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/autograd.md#L6) |
-| computational graph | 계산 그래프 | verified_d2l | computational-graph: A representation of a computation as connected operations and values. | [east-ko-chapter-preliminaries-autograd-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/autograd.md#L6) |
-| vector | 벡터 | verified_d2l | vector: An ordered collection of numerical components. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L156) |
-| matrix | 행렬 | verified_external | matrix: A rectangular array of numerical entries. | [east-stanford-ko-cs-229-linear-algebra-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-linear-algebra.md#L27) |
-| tensor | 텐서 | verified_external | tensor: A multidimensional array generalizing scalars, vectors, and matrices. | [east-google-ml-ko-tensorflow](https://developers.google.com/machine-learning/glossary/tensorflow?hl=ko#tensor) |
-| scalar | 스칼라 | verified_d2l | scalar: A single numerical quantity. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L131) |
-| transpose | 전치 | verified_external | transpose: An operation that exchanges the row and column axes of a matrix. | [east-stanford-ko-cs-229-linear-algebra-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-linear-algebra.md#L129) |
-| dot product | 내적 | proposed | dot-product: The sum of componentwise products of two vectors. |  |
-| matrix multiplication | 행렬 곱셈 | verified_d2l | matrix-multiplication: A product combining rows of one matrix with columns of another. | [east-ko-chapter-preliminaries-linear-algebra-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/linear-algebra.md#L670) |
+| partial derivative | 편미분 | verified_external | partial-derivative: A derivative with respect to one variable while others are held fixed. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| chain rule | 연쇄 법칙 | verified_external | chain-rule: A rule for differentiating compositions of functions. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| backpropagation | 역전파 | verified_d2l | backpropagation: An algorithm that propagates derivatives backward through a computation. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/backprop.html) |
+| automatic differentiation | 자동 미분 | verified_d2l | automatic-differentiation: The systematic computation of derivatives by composing elementary operations. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/autograd.html) |
+| computational graph | 계산 그래프 | verified_external | computational-graph: A representation of a computation as connected operations and values. | [pytorch-kr-guide-2026](https://github.com/PyTorchKorea/tutorials-kr/blob/master/TRANSLATION_GUIDE.md) |
+| vector | 벡터 | verified_d2l | vector: An ordered collection of numerical components. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/index.html) |
+| matrix | 행렬 | verified_d2l | matrix: A rectangular array of numerical entries. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/index.html) |
+| tensor | 텐서 | verified_d2l | tensor: A multidimensional array generalizing scalars, vectors, and matrices. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/index.html) |
+| scalar | 스칼라 | verified_d2l | scalar: A single numerical quantity. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/index.html) |
+| transpose | 전치 | verified_external | transpose: An operation that exchanges the row and column axes of a matrix. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| dot product | 점곱 | verified_d2l | dot-product: The sum of componentwise products of two vectors. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/index.html) |
+| matrix multiplication | 행렬 곱셈 | verified_external | matrix-multiplication: A product combining rows of one matrix with columns of another. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | eigenvalue | 고윳값 | verified_external | eigenvalue: A scaling factor associated with an eigenvector of a linear map. | review-ko-b90d7c58fd: page |
-| eigenvector | 고유벡터 | verified_d2l | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. | [east-ko-chapter-appendix-mathematics-for-deep-learning-eigendecomposition-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/eigendecomposition.md#L380) |
+| eigenvector | 고유벡터 | proposed | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. |  |
 | singular value decomposition | 특잇값 분해 | verified_external | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. | review-ko-b90d7c58fd: page |
-| norm | 노름 | verified_external | norm: A function measuring the size of a vector or other mathematical object. | review-ko-5ba8a833ac: page |
-| Euclidean distance | 유클리드 거리 | verified_d2l | euclidean-distance: The straight-line distance between points in Euclidean space. | [east-ko-chapter-multilayer-perceptrons-weight-decay-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_multilayer-perceptrons/weight-decay.md#L26) |
-| linear algebra | 선형 대수 | verified_d2l | linear-algebra: The mathematics of vectors, matrices, and linear mappings. | [east-ko-chapter-preliminaries-linear-algebra-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/linear-algebra.md#L1) |
+| norm | 노름 | verified_external | norm: A function measuring the size of a vector or other mathematical object. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html?key=ename&keyword=norm) |
+| Euclidean distance | 유클리드 거리 | proposed | euclidean-distance: The straight-line distance between points in Euclidean space. |  |
+| linear algebra | 선형 대수 | proposed | linear-algebra: The mathematics of vectors, matrices, and linear mappings. |  |
 | linear transformation | 선형 변환 | proposed | linear-transformation: A mapping that preserves vector addition and scalar multiplication. |  |
-| identity matrix | 단위 행렬 | proposed | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. |  |
+| identity matrix | 단위 행렬 | verified_external | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | determinant | 행렬식 | verified_external | determinant: A scalar associated with a square matrix that describes signed volume scaling. | [east-stanford-ko-cs-229-linear-algebra-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-linear-algebra.md#L165) |
-| rank | 랭크 | proposed | rank: The dimension of the span of a matrix's columns or rows. |  |
-| trace | 대각합 | verified_external | trace: The sum of the diagonal entries of a square matrix. | review-ko-a628f822d8: page |
-| orthogonal | 직교 | verified_d2l | orthogonal: Having zero inner product, or preserving inner products for a transformation. | [east-ko-chapter-appendix-mathematics-for-deep-learning-geometry-linear-algebraic-ops-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/geometry-linear-algebraic-ops.md#L136) |
+| rank | 랭크 | verified_external | rank: The dimension of the span of a matrix's columns or rows. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| trace | 대각합 | verified_external | trace: The sum of the diagonal entries of a square matrix. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| orthogonal | 직교 | proposed | orthogonal: Having zero inner product, or preserving inner products for a transformation. |  |
 | positive definite | 양의 정부호 | proposed | positive-definite: Having a strictly positive quadratic form for every nonzero vector. |  |
-| probability | 확률 | verified_d2l | probability: A numerical measure of the likelihood of an event. | [east-ko-chapter-preliminaries-probability-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/probability.md#L172) |
+| probability | 확률 | proposed | probability: A numerical measure of the likelihood of an event. |  |
 | random variable | 확률 변수 | verified_d2l | random-variable: A quantity whose value is determined by a random outcome. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L125) |
-| probability distribution | 확률 분포 | verified_d2l | probability-distribution: A specification of probabilities for possible outcomes. | [east-ko-chapter-linear-networks-softmax-regression-concise-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_linear-networks/softmax-regression-concise.md#L68) |
+| probability distribution | 확률 분포 | proposed | probability-distribution: A specification of probabilities for possible outcomes. |  |
 | probability density | 확률 밀도 | proposed | probability-density: A function whose integral over a region gives its probability. |  |
-| conditional probability | 조건부 확률 | verified_external | conditional-probability: The probability of an event given another event. | [east-stanford-ko-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-probability.md#L70) |
-| joint distribution | 결합 분포 | verified_external | joint-distribution: A probability distribution over multiple random variables together. | review-ko-5459d2886c: page |
-| marginal distribution | 주변 분포 | verified_d2l | marginal-distribution: A distribution obtained by summing or integrating out other variables. | [east-ko-chapter-preliminaries-probability-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/probability.md#L214) |
+| conditional probability | 조건부 확률 | verified_external | conditional-probability: The probability of an event given another event. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| joint distribution | 결합 분포 | verified_external | joint-distribution: A probability distribution over multiple random variables together. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| marginal distribution | 주변 분포 | proposed | marginal-distribution: A distribution obtained by summing or integrating out other variables. |  |
 | independence | 독립 | verified_external | independence: A property where knowing one event or variable does not change the distribution of another. | [east-stanford-ko-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-probability.md#L357) |
 | expectation | 기댓값 | proposed | expectation: The probability-weighted average of a random quantity. |  |
 | variance | 분산 | verified_d2l | variance: The expected squared deviation from the mean. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L155) |
 | standard deviation | 표준 편차 | verified_external | standard-deviation: The square root of variance. | [east-stanford-ko-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-probability.md#L172) |
 | covariance | 공분산 | verified_external | covariance: A measure of how two random variables vary together. | [east-stanford-ko-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-probability.md#L243) |
 | correlation | 상관관계 | verified_external | correlation: A normalized measure of association between variables. | [east-stanford-ko-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-probability.md#L249) |
-| Gaussian distribution | 가우시안 분포 | verified_d2l | gaussian-distribution: A continuous distribution characterized by a mean and variance. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L62) |
-| normal distribution | 정규 분포 | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
-| Bernoulli distribution | 베르누이 분포 | verified_d2l | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L303) |
+| Gaussian distribution | 가우스 분포 | verified_external | gaussian-distribution: A continuous distribution characterized by a mean and variance. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| normal distribution | 정규 분포 | verified_external | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| Bernoulli distribution | 베르누이 분포 | proposed | bernoulli-distribution: A distribution over two outcomes determined by a success probability. |  |
 | Poisson distribution | 푸아송 분포 | proposed | poisson-distribution: A discrete distribution often used to model event counts. |  |
-| Bayes' theorem | 베이즈 정리 | verified_d2l | bayes-theorem: A rule relating conditional probabilities through prior and evidence. | [east-ko-chapter-preliminaries-probability-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/probability.md#L202) |
+| Bayes' theorem | 베이즈 정리 | verified_external | bayes-theorem: A rule relating conditional probabilities through prior and evidence. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | prior | 사전 분포 | proposed | prior: A probability distribution expressing uncertainty before observing data. |  |
 | posterior | 사후 분포 | proposed | posterior: A probability distribution updated after observing data. |  |
-| likelihood | 가능도 | verified_external | likelihood: The probability or density of observed data viewed as a function of model parameters. | [east-stanford-ko-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-supervised-learning.md#L105) |
+| likelihood | 가능도 | verified_external | likelihood: The probability or density of observed data viewed as a function of model parameters. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | maximum likelihood | 최대 가능도 | proposed | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. |  |
-| maximum likelihood estimation | 최대 가능도 추정 | proposed | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. |  |
-| sampling | 샘플링 | proposed | sampling: The process of drawing observations from a distribution or population. |  |
-| Monte Carlo | 몬테카를로 | verified_d2l | monte-carlo: A family of methods that use random samples to estimate quantities. | [east-ko-chapter-recurrent-modern-bi-rnn-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-modern/bi-rnn.md#L70) |
-| entropy | 엔트로피 | verified_external | entropy: A measure of uncertainty in a probability distribution. | [east-google-ml-ko-df](https://developers.google.com/machine-learning/glossary/df?hl=ko#entropy) |
-| cross-entropy | 교차 엔트로피 | proposed | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. |  |
+| maximum likelihood estimation | 최대 가능도 추정 | verified_external | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| sampling | 샘플링 | verified_d2l | sampling: The process of drawing observations from a distribution or population. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/sampling.html) |
+| Monte Carlo | 몬테카를로 | proposed | monte-carlo: A family of methods that use random samples to estimate quantities. |  |
+| entropy | 엔트로피 | verified_external | entropy: A measure of uncertainty in a probability distribution. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| cross-entropy | 교차 엔트로피 | verified_external | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | mutual information | 상호 정보량 | proposed | mutual-information: A measure of statistical dependence between random variables. |  |
 | softmax | 소프트맥스 | verified_external | softmax: A function converting real-valued scores into a probability distribution. | [east-stanford-ko-convolutional-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/convolutional-neural-networks.md#L49) |
 | logistic regression | 로지스틱 회귀 | verified_external | logistic-regression: A probabilistic linear model commonly used for binary classification. | [east-stanford-ko-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-supervised-learning.md#L81) |
 | sigmoid | 시그모이드 | verified_external | sigmoid: A bounded nonlinear function often used to map real values to probabilities. | [east-stanford-ko-cheatsheet-deep-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cheatsheet-deep-learning.md#L51) |
-| cross-entropy loss | 교차 엔트로피 손실 | proposed | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. |  |
-| accuracy | 정확도 | verified_d2l | accuracy: The proportion of predictions that are correct. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L6) |
-| precision | 정밀도 | verified_external | precision: The fraction of predicted positives that are true positives. | east-external-ko-developers-google-com-accuracy-precision-recall-hl-ko: section 정밀도 |
-| recall | 재현율 | verified_external | recall: The fraction of actual positives that are correctly identified. | east-external-ko-developers-google-com-accuracy-precision-recall-hl-ko: section 재현율 |
+| cross-entropy loss | 교차 엔트로피 손실 | verified_external | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| accuracy | 정확도 | verified_d2l | accuracy: The proportion of predictions that are correct. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/softmax-regression.html) |
+| precision | 정밀도 | verified_external | precision: The fraction of predicted positives that are true positives. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| recall | 재현율 | verified_external | recall: The fraction of actual positives that are correctly identified. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | confusion matrix | 혼동 행렬 | verified_external | confusion-matrix: A table comparing predicted and actual class counts. | review-ko-ed7b8e9444: page |
 | neural network | 신경망 | verified_external | neural-network: A model composed of interconnected parameterized transformations. | review-ko-17484da7ee: page |
 | neuron | 뉴런 | verified_d2l | neuron: A computational unit that transforms inputs into an output. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L104) |
 | layer | 층 | verified_d2l | layer: A stage of a neural network that transforms its input. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L83) |
-| hidden layer | 은닉층 | verified_d2l | hidden-layer: A network layer between the input and output layers. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L71) |
-| activation function | 활성화 함수 | verified_d2l | activation-function: A function applied to a unit's input to produce its activation. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L7) |
-| nonlinearity | 비선형성 | verified_d2l | nonlinearity: A transformation that is not linear in its input. | [east-ko-chapter-multilayer-perceptrons-mlp-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_multilayer-perceptrons/mlp.md#L276) |
-| multilayer perceptron | 다층 퍼셉트론 | verified_d2l | multilayer-perceptron: A feedforward neural network with multiple layers of learned transformations. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L101) |
-| rectified linear unit | ReLU | proposed | rectified-linear-unit: An activation function that outputs the larger of zero and its input. |  |
-| overfitting | 과적합 | verified_external | overfitting: Fitting training data so closely that performance on unseen data suffers. | review-ko-ed7b8e9444: page |
-| underfitting | 과소적합 | proposed | underfitting: Failing to capture important structure even in the training data. |  |
+| hidden layer | 은닉층 | verified_d2l | hidden-layer: A network layer between the input and output layers. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/mlp.html) |
+| activation function | 활성화 함수 | verified_d2l | activation-function: A function applied to a unit's input to produce its activation. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/mlp.html) |
+| nonlinearity | 비선형성 | proposed | nonlinearity: A transformation that is not linear in its input. |  |
+| multilayer perceptron | 다층 퍼셉트론 | verified_d2l | multilayer-perceptron: A feedforward neural network with multiple layers of learned transformations. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/mlp.html) |
+| rectified linear unit | 정류 선형 유닛 | verified_external | rectified-linear-unit: An activation function that outputs the larger of zero and its input. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| overfitting | 과적합 | verified_external | overfitting: Fitting training data so closely that performance on unseen data suffers. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| underfitting | 과소적합 | verified_external | underfitting: Failing to capture important structure even in the training data. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | generalization | 일반화 | verified_external | generalization: The ability of a learned model to perform well on unseen examples. | [east-google-ml-ko-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ko#generalization) |
-| regularization | 정칙화 | proposed | regularization: A method that constrains or modifies learning to improve generalization. |  |
-| weight decay | 가중치 감쇠 | proposed | weight-decay: A regularization method that shrinks model weights during training. |  |
-| dropout | 드롭아웃 | verified_d2l | dropout: A training method that randomly masks activations to regularize a network. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L48) |
+| regularization | 정칙화 | verified_d2l | regularization: A method that constrains or modifies learning to improve generalization. | [d2l-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/master/TERMINOLOGY.md) |
+| weight decay | 가중치 감쇠 | verified_d2l | weight-decay: A regularization method that shrinks model weights during training. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/weight-decay.html) |
+| dropout | 드롭아웃 | verified_d2l | dropout: A training method that randomly masks activations to regularize a network. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/dropout.html) |
 | early stopping | 조기 종료 | proposed | early-stopping: Stopping training based on validation performance before fitting continues too far. |  |
-| hyperparameter | 하이퍼파라미터 | verified_d2l | hyperparameter: A setting chosen outside the ordinary parameter-learning process. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L73) |
+| hyperparameter | 하이퍼파라미터 | verified_d2l | hyperparameter: A setting chosen outside the ordinary parameter-learning process. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/linear-regression-scratch.html) |
 | model selection | 모델 선택 | verified_external | model-selection: The process of choosing a model or configuration using available evidence. | [east-stanford-ko-cs-229-machine-learning-tips-and-tricks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-machine-learning-tips-and-tricks.md#L129) |
 | cross-validation | 교차 검증 | proposed | cross-validation: A method for evaluating configurations across different train-validation splits. |  |
-| initialization | 초기화 | verified_d2l | initialization: The choice of initial parameter values before training. | [east-ko-chapter-linear-networks-linear-regression-concise-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_linear-networks/linear-regression-concise.md#L130) |
-| vanishing gradient | 기울기 소실 | proposed | vanishing-gradient: A gradient that becomes very small as it propagates through a network. |  |
-| exploding gradient | 기울기 폭주 | proposed | exploding-gradient: A gradient that grows excessively large during propagation. |  |
-| gradient clipping | 기울기 클리핑 | proposed | gradient-clipping: Limiting gradient magnitude to stabilize optimization. |  |
-| batch normalization | 배치 정규화 | verified_external | batch-normalization: A normalization method using statistics of activations in a batch. | [east-stanford-ko-cheatsheet-deep-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cheatsheet-deep-learning.md#L129) |
-| layer normalization | 층 정규화 | verified_external | layer-normalization: A normalization method using activation statistics within an example. | review-ko-7b125d5231: page |
+| initialization | 초기화 | proposed | initialization: The choice of initial parameter values before training. |  |
+| vanishing gradient | 그레이디언트 소실 | verified_external | vanishing-gradient: A gradient that becomes very small as it propagates through a network. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| exploding gradient | 그레이디언트 폭주 | verified_external | exploding-gradient: A gradient that grows excessively large during propagation. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| gradient clipping | 그레이디언트 클리핑 | verified_external | gradient-clipping: Limiting gradient magnitude to stabilize optimization. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| batch normalization | 배치 정규화 | verified_external | batch-normalization: A normalization method using statistics of activations in a batch. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| layer normalization | 층 정규화 | verified_external | layer-normalization: A normalization method using activation statistics within an example. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | convolution | 합성곱 | verified_external | convolution: An operation that combines local input values with shared kernel weights. | [east-stanford-ko-convolutional-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/convolutional-neural-networks.md#L28) |
-| convolutional neural network | 합성곱 신경망 | verified_external | convolutional-neural-network: A neural network using convolutional layers to process structured data. | review-ko-e6eddd186a: page |
+| convolutional neural network | 합성곱 신경망 | verified_external | convolutional-neural-network: A neural network using convolutional layers to process structured data. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | kernel | 커널 | proposed | kernel: A set of weights applied locally in a convolution. |  |
-| filter | 필터 | verified_external | filter: A learned set of local weights used to extract a pattern. | [east-stanford-ko-convolutional-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/convolutional-neural-networks.md#L181) |
-| channel | 채널 | verified_d2l | channel: A feature dimension in a structured representation such as an image. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L18) |
-| stride | 스트라이드 | verified_external | stride: The spacing between successive positions of an operation on an input. | [east-stanford-ko-convolutional-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/convolutional-neural-networks.md#L35) |
-| padding | 패딩 | verified_external | padding: Extra values added around an input to control an operation's boundary or output size. | [east-stanford-ko-convolutional-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/convolutional-neural-networks.md#L35) |
-| pooling | 풀링 | verified_external | pooling: An operation that aggregates values over local regions. | [east-stanford-ko-convolutional-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/convolutional-neural-networks.md#L28) |
-| max pooling | 최대 풀링 | verified_d2l | max-pooling: Pooling that selects the maximum value in each region. | [east-ko-chapter-convolutional-neural-networks-pooling-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_convolutional-neural-networks/pooling.md#L14) |
-| average pooling | 평균 풀링 | verified_d2l | average-pooling: Pooling that averages values in each region. | [east-ko-chapter-attention-mechanisms-nadaraya-watson-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_attention-mechanisms/nadaraya-watson.md#L100) |
-| receptive field | 수용 영역 | verified_external | receptive-field: The region of an input that can influence a particular activation. | [east-stanford-ko-convolutional-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/convolutional-neural-networks.md#L286) |
+| filter | 필터 | verified_external | filter: A learned set of local weights used to extract a pattern. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| channel | 채널 | verified_d2l | channel: A feature dimension in a structured representation such as an image. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/) |
+| stride | 스트라이드 | verified_external | stride: The spacing between successive positions of an operation on an input. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| padding | 패딩 | verified_external | padding: Extra values added around an input to control an operation's boundary or output size. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| pooling | 풀링 | verified_external | pooling: An operation that aggregates values over local regions. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| max pooling | 최대 풀링 | verified_external | max-pooling: Pooling that selects the maximum value in each region. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| average pooling | 평균 풀링 | verified_external | average-pooling: Pooling that averages values in each region. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| receptive field | 수용 영역 | verified_external | receptive-field: The region of an input that can influence a particular activation. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | translation equivariance | 평행이동 등변성 | proposed | translation-equivariance: The property that translating an input translates its representation correspondingly. |  |
-| residual connection | 잔차 연결 | verified_external | residual-connection: A connection that adds an earlier representation to a later transformation. | review-ko-7b125d5231: page |
-| residual network | 잔차 신경망 | proposed | residual-network: A neural network built using residual connections. |  |
+| residual connection | 잔차 연결 | verified_external | residual-connection: A connection that adds an earlier representation to a later transformation. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| residual network | 잔차 신경망 | verified_external | residual-network: A neural network built using residual connections. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | skip connection | 건너뛰기 연결 | proposed | skip-connection: A connection that bypasses one or more intermediate layers. |  |
-| image augmentation | 이미지 증강 | proposed | image-augmentation: A technique that creates varied training images through transformations. |  |
-| transfer learning | 전이 학습 | verified_d2l | transfer-learning: Reusing knowledge learned on one task to improve learning on another. | [east-ko-chapter-computer-vision-fine-tuning-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/fine-tuning.md#L10) |
-| fine-tuning | 미세 조정 | verified_d2l | fine-tuning: Further training a pretrained model for a particular task or dataset. | [east-ko-chapter-computer-vision-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/index.md#L6) |
-| pretraining | 사전 훈련 | verified_d2l | pretraining: Training a model on an initial task or dataset before adaptation. | [east-ko-chapter-computer-vision-fine-tuning-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/fine-tuning.md#L134) |
-| object detection | 객체 탐지 | verified_external | object-detection: The task of locating and classifying objects in an image. | [east-stanford-ko-convolutional-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/convolutional-neural-networks.md#L342) |
-| bounding box | 경계 상자 | verified_d2l | bounding-box: A rectangle specifying the location and extent of an object. | [east-ko-chapter-computer-vision-bounding-box-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/bounding-box.md#L49) |
-| intersection over union | 합집합 분의 교집합 | verified_external | intersection-over-union: The ratio of the overlap area to the union area of two regions. | [east-stanford-ko-convolutional-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/convolutional-neural-networks.md#L412) |
-| semantic segmentation | 의미론적 분할 | proposed | semantic-segmentation: The task of assigning a semantic class to each image pixel. |  |
+| image augmentation | 이미지 증강 | verified_external | image-augmentation: A technique that creates varied training images through transformations. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| transfer learning | 전이 학습 | verified_external | transfer-learning: Reusing knowledge learned on one task to improve learning on another. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| fine-tuning | 미세 조정 | verified_external | fine-tuning: Further training a pretrained model for a particular task or dataset. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| pretraining | 사전 훈련 | proposed | pretraining: Training a model on an initial task or dataset before adaptation. |  |
+| object detection | 객체 검출 | verified_external | object-detection: The task of locating and classifying objects in an image. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| bounding box | 경계 상자 | verified_external | bounding-box: A rectangle specifying the location and extent of an object. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| intersection over union | 교집합 대 합집합 비율 | proposed | intersection-over-union: The ratio of the overlap area to the union area of two regions. |  |
+| semantic segmentation | 의미론적 분할 | verified_external | semantic-segmentation: The task of assigning a semantic class to each image pixel. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | instance segmentation | 인스턴스 분할 | proposed | instance-segmentation: The task of identifying individual object instances at pixel level. |  |
 | image classification | 이미지 분류 | verified_external | image-classification: The task of assigning a class to an image. | [east-stanford-ko-convolutional-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/convolutional-neural-networks.md#L356) |
-| computer vision | 컴퓨터 비전 | verified_d2l | computer-vision: The study of extracting information and making predictions from visual data. | [east-ko-chapter-computer-vision-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/index.md#L1) |
-| recurrent neural network | 순환 신경망 | verified_d2l | recurrent-neural-network: A neural network that updates a hidden state as it processes a sequence. | [east-ko-chapter-recurrent-neural-networks-rnn-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-neural-networks/rnn.md#L144) |
-| hidden state | 은닉 상태 | proposed | hidden-state: An internal representation carried between steps of a sequential model. |  |
-| time step | 타임 스텝 | proposed | time-step: A position in a sequential or temporal computation. |  |
+| computer vision | 컴퓨터 비전 | proposed | computer-vision: The study of extracting information and making predictions from visual data. |  |
+| recurrent neural network | 순환 신경망 | verified_external | recurrent-neural-network: A neural network that updates a hidden state as it processes a sequence. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| hidden state | 은닉 상태 | verified_external | hidden-state: An internal representation carried between steps of a sequential model. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| time step | 시간 스텝 | proposed | time-step: A position in a sequential or temporal computation. |  |
 | sequence | 시퀀스 | proposed | sequence: An ordered collection of elements. |  |
-| language model | 언어 모델 | verified_d2l | language-model: A model assigning probabilities to sequences of language tokens. | [east-ko-chapter-recurrent-neural-networks-rnn-concise-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-neural-networks/rnn-concise.md#L4) |
-| token | 토큰 | verified_d2l | token: A unit into which text is divided for processing. | [east-ko-chapter-recurrent-neural-networks-text-preprocessing-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-neural-networks/text-preprocessing.md#L55) |
-| tokenization | 토큰화 | verified_d2l | tokenization: The process of dividing text into tokens. | [east-ko-chapter-recurrent-neural-networks-text-preprocessing-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-neural-networks/text-preprocessing.md#L53) |
-| vocabulary | 어휘 | verified_external | vocabulary: The set of tokens available to a language model. | [east-stanford-ko-cs-229-machine-learning-tips-and-tricks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-machine-learning-tips-and-tricks.md#L135) |
+| language model | 언어 모델 | verified_external | language-model: A model assigning probabilities to sequences of language tokens. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| token | 토큰 | verified_external | token: A unit into which text is divided for processing. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| tokenization | 토큰화 | verified_external | tokenization: The process of dividing text into tokens. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| vocabulary | 어휘 사전 | verified_external | vocabulary: The set of tokens available to a language model. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | embedding | 임베딩 | proposed | embedding: A learned numerical representation of a discrete item or other object. |  |
-| word embedding | 단어 임베딩 | verified_d2l | word-embedding: A numerical vector representing a word. | [east-ko-chapter-natural-language-processing-pretraining-word2vec-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-pretraining/word2vec.md#L6) |
-| sequence-to-sequence | 시퀀스-투-시퀀스 | proposed | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. |  |
-| encoder | 인코더 | verified_external | encoder: A component that converts an input into an internal representation. | review-ko-7b125d5231: page |
-| decoder | 디코더 | verified_d2l | decoder: A component that produces an output from an internal representation or context. | [east-ko-chapter-recurrent-modern-encoder-decoder-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-modern/encoder-decoder.md#L4) |
+| word embedding | 단어 임베딩 | proposed | word-embedding: A numerical vector representing a word. |  |
+| sequence-to-sequence | 시퀀스-투-시퀀스 | verified_external | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| encoder | 인코더 | verified_external | encoder: A component that converts an input into an internal representation. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| decoder | 디코더 | verified_external | decoder: A component that produces an output from an internal representation or context. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | teacher forcing | 교사 강요 | proposed | teacher-forcing: Training a sequence decoder using observed previous tokens as inputs. |  |
-| beam search | 빔 탐색 | proposed | beam-search: A decoding method that retains a limited number of candidate sequences at each step. |  |
-| perplexity | 퍼플렉시티 | verified_external | perplexity: An exponentiated average negative log-likelihood used to evaluate language models. | [east-google-ml-ko-metrics](https://developers.google.com/machine-learning/glossary/metrics?hl=ko#perplexity) |
-| long short-term memory | 장단기 메모리 | verified_external | long-short-term-memory: A gated recurrent architecture designed to retain information over long intervals. | review-ko-17484da7ee: page |
-| gated recurrent unit | 게이트 순환 유닛 | proposed | gated-recurrent-unit: A recurrent architecture that uses gates to control state updates. |  |
-| attention | 어텐션 | proposed | attention: A mechanism that forms a context-dependent weighted combination of values. |  |
-| self-attention | 셀프 어텐션 | verified_external | self-attention: Attention in which queries, keys, and values are derived from the same sequence. | review-ko-7b125d5231: page |
+| beam search | 빔 탐색 | verified_external | beam-search: A decoding method that retains a limited number of candidate sequences at each step. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| perplexity | 혼란도 | verified_external | perplexity: An exponentiated average negative log-likelihood used to evaluate language models. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| long short-term memory | 장단기 메모리 | verified_external | long-short-term-memory: A gated recurrent architecture designed to retain information over long intervals. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| gated recurrent unit | 게이트형 순환 유닛 | proposed | gated-recurrent-unit: A recurrent architecture that uses gates to control state updates. |  |
+| attention | 어텐션 | verified_external | attention: A mechanism that forms a context-dependent weighted combination of values. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| self-attention | 셀프 어텐션 | verified_external | self-attention: Attention in which queries, keys, and values are derived from the same sequence. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | multi-head attention | 멀티헤드 어텐션 | verified_external | multi-head-attention: Attention computed in several learned representation subspaces and then combined. | review-ko-7b125d5231: page |
-| query | 쿼리 | verified_d2l | query: A representation used to select relevant information in attention. | [east-ko-chapter-attention-mechanisms-attention-cues-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_attention-mechanisms/attention-cues.md#L26) |
-| key | 키 | verified_d2l | key: A representation compared with a query to determine attention weights. | [east-ko-chapter-attention-mechanisms-attention-cues-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_attention-mechanisms/attention-cues.md#L26) |
-| value | 값 | verified_d2l | value: A representation combined according to attention weights. | [east-ko-chapter-attention-mechanisms-attention-cues-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_attention-mechanisms/attention-cues.md#L26) |
-| positional encoding | 위치 인코딩 | verified_d2l | positional-encoding: Information added to representations to communicate sequence position. | [east-ko-chapter-attention-mechanisms-self-attention-and-positional-encoding-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_attention-mechanisms/self-attention-and-positional-encoding.md#L93) |
-| transformer | 트랜스포머 | verified_d2l | transformer: A neural architecture built around attention and feedforward layers. | [east-ko-chapter-attention-mechanisms-transformer-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_attention-mechanisms/transformer.md#L1) |
-| masked language model | 마스크 언어 모델 | verified_d2l | masked-language-model: A language model trained to predict hidden tokens from context. | [east-ko-chapter-natural-language-processing-pretraining-bert-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-pretraining/bert.md#L178) |
-| BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
-| generative model | 생성 모델 | verified_d2l | generative-model: A model that describes or generates samples from a data distribution. | [east-ko-chapter-generative-adversarial-networks-gan-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_generative-adversarial-networks/gan.md#L8) |
+| query | 쿼리 | verified_external | query: A representation used to select relevant information in attention. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| key | 키 | verified_external | key: A representation compared with a query to determine attention weights. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| value | 값 | verified_external | value: A representation combined according to attention weights. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| positional encoding | 위치 인코딩 | verified_external | positional-encoding: Information added to representations to communicate sequence position. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| transformer | 트랜스포머 | verified_external | transformer: A neural architecture built around attention and feedforward layers. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| masked language model | 마스크 언어 모델 | proposed | masked-language-model: A language model trained to predict hidden tokens from context. |  |
+| BERT | BERT | invariant | bert: A bidirectional transformer model pretrained using masked language modeling. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| generative model | 생성 모델 | proposed | generative-model: A model that describes or generates samples from a data distribution. |  |
 | discriminative model | 판별 모델 | proposed | discriminative-model: A model that predicts targets or distinguishes classes given inputs. |  |
 | generator | 생성자 | proposed | generator: A model component that produces synthetic samples. |  |
-| discriminator | 판별자 | verified_d2l | discriminator: A model component trained to distinguish classes of samples, often real and generated. | [east-ko-chapter-generative-adversarial-networks-dcgan-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_generative-adversarial-networks/dcgan.md#L304) |
-| autoencoder | 오토인코더 | verified_d2l | autoencoder: A model trained to reconstruct inputs through an encoded representation. | [east-ko-chapter-recommender-systems-autorec-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recommender-systems/autorec.md#L3) |
+| discriminator | 판별자 | proposed | discriminator: A model component trained to distinguish classes of samples, often real and generated. |  |
+| autoencoder | 오토인코더 | proposed | autoencoder: A model trained to reconstruct inputs through an encoded representation. |  |
 | latent variable | 잠재 변수 | proposed | latent-variable: An unobserved variable used to explain or generate observed data. |  |
 | latent space | 잠재 공간 | proposed | latent-space: A space of unobserved representations used by a model. |  |
 | diffusion model | 확산 모델 | proposed | diffusion-model: A generative model that learns to reverse a gradual noising process. |  |
@@ -185,36 +185,36 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | denoising | 잡음 제거 | proposed | denoising: Recovering a cleaner signal from a noisy observation. |  |
 | score function | 스코어 함수 | proposed | score-function: The gradient of the log probability density with respect to its input. |  |
 | Markov chain | 마르코프 연쇄 | proposed | markov-chain: A stochastic process whose next state depends on the present state. |  |
-| Markov decision process | 마르코프 결정 과정 | proposed | markov-decision-process: A framework for sequential decisions with states, actions, rewards, and transitions. |  |
-| reinforcement learning | 강화 학습 | verified_d2l | reinforcement-learning: Learning behavior through interaction with an environment and reward feedback. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L276) |
-| agent | 에이전트 | verified_external | agent: An entity that chooses actions in an environment. | [east-google-ml-ko-agent](https://developers.google.com/machine-learning/glossary/agent?hl=ko#agent) |
+| Markov decision process | 마르코프 결정 과정 | verified_external | markov-decision-process: A framework for sequential decisions with states, actions, rewards, and transitions. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| reinforcement learning | 강화 학습 | verified_d2l | reinforcement-learning: Learning behavior through interaction with an environment and reward feedback. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/introduction.html) |
+| agent | 에이전트 | verified_d2l | agent: An entity that chooses actions in an environment. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/introduction.html) |
 | environment | 환경 | proposed | environment: The external system with which an agent interacts. |  |
-| state | 상태 | verified_d2l | state: A representation of the situation relevant to a sequential decision process. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L293) |
+| state | 상태 | proposed | state: A representation of the situation relevant to a sequential decision process. |  |
 | action | 행동 | verified_external | action: A choice made by an agent that can affect the environment. | review-ko-58ba517e94: page |
-| reward | 보상 | verified_d2l | reward: A scalar feedback signal evaluating an outcome or transition. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L282) |
+| reward | 보상 | proposed | reward: A scalar feedback signal evaluating an outcome or transition. |  |
 | policy | 정책 | verified_external | policy: A rule or distribution for selecting actions from states. | [east-stanford-ko-cheatsheet-deep-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cheatsheet-deep-learning.md#L225) |
-| return | 수익 | proposed | return: The accumulated future reward from a point in a trajectory. |  |
+| return | 수익 | verified_external | return: The accumulated future reward from a point in a trajectory. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | discount factor | 할인 계수 | proposed | discount-factor: A factor that controls the relative weight of future rewards. |  |
 | value function | 가치 함수 | verified_external | value-function: A function estimating expected return from a state or state-action pair. | [east-stanford-ko-cheatsheet-deep-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cheatsheet-deep-learning.md#L237) |
 | action-value function | 행동-가치 함수 | proposed | action-value-function: A function estimating expected return from a state and action. |  |
 | value iteration | 가치 반복 | proposed | value-iteration: An iterative method for computing optimal values using Bellman updates. |  |
 | Q-learning | Q-러닝 | verified_external | q-learning: An off-policy temporal-difference method for learning action values. | [east-stanford-ko-cheatsheet-deep-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cheatsheet-deep-learning.md#L291) |
-| exploration | 탐험 | proposed | exploration: Trying actions to acquire information about their outcomes. |  |
+| exploration | 탐험 | verified_external | exploration: Trying actions to acquire information about their outcomes. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | policy gradient | 정책 경사 | proposed | policy-gradient: A method that optimizes a parameterized policy using gradient estimates. |  |
-| convex function | 볼록 함수 | proposed | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. |  |
-| convex optimization | 볼록 최적화 | verified_d2l | convex-optimization: Optimization of a convex objective over a convex feasible set. | [east-ko-chapter-optimization-adagrad-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_optimization/adagrad.md#L18) |
+| convex function | 볼록 함수 | verified_external | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| convex optimization | 볼록 최적화 | proposed | convex-optimization: Optimization of a convex objective over a convex feasible set. |  |
 | convexity | 볼록성 | proposed | convexity: A geometric property governing line segments in sets or functions. |  |
-| local minimum | 국소 최솟값 | proposed | local-minimum: A point whose objective value is no greater than values at nearby points. |  |
+| local minimum | 국소 최솟값 | verified_external | local-minimum: A point whose objective value is no greater than values at nearby points. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | global minimum | 전역 최솟값 | proposed | global-minimum: A point whose objective value is no greater than values at all feasible points. |  |
-| saddle point | 안장점 | verified_d2l | saddle-point: A stationary point that is not a local extremum in all directions. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L130) |
-| Hessian | 헤시안 | verified_external | hessian: The matrix of second partial derivatives of a scalar function. | [east-stanford-ko-cs-229-linear-algebra-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-linear-algebra.md#L339) |
-| Jacobian | 야코비 행렬 | proposed | jacobian: The matrix of first partial derivatives of a vector-valued function. |  |
-| momentum | 모멘텀 | verified_d2l | momentum: An optimization technique that accumulates past gradients in an update direction. | [east-ko-chapter-optimization-momentum-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_optimization/momentum.md#L21) |
+| saddle point | 안장점 | verified_external | saddle-point: A stationary point that is not a local extremum in all directions. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| Hessian | 헤세 행렬 | verified_external | hessian: The matrix of second partial derivatives of a scalar function. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| Jacobian | 야코비 행렬 | verified_external | jacobian: The matrix of first partial derivatives of a vector-valued function. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| momentum | 모멘텀 | verified_external | momentum: An optimization technique that accumulates past gradients in an update direction. | [pytorch-kr-guide-2026](https://github.com/PyTorchKorea/tutorials-kr/blob/master/TRANSLATION_GUIDE.md) |
 | learning rate schedule | 학습률 스케줄 | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
-| Adam | Adam | proposed | adam: An optimization algorithm using adaptive estimates of gradient moments. |  |
-| AdaGrad | AdaGrad | proposed | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. |  |
-| RMSProp | RMSProp | proposed | rmsprop: An adaptive gradient method using a moving average of squared gradients. |  |
-| Lagrange multiplier | 라그랑주 승수 | proposed | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. |  |
+| Adam | Adam | invariant | adam: An optimization algorithm using adaptive estimates of gradient moments. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/kaggle-house-price.html) |
+| AdaGrad | AdaGrad | invariant | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| RMSProp | RMSProp | invariant | rmsprop: An adaptive gradient method using a moving average of squared gradients. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| Lagrange multiplier | 라그랑주 승수 | verified_external | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | constraint | 제약 조건 | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
 | stationary point | 정류점 | proposed | stationary-point: A point where the gradient of a differentiable objective is zero. |  |
 | Gaussian process | 가우시안 프로세스 | proposed | gaussian-process: A distribution over functions whose finite collections of values are jointly Gaussian. |  |
@@ -224,58 +224,58 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Bayesian optimization | 베이지안 최적화 | proposed | bayesian-optimization: An optimization method using a probabilistic surrogate to choose evaluations. |  |
 | grid search | 그리드 탐색 | proposed | grid-search: A search over a predefined grid of hyperparameter settings. |  |
 | random search | 무작위 탐색 | proposed | random-search: A search that samples hyperparameter configurations at random. |  |
-| recommender system | 추천 시스템 | verified_d2l | recommender-system: A system that predicts or ranks items for users. | [east-ko-chapter-recommender-systems-movielens-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recommender-systems/movielens.md#L3) |
-| collaborative filtering | 협업 필터링 | verified_d2l | collaborative-filtering: A recommendation approach using patterns of user-item interactions. | [east-ko-chapter-recommender-systems-recsys-intro-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recommender-systems/recsys-intro.md#L7) |
+| recommender system | 추천 시스템 | verified_d2l | recommender-system: A system that predicts or ranks items for users. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/introduction.html) |
+| collaborative filtering | 협업 필터링 | proposed | collaborative-filtering: A recommendation approach using patterns of user-item interactions. |  |
 | matrix factorization | 행렬 분해 | proposed | matrix-factorization: A representation of a matrix as a product of lower-dimensional matrices. |  |
 | implicit feedback | 암시적 피드백 | proposed | implicit-feedback: Behavioral evidence of preference without an explicit rating. |  |
 | word2vec | word2vec | proposed | word2vec: A family of methods for learning word vectors from context. |  |
-| negative sampling | 네거티브 샘플링 | proposed | negative-sampling: A training technique contrasting observed examples with sampled negative examples. |  |
-| sentiment analysis | 감성 분석 | verified_d2l | sentiment-analysis: The task of identifying sentiment expressed in text. | [east-ko-chapter-natural-language-processing-applications-sentiment-analysis-and-dataset-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-applications/sentiment-analysis-and-dataset.md#L5) |
-| natural language inference | 자연어 추론 | verified_d2l | natural-language-inference: The task of determining a logical relationship between text statements. | [east-ko-chapter-natural-language-processing-applications-natural-language-inference-and-dataset-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-applications/natural-language-inference-and-dataset.md#L8) |
-| machine translation | 기계 번역 | verified_external | machine-translation: The automatic conversion of text from one language to another. | [east-google-ml-ko-generative](https://developers.google.com/machine-learning/glossary/generative?hl=ko#machine-translation) |
-| BLEU | BLEU | proposed | bleu: A metric comparing generated translations with reference translations using n-gram overlap. |  |
-| state space | 상태 공간 | verified_d2l | state-space: The set or representation of possible states of a system. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L367) |
+| negative sampling | 네거티브 샘플링 | verified_external | negative-sampling: A training technique contrasting observed examples with sampled negative examples. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| sentiment analysis | 감성 분석 | verified_external | sentiment-analysis: The task of identifying sentiment expressed in text. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| natural language inference | 자연어 추론 | verified_external | natural-language-inference: The task of determining a logical relationship between text statements. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| machine translation | 기계 번역 | verified_d2l | machine-translation: The automatic conversion of text from one language to another. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/introduction.html) |
+| BLEU | BLEU | invariant | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| state space | 상태 공간 | proposed | state-space: The set or representation of possible states of a system. |  |
 | ordinary differential equation | 상미분방정식 | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
 | stochastic differential equation | 확률미분방정식 | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
 | Brownian motion | 브라운 운동 | proposed | brownian-motion: A continuous-time stochastic process with independent Gaussian increments. |  |
 | Euler method | 오일러법 | proposed | euler-method: A numerical method that advances a differential equation using local slopes. |  |
 | Neural ODE | 뉴럴 ODE | proposed | neural-ode: A model that parameterizes continuous-time dynamics with a neural network. |  |
-| normalizing flow | 정규화 흐름 | proposed | normalizing-flow: An invertible transformation used to construct a tractable probability distribution. |  |
+| normalizing flow | 정규화 흐름 | verified_external | normalizing-flow: An invertible transformation used to construct a tractable probability distribution. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | change of variables | 변수 변환 | proposed | change-of-variables: A rule for transforming quantities such as integrals or densities under a mapping. |  |
 | Markov property | 마르코프 성질 | proposed | markov-property: The property that the future is conditionally independent of the past given the present. |  |
 | stationary distribution | 정상 분포 | proposed | stationary-distribution: A distribution that remains unchanged under a process's transition dynamics. |  |
-| principal component analysis | 주성분 분석 | verified_external | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. | [east-stanford-ko-cs-229-unsupervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-unsupervised-learning.md#L177) |
+| principal component analysis | 주성분 분석 | verified_external | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | dimensionality reduction | 차원 축소 | proposed | dimensionality-reduction: The transformation of data into a representation with fewer dimensions. |  |
 | principal component | 주성분 | proposed | principal-component: A direction capturing variance under the constraints of principal component analysis. |  |
 | convergence | 수렴 | verified_external | convergence: The approach of a sequence or process toward a limiting value or behavior. | [east-google-ml-ko-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ko#convergence) |
-| empirical risk minimization | 경험적 위험 최소화 | verified_d2l | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. | [east-ko-chapter-multilayer-perceptrons-environment-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_multilayer-perceptrons/environment.md#L100) |
+| empirical risk minimization | 경험적 위험 최소화 | proposed | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. |  |
 | statistical learning | 통계적 학습 | proposed | statistical-learning: Learning models from data using statistical principles. |  |
 | Bayesian inference | 베이지안 추론 | proposed | bayesian-inference: Inference that updates probability distributions using observations. |  |
-| confidence interval | 신뢰 구간 | verified_d2l | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. | [east-ko-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/statistics.md#L337) |
-| hypothesis testing | 가설 검정 | verified_d2l | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. | [east-ko-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/statistics.md#L254) |
-| bootstrap | 부트스트랩 | proposed | bootstrap: A resampling method that estimates variability by sampling from observed data. |  |
+| confidence interval | 신뢰 구간 | proposed | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. |  |
+| hypothesis testing | 가설 검정 | proposed | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. |  |
+| bootstrap | 부트스트랩 | verified_external | bootstrap: A resampling method that estimates variability by sampling from observed data. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | central limit theorem | 중심 극한 정리 | verified_external | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. | [east-stanford-ko-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-probability.md#L321) |
-| law of large numbers | 큰 수의 법칙 | verified_d2l | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. | [east-ko-chapter-preliminaries-probability-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/probability.md#L26) |
-| variance reduction | 분산 감소 | verified_d2l | variance-reduction: Methods that reduce the variability of an estimator. | [east-ko-chapter-optimization-momentum-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_optimization/momentum.md#L17) |
-| causality | 인과관계 | verified_d2l | causality: The relationship in which changes to one variable bring about changes in another. | [east-ko-chapter-recurrent-neural-networks-sequence-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-neural-networks/sequence.md#L68) |
-| distribution shift | 분포 이동 | verified_d2l | distribution-shift: A change in the data distribution between settings such as training and deployment. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L274) |
+| law of large numbers | 큰 수의 법칙 | proposed | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. |  |
+| variance reduction | 분산 감소 | proposed | variance-reduction: Methods that reduce the variability of an estimator. |  |
+| causality | 인과관계 | proposed | causality: The relationship in which changes to one variable bring about changes in another. |  |
+| distribution shift | 분포 이동 | verified_external | distribution-shift: A change in the data distribution between settings such as training and deployment. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | out-of-distribution | 분포 외 | proposed | out-of-distribution: Describing inputs or data that differ from the distribution used for training. |  |
 | robustness | 강건성 | proposed | robustness: The ability of a system to maintain performance under perturbations or changes. |  |
 | privacy | 개인정보 보호 | proposed | privacy: Protection against unwanted disclosure of information about individuals. |  |
 | fairness | 공정성 | proposed | fairness: The study or assessment of equitable behavior and outcomes in a system. |  |
 | parallelism | 병렬성 | proposed | parallelism: Executing multiple computations concurrently. |  |
-| data parallelism | 데이터 병렬성 | verified_d2l | data-parallelism: Parallel computation in which workers process different data with replicated models. | [east-ko-chapter-computational-performance-multiple-gpus-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computational-performance/multiple-gpus.md#L28) |
+| data parallelism | 데이터 병렬화 | verified_external | data-parallelism: Parallel computation in which workers process different data with replicated models. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | GPU | GPU | proposed | gpu: A processor designed for highly parallel numerical computation. |  |
-| memory bandwidth | 메모리 대역폭 | verified_d2l | memory-bandwidth: The rate at which data can be transferred to or from memory. | [east-ko-chapter-appendix-tools-for-deep-learning-selecting-servers-gpus-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-tools-for-deep-learning/selecting-servers-gpus.md#L35) |
-| throughput | 처리량 | verified_d2l | throughput: The amount of work completed per unit time. | [east-ko-chapter-convolutional-modern-alexnet-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_convolutional-modern/alexnet.md#L48) |
+| memory bandwidth | 메모리 대역폭 | proposed | memory-bandwidth: The rate at which data can be transferred to or from memory. |  |
+| throughput | 처리량 | proposed | throughput: The amount of work completed per unit time. |  |
 | latency | 지연 시간 | verified_external | latency: The elapsed time required to complete a task or operation. | [east-google-ml-ko-generative](https://developers.google.com/machine-learning/glossary/generative?hl=ko#latency) |
-| quantization | 양자화 | verified_d2l | quantization: Representing numerical values using a reduced set of discrete values. | [east-ko-chapter-deep-learning-computation-custom-layer-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_deep-learning-computation/custom-layer.md#L85) |
+| quantization | 양자화 | proposed | quantization: Representing numerical values using a reduced set of discrete values. |  |
 | knowledge distillation | 지식 증류 | proposed | knowledge-distillation: Training a student model using information supplied by a teacher model. |  |
-| probability mass function | 확률 질량 함수 | verified_d2l | probability-mass-function: A function assigning probabilities to individual discrete outcomes. | [east-ko-chapter-appendix-mathematics-for-deep-learning-information-theory-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/information-theory.md#L102) |
-| cumulative distribution function | 누적 분포 함수 | verified_d2l | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. | [east-ko-chapter-appendix-mathematics-for-deep-learning-distributions-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/distributions.md#L45) |
-| conditional distribution | 조건부 분포 | verified_d2l | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. | [east-ko-chapter-preliminaries-probability-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/probability.md#L206) |
+| probability mass function | 확률 질량 함수 | proposed | probability-mass-function: A function assigning probabilities to individual discrete outcomes. |  |
+| cumulative distribution function | 누적 분포 함수 | proposed | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. |  |
+| conditional distribution | 조건부 분포 | proposed | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. |  |
 | log-likelihood | 로그 가능도 | proposed | log-likelihood: The logarithm of a likelihood function. |  |
-| negative log-likelihood | 음의 로그 가능도 | verified_d2l | negative-log-likelihood: The negative logarithm of the likelihood of observed data. | [east-ko-chapter-appendix-mathematics-for-deep-learning-maximum-likelihood-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/maximum-likelihood.md#L116) |
+| negative log-likelihood | 음의 로그 가능도 | verified_external | negative-log-likelihood: The negative logarithm of the likelihood of observed data. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | maximum a posteriori | 최대 사후 추정 | proposed | maximum-a-posteriori: A principle for selecting a parameter value that maximizes its posterior probability or density. |  |
 | conjugate prior | 켤레 사전 분포 | proposed | conjugate-prior: A prior whose posterior belongs to the same distribution family under a specified likelihood. |  |
 | Beta distribution | 베타 분포 | proposed | beta-distribution: A continuous distribution on the unit interval often used for probabilities. |  |
@@ -291,117 +291,117 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | mean | 평균 | verified_external | mean: A measure of central tendency given by an average or expectation. | [east-stanford-ko-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-probability.md#L381) |
 | median | 중앙값 | proposed | median: A value that divides a distribution or ordered sample into two halves. |  |
 | quantile | 분위수 | proposed | quantile: A value corresponding to a specified cumulative probability. |  |
-| standard error | 표준 오차 | verified_d2l | standard-error: The standard deviation of a sampling distribution of an estimator. | [east-ko-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/statistics.md#L135) |
+| standard error | 표준 오차 | proposed | standard-error: The standard deviation of a sampling distribution of an estimator. |  |
 | sampling distribution | 표본 분포 | proposed | sampling-distribution: The probability distribution of a statistic across repeated samples. |  |
-| statistical significance | 통계적 유의성 | verified_d2l | statistical-significance: A characterization of evidence against a statistical null hypothesis under a specified test. | [east-ko-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/statistics.md#L272) |
+| statistical significance | 통계적 유의성 | proposed | statistical-significance: A characterization of evidence against a statistical null hypothesis under a specified test. |  |
 | p-value | p값 | proposed | p-value: The probability under a null model of a result at least as extreme as the observed result according to a test statistic. |  |
 | null hypothesis | 귀무가설 | proposed | null-hypothesis: The reference hypothesis assessed by a statistical test. |  |
 | credible interval | 신용 구간 | proposed | credible-interval: An interval containing a specified posterior probability of an unknown quantity. |  |
 | posterior predictive | 사후 예측 | proposed | posterior-predictive: A prediction obtained by averaging over posterior uncertainty. |  |
 | probabilistic model | 확률 모델 | proposed | probabilistic-model: A model that represents uncertainty using probability distributions. |  |
-| latent variable model | 잠재 변수 모델 | verified_d2l | latent-variable-model: A probabilistic model incorporating unobserved variables. | [east-ko-chapter-recurrent-neural-networks-rnn-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-neural-networks/rnn.md#L4) |
+| latent variable model | 잠재 변수 모델 | proposed | latent-variable-model: A probabilistic model incorporating unobserved variables. |  |
 | mixture model | 혼합 모델 | proposed | mixture-model: A probability model combining multiple component distributions. |  |
 | mixture of Gaussians | 가우시안 혼합 모델 | proposed | mixture-of-gaussians: A probability distribution formed as a weighted combination of Gaussian components. |  |
 | variational inference | 변분 추론 | proposed | variational-inference: Approximate inference that optimizes a tractable distribution to approximate a posterior. |  |
 | evidence lower bound | 증거 하한 | proposed | evidence-lower-bound: A variational objective that lower-bounds the log evidence of observed data. |  |
 | log probability | 로그 확률 | proposed | log-probability: The logarithm of a probability or probability density. |  |
 | log-sum-exp | log-sum-exp | proposed | log-sum-exp: A numerically stable expression for the logarithm of a sum of exponentials. |  |
-| numerical stability | 수치적 안정성 | verified_d2l | numerical-stability: The ability of a computation to avoid excessive error from finite-precision arithmetic. | [east-ko-chapter-linear-networks-softmax-regression-concise-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_linear-networks/softmax-regression-concise.md#L140) |
-| floating point | 부동 소수점 | verified_d2l | floating-point: A finite-precision numerical representation using a significand and exponent. | [east-ko-chapter-appendix-tools-for-deep-learning-selecting-servers-gpus-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-tools-for-deep-learning/selecting-servers-gpus.md#L33) |
-| underflow | 언더플로 | verified_d2l | underflow: A numerical condition in which a magnitude is too small to represent accurately. | [east-ko-chapter-linear-networks-softmax-regression-concise-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_linear-networks/softmax-regression-concise.md#L79) |
-| overflow | 오버플로 | verified_d2l | overflow: A numerical condition in which a magnitude exceeds the representable range. | [east-ko-chapter-linear-networks-softmax-regression-concise-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_linear-networks/softmax-regression-concise.md#L68) |
-| condition number | 조건수 | proposed | condition-number: A measure of how sensitive a mathematical problem is to perturbations. |  |
+| numerical stability | 수치적 안정성 | proposed | numerical-stability: The ability of a computation to avoid excessive error from finite-precision arithmetic. |  |
+| floating point | 부동 소수점 | proposed | floating-point: A finite-precision numerical representation using a significand and exponent. |  |
+| underflow | 언더플로 | proposed | underflow: A numerical condition in which a magnitude is too small to represent accurately. |  |
+| overflow | 오버플로 | proposed | overflow: A numerical condition in which a magnitude exceeds the representable range. |  |
+| condition number | 조건수 | verified_external | condition-number: A measure of how sensitive a mathematical problem is to perturbations. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | convergence rate | 수렴률 | proposed | convergence-rate: The speed at which an iterative procedure approaches a limit or solution. |  |
-| line search | 선 탐색 | proposed | line-search: A method that chooses a step size along a search direction. |  |
+| line search | 선 탐색 | verified_external | line-search: A method that chooses a step size along a search direction. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | Newton's method | 뉴턴 방법 | proposed | newton-s-method: An iterative method using derivatives or curvature to find a root or optimum. |  |
 | quasi-Newton | 준뉴턴 방법 | proposed | quasi-newton: An optimization approach that approximates curvature rather than computing the full Hessian. |  |
-| subgradient | 부분기울기 | proposed | subgradient: A generalization of a gradient applicable to certain nondifferentiable functions. |  |
+| subgradient | 부분 그레이디언트 | proposed | subgradient: A generalization of a gradient applicable to certain nondifferentiable functions. |  |
 | proximal operator | 근접 연산자 | proposed | proximal-operator: An optimization operator balancing a function value with distance from an input point. |  |
 | Lipschitz continuity | 립시츠 연속성 | proposed | lipschitz-continuity: A bound on how rapidly a function can change relative to its input. |  |
 | strong convexity | 강한 볼록성 | proposed | strong-convexity: A strengthened form of convexity with a positive quadratic lower bound. |  |
-| convex set | 볼록 집합 | proposed | convex-set: A set containing every line segment between any two of its points. |  |
+| convex set | 볼록 집합 | verified_external | convex-set: A set containing every line segment between any two of its points. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | feasible region | 실행 가능 영역 | proposed | feasible-region: The set of points satisfying an optimization problem's constraints. |  |
 | duality | 쌍대성 | proposed | duality: A relationship between an optimization problem and an associated dual problem. |  |
-| Lagrangian | 라그랑지안 | verified_external | lagrangian: A function combining an objective with weighted constraint terms. | [east-stanford-ko-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-supervised-learning.md#L309) |
+| Lagrangian | 라그랑주 함수 | verified_external | lagrangian: A function combining an objective with weighted constraint terms. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | coordinate descent | 좌표 하강법 | proposed | coordinate-descent: An optimization method that updates one coordinate or a subset at a time. |  |
 | learning rate decay | 학습률 감쇠 | proposed | learning-rate-decay: A reduction in learning rate over the course of training. |  |
-| warmup | 워밍업 | verified_d2l | warmup: A training phase in which a setting such as learning rate is gradually increased. | [east-ko-chapter-optimization-lr-scheduler-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_optimization/lr-scheduler.md#L8) |
-| weight initialization | 가중치 초기화 | verified_d2l | weight-initialization: The choice of starting values for model weights. | [east-ko-chapter-appendix-mathematics-for-deep-learning-eigendecomposition-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/eigendecomposition.md#L231) |
-| Xavier initialization | Xavier 초기화 | verified_d2l | xavier-initialization: An initialization method that scales weights to control activation variance across layers. | [east-ko-chapter-multilayer-perceptrons-numerical-stability-and-init-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_multilayer-perceptrons/numerical-stability-and-init.md#L145) |
+| warmup | 워밍업 | proposed | warmup: A training phase in which a setting such as learning rate is gradually increased. |  |
+| weight initialization | 가중치 초기화 | proposed | weight-initialization: The choice of starting values for model weights. |  |
+| Xavier initialization | Xavier 초기화 | verified_external | xavier-initialization: An initialization method that scales weights to control activation variance across layers. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | weight sharing | 가중치 공유 | proposed | weight-sharing: Using the same parameters in multiple parts of a model. |  |
-| parameter count | 파라미터 수 | proposed | parameter-count: The number of parameters in a model. |  |
+| parameter count | 매개변수 수 | proposed | parameter-count: The number of parameters in a model. |  |
 | computational complexity | 계산 복잡도 | proposed | computational-complexity: A characterization of how computational cost scales with problem size. |  |
-| backward pass | 역전파 | proposed | backward-pass: The computation that propagates derivatives from outputs toward inputs. |  |
-| forward pass | 순전파 | proposed | forward-pass: The computation that evaluates a model from inputs to outputs. |  |
-| computational efficiency | 계산 효율성 | verified_d2l | computational-efficiency: The effectiveness with which computation uses time or resources. | [east-ko-chapter-linear-networks-softmax-regression-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_linear-networks/softmax-regression.md#L79) |
+| backward pass | 역전파 | verified_d2l | backward-pass: The computation that propagates derivatives from outputs toward inputs. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/backprop.html) |
+| forward pass | 순전파 | verified_d2l | forward-pass: The computation that evaluates a model from inputs to outputs. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/backprop.html) |
+| computational efficiency | 계산 효율성 | proposed | computational-efficiency: The effectiveness with which computation uses time or resources. |  |
 | loss landscape | 손실 지형 | proposed | loss-landscape: The loss or objective value viewed as a function of a model's parameters. |  |
-| inductive bias | 귀납적 편향 | proposed | inductive-bias: Assumptions or preferences that guide a learning method toward certain solutions. |  |
+| inductive bias | 귀납적 편향 | verified_external | inductive-bias: Assumptions or preferences that guide a learning method toward certain solutions. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | universal approximation | 보편 근사 | proposed | universal-approximation: The ability of a class of models to approximate broad classes of functions under suitable conditions. |  |
-| feature extraction | 특징 추출 | verified_d2l | feature-extraction: The process of deriving informative representations from raw inputs. | [east-ko-chapter-convolutional-modern-alexnet-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_convolutional-modern/alexnet.md#L17) |
-| representation learning | 표현 학습 | verified_d2l | representation-learning: Learning useful features or representations from data. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L384) |
+| feature extraction | 특성 추출 | proposed | feature-extraction: The process of deriving informative representations from raw inputs. |  |
+| representation learning | 표현 학습 | verified_external | representation-learning: Learning useful features or representations from data. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | self-supervised learning | 자기 지도 학습 | proposed | self-supervised-learning: Learning from supervisory signals constructed from the data itself. |  |
-| supervised learning | 지도 학습 | verified_d2l | supervised-learning: Learning a mapping from inputs to observed targets. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L54) |
-| unsupervised learning | 비지도 학습 | proposed | unsupervised-learning: Learning structure from data without task labels. |  |
+| supervised learning | 지도 학습 | verified_d2l | supervised-learning: Learning a mapping from inputs to observed targets. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/introduction.html) |
+| unsupervised learning | 비지도 학습 | verified_d2l | unsupervised-learning: Learning structure from data without task labels. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/introduction.html) |
 | in-context learning | 문맥 내 학습 | proposed | in-context-learning: Conditioning a model on examples or instructions supplied in its input context. |  |
 | prompt | 프롬프트 | verified_external | prompt: An input that guides a model's response or behavior. | [east-google-ml-ko-generative](https://developers.google.com/machine-learning/glossary/generative?hl=ko#prompt) |
 | context window | 문맥 창 | proposed | context-window: The amount of context a model can process in a single input. |  |
 | next-token prediction | 다음 토큰 예측 | proposed | next-token-prediction: Predicting the next token given preceding context. |  |
-| autoregressive model | 자기회귀 모델 | proposed | autoregressive-model: A model that factors a sequence distribution into conditional predictions of successive elements. |  |
+| autoregressive model | 자기회귀 모델 | verified_external | autoregressive-model: A model that factors a sequence distribution into conditional predictions of successive elements. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | autoregressive generation | 자기회귀 생성 | proposed | autoregressive-generation: Producing a sequence one element at a time conditioned on earlier elements. |  |
 | causal attention | 인과 어텐션 | proposed | causal-attention: Attention restricted so positions cannot access future positions. |  |
 | cross-attention | 교차 어텐션 | proposed | cross-attention: Attention in which queries and key-value representations come from different sources. |  |
-| scaled dot-product attention | 스케일드 내적 어텐션 | proposed | scaled-dot-product-attention: Attention using query-key dot products scaled before normalization. |  |
+| scaled dot-product attention | 스케일드 점곱 어텐션 | verified_external | scaled-dot-product-attention: Attention using query-key dot products scaled before normalization. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | softmax attention | 소프트맥스 어텐션 | proposed | softmax-attention: Attention that converts relevance scores into weights using softmax. |  |
 | position embedding | 위치 임베딩 | proposed | position-embedding: A representation of position used in a sequence model. |  |
-| rotary position embedding | 회전 위치 임베딩 | proposed | rotary-position-embedding: A positional method that rotates query and key representations according to position. |  |
+| rotary position embedding | 회전 위치 임베딩 | verified_external | rotary-position-embedding: A positional method that rotates query and key representations according to position. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | feedforward network | 피드포워드 네트워크 | proposed | feedforward-network: A network whose computation proceeds from input to output without recurrent cycles. |  |
-| residual block | 잔차 블록 | proposed | residual-block: A network block combining a transformation with a shortcut connection. |  |
+| residual block | 잔차 블록 | verified_external | residual-block: A network block combining a transformation with a shortcut connection. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | normalization layer | 정규화층 | proposed | normalization-layer: A layer that rescales or centers activations according to specified statistics. |  |
 | root mean square | 제곱평균제곱근 | proposed | root-mean-square: The square root of the mean of squared values. |  |
-| encoder-decoder | 인코더-디코더 | verified_d2l | encoder-decoder: An architecture that encodes an input and decodes a corresponding output. | [east-ko-chapter-recurrent-modern-encoder-decoder-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-modern/encoder-decoder.md#L4) |
-| sequence length | 시퀀스 길이 | verified_d2l | sequence-length: The number of elements in a sequence. | [east-ko-chapter-recurrent-neural-networks-language-models-and-dataset-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-neural-networks/language-models-and-dataset.md#L139) |
+| encoder-decoder | 인코더-디코더 | proposed | encoder-decoder: An architecture that encodes an input and decodes a corresponding output. |  |
+| sequence length | 시퀀스 길이 | proposed | sequence-length: The number of elements in a sequence. |  |
 | attention score | 어텐션 점수 | proposed | attention-score: A numerical measure of compatibility between a query and a key. |  |
 | attention pooling | 어텐션 풀링 | proposed | attention-pooling: Combining values using weights determined by an attention mechanism. |  |
 | additive attention | 가산 어텐션 | proposed | additive-attention: An attention mechanism that computes relevance using a learned additive transformation. |  |
 | dot-product attention | 내적 어텐션 | proposed | dot-product-attention: Attention based on dot products between queries and keys. |  |
 | masked attention | 마스크 어텐션 | proposed | masked-attention: Attention that prevents selected positions from contributing. |  |
-| byte pair encoding | 바이트 쌍 인코딩 | verified_d2l | byte-pair-encoding: A tokenization method that repeatedly merges frequent symbol pairs. | [east-ko-chapter-natural-language-processing-pretraining-subword-embedding-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-pretraining/subword-embedding.md#L21) |
+| byte pair encoding | 바이트 쌍 인코딩 | verified_external | byte-pair-encoding: A tokenization method that repeatedly merges frequent symbol pairs. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | subword | 서브워드 | proposed | subword: A token unit that can represent part of a word. |  |
 | n-gram | n-그램 | proposed | n-gram: A contiguous sequence of n items, often words or tokens. |  |
-| corpus | 말뭉치 | proposed | corpus: A collection of texts used for language analysis or model training. |  |
-| word frequency | 단어 빈도 | verified_d2l | word-frequency: The number or rate of occurrences of a word in a corpus. | [east-ko-chapter-recurrent-neural-networks-language-models-and-dataset-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-neural-networks/language-models-and-dataset.md#L24) |
+| corpus | 말뭉치 | verified_external | corpus: A collection of texts used for language analysis or model training. | [nikl-kornorms-2026](https://korean.go.kr/kornorms/regltn/regltnView.do) |
+| word frequency | 단어 빈도 | proposed | word-frequency: The number or rate of occurrences of a word in a corpus. |  |
 | embedding matrix | 임베딩 행렬 | proposed | embedding-matrix: A matrix whose rows or columns represent learned embeddings of discrete items. |  |
 | cosine similarity | 코사인 유사도 | proposed | cosine-similarity: A similarity measure based on the angle between vectors. |  |
 | nearest neighbor | 최근접 이웃 | proposed | nearest-neighbor: An item closest to a query according to a chosen distance or similarity measure. |  |
 | word analogy | 단어 유추 | proposed | word-analogy: A relationship between words expressed by corresponding semantic or vector differences. |  |
-| skip-gram | 스킵그램 | proposed | skip-gram: A word embedding model and objective that predict context words from a center word. |  |
-| continuous bag of words | CBOW | proposed | continuous-bag-of-words: A word embedding method that predicts a center word from its context. |  |
-| masked language modeling | 마스크 언어 모델링 | verified_d2l | masked-language-modeling: A training task that predicts tokens hidden in an input sequence. | [east-ko-chapter-natural-language-processing-pretraining-bert-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-pretraining/bert.md#L175) |
-| next sentence prediction | 다음 문장 예측 | verified_d2l | next-sentence-prediction: A pretraining task that assesses the relationship between pairs of text segments. | [east-ko-chapter-natural-language-processing-pretraining-bert-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-pretraining/bert.md#L280) |
+| skip-gram | 스킵그램 | verified_external | skip-gram: A word embedding model and objective that predict context words from a center word. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| continuous bag of words | 연속 단어 가방 | proposed | continuous-bag-of-words: A word embedding method that predicts a center word from its context. |  |
+| masked language modeling | 마스크 언어 모델링 | verified_external | masked-language-modeling: A training task that predicts tokens hidden in an input sequence. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| next sentence prediction | 다음 문장 예측 | verified_external | next-sentence-prediction: A pretraining task that assesses the relationship between pairs of text segments. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | question answering | 질의응답 | proposed | question-answering: The task of producing an answer to a question, often using a supplied context. |  |
-| text classification | 텍스트 분류 | verified_d2l | text-classification: The task of assigning categories to text. | [east-ko-chapter-natural-language-processing-pretraining-bert-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-pretraining/bert.md#L27) |
+| text classification | 텍스트 분류 | proposed | text-classification: The task of assigning categories to text. |  |
 | named entity recognition | 개체명 인식 | proposed | named-entity-recognition: The task of identifying and categorizing named entities in text. |  |
 | semantic similarity | 의미 유사도 | proposed | semantic-similarity: The degree to which expressions have similar meanings. |  |
-| convolutional layer | 합성곱층 | verified_external | convolutional-layer: A layer that applies learned convolutional filters to its input. | review-ko-e6eddd186a: page |
-| feature map | 특징 맵 | verified_d2l | feature-map: An array of activations representing features across positions. | [east-ko-chapter-convolutional-neural-networks-conv-layer-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_convolutional-neural-networks/conv-layer.md#L281) |
-| pooling layer | 풀링층 | verified_external | pooling-layer: A layer that aggregates local groups of activations. | review-ko-e6eddd186a: page |
+| convolutional layer | 합성곱 층 | verified_external | convolutional-layer: A layer that applies learned convolutional filters to its input. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| feature map | 특성 맵 | verified_external | feature-map: An array of activations representing features across positions. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| pooling layer | 풀링 층 | verified_external | pooling-layer: A layer that aggregates local groups of activations. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | strided convolution | 스트라이드 합성곱 | proposed | strided-convolution: A convolution evaluated at positions separated by a stride greater than one. |  |
-| transposed convolution | 전치 합성곱 | proposed | transposed-convolution: An operation related to the transpose of a convolution's linear map, often used for upsampling. |  |
+| transposed convolution | 전치 합성곱 | verified_external | transposed-convolution: An operation related to the transpose of a convolution's linear map, often used for upsampling. | [pytorch-kr-guide-2026](https://github.com/PyTorchKorea/tutorials-kr/blob/master/TRANSLATION_GUIDE.md) |
 | dilated convolution | 팽창 합성곱 | proposed | dilated-convolution: A convolution whose kernel samples input positions with gaps between them. |  |
 | depthwise convolution | 깊이별 합성곱 | proposed | depthwise-convolution: A convolution applied separately to individual input channels. |  |
 | pointwise convolution | 점별 합성곱 | proposed | pointwise-convolution: A convolution using a kernel with one spatial position. |  |
-| image resolution | 이미지 해상도 | verified_d2l | image-resolution: The number of pixels or samples along an image's spatial dimensions. | [east-ko-chapter-convolutional-modern-alexnet-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_convolutional-modern/alexnet.md#L240) |
+| image resolution | 이미지 해상도 | proposed | image-resolution: The number of pixels or samples along an image's spatial dimensions. |  |
 | pixel | 픽셀 | proposed | pixel: An individual sample in a digital image. |  |
-| image recognition | 이미지 인식 | verified_d2l | image-recognition: The task of identifying visual content in images. | [east-ko-chapter-convolutional-modern-alexnet-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_convolutional-modern/alexnet.md#L17) |
-| image segmentation | 이미지 분할 | verified_d2l | image-segmentation: Partitioning an image into regions or pixel-level categories. | [east-ko-chapter-computer-vision-semantic-segmentation-and-dataset-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/semantic-segmentation-and-dataset.md#L13) |
+| image recognition | 이미지 인식 | proposed | image-recognition: The task of identifying visual content in images. |  |
+| image segmentation | 이미지 분할 | proposed | image-segmentation: Partitioning an image into regions or pixel-level categories. |  |
 | region proposal | 영역 제안 | proposed | region-proposal: A candidate image region that may contain an object. |  |
-| anchor box | 앵커 박스 | verified_d2l | anchor-box: A reference bounding box used to formulate object localization predictions. | [east-ko-chapter-computer-vision-anchor-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/anchor.md#L253) |
+| anchor box | 앵커 박스 | proposed | anchor-box: A reference bounding box used to formulate object localization predictions. |  |
 | non-maximum suppression | 비최대 억제 | proposed | non-maximum-suppression: A procedure that removes overlapping lower-scoring detection candidates. |  |
 | data augmentation | 데이터 증강 | verified_external | data-augmentation: Creating varied training examples by transforming existing data. | review-ko-ed7b8e9444: page |
 | random crop | 무작위 자르기 | proposed | random-crop: A data augmentation that selects a random subregion of an input. |  |
 | super-resolution | 초해상도 | proposed | super-resolution: The task of producing a higher-resolution image from a lower-resolution input. |  |
 | image generation | 이미지 생성 | proposed | image-generation: The production of images by an algorithm or model, potentially conditioned on inputs. |  |
-| feature pyramid | 특징 피라미드 | proposed | feature-pyramid: A collection of feature representations at multiple spatial scales. |  |
+| feature pyramid | 특성 피라미드 | proposed | feature-pyramid: A collection of feature representations at multiple spatial scales. |  |
 | multi-scale | 다중 스케일 | proposed | multi-scale: Using or representing information at multiple resolutions or sizes. |  |
 | transition model | 전이 모델 | proposed | transition-model: A model describing how a system changes state. |  |
 | observation | 관측 | proposed | observation: A measured or perceived value available to a learning system. |  |
@@ -412,14 +412,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | policy iteration | 정책 반복 | proposed | policy-iteration: An iterative method alternating policy evaluation and improvement. |  |
 | policy evaluation | 정책 평가 | proposed | policy-evaluation: Computing or estimating the value of a policy. |  |
 | policy improvement | 정책 개선 | proposed | policy-improvement: Updating a policy to achieve better expected value. |  |
-| off-policy | 오프폴리시 | proposed | off-policy: Describing learning about one policy from data generated by another. |  |
-| on-policy | 온폴리시 | proposed | on-policy: Describing learning about the same policy used to generate data. |  |
-| multi-armed bandit | 다중 팔 밴딧 | proposed | multi-armed-bandit: A sequential decision problem involving choices among actions with uncertain rewards. |  |
+| off-policy | 비활성 정책 | verified_external | off-policy: Describing learning about one policy from data generated by another. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| on-policy | 활성 정책 | verified_external | on-policy: Describing learning about the same policy used to generate data. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| multi-armed bandit | 다중 슬롯머신 | verified_external | multi-armed-bandit: A sequential decision problem involving choices among actions with uncertain rewards. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | regret | 후회 | proposed | regret: The cumulative performance difference relative to a specified reference strategy. |  |
 | Markov reward process | 마르코프 보상 과정 | proposed | markov-reward-process: A Markov process equipped with rewards and a return criterion. |  |
 | Bellman optimality equation | 벨만 최적 방정식 | proposed | bellman-optimality-equation: A recursive equation characterizing optimal values in a decision process. |  |
 | policy gradient theorem | 정책 경사 정리 | proposed | policy-gradient-theorem: A result expressing a policy objective's gradient in terms of policy and value quantities. |  |
-| deep reinforcement learning | 심층 강화 학습 | verified_d2l | deep-reinforcement-learning: Reinforcement learning using deep neural networks for functions such as policies or values. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L279) |
+| deep reinforcement learning | 심층 강화 학습 | proposed | deep-reinforcement-learning: Reinforcement learning using deep neural networks for functions such as policies or values. |  |
 | target network | 타깃 네트워크 | proposed | target-network: A delayed copy of a network used to stabilize learning targets. |  |
 | experience replay | 경험 재생 | proposed | experience-replay: Reusing stored transitions sampled from past experience during training. |  |
 | diffusion process | 확산 과정 | proposed | diffusion-process: A stochastic process involving gradual random perturbations over time. |  |
@@ -433,14 +433,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | probability flow | 확률 흐름 | proposed | probability-flow: The evolution of a probability distribution under a dynamical process. |  |
 | vector field | 벡터장 | proposed | vector-field: A function assigning a vector to each point in a domain. |  |
 | continuous-time | 연속 시간 | proposed | continuous-time: Describing a process indexed by a continuously varying time variable. |  |
-| discretization | 이산화 | verified_d2l | discretization: Approximation of a continuous object or process using discrete steps or values. | [east-ko-chapter-appendix-mathematics-for-deep-learning-integral-calculus-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/integral-calculus.md#L432) |
+| discretization | 이산화 | proposed | discretization: Approximation of a continuous object or process using discrete steps or values. |  |
 | Euler-Maruyama | 오일러–마루야마 방법 | proposed | euler-maruyama: A numerical method for approximating solutions of stochastic differential equations. |  |
 | Itô calculus | 이토 미적분 | proposed | ito-calculus: Calculus for stochastic processes such as Brownian motion. |  |
 | ODE solver | 상미분방정식 풀이기 | proposed | ode-solver: A numerical algorithm that approximates solutions of ordinary differential equations. |  |
 | adjoint method | 수반 방법 | proposed | adjoint-method: A method for calculating sensitivities by solving an auxiliary system backward. |  |
 | matrix exponential | 행렬 지수 | proposed | matrix-exponential: A matrix function defined by the exponential power series. |  |
 | Fourier transform | 푸리에 변환 | proposed | fourier-transform: A transformation representing a function in terms of frequency components. |  |
-| bias | 통계적 편향 | verified_d2l | statistical-bias: The difference between an estimator’s expected value and the true parameter. | [east-ko-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/statistics.md#L124) |
+| bias | 통계적 편향 | proposed | statistical-bias: The difference between an estimator’s expected value and the true parameter. |  |
 | mixture of experts | 전문가 혼합 모델 | proposed | mixture-of-experts: An architecture that routes inputs to a subset of specialized model components. |  |
 | transition kernel | 전이 커널 | proposed | transition-kernel: A conditional distribution specifying the next state given the current state and action. |  |
 | expected reward | 기대 보상 | proposed | expected-reward: The mean reward associated with a state and action under the transition model. |  |
@@ -449,7 +449,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | target policy | 타깃 정책 | proposed | target-policy: The policy whose value or behavior an algorithm seeks to learn. |  |
 | temporal-difference error | 시간차 오차 | proposed | temporal-difference-error: The difference between a value estimate and a target based on a subsequent estimate. |  |
 | reward-to-go | 잔여 누적 보상 | proposed | reward-to-go: The sum of rewards obtained from a given time onward. |  |
-| dynamic programming | 동적 계획법 | proposed | dynamic-programming: A family of methods solving a problem through recursive subproblems. |  |
+| dynamic programming | 동적 계획법 | verified_external | dynamic-programming: A family of methods solving a problem through recursive subproblems. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
 | contextual bandit | 문맥적 밴딧 | proposed | contextual-bandit: A sequential decision problem in which an action is chosen after observing context and receives a reward. |  |
 | control variate | 제어 변량 | proposed | control-variate: An auxiliary random quantity used to reduce the variance of an estimator. |  |
 | function approximation | 함수 근사 | proposed | function-approximation: Representing an unknown function using a parameterized family of functions. |  |
@@ -464,16 +464,16 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Markov chain Monte Carlo | 마르코프 연쇄 몬테카를로 | proposed | markov-chain-monte-carlo: A family of sampling methods that construct a Markov chain with a desired stationary distribution. |  |
 | noise ball | 잡음 공 | proposed | noise-ball: A neighborhood around a solution within which stochastic updates continue to fluctuate. |  |
 | implicit bias | 최적화의 암묵적 편향 | proposed | implicit-bias: A preference for certain solutions induced by the learning procedure itself. |  |
-| preconditioner | 선조건자 | proposed | preconditioner: A transformation used to improve the conditioning of an optimization problem. |  |
+| preconditioner | 선조건자 | verified_external | preconditioner: A transformation used to improve the conditioning of an optimization problem. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | sharpness | 날카로움 | proposed | sharpness: A measure of how rapidly an objective rises around a point. |  |
 | step size | 스텝 크기 | proposed | step-size: The magnitude of a step taken by an iterative method. |  |
 | soft maximum | 부드러운 최댓값 | proposed | soft-maximum: A smooth approximation to the maximum of a collection of values. |  |
 | proximal gradient | 근접 경사 | proposed | proximal-gradient: An optimization method combining a gradient step with a proximal operation. |  |
 | cosine decay | 코사인 감쇠 | proposed | cosine-decay: A schedule that reduces a quantity according to a cosine-shaped curve. |  |
 | AdamW | AdamW | proposed | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. |  |
-| natural gradient | 자연 기울기 | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
+| natural gradient | 자연 그레이디언트 | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
 | Shampoo | Shampoo | proposed | shampoo: An optimizer that uses structured second-moment information to precondition updates. |  |
-| Muon | Muon | proposed | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. |  |
+| Muon | Muon | invariant | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. | [d2l-ko-style-ruling-2026-12-01](https://d2l.ai/chapter_optimization/muon.html) |
 | heavy-ball momentum | 헤비볼 모멘텀 | proposed | heavy-ball-momentum: An optimization update that combines the current gradient with a fraction of the previous update. |  |
 | trust-region method | 신뢰 영역 방법 | proposed | trust-region-method: An optimization method that restricts each update to a region where a local approximation is trusted. |  |
 | soft-thresholding | 소프트 임곗값 처리 | proposed | soft-thresholding: An operation that shrinks values toward zero and sets sufficiently small values to zero. |  |
@@ -482,43 +482,43 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | dual problem | 쌍대 문제 | proposed | dual-problem: An optimization problem constructed from another problem that can provide bounds on its solution. |  |
 | shadow price | 그림자 가격 | proposed | shadow-price: The sensitivity of an optimal objective value to a change in a constraint. |  |
 | Lasso | Lasso | proposed | lasso: A regression method using an absolute-value penalty to encourage sparsity. |  |
-| ridge regression | 능형 회귀 | proposed | ridge-regression: A regression method using a squared-weight penalty. |  |
-| Gram matrix | 그램 행렬 | verified_d2l | gram-matrix: A matrix of inner products or kernel evaluations between pairs of objects. | [east-ko-chapter-computer-vision-neural-style-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/neural-style.md#L201) |
+| ridge regression | 리지 회귀 | verified_external | ridge-regression: A regression method using a squared-weight penalty. | [nikl-kornorms-2026](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0003) |
+| Gram matrix | 그람 행렬 | verified_external | gram-matrix: A matrix of inner products or kernel evaluations between pairs of objects. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | column space | 열공간 | proposed | column-space: The set of all linear combinations of a matrix's columns. |  |
 | null space | 영공간 | proposed | null-space: The set of vectors mapped to zero by a linear transformation. |  |
 | spectral radius | 스펙트럼 반경 | proposed | spectral-radius: The largest absolute value among a matrix's eigenvalues. |  |
 | spectral norm | 스펙트럼 노름 | proposed | spectral-norm: The largest singular value of a matrix. |  |
 | nuclear norm | 핵 노름 | proposed | nuclear-norm: The sum of a matrix's singular values. |  |
-| power iteration | 거듭제곱 반복 | verified_d2l | power-iteration: An iterative algorithm for estimating a dominant eigenvector or singular direction. | [east-ko-chapter-appendix-mathematics-for-deep-learning-eigendecomposition-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/eigendecomposition.md#L380) |
+| power iteration | 거듭제곱 반복 | proposed | power-iteration: An iterative algorithm for estimating a dominant eigenvector or singular direction. |  |
 | projection | 사영 | proposed | projection: A mapping that sends a point onto a specified subspace or set. |  |
 | span | 생성 공간 | proposed | span: The set of all linear combinations of a collection of vectors. |  |
 | linear independence | 선형 독립 | proposed | linear-independence: The property that no vector in a collection is a linear combination of the others. |  |
-| covariance matrix | 공분산 행렬 | verified_d2l | covariance-matrix: A matrix containing covariances between pairs of random variables. | [east-ko-chapter-recommender-systems-ranking-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recommender-systems/ranking.md#L29) |
+| covariance matrix | 공분산 행렬 | proposed | covariance-matrix: A matrix containing covariances between pairs of random variables. |  |
 | normal equations | 정규 방정식 | proposed | normal-equations: Equations whose solution gives the least-squares fit under suitable conditions. |  |
-| one-hot encoding | 원-핫 인코딩 | verified_external | one-hot-encoding: A representation of a category as a vector with one active component. | [east-google-ml-ko-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ko#one-hot-encoding) |
-| concatenation | 연결 | proposed | concatenation: The operation of joining arrays or sequences along an axis. |  |
-| broadcasting | 브로드캐스팅 | proposed | broadcasting: Applying array operations across compatible shapes by implicitly expanding dimensions. |  |
-| shape | 모양 | verified_d2l | shape: The sizes of the axes of an array or tensor. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L133) |
+| one-hot encoding | 원-핫 인코딩 | verified_d2l | one-hot-encoding: A representation of a category as a vector with one active component. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/softmax-regression.html) |
+| concatenation | 이어붙이기 | verified_external | concatenation: The operation of joining arrays or sequences along an axis. | [pytorch-kr-guide-2026](https://github.com/PyTorchKorea/tutorials-kr/blob/master/TRANSLATION_GUIDE.md) |
+| broadcasting | 브로드캐스팅 | verified_external | broadcasting: Applying array operations across compatible shapes by implicitly expanding dimensions. | [pytorch-kr-guide-2026](https://github.com/PyTorchKorea/tutorials-kr/blob/master/TRANSLATION_GUIDE.md) |
+| shape | 형상 | verified_external | shape: The sizes of the axes of an array or tensor. | [pytorch-kr-guide-2026](https://github.com/PyTorchKorea/tutorials-kr/blob/master/TRANSLATION_GUIDE.md) |
 | slice | 슬라이스 | proposed | slice: A selected portion of an array or sequence. |  |
 | forward mode | 순방향 모드 | proposed | forward-mode: A differentiation method that propagates derivative information in the direction of computation. |  |
 | reverse mode | 역방향 모드 | proposed | reverse-mode: A differentiation method that propagates derivative information backward from outputs. |  |
 | truncation error | 절단 오차 | proposed | truncation-error: The error caused by replacing an exact mathematical operation with a finite approximation. |  |
 | finite difference | 유한 차분 | proposed | finite-difference: An approximation to a derivative based on changes over a finite input interval. |  |
-| mean value theorem | 평균값 정리 | verified_d2l | mean-value-theorem: A theorem relating a function's change over an interval to a derivative at an intermediate point. | [east-ko-chapter-optimization-convexity-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_optimization/convexity.md#L156) |
+| mean value theorem | 평균값 정리 | proposed | mean-value-theorem: A theorem relating a function's change over an interval to a derivative at an intermediate point. |  |
 | Taylor expansion | 테일러 전개 | proposed | taylor-expansion: A local approximation to a function expressed in powers of displacement from a point. |  |
-| conditional entropy | 조건부 엔트로피 | verified_d2l | conditional-entropy: The uncertainty remaining in one random variable after another is known. | [east-ko-chapter-appendix-mathematics-for-deep-learning-information-theory-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/information-theory.md#L233) |
-| surprisal | 놀람도 | proposed | surprisal: The negative logarithm of the probability assigned to an outcome. |  |
+| conditional entropy | 조건부 엔트로피 | proposed | conditional-entropy: The uncertainty remaining in one random variable after another is known. |  |
+| surprisal | 자기 정보량 | verified_external | surprisal: The negative logarithm of the probability assigned to an outcome. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | effective sample size | 유효 표본 크기 | proposed | effective-sample-size: A measure of the amount of information in a weighted or dependent sample relative to independent samples. |  |
-| union bound | 합집합 상계 | proposed | union-bound: An upper bound on the probability of a union of events by the sum of their probabilities. |  |
-| gamma function | 감마 함수 | verified_d2l | gamma-function: A function extending the factorial to a broader domain. | [east-ko-chapter-multilayer-perceptrons-underfit-overfit-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_multilayer-perceptrons/underfit-overfit.md#L157) |
-| maximum entropy | 최대 엔트로피 | verified_d2l | maximum-entropy: A principle choosing the highest-entropy distribution subject to specified constraints. | [east-ko-chapter-multilayer-perceptrons-environment-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_multilayer-perceptrons/environment.md#L124) |
+| union bound | 합사건 상한 | verified_external | union-bound: An upper bound on the probability of a union of events by the sum of their probabilities. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| gamma function | 감마 함수 | proposed | gamma-function: A function extending the factorial to a broader domain. |  |
+| maximum entropy | 최대 엔트로피 | proposed | maximum-entropy: A principle choosing the highest-entropy distribution subject to specified constraints. |  |
 | empirical distribution | 경험 분포 | proposed | empirical-distribution: A distribution that assigns probability mass to observed sample values. |  |
-| confidence level | 신뢰 수준 | verified_d2l | confidence-level: The long-run coverage probability associated with a confidence interval procedure. | [east-ko-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/statistics.md#L342) |
-| statistical power | 통계적 검정력 | verified_d2l | statistical-power: The probability that a statistical test rejects a false null hypothesis. | [east-ko-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/statistics.md#L285) |
+| confidence level | 신뢰 수준 | proposed | confidence-level: The long-run coverage probability associated with a confidence interval procedure. |  |
+| statistical power | 통계적 검정력 | proposed | statistical-power: The probability that a statistical test rejects a false null hypothesis. |  |
 | variance-preserving | 분산 보존 | proposed | variance-preserving: Describing a diffusion process designed to keep the marginal variance controlled. |  |
 | variance-exploding | 분산 폭발 | proposed | variance-exploding: Describing a diffusion process whose noise variance grows over time. |  |
 | classifier guidance | 분류기 가이던스 | proposed | classifier-guidance: A technique that steers a generative process using gradients from a classifier. |  |
-| classifier-free guidance | 분류기 없는 가이던스 | proposed | classifier-free-guidance: A technique that combines conditional and unconditional model predictions to steer generation. |  |
+| classifier-free guidance | 분류기 없는 가이던스 | verified_external | classifier-free-guidance: A technique that combines conditional and unconditional model predictions to steer generation. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | probability-flow ODE | 확률 흐름 상미분방정식 | proposed | probability-flow-ode: An ordinary differential equation whose evolving marginals match those of a related diffusion process. |  |
 | optimal transport | 최적 수송 | proposed | optimal-transport: The problem of moving probability mass between distributions while minimizing a transport cost. |  |
 | Wasserstein distance | 와서슈타인 거리 | proposed | wasserstein-distance: A distance between probability distributions based on optimal transport costs. |  |
@@ -527,22 +527,22 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | image-to-image translation | 이미지 간 변환 | proposed | image-to-image-translation: Generating an image in a target domain from an input image. |  |
 | cycle consistency | 순환 일관성 | proposed | cycle-consistency: A constraint that translating an input through a cycle of mappings reconstructs the input. |  |
 | critic loss | 크리틱 손실 | proposed | critic-loss: An objective used to train a critic to assess samples or outcomes. |  |
-| KV cache | KV 캐시 | proposed | kv-cache: Stored attention keys and values reused during autoregressive generation. |  |
+| KV cache | KV 캐시 | verified_external | kv-cache: Stored attention keys and values reused during autoregressive generation. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | grouped-query attention | 그룹 쿼리 어텐션 | proposed | grouped-query-attention: An attention design in which groups of query heads share key and value heads. |  |
-| attention sink | 어텐션 싱크 | proposed | attention-sink: A token or position receiving substantial attention weight across many queries. |  |
+| attention sink | 어텐션 싱크 | verified_external | attention-sink: A token or position receiving substantial attention weight across many queries. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | transformer block | 트랜스포머 블록 | proposed | transformer-block: A repeated transformer component combining attention and feedforward transformations. |  |
 | residual stream | 잔차 스트림 | proposed | residual-stream: The sequence of representations passed between transformer blocks through residual connections. |  |
 | vision transformer | 비전 트랜스포머 | proposed | vision-transformer: A transformer architecture that processes images as sequences of patches. |  |
 | position interpolation | 위치 보간 | proposed | position-interpolation: A technique that rescales positional coordinates to extend a model's usable context. |  |
-| relative position | 상대 위치 | verified_d2l | relative-position: The displacement between positions in a sequence. | [east-ko-chapter-computer-vision-anchor-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/anchor.md#L331) |
+| relative position | 상대 위치 | proposed | relative-position: The displacement between positions in a sequence. |  |
 | prefill | 프리필 | proposed | prefill: The initial processing of a prompt before autoregressive decoding. |  |
 | decode | 디코딩 | proposed | decode: The stage of generating output tokens from a model one step at a time. |  |
 | time to first token | 첫 토큰까지 걸리는 시간 | proposed | time-to-first-token: The elapsed time from a generation request until its first output token. |  |
-| roofline | 루프라인 | proposed | roofline: A performance model relating achievable computation rate to arithmetic intensity and hardware limits. |  |
-| arithmetic intensity | 연산 집약도 | proposed | arithmetic-intensity: The ratio of computational operations to data transferred from memory. |  |
-| mixed precision | 혼합 정밀도 | verified_d2l | mixed-precision: Using more than one numerical precision within a computation. | [east-ko-chapter-computational-performance-hardware-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computational-performance/hardware.md#L107) |
+| roofline | Roofline 모델 | proposed | roofline: A performance model relating achievable computation rate to arithmetic intensity and hardware limits. |  |
+| arithmetic intensity | 산술 강도 | proposed | arithmetic-intensity: The ratio of computational operations to data transferred from memory. |  |
+| mixed precision | 혼합 정밀도 | proposed | mixed-precision: Using more than one numerical precision within a computation. |  |
 | eager execution | 즉시 실행 | verified_external | eager-execution: Execution of operations as they are invoked rather than as a previously compiled graph. | [east-google-ml-ko-tensorflow](https://developers.google.com/machine-learning/glossary/tensorflow?hl=ko#eager-execution) |
-| activation checkpointing | 활성화 체크포인팅 | proposed | activation-checkpointing: Saving selected activations and recomputing others during the backward pass to reduce memory use. |  |
+| activation checkpointing | 활성화 체크포인팅 | verified_external | activation-checkpointing: Saving selected activations and recomputing others during the backward pass to reduce memory use. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | data loader | 데이터 로더 | proposed | data-loader: A component that prepares and supplies batches of data to a training process. |  |
 | input pipeline | 입력 파이프라인 | proposed | input-pipeline: The sequence of operations that reads and prepares data for computation. |  |
 | stochastic depth | 확률적 깊이 | proposed | stochastic-depth: A training technique that randomly skips network layers or blocks. |  |
@@ -551,14 +551,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | exponential moving average | 지수 이동 평균 | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
 | inverted dropout | 역 드롭아웃 | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
 | He initialization | He 초기화 | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
-| GELU | GELU | proposed | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. |  |
-| generalization gap | 일반화 격차 | verified_d2l | generalization-gap: The difference between a model's training performance and its performance on unseen data. | [east-ko-chapter-multilayer-perceptrons-underfit-overfit-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_multilayer-perceptrons/underfit-overfit.md#L80) |
+| GELU | GELU | invariant | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| generalization gap | 일반화 격차 | proposed | generalization-gap: The difference between a model's training performance and its performance on unseen data. |  |
 | hypothesis class | 가설 클래스 | proposed | hypothesis-class: The set of candidate functions or models considered by a learning method. |  |
 | uniform convergence | 균등 수렴 | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
 | VC dimension | VC 차원 | verified_external | vc-dimension: A measure of the capacity of a class of binary classifiers. | [east-stanford-ko-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-supervised-learning.md#L507) |
 | adaptive overfitting | 적응적 과적합 | proposed | adaptive-overfitting: Overfitting that arises from repeatedly making decisions using the same evaluation data. |  |
 | interpolation threshold | 보간 임계점 | proposed | interpolation-threshold: A model-capacity threshold at which a model can fit the training data exactly. |  |
-| logit | 로짓 | proposed | logit: An unnormalized score used as an input to a probability transformation. |  |
+| logit | 로짓 | verified_external | logit: An unnormalized score used as an input to a probability transformation. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | margin | 마진 | proposed | margin: A measure of separation between a prediction and a decision boundary or competing class. |  |
 | calibration | 보정 | proposed | calibration: Agreement between predicted probabilities and observed frequencies. |  |
 | softplus | 소프트플러스 | proposed | softplus: A smooth function commonly used as an approximation to the rectified linear unit. |  |
@@ -568,12 +568,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | selective scan | 선택적 스캔 | proposed | selective-scan: An algorithm computing an input-dependent recurrence efficiently across a sequence. |  |
 | parallel scan | 병렬 스캔 | proposed | parallel-scan: An algorithm that computes prefix results using parallel associative operations. |  |
 | recurrent state | 순환 상태 | proposed | recurrent-state: Information carried from one time step to the next in a recurrent model. |  |
-| forget gate | 망각 게이트 | verified_external | forget-gate: A gate that controls how much of a previous state is retained. | review-ko-17484da7ee: page |
-| input gate | 입력 게이트 | verified_external | input-gate: A gate that controls how much new information enters a recurrent state. | [east-stanford-ko-cheatsheet-deep-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cheatsheet-deep-learning.md#L153) |
-| output gate | 출력 게이트 | verified_external | output-gate: A gate that controls how a recurrent state contributes to the output. | [east-stanford-ko-cheatsheet-deep-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cheatsheet-deep-learning.md#L153) |
-| update gate | 업데이트 게이트 | verified_d2l | update-gate: A gate that controls the blend of previous state and candidate state in a recurrent model. | [east-ko-chapter-recurrent-modern-gru-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-modern/gru.md#L18) |
-| reset gate | 리셋 게이트 | verified_d2l | reset-gate: A gate that controls how previous state influences a candidate recurrent update. | [east-ko-chapter-recurrent-modern-gru-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_recurrent-modern/gru.md#L18) |
-| backpropagation through time | 시간 역전파 | proposed | backpropagation-through-time: Applying backpropagation to a recurrent model unrolled over time. |  |
+| forget gate | 망각 게이트 | proposed | forget-gate: A gate that controls how much of a previous state is retained. |  |
+| input gate | 입력 게이트 | proposed | input-gate: A gate that controls how much new information enters a recurrent state. |  |
+| output gate | 출력 게이트 | proposed | output-gate: A gate that controls how a recurrent state contributes to the output. |  |
+| update gate | 업데이트 게이트 | proposed | update-gate: A gate that controls the blend of previous state and candidate state in a recurrent model. |  |
+| reset gate | 리셋 게이트 | proposed | reset-gate: A gate that controls how previous state influences a candidate recurrent update. |  |
+| backpropagation through time | 시간을 통한 역전파 | verified_external | backpropagation-through-time: Applying backpropagation to a recurrent model unrolled over time. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | truncated backpropagation through time | 절단된 시간 역전파 | proposed | truncated-backpropagation-through-time: Backpropagation through time restricted to a limited sequence of steps. |  |
 | sequence transduction | 시퀀스 변환 | proposed | sequence-transduction: The task of converting an input sequence into an output sequence. |  |
 | sequence modeling | 시퀀스 모델링 | proposed | sequence-modeling: Modeling dependencies within or between ordered sequences. |  |
@@ -591,7 +591,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | scaling law | 스케일링 법칙 | proposed | scaling-law: An empirical or theoretical relationship describing how performance changes with scale. |  |
 | compute-optimal | 연산 최적 | proposed | compute-optimal: Describing a choice that optimizes performance for a given computational budget. |  |
 | floating-point precision | 부동 소수점 정밀도 | proposed | floating-point-precision: The representational accuracy available in a floating-point format. |  |
-| memory footprint | 메모리 사용량 | proposed | memory-footprint: The amount of memory occupied by data or a computation. |  |
+| memory footprint | 메모리 사용량 | verified_external | memory-footprint: The amount of memory occupied by data or a computation. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | memory hierarchy | 메모리 계층 | proposed | memory-hierarchy: The organization of memory into levels with differing capacities and access speeds. |  |
 | memory access | 메모리 접근 | proposed | memory-access: A read from or write to a memory location. |  |
 | memory-bound | 메모리 병목 | proposed | memory-bound: Describing a computation limited primarily by data movement rather than arithmetic throughput. |  |
@@ -601,7 +601,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | asynchronous execution | 비동기 실행 | proposed | asynchronous-execution: Execution in which a caller can proceed without waiting for an operation to finish. |  |
 | synchronization | 동기화 | proposed | synchronization: Coordinating concurrent computations so that required ordering or data dependencies hold. |  |
 | all-reduce | all-reduce | proposed | all-reduce: A collective operation that combines values across workers and distributes the result to each. |  |
-| gradient accumulation | 기울기 누적 | proposed | gradient-accumulation: Combining gradients across several batches before applying an optimizer update. |  |
+| gradient accumulation | 그레이디언트 누적 | proposed | gradient-accumulation: Combining gradients across several batches before applying an optimizer update. |  |
 | pipeline parallelism | 파이프라인 병렬성 | proposed | pipeline-parallelism: Partitioning computation into stages that can process different microbatches concurrently. |  |
 | tensor parallelism | 텐서 병렬성 | proposed | tensor-parallelism: Partitioning individual tensor operations across multiple devices. |  |
 | checkpointing | 체크포인팅 | proposed | checkpointing: Saving state so that a computation can be resumed or parts can be recomputed. |  |
@@ -614,7 +614,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | deep Q-network | 심층 Q 네트워크 | proposed | deep-q-network: A neural network trained to approximate action values for Q-learning. |  |
 | proximal policy optimization | 근접 정책 최적화 | proposed | proximal-policy-optimization: A policy optimization method that limits the effect of overly large policy updates. |  |
 | trust region | 신뢰 영역 | proposed | trust-region: A neighborhood within which an optimization update is constrained or its approximation is trusted. |  |
-| offline reinforcement learning | 오프라인 강화 학습 | proposed | offline-reinforcement-learning: Learning a policy from a fixed dataset without further environment interaction. |  |
+| offline reinforcement learning | 오프라인 강화 학습 | verified_external | offline-reinforcement-learning: Learning a policy from a fixed dataset without further environment interaction. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | behavior cloning | 행동 복제 | proposed | behavior-cloning: Learning a policy by supervised imitation of demonstrated actions. |  |
 | importance weight | 중요도 가중치 | proposed | importance-weight: A ratio used to correct for sampling from a distribution different from the target distribution. |  |
 | advantage estimate | 어드밴티지 추정 | proposed | advantage-estimate: An estimate of how much better an action is than a reference action value. |  |
@@ -623,23 +623,23 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reward hacking | 보상 해킹 | proposed | reward-hacking: Achieving a high measured reward through behavior that does not satisfy the intended objective. |  |
 | planning horizon | 계획 시간 지평 | proposed | planning-horizon: The number of future steps considered in a planning computation. |  |
 | Bellman operator | 벨만 연산자 | proposed | bellman-operator: An operator that maps a value function to an updated value function using a Bellman relationship. |  |
-| bootstrapping | 부트스트래핑 | proposed | bootstrapping: Updating an estimate using other learned estimates as part of its target. |  |
+| bootstrapping | 부트스트래핑 | verified_external | bootstrapping: Updating an estimate using other learned estimates as part of its target. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | Monte Carlo return | 몬테카를로 수익 | proposed | monte-carlo-return: A return computed from observed rewards along a sampled trajectory. |  |
 | terminal reward | 종료 보상 | proposed | terminal-reward: A reward received at the end of an episode or trajectory. |  |
 | exploration bonus | 탐험 보너스 | proposed | exploration-bonus: An additional reward or score that encourages visiting uncertain or underexplored choices. |  |
 | upper confidence bound | 신뢰 상한 | proposed | upper-confidence-bound: A decision criterion combining an estimate with an uncertainty-based optimism term. |  |
 | random vector | 확률 벡터 | proposed | random-vector: A vector whose components are random variables. |  |
 | multivariate Gaussian | 다변량 가우시안 분포 | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
-| positive semidefinite | 양의 준정부호 | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
+| positive semidefinite | 양의 준정부호 | verified_external | positive-semidefinite: Having a nonnegative quadratic form for every vector. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | positive definite matrix | 양의 정부호 행렬 | proposed | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. |  |
-| symmetric matrix | 대칭 행렬 | verified_d2l | symmetric-matrix: A matrix equal to its transpose. | [east-ko-chapter-preliminaries-linear-algebra-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/linear-algebra.md#L186) |
+| symmetric matrix | 대칭 행렬 | verified_external | symmetric-matrix: A matrix equal to its transpose. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | diagonal matrix | 대각 행렬 | proposed | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. |  |
-| orthogonal matrix | 직교 행렬 | verified_d2l | orthogonal-matrix: A square matrix whose columns form an orthonormal set. | [east-ko-chapter-appendix-mathematics-for-deep-learning-eigendecomposition-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/eigendecomposition.md#L160) |
+| orthogonal matrix | 직교 행렬 | proposed | orthogonal-matrix: A square matrix whose columns form an orthonormal set. |  |
 | unit vector | 단위 벡터 | proposed | unit-vector: A vector whose norm equals one. |  |
 | vector space | 벡터 공간 | proposed | vector-space: A set of vectors closed under addition and scalar multiplication. |  |
 | subspace | 부분 공간 | proposed | subspace: A subset that is itself a vector space under the inherited operations. |  |
 | inner product | 내적 | proposed | inner-product: An operation generalizing the dot product and inducing notions of length and angle. |  |
-| outer product | 외적 | proposed | outer-product: A matrix formed by multiplying each component of one vector by each component of another. |  |
+| outer product | 외적 | verified_external | outer-product: A matrix formed by multiplying each component of one vector by each component of another. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | quadratic form | 이차 형식 | proposed | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. |  |
 | quadratic function | 이차 함수 | proposed | quadratic-function: A function containing terms of degree at most two. |  |
 | linear system | 선형 연립방정식 | proposed | linear-system: A collection of linear equations to be satisfied simultaneously. |  |
@@ -658,13 +658,13 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | low-rank approximation | 저랭크 근사 | proposed | low-rank-approximation: An approximation to a matrix using a matrix with smaller rank. |  |
 | orthogonal projection | 정사영 | proposed | orthogonal-projection: Projection onto a subspace along directions perpendicular to it. |  |
 | Euclidean norm | 유클리드 노름 | proposed | euclidean-norm: The square root of the sum of squared vector components. |  |
-| Frobenius norm | 프로베니우스 노름 | proposed | frobenius-norm: The square root of the sum of squares of all matrix entries. |  |
+| Frobenius norm | 프로베니우스 노름 | verified_external | frobenius-norm: The square root of the sum of squares of all matrix entries. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | operator norm | 연산자 노름 | proposed | operator-norm: The maximum factor by which a linear operator can stretch vectors under chosen norms. |  |
 | triangle inequality | 삼각 부등식 | proposed | triangle-inequality: An inequality stating that the size of a sum is at most the sum of the sizes of its parts. |  |
 | Kronecker product | 크로네커 곱 | proposed | kronecker-product: A matrix product forming blocks by multiplying one matrix's entries by another matrix. |  |
-| Hadamard product | 아다마르 곱 | proposed | hadamard-product: The elementwise product of two arrays of the same shape. |  |
+| Hadamard product | 아다마르 곱 | verified_external | hadamard-product: The elementwise product of two arrays of the same shape. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | bilinear form | 쌍선형 형식 | proposed | bilinear-form: A scalar-valued function that is linear in each of two arguments separately. |  |
-| affine transformation | 아핀 변환 | proposed | affine-transformation: A linear transformation followed by a translation. |  |
+| affine transformation | 아핀 변환 | verified_external | affine-transformation: A linear transformation followed by a translation. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | Hessian-vector product | 헤시안-벡터 곱 | proposed | hessian-vector-product: The product of a Hessian matrix with a vector, often computed without forming the full matrix. |  |
 | directional derivative | 방향 도함수 | proposed | directional-derivative: The rate of change of a function in a specified direction. |  |
 | total derivative | 전미분 | proposed | total-derivative: The derivative accounting for dependence through all relevant variables. |  |
@@ -676,7 +676,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | indefinite integral | 부정적분 | proposed | indefinite-integral: A family of antiderivatives of a function. |  |
 | definite integral | 정적분 | proposed | definite-integral: An integral over a specified domain, representing accumulated quantity. |  |
 | integration by parts | 부분 적분 | proposed | integration-by-parts: An integration rule derived from the product rule for derivatives. |  |
-| fundamental theorem of calculus | 미적분학의 기본 정리 | verified_d2l | fundamental-theorem-of-calculus: A result connecting differentiation and integration. | [east-ko-chapter-appendix-mathematics-for-deep-learning-integral-calculus-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/integral-calculus.md#L4) |
+| fundamental theorem of calculus | 미적분학의 기본 정리 | proposed | fundamental-theorem-of-calculus: A result connecting differentiation and integration. |  |
 | implicit differentiation | 음함수 미분 | proposed | implicit-differentiation: Computing derivatives from an equation relating dependent variables without explicitly solving it. |  |
 | Lipschitz constant | 립시츠 상수 | proposed | lipschitz-constant: A bound on the ratio of a function's output change to its input change. |  |
 | Lipschitz continuous | 립시츠 연속 | proposed | lipschitz-continuous: Describing a function whose change is bounded by a constant multiple of its input change. |  |
@@ -700,8 +700,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | estimator variance | 추정량 분산 | proposed | estimator-variance: The variance of an estimator's sampling distribution. |  |
 | unbiased estimator | 불편 추정량 | proposed | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. |  |
 | consistent estimator | 일치 추정량 | proposed | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. |  |
-| maximum likelihood estimator | 최대 가능도 추정량 | proposed | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. |  |
-| test statistic | 검정 통계량 | verified_d2l | test-statistic: A quantity computed from data and used by a statistical test. | [east-ko-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/statistics.md#L299) |
+| maximum likelihood estimator | 최대 가능도 추정량 | verified_external | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| test statistic | 검정 통계량 | proposed | test-statistic: A quantity computed from data and used by a statistical test. |  |
 | type I error | 제1종 오류 | proposed | type-i-error: Rejecting a true null hypothesis. |  |
 | type II error | 제2종 오류 | proposed | type-ii-error: Failing to reject a false null hypothesis. |  |
 | Monte Carlo estimate | 몬테카를로 추정 | proposed | monte-carlo-estimate: An estimate computed using randomly sampled quantities. |  |
@@ -713,7 +713,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | entropy rate | 엔트로피율 | proposed | entropy-rate: The rate at which a stochastic process produces uncertainty or information. |  |
 | conditional mutual information | 조건부 상호 정보량 | proposed | conditional-mutual-information: A measure of dependence between variables after conditioning on other variables. |  |
 | data processing inequality | 데이터 처리 부등식 | proposed | data-processing-inequality: A bound stating that processing cannot increase information about an original variable under a Markov relationship. |  |
-| relative entropy | 상대 엔트로피 | verified_d2l | relative-entropy: Another name for Kullback-Leibler divergence between distributions. | [east-ko-chapter-appendix-mathematics-for-deep-learning-information-theory-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_appendix-mathematics-for-deep-learning/information-theory.md#L389) |
+| relative entropy | 상대 엔트로피 | proposed | relative-entropy: Another name for Kullback-Leibler divergence between distributions. |  |
 | Gaussian path | 가우시안 경로 | proposed | gaussian-path: A family of noisy distributions formed by combining a scaled data point with Gaussian noise. |  |
 | log-SNR | 로그 신호 대 잡음비 | proposed | log-snr: The logarithm of the signal-to-noise ratio used to index noise levels. |  |
 | conditional velocity | 조건부 속도 | proposed | conditional-velocity: The velocity of an individual noisy path conditioned on its clean data point. |  |
@@ -728,11 +728,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | adaLN-Zero | adaLN-Zero | proposed | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. |  |
 | modelability | 모델링 용이성 | proposed | modelability: The ease with which a representation can be learned by a generative model. |  |
 | forward posterior | 순방향 사후 분포 | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
-| binary classification | 이진 분류 | verified_d2l | binary-classification: The task of assigning each input to one of two classes. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L15) |
-| multiclass classification | 다중 클래스 분류 | verified_d2l | multiclass-classification: The task of choosing one class from more than two possible classes. | [east-ko-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_introduction/index.md#L144) |
-| multi-label classification | 다중 레이블 분류 | proposed | multi-label-classification: The task of assigning any subset of multiple labels to an input. |  |
+| binary classification | 이진 분류 | verified_d2l | binary-classification: The task of assigning each input to one of two classes. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/introduction.html) |
+| multiclass classification | 다중 클래스 분류 | verified_d2l | multiclass-classification: The task of choosing one class from more than two possible classes. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/introduction.html) |
+| multi-label classification | 다중 레이블 분류 | verified_external | multi-label-classification: The task of assigning any subset of multiple labels to an input. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | binary cross-entropy | 이진 교차 엔트로피 | proposed | binary-cross-entropy: A cross-entropy loss for a binary target. |  |
-| softmax regression | 소프트맥스 회귀 | verified_d2l | softmax-regression: A classification model that applies softmax to linear class scores. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L135) |
+| softmax regression | 소프트맥스 회귀 | verified_external | softmax-regression: A classification model that applies softmax to linear class scores. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | logistic loss | 로지스틱 손실 | verified_external | logistic-loss: A loss derived from the logistic model for classification. | [east-stanford-ko-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-supervised-learning.md#L75) |
 | decision boundary | 결정 경계 | proposed | decision-boundary: A boundary separating regions assigned different predictions by a classifier. |  |
 | true positive | 참 양성 | proposed | true-positive: A positive example correctly classified as positive. |  |
@@ -761,13 +761,13 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | double descent | 이중 하강 | proposed | double-descent: A pattern in which test error decreases, rises, and then decreases as model capacity or training increases. |  |
 | validation error | 검증 오차 | proposed | validation-error: The prediction error measured on validation data. |  |
 | held-out data | 홀드아웃 데이터 | proposed | held-out-data: Data set aside from fitting for evaluation or model selection. |  |
-| covariate shift | 공변량 이동 | proposed | covariate-shift: A change in the distribution of inputs while the conditional target distribution is assumed unchanged. |  |
+| covariate shift | 공변량 이동 | verified_external | covariate-shift: A change in the distribution of inputs while the conditional target distribution is assumed unchanged. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | label shift | 레이블 이동 | proposed | label-shift: A change in class proportions under an assumption of stable class-conditional input distributions. |  |
 | concept drift | 개념 드리프트 | proposed | concept-drift: A change over time in the relationship between inputs and targets or in the data-generating process. |  |
 | in-distribution | 분포 내 | proposed | in-distribution: Describing data drawn from the same relevant distribution as a reference dataset. |  |
 | Bayes error | 베이즈 오차 | proposed | bayes-error: The minimum achievable classification error under the data-generating distribution. |  |
 | regression target | 회귀 목표값 | proposed | regression-target: The numerical value a regression model is trained to predict. |  |
-| feature vector | 특징 벡터 | proposed | feature-vector: A vector containing the input features of an example. |  |
+| feature vector | 특성 벡터 | proposed | feature-vector: A vector containing the input features of an example. |  |
 | target variable | 목표 변수 | proposed | target-variable: The quantity a model is intended to predict. |  |
 | intercept | 절편 | proposed | intercept: The additive constant in a regression or other linear model. |  |
 | coefficient | 계수 | proposed | coefficient: A numerical factor multiplying a variable or term. |  |
@@ -779,7 +779,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | independent variable | 독립 변수 | proposed | independent-variable: A variable treated as an input or explanatory quantity. |  |
 | noise variance | 잡음 분산 | proposed | noise-variance: The variance of the random perturbation in a model. |  |
 | heteroscedastic | 이분산성 | proposed | heteroscedastic: Describing noise whose variance varies across observations or inputs. |  |
-| mean absolute error | 평균 절대 오차 | verified_d2l | mean-absolute-error: The average absolute difference between predictions and targets. | [east-ko-chapter-computer-vision-ssd-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/ssd.md#L392) |
+| mean absolute error | 평균 절대 오차 | proposed | mean-absolute-error: The average absolute difference between predictions and targets. |  |
 | root mean squared error | 평균 제곱근 오차 | proposed | root-mean-squared-error: The square root of the average squared prediction error. |  |
 | classification loss | 분류 손실 | proposed | classification-loss: A loss used to evaluate classification predictions against targets. |  |
 | hinge loss | 힌지 손실 | verified_external | hinge-loss: A margin-based loss that penalizes insufficient separation in classification. | [east-stanford-ko-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-supervised-learning.md#L75) |
@@ -787,43 +787,43 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Huber loss | 후버 손실 | proposed | huber-loss: A loss quadratic for small errors and linear for large errors. |  |
 | regularized objective | 정칙화된 목적 함수 | proposed | regularized-objective: An objective combining a data-fitting term with a regularization term. |  |
 | random initialization | 무작위 초기화 | proposed | random-initialization: Choosing initial parameter values using a random procedure. |  |
-| gradient norm | 기울기 노름 | proposed | gradient-norm: The magnitude of a gradient measured using a chosen norm. |  |
+| gradient norm | 그레이디언트 노름 | proposed | gradient-norm: The magnitude of a gradient measured using a chosen norm. |  |
 | leaky ReLU | Leaky ReLU | proposed | leaky-relu: A rectified activation with a small nonzero slope for negative inputs. |  |
 | hyperbolic tangent | 쌍곡탄젠트 | proposed | hyperbolic-tangent: A smooth activation mapping real inputs to values between negative one and one. |  |
-| fully connected layer | 완전 연결층 | verified_d2l | fully-connected-layer: A layer in which each output unit receives a learned connection from every input unit. | [east-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/TERMINOLOGY.md#L61) |
+| fully connected layer | 완전 연결 층 | verified_d2l | fully-connected-layer: A layer in which each output unit receives a learned connection from every input unit. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/mlp.html) |
 | hidden unit | 은닉 유닛 | proposed | hidden-unit: A computational unit in a network layer between input and output. |  |
 | network depth | 네트워크 깊이 | proposed | network-depth: The number of successive computational layers in a network. |  |
 | network width | 네트워크 너비 | proposed | network-width: The number of units or features in a network layer. |  |
 | training dynamics | 훈련 동역학 | proposed | training-dynamics: The evolution of model parameters and performance during training. |  |
-| parameter update | 파라미터 갱신 | proposed | parameter-update: A change to model parameters made by an optimization algorithm. |  |
+| parameter update | 매개변수 갱신 | proposed | parameter-update: A change to model parameters made by an optimization algorithm. |  |
 | optimizer state | 옵티마이저 상태 | proposed | optimizer-state: Auxiliary information retained by an optimizer between parameter updates. |  |
-| minibatch gradient | 미니배치 기울기 | proposed | minibatch-gradient: A gradient estimate computed using a subset of training examples. |  |
-| full gradient | 전체 기울기 | proposed | full-gradient: The gradient of an objective computed over the full dataset. |  |
-| gradient noise | 기울기 잡음 | proposed | gradient-noise: The deviation of a stochastic gradient estimate from the full gradient. |  |
+| minibatch gradient | 미니배치 그레이디언트 | proposed | minibatch-gradient: A gradient estimate computed using a subset of training examples. |  |
+| full gradient | 전체 그레이디언트 | proposed | full-gradient: The gradient of an objective computed over the full dataset. |  |
+| gradient noise | 그레이디언트 잡음 | proposed | gradient-noise: The deviation of a stochastic gradient estimate from the full gradient. |  |
 | stochastic approximation | 확률 근사 | proposed | stochastic-approximation: An iterative method using noisy information to approach a solution. |  |
 | training iteration | 훈련 반복 | proposed | training-iteration: One step of a training procedure, often processing one batch and updating parameters. |  |
-| exponential decay | 지수 감쇠 | proposed | exponential-decay: A reduction by a constant multiplicative factor over equal intervals. |  |
+| exponential decay | 지수 감쇠 | verified_external | exponential-decay: A reduction by a constant multiplicative factor over equal intervals. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | decoupled weight decay | 분리된 가중치 감쇠 | proposed | decoupled-weight-decay: Weight decay applied separately from the gradient transformation of an optimizer. |  |
 | second moment | 이차 모멘트 | proposed | second-moment: The expectation or average of the square of a quantity. |  |
 | first moment | 일차 모멘트 | proposed | first-moment: The expectation or average of a quantity. |  |
 | bias correction | 편향 보정 | proposed | bias-correction: An adjustment intended to compensate for systematic bias in an estimate. |  |
-| cross-correlation | 교차 상관 | proposed | cross-correlation: An operation that combines a local input window with a kernel without reversing the kernel. |  |
+| cross-correlation | 교차 상관 | verified_external | cross-correlation: An operation that combines a local input window with a kernel without reversing the kernel. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | kernel size | 커널 크기 | proposed | kernel-size: The spatial dimensions of a convolution or pooling kernel. |  |
 | input channel | 입력 채널 | proposed | input-channel: A channel in the input to an operation or network layer. |  |
 | output channel | 출력 채널 | proposed | output-channel: A channel produced by an operation or network layer. |  |
 | spatial resolution | 공간 해상도 | proposed | spatial-resolution: The number of spatial samples in a representation. |  |
 | local receptive field | 국소 수용 영역 | proposed | local-receptive-field: The local input region influencing a particular network activation. |  |
-| translation invariance | 평행이동 불변성 | proposed | translation-invariance: The property that a representation or prediction remains unchanged when an input is translated. |  |
-| spatial invariance | 공간 불변성 | verified_d2l | spatial-invariance: Insensitivity of a representation or prediction to specified changes in spatial position. | [east-ko-chapter-convolutional-neural-networks-why-conv-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_convolutional-neural-networks/why-conv.md#L14) |
+| translation invariance | 평행이동 불변성 | verified_external | translation-invariance: The property that a representation or prediction remains unchanged when an input is translated. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| spatial invariance | 공간 불변성 | proposed | spatial-invariance: Insensitivity of a representation or prediction to specified changes in spatial position. |  |
 | zero padding | 제로 패딩 | proposed | zero-padding: Padding an input with zeros around its boundary. |  |
 | dilation | 팽창 | proposed | dilation: Spacing inserted between sampled positions of a convolutional kernel. |  |
 | downsampling | 다운샘플링 | proposed | downsampling: Reducing the spatial or temporal resolution of a representation. |  |
-| upsampling | 업샘플링 | verified_d2l | upsampling: Increasing the spatial or temporal resolution of a representation. | [east-ko-chapter-computer-vision-fcn-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/fcn.md#L90) |
+| upsampling | 업샘플링 | proposed | upsampling: Increasing the spatial or temporal resolution of a representation. |  |
 | aliasing | 에일리어싱 | proposed | aliasing: Distortion caused when different signals become indistinguishable after sampling. |  |
 | pooling window | 풀링 윈도 | proposed | pooling-window: The local region over which a pooling operation aggregates values. |  |
 | global pooling | 전역 풀링 | proposed | global-pooling: Pooling over all positions in a spatial or temporal dimension. |  |
 | fully convolutional network | 완전 합성곱 신경망 | proposed | fully-convolutional-network: A network using convolutional operations to produce spatially structured predictions. |  |
-| bilinear interpolation | 쌍선형 보간 | verified_d2l | bilinear-interpolation: Interpolation that combines nearby grid values linearly along two axes. | [east-ko-chapter-computer-vision-fcn-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/fcn.md#L91) |
+| bilinear interpolation | 양선형 보간 | verified_external | bilinear-interpolation: Interpolation that combines nearby grid values linearly along two axes. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | nearest-neighbor interpolation | 최근접 이웃 보간 | proposed | nearest-neighbor-interpolation: Interpolation that uses the value of the nearest sampled point. |  |
 | random horizontal flip | 무작위 수평 뒤집기 | proposed | random-horizontal-flip: An augmentation that reverses an image horizontally with a chosen probability. |  |
 | random resized crop | 무작위 크기 조정 후 자르기 | proposed | random-resized-crop: An augmentation that crops a randomly selected region and resizes it. |  |
@@ -840,11 +840,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | ground truth | 정답 | verified_external | ground-truth: Observed or reference annotations treated as targets for a task. | [east-google-ml-ko-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ko#ground-truth) |
 | ground-truth bounding box | 정답 경계 상자 | proposed | ground-truth-bounding-box: A reference bounding box describing an annotated object. |  |
 | region of interest | 관심 영역 | proposed | region-of-interest: An image region selected for further processing or prediction. |  |
-| region proposal network | 영역 제안 네트워크 | proposed | region-proposal-network: A network that generates candidate regions for object detection. |  |
-| single shot multibox detection | SSD | proposed | single-shot-multibox-detection: An object-detection method predicting classes and boxes across multiple feature-map scales. |  |
+| region proposal network | 영역 제안 신경망 | proposed | region-proposal-network: A network that generates candidate regions for object detection. |  |
+| single shot multibox detection | 단일 샷 다중 박스 검출 | proposed | single-shot-multibox-detection: An object-detection method predicting classes and boxes across multiple feature-map scales. |  |
 | style transfer | 스타일 전이 | proposed | style-transfer: Generating an image that combines the content of one image with the style of another. |  |
-| content loss | 콘텐츠 손실 | verified_d2l | content-loss: A loss measuring differences in content representations between images. | [east-ko-chapter-computer-vision-neural-style-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/neural-style.md#L179) |
-| style loss | 스타일 손실 | verified_d2l | style-loss: A loss measuring differences in style representations between images. | [east-ko-chapter-computer-vision-neural-style-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_computer-vision/neural-style.md#L197) |
+| content loss | 콘텐츠 손실 | proposed | content-loss: A loss measuring differences in content representations between images. |  |
+| style loss | 스타일 손실 | proposed | style-loss: A loss measuring differences in style representations between images. |  |
 | total variation | 총변동 | proposed | total-variation: A measure of variation between neighboring values used to encourage smoothness. |  |
 | perceptual loss | 지각 손실 | proposed | perceptual-loss: A loss comparing learned feature representations rather than only raw pixels. |  |
 | latent diffusion | 잠재 확산 | proposed | latent-diffusion: Generating samples by running a diffusion process in a learned latent space. |  |
@@ -867,21 +867,21 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | subword tokenization | 서브워드 토큰화 | proposed | subword-tokenization: Dividing text into units that can represent words or parts of words. |  |
 | token frequency | 토큰 빈도 | proposed | token-frequency: The number or rate of appearances of a token in a corpus. |  |
 | out-of-vocabulary | 어휘 외 | proposed | out-of-vocabulary: Describing an item absent from a model's fixed vocabulary. |  |
-| unknown token | 알 수 없는 토큰 | proposed | unknown-token: A special token representing an item not present in a vocabulary. |  |
+| unknown token | 미등록 토큰 | proposed | unknown-token: A special token representing an item not present in a vocabulary. |  |
 | beginning-of-sequence token | 시퀀스 시작 토큰 | proposed | beginning-of-sequence-token: A special token indicating the start of a sequence. |  |
 | end-of-sequence token | 시퀀스 종료 토큰 | proposed | end-of-sequence-token: A special token indicating the end of a sequence. |  |
-| embedding layer | 임베딩층 | proposed | embedding-layer: A layer mapping discrete indices to learned vector representations. |  |
+| embedding layer | 임베딩 층 | verified_external | embedding-layer: A layer mapping discrete indices to learned vector representations. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | embedding dimension | 임베딩 차원 | proposed | embedding-dimension: The number of components in each embedding vector. |  |
-| center word | 중심 단어 | verified_d2l | center-word: The word used as the central item in a word-context training example. | [east-ko-chapter-natural-language-processing-pretraining-subword-embedding-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-pretraining/subword-embedding.md#L8) |
+| center word | 중심 단어 | proposed | center-word: The word used as the central item in a word-context training example. |  |
 | context word | 문맥 단어 | proposed | context-word: A word appearing near a selected center word in a corpus. |  |
 | co-occurrence | 동시 출현 | proposed | co-occurrence: The occurrence of two items within a defined context or window. |  |
 | global vectors | GloVe | proposed | global-vectors: A word embedding method trained using global word co-occurrence statistics. |  |
-| subsampling | 서브샘플링 | verified_d2l | subsampling: Selecting a subset of observations according to a sampling rule. | [east-ko-chapter-natural-language-processing-pretraining-word-embedding-dataset-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-pretraining/word-embedding-dataset.md#L54) |
+| subsampling | 서브샘플링 | verified_external | subsampling: Selecting a subset of observations according to a sampling rule. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | word similarity | 단어 유사도 | proposed | word-similarity: A measure of how closely related two words are in meaning or representation. |  |
 | decoder state | 디코더 상태 | proposed | decoder-state: The internal state used by a decoder while producing an output sequence. |  |
 | alignment | 정렬 | proposed | alignment: A relationship linking positions or elements across two sequences. |  |
 | sequence decoding | 시퀀스 디코딩 | proposed | sequence-decoding: The process of selecting an output sequence from a model's predictions. |  |
-| greedy search | 탐욕 탐색 | proposed | greedy-search: A search procedure selecting the locally best choice at each step. |  |
+| greedy search | 탐욕적 탐색 | verified_external | greedy-search: A search procedure selecting the locally best choice at each step. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | length normalization | 길이 정규화 | proposed | length-normalization: Adjusting a sequence score to reduce systematic preference for particular sequence lengths. |  |
 | exposure bias | 노출 편향 | proposed | exposure-bias: A mismatch between sequence-model training with observed context and generation using model-produced context. |  |
 | scheduled sampling | 스케줄 샘플링 | proposed | scheduled-sampling: A training method that varies between observed and model-generated previous tokens. |  |
@@ -894,8 +894,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | textual entailment | 텍스트 함의 | proposed | textual-entailment: A relationship where one text implies that another text is true. |  |
 | premise | 전제 | proposed | premise: A statement given as the basis for assessing another statement in natural language inference. |  |
 | hypothesis | 가설 | verified_external | hypothesis: A statement whose relationship to a premise is assessed in natural language inference. | [east-stanford-ko-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ko/cs-229-supervised-learning.md#L63) |
-| contradiction | 모순 | verified_d2l | contradiction: A relationship in which one statement is incompatible with another. | [east-ko-chapter-natural-language-processing-applications-natural-language-inference-and-dataset-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_natural-language-processing-applications/natural-language-inference-and-dataset.md#L12) |
-| attention weight | 어텐션 가중치 | proposed | attention-weight: A coefficient controlling a value's contribution to an attention output. |  |
+| contradiction | 모순 | proposed | contradiction: A relationship in which one statement is incompatible with another. |  |
+| attention weight | 어텐션 가중치 | verified_external | attention-weight: A coefficient controlling a value's contribution to an attention output. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | softmax temperature | 소프트맥스 온도 | proposed | softmax-temperature: A scale parameter controlling the sharpness of a softmax distribution. |  |
 | attention masking | 어텐션 마스킹 | proposed | attention-masking: Restricting which positions can contribute to attention outputs. |  |
 | causal masking | 인과 마스킹 | proposed | causal-masking: Preventing a sequence position from using information from future positions. |  |
@@ -917,8 +917,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | model distribution | 모델 분포 | proposed | model-distribution: The probability distribution specified by a model. |  |
 | conditional model | 조건부 모델 | proposed | conditional-model: A model that predicts or describes a distribution conditional on given inputs. |  |
 | conditional likelihood | 조건부 가능도 | proposed | conditional-likelihood: The probability or density of an observed outcome conditional on inputs, viewed as a function of parameters. |  |
-| joint probability | 결합 확률 | verified_external | joint-probability: The probability assigned to a combination of events or values. | review-ko-5459d2886c: page |
-| marginal probability | 주변 확률 | verified_d2l | marginal-probability: A probability obtained after summing or integrating over other variables. | [east-ko-chapter-preliminaries-probability-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_preliminaries/probability.md#L214) |
+| joint probability | 결합 확률 | verified_external | joint-probability: The probability assigned to a combination of events or values. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| marginal probability | 주변 확률 | proposed | marginal-probability: A probability obtained after summing or integrating over other variables. |  |
 | conditional expectation | 조건부 기댓값 | proposed | conditional-expectation: The expected value of a random variable given specified information. |  |
 | conditional variance | 조건부 분산 | proposed | conditional-variance: The variance of a random variable given specified information. |  |
 | total expectation | 전체 기댓값 | proposed | total-expectation: The expectation obtained by averaging conditional expectations. |  |
@@ -940,7 +940,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Boltzmann distribution | 볼츠만 분포 | proposed | boltzmann-distribution: A probability distribution assigning probabilities proportional to exponentiated negative energies. |  |
 | energy function | 에너지 함수 | proposed | energy-function: A scalar function assigning an energy to each state or data point. |  |
 | energy-based model | 에너지 기반 모델 | proposed | energy-based-model: A probabilistic model that assigns unnormalized probability through an energy function. |  |
-| partition function | 분배 함수 | verified_external | partition-function: A normalizing constant obtained by summing or integrating unnormalized probabilities. | review-ko-cf9c905de0: page |
+| partition function | 분배 함수 | verified_external | partition-function: A normalizing constant obtained by summing or integrating unnormalized probabilities. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | normalizing constant | 정규화 상수 | proposed | normalizing-constant: A factor that makes a nonnegative function sum or integrate to one. |  |
 | unnormalized density | 정규화되지 않은 밀도 | proposed | unnormalized-density: A nonnegative function proportional to a probability density but not necessarily integrating to one. |  |
 | log density | 로그 밀도 | proposed | log-density: The logarithm of a probability density. |  |
@@ -981,7 +981,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | adversarial objective | 적대적 목적 함수 | proposed | adversarial-objective: An objective defined through competition between model components or opposing distributions. |  |
 | minimax game | 미니맥스 게임 | proposed | minimax-game: An optimization problem in which one player minimizes while another maximizes an objective. |  |
 | Wasserstein GAN | 와서슈타인 GAN | proposed | wasserstein-gan: A generative adversarial framework using a critic related to Wasserstein distance. |  |
-| gradient penalty | 기울기 패널티 | proposed | gradient-penalty: A loss term penalizing selected properties of a model's gradient. |  |
+| gradient penalty | 그레이디언트 페널티 | proposed | gradient-penalty: A loss term penalizing selected properties of a model's gradient. |  |
 | spectral normalization | 스펙트럼 정규화 | proposed | spectral-normalization: A normalization method controlling a weight matrix's spectral norm. |  |
 | pixel-space | 픽셀 공간 | proposed | pixel-space: The representation domain consisting of image pixel values. |  |
 | critical point | 임계점 | proposed | critical-point: A point at which a derivative is zero or otherwise fails to define a regular direction. |  |
@@ -990,7 +990,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | strict convexity | 엄격한 볼록성 | proposed | strict-convexity: A form of convexity with a strict inequality between distinct points. |  |
 | smoothness | 매끄러움 | proposed | smoothness: A bound or regularity condition on how a function or its derivatives change. |  |
 | convex objective | 볼록 목적 함수 | proposed | convex-objective: An optimization objective that is a convex function. |  |
-| constrained optimization | 제약 최적화 | proposed | constrained-optimization: Optimization subject to conditions on feasible solutions. |  |
+| constrained optimization | 제약 조건부 최적화 | verified_external | constrained-optimization: Optimization subject to conditions on feasible solutions. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | first-order optimality | 일차 최적성 | proposed | first-order-optimality: A condition characterizing a candidate optimum using first-order information. |  |
 | second-order optimality | 이차 최적성 | proposed | second-order-optimality: A condition characterizing a candidate optimum using curvature information. |  |
 | sufficient condition | 충분조건 | proposed | sufficient-condition: A condition that guarantees a stated result or property. |  |
@@ -1001,30 +1001,30 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | strong duality | 강한 쌍대성 | proposed | strong-duality: Equality of the optimal primal and dual objective values. |  |
 | weak duality | 약한 쌍대성 | proposed | weak-duality: A bound relating feasible primal and dual objective values. |  |
 | complementary slackness | 상보적 느슨함 | proposed | complementary-slackness: A condition connecting constraint slack with its associated dual multiplier. |  |
-| subgradient method | 부분기울기법 | proposed | subgradient-method: An optimization method that updates using subgradients. |  |
+| subgradient method | 부분 그레이디언트법 | proposed | subgradient-method: An optimization method that updates using subgradients. |  |
 | projection operator | 사영 연산자 | proposed | projection-operator: An operator mapping a point to a closest point in a specified set under a chosen distance. |  |
 | projected gradient descent | 사영 경사 하강법 | proposed | projected-gradient-descent: Gradient descent with each iterate projected back into a feasible set. |  |
 | backtracking line search | 역추적 선 탐색 | proposed | backtracking-line-search: A line search that repeatedly reduces a trial step until a condition is met. |  |
 | descent direction | 하강 방향 | proposed | descent-direction: A direction along which an objective decreases for sufficiently small steps. |  |
 | descent lemma | 하강 보조정리 | proposed | descent-lemma: A bound on a smooth function's change using its gradient and a quadratic term. |  |
 | Newton step | 뉴턴 스텝 | proposed | newton-step: An update computed from gradient and curvature information in Newton's method. |  |
-| conjugate gradient | 켤레기울기법 | proposed | conjugate-gradient: An iterative method for solving suitable linear systems or optimization problems using conjugate directions. |  |
+| conjugate gradient | 켤레 경사법 | proposed | conjugate-gradient: An iterative method for solving suitable linear systems or optimization problems using conjugate directions. |  |
 | curvature | 곡률 | proposed | curvature: A description of how the slope or gradient of a function changes. |  |
 | Hessian eigenvalue | 헤시안 고윳값 | proposed | hessian-eigenvalue: An eigenvalue of a Hessian matrix describing curvature along an associated direction. |  |
 | ill-conditioning | 악조건성 | proposed | ill-conditioning: A condition in which a problem or objective is sensitive to perturbations or has widely differing scales. |  |
-| preconditioning | 선조건화 | proposed | preconditioning: Transforming an optimization or linear-system problem to improve its conditioning. |  |
+| preconditioning | 선조건화 | verified_external | preconditioning: Transforming an optimization or linear-system problem to improve its conditioning. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
 | second moment estimate | 이차 모멘트 추정 | proposed | second-moment-estimate: An estimate of the expected squared value of a quantity. |  |
 | exponential averaging | 지수 평균 | proposed | exponential-averaging: Averaging with weights that decrease exponentially for older observations. |  |
 | momentum buffer | 모멘텀 버퍼 | proposed | momentum-buffer: A stored quantity accumulating past gradients or updates for momentum optimization. |  |
 | Nesterov momentum | 네스테로프 모멘텀 | proposed | nesterov-momentum: A momentum method that evaluates or adjusts a gradient using a look-ahead point. |  |
-| stochastic gradient | 확률적 기울기 | proposed | stochastic-gradient: A random estimate of an objective's gradient. |  |
+| stochastic gradient | 확률적 그레이디언트 | proposed | stochastic-gradient: A random estimate of an objective's gradient. |  |
 | minibatch gradient descent | 미니배치 경사 하강법 | proposed | minibatch-gradient-descent: Gradient descent using a batch of examples to estimate each update. |  |
-| gradient variance | 기울기 분산 | proposed | gradient-variance: The variance of a stochastic gradient estimator. |  |
+| gradient variance | 그레이디언트 분산 | proposed | gradient-variance: The variance of a stochastic gradient estimator. |  |
 | convergence guarantee | 수렴 보장 | proposed | convergence-guarantee: A mathematical result specifying conditions under which an algorithm approaches a target. |  |
 | optimization landscape | 최적화 지형 | proposed | optimization-landscape: The objective viewed as a function of model parameters. |  |
-| gradient flow | 기울기 흐름 | proposed | gradient-flow: A continuous-time dynamical system that moves along the negative gradient of an objective. |  |
+| gradient flow | 그레이디언트 흐름 | proposed | gradient-flow: A continuous-time dynamical system that moves along the negative gradient of an objective. |  |
 | implicit regularization | 암묵적 정칙화 | proposed | implicit-regularization: A preference for certain solutions arising from the learning algorithm rather than an explicit penalty. |  |
-| Lipschitz gradient | 립시츠 기울기 | proposed | lipschitz-gradient: A gradient whose change is bounded by a constant times the change in its input. |  |
+| Lipschitz gradient | 립시츠 그레이디언트 | proposed | lipschitz-gradient: A gradient whose change is bounded by a constant times the change in its input. |  |
 | minibatch noise | 미니배치 잡음 | proposed | minibatch-noise: Random variation in an update caused by using a finite minibatch. |  |
 | learning dynamics | 학습 동역학 | proposed | learning-dynamics: The evolution of a learning system's parameters or predictions over training. |  |
 | optimization trajectory | 최적화 궤적 | proposed | optimization-trajectory: The sequence or path of parameter values generated by an optimization method. |  |
@@ -1114,7 +1114,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | InfoNCE | InfoNCE | proposed | infonce: A contrastive objective using one positive example and sampled alternatives. |  |
 | negative pair | 음성 쌍 | proposed | negative-pair: A pair of examples treated as dissimilar or unmatched in a contrastive objective. |  |
 | positive pair | 양성 쌍 | proposed | positive-pair: A pair of examples treated as related or matched in a contrastive objective. |  |
-| natural parameter | 자연 파라미터 | proposed | natural-parameter: A parameter multiplying sufficient statistics in an exponential-family representation. |  |
+| natural parameter | 자연 매개변수 | proposed | natural-parameter: A parameter multiplying sufficient statistics in an exponential-family representation. |  |
 | free energy | 자유 에너지 | proposed | free-energy: A quantity combining energy and entropy or a related log-normalization objective. |  |
 | importance sampling | 중요도 샘플링 | proposed | importance-sampling: Estimating a target expectation using samples from another distribution with corrective weights. |  |
 | detailed balance | 세부 균형 | proposed | detailed-balance: A condition equating probability flow between each pair of states in opposite directions. |  |
@@ -1143,7 +1143,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | QK circuit | QK 회로 | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
 | OV circuit | OV 회로 | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
 | feedforward block | 피드포워드 블록 | proposed | feedforward-block: A network component applying feedforward transformations within a larger model. |  |
-| RMSNorm | RMSNorm | proposed | rmsnorm: A normalization layer that rescales activations using their root mean square. |  |
+| RMSNorm | RMSNorm | invariant | rmsnorm: A normalization layer that rescales activations using their root mean square. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
 | ALiBi | ALiBi | proposed | alibi: A positional attention method using distance-dependent linear biases. |  |
 | sparse attention | 희소 어텐션 | proposed | sparse-attention: Attention in which only a subset of query-key pairs is computed or used. |  |
 | linear attention | 선형 어텐션 | proposed | linear-attention: An attention formulation designed to reduce scaling cost by changing the computation's factorization. |  |
@@ -1161,11 +1161,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | shared expert | 공유 전문가 | proposed | shared-expert: An expert component used across inputs or routes in a mixture-of-experts system. |  |
 | compute budget | 연산 예산 | proposed | compute-budget: The computational resources allocated to a training or inference task. |  |
 | training compute | 훈련 연산량 | proposed | training-compute: The amount of computation used to train a model. |  |
-| active parameters | 활성 파라미터 수 | proposed | active-parameters: The parameters used in a given forward computation for an input. |  |
+| active parameters | 활성 매개변수 수 | proposed | active-parameters: The parameters used in a given forward computation for an input. |  |
 | model width | 모델 너비 | proposed | model-width: The size of a model's intermediate representation or number of units in a layer. |  |
 | training tokens | 훈련 토큰 수 | proposed | training-tokens: Tokens processed as part of model training. |  |
 | inference cost | 추론 비용 | proposed | inference-cost: The computational or resource cost of producing model predictions. |  |
-| kernel launch | 커널 실행 시작 | proposed | kernel-launch: Starting an operation or kernel for execution on a device. |  |
+| kernel launch | 커널 실행 | verified_external | kernel-launch: Starting an operation or kernel for execution on a device. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
 | launch overhead | 실행 시작 오버헤드 | proposed | launch-overhead: Time or resources spent initiating a computational operation. |  |
 | half precision | 반정밀도 | proposed | half-precision: A floating-point format using fewer bits than single precision, commonly 16 bits. |  |
 | single precision | 단정밀도 | proposed | single-precision: A floating-point format commonly represented using 32 bits. |  |
@@ -1181,44 +1181,44 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Reflow | Reflow | proposed | reflow: A procedure that uses generated trajectories to construct straighter generative paths. |  |
 | consistency training | 일관성 훈련 | proposed | consistency-training: Training a model to produce consistent outputs at related points along a trajectory. |  |
 | reference velocity | 참조 속도 | proposed | reference-velocity: A target velocity used to train or compare a learned flow model. |  |
-| stop-gradient | 기울기 중지 | proposed | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. |  |
+| stop-gradient | 그레이디언트 중지 | proposed | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. |  |
 | prior term | 사전 항 | proposed | prior-term: The term of a diffusion likelihood bound comparing the forward chain endpoint with the prior. |  |
 | denoising term | 잡음 제거 항 | proposed | denoising-term: A term of a diffusion likelihood bound comparing learned reverse steps with forward posteriors. |  |
 | reconstruction term | 재구성 항 | proposed | reconstruction-term: A term of a diffusion likelihood bound measuring reconstruction of the data from a latent state. |  |
 | Mamba | Mamba | proposed | mamba: A sequence architecture using input-dependent selective state space dynamics. |  |
 | critic | 크리틱 | proposed | critic-generative: A learned function that scores real and generated samples in an adversarial objective. |  |
-| model | 모델 | verified_d2l | model: A mathematical or computational representation used to describe data or make predictions. | [east-ko-chapter-linear-networks-linear-regression-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_linear-networks/linear-regression.md#L16) |
-| training | 훈련 | verified_d2l | training: The process of fitting a model using data and a learning objective. | [east-ko-chapter-multilayer-perceptrons-dropout-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_multilayer-perceptrons/dropout.md#L14) |
-| activation | 활성화 | verified_external | activation: The output of a neural network unit or activation function for a given input. | review-ko-ed7b8e9444: page |
-| mask | 마스크 | verified_d2l | mask: A pattern of values specifying which entries are retained or suppressed in a computation. | [east-ko-chapter-multilayer-perceptrons-dropout-md](https://github.com/d2l-ai/d2l-ko/blob/9857ea9899409b1e17003dcce7859d60aa892559/chapter_multilayer-perceptrons/dropout.md#L57) |
+| model | 모델 | proposed | model: A mathematical or computational representation used to describe data or make predictions. |  |
+| training | 훈련 | proposed | training: The process of fitting a model using data and a learning objective. |  |
+| activation | 활성화값 | verified_external | activation: The output of a neural network unit or activation function for a given input. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| mask | 마스크 | proposed | mask: A pattern of values specifying which entries are retained or suppressed in a computation. |  |
 | sample | 샘플 | proposed | sample: One draw from a probability distribution: a data example drawn from the data distribution, or an output drawn from a generative model. (A set of observations is a statistical sample; see random-sample.) |  |
 | loss | 손실 | proposed | loss: The value of the loss function for a prediction, an example or a minibatch; the quantity training minimizes. |  |
 | score | 점수 | proposed | score: A scalar that rates a candidate (a token, a key, an item, an output), as in an attention, ranking or evaluation score; not the score function of a density. |  |
 | batch | 배치 | proposed | batch: A set of examples processed together in one forward/backward pass (the full dataset in batch gradient descent, or a minibatch). |  |
 | advantage | 어드밴티지 | proposed | advantage: In reinforcement learning, how much better an action is than the policy's average action in a state: A(s, a) = Q(s, a) - V(s). |  |
 | cost | 비용 | proposed | cost: The resources an operation consumes: time, memory, energy or money (computational cost). |  |
-| input |  | unresolved | input: The data or values fed into a model, layer or operation. |  |
-| output |  | unresolved | output: The values a model, layer or operation produces. |  |
-| parameter |  | unresolved | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. |  |
-| window |  | unresolved | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
-| patch |  | unresolved | patch: A small rectangular region of an input image or feature map. |  |
-| edge |  | unresolved | edge: A boundary in an image where intensity changes sharply. |  |
-| stack |  | unresolved | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
-| framework |  | unresolved | framework: A software library for building and training models, such as PyTorch or JAX. |  |
-| code |  | unresolved | program-code: Program text written in a programming language. |  |
-| dense layer |  | unresolved | dense-layer: A layer in which every output depends on every input through a learned weight. |  |
-| vertical |  | unresolved | vertical: Running from top to bottom, as a vertical edge or axis. |  |
-| notebook |  | unresolved | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
-| image |  | unresolved | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
-| locality |  | unresolved | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
-| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
-| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
-| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
-| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
-| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
-| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
-| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
-| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
-| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
-| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
-| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |
+| input | 입력 | verified_d2l | input: The data or values fed into a model, layer or operation. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/linear-regression-scratch.html) |
+| output | 출력 | verified_d2l | output: The values a model, layer or operation produces. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/linear-regression-scratch.html) |
+| parameter | 매개변수 | verified_external | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| window | 윈도 | verified_external | window: A region of fixed shape that slides over an input, or the span of context a model sees. | [nikl-kornorms-2026](https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=337278&pageIndex=1) |
+| patch | 패치 | verified_external | patch: A small rectangular region of an input image or feature map. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| edge | 에지 | verified_external | edge: A boundary in an image where intensity changes sharply. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| stack | 스택 | verified_d2l | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-computation/model-construction.html) |
+| framework | 프레임워크 | verified_d2l | framework: A software library for building and training models, such as PyTorch or JAX. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_how-to-use/how-to-use.html) |
+| code | 프로그램 코드 | verified_d2l | program-code: Program text written in a programming language. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_how-to-use/how-to-use.html) |
+| dense layer | 밀집층 | verified_d2l | dense-layer: A layer in which every output depends on every input through a learned weight. | [d2l-ko-terminology-md](https://github.com/d2l-ai/d2l-ko/blob/master/TERMINOLOGY.md) |
+| vertical | 수직 | verified_external | vertical: Running from top to bottom, as a vertical edge or axis. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| notebook | 주피터 노트북 | verified_d2l | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_how-to-use/how-to-use.html) |
+| image | 이미지 | verified_d2l | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-basics/softmax-regression.html) |
+| locality | 지역성 | verified_external | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. | [tta-ict-dict-2026](https://terms.tta.or.kr/main.do) |
+| entry | 원소 | verified_external | element: A single value at an index of a matrix or tensor. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| edge map | 에지 맵 | verified_external | edge-map: An image whose values indicate the locations or strengths of detected edges. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| flatten | 평탄화 | verified_external | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. | [pytorch-kr-guide-2026](https://github.com/PyTorchKorea/tutorials-kr/blob/master/TRANSLATION_GUIDE.md) |
+| banded matrix | 띠행렬 | verified_external | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |
+| built-in | 내장 | verified_d2l | built-in: Provided by the language or framework as part of its standard implementation. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_deep-learning-computation/model-construction.html) |
+| deep learning | 딥러닝 | verified_d2l | deep-learning: Machine learning with multiple layers of learned representations. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/) |
+| machine learning | 머신러닝 | verified_d2l | machine-learning: The study of algorithms that improve at a task through experience. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/introduction.html) |
+| array | 배열 | verified_d2l | array: An indexed container of values arranged along one or more axes. | [d2l-ko-v05-web-2026-12-01](https://ko.d2l.ai/chapter_crashcourse/index.html) |
+| optimizer | 옵티마이저 | verified_external | optimizer: An algorithm that updates model parameters to optimize an objective. | [hf-transformers-ko-2026](https://huggingface.co/docs/transformers/ko/glossary) |
+| post-training | 사후 학습 | verified_external | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. | [d2l-ko-style-ruling-2026-12-01](https://ko.d2l.ai/) |
+| standard normal distribution | 표준 정규 분포 | verified_external | standard-normal-distribution: The normal distribution with mean zero and variance one. | [kms-mathdict-2026](https://www.kms.or.kr/mathdict/list.html) |

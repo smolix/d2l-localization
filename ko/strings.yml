@@ -1,0 +1,234 @@
+# UI strings and settings for 한국어 (ko): the D2L_LOCALE_FILE of `l10n build ko`.
+# Matches the exact flat-key schema of `d2l-neu/i18n/en.yml`, `ja/strings.yml`, and `zh/strings.yml`.
+# Validate against d2l-neu via: python3 tools/i18n.py check ko/strings.yml
+
+# ── Language settings (not strings) ─────────────────────────────────────────
+code: "ko"
+lang: "ko"
+dir: "ltr"
+site.hosts: ["ko.d2l.ai"]
+site.languages_url: "https://d2l-data.smola.org/site/languages.json"
+forum.mode: "english"
+forum.category: 5
+forum.url: "https://d2l.discourse.group"
+# HTML fonts: CSS font-family stacks.
+fonts.html.sans: "'Source Sans 3', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+fonts.html.mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace"
+fonts.html.google: ["Noto Sans KR:wght@400;500;700"]
+# PDF fonts (XeLaTeX + xeCJK).
+fonts.pdf.main: "SourceSerif4"
+fonts.pdf.sans: "SourceSans3"
+fonts.pdf.mono: "Inconsolata"
+fonts.pdf.cjk: "Noto Serif CJK KR"
+fonts.pdf.cjk_sans: "Noto Sans CJK KR"
+fonts.pdf.cjk_mono: "Noto Sans Mono CJK KR"
+# Render *…* emphasis as bold across HTML, PDFs, and Beamer (Hangul fonts have no true italic).
+fonts.emphasis: "bold"
+# Keep pdf.lang null so XeLaTeX uses xeCJK spacing/linebreak rules directly without babel conflicts.
+pdf.lang: null
+
+# Explicit Quarto crossref & callout overrides (replaces Quarto ko default "방정식" with "식"):
+quarto.crossref-fig-title: "그림"
+quarto.crossref-tbl-title: "표"
+quarto.crossref-fig-prefix: "그림"
+quarto.crossref-tbl-prefix: "표"
+quarto.crossref-eq-prefix: "식"
+quarto.crossref-apx-prefix: "부록"
+quarto.crossref-thm-title: "정리"
+quarto.crossref-lem-title: "보조정리"
+quarto.crossref-cor-title: "따름정리"
+quarto.crossref-prp-title: "명제"
+quarto.crossref-def-title: "정의"
+quarto.crossref-exm-title: "예제"
+quarto.crossref-exr-title: "연습 문제"
+quarto.environment-proof-title: "증명"
+quarto.environment-remark-title: "비고"
+quarto.section-title-references: "참고문헌"
+quarto.toc-title-document: "목차"
+quarto.toc-title-website: "이 페이지 목차"
+quarto.callout-tip-title: "팁"
+quarto.callout-note-title: "참고"
+quarto.callout-warning-title: "경고"
+quarto.callout-important-title: "중요"
+quarto.callout-caution-title: "주의"
+
+# ── Book ─────────────────────────────────────────────────────────────────────
+book.title: "Dive into Deep Learning"
+book.exercises_heading: "연습 문제"
+book.discussions_link: "토론"
+
+# ── Navbar (_quarto.yml) ─────────────────────────────────────────────────────
+nav.slides: "슬라이드"
+nav.courses: "강의"
+nav.github: "GitHub"
+nav.discuss: "토론"
+nav.pdf: "PDF"
+nav.pdf_parts: "분권 (PyTorch)"
+nav.part_basics: "기초편"
+nav.part_advanced: "심화편"
+nav.part_language_models: "언어 모델"
+nav.part_mathematics: "딥러닝을 위한 수학"
+nav.notebooks: "노트북"
+nav.language: "언어"
+
+# ── Right-sidebar Slides block (_d2l-tabs.html) ──────────────────────────────
+toc_slides.label: "슬라이드 · {fw}"
+toc_slides.label_missing: "슬라이드 · {fw} 미제공"
+toc_slides.html: "HTML"
+toc_slides.pdf: "PDF"
+toc_slides.pptx: "PowerPoint"
+toc_slides.latex: "LaTeX"
+toc_slides.open_html: "이 절의 {fw} 슬라이드 열기"
+toc_slides.open_pdf: "{fw} 슬라이드를 PDF (Beamer)로 열기"
+toc_slides.open_pptx: "편집 가능한 {fw} PowerPoint 슬라이드 다운로드"
+toc_slides.open_latex: "{fw} 슬라이드의 Beamer LaTeX 소스 다운로드 (ZIP)"
+toc_slides.export_missing: "이 슬라이드에서는 해당 형식을 아직 제공하지 않습니다"
+toc_slides.deck_missing: "{fw} 슬라이드가 없습니다. 제공 프레임워크: {list}"
+toc_slides.none: "이 절에는 슬라이드가 없습니다"
+
+# ── Share buttons (_d2l-tabs.html) ───────────────────────────────────────────
+share.label: "공유"
+share.x: "X (Twitter)에 공유"
+share.facebook: "Facebook에 공유"
+share.threads: "Threads에 공유"
+share.linkedin: "LinkedIn에 공유"
+
+# ── Run-notebook block (_d2l-notebooks.html) ─────────────────────────────────
+notebook.label: "노트북 실행 · {fw}"
+notebook.colab: "Colab"
+notebook.kaggle: "Kaggle"
+notebook.download: "다운로드"
+notebook.unavailable: "노트북 사용 불가"
+notebook.unavailable_title: "이 페이지에는 호스팅된 노트북이 없습니다"
+notebook.open_colab: "Colab에서 {fw} 노트북 열기"
+notebook.open_kaggle: "Kaggle로 {fw} 노트북 가져오기"
+notebook.kaggle_missing: "이 노트북은 Kaggle 가져오기를 지원하지 않습니다"
+notebook.open_download: "{fw} 노트북 다운로드"
+
+# ── Mobile navigation drawer (_d2l-mobilenav.html) ───────────────────────────
+mobilenav.open: "메뉴 열기"
+mobilenav.home: "홈"
+mobilenav.home_alt: "Dive into Deep Learning — 홈"
+mobilenav.close: "닫기"
+mobilenav.contents: "목차"
+mobilenav.menu: "메뉴"
+
+# ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
+languages.current: "현재 언어"
+notfound.title: "페이지를 찾을 수 없습니다"
+notfound.text: "현재 판본의 책에 해당 페이지가 존재하지 않습니다. 홈으로 이동합니다."
+notfound.link: "홈으로 돌아가기"
+
+# ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
+deck.home_title: "Dive into Deep Learning — 책 홈"
+deck.book_chapter: "본문 해당 절"
+deck.fullscreen: "전체 화면"
+deck.fullscreen_title: "전체 화면 전환 (단축키: F)"
+deck.fullscreen_aria: "전체 화면 전환"
+deck.fullscreen_exit_title: "전체 화면 종료 (Esc)"
+deck.fullscreen_mobile_title: "모바일 / iPad / 프로젝터 전체 화면 전환 (단축키: F)"
+deck.fullscreen_mobile_aria: "전체 화면 전환"
+deck.presenter_title: "새 창에서 발표자 보기 열기 (단축키: S)"
+deck.presenter_aria: "발표자 보기"
+slides.code_label: "코드"
+slides.output_label: "출력"
+slides.cover: "{book}  ·  {sec}"
+slides.footer: "{sec} {title}  ·  {host}"
+slides.beamer_readme: |2
+  {title} ({sec}), {book}, https://{host}
+  이 슬라이드의 Beamer LaTeX 소스입니다. XeLaTeX (TeX Live 2022 이상)으로 컴파일하십시오:
+
+      xelatex {stem}.tex
+
+  포함 파일: {stem}.tex (슬라이드 본문), d2l-beamer.tex (D2L 테마), sizes.tex
+  (슬라이드 넘침을 방지하기 위한 프레임별 글꼴 크기 설정), figures/, d2l-logo.png.
+  글꼴 안내: 시스템에 Source Sans 3, Inconsolata, Noto Sans CJK KR이 설치되어 있으면 우선 사용하며,
+  없으면 TeX Live 기본 글꼴로 자동 대체됩니다.
+  개별 슬라이드 프레임을 자신의 Beamer 발표 자료에 복사할 때는 프리앰블의 \input{d2l-beamer}도
+  함께 복사해 주십시오 (\dtlstart 와 \dtlend 는 글꼴 크기 조절만 담당합니다).
+
+# ── Slides landing page (tools/build_slides_index.py) ────────────────────────
+slides_index.title: "슬라이드"
+slides_index.page_title: "슬라이드 – {book}"
+slides_index.lead: "강의 및 자율 학습에 바로 활용할 수 있는 절별 슬라이드 자료(총 {n}개 세트)입니다. 모든 슬라이드는 선택한 프레임워크의 실행 코드와 출력을 브라우저에서 바로 보여주며, PDF, 편집 가능한 PowerPoint, 또는 자유롭게 수정할 수 있는 Beamer LaTeX 소스로도 내려받을 수 있습니다."
+slides_index.framework: "딥러닝 프레임워크"
+slides_index.parts: "부별 목차"
+slides_index.chapter_overview: "장 개요"
+slides_index.read_chapter: "이 장 본문 읽기"
+slides_index.read_section: "이 절 본문 읽기"
+slides_index.pdf: "PDF"
+slides_index.pptx: "PPTX"
+slides_index.latex: "LaTeX"
+slides_index.pdf_title: "이 슬라이드를 PDF로 열기"
+slides_index.pptx_title: "편집 가능한 PowerPoint 슬라이드 다운로드"
+slides_index.latex_title: "이 슬라이드의 Beamer LaTeX 소스 다운로드 (ZIP)"
+slides_index.chapter: "{n}장"
+slides_index.chapters: "{first}&ndash;{last}장"
+slides_index.decks.one: "슬라이드 {n}개"
+slides_index.decks.other: "슬라이드 {n}개"
+slides_index.all_frameworks: "4개 프레임워크 모두 지원"
+slides_index.only: "{list} 전용"
+slides_index.list_and: "{head} 및 {last}"
+slides_index.list_sep: ", "
+slides_index.part_fallback: "이 부에는 아직 {fw} 슬라이드가 없어 {first} 슬라이드로 표시합니다."
+
+# ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
+pdf.subtitle: "{fw} 판"
+pdf.blurb: "실행 가능한 코드, 수학적 유도와 커뮤니티 토론이 어우러진 대화형 딥러닝 교과서."
+pdf.references: "참고문헌"
+pdf.chapter: "장"
+pdf.section: "§"
+pdf.online_appendix: "온라인 부록 ‘{title}’"
+pdf.version: "{book} ({date} 판)."
+
+# ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
+notebooks.readme: |2
+  # {book} — {fw} 노트북
+
+  이 압축 파일에는 미리 실행된 출력 결과와 그림, 해당 `d2l` 보조 라이브러리 소스,
+  버전이 고정된 환경 잠금 파일이 포함된 {fw} 주피터 노트북이 수록되어 있습니다.
+
+  최신 소스는 <https://github.com/smolix/d2l-neu> 에서 관리됩니다.
+
+  ## CPU 환경 설정 (처음 시작할 때 권장)
+
+  [uv](https://docs.astral.sh/uv/getting-started/installation/)를 설치한 뒤 아래 명령을 실행하십시오:
+
+      uv venv --python 3.12
+      uv pip sync pylock.cpu.toml
+      uv run --no-sync jupyter lab
+
+  {cpu_note}## NVIDIA GPU 환경 설정
+
+  호환되는 NVIDIA 드라이버가 설치된 Linux/x86-64 환경에서는 CPU 잠금 파일 대신 GPU 잠금 파일을 사용할 수 있습니다:
+
+      uv pip sync pylock.gpu.toml
+      uv run --no-sync jupyter lab
+
+  프레임워크마다 고유한 GPU 잠금 파일을 사용하므로 실행 전에 `nvidia-smi`가 정상 동작하는지 확인하십시오.
+  각 노트북은 다음과 같이 해당 백엔드를 임포트합니다:
+
+      from d2l import {mod} as d2l
+
+  모든 노트북은 저장된 출력 결과를 오프라인에서 바로 읽을 수 있습니다. 데이터셋이나 사전 학습 가중치를
+  사용하는 노트북을 처음 다시 실행할 때는 필요한 파일을 내려받으며 추가 디스크 공간을 사용합니다.
+notebooks.cpu_note_pytorch: |2+
+  “언어 모델” 부(`chapter_lm-*`)는 PyTorch 외에도 Transformers와 OpenAI 클라이언트를 추가로 사용합니다.
+  별도의 가상 환경(예: `uv venv --python 3.12 .venv-lm` 실행 후
+  `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`)을 만들어 `pylock.lm-cpu.toml`
+  (또는 GPU 환경에서는 `pylock.lm-gpu.toml`)을 설치하십시오.
+
+
+
+
+notebooks.cpu_note_mxnet: |2+
+  Apple Silicon 기반 Mac에서는 `pylock.cpu.toml` 대신 `pylock.cpu-macos.toml`을 사용하십시오.
+
+# ── Localization-side strings (tools/l10n/scope.py & xref.py) ────────────────
+l10n.english_marker: "(영문판)"
+l10n.chapter_not_translated: "이 장은 아직 번역되지 않았습니다. 영문 원문을 참고해 주십시오:"
+l10n.part_not_translated: "이 부는 아직 번역되지 않았습니다. 각 장의 영문 원문을 참고해 주십시오:"
+
+# Section & chapter crossref templates (tools/l10n/xref.py):
+xref.sec: "{n}절"
+xref.ch: "{n}장"
