@@ -461,10 +461,20 @@ through the `DATA_HUB` URLs and for the language menu.
 
 - Every language links to the English forum topics (category 5, English
   Version) **[ruled]**.
-- Exception: Chinese **[ruled]**. Chinese pages link to their own topics in the
-  Chinese Version category (16); where a page has none, `l10n` creates one,
-  following the English convention (one topic per page, first post = the page
-  URL).
+- Exception: Chinese **[ruled 2026-12-02]**. Chinese pages link to the Chinese
+  thread (Chinese Version category 16 and its framework subcategories) where
+  one exists and to the English thread everywhere else. No new topics are
+  created. The mapping is `zh/forum.json` (English topic ID -> Chinese topic ID,
+  with the old path, framework tab, match method and verified title per entry),
+  harvested from the old d2l-en and d2l-zh books by joining (path, framework
+  tab), then by file name for moved pages, and kept only for IDs that occur in
+  d2l-neu. Every entry was checked against the forum (category, and the first
+  post names the same page). Entries that fail go to `zh/forum-review.md`.
+- Mechanism (`tools/l10n/forum.py`, called from `build`): for a language with
+  `forum: own`, every `d2l.discourse.group/t/<id>` or `discuss.d2l.ai/t/<id>`
+  link in the worktree's book pages is rewritten to `<lang>/forum.json`'s
+  entry; unmapped links stay English. The build logs the swapped and kept
+  counts. Another `own` language needs only its own table.
 
 ## 10. Checks
 

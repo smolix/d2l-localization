@@ -27,7 +27,7 @@ from pathlib import Path
 
 import yaml
 
-from . import config, labels, landing, rtl, scope as scopes, tfile, xref
+from . import config, forum, labels, landing, rtl, scope as scopes, tfile, xref
 from .pseudo import L as PL, R as PR
 from .protect import nbsp
 from .segment import reconstruct
@@ -517,6 +517,9 @@ def build(lang, rev: str | None = None, html_only=False, workdir=None, target=No
     pages = overlay(lang, rev, wt, stale, sc)
     print(f'{len(pages)} translated page(s) overlaid in {wt}')
     fix_tag_tools(wt)
+    fr = forum.apply(lang, wt)
+    if fr:
+        print(f'forum: {fr[0]} link(s) to {lang.code} topics, {fr[1]} kept on the English forum')
     env = build_env(lang, wt)
     xr = setup_xref(lang, wt, env)
     rt = setup_rtl(lang, wt)

@@ -1,0 +1,1020 @@
+{
+ "topics": {
+  "18": {
+   "zh": 2085,
+   "title": "前言",
+   "category": 19,
+   "old_path": "chapter_preface/index.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "20": {
+   "zh": 2086,
+   "title": "前言",
+   "category": 18,
+   "old_path": "chapter_preface/index.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "22": {
+   "zh": 1744,
+   "title": "引言",
+   "category": 16,
+   "old_path": "chapter_introduction/index.md",
+   "framework": null,
+   "how": "path"
+  },
+  "25": {
+   "zh": 2089,
+   "title": "符号",
+   "category": 16,
+   "old_path": "chapter_notation/index.md",
+   "framework": null,
+   "how": "path"
+  },
+  "26": {
+   "zh": 1745,
+   "title": "数据操作",
+   "category": 19,
+   "old_path": "chapter_preliminaries/ndarray.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "27": {
+   "zh": 1747,
+   "title": "数据操作",
+   "category": 18,
+   "old_path": "chapter_preliminaries/ndarray.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "28": {
+   "zh": 1749,
+   "title": "数据预处理",
+   "category": 19,
+   "old_path": "chapter_preliminaries/pandas.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "29": {
+   "zh": 1750,
+   "title": "数据预处理",
+   "category": 18,
+   "old_path": "chapter_preliminaries/pandas.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "30": {
+   "zh": 1752,
+   "title": "线性代数",
+   "category": 19,
+   "old_path": "chapter_preliminaries/linear-algebra.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "31": {
+   "zh": 1751,
+   "title": "线性代数",
+   "category": 18,
+   "old_path": "chapter_preliminaries/linear-algebra.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "32": {
+   "zh": 1755,
+   "title": "微分",
+   "category": 19,
+   "old_path": "chapter_preliminaries/calculus.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "33": {
+   "zh": 1756,
+   "title": "微分",
+   "category": 18,
+   "old_path": "chapter_preliminaries/calculus.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "34": {
+   "zh": 1758,
+   "title": "自动求导",
+   "category": 19,
+   "old_path": "chapter_preliminaries/autograd.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "35": {
+   "zh": 1759,
+   "title": "自动求导",
+   "category": 18,
+   "old_path": "chapter_preliminaries/autograd.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "36": {
+   "zh": 1761,
+   "title": "概率",
+   "category": 19,
+   "old_path": "chapter_preliminaries/probability.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "37": {
+   "zh": 1762,
+   "title": "概率",
+   "category": 18,
+   "old_path": "chapter_preliminaries/probability.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "40": {
+   "zh": 1774,
+   "title": "线性回归",
+   "category": 19,
+   "old_path": "chapter_linear-networks/linear-regression.md",
+   "framework": "mxnet",
+   "how": "basename+framework (page moved: chapter_linear-regression/linear-regression.md)"
+  },
+  "42": {
+   "zh": 1779,
+   "title": "线性回归的从零开始实现",
+   "category": 19,
+   "old_path": "chapter_linear-networks/linear-regression-scratch.md",
+   "framework": "mxnet",
+   "how": "basename+framework (page moved: chapter_linear-regression/linear-regression-scratch.md)"
+  },
+  "43": {
+   "zh": 1778,
+   "title": "线性回归的从零开始实现",
+   "category": 18,
+   "old_path": "chapter_linear-networks/linear-regression-scratch.md",
+   "framework": "pytorch",
+   "how": "basename+framework (page moved: chapter_linear-regression/linear-regression-scratch.md)"
+  },
+  "44": {
+   "zh": 1782,
+   "title": "线性回归的简洁实现",
+   "category": 19,
+   "old_path": "chapter_linear-networks/linear-regression-concise.md",
+   "framework": "mxnet",
+   "how": "basename+framework (page moved: chapter_linear-regression/linear-regression-concise.md)"
+  },
+  "45": {
+   "zh": 1781,
+   "title": "线性回归的简洁实现",
+   "category": 18,
+   "old_path": "chapter_linear-networks/linear-regression-concise.md",
+   "framework": "pytorch",
+   "how": "basename+framework (page moved: chapter_linear-regression/linear-regression-concise.md)"
+  },
+  "46": {
+   "zh": 1785,
+   "title": "Softmax回归",
+   "category": 16,
+   "old_path": "chapter_linear-networks/softmax-regression.md",
+   "framework": null,
+   "how": "basename+framework (page moved: chapter_linear-classification/softmax-regression.md)"
+  },
+  "48": {
+   "zh": 1788,
+   "title": "图像分类数据集",
+   "category": 19,
+   "old_path": "chapter_linear-networks/image-classification-dataset.md",
+   "framework": "mxnet",
+   "how": "basename+framework (page moved: chapter_linear-classification/image-classification-dataset.md)"
+  },
+  "49": {
+   "zh": 1787,
+   "title": "图像分类数据集",
+   "category": 18,
+   "old_path": "chapter_linear-networks/image-classification-dataset.md",
+   "framework": "pytorch",
+   "how": "basename+framework (page moved: chapter_linear-classification/image-classification-dataset.md)"
+  },
+  "52": {
+   "zh": 1794,
+   "title": "Softmax回归的简洁实现",
+   "category": 19,
+   "old_path": "chapter_linear-networks/softmax-regression-concise.md",
+   "framework": "mxnet",
+   "how": "basename+framework (page moved: chapter_linear-classification/softmax-regression-concise.md)"
+  },
+  "53": {
+   "zh": 1793,
+   "title": "Softmax回归的简洁实现",
+   "category": 18,
+   "old_path": "chapter_linear-networks/softmax-regression-concise.md",
+   "framework": "pytorch",
+   "how": "basename+framework (page moved: chapter_linear-classification/softmax-regression-concise.md)"
+  },
+  "64": {
+   "zh": 5767,
+   "title": "从全连接层到卷积",
+   "category": 16,
+   "old_path": "chapter_convolutional-neural-networks/why-conv.md",
+   "framework": null,
+   "how": "path"
+  },
+  "65": {
+   "zh": 1849,
+   "title": "图像卷积",
+   "category": 19,
+   "old_path": "chapter_convolutional-neural-networks/conv-layer.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "66": {
+   "zh": 1848,
+   "title": "图像卷积",
+   "category": 18,
+   "old_path": "chapter_convolutional-neural-networks/conv-layer.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "67": {
+   "zh": 1852,
+   "title": "填充和步幅",
+   "category": 19,
+   "old_path": "chapter_convolutional-neural-networks/padding-and-strides.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "68": {
+   "zh": 1851,
+   "title": "填充和步幅",
+   "category": 18,
+   "old_path": "chapter_convolutional-neural-networks/padding-and-strides.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "69": {
+   "zh": 1855,
+   "title": "多输入多输出通道",
+   "category": 19,
+   "old_path": "chapter_convolutional-neural-networks/channels.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "70": {
+   "zh": 1854,
+   "title": "多输入多输出通道",
+   "category": 18,
+   "old_path": "chapter_convolutional-neural-networks/channels.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "71": {
+   "zh": 1858,
+   "title": "汇聚层",
+   "category": 19,
+   "old_path": "chapter_convolutional-neural-networks/pooling.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "72": {
+   "zh": 1857,
+   "title": "汇聚层",
+   "category": 18,
+   "old_path": "chapter_convolutional-neural-networks/pooling.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "73": {
+   "zh": 1861,
+   "title": "卷积神经网络（LeNet）",
+   "category": 19,
+   "old_path": "chapter_convolutional-neural-networks/lenet.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "74": {
+   "zh": 1860,
+   "title": "卷积神经网络（LeNet）",
+   "category": 18,
+   "old_path": "chapter_convolutional-neural-networks/lenet.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "75": {
+   "zh": 1864,
+   "title": "深度卷积神经网络（AlexNet）",
+   "category": 19,
+   "old_path": "chapter_convolutional-modern/alexnet.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "76": {
+   "zh": 1863,
+   "title": "深度卷积神经网络（AlexNet）",
+   "category": 18,
+   "old_path": "chapter_convolutional-modern/alexnet.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "77": {
+   "zh": 1867,
+   "title": "使用块的网络（VGG）",
+   "category": 19,
+   "old_path": "chapter_convolutional-modern/vgg.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "78": {
+   "zh": 1866,
+   "title": "使用块的网络（VGG）",
+   "category": 18,
+   "old_path": "chapter_convolutional-modern/vgg.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "83": {
+   "zh": 1876,
+   "title": "批量规范化",
+   "category": 19,
+   "old_path": "chapter_convolutional-modern/batch-norm.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "84": {
+   "zh": 1874,
+   "title": "批量规范化",
+   "category": 18,
+   "old_path": "chapter_convolutional-modern/batch-norm.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "85": {
+   "zh": 1879,
+   "title": "残差网络（ResNet）",
+   "category": 19,
+   "old_path": "chapter_convolutional-modern/resnet.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "86": {
+   "zh": 1877,
+   "title": "残差网络（ResNet）",
+   "category": 18,
+   "old_path": "chapter_convolutional-modern/resnet.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "90": {
+   "zh": 1797,
+   "title": "多层感知机",
+   "category": 19,
+   "old_path": "chapter_multilayer-perceptrons/mlp.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "91": {
+   "zh": 1796,
+   "title": "多层感知机",
+   "category": 18,
+   "old_path": "chapter_multilayer-perceptrons/mlp.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "98": {
+   "zh": 1810,
+   "title": "权重衰减",
+   "category": 19,
+   "old_path": "chapter_multilayer-perceptrons/weight-decay.md",
+   "framework": "mxnet",
+   "how": "basename+framework (page moved: chapter_linear-regression/weight-decay.md)"
+  },
+  "99": {
+   "zh": 1808,
+   "title": "权重衰减",
+   "category": 18,
+   "old_path": "chapter_multilayer-perceptrons/weight-decay.md",
+   "framework": "pytorch",
+   "how": "basename+framework (page moved: chapter_linear-regression/weight-decay.md)"
+  },
+  "100": {
+   "zh": 1812,
+   "title": "Dropout",
+   "category": 19,
+   "old_path": "chapter_multilayer-perceptrons/dropout.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "101": {
+   "zh": 1813,
+   "title": "Dropout",
+   "category": 18,
+   "old_path": "chapter_multilayer-perceptrons/dropout.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "102": {
+   "zh": 5769,
+   "title": "前向传播、反向传播和计算图",
+   "category": 16,
+   "old_path": "chapter_multilayer-perceptrons/backprop.md",
+   "framework": null,
+   "how": "path"
+  },
+  "103": {
+   "zh": 1819,
+   "title": "数值稳定性和模型初始化",
+   "category": 19,
+   "old_path": "chapter_multilayer-perceptrons/numerical-stability-and-init.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "104": {
+   "zh": 1818,
+   "title": "数值稳定性和模型初始化",
+   "category": 18,
+   "old_path": "chapter_multilayer-perceptrons/numerical-stability-and-init.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "106": {
+   "zh": 1823,
+   "title": "实战 Kaggle 比赛：预测房价",
+   "category": 19,
+   "old_path": "chapter_multilayer-perceptrons/kaggle-house-price.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "107": {
+   "zh": 1824,
+   "title": "实战 Kaggle 比赛：预测房价",
+   "category": 18,
+   "old_path": "chapter_multilayer-perceptrons/kaggle-house-price.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "113": {
+   "zh": 2090,
+   "title": "序列模型",
+   "category": 19,
+   "old_path": "chapter_recurrent-neural-networks/sequence.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "114": {
+   "zh": 2091,
+   "title": "序列模型",
+   "category": 18,
+   "old_path": "chapter_recurrent-neural-networks/sequence.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "186": {
+   "zh": 2087,
+   "title": "前言",
+   "category": 17,
+   "old_path": "chapter_preface/index.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "187": {
+   "zh": 1746,
+   "title": "数据操作",
+   "category": 17,
+   "old_path": "chapter_preliminaries/ndarray.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "195": {
+   "zh": 1748,
+   "title": "数据预处理",
+   "category": 17,
+   "old_path": "chapter_preliminaries/pandas.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "196": {
+   "zh": 1753,
+   "title": "线性代数",
+   "category": 17,
+   "old_path": "chapter_preliminaries/linear-algebra.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "197": {
+   "zh": 1754,
+   "title": "微分",
+   "category": 17,
+   "old_path": "chapter_preliminaries/calculus.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "198": {
+   "zh": 1760,
+   "title": "概率",
+   "category": 17,
+   "old_path": "chapter_preliminaries/probability.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "200": {
+   "zh": 1757,
+   "title": "自动求导",
+   "category": 17,
+   "old_path": "chapter_preliminaries/autograd.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "201": {
+   "zh": 1777,
+   "title": "线性回归的从零开始实现",
+   "category": 17,
+   "old_path": "chapter_linear-networks/linear-regression-scratch.md",
+   "framework": "tensorflow",
+   "how": "basename+framework (page moved: chapter_linear-regression/linear-regression-scratch.md)"
+  },
+  "204": {
+   "zh": 1780,
+   "title": "线性回归的简洁实现",
+   "category": 17,
+   "old_path": "chapter_linear-networks/linear-regression-concise.md",
+   "framework": "tensorflow",
+   "how": "basename+framework (page moved: chapter_linear-regression/linear-regression-concise.md)"
+  },
+  "224": {
+   "zh": 1786,
+   "title": "图像分类数据集",
+   "category": 17,
+   "old_path": "chapter_linear-networks/image-classification-dataset.md",
+   "framework": "tensorflow",
+   "how": "basename+framework (page moved: chapter_linear-classification/image-classification-dataset.md)"
+  },
+  "226": {
+   "zh": 1795,
+   "title": "多层感知机",
+   "category": 17,
+   "old_path": "chapter_multilayer-perceptrons/mlp.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "235": {
+   "zh": 1817,
+   "title": "数值稳定性和模型初始化",
+   "category": 17,
+   "old_path": "chapter_multilayer-perceptrons/numerical-stability-and-init.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "236": {
+   "zh": 1809,
+   "title": "权重衰减",
+   "category": 17,
+   "old_path": "chapter_multilayer-perceptrons/weight-decay.md",
+   "framework": "tensorflow",
+   "how": "basename+framework (page moved: chapter_linear-regression/weight-decay.md)"
+  },
+  "237": {
+   "zh": 1825,
+   "title": "实战 Kaggle 比赛：预测房价",
+   "category": 17,
+   "old_path": "chapter_multilayer-perceptrons/kaggle-house-price.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "258": {
+   "zh": 1775,
+   "title": "线性回归",
+   "category": 18,
+   "old_path": "chapter_linear-networks/linear-regression.md",
+   "framework": "pytorch",
+   "how": "basename+framework (page moved: chapter_linear-regression/linear-regression.md)"
+  },
+  "259": {
+   "zh": 1776,
+   "title": "线性回归",
+   "category": 17,
+   "old_path": "chapter_linear-networks/linear-regression.md",
+   "framework": "tensorflow",
+   "how": "basename+framework (page moved: chapter_linear-regression/linear-regression.md)"
+  },
+  "260": {
+   "zh": 1792,
+   "title": "Softmax回归的简洁实现",
+   "category": 17,
+   "old_path": "chapter_linear-networks/softmax-regression-concise.md",
+   "framework": "tensorflow",
+   "how": "basename+framework (page moved: chapter_linear-classification/softmax-regression-concise.md)"
+  },
+  "261": {
+   "zh": 1811,
+   "title": "Dropout",
+   "category": 17,
+   "old_path": "chapter_multilayer-perceptrons/dropout.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "271": {
+   "zh": 1847,
+   "title": "图像卷积",
+   "category": 17,
+   "old_path": "chapter_convolutional-neural-networks/conv-layer.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "272": {
+   "zh": 1850,
+   "title": "填充和步幅",
+   "category": 17,
+   "old_path": "chapter_convolutional-neural-networks/padding-and-strides.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "273": {
+   "zh": 1853,
+   "title": "多输入多输出通道",
+   "category": 17,
+   "old_path": "chapter_convolutional-neural-networks/channels.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "274": {
+   "zh": 1856,
+   "title": "汇聚层",
+   "category": 17,
+   "old_path": "chapter_convolutional-neural-networks/pooling.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "275": {
+   "zh": 1859,
+   "title": "卷积神经网络（LeNet）",
+   "category": 17,
+   "old_path": "chapter_convolutional-neural-networks/lenet.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "276": {
+   "zh": 1862,
+   "title": "深度卷积神经网络（AlexNet）",
+   "category": 17,
+   "old_path": "chapter_convolutional-modern/alexnet.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "277": {
+   "zh": 1865,
+   "title": "使用块的网络（VGG）",
+   "category": 17,
+   "old_path": "chapter_convolutional-modern/vgg.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "330": {
+   "zh": 1875,
+   "title": "批量规范化",
+   "category": 17,
+   "old_path": "chapter_convolutional-modern/batch-norm.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "334": {
+   "zh": 2107,
+   "title": "通过时间反向传播",
+   "category": 16,
+   "old_path": "chapter_recurrent-neural-networks/bptt.md",
+   "framework": null,
+   "how": "path"
+  },
+  "336": {
+   "zh": 2102,
+   "title": "循环神经网络的从零开始实现",
+   "category": 19,
+   "old_path": "chapter_recurrent-neural-networks/rnn-scratch.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "338": {
+   "zh": 5768,
+   "title": "束搜索",
+   "category": 16,
+   "old_path": "chapter_recurrent-modern/beam-search.md",
+   "framework": null,
+   "how": "path"
+  },
+  "367": {
+   "zh": 2828,
+   "title": "图像增广",
+   "category": 19,
+   "old_path": "chapter_computer-vision/image-augmentation.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "368": {
+   "zh": 2893,
+   "title": "微调",
+   "category": 19,
+   "old_path": "chapter_computer-vision/fine-tuning.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "369": {
+   "zh": 2943,
+   "title": "目标检测和边界框",
+   "category": 19,
+   "old_path": "chapter_computer-vision/bounding-box.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "370": {
+   "zh": 2945,
+   "title": "锚框",
+   "category": 19,
+   "old_path": "chapter_computer-vision/anchor.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "371": {
+   "zh": 2947,
+   "title": "多尺度目标检测",
+   "category": 19,
+   "old_path": "chapter_computer-vision/multiscale-object-detection.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "372": {
+   "zh": 3203,
+   "title": "目标检测数据集",
+   "category": 19,
+   "old_path": "chapter_computer-vision/object-detection-dataset.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "373": {
+   "zh": 3205,
+   "title": "单发多框检测（SSD）",
+   "category": 19,
+   "old_path": "chapter_computer-vision/ssd.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "375": {
+   "zh": 3296,
+   "title": "语义分割和数据集",
+   "category": 19,
+   "old_path": "chapter_computer-vision/semantic-segmentation-and-dataset.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "376": {
+   "zh": 3301,
+   "title": "转置卷积",
+   "category": 19,
+   "old_path": "chapter_computer-vision/transposed-conv.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "377": {
+   "zh": 3298,
+   "title": "全卷积网络（FCN）",
+   "category": 19,
+   "old_path": "chapter_computer-vision/fcn.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "378": {
+   "zh": 3299,
+   "title": "风格迁移",
+   "category": 19,
+   "old_path": "chapter_computer-vision/neural-style.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "379": {
+   "zh": 2830,
+   "title": "实战 Kaggle 比赛：图像分类 (CIFAR-10)",
+   "category": 19,
+   "old_path": "chapter_computer-vision/kaggle-cifar10.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "380": {
+   "zh": 2832,
+   "title": "实战 Kaggle 比赛：狗的品种识别（ImageNet Dogs）",
+   "category": 19,
+   "old_path": "chapter_computer-vision/kaggle-dog.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "486": {
+   "zh": 2103,
+   "title": "循环神经网络的从零开始实现",
+   "category": 18,
+   "old_path": "chapter_recurrent-neural-networks/rnn-scratch.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "497": {
+   "zh": 3838,
+   "title": "随机梯度下降",
+   "category": 18,
+   "old_path": "chapter_optimization/sgd.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1048": {
+   "zh": 2092,
+   "title": "序列模型",
+   "category": 17,
+   "old_path": "chapter_recurrent-neural-networks/sequence.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "1052": {
+   "zh": 2104,
+   "title": "循环神经网络的从零开始实现",
+   "category": 17,
+   "old_path": "chapter_recurrent-neural-networks/rnn-scratch.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "1057": {
+   "zh": 2768,
+   "title": "长短期记忆网络（LSTM）",
+   "category": 18,
+   "old_path": "chapter_recurrent-modern/lstm.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1062": {
+   "zh": 2782,
+   "title": "序列到序列学习（seq2seq）",
+   "category": 18,
+   "old_path": "chapter_recurrent-modern/seq2seq.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1067": {
+   "zh": 3839,
+   "title": "随机梯度下降",
+   "category": 17,
+   "old_path": "chapter_optimization/sgd.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "1070": {
+   "zh": 4328,
+   "title": "动量法",
+   "category": 18,
+   "old_path": "chapter_optimization/momentum.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1071": {
+   "zh": 4329,
+   "title": "动量法",
+   "category": 17,
+   "old_path": "chapter_optimization/momentum.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "1078": {
+   "zh": 4331,
+   "title": "Adam算法",
+   "category": 18,
+   "old_path": "chapter_optimization/adam.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1079": {
+   "zh": 4332,
+   "title": "Adam算法",
+   "category": 17,
+   "old_path": "chapter_optimization/adam.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "1080": {
+   "zh": 4334,
+   "title": "学习率调度器",
+   "category": 18,
+   "old_path": "chapter_optimization/lr-scheduler.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1081": {
+   "zh": 4335,
+   "title": "学习率调度器",
+   "category": 17,
+   "old_path": "chapter_optimization/lr-scheduler.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  },
+  "1404": {
+   "zh": 2829,
+   "title": "图像增广",
+   "category": 18,
+   "old_path": "chapter_computer-vision/image-augmentation.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1439": {
+   "zh": 2894,
+   "title": "微调",
+   "category": 18,
+   "old_path": "chapter_computer-vision/fine-tuning.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1450": {
+   "zh": 3302,
+   "title": "转置卷积",
+   "category": 18,
+   "old_path": "chapter_computer-vision/transposed-conv.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1476": {
+   "zh": 3300,
+   "title": "风格迁移",
+   "category": 18,
+   "old_path": "chapter_computer-vision/neural-style.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1479": {
+   "zh": 2831,
+   "title": "实战 Kaggle 比赛：图像分类 (CIFAR-10)",
+   "category": 18,
+   "old_path": "chapter_computer-vision/kaggle-cifar10.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1480": {
+   "zh": 3295,
+   "title": "语义分割和数据集",
+   "category": 18,
+   "old_path": "chapter_computer-vision/semantic-segmentation-and-dataset.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1481": {
+   "zh": 2833,
+   "title": "实战 Kaggle 比赛：狗的品种识别（ImageNet Dogs）",
+   "category": 18,
+   "old_path": "chapter_computer-vision/kaggle-dog.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1527": {
+   "zh": 2944,
+   "title": "目标检测和边界框",
+   "category": 18,
+   "old_path": "chapter_computer-vision/bounding-box.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1582": {
+   "zh": 3297,
+   "title": "全卷积网络（FCN）",
+   "category": 18,
+   "old_path": "chapter_computer-vision/fcn.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1603": {
+   "zh": 2946,
+   "title": "锚框",
+   "category": 18,
+   "old_path": "chapter_computer-vision/anchor.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1604": {
+   "zh": 3204,
+   "title": "单发多框检测（SSD）",
+   "category": 18,
+   "old_path": "chapter_computer-vision/ssd.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1607": {
+   "zh": 2948,
+   "title": "多尺度目标检测",
+   "category": 18,
+   "old_path": "chapter_computer-vision/multiscale-object-detection.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1608": {
+   "zh": 3202,
+   "title": "目标检测数据集",
+   "category": 18,
+   "old_path": "chapter_computer-vision/object-detection-dataset.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "8737": {
+   "zh": 1878,
+   "title": "残差网络（ResNet）",
+   "category": 17,
+   "old_path": "chapter_convolutional-modern/resnet.md",
+   "framework": "tensorflow",
+   "how": "path+framework"
+  }
+ }
+}
