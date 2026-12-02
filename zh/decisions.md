@@ -70,6 +70,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - bucket / gradient bucketing → 桶 / 梯度分桶 — Chapter 13; reverse-order DDP gradient buckets.
 - buffer donation → 缓冲区捐赠 — Chapter 13; JAX/XLA in-place state reuse via donate_argnums.
 - caching allocator (GPU memory pool) → 缓存分配器 — framework-level GPU memory pool above CUDA driver
+- calm ice / calm lake → 平静冰面 / 平静冰湖 — unified across Chapter 14 (contrasting with 湿滑冰面)
 - Cauchy–Schwarz inequality → 柯西–施瓦茨不等式 — 内积空间基本不等式
 - channel-first / channel-last (tensor layout) → 通道优先 / 通道在后 — 分别指 `(n, c, h, w)`（NCHW）与 `(n, h, w, c)`（NHWC）图像张量布局
 - Chinchilla scaling law / compute-optimal scaling → 计算最优缩放定律 — 固定算力预算下模型规模与训练词元数的最优分配
@@ -84,6 +85,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - consistency model → 一致性模型 — 将扩散轨迹上任意点直接映射回干净起点的少步生成模型
 - continuous adjoint method → 连续伴随法 — 神经常微分方程反向传播伴随状态法
 - continuous batching → 连续批处理 — 服务系统按迭代步动态插入新请求并移出已完成序列
+- cost-to-go → 未来代价 — optimal control counterpart to reward-to-go (未来回报)
 - Cramér–Rao lower bound / CRLB → 克拉美–罗下界 — 无偏估计量方差下界，保留缩写 CRLB
 - credit assignment (reinforcement learning) → 信用分配 — 严禁误译为“学分分配”
 - critic (actor-critic RL) → 评论员 — 亦称价值评估器
@@ -98,6 +100,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - delayed recall / selective copying / associative recall → 延迟回忆 / 选择性复制 / 联想回忆 — 第 12 章合成记忆压力测试基准名称
 - delta rule → Delta 法则 — 先读后写的在线梯度下降矩阵记忆更新规则
 - DeltaNet / gated DeltaNet → DeltaNet / 门控 DeltaNet — 基于 Delta 纠错法则的线性注意力架构，专名保留英文
+- demonstration → 示教 — imitation learning expert trajectory
 - denoising diffusion implicit model / DDIM → 去噪扩散隐式模型 — 确定性非马尔可夫扩散采样器，保留缩写 DDIM
 - denoising diffusion probabilistic model / DDPM → 去噪扩散概率模型 — 保留缩写 DDPM
 - denoising score matching / DSM → 去噪分数匹配 — 从加噪样本回归分数函数的训练目标
@@ -215,6 +218,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - model family → 模型族 — 通过调节参数所能覆盖的全部映射集合
 - Model FLOPs Utilization / MFU → 模型浮点运算利用率（MFU） — Chapter 13; standard training utilization metric.
 - model predictive control / MPC → 模型预测控制 — 滚动时域在线规划与首步执行控制方法，保留缩写 MPC
+- Monte Carlo → 蒙特卡洛 — unified modern PRC Chinese spelling across Chapter 14
 - **multi-head attention / grouped-query attention (GQA) / multi-query attention (MQA)** → `多头注意力` / `分组查询注意力（GQA）` / `多查询注意力（MQA）`。
 - multi-head latent attention / MLA → 多头潜在注意力 — 低秩联合压缩键值缓存的注意力机制，保留缩写 MLA
 - multi-query attention / MQA → 多查询注意力 — 所有查询头共享单一键值头的注意力变体，保留缩写 MQA
@@ -238,6 +242,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - parallel associative scan / parallel prefix scan → 并行结合扫描 — 利用结合律在 $\mathcal{O}(\log T)$ 并行深度内求线性递推前缀和
 - partition function → 配分函数 — 概率模型归一化常数 $Z(\theta)$
 - patchify → 分块化 — 步幅等于核大小的无重叠切块投影
+- pathwise gradient / reparameterization gradient → 路径梯度 / 重参数化梯度 — continuous-action gradient through a differentiable critic
 - patience (early stopping) → 耐心 — 早停允许验证指标连续无改善的轮数窗口
 - performative prediction → 施为预测 — 模型预测触发动作并反过来改变未来数据分布的现象
 - permutation test → 置换检验 — 基于可交换性重排样本标签的精确非参数假设检验
@@ -281,6 +286,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - **residual stream / QK circuit / OV circuit** → `残差流` / `QK 电路` / `OV 电路`。
 - reverse-time SDE → 逆时随机微分方程 — 依赖边缘分数函数从纯噪声逆向生成样本的随机微分方程
 - reward hacking → 奖励投机 — 策略利用奖励模型漏洞刷高代理分数而偏离真实意图的现象
+- reward-to-go → 未来回报 — discounted return from step t onward
+- Riccati recursion → 里卡蒂递推 — unified across Chapter 14 (replaces untranslated Riccati)
 - ridge point (Roofline) → 屋脊拐点 — 算力屋顶与访存带宽斜线相交的临界算术强度 $I^* = P/\beta$；勿译“岭点”
 - ridge regression → 岭回归 — 统计学中的 $\ell_2$ 范数平方惩罚线性回归
 - ring allreduce → 环形全归约 — Chapter 13; reduce-scatter followed by all-gather.
@@ -322,9 +329,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - structured state space sequence model / S4 → 结构化状态空间序列模型 — 基于 HiPPO 初始化的连续时间线性状态空间层，保留缩写 S4
 - subsampling (frequent words / statistics) → 子采样 — 高频词随机丢弃或统计子样本抽取；与空间“下采样”严格区分
 - support overlap → 支集重叠 — 凡 $p_T(\mathbf{x}) > 0$ 处均有 $p_S(\mathbf{x}) > 0$ 的重要性加权前提条件
+- surrogate loss → 替代损失 — scalar objective whose gradient equals the policy gradient estimator
 - SwiGLU → SwiGLU — 基于 Swish 门控线性单元的前馈网络激活层，专名保留英文
+- tangent kernel / neural tangent kernel → 切线核 / 神经切线核 — state-coupling kernel for function approximation
 - target encoding → 目标编码 — 用各类别训练行目标均值替代类别特征的编码方式
 - target leakage → 目标泄漏 — 仅在被预测事件发生后才可得的特征导致验证分数虚高
+- telescoping sum / telescoping argument → 裂项相消 / 裂项相消论证 — standard Chinese mathematical phrasing (replaces 望远镜抵消)
 - temperature scaling → 温度缩放 — 固定权重、仅在留出验证集上拟合标量温度 $T > 0$ 的事后校准方法
 - temporal-difference learning / TD learning → 时序差分学习 — 结合蒙特卡罗采样与动态规划自举的强化学习方法，保留缩写 TD
 - Thompson sampling → 汤普森采样 — 按参数后验分布采样并执行贪心最优动作的贝叶斯探索策略
@@ -335,6 +345,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - tokenizer → 分词器 — 亦称词元分析器
 - Tools for Deep Learning (book part) → 深度学习工具
 - translation equivariance / translation invariance → 平移等变性 / 平移不变性 — 区分保留位置的等变性与丢弃位置的不变性
+- truncation bootstrap → 截断自举 — bootstrapping value at time-limit truncation
 - trust region policy optimization / TRPO → 信赖域策略优化 — 在 KL 散度信赖域球内单调改进策略的二阶强化学习算法，保留缩写 TRPO
 - trust-region method → 信赖域法 — 在局部二次模型可信球半径内求解子问题的非线性优化方法
 - Tweedie's formula → Tweedie 公式 — 连接高斯加噪边缘分数函数与干净样本后验均值的恒等式
