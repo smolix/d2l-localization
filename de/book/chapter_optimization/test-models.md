@@ -423,7 +423,7 @@ Wenden Sie das Versuchsprotokoll dieses Abschnitts auf drei konkrete Fragen an:
 [Prüfen Sie Ihr Verständnis]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:055c1cea-->
 1. Sind alle Gewichte und Bias-Terme im Ausgabekopf null, sind auch die Logits null ($\mathbf{z} = \mathbf{0}$). Das ergibt exakt die Gleichverteilung $p_i = 1/256$ und einen Anfangsverlust von **$\ln 256 \approx 5.545$ Nat** (schon in Schritt 1 $0.17$ Nat weniger).

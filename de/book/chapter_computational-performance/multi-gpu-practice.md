@@ -65,7 +65,7 @@ Nun definieren wir den datenparallelen Trainingsschritt für $64 \times 64$ Pixe
 `TRAIN_DDP` kapselt `resnet18` in `DDP` und misst die Laufzeit von `train_step` über alle Prozesse hinweg (wahlweise mit `model.no_sync()` und einem Laufzeitprofil der Kernel).
 
 <!--en:45b09c1b-->
-`setup` repliziert das Modell und den Datensatz auf dem Gerätegitter `'data'`. `train_step` führt ein JIT-kompiliertes SGD-Update mit den partitionierten Minibatch-Indizes `idx` aus.
+`setup` repliziert das Modell und den Datensatz auf dem Gerätegitter `'data'`. `train_step` führt ein JIT-kompiliertes SGD-Update mit den partitionierten Minibatchindizes `idx` aus.
 
 <!--en:6b9ff784-->
 ### Prüfung anhand eines Trainingsschritts
@@ -134,7 +134,7 @@ Auf Rechenzentrums-GPUs mit NVLink-Verbindung (450–900 GB/s pro Richtung, :num
 ## Zusammenfassung
 
 <!--en:36948aa3-->
-Bei der Datenparallelität im Produktivbetrieb arbeiten $k$ GPUs entweder mit $k$ unabhängigen, über NCCL synchronisierten Prozessen oder mit einem einzigen, vom Compiler partitionierten Programm. Beide Ansätze fassen Gradienten zu Bündeln von 25–30 MiB zusammen, damit sich die Allreduces mit dem Rückwärtsdurchlauf überlappen. Der Vergleich eines Trainingsschritts mit Referenzrechnungen auf einer GPU zeigt, ob die Batchnormalisierung lokale Statistiken der jeweiligen Teilmenge verwendet oder mit zusätzlichen kollektiven Operationen globale Statistiken berechnet. Unsere vier RTX 4090 kommunizieren bei einer Busbandbreite von 2.4 GB/s über den Host-Speicher. Bei schwacher Skalierung erreichen sie $3.1\text{--}3.3\times$ so viel Durchsatz wie eine GPU. Die Laufzeitprofile zeigen, dass die NCCL-Kernel beim Datentransfer über den Host mit den Rechenkerneln um SMs konkurrieren. Dadurch geht der größte Teil der Zeit wieder verloren, die die Überlappung von Kommunikation und Rückwärtsdurchlauf einspart.
+Bei der Datenparallelität im Produktivbetrieb arbeiten $k$ GPUs entweder mit $k$ unabhängigen, über NCCL synchronisierten Prozessen oder mit einem einzigen, vom Compiler partitionierten Programm. Beide Ansätze fassen Gradienten zu Bündeln von 25 bis 30 MiB zusammen, damit sich die Allreduces mit dem Rückwärtsdurchlauf überlappen. Der Vergleich eines Trainingsschritts mit Referenzrechnungen auf einer GPU zeigt, ob die Batchnormalisierung lokale Statistiken der jeweiligen Teilmenge verwendet oder mit zusätzlichen kollektiven Operationen globale Statistiken berechnet. Unsere vier RTX 4090 kommunizieren bei einer Busbandbreite von 2.4 GB/s über den Host-Speicher. Bei schwacher Skalierung erreichen sie $3.1\text{--}3.3\times$ so viel Durchsatz wie eine GPU. Die Laufzeitprofile zeigen, dass die NCCL-Kernel beim Datentransfer über den Host mit den Rechenkerneln um SMs konkurrieren. Dadurch geht der größte Teil der Zeit wieder verloren, die die Überlappung von Kommunikation und Rückwärtsdurchlauf einspart.
 
 <!--en:2294243a-->
 ## Übungen
@@ -142,7 +142,7 @@ Bei der Datenparallelität im Produktivbetrieb arbeiten $k$ GPUs entweder mit $k
 <!--en:7e19e56e-->
 1. [code] **Aufteilung der Daten.** In `TRAIN_DDP` entnimmt der Prozess mit Rang $r$ einer gemeinsamen Zufallspermutation den Slice ab Position $(sk + r)b$ für Schritt $s$.
     1. Entfernen Sie `rank` aus der Berechnung des Startindex, sodass alle Prozesse dieselben $b$ Beispiele verwenden. Sagen Sie voraus, wie sich `step_time` bei $k = 2$ und der gemittelte Gradient verhalten. Überprüfen Sie Ihre Vorhersage, indem Sie auf jedem Rang eine Prüfsumme des Minibatchs ausgeben.
-    1. Stellen Sie den ursprünglichen Startindex wieder her, aber geben Sie jedem Rang einen anderen Zufallsstartwert. Welche Eigenschaft der Minibatch-Aufteilung geht verloren?
+    1. Stellen Sie den ursprünglichen Startindex wieder her, aber geben Sie jedem Rang einen anderen Zufallsstartwert. Welche Eigenschaft der Minibatchaufteilung geht verloren?
     1. Schlagen Sie eine einfache Laufzeitprüfung vor, die bereits im ersten Schritt identische Teilmengen auf verschiedenen Rängen erkennt.
 
 <!--en:3de9337c-->
@@ -288,7 +288,7 @@ Bei der Initialisierung verteilt DDP die Anfangswerte der Parameter und Puffer v
 [Partitionierung auf dem Gerätegitter]{.kicker}
 
 <!--en:966ce62e-->
-In JAX genügt ein `train_step` wie für eine einzelne GPU. Das Modell wird repliziert (`P()`), die Minibatch-Indizes werden partitioniert (`P('data')`). Das Gerätegitter verwendet den Modus `Auto`:
+In JAX genügt ein `train_step` wie für eine einzelne GPU. Das Modell wird repliziert (`P()`), die Minibatchindizes werden partitioniert (`P('data')`). Das Gerätegitter verwendet den Modus `Auto`:
 
 <!--en:ae45aa85-->
 `model` ist repliziert (`P()`), `idx` hingegen partitioniert (`P('data')`). Die Ableitung des über `'data'` gemittelten Verlusts erfordert automatisch ein Allreduce über `'data'`, damit die aktualisierten Parameter auf allen Geräten übereinstimmen.
@@ -315,7 +315,7 @@ In JAX genügt ein `train_step` wie für eine einzelne GPU. Das Modell wird repl
 - **Viele kleine Bündel ($c \gg 1$) oder 1 großes Bündel ($c = 1$):** Bei kleinen Bündeln fällt die Latenz Dutzende Male an, insgesamt $c\alpha$. Ein einziges großes Bündel muss auf das Ende des Rückwärtsdurchlaufs warten.
 
 <!--en:1253f937-->
-- **Günstige Bündelgröße von 25–30 MiB:** Bei idealer Überlappung (schnelle Verbindungen, keine Konkurrenz um SMs) überdeckt die Backpropagation alle Bündel bis auf das letzte mit der Größe $S_{\textrm{last}}$.
+- **Günstige Bündelgröße von 25 bis 30 MiB:** Bei idealer Überlappung (schnelle Verbindungen, keine Konkurrenz um SMs) überdeckt die Backpropagation alle Bündel bis auf das letzte mit der Größe $S_{\textrm{last}}$.
 
 <!--en:0ca0117e-->
 ::: {.slide title="Bündelung in umgekehrter Reihenfolge in PyTorch DDP (1 und 25 MiB)" only="pytorch"}

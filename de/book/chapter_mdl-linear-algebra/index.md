@@ -59,7 +59,7 @@ Lineare Algebra: Geometrie, Spektren und Strukturen mit niedrigem Rang<br>**Proj
 - **2. Spektralsatz ($\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$):** Jede reelle symmetrische Matrix hat reelle Eigenwerte und eine Orthonormalbasis aus Eigenvektoren.
 
 <!--en:824da38e-->
-- **3. Satz von Eckart–Young–Mirsky ($\mathbf{A}_k$):** Das Abschneiden der SVD bei Rang $k$ liefert die optimale Approximation vom Rang $k$ sowohl in der Spektralnorm als auch in der Frobeniusnorm.
+- **3. Satz von Eckart-Young-Mirsky ($\mathbf{A}_k$):** Das Abschneiden der SVD bei Rang $k$ liefert die optimale Approximation vom Rang $k$ sowohl in der Spektralnorm als auch in der Frobeniusnorm.
 
 <!--en:f71b0cda-->
 ::: {.slide title="Wiederkehrende Beispielmatrizen und empirische Vergleichswerte"}

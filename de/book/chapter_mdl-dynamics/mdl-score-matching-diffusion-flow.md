@@ -851,7 +851,7 @@ Prüfen Sie Ihr Verständnis von Score-Matching und Diffusionssamplern:
 3. **Linearkombination bei CFG:** Welche Gewichte erhalten bei Classifier-Free Guidance mit Guidance-Skala $\gamma = 7.5$ der bedingte Score $\mathbf{s}_y$ und der unbedingte Score $\mathbf{s}_\varnothing$?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:1b79ae84-->
 1. **Nein.** Nach dem Regressionslemma liegt die irreduzible Untergrenze, das Bayes-Risiko, bei $\frac{d}{\sigma^2} - \mathbb{E}\|\nabla\log p_\sigma\|^2 = \frac{100}{0.01} - \mathbb{E}\|\nabla\log p_\sigma\|^2 = 10{,}000 - \mathbb{E}\|\nabla\log p_\sigma\|^2$. Ein Verlust von $9{,}800$ kann einer global optimalen Anpassung entsprechen.

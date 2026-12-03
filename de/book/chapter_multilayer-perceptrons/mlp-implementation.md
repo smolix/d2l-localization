@@ -44,7 +44,7 @@ Bevor wir ein langes Training starten, schicken wir einen Slice mit nur 8 Bilder
 2. **Anfangsverlust:** Gewichte nahe null ergeben Logits nahe null und damit fast gleiche Klassenwahrscheinlichkeiten ($\hat{y}_j \approx 1/10$). Der anfängliche Kreuzentropieverlust (cross-entropy loss) liegt daher nahe bei $\log 10 \approx 2.303$.
 
 <!--en:90efbaf9-->
-3. **Anteil aktiver ReLU-Einheiten:** Sind die Bias-Terme null und die Gewichte symmetrisch verteilt, so sind etwa $50\%$ der Voraktivierungen in der versteckten Schicht positiv.
+3. **Anteil aktiver ReLU-Einheiten:** Sind die Bias-Terme null und die Gewichte symmetrisch verteilt, so sind etwa $50\%$ der Präaktivierungen in der versteckten Schicht positiv.
 
 <!--en:70d292d9-->
 ### Training
@@ -243,7 +243,7 @@ Vor einem mehrminütigen Training genügt ein Slice mit $8$ Bildern. Beim Durchl
 2. **Anfangsverlust nahe $\log 10 \approx 2.303$:** Das bestätigt, dass die Logits anfangs nahe bei $0$ liegen und der Kreuzentropieverlust unnormalisierte Logits statt Wahrscheinlichkeiten erhält.
 
 <!--en:b680454d-->
-3. **Anteil aktiver ReLU-Einheiten nahe $0.50$:** Bei Bias-Termen von null und symmetrisch normalverteilten Gewichten ist etwa die Hälfte aller Voraktivierungen $z_{ij}$ der versteckten Schicht in Schritt $0$ positiv.
+3. **Anteil aktiver ReLU-Einheiten nahe $0.50$:** Bei Bias-Termen von null und symmetrisch normalverteilten Gewichten ist etwa die Hälfte aller Präaktivierungen $z_{ij}$ der versteckten Schicht in Schritt $0$ positiv.
 
 <!--en:4112bdfc-->
 ::: {.slide title="Training von MLPScratch über 30 Epochen auf Fashion-MNIST"}
@@ -330,7 +330,7 @@ Der Vergleich von Parameteranzahl, Multiplikationsadditionen pro Bild und gemess
 | MLP ($784 \to 256 \to 10$) | $203{,}530$ | $203{,}264$ | $\sim 87\%$ |
 
 <!--en:9487d631-->
-Warum kostet der $26\times$ so hohe Aufwand für Matrixoperationen auf einer GPU kaum zusätzliche Zeit? Bei einer Breite von $h = 256$ bestimmen das Laden der Minibatches, die Python-Schleife und die Latenz beim CUDA-Kernelstart die Laufzeit. Die Tensor-Kerne der GPU berechnen das Matrixprodukt $(256 \times 784) \times (784 \times 256)$ in Mikrosekunden.
+Warum kostet der $26\times$ so hohe Aufwand für Matrixoperationen auf einer GPU kaum zusätzliche Zeit? Bei einer Breite von $h = 256$ bestimmen das Laden der Minibatches, die Python-Schleife und die Latenz beim CUDA-Kernelstart die Laufzeit. Die Tensor Cores der GPU berechnen das Matrixprodukt $(256 \times 784) \times (784 \times 256)$ in Mikrosekunden.
 
 <!--en:34a3772b-->
 ::: {.slide title="Erlernte Merkmale: Kontrastmuster"}
@@ -372,7 +372,7 @@ Fragen zur Implementierung und Diagnose eines MLP:
 1. **Die Anfangsstreuung $\sigma$ der Gewichte ist zu groß** (oder die Pixel wurden unskaliert als `uint8` im Bereich $[0, 255]$ statt als Gleitkommazahlen im Bereich $[0, 1]$ übergeben). Die anfänglichen Logits sind dadurch extrem groß und die wahre Klasse erhält eine Wahrscheinlichkeit nahe null.
 
 <!--en:643e8e0f-->
-2. **Negative anfängliche Bias-Terme** (z. B. $\mathbf{b}^{(1)}$ mit $-5$ statt $0$ initialisiert) drücken jede Voraktivierung unter null ($z_{ij} < 0$). Damit sind alle ReLU-Einheiten ab Schritt $0$ inaktiv.
+2. **Negative anfängliche Bias-Terme** (z. B. $\mathbf{b}^{(1)}$ mit $-5$ statt $0$ initialisiert) drücken jede Präaktivierung unter null ($z_{ij} < 0$). Damit sind alle ReLU-Einheiten ab Schritt $0$ inaktiv.
 
 <!--en:db4085ec-->
 3. **Skalierung um den Faktor 4:** $785 \times 1024 + 1025 \times 10 = 814{,}090$ Parameter und $784 \times 1024 + 1024 \times 10 = 813{,}056$ Multiplikationsadditionen ($4\times$ so viele wie beim MLP mit 256 Einheiten, $\sim 104\times$ so viele wie bei der Softmax-Regression)

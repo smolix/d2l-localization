@@ -574,7 +574,7 @@ Prüfen Sie Ihre Diagnosefähigkeiten anhand dieser drei Fragen:
 3. Was geschieht beim Training mit dem GPU-Speicher, wenn ein Vorwärts-Hook in jedem Schritt `history.append(output)` ausführt, ohne `.detach()` aufzurufen?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:9de27530-->
 1. **Läufe mit einem Prozess unterscheiden sich**, weil `np.random.default_rng()` jedes Mal Entropie vom Betriebssystem bezieht und den Startwert des Frameworks ignoriert. **Bei 4 per Fork erzeugten Arbeitsprozessen erben alle 4 identische Kopien** von `self.rng` und addieren identisches Rauschen.

@@ -596,7 +596,7 @@ Fragen zu zulässigen Baselines, RLOO und dem Einfluss der Schrittweite:
 3. **Normalisierung beurteilen:** Warum wäre es bei $\eta = 2$ falsch, allein deshalb auf eine geringere Varianz des Gradientenschätzers `normalized` gegenüber `value baseline` zu schließen, weil er die Erfolgsquote $90\%$ mit weniger Aktualisierungen erreicht?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:13d43b8e-->
 1. Nur **(a), der Schrittindex $t$**, ist zulässig, weil er vor dem Ziehen von $a_t$ feststeht. Sowohl $T - t$ als auch $\hat{Q}(s_t, a_t)$ hängen von der gezogenen Aktion $a_t$ ab und verzerren den Erwartungswert.

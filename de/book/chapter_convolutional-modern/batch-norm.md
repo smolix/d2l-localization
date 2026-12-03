@@ -24,7 +24,7 @@ und transformiert jeden Wert gemäß
 
 <!--en:14583b99-->
 Der Bruch standardisiert das Merkmal über den Minibatch auf den Mittelwert null und die Varianz $\hat{\sigma}^2_\mathcal{B} / (\hat{\sigma}^2_\mathcal{B} +
-\epsilon)$, die knapp unter 1 liegt. Die kleine Konstante $\epsilon > 0$ (typischerweise $10^{-5}$) verhindert eine Division durch null, wenn alle Einträge im Minibatch übereinstimmen. Bei mehreren Merkmalen normalisiert die Schicht jedes Merkmal unabhängig mit dessen eigenem Minibatch-Mittelwert und dessen eigener Minibatch-Varianz.
+\epsilon)$, die knapp unter 1 liegt. Die kleine Konstante $\epsilon > 0$ (typischerweise $10^{-5}$) verhindert eine Division durch null, wenn alle Einträge im Minibatch übereinstimmen. Bei mehreren Merkmalen normalisiert die Schicht jedes Merkmal unabhängig mit dessen eigenem Minibatchmittelwert und dessen eigener Minibatchvarianz.
 
 <!--en:8a3b4680-->
 Rechnen wir das an einem Beispiel nach. Die vier Werte $(2, 4, 6, 8)$ haben den Mittelwert 5 und die Varianz $(9 + 1 + 1 + 9)/4 = 5$. Die Standardisierung ergibt bis auf den Einfluss von $\epsilon$ die Werte $(x_i - 5)/\sqrt{5} \approx (-1.34, -0.45, 0.45, 1.34)$. Auch $(20, 40, 60, 80)$ und $(102, 104, 106, 108)$ ergeben genau diese vier Zahlen. Die Standardisierung entfernt sowohl die beliebige Skalierung als auch die Verschiebung des Eingangsmerkmals.
@@ -57,7 +57,7 @@ Diese Analyse hat Grenzen. Streng genommen setzt sie einfaches SGD ohne Gewichts
 In einer vollständig verbundenen Schicht mit Gewichten $\mathbf{W}$, Bias $\mathbf{b}$ und nichtlinearer Aktivierungsfunktion $\phi$ liegt die Batchnormalisierung zwischen der affinen Transformation und der Aktivierungsfunktion, wie von :citet:`Ioffe.Szegedy.2015` vorgeschlagen:
 
 <!--en:5692d9dc-->
-Jede Ausgabeeinheit gilt hier als eigenes Merkmal mit eigenem Minibatch-Mittelwert, eigener Varianz und eigenen Parametern $\gamma_j$ und $\beta_j$.
+Jede Ausgabeeinheit gilt hier als eigenes Merkmal mit eigenem Minibatchmittelwert, eigener Varianz und eigenen Parametern $\gamma_j$ und $\beta_j$.
 
 <!--en:0b65ca2f-->
 Bei einer Faltungsschicht erhält die Batchnormalisierung die Translationsäquivarianz, indem sie jeden *Kanal* der Ausgabe als ein Merkmal behandelt. Sie berechnet für ihn einen Mittelwert und eine Varianz über die $m$ Beispiele des Minibatchs *und* alle $p \times q$ räumlichen Positionen ($m \cdot p \cdot q$ Werte pro Kanal). In der ersten Faltungsschicht von LeNet (6 Kanäle der Größe $28 \times 28$ bei Batchgröße 128) gehen in die Statistik jedes Kanals $128 \cdot 28 \cdot 28 = 100{,}352$ Einträge ein. Das liefert wesentlich stabilere Schätzungen als die 128 Einträge pro Einheit in einer vollständig verbundenen Schicht. Ebenso verwendet jeder Kanal dieselben skalaren Parameter $\gamma$ und $\beta$ an allen räumlichen Positionen. Dadurch bleibt die normalisierte Schicht translationsäquivariant.
@@ -105,7 +105,7 @@ NNX speichert die gleitenden Schätzwerte in Variablen vom Typ `BatchStat`. Der 
 Um unsere Implementierung zu prüfen, wenden wir `BatchNorm` und die eingebaute Schicht des Frameworks (jeweils mit $\rho = 0.9$ und $\epsilon = 10^{-5}$) auf denselben Minibatch an. Er enthält 128 Merkmalskarten der Größe $28 \times 28$ mit je sechs Kanälen, deren Werte aus einer Verteilung mit Mittelwert 2 und Standardabweichung 3 stammen. Wir prüfen, ob jeder Ausgabekanal den Mittelwert 0 und die Varianz 1 hat, ob unsere Ausgabe mit der Ausgabe der eingebauten Schicht übereinstimmt und ob die gleitenden Mittelwerte nach einem Schritt korrekt aktualisiert sind.
 
 <!--en:a9c1549e-->
-Bis auf Rundungsfehler bei einfacher Genauigkeit hat nun jeder Kanal den Mittelwert null und die Varianz eins. Unsere Implementierung stimmt bis auf $10^{-6}$ mit der eingebauten Schicht überein. Nach einem Minibatch haben die gleitenden Mittelwerte den Anteil $1 - \rho = 0.1$ der Strecke von 0 zum Minibatch-Mittelwert 2 zurückgelegt.
+Bis auf Rundungsfehler bei einfacher Genauigkeit hat nun jeder Kanal den Mittelwert null und die Varianz eins. Unsere Implementierung stimmt bis auf $10^{-6}$ mit der eingebauten Schicht überein. Nach einem Minibatch haben die gleitenden Mittelwerte den Anteil $1 - \rho = 0.1$ der Strecke von 0 zum Minibatchmittelwert 2 zurückgelegt.
 
 <!--en:867943c9-->
 `nn.BatchNorm2d(6)` verwendet den PyTorch-Standardwert `momentum=0.1`. Das entspricht unserem $\rho = 0.9$.
@@ -114,7 +114,7 @@ Bis auf Rundungsfehler bei einfacher Genauigkeit hat nun jeder Kanal den Mittelw
 ## LeNet mit Batchnormalisierung
 
 <!--en:a445abe5-->
-Kehren wir zu LeNet (:numref:`sec_lenet`) zurück und erproben wir die Batchnormalisierung. Bei unveränderter Xavier-Initialisierung fügt `BNLeNet` nach jeder der vier versteckten Schichten von LeNet eine eingebaute Batchnormalisierungsschicht ein, unmittelbar vor der jeweiligen Sigmoidfunktion. Das betrifft die Faltungen mit 6 und 16 Kanälen und die vollständig verbundenen Schichten mit 120 und 84 Einheiten. In diesen vier Schichten deaktivieren wir den Bias. Das Subtrahieren des Minibatch-Mittelwerts hebt jeden additiven Bias unmittelbar vor der Batchnormalisierung vollständig auf, und $\beta$ übernimmt seine Rolle. Für alle $6 + 16 + 120 + 84 = 226$ normalisierten Merkmale zusammen ersetzen wir also 226 Bias-Terme durch 226 Paare $(\gamma, \beta)$. Zu den 61 706 trainierbaren Parametern von LeNet kommen damit nur 226 hinzu.
+Kehren wir zu LeNet (:numref:`sec_lenet`) zurück und erproben wir die Batchnormalisierung. Bei unveränderter Xavier-Initialisierung fügt `BNLeNet` nach jeder der vier versteckten Schichten von LeNet eine eingebaute Batchnormalisierungsschicht ein, unmittelbar vor der jeweiligen Sigmoidfunktion. Das betrifft die Faltungen mit 6 und 16 Kanälen und die vollständig verbundenen Schichten mit 120 und 84 Einheiten. In diesen vier Schichten deaktivieren wir den Bias. Das Subtrahieren des Minibatchmittelwerts hebt jeden additiven Bias unmittelbar vor der Batchnormalisierung vollständig auf, und $\beta$ übernimmt seine Rolle. Für alle $6 + 16 + 120 + 84 = 226$ normalisierten Merkmale zusammen ersetzen wir also 226 Bias-Terme durch 226 Paare $(\gamma, \beta)$. Zu den 61 706 trainierbaren Parametern von LeNet kommen damit nur 226 hinzu.
 
 <!--en:6a087edb-->
 Gluons `BatchNorm` verwendet standardmäßig `momentum=0.9`, was $\rho$ entspricht, und `epsilon=1e-5`. Mit `init.Xavier()` werden die Gewichte der Faltungsschichten und der vollständig verbundenen Schichten aus der Xavier-Gleichverteilung gezogen. Skalierungsfaktor und Verschiebung jeder Batchnormalisierungsschicht bleiben bei 1 und 0.

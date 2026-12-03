@@ -574,7 +574,7 @@ Gegeben sei `images` mit der Form `(256, 1, 28, 28)`. Welche Ausgabeform und wel
 3. `images.reshape(256, -1)` im Vergleich zu `images.reshape(-1, 784)` beim letzten Batch einer Epoche mit 100 Bildern der Form `(100, 1, 28, 28)`
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:e6c6443f-->
 1. `images[5]` hat die Form **`(1, 28, 28)`** (Achse 0 entfällt). `images[5:6]` hat die Form **`(1, 1, 28, 28)`** (Achse 0 bleibt mit Länge 1 erhalten). Beide liefern Sichten ohne Kopie in $O(1)$.
@@ -640,7 +640,7 @@ Gegeben sei `images` mit der Form `(256, 1, 28, 28)`. Welche Ausgabeform und wel
 [Elementweise Berechnung]{.kicker}
 
 <!--en:7fbbfad7-->
-- Skalare Operatoren (`+`, `-`, `*`, `/`, `**`, `exp`) wirken elementweise: $c_i = f(x_i, y_i)$. Der Ausdruck `x * y` bezeichnet das **Hadamard-Produkt** $\mathbf{x} \odot \mathbf{y}$ und keine Matrixmultiplikation.
+- Skalare Operatoren (`+`, `-`, `*`, `/`, `**`, `exp`) wirken elementweise: $c_i = f(x_i, y_i)$. Der Ausdruck `x * y` bezeichnet das **Hadamard-Produkt** $\mathbf{x} \odot \mathbf{y}$ und keine Matrizenmultiplikation.
 
 <!--en:286a156e-->
 - **Typanhebung:** Dividieren wir die Pixel vom Typ `uint8` in `images` durch `255`, erhalten wir Werte vom Typ `float32` in $[0, 1]$ ($0.8\text{ MB}$). Damit können wir Gradienten berechnen.
@@ -652,7 +652,7 @@ Gegeben sei `images` mit der Form `(256, 1, 28, 28)`. Welche Ausgabeform und wel
 [Elementweise Berechnung]{.kicker}
 
 <!--en:7fbbfad7-2-->
-- Skalare Operatoren (`+`, `-`, `*`, `/`, `**`, `exp`) wirken elementweise: $c_i = f(x_i, y_i)$. Der Ausdruck `x * y` bezeichnet das **Hadamard-Produkt** $\mathbf{x} \odot \mathbf{y}$ und keine Matrixmultiplikation.
+- Skalare Operatoren (`+`, `-`, `*`, `/`, `**`, `exp`) wirken elementweise: $c_i = f(x_i, y_i)$. Der Ausdruck `x * y` bezeichnet das **Hadamard-Produkt** $\mathbf{x} \odot \mathbf{y}$ und keine Matrizenmultiplikation.
 
 <!--en:947549d3-->
 ::: {.slide title="Vektorisierte elementweise Operationen und Typanhebung (Fortsetzung)" only="tensorflow"}

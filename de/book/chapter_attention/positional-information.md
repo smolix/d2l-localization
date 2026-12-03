@@ -2,16 +2,16 @@
 # Positionsinformation
 
 <!--en:81c8f7a4-->
-Die Sätze *„Hund beißt Mann“* und *„Mann beißt Hund“* enthalten dieselben drei Wörter. Die unmaskierte Self-Attention-Schicht aus :numref:`sec_multihead-attention` liefert für beide exakt dieselben Ausgabevektoren in vertauschter Reihenfolge, denn die Attention-Gewichte hängen allein vom Token-Inhalt ab. Damit das Modell die Wortreihenfolge unterscheiden kann, muss die Positionsinformation in die Darstellung oder in die Berechnung der Scores eingehen.
+Die Sätze *„Hund beißt Mann“* und *„Mann beißt Hund“* enthalten dieselben drei Wörter. Die unmaskierte Self-Attention-Schicht aus :numref:`sec_multihead-attention` liefert für beide exakt dieselben Ausgabevektoren in vertauschter Reihenfolge, denn die Attention-Gewichte hängen allein vom Tokeninhalt ab. Damit das Modell die Wortreihenfolge unterscheiden kann, muss die Positionsinformation in die Darstellung oder in die Berechnung der Scores eingehen.
 
 <!--en:9437f17f-->
-Die Verfahren lassen sich in drei Gruppen einteilen. Die erste addiert einen Positionsvektor $\mathbf{p}_i$ zu jeder Token-Einbettung (token embedding). Die zweite dreht Abfragen (queries) und Schlüssel (keys) um positionsabhängige Winkel (*Rotary Position Embeddings*, RoPE). Die dritte verringert die Attention-Scores um eine Abstandsstrafe (distance penalty) (*ALiBi*). Alle drei unterscheiden Positionen innerhalb der Kontextlänge des Trainings. Bei der Extrapolation auf längere Sequenzen verhalten sie sich jedoch sehr unterschiedlich. Zunächst formulieren wir die Permutationssymmetrie der Self-Attention mathematisch. Anschließend konstruieren und vergleichen wir fünf Verfahren anhand eines Byte-Sprachmodells mit zwei reinen Attention-Schichten (`TinyCharLM`). Wir trainieren es bei Länge $128$ und werten es bis zur Länge $512$ aus.
+Die Verfahren lassen sich in drei Gruppen einteilen. Die erste addiert einen Positionsvektor $\mathbf{p}_i$ zu jeder Tokeneinbettung (token embedding). Die zweite dreht Abfragen (queries) und Schlüssel (keys) um positionsabhängige Winkel (*Rotary Position Embeddings*, RoPE). Die dritte verringert die Attention-Scores um eine Abstandsstrafe (distance penalty) (*ALiBi*). Alle drei unterscheiden Positionen innerhalb der Kontextlänge des Trainings. Bei der Extrapolation auf längere Sequenzen verhalten sie sich jedoch sehr unterschiedlich. Zunächst formulieren wir die Permutationssymmetrie der Self-Attention mathematisch. Anschließend konstruieren und vergleichen wir fünf Verfahren anhand eines Byte-Sprachmodells mit zwei reinen Attention-Schichten (`TinyCharLM`). Wir trainieren es bei Länge $128$ und werten es bis zur Länge $512$ aus.
 
 <!--en:d55116c7-->
 ## Permutationsäquivarianz
 
 <!--en:bbac62b1-->
-Die Matrix $\mathbf{X} \in \mathbb{R}^{n \times d}$ enthalte $n$ Token-Vektoren. Es bezeichne $f(\mathbf{X}) = \mathrm{softmax}(\mathbf{S})\,\mathbf{X}\mathbf{W}_v$ mit $\mathbf{S} = \mathbf{X}\mathbf{W}_q(\mathbf{X}\mathbf{W}_k)^\top/\sqrt{d_h}$ die unmaskierte Self-Attention (:numref:`sec_multihead-attention`) bei ausgeschaltetem Dropout. Ordnen wir die $n$ Token um, so entspricht das einer Multiplikation von $\mathbf{X}$ von links mit einer $n \times n$-Permutationsmatrix $\boldsymbol{\Pi}$.
+Die Matrix $\mathbf{X} \in \mathbb{R}^{n \times d}$ enthalte $n$ Tokenvektoren. Es bezeichne $f(\mathbf{X}) = \mathrm{softmax}(\mathbf{S})\,\mathbf{X}\mathbf{W}_v$ mit $\mathbf{S} = \mathbf{X}\mathbf{W}_q(\mathbf{X}\mathbf{W}_k)^\top/\sqrt{d_h}$ die unmaskierte Self-Attention (:numref:`sec_multihead-attention`) bei ausgeschaltetem Dropout. Ordnen wir die $n$ Token um, so entspricht das einer Multiplikation von $\mathbf{X}$ von links mit einer $n \times n$-Permutationsmatrix $\boldsymbol{\Pi}$.
 
 <!--en:588907e2-->
 **Proposition (Permutationsäquivarianz).** Für jede Permutationsmatrix $\boldsymbol{\Pi}$ gilt $f(\boldsymbol{\Pi} \mathbf{X}) = \boldsymbol{\Pi}
@@ -122,7 +122,7 @@ Wir vergleichen die fünf Verfahren innerhalb der Trainingsverteilung und bei de
 `TinyCharLM` bettet die 256 Bytewerte in Vektoren der Breite $d = 128$ ein und wendet zwei kausale Self-Attention-Blöcke an ($H = 4$ Köpfe der Breite $d_h = 32$). Da die Blöcke weder ein MLP noch Normalisierungsschichten enthalten, geht die Position ausschließlich über `pos` ein. Mit denselben Gewichten wie bei der Einbettung projiziert das Modell anschließend zurück auf Byte-Logits :cite:`Press.Wolf.2017`.
 
 <!--en:bc8f79b0-->
-In `embed` skalieren wir die sinusförmige Tabelle mit $1/\sqrt{d}$. Damit haben ihre Einträge dieselbe Größenordnung wie die $\mathcal{N}(0, 0.02^2)$-verteilten Token-Einbettungen, ohne dass sich die Ausgabe-Logits aus den gekoppelten Gewichten ändern:
+In `embed` skalieren wir die sinusförmige Tabelle mit $1/\sqrt{d}$. Damit haben ihre Einträge dieselbe Größenordnung wie die $\mathcal{N}(0, 0.02^2)$-verteilten Tokeneinbettungen, ohne dass sich die Ausgabe-Logits aus den gekoppelten Gewichten ändern:
 
 <!--en:ad338f01-->
 In `attend` dreht RoPE die Abfragen und Schlüssel. ALiBi dagegen addiert den abstandsabhängigen Bias $-m_h(i - j)$ zu den Scores vor der Softmax-Funktion:
@@ -263,7 +263,7 @@ Positionsinformation mit sinusförmigen und gelernten Kodierungen, RoPE und ALiB
 [Empirische Prüfung]{.kicker}
 
 <!--en:5b455e43-->
-Durchlaufen $8$ zufällige Token-Vektoren vor und nach einer zufälligen Permutation eine Schicht mit $4$ Köpfen vom Typ `MultiHeadAttention`, stimmen die entsprechend umgeordneten Ausgaben bis auf `float32`-Rundungsfehler überein:
+Durchlaufen $8$ zufällige Tokenvektoren vor und nach einer zufälligen Permutation eine Schicht mit $4$ Köpfen vom Typ `MultiHeadAttention`, stimmen die entsprechend umgeordneten Ausgaben bis auf `float32`-Rundungsfehler überein:
 
 <!--en:0a33d6a6-->
 Eine **kausale Maske** bricht die Permutationssymmetrie selbst ohne Positionsvektoren (**NoPE**), denn Abfrage $i$ mittelt über $i + 1$ Positionen einschließlich der eigenen.
@@ -334,7 +334,7 @@ Eine **kausale Maske** bricht die Permutationssymmetrie selbst ohne Positionsvek
 - **Ausmultiplizieren von $(\mathbf{x}_i + \mathbf{p}_i)^\top \mathbf{A}\,(\mathbf{x}_j + \mathbf{p}_j)$** mit $\mathbf{A} = \mathbf{W}_q \mathbf{W}_k^\top / \sqrt{d_h}$ ergibt vier bilineare Terme.
 
 <!--en:4883efba-->
-- **Kopplung an absolute Positionen:** Die gemischten Terme $\mathbf{x}_i^\top \mathbf{A}\,\mathbf{p}_j$ und $\mathbf{p}_i^\top \mathbf{A}\,\mathbf{x}_j$ koppeln den Token-Inhalt direkt an *absolute* Positionsvektoren. Sie ändern sich, wenn sich $i$ und $j$ gemeinsam verschieben.
+- **Kopplung an absolute Positionen:** Die gemischten Terme $\mathbf{x}_i^\top \mathbf{A}\,\mathbf{p}_j$ und $\mathbf{p}_i^\top \mathbf{A}\,\mathbf{x}_j$ koppeln den Tokeninhalt direkt an *absolute* Positionsvektoren. Sie ändern sich, wenn sich $i$ und $j$ gemeinsam verschieben.
 
 <!--en:5edffb21-->
 - **Mischung verschiedener Frequenzen:** Selbst $\mathbf{p}_i^\top \mathbf{A}\,\mathbf{p}_j$ verliert die Verschiebungsinvarianz, wenn $\mathbf{A}$ verschiedene Frequenzpaare mischt.

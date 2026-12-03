@@ -368,7 +368,7 @@ Für $q = 2$ folgt aus der Verschiebungsinvarianz, dass die beiden Wahrscheinlic
 [Matrixform für den gesamten Minibatch]{.kicker}
 
 <!--en:05d61d2a-->
-Der Code verarbeitet einen Minibatch aus $n$ Beispielen mit je $d$ Merkmalen in einer einzigen Matrixmultiplikation (GEMM) und wendet anschließend die Softmax-Funktion zeilenweise an:
+Der Code verarbeitet einen Minibatch aus $n$ Beispielen mit je $d$ Merkmalen in einer einzigen Matrizenmultiplikation (GEMM) und wendet anschließend die Softmax-Funktion zeilenweise an:
 
 <!--en:3db3eec2-->
 - **Tensorformen:** $\mathbf{X} \in \mathbb{R}^{n \times d}$ mal $\mathbf{W} \in \mathbb{R}^{d \times q}$ plus $\mathbf{b} \in \mathbb{R}^{1 \times q}$ per Broadcasting ergibt $\mathbf{O} \in \mathbb{R}^{n \times q}$.

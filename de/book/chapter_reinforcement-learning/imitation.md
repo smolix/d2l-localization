@@ -224,7 +224,7 @@ Beim Verhaltensklonen passen wir eine Strategie $\pi_\theta(a \mid s)$ wie bei d
 
 <!--en:0804f968-->
 1. **Belohnungen hinter den Demonstrationen.** ● In diesem Abschnitt haben wir aus den Aktionen des Experten gelernt. Beim *inversen Reinforcement Learning* erschließen wir eine Belohnung, unter der die Demonstrationen optimal sind, und planen anschließend mit dieser Belohnung.
-    1. Nach dem Teleskopsummenargument aus :numref:`subsec_vi_shaping` bleibt der Experte bei jeder potenzialbasierten Belohnungsgestaltung $\tilde r(s, a, s') = r(s, a) + \gamma
+    1. Nach dem Teleskopsummenargument aus :numref:`subsec_vi_shaping` bleibt der Experte bei jeder potentialbasierten Belohnungsgestaltung $\tilde r(s, a, s') = r(s, a) + \gamma
        \Phi(s') - \Phi(s)$ von $r$ mit $\Phi = 0$ in terminalen Zuständen optimal. Zeigen Sie, dass der Experte auch bei einer Belohnung von konstant null optimal ist. Was folgt aus diesen beiden Tatsachen für die Rekonstruktion von $r$ aus Demonstrationen?
     1. Inverses Reinforcement Learning mit maximaler Entropie :cite:`Ziebart.Maas.Bagnell.ea.2008` modelliert die Trajektorien einer deterministischen episodischen Aufgabe mit festem Startzustand durch die Verteilung $P_\theta(\tau) \propto \exp\big(\sum_t r_\theta(s_t, a_t)\big)$ über die möglichen Trajektorien. Es passt $\theta$ an, indem es die Likelihood der Demonstrationen maximiert. Warum verwirft dieses Kriterium die Belohnung von konstant null für einen Experten, der das Ziel erreicht? Angenommen, jede mögliche Trajektorie endet in einem terminalen Zustand. Warum kann das Kriterium dann $r$ und die daraus mit $\gamma = 1$ gestaltete Belohnung nicht unterscheiden? Welcher Schritt Ihrer Argumentation gilt für Trajektorien nicht mehr, die wegen eines Zeitlimits abbrechen?
 
@@ -487,7 +487,7 @@ Fragen zu Verteilungsverschiebung, Fehlerakkumulation und DAgger
 3. **Die verbleibende Lücke schließen:** Nach 4 DAgger-Runden auf griffigem Eis in FrozenLake steigt die Erfolgsrate des lernenden Agenten nicht mehr über $0.735$. Was muss sich ändern, damit sie von $0.735$ weiter in Richtung $1.000$ steigt?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:6235286f-->
 1. Auf deterministischem, griffigem Eis folgt der Experte in jeder Episode demselben Weg über 6 Felder. Weitere $1{,}000$ Episoden wiederholen diese 6 Paare. Die Felder $1, 2, 3, 6, 10$ abseits des Weges erhalten nie ein Label.

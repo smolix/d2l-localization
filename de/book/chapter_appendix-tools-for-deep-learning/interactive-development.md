@@ -449,7 +449,7 @@ Beantworten Sie diese drei Fragen zur Diagnose:
 3. Welche fünf Prüfungen gehören auf Ihre Checkliste, bevor Sie ein fertiges Notebook in Git aufnehmen und weitergeben?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:01374477-->
 1. Lücken (`3, 8, 9`) zeigen, dass Zellen erneut ausgeführt oder gelöscht wurden. Das *warnt* vor möglichem verstecktem Zustand, beweist aber keinen Fehler in den Ausgaben. Umgekehrt gilt für `1, 2, 3`: **Auch diese Folge garantiert keine Reproduzierbarkeit**, wenn jemand eine Zelle *nach* der Ausführung bearbeitet hat. Nur ein **Neustart mit anschließender Ausführung aller Zellen** prüft, ob Code und Ausgabe übereinstimmen.

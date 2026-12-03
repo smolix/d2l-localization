@@ -185,7 +185,7 @@ Beantworten Sie diese drei grundlegenden Fragen, bevor Sie mit §{sec_mdp} begin
 3. **Festlegung der Belohnung:** Warum versagt bei der Rechenaufgabe mit 4 Prompts ein großzügiges Prüfprogramm, das die richtige Antwort schon als Teilzeichenkette akzeptiert?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:045bda33-->
 1. Aus $1/(1-\gamma) = 50$ folgt $\gamma = 0.98$. Eine Belohnung am Ende dieses Horizonts erhält das Gewicht $0.98^{50} \approx e^{-1} \approx 0.368$.

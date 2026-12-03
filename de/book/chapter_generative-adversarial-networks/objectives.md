@@ -257,7 +257,7 @@ Die einseitige Strafe $\max(0, |T'| - 1)^2$ verschwindet für $|T'| \leq 1$. Die
 Nun vergleichen wir fünf Zielfunktionen für den Fall, dass sich die Träger von Generator- und Datenverteilung überlappen: nicht sättigender logistischer Verlust, kleinste Quadrate, Hinge-Verlust, quadrierter Hinge-Verlust und MMD mit mehreren Bandbreiten ($s \in \{0.5, 1.0, 2.0\}$). Der Generator `MixtureGenerator` parametrisiert eine Gauß-Mischung aus 3 Komponenten. Wir initialisieren sie mit verschobenen Mittelwerten `mu_0` und geringerer Streuung `A_0 = 0.4 * I` ($\mathrm{JS}(p, q_0) \approx 0.53$ Nat).
 
 <!--en:02efdecb-->
-Zu Beginn beträgt der Abstand von der Datenverteilung etwa ein halbes Nat. Die MMD-Variante minimiert den erwartungstreuen Minibatch-Schätzer für $\mathrm{MMD}^2$. Als Kernel dient die Summe dreier RBF-Kernel mit Bandbreiten $0.5$, $1$ und $2$. Damit erfasst der Kernel mehrere Längenskalen.
+Zu Beginn beträgt der Abstand von der Datenverteilung etwa ein halbes Nat. Die MMD-Variante minimiert den erwartungstreuen Minibatchschätzer für $\mathrm{MMD}^2$. Als Kernel dient die Summe dreier RBF-Kernel mit Bandbreiten $0.5$, $1$ und $2$. Damit erfasst der Kernel mehrere Längenskalen.
 
 <!--en:2c7d4ef8-->
 `train_toy` erhält die beiden Verluste als Argumente und führt abwechselnd je einen Kritiker- und einen Generatorschritt aus. Für die MMD-Variante ist als Kritikerverlust `None` gespeichert. Hier gibt es nur den Generatorschritt, der `mmd2_loss(X, fake)` anstelle der Scores des Kritikers verwendet. Alle 200 Schritte zeichnet die Funktion den exakten Wert $\mathrm{JS}(p, q_t)$ auf.

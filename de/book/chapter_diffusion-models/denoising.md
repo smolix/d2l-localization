@@ -555,7 +555,7 @@ Wir starten $2{,}000$ Ketten aus $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$ ($\appro
 3. **Zielkonflikt bei festem Pegel:** Weshalb kann kein einzelner Rauschpegel $\sigma$ bei der Langevin-Dynamik zugleich genaue globale Modusgewichte und lokal scharf konzentrierte Samples liefern?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:df93b0f2-->
 1. **Score:** $\hat{\mathbf{s}} = -\hat{\boldsymbol\epsilon}/\sigma = \mathbf{(-1.2, 0.6)}$. **Entrauschter Punkt:** $\hat{\mathbf{x}}_0 = \tilde{\mathbf{x}} - \sigma\hat{\boldsymbol\epsilon} = \tilde{\mathbf{x}} + \sigma^2\hat{\mathbf{s}} = (1, 1) - (0.3, -0.15) = \mathbf{(0.7, 1.15)}$.

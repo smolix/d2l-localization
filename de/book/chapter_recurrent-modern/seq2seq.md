@@ -311,7 +311,7 @@ Prüfen Sie Ihr Verständnis anhand dieser drei Fragen:
 3. Ein Encoder der Breite $64$ erreicht beim Umkehren zufälliger Zeichenketten eine Genauigkeit von $100\%$. Die Zeichenketten haben die Länge $T = 8$ und stammen aus einem Alphabet mit $16$ Buchstaben. Wie viele effektive Bit überträgt der Encoder pro Zustandskoordinate?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:a282c88f-->
 1. In einem Satz aus sechs Wörtern enthält jedes Wort-4-Gramm das Wort an Position 3. Wegen des falschen *visits* stimmt daher kein 4-Gramm mit der Referenz überein. Damit gilt $p_4 = 0$ und das Produkt ist null.

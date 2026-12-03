@@ -65,7 +65,7 @@ In :numref:`sec_ssm` haben wir die Abklingraten von S4D mit $\lambda_n = -n$ ini
 ### Nachfolger von Mamba, direkte lineare Rekurrenzen und lange Faltungen
 
 <!--en:663c5fb6-->
-- **Mamba-2 und Mamba-3.** Bei Mamba-2 :cite:`Dao.Gu.2024` gilt innerhalb jedes Kopfes ein gemeinsamer skalarer Abklingfaktor. Damit lässt sich das Training wie in :numref:`sec_matrix-state` blockweise mit Matrixmultiplikationen berechnen. Mamba-3 :cite:`Lahoti.Li.Chen.ea.2026` führt die Diskretisierung mit der Trapezregel und komplexe Zustände zum Verfolgen von Drehungen ein. Aktualisierungen mit mehreren Eingaben erhöhen die arithmetische Intensität beim autoregressiven Dekodieren.
+- **Mamba-2 und Mamba-3.** Bei Mamba-2 :cite:`Dao.Gu.2024` gilt innerhalb jedes Kopfes ein gemeinsamer skalarer Abklingfaktor. Damit lässt sich das Training wie in :numref:`sec_matrix-state` blockweise mit Matrizenmultiplikationen berechnen. Mamba-3 :cite:`Lahoti.Li.Chen.ea.2026` führt die Diskretisierung mit der Trapezregel und komplexe Zustände zum Verfolgen von Drehungen ein. Aktualisierungen mit mehreren Eingaben erhöhen die arithmetische Intensität beim autoregressiven Dekodieren.
 
 <!--en:41f26e23-->
 - **Linear Recurrent Unit (LRU).** :citet:`Orvieto.Smith.Gu.ea.2023` parametrisieren eine diskrete diagonale Rekurrenz direkt mit komplexen Eigenwerten im Inneren der Einheitskreisscheibe und einer Eingabenormierung $\sqrt{1 - |\lambda|^2}$. In der Long Range Arena erzielt die LRU damit ebenso gute Ergebnisse wie zeitkontinuierliche SSMs. Dieser Ansatz gab den Anstoß zur reellwertigen RG-LRU in Griffin.

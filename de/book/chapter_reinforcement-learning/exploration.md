@@ -492,7 +492,7 @@ Drei Rechenaufgaben zur Exploration lösen:
 3. **Gruppengröße für die Exploration bei LLMs:** Für einen lösbaren Prompt gelte $p = 0.125$. Wie groß muss die Gruppe mindestens sein (Gruppengröße $K$), damit eine Gruppe von $K$ Antworten in mindestens $50\%$ der Fälle unterschiedliche Scores enthält?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:4c1eb88f-->
 1. Der Arm mit Mittelwert $0.25$ braucht $\approx 7.6 / 1.19 \approx 6.4$ Züge. Sein Regret beträgt $6.4 \times 0.65 \approx 4.2$. Der Arm mit Mittelwert $0.60$ kostet hingegen $24.4 \times 0.30 \approx 7.3$. Fast optimale Arme verursachen insgesamt mehr Regret, weil es länger dauert, sie vom besten Arm zu unterscheiden.

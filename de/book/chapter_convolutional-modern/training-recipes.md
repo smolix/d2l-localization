@@ -186,7 +186,7 @@ Zwischen 2015 und den frühen 2020er-Jahren änderten sich die Trainingsrezepte 
 1. [code] **Stochastische Tiefe im Trainingsrezept.** ● Unser kompaktes modernes Rezept verzichtet auf stochastische Tiefe. Ergänzen Sie sie in `ResNet18`:
     1. Erweitern Sie `StochasticResidual` um Downsampling-Blöcke mit Stride 2 und $1 \times 1$-Sprungverbindungen. Bauen Sie `ResNet18` mit Ausfallwahrscheinlichkeiten, die von $0$ in Block 1 linear auf $p_{\max}$ in Block 8 steigen. Wie hängt der Erwartungswert der Anzahl aktiver Residualzweige pro Vorwärtsdurchlauf von $p_{\max}$ ab?
     1. Testen Sie $p_{\max} \in \{0.1, 0.2, 0.5\}$ mit `ModernRecipe` auf `FashionMNIST10k` und vergleichen Sie die Ergebnisse mit $p_{\max} = 0$. Warum profitiert ein flaches Netz mit 8 Blöcken weniger von großen Werten für $p_{\max}$ als ein Netz mit 50 oder 100 Blöcken?
-    1. Implementieren Sie die Minibatch-Variante von :citet:`huang2016stochasticdepth`. Sie zieht für jeden Block eine einzige Bernoulli-Variable $b$ und überspringt für $b = 0$ die Berechnung des Residualzweigs vollständig. Vergleichen Sie bei $p_{\max} = 0.5$ den theoretischen Anteil übersprungener Zweige mit der gemessenen relativen Verkürzung der Trainingszeit.
+    1. Implementieren Sie die Minibatchvariante von :citet:`huang2016stochasticdepth`. Sie zieht für jeden Block eine einzige Bernoulli-Variable $b$ und überspringt für $b = 0$ die Berechnung des Residualzweigs vollständig. Vergleichen Sie bei $p_{\max} = 0.5$ den theoretischen Anteil übersprungener Zweige mit der gemessenen relativen Verkürzung der Trainingszeit.
 
 <!--en:1bf530dd-->
 [Diskussionen](https://d2l.discourse.group/t/36761)
@@ -204,7 +204,7 @@ Moderne Trainingsrezepte für konvolutionäre Netze<br>**AdamW · Kosinusplan mi
 - **ResNet-50 Strikes Back (Wightman et al., 2021):** Ein neues Trainingsrezept steigert die ImageNet-Genauigkeit eines *unveränderten* ResNet-50 von 2015 **von $76.1\%$ auf $80.4\%$** (+4.3 Prozentpunkte). Es nutzt LAMB, binäre Kreuzentropie als Verlust, RandAugment/Mixup/CutMix und 600 Epochen.
 
 <!--en:ea9cc06f-->
-- **Wissenschaftliche Grundregel:** Architekturen immer mit denselben Trainingsrezepten vergleichen. Bei einem Gewinn von 1–2 Prozentpunkten gegenüber einer nicht neu trainierten Baseline lassen sich die Beiträge von Rezept und Architektur nicht trennen.
+- **Wissenschaftliche Grundregel:** Architekturen immer mit denselben Trainingsrezepten vergleichen. Bei einem Gewinn von 1 bis 2 Prozentpunkten gegenüber einer nicht neu trainierten Baseline lassen sich die Beiträge von Rezept und Architektur nicht trennen.
 
 <!--en:47d63efd-->
 ::: {.slide title="Trainingsrezepte für die Bilderkennung 2015 und 2022"}
@@ -430,7 +430,7 @@ Prüfen Sie mit diesen drei Rechnungen, wie gut Sie die Wirkungsweise moderner T
 3. **EMA und Batchnormalisierung:** Sie setzen zur Auswertung die EMA-Schattengewichte $\bar{\boldsymbol{\theta}}$ ein. Warum passen die gleitenden Statistiken $(\hat{\mu}, \hat{\sigma}^2)$ der Batchnormalisierung möglicherweise nicht ganz zu diesen Gewichten? Wie lässt sich das beheben?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:fa7dfd6c-->
 1. Es gilt $p_y^* = 1 - 0.1 + 0.1/10 = 0.91$ und $p_k^* = 0.1/10 = 0.01$ für jede der 9 anderen Klassen. Der optimale Logit-Abstand beträgt $\log(0.91 / 0.01) = \log(91) \approx \mathbf{4.51}$ (gegenüber $\infty$ ohne Glättung).

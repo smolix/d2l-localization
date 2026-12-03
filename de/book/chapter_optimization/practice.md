@@ -437,7 +437,7 @@ Für jedes Trainingsszenario eine Diagnose stellen und eine Lösung angeben:
 [Wissen überprüfen]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:54002266-->
 1. **Nein.** AdamW dividiert $\hat{\mathbf{m}}_t$ durch $\sqrt{\hat{\mathbf{v}}_t}$. Skaliert man $\mathbf{g}_t$ durch eine niedrigere globale Clipping-Schwelle $\theta = 0.2$, ändern sich daher Zähler und Nenner im selben Verhältnis. Die Schrittweite pro Koordinate im stationären Zustand bleibt bei $\approx \eta$. Abhilfe: **die Lernrate $\eta$ senken** (z. B. auf $3 \times 10^{-3}$).

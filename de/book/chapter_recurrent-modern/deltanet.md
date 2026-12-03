@@ -408,7 +408,7 @@ Der Benchmark zeigt drei Fälle, die für ein lernbares, eingabeabhängiges Gate
 Setzen wir $\mathbf{U} = \mathbf{W} - \mathbf{Z}\mathbf{S}_0^\top$ in den Zustand am Blockende ein, erhalten wir eine affine Matrixrekursion über die $T/m$ Blöcke:
 
 <!--en:7941f9e5-->
-- **Gleicher Rechenaufwand:** Die Verkettung von $\mathbf{A}^{(c)}$ über $T/m$ Blöcke kostet $(T/m)d_k^3$ FLOPs. Das entspricht dem Aufwand $O(T d_k^2)$ für die Matrixmultiplikationen (GEMMs) innerhalb der Blöcke, wenn für die Blockgröße $m \approx d_k$ gilt.
+- **Gleicher Rechenaufwand:** Die Verkettung von $\mathbf{A}^{(c)}$ über $T/m$ Blöcke kostet $(T/m)d_k^3$ FLOPs. Das entspricht dem Aufwand $O(T d_k^2)$ für die Matrizenmultiplikationen (GEMMs) innerhalb der Blöcke, wenn für die Blockgröße $m \approx d_k$ gilt.
 
 <!--en:a0132ae6-->
 ::: {.slide title="GatedDeltaNet als direkt einsetzbare GLA-Unterklasse"}
@@ -522,7 +522,7 @@ Prüfen Sie Ihr Verständnis der Delta-Regel anhand dieser drei Fragen:
 3. Warum ist in `chunked_delta_rule` die Systemmatrix $\mathbf{M} = \mathbf{I} + \textrm{diag}(\boldsymbol{\beta})\,\textrm{tril}_{-1}(\mathbf{L} \odot \mathbf{K}\mathbf{K}^\top)$ innerhalb eines Blocks eine untere Dreiecksmatrix mit Einsen auf der Diagonale?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:cf367c97-->
 1. $\mathbf{S}_t \mathbf{k}_t = (1 - 0.5)\hat{\mathbf{v}}_t + 0.5\mathbf{v}_t = \mathbf{\tfrac{1}{2}(\hat{\mathbf{v}}_t + \mathbf{v}_t)}$ (der Mittelwert beider Werte). Für $\mathbf{q} \perp \mathbf{k}_t$ gilt $\mathbf{k}_t^\top \mathbf{q} = 0$ und damit $\mathbf{S}_t \mathbf{q} = \mathbf{\mathbf{S}_{t-1}\mathbf{q}}$ (**völlig unverändert**).
@@ -555,4 +555,4 @@ Prüfen Sie Ihr Verständnis der Delta-Regel anhand dieser drei Fragen:
 | **Gated DeltaNet** | $\mathbf{S}_t = a_t\mathbf{S}_{t-1}(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top) + \beta_t\mathbf{v}_t\mathbf{k}_t^\top$ | Kombiniert globales Abklingen pro Kopf $a_t$ mit gezieltem Überschreiben $\beta_t$ (Trefferquote $0.96+$ bei Neubelegung) |
 
 <!--en:7bb2223d-->
-| **Blockweiser WY-Algorithmus** | Dreieckssysteme für $\mathbf{M}\mathbf{W}, \mathbf{M}\mathbf{Z}$ und Scan über die Blöcke | Wertet $d_k \times d_k$-Übergangsmatrizen mit Aufwand $O(T d_k^2)$ durch parallele Matrixmultiplikationen auf Tensor Cores aus |
+| **Blockweiser WY-Algorithmus** | Dreieckssysteme für $\mathbf{M}\mathbf{W}, \mathbf{M}\mathbf{Z}$ und Scan über die Blöcke | Wertet $d_k \times d_k$-Übergangsmatrizen mit Aufwand $O(T d_k^2)$ durch parallele Matrizenmultiplikationen auf Tensor Cores aus |

@@ -425,7 +425,7 @@ Was sagt der Satz von Eckart und Young hier aus, und was sagt er *nicht*? Angeno
 ### Orthogonalisierte Aktualisierungen
 
 <!--en:035c65b5-->
-Der Optimierer Muon :cite:`Jordan.Jin.Boza.ea.2024` aktualisiert eine Gewichtsmatrix anhand seiner Momentum-Matrix $\mathbf{M}$. Als Richtung verwendet er den *Polarfaktor* von $\mathbf{M}$. Diese Matrix behält die Singulärvektoren von $\mathbf{M}$ bei und setzt jeden von null verschiedenen Singulärwert auf 1. :numref:`sec_muon` erläutert die Motivation und entwickelt den vollständigen Optimierer. Hier erarbeiten wir seine beiden Grundlagen aus der linearen Algebra. Was ist der Polarfaktor, und wie berechnen wir ihn allein durch Matrixmultiplikationen?
+Der Optimierer Muon :cite:`Jordan.Jin.Boza.ea.2024` aktualisiert eine Gewichtsmatrix anhand seiner Momentum-Matrix $\mathbf{M}$. Als Richtung verwendet er den *Polarfaktor* von $\mathbf{M}$. Diese Matrix behält die Singulärvektoren von $\mathbf{M}$ bei und setzt jeden von null verschiedenen Singulärwert auf 1. :numref:`sec_muon` erläutert die Motivation und entwickelt den vollständigen Optimierer. Hier erarbeiten wir seine beiden Grundlagen aus der linearen Algebra. Was ist der Polarfaktor, und wie berechnen wir ihn allein durch Matrizenmultiplikationen?
 
 <!--en:72c06407-->
 **Die Polarzerlegung.** Für eine quadratische Matrix $\mathbf{A}$ fügen wir $\mathbf{V}^\top\mathbf{V}=\mathbf{I}$ in die SVD ein. So zerfällt die Matrix in einen orthogonalen Faktor und eine symmetrische Streckung:
@@ -437,7 +437,7 @@ Dabei ist $\mathbf{Q}=\mathbf{U}\mathbf{V}^\top$ als Produkt orthogonaler Matriz
 Für eine rechteckige Matrix $\mathbf{M}$ mit dünner SVD $\mathbf{M}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ ist der Polarfaktor ebenfalls $\mathbf{U}\mathbf{V}^\top$. Er hat dieselben Singulärvektoren wie $\mathbf{M}$, und alle seine Singulärwerte sind 1. Folglich sind seine Spalten (für $m\ge n$) oder seine Zeilen (für $m\le n$) orthonormal. Ist $\mathbf{M}$ rangdefizient ($r<\min(m,n)$), so ist der Polarfaktor nicht eindeutig. Die kanonische Wahl ist dann $\mathbf{U}_r\mathbf{V}_r^\top$ aus der kompakten SVD. In Aufgabe :exref:`ex_mdl-svd-low-rank-polar-procrustes` zeigen Sie, dass der Faktor $\mathbf{U}\mathbf{V}^\top$ auch eine der orthogonalen Matrizen mit dem kleinsten Abstand zur quadratischen Matrix $\mathbf{A}$ in der Frobeniusnorm ist.
 
 <!--en:5b1191e1-->
-**Ungerade Polynome einer Matrix.** Für jede Gewichtsmatrix in jedem Trainingsschritt eine vollständige SVD zu berechnen wäre zu langsam. Die Singulärwerte lassen sich jedoch allein durch Matrixmultiplikationen transformieren, wobei die Singulärvektoren erhalten bleiben.
+**Ungerade Polynome einer Matrix.** Für jede Gewichtsmatrix in jedem Trainingsschritt eine vollständige SVD zu berechnen wäre zu langsam. Die Singulärwerte lassen sich jedoch allein durch Matrizenmultiplikationen transformieren, wobei die Singulärvektoren erhalten bleiben.
 
 <!--en:1356a816-->
 **Proposition (Wirkung ungerader Polynome auf die Singulärwerte).** *Sei $\mathbf{X}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ eine dünne SVD und $p(\sigma)=\sum_j c_j\sigma^{2j+1}$ ein ungerades Polynom. Dann gilt*
@@ -879,7 +879,7 @@ Bei einer um $36^\circ$ gedrehten Wolke aus 300 Punkten mit Standardabweichungen
 - **Polarfaktor ($\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$):** Nächstgelegene orthogonale Matrix ($\sigma_i \to 1$). Muon nutzt sie, um alle aktiven Richtungen mit dem Faktor eins zu aktualisieren.
 
 <!--en:16ebe4d9-->
-- **Newton-Schulz-Iteration mit Matrixmultiplikationen:** Die Iteration $\mathbf{X}_{t+1} = \tfrac{1}{2}(3\mathbf{X}_t - \mathbf{X}_t\mathbf{X}_t^\top\mathbf{X}_t)$ mit Startwert $\mathbf{M}/\|\mathbf{M}\|_F$ wendet $p(\sigma) = \tfrac{1}{2}(3\sigma - \sigma^3) \to 1$ an.
+- **Newton-Schulz-Iteration mit Matrizenmultiplikationen:** Die Iteration $\mathbf{X}_{t+1} = \tfrac{1}{2}(3\mathbf{X}_t - \mathbf{X}_t\mathbf{X}_t^\top\mathbf{X}_t)$ mit Startwert $\mathbf{M}/\|\mathbf{M}\|_F$ wendet $p(\sigma) = \tfrac{1}{2}(3\sigma - \sigma^3) \to 1$ an.
 
 <!--en:01874494-->
 ::: {.slide title="Polarzerlegung und Newton-Schulz-Iteration bei Muon (Fortsetzung)"}

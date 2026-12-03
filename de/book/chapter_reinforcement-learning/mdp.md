@@ -53,7 +53,7 @@ In diesem Kapitel verwenden wir die Symbole aus :numref:`tab_rl_notation`. Die S
 | $\ell(s)$ | Manhattan-Distanz von Zelle $s$ zum Ziel | :numref:`sec_mdp` |
 
 <!--en:e3d7dd82-->
-| $\Phi(s)$ | Potential eines Bonus zur Belohnungsformung | :numref:`sec_mdp` |
+| $\Phi(s)$ | Potential eines Bonus zur Belohnungsgestaltung | :numref:`sec_mdp` |
 
 <!--en:87877971-->
 | $x$, $y$, $r(x, y)$ | Prompt, Antwort und Score des Prüfprogramms für die Antwort | :numref:`sec_mdp` |
@@ -284,7 +284,7 @@ Der Bonus scheint den Agenten zum Ziel zu führen, lässt sich aber auch kassier
 Damit der Agent auf einem Rundweg keinen Bonus ansammeln kann, muss jeder Schritt vom Ziel weg so viel kosten, wie der Rückweg einbringt. Boni der Form
 
 <!--en:63299a58-->
-mit einer Funktion $\Phi: \mathcal{S} \to \mathbb{R}$, dem *Potential*, haben diese Eigenschaft. Auf einem Rundweg zurück zum Ausgangspunkt heben sich die Differenzen $\Phi(s') - \Phi(s)$ auf. Bis auf den Effekt der Diskontierung bringt ein Rundweg also nichts ein. Diese Konstruktion heißt *potentialbasierte Belohnungsformung* (potential-based shaping). Bei $\Phi(s) = -0.3\,\ell(s)$ bringt der Zug von 13 nach 14 einen Bonus von $0.315$, der Rückweg kostet $0.27$. Pendelt der Agent von Zelle 14 aus unbegrenzt hin und her, erhält er insgesamt $0.3$. Der Schritt ins Ziel bringt weiterhin $1.3$. Mit der angepassten Belohnung ist das Ziel demnach um genau jene Eins besser als das Pendeln, die schon die ursprüngliche Belohnung vergibt. :numref:`fig_rl_potential_shaping` stellt die beiden Boni für diesen Rundweg gegenüber. Auch der potentialbasierte Bonus hilft beim Lernen. Das Potential verteilt die Zielbelohnung entlang des Wegs, sodass der Agent schon lange vor seinem ersten Erfolg ein Lernsignal erhält.
+mit einer Funktion $\Phi: \mathcal{S} \to \mathbb{R}$, dem *Potential*, haben diese Eigenschaft. Auf einem Rundweg zurück zum Ausgangspunkt heben sich die Differenzen $\Phi(s') - \Phi(s)$ auf. Bis auf den Effekt der Diskontierung bringt ein Rundweg also nichts ein. Diese Konstruktion heißt *potentialbasierte Belohnungsgestaltung* (potential-based shaping). Bei $\Phi(s) = -0.3\,\ell(s)$ bringt der Zug von 13 nach 14 einen Bonus von $0.315$, der Rückweg kostet $0.27$. Pendelt der Agent von Zelle 14 aus unbegrenzt hin und her, erhält er insgesamt $0.3$. Der Schritt ins Ziel bringt weiterhin $1.3$. Mit der angepassten Belohnung ist das Ziel demnach um genau jene Eins besser als das Pendeln, die schon die ursprüngliche Belohnung vergibt. :numref:`fig_rl_potential_shaping` stellt die beiden Boni für diesen Rundweg gegenüber. Auch der potentialbasierte Bonus hilft beim Lernen. Das Potential verteilt die Zielbelohnung entlang des Wegs, sodass der Agent schon lange vor seinem ersten Erfolg ein Lernsignal erhält.
 
 <!--en:3a841128-->
 ![Zwei Boni in den Zellen 13 und 14 neben dem Ziel G, ohne Rutschen. Jeder Pfeil trägt die angepasste Belohnung des Zugs. (a) Der Annäherungsbonus bringt $0.3$ für den Zug zum Ziel hin und nichts für den Rückweg. Unbegrenztes Pendeln von Zelle 14 aus ist also $2.9$ wert, mehr als die $1.3$ für den Schritt ins Ziel. (b) Das Potential $\Phi = -0.3\,\ell$ vergütet den Zug zum Ziel hin mit $0.315$ und zieht für den Rückweg $0.27$ ab. Pendeln ist jetzt nur noch $0.3$ wert. Der Schritt ins Ziel ist die bessere Wahl.](../img/mdl-rl-potential-shaping.svg)
@@ -401,7 +401,7 @@ Ein Markov-Entscheidungsprozess beschreibt Entscheidungen über mehrere Schritte
 [Diskussionen](https://d2l.discourse.group/t/36794)
 
 <!--en:b6686ba3-->
-Markov-Entscheidungsprozesse<br>**Zustände, Aktionen, Übergangskern und Belohnung · diskontierter Ertrag und Horizont · Terminierung und Abbruch · Zustandserweiterung · potentialbasierte Belohnungsformung · Aufgabe mit Prüfprogramm**
+Markov-Entscheidungsprozesse<br>**Zustände, Aktionen, Übergangskern und Belohnung · diskontierter Ertrag und Horizont · Terminierung und Abbruch · Zustandserweiterung · potentialbasierte Belohnungsgestaltung · Aufgabe mit Prüfprogramm**
 
 <!--en:985603f0-->
 ::: {.slide title="Handeln unter Unsicherheit: das Dilemma in Zelle 9"}
@@ -657,7 +657,7 @@ Bei der autoregressiven Sprachgenerierung mit abschließender Antwortprüfung ve
 [Wissen überprüfen]{.kicker}
 
 <!--en:9084a7af-->
-Prüfen Sie Ihr Verständnis von MDP-Modellierung, Abbruch und Belohnungsformung:
+Prüfen Sie Ihr Verständnis von MDP-Modellierung, Abbruch und Belohnungsgestaltung:
 
 <!--en:0727bb81-->
 1. **Wahl des Markov-Zustands:** Warum bildet ein einzelnes Videobild von Pong keinen Markov-Zustand? Welche minimale Zustandserweiterung stellt die Markov-Eigenschaft wieder her?
@@ -669,7 +669,7 @@ Prüfen Sie Ihr Verständnis von MDP-Modellierung, Abbruch und Belohnungsformung
 3. **Randbedingung für das Potential:** Bei $\Phi(s) = -0.3\,\ell(s)$ müssen wir für die vier Löcher ausdrücklich $\Phi(s) = 0$ setzen, bevor wir einzelne Episoden simulieren. Warum?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:2b48a34a-->
 1. Ein Bild zeigt den Ort des Balls. Für seine Geschwindigkeit fehlen Richtung und Tempo. Aus 2 aufeinanderfolgenden Bildern liefert die endliche Differenz die Geschwindigkeit, und die Markov-Eigenschaft gilt wieder.
@@ -702,7 +702,7 @@ Prüfen Sie Ihr Verständnis von MDP-Modellierung, Abbruch und Belohnungsformung
 | **Markov-Zustand** | $P(s_{t+1} \mid s_t, a_t, s_{<t}) = P(s_{t+1} \mid s_t, a_t)$ | Lässt sich durch Ergänzen von Geschwindigkeiten, Restzeit oder Informationen aus der Vorgeschichte herstellen |
 
 <!--en:80707c61-->
-| **Potentialbasierte Belohnungsformung** | $\tilde{r} = r + \gamma\Phi(s') - \Phi(s)$, $\Phi(\textrm{term}) = 0$ | Auf Rundwegen entsteht eine Teleskopsumme. Dadurch bleibt die optimale Strategie auch bei häufigen Fortschrittssignalen erhalten |
+| **Potentialbasierte Belohnungsgestaltung** | $\tilde{r} = r + \gamma\Phi(s') - \Phi(s)$, $\Phi(\textrm{term}) = 0$ | Auf Rundwegen entsteht eine Teleskopsumme. Dadurch bleibt die optimale Strategie auch bei häufigen Fortschrittssignalen erhalten |
 
 <!--en:16d02d10-->
 | **Aufgabe mit Prüfprogramm** | $x \sim \mu_0,\; y \sim \pi_\theta(\cdot \mid x),\; r(x, y)$ | Reduziert die Textgenerierung großer Sprachmodelle mit deterministischen Übergängen auf einen kontextuellen Banditen mit einem Schritt |

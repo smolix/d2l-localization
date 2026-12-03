@@ -400,7 +400,7 @@ Finden Sie den statistischen oder technischen Fehler in jedem Codebeispiel:
 3. **Beispiel C:** `pd.get_dummies(train_df)` und `pd.get_dummies(test_df)` getrennt aufrufen, obwohl `"Slate"` in `train_df` vorkommt, aber nie in `test_df`.
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:357fefc8-->
 1. **Datenleckage:** Die Testzeilen $800\ldots N$ haben $\mu$ und $\sigma$ beeinflusst. `mu, sigma` nur aus `train` berechnen, dann `train` und `test` mit diesen Trainingsparametern transformieren.
@@ -409,7 +409,7 @@ Finden Sie den statistischen oder technischen Fehler in jedem Codebeispiel:
 2. **Künstliche metrische Ordnung:** Ein einziges Gewicht $w_{\text{neigh}}$ erzwingt $\hat{y}(\text{Suburb}) - \hat{y}(\text{Downtown}) = \hat{y}(\text{Rural}) - \hat{y}(\text{Suburb})$. Verwenden Sie die One-Hot-Kodierung.
 
 <!--en:c6f50498-->
-3. **Unterschiedliche Merkmalsdimensionen:** In `test_df` fehlt die Spalte `RoofType_Slate`. Bei der Matrixmultiplikation passen die Formen nicht zusammen oder die Gewichte sind falsch zugeordnet. Passen Sie `test_df` an die Spalten von `train_df` an.
+3. **Unterschiedliche Merkmalsdimensionen:** In `test_df` fehlt die Spalte `RoofType_Slate`. Bei der Matrizenmultiplikation passen die Formen nicht zusammen oder die Gewichte sind falsch zugeordnet. Passen Sie `test_df` an die Spalten von `train_df` an.
 
 <!--en:ee7b98bb-->
 ::: {.slide title="Bereinigte DataFrames in zusammenhängende float32-Tensoren umwandeln"}

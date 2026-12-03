@@ -90,7 +90,7 @@ Prüfen Sie vor dem ersten Abschnitt Ihre Intuition anhand zweier Grundfragen, d
 2. **Speicherbedarf von Aktivierungen und Parametern:** Wir trainieren ein tiefes Netz mit Minibatches der Größe $n = 256$. Warum kann der Aktivierungsspeicher den Parameterspeicher leicht übersteigen, selbst wenn jede versteckte Schicht schmaler ist als die Eingabe?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:c9289f5b-->
 1. **Nein:** Das Produkt $(\mathbf{X}\mathbf{W}^{(1)})\mathbf{W}^{(2)}\cdots\mathbf{W}^{(10)}$ lässt sich zu einer einzigen Matrix $\mathbf{X}\mathbf{W}$ zusammenfassen. Ihr Rang beträgt höchstens $256$ und an der Ausgabe höchstens $10$. Nur nichtlineare Aktivierungen verhindern diese algebraische Reduktion.

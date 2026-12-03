@@ -251,7 +251,7 @@ Hält die Gewichtsmatrix jeder Schicht die Vektorlängen im Mittel nicht nahe be
 ## Zusammenfassung
 
 <!--en:2339a129-->
-Mit linearer Algebra lassen sich Modelle für ganze Minibatches kompakt ausdrücken. Fassen wir $256$ zu Vektoren umgeformte Bilder in $\mathbf{X} \in \mathbb{R}^{256 \times 784}$ zusammen, ergeben sich alle $2{,}560$ Kategoriescores aus $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$. Reduktionen fassen Einträge entlang bestimmter Achsen zusammen (`keepdims=True` behält die Achse mit Länge $1$ für Broadcasting bei). Skalarprodukte $\mathbf{x}^\top\mathbf{y} = \sum_i x_i y_i$ bilden die Grundlage für Matrix-Vektor-Produkte $\mathbf{A}\mathbf{x}$ und Matrix-Matrix-Produkte $\mathbf{A}\mathbf{B}$ (mit einem Aufwand von $\approx 2mkn$ FLOPs). Normen ($\ell_2$-, $\ell_1$-, $\ell_p$-, Frobenius- und Spektralnorm) messen die Größe von Vektoren und Matrizen. Normierte Skalarprodukte ergeben die Kosinusähnlichkeit $\cos\theta = \mathbf{x}^\top\mathbf{y}/(\|\mathbf{x}\|\|\mathbf{y}\|)$. Eigenvektoren ($\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$) erklären, warum wiederholte Matrixmultiplikation die Komponenten mit $\lambda^k$ skaliert. Bei einer nicht symmetrischen Matrix beschreiben die Singulärwerte die Streckung. Der größte davon ist die Spektralnorm.
+Mit linearer Algebra lassen sich Modelle für ganze Minibatches kompakt ausdrücken. Fassen wir $256$ zu Vektoren umgeformte Bilder in $\mathbf{X} \in \mathbb{R}^{256 \times 784}$ zusammen, ergeben sich alle $2{,}560$ Kategoriescores aus $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$. Reduktionen fassen Einträge entlang bestimmter Achsen zusammen (`keepdims=True` behält die Achse mit Länge $1$ für Broadcasting bei). Skalarprodukte $\mathbf{x}^\top\mathbf{y} = \sum_i x_i y_i$ bilden die Grundlage für Matrix-Vektor-Produkte $\mathbf{A}\mathbf{x}$ und Matrix-Matrix-Produkte $\mathbf{A}\mathbf{B}$ (mit einem Aufwand von $\approx 2mkn$ FLOPs). Normen ($\ell_2$-, $\ell_1$-, $\ell_p$-, Frobenius- und Spektralnorm) messen die Größe von Vektoren und Matrizen. Normierte Skalarprodukte ergeben die Kosinusähnlichkeit $\cos\theta = \mathbf{x}^\top\mathbf{y}/(\|\mathbf{x}\|\|\mathbf{y}\|)$. Eigenvektoren ($\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$) erklären, warum wiederholte Matrizenmultiplikation die Komponenten mit $\lambda^k$ skaliert. Bei einer nicht symmetrischen Matrix beschreiben die Singulärwerte die Streckung. Der größte davon ist die Spektralnorm.
 
 <!--en:2294243a-->
 ## Übungen
@@ -288,7 +288,7 @@ Mit linearer Algebra lassen sich Modelle für ganze Minibatches kompakt ausdrüc
     1. Ein tiefes neuronales Netz speichert seine lernbaren Parameter in einer Liste von Gewichts- und Bias-Tensoren unterschiedlicher Ordnung und Form. Beim Überwachen des Trainings oder beim Begrenzen der Gradienten (:numref:`sec_rnn-scratch`) benötigen wir häufig eine einzige globale $\ell_2$-Norm aller zu einem großen Vektor verketteten Parameter. Drücken Sie diese globale $\ell_2$-Norm durch die einzelnen Tensornormen aus, ohne die Tensoren in Vektoren umzuformen oder zu verketten. Prüfen Sie Ihre Formel im Code an drei Tensoren der Formen $(3, 4)$, $(4,)$ und $(2, 3, 5)$.
 
 <!--en:d06354fd-->
-1. **Assoziativität der Matrixmultiplikation und Rechenaufwand.** Die Matrixmultiplikation ist assoziativ, mathematisch gilt also $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$. Trotzdem kann die Klammerung einer Kette von Matrixprodukten den Rechenaufwand um Größenordnungen verändern. Gegeben seien $\mathbf{A} \in \mathbb{R}^{1000 \times 50000}$, $\mathbf{B} \in \mathbb{R}^{50000 \times 20}$ und $\mathbf{C} \in \mathbb{R}^{20 \times 10000}$. Berechnen Sie für $(\mathbf{A}\mathbf{B})\mathbf{C}$ und $\mathbf{A}(\mathbf{B}\mathbf{C})$ jeweils die Gesamtzahl der FLOPs und die Anzahl der Einträge in der Zwischenmatrix. Um welche Faktoren unterscheiden sich Rechenaufwand und Speicherbedarf für das Zwischenergebnis bei den beiden Reihenfolgen?
+1. **Assoziativität der Matrizenmultiplikation und Rechenaufwand.** Die Matrizenmultiplikation ist assoziativ, mathematisch gilt also $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$. Trotzdem kann die Klammerung einer Kette von Matrixprodukten den Rechenaufwand um Größenordnungen verändern. Gegeben seien $\mathbf{A} \in \mathbb{R}^{1000 \times 50000}$, $\mathbf{B} \in \mathbb{R}^{50000 \times 20}$ und $\mathbf{C} \in \mathbb{R}^{20 \times 10000}$. Berechnen Sie für $(\mathbf{A}\mathbf{B})\mathbf{C}$ und $\mathbf{A}(\mathbf{B}\mathbf{C})$ jeweils die Gesamtzahl der FLOPs und die Anzahl der Einträge in der Zwischenmatrix. Um welche Faktoren unterscheiden sich Rechenaufwand und Speicherbedarf für das Zwischenergebnis bei den beiden Reihenfolgen?
 
 <!--en:561876fb-->
 1. [code] **Matrix aller paarweisen euklidischen Abstände ohne Schleifen.** ● Gegeben seien zwei Sammlungen von $50$ Vektoren im $\mathbb{R}^8$. Sie stehen als Zeilen in $\mathbf{X} \in \mathbb{R}^{50 \times 8}$ und $\mathbf{Y} \in \mathbb{R}^{50 \times 8}$. Wir wollen die $50 \times 50$-Matrix $\mathbf{D}$ der quadrierten euklidischen Abstände $D_{ij} = \|\mathbf{x}_i - \mathbf{y}_j\|_2^2$ ohne Python-Schleifen berechnen:
@@ -419,7 +419,7 @@ Lineare Algebra als rechnerische Grundlage des Deep Learning<br>**Tensoren und S
   $$\mathbf{x}^\top \mathbf{y} = \langle \mathbf{x}, \mathbf{y} \rangle = \sum_{i=1}^{d} x_i y_i = \|\mathbf{x}\|_2 \|\mathbf{y}\|_2 \cos\theta$$
 
 <!--en:57eda7b1-->
-- **Bedeutung im Deep Learning:** Die Voraktivierung $\mathbf{w}^\top \mathbf{x} + b$ eines einzelnen Neurons ist ein Skalarprodukt mit addiertem Bias. Gelten $w_i \geq 0$ und $\sum_i w_i = 1$, berechnet $\mathbf{w}^\top \mathbf{x}$ ein konvex gewichtetes Mittel.
+- **Bedeutung im Deep Learning:** Die Präaktivierung $\mathbf{w}^\top \mathbf{x} + b$ eines einzelnen Neurons ist ein Skalarprodukt mit addiertem Bias. Gelten $w_i \geq 0$ und $\sum_i w_i = 1$, berechnet $\mathbf{w}^\top \mathbf{x}$ ein konvex gewichtetes Mittel.
 
 <!--en:a866b490-->
 ::: {.slide title="Kosinusähnlichkeit und Cauchy-Schwarz-Ungleichung"}
@@ -509,7 +509,7 @@ Gegeben seien der zu Zeilenvektoren umgeformte Minibatch `X` der Form `(256, 784
 3. Ein Minibatch enthalte zufällig $n = 784$ Bilder, sodass `X` quadratisch ist (`(784, 784)`). Was ergibt `X - X.mean(axis=1)` *ohne* `keepdims=True`?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:1039b8e9-->
 1. Die inneren Dimensionen $784 \neq 10$ passen nicht zusammen. Transponieren mit **`X @ W_T.T`** bringt `(256, 784) @ (784, 10) -> (256, 10)` zur Deckung.
@@ -563,7 +563,7 @@ Gegeben seien der zu Zeilenvektoren umgeformte Minibatch `X` der Form `(256, 784
 ::: {.slide title="Potenziteration und Spektralnorm"}
 
 <!--en:bfa75699-->
-[Wiederholte Matrixmultiplikation]{.kicker}
+[Wiederholte Matrizenmultiplikation]{.kicker}
 
 <!--en:5ef7357f-->
 - Die Entwicklung einer beliebigen Eingabe $\mathbf{x} = \sum_{i=1}^n c_i \mathbf{v}_i$ in der Orthonormalbasis aus Eigenvektoren zeigt die Wirkung wiederholter Multiplikation:

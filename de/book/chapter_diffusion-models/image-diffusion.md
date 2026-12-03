@@ -339,7 +339,7 @@ Bei voller Auflösung brauchen $3 \times 3$-Faltungen $14$ Schichten, damit das 
 - **Skip-Verbindungen in voller Auflösung:** Das Anhängen der Merkmalskarten des Encoders an die Decoderstufen erhält scharfe Kanten, die am $7 \times 7$-Flaschenhals verschwimmen würden.
 
 <!--en:55215043-->
-- **Konditionierung je Block (`UNetBlock`):** GroupNorm (8 Gruppen, getrennte Statistiken für verschiedene Rauschpegel im Batch) + SiLU + $3 \times 3$-Faltung. Eine lineare Projektion der gemeinsamen Zeit- und Label-Einbettung liefert einen additiven Bias pro Kanal.
+- **Konditionierung je Block (`UNetBlock`):** GroupNorm (8 Gruppen, getrennte Statistiken für verschiedene Rauschpegel im Batch) + SiLU + $3 \times 3$-Faltung. Eine lineare Projektion der gemeinsamen Zeit- und Labeleinbettung liefert einen additiven Bias pro Kanal.
 
 <!--en:98d1d8d2-->
 ::: {.slide title="Verteilung der Parameter und FLOPs" layout="tight"}
@@ -366,7 +366,7 @@ Bei voller Auflösung brauchen $3 \times 3$-Faltungen $14$ Schichten, damit das 
 [Ein Netz, zwei Vektorfelder]{.kicker}
 
 <!--en:25d3f0c2-->
-- **Token für das Null-Label ($\varnothing = 10$):** In jedem Minibatch aus $128$ Bildern werden zufällig $10\%$ der Klassenlabels durch $\varnothing = 10$ ersetzt. Das entspricht Zeile 11 der Tabelle für die Label-Einbettung mit den Maßen $11 \times$ `emb_dim`.
+- **Token für das Null-Label ($\varnothing = 10$):** In jedem Minibatch aus $128$ Bildern werden zufällig $10\%$ der Klassenlabels durch $\varnothing = 10$ ersetzt. Das entspricht Zeile 11 der Tabelle für die Labeleinbettung mit den Maßen $11 \times$ `emb_dim`.
 
 <!--en:f9592cff-->
 - **Gemeinsame Repräsentation:** Ein U-Net lernt ohne zusätzliche Parameter sowohl die klassenbedingte Geschwindigkeit $\mathbf{u}_{\boldsymbol\theta}(\mathbf{x}_t, t, c)$ ($90\%$) als auch die unbedingte Geschwindigkeit $\mathbf{u}_{\boldsymbol\theta}(\mathbf{x}_t, t, \varnothing)$ ($10\%$).
@@ -591,7 +591,7 @@ Fragen zur Architektur des U-Nets, zur Kalibrierung des Fréchet-Abstands und zu
 2. **FD bei unterschiedlichen Stichprobengrößen:** Modell A erreicht $\mathrm{FD} = 0.85$ bei $n = 1{,}000$ Bildern, Modell B erreicht $\mathrm{FD} = 0.80$ bei $n = 5{,}000$ Bildern (mit demselben `FeatureCNN`). Welches Modell liegt näher an der realen Verteilung?
 
 <!--en:f5d5ea52-->
-3. **Guidance für Gauß-Verteilungen:** Eine Klasse $\mathcal{N}(1, 0.5^2)$ liegt innerhalb von $\mathcal{N}(0, 2)$. Welche Varianz $v$, Standardabweichung $\sqrt{v}$ und welchen Mittelwert ergibt die statische Umgewichtung bei Guidance-Skala $\gamma = 2$?
+3. **Guidance für Gauß-Verteilungen:** Eine Klasse $\mathcal{N}(1, 0.5^2)$ liegt innerhalb von $\mathcal{N}(0, 2)$. Welche Werte ergeben sich bei Guidance-Skala $\gamma = 2$ für Varianz $v$, Standardabweichung $\sqrt{v}$ und Mittelwert der statischen Umgewichtung?
 
 <!--en:557b98b6-->
 **Lösungen:**

@@ -670,7 +670,7 @@ Prüfen Sie Ihr Verständnis der mathematischen Grundlagen von SAC:
 3. **Rückstellkraft des Jacobi-Terms:** Welchen Wert liefert $\log(1 - \tanh^2 u) = 2(\log 2 - u - \operatorname{softplus}(-2u))$ für die Ableitung $\frac{\partial}{\partial u}\big[-\beta \log(1 - \tanh^2 u)\big]$ im Akteurverlust? Was geschieht, wenn Sie die abgesicherte Formel $\log(1 - \tanh^2 u + 10^{-6})$ bei $u = 12$ in `float32` verwenden?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:7ecb603d-->
 1. Der Akteurverlust wird zu $-\min_{j=1,2} Q_{w_j}(s, c\tanh\mu_\theta(s))$. Wir erhalten **DDPG mit den beiden Kritikern von TD3**. Weil die Strategie deterministisch ist, braucht sie bei der Datenerhebung zusätzliches Rauschen auf den Aktionen.

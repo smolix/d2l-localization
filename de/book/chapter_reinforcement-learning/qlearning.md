@@ -569,7 +569,7 @@ Prüfen Sie Ihr Verständnis von TD-Aktualisierungen, Schrittweiten und empirisc
 3. **Schwachstelle des Modells:** Was nimmt der empirische Übergangskern $\hat{P}$ bei der Planung nach dem Prinzip der Sicherheitsäquivalenz über ein Zustand-Aktion-Paar $(s, a)$ an, wenn der Agent es nur einmal ausprobiert hat und dabei zufällig in ein Loch gerutscht ist?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:a6beb8c3-->
 1. Das Ziel ist ein Endzustand. Daher beträgt der Zielwert $y = 1.0$, der TD-Fehler ist $\delta = 1.0 - 0.25 = +0.75$, und es gilt $Q(14, \textrm{right}) \leftarrow 0.25 + 0.5(0.75) = 0.625$.

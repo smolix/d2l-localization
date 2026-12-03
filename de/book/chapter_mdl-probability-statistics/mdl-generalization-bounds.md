@@ -74,7 +74,7 @@ Jede zusätzliche Einheit von $\log|\mathcal F|$ erfordert $1/(2t^2)$ weitere Be
 Diese logarithmische Abhängigkeit folgt unmittelbar aus dem exponentiellen Abfall der Hoeffding-Schranke. Verwenden wir stattdessen die Chebyshev-Ungleichung, so hat ein Verlust mit Werten in $[0,1]$ eine Varianz von höchstens $\tfrac14$. Dieselbe boolesche Ungleichung liefert dann $t=\sqrt{|\mathcal F|/(4n\delta)}$. Für 2000 Konfigurationen auf 10 000 Beispielen bei $\delta=0.05$ ergibt Chebyshev $t=1$. Das umfasst den gesamten Wertebereich des Verlusts und sagt daher nichts aus. Hoeffding liefert hingegen $t=0.024$.
 
 <!--en:a950a4c0-->
-Schon der erste Beweisschritt braucht eine entscheidende Voraussetzung. Die Kandidatenklasse $\mathcal F$ muss vor dem Ziehen der Stichprobe feststehen. Eine öffentliche Benchmark-Rangliste verletzt diese Annahme, sobald neue Einreichungen von den Testscores früherer Einreichungen abhängen :cite:`Dwork.Feldman.Hardt.ea.2015`. Passen sich die Kandidaten an die zurückgehaltenen Daten an, verschlechtert sich die Fehlerschranke. Statt der Größenordnung $\sqrt{\log k/n}$ für $k$ feste Kandidaten ergibt sich die Größenordnung $\sqrt{k/n}$ für ein adaptives Mehrheitsvotum aus $k$ zufällig ratenden Prädiktoren (Übung :exref:`ex_mdl-concentration-generalization-leaderboard-attack`).
+Schon der erste Beweisschritt braucht eine entscheidende Voraussetzung. Die Kandidatenklasse $\mathcal F$ muss vor dem Ziehen der Stichprobe feststehen. Eine öffentliche Benchmark-Rangliste verletzt diese Annahme, sobald neue Einreichungen von den Test-Scores früherer Einreichungen abhängen :cite:`Dwork.Feldman.Hardt.ea.2015`. Passen sich die Kandidaten an die zurückgehaltenen Daten an, verschlechtert sich die Fehlerschranke. Statt der Größenordnung $\sqrt{\log k/n}$ für $k$ feste Kandidaten ergibt sich die Größenordnung $\sqrt{k/n}$ für ein adaptives Mehrheitsvotum aus $k$ zufällig ratenden Prädiktoren (Übung :exref:`ex_mdl-concentration-generalization-leaderboard-attack`).
 
 <!--en:8376d04b-->
 ## Rademacher-Komplexität
@@ -464,7 +464,7 @@ Wiederholen wir das Experiment mit $1{,}000$ Münzen $2{,}000$-mal, so verfehlt 
 [Nichtadaptive und adaptive Abfragen]{.kicker}
 
 <!--en:f46833e8-->
-- **Nichtadaptive Auswahl ($\sqrt{\log k / n}$):** Stehen alle $k$ Kandidaten *vor* der Einsicht in die Testscores fest, gilt die logarithmische Schranke aus der booleschen Ungleichung selbst für $k = 10^6$.
+- **Nichtadaptive Auswahl ($\sqrt{\log k / n}$):** Stehen alle $k$ Kandidaten *vor* der Einsicht in die Test-Scores fest, gilt die logarithmische Schranke aus der booleschen Ungleichung selbst für $k = 10^6$.
 
 <!--en:dab51e40-->
 - **Adaptiver Angriff nach Blum und Hardt ($\sqrt{k / n}$):** Wer nach jeder Abfrage die Rangliste einsieht, kann $k$ zufällige Münzwurfvektoren einreichen und die mit Fehler $\le 1/2$ behalten. Ihr Mehrheitsvotum senkt den Fehler auf den zurückgehaltenen Daten auf $\frac{1}{2} - \Omega(\sqrt{k/n})$, während der wahre Fehler $50\%$ bleibt.

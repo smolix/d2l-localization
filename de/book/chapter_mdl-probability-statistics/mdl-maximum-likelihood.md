@@ -906,7 +906,7 @@ Das Produkt der Likelihood der Münze $\theta^{n_H}(1-\theta)^{n_T}$ und der kon
 | Konzept | Mathematische Form | Bedeutung für Statistik und Deep Learning |
 
 <!--en:a9205731-->
-| **Negative Log-Likelihood** | $\ell(\boldsymbol{\theta}) = -\sum_{i=1}^n \log p(x_i \mid \boldsymbol{\theta})$ | Verhindert Unterlauf und macht aus Produkten additive Minibatch-Verluste |
+| **Negative Log-Likelihood** | $\ell(\boldsymbol{\theta}) = -\sum_{i=1}^n \log p(x_i \mid \boldsymbol{\theta})$ | Verhindert Unterlauf und macht aus Produkten additive Minibatchverluste |
 
 <!--en:9993fdb3-->
 | **Zerlegung in Entropie und KL-Divergenz** | $\frac{1}{n}\ell(\boldsymbol{\theta}) = H(\hat{p}_{\mathrm{data}}) + D_{\mathrm{KL}}(\hat{p}_{\mathrm{data}} \,\|\, p_{\boldsymbol{\theta}})$ | Der MLE minimiert die Vorwärts-KL-Divergenz oberhalb der durch die Datenentropie gegebenen Untergrenze |

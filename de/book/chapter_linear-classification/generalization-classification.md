@@ -274,7 +274,7 @@ Selbst wenn alle $k$ Modelle vor der Auswertung auf $\mathcal{D}$ feststehen: We
 ::: {.slide title="Warum die Schranke bei adaptiver Überanpassung versagt"}
 
 <!--en:d3c98ad0-->
-[Wenn frühere Testscores den nächsten Modellentwurf bestimmen]{.kicker}
+[Wenn frühere Test-Scores den nächsten Modellentwurf bestimmen]{.kicker}
 
 <!--en:288dfc5c-->
 Fließen Ergebnisse auf dem Testdatensatz in den Entwurf des nächsten Modells ein (*adaptive Wiederverwendung*), versagt die $\sqrt{\log k}$-Schranke durch Überanpassung:

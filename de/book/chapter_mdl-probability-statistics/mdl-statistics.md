@@ -437,7 +437,7 @@ Wie jede lineare Approximation hat die Delta-Methode klare Grenzen. Erstens setz
 ## Das Bootstrap-Verfahren
 
 <!--en:9fdf1c09-->
-Bisher haben wir jeden Standardfehler mit einer analytischen Formel berechnet. Viele praktisch wichtige Größen schwanken jedoch ebenso wie die Genauigkeit von Testdatensatz zu Testdatensatz, ohne dass es eine einfache Formel für ihre Varianz gibt. Beispiele sind der Stichprobenmedian, die AUC und der BLEU-Score. Das Bootstrap-Verfahren löst dieses Problem, indem es die Stichprobenverteilung direkt aus den Daten simuliert. Zuerst prüfen wir das Verfahren an einem Beispiel mit bekanntem Ergebnis. Dann wenden wir es dort an, wo eine einfache Formel fehlt. Schließlich untersuchen wir zwei aufschlussreiche Fälle, in denen es versagt.
+Bisher haben wir jeden Standardfehler mit einer analytischen Formel berechnet. Viele praktisch wichtige Größen schwanken jedoch ebenso wie die Genauigkeit von Testdatensatz zu Testdatensatz, ohne dass es eine einfache Formel für ihre Varianz gibt. Beispiele sind der Stichprobenmedian, die AUC und der BLEU-Wert. Das Bootstrap-Verfahren löst dieses Problem, indem es die Stichprobenverteilung direkt aus den Daten simuliert. Zuerst prüfen wir das Verfahren an einem Beispiel mit bekanntem Ergebnis. Dann wenden wir es dort an, wo eine einfache Formel fehlt. Schließlich untersuchen wir zwei aufschlussreiche Fälle, in denen es versagt.
 
 <!--en:573bedc0-->
 ### Das Plug-in-Prinzip

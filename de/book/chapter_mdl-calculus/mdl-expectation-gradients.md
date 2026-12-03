@@ -363,7 +363,7 @@ Hat der pfadweise Schätzer immer eine kleinere Varianz als der Score-Funktionss
 [Eigenschaften im Vergleich]{.kicker}
 
 <!--en:0498280d-->
-| Eigenschaft oder Voraussetzung | Score-Funktion (REINFORCE) | Pfadweise (Reparametrisierung) | Relaxation oder Straight-Through (z. B. Gumbel-Softmax) |
+| Eigenschaft oder Voraussetzung | Score-Funktion (REINFORCE) | Pfadweise (Reparametrisierung) | Relaxation oder Straight-Through (z. B. Gumbel-Softmax) |
 
 <!--en:e17bf90c-->
 | **Grundformel** | $g(X)\,\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)$ | $\nabla_{\boldsymbol{\theta}}g(T_{\boldsymbol{\theta}}(\mathbf{z}))$ $= \mathbf{J}_{T}^\top \nabla_x g$ | Glatte Ersatzfunktion $z_\tau = \sigma((\theta+\zeta)/\tau)$ differenzieren |
@@ -405,7 +405,7 @@ Drei Fragen zur Leibniz-Regel, zur Score-Funktion und zum pfadweisen Schätzer b
 [Wiederholung und Übung]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:9f92ab87-->
 1. Der Erwartungswert beträgt $\mathbb{E}[X^2(-1/\theta)] = -\frac{1}{\theta}\frac{\theta^2}{3} = -\frac{\theta}{3}$. Das entspricht dem bloßen Vertauschen im Inneren, $\int_0^\theta x^2 \partial_\theta(1/\theta)\,dx$. Dabei fehlt der Term $f(\theta, \theta)b'(\theta) = \theta^2(1/\theta)(1) = +\theta$ für die obere Grenze aus der Leibniz-Regel ($-\frac{\theta}{3} + \theta = +\frac{2\theta}{3}$).

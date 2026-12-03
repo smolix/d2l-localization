@@ -334,7 +334,7 @@ Die folgenden drei Aufgaben lösen:
 3. **Verdopplung der Auflösung:** Die Bildauflösung der Eingabe steigt von $224 \times 224$ auf $448 \times 448$. Um welchen Faktor ändern sich bei einer Faltungsschicht (a) die Parameteranzahl, (b) die Anzahl der Multiplikationsadditionen und (c) der Aktivierungsspeicher?
 
 <!--en:2bc32333-->
-**Antworten:**
+**Lösungen:**
 (1) Fenster oben rechts in Kanal 0: $1{\cdot}0 + 2{\cdot}1 + 4{\cdot}2 + 5{\cdot}3 = 25$. Dasselbe Fenster in Kanal 1: $2{\cdot}1 + 3{\cdot}2 + 5{\cdot}3 + 6{\cdot}4 = 47$. Summe: $25 + 47 = 72$.
 (2) Ausgabeform: $16 \times 10 \times 10$. Parameter: $16 \times 6 \times 25 + 16 = 2{,}416$. MACs: $10^2 \times 2{,}400 = 240{,}000$.
 (3) (a) Parameter: **$1\times$** (unverändert). (b) Multiplikationsadditionen: **$4\times$** ($h_\textrm{o} w_\textrm{o}$ vervierfacht sich). (c) Aktivierungsspeicher: **$4\times$**.

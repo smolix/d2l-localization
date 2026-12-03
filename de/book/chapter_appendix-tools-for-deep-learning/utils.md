@@ -56,7 +56,7 @@ Aus Gründen der Abwärtskompatibilität behalten wir die folgenden älteren Hil
 ### Einbettungsgradienten für kleine Vokabulare
 
 <!--en:1ef3045b-->
-Beim Berechnen des Gradienten eines Einbettungszugriffs wird der Gradient jeder Position zur Zeile des dortigen Tokens addiert. XLA führt diese Additionen mit atomaren Operationen aus. In einem Minibatch aus Text stehen an Tausenden von Positionen dieselben wenigen häufigen Token, etwa die Bytes für das Leerzeichen und für `e`. Die Additionen in derselben Zeile müssen aufeinander warten. Auf einer GPU kann die Summierung dadurch mehrere Dutzend Mal so lange dauern wie bei zufälligen Token. Bei Vokabularen mit bis zu 1024 Token berechnet `Embed` dieselbe Summe als ein einziges Matrixprodukt aus den One-Hot-Zeilen der Token und den Gradienten. Ansonsten verhält sich die Klasse wie `nnx.Embed`. Die JAX-Modelle des Buchs verwenden sie für ihre Token-Tabellen.
+Beim Berechnen des Gradienten eines Einbettungszugriffs wird der Gradient jeder Position zur Zeile des dortigen Tokens addiert. XLA führt diese Additionen mit atomaren Operationen aus. In einem Minibatch aus Text stehen an Tausenden von Positionen dieselben wenigen häufigen Token, etwa die Bytes für das Leerzeichen und für `e`. Die Additionen in derselben Zeile müssen aufeinander warten. Auf einer GPU kann die Summierung dadurch mehrere Dutzend Mal so lange dauern wie bei zufälligen Token. Bei Vokabularen mit bis zu 1024 Token berechnet `Embed` dieselbe Summe als ein einziges Matrixprodukt aus den One-Hot-Zeilen der Token und den Gradienten. Ansonsten verhält sich die Klasse wie `nnx.Embed`. Die JAX-Modelle des Buchs verwenden sie für ihre Tokentabellen.
 
 <!--en:d06b6a5e-->
 ## Verfügbarkeit in den einzelnen Frameworks
@@ -233,7 +233,7 @@ Prüfen Sie Ihr Verständnis der Implementierung und der numerischen Verfahren i
 [Prüfen Sie Ihr Verständnis]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:80b52324-->
 1. Im interaktiven Notebook aktualisiert `show(final=False)` die angezeigte SVG-Abbildung nach jeweils wenigen Minibatches. Beim automatischen Erstellen des Buchs (`D2L_NB_CAPTURE=1`) entfallen die Zwischenansichten. Dadurch muss Matplotlib nicht Hunderte Male pro Epoche zeichnen, und die gespeicherte Notebook-Ausgabe enthält nur **eine fertige Abbildung pro Board**.
@@ -242,7 +242,7 @@ Prüfen Sie Ihr Verständnis der Implementierung und der numerischen Verfahren i
 2. **Nur 1 Form (`size = 64`).** Da `_bucket(n) = 1 << max(6, (n - 1).bit_length())` jedes $n \in [1, 64]$ auf $64$ aufrundet, kompiliert XLA den Aktualisierungsschritt **nur einmal**. Die binäre Maske `mask` (1 für die tatsächlichen Datenzeilen $0 \dots n-1$, 0 für die Padding-Zeilen $n \dots 63$) verhindert, dass die mit Nullen aufgefüllten Zeilen den Batchmittelwert oder den TD-Verlust verfälschen.
 
 <!--en:3fc327ed-->
-3. Ein expliziter One-Hot-Tensor $\mathbf{O}$ der Form `(B, T, V)` erfordert $O(BTV)$ Speicher und $O(BTVd)$ FLOPs. Bei $V = 256\text{--}1024$ ist dieser Aufwand gering (hier konkurrieren besonders viele atomare Zugriffe). Bei $V = 32{,}000\text{--}128{,}000$ ist er untragbar (hier verteilen sich die Token-Vorkommen auch breiter über die Zeilen).
+3. Ein expliziter One-Hot-Tensor $\mathbf{O}$ der Form `(B, T, V)` erfordert $O(BTV)$ Speicher und $O(BTVd)$ FLOPs. Bei $V = 256\text{--}1024$ ist dieser Aufwand gering (hier konkurrieren besonders viele atomare Zugriffe). Bei $V = 32{,}000\text{--}128{,}000$ ist er untragbar (hier verteilen sich die Tokenvorkommen auch breiter über die Zeilen).
 
 <!--en:6d3f6571-->
 ::: {.slide title="Verständnisfragen zur Funktionsweise der d2l-Hilfsfunktionen" except="jax"}

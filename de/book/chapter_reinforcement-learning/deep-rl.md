@@ -561,7 +561,7 @@ Zwei Achsen ordnen jeden Algorithmus aus den Kapiteln §{num:chap_reinforcement_
 - **Durchgezogene Rahmen (Kapitel §{num:chap_reinforcement_learning}):** exakte dynamische Programmierung mit $P$, tabellarische TD-Verfahren (Q-Learning/SARSA), Banditen (UCB/Thompson), Imitation (BC/DAgger), optimale Regelung (LQR/iLQR/MPC) und On-Policy-Verfahren mit Monte-Carlo-Schätzung des Policy-Gradienten (REINFORCE/RLOO/GRPO).
 
 <!--en:906c2821-->
-- **Gestrichelte Rahmen (Kapitel §{num:chap_deep_rl}):** Akteur-Kritiker-Verfahren mit Bootstrapping (A2C), mehrfache Batch-Nutzung mit Begrenzung (PPO), Wertnetze mit Wiedergabespeicher (DQN, SAC), gelernte Dynamikmodelle und pessimistisches Offline Reinforcement Learning.
+- **Gestrichelte Rahmen (Kapitel §{num:chap_deep_rl}):** Akteur-Kritiker-Verfahren mit Bootstrapping (A2C), mehrfache Batchnutzung mit Begrenzung (PPO), Wertnetze mit Wiedergabespeicher (DQN, SAC), gelernte Dynamikmodelle und pessimistisches Offline Reinforcement Learning.
 
 <!--en:b54c51ac-->
 ::: {.slide title="Verständnisfragen zur Funktionsapproximation im Reinforcement Learning"}

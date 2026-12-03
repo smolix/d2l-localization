@@ -26,7 +26,7 @@ Der Gradientenabstieg ist älter als der moderne Computer. Augustin-Louis Cauchy
 * **Schrittweitenplan:** Mit einer Aufwärmphase für die Lernrate, einem Kosinus-Abfall oder einem linearen Abfall sowie mit dreiphasigen Plänen (Aufwärmphase, konstante Lernrate, Abfall; warmup–stable–decay, WSD) (:numref:`sec_scheduler`) wägen wir zwei Ziele gegeneinander ab. Anfangs möchten wir rasch vorankommen und am Ende das Rauschen gering halten.
 
 <!--en:52fc5741-->
-* **Minibatch-Größe und Skalierung:** Die kritische Batchgröße (critical batch size) (:numref:`sec_batch_size`) gibt an, ab wann größere Minibatches die Zahl der Optimierungsschritte nicht weiter verringern. Mit der Maximal Update Parametrization ($\mu\text{P}$, :numref:`sec_scaling`) können wir Lernraten an einem kleinen Modell abstimmen und direkt auf wesentlich breitere Netze übertragen.
+* **Minibatchgröße und Skalierung:** Die kritische Batchgröße (critical batch size) (:numref:`sec_batch_size`) gibt an, ab wann größere Minibatches die Zahl der Optimierungsschritte nicht weiter verringern. Mit der Maximal Update Parametrization ($\mu\text{P}$, :numref:`sec_scaling`) können wir Lernraten an einem kleinen Modell abstimmen und direkt auf wesentlich breitere Netze übertragen.
 
 <!--en:30161f0b-->
 Für jedes Verfahren betrachten wir ein analytisches Modell, ein zweidimensionales quadratisches Tal mit der Konditionszahl $\kappa = 20$. Wir ergänzen die Analyse durch systematische Messungen an zwei neuronalen Netzen. In :numref:`sec_test_models` stellen wir beide Testmodelle vor: den konvolutionären Klassifikator `FashionCNN` und das Transformer-Sprachmodell `TinyLM`, das auf Byte-Ebene arbeitet. Zum Abschluss verbinden wir in :numref:`sec_practice` Gradienten-Clipping, Gewichtsmittelung und die Skalierung von Hyperparametern zu einem durchgängigen Verfahren. Damit können wir große Trainingsläufe konfigurieren und Probleme diagnostizieren.
@@ -103,7 +103,7 @@ Optimierungsalgorithmen: Geometrie, Stochastik und Skalierung<br>**schlechte Kon
 
 <!--en:4f271e46-->
 - **Lernratenpläne, Skalierung und Trainingsbetrieb (§§{sec_scheduler}–§{num:sec_practice}):**
-  - Aufwärmphase und Schrittweitenbudget $B_T$ bei WSD- oder Kosinusplänen, kritische Batchgröße $b_{\text{noise}} = \frac{\operatorname{tr}\boldsymbol{\Sigma}}{\|\nabla f\|^2}$, $\mu\text{P}$-Lernrate $\eta/m$ für verborgene Schichten, Gradienten-Clipping ($\theta=1$) und exponentiell gleitende Mittelung der Gewichte
+  - Aufwärmphase und Schrittweitenbudget $B_T$ bei WSD- oder Kosinusplänen, kritische Batchgröße $b_{\text{noise}} = \frac{\operatorname{tr}\boldsymbol{\Sigma}}{\|\nabla f\|^2}$, $\mu\text{P}$-Lernrate $\eta/m$ für versteckte Schichten, Gradienten-Clipping ($\theta=1$) und exponentiell gleitende Mittelung der Gewichte
 
 <!--en:223f6751-->
 ::: {.slide title="Wegweiser durch Kapitel §{num:chap_optimization} und den mathematischen Anhang"}
