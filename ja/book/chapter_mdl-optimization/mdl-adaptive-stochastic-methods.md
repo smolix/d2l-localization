@@ -305,7 +305,7 @@ K-FAC は層の入力と出力勾配の二次モーメントから因子を構�
 これに対し **Shampoo** :cite:`Gupta.Koren.Singer.2018` は、AdaGrad の発想に沿って累積した勾配行列から左右の因子を直接構成し、$\mathbf{P}_{\mathrm{l}} = \sum_t \mathbf{G}_t\mathbf{G}_t^\top$ および $\mathbf{P}_{\mathrm{r}} = \sum_t \mathbf{G}_t^\top\mathbf{G}_t$ と置いて指数を $a = \tfrac14$ とする。**Muon** :cite:`Jordan.Jin.Boza.ea.2024` は記憶をもたない Shampoo とみなすことができ、現在の行列 $\mathbf{G} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$（正方かつ正則と仮定する）のみを用いて次のように計算する。
 
 <!--en:5f530062-->
-これは $\mathbf{G}$ の極因子（polar factor）である。この変換は $\mathbf{G}$ の特異ベクトルを保ったまま、すべての特異値（singular value）を 1 に揃える。Adam が更新の各座標を均一化するのに対し、Muon は特異方向を均一化する。しかも座標ごとの正規化とは異なり、この写像は行および列の直交回転と可換である（演習問題 :exref:`ex_mdl-adaptive-stochastic-methods-rotation-sensitivity`d）。この直交化をモメンタム行列に適用する実用オプティマイザとしての Muon は本編（:numref:`sec_muon`）で扱い、行列積（matrix multiplication）のみを用いて極因子を計算する Newton–Schulz 反復については :numref:`subsec_mdl-orthogonalized-updates` で解析する。
+これは $\mathbf{G}$ の極因子（polar factor）である。この変換は $\mathbf{G}$ の特異ベクトルを保ったまま、すべての特異値（singular value）を 1 に揃える。Adam が更新の各座標を均一化するのに対し、Muon は特異方向を均一化する。しかも座標ごとの正規化とは異なり、この写像は行および列の直交回転と可換である（演習問題 :exref:`ex_mdl-adaptive-stochastic-methods-rotation-sensitivity`d）。この直交化をモメンタム行列に適用する実用オプティマイザとしての Muon は本編（:numref:`sec_muon`）で扱い、行列積（matrix multiplication）のみを用いて極因子を計算する ニュートン・シュルツ反復については :numref:`subsec_mdl-orthogonalized-updates` で解析する。
 
 <!--en:3bb1f9b7-->
 これら 3 つの手法はいずれも、フルサイズのニュートン法を再現するものではない。Muon は二次モーメント行列を一切保持せず 1 ステップあたり数回の行列積しか必要としないのに対し、K-FAC と Shampoo は 2 つの因子の逆行列や行列べき根を計算する必要があり、通常はそのコストを数ステップにわたって償却する。さらに、本節で示した肯定的な結果はすべて、曲率が座標軸に沿っているか、個々の層のクロネッカー構造に沿っていることを仮定している。深層ニューラルネットワークの真の曲率は対角でも固定でもないため、これらの適応的手法が実際の訓練でこれほど高い性能を発揮する理由を説明することは、今なお活発に研究されている未解決問題である。
@@ -718,7 +718,7 @@ RMS 更新量（$\eta$ 単位）を $20{,}000$ 個の独立なノイズ座標に
 - **K-FAC（$a = 1$）と Shampoo（$a = 1/4$）：**行および列の共分散によりフィッシャー因子・行列版 AdaGrad 因子を近似する
 
 <!--en:14ca6977-->
-- **Muon（極因子 $\mathbf{U}\mathbf{V}^\top$）：**高速な Newton–Schulz 反復によってすべての特異値を $1$ に揃え、任意の直交回転と可換になる
+- **Muon（極因子 $\mathbf{U}\mathbf{V}^\top$）：**高速な ニュートン・シュルツ反復によってすべての特異値を $1$ に揃え、任意の直交回転と可換になる
 
 <!--en:c798e3a3-->
 ::: {.slide title="概念チェック：スケール不変性・AdamW・Muon"}
@@ -766,4 +766,4 @@ RMS 更新量（$\eta$ 単位）を $20{,}000$ 個の独立なノイズ座標に
 | **K-FAC / Shampoo** | 両側変換 $\mathbf{P}_{\mathrm{l}}^{-a}\mathbf{G}\mathbf{P}_{\mathrm{r}}^{-a}$（$m \times n$ 層） | 層の行・列変換 | 層あたり $m^2 + n^2$ | 座標間の相関を捕捉。定期的な行列べき根・逆行列計算が必要 |
 
 <!--en:6fe15f13-->
-| **Muon** | 直交する極因子 $\mathbf{U}\mathbf{V}^\top$（対象は $\mathbf{M}_t$） | 行・列の直交回転 | 行列 $1$ 枚（$mn$） | 高速な Newton–Schulz の行列積で特異値を均一化 |
+| **Muon** | 直交する極因子 $\mathbf{U}\mathbf{V}^\top$（対象は $\mathbf{M}_t$） | 行・列の直交回転 | 行列 $1$ 枚（$mn$） | 高速な ニュートン・シュルツの行列積で特異値を均一化 |

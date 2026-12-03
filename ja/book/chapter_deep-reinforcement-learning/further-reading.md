@@ -140,7 +140,7 @@ PETS :cite:`Chua.Calandra.McAllister.ea.2018` は確率的ネットワークの�
 :numref:`chap_reinforcement_learning` の基礎資料（CleanRL の単一ファイル実装 :cite:`Huang.Dossa.Ye.ea.2022` や PPO の実装上の細部をまとめたカタログ :cite:`Huang.Dossa.Raffin.ea.2022` を含む）に加え、以下の資料が本章の各節に対応している。
 
 <!--en:4ec45e61-->
-- Sutton と Barto :cite:`Sutton.Barto.2018` の第 11〜13 章は、:numref:`sec_actorcritic` の $\lambda$ 収益と適格度トレース（eligibility traces）、それらに基づくアクタークリティック法、および :numref:`sec_dqn` の死の三要素と、その 3 要素のうち 1 つを外したときに何が証明できるかを扱っている。また第 8 章は、Dyna と学習されたモデルを用いた計画（:numref:`sec_model_based`）を展開している。
+- Sutton と Barto :cite:`Sutton.Barto.2018` の第 11〜13 章は、:numref:`sec_actorcritic` の $\lambda$ 収益と適格度トレース（eligibility traces）、それらに基づくアクター・クリティック法、および :numref:`sec_dqn` の死の三要素と、その 3 要素のうち 1 つを外したときに何が証明できるかを扱っている。また第 8 章は、Dyna と学習されたモデルを用いた計画（:numref:`sec_model_based`）を展開している。
 
 <!--en:5ced3d7c-->
 - :citet:`Engstrom.Ilyas.Santurkar.ea.2020` による統制実験は :numref:`sec_ppo` に対応している。コードレベルの選択を揃えれば PPO と TRPO はほぼ同等の性能を示すため、実用上の PPO の優位性の多くは目的関数が言及しない細部に由来する。
@@ -164,7 +164,7 @@ PETS :cite:`Chua.Calandra.McAllister.ea.2018` は確率的ネットワークの�
 :numref:`sec_rl_sequences` では事後学習の更新を組み立て、それを単一のグループに適用した。このプロジェクトでは、その周囲に訓練ループを構築し、本章で厳密に計算できる結果と照合して検証する。
 
 <!--en:01c88719-->
-1. **タスク。**検証器タスクの 4 つのプロンプトを用い、:numref:`sec_rl_sequences` と同様に 2 つの数字トークンで回答させて、`04`、`12`、`64`、`81` が正解の応答となるようにせよ。方策は、プロンプトごとの十の位の数字に対する選好度（preference）と、プロンプトおよび十の位の数字ごとの一の位の数字に対する選好度の表とし、参照方策は一様分布とする。
+1. **タスク。**検証器タスクの 4 つのプロンプトを用い、:numref:`sec_rl_sequences` と同様に 2 つの数字トークンで回答させて、`04`、`12`、`64`、`81` が正解の応答となるようにせよ。方策は、プロンプトごとの十の位の数字に対する選好（preference）と、プロンプトおよび十の位の数字ごとの一の位の数字に対する選好の表とし、参照方策は一様分布とする。
 
 <!--en:254869dd-->
 2. **更新。**応答が 2 トークンの場合へ `grpo_step` を拡張せよ。各プロンプトについて 16 個の応答からなるグループをサンプリングし、トークン対数確率を保存して、グループ内で報酬を標準化せよ。続いて、ステップサイズ 1 の勾配上昇法を $E$ エポック実行せよ。目的関数は、$\epsilon_{\textrm{clip}} = 0.2$ でクリップしたトークンごとの代理目的関数をグループ内の全トークンにわたって平均したものから、$\beta$ と :numref:`sec_rl_sequences` の $k_3$ 項の積を引いたものとし、各エポックのクリップ率（clip fraction）を記録せよ。

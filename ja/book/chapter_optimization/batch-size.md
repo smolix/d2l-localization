@@ -381,7 +381,7 @@ $S(b) = S_{\min}(1 + b_{\text{crit}}/b)$ は $1/b$ に関して線形である�
 
 <!--en:0ab6a809-->
 - **4 段階の選択プロトコル：**
-  1. GPU のテンソルコアが飽和するよう $b \ge b_{\text{sat}}$ に設定する
+  1. GPU の Tensor Core が飽和するよう $b \ge b_{\text{sat}}$ に設定する
   2. ウォームアップ後の $b_{\text{noise}}$ をステップ $300\text{--}500$ で測定する
   3. $b \lesssim 0.3\,b_{\text{crit}}$（計算律速）または $b \approx b_{\text{crit}}$（実経過時間律速）を選ぶ
   4. 線形ウォームアップを併用し、$\eta \propto b$（SGD）または $\eta \propto \sqrt{b}$（AdamW）でスケーリングする

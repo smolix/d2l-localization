@@ -2984,7 +2984,7 @@ compaction is in git history.
 - Wong–Zakai theorem → ウォン・ザカイの定理
 - Woodbury identity → ウッドベリーの恒等式
 - work-efficient → 演算量効率的 — work in work–depth model -> 演算量
-- worker → ワーカ — drops final ー for -er (style §3.3); worker (process) -> ワーカ（プロセス）; not ワーカー
+- worker → ワーカー — keeps final ー like ユーザー, ギャザー (style §10.7); worker (process) -> ワーカー（プロセス）; not ワーカ
 - worker process → ワーカプロセス
 - workload → ワークロード
 - world model → 世界モデル

@@ -164,10 +164,10 @@ VS Code の Remote SSH はサーバー側に小さなコンポーネントをイ
    :exlabel:`ex_interactive-development-use-before-define`
 
 <!--en:ca20f1a9-->
-1. [code] **ワーカプロセス。**● Python の `multiprocessing` は、3 つの方式のいずれかでワーカを起動する。`fork` は親プロセスをコピーし、`spawn` は各ワーカを新しいインタプリタで起動し、`forkserver` はそれ自体が新規に起動されたサーバープロセスから各ワーカを fork する。どの方式でも、プールは呼び出す関数を含む各タスクを `pickle` でワーカへ送信する。ワーカプロセスを用いるデータローダも同じ仕組みに依存している。
+1. [code] **ワーカープロセス。**● Python の `multiprocessing` は、3 つの方式のいずれかでワーカーを起動する。`fork` は親プロセスをコピーし、`spawn` は各ワーカーを新しいインタプリタで起動し、`forkserver` はそれ自体が新規に起動されたサーバープロセスから各ワーカーを fork する。どの方式でも、プールは呼び出す関数を含む各タスクを `pickle` でワーカーへ送信する。ワーカープロセスを用いるデータローダも同じ仕組みに依存している。
     1. ノートブックのセルで関数 `square(i)`（戻り値は `i * i`）を定義せよ。別のセルで、システムが提供するすべての方式について `p.map(square, range(4))` を `with multiprocessing.get_context(method).Pool(2) as p:` の内側で実行せよ。セルの処理が戻らない場合は、カーネルに割り込みをかけよ。各方式で何が起き、エラーメッセージはどこに表示されるか。
     1. 関数に対して `pickle` が何を保存するか、およびノートブックがどのモジュール内に関数を定義するかという観点から、この挙動を説明せよ。
-    1. 本書の環境で使用している Python 3.12 は、Linux では `fork`、macOS と Windows では `spawn` でワーカを起動する。Python 3.14 では Linux のデフォルトが `forkserver` に変更された。すべての起動方式でプールが動作するようノートブックを再構成せよ。
+    1. 本書の環境で使用している Python 3.12 は、Linux では `fork`、macOS と Windows では `spawn` でワーカーを起動する。Python 3.14 では Linux のデフォルトが `forkserver` に変更された。すべての起動方式でプールが動作するようノートブックを再構成せよ。
 
 <!--en:44bf17bf-->
 1. [code] **非同期アクセラレータの時間計測。**● GPU 上での 2 つの $8192 \times 8192$ 行列の 16 ビット形式による積を考えよう。GPU が対応していれば bf16 を使い、bf16 演算器を持たない Colab や Kaggle の無料枠の T4 および P100（セットアップ手順は :numref:`sec_hosted_notebooks` で解説する）では fp16 を使う。手元のマシンに GPU がない場合は、これらの無料 GPU のいずれかを使用せよ。
@@ -325,7 +325,7 @@ VS Code の Remote SSH はサーバー側に小さなコンポーネントをイ
 - **再利用可能なロジックと解説の分離：**テスト済みのデータローダ、モデルクラス、損失関数は `.py` モジュールへ移し、ノートブックは解説・プロット・アブレーション実験に専念させる
 
 <!--en:475c1f1e-->
-- **`.py` モジュールで `DataLoader(num_workers > 0)` が動く理由：**`spawn`（macOS・Windows）や `forkserver`（Python 3.14+ の Linux）のワーカプロセスはモジュールパスで関数をインポートするため、ノートブックの `__main__` 上の定義では失敗する
+- **`.py` モジュールで `DataLoader(num_workers > 0)` が動く理由：**`spawn`（macOS・Windows）や `forkserver`（Python 3.14+ の Linux）のワーカープロセスはモジュールパスで関数をインポートするため、ノートブックの `__main__` 上の定義では失敗する
 
 <!--en:839ec956-->
 ::: {.slide title="%debug による事後デバッグ" only="pytorch"}

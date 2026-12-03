@@ -35,7 +35,7 @@ GPT-2 :cite:`Radford.Wu.Child.ea.2019` および :numref:`subsec_signal-propagat
 また、補助コンストラクタ `gpt(...)` も定義しておく。これは新しく初期化された、すぐに訓練可能な `GPT` を構築する関数である。
 
 <!--en:866ed5c7-->
-`gpt` はモデルを GPU に転送して `torch.compile` でコンパイルし、fp32 の行列積で tf32 テンソルコアを使用できるようにする。
+`gpt` はモデルを GPU に転送して `torch.compile` でコンパイルし、fp32 の行列積で tf32 Tensor Core を使用できるようにする。
 
 <!--en:5817e1c3-->
 `gpt` はモデルごとに `d2l.get_key()` から新しいランダムな重みをサンプリングする。

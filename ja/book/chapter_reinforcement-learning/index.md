@@ -41,7 +41,7 @@
 - Lattimore、Szepesvári『Bandit Algorithms』:cite:`Lattimore.Szepesvari.2020` は、:numref:`sec_exploration` の背後にある理論の全体像を扱っている。
 
 <!--en:e53a40b7-->
-- :numref:`sec_optimal_control` については、:citet:`Kalman.1960` および :citet:`Anderson.Moore.2007` が線形二次レギュレータ（LQR）を展開し、微分動的計画法 :cite:`Mayne.1966` と反復 LQR :cite:`Li.Todorov.2004` が後ろ向きのリカッチパスを非線形軌跡最適化へと拡張している。また、:citet:`Rawlings.Mayne.Diehl.2017` は制約付きのリシーディングホライズン型モデル予測制御を網羅し、:citet:`Tedrake.2023` は劣駆動ロボティクスと軌跡最適化を扱っている。
+- :numref:`sec_optimal_control` については、:citet:`Kalman.1960` および :citet:`Anderson.Moore.2007` が線形二次レギュレータ（LQR）を展開し、微分動的計画法 :cite:`Mayne.1966` と反復 LQR :cite:`Li.Todorov.2004` が後ろ向きのリッカチパスを非線形軌跡最適化へと拡張している。また、:citet:`Rawlings.Mayne.Diehl.2017` は制約付きのリシーディングホライズン型モデル予測制御を網羅し、:citet:`Tedrake.2023` は劣駆動ロボティクスと軌跡最適化を扱っている。
 
 <!--en:3e1e13d6-->
 **講義コース**
@@ -125,7 +125,7 @@
 [表形式 MDP のベンチマーク]{.kicker}
 
 <!--en:a18fa7ed-->
-最初の共通ベンチマークは $4 \times 4$ の `FrozenLake-v1` である。機械精度まで厳密に解けるほど小さい一方、素朴な貪欲ヒューリスティクスが通用しないだけの確率性を備えている。
+最初の共通ベンチマークは $4 \times 4$ の `FrozenLake-v1` である。計算機精度まで厳密に解けるほど小さい一方、素朴な貪欲ヒューリスティクスが通用しないだけの確率性を備えている。
 
 <!--en:3396d493-->
 - **滑る遷移カーネル：**各コマンドは確率 $1/3$ で意図した方向へ進み、左右の直角方向へそれぞれ確率 $1/3$ で滑る
@@ -161,7 +161,7 @@
 - **既知から未知の物理法則へ（§{sec_mdp}〜§{num:sec_exploration}）：**MDP を定式化し、ベルマン縮小スイープを解き、単一のサンプルから $Q^*$ を学習し、UCB とトンプソンサンプリングで探索のリグレットを抑える
 
 <!--en:20140ac7-->
-- **デモンストレーションと連続系の物理（§{sec_imitation}〜§{num:sec_optimal_control}）：**行動クローニングにおける $O(\varepsilon T^2)$ のシフトを診断し（DAgger）、リカッチ LQR、iLQR、リシーディングホライズン MPC で連続時間の線形・非線形制御を解く
+- **デモンストレーションと連続系の物理（§{sec_imitation}〜§{num:sec_optimal_control}）：**行動クローニングにおける $O(\varepsilon T^2)$ のシフトを診断し（DAgger）、リッカチ LQR、iLQR、リシーディングホライズン MPC で連続時間の線形・非線形制御を解く
 
 <!--en:92eabaa7-->
 - **方策勾配とニューラルクリティック（§{sec_policygradient}〜§{num:sec_deeprl}）：**REINFORCE、ベースライン、RLOO、GRPO、および `tanh` MLP クリティックを用いて確率的方策を微分する
