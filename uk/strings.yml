@@ -40,6 +40,8 @@ fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: null
 fonts.pdf.cjk_sans: null
 fonts.pdf.cjk_mono: null
+fonts.pdf.arabic: null
+fonts.pdf.arabic_sans: null
 # How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
 # italic, or bold for scripts whose fonts have no italic (Japanese).
 fonts.emphasis: "italic"
@@ -117,12 +119,12 @@ mobilenav.menu: "Меню"
 # ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
 languages.current: "поточна мова"
 notfound.title: "Сторінку не знайдено"
-notfound.text: "Цієї сторінки немає в цьому виданні книги. Зараз відкриється головна сторінка."
+notfound.text: "Цієї сторінки немає в цьому виданні книжки. Зараз відкриється головна сторінка."
 notfound.link: "Перейти на головну сторінку"
 
 # ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
-deck.home_title: "Занурення в глибоке навчання — головна сторінка книги"
-deck.book_chapter: "Розділ книги"
+deck.home_title: "Занурення в глибоке навчання — головна сторінка книжки"
+deck.book_chapter: "Розділ книжки"
 deck.fullscreen: "На весь екран"
 deck.fullscreen_title: "Перемкнути повноекранний режим (клавіша F)"
 deck.fullscreen_aria: "Перемкнути повноекранний режим"
@@ -153,12 +155,12 @@ slides.beamer_readme: |2
 # ── Slides landing page (tools/build_slides_index.py) ────────────────────────
 slides_index.title: "Слайди"
 slides_index.page_title: "Слайди — {book}"
-slides_index.lead: "До кожного підрозділу книги додано презентацію для лекцій і самостійного навчання. Усього презентацій — {n}. Презентації відкриваються в браузері. У них наведено код і результати його виконання для фреймворку, який ви виберете нижче. Ви також можете завантажити презентацію у форматі PDF, як файл PowerPoint, який можна редагувати, або як вихідний код LaTeX (Beamer), щоб адаптувати її до свого курсу."
+slides_index.lead: "До кожного підрозділу книжки додано презентацію для лекцій і самостійного навчання. Усього презентацій — {n}. Презентації відкриваються в браузері. У них наведено код і результати його виконання для фреймворку, який ви виберете нижче. Ви також можете завантажити презентацію у форматі PDF, як файл PowerPoint, який можна редагувати, або як вихідний код LaTeX (Beamer), щоб адаптувати її до свого курсу."
 slides_index.framework: "Фреймворк"
 slides_index.parts: "Частини"
 slides_index.chapter_overview: "Огляд розділу"
-slides_index.read_chapter: "Прочитати цей розділ у книзі"
-slides_index.read_section: "Прочитати цей підрозділ у книзі"
+slides_index.read_chapter: "Прочитати цей розділ у книжці"
+slides_index.read_section: "Прочитати цей підрозділ у книжці"
 slides_index.pdf: "PDF"
 slides_index.pptx: "PPTX"
 slides_index.latex: "LaTeX"
@@ -177,7 +179,7 @@ slides_index.part_fallback: "У цій частині немає презент�
 
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "Видання для {fw}"
-pdf.blurb: "Інтерактивна книга про глибоке навчання з кодом, математикою й обговореннями."
+pdf.blurb: "Інтерактивна книжка про глибоке навчання з кодом, математикою й обговореннями."
 pdf.references: "Список літератури"
 pdf.chapter: "Розділ"
 pdf.section: "Підрозділ"
@@ -189,7 +191,7 @@ pdf.version: "{book}, версія від {date}."
 notebooks.readme: |2
   # {book} — інтерактивні блокноти для {fw}
 
-  Це блокноти з книги, код у яких виконано за допомогою {fw}. До них додано результати
+  Це блокноти з книжки, код у яких виконано за допомогою {fw}. До них додано результати
   обчислень і рисунки, на які є посилання в блокнотах. До пакета також входять
   відповідний вихідний код `d2l` і середовища з фіксованими версіями залежностей.
 
