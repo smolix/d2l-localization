@@ -1503,16 +1503,17 @@
     "tr": {
       "total": 1216,
       "statuses": {
-        "proposed": 962,
-        "verified_d2l": 140,
-        "verified_external": 89,
-        "unresolved": 25
+        "proposed": 921,
+        "verified_d2l": 126,
+        "verified_external": 148,
+        "invariant": 21
       },
       "by_topic": {
         "attention": {
-          "proposed": 43,
-          "verified_d2l": 8,
-          "verified_external": 5
+          "proposed": 42,
+          "verified_d2l": 7,
+          "verified_external": 6,
+          "invariant": 1
         },
         "attention mechanisms": {
           "proposed": 1
@@ -1526,31 +1527,32 @@
         },
         "computer vision": {
           "proposed": 37,
-          "verified_d2l": 16,
-          "verified_external": 6
+          "verified_d2l": 15,
+          "verified_external": 7
         },
         "convolutional modern": {
-          "proposed": 27,
+          "proposed": 26,
           "verified_d2l": 4,
-          "verified_external": 2
+          "verified_external": 3
         },
         "convolutional neural networks": {
           "verified_d2l": 8,
-          "verified_external": 2,
-          "proposed": 15,
-          "unresolved": 12
+          "verified_external": 7,
+          "proposed": 22
         },
         "deep reinforcement learning": {
-          "proposed": 33
+          "proposed": 32,
+          "verified_external": 1
         },
         "diffusion models": {
-          "proposed": 100,
+          "proposed": 96,
           "verified_external": 4,
-          "verified_d2l": 1
+          "verified_d2l": 1,
+          "invariant": 4
         },
         "gaussian processes": {
-          "proposed": 31,
-          "verified_external": 3
+          "verified_external": 5,
+          "proposed": 29
         },
         "generative adversarial networks": {
           "proposed": 28,
@@ -1559,27 +1561,29 @@
         },
         "hyperparameter optimization": {
           "verified_external": 1,
-          "proposed": 13
+          "proposed": 12,
+          "invariant": 1
         },
         "introduction": {
           "proposed": 1,
-          "unresolved": 2
+          "verified_external": 2
         },
         "language models": {
-          "unresolved": 1
+          "verified_external": 1
         },
         "linear algebra": {
-          "unresolved": 2
+          "verified_external": 2
         },
         "linear classification": {
-          "verified_d2l": 6,
-          "proposed": 23,
-          "verified_external": 5
+          "verified_d2l": 5,
+          "invariant": 1,
+          "verified_external": 6,
+          "proposed": 22
         },
         "linear regression": {
-          "proposed": 27,
+          "proposed": 22,
           "verified_d2l": 6,
-          "verified_external": 7
+          "verified_external": 12
         },
         "mdl calculus": {
           "proposed": 14
@@ -1588,27 +1592,28 @@
           "proposed": 44
         },
         "mdl information theory": {
-          "proposed": 38,
-          "verified_d2l": 5
+          "proposed": 37,
+          "verified_d2l": 5,
+          "invariant": 1
         },
         "mdl linear algebra": {
-          "proposed": 19,
-          "verified_external": 2
+          "proposed": 16,
+          "verified_external": 5
         },
         "mdl optimization": {
-          "proposed": 48,
-          "verified_external": 1,
+          "verified_external": 3,
+          "proposed": 46,
           "verified_d2l": 1
         },
         "mdl probability statistics": {
-          "verified_external": 2,
-          "proposed": 52,
-          "verified_d2l": 11
+          "verified_external": 10,
+          "verified_d2l": 8,
+          "proposed": 47
         },
         "multilayer perceptrons": {
-          "verified_external": 6,
-          "proposed": 20,
-          "verified_d2l": 1
+          "verified_external": 7,
+          "verified_d2l": 1,
+          "proposed": 19
         },
         "natural language processing applications": {
           "proposed": 6,
@@ -1616,28 +1621,27 @@
           "verified_external": 1
         },
         "natural language processing pretraining": {
-          "verified_d2l": 7,
-          "proposed": 19,
-          "verified_external": 1
+          "verified_external": 3,
+          "proposed": 16,
+          "verified_d2l": 6,
+          "invariant": 2
         },
         "notation": {
           "proposed": 1
         },
         "optimization": {
-          "proposed": 89,
-          "verified_d2l": 17,
-          "verified_external": 11,
-          "unresolved": 1
+          "proposed": 77,
+          "verified_external": 22,
+          "verified_d2l": 13,
+          "invariant": 6
         },
         "preliminaries": {
           "verified_d2l": 12,
-          "proposed": 20,
-          "verified_external": 4,
-          "unresolved": 6
+          "proposed": 23,
+          "verified_external": 7
         },
         "probability": {
-          "proposed": 1,
-          "unresolved": 1
+          "verified_external": 2
         },
         "probability and statistics": {
           "proposed": 1
@@ -1646,29 +1650,31 @@
           "verified_d2l": 1
         },
         "recommender systems": {
-          "proposed": 40,
-          "verified_external": 3,
+          "proposed": 39,
+          "verified_external": 4,
           "verified_d2l": 3
         },
         "recurrent modern": {
-          "proposed": 29,
-          "verified_d2l": 12,
-          "verified_external": 4
+          "proposed": 27,
+          "verified_external": 5,
+          "verified_d2l": 11,
+          "invariant": 2
         },
         "recurrent neural networks": {
-          "verified_external": 3,
-          "verified_d2l": 4,
+          "verified_external": 4,
+          "verified_d2l": 3,
           "proposed": 24
         },
         "reinforcement learning": {
-          "proposed": 53,
-          "verified_d2l": 4,
-          "verified_external": 7
+          "proposed": 52,
+          "verified_external": 9,
+          "verified_d2l": 3
         },
         "transformers": {
           "verified_external": 7,
-          "proposed": 41,
-          "verified_d2l": 8
+          "proposed": 38,
+          "verified_d2l": 8,
+          "invariant": 3
         }
       }
     },

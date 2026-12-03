@@ -1,0 +1,219 @@
+# UI strings and settings for Türkçe (tr): the D2L_LOCALE_FILE of `l10n build tr`.
+# Generated from d2l-neu i18n/en.yml; all keys translated into Turkish and verified against tr/style.md.
+
+# ── Language settings (not strings) ─────────────────────────────────────────
+code: "tr"
+lang: "tr"
+dir: "ltr"
+site.hosts: ["tr.d2l.ai"]
+site.languages_url: "https://d2l-data.smola.org/site/languages.json"
+forum.mode: "english"
+forum.category: 5
+forum.url: "https://d2l.discourse.group"
+fonts.html.sans: "'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+fonts.html.mono: "'JetBrains Mono', ui-monospace, monospace"
+fonts.html.google: []
+fonts.pdf.main: "SourceSerif4"
+fonts.pdf.sans: "SourceSans3"
+fonts.pdf.mono: "Inconsolata"
+fonts.pdf.cjk: null
+fonts.pdf.cjk_sans: null
+fonts.pdf.cjk_mono: null
+fonts.pdf.arabic: null
+fonts.pdf.arabic_sans: null
+fonts.emphasis: "italic"
+# Leave pdf.lang null until babel-turkish shorthands (=, :, !) are verified with XeLaTeX (tr/style.md §11).
+pdf.lang: null
+
+# ── Book ─────────────────────────────────────────────────────────────────────
+book.title: "Dive into Deep Learning"
+book.exercises_heading: "Alıştırmalar"
+book.discussions_link: "Tartışmalar"
+
+# ── Navbar (_quarto.yml) ─────────────────────────────────────────────────────
+nav.slides: "Slaytlar"
+nav.courses: "Dersler"
+nav.github: "GitHub"
+nav.discuss: "Tartışmalar"
+nav.pdf: "PDF"
+nav.pdf_parts: "Kısımlar (PyTorch)"
+nav.part_basics: "Temeller"
+nav.part_advanced: "İleri Konular"
+nav.part_language_models: "Dil Modelleri"
+nav.part_mathematics: "Derin Öğrenme İçin Matematik"
+nav.notebooks: "Not Defterleri"
+nav.language: "Dil"
+
+# ── Right-sidebar Slides block (_d2l-tabs.html) ──────────────────────────────
+toc_slides.label: "Slaytlar · {fw}"
+toc_slides.label_missing: "Slaytlar · {fw} mevcut değil"
+toc_slides.html: "HTML"
+toc_slides.pdf: "PDF"
+toc_slides.pptx: "PowerPoint"
+toc_slides.latex: "LaTeX"
+toc_slides.open_html: "Bu bölümün {fw} slaytlarını aç"
+toc_slides.open_pdf: "{fw} slaytlarını PDF (Beamer) olarak aç"
+toc_slides.open_pptx: "{fw} slaytlarını düzenlenebilir PowerPoint dosyası olarak indir"
+toc_slides.open_latex: "{fw} slaytlarının Beamer LaTeX kaynak kodunu indir (zip)"
+toc_slides.export_missing: "Bu slaytlar için henüz mevcut değil"
+toc_slides.deck_missing: "{fw} sunumu yok. Mevcut olanlar: {list}"
+toc_slides.none: "Bu bölüm için slayt yok"
+
+# ── Share buttons (_d2l-tabs.html) ───────────────────────────────────────────
+share.label: "Paylaş"
+share.x: "X (Twitter) üzerinde paylaş"
+share.facebook: "Facebook üzerinde paylaş"
+share.threads: "Threads üzerinde paylaş"
+share.linkedin: "LinkedIn üzerinde paylaş"
+
+# ── Run-notebook block (_d2l-notebooks.html) ─────────────────────────────────
+notebook.label: "Not defterini çalıştır · {fw}"
+notebook.colab: "Colab"
+notebook.kaggle: "Kaggle"
+notebook.download: "İndir"
+notebook.unavailable: "Not defteri mevcut değil"
+notebook.unavailable_title: "Bu sayfa için barındırılan bir not defteri bulunmuyor"
+notebook.open_colab: "{fw} not defterini Colab içinde aç"
+notebook.open_kaggle: "{fw} not defterini Kaggle içine aktar"
+notebook.kaggle_missing: "Bu not defteri Kaggle içine aktarılamıyor"
+notebook.open_download: "{fw} not defterini indir"
+
+# ── Mobile navigation drawer (_d2l-mobilenav.html) ───────────────────────────
+mobilenav.open: "Menüyü aç"
+mobilenav.home: "Ana sayfa"
+mobilenav.home_alt: "Dive into Deep Learning — ana sayfa"
+mobilenav.close: "Kapat"
+mobilenav.contents: "İçindekiler"
+mobilenav.menu: "Menü"
+
+# ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
+languages.current: "Geçerli dil"
+notfound.title: "Sayfa bulunamadı"
+notfound.text: "Bu sayfa kitabın bu sürümünde yer almıyor. Ana sayfaya yönlendiriliyorsunuz."
+notfound.link: "Ana sayfaya git"
+
+# ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
+deck.home_title: "Dive into Deep Learning — kitap ana sayfası"
+deck.book_chapter: "Kitap Bölümü"
+deck.fullscreen: "Tam ekran"
+deck.fullscreen_title: "Tam ekran görünümünü aç/kapat (kısayol: F)"
+deck.fullscreen_aria: "Tam ekranı aç/kapat"
+deck.fullscreen_exit_title: "Tam ekrandan çık (Esc)"
+deck.fullscreen_mobile_title: "Telefon, iPad veya projektör için tam ekran görünümünü aç/kapat (kısayol: F)"
+deck.fullscreen_mobile_aria: "Tam ekran görünümünü aç/kapat"
+deck.presenter_title: "Sunucu görünümünü ikinci bir pencerede aç (kısayol: S)"
+deck.presenter_aria: "Sunucu görünümü"
+slides.code_label: "Girdi"
+slides.output_label: "Çıktı"
+slides.cover: "{book}  ·  {sec}"
+slides.footer: "{sec} {title}  ·  {host}"
+slides.beamer_readme: |2
+  {title} ({sec}), {book}, https://{host}
+  Slayt sunumunun Beamer kaynak kodu; XeLaTeX (TeX Live 2022 veya sonrası) ile derlenir:
+
+      xelatex {stem}.tex
+
+  Dosyalar: {stem}.tex (sunum), d2l-beamer.tex (D2L teması), sizes.tex
+  (hiçbir slaytın taşmaması için slayt bazında ayarlanmış yazı tipi boyutları), figures/, d2l-logo.png.
+  Yazı tipleri: kuruluysa Source Sans 3 ve Inconsolata (Google Fonts üzerinden ücretsiz),
+  değilse TeX Live içindeki Source Sans Pro ve Inconsolata (zi4), o da yoksa varsayılan yazı tipleri kullanılır.
+  Bir slaytı kendi Beamer sunumunuzda yeniden kullanmak için \input{d2l-beamer} başlık satırlarıyla
+  birlikte kopyalayın; \dtlstart/\dtlend yalnızca boyutu ayarlar.
+
+# ── Slides landing page (tools/build_slides_index.py) ────────────────────────
+slides_index.title: "Slaytlar"
+slides_index.page_title: "Slaytlar – {book}"
+slides_index.lead: "Kitabın her bölümü, ders anlatımı ve bireysel çalışma için hazırlanmış bir slayt sunumuyla birlikte gelir; toplamda {n} sunum vardır. Her sunum, aşağıdan seçeceğiniz çerçevenin kodu ve çıktılarıyla doğrudan tarayıcıda çalışır. Ayrıca kendi dersinize uyarlamak üzere PDF, düzenlenebilir PowerPoint dosyası veya Beamer LaTeX kaynak kodu olarak da indirebilirsiniz."
+slides_index.framework: "Çerçeve"
+slides_index.parts: "Kısımlar"
+slides_index.chapter_overview: "Bölüm özeti"
+slides_index.read_chapter: "Bu bölümü kitapta oku"
+slides_index.read_section: "Bu alt bölümü kitapta oku"
+slides_index.pdf: "PDF"
+slides_index.pptx: "PPTX"
+slides_index.latex: "LaTeX"
+slides_index.pdf_title: "Bu sunumu PDF olarak aç"
+slides_index.pptx_title: "Bu sunumu düzenlenebilir PowerPoint dosyası olarak indir"
+slides_index.latex_title: "Bu sunumun Beamer LaTeX kaynak kodunu indir (zip)"
+slides_index.chapter: "Bölüm {n}"
+slides_index.chapters: "Bölüm {first}&ndash;{last}"
+slides_index.decks.one: "{n} sunum"
+slides_index.decks.other: "{n} sunum"
+slides_index.all_frameworks: "Dört çerçevenin tümü"
+slides_index.only: "Yalnızca {list}"
+slides_index.list_and: "{head} ve {last}"
+slides_index.list_sep: ", "
+slides_index.part_fallback: "Bu kısımda {fw} sunumu bulunmuyor; sunumlar {first} sürümüyle açılır."
+
+# ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
+pdf.subtitle: "{fw} Sürümü"
+pdf.blurb: "Kod, matematik ve tartışmalar içeren etkileşimli bir derin öğrenme kitabı."
+pdf.references: "Kaynakça"
+pdf.chapter: "Bölüm"
+pdf.section: "Bölüm"
+pdf.online_appendix: "çevrim içi ek “{title}”"
+pdf.version: "{book}, sürüm {date}."
+
+# ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
+notebooks.readme: |2
+  # {book} — {fw} not defterleri
+
+  Bu arşiv, kitaptaki çalıştırılmış {fw} not defterlerini içerir. Hesaplanmış çıktılar ve
+  not defterlerinin başvurduğu şekiller ile uyumlu `d2l` kaynak kodu ve sabitlenmiş ortam
+  dosyaları da pakete dahildir.
+
+  En güncel kaynak kodu <https://github.com/smolix/d2l-neu> adresindedir.
+
+  ## CPU kurulumu (önce bu önerilir)
+
+  [uv](https://docs.astral.sh/uv/getting-started/installation/) aracını kurun ve ardından çalıştırın:
+
+      uv venv --python 3.12
+      uv pip sync pylock.cpu.toml
+      uv run --no-sync jupyter lab
+
+  {cpu_note}## NVIDIA GPU kurulumu
+
+  Uyumlu bir NVIDIA sürücüsüne sahip Linux/x86-64 sistemlerde yukarıdaki CPU kilit dosyası yerine şunu kullanın:
+
+      uv pip sync pylock.gpu.toml
+      uv run --no-sync jupyter lab
+
+  GPU kilit dosyası çerçeveye özgüdür; kullanmadan önce `nvidia-smi` komutunun çalıştığını doğrulayın.
+  Not defterleri arka ucu örneğin şöyle içe aktarır:
+
+      from d2l import {mod} as d2l
+
+  Not defteri çıktıları çevrim dışı okunabilir. Veri kümeleri veya önceden eğitilmiş modeller kullanan
+  not defterlerini çalıştırmak ilk kullanımda bu dosyaları indirir; bu nedenle internet bağlantısı ve
+  ek disk alanı gerekir.
+notebooks.cpu_note_pytorch: |2+
+  Dil Modelleri bölümleri (`chapter_lm-*`), PyTorch üzerine Transformers ve OpenAI istemcisini gerektirir:
+  bunlar için ayrı bir sanal ortamda (örneğin `uv venv --python 3.12 .venv-lm` ardından
+  `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`) `pylock.lm-cpu.toml` (veya `pylock.lm-gpu.toml`) kullanın.
+
+notebooks.cpu_note_mxnet: |2+
+  Apple Silicon işlemcili Mac bilgisayarlarda `pylock.cpu.toml` yerine `pylock.cpu-macos.toml` kullanın.
+
+# Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
+l10n.english_marker: "(İngilizce)"
+l10n.chapter_not_translated: "Bu bölüm henüz çevrilmedi. İngilizce olarak mevcuttur:"
+l10n.part_not_translated: "Bu kısım henüz çevrilmedi. Bölümleri İngilizce olarak mevcuttur:"
+
+# Landing-page descriptions and controls (without overriding l10n.landing.country.*):
+l10n.landing.cover: "Dive into Deep Learning ikinci baskı kapağı"
+l10n.landing.basics_cover: "Temeller kapağı (PDF)"
+l10n.landing.advanced_cover: "İleri Konular kapağı (PDF)"
+l10n.landing.language_models_cover: "Dil Modelleri kapağı (PDF)"
+l10n.landing.math_cover: "Derin Öğrenme İçin Matematik kapağı (PDF)"
+l10n.landing.map: "Kitabı derslerinde kullanan her üniversite için bir nokta gösteren dünya haritası"
+l10n.landing.plot: "Dönem başına eğitim kaybı, doğrulama kaybı ve doğrulama doğruluğu ({fw})"
+l10n.landing.caption: "On dönem boyunca eğitim kaybı, doğrulama kaybı ve doğrulama doğruluğu ({fw})."
+l10n.landing.read: "Bu bölümü oku"
+l10n.landing.colab: "Colab içinde aç"
+l10n.landing.copied: "Kopyalandı"
+l10n.landing.confirmed: "{countries} ülkedeki {n} üniversitede kitabı kullanan ders sayfalarına bağlantılar:"
+l10n.landing.directory: "Ülkelere göre tüm {n} üniversite"
+
+# Quarto's _language-tr.yml already provides Şekil, Tablo, Bölüm, Eşitlik, Not, Uyarı, İpucu.
+quarto.section-title-references: "Kaynakça"
