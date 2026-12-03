@@ -251,7 +251,7 @@
 * $I(X; Y)$: المعلومات المتبادلة (mutual information) بين المتغيرين العشوائيين $X$ و $Y$
 
 <!--en:0509fe36-->
-* $D_{\textrm{KL}}(P\|Q)$: تباعد Kullback–Leibler (KL) (الإنتروبيا النسبية) من التوزيع $P$ إلى التوزيع $Q$
+* $D_{\textrm{KL}}(P\|Q)$: تباعد Kullback–Leibler (KL، أي الإنتروبيا النسبية) من التوزيع $P$ إلى التوزيع $Q$
 
 <!--en:1927e1b8-->
 ## البيانات والنماذج والتدريب
@@ -479,7 +479,7 @@
 * $\mathbf{v} = \alpha_t \boldsymbol{\epsilon} - \sigma_t \mathbf{x}_0$: المتجه المستهدف في تنبؤ $\mathbf{v}$ (:numref:`sec_diffusion-gaussian-paths`)
 
 <!--en:ee4944bd-->
-* $\tilde{\mathbf{u}}$: حقل السرعة الموجَّه بلا مصنف (classifier-free guidance) (:numref:`subsec_diffusion-images-guided`)
+* $\tilde{\mathbf{u}}$: حقل السرعة الموجَّه بلا مصنف (classifier-free guidance، :numref:`subsec_diffusion-images-guided`)
 
 <!--en:853446e5-->
 * $\bar{\mathbf{u}}(\mathbf{x}_t, s, t)$ و $\mathbf{u}_{\textrm{ref}}$: السرعة المتوسطة بين الزمنين $t$ و $s$، والسرعة المرجعية (وهي إما تنبؤ نموذج معلم $\hat{\mathbf{u}}$ وإما السرعة الشرطية $\boldsymbol{\epsilon} - \mathbf{x}_0$) المستخدمة في خسائر التقطير بخطوات قليلة (:numref:`sec_diffusion-few-step`)

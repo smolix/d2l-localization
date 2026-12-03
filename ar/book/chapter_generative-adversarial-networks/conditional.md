@@ -249,7 +249,7 @@
    :exlabel:`ex_conditional-biggan-s-truncation-trick`
 
 <!--en:42930edb-->
-1. **انحياز شبكة GAN ذات المصنف المساعد (AC-GAN).** ● تدرب شبكة AC-GAN :cite:`Odena.Olah.Shlens.2017` مصنفًا مساعدًا $C(c \mid x)$ وتضيف الإنتروبيا المتقاطعة $-\mathbb{E}_{c \sim p(c), x \sim q(\cdot \mid c)}[\log C(c \mid x)]$ إلى خسارة المولد.
+1. **انحياز شبكة GAN ذات المصنف المساعد (AC-GAN).** ● تدرب شبكة AC-GAN مصنفًا مساعدًا $C(c \mid x)$ وتضيف الإنتروبيا المتقاطعة $-\mathbb{E}_{c \sim p(c), x \sim q(\cdot \mid c)}[\log C(c \mid x)]$ إلى خسارة المولد :cite:`Odena.Olah.Shlens.2017`.
     1. بيّن أن خسارة المولد المساعدة هذه تساوي
 
        $$\mathbb{E}_{x \sim q}\Big[H\big(q(\cdot \mid x)\big) + D_{\textrm{KL}}\big(q(\cdot \mid x) \,\|\, C(\cdot \mid x)\big)\Big].$$

@@ -734,7 +734,7 @@
 ::: {.slide title="معلومات فيشر ومتطابقة الانحناء"}
 
 <!--en:5dac73e9-->
-[الهندسة من المرتبة الثانية]{.kicker}
+[هندسة المرتبة الثانية]{.kicker}
 
 <!--en:e49f0bf3-->
 - **متطابقة المعلومات:** اشتقاق $\int s(x;\boldsymbol{\theta})p(x\mid\boldsymbol{\theta})\,dx = \mathbf{0}$ مرة أخرى بقاعدة الجداء يبرهن أن $\mathbb{E}[\nabla^2 \log p] + \mathbb{E}[s\,s^\top] = \mathbf{0}$.
