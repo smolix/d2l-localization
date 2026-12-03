@@ -1,0 +1,164 @@
+# Hindi (`hi`) Decisions Log & Seeded Lexicon
+
+Maintained via `bin/l10n fold hi <lines>` (`DESIGN.md` §5). Every unit automatically
+receives matching lexicon entries in `=== BRIEF ===`, ensuring consistent terminology
+and syntax across all translator models (Astra, Carbon, Fable, Neon).
+
+<!-- l10n:lexicon -->
+- accuracy (classification metric) → सटीकता — ऐक्यूरेसी accepted; distinct from precision प्रीसिज़न and floating-point प्रीसिज़न
+- activation & activation function → ऐक्टिवेशन और ऐक्टिवेशन फ़ंक्शन — never फलन for activation function
+- activation checkpointing → ऐक्टिवेशन चेकपॉइंटिंग — backward-pass recomputation (ग्रेडिएंट चेकपॉइंटिंग accepted)
+- active parameters (MoE) → ऐक्टिव पैरामीटर — सक्रिय पैरामीटर accepted
+- adaptive layer norm & adaLN-Zero → एडैप्टिव लेयर नॉर्म (adaLN) और adaLN-Zero — Ch. 17.7 Diffusion Transformer conditioning
+- aleatoric uncertainty & epistemic uncertainty → एलियटोरिक अनिश्चितता और एपिस्टेमिक अनिश्चितता — irreducible data noise vs. reducible model ignorance (never यादृच्छिक/ज्ञानगत अनिश्चितता)
+- aliasing → एलियसिंग — high-frequency stride subsampling distortion
+- all-reduce, reduce-scatter, & all-gather → ऑल-रिड्यूस, रिड्यूस-स्कैटर और ऑल-गैदर — Ch. 13.7 collective communication primitives
+- anchor box & bounding box → एंकर बॉक्स और बाउंडिंग बॉक्स — IIT Kanpur SATHEE standard; never सीमा बक्सा
+- argument (Python function call) → आर्ग्युमेंट — distinct from learnable model पैरामीटर
+- arithmetic intensity (Roofline) → अरिथमेटिक इंटेंसिटी — FLOPs per byte transferred (never अंकगणितीय तीव्रता)
+- array & tensor → एरे और टेंसर — 0D स्केलर, 1D वेक्टर, 2D मैट्रिक्स, arbitrary-order टेंसर
+- attention, self-attention, & cross-attention → अटेंशन, सेल्फ़-अटेंशन और क्रॉस-अटेंशन — query क्वेरी, key की, value वैल्यू (never कुंजी for attention key)
+- attention pooling vs. attention sink → अटेंशन पूलिंग बनाम अटेंशन सिंक — Ch. 10 value aggregation vs. Ch. 11 initial-token KV sink
+- autocorrelation & correlation → ऑटोकोरिलेशन और कोरिलेशन — never स्वसहसंबंध or सहसंबंध
+- automatic differentiation → ऑटोमैटिक डिफ़रेंशिएशन — ऑटोग्रैड / स्वचालित अवकलन accepted in alternatives
+- autoregressive model & generation → ऑटोरिग्रेसिव मॉडल और ऑटोरिग्रेसिव जनरेशन — Ch. 10–11, 18
+- backpropagation & forward pass / backward pass → बैकप्रॉपैगेशन तथा फ़ॉरवर्ड पास / बैकवर्ड पास — NPTEL & C-DAC standard
+- backpropagation through time → बैकप्रॉपैगेशन थ्रू टाइम (BPTT) — ट्रंकेटेड BPTT for truncated BPTT
+- banded matrix → बैंडेड मैट्रिक्स — unrolled sparse Toeplitz convolution matrix W (पट्टीदार आव्यूह superseded)
+- batch normalization, layer normalization, & RMSNorm → बैच नॉर्मलाइज़ेशन, लेयर नॉर्मलाइज़ेशन और RMSNorm — never सामान्यीकरण (reserved as alt for जनरलाइज़ेशन)
+- batch size → बैच साइज़ — बैच का आकार accepted
+- Bayesian optimization & Bayesian inference → बेज़ियन ऑप्टिमाइज़ेशन और बेज़ियन इन्फ़रेंस — never बेज़ियन इष्टतमीकरण
+- beam search & beam width → बीम सर्च और बीम विड्थ — never hybrid बीम खोज or बीम चौड़ाई
+- behavior cloning → बिहेवियर क्लोनिंग — Ch. 14.5 imitation learning (never व्यवहार अनुकरण)
+- Bellman expectation & optimality equations → बेलमैन एक्सपेक्टेशन समीकरण और बेलमैन ऑप्टिमैलिटी समीकरण — बेलमैन ऑपरेटर
+- bias (parameter & statistical estimator) → बायस — बायस-रहित एस्टिमेटर (unbiased estimator), बायस करेक्शन, इंडक्टिव बायस; never अभिनति or पूर्वाग्रह for math/ML bias
+- bias–variance decomposition → बायस-वेरिएंस डीकंपोज़िशन — never अभिनति-प्रसरण अपघटन
+- bilinear interpolation & nearest-neighbor interpolation → बाइलीनियर इंटरपोलेशन और नियरेस्ट-नेबर इंटरपोलेशन — Ch. 13/CV spatial resizing
+- binary, multiclass, & multi-label classification → बाइनरी क्लासिफ़िकेशन, मल्टी-क्लास क्लासिफ़िकेशन और मल्टी-लेबल क्लासिफ़िकेशन — NPTEL standard (वर्गीकरण accepted)
+- bootstrap (statistics) vs. bootstrapping (RL TD) → बूटस्ट्रैप बनाम बूटस्ट्रैपिंग — Ch. 36.5 resampling vs. Ch. 14.3 TD update
+- built-in → बिल्ट-इन — e.g., फ़्रेमवर्क की बिल्ट-इन 2D कन्वोल्यूशनल लेयर (बनी-बनाई accepted in prose)
+- causal language model & masked language model → कॉज़ल लैंग्वेज मॉडल और मास्क्ड लैंग्वेज मॉडल — never कारणात्मक भाषा मॉडल
+- chain rule → शृंखला नियम — चेन रूल accepted; gloss (chain rule) once on first use if helpful
+- channel, input channel, & output channel → चैनल, इनपुट चैनल और आउटपुट चैनल — masculine
+- Cholesky decomposition → Cholesky डीकंपोज़िशन — Cholesky फ़ैक्टर
+- classifier-free guidance → क्लासिफ़ायर-फ़्री गाइडेंस (CFG) — Ch. 17.4
+- collaborative filtering & factorization machine → कोलैबोरेटिव फ़िल्टरिंग और फ़ैक्टराइज़ेशन मशीन — न्यूरल कोलैबोरेटिव फ़िल्टरिंग
+- column space & null space → कॉलम स्पेस और नल स्पेस — NPTEL linear algebra standard (स्तंभ समष्टि / शून्य समष्टि superseded)
+- compute-bound, memory-bound, & compute-optimal → कंप्यूट-बाउंड, मेमोरी-बाउंड और कंप्यूट-ऑप्टिमल — Ch. 11.6 & Ch. 13.1 Roofline regimes (never मेमोरी-सीमित / कंप्यूट-इष्टतम)
+- condition number & ill-conditioned → कंडीशन नंबर और इल-कंडीशंड — numerical linear algebra
+- confusion matrix → कन्फ़्यूज़न मैट्रिक्स — never hybrid कन्फ़्यूज़न आव्यूह
+- conjugate gradient → कंजुगेट ग्रेडिएंट — never संयुग्मी ग्रेडिएंट
+- constrained & nonconvex optimization → कॉन्स्ट्रेंड ऑप्टिमाइज़ेशन और नॉन-कॉन्वेक्स ऑप्टिमाइज़ेशन — never व्यवरोधयुक्त/अनुत्तल इष्टतमीकरण
+- context window & context length → कॉन्टेक्स्ट विंडो और कॉन्टेक्स्ट लेंथ — कॉन्टेक्स्ट की लंबाई accepted in prose
+- continuous normalizing flow & flow matching → कंटीन्यूअस नॉर्मलाइज़िंग फ़्लो और फ़्लो मैचिंग — कंडीशनल फ़्लो मैचिंग (CFM), फ़्लो मैप, रीफ़्लो (Reflow)
+- convergence & convergence rate → कन्वर्जेंस और कन्वर्जेंस रेट — यूनिफ़ॉर्म कन्वर्जेंस, कन्वर्जेंस गारंटी (अभिसरण superseded)
+- convex function, convex set, & convex optimization → कॉन्वेक्स फ़ंक्शन, कॉन्वेक्स सेट और कॉन्वेक्स ऑप्टिमाइज़ेशन — स्ट्रॉन्ग कॉन्वेक्सिटी, स्ट्रिक्ट कॉन्वेक्सिटी (उत्तल superseded)
+- convolution, convolutional layer, & CNN → कन्वोल्यूशन, कन्वोल्यूशनल लेयर और कन्वोल्यूशनल न्यूरल नेटवर्क (CNN) — spelling कन्वोल्यूशन (never कॉन्वोल्यूशन or संवलन)
+- cosine decay & exponential decay → कोसाइन डिके और एक्सपोनेंशियल डिके — लर्निंग रेट डिके, वेट डिके (never कोज्या/चरघातांकी क्षय)
+- cosine similarity → कोसाइन सिमिलैरिटी — कोज्या समानता superseded
+- covariance & covariance matrix → कोवेरिएंस और कोवेरिएंस मैट्रिक्स — कोवेरिएंस फ़ंक्शन (never सहप्रसरण आव्यूह)
+- cross-correlation → क्रॉस-कोरिलेशन — 2026-12-02 native-speaker ruling: never hybrid क्रॉस-सहसंबंध!
+- cross-entropy & cross-entropy loss → क्रॉस-एंट्रॉपी और क्रॉस-एंट्रॉपी लॉस — बाइनरी क्रॉस-एंट्रॉपी
+- curvature & sharpness → कर्वेचर और शार्पनेस — वक्रता accepted in geometry prose
+- cycle consistency → साइकल कंसिस्टेंसी — CycleGAN term of art
+- data augmentation & image augmentation → डेटा ऑगमेंटेशन और इमेज ऑगमेंटेशन — रैंडम क्रॉप, रैंडम हॉरिज़ॉन्टल फ़्लिप, कलर जिटर
+- decoupled weight decay → डीकपल्ड वेट डिके — AdamW (§9.5, §35.5)
+- deep learning & machine learning → डीप लर्निंग और मशीन लर्निंग — never गहन अधिगम or यंत्र अधिगम
+- deep network / deep CNN / deep model → डीप नेटवर्क / डीप CNN / डीप मॉडल — 2026-12-02 native-speaker ruling: never hybrid गहरे नेटवर्क or गहरे CNN; use गहराई only for standalone noun "depth"
+- dense layer & fully connected layer → डेंस लेयर और फ़ुली कनेक्टेड लेयर — हिडन लेयर, हिडन यूनिट
+- derivative, partial derivative, & directional derivative → डेरिवेटिव, पार्शियल डेरिवेटिव और डायरेक्शनल डेरिवेटिव — टोटल डेरिवेटिव, सेकंड डेरिवेटिव (NPTEL standard; अवकलज accepted in alts)
+- determinant & Jacobian determinant → डिटर्मिनेंट और जैकोबियन डिटर्मिनेंट — NPTEL standard (सारणिक superseded)
+- diagonal, symmetric, & orthogonal matrix → डायगोनल मैट्रिक्स, सिमिट्रिक मैट्रिक्स और ऑर्थोगोनल मैट्रिक्स — आइडेंटिटी मैट्रिक्स, इनवर्टिबल मैट्रिक्स, सिंगुलर मैट्रिक्स
+- dimension & dimensionality reduction → डाइमेंशन और डाइमेंशनलिटी रिडक्शन — VC डाइमेंशन, एंबेडिंग डाइमेंशन, हेड डाइमेंशन; 2D/3D stay Latin; never आयाम (= amplitude)
+- dot product, inner product, & outer product → डॉट प्रोडक्ट, इनर प्रोडक्ट और आउटर प्रोडक्ट — डॉट गुणनफल / आंतरिक गुणनफल accepted in prose
+- edge, edge detection, & edge map (CV) → एज, एज डिटेक्शन और एज मैप — एज डिटेक्टर; 2026-12-02 ruling: reserve किनारा / सीमा strictly for geometric border/boundary of an array or region
+- eigenvalue, eigenvector, & eigendecomposition → आइगेनवैल्यू, आइगेनवेक्टर और आइगेन-डीकंपोज़िशन — हेसियन आइगेनवैल्यू (NPTEL/C-DAC standard; अभिलक्षणिक मान superseded)
+- element & elementwise → अवयव (या एलिमेंट) और अवयववार (या एलिमेंट-वाइज़) — 2026-12-02 reviewer confirmed "अवयववार गुणा करते हैं और गुणनफलों को जोड़ते हैं" reads naturally
+- embedding, word embedding, & embedding matrix → एंबेडिंग, वर्ड एंबेडिंग और एंबेडिंग मैट्रिक्स — एंबेडिंग लेयर, एंबेडिंग टेबल, पोज़िशन एंबेडिंग
+- empirical risk & population risk → एम्पिरिकल रिस्क और पॉपुलेशन रिस्क — एम्पिरिकल रिस्क मिनिमाइज़ेशन (ERM); अनुभवजन्य जोखिम accepted
+- encoder, decoder, & autoencoder → एन्कोडर, डीकोडर और ऑटोएन्कोडर — एन्कोडर-डीकोडर, वेरिएशनल ऑटोएन्कोडर (VAE)
+- epoch → एपॉक — masculine (10 एपॉक तक)
+- estimator & unbiased estimator → एस्टिमेटर और बायस-रहित एस्टिमेटर — कंसिस्टेंट एस्टिमेटर, मैक्सिमम लाइकलीहुड एस्टिमेटर
+- expectation → एक्सपेक्टेशन (या प्रत्याशा) — कंडीशनल एक्सपेक्टेशन, टोटल एक्सपेक्टेशन; प्रत्याशित मान / अपेक्षित मान in prose
+- exponential family → एक्सपोनेंशियल फ़ैमिली — लॉग-पार्टीशन फ़ंक्शन
+- exponential moving average → एक्सपोनेंशियल मूविंग एवरेज (EMA) — वेट EMA
+- feature, feature vector, & feature map → फ़ीचर, फ़ीचर वेक्टर और फ़ीचर मैप — कभी फ़ीचर सदिश नहीं
+- flatten → फ़्लैटन (noun/adj) / फ़्लैटन करना (या समतल करना) — फ़्लैटन किया गया कर्नेल, फ़्लैटन की गई इमेज
+- floating-point precision, mixed precision, & half/single/double precision → फ़्लोटिंग-पॉइंट प्रीसिज़न, मिक्स्ड प्रीसिज़न और हाफ़/सिंगल/डबल प्रीसिज़न — bf16, fp16, fp32, fp8
+- function (math & code) → फ़ंक्शन — लॉस फ़ंक्शन, ऑब्जेक्टिव फ़ंक्शन, ऐक्टिवेशन फ़ंक्शन, स्कोर फ़ंक्शन, वैल्यू फ़ंक्शन, कर्नेल फ़ंक्शन, पार्टीशन फ़ंक्शन (NPTEL/C-DAC standard; फलन superseded)
+- Gaussian distribution, normal distribution, & standard normal distribution → गाउसियन डिस्ट्रिब्यूशन, नॉर्मल डिस्ट्रिब्यूशन और स्टैंडर्ड नॉर्मल डिस्ट्रिब्यूशन — गाउसियन वितरण / नॉर्मल वितरण accepted
+- Gaussian process → गाउसियन प्रोसेस (GP) — गाउसियन प्रोसेस रिग्रेशन
+- generalization, generalization error, & generalization gap → जनरलाइज़ेशन, जनरलाइज़ेशन एरर और जनरलाइज़ेशन गैप — सामान्यीकरण superseded to prevent collision with normalization
+- global pooling & global average pooling → ग्लोबल पूलिंग और ग्लोबल एवरेज पूलिंग — मैक्स पूलिंग, एवरेज पूलिंग (वैश्विक/अधिकतम पूलिंग superseded)
+- gradient, subgradient, & natural gradient → ग्रेडिएंट, सबग्रेडिएंट और नेचुरल ग्रेडिएंट — ग्रेडिएंट डिसेंट, स्टोकेस्टिक ग्रेडिएंट डिसेंट (SGD), ग्रेडिएंट क्लिपिंग, ग्रेडिएंट पेनल्टी, ग्रेडिएंट एक्यूमुलेशन
+- greedy search, greedy decoding, & greedy policy → ग्रीडी सर्च, ग्रीडी डीकोडिंग और ग्रीडी पॉलिसी — never लालची!
+- grid search & random search → ग्रिड सर्च और रैंडम सर्च — लाइन सर्च, बैकट्रैकिंग लाइन सर्च (never खोज hybrids)
+- grouped-query attention & multi-query attention → ग्रुप्ड-क्वेरी अटेंशन (GQA) और मल्टी-क्वेरी अटेंशन (MQA) — Ch. 11.3
+- heading fidelity ("The Layer", "The Operation") → लेयर, संक्रिया (या ऑपरेशन) — 2026-12-02 ruling: never pad short headings into लेयर की बनावट or गणना की विधि
+- hidden state vs. hidden layer → हिडन स्टेट बनाम हिडन लेयर — रिकरेंट स्टेट, डीकोडर स्टेट
+- hyperbolic tangent → हाइपरबोलिक टैंजेंट (tanh) — never अतिपरवलयिक स्पर्शज्या
+- hyperparameter & hyperparameter optimization → हाइपरपैरामीटर और हाइपरपैरामीटर ऑप्टिमाइज़ेशन — हाइपरपैरामीटर कॉन्फ़िगरेशन
+- image → इमेज — feminine (इमेजें, इमेजों में); इमेज क्लासिफ़िकेशन, इमेज रेकग्निशन, इमेज सेगमेंटेशन, इमेज पैच, इमेज ऑगमेंटेशन; never छवि (चित्र = Figure)
+- initialization, random initialization, & Xavier/He initialization → इनिशियलाइज़ेशन, रैंडम इनिशियलाइज़ेशन और Xavier/He इनिशियलाइज़ेशन — वेट इनिशियलाइज़ेशन
+- input & output → इनपुट और आउटपुट — masculine; never gloss with (input)/(output)
+- Jupyter notebook → जुपिटर नोटबुक — नोटबुक
+- kernel (all senses: CNN, RKHS, OS/GPU) → कर्नेल — कर्नेल साइज़ (कर्नेल का आकार), कर्नेल फ़ंक्शन, कर्नेल मैट्रिक्स, कर्नेल लॉन्च
+- KV cache → KV कैश — प्रीफ़िल (prefill) और डीकोड (decode)
+- language model & large language model → लैंग्वेज मॉडल और लार्ज लैंग्वेज मॉडल (LLM) — never बड़ा भाषा मॉडल
+- latent space & latent variable → लेटेंट स्पेस और लेटेंट वेरिएबल — लेटेंट कोड, लेटेंट डिफ़्यूज़न
+- learning a X (heading & infinitive syntax) → X को सीखना — 2026-12-02 ruling: write "कर्नेल को सीखना" (not "कर्नेल सीखना", which sounds like studying a school subject); likewise वेट्स को सीखना, फ़िल्टर को सीखना, रिप्रेज़ेंटेशन को सीखना
+- least squares & least-squares regression → लीस्ट स्क्वेयर्स और लीस्ट-स्क्वेयर्स रिग्रेशन — न्यूनतम वर्ग accepted in prose explanation
+- likelihood, log-likelihood, & maximum likelihood estimation → लाइकलीहुड, लॉग-लाइकलीहुड और मैक्सिमम लाइकलीहुड एस्टिमेशन (MLE) — नेगेटिव लॉग-लाइकलीहुड (NLL), मार्जिनल लाइकलीहुड (संभाविता superseded)
+- linear algebra, linear combination, & linear transformation → लीनियर अलजेब्रा, लीनियर कॉम्बिनेशन और लीनियर ट्रांसफ़ॉर्मेशन — लीनियर इंडिपेंडेंस, लीनियर सिस्टम (रैखिक बीजगणित accepted in prose)
+- linear regression, logistic regression, & ridge regression → लीनियर रिग्रेशन, लॉजिस्टिक रिग्रेशन और रिज रिग्रेशन — सॉफ़्टमैक्स रिग्रेशन (प्रतिगमन superseded)
+- locality & local receptive field → लोकैलिटी और लोकल रिसेप्टिव फ़ील्ड — CNN principle; keep स्थानीय only in स्थानीय न्यूनतम / स्थानीय अधिकतम
+- loss, loss function, & loss landscape → लॉस, लॉस फ़ंक्शन और लॉस लैंडस्केप — लॉस स्केलिंग
+- Markov chain & Markov decision process → मार्कोव चेन और मार्कोव डिसीज़न प्रोसेस (MDP) — मार्कोव प्रॉपर्टी
+- matrix, matrix multiplication, & matrix factorization → मैट्रिक्स, मैट्रिक्स मल्टीप्लिकेशन और मैट्रिक्स फ़ैक्टराइज़ेशन — मैट्रिक्स कम्प्लीशन, मैट्रिक्स एक्सपोनेंशियल, पैच मैट्रिक्स, ग्राम मैट्रिक्स, रेटिंग मैट्रिक्स (2026-12-02 ruling + NPTEL standard; आव्यूह superseded; "मैट्रिक्स गुणन" accepted in prose)
+- mixture of experts, router, & shared expert → मिक्सचर ऑफ़ एक्सपर्ट्स (MoE), राउटर और शेयर्ड एक्सपर्ट — एक्सपर्ट पैरेललिज़्म, टॉप-k राउटिंग, लोड बैलेंसिंग
+- momentum & Nesterov momentum → मोमेंटम और Nesterov मोमेंटम — मोमेंटम बफ़र, हेवी-बॉल मोमेंटम
+- optimization & optimizer → ऑप्टिमाइज़ेशन और ऑप्टिमाइज़र — ऑप्टिमाइज़ेशन लैंडस्केप, ऑप्टिमाइज़ेशन ट्रैजेक्टरी (इष्टतमीकरण superseded)
+- orthogonal, orthonormal basis, & orthogonal projection → ऑर्थोगोनल, ऑर्थोनॉर्मल बेसिस और ऑर्थोगोनल प्रोजेक्शन — NPTEL/C-DAC standard (लांबिक superseded)
+- overfitting & underfitting → ओवरफ़िटिंग और अंडरफ़िटिंग — एडैप्टिव ओवरफ़िटिंग
+- padding, zero padding, & stride → पैडिंग, ज़ीरो पैडिंग और स्ट्राइड — डाइलेशन (dilation)
+- parameter → पैरामीटर — मॉडल पैरामीटर, ऐक्टिव पैरामीटर
+- patch & patch matrix → पैच और पैच मैट्रिक्स — पैच एंबेडिंग, इमेज पैच
+- policy, value function, & reward (RL) → पॉलिसी (या नीति), वैल्यू फ़ंक्शन और रिवॉर्ड (या पुरस्कार) — ऑन-पॉलिसी, ऑफ़-पॉलिसी, पॉलिसी ग्रेडिएंट, पॉलिसी इटरेशन, वैल्यू इटरेशन, ऐक्टर-क्रिटिक, रिटर्न (या प्रतिफल)
+- positive definite & positive semidefinite → पॉज़िटिव डेफ़िनिट और पॉज़िटिव सेमी-डेफ़िनिट — पॉज़िटिव डेफ़िनिट मैट्रिक्स (NPTEL/C-DAC standard)
+- post-training, pretraining, & fine-tuning → पोस्ट-ट्रेनिंग, प्री-ट्रेनिंग और फ़ाइन-ट्यूनिंग — इन-कॉन्टेक्स्ट लर्निंग
+- precision & recall → प्रीसिज़न और रीकॉल — F1 स्कोर, ROC कर्व (या ROC वक्र)
+- preconditioner & preconditioning → प्रीकंडीशनर और प्रीकंडीशनिंग — K-FAC, Shampoo
+- principal component analysis → प्रिंसिपल कंपोनेंट एनालिसिस (PCA) — प्रिंसिपल कंपोनेंट (C-DAC standard)
+- prior & posterior → प्रायर और पोस्टीरियर — प्रायर डिस्ट्रिब्यूशन, पोस्टीरियर डिस्ट्रिब्यूशन, पोस्टीरियर मीन, पोस्टीरियर वेरिएंस, कंजुगेट प्रायर, मैक्सिमम अ पोस्टीरियरी (MAP)
+- probability, conditional probability, & joint/marginal distribution → प्रायिकता, कंडीशनल प्रायिकता और जॉइंट/मार्जिनल डिस्ट्रिब्यूशन — प्रोबेबिलिटी मास फ़ंक्शन (PMF), क्यूमुलेटिव डिस्ट्रिब्यूशन फ़ंक्शन (CDF), प्रोबेबिलिटी डेंसिटी
+- pseudoinverse → सूडो-इनवर्स — Moore–Penrose सूडो-इनवर्स (छद्म व्युत्क्रम superseded)
+- QK circuit, OV circuit, & induction head → QK सर्किट, OV सर्किट और इंडक्शन हेड — इंडक्शन सर्किट, रेज़िडुअल स्ट्रीम
+- quasi-Newton & trust-region method → क्वाज़ी-न्यूटन और ट्रस्ट-रीजन मेथड — न्यूटन मेथड (या न्यूटन विधि), L-BFGS
+- query, key, & value (Attention) → क्वेरी, की और वैल्यू — कभी कुंजी नहीं; numeric value in plain math prose stays मान
+- random, random variable, & random walk → रैंडम, रैंडम वेरिएबल और रैंडम वॉक — रैंडम कर्नेल, रैंडम सैंपल, रैंडम सीड, रैंडम नंबर जनरेटर (2026-12-02 ruling + NPTEL standard; यादृच्छिक superseded)
+- receptive field & effective receptive field → रिसेप्टिव फ़ील्ड और इफ़ेक्टिव रिसेप्टिव फ़ील्ड — थ्योरेटिकल रिसेप्टिव फ़ील्ड (या सैद्धांतिक रिसेप्टिव फ़ील्ड)
+- recommender system → रेकमेंडर सिस्टम — यूज़र एंबेडिंग, आइटम एंबेडिंग, क्लिक-थ्रू रेट (CTR)
+- regularization → रेगुलराइज़ेशन — इम्प्लिसिट रेगुलराइज़ेशन, रेगुलराइज़ेशन स्ट्रेंथ
+- residual connection, residual block, & residual network → रेज़िडुअल कनेक्शन, रेज़िडुअल ब्लॉक और रेज़िडुअल नेटवर्क — स्किप कनेक्शन, आइडेंटिटी शॉर्टकट
+- roofline model → रूफ़लाइन मॉडल — अरिथमेटिक इंटेंसिटी, कंप्यूट-बाउंड, मेमोरी-बाउंड
+- row, column, & index → पंक्ति (या रो), स्तंभ (या कॉलम) और इंडेक्स — ज़ीरो-बेस्ड इंडेक्स
+- saddle point → सैडल पॉइंट — C-DAC standard (काठी बिंदु superseded)
+- scalar, vector, matrix, & tensor → स्केलर, वेक्टर, मैट्रिक्स और टेंसर — यूनिट वेक्टर, बेसिस वेक्टर, रैंडम वेक्टर, फ़ीचर वेक्टर, वेक्टर फ़ील्ड (NPTEL/C-DAC standard; अदिश/सदिश/आव्यूह superseded)
+- selective state space model → सेलेक्टिव स्टेट स्पेस मॉडल — Mamba, सेलेक्टिव स्कैन, पैरेलल स्कैन
+- sequence, sequence-to-sequence, & sequence modeling → सीक्वेंस, सीक्वेंस-टू-सीक्वेंस और सीक्वेंस मॉडलिंग — सीक्वेंस डीकोडिंग, सीक्वेंस क्लासिफ़िकेशन, सीक्वेंस जनरेशन, सीक्वेंस लेंथ, BOS/EOS टोकन
+- singular value & singular value decomposition → सिंगुलर वैल्यू और सिंगुलर वैल्यू डीकंपोज़िशन (SVD) — लेफ़्ट/राइट सिंगुलर वेक्टर, लो-रैंक एप्रॉक्सिमेशन (NPTEL/C-DAC standard)
+- sliding window → स्लाइडिंग विंडो — स्लाइडिंग-विंडो अटेंशन; 2026-12-02 ruling + IIT Kanpur SATHEE standard: never hybrid खिसकती विंडो for the noun phrase (use verb खिसकाना only when "slide" is a clause verb)
+- space (mathematical & ML) → स्पेस — वेक्टर स्पेस, सबस्पेस, स्टेट स्पेस, लेटेंट स्पेस, पिक्सेल स्पेस, सर्च स्पेस, कॉन्फ़िगरेशन स्पेस (समष्टि reserved only if referring to statistical population, or use पॉपुलेशन)
+- stack → स्टैक (noun) / एक के ऊपर एक रखना या स्टैक करना (verb) — स्टैक्ड लेयरें
+- supervised, unsupervised, & self-supervised learning → सुपरवाइज़्ड लर्निंग, अनसुपरवाइज़्ड लर्निंग और सेल्फ़-सुपरवाइज़्ड लर्निंग — कॉन्ट्रास्टिव लर्निंग, ट्रांसफ़र लर्निंग, रीइन्फ़ोर्समेंट लर्निंग
+- time to first token → टाइम टू फ़र्स्ट टोकन (TTFT) — टोकन प्रति सेकंड
+- trace & transpose → ट्रेस और ट्रांसपोज़ — ट्रांसपोज़्ड कन्वोल्यूशन (NPTEL standard; अनुरेख/परिवर्त superseded)
+- translation equivariance & translation invariance → ट्रांसलेशन इक्विवेरिएंस और ट्रांसलेशन इनवेरिएंस — स्पेशियल इनवेरिएंस; मशीन ट्रांसलेशन (या मशीन अनुवाद) for NLP
+- universal approximation → यूनिवर्सल एप्रॉक्सिमेशन — फ़ंक्शन एप्रॉक्सिमेशन, स्टोकेस्टिक एप्रॉक्सिमेशन
+- vanishing gradient & exploding gradient → वैनिशिंग ग्रेडिएंट और एक्सप्लोडिंग ग्रेडिएंट — never लुप्त होता / विस्फोटक ग्रेडिएंट
+- variance, sample variance, & variance reduction → वेरिएंस, सैंपल वेरिएंस और वेरिएंस रिडक्शन — वेरिएंस-प्रिज़र्विंग (VP), वेरिएंस-एक्सप्लोडिंग (VE), वेरिएंस शेड्यूल, नॉइज़ वेरिएंस, ग्रेडिएंट वेरिएंस, पोस्टीरियर वेरिएंस (प्रसरण superseded)
+- vertical & horizontal → वर्टिकल (या ऊर्ध्वाधर) और हॉरिज़ॉन्टल (या क्षैतिज) — वर्टिकल एज डिटेक्टर, रैंडम हॉरिज़ॉन्टल फ़्लिप
+- vocabulary, token, & tokenization → वोकैबुलरी (या शब्दावली), टोकन और टोकनाइज़ेशन — सबवर्ड टोकनाइज़ेशन, आउट-ऑफ़-वोकैबुलरी (OOV), अननोन टोकन
+- weight, weight decay, & weight sharing → वेट, वेट डिके और वेट शेयरिंग — वेट टाइइंग, वेट इनिशियलाइज़ेशन, इम्पॉर्टेंस वेट, अटेंशन वेट (never भार or वज़न)
+- window → विंडो — स्लाइडिंग विंडो, पूलिंग विंडो, कॉन्टेक्स्ट विंडो (feminine, invariant plural: चारों विंडो, विंडो में)
+<!-- l10n:lexicon-end -->

@@ -6,10 +6,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 
 | English | Preferred | Status | Concept / sense | Evidence |
 | --- | --- | --- | --- | --- |
-| linear regression | रैखिक प्रतिगमन | verified_external | linear-regression: A model that predicts a continuous target using a linear combination of inputs. | review-hi-eac40127db: page |
-| regression | प्रतिगमन | proposed | regression: The task of predicting a numerical outcome. |  |
-| classification | वर्गीकरण | proposed | classification: The task of assigning an input to a category. |  |
-| feature | फ़ीचर | proposed | feature: An observed input variable used by a model. |  |
+| linear regression | लीनियर रिग्रेशन | verified_external | linear-regression: A model that predicts a continuous target using a linear combination of inputs. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| regression | रिग्रेशन | verified_external | regression: The task of predicting a numerical outcome. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| classification | क्लासिफ़िकेशन | verified_external | classification: The task of assigning an input to a category. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| feature | फ़ीचर | verified_external | feature: An observed input variable used by a model. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | label | लेबल | verified_external | label: The target value associated with an example. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#label) |
 | training example | प्रशिक्षण उदाहरण | proposed | training-example: An observation used to fit a model. |  |
 | dataset | डेटासेट | proposed | dataset: A collection of examples used for analysis or learning. |  |
@@ -17,119 +17,119 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | validation set | वैलिडेशन सेट | verified_external | validation-set: Data used to select models or tune settings during development. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#validation-set) |
 | test set | परीक्षण सेट | proposed | test-set: Data held out to assess a fitted model. |  |
 | model parameter | मॉडल पैरामीटर | proposed | model-parameter: A value learned or fitted as part of a model. |  |
-| weight | वेट | proposed | weight: A coefficient that scales an input or connection in a model. |  |
-| bias | बायस | proposed | bias: An additive offset in a model or prediction. |  |
+| weight | वेट | verified_external | weight: A coefficient that scales an input or connection in a model. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| bias | बायस | verified_external | bias: An additive offset in a model or prediction. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | prediction | पूर्वानुमान | verified_external | prediction: A model's estimate of an outcome for an input. | review-hi-eac40127db: page |
-| loss function | लॉस फलन | proposed | loss-function: A function measuring the error of a prediction or model. |  |
-| objective function | उद्देश्य फलन | proposed | objective-function: The quantity an optimization procedure seeks to minimize or maximize. |  |
+| loss function | लॉस फ़ंक्शन | verified_external | loss-function: A function measuring the error of a prediction or model. | [cdac-pgduasp-hi-2026](https://cdac.in/index.aspx?id=DAC&courseid=97) |
+| objective function | ऑब्जेक्टिव फ़ंक्शन | proposed | objective-function: The quantity an optimization procedure seeks to minimize or maximize. |  |
 | squared error | वर्ग त्रुटि | proposed | squared-error: The square of the difference between a prediction and its target. |  |
 | mean squared error | माध्य वर्ग त्रुटि | proposed | mean-squared-error: The average squared difference between predictions and targets. |  |
-| empirical risk | अनुभवजन्य जोखिम | proposed | empirical-risk: The average loss measured on a finite dataset. |  |
+| empirical risk | एम्पिरिकल रिस्क | proposed | empirical-risk: The average loss measured on a finite dataset. |  |
 | minibatch | मिनी-बैच | verified_external | minibatch: A subset of examples processed together in an update. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#mini-batch) |
 | batch size | बैच का आकार | verified_external | batch-size: The number of examples processed in a batch. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#batch-size) |
 | epoch | एपॉक | proposed | epoch: A pass through the training dataset. |  |
 | gradient descent | ग्रेडिएंट डिसेंट | verified_external | gradient-descent: An optimization method that moves parameters against the objective gradient. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#gradient-descent) |
 | stochastic gradient descent | स्टोकेस्टिक ग्रेडिएंट डिसेंट (SGD) | proposed | stochastic-gradient-descent: A gradient method using a randomly sampled estimate of the gradient. |  |
 | learning rate | लर्निंग रेट | proposed | learning-rate: The step-size setting used in an optimization update. |  |
-| optimization | इष्टतमीकरण | verified_external | optimization: The process of finding values that improve an objective. | review-hi-f8fac0f9fc: page; review-hi-3d2fb33f60: page |
+| optimization | ऑप्टिमाइज़ेशन | verified_external | optimization: The process of finding values that improve an objective. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | gradient | ग्रेडिएंट | proposed | gradient: The vector of partial derivatives of a scalar function. |  |
-| derivative | अवकलज | proposed | derivative: The rate of change of a function with respect to an input. |  |
-| partial derivative | आंशिक अवकलज | proposed | partial-derivative: A derivative with respect to one variable while others are held fixed. |  |
+| derivative | डेरिवेटिव | verified_external | derivative: The rate of change of a function with respect to an input. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| partial derivative | पार्शियल डेरिवेटिव | proposed | partial-derivative: A derivative with respect to one variable while others are held fixed. |  |
 | chain rule | शृंखला नियम | verified_external | chain-rule: A rule for differentiating compositions of functions. | review-hi-8d53b4cc85: page |
 | backpropagation | बैकप्रॉपैगेशन | verified_external | backpropagation: An algorithm that propagates derivatives backward through a computation. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#backpropagation) |
-| automatic differentiation | स्वचालित अवकलन | proposed | automatic-differentiation: The systematic computation of derivatives by composing elementary operations. |  |
+| automatic differentiation | ऑटोमैटिक डिफ़रेंशिएशन | proposed | automatic-differentiation: The systematic computation of derivatives by composing elementary operations. |  |
 | computational graph | कंप्यूटेशनल ग्राफ़ | proposed | computational-graph: A representation of a computation as connected operations and values. |  |
-| vector | सदिश | proposed | vector: An ordered collection of numerical components. |  |
-| matrix | आव्यूह | proposed | matrix: A rectangular array of numerical entries. |  |
+| vector | वेक्टर | verified_external | vector: An ordered collection of numerical components. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| matrix | मैट्रिक्स | verified_external | matrix: A rectangular array of numerical entries. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | tensor | टेंसर | verified_external | tensor: A multidimensional array generalizing scalars, vectors, and matrices. | [google-ml-hi-tensorflow](https://developers.google.com/machine-learning/glossary/tensorflow?hl=hi#tensor) |
-| scalar | अदिश | proposed | scalar: A single numerical quantity. |  |
-| transpose | परिवर्त | proposed | transpose: An operation that exchanges the row and column axes of a matrix. |  |
-| dot product | डॉट गुणनफल | proposed | dot-product: The sum of componentwise products of two vectors. |  |
-| matrix multiplication | आव्यूह गुणन | proposed | matrix-multiplication: A product combining rows of one matrix with columns of another. |  |
-| eigenvalue | अभिलक्षणिक मान | proposed | eigenvalue: A scaling factor associated with an eigenvector of a linear map. |  |
-| eigenvector | अभिलक्षणिक सदिश | proposed | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. |  |
-| singular value decomposition | सिंगुलर मान अपघटन (SVD) | proposed | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. |  |
-| norm | नॉर्म | proposed | norm: A function measuring the size of a vector or other mathematical object. |  |
+| scalar | स्केलर | verified_external | scalar: A single numerical quantity. | [cdac-pgduasp-hi-2026](https://cdac.in/index.aspx?id=DAC&courseid=97) |
+| transpose | ट्रांसपोज़ | verified_external | transpose: An operation that exchanges the row and column axes of a matrix. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| dot product | डॉट प्रोडक्ट | proposed | dot-product: The sum of componentwise products of two vectors. |  |
+| matrix multiplication | मैट्रिक्स मल्टीप्लिकेशन | verified_external | matrix-multiplication: A product combining rows of one matrix with columns of another. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| eigenvalue | आइगेनवैल्यू | verified_external | eigenvalue: A scaling factor associated with an eigenvector of a linear map. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| eigenvector | आइगेनवेक्टर | verified_external | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| singular value decomposition | सिंगुलर वैल्यू डीकंपोज़िशन (SVD) | verified_external | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| norm | नॉर्म | verified_external | norm: A function measuring the size of a vector or other mathematical object. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | Euclidean distance | यूक्लिडीय दूरी | proposed | euclidean-distance: The straight-line distance between points in Euclidean space. |  |
-| linear algebra | रैखिक बीजगणित | proposed | linear-algebra: The mathematics of vectors, matrices, and linear mappings. |  |
-| linear transformation | रैखिक रूपांतरण | proposed | linear-transformation: A mapping that preserves vector addition and scalar multiplication. |  |
-| identity matrix | तत्समक आव्यूह | proposed | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. |  |
-| determinant | सारणिक | proposed | determinant: A scalar associated with a square matrix that describes signed volume scaling. |  |
+| linear algebra | लीनियर अलजेब्रा | proposed | linear-algebra: The mathematics of vectors, matrices, and linear mappings. |  |
+| linear transformation | लीनियर ट्रांसफ़ॉर्मेशन | verified_external | linear-transformation: A mapping that preserves vector addition and scalar multiplication. | [cdac-pgduasp-hi-2026](https://cdac.in/index.aspx?id=DAC&courseid=97) |
+| identity matrix | आइडेंटिटी मैट्रिक्स | proposed | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. |  |
+| determinant | डिटर्मिनेंट | verified_external | determinant: A scalar associated with a square matrix that describes signed volume scaling. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | rank | रैंक | verified_external | rank: The dimension of the span of a matrix's columns or rows. | review-hi-823c87e623: page |
-| trace | अनुरेख | proposed | trace: The sum of the diagonal entries of a square matrix. |  |
-| orthogonal | लांबिक | verified_external | orthogonal: Having zero inner product, or preserving inner products for a transformation. | review-hi-14a9646f25: page |
-| positive definite | धनात्मक निश्चित | proposed | positive-definite: Having a strictly positive quadratic form for every nonzero vector. |  |
+| trace | ट्रेस | verified_external | trace: The sum of the diagonal entries of a square matrix. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| orthogonal | ऑर्थोगोनल | verified_external | orthogonal: Having zero inner product, or preserving inner products for a transformation. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| positive definite | पॉज़िटिव डेफ़िनिट | verified_external | positive-definite: Having a strictly positive quadratic form for every nonzero vector. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | probability | प्रायिकता | proposed | probability: A numerical measure of the likelihood of an event. |  |
-| random variable | यादृच्छिक चर | proposed | random-variable: A quantity whose value is determined by a random outcome. |  |
-| probability distribution | प्रायिकता वितरण | proposed | probability-distribution: A specification of probabilities for possible outcomes. |  |
-| probability density | प्रायिकता घनत्व | proposed | probability-density: A function whose integral over a region gives its probability. |  |
+| random variable | रैंडम वेरिएबल | verified_external | random-variable: A quantity whose value is determined by a random outcome. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| probability distribution | प्रोबेबिलिटी डिस्ट्रिब्यूशन | proposed | probability-distribution: A specification of probabilities for possible outcomes. |  |
+| probability density | प्रोबेबिलिटी डेंसिटी | proposed | probability-density: A function whose integral over a region gives its probability. |  |
 | conditional probability | सशर्त प्रायिकता | proposed | conditional-probability: The probability of an event given another event. |  |
-| joint distribution | संयुक्त वितरण | proposed | joint-distribution: A probability distribution over multiple random variables together. |  |
-| marginal distribution | सीमांत वितरण | proposed | marginal-distribution: A distribution obtained by summing or integrating out other variables. |  |
+| joint distribution | जॉइंट डिस्ट्रिब्यूशन | proposed | joint-distribution: A probability distribution over multiple random variables together. |  |
+| marginal distribution | मार्जिनल डिस्ट्रिब्यूशन | proposed | marginal-distribution: A distribution obtained by summing or integrating out other variables. |  |
 | independence | स्वतंत्रता | proposed | independence: A property where knowing one event or variable does not change the distribution of another. |  |
 | expectation | प्रत्याशा | verified_external | expectation: The probability-weighted average of a random quantity. | review-hi-51b1bed74d: page |
-| variance | प्रसरण | proposed | variance: The expected squared deviation from the mean. |  |
+| variance | वेरिएंस | verified_external | variance: The expected squared deviation from the mean. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | standard deviation | मानक विचलन | proposed | standard-deviation: The square root of variance. |  |
-| covariance | सहप्रसरण | proposed | covariance: A measure of how two random variables vary together. |  |
-| correlation | सहसंबंध | proposed | correlation: A normalized measure of association between variables. |  |
-| Gaussian distribution | गाउसियन वितरण | proposed | gaussian-distribution: A continuous distribution characterized by a mean and variance. |  |
-| normal distribution | प्रसामान्य वितरण | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
-| Bernoulli distribution | बर्नूली वितरण | proposed | bernoulli-distribution: A distribution over two outcomes determined by a success probability. |  |
-| Poisson distribution | पॉइसन वितरण | proposed | poisson-distribution: A discrete distribution often used to model event counts. |  |
+| covariance | कोवेरिएंस | verified_external | covariance: A measure of how two random variables vary together. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| correlation | कोरिलेशन | verified_external | correlation: A normalized measure of association between variables. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| Gaussian distribution | गाउसियन डिस्ट्रिब्यूशन | proposed | gaussian-distribution: A continuous distribution characterized by a mean and variance. |  |
+| normal distribution | नॉर्मल डिस्ट्रिब्यूशन | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
+| Bernoulli distribution | बर्नूली डिस्ट्रिब्यूशन | proposed | bernoulli-distribution: A distribution over two outcomes determined by a success probability. |  |
+| Poisson distribution | पॉइसन डिस्ट्रिब्यूशन | proposed | poisson-distribution: A discrete distribution often used to model event counts. |  |
 | Bayes' theorem | बेज़ प्रमेय | proposed | bayes-theorem: A rule relating conditional probabilities through prior and evidence. |  |
-| prior | पूर्व वितरण | proposed | prior: A probability distribution expressing uncertainty before observing data. |  |
-| posterior | पश्च वितरण | proposed | posterior: A probability distribution updated after observing data. |  |
-| likelihood | संभाविता | verified_external | likelihood: The probability or density of observed data viewed as a function of model parameters. | review-hi-4e1ee14033: page |
-| maximum likelihood | अधिकतम संभाविता | verified_external | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. | review-hi-4e1ee14033: page |
-| maximum likelihood estimation | अधिकतम संभाविता आकलन | proposed | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. |  |
+| prior | प्रायर | proposed | prior: A probability distribution expressing uncertainty before observing data. |  |
+| posterior | पोस्टीरियर | proposed | posterior: A probability distribution updated after observing data. |  |
+| likelihood | लाइकलीहुड | verified_external | likelihood: The probability or density of observed data viewed as a function of model parameters. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| maximum likelihood | मैक्सिमम लाइकलीहुड | verified_external | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| maximum likelihood estimation | मैक्सिमम लाइकलीहुड एस्टिमेशन (MLE) | proposed | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. |  |
 | sampling | सैंपलिंग | proposed | sampling: The process of drawing observations from a distribution or population. |  |
-| Monte Carlo | मोंटे कार्लो विधि | proposed | monte-carlo: A family of methods that use random samples to estimate quantities. |  |
+| Monte Carlo | मोंटे कार्लो मेथड | proposed | monte-carlo: A family of methods that use random samples to estimate quantities. |  |
 | entropy | एंट्रॉपी | proposed | entropy: A measure of uncertainty in a probability distribution. |  |
 | cross-entropy | क्रॉस-एंट्रॉपी | verified_external | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. | [google-ml-hi-metrics](https://developers.google.com/machine-learning/glossary/metrics?hl=hi#cross-entropy) |
 | mutual information | पारस्परिक सूचना | proposed | mutual-information: A measure of statistical dependence between random variables. |  |
 | softmax | सॉफ़्टमैक्स | verified_external | softmax: A function converting real-valued scores into a probability distribution. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#softmax) |
-| logistic regression | लॉजिस्टिक प्रतिगमन | proposed | logistic-regression: A probabilistic linear model commonly used for binary classification. |  |
+| logistic regression | लॉजिस्टिक रिग्रेशन | proposed | logistic-regression: A probabilistic linear model commonly used for binary classification. |  |
 | sigmoid | सिग्मॉइड | proposed | sigmoid: A bounded nonlinear function often used to map real values to probabilities. |  |
-| cross-entropy loss | क्रॉस-एंट्रॉपी लॉस | proposed | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. |  |
+| cross-entropy loss | क्रॉस-एंट्रॉपी लॉस | verified_external | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. | [iitk-sathee-ai-hi-2026](https://sathee.iitk.ac.in/hi/sathee-railway-exams/rrb-exams/rrb-alp/study-materials/notes/04-general-awareness/science-technology/recent-scientific-advancements-ai-and-it-trends/) |
 | accuracy | सटीकता | verified_external | accuracy: The proportion of predictions that are correct. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#accuracy); [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#accuracy) |
 | precision | प्रीसिज़न | verified_external | precision: The fraction of predicted positives that are true positives. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#precision) |
 | recall | रीकॉल | verified_external | recall: The fraction of actual positives that are correctly identified. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#recall) |
-| confusion matrix | कन्फ़्यूज़न आव्यूह | proposed | confusion-matrix: A table comparing predicted and actual class counts. |  |
+| confusion matrix | कन्फ़्यूज़न मैट्रिक्स | proposed | confusion-matrix: A table comparing predicted and actual class counts. |  |
 | neural network | न्यूरल नेटवर्क | verified_external | neural-network: A model composed of interconnected parameterized transformations. | review-hi-b7a44201e8: page; google-ml-hi-fundamentals: page |
 | neuron | न्यूरॉन | verified_external | neuron: A computational unit that transforms inputs into an output. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#neuron) |
 | layer | लेयर | verified_external | layer: A stage of a neural network that transforms its input. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#layer) |
 | hidden layer | हिडन लेयर | proposed | hidden-layer: A network layer between the input and output layers. |  |
-| activation function | ऐक्टिवेशन फलन | proposed | activation-function: A function applied to a unit's input to produce its activation. |  |
+| activation function | ऐक्टिवेशन फ़ंक्शन | proposed | activation-function: A function applied to a unit's input to produce its activation. |  |
 | nonlinearity | अरैखिकता | proposed | nonlinearity: A transformation that is not linear in its input. |  |
 | multilayer perceptron | मल्टीलेयर परसेप्ट्रॉन (MLP) | proposed | multilayer-perceptron: A feedforward neural network with multiple layers of learned transformations. |  |
-| rectified linear unit | ReLU | proposed | rectified-linear-unit: An activation function that outputs the larger of zero and its input. |  |
+| rectified linear unit | ReLU | invariant | rectified-linear-unit: An activation function that outputs the larger of zero and its input. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | overfitting | ओवरफ़िटिंग | verified_external | overfitting: Fitting training data so closely that performance on unseen data suffers. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#overfitting) |
 | underfitting | अंडरफ़िटिंग | verified_external | underfitting: Failing to capture important structure even in the training data. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#underfitting) |
-| generalization | सामान्यीकरण | verified_external | generalization: The ability of a learned model to perform well on unseen examples. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#generalization) |
+| generalization | जनरलाइज़ेशन | verified_external | generalization: The ability of a learned model to perform well on unseen examples. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | regularization | रेगुलराइज़ेशन | verified_external | regularization: A method that constrains or modifies learning to improve generalization. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#regularization) |
-| weight decay | वेट डिके | proposed | weight-decay: A regularization method that shrinks model weights during training. |  |
+| weight decay | वेट डिके | verified_external | weight-decay: A regularization method that shrinks model weights during training. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | dropout | ड्रॉपआउट | proposed | dropout: A training method that randomly masks activations to regularize a network. |  |
 | early stopping | अर्ली स्टॉपिंग | verified_external | early-stopping: Stopping training based on validation performance before fitting continues too far. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#early-stopping) |
-| hyperparameter | हाइपरपैरामीटर | proposed | hyperparameter: A setting chosen outside the ordinary parameter-learning process. |  |
+| hyperparameter | हाइपरपैरामीटर | verified_external | hyperparameter: A setting chosen outside the ordinary parameter-learning process. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | model selection | मॉडल चयन | proposed | model-selection: The process of choosing a model or configuration using available evidence. |  |
 | cross-validation | क्रॉस-वैलिडेशन | proposed | cross-validation: A method for evaluating configurations across different train-validation splits. |  |
 | initialization | इनिशियलाइज़ेशन | proposed | initialization: The choice of initial parameter values before training. |  |
-| vanishing gradient | लुप्त होता ग्रेडिएंट | proposed | vanishing-gradient: A gradient that becomes very small as it propagates through a network. |  |
-| exploding gradient | विस्फोटक ग्रेडिएंट | proposed | exploding-gradient: A gradient that grows excessively large during propagation. |  |
+| vanishing gradient | वैनिशिंग ग्रेडिएंट | proposed | vanishing-gradient: A gradient that becomes very small as it propagates through a network. |  |
+| exploding gradient | एक्सप्लोडिंग ग्रेडिएंट | proposed | exploding-gradient: A gradient that grows excessively large during propagation. |  |
 | gradient clipping | ग्रेडिएंट क्लिपिंग | proposed | gradient-clipping: Limiting gradient magnitude to stabilize optimization. |  |
 | batch normalization | बैच नॉर्मलाइज़ेशन | proposed | batch-normalization: A normalization method using statistics of activations in a batch. |  |
 | layer normalization | लेयर नॉर्मलाइज़ेशन | proposed | layer-normalization: A normalization method using activation statistics within an example. |  |
 | convolution | कन्वोल्यूशन | proposed | convolution: An operation that combines local input values with shared kernel weights. |  |
-| convolutional neural network | कन्वोल्यूशनल न्यूरल नेटवर्क (CNN) | proposed | convolutional-neural-network: A neural network using convolutional layers to process structured data. |  |
-| kernel | कर्नेल | proposed | kernel: A set of weights applied locally in a convolution. |  |
+| convolutional neural network | कन्वोल्यूशनल न्यूरल नेटवर्क (CNN) | verified_external | convolutional-neural-network: A neural network using convolutional layers to process structured data. | [cdac-pgduasp-hi-2026](https://cdac.in/index.aspx?id=DAC&courseid=97) |
+| kernel | कर्नेल | verified_external | kernel: A set of weights applied locally in a convolution. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | filter | फ़िल्टर | proposed | filter: A learned set of local weights used to extract a pattern. |  |
 | channel | चैनल | proposed | channel: A feature dimension in a structured representation such as an image. |  |
 | stride | स्ट्राइड | proposed | stride: The spacing between successive positions of an operation on an input. |  |
 | padding | पैडिंग | proposed | padding: Extra values added around an input to control an operation's boundary or output size. |  |
 | pooling | पूलिंग | proposed | pooling: An operation that aggregates values over local regions. |  |
-| max pooling | अधिकतम पूलिंग | proposed | max-pooling: Pooling that selects the maximum value in each region. |  |
-| average pooling | औसत पूलिंग | proposed | average-pooling: Pooling that averages values in each region. |  |
-| receptive field | रिसेप्टिव फ़ील्ड | proposed | receptive-field: The region of an input that can influence a particular activation. |  |
+| max pooling | मैक्स पूलिंग | proposed | max-pooling: Pooling that selects the maximum value in each region. |  |
+| average pooling | एवरेज पूलिंग | proposed | average-pooling: Pooling that averages values in each region. |  |
+| receptive field | रिसेप्टिव फ़ील्ड | verified_external | receptive-field: The region of an input that can influence a particular activation. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | translation equivariance | ट्रांसलेशन इक्विवेरिएंस | verified_external | translation-equivariance: The property that translating an input translates its representation correspondingly. | author-ruling-hi-2026-11-27: hi/style.md §14 |
 | residual connection | रेज़िडुअल कनेक्शन | proposed | residual-connection: A connection that adds an earlier representation to a later transformation. |  |
 | residual network | रेज़िडुअल नेटवर्क | proposed | residual-network: A neural network built using residual connections. |  |
@@ -138,28 +138,28 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | transfer learning | ट्रांसफ़र लर्निंग | proposed | transfer-learning: Reusing knowledge learned on one task to improve learning on another. |  |
 | fine-tuning | फ़ाइन-ट्यूनिंग | verified_external | fine-tuning: Further training a pretrained model for a particular task or dataset. | [google-ml-hi-generative](https://developers.google.com/machine-learning/glossary/generative?hl=hi#fine-tuning) |
 | pretraining | प्री-ट्रेनिंग | verified_external | pretraining: Training a model on an initial task or dataset before adaptation. | [google-ml-hi-generative](https://developers.google.com/machine-learning/glossary/generative?hl=hi#pre-training) |
-| object detection | ऑब्जेक्ट डिटेक्शन | proposed | object-detection: The task of locating and classifying objects in an image. |  |
-| bounding box | बाउंडिंग बॉक्स | proposed | bounding-box: A rectangle specifying the location and extent of an object. |  |
+| object detection | ऑब्जेक्ट डिटेक्शन | verified_external | object-detection: The task of locating and classifying objects in an image. | [iitk-sathee-ai-hi-2026](https://sathee.iitk.ac.in/hi/sathee-railway-exams/rrb-exams/rrb-alp/study-materials/notes/04-general-awareness/science-technology/recent-scientific-advancements-ai-and-it-trends/) |
+| bounding box | बाउंडिंग बॉक्स | verified_external | bounding-box: A rectangle specifying the location and extent of an object. | [iitk-sathee-ai-hi-2026](https://sathee.iitk.ac.in/hi/sathee-railway-exams/rrb-exams/rrb-alp/study-materials/notes/04-general-awareness/science-technology/recent-scientific-advancements-ai-and-it-trends/) |
 | intersection over union | IoU (intersection over union) | proposed | intersection-over-union: The ratio of the overlap area to the union area of two regions. |  |
 | semantic segmentation | सिमेंटिक सेगमेंटेशन | proposed | semantic-segmentation: The task of assigning a semantic class to each image pixel. |  |
 | instance segmentation | इंस्टेंस सेगमेंटेशन | proposed | instance-segmentation: The task of identifying individual object instances at pixel level. |  |
-| image classification | इमेज वर्गीकरण | proposed | image-classification: The task of assigning a class to an image. |  |
+| image classification | इमेज क्लासिफ़िकेशन | verified_external | image-classification: The task of assigning a class to an image. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | computer vision | कंप्यूटर विज़न | proposed | computer-vision: The study of extracting information and making predictions from visual data. |  |
-| recurrent neural network | रिकरेंट न्यूरल नेटवर्क (RNN) | proposed | recurrent-neural-network: A neural network that updates a hidden state as it processes a sequence. |  |
-| hidden state | हिडन अवस्था | proposed | hidden-state: An internal representation carried between steps of a sequential model. |  |
-| time step | समय चरण | proposed | time-step: A position in a sequential or temporal computation. |  |
-| sequence | अनुक्रम | proposed | sequence: An ordered collection of elements. |  |
-| language model | भाषा मॉडल | proposed | language-model: A model assigning probabilities to sequences of language tokens. |  |
+| recurrent neural network | रिकरेंट न्यूरल नेटवर्क (RNN) | verified_external | recurrent-neural-network: A neural network that updates a hidden state as it processes a sequence. | [cdac-pgduasp-hi-2026](https://cdac.in/index.aspx?id=DAC&courseid=97) |
+| hidden state | हिडन स्टेट | proposed | hidden-state: An internal representation carried between steps of a sequential model. |  |
+| time step | टाइम स्टेप | proposed | time-step: A position in a sequential or temporal computation. |  |
+| sequence | सीक्वेंस | proposed | sequence: An ordered collection of elements. |  |
+| language model | लैंग्वेज मॉडल | proposed | language-model: A model assigning probabilities to sequences of language tokens. |  |
 | token | टोकन | proposed | token: A unit into which text is divided for processing. |  |
 | tokenization | टोकनाइज़ेशन | proposed | tokenization: The process of dividing text into tokens. |  |
-| vocabulary | शब्दावली | proposed | vocabulary: The set of tokens available to a language model. |  |
+| vocabulary | वोकैबुलरी | proposed | vocabulary: The set of tokens available to a language model. |  |
 | embedding | एंबेडिंग | proposed | embedding: A learned numerical representation of a discrete item or other object. |  |
-| word embedding | शब्द एंबेडिंग | proposed | word-embedding: A numerical vector representing a word. |  |
-| sequence-to-sequence | अनुक्रम से अनुक्रम मॉडल | proposed | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. |  |
+| word embedding | वर्ड एंबेडिंग | proposed | word-embedding: A numerical vector representing a word. |  |
+| sequence-to-sequence | सीक्वेंस-टू-सीक्वेंस | proposed | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. |  |
 | encoder | एन्कोडर | proposed | encoder: A component that converts an input into an internal representation. |  |
 | decoder | डीकोडर | proposed | decoder: A component that produces an output from an internal representation or context. |  |
 | teacher forcing | टीचर फ़ोर्सिंग | proposed | teacher-forcing: Training a sequence decoder using observed previous tokens as inputs. |  |
-| beam search | बीम खोज | proposed | beam-search: A decoding method that retains a limited number of candidate sequences at each step. |  |
+| beam search | बीम सर्च | proposed | beam-search: A decoding method that retains a limited number of candidate sequences at each step. |  |
 | perplexity | परप्लेक्सिटी | verified_external | perplexity: An exponentiated average negative log-likelihood used to evaluate language models. | [google-ml-hi-metrics](https://developers.google.com/machine-learning/glossary/metrics?hl=hi#perplexity) |
 | long short-term memory | LSTM (long short-term memory) | proposed | long-short-term-memory: A gated recurrent architecture designed to retain information over long intervals. |  |
 | gated recurrent unit | GRU (gated recurrent unit) | proposed | gated-recurrent-unit: A recurrent architecture that uses gates to control state updates. |  |
@@ -167,25 +167,25 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | self-attention | सेल्फ़-अटेंशन | proposed | self-attention: Attention in which queries, keys, and values are derived from the same sequence. |  |
 | multi-head attention | मल्टी-हेड अटेंशन | proposed | multi-head-attention: Attention computed in several learned representation subspaces and then combined. |  |
 | query | क्वेरी | proposed | query: A representation used to select relevant information in attention. |  |
-| key | कुंजी | proposed | key: A representation compared with a query to determine attention weights. |  |
-| value | मान | proposed | value: A representation combined according to attention weights. |  |
+| key | की | proposed | key: A representation compared with a query to determine attention weights. |  |
+| value | वैल्यू | proposed | value: A representation combined according to attention weights. |  |
 | positional encoding | पोज़िशनल एन्कोडिंग | proposed | positional-encoding: Information added to representations to communicate sequence position. |  |
 | transformer | ट्रांसफ़ॉर्मर | proposed | transformer: A neural architecture built around attention and feedforward layers. |  |
-| masked language model | मास्क्ड भाषा मॉडल | proposed | masked-language-model: A language model trained to predict hidden tokens from context. |  |
-| BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
+| masked language model | मास्क्ड लैंग्वेज मॉडल | proposed | masked-language-model: A language model trained to predict hidden tokens from context. |  |
+| BERT | BERT | invariant | bert: A bidirectional transformer model pretrained using masked language modeling. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | generative model | जनरेटिव मॉडल | proposed | generative-model: A model that describes or generates samples from a data distribution. |  |
 | discriminative model | डिस्क्रिमिनेटिव मॉडल | proposed | discriminative-model: A model that predicts targets or distinguishes classes given inputs. |  |
 | generator | जनरेटर | proposed | generator: A model component that produces synthetic samples. |  |
 | discriminator | डिस्क्रिमिनेटर | proposed | discriminator: A model component trained to distinguish classes of samples, often real and generated. |  |
 | autoencoder | ऑटोएन्कोडर | proposed | autoencoder: A model trained to reconstruct inputs through an encoded representation. |  |
-| latent variable | लेटेंट चर | proposed | latent-variable: An unobserved variable used to explain or generate observed data. |  |
-| latent space | लेटेंट समष्टि | proposed | latent-space: A space of unobserved representations used by a model. |  |
+| latent variable | लेटेंट वेरिएबल | proposed | latent-variable: An unobserved variable used to explain or generate observed data. |  |
+| latent space | लेटेंट स्पेस | proposed | latent-space: A space of unobserved representations used by a model. |  |
 | diffusion model | डिफ़्यूज़न मॉडल | proposed | diffusion-model: A generative model that learns to reverse a gradual noising process. |  |
 | noise schedule | शोर शेड्यूल | proposed | noise-schedule: A specification of how noise levels change across diffusion steps. |  |
 | denoising | डीनॉइज़िंग | proposed | denoising: Recovering a cleaner signal from a noisy observation. |  |
-| score function | स्कोर फलन | proposed | score-function: The gradient of the log probability density with respect to its input. |  |
-| Markov chain | मार्कोव शृंखला | proposed | markov-chain: A stochastic process whose next state depends on the present state. |  |
-| Markov decision process | मार्कोव निर्णय प्रक्रिया | proposed | markov-decision-process: A framework for sequential decisions with states, actions, rewards, and transitions. |  |
+| score function | स्कोर फ़ंक्शन | proposed | score-function: The gradient of the log probability density with respect to its input. |  |
+| Markov chain | मार्कोव चेन | proposed | markov-chain: A stochastic process whose next state depends on the present state. |  |
+| Markov decision process | मार्कोव डिसीज़न प्रोसेस (MDP) | proposed | markov-decision-process: A framework for sequential decisions with states, actions, rewards, and transitions. |  |
 | reinforcement learning | रीइन्फ़ोर्समेंट लर्निंग | proposed | reinforcement-learning: Learning behavior through interaction with an environment and reward feedback. |  |
 | agent | एजेंट | proposed | agent: An entity that chooses actions in an environment. |  |
 | environment | परिवेश | proposed | environment: The external system with which an agent interacts. |  |
@@ -193,70 +193,70 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | action | क्रिया | proposed | action: A choice made by an agent that can affect the environment. |  |
 | reward | पुरस्कार | proposed | reward: A scalar feedback signal evaluating an outcome or transition. |  |
 | policy | नीति | proposed | policy: A rule or distribution for selecting actions from states. |  |
-| return | प्रतिफल | proposed | return: The accumulated future reward from a point in a trajectory. |  |
+| return | रिटर्न | proposed | return: The accumulated future reward from a point in a trajectory. |  |
 | discount factor | डिस्काउंट फ़ैक्टर | proposed | discount-factor: A factor that controls the relative weight of future rewards. |  |
-| value function | मान फलन | proposed | value-function: A function estimating expected return from a state or state-action pair. |  |
-| action-value function | क्रिया मान फलन | proposed | action-value-function: A function estimating expected return from a state and action. |  |
-| value iteration | मान पुनरावृत्ति | proposed | value-iteration: An iterative method for computing optimal values using Bellman updates. |  |
+| value function | वैल्यू फ़ंक्शन | proposed | value-function: A function estimating expected return from a state or state-action pair. |  |
+| action-value function | ऐक्शन-वैल्यू फ़ंक्शन | proposed | action-value-function: A function estimating expected return from a state and action. |  |
+| value iteration | वैल्यू इटरेशन | proposed | value-iteration: An iterative method for computing optimal values using Bellman updates. |  |
 | Q-learning | Q-लर्निंग | proposed | q-learning: An off-policy temporal-difference method for learning action values. |  |
-| exploration | अन्वेषण | proposed | exploration: Trying actions to acquire information about their outcomes. |  |
-| policy gradient | नीति ग्रेडिएंट | proposed | policy-gradient: A method that optimizes a parameterized policy using gradient estimates. |  |
-| convex function | उत्तल फलन | proposed | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. |  |
-| convex optimization | उत्तल इष्टतमीकरण | proposed | convex-optimization: Optimization of a convex objective over a convex feasible set. |  |
-| convexity | उत्तलता | proposed | convexity: A geometric property governing line segments in sets or functions. |  |
+| exploration | एक्सप्लोरेशन | proposed | exploration: Trying actions to acquire information about their outcomes. |  |
+| policy gradient | पॉलिसी ग्रेडिएंट | proposed | policy-gradient: A method that optimizes a parameterized policy using gradient estimates. |  |
+| convex function | कॉन्वेक्स फ़ंक्शन | proposed | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. |  |
+| convex optimization | कॉन्वेक्स ऑप्टिमाइज़ेशन | proposed | convex-optimization: Optimization of a convex objective over a convex feasible set. |  |
+| convexity | कॉन्वेक्सिटी | proposed | convexity: A geometric property governing line segments in sets or functions. |  |
 | local minimum | स्थानीय न्यूनतम | proposed | local-minimum: A point whose objective value is no greater than values at nearby points. |  |
 | global minimum | वैश्विक न्यूनतम | proposed | global-minimum: A point whose objective value is no greater than values at all feasible points. |  |
-| saddle point | काठी बिंदु | proposed | saddle-point: A stationary point that is not a local extremum in all directions. |  |
+| saddle point | सैडल पॉइंट | verified_external | saddle-point: A stationary point that is not a local extremum in all directions. | [cdac-pgduasp-hi-2026](https://cdac.in/index.aspx?id=DAC&courseid=97) |
 | Hessian | हेसियन | proposed | hessian: The matrix of second partial derivatives of a scalar function. |  |
 | Jacobian | जैकोबियन | proposed | jacobian: The matrix of first partial derivatives of a vector-valued function. |  |
-| momentum | संवेग | proposed | momentum: An optimization technique that accumulates past gradients in an update direction. |  |
+| momentum | मोमेंटम | proposed | momentum: An optimization technique that accumulates past gradients in an update direction. |  |
 | learning rate schedule | लर्निंग रेट शेड्यूल | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
-| Adam | Adam | proposed | adam: An optimization algorithm using adaptive estimates of gradient moments. |  |
-| AdaGrad | AdaGrad | proposed | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. |  |
-| RMSProp | RMSProp | proposed | rmsprop: An adaptive gradient method using a moving average of squared gradients. |  |
+| Adam | Adam | invariant | adam: An optimization algorithm using adaptive estimates of gradient moments. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| AdaGrad | AdaGrad | invariant | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| RMSProp | RMSProp | invariant | rmsprop: An adaptive gradient method using a moving average of squared gradients. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | Lagrange multiplier | लाग्रांज गुणक | proposed | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. |  |
 | constraint | व्यवरोध | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
-| stationary point | स्तब्ध बिंदु | proposed | stationary-point: A point where the gradient of a differentiable objective is zero. |  |
-| Gaussian process | गाउसियन प्रक्रिया | proposed | gaussian-process: A distribution over functions whose finite collections of values are jointly Gaussian. |  |
-| covariance function | सहप्रसरण फलन | proposed | covariance-function: A function specifying covariance between values at pairs of inputs. |  |
-| kernel function | कर्नेल फलन | proposed | kernel-function: A function specifying covariance or similarity between pairs of inputs, as in Gaussian processes. |  |
-| posterior predictive distribution | पश्च पूर्वानुमान वितरण | proposed | posterior-predictive-distribution: The distribution of future observations conditioned on observed data. |  |
-| Bayesian optimization | बेज़ियन इष्टतमीकरण | proposed | bayesian-optimization: An optimization method using a probabilistic surrogate to choose evaluations. |  |
-| grid search | ग्रिड खोज | proposed | grid-search: A search over a predefined grid of hyperparameter settings. |  |
-| random search | यादृच्छिक खोज | proposed | random-search: A search that samples hyperparameter configurations at random. |  |
-| recommender system | अनुशंसा प्रणाली | proposed | recommender-system: A system that predicts or ranks items for users. |  |
-| collaborative filtering | सहयोगी फ़िल्टरिंग | proposed | collaborative-filtering: A recommendation approach using patterns of user-item interactions. |  |
-| matrix factorization | आव्यूह गुणनखंडन | proposed | matrix-factorization: A representation of a matrix as a product of lower-dimensional matrices. |  |
-| implicit feedback | अप्रत्यक्ष प्रतिक्रिया | proposed | implicit-feedback: Behavioral evidence of preference without an explicit rating. |  |
-| word2vec | word2vec | proposed | word2vec: A family of methods for learning word vectors from context. |  |
+| stationary point | स्टेशनरी पॉइंट | proposed | stationary-point: A point where the gradient of a differentiable objective is zero. |  |
+| Gaussian process | गाउसियन प्रोसेस (GP) | proposed | gaussian-process: A distribution over functions whose finite collections of values are jointly Gaussian. |  |
+| covariance function | कोवेरिएंस फ़ंक्शन | proposed | covariance-function: A function specifying covariance between values at pairs of inputs. |  |
+| kernel function | कर्नेल फ़ंक्शन | proposed | kernel-function: A function specifying covariance or similarity between pairs of inputs, as in Gaussian processes. |  |
+| posterior predictive distribution | पोस्टीरियर प्रेडिक्टिव डिस्ट्रिब्यूशन | proposed | posterior-predictive-distribution: The distribution of future observations conditioned on observed data. |  |
+| Bayesian optimization | बेज़ियन ऑप्टिमाइज़ेशन | proposed | bayesian-optimization: An optimization method using a probabilistic surrogate to choose evaluations. |  |
+| grid search | ग्रिड सर्च | proposed | grid-search: A search over a predefined grid of hyperparameter settings. |  |
+| random search | रैंडम सर्च | verified_external | random-search: A search that samples hyperparameter configurations at random. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| recommender system | रेकमेंडर सिस्टम | proposed | recommender-system: A system that predicts or ranks items for users. |  |
+| collaborative filtering | कोलैबोरेटिव फ़िल्टरिंग | proposed | collaborative-filtering: A recommendation approach using patterns of user-item interactions. |  |
+| matrix factorization | मैट्रिक्स फ़ैक्टराइज़ेशन | verified_external | matrix-factorization: A representation of a matrix as a product of lower-dimensional matrices. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| implicit feedback | इम्प्लिसिट फ़ीडबैक | proposed | implicit-feedback: Behavioral evidence of preference without an explicit rating. |  |
+| word2vec | word2vec | invariant | word2vec: A family of methods for learning word vectors from context. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | negative sampling | नेगेटिव सैंपलिंग | proposed | negative-sampling: A training technique contrasting observed examples with sampled negative examples. |  |
-| sentiment analysis | भाव विश्लेषण | proposed | sentiment-analysis: The task of identifying sentiment expressed in text. |  |
-| natural language inference | प्राकृतिक भाषा इन्फ़रेंस (NLI) | proposed | natural-language-inference: The task of determining a logical relationship between text statements. |  |
-| machine translation | मशीन अनुवाद | proposed | machine-translation: The automatic conversion of text from one language to another. |  |
-| BLEU | BLEU | proposed | bleu: A metric comparing generated translations with reference translations using n-gram overlap. |  |
-| state space | अवस्था समष्टि | verified_external | state-space: The set or representation of possible states of a system. | review-hi-3a3eeedf45: page |
-| ordinary differential equation | साधारण अवकल समीकरण | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
-| stochastic differential equation | स्टोकेस्टिक अवकल समीकरण (SDE) | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
+| sentiment analysis | सेंटीमेंट एनालिसिस | verified_external | sentiment-analysis: The task of identifying sentiment expressed in text. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| natural language inference | नेचुरल लैंग्वेज इन्फ़रेंस (NLI) | proposed | natural-language-inference: The task of determining a logical relationship between text statements. |  |
+| machine translation | मशीन ट्रांसलेशन | proposed | machine-translation: The automatic conversion of text from one language to another. |  |
+| BLEU | BLEU | invariant | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| state space | स्टेट स्पेस | verified_external | state-space: The set or representation of possible states of a system. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| ordinary differential equation | ऑर्डिनरी डिफ़रेंशियल समीकरण (ODE) | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
+| stochastic differential equation | स्टोकेस्टिक डिफ़रेंशियल समीकरण (SDE) | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
 | Brownian motion | ब्राउनी गति | proposed | brownian-motion: A continuous-time stochastic process with independent Gaussian increments. |  |
-| Euler method | ऑयलर विधि | proposed | euler-method: A numerical method that advances a differential equation using local slopes. |  |
-| Neural ODE | Neural ODE | proposed | neural-ode: A model that parameterizes continuous-time dynamics with a neural network. |  |
+| Euler method | ऑयलर मेथड | proposed | euler-method: A numerical method that advances a differential equation using local slopes. |  |
+| Neural ODE | Neural ODE | invariant | neural-ode: A model that parameterizes continuous-time dynamics with a neural network. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | normalizing flow | नॉर्मलाइज़िंग फ़्लो | proposed | normalizing-flow: An invertible transformation used to construct a tractable probability distribution. |  |
 | change of variables | चर परिवर्तन | proposed | change-of-variables: A rule for transforming quantities such as integrals or densities under a mapping. |  |
-| Markov property | मार्कोव गुण | proposed | markov-property: The property that the future is conditionally independent of the past given the present. |  |
-| stationary distribution | स्थिर वितरण | proposed | stationary-distribution: A distribution that remains unchanged under a process's transition dynamics. |  |
-| principal component analysis | प्रधान घटक विश्लेषण | proposed | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. |  |
-| dimensionality reduction | विमीयता न्यूनीकरण | proposed | dimensionality-reduction: The transformation of data into a representation with fewer dimensions. |  |
-| principal component | प्रधान घटक | proposed | principal-component: A direction capturing variance under the constraints of principal component analysis. |  |
-| convergence | अभिसरण | proposed | convergence: The approach of a sequence or process toward a limiting value or behavior. |  |
-| empirical risk minimization | अनुभवजन्य जोखिम न्यूनीकरण | proposed | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. |  |
-| statistical learning | सांख्यिकीय लर्निंग | proposed | statistical-learning: Learning models from data using statistical principles. |  |
+| Markov property | मार्कोव प्रॉपर्टी | proposed | markov-property: The property that the future is conditionally independent of the past given the present. |  |
+| stationary distribution | स्टेशनरी डिस्ट्रिब्यूशन | proposed | stationary-distribution: A distribution that remains unchanged under a process's transition dynamics. |  |
+| principal component analysis | प्रिंसिपल कंपोनेंट एनालिसिस (PCA) | verified_external | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. | [cdac-pgduasp-hi-2026](https://cdac.in/index.aspx?id=DAC&courseid=97) |
+| dimensionality reduction | डाइमेंशनलिटी रिडक्शन | verified_external | dimensionality-reduction: The transformation of data into a representation with fewer dimensions. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| principal component | प्रिंसिपल कंपोनेंट | proposed | principal-component: A direction capturing variance under the constraints of principal component analysis. |  |
+| convergence | कन्वर्जेंस | proposed | convergence: The approach of a sequence or process toward a limiting value or behavior. |  |
+| empirical risk minimization | एम्पिरिकल रिस्क मिनिमाइज़ेशन (ERM) | proposed | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. |  |
+| statistical learning | स्टैटिस्टिकल लर्निंग | proposed | statistical-learning: Learning models from data using statistical principles. |  |
 | Bayesian inference | बेज़ियन इन्फ़रेंस | proposed | bayesian-inference: Inference that updates probability distributions using observations. |  |
-| confidence interval | विश्वास अंतराल | proposed | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. |  |
-| hypothesis testing | परिकल्पना परीक्षण | proposed | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. |  |
+| confidence interval | कॉन्फ़िडेंस इंटरवल | proposed | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. |  |
+| hypothesis testing | हाइपोथेसिस टेस्टिंग | proposed | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. |  |
 | bootstrap | बूटस्ट्रैप | proposed | bootstrap: A resampling method that estimates variability by sampling from observed data. |  |
 | central limit theorem | केंद्रीय सीमा प्रमेय | proposed | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. |  |
 | law of large numbers | बड़ी संख्याओं का नियम | proposed | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. |  |
-| variance reduction | प्रसरण न्यूनीकरण | proposed | variance-reduction: Methods that reduce the variability of an estimator. |  |
+| variance reduction | वेरिएंस रिडक्शन | proposed | variance-reduction: Methods that reduce the variability of an estimator. |  |
 | causality | कारणता | proposed | causality: The relationship in which changes to one variable bring about changes in another. |  |
 | distribution shift | वितरण शिफ़्ट | proposed | distribution-shift: A change in the data distribution between settings such as training and deployment. |  |
 | out-of-distribution | आउट-ऑफ़-डिस्ट्रिब्यूशन (OOD) | proposed | out-of-distribution: Describing inputs or data that differ from the distribution used for training. |  |
@@ -265,43 +265,43 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | fairness | निष्पक्षता | proposed | fairness: The study or assessment of equitable behavior and outcomes in a system. |  |
 | parallelism | पैरेललिज़्म | proposed | parallelism: Executing multiple computations concurrently. |  |
 | data parallelism | डेटा पैरेललिज़्म | proposed | data-parallelism: Parallel computation in which workers process different data with replicated models. |  |
-| GPU | GPU | proposed | gpu: A processor designed for highly parallel numerical computation. |  |
+| GPU | GPU | invariant | gpu: A processor designed for highly parallel numerical computation. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | memory bandwidth | मेमोरी बैंडविड्थ | proposed | memory-bandwidth: The rate at which data can be transferred to or from memory. |  |
 | throughput | थ्रूपुट | proposed | throughput: The amount of work completed per unit time. |  |
 | latency | लेटेंसी | proposed | latency: The elapsed time required to complete a task or operation. |  |
 | quantization | क्वांटाइज़ेशन | proposed | quantization: Representing numerical values using a reduced set of discrete values. |  |
 | knowledge distillation | नॉलेज डिस्टिलेशन | proposed | knowledge-distillation: Training a student model using information supplied by a teacher model. |  |
-| probability mass function | प्रायिकता द्रव्यमान फलन | proposed | probability-mass-function: A function assigning probabilities to individual discrete outcomes. |  |
-| cumulative distribution function | संचयी वितरण फलन | proposed | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. |  |
-| conditional distribution | सशर्त वितरण | proposed | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. |  |
-| log-likelihood | लॉग-संभाविता | proposed | log-likelihood: The logarithm of a likelihood function. |  |
-| negative log-likelihood | ऋणात्मक लॉग-संभाविता | proposed | negative-log-likelihood: The negative logarithm of the likelihood of observed data. |  |
-| maximum a posteriori | अधिकतम पश्च प्रायिकता | proposed | maximum-a-posteriori: A principle for selecting a parameter value that maximizes its posterior probability or density. |  |
-| conjugate prior | संयुग्मी पूर्व वितरण | proposed | conjugate-prior: A prior whose posterior belongs to the same distribution family under a specified likelihood. |  |
-| Beta distribution | बीटा वितरण | proposed | beta-distribution: A continuous distribution on the unit interval often used for probabilities. |  |
-| categorical distribution | श्रेणीबद्ध वितरण | proposed | categorical-distribution: A distribution over a finite set of categories. |  |
-| exponential distribution | चरघातांकी वितरण | proposed | exponential-distribution: A continuous distribution often used to model waiting times. |  |
-| uniform distribution | एकसमान वितरण | proposed | uniform-distribution: A distribution assigning equal density or probability across its support. |  |
+| probability mass function | प्रोबेबिलिटी मास फ़ंक्शन (PMF) | proposed | probability-mass-function: A function assigning probabilities to individual discrete outcomes. |  |
+| cumulative distribution function | क्यूमुलेटिव डिस्ट्रिब्यूशन फ़ंक्शन (CDF) | proposed | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. |  |
+| conditional distribution | कंडीशनल डिस्ट्रिब्यूशन | proposed | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. |  |
+| log-likelihood | लॉग-लाइकलीहुड | proposed | log-likelihood: The logarithm of a likelihood function. |  |
+| negative log-likelihood | नेगेटिव लॉग-लाइकलीहुड (NLL) | proposed | negative-log-likelihood: The negative logarithm of the likelihood of observed data. |  |
+| maximum a posteriori | मैक्सिमम अ पोस्टीरियरी (MAP) | proposed | maximum-a-posteriori: A principle for selecting a parameter value that maximizes its posterior probability or density. |  |
+| conjugate prior | कंजुगेट प्रायर | proposed | conjugate-prior: A prior whose posterior belongs to the same distribution family under a specified likelihood. |  |
+| Beta distribution | बीटा डिस्ट्रिब्यूशन | proposed | beta-distribution: A continuous distribution on the unit interval often used for probabilities. |  |
+| categorical distribution | कैटेगोरिकल डिस्ट्रिब्यूशन | proposed | categorical-distribution: A distribution over a finite set of categories. |  |
+| exponential distribution | एक्सपोनेंशियल डिस्ट्रिब्यूशन | proposed | exponential-distribution: A continuous distribution often used to model waiting times. |  |
+| uniform distribution | यूनिफ़ॉर्म डिस्ट्रिब्यूशन | proposed | uniform-distribution: A distribution assigning equal density or probability across its support. |  |
 | random seed | रैंडम सीड | proposed | random-seed: An initial value controlling a pseudorandom number generator. |  |
 | independent and identically distributed | स्वतंत्र और समान रूप से वितरित | proposed | independent-and-identically-distributed: Describing random variables that are independent and share the same distribution. |  |
-| sufficient statistic | पर्याप्त सांख्यिक | proposed | sufficient-statistic: A statistic retaining all information in data relevant to a specified parameter. |  |
-| Fisher information | Fisher सूचना | proposed | fisher-information: A measure of how much an observation reveals about a parameter. |  |
-| point estimate | बिंदु आकलन | proposed | point-estimate: A single value used to estimate an unknown quantity. |  |
-| bias-variance decomposition | बायस-प्रसरण अपघटन | proposed | bias-variance-decomposition: A decomposition of expected prediction error into bias, variance, and potentially irreducible noise. |  |
+| sufficient statistic | सफ़िशिएंट स्टैटिस्टिक | proposed | sufficient-statistic: A statistic retaining all information in data relevant to a specified parameter. |  |
+| Fisher information | Fisher इन्फ़ॉर्मेशन | proposed | fisher-information: A measure of how much an observation reveals about a parameter. |  |
+| point estimate | पॉइंट एस्टिमेट | proposed | point-estimate: A single value used to estimate an unknown quantity. |  |
+| bias-variance decomposition | बायस-वेरिएंस डीकंपोज़िशन | proposed | bias-variance-decomposition: A decomposition of expected prediction error into bias, variance, and potentially irreducible noise. |  |
 | mean | माध्य | proposed | mean: A measure of central tendency given by an average or expectation. |  |
 | median | माध्यिका | proposed | median: A value that divides a distribution or ordered sample into two halves. |  |
 | quantile | क्वांटाइल | proposed | quantile: A value corresponding to a specified cumulative probability. |  |
 | standard error | मानक त्रुटि | proposed | standard-error: The standard deviation of a sampling distribution of an estimator. |  |
-| sampling distribution | सैंपलिंग वितरण | proposed | sampling-distribution: The probability distribution of a statistic across repeated samples. |  |
+| sampling distribution | सैंपलिंग डिस्ट्रिब्यूशन | proposed | sampling-distribution: The probability distribution of a statistic across repeated samples. |  |
 | statistical significance | सांख्यिकीय महत्त्व | proposed | statistical-significance: A characterization of evidence against a statistical null hypothesis under a specified test. |  |
 | p-value | p-मान | proposed | p-value: The probability under a null model of a result at least as extreme as the observed result according to a test statistic. |  |
-| null hypothesis | शून्य परिकल्पना | proposed | null-hypothesis: The reference hypothesis assessed by a statistical test. |  |
-| credible interval | विश्वसनीय अंतराल | proposed | credible-interval: An interval containing a specified posterior probability of an unknown quantity. |  |
-| posterior predictive | पश्च पूर्वानुमान | proposed | posterior-predictive: A prediction obtained by averaging over posterior uncertainty. |  |
+| null hypothesis | नल हाइपोथेसिस | proposed | null-hypothesis: The reference hypothesis assessed by a statistical test. |  |
+| credible interval | क्रेडिबल इंटरवल | proposed | credible-interval: An interval containing a specified posterior probability of an unknown quantity. |  |
+| posterior predictive | पोस्टीरियर प्रेडिक्टिव | proposed | posterior-predictive: A prediction obtained by averaging over posterior uncertainty. |  |
 | probabilistic model | प्रायिकतामूलक मॉडल | proposed | probabilistic-model: A model that represents uncertainty using probability distributions. |  |
-| latent variable model | लेटेंट चर मॉडल | proposed | latent-variable-model: A probabilistic model incorporating unobserved variables. |  |
-| mixture model | मिश्रण मॉडल | proposed | mixture-model: A probability model combining multiple component distributions. |  |
-| mixture of Gaussians | गाउसियन वितरणों का मिश्रण | proposed | mixture-of-gaussians: A probability distribution formed as a weighted combination of Gaussian components. |  |
+| latent variable model | लेटेंट वेरिएबल मॉडल | proposed | latent-variable-model: A probabilistic model incorporating unobserved variables. |  |
+| mixture model | मिक्सचर मॉडल | proposed | mixture-model: A probability model combining multiple component distributions. |  |
+| mixture of Gaussians | गाउसियन मिक्सचर | proposed | mixture-of-gaussians: A probability distribution formed as a weighted combination of Gaussian components. |  |
 | variational inference | वेरिएशनल इन्फ़रेंस | proposed | variational-inference: Approximate inference that optimizes a tractable distribution to approximate a posterior. |  |
 | evidence lower bound | ELBO (एविडेंस लोअर बाउंड) | proposed | evidence-lower-bound: A variational objective that lower-bounds the log evidence of observed data. |  |
 | log probability | लॉग प्रायिकता | proposed | log-probability: The logarithm of a probability or probability density. |  |
@@ -310,47 +310,47 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | floating point | फ़्लोटिंग-पॉइंट | proposed | floating-point: A finite-precision numerical representation using a significand and exponent. |  |
 | underflow | अंडरफ़्लो | proposed | underflow: A numerical condition in which a magnitude is too small to represent accurately. |  |
 | overflow | ओवरफ़्लो | proposed | overflow: A numerical condition in which a magnitude exceeds the representable range. |  |
-| condition number | कंडीशन संख्या | proposed | condition-number: A measure of how sensitive a mathematical problem is to perturbations. |  |
-| convergence rate | अभिसरण दर | proposed | convergence-rate: The speed at which an iterative procedure approaches a limit or solution. |  |
-| line search | रेखा खोज | proposed | line-search: A method that chooses a step size along a search direction. |  |
-| Newton's method | न्यूटन विधि | proposed | newton-s-method: An iterative method using derivatives or curvature to find a root or optimum. |  |
-| quasi-Newton | अर्ध न्यूटन | proposed | quasi-newton: An optimization approach that approximates curvature rather than computing the full Hessian. |  |
+| condition number | कंडीशन नंबर | proposed | condition-number: A measure of how sensitive a mathematical problem is to perturbations. |  |
+| convergence rate | कन्वर्जेंस रेट | proposed | convergence-rate: The speed at which an iterative procedure approaches a limit or solution. |  |
+| line search | लाइन सर्च | proposed | line-search: A method that chooses a step size along a search direction. |  |
+| Newton's method | न्यूटन मेथड | proposed | newton-s-method: An iterative method using derivatives or curvature to find a root or optimum. |  |
+| quasi-Newton | क्वाज़ी-न्यूटन | proposed | quasi-newton: An optimization approach that approximates curvature rather than computing the full Hessian. |  |
 | subgradient | सबग्रेडिएंट | proposed | subgradient: A generalization of a gradient applicable to certain nondifferentiable functions. |  |
 | proximal operator | प्रॉक्सिमल ऑपरेटर | proposed | proximal-operator: An optimization operator balancing a function value with distance from an input point. |  |
 | Lipschitz continuity | Lipschitz सातत्य | proposed | lipschitz-continuity: A bound on how rapidly a function can change relative to its input. |  |
-| strong convexity | प्रबल उत्तलता | proposed | strong-convexity: A strengthened form of convexity with a positive quadratic lower bound. |  |
-| convex set | उत्तल समुच्चय | proposed | convex-set: A set containing every line segment between any two of its points. |  |
+| strong convexity | स्ट्रॉन्ग कॉन्वेक्सिटी | proposed | strong-convexity: A strengthened form of convexity with a positive quadratic lower bound. |  |
+| convex set | कॉन्वेक्स सेट | proposed | convex-set: A set containing every line segment between any two of its points. |  |
 | feasible region | व्यवहार्य क्षेत्र | proposed | feasible-region: The set of points satisfying an optimization problem's constraints. |  |
-| duality | द्वैतता | proposed | duality: A relationship between an optimization problem and an associated dual problem. |  |
+| duality | डुअलिटी | proposed | duality: A relationship between an optimization problem and an associated dual problem. |  |
 | Lagrangian | लाग्रांजियन | proposed | lagrangian: A function combining an objective with weighted constraint terms. |  |
-| coordinate descent | निर्देशांक डिसेंट | proposed | coordinate-descent: An optimization method that updates one coordinate or a subset at a time. |  |
-| learning rate decay | लर्निंग रेट क्षय | proposed | learning-rate-decay: A reduction in learning rate over the course of training. |  |
+| coordinate descent | कोऑर्डिनेट डिसेंट | proposed | coordinate-descent: An optimization method that updates one coordinate or a subset at a time. |  |
+| learning rate decay | लर्निंग रेट डिके | proposed | learning-rate-decay: A reduction in learning rate over the course of training. |  |
 | warmup | वार्मअप | proposed | warmup: A training phase in which a setting such as learning rate is gradually increased. |  |
-| weight initialization | वेट इनिशियलाइज़ेशन | proposed | weight-initialization: The choice of starting values for model weights. |  |
+| weight initialization | वेट इनिशियलाइज़ेशन | verified_external | weight-initialization: The choice of starting values for model weights. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | Xavier initialization | Xavier इनिशियलाइज़ेशन | proposed | xavier-initialization: An initialization method that scales weights to control activation variance across layers. |  |
-| weight sharing | वेट शेयरिंग | proposed | weight-sharing: Using the same parameters in multiple parts of a model. |  |
+| weight sharing | वेट शेयरिंग | verified_external | weight-sharing: Using the same parameters in multiple parts of a model. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | parameter count | पैरामीटर गणना | proposed | parameter-count: The number of parameters in a model. |  |
 | computational complexity | कंप्यूटेशनल जटिलता | proposed | computational-complexity: A characterization of how computational cost scales with problem size. |  |
 | backward pass | बैकवर्ड पास | proposed | backward-pass: The computation that propagates derivatives from outputs toward inputs. |  |
-| forward pass | फ़ॉरवर्ड पास | proposed | forward-pass: The computation that evaluates a model from inputs to outputs. |  |
+| forward pass | फ़ॉरवर्ड पास | verified_external | forward-pass: The computation that evaluates a model from inputs to outputs. | [cdac-pgduasp-hi-2026](https://cdac.in/index.aspx?id=DAC&courseid=97) |
 | computational efficiency | कंप्यूटेशनल दक्षता | proposed | computational-efficiency: The effectiveness with which computation uses time or resources. |  |
-| loss landscape | लॉस परिदृश्य | proposed | loss-landscape: The loss or objective value viewed as a function of a model's parameters. |  |
+| loss landscape | लॉस लैंडस्केप | proposed | loss-landscape: The loss or objective value viewed as a function of a model's parameters. |  |
 | inductive bias | इंडक्टिव बायस | proposed | inductive-bias: Assumptions or preferences that guide a learning method toward certain solutions. |  |
-| universal approximation | सार्वत्रिक सन्निकटन | proposed | universal-approximation: The ability of a class of models to approximate broad classes of functions under suitable conditions. |  |
+| universal approximation | यूनिवर्सल एप्रॉक्सिमेशन | proposed | universal-approximation: The ability of a class of models to approximate broad classes of functions under suitable conditions. |  |
 | feature extraction | फ़ीचर एक्सट्रैक्शन | proposed | feature-extraction: The process of deriving informative representations from raw inputs. |  |
 | representation learning | रिप्रेज़ेंटेशन लर्निंग | proposed | representation-learning: Learning useful features or representations from data. |  |
 | self-supervised learning | सेल्फ़-सुपरवाइज़्ड लर्निंग | proposed | self-supervised-learning: Learning from supervisory signals constructed from the data itself. |  |
-| supervised learning | सुपरवाइज़्ड लर्निंग | proposed | supervised-learning: Learning a mapping from inputs to observed targets. |  |
-| unsupervised learning | अनसुपरवाइज़्ड लर्निंग | proposed | unsupervised-learning: Learning structure from data without task labels. |  |
+| supervised learning | सुपरवाइज़्ड लर्निंग | verified_external | supervised-learning: Learning a mapping from inputs to observed targets. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| unsupervised learning | अनसुपरवाइज़्ड लर्निंग | verified_external | unsupervised-learning: Learning structure from data without task labels. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | in-context learning | इन-कॉन्टेक्स्ट लर्निंग | proposed | in-context-learning: Conditioning a model on examples or instructions supplied in its input context. |  |
 | prompt | प्रॉम्प्ट | verified_external | prompt: An input that guides a model's response or behavior. | [google-ml-hi-generative](https://developers.google.com/machine-learning/glossary/generative?hl=hi#prompt) |
 | context window | कॉन्टेक्स्ट विंडो | verified_external | context-window: The amount of context a model can process in a single input. | [google-ml-hi-generative](https://developers.google.com/machine-learning/glossary/generative?hl=hi#context-window) |
-| next-token prediction | अगला टोकन पूर्वानुमान | proposed | next-token-prediction: Predicting the next token given preceding context. |  |
+| next-token prediction | नेक्स्ट-टोकन प्रेडिक्शन | proposed | next-token-prediction: Predicting the next token given preceding context. |  |
 | autoregressive model | ऑटोरिग्रेसिव मॉडल | proposed | autoregressive-model: A model that factors a sequence distribution into conditional predictions of successive elements. |  |
 | autoregressive generation | ऑटोरिग्रेसिव जनरेशन | proposed | autoregressive-generation: Producing a sequence one element at a time conditioned on earlier elements. |  |
 | causal attention | कॉज़ल अटेंशन | proposed | causal-attention: Attention restricted so positions cannot access future positions. |  |
 | cross-attention | क्रॉस-अटेंशन | proposed | cross-attention: Attention in which queries and key-value representations come from different sources. |  |
-| scaled dot-product attention | स्केल्ड डॉट गुणनफल अटेंशन | proposed | scaled-dot-product-attention: Attention using query-key dot products scaled before normalization. |  |
+| scaled dot-product attention | स्केल्ड डॉट-प्रोडक्ट अटेंशन | proposed | scaled-dot-product-attention: Attention using query-key dot products scaled before normalization. |  |
 | softmax attention | सॉफ़्टमैक्स अटेंशन | proposed | softmax-attention: Attention that converts relevance scores into weights using softmax. |  |
 | position embedding | पोज़िशन एंबेडिंग | proposed | position-embedding: A representation of position used in a sequence model. |  |
 | rotary position embedding | RoPE (रोटरी पोज़िशन एंबेडिंग) | proposed | rotary-position-embedding: A positional method that rotates query and key representations according to position. |  |
@@ -359,30 +359,30 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | normalization layer | नॉर्मलाइज़ेशन लेयर | proposed | normalization-layer: A layer that rescales or centers activations according to specified statistics. |  |
 | root mean square | RMS (वर्ग-माध्य-मूल) | proposed | root-mean-square: The square root of the mean of squared values. |  |
 | encoder-decoder | एन्कोडर-डीकोडर | proposed | encoder-decoder: An architecture that encodes an input and decodes a corresponding output. |  |
-| sequence length | अनुक्रम लंबाई | proposed | sequence-length: The number of elements in a sequence. |  |
+| sequence length | सीक्वेंस लेंथ | proposed | sequence-length: The number of elements in a sequence. |  |
 | attention score | अटेंशन स्कोर | proposed | attention-score: A numerical measure of compatibility between a query and a key. |  |
 | attention pooling | अटेंशन पूलिंग | proposed | attention-pooling: Combining values using weights determined by an attention mechanism. |  |
-| additive attention | योगात्मक अटेंशन | proposed | additive-attention: An attention mechanism that computes relevance using a learned additive transformation. |  |
-| dot-product attention | डॉट गुणनफल अटेंशन | proposed | dot-product-attention: Attention based on dot products between queries and keys. |  |
+| additive attention | एडिटिव अटेंशन | proposed | additive-attention: An attention mechanism that computes relevance using a learned additive transformation. |  |
+| dot-product attention | डॉट-प्रोडक्ट अटेंशन | proposed | dot-product-attention: Attention based on dot products between queries and keys. |  |
 | masked attention | मास्क्ड अटेंशन | proposed | masked-attention: Attention that prevents selected positions from contributing. |  |
 | byte pair encoding | बाइट-पेयर एन्कोडिंग (BPE) | proposed | byte-pair-encoding: A tokenization method that repeatedly merges frequent symbol pairs. |  |
 | subword | सबवर्ड | proposed | subword: A token unit that can represent part of a word. |  |
 | n-gram | n-ग्राम | proposed | n-gram: A contiguous sequence of n items, often words or tokens. |  |
 | corpus | कॉर्पस | proposed | corpus: A collection of texts used for language analysis or model training. |  |
 | word frequency | शब्द आवृत्ति | proposed | word-frequency: The number or rate of occurrences of a word in a corpus. |  |
-| embedding matrix | एंबेडिंग आव्यूह | proposed | embedding-matrix: A matrix whose rows or columns represent learned embeddings of discrete items. |  |
-| cosine similarity | कोज्या समानता | proposed | cosine-similarity: A similarity measure based on the angle between vectors. |  |
+| embedding matrix | एंबेडिंग मैट्रिक्स | proposed | embedding-matrix: A matrix whose rows or columns represent learned embeddings of discrete items. |  |
+| cosine similarity | कोसाइन सिमिलैरिटी | proposed | cosine-similarity: A similarity measure based on the angle between vectors. |  |
 | nearest neighbor | निकटतम पड़ोसी | proposed | nearest-neighbor: An item closest to a query according to a chosen distance or similarity measure. |  |
 | word analogy | शब्द उपमा | proposed | word-analogy: A relationship between words expressed by corresponding semantic or vector differences. |  |
 | skip-gram | स्किप-ग्राम | proposed | skip-gram: A word embedding model and objective that predict context words from a center word. |  |
 | continuous bag of words | CBOW (continuous bag of words) | proposed | continuous-bag-of-words: A word embedding method that predicts a center word from its context. |  |
-| masked language modeling | मास्क्ड भाषा मॉडलिंग | proposed | masked-language-modeling: A training task that predicts tokens hidden in an input sequence. |  |
-| next sentence prediction | अगला वाक्य पूर्वानुमान | proposed | next-sentence-prediction: A pretraining task that assesses the relationship between pairs of text segments. |  |
-| question answering | प्रश्नोत्तर | proposed | question-answering: The task of producing an answer to a question, often using a supplied context. |  |
-| text classification | पाठ वर्गीकरण | proposed | text-classification: The task of assigning categories to text. |  |
+| masked language modeling | मास्क्ड लैंग्वेज मॉडलिंग (MLM) | proposed | masked-language-modeling: A training task that predicts tokens hidden in an input sequence. |  |
+| next sentence prediction | नेक्स्ट-सेंटेंस प्रेडिक्शन (NSP) | proposed | next-sentence-prediction: A pretraining task that assesses the relationship between pairs of text segments. |  |
+| question answering | क्वेश्चन आंसरिंग | proposed | question-answering: The task of producing an answer to a question, often using a supplied context. |  |
+| text classification | टेक्स्ट क्लासिफ़िकेशन | proposed | text-classification: The task of assigning categories to text. |  |
 | named entity recognition | नेम्ड एंटिटी रिकग्निशन | proposed | named-entity-recognition: The task of identifying and categorizing named entities in text. |  |
 | semantic similarity | सिमेंटिक समानता | proposed | semantic-similarity: The degree to which expressions have similar meanings. |  |
-| convolutional layer | कन्वोल्यूशनल लेयर | proposed | convolutional-layer: A layer that applies learned convolutional filters to its input. |  |
+| convolutional layer | कन्वोल्यूशनल लेयर | verified_external | convolutional-layer: A layer that applies learned convolutional filters to its input. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | feature map | फ़ीचर मैप | proposed | feature-map: An array of activations representing features across positions. |  |
 | pooling layer | पूलिंग लेयर | proposed | pooling-layer: A layer that aggregates local groups of activations. |  |
 | strided convolution | स्ट्राइडेड कन्वोल्यूशन | proposed | strided-convolution: A convolution evaluated at positions separated by a stride greater than one. |  |
@@ -392,108 +392,108 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | pointwise convolution | पॉइंटवाइज़ कन्वोल्यूशन | proposed | pointwise-convolution: A convolution using a kernel with one spatial position. |  |
 | image resolution | इमेज रिज़ॉल्यूशन | proposed | image-resolution: The number of pixels or samples along an image's spatial dimensions. |  |
 | pixel | पिक्सेल | proposed | pixel: An individual sample in a digital image. |  |
-| image recognition | इमेज पहचान | proposed | image-recognition: The task of identifying visual content in images. | [cbse-ai-integration-hi](https://cbseacademic.nic.in/web_material/Curriculum20/AI_Integration_Manual_Hindi.pdf#page=125) |
+| image recognition | इमेज रेकग्निशन | proposed | image-recognition: The task of identifying visual content in images. |  |
 | image segmentation | इमेज सेगमेंटेशन | proposed | image-segmentation: Partitioning an image into regions or pixel-level categories. |  |
 | region proposal | रीजन प्रपोज़ल | proposed | region-proposal: A candidate image region that may contain an object. |  |
 | anchor box | एंकर बॉक्स | proposed | anchor-box: A reference bounding box used to formulate object localization predictions. |  |
 | non-maximum suppression | नॉन-मैक्सिमम सप्रेशन | proposed | non-maximum-suppression: A procedure that removes overlapping lower-scoring detection candidates. |  |
 | data augmentation | डेटा ऑगमेंटेशन | proposed | data-augmentation: Creating varied training examples by transforming existing data. |  |
-| random crop | यादृच्छिक क्रॉप | proposed | random-crop: A data augmentation that selects a random subregion of an input. |  |
+| random crop | रैंडम क्रॉप | verified_external | random-crop: A data augmentation that selects a random subregion of an input. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | super-resolution | सुपर रिज़ॉल्यूशन | proposed | super-resolution: The task of producing a higher-resolution image from a lower-resolution input. |  |
 | image generation | इमेज जनरेशन | proposed | image-generation: The production of images by an algorithm or model, potentially conditioned on inputs. |  |
 | feature pyramid | फ़ीचर पिरामिड | proposed | feature-pyramid: A collection of feature representations at multiple spatial scales. |  |
-| multi-scale | बहु-पैमाने वाला | proposed | multi-scale: Using or representing information at multiple resolutions or sizes. |  |
+| multi-scale | मल्टी-स्केल | proposed | multi-scale: Using or representing information at multiple resolutions or sizes. |  |
 | transition model | संक्रमण मॉडल | proposed | transition-model: A model describing how a system changes state. |  |
 | observation | प्रेक्षण | proposed | observation: A measured or perceived value available to a learning system. |  |
 | trajectory | ट्रैजेक्टरी | proposed | trajectory: A sequence of states, actions, or observations generated over time. |  |
 | episode | एपिसोड | proposed | episode: A sequence of interactions ending at a terminal condition. |  |
 | terminal state | अंतिम अवस्था | proposed | terminal-state: A state marking the end of an episode. |  |
-| optimal policy | इष्टतम नीति | proposed | optimal-policy: A policy achieving the best expected return under a specified criterion. |  |
-| policy iteration | नीति पुनरावृत्ति | proposed | policy-iteration: An iterative method alternating policy evaluation and improvement. |  |
-| policy evaluation | नीति मूल्यांकन | proposed | policy-evaluation: Computing or estimating the value of a policy. |  |
-| policy improvement | नीति सुधार | proposed | policy-improvement: Updating a policy to achieve better expected value. |  |
+| optimal policy | ऑप्टिमल पॉलिसी | proposed | optimal-policy: A policy achieving the best expected return under a specified criterion. |  |
+| policy iteration | पॉलिसी इटरेशन | proposed | policy-iteration: An iterative method alternating policy evaluation and improvement. |  |
+| policy evaluation | पॉलिसी इवैल्यूएशन | proposed | policy-evaluation: Computing or estimating the value of a policy. |  |
+| policy improvement | पॉलिसी इम्प्रूवमेंट | proposed | policy-improvement: Updating a policy to achieve better expected value. |  |
 | off-policy | ऑफ़-पॉलिसी | proposed | off-policy: Describing learning about one policy from data generated by another. |  |
 | on-policy | ऑन-पॉलिसी | proposed | on-policy: Describing learning about the same policy used to generate data. |  |
 | multi-armed bandit | मल्टी-आर्म्ड बैंडिट | proposed | multi-armed-bandit: A sequential decision problem involving choices among actions with uncertain rewards. |  |
 | regret | पछतावा | proposed | regret: The cumulative performance difference relative to a specified reference strategy. |  |
-| Markov reward process | मार्कोव पुरस्कार प्रक्रिया | proposed | markov-reward-process: A Markov process equipped with rewards and a return criterion. |  |
-| Bellman optimality equation | बेलमैन इष्टतमता समीकरण | proposed | bellman-optimality-equation: A recursive equation characterizing optimal values in a decision process. |  |
-| policy gradient theorem | नीति ग्रेडिएंट प्रमेय | proposed | policy-gradient-theorem: A result expressing a policy objective's gradient in terms of policy and value quantities. |  |
+| Markov reward process | मार्कोव रिवॉर्ड प्रोसेस | proposed | markov-reward-process: A Markov process equipped with rewards and a return criterion. |  |
+| Bellman optimality equation | बेलमैन ऑप्टिमैलिटी समीकरण | proposed | bellman-optimality-equation: A recursive equation characterizing optimal values in a decision process. |  |
+| policy gradient theorem | पॉलिसी ग्रेडिएंट प्रमेय | proposed | policy-gradient-theorem: A result expressing a policy objective's gradient in terms of policy and value quantities. |  |
 | deep reinforcement learning | डीप रीइन्फ़ोर्समेंट लर्निंग | proposed | deep-reinforcement-learning: Reinforcement learning using deep neural networks for functions such as policies or values. |  |
-| target network | लक्ष्य नेटवर्क | proposed | target-network: A delayed copy of a network used to stabilize learning targets. |  |
+| target network | टार्गेट नेटवर्क | proposed | target-network: A delayed copy of a network used to stabilize learning targets. |  |
 | experience replay | एक्सपीरियंस रीप्ले | proposed | experience-replay: Reusing stored transitions sampled from past experience during training. |  |
-| diffusion process | डिफ़्यूज़न प्रक्रिया | proposed | diffusion-process: A stochastic process involving gradual random perturbations over time. |  |
-| forward process | फ़ॉरवर्ड प्रक्रिया | proposed | forward-process: A process that progressively transforms data, such as by adding noise in diffusion models. |  |
-| reverse process | रिवर्स प्रक्रिया | proposed | reverse-process: A process intended to reverse the transformation of a forward process. |  |
+| diffusion process | डिफ़्यूज़न प्रोसेस | proposed | diffusion-process: A stochastic process involving gradual random perturbations over time. |  |
+| forward process | फ़ॉरवर्ड प्रोसेस | proposed | forward-process: A process that progressively transforms data, such as by adding noise in diffusion models. |  |
+| reverse process | रिवर्स प्रोसेस | proposed | reverse-process: A process intended to reverse the transformation of a forward process. |  |
 | score matching | स्कोर मैचिंग | proposed | score-matching: An estimation method that fits gradients of log densities. |  |
-| Langevin dynamics | Langevin गतिकी | proposed | langevin-dynamics: Stochastic dynamics that combine gradient-driven motion with random noise. |  |
+| Langevin dynamics | Langevin डायनेमिक्स | proposed | langevin-dynamics: Stochastic dynamics that combine gradient-driven motion with random noise. |  |
 | noise prediction | शोर पूर्वानुमान | proposed | noise-prediction: The task of estimating noise added to a signal. |  |
 | Gaussian noise | गाउसियन शोर | proposed | gaussian-noise: Random perturbation drawn from a Gaussian distribution. |  |
 | flow matching | फ़्लो मैचिंग | proposed | flow-matching: A generative modeling approach that learns a vector field transporting one distribution to another. |  |
-| probability flow | प्रायिकता फ़्लो | proposed | probability-flow: The evolution of a probability distribution under a dynamical process. |  |
-| vector field | सदिश क्षेत्र | proposed | vector-field: A function assigning a vector to each point in a domain. |  |
+| probability flow | प्रोबेबिलिटी फ़्लो | proposed | probability-flow: The evolution of a probability distribution under a dynamical process. |  |
+| vector field | वेक्टर फ़ील्ड | proposed | vector-field: A function assigning a vector to each point in a domain. |  |
 | continuous-time | सतत समय | proposed | continuous-time: Describing a process indexed by a continuously varying time variable. |  |
 | discretization | डिस्क्रीटाइज़ेशन | proposed | discretization: Approximation of a continuous object or process using discrete steps or values. |  |
-| Euler-Maruyama | ऑयलर मरुयामा विधि | proposed | euler-maruyama: A numerical method for approximating solutions of stochastic differential equations. |  |
-| Itô calculus | इतो कलन | proposed | ito-calculus: Calculus for stochastic processes such as Brownian motion. |  |
+| Euler-Maruyama | ऑयलर-मरुयामा मेथड | proposed | euler-maruyama: A numerical method for approximating solutions of stochastic differential equations. |  |
+| Itô calculus | इतो कैलकुलस | proposed | ito-calculus: Calculus for stochastic processes such as Brownian motion. |  |
 | ODE solver | ODE सॉल्वर | proposed | ode-solver: A numerical algorithm that approximates solutions of ordinary differential equations. |  |
-| adjoint method | सहयुग्मी विधि | proposed | adjoint-method: A method for calculating sensitivities by solving an auxiliary system backward. |  |
-| matrix exponential | आव्यूह चरघातांकी | proposed | matrix-exponential: A matrix function defined by the exponential power series. |  |
-| Fourier transform | फूरिये रूपांतरण | proposed | fourier-transform: A transformation representing a function in terms of frequency components. |  |
+| adjoint method | एडजॉइंट मेथड | proposed | adjoint-method: A method for calculating sensitivities by solving an auxiliary system backward. |  |
+| matrix exponential | मैट्रिक्स एक्सपोनेंशियल | proposed | matrix-exponential: A matrix function defined by the exponential power series. |  |
+| Fourier transform | फूरिये ट्रांसफ़ॉर्म | proposed | fourier-transform: A transformation representing a function in terms of frequency components. |  |
 | bias | बायस | proposed | statistical-bias: The difference between an estimator’s expected value and the true parameter. |  |
-| mixture of experts | विशेषज्ञों का मिश्रण | proposed | mixture-of-experts: An architecture that routes inputs to a subset of specialized model components. | [google-ml-hi-generative](https://developers.google.com/machine-learning/glossary/generative?hl=hi#mixture-of-experts) |
+| mixture of experts | मिक्सचर ऑफ़ एक्सपर्ट्स (MoE) | proposed | mixture-of-experts: An architecture that routes inputs to a subset of specialized model components. |  |
 | transition kernel | संक्रमण कर्नेल | proposed | transition-kernel: A conditional distribution specifying the next state given the current state and action. |  |
 | expected reward | प्रत्याशित पुरस्कार | proposed | expected-reward: The mean reward associated with a state and action under the transition model. |  |
 | effective horizon | प्रभावी क्षितिज | proposed | effective-horizon: A scale describing how many future steps contribute materially to a discounted return. |  |
-| behavior policy | व्यवहार नीति | proposed | behavior-policy: The policy that generates the data used by a learning algorithm. |  |
-| target policy | लक्ष्य नीति | proposed | target-policy: The policy whose value or behavior an algorithm seeks to learn. |  |
+| behavior policy | बिहेवियर पॉलिसी | proposed | behavior-policy: The policy that generates the data used by a learning algorithm. |  |
+| target policy | टार्गेट पॉलिसी | proposed | target-policy: The policy whose value or behavior an algorithm seeks to learn. |  |
 | temporal-difference error | TD त्रुटि | proposed | temporal-difference-error: The difference between a value estimate and a target based on a subsequent estimate. |  |
 | reward-to-go | शेष प्रतिफल (reward-to-go) | proposed | reward-to-go: The sum of rewards obtained from a given time onward. |  |
 | dynamic programming | डायनेमिक प्रोग्रामिंग | proposed | dynamic-programming: A family of methods solving a problem through recursive subproblems. |  |
 | contextual bandit | कॉन्टेक्स्चुअल बैंडिट | proposed | contextual-bandit: A sequential decision problem in which an action is chosen after observing context and receives a reward. |  |
 | control variate | नियंत्रण चर | proposed | control-variate: An auxiliary random quantity used to reduce the variance of an estimator. |  |
-| function approximation | फलन सन्निकटन | proposed | function-approximation: Representing an unknown function using a parameterized family of functions. |  |
+| function approximation | फ़ंक्शन एप्रॉक्सिमेशन | proposed | function-approximation: Representing an unknown function using a parameterized family of functions. |  |
 | actor | ऐक्टर | proposed | actor: The policy component of an actor-critic method. |  |
 | critic | क्रिटिक | proposed | critic: The component of an actor-critic method that estimates value or evaluates the policy. |  |
-| fixed point | नियत बिंदु | proposed | fixed-point: A point unchanged by applying a given mapping. |  |
-| value backup | मान बैकअप | proposed | value-backup: A computation updating a value estimate using rewards and successor values. |  |
-| greedy policy | लालची नीति | proposed | greedy-policy: A policy that chooses an action with the highest estimated value. |  |
-| exploration rate | अन्वेषण दर | proposed | exploration-rate: A parameter controlling how often an agent explores actions. |  |
+| fixed point | फ़िक्स्ड पॉइंट | proposed | fixed-point: A point unchanged by applying a given mapping. |  |
+| value backup | वैल्यू बैकअप | proposed | value-backup: A computation updating a value estimate using rewards and successor values. |  |
+| greedy policy | ग्रीडी पॉलिसी | proposed | greedy-policy: A policy that chooses an action with the highest estimated value. |  |
+| exploration rate | एक्सप्लोरेशन रेट | proposed | exploration-rate: A parameter controlling how often an agent explores actions. |  |
 | state-action pair | अवस्था क्रिया युग्म | proposed | state-action-pair: A combination of a state and an action available in that state. |  |
-| partially observable | आंशिकतः प्रेक्षणीय | proposed | partially-observable: Describing a process in which the agent cannot directly observe the complete state. |  |
+| partially observable | पार्शियली ऑब्ज़र्वेबल | proposed | partially-observable: Describing a process in which the agent cannot directly observe the complete state. |  |
 | Markov chain Monte Carlo | मार्कोव शृंखला मोंटे कार्लो (MCMC) | proposed | markov-chain-monte-carlo: A family of sampling methods that construct a Markov chain with a desired stationary distribution. |  |
-| noise ball | शोर गोला | proposed | noise-ball: A neighborhood around a solution within which stochastic updates continue to fluctuate. |  |
-| implicit bias | अंतर्निहित बायस | proposed | implicit-bias: A preference for certain solutions induced by the learning procedure itself. |  |
+| noise ball | नॉइज़ बॉल | proposed | noise-ball: A neighborhood around a solution within which stochastic updates continue to fluctuate. |  |
+| implicit bias | इम्प्लिसिट बायस | proposed | implicit-bias: A preference for certain solutions induced by the learning procedure itself. |  |
 | preconditioner | प्रीकंडीशनर | proposed | preconditioner: A transformation used to improve the conditioning of an optimization problem. |  |
-| sharpness | तीक्ष्णता | proposed | sharpness: A measure of how rapidly an objective rises around a point. |  |
-| step size | चरण आकार | proposed | step-size: The magnitude of a step taken by an iterative method. |  |
+| sharpness | शार्पनेस | proposed | sharpness: A measure of how rapidly an objective rises around a point. |  |
+| step size | स्टेप साइज़ | proposed | step-size: The magnitude of a step taken by an iterative method. |  |
 | soft maximum | सॉफ़्ट अधिकतम | proposed | soft-maximum: A smooth approximation to the maximum of a collection of values. |  |
 | proximal gradient | प्रॉक्सिमल ग्रेडिएंट | proposed | proximal-gradient: An optimization method combining a gradient step with a proximal operation. |  |
-| cosine decay | कोज्या क्षय | proposed | cosine-decay: A schedule that reduces a quantity according to a cosine-shaped curve. |  |
-| AdamW | AdamW | proposed | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. |  |
-| natural gradient | प्राकृतिक ग्रेडिएंट | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
-| Shampoo | Shampoo | proposed | shampoo: An optimizer that uses structured second-moment information to precondition updates. |  |
-| Muon | Muon | proposed | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. |  |
-| heavy-ball momentum | हेवी-बॉल संवेग | proposed | heavy-ball-momentum: An optimization update that combines the current gradient with a fraction of the previous update. |  |
-| trust-region method | विश्वास क्षेत्र विधि | proposed | trust-region-method: An optimization method that restricts each update to a region where a local approximation is trusted. |  |
+| cosine decay | कोसाइन डिके | proposed | cosine-decay: A schedule that reduces a quantity according to a cosine-shaped curve. |  |
+| AdamW | AdamW | invariant | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| natural gradient | नेचुरल ग्रेडिएंट | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
+| Shampoo | Shampoo | invariant | shampoo: An optimizer that uses structured second-moment information to precondition updates. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| Muon | Muon | invariant | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| heavy-ball momentum | हेवी-बॉल मोमेंटम | proposed | heavy-ball-momentum: An optimization update that combines the current gradient with a fraction of the previous update. |  |
+| trust-region method | ट्रस्ट-रीजन मेथड | proposed | trust-region-method: An optimization method that restricts each update to a region where a local approximation is trusted. |  |
 | soft-thresholding | सॉफ़्ट-थ्रेशोल्डिंग | proposed | soft-thresholding: An operation that shrinks values toward zero and sets sufficiently small values to zero. |  |
-| convex conjugate | उत्तल संयुग्मी | proposed | convex-conjugate: A function defined by maximizing a linear form minus a given function. |  |
+| convex conjugate | कॉन्वेक्स कंजुगेट | proposed | convex-conjugate: A function defined by maximizing a linear form minus a given function. |  |
 | subdifferential | सबडिफ़रेंशियल | proposed | subdifferential: The set of all subgradients of a function at a point. |  |
-| dual problem | द्वैत समस्या | proposed | dual-problem: An optimization problem constructed from another problem that can provide bounds on its solution. |  |
+| dual problem | डुअल समस्या | proposed | dual-problem: An optimization problem constructed from another problem that can provide bounds on its solution. |  |
 | shadow price | छाया मूल्य | proposed | shadow-price: The sensitivity of an optimal objective value to a change in a constraint. |  |
-| Lasso | Lasso | proposed | lasso: A regression method using an absolute-value penalty to encourage sparsity. |  |
-| ridge regression | रिज प्रतिगमन | proposed | ridge-regression: A regression method using a squared-weight penalty. |  |
-| Gram matrix | ग्राम आव्यूह | proposed | gram-matrix: A matrix of inner products or kernel evaluations between pairs of objects. |  |
-| column space | स्तंभ समष्टि | proposed | column-space: The set of all linear combinations of a matrix's columns. |  |
-| null space | शून्य समष्टि | proposed | null-space: The set of vectors mapped to zero by a linear transformation. |  |
-| spectral radius | वर्णक्रमीय त्रिज्या | proposed | spectral-radius: The largest absolute value among a matrix's eigenvalues. |  |
+| Lasso | Lasso | invariant | lasso: A regression method using an absolute-value penalty to encourage sparsity. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| ridge regression | रिज रिग्रेशन | proposed | ridge-regression: A regression method using a squared-weight penalty. |  |
+| Gram matrix | ग्राम मैट्रिक्स | proposed | gram-matrix: A matrix of inner products or kernel evaluations between pairs of objects. |  |
+| column space | कॉलम स्पेस | proposed | column-space: The set of all linear combinations of a matrix's columns. |  |
+| null space | नल स्पेस | verified_external | null-space: The set of vectors mapped to zero by a linear transformation. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| spectral radius | स्पेक्ट्रल रेडियस | proposed | spectral-radius: The largest absolute value among a matrix's eigenvalues. |  |
 | spectral norm | स्पेक्ट्रल नॉर्म | proposed | spectral-norm: The largest singular value of a matrix. |  |
 | nuclear norm | न्यूक्लियर नॉर्म | proposed | nuclear-norm: The sum of a matrix's singular values. |  |
-| power iteration | घात पुनरावृत्ति | proposed | power-iteration: An iterative algorithm for estimating a dominant eigenvector or singular direction. |  |
-| projection | प्रक्षेपण | proposed | projection: A mapping that sends a point onto a specified subspace or set. |  |
-| span | रैखिक विस्तार | proposed | span: The set of all linear combinations of a collection of vectors. |  |
-| linear independence | रैखिक स्वतंत्रता | proposed | linear-independence: The property that no vector in a collection is a linear combination of the others. |  |
-| covariance matrix | सहप्रसरण आव्यूह | proposed | covariance-matrix: A matrix containing covariances between pairs of random variables. |  |
+| power iteration | पावर इटरेशन | proposed | power-iteration: An iterative algorithm for estimating a dominant eigenvector or singular direction. |  |
+| projection | प्रोजेक्शन | proposed | projection: A mapping that sends a point onto a specified subspace or set. |  |
+| span | लीनियर स्पैन | proposed | span: The set of all linear combinations of a collection of vectors. |  |
+| linear independence | लीनियर इंडिपेंडेंस | proposed | linear-independence: The property that no vector in a collection is a linear combination of the others. |  |
+| covariance matrix | कोवेरिएंस मैट्रिक्स | proposed | covariance-matrix: A matrix containing covariances between pairs of random variables. |  |
 | normal equations | नॉर्मल समीकरण | proposed | normal-equations: Equations whose solution gives the least-squares fit under suitable conditions. |  |
 | one-hot encoding | वन-हॉट एन्कोडिंग | verified_external | one-hot-encoding: A representation of a category as a vector with one active component. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#one-hot-encoding) |
 | concatenation | कॉनकैटनेशन | proposed | concatenation: The operation of joining arrays or sequences along an axis. |  |
@@ -502,30 +502,30 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | slice | स्लाइस | proposed | slice: A selected portion of an array or sequence. |  |
 | forward mode | फ़ॉरवर्ड मोड | proposed | forward-mode: A differentiation method that propagates derivative information in the direction of computation. |  |
 | reverse mode | रिवर्स मोड | proposed | reverse-mode: A differentiation method that propagates derivative information backward from outputs. |  |
-| truncation error | छंटाई त्रुटि | proposed | truncation-error: The error caused by replacing an exact mathematical operation with a finite approximation. |  |
+| truncation error | ट्रंकेशन त्रुटि | proposed | truncation-error: The error caused by replacing an exact mathematical operation with a finite approximation. |  |
 | finite difference | परिमित अंतर | proposed | finite-difference: An approximation to a derivative based on changes over a finite input interval. |  |
 | mean value theorem | माध्य मान प्रमेय | proposed | mean-value-theorem: A theorem relating a function's change over an interval to a derivative at an intermediate point. |  |
-| Taylor expansion | टेलर प्रसार | proposed | taylor-expansion: A local approximation to a function expressed in powers of displacement from a point. |  |
+| Taylor expansion | टेलर एक्सपैंशन | proposed | taylor-expansion: A local approximation to a function expressed in powers of displacement from a point. |  |
 | conditional entropy | सशर्त एंट्रॉपी | proposed | conditional-entropy: The uncertainty remaining in one random variable after another is known. |  |
 | surprisal | सरप्राइज़ल | proposed | surprisal: The negative logarithm of the probability assigned to an outcome. |  |
 | effective sample size | प्रभावी नमूना आकार | proposed | effective-sample-size: A measure of the amount of information in a weighted or dependent sample relative to independent samples. |  |
 | union bound | यूनियन बाउंड | proposed | union-bound: An upper bound on the probability of a union of events by the sum of their probabilities. |  |
-| gamma function | गामा फलन | proposed | gamma-function: A function extending the factorial to a broader domain. |  |
+| gamma function | गामा फ़ंक्शन | proposed | gamma-function: A function extending the factorial to a broader domain. |  |
 | maximum entropy | अधिकतम एंट्रॉपी | proposed | maximum-entropy: A principle choosing the highest-entropy distribution subject to specified constraints. |  |
-| empirical distribution | अनुभवजन्य वितरण | proposed | empirical-distribution: A distribution that assigns probability mass to observed sample values. |  |
+| empirical distribution | एम्पिरिकल डिस्ट्रिब्यूशन | proposed | empirical-distribution: A distribution that assigns probability mass to observed sample values. |  |
 | confidence level | विश्वास स्तर | proposed | confidence-level: The long-run coverage probability associated with a confidence interval procedure. |  |
 | statistical power | परीक्षण की शक्ति | proposed | statistical-power: The probability that a statistical test rejects a false null hypothesis. |  |
-| variance-preserving | प्रसरण-संरक्षी (VP) | proposed | variance-preserving: Describing a diffusion process designed to keep the marginal variance controlled. |  |
-| variance-exploding | प्रसरण-विस्फोटी (VE) | proposed | variance-exploding: Describing a diffusion process whose noise variance grows over time. |  |
+| variance-preserving | वेरिएंस-प्रिज़र्विंग (VP) | proposed | variance-preserving: Describing a diffusion process designed to keep the marginal variance controlled. |  |
+| variance-exploding | वेरिएंस-एक्सप्लोडिंग (VE) | proposed | variance-exploding: Describing a diffusion process whose noise variance grows over time. |  |
 | classifier guidance | क्लासिफ़ायर गाइडेंस | proposed | classifier-guidance: A technique that steers a generative process using gradients from a classifier. |  |
 | classifier-free guidance | क्लासिफ़ायर-फ़्री गाइडेंस (CFG) | proposed | classifier-free-guidance: A technique that combines conditional and unconditional model predictions to steer generation. |  |
-| probability-flow ODE | प्रायिकता-फ़्लो ODE | proposed | probability-flow-ode: An ordinary differential equation whose evolving marginals match those of a related diffusion process. |  |
-| optimal transport | इष्टतम परिवहन | proposed | optimal-transport: The problem of moving probability mass between distributions while minimizing a transport cost. |  |
+| probability-flow ODE | प्रोबेबिलिटी-फ़्लो ODE | proposed | probability-flow-ode: An ordinary differential equation whose evolving marginals match those of a related diffusion process. |  |
+| optimal transport | ऑप्टिमल ट्रांसपोर्ट | proposed | optimal-transport: The problem of moving probability mass between distributions while minimizing a transport cost. |  |
 | Wasserstein distance | Wasserstein दूरी | proposed | wasserstein-distance: A distance between probability distributions based on optimal transport costs. |  |
 | mode collapse | मोड कोलैप्स | proposed | mode-collapse: A generative-model failure in which generated samples cover too few modes of the data distribution. |  |
 | conditional generation | सशर्त जनरेशन | proposed | conditional-generation: Generating samples conditioned on specified information. |  |
 | image-to-image translation | इमेज-टू-इमेज ट्रांसलेशन | proposed | image-to-image-translation: Generating an image in a target domain from an input image. |  |
-| cycle consistency | चक्र संगति | proposed | cycle-consistency: A constraint that translating an input through a cycle of mappings reconstructs the input. |  |
+| cycle consistency | साइकल कंसिस्टेंसी | proposed | cycle-consistency: A constraint that translating an input through a cycle of mappings reconstructs the input. |  |
 | critic loss | क्रिटिक लॉस | proposed | critic-loss: An objective used to train a critic to assess samples or outcomes. |  |
 | KV cache | KV कैश | proposed | kv-cache: Stored attention keys and values reused during autoregressive generation. |  |
 | grouped-query attention | ग्रुप्ड-क्वेरी अटेंशन (GQA) | proposed | grouped-query-attention: An attention design in which groups of query heads share key and value heads. |  |
@@ -533,53 +533,53 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | transformer block | ट्रांसफ़ॉर्मर ब्लॉक | proposed | transformer-block: A repeated transformer component combining attention and feedforward transformations. |  |
 | residual stream | रेज़िडुअल स्ट्रीम | proposed | residual-stream: The sequence of representations passed between transformer blocks through residual connections. |  |
 | vision transformer | विज़न ट्रांसफ़ॉर्मर (ViT) | proposed | vision-transformer: A transformer architecture that processes images as sequences of patches. |  |
-| position interpolation | पोज़िशन अंतर्वेशन | proposed | position-interpolation: A technique that rescales positional coordinates to extend a model's usable context. |  |
+| position interpolation | पोज़िशन इंटरपोलेशन | proposed | position-interpolation: A technique that rescales positional coordinates to extend a model's usable context. |  |
 | relative position | सापेक्ष स्थिति | proposed | relative-position: The displacement between positions in a sequence. |  |
 | prefill | प्रीफ़िल | proposed | prefill: The initial processing of a prompt before autoregressive decoding. |  |
 | decode | डीकोड | proposed | decode: The stage of generating output tokens from a model one step at a time. |  |
-| time to first token | पहले टोकन तक का समय | proposed | time-to-first-token: The elapsed time from a generation request until its first output token. |  |
+| time to first token | टाइम टू फ़र्स्ट टोकन (TTFT) | proposed | time-to-first-token: The elapsed time from a generation request until its first output token. |  |
 | roofline | रूफ़लाइन मॉडल | proposed | roofline: A performance model relating achievable computation rate to arithmetic intensity and hardware limits. |  |
-| arithmetic intensity | अंकगणितीय तीव्रता | proposed | arithmetic-intensity: The ratio of computational operations to data transferred from memory. |  |
-| mixed precision | मिश्रित परिशुद्धता | proposed | mixed-precision: Using more than one numerical precision within a computation. |  |
+| arithmetic intensity | अरिथमेटिक इंटेंसिटी | proposed | arithmetic-intensity: The ratio of computational operations to data transferred from memory. |  |
+| mixed precision | मिक्स्ड प्रीसिज़न | proposed | mixed-precision: Using more than one numerical precision within a computation. |  |
 | eager execution | ईगर एक्ज़ीक्यूशन | verified_external | eager-execution: Execution of operations as they are invoked rather than as a previously compiled graph. | [google-ml-hi-tensorflow](https://developers.google.com/machine-learning/glossary/tensorflow?hl=hi#eager-execution) |
 | activation checkpointing | ऐक्टिवेशन चेकपॉइंटिंग | proposed | activation-checkpointing: Saving selected activations and recomputing others during the backward pass to reduce memory use. |  |
 | data loader | डेटा लोडर | proposed | data-loader: A component that prepares and supplies batches of data to a training process. |  |
 | input pipeline | इनपुट पाइपलाइन | proposed | input-pipeline: The sequence of operations that reads and prepares data for computation. |  |
-| stochastic depth | स्टोकेस्टिक गहराई | proposed | stochastic-depth: A training technique that randomly skips network layers or blocks. |  |
-| global average pooling | वैश्विक औसत पूलिंग | proposed | global-average-pooling: Pooling that averages each feature channel over its spatial positions. |  |
+| stochastic depth | स्टोकेस्टिक डेप्थ | proposed | stochastic-depth: A training technique that randomly skips network layers or blocks. |  |
+| global average pooling | ग्लोबल एवरेज पूलिंग | proposed | global-average-pooling: Pooling that averages each feature channel over its spatial positions. |  |
 | grouped convolution | ग्रुप्ड कन्वोल्यूशन | proposed | grouped-convolution: A convolution that partitions input and output channels into groups. |  |
-| exponential moving average | चरघातांकी गतिमान औसत | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
-| inverted dropout | उलटा ड्रॉपआउट | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
+| exponential moving average | एक्सपोनेंशियल मूविंग एवरेज (EMA) | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
+| inverted dropout | इनवर्टेड ड्रॉपआउट | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
 | He initialization | He इनिशियलाइज़ेशन | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
-| GELU | GELU | proposed | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. |  |
-| generalization gap | सामान्यीकरण अंतर | proposed | generalization-gap: The difference between a model's training performance and its performance on unseen data. |  |
-| hypothesis class | परिकल्पना वर्ग | proposed | hypothesis-class: The set of candidate functions or models considered by a learning method. |  |
-| uniform convergence | एकसमान अभिसरण | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
-| VC dimension | VC विमा | proposed | vc-dimension: A measure of the capacity of a class of binary classifiers. |  |
+| GELU | GELU | invariant | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| generalization gap | जनरलाइज़ेशन गैप | proposed | generalization-gap: The difference between a model's training performance and its performance on unseen data. |  |
+| hypothesis class | हाइपोथेसिस क्लास | proposed | hypothesis-class: The set of candidate functions or models considered by a learning method. |  |
+| uniform convergence | यूनिफ़ॉर्म कन्वर्जेंस | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
+| VC dimension | VC डाइमेंशन | proposed | vc-dimension: A measure of the capacity of a class of binary classifiers. |  |
 | adaptive overfitting | एडैप्टिव ओवरफ़िटिंग | proposed | adaptive-overfitting: Overfitting that arises from repeatedly making decisions using the same evaluation data. |  |
-| interpolation threshold | अंतर्वेशन थ्रेशोल्ड | proposed | interpolation-threshold: A model-capacity threshold at which a model can fit the training data exactly. |  |
+| interpolation threshold | इंटरपोलेशन थ्रेशोल्ड | proposed | interpolation-threshold: A model-capacity threshold at which a model can fit the training data exactly. |  |
 | logit | लॉजिट | proposed | logit: An unnormalized score used as an input to a probability transformation. |  |
 | margin | मार्जिन | proposed | margin: A measure of separation between a prediction and a decision boundary or competing class. |  |
 | calibration | कैलिब्रेशन | proposed | calibration: Agreement between predicted probabilities and observed frequencies. |  |
 | softplus | सॉफ़्टप्लस | proposed | softplus: A smooth function commonly used as an approximation to the rectified linear unit. |  |
-| selective state space model | चयनात्मक अवस्था-समष्टि मॉडल | proposed | selective-state-space-model: A state space model whose parameters depend on the current input. |  |
-| linear recurrence | रैखिक रिकरेंस | proposed | linear-recurrence: A recurrence whose new state is a linear function of the previous state and input. |  |
+| selective state space model | सेलेक्टिव स्टेट स्पेस मॉडल | proposed | selective-state-space-model: A state space model whose parameters depend on the current input. |  |
+| linear recurrence | लीनियर रिकरेंस | proposed | linear-recurrence: A recurrence whose new state is a linear function of the previous state and input. |  |
 | input-dependent | इनपुट आश्रित | proposed | input-dependent: Describing a quantity whose value changes with the input. |  |
-| selective scan | चयनात्मक स्कैन | proposed | selective-scan: An algorithm computing an input-dependent recurrence efficiently across a sequence. |  |
+| selective scan | सेलेक्टिव स्कैन | proposed | selective-scan: An algorithm computing an input-dependent recurrence efficiently across a sequence. |  |
 | parallel scan | पैरेलल स्कैन | proposed | parallel-scan: An algorithm that computes prefix results using parallel associative operations. |  |
-| recurrent state | रिकरेंट अवस्था | proposed | recurrent-state: Information carried from one time step to the next in a recurrent model. |  |
+| recurrent state | रिकरेंट स्टेट | proposed | recurrent-state: Information carried from one time step to the next in a recurrent model. |  |
 | forget gate | फ़ॉरगेट गेट | proposed | forget-gate: A gate that controls how much of a previous state is retained. |  |
 | input gate | इनपुट गेट | proposed | input-gate: A gate that controls how much new information enters a recurrent state. |  |
 | output gate | आउटपुट गेट | proposed | output-gate: A gate that controls how a recurrent state contributes to the output. |  |
 | update gate | अपडेट गेट | proposed | update-gate: A gate that controls the blend of previous state and candidate state in a recurrent model. |  |
 | reset gate | रीसेट गेट | proposed | reset-gate: A gate that controls how previous state influences a candidate recurrent update. |  |
-| backpropagation through time | समय के आर-पार बैकप्रॉपैगेशन (BPTT) | proposed | backpropagation-through-time: Applying backpropagation to a recurrent model unrolled over time. |  |
+| backpropagation through time | बैकप्रॉपैगेशन थ्रू टाइम (BPTT) | proposed | backpropagation-through-time: Applying backpropagation to a recurrent model unrolled over time. |  |
 | truncated backpropagation through time | ट्रंकेटेड BPTT | proposed | truncated-backpropagation-through-time: Backpropagation through time restricted to a limited sequence of steps. |  |
-| sequence transduction | अनुक्रम रूपांतरण | proposed | sequence-transduction: The task of converting an input sequence into an output sequence. |  |
-| sequence modeling | अनुक्रम मॉडलिंग | proposed | sequence-modeling: Modeling dependencies within or between ordered sequences. |  |
-| beam width | बीम चौड़ाई | proposed | beam-width: The number of candidate sequences retained at each step of beam search. |  |
-| greedy decoding | लालची डीकोडिंग | proposed | greedy-decoding: Generating each next token by selecting the highest-scoring available token. |  |
-| causal language model | कॉज़ल भाषा मॉडल | proposed | causal-language-model: A language model that predicts each token using only preceding context. |  |
+| sequence transduction | सीक्वेंस ट्रांसडक्शन | proposed | sequence-transduction: The task of converting an input sequence into an output sequence. |  |
+| sequence modeling | सीक्वेंस मॉडलिंग | proposed | sequence-modeling: Modeling dependencies within or between ordered sequences. |  |
+| beam width | बीम विड्थ | proposed | beam-width: The number of candidate sequences retained at each step of beam search. |  |
+| greedy decoding | ग्रीडी डीकोडिंग | proposed | greedy-decoding: Generating each next token by selecting the highest-scoring available token. |  |
+| causal language model | कॉज़ल लैंग्वेज मॉडल | proposed | causal-language-model: A language model that predicts each token using only preceding context. |  |
 | masked token | मास्क्ड टोकन | proposed | masked-token: A token hidden or replaced so a model must infer it from context. |  |
 | context length | कॉन्टेक्स्ट लंबाई | proposed | context-length: The number of input tokens available to a sequence model. |  |
 | attention head | अटेंशन हेड | proposed | attention-head: One independently parameterized attention operation in multi-head attention. |  |
@@ -587,88 +587,88 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | causal mask | कॉज़ल मास्क | proposed | causal-mask: A mask preventing a sequence position from accessing future positions. |  |
 | router | राउटर | proposed | router: A component that assigns inputs to experts in a mixture-of-experts model. |  |
 | load balancing | लोड बैलेंसिंग | proposed | load-balancing: Distributing work across resources or experts to avoid disproportionate assignment. |  |
-| capacity factor | क्षमता गुणक | proposed | capacity-factor: A setting controlling how many tokens each expert can receive relative to average load. |  |
+| capacity factor | कैपेसिटी फ़ैक्टर | proposed | capacity-factor: A setting controlling how many tokens each expert can receive relative to average load. |  |
 | scaling law | स्केलिंग लॉ | proposed | scaling-law: An empirical or theoretical relationship describing how performance changes with scale. |  |
-| compute-optimal | कंप्यूट-इष्टतम | proposed | compute-optimal: Describing a choice that optimizes performance for a given computational budget. |  |
-| floating-point precision | फ़्लोटिंग-पॉइंट परिशुद्धता | proposed | floating-point-precision: The representational accuracy available in a floating-point format. |  |
+| compute-optimal | कंप्यूट-ऑप्टिमल | proposed | compute-optimal: Describing a choice that optimizes performance for a given computational budget. |  |
+| floating-point precision | फ़्लोटिंग-पॉइंट प्रीसिज़न | proposed | floating-point-precision: The representational accuracy available in a floating-point format. |  |
 | memory footprint | मेमोरी फ़ुटप्रिंट | proposed | memory-footprint: The amount of memory occupied by data or a computation. |  |
 | memory hierarchy | मेमोरी पदानुक्रम | proposed | memory-hierarchy: The organization of memory into levels with differing capacities and access speeds. |  |
 | memory access | मेमोरी एक्सेस | proposed | memory-access: A read from or write to a memory location. |  |
-| memory-bound | मेमोरी-सीमित | proposed | memory-bound: Describing a computation limited primarily by data movement rather than arithmetic throughput. |  |
-| compute-bound | कंप्यूट-सीमित | proposed | compute-bound: Describing a computation limited primarily by arithmetic throughput. |  |
+| memory-bound | मेमोरी-बाउंड | proposed | memory-bound: Describing a computation limited primarily by data movement rather than arithmetic throughput. |  |
+| compute-bound | कंप्यूट-बाउंड | proposed | compute-bound: Describing a computation limited primarily by arithmetic throughput. |  |
 | graph compilation | ग्राफ़ कंपाइलेशन | proposed | graph-compilation: Transforming a computation graph into an optimized executable form. |  |
 | just-in-time compilation | JIT कंपाइलेशन | proposed | just-in-time-compilation: Compiling code at runtime when needed for execution. |  |
 | asynchronous execution | असिंक्रोनस एक्ज़ीक्यूशन | proposed | asynchronous-execution: Execution in which a caller can proceed without waiting for an operation to finish. |  |
 | synchronization | सिंक्रोनाइज़ेशन | proposed | synchronization: Coordinating concurrent computations so that required ordering or data dependencies hold. |  |
 | all-reduce | ऑल-रिड्यूस | proposed | all-reduce: A collective operation that combines values across workers and distributes the result to each. |  |
-| gradient accumulation | ग्रेडिएंट संचय | proposed | gradient-accumulation: Combining gradients across several batches before applying an optimizer update. |  |
+| gradient accumulation | ग्रेडिएंट एक्यूमुलेशन | proposed | gradient-accumulation: Combining gradients across several batches before applying an optimizer update. |  |
 | pipeline parallelism | पाइपलाइन पैरेललिज़्म | proposed | pipeline-parallelism: Partitioning computation into stages that can process different microbatches concurrently. |  |
 | tensor parallelism | टेंसर पैरेललिज़्म | proposed | tensor-parallelism: Partitioning individual tensor operations across multiple devices. |  |
 | checkpointing | चेकपॉइंटिंग | proposed | checkpointing: Saving state so that a computation can be resumed or parts can be recomputed. |  |
-| reproducibility | पुनरुत्पादकता | proposed | reproducibility: The ability to obtain consistent results when repeating an experiment under specified conditions. |  |
-| random number generator | यादृच्छिक संख्या जनरेटर | proposed | random-number-generator: An algorithm or device producing a sequence of random or pseudorandom values. |  |
+| reproducibility | रीप्रोड्यूसिबिलिटी | proposed | reproducibility: The ability to obtain consistent results when repeating an experiment under specified conditions. |  |
+| random number generator | रैंडम नंबर जनरेटर | verified_external | random-number-generator: An algorithm or device producing a sequence of random or pseudorandom values. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | rounding error | पूर्णांकन त्रुटि | proposed | rounding-error: The discrepancy introduced when a value is approximated by a representable number. |  |
 | dynamic range | डायनेमिक रेंज | proposed | dynamic-range: The range of magnitudes that a numerical representation or signal can accommodate. |  |
 | training throughput | प्रशिक्षण थ्रूपुट | proposed | training-throughput: The amount of training work completed per unit time. |  |
 | soft actor-critic | SAC (soft actor-critic) | proposed | soft-actor-critic: An off-policy actor-critic algorithm that incorporates entropy into its objective. |  |
 | deep Q-network | DQN (deep Q-network) | proposed | deep-q-network: A neural network trained to approximate action values for Q-learning. |  |
 | proximal policy optimization | PPO (proximal policy optimization) | proposed | proximal-policy-optimization: A policy optimization method that limits the effect of overly large policy updates. |  |
-| trust region | विश्वास क्षेत्र | proposed | trust-region: A neighborhood within which an optimization update is constrained or its approximation is trusted. |  |
+| trust region | ट्रस्ट रीजन | proposed | trust-region: A neighborhood within which an optimization update is constrained or its approximation is trusted. |  |
 | offline reinforcement learning | ऑफ़लाइन रीइन्फ़ोर्समेंट लर्निंग | proposed | offline-reinforcement-learning: Learning a policy from a fixed dataset without further environment interaction. |  |
-| behavior cloning | व्यवहार अनुकरण | proposed | behavior-cloning: Learning a policy by supervised imitation of demonstrated actions. |  |
-| importance weight | इम्पॉर्टेंस वेट | proposed | importance-weight: A ratio used to correct for sampling from a distribution different from the target distribution. |  |
-| advantage estimate | लाभ आकलन | proposed | advantage-estimate: An estimate of how much better an action is than a reference action value. |  |
+| behavior cloning | बिहेवियर क्लोनिंग | proposed | behavior-cloning: Learning a policy by supervised imitation of demonstrated actions. |  |
+| importance weight | इम्पॉर्टेंस वेट | verified_external | importance-weight: A ratio used to correct for sampling from a distribution different from the target distribution. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| advantage estimate | एडवांटेज एस्टिमेट | proposed | advantage-estimate: An estimate of how much better an action is than a reference action value. |  |
 | generalized advantage estimation | GAE (generalized advantage estimation) | proposed | generalized-advantage-estimation: A method that combines temporal-difference residuals to estimate advantages. |  |
 | reward model | पुरस्कार मॉडल | proposed | reward-model: A learned model that predicts a reward or preference signal. |  |
 | reward hacking | पुरस्कार हैकिंग | proposed | reward-hacking: Achieving a high measured reward through behavior that does not satisfy the intended objective. |  |
 | planning horizon | योजना क्षितिज | proposed | planning-horizon: The number of future steps considered in a planning computation. |  |
 | Bellman operator | बेलमैन ऑपरेटर | proposed | bellman-operator: An operator that maps a value function to an updated value function using a Bellman relationship. |  |
 | bootstrapping | बूटस्ट्रैपिंग | proposed | bootstrapping: Updating an estimate using other learned estimates as part of its target. |  |
-| Monte Carlo return | मोंटे कार्लो प्रतिफल | proposed | monte-carlo-return: A return computed from observed rewards along a sampled trajectory. |  |
+| Monte Carlo return | मोंटे कार्लो रिटर्न | proposed | monte-carlo-return: A return computed from observed rewards along a sampled trajectory. |  |
 | terminal reward | अंतिम पुरस्कार | proposed | terminal-reward: A reward received at the end of an episode or trajectory. |  |
-| exploration bonus | अन्वेषण बोनस | proposed | exploration-bonus: An additional reward or score that encourages visiting uncertain or underexplored choices. |  |
+| exploration bonus | एक्सप्लोरेशन बोनस | proposed | exploration-bonus: An additional reward or score that encourages visiting uncertain or underexplored choices. |  |
 | upper confidence bound | UCB (upper confidence bound) | proposed | upper-confidence-bound: A decision criterion combining an estimate with an uncertainty-based optimism term. |  |
-| random vector | यादृच्छिक सदिश | proposed | random-vector: A vector whose components are random variables. |  |
-| multivariate Gaussian | बहुचर गाउसियन | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
-| positive semidefinite | धनात्मक अर्धनिश्चित | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
-| positive definite matrix | धनात्मक निश्चित आव्यूह | proposed | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. |  |
-| symmetric matrix | सममित आव्यूह | proposed | symmetric-matrix: A matrix equal to its transpose. |  |
-| diagonal matrix | विकर्ण आव्यूह | proposed | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. |  |
-| orthogonal matrix | लांबिक आव्यूह | proposed | orthogonal-matrix: A square matrix whose columns form an orthonormal set. |  |
-| unit vector | इकाई सदिश | proposed | unit-vector: A vector whose norm equals one. |  |
-| vector space | सदिश समष्टि | verified_external | vector-space: A set of vectors closed under addition and scalar multiplication. | review-hi-0da3d6cc91: page |
-| subspace | उपसमष्टि | proposed | subspace: A subset that is itself a vector space under the inherited operations. |  |
-| inner product | आंतरिक गुणनफल | proposed | inner-product: An operation generalizing the dot product and inducing notions of length and angle. |  |
-| outer product | बाहरी गुणनफल | proposed | outer-product: A matrix formed by multiplying each component of one vector by each component of another. |  |
-| quadratic form | द्विघात रूप | proposed | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. |  |
-| quadratic function | द्विघात फलन | proposed | quadratic-function: A function containing terms of degree at most two. |  |
-| linear system | रैखिक प्रणाली | proposed | linear-system: A collection of linear equations to be satisfied simultaneously. |  |
-| least squares | न्यूनतम वर्ग | proposed | least-squares: A method for fitting a model by minimizing a sum of squared residuals. |  |
+| random vector | रैंडम वेक्टर | verified_external | random-vector: A vector whose components are random variables. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| multivariate Gaussian | मल्टीवेरिएट गाउसियन | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
+| positive semidefinite | पॉज़िटिव सेमी-डेफ़िनिट | verified_external | positive-semidefinite: Having a nonnegative quadratic form for every vector. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| positive definite matrix | पॉज़िटिव डेफ़िनिट मैट्रिक्स | verified_external | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| symmetric matrix | सिमिट्रिक मैट्रिक्स | verified_external | symmetric-matrix: A matrix equal to its transpose. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| diagonal matrix | डायगोनल मैट्रिक्स | verified_external | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| orthogonal matrix | ऑर्थोगोनल मैट्रिक्स | verified_external | orthogonal-matrix: A square matrix whose columns form an orthonormal set. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| unit vector | यूनिट वेक्टर | verified_external | unit-vector: A vector whose norm equals one. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| vector space | वेक्टर स्पेस | verified_external | vector-space: A set of vectors closed under addition and scalar multiplication. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| subspace | सबस्पेस | proposed | subspace: A subset that is itself a vector space under the inherited operations. |  |
+| inner product | इनर प्रोडक्ट | verified_external | inner-product: An operation generalizing the dot product and inducing notions of length and angle. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| outer product | आउटर प्रोडक्ट | proposed | outer-product: A matrix formed by multiplying each component of one vector by each component of another. |  |
+| quadratic form | क्वाड्रैटिक फ़ॉर्म | proposed | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. |  |
+| quadratic function | क्वाड्रैटिक फ़ंक्शन | proposed | quadratic-function: A function containing terms of degree at most two. |  |
+| linear system | लीनियर सिस्टम | proposed | linear-system: A collection of linear equations to be satisfied simultaneously. |  |
+| least squares | लीस्ट स्क्वेयर्स | proposed | least-squares: A method for fitting a model by minimizing a sum of squared residuals. |  |
 | residual | अवशिष्ट | proposed | residual: The difference between an observed value and its fitted or predicted value. |  |
 | ill-conditioned | इल-कंडीशंड | proposed | ill-conditioned: Describing a problem whose solution is highly sensitive to small perturbations. |  |
-| singular matrix | अव्युत्क्रमणीय आव्यूह | proposed | singular-matrix: A square matrix that does not have an inverse. |  |
-| invertible matrix | व्युत्क्रमणीय आव्यूह | proposed | invertible-matrix: A square matrix with an inverse. |  |
-| pseudoinverse | छद्म व्युत्क्रम | proposed | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. |  |
-| orthonormal basis | प्रसामान्य लांबिक आधार | proposed | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. |  |
-| basis vector | आधार सदिश | proposed | basis-vector: A vector belonging to a basis of a vector space. |  |
-| eigendecomposition | अभिलक्षणिक अपघटन | proposed | eigendecomposition: A matrix factorization using its eigenvalues and eigenvectors when the required conditions hold. |  |
-| singular value | सिंगुलर मान | proposed | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. |  |
-| left singular vector | बायाँ सिंगुलर सदिश | proposed | left-singular-vector: A vector in the output-space orthonormal basis of a singular value decomposition. |  |
-| right singular vector | दायाँ सिंगुलर सदिश | proposed | right-singular-vector: A vector in the input-space orthonormal basis of a singular value decomposition. |  |
-| low-rank approximation | निम्न-रैंक सन्निकटन | proposed | low-rank-approximation: An approximation to a matrix using a matrix with smaller rank. |  |
-| orthogonal projection | लांबिक प्रक्षेपण | proposed | orthogonal-projection: Projection onto a subspace along directions perpendicular to it. |  |
+| singular matrix | सिंगुलर मैट्रिक्स | proposed | singular-matrix: A square matrix that does not have an inverse. |  |
+| invertible matrix | इनवर्टिबल मैट्रिक्स | proposed | invertible-matrix: A square matrix with an inverse. |  |
+| pseudoinverse | सूडो-इनवर्स | proposed | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. |  |
+| orthonormal basis | ऑर्थोनॉर्मल बेसिस | proposed | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. |  |
+| basis vector | बेसिस वेक्टर | proposed | basis-vector: A vector belonging to a basis of a vector space. |  |
+| eigendecomposition | आइगेन-डीकंपोज़िशन | proposed | eigendecomposition: A matrix factorization using its eigenvalues and eigenvectors when the required conditions hold. |  |
+| singular value | सिंगुलर वैल्यू | verified_external | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| left singular vector | लेफ़्ट सिंगुलर वेक्टर | proposed | left-singular-vector: A vector in the output-space orthonormal basis of a singular value decomposition. |  |
+| right singular vector | राइट सिंगुलर वेक्टर | proposed | right-singular-vector: A vector in the input-space orthonormal basis of a singular value decomposition. |  |
+| low-rank approximation | लो-रैंक एप्रॉक्सिमेशन | proposed | low-rank-approximation: An approximation to a matrix using a matrix with smaller rank. |  |
+| orthogonal projection | ऑर्थोगोनल प्रोजेक्शन | proposed | orthogonal-projection: Projection onto a subspace along directions perpendicular to it. |  |
 | Euclidean norm | यूक्लिडीय नॉर्म | proposed | euclidean-norm: The square root of the sum of squared vector components. |  |
 | Frobenius norm | Frobenius नॉर्म | proposed | frobenius-norm: The square root of the sum of squares of all matrix entries. |  |
 | operator norm | ऑपरेटर नॉर्म | proposed | operator-norm: The maximum factor by which a linear operator can stretch vectors under chosen norms. |  |
 | triangle inequality | त्रिभुज असमिका | verified_external | triangle-inequality: An inequality stating that the size of a sum is at most the sum of the sizes of its parts. | review-hi-0da3d6cc91: page |
-| Kronecker product | Kronecker गुणनफल | proposed | kronecker-product: A matrix product forming blocks by multiplying one matrix's entries by another matrix. |  |
-| Hadamard product | Hadamard गुणनफल | proposed | hadamard-product: The elementwise product of two arrays of the same shape. |  |
-| bilinear form | द्विरैखिक रूप | proposed | bilinear-form: A scalar-valued function that is linear in each of two arguments separately. |  |
-| affine transformation | एफ़ाइन रूपांतरण | proposed | affine-transformation: A linear transformation followed by a translation. |  |
-| Hessian-vector product | हेसियन-सदिश गुणनफल | proposed | hessian-vector-product: The product of a Hessian matrix with a vector, often computed without forming the full matrix. |  |
-| directional derivative | दिशात्मक अवकलज | proposed | directional-derivative: The rate of change of a function in a specified direction. |  |
-| total derivative | कुल अवकलज | proposed | total-derivative: The derivative accounting for dependence through all relevant variables. |  |
-| second derivative | द्वितीय अवकलज | proposed | second-derivative: The derivative of a first derivative, measuring how a slope changes. |  |
+| Kronecker product | Kronecker प्रोडक्ट | proposed | kronecker-product: A matrix product forming blocks by multiplying one matrix's entries by another matrix. |  |
+| Hadamard product | Hadamard प्रोडक्ट | proposed | hadamard-product: The elementwise product of two arrays of the same shape. |  |
+| bilinear form | बाइलीनियर फ़ॉर्म | proposed | bilinear-form: A scalar-valued function that is linear in each of two arguments separately. |  |
+| affine transformation | एफ़ाइन ट्रांसफ़ॉर्मेशन | proposed | affine-transformation: A linear transformation followed by a translation. |  |
+| Hessian-vector product | हेसियन-वेक्टर प्रोडक्ट | proposed | hessian-vector-product: The product of a Hessian matrix with a vector, often computed without forming the full matrix. |  |
+| directional derivative | डायरेक्शनल डेरिवेटिव | proposed | directional-derivative: The rate of change of a function in a specified direction. |  |
+| total derivative | टोटल डेरिवेटिव | proposed | total-derivative: The derivative accounting for dependence through all relevant variables. |  |
+| second derivative | सेकंड डेरिवेटिव | verified_external | second-derivative: The derivative of a first derivative, measuring how a slope changes. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | initial condition | प्रारंभिक शर्त | proposed | initial-condition: A value specified at the starting point of a differential equation or recurrence. |  |
 | boundary condition | सीमा शर्त | proposed | boundary-condition: A constraint on a solution at the boundary of its domain. |  |
 | numerical integration | संख्यात्मक समाकलन | proposed | numerical-integration: Approximation of an integral using numerical computations. |  |
@@ -677,39 +677,39 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | definite integral | निश्चित समाकल | proposed | definite-integral: An integral over a specified domain, representing accumulated quantity. |  |
 | integration by parts | खंडशः समाकलन | verified_external | integration-by-parts: An integration rule derived from the product rule for derivatives. | review-hi-64b2c5689f: page |
 | fundamental theorem of calculus | कलन का मूल प्रमेय | proposed | fundamental-theorem-of-calculus: A result connecting differentiation and integration. |  |
-| implicit differentiation | अंतर्निहित अवकलन | proposed | implicit-differentiation: Computing derivatives from an equation relating dependent variables without explicitly solving it. |  |
+| implicit differentiation | इम्प्लिसिट डिफ़रेंशिएशन | proposed | implicit-differentiation: Computing derivatives from an equation relating dependent variables without explicitly solving it. |  |
 | Lipschitz constant | Lipschitz नियतांक | proposed | lipschitz-constant: A bound on the ratio of a function's output change to its input change. |  |
 | Lipschitz continuous | Lipschitz सतत | proposed | lipschitz-continuous: Describing a function whose change is bounded by a constant multiple of its input change. |  |
-| convex combination | उत्तल संयोजन | proposed | convex-combination: A weighted sum with nonnegative weights that sum to one. |  |
+| convex combination | कॉन्वेक्स कॉम्बिनेशन | proposed | convex-combination: A weighted sum with nonnegative weights that sum to one. |  |
 | Jensen's inequality | जेनसेन असमिका | proposed | jensen-s-inequality: An inequality relating a convex function of an expectation to the expectation of the function. |  |
 | first-order condition | प्रथम क्रम शर्त | proposed | first-order-condition: A condition on first derivatives used to characterize candidate optima. |  |
 | second-order condition | द्वितीय क्रम शर्त | proposed | second-order-condition: A condition involving second derivatives used to characterize candidate optima. |  |
 | feasible point | व्यवहार्य बिंदु | proposed | feasible-point: A point satisfying all constraints of an optimization problem. |  |
 | probability simplex | प्रायिकता सिंप्लेक्स | proposed | probability-simplex: The set of nonnegative vectors whose components sum to one. |  |
-| stochastic process | स्टोकेस्टिक प्रक्रिया | proposed | stochastic-process: A collection of random variables indexed by time or another parameter. |  |
+| stochastic process | स्टोकेस्टिक प्रोसेस | proposed | stochastic-process: A collection of random variables indexed by time or another parameter. |  |
 | conditional independence | सशर्त स्वतंत्रता | proposed | conditional-independence: Independence of variables after conditioning on another variable or set of variables. |  |
-| posterior mean | पश्च माध्य | proposed | posterior-mean: The expectation of an unknown quantity under its posterior distribution. |  |
-| posterior variance | पश्च प्रसरण | proposed | posterior-variance: The variance of an unknown quantity under its posterior distribution. |  |
+| posterior mean | पोस्टीरियर माध्य | proposed | posterior-mean: The expectation of an unknown quantity under its posterior distribution. |  |
+| posterior variance | पोस्टीरियर वेरिएंस | proposed | posterior-variance: The variance of an unknown quantity under its posterior distribution. |  |
 | independent samples | स्वतंत्र नमूने | proposed | independent-samples: Samples whose values do not provide information about each other under the model. |  |
 | identically distributed | समान रूप से वितरित | proposed | identically-distributed: Having the same probability distribution. |  |
-| random sample | यादृच्छिक नमूना | proposed | random-sample: A collection of observations drawn according to a sampling procedure. |  |
+| random sample | रैंडम सैंपल | verified_external | random-sample: A collection of observations drawn according to a sampling procedure. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | sample mean | नमूना माध्य | proposed | sample-mean: The arithmetic average of observed sample values. |  |
-| sample variance | नमूना प्रसरण | proposed | sample-variance: A statistic measuring dispersion of observed values around their sample mean. |  |
+| sample variance | सैंपल वेरिएंस | proposed | sample-variance: A statistic measuring dispersion of observed values around their sample mean. |  |
 | population mean | समष्टि माध्य | proposed | population-mean: The expected value of a variable in the population under study. |  |
 | sampling error | सैंपलिंग त्रुटि | proposed | sampling-error: The difference between a sample-based estimate and the corresponding population quantity due to sampling. |  |
-| estimator variance | आकलक प्रसरण | proposed | estimator-variance: The variance of an estimator's sampling distribution. |  |
-| unbiased estimator | बायस-रहित आकलक | proposed | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. |  |
-| consistent estimator | संगत आकलक | proposed | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. |  |
-| maximum likelihood estimator | अधिकतम संभाविता आकलक | proposed | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. |  |
-| test statistic | परीक्षण सांख्यिक | proposed | test-statistic: A quantity computed from data and used by a statistical test. |  |
+| estimator variance | एस्टिमेटर वेरिएंस | proposed | estimator-variance: The variance of an estimator's sampling distribution. |  |
+| unbiased estimator | बायस-रहित एस्टिमेटर | proposed | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. |  |
+| consistent estimator | कंसिस्टेंट एस्टिमेटर | proposed | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. |  |
+| maximum likelihood estimator | मैक्सिमम लाइकलीहुड एस्टिमेटर | proposed | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. |  |
+| test statistic | टेस्ट स्टैटिस्टिक | proposed | test-statistic: A quantity computed from data and used by a statistical test. |  |
 | type I error | प्रकार I त्रुटि | proposed | type-i-error: Rejecting a true null hypothesis. |  |
 | type II error | प्रकार II त्रुटि | proposed | type-ii-error: Failing to reject a false null hypothesis. |  |
-| Monte Carlo estimate | मोंटे कार्लो आकलन | proposed | monte-carlo-estimate: An estimate computed using randomly sampled quantities. |  |
-| proposal distribution | प्रस्ताव वितरण | proposed | proposal-distribution: A distribution from which samples are drawn in a sampling algorithm. |  |
-| rejection sampling | अस्वीकृति सैंपलिंग | proposed | rejection-sampling: A sampling method that accepts or rejects proposed samples according to a rule. |  |
+| Monte Carlo estimate | मोंटे कार्लो एस्टिमेट | proposed | monte-carlo-estimate: An estimate computed using randomly sampled quantities. |  |
+| proposal distribution | प्रपोज़ल डिस्ट्रिब्यूशन | proposed | proposal-distribution: A distribution from which samples are drawn in a sampling algorithm. |  |
+| rejection sampling | रिजेक्शन सैंपलिंग | proposed | rejection-sampling: A sampling method that accepts or rejects proposed samples according to a rule. |  |
 | Gibbs sampling | Gibbs सैंपलिंग | proposed | gibbs-sampling: A Markov chain Monte Carlo method that repeatedly samples conditional distributions. |  |
-| variational objective | वेरिएशनल उद्देश्य फलन | proposed | variational-objective: An objective used to fit an approximate distribution or model by variational methods. |  |
-| marginal likelihood | सीमांत संभाविता | proposed | marginal-likelihood: The probability or density of observed data after integrating out latent variables or parameters. |  |
+| variational objective | वेरिएशनल ऑब्जेक्टिव | proposed | variational-objective: An objective used to fit an approximate distribution or model by variational methods. |  |
+| marginal likelihood | मार्जिनल लाइकलीहुड | proposed | marginal-likelihood: The probability or density of observed data after integrating out latent variables or parameters. |  |
 | entropy rate | एंट्रॉपी दर | proposed | entropy-rate: The rate at which a stochastic process produces uncertainty or information. |  |
 | conditional mutual information | सशर्त पारस्परिक सूचना | proposed | conditional-mutual-information: A measure of dependence between variables after conditioning on other variables. |  |
 | data processing inequality | डेटा प्रोसेसिंग असमिका | proposed | data-processing-inequality: A bound stating that processing cannot increase information about an original variable under a Markov relationship. |  |
@@ -718,32 +718,32 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | log-SNR | लॉग SNR | proposed | log-snr: The logarithm of the signal-to-noise ratio used to index noise levels. |  |
 | conditional velocity | सशर्त वेग | proposed | conditional-velocity: The velocity of an individual noisy path conditioned on its clean data point. |  |
 | marginal velocity | सीमांत वेग | proposed | marginal-velocity: The average path velocity conditioned on a point at a given time. |  |
-| conditional flow matching | सशर्त फ़्लो मैचिंग | proposed | conditional-flow-matching: Training a velocity field by regression against conditional path velocities. |  |
+| conditional flow matching | कंडीशनल फ़्लो मैचिंग | proposed | conditional-flow-matching: Training a velocity field by regression against conditional path velocities. |  |
 | simple loss | सरल लॉस | proposed | simple-loss: The noise-prediction training objective used in a diffusion model. |  |
 | flow map | फ़्लो मैप | proposed | flow-map: A mapping from a state at one time to its position at another time under a velocity field. |  |
 | average velocity | औसत वेग | proposed | average-velocity: The average displacement per unit time along a trajectory over a specified interval. |  |
 | consistency model | कंसिस्टेंसी मॉडल | proposed | consistency-model: A model trained to give consistent outputs at points on the same generation trajectory. |  |
 | consistency distillation | कंसिस्टेंसी डिस्टिलेशन | proposed | consistency-distillation: Training a consistency model using neighboring trajectory points produced by a teacher model. |  |
 | adaptive layer norm | एडैप्टिव लेयर नॉर्म (adaLN) | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
-| adaLN-Zero | adaLN-Zero | proposed | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. |  |
+| adaLN-Zero | adaLN-Zero | invariant | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | modelability | मॉडलेबिलिटी | proposed | modelability: The ease with which a representation can be learned by a generative model. |  |
-| forward posterior | फ़ॉरवर्ड प्रक्रिया का पश्च वितरण | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
-| binary classification | बाइनरी वर्गीकरण | proposed | binary-classification: The task of assigning each input to one of two classes. |  |
-| multiclass classification | मल्टी-क्लास वर्गीकरण | proposed | multiclass-classification: The task of choosing one class from more than two possible classes. |  |
-| multi-label classification | मल्टी-लेबल वर्गीकरण | proposed | multi-label-classification: The task of assigning any subset of multiple labels to an input. |  |
+| forward posterior | फ़ॉरवर्ड पोस्टीरियर | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
+| binary classification | बाइनरी क्लासिफ़िकेशन | verified_external | binary-classification: The task of assigning each input to one of two classes. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| multiclass classification | मल्टी-क्लास क्लासिफ़िकेशन | proposed | multiclass-classification: The task of choosing one class from more than two possible classes. |  |
+| multi-label classification | मल्टी-लेबल क्लासिफ़िकेशन | proposed | multi-label-classification: The task of assigning any subset of multiple labels to an input. |  |
 | binary cross-entropy | बाइनरी क्रॉस-एंट्रॉपी | proposed | binary-cross-entropy: A cross-entropy loss for a binary target. |  |
-| softmax regression | सॉफ़्टमैक्स प्रतिगमन | proposed | softmax-regression: A classification model that applies softmax to linear class scores. |  |
+| softmax regression | सॉफ़्टमैक्स रिग्रेशन | proposed | softmax-regression: A classification model that applies softmax to linear class scores. |  |
 | logistic loss | लॉजिस्टिक लॉस | proposed | logistic-loss: A loss derived from the logistic model for classification. |  |
 | decision boundary | निर्णय सीमा | proposed | decision-boundary: A boundary separating regions assigned different predictions by a classifier. |  |
 | true positive | ट्रू पॉज़िटिव | proposed | true-positive: A positive example correctly classified as positive. |  |
 | false positive | फ़ॉल्स पॉज़िटिव | proposed | false-positive: A negative example incorrectly classified as positive. |  |
 | true negative | ट्रू नेगेटिव | proposed | true-negative: A negative example correctly classified as negative. |  |
 | false negative | फ़ॉल्स नेगेटिव | proposed | false-negative: A positive example incorrectly classified as negative. |  |
-| F1 score | F1 स्कोर | proposed | f1-score: The harmonic mean of precision and recall. |  |
-| receiver operating characteristic | ROC वक्र | proposed | receiver-operating-characteristic: A curve showing true-positive rate against false-positive rate across thresholds. |  |
+| F1 score | F1 स्कोर | verified_external | f1-score: The harmonic mean of precision and recall. | [iitk-sathee-ai-hi-2026](https://sathee.iitk.ac.in/hi/sathee-railway-exams/rrb-exams/rrb-alp/study-materials/notes/04-general-awareness/science-technology/recent-scientific-advancements-ai-and-it-trends/) |
+| receiver operating characteristic | ROC कर्व | proposed | receiver-operating-characteristic: A curve showing true-positive rate against false-positive rate across thresholds. |  |
 | area under the curve | वक्र के नीचे का क्षेत्रफल | proposed | area-under-the-curve: A scalar summary obtained by integrating a performance curve. |  |
 | class probability | क्लास प्रायिकता | proposed | class-probability: The probability assigned to a class for an input. |  |
-| class label | क्लास लेबल | proposed | class-label: A category used as the target for a classification example. |  |
+| class label | क्लास लेबल | verified_external | class-label: A category used as the target for a classification example. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
 | class imbalance | क्लास असंतुलन | proposed | class-imbalance: Unequal representation of classes in a dataset. |  |
 | positive class | पॉज़िटिव क्लास | verified_external | positive-class: The class treated as positive when evaluating a binary classification problem. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#positive-class) |
 | negative class | नेगेटिव क्लास | verified_external | negative-class: The class treated as negative when evaluating a binary classification problem. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#negative-class) |
@@ -751,13 +751,13 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | validation loss | वैलिडेशन लॉस | proposed | validation-loss: The loss measured on validation examples. |  |
 | test error | परीक्षण त्रुटि | proposed | test-error: The prediction error measured on a held-out test set. |  |
 | training error | प्रशिक्षण त्रुटि | proposed | training-error: The prediction error measured on the training set. |  |
-| population risk | समष्टि जोखिम | proposed | population-risk: Expected loss under the population data distribution. |  |
-| generalization error | सामान्यीकरण त्रुटि | proposed | generalization-error: The expected prediction error on examples from a target distribution. |  |
+| population risk | पॉपुलेशन रिस्क | proposed | population-risk: Expected loss under the population data distribution. |  |
+| generalization error | जनरलाइज़ेशन त्रुटि | proposed | generalization-error: The expected prediction error on examples from a target distribution. |  |
 | regularization strength | रेगुलराइज़ेशन शक्ति | proposed | regularization-strength: A parameter controlling the influence of a regularization term. |  |
 | model capacity | मॉडल की क्षमता | verified_external | model-capacity: The expressive or fitting ability of a model class. | [google-ml-hi-metrics](https://developers.google.com/machine-learning/glossary/metrics?hl=hi#model-capacity) |
 | model complexity | मॉडल जटिलता | proposed | model-complexity: A measure of the flexibility or structural richness of a model. |  |
 | regularization path | रेगुलराइज़ेशन पथ | proposed | regularization-path: The sequence of fitted models obtained as regularization strength changes. |  |
-| learning curve | लर्निंग वक्र | proposed | learning-curve: A plot of model performance or loss as training or data size changes. |  |
+| learning curve | लर्निंग कर्व | proposed | learning-curve: A plot of model performance or loss as training or data size changes. |  |
 | double descent | डबल डिसेंट | proposed | double-descent: A pattern in which test error decreases, rises, and then decreases as model capacity or training increases. |  |
 | validation error | वैलिडेशन त्रुटि | proposed | validation-error: The prediction error measured on validation data. |  |
 | held-out data | अलग रखा गया डेटा | proposed | held-out-data: Data set aside from fitting for evaluation or model selection. |  |
@@ -766,70 +766,70 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | concept drift | कॉन्सेप्ट ड्रिफ़्ट | proposed | concept-drift: A change over time in the relationship between inputs and targets or in the data-generating process. |  |
 | in-distribution | इन-डिस्ट्रिब्यूशन | proposed | in-distribution: Describing data drawn from the same relevant distribution as a reference dataset. |  |
 | Bayes error | बेज़ त्रुटि | proposed | bayes-error: The minimum achievable classification error under the data-generating distribution. |  |
-| regression target | प्रतिगमन लक्ष्य | proposed | regression-target: The numerical value a regression model is trained to predict. |  |
-| feature vector | फ़ीचर सदिश | proposed | feature-vector: A vector containing the input features of an example. |  |
+| regression target | रिग्रेशन टार्गेट | proposed | regression-target: The numerical value a regression model is trained to predict. |  |
+| feature vector | फ़ीचर वेक्टर | proposed | feature-vector: A vector containing the input features of an example. |  |
 | target variable | लक्ष्य चर | proposed | target-variable: The quantity a model is intended to predict. |  |
 | intercept | अंतःखंड | proposed | intercept: The additive constant in a regression or other linear model. |  |
 | coefficient | गुणांक | proposed | coefficient: A numerical factor multiplying a variable or term. |  |
-| least-squares regression | न्यूनतम वर्ग प्रतिगमन | proposed | least-squares-regression: A regression method that minimizes squared residuals. |  |
-| linear predictor | रैखिक पूर्वानुमानक | proposed | linear-predictor: A weighted sum of features, often including an intercept. |  |
+| least-squares regression | लीस्ट-स्क्वेयर्स रिग्रेशन | proposed | least-squares-regression: A regression method that minimizes squared residuals. |  |
+| linear predictor | लीनियर प्रेडिक्टर | proposed | linear-predictor: A weighted sum of features, often including an intercept. |  |
 | closed-form solution | क्लोज़्ड-फ़ॉर्म हल | proposed | closed-form-solution: A solution expressed directly using a finite formula rather than an iterative algorithm. |  |
 | log odds | लॉग ऑड्स | proposed | log-odds: The logarithm of the ratio of an event's probability to the probability of its complement. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#log-odds) |
 | odds ratio | ऑड्स अनुपात | proposed | odds-ratio: A ratio comparing the odds of an event under two conditions. |  |
 | independent variable | स्वतंत्र चर | proposed | independent-variable: A variable treated as an input or explanatory quantity. |  |
-| noise variance | शोर प्रसरण | proposed | noise-variance: The variance of the random perturbation in a model. |  |
+| noise variance | नॉइज़ वेरिएंस | proposed | noise-variance: The variance of the random perturbation in a model. |  |
 | heteroscedastic | हेटेरोस्केडैस्टिक | proposed | heteroscedastic: Describing noise whose variance varies across observations or inputs. |  |
 | mean absolute error | माध्य निरपेक्ष त्रुटि | proposed | mean-absolute-error: The average absolute difference between predictions and targets. |  |
-| root mean squared error | RMSE | proposed | root-mean-squared-error: The square root of the average squared prediction error. |  |
-| classification loss | वर्गीकरण लॉस | proposed | classification-loss: A loss used to evaluate classification predictions against targets. |  |
+| root mean squared error | RMSE | invariant | root-mean-squared-error: The square root of the average squared prediction error. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| classification loss | क्लासिफ़िकेशन लॉस | proposed | classification-loss: A loss used to evaluate classification predictions against targets. |  |
 | hinge loss | हिंज लॉस | verified_external | hinge-loss: A margin-based loss that penalizes insufficient separation in classification. | [google-ml-hi-metrics](https://developers.google.com/machine-learning/glossary/metrics?hl=hi#hinge-loss) |
 | squared loss | वर्ग लॉस | proposed | squared-loss: A loss proportional to the square of a prediction error. |  |
 | Huber loss | Huber लॉस | proposed | huber-loss: A loss quadratic for small errors and linear for large errors. |  |
-| regularized objective | रेगुलराइज़्ड उद्देश्य | proposed | regularized-objective: An objective combining a data-fitting term with a regularization term. |  |
-| random initialization | यादृच्छिक इनिशियलाइज़ेशन | proposed | random-initialization: Choosing initial parameter values using a random procedure. |  |
+| regularized objective | रेगुलराइज़्ड ऑब्जेक्टिव | proposed | regularized-objective: An objective combining a data-fitting term with a regularization term. |  |
+| random initialization | रैंडम इनिशियलाइज़ेशन | verified_external | random-initialization: Choosing initial parameter values using a random procedure. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | gradient norm | ग्रेडिएंट नॉर्म | proposed | gradient-norm: The magnitude of a gradient measured using a chosen norm. |  |
-| leaky ReLU | Leaky ReLU | proposed | leaky-relu: A rectified activation with a small nonzero slope for negative inputs. |  |
-| hyperbolic tangent | अतिपरवलयिक स्पर्शज्या | proposed | hyperbolic-tangent: A smooth activation mapping real inputs to values between negative one and one. |  |
+| leaky ReLU | Leaky ReLU | invariant | leaky-relu: A rectified activation with a small nonzero slope for negative inputs. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| hyperbolic tangent | हाइपरबोलिक टैंजेंट (tanh) | proposed | hyperbolic-tangent: A smooth activation mapping real inputs to values between negative one and one. |  |
 | fully connected layer | फ़ुली कनेक्टेड लेयर | proposed | fully-connected-layer: A layer in which each output unit receives a learned connection from every input unit. |  |
 | hidden unit | हिडन यूनिट | proposed | hidden-unit: A computational unit in a network layer between input and output. |  |
 | network depth | नेटवर्क गहराई | proposed | network-depth: The number of successive computational layers in a network. |  |
 | network width | नेटवर्क चौड़ाई | proposed | network-width: The number of units or features in a network layer. |  |
-| training dynamics | प्रशिक्षण गतिकी | proposed | training-dynamics: The evolution of model parameters and performance during training. |  |
+| training dynamics | ट्रेनिंग डायनेमिक्स | proposed | training-dynamics: The evolution of model parameters and performance during training. |  |
 | parameter update | पैरामीटर अपडेट | proposed | parameter-update: A change to model parameters made by an optimization algorithm. |  |
-| optimizer state | ऑप्टिमाइज़र की अवस्था | proposed | optimizer-state: Auxiliary information retained by an optimizer between parameter updates. |  |
+| optimizer state | ऑप्टिमाइज़र स्टेट | proposed | optimizer-state: Auxiliary information retained by an optimizer between parameter updates. |  |
 | minibatch gradient | मिनी-बैच ग्रेडिएंट | proposed | minibatch-gradient: A gradient estimate computed using a subset of training examples. |  |
-| full gradient | पूर्ण ग्रेडिएंट | proposed | full-gradient: The gradient of an objective computed over the full dataset. |  |
-| gradient noise | ग्रेडिएंट शोर | proposed | gradient-noise: The deviation of a stochastic gradient estimate from the full gradient. |  |
-| stochastic approximation | स्टोकेस्टिक सन्निकटन | proposed | stochastic-approximation: An iterative method using noisy information to approach a solution. |  |
+| full gradient | फ़ुल ग्रेडिएंट | proposed | full-gradient: The gradient of an objective computed over the full dataset. |  |
+| gradient noise | ग्रेडिएंट नॉइज़ | proposed | gradient-noise: The deviation of a stochastic gradient estimate from the full gradient. |  |
+| stochastic approximation | स्टोकेस्टिक एप्रॉक्सिमेशन | proposed | stochastic-approximation: An iterative method using noisy information to approach a solution. |  |
 | training iteration | प्रशिक्षण पुनरावृत्ति | proposed | training-iteration: One step of a training procedure, often processing one batch and updating parameters. |  |
-| exponential decay | चरघातांकी क्षय | verified_external | exponential-decay: A reduction by a constant multiplicative factor over equal intervals. | review-hi-645e0afcfc: page |
-| decoupled weight decay | डीकपल्ड वेट डिके | proposed | decoupled-weight-decay: Weight decay applied separately from the gradient transformation of an optimizer. |  |
+| exponential decay | एक्सपोनेंशियल डिके | verified_external | exponential-decay: A reduction by a constant multiplicative factor over equal intervals. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| decoupled weight decay | डीकपल्ड वेट डिके | verified_external | decoupled-weight-decay: Weight decay applied separately from the gradient transformation of an optimizer. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | second moment | द्वितीय आघूर्ण | proposed | second-moment: The expectation or average of the square of a quantity. |  |
 | first moment | प्रथम आघूर्ण | proposed | first-moment: The expectation or average of a quantity. |  |
 | bias correction | बायस सुधार | proposed | bias-correction: An adjustment intended to compensate for systematic bias in an estimate. |  |
-| cross-correlation | क्रॉस-सहसंबंध | proposed | cross-correlation: An operation that combines a local input window with a kernel without reversing the kernel. |  |
+| cross-correlation | क्रॉस-कोरिलेशन | verified_external | cross-correlation: An operation that combines a local input window with a kernel without reversing the kernel. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | kernel size | कर्नेल का आकार | proposed | kernel-size: The spatial dimensions of a convolution or pooling kernel. |  |
 | input channel | इनपुट चैनल | proposed | input-channel: A channel in the input to an operation or network layer. |  |
 | output channel | आउटपुट चैनल | proposed | output-channel: A channel produced by an operation or network layer. |  |
 | spatial resolution | स्पेशियल रिज़ॉल्यूशन | proposed | spatial-resolution: The number of spatial samples in a representation. |  |
-| local receptive field | लोकल रिसेप्टिव फ़ील्ड | proposed | local-receptive-field: The local input region influencing a particular network activation. |  |
+| local receptive field | लोकल रिसेप्टिव फ़ील्ड | verified_external | local-receptive-field: The local input region influencing a particular network activation. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | translation invariance | ट्रांसलेशन इनवेरिएंस | verified_external | translation-invariance: The property that a representation or prediction remains unchanged when an input is translated. | author-ruling-hi-2026-11-27: hi/style.md §14 |
-| spatial invariance | स्पेशियल इनवेरिएंस | proposed | spatial-invariance: Insensitivity of a representation or prediction to specified changes in spatial position. |  |
-| zero padding | शून्य पैडिंग | proposed | zero-padding: Padding an input with zeros around its boundary. |  |
+| spatial invariance | स्पेशियल इनवेरिएंस | verified_external | spatial-invariance: Insensitivity of a representation or prediction to specified changes in spatial position. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| zero padding | ज़ीरो पैडिंग | proposed | zero-padding: Padding an input with zeros around its boundary. |  |
 | dilation | डाइलेशन | proposed | dilation: Spacing inserted between sampled positions of a convolutional kernel. |  |
 | downsampling | डाउनसैंपलिंग | proposed | downsampling: Reducing the spatial or temporal resolution of a representation. |  |
 | upsampling | अपसैंपलिंग | proposed | upsampling: Increasing the spatial or temporal resolution of a representation. |  |
 | aliasing | एलियसिंग | proposed | aliasing: Distortion caused when different signals become indistinguishable after sampling. |  |
 | pooling window | पूलिंग विंडो | proposed | pooling-window: The local region over which a pooling operation aggregates values. |  |
-| global pooling | वैश्विक पूलिंग | proposed | global-pooling: Pooling over all positions in a spatial or temporal dimension. |  |
+| global pooling | ग्लोबल पूलिंग | proposed | global-pooling: Pooling over all positions in a spatial or temporal dimension. |  |
 | fully convolutional network | फ़ुली कन्वोल्यूशनल नेटवर्क (FCN) | proposed | fully-convolutional-network: A network using convolutional operations to produce spatially structured predictions. |  |
-| bilinear interpolation | द्विरैखिक अंतर्वेशन | proposed | bilinear-interpolation: Interpolation that combines nearby grid values linearly along two axes. |  |
-| nearest-neighbor interpolation | निकटतम पड़ोसी अंतर्वेशन | proposed | nearest-neighbor-interpolation: Interpolation that uses the value of the nearest sampled point. |  |
+| bilinear interpolation | बाइलीनियर इंटरपोलेशन | proposed | bilinear-interpolation: Interpolation that combines nearby grid values linearly along two axes. |  |
+| nearest-neighbor interpolation | नियरेस्ट-नेबर इंटरपोलेशन | proposed | nearest-neighbor-interpolation: Interpolation that uses the value of the nearest sampled point. |  |
 | random horizontal flip | रैंडम हॉरिज़ॉन्टल फ़्लिप | proposed | random-horizontal-flip: An augmentation that reverses an image horizontally with a chosen probability. |  |
 | random resized crop | रैंडम रिसाइज़्ड क्रॉप | proposed | random-resized-crop: An augmentation that crops a randomly selected region and resizes it. |  |
 | color jitter | कलर जिटर | proposed | color-jitter: An augmentation that randomly changes image color properties. |  |
-| synthetic data | कृत्रिम डेटा | proposed | synthetic-data: Artificially generated examples used for training, testing, or analysis. |  |
-| training recipe | प्रशिक्षण की कार्यविधि | proposed | training-recipe: A combination of training choices such as optimization, augmentation, and schedules. |  |
+| synthetic data | सिंथेटिक डेटा | proposed | synthetic-data: Artificially generated examples used for training, testing, or analysis. |  |
+| training recipe | ट्रेनिंग रेसिपी | proposed | training-recipe: A combination of training choices such as optimization, augmentation, and schedules. |  |
 | identity shortcut | आइडेंटिटी शॉर्टकट | proposed | identity-shortcut: A skip connection that passes its input unchanged to an addition. |  |
 | bottleneck block | बॉटलनेक ब्लॉक | proposed | bottleneck-block: A network block that uses a narrower intermediate representation to reduce cost or parameters. |  |
 | convolutional block | कन्वोल्यूशनल ब्लॉक | proposed | convolutional-block: A network component grouping convolutional and often other operations. |  |
@@ -839,7 +839,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | image classifier | इमेज क्लासिफ़ायर | proposed | image-classifier: A model that assigns categories to images. |  |
 | ground truth | ग्राउंड ट्रुथ | proposed | ground-truth: Observed or reference annotations treated as targets for a task. |  |
 | ground-truth bounding box | ग्राउंड-ट्रुथ बाउंडिंग बॉक्स | proposed | ground-truth-bounding-box: A reference bounding box describing an annotated object. |  |
-| region of interest | रुचि का क्षेत्र | proposed | region-of-interest: An image region selected for further processing or prediction. |  |
+| region of interest | रीजन ऑफ़ इंटरेस्ट (RoI) | proposed | region-of-interest: An image region selected for further processing or prediction. |  |
 | region proposal network | रीजन प्रपोज़ल नेटवर्क (RPN) | proposed | region-proposal-network: A network that generates candidate regions for object detection. |  |
 | single shot multibox detection | SSD (single shot multibox detection) | proposed | single-shot-multibox-detection: An object-detection method predicting classes and boxes across multiple feature-map scales. |  |
 | style transfer | स्टाइल ट्रांसफ़र | proposed | style-transfer: Generating an image that combines the content of one image with the style of another. |  |
@@ -850,52 +850,52 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | latent diffusion | लेटेंट डिफ़्यूज़न | proposed | latent-diffusion: Generating samples by running a diffusion process in a learned latent space. |  |
 | recommendation | अनुशंसा | proposed | recommendation: Selecting or ranking items to present to a user. |  |
 | user-item interaction | उपयोगकर्ता आइटम परस्पर क्रिया | proposed | user-item-interaction: An observed relationship or action involving a user and an item. |  |
-| explicit feedback | स्पष्ट प्रतिक्रिया | proposed | explicit-feedback: Directly supplied preference information such as a rating. |  |
-| user embedding | उपयोगकर्ता एंबेडिंग | proposed | user-embedding: A learned vector representation of a user. |  |
+| explicit feedback | एक्सप्लिसिट फ़ीडबैक | proposed | explicit-feedback: Directly supplied preference information such as a rating. |  |
+| user embedding | यूज़र एंबेडिंग | proposed | user-embedding: A learned vector representation of a user. |  |
 | item embedding | आइटम एंबेडिंग | proposed | item-embedding: A learned vector representation of an item. |  |
 | latent factor | लेटेंट फ़ैक्टर | proposed | latent-factor: An unobserved component used to represent users, items, or their interactions. |  |
 | rating prediction | रेटिंग पूर्वानुमान | proposed | rating-prediction: Estimating a user's numerical rating for an item. |  |
 | ranking | रैंकिंग | proposed | ranking: Ordering items according to a relevance or preference score. |  |
-| click-through rate | क्लिक दर | proposed | click-through-rate: The fraction of impressions that lead to a click. |  |
-| click-through rate prediction | क्लिक दर का पूर्वानुमान | proposed | click-through-rate-prediction: Estimating the probability that a displayed item will be clicked. |  |
-| factorization machine | गुणनखंडन मशीन | proposed | factorization-machine: A model that represents pairwise feature interactions using low-dimensional factors. |  |
-| neural collaborative filtering | न्यूरल सहयोगी फ़िल्टरिंग | proposed | neural-collaborative-filtering: Collaborative filtering using a neural network to model user-item interactions. |  |
-| pairwise ranking | युग्मवार रैंकिंग | proposed | pairwise-ranking: Learning to order pairs of items according to relative preference. |  |
+| click-through rate | क्लिक-थ्रू रेट (CTR) | proposed | click-through-rate: The fraction of impressions that lead to a click. |  |
+| click-through rate prediction | क्लिक-थ्रू रेट प्रेडिक्शन | proposed | click-through-rate-prediction: Estimating the probability that a displayed item will be clicked. |  |
+| factorization machine | फ़ैक्टराइज़ेशन मशीन | proposed | factorization-machine: A model that represents pairwise feature interactions using low-dimensional factors. |  |
+| neural collaborative filtering | न्यूरल कोलैबोरेटिव फ़िल्टरिंग | proposed | neural-collaborative-filtering: Collaborative filtering using a neural network to model user-item interactions. |  |
+| pairwise ranking | पेयरवाइज़ रैंकिंग | proposed | pairwise-ranking: Learning to order pairs of items according to relative preference. |  |
 | Bayesian personalized ranking | BPR (Bayesian personalized ranking) | proposed | bayesian-personalized-ranking: A pairwise ranking objective for personalized recommendations from implicit feedback. |  |
 | cold start | कोल्ड स्टार्ट | proposed | cold-start: The difficulty of making predictions for a new user or item with little interaction data. |  |
-| sparsity | विरलता | proposed | sparsity: The condition in which most entries or interactions in a representation are absent or zero. |  |
+| sparsity | स्पार्सिटी | proposed | sparsity: The condition in which most entries or interactions in a representation are absent or zero. |  |
 | subword tokenization | सबवर्ड टोकनाइज़ेशन | proposed | subword-tokenization: Dividing text into units that can represent words or parts of words. |  |
 | token frequency | टोकन आवृत्ति | proposed | token-frequency: The number or rate of appearances of a token in a corpus. |  |
-| out-of-vocabulary | शब्दावली से बाहर | proposed | out-of-vocabulary: Describing an item absent from a model's fixed vocabulary. |  |
-| unknown token | अज्ञात टोकन | proposed | unknown-token: A special token representing an item not present in a vocabulary. |  |
-| beginning-of-sequence token | अनुक्रम आरंभ टोकन | proposed | beginning-of-sequence-token: A special token indicating the start of a sequence. |  |
-| end-of-sequence token | अनुक्रम अंत टोकन | proposed | end-of-sequence-token: A special token indicating the end of a sequence. |  |
+| out-of-vocabulary | आउट-ऑफ़-वोकैबुलरी (OOV) | proposed | out-of-vocabulary: Describing an item absent from a model's fixed vocabulary. |  |
+| unknown token | अननोन टोकन (UNK) | proposed | unknown-token: A special token representing an item not present in a vocabulary. |  |
+| beginning-of-sequence token | सीक्वेंस आरंभ टोकन (BOS) | proposed | beginning-of-sequence-token: A special token indicating the start of a sequence. |  |
+| end-of-sequence token | सीक्वेंस अंत टोकन (EOS) | proposed | end-of-sequence-token: A special token indicating the end of a sequence. |  |
 | embedding layer | एंबेडिंग लेयर | verified_external | embedding-layer: A layer mapping discrete indices to learned vector representations. | [google-ml-hi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=hi#embedding-layer) |
-| embedding dimension | एंबेडिंग विमा | proposed | embedding-dimension: The number of components in each embedding vector. |  |
+| embedding dimension | एंबेडिंग डाइमेंशन | proposed | embedding-dimension: The number of components in each embedding vector. |  |
 | center word | केंद्रीय शब्द | proposed | center-word: The word used as the central item in a word-context training example. |  |
 | context word | कॉन्टेक्स्ट शब्द | proposed | context-word: A word appearing near a selected center word in a corpus. |  |
 | co-occurrence | को-ऑकरेंस | proposed | co-occurrence: The occurrence of two items within a defined context or window. |  |
-| global vectors | GloVe | proposed | global-vectors: A word embedding method trained using global word co-occurrence statistics. |  |
+| global vectors | GloVe | invariant | global-vectors: A word embedding method trained using global word co-occurrence statistics. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | subsampling | सबसैंपलिंग | proposed | subsampling: Selecting a subset of observations according to a sampling rule. |  |
 | word similarity | शब्द समानता | proposed | word-similarity: A measure of how closely related two words are in meaning or representation. |  |
-| decoder state | डीकोडर अवस्था | proposed | decoder-state: The internal state used by a decoder while producing an output sequence. |  |
+| decoder state | डीकोडर स्टेट | proposed | decoder-state: The internal state used by a decoder while producing an output sequence. |  |
 | alignment | अलाइनमेंट | proposed | alignment: A relationship linking positions or elements across two sequences. |  |
-| sequence decoding | अनुक्रम डीकोडिंग | proposed | sequence-decoding: The process of selecting an output sequence from a model's predictions. |  |
-| greedy search | लालची खोज | proposed | greedy-search: A search procedure selecting the locally best choice at each step. |  |
+| sequence decoding | सीक्वेंस डीकोडिंग | proposed | sequence-decoding: The process of selecting an output sequence from a model's predictions. |  |
+| greedy search | ग्रीडी सर्च | proposed | greedy-search: A search procedure selecting the locally best choice at each step. |  |
 | length normalization | लंबाई नॉर्मलाइज़ेशन | proposed | length-normalization: Adjusting a sequence score to reduce systematic preference for particular sequence lengths. |  |
 | exposure bias | एक्सपोज़र बायस | proposed | exposure-bias: A mismatch between sequence-model training with observed context and generation using model-produced context. |  |
 | scheduled sampling | शेड्यूल्ड सैंपलिंग | proposed | scheduled-sampling: A training method that varies between observed and model-generated previous tokens. |  |
 | translation quality | अनुवाद गुणवत्ता | proposed | translation-quality: The degree to which a translation preserves meaning and satisfies linguistic criteria. |  |
-| brevity penalty | संक्षिप्तता दंड | proposed | brevity-penalty: A factor reducing a translation score when the generated text is too short relative to references. |  |
+| brevity penalty | ब्रेविटी पेनल्टी | proposed | brevity-penalty: A factor reducing a translation score when the generated text is too short relative to references. |  |
 | bidirectional context | बाइडायरेक्शनल कॉन्टेक्स्ट | proposed | bidirectional-context: Context available from both before and after a position in a sequence. |  |
 | downstream task | डाउनस्ट्रीम कार्य | proposed | downstream-task: A task for which a pretrained representation or model is subsequently used. |  |
-| sequence classification | अनुक्रम वर्गीकरण | proposed | sequence-classification: Assigning a label to an entire input sequence. |  |
-| sentiment classification | भाव वर्गीकरण | proposed | sentiment-classification: Assigning a sentiment category to text. |  |
+| sequence classification | सीक्वेंस क्लासिफ़िकेशन | proposed | sequence-classification: Assigning a label to an entire input sequence. |  |
+| sentiment classification | सेंटीमेंट क्लासिफ़िकेशन | proposed | sentiment-classification: Assigning a sentiment category to text. |  |
 | textual entailment | टेक्स्चुअल एंटेलमेंट | proposed | textual-entailment: A relationship where one text implies that another text is true. |  |
 | premise | आधार वाक्य | proposed | premise: A statement given as the basis for assessing another statement in natural language inference. |  |
 | hypothesis | परिकल्पना | proposed | hypothesis: A statement whose relationship to a premise is assessed in natural language inference. |  |
 | contradiction | अंतर्विरोध | proposed | contradiction: A relationship in which one statement is incompatible with another. |  |
-| attention weight | अटेंशन वेट | proposed | attention-weight: A coefficient controlling a value's contribution to an attention output. |  |
+| attention weight | अटेंशन वेट | verified_external | attention-weight: A coefficient controlling a value's contribution to an attention output. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | softmax temperature | सॉफ़्टमैक्स तापमान | proposed | softmax-temperature: A scale parameter controlling the sharpness of a softmax distribution. |  |
 | attention masking | अटेंशन मास्किंग | proposed | attention-masking: Restricting which positions can contribute to attention outputs. |  |
 | causal masking | कॉज़ल मास्किंग | proposed | causal-masking: Preventing a sequence position from using information from future positions. |  |
@@ -904,50 +904,50 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | transformer encoder | ट्रांसफ़ॉर्मर एन्कोडर | proposed | transformer-encoder: A transformer component that builds contextual representations of an input sequence. |  |
 | transformer decoder | ट्रांसफ़ॉर्मर डीकोडर | proposed | transformer-decoder: A transformer component that generates output using causal attention, often with cross-attention. |  |
 | autoregressive decoding | ऑटोरिग्रेसिव डीकोडिंग | proposed | autoregressive-decoding: Generating a sequence one element at a time using previously generated elements as context. |  |
-| text generation | पाठ जनरेशन | proposed | text-generation: Producing text with a model, optionally conditioned on a prompt or context. |  |
-| sequence generation | अनुक्रम जनरेशन | proposed | sequence-generation: Producing an ordered sequence of model outputs. |  |
-| large language model | बड़ा भाषा मॉडल (LLM) | verified_external | large-language-model: A language model with substantial capacity trained on broad text data. | review-hi-a6037cbbaf: page |
+| text generation | टेक्स्ट जनरेशन | proposed | text-generation: Producing text with a model, optionally conditioned on a prompt or context. |  |
+| sequence generation | सीक्वेंस जनरेशन | proposed | sequence-generation: Producing an ordered sequence of model outputs. |  |
+| large language model | लार्ज लैंग्वेज मॉडल (LLM) | verified_external | large-language-model: A language model with substantial capacity trained on broad text data. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | long-context | लंबा कॉन्टेक्स्ट | proposed | long-context: Describing a model or task involving unusually long input sequences. |  |
 | label smoothing | लेबल स्मूदिंग | proposed | label-smoothing: A training technique replacing hard target probabilities with softened values. |  |
 | expected calibration error | ECE (expected calibration error) | proposed | expected-calibration-error: A measure summarizing the discrepancy between predicted confidence and observed accuracy across bins. |  |
 | maximum margin | अधिकतम मार्जिन | proposed | maximum-margin: The largest achievable separation between decision boundary and relevant examples under specified constraints. |  |
-| training distribution | प्रशिक्षण डेटा का वितरण | proposed | training-distribution: The data distribution from which training examples are drawn. |  |
-| test distribution | परीक्षण डेटा का वितरण | proposed | test-distribution: The data distribution used to assess a model after training. |  |
-| data distribution | डेटा वितरण | proposed | data-distribution: The probability distribution describing observed or target data. |  |
-| model distribution | मॉडल वितरण | proposed | model-distribution: The probability distribution specified by a model. |  |
+| training distribution | ट्रेनिंग डिस्ट्रिब्यूशन | proposed | training-distribution: The data distribution from which training examples are drawn. |  |
+| test distribution | टेस्ट डिस्ट्रिब्यूशन | proposed | test-distribution: The data distribution used to assess a model after training. |  |
+| data distribution | डेटा डिस्ट्रिब्यूशन | proposed | data-distribution: The probability distribution describing observed or target data. |  |
+| model distribution | मॉडल डिस्ट्रिब्यूशन | proposed | model-distribution: The probability distribution specified by a model. |  |
 | conditional model | सशर्त मॉडल | proposed | conditional-model: A model that predicts or describes a distribution conditional on given inputs. |  |
-| conditional likelihood | सशर्त संभाविता | proposed | conditional-likelihood: The probability or density of an observed outcome conditional on inputs, viewed as a function of parameters. |  |
+| conditional likelihood | कंडीशनल लाइकलीहुड | proposed | conditional-likelihood: The probability or density of an observed outcome conditional on inputs, viewed as a function of parameters. |  |
 | joint probability | संयुक्त प्रायिकता | proposed | joint-probability: The probability assigned to a combination of events or values. |  |
 | marginal probability | सीमांत प्रायिकता | proposed | marginal-probability: A probability obtained after summing or integrating over other variables. |  |
 | conditional expectation | सशर्त प्रत्याशा | proposed | conditional-expectation: The expected value of a random variable given specified information. |  |
-| conditional variance | सशर्त प्रसरण | proposed | conditional-variance: The variance of a random variable given specified information. |  |
+| conditional variance | कंडीशनल वेरिएंस | proposed | conditional-variance: The variance of a random variable given specified information. |  |
 | total expectation | कुल प्रत्याशा | proposed | total-expectation: The expectation obtained by averaging conditional expectations. |  |
-| total variance | कुल प्रसरण | proposed | total-variance: A decomposition of variance into expected conditional variance and variance of conditional expectation. |  |
+| total variance | टोटल वेरिएंस | proposed | total-variance: A decomposition of variance into expected conditional variance and variance of conditional expectation. |  |
 | Bayes risk | बेज़ जोखिम | proposed | bayes-risk: The minimum expected loss attainable under a specified probability model and loss function. |  |
-| posterior probability | पश्च प्रायिकता | proposed | posterior-probability: The probability of an event or hypothesis after conditioning on observed data. |  |
-| prior probability | पूर्व प्रायिकता | proposed | prior-probability: The probability of an event or hypothesis before conditioning on the data under consideration. |  |
-| likelihood ratio | संभाविता अनुपात | proposed | likelihood-ratio: The ratio of likelihoods under two parameter values or hypotheses. |  |
+| posterior probability | पोस्टीरियर प्रायिकता | proposed | posterior-probability: The probability of an event or hypothesis after conditioning on observed data. |  |
+| prior probability | प्रायर प्रायिकता | proposed | prior-probability: The probability of an event or hypothesis before conditioning on the data under consideration. |  |
+| likelihood ratio | लाइकलीहुड अनुपात | proposed | likelihood-ratio: The ratio of likelihoods under two parameter values or hypotheses. |  |
 | conjugacy | संयुग्मिता | proposed | conjugacy: A relationship in which posterior distributions remain in the same family as the prior. |  |
-| predictive distribution | पूर्वानुमानी वितरण | proposed | predictive-distribution: A probability distribution over a future or unobserved outcome. |  |
-| predictive uncertainty | पूर्वानुमानी अनिश्चितता | proposed | predictive-uncertainty: Uncertainty in a model's prediction for an outcome. |  |
-| epistemic uncertainty | ज्ञानगत अनिश्चितता | proposed | epistemic-uncertainty: Uncertainty due to limited knowledge about a model or its parameters. |  |
-| aleatoric uncertainty | यादृच्छिक अनिश्चितता | proposed | aleatoric-uncertainty: Uncertainty associated with inherent randomness or variability in observations. |  |
-| uncertainty quantification | अनिश्चितता का परिमाणन | proposed | uncertainty-quantification: Estimating or characterizing uncertainty in quantities or predictions. |  |
-| posterior inference | पश्च इन्फ़रेंस | proposed | posterior-inference: The computation or approximation of a posterior distribution after observing data. |  |
-| likelihood model | संभाविता मॉडल | proposed | likelihood-model: A probability model for observations conditional on model parameters or latent variables. |  |
+| predictive distribution | प्रेडिक्टिव डिस्ट्रिब्यूशन | proposed | predictive-distribution: A probability distribution over a future or unobserved outcome. |  |
+| predictive uncertainty | प्रेडिक्टिव अनिश्चितता | proposed | predictive-uncertainty: Uncertainty in a model's prediction for an outcome. |  |
+| epistemic uncertainty | एपिस्टेमिक अनिश्चितता | proposed | epistemic-uncertainty: Uncertainty due to limited knowledge about a model or its parameters. |  |
+| aleatoric uncertainty | एलियटोरिक अनिश्चितता | proposed | aleatoric-uncertainty: Uncertainty associated with inherent randomness or variability in observations. |  |
+| uncertainty quantification | अनसर्टेंटी क्वांटिफ़िकेशन | proposed | uncertainty-quantification: Estimating or characterizing uncertainty in quantities or predictions. |  |
+| posterior inference | पोस्टीरियर इन्फ़रेंस | proposed | posterior-inference: The computation or approximation of a posterior distribution after observing data. |  |
+| likelihood model | लाइकलीहुड मॉडल | proposed | likelihood-model: A probability model for observations conditional on model parameters or latent variables. |  |
 | missing data | अनुपस्थित डेटा | proposed | missing-data: Values that are not observed for some variables or examples. |  |
 | missingness | अनुपस्थिति | proposed | missingness: The pattern or mechanism by which data values are absent. |  |
-| Boltzmann distribution | Boltzmann वितरण | proposed | boltzmann-distribution: A probability distribution assigning probabilities proportional to exponentiated negative energies. |  |
-| energy function | ऊर्जा फलन | proposed | energy-function: A scalar function assigning an energy to each state or data point. |  |
-| energy-based model | ऊर्जा आधारित मॉडल | proposed | energy-based-model: A probabilistic model that assigns unnormalized probability through an energy function. |  |
-| partition function | विभाजन फलन | proposed | partition-function: A normalizing constant obtained by summing or integrating unnormalized probabilities. |  |
+| Boltzmann distribution | Boltzmann डिस्ट्रिब्यूशन | proposed | boltzmann-distribution: A probability distribution assigning probabilities proportional to exponentiated negative energies. |  |
+| energy function | एनर्जी फ़ंक्शन | proposed | energy-function: A scalar function assigning an energy to each state or data point. |  |
+| energy-based model | एनर्जी-बेस्ड मॉडल (EBM) | proposed | energy-based-model: A probabilistic model that assigns unnormalized probability through an energy function. |  |
+| partition function | पार्टीशन फ़ंक्शन | proposed | partition-function: A normalizing constant obtained by summing or integrating unnormalized probabilities. |  |
 | normalizing constant | नॉर्मलाइज़ेशन नियतांक | proposed | normalizing-constant: A factor that makes a nonnegative function sum or integrate to one. |  |
 | unnormalized density | अनॉर्मलाइज़्ड घनत्व | proposed | unnormalized-density: A nonnegative function proportional to a probability density but not necessarily integrating to one. |  |
 | log density | लॉग घनत्व | proposed | log-density: The logarithm of a probability density. |  |
 | denoising score matching | डीनॉइज़िंग स्कोर मैचिंग | proposed | denoising-score-matching: Learning a score function from denoising objectives on noise-corrupted samples. |  |
 | contrastive divergence | कॉन्ट्रास्टिव डाइवर्जेंस | proposed | contrastive-divergence: An approximation to an energy-model learning gradient using short Markov chains. |  |
 | Langevin sampling | Langevin सैंपलिंग | proposed | langevin-sampling: Sampling using stochastic updates combining a score or energy gradient with noise. |  |
-| annealed Langevin dynamics | एनील्ड Langevin गतिकी | proposed | annealed-langevin-dynamics: Langevin sampling applied across a sequence of decreasing noise levels. |  |
+| annealed Langevin dynamics | एनील्ड Langevin डायनेमिक्स | proposed | annealed-langevin-dynamics: Langevin sampling applied across a sequence of decreasing noise levels. |  |
 | score network | स्कोर नेटवर्क | proposed | score-network: A neural network trained to estimate a score function. |  |
 | noise level | शोर स्तर | proposed | noise-level: A quantity specifying the magnitude of random corruption applied to data. |  |
 | signal-to-noise ratio | संकेत-शोर अनुपात | proposed | signal-to-noise-ratio: A ratio comparing signal strength with noise strength. |  |
@@ -957,13 +957,13 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reverse transition | रिवर्स संक्रमण | proposed | reverse-transition: A transition used to move from a noisier state toward a less noisy state. |  |
 | forward transition | फ़ॉरवर्ड संक्रमण | proposed | forward-transition: A transition that advances the forward noising process by one step. |  |
 | ancestral sampling | एंसेस्ट्रल सैंपलिंग | proposed | ancestral-sampling: Sampling sequentially from conditional distributions in a probabilistic model. |  |
-| DDPM | DDPM | proposed | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. |  |
-| DDIM | DDIM | proposed | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. |  |
-| variance schedule | प्रसरण शेड्यूल | proposed | variance-schedule: A sequence specifying the variance of noise across steps. |  |
+| DDPM | DDPM | invariant | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| DDIM | DDIM | invariant | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| variance schedule | वेरिएंस शेड्यूल | proposed | variance-schedule: A sequence specifying the variance of noise across steps. |  |
 | velocity prediction | वेग पूर्वानुमान | proposed | velocity-prediction: Estimating a velocity target describing movement along a generative path. |  |
 | score estimate | स्कोर आकलन | proposed | score-estimate: An estimate of the gradient of a log probability density. |  |
 | denoiser | डीनॉइज़र | proposed | denoiser: A model or function that estimates a clean signal from a noisy observation. |  |
-| denoising objective | डीनॉइज़िंग उद्देश्य | proposed | denoising-objective: A training objective that rewards recovery of clean data or related quantities from noisy inputs. |  |
+| denoising objective | डीनॉइज़िंग ऑब्जेक्टिव | proposed | denoising-objective: A training objective that rewards recovery of clean data or related quantities from noisy inputs. |  |
 | conditional denoising | सशर्त डीनॉइज़िंग | proposed | conditional-denoising: Denoising while using additional conditioning information. |  |
 | guidance scale | गाइडेंस स्केल | proposed | guidance-scale: A parameter controlling the strength of conditional guidance during generation. |  |
 | class conditioning | क्लास कंडीशनिंग | proposed | class-conditioning: Using a class label to guide a model's predictions or generation. |  |
@@ -977,109 +977,109 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sample diversity | नमूना विविधता | proposed | sample-diversity: The range of distinct outcomes represented by generated samples. |  |
 | Fréchet Inception Distance | FID (Fréchet Inception Distance) | proposed | frechet-inception-distance: A metric comparing feature distributions of generated and real images. |  |
 | maximum mean discrepancy | MMD (maximum mean discrepancy) | proposed | maximum-mean-discrepancy: A distribution discrepancy based on differences in mean feature embeddings in a reproducing kernel space. |  |
-| adversarial training | ऐडवर्सेरियल प्रशिक्षण | proposed | adversarial-training: Training a model against an adversary that selects difficult inputs or a competing objective. |  |
-| adversarial objective | ऐडवर्सेरियल उद्देश्य | proposed | adversarial-objective: An objective defined through competition between model components or opposing distributions. |  |
+| adversarial training | ऐडवर्सेरियल ट्रेनिंग | proposed | adversarial-training: Training a model against an adversary that selects difficult inputs or a competing objective. |  |
+| adversarial objective | ऐडवर्सेरियल ऑब्जेक्टिव | proposed | adversarial-objective: An objective defined through competition between model components or opposing distributions. |  |
 | minimax game | मिनिमैक्स खेल | proposed | minimax-game: An optimization problem in which one player minimizes while another maximizes an objective. |  |
-| Wasserstein GAN | Wasserstein GAN | proposed | wasserstein-gan: A generative adversarial framework using a critic related to Wasserstein distance. |  |
-| gradient penalty | ग्रेडिएंट दंड | proposed | gradient-penalty: A loss term penalizing selected properties of a model's gradient. |  |
+| Wasserstein GAN | Wasserstein GAN | invariant | wasserstein-gan: A generative adversarial framework using a critic related to Wasserstein distance. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| gradient penalty | ग्रेडिएंट पेनल्टी | proposed | gradient-penalty: A loss term penalizing selected properties of a model's gradient. |  |
 | spectral normalization | स्पेक्ट्रल नॉर्मलाइज़ेशन | proposed | spectral-normalization: A normalization method controlling a weight matrix's spectral norm. |  |
-| pixel-space | पिक्सेल समष्टि | proposed | pixel-space: The representation domain consisting of image pixel values. |  |
-| critical point | क्रांतिक बिंदु | proposed | critical-point: A point at which a derivative is zero or otherwise fails to define a regular direction. |  |
+| pixel-space | पिक्सेल स्पेस | proposed | pixel-space: The representation domain consisting of image pixel values. |  |
+| critical point | क्रिटिकल पॉइंट | proposed | critical-point: A point at which a derivative is zero or otherwise fails to define a regular direction. |  |
 | local maximum | स्थानीय अधिकतम | proposed | local-maximum: A point with objective value no smaller than nearby feasible points. |  |
 | global maximum | वैश्विक अधिकतम | proposed | global-maximum: A point with objective value no smaller than all feasible points. |  |
-| strict convexity | सख्त उत्तलता | proposed | strict-convexity: A form of convexity with a strict inequality between distinct points. |  |
+| strict convexity | स्ट्रिक्ट कॉन्वेक्सिटी | proposed | strict-convexity: A form of convexity with a strict inequality between distinct points. |  |
 | smoothness | स्मूदनेस | proposed | smoothness: A bound or regularity condition on how a function or its derivatives change. |  |
-| convex objective | उत्तल उद्देश्य | proposed | convex-objective: An optimization objective that is a convex function. |  |
-| constrained optimization | व्यवरोधयुक्त इष्टतमीकरण | proposed | constrained-optimization: Optimization subject to conditions on feasible solutions. |  |
+| convex objective | कॉन्वेक्स ऑब्जेक्टिव | proposed | convex-objective: An optimization objective that is a convex function. |  |
+| constrained optimization | कॉन्स्ट्रेंड ऑप्टिमाइज़ेशन | proposed | constrained-optimization: Optimization subject to conditions on feasible solutions. |  |
 | first-order optimality | प्रथम क्रम इष्टतमता | proposed | first-order-optimality: A condition characterizing a candidate optimum using first-order information. |  |
 | second-order optimality | द्वितीय क्रम इष्टतमता | proposed | second-order-optimality: A condition characterizing a candidate optimum using curvature information. |  |
 | sufficient condition | पर्याप्त शर्त | proposed | sufficient-condition: A condition that guarantees a stated result or property. |  |
 | primal problem | प्राइमल समस्या | proposed | primal-problem: The original optimization problem associated with a dual problem. |  |
-| dual variable | द्वैत चर | proposed | dual-variable: A variable associated with a constraint in a dual or Lagrangian formulation. |  |
-| dual function | द्वैत फलन | proposed | dual-function: A function obtained by optimizing a Lagrangian over primal variables. |  |
-| duality gap | द्वैतता अंतर | proposed | duality-gap: The difference between the primal and dual objective values or optima. |  |
-| strong duality | प्रबल द्वैतता | proposed | strong-duality: Equality of the optimal primal and dual objective values. |  |
-| weak duality | दुर्बल द्वैतता | proposed | weak-duality: A bound relating feasible primal and dual objective values. |  |
-| complementary slackness | पूरक शिथिलता | proposed | complementary-slackness: A condition connecting constraint slack with its associated dual multiplier. |  |
-| subgradient method | सबग्रेडिएंट विधि | proposed | subgradient-method: An optimization method that updates using subgradients. |  |
-| projection operator | प्रक्षेपण ऑपरेटर | proposed | projection-operator: An operator mapping a point to a closest point in a specified set under a chosen distance. |  |
-| projected gradient descent | प्रक्षेपित ग्रेडिएंट डिसेंट | proposed | projected-gradient-descent: Gradient descent with each iterate projected back into a feasible set. |  |
-| backtracking line search | बैकट्रैकिंग रेखा खोज | proposed | backtracking-line-search: A line search that repeatedly reduces a trial step until a condition is met. |  |
+| dual variable | डुअल वेरिएबल | proposed | dual-variable: A variable associated with a constraint in a dual or Lagrangian formulation. |  |
+| dual function | डुअल फ़ंक्शन | proposed | dual-function: A function obtained by optimizing a Lagrangian over primal variables. |  |
+| duality gap | डुअलिटी गैप | proposed | duality-gap: The difference between the primal and dual objective values or optima. |  |
+| strong duality | स्ट्रॉन्ग डुअलिटी | proposed | strong-duality: Equality of the optimal primal and dual objective values. |  |
+| weak duality | वीक डुअलिटी | proposed | weak-duality: A bound relating feasible primal and dual objective values. |  |
+| complementary slackness | कॉम्प्लीमेंटरी स्लैकनेस | proposed | complementary-slackness: A condition connecting constraint slack with its associated dual multiplier. |  |
+| subgradient method | सबग्रेडिएंट मेथड | proposed | subgradient-method: An optimization method that updates using subgradients. |  |
+| projection operator | प्रोजेक्शन ऑपरेटर | proposed | projection-operator: An operator mapping a point to a closest point in a specified set under a chosen distance. |  |
+| projected gradient descent | प्रोजेक्टेड ग्रेडिएंट डिसेंट | proposed | projected-gradient-descent: Gradient descent with each iterate projected back into a feasible set. |  |
+| backtracking line search | बैकट्रैकिंग लाइन सर्च | proposed | backtracking-line-search: A line search that repeatedly reduces a trial step until a condition is met. |  |
 | descent direction | डिसेंट दिशा | proposed | descent-direction: A direction along which an objective decreases for sufficiently small steps. |  |
 | descent lemma | डिसेंट लेम्मा | proposed | descent-lemma: A bound on a smooth function's change using its gradient and a quadratic term. |  |
 | Newton step | न्यूटन चरण | proposed | newton-step: An update computed from gradient and curvature information in Newton's method. |  |
-| conjugate gradient | संयुग्मी ग्रेडिएंट | proposed | conjugate-gradient: An iterative method for solving suitable linear systems or optimization problems using conjugate directions. |  |
-| curvature | वक्रता | proposed | curvature: A description of how the slope or gradient of a function changes. |  |
-| Hessian eigenvalue | हेसियन अभिलक्षणिक मान | proposed | hessian-eigenvalue: An eigenvalue of a Hessian matrix describing curvature along an associated direction. |  |
+| conjugate gradient | कंजुगेट ग्रेडिएंट | proposed | conjugate-gradient: An iterative method for solving suitable linear systems or optimization problems using conjugate directions. |  |
+| curvature | कर्वेचर | proposed | curvature: A description of how the slope or gradient of a function changes. |  |
+| Hessian eigenvalue | हेसियन आइगेनवैल्यू | proposed | hessian-eigenvalue: An eigenvalue of a Hessian matrix describing curvature along an associated direction. |  |
 | ill-conditioning | इल-कंडीशनिंग | proposed | ill-conditioning: A condition in which a problem or objective is sensitive to perturbations or has widely differing scales. |  |
 | preconditioning | प्रीकंडीशनिंग | proposed | preconditioning: Transforming an optimization or linear-system problem to improve its conditioning. |  |
 | second moment estimate | द्वितीय आघूर्ण आकलन | proposed | second-moment-estimate: An estimate of the expected squared value of a quantity. |  |
-| exponential averaging | चरघातांकी औसतीकरण | proposed | exponential-averaging: Averaging with weights that decrease exponentially for older observations. |  |
-| momentum buffer | संवेग बफ़र | proposed | momentum-buffer: A stored quantity accumulating past gradients or updates for momentum optimization. |  |
-| Nesterov momentum | Nesterov संवेग | proposed | nesterov-momentum: A momentum method that evaluates or adjusts a gradient using a look-ahead point. |  |
+| exponential averaging | एक्सपोनेंशियल एवरेजिंग | proposed | exponential-averaging: Averaging with weights that decrease exponentially for older observations. |  |
+| momentum buffer | मोमेंटम बफ़र | proposed | momentum-buffer: A stored quantity accumulating past gradients or updates for momentum optimization. |  |
+| Nesterov momentum | Nesterov मोमेंटम | proposed | nesterov-momentum: A momentum method that evaluates or adjusts a gradient using a look-ahead point. |  |
 | stochastic gradient | स्टोकेस्टिक ग्रेडिएंट | proposed | stochastic-gradient: A random estimate of an objective's gradient. |  |
 | minibatch gradient descent | मिनी-बैच ग्रेडिएंट डिसेंट | proposed | minibatch-gradient-descent: Gradient descent using a batch of examples to estimate each update. |  |
-| gradient variance | ग्रेडिएंट प्रसरण | proposed | gradient-variance: The variance of a stochastic gradient estimator. |  |
-| convergence guarantee | अभिसरण की गारंटी | proposed | convergence-guarantee: A mathematical result specifying conditions under which an algorithm approaches a target. |  |
-| optimization landscape | इष्टतमीकरण परिदृश्य | proposed | optimization-landscape: The objective viewed as a function of model parameters. |  |
+| gradient variance | ग्रेडिएंट वेरिएंस | proposed | gradient-variance: The variance of a stochastic gradient estimator. |  |
+| convergence guarantee | कन्वर्जेंस गारंटी | proposed | convergence-guarantee: A mathematical result specifying conditions under which an algorithm approaches a target. |  |
+| optimization landscape | ऑप्टिमाइज़ेशन लैंडस्केप | proposed | optimization-landscape: The objective viewed as a function of model parameters. |  |
 | gradient flow | ग्रेडिएंट फ़्लो | proposed | gradient-flow: A continuous-time dynamical system that moves along the negative gradient of an objective. |  |
-| implicit regularization | अंतर्निहित रेगुलराइज़ेशन | proposed | implicit-regularization: A preference for certain solutions arising from the learning algorithm rather than an explicit penalty. |  |
+| implicit regularization | इम्प्लिसिट रेगुलराइज़ेशन | proposed | implicit-regularization: A preference for certain solutions arising from the learning algorithm rather than an explicit penalty. |  |
 | Lipschitz gradient | Lipschitz ग्रेडिएंट | proposed | lipschitz-gradient: A gradient whose change is bounded by a constant times the change in its input. |  |
-| minibatch noise | मिनी-बैच शोर | proposed | minibatch-noise: Random variation in an update caused by using a finite minibatch. |  |
-| learning dynamics | लर्निंग की गतिकी | proposed | learning-dynamics: The evolution of a learning system's parameters or predictions over training. |  |
-| optimization trajectory | इष्टतमीकरण ट्रैजेक्टरी | proposed | optimization-trajectory: The sequence or path of parameter values generated by an optimization method. |  |
+| minibatch noise | मिनी-बैच नॉइज़ | proposed | minibatch-noise: Random variation in an update caused by using a finite minibatch. |  |
+| learning dynamics | लर्निंग डायनेमिक्स | proposed | learning-dynamics: The evolution of a learning system's parameters or predictions over training. |  |
+| optimization trajectory | ऑप्टिमाइज़ेशन ट्रैजेक्टरी | proposed | optimization-trajectory: The sequence or path of parameter values generated by an optimization method. |  |
 | objective value | उद्देश्य मान | proposed | objective-value: The numerical value of an optimization objective at a point. |  |
-| minimizer | न्यूनतमकारी बिंदु | proposed | minimizer: A point at which a function achieves a minimum over a specified domain. |  |
-| maximizer | अधिकतमकारी बिंदु | proposed | maximizer: A point at which a function achieves a maximum over a specified domain. |  |
+| minimizer | मिनिमाइज़र | proposed | minimizer: A point at which a function achieves a minimum over a specified domain. |  |
+| maximizer | मैक्सिमाइज़र | proposed | maximizer: A point at which a function achieves a maximum over a specified domain. |  |
 | risk minimization | जोखिम न्यूनीकरण | proposed | risk-minimization: Choosing a model or decision rule to minimize an expected or empirical loss. |  |
-| nonconvex optimization | अनुत्तल इष्टतमीकरण | proposed | nonconvex-optimization: Optimization involving a nonconvex objective or feasible region. |  |
-| shrinkage | संकुचन | proposed | shrinkage: Pulling estimates or parameters toward a reference value, often zero. |  |
+| nonconvex optimization | नॉन-कॉन्वेक्स ऑप्टिमाइज़ेशन | proposed | nonconvex-optimization: Optimization involving a nonconvex objective or feasible region. |  |
+| shrinkage | श्रिंकेज | proposed | shrinkage: Pulling estimates or parameters toward a reference value, often zero. |  |
 | outlier | आउटलायर | proposed | outlier: An observation that differs substantially from the bulk of the data under a relevant criterion. |  |
-| generalized linear model | सामान्यीकृत रैखिक मॉडल | proposed | generalized-linear-model: A model relating a linear predictor to an outcome distribution through a link function. |  |
-| exponential family | चरघातांकी कुल | proposed | exponential-family: A family of probability distributions with a common exponential-form representation. |  |
-| Fisher information matrix | Fisher सूचना आव्यूह | proposed | fisher-information-matrix: A matrix measuring information about a parameter vector in a probability model. |  |
+| generalized linear model | जनरलाइज़्ड लीनियर मॉडल (GLM) | proposed | generalized-linear-model: A model relating a linear predictor to an outcome distribution through a link function. |  |
+| exponential family | एक्सपोनेंशियल फ़ैमिली | proposed | exponential-family: A family of probability distributions with a common exponential-form representation. |  |
+| Fisher information matrix | Fisher इन्फ़ॉर्मेशन मैट्रिक्स | proposed | fisher-information-matrix: A matrix measuring information about a parameter vector in a probability model. |  |
 | asymptotic normality | अनंतस्पर्शी प्रसामान्यता | proposed | asymptotic-normality: Convergence of a suitably normalized estimator's distribution to a Gaussian distribution. |  |
 | identifiability | पहचानयोग्यता | proposed | identifiability: The property that distinct parameter values lead to distinguishable model distributions. |  |
-| posterior mode | पश्च वितरण का बहुलक | proposed | posterior-mode: A value at which a posterior probability or density is maximized. |  |
-| Bayesian linear regression | बेज़ियन रैखिक प्रतिगमन | proposed | bayesian-linear-regression: Linear regression that represents uncertainty about parameters with a posterior distribution. |  |
-| Gaussian prior | गाउसियन पूर्व वितरण | proposed | gaussian-prior: A prior probability distribution in the Gaussian family. |  |
-| Gaussian likelihood | गाउसियन संभाविता | proposed | gaussian-likelihood: A likelihood based on a Gaussian observation model. |  |
-| Gaussian posterior | गाउसियन पश्च वितरण | proposed | gaussian-posterior: A posterior probability distribution in the Gaussian family. |  |
-| hyperprior | हाइपरपूर्व वितरण | proposed | hyperprior: A prior distribution placed on a model's hyperparameters. |  |
-| Gaussian process regression | गाउसियन प्रक्रिया प्रतिगमन | proposed | gaussian-process-regression: Regression using a Gaussian process prior over functions. |  |
-| Gaussian process prior | गाउसियन प्रक्रिया का पूर्व वितरण | proposed | gaussian-process-prior: A prior distribution over functions specified by a mean function and covariance kernel. |  |
-| Gaussian process posterior | गाउसियन प्रक्रिया का पश्च वितरण | proposed | gaussian-process-posterior: A distribution over functions obtained by conditioning a Gaussian process prior on observations. |  |
-| mean function | माध्य फलन | proposed | mean-function: A function specifying the expected value of a random function at each input. |  |
+| posterior mode | पोस्टीरियर मोड | proposed | posterior-mode: A value at which a posterior probability or density is maximized. |  |
+| Bayesian linear regression | बेज़ियन लीनियर रिग्रेशन | proposed | bayesian-linear-regression: Linear regression that represents uncertainty about parameters with a posterior distribution. |  |
+| Gaussian prior | गाउसियन प्रायर | proposed | gaussian-prior: A prior probability distribution in the Gaussian family. |  |
+| Gaussian likelihood | गाउसियन लाइकलीहुड | proposed | gaussian-likelihood: A likelihood based on a Gaussian observation model. |  |
+| Gaussian posterior | गाउसियन पोस्टीरियर | proposed | gaussian-posterior: A posterior probability distribution in the Gaussian family. |  |
+| hyperprior | हाइपरप्रायर | proposed | hyperprior: A prior distribution placed on a model's hyperparameters. |  |
+| Gaussian process regression | गाउसियन प्रोसेस रिग्रेशन | proposed | gaussian-process-regression: Regression using a Gaussian process prior over functions. |  |
+| Gaussian process prior | गाउसियन प्रोसेस प्रायर | proposed | gaussian-process-prior: A prior distribution over functions specified by a mean function and covariance kernel. |  |
+| Gaussian process posterior | गाउसियन प्रोसेस पोस्टीरियर | proposed | gaussian-process-posterior: A distribution over functions obtained by conditioning a Gaussian process prior on observations. |  |
+| mean function | मीन फ़ंक्शन | proposed | mean-function: A function specifying the expected value of a random function at each input. |  |
 | length scale | लंबाई पैमाना | proposed | length-scale: A parameter controlling the distance over which a kernel or process varies substantially. |  |
 | observation noise | प्रेक्षण शोर | proposed | observation-noise: Random variation or measurement error in observed data. |  |
 | Gaussian observation noise | गाउसियन प्रेक्षण शोर | proposed | gaussian-observation-noise: Observation noise modeled using a Gaussian distribution. |  |
-| posterior predictive mean | पश्च पूर्वानुमान माध्य | proposed | posterior-predictive-mean: The expected value of a prediction under the posterior predictive distribution. |  |
-| predictive variance | पूर्वानुमानी प्रसरण | proposed | predictive-variance: The variance of a model's predictive distribution. |  |
-| kernel matrix | कर्नेल आव्यूह | proposed | kernel-matrix: A matrix of kernel evaluations between pairs of inputs. |  |
-| Cholesky decomposition | Cholesky अपघटन | proposed | cholesky-decomposition: A factorization of a positive definite matrix into a triangular matrix and its transpose. |  |
-| Cholesky factor | Cholesky गुणक | proposed | cholesky-factor: The triangular factor in a Cholesky decomposition. |  |
-| log marginal likelihood | लॉग सीमांत संभाविता | proposed | log-marginal-likelihood: The logarithm of the marginal likelihood of observed data. |  |
-| hyperparameter optimization | हाइपरपैरामीटर इष्टतमीकरण | proposed | hyperparameter-optimization: The process of choosing hyperparameter settings using performance evidence. |  |
-| search space | खोज समष्टि | proposed | search-space: The set of configurations or solutions considered by a search procedure. |  |
-| configuration space | कॉन्फ़िगरेशन समष्टि | proposed | configuration-space: The set of possible settings for configurable parameters. |  |
-| validation metric | वैलिडेशन मापदंड | proposed | validation-metric: A performance measure computed on validation data. |  |
-| acquisition function | एक्विज़िशन फलन | proposed | acquisition-function: A criterion for selecting the next candidate to evaluate in Bayesian optimization. |  |
+| posterior predictive mean | पोस्टीरियर प्रेडिक्टिव माध्य | proposed | posterior-predictive-mean: The expected value of a prediction under the posterior predictive distribution. |  |
+| predictive variance | प्रेडिक्टिव वेरिएंस | proposed | predictive-variance: The variance of a model's predictive distribution. |  |
+| kernel matrix | कर्नेल मैट्रिक्स | proposed | kernel-matrix: A matrix of kernel evaluations between pairs of inputs. |  |
+| Cholesky decomposition | Cholesky डीकंपोज़िशन | proposed | cholesky-decomposition: A factorization of a positive definite matrix into a triangular matrix and its transpose. |  |
+| Cholesky factor | Cholesky फ़ैक्टर | proposed | cholesky-factor: The triangular factor in a Cholesky decomposition. |  |
+| log marginal likelihood | लॉग मार्जिनल लाइकलीहुड | proposed | log-marginal-likelihood: The logarithm of the marginal likelihood of observed data. |  |
+| hyperparameter optimization | हाइपरपैरामीटर ऑप्टिमाइज़ेशन | proposed | hyperparameter-optimization: The process of choosing hyperparameter settings using performance evidence. |  |
+| search space | सर्च स्पेस | proposed | search-space: The set of configurations or solutions considered by a search procedure. |  |
+| configuration space | कॉन्फ़िगरेशन स्पेस | proposed | configuration-space: The set of possible settings for configurable parameters. |  |
+| validation metric | वैलिडेशन मेट्रिक | proposed | validation-metric: A performance measure computed on validation data. |  |
+| acquisition function | एक्विज़िशन फ़ंक्शन | proposed | acquisition-function: A criterion for selecting the next candidate to evaluate in Bayesian optimization. |  |
 | expected improvement | प्रत्याशित सुधार | proposed | expected-improvement: An acquisition criterion measuring expected improvement over the current best value. |  |
-| multi-fidelity optimization | मल्टी-फ़िडेलिटी इष्टतमीकरण | proposed | multi-fidelity-optimization: Optimization that uses evaluations at different costs and levels of accuracy. |  |
+| multi-fidelity optimization | मल्टी-फ़िडेलिटी ऑप्टिमाइज़ेशन | proposed | multi-fidelity-optimization: Optimization that uses evaluations at different costs and levels of accuracy. |  |
 | fidelity | फ़िडेलिटी | proposed | fidelity: The degree to which an approximation or evaluation represents a target process or result. |  |
-| successive halving | क्रमिक अर्धीकरण | proposed | successive-halving: A procedure that repeatedly allocates more resources to a shrinking set of candidates. |  |
-| Hyperband | Hyperband | proposed | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. |  |
+| successive halving | सक्सेसिव हाविंग | proposed | successive-halving: A procedure that repeatedly allocates more resources to a shrinking set of candidates. |  |
+| Hyperband | Hyperband | invariant | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | noisy objective | शोरयुक्त उद्देश्य | proposed | noisy-objective: An objective whose observed evaluations vary because of randomness or measurement noise. |  |
 | hyperparameter configuration | हाइपरपैरामीटर कॉन्फ़िगरेशन | proposed | hyperparameter-configuration: A particular selection of hyperparameter values. |  |
 | asynchronous scheduling | असिंक्रोनस शेड्यूलिंग | proposed | asynchronous-scheduling: Allocating work as resources become available without requiring all concurrent jobs to finish together. |  |
-| rating matrix | रेटिंग आव्यूह | proposed | rating-matrix: A matrix of user ratings for items. |  |
-| interaction matrix | परस्पर क्रिया आव्यूह | proposed | interaction-matrix: A matrix recording interactions between two sets of entities such as users and items. |  |
-| matrix completion | आव्यूह पूर्णन | proposed | matrix-completion: Inferring missing entries of a partially observed matrix. |  |
-| low-rank factorization | निम्न-रैंक गुणनखंडन | proposed | low-rank-factorization: Representing a matrix using factors with a lower-dimensional shared dimension. |  |
+| rating matrix | रेटिंग मैट्रिक्स | proposed | rating-matrix: A matrix of user ratings for items. |  |
+| interaction matrix | इंटरैक्शन मैट्रिक्स | proposed | interaction-matrix: A matrix recording interactions between two sets of entities such as users and items. |  |
+| matrix completion | मैट्रिक्स कम्प्लीशन | proposed | matrix-completion: Inferring missing entries of a partially observed matrix. |  |
+| low-rank factorization | लो-रैंक फ़ैक्टराइज़ेशन | proposed | low-rank-factorization: Representing a matrix using factors with a lower-dimensional shared dimension. |  |
 | ranking loss | रैंकिंग लॉस | proposed | ranking-loss: A loss measuring errors in the ordering of items. |  |
-| pairwise loss | युग्मवार लॉस | proposed | pairwise-loss: A loss defined on pairs of examples or items and their relative relationship. |  |
-| pointwise loss | बिंदुवार लॉस | proposed | pointwise-loss: A loss evaluated individually on examples or items. |  |
-| negative feedback | नकारात्मक प्रतिक्रिया | proposed | negative-feedback: An observation indicating dislike or lack of preference under a specified interpretation. |  |
+| pairwise loss | पेयरवाइज़ लॉस | proposed | pairwise-loss: A loss defined on pairs of examples or items and their relative relationship. |  |
+| pointwise loss | पॉइंटवाइज़ लॉस | proposed | pointwise-loss: A loss evaluated individually on examples or items. |  |
+| negative feedback | नेगेटिव फ़ीडबैक | proposed | negative-feedback: An observation indicating dislike or lack of preference under a specified interpretation. |  |
 | item ranking | आइटम रैंकिंग | proposed | item-ranking: Ordering items by predicted relevance or preference. |  |
 | retrieval | रिट्रीवल | proposed | retrieval: Selecting candidate items or documents for further ranking or presentation. |  |
 | user behavior | उपयोगकर्ता व्यवहार | proposed | user-behavior: Actions or interactions performed by a user in a system. |  |
@@ -1111,81 +1111,81 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | channel coding | चैनल कोडिंग | proposed | channel-coding: Encoding messages to support reliable communication through a channel. |  |
 | contrastive learning | कॉन्ट्रास्टिव लर्निंग | proposed | contrastive-learning: Learning representations by distinguishing related examples from alternatives. |  |
 | contrastive loss | कॉन्ट्रास्टिव लॉस | proposed | contrastive-loss: A loss encouraging specified examples to be similar or different in representation. |  |
-| InfoNCE | InfoNCE | proposed | infonce: A contrastive objective using one positive example and sampled alternatives. |  |
+| InfoNCE | InfoNCE | invariant | infonce: A contrastive objective using one positive example and sampled alternatives. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | negative pair | नेगेटिव युग्म | proposed | negative-pair: A pair of examples treated as dissimilar or unmatched in a contrastive objective. |  |
 | positive pair | पॉज़िटिव युग्म | proposed | positive-pair: A pair of examples treated as related or matched in a contrastive objective. |  |
 | natural parameter | प्राकृतिक पैरामीटर | proposed | natural-parameter: A parameter multiplying sufficient statistics in an exponential-family representation. |  |
 | free energy | मुक्त ऊर्जा | proposed | free-energy: A quantity combining energy and entropy or a related log-normalization objective. |  |
-| importance sampling | महत्त्व सैंपलिंग | proposed | importance-sampling: Estimating a target expectation using samples from another distribution with corrective weights. |  |
+| importance sampling | इम्पॉर्टेंस सैंपलिंग | proposed | importance-sampling: Estimating a target expectation using samples from another distribution with corrective weights. |  |
 | detailed balance | सूक्ष्म संतुलन | proposed | detailed-balance: A condition equating probability flow between each pair of states in opposite directions. |  |
 | mixing time | मिश्रण समय | proposed | mixing-time: A measure of how long a Markov chain takes to approach its stationary distribution. |  |
-| autocorrelation | स्वसहसंबंध | proposed | autocorrelation: Correlation of a random process or sequence with a shifted version of itself. |  |
-| Monte Carlo integration | मोंटे कार्लो समाकलन | proposed | monte-carlo-integration: Estimating an integral using random samples. |  |
-| random walk | यादृच्छिक भ्रमण | proposed | random-walk: A stochastic process formed by successive random increments or transitions. |  |
-| Itô process | इतो प्रक्रिया | proposed | ito-process: A stochastic process represented using drift and diffusion integrals with respect to Brownian motion. |  |
-| Itô integral | इतो समाकल | proposed | ito-integral: A stochastic integral defined for suitable adapted processes with respect to Brownian motion. |  |
+| autocorrelation | ऑटोकोरिलेशन | verified_external | autocorrelation: Correlation of a random process or sequence with a shifted version of itself. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| Monte Carlo integration | मोंटे कार्लो इंटीग्रेशन | proposed | monte-carlo-integration: Estimating an integral using random samples. |  |
+| random walk | रैंडम वॉक | verified_external | random-walk: A stochastic process formed by successive random increments or transitions. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| Itô process | इतो प्रोसेस | proposed | ito-process: A stochastic process represented using drift and diffusion integrals with respect to Brownian motion. |  |
+| Itô integral | इतो इंटीग्रल | proposed | ito-integral: A stochastic integral defined for suitable adapted processes with respect to Brownian motion. |  |
 | drift | बहाव | proposed | drift: The systematic component of motion in a stochastic or dynamical process. |  |
 | diffusion coefficient | डिफ़्यूज़न गुणांक | proposed | diffusion-coefficient: A coefficient controlling the random fluctuations in a stochastic differential equation. |  |
 | noise coefficient | शोर गुणांक | proposed | noise-coefficient: A coefficient controlling the magnitude of stochastic forcing. |  |
-| local truncation error | स्थानीय छंटाई त्रुटि | proposed | local-truncation-error: The error incurred in one numerical step when starting from an exact state. |  |
+| local truncation error | लोकल ट्रंकेशन त्रुटि | proposed | local-truncation-error: The error incurred in one numerical step when starting from an exact state. |  |
 | global error | वैश्विक त्रुटि | proposed | global-error: The accumulated difference between a numerical solution and the exact solution over an interval. |  |
-| adaptive step size | अनुकूली चरण आकार | proposed | adaptive-step-size: A step size adjusted during computation according to an error or performance criterion. |  |
+| adaptive step size | एडैप्टिव स्टेप साइज़ | proposed | adaptive-step-size: A step size adjusted during computation according to an error or performance criterion. |  |
 | stability region | स्थिरता क्षेत्र | proposed | stability-region: The set of step and problem parameters for which a numerical method remains stable. |  |
-| numerical solver | संख्यात्मक सॉल्वर | proposed | numerical-solver: An algorithm that approximates the solution of a mathematical problem. |  |
-| linear stability | रैखिक स्थिरता | proposed | linear-stability: The behavior of small perturbations determined by the linearization around a solution. |  |
-| continuous normalizing flow | सतत नॉर्मलाइज़िंग फ़्लो | proposed | continuous-normalizing-flow: A generative model using continuous-time invertible dynamics to transform a distribution. |  |
-| Jacobian determinant | जैकोबियन सारणिक | proposed | jacobian-determinant: The determinant of a transformation's Jacobian, describing local volume scaling. |  |
+| numerical solver | न्यूमेरिकल सॉल्वर | proposed | numerical-solver: An algorithm that approximates the solution of a mathematical problem. |  |
+| linear stability | लीनियर स्टेबिलिटी | proposed | linear-stability: The behavior of small perturbations determined by the linearization around a solution. |  |
+| continuous normalizing flow | कंटीन्यूअस नॉर्मलाइज़िंग फ़्लो | proposed | continuous-normalizing-flow: A generative model using continuous-time invertible dynamics to transform a distribution. |  |
+| Jacobian determinant | जैकोबियन डिटर्मिनेंट | proposed | jacobian-determinant: The determinant of a transformation's Jacobian, describing local volume scaling. |  |
 | continuity equation | सातत्य समीकरण | proposed | continuity-equation: An equation describing conservation of probability or mass as it flows through space. |  |
 | Kolmogorov forward equation | Kolmogorov फ़ॉरवर्ड समीकरण | proposed | kolmogorov-forward-equation: An equation describing the evolution of a stochastic process's probability distribution. |  |
 | multi-query attention | मल्टी-क्वेरी अटेंशन | proposed | multi-query-attention: An attention variant in which multiple query heads share a single key-value head. |  |
 | query head | क्वेरी हेड | proposed | query-head: An attention head that produces queries used to weight values. |  |
 | induction head | इंडक्शन हेड | proposed | induction-head: An attention head associated with continuing a repeated token pattern from earlier context. |  |
-| QK circuit | QK परिपथ | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
-| OV circuit | OV परिपथ | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
+| QK circuit | QK सर्किट | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
+| OV circuit | OV सर्किट | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
 | feedforward block | फ़ीडफ़ॉरवर्ड ब्लॉक | proposed | feedforward-block: A network component applying feedforward transformations within a larger model. |  |
-| RMSNorm | RMSNorm | proposed | rmsnorm: A normalization layer that rescales activations using their root mean square. |  |
-| ALiBi | ALiBi | proposed | alibi: A positional attention method using distance-dependent linear biases. |  |
-| sparse attention | विरल अटेंशन | proposed | sparse-attention: Attention in which only a subset of query-key pairs is computed or used. |  |
-| linear attention | रैखिक अटेंशन | proposed | linear-attention: An attention formulation designed to reduce scaling cost by changing the computation's factorization. |  |
+| RMSNorm | RMSNorm | invariant | rmsnorm: A normalization layer that rescales activations using their root mean square. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| ALiBi | ALiBi | invariant | alibi: A positional attention method using distance-dependent linear biases. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| sparse attention | स्पार्स अटेंशन | proposed | sparse-attention: Attention in which only a subset of query-key pairs is computed or used. |  |
+| linear attention | लीनियर अटेंशन | proposed | linear-attention: An attention formulation designed to reduce scaling cost by changing the computation's factorization. |  |
 | quadratic complexity | द्विघात जटिलता | proposed | quadratic-complexity: Cost that grows proportionally to the square of a problem-size measure. |  |
 | tokens per second | टोकन प्रति सेकंड | proposed | tokens-per-second: A throughput measure counting tokens processed or generated per unit time. |  |
-| head dimension | हेड की विमा | proposed | head-dimension: The dimension of the representation associated with an attention head. |  |
-| weight tying | वेट टाइइंग | proposed | weight-tying: Sharing parameters between two or more model components, such as input and output embeddings. |  |
-| embedding table | एंबेडिंग तालिका | proposed | embedding-table: A table mapping discrete items to learned vectors. |  |
-| output projection | आउटपुट प्रक्षेपण | proposed | output-projection: A learned transformation mapping internal representations to an output space. |  |
-| induction circuit | इंडक्शन परिपथ | proposed | induction-circuit: A mechanism associated with retrieving and continuing repeated patterns in a sequence. |  |
+| head dimension | हेड डाइमेंशन | proposed | head-dimension: The dimension of the representation associated with an attention head. |  |
+| weight tying | वेट टाइइंग | verified_external | weight-tying: Sharing parameters between two or more model components, such as input and output embeddings. | [author-ruling-hi-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| embedding table | एंबेडिंग टेबल | proposed | embedding-table: A table mapping discrete items to learned vectors. |  |
+| output projection | आउटपुट प्रोजेक्शन | proposed | output-projection: A learned transformation mapping internal representations to an output space. |  |
+| induction circuit | इंडक्शन सर्किट | proposed | induction-circuit: A mechanism associated with retrieving and continuing repeated patterns in a sequence. |  |
 | attention pattern | अटेंशन पैटर्न | proposed | attention-pattern: The distribution of attention weights across sequence positions. |  |
 | softmax normalization | सॉफ़्टमैक्स नॉर्मलाइज़ेशन | proposed | softmax-normalization: Transforming scores to nonnegative values that sum to one using softmax. |  |
 | top-k routing | टॉप-k राउटिंग | proposed | top-k-routing: Routing each input to the k experts with the highest selection scores. |  |
-| expert parallelism | विशेषज्ञ पैरेललिज़्म | proposed | expert-parallelism: Distributing expert components or their computation across devices. |  |
-| shared expert | साझा विशेषज्ञ | proposed | shared-expert: An expert component used across inputs or routes in a mixture-of-experts system. |  |
+| expert parallelism | एक्सपर्ट पैरेललिज़्म | proposed | expert-parallelism: Distributing expert components or their computation across devices. |  |
+| shared expert | शेयर्ड एक्सपर्ट | proposed | shared-expert: An expert component used across inputs or routes in a mixture-of-experts system. |  |
 | compute budget | कंप्यूट बजट | proposed | compute-budget: The computational resources allocated to a training or inference task. |  |
 | training compute | प्रशिक्षण कंप्यूट | proposed | training-compute: The amount of computation used to train a model. |  |
-| active parameters | सक्रिय पैरामीटर | proposed | active-parameters: The parameters used in a given forward computation for an input. |  |
+| active parameters | ऐक्टिव पैरामीटर | proposed | active-parameters: The parameters used in a given forward computation for an input. |  |
 | model width | मॉडल चौड़ाई | proposed | model-width: The size of a model's intermediate representation or number of units in a layer. |  |
 | training tokens | प्रशिक्षण टोकन | proposed | training-tokens: Tokens processed as part of model training. |  |
 | inference cost | इन्फ़रेंस लागत | proposed | inference-cost: The computational or resource cost of producing model predictions. |  |
 | kernel launch | कर्नेल लॉन्च | proposed | kernel-launch: Starting an operation or kernel for execution on a device. |  |
 | launch overhead | लॉन्च ओवरहेड | proposed | launch-overhead: Time or resources spent initiating a computational operation. |  |
-| half precision | अर्ध परिशुद्धता | proposed | half-precision: A floating-point format using fewer bits than single precision, commonly 16 bits. |  |
-| single precision | एकल परिशुद्धता | proposed | single-precision: A floating-point format commonly represented using 32 bits. |  |
-| double precision | द्विगुण परिशुद्धता | proposed | double-precision: A floating-point format commonly represented using 64 bits. |  |
+| half precision | हाफ़ प्रीसिज़न | proposed | half-precision: A floating-point format using fewer bits than single precision, commonly 16 bits. |  |
+| single precision | सिंगल प्रीसिज़न | proposed | single-precision: A floating-point format commonly represented using 32 bits. |  |
+| double precision | डबल प्रीसिज़न | proposed | double-precision: A floating-point format commonly represented using 64 bits. |  |
 | floating-point format | फ़्लोटिंग-पॉइंट फ़ॉर्मैट | proposed | floating-point-format: A representation specifying how floating-point values are encoded. |  |
 | loss scaling | लॉस स्केलिंग | proposed | loss-scaling: Scaling a loss during mixed-precision training to preserve small gradient values. |  |
 | activation memory | ऐक्टिवेशन मेमोरी | proposed | activation-memory: Memory occupied by intermediate activations during a computation. |  |
 | all-gather | ऑल-गैदर | proposed | all-gather: A collective operation that gathers contributions from all workers and distributes them to each. |  |
 | reduce-scatter | रिड्यूस-स्कैटर | proposed | reduce-scatter: A collective operation that reduces worker contributions and distributes result partitions. |  |
-| batching | बैच बनाना | proposed | batching: Grouping multiple examples or requests for joint processing. |  |
-| perceptual compression | पर्सेप्चुअल संपीड़न | proposed | perceptual-compression: Compression that preserves perceptually important information while discarding less visible detail. |  |
-| semantic compression | सिमेंटिक संपीड़न | proposed | semantic-compression: Compression that retains higher-level content while reducing lower-level detail. |  |
+| batching | बैचिंग | proposed | batching: Grouping multiple examples or requests for joint processing. |  |
+| perceptual compression | पर्सेप्चुअल कम्प्रेशन | proposed | perceptual-compression: Compression that preserves perceptually important information while discarding less visible detail. |  |
+| semantic compression | सिमेंटिक कम्प्रेशन | proposed | semantic-compression: Compression that retains higher-level content while reducing lower-level detail. |  |
 | Reflow | रीफ़्लो | proposed | reflow: A procedure that uses generated trajectories to construct straighter generative paths. |  |
-| consistency training | कंसिस्टेंसी प्रशिक्षण | proposed | consistency-training: Training a model to produce consistent outputs at related points along a trajectory. |  |
+| consistency training | कंसिस्टेंसी ट्रेनिंग | proposed | consistency-training: Training a model to produce consistent outputs at related points along a trajectory. |  |
 | reference velocity | संदर्भ वेग | proposed | reference-velocity: A target velocity used to train or compare a learned flow model. |  |
 | stop-gradient | स्टॉप-ग्रेडिएंट | proposed | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. |  |
-| prior term | पूर्व-वितरण पद | proposed | prior-term: The term of a diffusion likelihood bound comparing the forward chain endpoint with the prior. |  |
+| prior term | प्रायर पद | proposed | prior-term: The term of a diffusion likelihood bound comparing the forward chain endpoint with the prior. |  |
 | denoising term | डीनॉइज़िंग पद | proposed | denoising-term: A term of a diffusion likelihood bound comparing learned reverse steps with forward posteriors. |  |
 | reconstruction term | पुनर्निर्माण पद | proposed | reconstruction-term: A term of a diffusion likelihood bound measuring reconstruction of the data from a latent state. |  |
-| Mamba | Mamba | proposed | mamba: A sequence architecture using input-dependent selective state space dynamics. |  |
+| Mamba | Mamba | invariant | mamba: A sequence architecture using input-dependent selective state space dynamics. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | critic | क्रिटिक | proposed | critic-generative: A learned function that scores real and generated samples in an adversarial objective. |  |
 | model | मॉडल | proposed | model: A mathematical or computational representation used to describe data or make predictions. |  |
 | training | प्रशिक्षण | proposed | training: The process of fitting a model using data and a learning objective. |  |
@@ -1195,30 +1195,30 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | loss | लॉस | proposed | loss: The value of the loss function for a prediction, an example or a minibatch; the quantity training minimizes. |  |
 | score | स्कोर | proposed | score: A scalar that rates a candidate (a token, a key, an item, an output), as in an attention, ranking or evaluation score; not the score function of a density. |  |
 | batch | बैच | proposed | batch: A set of examples processed together in one forward/backward pass (the full dataset in batch gradient descent, or a minibatch). |  |
-| advantage | लाभ | proposed | advantage: In reinforcement learning, how much better an action is than the policy's average action in a state: A(s, a) = Q(s, a) - V(s). |  |
+| advantage | एडवांटेज | proposed | advantage: In reinforcement learning, how much better an action is than the policy's average action in a state: A(s, a) = Q(s, a) - V(s). |  |
 | cost | लागत | proposed | cost: The resources an operation consumes: time, memory, energy or money (computational cost). |  |
-| input |  | unresolved | input: The data or values fed into a model, layer or operation. |  |
-| output |  | unresolved | output: The values a model, layer or operation produces. |  |
-| parameter |  | unresolved | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. |  |
-| window |  | unresolved | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
-| patch |  | unresolved | patch: A small rectangular region of an input image or feature map. |  |
-| edge |  | unresolved | edge: A boundary in an image where intensity changes sharply. |  |
-| stack |  | unresolved | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
-| framework |  | unresolved | framework: A software library for building and training models, such as PyTorch or JAX. |  |
-| code |  | unresolved | program-code: Program text written in a programming language. |  |
-| dense layer |  | unresolved | dense-layer: A layer in which every output depends on every input through a learned weight. |  |
-| vertical |  | unresolved | vertical: Running from top to bottom, as a vertical edge or axis. |  |
-| notebook |  | unresolved | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
+| input | इनपुट | verified_external | input: The data or values fed into a model, layer or operation. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| output | आउटपुट | verified_external | output: The values a model, layer or operation produces. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| parameter | पैरामीटर | verified_external | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| window | विंडो | verified_external | window: A region of fixed shape that slides over an input, or the span of context a model sees. | [iitk-sathee-ai-hi-2026](https://sathee.iitk.ac.in/hi/sathee-railway-exams/rrb-exams/rrb-alp/study-materials/notes/04-general-awareness/science-technology/recent-scientific-advancements-ai-and-it-trends/) |
+| patch | पैच | verified_external | patch: A small rectangular region of an input image or feature map. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| edge | एज | verified_external | edge: A boundary in an image where intensity changes sharply. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| stack | स्टैक | verified_external | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| framework | फ़्रेमवर्क | verified_external | framework: A software library for building and training models, such as PyTorch or JAX. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| code | कोड | verified_external | program-code: Program text written in a programming language. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| dense layer | डेंस लेयर | verified_external | dense-layer: A layer in which every output depends on every input through a learned weight. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| vertical | वर्टिकल | verified_external | vertical: Running from top to bottom, as a vertical edge or axis. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| notebook | जुपिटर नोटबुक | verified_external | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
 | image | इमेज | verified_external | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. | author-ruling-hi-2026-11-27: hi/style.md §14 |
 | locality | लोकैलिटी | verified_external | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. | author-ruling-hi-2026-11-27: hi/style.md §14 |
-| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
-| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
-| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
-| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
-| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
-| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
-| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
-| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
-| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
-| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
-| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |
+| entry | अवयव | verified_external | element: A single value at an index of a matrix or tensor. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| edge map | एज मैप | verified_external | edge-map: An image whose values indicate the locations or strengths of detected edges. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| flatten | फ़्लैटन | verified_external | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| banded matrix | बैंडेड मैट्रिक्स | verified_external | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| built-in | बिल्ट-इन | verified_external | built-in: Provided by the language or framework as part of its standard implementation. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| deep learning | डीप लर्निंग | verified_external | deep-learning: Machine learning with multiple layers of learned representations. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| machine learning | मशीन लर्निंग | verified_external | machine-learning: The study of algorithms that improve at a task through experience. | [nptel-iitm-ml-hi-2025](https://nptel.ac.in/courses/106106247) |
+| array | एरे | verified_external | array: An indexed container of values arranged along one or more axes. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| optimizer | ऑप्टिमाइज़र | verified_external | optimizer: An algorithm that updates model parameters to optimize an objective. | [cdac-pgduasp-hi-2026](https://cdac.in/index.aspx?id=DAC&courseid=97) |
+| post-training | पोस्ट-ट्रेनिंग | verified_external | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
+| standard normal distribution | स्टैंडर्ड नॉर्मल डिस्ट्रिब्यूशन | verified_external | standard-normal-distribution: The normal distribution with mean zero and variance one. | [author-ruling-hi-2026-12-02](https://github.com/smolix/d2l-localization/blob/main/hi/style.md) |
