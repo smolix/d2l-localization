@@ -675,6 +675,13 @@ were verified in the pinned build on 2026-11-30.
 The 2026-11-30 review also checked the two letter names and the sound-based
 conjunction rule against the [RAE/ASALE entry for *y*](https://www.rae.es/dpd/y).
 
+On 2026-12-03, a full-book audit across all 235 in-scope files (35,933 blocks)
+verified compliance with §§1–14, corrected coordinated name pairs written with
+en dashes (*Kneser-Ney*, *Newton-Schulz*), pluralised acronyms (*FLOP*,
+*GFLOP*), a wrapped numeral that created a spurious ordered-list marker in
+`actor-critic.md`, and English em dashes in `es/strings.yml`, and recorded the
+remaining Spanish syntactic token reorders in `es/notes/`.
+
 ## 14. Conventions from the translated chapters
 
 - En instrucciones que remitan a un menú de la edición española, reproducir la etiqueta que ve quien lee, con sus mayúsculas y el énfasis del original.

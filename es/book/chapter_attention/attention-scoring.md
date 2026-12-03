@@ -163,7 +163,7 @@ Apilamos las $n$ consultas en $\mathbf{Q} \in \mathbb{R}^{n \times d}$, las $m$ 
 
 <!--en:c9b7dd2c-->
 En las entradas por lotes, el eje de lote ocupa la primera posición, seguido del eje de cabezas de atención si está presente. El producto de matrices por lotes `@` opera sobre los dos últimos ejes y aplica broadcasting automáticamente a los ejes iniciales. Para una cabeza de GPT-2 small ($n = m = 1{,}024$, $d = d_v =
-64$), la matriz de puntuaciones contiene $1{,}048{,}576$ números de punto flotante (4 MiB en fp32). Los dos productos requieren $4n^2 d \approx 0.27$ GFLOPs. Tanto la memoria para las puntuaciones como el número de operaciones crecen de forma cuadrática con $n$.
+64$), la matriz de puntuaciones contiene $1{,}048{,}576$ números de punto flotante (4 MiB en fp32). Los dos productos requieren $4n^2 d \approx 0.27$ GFLOP. Tanto la memoria para las puntuaciones como el número de operaciones crecen de forma cuadrática con $n$.
 
 <!--en:e41b5f81-->
 ### La clase DotProductAttention

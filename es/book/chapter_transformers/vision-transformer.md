@@ -337,7 +337,7 @@ Para medir cuánto depende el `ViT` entrenado de la disposición espacial 2D, se
 - **Interfaz multimodal unificada:** ViT representa los parches de la imagen como vectores de tokens estándar. Así, un LLM o un remuestreador Perceiver puede recibir esos tokens **sin ningún cambio en su arquitectura**.
 
 <!--en:be2dcdbe-->
-::: {.slide title="Repaso de conceptos: tamaño del parche, FLOPs e invariancia"}
+::: {.slide title="Repaso de conceptos: tamaño del parche, FLOP e invariancia"}
 
 <!--en:929b7671-->
 [Comprobación de lo aprendido]{.kicker}
@@ -355,7 +355,7 @@ Resolver estas tres preguntas cuantitativas:
 3. **Embeddings posicionales en cero:** Si durante la prueba se ejecuta `model.pos_embedding.zero_()` y se evalúa `shuffled_accuracy(model, data, perm)` con 5 permutaciones aleatorias distintas `perm`, ¿cuánto difieren entre sí los 5 valores de exactitud?
 
 <!--en:09b92175-->
-::: {.slide title="Repaso de conceptos: tamaño del parche, FLOPs e invariancia (respuestas)"}
+::: {.slide title="Repaso de conceptos: tamaño del parche, FLOP e invariancia (respuestas)"}
 
 <!--en:929b7671-2-->
 [Comprobación de lo aprendido]{.kicker}
