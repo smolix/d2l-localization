@@ -75,6 +75,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - conditional independence → 조건부 독립 — X perp Y | Z
 - conditional-mean blurring & perception–distortion trade-off → 조건부 평균 흐려짐 / 지각–왜곡 트레이드오프 — 다봉 조건부 회귀의 E[x|c] 평균화 현상과 이상적 샘플러의 2배 MSE(3 dB PSNR 손실) 법칙
 - configuration object & builder function → 설정 객체와 빌더 함수 — serializable @dataclass hyperparameters paired with a build(cfg) factory
+- conformal prediction & confidence sequence → 부합 예측과 신뢰 수열 — 교환 가능성 기반 분포 무관 예측 집합과 임의 정지 시점에서도 유효한 마팅게일 신뢰 구간 (36.12)
 - confusion matrix → 혼동 행렬 — q x q contingency table of true vs. predicted classes (TP/FP/FN/TN)
 - conservative field, taylor mode, & quasi-monte carlo → 보존장, 테일러 모드 및 준몬테카를로 — 비매끄러운 역전파 수렴 보장(Bolte & Pauwels, 2021), $\varepsilon^{k+1}=0$ 고계 자동 미분 및 저불일치 수열 적분 (34.8)
 - conservative Q-learning → 보수적 Q-러닝 (CQL) — Penalizing log-sum-exp action values while pulling up logged actions in offline RL (§15.7, §15.9).
@@ -181,6 +182,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - generalized advantage estimation → 일반화 어드밴티지 추정 — 15.1 Actor-Critic Methods; abbr: GAE
 - generative adversarial network (GAN) → 생성적 적대 신경망(GAN) — 생성자(generator) G와 판별자(discriminator) 또는 크리틱(critic) D의 2인 미니맥스 게임
 - Gershgorin disc → 게르시고린 원판 — 대각 원소를 중심으로 비대각 절댓값 합을 반지름으로 하여 고윳값을 가두는 복소평면 원판
+- ghost sample symmetrization, massart's lemma, & contraction lemma → 유령 표본 대칭화, 마사르 보조정리 및 축약 보조정리 — 독립 복사본 S'와 무작위 부호 교환으로 균등 수렴을 라데마허 복잡도로 환원하고 L-립시츠 손실로 연결하는 기법 (36.10)
 - global pooling & global average pooling → 전역 풀링과 전역 평균 풀링 — collapsing H x W feature maps to a single channel vector for interior shift invariance; abbr: GAP
 - goodput (training / serving systems) → 유효 처리량 — gloss (goodput) on first use; 굿풋 accepted
 - gradient (multivariate derivative vector/tensor) → 그레이디언트 — distinct from 1D slope 기울기; keep 경사 in 경사 하강법 and 정책 경사
@@ -232,6 +234,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - label smoothing, mixup, & cutmix → 레이블 스무딩, Mixup 및 CutMix — soft target distribution (1 - eps) + eps/K bounding optimal logit margins and convex/patchwise example-label blending
 - lagrange multiplier → 라그랑주 승수 — 등식 제약 최적점에서의 그레이디언트 정렬 조건 $\nabla f(\mathbf{x}^\star)=\mu\nabla g(\mathbf{x}^\star)$ (34.2)
 - Langevin dynamics → 랑주뱅 동역학 — 스코어 드리프트와 브라운 잡음을 결합한 MCMC 업데이트 (Ch. 17)
+- laplace smoothing & pseudo-count → 라플라스 스무딩과 가상 빈도 — Beta(1,1) 사후 평균 (n_{iy}+1)/(n_y+2)로 미관측 특성의 확률 0 거부권을 막는 기법 (36.11)
 - latent bottleneck & perceiver → 잠재 병목과 Perceiver — 11.4.4 M << N learned latent queries decoupling internal self-attention O(LM^2d) from input length N
 - latent diffusion → 잠재 확산 — 지각적 압축 오토인코더의 저차원 잠재 공간에서 확산·플로 매칭을 수행하는 생성 파이프라인 (Ch. 17)
 - latent diffusion model & diffusion transformer → 잠재 확산 모델, 확산 트랜스포머 및 영초기화 적응형 층 정규화 — 17.7; abbr: LDM, DiT, adaLN-Zero
@@ -280,6 +283,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - mode dropping / mode collapse → 모드 누락 / 모드 붕괴 — 다봉 데이터 분포의 일부 모드만 덮거나 소수 프로토타입으로 수축하는 현상
 - model flops utilization & hardware flops utilization → 모델 FLOPs 활용률과 하드웨어 FLOPs 활용률 — 13.8.4 & 13.9.1 achieved 6N FLOP/s divided by peak P (fair across remat) vs. hardware-executed FLOP/s including recomputation; abbr: MFU, HFU
 - module tree & registry → 모듈 트리와 레지스트리 — hierarchical module container table traversed recursively by optimizers, checkpoints, and device moves
+- moment generating function & chernoff method → 적률생성함수와 체르노프 기법 — e^{lambda X}에 마르코프 부등식을 적용해 독립 합을 곱으로 분해하는 지수 꼬리 상한 기법 (36.9); abbr: MGF
 - Moore–Penrose pseudoinverse → 무어–펜로즈 유사역행렬 — 양의 특잇값만 역수를 취한 $\mathbf{A}^+ = \mathbf{V}\boldsymbol{\Sigma}^+\mathbf{U}^\top$로 최소 노름 최소제곱 해를 제공
 - multi-armed bandit, regret, optimistic initialization, & count-based bonus → 다중 슬롯머신, 후회, 낙관적 초기화 및 빈도 기반 보너스 — 14.4 exploration–exploitation benchmark, cumulative shortfall, and sqrt(log t / N_t(a)) optimism
 - multi-head latent attention → 멀티헤드 잠재 어텐션 — 11.3.3.2 Low-Rank Key–Value Projections; abbr: MLA
@@ -443,6 +447,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - structural re-parameterization & batch-norm folding → 구조적 재매개변수화와 배치 정규화 폴딩 — RepVGG multi-branch training fused algebraically into a single 3x3 conv + bias for inference
 - structured preconditioner → 구조화 선조건자 — 35.5.5 Structured Preconditioners; abbr: K-FAC, Shampoo
 - structured state space sequence model & hippo → 구조화 상태 공간 시퀀스 모델과 HiPPO — 12.4.2; abbr: S4, S4D, HiPPO
+- sub-gaussian, variance proxy, & sub-exponential → 준가우스 변수, 분산 대리값 및 준지수 변수 — 가우시안 MGF 상한 sigma^2 대 국소 윈도 |lambda| <= 1/alpha 상한 (nu, alpha) (36.9)
 - subgradient → 부분 그레이디언트 — generalized gradient for nondifferentiable convex losses
 - subsampling (frequent words / statistics) → 서브샘플링 — 부분 표집; distinct from spatial 다운샘플링
 - surprisal → 자기 정보량 — -log p(x); gloss (surprisal, 놀람도) on first use
@@ -454,6 +459,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - temperature scaling → 온도 스케일링 — post-hoc calibration fitting scalar T > 0 on held-out cross-entropy
 - temporal-difference learning, sarsa, & q-learning → 시간차 학습, SARSA 및 Q-러닝 — 14.3 Temporal-Difference Learning; abbr: TD, SARSA
 - terminated vs. truncated & truncation bootstrap → 종료 대 절단 및 절단 부트스트래핑 — 14.1 & 14.9 MDP terminal transition vs. time-limit cutoff adding gamma^{T-t} V_hat(s_T)
+- thin shell & near-orthogonality → 얇은 껍질과 근사 직교성 — R^d 표준 가우시안 노름이 반지름 sqrt(d), 두께 O(1)에 집중되고 지수적으로 많은 무작위 방향이 거의 직교하는 현상 (36.9)
 - time to first token & time per output token → 첫 토큰 지연 시간과 출력 토큰당 소요 시간 — 39.7.1 Workloads and Latency Metrics; abbr: TTFT, TPOT
 - token / tokenization / vocabulary / tokenizer → 토큰 / 토큰화 / 어휘 사전 / 토크나이저 — 단어 집합 accepted for vocabulary
 - token collapse, token spread, & 1/sqrt(2l) residual scaling → 토큰 붕괴, 토큰 산포 및 1/sqrt(2L) 잔차 스케일링 — 11.1.2.2 exponential post-norm contraction vs. GPT-2 residual write scaling
