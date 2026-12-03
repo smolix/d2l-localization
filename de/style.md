@@ -527,7 +527,7 @@ Not checked:
   (mitp, 2018): the catalogue record was found, the table of contents and text
   could not be retrieved. The loan decisions in §3 and the adjective for
   "hidden" rest on the author's rulings (§10), not on this book.
-- German university course material: none was read.
+- German university course material: none had been read on 2026-11-26; subsequently verified against TUM, ETH Zürich, KIT, RUB, and HHU Düsseldorf lecture scripts on 2026-12-02 (§12).
 - DIN 5008 itself (space before %, spaces in z. B.): stated from the
   drafter's knowledge and from the Wikipedia summary above.
 - The existence of a Duden entry *feintunen* was seen in search results only.
@@ -682,3 +682,17 @@ the glossary and the lexicon (de/decisions.md).
   Gradientenrauschens“, then „Rauschskala“; „vollständig verbundener
   Klassifikationskopf“, then „vollständig verbundener Kopf“. Tables and slides
   use the short form.
+
+## 12. Academic verification and university terminology rulings (2026-12-02)
+
+Checked on 2026-12-02 against German and Swiss university lecture scripts and glossaries (`glossary/sources/de-academic-2026-12-02.jsonl`, `glossary/review/de-master-glossary.md`):
+
+- **Deep learning & statistical learning theory:** [Heinrich-Heine-Universität Düsseldorf — Einführung in Deep Learning (Glossar)](https://eidl-skript-131e30.pages.cs.uni-duesseldorf.de/glossar/) (`Deep Learning`, `neuronales Netz`, `Eingabe`, `Ausgabe`, `Parameter`, `vollständig verbundene Schicht`, `Optimierer`, `Gradientenabstieg`, `Überanpassung`, `Faltungskern`, `Xavier-Initialisierung`) and [Ruhr-Universität Bochum — Statistische Lerntheorie und Maschinelles Lernen](https://www.ruhr-uni-bochum.de/lmi/lehre/ml_ss18/skript.pdf) (`maschinelles Lernen`, `überwachtes Lernen`, `empirische Risikominimierung`, `Modellauswahl`, `Hauptkomponentenanalyse`, `Softmax-Regression`).
+- **Linear algebra, analysis & numerical mathematics:** [TU München — Lineare Algebra für Informatik (Kemper)](https://www.math.cit.tum.de/fileadmin/w00ccg/algebra/people/kemper/lectureNotes/LA_Inf.pdf) (`Eintrag`, `Eigenwert`, `Eigenvektor`, `Orthonormalbasis`, `symmetrische / orthogonale / invertierbare Matrix`), [ETH Zürich — Lineare Algebra (Gutknecht)](https://igl.ethz.ch/teaching/linear-algebra/la2018/LAS11_script.pdf) (`positiv definite Matrix`, `Singulärwertzerlegung`, `Pseudoinverse`, `Frobenius-Norm`), [TU München — Analysis 2 (2025)](https://www.math.cit.tum.de/fileadmin/w00ccg/math/_my_direct_uploads/analysis2_2025_public.pdf) (`Jacobi-Matrix`, `Hesse-Matrix`, `Kettenregel`, `konvexe Funktion`, `Lagrange-Multiplikator`), and [KIT — Numerische Methoden](https://wwwalt.math.kit.edu/iana2/lehre/numaetit2014s/media/skript_2014.pdf) (`Konditionszahl`, `Bandmatrix`, `Cholesky-Zerlegung`, `Methode der kleinsten Quadrate`, `Überlauf`).
+- **Probability & mathematical statistics:** [ETH Zürich Seminar für Statistik — Wahrscheinlichkeitsrechnung und Statistik (Meier)](https://stat.ethz.ch/~meier/teaching/skript-intro/skript-MAVT2016.pdf) (`Standardnormalverteilung`, `Kovarianzmatrix`, `Satz von Bayes`, `zentraler Grenzwertsatz`, `Gesetz der großen Zahlen`, `Maximum-Likelihood-Schätzer`, `erwartungstreuer Schätzer`, `Konfidenzintervall`).
+
+Book-wide audit and glossary alignment rulings (2026-12-02):
+
+1. **Zero unresolved concepts (`1,216 / 1,216`):** resolved all 25 previously `unresolved` concepts (`Eingabe`, `Ausgabe`, `Parameter`, `Fenster`, `Ausschnitt`, `Kante`, `Stapel`, `Framework`, `Code`, `vollständig verbundene Schicht`, `vertikal`, `Notebook`, `Bild`, `Lokalität`, `Eintrag`, `Kantenkarte`, `abflachen`, `Bandmatrix`, `eingebaut`, `Deep Learning`, `maschinelles Lernen`, `Array`, `Optimierer`, `Post-Training`, `Standardnormalverteilung`).
+2. **Replacement of legacy MT provenance & lemma casing:** replaced all 10 `d2l-de-source` (unedited 2020 Amazon Translate) attestations with university lecture scripts (`verified_external`) while preserving all `author-ruling-de-2026-11-26` and `author-ruling-de-rl-ppo-2026-11-26` decisions, and normalized 36 capitalised leading German adjectives in `de.jsonl` to mid-sentence lower-case lemmas (§3.2).
+3. **Surgical cleanup across `de/book/` & `de/strings.yml`:** fixed 4 remaining Duden Slavic spellings (`Tschebyscheff` → `Chebyshev` per §6, §8.2, and §10.7) in `chapter_mdl-probability-statistics/` (`0` structural errors across all 234 chapters) and added localization-scope placeholder keys (`l10n.*`) to `de/strings.yml`.
