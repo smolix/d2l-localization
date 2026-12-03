@@ -1,0 +1,36 @@
+# Notes on chapter_attention/positional-information.md#u01 (gemini gemini-4-neon (default), 2026-12-03 03:50 UTC)
+
+bbac62b1: Korean SOV word order reorders inline tokens.
+1e186a78: Korean SOV word order reorders inline tokens.
+8953f510: Korean SOV word order reorders inline tokens.
+7382974a: Korean SOV word order reorders inline tokens.
+66cb9e89: Korean SOV word order reorders inline tokens.
+d9fb6f03: Korean SOV word order reorders inline tokens.
+cff8dc2e: Korean SOV word order reorders inline tokens.
+5fdb4a90: Korean SOV word order reorders inline tokens.
+20be502d: Korean SOV word order reorders inline tokens.
+e425cbf7: Korean SOV word order reorders inline tokens.
+a32739ea: Korean SOV word order reorders inline tokens.
+bc8f79b0: Korean SOV word order reorders inline tokens.
+9876812d: Korean SOV word order reorders inline tokens.
+16186e4c: Korean SOV word order reorders inline tokens.
+5b60b768: Korean SOV word order reorders inline tokens.
+07d2de36: Korean SOV word order reorders inline tokens.
+a76addc7: Korean SOV word order reorders inline tokens.
+0920a24c: Korean SOV word order reorders inline tokens.
+e5f0f791: Korean SOV word order reorders inline tokens.
+5edffb21: Korean SOV word order reorders inline tokens.
+07b02b83: Korean SOV word order reorders inline tokens.
+03977158: Korean SOV word order reorders inline tokens.
+a2f437e0: Korean SOV word order reorders inline tokens.
+6642e74d: Korean SOV word order reorders inline tokens.
+02e9aeb1: Korean SOV word order reorders inline tokens.
+4e1116ab: Korean SOV word order reorders inline tokens.
+0f2a51f8: Korean SOV word order reorders inline tokens.
+6ba9a296: Korean SOV word order reorders inline tokens.
+2fe4c0bc: Korean SOV word order reorders inline tokens.
+92dc3930: Korean SOV word order reorders inline tokens.
+5704506c: Korean SOV word order reorders inline tokens.
+b47fd322: Korean SOV word order reorders inline tokens.
+463de279: Korean SOV word order reorders inline tokens.
+464c366f: Korean SOV word order reorders inline tokens.

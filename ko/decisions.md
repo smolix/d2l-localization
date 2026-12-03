@@ -56,6 +56,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - continuous batching & chunked prefill → 연속 배칭과 청크 프리필 — 30.2 Continuous Batching and Chunked Prefill; 39.7 Model Serving
 - contrast detector (MLP hidden weights) → 대비 패턴 / 대비 검출기 — adjacent excitatory/inhibitory regions in W^{(1)} replacing whole-garment templates
 - convolutional encoder & dense classification head → 합성곱 인코더와 밀집 분류 헤드 — LeNet two-stage spatial feature extractor and flattened MLP classifier
+- copy-both task & single-head mixture bottleneck → 동시 복사 과제와 단일 헤드 혼합 병목 — 10.3.1 single attention distribution blurring two target values vs. multi-head subspace routing
 - covariate shift, label shift, & concept shift → 공변량 이동, 레이블 이동 및 개념 이동 — shifts in p(x) alone, p(y) alone, or conditional p(y | x)
 - credit assignment (reinforcement learning) → 신뢰 할당 — 신용 할당 accepted
 - critic (actor-critic RL) → 크리틱 — 액터–크리틱 (Actor–Critic) 가치 신경망
@@ -105,6 +106,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - f-divergence & pinsker's inequality → $f$-발산과 Pinsker 부등식 — 37.3 f-Divergences
 - false sharing (CPU cache line) → 거짓 공유 — 의사 공유 accepted
 - fan-in, fan-out, Xavier initialization, & He initialization → 팬인, 팬아웃, Xavier 초기화 및 He 초기화 — n_in, n_out, Glorot 2/(n_in + n_out) vs. Kaiming 2/n_in variance scaling
+- fast vs. slow rope frequency pairs, position interpolation, ntk-aware scaling, & yarn → 고주파/저주파 RoPE 쌍, 위치 보간, NTK 인식 스케일링 및 YaRN — 10.4.2.2 Length Extrapolation; abbr: PI, YaRN
 - feature → 특성 — 입력 특성, 특성 벡터, 특성 공학 (특징 accepted in CV)
 - feature map (CNN spatial tensor) → 특성 맵 — gloss (feature map, 특징 맵) once in §6.2; reserve 특성 사상 for RKHS kernel map phi(x)
 - fine-tuning → 미세 조정 — 파인튜닝 accepted
@@ -172,6 +174,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - low-rank adaptation → 저랭크 적응 — Ch. 24 Fine-Tuning; abbr: LoRA, QLoRA
 - marginalization & marginal distribution → 주변화와 주변 분포 — summing out variables from a joint distribution
 - markov decision process → 마르코프 결정 과정 — 14.1 Markov Decision Processes; abbr: MDP, POMDP
+- masked softmax, causal / padding / packed-sequence masks, & finfo(dtype).min → 마스킹된 소프트맥스, 인과/패딩/패킹 시퀀스 마스크 및 finfo(dtype).min — 10.2.2 Masked Softmax under bf16/fp16 finite floor
 - matrix-state recurrence & gated linear attention → 행렬 상태 순환과 게이트형 선형 어텐션 — 12.6; abbr: GLA, RetNet
 - maximal update parametrization → 최대 업데이트 매개변수화 — 9.9.2 Maximal Update Parametrization (μP); abbr: μP, muP
 - maximum pooling & average pooling → 최대 풀링과 평균 풀링 — parameter-free sliding-window max (padded with -inf) vs. mean reduction
@@ -188,10 +191,12 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - multilayer perceptron & exclusive-OR → 다층 퍼셉트론과 배타적 논리합 — stacked affine + nonlinear hidden layers overcoming linear monotonicity/XOR limits; abbr: MLP, XOR
 - multiply-adds (MACs) & activation memory → 곱셈-덧셈(MACs)과 활성화 메모리 — h_o w_o c_o c_i k_h k_w arithmetic cost vs. h_o w_o c_o forward cache dominated by early high-res layers
 - muon → Muon — 9.6 Muon optimizer; keep Latin script
+- nadaraya–watson kernel regression, bandwidth, & effective number of keys → Nadaraya–Watson 커널 회귀, 대역폭 및 유효 키 개수 — 10.1.3 Kernel Regression and Attention Pooling; n_eff = 1 / sum alpha_i^2
 - negative sampling → 네거티브 샘플링 — never 음수 샘플링 (AWS-MT bug)
 - network in network & inception block → 네트워크 인 네트워크(NiN)와 Inception 블록 — per-pixel 1x1 MLP mixing and multi-branch parallel spatial scales with 1x1 bottlenecks
 - newton–schulz iteration → Newton–Schulz 반복 — 9.6.2 Orthogonalization by Newton–Schulz
 - noise ball → 잡음 공 — terminal fluctuation region of constant-step minibatch SGD around w_hat
+- nonnegative feature map & fast weight programmer → 비음수 특성 사상과 빠른 가중치 프로그래머 — 10.6.2 Linear Attention kernel map phi(k) (distinct from CNN 특성 맵) and associative state S_i, z_i
 - norm → 노름 — KMS standard (유클리드 노름, 프로베니우스 노름, 스펙트럼 노름); never 놈 or 규범
 - normal distribution → 정규 분포 — never 표준 분포 (ko.d2l.ai §2.8 bug; 표준 정규 분포 = N(0, 1))
 - normal equations → 정규 방정식 — X^T X w = X^T y least-squares optimality system
@@ -203,6 +208,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - offline rl & conservative q-learning → 오프라인 강화 학습과 보수적 Q-러닝 — 15.7; abbr: CQL
 - on-policy → 활성 정책 — gloss (on-policy) on first use (온폴리시 / 동일 정책 accepted)
 - one-hot encoding → 원-핫 인코딩 — binary indicator vector e_y in {0,1}^q for categorical classes
+- online softmax, log-normalizer, arithmetic intensity, & sram tiling → 온라인 소프트맥스, 로그 정규화 항, 산술 강도 및 SRAM 타일링 — 10.5 Attention at Scale running (m, ell, u) recursion avoiding n x n HBM materialization
 - optimal transport & p-wasserstein distance → 최적 수송과 $p$-Wasserstein 거리 — 37.4 Test Functions and Transport; abbr: OT
 - order (tensor axes) vs. dimensionality (vector length) → 차수 vs. 차원 — ndim is tensor 차수; len(x) is vector 차원; matrix rank is 랭크
 - orthogonal projection & column space → 정사영과 열공간 — projection of y onto col(X)
@@ -215,6 +221,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - patchify stem → 패치화 스템 — non-overlapping k x k stride-k convolution partitioning an image into patch tokens
 - patience & grokking → 인내심과 그로킹 — consecutive non-improving epochs before early stopping vs. delayed sudden generalization under weight decay
 - performative prediction & feedback loop → 수행적 예측과 피드백 루프 — deployment predictions reshaping future data distributions
+- permutation equivariance vs. permutation invariance → 순열 등변성 대 순열 불변성 — 10.4 content-only multi-head attention equivariant to input permutations and invariant to key-value permutations
 - perplexity → 혼란도 — gloss (perplexity, 퍼플렉시티) on first use; never 당혹감
 - pixel-shuffling control experiment → 픽셀 셔플링 통제 실험 — applying one fixed random permutation across all 784 pixels to isolate 2D spatial inductive bias
 - pointwise convolution & inverted bottleneck → 점별 합성곱과 역병목 — 1x1 cross-channel mixer and MobileNetV2/ConvNeXt thin-to-wide-to-thin residual block without final ReLU; abbr: MBConv
@@ -251,6 +258,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - reliability diagram & expected calibration error → 신뢰도 다이어그램과 기대 보정 오차 — binned accuracy-vs-confidence plot and weighted calibration gap; abbr: ECE
 - residual branch output-projection scaling → 잔차 분기 출력 투영 스케일링 — g = 1/sqrt(N) (GPT-2) or g = 0 zero output projection (Fixup) bounding (1 + g^2)^N variance growth
 - residual stream → 잔차 스트림 — 10.7.1 Circuits and the Residual Stream
+- residual stream, qk circuit, ov circuit, & q-/k-/v-composition → 잔차 스트림, QK 회로, OV 회로 및 Q-/K-/V-합성 — 10.7.1–10.7.2 bilinear routing W_QK vs. value-to-residual map W_OV and cross-layer head composition
 - retrieval-augmented generation → 검색 증강 생성 — Ch. 19 & Ch. 27; abbr: RAG
 - return (reinforcement learning) → 수익 — 할인 누적 수익, 몬테카를로 수익; distinct from Python 반환값
 - reverse topological order & Hadamard product → 역위상 순서와 아다마르 곱 — DAG traversal order in backpropagation and elementwise gating G odot phi'(Z)
@@ -264,14 +272,19 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - runge–kutta solvers, neural ode, & continuous adjoint method → 룽게–쿠타 솔버, 신경망 상미분방정식 및 연속 수반 기법 — 38.2–38.3; abbr: RK4, ODE
 - safetensors & zero-copy memory mapping → safetensors와 제로카피 메모리 매핑 — code-free 8-byte header-length + JSON + raw-bytes weight format preventing pickle RCE; abbr: mmap
 - scale invariance & running statistics (BatchNorm) → 스케일 불변성과 이동 통계량 — radial weight-norm invariance BN(a w^T h) = BN(w^T h) and inference-mode exponential moving averages
+- scaled dot-product attention vs. additive attention & softmax saturation → 스케일링된 내적 어텐션 대 가산 어텐션 및 소프트맥스 포화 — 10.2.1 Scaling by 1/sqrt(d) to preserve unit score variance vs. MLP scoring
 - score function (diffusion density gradient) → 스코어 함수 — nabla_x log p(x); 디노이징 스코어 매칭
 - selective state space model → 선택적 상태 공간 모델 — 12.5 Selective State Space Models; abbr: Mamba
 - sharding (distributed training state) → 샤딩 — ZeRO / FSDP; distinct from tensor 슬라이싱 (slicing)
 - shatter & uniform convergence → 산산조각 내다와 균등 수렴 — realizing all 2^m labelings on m points and bounding sup_{f in F} |eps_D(f) - eps(f)|
 - shift operator & Toeplitz matrix → 이동 연산자와 퇴플리츠 행렬 — [T_v X]_{i,j} = [X]_{i-v_1, j-v_2} and constant-along-diagonals equivariant weight matrix
 - shrinkage & soft-thresholding → 수축과 소프트 임곗값 처리 — ridge directional shrinkage factor vs. l_1 proximal operator
+- sinusoidal position encoding, rotary position embedding, & nope → 사인파 위치 인코딩, 회전 위치 임베딩 및 위치 인코딩 생략(NoPE) — 10.4 Positional Information; abbr: RoPE, NoPE
+- skip-trigram, previous-token head, & induction head → 건너뛰기 트라이그램, 이전 토큰 헤드 및 귀납 헤드 — 10.7.2–10.7.3 two-layer K-composition circuit implementing [A][B]...[A] -> [B] pattern completion
+- sliding-window attention, band mask, & interleaved global layers → 슬라이딩 윈도 어텐션, 대역 마스크 및 교차 배치 전역 층 — 10.6.1 O(nw) local band attention interleaved with periodic full-attention layers
 - slope (1D line derivative) → 기울기 — distinct from multivariate gradient 그레이디언트
 - soft actor–critic & maximum-entropy rl → 소프트 액터-크리틱과 최대 엔트로피 강화 학습 — 15.5; abbr: SAC
+- soft lookup vs. hard lookup & convex hull → 소프트 조회 대 하드 조회 및 볼록 껍질 — Ch. 10 differentiable simplex-weighted value combination vs. discrete argmax lookup
 - softmax regression → 소프트맥스 회귀 — multinomial logistic regression with affine logits and softmax output
 - spectral normalization → 스펙트럼 정규화 — 16.7 Adversarial Losses Beyond GANs
 - spectral steepest descent → 스펙트럼 노름 최대 경사 하강 — 9.6.1.2 Matrices and the Spectral Norm
@@ -315,6 +328,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - weight tying & parameter freezing → 가중치 공유와 매개변수 동결 — aliasing one parameter tensor across call sites vs. disabling gradient updates on a pretrained backbone
 - wgan-gp & r1/r2 gradient penalties → 그레이디언트 페널티 WGAN과 영중심 그레이디언트 페널티 — 16.7; abbr: WGAN-GP, R1, R2
 - window → 윈도 — NIKL standard loanword (슬라이딩 윈도, 컨텍스트 윈도, 풀링 윈도); 윈도우 accepted
+- zero ablation, mean ablation, & hierarchy of mechanistic evidence → 영 절제, 평균 절제 및 기전적 증거의 위계 — 10.7.3 causal head knockout interventions vs. attention-weight inspection
 - zero-1/2/3 & fully sharded data parallel → 무중복 옵티마이저(ZeRO)와 완전 샤딩 데이터 병렬화(FSDP) — 13.7.1; abbr: ZeRO, FSDP, DDP
 - zero-order hold discretization → 영차 유지 이산화 — 12.4.1.2 Discretization; abbr: ZOH
 <!-- l10n:lexicon-end -->
