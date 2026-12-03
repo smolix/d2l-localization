@@ -127,7 +127,7 @@
 <!--en:8defd137-->
 ### 並列化インターフェースと単一マシンを超える拡張
 
-<!--en:31051db4-->
+<!--en:186506b2 was=31051db4 from=en-2026.11.27-->
 PyTorch は各並列化戦略をデバイスメッシュ上の組み合わせ可能な API（`DistributedDataParallel`、`fully_shard`、`torch.distributed.tensor.parallel`、`torch.distributed.pipelining`）として公開しているのに対し、JAX は GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021` でコンパイルされる名前付きメッシュ上の配列配置によってそれらすべてを宣言的に表現する。マルチノードのテンソル並列・パイプライン並列・エキスパート並列 :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`（:numref:`chap_lm_parallelism`）、fp8 訓練 :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`（:numref:`sec_lm_low_precision`）、連続バッチングと PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023`（:numref:`chap_lm_serving`）、および重みの量子化（:numref:`chap_lm_compression`）については、「言語モデル」パートで詳しく扱う。
 
 <!--en:191246a0-->

@@ -28,7 +28,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">基礎</a></h3>
 
-<!--en:59b0282a-->
+<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
       <p class="range">第 1〜8 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
 
 <!--en:be1684eb-->
@@ -43,7 +43,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">発展</a></h3>
 
-<!--en:6a65b2ac-->
+<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
       <p class="range">第 9〜17 章 &middot; PyTorch、JAX</p>
 
 <!--en:4c83f596-->
@@ -58,7 +58,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">言語モデル</a> <span class="status">準備中</span></h3>
 
-<!--en:b3762f0f-->
+<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
       <p class="range">第 18〜31 章 &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
@@ -73,7 +73,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">深層学習のための数学</a></h3>
 
-<!--en:ff87c6d8-->
+<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
       <p class="range">第 33〜38 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
 
 <!--en:8bfbb669-->
@@ -85,7 +85,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">オンラインで読む</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">PDF をダウンロード</a></p>
 
-<!--en:1f760e42-->
+<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
   <p class="d2l-also">ほかにも移行中のパートが 2 つある。<a href="chapter_image-models/index.html">画像モデル</a>（第 32 章、初版のコンピュータビジョンの章を引き継いだもの）は、全面的な書き直しと拡充を予定している。一方、<a href="chapter_attic/index.html">アーカイブ</a>（第 40〜44 章：ガウス過程、ハイパーパラメータ最適化、推薦システム）には、第 2 版向けにまだ更新されていない初版の章が保存されている。</p>
 
 <!--en:0a2e274a-->
