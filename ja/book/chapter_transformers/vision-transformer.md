@@ -108,7 +108,7 @@ $6 \times 6$ のパッチ配置をかき混ぜると、検証正解率は約 0.8
    :exlabel:`ex_vision-transformer-position-information`
 
 <!--en:dd9df7c7-->
-4. **2 次元グリッド発見に関する統計的置換検定。**$\Delta$ を、隣接パッチ（グリッド距離 1）とグリッド距離 $\ge 4$ のパッチとの間での `grid_similarity` の差（訓練済みの `model.pos_embedding` に対する値）とする。$\Delta$ の帰無分布を、`pos_embedding` の 36 行に対する 1,000 通りのランダムな順列にわたって計算し、経験 $p$ 値を報告せよ。学習された位置埋め込みの微弱なグリッド構造は、偶然と区別できるか。
+4. **2 次元グリッド発見に関する統計的並べ替え検定。**$\Delta$ を、隣接パッチ（グリッド距離 1）とグリッド距離 $\ge 4$ のパッチとの間での `grid_similarity` の差（訓練済みの `model.pos_embedding` に対する値）とする。$\Delta$ の帰無分布を、`pos_embedding` の 36 行に対する 1,000 通りのランダムな順列にわたって計算し、経験 $p$ 値を報告せよ。学習された位置埋め込みの微弱なグリッド構造は、偶然と区別できるか。
    :exlabel:`ex_vision-transformer-grid-test`
 
 <!--en:676e510d-->

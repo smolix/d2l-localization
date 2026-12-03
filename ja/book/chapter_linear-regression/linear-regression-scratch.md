@@ -389,7 +389,7 @@ PyTorch は新しい勾配を保存済みの勾配に上書きせず加算する
 | **1. 順伝播と損失** | $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$、$L_{\mathcal{B}} = \frac{1}{2|\mathcal{B}|}\|\hat{\mathbf{y}} - \mathbf{y}\|_2^2$ | `y` を `(-1, 1)` に変換して `(B,) - (B, 1) -> (B, B)` のブロードキャストを防止 | 初期損失 $\mathbb{E}[L(\mathbf{0}, 0)] \approx 16.6$ |
 
 <!--en:eda190b3-->
-| **2. 逆伝播** | $\nabla_{\mathbf{w}} L_{\mathcal{B}} = \frac{1}{|\mathcal{B}|}\mathbf{X}^\top(\hat{\mathbf{y}} - \mathbf{y})$ | 1 バッチで手計算の式と `autograd` を照合 | 最大誤差 $\lesssim 10^{-7}$（`float32` の機械精度） |
+| **2. 逆伝播** | $\nabla_{\mathbf{w}} L_{\mathcal{B}} = \frac{1}{|\mathcal{B}|}\mathbf{X}^\top(\hat{\mathbf{y}} - \mathbf{y})$ | 1 バッチで手計算の式と `autograd` を照合 | 最大誤差 $\lesssim 10^{-7}$（`float32` の計算機精度） |
 
 <!--en:617925ae-->
 | **3. SGD の更新** | $(\mathbf{w}, b) \leftarrow (\mathbf{w}, b) - \eta \nabla L_{\mathcal{B}}$ | autograd テープの外で更新を実行し、現在の勾配のみを使用 | $0 < \eta < 2/\mu_{\max}$ で安定、$\eta=0.03$ で損失がエポックあたり $7\times$ 減少 |

@@ -62,7 +62,7 @@
 ### 融合カーネルの記述
 
 <!--en:342bd9f6-->
-:numref:`sec_compilation` のコンパイラは、要素ごとの演算の連鎖やリダクションを融合するが（PyTorch 2 については :cite:`Ansel.Yang.He.ea.2024`）、FlashAttention のようなタイル化を伴うアルゴリズム自体の書き換えまでは見つけ出せない。Triton :cite:`Tillet.Kung.Cox.2019`（および JAX の Pallas）は、テンソルタイルをプログラミングの単位とする。すなわち、実装者がタイリングとオンチップバッファリングを指定し、コンパイラがスレッド、ベクトル命令、共有メモリを管理する。FlashAttention-2 :cite:`Dao.2024` はクエリタイルにわたって並列化し、FlashAttention-3 :cite:`Shah.Bikshandi.Zhang.ea.2024` は Hopper GPU 上でデータ移動をテンソルコアの積演算および指数計算とオーバーラップさせるとともに、fp8 サポートを追加している。
+:numref:`sec_compilation` のコンパイラは、要素ごとの演算の連鎖やリダクションを融合するが（PyTorch 2 については :cite:`Ansel.Yang.He.ea.2024`）、FlashAttention のようなタイル化を伴うアルゴリズム自体の書き換えまでは見つけ出せない。Triton :cite:`Tillet.Kung.Cox.2019`（および JAX の Pallas）は、テンソルタイルをプログラミングの単位とする。すなわち、実装者がタイリングとオンチップバッファリングを指定し、コンパイラがスレッド、ベクトル命令、共有メモリを管理する。FlashAttention-2 :cite:`Dao.2024` はクエリタイルにわたって並列化し、FlashAttention-3 :cite:`Shah.Bikshandi.Zhang.ea.2024` は Hopper GPU 上でデータ移動を Tensor Core の積演算および指数計算とオーバーラップさせるとともに、fp8 サポートを追加している。
 
 <!--en:090623ed-->
 ### 大規模環境でのコンパイル時間

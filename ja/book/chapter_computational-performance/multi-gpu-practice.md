@@ -92,7 +92,7 @@ LeNet とは異なり、ResNet-18 は各チャネルをミニバッチの平均�
 まず、NCCL を介した単体の 256 MB オールリデュースで $\beta_\textrm{link}$ を測定し、弱スケーリングのもとでの露出通信時間（exposed communication time）$t_{\textrm{step}}(k) - t_{\textrm{step}}(1)$ に対する次の 2 つの予測を比較する。
 
 <!--en:e9dfabbd-->
-1. **オーバーラップなし：**$S = 45$ MB のリングオールリデュース全体が露出する（$\frac{2(k-1)}{k} S \beta_\textrm{link}$）。
+1. **オーバーラップなし：**$S = 45$ MB のリング allreduce 全体が露出する（$\frac{2(k-1)}{k} S \beta_\textrm{link}$）。
 
 <!--en:0fb0c95f-->
 2. **完全なバケットオーバーラップ：**逆伝播の終了後に最後のバケットまたはバッファ（$last\_bucket$）のみが露出する。

@@ -32,7 +32,7 @@
 - [*Deep Generative Models* 講義](https://kuleshov-group.github.io/dgm-website/) :cite:`Kuleshov.2023`、Yang Song の[スコアベースモデルのチュートリアル](https://yang-song.net/blog/2021/score/) :cite:`Song.2021`、Lilian Weng の [*What Are Diffusion Models?*](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/) :cite:`Weng.2021`、および :citet:`Luo.2022` は、スコアマッチングと変分拡散に関する平易な解説を提供している。
 
 <!--en:bad89039-->
-一次論文のなかでも、次の 5 編はとりわけ基礎をなすものである。:citet:`Karras.Aittala.Aila.ea.2022`（EDM）はサンプラ、前処理（preconditioning）、ノイズスケジュールを切り分け、:citet:`Esser.Kulal.Blattmann.ea.2024`（Stable Diffusion 3）はレクティファイドフローとマルチモーダル拡散 Transformer を組み合わせた。また、:citet:`Lu.Zhou.Bao.ea.2025`（DPM-Solver++）はガイダンス下での高次ソルバを解析し、:citet:`Lu.Song.2025`（sCM）は大規模環境における連続時間一貫性モデル（consistency model）を安定化し、:citet:`Sahoo.Arriola.Schiff.ea.2024`（MDLM）はマスク付き離散拡散の見通しのよい定式化を与えている。隣接するトピックは :numref:`sec_gan-further-reading`（敵対的蒸留および分布整合蒸留、FID 評価）ならびに :numref:`sec_mdl-dynamics-further-reading`（指数積分器、スコア誤差の上界、シュレーディンガーブリッジ）で扱う。
+一次論文のなかでも、次の 5 編はとりわけ基礎をなすものである。:citet:`Karras.Aittala.Aila.ea.2022`（EDM）はサンプラ、前処理（preconditioning）、ノイズスケジュールを切り分け、:citet:`Esser.Kulal.Blattmann.ea.2024`（Stable Diffusion 3）は Rectified Flow とマルチモーダル拡散 Transformer を組み合わせた。また、:citet:`Lu.Zhou.Bao.ea.2025`（DPM-Solver++）はガイダンス下での高次ソルバを解析し、:citet:`Lu.Song.2025`（sCM）は大規模環境における連続時間一貫性モデル（consistency model）を安定化し、:citet:`Sahoo.Arriola.Schiff.ea.2024`（MDLM）はマスク付き離散拡散の見通しのよい定式化を与えている。隣接するトピックは :numref:`sec_gan-further-reading`（敵対的蒸留および分布整合蒸留、FID 評価）ならびに :numref:`sec_mdl-dynamics-further-reading`（指数積分器、スコア誤差の上界、シュレーディンガーブリッジ）で扱う。
 
 <!--en:0bde3a80-->
 ## エネルギーベースモデルとスコアマッチング

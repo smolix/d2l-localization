@@ -292,6 +292,13 @@ at most → 高々 (in mathematics), 多くても; at least → 少なくとも;
   evidence of errors to avoid (ウェイト, グラデーション, 翻訳不変性, 足を濡らすために).
 - Spacing and emphasis behaviour: tested with the pandoc bundled in d2l-neu's
   `.venv-build` on 2026-11-26.
+- Full-book audit (2026-12-03): verified all 235 in-scope files (35,933 blocks)
+  against §§1–10 and `ja/decisions.md`, eliminating remaining em dashes,
+  semicolons, straight quotes around mentioned phrases, spacing slips, and
+  superseded terminology variants (*Tensor Core*, *二値エントロピー*, *2 標本検定*,
+  *ニュートン・シュルツ反復*, *ヘフディングの不等式*, *重み共有*, *モジュールツリー*,
+  *状態ツリー*, *シーケンシャルコンテナ*), adding `l10n.landing.*` strings to
+  `ja/strings.yml`, and recording SOV token reorders in `ja/notes/`.
 
 ## 9. Decisions (native-speaker review, 2026-11-27)
 
@@ -414,7 +421,7 @@ written without it (VC次元 → VC 次元, ODEソルバー → ODE ソルバ).
 | Latin name or acronym + Japanese noun | He 初期化, F1 スコア, Q 学習, KV キャッシュ, ビジョン Transformer, マルチ GPU, 確率フロー ODE, I/O 律速 |
 | Single Latin letter or math + noun | $n$ グラム, f ダイバージェンス, $f$ ダイバージェンス, $\mathbf{v}$ 予測, Top-$k$ ルーティング, $\lambda$ 収益 |
 | Parameterised property | $L$ 滑らか, $\mu$ 強凸, $(L_0, L_1)$ 滑らか, $\kappa$ リプシッツ性, $\alpha$ 安定分布 |
-| Digit + noun or counter | 2 サンプル検定, 1 リプシッツ, 3 アトム分布, 2 元対称通信路, 1 段階法, 1 つ抜き交差検証 |
+| Digit + noun or counter | 2 標本検定, 1 リプシッツ, 3 アトム分布, 2 元対称通信路, 1 段階法, 1 つ抜き交差検証 |
 | Inline code inside a term: code in backticks, Japanese modifier before it | デバイス対応の `Trainer` |
 
 ### 10.6 Numbers and orders

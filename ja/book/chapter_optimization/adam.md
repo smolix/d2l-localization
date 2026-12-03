@@ -131,16 +131,16 @@ Adam をゼロから実装するには、各パラメータテンソルに対し
 Adam の正規化された更新方向を $\mathbf{u}_t = \hat{\mathbf{m}}_t / (\sqrt{\hat{\mathbf{v}}_t} + \epsilon)$ と書き、:eqref:`eq_adamw` を $t$ ステップにわたって展開すると次式が得られる。
 
 <!--en:b2eb197f-->
-したがって、AdamW はパラメータ $\mathbf{x}_t$ を、減衰係数 $1 - \eta\lambda \approx e^{-\eta\lambda}$ を持つ過去の更新の指数加重移動平均として表しており、その特性**減衰タイムスケール**（decay timescale）は次式で与えられる。
+したがって、AdamW はパラメータ $\mathbf{x}_t$ を、減衰係数 $1 - \eta\lambda \approx e^{-\eta\lambda}$ を持つ過去の更新の指数加重移動平均として表しており、その特性**減衰の時間スケール**（decay timescale）は次式で与えられる。
 
 <!--en:b9b66ece-->
-単位はステップ数である :cite:`Wang.Aitchison.2025`。$\eta = 3 \times 10^{-3}$、$\lambda = 0.1$ のとき、減衰タイムスケールは $\tau = 1 / 0.0003 \approx 3{,}333$ ステップとなる。$T$ ステップの訓練全体では、重み減衰は $T / \tau = T\eta\lambda$ タイムスケールにわたって作用する。
+単位はステップ数である :cite:`Wang.Aitchison.2025`。$\eta = 3 \times 10^{-3}$、$\lambda = 0.1$ のとき、減衰の時間スケールは $\tau = 1 / 0.0003 \approx 3{,}333$ ステップとなる。$T$ ステップの訓練全体では、重み減衰は $T / \tau = T\eta\lambda$ タイムスケールにわたって作用する。
 
 <!--en:6c1dcbd9-->
 $\tau = 1/(\eta\lambda)$ より長い訓練では、初期重みは減衰して消え去り、各座標 $x_{t,i}$ は確率的な**平衡ノルム**（equilibrium norm）に到達する。そこではステップごとの縮小量 $\eta\lambda x_{t,i}$ と正規化された更新 $-\eta n_{t,i}$（ただし $n_{t,i} = g_{t,i}/\sqrt{\hat{v}_{t,i}}$ は二乗平均が単位大きさ $\sigma^2 \approx 1$）の注入とが釣り合う。SGD のノイズ球（noise ball、:numref:`sec_sgd`）において曲率を $\lambda_{\text{decay}}$ に置き換えたものとまったく同じ分散の漸化式により、次式が成り立つ。
 
 <!--en:fc419ecd-->
-重みの二乗平均平方根の大きさが $\text{RMS}(\mathbf{x}_\infty) \propto \sqrt{\eta / (2\lambda)}$ に安定することで、正規化された重み行列の**相対角度更新率**（relative angular update rate）も $\eta / \text{RMS}(\mathbf{x}_\infty) \propto \sqrt{2\eta\lambda}$ に安定する（*回転平衡*、:citet:`Kosson.Messmer.Jaggi.2024`）。これにより、正則化なしの重みが制御不能な $\sqrt{t}$ のランダムウォーク成長を起こし、長期の事前学習において実効的な角度ステップサイズが $1/\sqrt{t}$ で減衰してしまう事態が防がれる :cite:`DAngelo.Andriushchenko.Varre.ea.2024`。$\eta$ をスイープする際には、ステップごとの縮小率 $s = \eta\lambda$（したがってタイムスケール $\tau = 1/s$）を固定しておけば、学習率の探索を減衰タイムスケールから切り離すことができる :cite:`Loshchilov.Hutter.2019,Wang.Aitchison.2025,Bergsma.Dey.Gosal.ea.2025b`。
+重みの二乗平均平方根の大きさが $\text{RMS}(\mathbf{x}_\infty) \propto \sqrt{\eta / (2\lambda)}$ に安定することで、正規化された重み行列の**相対角度更新率**（relative angular update rate）も $\eta / \text{RMS}(\mathbf{x}_\infty) \propto \sqrt{2\eta\lambda}$ に安定する（*回転平衡*、:citet:`Kosson.Messmer.Jaggi.2024`）。これにより、正則化なしの重みが制御不能な $\sqrt{t}$ のランダムウォーク成長を起こし、長期の事前学習において実効的な角度ステップサイズが $1/\sqrt{t}$ で減衰してしまう事態が防がれる :cite:`DAngelo.Andriushchenko.Varre.ea.2024`。$\eta$ をスイープする際には、ステップごとの縮小率 $s = \eta\lambda$（したがってタイムスケール $\tau = 1/s$）を固定しておけば、学習率の探索を減衰の時間スケールから切り離すことができる :cite:`Loshchilov.Hutter.2019,Wang.Aitchison.2025,Bergsma.Dey.Gosal.ea.2025b`。
 
 <!--en:04ee3719-->
 ### 重み減衰の対象外となるパラメータとオプティマイザ状態のメモリ
@@ -167,7 +167,7 @@ AdamW は重みの各要素を独立に正規化するが、2D 重み行列は�
 ## まとめ
 
 <!--en:45a7a112-->
-**AdaGrad** は各座標を累積二乗勾配の平方根に反比例させてスケーリングし、**RMSProp** はその上界のない和を忘却を伴う指数移動平均 $\mathbf{v}_t$ に置き換え、**Adam** はさらに一次モーメントのモメンタム $\mathbf{m}_t$ とバイアス補正 $1 - \beta_1^t$、$1 - \beta_2^t$ を加える。$\hat{\mathbf{m}}_t$ を $\sqrt{\hat{\mathbf{v}}_t}$ で割ることで、Adam は勾配の対角再スケーリングに対して不変となり、$\eta$ をパラメータ空間における座標ごとの直接的なステップ長へと変え、生の勾配が $15\text{--}40\times$ も異なる Transformer の各パラメータグループ間で更新量の大きさを均一化する。**AdamW** は重み減衰 $\mathbf{x}_{t+1} = (1 - \eta\lambda)\mathbf{x}_t - \eta\hat{\mathbf{m}}_t/(\sqrt{\hat{\mathbf{v}}_t}+\epsilon)$ を適応的な前処理行列から分離し、一様な減衰タイムスケール $\tau = 1/(\eta\lambda)$、$\sqrt{\eta/(2\lambda)}$ に比例する平衡時の重み RMS、および $\sqrt{2\eta\lambda}$ に比例する定常的な相対角度ステップを確立する。標準的なレシピでは 2D 重み行列のみを減衰させて 1D のバイアスと正規化パラメータ（さらに OLMo 2 に従えば埋め込みテーブル）を対象外とし、$(\mathbf{m}_t, \mathbf{v}_t)$ は `float32` における訓練可能なパラメータあたり $8$ バイト（全 $16$ バイト中）を占める。
+**AdaGrad** は各座標を累積二乗勾配の平方根に反比例させてスケーリングし、**RMSProp** はその上界のない和を忘却を伴う指数移動平均 $\mathbf{v}_t$ に置き換え、**Adam** はさらに一次モーメントのモメンタム $\mathbf{m}_t$ とバイアス補正 $1 - \beta_1^t$、$1 - \beta_2^t$ を加える。$\hat{\mathbf{m}}_t$ を $\sqrt{\hat{\mathbf{v}}_t}$ で割ることで、Adam は勾配の対角再スケーリングに対して不変となり、$\eta$ をパラメータ空間における座標ごとの直接的なステップ長へと変え、生の勾配が $15\text{--}40\times$ も異なる Transformer の各パラメータグループ間で更新量の大きさを均一化する。**AdamW** は重み減衰 $\mathbf{x}_{t+1} = (1 - \eta\lambda)\mathbf{x}_t - \eta\hat{\mathbf{m}}_t/(\sqrt{\hat{\mathbf{v}}_t}+\epsilon)$ を適応的な前処理行列から分離し、一様な減衰の時間スケール $\tau = 1/(\eta\lambda)$、$\sqrt{\eta/(2\lambda)}$ に比例する平衡時の重み RMS、および $\sqrt{2\eta\lambda}$ に比例する定常的な相対角度ステップを確立する。標準的なレシピでは 2D 重み行列のみを減衰させて 1D のバイアスと正規化パラメータ（さらに OLMo 2 に従えば埋め込みテーブル）を対象外とし、$(\mathbf{m}_t, \mathbf{v}_t)$ は `float32` における訓練可能なパラメータあたり $8$ バイト（全 $16$ バイト中）を占める。
 
 <!--en:2294243a-->
 ## 演習問題
@@ -402,7 +402,7 @@ AdamW は重みの各要素を独立に正規化するが、2D 重み行列は�
   - **結合型 `Adam + ℓ2`（$\lambda = 0.1$）：**行列 RMS が $16\times$ 縮小して **$0.0027\text{--}0.0028$** まで崩壊し、内部表現が失われてモデルは **$3.15\text{--}3.16$ nats** で停滞（ユニグラムのバイト頻度エントロピーは $3.18$）
 
 <!--en:0c147f33-->
-::: {.slide title="AdamW の展開：減衰タイムスケール τ = 1/(ηλ)"}
+::: {.slide title="AdamW の展開：減衰の時間スケール τ = 1/(ηλ)"}
 
 <!--en:fee52234-->
 [更新の EMA としての重み]{.kicker}
@@ -460,7 +460,7 @@ AdamW は重みの各要素を独立に正規化するが、2D 重み行列は�
 1. **バイアス補正の欠落：**$\beta_1 = 0.9, \beta_2 = 0.999, \eta = 10^{-3}$ の Adam をバイアス補正*なし*で実行した場合、パラメータ更新の大きさ $|\Delta x_{1,i}|$ はステップ $t = 1$ において補正ありの Adam と比べてどうなるか。
 
 <!--en:090372a6-->
-2. **タイムスケールと相対ステップの不変性：**ある実行では $\eta = 3 \times 10^{-3}$、$\lambda = 0.5$ で AdamW を用いる。学習率を半分の $\eta = 1.5 \times 10^{-3}$ にし、重み減衰を 2 倍の $\lambda = 1.0$ にしたとき、減衰タイムスケール $\tau$、平衡時の重み RMS、および相対角度ステップ $\eta / \text{RMS}$ はどう変化するか。
+2. **タイムスケールと相対ステップの不変性：**ある実行では $\eta = 3 \times 10^{-3}$、$\lambda = 0.5$ で AdamW を用いる。学習率を半分の $\eta = 1.5 \times 10^{-3}$ にし、重み減衰を 2 倍の $\lambda = 1.0$ にしたとき、減衰の時間スケール $\tau$、平衡時の重み RMS、および相対角度ステップ $\eta / \text{RMS}$ はどう変化するか。
 
 <!--en:14df45e0-->
 3. **VRAM の計算：**70 億（$7$ billion）パラメータの Transformer を、マスター重み、勾配、$(\mathbf{m}, \mathbf{v})$ をすべて `float32` に保った AdamW で訓練する。活性化値を除くこれらの静的バッファは何 GB を占めるか。
@@ -496,7 +496,7 @@ AdamW は重みの各要素を独立に正規化するが、2D 重み行列は�
 | **Adam** | $\hat{\mathbf{m}}_t = \frac{\mathbf{m}_t}{1-\beta_1^t},\; \hat{\mathbf{v}}_t = \frac{\mathbf{v}_t}{1-\beta_2^t},\; \Delta\mathbf{x}_t = -\eta\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t}+\epsilon}$ | バッファ $2$ 個（パラメータあたり $8\text{ B}$）、$\tau_1 = 10, \tau_2 = 1{,}000$ | 対角再スケーリングに不変。層間の $40\times$ の勾配格差を均一化 |
 
 <!--en:38b6f7c4-->
-| **AdamW** | $\mathbf{x}_{t+1} = (1 - \eta\lambda)\mathbf{x}_t - \eta\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t}+\epsilon}$ | 減衰タイムスケール $\tau = \frac{1}{\eta\lambda}$ | $\sqrt{\hat{v}_t}$ によるスケーリングを回避。2D 重み行列のみを減衰 |
+| **AdamW** | $\mathbf{x}_{t+1} = (1 - \eta\lambda)\mathbf{x}_t - \eta\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t}+\epsilon}$ | 減衰の時間スケール $\tau = \frac{1}{\eta\lambda}$ | $\sqrt{\hat{v}_t}$ によるスケーリングを回避。2D 重み行列のみを減衰 |
 
 <!--en:b1d54e68-->
 | **平衡ノルム** | $\text{RMS}(\mathbf{x}_\infty) \approx \sqrt{\frac{\eta}{2\lambda}},\quad \frac{\eta}{\text{RMS}(\mathbf{x}_\infty)} \approx \sqrt{2\eta\lambda}$ | $\sim 2\tau = \frac{2}{\eta\lambda}$ ステップ後に収束 | $\sqrt{t}$ の重み増大と $1/\sqrt{t}$ の実効学習率減衰を防止 |

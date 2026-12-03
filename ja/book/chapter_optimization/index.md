@@ -99,7 +99,7 @@
 
 <!--en:46a6adb8-->
 - **前処理された更新方向（§{sec_momentum}〜§{num:sec_muon}）：**
-  - モメンタム $\eta_{\text{eff}} = \frac{\eta}{1-\beta}$（$O(\sqrt{\kappa})$）、AdamW の時間スケール $\tau = \frac{1}{\eta\lambda}$、Muon の 5 ステップ Newton–Schulz 直交化 $-\eta\mathbf{U}\mathbf{V}^\top$
+  - モメンタム $\eta_{\text{eff}} = \frac{\eta}{1-\beta}$（$O(\sqrt{\kappa})$）、AdamW の時間スケール $\tau = \frac{1}{\eta\lambda}$、Muon の 5 ステップ ニュートン・シュルツ直交化 $-\eta\mathbf{U}\mathbf{V}^\top$
 
 <!--en:4f271e46-->
 - **スケジュール、スケーリング、実運用（§{sec_scheduler}〜§{num:sec_practice}）：**
@@ -117,7 +117,7 @@
 
 <!--en:3da22afa-->
 - **発展的なスケーリングと行列手法（§{sec_muon}、§{sec_scaling}）：**
-  - Newton–Schulz 多項式によるスペクトルノルム最急降下法については **§{sec_muon}（Muon）**を、$\mu\text{P}$ による異なる幅への学習率のゼロショット転移については **§{sec_scaling}（スケールアップ）**を参照
+  - ニュートン・シュルツ多項式によるスペクトルノルム最急降下法については **§{sec_muon}（Muon）**を、$\mu\text{P}$ による異なる幅への学習率のゼロショット転移については **§{sec_scaling}（スケールアップ）**を参照
 
 <!--en:5b1bf5f3-->
 - **後続の章および証明とのつながり：**
