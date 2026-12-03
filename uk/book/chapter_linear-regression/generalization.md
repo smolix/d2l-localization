@@ -311,8 +311,7 @@
    $\hat{y}^{(-i)}$ — передбачення на вході $\mathbf{x}^{(i)}$ для моделі,
    припасованої без прикладу $i$, а
    $h_i = \mathbf{x}^{(i)\top}\mathbf{A}^{-1}\mathbf{x}^{(i)}$.
-   Скористайтеся тотожністю Шермана — Моррісона (Sherman–Morrison identity,
-   :numref:`sec_mdl-linear-maps`)
+   Скористайтеся тотожністю Шермана — Моррісона (Sherman–Morrison identity, :numref:`sec_mdl-linear-maps`)
 
    $$(\mathbf{A} - \mathbf{u}\mathbf{u}^\top)^{-1} = \mathbf{A}^{-1} + \frac{\mathbf{A}^{-1}\mathbf{u}\mathbf{u}^\top\mathbf{A}^{-1}}{1 - \mathbf{u}^\top\mathbf{A}^{-1}\mathbf{u}}$$
 

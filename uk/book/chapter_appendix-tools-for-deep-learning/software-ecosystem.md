@@ -53,13 +53,13 @@
 
 <!--en:50c40048-->
 * [Kaggle Models](https://www.kaggle.com/models) пропонує добірку ваг,
-  інтегрованих в інфраструктуру змагань та інтерактивних блокнотів Kaggle
-  (:numref:`sec_hosted_notebooks`).
+  інтегрованих в інфраструктуру змагань та інтерактивних блокнотів
+  Kaggle (:numref:`sec_hosted_notebooks`).
 
 <!--en:30e9ead0-->
 * [Бібліотека Ollama](https://ollama.com/library) — невелика добірка моделей,
-  підготовлених для роботи в локальному середовищі виконання
-  (:numref:`sec_model_serving`).
+  підготовлених для роботи в локальному середовищі
+  виконання (:numref:`sec_model_serving`).
 
 <!--en:d3a7b0b8-->
 * Бібліотека [`timm`](https://huggingface.co/timm) пропонує широкий вибір базових

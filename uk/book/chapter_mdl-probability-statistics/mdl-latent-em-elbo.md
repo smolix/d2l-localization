@@ -165,8 +165,8 @@
        $I_{\textrm{obs}}=-\frac{d^2}{d\pi^2}\sum_i\log p(x_i\mid\pi)$ у точці
        $\hat\pi$, а інформацію за повними даними (complete-data information) —
        $I_{\textrm{com}}=n/(\hat\pi(1-\hat\pi))$. Стільки інформації мали б за
-       наявності міток (див. підрозділ про максимальну правдоподібність,
-       :numref:`sec_mdl-maximum_likelihood`). Покажіть, що
+       наявності міток (див. підрозділ про максимальну правдоподібність, :numref:`sec_mdl-maximum_likelihood`).
+       Покажіть, що
 
        $$M'(\hat\pi)=1-\frac{I_{\textrm{obs}}}{I_{\textrm{com}}}.$$
 

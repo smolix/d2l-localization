@@ -552,8 +552,8 @@ $1.96^2\,\hat\theta(1-\hat\theta)/0.05^2 = 1.96^2\cdot 0.213/0.05^2\approx 330$
    розподіл $\mathrm{Beta}(1,1)$ для $\theta$ та послідовність із $9$ гербів
    і $4$ решок.
     1. За формулою заміни змінних для густин
-       $p_\eta(\eta)=p_\theta(\theta)\,\lvert d\theta/d\eta\rvert$ (див.
-       :numref:`sec_mdl-joint-distributions`) знайдіть апріорну густину
+       $p_\eta(\eta)=p_\theta(\theta)\,\lvert d\theta/d\eta\rvert$ (див. :numref:`sec_mdl-joint-distributions`)
+       знайдіть апріорну густину
        $\eta$, яка випливає з цього припущення. Покажіть, що це логістична
        густина $e^{-\eta}/(1+e^{-\eta})^2$, тобто густина розподілу
        $\log\frac{U}{1-U}$ для рівномірно розподіленої величини $U$.
@@ -639,8 +639,8 @@ $1.96^2\,\hat\theta(1-\hat\theta)/0.05^2 = 1.96^2\cdot 0.213/0.05^2\approx 330$
    із сімейства моделей не збігається з розподілом, що породжує дані, MLE
    збігається до псевдоістинного параметра (pseudo-true parameter)
    $\boldsymbol{\theta}^\dagger$, що мінімізує дивергенцію Кульбака — Лейблера
-   істинного розподілу відносно модельного на рівні генеральної сукупності
-   (:numref:`subsec_mdl-mle-limits`).
+   істинного розподілу відносно модельного на рівні генеральної
+   сукупності (:numref:`subsec_mdl-mle-limits`).
    Коваріацію MLE тоді вже не можна наближати виразом $I^{-1}/n$
    :cite:`White.1982`. Позначимо
    $\mathbf A=-\mathbb{E}\big[\nabla^2_{\boldsymbol{\theta}}\log p(x\mid\boldsymbol{\theta}^\dagger)\big]$

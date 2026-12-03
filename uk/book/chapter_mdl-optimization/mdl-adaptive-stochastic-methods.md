@@ -336,8 +336,8 @@ AdaGrad, RMSProp і Adam мають спільний принцип. Вони м
    $\|\mathbf{d}\|_{\mathbf{P}} = \sqrt{\mathbf{d}^\top \mathbf{P} \mathbf{d}}$
    пропорційний $-\mathbf{P}^{-1}\nabla f$.
     1. Задайте $\mathbf{P}_t = \mathrm{diag}\bigl(\sqrt{\mathbf{s}_t}\bigr) + \epsilon \mathbf{I}$,
-       де $\mathbf{s}_t = \sum_{\tau \le t} \mathbf{g}_\tau^2$, і виведіть формулу
-       :eqref:`eq_mdl-opt-adagrad`.
+       де $\mathbf{s}_t = \sum_{\tau \le t} \mathbf{g}_\tau^2$, і виведіть
+       формулу :eqref:`eq_mdl-opt-adagrad`.
     1. Замініть цільову функцію $f$ на $cf$ для сталої $c > 0$ і покладіть
        $\epsilon = 0$. Як зміниться оновлення AdaGrad? Як воно змінилося б, якби
        $\mathbf{P}_t$ будували за $\mathbf{s}_t$ замість
@@ -355,8 +355,8 @@ AdaGrad, RMSProp і Adam мають спільний принцип. Вони м
    gradient descent) з належно дібраною спільною довжиною кроку дає
    кумулятивну втрату від неоптимальних дій (regret) порядку $D_2 G \sqrt{T}$
    на опуклій множині з евклідовим діаметром $D_2$ за умови
-   $\|\mathbf{g}_t\| \le G$ (вправа
-   :exref:`ex_mdl-adaptive-stochastic-methods-regret-ogd`). Для AdaGrad із діагональним
+   $\|\mathbf{g}_t\| \le G$ (вправа :exref:`ex_mdl-adaptive-stochastic-methods-regret-ogd`).
+   Для AdaGrad із діагональним
    передобумовлювачем відповідна оцінка має вигляд
    $D_\infty \sum_{i=1}^{d} \sqrt{\sum_{t=1}^{T} g_{t,i}^2}$, де
    $D_\infty$ — діаметр множини за нормою $\ell_\infty$
@@ -373,8 +373,8 @@ AdaGrad, RMSProp і Adam мають спільний принцип. Вони м
     1. Частоти слів у природному тексті підпорядковуються закону Ципфа
        з $\alpha \approx 1$, і в цьому разі отримане відношення становить
        близько $0.63$. Яку частину виграшу в $\sqrt{d}$ разів,
-       описаного в підрозділі про довжину кроку за кожною координатою
-       (:numref:`subsec_mdl-per-coordinate`), дає модель «мішок слів»
+       описаного в підрозділі про довжину кроку за кожною
+       координатою (:numref:`subsec_mdl-per-coordinate`), дає модель «мішок слів»
        (bag-of-words model)? За якого розподілу маси градієнтів отримаємо
        весь цей виграш?
    :exlabel:`ex_mdl-adaptive-stochastic-methods-concentrated-gradients`
@@ -448,8 +448,8 @@ AdaGrad, RMSProp і Adam мають спільний принцип. Вони м
        відношення довжин кроку за двома координатами порівняно з долиною
        вздовж осей?
     1. У вправі :exref:`ex_mdl-gradient-based-optimization-steepest-other-norms`
-       з підрозділу про градієнтний спуск і кривину
-       (:numref:`sec_mdl-gradient-based-optimization`) показано, що
+       з підрозділу про градієнтний спуск і
+       кривину (:numref:`sec_mdl-gradient-based-optimization`) показано, що
        $-\mathrm{sign}(\mathbf{g})$ є напрямом найшвидшого спуску за нормою
        $\ell_\infty$, а $-\mathbf{U}\mathbf{V}^\top$ — за спектральною
        нормою, де $\mathbf{G} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$.
@@ -467,8 +467,8 @@ AdaGrad, RMSProp і Adam мають спільний принцип. Вони м
 
 <!--en:990611fd-->
 1. [extended] **Неявне обмеження AdamW за нормою $\ell_\infty$.** ●●
-   За твердженням із підрозділу про відокремлене згасання ваг
-   (:numref:`subsec_mdl-decoupled-weight-decay`), нерухомі точки AdamW
+   За твердженням із підрозділу про відокремлене згасання
+   ваг (:numref:`subsec_mdl-decoupled-weight-decay`), нерухомі точки AdamW
    лежать усередині куба $|w_i| < 1/\lambda$, а за $\epsilon \to 0$
    координати з ненульовим градієнтом виходять на його межу.
    :citet:`Xie.Li.2024` доводять, що якщо AdamW на повному пакеті за умови
@@ -484,8 +484,8 @@ AdaGrad, RMSProp і Adam мають спільний принцип. Вони м
        $w_i\, \partial_i \ell(\mathbf{w}) \le 0$ за $|w_i| = 1/\lambda$.
        Покажіть, що в такій точці жоден допустимий напрям не зменшує $\ell$
        у наближенні першого порядку.
-    1. Покладіть $\epsilon = 0$, як у теоремі, в умові для AdamW
-       :eqref:`eq_mdl-opt-adamw-fixed-point`. Покажіть, що координата,
+    1. Покладіть $\epsilon = 0$, як у теоремі, в умові для
+       AdamW :eqref:`eq_mdl-opt-adamw-fixed-point`. Покажіть, що координата,
        для якої $\partial_i \ell \ne 0$, задовольняє умови KKT. Чому із
        самої цієї умови не випливає $|w_i| \le 1/\lambda$ для координати
        з нульовою компонентою градієнта?
@@ -506,8 +506,8 @@ AdaGrad, RMSProp і Adam мають спільний принцип. Вони м
        і $50$. Де відносно куба опиняється кінцеве наближення й чому?
     1. Що, за цими результатами, визначає $\lambda$ в AdamW? Чим це
        відрізняється від інтерпретації $\lambda$ через гауссівський
-       апріорний розподіл у підрозділі про максимальну правдоподібність
-       (:numref:`sec_mdl-maximum_likelihood`)?
+       апріорний розподіл у підрозділі про максимальну
+       правдоподібність (:numref:`sec_mdl-maximum_likelihood`)?
    :exlabel:`ex_mdl-adaptive-stochastic-methods-adamw-linf`
 
 <!--en:a60e1f77-->

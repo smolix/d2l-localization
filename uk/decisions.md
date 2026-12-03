@@ -1700,7 +1700,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Gaussian bump (delay kernel) → гауссівський горб
 - Gaussian channel → гауссівський канал
 - Gaussian distribution → нормальний розподіл — Уживаємо також «гауссівський розподіл», зокрема в назвах на зразок «гауссівський розподіл із діагональною коваріаційною матрицею».
-- Gaussian elimination → метод виключення Гауса
+- Gaussian elimination → метод виключення Гаусса
 - Gaussian error linear unit → гауссівська лінійна функція похибки — Далі вживаємо GELU.
 - Gaussian increments → гауссівські прирости
 - Gaussian integral → інтеграл Гаусса
@@ -1717,7 +1717,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Gaussian RBF kernel → гауссівська радіальна ядрова функція
 - Gaussian reversal (diffusion sampling) → гауссівське наближення зворотного переходу
 - Gaussian shift (displacement of the mean) → зсув гауссівського розподілу
-- Gauss–Jordan elimination → метод Гауса — Жордана
+- Gauss–Jordan elimination → метод Гаусса — Жордана
 - Gauss–Newton matrix → матриця Гаусса — Ньютона
 - Gauss–Newton method → метод Гаусса — Ньютона
 - Gauss–Seidel iteration → ітерація методу Гаусса — Зейделя

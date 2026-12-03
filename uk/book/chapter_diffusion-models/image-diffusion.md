@@ -530,12 +530,12 @@ U-Net для усунення шуму поєднує шари низької р
     1. Який інтервал дає найбільший приріст відповідності заданому класу,
        а який найбільше збільшує FD? Поясніть результат, спираючись на момент,
        коли зразок набуває ознак свого класу (вправа
-       :exref:`ex_gaussian-paths-commitment-time` у підрозділі про інтегрування
-       :numref:`sec_diffusion-integration`), і на третій рядок зображень із
+       :exref:`ex_gaussian-paths-commitment-time` у підрозділі про
+       інтегрування :numref:`sec_diffusion-integration`), і на третій рядок зображень із
        передбаченнями в цьому підрозділі. У вправі
        :exref:`ex_mdl-score-matching-diffusion-flow-guidance-levels`
-       у підрозділі про узгодження градієнтів логарифмів густин і дифузійні моделі
-       (:numref:`sec_mdl-score-matching-diffusion-flow`) поставлено
+       у підрозділі про узгодження градієнтів логарифмів густин і дифузійні
+       моделі (:numref:`sec_mdl-score-matching-diffusion-flow`) поставлено
        те саме запитання для двох класів в одному вимірі.
    :exlabel:`ex_image-diffusion-guidance-interval`
 
@@ -605,8 +605,8 @@ U-Net для усунення шуму поєднує шари низької р
        розподілом за $t = 0$ і поясніть різницю за допомогою наведеної
        в тексті верхньої межі.
     1. Прийом з усіченням із вправи
-       :exref:`ex_conditional-biggan-s-truncation-trick` у підрозділі про умовну генерацію
-       (:numref:`sec_gan_conditional`), застосований до генератора
+       :exref:`ex_conditional-biggan-s-truncation-trick` у підрозділі про умовну
+       генерацію (:numref:`sec_gan_conditional`), застосований до генератора
        $\boldsymbol{\mu}_c + s \mathbf{z}$, і формування вибірки
        з розподілу з густиною, пропорційною $p(\mathbf{x} \mid c)^{1/T}$,
        за температури $T < 1$ також звужують розподіл класу.
