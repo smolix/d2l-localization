@@ -4,15 +4,19 @@ Maintained via `bin/l10n fold ko <lines>` (`DESIGN.md` §5). Every unit automati
 receives matching lexicon entries in `=== BRIEF ===`.
 
 <!-- l10n:lexicon -->
+- absorbing kernel → 흡수 커널 — 이산 확산에서 일반 토큰을 확률 $\beta_t$로 마스크 토큰 $[\textrm{M}]$으로 치환해 유지하는 전이 행렬 (Ch. 17)
 - accuracy (classification metric) → 정확도 — never 정밀도 (precision) or 정확성
 - activation (layer output tensor) → 활성화값 — never 활성홧값 (no 사이시옷 on 3+ syllable -화 stems)
 - activation checkpointing → 활성화 체크포인팅 — backward-pass recomputation (그레이디언트 체크포인팅 / 활성화 재계산)
 - active parameters (MoE) → 활성 매개변수 — distinct from activation tensor 활성화값; 활성 파라미터 accepted
+- adaptive layer norm (adaLN-Zero) → 적응형 층 정규화(adaLN-Zero) — 조건 벡터로부터 스케일·이동과 영-초기화 잔차 게이트를 동적으로 생성하는 정규화 (Ch. 17)
 - adaptive overfitting → 적응적 과적합 — test-set selection bias when model choices depend on prior test queries
 - Adversarial Diffusion Distillation (ADD) & Distribution Matching Distillation (DMD / DMD2) → 적대적 확산 증류(ADD) / 분포 매칭 증류(DMD / DMD2) — 1스텝 확산 증류에서 고잡음 교사의 조건부 평균 붕괴를 막는 판별자·스코어 결합 기법
 - affine recurrence, minimal gru (mingru), doubling schedule, & work-efficient tree scan → 아핀 점화식, 최소 GRU(minGRU), 배가 스케줄 및 일 효율적 트리 스캔 — 12.3 h_t = a_t odot h_{t-1} + b_t, state-free GRU gates (Feng et al., 2024), Hillis–Steele O(T log T) scan vs. Blelloch O(T) scan; abbr: minGRU
 - aleatoric uncertainty & epistemic uncertainty → 우연적 불확실성과 인식적 불확실성 — irreducible data noise vs. 1/sqrt(n)-reducible parameter ignorance
 - aliasing & blur-pool → 에일리어싱과 블러 풀링 — high-frequency stride-2 subsampling distortion and pre-subsampling box/low-pass smoothing (Zhang, 2019)
+- ancestral sampling → 조상 샘플링 — 역방향 마르코프 연쇄를 따라 매 스텝 새로운 잡음을 주입하는 샘플링; 개별 스텝은 조상 스텝 (Ch. 17)
+- annealed Langevin dynamics → 어닐링된 랑주뱅 동역학 — 거친 잡음 사다리에서 미세 수준으로 내려가는 랑주뱅 샘플링 (Ch. 17)
 - argument (Python function call) → 인자 — distinct from learnable model parameter 매개변수
 - arithmetic intensity (Roofline) → 산술 강도 — FLOPs per byte transferred (연산 강도 accepted)
 - associative recall, cross-talk (interference), & isotropic codebook projection → 연상 회상, 누화(간섭) 및 등방적 코드북 사영 — 12.6.1 outer-product key–value memory error (n-1)/d_k vs. O(d_k d_v) nearest-neighbor capacity
@@ -54,16 +58,19 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - chinchilla compute-optimal scaling law → Chinchilla 연산 최적 스케일링 법칙 — 11.6.3 Compute-Optimal Allocation
 - chinchilla scaling law, isoflop contours, & inference-aware over-training → Chinchilla 스케일링 법칙, 등연산량(IsoFLOP) 등고선 및 추론 인지 과잉 학습 — 11.7 N ≈ 12Ld^2, C ≈ 6ND, D*/N* ≈ 20 vs. lifetime serving compute 6ND + 2ND_inf
 - classifier-free guidance → 분류기 없는 가이던스 — 17.4.4.2 Classifier-Free Guidance; abbr: CFG
+- classifier-free guidance (CFG) → 분류기 없는 가이던스(CFG) — 무조건부 예측에서 조건부 예측 방향으로 선형 외삽하는 조향 기법 (Ch. 17)
 - compound scaling & neural architecture search → 복합 스케일링과 신경망 아키텍처 탐색 — balanced depth-width-resolution scaling and automated stage search; abbr: NAS
 - compute-bound (Roofline) → 연산 병목 — 연산 제한 accepted; never 계산 바인딩
 - compute-bound, bandwidth-bound, & overhead-bound → 연산 병목, 메모리 대역폭 병목 및 오버헤드 병목 — 13.1.3 Three Regimes
 - concatenate (tensor operation) → 이어붙이기 — verb 이어붙이다 (연접 / 결합 accepted); distinct from topological 연결 (connection)
 - conditional flow matching & v-prediction → 조건부 플로 매칭과 속도 예측 — 17.2.2 Conditional Flow Matching; abbr: FM, CFM
+- conditional flow matching (CFM) → 조건부 플로 매칭(CFM) — 표본별 조건부 속도에 회귀하여 주변 속도장을 학습하는 목적 함수 (Ch. 17)
 - conditional independence → 조건부 독립 — X perp Y | Z
 - conditional-mean blurring & perception–distortion trade-off → 조건부 평균 흐려짐 / 지각–왜곡 트레이드오프 — 다봉 조건부 회귀의 E[x|c] 평균화 현상과 이상적 샘플러의 2배 MSE(3 dB PSNR 손실) 법칙
 - configuration object & builder function → 설정 객체와 빌더 함수 — serializable @dataclass hyperparameters paired with a build(cfg) factory
 - confusion matrix → 혼동 행렬 — q x q contingency table of true vs. predicted classes (TP/FP/FN/TN)
 - conservative Q-learning → 보수적 Q-러닝 (CQL) — Penalizing log-sum-exp action values while pulling up logged actions in offline RL (§15.7, §15.9).
+- consistency model → 일관성 모델 — 동일 ODE 궤적 위의 모든 점을 $t = 0$ 종착점으로 매핑하도록 학습하는 소수 스텝 생성 모델 (Ch. 17)
 - consistency model, meanflow, & flow-map distillation → 일관성 모델, MeanFlow 및 플로 맵 증류 — 17.8.2 Flow Maps; abbr: CM, MeanFlow, DMD
 - continuous batching & chunked prefill → 연속 배칭과 청크 프리필 — 30.2 Continuous Batching and Chunked Prefill; 39.7 Model Serving
 - contrast detector (MLP hidden weights) → 대비 패턴 / 대비 검출기 — adjacent excitatory/inhibitory regions in W^{(1)} replacing whole-garment templates
@@ -88,18 +95,21 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - decoupled weight decay → 분리된 가중치 감쇠 — 35.5.3 Decoupled Weight Decay & §9.5 AdamW; abbr: AdamW
 - degradation problem, nested function classes, & shortcut (skip) connection → 성능 저하 문제, 내포된 함수족 및 단축 연결(스킵 연결) — deep plain-net optimization failure vs. F subseteq F' identity-at-origin residual wiring x + g(x)
 - deltanet, gated deltanet, & hybrid ssm–attention architectures → Delta 규칙, 게이트형 DeltaNet 및 하이브리드 아키텍처 — 12.7–12.8; abbr: DeltaNet
+- denoising score matching → 디노이징 스코어 매칭 — 첫 등장 시 *디노이징 스코어 매칭*(denoising score matching, DSM) 병기 (Ch. 17)
 - denoising score matching & tweedie's formula → 디노이징 스코어 매칭과 Tweedie 공식 — 17.1 Denoising and the Score; abbr: DSM
 - depthwise-separable convolution & grouped convolution → 깊이별 분리 합성곱과 그룹 합성곱 — factorizing c_i c_o all-to-all channel wiring into per-group or per-channel spatial filtering plus 1x1 mixing
 - design matrix → 설계 행렬 — X in R^{n x d} with one example per row
 - design space, empirical cumulative distribution function, & quantized linear widths → 설계 공간, 경험적 누적 분포 함수 및 양자화 선형 폭 — AnyNet/RegNet population error CDF hat_F(e), shared group width g_i, and linear width ramp snapped to geometric stages; abbr: CDF
 - detach (computational graph) → 분리 — severing backward history via detach() / stop_gradient()
 - differential entropy → 미분 엔트로피 — continuous Shannon entropy h(X)
+- Diffusion Transformer (DiT) → 확산 트랜스포머(DiT) — 패치 토큰 시퀀스와 적응형 층 정규화를 사용하는 확산 백본 (Ch. 17)
 - dilated convolution, dilation rate, effective kernel size, & gridding → 팽창 합성곱, 팽창률, 유효 커널 크기 및 격자 현상 — spacing taps d pixels apart (k' = d(k-1)+1) and sparse-lattice blind spots under constant dilation
 - Dirac-GAN & zero-centered gradient penalties (R1, R2) → Dirac-GAN / 영중심 그레이디언트 페널티(R1, R2) — 최소 2매개변수 회전 미니맥스 모델과 평형을 국소 지수 안정화하는 입력 그레이디언트 제곱 노름 페널티
 - Direct Discriminative Optimization (DDO) → 직접 판별 최적화(DDO) — 별도 판별자 없이 로그 가능도비 log(q_θ/q_ref) 자체를 크리틱으로 삼아 가능도·확산 모델을 미세 조정하는 기법
 - Direct Preference Optimization → 직접 선호 최적화 (DPO) — Offline preference optimization substituting the closed-form KL-tilted reward into the Bradley–Terry loss (§15.8).
 - discrete masked diffusion → 이산 마스크 확산 — 17.9 Discrete Diffusion
 - discriminator (GAN) → 판별자 — paired with 생성자 (generator)
+- distribution matching distillation (DMD) → 분포 매칭 증류(DMD) — 교사·학생 스코어 차이를 통해 잡음 섞인 생성 분포의 역방향 KL 발산을 줄이는 1-스텝 증류 (Ch. 17)
 - distribution shift, compounding error, & on-policy distillation → 분포 이동, 누적 오차 및 활성 정책 증류 — 14.5 O(eps T^2) BC shortfall vs. O(u eps T) DAgger bound and teacher-relabeled student prefixes
 - domain classifier & classifier two-sample test → 도메인 분류기와 분류기 이표본 검정 — binary source-vs-target discriminator diagnosing distribution shift and estimating log density ratio
 - domain randomization → 도메인 무작위화 — Sim-to-real training over randomized physics parameters (§15.2).
@@ -127,6 +137,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - explaining away → 설명해 버리기 — coupling of independent causes when conditioning on a common effect
 - exploration & exploitation (reinforcement learning) → 탐험과 활용 — distinct from tree/beam 탐색 (search) and retrieval 검색
 - exponential family & log-partition function → 지수족과 로그 분배 함수 — 36.4.3 The Log-Partition Function
+- exponential integrator → 지수 적분기 — 선형 드리프트 부분은 해석적으로 적분하고 신경망 항만 수치 근사하는 ODE 솔버 계열 (Ch. 17)
 - exponential tilt → 지수 틸팅 — KL-regularized optimal policy $\pi^\star(a \mid s) \propto \pi_{\textrm{ref}}(a \mid s)\,e^{Q(s,a)/\beta}$ (§15.3, §15.5, §15.8).
 - f-divergence & pinsker's inequality → $f$-발산과 Pinsker 부등식 — 37.3 f-Divergences
 - false sharing (CPU cache line) → 거짓 공유 — 의사 공유 accepted
@@ -138,15 +149,18 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - feature modulation, projection discriminator & referee classifier → 특성 변조 / 투영 판별자 / 심판 분류기 — 채널별 아핀 조건화 a(c)⊙h+b(c), Miyato–Koyama 내적 헤드 e_c^T φ(x)+ψ_0(x), 조건 정렬도 평가용 독립 분류기
 - fine-grained expert segmentation, shared experts, & sparse upcycling → 세분화된 전문가 분할, 공유 전문가 및 희소 업사이클링 — 11.6.4 & 11.8.5 modern MoE granularity and dense-to-MoE conversion
 - fine-tuning → 미세 조정 — 파인튜닝 accepted
+- Fisher divergence → 피셔 발산 — 두 스코어 벡터장 사이의 평균 제곱 거리 $D_{\mathrm{F}}$ (Ch. 17)
 - fisher information matrix & cramér–rao lower bound → 피셔 정보 행렬과 크라메르–라오 하한 — 36.6 Maximum Likelihood; abbr: FIM, CRLB
 - fitted TD → 적합 TD — Semi-gradient / fitted temporal-difference critic regression onto bootstrapped targets (§15.1).
 - flashattention → FlashAttention — 10.5.2.3 Memory Traffic and Fused Kernels; 플래시 어텐션 accepted
+- flow map → 흐름 사상 — 확률 흐름 ODE 궤적을 따라 시각 $t$의 상태를 시각 $s \le t$의 도착점으로 보내는 사상 $\Phi_{t \to s}$ (Ch. 17)
 - fokker–planck equation & benamou–brenier theorem → 포커–플랑크 방정식과 Benamou–Brenier 정리 — 38.5 & 38.7
 - forward propagation / forward pass → 순전파 — never 역전파 (fixes ko.d2l.ai §3.14.4 inversion)
 - fréchet inception distance & kernel inception distance → Fréchet Inception 거리와 커널 Inception 거리 — 17.4.3.1; abbr: FID, KID
 - Fréchet Inception Distance (FID), Kernel Inception Distance (KID) & K-NN precision/recall → Fréchet Inception 거리(FID) / 커널 Inception 거리(KID) / K-NN 정밀도와 재현율 — 특성 공간 가우스 W2 거리, 삼차 다항 커널 불편 MMD², 충실도·커버리지 분리 지표
 - gated recurrent unit, reset gate, & update gate → 게이트 순환 유닛, 리셋 게이트 및 업데이트 게이트 — 12.1.3 single-state gated recurrence coupling i_t = 1 - z_t; abbr: GRU
 - Gaussian error linear unit & SiLU → 가우스 오차 선형 유닛과 SiLU — smooth rectifiers z Phi(z) and z sigma(z); abbr: GELU, SiLU
+- Gaussian path → 가우스 경로 — 데이터와 표준 정규 잡음 사이를 보간하는 $\mathbf{x}_t = \alpha_t \mathbf{x}_0 + \sigma_t \boldsymbol\epsilon$ (Ch. 17)
 - Gaussian process (GP) → 가우스 과정 — ko/style.md §5 Tier-1 mathematical eponym (가우시안 프로세스 accepted)
 - generalized advantage estimation → 일반화 어드밴티지 추정 — 15.1 Actor-Critic Methods; abbr: GAE
 - generative adversarial network (GAN) → 생성적 적대 신경망(GAN) — 생성자(generator) G와 판별자(discriminator) 또는 크리틱(critic) D의 2인 미니맥스 게임
@@ -196,7 +210,9 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - kv cache → KV 캐시 — 11.3 The KV Cache and Cache Reduction
 - l-smoothness & (l_0, l_1)-relaxed smoothness → $L$-매끄러움과 $(L_0, L_1)$-완화된 매끄러움 — 35.1.1.5
 - label smoothing, mixup, & cutmix → 레이블 스무딩, Mixup 및 CutMix — soft target distribution (1 - eps) + eps/K bounding optimal logit margins and convex/patchwise example-label blending
+- Langevin dynamics → 랑주뱅 동역학 — 스코어 드리프트와 브라운 잡음을 결합한 MCMC 업데이트 (Ch. 17)
 - latent bottleneck & perceiver → 잠재 병목과 Perceiver — 11.4.4 M << N learned latent queries decoupling internal self-attention O(LM^2d) from input length N
+- latent diffusion → 잠재 확산 — 지각적 압축 오토인코더의 저차원 잠재 공간에서 확산·플로 매칭을 수행하는 생성 파이프라인 (Ch. 17)
 - latent diffusion model & diffusion transformer → 잠재 확산 모델, 확산 트랜스포머 및 영초기화 적응형 층 정규화 — 17.7; abbr: LDM, DiT, adaLN-Zero
 - layer normalization → 층 정규화 — 레이어 정규화 accepted
 - layer scale & global response normalization → 층 스케일과 전역 응답 정규화 — 10^-6 initialized per-channel residual branch multiplier (ConvNeXt) and spatial L2 channel competition normalizer (ConvNeXt V2); abbr: GRN
@@ -211,6 +227,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - link function & witness function → 연결 함수 / 증인 함수 — f-발산 최적 크리틱의 단조 사상 D*(λ)과 적분 확률 거리(IPM, MMD)의 최적 검정 함수
 - locality & translation equivariance → 지역성과 평행이동 등변성 — the two spatial symmetries reducing a 2D dense layer to a shared-kernel convolutional layer
 - log density ratio & softened reverse KL divergence → 로그 밀도비 / 완화된 역방향 KL 발산 — 최적 로그 손실 크리틱 D*(x)=log(p(x)/q(x))와 비포화 생성자 손실이 하강하는 2 D_KL(m || p)
+- log signal-to-noise ratio (log-SNR) → 로그 신호 대 잡음비(log-SNR) — 모든 가우스 경로가 공유하는 표준 시계 $\lambda_t = \log(\alpha_t^2 / \sigma_t^2)$ (Ch. 17)
 - log-RMSE, target leakage, & target encoding → 로그 RMSE, 타깃 누수 및 타깃 인코딩 — relative log-price error, post-outcome feature leakage, and out-of-fold category-mean encoding
 - log-sum-exp & softplus → log-sum-exp 함수와 소프트플러스 — smooth convex upper bounds log sum_k exp(o_k) and log(1 + exp(x))
 - logit → 로짓 — unnormalized pre-softmax score
@@ -290,6 +307,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - pre-norm, post-norm, & sandwich-ln / peri-ln → 사전 정규화, 사후 정규화 및 서브층 입출력 정규화(Peri-LN) — 11.1.2 & 11.8.1 normalization placement around residual sublayers; abbr: Pre-LN, Post-LN, Peri-LN
 - precision (classification metric) → 정밀도 — paired with 재현율 (recall) and 정확도 (accuracy)
 - preconditioner → 선조건자 — never 전처리기
+- preconditioning → 선조건화 — EDM에서 모든 잡음 수준에 걸쳐 신경망 입출력과 타깃을 단위 분산으로 정규화하는 매개변수화 (Ch. 17)
 - preconditioning (numerical optimization) → 선조건화 — KMS standard (전조건화 / 예조건화 accepted); never 전처리 (data preprocessing)
 - prefill & decode → 프리필과 디코드 — 22.3 & 11.3.2.1 LLM inference stages
 - prefill vs. decode, roofline ridge point, & half-saturation batch size → 프리필 대 디코드, 루프라인 능선점 및 반포화 배치 크기 — 11.3.2 compute-bound prompt pass vs. HBM-bandwidth-bound token generation and B_{1/2}
@@ -297,6 +315,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - pretraining → 사전 학습 — 사전 훈련 accepted
 - prevalence → 유병률 — base rate P(Y = 1) in medical screening and rare-event detection
 - primacy bias → 초두 편향 — Overfitting to early replay transitions under high update-to-data ratios (§15.5, §15.9).
+- probability-flow ODE → 확률 흐름 상미분방정식 — 약칭 확률 흐름 ODE 병용; 역시간 SDE와 동일한 주변 분포 $p_t$를 갖는 결정론적 수송 방정식 (Ch. 17)
 - probability-flow ode & reverse-time sde → 확률 흐름 상미분방정식과 역시간 확률미분방정식 — 17.3.2; abbr: PF-ODE
 - projection (linear algebra / convex set) → 사영 — 직교 사영, 사영 행렬, 사영 경사 하강법
 - projection (neural network Q/K/V/output layer) → 투영 — 선형 투영, 출력 투영
@@ -339,6 +358,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - safetensors & zero-copy memory mapping → safetensors와 제로카피 메모리 매핑 — code-free 8-byte header-length + JSON + raw-bytes weight format preventing pickle RCE; abbr: mmap
 - scale invariance & running statistics (BatchNorm) → 스케일 불변성과 이동 통계량 — radial weight-norm invariance BN(a w^T h) = BN(w^T h) and inference-mode exponential moving averages
 - scaled dot-product attention vs. additive attention & softmax saturation → 스케일링된 내적 어텐션 대 가산 어텐션 및 소프트맥스 포화 — 10.2.1 Scaling by 1/sqrt(d) to preserve unit score variance vs. MLP scoring
+- score function → 스코어 함수 — 로그 밀도의 그레이디언트 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$; 단독으로는 스코어 (Ch. 17)
 - score function (diffusion density gradient) → 스코어 함수 — nabla_x log p(x); 디노이징 스코어 매칭
 - selective copying, adjoint scan, & spike ratio → 선택적 복사, 수반 스캔 및 스파이크 비율 — 12.5 random-lag content selection benchmark, O(BTHN)-memory reverse-time VJP scan, and symbol-to-filler state contribution ratio
 - selective recomputation & chunked cross-entropy loss → 선택적 재계산과 청크 단위 교차 엔트로피 손실 — 13.4.3 caching expensive GEMM outputs while recomputing SwiGLU/elementwise ops and evaluating V-wide logits/loss in token chunks
@@ -403,12 +423,15 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - truncated normal & gain-scaled initialization → 절단 정규 분포와 이득 스케일링 초기화 — redrawing tail samples beyond +-2 sigma and scaling std by g / sqrt(n_in)
 - truncation trick & centroid prototype baseline → 절단 트릭 / 중심 프로토타입 기준선 — 잠재 분포를 [-τ, τ]로 절단해 클래스 내 재현율을 내주고 정밀도·정렬도를 높이는 트레이드오프
 - trust region policy optimization & proximal policy optimization → 신뢰 영역 정책 최적화와 근접 정책 최적화 — 15.2; abbr: TRPO, PPO
+- Tweedie's formula → Tweedie 공식 — 사후 평균과 스코어 함수를 연결하는 항등식 (Ch. 17)
 - union bound → 합사건 상한 — Boole's inequality (유니언 바운드 accepted); never 합계 상한
 - universal approximation theorem & space folding → 보편 근사 정리와 공간 접기 — 1-hidden-layer density on compact sets vs. exponential 2^m linear pieces across depth via hinges/knots
 - unnormalized backbone & checkerboard artifacts → 무정규화 백본 / 체커보드 아티팩트 — R3GAN식 무-BatchNorm 양선형 리샘플링 백본과 불균등 전치 합성곱 중첩 아티팩트
 - update-to-data ratio → 데이터 대비 업데이트 비율 (UTD) — Number of gradient updates executed per real environment step (§15.5, §15.6).
 - upper confidence bound & thompson sampling → 신뢰 상한과 톰슨 샘플링 — 14.4.2; abbr: UCB
 - vanishing gradients & exploding gradients → 그레이디언트 소실과 그레이디언트 폭주 — exponential decay or blow-up of layer-product moments (h tau^2 E[phi'(z)^2])^t
+- variance-exploding (VE) path → 분산 폭발(VE) 경로 — 신호 스케일 $\alpha_t = 1$을 고정하고 잡음 분산만 키우는 경로 (Ch. 17)
+- variance-preserving (VP) path → 분산 보존(VP) 경로 — $\alpha_t^2 + \sigma_t^2 = 1$을 유지하는 DDPM 연속 경로 (Ch. 17)
 - vision transformer, patch embedding, & spatial permutation probe → 비전 트랜스포머, 패치 임베딩 및 공간 순열 프로브 — 11.5 stride-p conv stem tokenizing p x p patches plus <cls> readout; abbr: ViT
 - vp / ve gaussian paths & log-snr → 분산 보존/분산 폭발 가우스 경로와 로그 신호 대 잡음비 — 17.2.1.1; abbr: VP, VE, log-SNR
 - wake word → 호출어 — spoken trigger phrase ('Hey Siri', 'Alexa')
