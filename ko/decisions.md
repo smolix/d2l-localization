@@ -10,6 +10,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - active parameters (MoE) → 활성 매개변수 — distinct from activation tensor 활성화값; 활성 파라미터 accepted
 - adaptive overfitting → 적응적 과적합 — test-set selection bias when model choices depend on prior test queries
 - aleatoric uncertainty & epistemic uncertainty → 우연적 불확실성과 인식적 불확실성 — irreducible data noise vs. 1/sqrt(n)-reducible parameter ignorance
+- aliasing & blur-pool → 에일리어싱과 블러 풀링 — high-frequency stride-2 subsampling distortion and pre-subsampling box/low-pass smoothing (Zhang, 2019)
 - argument (Python function call) → 인자 — distinct from learnable model parameter 매개변수
 - arithmetic intensity (Roofline) → 산술 강도 — FLOPs per byte transferred (연산 강도 accepted)
 - asynchronous command queue, synchronization point, & pinned memory → 비동기 명령 큐, 동기화 지점 및 고정 메모리 — non-blocking GPU kernel dispatch, host scalar readout stalls, and page-locked DMA host buffers
@@ -19,6 +20,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - attention sink → 어텐션 싱크 — Ch. 11 KV-cache initial-token sink; never 어텐션 풀링
 - attention with linear biases → 선형 편향 어텐션 — 10.4 Positional Information; abbr: ALiBi
 - backpropagation / backward pass → 역전파 — paired with 순전파 (forward propagation / forward pass)
+- banded matrix & locally connected layer → 띠행렬과 지역 연결 층 — unrolled sparse convolution matrix W vs. untied local-window layer before weight sharing
 - base model / foundation model → 기반 모델 / 파운데이션 모델 — pretrained backbone before task adaptation
 - batch normalization → 배치 정규화 — distinct from regularization 정칙화
 - behavior cloning & dagger → 행동 복제와 데이터셋 집계 알고리즘 — 14.5 Learning from Demonstrations; abbr: BC, DAgger
@@ -33,6 +35,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - bootstrap (statistical resampling) → 부트스트랩 — Ch. 36.5 resampling; distinct from RL TD 부트스트래핑
 - bootstrap, permutation test, & benjamini–hochberg fdr → 부트스트랩, 순열 검정 및 Benjamini–Hochberg 거짓 발견율 제어 — 36.5 Statistics; abbr: FDR, BH
 - bootstrapping (TD reinforcement learning) → 부트스트래핑 — Ch. 14.3 TD target update from an estimate
+- boundary condition, reflect (mirror) padding, & replicate padding → 경계 조건, 반사 패딩(대칭 패딩) 및 복제 패딩 — zero-padding border darkening vs. constant-preserving border extensions
 - caching allocator (three GPU memory views) → 캐싱 할당자 — live tensor bytes nested inside the framework's reserved slab pool and CUDA driver allocation (nvidia-smi)
 - catastrophic cancellation → 파국적 상쇄 — leading-digit loss when subtracting nearly equal floats
 - central difference & forward difference → 중심 차분과 전방 차분 — O(h^2) vs. O(h) finite-difference approximations
@@ -50,6 +53,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - consistency model, meanflow, & flow-map distillation → 일관성 모델, MeanFlow 및 플로 맵 증류 — 17.8.2 Flow Maps; abbr: CM, MeanFlow, DMD
 - continuous batching & chunked prefill → 연속 배칭과 청크 프리필 — 30.2 Continuous Batching and Chunked Prefill; 39.7 Model Serving
 - contrast detector (MLP hidden weights) → 대비 패턴 / 대비 검출기 — adjacent excitatory/inhibitory regions in W^{(1)} replacing whole-garment templates
+- convolutional encoder & dense classification head → 합성곱 인코더와 밀집 분류 헤드 — LeNet two-stage spatial feature extractor and flattened MLP classifier
 - covariate shift, label shift, & concept shift → 공변량 이동, 레이블 이동 및 개념 이동 — shifts in p(x) alone, p(y) alone, or conditional p(y | x)
 - credit assignment (reinforcement learning) → 신뢰 할당 — 신용 할당 accepted
 - critic (actor-critic RL) → 크리틱 — 액터–크리틱 (Actor–Critic) 가치 신경망
@@ -65,9 +69,11 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - decoupled weight decay → 분리된 가중치 감쇠 — 35.5.3 Decoupled Weight Decay & §9.5 AdamW; abbr: AdamW
 - deltanet, gated deltanet, & hybrid ssm–attention architectures → Delta 규칙, 게이트형 DeltaNet 및 하이브리드 아키텍처 — 12.7–12.8; abbr: DeltaNet
 - denoising score matching & tweedie's formula → 디노이징 스코어 매칭과 Tweedie 공식 — 17.1 Denoising and the Score; abbr: DSM
+- depthwise-separable convolution & grouped convolution → 깊이별 분리 합성곱과 그룹 합성곱 — factorizing c_i c_o all-to-all channel wiring into per-group or per-channel spatial filtering plus 1x1 mixing
 - design matrix → 설계 행렬 — X in R^{n x d} with one example per row
 - detach (computational graph) → 분리 — severing backward history via detach() / stop_gradient()
 - differential entropy → 미분 엔트로피 — continuous Shannon entropy h(X)
+- dilated convolution, dilation rate, effective kernel size, & gridding → 팽창 합성곱, 팽창률, 유효 커널 크기 및 격자 현상 — spacing taps d pixels apart (k' = d(k-1)+1) and sparse-lattice blind spots under constant dilation
 - discrete masked diffusion → 이산 마스크 확산 — 17.9 Discrete Diffusion
 - discriminator (GAN) → 판별자 — paired with 생성자 (generator)
 - domain classifier & classifier two-sample test → 도메인 분류기와 분류기 이표본 검정 — binary source-vs-target discriminator diagnosing distribution shift and estimating log density ratio
@@ -105,6 +111,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - Gaussian error linear unit & SiLU → 가우스 오차 선형 유닛과 SiLU — smooth rectifiers z Phi(z) and z sigma(z); abbr: GELU, SiLU
 - Gaussian process (GP) → 가우스 과정 — ko/style.md §5 Tier-1 mathematical eponym (가우시안 프로세스 accepted)
 - generalized advantage estimation → 일반화 어드밴티지 추정 — 15.1 Actor-Critic Methods; abbr: GAE
+- global pooling & global average pooling → 전역 풀링과 전역 평균 풀링 — collapsing H x W feature maps to a single channel vector for interior shift invariance; abbr: GAP
 - goodput (training / serving systems) → 유효 처리량 — gloss (goodput) on first use; 굿풋 accepted
 - gradient (multivariate derivative vector/tensor) → 그레이디언트 — distinct from 1D slope 기울기; keep 경사 in 경사 하강법 and 정책 경사
 - gradient-noise scale → 그레이디언트 잡음 스케일 — 9.8.1 The Gradient-Noise Scale
@@ -117,6 +124,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - homoscedastic → 등분산 — constant conditional noise variance sigma^2 across inputs
 - Huber loss & pinball loss → 후버 손실과 핀볼 손실 — robust quadratic-linear splice and quantile regression loss
 - hyperparameter → 하이퍼파라미터 — 초매개변수 accepted
+- im2col & patch matrix → im2col과 패치 행렬 — unfolding sliding windows into rows so 2D cross-correlation executes as one dense GEMM
 - implicit bias (minimum-norm interpolator & maximum-margin separator) → 암묵적 편향 (최소 노름 보간기와 최대 마진 분리기) — unregularized GD geometry under squared vs. logistic loss
 - importance weight, density ratio, & effective sample size → 중요도 가중치, 밀도비 및 유효 표본 크기 — beta(x) = p_T(x)/p_S(x) reweighting and n_eff = (sum beta_i)^2 / sum beta_i^2
 - imputation & missingness indicator → 대체와 결측 지시자 — filling NaNs (평균 대체, 중앙값 대체) plus binary 0/1 missingness column
@@ -149,6 +157,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - likelihood → 가능도 — KMS/KSS standard; gloss (likelihood, 우도) once at definition; distinguish 최대 가능도 추정량 (estimator) from 추정 (estimation)
 - linear attention → 선형 어텐션 — 10.6.2 Linear Attention
 - linear–quadratic regulator & model predictive control → 선형 이차 조절기와 모델 예측 제어 — 14.6; abbr: LQR, iLQR, MPC
+- locality & translation equivariance → 지역성과 평행이동 등변성 — the two spatial symmetries reducing a 2D dense layer to a shared-kernel convolutional layer
 - log-RMSE, target leakage, & target encoding → 로그 RMSE, 타깃 누수 및 타깃 인코딩 — relative log-price error, post-outcome feature leakage, and out-of-fold category-mean encoding
 - log-sum-exp & softplus → log-sum-exp 함수와 소프트플러스 — smooth convex upper bounds log sum_k exp(o_k) and log(1 + exp(x))
 - logit → 로짓 — unnormalized pre-softmax score
@@ -157,6 +166,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - markov decision process → 마르코프 결정 과정 — 14.1 Markov Decision Processes; abbr: MDP, POMDP
 - matrix-state recurrence & gated linear attention → 행렬 상태 순환과 게이트형 선형 어텐션 — 12.6; abbr: GLA, RetNet
 - maximal update parametrization → 최대 업데이트 매개변수화 — 9.9.2 Maximal Update Parametrization (μP); abbr: μP, muP
+- maximum pooling & average pooling → 최대 풀링과 평균 풀링 — parameter-free sliding-window max (padded with -inf) vs. mean reduction
 - memory footprint → 메모리 사용량 — 메모리 점유량 accepted; never bare 메모리
 - memory-bandwidth-bound (Roofline) → 메모리 대역폭 병목 — short form 메모리 병목
 - meta device (zero-allocation shape inspection) → 메타 장치 — abstract shape/dtype tracing (torch.device('meta'), nnx.eval_shape) without allocating tensor storage
@@ -168,6 +178,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - module tree & registry → 모듈 트리와 레지스트리 — hierarchical module container table traversed recursively by optimizers, checkpoints, and device moves
 - multi-head latent attention → 멀티헤드 잠재 어텐션 — 11.3.3.2 Low-Rank Key–Value Projections; abbr: MLA
 - multilayer perceptron & exclusive-OR → 다층 퍼셉트론과 배타적 논리합 — stacked affine + nonlinear hidden layers overcoming linear monotonicity/XOR limits; abbr: MLP, XOR
+- multiply-adds (MACs) & activation memory → 곱셈-덧셈(MACs)과 활성화 메모리 — h_o w_o c_o c_i k_h k_w arithmetic cost vs. h_o w_o c_o forward cache dominated by early high-res layers
 - muon → Muon — 9.6 Muon optimizer; keep Latin script
 - negative sampling → 네거티브 샘플링 — never 음수 샘플링 (AWS-MT bug)
 - newton–schulz iteration → Newton–Schulz 반복 — 9.6.2 Orthogonalization by Newton–Schulz
@@ -192,9 +203,11 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - parameter (learnable model weight/bias) → 매개변수 — 파라미터 and statistical 모수 accepted
 - partial observability → 부분 관측성 — POMDP setting where observations hide part of true state
 - partition function → 분배 함수 — normalizing constant Z(theta)
+- patchify stem → 패치화 스템 — non-overlapping k x k stride-k convolution partitioning an image into patch tokens
 - patience & grokking → 인내심과 그로킹 — consecutive non-improving epochs before early stopping vs. delayed sudden generalization under weight decay
 - performative prediction & feedback loop → 수행적 예측과 피드백 루프 — deployment predictions reshaping future data distributions
 - perplexity → 혼란도 — gloss (perplexity, 퍼플렉시티) on first use; never 당혹감
+- pixel-shuffling control experiment → 픽셀 셔플링 통제 실험 — applying one fixed random permutation across all 784 pixels to isolate 2D spatial inductive bias
 - pooling → 풀링 — 풀링 층, 최대 풀링, 평균 풀링, 전역 평균 풀링, 어텐션 풀링
 - post-training → 사후 학습 — 포스트 트레이닝 / 사후 훈련 accepted; 학습 후 양자화 for PTQ
 - power iteration → 거듭제곱 반복 — repeated multiplication A^k x aligning with dominant eigenvector
@@ -219,6 +232,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - random-label memorization & interpolation threshold → 무작위 레이블 암기와 보간 임계점 — fitting corrupted labels to zero training error and the ill-conditioned cliff at h = n
 - rank (matrix) → 랭크 — 저랭크 근사, 저랭크 적응; gloss 계수(rank) at Ch. 33 definition so it never collides with polynomial 계수 (coefficient)
 - recall (classification metric) → 재현율 — 민감도 (sensitivity) accepted at definition
+- receptive field & effective receptive field → 수용 영역과 유효 수용 영역 — theoretical (2L+1) input support vs. Gaussian center-weighted gradient sensitivity (Luo et al., 2016)
 - rectified flow & reflow → 정류 흐름과 리플로 — 17.8.1.2 Reflow & §38.7.2; gloss (Rectified Flow)
 - rectified linear unit, dead ReLU, & leaky ReLU → 정류 선형 유닛, 죽은 ReLU 및 Leaky ReLU — max(z, 0), permanently zeroed unit (z < 0 everywhere), and max(z, alpha z); abbr: ReLU
 - regularization → 정칙화 — KMS & TERMINOLOGY.md standard; gloss (regularization, 규제) once in §2.7; never 정규화!
@@ -243,6 +257,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - selective state space model → 선택적 상태 공간 모델 — 12.5 Selective State Space Models; abbr: Mamba
 - sharding (distributed training state) → 샤딩 — ZeRO / FSDP; distinct from tensor 슬라이싱 (slicing)
 - shatter & uniform convergence → 산산조각 내다와 균등 수렴 — realizing all 2^m labelings on m points and bounding sup_{f in F} |eps_D(f) - eps(f)|
+- shift operator & Toeplitz matrix → 이동 연산자와 퇴플리츠 행렬 — [T_v X]_{i,j} = [X]_{i-v_1, j-v_2} and constant-along-diagonals equivariant weight matrix
 - shrinkage & soft-thresholding → 수축과 소프트 임곗값 처리 — ridge directional shrinkage factor vs. l_1 proximal operator
 - slope (1D line derivative) → 기울기 — distinct from multivariate gradient 그레이디언트
 - soft actor–critic & maximum-entropy rl → 소프트 액터-크리틱과 최대 엔트로피 강화 학습 — 15.5; abbr: SAC
@@ -269,6 +284,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - temporal-difference learning, sarsa, & q-learning → 시간차 학습, SARSA 및 Q-러닝 — 14.3 Temporal-Difference Learning; abbr: TD, SARSA
 - time to first token & time per output token → 첫 토큰 지연 시간과 출력 토큰당 소요 시간 — 39.7.1 Workloads and Latency Metrics; abbr: TTFT, TPOT
 - token / tokenization / vocabulary / tokenizer → 토큰 / 토큰화 / 어휘 사전 / 토크나이저 — 단어 집합 accepted for vocabulary
+- tolerance to small shifts → 미세 이동에 대한 내성 — local stride-k pooling absorbing (k-1)/k of 1-pixel shifts within blocks while jumping across block boundaries
 - trace (matrix) → 대각합 — 트레이스 accepted
 - translation invariance → 평행이동 불변성 — never 번역 불변성 (AWS-MT bug)
 - truncated normal & gain-scaled initialization → 절단 정규 분포와 이득 스케일링 초기화 — redrawing tail samples beyond +-2 sigma and scaling std by g / sqrt(n_in)
