@@ -354,8 +354,8 @@ Un método actor-crítico pondera el gradiente de política con el error TD de u
     1. Mueva la línea que calcula `delta` por encima de las pasadas del
        crítico, de modo que el actor se pondere con los errores TD del crítico
        vigente cuando se recogió el lote. Entrene diez semillas con cada orden
-       y cuente las ejecuciones cuyos últimos diez lotes promedien menos de
-       300. ¿Por qué importa más el orden con veinte pasadas que con una?
+       y cuente las ejecuciones cuyos últimos diez lotes promedien menos de 300.
+       ¿Por qué importa más el orden con veinte pasadas que con una?
    :exlabel:`ex_actor-critic-critic-passes`
 
 <!--en:74a551db-->

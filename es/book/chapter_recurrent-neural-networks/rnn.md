@@ -214,10 +214,10 @@ A partir de la pérdida de validación final, calculamos tanto la perplejidad de
 La perplejidad de validación, que antes se situaba entre 85 y 100, baja a cerca de 60. Con ello, la tasa pasa de entre 2.3 y 2.4 bits por byte a unos 2.1 bits por byte.
 
 <!--en:62e01890-->
-### Comparación con Kneser–Ney y horizonte efectivo de contexto
+### Comparación con Kneser-Ney y horizonte efectivo de contexto
 
 <!--en:a77bfe1a-->
-¿Cómo se comparan estos 2.1 bits por byte con el resultado del suavizado de Kneser–Ney interpolado (:numref:`subsec_kneser-ney`)? Los $1.9$ bits por byte que alcanzó el modelo de trigramas de Kneser–Ney en la :numref:`sec_language-model` corresponden a otra preparación del texto. Allí se pasó el texto a minúsculas y solo se conservaron las letras y los espacios. Aquí modelamos la novela corta en su forma original, con mayúsculas, signos de puntuación y saltos de línea. Para que la comparación sea directa, ajustamos modelos de $n$-gramas con suavizado de Kneser–Ney ($n = 2, 3, 4$) con exactamente los mismos 50 000 tokens BPE de entrenamiento y los evaluamos en `val[32:]`. Cada token se evalúa como valor objetivo final de su ventana de validación de 32 tokens.
+¿Cómo se comparan estos 2.1 bits por byte con el resultado del suavizado de Kneser-Ney interpolado (:numref:`subsec_kneser-ney`)? Los $1.9$ bits por byte que alcanzó el modelo de trigramas de Kneser-Ney en la :numref:`sec_language-model` corresponden a otra preparación del texto. Allí se pasó el texto a minúsculas y solo se conservaron las letras y los espacios. Aquí modelamos la novela corta en su forma original, con mayúsculas, signos de puntuación y saltos de línea. Para que la comparación sea directa, ajustamos modelos de $n$-gramas con suavizado de Kneser-Ney ($n = 2, 3, 4$) con exactamente los mismos 50 000 tokens BPE de entrenamiento y los evaluamos en `val[32:]`. Cada token se evalúa como valor objetivo final de su ventana de validación de 32 tokens.
 
 <!--en:dff26740-->
 Para evaluar la RNN entrenada con exactamente los mismos tokens reservados para validación (`val[32:]`), seleccionamos la rebanada `[start:stop]` de ventanas de validación. Los valores objetivo finales de esas ventanas cubren `val[32:]`.
@@ -232,13 +232,13 @@ La RNN y el modelo de trigramas obtienen casi el mismo promedio en bits por byte
 Los dos modelos empatan en promedio, pero difieren al comparar las probabilidades que asignan a cada token. La RNN asigna una probabilidad mayor a cerca de la mitad de los tokens y el modelo de trigramas, a la otra mitad. La mezcla obtiene unos 0.06 bits por byte menos que el modelo de trigramas y supera así a ambos modelos por separado.
 
 <!--en:7b751c7f-->
-La mezcla solo puede mejorar el resultado en los casos en que los dos modelos asignan probabilidades distintas. Por tanto, los modelos han aprendido aspectos en parte distintos del texto. Esto hace que el empate resulte aún más sorprendente. ¿Por qué una red recurrente que lee los 32 tokens anteriores queda en torno a $\approx 2.1$ bits por byte, igual que un modelo de trigramas de Kneser–Ney que solo consulta los dos últimos? Para ver cuánto contexto aprovecha la RNN entrenada, representamos la media de bits por byte en validación para cada posición de la ventana, $1, \ldots, 32$, y la comparamos con el resultado del modelo de referencia de trigramas de Kneser–Ney.
+La mezcla solo puede mejorar el resultado en los casos en que los dos modelos asignan probabilidades distintas. Por tanto, los modelos han aprendido aspectos en parte distintos del texto. Esto hace que el empate resulte aún más sorprendente. ¿Por qué una red recurrente que lee los 32 tokens anteriores queda en torno a $\approx 2.1$ bits por byte, igual que un modelo de trigramas de Kneser-Ney que solo consulta los dos últimos? Para ver cuánto contexto aprovecha la RNN entrenada, representamos la media de bits por byte en validación para cada posición de la ventana, $1, \ldots, 32$, y la comparamos con el resultado del modelo de referencia de trigramas de Kneser-Ney.
 
 <!--en:4c72dc90-->
 La curva explica el empate. Casi toda la mejora se obtiene con el segundo token de contexto, que reduce la pérdida en unos 0.15 bits por byte, de unos 2.3 a unos 2.14. Con el tercer token, la pérdida baja una o dos centésimas más. Desde la posición 4 hasta la 32, la curva es plana. Aunque en la pasada hacia adelante el estado oculto *puede* depender de los 32 tokens, el modelo entrenado solo aprovecha los dos o tres últimos.
 
 <!--en:d949a1e6-->
-¿Por qué tan pocos? Una posible explicación está en la optimización. El gradiente que permitiría a la celda aprender a usar un token lejano se atenúa en cada paso hacia atrás. En la :numref:`sec_bptt` mediremos esa atenuación. La otra explicación está en los datos. Puede que 50 000 tokens de entrenamiento aporten poca información para aprender a predecir un token a partir de los que lo preceden en más de dos o tres posiciones. Los resultados que mostramos arriba para los modelos de Kneser–Ney respaldan esta segunda explicación. Estos modelos se ajustan mediante recuentos, sin gradientes que puedan desvanecerse, y su mejora se estabiliza con la misma longitud de contexto. El modelo de trigramas mejora en 0.15 bits por byte el resultado del modelo de bigramas, y el de 4-gramas mejora el de trigramas en solo 0.01. El experimento no permite distinguir entre las dos explicaciones. Para distinguirlas, necesitaríamos entrenar con los mismos tokens un modelo cuyos gradientes persistan incluso con retardos largos. En el :numref:`chap_modern_rnn` construiremos modelos de este tipo.
+¿Por qué tan pocos? Una posible explicación está en la optimización. El gradiente que permitiría a la celda aprender a usar un token lejano se atenúa en cada paso hacia atrás. En la :numref:`sec_bptt` mediremos esa atenuación. La otra explicación está en los datos. Puede que 50 000 tokens de entrenamiento aporten poca información para aprender a predecir un token a partir de los que lo preceden en más de dos o tres posiciones. Los resultados que mostramos arriba para los modelos de Kneser-Ney respaldan esta segunda explicación. Estos modelos se ajustan mediante recuentos, sin gradientes que puedan desvanecerse, y su mejora se estabiliza con la misma longitud de contexto. El modelo de trigramas mejora en 0.15 bits por byte el resultado del modelo de bigramas, y el de 4-gramas mejora el de trigramas en solo 0.01. El experimento no permite distinguir entre las dos explicaciones. Para distinguirlas, necesitaríamos entrenar con los mismos tokens un modelo cuyos gradientes persistan incluso con retardos largos. En el :numref:`chap_modern_rnn` construiremos modelos de este tipo.
 
 <!--en:6aa8a5c8-->
 ## Generación de texto
@@ -286,7 +286,7 @@ Por último, mostramos la perplejidad de validación del modelo con la implement
 ## Resumen
 
 <!--en:3a785703-->
-Una red neuronal recurrente actualiza un estado oculto de tamaño fijo a partir de la entrada actual y del estado anterior. Para ello usa los mismos pesos en todos los pasos temporales. Así, el uso de memoria y el costo de cálculo por paso se mantienen constantes, a costa de perder información al comprimir el historial en el vector de estado. Un modelo de lenguaje con RNN combina una tabla de embeddings, una celda recurrente con activación $\tanh$ y una proyección de salida cuya dimensión es el tamaño del vocabulario. Esta proyección concentra el 89 % de los parámetros del modelo de referencia. El modelo se entrena con teacher forcing para minimizar la entropía cruzada por token. El recorte de gradientes por norma global (véase la :eqref:`eq_grad_clipping`) evita que los picos del gradiente desestabilicen el entrenamiento cuando la tasa de aprendizaje es alta. En *The Time Machine*, los embeddings más anchos y el dropout llevan a la RNN entrenada con SGD a $\approx 2.1$ bits por byte, a la par del modelo de trigramas con suavizado de Kneser–Ney interpolado. En la práctica, la RNN básica entrenada solo aprovecha los dos o tres últimos tokens de contexto. En la :numref:`sec_bptt` mediremos hasta dónde se propagan sus gradientes.
+Una red neuronal recurrente actualiza un estado oculto de tamaño fijo a partir de la entrada actual y del estado anterior. Para ello usa los mismos pesos en todos los pasos temporales. Así, el uso de memoria y el costo de cálculo por paso se mantienen constantes, a costa de perder información al comprimir el historial en el vector de estado. Un modelo de lenguaje con RNN combina una tabla de embeddings, una celda recurrente con activación $\tanh$ y una proyección de salida cuya dimensión es el tamaño del vocabulario. Esta proyección concentra el 89 % de los parámetros del modelo de referencia. El modelo se entrena con teacher forcing para minimizar la entropía cruzada por token. El recorte de gradientes por norma global (véase la :eqref:`eq_grad_clipping`) evita que los picos del gradiente desestabilicen el entrenamiento cuando la tasa de aprendizaje es alta. En *The Time Machine*, los embeddings más anchos y el dropout llevan a la RNN entrenada con SGD a $\approx 2.1$ bits por byte, a la par del modelo de trigramas con suavizado de Kneser-Ney interpolado. En la práctica, la RNN básica entrenada solo aprovecha los dos o tres últimos tokens de contexto. En la :numref:`sec_bptt` mediremos hasta dónde se propagan sus gradientes.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -330,7 +330,7 @@ Una red neuronal recurrente actualiza un estado oculto de tamaño fijo a partir 
 
 <!--en:afee1e6d-->
 1. [code] **Adam.** Entrene el modelo de embeddings más anchos con el optimizador Adam de la :numref:`sec_adam` en lugar de SGD. Cree una subclase de `RNNLMScratch` y redefina `configure_optimizers` para que devuelva Adam con una tasa de aprendizaje de 0.003. Mantenga el umbral de recorte en 1.
-    1. Con `emb_dropout=0.2`, evalúe los tokens `val[32:]` como en la comparación anterior. Compare el resultado en bits por byte con los del modelo entrenado con SGD, el trigrama y el 4-grama de Kneser–Ney y la mezcla de la RNN y el trigrama con $\lambda = 0.5$.
+    1. Con `emb_dropout=0.2`, evalúe los tokens `val[32:]` como en la comparación anterior. Compare el resultado en bits por byte con los del modelo entrenado con SGD, el trigrama y el 4-grama de Kneser-Ney y la mezcla de la RNN y el trigrama con $\lambda = 0.5$.
     1. Registre la pérdida de validación después de cada época, tanto con `emb_dropout=0.1` como con 0.2. ¿En qué época se alcanza el mínimo en cada caso? ¿Qué ocurre después?
     1. Vuelva a medir cuánto se desplazan las filas de la tabla de embeddings durante el entrenamiento. ¿Por qué se desplazan más con Adam que con SGD?
 
@@ -359,7 +359,7 @@ Una red neuronal recurrente actualiza un estado oculto de tamaño fijo a partir 
 [Discusiones](https://d2l.discourse.group/t/18014)
 
 <!--en:6096a66f-->
-Redes neuronales recurrentes<br>**recurrencia del estado oculto · compartición de pesos · memoria constante · teacher forcing · recorte de gradientes · comparación con Kneser–Ney · API de los frameworks**
+Redes neuronales recurrentes<br>**recurrencia del estado oculto · compartición de pesos · memoria constante · teacher forcing · recorte de gradientes · comparación con Kneser-Ney · API de los frameworks**
 
 <!--en:c90cea75-->
 ::: {.slide title="Por qué los modelos neuronales de ventana fija tienen un horizonte limitado"}
@@ -572,19 +572,19 @@ Al entrenar `RNNLMScratch` con $d = 512$, $h = 128$, `emb_dropout = 0.1` y `drop
 - **Mejora en validación:** La perplejidad de validación baja de $85\text{--}100$ a $\sim 60$. En bits por byte, esto equivale a pasar de $2.3\text{--}2.4$ a $\mathbf{\approx 2.1\text{ bpb}}$.
 
 <!--en:f5b49679-->
-::: {.slide title="Comparación de la RNN con modelos de n-gramas con suavizado de Kneser–Ney"}
+::: {.slide title="Comparación de la RNN con modelos de n-gramas con suavizado de Kneser-Ney"}
 
 <!--en:eb709ea0-->
 [Modelo neuronal frente a modelos de referencia clásicos basados en recuentos]{.kicker}
 
 <!--en:7cd6c4d9-->
-¿Cómo se compara la RNN entrenada ($\approx 2.1$ bits por byte) con los modelos de $n$-gramas con suavizado de Kneser–Ney interpolado ($n = 2, 3, 4$)? Todos se entrenan con exactamente los mismos 50 000 tokens BPE y se evalúan en `val[32:]`.
+¿Cómo se compara la RNN entrenada ($\approx 2.1$ bits por byte) con los modelos de $n$-gramas con suavizado de Kneser-Ney interpolado ($n = 2, 3, 4$)? Todos se entrenan con exactamente los mismos 50 000 tokens BPE y se evalúan en `val[32:]`.
 
 <!--en:9bbd125c-->
-- **Empate casi exacto en $\approx 2.1$ bits por byte:** La RNN con una ventana de 32 tokens obtiene casi el mismo resultado que el trigrama de Kneser–Ney ($2.09$ bits por byte) y el 4-grama ($2.08$ bits por byte), que solo consultan los 2 o 3 tokens anteriores, respectivamente.
+- **Empate casi exacto en $\approx 2.1$ bits por byte:** La RNN con una ventana de 32 tokens obtiene casi el mismo resultado que el trigrama de Kneser-Ney ($2.09$ bits por byte) y el 4-grama ($2.08$ bits por byte), que solo consultan los 2 o 3 tokens anteriores, respectivamente.
 
 <!--en:869ade2a-->
-- **Errores complementarios (Mikolov et al., 2011):** Aunque el promedio de bits por byte es casi idéntico, cada modelo asigna mayor probabilidad que el otro a cerca de la mitad de los tokens de validación ($\approx 50\%$). La RNN usa representaciones semánticas continuas y Kneser–Ney distingue secuencias exactas de tokens. La mezcla $50/50$ de ambos, $0.5\,P_{\textrm{RNN}} + 0.5\,P_{\textrm{KN}}$, obtiene $\approx 0.06$ bits por byte menos que el trigrama por sí solo.
+- **Errores complementarios (Mikolov et al., 2011):** Aunque el promedio de bits por byte es casi idéntico, cada modelo asigna mayor probabilidad que el otro a cerca de la mitad de los tokens de validación ($\approx 50\%$). La RNN usa representaciones semánticas continuas y Kneser-Ney distingue secuencias exactas de tokens. La mezcla $50/50$ de ambos, $0.5\,P_{\textrm{RNN}} + 0.5\,P_{\textrm{KN}}$, obtiene $\approx 0.06$ bits por byte menos que el trigrama por sí solo.
 
 <!--en:3429193f-->
 ::: {.slide title="Análisis del horizonte efectivo de contexto de la RNN"}
@@ -599,7 +599,7 @@ Para entender el empate entre una red recurrente con 32 tokens de contexto y un 
 - **Caída pronunciada con $k = 1 \to 2$ y posterior estabilización:** La pérdida de validación baja de $\approx 2.3$ bits por byte con 1 token de contexto a $\approx 2.14$ bits por byte con 2 tokens. Con 3 tokens disminuye entre $0.01$ y $0.02$ bits por byte más y luego **se mantiene en $\approx 2.12$ bits por byte desde la posición 4 hasta la 32**.
 
 <!--en:f6962e48-->
-- **Dos posibles causas que el experimento no distingue:** En la *optimización*, los gradientes se atenúan con cada paso hacia atrás (§{sec_bptt}). En cuanto a los *datos*, los modelos de Kneser–Ney se ajustan mediante recuentos y su mejora se estabiliza con la misma longitud de contexto ($2.24 \to 2.09 \to 2.08$ bits por byte para $n = 2, 3, 4$). Es posible que 50 000 tokens aporten poca información para predecir a partir de tokens más lejanos.
+- **Dos posibles causas que el experimento no distingue:** En la *optimización*, los gradientes se atenúan con cada paso hacia atrás (§{sec_bptt}). En cuanto a los *datos*, los modelos de Kneser-Ney se ajustan mediante recuentos y su mejora se estabiliza con la misma longitud de contexto ($2.24 \to 2.09 \to 2.08$ bits por byte para $n = 2, 3, 4$). Es posible que 50 000 tokens aporten poca información para predecir a partir de tokens más lejanos.
 
 <!--en:16b90f70-->
 ::: {.slide title="Generación autorregresiva de texto y bucles en la decodificación voraz"}
@@ -704,4 +704,4 @@ Comprobar lo aprendido sobre cómo varía el número de parámetros de una RNN, 
 | **Recorte de gradientes por norma global** | $\mathbf{g} \leftarrow \min(1, \theta / \|\mathbf{g}\|)\mathbf{g}$ | Norma global $\|\mathbf{g}\|$ calculada sobre el gradiente de todos los parámetros de $\Theta$ | Con una tasa de aprendizaje de $\eta = 4$, limita las actualizaciones de los pesos cuando el crecimiento de las matrices jacobianas produce picos en el gradiente |
 
 <!--en:89b1cd36-->
-| **Horizonte efectivo de contexto** | Pérdida en la posición $k \in \{1, \ldots, 32\}$ de la ventana | Se mantiene en $\approx 2.12$ bits por byte para $k \ge 4$ | La RNN básica con activación $\tanh$ iguala al modelo de 3-gramas con suavizado de Kneser–Ney. Solo aprovecha los últimos 2-3 tokens (por la atenuación de los gradientes, la escasez de datos o ambas causas) |
+| **Horizonte efectivo de contexto** | Pérdida en la posición $k \in \{1, \ldots, 32\}$ de la ventana | Se mantiene en $\approx 2.12$ bits por byte para $k \ge 4$ | La RNN básica con activación $\tanh$ iguala al modelo de 3-gramas con suavizado de Kneser-Ney. Solo aprovecha los últimos 2-3 tokens (por la atenuación de los gradientes, la escasez de datos o ambas causas) |

@@ -1,5 +1,5 @@
 # UI strings and settings for Español (es): the D2L_LOCALE_FILE of `l10n build es`.
-# Generated from d2l-neu i18n/en.yml by `l10n strings es`; edit the values. Keys marked "# TODO translate" still hold the English text.
+# Generated from d2l-neu i18n/en.yml by `l10n strings es`.
 
 # UI string catalog of the book: every piece of text the build emits outside
 # the chapter sources (navbar, injected HTML/JS, slide index and templates,
@@ -115,19 +115,19 @@ notebook.open_download: "Descargar el cuaderno para {fw}"
 # ── Mobile navigation drawer (_d2l-mobilenav.html) ───────────────────────────
 mobilenav.open: "Abrir el menú"
 mobilenav.home: "Inicio"
-mobilenav.home_alt: "Dive into Deep Learning — Inicio"
+mobilenav.home_alt: "Dive into Deep Learning: Inicio"
 mobilenav.close: "Cerrar"
 mobilenav.contents: "Índice"
 mobilenav.menu: "Menú"
 
 # ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
-languages.current: "idioma actual"
+languages.current: "Idioma actual"
 notfound.title: "Página no encontrada"
 notfound.text: "Esta página no existe en esta edición del libro. En unos instantes se abrirá la página de inicio."
 notfound.link: "Ir a la página de inicio"
 
 # ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
-deck.home_title: "Dive into Deep Learning — Página de inicio del libro"
+deck.home_title: "Dive into Deep Learning: Página de inicio del libro"
 deck.book_chapter: "Capítulo del libro"
 deck.fullscreen: "Pantalla completa"
 deck.fullscreen_title: "Activar o desactivar la pantalla completa (atajo: F)"
@@ -193,7 +193,7 @@ pdf.version: "{book}, versión {date}."
 
 # ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
 notebooks.readme: |2
-  # {book} — Cuadernos de {fw}
+  # {book}: Cuadernos de {fw}
 
   Estos cuadernos de {fw} ya se han ejecutado e incluyen los resultados obtenidos y las
   figuras a las que hacen referencia. También se incluyen el código fuente correspondiente
