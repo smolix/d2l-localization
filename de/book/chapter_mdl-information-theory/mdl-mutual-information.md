@@ -879,7 +879,7 @@ Lösen Sie die drei Aufgaben:
 [Überprüfen Sie Ihr Verständnis]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:61ccedf4-->
 1. **Zweimaliges Kippen in Folge:** $I(X; Y) = \ln 2 - H_b(0.1) = 0.368\text{ nats}$. Die zusammengesetzte Kippwahrscheinlichkeit beträgt $0.1(0.8) + 0.9(0.2) = 0.26$, also gilt $I(X; Z) = \ln 2 - H_b(0.26) = 0.120\text{ nats}$. Aus der Markov-Kette $X \to Y \to Z$ folgt $I(X; Z \mid Y) = 0$, und die Kettenregel liefert $I(X; Y \mid Z) = 0.368 - 0.120 = 0.248\text{ nats}$.

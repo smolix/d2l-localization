@@ -442,7 +442,7 @@ Prüfen Sie Ihr Verständnis der Parametrisierung nach Breite anhand dreier konk
 2. **Fehler im Koordinatentest erkennen:** Sie implementieren $\mu\text{P}$ mit $m = n/n_{\text{base}} \ge 1$ und setzen die Lernrate der versteckten Gewichtsmatrizen korrekt auf $\eta/m$. Sie vergessen jedoch, die Ausgabelogits durch $m$ zu teilen. Wie sehen die 4 Kurven des Koordinatentests nach 1 Schritt aus?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:b57ef8f1-->
 1. Schritt 1 ändert die Schichtausgabe um $\Theta(\eta \cdot \text{fan-in})$: (a) `fc_in` hat den festen Fan-in $784$ $\to$ **$1\times$ (unverändert)**. (b) `fc_h1` und (c) `fc_out` haben beide den Fan-in $n$ $\to$ **$2\times$ so große Änderung**.

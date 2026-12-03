@@ -127,7 +127,7 @@ Berechnen wir Ableitungen, indem wir adjungierte Variablen von der Ausgabe zurü
 Das Framework liefert $(73472, 73472, -68224, -68224)$. Diese Werte stimmen exakt mit den von Hand berechneten adjungierten Variablen überein. Jeder Zwischenwert ist nämlich eine ganze Zahl mit einem Betrag unter $2^{24}$ und lässt sich daher in einfacher Genauigkeit ohne Rundungsfehler darstellen.
 
 <!--en:674d3790-->
-Bisher war jeder Knoten in unseren Graphen ein Skalar. Die Multiplikationen konnten wir von Hand zählen. In einem realen neuronalen Netz bildet jede Schicht einen Vektor auf einen Vektor ab. Dadurch werden die Kantenableitungen zu Matrizen, und die Reihenfolge der Matrixmultiplikationen spielt eine weitaus größere Rolle als bei skalaren Multiplikationen. Diesen Schritt gehen wir in :numref:`sec_mdl-matrix-calculus`.
+Bisher war jeder Knoten in unseren Graphen ein Skalar. Die Multiplikationen konnten wir von Hand zählen. In einem realen neuronalen Netz bildet jede Schicht einen Vektor auf einen Vektor ab. Dadurch werden die Kantenableitungen zu Matrizen, und die Reihenfolge der Matrizenmultiplikationen spielt eine weitaus größere Rolle als bei skalaren Multiplikationen. Diesen Schritt gehen wir in :numref:`sec_mdl-matrix-calculus`.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung

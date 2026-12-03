@@ -50,7 +50,7 @@ Wie lautet der Gradient des erwarteten Ertrags, und lässt er sich aus den Episo
 ### Der einfachste Fall
 
 <!--en:74e9b017-->
-Betrachten wir einen Zustand und zwei Aktionen mit den Präferenzen $\theta_1$ und $\theta_2$. Aktion 1 bringt die Belohnung $1$, Aktion 2 die Belohnung $0$. Setzen wir $p = \pi_\theta(1)$. Die erwartete Belohnung ist $J(\theta) = p$. Nach :eqref:`eq_softmax_score` beträgt ihre Ableitung nach $\theta_1$ genau $p(1 - p)$. Angenommen, wir könnten $p$ nicht berechnen und nur Aktionen ausprobieren. Die Ableitung lässt sich dennoch als Mittelwert über die Aktionen der Strategie schreiben. Dazu multiplizieren und dividieren wir jeden Term mit bzw. durch $\pi_\theta(a)$:
+Betrachten wir einen Zustand und zwei Aktionen mit den Präferenzen $\theta_1$ und $\theta_2$. Aktion 1 bringt die Belohnung $1$, Aktion 2 die Belohnung $0$. Setzen wir $p = \pi_\theta(1)$. Die erwartete Belohnung ist $J(\theta) = p$. Nach :eqref:`eq_softmax_score` beträgt ihre Ableitung nach $\theta_1$ genau $p(1 - p)$. Angenommen, wir könnten $p$ nicht berechnen und nur Aktionen ausprobieren. Die Ableitung lässt sich dennoch als Mittelwert über die Aktionen der Strategie schreiben. Dazu multiplizieren und dividieren wir jeden Term mit beziehungsweise durch $\pi_\theta(a)$:
 
 <!--en:e1f13b10-->
 Schon eine einzige gezogene Aktion liefert also eine Schätzung der Ableitung, wenn wir ihre Belohnung mit ihrem Score multiplizieren. Mit Wahrscheinlichkeit $p$ ziehen wir Aktion 1 mit Belohnung $1$ und Score $1 - p$. Mit Wahrscheinlichkeit $1 - p$ ist die Belohnung null und damit auch die Schätzung. Der Mittelwert ist $p(1 - p)$, die Ableitung selbst. Das zweite Moment beträgt $p(1-p)^2$. Daraus ergibt sich die Standardabweichung $(1-p)\sqrt{p(1-p)}$. Ihr Verhältnis zum Mittelwert ist also
@@ -77,7 +77,7 @@ Auf dem See ist der Startzustand fest. Daher gilt $J(\theta) = V^{\pi_\theta}(s_
 ### Der Trick mit der logarithmischen Ableitung
 
 <!--en:ae8d4541-->
-Der Rechenschritt aus dem einfachsten Fall lässt sich unverändert übernehmen. Der Ertrag $R(\tau)$ einer festen Trajektorie hängt nicht von $\theta$ ab, nur ihre Wahrscheinlichkeit. Ziehen wir den Gradienten in die Summe und multiplizieren und dividieren wir mit bzw. durch $P(\tau;\theta)$, erhalten wir
+Der Rechenschritt aus dem einfachsten Fall lässt sich unverändert übernehmen. Der Ertrag $R(\tau)$ einer festen Trajektorie hängt nicht von $\theta$ ab, nur ihre Wahrscheinlichkeit. Ziehen wir den Gradienten in die Summe und multiplizieren und dividieren wir mit beziehungsweise durch $P(\tau;\theta)$, erhalten wir
 
 <!--en:5647e274-->
 also
@@ -275,7 +275,7 @@ Policy-Gradient-Verfahren verbessern eine parametrisierte Strategie $\pi_\theta$
 <!--en:1c0a1669-->
 1. [code] **Prüfung auf Erwartungstreue.** ● Der Test mit fünfzig Ziehungen aus dem Text kann keine Verzerrung nachweisen, die kleiner ist als das Rauschen dieser fünfzig Ziehungen. Ein empfindlicherer Test mittelt über $M$ Schätzungen. Bei einem erwartungstreuen Schätzer sinkt der Fehler des Mittelwerts mit wachsendem $M$ weiter. Bei einem verzerrten Schätzer nähert er sich der Verzerrung an.
     1. Ziehen Sie an den Parametern von `probe` insgesamt $M = 25{,}600$ Schätzungen mit `reinforce_estimate` bei $n = 1$. Tragen Sie den Fehler des fortlaufenden Mittelwerts relativ zu $\|$`g_exact`$\|$ gegen $M$ auf. Verwenden Sie logarithmische Achsen. Erklären Sie die Steigung der Kurve.
-    1. Wiederholen Sie die Messung mit einer neu erzeugten Umgebung, in der Sie `max_episode_steps` auf $20$ bzw. auf $10$ senken. Übergeben Sie diese Umgebung an `reinforce_estimate`, sodass `rollout` einige Episoden vorzeitig abbricht. Auf welchem Niveau pendelt sich jede Kurve ein? Für welche Zielfunktion liefern die abgebrochenen Episoden erwartungstreue Schätzungen des Gradienten?
+    1. Wiederholen Sie die Messung mit einer neu erzeugten Umgebung, in der Sie `max_episode_steps` auf $20$ beziehungsweise auf $10$ senken. Übergeben Sie diese Umgebung an `reinforce_estimate`, sodass `rollout` einige Episoden vorzeitig abbricht. Auf welchem Niveau pendelt sich jede Kurve ein? Für welche Zielfunktion liefern die abgebrochenen Episoden erwartungstreue Schätzungen des Gradienten?
    :exlabel:`ex_policy-gradient-testing-unbiasedness`
 
 <!--en:3ea06591-->
@@ -456,7 +456,7 @@ Trainieren wir `Policy.tabular(16, 4)` mit 12 Zufallsstartwerten über 256 Aktua
 Der Erwartungswert $\mathbb{E}_{\tau \sim P(\cdot; \theta)}$ bezieht sich auf die *aktuellen* Parameter $\theta$. Bereits nach einer einzigen Aktualisierung sind frühere Trajektorien daher veraltet:
 
 <!--en:61eb1b37-->
-- **Mehrbedarf an On-Policy-Daten:** Bis zu einem mittleren Batch-Ertrag von $0.70$ dauert es im Median $32$ Aktualisierungen ($4{,}313$ Schritte). Für 256 Aktualisierungen brauchen wir $\approx 27{,}000$ Schritte, gegenüber $\approx 3{,}500$ Schritten beim Off-Policy-Q-Learning auf demselben griffigen Eis.
+- **Mehrbedarf an On-Policy-Daten:** Bis zu einem mittleren Batchertrag von $0.70$ dauert es im Median $32$ Aktualisierungen ($4{,}313$ Schritte). Für 256 Aktualisierungen brauchen wir $\approx 27{,}000$ Schritte, gegenüber $\approx 3{,}500$ Schritten beim Off-Policy-Q-Learning auf demselben griffigen Eis.
 
 <!--en:6476c0b5-->
 ::: {.slide title="Exakter Policy-Gradient durch differenzierbares Lösen eines linearen Gleichungssystems"}
@@ -519,7 +519,7 @@ Prüfen Sie Ihr Verständnis der Score-Funktion, des Wegfalls der Übergangsterm
 3. **Skalierung mit der Batchgröße:** Bei der festgehaltenen Strategie hat ein Batch aus $n = 4$ Episoden den relativen RMS-Fehler $3.85$. Wie viele Episoden pro Batch braucht man ungefähr, um den relativen Fehler eines einzelnen Batchs unter $0.50$ zu senken?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:d09d7faa-->
 1. Nur die erfolgreiche Episode trägt etwas bei. In jedem ihrer 6 besuchten Zustände gilt $\hat{u}_s = \frac{\gamma^5}{16}(\mathbf{e}_{a_t} - \frac{1}{4}\mathbf{1})$. Das ergibt $+0.0363$ für die ausgeführte Aktion und $-0.0121$ für jede der drei anderen Aktionen.

@@ -114,7 +114,7 @@ Der folgende einfache Scheduler zeigt das Prinzip in wenigen Zeilen. In Aufgabe 
 Einige kommerzielle APIs berechnen für zwischengespeicherte Eingabetoken weniger. Die Regeln unterscheiden sich je nach Anbieter. Stehen gemeinsame, unveränderliche Inhalte vor dem variablen Teil eines Prompts, spart das in diesem Fall sowohl Geld als auch Prefill-Zeit.
 
 <!--en:761e9843-->
-**Spekulative Dekodierung und Quantisierung.** Ein kleines Entwurfsmodell schlägt mehrere Token vor. Das Zielmodell prüft sie in einem einzigen parallelen Durchlauf. Das beschleunigt die Dekodierung, wenn die meisten Vorschläge angenommen werden, und erhält die Zielverteilung. Durch Quantisierung muss die Engine bei der Dekodierung weniger Bytes lesen. Weniger Bytes pro Gewicht ergeben mehr Token pro Sekunde, bis bei den geringsten Bitbreiten die Güte leidet. Neuere Tensorkerne von NVIDIA unterstützen FP8 (ab den Generationen Hopper und Ada) und NVFP4 (ab Blackwell). vLLM und SGLang laden auch mit AWQ auf 4 Bit quantisierte Gewichte. Lokal erfüllen GGUF-Formate denselben Zweck.
+**Spekulative Dekodierung und Quantisierung.** Ein kleines Entwurfsmodell schlägt mehrere Token vor. Das Zielmodell prüft sie in einem einzigen parallelen Durchlauf. Das beschleunigt die Dekodierung, wenn die meisten Vorschläge angenommen werden, und erhält die Zielverteilung. Durch Quantisierung muss die Engine bei der Dekodierung weniger Bytes lesen. Weniger Bytes pro Gewicht ergeben mehr Token pro Sekunde, bis bei den geringsten Bitbreiten die Güte leidet. Neuere Tensor Cores von NVIDIA unterstützen FP8 (ab den Generationen Hopper und Ada) und NVFP4 (ab Blackwell). vLLM und SGLang laden auch mit AWQ auf 4 Bit quantisierte Gewichte. Lokal erfüllen GGUF-Formate denselben Zweck.
 
 <!--en:b10e1541-->
 ## Betrieb
@@ -404,7 +404,7 @@ Prüfen Sie anhand der drei Szenarien, wie gut Sie Inferenzsysteme durchrechnen 
 2. Unsere H100 stellt Qwen3-8B bereit ($n = 2{,}048$ Token mittlere Kontextlänge, $72\text{ GB}$ Speicherbudget). Der Dienst verlangt $\text{TPOT} \le 20\text{ ms}$ ($b_{\max,\text{SLO}} = 167$). Welche Grenze bestimmt die Batchgröße bei zusammenhängender Reservierung für `max_model_len=32768` ($b_{\max,\text{mem}} = 11$), welche bei PagedAttention ($b_{\max,\text{mem}} = 184$)?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:e857af46-->
 1. Anfrage 2 verwendet **nur den Systemprompt mit 2000 Token** wieder. Da an Position 2001 `Doc B` anstelle von `Doc A` beginnt, ändern sich ab Token 2001 alle Block-Hashes. Eine **kanonische Reihenfolge nach Dokument-ID** (`[Doc A, Doc B, Doc C]`) ermöglicht die vollständige Wiederverwendung des gemeinsamen Präfixes, wenn die Teilmengen mit denselben Dokumenten beginnen. Dafür stehen die relevantesten Dokumente nicht mehr bevorzugt am Anfang.
@@ -437,7 +437,7 @@ Prüfen Sie anhand der drei Szenarien, wie gut Sie Inferenzsysteme durchrechnen 
 | Komponente | Physikalisches oder algorithmisches Prinzip | Regel für den Produktivbetrieb |
 
 <!--en:986a80e3-->
-| **Prefill und Dekodierung** | Der parallele, rechenbegrenzte Prefill bestimmt die TTFT. Die serielle, bandbreitenbegrenzte Dekodierung bestimmt die TPOT. | Prefill mit Tensorkernen und Präfix-Caching optimieren, Dekodierung mit Batching und Quantisierung |
+| **Prefill und Dekodierung** | Der parallele, rechenbegrenzte Prefill bestimmt die TTFT. Die serielle, bandbreitenbegrenzte Dekodierung bestimmt die TPOT. | Prefill mit Tensor Cores und Präfix-Caching optimieren, Dekodierung mit Batching und Quantisierung |
 
 <!--en:6c5590a7-->
 | **Skalierung der Dekodierung im Batch** | $t(b) = (B_w + b \, n \, B_{\text{kv}}) / \beta$ | Batching verteilt die Kosten für das Lesen der Gewichte $B_w$ auf mehrere Anfragen, bis der Bandbreitenbedarf des KV-Caches $b \, n \, B_{\text{kv}}$ oder das TPOT-Ziel $b$ begrenzt |

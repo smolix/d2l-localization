@@ -165,7 +165,7 @@ Prüfen Sie Ihre Intuition anhand dreier grundlegender Szenarien aus dem Kapitel
 2. **Drei Fehlerbilder erkennen:** Beim Training beobachten Sie Folgendes. (a) Die erzeugten Samples liegen weit von den Daten entfernt, und die Generatorgradienten sind fast null. (b) Beide Verluste bleiben nahe ihren Gleichgewichtswerten, während die erzeugten Samples auf einer geschlossenen Bahn kreisen. (c) Fordern Sie einen *„Vogel“* an, erhalten Sie jedes Mal genau denselben typischen Vogel. Welcher Mechanismus aus diesem Kapitel hilft bei welchem Symptom?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:0ece88d0-->
 1. Wegen $D^\star(x) = \log(p(x)/q(x))$ gilt $p(x_1)/q(x_1) = e^{1.2} \approx \mathbf{3.32}$ (die Dichte der echten Daten ist $3.3\times$ so hoch wie die des Generators) und $p(x_2)/q(x_2) = e^{-2.0} \approx \mathbf{0.135}$ (die Dichte des Generators ist $\approx 7.4\times$ so hoch wie die der echten Daten). Der Generator muss Wahrscheinlichkeitsmasse von **$x_2$** in Richtung **$x_1$** verschieben.

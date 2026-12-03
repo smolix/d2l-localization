@@ -26,10 +26,10 @@ Die folgenden Materialien begleiten die Abschnitte dieses Kapitels von der Arbei
 **Systeme und Skalierung**
 
 <!--en:3474c6d3-->
-- [How to Scale Your Model — Austin et al., Google DeepMind (2025)](https://jax-ml.github.io/scaling-book/): Dieses Onlinebuch zeigt, wie sich die Rechenleistung vor der ersten Messung abschätzen lässt. Es behandelt Rooflines, den Aufbau von TPUs und GPUs sowie Parallelität und rechnet den Aufwand der Inferenz an Zahlenbeispielen vor. Es ergänzt :numref:`sec_hardware_buyers`, :numref:`sec_training_systems` und :numref:`sec_model_serving`.
+- [How to Scale Your Model – Austin et al., Google DeepMind (2025)](https://jax-ml.github.io/scaling-book/): Dieses Onlinebuch zeigt, wie sich die Rechenleistung vor der ersten Messung abschätzen lässt. Es behandelt Rooflines, den Aufbau von TPUs und GPUs sowie Parallelität und rechnet den Aufwand der Inferenz an Zahlenbeispielen vor. Es ergänzt :numref:`sec_hardware_buyers`, :numref:`sec_training_systems` und :numref:`sec_model_serving`.
 
 <!--en:783b25e3-->
-- [The Ultra-Scale Playbook — Hugging Face (2025)](https://huggingface.co/spaces/nanotron/ultrascale-playbook): Dieser Leitfaden zum Training auf GPU-Clustern stützt sich auf Messungen aus über 4000 Läufen auf bis zu 512 GPUs. Er ergänzt :numref:`sec_training_systems` um detaillierte Speicherbilanzen und zeigt, welche Vor- und Nachteile verschiedene Formen der Parallelität haben.
+- [The Ultra-Scale Playbook – Hugging Face (2025)](https://huggingface.co/spaces/nanotron/ultrascale-playbook): Dieser Leitfaden zum Training auf GPU-Clustern stützt sich auf Messungen aus über 4000 Läufen auf bis zu 512 GPUs. Er ergänzt :numref:`sec_training_systems` um detaillierte Speicherbilanzen und zeigt, welche Vor- und Nachteile verschiedene Formen der Parallelität haben.
 
 <!--en:1cb373fe-->
 - [Stanford CS336: Language Modeling from Scratch](https://cs336.stanford.edu/): Mit Vorlesungen auf YouTube und Aufgaben auf GitHub entwickeln Sie ein Sprachmodell von Grund auf, von der Tokenisierung bis zum verteilten Training und zur Inferenz. Der Kurs begleitet :numref:`sec_training_systems` und :numref:`sec_model_serving`.
@@ -41,25 +41,25 @@ Die folgenden Materialien begleiten die Abschnitte dieses Kapitels von der Arbei
 **Die Laufzeit verstehen**
 
 <!--en:a4fc976e-->
-- [Making Deep Learning Go Brrrr From First Principles — Horace He (2022)](https://horace.io/brrr_intro.html): Dieser kurze Essay schlüsselt die Laufzeit eines Programms danach auf, wie viel Zeit Rechenoperationen, bandbreitenbegrenzte Speicherzugriffe und Verwaltungsaufwand beanspruchen. Auf dieser Einteilung beruht :numref:`sec_hardware_buyers`.
+- [Making Deep Learning Go Brrrr From First Principles – Horace He (2022)](https://horace.io/brrr_intro.html): Dieser kurze Essay schlüsselt die Laufzeit eines Programms danach auf, wie viel Zeit Rechenoperationen, bandbreitenbegrenzte Speicherzugriffe und Verwaltungsaufwand beanspruchen. Auf dieser Einteilung beruht :numref:`sec_hardware_buyers`.
 
 <!--en:46a39da1-->
-- [Transformer Inference Arithmetic — kipply (2022)](https://kipp.ly/p/transformer-inference-arithmetic): Der Beitrag rechnet von Hand vor, wie groß der KV-Cache ist und wie die Bandbreite die Geschwindigkeit der Dekodierung begrenzt. Darauf beruhen die Abschätzungen in :numref:`sec_hardware_buyers` und :numref:`sec_model_serving`.
+- [Transformer Inference Arithmetic – kipply (2022)](https://kipp.ly/p/transformer-inference-arithmetic): Der Beitrag rechnet von Hand vor, wie groß der KV-Cache ist und wie die Bandbreite die Geschwindigkeit der Dekodierung begrenzt. Darauf beruhen die Abschätzungen in :numref:`sec_hardware_buyers` und :numref:`sec_model_serving`.
 
 <!--en:c18a5abb-->
-- [Accelerating Generative AI with PyTorch II: GPT, Fast — PyTorch-Team (2023)](https://pytorch.org/blog/accelerating-generative-ai-2/): Der Beitrag und der zugehörige [gpt-fast](https://github.com/meta-pytorch/gpt-fast)-Code zeigen Schritt für Schritt, wie sich die Inferenz in weniger als 1000 Zeilen PyTorch-Code fast um den Faktor 10 beschleunigen lässt. Zum Einsatz kommen Kompilierung, Quantisierung, spekulative Dekodierung und Tensorparallelität.
+- [Accelerating Generative AI with PyTorch II: GPT, Fast – PyTorch-Team (2023)](https://pytorch.org/blog/accelerating-generative-ai-2/): Der Beitrag und der zugehörige [gpt-fast](https://github.com/meta-pytorch/gpt-fast)-Code zeigen Schritt für Schritt, wie sich die Inferenz in weniger als 1000 Zeilen PyTorch-Code fast um den Faktor 10 beschleunigen lässt. Zum Einsatz kommen Kompilierung, Quantisierung, spekulative Dekodierung und Tensorparallelität.
 
 <!--en:e6855df9-->
-- [Which GPU for Deep Learning? — Tim Dettmers (2023)](https://timdettmers.com/2023/01/30/which-gpu-for-deep-learning/): Der Beitrag wurde zuletzt im Januar 2023 aktualisiert. Seine Hardwarebeispiele sind daher veraltet, doch sein Verfahren, eine GPU passend zur Arbeitslast auszuwählen, ergänzt :numref:`sec_hardware_buyers`.
+- [Which GPU for Deep Learning? – Tim Dettmers (2023)](https://timdettmers.com/2023/01/30/which-gpu-for-deep-learning/): Der Beitrag wurde zuletzt im Januar 2023 aktualisiert. Seine Hardwarebeispiele sind daher veraltet, doch sein Verfahren, eine GPU passend zur Arbeitslast auszuwählen, ergänzt :numref:`sec_hardware_buyers`.
 
 <!--en:5d8b025f-->
 **Übersichtsarbeiten**
 
 <!--en:5f8b0eff-->
-- [A Survey on Efficient Inference for Large Language Models — Zhou et al. (2024)](https://arxiv.org/abs/2404.14294): Die Arbeit ordnet Optimierungen für die Inferenz nach Daten-, Modell- und Systemebene und vergleicht repräsentative Verfahren in Experimenten. Sie liefert Hintergrundwissen zu :numref:`sec_model_serving`.
+- [A Survey on Efficient Inference for Large Language Models – Zhou et al. (2024)](https://arxiv.org/abs/2404.14294): Die Arbeit ordnet Optimierungen für die Inferenz nach Daten-, Modell- und Systemebene und vergleicht repräsentative Verfahren in Experimenten. Sie liefert Hintergrundwissen zu :numref:`sec_model_serving`.
 
 <!--en:774f6e59-->
-- [A Survey on Large Language Model Acceleration Based on KV Cache Management — Li et al. (2024)](https://arxiv.org/abs/2412.19442): Die Arbeit behandelt Verfahren zum Speichern, Komprimieren und Verdrängen von Einträgen im KV-Cache, den :numref:`sec_model_serving` einführt, und enthält eine Auswahl an Fachartikeln.
+- [A Survey on Large Language Model Acceleration Based on KV Cache Management – Li et al. (2024)](https://arxiv.org/abs/2412.19442): Die Arbeit behandelt Verfahren zum Speichern, Komprimieren und Verdrängen von Einträgen im KV-Cache, den :numref:`sec_model_serving` einführt, und enthält eine Auswahl an Fachartikeln.
 
 <!--en:eeeb051a-->
 **Auf dem Laufenden bleiben**
@@ -68,7 +68,7 @@ Die folgenden Materialien begleiten die Abschnitte dieses Kapitels von der Arbei
 - [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) und die [Diskussionen zu llama.cpp](https://github.com/ggml-org/llama.cpp/discussions) bieten Berichte zu Neuveröffentlichungen, Ergebnisse zur Quantisierung, Hardwaremessungen und Versuche, Ergebnisse zu reproduzieren. Wie man solche Quellen einordnet, beschreibt :numref:`sec_software_ecosystem`.
 
 <!--en:0b9f61a6-->
-- [Pro Git — Chacon und Straub](https://git-scm.com/book/en/v2): Die Kapitel 1–3 und 6 dieses frei zugänglichen Buchs behandeln den Umgang mit Git und Pull Requests, den :numref:`sec_developers_guide` voraussetzt.
+- [Pro Git – Chacon und Straub](https://git-scm.com/book/en/v2): Die Kapitel 1–3 und 6 dieses frei zugänglichen Buchs behandeln den Umgang mit Git und Pull Requests, den :numref:`sec_developers_guide` voraussetzt.
 
 <!--en:e76fff19-->
 Werkzeuge für Deep Learning: von lokalen Notebooks bis zu verteilten Clustern und zum Inferenzbetrieb<br>**reproduzierbare Kernel · gehostete Laufzeitumgebungen · Cloud-Kosten · Hardware-Rooflines · Artefakte mit offenen Gewichten · verteiltes Training · Inferenz-Engines**

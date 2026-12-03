@@ -633,7 +633,7 @@ Wir passen $Q_{\boldsymbol{\theta}} = \mathcal{N}(\mu, \sigma^2)$ an die asymmet
 [Numerische Optimierung im Beispiel]{.kicker}
 
 <!--en:cddb9623-->
-Die Rückwärts-KL unterschätzt die Standardabweichung der Zielverteilung um den Faktor $>3\times$ ($\sigma = 0.603$ gegenüber $1.929$). Sie konvergiert zu dem Modus, der näher am Startpunkt liegt:
+Die Rückwärts-KL unterschätzt die Standardabweichung der Zielverteilung um den Faktor $>3\times$ ($\sigma = 0.603$ gegenüber $1.929$). Sie konvergiert gegen den Modus, der näher am Startpunkt liegt:
 
 <!--en:f562d955-->
 ::: {.slide title="Totalvariationsabstand und optimale Tests mit einer Beobachtung"}
@@ -791,7 +791,7 @@ Führen Sie die folgenden drei Rechnungen aus:
 3. **Interpretation eines Kritikerwerts:** Ein mit der $\chi^2$-Konjugierten $f^*(t) = t + t^2/4$ trainierter Kritiker liefert $\mathbb{E}_P[T] - \mathbb{E}_Q[f^*(T)] = 0.70$ auf einem neuen, zurückgehaltenen Testdatensatz. Was folgt daraus für den wahren Wert von $\chi^2(P \| Q)$?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:74040711-->
 1. **TV und $\chi^2$:** $\textrm{TV} = \tfrac12(0.4 + 0.2 + 0.2) = 0.40$ (erreicht für $A^\star = \{1\}$). Es gilt $\chi^2 = \frac{0.4^2}{0.2} + \frac{0.2^2}{0.5} + \frac{0.2^2}{0.3} = 0.80 + 0.08 + 0.133 = 1.0133$. Ergebnis $1$ trägt $0.80$ bei, weil bei $\chi^2$ durch $q_1 = 0.2$ dividiert wird.

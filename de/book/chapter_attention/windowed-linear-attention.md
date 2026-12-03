@@ -441,7 +441,7 @@ Verdichten wir eine unbegrenzt lange Folge von Schlüssel-Wert-Paaren in einer f
 [Prüfen Sie Ihr Verständnis]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:bc4d5998-->
 1. **Weiterhin $31$ Kacheln.** Der Kernel überspringt nur vollständig leere $128 \times 128$-Kacheln. Jedes Fenster mit $2 \le w \le 128$ ragt in die linke Nachbarkachel hinein. Deshalb verarbeitet der Kernel dieselben $2T - 1 = 31$ Kacheln.

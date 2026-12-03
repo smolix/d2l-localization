@@ -77,7 +77,7 @@ sodass sich der Beitrag eines früheren Schritts alle $n_{1/2}$ Schritte halbier
 In den späteren Trainingsläufen dieses Abschnitts mitteln wir über 32 000 Bilder. Bei Batchgröße 64 entspricht das einer Halbwertszeit von 500 Schritten. Bei Batchgröße 256 genügen für dieselben 32 000 Bilder 125 Schritte. Das ist weniger als ein Zwanzigstel der 2840 Schritte dieses Laufs (20 Epochen zu je 142 Schritten).
 
 <!--en:fb1ae5b0-->
-Der ausgegebene Kritikerverlust ist die Summe der beiden Batch-Mittelwerte aus :numref:`sec_basic_gan`. Im Gleichgewicht beträgt sie $2 \log 2 \approx 1.39$. Der Generatorverlust läge dort bei $\log 2 \approx 0.69$.
+Der ausgegebene Kritikerverlust ist die Summe der beiden Batchmittelwerte aus :numref:`sec_basic_gan`. Im Gleichgewicht beträgt sie $2 \log 2 \approx 1.39$. Der Generatorverlust läge dort bei $\log 2 \approx 0.69$.
 
 <!--en:1b036a95-->
 In der nächsten Zelle schätzen wir die Statistiken der Batchnormalisierung für den gemittelten Generator neu. Dazu verarbeiten wir im Trainingsmodus 100 neue Batches latenter Codes. Pro Batch sinkt das Gewicht früherer Beobachtungen im gleitenden Mittel um den Anteil 0.1. Den kopierten Werten bleibt damit nur das Gewicht $0.9^{100} \approx 3 \cdot 10^{-5}$, also praktisch null.
@@ -152,7 +152,7 @@ Der Vergleich der ersten beiden Varianten isoliert den Einfluss der Gradientenst
 In JAX kompilieren wir zunächst `r3gan_step`. Damit fassen wir `d2l.critic_step` und `d2l.generator_step` für jede Trainingsiteration in einem einzigen JIT-kompilierten Aufruf zusammen:
 
 <!--en:5ac5a855-->
-Die gespeicherte Schleife `train_r3gan` führt abwechselnd `d2l.critic_step` und `d2l.generator_step` aus :numref:`sec_gan_convergence` auf Batches echter Bilder mit zufälliger Spiegelung aus. Nach jedem Schritt aktualisiert sie den EMA-Generator. Der Kritikerschritt liefert die Batch-Mittelwerte von $R_1$ und $R_2$. So protokollieren wir für jede Variante die Steilheit des Kritikers auf echten Bildern, $\mathbb{E}_x\|\nabla_x D(x)\|^2$ (in der ersten Variante mit Gewicht $\gamma = 0$). Alle 250 Schritte wendet die Schleife außerdem `pair_stats` auf 256 neue Paare an:
+Die gespeicherte Schleife `train_r3gan` führt abwechselnd `d2l.critic_step` und `d2l.generator_step` aus :numref:`sec_gan_convergence` auf Batches echter Bilder mit zufälliger Spiegelung aus. Nach jedem Schritt aktualisiert sie den EMA-Generator. Der Kritikerschritt liefert die Batchmittelwerte von $R_1$ und $R_2$. So protokollieren wir für jede Variante die Steilheit des Kritikers auf echten Bildern, $\mathbb{E}_x\|\nabla_x D(x)\|^2$ (in der ersten Variante mit Gewicht $\gamma = 0$). Alle 250 Schritte wendet die Schleife außerdem `pair_stats` auf 256 neue Paare an:
 
 <!--en:38e55f80-->
 `train_arm` baut die beiden Netze in jeder Variante mit demselben Zufallsstartwert auf, trainiert sie und liefert die Score-Differenz des Kritikers zwischen Trainingsdaten und zurückgehaltenen Daten: Dazu ziehen wir den mittleren Score für 1024 zurückgehaltene Bilder vom mittleren Score für 1024 Trainingsbilder ab.
@@ -240,7 +240,7 @@ Die *Präzision* ist der Anteil der erzeugten Samples, die im geschätzten Träg
 ### Bewertung der Trainingsläufe
 
 <!--en:7ed020bf-->
-Wir vergleichen $n = 4{,}059$ Samples jedes Generators mit allen 4059 zurückgehaltenen Sprites. Die Samples erzeugen wir mit den gleitend gemittelten Gewichten. Für jeden Generator ziehen wir zweimal latente Codes. Die zweite Zeile zeigt also, wie stark sich ein Score ändert, wenn nur die Samples wechseln. Als Referenzwert vergleichen wir zwei disjunkte Mengen von je 4059 Trainingsbildern miteinander. Jeder gemessene Abstand beruht hier auf Schätzrauschen und bei der FD zusätzlich auf der Verzerrung durch den endlichen Stichprobenumfang. Da wir ein eigenes Netz zur Merkmalsextraktion verwenden, nennen wir die Maße FD und $\mathrm{MMD}^2$ statt FID und KID. Die Ergebnisse sind mit veröffentlichten Werten nicht vergleichbar, für die zudem zwölfmal so viele Samples verwendet werden. Das Basisnetz hat keine tanh-Ausgabeaktivierung. Deshalb begrenzen wir seine Ausgabewerte vor der Auswertung. Die letzten beiden Spalten geben an, welche Anteile der ursprünglichen Pixelwerte über $+1$ bzw. unter $-1$ liegen.
+Wir vergleichen $n = 4{,}059$ Samples jedes Generators mit allen 4059 zurückgehaltenen Sprites. Die Samples erzeugen wir mit den gleitend gemittelten Gewichten. Für jeden Generator ziehen wir zweimal latente Codes. Die zweite Zeile zeigt also, wie stark sich ein Score ändert, wenn nur die Samples wechseln. Als Referenzwert vergleichen wir zwei disjunkte Mengen von je 4059 Trainingsbildern miteinander. Jeder gemessene Abstand beruht hier auf Schätzrauschen und bei der FD zusätzlich auf der Verzerrung durch den endlichen Stichprobenumfang. Da wir ein eigenes Netz zur Merkmalsextraktion verwenden, nennen wir die Maße FD und $\mathrm{MMD}^2$ statt FID und KID. Die Ergebnisse sind mit veröffentlichten Werten nicht vergleichbar, für die zudem zwölfmal so viele Samples verwendet werden. Das Basisnetz hat keine tanh-Ausgabeaktivierung. Deshalb begrenzen wir seine Ausgabewerte vor der Auswertung. Die letzten beiden Spalten geben an, welche Anteile der ursprünglichen Pixelwerte über $+1$ beziehungsweise unter $-1$ liegen.
 
 <!--en:d3c3cc72-->
 Für jeden Generator vergleichen wir die Merkmalsvektoren seiner Bilder mit denen der zurückgehaltenen Sprites. Die erste Zeile enthält den Referenzwert aus zwei echten Stichproben.
@@ -516,7 +516,7 @@ Nach einem Training über $20$ Epochen ($2{,}840$ Schritte bei Batchgröße $256
 [Codeaufbau]{.kicker}
 
 <!--en:66aaa1ab-->
-- **Unabhängige Batch-Zeilen:** Der Kritiker kehrt den Aufbau von $G$ um. Vier Stufen aus $3 \times 3$-Faltung, Leaky ReLU und bilinearem Downsampling führen ohne BatchNorm zu einer $4 \times 4$-Merkmalskarte $\phi(x)$:
+- **Unabhängige Batchzeilen:** Der Kritiker kehrt den Aufbau von $G$ um. Vier Stufen aus $3 \times 3$-Faltung, Leaky ReLU und bilinearem Downsampling führen ohne BatchNorm zu einer $4 \times 4$-Merkmalskarte $\phi(x)$:
 
 <!--en:6259aa2e-->
 ::: {.slide title="Implementierung des Kritikers ohne Normalisierung (Code)" layout="tight"}
@@ -718,7 +718,7 @@ Fragen zu konvolutionären GAN-Architekturen und Bewertungsmaßen:
 [Kernaussagen]{.kicker}
 
 <!--en:c1d616dd-->
-- **Von DCGAN-Heuristiken zu R3GAN:** Bilineares Resampling und $3 \times 3$-Faltungen beseitigen die Schachbrettmuster transponierter Faltungen. Ohne BatchNorm bleiben die Batch-Zeilen unabhängig. So lassen sich die Gradientenstrafen $R_1 + R_2$ exakt pro Sample berechnen.
+- **Von DCGAN-Heuristiken zu R3GAN:** Bilineares Resampling und $3 \times 3$-Faltungen beseitigen die Schachbrettmuster transponierter Faltungen. Ohne BatchNorm bleiben die Batchzeilen unabhängig. So lassen sich die Gradientenstrafen $R_1 + R_2$ exakt pro Sample berechnen.
 
 <!--en:98821b57-->
 - **EMA der Gewichte:** Glättet die Kreisbewegung um das Minimax-Gleichgewicht ($\bar{\theta} \leftarrow \beta\bar{\theta} + (1-\beta)\theta$). Bei vorhandener Batchnormalisierung sind $100$ neue Durchläufe im Modus `train()` nötig, um die BatchNorm-Puffer neu zu kalibrieren.

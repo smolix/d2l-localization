@@ -41,7 +41,7 @@ Setzen wir dies für $k \ge 2$ ein, kürzen sich die Randdichten im Produkt der 
 Der *Prior-Term* $L_T$ prüft, ob die Kette bei der Gauß-Verteilung endet, mit der der Sampler startet. Die *Entrauschungsterme* $L_{k-1}$ vergleichen jeden gelernten Schritt mit dem *Vorwärts-Posterior*, der Umkehrung von Schritt $k$ bei bekanntem rauschfreiem Punkt. Der *Rekonstruktionsterm* $L_0$ bewertet den letzten Schritt. Bedingen wir auf $\mathbf{x}_0$, lässt sich der Vorwärts-Posterior berechnen. Er ist gaußsch, denn er ergibt sich aus dem Produkt zweier Gauß-Dichten in $\mathbf{x}_{k-1}$, dem Vorwärtsschritt und $q(\mathbf{x}_{k-1} \mid \mathbf{x}_0)$ (quadratische Ergänzung in Aufgabe :exref:`ex_design-space-forward-posterior`):
 
 <!--en:8a58f511-->
-Der Mittelwert ist ein gewichtetes Mittel der Positionen, die sich für $\mathbf{x}_{k-1}$ aus dem rauschfreien bzw. dem verrauschten Punkt ergeben. Die Varianz ist kleiner als die Varianz $\beta_k$ des Vorwärtsschritts. Kennen wir beide Endpunkte, ist der Punkt dazwischen besser bestimmt.
+Der Mittelwert ist ein gewichtetes Mittel der Positionen, die sich für $\mathbf{x}_{k-1}$ aus dem rauschfreien beziehungsweise dem verrauschten Punkt ergeben. Die Varianz ist kleiner als die Varianz $\beta_k$ des Vorwärtsschritts. Kennen wir beide Endpunkte, ist der Punkt dazwischen besser bestimmt.
 
 <!--en:c88c9d42-->
 Prior-Term und Entrauschungsterme vergleichen Gauß-Verteilungen, sodass wir sie mit derselben Formel berechnen können. Für isotrope Gauß-Verteilungen in $d$ Dimensionen gilt
@@ -368,7 +368,7 @@ Kehren wir die Vorwärtskette um, die den Daten Rauschen hinzufügt, erhalten wi
 1. [code] **Die Gewichte der Schranke.** ● Sei $\omega_k$ das Gewicht in :eqref:`eq_diffusion-lt-eps`.
     1. Berechnen Sie $\omega_k$ für $\nu_k = \beta_k$ und für $\nu_k = \tilde\beta_k$ in jedem Schritt $k = 2, \ldots, 1000$ der VP-Kette und tragen Sie beide Gewichte auf einer logarithmischen Achse auf. Welcher Anteil von $\sum_k \omega_k$ entfällt jeweils auf die Schritte $k \le 20$? Welchen Anteil weist der einfache Verlust diesen Schritten zu?
     1. Werten Sie die Schranke :eqref:`eq_diffusion-elbo-terms` der Kette für die Mischverteilung aus. Verwenden Sie den exakten Rauschprädiktor, $\nu_k = \tilde\beta_k$ und den Rekonstruktionsterm aus dem Text beim Rauschpegel von Schritt 1. Vergleichen Sie das Ergebnis mit der wahren negativen Log-Likelihood und mit der kontinuierlichen Schranke aus dem Text. Welche Schritte dürften nach dem Beispiel mit zwei Schritten am meisten zur Überschätzung beitragen und warum?
-    1. Für eine Minibatch-Schätzung der Schranke der Kette ziehen wir $k$ aus einer Gleichverteilung. :citet:`Nichol.Dhariwal.2021` ziehen stattdessen $k$ mit einer Wahrscheinlichkeit $p_k$ proportional zum quadratischen Mittel der einzelnen Sample-Werte von $L_{k-1}$ und teilen den gezogenen Term durch $p_k$. Warum verringert das die Varianz der Schätzung? Welche Schritte würde ein solcher Sampler bei der Mischverteilung am häufigsten ziehen?
+    1. Für eine Minibatchschätzung der Schranke der Kette ziehen wir $k$ aus einer Gleichverteilung. :citet:`Nichol.Dhariwal.2021` ziehen stattdessen $k$ mit einer Wahrscheinlichkeit $p_k$ proportional zum quadratischen Mittel der einzelnen Sample-Werte von $L_{k-1}$ und teilen den gezogenen Term durch $p_k$. Warum verringert das die Varianz der Schätzung? Welche Schritte würde ein solcher Sampler bei der Mischverteilung am häufigsten ziehen?
    :exlabel:`ex_design-space-weights-of-the-bound`
 
 <!--en:2c7944c6-->

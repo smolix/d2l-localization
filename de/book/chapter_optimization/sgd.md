@@ -179,7 +179,7 @@ Minibatch-SGD schätzt den Gradienten anhand von $b$ Beispielen. Die Stichproben
 [Diskussion](https://d2l.discourse.group/t/1067)
 
 <!--en:b0d9b1a2-->
-Stochastischer Gradientenabstieg und Minibatch-Gradientenabstieg<br>**Gradienten aus Stichproben · stationäre Kugel um das Minimum · Lernratenabfall nach Robbins und Monro · Minibatch-Varianz · Überschussverlust · Hardwaredurchsatz**
+Stochastischer Gradientenabstieg und Minibatch-Gradientenabstieg<br>**Gradienten aus Stichproben · stationäre Kugel um das Minimum · Lernratenabfall nach Robbins und Monro · Minibatchvarianz · Überschussverlust · Hardwaredurchsatz**
 
 <!--en:f7d80d4e-->
 ::: {.slide title="Warum der Gradientenabstieg auf dem gesamten Trainingssatz zu aufwendig ist"}
@@ -398,7 +398,7 @@ Datenlader ziehen Minibatches in der Praxis ohne Zurücklegen. In jeder Epoche m
 [Fortschritt pro Beispiel]{.kicker}
 
 <!--en:ac28137c-->
-- **Warum sich die Kurven kleiner Batches decken:** Bei festem $\eta / b = 0.005$ und $\eta\lambda \ll 1$ verkleinern $b$ Schritte mit Lernrate $\eta/b$ den Fehler um den Faktor $(1 - \eta\lambda/b)^b \approx 1 - \eta\lambda$. Pro verarbeitetem Beispiel ergibt sich derselbe Fortschritt wie bei einem Minibatch-Schritt der Größe $\eta$.
+- **Warum sich die Kurven kleiner Batches decken:** Bei festem $\eta / b = 0.005$ und $\eta\lambda \ll 1$ verkleinern $b$ Schritte mit Lernrate $\eta/b$ den Fehler um den Faktor $(1 - \eta\lambda/b)^b \approx 1 - \eta\lambda$. Pro verarbeitetem Beispiel ergibt sich derselbe Fortschritt wie bei einem Minibatchschritt der Größe $\eta$.
 
 <!--en:bc88d1be-->
 - **Grenze der Skalierung nahe der Krümmungsschranke $2/L$:**
@@ -430,7 +430,7 @@ Für jedes Minibatch-SGD-Szenario das Ergebnis berechnen:
 [Verständniskontrolle]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:3122394b-->
 1. Bei festem $\eta$ sinkt der Überschussverlust $\frac{\eta\operatorname{tr}\boldsymbol{\Sigma}}{4b}$ **um den Faktor $4\times$**. Steigt auch $\eta$ um den Faktor $4\times$, bleibt $\eta / b$ konstant. Der Überschussverlust bleibt **unverändert**, erreicht seine Untergrenze aber mit $4\times$ weniger Updates.

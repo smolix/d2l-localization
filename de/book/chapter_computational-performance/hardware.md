@@ -565,7 +565,7 @@ Schätzen Sie die folgenden Größen für die RTX 4090 ab ($\beta_{\textrm{achie
 2. Ein Modell mit 8 Mrd. Parametern in `bfloat16` ($16\text{ GB}$ an Gewichten, KV-Cache vernachlässigt) läuft auf der RTX 4090. Wie hoch ist der maximale Tokendurchsatz für **1 Sequenz** ($B = 1$) und insgesamt für **64 gleichzeitige Sequenzen** ($B = 64$)?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:034b037c-->
 1. **(a) $2\times$ schneller** (bandbreitenbegrenzt, halbe übertragene Datenmenge). **(b) $2\times$ schneller** (rechenbegrenzt, Verdopplung der Spitzenleistung $P$ der Tensor Cores: $165 \to 330\text{ TFLOP/s}$). Keiner der beiden Fälle erreicht $4\times$, weil jeweils nur eine Grenze wirksam ist.

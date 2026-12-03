@@ -95,7 +95,7 @@ Der zweite Abstieg kam oben dadurch zustande, dass `lstsq` unter unendlich viele
 Für ein überparametrisiertes lineares Gleichungssystem $\mathbf{H}\mathbf{w} = \mathbf{y}$ ($h > n$, voller Zeilenrang) ist $\mathbf{w}^\star = \mathbf{H}^\top(\mathbf{H}\mathbf{H}^\top)^{-1}\mathbf{y}$ der eindeutige Interpolant kleinster Norm.
 
 <!--en:6f79f12a-->
-**Satz.** Der Gradientenabstieg für $L(\mathbf{w}) = \frac{1}{2}\|\mathbf{H}\mathbf{w} - \mathbf{y}\|_2^2$ mit Startwert $\mathbf{w}_0 = \mathbf{0}$ und einer Schrittweite, die Konvergenz gewährleistet, konvergiert zum Interpolanten kleinster Norm $\mathbf{w}^\star$.
+**Satz.** Der Gradientenabstieg für $L(\mathbf{w}) = \frac{1}{2}\|\mathbf{H}\mathbf{w} - \mathbf{y}\|_2^2$ mit Startwert $\mathbf{w}_0 = \mathbf{0}$ und einer Schrittweite, die Konvergenz gewährleistet, konvergiert gegen den Interpolanten kleinster Norm $\mathbf{w}^\star$.
 
 <!--en:62e29c84-->
 **Beweis.** Jeder Gradient $\nabla L(\mathbf{w}) = \mathbf{H}^\top(\mathbf{H}\mathbf{w} - \mathbf{y})$ liegt im Zeilenraum von $\mathbf{H}$. Starten wir bei $\mathbf{w}_0 = \mathbf{0}$, bleibt jede Iterierte $\mathbf{w}_t$ und damit auch der Grenzwert $\mathbf{w}_{\infty} = \mathbf{H}^\top\mathbf{a}$ im Zeilenraum von $\mathbf{H}$ (:numref:`fig_mdl-mlp-min-norm`). Aus $\mathbf{H}\mathbf{w}_{\infty} = \mathbf{H}\mathbf{H}^\top\mathbf{a} = \mathbf{y}$ folgen $\mathbf{a} = (\mathbf{H}\mathbf{H}^\top)^{-1}\mathbf{y}$ und $\mathbf{w}_{\infty} = \mathbf{w}^\star$. Für jeden anderen Interpolanten $\mathbf{w}^\star + \mathbf{v}$ gilt $\mathbf{H}\mathbf{v} = \mathbf{0}$ und damit $\mathbf{v} \perp \mathbf{w}^\star$. Seine Norm ist also strikt größer, denn ihr Quadrat beträgt $\|\mathbf{w}^\star\|_2^2 + \|\mathbf{v}\|_2^2$. $\blacksquare$
@@ -333,7 +333,7 @@ Warum generalisiert die von `lstsq` bevorzugte Lösung kleinster Norm für $h \g
 $2{,}000$ Schritte des unregularisierten Gradientenabstiegs bei einem unterbestimmten $20 \times 100$-Gleichungssystem bestätigen die Rolle der Initialisierung $\mathbf{w}_0$:
 
 <!--en:bc89d438-->
-- **Start bei $\mathbf{w}_0 = \mathbf{0}$:** Der Gradientenabstieg konvergiert zur exakten Lösung kleinster Norm $\mathbf{w}^\star$ (`distance to w* = 0.0`, Norm unter $1$).
+- **Start bei $\mathbf{w}_0 = \mathbf{0}$:** Der Gradientenabstieg konvergiert gegen die exakte Lösung kleinster Norm $\mathbf{w}^\star$ (`distance to w* = 0.0`, Norm unter $1$).
 
 <!--en:e8a032cd-->
 - **Zufallsinitialisierung $\mathbf{w}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$:** Die Lösung interpoliert die Daten ebenfalls (`residual` in der Größenordnung des Rundungsfehlers). Da die anfängliche Komponente $\mathbf{v}_0 \in \mathrm{null}(\mathbf{H})$ im Kern erhalten bleibt, ist die Norm der Gewichte am Ende mehr als $10\times$ so groß.

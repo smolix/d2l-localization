@@ -252,7 +252,7 @@ Sagen Sie für jede Änderung am synthetischen Benchmark die quantitative Auswir
 3. **Korrelierte Merkmale:** Wenn $x_2 = 0.99 x_1 + \sqrt{1 - 0.99^2}\,z$ gilt, warum wachsen die Fehler der einzelnen Gewichte $|\hat{w}_j - w_j^*|$ um den Faktor $\sim 7\times$, während die Vorhersagen $\hat{\mathbf{w}}^\top\mathbf{x}$ auf neuen Testpunkten aus derselben Verteilung genau bleiben?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:ca2b99de-->
 1. (a) $\sigma / \sqrt{n} = 0.01 / \sqrt{100} = 10^{-3}$, (b) $0.1 / \sqrt{1000} \approx 3.16 \times 10^{-3}$.

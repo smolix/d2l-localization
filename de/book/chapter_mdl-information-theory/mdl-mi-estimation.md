@@ -146,7 +146,7 @@ Prüfen wir diese Schranke nun an einer Gleichverteilung auf $M = 2^{256}$ Symbo
 :citet:`McAllester.Stratos.2020` bewiesen den allgemeinen Satz, ohne den Schätzer auf Funktionen des Stichprobentyps zu beschränken:
 
 <!--en:ef794072-->
-> **Satz (McAllester–Stratos, informell).** Jede verteilungsfreie untere Schranke für $I(X; Y)$, die bei festem Konfidenzniveau für $n$ Samples gilt, ist $O(\log n)$.
+> **Satz (McAllester-Stratos, informell).** Jede verteilungsfreie untere Schranke für $I(X; Y)$, die bei festem Konfidenzniveau für $n$ Samples gilt, ist $O(\log n)$.
 
 <!--en:cf8b4c36-->
 Hinter dieser Grenze steht die Invarianz der gegenseitigen Information. Jede umkehrbare Umbenennung von $X$ oder $Y$ lässt $I(X; Y)$ unverändert (:numref:`sec_mdl-mi-nonlinear-correlation`). Ein Schätzer ohne Annahmen über die Koordinaten muss sich daher bei jeder möglichen Umbenennung konsistent verhalten. Ihm bleibt nur das Wiederholungsmuster. Um über $O(\log n)$ hinauszukommen, muss ein Schätzer Annahmen über die Daten treffen. KSG setzt aussagekräftige Koordinatenabstände und glatte Dichten voraus. Dafür gibt es bei endlichen Stichproben keine Garantie für seinen Schätzwert. Die variationellen Schranken aus :numref:`sec_mdl-mi-variational-bounds` können größere Werte als $\log n$ liefern. In :numref:`subsec_mdl-exact-critics` sehen wir, wie verlässlich diese dann sind.
@@ -167,16 +167,16 @@ Was maß das Histogramm tatsächlich? In einem deterministischen Netz ist die di
 Da sich eine große gegenseitige Information in hohen Dimensionen nicht durch Zählen messen lässt, verfolgen variationelle Methoden ein anderes Ziel. Anstatt die unbekannten Dichten in $\log\frac{p(x, y)}{p(x)\,p(y)}$ direkt zu schätzen, führen wir ein Hilfsmodell ein. Sein erwarteter Score ist garantiert eine *untere Schranke* für $I(X; Y)$, wie unvollkommen das Modell auch sein mag. Trainieren wir das Modell so, dass dieser Erwartungswert wächst, wird die Schranke schärfer, ohne je über $I(X; Y)$ zu liegen. Aus Schätzung wird damit Optimierung. Ihr Ergebnis hat zwei verschiedene Fehlerquellen. Ein Approximationsfehler entsteht, wenn das Hilfsmodell das Optimum verfehlt. Hinzu kommt ein Stichprobenfehler, weil wir Erwartungswerte der Grundgesamtheit durch Mittelwerte über endliche Batches ersetzen müssen.
 
 <!--en:7f574edb-->
-Wir untersuchen nacheinander vier variationelle Schranken, die :citet:`Poole.Oord.Alemi.ea.2019` in einem einheitlichen Rahmen dargestellt haben. Die erste nutzt einen normierten Decoder (Barber–Agakov). Die nächsten beiden verwenden eine unnormierte Bewertungsfunktion. Das ergibt die Schranken von Donsker und Varadhan (DV) sowie von Nguyen, Wainwright und Jordan (NWJ). Die vierte, InfoNCE, ist so wichtig, dass wir ihr einen eigenen Abschnitt widmen. Alle Beweise beruhen auf einem einzigen Hilfsmittel, der Gibbs-Ungleichung (:numref:`sec_mdl-information_theory`). Sie besagt, dass eine KL-Divergenz stets nichtnegativ ist.
+Wir untersuchen nacheinander vier variationelle Schranken, die :citet:`Poole.Oord.Alemi.ea.2019` in einem einheitlichen Rahmen dargestellt haben. Die erste nutzt einen normierten Decoder (Barber-Agakov). Die nächsten beiden verwenden eine unnormierte Bewertungsfunktion. Das ergibt die Schranken von Donsker und Varadhan (DV) sowie von Nguyen, Wainwright und Jordan (NWJ). Die vierte, InfoNCE, ist so wichtig, dass wir ihr einen eigenen Abschnitt widmen. Alle Beweise beruhen auf einem einzigen Hilfsmittel, der Gibbs-Ungleichung (:numref:`sec_mdl-information_theory`). Sie besagt, dass eine KL-Divergenz stets nichtnegativ ist.
 
 <!--en:add03a2d-->
-### Die Barber–Agakov-Schranke
+### Die Barber-Agakov-Schranke
 
 <!--en:1f196e36-->
 Die einfachste variationelle Schranke ersetzt die unbekannte A-posteriori-Verteilung $p(x \mid y)$ durch ein berechenbares Modell $q(x \mid y)$.
 
 <!--en:b175d34a-->
-**Proposition (Barber–Agakov-Schranke).** *Für jede bedingte Dichte $q(x \mid y)$ gilt*
+**Proposition (Barber-Agakov-Schranke).** *Für jede bedingte Dichte $q(x \mid y)$ gilt*
 
 <!--en:5e9dca84-->
 *wobei genau dann Gleichheit gilt, wenn $q(x \mid y) = p(x \mid y)$. Für stetiges $X$ tritt die differentielle Entropie $h(X)$ an die Stelle von $H(X)$.*
@@ -188,7 +188,7 @@ Die einfachste variationelle Schranke ersetzt die unbekannte A-posteriori-Vertei
 Die Ungleichung folgt aus der Gibbs-Ungleichung für jedes $y$ durch Mittelung über $P_Y$. Gleichheit gilt genau dann, wenn die KL-Divergenz für jedes $y$ verschwindet, also wenn $q(x \mid y) = p(x \mid y)$. $\blacksquare$
 
 <!--en:19a47021-->
-Die Barber–Agakov-Schranke :cite:`Barber.Agakov.2003` liefert eine informationstheoretische Deutung eines Encoder-Decoder-Modells. Rekonstruiert ein Decoder $q(x \mid y)$ die Variable $X$ aus $Y$ mit geringer Kreuzentropie, müssen $X$ und $Y$ viel Information teilen. In der Praxis schränkt der meist unbekannte Term $H(X)$ die Anwendbarkeit ein. Allerdings hängt $H(X)$ nicht von $q$ ab. Um die Schranke über $q$ zu *maximieren*, müssen wir ihn also nie kennen. Mit der Schreibweise $H(X) = -\mathbb{E}[\log p(x)]$ ergibt sich die äquivalente Verhältnisform $I(X; Y) \geq \mathbb{E}\left[\log \left(q(x \mid y)/p(x)\right)\right]$. Sie liefert den entscheidenden Schritt im Beweis der InfoNCE-Schranke.
+Die Barber-Agakov-Schranke :cite:`Barber.Agakov.2003` liefert eine informationstheoretische Deutung eines Encoder-Decoder-Modells. Rekonstruiert ein Decoder $q(x \mid y)$ die Variable $X$ aus $Y$ mit geringer Kreuzentropie, müssen $X$ und $Y$ viel Information teilen. In der Praxis schränkt der meist unbekannte Term $H(X)$ die Anwendbarkeit ein. Allerdings hängt $H(X)$ nicht von $q$ ab. Um die Schranke über $q$ zu *maximieren*, müssen wir ihn also nie kennen. Mit der Schreibweise $H(X) = -\mathbb{E}[\log p(x)]$ ergibt sich die äquivalente Verhältnisform $I(X; Y) \geq \mathbb{E}\left[\log \left(q(x \mid y)/p(x)\right)\right]$. Sie liefert den entscheidenden Schritt im Beweis der InfoNCE-Schranke.
 
 <!--en:97f2d977-->
 In diesem Abschnitt sagen wir, ein Modell *garantiere* den Wert seiner Schranke. Diese Garantie bezieht sich auf Erwartungswerte der Grundgesamtheit. Ein Mittelwert über einen endlichen Batch schätzt den garantierten Wert lediglich und kann darüber oder darunter liegen.
@@ -197,19 +197,19 @@ In diesem Abschnitt sagen wir, ein Modell *garantiere* den Wert seiner Schranke.
 Ein gewöhnlicher Klassifikator ist ein vertrauter Spezialfall. Wegen der Symmetrie der gegenseitigen Information können wir $X$ und $Y$ vertauschen und einen Klassifikator $q(y \mid x)$ als Decoder des Labels auffassen. So erhalten wir wieder die Garantie aus dem Verlust in :numref:`subsec_mdl-loss-certificate`. Für $k$ gleich häufige Klassen und eine auf zurückgehaltenen Daten gemessene Kreuzentropie $L$ gilt $I(X; Y) \geq \log k - L$. Wegen $L \geq 0$ kann ein Klassifikator mit $10$ Klassen nie mehr als $\ln 10 = 2.30$ Nat garantieren. InfoNCE hat genau dieselbe Form.
 
 <!--en:d131eb52-->
-Unser Gauß-Paar zeigt, wie viel Information einem unpassenden Decoder entgehen kann. Trainieren wir einen Prädiktor allein mit dem quadratischen Fehler, entspricht das einem Gauß-Decoder mit Einheitsvarianz $q(x \mid y) = \mathcal{N}(x; a y, 1)$. Wegen $h(X) = \tfrac{1}{2}\log(2\pi e)$ ergibt sich für die Barber–Agakov-Schranke $\tfrac{1}{2} - \tfrac{1}{2}\mathbb{E}[(X - aY)^2] = \tfrac{1}{2} - \tfrac{1}{2}(1 - 2a\rho + a^2)$. Sie erreicht bei $a = \rho$ ihr Maximum $\rho^2/2$. Bei $\rho = 0.9$ garantiert der Decoder nur $0.41$ Nat von den tatsächlichen $0.83$. Wie nahe $\rho$ auch an $1$ heranrückt, er kann nie mehr als $\tfrac{1}{2}$ Nat garantieren. Die fehlende Information ist der Preis dafür, dass wir die Varianz des Decoders auf $1$ festlegen, anstatt sie an die wahre bedingte Varianz $1 - \rho^2$ anzupassen (Übung :exref:`ex_mdl-mutual-information-ba-gaussian-decoder`).
+Unser Gauß-Paar zeigt, wie viel Information einem unpassenden Decoder entgehen kann. Trainieren wir einen Prädiktor allein mit dem quadratischen Fehler, entspricht das einem Gauß-Decoder mit Einheitsvarianz $q(x \mid y) = \mathcal{N}(x; a y, 1)$. Wegen $h(X) = \tfrac{1}{2}\log(2\pi e)$ ergibt sich für die Barber-Agakov-Schranke $\tfrac{1}{2} - \tfrac{1}{2}\mathbb{E}[(X - aY)^2] = \tfrac{1}{2} - \tfrac{1}{2}(1 - 2a\rho + a^2)$. Sie erreicht bei $a = \rho$ ihr Maximum $\rho^2/2$. Bei $\rho = 0.9$ garantiert der Decoder nur $0.41$ Nat von den tatsächlichen $0.83$. Wie nahe $\rho$ auch an $1$ heranrückt, er kann nie mehr als $\tfrac{1}{2}$ Nat garantieren. Die fehlende Information ist der Preis dafür, dass wir die Varianz des Decoders auf $1$ festlegen, anstatt sie an die wahre bedingte Varianz $1 - \rho^2$ anzupassen (Übung :exref:`ex_mdl-mutual-information-ba-gaussian-decoder`).
 
 <!--en:fb24f022-->
-### Die Donsker–Varadhan-Schranke
+### Die Donsker-Varadhan-Schranke
 
 <!--en:7abcc768-->
-Unsere zweite Schranke kommt ohne die beiden Voraussetzungen von Barber–Agakov aus. Sie benötigt weder $H(X)$ noch eine normierte Dichte $q$. Die gegenseitige Information ist die KL-Divergenz der gemeinsamen Verteilung vom Produkt ihrer Randverteilungen (:numref:`sec_mdl-mutual-information`). Daher ergibt jede untere Schranke für die KL-Divergenz unmittelbar eine untere Schranke für $I(X; Y)$. Die Donsker–Varadhan-Schranke nutzt dazu eine beliebige Bewertungsfunktion $T$, den *Kritiker* (wie in :numref:`sec_mdl-f-gan-dual`). Sie unterliegt keinerlei Normierungsbedingung.
+Unsere zweite Schranke kommt ohne die beiden Voraussetzungen von Barber-Agakov aus. Sie benötigt weder $H(X)$ noch eine normierte Dichte $q$. Die gegenseitige Information ist die KL-Divergenz der gemeinsamen Verteilung vom Produkt ihrer Randverteilungen (:numref:`sec_mdl-mutual-information`). Daher ergibt jede untere Schranke für die KL-Divergenz unmittelbar eine untere Schranke für $I(X; Y)$. Die Donsker-Varadhan-Schranke nutzt dazu eine beliebige Bewertungsfunktion $T$, den *Kritiker* (wie in :numref:`sec_mdl-f-gan-dual`). Sie unterliegt keinerlei Normierungsbedingung.
 
 <!--en:84d548f5-->
-**Proposition (Donsker–Varadhan-Schranke).** *Für Verteilungen $P$ und $Q$ sowie jede Funktion $T$, für die $\mathbb{E}_P[T]$ definiert ist und $\mathbb{E}_Q[e^T] < \infty$ gilt, haben wir*
+**Proposition (Donsker-Varadhan-Schranke).** *Für Verteilungen $P$ und $Q$ sowie jede Funktion $T$, für die $\mathbb{E}_P[T]$ definiert ist und $\mathbb{E}_Q[e^T] < \infty$ gilt, haben wir*
 
 <!--en:b82e0765-->
-*wobei genau dann Gleichheit gilt, wenn $T = \log \frac{dP}{dQ} + c$ für eine Konstante $c$ gilt. Falls $P \ll Q$ und die Divergenz endlich ist, ergibt das Supremum über $T$ den Wert $D_{\textrm{KL}}(P \| Q)$. Dies ist die Donsker–Varadhan-Darstellung der KL-Divergenz* :cite:`Donsker.Varadhan.1983`.
+*wobei genau dann Gleichheit gilt, wenn $T = \log \frac{dP}{dQ} + c$ für eine Konstante $c$ gilt. Falls $P \ll Q$ und die Divergenz endlich ist, ergibt das Supremum über $T$ den Wert $D_{\textrm{KL}}(P \| Q)$. Dies ist die Donsker-Varadhan-Darstellung der KL-Divergenz* :cite:`Donsker.Varadhan.1983`.
 
 <!--en:d0bcebbb-->
 **Beweis.** Ist $P$ nicht absolut stetig bezüglich $Q$, ist die linke Seite unendlich und die Ungleichung gilt unmittelbar. Andernfalls gewichten wir $Q$ mithilfe des Kritikers neu. Wir definieren die *exponentiell umgewichtete Verteilung* (tilted distribution) $\tilde{Q}$ mit der Dichte $\tilde{q}(x) = q(x)\, e^{T(x)} / Z$, wobei $Z = \mathbb{E}_Q[e^T]$ die Normierungskonstante ist. Dann gilt
@@ -227,13 +227,13 @@ Der optimale Kritiker ist bis auf eine beliebige additive Konstante $\textrm{pmi
 ### Die NWJ-Schranke
 
 <!--en:3434f65c-->
-Obwohl die Donsker–Varadhan-Schranke für Erwartungswerte scharf ist, verursacht der Logarithmus um $\mathbb{E}_Q[e^T]$ bei Minibatches eine leicht zu übersehende Verzerrung. Da $\log$ konkav ist, folgt aus der Jensen-Ungleichung, dass der Logarithmus eines Batchmittelwerts im Mittel kleiner als der Logarithmus des wahren Erwartungswerts ist. Ziehen wir eine kleinere Zahl ab, verschiebt sich der Batchschätzwert $\overline{T} - \log \overline{e^T}$ im Mittel *nach oben*. Für den Schätzer einer unteren Schranke ist das unerwünscht.
+Obwohl die Donsker-Varadhan-Schranke für Erwartungswerte scharf ist, verursacht der Logarithmus um $\mathbb{E}_Q[e^T]$ bei Minibatches eine leicht zu übersehende Verzerrung. Da $\log$ konkav ist, folgt aus der Jensen-Ungleichung, dass der Logarithmus eines Batchmittelwerts im Mittel kleiner als der Logarithmus des wahren Erwartungswerts ist. Ziehen wir eine kleinere Zahl ab, verschiebt sich der Batchschätzwert $\overline{T} - \log \overline{e^T}$ im Mittel *nach oben*. Für den Schätzer einer unteren Schranke ist das unerwünscht.
 
 <!--en:0bf96af9-->
 Mit der elementaren Tangentenungleichung $\log z \leq z/e$ lässt sich der Logarithmus beseitigen. Sie gilt für alle $z > 0$ mit Gleichheit bei $z = e$. Wenden wir sie auf $Z = \mathbb{E}_Q[e^T]$ in :eqref:`eq_mdl-dv_bound` an, ergibt sich für jeden Kritiker $T$
 
 <!--en:29a65e98-->
-Dies ist die *NWJ-Schranke* :cite:`Nguyen.Wainwright.Jordan.2010`. Für jeden festen Kritiker $T$ ist NWJ höchstens so groß wie DV und stimmt nur dann mit DV überein, wenn $Z = e$ gilt. Bei $T^* = 1 + \textrm{pmi}$ ist die Schranke scharf. Während DV gegenüber einer additiven Konstante im Kritiker invariant ist, legt NWJ diese Konstante auf $1$ fest. Die Schreibweise $e^{-1}\, \mathbb{E}_Q[e^T] = \mathbb{E}_Q[e^{T-1}]$ zeigt, dass NWJ die allgemeine duale Schranke für f-Divergenzen aus :numref:`sec_mdl-f-gan-dual` im Spezialfall der KL-Divergenz ist, $D_{\textrm{KL}}(P \| Q) \geq \mathbb{E}_P[T] - \mathbb{E}_Q[e^{T-1}]$. Dort haben wir sie aus der konvex Konjugierten von $u \log u$ hergeleitet. Für die KL-Divergenz verschärft Donsker–Varadhan diese allgemeine Schranke strikt.
+Dies ist die *NWJ-Schranke* :cite:`Nguyen.Wainwright.Jordan.2010`. Für jeden festen Kritiker $T$ ist NWJ höchstens so groß wie DV und stimmt nur dann mit DV überein, wenn $Z = e$ gilt. Bei $T^* = 1 + \textrm{pmi}$ ist die Schranke scharf. Während DV gegenüber einer additiven Konstante im Kritiker invariant ist, legt NWJ diese Konstante auf $1$ fest. Die Schreibweise $e^{-1}\, \mathbb{E}_Q[e^T] = \mathbb{E}_Q[e^{T-1}]$ zeigt, dass NWJ die allgemeine duale Schranke für f-Divergenzen aus :numref:`sec_mdl-f-gan-dual` im Spezialfall der KL-Divergenz ist, $D_{\textrm{KL}}(P \| Q) \geq \mathbb{E}_P[T] - \mathbb{E}_Q[e^{T-1}]$. Dort haben wir sie aus der konvex Konjugierten von $u \log u$ hergeleitet. Für die KL-Divergenz verschärft Donsker-Varadhan diese allgemeine Schranke strikt.
 
 <!--en:4199ee47-->
 Da der zweite Erwartungswert außerhalb des Logarithmus steht, liefert die Auswertung von :eqref:`eq_mdl-nwj_bound` auf einem Minibatch eine *erwartungstreue* Schätzung der unteren Schranke. Erwartungstreue allein sichert jedoch keine Verlässlichkeit. Beim optimalen Kritiker ist $e^{T^*-1} = e^{\textrm{pmi}}$ das Dichteverhältnis $p(x,y)/(p(x)p(y))$. Sein Erwartungswert über unabhängige Paare ist $1$. Hängen $X$ und $Y$ stark voneinander ab, bestimmen wenige sehr große Werte unter vielen Werten nahe null diesen Erwartungswert. Fehlen diese seltenen Spitzen zufällig in einem Batch, unterschätzt er den zweiten Term erheblich und überschätzt daher die Schranke. In :numref:`subsec_mdl-exact-critics` berechnen und messen wir diesen Effekt.
@@ -272,7 +272,7 @@ Die folgende Proposition bestätigt, dass die Minimierung des InfoNCE-Verlusts e
 *Außerdem beträgt die rechte Seite höchstens $\log N$.*
 
 <!--en:39f46a17-->
-**Beweis.** Bezeichnen wir die Kandidaten mit $y_1 = y^+, y_2, \ldots, y_N$ und fassen wir sie in einer zufälligen Gruppe $V = (Y_1, \ldots, Y_N)$ zusammen. Die negativen Kandidaten $Y_{2:N}$ sind unabhängig von $(X, Y_1)$. Wir ersetzen $Y$ durch die Gruppe $V$, konstruieren eine normierte bedingte Verteilung über Gruppen bei gegebenem $X$ und wenden die Barber–Agakov-Schranke an.
+**Beweis.** Bezeichnen wir die Kandidaten mit $y_1 = y^+, y_2, \ldots, y_N$ und fassen wir sie in einer zufälligen Gruppe $V = (Y_1, \ldots, Y_N)$ zusammen. Die negativen Kandidaten $Y_{2:N}$ sind unabhängig von $(X, Y_1)$. Wir ersetzen $Y$ durch die Gruppe $V$, konstruieren eine normierte bedingte Verteilung über Gruppen bei gegebenem $X$ und wenden die Barber-Agakov-Schranke an.
 
 <!--en:c8aa1ae5-->
 *Schritt 1: Unabhängige negative Kandidaten liefern keine zusätzliche Information.* Nach der Kettenregel für die gegenseitige Information (:numref:`sec_mdl-mutual-information`) gilt $I(X; Y_1, Y_{2:N}) = I(X; Y_1) + I(X; Y_{2:N} \mid Y_1)$. Da $Y_{2:N}$ unabhängig von $(X, Y_1)$ ist, ist es auch unabhängig von $X$, bedingt auf $Y_1$. Der zweite Term ist daher $0$, und es folgt $I(X; V) = I(X; Y)$.
@@ -287,7 +287,7 @@ mit Werten in $(0, N]$. Sei $p(v)$ die Verteilung einer Gruppe von $N$ unabhäng
 Somit ist $q(v \mid x) = p(v)\, \gamma(x, v)$ eine gültige bedingte Wahrscheinlichkeitsverteilung über Gruppen.
 
 <!--en:0463ecd4-->
-*Schritt 3: Barber–Agakov auf die Gruppe anwenden.* Da $Y_1$ die Randverteilung $P_Y$ hat und unabhängig von $Y_{2:N}$ ist, hat auch $V$ die Randverteilung $p(v)$. Wenden wir die Verhältnisform von :eqref:`eq_mdl-ba_bound` auf $(X, V)$ an und vertauschen die Rollen der beiden Variablen (wegen der Symmetrie von $I$), ergibt sich
+*Schritt 3: Barber-Agakov auf die Gruppe anwenden.* Da $Y_1$ die Randverteilung $P_Y$ hat und unabhängig von $Y_{2:N}$ ist, hat auch $V$ die Randverteilung $p(v)$. Wenden wir die Verhältnisform von :eqref:`eq_mdl-ba_bound` auf $(X, V)$ an und vertauschen die Rollen der beiden Variablen (wegen der Symmetrie von $I$), ergibt sich
 
 <!--en:e469f5b6-->
 Die letzte Gleichheit gilt, weil $\log \gamma$ gleich $\log N$ plus dem Logarithmus der Softmax-Wahrscheinlichkeit des positiven Kandidaten ist. Zusammen mit Schritt 1 beweist dies die Schranke. Schließlich kann die Softmax-Wahrscheinlichkeit des positiven Kandidaten höchstens $1$ betragen. Es gilt also $\mathcal{L}_{\textrm{NCE}} \geq 0$, und die rechte Seite beträgt höchstens $\log N$. $\blacksquare$
@@ -386,7 +386,7 @@ Eine schärfere untere Schranke führt schließlich nicht automatisch zu einer b
 ## Zusammenfassung
 
 <!--en:b126196d-->
-Allein aus endlichen Stichproben lässt sich die gegenseitige Information nur dann direkt messen, wenn die Variablen niedrigdimensional sind und wenig Information teilen. Darüber hinaus begrenzt der Logarithmus der Anzahl unterscheidbarer Ergebnisse jeden Schätzer. Die Obergrenze beträgt $\log b$ für ein Histogramm mit $b$ Klassen. Für KSG mit seiner Zählung nächster Nachbarn liegt sie ungefähr bei $\log(n/m)$ (in hohen Dimensionen tritt die Sättigung schon weit unterhalb dieser Grenze ein). Für jede verteilungsfreie untere Schranke gilt die Obergrenze $O(\log n)$. Variationelle Verfahren umgehen die Dichteschätzung, indem sie eine durch einen Decoder oder Kritiker parametrisierte untere Schranke maximieren. InfoNCE, das auf der Kreuzentropie beruhende Trainingsziel des kontrastiven Lernens, hat geringe Varianz und verhält sich stabil. Mit exaktem Kritiker ergibt sich ungefähr $-\log(e^{-I} + 1/N)$ und nie mehr als $\log N$ bei $N$ Kandidaten. Donsker–Varadhan und NWJ haben keine feste Obergrenze, doch ihre Minibatchschätzungen bleiben nur bis einige Nat unterhalb von $\log N$ verlässlich. Bei unserem Gauß-Paar stimmte ein gelernter Kritiker mit zwei Encodern bis auf wenige Hundertstel Nat mit dem exakten PMI-Kritiker überein. Das bestätigte, dass der beobachtete Abstand auf die Schranke selbst zurückging. Dennoch sagt die Schärfe einer Informationsschranke allein wenig über die Güte einer gelernten Repräsentation aus.
+Allein aus endlichen Stichproben lässt sich die gegenseitige Information nur dann direkt messen, wenn die Variablen niedrigdimensional sind und wenig Information teilen. Darüber hinaus begrenzt der Logarithmus der Anzahl unterscheidbarer Ergebnisse jeden Schätzer. Die Obergrenze beträgt $\log b$ für ein Histogramm mit $b$ Klassen. Für KSG mit seiner Zählung nächster Nachbarn liegt sie ungefähr bei $\log(n/m)$ (in hohen Dimensionen tritt die Sättigung schon weit unterhalb dieser Grenze ein). Für jede verteilungsfreie untere Schranke gilt die Obergrenze $O(\log n)$. Variationelle Verfahren umgehen die Dichteschätzung, indem sie eine durch einen Decoder oder Kritiker parametrisierte untere Schranke maximieren. InfoNCE, das auf der Kreuzentropie beruhende Trainingsziel des kontrastiven Lernens, hat geringe Varianz und verhält sich stabil. Mit exaktem Kritiker ergibt sich ungefähr $-\log(e^{-I} + 1/N)$ und nie mehr als $\log N$ bei $N$ Kandidaten. Donsker-Varadhan und NWJ haben keine feste Obergrenze, doch ihre Minibatchschätzungen bleiben nur bis einige Nat unterhalb von $\log N$ verlässlich. Bei unserem Gauß-Paar stimmte ein gelernter Kritiker mit zwei Encodern bis auf wenige Hundertstel Nat mit dem exakten PMI-Kritiker überein. Das bestätigte, dass der beobachtete Abstand auf die Schranke selbst zurückging. Dennoch sagt die Schärfe einer Informationsschranke allein wenig über die Güte einer gelernten Repräsentation aus.
 
 <!--en:2294243a-->
 ## Übungen
@@ -399,7 +399,7 @@ Allein aus endlichen Stichproben lässt sich die gegenseitige Information nur da
    :exlabel:`ex_mdl-mi-estimation-heavy-tails`
 
 <!--en:2fb71156-->
-1. **Barber–Agakov mit einem Gauß-Decoder.** Betrachten Sie das standardisierte bivariate Gauß-Paar mit Korrelation $\rho$ und gegenseitiger Information $-\tfrac{1}{2}\log(1 - \rho^2)$ sowie die Decoder $q(x \mid y) = \mathcal{N}(x; a y, s^2)$ mit Parametern $a \in \mathbb{R}$ und $s^2 > 0$. Verwenden Sie in der Schranke :eqref:`eq_mdl-ba_bound` die differentielle Entropie $h(X) = \tfrac{1}{2}\log(2\pi e)$.
+1. **Barber-Agakov mit einem Gauß-Decoder.** Betrachten Sie das standardisierte bivariate Gauß-Paar mit Korrelation $\rho$ und gegenseitiger Information $-\tfrac{1}{2}\log(1 - \rho^2)$ sowie die Decoder $q(x \mid y) = \mathcal{N}(x; a y, s^2)$ mit Parametern $a \in \mathbb{R}$ und $s^2 > 0$. Verwenden Sie in der Schranke :eqref:`eq_mdl-ba_bound` die differentielle Entropie $h(X) = \tfrac{1}{2}\log(2\pi e)$.
     1. Berechnen Sie die rechte Seite von :eqref:`eq_mdl-ba_bound` als Funktion von $a$ und $s^2$. Maximieren Sie sie über beide Parameter und zeigen Sie, dass das Maximum der wahren Information entspricht.
     1. Im Text setzen wir $s^2 = 1$, was dem Training allein mit dem quadratischen Fehler entspricht, und erhalten als beste Schranke $\rho^2/2$. Zeigen Sie, dass ihr Abstand zur wahren Information gleich $D_{\textrm{KL}}\big(\mathcal{N}(0, 1 - \rho^2) \,\|\, \mathcal{N}(0, 1)\big)$ ist, wie es aus dem Beweis der Proposition folgt. Wie verhält sich der Abstand für $\rho \to 1$?
     1. Sei $\hat{x}(y)$ ein beliebiger Prädiktor von $X$ mit mittlerem quadratischem Fehler $D$. Zeigen Sie mit dem Decoder $\mathcal{N}(x; \hat{x}(y), D)$, dass $I(X; Y) \geq -\tfrac{1}{2}\log D$ gilt. Wie lautet die entsprechende Schranke für $X \sim \mathcal{N}(0, v)$? Vergleichen Sie sie mit der gaußschen Rate-Verzerrungs-Funktion $R(D) = \tfrac{1}{2}\log(v/D)$ für $D < v$ aus :numref:`subsec_mdl-rate-distortion`. Diese gibt an, wie viel Information eine Beschreibung von $X$ mindestens benötigt, um den quadratischen Fehler $D$ zu erreichen.
@@ -469,7 +469,7 @@ Allein aus endlichen Stichproben lässt sich die gegenseitige Information nur da
 [Diskussion](https://d2l.discourse.group/t/36866)
 
 <!--en:b7ba163b-->
-Gegenseitige Information aus Samples schätzen<br>**Histogramme und Ränge · nächste Nachbarn bei KSG · Obergrenze von McAllester–Stratos · DV- und NWJ-Schranke · InfoNCE**
+Gegenseitige Information aus Samples schätzen<br>**Histogramme und Ränge · nächste Nachbarn bei KSG · Obergrenze von McAllester-Stratos · DV- und NWJ-Schranke · InfoNCE**
 
 <!--en:1e4be2f8-->
 ::: {.slide title="Warum InfoNCE höchstens ln N Nat liefert"}
@@ -486,7 +486,7 @@ Beim selbstüberwachten kontrastiven Lernen (SimCLR, CLIP, CPC) bewertet ein Net
 <!--en:585bff34-->
 - **Zwei Ansätze zur Schätzung der gegenseitigen Information aus Samples:**
   1. **Direktes nichtparametrisches Zählen (Histogramme und KSG):** Punkte in Klassen oder adaptiven Nachbarschaftskästen zählen. Bei $1\text{--}2$ Dimensionen und kleinem $I$ genau, in hohen Dimensionen unzuverlässig.
-  2. **Variationelle untere Schranken (Barber–Agakov, DV, NWJ, InfoNCE):** Einen Hilfsdecoder oder Kritiker $T(x, y)$ trainieren, um eine garantierte untere Schranke für $I(X; Y)$ in der Grundgesamtheit zu maximieren.
+  2. **Variationelle untere Schranken (Barber-Agakov, DV, NWJ, InfoNCE):** Einen Hilfsdecoder oder Kritiker $T(x, y)$ trainieren, um eine garantierte untere Schranke für $I(X; Y)$ in der Grundgesamtheit zu maximieren.
 
 <!--en:978dc099-->
 ::: {.slide title="Vergleichsfall: Gauß-Paar und Verteilungsränder der exponenzierten PMI"}
@@ -597,10 +597,10 @@ In einem deterministischen Netz gilt für die diskretisierten Aktivierungen $Z_{
 [Der einheitliche Rahmen von Poole et al.]{.kicker}
 
 <!--en:71c5bb24-->
-- **Barber–Agakov (BA):** Ein normierter Decoder $q(x \mid y)$ garantiert $I(X; Y) \ge H(X) + \mathbb{E}[\log q(x \mid y)]$.
+- **Barber-Agakov (BA):** Ein normierter Decoder $q(x \mid y)$ garantiert $I(X; Y) \ge H(X) + \mathbb{E}[\log q(x \mid y)]$.
 
 <!--en:50c3fec2-->
-- **Donsker–Varadhan (DV / MINE) und NWJ:** Ein unbeschränkter skalarer Kritiker $T(x, y)$ ($T^* = \textrm{pmi} + c$) genügt, allerdings mit dem Nachteil $\textrm{Var}_Q(e^{\textrm{pmi}}) = e^{2I} - 1$.
+- **Donsker-Varadhan (DV / MINE) und NWJ:** Ein unbeschränkter skalarer Kritiker $T(x, y)$ ($T^* = \textrm{pmi} + c$) genügt, allerdings mit dem Nachteil $\textrm{Var}_Q(e^{\textrm{pmi}}) = e^{2I} - 1$.
 
 <!--en:954b9516-->
 - **InfoNCE (kontrastiv):** Normiert $e^{T(x,y)}$ über $N$ Kandidaten im Batch. Die geringe Varianz geht mit einer sanften Sättigung an der Obergrenze $\log N$ einher.
@@ -612,7 +612,7 @@ In einem deterministischen Netz gilt für die diskretisierten Aktivierungen $Z_{
 [Rekonstruktion garantiert Information]{.kicker}
 
 <!--en:1285afb2-->
-Der Ersatz der unbekannten wahren A-posteriori-Verteilung $p(x \mid y)$ in $I(X; Y) = H(X) - H(X \mid Y) = H(X) + \mathbb{E}[\log p(x \mid y)]$ durch einen beliebigen berechenbaren Decoder $q(x \mid y)$ ergibt die **Barber–Agakov-Schranke** (2003):
+Der Ersatz der unbekannten wahren A-posteriori-Verteilung $p(x \mid y)$ in $I(X; Y) = H(X) - H(X \mid Y) = H(X) + \mathbb{E}[\log p(x \mid y)]$ durch einen beliebigen berechenbaren Decoder $q(x \mid y)$ ergibt die **Barber-Agakov-Schranke** (2003):
 
 <!--en:87f96f56-->
 - **Exakter Abstand:** Die Differenz zwischen $I(X; Y)$ und der Schranke beträgt $\mathbb{E}_{y \sim P_Y}\big[D_{\textrm{KL}}(p(\cdot \mid y) \,\|\, q(\cdot \mid y))\big] \ge 0$. Dieser Term verschwindet genau dann, wenn $q(x \mid y) = p(x \mid y)$ gilt.
@@ -642,10 +642,10 @@ Für die exponentiell umgewichtete Dichte $\tilde{q}(x) = q(x)e^{T(x)} / Z$ ($Z 
 [Linearisierung des Logarithmus]{.kicker}
 
 <!--en:32e320ee-->
-Bei Donsker–Varadhan bewirkt der äußere Logarithmus in $-\log \mathbb{E}_Q[e^T]$, dass die Minibatchschätzungen $\overline{T} - \log \overline{e^T}$ **nach oben verzerrt** sind (nach der Jensen-Ungleichung gilt $\mathbb{E}[\log \overline{e^T}] < \log \mathbb{E}[e^T]$). Die Tangentenungleichung $\log Z \le Z/e$ (Gleichheit bei $Z = e$) linearisiert den zweiten Term und liefert die **NWJ-Schranke** (Nguyen, Wainwright und Jordan, 2010):
+Bei Donsker-Varadhan bewirkt der äußere Logarithmus in $-\log \mathbb{E}_Q[e^T]$, dass die Minibatchschätzungen $\overline{T} - \log \overline{e^T}$ **nach oben verzerrt** sind (nach der Jensen-Ungleichung gilt $\mathbb{E}[\log \overline{e^T}] < \log \mathbb{E}[e^T]$). Die Tangentenungleichung $\log Z \le Z/e$ (Gleichheit bei $Z = e$) linearisiert den zweiten Term und liefert die **NWJ-Schranke** (Nguyen, Wainwright und Jordan, 2010):
 
 <!--en:6cec4214-->
-- **Zusammenhang mit §{sec_mdl-divergences-distances} und der Dualität für $f$-GANs:** Die Schreibweise $e^{-1}\mathbb{E}_Q[e^T] = \mathbb{E}_Q[e^{T-1}]$ zeigt, dass NWJ genau die Fenchel–Young-Kritikerschranke $\mathbb{E}_P[T] - \mathbb{E}_Q[f^*(T)]$ für $f(u) = u\log u$ ist ($f^*(t) = e^{t-1}$).
+- **Zusammenhang mit §{sec_mdl-divergences-distances} und der Dualität für $f$-GANs:** Die Schreibweise $e^{-1}\mathbb{E}_Q[e^T] = \mathbb{E}_Q[e^{T-1}]$ zeigt, dass NWJ genau die Fenchel-Young-Kritikerschranke $\mathbb{E}_P[T] - \mathbb{E}_Q[f^*(T)]$ für $f(u) = u\log u$ ist ($f^*(t) = e^{t-1}$).
 
 <!--en:94f2410a-->
 - **Festgelegte additive Konstante:** Anders als bei DV ändert eine Verschiebung von $T$ den Wert von $\log Z - Z/e$. NWJ erreicht Gleichheit $I(X; Y)$ ausschließlich bei $T^*(x, y) = 1 + \textrm{pmi}(x, y)$ (dort gilt $Z = \mathbb{E}_Q[e^{1+\textrm{pmi}}] = e$).
@@ -675,7 +675,7 @@ Anstatt einen unnormierten Exponentialterm $e^{T(x, y)}$ zu mitteln, normiert **
 ::: {.slide title="Beweis der unteren InfoNCE-Schranke in drei Schritten"}
 
 <!--en:a7e0578e-->
-[Barber–Agakov für eine Gruppe von N Kandidaten]{.kicker}
+[Barber-Agakov für eine Gruppe von N Kandidaten]{.kicker}
 
 <!--en:9fc3e11d-->
 Für eine Gruppe $V = (Y_1, \ldots, Y_N)$ mit $Y_1 = Y^+$ und $Y_{2:N} \sim P_Y^{\otimes(N-1)}$ gilt:
@@ -844,10 +844,10 @@ Fragen zur Schätzung der gegenseitigen Information und zu kontrastiven Schranke
 | **KSG-Nachbarn** | $\psi(m) + \psi(n) - \overline{\psi(n_x+1) + \psi(n_y+1)}$ | $\le \psi(n) - \psi(m) \approx \log(n/m)$ | Referenzverfahren für $d \le 2$. Kästen überdecken je Achse einen Anteil $(m/n)^{1/(2d)}$ und versagen bei großem $d$. |
 
 <!--en:57adffc5-->
-| **McAllester–Stratos** | Beliebige verteilungsfreie untere 95%-Konfidenzschranke $B(S_n)$ | $B(S_n) \le \mathcal{O}(\log n)$ ($\approx 2\log n$) | Zeigt, dass sich große Werte von $I$ ohne Modellannahmen nicht garantieren lassen |
+| **McAllester-Stratos** | Beliebige verteilungsfreie untere 95%-Konfidenzschranke $B(S_n)$ | $B(S_n) \le \mathcal{O}(\log n)$ ($\approx 2\log n$) | Zeigt, dass sich große Werte von $I$ ohne Modellannahmen nicht garantieren lassen |
 
 <!--en:b34f0b35-->
-| **Barber–Agakov** | $H(X) + \mathbb{E}_{P_{X,Y}}[\log q(x \mid y)]$ | Abstand $\mathbb{E}_y[D_{\textrm{KL}}(p(\cdot\mid y) \| q(\cdot\mid y))]$ | Garantiert $I \ge \log k - L$ für Klassifikatoren und setzt bekanntes $H(X)$ voraus |
+| **Barber-Agakov** | $H(X) + \mathbb{E}_{P_{X,Y}}[\log q(x \mid y)]$ | Abstand $\mathbb{E}_y[D_{\textrm{KL}}(p(\cdot\mid y) \| q(\cdot\mid y))]$ | Garantiert $I \ge \log k - L$ für Klassifikatoren und setzt bekanntes $H(X)$ voraus |
 
 <!--en:7ca6d38b-->
 | **DV (MINE) und NWJ** | $\mathbb{E}_P[T] - \log \mathbb{E}_Q[e^T]$ und $\mathbb{E}_P[T] - e^{-1}\mathbb{E}_Q[e^T]$ | Keine Obergrenze, aber $\textrm{Var}_Q(e^{\textrm{pmi}}) = e^{2I}-1$ | Minibatches ohne seltenes Paar überschätzen den Wert stark, sobald $I \gtrsim \log N$ gilt |

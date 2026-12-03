@@ -403,7 +403,7 @@ Ersetzen wir $k_i - 1$ durch $k'_i - 1 = d_i(k_i - 1)$ in der Formel für das re
 3. **Formerhaltendes Padding bei Dilatation:** Für einen $3 \times 3$-Faltungskern mit Dilatation $d = 4$ und Stride $s = 1$: Welches Padding $p$ pro Seite erhält die Höhe und Breite der Eingabe?
 
 <!--en:d7036035-->
-**Antworten:**
+**Lösungen:**
 (1) Jede $5 \times 5$-Schicht ohne Padding verkürzt jede Achse um $4$ Pixel: $28 \to 24 \to 20 \to 16$ ($16 \times 16$). Mit Padding $p = (5-1)/2 = 2$ auf jeder Seite bleibt die Form $28 \times 28$ erhalten.
 (2) Ausgabe von Schicht 1: $\lfloor(224+6-7)/2\rfloor + 1 = 112 \times 112$. Ausgabe von Schicht 2: $\lfloor(112+2-3)/2\rfloor + 1 = 56 \times 56$. Rezeptives Feld nach Schicht 2: $r = 1 + (7-1)(1) + (3-1)(2) = 1 + 6 + 4 = 11$ Pixel.
 (3) Die effektive Kerngröße beträgt $k' = 4(3-1)+1 = 9$. Formerhaltendes Padding erfordert daher $p = (k'-1)/2 = 4$ Pixel pro Seite.

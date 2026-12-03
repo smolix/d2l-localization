@@ -173,7 +173,7 @@ Dabei bezeichnet $[\cdot, \cdot]$ die Verkettung entlang der Kanalachse. Alle We
 ![Ein dichter Block mit zwei Schichten und Wachstumsrate 32. Jede Schicht hängt ihre 32 Ausgabekanäle an die Eingabe an. Aus 64 Eingabekanälen werden so zunächst 96 und dann 128 Kanäle. Jede Schicht erhält die Ausgaben aller vorangegangenen Schichten.](../img/arch-densenet-block.svg)
 
 <!--en:faec3e00-->
-Für jede Faltung im dichten Block gilt die Reihenfolge der Voraktivierung (Batchnormalisierung $\to$ ReLU $\to$ Faltung ohne Bias). In den Übungen unten untersuchen wir diese Reihenfolge für ResNet. Die Anzahl neuer Kanäle, die jede Schicht anhängt (32 in :numref:`fig_densenet_block`), heißt *Wachstumsrate* (growth rate). Da die Kanalzahl in jedem dichten Block linear wächst, fügt DenseNet zwischen aufeinanderfolgenden Blöcken eine *Übergangsschicht* (transition layer) ein. Eine $1 \times 1$-Faltung verringert darin die Kanalzahl, und Average-Pooling mit Stride 2 halbiert Höhe und Breite. Ein vollständiges DenseNet enthält entsprechend den vier Stufen von ResNet-18 vier dichte Blöcke mit Übergangsschichten dazwischen. In Aufgabe :exref:`ex_resnet-densenet` bauen und trainieren wir ein solches Netz.
+Für jede Faltung im dichten Block gilt die Reihenfolge der Präaktivierung (Batchnormalisierung $\to$ ReLU $\to$ Faltung ohne Bias). In den Übungen unten untersuchen wir diese Reihenfolge für ResNet. Die Anzahl neuer Kanäle, die jede Schicht anhängt (32 in :numref:`fig_densenet_block`), heißt *Wachstumsrate* (growth rate). Da die Kanalzahl in jedem dichten Block linear wächst, fügt DenseNet zwischen aufeinanderfolgenden Blöcken eine *Übergangsschicht* (transition layer) ein. Eine $1 \times 1$-Faltung verringert darin die Kanalzahl, und Average-Pooling mit Stride 2 halbiert Höhe und Breite. Ein vollständiges DenseNet enthält entsprechend den vier Stufen von ResNet-18 vier dichte Blöcke mit Übergangsschichten dazwischen. In Aufgabe :exref:`ex_resnet-densenet` bauen und trainieren wir ein solches Netz.
 
 <!--en:4ef70d83-->
 DenseNet erreichte auf ImageNet mit weniger Parametern dieselbe Genauigkeit wie ResNet. Die Autoren führten diesen Erfolg darauf zurück, dass das Netz Merkmale vielfach wiederverwendet. Ein Nachteil in der Praxis ist jedoch der Aktivierungsspeicher. Zwar wächst die Zahl der *verschiedenen* Merkmalskarten linear mit der Blocktiefe, doch eine direkte Implementierung legt in jeder Schicht einen neuen, breiteren Tensor für die Verkettung und eine normalisierte Kopie an. Sie speichert beides für die Backpropagation. Dadurch steigt der Speicherbedarf *quadratisch* mit der Tiefe, sofern keine spezialisierte Implementierung die Zwischentensoren im Rückwärtsdurchlauf neu berechnet :cite:`pleiss2017memory`. Additive Residualverbindungen vermeiden diesen zusätzlichen Speicherbedarf vollständig. Das ist ein wesentlicher Grund dafür, dass additive Skip-Verbindungen im gesamten Deep Learning zum Standard wurden.
@@ -196,8 +196,8 @@ Skip-Verbindungen mit Verkettung sind jedoch für eine bedeutende Architekturfam
     1. Gibt der Residualzweig eines `Residual`-Blocks null aus, berechnet der Block für nichtnegative Eingaben die Identität. Solche Eingaben liegen immer dann vor, wenn der Block auf eine ReLU folgt. Prüfen Sie, was `bn2` im Trainings- und Vorhersagemodus ausgibt, wenn Sie `conv2` auf null setzen. Geben Sie an, mit welchen Parametern von `bn2` der Block in beiden Modi exakt die Identität berechnet. Gibt es eine Parameterwahl, mit der der vierzweigige Inception-Block auf nichtnegativen Eingaben die Identität berechnet?
 
 <!--en:3d66c141-->
-1. **Reihenfolge bei der Voraktivierung.** :citet:`He.Zhang.Ren.ea.2016*1` verlegten Batchnormalisierung und ReLU *vor* jede Faltung ($\textrm{BN} \to \textrm{ReLU} \to \textrm{Conv}$) und entfernten die ReLU nach der Addition. Jeder Block berechnet somit $\mathbf{x}_k = \mathbf{x}_{k-1} + g_k(\mathbf{x}_{k-1})$, und der direkte Identitätspfad bleibt durchgängig erhalten. Dieselbe Reihenfolge verwenden die DenseNet-Blöcke in :numref:`sec_densenet`.
-    1. Drücken Sie für $K$ aufeinandergestapelte Blöcke mit Voraktivierung $\mathbf{x}_K$ durch $\mathbf{x}_0$ und die Ausgaben der Residualzweige aus. Zeigen Sie, dass die Jacobi-Matrix $\partial \mathbf{x}_K / \partial \mathbf{x}_0$ die Einheitsmatrix $\mathbf{I}$ exakt als additiven Term enthält.
+1. **Reihenfolge bei der Präaktivierung.** :citet:`He.Zhang.Ren.ea.2016*1` verlegten Batchnormalisierung und ReLU *vor* jede Faltung ($\textrm{BN} \to \textrm{ReLU} \to \textrm{Conv}$) und entfernten die ReLU nach der Addition. Jeder Block berechnet somit $\mathbf{x}_k = \mathbf{x}_{k-1} + g_k(\mathbf{x}_{k-1})$, und der direkte Identitätspfad bleibt durchgängig erhalten. Dieselbe Reihenfolge verwenden die DenseNet-Blöcke in :numref:`sec_densenet`.
+    1. Drücken Sie für $K$ aufeinandergestapelte Blöcke mit Präaktivierung $\mathbf{x}_K$ durch $\mathbf{x}_0$ und die Ausgaben der Residualzweige aus. Zeigen Sie, dass die Jacobi-Matrix $\partial \mathbf{x}_K / \partial \mathbf{x}_0$ die Einheitsmatrix $\mathbf{I}$ exakt als additiven Term enthält.
     1. Betrachten Sie $K$ herkömmliche `Residual`-Blöcke mit Nachaktivierung, die jeweils nach der Addition eine ReLU anwenden. Welcher Faktor ersetzt $\mathbf{I}$ in $\partial \mathbf{x}_K / \partial \mathbf{x}_0$?
 
 <!--en:75ba313b-->
@@ -214,7 +214,7 @@ Skip-Verbindungen mit Verkettung sind jedoch für eine bedeutende Architekturfam
 1. [code] **Sprungverbindung für das Downsampling in ResNet-D.** In einem `Residual`-Block mit Stride 2 erfasst die $1 \times 1$-Faltung der Sprungverbindung mit Stride 2 nur eine von vier räumlichen Positionen. Die übrigen drei verwirft sie. :citet:`He.Zhang.Zhang.ea.2019` ersetzen sie durch $2 \times 2$-Average-Pooling mit Stride 2, gefolgt von einer $1 \times 1$-Faltung mit Stride 1 und Batchnormalisierung. Implementieren Sie diese Sprungverbindung aus ResNet-D in einer Unterklasse von `Residual`. Bestätigen Sie, dass Ausgabeformen und Parameteranzahl gleich bleiben, und vergleichen Sie die Validierungsgenauigkeit auf Fashion-MNIST nach 10 Epochen über mehrere Läufe mit der von `ResNet18`.
 
 <!--en:9e4e8c78-->
-1. [code] **ResNet-18 mit Voraktivierung.** ● Implementieren Sie den Block mit Voraktivierung von :citet:`He.Zhang.Ren.ea.2016*1` als Variante von `Residual`. Überschreiben Sie `stage` in einer Unterklasse von `ResNet`, um diese Blöcke zu stapeln, und vergleichen Sie die Trainingskurve mit der von `ResNet18`.
+1. [code] **ResNet-18 mit Präaktivierung.** ● Implementieren Sie den Block mit Präaktivierung von :citet:`He.Zhang.Ren.ea.2016*1` als Variante von `Residual`. Überschreiben Sie `stage` in einer Unterklasse von `ResNet`, um diese Blöcke zu stapeln, und vergleichen Sie die Trainingskurve mit der von `ResNet18`.
 
 <!--en:fecf63c0-->
 1. [code] **DenseNet.** ● Bauen und trainieren Sie das DenseNet aus :numref:`sec_densenet`. Bestimmen Sie anschließend seine Parameteranzahl und seinen Bedarf an Aktivierungsspeicher.
@@ -474,7 +474,7 @@ Anstelle der Summe $\mathbf{x}_k = \mathbf{x}_{k-1} + g_k(\mathbf{x}_{k-1})$ ver
 [Varianten und Erweiterungen]{.kicker}
 
 <!--en:80eceb16-->
-- **ResNet mit Voraktivierung (He et al., 2016b):** Verwendet $\textrm{BN} \to \textrm{ReLU} \to \textrm{Conv}$ innerhalb von $g(\mathbf{x})$ und lässt die ReLU nach der Addition weg. Damit ist die Jacobi-Matrix entlang des direkten Pfads bei jeder Tiefe exakt $\mathbf{I}$.
+- **ResNet mit Präaktivierung (He et al., 2016b):** Verwendet $\textrm{BN} \to \textrm{ReLU} \to \textrm{Conv}$ innerhalb von $g(\mathbf{x})$ und lässt die ReLU nach der Addition weg. Damit ist die Jacobi-Matrix entlang des direkten Pfads bei jeder Tiefe exakt $\mathbf{I}$.
 
 <!--en:c258091b-->
 - **Sprungverbindung in ResNet-D (He et al., 2019):** Ein $2 \times 2$-Average-Pooling mit Stride 2 vor einer $1 \times 1$-Faltung mit Stride 1 erfasst 100% der Pixel statt 25%.
@@ -498,7 +498,7 @@ Führen Sie die folgenden drei Berechnungen zum Netzentwurf durch:
 3. **Kanalwachstum bei DenseNet:** Ein dichter Block erhält $c = 64$ Kanäle und enthält $n = 4$ Schichten mit Wachstumsrate $r = 32$. Wie viele Ausgabekanäle entstehen, und wie viele Eingabekanäle lesen alle 4 Faltungen zusammen?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:17dd4b9e-->
 1. Ein $1\times 1$-Faltungskern mit Stride 2 liest nur Pixel mit geradem Zeilen- und Spaltenindex, also **$1/4$ (25%) aller Pixel**. Die übrigen $75\%$ verwirft er. ResNet-D verwendet zunächst eine $2\times 2$-Average-Pooling-Schicht mit Stride 2 und ohne Parameter. Darauf folgt eine $1\times 1$-Faltung mit Stride 1. So tragen alle Pixel bei.

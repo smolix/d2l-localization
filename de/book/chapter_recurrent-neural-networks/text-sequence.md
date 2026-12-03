@@ -554,7 +554,7 @@ Wie funktionieren die BPE-Kodierung und die Vortokenisierung in der Praxis?
 3. **Kapazität des Kontextfensters:** Ein großes Sprachmodell hat ein Kontextfenster für 1024 Token und verwendet den Tokenizer `gpt2` (Fertilität für Englisch $1.14$ Token pro Wort, für Griechisch $7.33$ Token pro Wort). Wie viele englische bzw. griechische Wörter passen ungefähr in ein Kontextfenster?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:a9d9cabd-->
 1. **(a) Niedrigster Rang zuerst:** Zuerst verschmilzt `('b', 'c')` (Rang 256 < 257). Das ergibt `['a', 'bc']` (`[97, 256]`). So war es auch beim Training: Jedes `'bc'` war bereits verschmolzen, bevor `('a', 'b')` erstmals gezählt wurde. **(b) Linkes Paar zuerst:** Diese Regel verschmilzt fälschlich zuerst `('a', 'b')` und liefert `['ab', 'c']`.

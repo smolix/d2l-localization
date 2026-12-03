@@ -224,7 +224,7 @@ Die häufigste Ableitung im Deep Learning ist die eines Matrixprodukts. Je nachd
 Für ein einzelnes Beispiel in Spaltenform, $\mathbf y=\mathbf W\mathbf x$, ergibt dieselbe Rechnung
 
 <!--en:77b78cc0-->
-Das entspricht dem Muster aus :eqref:`eq_mdl-lstsq-grad`. Der Gewichtsgradient ist das äußere Produkt der adjungierten Variablen der Ausgabe mit der Eingabe. Die beiden Anordnungen sind zueinander transponiert. Sind $\mathbf x_i^\top$ und $\bar{\mathbf y}_i^\top$ die jeweiligen Zeilen von $\mathbf X$ und $\bar{\mathbf Y}$, so summiert die Minibatch-Formel $\mathbf X^\top\bar{\mathbf Y}=\sum_i\mathbf x_i\bar{\mathbf y}_i^\top$ je ein solches äußeres Produkt pro Beispiel.
+Das entspricht dem Muster aus :eqref:`eq_mdl-lstsq-grad`. Der Gewichtsgradient ist das äußere Produkt der adjungierten Variablen der Ausgabe mit der Eingabe. Die beiden Anordnungen sind zueinander transponiert. Sind $\mathbf x_i^\top$ und $\bar{\mathbf y}_i^\top$ die jeweiligen Zeilen von $\mathbf X$ und $\bar{\mathbf Y}$, so summiert die Minibatchformel $\mathbf X^\top\bar{\mathbf Y}=\sum_i\mathbf x_i\bar{\mathbf y}_i^\top$ je ein solches äußeres Produkt pro Beispiel.
 
 <!--en:7309c379-->
 Der Rückwärtsdurchlauf einer linearen Schicht besteht somit aus zwei Matrixprodukten, die jeweils ebenso viele Multiplikationen benötigen wie das Vorwärtsprodukt. Der Vorwärtsdurchlauf kostet $ndq$ Multiplikationen, der Rückwärtsdurchlauf $2ndq$. Die Formen bestätigen beide Transpositionen: $\bar{\mathbf Y}\mathbf W^\top$ hat die Form $n\times d$ wie $\mathbf X$, und $\mathbf X^\top\bar{\mathbf Y}$ hat die Form $d\times q$ wie $\mathbf W$. Auch die Rückwärtsregeln für aufwendigere Matrixoperationen wie Inversion, Determinantenbildung und Zerlegung ergeben sich mit derselben Methode :cite:`Giles.2008b`.
@@ -673,7 +673,7 @@ Beantworten Sie die drei Fragen durch Rechnen mit Differentialen, mithilfe der V
 3. **Parameter einer toten ReLU-Einheit:** In unserem 2-2-1-Netz mit $\mathrm{ReLU}$ hatte die versteckte Einheit 2 an der Stelle $\mathbf{x} = (1, 1)^\top$ die Präaktivierung $a_2 = -2 < 0$. Für welche Parameter der Einheit 2 war der Gradient an diesem Beispiel von null verschieden?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:bef67de6-->
 1. Die Verschiebungsregel für die Spur ergibt $d\ell = \langle \mathbf{R}\mathbf{V}^\top, d\mathbf{U}\rangle + \langle \mathbf{U}^\top\mathbf{R}, d\mathbf{V}\rangle$. Also gelten $\nabla_{\mathbf{U}}\ell = \mathbf{R}\mathbf{V}^\top \in \mathbb{R}^{m \times r}$ und $\nabla_{\mathbf{V}}\ell = \mathbf{U}^\top\mathbf{R} \in \mathbb{R}^{r \times n}$. Beide Gradienten haben die Form ihrer jeweiligen Variablen.

@@ -167,10 +167,10 @@ Um zu sehen, wohin die Lösung des Teilproblems über mehrere Iterationen führt
 Wir starten bei $\mathbf{x} = (0.5, 0.3)$ mit $\Delta = 0.5$ und führen sechs Iterationen des Trust-Region-Verfahrens für $f_s$ aus. Bei jedem Schritt geben wir die Iterierte, den Zielfunktionswert, die Schrittnorm $\|\mathbf{p}\|$, die Verschiebung $\tau$, das Verhältnis $r$ der tatsächlichen zur vorhergesagten Abnahme und den Radius $\Delta$ aus:
 
 <!--en:11ee997e-->
-Die erste Zeile bestätigt unsere Rechnung von Hand. Der Radius verdoppelt sich von $0.5$ auf $1$ und dann auf $2$. Den dritten Schritt (Verhältnis $0.41$) akzeptiert das Verfahren bei unverändertem Radius. Mit der dritten Iterierten $(0.18, 1.75)$ hat es das Einzugsgebiet erreicht, in dem die Hesse-Matrix positiv definit ist. Ab der nächsten Iterierten passt der unbeschränkte Newton-Schritt mit $\tau = 0$ in die Trust-Region. Damit geht das Verfahren nahtlos in das Newton-Verfahren über und konvergiert quadratisch zum Minimum $(0, \pi)$ mit $f = -1$. Sechs Iterationen genügen. :numref:`fig_mdl-opt-trust-region-saddle` zeigt beide Trajektorien im Vergleich.
+Die erste Zeile bestätigt unsere Rechnung von Hand. Der Radius verdoppelt sich von $0.5$ auf $1$ und dann auf $2$. Den dritten Schritt (Verhältnis $0.41$) akzeptiert das Verfahren bei unverändertem Radius. Mit der dritten Iterierten $(0.18, 1.75)$ hat es das Einzugsgebiet erreicht, in dem die Hesse-Matrix positiv definit ist. Ab der nächsten Iterierten passt der unbeschränkte Newton-Schritt mit $\tau = 0$ in die Trust-Region. Damit geht das Verfahren nahtlos in das Newton-Verfahren über und konvergiert quadratisch gegen das Minimum $(0, \pi)$ mit $f = -1$. Sechs Iterationen genügen. :numref:`fig_mdl-opt-trust-region-saddle` zeigt beide Trajektorien im Vergleich.
 
 <!--en:e65c793e-->
-![Newton-Verfahren und Trust-Region-Verfahren vom Startpunkt $(0.5,0.3)$ für $\tfrac12 x^2 + \cos y$. Dort ist die Hesse-Matrix $\mathrm{diag}(1,-0.96)$. (a) Das lokale quadratische Modell bildet eine Sattelfläche. Der Newton-Schritt führt zu ihrem stationären Punkt. Bei der Minimierung des Modells auf der Kugel mit Radius $\Delta = 0.5$, führt der Schritt in der Richtung negativer Krümmung vom Sattelpunkt weg. (b) Das Newton-Verfahren konvergiert quadratisch zum Sattelpunkt $(0,0)$ mit $f = 1$. Das Trust-Region-Verfahren (mit eingezeichnetem Anfangsradius) erreicht das Minimum $(0,\pi)$ mit $f = -1$ in sechs Schritten. Dabei wächst der Radius gemäß der Folge $0.5, 1, 2$.](../img/mdl-opt-trust-region-saddle.svg)
+![Newton-Verfahren und Trust-Region-Verfahren vom Startpunkt $(0.5,0.3)$ für $\tfrac12 x^2 + \cos y$. Dort ist die Hesse-Matrix $\mathrm{diag}(1,-0.96)$. (a) Das lokale quadratische Modell bildet eine Sattelfläche. Der Newton-Schritt führt zu ihrem stationären Punkt. Bei der Minimierung des Modells auf der Kugel mit Radius $\Delta = 0.5$ führt der Schritt in der Richtung negativer Krümmung vom Sattelpunkt weg. (b) Das Newton-Verfahren konvergiert quadratisch gegen den Sattelpunkt $(0,0)$ mit $f = 1$. Das Trust-Region-Verfahren (mit eingezeichnetem Anfangsradius) erreicht das Minimum $(0,\pi)$ mit $f = -1$ in sechs Schritten. Dabei wächst der Radius gemäß der Folge $0.5, 1, 2$.](../img/mdl-opt-trust-region-saddle.svg)
 
 <!--en:03fa4ae5-->
 Um das Trust-Region-Teilproblem exakt zu lösen, müssen wir $\mathbf{B}_k + \tau\mathbf{I}$ für jeden versuchsweise gewählten Wert von $\tau$ faktorisieren. Implementierungen für große Probleme lösen es näherungsweise mit Hesse-Vektor-Produkten. Jedes davon kostet ungefähr so viel wie eine Gradientenauswertung (:numref:`sec_mdl-matrix-calculus-autodiff`). Auch mit dieser Beschleunigung ersetzen weder BFGS noch Trust-Region-Verfahren den stochastischen Gradientenabstieg bei großen, verrauschten Zielfunktionen im Deep Learning.
@@ -333,7 +333,7 @@ Test des Newton-Verfahrens an einer quadratischen Funktion mit Konditionszahl $\
 - **Quadratischer Speicherbedarf, kubischer Rechenaufwand:** Für $\nabla^2 f(\mathbf{x}_k)$ sind $O(d^2)$ Speicher nötig. Das Lösen von $(\nabla^2 f_k)\mathbf{p}_k = -\mathbf{g}_k$ kostet $O(d^3)$ FLOPs pro Schritt.
 
 <!--en:99761b6d-->
-- **Grenzen der Skalierbarkeit:** Für eine lineare Schicht mit $d = 10^4$ ist der Aufwand tragbar ($400\text{ MB}$). Ein ConvNet oder ViT mit $d = 10^8$ braucht jedoch $40\text{ PB}$, ein LLM mit $d = 10^{11}$ sogar $10^{33}\text{ FLOPs}$.
+- **Grenzen der Skalierbarkeit:** Für eine lineare Schicht mit $d = 10^4$ ist der Aufwand tragbar ($400\text{ MB}$). Ein CNN oder ViT mit $d = 10^8$ braucht jedoch $40\text{ PB}$, ein LLM mit $d = 10^{11}$ sogar $10^{33}\text{ FLOPs}$.
 
 <!--en:f41441c1-->
 - **Abhilfe:** Speichersparende Quasi-Newton-Verfahren (L-BFGS) sowie diagonale Vorkonditionierer und Kronecker-Vorkonditionierer.
@@ -492,7 +492,7 @@ Nach der Berechnung des vorgeschlagenen Schritts $\mathbf{p}_k$ vergleicht der A
 - **Teilbild (a): lokale Sattelfläche:** Bei $(0.5, 0.3)$ bildet das quadratische Modell $m_0(\mathbf{p})$ eine hyperbolische Sattelfläche. Das reine Newton-Verfahren springt zu ihrem stationären Punkt nahe dem Ursprung. Die Minimierung von $m_0$ auf der Kugel $\|\mathbf{p}\| \le 0.5$ folgt der nach unten gekrümmten Fläche in $y$-Richtung.
 
 <!--en:fc66f655-->
-- **Teilbild (b): globale Trajektorie:** Das Trust-Region-Verfahren verlässt in zwei Schritten das Gebiet mit indefiniter Hesse-Matrix, vergrößert $\Delta$ und macht ab dem vierten Schritt reine Newton-Schritte ($\tau = 0$). Es konvergiert quadratisch zum globalen Minimum $(0, \pi)$.
+- **Teilbild (b): globale Trajektorie:** Das Trust-Region-Verfahren verlässt in zwei Schritten das Gebiet mit indefiniter Hesse-Matrix, vergrößert $\Delta$ und macht ab dem vierten Schritt reine Newton-Schritte ($\tau = 0$). Es konvergiert quadratisch gegen das globale Minimum $(0, \pi)$.
 
 <!--en:a4e42d60-->
 ::: {.slide title="Verständnisfragen zu Krümmung, Kosten und Dämpfung"}

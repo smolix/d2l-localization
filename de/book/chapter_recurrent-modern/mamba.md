@@ -188,7 +188,7 @@ Dann definieren wir `text_model(mixer, d)` und konfigurieren die vier Versuchsva
 Mit `d2l.text_table` trainieren wir jede Architektur mit zwei Zufallsstartwerten über je $1{,}000$ Schritte. Die Tabelle zeigt den Validierungsverlust nach Positionsbereichen im Fenster sowie die Latenz pro Schritt:
 
 <!--en:72084a19-->
-`Mamba` erreicht $1.30$ Nats/Byte und damit denselben Wert wie die vollständigen Modelle `LSTM` und `GRU` aus :numref:`subsec_deep-rnn`, obwohl das Training einen parallelen Scan nutzt. Gegenüber `minGRU` gleicher Breite sinkt der Verlust um $0.05$ Nats/Byte, gegenüber `minGRU, d=309` mit gleicher Parameteranzahl um $0.03$ Nats/Byte. Der Scan von `Mamba` verarbeitet pro Token einen Zustand mit $H \times N = 512 \times 16 = 8{,}192$ Zahlen. Das ist $32\times$ so viel wie bei `minGRU` mit 256 Zahlen. Ohne fusionierten Kernel dauert ein Trainingsschritt daher $2\times$ bis $4\times$ so lange wie bei `minGRU`. Bei der Inferenz entsprechen die $32d$ Zahlen des Zustands und die $6d$ Zahlen im Puffer der Faltung der Breite 4 aber nur dem KV-Cache von 19 Token bei Multi-Head-Attention. Den Mamba-Zustand der Form $H \times N$ können wir auch als Matrixspeicher $\mathbf{S}_t$ auffassen. Das äußere Produkt $(\boldsymbol{\Delta}_t \odot \mathbf{x}_t)\mathbf{B}_t^\top$ aktualisiert ihn, und $\mathbf{C}_t$ fragt ihn ab. Diese Sicht führt direkt zu den Rekurrenzen mit Matrixzustand und zum Training mit blockweiser Matrixmultiplikation in :numref:`sec_matrix-state`.
+`Mamba` erreicht $1.30$ Nats/Byte und damit denselben Wert wie die vollständigen Modelle `LSTM` und `GRU` aus :numref:`subsec_deep-rnn`, obwohl das Training einen parallelen Scan nutzt. Gegenüber `minGRU` gleicher Breite sinkt der Verlust um $0.05$ Nats/Byte, gegenüber `minGRU, d=309` mit gleicher Parameteranzahl um $0.03$ Nats/Byte. Der Scan von `Mamba` verarbeitet pro Token einen Zustand mit $H \times N = 512 \times 16 = 8{,}192$ Zahlen. Das ist $32\times$ so viel wie bei `minGRU` mit 256 Zahlen. Ohne fusionierten Kernel dauert ein Trainingsschritt daher $2\times$ bis $4\times$ so lange wie bei `minGRU`. Bei der Inferenz entsprechen die $32d$ Zahlen des Zustands und die $6d$ Zahlen im Puffer der Faltung der Breite 4 aber nur dem KV-Cache von 19 Token bei Multi-Head-Attention. Den Mamba-Zustand der Form $H \times N$ können wir auch als Matrixspeicher $\mathbf{S}_t$ auffassen. Das äußere Produkt $(\boldsymbol{\Delta}_t \odot \mathbf{x}_t)\mathbf{B}_t^\top$ aktualisiert ihn, und $\mathbf{C}_t$ fragt ihn ab. Diese Sicht führt direkt zu den Rekurrenzen mit Matrixzustand und zum Training mit blockweiser Matrizenmultiplikation in :numref:`sec_matrix-state`.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -481,7 +481,7 @@ Beantworten Sie die folgenden drei Fragen:
 3. Warum senkt `adjoint_scan` den Aktivierungsspeicherbedarf des Scans von $O(B T H N \log_2 T)$ auf $O(B T H N)$?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:eff4cdaf-->
 1. Da $e^{-\textrm{softplus}(s_t)} = \sigma(-s_t) = 0.999$ gilt, brauchen wir $-s_t = \log(0.999 / 0.001) = \log 999 \approx 6.91 \implies \mathbf{s_t \approx -6.91}$ ($\Delta_t \approx 0.001$).

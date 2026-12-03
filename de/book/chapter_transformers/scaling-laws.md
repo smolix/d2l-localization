@@ -448,7 +448,7 @@ Prüfen Sie Ihr Verständnis der Skalierungsgesetze anhand von drei Rechnungen.
 3. **Aktivierungs-Checkpointing ($8ND$):** Beim vollständigen Aktivierungs-Checkpointing auf Blockebene wird der Vorwärtsdurchlauf ($2ND$) während der Backpropagation ($4ND$) einmal neu berechnet. Wie ändert sich dadurch die Formel für die Trainingskosten pro Token?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:8f73aac5-->
 1. **$C \approx 6 \times (1.24 \times 10^8) \times 10^{10} \approx \mathbf{7.4 \times 10^{18}\text{ FLOPs}}$**. Der Attention-Term erhöht den Aufwand gegenüber den linearen Projektionen um $T / (6d) = 1024 / (6 \times 768) \approx \mathbf{22.2\%}$.
