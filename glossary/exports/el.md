@@ -6,9 +6,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 
 | English | Preferred | Status | Concept / sense | Evidence |
 | --- | --- | --- | --- | --- |
-| linear regression | γραμμική παλινδρόμηση | proposed | linear-regression: A model that predicts a continuous target using a linear combination of inputs. |  |
-| regression | παλινδρόμηση | proposed | regression: The task of predicting a numerical outcome. |  |
-| classification | ταξινόμηση | proposed | classification: The task of assigning an input to a category. |  |
+| linear regression | γραμμική παλινδρόμηση | verified_external | linear-regression: A model that predicts a continuous target using a linear combination of inputs. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| regression | παλινδρόμηση | verified_external | regression: The task of predicting a numerical outcome. | kallipos-georgouli-ml-2015: Γεωργούλη (2015), Μηχανική Μάθηση (Κάλλιπος) |
+| classification | ταξινόμηση | verified_external | classification: The task of assigning an input to a category. | kallipos-georgouli-ml-2015: Γεωργούλη (2015), Μηχανική Μάθηση (Κάλλιπος) |
 | feature | χαρακτηριστικό | proposed | feature: An observed input variable used by a model. |  |
 | label | ετικέτα | proposed | label: The target value associated with an example. |  |
 | training example | παράδειγμα εκπαίδευσης | proposed | training-example: An observation used to fit a model. |  |
@@ -17,77 +17,77 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | validation set | σύνολο επικύρωσης | proposed | validation-set: Data used to select models or tune settings during development. |  |
 | test set | σύνολο ελέγχου | proposed | test-set: Data held out to assess a fitted model. |  |
 | model parameter | παράμετρος μοντέλου | proposed | model-parameter: A value learned or fitted as part of a model. |  |
-| weight | βάρος | proposed | weight: A coefficient that scales an input or connection in a model. |  |
-| bias | πόλωση | proposed | bias: An additive offset in a model or prediction. |  |
+| weight | βάρος | proposed | weight: A coefficient that scales an input or connection in a model. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| bias | πόλωση | verified_external | bias: An additive offset in a model or prediction. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
 | prediction | πρόβλεψη | proposed | prediction: A model's estimate of an outcome for an input. |  |
-| loss function | συνάρτηση απώλειας | proposed | loss-function: A function measuring the error of a prediction or model. |  |
+| loss function | συνάρτηση απώλειας | verified_external | loss-function: A function measuring the error of a prediction or model. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | objective function | αντικειμενική συνάρτηση | proposed | objective-function: The quantity an optimization procedure seeks to minimize or maximize. |  |
 | squared error | τετραγωνικό σφάλμα | proposed | squared-error: The square of the difference between a prediction and its target. |  |
 | mean squared error | μέσο τετραγωνικό σφάλμα | proposed | mean-squared-error: The average squared difference between predictions and targets. |  |
 | empirical risk | εμπειρικός κίνδυνος | proposed | empirical-risk: The average loss measured on a finite dataset. |  |
-| minibatch | μίνι-παρτίδα | proposed | minibatch: A subset of examples processed together in an update. |  |
+| minibatch | μίνι-παρτίδα | verified_external | minibatch: A subset of examples processed together in an update. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | batch size | μέγεθος παρτίδας | proposed | batch-size: The number of examples processed in a batch. |  |
-| epoch | εποχή | proposed | epoch: A pass through the training dataset. |  |
-| gradient descent | κατάβαση κλίσης | proposed | gradient-descent: An optimization method that moves parameters against the objective gradient. |  |
-| stochastic gradient descent | στοχαστική κατάβαση κλίσης | proposed | stochastic-gradient-descent: A gradient method using a randomly sampled estimate of the gradient. |  |
-| learning rate | ρυθμός μάθησης | proposed | learning-rate: The step-size setting used in an optimization update. |  |
-| optimization | βελτιστοποίηση | proposed | optimization: The process of finding values that improve an objective. |  |
-| gradient | κλίση | proposed | gradient: The vector of partial derivatives of a scalar function. |  |
-| derivative | παράγωγος | proposed | derivative: The rate of change of a function with respect to an input. |  |
-| partial derivative | μερική παράγωγος | proposed | partial-derivative: A derivative with respect to one variable while others are held fixed. |  |
-| chain rule | κανόνας της αλυσίδας | proposed | chain-rule: A rule for differentiating compositions of functions. |  |
-| backpropagation | οπισθοδιάδοση | proposed | backpropagation: An algorithm that propagates derivatives backward through a computation. |  |
+| epoch | εποχή | verified_external | epoch: A pass through the training dataset. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| gradient descent | κατάβαση κλίσης | verified_external | gradient-descent: An optimization method that moves parameters against the objective gradient. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| stochastic gradient descent | στοχαστική κατάβαση κλίσης | verified_external | stochastic-gradient-descent: A gradient method using a randomly sampled estimate of the gradient. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| learning rate | ρυθμός μάθησης | verified_external | learning-rate: The step-size setting used in an optimization update. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| optimization | βελτιστοποίηση | verified_external | optimization: The process of finding values that improve an objective. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| gradient | κλίση | verified_external | gradient: The vector of partial derivatives of a scalar function. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| derivative | παράγωγος | verified_external | derivative: The rate of change of a function with respect to an input. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| partial derivative | μερική παράγωγος | verified_external | partial-derivative: A derivative with respect to one variable while others are held fixed. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| chain rule | κανόνας της αλυσίδας | verified_external | chain-rule: A rule for differentiating compositions of functions. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| backpropagation | οπισθοδιάδοση | verified_external | backpropagation: An algorithm that propagates derivatives backward through a computation. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | automatic differentiation | αυτόματη παραγώγιση | proposed | automatic-differentiation: The systematic computation of derivatives by composing elementary operations. |  |
 | computational graph | υπολογιστικός γράφος | proposed | computational-graph: A representation of a computation as connected operations and values. |  |
-| vector | διάνυσμα | proposed | vector: An ordered collection of numerical components. |  |
-| matrix | πίνακας | proposed | matrix: A rectangular array of numerical entries. |  |
-| tensor | τανυστής | proposed | tensor: A multidimensional array generalizing scalars, vectors, and matrices. |  |
-| scalar | βαθμωτό μέγεθος | proposed | scalar: A single numerical quantity. |  |
-| transpose | αναστροφή | proposed | transpose: An operation that exchanges the row and column axes of a matrix. |  |
-| dot product | εσωτερικό γινόμενο | proposed | dot-product: The sum of componentwise products of two vectors. |  |
+| vector | διάνυσμα | verified_external | vector: An ordered collection of numerical components. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| matrix | πίνακας | verified_external | matrix: A rectangular array of numerical entries. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| tensor | τανυστής | verified_external | tensor: A multidimensional array generalizing scalars, vectors, and matrices. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| scalar | βαθμωτό μέγεθος | verified_external | scalar: A single numerical quantity. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| transpose | αναστροφή | verified_external | transpose: An operation that exchanges the row and column axes of a matrix. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| dot product | εσωτερικό γινόμενο | verified_external | dot-product: The sum of componentwise products of two vectors. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | matrix multiplication | πολλαπλασιασμός πινάκων | proposed | matrix-multiplication: A product combining rows of one matrix with columns of another. |  |
-| eigenvalue | ιδιοτιμή | proposed | eigenvalue: A scaling factor associated with an eigenvector of a linear map. |  |
-| eigenvector | ιδιοδιάνυσμα | proposed | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. |  |
-| singular value decomposition | ανάλυση ιδιαζουσών τιμών | proposed | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. |  |
-| norm | νόρμα | proposed | norm: A function measuring the size of a vector or other mathematical object. |  |
+| eigenvalue | ιδιοτιμή | verified_external | eigenvalue: A scaling factor associated with an eigenvector of a linear map. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| eigenvector | ιδιοδιάνυσμα | verified_external | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| singular value decomposition | ανάλυση ιδιαζουσών τιμών | verified_external | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| norm | νόρμα | proposed | norm: A function measuring the size of a vector or other mathematical object. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | Euclidean distance | ευκλείδεια απόσταση | proposed | euclidean-distance: The straight-line distance between points in Euclidean space. |  |
 | linear algebra | γραμμική άλγεβρα | proposed | linear-algebra: The mathematics of vectors, matrices, and linear mappings. |  |
-| linear transformation | γραμμικός μετασχηματισμός | proposed | linear-transformation: A mapping that preserves vector addition and scalar multiplication. |  |
-| identity matrix | μοναδιαίος πίνακας | proposed | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. |  |
-| determinant | ορίζουσα | proposed | determinant: A scalar associated with a square matrix that describes signed volume scaling. |  |
-| rank | τάξη | proposed | rank: The dimension of the span of a matrix's columns or rows. |  |
-| trace | ίχνος | proposed | trace: The sum of the diagonal entries of a square matrix. |  |
+| linear transformation | γραμμικός μετασχηματισμός | verified_external | linear-transformation: A mapping that preserves vector addition and scalar multiplication. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| identity matrix | μοναδιαίος πίνακας | verified_external | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| determinant | ορίζουσα | verified_external | determinant: A scalar associated with a square matrix that describes signed volume scaling. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| rank | τάξη | proposed | rank: The dimension of the span of a matrix's columns or rows. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| trace | ίχνος | proposed | trace: The sum of the diagonal entries of a square matrix. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | orthogonal | ορθογώνιος | proposed | orthogonal: Having zero inner product, or preserving inner products for a transformation. |  |
 | positive definite | θετικά ορισμένος | proposed | positive-definite: Having a strictly positive quadratic form for every nonzero vector. |  |
 | probability | πιθανότητα | proposed | probability: A numerical measure of the likelihood of an event. |  |
-| random variable | τυχαία μεταβλητή | proposed | random-variable: A quantity whose value is determined by a random outcome. |  |
+| random variable | τυχαία μεταβλητή | verified_external | random-variable: A quantity whose value is determined by a random outcome. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
 | probability distribution | κατανομή πιθανότητας | proposed | probability-distribution: A specification of probabilities for possible outcomes. |  |
 | probability density | πυκνότητα πιθανότητας | proposed | probability-density: A function whose integral over a region gives its probability. |  |
-| conditional probability | δεσμευμένη πιθανότητα | proposed | conditional-probability: The probability of an event given another event. |  |
-| joint distribution | από κοινού κατανομή | proposed | joint-distribution: A probability distribution over multiple random variables together. |  |
-| marginal distribution | περιθώρια κατανομή | proposed | marginal-distribution: A distribution obtained by summing or integrating out other variables. |  |
+| conditional probability | δεσμευμένη πιθανότητα | verified_external | conditional-probability: The probability of an event given another event. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| joint distribution | από κοινού κατανομή | verified_external | joint-distribution: A probability distribution over multiple random variables together. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| marginal distribution | περιθώρια κατανομή | verified_external | marginal-distribution: A distribution obtained by summing or integrating out other variables. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
 | independence | ανεξαρτησία | proposed | independence: A property where knowing one event or variable does not change the distribution of another. |  |
-| expectation | αναμενόμενη τιμή | proposed | expectation: The probability-weighted average of a random quantity. |  |
-| variance | διακύμανση | proposed | variance: The expected squared deviation from the mean. |  |
-| standard deviation | τυπική απόκλιση | proposed | standard-deviation: The square root of variance. |  |
-| covariance | συνδιακύμανση | proposed | covariance: A measure of how two random variables vary together. |  |
+| expectation | αναμενόμενη τιμή | proposed | expectation: The probability-weighted average of a random quantity. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| variance | διακύμανση | verified_external | variance: The expected squared deviation from the mean. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| standard deviation | τυπική απόκλιση | verified_external | standard-deviation: The square root of variance. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| covariance | συνδιακύμανση | verified_external | covariance: A measure of how two random variables vary together. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
 | correlation | συσχέτιση | proposed | correlation: A normalized measure of association between variables. |  |
-| Gaussian distribution | γκαουσιανή κατανομή | proposed | gaussian-distribution: A continuous distribution characterized by a mean and variance. |  |
-| normal distribution | κανονική κατανομή | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
-| Bernoulli distribution | κατανομή Bernoulli | proposed | bernoulli-distribution: A distribution over two outcomes determined by a success probability. |  |
-| Poisson distribution | κατανομή Poisson | proposed | poisson-distribution: A discrete distribution often used to model event counts. |  |
-| Bayes' theorem | θεώρημα του Bayes | proposed | bayes-theorem: A rule relating conditional probabilities through prior and evidence. |  |
-| prior | εκ των προτέρων κατανομή | proposed | prior: A probability distribution expressing uncertainty before observing data. |  |
-| posterior | εκ των υστέρων κατανομή | proposed | posterior: A probability distribution updated after observing data. |  |
-| likelihood | πιθανοφάνεια | proposed | likelihood: The probability or density of observed data viewed as a function of model parameters. |  |
-| maximum likelihood | μέγιστη πιθανοφάνεια | proposed | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. |  |
+| Gaussian distribution | γκαουσιανή κατανομή | verified_external | gaussian-distribution: A continuous distribution characterized by a mean and variance. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| normal distribution | κανονική κατανομή | verified_external | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| Bernoulli distribution | κατανομή Bernoulli | verified_external | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| Poisson distribution | κατανομή Poisson | verified_external | poisson-distribution: A discrete distribution often used to model event counts. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| Bayes' theorem | θεώρημα του Bayes | verified_external | bayes-theorem: A rule relating conditional probabilities through prior and evidence. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| prior | εκ των προτέρων κατανομή | proposed | prior: A probability distribution expressing uncertainty before observing data. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| posterior | εκ των υστέρων κατανομή | proposed | posterior: A probability distribution updated after observing data. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| likelihood | πιθανοφάνεια | verified_external | likelihood: The probability or density of observed data viewed as a function of model parameters. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| maximum likelihood | μέγιστη πιθανοφάνεια | verified_external | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
 | maximum likelihood estimation | εκτίμηση μέγιστης πιθανοφάνειας | proposed | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. |  |
 | sampling | δειγματοληψία | proposed | sampling: The process of drawing observations from a distribution or population. |  |
-| Monte Carlo | Monte Carlo | proposed | monte-carlo: A family of methods that use random samples to estimate quantities. |  |
+| Monte Carlo | Monte Carlo | invariant | monte-carlo: A family of methods that use random samples to estimate quantities. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | entropy | εντροπία | proposed | entropy: A measure of uncertainty in a probability distribution. |  |
-| cross-entropy | διασταυρούμενη εντροπία | proposed | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. |  |
+| cross-entropy | διασταυρούμενη εντροπία | verified_external | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | mutual information | αμοιβαία πληροφορία | proposed | mutual-information: A measure of statistical dependence between random variables. |  |
-| softmax | softmax | proposed | softmax: A function converting real-valued scores into a probability distribution. |  |
+| softmax | softmax | invariant | softmax: A function converting real-valued scores into a probability distribution. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | logistic regression | λογιστική παλινδρόμηση | proposed | logistic-regression: A probabilistic linear model commonly used for binary classification. |  |
 | sigmoid | σιγμοειδής συνάρτηση | proposed | sigmoid: A bounded nonlinear function often used to map real values to probabilities. |  |
 | cross-entropy loss | απώλεια διασταυρούμενης εντροπίας | proposed | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. |  |
@@ -95,44 +95,44 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | precision | ακρίβεια | proposed | precision: The fraction of predicted positives that are true positives. |  |
 | recall | ανάκληση | proposed | recall: The fraction of actual positives that are correctly identified. |  |
 | confusion matrix | πίνακας σύγχυσης | proposed | confusion-matrix: A table comparing predicted and actual class counts. |  |
-| neural network | νευρωνικό δίκτυο | proposed | neural-network: A model composed of interconnected parameterized transformations. |  |
+| neural network | νευρωνικό δίκτυο | verified_external | neural-network: A model composed of interconnected parameterized transformations. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | neuron | νευρώνας | proposed | neuron: A computational unit that transforms inputs into an output. |  |
 | layer | επίπεδο | proposed | layer: A stage of a neural network that transforms its input. |  |
 | hidden layer | κρυφό επίπεδο | proposed | hidden-layer: A network layer between the input and output layers. |  |
-| activation function | συνάρτηση ενεργοποίησης | proposed | activation-function: A function applied to a unit's input to produce its activation. |  |
+| activation function | συνάρτηση ενεργοποίησης | verified_external | activation-function: A function applied to a unit's input to produce its activation. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | nonlinearity | μη γραμμικότητα | proposed | nonlinearity: A transformation that is not linear in its input. |  |
 | multilayer perceptron | πολυεπίπεδο perceptron | proposed | multilayer-perceptron: A feedforward neural network with multiple layers of learned transformations. |  |
 | rectified linear unit | ReLU | proposed | rectified-linear-unit: An activation function that outputs the larger of zero and its input. |  |
-| overfitting | υπερπροσαρμογή | proposed | overfitting: Fitting training data so closely that performance on unseen data suffers. |  |
-| underfitting | υποπροσαρμογή | proposed | underfitting: Failing to capture important structure even in the training data. |  |
+| overfitting | υπερπροσαρμογή | verified_external | overfitting: Fitting training data so closely that performance on unseen data suffers. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| underfitting | υποπροσαρμογή | verified_external | underfitting: Failing to capture important structure even in the training data. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | generalization | γενίκευση | proposed | generalization: The ability of a learned model to perform well on unseen examples. |  |
-| regularization | ομαλοποίηση | proposed | regularization: A method that constrains or modifies learning to improve generalization. |  |
-| weight decay | εξασθένηση βαρών | proposed | weight-decay: A regularization method that shrinks model weights during training. |  |
-| dropout | dropout | proposed | dropout: A training method that randomly masks activations to regularize a network. |  |
+| regularization | ομαλοποίηση | verified_external | regularization: A method that constrains or modifies learning to improve generalization. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| weight decay | εξασθένηση βαρών | verified_external | weight-decay: A regularization method that shrinks model weights during training. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| dropout | dropout | invariant | dropout: A training method that randomly masks activations to regularize a network. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | early stopping | πρόωρος τερματισμός | proposed | early-stopping: Stopping training based on validation performance before fitting continues too far. |  |
-| hyperparameter | υπερπαράμετρος | proposed | hyperparameter: A setting chosen outside the ordinary parameter-learning process. |  |
+| hyperparameter | υπερπαράμετρος | verified_external | hyperparameter: A setting chosen outside the ordinary parameter-learning process. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | model selection | επιλογή μοντέλου | proposed | model-selection: The process of choosing a model or configuration using available evidence. |  |
 | cross-validation | διασταυρούμενη επικύρωση | proposed | cross-validation: A method for evaluating configurations across different train-validation splits. |  |
 | initialization | αρχικοποίηση | proposed | initialization: The choice of initial parameter values before training. |  |
 | vanishing gradient | εξαφανιζόμενη κλίση | proposed | vanishing-gradient: A gradient that becomes very small as it propagates through a network. |  |
 | exploding gradient | εκρηγνυόμενη κλίση | proposed | exploding-gradient: A gradient that grows excessively large during propagation. |  |
 | gradient clipping | ψαλιδισμός κλίσης | proposed | gradient-clipping: Limiting gradient magnitude to stabilize optimization. |  |
-| batch normalization | κανονικοποίηση παρτίδας | proposed | batch-normalization: A normalization method using statistics of activations in a batch. |  |
-| layer normalization | κανονικοποίηση επιπέδου | proposed | layer-normalization: A normalization method using activation statistics within an example. |  |
-| convolution | συνέλιξη | proposed | convolution: An operation that combines local input values with shared kernel weights. |  |
-| convolutional neural network | συνελικτικό νευρωνικό δίκτυο | proposed | convolutional-neural-network: A neural network using convolutional layers to process structured data. |  |
+| batch normalization | κανονικοποίηση παρτίδας | verified_external | batch-normalization: A normalization method using statistics of activations in a batch. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| layer normalization | κανονικοποίηση επιπέδου | verified_external | layer-normalization: A normalization method using activation statistics within an example. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| convolution | συνέλιξη | verified_external | convolution: An operation that combines local input values with shared kernel weights. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| convolutional neural network | συνελικτικό νευρωνικό δίκτυο | verified_external | convolutional-neural-network: A neural network using convolutional layers to process structured data. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | kernel | πυρήνας συνέλιξης | proposed | kernel: A set of weights applied locally in a convolution. |  |
 | filter | φίλτρο | proposed | filter: A learned set of local weights used to extract a pattern. |  |
-| channel | κανάλι | proposed | channel: A feature dimension in a structured representation such as an image. |  |
-| stride | διασκελισμός | proposed | stride: The spacing between successive positions of an operation on an input. |  |
-| padding | συμπλήρωση | proposed | padding: Extra values added around an input to control an operation's boundary or output size. |  |
-| pooling | συγκέντρωση | proposed | pooling: An operation that aggregates values over local regions. |  |
-| max pooling | συγκέντρωση μεγίστου | proposed | max-pooling: Pooling that selects the maximum value in each region. |  |
-| average pooling | συγκέντρωση μέσου όρου | proposed | average-pooling: Pooling that averages values in each region. |  |
-| receptive field | υποδεκτικό πεδίο | proposed | receptive-field: The region of an input that can influence a particular activation. |  |
+| channel | κανάλι | verified_external | channel: A feature dimension in a structured representation such as an image. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| stride | διασκελισμός | verified_external | stride: The spacing between successive positions of an operation on an input. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| padding | συμπλήρωση | verified_external | padding: Extra values added around an input to control an operation's boundary or output size. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| pooling | συγκέντρωση | verified_external | pooling: An operation that aggregates values over local regions. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| max pooling | συγκέντρωση μεγίστου | verified_external | max-pooling: Pooling that selects the maximum value in each region. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| average pooling | συγκέντρωση μέσου όρου | verified_external | average-pooling: Pooling that averages values in each region. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| receptive field | υποδεκτικό πεδίο | verified_external | receptive-field: The region of an input that can influence a particular activation. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | translation equivariance | ισομεταβλητότητα ως προς τη μετατόπιση | proposed | translation-equivariance: The property that translating an input translates its representation correspondingly. |  |
 | residual connection | υπολειμματική σύνδεση | proposed | residual-connection: A connection that adds an earlier representation to a later transformation. |  |
-| residual network | υπολειμματικό δίκτυο | proposed | residual-network: A neural network built using residual connections. |  |
+| residual network | υπολειμματικό δίκτυο | verified_external | residual-network: A neural network built using residual connections. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | skip connection | σύνδεση παράκαμψης | proposed | skip-connection: A connection that bypasses one or more intermediate layers. |  |
 | image augmentation | επαύξηση εικόνων | proposed | image-augmentation: A technique that creates varied training images through transformations. |  |
 | transfer learning | μεταφορά μάθησης | proposed | transfer-learning: Reusing knowledge learned on one task to improve learning on another. |  |
@@ -145,34 +145,34 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | instance segmentation | κατάτμηση στιγμιοτύπων | proposed | instance-segmentation: The task of identifying individual object instances at pixel level. |  |
 | image classification | ταξινόμηση εικόνων | proposed | image-classification: The task of assigning a class to an image. |  |
 | computer vision | υπολογιστική όραση | proposed | computer-vision: The study of extracting information and making predictions from visual data. |  |
-| recurrent neural network | αναδρομικό νευρωνικό δίκτυο | proposed | recurrent-neural-network: A neural network that updates a hidden state as it processes a sequence. |  |
+| recurrent neural network | αναδρομικό νευρωνικό δίκτυο | verified_external | recurrent-neural-network: A neural network that updates a hidden state as it processes a sequence. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | hidden state | κρυφή κατάσταση | proposed | hidden-state: An internal representation carried between steps of a sequential model. |  |
 | time step | χρονικό βήμα | proposed | time-step: A position in a sequential or temporal computation. |  |
 | sequence | ακολουθία | proposed | sequence: An ordered collection of elements. |  |
 | language model | γλωσσικό μοντέλο | proposed | language-model: A model assigning probabilities to sequences of language tokens. |  |
-| token | token | proposed | token: A unit into which text is divided for processing. |  |
+| token | token | invariant | token: A unit into which text is divided for processing. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | tokenization | κατάτμηση σε tokens | proposed | tokenization: The process of dividing text into tokens. |  |
 | vocabulary | λεξιλόγιο | proposed | vocabulary: The set of tokens available to a language model. |  |
-| embedding | ενσωμάτωση | proposed | embedding: A learned numerical representation of a discrete item or other object. |  |
+| embedding | ενσωμάτωση | verified_external | embedding: A learned numerical representation of a discrete item or other object. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | word embedding | ενσωμάτωση λέξεων | proposed | word-embedding: A numerical vector representing a word. |  |
 | sequence-to-sequence | ακολουθίας σε ακολουθία | proposed | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. |  |
-| encoder | κωδικοποιητής | proposed | encoder: A component that converts an input into an internal representation. |  |
-| decoder | αποκωδικοποιητής | proposed | decoder: A component that produces an output from an internal representation or context. |  |
-| teacher forcing | teacher forcing | proposed | teacher-forcing: Training a sequence decoder using observed previous tokens as inputs. |  |
+| encoder | κωδικοποιητής | verified_external | encoder: A component that converts an input into an internal representation. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| decoder | αποκωδικοποιητής | verified_external | decoder: A component that produces an output from an internal representation or context. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
+| teacher forcing | teacher forcing | invariant | teacher-forcing: Training a sequence decoder using observed previous tokens as inputs. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | beam search | αναζήτηση δέσμης | proposed | beam-search: A decoding method that retains a limited number of candidate sequences at each step. |  |
-| perplexity | perplexity | proposed | perplexity: An exponentiated average negative log-likelihood used to evaluate language models. |  |
+| perplexity | perplexity | invariant | perplexity: An exponentiated average negative log-likelihood used to evaluate language models. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | long short-term memory | LSTM | proposed | long-short-term-memory: A gated recurrent architecture designed to retain information over long intervals. |  |
 | gated recurrent unit | GRU | proposed | gated-recurrent-unit: A recurrent architecture that uses gates to control state updates. |  |
-| attention | προσοχή | proposed | attention: A mechanism that forms a context-dependent weighted combination of values. |  |
+| attention | προσοχή | verified_external | attention: A mechanism that forms a context-dependent weighted combination of values. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | self-attention | αυτοπροσοχή | proposed | self-attention: Attention in which queries, keys, and values are derived from the same sequence. |  |
 | multi-head attention | προσοχή πολλαπλών κεφαλών | proposed | multi-head-attention: Attention computed in several learned representation subspaces and then combined. |  |
 | query | ερώτημα | proposed | query: A representation used to select relevant information in attention. |  |
 | key | κλειδί | proposed | key: A representation compared with a query to determine attention weights. |  |
 | value | τιμή | proposed | value: A representation combined according to attention weights. |  |
 | positional encoding | κωδικοποίηση θέσης | proposed | positional-encoding: Information added to representations to communicate sequence position. |  |
-| transformer | transformer | proposed | transformer: A neural architecture built around attention and feedforward layers. |  |
+| transformer | transformer | invariant | transformer: A neural architecture built around attention and feedforward layers. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | masked language model | γλωσσικό μοντέλο με μάσκα | proposed | masked-language-model: A language model trained to predict hidden tokens from context. |  |
-| BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
+| BERT | BERT | invariant | bert: A bidirectional transformer model pretrained using masked language modeling. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | generative model | παραγωγικό μοντέλο | proposed | generative-model: A model that describes or generates samples from a data distribution. |  |
 | discriminative model | διακριτικό μοντέλο | proposed | discriminative-model: A model that predicts targets or distinguishes classes given inputs. |  |
 | generator | γεννήτορας | proposed | generator: A model component that produces synthetic samples. |  |
@@ -186,7 +186,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | score function | συνάρτηση score | proposed | score-function: The gradient of the log probability density with respect to its input. |  |
 | Markov chain | αλυσίδα Markov | proposed | markov-chain: A stochastic process whose next state depends on the present state. |  |
 | Markov decision process | μαρκοβιανή διαδικασία αποφάσεων | proposed | markov-decision-process: A framework for sequential decisions with states, actions, rewards, and transitions. |  |
-| reinforcement learning | ενισχυτική μάθηση | proposed | reinforcement-learning: Learning behavior through interaction with an environment and reward feedback. |  |
+| reinforcement learning | ενισχυτική μάθηση | verified_external | reinforcement-learning: Learning behavior through interaction with an environment and reward feedback. | kallipos-georgouli-ml-2015: Γεωργούλη (2015), Μηχανική Μάθηση (Κάλλιπος) |
 | agent | πράκτορας | proposed | agent: An entity that chooses actions in an environment. |  |
 | environment | περιβάλλον | proposed | environment: The external system with which an agent interacts. |  |
 | state | κατάσταση | proposed | state: A representation of the situation relevant to a sequential decision process. |  |
@@ -198,22 +198,22 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | value function | συνάρτηση αξίας | proposed | value-function: A function estimating expected return from a state or state-action pair. |  |
 | action-value function | συνάρτηση αξίας δράσης | proposed | action-value-function: A function estimating expected return from a state and action. |  |
 | value iteration | επανάληψη αξίας | proposed | value-iteration: An iterative method for computing optimal values using Bellman updates. |  |
-| Q-learning | Q-learning | proposed | q-learning: An off-policy temporal-difference method for learning action values. |  |
+| Q-learning | Q-learning | invariant | q-learning: An off-policy temporal-difference method for learning action values. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | exploration | εξερεύνηση | proposed | exploration: Trying actions to acquire information about their outcomes. |  |
 | policy gradient | κλίση πολιτικής | proposed | policy-gradient: A method that optimizes a parameterized policy using gradient estimates. |  |
-| convex function | κυρτή συνάρτηση | proposed | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. |  |
-| convex optimization | κυρτή βελτιστοποίηση | proposed | convex-optimization: Optimization of a convex objective over a convex feasible set. |  |
-| convexity | κυρτότητα | proposed | convexity: A geometric property governing line segments in sets or functions. |  |
+| convex function | κυρτή συνάρτηση | verified_external | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| convex optimization | κυρτή βελτιστοποίηση | verified_external | convex-optimization: Optimization of a convex objective over a convex feasible set. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| convexity | κυρτότητα | verified_external | convexity: A geometric property governing line segments in sets or functions. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
 | local minimum | τοπικό ελάχιστο | proposed | local-minimum: A point whose objective value is no greater than values at nearby points. |  |
 | global minimum | ολικό ελάχιστο | proposed | global-minimum: A point whose objective value is no greater than values at all feasible points. |  |
-| saddle point | σαγματικό σημείο | proposed | saddle-point: A stationary point that is not a local extremum in all directions. |  |
-| Hessian | εσσιανός πίνακας | proposed | hessian: The matrix of second partial derivatives of a scalar function. |  |
-| Jacobian | ιακωβιανός πίνακας | proposed | jacobian: The matrix of first partial derivatives of a vector-valued function. |  |
-| momentum | ορμή | proposed | momentum: An optimization technique that accumulates past gradients in an update direction. |  |
+| saddle point | σαγματικό σημείο | verified_external | saddle-point: A stationary point that is not a local extremum in all directions. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| Hessian | εσσιανός πίνακας | verified_external | hessian: The matrix of second partial derivatives of a scalar function. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| Jacobian | ιακωβιανός πίνακας | verified_external | jacobian: The matrix of first partial derivatives of a vector-valued function. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| momentum | ορμή | verified_external | momentum: An optimization technique that accumulates past gradients in an update direction. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
 | learning rate schedule | πρόγραμμα ρυθμού μάθησης | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
-| Adam | Adam | proposed | adam: An optimization algorithm using adaptive estimates of gradient moments. |  |
-| AdaGrad | AdaGrad | proposed | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. |  |
-| RMSProp | RMSProp | proposed | rmsprop: An adaptive gradient method using a moving average of squared gradients. |  |
+| Adam | Adam | invariant | adam: An optimization algorithm using adaptive estimates of gradient moments. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| AdaGrad | AdaGrad | invariant | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| RMSProp | RMSProp | invariant | rmsprop: An adaptive gradient method using a moving average of squared gradients. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | Lagrange multiplier | πολλαπλασιαστής Lagrange | proposed | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. |  |
 | constraint | περιορισμός | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
 | stationary point | στάσιμο σημείο | proposed | stationary-point: A point where the gradient of a differentiable objective is zero. |  |
@@ -228,33 +228,33 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | collaborative filtering | συνεργατικό φιλτράρισμα | proposed | collaborative-filtering: A recommendation approach using patterns of user-item interactions. |  |
 | matrix factorization | παραγοντοποίηση πινάκων | proposed | matrix-factorization: A representation of a matrix as a product of lower-dimensional matrices. |  |
 | implicit feedback | έμμεση ανατροφοδότηση | proposed | implicit-feedback: Behavioral evidence of preference without an explicit rating. |  |
-| word2vec | word2vec | proposed | word2vec: A family of methods for learning word vectors from context. |  |
+| word2vec | word2vec | invariant | word2vec: A family of methods for learning word vectors from context. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | negative sampling | αρνητική δειγματοληψία | proposed | negative-sampling: A training technique contrasting observed examples with sampled negative examples. |  |
 | sentiment analysis | ανάλυση συναισθήματος | proposed | sentiment-analysis: The task of identifying sentiment expressed in text. |  |
 | natural language inference | συμπερασμός φυσικής γλώσσας | proposed | natural-language-inference: The task of determining a logical relationship between text statements. |  |
 | machine translation | μηχανική μετάφραση | proposed | machine-translation: The automatic conversion of text from one language to another. |  |
-| BLEU | BLEU | proposed | bleu: A metric comparing generated translations with reference translations using n-gram overlap. |  |
+| BLEU | BLEU | invariant | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | state space | χώρος καταστάσεων | proposed | state-space: The set or representation of possible states of a system. |  |
 | ordinary differential equation | συνήθης διαφορική εξίσωση | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
 | stochastic differential equation | στοχαστική διαφορική εξίσωση | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
 | Brownian motion | κίνηση Brown | proposed | brownian-motion: A continuous-time stochastic process with independent Gaussian increments. |  |
 | Euler method | μέθοδος Euler | proposed | euler-method: A numerical method that advances a differential equation using local slopes. |  |
-| Neural ODE | Neural ODE | proposed | neural-ode: A model that parameterizes continuous-time dynamics with a neural network. |  |
-| normalizing flow | ροή κανονικοποίησης | proposed | normalizing-flow: An invertible transformation used to construct a tractable probability distribution. |  |
+| Neural ODE | Neural ODE | invariant | neural-ode: A model that parameterizes continuous-time dynamics with a neural network. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| normalizing flow | κανονικοποιητική ροή | proposed | normalizing-flow: An invertible transformation used to construct a tractable probability distribution. |  |
 | change of variables | αλλαγή μεταβλητών | proposed | change-of-variables: A rule for transforming quantities such as integrals or densities under a mapping. |  |
 | Markov property | μαρκοβιανή ιδιότητα | proposed | markov-property: The property that the future is conditionally independent of the past given the present. |  |
 | stationary distribution | στάσιμη κατανομή | proposed | stationary-distribution: A distribution that remains unchanged under a process's transition dynamics. |  |
-| principal component analysis | ανάλυση κύριων συνιστωσών | proposed | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. |  |
+| principal component analysis | ανάλυση κύριων συνιστωσών | verified_external | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. | kallipos-georgouli-ml-2015: Γεωργούλη (2015), Μηχανική Μάθηση (Κάλλιπος) |
 | dimensionality reduction | μείωση διαστατικότητας | proposed | dimensionality-reduction: The transformation of data into a representation with fewer dimensions. |  |
 | principal component | κύρια συνιστώσα | proposed | principal-component: A direction capturing variance under the constraints of principal component analysis. |  |
 | convergence | σύγκλιση | proposed | convergence: The approach of a sequence or process toward a limiting value or behavior. |  |
 | empirical risk minimization | ελαχιστοποίηση εμπειρικού κινδύνου | proposed | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. |  |
 | statistical learning | στατιστική μάθηση | proposed | statistical-learning: Learning models from data using statistical principles. |  |
 | Bayesian inference | μπεϋζιανή συμπερασματολογία | proposed | bayesian-inference: Inference that updates probability distributions using observations. |  |
-| confidence interval | διάστημα εμπιστοσύνης | proposed | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. |  |
-| hypothesis testing | έλεγχος υποθέσεων | proposed | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. |  |
-| bootstrap | bootstrap | proposed | bootstrap: A resampling method that estimates variability by sampling from observed data. |  |
-| central limit theorem | κεντρικό οριακό θεώρημα | proposed | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. |  |
+| confidence interval | διάστημα εμπιστοσύνης | verified_external | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| hypothesis testing | έλεγχος υποθέσεων | verified_external | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| bootstrap | bootstrap | invariant | bootstrap: A resampling method that estimates variability by sampling from observed data. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| central limit theorem | κεντρικό οριακό θεώρημα | verified_external | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
 | law of large numbers | νόμος των μεγάλων αριθμών | proposed | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. |  |
 | variance reduction | μείωση διακύμανσης | proposed | variance-reduction: Methods that reduce the variability of an estimator. |  |
 | causality | αιτιότητα | proposed | causality: The relationship in which changes to one variable bring about changes in another. |  |
@@ -265,24 +265,24 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | fairness | δικαιοσύνη | proposed | fairness: The study or assessment of equitable behavior and outcomes in a system. |  |
 | parallelism | παραλληλισμός | proposed | parallelism: Executing multiple computations concurrently. |  |
 | data parallelism | παραλληλισμός δεδομένων | proposed | data-parallelism: Parallel computation in which workers process different data with replicated models. |  |
-| GPU | GPU | proposed | gpu: A processor designed for highly parallel numerical computation. |  |
+| GPU | GPU | invariant | gpu: A processor designed for highly parallel numerical computation. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | memory bandwidth | εύρος ζώνης μνήμης | proposed | memory-bandwidth: The rate at which data can be transferred to or from memory. |  |
 | throughput | ρυθμαπόδοση | proposed | throughput: The amount of work completed per unit time. |  |
 | latency | καθυστέρηση | proposed | latency: The elapsed time required to complete a task or operation. |  |
 | quantization | κβάντιση | proposed | quantization: Representing numerical values using a reduced set of discrete values. |  |
 | knowledge distillation | απόσταξη γνώσης | proposed | knowledge-distillation: Training a student model using information supplied by a teacher model. |  |
-| probability mass function | συνάρτηση μάζας πιθανότητας | proposed | probability-mass-function: A function assigning probabilities to individual discrete outcomes. |  |
-| cumulative distribution function | αθροιστική συνάρτηση κατανομής | proposed | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. |  |
-| conditional distribution | δεσμευμένη κατανομή | proposed | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. |  |
-| log-likelihood | λογαριθμική πιθανοφάνεια | proposed | log-likelihood: The logarithm of a likelihood function. |  |
+| probability mass function | συνάρτηση μάζας πιθανότητας | verified_external | probability-mass-function: A function assigning probabilities to individual discrete outcomes. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| cumulative distribution function | αθροιστική συνάρτηση κατανομής | verified_external | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| conditional distribution | δεσμευμένη κατανομή | verified_external | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| log-likelihood | λογαριθμική πιθανοφάνεια | verified_external | log-likelihood: The logarithm of a likelihood function. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
 | negative log-likelihood | αρνητική λογαριθμική πιθανοφάνεια | proposed | negative-log-likelihood: The negative logarithm of the likelihood of observed data. |  |
 | maximum a posteriori | μέγιστη εκ των υστέρων πιθανότητα | proposed | maximum-a-posteriori: A principle for selecting a parameter value that maximizes its posterior probability or density. |  |
 | conjugate prior | συζυγής εκ των προτέρων κατανομή | proposed | conjugate-prior: A prior whose posterior belongs to the same distribution family under a specified likelihood. |  |
-| Beta distribution | κατανομή Beta | proposed | beta-distribution: A continuous distribution on the unit interval often used for probabilities. |  |
-| categorical distribution | κατηγορική κατανομή | proposed | categorical-distribution: A distribution over a finite set of categories. |  |
-| exponential distribution | εκθετική κατανομή | proposed | exponential-distribution: A continuous distribution often used to model waiting times. |  |
-| uniform distribution | ομοιόμορφη κατανομή | proposed | uniform-distribution: A distribution assigning equal density or probability across its support. |  |
-| random seed | φύτρο τυχαίων αριθμών | proposed | random-seed: An initial value controlling a pseudorandom number generator. |  |
+| Beta distribution | κατανομή Βήτα | verified_external | beta-distribution: A continuous distribution on the unit interval often used for probabilities. | kallipos-oikonomou-probstat-2022: Κεφ. 5 (Συνεχείς κατανομές: Η κατανομή Βήτα) |
+| categorical distribution | κατηγορική κατανομή | verified_external | categorical-distribution: A distribution over a finite set of categories. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| exponential distribution | εκθετική κατανομή | verified_external | exponential-distribution: A continuous distribution often used to model waiting times. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| uniform distribution | ομοιόμορφη κατανομή | verified_external | uniform-distribution: A distribution assigning equal density or probability across its support. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
+| random seed | τυχαίος σπόρος | proposed | random-seed: An initial value controlling a pseudorandom number generator. |  |
 | independent and identically distributed | ανεξάρτητες και ισόνομες | proposed | independent-and-identically-distributed: Describing random variables that are independent and share the same distribution. |  |
 | sufficient statistic | επαρκής στατιστική συνάρτηση | proposed | sufficient-statistic: A statistic retaining all information in data relevant to a specified parameter. |  |
 | Fisher information | πληροφορία Fisher | proposed | fisher-information: A measure of how much an observation reveals about a parameter. |  |
@@ -294,8 +294,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | standard error | τυπικό σφάλμα | proposed | standard-error: The standard deviation of a sampling distribution of an estimator. |  |
 | sampling distribution | δειγματοληπτική κατανομή | proposed | sampling-distribution: The probability distribution of a statistic across repeated samples. |  |
 | statistical significance | στατιστική σημαντικότητα | proposed | statistical-significance: A characterization of evidence against a statistical null hypothesis under a specified test. |  |
-| p-value | p-τιμή | proposed | p-value: The probability under a null model of a result at least as extreme as the observed result according to a test statistic. |  |
-| null hypothesis | μηδενική υπόθεση | proposed | null-hypothesis: The reference hypothesis assessed by a statistical test. |  |
+| p-value | τιμή p | verified_external | p-value: The probability under a null model of a result at least as extreme as the observed result according to a test statistic. | kallipos-oikonomou-probstat-2022: Κεφ. 8 (Έλεγχος υποθέσεων – τιμή p) |
+| null hypothesis | μηδενική υπόθεση | verified_external | null-hypothesis: The reference hypothesis assessed by a statistical test. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
 | credible interval | διάστημα αξιοπιστίας | proposed | credible-interval: An interval containing a specified posterior probability of an unknown quantity. |  |
 | posterior predictive | εκ των υστέρων προβλεπτικός | proposed | posterior-predictive: A prediction obtained by averaging over posterior uncertainty. |  |
 | probabilistic model | πιθανοτικό μοντέλο | proposed | probabilistic-model: A model that represents uncertainty using probability distributions. |  |
@@ -303,9 +303,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | mixture model | μοντέλο μείγματος | proposed | mixture-model: A probability model combining multiple component distributions. |  |
 | mixture of Gaussians | μείγμα γκαουσιανών | proposed | mixture-of-gaussians: A probability distribution formed as a weighted combination of Gaussian components. |  |
 | variational inference | μεταβολική συμπερασματολογία | proposed | variational-inference: Approximate inference that optimizes a tractable distribution to approximate a posterior. |  |
-| evidence lower bound | κάτω φράγμα τεκμηρίου | proposed | evidence-lower-bound: A variational objective that lower-bounds the log evidence of observed data. |  |
+| evidence lower bound | κάτω φράγμα ένδειξης | proposed | evidence-lower-bound: A variational objective that lower-bounds the log evidence of observed data. |  |
 | log probability | λογαριθμική πιθανότητα | proposed | log-probability: The logarithm of a probability or probability density. |  |
-| log-sum-exp | log-sum-exp | proposed | log-sum-exp: A numerically stable expression for the logarithm of a sum of exponentials. |  |
+| log-sum-exp | log-sum-exp | invariant | log-sum-exp: A numerically stable expression for the logarithm of a sum of exponentials. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | numerical stability | αριθμητική ευστάθεια | proposed | numerical-stability: The ability of a computation to avoid excessive error from finite-precision arithmetic. |  |
 | floating point | κινητή υποδιαστολή | proposed | floating-point: A finite-precision numerical representation using a significand and exponent. |  |
 | underflow | υποχείλιση | proposed | underflow: A numerical condition in which a magnitude is too small to represent accurately. |  |
@@ -319,14 +319,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | proximal operator | εγγύς τελεστής | proposed | proximal-operator: An optimization operator balancing a function value with distance from an input point. |  |
 | Lipschitz continuity | συνέχεια Lipschitz | proposed | lipschitz-continuity: A bound on how rapidly a function can change relative to its input. |  |
 | strong convexity | ισχυρή κυρτότητα | proposed | strong-convexity: A strengthened form of convexity with a positive quadratic lower bound. |  |
-| convex set | κυρτό σύνολο | proposed | convex-set: A set containing every line segment between any two of its points. |  |
+| convex set | κυρτό σύνολο | verified_external | convex-set: A set containing every line segment between any two of its points. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
 | feasible region | εφικτή περιοχή | proposed | feasible-region: The set of points satisfying an optimization problem's constraints. |  |
 | duality | δυϊκότητα | proposed | duality: A relationship between an optimization problem and an associated dual problem. |  |
 | Lagrangian | συνάρτηση Lagrange | proposed | lagrangian: A function combining an objective with weighted constraint terms. |  |
 | coordinate descent | κατάβαση κατά συντεταγμένες | proposed | coordinate-descent: An optimization method that updates one coordinate or a subset at a time. |  |
 | learning rate decay | μείωση ρυθμού μάθησης | proposed | learning-rate-decay: A reduction in learning rate over the course of training. |  |
 | warmup | προθέρμανση | proposed | warmup: A training phase in which a setting such as learning rate is gradually increased. |  |
-| weight initialization | αρχικοποίηση βαρών | proposed | weight-initialization: The choice of starting values for model weights. |  |
+| weight initialization | αρχικοποίηση βαρών | verified_external | weight-initialization: The choice of starting values for model weights. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | Xavier initialization | αρχικοποίηση Xavier | proposed | xavier-initialization: An initialization method that scales weights to control activation variance across layers. |  |
 | weight sharing | κοινή χρήση βαρών | proposed | weight-sharing: Using the same parameters in multiple parts of a model. |  |
 | parameter count | πλήθος παραμέτρων | proposed | parameter-count: The number of parameters in a model. |  |
@@ -340,10 +340,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | feature extraction | εξαγωγή χαρακτηριστικών | proposed | feature-extraction: The process of deriving informative representations from raw inputs. |  |
 | representation learning | μάθηση αναπαραστάσεων | proposed | representation-learning: Learning useful features or representations from data. |  |
 | self-supervised learning | αυτοεπιβλεπόμενη μάθηση | proposed | self-supervised-learning: Learning from supervisory signals constructed from the data itself. |  |
-| supervised learning | επιβλεπόμενη μάθηση | proposed | supervised-learning: Learning a mapping from inputs to observed targets. |  |
-| unsupervised learning | μη επιβλεπόμενη μάθηση | proposed | unsupervised-learning: Learning structure from data without task labels. |  |
+| supervised learning | επιβλεπόμενη μάθηση | verified_external | supervised-learning: Learning a mapping from inputs to observed targets. | kallipos-georgouli-ml-2015: Γεωργούλη (2015), Μηχανική Μάθηση (Κάλλιπος) |
+| unsupervised learning | μη επιβλεπόμενη μάθηση | verified_external | unsupervised-learning: Learning structure from data without task labels. | kallipos-georgouli-ml-2015: Γεωργούλη (2015), Μηχανική Μάθηση (Κάλλιπος) |
 | in-context learning | μάθηση εντός συμφραζομένων | proposed | in-context-learning: Conditioning a model on examples or instructions supplied in its input context. |  |
-| prompt | prompt | proposed | prompt: An input that guides a model's response or behavior. |  |
+| prompt | prompt | invariant | prompt: An input that guides a model's response or behavior. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | context window | παράθυρο συμφραζομένων | proposed | context-window: The amount of context a model can process in a single input. |  |
 | next-token prediction | πρόβλεψη του επόμενου token | proposed | next-token-prediction: Predicting the next token given preceding context. |  |
 | autoregressive model | αυτοπαλίνδρομο μοντέλο | proposed | autoregressive-model: A model that factors a sequence distribution into conditional predictions of successive elements. |  |
@@ -358,7 +358,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | residual block | υπολειμματικό μπλοκ | proposed | residual-block: A network block combining a transformation with a shortcut connection. |  |
 | normalization layer | επίπεδο κανονικοποίησης | proposed | normalization-layer: A layer that rescales or centers activations according to specified statistics. |  |
 | root mean square | ρίζα μέσου τετραγώνου | proposed | root-mean-square: The square root of the mean of squared values. |  |
-| encoder-decoder | κωδικοποιητής-αποκωδικοποιητής | proposed | encoder-decoder: An architecture that encodes an input and decodes a corresponding output. |  |
+| encoder-decoder | κωδικοποιητής-αποκωδικοποιητής | verified_external | encoder-decoder: An architecture that encodes an input and decodes a corresponding output. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | sequence length | μήκος ακολουθίας | proposed | sequence-length: The number of elements in a sequence. |  |
 | attention score | βαθμολογία προσοχής | proposed | attention-score: A numerical measure of compatibility between a query and a key. |  |
 | attention pooling | συγκέντρωση με προσοχή | proposed | attention-pooling: Combining values using weights determined by an attention mechanism. |  |
@@ -374,7 +374,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | cosine similarity | ομοιότητα συνημιτόνου | proposed | cosine-similarity: A similarity measure based on the angle between vectors. |  |
 | nearest neighbor | πλησιέστερος γείτονας | proposed | nearest-neighbor: An item closest to a query according to a chosen distance or similarity measure. |  |
 | word analogy | αναλογία λέξεων | proposed | word-analogy: A relationship between words expressed by corresponding semantic or vector differences. |  |
-| skip-gram | skip-gram | proposed | skip-gram: A word embedding model and objective that predict context words from a center word. |  |
+| skip-gram | skip-gram | invariant | skip-gram: A word embedding model and objective that predict context words from a center word. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | continuous bag of words | συνεχής σάκος λέξεων | proposed | continuous-bag-of-words: A word embedding method that predicts a center word from its context. |  |
 | masked language modeling | γλωσσική μοντελοποίηση με μάσκα | proposed | masked-language-modeling: A training task that predicts tokens hidden in an input sequence. |  |
 | next sentence prediction | πρόβλεψη επόμενης πρότασης | proposed | next-sentence-prediction: A pretraining task that assesses the relationship between pairs of text segments. |  |
@@ -383,7 +383,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | named entity recognition | αναγνώριση ονομαστικών οντοτήτων | proposed | named-entity-recognition: The task of identifying and categorizing named entities in text. |  |
 | semantic similarity | σημασιολογική ομοιότητα | proposed | semantic-similarity: The degree to which expressions have similar meanings. |  |
 | convolutional layer | συνελικτικό επίπεδο | proposed | convolutional-layer: A layer that applies learned convolutional filters to its input. |  |
-| feature map | χάρτης χαρακτηριστικών | proposed | feature-map: An array of activations representing features across positions. |  |
+| feature map | χάρτης χαρακτηριστικών | verified_external | feature-map: An array of activations representing features across positions. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | pooling layer | επίπεδο συγκέντρωσης | proposed | pooling-layer: A layer that aggregates local groups of activations. |  |
 | strided convolution | συνέλιξη με διασκελισμό | proposed | strided-convolution: A convolution evaluated at positions separated by a stride greater than one. |  |
 | transposed convolution | ανάστροφη συνέλιξη | proposed | transposed-convolution: An operation related to the transpose of a convolution's linear map, often used for upsampling. |  |
@@ -397,7 +397,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | region proposal | πρόταση περιοχής | proposed | region-proposal: A candidate image region that may contain an object. |  |
 | anchor box | πλαίσιο αγκύρωσης | proposed | anchor-box: A reference bounding box used to formulate object localization predictions. |  |
 | non-maximum suppression | καταστολή μη μεγίστων | proposed | non-maximum-suppression: A procedure that removes overlapping lower-scoring detection candidates. |  |
-| data augmentation | επαύξηση δεδομένων | proposed | data-augmentation: Creating varied training examples by transforming existing data. |  |
+| data augmentation | επαύξηση δεδομένων | verified_external | data-augmentation: Creating varied training examples by transforming existing data. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | random crop | τυχαία περικοπή | proposed | random-crop: A data augmentation that selects a random subregion of an input. |  |
 | super-resolution | υπερανάλυση | proposed | super-resolution: The task of producing a higher-resolution image from a lower-resolution input. |  |
 | image generation | παραγωγή εικόνων | proposed | image-generation: The production of images by an algorithm or model, potentially conditioned on inputs. |  |
@@ -434,7 +434,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | vector field | διανυσματικό πεδίο | proposed | vector-field: A function assigning a vector to each point in a domain. |  |
 | continuous-time | συνεχούς χρόνου | proposed | continuous-time: Describing a process indexed by a continuously varying time variable. |  |
 | discretization | διακριτοποίηση | proposed | discretization: Approximation of a continuous object or process using discrete steps or values. |  |
-| Euler-Maruyama | Euler-Maruyama | proposed | euler-maruyama: A numerical method for approximating solutions of stochastic differential equations. |  |
+| Euler-Maruyama | Euler-Maruyama | invariant | euler-maruyama: A numerical method for approximating solutions of stochastic differential equations. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | Itô calculus | λογισμός Itô | proposed | ito-calculus: Calculus for stochastic processes such as Brownian motion. |  |
 | ODE solver | επιλυτής συνήθων διαφορικών εξισώσεων | proposed | ode-solver: A numerical algorithm that approximates solutions of ordinary differential equations. |  |
 | adjoint method | συζυγής μέθοδος | proposed | adjoint-method: A method for calculating sensitivities by solving an auxiliary system backward. |  |
@@ -464,16 +464,16 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Markov chain Monte Carlo | Monte Carlo με αλυσίδες Markov | proposed | markov-chain-monte-carlo: A family of sampling methods that construct a Markov chain with a desired stationary distribution. |  |
 | noise ball | σφαίρα θορύβου | proposed | noise-ball: A neighborhood around a solution within which stochastic updates continue to fluctuate. |  |
 | implicit bias | έμμεση μεροληψία | proposed | implicit-bias: A preference for certain solutions induced by the learning procedure itself. |  |
-| preconditioner | προσταθεροποιητής | proposed | preconditioner: A transformation used to improve the conditioning of an optimization problem. |  |
+| preconditioner | προρρυθμιστής | proposed | preconditioner: A transformation used to improve the conditioning of an optimization problem. |  |
 | sharpness | οξύτητα | proposed | sharpness: A measure of how rapidly an objective rises around a point. |  |
 | step size | μέγεθος βήματος | proposed | step-size: The magnitude of a step taken by an iterative method. |  |
 | soft maximum | ομαλό μέγιστο | proposed | soft-maximum: A smooth approximation to the maximum of a collection of values. |  |
 | proximal gradient | εγγύς κλίση | proposed | proximal-gradient: An optimization method combining a gradient step with a proximal operation. |  |
 | cosine decay | συνημιτονοειδής μείωση | proposed | cosine-decay: A schedule that reduces a quantity according to a cosine-shaped curve. |  |
-| AdamW | AdamW | proposed | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. |  |
+| AdamW | AdamW | invariant | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | natural gradient | φυσική κλίση | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
-| Shampoo | Shampoo | proposed | shampoo: An optimizer that uses structured second-moment information to precondition updates. |  |
-| Muon | Muon | proposed | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. |  |
+| Shampoo | Shampoo | invariant | shampoo: An optimizer that uses structured second-moment information to precondition updates. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| Muon | Muon | invariant | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | heavy-ball momentum | ορμή βαριάς σφαίρας | proposed | heavy-ball-momentum: An optimization update that combines the current gradient with a fraction of the previous update. |  |
 | trust-region method | μέθοδος περιοχής εμπιστοσύνης | proposed | trust-region-method: An optimization method that restricts each update to a region where a local approximation is trusted. |  |
 | soft-thresholding | μαλακή κατωφλίωση | proposed | soft-thresholding: An operation that shrinks values toward zero and sets sufficiently small values to zero. |  |
@@ -481,23 +481,23 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | subdifferential | υποδιαφορικό | proposed | subdifferential: The set of all subgradients of a function at a point. |  |
 | dual problem | δυϊκό πρόβλημα | proposed | dual-problem: An optimization problem constructed from another problem that can provide bounds on its solution. |  |
 | shadow price | σκιώδης τιμή | proposed | shadow-price: The sensitivity of an optimal objective value to a change in a constraint. |  |
-| Lasso | Lasso | proposed | lasso: A regression method using an absolute-value penalty to encourage sparsity. |  |
+| Lasso | Lasso | invariant | lasso: A regression method using an absolute-value penalty to encourage sparsity. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | ridge regression | παλινδρόμηση ridge | proposed | ridge-regression: A regression method using a squared-weight penalty. |  |
 | Gram matrix | πίνακας Gram | proposed | gram-matrix: A matrix of inner products or kernel evaluations between pairs of objects. |  |
 | column space | χώρος στηλών | proposed | column-space: The set of all linear combinations of a matrix's columns. |  |
-| null space | μηδενόχωρος | proposed | null-space: The set of vectors mapped to zero by a linear transformation. |  |
+| null space | μηδενόχωρος | verified_external | null-space: The set of vectors mapped to zero by a linear transformation. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | spectral radius | φασματική ακτίνα | proposed | spectral-radius: The largest absolute value among a matrix's eigenvalues. |  |
 | spectral norm | φασματική νόρμα | proposed | spectral-norm: The largest singular value of a matrix. |  |
 | nuclear norm | πυρηνική νόρμα | proposed | nuclear-norm: The sum of a matrix's singular values. |  |
 | power iteration | μέθοδος των δυνάμεων | proposed | power-iteration: An iterative algorithm for estimating a dominant eigenvector or singular direction. |  |
 | projection | προβολή | proposed | projection: A mapping that sends a point onto a specified subspace or set. |  |
 | span | γραμμική θήκη | proposed | span: The set of all linear combinations of a collection of vectors. |  |
-| linear independence | γραμμική ανεξαρτησία | proposed | linear-independence: The property that no vector in a collection is a linear combination of the others. |  |
-| covariance matrix | πίνακας συνδιακύμανσης | proposed | covariance-matrix: A matrix containing covariances between pairs of random variables. |  |
+| linear independence | γραμμική ανεξαρτησία | verified_external | linear-independence: The property that no vector in a collection is a linear combination of the others. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| covariance matrix | πίνακας συνδιακύμανσης | verified_external | covariance-matrix: A matrix containing covariances between pairs of random variables. | kallipos-oikonomou-probstat-2022: Οικονόμου, Μαλεφάκη & Μπατσίδης (2022), Πιθανότητες – Στατιστική |
 | normal equations | κανονικές εξισώσεις | proposed | normal-equations: Equations whose solution gives the least-squares fit under suitable conditions. |  |
 | one-hot encoding | κωδικοποίηση one-hot | proposed | one-hot-encoding: A representation of a category as a vector with one active component. |  |
 | concatenation | συνένωση | proposed | concatenation: The operation of joining arrays or sequences along an axis. |  |
-| broadcasting | broadcasting | proposed | broadcasting: Applying array operations across compatible shapes by implicitly expanding dimensions. |  |
+| broadcasting | broadcasting | invariant | broadcasting: Applying array operations across compatible shapes by implicitly expanding dimensions. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | shape | σχήμα | proposed | shape: The sizes of the axes of an array or tensor. |  |
 | slice | τμήμα | proposed | slice: A selected portion of an array or sequence. |  |
 | forward mode | εμπρόσθια λειτουργία | proposed | forward-mode: A differentiation method that propagates derivative information in the direction of computation. |  |
@@ -527,18 +527,18 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | image-to-image translation | μετάφραση εικόνας σε εικόνα | proposed | image-to-image-translation: Generating an image in a target domain from an input image. |  |
 | cycle consistency | κυκλική συνέπεια | proposed | cycle-consistency: A constraint that translating an input through a cycle of mappings reconstructs the input. |  |
 | critic loss | απώλεια κριτή | proposed | critic-loss: An objective used to train a critic to assess samples or outcomes. |  |
-| KV cache | KV cache | proposed | kv-cache: Stored attention keys and values reused during autoregressive generation. |  |
+| KV cache | KV cache | invariant | kv-cache: Stored attention keys and values reused during autoregressive generation. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | grouped-query attention | προσοχή ομαδοποιημένων ερωτημάτων | proposed | grouped-query-attention: An attention design in which groups of query heads share key and value heads. |  |
 | attention sink | καταβόθρα προσοχής | proposed | attention-sink: A token or position receiving substantial attention weight across many queries. |  |
 | transformer block | μπλοκ transformer | proposed | transformer-block: A repeated transformer component combining attention and feedforward transformations. |  |
 | residual stream | υπολειμματική ροή | proposed | residual-stream: The sequence of representations passed between transformer blocks through residual connections. |  |
-| vision transformer | vision transformer | proposed | vision-transformer: A transformer architecture that processes images as sequences of patches. |  |
+| vision transformer | vision transformer | invariant | vision-transformer: A transformer architecture that processes images as sequences of patches. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | position interpolation | παρεμβολή θέσεων | proposed | position-interpolation: A technique that rescales positional coordinates to extend a model's usable context. |  |
 | relative position | σχετική θέση | proposed | relative-position: The displacement between positions in a sequence. |  |
-| prefill | prefill | proposed | prefill: The initial processing of a prompt before autoregressive decoding. |  |
+| prefill | prefill | invariant | prefill: The initial processing of a prompt before autoregressive decoding. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | decode | αποκωδικοποίηση | proposed | decode: The stage of generating output tokens from a model one step at a time. |  |
 | time to first token | χρόνος έως το πρώτο token | proposed | time-to-first-token: The elapsed time from a generation request until its first output token. |  |
-| roofline | roofline | proposed | roofline: A performance model relating achievable computation rate to arithmetic intensity and hardware limits. |  |
+| roofline | roofline | invariant | roofline: A performance model relating achievable computation rate to arithmetic intensity and hardware limits. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | arithmetic intensity | αριθμητική ένταση | proposed | arithmetic-intensity: The ratio of computational operations to data transferred from memory. |  |
 | mixed precision | μικτή ακρίβεια | proposed | mixed-precision: Using more than one numerical precision within a computation. |  |
 | eager execution | άμεση εκτέλεση | proposed | eager-execution: Execution of operations as they are invoked rather than as a previously compiled graph. |  |
@@ -551,17 +551,17 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | exponential moving average | εκθετικός κινητός μέσος | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
 | inverted dropout | ανεστραμμένο dropout | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
 | He initialization | αρχικοποίηση He | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
-| GELU | GELU | proposed | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. |  |
+| GELU | GELU | invariant | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | generalization gap | χάσμα γενίκευσης | proposed | generalization-gap: The difference between a model's training performance and its performance on unseen data. |  |
 | hypothesis class | κλάση υποθέσεων | proposed | hypothesis-class: The set of candidate functions or models considered by a learning method. |  |
 | uniform convergence | ομοιόμορφη σύγκλιση | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
 | VC dimension | διάσταση VC | proposed | vc-dimension: A measure of the capacity of a class of binary classifiers. |  |
 | adaptive overfitting | προσαρμοστική υπερπροσαρμογή | proposed | adaptive-overfitting: Overfitting that arises from repeatedly making decisions using the same evaluation data. |  |
 | interpolation threshold | κατώφλι παρεμβολής | proposed | interpolation-threshold: A model-capacity threshold at which a model can fit the training data exactly. |  |
-| logit | logit | proposed | logit: An unnormalized score used as an input to a probability transformation. |  |
+| logit | logit | invariant | logit: An unnormalized score used as an input to a probability transformation. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | margin | περιθώριο | proposed | margin: A measure of separation between a prediction and a decision boundary or competing class. |  |
 | calibration | βαθμονόμηση | proposed | calibration: Agreement between predicted probabilities and observed frequencies. |  |
-| softplus | softplus | proposed | softplus: A smooth function commonly used as an approximation to the rectified linear unit. |  |
+| softplus | softplus | invariant | softplus: A smooth function commonly used as an approximation to the rectified linear unit. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | selective state space model | επιλεκτικό μοντέλο χώρου καταστάσεων | proposed | selective-state-space-model: A state space model whose parameters depend on the current input. |  |
 | linear recurrence | γραμμική αναδρομή | proposed | linear-recurrence: A recurrence whose new state is a linear function of the previous state and input. |  |
 | input-dependent | εξαρτώμενος από την είσοδο | proposed | input-dependent: Describing a quantity whose value changes with the input. |  |
@@ -600,19 +600,19 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | just-in-time compilation | μεταγλώττιση JIT | proposed | just-in-time-compilation: Compiling code at runtime when needed for execution. |  |
 | asynchronous execution | ασύγχρονη εκτέλεση | proposed | asynchronous-execution: Execution in which a caller can proceed without waiting for an operation to finish. |  |
 | synchronization | συγχρονισμός | proposed | synchronization: Coordinating concurrent computations so that required ordering or data dependencies hold. |  |
-| all-reduce | all-reduce | proposed | all-reduce: A collective operation that combines values across workers and distributes the result to each. |  |
+| all-reduce | all-reduce | invariant | all-reduce: A collective operation that combines values across workers and distributes the result to each. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | gradient accumulation | συσσώρευση κλίσεων | proposed | gradient-accumulation: Combining gradients across several batches before applying an optimizer update. |  |
 | pipeline parallelism | παραλληλισμός pipeline | proposed | pipeline-parallelism: Partitioning computation into stages that can process different microbatches concurrently. |  |
 | tensor parallelism | παραλληλισμός τανυστών | proposed | tensor-parallelism: Partitioning individual tensor operations across multiple devices. |  |
-| checkpointing | checkpointing | proposed | checkpointing: Saving state so that a computation can be resumed or parts can be recomputed. |  |
+| checkpointing | checkpointing | invariant | checkpointing: Saving state so that a computation can be resumed or parts can be recomputed. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | reproducibility | αναπαραγωγιμότητα | proposed | reproducibility: The ability to obtain consistent results when repeating an experiment under specified conditions. |  |
 | random number generator | γεννήτρια τυχαίων αριθμών | proposed | random-number-generator: An algorithm or device producing a sequence of random or pseudorandom values. |  |
 | rounding error | σφάλμα στρογγύλευσης | proposed | rounding-error: The discrepancy introduced when a value is approximated by a representable number. |  |
 | dynamic range | δυναμικό εύρος | proposed | dynamic-range: The range of magnitudes that a numerical representation or signal can accommodate. |  |
 | training throughput | ρυθμαπόδοση εκπαίδευσης | proposed | training-throughput: The amount of training work completed per unit time. |  |
-| soft actor-critic | soft actor-critic | proposed | soft-actor-critic: An off-policy actor-critic algorithm that incorporates entropy into its objective. |  |
-| deep Q-network | deep Q-network | proposed | deep-q-network: A neural network trained to approximate action values for Q-learning. |  |
-| proximal policy optimization | proximal policy optimization | proposed | proximal-policy-optimization: A policy optimization method that limits the effect of overly large policy updates. |  |
+| soft actor-critic | soft actor-critic | invariant | soft-actor-critic: An off-policy actor-critic algorithm that incorporates entropy into its objective. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| deep Q-network | deep Q-network | invariant | deep-q-network: A neural network trained to approximate action values for Q-learning. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| proximal policy optimization | proximal policy optimization | invariant | proximal-policy-optimization: A policy optimization method that limits the effect of overly large policy updates. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | trust region | περιοχή εμπιστοσύνης | proposed | trust-region: A neighborhood within which an optimization update is constrained or its approximation is trusted. |  |
 | offline reinforcement learning | ενισχυτική μάθηση εκτός σύνδεσης | proposed | offline-reinforcement-learning: Learning a policy from a fixed dataset without further environment interaction. |  |
 | behavior cloning | κλωνοποίηση συμπεριφοράς | proposed | behavior-cloning: Learning a policy by supervised imitation of demonstrated actions. |  |
@@ -623,7 +623,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reward hacking | εκμετάλλευση της ανταμοιβής | proposed | reward-hacking: Achieving a high measured reward through behavior that does not satisfy the intended objective. |  |
 | planning horizon | ορίζοντας σχεδιασμού | proposed | planning-horizon: The number of future steps considered in a planning computation. |  |
 | Bellman operator | τελεστής Bellman | proposed | bellman-operator: An operator that maps a value function to an updated value function using a Bellman relationship. |  |
-| bootstrapping | bootstrapping | proposed | bootstrapping: Updating an estimate using other learned estimates as part of its target. |  |
+| bootstrapping | bootstrapping | invariant | bootstrapping: Updating an estimate using other learned estimates as part of its target. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | Monte Carlo return | απόδοση Monte Carlo | proposed | monte-carlo-return: A return computed from observed rewards along a sampled trajectory. |  |
 | terminal reward | τερματική ανταμοιβή | proposed | terminal-reward: A reward received at the end of an episode or trajectory. |  |
 | exploration bonus | μπόνους εξερεύνησης | proposed | exploration-bonus: An additional reward or score that encourages visiting uncertain or underexplored choices. |  |
@@ -631,34 +631,34 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | random vector | τυχαίο διάνυσμα | proposed | random-vector: A vector whose components are random variables. |  |
 | multivariate Gaussian | πολυδιάστατη γκαουσιανή κατανομή | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
 | positive semidefinite | θετικά ημιορισμένος | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
-| positive definite matrix | θετικά ορισμένος πίνακας | proposed | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. |  |
-| symmetric matrix | συμμετρικός πίνακας | proposed | symmetric-matrix: A matrix equal to its transpose. |  |
-| diagonal matrix | διαγώνιος πίνακας | proposed | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. |  |
-| orthogonal matrix | ορθογώνιος πίνακας | proposed | orthogonal-matrix: A square matrix whose columns form an orthonormal set. |  |
+| positive definite matrix | θετικά ορισμένος πίνακας | verified_external | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| symmetric matrix | συμμετρικός πίνακας | verified_external | symmetric-matrix: A matrix equal to its transpose. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| diagonal matrix | διαγώνιος πίνακας | verified_external | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| orthogonal matrix | ορθογώνιος πίνακας | verified_external | orthogonal-matrix: A square matrix whose columns form an orthonormal set. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | unit vector | μοναδιαίο διάνυσμα | proposed | unit-vector: A vector whose norm equals one. |  |
-| vector space | διανυσματικός χώρος | proposed | vector-space: A set of vectors closed under addition and scalar multiplication. |  |
-| subspace | υπόχωρος | proposed | subspace: A subset that is itself a vector space under the inherited operations. |  |
-| inner product | εσωτερικό γινόμενο | proposed | inner-product: An operation generalizing the dot product and inducing notions of length and angle. |  |
+| vector space | διανυσματικός χώρος | verified_external | vector-space: A set of vectors closed under addition and scalar multiplication. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| subspace | υπόχωρος | verified_external | subspace: A subset that is itself a vector space under the inherited operations. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| inner product | εσωτερικό γινόμενο | verified_external | inner-product: An operation generalizing the dot product and inducing notions of length and angle. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | outer product | εξωτερικό γινόμενο | proposed | outer-product: A matrix formed by multiplying each component of one vector by each component of another. |  |
-| quadratic form | τετραγωνική μορφή | proposed | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. |  |
+| quadratic form | τετραγωνική μορφή | verified_external | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | quadratic function | τετραγωνική συνάρτηση | proposed | quadratic-function: A function containing terms of degree at most two. |  |
 | linear system | γραμμικό σύστημα | proposed | linear-system: A collection of linear equations to be satisfied simultaneously. |  |
 | least squares | ελάχιστα τετράγωνα | proposed | least-squares: A method for fitting a model by minimizing a sum of squared residuals. |  |
-| residual | κατάλοιπο | proposed | residual: The difference between an observed value and its fitted or predicted value. |  |
+| residual | υπόλοιπο | proposed | residual: The difference between an observed value and its fitted or predicted value. |  |
 | ill-conditioned | κακής κατάστασης | proposed | ill-conditioned: Describing a problem whose solution is highly sensitive to small perturbations. |  |
 | singular matrix | ιδιάζων πίνακας | proposed | singular-matrix: A square matrix that does not have an inverse. |  |
 | invertible matrix | αντιστρέψιμος πίνακας | proposed | invertible-matrix: A square matrix with an inverse. |  |
 | pseudoinverse | ψευδοαντίστροφος | proposed | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. |  |
-| orthonormal basis | ορθοκανονική βάση | proposed | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. |  |
+| orthonormal basis | ορθοκανονική βάση | verified_external | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | basis vector | διάνυσμα βάσης | proposed | basis-vector: A vector belonging to a basis of a vector space. |  |
-| eigendecomposition | ιδιοανάλυση | proposed | eigendecomposition: A matrix factorization using its eigenvalues and eigenvectors when the required conditions hold. |  |
-| singular value | ιδιάζουσα τιμή | proposed | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. |  |
+| eigendecomposition | ιδιοανάλυση | verified_external | eigendecomposition: A matrix factorization using its eigenvalues and eigenvectors when the required conditions hold. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| singular value | ιδιάζουσα τιμή | verified_external | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | left singular vector | αριστερό ιδιάζον διάνυσμα | proposed | left-singular-vector: A vector in the output-space orthonormal basis of a singular value decomposition. |  |
 | right singular vector | δεξιό ιδιάζον διάνυσμα | proposed | right-singular-vector: A vector in the input-space orthonormal basis of a singular value decomposition. |  |
 | low-rank approximation | προσέγγιση χαμηλής τάξης | proposed | low-rank-approximation: An approximation to a matrix using a matrix with smaller rank. |  |
-| orthogonal projection | ορθογώνια προβολή | proposed | orthogonal-projection: Projection onto a subspace along directions perpendicular to it. |  |
-| Euclidean norm | ευκλείδεια νόρμα | proposed | euclidean-norm: The square root of the sum of squared vector components. |  |
-| Frobenius norm | νόρμα Frobenius | proposed | frobenius-norm: The square root of the sum of squares of all matrix entries. |  |
+| orthogonal projection | ορθογώνια προβολή | verified_external | orthogonal-projection: Projection onto a subspace along directions perpendicular to it. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| Euclidean norm | ευκλείδεια νόρμα | verified_external | euclidean-norm: The square root of the sum of squared vector components. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
+| Frobenius norm | νόρμα Frobenius | verified_external | frobenius-norm: The square root of the sum of squares of all matrix entries. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | operator norm | νόρμα τελεστή | proposed | operator-norm: The maximum factor by which a linear operator can stretch vectors under chosen norms. |  |
 | triangle inequality | τριγωνική ανισότητα | proposed | triangle-inequality: An inequality stating that the size of a sum is at most the sum of the sizes of its parts. |  |
 | Kronecker product | γινόμενο Kronecker | proposed | kronecker-product: A matrix product forming blocks by multiplying one matrix's entries by another matrix. |  |
@@ -697,10 +697,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sample variance | δειγματική διακύμανση | proposed | sample-variance: A statistic measuring dispersion of observed values around their sample mean. |  |
 | population mean | μέση τιμή πληθυσμού | proposed | population-mean: The expected value of a variable in the population under study. |  |
 | sampling error | δειγματοληπτικό σφάλμα | proposed | sampling-error: The difference between a sample-based estimate and the corresponding population quantity due to sampling. |  |
-| estimator variance | διακύμανση εκτιμήτριας | proposed | estimator-variance: The variance of an estimator's sampling distribution. |  |
-| unbiased estimator | αμερόληπτη εκτιμήτρια | proposed | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. |  |
-| consistent estimator | συνεπής εκτιμήτρια | proposed | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. |  |
-| maximum likelihood estimator | εκτιμήτρια μέγιστης πιθανοφάνειας | proposed | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. |  |
+| estimator variance | διακύμανση εκτιμητή | verified_external | estimator-variance: The variance of an estimator's sampling distribution. | kallipos-berberidis-estimation-2015: Κεφ. 2 (Αμερόληπτοι εκτιμητές και διακύμανση) |
+| unbiased estimator | αμερόληπτος εκτιμητής | verified_external | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. | kallipos-berberidis-estimation-2015: Κεφ. 2 (Αμερόληπτοι εκτιμητές) |
+| consistent estimator | συνεπής εκτιμητής | proposed | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. |  |
+| maximum likelihood estimator | εκτιμητής μέγιστης πιθανοφάνειας | verified_external | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. | kallipos-berberidis-estimation-2015: Κεφ. 4 (Εκτίμηση μέγιστης πιθανοφάνειας) |
 | test statistic | ελεγχοσυνάρτηση | proposed | test-statistic: A quantity computed from data and used by a statistical test. |  |
 | type I error | σφάλμα τύπου I | proposed | type-i-error: Rejecting a true null hypothesis. |  |
 | type II error | σφάλμα τύπου II | proposed | type-ii-error: Failing to reject a false null hypothesis. |  |
@@ -715,7 +715,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | data processing inequality | ανισότητα επεξεργασίας δεδομένων | proposed | data-processing-inequality: A bound stating that processing cannot increase information about an original variable under a Markov relationship. |  |
 | relative entropy | σχετική εντροπία | proposed | relative-entropy: Another name for Kullback-Leibler divergence between distributions. |  |
 | Gaussian path | γκαουσιανή διαδρομή | proposed | gaussian-path: A family of noisy distributions formed by combining a scaled data point with Gaussian noise. |  |
-| log-SNR | log-SNR | proposed | log-snr: The logarithm of the signal-to-noise ratio used to index noise levels. |  |
+| log-SNR | log-SNR | invariant | log-snr: The logarithm of the signal-to-noise ratio used to index noise levels. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | conditional velocity | ταχύτητα υπό συνθήκη | proposed | conditional-velocity: The velocity of an individual noisy path conditioned on its clean data point. |  |
 | marginal velocity | περιθώρια ταχύτητα | proposed | marginal-velocity: The average path velocity conditioned on a point at a given time. |  |
 | conditional flow matching | ταίριασμα ροής υπό συνθήκη | proposed | conditional-flow-matching: Training a velocity field by regression against conditional path velocities. |  |
@@ -725,7 +725,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | consistency model | μοντέλο συνέπειας | proposed | consistency-model: A model trained to give consistent outputs at points on the same generation trajectory. |  |
 | consistency distillation | απόσταξη συνέπειας | proposed | consistency-distillation: Training a consistency model using neighboring trajectory points produced by a teacher model. |  |
 | adaptive layer norm | προσαρμοστική κανονικοποίηση επιπέδου | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
-| adaLN-Zero | adaLN-Zero | proposed | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. |  |
+| adaLN-Zero | adaLN-Zero | invariant | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | modelability | μοντελοποιησιμότητα | proposed | modelability: The ease with which a representation can be learned by a generative model. |  |
 | forward posterior | εκ των υστέρων κατανομή της εμπρόσθιας διαδικασίας | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
 | binary classification | δυαδική ταξινόμηση | proposed | binary-classification: The task of assigning each input to one of two classes. |  |
@@ -734,7 +734,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | binary cross-entropy | δυαδική διασταυρούμενη εντροπία | proposed | binary-cross-entropy: A cross-entropy loss for a binary target. |  |
 | softmax regression | παλινδρόμηση softmax | proposed | softmax-regression: A classification model that applies softmax to linear class scores. |  |
 | logistic loss | λογιστική απώλεια | proposed | logistic-loss: A loss derived from the logistic model for classification. |  |
-| decision boundary | σύνορο απόφασης | proposed | decision-boundary: A boundary separating regions assigned different predictions by a classifier. |  |
+| decision boundary | όριο απόφασης | proposed | decision-boundary: A boundary separating regions assigned different predictions by a classifier. |  |
 | true positive | αληθώς θετικό | proposed | true-positive: A positive example correctly classified as positive. |  |
 | false positive | ψευδώς θετικό | proposed | false-positive: A negative example incorrectly classified as positive. |  |
 | true negative | αληθώς αρνητικό | proposed | true-negative: A negative example correctly classified as negative. |  |
@@ -788,7 +788,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | regularized objective | ομαλοποιημένη αντικειμενική συνάρτηση | proposed | regularized-objective: An objective combining a data-fitting term with a regularization term. |  |
 | random initialization | τυχαία αρχικοποίηση | proposed | random-initialization: Choosing initial parameter values using a random procedure. |  |
 | gradient norm | νόρμα της κλίσης | proposed | gradient-norm: The magnitude of a gradient measured using a chosen norm. |  |
-| leaky ReLU | leaky ReLU | proposed | leaky-relu: A rectified activation with a small nonzero slope for negative inputs. |  |
+| leaky ReLU | leaky ReLU | invariant | leaky-relu: A rectified activation with a small nonzero slope for negative inputs. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | hyperbolic tangent | υπερβολική εφαπτομένη | proposed | hyperbolic-tangent: A smooth activation mapping real inputs to values between negative one and one. |  |
 | fully connected layer | πλήρως συνδεδεμένο επίπεδο | proposed | fully-connected-layer: A layer in which each output unit receives a learned connection from every input unit. |  |
 | hidden unit | κρυφή μονάδα | proposed | hidden-unit: A computational unit in a network layer between input and output. |  |
@@ -807,16 +807,16 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | second moment | ροπή δεύτερης τάξης | proposed | second-moment: The expectation or average of the square of a quantity. |  |
 | first moment | ροπή πρώτης τάξης | proposed | first-moment: The expectation or average of a quantity. |  |
 | bias correction | διόρθωση μεροληψίας | proposed | bias-correction: An adjustment intended to compensate for systematic bias in an estimate. |  |
-| cross-correlation | ετεροσυσχέτιση | proposed | cross-correlation: An operation that combines a local input window with a kernel without reversing the kernel. |  |
+| cross-correlation | ετεροσυσχέτιση | verified_external | cross-correlation: An operation that combines a local input window with a kernel without reversing the kernel. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | kernel size | μέγεθος πυρήνα | proposed | kernel-size: The spatial dimensions of a convolution or pooling kernel. |  |
 | input channel | κανάλι εισόδου | proposed | input-channel: A channel in the input to an operation or network layer. |  |
 | output channel | κανάλι εξόδου | proposed | output-channel: A channel produced by an operation or network layer. |  |
 | spatial resolution | χωρική ανάλυση | proposed | spatial-resolution: The number of spatial samples in a representation. |  |
 | local receptive field | τοπικό υποδεκτικό πεδίο | proposed | local-receptive-field: The local input region influencing a particular network activation. |  |
-| translation invariance | αμεταβλητότητα ως προς τη μετατόπιση | proposed | translation-invariance: The property that a representation or prediction remains unchanged when an input is translated. |  |
-| spatial invariance | χωρική αμεταβλητότητα | proposed | spatial-invariance: Insensitivity of a representation or prediction to specified changes in spatial position. |  |
+| translation invariance | αναλλοίωτο ως προς τη μετατόπιση | proposed | translation-invariance: The property that a representation or prediction remains unchanged when an input is translated. |  |
+| spatial invariance | χωρικό αναλλοίωτο | proposed | spatial-invariance: Insensitivity of a representation or prediction to specified changes in spatial position. |  |
 | zero padding | συμπλήρωση με μηδενικά | proposed | zero-padding: Padding an input with zeros around its boundary. |  |
-| dilation | διαστολή | proposed | dilation: Spacing inserted between sampled positions of a convolutional kernel. |  |
+| dilation | διαστολή | verified_external | dilation: Spacing inserted between sampled positions of a convolutional kernel. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | downsampling | υποδειγματοληψία | proposed | downsampling: Reducing the spatial or temporal resolution of a representation. |  |
 | upsampling | υπερδειγματοληψία | proposed | upsampling: Increasing the spatial or temporal resolution of a representation. |  |
 | aliasing | αναδίπλωση | proposed | aliasing: Distortion caused when different signals become indistinguishable after sampling. |  |
@@ -833,15 +833,15 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | identity shortcut | ταυτοτική παράκαμψη | proposed | identity-shortcut: A skip connection that passes its input unchanged to an addition. |  |
 | bottleneck block | μπλοκ bottleneck | proposed | bottleneck-block: A network block that uses a narrower intermediate representation to reduce cost or parameters. |  |
 | convolutional block | συνελικτικό μπλοκ | proposed | convolutional-block: A network component grouping convolutional and often other operations. |  |
-| network in network | Network in Network | proposed | network-in-network: An architecture using learned channelwise transformations within convolutional networks. |  |
-| image patch | τεμάχιο εικόνας | proposed | image-patch: A local region of an image used as an input unit or representation. |  |
-| patch embedding | ενσωμάτωση τεμαχίων | proposed | patch-embedding: A vector representation computed from an image patch. |  |
+| network in network | Network in Network | invariant | network-in-network: An architecture using learned channelwise transformations within convolutional networks. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| image patch | τεμάχιο εικόνας | verified_external | image-patch: A local region of an image used as an input unit or representation. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
+| patch embedding | ενσωμάτωση τεμαχίων | verified_external | patch-embedding: A vector representation computed from an image patch. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
 | image classifier | ταξινομητής εικόνων | proposed | image-classifier: A model that assigns categories to images. |  |
-| ground truth | ground truth | proposed | ground-truth: Observed or reference annotations treated as targets for a task. |  |
+| ground truth | ground truth | invariant | ground-truth: Observed or reference annotations treated as targets for a task. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | ground-truth bounding box | πλαίσιο οριοθέτησης αναφοράς | proposed | ground-truth-bounding-box: A reference bounding box describing an annotated object. |  |
 | region of interest | περιοχή ενδιαφέροντος | proposed | region-of-interest: An image region selected for further processing or prediction. |  |
 | region proposal network | δίκτυο προτάσεων περιοχών | proposed | region-proposal-network: A network that generates candidate regions for object detection. |  |
-| single shot multibox detection | single shot multibox detection | proposed | single-shot-multibox-detection: An object-detection method predicting classes and boxes across multiple feature-map scales. |  |
+| single shot multibox detection | single shot multibox detection | invariant | single-shot-multibox-detection: An object-detection method predicting classes and boxes across multiple feature-map scales. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | style transfer | μεταφορά ύφους | proposed | style-transfer: Generating an image that combines the content of one image with the style of another. |  |
 | content loss | απώλεια περιεχομένου | proposed | content-loss: A loss measuring differences in content representations between images. |  |
 | style loss | απώλεια ύφους | proposed | style-loss: A loss measuring differences in style representations between images. |  |
@@ -906,7 +906,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | autoregressive decoding | αυτοπαλίνδρομη αποκωδικοποίηση | proposed | autoregressive-decoding: Generating a sequence one element at a time using previously generated elements as context. |  |
 | text generation | παραγωγή κειμένου | proposed | text-generation: Producing text with a model, optionally conditioned on a prompt or context. |  |
 | sequence generation | παραγωγή ακολουθιών | proposed | sequence-generation: Producing an ordered sequence of model outputs. |  |
-| large language model | μεγάλο γλωσσικό μοντέλο | proposed | large-language-model: A language model with substantial capacity trained on broad text data. |  |
+| large language model | μεγάλο γλωσσικό μοντέλο | verified_external | large-language-model: A language model with substantial capacity trained on broad text data. | ntua-ece-3319-dl-2026: NTUA ECE Course 3.4.3319.8 syllabus |
 | long-context | μεγάλου μήκους συμφραζομένων | proposed | long-context: Describing a model or task involving unusually long input sequences. |  |
 | label smoothing | εξομάλυνση ετικετών | proposed | label-smoothing: A training technique replacing hard target probabilities with softened values. |  |
 | expected calibration error | αναμενόμενο σφάλμα βαθμονόμησης | proposed | expected-calibration-error: A measure summarizing the discrepancy between predicted confidence and observed accuracy across bins. |  |
@@ -931,7 +931,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | predictive distribution | προβλεπτική κατανομή | proposed | predictive-distribution: A probability distribution over a future or unobserved outcome. |  |
 | predictive uncertainty | αβεβαιότητα πρόβλεψης | proposed | predictive-uncertainty: Uncertainty in a model's prediction for an outcome. |  |
 | epistemic uncertainty | επιστημική αβεβαιότητα | proposed | epistemic-uncertainty: Uncertainty due to limited knowledge about a model or its parameters. |  |
-| aleatoric uncertainty | αλεατορική αβεβαιότητα | proposed | aleatoric-uncertainty: Uncertainty associated with inherent randomness or variability in observations. |  |
+| aleatoric uncertainty | τυχαία αβεβαιότητα | proposed | aleatoric-uncertainty: Uncertainty associated with inherent randomness or variability in observations. |  |
 | uncertainty quantification | ποσοτικοποίηση αβεβαιότητας | proposed | uncertainty-quantification: Estimating or characterizing uncertainty in quantities or predictions. |  |
 | posterior inference | εκ των υστέρων συμπερασματολογία | proposed | posterior-inference: The computation or approximation of a posterior distribution after observing data. |  |
 | likelihood model | μοντέλο πιθανοφάνειας | proposed | likelihood-model: A probability model for observations conditional on model parameters or latent variables. |  |
@@ -957,8 +957,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reverse transition | αντίστροφη μετάβαση | proposed | reverse-transition: A transition used to move from a noisier state toward a less noisy state. |  |
 | forward transition | εμπρόσθια μετάβαση | proposed | forward-transition: A transition that advances the forward noising process by one step. |  |
 | ancestral sampling | προγονική δειγματοληψία | proposed | ancestral-sampling: Sampling sequentially from conditional distributions in a probabilistic model. |  |
-| DDPM | DDPM | proposed | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. |  |
-| DDIM | DDIM | proposed | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. |  |
+| DDPM | DDPM | invariant | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| DDIM | DDIM | invariant | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | variance schedule | πρόγραμμα διακύμανσης | proposed | variance-schedule: A sequence specifying the variance of noise across steps. |  |
 | velocity prediction | πρόβλεψη ταχύτητας | proposed | velocity-prediction: Estimating a velocity target describing movement along a generative path. |  |
 | score estimate | εκτίμηση του score | proposed | score-estimate: An estimate of the gradient of a log probability density. |  |
@@ -967,20 +967,20 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | conditional denoising | αποθορυβοποίηση υπό συνθήκη | proposed | conditional-denoising: Denoising while using additional conditioning information. |  |
 | guidance scale | κλίμακα καθοδήγησης | proposed | guidance-scale: A parameter controlling the strength of conditional guidance during generation. |  |
 | class conditioning | δέσμευση ως προς την κλάση | proposed | class-conditioning: Using a class label to guide a model's predictions or generation. |  |
-| diffusion transformer | diffusion transformer | proposed | diffusion-transformer: A transformer architecture used as a network in a diffusion model. |  |
+| diffusion transformer | diffusion transformer | invariant | diffusion-transformer: A transformer architecture used as a network in a diffusion model. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | variational autoencoder | μεταβολικός αυτοκωδικοποιητής | proposed | variational-autoencoder: A latent-variable generative model trained using a variational objective. |  |
 | reconstruction error | σφάλμα ανακατασκευής | proposed | reconstruction-error: A measure of the difference between a reconstruction and the original or target. |  |
-| bottleneck | bottleneck | proposed | bottleneck: A constrained intermediate representation that limits information or computation. |  |
+| bottleneck | bottleneck | invariant | bottleneck: A constrained intermediate representation that limits information or computation. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | latent code | λανθάνων κώδικας | proposed | latent-code: A latent representation used to encode data or drive generation. |  |
 | mode dropping | παράλειψη κορυφών | proposed | mode-dropping: Failure of a generative model to represent some modes of a target distribution. |  |
 | sample quality | ποιότητα δειγμάτων | proposed | sample-quality: The degree to which generated samples satisfy criteria such as fidelity. |  |
 | sample diversity | ποικιλομορφία δειγμάτων | proposed | sample-diversity: The range of distinct outcomes represented by generated samples. |  |
-| Fréchet Inception Distance | Fréchet Inception Distance | proposed | frechet-inception-distance: A metric comparing feature distributions of generated and real images. |  |
+| Fréchet Inception Distance | Fréchet Inception Distance | invariant | frechet-inception-distance: A metric comparing feature distributions of generated and real images. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | maximum mean discrepancy | μέγιστη απόκλιση μέσων τιμών | proposed | maximum-mean-discrepancy: A distribution discrepancy based on differences in mean feature embeddings in a reproducing kernel space. |  |
 | adversarial training | ανταγωνιστική εκπαίδευση | proposed | adversarial-training: Training a model against an adversary that selects difficult inputs or a competing objective. |  |
 | adversarial objective | ανταγωνιστική αντικειμενική συνάρτηση | proposed | adversarial-objective: An objective defined through competition between model components or opposing distributions. |  |
 | minimax game | παίγνιο minimax | proposed | minimax-game: An optimization problem in which one player minimizes while another maximizes an objective. |  |
-| Wasserstein GAN | Wasserstein GAN | proposed | wasserstein-gan: A generative adversarial framework using a critic related to Wasserstein distance. |  |
+| Wasserstein GAN | Wasserstein GAN | invariant | wasserstein-gan: A generative adversarial framework using a critic related to Wasserstein distance. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | gradient penalty | ποινή κλίσης | proposed | gradient-penalty: A loss term penalizing selected properties of a model's gradient. |  |
 | spectral normalization | φασματική κανονικοποίηση | proposed | spectral-normalization: A normalization method controlling a weight matrix's spectral norm. |  |
 | pixel-space | χώρος εικονοστοιχείων | proposed | pixel-space: The representation domain consisting of image pixel values. |  |
@@ -1012,7 +1012,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | curvature | καμπυλότητα | proposed | curvature: A description of how the slope or gradient of a function changes. |  |
 | Hessian eigenvalue | ιδιοτιμή του εσσιανού πίνακα | proposed | hessian-eigenvalue: An eigenvalue of a Hessian matrix describing curvature along an associated direction. |  |
 | ill-conditioning | κακή κατάσταση | proposed | ill-conditioning: A condition in which a problem or objective is sensitive to perturbations or has widely differing scales. |  |
-| preconditioning | προσταθεροποίηση | proposed | preconditioning: Transforming an optimization or linear-system problem to improve its conditioning. |  |
+| preconditioning | προρρύθμιση | proposed | preconditioning: Transforming an optimization or linear-system problem to improve its conditioning. |  |
 | second moment estimate | εκτίμηση ροπής δεύτερης τάξης | proposed | second-moment-estimate: An estimate of the expected squared value of a quantity. |  |
 | exponential averaging | εκθετικός μέσος όρος | proposed | exponential-averaging: Averaging with weights that decrease exponentially for older observations. |  |
 | momentum buffer | buffer ορμής | proposed | momentum-buffer: A stored quantity accumulating past gradients or updates for momentum optimization. |  |
@@ -1056,7 +1056,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | posterior predictive mean | εκ των υστέρων προβλεπτική μέση τιμή | proposed | posterior-predictive-mean: The expected value of a prediction under the posterior predictive distribution. |  |
 | predictive variance | προβλεπτική διακύμανση | proposed | predictive-variance: The variance of a model's predictive distribution. |  |
 | kernel matrix | πίνακας πυρήνα | proposed | kernel-matrix: A matrix of kernel evaluations between pairs of inputs. |  |
-| Cholesky decomposition | ανάλυση Cholesky | proposed | cholesky-decomposition: A factorization of a positive definite matrix into a triangular matrix and its transpose. |  |
+| Cholesky decomposition | ανάλυση Cholesky | verified_external | cholesky-decomposition: A factorization of a positive definite matrix into a triangular matrix and its transpose. | kallipos-charalampous-linalg-2015: Χαραλάμπους & Φωτιάδης (2015), Μια εισαγωγή στη γραμμική άλγεβρα |
 | Cholesky factor | παράγοντας Cholesky | proposed | cholesky-factor: The triangular factor in a Cholesky decomposition. |  |
 | log marginal likelihood | λογαριθμική περιθώρια πιθανοφάνεια | proposed | log-marginal-likelihood: The logarithm of the marginal likelihood of observed data. |  |
 | hyperparameter optimization | βελτιστοποίηση υπερπαραμέτρων | proposed | hyperparameter-optimization: The process of choosing hyperparameter settings using performance evidence. |  |
@@ -1068,7 +1068,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | multi-fidelity optimization | βελτιστοποίηση πολλαπλής πιστότητας | proposed | multi-fidelity-optimization: Optimization that uses evaluations at different costs and levels of accuracy. |  |
 | fidelity | πιστότητα | proposed | fidelity: The degree to which an approximation or evaluation represents a target process or result. |  |
 | successive halving | διαδοχικός υποδιπλασιασμός | proposed | successive-halving: A procedure that repeatedly allocates more resources to a shrinking set of candidates. |  |
-| Hyperband | Hyperband | proposed | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. |  |
+| Hyperband | Hyperband | invariant | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | noisy objective | αντικειμενική συνάρτηση με θόρυβο | proposed | noisy-objective: An objective whose observed evaluations vary because of randomness or measurement noise. |  |
 | hyperparameter configuration | διαμόρφωση υπερπαραμέτρων | proposed | hyperparameter-configuration: A particular selection of hyperparameter values. |  |
 | asynchronous scheduling | ασύγχρονος χρονοπρογραμματισμός | proposed | asynchronous-scheduling: Allocating work as resources become available without requiring all concurrent jobs to finish together. |  |
@@ -1092,7 +1092,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | information content | πληροφοριακό περιεχόμενο | proposed | information-content: A measure of the information associated with an outcome or message. |  |
 | Shannon entropy | εντροπία Shannon | proposed | shannon-entropy: The expected self-information of a random variable. |  |
 | joint entropy | από κοινού εντροπία | proposed | joint-entropy: The entropy of a joint probability distribution. |  |
-| information bottleneck | information bottleneck | proposed | information-bottleneck: A framework that balances compression of an input against retention of information about a target. |  |
+| information bottleneck | information bottleneck | invariant | information-bottleneck: A framework that balances compression of an input against retention of information about a target. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | lossless compression | συμπίεση χωρίς απώλειες | proposed | lossless-compression: Compression that permits exact reconstruction of the original data. |  |
 | source coding | κωδικοποίηση πηγής | proposed | source-coding: Representing information from a source using a code. |  |
 | code length | μήκος κώδικα | proposed | code-length: The number of symbols or bits used to encode a message. |  |
@@ -1111,7 +1111,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | channel coding | κωδικοποίηση καναλιού | proposed | channel-coding: Encoding messages to support reliable communication through a channel. |  |
 | contrastive learning | αντιθετική μάθηση | proposed | contrastive-learning: Learning representations by distinguishing related examples from alternatives. |  |
 | contrastive loss | αντιθετική απώλεια | proposed | contrastive-loss: A loss encouraging specified examples to be similar or different in representation. |  |
-| InfoNCE | InfoNCE | proposed | infonce: A contrastive objective using one positive example and sampled alternatives. |  |
+| InfoNCE | InfoNCE | invariant | infonce: A contrastive objective using one positive example and sampled alternatives. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | negative pair | αρνητικό ζεύγος | proposed | negative-pair: A pair of examples treated as dissimilar or unmatched in a contrastive objective. |  |
 | positive pair | θετικό ζεύγος | proposed | positive-pair: A pair of examples treated as related or matched in a contrastive objective. |  |
 | natural parameter | φυσική παράμετρος | proposed | natural-parameter: A parameter multiplying sufficient statistics in an exponential-family representation. |  |
@@ -1133,7 +1133,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | stability region | περιοχή ευστάθειας | proposed | stability-region: The set of step and problem parameters for which a numerical method remains stable. |  |
 | numerical solver | αριθμητικός επιλυτής | proposed | numerical-solver: An algorithm that approximates the solution of a mathematical problem. |  |
 | linear stability | γραμμική ευστάθεια | proposed | linear-stability: The behavior of small perturbations determined by the linearization around a solution. |  |
-| continuous normalizing flow | συνεχής ροή κανονικοποίησης | proposed | continuous-normalizing-flow: A generative model using continuous-time invertible dynamics to transform a distribution. |  |
+| continuous normalizing flow | συνεχής κανονικοποιητική ροή | proposed | continuous-normalizing-flow: A generative model using continuous-time invertible dynamics to transform a distribution. |  |
 | Jacobian determinant | ιακωβιανή ορίζουσα | proposed | jacobian-determinant: The determinant of a transformation's Jacobian, describing local volume scaling. |  |
 | continuity equation | εξίσωση συνέχειας | proposed | continuity-equation: An equation describing conservation of probability or mass as it flows through space. |  |
 | Kolmogorov forward equation | εμπρόσθια εξίσωση Kolmogorov | proposed | kolmogorov-forward-equation: An equation describing the evolution of a stochastic process's probability distribution. |  |
@@ -1143,8 +1143,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | QK circuit | κύκλωμα QK | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
 | OV circuit | κύκλωμα OV | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
 | feedforward block | μπλοκ πρόσθιας τροφοδότησης | proposed | feedforward-block: A network component applying feedforward transformations within a larger model. |  |
-| RMSNorm | RMSNorm | proposed | rmsnorm: A normalization layer that rescales activations using their root mean square. |  |
-| ALiBi | ALiBi | proposed | alibi: A positional attention method using distance-dependent linear biases. |  |
+| RMSNorm | RMSNorm | invariant | rmsnorm: A normalization layer that rescales activations using their root mean square. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| ALiBi | ALiBi | invariant | alibi: A positional attention method using distance-dependent linear biases. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | sparse attention | αραιή προσοχή | proposed | sparse-attention: Attention in which only a subset of query-key pairs is computed or used. |  |
 | linear attention | γραμμική προσοχή | proposed | linear-attention: An attention formulation designed to reduce scaling cost by changing the computation's factorization. |  |
 | quadratic complexity | τετραγωνική πολυπλοκότητα | proposed | quadratic-complexity: Cost that grows proportionally to the square of a problem-size measure. |  |
@@ -1173,19 +1173,19 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | floating-point format | μορφή κινητής υποδιαστολής | proposed | floating-point-format: A representation specifying how floating-point values are encoded. |  |
 | loss scaling | κλιμάκωση απώλειας | proposed | loss-scaling: Scaling a loss during mixed-precision training to preserve small gradient values. |  |
 | activation memory | μνήμη ενεργοποιήσεων | proposed | activation-memory: Memory occupied by intermediate activations during a computation. |  |
-| all-gather | all-gather | proposed | all-gather: A collective operation that gathers contributions from all workers and distributes them to each. |  |
-| reduce-scatter | reduce-scatter | proposed | reduce-scatter: A collective operation that reduces worker contributions and distributes result partitions. |  |
+| all-gather | all-gather | invariant | all-gather: A collective operation that gathers contributions from all workers and distributes them to each. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
+| reduce-scatter | reduce-scatter | invariant | reduce-scatter: A collective operation that reduces worker contributions and distributes result partitions. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | batching | ομαδοποίηση σε παρτίδες | proposed | batching: Grouping multiple examples or requests for joint processing. |  |
 | perceptual compression | αντιληπτική συμπίεση | proposed | perceptual-compression: Compression that preserves perceptually important information while discarding less visible detail. |  |
 | semantic compression | σημασιολογική συμπίεση | proposed | semantic-compression: Compression that retains higher-level content while reducing lower-level detail. |  |
-| Reflow | Reflow | proposed | reflow: A procedure that uses generated trajectories to construct straighter generative paths. |  |
+| Reflow | Reflow | invariant | reflow: A procedure that uses generated trajectories to construct straighter generative paths. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | consistency training | εκπαίδευση συνέπειας | proposed | consistency-training: Training a model to produce consistent outputs at related points along a trajectory. |  |
 | reference velocity | ταχύτητα αναφοράς | proposed | reference-velocity: A target velocity used to train or compare a learned flow model. |  |
-| stop-gradient | stop-gradient | proposed | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. |  |
+| stop-gradient | stop-gradient | invariant | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | prior term | όρος εκ των προτέρων | proposed | prior-term: The term of a diffusion likelihood bound comparing the forward chain endpoint with the prior. |  |
 | denoising term | όρος αποθορυβοποίησης | proposed | denoising-term: A term of a diffusion likelihood bound comparing learned reverse steps with forward posteriors. |  |
 | reconstruction term | όρος ανακατασκευής | proposed | reconstruction-term: A term of a diffusion likelihood bound measuring reconstruction of the data from a latent state. |  |
-| Mamba | Mamba | proposed | mamba: A sequence architecture using input-dependent selective state space dynamics. |  |
+| Mamba | Mamba | invariant | mamba: A sequence architecture using input-dependent selective state space dynamics. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#51-how-to-choose) |
 | critic | κριτής | proposed | critic-generative: A learned function that scores real and generated samples in an adversarial objective. |  |
 | model | μοντέλο | proposed | model: A mathematical or computational representation used to describe data or make predictions. |  |
 | training | εκπαίδευση | proposed | training: The process of fitting a model using data and a learning objective. |  |
@@ -1201,7 +1201,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | output | έξοδος | proposed | output: The values a model, layer or operation produces. |  |
 | parameter | παράμετρος | proposed | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. |  |
 | window | παράθυρο | proposed | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
-| patch | τεμάχιο | proposed | patch: A small rectangular region of an input image or feature map. |  |
+| patch | τεμάχιο | verified_external | patch: A small rectangular region of an input image or feature map. | author-ruling-el-2026-11-27: el/style.md §5, §10, §13–§14 |
 | edge | ακμή | proposed | edge: A boundary in an image where intensity changes sharply. |  |
 | stack | στοίβαξη | proposed | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
 | framework | πλαίσιο | proposed | framework: A software library for building and training models, such as PyTorch or JAX. |  |
@@ -1211,14 +1211,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | notebook | σημειωματάριο | proposed | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
 | image | εικόνα | proposed | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
 | locality | τοπικότητα | proposed | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
-| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
-| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
-| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
-| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
-| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
-| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
-| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
-| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
-| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
-| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
-| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |
+| entry | στοιχείο | verified_external | element: A single value at an index of a matrix or tensor. | kallipos-charalampous-linalg-2015: Κεφ. 1 (Πίνακες) |
+| edge map | χάρτης ακμών | verified_external | edge-map: An image whose values indicate the locations or strengths of detected edges. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#3-punctuation-and-typography) |
+| flatten | ισοπέδωση | proposed | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#14-glossary-updates-applied-2026-11-26-and-2026-11-27) |
+| banded matrix | ταινιωτός πίνακας | proposed | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
+| built-in | ενσωματωμένος | proposed | built-in: Provided by the language or framework as part of its standard implementation. |  |
+| deep learning | βαθιά μάθηση | verified_external | deep-learning: Machine learning with multiple layers of learned representations. | ntua-ece-3319-dl-2026: Course title & description |
+| machine learning | μηχανική μάθηση | verified_external | machine-learning: The study of algorithms that improve at a task through experience. | ntua-ece-3319-dl-2026: Course description |
+| array | πίνακας | verified_external | array: An indexed container of values arranged along one or more axes. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#101-words-with-more-than-one-sense) |
+| optimizer | βελτιστοποιητής | verified_external | optimizer: An algorithm that updates model parameters to optimize an objective. | [author-ruling-el-2026-11-27](https://github.com/smolix/d2l-localization/blob/main/el/style.md#53-mixed-terms-and-word-order) |
+| post-training | μετα-εκπαίδευση | proposed | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
+| standard normal distribution | τυπική κανονική κατανομή | verified_external | standard-normal-distribution: The normal distribution with mean zero and variance one. | kallipos-oikonomou-probstat-2022: Κεφ. 5 (Κανονική κατανομή) |
