@@ -71,7 +71,7 @@ Für einen Validierungsdatensatz mit 10 000 Beispielen nennt der Haupttext die H
 Jede zusätzliche Einheit von $\log|\mathcal F|$ erfordert $1/(2t^2)$ weitere Beispiele. Bei einer Toleranz von $t=0.01$ kostet eine Verdopplung der Anzahl der Modellkandidaten $\log 2/(2\cdot 10^{-4})\approx3{,}500$ zusätzliche Validierungsbeispiele.
 
 <!--en:c5452f15-->
-Diese logarithmische Abhängigkeit folgt unmittelbar aus dem exponentiellen Abfall der Hoeffding-Schranke. Verwenden wir stattdessen die Tschebyscheff-Ungleichung, so hat ein Verlust mit Werten in $[0,1]$ eine Varianz von höchstens $\tfrac14$. Dieselbe boolesche Ungleichung liefert dann $t=\sqrt{|\mathcal F|/(4n\delta)}$. Für 2000 Konfigurationen auf 10 000 Beispielen bei $\delta=0.05$ ergibt Tschebyscheff $t=1$. Das umfasst den gesamten Wertebereich des Verlusts und sagt daher nichts aus. Hoeffding liefert hingegen $t=0.024$.
+Diese logarithmische Abhängigkeit folgt unmittelbar aus dem exponentiellen Abfall der Hoeffding-Schranke. Verwenden wir stattdessen die Chebyshev-Ungleichung, so hat ein Verlust mit Werten in $[0,1]$ eine Varianz von höchstens $\tfrac14$. Dieselbe boolesche Ungleichung liefert dann $t=\sqrt{|\mathcal F|/(4n\delta)}$. Für 2000 Konfigurationen auf 10 000 Beispielen bei $\delta=0.05$ ergibt Chebyshev $t=1$. Das umfasst den gesamten Wertebereich des Verlusts und sagt daher nichts aus. Hoeffding liefert hingegen $t=0.024$.
 
 <!--en:a950a4c0-->
 Schon der erste Beweisschritt braucht eine entscheidende Voraussetzung. Die Kandidatenklasse $\mathcal F$ muss vor dem Ziehen der Stichprobe feststehen. Eine öffentliche Benchmark-Rangliste verletzt diese Annahme, sobald neue Einreichungen von den Testscores früherer Einreichungen abhängen :cite:`Dwork.Feldman.Hardt.ea.2015`. Passen sich die Kandidaten an die zurückgehaltenen Daten an, verschlechtert sich die Fehlerschranke. Statt der Größenordnung $\sqrt{\log k/n}$ für $k$ feste Kandidaten ergibt sich die Größenordnung $\sqrt{k/n}$ für ein adaptives Mehrheitsvotum aus $k$ zufällig ratenden Prädiktoren (Übung :exref:`ex_mdl-concentration-generalization-leaderboard-attack`).
@@ -455,7 +455,7 @@ Wiederholen wir das Experiment mit $1{,}000$ Münzen $2{,}000$-mal, so verfehlt 
 - **Logarithmischer Zuschlag für die Suche:** Dank des exponentiellen Abfalls der Hoeffding-Schranke wächst das Band bei der Suche unter $\lvert\mathcal{F}\rvert$ festen Modellen auf $n = 10{,}000$ Beispielen nur langsam. Für $95\%$ wächst es von $\pm 1.36\%$ ($1$ Modell) auf $\pm 2.38\%$ ($2{,}000$ Modelle) und $\pm 2.96\%$ ($10^6$ Modelle).
 
 <!--en:fe5849fc-->
-- **Polynomieller Abfall reicht nicht:** Bei Tschebyscheffs Abfall mit $1/n$ liefert die boolesche Ungleichung für $2{,}000$ Modelle die aussagelose Schranke $\pm 100\%$.
+- **Polynomieller Abfall reicht nicht:** Beim Abfall nach Chebyshev mit $1/n$ liefert die boolesche Ungleichung für $2{,}000$ Modelle die aussagelose Schranke $\pm 100\%$.
 
 <!--en:a9fd9b2e-->
 ::: {.slide title="Fallstrick: Adaptive Ranglisten verletzen die Voraussetzung der booleschen Schranke"}

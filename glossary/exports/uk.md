@@ -6,7 +6,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 
 | English | Preferred | Status | Concept / sense | Evidence |
 | --- | --- | --- | --- | --- |
-| linear regression | лінійна регресія | proposed | linear-regression: A model that predicts a continuous target using a linear combination of inputs. |  |
+| linear regression | лінійна регресія | verified_external | linear-regression: A model that predicts a continuous target using a linear combination of inputs. | kpi-fedorin-pract-2022: Лінійна регресія |
 | regression | регресія | proposed | regression: The task of predicting a numerical outcome. |  |
 | classification | класифікація | proposed | classification: The task of assigning an input to a category. |  |
 | feature | ознака | proposed | feature: An observed input variable used by a model. |  |
@@ -20,115 +20,115 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | weight | вага | proposed | weight: A coefficient that scales an input or connection in a model. |  |
 | bias | зміщення | verified_external | bias: An additive offset in a model or prediction. | uk-dense: Dense layer parameters, bias |
 | prediction | передбачення | proposed | prediction: A model's estimate of an outcome for an input. |  |
-| loss function | функція втрат | proposed | loss-function: A function measuring the error of a prediction or model. |  |
-| objective function | цільова функція | proposed | objective-function: The quantity an optimization procedure seeks to minimize or maximize. |  |
+| loss function | функція втрат | verified_external | loss-function: A function measuring the error of a prediction or model. | knu-lavreniuk-dl-2024: Функція втрат і навчання нейромереж |
+| objective function | цільова функція | verified_external | objective-function: The quantity an optimization procedure seeks to minimize or maximize. | kpi-fedorin-ci-2022: Методи оптимізації, цільова функція |
 | squared error | квадрат похибки | proposed | squared-error: The square of the difference between a prediction and its target. |  |
 | mean squared error | середня квадратична похибка | proposed | mean-squared-error: The average squared difference between predictions and targets. |  |
 | empirical risk | емпіричний ризик | proposed | empirical-risk: The average loss measured on a finite dataset. |  |
 | minibatch | мініпакет | verified_external | minibatch: A subset of examples processed together in an update. | uk-kpi-adam: p. 17, Adam algorithm, step 2; uk-google-mlcc: Full-batch and minibatch diagram |
 | batch size | розмір пакета | verified_external | batch-size: The number of examples processed in a batch. | uk-nure-loader: PyTorch parameter list, batch_size |
-| epoch | епоха | proposed | epoch: A pass through the training dataset. |  |
-| gradient descent | градієнтний спуск | proposed | gradient-descent: An optimization method that moves parameters against the objective gradient. |  |
-| stochastic gradient descent | стохастичний градієнтний спуск | proposed | stochastic-gradient-descent: A gradient method using a randomly sampled estimate of the gradient. |  |
-| learning rate | швидкість навчання | proposed | learning-rate: The step-size setting used in an optimization update. |  |
+| epoch | епоха | verified_external | epoch: A pass through the training dataset. | kpi-fedorin-pract-2022: Епохи навчання нейронної мережі |
+| gradient descent | градієнтний спуск | verified_external | gradient-descent: An optimization method that moves parameters against the objective gradient. | knu-lavreniuk-dl-2024: Методи градієнтного спуску |
+| stochastic gradient descent | стохастичний градієнтний спуск | verified_external | stochastic-gradient-descent: A gradient method using a randomly sampled estimate of the gradient. | knu-lavreniuk-dl-2024: Стохастичний градієнтний спуск (SGD) |
+| learning rate | швидкість навчання | verified_external | learning-rate: The step-size setting used in an optimization update. | knu-yermolenko-ai-2024: Гіперпараметри навчання, швидкість навчання |
 | optimization | оптимізація | proposed | optimization: The process of finding values that improve an objective. |  |
 | gradient | градієнт | proposed | gradient: The vector of partial derivatives of a scalar function. |  |
 | derivative | похідна | proposed | derivative: The rate of change of a function with respect to an input. |  |
-| partial derivative | частинна похідна | proposed | partial-derivative: A derivative with respect to one variable while others are held fixed. |  |
+| partial derivative | частинна похідна | verified_external | partial-derivative: A derivative with respect to one variable while others are held fixed. | knu-lavreniuk-dl-2024: Частинні похідні |
 | chain rule | правило диференціювання складеної функції | proposed | chain-rule: A rule for differentiating compositions of functions. |  |
-| backpropagation | зворотне поширення похибки | proposed | backpropagation: An algorithm that propagates derivatives backward through a computation. |  |
-| automatic differentiation | автоматичне диференціювання | proposed | automatic-differentiation: The systematic computation of derivatives by composing elementary operations. |  |
-| computational graph | обчислювальний граф | proposed | computational-graph: A representation of a computation as connected operations and values. |  |
+| backpropagation | зворотне поширення похибки | verified_external | backpropagation: An algorithm that propagates derivatives backward through a computation. | knu-lavreniuk-dl-2024: Метод зворотного поширення похибки |
+| automatic differentiation | автоматичне диференціювання | verified_external | automatic-differentiation: The systematic computation of derivatives by composing elementary operations. | knu-lavreniuk-dl-2024: Автоматичне диференціювання |
+| computational graph | граф обчислень | proposed | computational-graph: A representation of a computation as connected operations and values. |  |
 | vector | вектор | proposed | vector: An ordered collection of numerical components. |  |
-| matrix | матриця | proposed | matrix: A rectangular array of numerical entries. |  |
-| tensor | тензор | proposed | tensor: A multidimensional array generalizing scalars, vectors, and matrices. |  |
+| matrix | матриця | verified_external | matrix: A rectangular array of numerical entries. | knu-nakonechnyi-matrix-2022: Розділ 1, матриці |
+| tensor | тензор | verified_external | tensor: A multidimensional array generalizing scalars, vectors, and matrices. | kpi-fedorin-pract-2022: Тензори у PyTorch |
 | scalar | скаляр | proposed | scalar: A single numerical quantity. |  |
 | transpose | транспонування | proposed | transpose: An operation that exchanges the row and column axes of a matrix. |  |
-| dot product | скалярний добуток | proposed | dot-product: The sum of componentwise products of two vectors. |  |
-| matrix multiplication | множення матриць | proposed | matrix-multiplication: A product combining rows of one matrix with columns of another. |  |
-| eigenvalue | власне значення | proposed | eigenvalue: A scaling factor associated with an eigenvector of a linear map. |  |
-| eigenvector | власний вектор | proposed | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. |  |
-| singular value decomposition | сингулярний розклад | proposed | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. |  |
+| dot product | скалярний добуток | verified_external | dot-product: The sum of componentwise products of two vectors. | knu-nakonechnyi-matrix-2022: Скалярний добуток векторів |
+| matrix multiplication | множення матриць | verified_external | matrix-multiplication: A product combining rows of one matrix with columns of another. | knu-nakonechnyi-matrix-2022: Множення матриць |
+| eigenvalue | власне значення | verified_external | eigenvalue: A scaling factor associated with an eigenvector of a linear map. | knu-nakonechnyi-matrix-2022: Власні значення і власні вектори |
+| eigenvector | власний вектор | verified_external | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. | knu-nakonechnyi-matrix-2022: Власні значення і власні вектори |
+| singular value decomposition | сингулярний розклад | verified_external | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. | knu-nakonechnyi-matrix-2022: Сингулярний розклад матриці (SVD) |
 | norm | норма | proposed | norm: A function measuring the size of a vector or other mathematical object. |  |
 | Euclidean distance | евклідова відстань | proposed | euclidean-distance: The straight-line distance between points in Euclidean space. |  |
-| linear algebra | лінійна алгебра | proposed | linear-algebra: The mathematics of vectors, matrices, and linear mappings. |  |
-| linear transformation | лінійне перетворення | proposed | linear-transformation: A mapping that preserves vector addition and scalar multiplication. |  |
-| identity matrix | одинична матриця | proposed | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. |  |
-| determinant | визначник | proposed | determinant: A scalar associated with a square matrix that describes signed volume scaling. |  |
+| linear algebra | лінійна алгебра | verified_external | linear-algebra: The mathematics of vectors, matrices, and linear mappings. | knu-nakonechnyi-matrix-2022: Основи лінійної алгебри |
+| linear transformation | лінійне перетворення | verified_external | linear-transformation: A mapping that preserves vector addition and scalar multiplication. | lnu-venherskyi-compgeom-2022: Лінійні перетворення |
+| identity matrix | одинична матриця | verified_external | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. | knu-nakonechnyi-matrix-2022: Одинична матриця |
+| determinant | визначник | verified_external | determinant: A scalar associated with a square matrix that describes signed volume scaling. | knu-nakonechnyi-matrix-2022: Визначник матриці |
 | rank | ранг | proposed | rank: The dimension of the span of a matrix's columns or rows. |  |
 | trace | слід матриці | proposed | trace: The sum of the diagonal entries of a square matrix. |  |
 | orthogonal | ортогональний | proposed | orthogonal: Having zero inner product, or preserving inner products for a transformation. |  |
 | positive definite | додатно визначений | proposed | positive-definite: Having a strictly positive quadratic form for every nonzero vector. |  |
 | probability | ймовірність | proposed | probability: A numerical measure of the likelihood of an event. |  |
-| random variable | випадкова величина | proposed | random-variable: A quantity whose value is determined by a random outcome. |  |
-| probability distribution | розподіл імовірностей | proposed | probability-distribution: A specification of probabilities for possible outcomes. |  |
-| probability density | густина ймовірності | proposed | probability-density: A function whose integral over a region gives its probability. |  |
-| conditional probability | умовна ймовірність | proposed | conditional-probability: The probability of an event given another event. |  |
-| joint distribution | спільний розподіл | proposed | joint-distribution: A probability distribution over multiple random variables together. |  |
-| marginal distribution | маргінальний розподіл | proposed | marginal-distribution: A distribution obtained by summing or integrating out other variables. |  |
+| random variable | випадкова величина | verified_external | random-variable: A quantity whose value is determined by a random outcome. | kpi-pokrovskyi-probstat-2021: Випадкові величини |
+| probability distribution | розподіл імовірностей | verified_external | probability-distribution: A specification of probabilities for possible outcomes. | kpi-pokrovskyi-probstat-2021: Закон розподілу ймовірностей |
+| probability density | густина ймовірності | verified_external | probability-density: A function whose integral over a region gives its probability. | kpi-pokrovskyi-probstat-2021: Щільність (густина) розподілу ймовірностей |
+| conditional probability | умовна ймовірність | verified_external | conditional-probability: The probability of an event given another event. | kpi-pokrovskyi-probstat-2021: Умовна ймовірність |
+| joint distribution | спільний розподіл | verified_external | joint-distribution: A probability distribution over multiple random variables together. | kpi-pokrovskyi-probstat-2021: Сумісний (спільний) розподіл |
+| marginal distribution | маргінальний розподіл | verified_external | marginal-distribution: A distribution obtained by summing or integrating out other variables. | kpi-pokrovskyi-probstat-2021: Маргінальний розподіл |
 | independence | незалежність | proposed | independence: A property where knowing one event or variable does not change the distribution of another. |  |
 | expectation | математичне сподівання | proposed | expectation: The probability-weighted average of a random quantity. |  |
 | variance | дисперсія | proposed | variance: The expected squared deviation from the mean. |  |
-| standard deviation | стандартне відхилення | proposed | standard-deviation: The square root of variance. |  |
-| covariance | коваріація | proposed | covariance: A measure of how two random variables vary together. |  |
+| standard deviation | стандартне відхилення | verified_external | standard-deviation: The square root of variance. | kpi-pokrovskyi-probstat-2021: Середнє квадратичне (стандартне) відхилення |
+| covariance | коваріація | verified_external | covariance: A measure of how two random variables vary together. | kpi-pokrovskyi-probstat-2021: Коваріація та кореляція |
 | correlation | кореляція | proposed | correlation: A normalized measure of association between variables. |  |
-| Gaussian distribution | гауссівський розподіл | proposed | gaussian-distribution: A continuous distribution characterized by a mean and variance. |  |
-| normal distribution | нормальний розподіл | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
-| Bernoulli distribution | розподіл Бернуллі | proposed | bernoulli-distribution: A distribution over two outcomes determined by a success probability. |  |
-| Poisson distribution | розподіл Пуассона | proposed | poisson-distribution: A discrete distribution often used to model event counts. |  |
-| Bayes' theorem | теорема Баєса | proposed | bayes-theorem: A rule relating conditional probabilities through prior and evidence. |  |
+| Gaussian distribution | гауссівський розподіл | verified_external | gaussian-distribution: A continuous distribution characterized by a mean and variance. | kpi-pokrovskyi-probstat-2021: Нормальний (гауссівський) розподіл |
+| normal distribution | нормальний розподіл | verified_external | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). | kpi-pokrovskyi-probstat-2021: Нормальний розподіл |
+| Bernoulli distribution | розподіл Бернуллі | verified_external | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | kpi-pokrovskyi-probstat-2021: Розподіл Бернуллі |
+| Poisson distribution | розподіл Пуассона | verified_external | poisson-distribution: A discrete distribution often used to model event counts. | kpi-pokrovskyi-probstat-2021: Розподіл Пуассона |
+| Bayes' theorem | теорема Баєса | verified_external | bayes-theorem: A rule relating conditional probabilities through prior and evidence. | kpi-pokrovskyi-probstat-2021: Формула (теорема) Баєса |
 | prior | апріорний розподіл | proposed | prior: A probability distribution expressing uncertainty before observing data. |  |
 | posterior | апостеріорний розподіл | proposed | posterior: A probability distribution updated after observing data. |  |
-| likelihood | правдоподібність | proposed | likelihood: The probability or density of observed data viewed as a function of model parameters. |  |
-| maximum likelihood | максимальна правдоподібність | proposed | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. |  |
+| likelihood | правдоподібність | verified_external | likelihood: The probability or density of observed data viewed as a function of model parameters. | kpi-pokrovskyi-probstat-2021: Функція правдоподібності |
+| maximum likelihood | максимальна правдоподібність | verified_external | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. | kpi-pokrovskyi-probstat-2021: Метод максимальної правдоподібності |
 | maximum likelihood estimation | оцінювання методом максимальної правдоподібності | proposed | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. |  |
 | sampling | формування вибірки | proposed | sampling: The process of drawing observations from a distribution or population. |  |
 | Monte Carlo | метод Монте-Карло | proposed | monte-carlo: A family of methods that use random samples to estimate quantities. |  |
 | entropy | ентропія | proposed | entropy: A measure of uncertainty in a probability distribution. |  |
-| cross-entropy | перехресна ентропія | proposed | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. |  |
+| cross-entropy | перехресна ентропія | verified_external | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. | kpi-fedorin-pract-2022: Перехресна ентропія |
 | mutual information | взаємна інформація | proposed | mutual-information: A measure of statistical dependence between random variables. |  |
 | softmax | функція softmax | proposed | softmax: A function converting real-valued scores into a probability distribution. |  |
-| logistic regression | логістична регресія | proposed | logistic-regression: A probabilistic linear model commonly used for binary classification. |  |
+| logistic regression | логістична регресія | verified_external | logistic-regression: A probabilistic linear model commonly used for binary classification. | kpi-fedorin-pract-2022: Логістична регресія |
 | sigmoid | сигмоїда | proposed | sigmoid: A bounded nonlinear function often used to map real values to probabilities. |  |
 | cross-entropy loss | функція втрат на основі перехресної ентропії | proposed | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. |  |
 | accuracy | частка правильних відповідей | proposed | accuracy: The proportion of predictions that are correct. |  |
 | precision | точність позитивних передбачень | proposed | precision: The fraction of predicted positives that are true positives. |  |
 | recall | повнота | proposed | recall: The fraction of actual positives that are correctly identified. |  |
-| confusion matrix | матриця помилок | proposed | confusion-matrix: A table comparing predicted and actual class counts. |  |
-| neural network | нейронна мережа | proposed | neural-network: A model composed of interconnected parameterized transformations. |  |
+| confusion matrix | матриця помилок | verified_external | confusion-matrix: A table comparing predicted and actual class counts. | kpi-fedorin-pract-2022: Матриця помилок (confusion matrix) |
+| neural network | нейронна мережа | verified_external | neural-network: A model composed of interconnected parameterized transformations. | knu-lavreniuk-dl-2024: Штучні нейронні мережі |
 | neuron | нейрон | proposed | neuron: A computational unit that transforms inputs into an output. |  |
 | layer | шар | proposed | layer: A stage of a neural network that transforms its input. |  |
-| hidden layer | прихований шар | proposed | hidden-layer: A network layer between the input and output layers. |  |
-| activation function | функція активації | proposed | activation-function: A function applied to a unit's input to produce its activation. |  |
+| hidden layer | прихований шар | verified_external | hidden-layer: A network layer between the input and output layers. | knu-lavreniuk-dl-2024: Приховані шари |
+| activation function | функція активації | verified_external | activation-function: A function applied to a unit's input to produce its activation. | knu-lavreniuk-dl-2024: Функції активації |
 | nonlinearity | нелінійність | proposed | nonlinearity: A transformation that is not linear in its input. |  |
-| multilayer perceptron | багатошаровий перцептрон | proposed | multilayer-perceptron: A feedforward neural network with multiple layers of learned transformations. |  |
+| multilayer perceptron | багатошаровий перцептрон | verified_external | multilayer-perceptron: A feedforward neural network with multiple layers of learned transformations. | knu-lavreniuk-dl-2024: Багатошаровий перцептрон (MLP) |
 | rectified linear unit | випрямлена лінійна функція | proposed | rectified-linear-unit: An activation function that outputs the larger of zero and its input. |  |
-| overfitting | перенавчання | proposed | overfitting: Fitting training data so closely that performance on unseen data suffers. |  |
-| underfitting | недонавчання | proposed | underfitting: Failing to capture important structure even in the training data. |  |
+| overfitting | перенавчання | verified_external | overfitting: Fitting training data so closely that performance on unseen data suffers. | knu-lavreniuk-dl-2024: Перенавчання та регуляризація |
+| underfitting | недонавчання | verified_external | underfitting: Failing to capture important structure even in the training data. | knu-lavreniuk-dl-2024: Недонавчання |
 | generalization | узагальнення | proposed | generalization: The ability of a learned model to perform well on unseen examples. |  |
-| regularization | регуляризація | proposed | regularization: A method that constrains or modifies learning to improve generalization. |  |
+| regularization | регуляризація | verified_external | regularization: A method that constrains or modifies learning to improve generalization. | knu-lavreniuk-dl-2024: Методи регуляризації |
 | weight decay | згасання ваг | proposed | weight-decay: A regularization method that shrinks model weights during training. |  |
 | dropout | випадкове вимкнення нейронів | proposed | dropout: A training method that randomly masks activations to regularize a network. |  |
 | early stopping | рання зупинка | proposed | early-stopping: Stopping training based on validation performance before fitting continues too far. |  |
-| hyperparameter | гіперпараметр | proposed | hyperparameter: A setting chosen outside the ordinary parameter-learning process. |  |
+| hyperparameter | гіперпараметр | verified_external | hyperparameter: A setting chosen outside the ordinary parameter-learning process. | knu-yermolenko-ai-2024: Налаштування гіперпараметрів |
 | model selection | вибір моделі | proposed | model-selection: The process of choosing a model or configuration using available evidence. |  |
 | cross-validation | перехресна перевірка | proposed | cross-validation: A method for evaluating configurations across different train-validation splits. |  |
 | initialization | ініціалізація | proposed | initialization: The choice of initial parameter values before training. |  |
 | vanishing gradient | згасання градієнта | proposed | vanishing-gradient: A gradient that becomes very small as it propagates through a network. |  |
 | exploding gradient | вибух градієнта | proposed | exploding-gradient: A gradient that grows excessively large during propagation. |  |
 | gradient clipping | обмеження градієнта | proposed | gradient-clipping: Limiting gradient magnitude to stabilize optimization. |  |
-| batch normalization | пакетна нормалізація | proposed | batch-normalization: A normalization method using statistics of activations in a batch. |  |
-| layer normalization | пошарова нормалізація | proposed | layer-normalization: A normalization method using activation statistics within an example. |  |
-| convolution | згортка | proposed | convolution: An operation that combines local input values with shared kernel weights. |  |
-| convolutional neural network | згорткова нейронна мережа | proposed | convolutional-neural-network: A neural network using convolutional layers to process structured data. |  |
+| batch normalization | пакетна нормалізація | verified_external | batch-normalization: A normalization method using statistics of activations in a batch. | knu-yermolenko-ai-2024: Пакетна нормалізація (Batch Normalization) |
+| layer normalization | пошарова нормалізація | verified_external | layer-normalization: A normalization method using activation statistics within an example. | knu-yermolenko-ai-2024: Пошарова нормалізація (Layer Normalization) |
+| convolution | згортка | verified_external | convolution: An operation that combines local input values with shared kernel weights. | kpi-fedorin-ci-2022: Згорткові нейронні мережі, операція згортки |
+| convolutional neural network | згорткова нейронна мережа | verified_external | convolutional-neural-network: A neural network using convolutional layers to process structured data. | knu-lavreniuk-dl-2024: Згорткові нейронні мережі (CNN) |
 | kernel | ядро згортки | proposed | kernel: A set of weights applied locally in a convolution. |  |
 | filter | фільтр | proposed | filter: A learned set of local weights used to extract a pattern. |  |
 | channel | канал | proposed | channel: A feature dimension in a structured representation such as an image. |  |
 | stride | крок згортки | proposed | stride: The spacing between successive positions of an operation on an input. |  |
 | padding | доповнення | proposed | padding: Extra values added around an input to control an operation's boundary or output size. |  |
 | pooling | агрегування | proposed | pooling: An operation that aggregates values over local regions. |  |
-| max pooling | агрегування за максимумом | proposed | max-pooling: Pooling that selects the maximum value in each region. |  |
-| average pooling | агрегування за середнім | proposed | average-pooling: Pooling that averages values in each region. |  |
+| max pooling | агрегування за максимумом | verified_external | max-pooling: Pooling that selects the maximum value in each region. | kpi-fedorin-ci-2022: Агрегування за максимумом |
+| average pooling | агрегування за середнім | verified_external | average-pooling: Pooling that averages values in each region. | kpi-fedorin-ci-2022: Агрегування за середнім |
 | receptive field | рецептивне поле | proposed | receptive-field: The region of an input that can influence a particular activation. |  |
 | translation equivariance | еквіваріантність щодо зсуву | proposed | translation-equivariance: The property that translating an input translates its representation correspondingly. |  |
 | residual connection | залишкове з’єднання | proposed | residual-connection: A connection that adds an earlier representation to a later transformation. |  |
@@ -145,7 +145,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | instance segmentation | сегментація окремих екземплярів | proposed | instance-segmentation: The task of identifying individual object instances at pixel level. |  |
 | image classification | класифікація зображень | proposed | image-classification: The task of assigning a class to an image. |  |
 | computer vision | комп’ютерний зір | proposed | computer-vision: The study of extracting information and making predictions from visual data. |  |
-| recurrent neural network | рекурентна нейронна мережа | proposed | recurrent-neural-network: A neural network that updates a hidden state as it processes a sequence. |  |
+| recurrent neural network | рекурентна нейронна мережа | verified_external | recurrent-neural-network: A neural network that updates a hidden state as it processes a sequence. | knu-lavreniuk-dl-2024: Рекурентні нейронні мережі (RNN) |
 | hidden state | прихований стан | proposed | hidden-state: An internal representation carried between steps of a sequential model. |  |
 | time step | часовий крок | proposed | time-step: A position in a sequential or temporal computation. |  |
 | sequence | послідовність | proposed | sequence: An ordered collection of elements. |  |
@@ -156,8 +156,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | embedding | векторне подання | proposed | embedding: A learned numerical representation of a discrete item or other object. |  |
 | word embedding | векторне подання слова | proposed | word-embedding: A numerical vector representing a word. |  |
 | sequence-to-sequence | перетворення послідовності на послідовність | proposed | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. |  |
-| encoder | кодувальник | proposed | encoder: A component that converts an input into an internal representation. |  |
-| decoder | декодувальник | proposed | decoder: A component that produces an output from an internal representation or context. |  |
+| encoder | кодувальник | verified_external | encoder: A component that converts an input into an internal representation. | kpi-fedorin-ci-2022: Архітектура кодувальник–декодувальник |
+| decoder | декодувальник | verified_external | decoder: A component that produces an output from an internal representation or context. | kpi-fedorin-ci-2022: Архітектура кодувальник–декодувальник |
 | teacher forcing | навчання з підстановкою еталонного токена | proposed | teacher-forcing: Training a sequence decoder using observed previous tokens as inputs. |  |
 | beam search | променевий пошук | proposed | beam-search: A decoding method that retains a limited number of candidate sequences at each step. |  |
 | perplexity | перплексія | proposed | perplexity: An exponentiated average negative log-likelihood used to evaluate language models. |  |
@@ -170,23 +170,23 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | key | ключ | proposed | key: A representation compared with a query to determine attention weights. |  |
 | value | значення | proposed | value: A representation combined according to attention weights. |  |
 | positional encoding | позиційне кодування | proposed | positional-encoding: Information added to representations to communicate sequence position. |  |
-| transformer | трансформер | proposed | transformer: A neural architecture built around attention and feedforward layers. |  |
+| transformer | трансформер | verified_external | transformer: A neural architecture built around attention and feedforward layers. | knu-lavreniuk-dl-2024: Архітектура трансформера |
 | masked language model | маскована мовна модель | proposed | masked-language-model: A language model trained to predict hidden tokens from context. |  |
-| BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
+| BERT | BERT | invariant | bert: A bidirectional transformer model pretrained using masked language modeling. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | generative model | генеративна модель | proposed | generative-model: A model that describes or generates samples from a data distribution. |  |
 | discriminative model | дискримінативна модель | proposed | discriminative-model: A model that predicts targets or distinguishes classes given inputs. |  |
 | generator | генератор | proposed | generator: A model component that produces synthetic samples. |  |
 | discriminator | дискримінатор | proposed | discriminator: A model component trained to distinguish classes of samples, often real and generated. |  |
-| autoencoder | автокодувальник | proposed | autoencoder: A model trained to reconstruct inputs through an encoded representation. |  |
+| autoencoder | автокодувальник | verified_external | autoencoder: A model trained to reconstruct inputs through an encoded representation. | knu-yermolenko-ai-2024: Автокодувальники |
 | latent variable | латентна змінна | proposed | latent-variable: An unobserved variable used to explain or generate observed data. |  |
 | latent space | латентний простір | proposed | latent-space: A space of unobserved representations used by a model. |  |
 | diffusion model | дифузійна модель | proposed | diffusion-model: A generative model that learns to reverse a gradual noising process. |  |
-| noise schedule | графік зміни рівня шуму | proposed | noise-schedule: A specification of how noise levels change across diffusion steps. |  |
+| noise schedule | графік зашумлення | proposed | noise-schedule: A specification of how noise levels change across diffusion steps. |  |
 | denoising | усунення шуму | proposed | denoising: Recovering a cleaner signal from a noisy observation. |  |
 | score function | градієнт логарифма густини | proposed | score-function: The gradient of the log probability density with respect to its input. |  |
 | Markov chain | ланцюг Маркова | proposed | markov-chain: A stochastic process whose next state depends on the present state. |  |
 | Markov decision process | марковський процес прийняття рішень | proposed | markov-decision-process: A framework for sequential decisions with states, actions, rewards, and transitions. |  |
-| reinforcement learning | навчання з підкріпленням | proposed | reinforcement-learning: Learning behavior through interaction with an environment and reward feedback. |  |
+| reinforcement learning | навчання з підкріпленням | verified_external | reinforcement-learning: Learning behavior through interaction with an environment and reward feedback. | kpi-fedorin-ci-2022: Навчання з підкріпленням |
 | agent | агент | proposed | agent: An entity that chooses actions in an environment. |  |
 | environment | середовище | proposed | environment: The external system with which an agent interacts. |  |
 | state | стан | proposed | state: A representation of the situation relevant to a sequential decision process. |  |
@@ -201,8 +201,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Q-learning | Q-навчання | proposed | q-learning: An off-policy temporal-difference method for learning action values. |  |
 | exploration | дослідження середовища | proposed | exploration: Trying actions to acquire information about their outcomes. |  |
 | policy gradient | градієнт стратегії | proposed | policy-gradient: A method that optimizes a parameterized policy using gradient estimates. |  |
-| convex function | опукла функція | proposed | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. |  |
-| convex optimization | опукла оптимізація | proposed | convex-optimization: Optimization of a convex objective over a convex feasible set. |  |
+| convex function | опукла функція | verified_external | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. | lnu-venherskyi-compgeom-2022: Опуклі функції |
+| convex optimization | опукла оптимізація | verified_external | convex-optimization: Optimization of a convex objective over a convex feasible set. | kpi-fedorin-ci-2022: Опукла оптимізація |
 | convexity | опуклість | proposed | convexity: A geometric property governing line segments in sets or functions. |  |
 | local minimum | локальний мінімум | proposed | local-minimum: A point whose objective value is no greater than values at nearby points. |  |
 | global minimum | глобальний мінімум | proposed | global-minimum: A point whose objective value is no greater than values at all feasible points. |  |
@@ -211,9 +211,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Jacobian | матриця Якобі | proposed | jacobian: The matrix of first partial derivatives of a vector-valued function. |  |
 | momentum | метод інерції | proposed | momentum: An optimization technique that accumulates past gradients in an update direction. |  |
 | learning rate schedule | графік зміни швидкості навчання | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
-| Adam | Adam | proposed | adam: An optimization algorithm using adaptive estimates of gradient moments. |  |
-| AdaGrad | AdaGrad | proposed | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. |  |
-| RMSProp | RMSProp | proposed | rmsprop: An adaptive gradient method using a moving average of squared gradients. |  |
+| Adam | Adam | invariant | adam: An optimization algorithm using adaptive estimates of gradient moments. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
+| AdaGrad | AdaGrad | invariant | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
+| RMSProp | RMSProp | invariant | rmsprop: An adaptive gradient method using a moving average of squared gradients. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | Lagrange multiplier | множник Лагранжа | proposed | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. |  |
 | constraint | обмеження | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
 | stationary point | стаціонарна точка | proposed | stationary-point: A point where the gradient of a differentiable objective is zero. |  |
@@ -228,12 +228,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | collaborative filtering | колаборативна фільтрація | proposed | collaborative-filtering: A recommendation approach using patterns of user-item interactions. |  |
 | matrix factorization | факторизація матриці | proposed | matrix-factorization: A representation of a matrix as a product of lower-dimensional matrices. |  |
 | implicit feedback | неявний зворотний зв’язок | proposed | implicit-feedback: Behavioral evidence of preference without an explicit rating. |  |
-| word2vec | word2vec | proposed | word2vec: A family of methods for learning word vectors from context. |  |
+| word2vec | word2vec | invariant | word2vec: A family of methods for learning word vectors from context. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | negative sampling | відбір негативних прикладів | proposed | negative-sampling: A training technique contrasting observed examples with sampled negative examples. |  |
 | sentiment analysis | аналіз тональності | proposed | sentiment-analysis: The task of identifying sentiment expressed in text. |  |
 | natural language inference | логічний висновок природною мовою | proposed | natural-language-inference: The task of determining a logical relationship between text statements. |  |
 | machine translation | машинний переклад | proposed | machine-translation: The automatic conversion of text from one language to another. |  |
-| BLEU | BLEU | proposed | bleu: A metric comparing generated translations with reference translations using n-gram overlap. |  |
+| BLEU | BLEU | invariant | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | state space | простір станів | proposed | state-space: The set or representation of possible states of a system. |  |
 | ordinary differential equation | звичайне диференціальне рівняння | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
 | stochastic differential equation | стохастичне диференціальне рівняння | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
@@ -244,18 +244,18 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | change of variables | заміна змінних | proposed | change-of-variables: A rule for transforming quantities such as integrals or densities under a mapping. |  |
 | Markov property | марковська властивість | proposed | markov-property: The property that the future is conditionally independent of the past given the present. |  |
 | stationary distribution | стаціонарний розподіл | proposed | stationary-distribution: A distribution that remains unchanged under a process's transition dynamics. |  |
-| principal component analysis | метод головних компонент | proposed | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. |  |
+| principal component analysis | метод головних компонент | verified_external | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. | knu-nakonechnyi-matrix-2022: Метод головних компонент (PCA) |
 | dimensionality reduction | зменшення розмірності | proposed | dimensionality-reduction: The transformation of data into a representation with fewer dimensions. |  |
 | principal component | головна компонента | proposed | principal-component: A direction capturing variance under the constraints of principal component analysis. |  |
 | convergence | збіжність | proposed | convergence: The approach of a sequence or process toward a limiting value or behavior. |  |
 | empirical risk minimization | мінімізація емпіричного ризику | proposed | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. |  |
 | statistical learning | статистичне навчання | proposed | statistical-learning: Learning models from data using statistical principles. |  |
 | Bayesian inference | баєсівське висновування | proposed | bayesian-inference: Inference that updates probability distributions using observations. |  |
-| confidence interval | довірчий інтервал | proposed | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. |  |
-| hypothesis testing | перевірка гіпотез | proposed | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. |  |
+| confidence interval | довірчий інтервал | verified_external | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. | kpi-pokrovskyi-probstat-2021: Довірчий інтервал |
+| hypothesis testing | перевірка гіпотез | verified_external | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. | kpi-pokrovskyi-probstat-2021: Перевірка статистичних гіпотез |
 | bootstrap | бутстреп | proposed | bootstrap: A resampling method that estimates variability by sampling from observed data. |  |
-| central limit theorem | центральна гранична теорема | proposed | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. |  |
-| law of large numbers | закон великих чисел | proposed | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. |  |
+| central limit theorem | центральна гранична теорема | verified_external | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. | kpi-pokrovskyi-probstat-2021: Центральна гранична теорема |
+| law of large numbers | закон великих чисел | verified_external | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. | kpi-pokrovskyi-probstat-2021: Закон великих чисел |
 | variance reduction | зменшення дисперсії | proposed | variance-reduction: Methods that reduce the variability of an estimator. |  |
 | causality | причинність | proposed | causality: The relationship in which changes to one variable bring about changes in another. |  |
 | distribution shift | зсув розподілу | proposed | distribution-shift: A change in the data distribution between settings such as training and deployment. |  |
@@ -272,16 +272,16 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | quantization | квантування | proposed | quantization: Representing numerical values using a reduced set of discrete values. |  |
 | knowledge distillation | дистиляція знань | proposed | knowledge-distillation: Training a student model using information supplied by a teacher model. |  |
 | probability mass function | функція ймовірностей | proposed | probability-mass-function: A function assigning probabilities to individual discrete outcomes. |  |
-| cumulative distribution function | функція розподілу | proposed | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. |  |
-| conditional distribution | умовний розподіл | proposed | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. |  |
-| log-likelihood | логарифм правдоподібності | proposed | log-likelihood: The logarithm of a likelihood function. |  |
+| cumulative distribution function | функція розподілу | verified_external | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. | kpi-pokrovskyi-probstat-2021: Інтегральна функція розподілу |
+| conditional distribution | умовний розподіл | verified_external | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. | kpi-pokrovskyi-probstat-2021: Умовний розподіл |
+| log-likelihood | логарифм правдоподібності | verified_external | log-likelihood: The logarithm of a likelihood function. | kpi-pokrovskyi-probstat-2021: Логарифмічна функція правдоподібності |
 | negative log-likelihood | від’ємний логарифм правдоподібності | proposed | negative-log-likelihood: The negative logarithm of the likelihood of observed data. |  |
 | maximum a posteriori | максимум апостеріорної ймовірності | proposed | maximum-a-posteriori: A principle for selecting a parameter value that maximizes its posterior probability or density. |  |
 | conjugate prior | спряжений апріорний розподіл | proposed | conjugate-prior: A prior whose posterior belongs to the same distribution family under a specified likelihood. |  |
-| Beta distribution | бета-розподіл | proposed | beta-distribution: A continuous distribution on the unit interval often used for probabilities. |  |
+| Beta distribution | бета-розподіл | verified_external | beta-distribution: A continuous distribution on the unit interval often used for probabilities. | kpi-pokrovskyi-probstat-2021: Бета-розподіл |
 | categorical distribution | категоріальний розподіл | proposed | categorical-distribution: A distribution over a finite set of categories. |  |
-| exponential distribution | експоненційний розподіл | proposed | exponential-distribution: A continuous distribution often used to model waiting times. |  |
-| uniform distribution | рівномірний розподіл | proposed | uniform-distribution: A distribution assigning equal density or probability across its support. |  |
+| exponential distribution | експоненційний розподіл | verified_external | exponential-distribution: A continuous distribution often used to model waiting times. | kpi-pokrovskyi-probstat-2021: Показниковий (експоненційний) розподіл |
+| uniform distribution | рівномірний розподіл | verified_external | uniform-distribution: A distribution assigning equal density or probability across its support. | kpi-pokrovskyi-probstat-2021: Рівномірний розподіл |
 | random seed | початкове значення генератора | proposed | random-seed: An initial value controlling a pseudorandom number generator. |  |
 | independent and identically distributed | незалежні й однаково розподілені | proposed | independent-and-identically-distributed: Describing random variables that are independent and share the same distribution. |  |
 | sufficient statistic | достатня статистика | proposed | sufficient-statistic: A statistic retaining all information in data relevant to a specified parameter. |  |
@@ -295,7 +295,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sampling distribution | вибірковий розподіл статистики | proposed | sampling-distribution: The probability distribution of a statistic across repeated samples. |  |
 | statistical significance | статистична значущість | proposed | statistical-significance: A characterization of evidence against a statistical null hypothesis under a specified test. |  |
 | p-value | p-значення | proposed | p-value: The probability under a null model of a result at least as extreme as the observed result according to a test statistic. |  |
-| null hypothesis | нульова гіпотеза | proposed | null-hypothesis: The reference hypothesis assessed by a statistical test. |  |
+| null hypothesis | нульова гіпотеза | verified_external | null-hypothesis: The reference hypothesis assessed by a statistical test. | kpi-pokrovskyi-probstat-2021: Нульова гіпотеза |
 | credible interval | баєсівський імовірнісний інтервал | proposed | credible-interval: An interval containing a specified posterior probability of an unknown quantity. |  |
 | posterior predictive | апостеріорне прогнозування | proposed | posterior-predictive: A prediction obtained by averaging over posterior uncertainty. |  |
 | probabilistic model | імовірнісна модель | proposed | probabilistic-model: A model that represents uncertainty using probability distributions. |  |
@@ -303,14 +303,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | mixture model | модель суміші розподілів | proposed | mixture-model: A probability model combining multiple component distributions. |  |
 | mixture of Gaussians | суміш гауссівських розподілів | proposed | mixture-of-gaussians: A probability distribution formed as a weighted combination of Gaussian components. |  |
 | variational inference | варіаційне висновування | proposed | variational-inference: Approximate inference that optimizes a tractable distribution to approximate a posterior. |  |
-| evidence lower bound | нижня межа логарифма маргінальної правдоподібності | proposed | evidence-lower-bound: A variational objective that lower-bounds the log evidence of observed data. |  |
+| evidence lower bound | варіаційна нижня межа | proposed | evidence-lower-bound: A variational objective that lower-bounds the log evidence of observed data. |  |
 | log probability | логарифм імовірності | proposed | log-probability: The logarithm of a probability or probability density. |  |
 | log-sum-exp | логарифм суми експонент | proposed | log-sum-exp: A numerically stable expression for the logarithm of a sum of exponentials. |  |
 | numerical stability | чисельна стійкість | proposed | numerical-stability: The ability of a computation to avoid excessive error from finite-precision arithmetic. |  |
 | floating point | рухома кома | proposed | floating-point: A finite-precision numerical representation using a significand and exponent. |  |
 | underflow | вихід за нижню межу діапазону | proposed | underflow: A numerical condition in which a magnitude is too small to represent accurately. |  |
 | overflow | переповнення | proposed | overflow: A numerical condition in which a magnitude exceeds the representable range. |  |
-| condition number | число обумовленості | proposed | condition-number: A measure of how sensitive a mathematical problem is to perturbations. |  |
+| condition number | число обумовленості | verified_external | condition-number: A measure of how sensitive a mathematical problem is to perturbations. | knu-nakonechnyi-matrix-2022: Число обумовленості матриці |
 | convergence rate | швидкість збіжності | proposed | convergence-rate: The speed at which an iterative procedure approaches a limit or solution. |  |
 | line search | пошук уздовж прямої | proposed | line-search: A method that chooses a step size along a search direction. |  |
 | Newton's method | метод Ньютона | proposed | newton-s-method: An iterative method using derivatives or curvature to find a root or optimum. |  |
@@ -319,14 +319,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | proximal operator | проксимальний оператор | proposed | proximal-operator: An optimization operator balancing a function value with distance from an input point. |  |
 | Lipschitz continuity | неперервність за Ліпшицем | proposed | lipschitz-continuity: A bound on how rapidly a function can change relative to its input. |  |
 | strong convexity | сильна опуклість | proposed | strong-convexity: A strengthened form of convexity with a positive quadratic lower bound. |  |
-| convex set | опукла множина | proposed | convex-set: A set containing every line segment between any two of its points. |  |
+| convex set | опукла множина | verified_external | convex-set: A set containing every line segment between any two of its points. | lnu-venherskyi-compgeom-2022: Опуклі множини |
 | feasible region | допустима область | proposed | feasible-region: The set of points satisfying an optimization problem's constraints. |  |
 | duality | двоїстість | proposed | duality: A relationship between an optimization problem and an associated dual problem. |  |
 | Lagrangian | функція Лагранжа | proposed | lagrangian: A function combining an objective with weighted constraint terms. |  |
 | coordinate descent | покоординатний спуск | proposed | coordinate-descent: An optimization method that updates one coordinate or a subset at a time. |  |
 | learning rate decay | зниження швидкості навчання | proposed | learning-rate-decay: A reduction in learning rate over the course of training. |  |
 | warmup | початкове нарощування швидкості навчання | proposed | warmup: A training phase in which a setting such as learning rate is gradually increased. |  |
-| weight initialization | ініціалізація ваг | proposed | weight-initialization: The choice of starting values for model weights. |  |
+| weight initialization | ініціалізація ваг | verified_external | weight-initialization: The choice of starting values for model weights. | kpi-fedorin-ci-2022: Ініціалізація ваг нейронної мережі |
 | Xavier initialization | ініціалізація Ксав’є | proposed | xavier-initialization: An initialization method that scales weights to control activation variance across layers. |  |
 | weight sharing | спільне використання ваг | proposed | weight-sharing: Using the same parameters in multiple parts of a model. |  |
 | parameter count | кількість параметрів | proposed | parameter-count: The number of parameters in a model. |  |
@@ -340,14 +340,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | feature extraction | виділення ознак | proposed | feature-extraction: The process of deriving informative representations from raw inputs. |  |
 | representation learning | навчання подань | proposed | representation-learning: Learning useful features or representations from data. |  |
 | self-supervised learning | самокероване навчання | proposed | self-supervised-learning: Learning from supervisory signals constructed from the data itself. |  |
-| supervised learning | навчання з учителем | proposed | supervised-learning: Learning a mapping from inputs to observed targets. |  |
-| unsupervised learning | навчання без учителя | proposed | unsupervised-learning: Learning structure from data without task labels. |  |
+| supervised learning | навчання з учителем | verified_external | supervised-learning: Learning a mapping from inputs to observed targets. | kpi-fedorin-ci-2022: Навчання з учителем |
+| unsupervised learning | навчання без учителя | verified_external | unsupervised-learning: Learning structure from data without task labels. | kpi-fedorin-ci-2022: Навчання без учителя |
 | in-context learning | навчання в контексті | proposed | in-context-learning: Conditioning a model on examples or instructions supplied in its input context. |  |
 | prompt | запит до моделі | proposed | prompt: An input that guides a model's response or behavior. |  |
 | context window | контекстне вікно | proposed | context-window: The amount of context a model can process in a single input. |  |
 | next-token prediction | передбачення наступного токена | proposed | next-token-prediction: Predicting the next token given preceding context. |  |
 | autoregressive model | авторегресійна модель | proposed | autoregressive-model: A model that factors a sequence distribution into conditional predictions of successive elements. |  |
-| autoregressive generation | авторегресійна генерація | proposed | autoregressive-generation: Producing a sequence one element at a time conditioned on earlier elements. |  |
+| autoregressive generation | авторегресійне генерування | proposed | autoregressive-generation: Producing a sequence one element at a time conditioned on earlier elements. |  |
 | causal attention | каузальна увага | proposed | causal-attention: Attention restricted so positions cannot access future positions. |  |
 | cross-attention | перехресна увага | proposed | cross-attention: Attention in which queries and key-value representations come from different sources. |  |
 | scaled dot-product attention | масштабована увага на основі скалярного добутку | proposed | scaled-dot-product-attention: Attention using query-key dot products scaled before normalization. |  |
@@ -358,7 +358,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | residual block | залишковий блок | proposed | residual-block: A network block combining a transformation with a shortcut connection. |  |
 | normalization layer | шар нормалізації | proposed | normalization-layer: A layer that rescales or centers activations according to specified statistics. |  |
 | root mean square | середнє квадратичне | proposed | root-mean-square: The square root of the mean of squared values. |  |
-| encoder-decoder | кодувальник-декодувальник | proposed | encoder-decoder: An architecture that encodes an input and decodes a corresponding output. |  |
+| encoder-decoder | кодувальник-декодувальник | verified_external | encoder-decoder: An architecture that encodes an input and decodes a corresponding output. | kpi-fedorin-ci-2022: Архітектура кодувальник–декодувальник |
 | sequence length | довжина послідовності | proposed | sequence-length: The number of elements in a sequence. |  |
 | attention score | оцінка уваги | proposed | attention-score: A numerical measure of compatibility between a query and a key. |  |
 | attention pooling | агрегування за допомогою уваги | proposed | attention-pooling: Combining values using weights determined by an attention mechanism. |  |
@@ -374,7 +374,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | cosine similarity | косинусна подібність | proposed | cosine-similarity: A similarity measure based on the angle between vectors. |  |
 | nearest neighbor | найближчий сусід | proposed | nearest-neighbor: An item closest to a query according to a chosen distance or similarity measure. |  |
 | word analogy | аналогія між словами | proposed | word-analogy: A relationship between words expressed by corresponding semantic or vector differences. |  |
-| skip-gram | skip-gram | proposed | skip-gram: A word embedding model and objective that predict context words from a center word. |  |
+| skip-gram | skip-gram | invariant | skip-gram: A word embedding model and objective that predict context words from a center word. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | continuous bag of words | неперервний мішок слів | proposed | continuous-bag-of-words: A word embedding method that predicts a center word from its context. |  |
 | masked language modeling | масковане мовне моделювання | proposed | masked-language-modeling: A training task that predicts tokens hidden in an input sequence. |  |
 | next sentence prediction | передбачення наступного речення | proposed | next-sentence-prediction: A pretraining task that assesses the relationship between pairs of text segments. |  |
@@ -382,7 +382,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | text classification | класифікація текстів | proposed | text-classification: The task of assigning categories to text. |  |
 | named entity recognition | розпізнавання іменованих сутностей | proposed | named-entity-recognition: The task of identifying and categorizing named entities in text. |  |
 | semantic similarity | семантична подібність | proposed | semantic-similarity: The degree to which expressions have similar meanings. |  |
-| convolutional layer | згортковий шар | proposed | convolutional-layer: A layer that applies learned convolutional filters to its input. |  |
+| convolutional layer | згортковий шар | verified_external | convolutional-layer: A layer that applies learned convolutional filters to its input. | knu-lavreniuk-dl-2024: Згортковий шар |
 | feature map | карта ознак | proposed | feature-map: An array of activations representing features across positions. |  |
 | pooling layer | шар агрегування | proposed | pooling-layer: A layer that aggregates local groups of activations. |  |
 | strided convolution | згортка з кроком | proposed | strided-convolution: A convolution evaluated at positions separated by a stride greater than one. |  |
@@ -397,7 +397,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | region proposal | кандидатна область | proposed | region-proposal: A candidate image region that may contain an object. |  |
 | anchor box | якірна рамка | proposed | anchor-box: A reference bounding box used to formulate object localization predictions. |  |
 | non-maximum suppression | пригнічення немаксимумів | proposed | non-maximum-suppression: A procedure that removes overlapping lower-scoring detection candidates. |  |
-| data augmentation | аугментація даних | proposed | data-augmentation: Creating varied training examples by transforming existing data. |  |
+| data augmentation | аугментація даних | verified_external | data-augmentation: Creating varied training examples by transforming existing data. | knu-lavreniuk-dl-2024: Аугментація даних |
 | random crop | випадкове кадрування | proposed | random-crop: A data augmentation that selects a random subregion of an input. |  |
 | super-resolution | надроздільність | proposed | super-resolution: The task of producing a higher-resolution image from a lower-resolution input. |  |
 | image generation | генерування зображень | proposed | image-generation: The production of images by an algorithm or model, potentially conditioned on inputs. |  |
@@ -461,7 +461,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | exploration rate | імовірність дослідження | proposed | exploration-rate: A parameter controlling how often an agent explores actions. |  |
 | state-action pair | пара стан–дія | proposed | state-action-pair: A combination of a state and an action available in that state. |  |
 | partially observable | частково спостережуваний | proposed | partially-observable: Describing a process in which the agent cannot directly observe the complete state. |  |
-| Markov chain Monte Carlo | метод Монте-Карло з ланцюгами Маркова | proposed | markov-chain-monte-carlo: A family of sampling methods that construct a Markov chain with a desired stationary distribution. |  |
+| Markov chain Monte Carlo | методи Монте-Карло з ланцюгами Маркова | proposed | markov-chain-monte-carlo: A family of sampling methods that construct a Markov chain with a desired stationary distribution. |  |
 | noise ball | шумовий окіл | proposed | noise-ball: A neighborhood around a solution within which stochastic updates continue to fluctuate. |  |
 | implicit bias | неявне упередження | proposed | implicit-bias: A preference for certain solutions induced by the learning procedure itself. |  |
 | preconditioner | передобумовлювач | proposed | preconditioner: A transformation used to improve the conditioning of an optimization problem. |  |
@@ -470,10 +470,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | soft maximum | м’який максимум | proposed | soft-maximum: A smooth approximation to the maximum of a collection of values. |  |
 | proximal gradient | проксимальний градієнт | proposed | proximal-gradient: An optimization method combining a gradient step with a proximal operation. |  |
 | cosine decay | косинусне спадання | proposed | cosine-decay: A schedule that reduces a quantity according to a cosine-shaped curve. |  |
-| AdamW | AdamW | proposed | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. |  |
+| AdamW | AdamW | invariant | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | natural gradient | природний градієнт | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
-| Shampoo | Shampoo | proposed | shampoo: An optimizer that uses structured second-moment information to precondition updates. |  |
-| Muon | Muon | proposed | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. |  |
+| Shampoo | Shampoo | invariant | shampoo: An optimizer that uses structured second-moment information to precondition updates. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
+| Muon | Muon | invariant | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | heavy-ball momentum | інерція методу важкої кульки | proposed | heavy-ball-momentum: An optimization update that combines the current gradient with a fraction of the previous update. |  |
 | trust-region method | метод довірчої області | proposed | trust-region-method: An optimization method that restricts each update to a region where a local approximation is trusted. |  |
 | soft-thresholding | м’яке порогування | proposed | soft-thresholding: An operation that shrinks values toward zero and sets sufficiently small values to zero. |  |
@@ -492,10 +492,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | power iteration | степенева ітерація | proposed | power-iteration: An iterative algorithm for estimating a dominant eigenvector or singular direction. |  |
 | projection | проєкція | proposed | projection: A mapping that sends a point onto a specified subspace or set. |  |
 | span | лінійна оболонка | proposed | span: The set of all linear combinations of a collection of vectors. |  |
-| linear independence | лінійна незалежність | proposed | linear-independence: The property that no vector in a collection is a linear combination of the others. |  |
-| covariance matrix | коваріаційна матриця | proposed | covariance-matrix: A matrix containing covariances between pairs of random variables. |  |
+| linear independence | лінійна незалежність | verified_external | linear-independence: The property that no vector in a collection is a linear combination of the others. | lnu-venherskyi-compgeom-2022: Лінійна незалежність векторів |
+| covariance matrix | коваріаційна матриця | verified_external | covariance-matrix: A matrix containing covariances between pairs of random variables. | kpi-pokrovskyi-probstat-2021: Коваріаційна матриця |
 | normal equations | нормальні рівняння | proposed | normal-equations: Equations whose solution gives the least-squares fit under suitable conditions. |  |
-| one-hot encoding | кодування одиничним вектором стандартного базису | proposed | one-hot-encoding: A representation of a category as a vector with one active component. |  |
+| one-hot encoding | кодування одиничними векторами стандартного базису | proposed | one-hot-encoding: A representation of a category as a vector with one active component. |  |
 | concatenation | конкатенація | proposed | concatenation: The operation of joining arrays or sequences along an axis. |  |
 | broadcasting | автоматичне узгодження форм | proposed | broadcasting: Applying array operations across compatible shapes by implicitly expanding dimensions. |  |
 | shape | форма тензора | proposed | shape: The sizes of the axes of an array or tensor. |  |
@@ -508,7 +508,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Taylor expansion | розклад Тейлора | proposed | taylor-expansion: A local approximation to a function expressed in powers of displacement from a point. |  |
 | conditional entropy | умовна ентропія | proposed | conditional-entropy: The uncertainty remaining in one random variable after another is known. |  |
 | surprisal | власна інформація події | proposed | surprisal: The negative logarithm of the probability assigned to an outcome. |  |
-| effective sample size | ефективний розмір вибірки | proposed | effective-sample-size: A measure of the amount of information in a weighted or dependent sample relative to independent samples. |  |
+| effective sample size | ефективний обсяг вибірки | proposed | effective-sample-size: A measure of the amount of information in a weighted or dependent sample relative to independent samples. |  |
 | union bound | верхня межа ймовірності об’єднання | proposed | union-bound: An upper bound on the probability of a union of events by the sum of their probabilities. |  |
 | gamma function | гамма-функція | proposed | gamma-function: A function extending the factorial to a broader domain. |  |
 | maximum entropy | максимальна ентропія | proposed | maximum-entropy: A principle choosing the highest-entropy distribution subject to specified constraints. |  |
@@ -541,7 +541,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | roofline | модель Roofline | proposed | roofline: A performance model relating achievable computation rate to arithmetic intensity and hardware limits. |  |
 | arithmetic intensity | арифметична інтенсивність | proposed | arithmetic-intensity: The ratio of computational operations to data transferred from memory. |  |
 | mixed precision | змішана точність | proposed | mixed-precision: Using more than one numerical precision within a computation. |  |
-| eager execution | негайне виконання | proposed | eager-execution: Execution of operations as they are invoked rather than as a previously compiled graph. |  |
+| eager execution | режим негайного виконання | proposed | eager-execution: Execution of operations as they are invoked rather than as a previously compiled graph. |  |
 | activation checkpointing | збереження контрольних точок активацій | proposed | activation-checkpointing: Saving selected activations and recomputing others during the backward pass to reduce memory use. |  |
 | data loader | завантажувач даних | proposed | data-loader: A component that prepares and supplies batches of data to a training process. |  |
 | input pipeline | конвеєр вхідних даних | proposed | input-pipeline: The sequence of operations that reads and prepares data for computation. |  |
@@ -551,7 +551,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | exponential moving average | експоненційне ковзне середнє | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
 | inverted dropout | інвертоване випадкове вимкнення нейронів | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
 | He initialization | ініціалізація Хе | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
-| GELU | GELU | proposed | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. |  |
+| GELU | GELU | invariant | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | generalization gap | розрив узагальнення | proposed | generalization-gap: The difference between a model's training performance and its performance on unseen data. |  |
 | hypothesis class | клас гіпотез | proposed | hypothesis-class: The set of candidate functions or models considered by a learning method. |  |
 | uniform convergence | рівномірна збіжність | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
@@ -562,7 +562,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | margin | відступ класифікації | proposed | margin: A measure of separation between a prediction and a decision boundary or competing class. |  |
 | calibration | калібрування | proposed | calibration: Agreement between predicted probabilities and observed frequencies. |  |
 | softplus | функція softplus | proposed | softplus: A smooth function commonly used as an approximation to the rectified linear unit. |  |
-| selective state space model | селективна модель у просторі станів | proposed | selective-state-space-model: A state space model whose parameters depend on the current input. |  |
+| selective state space model | селективна модель простору станів | proposed | selective-state-space-model: A state space model whose parameters depend on the current input. |  |
 | linear recurrence | лінійне рекурентне співвідношення | proposed | linear-recurrence: A recurrence whose new state is a linear function of the previous state and input. |  |
 | input-dependent | залежний від входу | proposed | input-dependent: Describing a quantity whose value changes with the input. |  |
 | selective scan | селективне сканування | proposed | selective-scan: An algorithm computing an input-dependent recurrence efficiently across a sequence. |  |
@@ -631,40 +631,40 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | random vector | випадковий вектор | proposed | random-vector: A vector whose components are random variables. |  |
 | multivariate Gaussian | багатовимірний нормальний розподіл | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
 | positive semidefinite | додатно напіввизначений | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
-| positive definite matrix | додатно визначена матриця | proposed | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. |  |
-| symmetric matrix | симетрична матриця | proposed | symmetric-matrix: A matrix equal to its transpose. |  |
-| diagonal matrix | діагональна матриця | proposed | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. |  |
-| orthogonal matrix | ортогональна матриця | proposed | orthogonal-matrix: A square matrix whose columns form an orthonormal set. |  |
+| positive definite matrix | додатно визначена матриця | verified_external | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. | knu-nakonechnyi-matrix-2022: Додатно визначені матриці |
+| symmetric matrix | симетрична матриця | verified_external | symmetric-matrix: A matrix equal to its transpose. | knu-nakonechnyi-matrix-2022: Симетричні матриці |
+| diagonal matrix | діагональна матриця | verified_external | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. | knu-nakonechnyi-matrix-2022: Діагональні матриці |
+| orthogonal matrix | ортогональна матриця | verified_external | orthogonal-matrix: A square matrix whose columns form an orthonormal set. | knu-nakonechnyi-matrix-2022: Ортогональні матриці |
 | unit vector | одиничний вектор | proposed | unit-vector: A vector whose norm equals one. |  |
-| vector space | векторний простір | proposed | vector-space: A set of vectors closed under addition and scalar multiplication. |  |
-| subspace | підпростір | proposed | subspace: A subset that is itself a vector space under the inherited operations. |  |
+| vector space | векторний простір | verified_external | vector-space: A set of vectors closed under addition and scalar multiplication. | lnu-venherskyi-compgeom-2022: Векторні простори |
+| subspace | підпростір | verified_external | subspace: A subset that is itself a vector space under the inherited operations. | lnu-venherskyi-compgeom-2022: Лінійний підпростір |
 | inner product | внутрішній добуток | proposed | inner-product: An operation generalizing the dot product and inducing notions of length and angle. |  |
 | outer product | зовнішній добуток | proposed | outer-product: A matrix formed by multiplying each component of one vector by each component of another. |  |
-| quadratic form | квадратична форма | proposed | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. |  |
+| quadratic form | квадратична форма | verified_external | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. | knu-nakonechnyi-matrix-2022: Квадратичні форми |
 | quadratic function | квадратична функція | proposed | quadratic-function: A function containing terms of degree at most two. |  |
 | linear system | система лінійних рівнянь | proposed | linear-system: A collection of linear equations to be satisfied simultaneously. |  |
-| least squares | метод найменших квадратів | proposed | least-squares: A method for fitting a model by minimizing a sum of squared residuals. |  |
+| least squares | метод найменших квадратів | verified_external | least-squares: A method for fitting a model by minimizing a sum of squared residuals. | knu-nakonechnyi-matrix-2022: Метод найменших квадратів |
 | residual | залишок | proposed | residual: The difference between an observed value and its fitted or predicted value. |  |
 | ill-conditioned | погано обумовлений | proposed | ill-conditioned: Describing a problem whose solution is highly sensitive to small perturbations. |  |
-| singular matrix | вироджена матриця | proposed | singular-matrix: A square matrix that does not have an inverse. |  |
-| invertible matrix | оборотна матриця | proposed | invertible-matrix: A square matrix with an inverse. |  |
-| pseudoinverse | псевдообернена матриця | proposed | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. |  |
-| orthonormal basis | ортонормований базис | proposed | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. |  |
+| singular matrix | вироджена матриця | verified_external | singular-matrix: A square matrix that does not have an inverse. | knu-nakonechnyi-matrix-2022: Вироджені матриці |
+| invertible matrix | оборотна матриця | verified_external | invertible-matrix: A square matrix with an inverse. | knu-nakonechnyi-matrix-2022: Оборотні (невироджені) матриці |
+| pseudoinverse | псевдообернена матриця | verified_external | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. | knu-nakonechnyi-matrix-2022: Псевдообернена матриця Мура — Пенроуза |
+| orthonormal basis | ортонормований базис | verified_external | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. | lnu-venherskyi-compgeom-2022: Ортонормований базис |
 | basis vector | базисний вектор | proposed | basis-vector: A vector belonging to a basis of a vector space. |  |
 | eigendecomposition | розклад за власними значеннями | proposed | eigendecomposition: A matrix factorization using its eigenvalues and eigenvectors when the required conditions hold. |  |
-| singular value | сингулярне значення | proposed | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. |  |
+| singular value | сингулярне значення | verified_external | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. | knu-nakonechnyi-matrix-2022: Сингулярні значення |
 | left singular vector | лівий сингулярний вектор | proposed | left-singular-vector: A vector in the output-space orthonormal basis of a singular value decomposition. |  |
 | right singular vector | правий сингулярний вектор | proposed | right-singular-vector: A vector in the input-space orthonormal basis of a singular value decomposition. |  |
 | low-rank approximation | наближення малого рангу | proposed | low-rank-approximation: An approximation to a matrix using a matrix with smaller rank. |  |
-| orthogonal projection | ортогональна проєкція | proposed | orthogonal-projection: Projection onto a subspace along directions perpendicular to it. |  |
-| Euclidean norm | евклідова норма | proposed | euclidean-norm: The square root of the sum of squared vector components. |  |
-| Frobenius norm | норма Фробеніуса | proposed | frobenius-norm: The square root of the sum of squares of all matrix entries. |  |
+| orthogonal projection | ортогональна проєкція | verified_external | orthogonal-projection: Projection onto a subspace along directions perpendicular to it. | lnu-venherskyi-compgeom-2022: Ортогональна проєкція |
+| Euclidean norm | евклідова норма | verified_external | euclidean-norm: The square root of the sum of squared vector components. | knu-nakonechnyi-matrix-2022: Евклідова норма |
+| Frobenius norm | норма Фробеніуса | verified_external | frobenius-norm: The square root of the sum of squares of all matrix entries. | knu-nakonechnyi-matrix-2022: Норма Фробеніуса |
 | operator norm | операторна норма | proposed | operator-norm: The maximum factor by which a linear operator can stretch vectors under chosen norms. |  |
 | triangle inequality | нерівність трикутника | proposed | triangle-inequality: An inequality stating that the size of a sum is at most the sum of the sizes of its parts. |  |
 | Kronecker product | добуток Кронекера | proposed | kronecker-product: A matrix product forming blocks by multiplying one matrix's entries by another matrix. |  |
 | Hadamard product | добуток Адамара | proposed | hadamard-product: The elementwise product of two arrays of the same shape. |  |
 | bilinear form | білінійна форма | proposed | bilinear-form: A scalar-valued function that is linear in each of two arguments separately. |  |
-| affine transformation | афінне перетворення | proposed | affine-transformation: A linear transformation followed by a translation. |  |
+| affine transformation | афінне перетворення | verified_external | affine-transformation: A linear transformation followed by a translation. | lnu-venherskyi-compgeom-2022: Афінні перетворення |
 | Hessian-vector product | добуток матриці Гессе на вектор | proposed | hessian-vector-product: The product of a Hessian matrix with a vector, often computed without forming the full matrix. |  |
 | directional derivative | похідна за напрямом | proposed | directional-derivative: The rate of change of a function in a specified direction. |  |
 | total derivative | повна похідна | proposed | total-derivative: The derivative accounting for dependence through all relevant variables. |  |
@@ -685,7 +685,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | first-order condition | умова першого порядку | proposed | first-order-condition: A condition on first derivatives used to characterize candidate optima. |  |
 | second-order condition | умова другого порядку | proposed | second-order-condition: A condition involving second derivatives used to characterize candidate optima. |  |
 | feasible point | допустима точка | proposed | feasible-point: A point satisfying all constraints of an optimization problem. |  |
-| probability simplex | імовірнісний симплекс | proposed | probability-simplex: The set of nonnegative vectors whose components sum to one. |  |
+| probability simplex | симплекс імовірностей | proposed | probability-simplex: The set of nonnegative vectors whose components sum to one. |  |
 | stochastic process | стохастичний процес | proposed | stochastic-process: A collection of random variables indexed by time or another parameter. |  |
 | conditional independence | умовна незалежність | proposed | conditional-independence: Independence of variables after conditioning on another variable or set of variables. |  |
 | posterior mean | апостеріорне середнє | proposed | posterior-mean: The expectation of an unknown quantity under its posterior distribution. |  |
@@ -693,17 +693,17 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | independent samples | незалежні спостереження | proposed | independent-samples: Samples whose values do not provide information about each other under the model. |  |
 | identically distributed | однаково розподілені | proposed | identically-distributed: Having the same probability distribution. |  |
 | random sample | випадкова вибірка | proposed | random-sample: A collection of observations drawn according to a sampling procedure. |  |
-| sample mean | вибіркове середнє | proposed | sample-mean: The arithmetic average of observed sample values. |  |
-| sample variance | вибіркова дисперсія | proposed | sample-variance: A statistic measuring dispersion of observed values around their sample mean. |  |
+| sample mean | вибіркове середнє | verified_external | sample-mean: The arithmetic average of observed sample values. | kpi-pokrovskyi-probstat-2021: Вибіркове середнє |
+| sample variance | вибіркова дисперсія | verified_external | sample-variance: A statistic measuring dispersion of observed values around their sample mean. | kpi-pokrovskyi-probstat-2021: Вибіркова дисперсія |
 | population mean | середнє генеральної сукупності | proposed | population-mean: The expected value of a variable in the population under study. |  |
 | sampling error | похибка вибірки | proposed | sampling-error: The difference between a sample-based estimate and the corresponding population quantity due to sampling. |  |
 | estimator variance | дисперсія оцінки | proposed | estimator-variance: The variance of an estimator's sampling distribution. |  |
-| unbiased estimator | незміщена оцінка | proposed | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. |  |
-| consistent estimator | консистентна оцінка | proposed | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. |  |
-| maximum likelihood estimator | оцінка максимальної правдоподібності | proposed | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. |  |
+| unbiased estimator | незміщена оцінка | verified_external | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. | kpi-pokrovskyi-probstat-2021: Незміщена оцінка параметра |
+| consistent estimator | консистентна оцінка | verified_external | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. | kpi-pokrovskyi-probstat-2021: Консистентна (спроможна) оцінка |
+| maximum likelihood estimator | оцінка максимальної правдоподібності | verified_external | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. | kpi-pokrovskyi-probstat-2021: Оцінка максимальної правдоподібності |
 | test statistic | статистика критерію | proposed | test-statistic: A quantity computed from data and used by a statistical test. |  |
-| type I error | помилка першого роду | proposed | type-i-error: Rejecting a true null hypothesis. |  |
-| type II error | помилка другого роду | proposed | type-ii-error: Failing to reject a false null hypothesis. |  |
+| type I error | помилка першого роду | verified_external | type-i-error: Rejecting a true null hypothesis. | kpi-pokrovskyi-probstat-2021: Помилка першого роду |
+| type II error | помилка другого роду | verified_external | type-ii-error: Failing to reject a false null hypothesis. | kpi-pokrovskyi-probstat-2021: Помилка другого роду |
 | Monte Carlo estimate | оцінка за методом Монте-Карло | proposed | monte-carlo-estimate: An estimate computed using randomly sampled quantities. |  |
 | proposal distribution | розподіл пропозиції | proposed | proposal-distribution: A distribution from which samples are drawn in a sampling algorithm. |  |
 | rejection sampling | метод відбору з відхиленням | proposed | rejection-sampling: A sampling method that accepts or rejects proposed samples according to a rule. |  |
@@ -714,7 +714,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | conditional mutual information | умовна взаємна інформація | proposed | conditional-mutual-information: A measure of dependence between variables after conditioning on other variables. |  |
 | data processing inequality | нерівність обробки даних | proposed | data-processing-inequality: A bound stating that processing cannot increase information about an original variable under a Markov relationship. |  |
 | relative entropy | відносна ентропія | proposed | relative-entropy: Another name for Kullback-Leibler divergence between distributions. |  |
-| Gaussian path | гауссівський шлях | proposed | gaussian-path: A family of noisy distributions formed by combining a scaled data point with Gaussian noise. |  |
+| Gaussian path | гауссівська траєкторія розподілів | proposed | gaussian-path: A family of noisy distributions formed by combining a scaled data point with Gaussian noise. |  |
 | log-SNR | логарифм відношення сигнал/шум | proposed | log-snr: The logarithm of the signal-to-noise ratio used to index noise levels. |  |
 | conditional velocity | умовна швидкість | proposed | conditional-velocity: The velocity of an individual noisy path conditioned on its clean data point. |  |
 | marginal velocity | маргінальна швидкість | proposed | marginal-velocity: The average path velocity conditioned on a point at a given time. |  |
@@ -725,7 +725,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | consistency model | модель узгодженості | proposed | consistency-model: A model trained to give consistent outputs at points on the same generation trajectory. |  |
 | consistency distillation | дистиляція узгодженості | proposed | consistency-distillation: Training a consistency model using neighboring trajectory points produced by a teacher model. |  |
 | adaptive layer norm | адаптивна пошарова нормалізація | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
-| adaLN-Zero | adaLN-Zero | proposed | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. |  |
+| adaLN-Zero | adaLN-Zero | invariant | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | modelability | придатність подання до моделювання | proposed | modelability: The ease with which a representation can be learned by a generative model. |  |
 | forward posterior | апостеріорний розподіл прямого процесу | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
 | binary classification | бінарна класифікація | proposed | binary-classification: The task of assigning each input to one of two classes. |  |
@@ -782,7 +782,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | mean absolute error | середня абсолютна похибка | proposed | mean-absolute-error: The average absolute difference between predictions and targets. |  |
 | root mean squared error | корінь із середньої квадратичної похибки | proposed | root-mean-squared-error: The square root of the average squared prediction error. |  |
 | classification loss | функція втрат для класифікації | proposed | classification-loss: A loss used to evaluate classification predictions against targets. |  |
-| hinge loss | кусково-лінійна функція втрат hinge | proposed | hinge-loss: A margin-based loss that penalizes insufficient separation in classification. |  |
+| hinge loss | функція втрат hinge | proposed | hinge-loss: A margin-based loss that penalizes insufficient separation in classification. |  |
 | squared loss | квадратична функція втрат | proposed | squared-loss: A loss proportional to the square of a prediction error. |  |
 | Huber loss | функція втрат Губера | proposed | huber-loss: A loss quadratic for small errors and linear for large errors. |  |
 | regularized objective | регуляризована цільова функція | proposed | regularized-objective: An objective combining a data-fitting term with a regularization term. |  |
@@ -818,7 +818,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | zero padding | доповнення нулями | proposed | zero-padding: Padding an input with zeros around its boundary. |  |
 | dilation | розрідження ядра | proposed | dilation: Spacing inserted between sampled positions of a convolutional kernel. |  |
 | downsampling | зниження частоти дискретизації | proposed | downsampling: Reducing the spatial or temporal resolution of a representation. |  |
-| upsampling | підвищення частоти дискретизації | proposed | upsampling: Increasing the spatial or temporal resolution of a representation. |  |
+| upsampling | збільшення просторової роздільної здатності | proposed | upsampling: Increasing the spatial or temporal resolution of a representation. |  |
 | aliasing | накладання спектрів | proposed | aliasing: Distortion caused when different signals become indistinguishable after sampling. |  |
 | pooling window | вікно агрегування | proposed | pooling-window: The local region over which a pooling operation aggregates values. |  |
 | global pooling | глобальне агрегування | proposed | global-pooling: Pooling over all positions in a spatial or temporal dimension. |  |
@@ -906,7 +906,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | autoregressive decoding | авторегресійне декодування | proposed | autoregressive-decoding: Generating a sequence one element at a time using previously generated elements as context. |  |
 | text generation | генерування тексту | proposed | text-generation: Producing text with a model, optionally conditioned on a prompt or context. |  |
 | sequence generation | генерування послідовностей | proposed | sequence-generation: Producing an ordered sequence of model outputs. |  |
-| large language model | велика мовна модель | proposed | large-language-model: A language model with substantial capacity trained on broad text data. |  |
+| large language model | велика мовна модель | verified_external | large-language-model: A language model with substantial capacity trained on broad text data. | knu-yermolenko-ai-2024: Великі мовні моделі (LLM) |
 | long-context | з довгим контекстом | proposed | long-context: Describing a model or task involving unusually long input sequences. |  |
 | label smoothing | згладжування міток | proposed | label-smoothing: A training technique replacing hard target probabilities with softened values. |  |
 | expected calibration error | очікувана похибка калібрування | proposed | expected-calibration-error: A measure summarizing the discrepancy between predicted confidence and observed accuracy across bins. |  |
@@ -957,8 +957,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reverse transition | зворотний перехід | proposed | reverse-transition: A transition used to move from a noisier state toward a less noisy state. |  |
 | forward transition | прямий перехід | proposed | forward-transition: A transition that advances the forward noising process by one step. |  |
 | ancestral sampling | послідовне генерування за умовними розподілами | proposed | ancestral-sampling: Sampling sequentially from conditional distributions in a probabilistic model. |  |
-| DDPM | DDPM | proposed | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. |  |
-| DDIM | DDIM | proposed | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. |  |
+| DDPM | DDPM | invariant | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
+| DDIM | DDIM | invariant | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | variance schedule | графік зміни дисперсії | proposed | variance-schedule: A sequence specifying the variance of noise across steps. |  |
 | velocity prediction | передбачення швидкості | proposed | velocity-prediction: Estimating a velocity target describing movement along a generative path. |  |
 | score estimate | оцінка градієнта логарифма густини | proposed | score-estimate: An estimate of the gradient of a log probability density. |  |
@@ -966,7 +966,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | denoising objective | цільова функція усунення шуму | proposed | denoising-objective: A training objective that rewards recovery of clean data or related quantities from noisy inputs. |  |
 | conditional denoising | умовне усунення шуму | proposed | conditional-denoising: Denoising while using additional conditioning information. |  |
 | guidance scale | коефіцієнт керування | proposed | guidance-scale: A parameter controlling the strength of conditional guidance during generation. |  |
-| class conditioning | обумовлення класом | proposed | class-conditioning: Using a class label to guide a model's predictions or generation. |  |
+| class conditioning | урахування мітки класу | proposed | class-conditioning: Using a class label to guide a model's predictions or generation. |  |
 | diffusion transformer | дифузійний трансформер | proposed | diffusion-transformer: A transformer architecture used as a network in a diffusion model. |  |
 | variational autoencoder | варіаційний автокодувальник | proposed | variational-autoencoder: A latent-variable generative model trained using a variational objective. |  |
 | reconstruction error | похибка реконструкції | proposed | reconstruction-error: A measure of the difference between a reconstruction and the original or target. |  |
@@ -975,7 +975,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | mode dropping | втрата мод розподілу | proposed | mode-dropping: Failure of a generative model to represent some modes of a target distribution. |  |
 | sample quality | якість зразків | proposed | sample-quality: The degree to which generated samples satisfy criteria such as fidelity. |  |
 | sample diversity | різноманітність зразків | proposed | sample-diversity: The range of distinct outcomes represented by generated samples. |  |
-| Fréchet Inception Distance | відстань Фреше в просторі ознак Inception | proposed | frechet-inception-distance: A metric comparing feature distributions of generated and real images. |  |
+| Fréchet Inception Distance | відстань Фреше за ознаками Inception | proposed | frechet-inception-distance: A metric comparing feature distributions of generated and real images. |  |
 | maximum mean discrepancy | максимальна розбіжність середніх | proposed | maximum-mean-discrepancy: A distribution discrepancy based on differences in mean feature embeddings in a reproducing kernel space. |  |
 | adversarial training | змагальне навчання | proposed | adversarial-training: Training a model against an adversary that selects difficult inputs or a competing objective. |  |
 | adversarial objective | змагальна цільова функція | proposed | adversarial-objective: An objective defined through competition between model components or opposing distributions. |  |
@@ -1056,7 +1056,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | posterior predictive mean | апостеріорне прогнозне середнє | proposed | posterior-predictive-mean: The expected value of a prediction under the posterior predictive distribution. |  |
 | predictive variance | прогнозна дисперсія | proposed | predictive-variance: The variance of a model's predictive distribution. |  |
 | kernel matrix | матриця значень ядра | proposed | kernel-matrix: A matrix of kernel evaluations between pairs of inputs. |  |
-| Cholesky decomposition | розклад Холєцького | proposed | cholesky-decomposition: A factorization of a positive definite matrix into a triangular matrix and its transpose. |  |
+| Cholesky decomposition | розклад Холєцького | verified_external | cholesky-decomposition: A factorization of a positive definite matrix into a triangular matrix and its transpose. | knu-nakonechnyi-matrix-2022: Розклад Холєцького |
 | Cholesky factor | множник розкладу Холєцького | proposed | cholesky-factor: The triangular factor in a Cholesky decomposition. |  |
 | log marginal likelihood | логарифм маргінальної правдоподібності | proposed | log-marginal-likelihood: The logarithm of the marginal likelihood of observed data. |  |
 | hyperparameter optimization | оптимізація гіперпараметрів | proposed | hyperparameter-optimization: The process of choosing hyperparameter settings using performance evidence. |  |
@@ -1066,9 +1066,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | acquisition function | функція вибору наступної точки | proposed | acquisition-function: A criterion for selecting the next candidate to evaluate in Bayesian optimization. |  |
 | expected improvement | очікуване поліпшення | proposed | expected-improvement: An acquisition criterion measuring expected improvement over the current best value. |  |
 | multi-fidelity optimization | оптимізація з різними рівнями точності оцінювання | proposed | multi-fidelity-optimization: Optimization that uses evaluations at different costs and levels of accuracy. |  |
-| fidelity | рівень точності оцінювання | proposed | fidelity: The degree to which an approximation or evaluation represents a target process or result. |  |
+| fidelity | реалістичність зразків | proposed | fidelity: The degree to which an approximation or evaluation represents a target process or result. |  |
 | successive halving | послідовне відсіювання половини конфігурацій | proposed | successive-halving: A procedure that repeatedly allocates more resources to a shrinking set of candidates. |  |
-| Hyperband | Hyperband | proposed | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. |  |
+| Hyperband | Hyperband | invariant | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | noisy objective | цільова функція з шумом | proposed | noisy-objective: An objective whose observed evaluations vary because of randomness or measurement noise. |  |
 | hyperparameter configuration | конфігурація гіперпараметрів | proposed | hyperparameter-configuration: A particular selection of hyperparameter values. |  |
 | asynchronous scheduling | асинхронне планування | proposed | asynchronous-scheduling: Allocating work as resources become available without requiring all concurrent jobs to finish together. |  |
@@ -1111,7 +1111,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | channel coding | канальне кодування | proposed | channel-coding: Encoding messages to support reliable communication through a channel. |  |
 | contrastive learning | контрастивне навчання | proposed | contrastive-learning: Learning representations by distinguishing related examples from alternatives. |  |
 | contrastive loss | контрастивна функція втрат | proposed | contrastive-loss: A loss encouraging specified examples to be similar or different in representation. |  |
-| InfoNCE | InfoNCE | proposed | infonce: A contrastive objective using one positive example and sampled alternatives. |  |
+| InfoNCE | InfoNCE | invariant | infonce: A contrastive objective using one positive example and sampled alternatives. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | negative pair | негативна пара | proposed | negative-pair: A pair of examples treated as dissimilar or unmatched in a contrastive objective. |  |
 | positive pair | позитивна пара | proposed | positive-pair: A pair of examples treated as related or matched in a contrastive objective. |  |
 | natural parameter | природний параметр | proposed | natural-parameter: A parameter multiplying sufficient statistics in an exponential-family representation. |  |
@@ -1143,14 +1143,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | QK circuit | контур запитів і ключів | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
 | OV circuit | контур значень і виходу | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
 | feedforward block | блок прямого поширення | proposed | feedforward-block: A network component applying feedforward transformations within a larger model. |  |
-| RMSNorm | RMSNorm | proposed | rmsnorm: A normalization layer that rescales activations using their root mean square. |  |
-| ALiBi | ALiBi | proposed | alibi: A positional attention method using distance-dependent linear biases. |  |
+| RMSNorm | RMSNorm | invariant | rmsnorm: A normalization layer that rescales activations using their root mean square. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
+| ALiBi | ALiBi | invariant | alibi: A positional attention method using distance-dependent linear biases. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | sparse attention | розріджена увага | proposed | sparse-attention: Attention in which only a subset of query-key pairs is computed or used. |  |
 | linear attention | лінійна увага | proposed | linear-attention: An attention formulation designed to reduce scaling cost by changing the computation's factorization. |  |
 | quadratic complexity | квадратична складність | proposed | quadratic-complexity: Cost that grows proportionally to the square of a problem-size measure. |  |
 | tokens per second | токенів за секунду | proposed | tokens-per-second: A throughput measure counting tokens processed or generated per unit time. |  |
 | head dimension | розмірність голови уваги | proposed | head-dimension: The dimension of the representation associated with an attention head. |  |
-| weight tying | зв’язування ваг | proposed | weight-tying: Sharing parameters between two or more model components, such as input and output embeddings. |  |
+| weight tying | спільні ваги | proposed | weight-tying: Sharing parameters between two or more model components, such as input and output embeddings. |  |
 | embedding table | таблиця векторних подань | proposed | embedding-table: A table mapping discrete items to learned vectors. |  |
 | output projection | вихідна проєкція | proposed | output-projection: A learned transformation mapping internal representations to an output space. |  |
 | induction circuit | індукційний контур | proposed | induction-circuit: A mechanism associated with retrieving and continuing repeated patterns in a sequence. |  |
@@ -1178,14 +1178,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | batching | формування пакетів | proposed | batching: Grouping multiple examples or requests for joint processing. |  |
 | perceptual compression | перцептивне стиснення | proposed | perceptual-compression: Compression that preserves perceptually important information while discarding less visible detail. |  |
 | semantic compression | семантичне стиснення | proposed | semantic-compression: Compression that retains higher-level content while reducing lower-level detail. |  |
-| Reflow | Reflow | proposed | reflow: A procedure that uses generated trajectories to construct straighter generative paths. |  |
+| Reflow | Reflow | invariant | reflow: A procedure that uses generated trajectories to construct straighter generative paths. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | consistency training | навчання узгодженості | proposed | consistency-training: Training a model to produce consistent outputs at related points along a trajectory. |  |
 | reference velocity | еталонна швидкість | proposed | reference-velocity: A target velocity used to train or compare a learned flow model. |  |
 | stop-gradient | зупинка поширення градієнта | proposed | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. |  |
 | prior term | апріорний доданок | proposed | prior-term: The term of a diffusion likelihood bound comparing the forward chain endpoint with the prior. |  |
 | denoising term | доданок усунення шуму | proposed | denoising-term: A term of a diffusion likelihood bound comparing learned reverse steps with forward posteriors. |  |
 | reconstruction term | доданок реконструкції | proposed | reconstruction-term: A term of a diffusion likelihood bound measuring reconstruction of the data from a latent state. |  |
-| Mamba | Mamba | proposed | mamba: A sequence architecture using input-dependent selective state space dynamics. |  |
+| Mamba | Mamba | invariant | mamba: A sequence architecture using input-dependent selective state space dynamics. | author-ruling-uk-2026-12-02: uk/style.md §English terms and names |
 | critic | критик змагальної моделі | proposed | critic-generative: A learned function that scores real and generated samples in an adversarial objective. |  |
 | model | модель | proposed | model: A mathematical or computational representation used to describe data or make predictions. |  |
 | training | навчання | proposed | training: The process of fitting a model using data and a learning objective. |  |
@@ -1211,14 +1211,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | notebook | інтерактивний блокнот | proposed | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
 | image | зображення | proposed | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
 | locality | локальність | proposed | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
-| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
-| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
-| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
-| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
-| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
-| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
-| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
-| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
-| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
-| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
-| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |
+| entry | елемент | verified_external | element: A single value at an index of a matrix or tensor. | knu-nakonechnyi-matrix-2022: Розділ 1, матриці та вектори |
+| edge map | карта країв | proposed | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
+| flatten | розгортати | proposed | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
+| banded matrix | стрічкова матриця | verified_external | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. | knu-nakonechnyi-matrix-2022: Спеціальні типи матриць |
+| built-in | вбудований | proposed | built-in: Provided by the language or framework as part of its standard implementation. |  |
+| deep learning | глибоке навчання | verified_external | deep-learning: Machine learning with multiple layers of learned representations. | knu-lavreniuk-dl-2024: Вступ та огляд глибоких нейромереж |
+| machine learning | машинне навчання | verified_external | machine-learning: The study of algorithms that improve at a task through experience. | knu-lavreniuk-dl-2024: Титульна сторінка й розділ 1 |
+| array | масив | verified_external | array: An indexed container of values arranged along one or more axes. | kpi-fedorin-pract-2022: Практикум із NumPy та багатовимірних масивів |
+| optimizer | оптимізатор | verified_external | optimizer: An algorithm that updates model parameters to optimize an objective. | knu-yermolenko-ai-2024: Навчання нейронних мереж та оптимізатори |
+| post-training | післянавчання | proposed | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
+| standard normal distribution | стандартний нормальний розподіл | verified_external | standard-normal-distribution: The normal distribution with mean zero and variance one. | kpi-pokrovskyi-probstat-2021: Нормальний розподіл, N(0, 1) |

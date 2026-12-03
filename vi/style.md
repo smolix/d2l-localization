@@ -437,7 +437,7 @@ dot product → tích vô hướng; elementwise → theo từng phần tử.
   German letters and does nothing in Vietnamese.
 - `dir: ltr`, `forum: english`, as now.
 
-`vi/strings.yml` (created by `l10n strings vi`), existing keys:
+`vi/strings.yml` (configured and verified on 2026-12-02), existing keys:
 
 - `lang: "vi"`; `pdf.lang`: `"vi"` only if babel's Vietnamese module builds
   with XeLaTeX on the build host (not tested), else `null`.
@@ -467,7 +467,7 @@ Settings that would need new code:
 
 ## 13. Proposed glossary corrections
 
-None of these is applied; `glossary/terms/vi.jsonl` was not edited.
+All items below have been applied or reconciled in `glossary/terms/vi.jsonl` and `vi/decisions.md` during the 2026-12-02 sweep (§15):
 
 | Concept | Now | Proposed | Reason |
 |---|---|---|---|
@@ -512,3 +512,16 @@ Not checked (stated from the drafter's knowledge; no web source was read):
   publishing; the space of the SI standard).
 - Font coverage, babel Vietnamese under XeLaTeX, and pandoc's quote
   rendering for `lang: vi`.
+
+## 15. Academic verification and university terminology rulings (2026-12-02)
+
+Checked on 2026-12-02 against Vietnamese university curricula, textbooks, and canonical Vietnamese machine-learning references (`glossary/sources/vi-academic-2026-12-02.jsonl`, `glossary/review/vi-master-glossary.md`):
+
+- **Deep learning, machine learning & computer vision:** [National Economics University (NEU) — CADA Lab AI & Data Science Glossary](https://cada.neu.edu.vn/resources/glossary) (`học sâu`, `học máy`, `hạ gradient`, `tốc độ học`, `hàm mất mát`, `điều chuẩn`, `quá khớp`, `tinh chỉnh`, `học có giám sát`, `học không giám sát`, `học tăng cường`, `ảo giác`, `đánh đổi độ chệch – phương sai`), [NEU Faculty of IT Logistic Regression & Gradient Descent Notes](https://fit.neu.edu.vn/post/hoi-quy-logistic-phan-loai-nhi-phan-ham-sigmoid-va-thuc-hanh-python) (`đầu ra`, `tham số`, `biên quyết định`, `entropy chéo nhị phân`), [PTIT CNN Image Segmentation Monograph](https://gwdu.ptit.edu.vn/slink/file/67ac4c70aa4dd9a7ba184388/De%20an%20Nguyen%20Duy%20Hung.pdf) (`tính cục bộ`, `mạng nơ-ron tích chập`), and Vũ Hữu Tiệp's *Machine Learning cơ bản* chapters on [Convolutional Networks](https://machinelearningcoban.com/2018/10/03/conv2d), [Softmax Regression](https://machinelearningcoban.com/2017/02/17/softmax/), and [Overfitting & Regularization](https://machinelearningcoban.com/2017/03/04/overfitting/) (`tầng tích chập`, `kích thước hạt nhân`, `đệm`, `sải bước`, `gộp`, `biên` for image edge, `trải phẳng`, `tầng kết nối đầy đủ`, `khái quát hóa`, `dừng sớm`).
+- **Linear algebra, optimization, PDEs & probability/statistics:** [HUST Faculty of Mathematics & Informatics (FaMI) MI3030 Probability & Statistics Syllabus](https://fami.hust.edu.vn/wp-content/uploads/2024_MI3030_Xacsuatthongke_%C4%90HCQ_Final.pdf) (`phân phối chuẩn`, `phân phối chuẩn tắc`, `hàm phân phối tích lũy`, `ma trận hiệp phương sai`, `ước lượng hợp lý cực đại`, `ước lượng không chệch`, `khoảng tin cậy`, `kiểm định giả thuyết`, `sai lầm loại I`, `sai lầm loại II`), [HaUI Linear Algebra Textbook](https://lic.haui.edu.vn/media/Quang/Gi%C3%A1o%20tr%C3%ACnh%20%C4%91%E1%BA%A1i%20s%E1%BB%91%20tuy%E1%BA%BFn%20t%C3%ADnh.pdf) & [HaUI Optimization Textbook](https://lic.haui.edu.vn/media/%C4%90i%E1%BB%87n/Mai%20Loan_T%E1%BB%91i%20%C6%B0u%20ho%C3%A1%20trong%20%C4%91i%E1%BB%81u%20khi%E1%BB%83n%20v%C3%A0%20%C4%91i%E1%BB%81u%20khi%E1%BB%83n%20t%E1%BB%91i%20%C6%B0u.pdf) (`phần tử`, `cơ sở trực chuẩn`, `ma trận xác định dương`, `tập lồi`, `hàm lồi`, `tối ưu lồi`, `quy hoạch tuyến tính`, `quy hoạch toàn phương`, `nhân tử Lagrange`), [VNU University of Science (VNU-HUS) PDE Lecture Notes](http://mim.hus.vnu.edu.vn/sites/default/files/blogfile/BaiGiangPTDHR_F0.pdf) (`phương trình vi phân thường`, `phương trình đạo hàm riêng`, `ma trận Jacobi`, `ma trận Hessian` kept alongside `ma trận Hesse`), and [NEU Mathematics for IT Nullity Specification](https://fit.neu.edu.vn/codelab/problems/toan-cho-cntt-so-chieu-hat-nhan-nullity-6a385577d0380cb44b53cece) (`hạt nhân của ma trận`, recorded as alternative on `null-space` alongside `không gian hạt nhân` and `không gian nghiệm không` so it does not collide with convolution `hạt nhân`).
+
+Configuration, UI catalog, and glossary rulings applied on 2026-12-02:
+
+1. **Build & checker configuration (`languages.yml` & `vi/strings.yml`):** enabled `check: {thousands: space}` and `typography: {nbsp: true}` in `languages.yml`, created `vi/strings.yml` (`pdf.lang: null` pending babel Vietnamese XeLaTeX verification, `book.exercises_heading: "Bài tập"`, `book.discussions_link: "Thảo luận"`, and full Quarto 1.9.37 Vietnamese cross-reference, theorem, callout, TOC, and search overrides since Quarto ships no `_language-vi.yml`), and seeded `vi/decisions.md` (`58` core lexicon entries).
+2. **Zero unresolved concepts (`1,216 / 1,216`) & strict NFC / old-style tone normalization:** resolved all 25 previously `unresolved` concepts (`đầu vào`, `đầu ra`, `tham số`, `cửa sổ`, `mảnh`, `biên`, `xếp chồng`, `framework`, `mã`, `tầng kết nối đầy đủ`, `dọc`, `notebook`, `ảnh`, `tính cục bộ`, `phần tử`, `bản đồ biên`, `trải phẳng`, `ma trận dải`, `tích hợp sẵn`, `học sâu`, `học máy`, `mảng`, `bộ tối ưu`, `hậu huấn luyện`, `phân phối chuẩn tắc`), stripped parenthetical acronyms `(MoE)` and `(PPO)` from `preferred` into `alternatives`, removed noisy bilingual heading glosses and new-style tone variants (`chuẩn hoá` → `chuẩn hóa`, dropped `Kì vọng`), and verified 100% NFC precomposed Unicode across all 1,216 entries.
+

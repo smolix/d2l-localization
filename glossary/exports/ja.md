@@ -45,8 +45,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | scalar | スカラー | verified_d2l | scalar: A single numerical quantity. | [east-ja-chapter-linear-networks-softmax-regression-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_linear-networks/softmax-regression.md#L20) |
 | transpose | 転置 | verified_external | transpose: An operation that exchanges the row and column axes of a matrix. | [east-stanford-ja-cs-229-linear-algebra-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-linear-algebra.md#L130) |
 | dot product | ドット積 | verified_d2l | dot-product: The sum of componentwise products of two vectors. | [east-ja-chapter-linear-networks-linear-regression-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_linear-networks/linear-regression.md#L36) |
-| matrix multiplication | 行列積 | proposed | matrix-multiplication: A product combining rows of one matrix with columns of another. |  |
-| eigenvalue | 固有値 | proposed | eigenvalue: A scaling factor associated with an eigenvector of a linear map. |  |
+| matrix multiplication | 行列積 | verified_external | matrix-multiplication: A product combining rows of one matrix with columns of another. | pfn-chainer-linalg: 行列積（行列の積） |
+| eigenvalue | 固有値 | verified_external | eigenvalue: A scaling factor associated with an eigenvector of a linear map. | kyoto-u-linalg-sekido: 固有値と固有ベクトル |
 | eigenvector | 固有ベクトル | verified_d2l | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. | [east-ja-chapter-recurrent-neural-networks-bptt-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_recurrent-neural-networks/bptt.md#L164) |
 | singular value decomposition | 特異値分解 | verified_d2l | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. | [east-ja-chapter-appendix-mathematics-for-deep-learning-eigendecomposition-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_appendix-mathematics-for-deep-learning/eigendecomposition.md#L158) |
 | norm | ノルム | proposed | norm: A function measuring the size of a vector or other mathematical object. |  |
@@ -64,8 +64,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | probability distribution | 確率分布 | verified_d2l | probability-distribution: A specification of probabilities for possible outcomes. | [east-ja-chapter-linear-networks-softmax-regression-concise-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_linear-networks/softmax-regression-concise.md#L68) |
 | probability density | 確率密度 | verified_d2l | probability-density: A function whose integral over a region gives its probability. | [east-ja-chapter-linear-networks-linear-regression-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_linear-networks/linear-regression.md#L223) |
 | conditional probability | 条件付き確率 | verified_external | conditional-probability: The probability of an event given another event. | [east-stanford-ja-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-probability.md#L69) |
-| joint distribution | 同時分布 | proposed | joint-distribution: A probability distribution over multiple random variables together. |  |
-| marginal distribution | 周辺分布 | proposed | marginal-distribution: A distribution obtained by summing or integrating out other variables. |  |
+| joint distribution | 同時分布 | verified_external | joint-distribution: A probability distribution over multiple random variables together. | pfn-chainer-probstat: 同時分布（結合分布） |
+| marginal distribution | 周辺分布 | verified_external | marginal-distribution: A distribution obtained by summing or integrating out other variables. | pfn-chainer-probstat: 周辺分布 |
 | independence | 独立性 | verified_external | independence: A property where knowing one event or variable does not change the distribution of another. | [east-stanford-ja-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-probability.md#L105) |
 | expectation | 期待値 | verified_external | expectation: The probability-weighted average of a random quantity. | review-ja-875a2548d9: page |
 | variance | 分散 | verified_external | variance: The expected squared deviation from the mean. | review-ja-d55ca17dad: page |
@@ -73,10 +73,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | covariance | 共分散 | verified_external | covariance: A measure of how two random variables vary together. | [east-stanford-ja-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-probability.md#L243) |
 | correlation | 相関 | verified_external | correlation: A normalized measure of association between variables. | review-ja-7c41214e50: page |
 | Gaussian distribution | ガウス分布 | verified_d2l | gaussian-distribution: A continuous distribution characterized by a mean and variance. | [east-ja-chapter-linear-networks-linear-regression-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_linear-networks/linear-regression.md#L14) |
-| normal distribution | 正規分布 | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
+| normal distribution | 正規分布 | verified_external | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). | pfn-chainer-probstat: 正規分布 |
 | Bernoulli distribution | ベルヌーイ分布 | verified_d2l | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | [east-ja-chapter-appendix-mathematics-for-deep-learning-information-theory-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_appendix-mathematics-for-deep-learning/information-theory.md#L609) |
 | Poisson distribution | ポアソン分布 | proposed | poisson-distribution: A discrete distribution often used to model event counts. |  |
-| Bayes' theorem | ベイズの定理 | proposed | bayes-theorem: A rule relating conditional probabilities through prior and evidence. |  |
+| Bayes' theorem | ベイズの定理 | verified_external | bayes-theorem: A rule relating conditional probabilities through prior and evidence. | pfn-chainer-probstat: ベイズの定理 |
 | prior | 事前分布 | proposed | prior: A probability distribution expressing uncertainty before observing data. |  |
 | posterior | 事後分布 | proposed | posterior: A probability distribution updated after observing data. |  |
 | likelihood | 尤度 | verified_external | likelihood: The probability or density of observed data viewed as a function of model parameters. | [east-stanford-ja-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-supervised-learning.md#L105) |
@@ -155,7 +155,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | vocabulary | 語彙 | verified_external | vocabulary: The set of tokens available to a language model. | review-ja-7b82ad2be8: page |
 | embedding | 埋め込み | verified_d2l | embedding: A learned numerical representation of a discrete item or other object. | [east-ja-chapter-recommender-systems-mf-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_recommender-systems/mf.md#L45) |
 | word embedding | 単語埋め込み | verified_d2l | word-embedding: A numerical vector representing a word. | [east-ja-chapter-natural-language-processing-pretraining-word2vec-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_natural-language-processing-pretraining/word2vec.md#L6) |
-| sequence-to-sequence | 系列対系列モデル | proposed | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. |  |
+| sequence-to-sequence | 系列対系列 | proposed | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. |  |
 | encoder | エンコーダ | verified_d2l | encoder: A component that converts an input into an internal representation. | [east-ja-chapter-attention-mechanisms-transformer-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_attention-mechanisms/transformer.md#L216) |
 | decoder | デコーダ | verified_d2l | decoder: A component that produces an output from an internal representation or context. | [east-ja-chapter-attention-mechanisms-transformer-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_attention-mechanisms/transformer.md#L423) |
 | teacher forcing | 教師強制 | proposed | teacher-forcing: Training a sequence decoder using observed previous tokens as inputs. |  |
@@ -170,9 +170,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | key | キー | verified_d2l | key: A representation compared with a query to determine attention weights. | [east-ja-chapter-attention-mechanisms-attention-cues-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_attention-mechanisms/attention-cues.md#L26) |
 | value | 値 | verified_d2l | value: A representation combined according to attention weights. | [east-ja-chapter-attention-mechanisms-attention-cues-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_attention-mechanisms/attention-cues.md#L26) |
 | positional encoding | 位置エンコーディング | verified_d2l | positional-encoding: Information added to representations to communicate sequence position. | [east-ja-chapter-attention-mechanisms-transformer-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_attention-mechanisms/transformer.md#L8) |
-| transformer | Transformer | verified_external | transformer: A neural architecture built around attention and feedforward layers. | review-ja-7b82ad2be8: page |
+| transformer | Transformer | invariant | transformer: A neural architecture built around attention and feedforward layers. | review-ja-7b82ad2be8: page; author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | masked language model | マスク言語モデル | verified_d2l | masked-language-model: A language model trained to predict hidden tokens from context. | [east-ja-chapter-natural-language-processing-pretraining-bert-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_natural-language-processing-pretraining/bert.md#L178) |
-| BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
+| BERT | BERT | invariant | bert: A bidirectional transformer model pretrained using masked language modeling. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | generative model | 生成モデル | verified_d2l | generative-model: A model that describes or generates samples from a data distribution. | [east-ja-chapter-generative-adversarial-networks-gan-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_generative-adversarial-networks/gan.md#L8) |
 | discriminative model | 識別モデル | proposed | discriminative-model: A model that predicts targets or distinguishes classes given inputs. |  |
 | generator | 生成器 | proposed | generator: A model component that produces synthetic samples. |  |
@@ -198,23 +198,23 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | value function | 価値関数 | verified_external | value-function: A function estimating expected return from a state or state-action pair. | [east-stanford-ja-cs-229-deep-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-deep-learning.md#L237) |
 | action-value function | 行動価値関数 | proposed | action-value-function: A function estimating expected return from a state and action. |  |
 | value iteration | 価値反復法 | proposed | value-iteration: An iterative method for computing optimal values using Bellman updates. |  |
-| Q-learning | Q学習 | verified_external | q-learning: An off-policy temporal-difference method for learning action values. | [east-stanford-ja-cs-229-deep-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-deep-learning.md#L291) |
+| Q-learning | Q 学習 | verified_external | q-learning: An off-policy temporal-difference method for learning action values. | [east-stanford-ja-cs-229-deep-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-deep-learning.md#L291) |
 | exploration | 探索 | proposed | exploration: Trying actions to acquire information about their outcomes. |  |
 | policy gradient | 方策勾配 | proposed | policy-gradient: A method that optimizes a parameterized policy using gradient estimates. |  |
 | convex function | 凸関数 | verified_d2l | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. | [east-ja-chapter-appendix-mathematics-for-deep-learning-information-theory-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_appendix-mathematics-for-deep-learning/information-theory.md#L668) |
 | convex optimization | 凸最適化 | verified_d2l | convex-optimization: Optimization of a convex objective over a convex feasible set. | [east-ja-chapter-optimization-adagrad-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_optimization/adagrad.md#L18) |
 | convexity | 凸性 | verified_d2l | convexity: A geometric property governing line segments in sets or functions. | [east-ja-chapter-optimization-convexity-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_optimization/convexity.md#L1) |
-| local minimum | 極小値 | proposed | local-minimum: A point whose objective value is no greater than values at nearby points. |  |
-| global minimum | 大域的最小値 | proposed | global-minimum: A point whose objective value is no greater than values at all feasible points. |  |
+| local minimum | 極小点 | proposed | local-minimum: A point whose objective value is no greater than values at nearby points. |  |
+| global minimum | 大域的最小点 | proposed | global-minimum: A point whose objective value is no greater than values at all feasible points. |  |
 | saddle point | 鞍点 | verified_external | saddle-point: A stationary point that is not a local extremum in all directions. | review-ja-b85096f07d: page |
 | Hessian | ヘッセ行列 | verified_external | hessian: The matrix of second partial derivatives of a scalar function. | [east-stanford-ja-cs-229-linear-algebra-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-linear-algebra.md#L306) |
 | Jacobian | ヤコビ行列 | verified_external | jacobian: The matrix of first partial derivatives of a vector-valued function. | review-ja-f83d8eb4de: page |
 | momentum | モメンタム | verified_d2l | momentum: An optimization technique that accumulates past gradients in an update direction. | [east-ja-chapter-optimization-momentum-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_optimization/momentum.md#L1) |
 | learning rate schedule | 学習率スケジュール | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
-| Adam | Adam | verified_external | adam: An optimization algorithm using adaptive estimates of gradient moments. | review-ja-26aa165792: page |
-| AdaGrad | AdaGrad | verified_external | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | review-ja-26aa165792: page |
-| RMSProp | RMSProp | proposed | rmsprop: An adaptive gradient method using a moving average of squared gradients. |  |
-| Lagrange multiplier | ラグランジュ乗数 | proposed | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. |  |
+| Adam | Adam | invariant | adam: An optimization algorithm using adaptive estimates of gradient moments. | review-ja-26aa165792: page; author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
+| AdaGrad | AdaGrad | invariant | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | review-ja-26aa165792: page; author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
+| RMSProp | RMSProp | invariant | rmsprop: An adaptive gradient method using a moving average of squared gradients. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
+| Lagrange multiplier | ラグランジュ乗数 | verified_external | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. | kyoto-u-rims-opt-suzuki: ラグランジュの未定乗数法（ラグランジュ乗数） |
 | constraint | 制約 | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
 | stationary point | 停留点 | proposed | stationary-point: A point where the gradient of a differentiable objective is zero. |  |
 | Gaussian process | ガウス過程 | proposed | gaussian-process: A distribution over functions whose finite collections of values are jointly Gaussian. |  |
@@ -228,18 +228,18 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | collaborative filtering | 協調フィルタリング | verified_external | collaborative-filtering: A recommendation approach using patterns of user-item interactions. | review-ja-808ee5f372: page |
 | matrix factorization | 行列因子分解 | verified_external | matrix-factorization: A representation of a matrix as a product of lower-dimensional matrices. | review-ja-55251a4e2d: page; review-ja-169fb41feb: page |
 | implicit feedback | 暗黙的フィードバック | proposed | implicit-feedback: Behavioral evidence of preference without an explicit rating. |  |
-| word2vec | word2vec | proposed | word2vec: A family of methods for learning word vectors from context. |  |
+| word2vec | word2vec | invariant | word2vec: A family of methods for learning word vectors from context. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | negative sampling | ネガティブサンプリング | verified_external | negative-sampling: A training technique contrasting observed examples with sampled negative examples. | [east-stanford-ja-cs-230-recurrent-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-230-recurrent-neural-networks.md#L392) |
 | sentiment analysis | 感情分析 | verified_external | sentiment-analysis: The task of identifying sentiment expressed in text. | review-ja-5566d9c238: page |
 | natural language inference | 自然言語推論 | verified_d2l | natural-language-inference: The task of determining a logical relationship between text statements. | [east-ja-chapter-natural-language-processing-applications-natural-language-inference-and-dataset-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_natural-language-processing-applications/natural-language-inference-and-dataset.md#L6) |
 | machine translation | 機械翻訳 | verified_external | machine-translation: The automatic conversion of text from one language to another. | [east-stanford-ja-cs-230-recurrent-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-230-recurrent-neural-networks.md#L499) |
-| BLEU | BLEU | proposed | bleu: A metric comparing generated translations with reference translations using n-gram overlap. |  |
+| BLEU | BLEU | invariant | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | state space | 状態空間 | verified_d2l | state-space: The set or representation of possible states of a system. | [east-ja-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_introduction/index.md#L367) |
 | ordinary differential equation | 常微分方程式 | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
 | stochastic differential equation | 確率微分方程式 | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
 | Brownian motion | ブラウン運動 | proposed | brownian-motion: A continuous-time stochastic process with independent Gaussian increments. |  |
 | Euler method | オイラー法 | proposed | euler-method: A numerical method that advances a differential equation using local slopes. |  |
-| Neural ODE | ニューラルODE | proposed | neural-ode: A model that parameterizes continuous-time dynamics with a neural network. |  |
+| Neural ODE | ニューラル ODE | proposed | neural-ode: A model that parameterizes continuous-time dynamics with a neural network. |  |
 | normalizing flow | 正規化フロー | proposed | normalizing-flow: An invertible transformation used to construct a tractable probability distribution. |  |
 | change of variables | 変数変換 | verified_external | change-of-variables: A rule for transforming quantities such as integrals or densities under a mapping. | review-ja-efe75b3489: page |
 | Markov property | マルコフ性 | proposed | markov-property: The property that the future is conditionally independent of the past given the present. |  |
@@ -248,7 +248,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | dimensionality reduction | 次元削減 | proposed | dimensionality-reduction: The transformation of data into a representation with fewer dimensions. |  |
 | principal component | 主成分 | proposed | principal-component: A direction capturing variance under the constraints of principal component analysis. |  |
 | convergence | 収束 | verified_external | convergence: The approach of a sequence or process toward a limiting value or behavior. | [east-google-ml-ja-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ja#convergence) |
-| empirical risk minimization | 経験リスク最小化 | proposed | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. |  |
+| empirical risk minimization | 経験リスク最小化 | verified_external | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. | kyoto-u-rims-opt-suzuki: 経験リスク最小化（ERM） |
 | statistical learning | 統計学習 | proposed | statistical-learning: Learning models from data using statistical principles. |  |
 | Bayesian inference | ベイズ推論 | proposed | bayesian-inference: Inference that updates probability distributions using observations. |  |
 | confidence interval | 信頼区間 | verified_d2l | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. | [east-ja-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_appendix-mathematics-for-deep-learning/statistics.md#L337) |
@@ -294,7 +294,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | standard error | 標準誤差 | verified_d2l | standard-error: The standard deviation of a sampling distribution of an estimator. | [east-ja-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_appendix-mathematics-for-deep-learning/statistics.md#L135) |
 | sampling distribution | 標本分布 | proposed | sampling-distribution: The probability distribution of a statistic across repeated samples. |  |
 | statistical significance | 統計的有意性 | verified_d2l | statistical-significance: A characterization of evidence against a statistical null hypothesis under a specified test. | [east-ja-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_appendix-mathematics-for-deep-learning/statistics.md#L272) |
-| p-value | p値 | proposed | p-value: The probability under a null model of a result at least as extreme as the observed result according to a test statistic. |  |
+| p-value | p 値 | proposed | p-value: The probability under a null model of a result at least as extreme as the observed result according to a test statistic. |  |
 | null hypothesis | 帰無仮説 | verified_d2l | null-hypothesis: The reference hypothesis assessed by a statistical test. | [east-ja-chapter-appendix-mathematics-for-deep-learning-statistics-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_appendix-mathematics-for-deep-learning/statistics.md#L256) |
 | credible interval | 信用区間 | proposed | credible-interval: An interval containing a specified posterior probability of an unknown quantity. |  |
 | posterior predictive | 事後予測 | proposed | posterior-predictive: A prediction obtained by averaging over posterior uncertainty. |  |
@@ -319,7 +319,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | proximal operator | 近接作用素 | proposed | proximal-operator: An optimization operator balancing a function value with distance from an input point. |  |
 | Lipschitz continuity | リプシッツ連続性 | proposed | lipschitz-continuity: A bound on how rapidly a function can change relative to its input. |  |
 | strong convexity | 強凸性 | proposed | strong-convexity: A strengthened form of convexity with a positive quadratic lower bound. |  |
-| convex set | 凸集合 | proposed | convex-set: A set containing every line segment between any two of its points. |  |
+| convex set | 凸集合 | verified_external | convex-set: A set containing every line segment between any two of its points. | kyoto-u-rims-opt-suzuki: 凸集合 |
 | feasible region | 実行可能領域 | proposed | feasible-region: The set of points satisfying an optimization problem's constraints. |  |
 | duality | 双対性 | proposed | duality: A relationship between an optimization problem and an associated dual problem. |  |
 | Lagrangian | ラグランジアン | verified_external | lagrangian: A function combining an objective with weighted constraint terms. | [east-stanford-ja-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-supervised-learning.md#L309) |
@@ -327,7 +327,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | learning rate decay | 学習率減衰 | proposed | learning-rate-decay: A reduction in learning rate over the course of training. |  |
 | warmup | ウォームアップ | verified_d2l | warmup: A training phase in which a setting such as learning rate is gradually increased. | [east-ja-chapter-optimization-lr-scheduler-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_optimization/lr-scheduler.md#L8) |
 | weight initialization | 重みの初期化 | verified_d2l | weight-initialization: The choice of starting values for model weights. | [east-ja-chapter-appendix-mathematics-for-deep-learning-eigendecomposition-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_appendix-mathematics-for-deep-learning/eigendecomposition.md#L231) |
-| Xavier initialization | Xavier初期化 | verified_external | xavier-initialization: An initialization method that scales weights to control activation variance across layers. | [east-stanford-ja-cs-230-deep-learning-tips-and-tricks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-230-deep-learning-tips-and-tricks.md#L231) |
+| Xavier initialization | Xavier 初期化 | verified_external | xavier-initialization: An initialization method that scales weights to control activation variance across layers. | [east-stanford-ja-cs-230-deep-learning-tips-and-tricks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-230-deep-learning-tips-and-tricks.md#L231) |
 | weight sharing | 重み共有 | proposed | weight-sharing: Using the same parameters in multiple parts of a model. |  |
 | parameter count | パラメータ数 | proposed | parameter-count: The number of parameters in a model. |  |
 | computational complexity | 計算量 | proposed | computational-complexity: A characterization of how computational cost scales with problem size. |  |
@@ -367,7 +367,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | masked attention | マスク付きアテンション | proposed | masked-attention: Attention that prevents selected positions from contributing. |  |
 | byte pair encoding | バイトペアエンコーディング | verified_d2l | byte-pair-encoding: A tokenization method that repeatedly merges frequent symbol pairs. | [east-ja-chapter-natural-language-processing-pretraining-subword-embedding-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_natural-language-processing-pretraining/subword-embedding.md#L18) |
 | subword | サブワード | verified_d2l | subword: A token unit that can represent part of a word. | [east-ja-chapter-natural-language-processing-pretraining-subword-embedding-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_natural-language-processing-pretraining/subword-embedding.md#L8) |
-| n-gram | nグラム | proposed | n-gram: A contiguous sequence of n items, often words or tokens. |  |
+| n-gram | n グラム | proposed | n-gram: A contiguous sequence of n items, often words or tokens. |  |
 | corpus | コーパス | verified_d2l | corpus: A collection of texts used for language analysis or model training. | [east-ja-chapter-recurrent-neural-networks-language-models-and-dataset-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_recurrent-neural-networks/language-models-and-dataset.md#L24) |
 | word frequency | 単語頻度 | proposed | word-frequency: The number or rate of occurrences of a word in a corpus. |  |
 | embedding matrix | 埋め込み行列 | verified_external | embedding-matrix: A matrix whose rows or columns represent learned embeddings of discrete items. | [east-stanford-ja-cs-230-recurrent-neural-networks-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-230-recurrent-neural-networks.md#L336) |
@@ -436,7 +436,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | discretization | 離散化 | verified_d2l | discretization: Approximation of a continuous object or process using discrete steps or values. | [east-ja-chapter-appendix-mathematics-for-deep-learning-integral-calculus-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_appendix-mathematics-for-deep-learning/integral-calculus.md#L423) |
 | Euler-Maruyama | オイラー・丸山法 | proposed | euler-maruyama: A numerical method for approximating solutions of stochastic differential equations. |  |
 | Itô calculus | 伊藤解析 | proposed | ito-calculus: Calculus for stochastic processes such as Brownian motion. |  |
-| ODE solver | ODEソルバー | proposed | ode-solver: A numerical algorithm that approximates solutions of ordinary differential equations. |  |
+| ODE solver | ODE ソルバ | proposed | ode-solver: A numerical algorithm that approximates solutions of ordinary differential equations. |  |
 | adjoint method | 随伴法 | proposed | adjoint-method: A method for calculating sensitivities by solving an auxiliary system backward. |  |
 | matrix exponential | 行列指数関数 | proposed | matrix-exponential: A matrix function defined by the exponential power series. |  |
 | Fourier transform | フーリエ変換 | proposed | fourier-transform: A transformation representing a function in terms of frequency components. |  |
@@ -470,10 +470,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | soft maximum | ソフト最大値 | proposed | soft-maximum: A smooth approximation to the maximum of a collection of values. |  |
 | proximal gradient | 近接勾配 | proposed | proximal-gradient: An optimization method combining a gradient step with a proximal operation. |  |
 | cosine decay | コサイン減衰 | proposed | cosine-decay: A schedule that reduces a quantity according to a cosine-shaped curve. |  |
-| AdamW | AdamW | proposed | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. |  |
+| AdamW | AdamW | invariant | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | natural gradient | 自然勾配 | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
-| Shampoo | Shampoo | proposed | shampoo: An optimizer that uses structured second-moment information to precondition updates. |  |
-| Muon | Muon | proposed | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. |  |
+| Shampoo | Shampoo | invariant | shampoo: An optimizer that uses structured second-moment information to precondition updates. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
+| Muon | Muon | invariant | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | heavy-ball momentum | ヘビーボールモメンタム | proposed | heavy-ball-momentum: An optimization update that combines the current gradient with a fraction of the previous update. |  |
 | trust-region method | 信頼領域法 | proposed | trust-region-method: An optimization method that restricts each update to a region where a local approximation is trusted. |  |
 | soft-thresholding | ソフト閾値処理 | proposed | soft-thresholding: An operation that shrinks values toward zero and sets sufficiently small values to zero. |  |
@@ -492,7 +492,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | power iteration | べき乗法 | verified_external | power-iteration: An iterative algorithm for estimating a dominant eigenvector or singular direction. | review-ja-cd0d619d86: page |
 | projection | 射影 | verified_external | projection: A mapping that sends a point onto a specified subspace or set. | review-ja-90b95e346b: page |
 | span | 張る空間 | proposed | span: The set of all linear combinations of a collection of vectors. |  |
-| linear independence | 線形独立 | proposed | linear-independence: The property that no vector in a collection is a linear combination of the others. |  |
+| linear independence | 線形独立 | verified_external | linear-independence: The property that no vector in a collection is a linear combination of the others. | kyoto-u-linalg-sekido: 一次独立（線形独立） |
 | covariance matrix | 共分散行列 | verified_d2l | covariance-matrix: A matrix containing covariances between pairs of random variables. | [east-ja-chapter-recommender-systems-ranking-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_recommender-systems/ranking.md#L29) |
 | normal equations | 正規方程式 | verified_external | normal-equations: Equations whose solution gives the least-squares fit under suitable conditions. | [east-stanford-ja-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-supervised-learning.md#L141) |
 | one-hot encoding | ワンホットエンコーディング | proposed | one-hot-encoding: A representation of a category as a vector with one active component. |  |
@@ -519,7 +519,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | variance-exploding | 分散爆発 | proposed | variance-exploding: Describing a diffusion process whose noise variance grows over time. |  |
 | classifier guidance | 分類器ガイダンス | proposed | classifier-guidance: A technique that steers a generative process using gradients from a classifier. |  |
 | classifier-free guidance | 分類器なしガイダンス | proposed | classifier-free-guidance: A technique that combines conditional and unconditional model predictions to steer generation. |  |
-| probability-flow ODE | 確率フローODE | proposed | probability-flow-ode: An ordinary differential equation whose evolving marginals match those of a related diffusion process. |  |
+| probability-flow ODE | 確率フロー ODE | proposed | probability-flow-ode: An ordinary differential equation whose evolving marginals match those of a related diffusion process. |  |
 | optimal transport | 最適輸送 | proposed | optimal-transport: The problem of moving probability mass between distributions while minimizing a transport cost. |  |
 | Wasserstein distance | ワッサースタイン距離 | proposed | wasserstein-distance: A distance between probability distributions based on optimal transport costs. |  |
 | mode collapse | モード崩壊 | proposed | mode-collapse: A generative-model failure in which generated samples cover too few modes of the data distribution. |  |
@@ -527,12 +527,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | image-to-image translation | 画像から画像への変換 | proposed | image-to-image-translation: Generating an image in a target domain from an input image. |  |
 | cycle consistency | サイクル一貫性 | proposed | cycle-consistency: A constraint that translating an input through a cycle of mappings reconstructs the input. |  |
 | critic loss | クリティック損失 | proposed | critic-loss: An objective used to train a critic to assess samples or outcomes. |  |
-| KV cache | KVキャッシュ | proposed | kv-cache: Stored attention keys and values reused during autoregressive generation. |  |
+| KV cache | KV キャッシュ | proposed | kv-cache: Stored attention keys and values reused during autoregressive generation. |  |
 | grouped-query attention | グループ化クエリアテンション | proposed | grouped-query-attention: An attention design in which groups of query heads share key and value heads. |  |
 | attention sink | アテンションシンク | proposed | attention-sink: A token or position receiving substantial attention weight across many queries. |  |
-| transformer block | Transformerブロック | proposed | transformer-block: A repeated transformer component combining attention and feedforward transformations. |  |
+| transformer block | Transformer ブロック | proposed | transformer-block: A repeated transformer component combining attention and feedforward transformations. |  |
 | residual stream | 残差ストリーム | proposed | residual-stream: The sequence of representations passed between transformer blocks through residual connections. |  |
-| vision transformer | ビジョンTransformer | proposed | vision-transformer: A transformer architecture that processes images as sequences of patches. |  |
+| vision transformer | ビジョン Transformer | proposed | vision-transformer: A transformer architecture that processes images as sequences of patches. |  |
 | position interpolation | 位置補間 | proposed | position-interpolation: A technique that rescales positional coordinates to extend a model's usable context. |  |
 | relative position | 相対位置 | verified_d2l | relative-position: The displacement between positions in a sequence. | [east-ja-chapter-computer-vision-anchor-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_computer-vision/anchor.md#L331) |
 | prefill | プレフィル | proposed | prefill: The initial processing of a prompt before autoregressive decoding. |  |
@@ -550,12 +550,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | grouped convolution | グループ畳み込み | proposed | grouped-convolution: A convolution that partitions input and output channels into groups. |  |
 | exponential moving average | 指数移動平均 | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
 | inverted dropout | 逆ドロップアウト | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
-| He initialization | He初期化 | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
-| GELU | GELU | proposed | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. |  |
+| He initialization | He 初期化 | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
+| GELU | GELU | invariant | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | generalization gap | 汎化ギャップ | proposed | generalization-gap: The difference between a model's training performance and its performance on unseen data. |  |
 | hypothesis class | 仮説クラス | proposed | hypothesis-class: The set of candidate functions or models considered by a learning method. |  |
 | uniform convergence | 一様収束 | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
-| VC dimension | VC次元 | verified_external | vc-dimension: A measure of the capacity of a class of binary classifiers. | [east-stanford-ja-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-supervised-learning.md#L507) |
+| VC dimension | VC 次元 | verified_external | vc-dimension: A measure of the capacity of a class of binary classifiers. | [east-stanford-ja-cs-229-supervised-learning-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-supervised-learning.md#L507) |
 | adaptive overfitting | 適応的過学習 | proposed | adaptive-overfitting: Overfitting that arises from repeatedly making decisions using the same evaluation data. |  |
 | interpolation threshold | 補間閾値 | proposed | interpolation-threshold: A model-capacity threshold at which a model can fit the training data exactly. |  |
 | logit | ロジット | verified_d2l | logit: An unnormalized score used as an input to a probability transformation. | [east-ja-chapter-linear-networks-softmax-regression-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_linear-networks/softmax-regression.md#L59) |
@@ -611,7 +611,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | dynamic range | ダイナミックレンジ | proposed | dynamic-range: The range of magnitudes that a numerical representation or signal can accommodate. |  |
 | training throughput | 訓練スループット | proposed | training-throughput: The amount of training work completed per unit time. |  |
 | soft actor-critic | ソフトアクタークリティック | proposed | soft-actor-critic: An off-policy actor-critic algorithm that incorporates entropy into its objective. |  |
-| deep Q-network | 深層Qネットワーク | proposed | deep-q-network: A neural network trained to approximate action values for Q-learning. |  |
+| deep Q-network | 深層 Q ネットワーク | proposed | deep-q-network: A neural network trained to approximate action values for Q-learning. |  |
 | proximal policy optimization | 近接方策最適化 | proposed | proximal-policy-optimization: A policy optimization method that limits the effect of overly large policy updates. |  |
 | trust region | 信頼領域 | proposed | trust-region: A neighborhood within which an optimization update is constrained or its approximation is trusted. |  |
 | offline reinforcement learning | オフライン強化学習 | proposed | offline-reinforcement-learning: Learning a policy from a fixed dataset without further environment interaction. |  |
@@ -631,28 +631,28 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | random vector | 確率ベクトル | proposed | random-vector: A vector whose components are random variables. |  |
 | multivariate Gaussian | 多変量ガウス分布 | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
 | positive semidefinite | 半正定値 | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
-| positive definite matrix | 正定値行列 | proposed | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. |  |
-| symmetric matrix | 対称行列 | proposed | symmetric-matrix: A matrix equal to its transpose. |  |
+| positive definite matrix | 正定値行列 | verified_external | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. | kyoto-u-linalg-sekido: 正定値行列 |
+| symmetric matrix | 対称行列 | verified_external | symmetric-matrix: A matrix equal to its transpose. | kyoto-u-linalg-sekido: 対称行列 |
 | diagonal matrix | 対角行列 | verified_external | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. | [east-stanford-ja-cs-229-linear-algebra-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-linear-algebra.md#L58) |
 | orthogonal matrix | 直交行列 | verified_d2l | orthogonal-matrix: A square matrix whose columns form an orthonormal set. | [east-ja-chapter-appendix-mathematics-for-deep-learning-eigendecomposition-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_appendix-mathematics-for-deep-learning/eigendecomposition.md#L160) |
 | unit vector | 単位ベクトル | proposed | unit-vector: A vector whose norm equals one. |  |
-| vector space | ベクトル空間 | proposed | vector-space: A set of vectors closed under addition and scalar multiplication. |  |
-| subspace | 部分空間 | proposed | subspace: A subset that is itself a vector space under the inherited operations. |  |
+| vector space | ベクトル空間 | verified_external | vector-space: A set of vectors closed under addition and scalar multiplication. | kyoto-u-linalg-sekido: ベクトル空間（線形空間） |
+| subspace | 部分空間 | verified_external | subspace: A subset that is itself a vector space under the inherited operations. | kyoto-u-linalg-sekido: 部分空間 |
 | inner product | 内積 | proposed | inner-product: An operation generalizing the dot product and inducing notions of length and angle. |  |
 | outer product | 外積 | proposed | outer-product: A matrix formed by multiplying each component of one vector by each component of another. |  |
-| quadratic form | 二次形式 | proposed | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. |  |
+| quadratic form | 二次形式 | verified_external | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. | kyoto-u-linalg-sekido: 二次形式 |
 | quadratic function | 二次関数 | proposed | quadratic-function: A function containing terms of degree at most two. |  |
 | linear system | 連立一次方程式 | proposed | linear-system: A collection of linear equations to be satisfied simultaneously. |  |
 | least squares | 最小二乗法 | proposed | least-squares: A method for fitting a model by minimizing a sum of squared residuals. |  |
 | residual | 残差 | proposed | residual: The difference between an observed value and its fitted or predicted value. |  |
 | ill-conditioned | 悪条件 | proposed | ill-conditioned: Describing a problem whose solution is highly sensitive to small perturbations. |  |
-| singular matrix | 特異行列 | proposed | singular-matrix: A square matrix that does not have an inverse. |  |
-| invertible matrix | 可逆行列 | proposed | invertible-matrix: A square matrix with an inverse. |  |
+| singular matrix | 特異行列 | verified_external | singular-matrix: A square matrix that does not have an inverse. | kyoto-u-linalg-sekido: 特異行列（非正則行列） |
+| invertible matrix | 可逆行列 | verified_external | invertible-matrix: A square matrix with an inverse. | kyoto-u-linalg-sekido: 正則行列（可逆行列） |
 | pseudoinverse | 擬似逆行列 | verified_external | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. | review-ja-b0697274fe: page |
-| orthonormal basis | 正規直交基底 | proposed | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. |  |
+| orthonormal basis | 正規直交基底 | verified_external | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. | kyoto-u-linalg-sekido: 正規直交基底 |
 | basis vector | 基底ベクトル | proposed | basis-vector: A vector belonging to a basis of a vector space. |  |
 | eigendecomposition | 固有値分解 | proposed | eigendecomposition: A matrix factorization using its eigenvalues and eigenvectors when the required conditions hold. |  |
-| singular value | 特異値 | proposed | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. |  |
+| singular value | 特異値 | verified_external | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. | pfn-chainer-linalg: 特異値 |
 | left singular vector | 左特異ベクトル | proposed | left-singular-vector: A vector in the output-space orthonormal basis of a singular value decomposition. |  |
 | right singular vector | 右特異ベクトル | proposed | right-singular-vector: A vector in the input-space orthonormal basis of a singular value decomposition. |  |
 | low-rank approximation | 低ランク近似 | proposed | low-rank-approximation: An approximation to a matrix using a matrix with smaller rank. |  |
@@ -696,7 +696,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sample mean | 標本平均 | verified_external | sample-mean: The arithmetic average of observed sample values. | [east-stanford-ja-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-probability.md#L309) |
 | sample variance | 標本分散 | verified_external | sample-variance: A statistic measuring dispersion of observed values around their sample mean. | [east-stanford-ja-cs-229-probability-md](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ja/cs-229-probability.md#L333) |
 | population mean | 母平均 | proposed | population-mean: The expected value of a variable in the population under study. |  |
-| sampling error | 標本誤差 | proposed | sampling-error: The difference between a sample-based estimate and the corresponding population quantity due to sampling. |  |
+| sampling error | サンプリング誤差 | proposed | sampling-error: The difference between a sample-based estimate and the corresponding population quantity due to sampling. |  |
 | estimator variance | 推定量の分散 | proposed | estimator-variance: The variance of an estimator's sampling distribution. |  |
 | unbiased estimator | 不偏推定量 | proposed | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. |  |
 | consistent estimator | 一致推定量 | proposed | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. |  |
@@ -725,7 +725,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | consistency model | 一貫性モデル | proposed | consistency-model: A model trained to give consistent outputs at points on the same generation trajectory. |  |
 | consistency distillation | 一貫性蒸留 | proposed | consistency-distillation: Training a consistency model using neighboring trajectory points produced by a teacher model. |  |
 | adaptive layer norm | 適応的層正規化 | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
-| adaLN-Zero | adaLN-Zero | proposed | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. |  |
+| adaLN-Zero | adaLN-Zero | invariant | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | modelability | モデル化のしやすさ | proposed | modelability: The ease with which a representation can be learned by a generative model. |  |
 | forward posterior | 順事後分布 | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
 | binary classification | 二値分類 | verified_external | binary-classification: The task of assigning each input to one of two classes. | review-ja-20063164f9: page |
@@ -739,7 +739,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | false positive | 偽陽性 | verified_external | false-positive: A negative example incorrectly classified as positive. | review-ja-c39ba51be7: page |
 | true negative | 真陰性 | proposed | true-negative: A negative example correctly classified as negative. |  |
 | false negative | 偽陰性 | proposed | false-negative: A positive example incorrectly classified as negative. |  |
-| F1 score | F1スコア | proposed | f1-score: The harmonic mean of precision and recall. |  |
+| F1 score | F1 スコア | proposed | f1-score: The harmonic mean of precision and recall. |  |
 | receiver operating characteristic | 受信者動作特性曲線 | proposed | receiver-operating-characteristic: A curve showing true-positive rate against false-positive rate across thresholds. |  |
 | area under the curve | 曲線下面積 | proposed | area-under-the-curve: A scalar summary obtained by integrating a performance curve. |  |
 | class probability | クラス確率 | proposed | class-probability: The probability assigned to a class for an input. |  |
@@ -752,7 +752,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | test error | テスト誤差 | proposed | test-error: The prediction error measured on a held-out test set. |  |
 | training error | 訓練誤差 | proposed | training-error: The prediction error measured on the training set. |  |
 | population risk | 母集団リスク | proposed | population-risk: Expected loss under the population data distribution. |  |
-| generalization error | 汎化誤差 | proposed | generalization-error: The expected prediction error on examples from a target distribution. |  |
+| generalization error | 汎化誤差 | verified_external | generalization-error: The expected prediction error on examples from a target distribution. | kyoto-u-rims-opt-suzuki: 汎化誤差 |
 | regularization strength | 正則化強度 | proposed | regularization-strength: A parameter controlling the influence of a regularization term. |  |
 | model capacity | モデル容量 | verified_external | model-capacity: The expressive or fitting ability of a model class. | [east-google-ml-ja-metrics](https://developers.google.com/machine-learning/glossary/metrics?hl=ja#model-capacity) |
 | model complexity | モデルの複雑さ | verified_d2l | model-complexity: A measure of the flexibility or structural richness of a model. | [east-ja-chapter-multilayer-perceptrons-underfit-overfit-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_multilayer-perceptrons/underfit-overfit.md#L44) |
@@ -901,8 +901,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | causal masking | 因果マスキング | proposed | causal-masking: Preventing a sequence position from using information from future positions. |  |
 | padding mask | パディングマスク | proposed | padding-mask: A mask preventing padding positions from contributing to a computation. |  |
 | absolute position | 絶対位置 | proposed | absolute-position: A position represented relative to the beginning or another fixed reference. |  |
-| transformer encoder | Transformerエンコーダ | proposed | transformer-encoder: A transformer component that builds contextual representations of an input sequence. |  |
-| transformer decoder | Transformerデコーダ | proposed | transformer-decoder: A transformer component that generates output using causal attention, often with cross-attention. |  |
+| transformer encoder | Transformer エンコーダ | proposed | transformer-encoder: A transformer component that builds contextual representations of an input sequence. |  |
+| transformer decoder | Transformer デコーダ | proposed | transformer-decoder: A transformer component that generates output using causal attention, often with cross-attention. |  |
 | autoregressive decoding | 自己回帰デコーディング | proposed | autoregressive-decoding: Generating a sequence one element at a time using previously generated elements as context. |  |
 | text generation | テキスト生成 | proposed | text-generation: Producing text with a model, optionally conditioned on a prompt or context. |  |
 | sequence generation | 系列生成 | proposed | sequence-generation: Producing an ordered sequence of model outputs. |  |
@@ -953,12 +953,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | signal-to-noise ratio | 信号対雑音比 | proposed | signal-to-noise-ratio: A ratio comparing signal strength with noise strength. |  |
 | clean sample | クリーンサンプル | proposed | clean-sample: An uncorrupted data example used as a target or starting point for a noising process. |  |
 | forward diffusion | 順拡散 | proposed | forward-diffusion: The process that progressively adds noise to data in a diffusion model. |  |
-| reverse-time SDE | 逆時間SDE | proposed | reverse-time-sde: A stochastic differential equation describing dynamics run backward in time under suitable conditions. |  |
+| reverse-time SDE | 逆時間 SDE | proposed | reverse-time-sde: A stochastic differential equation describing dynamics run backward in time under suitable conditions. |  |
 | reverse transition | 逆遷移 | proposed | reverse-transition: A transition used to move from a noisier state toward a less noisy state. |  |
 | forward transition | 順遷移 | proposed | forward-transition: A transition that advances the forward noising process by one step. |  |
 | ancestral sampling | 祖先サンプリング | proposed | ancestral-sampling: Sampling sequentially from conditional distributions in a probabilistic model. |  |
-| DDPM | DDPM | proposed | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. |  |
-| DDIM | DDIM | proposed | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. |  |
+| DDPM | DDPM | invariant | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
+| DDIM | DDIM | invariant | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | variance schedule | 分散スケジュール | proposed | variance-schedule: A sequence specifying the variance of noise across steps. |  |
 | velocity prediction | 速度予測 | proposed | velocity-prediction: Estimating a velocity target describing movement along a generative path. |  |
 | score estimate | スコア推定 | proposed | score-estimate: An estimate of the gradient of a log probability density. |  |
@@ -967,7 +967,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | conditional denoising | 条件付きノイズ除去 | proposed | conditional-denoising: Denoising while using additional conditioning information. |  |
 | guidance scale | ガイダンス強度 | proposed | guidance-scale: A parameter controlling the strength of conditional guidance during generation. |  |
 | class conditioning | クラス条件付け | proposed | class-conditioning: Using a class label to guide a model's predictions or generation. |  |
-| diffusion transformer | 拡散Transformer | proposed | diffusion-transformer: A transformer architecture used as a network in a diffusion model. |  |
+| diffusion transformer | 拡散 Transformer | proposed | diffusion-transformer: A transformer architecture used as a network in a diffusion model. |  |
 | variational autoencoder | 変分オートエンコーダ | proposed | variational-autoencoder: A latent-variable generative model trained using a variational objective. |  |
 | reconstruction error | 再構成誤差 | proposed | reconstruction-error: A measure of the difference between a reconstruction and the original or target. |  |
 | bottleneck | ボトルネック | proposed | bottleneck: A constrained intermediate representation that limits information or computation. |  |
@@ -1068,7 +1068,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | multi-fidelity optimization | 多忠実度最適化 | proposed | multi-fidelity-optimization: Optimization that uses evaluations at different costs and levels of accuracy. |  |
 | fidelity | 忠実度 | proposed | fidelity: The degree to which an approximation or evaluation represents a target process or result. |  |
 | successive halving | 逐次半減 | proposed | successive-halving: A procedure that repeatedly allocates more resources to a shrinking set of candidates. |  |
-| Hyperband | Hyperband | proposed | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. |  |
+| Hyperband | Hyperband | invariant | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | noisy objective | ノイズのある目的関数 | proposed | noisy-objective: An objective whose observed evaluations vary because of randomness or measurement noise. |  |
 | hyperparameter configuration | ハイパーパラメータ設定 | proposed | hyperparameter-configuration: A particular selection of hyperparameter values. |  |
 | asynchronous scheduling | 非同期スケジューリング | proposed | asynchronous-scheduling: Allocating work as resources become available without requiring all concurrent jobs to finish together. |  |
@@ -1102,7 +1102,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | minimum description length | 最小記述長 | proposed | minimum-description-length: A principle selecting models using the combined description length of model and data. |  |
 | description length | 記述長 | proposed | description-length: The length of an encoding of an object, model, or dataset. |  |
 | total variation distance | 全変動距離 | proposed | total-variation-distance: A measure of the largest difference in probability assigned to the same event by two distributions. |  |
-| f-divergence | fダイバージェンス | proposed | f-divergence: A family of divergences defined using a convex function of a density ratio. |  |
+| f-divergence | f ダイバージェンス | proposed | f-divergence: A family of divergences defined using a convex function of a density ratio. |  |
 | density ratio | 密度比 | proposed | density-ratio: The ratio of two probability densities evaluated at the same point. |  |
 | rate-distortion | レート歪み | proposed | rate-distortion: The tradeoff between compression rate and reconstruction distortion. |  |
 | distortion measure | 歪み尺度 | proposed | distortion-measure: A function quantifying the difference between an original object and its reconstruction. |  |
@@ -1111,7 +1111,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | channel coding | 通信路符号化 | proposed | channel-coding: Encoding messages to support reliable communication through a channel. |  |
 | contrastive learning | 対照学習 | proposed | contrastive-learning: Learning representations by distinguishing related examples from alternatives. |  |
 | contrastive loss | 対照損失 | proposed | contrastive-loss: A loss encouraging specified examples to be similar or different in representation. |  |
-| InfoNCE | InfoNCE | proposed | infonce: A contrastive objective using one positive example and sampled alternatives. |  |
+| InfoNCE | InfoNCE | invariant | infonce: A contrastive objective using one positive example and sampled alternatives. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | negative pair | 負のペア | proposed | negative-pair: A pair of examples treated as dissimilar or unmatched in a contrastive objective. |  |
 | positive pair | 正のペア | proposed | positive-pair: A pair of examples treated as related or matched in a contrastive objective. |  |
 | natural parameter | 自然パラメータ | proposed | natural-parameter: A parameter multiplying sufficient statistics in an exponential-family representation. |  |
@@ -1131,7 +1131,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | global error | 大域誤差 | proposed | global-error: The accumulated difference between a numerical solution and the exact solution over an interval. |  |
 | adaptive step size | 適応的ステップサイズ | proposed | adaptive-step-size: A step size adjusted during computation according to an error or performance criterion. |  |
 | stability region | 安定領域 | proposed | stability-region: The set of step and problem parameters for which a numerical method remains stable. |  |
-| numerical solver | 数値ソルバー | proposed | numerical-solver: An algorithm that approximates the solution of a mathematical problem. |  |
+| numerical solver | 数値ソルバ | proposed | numerical-solver: An algorithm that approximates the solution of a mathematical problem. |  |
 | linear stability | 線形安定性 | proposed | linear-stability: The behavior of small perturbations determined by the linearization around a solution. |  |
 | continuous normalizing flow | 連続正規化フロー | proposed | continuous-normalizing-flow: A generative model using continuous-time invertible dynamics to transform a distribution. |  |
 | Jacobian determinant | ヤコビ行列式 | verified_external | jacobian-determinant: The determinant of a transformation's Jacobian, describing local volume scaling. | review-ja-f83d8eb4de: page |
@@ -1140,23 +1140,23 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | multi-query attention | マルチクエリアテンション | proposed | multi-query-attention: An attention variant in which multiple query heads share a single key-value head. |  |
 | query head | クエリヘッド | proposed | query-head: An attention head that produces queries used to weight values. |  |
 | induction head | 誘導ヘッド | proposed | induction-head: An attention head associated with continuing a repeated token pattern from earlier context. |  |
-| QK circuit | QK回路 | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
-| OV circuit | OV回路 | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
+| QK circuit | QK 回路 | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
+| OV circuit | OV 回路 | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
 | feedforward block | フィードフォワードブロック | proposed | feedforward-block: A network component applying feedforward transformations within a larger model. |  |
-| RMSNorm | RMSNorm | proposed | rmsnorm: A normalization layer that rescales activations using their root mean square. |  |
-| ALiBi | ALiBi | proposed | alibi: A positional attention method using distance-dependent linear biases. |  |
+| RMSNorm | RMSNorm | invariant | rmsnorm: A normalization layer that rescales activations using their root mean square. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
+| ALiBi | ALiBi | invariant | alibi: A positional attention method using distance-dependent linear biases. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | sparse attention | スパースアテンション | proposed | sparse-attention: Attention in which only a subset of query-key pairs is computed or used. |  |
 | linear attention | 線形アテンション | proposed | linear-attention: An attention formulation designed to reduce scaling cost by changing the computation's factorization. |  |
 | quadratic complexity | 二乗計算量 | proposed | quadratic-complexity: Cost that grows proportionally to the square of a problem-size measure. |  |
 | tokens per second | 毎秒トークン数 | proposed | tokens-per-second: A throughput measure counting tokens processed or generated per unit time. |  |
 | head dimension | ヘッド次元 | proposed | head-dimension: The dimension of the representation associated with an attention head. |  |
-| weight tying | 重み結合 | proposed | weight-tying: Sharing parameters between two or more model components, such as input and output embeddings. |  |
+| weight tying | 重み共有 | proposed | weight-tying: Sharing parameters between two or more model components, such as input and output embeddings. |  |
 | embedding table | 埋め込みテーブル | proposed | embedding-table: A table mapping discrete items to learned vectors. |  |
 | output projection | 出力射影 | proposed | output-projection: A learned transformation mapping internal representations to an output space. |  |
 | induction circuit | 誘導回路 | proposed | induction-circuit: A mechanism associated with retrieving and continuing repeated patterns in a sequence. |  |
 | attention pattern | アテンションパターン | proposed | attention-pattern: The distribution of attention weights across sequence positions. |  |
 | softmax normalization | ソフトマックス正規化 | proposed | softmax-normalization: Transforming scores to nonnegative values that sum to one using softmax. |  |
-| top-k routing | Top-kルーティング | proposed | top-k-routing: Routing each input to the k experts with the highest selection scores. |  |
+| top-k routing | Top-k ルーティング | proposed | top-k-routing: Routing each input to the k experts with the highest selection scores. |  |
 | expert parallelism | エキスパート並列 | proposed | expert-parallelism: Distributing expert components or their computation across devices. |  |
 | shared expert | 共有エキスパート | proposed | shared-expert: An expert component used across inputs or routes in a mixture-of-experts system. |  |
 | compute budget | 計算予算 | proposed | compute-budget: The computational resources allocated to a training or inference task. |  |
@@ -1173,19 +1173,19 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | floating-point format | 浮動小数点形式 | proposed | floating-point-format: A representation specifying how floating-point values are encoded. |  |
 | loss scaling | 損失スケーリング | proposed | loss-scaling: Scaling a loss during mixed-precision training to preserve small gradient values. |  |
 | activation memory | 活性化メモリ | proposed | activation-memory: Memory occupied by intermediate activations during a computation. |  |
-| all-gather | all-gather | proposed | all-gather: A collective operation that gathers contributions from all workers and distributes them to each. |  |
-| reduce-scatter | reduce-scatter | proposed | reduce-scatter: A collective operation that reduces worker contributions and distributes result partitions. |  |
+| all-gather | all-gather | invariant | all-gather: A collective operation that gathers contributions from all workers and distributes them to each. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
+| reduce-scatter | reduce-scatter | invariant | reduce-scatter: A collective operation that reduces worker contributions and distributes result partitions. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | batching | バッチ化 | proposed | batching: Grouping multiple examples or requests for joint processing. |  |
 | perceptual compression | 知覚圧縮 | proposed | perceptual-compression: Compression that preserves perceptually important information while discarding less visible detail. |  |
 | semantic compression | 意味圧縮 | proposed | semantic-compression: Compression that retains higher-level content while reducing lower-level detail. |  |
-| Reflow | Reflow | proposed | reflow: A procedure that uses generated trajectories to construct straighter generative paths. |  |
+| Reflow | Reflow | invariant | reflow: A procedure that uses generated trajectories to construct straighter generative paths. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | consistency training | 一貫性訓練 | proposed | consistency-training: Training a model to produce consistent outputs at related points along a trajectory. |  |
 | reference velocity | 参照速度 | proposed | reference-velocity: A target velocity used to train or compare a learned flow model. |  |
 | stop-gradient | 勾配停止 | proposed | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. |  |
 | prior term | 事前項 | proposed | prior-term: The term of a diffusion likelihood bound comparing the forward chain endpoint with the prior. |  |
 | denoising term | ノイズ除去項 | proposed | denoising-term: A term of a diffusion likelihood bound comparing learned reverse steps with forward posteriors. |  |
 | reconstruction term | 再構成項 | proposed | reconstruction-term: A term of a diffusion likelihood bound measuring reconstruction of the data from a latent state. |  |
-| Mamba | Mamba | proposed | mamba: A sequence architecture using input-dependent selective state space dynamics. |  |
+| Mamba | Mamba | invariant | mamba: A sequence architecture using input-dependent selective state space dynamics. | author-ruling-ja-2026-12-02: ja/style.md §3.2, §7.2, §10.3 |
 | critic | クリティック | proposed | critic-generative: A learned function that scores real and generated samples in an adversarial objective. |  |
 | model | モデル | verified_d2l | model: A mathematical or computational representation used to describe data or make predictions. | [east-ja-chapter-linear-networks-linear-regression-md](https://github.com/d2l-ai/d2l-ja/blob/f84fb229198b49f2dc532ca72ce72b5611a124cb/chapter_linear-networks/linear-regression.md#L16) |
 | training | 訓練 | verified_external | training: The process of fitting a model using data and a learning objective. | review-ja-8d0a10bc15: page |
@@ -1197,28 +1197,28 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | batch | バッチ | proposed | batch: A set of examples processed together in one forward/backward pass (the full dataset in batch gradient descent, or a minibatch). |  |
 | advantage | アドバンテージ | proposed | advantage: In reinforcement learning, how much better an action is than the policy's average action in a state: A(s, a) = Q(s, a) - V(s). |  |
 | cost | コスト | proposed | cost: The resources an operation consumes: time, memory, energy or money (computational cost). |  |
-| input |  | unresolved | input: The data or values fed into a model, layer or operation. |  |
-| output |  | unresolved | output: The values a model, layer or operation produces. |  |
-| parameter |  | unresolved | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. |  |
-| window |  | unresolved | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
-| patch |  | unresolved | patch: A small rectangular region of an input image or feature map. |  |
-| edge |  | unresolved | edge: A boundary in an image where intensity changes sharply. |  |
-| stack |  | unresolved | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
-| framework |  | unresolved | framework: A software library for building and training models, such as PyTorch or JAX. |  |
-| code |  | unresolved | program-code: Program text written in a programming language. |  |
-| dense layer |  | unresolved | dense-layer: A layer in which every output depends on every input through a learned weight. |  |
-| vertical |  | unresolved | vertical: Running from top to bottom, as a vertical edge or axis. |  |
-| notebook |  | unresolved | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
-| image |  | unresolved | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
-| locality |  | unresolved | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
-| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
-| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
-| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
-| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
-| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
-| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
-| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
-| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
-| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
-| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
-| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |
+| input | 入力 | verified_external | input: The data or values fed into a model, layer or operation. | pfn-chainer-nn: 13章 ニューラルネットワークの基礎 |
+| output | 出力 | verified_external | output: The values a model, layer or operation produces. | pfn-chainer-nn: 13章 ニューラルネットワークの基礎 |
+| parameter | パラメータ | verified_external | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. | pfn-chainer-nn: 13章 重みとバイアス（パラメータ） |
+| window | ウィンドウ | proposed | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
+| patch | パッチ | proposed | patch: A small rectangular region of an input image or feature map. |  |
+| edge | エッジ | proposed | edge: A boundary in an image where intensity changes sharply. |  |
+| stack | スタック | proposed | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
+| framework | フレームワーク | verified_external | framework: A software library for building and training models, such as PyTorch or JAX. | pfn-chainer-nn: 13章 ディープラーニングのフレームワーク |
+| code | コード | verified_external | program-code: Program text written in a programming language. | utokyo-ipp-numpy: Python プログラミング入門 |
+| dense layer | 全結合層 | verified_external | dense-layer: A layer in which every output depends on every input through a learned weight. | pfn-chainer-nn: 13.2 全結合層 |
+| vertical | 垂直 | proposed | vertical: Running from top to bottom, as a vertical edge or axis. |  |
+| notebook | ノートブック | verified_external | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. | utokyo-ipp-numpy: Jupyter Notebook の使い方 |
+| image | 画像 | verified_external | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. | pfn-chainer-nn: 13章 画像データの入力 |
+| locality | 局所性 | proposed | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
+| entry | 要素 | verified_external | element: A single value at an index of a matrix or tensor. | pfn-chainer-linalg: 5章 ベクトル・行列の要素（成分） |
+| edge map | エッジマップ | proposed | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
+| flatten | 平坦化する | proposed | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
+| banded matrix | 帯行列 | verified_external | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. | kyoto-u-linalg-sekido: 特殊な正方行列（対角行列・帯行列） |
+| built-in | 組み込み | verified_external | built-in: Provided by the language or framework as part of its standard implementation. | utokyo-ipp-numpy: 組み込み関数・組み込み型 |
+| deep learning | 深層学習 | verified_external | deep-learning: Machine learning with multiple layers of learned representations. | utokyo-matsuo-dl: Deep Learning 基礎講座（深層学習） |
+| machine learning | 機械学習 | verified_external | machine-learning: The study of algorithms that improve at a task through experience. | utokyo-matsuo-dl: 機械学習と深層学習 |
+| array | 配列 | verified_external | array: An indexed container of values arranged along one or more axes. | utokyo-ipp-numpy: 5-3 NumPy ライブラリ（多次元配列） |
+| optimizer | オプティマイザ | verified_external | optimizer: An algorithm that updates model parameters to optimize an objective. | pfn-chainer-nn: 13章 最適化手法（オプティマイザ） |
+| post-training | 事後学習 | verified_external | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. | utokyo-matsuo-llm: 大規模言語モデルの事前学習と事後学習 |
+| standard normal distribution | 標準正規分布 | verified_external | standard-normal-distribution: The normal distribution with mean zero and variance one. | pfn-chainer-probstat: 6章 正規分布と標準正規分布 N(0, 1) |

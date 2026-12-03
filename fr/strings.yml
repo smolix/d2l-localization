@@ -1,0 +1,225 @@
+# UI strings and settings for Français (fr): the D2L_LOCALE_FILE of `l10n build fr`.
+# Generated from d2l-neu i18n/en.yml; all keys translated into French and verified against fr/style.md.
+
+# ── Language settings (not strings) ─────────────────────────────────────────
+code: "fr"
+lang: "fr"
+dir: "ltr"
+site.hosts: ["fr.d2l.ai"]
+site.languages_url: "https://d2l-data.smola.org/site/languages.json"
+forum.mode: "english"
+forum.category: 5
+forum.url: "https://d2l.discourse.group"
+fonts.html.sans: "'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+fonts.html.mono: "'JetBrains Mono', ui-monospace, monospace"
+fonts.html.google: []
+fonts.pdf.main: "SourceSerif4"
+fonts.pdf.sans: "SourceSans3"
+fonts.pdf.mono: "Inconsolata"
+fonts.pdf.cjk: null
+fonts.pdf.cjk_sans: null
+fonts.pdf.cjk_mono: null
+fonts.pdf.arabic: null
+fonts.pdf.arabic_sans: null
+fonts.emphasis: "italic"
+pdf.lang: "fr"
+
+# ── Book ─────────────────────────────────────────────────────────────────────
+book.title: "Dive into Deep Learning"
+book.exercises_heading: "Exercices"
+book.discussions_link: "Discussions"
+
+# ── Navbar (_quarto.yml) ─────────────────────────────────────────────────────
+nav.slides: "Diapositives"
+nav.courses: "Cours"
+nav.github: "GitHub"
+nav.discuss: "Discuter"
+nav.pdf: "PDF"
+nav.pdf_parts: "Parties (PyTorch)"
+nav.part_basics: "Fondamentaux"
+nav.part_advanced: "Sujets avancés"
+nav.part_language_models: "Modèles de langage"
+nav.part_mathematics: "Mathématiques pour l'apprentissage profond"
+nav.notebooks: "Notebooks"
+nav.language: "Langue"
+
+# ── Right-sidebar Slides block (_d2l-tabs.html) ──────────────────────────────
+toc_slides.label: "Diapositives · {fw}"
+toc_slides.label_missing: "Diapositives · {fw} non disponibles"
+toc_slides.html: "HTML"
+toc_slides.pdf: "PDF"
+toc_slides.pptx: "PowerPoint"
+toc_slides.latex: "LaTeX"
+toc_slides.open_html: "Ouvrir les diapositives {fw} de cette section"
+toc_slides.open_pdf: "Ouvrir les diapositives {fw} en PDF (Beamer)"
+toc_slides.open_pptx: "Télécharger les diapositives {fw} au format PowerPoint modifiable"
+toc_slides.open_latex: "Télécharger les sources LaTeX (Beamer) des diapositives {fw} (zip)"
+toc_slides.export_missing: "Pas encore disponible pour ces diapositives"
+toc_slides.deck_missing: "Aucune présentation {fw}. Disponible en : {list}"
+toc_slides.none: "Aucune diapositive pour cette section"
+
+# ── Share buttons (_d2l-tabs.html) ───────────────────────────────────────────
+share.label: "Partager"
+share.x: "Partager sur X (Twitter)"
+share.facebook: "Partager sur Facebook"
+share.threads: "Partager sur Threads"
+share.linkedin: "Partager sur LinkedIn"
+
+# ── Run-notebook block (_d2l-notebooks.html) ─────────────────────────────────
+notebook.label: "Exécuter le notebook · {fw}"
+notebook.colab: "Colab"
+notebook.kaggle: "Kaggle"
+notebook.download: "Télécharger"
+notebook.unavailable: "Notebook indisponible"
+notebook.unavailable_title: "Aucun notebook hébergé n'est disponible pour cette page"
+notebook.open_colab: "Ouvrir le notebook {fw} dans Colab"
+notebook.open_kaggle: "Importer le notebook {fw} dans Kaggle"
+notebook.kaggle_missing: "L'importation dans Kaggle n'est pas disponible pour ce notebook"
+notebook.open_download: "Télécharger le notebook {fw}"
+
+# ── Mobile navigation drawer (_d2l-mobilenav.html) ───────────────────────────
+mobilenav.open: "Ouvrir le menu"
+mobilenav.home: "Accueil"
+mobilenav.home_alt: "Dive into Deep Learning — accueil"
+mobilenav.close: "Fermer"
+mobilenav.contents: "Sommaire"
+mobilenav.menu: "Menu"
+
+# ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
+languages.current: "Langue actuelle"
+notfound.title: "Page introuvable"
+notfound.text: "Cette page n'existe pas dans cette édition du livre. Redirection vers la page d'accueil."
+notfound.link: "Aller à la page d'accueil"
+
+# ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
+deck.home_title: "Dive into Deep Learning — page d'accueil du livre"
+deck.book_chapter: "Chapitre du livre"
+deck.fullscreen: "Plein écran"
+deck.fullscreen_title: "Basculer l'affichage plein écran (raccourci : F)"
+deck.fullscreen_aria: "Basculer le plein écran"
+deck.fullscreen_exit_title: "Quitter le plein écran (Échap)"
+deck.fullscreen_mobile_title: "Basculer le plein écran sur mobile, iPad ou projecteur (raccourci : F)"
+deck.fullscreen_mobile_aria: "Basculer l'affichage plein écran"
+deck.presenter_title: "Ouvrir la vue présentateur dans une seconde fenêtre (raccourci : S)"
+deck.presenter_aria: "Vue présentateur"
+slides.code_label: "Entrée"
+slides.output_label: "Sortie"
+slides.cover: "{book}  ·  {sec}"
+slides.footer: "{sec} {title}  ·  {host}"
+slides.beamer_readme: |2
+  {title} ({sec}), {book}, https://{host}
+  Code source Beamer de la présentation ; se compile avec XeLaTeX (TeX Live 2022 ou ultérieur) :
+
+      xelatex {stem}.tex
+
+  Fichiers : {stem}.tex (la présentation), d2l-beamer.tex (le thème D2L), sizes.tex
+  (tailles de police ajustées image par image afin d'éviter tout débordement), figures/, d2l-logo.png.
+  Polices : utilise Source Sans 3 et Inconsolata si elles sont installées (gratuites sur Google Fonts),
+  sinon Source Sans Pro et Inconsolata (zi4) de TeX Live, sinon les polices par défaut.
+  Pour réutiliser une diapositive dans votre propre présentation Beamer, copiez-la avec les lignes
+  du préambule qui incluent \input{d2l-beamer} ; \dtlstart/\dtlend ne règlent que sa taille.
+
+# ── Slides landing page (tools/build_slides_index.py) ────────────────────────
+slides_index.title: "Diapositives"
+slides_index.page_title: "Diapositives – {book}"
+slides_index.lead: "Chaque section du livre s'accompagne d'une présentation de diapositives pour l'enseignement et l'auto-apprentissage, soit {n} présentations au total. Chaque présentation s'exécute dans le navigateur avec le code et les sorties du framework choisi ci-dessous. Vous pouvez également la télécharger en PDF, au format PowerPoint modifiable ou sous forme de sources LaTeX (Beamer) à adapter à votre propre cours."
+slides_index.framework: "Framework"
+slides_index.parts: "Parties"
+slides_index.chapter_overview: "Aperçu du chapitre"
+slides_index.read_chapter: "Lire ce chapitre dans le livre"
+slides_index.read_section: "Lire cette section dans le livre"
+slides_index.pdf: "PDF"
+slides_index.pptx: "PPTX"
+slides_index.latex: "LaTeX"
+slides_index.pdf_title: "Ouvrir cette présentation en PDF"
+slides_index.pptx_title: "Télécharger cette présentation au format PowerPoint modifiable"
+slides_index.latex_title: "Télécharger les sources LaTeX (Beamer) de cette présentation (zip)"
+slides_index.chapter: "Chapitre {n}"
+slides_index.chapters: "Chapitres {first}&ndash;{last}"
+slides_index.decks.one: "{n} présentation"
+slides_index.decks.other: "{n} présentations"
+slides_index.all_frameworks: "Les quatre frameworks"
+slides_index.only: "{list} uniquement"
+slides_index.list_and: "{head} et {last}"
+slides_index.list_sep: ", "
+slides_index.part_fallback: "Cette partie ne dispose pas de diapositives {fw} ; ses présentations s'ouvrent en {first}."
+
+# ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
+pdf.subtitle: "Édition {fw}"
+pdf.blurb: "Un livre interactif sur l'apprentissage profond mêlant code, mathématiques et discussions."
+pdf.references: "Références"
+pdf.chapter: "Chapitre"
+pdf.section: "Section"
+pdf.online_appendix: "l'annexe en ligne « {title} »"
+pdf.version: "{book}, version {date}."
+
+# ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
+notebooks.readme: |2
+  # {book} — Notebooks {fw}
+
+  Cette archive contient les notebooks {fw} déjà exécutés du livre, avec les sorties
+  calculées et les figures auxquelles ils renvoient, ainsi que le code source correspondant
+  de `d2l` et les fichiers d'environnements à versions figées.
+
+  Le code source le plus récent se trouve sur <https://github.com/smolix/d2l-neu>.
+
+  ## Configuration CPU (recommandée en premier)
+
+  Installez [uv](https://docs.astral.sh/uv/getting-started/installation/), puis exécutez :
+
+      uv venv --python 3.12
+      uv pip sync pylock.cpu.toml
+      uv run --no-sync jupyter lab
+
+  {cpu_note}## Configuration GPU NVIDIA
+
+  Sous Linux/x86-64 avec un pilote NVIDIA compatible, remplacez le fichier de verrouillage CPU ci-dessus :
+
+      uv pip sync pylock.gpu.toml
+      uv run --no-sync jupyter lab
+
+  Le fichier de verrouillage GPU dépend du framework ; vérifiez que `nvidia-smi` fonctionne
+  avant de l'utiliser. Les notebooks importent le backend par exemple ainsi :
+
+      from d2l import {mod} as d2l
+
+  Les sorties des notebooks sont consultables hors ligne. L'exécution des notebooks utilisant
+  des jeux de données ou des modèles préentraînés télécharge ces ressources lors de la première
+  utilisation et nécessite donc une connexion Internet ainsi que de l'espace disque supplémentaire.
+notebooks.cpu_note_pytorch: |2+
+  Les chapitres consacrés aux modèles de langage (`chapter_lm-*`) nécessitent Transformers et le
+  client OpenAI en plus de PyTorch : utilisez `pylock.lm-cpu.toml` (ou `pylock.lm-gpu.toml`) dans
+  un environnement virtuel distinct, par exemple `uv venv --python 3.12 .venv-lm`, puis
+  `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
+
+notebooks.cpu_note_mxnet: |2+
+  Sur Mac avec puce Apple Silicon, utilisez `pylock.cpu-macos.toml` au lieu de `pylock.cpu.toml`.
+
+# Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
+l10n.english_marker: "(en anglais)"
+l10n.chapter_not_translated: "Ce chapitre n'a pas encore été traduit. Il est disponible en anglais :"
+l10n.part_not_translated: "Cette partie n'a pas encore été traduite. Ses chapitres sont disponibles en anglais :"
+
+# Landing-page descriptions and controls (without overriding l10n.landing.country.*):
+l10n.landing.cover: "Couverture de la deuxième édition de Dive into Deep Learning"
+l10n.landing.basics_cover: "Couverture de Fondamentaux (PDF)"
+l10n.landing.advanced_cover: "Couverture de Sujets avancés (PDF)"
+l10n.landing.language_models_cover: "Couverture de Modèles de langage (PDF)"
+l10n.landing.math_cover: "Couverture de Mathématiques pour l'apprentissage profond (PDF)"
+l10n.landing.map: "Carte du monde indiquant chaque université ayant utilisé le livre dans ses cours"
+l10n.landing.plot: "Perte d'entraînement, perte de validation et exactitude de validation par époque ({fw})"
+l10n.landing.caption: "Perte d'entraînement, perte de validation et exactitude de validation sur dix époques ({fw})."
+l10n.landing.read: "Lire cette section"
+l10n.landing.colab: "Ouvrir dans Colab"
+l10n.landing.copied: "Copié"
+l10n.landing.confirmed: "Liens vers les pages de cours utilisant le livre dans {n} universités réparties dans {countries} pays :"
+l10n.landing.directory: "Les {n} universités, par pays"
+
+# Quarto language overrides (Quarto's _language-fr.yml prints "Table" instead of masculine "Tableau")
+quarto.crossref-tbl-title: "Tableau"
+quarto.crossref-tbl-prefix: "Tableau"
+quarto.callout-note-title: "Remarque"
+quarto.callout-tip-title: "Conseil"
+quarto.callout-warning-title: "Attention"
+quarto.callout-important-title: "Important"
+quarto.callout-caution-title: "Mise en garde"

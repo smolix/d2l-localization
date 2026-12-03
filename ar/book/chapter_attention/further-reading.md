@@ -2,7 +2,7 @@
 # قراءات إضافية
 
 <!--en:7ca3a29b-->
-طورت الأقسام السابقة تصميمًا نموذجيًا واحدًا لكل مكوّن من مكونات الطبقة: البحث بدالة softmax (:numref:`sec_queries-keys-values`)، وحساب الدرجات بالجداء النقطي المقيس والتقنيع (:numref:`sec_attention-scoring-functions`)، والانتباه الذاتي متعدد الرؤوس وانتباه الاستعلامات المجمعة (:numref:`sec_multihead-attention`)، والترميزات الموضعية (:numref:`sec_positional-information`)، وخوارزمية softmax الآنية المقسمة إلى بلاطات (:numref:`sec_attention-at-scale`)، وانتباه النافذة المنزلقة والانتباه الخطي (:numref:`sec_windowed-linear-attention`)، والدوائر التي تفسر الآلية (:numref:`sec_what-attention-computes`). ويقدم هذا القسم مسحًا للصيغ القريبة منها وللتحسينات المعمارية في النماذج الحديثة مفتوحة الأوزان وللمراجع الأصلية.
+طورت الأقسام السابقة تصميمًا نموذجيًا واحدًا لكل مكون من مكونات الطبقة: البحث بدالة softmax (:numref:`sec_queries-keys-values`)، وحساب الدرجات بالجداء النقطي المقيس والتقنيع (:numref:`sec_attention-scoring-functions`)، والانتباه الذاتي متعدد الرؤوس وانتباه الاستعلامات المجمعة (:numref:`sec_multihead-attention`)، والترميزات الموضعية (:numref:`sec_positional-information`)، وخوارزمية softmax الآنية المقسمة إلى بلاطات (:numref:`sec_attention-at-scale`)، وانتباه النافذة المنزلقة والانتباه الخطي (:numref:`sec_windowed-linear-attention`)، والدوائر التي تفسر الآلية (:numref:`sec_what-attention-computes`). ويقدم هذا القسم مسحًا للصيغ القريبة منها وللتحسينات المعمارية في النماذج الحديثة مفتوحة الأوزان وللمراجع الأصلية.
 
 <!--en:f9243964-->
 ## البحث وتطبيعه

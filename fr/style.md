@@ -566,8 +566,7 @@ Not checked:
 - The Académie française declaration and the circular of 2017 (§5), the
   *Lexique des règles typographiques en usage à l'Imprimerie nationale* (§2,
   §4) and the dictionary genders in §3.3: stated from the drafter's knowledge.
-- No French university course material and no printed French ML textbook was
-  read in full.
+- On 2026-11-26 no French university course material had yet been read in full; §13 adds direct verification against Mines Paris – PSL, Sorbonne Université, CNAM, École Polytechnique, Collège de France, and Sorbonne Paris Nord materials (2026-12-02).
 - Whether babel-french, loaded by `pdf.lang: "fr"`, changes list markers,
   caption separators or punctuation spacing in the PDFs.
 
@@ -581,8 +580,7 @@ and `protect.py`):
 - `typography: {nbsp: true}`: makes the build put no-break spaces into
   `10 000`, `24 GiB` and `45 %`.
 
-In `fr/strings.yml` (existing keys; the file does not exist yet, `l10n strings
-fr` creates it):
+In `fr/strings.yml` (configured and verified on 2026-12-02):
 
 - `quarto.crossref-tbl-title: "Tableau"` and `quarto.crossref-tbl-prefix:
   "Tableau"`: §2.1 writes *le*, *au*, *du* before table references. Without
@@ -654,7 +652,7 @@ Needs new code:
 
 ## 12. Proposed glossary corrections
 
-None of these is applied; the glossary file was not edited.
+All items below have been applied to `glossary/terms/fr.jsonl` (`glossary/notes/fr-style-guide-corrections.md` and the 2026-12-02 sweep in §13).
 
 | Concept | Now | Proposed | Reason |
 |---|---|---|---|
@@ -666,3 +664,15 @@ None of these is applied; the glossary file was not edited.
 | `tokenization` | segmentation en jetons | keep; add the verb *segmenter en jetons* and the agent noun for "tokenizer" (proposal: *segmenteur*, to confirm) | §3.5 needs the verb; "tokenizer" has no entry. |
 | `standard normal distribution` (no entry) | none | loi normale centrée réduite | The fixed French name; all three test translators chose it. |
 | `cross-correlation` | corrélation croisée | keep; note that signal processing says *intercorrélation* | All three translators and French deep-learning texts use *corrélation croisée*. |
+
+## 13. Academic verification and university terminology rulings (2026-12-02)
+
+Checked on 2026-12-02 against French university textbooks, lecture notes, and academic AI lexicons (`glossary/sources/fr-academic-2026-12-02.jsonl`, `glossary/review/fr-master-glossary.md`):
+
+- **Machine learning & deep learning courses:** [Mines Paris – PSL / Inria — Introduction au Machine Learning (Chloé-Agathe Azencott, 2022)](http://cazencott.info/dotclear/public/lectures/IntroML_Azencott_2022.pdf) (`apprentissage automatique`, `jeu d'entraînement`, `caractéristique`, `surapprentissage`, `sous-apprentissage`, `exactitude`, `précision`, `rappel`), [CNAM RCP209 — Réseaux convolutifs](https://cedric.cnam.fr/vertigo/cours/ml2/sessions/session10-reseaux-convolutifs/course.html) & [Optimisation](https://cedric.cnam.fr/vertigo/Cours/ml2/sessions/session09-optimisation/course.html) (`couche convolutive`, `couche dense`, `carte de caractéristiques`, `champ récepteur`, `remplissage`, `pas`, `pooling`, `dropout`, `contour`, `optimiseur`, `taux d'apprentissage`, `mini-lot`, `normalisation par lots`), [Collège de France — Apprentissage profond (Stéphane Mallat)](https://www.college-de-france.fr/fr/agenda/cours/apprentissage-face-la-malediction-de-la-grande-dimension/descente-de-gradient-et-reseaux-de-neurones), [École Polytechnique CSC_51054_EP — Apprentissage profond](https://synapses.polytechnique.fr/catalogue/2026-2027/ue/565/CSC-51054-EP-apprentissage-profond) (`transformeur`, `autoencodeur`, `grands modèles de langage`, `préentraînement`, `post-entraînement`, `réglage fin`), and [DataFranca — Lexique IA](https://datafranca.org/wiki/Normalisation_par_lots) (`jeton`, `plongement`, `paramètre`, `hyperparamètre`).
+- **Mathematical statistics & numerical linear algebra:** [Sorbonne Université (LPSM) — Statistique mathématique (Arnaud Guyader)](https://perso.lpsm.paris/~aguyader/files/teaching/StatMath.pdf) (`loi normale centrée réduite`, `théorème central limite`, `loi des grands nombres`, `maximum de vraisemblance`, `estimateur sans biais`, `estimateur convergent`, `statistique exhaustive`, `information de Fisher`) and [Université Sorbonne Paris Nord — Algèbre linéaire et analyse matricielle (François Cuvelier)](https://www.math.univ-paris13.fr/~cuvelier/docs/Enseignements/MACS1/AnaNumI/25-26/rappels_Algebre_Lineaire_2x1.pdf) (`élément`, `valeur propre`, `vecteur propre`, `base orthonormée`, `matrice bande`, `matrice creuse`, `matrice définie positive`, `décomposition en valeurs singulières`, `décomposition de Cholesky`, `conditionnement`, `moindres carrés`).
+
+Configuration, UI catalog, and glossary rulings applied on 2026-12-02:
+
+1. **Build & checker configuration (`languages.yml` & `fr/strings.yml`):** enabled `check: {thousands: space}` and `typography: {nbsp: true}` in `languages.yml`, created `fr/strings.yml` (`pdf.lang: "fr"`, `quarto.crossref-tbl-title` & `-prefix: "Tableau"`, `book.exercises_heading: "Exercices"`, `book.discussions_link: "Discussions"`, all 100+ UI keys), and seeded `fr/decisions.md` (`43` core lexicon entries).
+2. **Zero unresolved concepts (`1,216 / 1,216`):** resolved all 25 previously `unresolved` concepts (`entrée`, `sortie`, `paramètre`, `fenêtre`, `patch`, `contour`, `empiler`, `framework`, `code`, `couche dense`, `vertical`, `notebook`, `image`, `localité`, `élément`, `carte de contours`, `aplatir`, `matrice bande`, `intégré`, `apprentissage profond`, `apprentissage automatique`, `tableau`, `optimiseur`, `post-entraînement`, `loi normale centrée réduite`) and added plural apostrophe/hyphen alternatives (`jeux d'entraînement`, `fonctions d'activation`, `cartes de caractéristiques`, `EDO`, `EDS`) so `l10n check` matches inflected forms cleanly.

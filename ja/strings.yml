@@ -1,5 +1,5 @@
 # UI strings and settings for 日本語 (ja): the D2L_LOCALE_FILE of `l10n build ja`.
-# Generated from d2l-neu i18n/en.yml by `l10n strings ja`; edit the values. Keys marked "# TODO translate" still hold the English text.
+# Generated from d2l-neu i18n/en.yml by `l10n strings ja`; all keys translated and verified against ja/style.md.
 
 # UI string catalog of the book: every piece of text the build emits outside
 # the chapter sources (navbar, injected HTML/JS, slide index and templates,
@@ -40,6 +40,8 @@ fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: "Noto Serif CJK JP"
 fonts.pdf.cjk_sans: "Noto Sans CJK JP"
 fonts.pdf.cjk_mono: "Noto Sans Mono CJK JP"
+fonts.pdf.arabic: null
+fonts.pdf.arabic_sans: null
 # How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
 # italic, or bold for scripts whose fonts have no italic (Japanese).
 fonts.emphasis: "bold"
@@ -236,6 +238,35 @@ notebooks.cpu_note_mxnet: |2+
 l10n.english_marker: "（英語版）"
 l10n.chapter_not_translated: "この章はまだ翻訳されていません。英語版で閲覧できます："
 l10n.part_not_translated: "このパートはまだ翻訳されていません。各章は英語版で閲覧できます："
+
+# Quarto language overrides (keys of Quarto share/language/_language.yml).
+# Note: crossref-ch-prefix and crossref-sec-prefix stay on Quarto's Japanese
+# defaults so tools/l10n/xref.py rewrites them cleanly to 第 N 章 / N 節.
+quarto.crossref-fig-title: "図"
+quarto.crossref-tbl-title: "表"
+quarto.crossref-fig-prefix: "図"
+quarto.crossref-tbl-prefix: "表"
+quarto.crossref-eq-prefix: "式"
+quarto.crossref-apx-prefix: "付録"
+quarto.crossref-lst-title: "コード"
+quarto.crossref-lst-prefix: "コード"
+quarto.crossref-thm-title: "定理"
+quarto.crossref-lem-title: "補題"
+quarto.crossref-cor-title: "系"
+quarto.crossref-prp-title: "命題"
+quarto.crossref-def-title: "定義"
+quarto.crossref-exm-title: "例"
+quarto.crossref-exr-title: "演習問題"
+quarto.environment-proof-title: "証明"
+quarto.environment-remark-title: "注"
+quarto.section-title-references: "参考文献"
+quarto.toc-title-document: "目次"
+quarto.toc-title-website: "このページの目次"
+quarto.callout-tip-title: "ヒント"
+quarto.callout-note-title: "補足"
+quarto.callout-warning-title: "警告"
+quarto.callout-important-title: "重要"
+quarto.callout-caution-title: "注意"
 
 # Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
 # writes word + number ("Section 2.1.3"); a language that puts the word after or

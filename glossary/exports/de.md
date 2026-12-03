@@ -6,7 +6,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 
 | English | Preferred | Status | Concept / sense | Evidence |
 | --- | --- | --- | --- | --- |
-| linear regression | lineare Regression | verified_external | linear-regression: A model that predicts a continuous target using a linear combination of inputs. | [kit-de-bilingual](https://publish.etp.kit.edu/record/22293/files/ETP-Bachelor-KA-2025-01-Zeh-Marschke.pdf#page=53) |
+| linear regression | lineare Regression | verified_external | linear-regression: A model that predicts a continuous target using a linear combination of inputs. | [kit-de-bilingual](https://publish.etp.kit.edu/record/22293/files/ETP-Bachelor-KA-2025-01-Zeh-Marschke.pdf#page=53); rub-ml-skript-2018: Lineare Regression |
 | regression | Regression | proposed | regression: The task of predicting a numerical outcome. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L1) |
 | classification | Klassifikation | verified_external | classification: The task of assigning an input to a category. | [kit-de-bilingual](https://publish.etp.kit.edu/record/22293/files/ETP-Bachelor-KA-2025-01-Zeh-Marschke.pdf#page=53) |
 | feature | Merkmal | proposed | feature: An observed input variable used by a model. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/underfit-overfit.md#L88) |
@@ -19,23 +19,23 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | model parameter | Modellparameter | proposed | model-parameter: A value learned or fitted as part of a model. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L51) |
 | weight | Gewicht | verified_external | weight: A coefficient that scales an input or connection in a model. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#weight) |
 | bias | Bias | proposed | bias: An additive offset in a model or prediction. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L28) |
-| prediction | Vorhersage | verified_d2l | prediction: A model's estimate of an outcome for an input. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-scratch.md#L426) |
-| loss function | Verlustfunktion | verified_external | loss-function: A function measuring the error of a prediction or model. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#loss-function) |
+| prediction | Vorhersage | verified_external | prediction: A model's estimate of an outcome for an input. | rub-ml-skript-2018: Statistische Lerntheorie: Vorhersage |
+| loss function | Verlustfunktion | verified_external | loss-function: A function measuring the error of a prediction or model. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#loss-function); hhu-eidl-glossar: Glossar: Verlustfunktion |
 | objective function | Zielfunktion | verified_external | objective-function: The quantity an optimization procedure seeks to minimize or maximize. | [google-ml-de-metrics](https://developers.google.com/machine-learning/glossary/metrics?hl=de#objective-function) |
 | squared error | quadratischer Fehler | proposed | squared-error: The square of the difference between a prediction and its target. |  |
-| mean squared error | Mittlerer quadratischer Fehler | proposed | mean-squared-error: The average squared difference between predictions and targets. |  |
+| mean squared error | mittlerer quadratischer Fehler | proposed | mean-squared-error: The average squared difference between predictions and targets. |  |
 | empirical risk | empirisches Risiko | proposed | empirical-risk: The average loss measured on a finite dataset. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/environment.md#L87) |
 | minibatch | Minibatch | proposed | minibatch: A subset of examples processed together in an update. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L104) |
 | batch size | Batchgröße | verified_external | batch-size: The number of examples processed in a batch. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#batch-size) |
 | epoch | Epoche | verified_external | epoch: A pass through the training dataset. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#epoch) |
-| gradient descent | Gradientenabstieg | verified_external | gradient-descent: An optimization method that moves parameters against the objective gradient. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#gradient-descent) |
-| stochastic gradient descent | stochastischer Gradientenabstieg | proposed | stochastic-gradient-descent: A gradient method using a randomly sampled estimate of the gradient. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L80) |
+| gradient descent | Gradientenabstieg | verified_external | gradient-descent: An optimization method that moves parameters against the objective gradient. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#gradient-descent); hhu-eidl-glossar: Glossar: Gradientenabstieg |
+| stochastic gradient descent | stochastischer Gradientenabstieg | verified_external | stochastic-gradient-descent: A gradient method using a randomly sampled estimate of the gradient. | hhu-eidl-glossar: Glossar: Stochastischer Gradientenabstieg (SGD) |
 | learning rate | Lernrate | verified_external | learning-rate: The step-size setting used in an optimization update. | [amidi-de-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/de/cs-229-deep-learning.md#L63) |
 | optimization | Optimierung | proposed | optimization: The process of finding values that improve an objective. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L84) |
 | gradient | Gradient | proposed | gradient: The vector of partial derivatives of a scalar function. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L88) |
 | derivative | Ableitung | proposed | derivative: The rate of change of a function with respect to an input. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression.md#L119) |
-| partial derivative | partielle Ableitung | proposed | partial-derivative: A derivative with respect to one variable while others are held fixed. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L90) |
-| chain rule | Kettenregel | proposed | chain-rule: A rule for differentiating compositions of functions. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/backprop.md#L52) |
+| partial derivative | partielle Ableitung | verified_external | partial-derivative: A derivative with respect to one variable while others are held fixed. | tum-analysis2-2025: Partielle Ableitungen |
+| chain rule | Kettenregel | verified_external | chain-rule: A rule for differentiating compositions of functions. | tum-analysis2-2025: Kettenregel |
 | backpropagation | Backpropagation | verified_external | backpropagation: An algorithm that propagates derivatives backward through a computation. | review-de-809cb60b8b: page; author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
 | automatic differentiation | automatisches Differenzieren | verified_external | automatic-differentiation: The systematic computation of derivatives by composing elementary operations. | review-de-00818d4e62: page |
 | computational graph | Berechnungsgraph | proposed | computational-graph: A representation of a computation as connected operations and values. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/backprop.md#L108) |
@@ -44,39 +44,39 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | tensor | Tensor | proposed | tensor: A multidimensional array generalizing scalars, vectors, and matrices. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-scratch.md#L70) |
 | scalar | Skalar | proposed | scalar: A single numerical quantity. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression.md#L20) |
 | transpose | Transponierte | proposed | transpose: An operation that exchanges the row and column axes of a matrix. |  |
-| dot product | Skalarprodukt | proposed | dot-product: The sum of componentwise products of two vectors. |  |
-| matrix multiplication | Matrizenmultiplikation | proposed | matrix-multiplication: A product combining rows of one matrix with columns of another. |  |
-| eigenvalue | Eigenwert | proposed | eigenvalue: A scaling factor associated with an eigenvector of a linear map. |  |
-| eigenvector | Eigenvektor | proposed | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. |  |
-| singular value decomposition | Singulärwertzerlegung | proposed | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. |  |
+| dot product | Skalarprodukt | verified_external | dot-product: The sum of componentwise products of two vectors. | tum-kemper-lainf: Skalarprodukt |
+| matrix multiplication | Matrizenmultiplikation | verified_external | matrix-multiplication: A product combining rows of one matrix with columns of another. | tum-kemper-lainf: Matrixmultiplikation |
+| eigenvalue | Eigenwert | verified_external | eigenvalue: A scaling factor associated with an eigenvector of a linear map. | tum-kemper-lainf: Eigenwerte und Eigenvektoren |
+| eigenvector | Eigenvektor | verified_external | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. | tum-kemper-lainf: Eigenwerte und Eigenvektoren |
+| singular value decomposition | Singulärwertzerlegung | verified_external | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. | ethz-gutknecht-la: Singulärwertzerlegung (SVD) |
 | norm | Norm | proposed | norm: A function measuring the size of a vector or other mathematical object. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression-concise.md#L181) |
 | Euclidean distance | euklidischer Abstand | proposed | euclidean-distance: The straight-line distance between points in Euclidean space. |  |
-| linear algebra | lineare Algebra | verified_d2l | linear-algebra: The mathematics of vectors, matrices, and linear mappings. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/linear-algebra.md#L1) |
+| linear algebra | lineare Algebra | verified_external | linear-algebra: The mathematics of vectors, matrices, and linear mappings. | tum-kemper-lainf: Lineare Algebra für Informatik |
 | linear transformation | lineare Transformation | proposed | linear-transformation: A mapping that preserves vector addition and scalar multiplication. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L28) |
-| identity matrix | Einheitsmatrix | proposed | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. |  |
-| determinant | Determinante | proposed | determinant: A scalar associated with a square matrix that describes signed volume scaling. |  |
+| identity matrix | Einheitsmatrix | verified_external | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. | tum-kemper-lainf: Einheitsmatrix |
+| determinant | Determinante | verified_external | determinant: A scalar associated with a square matrix that describes signed volume scaling. | tum-kemper-lainf: Determinante einer Matrix |
 | rank | Rang | proposed | rank: The dimension of the span of a matrix's columns or rows. |  |
 | trace | Spur | proposed | trace: The sum of the diagonal entries of a square matrix. |  |
-| orthogonal | Orthogonal | proposed | orthogonal: Having zero inner product, or preserving inner products for a transformation. |  |
-| positive definite | Positiv definit | proposed | positive-definite: Having a strictly positive quadratic form for every nonzero vector. |  |
-| probability | Wahrscheinlichkeit | verified_d2l | probability: A numerical measure of the likelihood of an event. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/probability.md#L1) |
-| random variable | Zufallsvariable | proposed | random-variable: A quantity whose value is determined by a random outcome. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/dropout.md#L36) |
-| probability distribution | Wahrscheinlichkeitsverteilung | proposed | probability-distribution: A specification of probabilities for possible outcomes. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L72) |
-| probability density | Wahrscheinlichkeitsdichte | proposed | probability-density: A function whose integral over a region gives its probability. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L222) |
-| conditional probability | bedingte Wahrscheinlichkeit | verified_d2l | conditional-probability: The probability of an event given another event. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/probability.md#L196) |
+| orthogonal | orthogonal | proposed | orthogonal: Having zero inner product, or preserving inner products for a transformation. |  |
+| positive definite | positiv definit | proposed | positive-definite: Having a strictly positive quadratic form for every nonzero vector. |  |
+| probability | Wahrscheinlichkeit | verified_external | probability: A numerical measure of the likelihood of an event. | ethz-meier-stat-2016: Wahrscheinlichkeitsrechnung |
+| random variable | Zufallsvariable | verified_external | random-variable: A quantity whose value is determined by a random outcome. | ethz-meier-stat-2016: Zufallsvariablen |
+| probability distribution | Wahrscheinlichkeitsverteilung | verified_external | probability-distribution: A specification of probabilities for possible outcomes. | ethz-meier-stat-2016: Wahrscheinlichkeitsverteilung |
+| probability density | Wahrscheinlichkeitsdichte | verified_external | probability-density: A function whose integral over a region gives its probability. | ethz-meier-stat-2016: Wahrscheinlichkeitsdichte (Dichtefunktion) |
+| conditional probability | bedingte Wahrscheinlichkeit | verified_external | conditional-probability: The probability of an event given another event. | ethz-meier-stat-2016: Bedingte Wahrscheinlichkeit |
 | joint distribution | gemeinsame Verteilung | proposed | joint-distribution: A probability distribution over multiple random variables together. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/probability.md#L206) |
 | marginal distribution | Randverteilung | proposed | marginal-distribution: A distribution obtained by summing or integrating out other variables. |  |
-| independence | Unabhängigkeit | verified_d2l | independence: A property where knowing one event or variable does not change the distribution of another. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/probability.md#L216) |
+| independence | Unabhängigkeit | verified_external | independence: A property where knowing one event or variable does not change the distribution of another. | ethz-meier-stat-2016: Stochastische Unabhängigkeit |
 | expectation | Erwartungswert | proposed | expectation: The probability-weighted average of a random quantity. |  |
 | variance | Varianz | proposed | variance: The expected squared deviation from the mean. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression.md#L171) |
-| standard deviation | Standardabweichung | proposed | standard-deviation: The square root of variance. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L34) |
-| covariance | Kovarianz | proposed | covariance: A measure of how two random variables vary together. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_notation/index.md#L64) |
+| standard deviation | Standardabweichung | verified_external | standard-deviation: The square root of variance. | ethz-meier-stat-2016: Standardabweichung |
+| covariance | Kovarianz | verified_external | covariance: A measure of how two random variables vary together. | ethz-meier-stat-2016: Kovarianz |
 | correlation | Korrelation | proposed | correlation: A normalized measure of association between variables. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression-scratch.md#L76) |
-| Gaussian distribution | Gauß-Verteilung | proposed | gaussian-distribution: A continuous distribution characterized by a mean and variance. |  |
-| normal distribution | Normalverteilung | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
-| Bernoulli distribution | Bernoulli-Verteilung | proposed | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_introduction/index.md#L334) |
-| Poisson distribution | Poisson-Verteilung | proposed | poisson-distribution: A discrete distribution often used to model event counts. |  |
-| Bayes' theorem | Satz von Bayes | verified_d2l | bayes-theorem: A rule relating conditional probabilities through prior and evidence. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/probability.md#L200) |
+| Gaussian distribution | Gauß-Verteilung | verified_external | gaussian-distribution: A continuous distribution characterized by a mean and variance. | ethz-meier-stat-2016: Gauß-Verteilung (Normalverteilung) |
+| normal distribution | Normalverteilung | verified_external | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). | ethz-meier-stat-2016: Normalverteilung |
+| Bernoulli distribution | Bernoulli-Verteilung | verified_external | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | ethz-meier-stat-2016: Bernoulli-Verteilung |
+| Poisson distribution | Poisson-Verteilung | verified_external | poisson-distribution: A discrete distribution often used to model event counts. | ethz-meier-stat-2016: Poisson-Verteilung |
+| Bayes' theorem | Satz von Bayes | verified_external | bayes-theorem: A rule relating conditional probabilities through prior and evidence. | ethz-meier-stat-2016: Satz von Bayes |
 | prior | A-priori-Verteilung | proposed | prior: A probability distribution expressing uncertainty before observing data. |  |
 | posterior | A-posteriori-Verteilung | proposed | posterior: A probability distribution updated after observing data. |  |
 | likelihood | Likelihood | proposed | likelihood: The probability or density of observed data viewed as a function of model parameters. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression.md#L84) |
@@ -88,7 +88,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | cross-entropy | Kreuzentropie | proposed | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L72) |
 | mutual information | gegenseitige Information | verified_external | mutual-information: A measure of statistical dependence between random variables. | review-de-9c52954385: page |
 | softmax | Softmax-Funktion | verified_external | softmax: A function converting real-valued scores into a probability distribution. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#softmax) |
-| logistic regression | logistische Regression | verified_external | logistic-regression: A probabilistic linear model commonly used for binary classification. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#logistic-regression) |
+| logistic regression | logistische Regression | verified_external | logistic-regression: A probabilistic linear model commonly used for binary classification. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#logistic-regression); rub-ml-skript-2018: Logistische Regression |
 | sigmoid | Sigmoidfunktion | proposed | sigmoid: A bounded nonlinear function often used to map real values to probabilities. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/numerical-stability-and-init.md#L22) |
 | cross-entropy loss | Kreuzentropieverlust | verified_external | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. | [amidi-de-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/de/cs-229-deep-learning.md#L57) |
 | accuracy | Genauigkeit | verified_external | accuracy: The proportion of predictions that are correct. | [kit-de-bilingual](https://publish.etp.kit.edu/record/22293/files/ETP-Bachelor-KA-2025-01-Zeh-Marschke.pdf#page=53) |
@@ -99,25 +99,25 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | neuron | Neuron | proposed | neuron: A computational unit that transforms inputs into an output. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L280) |
 | layer | Schicht | proposed | layer: A stage of a neural network that transforms its input. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L34) |
 | hidden layer | versteckte Schicht | verified_external | hidden-layer: A network layer between the input and output layers. | review-de-809cb60b8b: page; author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
-| activation function | Aktivierungsfunktion | verified_external | activation-function: A function applied to a unit's input to produce its activation. | [amidi-de-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/de/cs-229-deep-learning.md#L45) |
+| activation function | Aktivierungsfunktion | verified_external | activation-function: A function applied to a unit's input to produce its activation. | [amidi-de-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/de/cs-229-deep-learning.md#L45); hhu-eidl-glossar: Glossar: Aktivierungsfunktion |
 | nonlinearity | Nichtlinearität | proposed | nonlinearity: A transformation that is not linear in its input. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/mlp.md#L57) |
 | multilayer perceptron | mehrschichtiges Perzeptron | proposed | multilayer-perceptron: A feedforward neural network with multiple layers of learned transformations. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/mlp.md#L22) |
 | rectified linear unit | ReLU | verified_external | rectified-linear-unit: An activation function that outputs the larger of zero and its input. | review-de-a22d2567e0: page |
-| overfitting | Überanpassung | verified_external | overfitting: Fitting training data so closely that performance on unseen data suffers. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#overfitting) |
+| overfitting | Überanpassung | verified_external | overfitting: Fitting training data so closely that performance on unseen data suffers. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#overfitting); hhu-eidl-glossar: Glossar: Überanpassung |
 | underfitting | Unteranpassung | verified_external | underfitting: Failing to capture important structure even in the training data. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#underfitting) |
 | generalization | Generalisierung | verified_external | generalization: The ability of a learned model to perform well on unseen examples. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#generalization) |
-| regularization | Regularisierung | verified_external | regularization: A method that constrains or modifies learning to improve generalization. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#regularization) |
+| regularization | Regularisierung | verified_external | regularization: A method that constrains or modifies learning to improve generalization. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#regularization); hhu-eidl-glossar: Glossar: Regularisierung |
 | weight decay | Gewichtszerfall | verified_external | weight-decay: A regularization method that shrinks model weights during training. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/backprop.md#L8); author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
-| dropout | Dropout | proposed | dropout: A training method that randomly masks activations to regularize a network. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/dropout.md#L26) |
+| dropout | Dropout | verified_external | dropout: A training method that randomly masks activations to regularize a network. | hhu-eidl-glossar: Glossar: Dropout |
 | early stopping | Early Stopping | verified_external | early-stopping: Stopping training based on validation performance before fitting continues too far. | author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
 | hyperparameter | Hyperparameter | proposed | hyperparameter: A setting chosen outside the ordinary parameter-learning process. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L139) |
-| model selection | Modellauswahl | verified_d2l | model-selection: The process of choosing a model or configuration using available evidence. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/underfit-overfit.md#L58) |
+| model selection | Modellauswahl | verified_external | model-selection: The process of choosing a model or configuration using available evidence. | rub-ml-skript-2018: Modellauswahl und Kreuzvalidierung |
 | cross-validation | Kreuzvalidierung | proposed | cross-validation: A method for evaluating configurations across different train-validation splits. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/underfit-overfit.md#L74) |
 | initialization | Initialisierung | proposed | initialization: The choice of initial parameter values before training. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression-scratch.md#L155) |
 | vanishing gradient | verschwindender Gradient | proposed | vanishing-gradient: A gradient that becomes very small as it propagates through a network. |  |
 | exploding gradient | explodierender Gradient | proposed | exploding-gradient: A gradient that grows excessively large during propagation. |  |
 | gradient clipping | Gradienten-Clipping | proposed | gradient-clipping: Limiting gradient magnitude to stabilize optimization. |  |
-| batch normalization | Batchnormalisierung | proposed | batch-normalization: A normalization method using statistics of activations in a batch. |  |
+| batch normalization | Batchnormalisierung | verified_external | batch-normalization: A normalization method using statistics of activations in a batch. | hhu-eidl-glossar: Glossar: Batchnormalisierung |
 | layer normalization | Schichtnormalisierung | proposed | layer-normalization: A normalization method using activation statistics within an example. |  |
 | convolution | Faltung | proposed | convolution: An operation that combines local input values with shared kernel weights. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/kaggle-house-price.md#L355) |
 | convolutional neural network | konvolutionäres neuronales Netz | verified_external | convolutional-neural-network: A neural network using convolutional layers to process structured data. | author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
@@ -145,7 +145,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | instance segmentation | Instanzsegmentierung | proposed | instance-segmentation: The task of identifying individual object instances at pixel level. |  |
 | image classification | Bildklassifikation | proposed | image-classification: The task of assigning a class to an image. |  |
 | computer vision | Computer Vision | proposed | computer-vision: The study of extracting information and making predictions from visual data. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_introduction/index.md#L17) |
-| recurrent neural network | Rekurrentes neuronales Netz | proposed | recurrent-neural-network: A neural network that updates a hidden state as it processes a sequence. |  |
+| recurrent neural network | rekurrentes neuronales Netz | proposed | recurrent-neural-network: A neural network that updates a hidden state as it processes a sequence. |  |
 | hidden state | versteckter Zustand | proposed | hidden-state: An internal representation carried between steps of a sequential model. |  |
 | time step | Zeitschritt | proposed | time-step: A position in a sequential or temporal computation. |  |
 | sequence | Sequenz | proposed | sequence: An ordered collection of elements. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/probability.md#L176) |
@@ -170,9 +170,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | key | Schlüssel | verified_external | key: A representation compared with a query to determine attention weights. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/kaggle-house-price.md#L10); author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
 | value | Wert | verified_external | value: A representation combined according to attention weights. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression.md#L129); author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
 | positional encoding | Positionskodierung | proposed | positional-encoding: Information added to representations to communicate sequence position. |  |
-| transformer | Transformer | proposed | transformer: A neural architecture built around attention and feedforward layers. |  |
+| transformer | Transformer | invariant | transformer: A neural architecture built around attention and feedforward layers. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | masked language model | maskiertes Sprachmodell | proposed | masked-language-model: A language model trained to predict hidden tokens from context. |  |
-| BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
+| BERT | BERT | invariant | bert: A bidirectional transformer model pretrained using masked language modeling. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | generative model | generatives Modell | proposed | generative-model: A model that describes or generates samples from a data distribution. |  |
 | discriminative model | diskriminatives Modell | proposed | discriminative-model: A model that predicts targets or distinguishes classes given inputs. |  |
 | generator | Generator | proposed | generator: A model component that produces synthetic samples. |  |
@@ -201,20 +201,20 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Q-learning | Q-Learning | verified_external | q-learning: An off-policy temporal-difference method for learning action values. | author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
 | exploration | Exploration | proposed | exploration: Trying actions to acquire information about their outcomes. |  |
 | policy gradient | Policy-Gradient | proposed | policy-gradient: A method that optimizes a parameterized policy using gradient estimates. |  |
-| convex function | konvexe Funktion | proposed | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. |  |
-| convex optimization | konvexe Optimierung | proposed | convex-optimization: Optimization of a convex objective over a convex feasible set. |  |
+| convex function | konvexe Funktion | verified_external | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. | tum-analysis2-2025: Konvexe Funktionen |
+| convex optimization | konvexe Optimierung | verified_external | convex-optimization: Optimization of a convex objective over a convex feasible set. | rub-ml-skript-2018: Konvexe Optimierung |
 | convexity | Konvexität | proposed | convexity: A geometric property governing line segments in sets or functions. |  |
 | local minimum | lokales Minimum | proposed | local-minimum: A point whose objective value is no greater than values at nearby points. |  |
 | global minimum | globales Minimum | proposed | global-minimum: A point whose objective value is no greater than values at all feasible points. |  |
-| saddle point | Sattelpunkt | proposed | saddle-point: A stationary point that is not a local extremum in all directions. |  |
-| Hessian | Hesse-Matrix | proposed | hessian: The matrix of second partial derivatives of a scalar function. |  |
-| Jacobian | Jacobi-Matrix | proposed | jacobian: The matrix of first partial derivatives of a vector-valued function. |  |
+| saddle point | Sattelpunkt | verified_external | saddle-point: A stationary point that is not a local extremum in all directions. | tum-analysis2-2025: Sattelpunkte |
+| Hessian | Hesse-Matrix | verified_external | hessian: The matrix of second partial derivatives of a scalar function. | tum-analysis2-2025: Hesse-Matrix |
+| Jacobian | Jacobi-Matrix | verified_external | jacobian: The matrix of first partial derivatives of a vector-valued function. | tum-analysis2-2025: Jacobi-Matrix (Fundamentalmatrix) |
 | momentum | Momentum | proposed | momentum: An optimization technique that accumulates past gradients in an update direction. |  |
 | learning rate schedule | Lernratenplan | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
-| Adam | Adam | proposed | adam: An optimization algorithm using adaptive estimates of gradient moments. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/kaggle-house-price.md#L286) |
-| AdaGrad | AdaGrad | proposed | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. |  |
-| RMSProp | RMSProp | proposed | rmsprop: An adaptive gradient method using a moving average of squared gradients. |  |
-| Lagrange multiplier | Lagrange-Multiplikator | proposed | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. |  |
+| Adam | Adam | invariant | adam: An optimization algorithm using adaptive estimates of gradient moments. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/kaggle-house-price.md#L286); author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
+| AdaGrad | AdaGrad | invariant | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
+| RMSProp | RMSProp | invariant | rmsprop: An adaptive gradient method using a moving average of squared gradients. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
+| Lagrange multiplier | Lagrange-Multiplikator | verified_external | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. | tum-analysis2-2025: Lagrange-Multiplikatoren |
 | constraint | Nebenbedingung | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
 | stationary point | stationärer Punkt | proposed | stationary-point: A point where the gradient of a differentiable objective is zero. |  |
 | Gaussian process | Gauß-Prozess | proposed | gaussian-process: A distribution over functions whose finite collections of values are jointly Gaussian. |  |
@@ -228,12 +228,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | collaborative filtering | kollaboratives Filtern | proposed | collaborative-filtering: A recommendation approach using patterns of user-item interactions. |  |
 | matrix factorization | Matrixfaktorisierung | proposed | matrix-factorization: A representation of a matrix as a product of lower-dimensional matrices. |  |
 | implicit feedback | implizites Feedback | proposed | implicit-feedback: Behavioral evidence of preference without an explicit rating. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_introduction/index.md#L220) |
-| word2vec | Word2Vec | proposed | word2vec: A family of methods for learning word vectors from context. |  |
+| word2vec | Word2Vec | invariant | word2vec: A family of methods for learning word vectors from context. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | negative sampling | negatives Sampling | proposed | negative-sampling: A training technique contrasting observed examples with sampled negative examples. |  |
 | sentiment analysis | Sentimentanalyse | proposed | sentiment-analysis: The task of identifying sentiment expressed in text. |  |
 | natural language inference | natürlichsprachliche Inferenz | proposed | natural-language-inference: The task of determining a logical relationship between text statements. |  |
 | machine translation | maschinelle Übersetzung | verified_external | machine-translation: The automatic conversion of text from one language to another. | [google-ml-de-generative](https://developers.google.com/machine-learning/glossary/generative?hl=de#machine-translation) |
-| BLEU | BLEU-Wert | proposed | bleu: A metric comparing generated translations with reference translations using n-gram overlap. |  |
+| BLEU | BLEU-Wert | invariant | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | state space | Zustandsraum | proposed | state-space: The set or representation of possible states of a system. |  |
 | ordinary differential equation | gewöhnliche Differentialgleichung | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
 | stochastic differential equation | stochastische Differentialgleichung | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
@@ -244,22 +244,22 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | change of variables | Variablentransformation | proposed | change-of-variables: A rule for transforming quantities such as integrals or densities under a mapping. |  |
 | Markov property | Markov-Eigenschaft | verified_external | markov-property: The property that the future is conditionally independent of the past given the present. | author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
 | stationary distribution | stationäre Verteilung | proposed | stationary-distribution: A distribution that remains unchanged under a process's transition dynamics. |  |
-| principal component analysis | Hauptkomponentenanalyse | proposed | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_introduction/index.md#L277) |
+| principal component analysis | Hauptkomponentenanalyse | verified_external | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. | rub-ml-skript-2018: Hauptkomponentenanalyse (PCA) |
 | dimensionality reduction | Dimensionsreduktion | proposed | dimensionality-reduction: The transformation of data into a representation with fewer dimensions. |  |
 | principal component | Hauptkomponente | proposed | principal-component: A direction capturing variance under the constraints of principal component analysis. |  |
 | convergence | Konvergenz | verified_external | convergence: The approach of a sequence or process toward a limiting value or behavior. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#convergence) |
-| empirical risk minimization | empirische Risikominimierung | proposed | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/environment.md#L101) |
+| empirical risk minimization | empirische Risikominimierung | verified_external | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. | rub-ml-skript-2018: Empirische Risikominimierung |
 | statistical learning | statistisches Lernen | proposed | statistical-learning: Learning models from data using statistical principles. |  |
 | Bayesian inference | bayessche Inferenz | proposed | bayesian-inference: Inference that updates probability distributions using observations. |  |
-| confidence interval | Konfidenzintervall | proposed | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. |  |
-| hypothesis testing | Hypothesentest | proposed | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. |  |
+| confidence interval | Konfidenzintervall | verified_external | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. | ethz-meier-stat-2016: Konfidenzintervall (Vertrauensintervall) |
+| hypothesis testing | Hypothesentest | verified_external | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. | ethz-meier-stat-2016: Statistischer Hypothesentest |
 | bootstrap | Bootstrap-Verfahren | proposed | bootstrap: A resampling method that estimates variability by sampling from observed data. |  |
-| central limit theorem | zentraler Grenzwertsatz | proposed | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. |  |
-| law of large numbers | Gesetz der großen Zahlen | proposed | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/probability.md#L26) |
+| central limit theorem | zentraler Grenzwertsatz | verified_external | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. | ethz-meier-stat-2016: Zentraler Grenzwertsatz |
+| law of large numbers | Gesetz der großen Zahlen | verified_external | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. | ethz-meier-stat-2016: Gesetz der großen Zahlen |
 | variance reduction | Varianzreduktion | proposed | variance-reduction: Methods that reduce the variability of an estimator. |  |
 | causality | Kausalität | proposed | causality: The relationship in which changes to one variable bring about changes in another. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/environment.md#L21) |
 | distribution shift | Verteilungsverschiebung | proposed | distribution-shift: A change in the data distribution between settings such as training and deployment. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/environment.md#L21) |
-| out-of-distribution | Außerhalb der Verteilung | proposed | out-of-distribution: Describing inputs or data that differ from the distribution used for training. |  |
+| out-of-distribution | außerhalb der Verteilung | proposed | out-of-distribution: Describing inputs or data that differ from the distribution used for training. |  |
 | robustness | Robustheit | proposed | robustness: The ability of a system to maintain performance under perturbations or changes. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/dropout.md#L18) |
 | privacy | Datenschutz | proposed | privacy: Protection against unwanted disclosure of information about individuals. |  |
 | fairness | Fairness | proposed | fairness: The study or assessment of equitable behavior and outcomes in a system. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/environment.md#L225) |
@@ -275,15 +275,15 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | cumulative distribution function | Verteilungsfunktion | proposed | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. |  |
 | conditional distribution | bedingte Verteilung | proposed | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/environment.md#L21) |
 | log-likelihood | Log-Likelihood | proposed | log-likelihood: The logarithm of a likelihood function. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression.md#L84) |
-| negative log-likelihood | Negative Log-Likelihood | proposed | negative-log-likelihood: The negative logarithm of the likelihood of observed data. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L263) |
+| negative log-likelihood | negative Log-Likelihood | proposed | negative-log-likelihood: The negative logarithm of the likelihood of observed data. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/linear-regression.md#L263) |
 | maximum a posteriori | Maximum-a-posteriori-Schätzung | proposed | maximum-a-posteriori: A principle for selecting a parameter value that maximizes its posterior probability or density. |  |
 | conjugate prior | konjugierte A-priori-Verteilung | proposed | conjugate-prior: A prior whose posterior belongs to the same distribution family under a specified likelihood. |  |
 | Beta distribution | Beta-Verteilung | proposed | beta-distribution: A continuous distribution on the unit interval often used for probabilities. |  |
 | categorical distribution | Kategorialverteilung | proposed | categorical-distribution: A distribution over a finite set of categories. |  |
-| exponential distribution | Exponentialverteilung | proposed | exponential-distribution: A continuous distribution often used to model waiting times. |  |
-| uniform distribution | Gleichverteilung | proposed | uniform-distribution: A distribution assigning equal density or probability across its support. |  |
+| exponential distribution | Exponentialverteilung | verified_external | exponential-distribution: A continuous distribution often used to model waiting times. | ethz-meier-stat-2016: Exponentialverteilung |
+| uniform distribution | Gleichverteilung | verified_external | uniform-distribution: A distribution assigning equal density or probability across its support. | ethz-meier-stat-2016: Gleichverteilung (stetige/diskrete) |
 | random seed | Zufallsstartwert | proposed | random-seed: An initial value controlling a pseudorandom number generator. |  |
-| independent and identically distributed | Unabhängig und identisch verteilt | proposed | independent-and-identically-distributed: Describing random variables that are independent and share the same distribution. |  |
+| independent and identically distributed | unabhängig und identisch verteilt | proposed | independent-and-identically-distributed: Describing random variables that are independent and share the same distribution. |  |
 | sufficient statistic | suffiziente Statistik | proposed | sufficient-statistic: A statistic retaining all information in data relevant to a specified parameter. |  |
 | Fisher information | Fisher-Information | proposed | fisher-information: A measure of how much an observation reveals about a parameter. |  |
 | point estimate | Punktschätzung | proposed | point-estimate: A single value used to estimate an unknown quantity. |  |
@@ -295,22 +295,22 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sampling distribution | Stichprobenverteilung | proposed | sampling-distribution: The probability distribution of a statistic across repeated samples. |  |
 | statistical significance | statistische Signifikanz | proposed | statistical-significance: A characterization of evidence against a statistical null hypothesis under a specified test. |  |
 | p-value | p-Wert | proposed | p-value: The probability under a null model of a result at least as extreme as the observed result according to a test statistic. |  |
-| null hypothesis | Nullhypothese | proposed | null-hypothesis: The reference hypothesis assessed by a statistical test. |  |
+| null hypothesis | Nullhypothese | verified_external | null-hypothesis: The reference hypothesis assessed by a statistical test. | ethz-meier-stat-2016: Nullhypothese |
 | credible interval | Glaubwürdigkeitsintervall | proposed | credible-interval: An interval containing a specified posterior probability of an unknown quantity. |  |
 | posterior predictive | Posterior-prädiktiv | proposed | posterior-predictive: A prediction obtained by averaging over posterior uncertainty. |  |
 | probabilistic model | probabilistisches Modell | proposed | probabilistic-model: A model that represents uncertainty using probability distributions. |  |
 | latent variable model | latentes Variablenmodell | proposed | latent-variable-model: A probabilistic model incorporating unobserved variables. |  |
 | mixture model | Mischmodell | proposed | mixture-model: A probability model combining multiple component distributions. |  |
 | mixture of Gaussians | Gauß-Mischmodell | proposed | mixture-of-gaussians: A probability distribution formed as a weighted combination of Gaussian components. |  |
-| variational inference | Variationsinferenz | proposed | variational-inference: Approximate inference that optimizes a tractable distribution to approximate a posterior. |  |
+| variational inference | variationelle Inferenz | proposed | variational-inference: Approximate inference that optimizes a tractable distribution to approximate a posterior. |  |
 | evidence lower bound | untere Evidenzschranke | proposed | evidence-lower-bound: A variational objective that lower-bounds the log evidence of observed data. |  |
 | log probability | Log-Wahrscheinlichkeit | proposed | log-probability: The logarithm of a probability or probability density. |  |
 | log-sum-exp | Log-Sum-Exp | proposed | log-sum-exp: A numerically stable expression for the logarithm of a sum of exponentials. |  |
 | numerical stability | numerische Stabilität | proposed | numerical-stability: The ability of a computation to avoid excessive error from finite-precision arithmetic. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L135) |
 | floating point | Gleitkomma | proposed | floating-point: A finite-precision numerical representation using a significand and exponent. |  |
 | underflow | Unterlauf | proposed | underflow: A numerical condition in which a magnitude is too small to represent accurately. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-scratch.md#L124) |
-| overflow | Überlauf | verified_d2l | overflow: A numerical condition in which a magnitude exceeds the representable range. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L72) |
-| condition number | Konditionszahl | proposed | condition-number: A measure of how sensitive a mathematical problem is to perturbations. |  |
+| overflow | Überlauf | verified_external | overflow: A numerical condition in which a magnitude exceeds the representable range. | kit-nummath-2014: Gleitkommaarithmetik: Überlauf (Overflow) |
+| condition number | Konditionszahl | verified_external | condition-number: A measure of how sensitive a mathematical problem is to perturbations. | kit-nummath-2014: Konditionszahl |
 | convergence rate | Konvergenzrate | proposed | convergence-rate: The speed at which an iterative procedure approaches a limit or solution. |  |
 | line search | Liniensuche | proposed | line-search: A method that chooses a step size along a search direction. |  |
 | Newton's method | Newton-Verfahren | proposed | newton-s-method: An iterative method using derivatives or curvature to find a root or optimum. |  |
@@ -319,7 +319,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | proximal operator | Proximaloperator | proposed | proximal-operator: An optimization operator balancing a function value with distance from an input point. |  |
 | Lipschitz continuity | Lipschitz-Stetigkeit | proposed | lipschitz-continuity: A bound on how rapidly a function can change relative to its input. |  |
 | strong convexity | starke Konvexität | proposed | strong-convexity: A strengthened form of convexity with a positive quadratic lower bound. |  |
-| convex set | konvexe Menge | proposed | convex-set: A set containing every line segment between any two of its points. |  |
+| convex set | konvexe Menge | verified_external | convex-set: A set containing every line segment between any two of its points. | tum-analysis2-2025: Konvexe Mengen |
 | feasible region | zulässiger Bereich | proposed | feasible-region: The set of points satisfying an optimization problem's constraints. |  |
 | duality | Dualität | proposed | duality: A relationship between an optimization problem and an associated dual problem. |  |
 | Lagrangian | Lagrange-Funktion | proposed | lagrangian: A function combining an objective with weighted constraint terms. |  |
@@ -327,7 +327,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | learning rate decay | Lernratenabfall | proposed | learning-rate-decay: A reduction in learning rate over the course of training. |  |
 | warmup | Aufwärmphase | proposed | warmup: A training phase in which a setting such as learning rate is gradually increased. |  |
 | weight initialization | Gewichtsinitialisierung | proposed | weight-initialization: The choice of starting values for model weights. |  |
-| Xavier initialization | Xavier-Initialisierung | verified_d2l | xavier-initialization: An initialization method that scales weights to control activation variance across layers. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/numerical-stability-and-init.md#L115) |
+| Xavier initialization | Xavier-Initialisierung | verified_external | xavier-initialization: An initialization method that scales weights to control activation variance across layers. | hhu-eidl-glossar: Glossar: Xavier-Initialisierung / Glorot-Initialisierung |
 | weight sharing | Gewichtsteilung | proposed | weight-sharing: Using the same parameters in multiple parts of a model. |  |
 | parameter count | Parameteranzahl | proposed | parameter-count: The number of parameters in a model. |  |
 | computational complexity | Berechnungskomplexität | proposed | computational-complexity: A characterization of how computational cost scales with problem size. |  |
@@ -340,14 +340,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | feature extraction | Merkmalsextraktion | proposed | feature-extraction: The process of deriving informative representations from raw inputs. |  |
 | representation learning | Repräsentationslernen | proposed | representation-learning: Learning useful features or representations from data. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_introduction/index.md#L279) |
 | self-supervised learning | selbstüberwachtes Lernen | proposed | self-supervised-learning: Learning from supervisory signals constructed from the data itself. |  |
-| supervised learning | überwachtes Lernen | verified_external | supervised-learning: Learning a mapping from inputs to observed targets. | [kit-de-bilingual](https://publish.etp.kit.edu/record/22293/files/ETP-Bachelor-KA-2025-01-Zeh-Marschke.pdf#page=54) |
-| unsupervised learning | unüberwachtes Lernen | verified_external | unsupervised-learning: Learning structure from data without task labels. | [kit-de-bilingual](https://publish.etp.kit.edu/record/22293/files/ETP-Bachelor-KA-2025-01-Zeh-Marschke.pdf#page=54) |
+| supervised learning | überwachtes Lernen | verified_external | supervised-learning: Learning a mapping from inputs to observed targets. | [kit-de-bilingual](https://publish.etp.kit.edu/record/22293/files/ETP-Bachelor-KA-2025-01-Zeh-Marschke.pdf#page=54); rub-ml-skript-2018: Überwachtes Lernen |
+| unsupervised learning | unüberwachtes Lernen | verified_external | unsupervised-learning: Learning structure from data without task labels. | [kit-de-bilingual](https://publish.etp.kit.edu/record/22293/files/ETP-Bachelor-KA-2025-01-Zeh-Marschke.pdf#page=54); rub-ml-skript-2018: Unüberwachtes Lernen |
 | in-context learning | In-Context-Lernen | proposed | in-context-learning: Conditioning a model on examples or instructions supplied in its input context. |  |
 | prompt | Prompt | proposed | prompt: An input that guides a model's response or behavior. |  |
 | context window | Kontextfenster | verified_external | context-window: The amount of context a model can process in a single input. | [google-ml-de-generative](https://developers.google.com/machine-learning/glossary/generative?hl=de#context-window) |
 | next-token prediction | Vorhersage des nächsten Tokens | proposed | next-token-prediction: Predicting the next token given preceding context. |  |
 | autoregressive model | autoregressives Modell | proposed | autoregressive-model: A model that factors a sequence distribution into conditional predictions of successive elements. |  |
-| autoregressive generation | Autoregressive Generierung | proposed | autoregressive-generation: Producing a sequence one element at a time conditioned on earlier elements. |  |
+| autoregressive generation | autoregressive Generierung | proposed | autoregressive-generation: Producing a sequence one element at a time conditioned on earlier elements. |  |
 | causal attention | kausale Attention | proposed | causal-attention: Attention restricted so positions cannot access future positions. |  |
 | cross-attention | Cross-Attention | proposed | cross-attention: Attention in which queries and key-value representations come from different sources. |  |
 | scaled dot-product attention | skalierte Skalarprodukt-Attention | proposed | scaled-dot-product-attention: Attention using query-key dot products scaled before normalization. |  |
@@ -460,7 +460,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | greedy policy | gierige Strategie | proposed | greedy-policy: A policy that chooses an action with the highest estimated value. |  |
 | exploration rate | Explorationsrate | proposed | exploration-rate: A parameter controlling how often an agent explores actions. |  |
 | state-action pair | Zustand-Aktion-Paar | proposed | state-action-pair: A combination of a state and an action available in that state. |  |
-| partially observable | Teilweise beobachtbar | proposed | partially-observable: Describing a process in which the agent cannot directly observe the complete state. |  |
+| partially observable | teilweise beobachtbar | proposed | partially-observable: Describing a process in which the agent cannot directly observe the complete state. |  |
 | Markov chain Monte Carlo | Markov-Chain-Monte-Carlo | verified_external | markov-chain-monte-carlo: A family of sampling methods that construct a Markov chain with a desired stationary distribution. | author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
 | noise ball | Rauschkugel | proposed | noise-ball: A neighborhood around a solution within which stochastic updates continue to fluctuate. |  |
 | implicit bias | impliziter Bias | proposed | implicit-bias: A preference for certain solutions induced by the learning procedure itself. |  |
@@ -470,10 +470,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | soft maximum | weiches Maximum | proposed | soft-maximum: A smooth approximation to the maximum of a collection of values. |  |
 | proximal gradient | Proximalgradient | proposed | proximal-gradient: An optimization method combining a gradient step with a proximal operation. |  |
 | cosine decay | Kosinus-Abfall | proposed | cosine-decay: A schedule that reduces a quantity according to a cosine-shaped curve. |  |
-| AdamW | AdamW | proposed | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. |  |
+| AdamW | AdamW | invariant | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | natural gradient | natürlicher Gradient | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
-| Shampoo | Shampoo | proposed | shampoo: An optimizer that uses structured second-moment information to precondition updates. |  |
-| Muon | Muon | proposed | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. |  |
+| Shampoo | Shampoo | invariant | shampoo: An optimizer that uses structured second-moment information to precondition updates. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
+| Muon | Muon | invariant | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | heavy-ball momentum | Heavy-Ball-Momentum | proposed | heavy-ball-momentum: An optimization update that combines the current gradient with a fraction of the previous update. |  |
 | trust-region method | Trust-Region-Verfahren | verified_external | trust-region-method: An optimization method that restricts each update to a region where a local approximation is trusted. | review-de-96c9228d7a: page |
 | soft-thresholding | weiches Schwellenwertverfahren | proposed | soft-thresholding: An operation that shrinks values toward zero and sets sufficiently small values to zero. |  |
@@ -492,8 +492,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | power iteration | Potenziteration | proposed | power-iteration: An iterative algorithm for estimating a dominant eigenvector or singular direction. |  |
 | projection | Projektion | proposed | projection: A mapping that sends a point onto a specified subspace or set. |  |
 | span | Spann | proposed | span: The set of all linear combinations of a collection of vectors. |  |
-| linear independence | lineare Unabhängigkeit | proposed | linear-independence: The property that no vector in a collection is a linear combination of the others. |  |
-| covariance matrix | Kovarianzmatrix | proposed | covariance-matrix: A matrix containing covariances between pairs of random variables. |  |
+| linear independence | lineare Unabhängigkeit | verified_external | linear-independence: The property that no vector in a collection is a linear combination of the others. | tum-kemper-lainf: Lineare Unabhängigkeit |
+| covariance matrix | Kovarianzmatrix | verified_external | covariance-matrix: A matrix containing covariances between pairs of random variables. | ethz-meier-stat-2016: Kovarianzmatrix |
 | normal equations | Normalgleichungen | proposed | normal-equations: Equations whose solution gives the least-squares fit under suitable conditions. |  |
 | one-hot encoding | One-Hot-Kodierung | proposed | one-hot-encoding: A representation of a category as a vector with one active component. |  |
 | concatenation | Verkettung | proposed | concatenation: The operation of joining arrays or sequences along an axis. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_notation/index.md#L36) |
@@ -505,7 +505,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | truncation error | Abbruchfehler | proposed | truncation-error: The error caused by replacing an exact mathematical operation with a finite approximation. |  |
 | finite difference | endliche Differenz | proposed | finite-difference: An approximation to a derivative based on changes over a finite input interval. |  |
 | mean value theorem | Mittelwertsatz | proposed | mean-value-theorem: A theorem relating a function's change over an interval to a derivative at an intermediate point. |  |
-| Taylor expansion | Taylor-Entwicklung | proposed | taylor-expansion: A local approximation to a function expressed in powers of displacement from a point. |  |
+| Taylor expansion | Taylor-Entwicklung | verified_external | taylor-expansion: A local approximation to a function expressed in powers of displacement from a point. | tum-analysis2-2025: Taylor-Entwicklung (Taylor-Reihe) |
 | conditional entropy | bedingte Entropie | proposed | conditional-entropy: The uncertainty remaining in one random variable after another is known. |  |
 | surprisal | Überraschungswert | proposed | surprisal: The negative logarithm of the probability assigned to an outcome. |  |
 | effective sample size | effektive Stichprobengröße | proposed | effective-sample-size: A measure of the amount of information in a weighted or dependent sample relative to independent samples. |  |
@@ -534,7 +534,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | residual stream | Residualstrom | proposed | residual-stream: The sequence of representations passed between transformer blocks through residual connections. |  |
 | vision transformer | Vision Transformer | proposed | vision-transformer: A transformer architecture that processes images as sequences of patches. |  |
 | position interpolation | Positionsinterpolation | proposed | position-interpolation: A technique that rescales positional coordinates to extend a model's usable context. |  |
-| relative position | Relative Position | proposed | relative-position: The displacement between positions in a sequence. |  |
+| relative position | relative Position | proposed | relative-position: The displacement between positions in a sequence. |  |
 | prefill | Prefill | proposed | prefill: The initial processing of a prompt before autoregressive decoding. |  |
 | decode | Dekodierung | proposed | decode: The stage of generating output tokens from a model one step at a time. |  |
 | time to first token | Zeit bis zum ersten Token | proposed | time-to-first-token: The elapsed time from a generation request until its first output token. |  |
@@ -548,10 +548,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | stochastic depth | stochastische Tiefe | proposed | stochastic-depth: A training technique that randomly skips network layers or blocks. |  |
 | global average pooling | Global-Average-Pooling | proposed | global-average-pooling: Pooling that averages each feature channel over its spatial positions. |  |
 | grouped convolution | gruppierte Faltung | proposed | grouped-convolution: A convolution that partitions input and output channels into groups. |  |
-| exponential moving average | Exponentieller gleitender Mittelwert | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
+| exponential moving average | exponentieller gleitender Mittelwert | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
 | inverted dropout | invertiertes Dropout | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
 | He initialization | He-Initialisierung | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
-| GELU | GELU | proposed | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. |  |
+| GELU | GELU | invariant | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | generalization gap | Generalisierungslücke | proposed | generalization-gap: The difference between a model's training performance and its performance on unseen data. |  |
 | hypothesis class | Hypothesenklasse | proposed | hypothesis-class: The set of candidate functions or models considered by a learning method. |  |
 | uniform convergence | gleichmäßige Konvergenz | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
@@ -578,7 +578,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sequence transduction | Sequenztransduktion | proposed | sequence-transduction: The task of converting an input sequence into an output sequence. |  |
 | sequence modeling | Sequenzmodellierung | proposed | sequence-modeling: Modeling dependencies within or between ordered sequences. |  |
 | beam width | Beam-Breite | proposed | beam-width: The number of candidate sequences retained at each step of beam search. |  |
-| greedy decoding | gieriges Dekodieren | proposed | greedy-decoding: Generating each next token by selecting the highest-scoring available token. |  |
+| greedy decoding | Greedy-Dekodierung | proposed | greedy-decoding: Generating each next token by selecting the highest-scoring available token. |  |
 | causal language model | kausales Sprachmodell | proposed | causal-language-model: A language model that predicts each token using only preceding context. |  |
 | masked token | maskiertes Token | proposed | masked-token: A token hidden or replaced so a model must infer it from context. |  |
 | context length | Kontextlänge | proposed | context-length: The number of input tokens available to a sequence model. |  |
@@ -629,44 +629,44 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | exploration bonus | Explorationsbonus | proposed | exploration-bonus: An additional reward or score that encourages visiting uncertain or underexplored choices. |  |
 | upper confidence bound | obere Konfidenzschranke | proposed | upper-confidence-bound: A decision criterion combining an estimate with an uncertainty-based optimism term. |  |
 | random vector | Zufallsvektor | proposed | random-vector: A vector whose components are random variables. |  |
-| multivariate Gaussian | Multivariate Gauß-Verteilung | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
-| positive semidefinite | Positiv semidefinit | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
-| positive definite matrix | Positiv definite Matrix | proposed | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. |  |
-| symmetric matrix | symmetrische Matrix | proposed | symmetric-matrix: A matrix equal to its transpose. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/linear-algebra.md#L186) |
-| diagonal matrix | Diagonalmatrix | proposed | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. |  |
-| orthogonal matrix | orthogonale Matrix | proposed | orthogonal-matrix: A square matrix whose columns form an orthonormal set. |  |
+| multivariate Gaussian | multivariate Gauß-Verteilung | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
+| positive semidefinite | positiv semidefinit | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
+| positive definite matrix | positiv definite Matrix | verified_external | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. | ethz-gutknecht-la: Positiv definite Matrizen |
+| symmetric matrix | symmetrische Matrix | verified_external | symmetric-matrix: A matrix equal to its transpose. | tum-kemper-lainf: Symmetrische Matrizen |
+| diagonal matrix | Diagonalmatrix | verified_external | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. | tum-kemper-lainf: Diagonalmatrizen |
+| orthogonal matrix | orthogonale Matrix | verified_external | orthogonal-matrix: A square matrix whose columns form an orthonormal set. | tum-kemper-lainf: Orthogonale Matrizen |
 | unit vector | Einheitsvektor | proposed | unit-vector: A vector whose norm equals one. |  |
-| vector space | Vektorraum | proposed | vector-space: A set of vectors closed under addition and scalar multiplication. |  |
+| vector space | Vektorraum | verified_external | vector-space: A set of vectors closed under addition and scalar multiplication. | tum-kemper-lainf: Vektorräume |
 | subspace | Unterraum | proposed | subspace: A subset that is itself a vector space under the inherited operations. |  |
 | inner product | inneres Produkt | proposed | inner-product: An operation generalizing the dot product and inducing notions of length and angle. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/autograd.md#L89) |
 | outer product | äußeres Produkt | proposed | outer-product: A matrix formed by multiplying each component of one vector by each component of another. |  |
-| quadratic form | quadratische Form | proposed | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. |  |
+| quadratic form | quadratische Form | verified_external | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. | ethz-gutknecht-la: Quadratische Formen |
 | quadratic function | quadratische Funktion | proposed | quadratic-function: A function containing terms of degree at most two. |  |
 | linear system | lineares Gleichungssystem | proposed | linear-system: A collection of linear equations to be satisfied simultaneously. |  |
-| least squares | kleinste Quadrate | proposed | least-squares: A method for fitting a model by minimizing a sum of squared residuals. |  |
+| least squares | kleinste Quadrate | verified_external | least-squares: A method for fitting a model by minimizing a sum of squared residuals. | kit-nummath-2014: Methode der kleinsten Quadrate |
 | residual | Residuum | proposed | residual: The difference between an observed value and its fitted or predicted value. |  |
-| ill-conditioned | Schlecht konditioniert | proposed | ill-conditioned: Describing a problem whose solution is highly sensitive to small perturbations. |  |
-| singular matrix | singuläre Matrix | proposed | singular-matrix: A square matrix that does not have an inverse. |  |
-| invertible matrix | invertierbare Matrix | proposed | invertible-matrix: A square matrix with an inverse. |  |
-| pseudoinverse | Pseudoinverse | proposed | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. |  |
-| orthonormal basis | Orthonormalbasis | proposed | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. |  |
+| ill-conditioned | schlecht konditioniert | proposed | ill-conditioned: Describing a problem whose solution is highly sensitive to small perturbations. |  |
+| singular matrix | singuläre Matrix | verified_external | singular-matrix: A square matrix that does not have an inverse. | tum-kemper-lainf: Singuläre Matrizen |
+| invertible matrix | invertierbare Matrix | verified_external | invertible-matrix: A square matrix with an inverse. | tum-kemper-lainf: Invertierbare Matrizen |
+| pseudoinverse | Pseudoinverse | verified_external | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. | ethz-gutknecht-la: Moore-Penrose-Pseudoinverse |
+| orthonormal basis | Orthonormalbasis | verified_external | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. | tum-kemper-lainf: Orthonormalbasis |
 | basis vector | Basisvektor | proposed | basis-vector: A vector belonging to a basis of a vector space. |  |
 | eigendecomposition | Eigenwertzerlegung | proposed | eigendecomposition: A matrix factorization using its eigenvalues and eigenvectors when the required conditions hold. |  |
-| singular value | Singulärwert | proposed | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. |  |
+| singular value | Singulärwert | verified_external | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. | ethz-gutknecht-la: Singulärwerte |
 | left singular vector | linker Singulärvektor | proposed | left-singular-vector: A vector in the output-space orthonormal basis of a singular value decomposition. |  |
 | right singular vector | rechter Singulärvektor | proposed | right-singular-vector: A vector in the input-space orthonormal basis of a singular value decomposition. |  |
 | low-rank approximation | niedrigrangige Approximation | proposed | low-rank-approximation: An approximation to a matrix using a matrix with smaller rank. |  |
-| orthogonal projection | orthogonale Projektion | proposed | orthogonal-projection: Projection onto a subspace along directions perpendicular to it. |  |
-| Euclidean norm | euklidische Norm | proposed | euclidean-norm: The square root of the sum of squared vector components. |  |
-| Frobenius norm | Frobeniusnorm | proposed | frobenius-norm: The square root of the sum of squares of all matrix entries. |  |
+| orthogonal projection | orthogonale Projektion | verified_external | orthogonal-projection: Projection onto a subspace along directions perpendicular to it. | ethz-gutknecht-la: Orthogonale Projektion |
+| Euclidean norm | euklidische Norm | verified_external | euclidean-norm: The square root of the sum of squared vector components. | ethz-gutknecht-la: Euklidische Norm |
+| Frobenius norm | Frobeniusnorm | verified_external | frobenius-norm: The square root of the sum of squares of all matrix entries. | ethz-gutknecht-la: Frobenius-Norm |
 | operator norm | Operatornorm | proposed | operator-norm: The maximum factor by which a linear operator can stretch vectors under chosen norms. |  |
 | triangle inequality | Dreiecksungleichung | proposed | triangle-inequality: An inequality stating that the size of a sum is at most the sum of the sizes of its parts. |  |
 | Kronecker product | Kronecker-Produkt | proposed | kronecker-product: A matrix product forming blocks by multiplying one matrix's entries by another matrix. |  |
 | Hadamard product | Hadamard-Produkt | proposed | hadamard-product: The elementwise product of two arrays of the same shape. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/linear-algebra.md#L270) |
 | bilinear form | Bilinearform | proposed | bilinear-form: A scalar-valued function that is linear in each of two arguments separately. |  |
-| affine transformation | Affine Transformation | proposed | affine-transformation: A linear transformation followed by a translation. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression.md#L68) |
+| affine transformation | affine Transformation | verified_external | affine-transformation: A linear transformation followed by a translation. | ethz-gutknecht-la: Affine Transformationen |
 | Hessian-vector product | Hesse-Vektor-Produkt | proposed | hessian-vector-product: The product of a Hessian matrix with a vector, often computed without forming the full matrix. |  |
-| directional derivative | Richtungsableitung | proposed | directional-derivative: The rate of change of a function in a specified direction. |  |
+| directional derivative | Richtungsableitung | verified_external | directional-derivative: The rate of change of a function in a specified direction. | tum-analysis2-2025: Richtungsableitung |
 | total derivative | totale Ableitung | proposed | total-derivative: The derivative accounting for dependence through all relevant variables. |  |
 | second derivative | zweite Ableitung | proposed | second-derivative: The derivative of a first derivative, measuring how a slope changes. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression.md#L170) |
 | initial condition | Anfangsbedingung | proposed | initial-condition: A value specified at the starting point of a differential equation or recurrence. |  |
@@ -691,7 +691,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | posterior mean | A-posteriori-Mittelwert | proposed | posterior-mean: The expectation of an unknown quantity under its posterior distribution. |  |
 | posterior variance | A-posteriori-Varianz | proposed | posterior-variance: The variance of an unknown quantity under its posterior distribution. |  |
 | independent samples | unabhängige Stichproben | proposed | independent-samples: Samples whose values do not provide information about each other under the model. |  |
-| identically distributed | Identisch verteilt | proposed | identically-distributed: Having the same probability distribution. |  |
+| identically distributed | identisch verteilt | proposed | identically-distributed: Having the same probability distribution. |  |
 | random sample | Zufallsstichprobe | proposed | random-sample: A collection of observations drawn according to a sampling procedure. |  |
 | sample mean | Stichprobenmittelwert | proposed | sample-mean: The arithmetic average of observed sample values. |  |
 | sample variance | Stichprobenvarianz | proposed | sample-variance: A statistic measuring dispersion of observed values around their sample mean. |  |
@@ -713,7 +713,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | entropy rate | Entropierate | proposed | entropy-rate: The rate at which a stochastic process produces uncertainty or information. |  |
 | conditional mutual information | bedingte gegenseitige Information | proposed | conditional-mutual-information: A measure of dependence between variables after conditioning on other variables. |  |
 | data processing inequality | Datenverarbeitungsungleichung | proposed | data-processing-inequality: A bound stating that processing cannot increase information about an original variable under a Markov relationship. |  |
-| relative entropy | Relative Entropie | proposed | relative-entropy: Another name for Kullback-Leibler divergence between distributions. |  |
+| relative entropy | relative Entropie | proposed | relative-entropy: Another name for Kullback-Leibler divergence between distributions. |  |
 | Gaussian path | Gauß-Pfad | proposed | gaussian-path: A family of noisy distributions formed by combining a scaled data point with Gaussian noise. |  |
 | log-SNR | Log-SNR | proposed | log-snr: The logarithm of the signal-to-noise ratio used to index noise levels. |  |
 | conditional velocity | bedingte Geschwindigkeit | proposed | conditional-velocity: The velocity of an individual noisy path conditioned on its clean data point. |  |
@@ -724,21 +724,21 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | average velocity | Durchschnittsgeschwindigkeit | proposed | average-velocity: The average displacement per unit time along a trajectory over a specified interval. |  |
 | consistency model | Konsistenzmodell | proposed | consistency-model: A model trained to give consistent outputs at points on the same generation trajectory. |  |
 | consistency distillation | Konsistenzdestillation | proposed | consistency-distillation: Training a consistency model using neighboring trajectory points produced by a teacher model. |  |
-| adaptive layer norm | Adaptive Schichtnormalisierung | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
-| adaLN-Zero | AdaLN-Zero | proposed | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. |  |
+| adaptive layer norm | adaptive Schichtnormalisierung | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
+| adaLN-Zero | AdaLN-Zero | invariant | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | modelability | Modellierbarkeit | proposed | modelability: The ease with which a representation can be learned by a generative model. |  |
 | forward posterior | Vorwärts-Posterior | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
 | binary classification | binäre Klassifikation | proposed | binary-classification: The task of assigning each input to one of two classes. |  |
 | multiclass classification | Mehrklassenklassifikation | proposed | multiclass-classification: The task of choosing one class from more than two possible classes. |  |
 | multi-label classification | Mehrlabelklassifikation | proposed | multi-label-classification: The task of assigning any subset of multiple labels to an input. |  |
 | binary cross-entropy | binäre Kreuzentropie | proposed | binary-cross-entropy: A cross-entropy loss for a binary target. |  |
-| softmax regression | Softmax-Regression | verified_d2l | softmax-regression: A classification model that applies softmax to linear class scores. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression.md#L1) |
+| softmax regression | Softmax-Regression | verified_external | softmax-regression: A classification model that applies softmax to linear class scores. | rub-ml-skript-2018: Mehrklassenklassifikation und Softmax-Regression |
 | logistic loss | logistischer Verlust | proposed | logistic-loss: A loss derived from the logistic model for classification. |  |
 | decision boundary | Entscheidungsgrenze | proposed | decision-boundary: A boundary separating regions assigned different predictions by a classifier. |  |
-| true positive | Richtig positiv | proposed | true-positive: A positive example correctly classified as positive. |  |
-| false positive | Falsch positiv | proposed | false-positive: A negative example incorrectly classified as positive. |  |
-| true negative | Richtig negativ | proposed | true-negative: A negative example correctly classified as negative. |  |
-| false negative | Falsch negativ | proposed | false-negative: A positive example incorrectly classified as negative. |  |
+| true positive | richtig positiv | proposed | true-positive: A positive example correctly classified as positive. |  |
+| false positive | falsch positiv | proposed | false-positive: A negative example incorrectly classified as positive. |  |
+| true negative | richtig negativ | proposed | true-negative: A negative example correctly classified as negative. |  |
+| false negative | falsch negativ | proposed | false-negative: A positive example incorrectly classified as negative. |  |
 | F1 score | F1-Wert | proposed | f1-score: The harmonic mean of precision and recall. |  |
 | receiver operating characteristic | ROC-Kurve | proposed | receiver-operating-characteristic: A curve showing true-positive rate against false-positive rate across thresholds. |  |
 | area under the curve | Fläche unter der Kurve | verified_external | area-under-the-curve: A scalar summary obtained by integrating a performance curve. | [kit-de-bilingual](https://publish.etp.kit.edu/record/22293/files/ETP-Bachelor-KA-2025-01-Zeh-Marschke.pdf#page=53) |
@@ -752,7 +752,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | test error | Testfehler | proposed | test-error: The prediction error measured on a held-out test set. |  |
 | training error | Trainingsfehler | proposed | training-error: The prediction error measured on the training set. |  |
 | population risk | Populationsrisiko | proposed | population-risk: Expected loss under the population data distribution. |  |
-| generalization error | Generalisierungsfehler | proposed | generalization-error: The expected prediction error on examples from a target distribution. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/underfit-overfit.md#L16) |
+| generalization error | Generalisierungsfehler | verified_external | generalization-error: The expected prediction error on examples from a target distribution. | rub-ml-skript-2018: Generalisierungsfehler |
 | regularization strength | Regularisierungsstärke | proposed | regularization-strength: A parameter controlling the influence of a regularization term. |  |
 | model capacity | Modellkapazität | verified_external | model-capacity: The expressive or fitting ability of a model class. | [google-ml-de-metrics](https://developers.google.com/machine-learning/glossary/metrics?hl=de#model-capacity) |
 | model complexity | Modellkomplexität | proposed | model-complexity: A measure of the flexibility or structural richness of a model. |  |
@@ -764,7 +764,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | covariate shift | Kovariatenverschiebung | proposed | covariate-shift: A change in the distribution of inputs while the conditional target distribution is assumed unchanged. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/environment.md#L38) |
 | label shift | Labelverteilungsverschiebung | proposed | label-shift: A change in class proportions under an assumption of stable class-conditional input distributions. |  |
 | concept drift | Konzeptdrift | proposed | concept-drift: A change over time in the relationship between inputs and targets or in the data-generating process. |  |
-| in-distribution | In der Verteilung | proposed | in-distribution: Describing data drawn from the same relevant distribution as a reference dataset. |  |
+| in-distribution | in der Verteilung | proposed | in-distribution: Describing data drawn from the same relevant distribution as a reference dataset. |  |
 | Bayes error | Bayes-Fehler | proposed | bayes-error: The minimum achievable classification error under the data-generating distribution. |  |
 | regression target | Regressionsziel | proposed | regression-target: The numerical value a regression model is trained to predict. |  |
 | feature vector | Merkmalsvektor | proposed | feature-vector: A vector containing the input features of an example. |  |
@@ -779,7 +779,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | independent variable | unabhängige Variable | proposed | independent-variable: A variable treated as an input or explanatory quantity. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_preliminaries/calculus.md#L74) |
 | noise variance | Rauschvarianz | proposed | noise-variance: The variance of the random perturbation in a model. |  |
 | heteroscedastic | Heteroskedastisch | proposed | heteroscedastic: Describing noise whose variance varies across observations or inputs. |  |
-| mean absolute error | Mittlerer absoluter Fehler | proposed | mean-absolute-error: The average absolute difference between predictions and targets. |  |
+| mean absolute error | mittlerer absoluter Fehler | proposed | mean-absolute-error: The average absolute difference between predictions and targets. |  |
 | root mean squared error | Wurzel des mittleren quadratischen Fehlers | proposed | root-mean-squared-error: The square root of the average squared prediction error. |  |
 | classification loss | Klassifikationsverlust | proposed | classification-loss: A loss used to evaluate classification predictions against targets. |  |
 | hinge loss | Hinge-Verlust | verified_external | hinge-loss: A margin-based loss that penalizes insufficient separation in classification. | [google-ml-de-metrics](https://developers.google.com/machine-learning/glossary/metrics?hl=de#hinge-loss) |
@@ -790,7 +790,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | gradient norm | Gradientennorm | proposed | gradient-norm: The magnitude of a gradient measured using a chosen norm. |  |
 | leaky ReLU | Leaky ReLU | proposed | leaky-relu: A rectified activation with a small nonzero slope for negative inputs. | [amidi-de-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/de/cs-229-deep-learning.md#L51) |
 | hyperbolic tangent | hyperbolischer Tangens | proposed | hyperbolic-tangent: A smooth activation mapping real inputs to values between negative one and one. |  |
-| fully connected layer | Vollständig verbundene Schicht | proposed | fully-connected-layer: A layer in which each output unit receives a learned connection from every input unit. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L34) |
+| fully connected layer | vollständig verbundene Schicht | proposed | fully-connected-layer: A layer in which each output unit receives a learned connection from every input unit. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_linear-networks/softmax-regression-concise.md#L34) |
 | hidden unit | versteckte Einheit | proposed | hidden-unit: A computational unit in a network layer between input and output. |  |
 | network depth | Netztiefe | proposed | network-depth: The number of successive computational layers in a network. |  |
 | network width | Netzbreite | proposed | network-width: The number of units or features in a network layer. |  |
@@ -812,7 +812,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | input channel | Eingabekanal | proposed | input-channel: A channel in the input to an operation or network layer. |  |
 | output channel | Ausgabekanal | proposed | output-channel: A channel produced by an operation or network layer. |  |
 | spatial resolution | räumliche Auflösung | proposed | spatial-resolution: The number of spatial samples in a representation. |  |
-| local receptive field | Lokales rezeptives Feld | proposed | local-receptive-field: The local input region influencing a particular network activation. |  |
+| local receptive field | lokales rezeptives Feld | proposed | local-receptive-field: The local input region influencing a particular network activation. |  |
 | translation invariance | Translationsinvarianz | proposed | translation-invariance: The property that a representation or prediction remains unchanged when an input is translated. |  |
 | spatial invariance | räumliche Invarianz | proposed | spatial-invariance: Insensitivity of a representation or prediction to specified changes in spatial position. |  |
 | zero padding | Zero-Padding | proposed | zero-padding: Padding an input with zeros around its boundary. |  |
@@ -825,8 +825,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | fully convolutional network | vollständig konvolutionäres Netz | verified_external | fully-convolutional-network: A network using convolutional operations to produce spatially structured predictions. | author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
 | bilinear interpolation | bilineare Interpolation | proposed | bilinear-interpolation: Interpolation that combines nearby grid values linearly along two axes. |  |
 | nearest-neighbor interpolation | Nächster-Nachbar-Interpolation | proposed | nearest-neighbor-interpolation: Interpolation that uses the value of the nearest sampled point. |  |
-| random horizontal flip | Zufällige horizontale Spiegelung | proposed | random-horizontal-flip: An augmentation that reverses an image horizontally with a chosen probability. |  |
-| random resized crop | Zufälliger größenangepasster Ausschnitt | proposed | random-resized-crop: An augmentation that crops a randomly selected region and resizes it. |  |
+| random horizontal flip | zufällige horizontale Spiegelung | proposed | random-horizontal-flip: An augmentation that reverses an image horizontally with a chosen probability. |  |
+| random resized crop | zufälliger größenangepasster Ausschnitt | proposed | random-resized-crop: An augmentation that crops a randomly selected region and resizes it. |  |
 | color jitter | Farbjitter | proposed | color-jitter: An augmentation that randomly changes image color properties. |  |
 | synthetic data | synthetische Daten | proposed | synthetic-data: Artificially generated examples used for training, testing, or analysis. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/environment.md#L65) |
 | training recipe | Trainingsrezept | proposed | training-recipe: A combination of training choices such as optimization, augmentation, and schedules. |  |
@@ -859,14 +859,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | click-through rate | Klickrate | proposed | click-through-rate: The fraction of impressions that lead to a click. |  |
 | click-through rate prediction | Klickratenvorhersage | proposed | click-through-rate-prediction: Estimating the probability that a displayed item will be clicked. |  |
 | factorization machine | Faktorisierungsmaschine | proposed | factorization-machine: A model that represents pairwise feature interactions using low-dimensional factors. |  |
-| neural collaborative filtering | Neuronales kollaboratives Filtern | proposed | neural-collaborative-filtering: Collaborative filtering using a neural network to model user-item interactions. |  |
+| neural collaborative filtering | neuronales kollaboratives Filtern | proposed | neural-collaborative-filtering: Collaborative filtering using a neural network to model user-item interactions. |  |
 | pairwise ranking | paarweises Ranking | proposed | pairwise-ranking: Learning to order pairs of items according to relative preference. |  |
-| Bayesian personalized ranking | Bayessches personalisiertes Ranking | proposed | bayesian-personalized-ranking: A pairwise ranking objective for personalized recommendations from implicit feedback. |  |
+| Bayesian personalized ranking | bayessches personalisiertes Ranking | proposed | bayesian-personalized-ranking: A pairwise ranking objective for personalized recommendations from implicit feedback. |  |
 | cold start | Kaltstart | proposed | cold-start: The difficulty of making predictions for a new user or item with little interaction data. |  |
 | sparsity | Sparsität | proposed | sparsity: The condition in which most entries or interactions in a representation are absent or zero. |  |
 | subword tokenization | Subwort-Tokenisierung | proposed | subword-tokenization: Dividing text into units that can represent words or parts of words. |  |
 | token frequency | Tokenhäufigkeit | proposed | token-frequency: The number or rate of appearances of a token in a corpus. |  |
-| out-of-vocabulary | Außerhalb des Vokabulars | proposed | out-of-vocabulary: Describing an item absent from a model's fixed vocabulary. |  |
+| out-of-vocabulary | außerhalb des Vokabulars | proposed | out-of-vocabulary: Describing an item absent from a model's fixed vocabulary. |  |
 | unknown token | unbekanntes Token | proposed | unknown-token: A special token representing an item not present in a vocabulary. |  |
 | beginning-of-sequence token | Sequenzanfangstoken | proposed | beginning-of-sequence-token: A special token indicating the start of a sequence. |  |
 | end-of-sequence token | Sequenzendtoken | proposed | end-of-sequence-token: A special token indicating the end of a sequence. |  |
@@ -900,7 +900,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | attention masking | Attention-Maskierung | proposed | attention-masking: Restricting which positions can contribute to attention outputs. |  |
 | causal masking | kausale Maskierung | proposed | causal-masking: Preventing a sequence position from using information from future positions. |  |
 | padding mask | Padding-Maske | proposed | padding-mask: A mask preventing padding positions from contributing to a computation. |  |
-| absolute position | Absolute Position | proposed | absolute-position: A position represented relative to the beginning or another fixed reference. |  |
+| absolute position | absolute Position | proposed | absolute-position: A position represented relative to the beginning or another fixed reference. |  |
 | transformer encoder | Transformer-Encoder | proposed | transformer-encoder: A transformer component that builds contextual representations of an input sequence. |  |
 | transformer decoder | Transformer-Decoder | proposed | transformer-decoder: A transformer component that generates output using causal attention, often with cross-attention. |  |
 | autoregressive decoding | autoregressives Dekodieren | proposed | autoregressive-decoding: Generating a sequence one element at a time using previously generated elements as context. |  |
@@ -957,8 +957,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reverse transition | Rückwärtsübergang | proposed | reverse-transition: A transition used to move from a noisier state toward a less noisy state. |  |
 | forward transition | Vorwärtsübergang | proposed | forward-transition: A transition that advances the forward noising process by one step. |  |
 | ancestral sampling | Ancestral Sampling | proposed | ancestral-sampling: Sampling sequentially from conditional distributions in a probabilistic model. |  |
-| DDPM | DDPM | proposed | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. |  |
-| DDIM | DDIM | proposed | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. |  |
+| DDPM | DDPM | invariant | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
+| DDIM | DDIM | invariant | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | variance schedule | Varianzplan | proposed | variance-schedule: A sequence specifying the variance of noise across steps. |  |
 | velocity prediction | Geschwindigkeitsvorhersage | proposed | velocity-prediction: Estimating a velocity target describing movement along a generative path. |  |
 | score estimate | Score-Schätzung | proposed | score-estimate: An estimate of the gradient of a log probability density. |  |
@@ -1041,7 +1041,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | asymptotic normality | asymptotische Normalität | proposed | asymptotic-normality: Convergence of a suitably normalized estimator's distribution to a Gaussian distribution. |  |
 | identifiability | Identifizierbarkeit | proposed | identifiability: The property that distinct parameter values lead to distinguishable model distributions. |  |
 | posterior mode | A-posteriori-Modus | proposed | posterior-mode: A value at which a posterior probability or density is maximized. |  |
-| Bayesian linear regression | Bayessche lineare Regression | proposed | bayesian-linear-regression: Linear regression that represents uncertainty about parameters with a posterior distribution. |  |
+| Bayesian linear regression | bayessche lineare Regression | proposed | bayesian-linear-regression: Linear regression that represents uncertainty about parameters with a posterior distribution. |  |
 | Gaussian prior | Gauß-Prior | proposed | gaussian-prior: A prior probability distribution in the Gaussian family. |  |
 | Gaussian likelihood | Gauß-Likelihood | proposed | gaussian-likelihood: A likelihood based on a Gaussian observation model. |  |
 | Gaussian posterior | Gauß-Posterior | proposed | gaussian-posterior: A posterior probability distribution in the Gaussian family. |  |
@@ -1056,7 +1056,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | posterior predictive mean | posterior-prädiktiver Mittelwert | proposed | posterior-predictive-mean: The expected value of a prediction under the posterior predictive distribution. |  |
 | predictive variance | prädiktive Varianz | proposed | predictive-variance: The variance of a model's predictive distribution. |  |
 | kernel matrix | Kernel-Matrix | verified_external | kernel-matrix: A matrix of kernel evaluations between pairs of inputs. | author-ruling-de-2026-11-26: de/style.md §8.2 and §10 |
-| Cholesky decomposition | Cholesky-Zerlegung | proposed | cholesky-decomposition: A factorization of a positive definite matrix into a triangular matrix and its transpose. |  |
+| Cholesky decomposition | Cholesky-Zerlegung | verified_external | cholesky-decomposition: A factorization of a positive definite matrix into a triangular matrix and its transpose. | kit-nummath-2014: Cholesky-Zerlegung |
 | Cholesky factor | Cholesky-Faktor | proposed | cholesky-factor: The triangular factor in a Cholesky decomposition. |  |
 | log marginal likelihood | log-marginale Likelihood | proposed | log-marginal-likelihood: The logarithm of the marginal likelihood of observed data. |  |
 | hyperparameter optimization | Hyperparameteroptimierung | proposed | hyperparameter-optimization: The process of choosing hyperparameter settings using performance evidence. | [d2l-de-source](https://github.com/d2l-ai/d2l-de/blob/c4b458ff1059f4a0aca8e58e12d2970d11a6298f/chapter_multilayer-perceptrons/kaggle-house-price.md#L286) |
@@ -1068,7 +1068,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | multi-fidelity optimization | Multifidelity-Optimierung | proposed | multi-fidelity-optimization: Optimization that uses evaluations at different costs and levels of accuracy. |  |
 | fidelity | Fidelity | proposed | fidelity: The degree to which an approximation or evaluation represents a target process or result. |  |
 | successive halving | sukzessive Halbierung | proposed | successive-halving: A procedure that repeatedly allocates more resources to a shrinking set of candidates. |  |
-| Hyperband | Hyperband | proposed | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. |  |
+| Hyperband | Hyperband | invariant | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | noisy objective | verrauschte Zielfunktion | proposed | noisy-objective: An objective whose observed evaluations vary because of randomness or measurement noise. |  |
 | hyperparameter configuration | Hyperparameterkonfiguration | proposed | hyperparameter-configuration: A particular selection of hyperparameter values. |  |
 | asynchronous scheduling | asynchrones Scheduling | proposed | asynchronous-scheduling: Allocating work as resources become available without requiring all concurrent jobs to finish together. |  |
@@ -1111,7 +1111,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | channel coding | Kanalkodierung | proposed | channel-coding: Encoding messages to support reliable communication through a channel. |  |
 | contrastive learning | kontrastives Lernen | proposed | contrastive-learning: Learning representations by distinguishing related examples from alternatives. |  |
 | contrastive loss | kontrastiver Verlust | proposed | contrastive-loss: A loss encouraging specified examples to be similar or different in representation. |  |
-| InfoNCE | InfoNCE | proposed | infonce: A contrastive objective using one positive example and sampled alternatives. |  |
+| InfoNCE | InfoNCE | invariant | infonce: A contrastive objective using one positive example and sampled alternatives. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | negative pair | negatives Paar | proposed | negative-pair: A pair of examples treated as dissimilar or unmatched in a contrastive objective. |  |
 | positive pair | positives Paar | proposed | positive-pair: A pair of examples treated as related or matched in a contrastive objective. |  |
 | natural parameter | natürlicher Parameter | proposed | natural-parameter: A parameter multiplying sufficient statistics in an exponential-family representation. |  |
@@ -1129,11 +1129,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | noise coefficient | Rauschkoeffizient | proposed | noise-coefficient: A coefficient controlling the magnitude of stochastic forcing. |  |
 | local truncation error | lokaler Abbruchfehler | proposed | local-truncation-error: The error incurred in one numerical step when starting from an exact state. |  |
 | global error | globaler Fehler | proposed | global-error: The accumulated difference between a numerical solution and the exact solution over an interval. |  |
-| adaptive step size | Adaptive Schrittweite | proposed | adaptive-step-size: A step size adjusted during computation according to an error or performance criterion. |  |
+| adaptive step size | adaptive Schrittweite | proposed | adaptive-step-size: A step size adjusted during computation according to an error or performance criterion. |  |
 | stability region | Stabilitätsgebiet | proposed | stability-region: The set of step and problem parameters for which a numerical method remains stable. |  |
 | numerical solver | numerischer Löser | proposed | numerical-solver: An algorithm that approximates the solution of a mathematical problem. |  |
 | linear stability | lineare Stabilität | proposed | linear-stability: The behavior of small perturbations determined by the linearization around a solution. |  |
-| continuous normalizing flow | Kontinuierlicher normalisierender Fluss | proposed | continuous-normalizing-flow: A generative model using continuous-time invertible dynamics to transform a distribution. |  |
+| continuous normalizing flow | kontinuierlicher normalisierender Fluss | proposed | continuous-normalizing-flow: A generative model using continuous-time invertible dynamics to transform a distribution. |  |
 | Jacobian determinant | Jacobi-Determinante | proposed | jacobian-determinant: The determinant of a transformation's Jacobian, describing local volume scaling. |  |
 | continuity equation | Kontinuitätsgleichung | proposed | continuity-equation: An equation describing conservation of probability or mass as it flows through space. |  |
 | Kolmogorov forward equation | Kolmogorov-Vorwärtsgleichung | proposed | kolmogorov-forward-equation: An equation describing the evolution of a stochastic process's probability distribution. |  |
@@ -1143,8 +1143,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | QK circuit | QK-Schaltkreis | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
 | OV circuit | OV-Schaltkreis | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
 | feedforward block | Feedforward-Block | proposed | feedforward-block: A network component applying feedforward transformations within a larger model. |  |
-| RMSNorm | RMSNorm | proposed | rmsnorm: A normalization layer that rescales activations using their root mean square. |  |
-| ALiBi | ALiBi | proposed | alibi: A positional attention method using distance-dependent linear biases. |  |
+| RMSNorm | RMSNorm | invariant | rmsnorm: A normalization layer that rescales activations using their root mean square. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
+| ALiBi | ALiBi | invariant | alibi: A positional attention method using distance-dependent linear biases. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | sparse attention | Sparse Attention | proposed | sparse-attention: Attention in which only a subset of query-key pairs is computed or used. |  |
 | linear attention | lineare Attention | proposed | linear-attention: An attention formulation designed to reduce scaling cost by changing the computation's factorization. |  |
 | quadratic complexity | quadratische Komplexität | proposed | quadratic-complexity: Cost that grows proportionally to the square of a problem-size measure. |  |
@@ -1178,14 +1178,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | batching | Batching | proposed | batching: Grouping multiple examples or requests for joint processing. |  |
 | perceptual compression | perzeptuelle Kompression | proposed | perceptual-compression: Compression that preserves perceptually important information while discarding less visible detail. |  |
 | semantic compression | semantische Kompression | proposed | semantic-compression: Compression that retains higher-level content while reducing lower-level detail. |  |
-| Reflow | Reflow | proposed | reflow: A procedure that uses generated trajectories to construct straighter generative paths. |  |
+| Reflow | Reflow | invariant | reflow: A procedure that uses generated trajectories to construct straighter generative paths. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | consistency training | Konsistenztraining | proposed | consistency-training: Training a model to produce consistent outputs at related points along a trajectory. |  |
 | reference velocity | Referenzgeschwindigkeit | proposed | reference-velocity: A target velocity used to train or compare a learned flow model. |  |
 | stop-gradient | Gradientenstopp | proposed | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. |  |
 | prior term | Prior-Term | proposed | prior-term: The term of a diffusion likelihood bound comparing the forward chain endpoint with the prior. |  |
 | denoising term | Entrauschungsterm | proposed | denoising-term: A term of a diffusion likelihood bound comparing learned reverse steps with forward posteriors. |  |
 | reconstruction term | Rekonstruktionsterm | proposed | reconstruction-term: A term of a diffusion likelihood bound measuring reconstruction of the data from a latent state. |  |
-| Mamba | Mamba | proposed | mamba: A sequence architecture using input-dependent selective state space dynamics. |  |
+| Mamba | Mamba | invariant | mamba: A sequence architecture using input-dependent selective state space dynamics. | author-ruling-de-2026-11-26: de/style.md §3.1, §3.3, §6 |
 | critic | Kritiker | proposed | critic-generative: A learned function that scores real and generated samples in an adversarial objective. |  |
 | model | Modell | verified_external | model: A mathematical or computational representation used to describe data or make predictions. | [google-ml-de-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=de#model) |
 | training | Training | verified_external | training: The process of fitting a model using data and a learning objective. | review-de-809cb60b8b: page; review-de-ea5a983ce9: page |
@@ -1197,28 +1197,28 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | batch | Batch | proposed | batch: A set of examples processed together in one forward/backward pass (the full dataset in batch gradient descent, or a minibatch). |  |
 | advantage | Vorteil | proposed | advantage: In reinforcement learning, how much better an action is than the policy's average action in a state: A(s, a) = Q(s, a) - V(s). |  |
 | cost | Kosten | proposed | cost: The resources an operation consumes: time, memory, energy or money (computational cost). |  |
-| input |  | unresolved | input: The data or values fed into a model, layer or operation. |  |
-| output |  | unresolved | output: The values a model, layer or operation produces. |  |
-| parameter |  | unresolved | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. |  |
-| window |  | unresolved | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
-| patch |  | unresolved | patch: A small rectangular region of an input image or feature map. |  |
-| edge |  | unresolved | edge: A boundary in an image where intensity changes sharply. |  |
-| stack |  | unresolved | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
-| framework |  | unresolved | framework: A software library for building and training models, such as PyTorch or JAX. |  |
-| code |  | unresolved | program-code: Program text written in a programming language. |  |
-| dense layer |  | unresolved | dense-layer: A layer in which every output depends on every input through a learned weight. |  |
-| vertical |  | unresolved | vertical: Running from top to bottom, as a vertical edge or axis. |  |
-| notebook |  | unresolved | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
-| image |  | unresolved | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
-| locality |  | unresolved | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
-| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
-| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
-| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
-| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
-| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
-| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
-| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
-| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
-| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
-| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
-| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |
+| input | Eingabe | verified_external | input: The data or values fed into a model, layer or operation. | hhu-eidl-glossar: Glossar: Eingabe / Input |
+| output | Ausgabe | verified_external | output: The values a model, layer or operation produces. | hhu-eidl-glossar: Glossar: Ausgabe / Output |
+| parameter | Parameter | verified_external | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. | hhu-eidl-glossar: Glossar: Parameter |
+| window | Fenster | proposed | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
+| patch | Ausschnitt | proposed | patch: A small rectangular region of an input image or feature map. |  |
+| edge | Kante | proposed | edge: A boundary in an image where intensity changes sharply. |  |
+| stack | Stapel | proposed | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
+| framework | Framework | proposed | framework: A software library for building and training models, such as PyTorch or JAX. |  |
+| code | Code | proposed | program-code: Program text written in a programming language. |  |
+| dense layer | vollständig verbundene Schicht | verified_external | dense-layer: A layer in which every output depends on every input through a learned weight. | hhu-eidl-glossar: Glossar: Vollständig verbundene Schicht |
+| vertical | vertikal | proposed | vertical: Running from top to bottom, as a vertical edge or axis. |  |
+| notebook | Notebook | proposed | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
+| image | Bild | verified_external | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. | hhu-eidl-glossar: Glossar: Bildverarbeitung / CNN |
+| locality | Lokalität | proposed | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
+| entry | Eintrag | verified_external | element: A single value at an index of a matrix or tensor. | tum-kemper-lainf: Matrizen und Vektoren: Einträge einer Matrix |
+| edge map | Kantenkarte | proposed | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
+| flatten | abflachen | proposed | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
+| banded matrix | Bandmatrix | verified_external | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. | kit-nummath-2014: Lineare Gleichungssysteme: Bandmatrizen |
+| built-in | eingebaut | proposed | built-in: Provided by the language or framework as part of its standard implementation. |  |
+| deep learning | Deep Learning | verified_external | deep-learning: Machine learning with multiple layers of learned representations. | hhu-eidl-glossar: Einführung in Deep Learning |
+| machine learning | maschinelles Lernen | verified_external | machine-learning: The study of algorithms that improve at a task through experience. | rub-ml-skript-2018: Statistische Lerntheorie und Maschinelles Lernen |
+| array | Array | proposed | array: An indexed container of values arranged along one or more axes. |  |
+| optimizer | Optimierer | verified_external | optimizer: An algorithm that updates model parameters to optimize an objective. | hhu-eidl-glossar: Glossar: Optimierer |
+| post-training | Post-Training | verified_d2l | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. | author-ruling-de-2026-11-26: de/style.md §3.3, §3.5, §8.2, §10.10 |
+| standard normal distribution | Standardnormalverteilung | verified_external | standard-normal-distribution: The normal distribution with mean zero and variance one. | ethz-meier-stat-2016: Normalverteilung und Standardnormalverteilung N(0, 1) |

@@ -1,0 +1,265 @@
+# UI strings and settings for Tiếng Việt (vi): the D2L_LOCALE_FILE of `l10n build vi`.
+# Generated from d2l-neu i18n/en.yml; all keys translated into Vietnamese (NFC, old-style tones) and verified against vi/style.md.
+
+# ── Language settings (not strings) ─────────────────────────────────────────
+code: "vi"
+lang: "vi"
+dir: "ltr"
+site.hosts: ["vi.d2l.ai"]
+site.languages_url: "https://d2l-data.smola.org/site/languages.json"
+forum.mode: "english"
+forum.category: 5
+forum.url: "https://d2l.discourse.group"
+fonts.html.sans: "'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+fonts.html.mono: "'JetBrains Mono', ui-monospace, monospace"
+fonts.html.google: []
+fonts.pdf.main: "SourceSerif4"
+fonts.pdf.sans: "SourceSans3"
+fonts.pdf.mono: "Inconsolata"
+fonts.pdf.cjk: null
+fonts.pdf.cjk_sans: null
+fonts.pdf.cjk_mono: null
+fonts.pdf.arabic: null
+fonts.pdf.arabic_sans: null
+fonts.emphasis: "italic"
+# Leave pdf.lang null until babel Vietnamese under XeLaTeX is verified on the build host (vi/style.md §12).
+pdf.lang: null
+
+# ── Book ─────────────────────────────────────────────────────────────────────
+book.title: "Dive into Deep Learning"
+book.exercises_heading: "Bài tập"
+book.discussions_link: "Thảo luận"
+
+# ── Navbar (_quarto.yml) ─────────────────────────────────────────────────────
+nav.slides: "Trang chiếu"
+nav.courses: "Khóa học"
+nav.github: "GitHub"
+nav.discuss: "Thảo luận"
+nav.pdf: "PDF"
+nav.pdf_parts: "Các phần (PyTorch)"
+nav.part_basics: "Cơ bản"
+nav.part_advanced: "Chủ đề nâng cao"
+nav.part_language_models: "Mô hình ngôn ngữ"
+nav.part_mathematics: "Toán cho học sâu"
+nav.notebooks: "Notebook"
+nav.language: "Ngôn ngữ"
+
+# ── Right-sidebar Slides block (_d2l-tabs.html) ──────────────────────────────
+toc_slides.label: "Trang chiếu · {fw}"
+toc_slides.label_missing: "Trang chiếu · {fw} chưa có"
+toc_slides.html: "HTML"
+toc_slides.pdf: "PDF"
+toc_slides.pptx: "PowerPoint"
+toc_slides.latex: "LaTeX"
+toc_slides.open_html: "Mở trang chiếu {fw} cho mục này"
+toc_slides.open_pdf: "Mở trang chiếu {fw} dưới dạng PDF (Beamer)"
+toc_slides.open_pptx: "Tải trang chiếu {fw} dưới dạng tệp PowerPoint có thể chỉnh sửa"
+toc_slides.open_latex: "Tải mã nguồn Beamer LaTeX cho trang chiếu {fw} (zip)"
+toc_slides.export_missing: "Chưa có cho bộ trang chiếu này"
+toc_slides.deck_missing: "Không có bộ trang chiếu {fw}. Hiện có: {list}"
+toc_slides.none: "Không có trang chiếu cho mục này"
+
+# ── Share buttons (_d2l-tabs.html) ───────────────────────────────────────────
+share.label: "Chia sẻ"
+share.x: "Chia sẻ trên X (Twitter)"
+share.facebook: "Chia sẻ trên Facebook"
+share.threads: "Chia sẻ trên Threads"
+share.linkedin: "Chia sẻ trên LinkedIn"
+
+# ── Run-notebook block (_d2l-notebooks.html) ─────────────────────────────────
+notebook.label: "Chạy notebook · {fw}"
+notebook.colab: "Colab"
+notebook.kaggle: "Kaggle"
+notebook.download: "Tải xuống"
+notebook.unavailable: "Notebook chưa có"
+notebook.unavailable_title: "Không có notebook trực tuyến cho trang này"
+notebook.open_colab: "Mở notebook {fw} trong Colab"
+notebook.open_kaggle: "Nhập notebook {fw} vào Kaggle"
+notebook.kaggle_missing: "Không thể nhập vào Kaggle đối với notebook này"
+notebook.open_download: "Tải xuống notebook {fw}"
+
+# ── Mobile navigation drawer (_d2l-mobilenav.html) ───────────────────────────
+mobilenav.open: "Mở trình đơn"
+mobilenav.home: "Trang chủ"
+mobilenav.home_alt: "Dive into Deep Learning — trang chủ"
+mobilenav.close: "Đóng"
+mobilenav.contents: "Mục lục"
+mobilenav.menu: "Trình đơn"
+
+# ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
+languages.current: "Ngôn ngữ hiện tại"
+notfound.title: "Không tìm thấy trang"
+notfound.text: "Trang này không có trong phiên bản hiện tại của cuốn sách. Đang chuyển hướng về trang chủ."
+notfound.link: "Về trang chủ"
+
+# ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
+deck.home_title: "Dive into Deep Learning — trang chủ cuốn sách"
+deck.book_chapter: "Chương sách"
+deck.fullscreen: "Toàn màn hình"
+deck.fullscreen_title: "Bật/tắt chế độ toàn màn hình (phím tắt: F)"
+deck.fullscreen_aria: "Bật/tắt toàn màn hình"
+deck.fullscreen_exit_title: "Thoát chế độ toàn màn hình (Esc)"
+deck.fullscreen_mobile_title: "Bật/tắt chế độ toàn màn hình cho điện thoại, iPad hoặc máy chiếu (phím tắt: F)"
+deck.fullscreen_mobile_aria: "Bật/tắt chế độ toàn màn hình"
+deck.presenter_title: "Mở chế độ diễn giả trong cửa sổ thứ hai (phím tắt: S)"
+deck.presenter_aria: "Chế độ diễn giả"
+slides.code_label: "Đầu vào"
+slides.output_label: "Đầu ra"
+slides.cover: "{book}  ·  {sec}"
+slides.footer: "{sec} {title}  ·  {host}"
+slides.beamer_readme: |2
+  {title} ({sec}), {book}, https://{host}
+  Mã nguồn Beamer của bộ trang chiếu, biên dịch bằng XeLaTeX (TeX Live 2022 trở lên):
+
+      xelatex {stem}.tex
+
+  Các tệp: {stem}.tex (bộ trang chiếu), d2l-beamer.tex (giao diện D2L), sizes.tex
+  (cỡ chữ theo từng trang để không trang nào bị tràn), figures/, d2l-logo.png.
+  Phông chữ: dùng Source Sans 3 và Inconsolata nếu đã cài đặt (miễn phí từ Google Fonts),
+  nếu không thì dùng Source Sans Pro và Inconsolata (zi4) trong TeX Live, hoặc phông mặc định.
+  Để tái sử dụng một trang trong bài trình chiếu Beamer riêng, hãy sao chép trang đó cùng các dòng
+  khai báo chứa \input{d2l-beamer}; cặp lệnh \dtlstart/\dtlend chỉ dùng để chỉnh cỡ chữ.
+
+# ── Slides landing page (tools/build_slides_index.py) ────────────────────────
+slides_index.title: "Trang chiếu"
+slides_index.page_title: "Trang chiếu – {book}"
+slides_index.lead: "Mỗi mục của cuốn sách đều đi kèm một bộ trang chiếu phục vụ giảng dạy và tự học, tổng cộng {n} bộ. Mỗi bộ chạy ngay trong trình duyệt với mã và đầu ra của framework được chọn bên dưới. Bạn cũng có thể tải xuống dưới dạng PDF, tệp PowerPoint có thể chỉnh sửa hoặc mã nguồn Beamer LaTeX để tùy biến cho khóa học của mình."
+slides_index.framework: "Framework"
+slides_index.parts: "Các phần"
+slides_index.chapter_overview: "Tổng quan chương"
+slides_index.read_chapter: "Đọc chương này trong sách"
+slides_index.read_section: "Đọc mục này trong sách"
+slides_index.pdf: "PDF"
+slides_index.pptx: "PPTX"
+slides_index.latex: "LaTeX"
+slides_index.pdf_title: "Mở bộ trang chiếu này dưới dạng PDF"
+slides_index.pptx_title: "Tải bộ trang chiếu này dưới dạng tệp PowerPoint có thể chỉnh sửa"
+slides_index.latex_title: "Tải mã nguồn Beamer LaTeX của bộ trang chiếu này (zip)"
+slides_index.chapter: "Chương {n}"
+slides_index.chapters: "Chương {first}&ndash;{last}"
+slides_index.decks.one: "{n} bộ trang chiếu"
+slides_index.decks.other: "{n} bộ trang chiếu"
+slides_index.all_frameworks: "Cả bốn framework"
+slides_index.only: "Chỉ có cho {list}"
+slides_index.list_and: "{head} và {last}"
+slides_index.list_sep: ", "
+slides_index.part_fallback: "Phần này chưa có trang chiếu cho {fw}; các bộ trang chiếu sẽ mở ở phiên bản {first}."
+
+# ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
+pdf.subtitle: "Phiên bản {fw}"
+pdf.blurb: "Sách học sâu tương tác kèm mã nguồn, toán học và thảo luận."
+pdf.references: "Tài liệu tham khảo"
+pdf.chapter: "Chương"
+pdf.section: "Mục"
+pdf.online_appendix: "phụ lục trực tuyến “{title}”"
+pdf.version: "{book}, phiên bản {date}."
+
+# ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
+notebooks.readme: |2
+  # {book} — các notebook {fw}
+
+  Gói lưu trữ này bao gồm các notebook {fw} đã chạy sẵn của cuốn sách, kèm đầu ra tính toán
+  và các hình vẽ được tham chiếu, cũng như mã nguồn thư viện `d2l` tương ứng và các tệp khóa môi trường.
+
+  Mã nguồn mới nhất có tại <https://github.com/smolix/d2l-neu>.
+
+  ## Thiết lập CPU (khuyên dùng trước tiên)
+
+  Cài đặt công cụ [uv](https://docs.astral.sh/uv/getting-started/installation/) rồi chạy:
+
+      uv venv --python 3.12
+      uv pip sync pylock.cpu.toml
+      uv run --no-sync jupyter lab
+
+  {cpu_note}## Thiết lập GPU NVIDIA
+
+  Trên Linux/x86-64 có trình điều khiển NVIDIA tương thích, thay tệp khóa CPU ở trên bằng:
+
+      uv pip sync pylock.gpu.toml
+      uv run --no-sync jupyter lab
+
+  Tệp khóa GPU phụ thuộc vào từng framework; hãy kiểm tra lệnh `nvidia-smi` hoạt động trước khi dùng.
+  Các notebook nhập backend chẳng hạn như sau:
+
+      from d2l import {mod} as d2l
+
+  Đầu ra trong các notebook có thể đọc ngoại tuyến. Khi chạy các notebook sử dụng tập dữ liệu hoặc
+  mô hình tiền huấn luyện, hệ thống sẽ tải các tệp này ở lần chạy đầu tiên nên cần kết nối Internet
+  và dung lượng đĩa bổ sung.
+notebooks.cpu_note_pytorch: |2+
+  Các chương Mô hình ngôn ngữ (`chapter_lm-*`) cần thêm thư viện Transformers và trình khách OpenAI
+  trên nền PyTorch: hãy dùng `pylock.lm-cpu.toml` (hoặc `pylock.lm-gpu.toml`) trong một môi trường ảo
+  riêng (ví dụ: chạy `uv venv --python 3.12 .venv-lm` rồi `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`).
+
+notebooks.cpu_note_mxnet: |2+
+  Trên máy Mac dùng chip Apple Silicon, hãy dùng `pylock.cpu-macos.toml` thay cho `pylock.cpu.toml`.
+
+# Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
+l10n.english_marker: "(tiếng Anh)"
+l10n.chapter_not_translated: "Chương này chưa được dịch. Bạn có thể đọc bản tiếng Anh tại:"
+l10n.part_not_translated: "Phần này chưa được dịch. Các chương hiện có bản tiếng Anh tại:"
+
+# Landing-page descriptions and controls (without overriding l10n.landing.country.*):
+l10n.landing.cover: "Bìa sách Dive into Deep Learning ấn bản thứ hai"
+l10n.landing.basics_cover: "Bìa phần Cơ bản (PDF)"
+l10n.landing.advanced_cover: "Bìa phần Chủ đề nâng cao (PDF)"
+l10n.landing.language_models_cover: "Bìa phần Mô hình ngôn ngữ (PDF)"
+l10n.landing.math_cover: "Bìa phần Toán cho học sâu (PDF)"
+l10n.landing.map: "Bản đồ thế giới đánh dấu mỗi trường đại học sử dụng cuốn sách trong giảng dạy"
+l10n.landing.plot: "Mất mát huấn luyện, mất mát kiểm định và độ chính xác kiểm định theo từng epoch ({fw})"
+l10n.landing.caption: "Mất mát huấn luyện, mất mát kiểm định và độ chính xác kiểm định qua mười epoch ({fw})."
+l10n.landing.read: "Đọc mục này"
+l10n.landing.colab: "Mở trong Colab"
+l10n.landing.copied: "Đã sao chép"
+l10n.landing.confirmed: "Liên kết tới trang khóa học sử dụng sách tại {n} trường đại học ở {countries} quốc gia:"
+l10n.landing.directory: "Toàn bộ {n} trường đại học theo quốc gia"
+
+# Quarto 1.9.37 ships no _language-vi.yml: override all crossref, theorem, callout, TOC, and search keys here.
+quarto.crossref-ch-prefix: "Chương"
+quarto.crossref-sec-prefix: "Mục"
+quarto.crossref-fig-title: "Hình"
+quarto.crossref-fig-prefix: "Hình"
+quarto.crossref-tbl-title: "Bảng"
+quarto.crossref-tbl-prefix: "Bảng"
+quarto.crossref-lst-title: "Đoạn mã"
+quarto.crossref-lst-prefix: "Đoạn mã"
+quarto.crossref-lol-title: "Danh sách đoạn mã"
+quarto.crossref-eq-prefix: "Công thức"
+quarto.crossref-apx-prefix: "Phụ lục"
+quarto.crossref-thm-title: "Định lý"
+quarto.crossref-lem-title: "Bổ đề"
+quarto.crossref-cor-title: "Hệ quả"
+quarto.crossref-prp-title: "Mệnh đề"
+quarto.crossref-def-title: "Định nghĩa"
+quarto.crossref-exm-title: "Ví dụ"
+quarto.crossref-exr-title: "Bài tập"
+quarto.environment-proof-title: "Chứng minh"
+quarto.environment-remark-title: "Nhận xét"
+quarto.section-title-references: "Tài liệu tham khảo"
+quarto.section-title-footnotes: "Chú thích"
+quarto.toc-title-document: "Mục lục"
+quarto.toc-title-website: "Trên trang này"
+quarto.callout-note-title: "Lưu ý"
+quarto.callout-important-title: "Quan trọng"
+quarto.callout-tip-title: "Mẹo"
+quarto.callout-warning-title: "Cảnh báo"
+quarto.callout-caution-title: "Thận trọng"
+quarto.code-summary: "Mã"
+quarto.copy-button-tooltip: "Sao chép vào bộ nhớ tạm"
+quarto.copy-button-tooltip-success: "Đã sao chép!"
+quarto.back-to-top: "Lên đầu trang"
+quarto.search-no-results-text: "Không có kết quả"
+quarto.search-matching-documents-text: "trang phù hợp"
+quarto.search-copy-link-title: "Sao chép liên kết tìm kiếm"
+quarto.search-hide-matches-text: "Ẩn các kết quả bổ sung"
+quarto.search-more-match-text: "kết quả khác trên trang này"
+quarto.search-more-matches-text: "kết quả khác trên trang này"
+quarto.search-clear-button-title: "Xóa"
+quarto.search-detached-cancel-button-title: "Hủy"
+quarto.search-submit-button-title: "Tìm kiếm"
+quarto.search-label: "Tìm kiếm"
+quarto.toggle-section: "Đóng/mở mục"
+quarto.toggle-sidebar: "Ẩn/hiện thanh bên"
+quarto.toggle-dark-mode: "Bật/tắt chế độ tối"
+quarto.toggle-reader-mode: "Bật/tắt chế độ đọc"
+quarto.toggle-navigation: "Ẩn/hiện điều hướng"
