@@ -19,9 +19,11 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - ancestral sampling → 조상 샘플링 — 역방향 마르코프 연쇄를 따라 매 스텝 새로운 잡음을 주입하는 샘플링; 개별 스텝은 조상 스텝 (Ch. 17)
 - annealed Langevin dynamics → 어닐링된 랑주뱅 동역학 — 거친 잡음 사다리에서 미세 수준으로 내려가는 랑주뱅 샘플링 (Ch. 17)
 - argument (Python function call) → 인자 — distinct from learnable model parameter 매개변수
+- arithmetic coding & huffman coding → 산술 부호화와 허프만 부호화 — 시퀀스 전체를 $[0,1)$ 부분구간으로 사상하는 스트림 부호와 기호별 최적 접두사 없는 이진 부호 (37.2)
 - arithmetic intensity (Roofline) → 산술 강도 — FLOPs per byte transferred (연산 강도 accepted)
 - armijo backtracking & wolfe conditions → Armijo 역추적과 Wolfe 조건 — 충분 감소 조건과 곡률 조건을 결합해 스텝 크기를 선택하는 선 탐색 규칙 (35.1, 35.2)
 - associative recall, cross-talk (interference), & isotropic codebook projection → 연상 회상, 누화(간섭) 및 등방적 코드북 사영 — 12.6.1 outer-product key–value memory error (n-1)/d_k vs. O(d_k d_v) nearest-neighbor capacity
+- asymptotic equipartition property & typical set → 점근 등분할 성질(AEP)과 전형 집합 — 경험적 놀람도가 $H(P)$로 수렴하는 대수의 법칙 결과와 크기 $\approx 2^{nH_2(P)}$의 고확률 집합 (37.2)
 - asynchronous command queue, synchronization point, & pinned memory → 비동기 명령 큐, 동기화 지점 및 고정 메모리 — non-blocking GPU kernel dispatch, host scalar readout stalls, and page-locked DMA host buffers
 - atomic five-compartment training checkpoint → 원자적 5개 구획 훈련 체크포인트 — crash-safe .tmp + os.replace archive of model state, optimizer moments, PRNG state, step, and config
 - attention pooling → 어텐션 풀링 — Ch. 10 Nadaraya–Watson & QKV value aggregation
@@ -31,6 +33,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - backpropagation / backward pass → 역전파 — paired with 순전파 (forward propagation / forward pass)
 - backward stability → 후방 안정성 — 계산된 해가 기계 정밀도 수준의 미세 섭동 문제의 정확한 해가 되는 수치 안정성 성질
 - banded matrix & locally connected layer → 띠행렬과 지역 연결 층 — unrolled sparse convolution matrix W vs. untied local-window layer before weight sharing
+- barber–agakov, donsker–varadhan, & nwj bounds → Barber–Agakov 하한, Donsker–Varadhan 하한 및 NWJ 하한 — 변분 디코더 하한, 지수 틸팅 크리틱 하한(MINE), 그리고 접선 선형화 불편 하한 (37.7)
 - base model / foundation model → 기반 모델 / 파운데이션 모델 — pretrained backbone before task adaptation
 - batch normalization → 배치 정규화 — distinct from regularization 정칙화
 - behavior cloning & dagger → 행동 복제와 데이터셋 집계 알고리즘 — 14.5 Learning from Demonstrations; abbr: BC, DAgger
@@ -99,6 +102,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - data leakage → 데이터 누수 — fitting preprocessing statistics on test rows before splitting
 - data loader & learning curve → 데이터 로더와 학습 곡선 — multi-epoch batch iterator and loss/metric trajectory plot
 - data parallelism, pipeline parallelism, & tensor parallelism → 데이터 병렬화, 파이프라인 병렬화 및 텐서 병렬화 — 13.5.1 replicating model across batch shards vs. partitioning layer depth or matrix width; abbr: DP, PP, TP
+- data processing inequality & fano's inequality → 데이터 처리 부등식(DPI)과 Fano 부등식 — 마르코프 연쇄 $X\to Y\to Z$의 $I(X;Z)\le I(X;Y)$ 한계와 분류 오류율 하한 (37.6)
 - ddpm & ddim → 디노이징 확산 확률 모델과 디노이징 확산 암묵적 모델 — 17.5 Samplers, Inversion and Editing; abbr: DDPM, DDIM
 - deadly triad → 치명적 삼중고 — Combination of function approximation, bootstrapping, and off-policy training (§15.4).
 - decode (LLM autoregressive generation) → 디코드 — paired with 프리필 (prefill)
@@ -155,6 +159,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - exponential integrator → 지수 적분기 — 선형 드리프트 부분은 해석적으로 적분하고 신경망 항만 수치 근사하는 ODE 솔버 계열 (Ch. 17)
 - exponential tilt → 지수 틸팅 — KL-regularized optimal policy $\pi^\star(a \mid s) \propto \pi_{\textrm{ref}}(a \mid s)\,e^{Q(s,a)/\beta}$ (§15.3, §15.5, §15.8).
 - extragradient & optimistic gradient → 외삽 그레이디언트와 낙관적 그레이디언트 — 쌍선형 미니맥스 게임의 회전 발산을 억제하는 2단계 예측–보정 업데이트 (35.7, 35.9)
+- f-divergence & fenchel–young variational bound → f-발산과 펜셸–영 변분 하한 — 볼록 생성 함수 $\mathbb{E}_Q[f(p/q)]$ 가족과 볼록 켤레 $f^*$를 통한 크리틱 하한 (37.3)
 - f-divergence & pinsker's inequality → $f$-발산과 Pinsker 부등식 — 37.3 f-Divergences
 - false sharing (CPU cache line) → 거짓 공유 — 의사 공유 accepted
 - fan-in, fan-out, Xavier initialization, & He initialization → 팬인, 팬아웃, Xavier 초기화 및 He 초기화 — n_in, n_out, Glorot 2/(n_in + n_out) vs. Kaiming 2/n_in variance scaling
@@ -166,6 +171,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - fine-grained expert segmentation, shared experts, & sparse upcycling → 세분화된 전문가 분할, 공유 전문가 및 희소 업사이클링 — 11.6.4 & 11.8.5 modern MoE granularity and dense-to-MoE conversion
 - fine-tuning → 미세 조정 — 파인튜닝 accepted
 - Fisher divergence → 피셔 발산 — 두 스코어 벡터장 사이의 평균 제곱 거리 $D_{\mathrm{F}}$ (Ch. 17)
+- fisher divergence & kernel stein discrepancy → 피셔 발산과 커널 Stein 불일치(KSD) — 스코어 차이의 평균 제곱 발산과 RKHS 단위 공 위의 Stein 연산자 상한 (37.5)
 - fisher information matrix & cramér–rao lower bound → 피셔 정보 행렬과 크라메르–라오 하한 — 36.6 Maximum Likelihood; abbr: FIM, CRLB
 - fitted TD → 적합 TD — Semi-gradient / fitted temporal-difference critic regression onto bootstrapped targets (§15.1).
 - flashattention → FlashAttention — 10.5.2.3 Memory Traffic and Fused Kernels; 플래시 어텐션 accepted
@@ -212,7 +218,9 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - induction head → 귀납 헤드 — 10.7.4.2 Induction Heads in Larger Models
 - inductive bias → 귀납적 편향 — architectural assumption
 - inference → 추론 — model serving inference, Bayesian inference, and natural language inference (자연어 추론)
+- information bottleneck & information plane → 정보 병목(IB)과 정보 평면 — $\min I(X;Z)-\beta I(Y;Z)$ 과제 맞춤형 표현 압축과 $(I(X;Z), I(Y;Z))$ 트레이드오프 평면 (37.6)
 - instance noise → 인스턴스 잡음 — 서로소 지지집합 문제를 완화하기 위해 실제·생성 샘플 양쪽에 더하는 가우스 잡음
+- integral probability metric & kantorovich–rubinstein duality → 적분 확률 거리(IPM)와 칸토로비치–루빈스타인 쌍대성 — 검정 함수족 기대 차이 상한과 1-립시츠 크리틱을 통한 $W_1$ 쌍대 표현 (37.4)
 - integral probability metric & maximum mean discrepancy → 적분 확률 거리와 최대 평균 불일치 — 37.4 Test Functions and Transport; abbr: IPM, MMD
 - integral probability metric (IPM), MMD & Wasserstein-1 distance → 적분 확률 거리(IPM) / 최대 평균 불일치(MMD) / Wasserstein-1 거리(땅파기 거리) — 제약된 함수족 위의 선형 보수 거리와 Kantorovich 퍼텐셜
 - inverted dropout & co-adaptation → 역스케일 드롭아웃과 공적응 — training-time 1/(1 - p) rescaling and fragile multi-unit conspiracies; 몬테카를로 드롭아웃 at test time
@@ -229,6 +237,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - kernel fusion, hbm, & on-chip sram → 커널 융합, 고대역폭 메모리 및 온칩 SRAM — 13.3.2 Operation Fusion; abbr: HBM, SRAM
 - key rebinding, read-before-write delta rule, householder reflection, & signal erosion → 키 재바인딩, 쓰기 전 읽기 Delta 규칙, 하우스홀더 반사 및 신호 침식 — 12.7.1–12.7.2 online SGD update S_t = S_{t-1}(I - beta_t k_t k_t^T) + beta_t v_t k_t^T, beta_t = 2 parity reflection, and (1 - 1/d_k)^m contraction
 - kl-regularized rl & reward hacking → KL 정칙화 강화 학습과 보상 해킹 — 15.3 KL-Regularized Policy Optimization
+- ksg estimator & mcallester–stratos bound → KSG 추정량과 McAllester–Stratos 한계 — 적응형 체비쇼프 최근접 이웃 상호정보량 추정량과 분포 무관 하한의 $O(\log n)$ 장벽 (37.7)
 - kv cache → KV 캐시 — 11.3 The KV Cache and Cache Reduction
 - l-smoothness & (l_0, l_1)-relaxed smoothness → $L$-매끄러움과 $(L_0, L_1)$-완화된 매끄러움 — 35.1.1.5
 - label smoothing, mixup, & cutmix → 레이블 스무딩, Mixup 및 CutMix — soft target distribution (1 - eps) + eps/K bounding optimal logit margins and convex/patchwise example-label blending
@@ -277,6 +286,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - microscaling (block-scaled fp8 / fp4) → 마이크로스케일링 — 13.2.3 shared per-block scale factors across 16 (NVFP4) or 32 (OCP MX) elements preventing outlier underflow/overflow
 - mine & infonce → 상호정보량 신경망 추정과 InfoNCE — 37.7 Estimating Mutual Information; abbr: MINE, InfoNCE
 - minimizer / minimum point → 최소화점 / 최소점 — never 최솟점 (한자어 + 점 takes no 사이시옷; contrast 최솟값)
+- minimum description length → 최소 기술 길이(MDL) — 모델 기술 길이와 데이터 부호 길이의 합을 최소화하는 모형 선택 원리 (37.2)
 - missing keys & unexpected keys (partial checkpoint audit) → 누락된 키와 예상치 못한 키 — diagnostic key-set differences audited when loading pretrained backbones
 - mixed-precision training → 혼합 정밀도 훈련 — 13.4.2 Mixed Precision; abbr: bf16, fp16, fp8, tf32
 - mixture of experts, router, active parameters, & load-balancing loss → 전문가 혼합, 라우터, 활성 매개변수 및 부하 분산 손실 — 11.7; abbr: MoE
@@ -348,6 +358,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - prefill & decode → 프리필과 디코드 — 22.3 & 11.3.2.1 LLM inference stages
 - prefill vs. decode, roofline ridge point, & half-saturation batch size → 프리필 대 디코드, 루프라인 능선점 및 반포화 배치 크기 — 11.3.2 compute-bound prompt pass vs. HBM-bandwidth-bound token generation and B_{1/2}
 - prefill–decode disaggregation → 프리필–디코드 분리 — 30.8 Prefill and Decode Disaggregation; abbr: PD disaggregation
+- prefix-free code & kraft's inequality → 접두사 없는 부호와 Kraft 부등식 — 어떤 부호어도 다른 부호어의 접두사가 아닌 순차 복호 부호와 $\sum_i 2^{-\ell_i}\le 1$ 조건 (37.2)
 - pretraining → 사전 학습 — 사전 훈련 accepted
 - prevalence → 유병률 — base rate P(Y = 1) in medical screening and rare-event detection
 - primacy bias → 초두 편향 — Overfitting to early replay transitions under high update-to-data ratios (§15.5, §15.9).
@@ -368,6 +379,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - randomized SVD / range finder → 무작위화 SVD / 치역 탐색기 — 얇은 무작위 가우시안 곱과 정규직교화를 통해 대규모 행렬의 상위 특이 부분 공간을 포착하는 스케칭 기법
 - rank (matrix) → 랭크 — 저랭크 근사, 저랭크 적응; gloss 계수(rank) at Ch. 33 definition so it never collides with polynomial 계수 (coefficient)
 - rank–nullity theorem → 랭크–영공간 차원 정리 — $\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$ 차원 보존 정리
+- rate–distortion function & channel capacity → 율–왜곡 함수와 채널 용량 — 왜곡 예산 $D$ 아래 최소 상호정보량 $R(D)$와 잡음 채널의 최대 전송률 $C=\max_{p(x)} I(X;Y)$ (37.6)
 - Rayleigh quotient → 레일리 몫 — 단위 제곱 길이당 이차 형식 $R(\mathbf{x}) = \mathbf{x}^\top\mathbf{A}\mathbf{x}/\|\mathbf{x}\|^2$
 - recall (classification metric) → 재현율 — 민감도 (sensitivity) accepted at definition
 - receptive field & effective receptive field → 수용 영역과 유효 수용 영역 — theoretical (2L+1) input support vs. Gaussian center-weighted gradient sensitivity (Luo et al., 2016)
@@ -414,6 +426,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - shift operator & Toeplitz matrix → 이동 연산자와 퇴플리츠 행렬 — [T_v X]_{i,j} = [X]_{i-v_1, j-v_2} and constant-along-diagonals equivariant weight matrix
 - shoreline bottleneck, reticle limit, & silicon interposer → 해안선 병목, 레티클 한계 및 실리콘 인터포저 — 13.2.2 O(L^2) die area compute vs. O(L) perimeter I/O (~858 mm^2 reticle limit) mitigated by HBM stacks on silicon interposers and multi-die packages
 - shrinkage & soft-thresholding → 수축과 소프트 임곗값 처리 — ridge directional shrinkage factor vs. l_1 proximal operator
+- sinkhorn divergence & entropic optimal transport → Sinkhorn 발산과 엔트로피 정칙화 최적 수송 — 결합 엔트로피 페널티 행렬 스케일링 수송과 자기 수송 편향을 제거한 발산 (37.4)
 - sinusoidal position encoding, rotary position embedding, & nope → 사인파 위치 인코딩, 회전 위치 임베딩 및 위치 인코딩 생략(NoPE) — 10.4 Positional Information; abbr: RoPE, NoPE
 - skip-trigram, previous-token head, & induction head → 건너뛰기 트라이그램, 이전 토큰 헤드 및 귀납 헤드 — 10.7.2–10.7.3 two-layer K-composition circuit implementing [A][B]...[A] -> [B] pattern completion
 - sliding-window attention, band mask, & interleaved global layers → 슬라이딩 윈도 어텐션, 대역 마스크 및 교차 배치 전역 층 — 10.6.1 O(nw) local band attention interleaved with periodic full-attention layers
@@ -437,6 +450,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - state tree, trainable parameter, & non-trainable buffer → 상태 트리, 훈련 가능한 매개변수 및 비훈련 버퍼 — persistent module-tree leaves updated vs. skipped by optimizers
 - stationary (stochastic process) → 정상 — 정상 과정, 정상 분포; never 정지된
 - stein discrepancy & fisher divergence → Stein 불일치와 피셔 발산 — 37.5 Score-Based Comparisons; abbr: KSD
+- stein's identity & score matching → Stein 항등식과 스코어 매칭 — 부분적분 항등식 $\mathbb{E}_p[g'+g s_p]=0$과 미지의 데이터 스코어 없이 비정규화 모델을 적합하는 기법 (37.5)
 - stem–body–head → 스템–바디–헤드 — universal three-part vision backbone template (초기 다운샘플링 스템, 스테이지 적층 바디, 전역 평균 풀링 헤드)
 - stochastic depth & exponential moving average of weights → 확률적 깊이(drop_path)와 가중치 지수 이동 평균 — per-example random residual-branch bypass and non-trainable shadow parameter copy theta_bar; abbr: SWA, EMA
 - stored vs. active parameters, capacity factor, & token dropping → 저장 매개변수 대 활성 매개변수, 용량 계수 및 토큰 드롭 — 11.6.1–11.6.2 MoE N_total vs. N_active and static expert buffer S = ceil(gamma n k / E)

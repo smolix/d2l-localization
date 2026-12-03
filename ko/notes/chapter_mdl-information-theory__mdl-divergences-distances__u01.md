@@ -1,0 +1,36 @@
+# Notes on chapter_mdl-information-theory/mdl-divergences-distances.md#u01 (gemini gemini-4-neon (default), 2026-12-03 22:34 UTC)
+
+8668418c: Korean SOV word order reorders inline tokens.
+d91be9ae: Korean SOV word order reorders inline tokens.
+f0c1afb4: Korean SOV word order reorders inline tokens.
+e72e2b7f: Korean SOV word order reorders inline tokens.
+fb3f5742: Korean SOV word order reorders inline tokens.
+4541be03: Korean SOV word order reorders inline tokens.
+8e09e209: Korean SOV word order reorders inline tokens.
+cf32a969: Korean SOV word order reorders inline tokens.
+b1486db0: Korean SOV word order reorders inline tokens.
+1950d86f: Korean SOV word order reorders inline tokens.
+1c818a77: Korean SOV word order reorders inline tokens.
+9704bf33: Korean SOV word order reorders inline tokens.
+f622d520: Korean SOV word order reorders inline tokens.
+a5fe3676: Korean SOV word order reorders inline tokens.
+46af4513: Korean SOV word order reorders inline tokens.
+29f6f94c: Korean SOV word order reorders inline tokens.
+fe3da86a: Korean SOV word order reorders inline tokens.
+ac01e00d: Korean SOV word order reorders inline tokens.
+232b9793: Korean SOV word order reorders inline tokens.
+a96be2ff: Korean SOV word order reorders inline tokens.
+76c088bc: Korean SOV word order reorders inline tokens.
+66714233: Korean SOV word order reorders inline tokens.
+674cc3ca: Korean SOV word order reorders inline tokens.
+6b2741b1: Korean SOV word order reorders inline tokens.
+de2eafc9: Korean SOV word order reorders inline tokens.
+64cc3cae: Korean SOV word order reorders inline tokens.
+85d021bd: Korean SOV word order reorders inline tokens.
+a6633afd: Korean SOV word order reorders inline tokens.
+42e35a08: Korean SOV word order reorders inline tokens.
+a121db39: Korean SOV word order reorders inline tokens.
+75673fae: Korean SOV word order reorders inline tokens.
+3e98d833: Korean SOV word order reorders inline tokens.
+30d8b99c: Korean SOV word order reorders inline tokens.
+dd8619d7: Korean SOV word order reorders inline tokens.
