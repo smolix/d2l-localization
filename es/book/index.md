@@ -28,7 +28,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">Fundamentos</a></h3>
 
-<!--en:59b0282a-->
+<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
       <p class="range">Capítulos 1-8 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:be1684eb-->
@@ -43,7 +43,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">Temas avanzados</a></h3>
 
-<!--en:6a65b2ac-->
+<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
       <p class="range">Capítulos 9-17 &middot; PyTorch, JAX</p>
 
 <!--en:4c83f596-->
@@ -58,7 +58,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">Modelos de lenguaje</a> <span class="status">En preparación</span></h3>
 
-<!--en:b3762f0f-->
+<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
       <p class="range">Capítulos 18-31 &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
@@ -73,7 +73,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">Matemáticas para el aprendizaje profundo</a></h3>
 
-<!--en:ff87c6d8-->
+<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
       <p class="range">Capítulos 33-38 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:8bfbb669-->
@@ -85,7 +85,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">Leer en línea</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">Descargar el PDF</a></p>
 
-<!--en:1f760e42-->
+<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
   <p class="d2l-also">Otras dos partes siguen en transición. Tenemos previsto reescribir y ampliar por completo <a href="chapter_image-models/index.html">Modelos de imágenes</a> (capítulo 32), que reproduce el capítulo de visión artificial de la primera edición. Por su parte, el <a href="chapter_attic/index.html">Archivo</a> conserva los capítulos de la primera edición que aún no se han actualizado para la segunda. Son los capítulos del 40 al 44, sobre procesos gaussianos, optimización de hiperparámetros y sistemas de recomendación.</p>
 
 <!--en:0a2e274a-->

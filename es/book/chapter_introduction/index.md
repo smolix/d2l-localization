@@ -172,7 +172,7 @@ La clasificación de etiqueta única supone que una sola categoría describe tod
 <!--en:ab022012-->
 #### Búsqueda, ordenación y recomendación
 
-<!--en:4bdb3de1-->
+<!--en:d6f582f0 was=4bdb3de1 from=en-2026.11.27-->
 En las tareas de búsqueda y recuperación (retrieval), el objetivo es asignar a cada candidato una puntuación según su relevancia para la consulta y devolver primero los elementos más relevantes. Esto se aplica tanto al ordenar páginas web como al recuperar pasajes de referencia de una colección de documentos para que un modelo de lenguaje pueda fundamentar sus respuestas (:numref:`chap_lm_encoders`). Los *sistemas de recomendación* añaden la *personalización*. Entre millones de películas, canciones o productos, seleccionan los que se ajustan a los gustos de cada persona. Para ello usan tanto la retroalimentación explícita (valoraciones con estrellas) como las señales implícitas (clics, tiempo de visualización, canciones que se omiten).
 
 <!--en:addcbf98-->
@@ -241,7 +241,7 @@ Cuando un sistema debe elegir *acciones* cuyas consecuencias modifican los estad
 <!--en:0ead0ea0-->
 ![Interacción de un agente con su entorno en el aprendizaje por refuerzo.](../img/rl-environment.svg)
 
-<!--en:a6f0d5a1-->
+<!--en:a32a08ed was=a6f0d5a1 from=en-2026.11.27-->
 El aprendizaje profundo por refuerzo captó por primera vez la atención del público cuando sus sistemas aprendieron a dominar los videojuegos de Atari a partir de los píxeles de la pantalla :cite:`mnih2015human` y derrotaron al campeón europeo de go :cite:`Silver.Huang.Maddison.ea.2016`. Hoy también es fundamental para el postentrenamiento de los modelos de lenguaje. Las respuestas candidatas reciben una puntuación de modelos entrenados para predecir las preferencias humanas :cite:`Christiano.Leike.Brown.ea.2017,ouyang2022training` o de verificadores automáticos que ejecutan pruebas unitarias o comprueban demostraciones matemáticas :cite:`DeepSeekAI.2025`. Cuando un modelo de lenguaje usa *herramientas* externas en un bucle de observaciones y acciones que abarca varios turnos, se convierte en un *agente* autónomo (:numref:`chap_lm_agents`). Con esas herramientas puede ejecutar comandos del intérprete de comandos, leer archivos o consultar motores de búsqueda.
 
 <!--en:00bf9ce3-->

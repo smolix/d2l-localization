@@ -496,7 +496,7 @@ entrena primero y luego se congela (:numref:`sec_diffusion-latent`). Y en el
 caso del texto, revelar muchos tokens por evaluación introduce el error de
 independencia, y el muestreador no puede deshacer lo que ya escribió.
 
-<!--en:9f6a4a6e-->
+<!--en:55fcb1bb was=9f6a4a6e from=en-2026.11.27-->
 Varias cuestiones siguen abiertas. Los modelos estudiante de pocos pasos
 entrenados a lo largo de las trayectorias de su maestro todavía quedan por
 detrás de este. Los estudiantes que igualan o superan a sus maestros añaden un

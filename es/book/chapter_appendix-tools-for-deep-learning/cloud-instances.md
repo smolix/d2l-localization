@@ -157,7 +157,7 @@ La mayoría de los cuadernos del libro requieren menos de 8 GB de memoria de GPU
 <!--en:2294243a-->
 ## Ejercicios
 
-<!--en:a6b18485-->
+<!--en:c409e02e was=a6b18485 from=en-2026.11.27-->
 1. [code] **Pico de memoria y tamaño del lote.** La mayoría de los cuadernos
    del libro consumen menos de 8 GB de memoria de GPU, de modo que una tarjeta
    de 24 GB de la :numref:`tab_cloud_prices` deja margen para un lote mayor.

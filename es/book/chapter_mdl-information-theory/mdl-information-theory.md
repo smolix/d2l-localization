@@ -779,7 +779,7 @@ suavizado de etiquetas sobre los logits de las clases incorrectas.
 <!--en:19e6ffa3-->
 ### Destilación de conocimiento
 
-<!--en:29956a40-->
+<!--en:9ca9621d was=29956a40 from=en-2026.11.27-->
 Los valores objetivo suaves también pueden proceder de otro modelo ya entrenado.
 La *destilación de conocimiento* (knowledge distillation)
 :cite:`Hinton.Vinyals.Dean.2015` entrena una red *estudiante* compacta para

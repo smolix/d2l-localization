@@ -31,7 +31,7 @@ Más adelante, la abstracción del codificador-decodificador perduró en arquite
 <!--en:fdb729d2-->
 ## Puntuación de las traducciones
 
-<!--en:cfad23db-->
+<!--en:86beb8d3 was=cfad23db from=en-2026.11.27-->
 La evaluación humana es demasiado lenta para usarla en un bucle de entrenamiento. Por eso, los modelos de traducción automática se puntúan según la coincidencia léxica de $n$-gramas entre la traducción generada y una traducción de referencia. Los artículos de 2014 presentaron resultados con BLEU. Los benchmarks de evaluación actuales recomiendan en su lugar chrF, que compara caracteres :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`. Aquí implementamos ambas métricas y volvemos a usarlas en la :numref:`sec_lm_scoring`.
 
 <!--en:555b3daa-->
