@@ -278,4 +278,3 @@ $\hat{\mathbf{w}}$ 和 $\hat{b}$ 的误差同样保持在千分之一左右，�
 
 <!--en:91431fa0-->
 | **噪声下界与参数恢复** | 下界 $\sigma^2/2 = 5 \times 10^{-5}$ | 下界 $\sigma^2 = 10^{-4}$（$\sqrt{\text{MSE}} = \sigma = 0.01$） | 均在 $\sim 3\sigma/\sqrt{n} \approx 10^{-3}$ 内恢复 $(\mathbf{w}^*, b^*)$ |
-

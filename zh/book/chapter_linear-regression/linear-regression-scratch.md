@@ -201,7 +201,6 @@ JAX 数组是不可变的值；`jax.grad` 直接对纯函数的参数求导，�
 <!--en:fa843179-->
 [讨论](https://d2l.discourse.group/t/17976)
 
-
 <!--en:87b5f1cc-->
 线性回归的从零开始实现<br>
 **张量参数 · 广播防护 · 自动微分验证 · 小批量 SGD 循环 · 收敛下界**
@@ -400,4 +399,3 @@ JAX 数组是不可变的值；`jax.grad` 直接对纯函数的参数求导，�
 
 <!--en:c7efc539-->
 **下节预告（面向对象设计与简洁实现）**：先将这一裸循环封装为可复用的 `Module`、`DataModule` 和 `Trainer` 类（`LinearRegressionScratch`），再替换为高层框架的层、MSE 损失和优化器（`LinearRegression`）。
-

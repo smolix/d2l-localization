@@ -564,6 +564,13 @@ its part page. `index.md`, top-level pages and files outside the part
 structure are always in scope. Membership is read from the parts of the tag's
 `_quarto.yml`, never from chapter numbers, so renumbering does not change it;
 a name that the tag does not have is an error. `l10n scope <lang>` prints it.
+A chapter directory with its own `index.md` that the tag's `_quarto.yml` does
+not list is a chapter the edition leaves out, not a page outside the part
+structure: out of scope, with no placeholder and nothing built
+(en-2026.12.02, whose release profile, d2l-neu `tools/book_profile.py`, puts
+the first-edition NLP chapters into the Language Models slot and keeps the
+`chapter_lm-*` sources on disk unlisted). `l10n scope` reports them as "left
+out of this edition".
 
 **Tools.** `emit`, `status`, `pseudo`, the update units of `bump` and
 `check --complete`/`--promote` consider only in-scope files, so a release is

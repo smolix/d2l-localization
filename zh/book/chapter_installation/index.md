@@ -10,7 +10,7 @@
 <!--en:c640e612-->
 ## 选择框架
 
-<!--en:67f9fba9-->
+<!--en:f8172ba1 was=67f9fba9 from=en-2026.11.27-->
 如果你还没有明确偏好，建议从 **PyTorch** 入手——它是唯一覆盖全书所有章节的框架。基础篇（从 :numref:`chap_preliminaries` 到 :numref:`chap_rnn`）、图像模型（:numref:`chap_cv`）、深度学习数学基础（从 :numref:`chap_mdl-linear-algebra` 到 :numref:`chap_mdl-dynamics`）以及深度学习工具（:numref:`chap_appendix_tools`）均提供全部四种框架（PyTorch、JAX、TensorFlow 和 MXNet）的实现。进阶篇（从 :numref:`chap_optimization` 到 :numref:`chap_diffusion`）提供 PyTorch 和 JAX 实现，语言模型部分（从 :numref:`chap_lm_pretrained` 开始）则提供 PyTorch 实现。
 
 <!--en:654dccbc-->

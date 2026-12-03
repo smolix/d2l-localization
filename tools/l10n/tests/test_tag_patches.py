@@ -93,3 +93,26 @@ class TestTagPatches(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+NEW_TAG = 'en-2026.12.02'
+
+
+@unittest.skipUnless(HAVE_BOOK and config.git('tag', '--list', NEW_TAG).strip() == NEW_TAG,
+                     f'd2l-neu with tag {NEW_TAG} not found')
+class TestTagPatchesNewTag(unittest.TestCase):
+    def test_fix_tag_tools_idempotent(self):
+        """The release-profile tag carries the changes itself; fix_tag_tools
+        must find its anchors (or the change) and leave a second run alone."""
+        with tempfile.TemporaryDirectory() as tmp:
+            wt = Path(tmp)
+            for rel in FILES:
+                (wt / rel).parent.mkdir(parents=True, exist_ok=True)
+                (wt / rel).write_text(config.show(NEW_TAG, rel), encoding='utf-8')
+            build.fix_tag_tools(wt)
+            once = {rel: (wt / rel).read_text(encoding='utf-8') for rel in FILES}
+            build.fix_tag_tools(wt)
+            for rel in FILES:
+                self.assertEqual((wt / rel).read_text(encoding='utf-8'), once[rel], rel)
+            self.assertEqual(once['i18n/en.yml'].count('fonts.emphasis:'), 1)
+            self.assertEqual(once['tools/fix_latex.py'].count('def heading_re'), 1)

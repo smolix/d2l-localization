@@ -100,6 +100,7 @@ class Structure:
     parts: dict                 # dir -> Part, book order
     chapters: dict              # dir -> Chapter, book order
     top: list                   # top-level .md entries (index.md, references.md)
+    left_out: set = field(default_factory=set)   # chapter dirs on disk, not in the book
 
 
 @functools.lru_cache(maxsize=16)
@@ -130,7 +131,14 @@ def structure(rev: str) -> Structure:
             parts[d] = Part(d, page, [])
             for c in item.get('chapters') or []:
                 add_chapter(c, d)
-    return Structure(parts, chapters, top)
+    # A chapter directory with its own index.md that the tag's _quarto.yml does
+    # not list is a chapter this edition leaves out (en-2026.12.02: the
+    # staging-only chapter_lm-* chapters, d2l-neu tools/book_profile.py), not
+    # a page outside the part structure: out of scope, no placeholder, not built.
+    on_disk = {f.split('/')[0] for f in config.book_files(rev)
+               if f.count('/') == 1 and f.endswith('/index.md')}
+    left_out = on_disk - set(chapters) - set(parts)
+    return Structure(parts, chapters, top, left_out)
 
 
 # ── scope ────────────────────────────────────────────────────────────
@@ -158,6 +166,8 @@ class Scope:
             return d in self.in_chapters
         if d in self.st.parts:
             return d in self.in_parts
+        if d in self.st.left_out:
+            return False                     # a chapter this edition leaves out
         return True                          # outside the part structure
 
     @property
@@ -206,7 +216,9 @@ class Scope:
                 out.append(f'{p.dir} ({len(gone)} chapter{"s" if len(gone) > 1 else ""})')
             else:
                 out += gone
-        return f'scope: {n_in} of {len(files)} files; not translated: ' + ', '.join(out)
+        left = (f'; left out of this edition: {len(self.st.left_out)} chapter(s)'
+                if self.st.left_out else '')
+        return f'scope: {n_in} of {len(files)} files; not translated: ' + ', '.join(out) + left
 
 
 def resolve(code: str, spec, rev: str) -> Scope:

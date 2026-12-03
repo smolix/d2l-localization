@@ -340,7 +340,7 @@ Gibbs 不等式立刻证毕前面留下的均匀分布上界。对 $k$ 个结果
 <!--en:19e6ffa3-->
 ### 知识蒸馏
 
-<!--en:29956a40-->
+<!--en:9ca9621d was=29956a40 from=en-2026.11.27-->
 软目标也可以来自另一个已经训练好的模型。*知识蒸馏*（knowledge distillation）:cite:`Hinton.Vinyals.Dean.2015` 训练一个紧凑的*学生*（student）网络去模仿更大的*教师*（teacher）网络，:numref:`sec_lm_distillation` 将这一方法应用于语言模型。学生不再只用独热标签训练，而是用教师在所有类别上的完整概率分布训练。手写数字“2”远比像“0”更像“7”——这是独热标签丢弃的信息，而它就藏在教师给错误类别分配的对数几率里。（练习 :exref:`ex_mdl-information-theory-label-smoothing` 将追问为什么用标签平滑训练出的教师传递的这类信息更少。）
 
 <!--en:052d96e4-->
