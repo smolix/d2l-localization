@@ -9,10 +9,12 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - activation checkpointing → 활성화 체크포인팅 — backward-pass recomputation (그레이디언트 체크포인팅 / 활성화 재계산)
 - active parameters (MoE) → 활성 매개변수 — distinct from activation tensor 활성화값; 활성 파라미터 accepted
 - adaptive overfitting → 적응적 과적합 — test-set selection bias when model choices depend on prior test queries
+- affine recurrence, minimal gru (mingru), doubling schedule, & work-efficient tree scan → 아핀 점화식, 최소 GRU(minGRU), 배가 스케줄 및 일 효율적 트리 스캔 — 12.3 h_t = a_t odot h_{t-1} + b_t, state-free GRU gates (Feng et al., 2024), Hillis–Steele O(T log T) scan vs. Blelloch O(T) scan; abbr: minGRU
 - aleatoric uncertainty & epistemic uncertainty → 우연적 불확실성과 인식적 불확실성 — irreducible data noise vs. 1/sqrt(n)-reducible parameter ignorance
 - aliasing & blur-pool → 에일리어싱과 블러 풀링 — high-frequency stride-2 subsampling distortion and pre-subsampling box/low-pass smoothing (Zhang, 2019)
 - argument (Python function call) → 인자 — distinct from learnable model parameter 매개변수
 - arithmetic intensity (Roofline) → 산술 강도 — FLOPs per byte transferred (연산 강도 accepted)
+- associative recall, cross-talk (interference), & isotropic codebook projection → 연상 회상, 누화(간섭) 및 등방적 코드북 사영 — 12.6.1 outer-product key–value memory error (n-1)/d_k vs. O(d_k d_v) nearest-neighbor capacity
 - asynchronous command queue, synchronization point, & pinned memory → 비동기 명령 큐, 동기화 지점 및 고정 메모리 — non-blocking GPU kernel dispatch, host scalar readout stalls, and page-locked DMA host buffers
 - atomic five-compartment training checkpoint → 원자적 5개 구획 훈련 체크포인트 — crash-safe .tmp + os.replace archive of model state, optimizer moments, PRNG state, step, and config
 - attention pooling → 어텐션 풀링 — Ch. 10 Nadaraya–Watson & QKV value aggregation
@@ -110,6 +112,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - false sharing (CPU cache line) → 거짓 공유 — 의사 공유 accepted
 - fan-in, fan-out, Xavier initialization, & He initialization → 팬인, 팬아웃, Xavier 초기화 및 He 초기화 — n_in, n_out, Glorot 2/(n_in + n_out) vs. Kaiming 2/n_in variance scaling
 - fast vs. slow rope frequency pairs, position interpolation, ntk-aware scaling, & yarn → 고주파/저주파 RoPE 쌍, 위치 보간, NTK 인식 스케일링 및 YaRN — 10.4.2.2 Length Extrapolation; abbr: PI, YaRN
+- fast weights vs. slow weights & test-time online regression → 빠른 가중치 대 느린 가중치 및 테스트 시점 온라인 회귀 — 12.7.4 forward-pass matrix state S_t fitting K_t -> V_t vs. outer-loop AdamW parameters; recursive least squares (RLS)
 - feature → 특성 — 입력 특성, 특성 벡터, 특성 공학 (특징 accepted in CV)
 - feature map (CNN spatial tensor) → 특성 맵 — gloss (feature map, 특징 맵) once in §6.2; reserve 특성 사상 for RKHS kernel map phi(x)
 - fine-grained expert segmentation, shared experts, & sparse upcycling → 세분화된 전문가 분할, 공유 전문가 및 희소 업사이클링 — 11.6.4 & 11.8.5 modern MoE granularity and dense-to-MoE conversion
@@ -119,6 +122,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - fokker–planck equation & benamou–brenier theorem → 포커–플랑크 방정식과 Benamou–Brenier 정리 — 38.5 & 38.7
 - forward propagation / forward pass → 순전파 — never 역전파 (fixes ko.d2l.ai §3.14.4 inversion)
 - fréchet inception distance & kernel inception distance → Fréchet Inception 거리와 커널 Inception 거리 — 17.4.3.1; abbr: FID, KID
+- gated recurrent unit, reset gate, & update gate → 게이트 순환 유닛, 리셋 게이트 및 업데이트 게이트 — 12.1.3 single-state gated recurrence coupling i_t = 1 - z_t; abbr: GRU
 - Gaussian error linear unit & SiLU → 가우스 오차 선형 유닛과 SiLU — smooth rectifiers z Phi(z) and z sigma(z); abbr: GELU, SiLU
 - Gaussian process (GP) → 가우스 과정 — ko/style.md §5 Tier-1 mathematical eponym (가우시안 프로세스 accepted)
 - generalized advantage estimation → 일반화 어드밴티지 추정 — 15.1 Actor-Critic Methods; abbr: GAE
@@ -157,6 +161,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - kernel (kernel methods / covariance) → 커널 함수 — 커널 행렬, 커널 트릭
 - kernel (null space of linear map) → 핵 — 영공간 (null space)
 - kernel fusion, hbm, & on-chip sram → 커널 융합, 고대역폭 메모리 및 온칩 SRAM — 13.3.2 Operation Fusion; abbr: HBM, SRAM
+- key rebinding, read-before-write delta rule, householder reflection, & signal erosion → 키 재바인딩, 쓰기 전 읽기 Delta 규칙, 하우스홀더 반사 및 신호 침식 — 12.7.1–12.7.2 online SGD update S_t = S_{t-1}(I - beta_t k_t k_t^T) + beta_t v_t k_t^T, beta_t = 2 parity reflection, and (1 - 1/d_k)^m contraction
 - kl-regularized rl & reward hacking → KL 정칙화 강화 학습과 보상 해킹 — 15.3 KL-Regularized Policy Optimization
 - kv cache → KV 캐시 — 11.3 The KV Cache and Cache Reduction
 - l-smoothness & (l_0, l_1)-relaxed smoothness → $L$-매끄러움과 $(L_0, L_1)$-완화된 매끄러움 — 35.1.1.5
@@ -171,6 +176,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - least squares → 최소제곱법 — Legendre/Gauss squared-residual minimization
 - likelihood → 가능도 — KMS/KSS standard; gloss (likelihood, 우도) once at definition; distinguish 최대 가능도 추정량 (estimator) from 추정 (estimation)
 - linear attention → 선형 어텐션 — 10.6.2 Linear Attention
+- linear time-invariant ssm, causal convolution, & factored half-life → 선형 시불변 상태 공간 모델, 인과적 합성곱 및 인수분해된 반감기 — 12.4 ODE-recurrence-convolution trinity and tau_{1/2} = ln 2 / (Delta |lambda_n|); abbr: SSM, LTI, S4D
 - linear–quadratic regulator & model predictive control → 선형 이차 조절기와 모델 예측 제어 — 14.6; abbr: LQR, iLQR, MPC
 - locality & translation equivariance → 지역성과 평행이동 등변성 — the two spatial symmetries reducing a 2D dense layer to a shared-kernel convolutional layer
 - log-RMSE, target leakage, & target encoding → 로그 RMSE, 타깃 누수 및 타깃 인코딩 — relative log-price error, post-outcome feature leakage, and out-of-fold category-mean encoding
@@ -184,6 +190,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - matrix-state recurrence & gated linear attention → 행렬 상태 순환과 게이트형 선형 어텐션 — 12.6; abbr: GLA, RetNet
 - maximal update parametrization → 최대 업데이트 매개변수화 — 9.9.2 Maximal Update Parametrization (μP); abbr: μP, muP
 - maximum pooling & average pooling → 최대 풀링과 평균 풀링 — parameter-free sliding-window max (padded with -inf) vs. mean reduction
+- memory cell, input gate, forget gate, output gate, & input node → 메모리 셀, 입력 게이트, 망각 게이트, 출력 게이트 및 입력 노드 — 12.1.2 LSTM internal cell c_t, three sigmoid gates (i_t, f_t, o_t), and tanh candidate c_tilde_t; abbr: LSTM
 - memory footprint → 메모리 사용량 — 메모리 점유량 accepted; never bare 메모리
 - memory-bandwidth-bound (Roofline) → 메모리 대역폭 병목 — short form 메모리 병목
 - meta device (zero-allocation shape inspection) → 메타 장치 — abstract shape/dtype tracing (torch.device('meta'), nnx.eval_shape) without allocating tensor storage
@@ -284,7 +291,9 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - scale invariance & running statistics (BatchNorm) → 스케일 불변성과 이동 통계량 — radial weight-norm invariance BN(a w^T h) = BN(w^T h) and inference-mode exponential moving averages
 - scaled dot-product attention vs. additive attention & softmax saturation → 스케일링된 내적 어텐션 대 가산 어텐션 및 소프트맥스 포화 — 10.2.1 Scaling by 1/sqrt(d) to preserve unit score variance vs. MLP scoring
 - score function (diffusion density gradient) → 스코어 함수 — nabla_x log p(x); 디노이징 스코어 매칭
+- selective copying, adjoint scan, & spike ratio → 선택적 복사, 수반 스캔 및 스파이크 비율 — 12.5 random-lag content selection benchmark, O(BTHN)-memory reverse-time VJP scan, and symbol-to-filler state contribution ratio
 - selective state space model → 선택적 상태 공간 모델 — 12.5 Selective State Space Models; abbr: Mamba
+- sequence transduction, brevity penalty, & fixed-state bottleneck → 시퀀스 변환, 간결성 페널티 및 고정 상태 병목 — 12.2 encoder–decoder variable-length mapping, BLEU short-candidate penalty, and sub-1-bit/float capacity on string reversal; abbr: BLEU, chrF
 - sharding (distributed training state) → 샤딩 — ZeRO / FSDP; distinct from tensor 슬라이싱 (slicing)
 - shatter & uniform convergence → 산산조각 내다와 균등 수렴 — realizing all 2^m labelings on m points and bounding sup_{f in F} |eps_D(f) - eps(f)|
 - shift operator & Toeplitz matrix → 이동 연산자와 퇴플리츠 행렬 — [T_v X]_{i,j} = [X]_{i-v_1, j-v_2} and constant-along-diagonals equivariant weight matrix
@@ -297,11 +306,13 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - soft lookup vs. hard lookup & convex hull → 소프트 조회 대 하드 조회 및 볼록 껍질 — Ch. 10 differentiable simplex-weighted value combination vs. discrete argmax lookup
 - softmax regression → 소프트맥스 회귀 — multinomial logistic regression with affine logits and softmax output
 - spectral normalization → 스펙트럼 정규화 — 16.7 Adversarial Losses Beyond GANs
+- spectral radius, delayed recall, keep-gate initialization, & chrono initialization → 스펙트럼 반지름, 지연 회상, 유지 게이트 초기화 및 크로노 초기화 — 12.1.1 & 12.1.4 rho(W_hh), synthetic T-step retention probe, and +5 / log u forget-gate bias paired with b_i = -b_f
 - spectral steepest descent → 스펙트럼 노름 최대 경사 하강 — 9.6.1.2 Matrices and the Spectral Norm
 - speculative decoding → 추측 디코딩 — 11.8.3 parallel target-model verification of draft tokens via exact rejection sampling
 - squeeze-and-excitation gate → 스퀴즈-앤-익사이테이션 게이트 — global average pooling squeeze + two-layer gating MLP channel attention; abbr: SE
 - standard error → 표준 오차 — sigma / sqrt(n) of an estimator, distinct from population/sample 표준 편차; abbr: SE
 - standardization (zero-mean unit-variance) → 표준화 — (x - mu) / sigma; distinct from 정규화
+- state space duality & block-semiseparable chunked training → 상태 공간 쌍대성과 블록 반분리 청크 단위 학습 — 12.6.3 equivalence of decayed matrix recurrence and Y = (L odot QK^T)V with rank-1 off-diagonal decay blocks; abbr: SSD
 - state tree, trainable parameter, & non-trainable buffer → 상태 트리, 훈련 가능한 매개변수 및 비훈련 버퍼 — persistent module-tree leaves updated vs. skipped by optimizers
 - stationary (stochastic process) → 정상 — 정상 과정, 정상 분포; never 정지된
 - stein discrepancy & fisher divergence → Stein 불일치와 피셔 발산 — 37.5 Score-Based Comparisons; abbr: KSD
@@ -340,8 +351,10 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - wake word → 호출어 — spoken trigger phrase ('Hey Siri', 'Alexa')
 - warmup–stable–decay schedule → 웜업–안정–감쇠 스케줄 — 9.7 Schedules; abbr: WSD
 - weight tying & parameter freezing → 가중치 공유와 매개변수 동결 — aliasing one parameter tensor across call sites vs. disabling gradient updates on a pretrained backbone
+- welch's overlap bound & local convolution token binding → Welch 중첩 하한과 국소 합성곱 토큰 바인딩 — 12.8.1–12.8.2 geometric inner-product floor (m - d_k)/(d_k(m - 1)) for m > d_k and width-4 causal conv pairing adjacent key–value tokens
 - wgan-gp & r1/r2 gradient penalties → 그레이디언트 페널티 WGAN과 영중심 그레이디언트 페널티 — 16.7; abbr: WGAN-GP, R1, R2
 - window → 윈도 — NIKL standard loanword (슬라이딩 윈도, 컨텍스트 윈도, 풀링 윈도); 윈도우 accepted
+- wy representation, chunked triangular solve, & state tracking (parity) → WY 표현, 청크 단위 삼각 방정식 풀이 및 상태 추적(홀짝성) — 12.7.3 unit-lower-triangular intra-chunk solve M = I + diag(beta) tril_{-1}(L odot KK^T) and negative-eigenvalue parity generalization
 - zero ablation, mean ablation, & hierarchy of mechanistic evidence → 영 절제, 평균 절제 및 기전적 증거의 위계 — 10.7.3 causal head knockout interventions vs. attention-weight inspection
 - zero-1/2/3 & fully sharded data parallel → 무중복 옵티마이저(ZeRO)와 완전 샤딩 데이터 병렬화(FSDP) — 13.7.1; abbr: ZeRO, FSDP, DDP
 - zero-order hold discretization → 영차 유지 이산화 — 12.4.1.2 Discretization; abbr: ZOH
