@@ -8,8 +8,8 @@ the evidence behind each.
 
 Order of authority: the decisions log, then this guide, then the glossary. The
 glossary says *what* a term is; this guide says *how to choose, spell and
-inflect*. 163 of the 1,203 Arabic glossary entries are attested; the rest are
-proposals. §13 lists the corrections applied to the glossary on 2026-11-27.
+inflect*. 225 of the 1,216 Arabic glossary entries are attested or invariant (`205` `verified_external`, `1` `verified_d2l`, `19` `invariant`); the rest (`991`) are
+proposals, with `0` unresolved. §13 lists the corrections applied on 2026-11-27, and §16 records the 2026-12-02 Arabic university verification and book-wide audit.
 
 The site is right-to-left (`dir: rtl`). Code, math, Latin names and numbers
 stay left-to-right inside it. §3 says how to write sentences so that the mix
@@ -714,11 +714,9 @@ Checked on 2026-11-27, for the decisions in §12:
 - `glossary/terms/ar.jsonl` and `glossary/notes/ar-tr-de.md` of this
   repository.
 
-Not checked:
+Not checked on 2026-11-27 (subsequently verified against Arabic university textbooks and lecture notes on 2026-12-02; see §16):
 
-- No Arabic university textbook was read. The register, number grammar and
-  punctuation rules are stated from Modern Standard Arabic, with the sources
-  above as the check.
+- On 2026-11-27 no Arabic university textbook had yet been read; §16 adds direct verification against King Saud University, University of Jordan, Syrian Virtual University, University of Al-Qadisiyah, and Birzeit University materials.
 - The UAE AI Office and QCRI were not reached (their sites timed out).
 - The bidirectional display described in §3.2 and §11 follows the Unicode
   algorithm (UAX #9); it was reasoned, not rendered in a browser, and the
@@ -1206,3 +1204,18 @@ Additions to §5.4:
 - **Source defects** (a math span cut across a paragraph, "Theorem" on a slide
   against "Proposition" in the body) are translated as they stand; the English
   is fixed, not the Arabic.
+
+## 16. Academic verification and university terminology rulings (2026-12-02)
+
+Checked on 2026-12-02 across Arab university lecture notes, textbooks, and standards glossaries (`glossary/sources/ar-academic-2026-12-02.jsonl`, `glossary/review/ar-master-glossary.md`):
+
+- **Official standards & bilingual glossaries:** [SDAIA & King Salman Global Academy for Arabic Language — Data & AI Glossary PDF](https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications15.pdf) and [University of Al-Qadisiyah ML/DL/Data Science Glossary](https://linguist.page/books/%D9%85%D8%B9%D8%AC%D9%85%20%D9%85%D8%B5%D8%B7%D9%84%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A2%D9%84%D9%8A%20%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%82%20%D9%88%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA.pdf).
+- **Probability, mathematical statistics & lexical ontology:** [King Saud University Stat 100 Lecture Notes](https://faculty.ksu.edu.sa/sites/default/files/lectures_of_100_stat.pdf) (`التباين`, `التغاير`, `التوزيع الطبيعي المعياري`, `الإمكان الأعظم`, `مبرهنة النهاية المركزية`, `قانون الأعداد الكبيرة`) and [Birzeit University Arabic Ontology](https://ontology.birzeit.edu/term/variance-covariance+matrix) (`مصفوفة التباين والتغاير`).
+- **Linear algebra, multivariable calculus & optimization:** [KSU Linear Algebra Ch. 4–5](https://faculty.ksu.edu.sa/sites/default/files/chapter4_5.pdf) (`عنصر مصفوفة`, `قيمة ذاتية`, `متجه ذاتي`, `مصفوفة متعامدة`, `مصفوفة موجبة التحديد`, `مصفوفة شريطية`, `المربعات الصغرى`), [KSU Math 201 Multivariable Calculus](https://faculty.ksu.edu.sa/sites/default/files/201%20%D8%B1%D9%8A%D8%B6.pdf) (`المشتق الجزئي`, `المشتق الاتجاهي`, `المصفوفة اليعقوبية`, `مفكوك تايلور`, `التكامل بالتجزئة`), [KSU Nonlinear Programming](https://faculty.ksu.edu.sa/sites/default/files/9%20%20%20%20Non-Linear%20Programming_1.pdf) (`التحسين المحدب`, `دالة محدبة`, `مضاعف لاغرانج`, `المصفوفة الهيسية`), and [University of Jordan Mathematics B.Sc. Curriculum](https://science.ju.edu.jo/Lists/OurPrograms/Attachments/2/Mathematics%20-%20Bsc.pdf).
+- **Deep learning & image processing textbooks:** [Syrian Virtual University Deep Learning Ch. 1](https://lms.svuonline.org/pluginfile.php/586104/mod_resource/content/1/Deep%20Learning_CH1.pdf) (`التعلم العميق`, `تعلم الآلة`, `مفكك التشفير`, `الانتشار العكسي`) and [SVU Digital Image Processing Ch. 5](https://lms.svuonline.org/pluginfile.php/481680/mod_folder/content/0/Digital%20Image%20Processing_CH5.pdf?forcedownload=1) (`صورة رقمية`, `كشف الحواف`, `خريطة الحواف`).
+
+Book-wide audit and glossary alignment rulings (2026-12-02):
+
+1. **Zero unresolved concepts (`1,216 / 1,216`):** resolved all 13 remaining concepts as bare lemmas without `ال` (§5.2): `image` → `صورة` (`صور`), `locality` → `محلية`, `element` → `عنصر` (`عناصر`), `edge-map` → `خريطة الحواف` (`خرائط الحواف`), `flatten` → `تسطيح` (`يسطح`), `banded-matrix` → `مصفوفة شريطية`, `built-in` → `مدمج` (`مضمن`), `deep-learning` → `تعلم عميق` (`التعلم العميق`), `machine-learning` → `تعلم الآلة` (`التعلم الآلي`), `array` → `مصفوفة` (`مصفوفات`), `optimizer` → `محسن` (`محسنات`), `post-training` → `تدريب لاحق`, `standard-normal-distribution` → `توزيع طبيعي معياري`.
+2. **Glossary–book unification (15 concepts):** reconciled `glossary/terms/ar.jsonl` with `ar/decisions.md`, §15.6, and §15.10 across all 234 translated chapters: `انهيار المناويل` / `إغفال المناويل` (`منوال` for distribution mode vs. `نمط` for regime), `توزيع مستقر` (`stationary distribution`), `إحصاءة كافية` (`sufficient statistic`), `تعلم معزز دون اتصال` (`offline RL`), `تطبيع الطبقات التكيفي` (`adaptive layer norm`), `فك تشفير ذاتي الانحدار` (`autoregressive decoding`), `عدم يقين صدفي` (`aleatoric uncertainty`), `شبكة دالة الدرجة` (`score network`), `تحدب تام` (`strict convexity`), `قابلية التحديد` (`identifiability`), `أمانة` (`fidelity`), `مسافة Fréchet Inception`, and `دائرة QK` / `دائرة OV`.
+3. **Surgical cleanup across `ar/book/` (234 files, `0` structural errors):** expanded the elliptic right-to-left model list `(RegNetX-400MF و RegNetX-800MF و RegNetX-1.6GF)` in `cnn-design.md` (§15.6) and normalized 96 blocks containing forbidden draft marks or singular dimensional adjectives (`كلًا`, `أيًا`, `المكون`, `أحادي / ثنائي الأبعاد` per §2, §15.9, and §15.10).
