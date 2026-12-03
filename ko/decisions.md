@@ -39,6 +39,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - bootstrap, permutation test, & benjamini–hochberg fdr → 부트스트랩, 순열 검정 및 Benjamini–Hochberg 거짓 발견율 제어 — 36.5 Statistics; abbr: FDR, BH
 - bootstrapping (TD reinforcement learning) → 부트스트래핑 — Ch. 14.3 TD target update from an estimate
 - boundary condition, reflect (mirror) padding, & replicate padding → 경계 조건, 반사 패딩(대칭 패딩) 및 복제 패딩 — zero-padding border darkening vs. constant-preserving border extensions
+- buffer donation & block prefetching (fsdp) → 버퍼 기부와 블록 프리페칭 — 13.7.3 aliasing old/new sharded parameter & Adam buffers in place (donate_argnums) and overlapping block l+1 all-gather with block l compute
 - caching allocator (three GPU memory views) → 캐싱 할당자 — live tensor bytes nested inside the framework's reserved slab pool and CUDA driver allocation (nvidia-smi)
 - cardinality, growth rate, & transition layer → 기수(cardinality), 성장률 및 전이 층 — ResNeXt parallel group count g vs. DenseNet per-layer channel growth r and 1x1 + AvgPool compression
 - catastrophic cancellation → 파국적 상쇄 — leading-digit loss when subtracting nearly equal floats
@@ -73,6 +74,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - data augmentation → 데이터 증강 — label-preserving geometric/photometric training transforms (무작위 자르기, 좌우 반전, 색상 지터)
 - data leakage → 데이터 누수 — fitting preprocessing statistics on test rows before splitting
 - data loader & learning curve → 데이터 로더와 학습 곡선 — multi-epoch batch iterator and loss/metric trajectory plot
+- data parallelism, pipeline parallelism, & tensor parallelism → 데이터 병렬화, 파이프라인 병렬화 및 텐서 병렬화 — 13.5.1 replicating model across batch shards vs. partitioning layer depth or matrix width; abbr: DP, PP, TP
 - ddpm & ddim → 디노이징 확산 확률 모델과 디노이징 확산 암묵적 모델 — 17.5 Samplers, Inversion and Editing; abbr: DDPM, DDIM
 - decode (LLM autoregressive generation) → 디코드 — paired with 프리필 (prefill)
 - decoupled weight decay → 분리된 가중치 감쇠 — 35.5.3 Decoupled Weight Decay & §9.5 AdamW; abbr: AdamW
@@ -129,7 +131,9 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - global pooling & global average pooling → 전역 풀링과 전역 평균 풀링 — collapsing H x W feature maps to a single channel vector for interior shift invariance; abbr: GAP
 - goodput (training / serving systems) → 유효 처리량 — gloss (goodput) on first use; 굿풋 accepted
 - gradient (multivariate derivative vector/tensor) → 그레이디언트 — distinct from 1D slope 기울기; keep 경사 in 경사 하강법 and 정책 경사
+- gradient accumulation & 2i*/n accumulator traffic → 그레이디언트 누적과 2I*/n 누적 트래픽 — 13.4.4 splitting B_global = m B_micro sequentially at extra 12N DRAM bytes per accumulating micro-batch
 - gradient-noise scale → 그레이디언트 잡음 스케일 — 9.8.1 The Gradient-Noise Scale
+- graph capture, symbolic placeholder, shape guard, & graph break → 그래프 캡처, 기호 플레이스홀더, 형상 가드 및 그래프 단절 — 13.3.1 ahead-of-time symbolic tracing (TorchDynamo / jax.jit), SymInt shape guards, and Python fallback vs. select/cond primitives
 - group normalization, instance normalization, & normalizer-free networks → 그룹 정규화, 인스턴스 정규화 및 정규화 없는 신경망(NFNets) — single-example channel-group/per-channel standardization and direct weight standardization with adaptive gradient clipping
 - group relative policy optimization → 그룹 상대 정책 최적화 — 15.8.3.3 Group Relative Policy Optimization; abbr: GRPO
 - grouped-query attention & multi-query attention → 그룹 쿼리 어텐션과 멀티 쿼리 어텐션 — 11.3.3.1; abbr: GQA, MQA
@@ -192,13 +196,16 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - maximum pooling & average pooling → 최대 풀링과 평균 풀링 — parameter-free sliding-window max (padded with -inf) vs. mean reduction
 - memory cell, input gate, forget gate, output gate, & input node → 메모리 셀, 입력 게이트, 망각 게이트, 출력 게이트 및 입력 노드 — 12.1.2 LSTM internal cell c_t, three sigmoid gates (i_t, f_t, o_t), and tanh candidate c_tilde_t; abbr: LSTM
 - memory footprint → 메모리 사용량 — 메모리 점유량 accepted; never bare 메모리
+- memory sweep time → 메모리 스윕 시간 — 13.2.5 C / beta (~20 ms invariant across modern GPUs), bounding full-card dense 1-stream decode near 40-55 tokens/s
 - memory-bandwidth-bound (Roofline) → 메모리 대역폭 병목 — short form 메모리 병목
 - meta device (zero-allocation shape inspection) → 메타 장치 — abstract shape/dtype tracing (torch.device('meta'), nnx.eval_shape) without allocating tensor storage
+- microscaling (block-scaled fp8 / fp4) → 마이크로스케일링 — 13.2.3 shared per-block scale factors across 16 (NVFP4) or 32 (OCP MX) elements preventing outlier underflow/overflow
 - mine & infonce → 상호정보량 신경망 추정과 InfoNCE — 37.7 Estimating Mutual Information; abbr: MINE, InfoNCE
 - minimizer / minimum point → 최소화점 / 최소점 — never 최솟점 (한자어 + 점 takes no 사이시옷; contrast 최솟값)
 - missing keys & unexpected keys (partial checkpoint audit) → 누락된 키와 예상치 못한 키 — diagnostic key-set differences audited when loading pretrained backbones
 - mixed-precision training → 혼합 정밀도 훈련 — 13.4.2 Mixed Precision; abbr: bf16, fp16, fp8, tf32
 - mixture of experts, router, active parameters, & load-balancing loss → 전문가 혼합, 라우터, 활성 매개변수 및 부하 분산 손실 — 11.7; abbr: MoE
+- model flops utilization & hardware flops utilization → 모델 FLOPs 활용률과 하드웨어 FLOPs 활용률 — 13.8.4 & 13.9.1 achieved 6N FLOP/s divided by peak P (fair across remat) vs. hardware-executed FLOP/s including recomputation; abbr: MFU, HFU
 - module tree & registry → 모듈 트리와 레지스트리 — hierarchical module container table traversed recursively by optimizers, checkpoints, and device moves
 - multi-head latent attention → 멀티헤드 잠재 어텐션 — 11.3.3.2 Low-Rank Key–Value Projections; abbr: MLA
 - multilayer perceptron & exclusive-OR → 다층 퍼셉트론과 배타적 논리합 — stacked affine + nonlinear hidden layers overcoming linear monotonicity/XOR limits; abbr: MLP, XOR
@@ -292,11 +299,13 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - scaled dot-product attention vs. additive attention & softmax saturation → 스케일링된 내적 어텐션 대 가산 어텐션 및 소프트맥스 포화 — 10.2.1 Scaling by 1/sqrt(d) to preserve unit score variance vs. MLP scoring
 - score function (diffusion density gradient) → 스코어 함수 — nabla_x log p(x); 디노이징 스코어 매칭
 - selective copying, adjoint scan, & spike ratio → 선택적 복사, 수반 스캔 및 스파이크 비율 — 12.5 random-lag content selection benchmark, O(BTHN)-memory reverse-time VJP scan, and symbol-to-filler state contribution ratio
+- selective recomputation & chunked cross-entropy loss → 선택적 재계산과 청크 단위 교차 엔트로피 손실 — 13.4.3 caching expensive GEMM outputs while recomputing SwiGLU/elementwise ops and evaluating V-wide logits/loss in token chunks
 - selective state space model → 선택적 상태 공간 모델 — 12.5 Selective State Space Models; abbr: Mamba
 - sequence transduction, brevity penalty, & fixed-state bottleneck → 시퀀스 변환, 간결성 페널티 및 고정 상태 병목 — 12.2 encoder–decoder variable-length mapping, BLEU short-candidate penalty, and sub-1-bit/float capacity on string reversal; abbr: BLEU, chrF
 - sharding (distributed training state) → 샤딩 — ZeRO / FSDP; distinct from tensor 슬라이싱 (slicing)
 - shatter & uniform convergence → 산산조각 내다와 균등 수렴 — realizing all 2^m labelings on m points and bounding sup_{f in F} |eps_D(f) - eps(f)|
 - shift operator & Toeplitz matrix → 이동 연산자와 퇴플리츠 행렬 — [T_v X]_{i,j} = [X]_{i-v_1, j-v_2} and constant-along-diagonals equivariant weight matrix
+- shoreline bottleneck, reticle limit, & silicon interposer → 해안선 병목, 레티클 한계 및 실리콘 인터포저 — 13.2.2 O(L^2) die area compute vs. O(L) perimeter I/O (~858 mm^2 reticle limit) mitigated by HBM stacks on silicon interposers and multi-die packages
 - shrinkage & soft-thresholding → 수축과 소프트 임곗값 처리 — ridge directional shrinkage factor vs. l_1 proximal operator
 - sinusoidal position encoding, rotary position embedding, & nope → 사인파 위치 인코딩, 회전 위치 임베딩 및 위치 인코딩 생략(NoPE) — 10.4 Positional Information; abbr: RoPE, NoPE
 - skip-trigram, previous-token head, & induction head → 건너뛰기 트라이그램, 이전 토큰 헤드 및 귀납 헤드 — 10.7.2–10.7.3 two-layer K-composition circuit implementing [A][B]...[A] -> [B] pattern completion
@@ -309,9 +318,11 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - spectral radius, delayed recall, keep-gate initialization, & chrono initialization → 스펙트럼 반지름, 지연 회상, 유지 게이트 초기화 및 크로노 초기화 — 12.1.1 & 12.1.4 rho(W_hh), synthetic T-step retention probe, and +5 / log u forget-gate bias paired with b_i = -b_f
 - spectral steepest descent → 스펙트럼 노름 최대 경사 하강 — 9.6.1.2 Matrices and the Spectral Norm
 - speculative decoding → 추측 디코딩 — 11.8.3 parallel target-model verification of draft tokens via exact rejection sampling
+- spmd, gradient bucketing, & host-staged nccl sm contention → 단일 프로그램 다중 데이터(SPMD), 그레이디언트 버킷팅 및 호스트 경유 NCCL SM 경합 — 13.6 multi-process (torchrun + DDP) vs. compiler-partitioned (GSPMD/Shardy) execution, reverse-order 25-30 MiB buckets, and P2P-less SHM copy kernels competing for SMs
 - squeeze-and-excitation gate → 스퀴즈-앤-익사이테이션 게이트 — global average pooling squeeze + two-layer gating MLP channel attention; abbr: SE
 - standard error → 표준 오차 — sigma / sqrt(n) of an estimator, distinct from population/sample 표준 편차; abbr: SE
 - standardization (zero-mean unit-variance) → 표준화 — (x - mu) / sigma; distinct from 정규화
+- star allreduce vs. ring allreduce & bus bandwidth → 스타 올리듀스 대 링 올리듀스 및 버스 대역폭 — 13.5.3–13.5.4 hub-bottlenecked (k-1)S traffic vs. two-phase reduce-scatter + all-gather 2(k-1)S/k < 2S per GPU and beta_link = 1 / bus BW
 - state space duality & block-semiseparable chunked training → 상태 공간 쌍대성과 블록 반분리 청크 단위 학습 — 12.6.3 equivalence of decayed matrix recurrence and Y = (L odot QK^T)V with rank-1 off-diagonal decay blocks; abbr: SSD
 - state tree, trainable parameter, & non-trainable buffer → 상태 트리, 훈련 가능한 매개변수 및 비훈련 버퍼 — persistent module-tree leaves updated vs. skipped by optimizers
 - stationary (stochastic process) → 정상 — 정상 과정, 정상 분포; never 정지된
@@ -320,6 +331,8 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - stochastic depth & exponential moving average of weights → 확률적 깊이(drop_path)와 가중치 지수 이동 평균 — per-example random residual-branch bypass and non-trainable shadow parameter copy theta_bar; abbr: SWA, EMA
 - stored vs. active parameters, capacity factor, & token dropping → 저장 매개변수 대 활성 매개변수, 용량 계수 및 토큰 드롭 — 11.6.1–11.6.2 MoE N_total vs. N_active and static expert buffer S = ceil(gamma n k / E)
 - straight-through estimator, surrogate gradient, & stop-gradient → 직통 추정기, 대리 그레이디언트 및 그레이디언트 차단 — identity backward pass through discrete rounding and X + stop_gradient(f(X) - X); abbr: STE
+- streaming multiprocessor, warp, & little's law in-flight occupancy → 스트리밍 멀티프로세서, 워프 및 Little 법칙 이동 중 바이트 점유율 — 13.2.3 32-thread lockstep warps switching per cycle to keep beta * latency (~250 KB on RTX 4090) in flight; abbr: SM
+- strong scaling vs. weak scaling → 강한 스케일링 대 약한 스케일링 — 13.5.4 fixed global batch B (Amdahl regime) vs. fixed per-GPU batch b with B = kb (Gustafson regime)
 - structural re-parameterization & batch-norm folding → 구조적 재매개변수화와 배치 정규화 폴딩 — RepVGG multi-branch training fused algebraically into a single 3x3 conv + bias for inference
 - structured preconditioner → 구조화 선조건자 — 35.5.5 Structured Preconditioners; abbr: K-FAC, Shampoo
 - structured state space sequence model & hippo → 구조화 상태 공간 시퀀스 모델과 HiPPO — 12.4.2; abbr: S4, S4D, HiPPO
