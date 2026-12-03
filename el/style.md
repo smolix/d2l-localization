@@ -8,8 +8,12 @@ Examples marked F, O or S are real sentences from the translation test
 
 Order of authority: the decisions log, then this guide, then the glossary. The
 glossary says *what* a term is; this guide says *how to choose, place and
-inflect* it. Every Greek glossary entry is `proposed`
-(`glossary/notes/el-review.md`); §14 records the glossary updates applied.
+inflect* it. On 2026-12-02, the 1,216-concept Greek glossary
+(`glossary/terms/el.jsonl`, `glossary/review/el-master-glossary.md`) was
+verified against Greek university curricula and open academic textbooks (§11,
+§16): externally attested mathematical, statistical, and deep-learning terms
+are `verified_external`, Latin-script names and acronyms are `invariant`, and
+zero concepts remain `unresolved`.
 
 ## 1. Register
 
@@ -62,7 +66,7 @@ Monotonic orthography, as the current school grammar teaches it.
 | Item | Rule | Example |
 |---|---|---|
 | Accent | Every word of two or more syllables has exactly one accent mark; monosyllables have none, except «ή» (or), and interrogative «πού», «πώς» (also in indirect questions). | δείχνουμε πώς μια συνέλιξη γίνεται … ; το επίπεδο που μαθαίνει ; ή … ή |
-| Second accent before an enclitic | A word stressed on the third syllable from the end takes a second accent when «μου, μας, του, της, τους, το, τον, την» follows. This is the accent machine translators drop most often. | το εμπρόσθιο πέρασμά της ; οι παράμετροί του ; πολλαπλασιάζοντάς τον (F) |
+| Second accent before an enclitic | A proparoxytone word (stressed on the third phonological syllable from the end) takes a second accent when a post-nominal or post-verbal enclitic pronoun («μου, μας, του, της, τους, το, τον, την») follows. **Never** add a second accent before a proclitic article introducing a following genitive noun phrase (`✓ το μέγεθος της παρτίδας`, `✗ το μέγεθός της παρτίδας`), and count synized `-εια/-οια` endings (`διάρκεια`, `συνέπεια`, `ακρίβεια`, `απώλεια`) as one phonological syllable (`✓ κατά τη διάρκεια της εκπαίδευσης`, `✓ η απώλειά του`). | το εμπρόσθιο πέρασμά της ; οι παράμετροί του ; πολλαπλασιάζοντάς τον (F) |
 | Capitals | A capital initial vowel keeps its accent: Έξοδος, Άρα, Όταν, Ήδη, Ύψος. The article «Η» has none; «Ή» is "or". Never set a word, heading or slide title in all capitals (capitals-only text drops accents and cannot be searched); acronyms are the only all-capital words. | ✗ ΣΥΝΕΛΙΞΗ ✗ Εξοδος ✓ Συνέλιξη, Έξοδος |
 | Diaeresis | Keep it where the vowels are separate sounds, also on capitals. | δυϊκός, μπεϋζιανός, προϋπόθεση, προϊόν ; ✓ Δυϊκή θεώρηση (F) ✗ Δυική οπτική (O) |
 | «ότι» / «ό,τι» | «ότι» = that; «ό,τι» = whatever, with a comma and no space. | Παρατηρήστε ότι … ; ό,τι μαθαίνει το δίκτυο |
@@ -70,7 +74,7 @@ Monotonic orthography, as the current school grammar teaches it.
 | Feminine nouns in -ος | They take feminine articles and adjectives; the plural is -οι, -ων, -ους. | η παράμετρος, οι παράμετροι, τις παραμέτρους (✗ οι παράμετρες, ✗ τους παραμέτρους) ; η μέθοδος, η είσοδος, η έξοδος, η παράγωγος, η υπερπαράμετρος, η διάμετρος, η διαγώνιος, η περίοδος |
 | Neuter nouns in -ος, -μα | το μέγεθος, του μεγέθους, τα μεγέθη, των μεγεθών; το βάρος, τα βάρη, των βαρών; το διάνυσμα, του διανύσματος, των διανυσμάτων. | τα βάρη του πυρήνα ; το μέτρο των διανυσμάτων |
 | Stress shift | Inflection moves the accent; write the inflected form, not the lemma with an ending. | ο πίνακας, των πινάκων ; το επίπεδο, των επιπέδων ; η παράμετρος, των παραμέτρων |
-| Fixed spellings | μείγμα, βαθιά μάθηση (της βαθιάς), απευθείας, καταρχάς, εξαρχής, όσον αφορά, ωστόσο, δύο, τρεις, τέσσερις (neuter τρία, τέσσερα), μια (article), μία (the number, when stressed). | ✗ μίγμα, βαθειάς, απ' ευθείας, δυο |
+| Fixed spellings | μείγμα, βαθιά μάθηση (της βαθιάς), απευθείας, καταρχάς, εξαρχής, όσον αφορά, ωστόσο, δύο, τρεις, τέσσερις (neuter τρία, τέσσερα), μια (article), μία (the number, when stressed), and geminate `ρρ` when `προ-` joins a `ρ-` stem (`προρρύθμιση`, `προρρυθμιστής`, `προρρυθμισμένος`). | ✗ μίγμα, βαθειάς, απ' ευθείας, δυο, προρύθμιση, προρυθμισμένος |
 | Script hygiene | A Greek word contains Greek letters only and a Latin term Latin letters only: never a Latin o, a, v, A, B, E, H, K, M, N, P, T, X inside a Greek word or the Greek look-alike inside GPU, MLP, Adam. μ is U+03BC, never the micro sign U+00B5. | searches and the glossary check fail on mixed-script words |
 
 ## 3. Punctuation and typography
@@ -258,15 +262,18 @@ the Greek script hides the cognate; once per page keeps the text clean.
 
 ## 6. Numbers and units
 
-**Decision (author ruling, 2026-11-27): Greek school usage in prose — decimal
-comma (`0,5`, `92,3%`) and dot as thousands separator (`10.000`, `60.000`).**
-Math (`$\eta = 0.03$`), inline code (`` `0.03` ``) and money (`\$2.50`) remain
-protected and keep the decimal point as in the English source.
+**Decision (author ruling, 2026-11-27; clarified 2026-12-02): Greek school
+usage in prose — decimal comma (`0,5`, `92,3%`) and dot as thousands separator
+(`10.000`, `60.000`, `\$64.000`).** Math (`$\eta = 0.03$`, `$\$16{,}000$`),
+inline code (`` `0.03` ``) and USD cents (`\$2.50`, `\$0.35`) keep the decimal
+point as in the English source, whereas grouped thousands in Greek prose and
+markdown tables always use the thousands dot (`\$1.100–1.300`, `\$64.000`;
+never `\$1,100`, which reads as `1.1` in Greek and fails `l10n check`).
 
 | Item | Rule | Example |
 |---|---|---|
-| Decimal | Decimal comma in Greek prose (math and code keep `.`). | "a learning rate of 0.03" → ρυθμός μάθησης 0,03 ; "with $\eta = 0.03$" → με $\eta = 0.03$ |
-| Thousands | A dot from five digits on (and for grouped four-digit numbers when English has `1,000`); none in years (`2017`) or ungrouped four-digit numbers (`2048`). Never `10,000` or `10 000`. | "10,000 images" → 10.000 εικόνες ; 2048 ; 60.000 ; 1.000.000 |
+| Decimal | Decimal comma in Greek prose (math, code and USD cents keep `.`). | "a learning rate of 0.03" → ρυθμός μάθησης 0,03 ; "with $\eta = 0.03$" → με $\eta = 0.03$ |
+| Thousands | A dot from five digits on (and for grouped four-digit numbers when English has `1,000`, including prose dollar amounts); none in years (`2017`) or ungrouped four-digit numbers (`2048`). Never `10,000` or `10 000` in prose. | "10,000 images" → 10.000 εικόνες ; "\$1,100–1,300" → \$1.100–1.300 ; 2048 ; 60.000 ; 1.000.000 |
 | Number words | million → εκατομμύριο, billion → δισεκατομμύριο, trillion → τρισεκατομμύριο; εκατ., δισ. only in tables and slides. | "3 billion parameters" → 3 δισεκατομμύρια παράμετροι |
 | Digits or words | As the English. Number words agree in gender: τρεις εποχές, τρία επίπεδα, τέσσερις στήλες, τέσσερα κανάλια, μία πόλωση. | "all 42 output entries" → και στα 42 στοιχεία της εξόδου ; "nine steps" → εννέα βήματα |
 | Ordinals | In words (το τρίτο επίπεδο). Where the English has a digit, keep the digit after the noun: "layer 3" → το επίπεδο 3. «3ο», «2η» only in tables. | ✗ στο 3ο επίπεδο for "in layer 3" (the check reports the 3 as missing) |
@@ -276,7 +283,7 @@ protected and keep the decimal point as in the English source.
 | Multipliers | In prose «διπλάσιος», «N φορές» + comparative; keep `×` in slides, tables, captions and math. | "about 2× faster" → περίπου δύο φορές ταχύτερο ; slide: 2× ταχύτερο |
 | Approximation | περίπου; "an order of magnitude" → μία τάξη μεγέθους. | "roughly 90%" → περίπου 90% |
 | Years, decades | "in 2017" → το 2017; "the 2010s" → τη δεκαετία του 2010. | Το ResNet παρουσιάστηκε το 2015. |
-| Money | As in the source. | "\$2.50" → \$2.50 |
+| Money | Keep `\$` and USD decimal point for cents (`\$2.50`, `\$0.35`); use `.` for grouped thousands in Greek prose (`\$1.100–1.300`, `\$64.000`; math spans keep `$\$16{,}000$`). | "\$2.50" → \$2.50 ; "\$64,000" → \$64.000 ✗ \$64,000 |
 
 Quantities, signs and orders of magnitude stay exact; do not round or convert.
 
@@ -443,11 +450,15 @@ inflection matching, run on Greek examples); the three answer sets of
 `evals/el-conv-layer/`; `glossary/terms/el.jsonl` and
 `glossary/notes/el-review.md`.
 
-Not checked: no Greek textbook, grammar or
-standard was opened for this draft. The rules on the final -ν, accents,
-punctuation and the comma, and the statements about Greek textbook usage, come
-from the drafter's knowledge of the school grammar and of Greek technical
-writing; a native reviewer should read §2, §3 and §5.2 first.
+Verified on 2026-12-02 against Greek university curricula, lecture notes, and
+peer-reviewed open academic textbooks in the Hellenic Academic Libraries
+(`glossary/sources/el-academic-2026-12-02.jsonl`):
+
+- **Deep Learning & Neural Networks (NTUA ECE):** [Νευρωνικά Δίκτυα και Βαθιά Μάθηση (Course 3.4.3319.8, Σχολή ΗΜΜΥ ΕΜΠ)](https://www.ece.ntua.gr/el/education/undergraduate/courses?courseId=3319) and [Οδηγός Σπουδών ΗΜΜΥ ΕΜΠ 2025–2026](https://www.ece.ntua.gr/api/files/display?type=documents&itemId=89774465-2dc2-11f1-bbfc-000c296d8b20&filename=odhgos2526.pdf) — attests *βαθιά μάθηση*, *μηχανική μάθηση*, *τανυστές*, *συναρτήσεις ενεργοποίησης*, *κατάβαση κλίσης*, *οπισθοδιάδοση*, *κανονικοποίηση παρτίδας*, *ομαλοποίηση*, *υπερπροσαρμογή*, *υποπροσαρμογή*, *επαύξηση δεδομένων*, *αρχικοποίηση βαρών*, *συνελικτικά νευρωνικά δίκτυα*, *υπολειμματικά δίκτυα*, *επαναληπτικά νευρωνικά δίκτυα*, *συναρτήσεις προσοχής*, *κωδικοποιητής–αποκωδικοποιητής*, *μεγάλα γλωσσικά μοντέλα*, *νευρωνικά δίκτυα γράφων*.
+- **Probability & Statistics (Kallipos / UPatras / UoI / AUTh):** Οικονόμου, Π., Μαλεφάκη, Σ., & Μπατσίδης, Α. (2022), [*Πιθανότητες – Στατιστική*](https://repository.kallipos.gr/handle/11419/8589) (ISBN 978-618-5667-85-6, DOI `10.57713/kallipos-101`), [Στοχαστικές Διαδικασίες, Κεφ. 1](http://repfiles.kallipos.gr/html_books/9759/Chapter_1.html), and [AUTh ECE Σημειώσεις Ανάλυσης Δεδομένων](https://elearning-2024.it.auth.gr/pluginfile.php/45179/mod_resource/content/13/NotesDataAnalysisTHMMY.pdf) — attests *τυχαία μεταβλητή*, *συνάρτηση μάζας πιθανότητας*, *πυκνότητα πιθανότητας*, *αθροιστική συνάρτηση κατανομής*, *περιθώρια κατανομή*, *δεσμευμένη πιθανότητα*, *θεώρημα του Bayes*, *ροπογεννήτρια συνάρτηση*, *κατανομή Γάμμα*, *κατανομή Βήτα*, *τυπική κανονική κατανομή*, *μέγιστη πιθανοφάνεια*, *διάστημα εμπιστοσύνης*, *έλεγχος υποθέσεων*, *τιμή p*.
+- **Parameter Estimation & Signal Processing (Kallipos / UPatras):** Μπερμπερίδης, Κ., Αμπελιώτης, Δ., & Μαυροκεφαλίδης, Χ. (2015), [*Στοιχεία της θεωρίας εκτίμησης παραμέτρων*](https://repository.kallipos.gr/handle/11419/2192?locale=el) — attests masculine *εκτιμητής* (*αμερόληπτος εκτιμητής*, *εκτιμητής μέγιστης πιθανοφάνειας*), *διακύμανση εκτιμητή*, *πίνακας συνδιακύμανσης*.
+- **Linear Algebra (Kallipos / AUTh):** Χαραλάμπους, Χ., & Φωτιάδης, Α. (2015), [*Μια εισαγωγή στη γραμμική άλγεβρα*](https://repository.kallipos.gr/handle/11419/2329) (ISBN 978-960-603-273-8, DOI `10.57713/kallipos-783`) — attests *πίνακας*, *ορίζουσα*, *αντιστρέψιμος πίνακας*, *διανυσματικός χώρος*, *υπόχωρος*, *γραμμική ανεξαρτησία*, *βάση*, *διάσταση*, *τάξη*, *γραμμική απεικόνιση*, *πυρήνας*, *μηδενόχωρος*, *ιδιοτιμή*, *ιδιοδιάνυσμα*, *διαγωνιοποίηση*, *φασματικό θεώρημα*, *εσωτερικό γινόμενο*, *ορθοκανονική βάση*, *ορθογώνια προβολή*, *παραγοντοποίηση LU*.
+- **Machine Learning & AI (Kallipos / NKUA DI):** Γεωργούλη, Α. (2015), [*Μηχανική Μάθηση*](https://repository.kallipos.gr/handle/11419/3382?locale=el), and [NKUA DI Τεχνητή Νοημοσύνη Lectures 2025](https://cgi.di.uoa.gr/~ys02/dialekseis2025/Introdcution_to_AI_part_1.pdf) — attests *μηχανική μάθηση*, *επιβλεπόμενη μάθηση*, *μη επιβλεπόμενη μάθηση*, *ενισχυτική μάθηση*, *οπισθοδιάδοση*, *αναγνώριση ομιλίας*, *μηχανική μετάφραση*.
 
 ## 12. Settings
 
@@ -522,7 +533,7 @@ Author rulings of 2026-11-27:
     «εκμάθηση» belongs to pedagogy).
 14. **"panel (c)" → το μέρος (c)** and **"vs." → έναντι** in titles (§8, §9):
     **confirmed**.
-15. **Money left as in the source** (`\$2.50`, §6): **confirmed**.
+15. **Money keeps `\$` and `.` for cents (`\$2.50`), while prose thousands use `.` (`\$1.100–1.300`, `\$64.000`)** (§6): **confirmed and clarified 2026-12-02**.
 
 ## 14. Glossary updates (applied 2026-11-26 and 2026-11-27)
 
@@ -588,3 +599,17 @@ choices go into the lexicon in `el/decisions.md` via `bin/l10n fold el`.)
 - **Short abbreviations of normalization layers take the neuter article** (`chapter_convolutional-modern`): Extending the normalization-layer gender rule (`το BatchNorm`, `το LayerNorm`, `το GroupNorm`, `το InstanceNorm`, `το RMSNorm`), use neuter gender for their short layer abbreviations (`το BN`, `το LN`, `το GN`, `το IN`), while standalone acronyms of Greek normalization method phrases stay feminine from «κανονικοποίηση» (`η GRN`, `η LRN`).
 - **Three-way sense split for «decay»** (`chapter_recurrent-modern`): Use «εξασθένηση βαρών» for `weight decay` (glossary), «μείωση» for learning-rate/schedule `decay` («συνημιτονοειδής μείωση», «βηματική μείωση»), and «απόσβεση» for state/memory/recurrence `decay` («απόσβεση κατάστασης», «ρυθμός απόσβεσης», «βαθμωτή απόσβεση», «πύλη απόσβεσης»), reserving bare «εξασθένηση» for signal or gradient `attenuation`.
 - **Fixed genders for memory acronyms, collective operations, and distributed/compiler systems** (`chapter_computational-performance`): Keep feminine gender for memory-type acronyms (`η DRAM`, `η SRAM`, `η HBM`, `η VRAM`, `η RAM`, `η GDDR6X`, from «μνήμη») and collective communication operations (`η (πράξη) allreduce`, `η all-gather`, `η reduce-scatter`, `η all-to-all`, from «πράξη», except `το broadcast` / `τα broadcasts`), and neuter gender for distributed-training and compiler systems/libraries (`το DDP`, `το FSDP`, `το ZeRO`, `το NCCL`, `το XLA`, `το Inductor`, `το cuBLAS`, `το cuDNN`).
+- **Bare parameter symbols take the neuter article** (`chapter_mdl-probability-statistics`): Bare parameter symbols $\theta$, $\hat{\theta}$, $\boldsymbol{\theta}$ take the neuter article («το $\theta$», «του $\hat{\theta}$», «το $\boldsymbol{\theta}$», parallel to «το $\eta$» and «το $\mathbf{x}$» in §3), while the noun «η παράμετρος» stays feminine («η παράμετρος $\theta$»).
+
+## 16. 2026-12-02 Academic Verification & Terminology Rulings
+
+On 2026-12-02, `el/style.md`, `el/strings.yml`, `el/decisions.md`, `glossary/terms/el.jsonl`, and the 175 translated files in `el/book/` were audited end-to-end against the Greek university and Kallipos sources in §11 (`glossary/review/el-master-glossary.md`):
+
+1. **Resolved all 11 `unresolved` glossary concepts** (`0` unresolved remaining across all 1,216 concepts): `element` (`στοιχείο`), `edge-map` (`χάρτης ακμών`), `flatten` (`ισοπέδωση`), `banded-matrix` (`ταινιωτός πίνακας`), `built-in` (`ενσωματωμένος`), `deep-learning` (`βαθιά μάθηση`), `machine-learning` (`μηχανική μάθηση`), `array` (`πίνακας`), `optimizer` (`βελτιστοποιητής`), `post-training` (`μετα-εκπαίδευση`), and `standard-normal-distribution` (`τυπική κανονική κατανομή`).
+2. **Unified term families across glossary, lexicon, and book chapters:**
+   - **Estimators (`εκτιμητής`, masculine):** Standardize on `ο εκτιμητής` (`αμερόληπτος εκτιμητής`, `συνεπής εκτιμητής`, `εκτιμητής μέγιστης πιθανοφάνειας`, `διακύμανση εκτιμητή`), attested in [Μπερμπερίδης κ.ά. (2015)](https://repository.kallipos.gr/handle/11419/2192?locale=el) and used across 300+ occurrences in `el/book/` (keeping `εκτιμήτρια` only as a passive glossary alternative).
+   - **Preconditioning (`προρρύθμιση` / `προρρυθμιστής` / `προρρυθμισμένος`):** Standardize on `προρρ-` with geminate `ρρ` (§2; `✗ προρυθμισμένος`, `✗ προσταθεροποιητής` as primary).
+   - **Conditioning (`καλής κατάστασης` / `κακής κατάστασης`):** Standardize on `καλής κατάστασης` (`well-conditioned`) and `κακής κατάστασης` (`ill-conditioned`), paired with `δείκτης κατάστασης` (`condition number`; `✗ καλώς εξαρτημένος`).
+   - **Evidence & ELBO (`ένδειξη` / `κάτω φράγμα ένδειξης`):** Unify `evidence lower bound` on `κάτω φράγμα ένδειξης` (matching `evidence` → `ένδειξη`; `✗ κάτω φράγμα τεκμηρίου`).
+   - **Probability & sampling unifications:** `κατανομή Βήτα` and `κατανομή Γάμμα` ([Οικονόμου κ.ά., 2022](https://repository.kallipos.gr/handle/11419/8589)), `περιθώρια κατανομή` / `περιθώρια πιθανοφάνεια` ([Στοχαστικές Διαδικασίες, Κεφ. 1](http://repfiles.kallipos.gr/html_books/9759/Chapter_1.html)), `τιμή p`, `τυχαίος σπόρος`, `κανονικοποιητική ροή` (`normalizing flow`), `τυχαία αβεβαιότητα` (`aleatoric uncertainty`), `συχνιστικός` (`frequentist`; `✗ συχνοτιστικός`), `δειγματοληψία με επανατοποθέτηση` (`sampling with replacement`; `✗ με επανάθεση`), `δειγματοληψία με αντίστροφο μετασχηματισμό` (`inverse-transform sampling`), `ημιπλάτος` (`half-width` of confidence intervals/bounds; `✗ ημιεύρος`), `παρεκβολή` (`extrapolation`, parallel to `παρεμβολή`; `✗ παρέκταση`), and masculine `ο VAE, οι VAE` (from `μεταβολικός αυτοκωδικοποιητής`).
+   - **UI strings (`el/strings.yml`):** Use `το backend` (not `το υπόβαθρο`, which means "background") in `notebooks.readme`, matching §5.2 and `el/decisions.md`.

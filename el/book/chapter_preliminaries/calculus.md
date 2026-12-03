@@ -413,7 +413,7 @@
 - **Γράφος δύο σταδίων ($\mathbf{w} \to \mathbf{r} \to L$):** Το εμπρόσθιο πέρασμα υπολογίζει $\mathbf{r} = \mathbf{X}\mathbf{w} - \mathbf{y}$ και $L = \|\mathbf{r}\|_2^2$.
 
 <!--en:2c7c60c4-->
-- **Οπίσθιο VJP:** Διαδίδει το $\nabla_{\mathbf{r}} L = 2\mathbf{r}$ στο $\nabla_{\mathbf{w}} L = \mathbf{X}^\top (2\mathbf{r})$ σε $O(mn)$ FLOPs:
+- **Οπίσθιο VJP:** Διαδίδει το $\nabla_{\mathbf{r}} L = 2\mathbf{r}$ στο $\nabla_{\mathbf{w}} L = \mathbf{X}^\top (2\mathbf{r})$ σε $O(mn)$ FLOP:
 
 <!--en:67634904-->
 ::: {.slide title="Γιατί όχι απλώς αριθμητικές πεπερασμένες διαφορές;"}
