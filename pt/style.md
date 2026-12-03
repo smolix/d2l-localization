@@ -586,8 +586,8 @@ Not checked (stated from the drafter's knowledge of Brazilian usage):
 
 ## 10. Settings
 
-Existing keys (`tools/l10n/config.py`, `protect.py`); to be set in the `pt`
-entry of `languages.yml`:
+Active keys (`tools/l10n/config.py`, `protect.py`) configured in the `pt`
+entry of `languages.yml` and `pt/strings.yml` (2026-12-02):
 
 - `check: {thousands: space}`: accept `10,000` → `10 000` and `1,000` → `1000`
   (§4). Without it every regrouped number warns.
@@ -683,3 +683,15 @@ The glossary agrees with this guide except for these points:
 | `deep-learning`, `machine-learning` | no entry | aprendizado profundo; aprendizado de máquina | Used on every page; all three translators chose them |
 | `built-in`, `entry` (of a matrix), `edge` (image) | no entry | embutido; elemento; borda | Recurring words with a wrong obvious translation (§8.1) |
 | `soft-actor-critic`, `proximal-policy-optimization`, `deep-q-network` | ator-crítico suave; otimização proximal de política; rede Q profunda | keep as the first-mention gloss; preferred term SAC, PPO, DQN | Acronyms stay English (§3.1; review, decision 6) |
+
+## 13. Academic verification and university terminology rulings (2026-12-02)
+
+Checked on 2026-12-02 against Brazilian university curricula, lecture notes, and textbooks (`glossary/sources/pt-academic-2026-12-02.jsonl`, `glossary/review/pt-BR-master-glossary.md`):
+
+- **Machine learning & deep learning:** [IME-USP SAA0358 — Aprendizado de Máquina e Redes Neurais](https://uspaberta.ime.usp.br/disciplinas/SAA0358) (`aprendizado de máquina`, `aprendizado profundo`, `função de perda`, `sobreajuste`, `regularização`), [DCC-UFMG — Aprendizado Profundo (Renato Assunção)](https://homepages.dcc.ufmg.br/~assuncao/AAP/Sem%2002%20-%20Aula%2002.pdf) (`camada oculta`, `camada densa`, `descida de gradiente estocástica`, `taxa de aprendizado`, `otimizador`, `retropropagação`, `kernel`, `stride`, `pooling`, `preenchimento`, `dropout`, `normalização em lote`), and [UNICAMP FEEC IA368 — Aprendizado Profundo / PLN](https://cpg.fee.unicamp.br/lista/caderno_horario_show.php?id=2026) (`modelos de linguagem`, `pré-treinamento`, `pós-treinamento`, `ajuste fino`, `transformer`, `embeddings`).
+- **Linear algebra, probability & optimization:** [UNICAMP IMECC MA327 — Álgebra Linear](https://www.ime.unicamp.br/~deleo/MA327/ld4.pdf) (`elemento`, `autovalor`, `autovetor`, `posto`, `núcleo`, `base ortonormal`, `matriz em banda`, `matriz positiva definida`, `mínimos quadrados`), [IME-USP — Introdução à Probabilidade (Leonardo T. Rolla)](https://users.ime.usp.br/~leorolla/papers/intro-probab.pdf) (`esperança`, `variância`, `desvio padrão`, `distribuição normal padrão`, `teorema de Bayes`, `teorema central do limite`, `lei dos grandes números`), and [COPPE/UFRJ — Otimização de Processos (Argimiro R. Secchi)](https://www2.peq.coppe.ufrj.br/Pessoal/Professores/Arge/COQ897/Otimiza.pdf) (`função objetivo`, `otimização convexa`, `matriz jacobiana`, `matriz hessiana`, `multiplicador de Lagrange`, `decomposição em valores singulares`, `decomposição de Cholesky`).
+
+Configuration, UI catalog, and glossary rulings applied on 2026-12-02:
+
+1. **Build & checker configuration (`languages.yml` & `pt/strings.yml`):** enabled `check: {thousands: space}` and `typography: {nbsp: true}` in `languages.yml`, created `pt/strings.yml` (`lang: "pt-BR"`, `pdf.lang: "pt-BR"`, `quarto.crossref-ch-prefix: "Capítulo"`, `book.exercises_heading: "Exercícios"`, `book.discussions_link: "Discussões"`, all 100+ UI keys), and seeded `pt/decisions.md` (`43` core lexicon entries including `exploitation → explotação`, `trade-off → compromisso`, `EDO / EDE / EDP`).
+2. **Zero unresolved concepts (`1,216 / 1,216`):** resolved all 25 previously `unresolved` concepts (`entrada`, `saída`, `parâmetro`, `janela`, `patch`, `borda`, `empilhar`, `framework`, `código`, `camada densa`, `vertical`, `notebook`, `imagem`, `localidade`, `elemento`, `mapa de bordas`, `achatar`, `matriz em banda`, `embutido`, `aprendizado profundo`, `aprendizado de máquina`, `array`, `otimizador`, `pós-treinamento`, `distribuição normal padrão`) and verified §12 entries (`convolução com stride`, `EDO`/`EDE`, `SAC`, `PPO`, `DQN`).
