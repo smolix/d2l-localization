@@ -1144,7 +1144,7 @@ $$\nabla^2\log p_\sigma(\tilde{\mathbf{x}}) = -\frac{\mathbf{I}}{\sigma^2} + \fr
 [التوجيه الشرطي]{.kicker}
 
 <!--en:79cc1b91-->
-بحسب قاعدة بايز $\nabla\log p_t(y \mid \mathbf{x}) = \mathbf{s}_y - \mathbf{s}_\varnothing$. و**التوجيه بلا مصنف (CFG)** هو تضخيم هذا الفرق بين الفئتين بمقياس توجيه $\gamma \ge 1$:
+بحسب قاعدة بايز $\nabla\log p_t(y \mid \mathbf{x}) = \mathbf{s}_y - \mathbf{s}_\varnothing$. **والتوجيه بلا مصنف** (CFG) هو تضخيم هذا الفرق بين الفئتين بمقياس توجيه $\gamma \ge 1$:
 
 <!--en:9aea8e3c-->
 - **خرق حد الانحناء ($\gamma > 1$):** حين تكبر $\gamma$ تتجاوز المصفوفة $-\nabla^2\log\tilde{p}_t$ الحد الشامل $1/\sigma_t^2$ الذي تخضع له كل كثافة فعلية بعد إضافة الضوضاء، فيزداد المنوال النهائي حدة ويُزاح إلى الخارج.

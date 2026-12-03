@@ -11,7 +11,7 @@
 ![ستة مرشحات لمجالات الاستقبال واستجاباتها لصورة طبيعية، مقتبسة بتصرف من :citet:`Field.1987`. تعرض اللوحة اليسرى المرشحات، واللوحة الوسطى صورة المدخل، واللوحة اليمنى الاستجابات بعد الترشيح وقد أُخذت عيناتها على فترات تتناسب مع حجم كل مرشح. تستجيب المرشحات المختلفة لأنماط حواف محلية مختلفة.](../img/field-visual.png)
 
 <!--en:b6ce82d4-->
-واستلهامًا من هذه النتائج نظم نموذج Neocognitron الذي وضعه Fukushima :cite:`Fukushima.1980` الكاشفات المحلية في طبقات تراتبية تتكرر عبر المكان، وبيّن LeCun وزملاؤه كيف تُدرَّب معماريات كهذه من طرف إلى طرف بالانتشار العكسي لتتعرف على الرموز البريدية المكتوبة بخط اليد :cite:`LeCun.Boser.Denker.ea.1989,LeCun.Jackel.Bottou.ea.1995`. بل تُظهر الطبقات الأعمق في شبكات الرؤية المدرَّبة أوجه تشابه في التمثيل مع المراحل العليا من المسار البصري لدى الرئيسيات :cite:`Kuzovkin.Vicente.Petton.ea.2018`، وإن كانت البيولوجيا مصدر إلهام معماري لا مخططًا تفصيليًا للحوسبة على السيليكون.
+واستلهامًا من هذه النتائج نظم نموذج Neocognitron الذي وضعه Fukushima الكاشفات المحلية في طبقات تراتبية تتكرر عبر المكان :cite:`Fukushima.1980`، وبيّن LeCun وزملاؤه كيف تُدرَّب معماريات كهذه من طرف إلى طرف بالانتشار العكسي لتتعرف على الرموز البريدية المكتوبة بخط اليد :cite:`LeCun.Boser.Denker.ea.1989,LeCun.Jackel.Bottou.ea.1995`. بل تُظهر الطبقات الأعمق في شبكات الرؤية المدرَّبة أوجه تشابه في التمثيل مع المراحل العليا من المسار البصري لدى الرئيسيات :cite:`Kuzovkin.Vicente.Petton.ea.2018`، وإن كانت البيولوجيا مصدر إلهام معماري لا مخططًا تفصيليًا للحوسبة على السيليكون.
 
 <!--en:65cf35a0-->
 في قلب هذه المعماريات تقع *الطبقة الالتفافية* (convolutional layer)، وهي تزلق نواة التفاف صغيرة مشتركة من الأوزان على كل جوار في الصورة. تعتمد كل وحدة مخرجات على البكسلات القريبة فقط، وإزاحة المدخلات لا تفعل سوى إزاحة المخرجات، فتُبنى المحلية وتساوق الإزاحة (translation equivariance) في الشبكة مباشرةً وينخفض عدد المعلَمات بمراتب مقدار عدة. وقد قادت هذه *الشبكات العصبية الالتفافية* (convolutional neural network, CNN) الاختراق المفصلي على ImageNet :cite:`Deng.Dong.Socher.ea.2009,Krizhevsky.Sutskever.Hinton.2012`، وما زالت ركنًا أساسيًا في الرؤية الحاسوبية إلى جانب محولات الرؤية (:numref:`chap_transformers`).
@@ -74,10 +74,10 @@
 - ورقة [Gradient-Based Learning Applied to Document Recognition (LeCun, Bottou, Bengio & Haffner, 1998, *Proc. IEEE*)](http://yann.lecun.com/exdb/publis/pdf/lecun-98.pdf): ملف PDF مجاني؛ ورقة LeNet-5 التي يستند إليها :numref:`sec_lenet`.
 
 <!--en:d46d3469-->
-- ورقة [Backpropagation Applied to Handwritten Zip Code Recognition (LeCun et al., 1989, *Neural Computation*)](https://doi.org/10.1162/neco.1989.1.4.541): أول شبكة التفافية دُرّبت من طرف إلى طرف بالانتشار العكسي (الوصول مدفوع) (:numref:`sec_lenet`).
+- ورقة [Backpropagation Applied to Handwritten Zip Code Recognition (LeCun et al., 1989, *Neural Computation*)](https://doi.org/10.1162/neco.1989.1.4.541): أول شبكة التفافية دُرّبت من طرف إلى طرف بالانتشار العكسي (الوصول مدفوع، :numref:`sec_lenet`).
 
 <!--en:9410a7b8-->
-- ورقة [Neocognitron (Fukushima, 1980, *Biological Cybernetics*)](https://doi.org/10.1007/BF00344251): سلف مراحل الالتفاف والتجميع المتناوبة، وهو سابق لعهد الانتشار العكسي (الوصول مدفوع) (:numref:`sec_pooling`).
+- ورقة [Neocognitron (Fukushima, 1980, *Biological Cybernetics*)](https://doi.org/10.1007/BF00344251): سلف مراحل الالتفاف والتجميع المتناوبة، وهو سابق لعهد الانتشار العكسي (الوصول مدفوع، :numref:`sec_pooling`).
 
 <!--en:fe39f3f3-->
 - ورقة [Receptive fields, binocular interaction and functional architecture in the cat's visual cortex (Hubel & Wiesel, 1962, *J. Physiology*)](https://pmc.ncbi.nlm.nih.gov/articles/PMC1359523/): مجانية (PMC)؛ الأصل البيولوجي لمجالات الاستقبال المحلية ولكشف الميزات التراتبي (:numref:`sec_why-conv`).

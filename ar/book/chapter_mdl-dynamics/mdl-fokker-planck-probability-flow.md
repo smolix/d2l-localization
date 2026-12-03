@@ -278,7 +278,7 @@
 ### الانتشار بوصفه نقلًا
 
 <!--en:c3ae7de3-->
-ليست المعادلة :eqref:`eq_mdl-dyn-fokker-planck`، أي معادلة Fokker--Planck، معادلة استمرارية بعد: ففيها، إلى جانب مقدار النقل $-\nabla \cdot (\mathbf{f} p)$، لابلاسي. وتحول قاعدة السلسلة اللابلاسي إلى مقدار نقل. إنه حساب من سطر واحد، وهو أبعد حسابات القسم أثرًا. فحيثما كان $p > 0$،
+ليست :eqref:`eq_mdl-dyn-fokker-planck`، أي معادلة Fokker--Planck، معادلة استمرارية بعد: ففيها، إلى جانب مقدار النقل $-\nabla \cdot (\mathbf{f} p)$، لابلاسي. وتحول قاعدة السلسلة اللابلاسي إلى مقدار نقل. إنه حساب من سطر واحد، وهو أبعد حسابات القسم أثرًا. فحيثما كان $p > 0$،
 
 <!--en:24bf620d-->
 وهي مشتق $\log p$ مكتوبًا بالعكس، ومن ثم
@@ -410,7 +410,7 @@
 **برهان.** لنعمل في الساعة المعكوسة $\bar t = T - t$ ولنضع $q_{\bar t} = p_{T-\bar t}$، أي تطور الكثافة مشغلًا بالعكس، بحيث يكون $\partial_{\bar t} q = -\partial_t p = \nabla \cdot (\mathbf{f} q) - \tfrac12 g^2 \Delta q$، مع حساب $\mathbf f$ و $g$ عند الزمن الأمامي $T-\bar t$. والعملية $d\mathbf{Y} = \mathbf{b}'\,d\bar t + \lambda g\, d\mathbf{W}$ في الساعة المعكوسة لها معادلة Fokker--Planck الخاصة بها، وهي $\partial_{\bar t} q = -\nabla \cdot (q\, \mathbf{b}') + \tfrac{\lambda^2}{2} g^2 \Delta q$. ولكي تتفق المعادلتان نحتاج إلى
 
 <!--en:b2df838d-->
-حيث حُول *كلا* اللابلاسيين إلى صورة نقل بواسطة :eqref:`eq_mdl-dyn-diffusion-as-transport`. وتتحقق المعادلة عند $\mathbf{b}' = -\mathbf{f} + \tfrac{1+\lambda^2}{2} g^2 \nabla \log q$. والانجراف $\mathbf b'$ في الساعة المعكوسة انجراف $-\mathbf b'$ في الزمن الأمامي، وهذا يعطي :eqref:`eq_mdl-dyn-reverse-family`. ويبقى الانتقال من تساوي معادلتي التطور وتساوي البداية $q_0 = p_T$ إلى تساوي التوزيعات الهامشية، وهذه هي الخطوة التي تحتاج إلى الوحدانية. ففي حالة $\lambda = 0$ هي حجة المنحنيات المميزة في قضية التوأم الحتمي. وفي حالة $\lambda > 0$ هي الوحدانية المذكورة بعد :eqref:`eq_mdl-dyn-fokker-planck`، وهي لم نبرهنها، وتنطبق لأن $\mathbf b'$ ليبشيتزية عندما تكون $\mathbf f$ و $\mathbf u_t$ كذلك. $\blacksquare$
+حيث حُوِّل *كلا* اللابلاسيين إلى صورة نقل وفق :eqref:`eq_mdl-dyn-diffusion-as-transport`. وتتحقق المعادلة عند $\mathbf{b}' = -\mathbf{f} + \tfrac{1+\lambda^2}{2} g^2 \nabla \log q$. والانجراف $\mathbf b'$ في الساعة المعكوسة انجراف $-\mathbf b'$ في الزمن الأمامي، وهذا يعطي :eqref:`eq_mdl-dyn-reverse-family`. ويبقى الانتقال من تساوي معادلتي التطور وتساوي البداية $q_0 = p_T$ إلى تساوي التوزيعات الهامشية، وهذه هي الخطوة التي تحتاج إلى الوحدانية. ففي حالة $\lambda = 0$ هي حجة المنحنيات المميزة في قضية التوأم الحتمي. وفي حالة $\lambda > 0$ هي الوحدانية المذكورة بعد :eqref:`eq_mdl-dyn-fokker-planck`، وهي لم نبرهنها، وتنطبق لأن $\mathbf b'$ ليبشيتزية عندما تكون $\mathbf f$ و $\mathbf u_t$ كذلك. $\blacksquare$
 
 <!--en:e2b67213-->
 ويفسر البرهان أيضًا العامل اثنين. فالعملية العكسية ذات الضوضاء $\lambda g$ تنعّم كثافتها هي، لذلك يجب أن يبطل انجرافها تنعيمين. يلغي المقدار الأول $\tfrac12 g^2 \nabla \log p_t$ التنعيم الأمامي، وهذا هو تصحيح المعادلة التفاضلية العادية لتدفق الاحتمال كله، فهي لا تحقن أي ضوضاء. ويعوض مقدار إضافي $\tfrac{\lambda^2}2 g^2 \nabla \log p_t$ التنعيم الناتج عن ضوضاء العملية العكسية نفسها. واختيار Anderson، أي $\lambda = 1$، يحوي النصفين كليهما. غير أن التوزيعات الهامشية لا تحدد الانجراف: فأي انجراف آخر له التوزيعات الهامشية نفسها يختلف عن $\mathbf b'$ بحقل $\mathbf w$ يحقق $\nabla\cdot(q\mathbf w)=0$، ويبني التمرين :exref:`ex_mdl-fokker-planck-probability-flow-divergence-free` حقولًا من هذا النوع.
@@ -535,7 +535,7 @@
     1. بيّن أن $\nabla \cdot (p\,\mathbf R\nabla \log p) = 0$ لكل كثافة ملساء موجبة $p$. واستنتج أن المعادلة التفاضلية العادية $\dot{\mathbf{x}} = \mathbf{u}_t(\mathbf{x}) + \beta \mathbf R \nabla \log p_t(\mathbf{x})$، حيث $\mathbf{u}_t$ من :eqref:`eq_mdl-dyn-pf-velocity`، لها لكل $\beta \in \mathbb{R}$ التوزيعات الهامشية نفسها التي للمعادلة التفاضلية العادية لتدفق الاحتمال.
     1. خذ عملية OU ثنائية الأبعاد في حالة الاستقرار، $p_t = \mathcal{N}(\mathbf{0}, \frac{g^2}{2\theta} \mathbf I)$ لكل $t$، و $\mathbf R = \left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. بيّن أن سرعة تدفق الاحتمال تنعدم، وصف خطوط سير المعادلة المعدلة.
     1. ضع الآن الدوران في المعادلة التفاضلية العشوائية نفسها: $d\mathbf{X} = (-\theta \mathbf I + \beta \mathbf R)\mathbf{X}\,dt + g\,d\mathbf{W}$ في $\mathbb{R}^2$. استخدم معادلة التغاير في التمرين :exref:`ex_mdl-fokker-planck-probability-flow-moments-weak-form`b لتبين أن $\frac{g^2}{2\theta} \mathbf I$ تغاير مستقر لكل $\beta$، فيكون للمعادلة الكثافة المستقرة نفسها التي في (b). احسب تيارها المستقر، أي التيار :eqref:`eq_mdl-dyn-probability-current` لهذه المعادلة. لماذا تخفق في بُعدين حجة التمرين :exref:`ex_mdl-fokker-planck-probability-flow-stationary-density`a، التي تجبر التيار المستقر على الانعدام؟
-    1. افترض أن $\mathbf{f} = -\nabla U$، فيكون $\mathbf{u}_t$ حقل تدرج. بيّن أن $\mathbf{u}_t$، من بين كل حقول السرعة $\mathbf{w}$ التي تحل $p_t$ معادلة الاستمرارية الخاصة بها :eqref:`eq_mdl-dyn-continuity`، له أصغر طاقة حركية $\mathbb{E}_{p_t}\|\mathbf{w}\|^2$. وتصغّر صياغة Benamou--Brenier :cite:`Benamou.Brenier.2000` الطاقة نفسها على المسار $p_t$ أيضًا.
+    1. افترض أن $\mathbf{f} = -\nabla U$، فيكون $\mathbf{u}_t$ حقل تدرج. بيّن أن $\mathbf{u}_t$، من بين كل حقول السرعة $\mathbf{w}$ التي تحل $p_t$ معادلة الاستمرارية الخاصة بها :eqref:`eq_mdl-dyn-continuity`، له أصغر طاقة حركية $\mathbb{E}_{p_t}\|\mathbf{w}\|^2$. وتصغّر صياغة Benamou--Brenier الطاقة نفسها على المسار $p_t$ أيضًا :cite:`Benamou.Brenier.2000`.
    :exlabel:`ex_mdl-fokker-planck-probability-flow-divergence-free`
 
 <!--en:00cec83e-->
@@ -923,7 +923,7 @@
 **الإجابات:**
 
 <!--en:75eb8786-->
-1. $s(x) = -\frac{x - 3}{0.01} = -100(x - 3)$، إذن $s(3.2) = -20$، وهي تشير بقوة إلى اليسار (عائدةً نحو المنوال $\mu = 3$).
+1. الدرجة $s(x) = -\frac{x - 3}{0.01} = -100(x - 3)$، إذن $s(3.2) = -20$، وهي تشير بقوة إلى اليسار (عائدةً نحو المنوال $\mu = 3$).
 
 <!--en:d7c5fb5b-->
 2. استخدام $\mathbf{b}_\lambda = \mathbf{f} - \frac{1+\lambda^2}{2}g^2\nabla\log p_t$ مع $\lambda^2 = 3$ يعطي $\mathbf{b}_{\sqrt{3}} = \mathbf{f} - 2g^2\nabla\log p_t$.
