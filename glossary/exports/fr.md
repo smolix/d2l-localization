@@ -9,8 +9,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | linear regression | régression linéaire | verified_external | linear-regression: A model that predicts a continuous target using a linear combination of inputs. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#linear-regression) |
 | regression | régression | verified_external | regression: The task of predicting a numerical outcome. | [stanford-paired-fr-cs-229-supervised-learning](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-supervised-learning.md#L27) |
 | classification | classification | proposed | classification: The task of assigning an input to a category. |  |
-| feature | caractéristique | proposed | feature: An observed input variable used by a model. |  |
-| label | étiquette | proposed | label: The target value associated with an example. |  |
+| feature | caractéristique | verified_external | feature: An observed input variable used by a model. | mines-azencott-ml-2022: Caractéristiques (features) |
+| label | étiquette | verified_external | label: The target value associated with an example. | mines-azencott-ml-2022: Étiquette |
 | training example | exemple d'entraînement | proposed | training-example: An observation used to fit a model. |  |
 | dataset | jeu de données | verified_external | dataset: A collection of examples used for analysis or learning. | [stanford-paired-fr-cs-221-reflex-models](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-221-reflex-models.md#L315) |
 | training set | jeu d'entraînement | verified_external | training-set: The portion of data used to fit model parameters. | review-fr-93372b598c: page |
@@ -27,7 +27,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | empirical risk | risque empirique | proposed | empirical-risk: The average loss measured on a finite dataset. |  |
 | minibatch | mini-lot | verified_external | minibatch: A subset of examples processed together in an update. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#mini-batch) |
 | batch size | taille du lot | verified_external | batch-size: The number of examples processed in a batch. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#batch-size) |
-| epoch | époque | proposed | epoch: A pass through the training dataset. |  |
+| epoch | époque | verified_external | epoch: A pass through the training dataset. | cnam-rcp209-opt: Époques d'entraînement |
 | gradient descent | descente de gradient | verified_external | gradient-descent: An optimization method that moves parameters against the objective gradient. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#gradient-descent) |
 | stochastic gradient descent | descente de gradient stochastique | verified_external | stochastic-gradient-descent: A gradient method using a randomly sampled estimate of the gradient. | review-fr-42e89a2535: page; review-fr-616bc439b2: page |
 | learning rate | taux d'apprentissage | verified_external | learning-rate: The step-size setting used in an optimization update. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#learning-rate) |
@@ -44,15 +44,15 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | tensor | tenseur | proposed | tensor: A multidimensional array generalizing scalars, vectors, and matrices. |  |
 | scalar | scalaire | proposed | scalar: A single numerical quantity. |  |
 | transpose | transposée | verified_external | transpose: An operation that exchanges the row and column axes of a matrix. | [stanford-paired-fr-cs-229-linear-algebra](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-linear-algebra.md#L129) |
-| dot product | produit scalaire | proposed | dot-product: The sum of componentwise products of two vectors. |  |
+| dot product | produit scalaire | verified_external | dot-product: The sum of componentwise products of two vectors. | sorbonne-paris-nord-linalg: Produit scalaire |
 | matrix multiplication | multiplication matricielle | proposed | matrix-multiplication: A product combining rows of one matrix with columns of another. |  |
-| eigenvalue | valeur propre | proposed | eigenvalue: A scaling factor associated with an eigenvector of a linear map. |  |
-| eigenvector | vecteur propre | proposed | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. |  |
-| singular value decomposition | décomposition en valeurs singulières | proposed | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. |  |
+| eigenvalue | valeur propre | verified_external | eigenvalue: A scaling factor associated with an eigenvector of a linear map. | sorbonne-paris-nord-linalg: Valeurs propres et vecteurs propres |
+| eigenvector | vecteur propre | verified_external | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. | sorbonne-paris-nord-linalg: Valeurs propres et vecteurs propres |
+| singular value decomposition | décomposition en valeurs singulières | verified_external | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. | sorbonne-paris-nord-linalg: Décomposition en valeurs singulières (SVD) |
 | norm | norme | verified_external | norm: A function measuring the size of a vector or other mathematical object. | [stanford-paired-fr-cs-229-linear-algebra](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-linear-algebra.md#L201) |
 | Euclidean distance | distance euclidienne | proposed | euclidean-distance: The straight-line distance between points in Euclidean space. |  |
-| linear algebra | algèbre linéaire | proposed | linear-algebra: The mathematics of vectors, matrices, and linear mappings. |  |
-| linear transformation | transformation linéaire | proposed | linear-transformation: A mapping that preserves vector addition and scalar multiplication. |  |
+| linear algebra | algèbre linéaire | verified_external | linear-algebra: The mathematics of vectors, matrices, and linear mappings. | sorbonne-paris-nord-linalg: Rappels d'algèbre linéaire |
+| linear transformation | transformation linéaire | verified_external | linear-transformation: A mapping that preserves vector addition and scalar multiplication. | sorbonne-paris-nord-linalg: Applications linéaires |
 | identity matrix | matrice identité | verified_external | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. | [stanford-paired-fr-cs-229-linear-algebra](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-linear-algebra.md#L45) |
 | determinant | déterminant | verified_external | determinant: A scalar associated with a square matrix that describes signed volume scaling. | [stanford-paired-fr-cs-229-linear-algebra](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-linear-algebra.md#L165) |
 | rank | rang | proposed | rank: The dimension of the span of a matrix's columns or rows. |  |
@@ -61,25 +61,25 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | positive definite | définie positive | proposed | positive-definite: Having a strictly positive quadratic form for every nonzero vector. |  |
 | probability | probabilité | proposed | probability: A numerical measure of the likelihood of an event. |  |
 | random variable | variable aléatoire | verified_external | random-variable: A quantity whose value is determined by a random outcome. | [stanford-paired-fr-cs-229-probability](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-probability.md#L123) |
-| probability distribution | distribution de probabilité | proposed | probability-distribution: A specification of probabilities for possible outcomes. |  |
-| probability density | densité de probabilité | proposed | probability-density: A function whose integral over a region gives its probability. |  |
+| probability distribution | distribution de probabilité | verified_external | probability-distribution: A specification of probabilities for possible outcomes. | sorbonne-lpsm-guyader-stat: Loi de probabilité / distribution |
+| probability density | densité de probabilité | verified_external | probability-density: A function whose integral over a region gives its probability. | sorbonne-lpsm-guyader-stat: Densité de probabilité |
 | conditional probability | probabilité conditionnelle | verified_external | conditional-probability: The probability of an event given another event. | [stanford-paired-fr-cs-229-probability](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-probability.md#L69) |
 | joint distribution | distribution jointe | proposed | joint-distribution: A probability distribution over multiple random variables together. |  |
 | marginal distribution | distribution marginale | proposed | marginal-distribution: A distribution obtained by summing or integrating out other variables. |  |
 | independence | indépendance | verified_external | independence: A property where knowing one event or variable does not change the distribution of another. | [stanford-paired-fr-cs-229-probability](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-probability.md#L105) |
-| expectation | espérance | proposed | expectation: The probability-weighted average of a random quantity. |  |
-| variance | variance | proposed | variance: The expected squared deviation from the mean. |  |
+| expectation | espérance | verified_external | expectation: The probability-weighted average of a random quantity. | sorbonne-lpsm-guyader-stat: Espérance |
+| variance | variance | verified_external | variance: The expected squared deviation from the mean. | sorbonne-lpsm-guyader-stat: Variance |
 | standard deviation | écart-type | verified_external | standard-deviation: The square root of variance. | [stanford-paired-fr-cs-229-probability](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-probability.md#L171) |
-| covariance | covariance | proposed | covariance: A measure of how two random variables vary together. |  |
+| covariance | covariance | verified_external | covariance: A measure of how two random variables vary together. | sorbonne-lpsm-guyader-stat: Covariance |
 | correlation | corrélation | verified_external | correlation: A normalized measure of association between variables. | [stanford-paired-fr-cs-229-probability](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-probability.md#L249) |
 | Gaussian distribution | loi gaussienne | proposed | gaussian-distribution: A continuous distribution characterized by a mean and variance. |  |
-| normal distribution | loi normale | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
-| Bernoulli distribution | loi de Bernoulli | proposed | bernoulli-distribution: A distribution over two outcomes determined by a success probability. |  |
-| Poisson distribution | loi de Poisson | proposed | poisson-distribution: A discrete distribution often used to model event counts. |  |
-| Bayes' theorem | théorème de Bayes | proposed | bayes-theorem: A rule relating conditional probabilities through prior and evidence. |  |
+| normal distribution | loi normale | verified_external | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). | sorbonne-lpsm-guyader-stat: Loi normale (gaussienne) |
+| Bernoulli distribution | loi de Bernoulli | verified_external | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | sorbonne-lpsm-guyader-stat: Loi de Bernoulli |
+| Poisson distribution | loi de Poisson | verified_external | poisson-distribution: A discrete distribution often used to model event counts. | sorbonne-lpsm-guyader-stat: Loi de Poisson |
+| Bayes' theorem | théorème de Bayes | verified_external | bayes-theorem: A rule relating conditional probabilities through prior and evidence. | sorbonne-lpsm-guyader-stat: Théorème de Bayes |
 | prior | distribution a priori | proposed | prior: A probability distribution expressing uncertainty before observing data. |  |
 | posterior | distribution a posteriori | proposed | posterior: A probability distribution updated after observing data. |  |
-| likelihood | vraisemblance | proposed | likelihood: The probability or density of observed data viewed as a function of model parameters. |  |
+| likelihood | vraisemblance | verified_external | likelihood: The probability or density of observed data viewed as a function of model parameters. | sorbonne-lpsm-guyader-stat: Vraisemblance |
 | maximum likelihood | maximum de vraisemblance | verified_external | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. | [stanford-paired-fr-cs-221-variables-models](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-221-variables-models.md#L505) |
 | maximum likelihood estimation | estimation du maximum de vraisemblance | proposed | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. |  |
 | sampling | échantillonnage | proposed | sampling: The process of drawing observations from a distribution or population. |  |
@@ -87,13 +87,13 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | entropy | entropie | verified_external | entropy: A measure of uncertainty in a probability distribution. | [google-ml-metrics-fr](https://developers.google.com/machine-learning/glossary/metrics?hl=fr#entropy) |
 | cross-entropy | entropie croisée | proposed | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. |  |
 | mutual information | information mutuelle | proposed | mutual-information: A measure of statistical dependence between random variables. |  |
-| softmax | softmax | proposed | softmax: A function converting real-valued scores into a probability distribution. |  |
+| softmax | softmax | invariant | softmax: A function converting real-valued scores into a probability distribution. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | logistic regression | régression logistique | verified_external | logistic-regression: A probabilistic linear model commonly used for binary classification. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#logistic-regression) |
 | sigmoid | sigmoïde | verified_external | sigmoid: A bounded nonlinear function often used to map real values to probabilities. | [stanford-paired-fr-cs-230-recurrent-neural-networks](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-230-recurrent-neural-networks.md#L182) |
 | cross-entropy loss | perte d'entropie croisée | proposed | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. |  |
-| accuracy | exactitude | proposed | accuracy: The proportion of predictions that are correct. |  |
-| precision | précision | proposed | precision: The fraction of predicted positives that are true positives. |  |
-| recall | rappel | proposed | recall: The fraction of actual positives that are correctly identified. |  |
+| accuracy | exactitude | verified_external | accuracy: The proportion of predictions that are correct. | mines-azencott-ml-2022: Évaluation : exactitude, précision, rappel |
+| precision | précision | verified_external | precision: The fraction of predicted positives that are true positives. | mines-azencott-ml-2022: Précision et rappel |
+| recall | rappel | verified_external | recall: The fraction of actual positives that are correctly identified. | mines-azencott-ml-2022: Précision et rappel |
 | confusion matrix | matrice de confusion | verified_external | confusion-matrix: A table comparing predicted and actual class counts. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#confusion-matrix) |
 | neural network | réseau de neurones | verified_external | neural-network: A model composed of interconnected parameterized transformations. | [stanford-paired-fr-cs-229-supervised-learning](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-supervised-learning.md#L81) |
 | neuron | neurone | verified_external | neuron: A computational unit that transforms inputs into an output. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#neuron) |
@@ -101,10 +101,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | hidden layer | couche cachée | verified_external | hidden-layer: A network layer between the input and output layers. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#hidden-layer) |
 | activation function | fonction d'activation | verified_external | activation-function: A function applied to a unit's input to produce its activation. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#activation-function) |
 | nonlinearity | non-linéarité | proposed | nonlinearity: A transformation that is not linear in its input. |  |
-| multilayer perceptron | perceptron multicouche | proposed | multilayer-perceptron: A feedforward neural network with multiple layers of learned transformations. |  |
+| multilayer perceptron | perceptron multicouche | verified_external | multilayer-perceptron: A feedforward neural network with multiple layers of learned transformations. | mines-azencott-ml-2022: Perceptron multicouche (MLP) |
 | rectified linear unit | unité linéaire rectifiée | verified_external | rectified-linear-unit: An activation function that outputs the larger of zero and its input. | [stanford-paired-fr-cs-230-convolutional-neural-networks](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-230-convolutional-neural-networks.md#L49) |
-| overfitting | surapprentissage | proposed | overfitting: Fitting training data so closely that performance on unseen data suffers. |  |
-| underfitting | sous-apprentissage | proposed | underfitting: Failing to capture important structure even in the training data. |  |
+| overfitting | surapprentissage | verified_external | overfitting: Fitting training data so closely that performance on unseen data suffers. | mines-azencott-ml-2022: Surapprentissage et régularisation |
+| underfitting | sous-apprentissage | verified_external | underfitting: Failing to capture important structure even in the training data. | mines-azencott-ml-2022: Sous-apprentissage |
 | generalization | généralisation | verified_external | generalization: The ability of a learned model to perform well on unseen examples. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#generalization) |
 | regularization | régularisation | verified_external | regularization: A method that constrains or modifies learning to improve generalization. | [google-ml-fundamentals-fr](https://developers.google.com/machine-learning/glossary/fundamentals?hl=fr#regularization) |
 | weight decay | décroissance des poids | proposed | weight-decay: A regularization method that shrinks model weights during training. |  |
@@ -119,13 +119,13 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | gradient clipping | écrêtage du gradient | proposed | gradient-clipping: Limiting gradient magnitude to stabilize optimization. |  |
 | batch normalization | normalisation par lots | proposed | batch-normalization: A normalization method using statistics of activations in a batch. |  |
 | layer normalization | normalisation de couche | proposed | layer-normalization: A normalization method using activation statistics within an example. |  |
-| convolution | convolution | proposed | convolution: An operation that combines local input values with shared kernel weights. |  |
-| convolutional neural network | réseau de neurones convolutif | proposed | convolutional-neural-network: A neural network using convolutional layers to process structured data. |  |
+| convolution | convolution | verified_external | convolution: An operation that combines local input values with shared kernel weights. | cnam-rcp209-cnn: Opération de convolution |
+| convolutional neural network | réseau de neurones convolutif | verified_external | convolutional-neural-network: A neural network using convolutional layers to process structured data. | cnam-rcp209-cnn: Réseaux de neurones convolutifs (CNN) |
 | kernel | noyau | verified_external | kernel: A set of weights applied locally in a convolution. | review-fr-f6ccaaf99d: page |
 | filter | filtre | proposed | filter: A learned set of local weights used to extract a pattern. |  |
 | channel | canal | proposed | channel: A feature dimension in a structured representation such as an image. |  |
-| stride | pas | proposed | stride: The spacing between successive positions of an operation on an input. |  |
-| padding | remplissage | proposed | padding: Extra values added around an input to control an operation's boundary or output size. |  |
+| stride | pas | verified_external | stride: The spacing between successive positions of an operation on an input. | cnam-rcp209-cnn: Pas de convolution (stride) |
+| padding | remplissage | verified_external | padding: Extra values added around an input to control an operation's boundary or output size. | cnam-rcp209-cnn: Remplissage (padding) |
 | pooling | pooling | verified_external | pooling: An operation that aggregates values over local regions. | review-fr-2134541636: page; review-fr-f6ccaaf99d: page; stanford-paired-fr-cs-230-convolutional-neural-networks: page |
 | max pooling | max-pooling | verified_external | max-pooling: Pooling that selects the maximum value in each region. | review-fr-f6ccaaf99d: page; stanford-paired-fr-cs-230-convolutional-neural-networks: page |
 | average pooling | pooling par moyenne | proposed | average-pooling: Pooling that averages values in each region. |  |
@@ -137,7 +137,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | image augmentation | augmentation d'images | proposed | image-augmentation: A technique that creates varied training images through transformations. |  |
 | transfer learning | apprentissage par transfert | proposed | transfer-learning: Reusing knowledge learned on one task to improve learning on another. |  |
 | fine-tuning | réglage fin | verified_external | fine-tuning: Further training a pretrained model for a particular task or dataset. | review-fr-0e93342f56: page; review-fr-249a08fd5e: page |
-| pretraining | préentraînement | proposed | pretraining: Training a model on an initial task or dataset before adaptation. |  |
+| pretraining | préentraînement | verified_external | pretraining: Training a model on an initial task or dataset before adaptation. | polytechnique-csc51054-dl: Préentraînement |
 | object detection | détection d'objets | proposed | object-detection: The task of locating and classifying objects in an image. |  |
 | bounding box | boîte englobante | proposed | bounding-box: A rectangle specifying the location and extent of an object. |  |
 | intersection over union | intersection sur union | verified_external | intersection-over-union: The ratio of the overlap area to the union area of two regions. | stanford-paired-fr-cs-230-convolutional-neural-networks: page |
@@ -150,7 +150,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | time step | pas de temps | proposed | time-step: A position in a sequential or temporal computation. |  |
 | sequence | séquence | proposed | sequence: An ordered collection of elements. |  |
 | language model | modèle de langage | verified_external | language-model: A model assigning probabilities to sequences of language tokens. | [stanford-paired-fr-cs-230-recurrent-neural-networks](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-230-recurrent-neural-networks.md#L49) |
-| token | jeton | proposed | token: A unit into which text is divided for processing. |  |
+| token | jeton | verified_external | token: A unit into which text is divided for processing. | datafranca-batchnorm: Jeton (token) |
 | tokenization | segmentation en jetons | proposed | tokenization: The process of dividing text into tokens. |  |
 | vocabulary | vocabulaire | proposed | vocabulary: The set of tokens available to a language model. |  |
 | embedding | plongement | verified_external | embedding: A learned numerical representation of a discrete item or other object. | review-fr-61edd7053f: page |
@@ -170,14 +170,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | key | clé | proposed | key: A representation compared with a query to determine attention weights. |  |
 | value | valeur | proposed | value: A representation combined according to attention weights. |  |
 | positional encoding | encodage positionnel | proposed | positional-encoding: Information added to representations to communicate sequence position. |  |
-| transformer | transformeur | proposed | transformer: A neural architecture built around attention and feedforward layers. |  |
+| transformer | transformeur | verified_external | transformer: A neural architecture built around attention and feedforward layers. | polytechnique-csc51054-dl: Architecture transformeur |
 | masked language model | modèle de langage masqué | proposed | masked-language-model: A language model trained to predict hidden tokens from context. |  |
-| BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
+| BERT | BERT | invariant | bert: A bidirectional transformer model pretrained using masked language modeling. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | generative model | modèle génératif | proposed | generative-model: A model that describes or generates samples from a data distribution. |  |
 | discriminative model | modèle discriminatif | proposed | discriminative-model: A model that predicts targets or distinguishes classes given inputs. |  |
 | generator | générateur | proposed | generator: A model component that produces synthetic samples. |  |
 | discriminator | discriminateur | proposed | discriminator: A model component trained to distinguish classes of samples, often real and generated. |  |
-| autoencoder | autoencodeur | proposed | autoencoder: A model trained to reconstruct inputs through an encoded representation. |  |
+| autoencoder | autoencodeur | verified_external | autoencoder: A model trained to reconstruct inputs through an encoded representation. | polytechnique-csc51054-dl: Autoencodeurs |
 | latent variable | variable latente | proposed | latent-variable: An unobserved variable used to explain or generate observed data. |  |
 | latent space | espace latent | proposed | latent-space: A space of unobserved representations used by a model. |  |
 | diffusion model | modèle de diffusion | proposed | diffusion-model: A generative model that learns to reverse a gradual noising process. |  |
@@ -186,7 +186,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | score function | fonction de score | proposed | score-function: The gradient of the log probability density with respect to its input. |  |
 | Markov chain | chaîne de Markov | proposed | markov-chain: A stochastic process whose next state depends on the present state. |  |
 | Markov decision process | processus de décision markovien | verified_external | markov-decision-process: A framework for sequential decisions with states, actions, rewards, and transitions. | review-fr-9aaeb3d961: page; stanford-paired-fr-cs-221-states-models: page |
-| reinforcement learning | apprentissage par renforcement | proposed | reinforcement-learning: Learning behavior through interaction with an environment and reward feedback. |  |
+| reinforcement learning | apprentissage par renforcement | verified_external | reinforcement-learning: Learning behavior through interaction with an environment and reward feedback. | polytechnique-csc51054-dl: Apprentissage par renforcement |
 | agent | agent | proposed | agent: An entity that chooses actions in an environment. |  |
 | environment | environnement | proposed | environment: The external system with which an agent interacts. |  |
 | state | état | proposed | state: A representation of the situation relevant to a sequential decision process. |  |
@@ -198,22 +198,22 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | value function | fonction de valeur | verified_external | value-function: A function estimating expected return from a state or state-action pair. | review-fr-63ceda7db5: page; stanford-paired-fr-cs-221-states-models: page |
 | action-value function | fonction de valeur état-action | proposed | action-value-function: A function estimating expected return from a state and action. |  |
 | value iteration | itération sur les valeurs | verified_external | value-iteration: An iterative method for computing optimal values using Bellman updates. | review-fr-63ceda7db5: page |
-| Q-learning | Q-learning | verified_external | q-learning: An off-policy temporal-difference method for learning action values. | review-fr-8ff4d48954: page; stanford-paired-fr-cs-221-states-models: page |
+| Q-learning | Q-learning | invariant | q-learning: An off-policy temporal-difference method for learning action values. | review-fr-8ff4d48954: page; stanford-paired-fr-cs-221-states-models: page; author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | exploration | exploration | proposed | exploration: Trying actions to acquire information about their outcomes. |  |
 | policy gradient | gradient de politique | proposed | policy-gradient: A method that optimizes a parameterized policy using gradient estimates. |  |
-| convex function | fonction convexe | proposed | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. |  |
-| convex optimization | optimisation convexe | proposed | convex-optimization: Optimization of a convex objective over a convex feasible set. |  |
+| convex function | fonction convexe | verified_external | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. | cnam-rcp209-opt: Fonctions convexes |
+| convex optimization | optimisation convexe | verified_external | convex-optimization: Optimization of a convex objective over a convex feasible set. | cnam-rcp209-opt: Optimisation convexe |
 | convexity | convexité | proposed | convexity: A geometric property governing line segments in sets or functions. |  |
 | local minimum | minimum local | proposed | local-minimum: A point whose objective value is no greater than values at nearby points. |  |
 | global minimum | minimum global | proposed | global-minimum: A point whose objective value is no greater than values at all feasible points. |  |
-| saddle point | point selle | proposed | saddle-point: A stationary point that is not a local extremum in all directions. |  |
+| saddle point | point selle | verified_external | saddle-point: A stationary point that is not a local extremum in all directions. | cnam-rcp209-opt: Points selles en dimension élevée |
 | Hessian | hessienne | verified_external | hessian: The matrix of second partial derivatives of a scalar function. | [stanford-paired-fr-cs-229-linear-algebra](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-linear-algebra.md#L303) |
 | Jacobian | matrice jacobienne | proposed | jacobian: The matrix of first partial derivatives of a vector-valued function. |  |
-| momentum | momentum | proposed | momentum: An optimization technique that accumulates past gradients in an update direction. |  |
+| momentum | momentum | invariant | momentum: An optimization technique that accumulates past gradients in an update direction. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | learning rate schedule | calendrier du taux d'apprentissage | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
-| Adam | Adam | proposed | adam: An optimization algorithm using adaptive estimates of gradient moments. |  |
-| AdaGrad | AdaGrad | proposed | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. |  |
-| RMSProp | RMSProp | proposed | rmsprop: An adaptive gradient method using a moving average of squared gradients. |  |
+| Adam | Adam | invariant | adam: An optimization algorithm using adaptive estimates of gradient moments. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
+| AdaGrad | AdaGrad | invariant | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
+| RMSProp | RMSProp | invariant | rmsprop: An adaptive gradient method using a moving average of squared gradients. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | Lagrange multiplier | multiplicateur de Lagrange | proposed | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. |  |
 | constraint | contrainte | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
 | stationary point | point stationnaire | proposed | stationary-point: A point where the gradient of a differentiable objective is zero. |  |
@@ -228,12 +228,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | collaborative filtering | filtrage collaboratif | proposed | collaborative-filtering: A recommendation approach using patterns of user-item interactions. |  |
 | matrix factorization | factorisation matricielle | proposed | matrix-factorization: A representation of a matrix as a product of lower-dimensional matrices. |  |
 | implicit feedback | rétroaction implicite | proposed | implicit-feedback: Behavioral evidence of preference without an explicit rating. |  |
-| word2vec | word2vec | proposed | word2vec: A family of methods for learning word vectors from context. |  |
+| word2vec | word2vec | invariant | word2vec: A family of methods for learning word vectors from context. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | negative sampling | échantillonnage négatif | verified_external | negative-sampling: A training technique contrasting observed examples with sampled negative examples. | [stanford-paired-fr-cs-230-recurrent-neural-networks](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-230-recurrent-neural-networks.md#L392) |
 | sentiment analysis | analyse des sentiments | proposed | sentiment-analysis: The task of identifying sentiment expressed in text. |  |
 | natural language inference | inférence en langage naturel | proposed | natural-language-inference: The task of determining a logical relationship between text statements. |  |
 | machine translation | traduction automatique | verified_external | machine-translation: The automatic conversion of text from one language to another. | [google-ml-generative-fr](https://developers.google.com/machine-learning/glossary/generative?hl=fr#machine-translation) |
-| BLEU | BLEU | proposed | bleu: A metric comparing generated translations with reference translations using n-gram overlap. |  |
+| BLEU | BLEU | invariant | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | state space | espace d'états | proposed | state-space: The set or representation of possible states of a system. |  |
 | ordinary differential equation | équation différentielle ordinaire | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
 | stochastic differential equation | équation différentielle stochastique | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
@@ -251,11 +251,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | empirical risk minimization | minimisation du risque empirique | proposed | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. |  |
 | statistical learning | apprentissage statistique | proposed | statistical-learning: Learning models from data using statistical principles. |  |
 | Bayesian inference | inférence bayésienne | proposed | bayesian-inference: Inference that updates probability distributions using observations. |  |
-| confidence interval | intervalle de confiance | proposed | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. |  |
-| hypothesis testing | test d'hypothèse | proposed | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. |  |
+| confidence interval | intervalle de confiance | verified_external | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. | sorbonne-lpsm-guyader-stat: Intervalle de confiance |
+| hypothesis testing | test d'hypothèse | verified_external | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. | sorbonne-lpsm-guyader-stat: Tests d'hypothèses |
 | bootstrap | rééchantillonnage bootstrap | proposed | bootstrap: A resampling method that estimates variability by sampling from observed data. |  |
 | central limit theorem | théorème central limite | verified_external | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. | review-fr-d48f898dc7: page |
-| law of large numbers | loi des grands nombres | proposed | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. |  |
+| law of large numbers | loi des grands nombres | verified_external | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. | sorbonne-lpsm-guyader-stat: Loi des grands nombres |
 | variance reduction | réduction de variance | proposed | variance-reduction: Methods that reduce the variability of an estimator. |  |
 | causality | causalité | proposed | causality: The relationship in which changes to one variable bring about changes in another. |  |
 | distribution shift | décalage de distribution | proposed | distribution-shift: A change in the data distribution between settings such as training and deployment. |  |
@@ -272,20 +272,20 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | quantization | quantification | proposed | quantization: Representing numerical values using a reduced set of discrete values. |  |
 | knowledge distillation | distillation de connaissances | proposed | knowledge-distillation: Training a student model using information supplied by a teacher model. |  |
 | probability mass function | fonction de masse de probabilité | proposed | probability-mass-function: A function assigning probabilities to individual discrete outcomes. |  |
-| cumulative distribution function | fonction de répartition | proposed | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. |  |
+| cumulative distribution function | fonction de répartition | verified_external | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. | sorbonne-lpsm-guyader-stat: Fonction de répartition |
 | conditional distribution | distribution conditionnelle | proposed | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. |  |
-| log-likelihood | log-vraisemblance | proposed | log-likelihood: The logarithm of a likelihood function. |  |
+| log-likelihood | log-vraisemblance | verified_external | log-likelihood: The logarithm of a likelihood function. | sorbonne-lpsm-guyader-stat: Log-vraisemblance |
 | negative log-likelihood | log-vraisemblance négative | proposed | negative-log-likelihood: The negative logarithm of the likelihood of observed data. |  |
 | maximum a posteriori | maximum a posteriori | proposed | maximum-a-posteriori: A principle for selecting a parameter value that maximizes its posterior probability or density. |  |
 | conjugate prior | distribution a priori conjuguée | proposed | conjugate-prior: A prior whose posterior belongs to the same distribution family under a specified likelihood. |  |
 | Beta distribution | loi bêta | proposed | beta-distribution: A continuous distribution on the unit interval often used for probabilities. |  |
 | categorical distribution | loi catégorielle | proposed | categorical-distribution: A distribution over a finite set of categories. |  |
-| exponential distribution | loi exponentielle | proposed | exponential-distribution: A continuous distribution often used to model waiting times. |  |
-| uniform distribution | loi uniforme | proposed | uniform-distribution: A distribution assigning equal density or probability across its support. |  |
+| exponential distribution | loi exponentielle | verified_external | exponential-distribution: A continuous distribution often used to model waiting times. | sorbonne-lpsm-guyader-stat: Loi exponentielle |
+| uniform distribution | loi uniforme | verified_external | uniform-distribution: A distribution assigning equal density or probability across its support. | sorbonne-lpsm-guyader-stat: Loi uniforme |
 | random seed | graine aléatoire | proposed | random-seed: An initial value controlling a pseudorandom number generator. |  |
 | independent and identically distributed | indépendantes et identiquement distribuées | proposed | independent-and-identically-distributed: Describing random variables that are independent and share the same distribution. |  |
-| sufficient statistic | statistique suffisante | proposed | sufficient-statistic: A statistic retaining all information in data relevant to a specified parameter. |  |
-| Fisher information | information de Fisher | proposed | fisher-information: A measure of how much an observation reveals about a parameter. |  |
+| sufficient statistic | statistique suffisante | verified_external | sufficient-statistic: A statistic retaining all information in data relevant to a specified parameter. | sorbonne-lpsm-guyader-stat: Statistique exhaustive |
+| Fisher information | information de Fisher | verified_external | fisher-information: A measure of how much an observation reveals about a parameter. | sorbonne-lpsm-guyader-stat: Information de Fisher |
 | point estimate | estimation ponctuelle | proposed | point-estimate: A single value used to estimate an unknown quantity. |  |
 | bias-variance decomposition | décomposition biais-variance | proposed | bias-variance-decomposition: A decomposition of expected prediction error into bias, variance, and potentially irreducible noise. |  |
 | mean | moyenne | proposed | mean: A measure of central tendency given by an average or expectation. |  |
@@ -295,7 +295,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sampling distribution | distribution d'échantillonnage | proposed | sampling-distribution: The probability distribution of a statistic across repeated samples. |  |
 | statistical significance | significativité statistique | proposed | statistical-significance: A characterization of evidence against a statistical null hypothesis under a specified test. |  |
 | p-value | valeur p | proposed | p-value: The probability under a null model of a result at least as extreme as the observed result according to a test statistic. |  |
-| null hypothesis | hypothèse nulle | proposed | null-hypothesis: The reference hypothesis assessed by a statistical test. |  |
+| null hypothesis | hypothèse nulle | verified_external | null-hypothesis: The reference hypothesis assessed by a statistical test. | sorbonne-lpsm-guyader-stat: Hypothèse nulle |
 | credible interval | intervalle de crédibilité | proposed | credible-interval: An interval containing a specified posterior probability of an unknown quantity. |  |
 | posterior predictive | prédictif a posteriori | proposed | posterior-predictive: A prediction obtained by averaging over posterior uncertainty. |  |
 | probabilistic model | modèle probabiliste | proposed | probabilistic-model: A model that represents uncertainty using probability distributions. |  |
@@ -310,7 +310,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | floating point | virgule flottante | proposed | floating-point: A finite-precision numerical representation using a significand and exponent. |  |
 | underflow | soupassement | verified_external | underflow: A numerical condition in which a magnitude is too small to represent accurately. | review-fr-4114c73b2d: page |
 | overflow | dépassement de capacité | proposed | overflow: A numerical condition in which a magnitude exceeds the representable range. |  |
-| condition number | nombre de conditionnement | proposed | condition-number: A measure of how sensitive a mathematical problem is to perturbations. |  |
+| condition number | nombre de conditionnement | verified_external | condition-number: A measure of how sensitive a mathematical problem is to perturbations. | sorbonne-paris-nord-linalg: Conditionnement d'une matrice |
 | convergence rate | taux de convergence | proposed | convergence-rate: The speed at which an iterative procedure approaches a limit or solution. |  |
 | line search | recherche linéaire | proposed | line-search: A method that chooses a step size along a search direction. |  |
 | Newton's method | méthode de Newton | proposed | newton-s-method: An iterative method using derivatives or curvature to find a root or optimum. |  |
@@ -340,7 +340,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | feature extraction | extraction de caractéristiques | proposed | feature-extraction: The process of deriving informative representations from raw inputs. |  |
 | representation learning | apprentissage de représentations | proposed | representation-learning: Learning useful features or representations from data. |  |
 | self-supervised learning | apprentissage autosupervisé | verified_external | self-supervised-learning: Learning from supervisory signals constructed from the data itself. | review-fr-93372b598c: page |
-| supervised learning | apprentissage supervisé | proposed | supervised-learning: Learning a mapping from inputs to observed targets. |  |
+| supervised learning | apprentissage supervisé | verified_external | supervised-learning: Learning a mapping from inputs to observed targets. | mines-azencott-ml-2022: Apprentissage supervisé |
 | unsupervised learning | apprentissage non supervisé | verified_external | unsupervised-learning: Learning structure from data without task labels. | [stanford-paired-fr-cs-221-reflex-models](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-221-reflex-models.md#L329) |
 | in-context learning | apprentissage en contexte | proposed | in-context-learning: Conditioning a model on examples or instructions supplied in its input context. |  |
 | prompt | prompt | verified_external | prompt: An input that guides a model's response or behavior. | review-fr-93372b598c: page; review-fr-c2aa8906d2: page |
@@ -382,8 +382,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | text classification | classification de textes | proposed | text-classification: The task of assigning categories to text. |  |
 | named entity recognition | reconnaissance d'entités nommées | proposed | named-entity-recognition: The task of identifying and categorizing named entities in text. |  |
 | semantic similarity | similarité sémantique | proposed | semantic-similarity: The degree to which expressions have similar meanings. |  |
-| convolutional layer | couche convolutive | proposed | convolutional-layer: A layer that applies learned convolutional filters to its input. |  |
-| feature map | carte de caractéristiques | proposed | feature-map: An array of activations representing features across positions. |  |
+| convolutional layer | couche convolutive | verified_external | convolutional-layer: A layer that applies learned convolutional filters to its input. | cnam-rcp209-cnn: Couche convolutive |
+| feature map | carte de caractéristiques | verified_external | feature-map: An array of activations representing features across positions. | cnam-rcp209-cnn: Carte de caractéristiques |
 | pooling layer | couche de pooling | verified_external | pooling-layer: A layer that aggregates local groups of activations. | review-fr-f6ccaaf99d: page; stanford-paired-fr-cs-230-convolutional-neural-networks: page |
 | strided convolution | convolution à pas supérieur à un | proposed | strided-convolution: A convolution evaluated at positions separated by a stride greater than one. |  |
 | transposed convolution | convolution transposée | proposed | transposed-convolution: An operation related to the transpose of a convolution's linear map, often used for upsampling. |  |
@@ -470,10 +470,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | soft maximum | maximum lissé | proposed | soft-maximum: A smooth approximation to the maximum of a collection of values. |  |
 | proximal gradient | gradient proximal | proposed | proximal-gradient: An optimization method combining a gradient step with a proximal operation. |  |
 | cosine decay | décroissance cosinus | proposed | cosine-decay: A schedule that reduces a quantity according to a cosine-shaped curve. |  |
-| AdamW | AdamW | proposed | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. |  |
+| AdamW | AdamW | invariant | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | natural gradient | gradient naturel | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
-| Shampoo | Shampoo | proposed | shampoo: An optimizer that uses structured second-moment information to precondition updates. |  |
-| Muon | Muon | proposed | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. |  |
+| Shampoo | Shampoo | invariant | shampoo: An optimizer that uses structured second-moment information to precondition updates. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
+| Muon | Muon | invariant | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | heavy-ball momentum | momentum de la boule pesante | proposed | heavy-ball-momentum: An optimization update that combines the current gradient with a fraction of the previous update. |  |
 | trust-region method | méthode des régions de confiance | proposed | trust-region-method: An optimization method that restricts each update to a region where a local approximation is trusted. |  |
 | soft-thresholding | seuillage doux | proposed | soft-thresholding: An operation that shrinks values toward zero and sets sufficiently small values to zero. |  |
@@ -492,8 +492,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | power iteration | méthode de la puissance itérée | verified_external | power-iteration: An iterative algorithm for estimating a dominant eigenvector or singular direction. | review-fr-7bd31b6e19: page |
 | projection | projection | proposed | projection: A mapping that sends a point onto a specified subspace or set. |  |
 | span | espace engendré | proposed | span: The set of all linear combinations of a collection of vectors. |  |
-| linear independence | indépendance linéaire | proposed | linear-independence: The property that no vector in a collection is a linear combination of the others. |  |
-| covariance matrix | matrice de covariance | proposed | covariance-matrix: A matrix containing covariances between pairs of random variables. |  |
+| linear independence | indépendance linéaire | verified_external | linear-independence: The property that no vector in a collection is a linear combination of the others. | sorbonne-paris-nord-linalg: Indépendance linéaire |
+| covariance matrix | matrice de covariance | verified_external | covariance-matrix: A matrix containing covariances between pairs of random variables. | sorbonne-lpsm-guyader-stat: Matrice de covariance |
 | normal equations | équations normales | verified_external | normal-equations: Equations whose solution gives the least-squares fit under suitable conditions. | [stanford-paired-fr-cs-229-supervised-learning](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-supervised-learning.md#L141) |
 | one-hot encoding | encodage one-hot | proposed | one-hot-encoding: A representation of a category as a vector with one active component. |  |
 | concatenation | concaténation | proposed | concatenation: The operation of joining arrays or sequences along an axis. |  |
@@ -551,7 +551,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | exponential moving average | moyenne mobile exponentielle | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
 | inverted dropout | dropout inversé | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
 | He initialization | initialisation de He | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
-| GELU | GELU | proposed | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. |  |
+| GELU | GELU | invariant | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | generalization gap | écart de généralisation | proposed | generalization-gap: The difference between a model's training performance and its performance on unseen data. |  |
 | hypothesis class | classe d'hypothèses | verified_external | hypothesis-class: The set of candidate functions or models considered by a learning method. | [stanford-paired-fr-cs-221-reflex-models](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-221-reflex-models.md#L231) |
 | uniform convergence | convergence uniforme | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
@@ -631,25 +631,25 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | random vector | vecteur aléatoire | proposed | random-vector: A vector whose components are random variables. |  |
 | multivariate Gaussian | gaussienne multivariée | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
 | positive semidefinite | semi-définie positive | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
-| positive definite matrix | matrice définie positive | proposed | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. |  |
-| symmetric matrix | matrice symétrique | proposed | symmetric-matrix: A matrix equal to its transpose. |  |
+| positive definite matrix | matrice définie positive | verified_external | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. | sorbonne-paris-nord-linalg: Matrices définies positives |
+| symmetric matrix | matrice symétrique | verified_external | symmetric-matrix: A matrix equal to its transpose. | sorbonne-paris-nord-linalg: Matrices symétriques |
 | diagonal matrix | matrice diagonale | verified_external | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. | [stanford-paired-fr-cs-229-linear-algebra](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-229-linear-algebra.md#L57) |
-| orthogonal matrix | matrice orthogonale | proposed | orthogonal-matrix: A square matrix whose columns form an orthonormal set. |  |
+| orthogonal matrix | matrice orthogonale | verified_external | orthogonal-matrix: A square matrix whose columns form an orthonormal set. | sorbonne-paris-nord-linalg: Matrices orthogonales |
 | unit vector | vecteur unitaire | proposed | unit-vector: A vector whose norm equals one. |  |
-| vector space | espace vectoriel | proposed | vector-space: A set of vectors closed under addition and scalar multiplication. |  |
-| subspace | sous-espace | proposed | subspace: A subset that is itself a vector space under the inherited operations. |  |
+| vector space | espace vectoriel | verified_external | vector-space: A set of vectors closed under addition and scalar multiplication. | sorbonne-paris-nord-linalg: Espaces vectoriels |
+| subspace | sous-espace | verified_external | subspace: A subset that is itself a vector space under the inherited operations. | sorbonne-paris-nord-linalg: Sous-espaces vectoriels |
 | inner product | produit scalaire | proposed | inner-product: An operation generalizing the dot product and inducing notions of length and angle. |  |
 | outer product | produit dyadique | verified_external | outer-product: A matrix formed by multiplying each component of one vector by each component of another. | review-fr-4ee3fa9d03: page; review-fr-5a6699467a: page |
-| quadratic form | forme quadratique | proposed | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. |  |
+| quadratic form | forme quadratique | verified_external | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. | sorbonne-paris-nord-linalg: Formes quadratiques |
 | quadratic function | fonction quadratique | proposed | quadratic-function: A function containing terms of degree at most two. |  |
 | linear system | système linéaire | proposed | linear-system: A collection of linear equations to be satisfied simultaneously. |  |
-| least squares | moindres carrés | proposed | least-squares: A method for fitting a model by minimizing a sum of squared residuals. |  |
+| least squares | moindres carrés | verified_external | least-squares: A method for fitting a model by minimizing a sum of squared residuals. | sorbonne-paris-nord-linalg: Méthode des moindres carrés |
 | residual | résidu | verified_external | residual: The difference between an observed value and its fitted or predicted value. | [stanford-paired-fr-cs-221-reflex-models](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/fr/cs-221-reflex-models.md#L84) |
 | ill-conditioned | mal conditionné | proposed | ill-conditioned: Describing a problem whose solution is highly sensitive to small perturbations. |  |
 | singular matrix | matrice singulière | proposed | singular-matrix: A square matrix that does not have an inverse. |  |
 | invertible matrix | matrice inversible | proposed | invertible-matrix: A square matrix with an inverse. |  |
 | pseudoinverse | pseudo-inverse | proposed | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. |  |
-| orthonormal basis | base orthonormée | proposed | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. |  |
+| orthonormal basis | base orthonormée | verified_external | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. | sorbonne-paris-nord-linalg: Base orthonormée |
 | basis vector | vecteur de base | proposed | basis-vector: A vector belonging to a basis of a vector space. |  |
 | eigendecomposition | décomposition spectrale | proposed | eigendecomposition: A matrix factorization using its eigenvalues and eigenvectors when the required conditions hold. |  |
 | singular value | valeur singulière | proposed | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. |  |
@@ -698,8 +698,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | population mean | moyenne de population | proposed | population-mean: The expected value of a variable in the population under study. |  |
 | sampling error | erreur d'échantillonnage | proposed | sampling-error: The difference between a sample-based estimate and the corresponding population quantity due to sampling. |  |
 | estimator variance | variance de l'estimateur | proposed | estimator-variance: The variance of an estimator's sampling distribution. |  |
-| unbiased estimator | estimateur sans biais | proposed | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. |  |
-| consistent estimator | estimateur convergent | proposed | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. |  |
+| unbiased estimator | estimateur sans biais | verified_external | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. | sorbonne-lpsm-guyader-stat: Estimateur sans biais |
+| consistent estimator | estimateur convergent | verified_external | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. | sorbonne-lpsm-guyader-stat: Estimateur convergent |
 | maximum likelihood estimator | estimateur du maximum de vraisemblance | proposed | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. |  |
 | test statistic | statistique de test | proposed | test-statistic: A quantity computed from data and used by a statistical test. |  |
 | type I error | erreur de première espèce | proposed | type-i-error: Rejecting a true null hypothesis. |  |
@@ -725,7 +725,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | consistency model | modèle de cohérence | proposed | consistency-model: A model trained to give consistent outputs at points on the same generation trajectory. |  |
 | consistency distillation | distillation de cohérence | proposed | consistency-distillation: Training a consistency model using neighboring trajectory points produced by a teacher model. |  |
 | adaptive layer norm | normalisation adaptative de couche | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
-| adaLN-Zero | adaLN-Zero | proposed | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. |  |
+| adaLN-Zero | adaLN-Zero | invariant | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | modelability | modélisabilité | proposed | modelability: The ease with which a representation can be learned by a generative model. |  |
 | forward posterior | distribution a posteriori du processus direct | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
 | binary classification | classification binaire | proposed | binary-classification: The task of assigning each input to one of two classes. |  |
@@ -906,7 +906,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | autoregressive decoding | décodage autorégressif | proposed | autoregressive-decoding: Generating a sequence one element at a time using previously generated elements as context. |  |
 | text generation | génération de texte | proposed | text-generation: Producing text with a model, optionally conditioned on a prompt or context. |  |
 | sequence generation | génération de séquences | proposed | sequence-generation: Producing an ordered sequence of model outputs. |  |
-| large language model | grand modèle de langage | proposed | large-language-model: A language model with substantial capacity trained on broad text data. |  |
+| large language model | grand modèle de langage | verified_external | large-language-model: A language model with substantial capacity trained on broad text data. | polytechnique-csc51054-dl: Grands modèles de langage (LLM) |
 | long-context | contexte long | proposed | long-context: Describing a model or task involving unusually long input sequences. |  |
 | label smoothing | lissage des étiquettes | proposed | label-smoothing: A training technique replacing hard target probabilities with softened values. |  |
 | expected calibration error | erreur de calibration espérée | proposed | expected-calibration-error: A measure summarizing the discrepancy between predicted confidence and observed accuracy across bins. |  |
@@ -957,8 +957,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reverse transition | transition inverse | proposed | reverse-transition: A transition used to move from a noisier state toward a less noisy state. |  |
 | forward transition | transition directe | proposed | forward-transition: A transition that advances the forward noising process by one step. |  |
 | ancestral sampling | échantillonnage ancestral | proposed | ancestral-sampling: Sampling sequentially from conditional distributions in a probabilistic model. |  |
-| DDPM | DDPM | proposed | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. |  |
-| DDIM | DDIM | proposed | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. |  |
+| DDPM | DDPM | invariant | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
+| DDIM | DDIM | invariant | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | variance schedule | calendrier de variance | proposed | variance-schedule: A sequence specifying the variance of noise across steps. |  |
 | velocity prediction | prédiction de vitesse | proposed | velocity-prediction: Estimating a velocity target describing movement along a generative path. |  |
 | score estimate | estimation du score | proposed | score-estimate: An estimate of the gradient of a log probability density. |  |
@@ -1056,7 +1056,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | posterior predictive mean | moyenne prédictive a posteriori | proposed | posterior-predictive-mean: The expected value of a prediction under the posterior predictive distribution. |  |
 | predictive variance | variance prédictive | proposed | predictive-variance: The variance of a model's predictive distribution. |  |
 | kernel matrix | matrice de noyau | proposed | kernel-matrix: A matrix of kernel evaluations between pairs of inputs. |  |
-| Cholesky decomposition | décomposition de Cholesky | proposed | cholesky-decomposition: A factorization of a positive definite matrix into a triangular matrix and its transpose. |  |
+| Cholesky decomposition | décomposition de Cholesky | verified_external | cholesky-decomposition: A factorization of a positive definite matrix into a triangular matrix and its transpose. | sorbonne-paris-nord-linalg: Décomposition de Cholesky |
 | Cholesky factor | facteur de Cholesky | proposed | cholesky-factor: The triangular factor in a Cholesky decomposition. |  |
 | log marginal likelihood | log-vraisemblance marginale | proposed | log-marginal-likelihood: The logarithm of the marginal likelihood of observed data. |  |
 | hyperparameter optimization | optimisation des hyperparamètres | proposed | hyperparameter-optimization: The process of choosing hyperparameter settings using performance evidence. |  |
@@ -1068,7 +1068,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | multi-fidelity optimization | optimisation multifidélité | proposed | multi-fidelity-optimization: Optimization that uses evaluations at different costs and levels of accuracy. |  |
 | fidelity | fidélité | proposed | fidelity: The degree to which an approximation or evaluation represents a target process or result. |  |
 | successive halving | réduction successive de moitié | proposed | successive-halving: A procedure that repeatedly allocates more resources to a shrinking set of candidates. |  |
-| Hyperband | Hyperband | proposed | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. |  |
+| Hyperband | Hyperband | invariant | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | noisy objective | objectif bruité | proposed | noisy-objective: An objective whose observed evaluations vary because of randomness or measurement noise. |  |
 | hyperparameter configuration | configuration d'hyperparamètres | proposed | hyperparameter-configuration: A particular selection of hyperparameter values. |  |
 | asynchronous scheduling | ordonnancement asynchrone | proposed | asynchronous-scheduling: Allocating work as resources become available without requiring all concurrent jobs to finish together. |  |
@@ -1111,7 +1111,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | channel coding | codage de canal | proposed | channel-coding: Encoding messages to support reliable communication through a channel. |  |
 | contrastive learning | apprentissage contrastif | proposed | contrastive-learning: Learning representations by distinguishing related examples from alternatives. |  |
 | contrastive loss | perte contrastive | proposed | contrastive-loss: A loss encouraging specified examples to be similar or different in representation. |  |
-| InfoNCE | InfoNCE | proposed | infonce: A contrastive objective using one positive example and sampled alternatives. |  |
+| InfoNCE | InfoNCE | invariant | infonce: A contrastive objective using one positive example and sampled alternatives. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | negative pair | paire négative | proposed | negative-pair: A pair of examples treated as dissimilar or unmatched in a contrastive objective. |  |
 | positive pair | paire positive | proposed | positive-pair: A pair of examples treated as related or matched in a contrastive objective. |  |
 | natural parameter | paramètre naturel | proposed | natural-parameter: A parameter multiplying sufficient statistics in an exponential-family representation. |  |
@@ -1143,8 +1143,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | QK circuit | circuit QK | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
 | OV circuit | circuit OV | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
 | feedforward block | bloc à propagation avant | proposed | feedforward-block: A network component applying feedforward transformations within a larger model. |  |
-| RMSNorm | RMSNorm | proposed | rmsnorm: A normalization layer that rescales activations using their root mean square. |  |
-| ALiBi | ALiBi | proposed | alibi: A positional attention method using distance-dependent linear biases. |  |
+| RMSNorm | RMSNorm | invariant | rmsnorm: A normalization layer that rescales activations using their root mean square. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
+| ALiBi | ALiBi | invariant | alibi: A positional attention method using distance-dependent linear biases. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | sparse attention | attention parcimonieuse | proposed | sparse-attention: Attention in which only a subset of query-key pairs is computed or used. |  |
 | linear attention | attention linéaire | proposed | linear-attention: An attention formulation designed to reduce scaling cost by changing the computation's factorization. |  |
 | quadratic complexity | complexité quadratique | proposed | quadratic-complexity: Cost that grows proportionally to the square of a problem-size measure. |  |
@@ -1178,14 +1178,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | batching | traitement par lots | proposed | batching: Grouping multiple examples or requests for joint processing. |  |
 | perceptual compression | compression perceptuelle | proposed | perceptual-compression: Compression that preserves perceptually important information while discarding less visible detail. |  |
 | semantic compression | compression sémantique | proposed | semantic-compression: Compression that retains higher-level content while reducing lower-level detail. |  |
-| Reflow | Reflow | proposed | reflow: A procedure that uses generated trajectories to construct straighter generative paths. |  |
+| Reflow | Reflow | invariant | reflow: A procedure that uses generated trajectories to construct straighter generative paths. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | consistency training | entraînement de cohérence | proposed | consistency-training: Training a model to produce consistent outputs at related points along a trajectory. |  |
 | reference velocity | vitesse de référence | proposed | reference-velocity: A target velocity used to train or compare a learned flow model. |  |
 | stop-gradient | arrêt du gradient | proposed | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. |  |
 | prior term | terme a priori | proposed | prior-term: The term of a diffusion likelihood bound comparing the forward chain endpoint with the prior. |  |
 | denoising term | terme de débruitage | proposed | denoising-term: A term of a diffusion likelihood bound comparing learned reverse steps with forward posteriors. |  |
 | reconstruction term | terme de reconstruction | proposed | reconstruction-term: A term of a diffusion likelihood bound measuring reconstruction of the data from a latent state. |  |
-| Mamba | Mamba | proposed | mamba: A sequence architecture using input-dependent selective state space dynamics. |  |
+| Mamba | Mamba | invariant | mamba: A sequence architecture using input-dependent selective state space dynamics. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3 |
 | critic | critique | proposed | critic-generative: A learned function that scores real and generated samples in an adversarial objective. |  |
 | model | modèle | proposed | model: A mathematical or computational representation used to describe data or make predictions. |  |
 | training | entraînement | proposed | training: The process of fitting a model using data and a learning objective. |  |
@@ -1197,28 +1197,28 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | batch | lot | proposed | batch: A set of examples processed together in one forward/backward pass (the full dataset in batch gradient descent, or a minibatch). |  |
 | advantage | avantage | proposed | advantage: In reinforcement learning, how much better an action is than the policy's average action in a state: A(s, a) = Q(s, a) - V(s). |  |
 | cost | coût | proposed | cost: The resources an operation consumes: time, memory, energy or money (computational cost). |  |
-| input |  | unresolved | input: The data or values fed into a model, layer or operation. |  |
-| output |  | unresolved | output: The values a model, layer or operation produces. |  |
-| parameter |  | unresolved | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. |  |
-| window |  | unresolved | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
-| patch |  | unresolved | patch: A small rectangular region of an input image or feature map. |  |
-| edge |  | unresolved | edge: A boundary in an image where intensity changes sharply. |  |
-| stack |  | unresolved | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
-| framework |  | unresolved | framework: A software library for building and training models, such as PyTorch or JAX. |  |
-| code |  | unresolved | program-code: Program text written in a programming language. |  |
-| dense layer |  | unresolved | dense-layer: A layer in which every output depends on every input through a learned weight. |  |
-| vertical |  | unresolved | vertical: Running from top to bottom, as a vertical edge or axis. |  |
-| notebook |  | unresolved | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
-| image |  | unresolved | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
-| locality |  | unresolved | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
-| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
-| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
-| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
-| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
-| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
-| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
-| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
-| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
-| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
-| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
-| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |
+| input | entrée | verified_external | input: The data or values fed into a model, layer or operation. | cnam-rcp209-cnn: Réseaux convolutifs : entrée et sortie d'une couche |
+| output | sortie | verified_external | output: The values a model, layer or operation produces. | cnam-rcp209-cnn: Réseaux convolutifs : entrée et sortie d'une couche |
+| parameter | paramètre | verified_external | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. | datafranca-batchnorm: Lexique IA : paramètre et hyperparamètre |
+| window | fenêtre | proposed | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
+| patch | patch | verified_d2l | patch: A small rectangular region of an input image or feature map. | author-ruling-fr-2026-12-02: fr/style.md §3.1, §3.3, §8.1 |
+| edge | contour | verified_external | edge: A boundary in an image where intensity changes sharply. | cnam-rcp209-cnn: Filtres de convolution et détection de contours |
+| stack | empiler | proposed | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
+| framework | framework | proposed | framework: A software library for building and training models, such as PyTorch or JAX. |  |
+| code | code | proposed | program-code: Program text written in a programming language. |  |
+| dense layer | couche dense | verified_external | dense-layer: A layer in which every output depends on every input through a learned weight. | cnam-rcp209-cnn: Architecture CNN : couches convolutives et couches entièrement connectées (denses) |
+| vertical | vertical | proposed | vertical: Running from top to bottom, as a vertical edge or axis. |  |
+| notebook | notebook | proposed | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
+| image | image | verified_external | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. | cnam-rcp209-cnn: Convolutions sur des images |
+| locality | localité | proposed | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
+| entry | élément | verified_external | element: A single value at an index of a matrix or tensor. | sorbonne-paris-nord-linalg: Matrices et vecteurs : éléments d'une matrice |
+| edge map | carte de contours | proposed | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
+| flatten | aplatir | proposed | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
+| banded matrix | matrice bande | verified_external | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. | sorbonne-paris-nord-linalg: Matrices particulières : matrices bandes et matrices creuses |
+| built-in | intégré | proposed | built-in: Provided by the language or framework as part of its standard implementation. |  |
+| deep learning | apprentissage profond | verified_external | deep-learning: Machine learning with multiple layers of learned representations. | college-de-france-mallat-dl: Apprentissage profond, descente de gradient et réseaux de neurones |
+| machine learning | apprentissage automatique | verified_external | machine-learning: The study of algorithms that improve at a task through experience. | mines-azencott-ml-2022: Chapitre 1 : Qu'est-ce que l'apprentissage automatique ? |
+| array | tableau | proposed | array: An indexed container of values arranged along one or more axes. |  |
+| optimizer | optimiseur | verified_external | optimizer: An algorithm that updates model parameters to optimize an objective. | cnam-rcp209-opt: Optimiseurs pour l'apprentissage profond (SGD, Momentum, Adam) |
+| post-training | post-entraînement | verified_external | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. | polytechnique-csc51054-dl: Grands modèles de langage : préentraînement, post-entraînement et réglage fin |
+| standard normal distribution | loi normale centrée réduite | verified_external | standard-normal-distribution: The normal distribution with mean zero and variance one. | sorbonne-lpsm-guyader-stat: Loi normale et loi normale centrée réduite N(0, 1) |

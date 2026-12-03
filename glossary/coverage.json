@@ -1188,14 +1188,16 @@
     "fr": {
       "total": 1216,
       "statuses": {
-        "verified_external": 106,
-        "proposed": 1085,
-        "unresolved": 25
+        "verified_external": 183,
+        "proposed": 1010,
+        "invariant": 22,
+        "verified_d2l": 1
       },
       "by_topic": {
         "attention": {
-          "verified_external": 2,
-          "proposed": 54
+          "verified_external": 3,
+          "proposed": 52,
+          "invariant": 1
         },
         "attention mechanisms": {
           "proposed": 1
@@ -1207,28 +1209,30 @@
           "proposed": 22
         },
         "computer vision": {
-          "verified_external": 7,
-          "proposed": 52
+          "verified_external": 9,
+          "proposed": 50
         },
         "convolutional modern": {
-          "proposed": 31,
-          "verified_external": 2
+          "proposed": 29,
+          "verified_external": 4
         },
         "convolutional neural networks": {
-          "verified_external": 4,
-          "proposed": 21,
-          "unresolved": 12
+          "verified_external": 13,
+          "proposed": 23,
+          "verified_d2l": 1
         },
         "deep reinforcement learning": {
-          "proposed": 33
+          "proposed": 32,
+          "verified_external": 1
         },
         "diffusion models": {
-          "verified_external": 4,
-          "proposed": 101
+          "verified_external": 6,
+          "proposed": 95,
+          "invariant": 4
         },
         "gaussian processes": {
-          "verified_external": 2,
-          "proposed": 32
+          "verified_external": 3,
+          "proposed": 31
         },
         "generative adversarial networks": {
           "proposed": 29,
@@ -1236,25 +1240,27 @@
         },
         "hyperparameter optimization": {
           "verified_external": 1,
-          "proposed": 13
+          "proposed": 12,
+          "invariant": 1
         },
         "introduction": {
           "proposed": 1,
-          "unresolved": 2
+          "verified_external": 2
         },
         "language models": {
-          "unresolved": 1
+          "verified_external": 1
         },
         "linear algebra": {
-          "unresolved": 2
+          "verified_external": 2
         },
         "linear classification": {
-          "proposed": 29,
-          "verified_external": 5
+          "proposed": 25,
+          "invariant": 1,
+          "verified_external": 8
         },
         "linear regression": {
-          "verified_external": 9,
-          "proposed": 31
+          "verified_external": 15,
+          "proposed": 25
         },
         "mdl calculus": {
           "proposed": 14
@@ -1263,48 +1269,48 @@
           "proposed": 44
         },
         "mdl information theory": {
-          "proposed": 42,
-          "verified_external": 1
+          "proposed": 39,
+          "verified_external": 3,
+          "invariant": 1
         },
         "mdl linear algebra": {
-          "proposed": 20,
-          "verified_external": 1
+          "verified_external": 3,
+          "proposed": 18
         },
         "mdl optimization": {
-          "verified_external": 2,
-          "proposed": 48
+          "verified_external": 4,
+          "proposed": 46
         },
         "mdl probability statistics": {
-          "verified_external": 6,
-          "proposed": 59
+          "verified_external": 16,
+          "proposed": 49
         },
         "multilayer perceptrons": {
-          "proposed": 24,
-          "verified_external": 3
+          "proposed": 22,
+          "verified_external": 5
         },
         "natural language processing applications": {
           "proposed": 11
         },
         "natural language processing pretraining": {
-          "proposed": 24,
-          "verified_external": 3
+          "verified_external": 5,
+          "proposed": 20,
+          "invariant": 2
         },
         "notation": {
           "proposed": 1
         },
         "optimization": {
-          "proposed": 102,
-          "verified_external": 15,
-          "unresolved": 1
+          "proposed": 84,
+          "verified_external": 27,
+          "invariant": 7
         },
         "preliminaries": {
           "proposed": 27,
-          "verified_external": 9,
-          "unresolved": 6
+          "verified_external": 15
         },
         "probability": {
-          "proposed": 1,
-          "unresolved": 1
+          "verified_external": 2
         },
         "probability and statistics": {
           "proposed": 1
@@ -1313,24 +1319,27 @@
           "proposed": 1
         },
         "recommender systems": {
-          "proposed": 43,
-          "verified_external": 3
+          "proposed": 42,
+          "verified_external": 4
         },
         "recurrent modern": {
           "verified_external": 9,
-          "proposed": 36
+          "proposed": 34,
+          "invariant": 2
         },
         "recurrent neural networks": {
           "verified_external": 4,
           "proposed": 27
         },
         "reinforcement learning": {
-          "verified_external": 8,
-          "proposed": 56
+          "verified_external": 10,
+          "proposed": 53,
+          "invariant": 1
         },
         "transformers": {
-          "verified_external": 5,
-          "proposed": 51
+          "verified_external": 7,
+          "proposed": 47,
+          "invariant": 2
         }
       }
     },
@@ -2627,6 +2636,12 @@
     "fr/mamba: English retained; inspect loanword/name rationale",
     "fr/activation: English retained; inspect loanword/name rationale",
     "fr/score: English retained; inspect loanword/name rationale",
+    "fr/patch: English retained; inspect loanword/name rationale",
+    "fr/framework: English retained; inspect loanword/name rationale",
+    "fr/program-code: English retained; inspect loanword/name rationale",
+    "fr/vertical: English retained; inspect loanword/name rationale",
+    "fr/jupyter-notebook: English retained; inspect loanword/name rationale",
+    "fr/image: English retained; inspect loanword/name rationale",
     "hi/bert: English retained; inspect loanword/name rationale",
     "hi/adam: English retained; inspect loanword/name rationale",
     "hi/adagrad: English retained; inspect loanword/name rationale",
