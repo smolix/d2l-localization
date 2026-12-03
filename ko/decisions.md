@@ -52,6 +52,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - bootstrapping (TD reinforcement learning) → 부트스트래핑 — Ch. 14.3 TD target update from an estimate
 - boundary condition, reflect (mirror) padding, & replicate padding → 경계 조건, 반사 패딩(대칭 패딩) 및 복제 패딩 — zero-padding border darkening vs. constant-preserving border extensions
 - Bradley–Terry model → Bradley–Terry 모델 — Pairwise preference likelihood $\sigma(r(x, y_w) - r(x, y_l))$ (§15.3, §15.8).
+- brenier map, squared energy distance, & schrödinger bridge → Brenier 사상, 제곱 에너지 거리 및 슈뢰딩거 다리 — 볼록 퍼텐셜 그레이디언트 최적 수송 사상, 두 표본 거리 척도 및 엔트로피 정칙화 경로 법칙 수송 (38.7, 38.8)
 - buffer donation & block prefetching (fsdp) → 버퍼 기부와 블록 프리페칭 — 13.7.3 aliasing old/new sharded parameter & Adam buffers in place (donate_argnums) and overlapping block l+1 all-gather with block l compute
 - caching allocator (three GPU memory views) → 캐싱 할당자 — live tensor bytes nested inside the framework's reserved slab pool and CUDA driver allocation (nvidia-smi)
 - calibrated pairing divergence & lifting to product space → 보정된 페어링 발산 / 곱측도로의 리프팅 — d_Rp(p,q) = JS(p⊗q, q⊗p) = 2 JS(p,q) - I(a_1; a_2)
@@ -84,6 +85,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - conservative Q-learning → 보수적 Q-러닝 (CQL) — Penalizing log-sum-exp action values while pulling up logged actions in offline RL (§15.7, §15.9).
 - consistency model → 일관성 모델 — 동일 ODE 궤적 위의 모든 점을 $t = 0$ 종착점으로 매핑하도록 학습하는 소수 스텝 생성 모델 (Ch. 17)
 - consistency model, meanflow, & flow-map distillation → 일관성 모델, MeanFlow 및 플로 맵 증류 — 17.8.2 Flow Maps; abbr: CM, MeanFlow, DMD
+- continuity equation, probability current, & anderson reverse-time sde → 연속 방정식, 확률류 및 Anderson 역시간 확률미분방정식 — $\partial_t p + \nabla\cdot(p\mathbf{u})=0$, 라플라시안의 스코어 수송 변환 및 $\lambda$-역방향 샘플러 가족 (38.5)
 - continuous batching & chunked prefill → 연속 배칭과 청크 프리필 — 30.2 Continuous Batching and Chunked Prefill; 39.7 Model Serving
 - contrast detector (MLP hidden weights) → 대비 패턴 / 대비 검출기 — adjacent excitatory/inhibitory regions in W^{(1)} replacing whole-garment templates
 - convex conjugate (fenchel conjugate) & biconjugate → 볼록 켤레(펜셸 켤레)와 이중 켤레 — $f^\star(\mathbf{y})=\sup_{\mathbf{x}}(\langle\mathbf{y},\mathbf{x}\rangle-f(\mathbf{x}))$ 및 펜셸–모로 정리에 의한 닫힌 볼록 포락선 $f^{\star\star}$ (35.7)
@@ -125,6 +127,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - Direct Preference Optimization → 직접 선호 최적화 (DPO) — Offline preference optimization substituting the closed-form KL-tilted reward into the Bradley–Terry loss (§15.8).
 - directional derivative, level set, & tangent plane → 방향 도함수, 등위집합 및 접평면 — $D_{\mathbf{u}}\ell = \mathbf{u}\cdot\nabla\ell$, 등위집합에 수직인 그레이디언트 및 일차 근사 평면 (34.2)
 - discrete masked diffusion → 이산 마스크 확산 — 17.9 Discrete Diffusion
+- discretize-then-optimize, optimize-then-discretize, & hutchinson trace estimator → 이산화 후 최적화, 최적화 후 이산화 및 Hutchinson 대각합 추정량 — 솔버 스텝 역전파 대 연속 수반 방정식 및 무작위 VJP 기반 연속 정규화 흐름 발산 추정 (38.3)
 - discriminator (GAN) → 판별자 — paired with 생성자 (generator)
 - distribution matching distillation (DMD) → 분포 매칭 증류(DMD) — 교사·학생 스코어 차이를 통해 잡음 섞인 생성 분포의 역방향 KL 발산을 줄이는 1-스텝 증류 (Ch. 17)
 - distribution shift, compounding error, & on-policy distillation → 분포 이동, 누적 오차 및 활성 정책 증류 — 14.5 O(eps T^2) BC shortfall vs. O(u eps T) DAgger bound and teacher-relabeled student prefixes
@@ -202,11 +205,13 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - grouped-query attention & multi-query attention → 그룹 쿼리 어텐션과 멀티 쿼리 어텐션 — 11.3.3.1; abbr: GQA, MQA
 - hamiltonian monte carlo & langevin dynamics → 해밀토니안 몬테카를로와 랑주뱅 동역학 — 36.8 Bayesian Computation; abbr: MCMC, HMC, ULA, MALA
 - hessian matrix & jacobian matrix → 헤세 행렬과 야코비 행렬 — KMS standard; 헤시안 / 자코비안 accepted
+- heun's method, adams–bashforth, stiffness, & a-stability → Heun 기법, 애덤스–배시포스 기법, 강성 및 A-안정성 — 예측자–보정자 2차 솔버, 다단계 양해법 및 좌반평면 전체를 포함하는 음해법 안정성 영역 (38.2)
 - hidden layer vs. hidden state → 은닉층 vs. 은닉 상태 — never confuse MLP layer with RNN temporal state
 - hoeffding, bernstein, & mcdiarmid concentration inequalities → 집중 부등식 (Hoeffding, Bernstein, McDiarmid 부등식) — 36.9
 - homoscedastic → 등분산 — constant conditional noise variance sigma^2 across inputs
 - Huber loss & pinball loss → 후버 손실과 핀볼 손실 — robust quadratic-linear splice and quantile regression loss
 - hyperparameter → 하이퍼파라미터 — 초매개변수 accepted
+- hyvärinen identity, vincent's theorem, & likelihood weighting → Hyvärinen 항등식, Vincent 정리 및 가능도 가중치 — 부분적분 암묵적 스코어 매칭, 조건부 스코어 회귀 등치성 및 역시간 KL 상한 가중치 $g(t)^2$ (38.6)
 - im2col & patch matrix → im2col과 패치 행렬 — unfolding sliding windows into rows so 2D cross-correlation executes as one dense GEMM
 - implicit bias (minimum-norm interpolator & maximum-margin separator) → 암묵적 편향 (최소 노름 보간기와 최대 마진 분리기) — unregularized GD geometry under squared vs. logistic loss
 - implicit differentiation & deep equilibrium layer → 음함수 미분과 심층 평형 층 — 음함수 정리로 솔버 궤적 전개 없이 단일 수반 선형 풀이로 고정점 $\mathbf{g}(\mathbf{x}^\star,\boldsymbol{\theta})=\mathbf{0}$ 미분 (34.5)
@@ -338,6 +343,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - performative prediction & feedback loop → 수행적 예측과 피드백 루프 — deployment predictions reshaping future data distributions
 - permutation equivariance vs. permutation invariance → 순열 등변성 대 순열 불변성 — 10.4 content-only multi-head attention equivariant to input permutations and invariant to key-value permutations
 - perplexity → 혼란도 — gloss (perplexity, 퍼플렉시티) on first use; never 당혹감
+- picard–lindelöf theorem, matrix exponential, & zero-order hold → 피카르–린델뢰프 정리, 행렬 지수 함수 및 영차 유지 — 초깃값 문제 해의 유일성, 선형 자율계 흐름 사상 $e^{t\mathbf{A}}$ 및 구간 상수 입력 적분 (38.1)
 - pixel-shuffling control experiment → 픽셀 셔플링 통제 실험 — applying one fixed random permutation across all 784 pixels to isolate 2D spatial inductive bias
 - pointwise convolution & inverted bottleneck → 점별 합성곱과 역병목 — 1x1 cross-channel mixer and MobileNetV2/ConvNeXt thin-to-wide-to-thin residual block without final ReLU; abbr: MBConv
 - polar decomposition / polar factor → 극분해 / 극인자 — 행렬을 직교(또는 반직교) 극인자 $\mathbf{U}\mathbf{V}^\top$와 대칭 양의 준정부호 신축 행렬의 곱으로 분해(Muon의 뉴턴–슐츠 반복 목표)
@@ -371,6 +377,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - pseudorandom number generator & seed → 의사 난수 생성기와 시드 — deterministic state machine seeded by integer or PRNGKey; abbr: PRNG
 - pseudospectrum / resolvent → 유사 스펙트럼 / 리졸벤트 — 섭동된 고윳값 집합 $\Lambda_\varepsilon(\mathbf{A})$와 $(z\mathbf{I}-\mathbf{A})^{-1}$ 노름 기반 비정규성 진단 도구
 - qk circuit and ov circuit → QK 회로와 OV 회로 — 10.7.1.1 QK and OV Circuits; abbr: QK, OV
+- quadratic variation, itô isometry, milstein's scheme, & strong vs. weak order → 이차 변분, 이토 등거리성, 밀스타인 기법 및 강차수 대 약차수 — $(dW)^2=dt$ 규칙, 이토 적분 분산 보존, 승산 잡음 보정항 및 경로별 대 분포적 수렴 차수 (38.4)
 - quasi-newton methods & trust-region methods → 준뉴턴법과 신뢰 영역 기법 — 35.2 Curvature Methods; abbr: BFGS, L-BFGS
 - rademacher complexity & vc dimension → Rademacher 복잡도와 VC 차원 — 36.10.2; abbr: VC
 - random Fourier features → 무작위 푸리에 특성 — fixed buffer projection cos(XW + b) approximating shift-invariant kernels (Rahimi & Recht, 2007)

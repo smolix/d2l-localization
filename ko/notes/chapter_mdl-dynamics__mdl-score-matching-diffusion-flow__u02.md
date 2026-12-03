@@ -1,0 +1,11 @@
+# Notes on chapter_mdl-dynamics/mdl-score-matching-diffusion-flow.md#u02 (gemini gemini-4-neon (default), 2026-12-03 23:40 UTC)
+
+057214b1: Korean SOV word order reorders inline tokens.
+fb9bc8e8: Korean SOV word order reorders inline tokens.
+ecb486c2: Korean SOV word order reorders inline tokens.
+eeefe5b4: Korean SOV word order reorders inline tokens.
+f91203c6: Korean SOV word order reorders inline tokens.
+60f90a36: Korean SOV word order reorders inline tokens.
+8f6c5281: Korean SOV word order reorders inline tokens.
+7248639d: Korean SOV word order reorders inline tokens.
+d6533f4c: Korean SOV word order reorders inline tokens.
