@@ -14,6 +14,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - Adversarial Diffusion Distillation (ADD) & Distribution Matching Distillation (DMD / DMD2) → 적대적 확산 증류(ADD) / 분포 매칭 증류(DMD / DMD2) — 1스텝 확산 증류에서 고잡음 교사의 조건부 평균 붕괴를 막는 판별자·스코어 결합 기법
 - affine recurrence, minimal gru (mingru), doubling schedule, & work-efficient tree scan → 아핀 점화식, 최소 GRU(minGRU), 배가 스케줄 및 일 효율적 트리 스캔 — 12.3 h_t = a_t odot h_{t-1} + b_t, state-free GRU gates (Feng et al., 2024), Hillis–Steele O(T log T) scan vs. Blelloch O(T) scan; abbr: minGRU
 - aleatoric uncertainty & epistemic uncertainty → 우연적 불확실성과 인식적 불확실성 — irreducible data noise vs. 1/sqrt(n)-reducible parameter ignorance
+- algebraic / geometric multiplicity → 대수적 중복도 / 기하적 중복도 — 특성다항식 근의 중복도 $a(\lambda)$와 고유공간 차원 $g(\lambda)$; $g(\lambda) < a(\lambda)$이면 결함 행렬(defective matrix)
 - aliasing & blur-pool → 에일리어싱과 블러 풀링 — high-frequency stride-2 subsampling distortion and pre-subsampling box/low-pass smoothing (Zhang, 2019)
 - ancestral sampling → 조상 샘플링 — 역방향 마르코프 연쇄를 따라 매 스텝 새로운 잡음을 주입하는 샘플링; 개별 스텝은 조상 스텝 (Ch. 17)
 - annealed Langevin dynamics → 어닐링된 랑주뱅 동역학 — 거친 잡음 사다리에서 미세 수준으로 내려가는 랑주뱅 샘플링 (Ch. 17)
@@ -27,6 +28,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - attention sink → 어텐션 싱크 — Ch. 11 KV-cache initial-token sink; never 어텐션 풀링
 - attention with linear biases → 선형 편향 어텐션 — 10.4 Positional Information; abbr: ALiBi
 - backpropagation / backward pass → 역전파 — paired with 순전파 (forward propagation / forward pass)
+- backward stability → 후방 안정성 — 계산된 해가 기계 정밀도 수준의 미세 섭동 문제의 정확한 해가 되는 수치 안정성 성질
 - banded matrix & locally connected layer → 띠행렬과 지역 연결 층 — unrolled sparse convolution matrix W vs. untied local-window layer before weight sharing
 - base model / foundation model → 기반 모델 / 파운데이션 모델 — pretrained backbone before task adaptation
 - batch normalization → 배치 정규화 — distinct from regularization 정칙화
@@ -122,6 +124,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - dynamic range, subnormal numbers, master weights, & dynamic loss scaling → 동적 범위, 비정규수, 마스터 가중치 및 동적 손실 스케일링 — exponent vs. mantissa trade-off, fp32 master copy preventing update swamping, and S-scaled fp16 backward pass
 - eager execution & compiled execution (graph tracing) → 즉시 실행과 컴파일 실행 (그래프 추적) — statement-by-statement Python execution vs. traced symbolic computation graph
 - early stopping → 조기 종료 — halting training when validation loss stops improving
+- Eckart–Young–Mirsky theorem → 에카르트–영–미르스키 정리 — 절단된 SVD $\mathbf{A}_k$가 스펙트럼 노름과 프로베니우스 노름 모두에서 최적의 랭크-$k$ 근사임을 보장하는 정리
 - eckart–young–mirsky theorem & pseudospectrum → Eckart–Young–Mirsky 정리와 유사 스펙트럼 — 33.4–33.5
 - edge (computer vision) → 에지 — 에지 검출, 에지 맵; distinct from graph 간선 and image border 테두리/경계
 - effective horizon & potential-based reward shaping → 유효 시간 지평과 퍼텐셜 기반 보상 형성 — 14.1–14.2 1/(1 - gamma) lookahead scale and policy-invariant gamma Phi(s') - Phi(s) shaping
@@ -164,11 +167,13 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - Gaussian process (GP) → 가우스 과정 — ko/style.md §5 Tier-1 mathematical eponym (가우시안 프로세스 accepted)
 - generalized advantage estimation → 일반화 어드밴티지 추정 — 15.1 Actor-Critic Methods; abbr: GAE
 - generative adversarial network (GAN) → 생성적 적대 신경망(GAN) — 생성자(generator) G와 판별자(discriminator) 또는 크리틱(critic) D의 2인 미니맥스 게임
+- Gershgorin disc → 게르시고린 원판 — 대각 원소를 중심으로 비대각 절댓값 합을 반지름으로 하여 고윳값을 가두는 복소평면 원판
 - global pooling & global average pooling → 전역 풀링과 전역 평균 풀링 — collapsing H x W feature maps to a single channel vector for interior shift invariance; abbr: GAP
 - goodput (training / serving systems) → 유효 처리량 — gloss (goodput) on first use; 굿풋 accepted
 - gradient (multivariate derivative vector/tensor) → 그레이디언트 — distinct from 1D slope 기울기; keep 경사 in 경사 하강법 and 정책 경사
 - gradient accumulation & 2i*/n accumulator traffic → 그레이디언트 누적과 2I*/n 누적 트래픽 — 13.4.4 splitting B_global = m B_micro sequentially at extra 12N DRAM bytes per accumulating micro-batch
 - gradient-noise scale → 그레이디언트 잡음 스케일 — 9.8.1 The Gradient-Noise Scale
+- Gram–Schmidt process → 그람–슈미트 과정 — 순차적 사영 제거로 정규직교 기저와 QR 분해를 구성하는 절차(CGS 대 수정된 그람–슈미트 MGS)
 - graph capture, symbolic placeholder, shape guard, & graph break → 그래프 캡처, 기호 플레이스홀더, 형상 가드 및 그래프 단절 — 13.3.1 ahead-of-time symbolic tracing (TorchDynamo / jax.jit), SymInt shape guards, and Python fallback vs. select/cond primitives
 - group normalization, instance normalization, & normalizer-free networks → 그룹 정규화, 인스턴스 정규화 및 정규화 없는 신경망(NFNets) — single-example channel-group/per-channel standardization and direct weight standardization with adaptive gradient clipping
 - group relative policy optimization → 그룹 상대 정책 최적화 — 15.8.3.3 Group Relative Policy Optimization; abbr: GRPO
@@ -198,6 +203,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - itô sde, itô's lemma, ornstein–uhlenbeck process, & euler–maruyama → 이토 확률미분방정식, 이토 보조정리, Ornstein–Uhlenbeck 과정 및 오일러–마루야마 기법 — 38.4; abbr: SDE, OU
 - jacobian–vector product & vector–jacobian product → 야코비–벡터 곱과 벡터–야코비 곱 — 34.5 Automatic Differentiation; abbr: JVP, VJP
 - joint probability & joint distribution → 결합 확률과 결합 분포 — never 교차 확률 (ko.d2l.ai §2.6 bug) or 관절 확률 (AWS-MT bug)
+- Jordan normal form → 조르당 표준형 — 초대각선에 $1$을 둔 조르당 블록들의 직합과 닮은 행렬 표준형
 - k-fold cross-validation & leave-one-out → $K$-겹 교차 검증과 하나 빼기 교차 검증 — rotating held-out folds for sample-efficient model selection
 - karush–kuhn–tucker conditions & slater's condition → KKT 조건과 Slater 조건 — 35.6.2.2; abbr: KKT
 - kernel (convolution) → 합성곱 커널 — 커널 크기
@@ -233,6 +239,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - logit → 로짓 — unnormalized pre-softmax score
 - low-rank adaptation → 저랭크 적응 — Ch. 24 Fine-Tuning; abbr: LoRA, QLoRA
 - lower confidence bound → 신뢰 하한 (LCB) — Subtracting an uncertainty radius $\kappa/\sqrt{n(s,a)}$ for pessimistic offline value estimation (§15.7).
+- Marchenko–Pastur bulk → 마르첸코–파스투르 벌크 — 종횡비 $c = d/n$인 순수 잡음 표본 공분산 고윳값이 집중되는 구간 $[(1-\sqrt{c})^2, (1+\sqrt{c})^2]$
 - margin payoff, conditional Bayes risk & Bayes-risk gap → 마진 보수 / 조건부 베이즈 위험 / 베이즈 위험 격차 — 대칭 분류 손실이 f-발산을 유도하는 정준 분해 체계
 - marginalization & marginal distribution → 주변화와 주변 분포 — summing out variables from a joint distribution
 - markov decision process → 마르코프 결정 과정 — 14.1 Markov Decision Processes; abbr: MDP, POMDP
@@ -255,12 +262,14 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - mode dropping / mode collapse → 모드 누락 / 모드 붕괴 — 다봉 데이터 분포의 일부 모드만 덮거나 소수 프로토타입으로 수축하는 현상
 - model flops utilization & hardware flops utilization → 모델 FLOPs 활용률과 하드웨어 FLOPs 활용률 — 13.8.4 & 13.9.1 achieved 6N FLOP/s divided by peak P (fair across remat) vs. hardware-executed FLOP/s including recomputation; abbr: MFU, HFU
 - module tree & registry → 모듈 트리와 레지스트리 — hierarchical module container table traversed recursively by optimizers, checkpoints, and device moves
+- Moore–Penrose pseudoinverse → 무어–펜로즈 유사역행렬 — 양의 특잇값만 역수를 취한 $\mathbf{A}^+ = \mathbf{V}\boldsymbol{\Sigma}^+\mathbf{U}^\top$로 최소 노름 최소제곱 해를 제공
 - multi-armed bandit, regret, optimistic initialization, & count-based bonus → 다중 슬롯머신, 후회, 낙관적 초기화 및 빈도 기반 보너스 — 14.4 exploration–exploitation benchmark, cumulative shortfall, and sqrt(log t / N_t(a)) optimism
 - multi-head latent attention → 멀티헤드 잠재 어텐션 — 11.3.3.2 Low-Rank Key–Value Projections; abbr: MLA
 - multilayer perceptron & exclusive-OR → 다층 퍼셉트론과 배타적 논리합 — stacked affine + nonlinear hidden layers overcoming linear monotonicity/XOR limits; abbr: MLP, XOR
 - multiply-adds (MACs) & activation memory → 곱셈-덧셈(MACs)과 활성화 메모리 — h_o w_o c_o c_i k_h k_w arithmetic cost vs. h_o w_o c_o forward cache dominated by early high-res layers
 - muon → Muon — 9.6 Muon optimizer; keep Latin script
 - nadaraya–watson kernel regression, bandwidth, & effective number of keys → Nadaraya–Watson 커널 회귀, 대역폭 및 유효 키 개수 — 10.1.3 Kernel Regression and Attention Pooling; n_eff = 1 / sum alpha_i^2
+- nearest-mean classifier → 최근접 평균 분류기 — 두 클래스 평균을 수직이등분하는 단일 초평면 선형 분류기
 - negative sampling → 네거티브 샘플링 — never 음수 샘플링 (AWS-MT bug)
 - network in network & inception block → 네트워크 인 네트워크(NiN)와 Inception 블록 — per-pixel 1x1 MLP mixing and multi-branch parallel spatial scales with 1x1 bottlenecks
 - newton–schulz iteration → Newton–Schulz 반복 — 9.6.2 Orthogonalization by Newton–Schulz
@@ -281,6 +290,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - online softmax, log-normalizer, arithmetic intensity, & sram tiling → 온라인 소프트맥스, 로그 정규화 항, 산술 강도 및 SRAM 타일링 — 10.5 Attention at Scale running (m, ell, u) recursion avoiding n x n HBM materialization
 - optimal transport & p-wasserstein distance → 최적 수송과 $p$-Wasserstein 거리 — 37.4 Test Functions and Transport; abbr: OT
 - order (tensor axes) vs. dimensionality (vector length) → 차수 vs. 차원 — ndim is tensor 차수; len(x) is vector 차원; matrix rank is 랭크
+- orthogonal projection → 정사영 — 직선이나 부분 공간에서 잔차가 직교하는 유일한 최근접 사영(사선 사영은 사선 사영 행렬)
 - orthogonal projection & column space → 정사영과 열공간 — projection of y onto col(X)
 - overfitting & underfitting → 과적합과 과소적합 — 오버피팅 / 언더피팅 accepted
 - overhead-bound (Roofline) → 오버헤드 병목 — kernel launch / Python dispatch bottleneck
@@ -297,11 +307,13 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - perplexity → 혼란도 — gloss (perplexity, 퍼플렉시티) on first use; never 당혹감
 - pixel-shuffling control experiment → 픽셀 셔플링 통제 실험 — applying one fixed random permutation across all 784 pixels to isolate 2D spatial inductive bias
 - pointwise convolution & inverted bottleneck → 점별 합성곱과 역병목 — 1x1 cross-channel mixer and MobileNetV2/ConvNeXt thin-to-wide-to-thin residual block without final ReLU; abbr: MBConv
+- polar decomposition / polar factor → 극분해 / 극인자 — 행렬을 직교(또는 반직교) 극인자 $\mathbf{U}\mathbf{V}^\top$와 대칭 양의 준정부호 신축 행렬의 곱으로 분해(Muon의 뉴턴–슐츠 반복 목표)
 - policy score function, log-derivative trick, & discounted state-occupancy distribution → 정책 스코어 함수, 로그 도함수 트릭 및 할인 상태 점유 분포 — 14.7 nabla_theta log pi_theta(a|s), nabla P = P nabla log P kernel cancellation, and d_gamma^pi(s)
 - Polyak averaging → Polyak 평균 — Exponential moving-average update $w^- \leftarrow \nu w + (1 - \nu) w^-$ of target critic weights (§15.5).
 - pooling → 풀링 — 풀링 층, 최대 풀링, 평균 풀링, 전역 평균 풀링, 어텐션 풀링
+- positive definite / positive semidefinite → 양의 정부호 / 양의 준정부호 — 대칭 이차 형식의 부호 조건($\mathbf{A} \succ 0$ 대 $\mathbf{A} \succeq 0$; 부호가 섞이면 부정부호)
 - post-training → 사후 학습 — 포스트 트레이닝 / 사후 훈련 accepted; 학습 후 양자화 for PTQ
-- power iteration → 거듭제곱 반복 — repeated multiplication A^k x aligning with dominant eigenvector
+- power iteration → 거듭제곱 반복 — 행렬-벡터 곱과 정규화를 반복해 지배적 고유쌍을 추출하는 대규모 수치 기법
 - pre-activation & activation → 사전 활성화값과 활성화값 — Z = XW + b before phi vs. H = phi(Z) after phi (never 활성홧값)
 - pre-norm and post-norm → 사전 정규화와 사후 정규화 — 11.1.2.1 Pre-Norm vs. Post-Norm; abbr: Pre-Norm, Post-Norm
 - pre-norm, post-norm, & sandwich-ln / peri-ln → 사전 정규화, 사후 정규화 및 서브층 입출력 정규화(Peri-LN) — 11.1.2 & 11.8.1 normalization placement around residual sublayers; abbr: Pre-LN, Post-LN, Peri-LN
@@ -321,13 +333,17 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - projection (neural network Q/K/V/output layer) → 투영 — 선형 투영, 출력 투영
 - pseudoinverse → 유사역행렬 — 무어–펜로즈 유사역행렬 (Moore–Penrose pseudoinverse)
 - pseudorandom number generator & seed → 의사 난수 생성기와 시드 — deterministic state machine seeded by integer or PRNGKey; abbr: PRNG
+- pseudospectrum / resolvent → 유사 스펙트럼 / 리졸벤트 — 섭동된 고윳값 집합 $\Lambda_\varepsilon(\mathbf{A})$와 $(z\mathbf{I}-\mathbf{A})^{-1}$ 노름 기반 비정규성 진단 도구
 - qk circuit and ov circuit → QK 회로와 OV 회로 — 10.7.1.1 QK and OV Circuits; abbr: QK, OV
 - quasi-newton methods & trust-region methods → 준뉴턴법과 신뢰 영역 기법 — 35.2 Curvature Methods; abbr: BFGS, L-BFGS
 - rademacher complexity & vc dimension → Rademacher 복잡도와 VC 차원 — 36.10.2; abbr: VC
 - random Fourier features → 무작위 푸리에 특성 — fixed buffer projection cos(XW + b) approximating shift-invariant kernels (Rahimi & Recht, 2007)
 - random shooting → 무작위 슈팅 — Sampling candidate action sequences in a learned world model and executing the best first action in receding-horizon MPC (§15.6).
 - random-label memorization & interpolation threshold → 무작위 레이블 암기와 보간 임계점 — fitting corrupted labels to zero training error and the ill-conditioned cliff at h = n
+- randomized SVD / range finder → 무작위화 SVD / 치역 탐색기 — 얇은 무작위 가우시안 곱과 정규직교화를 통해 대규모 행렬의 상위 특이 부분 공간을 포착하는 스케칭 기법
 - rank (matrix) → 랭크 — 저랭크 근사, 저랭크 적응; gloss 계수(rank) at Ch. 33 definition so it never collides with polynomial 계수 (coefficient)
+- rank–nullity theorem → 랭크–영공간 차원 정리 — $\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$ 차원 보존 정리
+- Rayleigh quotient → 레일리 몫 — 단위 제곱 길이당 이차 형식 $R(\mathbf{x}) = \mathbf{x}^\top\mathbf{A}\mathbf{x}/\|\mathbf{x}\|^2$
 - recall (classification metric) → 재현율 — 민감도 (sensitivity) accepted at definition
 - receptive field & effective receptive field → 수용 영역과 유효 수용 영역 — theoretical (2L+1) input support vs. Gaussian center-weighted gradient sensitivity (Luo et al., 2016)
 - rectified flow & reflow → 정류 흐름과 리플로 — 17.8.1.2 Reflow & §38.7.2; gloss (Rectified Flow)
@@ -358,6 +374,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - safetensors & zero-copy memory mapping → safetensors와 제로카피 메모리 매핑 — code-free 8-byte header-length + JSON + raw-bytes weight format preventing pickle RCE; abbr: mmap
 - scale invariance & running statistics (BatchNorm) → 스케일 불변성과 이동 통계량 — radial weight-norm invariance BN(a w^T h) = BN(w^T h) and inference-mode exponential moving averages
 - scaled dot-product attention vs. additive attention & softmax saturation → 스케일링된 내적 어텐션 대 가산 어텐션 및 소프트맥스 포화 — 10.2.1 Scaling by 1/sqrt(d) to preserve unit score variance vs. MLP scoring
+- Schur complement → 슈어 여인자 — 블록 행렬 가우스 소거에서 남는 대각 보완 블록으로 우드버리 항등식과 셔먼–모리슨 공식을 도출
 - score function → 스코어 함수 — 로그 밀도의 그레이디언트 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$; 단독으로는 스코어 (Ch. 17)
 - score function (diffusion density gradient) → 스코어 함수 — nabla_x log p(x); 디노이징 스코어 매칭
 - selective copying, adjoint scan, & spike ratio → 선택적 복사, 수반 스캔 및 스파이크 비율 — 12.5 random-lag content selection benchmark, O(BTHN)-memory reverse-time VJP scan, and symbol-to-filler state contribution ratio
@@ -381,6 +398,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - spectral normalization → 스펙트럼 정규화 — 16.7 Adversarial Losses Beyond GANs
 - spectral radius, delayed recall, keep-gate initialization, & chrono initialization → 스펙트럼 반지름, 지연 회상, 유지 게이트 초기화 및 크로노 초기화 — 12.1.1 & 12.1.4 rho(W_hh), synthetic T-step retention probe, and +5 / log u forget-gate bias paired with b_i = -b_f
 - spectral steepest descent → 스펙트럼 노름 최대 경사 하강 — 9.6.1.2 Matrices and the Spectral Norm
+- spectral theorem → 스펙트럼 정리 — 실대칭 행렬이 실수 고윳값과 정규직교 고유기저를 가짐을 보장하는 정리
 - speculative decoding → 추측 디코딩 — 11.8.3 parallel target-model verification of draft tokens via exact rejection sampling
 - spmd, gradient bucketing, & host-staged nccl sm contention → 단일 프로그램 다중 데이터(SPMD), 그레이디언트 버킷팅 및 호스트 경유 NCCL SM 경합 — 13.6 multi-process (torchrun + DDP) vs. compiler-partitioned (GSPMD/Shardy) execution, reverse-order 25-30 MiB buckets, and P2P-less SHM copy kernels competing for SMs
 - squashed Gaussian policy → 압축 가우스 정책 — Reparameterized Gaussian $u = \mu_\theta(s) + \sigma_\theta(s) z$ mapped to $(-c, c)$ via $a = c \tanh u$ with log-det-Jacobian correction (§15.5).
@@ -419,6 +437,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - top-1 error & top-5 error → 상위 1개 오류율과 상위 5개 오류율 — ImageNet single-guess vs. top-five classification error rates
 - trace (matrix) → 대각합 — 트레이스 accepted
 - trajectory stitching → 이어붙이기 (궤적 이어붙이기) — Composing sub-trajectories from distinct logged episodes via per-transition Bellman backups (§15.7).
+- transient growth → 과도 성장 — 스펙트럼 반경이 $1$ 미만인 비정규 또는 결함 행렬 거듭제곱이 점근 감쇠 전에 일시적으로 크게 증폭되는 현상
 - translation invariance → 평행이동 불변성 — never 번역 불변성 (AWS-MT bug)
 - truncated normal & gain-scaled initialization → 절단 정규 분포와 이득 스케일링 초기화 — redrawing tail samples beyond +-2 sigma and scaling std by g / sqrt(n_in)
 - truncation trick & centroid prototype baseline → 절단 트릭 / 중심 프로토타입 기준선 — 잠재 분포를 [-τ, τ]로 절단해 클래스 내 재현율을 내주고 정밀도·정렬도를 높이는 트레이드오프
