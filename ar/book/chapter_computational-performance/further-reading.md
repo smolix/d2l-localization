@@ -127,7 +127,7 @@
 <!--en:8defd137-->
 ### واجهات التوازي وما بعد الجهاز الواحد
 
-<!--en:31051db4-->
+<!--en:186506b2 was=31051db4 from=en-2026.11.27-->
 يتيح إطار PyTorch كل استراتيجية من استراتيجيات التوازي عبر واجهة API قابلة للتركيب (`DistributedDataParallel` و `fully_shard` و `torch.distributed.tensor.parallel` و `torch.distributed.pipelining`) على شبكة أجهزة، في حين يعبّر JAX عنها جميعًا تصريحيًا بتوضيع المصفوفات على شبكة مسماة تُصرَّف بالمصرِّف GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021`. أما توازي الموترات والتوازي الأنبوبي وتوازي الخبراء على عقد متعددة :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021` (:numref:`chap_lm_parallelism`)، والتدريب بصيغة fp8 :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024` (:numref:`sec_lm_low_precision`)، والتجميع المستمر في دفعات (continuous batching) وطريقة PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` (:numref:`chap_lm_serving`)، وتكميم الأوزان (:numref:`chap_lm_compression`)، فنتناولها في جزء النماذج اللغوية.
 
 <!--en:191246a0-->

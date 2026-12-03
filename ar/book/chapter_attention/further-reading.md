@@ -70,7 +70,7 @@
 <!--en:7bbb09f7-->
 ### التعميم على الأطوال واستغلال السياق الطويل
 
-<!--en:0b71a641-->
+<!--en:ad37b40d was=0b71a641 from=en-2026.11.27-->
 يحلل :citet:`Chi.Fan.Rudnicky.ea.2023` مجال الاستقبال الفعال لترميز ALiBi، ويؤيد تحليله ما وجدناه في :numref:`subsec_pos-experiment` من أن بقاء الحيرة منبسطة عند الاستكمال خارج المدى يعكس اقتصارًا على نافذة محلية لا استرجاعًا بعيد المدى. وفي النماذج السببية الخالية من الترميزات الموضعية (NoPE, :cite:`Haviv.Ram.Press.ea.2022`) يبين :citet:`Wang.Ji.Wu.ea.2024` أن إنتروبيا الانتباه تزداد مع طول التسلسل وأن تحجيم درجة الحرارة لكل رأس يعاكس هذه الزيادة، وهي آلية تُستخدم عند الاستدلال في طبقات NoPE الشاملة من Llama 4 :cite:`Meta.2025`. وأخيرًا، انخفاض الحيرة الإجمالية على المستندات الطويلة لا يضمن استرجاعًا فعالًا عبر النافذة كلها: يبين :citet:`Liu.Lin.Hewitt.ea.2024` ظاهرة *“الضياع في الوسط”* (lost in the middle)، وفيها تنخفض الدقة انخفاضًا كبيرًا حين تظهر الحقائق ذات الصلة في وسط سياق طويل لا قرب بدايته أو نهايته (انظر :numref:`sec_lm_long_context`).
 
 <!--en:a4651e26-->
@@ -88,13 +88,13 @@
 <!--en:b8f5bee0-->
 طبّق النموذج Mistral 7B :cite:`Jiang.Sablayrolles.Mensch.ea.2023` النوافذ المنزلقة في كل طبقة (ثم أُسقطت لاحقًا في :cite:`Mistral.AI.2023`)، أما المعماريات التالية فتناوب بين النوافذ المحلية وطبقات شاملة دورية: بنسبة 1:1 في Gemma 2 :cite:`Gemma.Team.2024`، وبنسبة 5:1 في Gemma 3 ($w = 1{,}024$, :cite:`Gemma.Team.2025`)، وبنسبة 1:1 مع $w = 128$ في النموذج `gpt-oss` :cite:`OpenAI.2025`، وبطبقات محلية مقسمة إلى قطع تقترن بطبقات NoPE شاملة في Llama 4 :cite:`Meta.2025`.
 
-<!--en:c64b425b-->
+<!--en:baf89503 was=c64b425b from=en-2026.11.27-->
 وإلى جانب النوافذ الموضعية الثابتة ظهر *الانتباه المتناثر القائم على المحتوى* (content-based sparse attention) الملائم للعتاد، للتدريب وفك التشفير في السياق الطويل (:numref:`sec_lm_sparse_attention`)، ومنه *Native Sparse Attention* (NSA, :cite:`Yuan.Gao.Dai.ea.2025`) و *Mixture of Block Attention* (MoBA, :cite:`Lu.Jiang.Liu.ea.2025`) و *DeepSeek Sparse Attention* :cite:`Liu.Mei.Lin.ea.2025`.
 
 <!--en:97c18b6a-->
 ### طرائق FlashAttention-2 و FlashAttention-3 و FlexAttention
 
-<!--en:dac281b1-->
+<!--en:ab2274d2 was=dac281b1 from=en-2026.11.27-->
 بعد طريقة FlashAttention جاءت طريقة *FlashAttention-2*  :cite:`Dao.Fu.Ermon.ea.2022`:cite:`Dao.2024` التي توزع الحساب بالتوازي على بُعد تسلسل الاستعلامات وتؤجل التطبيع إلى نهاية حلقة المفاتيح. وعلى وحدات GPU من جيل Hopper تجعل طريقة *FlashAttention-3* :cite:`Shah.Bikshandi.Zhang.ea.2024` عمليات ضرب المصفوفات غير المتزامنة على أنوية الموترات تتداخل مع حساب الدوال الأسية في softmax ضمن مجموعات خيوط (warps) متخصصة، وتدعم الصيغة FP8 عبر دورانات متعامدة مسبقة غير متماسكة. وتصرّف طريقة *FlexAttention* :cite:`Dong.Feng.Guessous.ea.2025` دوال مغلقة اعتباطية لتعديل الدرجات وأقنعة كتلية إلى نوى Triton مدمجة، أما نوى فك التشفير المتوازية بذاكرة KV المؤقتة (:numref:`sec_lm_decode_kernels`) فتقسم محور المفاتيح وتدمج الحالات الجزئية $(m_B, s_B, \mathbf{o}_B)$ بخوارزمية softmax الآنية.
 
 <!--en:9352878e-->
@@ -109,7 +109,7 @@
 <!--en:8e9f08c5-->
 ### ترقيع التفعيلات والتراكب والتفسير
 
-<!--en:38cb8d5a-->
+<!--en:cc29e811 was=38cb8d5a from=en-2026.11.27-->
 لتجاوز الاستئصال الصفري أو الاستئصال بالمتوسط (:numref:`subsec_head-ablation`) يضع *ترقيع التفعيلات* (activation patching) تفعيلات مأخوذة من تشغيل سليم في تشغيل تالف لعزل المسارات السببية :cite:`Meng.Bau.Andonian.ea.2022,Wang.Variengien.Conmy.ea.2023`، ويُؤتمت ذلك بطريقة ACDC :cite:`Conmy.MavorParker.Lynch.ea.2023` أو *بترقيع العزو* (attribution patching) من المرتبة الأولى :cite:`Nanda.2023,Kramar.Lieberum.Shah.ea.2024,Zhang.Nanda.2024,Heimersheim.Nanda.2024`. وحين يفوق عدد الميزات عدد أبعاد تيار البواقي (*التراكب*، superposition، :cite:`Elhage.Hume.Olsson.ea.2022`) تفك *المشفرات التلقائية المتناثرة* (sparse autoencoders) وبيانيات العزو تشابك الاتجاهات متعددة الدلالات فتحولها إلى ميزات أحادية الدلالة :cite:`Bricken.Templeton.Batson.ea.2023,Cunningham.Ewart.Riggs.ea.2024,Ameisen.Lindsey.Pearce.ea.2025` (:numref:`sec_lm_interpretability`). وتحسم هذه الأدوات التدخلية كذلك الجدل الكلاسيكي بين :citet:`Jain.Wallace.2019` و :citet:`Wiegreffe.Pinter.2019` حول ما إذا كانت أوزان الانتباه تفسيرات أمينة.
 
 <!--en:04fc81e2-->
