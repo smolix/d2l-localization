@@ -222,7 +222,7 @@ Maximum-Likelihood ist das Trainingskriterium für die meisten Modelle in diesem
 <!--en:32b740e5-->
 In der Praxis entscheidet oft die Berechenbarkeit über die Richtung. Die Vorwärts-KL benötigt Stichproben aus $P$ und die Dichte des Modells. Sie zu minimieren entspricht dem Maximum-Likelihood-Prinzip. Wie :numref:`subsec_mdl-nll-crossentropy` zeigt, ist die mittlere negative Log-Likelihood gleich der Kreuzentropie der empirischen Verteilung bezüglich des Modells. Diese unterscheidet sich von der Vorwärts-KL nur um eine von $\boldsymbol{\theta}$ unabhängige Konstante. Die Rückwärts-KL benötigt Samples des Modells und die Dichte der Zielverteilung. Sie funktioniert auch dann, wenn wir die Zieldichte nur bis auf eine Normierungskonstante kennen. Das ist bei der Variationsinferenz (:numref:`sec_mdl-latent-em-elbo`) der Fall. Ihre Zielverteilung $P$ ist eine A-posteriori-Verteilung, deren Normierungskonstante sich nicht praktikabel berechnen lässt. Daher minimiert sie $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}}\|P)$ über berechenbare Näherungen $Q_{\boldsymbol{\theta}}$.
 
-<!--en:ef060cc4-->
+<!--en:386d2ddd was=ef060cc4 from=en-2026.11.27-->
 Kennen wir auf beiden Seiten Stichproben und Dichten, können wir die Richtung bei der Modellierung frei wählen. Bei der Destillation eines Schülernetzes aus einem Lehrernetz (:numref:`sec_lm_distillation`) hängt das Ergebnis von der Reihenfolge ab. Steht der Lehrer zuerst, deckt der Schüler alle möglichen Antworten des Lehrers ab. Steht der Schüler zuerst, konzentriert er sich auf die wahrscheinlichsten Ausgaben des Lehrers. Ähnlich setzt der KL-Strafterm in :numref:`sec_regularized` die erlernte Strategie an die erste Stelle. Das hält sie von Aktionen ab, die die Referenzstrategie nie wählt.
 
 <!--en:96ffbb83-->

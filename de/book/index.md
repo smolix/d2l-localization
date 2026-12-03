@@ -28,7 +28,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">Grundlagen</a></h3>
 
-<!--en:59b0282a-->
+<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
       <p class="range">Kapitel 1&ndash;8 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:be1684eb-->
@@ -43,7 +43,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">Fortgeschrittene Themen</a></h3>
 
-<!--en:6a65b2ac-->
+<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
       <p class="range">Kapitel 9&ndash;17 &middot; PyTorch, JAX</p>
 
 <!--en:4c83f596-->
@@ -58,7 +58,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">Sprachmodelle</a> <span class="status">In Vorbereitung</span></h3>
 
-<!--en:b3762f0f-->
+<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
       <p class="range">Kapitel 18&ndash;31 &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
@@ -73,7 +73,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">Mathematik für Deep Learning</a></h3>
 
-<!--en:ff87c6d8-->
+<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
       <p class="range">Kapitel 33&ndash;38 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:8bfbb669-->
@@ -85,7 +85,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">Online lesen</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">PDF herunterladen</a></p>
 
-<!--en:1f760e42-->
+<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
   <p class="d2l-also">Zwei weitere Teile werden noch überarbeitet. Der Teil <a href="chapter_image-models/index.html">Bildmodelle</a> (Kapitel 32) stammt aus dem Kapitel zur Computer Vision der ersten Auflage. Er soll vollständig neu geschrieben und erweitert werden. Das <a href="chapter_attic/index.html">Archiv</a> (Kapitel 40&ndash;44: Gauß-Prozesse, Hyperparameteroptimierung und Empfehlungssysteme) enthält Kapitel der ersten Auflage, die für die zweite noch nicht überarbeitet sind.</p>
 
 <!--en:0a2e274a-->

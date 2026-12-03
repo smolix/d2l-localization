@@ -127,7 +127,7 @@ Bevor Bibliotheken für kollektive Operationen zum Standard wurden, fasste man b
 <!--en:8defd137-->
 ### Schnittstellen für Parallelität und die Verteilung auf mehrere Rechner
 
-<!--en:31051db4-->
+<!--en:186506b2 was=31051db4 from=en-2026.11.27-->
 In PyTorch steht für jede Parallelisierungsstrategie auf einem Gerätegitter eine Schnittstelle bereit, die sich mit den anderen kombinieren lässt (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`). In JAX beschreibt man alle Strategien deklarativ durch die Platzierung von Arrays auf einem Gitter mit benannten Achsen. GSPMD oder Shardy übernimmt die Kompilierung :cite:`Xu.Lee.Chen.ea.2021`. Der Buchteil über Sprachmodelle behandelt Tensor-, Pipeline- und Expertenparallelität über mehrere Rechner hinweg :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021` (:numref:`chap_lm_parallelism`) sowie das Training mit fp8 :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024` (:numref:`sec_lm_low_precision`). Dort behandeln wir auch kontinuierliches Batching und PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` (:numref:`chap_lm_serving`) sowie die Quantisierung der Gewichte (:numref:`chap_lm_compression`).
 
 <!--en:191246a0-->

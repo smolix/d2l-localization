@@ -172,7 +172,7 @@ Welche Ausgabe wünschen wir uns bei einer komplexen Szene? Interessiert uns nur
 <!--en:ab022012-->
 #### Suche, Ranking und Empfehlung
 
-<!--en:4bdb3de1-->
+<!--en:d6f582f0 was=4bdb3de1 from=en-2026.11.27-->
 Bei der Suche und beim Retrieval bewerten wir Kandidaten anhand einer Abfrage und geben die relevantesten zuerst zurück. So ordnen wir Webseiten nach Relevanz oder suchen in einer Dokumentensammlung Belegstellen, auf die ein Sprachmodell seine Antworten stützen kann (:numref:`chap_lm_encoders`). *Empfehlungssysteme* (recommender systems) ergänzen die *Personalisierung*. Sie wählen aus Millionen von Filmen, Liedern oder Produkten passend zum individuellen Geschmack aus. Dafür nutzen sie sowohl explizites Feedback (Sternebewertungen) als auch implizite Signale (Klicks, Wiedergabedauer, übersprungene Titel).
 
 <!--en:addcbf98-->
@@ -241,7 +241,7 @@ Muss ein System *Aktionen* wählen, deren Folgen den künftigen Zustand der Welt
 <!--en:0ead0ea0-->
 ![Interaktion mit einer Umgebung beim Reinforcement Learning.](../img/rl-environment.svg)
 
-<!--en:a6f0d5a1-->
+<!--en:a32a08ed was=a6f0d5a1 from=en-2026.11.27-->
 Deep Reinforcement Learning erregte erstmals öffentliche Aufmerksamkeit, als Systeme allein anhand von Pixeln Atari-Spiele meisterten :cite:`mnih2015human` und den menschlichen Weltmeister im Go besiegten :cite:`Silver.Huang.Maddison.ea.2016`. Heute spielt es auch im Post-Training von Sprachmodellen eine zentrale Rolle. Mögliche Antworten bewerten entweder gelernte Modelle menschlicher Präferenzen :cite:`Christiano.Leike.Brown.ea.2017,ouyang2022training` oder automatische Prüfer, die Softwaretests ausführen oder mathematische Beweise prüfen :cite:`DeepSeekAI.2025`. Mit externen *Werkzeugen* kann ein Sprachmodell etwa Befehle in einer Shell ausführen, Dateien lesen oder Suchmaschinen abfragen. Wechselt es dabei über mehrere Runden zwischen Beobachtung und Aktion, wird es zum autonomen *Agenten* (:numref:`chap_lm_agents`).
 
 <!--en:00bf9ce3-->
