@@ -439,7 +439,7 @@ Der iterative Gradientenaufstieg mit exponentiertem Gradienten $\pi \leftarrow \
 [Wesentliche Unterschiede]{.kicker}
 
 <!--en:efb1c591-->
-- **Veränderliche Trust-Region (§{sec_ppo}) und Strafe mit fester Referenz (§{sec_regularized}):** Eine Strafe für die Divergenz von der *vorherigen Iterierten* $\pi_k$ kumuliert die Umgewichtungen gemäß $\pi_k(a) \propto \pi_{\textrm{ref}}(a) e^{k\,r(a)/\tilde{\beta}}$. Die Iteration konvergiert weiterhin zur gierigen Argmax-Auswahl. Nur eine **eingefrorene** Referenz $\pi_{\textrm{ref}}$ ändert den Grenzwert.
+- **Veränderliche Trust-Region (§{sec_ppo}) und Strafe mit fester Referenz (§{sec_regularized}):** Eine Strafe für die Divergenz von der *vorherigen Iterierten* $\pi_k$ kumuliert die Umgewichtungen gemäß $\pi_k(a) \propto \pi_{\textrm{ref}}(a) e^{k\,r(a)/\tilde{\beta}}$. Die Iteration konvergiert weiterhin gegen die gierige Argmax-Auswahl. Nur eine **eingefrorene** Referenz $\pi_{\textrm{ref}}$ ändert den Grenzwert.
 
 <!--en:053aa4f3-->
 - **Rückwärts- und Vorwärtsdivergenz:** Die Rückwärtsdivergenz $D_{\textrm{KL}}(\pi \Vert \pi_{\textrm{ref}})$ unterdrückt schlechte Aktionen exponentiell ($\propto e^{-\Delta(a)/\beta}$). Bei der Vorwärtsdivergenz bleibt eine lineare Untergrenze ($\approx \beta / \Delta(a)$).

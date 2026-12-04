@@ -55,7 +55,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | linear transformation | biến đổi tuyến tính | verified_d2l | linear-transformation: A mapping that preserves vector addition and scalar multiplication. | [east-vi-chapter-linear-networks-linear-regression-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/chapter_linear-networks/linear-regression.md#L28) |
 | identity matrix | ma trận đơn vị | verified_external | identity-matrix: A square matrix that leaves vectors unchanged under multiplication. | east-external-vi-stanford-edu: Ma trận chính: Ma trận đơn vị |
 | determinant | định thức | verified_external | determinant: A scalar associated with a square matrix that describes signed volume scaling. | east-external-vi-stanford-edu: Các phép toán ma trận: Định thức |
-| rank | hạng | proposed | rank: The dimension of the span of a matrix's columns or rows. |  |
+| rank | hạng | verified_external | rank: The dimension of the span of a matrix's columns or rows. | haui-linalg: Chương 1: Hạng của ma trận |
 | trace | vết | verified_external | trace: The sum of the diagonal entries of a square matrix. | review-vi-66da91c9f0: page |
 | orthogonal | trực giao | verified_d2l | orthogonal: Having zero inner product, or preserving inner products for a transformation. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L373) |
 | positive definite | xác định dương | verified_external | positive-definite: Having a strictly positive quadratic form for every nonzero vector. | east-external-vi-stanford-edu: Những tính chất của ma trận: Ma trận bán xác định dương |
@@ -73,23 +73,23 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | covariance | hiệp phương sai | verified_external | covariance: A measure of how two random variables vary together. | east-stanford-vi-cs-229-probability-md: page |
 | correlation | tương quan | proposed | correlation: A normalized measure of association between variables. |  |
 | Gaussian distribution | phân phối Gauss | verified_external | gaussian-distribution: A continuous distribution characterized by a mean and variance. | review-vi-aaa69b5fd9: page |
-| normal distribution | phân phối chuẩn | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
-| Bernoulli distribution | phân phối Bernoulli | proposed | bernoulli-distribution: A distribution over two outcomes determined by a success probability. |  |
-| Poisson distribution | phân phối Poisson | proposed | poisson-distribution: A discrete distribution often used to model event counts. |  |
+| normal distribution | phân phối chuẩn | verified_external | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). | hust-fami-mi3030: Chương 2: Phân phối chuẩn |
+| Bernoulli distribution | phân phối Bernoulli | verified_external | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | hust-fami-mi3030: Chương 2: Phân phối Bernoulli |
+| Poisson distribution | phân phối Poisson | verified_external | poisson-distribution: A discrete distribution often used to model event counts. | hust-fami-mi3030: Chương 2: Phân phối Poisson |
 | Bayes' theorem | định lý Bayes | proposed | bayes-theorem: A rule relating conditional probabilities through prior and evidence. |  |
 | prior | tiên nghiệm | verified_d2l | prior: A probability distribution expressing uncertainty before observing data. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L408) |
 | posterior | hậu nghiệm | verified_d2l | posterior: A probability distribution updated after observing data. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L402) |
 | likelihood | hàm hợp lý | verified_external | likelihood: The probability or density of observed data viewed as a function of model parameters. | review-vi-5745ceb0ca: page; review-vi-b8f978e143: page |
-| maximum likelihood | hợp lý cực đại | proposed | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. |  |
-| maximum likelihood estimation | ước lượng hợp lý cực đại | proposed | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. |  |
+| maximum likelihood | hợp lý cực đại | verified_external | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. | hust-fami-mi3030: Chương 4: Phương pháp hợp lý cực đại |
+| maximum likelihood estimation | ước lượng hợp lý cực đại | verified_external | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. | hust-fami-mi3030: Chương 4: Ước lượng hợp lý cực đại |
 | sampling | lấy mẫu | verified_d2l | sampling: The process of drawing observations from a distribution or population. | [east-vi-chapter-linear-networks-linear-regression-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/chapter_linear-networks/linear-regression.md#L87) |
 | Monte Carlo | phương pháp Monte Carlo | proposed | monte-carlo: A family of methods that use random samples to estimate quantities. |  |
 | entropy | entropy | proposed | entropy: A measure of uncertainty in a probability distribution. |  |
 | cross-entropy | entropy chéo | verified_d2l | cross-entropy: The expected negative log probability assigned by one distribution to outcomes from another. | [east-vi-chapter-linear-networks-softmax-regression-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/chapter_linear-networks/softmax-regression.md#L160) |
 | mutual information | thông tin tương hỗ | verified_external | mutual-information: A measure of statistical dependence between random variables. | review-vi-5745ceb0ca: page |
-| softmax | softmax | proposed | softmax: A function converting real-valued scores into a probability distribution. |  |
+| softmax | softmax | invariant | softmax: A function converting real-valued scores into a probability distribution. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | logistic regression | hồi quy logistic | verified_d2l | logistic-regression: A probabilistic linear model commonly used for binary classification. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L298) |
-| sigmoid | sigmoid | proposed | sigmoid: A bounded nonlinear function often used to map real values to probabilities. |  |
+| sigmoid | sigmoid | invariant | sigmoid: A bounded nonlinear function often used to map real values to probabilities. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | cross-entropy loss | hàm mất mát entropy chéo | proposed | cross-entropy-loss: A loss measuring the negative log probability assigned to target outcomes. |  |
 | accuracy | độ chính xác | verified_d2l | accuracy: The proportion of predictions that are correct. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L18) |
 | precision | precision | invariant | precision: The fraction of predicted positives that are true positives. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L403) |
@@ -105,7 +105,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | rectified linear unit | ReLU | proposed | rectified-linear-unit: An activation function that outputs the larger of zero and its input. |  |
 | overfitting | quá khớp | verified_d2l | overfitting: Fitting training data so closely that performance on unseen data suffers. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L375) |
 | underfitting | dưới khớp | verified_d2l | underfitting: Failing to capture important structure even in the training data. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L541) |
-| generalization | khái quát hóa | proposed | generalization: The ability of a learned model to perform well on unseen examples. |  |
+| generalization | khái quát hóa | verified_external | generalization: The ability of a learned model to perform well on unseen examples. | vuhuu-mlcb-overfitting: Bài 15: Khái quát hóa |
 | regularization | điều chuẩn | verified_d2l | regularization: A method that constrains or modifies learning to improve generalization. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L434) |
 | weight decay | suy giảm trọng số | verified_d2l | weight-decay: A regularization method that shrinks model weights during training. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L563) |
 | dropout | dropout | verified_external | dropout: A training method that randomly masks activations to regularize a network. | review-vi-aaa69b5fd9: page |
@@ -170,9 +170,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | key | khóa | verified_d2l | key: A representation compared with a query to determine attention weights. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L267) |
 | value | giá trị | verified_d2l | value: A representation combined according to attention weights. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L552) |
 | positional encoding | mã hóa vị trí | proposed | positional-encoding: Information added to representations to communicate sequence position. |  |
-| transformer | Transformer | proposed | transformer: A neural architecture built around attention and feedforward layers. |  |
+| transformer | Transformer | invariant | transformer: A neural architecture built around attention and feedforward layers. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | masked language model | mô hình ngôn ngữ có mặt nạ | verified_d2l | masked-language-model: A language model trained to predict hidden tokens from context. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L276) |
-| BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
+| BERT | BERT | invariant | bert: A bidirectional transformer model pretrained using masked language modeling. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | generative model | mô hình sinh | verified_d2l | generative-model: A model that describes or generates samples from a data distribution. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L207) |
 | discriminative model | mô hình phân biệt | proposed | discriminative-model: A model that predicts targets or distinguishes classes given inputs. |  |
 | generator | bộ sinh | proposed | generator: A model component that produces synthetic samples. |  |
@@ -208,12 +208,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | global minimum | cực tiểu toàn cục | proposed | global-minimum: A point whose objective value is no greater than values at all feasible points. |  |
 | saddle point | điểm yên ngựa | proposed | saddle-point: A stationary point that is not a local extremum in all directions. |  |
 | Hessian | ma trận Hesse | proposed | hessian: The matrix of second partial derivatives of a scalar function. |  |
-| Jacobian | ma trận Jacobi | proposed | jacobian: The matrix of first partial derivatives of a vector-valued function. |  |
+| Jacobian | ma trận Jacobi | verified_external | jacobian: The matrix of first partial derivatives of a vector-valued function. | hus-vnu-pde: Chương 1: Ma trận Jacobi |
 | momentum | động lượng | verified_d2l | momentum: An optimization technique that accumulates past gradients in an update direction. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L329) |
 | learning rate schedule | lịch tốc độ học | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
-| Adam | Adam | proposed | adam: An optimization algorithm using adaptive estimates of gradient moments. |  |
-| AdaGrad | AdaGrad | proposed | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. |  |
-| RMSProp | RMSProp | proposed | rmsprop: An adaptive gradient method using a moving average of squared gradients. |  |
+| Adam | Adam | invariant | adam: An optimization algorithm using adaptive estimates of gradient moments. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
+| AdaGrad | AdaGrad | invariant | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
+| RMSProp | RMSProp | invariant | rmsprop: An adaptive gradient method using a moving average of squared gradients. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | Lagrange multiplier | nhân tử Lagrange | verified_external | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. | review-vi-5cb4391b10: page |
 | constraint | ràng buộc | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
 | stationary point | điểm dừng | verified_d2l | stationary-point: A point where the gradient of a differentiable objective is zero. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L482) |
@@ -228,14 +228,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | collaborative filtering | lọc cộng tác | verified_d2l | collaborative-filtering: A recommendation approach using patterns of user-item interactions. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L87) |
 | matrix factorization | phân rã ma trận | verified_d2l | matrix-factorization: A representation of a matrix as a product of lower-dimensional matrices. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L312) |
 | implicit feedback | phản hồi gián tiếp | verified_d2l | implicit-feedback: Behavioral evidence of preference without an explicit rating. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L244) |
-| word2vec | word2vec | proposed | word2vec: A family of methods for learning word vectors from context. |  |
+| word2vec | word2vec | invariant | word2vec: A family of methods for learning word vectors from context. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | negative sampling | lấy mẫu âm | proposed | negative-sampling: A training technique contrasting observed examples with sampled negative examples. |  |
 | sentiment analysis | phân tích cảm xúc | proposed | sentiment-analysis: The task of identifying sentiment expressed in text. |  |
 | natural language inference | suy luận ngôn ngữ tự nhiên | verified_d2l | natural-language-inference: The task of determining a logical relationship between text statements. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L340) |
 | machine translation | dịch máy | verified_d2l | machine-translation: The automatic conversion of text from one language to another. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L308) |
-| BLEU | BLEU | proposed | bleu: A metric comparing generated translations with reference translations using n-gram overlap. |  |
+| BLEU | BLEU | invariant | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | state space | không gian trạng thái | proposed | state-space: The set or representation of possible states of a system. |  |
-| ordinary differential equation | phương trình vi phân thường | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
+| ordinary differential equation | phương trình vi phân thường | verified_external | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. | hus-vnu-pde: Chương 1: Phương trình vi phân thường |
 | stochastic differential equation | phương trình vi phân ngẫu nhiên | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
 | Brownian motion | chuyển động Brown | proposed | brownian-motion: A continuous-time stochastic process with independent Gaussian increments. |  |
 | Euler method | phương pháp Euler | proposed | euler-method: A numerical method that advances a differential equation using local slopes. |  |
@@ -252,7 +252,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | statistical learning | học thống kê | verified_d2l | statistical-learning: Learning models from data using statistical principles. | [east-vi-chapter-linear-networks-index-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/chapter_linear-networks/index.md#L4) |
 | Bayesian inference | suy luận Bayes | proposed | bayesian-inference: Inference that updates probability distributions using observations. |  |
 | confidence interval | khoảng tin cậy | verified_d2l | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L94) |
-| hypothesis testing | kiểm định giả thuyết | proposed | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. |  |
+| hypothesis testing | kiểm định giả thuyết | verified_external | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. | hust-fami-mi3030: Chương 5: Kiểm định giả thuyết thống kê |
 | bootstrap | tái lấy mẫu bootstrap | proposed | bootstrap: A resampling method that estimates variability by sampling from observed data. |  |
 | central limit theorem | định lý giới hạn trung tâm | verified_external | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. | east-stanford-vi-cs-229-probability-md: page |
 | law of large numbers | luật số lớn | verified_d2l | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L278) |
@@ -272,7 +272,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | quantization | lượng tử hóa | proposed | quantization: Representing numerical values using a reduced set of discrete values. |  |
 | knowledge distillation | chưng cất tri thức | proposed | knowledge-distillation: Training a student model using information supplied by a teacher model. |  |
 | probability mass function | hàm khối xác suất | proposed | probability-mass-function: A function assigning probabilities to individual discrete outcomes. |  |
-| cumulative distribution function | hàm phân phối tích lũy | proposed | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. |  |
+| cumulative distribution function | hàm phân phối tích lũy | verified_external | cumulative-distribution-function: A function giving the probability that a random variable is at most a given value. | hust-fami-mi3030: Chương 2: Hàm phân phối tích lũy |
 | conditional distribution | phân phối có điều kiện | verified_d2l | conditional-distribution: A probability distribution given the value or occurrence of another variable or event. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L93) |
 | log-likelihood | log hợp lý | proposed | log-likelihood: The logarithm of a likelihood function. |  |
 | negative log-likelihood | âm log hợp lý | proposed | negative-log-likelihood: The negative logarithm of the likelihood of observed data. |  |
@@ -385,7 +385,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | convolutional layer | tầng tích chập | proposed | convolutional-layer: A layer that applies learned convolutional filters to its input. |  |
 | feature map | bản đồ đặc trưng | proposed | feature-map: An array of activations representing features across positions. |  |
 | pooling layer | tầng gộp | proposed | pooling-layer: A layer that aggregates local groups of activations. |  |
-| strided convolution | tích chập có sải bước | proposed | strided-convolution: A convolution evaluated at positions separated by a stride greater than one. |  |
+| strided convolution | tích chập có sải bước | verified_external | strided-convolution: A convolution evaluated at positions separated by a stride greater than one. | vuhuu-mlcb-conv2d: Bài 37: Tích chập với sải bước |
 | transposed convolution | tích chập chuyển vị | verified_d2l | transposed-convolution: An operation related to the transpose of a convolution's linear map, often used for upsampling. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L529) |
 | dilated convolution | tích chập giãn nở | proposed | dilated-convolution: A convolution whose kernel samples input positions with gaps between them. |  |
 | depthwise convolution | tích chập theo chiều sâu | proposed | depthwise-convolution: A convolution applied separately to individual input channels. |  |
@@ -441,7 +441,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | matrix exponential | hàm mũ ma trận | proposed | matrix-exponential: A matrix function defined by the exponential power series. |  |
 | Fourier transform | biến đổi Fourier | proposed | fourier-transform: A transformation representing a function in terms of frequency components. |  |
 | bias | độ chệch | verified_d2l | statistical-bias: The difference between an estimator’s expected value and the true parameter. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L54) |
-| mixture of experts | hỗn hợp chuyên gia (MoE) | proposed | mixture-of-experts: An architecture that routes inputs to a subset of specialized model components. |  |
+| mixture of experts | hỗn hợp chuyên gia | proposed | mixture-of-experts: An architecture that routes inputs to a subset of specialized model components. |  |
 | transition kernel | hạt nhân chuyển trạng thái | proposed | transition-kernel: A conditional distribution specifying the next state given the current state and action. |  |
 | expected reward | phần thưởng kỳ vọng | proposed | expected-reward: The mean reward associated with a state and action under the transition model. |  |
 | effective horizon | chân trời hữu hiệu | proposed | effective-horizon: A scale describing how many future steps contribute materially to a discounted return. |  |
@@ -470,10 +470,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | soft maximum | cực đại mềm | proposed | soft-maximum: A smooth approximation to the maximum of a collection of values. |  |
 | proximal gradient | gradient gần kề | proposed | proximal-gradient: An optimization method combining a gradient step with a proximal operation. |  |
 | cosine decay | giảm theo hàm cosin | proposed | cosine-decay: A schedule that reduces a quantity according to a cosine-shaped curve. |  |
-| AdamW | AdamW | proposed | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. |  |
+| AdamW | AdamW | invariant | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | natural gradient | gradient tự nhiên | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
-| Shampoo | Shampoo | proposed | shampoo: An optimizer that uses structured second-moment information to precondition updates. |  |
-| Muon | Muon | proposed | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. |  |
+| Shampoo | Shampoo | invariant | shampoo: An optimizer that uses structured second-moment information to precondition updates. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
+| Muon | Muon | invariant | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | heavy-ball momentum | động lượng heavy-ball | proposed | heavy-ball-momentum: An optimization update that combines the current gradient with a fraction of the previous update. |  |
 | trust-region method | phương pháp vùng tin cậy | proposed | trust-region-method: An optimization method that restricts each update to a region where a local approximation is trusted. |  |
 | soft-thresholding | ngưỡng mềm | proposed | soft-thresholding: An operation that shrinks values toward zero and sets sufficiently small values to zero. |  |
@@ -493,7 +493,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | projection | phép chiếu | proposed | projection: A mapping that sends a point onto a specified subspace or set. |  |
 | span | không gian sinh | proposed | span: The set of all linear combinations of a collection of vectors. |  |
 | linear independence | độc lập tuyến tính | verified_external | linear-independence: The property that no vector in a collection is a linear combination of the others. | east-external-vi-stanford-edu: Những tính chất của ma trận: Sự phụ thuộc tuyến tính |
-| covariance matrix | ma trận hiệp phương sai | proposed | covariance-matrix: A matrix containing covariances between pairs of random variables. |  |
+| covariance matrix | ma trận hiệp phương sai | verified_external | covariance-matrix: A matrix containing covariances between pairs of random variables. | hust-fami-mi3030: Chương 2: Ma trận hiệp phương sai |
 | normal equations | phương trình chuẩn | verified_external | normal-equations: Equations whose solution gives the least-squares fit under suitable conditions. | east-stanford-vi-cs-229-supervised-learning-md: page |
 | one-hot encoding | biểu diễn one-hot | proposed | one-hot-encoding: A representation of a category as a vector with one active component. |  |
 | concatenation | phép nối | proposed | concatenation: The operation of joining arrays or sequences along an axis. |  |
@@ -551,7 +551,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | exponential moving average | trung bình động hàm mũ | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
 | inverted dropout | dropout đảo | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
 | He initialization | khởi tạo He | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
-| GELU | GELU | proposed | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. |  |
+| GELU | GELU | invariant | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | generalization gap | khoảng cách khái quát | verified_d2l | generalization-gap: The difference between a model's training performance and its performance on unseen data. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L204) |
 | hypothesis class | lớp giả thuyết | proposed | hypothesis-class: The set of candidate functions or models considered by a learning method. |  |
 | uniform convergence | hội tụ đều | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
@@ -612,7 +612,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | training throughput | thông lượng huấn luyện | proposed | training-throughput: The amount of training work completed per unit time. |  |
 | soft actor-critic | actor-critic mềm | proposed | soft-actor-critic: An off-policy actor-critic algorithm that incorporates entropy into its objective. |  |
 | deep Q-network | mạng Q sâu | proposed | deep-q-network: A neural network trained to approximate action values for Q-learning. |  |
-| proximal policy optimization | tối ưu chính sách gần kề (PPO) | proposed | proximal-policy-optimization: A policy optimization method that limits the effect of overly large policy updates. |  |
+| proximal policy optimization | tối ưu chính sách gần kề | proposed | proximal-policy-optimization: A policy optimization method that limits the effect of overly large policy updates. |  |
 | trust region | vùng tin cậy | proposed | trust-region: A neighborhood within which an optimization update is constrained or its approximation is trusted. |  |
 | offline reinforcement learning | học tăng cường ngoại tuyến | proposed | offline-reinforcement-learning: Learning a policy from a fixed dataset without further environment interaction. |  |
 | behavior cloning | sao chép hành vi | proposed | behavior-cloning: Learning a policy by supervised imitation of demonstrated actions. |  |
@@ -631,13 +631,13 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | random vector | vector ngẫu nhiên | proposed | random-vector: A vector whose components are random variables. |  |
 | multivariate Gaussian | phân phối Gauss đa biến | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
 | positive semidefinite | bán xác định dương | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
-| positive definite matrix | ma trận xác định dương | proposed | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. |  |
-| symmetric matrix | ma trận đối xứng | proposed | symmetric-matrix: A matrix equal to its transpose. |  |
+| positive definite matrix | ma trận xác định dương | verified_external | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. | haui-linalg: Chương 5: Ma trận xác định dương |
+| symmetric matrix | ma trận đối xứng | verified_external | symmetric-matrix: A matrix equal to its transpose. | haui-linalg: Chương 1: Ma trận đối xứng |
 | diagonal matrix | ma trận đường chéo | verified_external | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. | east-stanford-vi-cs-229-linear-algebra-md: page |
-| orthogonal matrix | ma trận trực giao | proposed | orthogonal-matrix: A square matrix whose columns form an orthonormal set. |  |
+| orthogonal matrix | ma trận trực giao | verified_external | orthogonal-matrix: A square matrix whose columns form an orthonormal set. | haui-linalg: Chương 4: Ma trận trực giao |
 | unit vector | vector đơn vị | proposed | unit-vector: A vector whose norm equals one. |  |
-| vector space | không gian vector | proposed | vector-space: A set of vectors closed under addition and scalar multiplication. |  |
-| subspace | không gian con | proposed | subspace: A subset that is itself a vector space under the inherited operations. |  |
+| vector space | không gian vector | verified_external | vector-space: A set of vectors closed under addition and scalar multiplication. | haui-linalg: Chương 3: Không gian vector |
+| subspace | không gian con | verified_external | subspace: A subset that is itself a vector space under the inherited operations. | haui-linalg: Chương 3: Không gian con |
 | inner product | tích trong | proposed | inner-product: An operation generalizing the dot product and inducing notions of length and angle. |  |
 | outer product | tích ngoài | proposed | outer-product: A matrix formed by multiplying each component of one vector by each component of another. |  |
 | quadratic form | dạng toàn phương | verified_d2l | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L417) |
@@ -649,7 +649,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | singular matrix | ma trận suy biến | proposed | singular-matrix: A square matrix that does not have an inverse. |  |
 | invertible matrix | ma trận khả nghịch | proposed | invertible-matrix: A square matrix with an inverse. |  |
 | pseudoinverse | nghịch đảo giả | proposed | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. |  |
-| orthonormal basis | cơ sở trực chuẩn | proposed | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. |  |
+| orthonormal basis | cơ sở trực chuẩn | verified_external | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. | haui-linalg: Chương 4: Cơ sở trực chuẩn |
 | basis vector | vector cơ sở | proposed | basis-vector: A vector belonging to a basis of a vector space. |  |
 | eigendecomposition | phân rã trị riêng | proposed | eigendecomposition: A matrix factorization using its eigenvalues and eigenvectors when the required conditions hold. |  |
 | singular value | giá trị suy biến | proposed | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. |  |
@@ -698,12 +698,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | population mean | trung bình tổng thể | proposed | population-mean: The expected value of a variable in the population under study. |  |
 | sampling error | sai số lấy mẫu | proposed | sampling-error: The difference between a sample-based estimate and the corresponding population quantity due to sampling. |  |
 | estimator variance | phương sai của ước lượng | proposed | estimator-variance: The variance of an estimator's sampling distribution. |  |
-| unbiased estimator | ước lượng không chệch | proposed | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. |  |
+| unbiased estimator | ước lượng không chệch | verified_external | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. | hust-fami-mi3030: Chương 4: Ước lượng không chệch |
 | consistent estimator | ước lượng vững | proposed | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. |  |
 | maximum likelihood estimator | bộ ước lượng hợp lý cực đại | verified_d2l | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L315) |
 | test statistic | tiêu chuẩn kiểm định | verified_d2l | test-statistic: A quantity computed from data and used by a statistical test. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L512) |
-| type I error | sai lầm loại I | proposed | type-i-error: Rejecting a true null hypothesis. |  |
-| type II error | sai lầm loại II | proposed | type-ii-error: Failing to reject a false null hypothesis. |  |
+| type I error | sai lầm loại I | verified_external | type-i-error: Rejecting a true null hypothesis. | hust-fami-mi3030: Chương 5: Sai lầm loại I và loại II |
+| type II error | sai lầm loại II | verified_external | type-ii-error: Failing to reject a false null hypothesis. | hust-fami-mi3030: Chương 5: Sai lầm loại I và loại II |
 | Monte Carlo estimate | ước lượng Monte Carlo | proposed | monte-carlo-estimate: An estimate computed using randomly sampled quantities. |  |
 | proposal distribution | phân phối đề xuất | proposed | proposal-distribution: A distribution from which samples are drawn in a sampling algorithm. |  |
 | rejection sampling | lấy mẫu từ chối | proposed | rejection-sampling: A sampling method that accepts or rejects proposed samples according to a rule. |  |
@@ -725,7 +725,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | consistency model | mô hình nhất quán | proposed | consistency-model: A model trained to give consistent outputs at points on the same generation trajectory. |  |
 | consistency distillation | chưng cất tính nhất quán | proposed | consistency-distillation: Training a consistency model using neighboring trajectory points produced by a teacher model. |  |
 | adaptive layer norm | chuẩn hóa tầng thích ứng | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
-| adaLN-Zero | adaLN-Zero | proposed | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. |  |
+| adaLN-Zero | AdaLN-Zero | invariant | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | modelability | khả năng được mô hình hóa | proposed | modelability: The ease with which a representation can be learned by a generative model. |  |
 | forward posterior | phân phối hậu nghiệm của quá trình thuận | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
 | binary classification | phân loại nhị phân | verified_external | binary-classification: The task of assigning each input to one of two classes. | [east-google-ml-vi-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=vi#binary-classification) |
@@ -734,7 +734,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | binary cross-entropy | entropy chéo nhị phân | proposed | binary-cross-entropy: A cross-entropy loss for a binary target. |  |
 | softmax regression | hồi quy softmax | verified_external | softmax-regression: A classification model that applies softmax to linear class scores. | east-stanford-vi-cs-229-supervised-learning-md: page |
 | logistic loss | mất mát logistic | verified_external | logistic-loss: A loss derived from the logistic model for classification. | east-stanford-vi-cs-229-supervised-learning-md: page |
-| decision boundary | ranh giới quyết định | proposed | decision-boundary: A boundary separating regions assigned different predictions by a classifier. |  |
+| decision boundary | ranh giới quyết định | verified_external | decision-boundary: A boundary separating regions assigned different predictions by a classifier. | neu-fit-logreg: Biên quyết định (decision boundary) |
 | true positive | dương tính thật | verified_d2l | true-positive: A positive example correctly classified as positive. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L531) |
 | false positive | dương tính giả | verified_d2l | false-positive: A negative example incorrectly classified as positive. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L178) |
 | true negative | âm tính thật | verified_d2l | true-negative: A negative example correctly classified as negative. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L530) |
@@ -808,7 +808,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | first moment | mômen bậc một | proposed | first-moment: The expectation or average of a quantity. |  |
 | bias correction | hiệu chỉnh độ chệch | proposed | bias-correction: An adjustment intended to compensate for systematic bias in an estimate. |  |
 | cross-correlation | tương quan chéo | proposed | cross-correlation: An operation that combines a local input window with a kernel without reversing the kernel. |  |
-| kernel size | kích thước hạt nhân | proposed | kernel-size: The spatial dimensions of a convolution or pooling kernel. |  |
+| kernel size | kích thước hạt nhân | verified_external | kernel-size: The spatial dimensions of a convolution or pooling kernel. | vuhuu-mlcb-conv2d: Bài 37: Kích thước hạt nhân / bộ lọc |
 | input channel | kênh đầu vào | proposed | input-channel: A channel in the input to an operation or network layer. |  |
 | output channel | kênh đầu ra | proposed | output-channel: A channel produced by an operation or network layer. |  |
 | spatial resolution | độ phân giải không gian | proposed | spatial-resolution: The number of spatial samples in a representation. |  |
@@ -957,8 +957,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reverse transition | bước chuyển nghịch | proposed | reverse-transition: A transition used to move from a noisier state toward a less noisy state. |  |
 | forward transition | bước chuyển thuận | proposed | forward-transition: A transition that advances the forward noising process by one step. |  |
 | ancestral sampling | lấy mẫu theo tổ tiên | proposed | ancestral-sampling: Sampling sequentially from conditional distributions in a probabilistic model. |  |
-| DDPM | DDPM | proposed | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. |  |
-| DDIM | DDIM | proposed | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. |  |
+| DDPM | DDPM | invariant | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
+| DDIM | DDIM | invariant | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | variance schedule | lịch phương sai | proposed | variance-schedule: A sequence specifying the variance of noise across steps. |  |
 | velocity prediction | dự đoán vận tốc | proposed | velocity-prediction: Estimating a velocity target describing movement along a generative path. |  |
 | score estimate | ước lượng hàm điểm | proposed | score-estimate: An estimate of the gradient of a log probability density. |  |
@@ -1068,7 +1068,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | multi-fidelity optimization | tối ưu đa độ trung thực | proposed | multi-fidelity-optimization: Optimization that uses evaluations at different costs and levels of accuracy. |  |
 | fidelity | độ trung thực | proposed | fidelity: The degree to which an approximation or evaluation represents a target process or result. |  |
 | successive halving | loại dần một nửa | proposed | successive-halving: A procedure that repeatedly allocates more resources to a shrinking set of candidates. |  |
-| Hyperband | Hyperband | proposed | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. |  |
+| Hyperband | Hyperband | invariant | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | noisy objective | hàm mục tiêu có nhiễu | proposed | noisy-objective: An objective whose observed evaluations vary because of randomness or measurement noise. |  |
 | hyperparameter configuration | cấu hình siêu tham số | proposed | hyperparameter-configuration: A particular selection of hyperparameter values. |  |
 | asynchronous scheduling | lập lịch bất đồng bộ | proposed | asynchronous-scheduling: Allocating work as resources become available without requiring all concurrent jobs to finish together. |  |
@@ -1111,7 +1111,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | channel coding | mã hóa kênh | proposed | channel-coding: Encoding messages to support reliable communication through a channel. |  |
 | contrastive learning | học tương phản | proposed | contrastive-learning: Learning representations by distinguishing related examples from alternatives. |  |
 | contrastive loss | hàm mất mát tương phản | proposed | contrastive-loss: A loss encouraging specified examples to be similar or different in representation. |  |
-| InfoNCE | InfoNCE | proposed | infonce: A contrastive objective using one positive example and sampled alternatives. |  |
+| InfoNCE | InfoNCE | invariant | infonce: A contrastive objective using one positive example and sampled alternatives. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | negative pair | cặp âm | proposed | negative-pair: A pair of examples treated as dissimilar or unmatched in a contrastive objective. |  |
 | positive pair | cặp dương | proposed | positive-pair: A pair of examples treated as related or matched in a contrastive objective. |  |
 | natural parameter | tham số tự nhiên | proposed | natural-parameter: A parameter multiplying sufficient statistics in an exponential-family representation. |  |
@@ -1143,8 +1143,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | QK circuit | mạch QK | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
 | OV circuit | mạch OV | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
 | feedforward block | khối truyền xuôi | proposed | feedforward-block: A network component applying feedforward transformations within a larger model. |  |
-| RMSNorm | RMSNorm | proposed | rmsnorm: A normalization layer that rescales activations using their root mean square. |  |
-| ALiBi | ALiBi | proposed | alibi: A positional attention method using distance-dependent linear biases. |  |
+| RMSNorm | RMSNorm | invariant | rmsnorm: A normalization layer that rescales activations using their root mean square. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
+| ALiBi | ALiBi | invariant | alibi: A positional attention method using distance-dependent linear biases. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | sparse attention | chú ý thưa | proposed | sparse-attention: Attention in which only a subset of query-key pairs is computed or used. |  |
 | linear attention | chú ý tuyến tính | proposed | linear-attention: An attention formulation designed to reduce scaling cost by changing the computation's factorization. |  |
 | quadratic complexity | độ phức tạp bậc hai | proposed | quadratic-complexity: Cost that grows proportionally to the square of a problem-size measure. |  |
@@ -1178,14 +1178,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | batching | xử lý theo batch | proposed | batching: Grouping multiple examples or requests for joint processing. |  |
 | perceptual compression | nén theo cảm nhận | proposed | perceptual-compression: Compression that preserves perceptually important information while discarding less visible detail. |  |
 | semantic compression | nén ngữ nghĩa | proposed | semantic-compression: Compression that retains higher-level content while reducing lower-level detail. |  |
-| Reflow | Reflow | proposed | reflow: A procedure that uses generated trajectories to construct straighter generative paths. |  |
+| Reflow | Reflow | invariant | reflow: A procedure that uses generated trajectories to construct straighter generative paths. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | consistency training | huấn luyện tính nhất quán | proposed | consistency-training: Training a model to produce consistent outputs at related points along a trajectory. |  |
 | reference velocity | vận tốc tham chiếu | proposed | reference-velocity: A target velocity used to train or compare a learned flow model. |  |
 | stop-gradient | dừng truyền gradient | proposed | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. |  |
 | prior term | thành phần tiên nghiệm | proposed | prior-term: The term of a diffusion likelihood bound comparing the forward chain endpoint with the prior. |  |
 | denoising term | thành phần khử nhiễu | proposed | denoising-term: A term of a diffusion likelihood bound comparing learned reverse steps with forward posteriors. |  |
 | reconstruction term | thành phần tái tạo | proposed | reconstruction-term: A term of a diffusion likelihood bound measuring reconstruction of the data from a latent state. |  |
-| Mamba | Mamba | proposed | mamba: A sequence architecture using input-dependent selective state space dynamics. |  |
+| Mamba | Mamba | invariant | mamba: A sequence architecture using input-dependent selective state space dynamics. | author-ruling-vi-2026-12-02: vi/style.md §4.1, §8, §13 |
 | critic | critic | proposed | critic-generative: A learned function that scores real and generated samples in an adversarial objective. |  |
 | model | mô hình | verified_d2l | model: A mathematical or computational representation used to describe data or make predictions. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L324) |
 | training | huấn luyện | verified_d2l | training: The process of fitting a model using data and a learning objective. | [east-vi-glossary-md](https://github.com/d2l-ai/d2l-vi/blob/c775d6b4998e6243ec5d11f950e67679555a2c74/glossary.md#L159) |
@@ -1197,28 +1197,28 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | batch | batch | proposed | batch: A set of examples processed together in one forward/backward pass (the full dataset in batch gradient descent, or a minibatch). |  |
 | advantage | lợi thế | proposed | advantage: In reinforcement learning, how much better an action is than the policy's average action in a state: A(s, a) = Q(s, a) - V(s). |  |
 | cost | chi phí | proposed | cost: The resources an operation consumes: time, memory, energy or money (computational cost). |  |
-| input |  | unresolved | input: The data or values fed into a model, layer or operation. |  |
-| output |  | unresolved | output: The values a model, layer or operation produces. |  |
-| parameter |  | unresolved | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. |  |
-| window |  | unresolved | window: A region of fixed shape that slides over an input, or the span of context a model sees. |  |
-| patch |  | unresolved | patch: A small rectangular region of an input image or feature map. |  |
-| edge |  | unresolved | edge: A boundary in an image where intensity changes sharply. |  |
-| stack |  | unresolved | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
-| framework |  | unresolved | framework: A software library for building and training models, such as PyTorch or JAX. |  |
-| code |  | unresolved | program-code: Program text written in a programming language. |  |
-| dense layer |  | unresolved | dense-layer: A layer in which every output depends on every input through a learned weight. |  |
-| vertical |  | unresolved | vertical: Running from top to bottom, as a vertical edge or axis. |  |
-| notebook |  | unresolved | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
-| image |  | unresolved | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
-| locality |  | unresolved | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
-| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
-| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
-| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
-| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
-| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
-| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
-| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
-| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
-| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
-| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
-| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |
+| input | đầu vào | verified_external | input: The data or values fed into a model, layer or operation. | vuhuu-mlcb-conv2d: Bài 37: Tích chập 2D |
+| output | đầu ra | verified_external | output: The values a model, layer or operation produces. | neu-fit-logreg: Hồi quy logistic |
+| parameter | tham số | verified_external | parameter: A quantity of a model or distribution that is learned or set; in code, an argument a function takes. | neu-fit-logreg: Hàm mất mát và thuật toán huấn luyện |
+| window | cửa sổ | verified_external | window: A region of fixed shape that slides over an input, or the span of context a model sees. | vuhuu-mlcb-conv2d: Bài 37: Cửa sổ trượt |
+| patch | mảnh | proposed | patch: A small rectangular region of an input image or feature map. |  |
+| edge | biên | verified_external | edge: A boundary in an image where intensity changes sharply. | vuhuu-mlcb-conv2d: Bài 37: Phát hiện biên (Edge detection) |
+| stack | xếp chồng | proposed | stack: To place layers or tensors one after another or on top of each other; the resulting sequence. |  |
+| framework | framework | proposed | framework: A software library for building and training models, such as PyTorch or JAX. |  |
+| code | mã | proposed | program-code: Program text written in a programming language. |  |
+| dense layer | tầng kết nối đầy đủ | verified_external | dense-layer: A layer in which every output depends on every input through a learned weight. | vuhuu-mlcb-conv2d: Bài 37: Tầng kết nối đầy đủ (Fully-connected layer) |
+| vertical | dọc | proposed | vertical: Running from top to bottom, as a vertical edge or axis. |  |
+| notebook | notebook | proposed | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. |  |
+| image | ảnh | verified_external | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. | vuhuu-mlcb-conv2d: Bài 37: Tích chập cho ảnh |
+| locality | tính cục bộ | verified_external | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. | ptit-cnn-seg: Mục 2: Đặc trưng cục bộ trong CNN |
+| entry | phần tử | verified_external | element: A single value at an index of a matrix or tensor. | haui-linalg: Chương 1: Ma trận và các phần tử |
+| edge map | bản đồ biên | proposed | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
+| flatten | trải phẳng | verified_external | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. | vuhuu-mlcb-conv2d: Bài 37: Trải phẳng (Flatten) |
+| banded matrix | ma trận dải | proposed | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
+| built-in | tích hợp sẵn | proposed | built-in: Provided by the language or framework as part of its standard implementation. |  |
+| deep learning | học sâu | verified_external | deep-learning: Machine learning with multiple layers of learned representations. | neu-cada-glossary: Deep learning · Học sâu |
+| machine learning | học máy | verified_external | machine-learning: The study of algorithms that improve at a task through experience. | neu-cada-glossary: Machine learning · Học máy |
+| array | mảng | verified_external | array: An indexed container of values arranged along one or more axes. | vuhuu-mlcb-conv2d: Bài 37: Mảng nhiều chiều |
+| optimizer | bộ tối ưu | proposed | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
+| post-training | hậu huấn luyện | proposed | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
+| standard normal distribution | phân phối chuẩn tắc | verified_external | standard-normal-distribution: The normal distribution with mean zero and variance one. | hust-fami-mi3030: Chương 2: Phân phối chuẩn tắc N(0, 1) |

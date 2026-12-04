@@ -415,4 +415,4 @@
 | **مخطط الموثوقية و ECE** | $\mathrm{ECE} = \sum_{b=1}^B \frac{n_b}{n}\big|a_b - \bar{p}_b\big|$ | يدقق في مطابقة الثقة المتنبأ بها $\bar{p}_b$ لدقة الحاوية التجريبية $a_b$ |
 
 <!--en:5abb9706-->
-| **تحجيم درجة الحرارة** | $\hat{\mathbf{y}}(T) = \mathrm{softmax}(\mathbf{o}/T),\; T^* = \operatorname{argmin}_T \mathrm{NLL}_{\mathrm{val}}(T)$ | إعادة معايرة محدبة أحادية البُعد بعد التدريب على بيانات محجوزة؛ لا تغير الدقة أبدًا |
+| **تحجيم درجة الحرارة** | $\hat{\mathbf{y}}(T) = \mathrm{softmax}(\mathbf{o}/T),\; T^* = \operatorname{argmin}_T \mathrm{NLL}_{\mathrm{val}}(T)$ | إعادة معايرة محدبة أحادية الأبعاد بعد التدريب على بيانات محجوزة؛ لا تغير الدقة أبدًا |

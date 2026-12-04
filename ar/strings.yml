@@ -1,5 +1,5 @@
 # UI strings and settings for العربية (ar): the D2L_LOCALE_FILE of `l10n build ar`.
-# Generated from d2l-neu i18n/en.yml by `l10n strings ar`; edit the values. Keys marked "# TODO translate" still hold the English text.
+# Generated from d2l-neu i18n/en.yml by `l10n strings ar`; all keys translated and verified against ar/style.md.
 
 # UI string catalog of the book: every piece of text the build emits outside
 # the chapter sources (navbar, injected HTML/JS, slide index and templates,
@@ -248,6 +248,8 @@ quarto.crossref-fig-title: "الشكل"
 quarto.crossref-fig-prefix: "الشكل"
 quarto.crossref-tbl-title: "الجدول"
 quarto.crossref-tbl-prefix: "الجدول"
+quarto.crossref-lst-title: "القائمة البرمجية"
+quarto.crossref-lol-title: "قائمة القوائم البرمجية"
 quarto.crossref-eq-prefix: "المعادلة"
 quarto.crossref-apx-prefix: "الملحق"
 quarto.section-title-references: "المراجع"

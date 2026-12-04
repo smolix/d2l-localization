@@ -431,7 +431,7 @@ $28\times 28$-Bilder von Fashion-MNIST auf $224\times 224$ vergrößern, damit s
 - **Schnellere Konvergenz als bei LeNet:** AlexNet erreicht $\approx 91\%$ Validierungsgenauigkeit in 10 Epochen (ein Drittel der 30 Epochen von LeNet), mit Trainingsverlust $\approx 0.22$ und Validierungsverlust $\approx 0.25$.
 
 <!--en:567ddc7c-->
-- **Upsampling für die Untersuchung:** $64\times$ so viele Pixel liefern keine zusätzliche Bildinformation. Pro Bild fallen $2{,}250\times$ so viele Rechenoperationen an wie bei LeNet. Auf dem einfachen Datensatz mit 10 Klassen erklären ReLU, He-Initialisierung und Kosinus-Abfall den Genauigkeitsgewinn von 1–2 Prozentpunkten ebenso wie die Modellkapazität.
+- **Upsampling für die Untersuchung:** $64\times$ so viele Pixel liefern keine zusätzliche Bildinformation. Pro Bild fallen $2{,}250\times$ so viele Rechenoperationen an wie bei LeNet. Auf dem einfachen Datensatz mit 10 Klassen erklären ReLU, He-Initialisierung und Kosinus-Abfall den Genauigkeitsgewinn von 1 bis 2 Prozentpunkten ebenso wie die Modellkapazität.
 
 <!--en:e398de76-->
 ::: {.slide title="Gelernte Filter der ersten Schicht auf Fashion-MNIST"}

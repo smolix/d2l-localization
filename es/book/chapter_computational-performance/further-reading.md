@@ -127,7 +127,7 @@ Antes de que se generalizaran las bibliotecas de comunicación colectiva, en el 
 <!--en:8defd137-->
 ### Interfaces de paralelismo y ejecución en varias máquinas
 
-<!--en:31051db4-->
+<!--en:186506b2 was=31051db4 from=en-2026.11.27-->
 PyTorch ofrece para cada estrategia de paralelismo una API que se puede combinar con las demás (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`) en una malla de dispositivos. En cambio, JAX expresa todas estas estrategias de forma declarativa al especificar cómo se distribuyen los arrays en una malla con ejes nombrados. El cálculo se compila con GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021`. En la parte Modelos de lenguaje se desarrollan el paralelismo de tensores, el de pipeline y el de expertos para varios nodos :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021` (véase el :numref:`chap_lm_parallelism`). También se abordan el entrenamiento en fp8 :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024` (véase la :numref:`sec_lm_low_precision`), el procesamiento continuo por lotes y PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` (véase el :numref:`chap_lm_serving`) y la cuantización de pesos (véase el :numref:`chap_lm_compression`).
 
 <!--en:191246a0-->

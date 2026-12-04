@@ -1,5 +1,5 @@
 # UI strings and settings for 日本語 (ja): the D2L_LOCALE_FILE of `l10n build ja`.
-# Generated from d2l-neu i18n/en.yml by `l10n strings ja`; edit the values. Keys marked "# TODO translate" still hold the English text.
+# Generated from d2l-neu i18n/en.yml by `l10n strings ja`; all keys translated and verified against ja/style.md.
 
 # UI string catalog of the book: every piece of text the build emits outside
 # the chapter sources (navbar, injected HTML/JS, slide index and templates,
@@ -40,6 +40,8 @@ fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: "Noto Serif CJK JP"
 fonts.pdf.cjk_sans: "Noto Sans CJK JP"
 fonts.pdf.cjk_mono: "Noto Sans Mono CJK JP"
+fonts.pdf.arabic: null
+fonts.pdf.arabic_sans: null
 # How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
 # italic, or bold for scripts whose fonts have no italic (Japanese).
 fonts.emphasis: "bold"
@@ -109,7 +111,7 @@ notebook.open_download: "{fw} ノートブックをダウンロード"
 # ── Mobile navigation drawer (_d2l-mobilenav.html) ───────────────────────────
 mobilenav.open: "メニューを開く"
 mobilenav.home: "ホーム"
-mobilenav.home_alt: "Dive into Deep Learning — ホーム"
+mobilenav.home_alt: "Dive into Deep Learning · ホーム"
 mobilenav.close: "閉じる"
 mobilenav.contents: "目次"
 mobilenav.menu: "メニュー"
@@ -121,7 +123,7 @@ notfound.text: "このページはこの版の書籍には存在しません。�
 notfound.link: "ホームページへ移動"
 
 # ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
-deck.home_title: "Dive into Deep Learning — 書籍ホーム"
+deck.home_title: "Dive into Deep Learning · 書籍ホーム"
 deck.book_chapter: "該当ページ"
 deck.fullscreen: "全画面"
 deck.fullscreen_title: "全画面表示の切り替え（ショートカット：F）"
@@ -188,7 +190,7 @@ pdf.version: "{book}（{date} 版）。"
 
 # ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
 notebooks.readme: |2
-  # {book} — {fw} ノートブック
+  # {book} · {fw} ノートブック
 
   本アーカイブには、本書の実行済み {fw} ノートブックが収録されている。計算済みの出力や
   ノートブックから参照される図に加え、対応する `d2l` ライブラリのソースコードとバージョン固定済みの
@@ -236,6 +238,121 @@ notebooks.cpu_note_mxnet: |2+
 l10n.english_marker: "（英語版）"
 l10n.chapter_not_translated: "この章はまだ翻訳されていません。英語版で閲覧できます："
 l10n.part_not_translated: "このパートはまだ翻訳されていません。各章は英語版で閲覧できます："
+
+# Landing-page descriptions, controls, and university directory countries (tools/l10n/landing.py).
+l10n.landing.cover: "『Dive into Deep Learning』第 2 版の表紙"
+l10n.landing.basics_cover: "「基礎」パート（PDF）の表紙"
+l10n.landing.advanced_cover: "「発展」パート（PDF）の表紙"
+l10n.landing.language_models_cover: "「言語モデル」パート（PDF）の表紙"
+l10n.landing.math_cover: "「深層学習のための数学」パート（PDF）の表紙"
+l10n.landing.map: "本書を講義で採用した各大学の位置を点で示した世界地図"
+l10n.landing.plot: "エポックごとの訓練損失・検証損失・検証正解率（{fw}）"
+l10n.landing.caption: "10 エポックにわたる訓練損失、検証損失、および検証正解率（{fw}）。"
+l10n.landing.read: "この節を読む"
+l10n.landing.colab: "Colab で開く"
+l10n.landing.copied: "コピーしました"
+l10n.landing.confirmed: "本書を採用した講義ページへのリンクがある {countries} か国・{n} 大学の一部："
+l10n.landing.directory: "全 {n} 大学の一覧（国・地域別）"
+
+l10n.landing.country.DZ: "アルジェリア"
+l10n.landing.country.AR: "アルゼンチン"
+l10n.landing.country.AU: "オーストラリア"
+l10n.landing.country.AT: "オーストリア"
+l10n.landing.country.BD: "バングラデシュ"
+l10n.landing.country.BE: "ベルギー"
+l10n.landing.country.BR: "ブラジル"
+l10n.landing.country.CA: "カナダ"
+l10n.landing.country.CL: "チリ"
+l10n.landing.country.CN: "中国"
+l10n.landing.country.CO: "コロンビア"
+l10n.landing.country.CY: "キプロス"
+l10n.landing.country.CZ: "チェコ"
+l10n.landing.country.DK: "デンマーク"
+l10n.landing.country.EC: "エクアドル"
+l10n.landing.country.EG: "エジプト"
+l10n.landing.country.FI: "フィンランド"
+l10n.landing.country.FR: "フランス"
+l10n.landing.country.DE: "ドイツ"
+l10n.landing.country.GH: "ガーナ"
+l10n.landing.country.GR: "ギリシャ"
+l10n.landing.country.GT: "グアテマラ"
+l10n.landing.country.HK: "香港"
+l10n.landing.country.HU: "ハンガリー"
+l10n.landing.country.IS: "アイスランド"
+l10n.landing.country.IN: "インド"
+l10n.landing.country.ID: "インドネシア"
+l10n.landing.country.IR: "イラン"
+l10n.landing.country.IQ: "イラク"
+l10n.landing.country.IE: "アイルランド"
+l10n.landing.country.IL: "イスラエル"
+l10n.landing.country.IT: "イタリア"
+l10n.landing.country.JP: "日本"
+l10n.landing.country.KZ: "カザフスタン"
+l10n.landing.country.LU: "ルクセンブルク"
+l10n.landing.country.MY: "マレーシア"
+l10n.landing.country.MX: "メキシコ"
+l10n.landing.country.MA: "モロッコ"
+l10n.landing.country.NL: "オランダ"
+l10n.landing.country.NG: "ナイジェリア"
+l10n.landing.country.NO: "ノルウェー"
+l10n.landing.country.PK: "パキスタン"
+l10n.landing.country.PE: "ペルー"
+l10n.landing.country.PH: "フィリピン"
+l10n.landing.country.PL: "ポーランド"
+l10n.landing.country.PT: "ポルトガル"
+l10n.landing.country.QA: "カタール"
+l10n.landing.country.RO: "ルーマニア"
+l10n.landing.country.RU: "ロシア"
+l10n.landing.country.RW: "ルワンダ"
+l10n.landing.country.SA: "サウジアラビア"
+l10n.landing.country.SG: "シンガポール"
+l10n.landing.country.SK: "スロバキア"
+l10n.landing.country.SI: "スロベニア"
+l10n.landing.country.ZA: "南アフリカ"
+l10n.landing.country.KR: "韓国"
+l10n.landing.country.SS: "南スーダン"
+l10n.landing.country.ES: "スペイン"
+l10n.landing.country.LK: "スリランカ"
+l10n.landing.country.SE: "スウェーデン"
+l10n.landing.country.CH: "スイス"
+l10n.landing.country.TW: "台湾"
+l10n.landing.country.TH: "タイ"
+l10n.landing.country.TN: "チュニジア"
+l10n.landing.country.TR: "トルコ"
+l10n.landing.country.UA: "ウクライナ"
+l10n.landing.country.GB: "英国"
+l10n.landing.country.US: "米国"
+l10n.landing.country.VN: "ベトナム"
+l10n.landing.country.ZW: "ジンバブエ"
+
+# Quarto language overrides (keys of Quarto share/language/_language.yml).
+# Note: crossref-ch-prefix and crossref-sec-prefix stay on Quarto's Japanese
+# defaults so tools/l10n/xref.py rewrites them cleanly to 第 N 章 / N 節.
+quarto.crossref-fig-title: "図"
+quarto.crossref-tbl-title: "表"
+quarto.crossref-fig-prefix: "図"
+quarto.crossref-tbl-prefix: "表"
+quarto.crossref-eq-prefix: "式"
+quarto.crossref-apx-prefix: "付録"
+quarto.crossref-lst-title: "コード"
+quarto.crossref-lst-prefix: "コード"
+quarto.crossref-thm-title: "定理"
+quarto.crossref-lem-title: "補題"
+quarto.crossref-cor-title: "系"
+quarto.crossref-prp-title: "命題"
+quarto.crossref-def-title: "定義"
+quarto.crossref-exm-title: "例"
+quarto.crossref-exr-title: "演習問題"
+quarto.environment-proof-title: "証明"
+quarto.environment-remark-title: "注"
+quarto.section-title-references: "参考文献"
+quarto.toc-title-document: "目次"
+quarto.toc-title-website: "このページの目次"
+quarto.callout-tip-title: "ヒント"
+quarto.callout-note-title: "補足"
+quarto.callout-warning-title: "警告"
+quarto.callout-important-title: "重要"
+quarto.callout-caution-title: "注意"
 
 # Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
 # writes word + number ("Section 2.1.3"); a language that puts the word after or

@@ -205,7 +205,9 @@ class TestStringsMenu(TempRepo):
         m = menu_data()
         self.assertEqual([x['code'] for x in m['languages']], ['en', 'zh'])
         self.assertEqual(m['languages'][0]['url'], 'https://d2l.ai')
-        self.assertEqual(m['languages'][1], {'code': 'zh', 'name': '中文', 'url': 'https://zh.d2l.ai'})
+        # `pages` comes from the published languages.json (zh is live since 2026-12-02)
+        zh = {k: v for k, v in m['languages'][1].items() if k != 'pages'}
+        self.assertEqual(zh, {'code': 'zh', 'name': '中文', 'url': 'https://zh.d2l.ai'})
         self.assertEqual(m['old_editions'], [{'name': 'English (old)', 'url': 'https://en-v2.d2l.ai'}])
         self.assertEqual(len(menu_data(include_unpublished=True)['languages']), 3)
 

@@ -217,7 +217,7 @@
 <!--en:32b740e5-->
 实践中，方向的选择往往取决于我们实际能计算什么。前向 KL 需要来自 $P$ 的样本以及模型的密度，最小化它无非是最大似然：:numref:`subsec_mdl-nll-crossentropy` 表明平均负对数似然等于从经验分布到模型的交叉熵，与前向 KL 仅相差一个不依赖 $\boldsymbol{\theta}$ 的常数。反向 KL 需要来自模型的样本以及目标的密度，而且即便目标密度只在相差归一化常数的意义下已知也能工作。变分推断（:numref:`sec_mdl-latent-em-elbo`）正处于这一情形：其目标 $P$ 是归一化常数难以计算的后验分布，因此它在可处理的近似族 $Q_{\boldsymbol{\theta}}$ 上最小化 $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}}\|P)$。
 
-<!--en:ef060cc4-->
+<!--en:386d2ddd was=ef060cc4 from=en-2026.11.27-->
 然而，当双方都能提供样本与密度时，方向就成了真正的设计选择。从教师网络蒸馏出的学生网络（:numref:`sec_lm_distillation`），当教师在前时会铺展开以覆盖教师可能说出的一切，当学生在前时则会聚焦于教师最可能的输出。类似地，:numref:`sec_regularized` 中的 KL 惩罚将所学策略放在第一位，防止它涉足参考策略从不采取的动作。
 
 <!--en:96ffbb83-->

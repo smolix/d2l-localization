@@ -258,7 +258,7 @@ Lineare Rekurrenzen und parallele assoziative Scans<br>**Affine Zustandsübergä
 [Zeitlich veränderliche Abklingfaktoren]{.kicker}
 
 <!--en:1c2fa51f-->
-- **Parallele Vorberechnung:** Da $\mathbf{a}_t, \mathbf{b}_t$ nur von $\mathbf{x}_t$ abhängen, genügt eine einzige Batch-Matrizenmultiplikation (GEMM) für alle $T$ Gatter- und Schreibvektoren.
+- **Parallele Vorberechnung:** Da $\mathbf{a}_t, \mathbf{b}_t$ nur von $\mathbf{x}_t$ abhängen, genügt eine einzige Batchmatrizenmultiplikation (GEMM) für alle $T$ Gatter- und Schreibvektoren.
 
 <!--en:0ad40049-->
 - **Selektive Taktsteuerung:** Bei aussagekräftigen Token gilt $a_{t,i} \approx 0$, sodass neue Fakten in den Speicher gelangen. Bei Fülltoken gilt $a_{t,i} \approx 1$, sodass der Speicherinhalt ohne Abklingen erhalten bleibt.
@@ -466,7 +466,7 @@ Drei Fragen zu linearen Rekurrenzen und parallelen Scans beantworten:
 3. In unserem Benchmark mit konstanter Tokenanzahl ($B \times T = 65{,}536$, $d = 256$) verdoppelt sich die Laufzeit der `GRU` mit jeder Verdopplung von $T$. Warum ist das so, obwohl die Gesamtzahl der FLOPs $B T d^2$ konstant bleibt?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:efc0d2c6-->
 1. $\log_2 16{,}384 = \mathbf{14\text{ rounds}}$ gegenüber $16{,}383$ sequenziellen Schritten. Die Verknüpfung ergibt $(0.5, 1) \bullet (0.5, 2) = (0.5 \times 0.5,\; 0.5 \times 1 + 2) = \mathbf{(0.25, 2.5)}$.

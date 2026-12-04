@@ -198,7 +198,7 @@ Die genaue Matrixstruktur des Rückwärtsdurchlaufs zeigt sich an einem linearen
 - **Zwei eingehende Pfade bei $\mathbf{H}_t$:** Der Zustand $\mathbf{H}_t$ geht sowohl in $\mathbf{O}_t$ als auch in $\mathbf{H}_{t+1}$ ein. Seine adjungierte Größe $\mathbf{G}_t = \partial L / \partial \mathbf{H}_t \in \mathbb{R}^{b \times h}$ summiert die lokale Sensitivität der Ausgabe und die rückwärts übertragene adjungierte Größe des Folgeschritts (mit $\mathbf{G}_{T+1} = \mathbf{0}$).
 
 <!--en:bb10d0ce-->
-- **Ein Rückwärtsdurchlauf mit Aufwand $O(T)$:** Jeder Schritt von $t = T$ bis $1$ erfordert nur eine Matrixmultiplikation (GEMM) der Form $(b \times h) \times (h \times h)$ mit $\mathbf{W}_{\textrm{hh}}^\top$.
+- **Ein Rückwärtsdurchlauf mit Aufwand $O(T)$:** Jeder Schritt von $t = T$ bis $1$ erfordert nur eine Matrizenmultiplikation (GEMM) der Form $(b \times h) \times (h \times h)$ mit $\mathbf{W}_{\textrm{hh}}^\top$.
 
 <!--en:3cc52e3f-->
 ::: {.slide title="Ausrollen von G_t über die Zeit mit Matrixpotenzen"}

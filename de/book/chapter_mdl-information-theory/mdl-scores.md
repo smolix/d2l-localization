@@ -131,7 +131,7 @@ Für die Stichprobe aus dem Modell selbst liegen alle Mittelwerte höchstens ein
 Warum erkennt $g = 1$ die Verschiebung, aber nicht die abweichende Varianz? Jede glatte Datenverteilung $P$ erfüllt ihre eigene Stein-Identität $\mathbb{E}_P[g'] = -\mathbb{E}_P[g\, s_P]$. Setzen wir diese in den Stein-Erwartungswert des Modells ein, erhalten wir
 
 <!--en:191998b9-->
-Der Testmittelwert ist also die mit $g$ gewichtete und gemittelte Differenz der Scores. Für die verschobene Stichprobe ist die Scoredifferenz konstant gleich $-x + (x - 0.5) = -0.5$. Sie wird von $g = 1$ vollständig erfasst. Bei der stärker streuenden Stichprobe beträgt die Scoredifferenz $-x + x/4 = -\tfrac{3}{4}x$. Das ist eine ungerade Funktion, deren Integral bezüglich jeder symmetrischen Dichte bei Gewichtung mit $g = 1$ null ist. Keine einzelne Testfunktion kann mit jeder möglichen Scoredifferenz korrelieren.
+Der Testmittelwert ist also die mit $g$ gewichtete und gemittelte Differenz der Scores. Für die verschobene Stichprobe ist die Score-Differenz konstant gleich $-x + (x - 0.5) = -0.5$. Sie wird von $g = 1$ vollständig erfasst. Bei der stärker streuenden Stichprobe beträgt die Score-Differenz $-x + x/4 = -\tfrac{3}{4}x$. Das ist eine ungerade Funktion, deren Integral bezüglich jeder symmetrischen Dichte bei Gewichtung mit $g = 1$ null ist. Keine einzelne Testfunktion kann mit jeder möglichen Score-Differenz korrelieren.
 
 <!--en:1e159305-->
 ## Die Kernel-Stein-Diskrepanz
@@ -161,13 +161,13 @@ bei dem wir wie bei der MMD über die Paare außerhalb der Diagonale mitteln. In
 Um zu verstehen, was die KSD misst, wenden wir :eqref:`eq_mdl-stein-score-diff` auf jede Koordinate von $\boldsymbol{\varphi}$ an. Das ergibt $\mathbb{E}_P[\boldsymbol{\psi}] = \mathbb{E}_P[(s_Q - s_P)\, \boldsymbol{\varphi}]$. Quadrieren wir die Norm, so erhalten wir
 
 <!--en:3d84ef59-->
-Die KSD ist also mit der Fisher-Divergenz $D_{\textrm{F}}(P\|Q)$ verwandt, glättet die Scoredifferenzen aber mit einem Kernel. Statt die Scoredifferenz an jedem Punkt einzeln zu quadrieren, multipliziert sie die Scoredifferenzen je zweier Datenpunkte und gewichtet das Produkt mit $k(x, x')$. Leider hat die KSD damit denselben blinden Fleck bei den Modusgewichten, und dieser ist sogar noch ausgeprägter. Bei den Mischungen mit weit auseinanderliegenden Modi aus :numref:`sec_mdl-fisher-divergence` müssen nun *beide* Punkte eines Paars im leeren Tal liegen, wo die Scores voneinander abweichen. Daher fällt $\mathrm{KSD}^2$ etwa wie $e^{-m^2}$ ab, also mit dem Quadrat der Abklingrate der Fisher-Divergenz (:exref:`ex_mdl-divergences-distances-score-blindness`e).
+Die KSD ist also mit der Fisher-Divergenz $D_{\textrm{F}}(P\|Q)$ verwandt, glättet die Score-Differenzen aber mit einem Kernel. Statt die Score-Differenz an jedem Punkt einzeln zu quadrieren, multipliziert sie die Score-Differenzen je zweier Datenpunkte und gewichtet das Produkt mit $k(x, x')$. Leider hat die KSD damit denselben blinden Fleck bei den Modusgewichten, und dieser ist sogar noch ausgeprägter. Bei den Mischungen mit weit auseinanderliegenden Modi aus :numref:`sec_mdl-fisher-divergence` müssen nun *beide* Punkte eines Paars im leeren Tal liegen, wo die Scores voneinander abweichen. Daher fällt $\mathrm{KSD}^2$ etwa wie $e^{-m^2}$ ab, also mit dem Quadrat der Abklingrate der Fisher-Divergenz (:exref:`ex_mdl-divergences-distances-score-blindness`e).
 
 <!--en:34dee076-->
-Kennen wir beide Scores, können wir mit :eqref:`eq_mdl-ksd-score-diff` den exakten Wert für die Grundgesamtheit vorhersagen. Die Daten seien $P = \mathcal{N}(0, 1)$. Wir testen drei mögliche Modelle. Beim wahren Modell $\mathcal{N}(0, 1)$ verschwindet die Scoredifferenz, und es gilt $\mathrm{KSD}^2 = 0$. Beim verschobenen Modell $\mathcal{N}(1, 1)$ beträgt die Scoredifferenz überall $-(x - 1) - (-x) = 1$. Somit gilt $\mathrm{KSD}^2 = \mathbb{E}[k(X, X')]$. Für den RBF-Kernel $k(x, x') = e^{-(x - x')^2/(2\ell^2)}$ mit Längenskala $\ell$ ergibt sich dasselbe Gauß-Integral wie in :numref:`sec_mdl-ipm-mmd`. Wegen $X - X' \sim \mathcal{N}(0, 2)$ beträgt der Erwartungswert $(1 + 2/\ell^2)^{-1/2}$. Für $\ell = 1$ ergibt das $\mathrm{KSD}^2 = 1/\sqrt{3} \approx 0.577$.
+Kennen wir beide Scores, können wir mit :eqref:`eq_mdl-ksd-score-diff` den exakten Wert für die Grundgesamtheit vorhersagen. Die Daten seien $P = \mathcal{N}(0, 1)$. Wir testen drei mögliche Modelle. Beim wahren Modell $\mathcal{N}(0, 1)$ verschwindet die Score-Differenz, und es gilt $\mathrm{KSD}^2 = 0$. Beim verschobenen Modell $\mathcal{N}(1, 1)$ beträgt die Score-Differenz überall $-(x - 1) - (-x) = 1$. Somit gilt $\mathrm{KSD}^2 = \mathbb{E}[k(X, X')]$. Für den RBF-Kernel $k(x, x') = e^{-(x - x')^2/(2\ell^2)}$ mit Längenskala $\ell$ ergibt sich dasselbe Gauß-Integral wie in :numref:`sec_mdl-ipm-mmd`. Wegen $X - X' \sim \mathcal{N}(0, 2)$ beträgt der Erwartungswert $(1 + 2/\ell^2)^{-1/2}$. Für $\ell = 1$ ergibt das $\mathrm{KSD}^2 = 1/\sqrt{3} \approx 0.577$.
 
 <!--en:f2600f95-->
-Unser dritter Kandidat ist das unnormierte quartische Modell $\tilde{q}(x) = e^{-x^4/4}$ aus :numref:`sec_mdl-fisher-divergence`. Seine Normierungskonstante benötigen wir an keiner Stelle. Sein Score beträgt $-x^3$, die Scoredifferenz also $x - x^3$. Für das resultierende Doppelintegral in :eqref:`eq_mdl-ksd-score-diff` gibt es keinen elementaren geschlossenen Ausdruck. Deshalb wertet die nachstehende Funktion `ksd2_population` es durch numerische Quadratur auf einem Gitter aus. Das ist hier nur möglich, weil wir bei diesem synthetischen Vergleich die wahre Datendichte kennen.
+Unser dritter Kandidat ist das unnormierte quartische Modell $\tilde{q}(x) = e^{-x^4/4}$ aus :numref:`sec_mdl-fisher-divergence`. Seine Normierungskonstante benötigen wir an keiner Stelle. Sein Score beträgt $-x^3$, die Score-Differenz also $x - x^3$. Für das resultierende Doppelintegral in :eqref:`eq_mdl-ksd-score-diff` gibt es keinen elementaren geschlossenen Ausdruck. Deshalb wertet die nachstehende Funktion `ksd2_population` es durch numerische Quadratur auf einem Gitter aus. Das ist hier nur möglich, weil wir bei diesem synthetischen Vergleich die wahre Datendichte kennen.
 
 <!--en:b5a7cbf1-->
 Für den eindimensionalen RBF-Kernel lauten die Ableitungen in :eqref:`eq_mdl-stein-kernel` wie folgt: $\partial_{x'} k = \frac{x - x'}{\ell^2}\, k$, $\partial_x k = -\frac{x - x'}{\ell^2}\, k$ und $\partial_x \partial_{x'} k = \big(\frac{1}{\ell^2} - \frac{(x - x')^2}{\ell^4}\big)\, k$. Im folgenden Code bezeichnet `dk_dy` die Ableitung nach dem zweiten Argument, und `kappa` enthält die Matrix der Werte $k_Q(x_i, x_j)$. Wir prüfen eine einzige Stichprobe von $2{,}000$ Punkten aus $\mathcal{N}(0, 1)$ gegen alle drei Modelle. Von jedem Modell übergeben wir `ksd2_ustat` nur die Score-Funktion.
@@ -336,7 +336,7 @@ Subtrahieren wir den größten logarithmierten Komponentenbeitrag $c_{\max}(x)$,
 ::: {.slide title="Die Fisher-Divergenz vergleicht Score-Felder"}
 
 <!--en:12d20ac4-->
-[Mittlere quadratische Scoredifferenz]{.kicker}
+[Mittlere quadratische Score-Differenz]{.kicker}
 
 <!--en:cf26f38e-->
 Die **Fisher-Divergenz** ist der erwartete quadrierte euklidische Abstand zwischen dem Daten-Score $s_P(\mathbf{x})$ und dem Modell-Score $s_Q(\mathbf{x})$. Gemittelt wird über die Datenverteilung $P$:
@@ -346,7 +346,7 @@ Die **Fisher-Divergenz** ist der erwartete quadrierte euklidische Abstand zwisch
 
 <!--en:bcc4d779-->
 - **Abhängigkeit von der Koordinatenskala (Einheit $1/x^2$ gegenüber dimensionslosen Nat):**
-  Für zwei Normalverteilungen $\mathcal{N}(\mu_1, \sigma^2)$ und $\mathcal{N}(\mu_2, \sigma^2)$ mit Mittelwertabstand $\Delta = |\mu_1 - \mu_2|$ beträgt die Scoredifferenz überall $\Delta/\sigma^2$. Daraus folgt:
+  Für zwei Normalverteilungen $\mathcal{N}(\mu_1, \sigma^2)$ und $\mathcal{N}(\mu_2, \sigma^2)$ mit Mittelwertabstand $\Delta = |\mu_1 - \mu_2|$ beträgt die Score-Differenz überall $\Delta/\sigma^2$. Daraus folgt:
   $$D_{\textrm{F}}(P \| Q) = \frac{\Delta^2}{2\sigma^4} \qquad \text{whereas} \qquad D_{\textrm{KL}}(P \| Q) = \frac{\Delta^2}{2\sigma^2}$$
   Verdoppeln wir die Koordinatenskala ($x \mapsto 2x$), bleibt $D_{\textrm{KL}}$ invariant, während $D_{\textrm{F}}$ durch $4$ geteilt wird.
 
@@ -399,7 +399,7 @@ Wächst der Abstandsparameter $m$ von $1$ auf $5$, konvergiert $D_{\textrm{KL}}(
 Schon bei einem einzigen zusammenhängenden Modus stellt sich die Frage: Wie minimieren wir $D_{\textrm{F}}(P \| Q)$, wenn wir von der Datenverteilung $P$ nur eine endliche Stichprobe $\{x_i\}_{i=1}^N$ beobachten und keine Formel für den Daten-Score $s_P(x)$ haben?
 
 <!--en:82924265-->
-- **Quadrierte Scoredifferenz in einer Dimension ausmultiplizieren:**
+- **Quadrierte Score-Differenz in einer Dimension ausmultiplizieren:**
   $$D_{\textrm{F}}(P \| Q) = \underbrace{\frac{1}{2}\mathbb{E}_{x \sim P}\big[s_P(x)^2\big]}_{\text{constant independent of } Q} - \underbrace{\mathbb{E}_{x \sim P}\big[s_P(x)\,s_Q(x)\big]}_{\text{cross term containing unknown } s_P} + \underbrace{\frac{1}{2}\mathbb{E}_{x \sim P}\big[s_Q(x)^2\big]}_{\text{direct data average of model score}}$$
 
 <!--en:5ee889cd-->
@@ -474,7 +474,7 @@ Was geschieht, wenn wir die Rollen vertauschen und die Stein-Identität auf das 
 <!--en:88cc5aac-->
 - **Was misst $\mathbb{E}_P[\mathcal{A}_Q g]$?** Die Datenverteilung $P$ erfüllt ihre eigene Stein-Identität $\mathbb{E}_P[g'(x)] = -\mathbb{E}_P[s_P(x)g(x)]$. Einsetzen in $\mathbb{E}_P[g' + s_Q g]$ ergibt:
   $$\mathbb{E}_{x \sim P}\big[(\mathcal{A}_Q g)(x)\big] = \mathbb{E}_{x \sim P}\Big[\big(s_Q(x) - s_P(x)\big)\,g(x)\Big]$$
-  Jede Testfunktion $g(x)$ prüft die Projektion der Scoredifferenz $s_Q - s_P$ auf $g$.
+  Jede Testfunktion $g(x)$ prüft die Projektion der Score-Differenz $s_Q - s_P$ auf $g$.
 
 <!--en:19ba9dc6-->
 ::: {.slide title="Verschiebung und größere Streuung in Stichproben mit Code untersuchen"}
@@ -486,7 +486,7 @@ Was geschieht, wenn wir die Rollen vertauschen und die Stein-Identität auf das 
 Wir testen $Q = \mathcal{N}(0, 1)$ ($s_Q(x) = -x$, also $(\mathcal{A}_Q g)(x) = g'(x) - x g(x)$) anhand von je $200{,}000$ Ziehungen aus $\mathcal{N}(0, 1)$, $\mathcal{N}(0.5, 1)$ und $\mathcal{N}(0, 4)$. Das Beispiel zeigt, warum keine einzelne Testfunktion $g$ genügt:
 
 <!--en:e13f39a5-->
-- Für $P = \mathcal{N}(0, 4)$ ist die Scoredifferenz $s_Q(x) - s_P(x) = -x - (-x/4) = -\tfrac34 x$ ungerade. Mit der geraden Testfunktion $g(x) = 1$ ergibt das Integral $0$. Eine Abweichung der Varianz um den Faktor $4\times$ bleibt unentdeckt.
+- Für $P = \mathcal{N}(0, 4)$ ist die Score-Differenz $s_Q(x) - s_P(x) = -x - (-x/4) = -\tfrac34 x$ ungerade. Mit der geraden Testfunktion $g(x) = 1$ ergibt das Integral $0$. Eine Abweichung der Varianz um den Faktor $4\times$ bleibt unentdeckt.
 
 <!--en:ecb8b7ed-->
 ::: {.slide title="Kernel-Stein-Diskrepanz (KSD) und Stein-Kernel"}
@@ -570,13 +570,13 @@ Prüfen Sie Ihr Verständnis Score-basierter Vergleiche:
 [Prüfen Sie Ihr Verständnis]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:b44fc459-->
 1. **Skalierung:** Für $\mathcal{N}(0,1)\|\mathcal{N}(1,1)$ ($\Delta=1, \sigma^2=1$) sind beide Divergenzen gleich $1/2$. Für $\mathcal{N}(0,4)\|\mathcal{N}(2,4)$ ($\Delta=2, \sigma^2=4$) bleibt $D_{\textrm{KL}} = \frac{4}{2(4)} = 1/2$ unverändert. Dagegen sinkt $D_{\textrm{F}} = \frac{4}{2(16)} = 1/8$ um den Faktor $4\times$, weil Scores die Einheit $1/x$ haben.
 
 <!--en:260a7b6c-->
-2. **KSD bei Verschiebung:** Wegen $s_P(x) = -x$ und $s_Q(x) = -(x-1)$ beträgt die Scoredifferenz überall $s_Q(x) - s_P(x) = 1$. Damit gilt $\mathrm{KSD}^2 = \mathbb{E}_{X, X' \sim \mathcal{N}(0,1)}[e^{-(X-X')^2/2}] = (1 + 2/1)^{-1/2} = 1/\sqrt{3} \approx 0.577$ (denn $X - X' \sim \mathcal{N}(0, 2)$).
+2. **KSD bei Verschiebung:** Wegen $s_P(x) = -x$ und $s_Q(x) = -(x-1)$ beträgt die Score-Differenz überall $s_Q(x) - s_P(x) = 1$. Damit gilt $\mathrm{KSD}^2 = \mathbb{E}_{X, X' \sim \mathcal{N}(0,1)}[e^{-(X-X')^2/2}] = (1 + 2/1)^{-1/2} = 1/\sqrt{3} \approx 0.577$ (denn $X - X' \sim \mathcal{N}(0, 2)$).
 
 <!--en:bb3065ee-->
 3. **Prüfung des EBM:** $\mathrm{KSD}^2(P, Q)$ lässt sich direkt berechnen. Die Divergenz $D_{\textrm{F}}(P \| Q)$ lässt sich bis auf die Datenkonstante $\tfrac12\mathbb{E}_P[s_P^2]$ durch Score-Matching nach Hyvärinen optimieren. Die Vorwärts-KL benötigt $Z$. JS, MMD und $W_1$ benötigen Samples aus $Q$.
@@ -603,4 +603,4 @@ Prüfen Sie Ihr Verständnis Score-basierter Vergleiche:
 | **Score-Matching** | $J(Q) = \mathbb{E}_P[\tfrac12\|s_Q(\mathbf{x})\|_2^2 + \textrm{tr}(\nabla_{\mathbf{x}} s_Q(\mathbf{x}))]$ | Gleich $D_{\textrm{F}}(P \| Q) - \tfrac12\mathbb{E}_P[\|s_P\|^2]$ | Trainiert EBMs und Diffusionsmodelle (mit mehrskalig verrauschten Daten) ohne $Z$ |
 
 <!--en:37f7cd04-->
-| **Kernel-Stein-Diskrepanz (KSD)** | $\mathrm{KSD}^2(P, Q) = \mathbb{E}_{x,x' \sim P}[k_Q(x, x')]$ | Mit dem Kernel geglättete Scoredifferenz $\mathbb{E}_P[\Delta s(x) k(x,x') \Delta s(x')]$ | Nichtparametrischer Anpassungstest, der nur $s_Q$ und Datenstichproben benötigt |
+| **Kernel-Stein-Diskrepanz (KSD)** | $\mathrm{KSD}^2(P, Q) = \mathbb{E}_{x,x' \sim P}[k_Q(x, x')]$ | Mit dem Kernel geglättete Score-Differenz $\mathbb{E}_P[\Delta s(x) k(x,x') \Delta s(x')]$ | Nichtparametrischer Anpassungstest, der nur $s_Q$ und Datenstichproben benötigt |

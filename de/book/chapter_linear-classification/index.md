@@ -41,7 +41,7 @@ Die Vorhersage einer ungeordneten diskreten Kategorie ($y \in \{1, \ldots, q\}$)
 [Modellierung in drei Schritten]{.kicker}
 
 <!--en:416c0c4a-->
-Die Trainingspipeline für die Regression mit Minibatch-Datenladern, vektorisierter GEMM, automatischem Differenzieren und SGD lässt sich mit drei Änderungen übernehmen:
+Die Trainingspipeline für die Regression mit Minibatchdatenladern, vektorisierter GEMM, automatischem Differenzieren und SGD lässt sich mit drei Änderungen übernehmen:
 
 <!--en:b8e2a924-->
 - **One-Hot-Ziel und Ausgabeschicht mit mehreren Logits:** Die Skalare $y \in \mathbb{R}$ und $\hat{y}$ durch den One-Hot-Vektor $\mathbf{y} \in \{0, 1\}^q$ und $q$ affine Logits $\mathbf{o} = \mathbf{W}^\top\mathbf{x} + \mathbf{b}$ ersetzen. Die Logits mit $\hat{\mathbf{y}} = \mathrm{softmax}(\mathbf{o})$ normalisieren.

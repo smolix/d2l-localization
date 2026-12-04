@@ -381,7 +381,7 @@ Warum brauchen **Adam und AdamW** im rauschdominierten Regime eine **Wurzelskali
 
 <!--en:0ab6a809-->
 - **Wahl der Batchgröße in vier Schritten:**
-  1. Wählen Sie $b \ge b_{\text{sat}}$ so, dass die Tensor-Rechenkerne der GPU ausgelastet sind.
+  1. Wählen Sie $b \ge b_{\text{sat}}$ so, dass die Tensor Cores der GPU ausgelastet sind.
   2. Messen Sie nach der Aufwärmphase $b_{\text{noise}}$ bei Schritt $300\text{--}500$.
   3. Wählen Sie $b \lesssim 0.3\,b_{\text{crit}}$ bei rechenbegrenztem Training oder $b \approx b_{\text{crit}}$ bei begrenzter Laufzeit.
   4. Skalieren Sie die Lernrate gemäß $\eta \propto b$ (SGD) oder $\eta \propto \sqrt{b}$ (AdamW) mit linearer Aufwärmphase.
@@ -405,7 +405,7 @@ Leiten Sie für jedes der folgenden Szenarien zur Batchgröße die quantitative 
 3. **Warum ist bei großem $b$ eine Aufwärmphase nötig?** In der Mitte des Trainings gelte $b_{\text{crit}} = 256$. Warum können wir die um den Faktor $\sqrt{256/16} = 4\times$ erhöhte Lernrate nicht schon bei Schritt $t = 1$ ohne Aufwärmphase einsetzen?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:1fcd5d43-->
 1. $\operatorname{tr}\boldsymbol{\Sigma} = \frac{1.0 - 0.19}{1/10 - 1/100} = \frac{0.81}{0.09} =$ **$9.0$**, $\|\nabla f\|^2 = 0.19 - \frac{9.0}{100} =$ **$0.10$** und **$b_{\text{noise}} = \frac{9.0}{0.10} = 90$**.

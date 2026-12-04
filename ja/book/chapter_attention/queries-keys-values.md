@@ -56,7 +56,7 @@ $\alpha_i = 1 / \big(1 + \sum_{j \neq i} e^{a_j - a_i}\big)$ であるため、�
 これをキーにわたって正規化すると、*Nadaraya–Watson 推定量*（Nadaraya–Watson estimator）が得られる。
 
 <!--en:515d2a21-->
-つねに正の値をとる任意のカーネルに対して、:eqref:`eq_nadaraya-watson` はスコアを $a(\mathbf{q}, \mathbf{k}) = \log K(\mathbf{q}, \mathbf{k})$ としたソフトマックスアテンション :eqref:`eq_softmax_attention` に一致する。ガウスカーネルでは $a(\mathbf{q}, \mathbf{k}) = -\|\mathbf{q} - \mathbf{k}\|^2 / (2\sigma^2)$ となり、$2\sigma^2 = 1$ のときに冒頭の例が復元される。密度関数と目標関数に関する正則性条件のもとで、$m \to \infty$ かつ $\sigma \to 0$ を適切な速度で近づけると、$f(\mathbf{q})$ は条件付き期待値 $\mathbb{E}[y \mid \mathbf{q}]$ に収束する :cite:`mack1982weak`。
+つねに正の値をとる任意のカーネルに対して、:eqref:`eq_nadaraya-watson` はスコアを $a(\mathbf{q}, \mathbf{k}) = \log K(\mathbf{q}, \mathbf{k})$ としたソフトマックスアテンション :eqref:`eq_softmax_attention` に一致する。ガウスカーネルでは $a(\mathbf{q}, \mathbf{k}) = -\|\mathbf{q} - \mathbf{k}\|^2 / (2\sigma^2)$ となり、$2\sigma^2 = 1$ のときに冒頭の例が復元される。密度関数と目標関数に関する正則条件のもとで、$m \to \infty$ かつ $\sigma \to 0$ を適切な速度で近づけると、$f(\mathbf{q})$ は条件付き期待値 $\mathbb{E}[y \mid \mathbf{q}]$ に収束する :cite:`mack1982weak`。
 
 <!--en:85398a97-->
 ### バンド幅

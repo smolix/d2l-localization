@@ -573,9 +573,7 @@ Not checked:
 - The earlier edition's pages themselves. That it writes *… içinde* after a
   reference and uses *Özet*, *Alıştırmalar* and *Tartışmalar* is stated from
   the drafter's memory of tr.d2l.ai, not re-read.
-- Alpaydın, *Yapay Öğrenme* (Boğaziçi Üniversitesi Yayınevi), the Turkish
-  edition of Goodfellow et al., and Turkish university course notes: none was
-  read. The statements about what Turkish teaching uses rest on the glossary
+- On 2026-11-26 Turkish university course notes had not yet been read; §14 adds direct verification against İTÜ, ODTÜ, Hacettepe, Ankara Üniversitesi, and `tr.d2l.ai` materials (2026-12-02). The statements about what Turkish teaching uses rest on the glossary
   review and the drafter's knowledge.
 - TDK on a comma after *ancak, fakat, ama, çünkü*: the page read names only
   *ve, veya, yahut, ya … ya*; the rule in §2 is the one taught in schools.
@@ -597,7 +595,7 @@ Not checked:
   many blocks and a NOTE acknowledges each one (§2.2).
 - `dir: ltr`, `forum: english` as now.
 
-`tr/strings.yml` (when `l10n strings tr` generates it):
+`tr/strings.yml` (configured and verified on 2026-12-02):
 
 - No `quarto.crossref-*` override is needed: Quarto's Turkish file already
   gives Şekil, Tablo, Bölüm (chapter and section) and Eşitlik.
@@ -677,7 +675,7 @@ Needs new code:
 
 ## 13. Proposed glossary corrections
 
-The glossary was not edited. Entries that the rules above contradict:
+All items below have been applied to `glossary/terms/tr.jsonl` (completed in the 2026-12-02 sweep, §14):
 
 | Concept | Now | Proposed | Rule |
 |---|---|---|---|
@@ -694,3 +692,15 @@ The glossary was not edited. Entries that the rules above contradict:
 The check's handling of İ and I (§11) is a tool defect, not a glossary one:
 the lower-case entries (ilkleme, iz, izdüşüm, ince ayar, ısınma, ışın arama)
 are right as they are.
+
+## 14. Academic verification and university terminology rulings (2026-12-02)
+
+Checked on 2026-12-02 against Turkish university curricula, lecture notes, and published `tr.d2l.ai` chapters (`glossary/sources/tr-academic-2026-12-02.jsonl`, `glossary/review/tr-master-glossary.md`):
+
+- **Deep learning, NLP & LLM courses:** [İTÜ YZV 303 — Derin Öğrenme](https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=YZV&dersNo=303) (`derin öğrenme`, `makine öğrenmesi`, `yapay sinir ağları`, `geri yayılım`, `düzenlileştirme`, `aşırı öğrenme`, `evrişimli sinir ağları`, `özdikkat`, `Transformer`), [İTÜ YZV 415 — Doğal Dil İşleme ve Büyük Dil Modelleri](https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=YZV&dersNo=415) (`büyük dil modelleri`, `gömme`, `ön eğitim`, `eğitim sonrası`, `ince ayar`, `istem`), [Hacettepe Üniversitesi VBM683 — Derin Öğrenme](https://web.cs.hacettepe.edu.tr/~ozdemir/teaching/VBM683/) (`yoğun katman`, `yığın normalleştirme`, `seyreltme`, `optimize edici`, `çerçeve`, `pekiştirmeli öğrenme`), and published `tr.d2l.ai` chapters on [Linear Algebra](https://tr.d2l.ai/chapter_preliminaries/linear-algebra.html), [Padding and Strides](https://tr.d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html), and [Optimization](https://tr.d2l.ai/chapter_optimization/optimization-intro.html).
+- **Numerical linear algebra & mathematical statistics:** [İTÜ HM504 — Sayısal Yöntemler ve Doğrusal Denklem Takımları (M. Adil Yükselen)](https://web.itu.edu.tr/yukselen/HM504/01-%20Lineer%20Denklem%20Tak%FDmlar%FDn%FDn%20%E7%F6z%FCm%FC.pdf) (`bant matrisi`, `pozitif tanımlı matris`, `Cholesky ayrışımı`, `koşul sayısı`, `en küçük kareler`), [ODTÜ Uygulamalı Matematik Enstitüsü (METU IAM) Ders Notları](https://iam.metu.edu.tr/sites/iam.metu.edu.tr/files/iamData/LectureNotes/kriptolojiye_giris_ders_notlari.pdf) (`vektör uzayı`, `alt uzay`, `doğrusal bağımsızlık`, `kerte`, `sıfır uzayı`), and [Ankara Üniversitesi Açık Ders — Olasılık ve İstatistik](https://acikders.ankara.edu.tr/mod/resource/view.php?id=47595) (`standart normal dağılım`, `merkezi limit teoremi`, `büyük sayılar yasası`, `en çok olabilirlik tahmini`, `yansız tahmin edici`, `birinci tür hata`, `ikinci tür hata`).
+
+Configuration, UI catalog, and glossary rulings applied on 2026-12-02:
+
+1. **Build & checker configuration (`languages.yml` & `tr/strings.yml`):** enabled `check: {thousands: space}` and `typography: {nbsp: true}` in `languages.yml`, created `tr/strings.yml` (`pdf.lang: null` pending babel-turkish shorthand check, `book.exercises_heading: "Alıştırmalar"`, `book.discussions_link: "Tartışmalar"`, all 100+ UI keys), and seeded `tr/decisions.md` (`51` core lexicon entries).
+2. **Zero unresolved concepts (`1,216 / 1,216`) & §13 completion:** resolved all 25 previously `unresolved` concepts (`girdi`, `çıktı`, `parametre`, `pencere`, `yama`, `kenar`, `üst üste dizmek`, `çerçeve`, `kod`, `yoğun katman`, `dikey`, `not defteri`, `görüntü`, `yerellik`, `eleman`, `kenar haritası`, `düzleştirmek`, `bant matrisi`, `yerleşik`, `derin öğrenme`, `makine öğrenmesi`, `dizi`, `optimize edici`, `eğitim sonrası`, `standart normal dağılım`), completed the remaining §13 fixes (`Transformer`, `birinci tür hata`, `ikinci tür hata`, `özgözetimli öğrenme`), and added Turkish `İ`/`I` capitalised alternatives (`İlkleme`, `İz`, `İzdüşüm`, `İnce Ayar`, `İstem`, `Isınma`).

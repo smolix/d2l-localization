@@ -31,7 +31,7 @@ Transformer lösten die rekurrenten Encoder und Decoder später ab, etwa Whisper
 <!--en:fdb729d2-->
 ## Bewertung von Übersetzungen
 
-<!--en:cfad23db-->
+<!--en:86beb8d3 was=cfad23db from=en-2026.11.27-->
 Die Bewertung durch Menschen ist für eine Trainingsschleife zu langsam. Modelle für die maschinelle Übersetzung bewertet man daher anhand der lexikalischen Übereinstimmung zwischen den $n$-Grammen der erzeugten Übersetzung und denen einer Referenzübersetzung. Die Arbeiten von 2014 gaben BLEU-Werte an. Moderne Benchmarks empfehlen stattdessen chrF auf Zeichenebene :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`. Wir implementieren hier beide Metriken und verwenden sie in :numref:`sec_lm_scoring` erneut.
 
 <!--en:555b3daa-->
@@ -311,7 +311,7 @@ Prüfen Sie Ihr Verständnis anhand dieser drei Fragen:
 3. Ein Encoder der Breite $64$ erreicht beim Umkehren zufälliger Zeichenketten eine Genauigkeit von $100\%$. Die Zeichenketten haben die Länge $T = 8$ und stammen aus einem Alphabet mit $16$ Buchstaben. Wie viele effektive Bit überträgt der Encoder pro Zustandskoordinate?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:a282c88f-->
 1. In einem Satz aus sechs Wörtern enthält jedes Wort-4-Gramm das Wort an Position 3. Wegen des falschen *visits* stimmt daher kein 4-Gramm mit der Referenz überein. Damit gilt $p_4 = 0$ und das Produkt ist null.

@@ -341,3 +341,61 @@ class TestScopedTools(TempRepo):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+RELEASE_TAG = 'en-2026.12.02'
+
+
+@unittest.skipUnless(HAVE_BOOK and config.git('tag', '--list', RELEASE_TAG).strip() == RELEASE_TAG,
+                     f'd2l-neu with tag {RELEASE_TAG} not found')
+class TestScopeProfileTag(unittest.TestCase):
+    """en-2026.12.02: the release profile puts the first-edition NLP chapters in
+    the Language Models slot; the chapter_lm-* sources stay on disk, unlisted."""
+
+    def setUp(self):
+        self.sc = scope.resolve('xx', DEFAULT, RELEASE_TAG)
+
+    def test_left_out_chapters(self):
+        sc = self.sc
+        self.assertEqual(len(sc.st.left_out), 14)
+        self.assertTrue(all(d.startswith('chapter_lm-') for d in sc.st.left_out))
+        for f in ('chapter_lm-pretrained/index.md', 'chapter_lm-agents/tool-calling.md',
+                  'chapter_natural-language-processing-pretraining/word2vec.md',
+                  'chapter_natural-language-processing-applications/index.md'):
+            self.assertFalse(sc.includes(f), f)
+        for f in ('chapter_references/zreferences.md', 'chapter_preface/index.md',
+                  'chapter_mdl-linear-algebra/index.md'):
+            self.assertTrue(sc.includes(f), f)
+        self.assertEqual(sc.st.parts['chapter_language-models'].chapters,
+                         ['chapter_natural-language-processing-pretraining',
+                          'chapter_natural-language-processing-applications'])
+        self.assertIn('chapter_natural-language-processing-pretraining/index.md', sc.placeholders)
+        self.assertFalse([p for p in sc.placeholders + sc.unbuilt if 'chapter_lm-' in p])
+        self.assertIn('left out of this edition: 14 chapter(s)', sc.summary())
+        self.assertEqual(len(cli.config.select_files(RELEASE_TAG, None, sc)), 235)
+
+    def test_patches_and_profile(self):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            wt = Path(tmp)
+            for rel in ('tools/d2l_preprocess.py', 'tools/gen_pdf.py',
+                        'tools/check_book_artifacts.py', 'make/render.mk',
+                        'tools/book_profile.py', '_quarto.yml'):
+                (wt / rel).parent.mkdir(parents=True, exist_ok=True)
+                (wt / rel).write_text(config.show(RELEASE_TAG, rel), encoding='utf-8')
+            q = scope.filter_quarto((wt / '_quarto.yml').read_text(encoding='utf-8'), self.sc)
+            (wt / '_quarto.yml').write_text(q, encoding='utf-8')
+            lm = next(it for it in yaml.safe_load(q)['book']['chapters']
+                      if isinstance(it, dict) and it['part'].startswith('chapter_language-models'))
+            self.assertEqual(lm['chapters'],
+                             ['chapter_natural-language-processing-pretraining/index.qmd',
+                              'chapter_natural-language-processing-applications/index.qmd'])
+            # every make runs `book_profile.py apply release`: it must leave the
+            # filtered file as it is and accept it
+            for args in (['apply', 'release'], ['check']):
+                r = subprocess.run(['python3', 'tools/book_profile.py', *args], cwd=wt,
+                                   capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual((wt / '_quarto.yml').read_text(encoding='utf-8'), q)
+            scope.apply_patches(wt, scope.patches(self.sc, ['basics', 'advanced']))

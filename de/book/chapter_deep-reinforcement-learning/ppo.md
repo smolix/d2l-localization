@@ -618,7 +618,7 @@ Prüfen Sie Ihre Intuition anhand von drei Rechnungen:
 3. **Fehlender Folgewert an der Schnittstelle:** Eine Trajektorie endet nach 32 Schritten bei $\hat{V}(s_T) = 100$, $\gamma = 0.99$ und $\lambda = 0.95$. Um wie viel sinkt der GAE-Vorteil, wenn eine Maske die Schnittstelle irrtümlich als Endzustand behandelt ($\hat{V}(s_T) = 0$), und zwar bei Schritt $T-1$ und bei Schritt $T-11$?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:e21ea8be-->
 1. Für jedes Verhältnis gilt $\rho_t = 1$, also $L^{\textrm{CLIP}}(\theta_{\textrm{old}}) = \frac{1}{N}\sum \hat{A}_t = 0$ und $\nabla_\theta L^{\textrm{CLIP}}(\theta_{\textrm{old}}) = \frac{1}{N}\sum \hat{A}_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ (der exakte Strategiegradient für einen Schritt).

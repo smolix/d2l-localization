@@ -45,6 +45,7 @@ compaction is in git history.
 - approach bonus → Annäherungsbonus
 - approximate KL → geschätzte KL-Divergenz
 - area-so-far function → Integralfunktion
+- array → das Array
 - associative recall → assoziativer Abruf
 - asymptotic equipartition property → asymptotische Gleichverteilungseigenschaft (AEP)
 - atom (probability) → Atom
@@ -64,6 +65,7 @@ compaction is in git history.
 - backward hook → Vorwärts-Hook
 - backward recurrence → Rückwärtsrekursion
 - backward stable → rückwärtsstabil
+- banded matrix → die Bandmatrix
 - bandwidth (kernel regression) → Bandbreite
 - bandwidth roof → Bandbreitengrenze
 - bandwidth-bound → bandbreitenbegrenzt
@@ -110,6 +112,7 @@ compaction is in git history.
 - buffer donation → Freigabe von Puffern zur Wiederverwendung
 - build tag → Build-Kennung
 - builder → Aufbaufunktion
+- built-in → eingebaut
 - bus bandwidth → Busbandbreite
 - byte-level GPT → bytebasiertes GPT
 - caching allocator → Speicherallokator mit Cache
@@ -159,6 +162,7 @@ compaction is in git history.
 - clipping problem → Clipping-Problem
 - cluster bootstrap → Cluster-Bootstrap — erneutes Ziehen ganzer Gruppen
 - co-adaptation → Koadaptation
+- code (program text) → der Code
 - codebook → Codebuch
 - codeword → Codewort
 - coding agent → Programmieragent — der Programmieragent
@@ -270,6 +274,7 @@ compaction is in git history.
 - decision region → Entscheidungsregion
 - decode rate → Dekodierrate
 - decoder-only language model → Sprachmodell mit reinem Decoder
+- deep learning → das Deep Learning
 - defective (matrix) → defekt
 - defensive mixture → defensive Mischung
 - deformable convolution → verformbare Faltung
@@ -279,6 +284,7 @@ compaction is in git history.
 - dense block → dichter Block
 - dense classification head → vollständig verbundener Klassifikationskopf — short vollständig verbundener Kopf
 - dense head → vollvernetzter Kopf
+- dense layer (fully connected) → die vollständig verbundene Schicht
 - depthwise-separable convolution → tiefenweise separierbare Faltung
 - derivative compiler → Compiler zur Ableitungsberechnung
 - design matrix → Entwurfsmatrix
@@ -342,6 +348,7 @@ compaction is in git history.
 - energy ratio → Energieanteil
 - entropic cost → entropische Kosten
 - entropy model → Entropiemodell
+- entry (of a matrix, vector, or tensor) → der Eintrag
 - entrywise RMS → quadratischer Mittelwert der Einträge — after introduction also RMS-Wert der Einträge
 - environment fingerprint → Fingerabdruck der Umgebung
 - epigraph → Epigraph
@@ -397,6 +404,7 @@ compaction is in git history.
 - fixed window → festes Fenster
 - fixed-offset shortcut → Abkürzung über einen festen Versatz
 - fixed-reference penalty → Strafterm mit fester Referenz
+- flatten → abflachen
 - flip probability → Kippwahrscheinlichkeit
 - flipped bit → gekipptes Bit
 - flow likelihood → Fluss-Likelihood
@@ -412,6 +420,7 @@ compaction is in git history.
 - forward rollout → Vorwärtssimulation
 - foundation model → Basismodell
 - four-cell example → Vierfelderbeispiel
+- framework → das Framework
 - framework tab → Framework-Tab — der Framework-Tab
 - free probability → freie Wahrscheinlichkeitstheorie
 - freezing → Einfrieren
@@ -490,6 +499,7 @@ compaction is in git history.
 - hourglass transformer → Sanduhr-Transformer
 - hyperscaler → Hyperscaler — der Hyperscaler
 - identity path → Identitätspfad
+- image (2D pixel array) → das Bild
 - Image Models → Bildmodelle
 - imitation learning → Imitationslernen
 - immediate basin → unmittelbares Einzugsgebiet
@@ -502,6 +512,7 @@ compaction is in git history.
 - initializer → Initialisierer
 - inked or blank (binary pixels) → gesetzt oder leer
 - inpainting → Inpainting — das Inpainting
+- input / output → die Eingabe / die Ausgabe
 - input projection → Eingabeprojektion
 - instance noise → Instance Noise — das
 - instance normalization → Instanznormalisierung
@@ -619,6 +630,7 @@ compaction is in git history.
 - lower confidence bound → untere Konfidenzschranke
 - lower envelope → untere Einhüllende
 - machine epsilon → Maschinenepsilon
+- machine learning → das maschinelle Lernen
 - machine precision → Maschinengenauigkeit
 - magic (IPython) → Magic-Befehl — der Magic-Befehl
 - major tick → Hauptteilstrich
@@ -772,6 +784,7 @@ compaction is in git history.
 - operator-splitting methods → Verfahren zur Operatorzerlegung
 - optimal control → optimale Regelung
 - optimistic gradient descent → optimistischer Gradientenabstieg
+- optimizer → der Optimierer
 - oracle → Orakel
 - order (number of tensor axes) → Ordnung
 - order-agnostic autoregression → Autoregression in beliebiger Reihenfolge
@@ -794,11 +807,13 @@ compaction is in git history.
 - pairing divergence → Paardivergenz
 - pairwise summation → paarweise Summation
 - parallelotope → Parallelotop — von Kantenvektoren aufgespannter n-dimensionaler Körper
+- parameter → der Parameter
 - parameter memory → Parameterspeicher
 - parent / child (computation graph) → direkter Vorgänger / direkter Nachfolger
 - Pareto frontier → Pareto-Front
 - partial noising → partielles Verrauschen
 - partition (Riemann sum) → Zerlegung
+- patch (image region) → der Ausschnitt
 - patch matrix → Ausschnittsmatrix — one input patch per window position, written as a row
 - patch size → Patch-Größe
 - patch token → Patch-Token
@@ -853,6 +868,7 @@ compaction is in git history.
 - position table → Positionstabelle
 - position-aware keys → Schlüssel mit Positionsinformation
 - positive predictive value → positiver Vorhersagewert
+- post-training → das Post-Training
 - potential-based shaping → potentialbasierte Belohnungsgestaltung
 - pre-activation → Präaktivierung — not Voraktivierung (used once in mlp-implementation)
 - pre-norm / post-norm → vorgeschaltete / nachgeschaltete Normalisierung — short Pre-Norm / Post-Norm
@@ -1121,10 +1137,12 @@ compaction is in git history.
 - stable rank → stabiler Rang
 - stable spiral / unstable spiral (fixed point type) → stabiler Spiralpunkt / instabiler Spiralpunkt — für die Bahn „Spirale“
 - stable–then–decay → Plateau mit anschließendem Abfall — name Warmup–Stable–Decay (WSD) kept; name the three phases on introduction
+- stack (layers or data structure) → der Stapel; stapeln
 - stack frame → Aufrufrahmen — der Aufrufrahmen
 - stage cost → Stufenkosten
 - stage depth/width → Stufentiefe/Stufenbreite
 - stale output → veraltete Ausgabe
+- standard normal distribution → die Standardnormalverteilung
 - standard parametrization → Standardparametrisierung
 - star allreduce → Stern-Allreduce
 - start-state distribution → Verteilung der Startzustände
@@ -1294,6 +1312,7 @@ compaction is in git history.
 - velocity field → Geschwindigkeitsfeld
 - velocity loss → Geschwindigkeitsverlust
 - verifier → Prüfprogramm
+- vertical → vertikal
 - view (tensor) → Sicht
 - volume factor → Volumenfaktor
 - wake word → das Aktivierungswort
@@ -1311,6 +1330,7 @@ compaction is in git history.
 - Where's Waldo → Wo ist Walter?
 - width excess → Überschreitung der Sollbreite
 - width multiplier → Breitenfaktor
+- window → das Fenster
 - window length → Fensterlänge
 - windowed layer → Fensterschicht
 - wiring → Verschaltung

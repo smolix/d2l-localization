@@ -89,7 +89,7 @@ Die Tiefe eines Plans ist eine Stellgröße wie das $n$ der $n$-Schritt-Erträge
 ### Random Shooting
 
 <!--en:e4f32593-->
-Eine Drehmomentfolge im Modell auszuprobieren kostet einige Matrixmultiplikationen und keinen einzigen realen Schritt. Die einfachste Suche nutzt das direkt. Nehmen wir an, das Pendel hängt unten in Ruhe. Wir ziehen fünf zufällige Folgen von je 25 Drehmomenten, simulieren jede im eben angepassten Modell und summieren ihre vorhergesagten Belohnungen:
+Eine Drehmomentfolge im Modell auszuprobieren kostet einige Matrizenmultiplikationen und keinen einzigen realen Schritt. Die einfachste Suche nutzt das direkt. Nehmen wir an, das Pendel hängt unten in Ruhe. Wir ziehen fünf zufällige Folgen von je 25 Drehmomenten, simulieren jede im eben angepassten Modell und summieren ihre vorhergesagten Belohnungen:
 
 <!--en:f47fca04-->
 Bliebe das Pendel 25 Schritte lang in Ruhe, verlöre es etwa $25 \times 9.9 \approx 247$ Punkte. Die fünf Vorhersagen für den Ertrag liegen deutlich über diesem Ergebnis und nur wenige Punkte auseinander. Für die letzte Spalte spielen wir dieselben fünf Folgen vom selben Zustand aus in der realen Umgebung durch. Dabei verlieren wir zwischen 223 und 242 Punkten. Wenn wir das Pendel unten leicht ins Schwingen bringen, sparen wir gegenüber der Ruhelage also 5 bis 24 Punkte. Das Modell sagt dagegen eine Ersparnis von 60 bis 80 Punkten vorher. Bei jeder Folge liegt es um 40 bis 70 Punkte zu hoch. Der Grund liegt vermutlich in der Abdeckung durch die Daten. In der Zufallsepisode durchlief das Pendel den tiefsten Punkt mit hoher Geschwindigkeit. Das Modell sah es dort nie annähernd in Ruhe und sagt für diesen Zustand zu hohe Belohnungen vorher. Trotzdem ist die Folge mit dem höchsten vorhergesagten Ertrag auch in der realen Umgebung die beste der fünf. Zur Auswahl unter den Kandidaten genügt ihre Rangfolge, ihre Werte brauchen wir nicht. Wir würden also diese Folge wählen und ihr erstes Drehmoment anwenden. Schon in diesem kleinen Beispiel stellt sich die Frage, wie weit wir dem Modell vertrauen können: Seine Werte sind falsch, seine Wahl ist richtig.
@@ -233,7 +233,7 @@ Ein Übergang hält fest, wie sich die Umgebung verändert. Passen wir ein Netz 
 <!--en:c333293f-->
 1. [code] **Die Kreuzentropiemethode.** Die *Kreuzentropiemethode* :cite:`Rubinstein.Kroese.2004` wiederholt Random Shooting für jede Aktion mehrmals und passt die Verteilung, aus der sie zieht, erneut an die besten Kandidaten an.
     1. Ändern Sie `plan` so, dass die Funktion fünf Runden durchläuft. Setzen Sie nach jeder Runde für jedes Drehmoment des Plans den Mittelwert und die Standardabweichung auf die entsprechenden Werte der besten 50 von 500 Kandidaten. Ziehen Sie die nächsten 500 Kandidaten aus dieser Gauß-Verteilung.
-    1. Vergleichen Sie die Testscores nach 600 realen Schritten und die Anzahl der Modellauswertungen pro Aktion mit den Ergebnissen für Random Shooting mit Initialisierung aus dem bisherigen Plan in diesem Abschnitt.
+    1. Vergleichen Sie die Test-Scores nach 600 realen Schritten und die Anzahl der Modellauswertungen pro Aktion mit den Ergebnissen für Random Shooting mit Initialisierung aus dem bisherigen Plan in diesem Abschnitt.
     1. Führen Sie das Verfahren ohne diese Initialisierung aus. Beginnen Sie jeden Schritt mit einem mittleren Drehmoment von null und einer Standardabweichung von $c$. Ersetzt die Verfeinerung innerhalb eines Schritts die Verfeinerung über mehrere Schritte hinweg?
    :exlabel:`ex_model-based-cem`
 
@@ -411,7 +411,7 @@ Im Zustand $s$ zieht **Random Shooting** insgesamt $J$ mögliche Aktionsfolgen $
 [Implementierung der Suche]{.kicker}
 
 <!--en:31af908f-->
-Für einen Batch von $B$ Zuständen erzeugt `plan` aus einer anfänglichen Aktionsfolge über $n$ Schritte durch Störung `num_cand = 500` Kandidaten (die unveränderte Folge hat Index $0$). Die Funktion begrenzt Drehmomente auf $[-c, c]$ und wertet alle $B \times 500 \times 25$ Schritte mit einem einzigen Batch-Aufruf von `rollout_model` aus:
+Für einen Batch von $B$ Zuständen erzeugt `plan` aus einer anfänglichen Aktionsfolge über $n$ Schritte durch Störung `num_cand = 500` Kandidaten (die unveränderte Folge hat Index $0$). Die Funktion begrenzt Drehmomente auf $[-c, c]$ und wertet alle $B \times 500 \times 25$ Schritte mit einem einzigen Batchaufruf von `rollout_model` aus:
 
 <!--en:8194af88-->
 ::: {.slide title="Implementierung der MPC mit gleitendem Horizont und bisherigem Plan"}
@@ -531,7 +531,7 @@ Begründen Sie Ihre Antworten auf diese drei Fragen zum Entwurf modellbasierter 
 3. **Modellensembles:** Sie trainieren ein Ensemble von $M = 5$ Dynamiknetzen $\hat{f}_{\phi_1}, \dots, \hat{f}_{\phi_5}$ mit verschiedenen zufälligen Initialisierungen an der einzigen Zufallsepisode mit Startwert 4. Wo weichen ihre Vorhersagen am stärksten voneinander ab?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:8e1a8e21-->
 1. Bei **$n = 5$ ($0.25\text{ s}$)** reicht der Horizont nicht aus, um zu erkennen, dass sich die Energiezufuhr am tiefsten Punkt $20$ Schritte später nahe der aufrechten Lage auszahlt. Bei **$n = 100$ ($5.0\text{ s}$)** pflanzen sich die Fehler ohne Rückführung so weit fort, dass die für späte Schritte vorhergesagten Belohnungen nur noch Rauschen sind.

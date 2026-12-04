@@ -503,7 +503,7 @@ Die folgenden drei Fragen bearbeiten:
 3. Bei konstantem Abklingfaktor $a = 0.95$: Wie groß ist die effektive Anzahl $1/(1 - a)$ der erhaltenen früheren Paare, und wie groß ist die maximale erwartete quadratische Interferenz $1/((1 - a^2)d_k)$ bei $d_k = 64$?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:803a563c-->
 1. $8$ Köpfe der Größe $32 \times 32$ speichern $8 \times 1{,}024 = \mathbf{8{,}192\text{ entries}}$. Für $4$ Köpfe der Größe $64 \times 64$ sind es $4 \times 4{,}096 = \mathbf{16{,}384\text{ entries}}$, also **doppelt so viele Zustandseinträge und eine um den Faktor $\sim 2\times$ höhere Paarkapazität** bei exakt gleicher Parameteranzahl in $W_{qkv}$.

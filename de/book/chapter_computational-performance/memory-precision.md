@@ -108,7 +108,7 @@ Die Aufzeichnung beginnt bei $12N$ (Gewichte und zwei Adam-Momente). Die Belegun
 ## Gemischte Genauigkeit
 
 <!--en:cd8e49be-->
-Beim Training mit gemischter Genauigkeit (:numref:`sec_numerics`) bleiben Hauptgewichte, Gradienten, Momentschätzungen des Optimierers, Normalisierungen, Residualstrom und Verlust in fp32. Matrixmultiplikationen und Zwischenaktivierungen berechnen wir dagegen mit 16-Bit-Gleitkommazahlen. Dafür eignet sich bf16, dessen 8-Bit-Exponent denselben Wertebereich abdeckt wie bei fp32 und das daher ohne Loss-Scaling auskommt, oder fp16 mit Loss-Scaling (:numref:`subsec_loss_scaling`).
+Beim Training mit gemischter Genauigkeit (:numref:`sec_numerics`) bleiben Hauptgewichte, Gradienten, Momentschätzungen des Optimierers, Normalisierungen, Residualstrom und Verlust in fp32. Matrizenmultiplikationen und Zwischenaktivierungen berechnen wir dagegen mit 16-Bit-Gleitkommazahlen. Dafür eignet sich bf16, dessen 8-Bit-Exponent denselben Wertebereich abdeckt wie bei fp32 und das daher ohne Loss-Scaling auskommt, oder fp16 mit Loss-Scaling (:numref:`subsec_loss_scaling`).
 
 <!--en:a4c55054-->
 Die beiden Eingaben aus dem Residualstrom für die Normalisierungen eines Blocks bleiben in fp32 (4 Byte pro Wert). Von den rund $20d$ gespeicherten Werten pro Block wechseln die übrigen 18 Vektoren der Blockbreite zu bf16 (2 Byte pro Wert). Damit sinkt der Speicherbedarf der Aktivierungen eines Blocks auf etwa das $(2 \cdot 4 + 18 \cdot 2) / (20 \cdot 4) = 0.55$-Fache des fp32-Bedarfs:
@@ -144,7 +144,7 @@ Beim blockweisen Checkpointing speichern die 18 Blöcke zusammen nur $18 \times 
 Vermessen wir das blockweise Checkpointing für 4 aufeinanderfolgende Blöcke mit zwei Sequenzen zu je 1024 Token. Für die vier Blockeingaben und die abschließende Ausgabe erwarten wir zusammen $5 \times 4d = 40$ KiB/Token:
 
 <!--en:05212c61-->
-Mit Checkpointing belegen die gespeicherten Tensoren genau die vorhergesagten 40 KiB/Token. Der Spitzenbedarf für Aktivierungen sinkt deutlich, und die Schrittzeit steigt um rund 25% (unter der Obergrenze von 33% für einen zusätzlichen Vorwärtsdurchlauf). Bei der *selektiven Neuberechnung* (selective recomputation) :cite:`Korthikanti.Casper.Lym.ea.2022` speichern wir die Ergebnisse der kostspieligen Matrixmultiplikationen. Statt eines ganzen Blocks berechnen wir nur die günstigen elementweisen Aktivierungen wie das Gate-Produkt von SwiGLU neu (Aufgabe :exref:`ex_mp-selective`).
+Mit Checkpointing belegen die gespeicherten Tensoren genau die vorhergesagten 40 KiB/Token. Der Spitzenbedarf für Aktivierungen sinkt deutlich, und die Schrittzeit steigt um rund 25% (unter der Obergrenze von 33% für einen zusätzlichen Vorwärtsdurchlauf). Bei der *selektiven Neuberechnung* (selective recomputation) :cite:`Korthikanti.Casper.Lym.ea.2022` speichern wir die Ergebnisse der kostspieligen Matrizenmultiplikationen. Statt eines ganzen Blocks berechnen wir nur die günstigen elementweisen Aktivierungen wie das Gate-Produkt von SwiGLU neu (Aufgabe :exref:`ex_mp-selective`).
 
 <!--en:5e8834c9-->
 ## Gradientenakkumulation
@@ -460,7 +460,7 @@ Gemischte Genauigkeit verbessert vor allem die **Geschwindigkeit**. Ein Benchmar
 - **Skalares `fp32` $\to$ `tf32` auf Tensor Cores ($\sim 1.5\times$):** Gleiche theoretische Obergrenze von $82.6\text{ TFLOP/s}$ und weiterhin 32 Bit pro gespeichertem Wert. Die Kachelbefehle der Tensor Cores erreichen jedoch $\sim 90\%$ Auslastung gegenüber $\sim 60\%$ auf skalaren ALUs.
 
 <!--en:7b5ae469-->
-- **Tensor Cores mit `tf32` $\to$ `bf16` ($1.5\text{--}1.75\times$):** Die Zeit für die Matrixmultiplikationen halbiert sich auf $\sim 6.7\text{ ms}$. Die bandbreitenbegrenzte SGD-Aktualisierung in `fp32` ($1.3\text{ ms}$) und die Typumwandlungen der Gewichte dauern gleich lange.
+- **Tensor Cores mit `tf32` $\to$ `bf16` ($1.5\text{--}1.75\times$):** Die Zeit für die Matrizenmultiplikationen halbiert sich auf $\sim 6.7\text{ ms}$. Die bandbreitenbegrenzte SGD-Aktualisierung in `fp32` ($1.3\text{ ms}$) und die Typumwandlungen der Gewichte dauern gleich lange.
 
 <!--en:8a4c6133-->
 ::: {.slide title="Aktivierungs-Checkpointing: O(L) Eingaben, interne Aktivierungen für einen Block"}
@@ -511,7 +511,7 @@ Bei 4 aufeinanderfolgenden Blöcken ($d = 2048$ in `float32`) speichert Checkpoi
 Sobald blockweises Checkpointing den Speicherbedarf aller 18 Blöcke auf $144\text{ KiB/token}$ gesenkt hat, helfen zwei Verfeinerungen bei den verbleibenden Engpässen:
 
 <!--en:ab201ab3-->
-- **Selektive Neuberechnung (Korthikanti et al., 2022):** Matrixmultiplikationen verursachen die meisten FLOPs eines Blocks. Elementweise Operationen beanspruchen dagegen den meisten Aktivierungsspeicher ($\sim 5d$ Werte für aktiviertes Gate und Produkt bei SwiGLU oder $T \times T$ Attention-Scores ohne Fusion). Die Ausgaben von `mm` zwischenzuspeichern und nur günstige elementweise Operationen neu zu berechnen spart viel Speicher bei fast unveränderter FLOP-Anzahl.
+- **Selektive Neuberechnung (Korthikanti et al., 2022):** Matrizenmultiplikationen verursachen die meisten FLOPs eines Blocks. Elementweise Operationen beanspruchen dagegen den meisten Aktivierungsspeicher ($\sim 5d$ Werte für aktiviertes Gate und Produkt bei SwiGLU oder $T \times T$ Attention-Scores ohne Fusion). Die Ausgaben von `mm` zwischenzuspeichern und nur günstige elementweise Operationen neu zu berechnen spart viel Speicher bei fast unveränderter FLOP-Anzahl.
 
 <!--en:5e1bf855-->
 - **Abschnittsweise Ausgabeprojektion und Kreuzentropieverlust:** Ausgabe-Logits und Verlust ($a_{\textrm{out}} + \Delta \approx 605\text{ KiB/token}$) benötigen nun **$4\times$ so viel Speicher pro Token wie alle 18 Blöcke mit Checkpointing zusammen**. Ausgabeprojektion und Kreuzentropie für Gruppen von je $1{,}024$ Token innerhalb eines Checkpoints auswerten. Damit entfällt die Speicherspitze der Breite $V$ bei nur $2dV / (6N) \approx 3\%$ zusätzlichen FLOPs.

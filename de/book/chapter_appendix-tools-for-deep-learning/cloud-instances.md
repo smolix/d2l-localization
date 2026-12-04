@@ -127,7 +127,7 @@ Die meisten Notebooks dieses Buchs benötigen weniger als 8 GB GPU-Speicher. Jed
 <!--en:2294243a-->
 ## Übungen
 
-<!--en:a6b18485-->
+<!--en:c409e02e was=a6b18485 from=en-2026.11.27-->
 1. [code] **Maximaler Speicherbedarf und Batchgröße.** Die meisten Notebooks dieses Buchs benötigen weniger als 8 GB GPU-Speicher. Eine Karte mit 24 GB aus :numref:`tab_cloud_prices` bietet daher Platz für einen größeren Batch. Führen Sie das Fine-Tuning des Encoders aus :numref:`sec_lm_bert` auf einer GPU aus, zum Beispiel in einem gehosteten Notebook (:numref:`sec_hosted_notebooks`). Verwenden Sie einmal die dort angegebene Batchgröße und einmal die Hälfte. Erfassen Sie für beide Läufe die Spitzenwerte aller drei in :numref:`fig_bg_allocator` dargestellten Größen für den GPU-Speicher.
     1. Welche der drei Größen entscheidet, ob der Speicher einer Karte für den Lauf ausreicht, und warum?
     1. Passen Sie eine lineare Funktion an, die den Spitzenwert dieser Größe in Abhängigkeit von der Batchgröße beschreibt. Sagen Sie die maximale Batchgröße für eine Karte mit 24 GB und für eine mit 80 GB vorher. Welchen Teil des Speicherbedarfs beschreibt der Achsenabschnitt?

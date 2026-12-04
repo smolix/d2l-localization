@@ -15,11 +15,11 @@ Um zu verstehen, was trainierte Attention-Köpfe berechnen, übernehmen wir die 
 ### QK- und OV-Schaltkreise
 
 <!--en:6520a2c0-->
-In `TinyCharLM` (:numref:`subsec_tinycharlm`) durchlaufen die Token-Einbettungen $\mathbf{e}_{x_i} \in \mathbb{R}^d$ ($d = 128$) insgesamt $N$ Residualblöcke. Jeder Block besteht aus $H = 4$ Köpfen für kausale Attention mit der Breite $d_h =
+In `TinyCharLM` (:numref:`subsec_tinycharlm`) durchlaufen die Tokeneinbettungen $\mathbf{e}_{x_i} \in \mathbb{R}^d$ ($d = 128$) insgesamt $N$ Residualblöcke. Jeder Block besteht aus $H = 4$ Köpfen für kausale Attention mit der Breite $d_h =
 d/H = 32$ und kommt ohne MLP, Normalisierung und Bias-Terme aus. Am Ende steht die Ausgabeprojektion $\mathbf{E} \in \mathbb{R}^{|\mathcal{V}| \times d}$, deren Gewichte an die Einbettung gekoppelt sind.
 
 <!--en:fc500027-->
-Schreiben wir die Token-Vektoren als Spaltenvektoren $\mathbf{h}_j \in \mathbb{R}^d$. Jeder Kopf projiziert $\mathbf{h}_j$ mit $\mathbf{W}_v \in \mathbb{R}^{d_h \times d}$ und bildet die gewichtete Summe $\sum_{j \le i} \alpha_{ij} \mathbf{W}_v
+Schreiben wir die Tokenvektoren als Spaltenvektoren $\mathbf{h}_j \in \mathbb{R}^d$. Jeder Kopf projiziert $\mathbf{h}_j$ mit $\mathbf{W}_v \in \mathbb{R}^{d_h \times d}$ und bildet die gewichtete Summe $\sum_{j \le i} \alpha_{ij} \mathbf{W}_v
 \mathbf{h}_j$. Wir zerlegen die Ausgabematrix des Blocks in $H$ Spaltenblöcke $\mathbf{W}_o \in \mathbb{R}^{d \times d_h}$, einen pro Kopf. Damit lassen sich Verkettung und anschließende Projektion als Summe unabhängiger Beiträge der Köpfe schreiben:
 
 <!--en:a0c5bf54-->
@@ -58,7 +58,7 @@ Der Ausgabekopf mit gekoppelten Gewichten liefert die Logits $\mathbf{z}_i = \ma
 Entwickeln wir :eqref:`eq_stream-update` nach der Tiefe, erkennen wir, welche Funktionen $N$ Attention-Schichten darstellen können:
 
 <!--en:30bdff45-->
-* **Kein Block ($N = 0$):** $\mathbf{z}_i = \mathbf{E}\,\mathbf{e}_{x_i}$. Damit lassen sich die Logits für Token-Bigramme nur so weit modellieren, wie es die symmetrische, positiv semidefinite Gram-Matrix $\mathbf{E}\mathbf{E}^\top$ zulässt (Aufgabe :exref:`ex_what-attention-computes-tied-bigrams`).
+* **Kein Block ($N = 0$):** $\mathbf{z}_i = \mathbf{E}\,\mathbf{e}_{x_i}$. Damit lassen sich die Logits für Tokenbigramme nur so weit modellieren, wie es die symmetrische, positiv semidefinite Gram-Matrix $\mathbf{E}\mathbf{E}^\top$ zulässt (Aufgabe :exref:`ex_what-attention-computes-tied-bigrams`).
 
 <!--en:510045ab-->
 * **Ein Block ($N = 1$):**
@@ -144,7 +144,7 @@ Der Zugriff auf Position $j$ führt nur dann zur Vorhersage von $x_j$, wenn der 
 als die Erhöhung des Logits für das Token $b$, wenn die Summe der OV-Schaltkreise eines Blocks den mittleren Vektor $\bar{\mathbf{h}}_a$ des Residualstroms an Positionen mit Token $a$ liest (oder die ursprüngliche Einbettung $\mathbf{e}_a$). Bei einem kopierenden OV-Schaltkreis liegt das Zeilenmaximum auf der Diagonalen ($b = a$), und zwar in fast allen $64$ Zeilen (bei Zufall beträgt der Anteil $1/64 \approx 0.02$):
 
 <!--en:5c509a52-->
-Wir werten `diagonal_share(copy_matrix(...))` für alle drei Trainingsläufe mit zwei Blöcken aus, sowohl für den gemittelten Residualstrom $\bar{\mathbf{h}}_a$ aus Block 1 als auch für die ursprünglichen Token-Einbettungen $\mathbf{e}_a$. Außerdem untersuchen wir das Kontrollmodell mit einem Block. Der OV-Schaltkreis bildet jeweils eine Kopiermatrix, deren Zeilenmaxima fast alle auf der Diagonalen liegen:
+Wir werten `diagonal_share(copy_matrix(...))` für alle drei Trainingsläufe mit zwei Blöcken aus, sowohl für den gemittelten Residualstrom $\bar{\mathbf{h}}_a$ aus Block 1 als auch für die ursprünglichen Tokeneinbettungen $\mathbf{e}_a$. Außerdem untersuchen wir das Kontrollmodell mit einem Block. Der OV-Schaltkreis bildet jeweils eine Kopiermatrix, deren Zeilenmaxima fast alle auf der Diagonalen liegen:
 
 <!--en:81054cb5-->
 Zwei Einzelheiten sind aufschlussreich. (1) *Auch* das Kontrollmodell mit einem Block lernt eine diagonale OV-Kopiermatrix. OV-Kopieren ohne K-Komposition mit dem QK-Schaltkreis reicht also nicht aus, um Nachfolger im Kontext zu finden (siehe Aufgabe :exref:`ex_what-attention-computes-k-composition`). (2) Block 2 kopiert zuverlässiger aus dem Residualstrom $\bar{\mathbf{h}}_a$ von Block 1 als aus den ursprünglichen Einbettungen $\mathbf{e}_a$ allein. Bei diesen schwankt der Anteil der Zeilenmaxima auf der Diagonalen von Lauf zu Lauf stark.
@@ -168,7 +168,7 @@ Entfernen wir die Vorgängerköpfe aus Block 1, fällt die Genauigkeit bei spät
 ### Generalisierung auf unbekannte Muster
 
 <!--en:8684f784-->
-Da es $64^{16} \approx 8 \times 10^{28}$ mögliche Muster gibt, ist jede Testsequenz neu. In der Trainingsverteilung sind alle Token-Paare gleich wahrscheinlich. Sobald ein Token und sein Nachfolger im Kontextfenster einmal gemeinsam aufgetreten sind, verknüpft der Induktionsschaltkreis sie miteinander. Das ist eine elementare Form des *In-Context-Lernens* (in-context learning):
+Da es $64^{16} \approx 8 \times 10^{28}$ mögliche Muster gibt, ist jede Testsequenz neu. In der Trainingsverteilung sind alle Tokenpaare gleich wahrscheinlich. Sobald ein Token und sein Nachfolger im Kontextfenster einmal gemeinsam aufgetreten sind, verknüpft der Induktionsschaltkreis sie miteinander. Das ist eine elementare Form des *In-Context-Lernens* (in-context learning):
 
 <!--en:52f1826f-->
 Die Genauigkeit springt von $1/64$ bei der ersten Kopie (auch beim erneuten Beginn des Musters an Position $t = 24$, wo dem inhaltlichen Abgleich noch kein wiederholtes Token vorliegt) auf etwa $0.8$ an Position $25$ und wenige Positionen später auf über $0.9$.
@@ -254,7 +254,7 @@ Jeder Attention-Kopf wirkt über zwei Matrizen vom Rang höchstens $d_h$ auf den
 <!--en:4af21001-->
 1. [code] **Die Abkürzung ohne Bias-Terme.** Das Modell mit festem Versatz aus :numref:`subsec_fixed-offset-shortcut` hat Bias-Terme in den Projektionen.
     1. Die Abfrage und der Schlüssel eines Kopfes seien vor der Rotation an jeder Position dieselben konstanten Vektoren $\mathbf{q}$ und $\mathbf{k}$. Zeigen Sie mit $\mathbf{R}_i^\top \mathbf{R}_j = \mathbf{R}_{j-i}$, dass der Score nur vom Versatz $j - i$ abhängt. Erklären Sie, wie sich $\mathbf{q}$ und $\mathbf{k}$ so wählen lassen, dass der Score beim Versatz $-31$ am größten ist.
-    1. Ohne Bias-Terme ist jede Abfrage und jeder Schlüssel eine lineare Funktion des Residualstroms. Was müssen die Token-Einbettungen enthalten, damit ein Kopf nahezu konstante Abfragen und Schlüssel erzeugen kann?
+    1. Ohne Bias-Terme ist jede Abfrage und jeder Schlüssel eine lineare Funktion des Residualstroms. Was müssen die Tokeneinbettungen enthalten, damit ein Kopf nahezu konstante Abfragen und Schlüssel erzeugen kann?
     1. Trainieren Sie das Modell mit einem Block aus dem Text dreimal mit `bias=False`. Geben Sie die Genauigkeit bei der zweiten Kopie und das Attention-Gewicht jedes Kopfes 31 Positionen zurück an. Wie zuverlässig bildet sich die Abkürzung ohne Bias-Terme, und hält sie dem Test mit Periode 24 stand?
    :exlabel:`ex_what-attention-computes-shortcut-bias`
 
@@ -364,7 +364,7 @@ Attention-Schaltkreise: Residualstrom, QK/OV-Zerlegung und Induktionsköpfe<br>*
 [Der Residualstrom]{.kicker}
 
 <!--en:40e02f78-->
-- Ausgehend von der Token-Einbettung $\mathbf{h}_i^{(0)} = \mathbf{e}_{x_i}$ addiert jeder Block $\ell = 1, \ldots, N$ die Ausgaben seiner Köpfe direkt zum bisherigen Vektor an Position $i$:
+- Ausgehend von der Tokeneinbettung $\mathbf{h}_i^{(0)} = \mathbf{e}_{x_i}$ addiert jeder Block $\ell = 1, \ldots, N$ die Ausgaben seiner Köpfe direkt zum bisherigen Vektor an Position $i$:
   $$\mathbf{h}_i^{(\ell)} = \mathbf{h}_i^{(\ell-1)} + \sum_{m=1}^H \sum_{j \le i} \alpha_{ij}^{\ell m}\,\mathbf{W}_{\mathrm{OV}}^{\ell m}\,\mathbf{h}_j^{(\ell-1)}$$
 
 <!--en:27aba8c1-->
@@ -550,7 +550,7 @@ Korrelationen in Attention-Karten oder Gewichten belegen keine Kausalität. Um z
 [Mustervervollständigung nach einmaliger Beobachtung]{.kicker}
 
 <!--en:0f3c7333-->
-- Bei $64^{24} \approx 2.2 \times 10^{43}$ möglichen Mustern der Länge $24$ hat das Modell keines der Testmuster im Training gesehen. Alle Token-Übergänge sind a priori gleich wahrscheinlich.
+- Bei $64^{24} \approx 2.2 \times 10^{43}$ möglichen Mustern der Länge $24$ hat das Modell keines der Testmuster im Training gesehen. Alle Tokenübergänge sind a priori gleich wahrscheinlich.
 
 <!--en:33c9b25f-->
 - **Erste Kopie ($t < 24$):** Die Genauigkeit liegt auf dem Zufallsniveau von $1/64 \approx 0.016$.

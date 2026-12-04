@@ -113,7 +113,7 @@ Pre-Norm normalisiert die Eingabe $\mathbf{X}$ der Attention-Teilschicht. Innerh
 **QK-Norm** wendet in jedem Kopf `RMSNorm` der Breite $d_h$ auf $\mathbf{Q}$ und $\mathbf{K}$ an, unmittelbar bevor die Attention-Scores berechnet werden. Nach der Cauchy-Schwarz-Ungleichung ist das Skalarprodukt zweier Vektoren mit quadratischem Mittel eins betragsmäßig durch $d_h$ beschränkt. Der Betrag des skalierten Logits $\mathbf{q}_i^\top \mathbf{k}_j / \sqrt{d_h}$ ist daher höchstens $\sqrt{d_h}$ (bei zufälligen Richtungen hat das Logit Varianz eins), unabhängig davon, wie groß $\|\mathbf{W}_q\|$ und $\|\mathbf{W}_k\|$ werden:
 
 <!--en:3cc4f5fd-->
-Skalieren wir $Q$ und $K$ ohne QK-Norm mit $\lambda = 4\times$ bzw. $\lambda = 16\times$, wächst die Standardabweichung der Logits quadratisch (um den Faktor $\approx 16$ bzw. $\approx 256$), und die Entropie der Softmax-Verteilung fällt gegen null. Wenden wir `rms_norm` auf $Q$ und $K$ an, bleiben die Streuung der Logits und die Attention-Entropie von der Gewichtsskala vollkommen unabhängig.
+Skalieren wir $Q$ und $K$ ohne QK-Norm mit $\lambda = 4\times$ beziehungsweise $\lambda = 16\times$, wächst die Standardabweichung der Logits quadratisch (um den Faktor $\approx 16$ bzw. $\approx 256$), und die Entropie der Softmax-Verteilung fällt gegen null. Wenden wir `rms_norm` auf $Q$ und $K$ an, bleiben die Streuung der Logits und die Attention-Entropie von der Gewichtsskala vollkommen unabhängig.
 
 <!--en:ca6d3eb0-->
 ## Das Feedforward-Netz: von GELU zu SwiGLU

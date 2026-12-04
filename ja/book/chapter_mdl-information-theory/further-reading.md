@@ -86,7 +86,7 @@
 ### Wasserstein GAN におけるリプシッツクリティック
 
 <!--en:295af25a-->
-:numref:`sec_mdl-optimal-transport` のカントロヴィチ・ルビンシュタイン双対（Kantorovich–Rubinstein dual）はリプシッツ定数 1 の関数（1-Lipschitz function）全体にわたって最適化を行うが、通常のニューラルネットワークはそのままではこの制約を満たさない。:numref:`sec_gan_objectives` ではこれを課す 3 つの主要な手法（重みクリッピング、スペクトル正規化、勾配ペナルティ）を比較し、:numref:`sec_gan_convergence` では勾配ペナルティを詳しく調べている。とりわけ :citet:`Gulrajani.Ahmed.Arjovsky.ea.2017` のペナルティは、実サンプルと生成サンプルの間を補間したランダムな点においてクリティックの勾配ノルムを 1 に近づけるものであり、これは対応づけられた点を結ぶ輸送半直線（transport ray）に沿って最適クリティックが傾き 1 をもつという幾何学的事実を反映している（演習問題 :exref:`ex_mdl-test-functions-transport-optimal-critics`d、:numref:`sec_mdl-test-functions-transport`）。
+:numref:`sec_mdl-optimal-transport` のカントロヴィッチ・ルビンシュタイン双対（Kantorovich–Rubinstein dual）はリプシッツ定数 1 の関数（1-Lipschitz function）全体にわたって最適化を行うが、通常のニューラルネットワークはそのままではこの制約を満たさない。:numref:`sec_gan_objectives` ではこれを課す 3 つの主要な手法（重みクリッピング、スペクトル正規化、勾配ペナルティ）を比較し、:numref:`sec_gan_convergence` では勾配ペナルティを詳しく調べている。とりわけ :citet:`Gulrajani.Ahmed.Arjovsky.ea.2017` のペナルティは、実サンプルと生成サンプルの間を補間したランダムな点においてクリティックの勾配ノルムを 1 に近づけるものであり、これは対応づけられた点を結ぶ輸送半直線（transport ray）に沿って最適クリティックが傾き 1 をもつという幾何学的事実を反映している（演習問題 :exref:`ex_mdl-test-functions-transport-optimal-critics`d、:numref:`sec_mdl-test-functions-transport`）。
 
 <!--en:7f1cebf5-->
 ### スタイン変分勾配降下法
@@ -185,7 +185,7 @@
 - [f-GAN: Training Generative Neural Samplers using Variational Divergence Minimization — Nowozin et al.](https://arxiv.org/abs/1606.00709)：:numref:`sec_mdl-f-gan-dual` で導出したとおり、任意の f ダイバージェンスがそのフェンシェル共役（Fenchel conjugate）による下界を通じて敵対的訓練（adversarial training）の目的関数を与えることを示している。
 
 <!--en:ebed8555-->
-- [A Kernel Two-Sample Test — Gretton et al.](https://jmlr.org/papers/v13/gretton12a.html)：:numref:`sec_mdl-ipm-mmd` で扱った最大平均値差異（maximum mean discrepancy）、その不偏 2 サンプル推定量、およびそれに基づく仮説検定を導入した論文である。
+- [A Kernel Two-Sample Test — Gretton et al.](https://jmlr.org/papers/v13/gretton12a.html)：:numref:`sec_mdl-ipm-mmd` で扱った最大平均値差異（maximum mean discrepancy）、その不偏 2 標本推定量、およびそれに基づく仮説検定を導入した論文である。
 
 <!--en:ac6b4748-->
 - [Wasserstein GAN — Arjovsky et al.](https://arxiv.org/abs/1701.07875)：サポートが重ならない場合でも勾配が有用な情報を保つよう、イェンセン・シャノン・ダイバージェンスを 1 次ワッサースタイン距離に置き換えた研究であり、:numref:`sec_mdl-optimal-transport` に対応する。

@@ -410,7 +410,7 @@ ist der Anteil der Kopfwürfe einschließlich dieser Pseudoanzahlen. Er liegt zw
 Ein feiner Unterschied ist wichtig. Wie vielen Würfen die A-priori-Verteilung entspricht, hängt von der betrachteten Kenngröße ab. Sind beide A-posteriori-Parameter größer als $1$, so beträgt der A-posteriori-Modus $(a+x-1)/(a+b+n-2)$. Zum Modus trägt die A-priori-Verteilung also $a-1$-mal Kopf und $b-1$-mal Zahl bei. Es gilt folgende Konvention: *$a$ und $b$ sind die Pseudoanzahlen für den A-posteriori-Mittelwert, $a-1$ und $b-1$ die für den A-posteriori-Modus*. Bei der gleichförmigen A-priori-Verteilung $\mathrm{Beta}(1,1)$ geht in den Mittelwert je ein virtueller Wurf mit Kopf und Zahl ein, in den Modus keiner.
 
 <!--en:0e08e91e-->
-Kehren wir zu unserer Münze mit gleichförmiger A-priori-Verteilung zurück. Bei 9-mal Kopf in 13 Würfen wird aus $\mathrm{Beta}(1,1)$ die Verteilung $\mathrm{Beta}(10,5)$. Ihr A-posteriori-Mittelwert beträgt $10/15=2/3$. Die klassische Formel dafür heißt *Laplacesche Sukzessionsregel*, $(x+1)/(n+2)$ :cite:`Laplace.1814`. Der Modus $9/13$ stimmt mit dem Maximum-Likelihood-Schätzwert überein, und die Standardabweichung beträgt $\sqrt{(2/3)(1/3)/16}\approx0.118$.
+Kehren wir zu unserer Münze mit gleichförmiger A-priori-Verteilung zurück. Bei 9-mal Kopf in 13 Würfen wird aus $\mathrm{Beta}(1,1)$ die Verteilung $\mathrm{Beta}(10,5)$. Ihr A-posteriori-Mittelwert beträgt $10/15=2/3$. Die klassische Formel dafür heißt *Nachfolgeregel von Laplace*, $(x+1)/(n+2)$ :cite:`Laplace.1814`. Der Modus $9/13$ stimmt mit dem Maximum-Likelihood-Schätzwert überein, und die Standardabweichung beträgt $\sqrt{(2/3)(1/3)/16}\approx0.118$.
 
 <!--en:4eab466e-->
 Beobachten wir hingegen 90-mal Kopf in 130 Würfen, konzentriert sich die A-posteriori-Verteilung stärker. Wir erhalten $\mathrm{Beta}(91,41)$ mit Mittelwert $0.689$ und Standardabweichung $0.040$. Bei der zehnfachen Anzahl von Würfen sinkt die Standardabweichung um den Faktor $2.9\approx\sqrt{133/16}$. Die A-posteriori-Unsicherheit nimmt mit der Rate $1/\sqrt n$ ab. Dieselbe Skalierung finden wir in :numref:`sec_mdl-statistics` für Standardfehler wieder.
@@ -814,13 +814,13 @@ Prüfung des Gumbel-Max-Verfahrens für $\mathbf{z} = (2, 1, 0.1, -1)$ mit $10^5
 | Konjugiertes Paar | A-priori-Dichte | Beobachtete Daten ($n$ Ziehungen) | A-posteriori-Aktualisierung | Anwendung im maschinellen Lernen |
 
 <!--en:7f97e97a-->
-| **Beta–Binomial** | $\mathrm{Beta}(\theta \mid a, b)$ | $x$-mal Kopf, $n - x$-mal Zahl | $\mathrm{Beta}(a + x,\ b + n - x)$ | Genauigkeit binärer Klassifikation und Klickraten in A/B-Tests |
+| **Beta-Binomial** | $\mathrm{Beta}(\theta \mid a, b)$ | $x$-mal Kopf, $n - x$-mal Zahl | $\mathrm{Beta}(a + x,\ b + n - x)$ | Genauigkeit binärer Klassifikation und Klickraten in A/B-Tests |
 
 <!--en:fcf0ad5f-->
-| **Gamma–Poisson** | $\mathrm{Gamma}(\lambda \mid a, b)$ | Gesamtanzahl $\sum_{i=1}^n x_i$ | $\mathrm{Gamma}(a + \sum_i x_i,\ b + n)$ | Ankunftsrate schätzen ($a$ Ereignisse in $b$ Zeitfenstern) |
+| **Gamma-Poisson** | $\mathrm{Gamma}(\lambda \mid a, b)$ | Gesamtanzahl $\sum_{i=1}^n x_i$ | $\mathrm{Gamma}(a + \sum_i x_i,\ b + n)$ | Ankunftsrate schätzen ($a$ Ereignisse in $b$ Zeitfenstern) |
 
 <!--en:3aae0783-->
-| **Dirichlet–Multinomial** | $\mathrm{Dir}(\mathbf{p} \mid \mathbf{a}) \propto \prod_{k=1}^K p_k^{a_k - 1}$ | Vektor der Klassenhäufigkeiten $\mathbf{x}$ | $\mathrm{Dir}(\mathbf{a} + \mathbf{x})$ | **Add-One-Glättung:** Anzahlen $(3,0,1)$ mit $\mathrm{Dir}(\mathbf{1}) \to$, Mittelwert $(4/7, 1/7, 2/7) \ne 0$ |
+| **Dirichlet-Multinomial** | $\mathrm{Dir}(\mathbf{p} \mid \mathbf{a}) \propto \prod_{k=1}^K p_k^{a_k - 1}$ | Vektor der Klassenhäufigkeiten $\mathbf{x}$ | $\mathrm{Dir}(\mathbf{a} + \mathbf{x})$ | **Add-One-Glättung:** Anzahlen $(3,0,1)$ mit $\mathrm{Dir}(\mathbf{1}) \to$, Mittelwert $(4/7, 1/7, 2/7) \ne 0$ |
 
 <!--en:19d0e625-->
 ::: {.slide title="Verständnisfragen zu Kumulanten, GLMs und Konjugiertheit"}

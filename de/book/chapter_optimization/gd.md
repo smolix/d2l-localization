@@ -143,7 +143,7 @@ Als Nächstes definieren wir $f(x) = x\cos(0.15\pi x)$ sowie die Funktionen `f_c
 Wir werten `f_cos_hess` an den beiden lokalen Minima aus und starten `gd` bei $x = 10$ mit $\eta \in \{0.5, 2\}$. So sehen wir, wie die Stabilitätsgrenze $2/\eta$ zwischen dem tiefen, scharfen Minimum und dem weniger tiefen, flachen Minimum auswählt:
 
 <!--en:65595e50-->
-Vom Startpunkt $x = 10$ aus konvergiert das Verfahren mit $\eta = 0.5$ ($2/\eta = 4 > 1.81$) rasch zum tiefen Minimum bei $x = 7.269$. Bei $\eta = 2$ ($2/\eta = 1 < 1.81$) ist das tiefe Minimum instabil ($1 - \eta f'' = -2.62$). Die Iterierte nähert sich stattdessen dem flacheren Minimum nahe $x = -1.83$, wo $f'' = 0.98 < 2/\eta$ gilt.
+Vom Startpunkt $x = 10$ aus konvergiert das Verfahren mit $\eta = 0.5$ ($2/\eta = 4 > 1.81$) rasch gegen das tiefe Minimum bei $x = 7.269$. Bei $\eta = 2$ ($2/\eta = 1 < 1.81$) ist das tiefe Minimum instabil ($1 - \eta f'' = -2.62$). Die Iterierte nähert sich stattdessen dem flacheren Minimum nahe $x = -1.83$, wo $f'' = 0.98 < 2/\eta$ gilt.
 
 <!--en:bcc1ee4c-->
 ## Am Rand der Stabilität
@@ -429,7 +429,7 @@ An jedem kritischen Punkt ($\nabla f(\mathbf{x}) = \mathbf{0}$) lässt sich die 
   - **Instabil ($\lambda > 2/\eta$):** Wegen $1 - \eta\lambda < -1$ verlassen die Iterierten das Einzugsgebiet.
 
 <!--en:b20f8be8-->
-- **Beispiel $f(x) = x\cos(0.15\pi x)$:** Bei $\eta = 0.5$ ($2/\eta = 4$) sind das tiefe, scharfe Minimum ($f'' = 1.81$) und das seichte, flache Minimum ($f'' = 0.98$) beide stabil. Steigt die Lernrate auf $\eta = 2.0$ ($2/\eta = 1$), wird das tiefe Minimum instabil (Faktor $-2.62$). Das Verfahren konvergiert dann zum flachen Minimum.
+- **Beispiel $f(x) = x\cos(0.15\pi x)$:** Bei $\eta = 0.5$ ($2/\eta = 4$) sind das tiefe, scharfe Minimum ($f'' = 1.81$) und das seichte, flache Minimum ($f'' = 0.98$) beide stabil. Steigt die Lernrate auf $\eta = 2.0$ ($2/\eta = 1$), wird das tiefe Minimum instabil (Faktor $-2.62$). Das Verfahren konvergiert dann gegen das flache Minimum.
 
 <!--en:5230d79b-->
 ::: {.slide title="Auswahl nach Schärfe bei η = 0.5 und η = 2.0"}
@@ -439,7 +439,7 @@ An jedem kritischen Punkt ($\nabla f(\mathbf{x}) = \mathbf{0}$) lässt sich die 
 
 <!--en:d7a6b308-->
 - Start bei $x_0 = 10$ für die Funktion $f(x) = x\cos(0.15\pi x)$:
-  - **$\eta = 0.5$ ($2/\eta = 4 > 1.81$):** Das Verfahren konvergiert rasch zum tiefen, schärferen Minimum bei $x = 7.269$.
+  - **$\eta = 0.5$ ($2/\eta = 4 > 1.81$):** Das Verfahren konvergiert rasch gegen das tiefe, schärfere Minimum bei $x = 7.269$.
   - **$\eta = 2.0$ ($2/\eta = 1 < 1.81$):** Das tiefe Minimum ist instabil ($1 - \eta f'' = -2.62$). Die Iterierte springt aus seinem Einzugsgebiet und nähert sich dem weniger tiefen, flacheren Minimum nahe $x = -1.83$ ($f'' = 0.98 < 1$).
 
 <!--en:998dde88-->

@@ -429,7 +429,7 @@ Bearbeiten Sie diese drei Fragen zu Hardware und Algorithmen:
 [Prüfen Sie Ihr Verständnis]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:152111f6-->
 1. **$\alpha_j = \exp(a_j - \ell)$**, denn es gilt $\exp(a_j - m - \log s) = \exp(a_j - m) / s = \alpha_j$. Daher genügt $1$ Gleitkommazahl pro Abfrage anstelle des Paars $(m, s)$ oder aller $n$ Gewichte.

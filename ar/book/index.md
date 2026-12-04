@@ -28,7 +28,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">الأساسيات</a></h3>
 
-<!--en:59b0282a-->
+<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
       <p class="range">الفصول من 1 إلى 8 &middot; PyTorch و JAX و TensorFlow و MXNet</p>
 
 <!--en:be1684eb-->
@@ -43,7 +43,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">المواضيع المتقدمة</a></h3>
 
-<!--en:6a65b2ac-->
+<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
       <p class="range">الفصول من 9 إلى 17 &middot; PyTorch و JAX</p>
 
 <!--en:4c83f596-->
@@ -58,7 +58,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">النماذج اللغوية</a> <span class="status">قيد الإعداد</span></h3>
 
-<!--en:b3762f0f-->
+<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
       <p class="range">الفصول من 18 إلى 31 &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
@@ -73,7 +73,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">الرياضيات للتعلم العميق</a></h3>
 
-<!--en:ff87c6d8-->
+<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
       <p class="range">الفصول من 33 إلى 38 &middot; PyTorch و JAX و TensorFlow و MXNet</p>
 
 <!--en:8bfbb669-->
@@ -85,7 +85,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">اقرأ على الإنترنت</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">نزّل ملف PDF</a></p>
 
-<!--en:1f760e42-->
+<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
   <p class="d2l-also">ما زال جزآن إضافيان في مرحلة انتقالية. جزء <a href="chapter_image-models/index.html">نماذج الصور</a> (الفصل 32، وهو منقول من فصل الرؤية الحاسوبية في الطبعة الأولى) مقرر أن تعاد كتابته كاملًا وأن يوسَّع. أما <a href="chapter_attic/index.html">الأرشيف</a> (الفصول من 40 إلى 44: العمليات الغاوسية وتحسين المعلَمات الفائقة وأنظمة التوصية) فيحفظ فصولًا من الطبعة الأولى لم تحدَّث حتى الآن للطبعة الثانية.</p>
 
 <!--en:0a2e274a-->

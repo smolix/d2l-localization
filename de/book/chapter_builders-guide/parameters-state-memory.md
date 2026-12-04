@@ -462,7 +462,7 @@ Die Parameteranzahl des Residual-MLP lässt sich rechnerisch überprüfen. Bei `
 Sprachmodelle bilden die IDs der Eingabetoken auf $d$-dimensionale Vektoren ab. Dazu verwenden sie eine Einbettungstabelle der Größe $|V| \times d$. Die letzten $d$-dimensionalen Vektoren projizieren sie zurück auf $|V|$ Token-Logits. Der Ausgabekopf hat die Größe $|V| \times d$:
 
 <!--en:905abeda-->
-- **Gemeinsame semantische Geometrie:** Die Bindung beider Schichten an **ein und denselben** Tensor der Größe $|V| \times d$ erzwingt eine einheitliche Token-Darstellung und spart $|V| \times d$ Parameter.
+- **Gemeinsame semantische Geometrie:** Die Bindung beider Schichten an **ein und denselben** Tensor der Größe $|V| \times d$ erzwingt eine einheitliche Tokendarstellung und spart $|V| \times d$ Parameter.
 
 <!--en:aa609e04-->
 - **Große Speicherersparnis:** Bei GPT-2 small ($|V|=50{,}257, d=768$) entfallen auf die gebundene Tabelle $38.6\text{M}$ von $124\text{M}$ Parametern ($31\%$ des gesamten Netzes).

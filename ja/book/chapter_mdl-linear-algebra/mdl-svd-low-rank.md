@@ -449,7 +449,7 @@ Muon オプティマイザ :cite:`Jordan.Jin.Boza.ea.2024` は、生のモメン
 したがって、任意の行列奇多項式は $\mathbf{U}$ と $\mathbf{V}$ をそのまま保ちながら、各特異値に対して独立にスカラー関数 $p$ を適用する。極因子 $\mathbf{U}\mathbf{V}^\top$ に到達するには、繰り返し適用することですべての正の特異値を 1 へと向かわせる奇多項式 $p$ を選べばよい。
 
 <!--en:daa8383c-->
-**Newton–Schulz。**古典的な *Newton–Schulz 反復* $\mathbf{X}\leftarrow\tfrac12(3\mathbf{X}-\mathbf{X}\mathbf{X}^\top\mathbf{X})$ は、すべての特異値に 3 次多項式 $p(\sigma)=\tfrac12(3\sigma-\sigma^3)$ を適用する。その不動点（fixed point）は $0$ と $\pm1$ である。区間 $(0,1]$ 上では、$p$ は 1 を行き過ぎることなくすべての値を上向きに押し上げる。なぜなら $p(\sigma)-\sigma=\tfrac12\sigma(1-\sigma^2)\ge0$ であり、かつ $p$ は最大値 $p(1)=1$ をとるからである。実際、$p$ は区間 $(0,\sqrt3)$ 全体を $(0,1]$ の中へ写すため、1 のこの*直接吸引領域*（immediate basin）に含まれるすべての初期値は 1 へと収束する一方、それより大きい初期値では不規則な挙動を示し得る（演習問題 :exref:`ex_mdl-svd-low-rank-newton-schulz-basin`）。初期行列を $\mathbf{X}_0=\mathbf{M}/\|\mathbf{M}\|_F$ とスケーリングすれば、すべての特異値が確実に $(0,1]$ の内部から出発する。$\|\mathbf{M}\|_F\ge\sigma_1(\mathbf{M})$ だからである。またゼロ特異値はゼロのままとどまるため（$p(0)=0$ より）、ランク落ちした $\mathbf{M}$ も綺麗に $\mathbf{U}_r\mathbf{V}_r^\top$ へと収束する。
+**ニュートン・シュルツ。**古典的な *ニュートン・シュルツ反復* $\mathbf{X}\leftarrow\tfrac12(3\mathbf{X}-\mathbf{X}\mathbf{X}^\top\mathbf{X})$ は、すべての特異値に 3 次多項式 $p(\sigma)=\tfrac12(3\sigma-\sigma^3)$ を適用する。その不動点（fixed point）は $0$ と $\pm1$ である。区間 $(0,1]$ 上では、$p$ は 1 を行き過ぎることなくすべての値を上向きに押し上げる。なぜなら $p(\sigma)-\sigma=\tfrac12\sigma(1-\sigma^2)\ge0$ であり、かつ $p$ は最大値 $p(1)=1$ をとるからである。実際、$p$ は区間 $(0,\sqrt3)$ 全体を $(0,1]$ の中へ写すため、1 のこの*直接吸引領域*（immediate basin）に含まれるすべての初期値は 1 へと収束する一方、それより大きい初期値では不規則な挙動を示し得る（演習問題 :exref:`ex_mdl-svd-low-rank-newton-schulz-basin`）。初期行列を $\mathbf{X}_0=\mathbf{M}/\|\mathbf{M}\|_F$ とスケーリングすれば、すべての特異値が確実に $(0,1]$ の内部から出発する。$\|\mathbf{M}\|_F\ge\sigma_1(\mathbf{M})$ だからである。またゼロ特異値はゼロのままとどまるため（$p(0)=0$ より）、ランク落ちした $\mathbf{M}$ も綺麗に $\mathbf{U}_r\mathbf{V}_r^\top$ へと収束する。
 
 <!--en:9fbfab92-->
 これには何回の反復が必要だろうか。0 の近傍では $p(\sigma)\approx\tfrac32\sigma$ であるから、小さな特異値 $s$ は 1 ステップごとに $3/2$ 倍に成長し、オーダー 1 に達するまでにおよそ $\log_{3/2}(1/s)$ ステップを要する。1 の近傍では展開すると $p(1-e)=1-\tfrac32e^2+\tfrac12e^3$ となり、誤差が毎ステップおよそ二乗されるため、オーダー 1 から $10^{-6}$ まで縮むのに追加で約 4 ステップしかかからない。この 2 つの段階をつなぎ合わせると、およそ $\log_{3/2}(1/s_{\min})+4$ ステップと予測され、これは最小の正規化特異値 $s_{\min}=\sigma_{\min}(\mathbf{M})/\|\mathbf{M}\|_F$ によって決まる。モメンタムに見立てたランダムな $6\times4$ 行列でこの大まかな見積もりを検証してみよう。
@@ -476,7 +476,7 @@ Muon オプティマイザ :cite:`Jordan.Jin.Boza.ea.2024` は、生のモメン
 **ランダム化 SVD。**行列が大きすぎて直接分解できない場合、*ランダム化 SVD*（randomized SVD）:cite:`Halko.Martinsson.Tropp.2011` は高精度なランク $k$ 近似を、ごく少数の行列・ベクトル積（$\mathbf{A}$ との積）だけで計算する。その中核となる要素が*値域探索*（range finder）である。すなわち、$\mathbf{A}$ にランダムなガウス行列 $\boldsymbol{\Omega}$（$k$ より少し多い列を持つ）を掛け、$\mathbf{A}\boldsymbol{\Omega}$ の列を正規直交化して $\mathbf{Q}$ とし、はるかに小さい行列 $\mathbf{Q}^\top\mathbf{A}$ の SVD を計算する。特異値が減衰していれば、$\mathbf{A}$ の列のランダムな線形結合は常に上位の特異方向に支配されるため、$\mathbf{Q}$ は高い確率でそれらを捉える。演習問題 :exref:`ex_mdl-svd-low-rank-randomized-range-finder` で、減衰が遅いスペクトルに対するべき乗法による改良も含めてこのアルゴリズムを実装し、:numref:`sec_mdl-linear-algebra-further-reading` でランダム化スケッチングというより広い文脈の中に位置づける。
 
 <!--en:023afb51-->
-最後に、SVD の 3 つの限界を心に留めておこう。第 1 に、完全 SVD には $O(mn\min(m,n))$ 回の演算コストがかかる（$4096^3\approx7\times10^{10}$ 回にものぼり、単一の $4096\times4096$ 重み行列でも膨大である）。Newton–Schulz 反復やランダム化値域探索のような実用的アルゴリズムが行列積のみに頼るのはこのためである。第 2 に、低ランク性はデータが持つ性質であって無条件に保証されるものではない。このことは直前のガウス行列が示したとおりである。第 3 に、SVD が捉えるのは*線形*な構造のみである。平面上の円周上に並ぶ点群は、円が本質的に 1 次元であるにもかかわらずランク 2 のデータ行列をなす。曲がった関数や非線形な構造を理解するには導関数（derivative）が必要であり、次章ではそのテーマへと進む。
+最後に、SVD の 3 つの限界を心に留めておこう。第 1 に、完全 SVD には $O(mn\min(m,n))$ 回の演算コストがかかる（$4096^3\approx7\times10^{10}$ 回にものぼり、単一の $4096\times4096$ 重み行列でも膨大である）。ニュートン・シュルツ反復やランダム化値域探索のような実用的アルゴリズムが行列積のみに頼るのはこのためである。第 2 に、低ランク性はデータが持つ性質であって無条件に保証されるものではない。このことは直前のガウス行列が示したとおりである。第 3 に、SVD が捉えるのは*線形*な構造のみである。平面上の円周上に並ぶ点群は、円が本質的に 1 次元であるにもかかわらずランク 2 のデータ行列をなす。曲がった関数や非線形な構造を理解するには導関数（derivative）が必要であり、次章ではそのテーマへと進む。
 
 <!--en:30ac03ff-->
 ## まとめ
@@ -521,7 +521,7 @@ Muon オプティマイザ :cite:`Jordan.Jin.Boza.ea.2024` は、生のモメン
    :exlabel:`ex_mdl-svd-low-rank-ridgeless-gradient-descent`
 
 <!--en:e3255a09-->
-1. [code] **Newton–Schulz の吸引領域。**Newton–Schulz 反復 $\mathbf{X}\leftarrow\tfrac12(3\mathbf{X}-\mathbf{X}\mathbf{X}^\top\mathbf{X})$（:numref:`subsec_mdl-orthogonalized-updates`）は $\mathbf{X} = \mathbf{M}/\|\mathbf{M}\|_F$ から出発する。
+1. [code] **ニュートン・シュルツの吸引領域。**ニュートン・シュルツ反復 $\mathbf{X}\leftarrow\tfrac12(3\mathbf{X}-\mathbf{X}\mathbf{X}^\top\mathbf{X})$（:numref:`subsec_mdl-orthogonalized-updates`）は $\mathbf{X} = \mathbf{M}/\|\mathbf{M}\|_F$ から出発する。
     1. $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ を薄い SVD とする。:eqref:`eq_mdl-odd-polynomial` を使わずに直接計算することで、1 ステップ後の結果が $\mathbf{U}\,p(\boldsymbol{\Sigma})\,\mathbf{V}^\top$（各対角成分に $p(\sigma) = \tfrac12(3\sigma-\sigma^3)$ を適用したもの）になることを示せ。
     1. $(0,\sqrt3)$ が 1 の直接吸引領域であることを示せ。すなわち、$p$ がそれを $(0, 1]$ の中へ写し、反復列 $p(p(\cdots p(\sigma_0)))$ がすべての $\sigma_0\in(0,\sqrt3)$ に対して 1 へ収束することを示せ。また、$\sqrt3$ を超える初期値の中にも 1 に到達するもの（$2.15$ を試せ）と到達しないもの（2 を試せ）があることを示せ。さらに $p(1-e)$ を $e$ のべき乗で展開せよ。1 までの距離が小さくなった後は、どれほどの速さで縮小するか。
     1. $6\times4$ のガウス行列 $\mathbf{M}$ に対し、$\|\mathbf{X}-\mathbf{U}\mathbf{V}^\top\|_F < 10^{-6}$ になるまでのステップ数を、初期値 $\mathbf{M}/c$ で $c = \|\mathbf{M}\|_F$ とした場合と $c = \sigma_1(\mathbf{M})$ とした場合のそれぞれで数えよ。両方のステップ数を $\log_{3/2}(1/s_{\min})+4$（$s_{\min}$ はスケーリング後の最小特異値）と比較せよ。1 ステップ節約できるにもかかわらず、Muon が $\|\mathbf{M}\|_F$ で割るのはなぜか（$\sigma_1(\mathbf{M})$ ではなく）。
@@ -870,7 +870,7 @@ $3 \times 2$ 行列（$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}10&6
 - **Eckart–Young が語ること：**任意のフル更新 $\Delta\mathbf{W}_{\text{full}}$ は誤差 $\sigma_{k+1}(\Delta\mathbf{W}_{\text{full}})$ 以内でランク $k$ アダプタにより近似できるが、LoRA は*何らかの*低ランク更新が低い損失に達するときに成功する（Eckart–Young の帰結ではなく経験的発見）
 
 <!--en:bb7116ae-->
-::: {.slide title="極分解と Muon の Newton–Schulz 反復"}
+::: {.slide title="極分解と Muon の ニュートン・シュルツ反復"}
 
 <!--en:3404bb3f-->
 [直交化された行列更新]{.kicker}
@@ -879,10 +879,10 @@ $3 \times 2$ 行列（$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}10&6
 - **極因子（$\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$）：**最も近い直交行列（$\sigma_i \to 1$）であり、Muon がすべての有効方向を単位スケールで更新するために用いる
 
 <!--en:16ebe4d9-->
-- **行列積のみの Newton–Schulz 反復：**$\mathbf{X}_{t+1} = \tfrac{1}{2}(3\mathbf{X}_t - \mathbf{X}_t\mathbf{X}_t^\top\mathbf{X}_t)$ を $\mathbf{M}/\|\mathbf{M}\|_F$ から反復すると $p(\sigma) = \tfrac{1}{2}(3\sigma - \sigma^3) \to 1$ が適用される
+- **行列積のみの ニュートン・シュルツ反復：**$\mathbf{X}_{t+1} = \tfrac{1}{2}(3\mathbf{X}_t - \mathbf{X}_t\mathbf{X}_t^\top\mathbf{X}_t)$ を $\mathbf{M}/\|\mathbf{M}\|_F$ から反復すると $p(\sigma) = \tfrac{1}{2}(3\sigma - \sigma^3) \to 1$ が適用される
 
 <!--en:01874494-->
-::: {.slide title="極分解と Muon の Newton–Schulz 反復（続き）"}
+::: {.slide title="極分解と Muon の ニュートン・シュルツ反復（続き）"}
 
 <!--en:3404bb3f-2-->
 [直交化された行列更新]{.kicker}
@@ -945,4 +945,4 @@ $3 \times 2$ 行列（$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}10&6
 | **条件数 $\kappa(\mathbf{A})$** | $\kappa(\mathbf{A}) = \sigma_1/\sigma_r$、$\frac{\|\delta\mathbf{x}\|}{\|\mathbf{x}\|} \le \kappa\frac{\|\delta\mathbf{b}\|}{\|\mathbf{b}\|}$ | 誤差増幅率と谷の細長さを規定し、$\kappa(\mathbf{A}^\top\mathbf{A}) = \kappa(\mathbf{A})^2$ |
 
 <!--en:a15e9770-->
-| **LoRA・Muon・リプシッツ制御** | $\Delta\mathbf{W} = \mathbf{B}\mathbf{A}$、$\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$、$\mathbf{W}/\sigma_1$ | LoRA はアダプタを圧縮し、Newton–Schulz は Muon 用の $\mathbf{U}\mathbf{V}^\top$ を計算し、$\sigma_1$ は層の伸縮率を抑える |
+| **LoRA・Muon・リプシッツ制御** | $\Delta\mathbf{W} = \mathbf{B}\mathbf{A}$、$\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$、$\mathbf{W}/\sigma_1$ | LoRA はアダプタを圧縮し、ニュートン・シュルツ反復は Muon 用の $\mathbf{U}\mathbf{V}^\top$ を計算し、$\sigma_1$ は層の伸縮率を抑える |

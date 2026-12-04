@@ -71,7 +71,7 @@ Wahrscheinlichkeitstheorie und statistisches Lernen: Grundlagen des Schließens 
 [Abschnittsübersicht (Teil II)]{.kicker}
 
 <!--en:f75f0a61-->
-- **§{sec_mdl-concentration-generalization} Konzentrationsungleichungen:** Mit den Verfahren von Chernoff und Hoeffding verbessern wir die Tschebyscheff-Schranke $1/(n\varepsilon^2)$ auf einen exponentiellen Abfall $\exp(-2n\varepsilon^2)$. Wir zeigen, warum sich die Masse einer Gauß-Verteilung bei großer Dimension $d$ auf einer dünnen Kugelschale mit Radius $\sqrt{d}$ konzentriert.
+- **§{sec_mdl-concentration-generalization} Konzentrationsungleichungen:** Mit den Verfahren von Chernoff und Hoeffding verbessern wir die Chebyshev-Schranke $1/(n\varepsilon^2)$ auf einen exponentiellen Abfall $\exp(-2n\varepsilon^2)$. Wir zeigen, warum sich die Masse einer Gauß-Verteilung bei großer Dimension $d$ auf einer dünnen Kugelschale mit Radius $\sqrt{d}$ konzentriert.
 
 <!--en:0a4c09c1-->
 - **§{sec_mdl-generalization-bounds} Generalisierungsschranken:** Bei der Modellsuche untersuchen wir Schranken für den größtmöglichen Generalisierungsfehler $\sup_{h \in \mathcal{H}} |R(h) - \hat{R}_n(h)|$ mithilfe der booleschen Ungleichung, der Rademacher-Komplexität und der Theorie der gutartigen Überanpassung.

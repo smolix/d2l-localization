@@ -11,7 +11,7 @@ Adriaan Fokker und Max Planck stellten diese Gleichung für Teilchen auf, die ei
 Für generative Modelle ist das entscheidend. Ein Diffusionsmodell erzeugt Daten, indem es einen Prozess, der Rauschen hinzufügt, rückwärts laufen lässt. Kein Anfangspunkt lässt sich eindeutig aus dem Endpunkt eines verrauschten Pfades bestimmen, denn viele Anfangspunkte führen zum selben Endpunkt. Wir wissen jedoch, wie sich die Dichte der gesamten Wolke verändert hat, und können Prozesse konstruieren, deren Dichte sich umgekehrt entwickelt. Einen davon erhalten wir als gewöhnliche Differentialgleichung (ordinary differential equation, ODE), indem wir das Rauschen durch den nach außen gerichteten Fluss ersetzen. Ihre Teilchen haben zu jedem Zeitpunkt dasselbe Histogramm wie die des stochastischen Prozesses. Der andere ist wiederum ein stochastischer Prozess und verwandelt Rauschen in Daten. In beiden Fällen können wir die Drift und die Stärke des Rauschens wählen. Eine Größe ist jedoch vorgegeben, nämlich die Richtung, in der die Log-Dichte an jedem Ort und zu jeder Zeit am stärksten zunimmt.
 
 <!--en:3fe6f6c5-->
-Wir überprüfen jeden Schritt am Ornstein-Uhlenbeck-Prozess und an einer bimodalen „Datendichte“, für die diese Richtung in geschlossener Form bekannt ist. Bei realen Daten ist sie unbekannt. Wie wir sie dort bestimmen, bleibt offen. Auch wenn die Einzelheiten der Herleitungen verblassen, sollten drei Gleichungen im Gedächtnis bleiben: die Fokker-Planck-Gleichung :eqref:`eq_mdl-dyn-fokker-planck`, die Identität :eqref:`eq_mdl-dyn-diffusion-as-transport`, die ihren Glättungsterm als Transport ausdrückt, und die Familie der Rückwärtsprozesse :eqref:`eq_mdl-dyn-reverse-family`. Wer mit dem Divergenzsatz vertraut ist, kann :numref:`sec_mdl-dyn-vector-calculus` überspringen. Die Likelihood-Formel und die Berechnung der Verzerrung am Ende können bis zur zweiten Lektüre warten.
+Wir überprüfen jeden Schritt am Ornstein-Uhlenbeck-Prozess und an einer bimodalen „Datendichte“, für die diese Richtung in geschlossener Form bekannt ist. Bei realen Daten ist sie unbekannt. Wie wir sie dort bestimmen, bleibt offen. Auch wenn die Einzelheiten der Herleitungen verblassen, sollten drei Gleichungen im Gedächtnis bleiben: die Fokker-Planck-Gleichung (:eqref:`eq_mdl-dyn-fokker-planck`), die Identität in :eqref:`eq_mdl-dyn-diffusion-as-transport`, die ihren Glättungsterm als Transport ausdrückt, und die Familie der Rückwärtsprozesse (:eqref:`eq_mdl-dyn-reverse-family`). Wer mit dem Divergenzsatz vertraut ist, kann :numref:`sec_mdl-dyn-vector-calculus` überspringen. Die Likelihood-Formel und die Berechnung der Verzerrung am Ende können bis zur zweiten Lektüre warten.
 
 <!--en:3d4de2cc-->
 ## Von Pfaden zu Dichten
@@ -278,7 +278,7 @@ Entlang einer Trajektorie sinkt die Log-Dichte mit der Rate der lokalen Ausdehnu
 ### Diffusion als Transport
 
 <!--en:c3ae7de3-->
-Die Fokker-Planck-Gleichung :eqref:`eq_mdl-dyn-fokker-planck` hat noch nicht die Form einer Kontinuitätsgleichung. Neben dem Transportterm $-\nabla \cdot (\mathbf{f} p)$ enthält sie einen Laplace-Operator. Mit der Kettenregel verwandeln wir ihn in einen Transportterm. Diese Rechnung braucht nur eine Zeile und hat doch die weitreichendsten Folgen in diesem Abschnitt. Überall, wo $p > 0$ gilt, ist
+Die Fokker-Planck-Gleichung (:eqref:`eq_mdl-dyn-fokker-planck`) hat noch nicht die Form einer Kontinuitätsgleichung. Neben dem Transportterm $-\nabla \cdot (\mathbf{f} p)$ enthält sie einen Laplace-Operator. Mit der Kettenregel verwandeln wir ihn in einen Transportterm. Diese Rechnung braucht nur eine Zeile und hat doch die weitreichendsten Folgen in diesem Abschnitt. Überall, wo $p > 0$ gilt, ist
 
 <!--en:24bf620d-->
 Das ist die umgestellte Ableitungsregel für $\log p$. Daher gilt
@@ -287,7 +287,7 @@ Das ist die umgestellte Ableitungsregel für $\log p$. Daher gilt
 Der Diffusionsterm ist die Divergenz eines Stroms, der sich als Produkt der Dichte mit $+\tfrac12 g^2\nabla\log p$ schreiben lässt. Auf der linken Seite einer Kontinuitätsgleichung erhält er ein Minuszeichen und entspricht somit einer Geschwindigkeit $-\tfrac12 g^2\nabla\log p$.
 
 <!--en:4bc28830-->
-**Proposition (die Fokker-Planck-Gleichung als Kontinuitätsgleichung).** *Überall, wo $p_t > 0$ gilt, ist die Fokker-Planck-Gleichung :eqref:`eq_mdl-dyn-fokker-planck` äquivalent zu*
+**Proposition (die Fokker-Planck-Gleichung als Kontinuitätsgleichung).** *Überall, wo $p_t > 0$ gilt, ist die Fokker-Planck-Gleichung (:eqref:`eq_mdl-dyn-fokker-planck`) äquivalent zu*
 
 <!--en:f59a5933-->
 **Beweis.** Wir setzen :eqref:`eq_mdl-dyn-diffusion-as-transport` in :eqref:`eq_mdl-dyn-fokker-planck` ein und fassen beide Divergenzen zusammen:

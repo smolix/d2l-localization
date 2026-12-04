@@ -665,7 +665,7 @@ $U$ の正規直交基底を 1 組選び、そのベクトルを列として並�
 [対称行列]{.kicker}
 
 <!--en:061efea5-->
-- **証明 (iii) — 直交補空間に関する帰納法：**単位固有ベクトル $\mathbf{v}_1$（$\mathbf{A}$ の固有ベクトル）に対し、対称性より $(n-1)$ 次元部分空間 $U = \mathbf{v}_1^\perp$ は不変に保たれる（$\mathbf{x} \perp \mathbf{v}_1 \implies (\mathbf{A}\mathbf{x})^\top\mathbf{v}_1 = \mathbf{x}^\top(\mathbf{A}\mathbf{v}_1) = \lambda_1(\mathbf{x}^\top\mathbf{v}_1) = 0$）
+- **証明 (iii)（直交補空間に関する帰納法）：**単位固有ベクトル $\mathbf{v}_1$（$\mathbf{A}$ の固有ベクトル）に対し、対称性より $(n-1)$ 次元部分空間 $U = \mathbf{v}_1^\perp$ は不変に保たれる（$\mathbf{x} \perp \mathbf{v}_1 \implies (\mathbf{A}\mathbf{x})^\top\mathbf{v}_1 = \mathbf{x}^\top(\mathbf{A}\mathbf{v}_1) = \lambda_1(\mathbf{x}^\top\mathbf{v}_1) = 0$）
 
 <!--en:dc98e144-->
 - **$U$ への制限：**正規直交基底 $\mathbf{Q} \in \mathbb{R}^{n \times (n-1)}$（$U$ の基底）をとると、より小さい $(n-1) \times (n-1)$ 対称行列 $\mathbf{C} = \mathbf{Q}^\top\mathbf{A}\mathbf{Q}$ が得られ、その正規直交固有基底から $\mathbf{V} = [\mathbf{v}_1\;\;\mathbf{Q}\mathbf{V}']$ が完成する

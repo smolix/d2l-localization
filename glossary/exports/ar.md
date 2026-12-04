@@ -46,8 +46,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | transpose | منقول | verified_external | transpose: An operation that exchanges the row and column axes of a matrix. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-linear-algebra.md#L161) |
 | dot product | جداء نقطي | verified_external | dot-product: The sum of componentwise products of two vectors. | review-ar-f91ceb7cf7: page |
 | matrix multiplication | ضرب المصفوفات | proposed | matrix-multiplication: A product combining rows of one matrix with columns of another. |  |
-| eigenvalue | قيمة ذاتية | proposed | eigenvalue: A scaling factor associated with an eigenvector of a linear map. |  |
-| eigenvector | متجه ذاتي | proposed | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-linear-algebra.md#L318) |
+| eigenvalue | قيمة ذاتية | verified_external | eigenvalue: A scaling factor associated with an eigenvector of a linear map. | ksu-linalg-ch4-5: القيم الذاتية والمتجهات الذاتية |
+| eigenvector | متجه ذاتي | verified_external | eigenvector: A nonzero vector whose direction is preserved by a linear map up to scaling. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-linear-algebra.md#L318); ksu-linalg-ch4-5: القيم الذاتية والمتجهات الذاتية |
 | singular value decomposition | تحليل القيم المفردة | proposed | singular-value-decomposition: A factorization of a matrix into singular vectors and singular values. |  |
 | norm | معيار | verified_external | norm: A function measuring the size of a vector or other mathematical object. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-linear-algebra.md#L248) |
 | Euclidean distance | مسافة إقليدية | proposed | euclidean-distance: The straight-line distance between points in Euclidean space. |  |
@@ -72,16 +72,16 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | standard deviation | انحراف معياري | verified_external | standard-deviation: The square root of variance. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=117); [hsoub-academy-ar-ai](https://academy.hsoub.com/programming/artificial-intelligence/%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A7%D8%AA-%D8%AA%D8%AD%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-scikit-learn-%D9%85%D8%B9-pandas-r2554/) |
 | covariance | تغاير | verified_external | covariance: A measure of how two random variables vary together. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=117); [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-probability.md#L246) |
 | correlation | ارتباط | verified_external | correlation: A normalized measure of association between variables. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-probability.md#L252) |
-| Gaussian distribution | توزيع غاوسي | proposed | gaussian-distribution: A continuous distribution characterized by a mean and variance. |  |
-| normal distribution | توزيع طبيعي | proposed | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). |  |
-| Bernoulli distribution | توزيع برنولي | proposed | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=52) |
+| Gaussian distribution | توزيع غاوسي | verified_external | gaussian-distribution: A continuous distribution characterized by a mean and variance. | ksu-stat100-probstat: التوزيع الطبيعي (الغاوسي) |
+| normal distribution | توزيع طبيعي | verified_external | normal-distribution: The same distribution as the Gaussian distribution, named "normal"; most languages have a distinct word for it (正态分布, 正規分布, Normalverteilung). | ksu-stat100-probstat: التوزيع الطبيعي |
+| Bernoulli distribution | توزيع برنولي | verified_external | bernoulli-distribution: A distribution over two outcomes determined by a success probability. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=52); ksu-stat100-probstat: توزيع برنولي |
 | Poisson distribution | توزيع بواسون | verified_external | poisson-distribution: A discrete distribution often used to model event counts. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=138); [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-supervised-learning.md#L256) |
 | Bayes' theorem | مبرهنة بايز | proposed | bayes-theorem: A rule relating conditional probabilities through prior and evidence. |  |
 | prior | توزيع قبلي | proposed | prior: A probability distribution expressing uncertainty before observing data. |  |
 | posterior | توزيع بعدي | proposed | posterior: A probability distribution updated after observing data. |  |
 | likelihood | إمكان | verified_external | likelihood: The probability or density of observed data viewed as a function of model parameters. | review-ar-12cebaca75: page; review-ar-b825352385: page |
-| maximum likelihood | إمكان أعظم | proposed | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. |  |
-| maximum likelihood estimation | تقدير الإمكان الأعظم | proposed | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. | [icaire-sdaia-ar-glossary](https://icaire.org/ar/glossary/maximum-likelihood-estimation-mle) |
+| maximum likelihood | إمكان أعظم | verified_external | maximum-likelihood: The principle of choosing parameters that maximize the likelihood of observed data. | ksu-stat100-probstat: طريقة الإمكان الأعظم |
+| maximum likelihood estimation | تقدير الإمكان الأعظم | verified_external | maximum-likelihood-estimation: The process of estimating parameters by maximizing data likelihood. | [icaire-sdaia-ar-glossary](https://icaire.org/ar/glossary/maximum-likelihood-estimation-mle); alqadisiyah-mldl-glossary: تقدير الإمكان الأعظم (MLE) |
 | sampling | أخذ العينات | verified_external | sampling: The process of drawing observations from a distribution or population. | [taima-ar-part3](https://drive.google.com/file/d/1-HlY2IqKIIEKfFrxebBu51z9oAPftLfA/view#page=62); [hsoub-academy-ar-ai](https://academy.hsoub.com/programming/artificial-intelligence/%D8%AA%D9%84%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-r2315/) |
 | Monte Carlo | مونت كارلو | proposed | monte-carlo: A family of methods that use random samples to estimate quantities. |  |
 | entropy | إنتروبيا | verified_external | entropy: A measure of uncertainty in a probability distribution. | [google-ml-ar-df](https://developers.google.com/machine-learning/glossary/df?hl=ar#entropy) |
@@ -157,7 +157,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | word embedding | تضمين الكلمات | verified_external | word-embedding: A numerical vector representing a word. | [taima-ar-part3](https://drive.google.com/file/d/1-HlY2IqKIIEKfFrxebBu51z9oAPftLfA/view#page=315); [wikipedia-ar-ml](https://ar.wikipedia.org/wiki/%D8%AA%D8%B6%D9%85%D9%8A%D9%86_%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A7%D8%AA) |
 | sequence-to-sequence | تسلسل إلى تسلسل | proposed | sequence-to-sequence: A modeling approach that maps an input sequence to an output sequence. |  |
 | encoder | مشفر | verified_external | encoder: A component that converts an input into an internal representation. | [taima-ar-part2](https://drive.google.com/file/d/1UqEu0amRfAvJD0L1HosIn3UJi0FkNemU/view#page=258); [wikipedia-ar-ml](https://ar.wikipedia.org/wiki/%D9%85%D8%B1%D9%85%D8%B2_%D8%AA%D9%84%D9%82%D8%A7%D8%A6%D9%8A_%D9%85%D8%AA%D8%BA%D9%8A%D8%B1) |
-| decoder | مفكك التشفير | proposed | decoder: A component that produces an output from an internal representation or context. |  |
+| decoder | مفكك التشفير | verified_external | decoder: A component that produces an output from an internal representation or context. | svu-dl-ch1-2024: معمارية المشفر ومفكك التشفير |
 | teacher forcing | فرض مخرجات المعلم | proposed | teacher-forcing: Training a sequence decoder using observed previous tokens as inputs. |  |
 | beam search | بحث شعاعي | proposed | beam-search: A decoding method that retains a limited number of candidate sequences at each step. | [taima-ar-part2](https://drive.google.com/file/d/1UqEu0amRfAvJD0L1HosIn3UJi0FkNemU/view#page=275) |
 | perplexity | حيرة | proposed | perplexity: An exponentiated average negative log-likelihood used to evaluate language models. |  |
@@ -172,7 +172,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | positional encoding | ترميز موضعي | verified_external | positional-encoding: Information added to representations to communicate sequence position. | [taima-ar-part2](https://drive.google.com/file/d/1UqEu0amRfAvJD0L1HosIn3UJi0FkNemU/view#page=316); [ibm-think-ar](https://www.ibm.com/ae-ar/think/topics/encoder-decoder-model) |
 | transformer | محول | verified_external | transformer: A neural architecture built around attention and feedforward layers. | [taima-ar-part2](https://drive.google.com/file/d/1UqEu0amRfAvJD0L1HosIn3UJi0FkNemU/view#page=172); [icaire-sdaia-ar-glossary](https://icaire.org/ar/glossary/transformer) |
 | masked language model | نموذج لغوي مقنع | proposed | masked-language-model: A language model trained to predict hidden tokens from context. |  |
-| BERT | BERT | proposed | bert: A bidirectional transformer model pretrained using masked language modeling. |  |
+| BERT | BERT | invariant | bert: A bidirectional transformer model pretrained using masked language modeling. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | generative model | نموذج توليدي | proposed | generative-model: A model that describes or generates samples from a data distribution. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-supervised-learning.md#L53) |
 | discriminative model | نموذج تمييزي | proposed | discriminative-model: A model that predicts targets or distinguishes classes given inputs. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-supervised-learning.md#L53) |
 | generator | مولد | proposed | generator: A model component that produces synthetic samples. |  |
@@ -201,20 +201,20 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Q-learning | تعلم Q | proposed | q-learning: An off-policy temporal-difference method for learning action values. |  |
 | exploration | استكشاف | proposed | exploration: Trying actions to acquire information about their outcomes. |  |
 | policy gradient | تدرج السياسة | proposed | policy-gradient: A method that optimizes a parameterized policy using gradient estimates. |  |
-| convex function | دالة محدبة | proposed | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-unsupervised-learning.md#L28) |
-| convex optimization | تحسين محدب | proposed | convex-optimization: Optimization of a convex objective over a convex feasible set. |  |
+| convex function | دالة محدبة | verified_external | convex-function: A function whose value along a line segment is no greater than the corresponding linear interpolation. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-unsupervised-learning.md#L28); ksu-nonlinear-opt: الدوال المحدبة |
+| convex optimization | تحسين محدب | verified_external | convex-optimization: Optimization of a convex objective over a convex feasible set. | ksu-nonlinear-opt: التحسين المحدب |
 | convexity | تحدب | proposed | convexity: A geometric property governing line segments in sets or functions. | [taima-ar-part3](https://drive.google.com/file/d/1-HlY2IqKIIEKfFrxebBu51z9oAPftLfA/view#page=28) |
 | local minimum | قيمة صغرى محلية | verified_external | local-minimum: A point whose objective value is no greater than values at nearby points. | [taima-ar-part3](https://drive.google.com/file/d/1-HlY2IqKIIEKfFrxebBu51z9oAPftLfA/view#page=25); [hsoub-academy-ar-ai](https://academy.hsoub.com/programming/artificial-intelligence/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%A8%D9%86%D8%A7%D8%A1-%D8%B4%D8%A8%D9%83%D8%A9-%D8%B9%D8%B5%D8%A8%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D8%B4%D8%A7%D8%B1%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-r2259/) |
 | global minimum | قيمة صغرى شاملة | proposed | global-minimum: A point whose objective value is no greater than values at all feasible points. |  |
 | saddle point | نقطة سرج | proposed | saddle-point: A stationary point that is not a local extremum in all directions. |  |
 | Hessian | مصفوفة هيسية | verified_external | hessian: The matrix of second partial derivatives of a scalar function. | [taima-ar-part3](https://drive.google.com/file/d/1-HlY2IqKIIEKfFrxebBu51z9oAPftLfA/view#page=28); [wikipedia-ar-ml](https://ar.wikipedia.org/wiki/%D8%A7%D9%86%D8%AD%D8%AF%D8%A7%D8%B1_%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A) |
-| Jacobian | مصفوفة يعقوبية | proposed | jacobian: The matrix of first partial derivatives of a vector-valued function. |  |
+| Jacobian | مصفوفة يعقوبية | verified_external | jacobian: The matrix of first partial derivatives of a vector-valued function. | ksu-math201-calculus: المصفوفة اليعقوبية (الجاكوبيان) |
 | momentum | زخم | proposed | momentum: An optimization technique that accumulates past gradients in an update direction. |  |
 | learning rate schedule | جدول معدل التعلم | proposed | learning-rate-schedule: A rule for changing the learning rate during training. |  |
-| Adam | Adam | proposed | adam: An optimization algorithm using adaptive estimates of gradient moments. |  |
-| AdaGrad | AdaGrad | proposed | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. |  |
-| RMSProp | RMSProp | proposed | rmsprop: An adaptive gradient method using a moving average of squared gradients. |  |
-| Lagrange multiplier | مضاعف لاغرانج | proposed | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. |  |
+| Adam | Adam | invariant | adam: An optimization algorithm using adaptive estimates of gradient moments. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
+| AdaGrad | AdaGrad | invariant | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
+| RMSProp | RMSProp | invariant | rmsprop: An adaptive gradient method using a moving average of squared gradients. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
+| Lagrange multiplier | مضاعف لاغرانج | verified_external | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. | ksu-nonlinear-opt: مضاعفات لاغرانج |
 | constraint | قيد | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
 | stationary point | نقطة مستقرة | verified_external | stationary-point: A point where the gradient of a differentiable objective is zero. | review-ar-9e5f7f573f: page |
 | Gaussian process | عملية غاوسية | proposed | gaussian-process: A distribution over functions whose finite collections of values are jointly Gaussian. |  |
@@ -228,12 +228,12 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | collaborative filtering | تصفية تعاونية | verified_external | collaborative-filtering: A recommendation approach using patterns of user-item interactions. | review-ar-7f0df51f96: page |
 | matrix factorization | تحليل المصفوفة إلى عوامل | proposed | matrix-factorization: A representation of a matrix as a product of lower-dimensional matrices. |  |
 | implicit feedback | تغذية راجعة ضمنية | proposed | implicit-feedback: Behavioral evidence of preference without an explicit rating. |  |
-| word2vec | word2vec | proposed | word2vec: A family of methods for learning word vectors from context. |  |
+| word2vec | word2vec | invariant | word2vec: A family of methods for learning word vectors from context. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | negative sampling | أخذ العينات السالبة | proposed | negative-sampling: A training technique contrasting observed examples with sampled negative examples. |  |
 | sentiment analysis | تحليل المشاعر | verified_external | sentiment-analysis: The task of identifying sentiment expressed in text. | [taima-ar-part3](https://drive.google.com/file/d/1-HlY2IqKIIEKfFrxebBu51z9oAPftLfA/view#page=384); [icaire-sdaia-ar-glossary](https://icaire.org/ar/glossary/sentiment-analysis) |
 | natural language inference | استدلال اللغة الطبيعية | proposed | natural-language-inference: The task of determining a logical relationship between text statements. |  |
 | machine translation | ترجمة آلية | verified_external | machine-translation: The automatic conversion of text from one language to another. | [google-ml-ar-generative](https://developers.google.com/machine-learning/glossary/generative?hl=ar#machine-translation) |
-| BLEU | درجة BLEU | proposed | bleu: A metric comparing generated translations with reference translations using n-gram overlap. |  |
+| BLEU | درجة BLEU | invariant | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | state space | فضاء الحالات | proposed | state-space: The set or representation of possible states of a system. |  |
 | ordinary differential equation | معادلة تفاضلية عادية | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
 | stochastic differential equation | معادلة تفاضلية عشوائية | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
@@ -243,7 +243,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | normalizing flow | تدفق تطبيعي | proposed | normalizing-flow: An invertible transformation used to construct a tractable probability distribution. |  |
 | change of variables | تغيير المتغيرات | proposed | change-of-variables: A rule for transforming quantities such as integrals or densities under a mapping. |  |
 | Markov property | خاصية ماركوف | proposed | markov-property: The property that the future is conditionally independent of the past given the present. |  |
-| stationary distribution | توزيع ساكن | proposed | stationary-distribution: A distribution that remains unchanged under a process's transition dynamics. |  |
+| stationary distribution | توزيع مستقر | proposed | stationary-distribution: A distribution that remains unchanged under a process's transition dynamics. |  |
 | principal component analysis | تحليل المكونات الرئيسية | proposed | principal-component-analysis: A dimensionality-reduction method based on directions of maximal variance. |  |
 | dimensionality reduction | خفض الأبعاد | proposed | dimensionality-reduction: The transformation of data into a representation with fewer dimensions. |  |
 | principal component | مكون رئيسي | proposed | principal-component: A direction capturing variance under the constraints of principal component analysis. |  |
@@ -251,11 +251,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | empirical risk minimization | تصغير الخطر التجريبي | proposed | empirical-risk-minimization: The principle of minimizing average loss over observed training examples. |  |
 | statistical learning | تعلم إحصائي | proposed | statistical-learning: Learning models from data using statistical principles. |  |
 | Bayesian inference | استدلال بايزي | proposed | bayesian-inference: Inference that updates probability distributions using observations. |  |
-| confidence interval | فترة ثقة | proposed | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. |  |
-| hypothesis testing | اختبار الفرضيات | proposed | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. |  |
+| confidence interval | فترة ثقة | verified_external | confidence-interval: An interval constructed by a procedure with a specified long-run coverage rate. | ksu-stat100-probstat: فترة الثقة |
+| hypothesis testing | اختبار الفرضيات | verified_external | hypothesis-testing: A statistical procedure for assessing evidence against a hypothesis. | ksu-stat100-probstat: اختبار الفرضيات |
 | bootstrap | بوتستراب | proposed | bootstrap: A resampling method that estimates variability by sampling from observed data. |  |
 | central limit theorem | مبرهنة النهاية المركزية | verified_external | central-limit-theorem: A result describing the limiting distribution of standardized sums under suitable conditions. | review-ar-109a28de93: page |
-| law of large numbers | قانون الأعداد الكبيرة | proposed | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=107) |
+| law of large numbers | قانون الأعداد الكبيرة | verified_external | law-of-large-numbers: A result stating that sample averages approach expectations under suitable conditions. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=107); ksu-stat100-probstat: قانون الأعداد الكبيرة |
 | variance reduction | خفض التباين | proposed | variance-reduction: Methods that reduce the variability of an estimator. |  |
 | causality | سببية | proposed | causality: The relationship in which changes to one variable bring about changes in another. |  |
 | distribution shift | انزياح التوزيع | proposed | distribution-shift: A change in the data distribution between settings such as training and deployment. |  |
@@ -280,11 +280,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | conjugate prior | توزيع قبلي مرافق | proposed | conjugate-prior: A prior whose posterior belongs to the same distribution family under a specified likelihood. |  |
 | Beta distribution | توزيع بيتا | proposed | beta-distribution: A continuous distribution on the unit interval often used for probabilities. |  |
 | categorical distribution | توزيع فئوي | proposed | categorical-distribution: A distribution over a finite set of categories. |  |
-| exponential distribution | توزيع أسي | proposed | exponential-distribution: A continuous distribution often used to model waiting times. |  |
-| uniform distribution | توزيع منتظم | proposed | uniform-distribution: A distribution assigning equal density or probability across its support. |  |
+| exponential distribution | توزيع أسي | verified_external | exponential-distribution: A continuous distribution often used to model waiting times. | ksu-stat100-probstat: التوزيع الأسي |
+| uniform distribution | توزيع منتظم | verified_external | uniform-distribution: A distribution assigning equal density or probability across its support. | ksu-stat100-probstat: التوزيع المنتظم |
 | random seed | بذرة عشوائية | proposed | random-seed: An initial value controlling a pseudorandom number generator. |  |
 | independent and identically distributed | مستقل ومتماثل التوزيع | proposed | independent-and-identically-distributed: Describing random variables that are independent and share the same distribution. |  |
-| sufficient statistic | إحصاء كاف | proposed | sufficient-statistic: A statistic retaining all information in data relevant to a specified parameter. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-supervised-learning.md#L235) |
+| sufficient statistic | إحصاءة كافية | proposed | sufficient-statistic: A statistic retaining all information in data relevant to a specified parameter. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-supervised-learning.md#L235) |
 | Fisher information | معلومات فيشر | proposed | fisher-information: A measure of how much an observation reveals about a parameter. |  |
 | point estimate | تقدير نقطي | proposed | point-estimate: A single value used to estimate an unknown quantity. |  |
 | bias-variance decomposition | تحليل الانحياز والتباين | proposed | bias-variance-decomposition: A decomposition of expected prediction error into bias, variance, and potentially irreducible noise. |  |
@@ -295,7 +295,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sampling distribution | توزيع المعاينة | proposed | sampling-distribution: The probability distribution of a statistic across repeated samples. |  |
 | statistical significance | دلالة إحصائية | proposed | statistical-significance: A characterization of evidence against a statistical null hypothesis under a specified test. |  |
 | p-value | قيمة احتمالية | proposed | p-value: The probability under a null model of a result at least as extreme as the observed result according to a test statistic. |  |
-| null hypothesis | فرضية العدم | proposed | null-hypothesis: The reference hypothesis assessed by a statistical test. |  |
+| null hypothesis | فرضية العدم | verified_external | null-hypothesis: The reference hypothesis assessed by a statistical test. | ksu-stat100-probstat: الفرضية الصفرية |
 | credible interval | فترة مصداقية | proposed | credible-interval: An interval containing a specified posterior probability of an unknown quantity. |  |
 | posterior predictive | تنبؤ بعدي | proposed | posterior-predictive: A prediction obtained by averaging over posterior uncertainty. |  |
 | probabilistic model | نموذج احتمالي | proposed | probabilistic-model: A model that represents uncertainty using probability distributions. |  |
@@ -319,7 +319,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | proximal operator | مؤثر قريب | proposed | proximal-operator: An optimization operator balancing a function value with distance from an input point. |  |
 | Lipschitz continuity | استمرارية ليبشيتز | proposed | lipschitz-continuity: A bound on how rapidly a function can change relative to its input. |  |
 | strong convexity | تحدب قوي | proposed | strong-convexity: A strengthened form of convexity with a positive quadratic lower bound. |  |
-| convex set | مجموعة محدبة | proposed | convex-set: A set containing every line segment between any two of its points. |  |
+| convex set | مجموعة محدبة | verified_external | convex-set: A set containing every line segment between any two of its points. | ksu-nonlinear-opt: المجموعات المحدبة |
 | feasible region | منطقة ممكنة | proposed | feasible-region: The set of points satisfying an optimization problem's constraints. |  |
 | duality | ثنوية | proposed | duality: A relationship between an optimization problem and an associated dual problem. |  |
 | Lagrangian | لاغرانجي | verified_external | lagrangian: A function combining an objective with weighted constraint terms. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-supervised-learning.md#L361) |
@@ -470,10 +470,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | soft maximum | أقصى سلس | proposed | soft-maximum: A smooth approximation to the maximum of a collection of values. |  |
 | proximal gradient | تدرج قريب | proposed | proximal-gradient: An optimization method combining a gradient step with a proximal operation. |  |
 | cosine decay | اضمحلال جيب التمام | proposed | cosine-decay: A schedule that reduces a quantity according to a cosine-shaped curve. |  |
-| AdamW | AdamW | proposed | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. |  |
+| AdamW | AdamW | invariant | adamw: An adaptive optimizer that decouples weight decay from gradient-based updates. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | natural gradient | تدرج طبيعي | proposed | natural-gradient: A gradient direction adjusted to account for the geometry of a model's probability distributions. |  |
-| Shampoo | Shampoo | proposed | shampoo: An optimizer that uses structured second-moment information to precondition updates. |  |
-| Muon | Muon | proposed | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. |  |
+| Shampoo | Shampoo | invariant | shampoo: An optimizer that uses structured second-moment information to precondition updates. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
+| Muon | Muon | invariant | muon: An optimizer that applies matrix-oriented orthogonalization to updates of suitable model weights. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | heavy-ball momentum | زخم الكرة الثقيلة | proposed | heavy-ball-momentum: An optimization update that combines the current gradient with a fraction of the previous update. |  |
 | trust-region method | طريقة منطقة الثقة | proposed | trust-region-method: An optimization method that restricts each update to a region where a local approximation is trusted. |  |
 | soft-thresholding | عتبة ناعمة | proposed | soft-thresholding: An operation that shrinks values toward zero and sets sufficiently small values to zero. |  |
@@ -492,7 +492,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | power iteration | تكرار القوى | proposed | power-iteration: An iterative algorithm for estimating a dominant eigenvector or singular direction. |  |
 | projection | إسقاط | proposed | projection: A mapping that sends a point onto a specified subspace or set. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-unsupervised-learning.md#L215) |
 | span | فضاء مولد | proposed | span: The set of all linear combinations of a collection of vectors. |  |
-| linear independence | استقلال خطي | proposed | linear-independence: The property that no vector in a collection is a linear combination of the others. |  |
+| linear independence | استقلال خطي | verified_external | linear-independence: The property that no vector in a collection is a linear combination of the others. | ksu-linalg-ch4-5: الاستقلال الخطي |
 | covariance matrix | مصفوفة التغاير | verified_external | covariance-matrix: A matrix containing covariances between pairs of random variables. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=117); [wikipedia-ar-ml](https://ar.wikipedia.org/wiki/%D8%AA%D8%AD%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D8%B9%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A) |
 | normal equations | معادلات ناظمية | proposed | normal-equations: Equations whose solution gives the least-squares fit under suitable conditions. |  |
 | one-hot encoding | ترميز أحادي | verified_external | one-hot-encoding: A representation of a category as a vector with one active component. | [google-ml-ar-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ar#one-hot-encoding) |
@@ -505,7 +505,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | truncation error | خطأ القطع | proposed | truncation-error: The error caused by replacing an exact mathematical operation with a finite approximation. |  |
 | finite difference | فروق محدودة | proposed | finite-difference: An approximation to a derivative based on changes over a finite input interval. |  |
 | mean value theorem | مبرهنة القيمة المتوسطة | verified_external | mean-value-theorem: A theorem relating a function's change over an interval to a derivative at an intermediate point. | review-ar-1c006552a3: page |
-| Taylor expansion | مفكوك تايلور | proposed | taylor-expansion: A local approximation to a function expressed in powers of displacement from a point. |  |
+| Taylor expansion | مفكوك تايلور | verified_external | taylor-expansion: A local approximation to a function expressed in powers of displacement from a point. | ksu-math201-calculus: مفكوك تايلور |
 | conditional entropy | إنتروبيا شرطية | proposed | conditional-entropy: The uncertainty remaining in one random variable after another is known. |  |
 | surprisal | مفاجأة معلوماتية | proposed | surprisal: The negative logarithm of the probability assigned to an outcome. |  |
 | effective sample size | حجم العينة الفعال | proposed | effective-sample-size: A measure of the amount of information in a weighted or dependent sample relative to independent samples. |  |
@@ -522,7 +522,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | probability-flow ODE | معادلة تفاضلية عادية لتدفق الاحتمال | proposed | probability-flow-ode: An ordinary differential equation whose evolving marginals match those of a related diffusion process. |  |
 | optimal transport | نقل أمثل | proposed | optimal-transport: The problem of moving probability mass between distributions while minimizing a transport cost. |  |
 | Wasserstein distance | مسافة فاسرشتاين | proposed | wasserstein-distance: A distance between probability distributions based on optimal transport costs. |  |
-| mode collapse | انهيار الأنماط | proposed | mode-collapse: A generative-model failure in which generated samples cover too few modes of the data distribution. |  |
+| mode collapse | انهيار المناويل | proposed | mode-collapse: A generative-model failure in which generated samples cover too few modes of the data distribution. |  |
 | conditional generation | توليد شرطي | proposed | conditional-generation: Generating samples conditioned on specified information. |  |
 | image-to-image translation | تحويل صورة إلى صورة | proposed | image-to-image-translation: Generating an image in a target domain from an input image. |  |
 | cycle consistency | اتساق الدورة | proposed | cycle-consistency: A constraint that translating an input through a cycle of mappings reconstructs the input. |  |
@@ -551,7 +551,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | exponential moving average | متوسط متحرك أسي | proposed | exponential-moving-average: A weighted average assigning exponentially decreasing weight to older observations. |  |
 | inverted dropout | حذف عشوائي معكوس | proposed | inverted-dropout: A dropout variant that rescales retained activations during training. |  |
 | He initialization | تهيئة He | proposed | he-initialization: A weight initialization method designed to preserve signal scale in rectifier networks. |  |
-| GELU | GELU | proposed | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. |  |
+| GELU | GELU | invariant | gelu: An activation function that smoothly weights an input by a Gaussian cumulative probability. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | generalization gap | فجوة التعميم | proposed | generalization-gap: The difference between a model's training performance and its performance on unseen data. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=209) |
 | hypothesis class | فئة الفرضيات | proposed | hypothesis-class: The set of candidate functions or models considered by a learning method. |  |
 | uniform convergence | تقارب منتظم | proposed | uniform-convergence: Convergence that holds uniformly across a specified class of functions. |  |
@@ -614,7 +614,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | deep Q-network | شبكة Q العميقة | proposed | deep-q-network: A neural network trained to approximate action values for Q-learning. |  |
 | proximal policy optimization | تحسين السياسة التقاربي | proposed | proximal-policy-optimization: A policy optimization method that limits the effect of overly large policy updates. |  |
 | trust region | منطقة ثقة | proposed | trust-region: A neighborhood within which an optimization update is constrained or its approximation is trusted. |  |
-| offline reinforcement learning | تعلم معزز غير متصل | proposed | offline-reinforcement-learning: Learning a policy from a fixed dataset without further environment interaction. |  |
+| offline reinforcement learning | تعلم معزز دون اتصال | proposed | offline-reinforcement-learning: Learning a policy from a fixed dataset without further environment interaction. |  |
 | behavior cloning | استنساخ السلوك | proposed | behavior-cloning: Learning a policy by supervised imitation of demonstrated actions. |  |
 | importance weight | وزن الأهمية | proposed | importance-weight: A ratio used to correct for sampling from a distribution different from the target distribution. |  |
 | advantage estimate | تقدير الأفضلية | proposed | advantage-estimate: An estimate of how much better an action is than a reference action value. |  |
@@ -631,25 +631,25 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | random vector | متجه عشوائي | proposed | random-vector: A vector whose components are random variables. |  |
 | multivariate Gaussian | توزيع غاوسي متعدد المتغيرات | proposed | multivariate-gaussian: A Gaussian probability distribution over vectors. |  |
 | positive semidefinite | موجب شبه معرف | proposed | positive-semidefinite: Having a nonnegative quadratic form for every vector. |  |
-| positive definite matrix | مصفوفة موجبة التعريف | proposed | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. |  |
-| symmetric matrix | مصفوفة متناظرة | proposed | symmetric-matrix: A matrix equal to its transpose. |  |
+| positive definite matrix | مصفوفة موجبة التعريف | verified_external | positive-definite-matrix: A symmetric matrix with a strictly positive quadratic form for every nonzero vector. | ksu-linalg-ch4-5: المصفوفات موجبة التحديد |
+| symmetric matrix | مصفوفة متناظرة | verified_external | symmetric-matrix: A matrix equal to its transpose. | ksu-linalg-ch4-5: المصفوفات المتماثلة |
 | diagonal matrix | مصفوفة قطرية | verified_external | diagonal-matrix: A matrix whose entries outside the main diagonal are zero. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-linear-algebra.md#L67) |
-| orthogonal matrix | مصفوفة متعامدة | proposed | orthogonal-matrix: A square matrix whose columns form an orthonormal set. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-unsupervised-learning.md#L229) |
+| orthogonal matrix | مصفوفة متعامدة | verified_external | orthogonal-matrix: A square matrix whose columns form an orthonormal set. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-unsupervised-learning.md#L229); ksu-linalg-ch4-5: المصفوفات المتعامدة |
 | unit vector | متجه وحدة | proposed | unit-vector: A vector whose norm equals one. |  |
-| vector space | فضاء متجهي | proposed | vector-space: A set of vectors closed under addition and scalar multiplication. |  |
-| subspace | فضاء جزئي | proposed | subspace: A subset that is itself a vector space under the inherited operations. |  |
+| vector space | فضاء متجهي | verified_external | vector-space: A set of vectors closed under addition and scalar multiplication. | ksu-linalg-ch4-5: الفضاءات المتجهية |
+| subspace | فضاء جزئي | verified_external | subspace: A subset that is itself a vector space under the inherited operations. | ksu-linalg-ch4-5: الفضاءات الجزئية |
 | inner product | جداء داخلي | proposed | inner-product: An operation generalizing the dot product and inducing notions of length and angle. |  |
 | outer product | جداء خارجي | proposed | outer-product: A matrix formed by multiplying each component of one vector by each component of another. |  |
-| quadratic form | شكل تربيعي | proposed | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=127) |
+| quadratic form | شكل تربيعي | verified_external | quadratic-form: A scalar expression formed from a vector and a matrix as a bilinear product. | [taima-ar-part1](https://drive.google.com/file/d/1SrmT_r8dNK42IqyS0gwXtbLCZbk5G8eu/view#page=127); ksu-linalg-ch4-5: الصيغ التربيعية |
 | quadratic function | دالة تربيعية | proposed | quadratic-function: A function containing terms of degree at most two. |  |
 | linear system | نظام خطي | proposed | linear-system: A collection of linear equations to be satisfied simultaneously. |  |
-| least squares | مربعات صغرى | proposed | least-squares: A method for fitting a model by minimizing a sum of squared residuals. |  |
+| least squares | مربعات صغرى | verified_external | least-squares: A method for fitting a model by minimizing a sum of squared residuals. | ksu-linalg-ch4-5: طريقة المربعات الصغرى |
 | residual | باق | proposed | residual: The difference between an observed value and its fitted or predicted value. |  |
 | ill-conditioned | سيئ الاشتراط | proposed | ill-conditioned: Describing a problem whose solution is highly sensitive to small perturbations. |  |
 | singular matrix | مصفوفة شاذة | proposed | singular-matrix: A square matrix that does not have an inverse. |  |
 | invertible matrix | مصفوفة قابلة للعكس | proposed | invertible-matrix: A square matrix with an inverse. |  |
 | pseudoinverse | معكوس زائف | proposed | pseudoinverse: A generalized matrix inverse applicable to nonsquare or singular matrices. |  |
-| orthonormal basis | أساس متعامد معياري | proposed | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. |  |
+| orthonormal basis | أساس متعامد معياري | verified_external | orthonormal-basis: A basis whose vectors have unit norm and are mutually orthogonal. | ksu-linalg-ch4-5: الأساس المتعامد المعياري |
 | basis vector | متجه أساس | proposed | basis-vector: A vector belonging to a basis of a vector space. |  |
 | eigendecomposition | تحليل القيم الذاتية | proposed | eigendecomposition: A matrix factorization using its eigenvalues and eigenvectors when the required conditions hold. |  |
 | singular value | قيمة مفردة | proposed | singular-value: A nonnegative scaling factor in a matrix's singular value decomposition. |  |
@@ -666,16 +666,16 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | bilinear form | شكل ثنائي الخطية | proposed | bilinear-form: A scalar-valued function that is linear in each of two arguments separately. |  |
 | affine transformation | تحويل تآلفي | proposed | affine-transformation: A linear transformation followed by a translation. |  |
 | Hessian-vector product | جداء المصفوفة الهيسية بمتجه | proposed | hessian-vector-product: The product of a Hessian matrix with a vector, often computed without forming the full matrix. |  |
-| directional derivative | مشتق اتجاهي | proposed | directional-derivative: The rate of change of a function in a specified direction. |  |
+| directional derivative | مشتق اتجاهي | verified_external | directional-derivative: The rate of change of a function in a specified direction. | ksu-math201-calculus: المشتق الاتجاهي |
 | total derivative | مشتق كلي | proposed | total-derivative: The derivative accounting for dependence through all relevant variables. |  |
 | second derivative | مشتق ثان | proposed | second-derivative: The derivative of a first derivative, measuring how a slope changes. |  |
 | initial condition | شرط ابتدائي | proposed | initial-condition: A value specified at the starting point of a differential equation or recurrence. |  |
 | boundary condition | شرط حدي | proposed | boundary-condition: A constraint on a solution at the boundary of its domain. |  |
 | numerical integration | تكامل عددي | proposed | numerical-integration: Approximation of an integral using numerical computations. |  |
 | Riemann sum | مجموع ريمان | proposed | riemann-sum: A sum approximating an integral by adding contributions from subintervals. |  |
-| indefinite integral | تكامل غير محدد | proposed | indefinite-integral: A family of antiderivatives of a function. |  |
-| definite integral | تكامل محدد | proposed | definite-integral: An integral over a specified domain, representing accumulated quantity. |  |
-| integration by parts | تكامل بالتجزئة | proposed | integration-by-parts: An integration rule derived from the product rule for derivatives. |  |
+| indefinite integral | تكامل غير محدد | verified_external | indefinite-integral: A family of antiderivatives of a function. | ksu-math201-calculus: التكامل غير المحدد |
+| definite integral | تكامل محدد | verified_external | definite-integral: An integral over a specified domain, representing accumulated quantity. | ksu-math201-calculus: التكامل المحدد |
+| integration by parts | تكامل بالتجزئة | verified_external | integration-by-parts: An integration rule derived from the product rule for derivatives. | ksu-math201-calculus: التكامل بالتجزئة |
 | fundamental theorem of calculus | مبرهنة أساسية للتفاضل والتكامل | proposed | fundamental-theorem-of-calculus: A result connecting differentiation and integration. |  |
 | implicit differentiation | اشتقاق ضمني | proposed | implicit-differentiation: Computing derivatives from an equation relating dependent variables without explicitly solving it. |  |
 | Lipschitz constant | ثابت ليبشيتز | proposed | lipschitz-constant: A bound on the ratio of a function's output change to its input change. |  |
@@ -700,7 +700,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | estimator variance | تباين المقدر | proposed | estimator-variance: The variance of an estimator's sampling distribution. |  |
 | unbiased estimator | مقدر غير منحاز | verified_external | unbiased-estimator: An estimator whose expected value equals the parameter being estimated. | review-ar-ff3dc43953: page |
 | consistent estimator | مقدر متسق | proposed | consistent-estimator: An estimator that converges to the true parameter under a specified asymptotic regime. |  |
-| maximum likelihood estimator | مقدر الإمكان الأعظم | proposed | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. |  |
+| maximum likelihood estimator | مقدر الإمكان الأعظم | verified_external | maximum-likelihood-estimator: A parameter estimate that maximizes the likelihood of the observed data. | alqadisiyah-mldl-glossary: مقدر الإمكان الأعظم |
 | test statistic | إحصائية اختبار | proposed | test-statistic: A quantity computed from data and used by a statistical test. |  |
 | type I error | خطأ من النوع الأول | proposed | type-i-error: Rejecting a true null hypothesis. |  |
 | type II error | خطأ من النوع الثاني | proposed | type-ii-error: Failing to reject a false null hypothesis. |  |
@@ -724,8 +724,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | average velocity | سرعة متوسطة | proposed | average-velocity: The average displacement per unit time along a trajectory over a specified interval. |  |
 | consistency model | نموذج الاتساق | proposed | consistency-model: A model trained to give consistent outputs at points on the same generation trajectory. |  |
 | consistency distillation | تقطير الاتساق | proposed | consistency-distillation: Training a consistency model using neighboring trajectory points produced by a teacher model. |  |
-| adaptive layer norm | تطبيع طبقة تكيفي | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
-| adaLN-Zero | adaLN-Zero | proposed | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. |  |
+| adaptive layer norm | تطبيع الطبقات التكيفي | proposed | adaptive-layer-norm: Layer normalization whose scale and shift are computed from conditioning information. |  |
+| adaLN-Zero | adaLN-Zero | invariant | adaln-zero: An adaptive layer-normalization design initialized so transformer blocks start as identity mappings. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | modelability | قابلية النمذجة | proposed | modelability: The ease with which a representation can be learned by a generative model. |  |
 | forward posterior | توزيع بعدي أمامي | proposed | forward-posterior: The conditional distribution reversing a forward noising step given the clean data point. |  |
 | binary classification | تصنيف ثنائي | verified_external | binary-classification: The task of assigning each input to one of two classes. | [google-ml-ar-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ar#binary-classification) |
@@ -903,7 +903,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | absolute position | موضع مطلق | proposed | absolute-position: A position represented relative to the beginning or another fixed reference. |  |
 | transformer encoder | مشفر المحول | proposed | transformer-encoder: A transformer component that builds contextual representations of an input sequence. |  |
 | transformer decoder | مفكك تشفير المحول | proposed | transformer-decoder: A transformer component that generates output using causal attention, often with cross-attention. |  |
-| autoregressive decoding | فك تشفير انحدار ذاتي | proposed | autoregressive-decoding: Generating a sequence one element at a time using previously generated elements as context. |  |
+| autoregressive decoding | فك تشفير ذاتي الانحدار | proposed | autoregressive-decoding: Generating a sequence one element at a time using previously generated elements as context. |  |
 | text generation | توليد النص | proposed | text-generation: Producing text with a model, optionally conditioned on a prompt or context. |  |
 | sequence generation | توليد التسلسل | proposed | sequence-generation: Producing an ordered sequence of model outputs. |  |
 | large language model | نموذج لغوي كبير | verified_external | large-language-model: A language model with substantial capacity trained on broad text data. | [google-ml-ar-generative](https://developers.google.com/machine-learning/glossary/generative?hl=ar#large-language-model) |
@@ -931,7 +931,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | predictive distribution | توزيع تنبؤي | proposed | predictive-distribution: A probability distribution over a future or unobserved outcome. |  |
 | predictive uncertainty | عدم يقين تنبؤي | proposed | predictive-uncertainty: Uncertainty in a model's prediction for an outcome. |  |
 | epistemic uncertainty | عدم يقين معرفي | proposed | epistemic-uncertainty: Uncertainty due to limited knowledge about a model or its parameters. |  |
-| aleatoric uncertainty | عدم يقين عشوائي | proposed | aleatoric-uncertainty: Uncertainty associated with inherent randomness or variability in observations. |  |
+| aleatoric uncertainty | عدم يقين صدفي | proposed | aleatoric-uncertainty: Uncertainty associated with inherent randomness or variability in observations. |  |
 | uncertainty quantification | تقدير عدم اليقين | proposed | uncertainty-quantification: Estimating or characterizing uncertainty in quantities or predictions. |  |
 | posterior inference | استدلال بعدي | proposed | posterior-inference: The computation or approximation of a posterior distribution after observing data. |  |
 | likelihood model | نموذج الإمكان | proposed | likelihood-model: A probability model for observations conditional on model parameters or latent variables. |  |
@@ -948,7 +948,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | contrastive divergence | تباعد تقابلي | proposed | contrastive-divergence: An approximation to an energy-model learning gradient using short Markov chains. |  |
 | Langevin sampling | أخذ عينات لانجفان | proposed | langevin-sampling: Sampling using stochastic updates combining a score or energy gradient with noise. |  |
 | annealed Langevin dynamics | ديناميكيات لانجفان الملدنة | proposed | annealed-langevin-dynamics: Langevin sampling applied across a sequence of decreasing noise levels. |  |
-| score network | شبكة الدرجة | proposed | score-network: A neural network trained to estimate a score function. |  |
+| score network | شبكة دالة الدرجة | proposed | score-network: A neural network trained to estimate a score function. |  |
 | noise level | مستوى الضوضاء | proposed | noise-level: A quantity specifying the magnitude of random corruption applied to data. |  |
 | signal-to-noise ratio | نسبة الإشارة إلى الضوضاء | proposed | signal-to-noise-ratio: A ratio comparing signal strength with noise strength. |  |
 | clean sample | عينة نظيفة | proposed | clean-sample: An uncorrupted data example used as a target or starting point for a noising process. |  |
@@ -957,8 +957,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reverse transition | انتقال عكسي | proposed | reverse-transition: A transition used to move from a noisier state toward a less noisy state. |  |
 | forward transition | انتقال أمامي | proposed | forward-transition: A transition that advances the forward noising process by one step. |  |
 | ancestral sampling | معاينة سلفية | proposed | ancestral-sampling: Sampling sequentially from conditional distributions in a probabilistic model. |  |
-| DDPM | DDPM | proposed | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. |  |
-| DDIM | DDIM | proposed | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. |  |
+| DDPM | DDPM | invariant | ddpm: A denoising diffusion probabilistic model trained to reverse a noising process. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
+| DDIM | DDIM | invariant | ddim: A diffusion sampling framework whose deterministic form adds no fresh noise at each step. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | variance schedule | جدول التباين | proposed | variance-schedule: A sequence specifying the variance of noise across steps. |  |
 | velocity prediction | تنبؤ السرعة | proposed | velocity-prediction: Estimating a velocity target describing movement along a generative path. |  |
 | score estimate | تقدير الدرجة | proposed | score-estimate: An estimate of the gradient of a log probability density. |  |
@@ -972,10 +972,10 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | reconstruction error | خطأ إعادة البناء | proposed | reconstruction-error: A measure of the difference between a reconstruction and the original or target. |  |
 | bottleneck | عنق زجاجة | proposed | bottleneck: A constrained intermediate representation that limits information or computation. |  |
 | latent code | شفرة كامنة | proposed | latent-code: A latent representation used to encode data or drive generation. |  |
-| mode dropping | إغفال الأنماط | proposed | mode-dropping: Failure of a generative model to represent some modes of a target distribution. |  |
+| mode dropping | إغفال المناويل | proposed | mode-dropping: Failure of a generative model to represent some modes of a target distribution. |  |
 | sample quality | جودة العينة | proposed | sample-quality: The degree to which generated samples satisfy criteria such as fidelity. |  |
 | sample diversity | تنوع العينات | proposed | sample-diversity: The range of distinct outcomes represented by generated samples. |  |
-| Fréchet Inception Distance | مسافة فريشيه إنسبشن | proposed | frechet-inception-distance: A metric comparing feature distributions of generated and real images. |  |
+| Fréchet Inception Distance | مسافة Fréchet Inception | proposed | frechet-inception-distance: A metric comparing feature distributions of generated and real images. |  |
 | maximum mean discrepancy | أقصى تفاوت في المتوسط | proposed | maximum-mean-discrepancy: A distribution discrepancy based on differences in mean feature embeddings in a reproducing kernel space. |  |
 | adversarial training | تدريب خصومي | proposed | adversarial-training: Training a model against an adversary that selects difficult inputs or a competing objective. |  |
 | adversarial objective | هدف خصومي | proposed | adversarial-objective: An objective defined through competition between model components or opposing distributions. |  |
@@ -987,7 +987,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | critical point | نقطة حرجة | proposed | critical-point: A point at which a derivative is zero or otherwise fails to define a regular direction. |  |
 | local maximum | قيمة عظمى محلية | proposed | local-maximum: A point with objective value no smaller than nearby feasible points. |  |
 | global maximum | قيمة عظمى شاملة | proposed | global-maximum: A point with objective value no smaller than all feasible points. |  |
-| strict convexity | تحدب صارم | proposed | strict-convexity: A form of convexity with a strict inequality between distinct points. |  |
+| strict convexity | تحدب تام | proposed | strict-convexity: A form of convexity with a strict inequality between distinct points. |  |
 | smoothness | نعومة | proposed | smoothness: A bound or regularity condition on how a function or its derivatives change. |  |
 | convex objective | هدف محدب | proposed | convex-objective: An optimization objective that is a convex function. |  |
 | constrained optimization | تحسين مقيد | proposed | constrained-optimization: Optimization subject to conditions on feasible solutions. |  |
@@ -1039,7 +1039,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | exponential family | عائلة أسية | verified_external | exponential-family: A family of probability distributions with a common exponential-form representation. | [amidi-ar-teaching](https://github.com/shervinea/cheatsheet-translation/blob/99f45b6d65b8e60f637d8ac0db15f76327197c23/ar/cs-229-supervised-learning.md#L235) |
 | Fisher information matrix | مصفوفة معلومات فيشر | proposed | fisher-information-matrix: A matrix measuring information about a parameter vector in a probability model. |  |
 | asymptotic normality | طبيعية تقاربية | proposed | asymptotic-normality: Convergence of a suitably normalized estimator's distribution to a Gaussian distribution. |  |
-| identifiability | قابلية التعرف | proposed | identifiability: The property that distinct parameter values lead to distinguishable model distributions. |  |
+| identifiability | قابلية التحديد | proposed | identifiability: The property that distinct parameter values lead to distinguishable model distributions. |  |
 | posterior mode | منوال بعدي | proposed | posterior-mode: A value at which a posterior probability or density is maximized. |  |
 | Bayesian linear regression | انحدار خطي بايزي | proposed | bayesian-linear-regression: Linear regression that represents uncertainty about parameters with a posterior distribution. |  |
 | Gaussian prior | توزيع قبلي غاوسي | proposed | gaussian-prior: A prior probability distribution in the Gaussian family. |  |
@@ -1066,9 +1066,9 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | acquisition function | دالة الاقتناء | proposed | acquisition-function: A criterion for selecting the next candidate to evaluate in Bayesian optimization. |  |
 | expected improvement | تحسن متوقع | proposed | expected-improvement: An acquisition criterion measuring expected improvement over the current best value. |  |
 | multi-fidelity optimization | تحسين متعدد الدقة | proposed | multi-fidelity-optimization: Optimization that uses evaluations at different costs and levels of accuracy. |  |
-| fidelity | دقة المحاكاة | proposed | fidelity: The degree to which an approximation or evaluation represents a target process or result. |  |
+| fidelity | أمانة | proposed | fidelity: The degree to which an approximation or evaluation represents a target process or result. |  |
 | successive halving | تنصيف متتابع | proposed | successive-halving: A procedure that repeatedly allocates more resources to a shrinking set of candidates. |  |
-| Hyperband | Hyperband | proposed | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. |  |
+| Hyperband | Hyperband | invariant | hyperband: A hyperparameter optimization method combining random search with successive resource allocation. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | noisy objective | هدف مشوب بالضوضاء | proposed | noisy-objective: An objective whose observed evaluations vary because of randomness or measurement noise. |  |
 | hyperparameter configuration | إعداد المعلَمات الفائقة | proposed | hyperparameter-configuration: A particular selection of hyperparameter values. |  |
 | asynchronous scheduling | جدولة غير متزامنة | proposed | asynchronous-scheduling: Allocating work as resources become available without requiring all concurrent jobs to finish together. |  |
@@ -1111,7 +1111,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | channel coding | ترميز القناة | proposed | channel-coding: Encoding messages to support reliable communication through a channel. |  |
 | contrastive learning | تعلم تقابلي | proposed | contrastive-learning: Learning representations by distinguishing related examples from alternatives. |  |
 | contrastive loss | خسارة تقابلية | proposed | contrastive-loss: A loss encouraging specified examples to be similar or different in representation. |  |
-| InfoNCE | InfoNCE | proposed | infonce: A contrastive objective using one positive example and sampled alternatives. |  |
+| InfoNCE | InfoNCE | invariant | infonce: A contrastive objective using one positive example and sampled alternatives. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | negative pair | زوج سالب | proposed | negative-pair: A pair of examples treated as dissimilar or unmatched in a contrastive objective. |  |
 | positive pair | زوج موجب | proposed | positive-pair: A pair of examples treated as related or matched in a contrastive objective. |  |
 | natural parameter | معلَمة طبيعية | proposed | natural-parameter: A parameter multiplying sufficient statistics in an exponential-family representation. |  |
@@ -1140,11 +1140,11 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | multi-query attention | انتباه متعدد الاستعلامات | proposed | multi-query-attention: An attention variant in which multiple query heads share a single key-value head. |  |
 | query head | رأس استعلام | proposed | query-head: An attention head that produces queries used to weight values. |  |
 | induction head | رأس استقراء | proposed | induction-head: An attention head associated with continuing a repeated token pattern from earlier context. |  |
-| QK circuit | دائرة الاستعلام والمفتاح | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
-| OV circuit | دائرة المخرج والقيمة | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
+| QK circuit | دائرة QK | proposed | qk-circuit: The composition of query and key projections that determines an attention score's bilinear form. |  |
+| OV circuit | دائرة OV | proposed | ov-circuit: The composition of value and output projections describing information moved by an attention head. |  |
 | feedforward block | كتلة تغذية أمامية | proposed | feedforward-block: A network component applying feedforward transformations within a larger model. |  |
-| RMSNorm | RMSNorm | proposed | rmsnorm: A normalization layer that rescales activations using their root mean square. |  |
-| ALiBi | ALiBi | proposed | alibi: A positional attention method using distance-dependent linear biases. |  |
+| RMSNorm | RMSNorm | invariant | rmsnorm: A normalization layer that rescales activations using their root mean square. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
+| ALiBi | ALiBi | invariant | alibi: A positional attention method using distance-dependent linear biases. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | sparse attention | انتباه متناثر | proposed | sparse-attention: Attention in which only a subset of query-key pairs is computed or used. |  |
 | linear attention | انتباه خطي | proposed | linear-attention: An attention formulation designed to reduce scaling cost by changing the computation's factorization. |  |
 | quadratic complexity | تعقيد تربيعي | proposed | quadratic-complexity: Cost that grows proportionally to the square of a problem-size measure. |  |
@@ -1178,14 +1178,14 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | batching | تجميع في دفعات | proposed | batching: Grouping multiple examples or requests for joint processing. |  |
 | perceptual compression | ضغط إدراكي | proposed | perceptual-compression: Compression that preserves perceptually important information while discarding less visible detail. |  |
 | semantic compression | ضغط دلالي | proposed | semantic-compression: Compression that retains higher-level content while reducing lower-level detail. |  |
-| Reflow | إعادة التدفق | proposed | reflow: A procedure that uses generated trajectories to construct straighter generative paths. |  |
+| Reflow | إعادة التدفق | invariant | reflow: A procedure that uses generated trajectories to construct straighter generative paths. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | consistency training | تدريب الاتساق | proposed | consistency-training: Training a model to produce consistent outputs at related points along a trajectory. |  |
 | reference velocity | سرعة مرجعية | proposed | reference-velocity: A target velocity used to train or compare a learned flow model. |  |
 | stop-gradient | إيقاف التدرج | proposed | stop-gradient: An operation that treats a quantity as fixed when derivatives are computed. |  |
 | prior term | حد قبلي | proposed | prior-term: The term of a diffusion likelihood bound comparing the forward chain endpoint with the prior. |  |
 | denoising term | حد إزالة الضوضاء | proposed | denoising-term: A term of a diffusion likelihood bound comparing learned reverse steps with forward posteriors. |  |
 | reconstruction term | حد إعادة البناء | proposed | reconstruction-term: A term of a diffusion likelihood bound measuring reconstruction of the data from a latent state. |  |
-| Mamba | Mamba | proposed | mamba: A sequence architecture using input-dependent selective state space dynamics. |  |
+| Mamba | Mamba | invariant | mamba: A sequence architecture using input-dependent selective state space dynamics. | author-ruling-ar-2026-12-02: ar/style.md §3.1, §5.1, §15.6 |
 | critic | ناقد | proposed | critic-generative: A learned function that scores real and generated samples in an adversarial objective. |  |
 | model | نموذج | verified_external | model: A mathematical or computational representation used to describe data or make predictions. | [google-ml-ar-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ar#model) |
 | training | تدريب | verified_external | training: The process of fitting a model using data and a learning objective. | [google-ml-ar-fundamentals](https://developers.google.com/machine-learning/glossary/fundamentals?hl=ar#training) |
@@ -1209,16 +1209,16 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | dense layer | طبقة كثيفة | verified_external | dense-layer: A layer in which every output depends on every input through a learned weight. | [icaire-sdaia-ar-glossary](https://icaire.org/ar/glossary/dense-layer) |
 | vertical | عمودي | verified_external | vertical: Running from top to bottom, as a vertical edge or axis. | [hsoub-academy-ar-ai](https://academy.hsoub.com/programming/artificial-intelligence/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AD%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A-logistic-regression-%D9%81%D9%8A-scikit-learn-r2563/) |
 | notebook | دفتر | verified_external | jupyter-notebook: An interactive document of code cells and their outputs, such as a Jupyter notebook. | [hsoub-academy-ar-ai](https://academy.hsoub.com/programming/artificial-intelligence/%D9%85%D8%A7-%D9%87%D9%8A-%D9%85%D9%86%D8%B5%D8%A9-hugging-face-%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-r2449/) |
-| image |  | unresolved | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. |  |
-| locality |  | unresolved | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
-| entry |  | unresolved | element: A single value at an index of a matrix or tensor. |  |
-| edge map |  | unresolved | edge-map: An image whose values indicate the locations or strengths of detected edges. |  |
-| flatten |  | unresolved | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
-| banded matrix |  | unresolved | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. |  |
-| built-in |  | unresolved | built-in: Provided by the language or framework as part of its standard implementation. |  |
-| deep learning |  | unresolved | deep-learning: Machine learning with multiple layers of learned representations. |  |
-| machine learning |  | unresolved | machine-learning: The study of algorithms that improve at a task through experience. |  |
-| array |  | unresolved | array: An indexed container of values arranged along one or more axes. |  |
-| optimizer |  | unresolved | optimizer: An algorithm that updates model parameters to optimize an objective. |  |
-| post-training |  | unresolved | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
-| standard normal distribution |  | unresolved | standard-normal-distribution: The normal distribution with mean zero and variance one. |  |
+| image | صورة | verified_external | image: A two-dimensional array of pixel values, such as a photograph, given to a model as input. | svu-dip-ch5-2023: الفصل الخامس: معالجة الصور الرقمية |
+| locality | محلية | proposed | locality: The principle that a hidden unit depends only on inputs within a small neighbourhood of its position. |  |
+| entry | عنصر | verified_external | element: A single value at an index of a matrix or tensor. | ksu-linalg-ch4-5: المصفوفات والفضاءات المتجهية |
+| edge map | خريطة الحواف | verified_external | edge-map: An image whose values indicate the locations or strengths of detected edges. | svu-dip-ch5-2023: كشف الحواف وخريطة الحواف |
+| flatten | تسطيح | proposed | flatten: Reshape an array or a group of its axes into a single axis, preserving the order of the elements. |  |
+| banded matrix | مصفوفة شريطية | verified_external | banded-matrix: A matrix whose nonzero entries lie within a band around its main diagonal. | ksu-linalg-ch4-5: أنواع المصفوفات الخاصة |
+| built-in | مدمج | proposed | built-in: Provided by the language or framework as part of its standard implementation. |  |
+| deep learning | تعلم عميق | verified_external | deep-learning: Machine learning with multiple layers of learned representations. | svu-dl-ch1-2024: الفصل الأول: مدخل إلى التعلم العميق |
+| machine learning | تعلم الآلة | verified_external | machine-learning: The study of algorithms that improve at a task through experience. | svu-dl-ch1-2024: الفصل الأول: تعلم الآلة والتعلم العميق |
+| array | مصفوفة | verified_external | array: An indexed container of values arranged along one or more axes. | sdaia-ksaa-ai-glossary-pdf: معجم البيانات والذكاء الاصطناعي |
+| optimizer | محسن | verified_external | optimizer: An algorithm that updates model parameters to optimize an objective. | alqadisiyah-mldl-glossary: معجم مصطلحات التعلم الآلي والتعلم العميق |
+| post-training | تدريب لاحق | proposed | post-training: The stage after pretraining that adapts a model to desired tasks or behavior. |  |
+| standard normal distribution | توزيع طبيعي معياري | verified_external | standard-normal-distribution: The normal distribution with mean zero and variance one. | ksu-stat100-probstat: التوزيع الطبيعي والتوزيع الطبيعي المعياري |

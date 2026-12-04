@@ -173,10 +173,10 @@ Schreiben wir für Log-Sum-Exp $(x_1, x_2) = (x, y)$ und leiten die Einträge de
 Diese $2 \times 2$-Matrix hat den Eigenwert $0$ in Richtung $(1, 1)$ und den Eigenwert $\tfrac49$ in Richtung $(1, -1)$. Der Eigenwert null passt zu unserer früheren Beobachtung: Entlang der Diagonalen $(1, 1)$ ist die Funktion gemäß $f(x+t, y+t) = f(x, y) + t$ linear und hat keinerlei Krümmung. Auf diese positiv semidefinite, singuläre Hesse-Matrix kommen wir beim Kriterium der zweiten Ableitung zurück.
 
 <!--en:92ea69bb-->
-Die $n^2$ Einträge einer Hesse-Matrix sind nicht unabhängig voneinander. Ist $f$ zweimal stetig differenzierbar, so spielt die Reihenfolge der Ableitungen keine Rolle und die Hesse-Matrix ist symmetrisch. Dieses klassische Ergebnis ist als Satz von Schwarz oder Clairaut–Schwarz bekannt :cite:`Rudin.1976`. Die Symmetrie ist entscheidend: Nach dem Spektralsatz (:numref:`sec_mdl-eigendecompositions`) garantiert sie reelle Eigenwerte und eine Basis aus orthogonalen Eigenvektoren. Das ermöglicht das Kriterium der zweiten Ableitung.
+Die $n^2$ Einträge einer Hesse-Matrix sind nicht unabhängig voneinander. Ist $f$ zweimal stetig differenzierbar, so spielt die Reihenfolge der Ableitungen keine Rolle und die Hesse-Matrix ist symmetrisch. Dieses klassische Ergebnis ist als Satz von Schwarz oder Clairaut-Schwarz bekannt :cite:`Rudin.1976`. Die Symmetrie ist entscheidend: Nach dem Spektralsatz (:numref:`sec_mdl-eigendecompositions`) garantiert sie reelle Eigenwerte und eine Basis aus orthogonalen Eigenvektoren. Das ermöglicht das Kriterium der zweiten Ableitung.
 
 <!--en:103ee04b-->
-**Proposition (Symmetrie der Hesse-Matrix nach Clairaut–Schwarz).** *Die ersten partiellen Ableitungen von $f$ und die gemischten partiellen Ableitungen $\frac{\partial^2 f}{\partial x_i \partial x_j}$ und $\frac{\partial^2 f}{\partial x_j \partial x_i}$ sollen in einer Umgebung von $\mathbf{x}$ existieren. Sind die gemischten partiellen Ableitungen an der Stelle $\mathbf{x}$ stetig, so gilt*
+**Proposition (Symmetrie der Hesse-Matrix nach Clairaut-Schwarz).** *Die ersten partiellen Ableitungen von $f$ und die gemischten partiellen Ableitungen $\frac{\partial^2 f}{\partial x_i \partial x_j}$ und $\frac{\partial^2 f}{\partial x_j \partial x_i}$ sollen in einer Umgebung von $\mathbf{x}$ existieren. Sind die gemischten partiellen Ableitungen an der Stelle $\mathbf{x}$ stetig, so gilt*
 
 <!--en:ee15da65-->
 *Gilt dies für alle $i, j$, so ist die Hesse-Matrix symmetrisch: $\mathbf{H}_f = \mathbf{H}_f^\top$.*
@@ -567,7 +567,7 @@ Bei $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ beträgt die Abweichung des
 [Gemischte partielle Ableitungen]{.kicker}
 
 <!--en:4f61e472-->
-- **Satz von Schwarz (Clairaut–Schwarz):** Sind die gemischten partiellen Ableitungen $\partial^2_{ij}f$ und $\partial^2_{ji}f$ an der Stelle $\mathbf{x}$ stetig, so stimmen sie überein. Folglich gilt $\mathbf{H}_f(\mathbf{x}) = \mathbf{H}_f(\mathbf{x})^\top$.
+- **Satz von Schwarz (Clairaut-Schwarz):** Sind die gemischten partiellen Ableitungen $\partial^2_{ij}f$ und $\partial^2_{ji}f$ an der Stelle $\mathbf{x}$ stetig, so stimmen sie überein. Folglich gilt $\mathbf{H}_f(\mathbf{x}) = \mathbf{H}_f(\mathbf{x})^\top$.
 
 <!--en:e775a1aa-->
 - **Beweis über die symmetrische zweite Differenz:** Beide Ableitungsreihenfolgen liefern Grenzwerte desselben unter $i \leftrightarrow j$ symmetrischen Differenzenquotienten $\Delta_h$ über vier Eckpunkte.

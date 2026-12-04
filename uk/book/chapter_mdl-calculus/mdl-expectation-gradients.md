@@ -152,8 +152,8 @@
        інтегрування :eqref:`eq_mdl-diff-under-integral` і яку частину вона пропускає?
     1. На носії розподілу $\log p_\theta(x)=-\log\theta$. Обчисліть
        математичне сподівання оцінки через градієнт логарифма густини
-       $X^2\,\partial_\theta\log p_\theta(X)$ за формулою
-       :eqref:`eq_mdl-score-function-gradient`. Тепер нехай $g$ неперервна
+       $X^2\,\partial_\theta\log p_\theta(X)$ за
+       формулою :eqref:`eq_mdl-score-function-gradient`. Тепер нехай $g$ неперервна
        на $[0,\infty)$. Покажіть, що математичне сподівання
        $g(X)\,\partial_\theta\log p_\theta(X)$ дорівнює результату самої лише
        перестановки :eqref:`eq_mdl-diff-under-integral` для

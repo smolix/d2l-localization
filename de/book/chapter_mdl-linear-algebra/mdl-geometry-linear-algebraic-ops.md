@@ -794,7 +794,7 @@ Normierte standardnormale Zufallsvektoren bestätigen die Streuung von $1/\sqrt{
 3. **Hyperebenen aus Matrixzeilen:** Gegeben seien $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ und $\mathbf{x} = (2, -1)$. Welche vorzeichenbehafteten Abstände hat $\mathbf{x}$ zu den beiden Ursprungshyperebenen, die die Zeilen von $\mathbf{A}$ definieren?
 
 <!--en:c334d885-->
-**Antworten:**
+**Lösungen:**
 **1.** Es gilt $t^\star = \frac{8}{5} = 1.6$, also $\operatorname{proj}_{\mathbf{w}}\mathbf{v} = (3.2, 1.6)$ und $\mathbf{r} = (-0.2, 0.4)$ mit $\mathbf{r}\cdot\mathbf{w} = 0$ und $13 = 12.8 + 0.2$.
 **2.** Es gilt $\operatorname{Std}(\mathbf{q}\cdot\mathbf{k}) = \sqrt{d} = 10$. Daher dividiert Attention die Scores durch $\sqrt{100} = 10$.
 **3.** Zeile 1 liefert $\mathbf{a}_1\cdot\mathbf{x} = 0$ (der Punkt liegt auf Hyperebene 1). Zeile 2 liefert $\mathbf{a}_2\cdot\mathbf{x} = -5$, also beträgt der vorzeichenbehaftete Abstand $-5/\sqrt{10} \approx -1.58$.

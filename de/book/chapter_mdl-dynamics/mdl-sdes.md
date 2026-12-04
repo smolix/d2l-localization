@@ -239,7 +239,7 @@ Mit $x = 0.7$ und $\Delta t = 0.25$ führt der Schritt zu $0.2$ oder $1.2$. Dort
 Dieselbe Rechnung liefert die allgemeine Formel. Sei $X$ eine Lösung von $dX = f\,dt + g\,dW$ und sei $\phi(x, t)$ glatt. Eine kleine Änderung von $\phi$ entwickeln wir bis zur zweiten Ordnung, da die erste nicht mehr genügt:
 
 <!--en:02647c3f-->
-Setzen wir $dX = f\,dt + g\,dW$ ein und multiplizieren wir $(dX)^2$ mithilfe der Tabelle :eqref:`eq_mdl-sde-ito-table` aus:
+Setzen wir $dX = f\,dt + g\,dW$ ein und multiplizieren wir $(dX)^2$ mithilfe der Itô-Tabelle (:eqref:`eq_mdl-sde-ito-table`) aus:
 
 <!--en:e44c5aa2-->
 Der Driftterm und die gemischten Terme verschwinden, während der Rauschterm in erster Ordnung erhalten bleibt. Fassen wir die Terme zusammen, erhalten wir die Kettenregel der stochastischen Analysis. Unsere Herleitung ist heuristisch. Wir formulieren das Ergebnis deshalb als Satz ohne Beweis.
@@ -437,7 +437,7 @@ Der Mittelwert erhält in jedem Schritt den Faktor $1 - \theta\Delta t$, bei der
 Bei $10$ Schritten hat die simulierte Verteilung den Mittelwert $0.697$ und die Varianz $0.925$. Die exakten Werte sind $0.736$ und $0.865$ (der bereits bekannte Kern $\mathcal{N}(0.736,\, 0.930^2)$). Bei $320$ Schritten erhalten wir $0.735$ und $0.866$. Beide angepassten Steigungen betragen $1.01$: Eine Halbierung der Schrittweite halbiert den Fehler der simulierten Verteilung. Das entspricht der schwachen Ordnung $1$.
 
 <!--en:cf934efd-->
-Dieselbe Rechnung ergibt auch für die geometrische brownsche Bewegung die schwache Ordnung $1$. Multiplikatives Rauschen kostet bei den Pfaden also eine halbe Ordnung, bei der Verteilung nichts. Ein scheinbar genaueres Verfahren kann sogar gegen die Lösung der falschen Gleichung konvergieren. Das Heun-Verfahren mittelt den Rauschkoeffizienten über den Schritt und konvergiert zur Stratonovich-Lösung statt zur Itô-Lösung (Übung :exref:`ex_mdl-sdes-ito-versus-stratonovich`).
+Dieselbe Rechnung ergibt auch für die geometrische brownsche Bewegung die schwache Ordnung $1$. Multiplikatives Rauschen kostet bei den Pfaden also eine halbe Ordnung, bei der Verteilung nichts. Ein scheinbar genaueres Verfahren kann sogar gegen die Lösung der falschen Gleichung konvergieren. Das Heun-Verfahren mittelt den Rauschkoeffizienten über den Schritt und konvergiert gegen die Stratonovich-Lösung statt gegen die Itô-Lösung (Übung :exref:`ex_mdl-sdes-ito-versus-stratonovich`).
 
 <!--en:78628b03-->
 Die Simulation liefert Samples des Vorwärtsprozesses, der Kern seine Verteilung bei einem einzelnen Anfangswert. Für die Erzeugung neuer Daten brauchen wir mehr. Die Daten bestehen nicht aus einem einzelnen Punkt. Die Randverteilung $p_t$ der verrauschten Daten ergibt sich durch Mittelung des Kerns über alle Anfangswerte. Für reale Daten, die wir nur durch Samples kennen, liegt sie nicht in geschlossener Form vor. Um den Prozess rückwärts laufen zu lassen, brauchen wir jedoch den Gradienten von $\log p_t$. Für einen Anfangswert konnten wir ihn direkt angeben. Bisher haben wir nicht einmal eine Gleichung für $p_t$.
@@ -855,7 +855,7 @@ Warum erreicht Euler-Maruyama beim OU-Prozess mit additivem Rauschen die starke 
 Da jeder vernachlässigte stochastische Term den **Mittelwert null** hat, beträgt die Verzerrung der Verteilung pro Euler-Maruyama-Schritt $O(\Delta t^2)$. Über $N = T/\Delta t$ Schritte ergibt sich die **schwache Ordnung $1$** ($O(\Delta t)$), sowohl bei additivem als auch bei multiplikativem Rauschen:
 
 <!--en:64908a6a-->
-**Fehlerquelle beim Wechsel von Itô zu Stratonovich:** ODE-Löser höherer Ordnung lassen sich bei multiplikativem Rauschen nicht direkt übernehmen. Das Prädiktor-Korrektor-Verfahren von Heun mittelt $g(X)$ am linken und rechten Rand. Es konvergiert zur **Stratonovich**-Lösung $X_0 e^{\mu T + \nu W_T}$ statt zur Itô-Lösung $X_0 e^{(\mu - \nu^2/2)T + \nu W_T}$.
+**Fehlerquelle beim Wechsel von Itô zu Stratonovich:** ODE-Löser höherer Ordnung lassen sich bei multiplikativem Rauschen nicht direkt übernehmen. Das Prädiktor-Korrektor-Verfahren von Heun mittelt $g(X)$ am linken und rechten Rand. Es konvergiert gegen die **Stratonovich**-Lösung $X_0 e^{\mu T + \nu W_T}$ statt gegen die Itô-Lösung $X_0 e^{(\mu - \nu^2/2)T + \nu W_T}$.
 
 <!--en:1cc0de35-->
 ::: {.slide title="Verständnisfragen: Itô-Kalkül und Ornstein-Uhlenbeck-Prozess"}

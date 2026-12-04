@@ -28,7 +28,7 @@ pagetitle: "动手学深度学习"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">基础篇</a></h3>
 
-<!--en:59b0282a-->
+<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
       <p class="range">第 1–8 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
 
 <!--en:be1684eb-->
@@ -43,7 +43,7 @@ pagetitle: "动手学深度学习"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">进阶篇</a></h3>
 
-<!--en:6a65b2ac-->
+<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
       <p class="range">第 9–17 章 &middot; PyTorch、JAX</p>
 
 <!--en:4c83f596-->
@@ -58,7 +58,7 @@ pagetitle: "动手学深度学习"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">语言模型</a> <span class="status">编写中</span></h3>
 
-<!--en:b3762f0f-->
+<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
       <p class="range">第 18–31 章 &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
@@ -73,7 +73,7 @@ pagetitle: "动手学深度学习"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">深度学习数学基础</a></h3>
 
-<!--en:ff87c6d8-->
+<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
       <p class="range">第 33–38 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
 
 <!--en:8bfbb669-->
@@ -85,7 +85,7 @@ pagetitle: "动手学深度学习"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">在线阅读</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">下载 PDF</a></p>
 
-<!--en:1f760e42-->
+<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
   <p class="d2l-also">另外还有两部分正处于过渡阶段。<a href="chapter_image-models/index.html">图像模型</a>（第 32 章，沿用自第一版的计算机视觉章节）计划全面重写与扩充。同时，<a href="chapter_attic/index.html">历史归档</a>（第 40–44 章：高斯过程、超参数优化与推荐系统）保留了尚未针对第二版更新的第一版章节。</p>
 
 <!--en:0a2e274a-->

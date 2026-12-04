@@ -151,7 +151,7 @@
    :exlabel:`ex_batch-size-time-optimal-compute-optimal`
 
 <!--en:6b6b083c-->
-1. [code] **تطور الإشارة والضوضاء أثناء التدريب.** عدّل `noise_scale` لتعيد $\operatorname{tr}\boldsymbol{\Sigma}$ و $\|\nabla f\|^2$ ونسبتهما $b_{\text{noise}}$ كلًّا على حدة، وتتبع الثلاثة على `TinyLM` عند الخطوات $0, 25, 50, 100, 200, 500, 1000, 2000, 3000$، وتحقق من أن النمو بمقدار $100\times$ في $b_{\text{noise}}$ ناتج أساسًا عن هبوط الإشارة $\|\nabla f\|^2$ لا عن زيادة في $\operatorname{tr}\boldsymbol{\Sigma}$.
+1. [code] **تطور الإشارة والضوضاء أثناء التدريب.** عدّل `noise_scale` لتعيد $\operatorname{tr}\boldsymbol{\Sigma}$ و $\|\nabla f\|^2$ ونسبتهما $b_{\text{noise}}$ كلًا على حدة، وتتبع الثلاثة على `TinyLM` عند الخطوات $0, 25, 50, 100, 200, 500, 1000, 2000, 3000$، وتحقق من أن النمو بمقدار $100\times$ في $b_{\text{noise}}$ ناتج أساسًا عن هبوط الإشارة $\|\nabla f\|^2$ لا عن زيادة في $\operatorname{tr}\boldsymbol{\Sigma}$.
    :exlabel:`ex_batch-size-noise-scale-over-training`
 
 <!--en:718b1d9a-->

@@ -23,7 +23,7 @@ Rechenleistung – Roofline-Modelle, Hardware, Compiler und Skalierung auf mehre
 [Das zentrale Problem]{.kicker}
 
 <!--en:83f99cd3-->
-- **Rechenleistung ($P$) und Bandbreite ($\beta$):** Matrixmultiplikationen der Größe $8192^2$ in `bf16` (GEMMs) lasten die Tensor Cores bei rund $165\text{ TFLOP/s}$ aus. Elementweise Additionen ($I = 0.25$) erreichen nur $0.25\text{ TFLOP/s}$.
+- **Rechenleistung ($P$) und Bandbreite ($\beta$):** Matrizenmultiplikationen der Größe $8192^2$ in `bf16` (GEMMs) lasten die Tensor Cores bei rund $165\text{ TFLOP/s}$ aus. Elementweise Additionen ($I = 0.25$) erreichen nur $0.25\text{ TFLOP/s}$.
 
 <!--en:c1bba8c6-->
 - **Kernel-Start durch den Host ($h$):** Im Eager-Modus kostet der Kernel-Start aus Python $10\text{--}100\,\mu\text{s}$ pro Operation. Zwischen den jeweils nur wenige Mikrosekunden dauernden Aufrufen wartet die GPU.

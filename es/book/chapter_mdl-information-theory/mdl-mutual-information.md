@@ -315,7 +315,7 @@ cada frecuencia conjunta por el producto de sus dos frecuencias marginales,
 imprime la pmi resultante para cuatro pares y muestra la información mutua de la
 tabla completa.
 
-<!--en:57ef1162-->
+<!--en:caa3d330 was=57ef1162 from=en-2026.11.27-->
 Una vez que corregimos por las marginales, las verdaderas colocaciones pasan a
 encabezar la lista: «new york» alcanza $1.52$ nats y «machine learning» llega a
 $1.37$, mientras que el par frecuente «the day» solo alcanza $0.34$. Por su

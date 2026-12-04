@@ -5,7 +5,7 @@
 Ein Gradientenschritt, ein Residualblock und ein Schritt eines Diffusions-Samplers haben etwas gemeinsam, wie wir in der Kapiteleinleitung festgestellt haben. Jeder macht einen kurzen Schritt entlang eines Pfeils, der angibt, wie schnell sich ein Zustand ändert. Im nächsten Abschnitt fragen wir, wie gut solche Schritte sind. Hier fragen wir zunächst, *welche Bewegung* sie annähern. Stellen wir uns vor, an jedem Punkt sei eine Geschwindigkeit vorgegeben, wie der Wind auf einer Wetterkarte. Wir lassen einen Ballon steigen. Steht seine Bahn damit fest? Können zwei Ballons, die am selben Ort starten, getrennte Wege nehmen? Können wir sagen, wo der Ballon vor einer Stunde war? Und wo landet er schließlich?
 
 <!--en:0ee53314-->
-Die Newtonschen Gesetze von 1687 sind Regeln dieser Art. Sie geben an, wie sich der Zustand eines Körpers ändert, und lassen seinen künftigen Ort zunächst offen. Dass eine solche Regel genau eine Lösung hat, ist keineswegs selbstverständlich. Picard und Lindelöf bewiesen in den 1890er-Jahren einen Satz, der dies garantiert. Er setzt voraus, dass sich die Geschwindigkeit von einem Punkt zum nächsten nicht zu abrupt ändert. Wir werden eine harmlos aussehende Regel kennenlernen, die diese Voraussetzung verletzt.
+Die newtonschen Gesetze von 1687 sind Regeln dieser Art. Sie geben an, wie sich der Zustand eines Körpers ändert, und lassen seinen künftigen Ort zunächst offen. Dass eine solche Regel genau eine Lösung hat, ist keineswegs selbstverständlich. Picard und Lindelöf bewiesen in den 1890er-Jahren einen Satz, der dies garantiert. Er setzt voraus, dass sich die Geschwindigkeit von einem Punkt zum nächsten nicht zu abrupt ändert. Wir werden eine harmlos aussehende Regel kennenlernen, die diese Voraussetzung verletzt.
 
 <!--en:ae83bcd0-->
 Modelle brauchen diesen Satz. Gibt ein Netz die Geschwindigkeit vor, so ist die Ausgabe des Modells der Ort, an den die Bewegung seine Eingabe trägt. Die Eindeutigkeit macht die Ausgabe zu einer Funktion der Eingabe. Lassen wir die Bewegung rückwärts ablaufen, erhalten wir die Umkehrfunktion, die ein generativer Fluss braucht. Bei einer linearen Regel können wir mehr sagen und die Lösung explizit angeben. Die Eigenwerte ihrer Matrix verraten, ob die Bewegung abklingt, anwächst oder sich dreht. An ihnen lassen sich das Gedächtnis eines Zustandsraummodells (:numref:`sec_ssm`) und die Konvergenz eines Trainingslaufs ablesen.
@@ -81,7 +81,7 @@ Für ein hinreichend reguläres Feld lässt sich die Lösung durch Iteration der
 Die Iterierten konvergieren gegen die Lösung $e^t$. Hier kommt bei jeder Iteration ein Term der Taylorreihe von $e^t$ hinzu. Bei anderen Feldern sehen die Iterierten anders aus. Sie konvergieren aber ebenfalls, sofern sich das Feld von Punkt zu Punkt nicht zu abrupt ändert. Was „zu abrupt“ bedeutet, präzisiert der folgende Satz.
 
 <!--en:cb1256c8-->
-**Satz (Picard–Lindelöf).** *Sei $\mathbf{f}(\mathbf{x}, t)$ stetig in $t$ und global Lipschitz-stetig in $\mathbf{x}$. Es gebe also ein $L$ mit*
+**Satz (Picard-Lindelöf).** *Sei $\mathbf{f}(\mathbf{x}, t)$ stetig in $t$ und global Lipschitz-stetig in $\mathbf{x}$. Es gebe also ein $L$ mit*
 
 <!--en:62a8e952-->
 *Dann hat das Anfangswertproblem :eqref:`eq_mdl-ode-ivp` auf $[0, T]$ für jeden Anfangswert $\mathbf{x}_0$ und jedes $T>0$ genau eine Lösung* :cite:`Coddington.Levinson.1955`.
@@ -174,7 +174,7 @@ Die Reihe konvergiert für jede Matrix. Strecken wir einen Vektor erst mit einer
 **Beweis.** Wir differenzieren die Reihe :eqref:`eq_mdl-ode-matrix-exp-series` mit $\mathbf C = \mathbf At$ gliedweise. Das ist zulässig, denn auf jedem beschränkten $t$-Intervall konvergiert auch die abgeleitete Reihe nach derselben Abschätzung gleichmäßig:
 
 <!--en:9e9b1908-->
-Also erfüllt $\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ die Differentialgleichung. Bei $t = 0$ bleibt von der Reihe nur $\mathbf I$ übrig, also gilt $\mathbf{x}(0) = \mathbf{x}_0$. Die Eindeutigkeit folgt aus dem Satz von Picard–Lindelöf, denn das Feld $\mathbf{x} \mapsto \mathbf A\mathbf{x}$ ist Lipschitz-stetig mit $L = \|\mathbf A\|$. $\blacksquare$
+Also erfüllt $\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ die Differentialgleichung. Bei $t = 0$ bleibt von der Reihe nur $\mathbf I$ übrig, also gilt $\mathbf{x}(0) = \mathbf{x}_0$. Die Eindeutigkeit folgt aus dem Satz von Picard-Lindelöf, denn das Feld $\mathbf{x} \mapsto \mathbf A\mathbf{x}$ ist Lipschitz-stetig mit $L = \|\mathbf A\|$. $\blacksquare$
 
 <!--en:bc952285-->
 Aus einer unendlichen Reihe von Matrixpotenzen lässt sich das Verhalten des Systems noch schwer ablesen. Die Eigenwertzerlegung macht daraus $d$ skalare Exponentialfunktionen. Erinnern wir uns an :numref:`sec_mdl-eigendecompositions`: Hat $\mathbf A$ insgesamt $d$ linear unabhängige Eigenvektoren $\mathbf v_j$ mit $\mathbf A\mathbf v_j=\lambda_j\mathbf v_j$, so gilt mit $\mathbf V=(\mathbf v_1,\ldots,\mathbf v_d)$ und $\boldsymbol\Lambda=\mathrm{diag}(\lambda_1,\ldots,\lambda_d)$ die Zerlegung $\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}$.
@@ -297,7 +297,7 @@ Der Grund ist derselbe wie in :numref:`subsec_mdl-transient-growth`, wo wir den 
 Nur wenige nichtlineare Felder haben eine geschlossene Lösung. In der Nähe eines Punktes, an dem das Feld verschwindet, verhalten sie sich jedoch oft wie ein lineares Feld. Ein **Fixpunkt** (fixed point) eines autonomen Feldes ist ein Zustand $\mathbf x^\star$ mit $\mathbf f(\mathbf x^\star)=\mathbf 0$. Ein Teilchen, das wir dort absetzen, bewegt sich nie. Für ein stetig differenzierbares Feld $\mathbf f$ und eine kleine Auslenkung $\boldsymbol\delta(t)=\mathbf x(t)-\mathbf x^\star$ liefert der Satz von Taylor (:numref:`sec_mdl-multivariable_calculus`)
 
 <!--en:a98974d9-->
-In der Nähe des Fixpunkts stimmt das Feld bis auf einen Rest mit dem linearen Feld seiner Jacobi-Matrix $\mathbf J$ überein. Der Rest geht schneller gegen null als die Auslenkung. Dürfen wir ihn vernachlässigen? In den meisten Fällen ja. Ein Fixpunkt heißt **hyperbolisch**, wenn kein Eigenwert von $\mathbf J$ den Realteil null hat. Für einen hyperbolischen Fixpunkt gilt der Satz von Hartman–Grobman :cite:`Hartman.1960,Grobman.1959`, den wir ohne Beweis anführen. In der Nähe von $\mathbf x^\star$ stimmen die Trajektorien des nichtlinearen Feldes bis auf einen stetigen Koordinatenwechsel mit denen von $\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta$ überein. Die Eigenwerte der Jacobi-Matrix bestimmen dann die lokale Stabilität nach der obigen Klassifikation.
+In der Nähe des Fixpunkts stimmt das Feld bis auf einen Rest mit dem linearen Feld seiner Jacobi-Matrix $\mathbf J$ überein. Der Rest geht schneller gegen null als die Auslenkung. Dürfen wir ihn vernachlässigen? In den meisten Fällen ja. Ein Fixpunkt heißt **hyperbolisch**, wenn kein Eigenwert von $\mathbf J$ den Realteil null hat. Für einen hyperbolischen Fixpunkt gilt der Satz von Hartman-Grobman :cite:`Hartman.1960,Grobman.1959`, den wir ohne Beweis anführen. In der Nähe von $\mathbf x^\star$ stimmen die Trajektorien des nichtlinearen Feldes bis auf einen stetigen Koordinatenwechsel mit denen von $\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta$ überein. Die Eigenwerte der Jacobi-Matrix bestimmen dann die lokale Stabilität nach der obigen Klassifikation.
 
 <!--en:0dff507b-->
 Für den Gradientenabstieg in kontinuierlicher Zeit, $\dot{\mathbf x}=-\nabla\mathcal L(\mathbf x)$, ist das eine vertraute Aussage in neuer Form. Die Fixpunkte sind die kritischen Punkte der Verlustfunktion, und die Jacobi-Matrix ist $-\mathbf H$, die negative Hesse-Matrix. Ein Minimum mit positiver Krümmung in jeder Richtung ist daher ein stabiler Knoten. Ein Sattelpunkt der Verlustfunktion ist auch ein Sattelpunkt des Flusses.
@@ -343,7 +343,7 @@ Eine gewöhnliche Differentialgleichung gibt an jedem Punkt eine Geschwindigkeit
 
 <!--en:9dc8c524-->
 1. **Ein Exponent, zwei Gründe für das Scheitern.** Betrachten Sie $\dot x=|x|^\alpha$ für $\alpha>0$.
-    1. Bestimmen Sie für $0<\alpha<1$ alle Lösungen mit $x(0)=0$. Prüfen Sie, dass sich für $\alpha=\tfrac12$ der Fächer aus :numref:`fig_mdl-dyn-uniqueness-fan` ergibt. Welche Voraussetzung des Satzes von Picard–Lindelöf ist verletzt, und an welchem Punkt?
+    1. Bestimmen Sie für $0<\alpha<1$ alle Lösungen mit $x(0)=0$. Prüfen Sie, dass sich für $\alpha=\tfrac12$ der Fächer aus :numref:`fig_mdl-dyn-uniqueness-fan` ergibt. Welche Voraussetzung des Satzes von Picard-Lindelöf ist verletzt, und an welchem Punkt?
     1. Für $\alpha=1$ gilt der Satz. Wie groß ist $L$, und wie lautet die Lösung mit $x(0)=0$?
     1. Lösen Sie die Gleichung für $\alpha>1$ und $x_0>0$ wie im Text die Gleichung $\dot x=x^2$ (differenzieren Sie $x^{1-\alpha}$). Bestimmen Sie den Zeitpunkt, zu dem die Lösung gegen unendlich geht. Welche Voraussetzung ist jetzt verletzt? Zeigen Sie, dass die Lösung mit $x(0)=0$ dennoch eindeutig ist. (Zwei solche Lösungen bleiben für kurze Zeit beide in $|x|\le1$. Dort ist das Feld Lipschitz-stetig mit der Konstante $\alpha$. Wenden Sie das Eindeutigkeitsargument aus dem Beweis auf ein kurzes Intervall an und setzen Sie am Endpunkt erneut an.)
     1. Kehren Sie für $\alpha=\tfrac12$ die Zeit um. Die Gleichung $\dot x=-\sqrt x$ für $x\ge0$ beschreibt in geeigneten Einheiten den Wasserstand in einem Eimer, aus dem durch ein Loch im Boden Wasser abfließt (Ausflussgesetz von Torricelli). Zeigen Sie, dass jede Lösung in endlicher Zeit $0$ erreicht und dort bleibt. Einem leeren Eimer sehen Sie nicht an, wann er leer wurde. Welche Aussage des Korollars über die Flussabbildung gilt hier nicht?
@@ -394,7 +394,7 @@ Eine gewöhnliche Differentialgleichung gibt an jedem Punkt eine Geschwindigkeit
 
 <!--en:08d9d6ed-->
 1. **Grenzen der Linearisierung.**
-    1. Das Feld $\dot x=x^2$ hat am Ursprung die Jacobi-Matrix $0$, genau wie die beiden kubischen Felder im Text. Seine Lösung aus :numref:`sec_mdl-ode-existence-uniqueness` gilt für jeden Anfangswert $x_0$. Bestimmen Sie die Anfangswerte, von denen aus sich der Zustand dem Ursprung nähert. Ist der Ursprung stabil, instabil oder nur von einer Seite stabil? Was sagt der Satz von Hartman–Grobman über die drei Felder aus?
+    1. Das Feld $\dot x=x^2$ hat am Ursprung die Jacobi-Matrix $0$, genau wie die beiden kubischen Felder im Text. Seine Lösung aus :numref:`sec_mdl-ode-existence-uniqueness` gilt für jeden Anfangswert $x_0$. Bestimmen Sie die Anfangswerte, von denen aus sich der Zustand dem Ursprung nähert. Ist der Ursprung stabil, instabil oder nur von einer Seite stabil? Was sagt der Satz von Hartman-Grobman über die drei Felder aus?
     1. Bestimmen Sie für das gedämpfte Pendel die Dämpfung $c$, bei der die untere Ruhelage vom Spiralpunkt zum Knoten übergeht. Skizzieren Sie das Phasenporträt nahe der unteren Ruhelage für $c=0.5$, $c=2$ und $c=4$. Beschreiben Sie, wie sich ein losgelassenes Pendel im jeweiligen Fall bewegt.
     1. Die Verlustfunktion $\mathcal L(w_1,w_2)=\tfrac12(w_1w_2-1)^2$ gehört zum kleinsten tiefen linearen Netz: Das Produkt zweier Gewichte soll den Zielwert $1$ treffen. Geben Sie den Gradientenfluss $\dot{\mathbf w}=-\nabla\mathcal L(\mathbf w)$ an, bestimmen Sie alle Fixpunkte und klassifizieren Sie den Ursprung. Zeigen Sie, dass die Jacobi-Matrix an jedem Punkt der Kurve $w_1w_2=1$ die Eigenwerte $0$ und $-(w_1^2+w_2^2)$ hat. Warum kann kein Punkt auf einer Kurve von Fixpunkten hyperbolisch sein, und was verrät der negative Eigenwert dennoch?
    :exlabel:`ex_mdl-odes-solvers-linearization-limits`
@@ -403,7 +403,7 @@ Eine gewöhnliche Differentialgleichung gibt an jedem Punkt eine Geschwindigkeit
 [Diskussionen](https://d2l.discourse.group/t/36837)
 
 <!--en:e7f22f91-->
-Gewöhnliche Differentialgleichungen, Phasenporträts und Flüsse<br>**Vektorfelder · Eindeutigkeit nach Picard–Lindelöf · bijektive Flussabbildungen · Matrixexponential · Phasenporträts**
+Gewöhnliche Differentialgleichungen, Phasenporträts und Flüsse<br>**Vektorfelder · Eindeutigkeit nach Picard-Lindelöf · bijektive Flussabbildungen · Matrixexponential · Phasenporträts**
 
 <!--en:4e05de68-->
 ::: {.slide title="Wann bestimmt ein Geschwindigkeitsfeld die Bewegung eindeutig?"}
@@ -520,7 +520,7 @@ Der **Picard-Integraloperator** $P$ bildet jede stetige Bahn $\boldsymbol{\varph
 Eine globale Schranke für die Änderung des Vektorfeldes von Punkt zu Punkt macht den Picard-Operator $P$ zu einer strikten Kontraktion:
 
 <!--en:e5fa8317-->
-**Satz (Picard–Lindelöf):** Ist $\mathbf{f}(\mathbf{x}, t)$ stetig in $t$ und **global $L$-Lipschitz-stetig** in $\mathbf{x}$, gilt also
+**Satz (Picard-Lindelöf):** Ist $\mathbf{f}(\mathbf{x}, t)$ stetig in $t$ und **global $L$-Lipschitz-stetig** in $\mathbf{x}$, gilt also
 $$\|\mathbf{f}(\mathbf{x}, t) - \mathbf{f}(\mathbf{y}, t)\| \le L\,\|\mathbf{x} - \mathbf{y}\| \qquad \text{for all } \mathbf{x}, \mathbf{y} \in \mathbb{R}^d,\; t \in [0, T],$$
 so hat $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, t)$ mit $\mathbf{x}(0) = \mathbf{x}_0$ auf $[0, T]$ für jeden Anfangswert $\mathbf{x}_0$ und jedes $T > 0$ **genau eine** Lösung.
 
@@ -568,7 +568,7 @@ So wie $\dot{x} = ax$ die Lösung $x(t) = e^{at}x_0$ hat, lässt sich das $d$-di
 - **Konvergenz für jede Matrix:** Wegen der Submultiplikativität der Spektralnorm ($\|\mathbf{A}^k\| \le \|\mathbf{A}\|^k$) beschränkt die konvergente skalare Exponentialreihe $e^{\|\mathbf{A}\||t|}$ die Reihe gliedweise in der Norm.
 
 <!--en:927b1c1b-->
-- **Gliedweise Differentiation:** Ableiten der Reihe zeigt, dass $\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0$ die nach Picard–Lindelöf eindeutige Lösung ist ($L = \|\mathbf{A}\|_2$):
+- **Gliedweise Differentiation:** Ableiten der Reihe zeigt, dass $\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0$ die nach Picard-Lindelöf eindeutige Lösung ist ($L = \|\mathbf{A}\|_2$):
   $$\frac{d}{dt}e^{\mathbf{A}t} = \sum_{k=1}^\infty \frac{\mathbf{A}^k t^{k-1}}{(k-1)!} = \mathbf{A}\sum_{j=0}^\infty \frac{(\mathbf{A}t)^j}{j!} = \mathbf{A}e^{\mathbf{A}t}$$
 
 <!--en:367e8dea-->
@@ -688,7 +688,7 @@ Gilt $\mathbf{A}\mathbf{A}^\top \neq \mathbf{A}^\top\mathbf{A}$, können fast pa
 In der Nähe eines Fixpunkts $\mathbf{f}(\mathbf{x}^\star) = \mathbf{0}$ beschreibt die Linearisierung mit der Jacobi-Matrix $\dot{\boldsymbol{\delta}} = \mathbf{J}(\mathbf{x}^\star)\boldsymbol{\delta}$ das Verhalten einer glatten nichtlinearen Differentialgleichung in erster Ordnung:
 
 <!--en:4a1c5a2d-->
-- **Satz von Hartman–Grobman:** Ist $\mathbf{x}^\star$ **hyperbolisch** ($\operatorname{Re}\lambda_j \neq 0$ für alle $j$), so ist der lokale nichtlineare Fluss topologisch konjugiert zu $\dot{\boldsymbol{\delta}} = \mathbf{J}\boldsymbol{\delta}$.
+- **Satz von Hartman-Grobman:** Ist $\mathbf{x}^\star$ **hyperbolisch** ($\operatorname{Re}\lambda_j \neq 0$ für alle $j$), so ist der lokale nichtlineare Fluss topologisch konjugiert zu $\dot{\boldsymbol{\delta}} = \mathbf{J}\boldsymbol{\delta}$.
 
 <!--en:2dec53fc-->
 - **Gedämpftes Pendel ($\ddot{\phi} + 0.5\dot{\phi} + \sin\phi = 0$):** In der unteren Hängelage $(0, 0)$ gilt $\lambda = -0.25 \pm 0.97\mathrm{i}$ (stabiler Spiralpunkt), in der oberen aufrechten Lage $(\pi, 0)$ gilt $\lambda = +0.78, -1.28$ (instabiler Sattelpunkt).
@@ -733,7 +733,7 @@ Fragen zu Vektorfeldern, Matrixexponentialen und lokaler Stabilität:
 | Begriff | Mathematische Form | Bedeutung für Deep Learning und dynamische Systeme |
 
 <!--en:6e7a2e03-->
-| **Satz von Picard–Lindelöf** | $\|\mathbf{f}(\mathbf{x},t) - \mathbf{f}(\mathbf{y},t)\| \le L\|\mathbf{x} - \mathbf{y}\|$ | Garantiert auf $[0, T]$ eindeutige Trajektorien ohne Schnittpunkte in der Raumzeit |
+| **Satz von Picard-Lindelöf** | $\|\mathbf{f}(\mathbf{x},t) - \mathbf{f}(\mathbf{y},t)\| \le L\|\mathbf{x} - \mathbf{y}\|$ | Garantiert auf $[0, T]$ eindeutige Trajektorien ohne Schnittpunkte in der Raumzeit |
 
 <!--en:9944859b-->
 | **Bijektive Flussabbildung** | $\Phi_T(\mathbf{x}_0) = \mathbf{x}(T)$, $\Phi_T^{-1} = \Phi_{-T}$ | Macht Neural ODEs und kontinuierliche normalisierende Flüsse invertierbar |

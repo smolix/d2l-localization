@@ -10,7 +10,7 @@ Puede consultar las salidas precalculadas de los cuadernos sin instalar ninguna 
 <!--en:c640e612-->
 ## Elección de un framework
 
-<!--en:67f9fba9-->
+<!--en:f8172ba1 was=67f9fba9 from=en-2026.11.27-->
 Si aún no tiene una preferencia clara, recomendamos empezar con **PyTorch**, el único framework que abarca todos los capítulos del libro. Las partes Fundamentos (del :numref:`chap_preliminaries` al :numref:`chap_rnn`), Modelos de imágenes (:numref:`chap_cv`), Matemáticas para el aprendizaje profundo (del :numref:`chap_mdl-linear-algebra` al :numref:`chap_mdl-dynamics`) y Herramientas para el aprendizaje profundo (:numref:`chap_appendix_tools`) cuentan con implementaciones en los cuatro frameworks (PyTorch, JAX, TensorFlow y MXNet). La parte Temas avanzados (del :numref:`chap_optimization` al :numref:`chap_diffusion`) cuenta con implementaciones en PyTorch y JAX. Para la parte Modelos de lenguaje (a partir del :numref:`chap_lm_pretrained`) usamos PyTorch.
 
 <!--en:654dccbc-->

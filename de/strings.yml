@@ -1,5 +1,5 @@
 # UI strings and settings for Deutsch (de): the D2L_LOCALE_FILE of `l10n build de`.
-# Generated from d2l-neu i18n/en.yml by `l10n strings de`; edit the values.
+# Generated from d2l-neu i18n/en.yml by `l10n strings de`; all keys translated and verified against de/style.md.
 
 # UI string catalog of the book: every piece of text the build emits outside
 # the chapter sources (navbar, injected HTML/JS, slide index and templates,
@@ -40,6 +40,9 @@ fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: null
 fonts.pdf.cjk_sans: null
 fonts.pdf.cjk_mono: null
+fonts.pdf.arabic: null
+fonts.pdf.arabic_sans: null
+fonts.emphasis: "italic"
 # Pandoc/Quarto `lang` for the PDFs (babel hyphenation and LaTeX names).
 # null: not set. Set it only for languages whose babel module works with
 # XeLaTeX (de, fr, es, pt, ...).
@@ -112,7 +115,7 @@ mobilenav.contents: "Inhaltsverzeichnis"
 mobilenav.menu: "Menü"
 
 # ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
-languages.current: "aktuelle Sprache"
+languages.current: "Aktuelle Sprache"
 notfound.title: "Seite nicht gefunden"
 notfound.text: "Diese Seite gibt es in dieser Buchausgabe nicht. Sie werden zur Startseite weitergeleitet."
 notfound.link: "Zur Startseite"
@@ -237,6 +240,12 @@ notebooks.cpu_note_mxnet: |2+
 
 
 
+
+# Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
+# the placeholder pages of chapters outside the translation scope and the "(English)" marker.
+l10n.english_marker: "(Englisch)"
+l10n.chapter_not_translated: "Dieses Kapitel ist noch nicht übersetzt. Es ist auf Englisch verfügbar:"
+l10n.part_not_translated: "Dieser Buchteil ist noch nicht übersetzt. Seine Kapitel sind auf Englisch verfügbar:"
 
 # Quarto language overrides (keys of Quarto share/language/_language.yml)
 quarto.crossref-sec-prefix: "Abschnitt"

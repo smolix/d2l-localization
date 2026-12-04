@@ -69,7 +69,7 @@ Lineare neuronale Netze für die Regression<br>
 Vom mehrschichtigen Perzeptron bis zum Transformer verwendet jedes weitere Modell in diesem Buch genau das Trainingsverfahren aus diesem Kapitel:
 
 <!--en:9797c31e-->
-- **Vorwärtsdurchlauf und Verlust (`Module`):** Minibatch-Eingaben $\mathbf{X} \in \mathbb{R}^{|\mathcal{B}| \times d}$ auf Vorhersagen $\hat{\mathbf{y}}$ abbilden und den empirischen Verlust mit Strafterm $L_{\mathcal{B}}(\mathbf{w}, b) + \frac{\lambda}{2}\|\mathbf{w}\|_2^2$ auswerten.
+- **Vorwärtsdurchlauf und Verlust (`Module`):** Minibatcheingaben $\mathbf{X} \in \mathbb{R}^{|\mathcal{B}| \times d}$ auf Vorhersagen $\hat{\mathbf{y}}$ abbilden und den empirischen Verlust mit Strafterm $L_{\mathcal{B}}(\mathbf{w}, b) + \frac{\lambda}{2}\|\mathbf{w}\|_2^2$ auswerten.
 
 <!--en:b3aa3992-->
 - **Rückwärtsdurchlauf und Aktualisierung (`Trainer`):** $L_{\mathcal{B}}$ mit Autograd im Rückwärtsmodus differenzieren und die Parameter mit $(\mathbf{w}, b) \leftarrow (\mathbf{w}, b) - \eta \nabla L_{\mathcal{B}}$ aktualisieren.

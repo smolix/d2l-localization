@@ -93,7 +93,7 @@
 * **进阶篇**。
 这部分在基础篇的根基之上，展开当今前沿所使用的架构与训练方法。各章可按多种顺序阅读，:numref:`fig_book_org` 中的箭头标明了章节间的依赖关系。基础篇大多将优化器、学习率调度和批量大小当作实用经验来使用，而 :numref:`chap_optimization` 则深入剖析它们为何有效，以及随着模型规模扩大应如何调整。:numref:`chap_attention` 引入*注意力*机制，使序列中的每个位置都能直接从任意其他位置检索信息；:numref:`chap_transformers` 将这些层堆叠为驱动现代大语言模型的 Transformer 架构。:numref:`chap_modern_rnn` 借助状态空间模型重新审视循环机制——它在保持固定大小状态的同时，仍能对序列中的所有位置并行训练。:numref:`chap_performance` 以 Transformer 为贯穿示例，探究制约单 GPU 及多 GPU 训练步速度的瓶颈。:numref:`chap_reinforcement_learning` 与 :numref:`chap_deep_rl` 从监督学习转向通过与环境交互、依据奖励学习的智能体，先从规模小到可以精确求解的表格型问题入手，再借助神经网络扩展到大规模问题。最后，:numref:`chap_gans` 与 :numref:`chap_diffusion` 聚焦生成建模：分别通过生成器与判别器之间的极小极大博弈，以及学习迭代逆转加噪破坏过程来合成新数据。
 
-<!--en:b2703d68-->
+<!--en:75dc5fa1 was=b2703d68 from=en-2026.11.27-->
 * **语言模型与图像模型**。
 正在编写中的语言模型部分将进阶篇的方法延伸至现代大语言模型：编码器、嵌入与检索（:numref:`chap_lm_encoders`）、预训练（:numref:`chap_lm_pretraining`）、微调（:numref:`chap_lm_finetuning`）、基于偏好与可验证奖励的对齐（:numref:`chap_lm_rl`）、智能体（:numref:`chap_lm_agents`）以及高效推理服务（:numref:`chap_lm_serving`）。图像模型部分（:numref:`chap_cv`）涵盖目标检测、语义分割和神经风格迁移，目前沿用自第一版，计划在后续全面重写。
 

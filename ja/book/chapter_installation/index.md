@@ -10,7 +10,7 @@
 <!--en:c640e612-->
 ## フレームワークの選択
 
-<!--en:67f9fba9-->
+<!--en:f8172ba1 was=67f9fba9 from=en-2026.11.27-->
 特に強いこだわりがなければ、本書のすべての章を網羅している唯一のフレームワークである **PyTorch** から始めることを勧める。「基礎」（:numref:`chap_preliminaries` から :numref:`chap_rnn`）、「画像モデル」（:numref:`chap_cv`）、「深層学習のための数学」（:numref:`chap_mdl-linear-algebra` から :numref:`chap_mdl-dynamics`）、「深層学習のためのツール」（:numref:`chap_appendix_tools`）の各パートは、4 つのフレームワークすべて（PyTorch、JAX、TensorFlow、MXNet）で実装されている。「発展」パート（:numref:`chap_optimization` から :numref:`chap_diffusion`）は PyTorch と JAX で実装されており、「言語モデル」パート（:numref:`chap_lm_pretrained` 以降）は PyTorch で実装されている。
 
 <!--en:654dccbc-->

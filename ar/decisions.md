@@ -262,6 +262,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - band (data band of the two-band problem) → شريط — two-band problem: مسألة الشريطين
 - band (of a plotted curve) → شريط
 - band (of singular values) → نطاق — narrow band = النطاق الضيق
+- banded matrix → مصفوفة شريطية
 - bandit (slide) → خوارزميات bandit — Latin after class noun; no glossary entry
 - bandit (the RL problem; short for multi-armed bandit) → ماكينة القمار — feminine; plural ماكينات القمار; two-armed bandit: ماكينة القمار ذات الذراعين
 - bandwidth (kernel) → عرض النطاق — narrow/wide/intermediate -> ضيق / عريض / متوسط
@@ -911,6 +912,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - decrease (of the objective) → النقصان — on slides: الهبوط
 - deep ensemble → مجموعة عميقة من النماذج — glossed once
 - deep equilibrium model → نموذج التوازن العميق — plural نماذج التوازن العميقة
+- deep learning → التعلم العميق
 - Deep Learning Tuning Playbook → دليل Deep Learning Tuning Playbook — title stays English
 - Deep Q-Network (DQN) → شبكة Q العميقة — then شبكة DQN, feminine; Q-network: شبكة Q
 - defaults → القيم الافتراضية
@@ -1107,6 +1109,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - edge derivative → مشتق الضلع — plural مشتقات الأضلاع
 - edge detector → كاشف الحواف — two-weight detector: الكاشف ذو الوزنين
 - edge hardware / edge devices → العتاد الطرفي، الأجهزة الطرفية
+- edge map → خريطة الحواف
 - edge of stability → حافة الاستقرار — edge of divergence = حافة التباعد; sharpness edge = حافة الحدة
 - EDM → طريقة EDM
 - effect size → حجم الأثر — standardized effect: الأثر الموحد معياريًا
@@ -1666,6 +1669,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - idle timeout → مهلة الخمول — idle: خامل
 - IID → i.i.d. — dependent observations = المشاهدات غير المستقلة
 - ill-conditioning (optimization) → سوء الاشتراط — uneven curvature: انحناء غير متساوٍ; adjective سيئ الاشتراط
+- image (2D pixel array) → صورة
 - image (OS or machine image) → صورة نظام — container image: صورة الحاوية
 - Image Models (part) → نماذج الصور
 - image tokenizer → مجزئ الصور
@@ -3414,6 +3418,7 @@ pre-pruning lexicon is in git history (commit before "ar: prune the decisions le
 - standard error → الخطأ المعياري — of a frequency: الخطأ المعياري للتكرار النسبي
 - standard Gaussian → غاوسي معياري — توزيع غاوسي معياري
 - standard normal → طبيعي معياري — the distribution: التوزيع الطبيعي المعياري
+- standard normal distribution → التوزيع الطبيعي المعياري
 - standard parametrization (SP) → تحديد المعلَمات المعياري — then SP
 - standardization → التوحيد المعياري
 - standardize → يوحد معياريًا — standardized: موحد معياريًا

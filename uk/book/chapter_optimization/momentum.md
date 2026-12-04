@@ -145,12 +145,12 @@
    :exlabel:`ex_momentum-momentum-learning-rate-together`
 
 <!--en:41e3027e-->
-1. **Відношення шуму до сигналу у швидкості.** Нехай $\mathbf{g}_t = \mathbf{g} + \boldsymbol{\xi}_t$, а шумові збурення незалежні й однаково розподілені, з нульовим середнім і дисперсією $\sigma^2$ для кожної координати. Покажіть, що $\mathbf{v}_t$ з рівняння :eqref:`eq_momentum` має стаціонарне середнє $\mathbf{g}/(1-\beta)$ й стаціонарну дисперсію $\sigma^2/(1-\beta^2)$. Отже, відношення шуму до сигналу у швидкості дорівнює відповідному відношенню в градієнті, помноженому на $\sqrt{(1-\beta)/(1+\beta)}$.
+1. **Відношення шуму до сигналу у швидкості.** Нехай $\mathbf{g}_t = \mathbf{g} + \boldsymbol{\xi}_t$, а шумові збурення незалежні й однаково розподілені, з нульовим середнім і дисперсією $\sigma^2$ для кожної координати. Покажіть, що $\mathbf{v}_t$ (:eqref:`eq_momentum`) має стаціонарне середнє $\mathbf{g}/(1-\beta)$ й стаціонарну дисперсію $\sigma^2/(1-\beta^2)$. Отже, відношення шуму до сигналу у швидкості дорівнює відповідному відношенню в градієнті, помноженому на $\sqrt{(1-\beta)/(1+\beta)}$.
    :exlabel:`ex_momentum-velocity-noise`
 
 <!--en:1e1a713e-->
 1. **Еквівалентні форми інерції Нестерова та стійкість.**
-    1. Доведіть індукцією, що форма, яку використовують у бібліотеках, $\mathbf{v}_t = \beta\mathbf{v}_{t-1} + \nabla f(\mathbf{y}_t)$, $\mathbf{y}_{t+1} = \mathbf{y}_t - \eta(\nabla f(\mathbf{y}_t) + \beta\mathbf{v}_t)$, дає ті самі швидкості, що й рівняння :eqref:`eq_nesterov` за $\mathbf{y}_t = \mathbf{x}_t - \eta\beta\mathbf{v}_{t-1}$.
+    1. Доведіть індукцією, що форма, яку використовують у бібліотеках, $\mathbf{v}_t = \beta\mathbf{v}_{t-1} + \nabla f(\mathbf{y}_t)$, $\mathbf{y}_{t+1} = \mathbf{y}_t - \eta(\nabla f(\mathbf{y}_t) + \beta\mathbf{v}_t)$, дає ті самі швидкості, що й :eqref:`eq_nesterov` за $\mathbf{y}_t = \mathbf{x}_t - \eta\beta\mathbf{v}_{t-1}$.
        :exlabel:`ex_momentum-two-forms-nesterov-momentum`
     1. За допомогою :eqref:`eq_momentum-recurrence` доведіть, що обидва корені рівняння $z^2 - (1 + \beta - \eta\lambda)z + \beta = 0$ лежать строго всередині одиничного кола за $0 \le \beta < 1$ тоді й лише тоді, коли $0 < \eta\lambda < 2(1+\beta)$.
        :exlabel:`ex_momentum-stability`

@@ -44,13 +44,13 @@ Für viele Aufgaben beim Training und Fine-Tuning bietet eine diskrete NVIDIA-GP
 ### Die RTX 5070 Ti und die gebrauchte RTX 3090
 
 <!--en:af18ceb5-->
-Beim ersten Trainingsrechner gibt die Speicherkapazität die Mindestanforderung vor. Die RTX 5070 Ti (16 GB GDDR7 bei 896 GB/s, 300 W) hatte bei der Einführung einen Listenpreis von 749 US-Dollar. Im November 2026 kostete sie im Handel etwa 1100–1300 US-Dollar. Sechzehn Gigabyte reichen für alle Notebooks dieses Buches, die auf einer einzelnen GPU laufen. Selbst die größten brauchen in der Spitze nur rund 13 GiB. Auch das QLoRA-Fine-Tuning von Modellen mit 7–8 Milliarden Parametern ist damit möglich. Eine Karte mit 12 GB schließt deutlich mehr Konfigurationen aus. Die Speicherpreise bestimmen auch die übrige Ausstattung: 64 GB DDR5 kosten etwa 1000–1200 US-Dollar, also ungefähr so viel wie die Karte. Die gebrauchte RTX 3090 (24 GB bei 936 GB/s, etwa 1250–1450 US-Dollar) bietet mehr Speicher bei ähnlicher Bandbreite. Sie nimmt allerdings 350 W auf, hat keine Tensorkerne für FP8 und FP4 und kommt ohne Garantie. Ihr Gebrauchtpreis stieg im Laufe des Jahres 2026.
+Beim ersten Trainingsrechner gibt die Speicherkapazität die Mindestanforderung vor. Die RTX 5070 Ti (16 GB GDDR7 bei 896 GB/s, 300 W) hatte bei der Einführung einen Listenpreis von 749 US-Dollar. Im November 2026 kostete sie im Handel etwa 1100–1300 US-Dollar. Sechzehn Gigabyte reichen für alle Notebooks dieses Buches, die auf einer einzelnen GPU laufen. Selbst die größten brauchen in der Spitze nur rund 13 GiB. Auch das QLoRA-Fine-Tuning von Modellen mit 7–8 Milliarden Parametern ist damit möglich. Eine Karte mit 12 GB schließt deutlich mehr Konfigurationen aus. Die Speicherpreise bestimmen auch die übrige Ausstattung: 64 GB DDR5 kosten etwa 1000–1200 US-Dollar, also ungefähr so viel wie die Karte. Die gebrauchte RTX 3090 (24 GB bei 936 GB/s, etwa 1250–1450 US-Dollar) bietet mehr Speicher bei ähnlicher Bandbreite. Sie nimmt allerdings 350 W auf, hat keine Tensor Cores für FP8 und FP4 und kommt ohne Garantie. Ihr Gebrauchtpreis stieg im Laufe des Jahres 2026.
 
 <!--en:59ecdec3-->
 ### Die Workstation mit RTX 5090
 
 <!--en:234f8576-->
-Wenn 16 oder 24 GB nicht ausreichen, sind 32 GB die nächste Stufe bei Desktop-Rechnern. Die RTX 5090 (32 GB GDDR7 bei 1.79 TB/s, 575 W) hatte einen Listenpreis von 1999 US-Dollar. Im November 2026 war sie knapp und kostete neu etwa 6000–8000 US-Dollar. Sie ist die schnellste Karte für den Verbrauchermarkt. Sie bietet etwa die halbe Bandbreite einer H100, Tensorkerne für FP8 und FP4 sowie genug Speicher für vollständiges Fine-Tuning bis etwa 2 Milliarden Parameter und QLoRA-Fine-Tuning bis etwa 30 Milliarden. NVIDIA gibt für das System eine Netzteilleistung von 1000 W vor. Das Gehäuse muss 575 W Wärme abführen, und der Stromkreis muss das gesamte System versorgen. Ein ausgewogener Rechner (:numref:`fig_tools_workstation`) ergänzt die Karte um eine CPU mit 16 Kernen, 64–128 GB RAM und schnellen NVMe-Speicher. Insgesamt kostet er rund 8500–12 500 US-Dollar.
+Wenn 16 oder 24 GB nicht ausreichen, sind 32 GB die nächste Stufe bei Desktop-Rechnern. Die RTX 5090 (32 GB GDDR7 bei 1.79 TB/s, 575 W) hatte einen Listenpreis von 1999 US-Dollar. Im November 2026 war sie knapp und kostete neu etwa 6000–8000 US-Dollar. Sie ist die schnellste Karte für den Verbrauchermarkt. Sie bietet etwa die halbe Bandbreite einer H100, Tensor Cores für FP8 und FP4 sowie genug Speicher für vollständiges Fine-Tuning bis etwa 2 Milliarden Parameter und QLoRA-Fine-Tuning bis etwa 30 Milliarden. NVIDIA gibt für das System eine Netzteilleistung von 1000 W vor. Das Gehäuse muss 575 W Wärme abführen, und der Stromkreis muss das gesamte System versorgen. Ein ausgewogener Rechner (:numref:`fig_tools_workstation`) ergänzt die Karte um eine CPU mit 16 Kernen, 64–128 GB RAM und schnellen NVMe-Speicher. Insgesamt kostet er rund 8500–12 500 US-Dollar.
 
 <!--en:540e2451-->
 ![Eine ausgewogene Workstation versorgt die GPU mit Daten, speichert Daten und Checkpoints und stellt auch unter Last genügend Strom und Kühlung bereit.](../img/tools-workstation.svg)
@@ -89,7 +89,7 @@ Bei der zweiten Rechnergruppe steht eine andere Frage im Vordergrund: Wie groß 
 | MacBook Pro M5 Max | bis zu 128 GB | 614 GB/s | ab 3600 US-Dollar | M5 Max im Laptop. Basismodell mit 36 GB bei 460 GB/s |
 
 <!--en:3d4ba3ed-->
-Messungen aus der Community folgen ungefähr der Rangfolge nach Bandbreite. Das MoE-Modell gpt-oss-120b hat 117 Milliarden Parameter, nutzt aber nur etwa 5 Milliarden pro Token. In Benchmarks mit llama.cpp erzeugt es auf einem DGX Spark rund 60 Token/s und auf Strix Halo rund 50. Tests des M5 Ultra mit Ollama und MLX kommen auf etwa 115–120 Token/s. Ein dichtes Modell mit 70 Milliarden Parametern und 4-Bit-Gewichten liest etwa 40 GB pro Token. Schon die Bandbreitengrenze hält es auf dem Spark und auf Strix Halo unter 7 Token/s und auf dem M5 Ultra unter 30 Token/s. Stärker unterscheiden sich die Rechner beim Prefill: In denselben Benchmarks mit llama.cpp verarbeiten die Tensorkerne des Spark einen Prompt mit 2048 Token etwa zweieinhalbmal so schnell wie Strix Halo. Auch die Software spielt eine Rolle (CUDA auf dem Spark, ROCm oder Vulkan auf Strix Halo, MLX auf Apple-Rechnern). Messen Sie deshalb mit den Modellen, die Sie einsetzen möchten.
+Messungen aus der Community folgen ungefähr der Rangfolge nach Bandbreite. Das MoE-Modell gpt-oss-120b hat 117 Milliarden Parameter, nutzt aber nur etwa 5 Milliarden pro Token. In Benchmarks mit llama.cpp erzeugt es auf einem DGX Spark rund 60 Token/s und auf Strix Halo rund 50. Tests des M5 Ultra mit Ollama und MLX kommen auf etwa 115–120 Token/s. Ein dichtes Modell mit 70 Milliarden Parametern und 4-Bit-Gewichten liest etwa 40 GB pro Token. Schon die Bandbreitengrenze hält es auf dem Spark und auf Strix Halo unter 7 Token/s und auf dem M5 Ultra unter 30 Token/s. Stärker unterscheiden sich die Rechner beim Prefill: In denselben Benchmarks mit llama.cpp verarbeiten die Tensor Cores des Spark einen Prompt mit 2048 Token etwa zweieinhalbmal so schnell wie Strix Halo. Auch die Software spielt eine Rolle (CUDA auf dem Spark, ROCm oder Vulkan auf Strix Halo, MLX auf Apple-Rechnern). Messen Sie deshalb mit den Modellen, die Sie einsetzen möchten.
 
 <!--en:bcf8a85c-->
 ## GPUs für Workstations
@@ -282,7 +282,7 @@ Im Diagramm mit **Speicherkapazität** auf der horizontalen und **Speicherbandbr
 [Desktop-Karten mit 16 bis 24 GB]{.kicker}
 
 <!--en:a7389bae-->
-- **Neue RTX 5070 Ti (16 GB GDDR7, $896\text{ GB/s}$):** Für alle D2L-Notebooks mit einer GPU ($< 13\text{ GiB}$) und QLoRA mit 7–8 Mrd. Parametern. Native Blackwell-Tensorkerne für **FP8/FP4**, $300\text{ W}$ Leistungsaufnahme und Garantie beim Neukauf.
+- **Neue RTX 5070 Ti (16 GB GDDR7, $896\text{ GB/s}$):** Für alle D2L-Notebooks mit einer GPU ($< 13\text{ GiB}$) und QLoRA mit 7–8 Mrd. Parametern. Native Blackwell-Tensor-Cores für **FP8/FP4**, $300\text{ W}$ Leistungsaufnahme und Garantie beim Neukauf.
 
 <!--en:1c8e3ef7-->
 - **Gebrauchte RTX 3090 (24 GB GDDR6X, $936\text{ GB/s}$):** Statt FP8/FP4 und Garantie bietet sie **mehr VRAM ($+8\text{ GB}$)** zu einem ähnlichen Handelspreis ($\sim\$1{,}250\text{--}1{,}450$).
@@ -357,7 +357,7 @@ Wie kann ein Mini-PC oder Mac Studio ein Sprachmodell mit 70 oder 120 Mrd. Param
 - **Kurzer Chat (Prompt mit 500 Token und Antwort mit 500 Token):** Die Bandbreite beim Dekodieren gibt den Ausschlag. DGX Spark ($273\text{ GB/s}$) und Strix Halo ($256\text{ GB/s}$) brauchen daher ähnlich lange ($8.5\text{ s}$ bzw. $10.5\text{ s}$).
 
 <!--en:076e1300-->
-- **Prompt eines Programmieragenten mit 30 000 Token:** Der Prefill ist rechenbegrenzt. Die Blackwell-Tensorkerne des Spark verarbeiten $2{,}400\text{ tok/s}$ gegenüber $1{,}000\text{ tok/s}$ bei Strix Halo. Dadurch sinkt die Zeit bis zum ersten Token (**$30.0\text{ s} \to 12.5\text{ s}$**, um den Faktor $2.4\times$ schneller).
+- **Prompt eines Programmieragenten mit 30 000 Token:** Der Prefill ist rechenbegrenzt. Die Blackwell-Tensor-Cores des Spark verarbeiten $2{,}400\text{ tok/s}$ gegenüber $1{,}000\text{ tok/s}$ bei Strix Halo. Dadurch sinkt die Zeit bis zum ersten Token (**$30.0\text{ s} \to 12.5\text{ s}$**, um den Faktor $2.4\times$ schneller).
 
 <!--en:71468c60-->
 ::: {.slide title="Workstation-GPUs: Ab wann lohnt sich der Kauf gegenüber der Miete?"}

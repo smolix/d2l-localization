@@ -319,8 +319,8 @@ MMD задовольняє першу з двох вимог, а $W_1$ — др�
        зразками :cite:`Gulrajani.Ahmed.Arjovsky.ea.2017`. Поясніть такий
        вибір за допомогою пункту (c). Які критики оптимальні, коли $P = Q$,
        і яким із них цей штраф віддає перевагу? Що із цього випливає
-       для навчання, показано в підрозділі про збіжність GAN
-       (:numref:`sec_gan_convergence`).
+       для навчання, показано в підрозділі про збіжність
+       GAN (:numref:`sec_gan_convergence`).
    :exlabel:`ex_mdl-test-functions-transport-optimal-critics`
 
 <!--en:c17f05cf-->

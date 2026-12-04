@@ -133,7 +133,7 @@ Die punktweise gegenseitige Information ist ein klassisches Werkzeug der natürl
 <!--en:6333785b-->
 Die absoluten Häufigkeiten täuschen hier. „the day“ ist mit Abstand das häufigste Paar ($168$ Vorkommen gegenüber $38$ für „new york“), weil *the* und *day* beide sehr häufig sind. Der folgende Code teilt jede gemeinsame Häufigkeit durch das Produkt der beiden Randhäufigkeiten. Er gibt die so berechnete PMI für vier Paare und die gegenseitige Information der gesamten Tabelle aus.
 
-<!--en:57ef1162-->
+<!--en:caa3d330 was=57ef1162 from=en-2026.11.27-->
 Berücksichtigen wir die Randhäufigkeiten, stehen die tatsächlichen Kollokationen an der Spitze. „new york“ erreicht $1.52$ Nat und „machine learning“ $1.37$, das häufige Paar „the day“ dagegen nur $0.34$. Für „the york“ ist die PMI mit $-1.11$ Nat negativ. Das Paar tritt etwa ein Drittel so häufig auf, wie bei Unabhängigkeit zu erwarten wäre. Die gegenseitige Information der Tabelle beträgt $0.41$ Nat. Sie fasst zusammen, wie stark das erste Wort im Mittel die Wahl des zweiten einschränkt. Dieselbe Korrektur um die Randhäufigkeiten begegnet uns bei gelernten Worteinbettungen (:numref:`sec_lm_word_embeddings`). Trainieren wir ein Skip-Gram-Modell darauf, beobachtete Paare benachbarter Wörter von $K$ zufälligen Paaren zu unterscheiden, so faktorisieren wir implizit die Matrix der verschobenen PMI-Werte, $\textrm{pmi}(x,y)-\log K$ :cite:`Levy.Goldberg.2014`. Dies leiten wir in Aufgabe :exref:`ex_mdl-mutual-information-negative-sampling-pmi` in :numref:`sec_mdl-mi-estimation` her.
 
 <!--en:84bb4f3c-->
@@ -879,7 +879,7 @@ Lösen Sie die drei Aufgaben:
 [Überprüfen Sie Ihr Verständnis]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:61ccedf4-->
 1. **Zweimaliges Kippen in Folge:** $I(X; Y) = \ln 2 - H_b(0.1) = 0.368\text{ nats}$. Die zusammengesetzte Kippwahrscheinlichkeit beträgt $0.1(0.8) + 0.9(0.2) = 0.26$, also gilt $I(X; Z) = \ln 2 - H_b(0.26) = 0.120\text{ nats}$. Aus der Markov-Kette $X \to Y \to Z$ folgt $I(X; Z \mid Y) = 0$, und die Kettenregel liefert $I(X; Y \mid Z) = 0.368 - 0.120 = 0.248\text{ nats}$.

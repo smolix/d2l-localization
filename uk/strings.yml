@@ -1,5 +1,5 @@
 # UI strings and settings for Українська (uk): the D2L_LOCALE_FILE of `l10n build uk`.
-# Generated from d2l-neu i18n/en.yml by `l10n strings uk`; edit the values.
+# Generated from d2l-neu i18n/en.yml by `l10n strings uk`; edit the values. Keys marked "# TODO translate" still hold the English text.
 
 # UI string catalog of the book: every piece of text the build emits outside
 # the chapter sources (navbar, injected HTML/JS, slide index and templates,
@@ -40,6 +40,12 @@ fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: null
 fonts.pdf.cjk_sans: null
 fonts.pdf.cjk_mono: null
+# Arabic-script fonts (system fonts, fc-list): set for a right-to-left locale
+# (ar, fa, ur); its PDFs and Beamer decks then build with LuaLaTeX and babel
+# (tools/rtl.py). fonts.pdf.arabic sets the body text, fonts.pdf.arabic_sans
+# headings, decks and code comments; either one alone serves for both.
+fonts.pdf.arabic: null
+fonts.pdf.arabic_sans: null
 # How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
 # italic, or bold for scripts whose fonts have no italic (Japanese).
 fonts.emphasis: "italic"
@@ -117,12 +123,12 @@ mobilenav.menu: "Меню"
 # ── Language menu (_d2l-languages.html) and 404 page (404.qmd) ───────────────
 languages.current: "поточна мова"
 notfound.title: "Сторінку не знайдено"
-notfound.text: "Цієї сторінки немає в цьому виданні книги. Зараз відкриється головна сторінка."
+notfound.text: "Цієї сторінки немає в цьому виданні книжки. Зараз відкриється головна сторінка."
 notfound.link: "Перейти на головну сторінку"
 
 # ── Slide decks: chrome (_d2l-slides-overlay.html) and code cells ────────────
-deck.home_title: "Занурення в глибоке навчання — головна сторінка книги"
-deck.book_chapter: "Розділ книги"
+deck.home_title: "Занурення в глибоке навчання — головна сторінка книжки"
+deck.book_chapter: "Розділ книжки"
 deck.fullscreen: "На весь екран"
 deck.fullscreen_title: "Перемкнути повноекранний режим (клавіша F)"
 deck.fullscreen_aria: "Перемкнути повноекранний режим"
@@ -153,12 +159,12 @@ slides.beamer_readme: |2
 # ── Slides landing page (tools/build_slides_index.py) ────────────────────────
 slides_index.title: "Слайди"
 slides_index.page_title: "Слайди — {book}"
-slides_index.lead: "До кожного підрозділу книги додано презентацію для лекцій і самостійного навчання. Усього презентацій — {n}. Презентації відкриваються в браузері. У них наведено код і результати його виконання для фреймворку, який ви виберете нижче. Ви також можете завантажити презентацію у форматі PDF, як файл PowerPoint, який можна редагувати, або як вихідний код LaTeX (Beamer), щоб адаптувати її до свого курсу."
+slides_index.lead: "До кожного підрозділу книжки додано презентацію для лекцій і самостійного навчання. Усього презентацій — {n}. Презентації відкриваються в браузері. У них наведено код і результати його виконання для фреймворку, який ви виберете нижче. Ви також можете завантажити презентацію у форматі PDF, як файл PowerPoint, який можна редагувати, або як вихідний код LaTeX (Beamer), щоб адаптувати її до свого курсу."
 slides_index.framework: "Фреймворк"
 slides_index.parts: "Частини"
 slides_index.chapter_overview: "Огляд розділу"
-slides_index.read_chapter: "Прочитати цей розділ у книзі"
-slides_index.read_section: "Прочитати цей підрозділ у книзі"
+slides_index.read_chapter: "Прочитати цей розділ у книжці"
+slides_index.read_section: "Прочитати цей підрозділ у книжці"
 slides_index.pdf: "PDF"
 slides_index.pptx: "PPTX"
 slides_index.latex: "LaTeX"
@@ -177,7 +183,7 @@ slides_index.part_fallback: "У цій частині немає презент�
 
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "Видання для {fw}"
-pdf.blurb: "Інтерактивна книга про глибоке навчання з кодом, математикою й обговореннями."
+pdf.blurb: "Інтерактивна книжка про глибоке навчання з кодом, математикою й обговореннями."
 pdf.references: "Список літератури"
 pdf.chapter: "Розділ"
 pdf.section: "Підрозділ"
@@ -189,7 +195,7 @@ pdf.version: "{book}, версія від {date}."
 notebooks.readme: |2
   # {book} — інтерактивні блокноти для {fw}
 
-  Це блокноти з книги, код у яких виконано за допомогою {fw}. До них додано результати
+  Це блокноти з книжки, код у яких виконано за допомогою {fw}. До них додано результати
   обчислень і рисунки, на які є посилання в блокнотах. До пакета також входять
   відповідний вихідний код `d2l` і середовища з фіксованими версіями залежностей.
 
@@ -226,18 +232,103 @@ notebooks.cpu_note_pytorch: |2+
   віртуальному середовищі. Наприклад, спочатку виконайте `uv venv --python 3.12 .venv-lm`, а потім
   `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
 
+
+
+
+
 notebooks.cpu_note_mxnet: |2+
   На комп’ютерах з Apple Silicon використайте `pylock.cpu-macos.toml` замість `pylock.cpu.toml`.
 
 # Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
 # the placeholder pages of chapters outside the translation scope and the "(English)" marker.
+l10n.landing.cover: "Обкладинка другого видання книжки «Занурення в глибоке навчання»"
+l10n.landing.basics_cover: "Обкладинка частини «Основи» (PDF)"
+l10n.landing.advanced_cover: "Обкладинка частини «Поглиблені теми» (PDF)"
+l10n.landing.language_models_cover: "Обкладинка частини «Мовні моделі» (PDF)"
+l10n.landing.math_cover: "Обкладинка частини «Математика для глибокого навчання» (PDF)"
+l10n.landing.map: "Карта світу з позначками університетів, де викладали курси за цією книжкою"
+l10n.landing.plot: "Втрати на навчальній і валідаційній вибірках та частка правильних відповідей на валідаційній вибірці за епохами ({fw})"
+l10n.landing.caption: "Втрати на навчальній і валідаційній вибірках та частка правильних відповідей на валідаційній вибірці впродовж десяти епох ({fw})."
+l10n.landing.read: "Читати цей підрозділ"
+l10n.landing.colab: "Відкрити в Colab"
+l10n.landing.copied: "Скопійовано"
+l10n.landing.confirmed: "Університети з посиланнями на сторінки курсів, у яких використовують книжку ({n} у {countries} країнах):"
+l10n.landing.directory: "Усі університети за країнами ({n})"
+l10n.landing.country.DZ: "Алжир"
+l10n.landing.country.AR: "Аргентина"
+l10n.landing.country.AU: "Австралія"
+l10n.landing.country.AT: "Австрія"
+l10n.landing.country.BD: "Бангладеш"
+l10n.landing.country.BE: "Бельгія"
+l10n.landing.country.BR: "Бразилія"
+l10n.landing.country.CA: "Канада"
+l10n.landing.country.CL: "Чилі"
+l10n.landing.country.CN: "Китай"
+l10n.landing.country.CO: "Колумбія"
+l10n.landing.country.CY: "Кіпр"
+l10n.landing.country.CZ: "Чехія"
+l10n.landing.country.DK: "Данія"
+l10n.landing.country.EC: "Еквадор"
+l10n.landing.country.EG: "Єгипет"
+l10n.landing.country.FI: "Фінляндія"
+l10n.landing.country.FR: "Франція"
+l10n.landing.country.DE: "Німеччина"
+l10n.landing.country.GH: "Гана"
+l10n.landing.country.GR: "Греція"
+l10n.landing.country.GT: "Гватемала"
+l10n.landing.country.HK: "Гонконг"
+l10n.landing.country.HU: "Угорщина"
+l10n.landing.country.IS: "Ісландія"
+l10n.landing.country.IN: "Індія"
+l10n.landing.country.ID: "Індонезія"
+l10n.landing.country.IR: "Іран"
+l10n.landing.country.IQ: "Ірак"
+l10n.landing.country.IE: "Ірландія"
+l10n.landing.country.IL: "Ізраїль"
+l10n.landing.country.IT: "Італія"
+l10n.landing.country.JP: "Японія"
+l10n.landing.country.KZ: "Казахстан"
+l10n.landing.country.LU: "Люксембург"
+l10n.landing.country.MY: "Малайзія"
+l10n.landing.country.MX: "Мексика"
+l10n.landing.country.MA: "Марокко"
+l10n.landing.country.NL: "Нідерланди"
+l10n.landing.country.NG: "Нігерія"
+l10n.landing.country.NO: "Норвегія"
+l10n.landing.country.PK: "Пакистан"
+l10n.landing.country.PE: "Перу"
+l10n.landing.country.PH: "Філіппіни"
+l10n.landing.country.PL: "Польща"
+l10n.landing.country.PT: "Португалія"
+l10n.landing.country.QA: "Катар"
+l10n.landing.country.RO: "Румунія"
+l10n.landing.country.RU: "Росія"
+l10n.landing.country.RW: "Руанда"
+l10n.landing.country.SA: "Саудівська Аравія"
+l10n.landing.country.SG: "Сінгапур"
+l10n.landing.country.SK: "Словаччина"
+l10n.landing.country.SI: "Словенія"
+l10n.landing.country.ZA: "Південно-Африканська Республіка"
+l10n.landing.country.KR: "Південна Корея"
+l10n.landing.country.SS: "Південний Судан"
+l10n.landing.country.ES: "Іспанія"
+l10n.landing.country.LK: "Шрі-Ланка"
+l10n.landing.country.SE: "Швеція"
+l10n.landing.country.CH: "Швейцарія"
+l10n.landing.country.TW: "Тайвань"
+l10n.landing.country.TH: "Таїланд"
+l10n.landing.country.TN: "Туніс"
+l10n.landing.country.TR: "Туреччина"
+l10n.landing.country.UA: "Україна"
+l10n.landing.country.GB: "Велика Британія"
+l10n.landing.country.US: "Сполучені Штати Америки"
+l10n.landing.country.VN: "В’єтнам"
+l10n.landing.country.ZW: "Зімбабве"
 l10n.english_marker: "(англійською)"
 l10n.chapter_not_translated: "Цей розділ ще не перекладено. Він доступний англійською:"
 l10n.part_not_translated: "Цю частину ще не перекладено. Її розділи доступні англійською:"
 
-# Quarto language overrides (keys of Quarto share/language/_language.yml).
-# Quarto 1.9.37 ships Ukrainian as _language-ua.yml, not under the ISO code uk,
-# so the book (lang uk) would print the English words: they are all set here.
+# Quarto language overrides (keys of Quarto share/language/_language.yml)
 quarto.crossref-ch-prefix: "Розділ"
 quarto.crossref-sec-prefix: "Підрозділ"
 quarto.crossref-fig-title: "Рисунок"

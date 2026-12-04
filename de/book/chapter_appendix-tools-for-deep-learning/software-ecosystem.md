@@ -398,7 +398,7 @@ Prüfen Sie anhand dieser drei Fragen, wie Sie die Softwarelieferkette und Evalu
 3. Sie untersuchen den `safetensors`-Header von `openai-community/gpt2` (GPT-2 small, $124\text{M}$ Parameter). Aus den Tensorformen in der Datei errechnen Sie insgesamt $\sim 137\text{M}$ Werte. Warum übersteigt die Summe aus dem Header $124\text{M}$?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:5f20bca3-->
 1. **Nein.** Bei $v = 400$ Stimmen beträgt der Standardfehler $\text{SE} \approx 347 / \sqrt{400} = 17.35$ Elo-Punkte. Ein Abstand von $15$ Punkten liegt weniger als $1\,\text{SE}$ von null entfernt, also innerhalb der üblichen Stichprobenschwankungen.

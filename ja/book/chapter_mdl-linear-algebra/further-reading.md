@@ -17,7 +17,7 @@
 ### ランダム射影
 
 <!--en:ce2bf907-->
-:numref:`sec_mdl-geometry-linear-algebraic-ops` では、高次元空間 $\mathbb{R}^d$ におけるランダムな方向どうしが互いにほぼ直交することを見た。驚くべきことに、この幾何学的な性質を利用すると、データを一切見ることなくデータセットの次元を縮小できる。Johnson–Lindenstrauss の補題 :cite:`Johnson.Lindenstrauss.1984` によれば、任意の $n$ 個の点からなる集合に対し、適切にスケーリングしたランダムガウス行列を掛けて $k$ 次元（オーダーは $\varepsilon^{-2}\log n$）へ写すと、$\binom{n}{2}$ 個すべてのペア間距離が高い確率で $1\pm\varepsilon$ 倍の範囲内に保たれる。主成分分析（:numref:`subsec_mdl-pca`）とは異なり、ランダム射影はデータにまったく依存せず、目標次元 $k$ は外囲次元（ambient dimension）$d$ にすら依存しない。したがって、この手法が最も威力を発揮するのは、$d$ が $\varepsilon^{-2}\log n$ よりはるかに大きいときである。:citet:`Dasgupta.Gupta.2003` は明示的な定数を伴う驚くほど短い証明を与えており、一方で :citet:`Vershynin.2018` は確率ベクトル（random vector）の集中に関するより広い理論の中にこの補題を位置づけている。
+:numref:`sec_mdl-geometry-linear-algebraic-ops` では、高次元空間 $\mathbb{R}^d$ におけるランダムな方向どうしが互いにほぼ直交することを見た。驚くべきことに、この幾何学的な性質を利用すると、データを一切見ることなくデータセットの次元を縮小できる。ジョンソン・リンデンシュトラウスの補題 :cite:`Johnson.Lindenstrauss.1984` によれば、任意の $n$ 個の点からなる集合に対し、適切にスケーリングしたランダムガウス行列を掛けて $k$ 次元（オーダーは $\varepsilon^{-2}\log n$）へ写すと、$\binom{n}{2}$ 個すべてのペア間距離が高い確率で $1\pm\varepsilon$ 倍の範囲内に保たれる。主成分分析（:numref:`subsec_mdl-pca`）とは異なり、ランダム射影はデータにまったく依存せず、目標次元 $k$ は外囲次元（ambient dimension）$d$ にすら依存しない。したがって、この手法が最も威力を発揮するのは、$d$ が $\varepsilon^{-2}\log n$ よりはるかに大きいときである。:citet:`Dasgupta.Gupta.2003` は明示的な定数を伴う驚くほど短い証明を与えており、一方で :citet:`Vershynin.2018` は確率ベクトル（random vector）の集中に関するより広い理論の中にこの補題を位置づけている。
 
 <!--en:ae60100d-->
 ### 大規模な連立一次方程式の解法

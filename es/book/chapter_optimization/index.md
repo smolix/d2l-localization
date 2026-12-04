@@ -99,7 +99,7 @@ Algoritmos de optimización: geometría, estocasticidad y aumento de escala<br>*
 
 <!--en:46a6adb8-->
 - **Direcciones precondicionadas (§§{sec_momentum}–§{num:sec_muon}):**
-  - Tamaño de paso efectivo con momentum $\eta_{\text{eff}} = \frac{\eta}{1-\beta}$ ($O(\sqrt{\kappa})$), escala temporal del decaimiento de pesos con AdamW $\tau = \frac{1}{\eta\lambda}$ y actualización de Muon tras 5 pasos de ortogonalización de Newton–Schulz ($-\eta\mathbf{U}\mathbf{V}^\top$)
+  - Tamaño de paso efectivo con momentum $\eta_{\text{eff}} = \frac{\eta}{1-\beta}$ ($O(\sqrt{\kappa})$), escala temporal del decaimiento de pesos con AdamW $\tau = \frac{1}{\eta\lambda}$ y actualización de Muon tras 5 pasos de ortogonalización de Newton-Schulz ($-\eta\mathbf{U}\mathbf{V}^\top$)
 
 <!--en:4f271e46-->
 - **Programación de la tasa de aprendizaje, aumento de escala y práctica del entrenamiento (§§{sec_scheduler}–§{num:sec_practice}):**
@@ -117,7 +117,7 @@ Algoritmos de optimización: geometría, estocasticidad y aumento de escala<br>*
 
 <!--en:3da22afa-->
 - **Aumento de escala avanzado y métodos matriciales (§{sec_muon}, §{sec_scaling}):**
-  - Consultar **§{sec_muon} (Muon)** para el máximo descenso según la norma espectral mediante polinomios de Newton–Schulz y **§{sec_scaling} (Aumento de escala)** para la transferencia de la tasa de aprendizaje sin reajuste entre redes de distinta anchura mediante $\mu\text{P}$.
+  - Consultar **§{sec_muon} (Muon)** para el máximo descenso según la norma espectral mediante polinomios de Newton-Schulz y **§{sec_scaling} (Aumento de escala)** para la transferencia de la tasa de aprendizaje sin reajuste entre redes de distinta anchura mediante $\mu\text{P}$.
 
 <!--en:5b1bf5f3-->
 - **Relación con los capítulos posteriores y las demostraciones:**

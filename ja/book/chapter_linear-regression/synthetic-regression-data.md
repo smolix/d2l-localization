@@ -50,7 +50,7 @@ $2{,}000$ 個の例を、$\mathbf{w}^* = (2, -3.4)$、$b^* = 4.2$、$\sigma = 0.
 ここで、実際の推定誤差を、理論的に予測される標準誤差 $\sigma / \sqrt{n}$ と並べて出力する。
 
 <!--en:fd42669e-->
-`lstsq` で経験損失を機械精度まで解いたとしても、$(\hat{\mathbf{w}}, \hat{b})$ は真の値 $(2, -3.4, 4.2)$ と小数第 4 位で異なる。このわずかなずれは数値誤差ではなく、*統計的推定誤差*（statistical estimation error）である。1,000 個のノイズの実現値 $\boldsymbol{\epsilon}$ がたまたま $\mathbf{X}$ の各列とわずかに相関し、最小二乗平面を $\sigma / \sqrt{n} = 0.01 / \sqrt{1000} \approx 3 \times 10^{-4}$ 程度の大きさだけ傾けるのである（演習問題 :exref:`ex_synthetic-regression-data-recovery-under-noise`）。これはソルバではなくデータの限界である。1 回の実行で偶然より近い値になることはあっても、ノイズを含むこれら 1,000 個の点から計算されるいかなる不偏推定量（unbiased estimator）も、これより小さい期待二乗誤差は達成できない（*クラメール・ラオの下界*、Cramér–Rao bound）。また、演習問題 :exref:`ex_synthetic-regression-data-misspecified` で調べるように、真のデータ生成関数が非線形である場合、最小二乗法は特徴量の分布上でその関数に対する最良の線形近似を求める。
+`lstsq` で経験損失を計算機精度まで解いたとしても、$(\hat{\mathbf{w}}, \hat{b})$ は真の値 $(2, -3.4, 4.2)$ と小数第 4 位で異なる。このわずかなずれは数値誤差ではなく、*統計的推定誤差*（statistical estimation error）である。1,000 個のノイズの実現値 $\boldsymbol{\epsilon}$ がたまたま $\mathbf{X}$ の各列とわずかに相関し、最小二乗平面を $\sigma / \sqrt{n} = 0.01 / \sqrt{1000} \approx 3 \times 10^{-4}$ 程度の大きさだけ傾けるのである（演習問題 :exref:`ex_synthetic-regression-data-recovery-under-noise`）。これはソルバではなくデータの限界である。1 回の実行で偶然より近い値になることはあっても、ノイズを含むこれら 1,000 個の点から計算されるいかなる不偏推定量（unbiased estimator）も、これより小さい期待二乗誤差は達成できない（*クラメール・ラオの下界*、Cramér–Rao bound）。また、演習問題 :exref:`ex_synthetic-regression-data-misspecified` で調べるように、真のデータ生成関数が非線形である場合、最小二乗法は特徴量の分布上でその関数に対する最良の線形近似を求める。
 
 <!--en:30ac03ff-->
 ## まとめ
@@ -195,7 +195,7 @@ $\sigma = 0.01$ は微小であるのに、なぜ $y$ を $x_1$ や $x_2$ に対
 - **信号の相殺：**$\mathbf{y} = \tilde{\mathbf{X}}\tilde{\mathbf{w}}^* + \boldsymbol{\epsilon}$ を正規方程式に代入すると、真のパラメータベクトル $\tilde{\mathbf{w}}^*$ が相殺される
 
 <!--en:1075f988-->
-- **不偏性とノイズなし極限：**$\mathbb{E}[\boldsymbol{\epsilon}] = \mathbf{0}$ より $\hat{\tilde{\mathbf{w}}}$ は不偏（$\mathbb{E}[\hat{\tilde{\mathbf{w}}}] = \tilde{\mathbf{w}}^*$）であり、$\tilde{\mathbf{w}}^*$ を $\sigma = 0$ のとき機械精度まで復元する
+- **不偏性とノイズなし極限：**$\mathbb{E}[\boldsymbol{\epsilon}] = \mathbf{0}$ より $\hat{\tilde{\mathbf{w}}}$ は不偏（$\mathbb{E}[\hat{\tilde{\mathbf{w}}}] = \tilde{\mathbf{w}}^*$）であり、$\tilde{\mathbf{w}}^*$ を $\sigma = 0$ のとき計算機精度まで復元する
 
 <!--en:95fa89b9-->
 ::: {.slide title="復元 II：等方的な特徴量により X̃ᵀX̃ ≈ nI が成立"}

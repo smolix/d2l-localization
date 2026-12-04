@@ -11,7 +11,7 @@ Sin embargo, más del $80\%$ de los parámetros de un Transformer se encuentran 
 Como destacan :citet:`Bernstein.Newhouse.2024`, el máximo descenso se define respecto a la norma que elegimos para acotar el paso de actualización. Si medimos el paso con la norma euclidiana ($\ell_2$), obtenemos la dirección del SGD, la opuesta al gradiente. Si lo medimos con la norma $\ell_\infty$, que acota cada coordenada por separado, obtenemos el descenso por el signo del gradiente (sign descent), el límite de Adam sin memoria. Una actualización $\Delta\mathbf{W}$ puede cambiar la salida de la capa. El máximo del cociente $\|\Delta\mathbf{W}\mathbf{x}\|_2 / \|\mathbf{x}\|_2$ mide ese cambio por unidad de norma de la entrada y es la **norma espectral** $\|\Delta\mathbf{W}\|_2$. Si acotamos el paso con esta norma, sustituimos cada valor singular no nulo de la matriz del gradiente por $1$. Así obtenemos el **gradiente ortogonalizado** $\mathbf{U}\mathbf{V}^\top$. El máximo descenso va en la dirección opuesta.
 
 <!--en:7de100ae-->
-Calcular en cada paso una descomposición en valores singulares exacta (singular value decomposition, SVD) resulta demasiado lento en las GPU. Con cinco aplicaciones de un polinomio matricial impar (la **iteración de Newton–Schulz**) podemos aproximar $\mathbf{U}\mathbf{V}^\top$ usando solo multiplicaciones de matrices. Así obtenemos **Muon** (*Momentum Orthogonalized by Newton–Schulz*, :citet:`Jordan.Jin.Boza.ea.2024`) al aplicar la ortogonalización a los búferes de momentum de Nesterov de las matrices 2D de pesos de las capas ocultas. AdamW se encarga de los embeddings, los parámetros 1D y el cabezal de salida. En esta sección deducimos el paso de máximo descenso para las bolas definidas por las normas euclidiana, $\ell_\infty$ y espectral. Luego analizamos el polinomio de quinto grado ajustado de la iteración de Newton–Schulz. Por último, implementamos desde cero el optimizador híbrido Muon+AdamW y comparamos su rendimiento con el de AdamW en `TinyLM`.
+Calcular en cada paso una descomposición en valores singulares exacta (singular value decomposition, SVD) resulta demasiado lento en las GPU. Con cinco aplicaciones de un polinomio matricial impar (la **iteración de Newton–Schulz**) podemos aproximar $\mathbf{U}\mathbf{V}^\top$ usando solo multiplicaciones de matrices. Así obtenemos **Muon** (*Momentum Orthogonalized by Newton–Schulz*, :citet:`Jordan.Jin.Boza.ea.2024`) al aplicar la ortogonalización a los búferes de momentum de Nesterov de las matrices 2D de pesos de las capas ocultas. AdamW se encarga de los embeddings, los parámetros 1D y el cabezal de salida. En esta sección deducimos el paso de máximo descenso para las bolas definidas por las normas euclidiana, $\ell_\infty$ y espectral. Luego analizamos el polinomio de quinto grado ajustado de la iteración de Newton-Schulz. Por último, implementamos desde cero el optimizador híbrido Muon+AdamW y comparamos su rendimiento con el de AdamW en `TinyLM`.
 
 <!--en:d6c2575c-->
 ## Normas y máximo descenso
@@ -86,7 +86,7 @@ Muon ortogonaliza el contenido de un búfer de momentum convencional que estima 
 La geometría de la norma espectral se aplica específicamente a las transformaciones lineales densas entre espacios de activación. Por eso aplicamos Muon **solo a las matrices de pesos 2D de las capas ocultas** (los pesos de atención `qkv` y `proj` y los del MLP). Con AdamW optimizamos las tablas de embeddings (en las que consultar una fila equivale a seleccionarla con un vector one-hot), los sesgos 1D, los factores de escala de LayerNorm y el cabezal de salida que produce los logits del vocabulario :cite:`Jordan.Jin.Boza.ea.2024`.
 
 <!--en:adae62e2-->
-## Ortogonalización mediante Newton–Schulz
+## Ortogonalización mediante Newton-Schulz
 
 <!--en:4fd247fa-->
 Calcular $\mathbf{U}\mathbf{V}^\top$ mediante una SVD explícita resulta demasiado lento durante el entrenamiento. Como alternativa, observemos que cualquier **polinomio matricial impar** actúa por separado sobre cada valor singular de $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ y conserva sus vectores singulares:
@@ -101,10 +101,10 @@ El polinomio cúbico clásico $p(x) = \frac{3}{2}x - \frac{1}{2}x^3$ tiene una p
 Como muestra la :numref:`fig_opt_ns_maps`, al aplicar cinco veces el polinomio de la :eqref:`eq_muon-quintic`, todos los valores singulares normalizados de $[0.01, 1]$ quedan en la estrecha banda $[0.68, 1.13]$. También se alcanza un valor de al menos aproximadamente $0.68$ para los valores singulares normalizados superiores a $0.0015$. A costa de la convergencia asintótica exacta a $1$, se amplifican en solo $5$ pasos las direcciones asociadas a valores singulares pequeños.
 
 <!--en:1afde417-->
-![Efecto de los polinomios de Newton–Schulz sobre los valores singulares. A la izquierda se compara una sola aplicación del polinomio cúbico clásico con una del polinomio de quinto grado ajustado de la :eqref:`eq_muon-quintic`. A la derecha se muestran cinco iteraciones sucesivas en $[10^{-3}, 1]$, junto con la variante Polar Express, que usa varios polinomios :cite:`Amsel.Persson.Musco.ea.2026`.](../img/mdl-opt-ns-maps.svg)
+![Efecto de los polinomios de Newton-Schulz sobre los valores singulares. A la izquierda se compara una sola aplicación del polinomio cúbico clásico con una del polinomio de quinto grado ajustado de la :eqref:`eq_muon-quintic`. A la derecha se muestran cinco iteraciones sucesivas en $[10^{-3}, 1]$, junto con la variante Polar Express, que usa varios polinomios :cite:`Amsel.Persson.Musco.ea.2026`.](../img/mdl-opt-ns-maps.svg)
 
 <!--en:252a0f4f-->
-Para una matriz de $m \times n$ ($m \le n$) y un tamaño del lote de $B$ tokens, cinco iteraciones de Newton–Schulz cuestan $5(4m^2n + 2m^3)$ operaciones de punto flotante, frente a las $6mnB$ que requieren en total las pasadas hacia adelante y hacia atrás. El costo adicional es de $\sim 5m/B$ ($<1\%$ con los tamaños de lote de producción, $B \sim 5 \times 10^5$, y $\sim 12\%$ en `TinyLM` con $B = 4{,}096$). Al aplicar `newton_schulz` a una matriz gaussiana de $96 \times 64$, vemos cómo se estrecha el espectro de valores singulares. Queda en $[0.68, 1.20]$ tras $k = 3$ iteraciones y en $[0.68, 1.13]$ tras $k = 5$:
+Para una matriz de $m \times n$ ($m \le n$) y un tamaño del lote de $B$ tokens, cinco iteraciones de Newton-Schulz cuestan $5(4m^2n + 2m^3)$ operaciones de punto flotante, frente a las $6mnB$ que requieren en total las pasadas hacia adelante y hacia atrás. El costo adicional es de $\sim 5m/B$ ($<1\%$ con los tamaños de lote de producción, $B \sim 5 \times 10^5$, y $\sim 12\%$ en `TinyLM` con $B = 4{,}096$). Al aplicar `newton_schulz` a una matriz gaussiana de $96 \times 64$, vemos cómo se estrecha el espectro de valores singulares. Queda en $[0.68, 1.20]$ tras $k = 3$ iteraciones y en $[0.68, 1.13]$ tras $k = 5$:
 
 <!--en:10a6c2b9-->
 Al trabajar con gradientes de redes reales, dos detalles favorecen a Muon. Primero, Muon ortogonaliza el gradiente anticipado de Nesterov $\mathbf{G}_t + \beta\mathbf{M}_t$. Así incorpora gradientes anteriores con un horizonte efectivo de $\sim 1/(1-\beta) = 20$ pasos cuando $\beta = 0.95$ y evita depender del gradiente ruidoso de un solo lote. Segundo, los valores singulares inferiores a cerca del $0.15\%$ de la norma de Frobenius quedan en el régimen de amplificación aproximadamente lineal. Con un factor máximo de $3.4445^5 \approx 485$, los más pequeños quedan por debajo de $0.68$ y lejos del valor unitario $1$. Así se atenúan las direcciones de ruido puro en el extremo inferior del espectro.
@@ -116,7 +116,7 @@ Al trabajar con gradientes de redes reales, dos detalles favorecen a Muon. Prime
 ### Actualización y ajuste de la media cuadrática
 
 <!--en:59724c9e-->
-Dada una matriz de pesos $\mathbf{W}$ de $m \times n$ en una capa oculta, con gradiente $\mathbf{G}_t$, Muon actualiza el búfer de momentum $\mathbf{M}_t$ ($\beta = 0.95$). Luego aplica cinco iteraciones de Newton–Schulz $\mathrm{NS}_5$ al gradiente anticipado de Nesterov $\mathbf{G}_t + \beta\mathbf{M}_t$ y combina el resultado con el decaimiento desacoplado de pesos (decoupled weight decay) :cite:`Liu.Su.Yao.ea.2025`:
+Dada una matriz de pesos $\mathbf{W}$ de $m \times n$ en una capa oculta, con gradiente $\mathbf{G}_t$, Muon actualiza el búfer de momentum $\mathbf{M}_t$ ($\beta = 0.95$). Luego aplica cinco iteraciones de Newton-Schulz $\mathrm{NS}_5$ al gradiente anticipado de Nesterov $\mathbf{G}_t + \beta\mathbf{M}_t$ y combina el resultado con el decaimiento desacoplado de pesos (decoupled weight decay) :cite:`Liu.Su.Yao.ea.2025`:
 
 <!--en:f833cb5b-->
 ¿Por qué multiplicar por $0.2\sqrt{\max(m, n)}$? La matriz semiortogonal $\mathbf{U}\mathbf{V}^\top$ de $m \times n$ tiene $\min(m, n)$ valores singulares iguales a uno y norma de Frobenius $\sqrt{\min(m, n)}$. La media cuadrática de sus elementos (root mean square, RMS) es $\sqrt{\min(m, n)/(mn)} = 1/\sqrt{\max(m, n)}$. Al multiplicar por $0.2\sqrt{\max(m, n)}$, obtenemos una actualización cuyos elementos tienen una media cuadrática de $0.2\,\eta$, cualesquiera que sean las dimensiones de la matriz. Este valor coincide con la media cuadrática empírica de los elementos del paso de AdamW, $\sim 0.2\,\eta$, que medimos en la :numref:`sec_adam`. Así, ambos optimizadores pueden compartir la tasa de aprendizaje $\eta$ y el decaimiento de pesos $\lambda$ :cite:`Liu.Su.Yao.ea.2025`.
@@ -125,10 +125,10 @@ Dada una matriz de pesos $\mathbf{W}$ de $m \times n$ en una capa oculta, con gr
 Escribimos una implementación de Muon para ver cada uno de sus pasos. El framework también incluye una. ¿Qué relación guardan sus opciones de configuración con el factor $0.2\sqrt{\max(m, n)}$ de la :eqref:`eq_muon-update`? Para averiguarlo, partimos de pesos iguales a cero y damos un solo paso con un gradiente gaussiano de $96 \times 64$. Lo hacemos una vez con nuestra implementación y otra con la de la biblioteca, y comparamos las dos actualizaciones:
 
 <!--en:4e9314eb-->
-Las dos actualizaciones coinciden con un margen de alrededor del uno por ciento. En ambas, la media cuadrática de los elementos es de unos $0.18\,\eta$. Este valor es algo inferior al nominal de $0.2\,\eta$ porque, tras cinco iteraciones de Newton–Schulz, los valores singulares quedan repartidos entre $0.68$ y $1.13$ en vez de coincidir todos en $1$. En los experimentos que siguen usamos nuestra implementación.
+Las dos actualizaciones coinciden con un margen de alrededor del uno por ciento. En ambas, la media cuadrática de los elementos es de unos $0.18\,\eta$. Este valor es algo inferior al nominal de $0.2\,\eta$ porque, tras cinco iteraciones de Newton-Schulz, los valores singulares quedan repartidos entre $0.68$ y $1.13$ en vez de coincidir todos en $1$. En los experimentos que siguen usamos nuestra implementación.
 
 <!--en:2aed377b-->
-`torch.optim.Muon` solo admite parámetros 2D. Por eso, los sesgos, los parámetros de normalización y los embeddings siguen necesitando un segundo optimizador. La opción `adjust_lr_fn='match_rms_adamw'` aplica el factor $0.2\sqrt{\max(m, n)}$. La opción predeterminada, `'original'`, multiplica por $\sqrt{\max(1, m/n)}$. El decaimiento de pesos predeterminado es $0.1$. La biblioteca ejecuta Newton–Schulz en bfloat16, lo que explica la diferencia de alrededor de un uno por ciento entre las dos actualizaciones.
+`torch.optim.Muon` solo admite parámetros 2D. Por eso, los sesgos, los parámetros de normalización y los embeddings siguen necesitando un segundo optimizador. La opción `adjust_lr_fn='match_rms_adamw'` aplica el factor $0.2\sqrt{\max(m, n)}$. La opción predeterminada, `'original'`, multiplica por $\sqrt{\max(1, m/n)}$. El decaimiento de pesos predeterminado es $0.1$. La biblioteca ejecuta Newton-Schulz en bfloat16, lo que explica la diferencia de alrededor de un uno por ciento entre las dos actualizaciones.
 
 <!--en:b096c4d0-->
 `optax.contrib.muon` recibe la constante del factor mediante el argumento `consistent_rms`. Con el valor $0.2$ se obtiene el factor $0.2\sqrt{\max(m, n)}$. Si se omite el argumento, la actualización se multiplica por $\sqrt{\max(1, \text{fan-out}/\text{fan-in})}$. La función aplica Muon a los parámetros 2D y Adam a todos los demás, por lo que podemos pasarle el modelo completo.
@@ -164,7 +164,7 @@ A mayor escala, la ventaja es menor y está menos documentada. Con un decaimient
 ## Resumen
 
 <!--en:79bec545-->
-El máximo descenso se define respecto a la bola definida por la norma que acota la actualización. La bola euclidiana $\ell_2$ da la dirección del SGD y la caja por coordenadas $\ell_\infty$ da la del descenso por el signo del gradiente, que Adam suaviza. La bola de la norma espectral $\|\Delta\mathbf{W}\|_2 \le \eta$ da el paso $-\eta\mathbf{U}\mathbf{V}^\top$, en la dirección opuesta al gradiente ortogonalizado. Ese paso recorre la misma distancia en cada dirección singular activa del operador matricial. **Muon** aproxima $\mathbf{U}\mathbf{V}^\top$ a partir del búfer de momentum de Nesterov de cada matriz 2D de pesos de las capas ocultas. Para ello, aplica cinco iteraciones del polinomio de quinto grado ajustado de Newton–Schulz de la :eqref:`eq_muon-quintic`. Multiplica la actualización por $0.2\sqrt{\max(m, n)}$ para igualar la media cuadrática de los elementos del paso a la de AdamW. Aplica decaimiento desacoplado de pesos y reserva los embeddings, los vectores 1D y el cabezal de salida para AdamW. En `TinyLM`, este híbrido Muon+AdamW acelera la convergencia inicial y se mantiene estable con una tasa de aprendizaje de $3\times$ la que admite AdamW. También reduce en un $42\%$ la memoria que ocupa el estado del optimizador.
+El máximo descenso se define respecto a la bola definida por la norma que acota la actualización. La bola euclidiana $\ell_2$ da la dirección del SGD y la caja por coordenadas $\ell_\infty$ da la del descenso por el signo del gradiente, que Adam suaviza. La bola de la norma espectral $\|\Delta\mathbf{W}\|_2 \le \eta$ da el paso $-\eta\mathbf{U}\mathbf{V}^\top$, en la dirección opuesta al gradiente ortogonalizado. Ese paso recorre la misma distancia en cada dirección singular activa del operador matricial. **Muon** aproxima $\mathbf{U}\mathbf{V}^\top$ a partir del búfer de momentum de Nesterov de cada matriz 2D de pesos de las capas ocultas. Para ello, aplica cinco iteraciones del polinomio de quinto grado ajustado de Newton-Schulz de la :eqref:`eq_muon-quintic`. Multiplica la actualización por $0.2\sqrt{\max(m, n)}$ para igualar la media cuadrática de los elementos del paso a la de AdamW. Aplica decaimiento desacoplado de pesos y reserva los embeddings, los vectores 1D y el cabezal de salida para AdamW. En `TinyLM`, este híbrido Muon+AdamW acelera la convergencia inicial y se mantiene estable con una tasa de aprendizaje de $3\times$ la que admite AdamW. También reduce en un $42\%$ la memoria que ocupa el estado del optimizador.
 
 <!--en:2294243a-->
 ## Ejercicios
@@ -178,7 +178,7 @@ El máximo descenso se define respecto a la bola definida por la norma que acota
    :exlabel:`ex_muon-step-size`
 
 <!--en:6560717a-->
-1. [code] **Número de iteraciones de Newton–Schulz y grado del polinomio.** Compare los resultados que se obtienen con `num_iters` $\in \{1, 3, 5, 10\}$ al usar el polinomio de quinto grado ajustado de la :eqref:`eq_muon-quintic` con los que se obtienen tras $5$ iteraciones del polinomio cúbico clásico $p(x) = 1.5x - 0.5x^3$. Haga la comparación en `TinyLM` e indique la pérdida de validación y el tiempo real transcurrido por paso.
+1. [code] **Número de iteraciones de Newton-Schulz y grado del polinomio.** Compare los resultados que se obtienen con `num_iters` $\in \{1, 3, 5, 10\}$ al usar el polinomio de quinto grado ajustado de la :eqref:`eq_muon-quintic` con los que se obtienen tras $5$ iteraciones del polinomio cúbico clásico $p(x) = 1.5x - 0.5x^3$. Haga la comparación en `TinyLM` e indique la pérdida de validación y el tiempo real transcurrido por paso.
    :exlabel:`ex_muon-iterations`
 
 <!--en:b648b5d9-->
@@ -191,7 +191,7 @@ El máximo descenso se define respecto a la bola definida por la norma que acota
 [Discusiones](https://d2l.discourse.group/t/36764)
 
 <!--en:c6c95b7f-->
-Precondicionamiento matricial y Muon<br>**máximo descenso en bolas definidas por normas · norma espectral y UVᵀ · polinomio de quinto grado de Newton–Schulz · ajuste de la media cuadrática · híbrido Muon+AdamW**
+Precondicionamiento matricial y Muon<br>**máximo descenso en bolas definidas por normas · norma espectral y UVᵀ · polinomio de quinto grado de Newton-Schulz · ajuste de la media cuadrática · híbrido Muon+AdamW**
 
 <!--en:d7fc58d1-->
 ::: {.slide title="Matrices de pesos como operadores lineales"}
@@ -287,7 +287,7 @@ A partir del desarrollo de Taylor de primer orden $f(\mathbf{x} + \mathbf{d}) \a
 ::: {.slide title="Ortogonalización sin SVD mediante polinomios matriciales impares"}
 
 <!--en:90ef9d24-->
-[Iteración de Newton–Schulz]{.kicker}
+[Iteración de Newton-Schulz]{.kicker}
 
 <!--en:d65255f4-->
 - **Los polinomios matriciales impares conservan los vectores singulares:** Para $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ y $\mathbf{A} = \mathbf{X}\mathbf{X}^\top = \mathbf{U}\boldsymbol{\Sigma}^2\mathbf{U}^\top$, se cumple
@@ -299,7 +299,7 @@ A partir del desarrollo de Taylor de primer orden $f(\mathbf{x} + \mathbf{d}) \a
   2. Aplicar $\mathbf{X}_{k+1} = p(\mathbf{X}_k)$ durante $5$ iteraciones con multiplicaciones rápidas de matrices. Se busca que $p^{(5)}(\sigma_i) \approx 1$ para los valores singulares no nulos.
 
 <!--en:4e979f50-->
-::: {.slide title="Polinomio de quinto grado de Newton–Schulz ajustado por Jordan et al."}
+::: {.slide title="Polinomio de quinto grado de Newton-Schulz ajustado por Jordan et al."}
 
 <!--en:e4128d7a-->
 [Rapidez en 5 pasos a costa de la convergencia asintótica exacta]{.kicker}
@@ -315,7 +315,7 @@ A partir del desarrollo de Taylor de primer orden $f(\mathbf{x} + \mathbf{d}) \a
 - Tras $5$ iteraciones, los valores singulares inicialmente en $[0.0015, 1]$ se comprimen hacia la banda de referencia **$[0.68, 1.13]$**.
 
 <!--en:5438a9aa-->
-::: {.slide title="Implementación de Newton–Schulz y costo en operaciones de punto flotante"}
+::: {.slide title="Implementación de Newton-Schulz y costo en operaciones de punto flotante"}
 
 <!--en:ea34d214-->
 [Ortogonalización rápida en GPU]{.kicker}
@@ -325,11 +325,11 @@ A partir del desarrollo de Taylor de primer orden $f(\mathbf{x} + \mathbf{d}) \a
 
 <!--en:1b2e0861-->
 - **Costo adicional insignificante en operaciones de punto flotante a gran escala:**
-  - Para una matriz de $m \times n$ ($m \le n$) y un tamaño del lote de $B$ tokens, los $5$ pasos de Newton–Schulz requieren $5(4m^2 n + 2m^3)$ operaciones de punto flotante, frente a las $6mnB$ que suman la pasada hacia adelante y la pasada hacia atrás.
+  - Para una matriz de $m \times n$ ($m \le n$) y un tamaño del lote de $B$ tokens, los $5$ pasos de Newton-Schulz requieren $5(4m^2 n + 2m^3)$ operaciones de punto flotante, frente a las $6mnB$ que suman la pasada hacia adelante y la pasada hacia atrás.
   - El costo adicional relativo es de $\sim \frac{5m}{B}$. Es **$<1\%$** con tamaños de lote de producción ($B \sim 5 \times 10^5$ tokens) y de $\sim 12\%$ en `TinyLM` ($m = 128, B = 4{,}096$).
 
 <!--en:40019407-->
-::: {.slide title="Compresión del espectro de valores singulares con Newton–Schulz"}
+::: {.slide title="Compresión del espectro de valores singulares con Newton-Schulz"}
 
 <!--en:3aff906a-->
 [Aplanamiento del espectro]{.kicker}
@@ -438,7 +438,7 @@ Calcular un resultado numérico para cada pregunta sobre el diseño de Muon:
 2. **Por qué se mantiene AdamW para los embeddings:** Supóngase que en un minilote el token $A$ aparece $500$ veces y el token $B$ una sola vez. La matriz de gradientes de los embeddings $\mathbf{G}$ tiene dos filas no nulas. Supóngase que son ortogonales, $\mathbf{g}_A \perp \mathbf{g}_B$, y que $\|\mathbf{g}_A\|_2 = 500\,\|\mathbf{g}_B\|_2$. ¿Cómo transforma esas dos filas la ortogonalización exacta $\mathbf{U}\mathbf{V}^\top$? ¿Qué hace AdamW en ese caso?
 
 <!--en:80584480-->
-3. **Alcance de Newton–Schulz en 3 y 5 pasos:** A partir de la pendiente inicial del polinomio de quinto grado $p'(0) = 3.4445$, ¿qué cota inferior se obtiene para el valor singular normalizado $\sigma / \|\mathbf{G}\|_F$ necesario para alcanzar $0.68$ en $3$ iteraciones? ¿Y en $5$ iteraciones?
+3. **Alcance de Newton-Schulz en 3 y 5 pasos:** A partir de la pendiente inicial del polinomio de quinto grado $p'(0) = 3.4445$, ¿qué cota inferior se obtiene para el valor singular normalizado $\sigma / \|\mathbf{G}\|_F$ necesario para alcanzar $0.68$ en $3$ iteraciones? ¿Y en $5$ iteraciones?
 
 <!--en:de3e4419-->
 ::: {.slide title="Repaso de conceptos: norma espectral, polinomio de quinto grado y escala de la media cuadrática (respuestas)"}
@@ -459,7 +459,7 @@ Calcular un resultado numérico para cada pregunta sobre el diseño de Muon:
 3. En tres pasos, los valores pequeños se amplifican como máximo por un factor de $3.4445^3 \approx 40.9$, de modo que se requiere $\sigma/\|\mathbf{G}\|_F \ge 0.68/40.9 \approx$ **$1.66\%$**. En cinco pasos, el factor máximo es $3.4445^5 \approx 485$, lo que da un límite inferior de **$0.14\%$**.
 
 <!--en:cdd0014a-->
-::: {.slide title="Resumen: bolas definidas por normas, Newton–Schulz y Muon"}
+::: {.slide title="Resumen: bolas definidas por normas, Newton-Schulz y Muon"}
 
 <!--en:c5a222f8-->
 [Ideas clave]{.kicker}
@@ -471,7 +471,7 @@ Calcular un resultado numérico para cada pregunta sobre el diseño de Muon:
 | **Máximo descenso espectral** | $\operatorname*{argmin}_{\|\Delta\mathbf{W}\|_2 \le \eta}\langle\mathbf{G}, \Delta\mathbf{W}\rangle = -\eta\,\mathbf{U}\mathbf{V}^\top$ | Sustituye cada valor singular no nulo de $\mathbf{G}$ por $1$. La función objetivo linealizada disminuye en $\eta\|\mathbf{G}\|_*$ | Acota el cambio relativo máximo de la activación según $\|\Delta\mathbf{W}\mathbf{x}\|_2 / \|\mathbf{x}\|_2 \le \eta$ |
 
 <!--en:d6207780-->
-| **Polinomio de quinto grado de Newton–Schulz** | $p(\mathbf{X}) = 3.4445\mathbf{X} - 4.7750\mathbf{A}\mathbf{X} + 2.0315\mathbf{A}^2\mathbf{X}$ | Tras $5$ iteraciones con multiplicaciones de matrices, los valores singulares normalizados que cumplen $\sigma/\|\mathbf{G}\|_F \ge 0.15\%$ quedan aproximadamente en $[0.68, 1.13]$ | Aproxima $\mathbf{U}\mathbf{V}^\top$ en las GPU con un costo adicional de $\sim 5m/B < 1\%$ en operaciones de punto flotante para lotes de producción |
+| **Polinomio de quinto grado de Newton-Schulz** | $p(\mathbf{X}) = 3.4445\mathbf{X} - 4.7750\mathbf{A}\mathbf{X} + 2.0315\mathbf{A}^2\mathbf{X}$ | Tras $5$ iteraciones con multiplicaciones de matrices, los valores singulares normalizados que cumplen $\sigma/\|\mathbf{G}\|_F \ge 0.15\%$ quedan aproximadamente en $[0.68, 1.13]$ | Aproxima $\mathbf{U}\mathbf{V}^\top$ en las GPU con un costo adicional de $\sim 5m/B < 1\%$ en operaciones de punto flotante para lotes de producción |
 
 <!--en:6394cbe8-->
 | **Actualización de Muon y factor de escala** | $\mathbf{W}_{t+1} = (1-\eta\lambda)\mathbf{W}_t - 0.2\eta\sqrt{\max(m,n)}\,\mathrm{NS}_5(\mathbf{G}_t+\beta\mathbf{M}_t)$ | $1$ búfer de momentum por matriz ($\beta = 0.95$). Media cuadrática de los elementos del paso $\approx 0.2\eta$ | Usa los mismos valores de $\eta$ y $\lambda$ que AdamW y reduce en un $42\%$ la memoria del estado del optimizador |

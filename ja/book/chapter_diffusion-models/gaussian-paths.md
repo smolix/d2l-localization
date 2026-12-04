@@ -29,7 +29,7 @@ DDPM :cite:`ho2020denoising` の*分散保持*（variance-preserving、VP）経�
 $0.1$ と $20$ という数値は恣意的なものではない。これらは DDPM の最初と最後のステップ分散である $10^{-4}$ と $0.02$ にステップ数 $1{,}000$ を掛けたものであり、ステップがどのようにレートになるかは次項で示す。経路の終端では $\bar\alpha_1 = e^{-10.05} \approx 4 \cdot 10^{-5}$ となり、実用上は純粋なノイズとみなして差し支えない。時間に沿って追跡すると、VP 経路上の 1 点は原点へと引き戻されるランダムウォークであるオルンシュタイン・ウーレンベック過程（:numref:`sec_mdl-ornstein-uhlenbeck`）を、進みが加速する時計のもとで描く。引き戻す力とノイズの分散はいずれも $\beta(t)$ に比例し、終端では始端の 200 倍になる。
 
 <!--en:163cbdaa-->
-フローマッチングとレクティファイドフロー :cite:`Lipman.Chen.BenHamu.ea.2022,Liu.Gong.Liu.2022,Albergo.Boffi.VandenEijnden.2023` の*線形*経路は、各クリーンな点からそのノイズへと直線を引く。
+フローマッチングと Rectified Flow :cite:`Lipman.Chen.BenHamu.ea.2022,Liu.Gong.Liu.2022,Albergo.Boffi.VandenEijnden.2023` の*線形*経路は、各クリーンな点からそのノイズへと直線を引く。
 
 <!--en:8c23b723-->
 これは厳密にノイズで終わる最も単純な経路であり、各データ例はその直線上を一定の速さで進む。この単純さゆえに、本章のデフォルトモデルの経路として、また 2024 年以降の多くの画像生成器の経路として採用されている :cite:`Esser.Kulal.Blattmann.ea.2024`。
@@ -361,7 +361,7 @@ $t = 0.1$ における下限は、単一モードによる解析的な見積も�
   $$\bar\alpha_t = \alpha_t^2 = \exp\!\Big(-\int_0^t \beta(r)\,dr\Big)$$
 
 <!--en:b689d64e-->
-- **線形経路（フローマッチング / レクティファイドフロー）：**$\mathbf{x}_0$ と $\boldsymbol\epsilon$ を $t \in [0, 1]$ にわたり一定速度の直線で結ぶ（$\alpha_t = 1 - t$、$\sigma_t = t$）
+- **線形経路（フローマッチング / Rectified Flow）：**$\mathbf{x}_0$ と $\boldsymbol\epsilon$ を $t \in [0, 1]$ にわたり一定速度の直線で結ぶ（$\alpha_t = 1 - t$、$\sigma_t = t$）
 
 <!--en:187b8cae-->
 ::: {.slide title="共有される時計：対数信号対雑音比"}

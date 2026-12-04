@@ -125,6 +125,7 @@ compaction is in git history.
 - arm (of a bandit) → 腕 — two-armed bandit -> 2 腕バンディット; multi-armed -> 多腕バンディット問題
 - Armijo condition → Armijo 条件
 - Armijo rule → Armijo 則
+- array → 配列
 - artifact / external artifact → アーティファクト / 外部アーティファクト
 - aspect ratio → アスペクト比
 - associative memory → 連想メモリ — associative capacity -> 連想容量; Hopfield-network context: 連想記憶
@@ -290,6 +291,7 @@ compaction is in git history.
 - buffer (non-trainable tensor state) → バッファ
 - buffer donation → バッファ譲渡
 - builder → ビルダ
+- built-in → 組み込み
 - burstiness → バースト性
 - bus bandwidth → バス帯域幅
 - byte-level → バイトレベル
@@ -397,6 +399,7 @@ compaction is in git history.
 - cluster bootstrap → クラスタ・ブートストラップ
 - co-adaptation → 共適応
 - co-pinned → 一括ピン留め
+- code (program text) → コード
 - codebook → コードブック
 - codeword → 符号語
 - coding agent → コーディングエージェント
@@ -618,6 +621,7 @@ compaction is in git history.
 - deep ensemble → 深層アンサンブル
 - deep equilibrium layer → 深層平衡層
 - deep equilibrium model → 深層平衡モデル
+- deep learning → 深層学習
 - deep Q-network → 深層 Q ネットワーク — Q-learning = Q 学習
 - defective matrix → 欠陥行列
 - defensive mixture → 防御的混合分布
@@ -828,6 +832,7 @@ compaction is in git history.
 - entropy collapse → エントロピー崩壊
 - entropy model → エントロピーモデル
 - entropy-regularized optimal transport → エントロピー正則化最適輸送
+- entry (of a matrix, vector, or tensor) → 要素
 - entrywise RMS → 要素ごとの RMS
 - envelope theorem → 包絡線定理
 - epigraph → エピグラフ
@@ -967,6 +972,7 @@ compaction is in git history.
 - four fundamental subspaces → 4 つの基本部分空間
 - fractional-strided convolution → 分数ストライド畳み込み
 - frame stacking → フレーム積層
+- framework → フレームワーク
 - Frank–Wolfe method → フランク・ウルフ法
 - free probability → 自由確率論
 - free tier / paid tier → 無料枠 / 有料プラン
@@ -1181,6 +1187,7 @@ compaction is in git history.
 - identifiable → 識別可能
 - identity mapping → 恒等写像
 - ill-conditioned → 悪条件
+- image (2D pixel array) → 画像
 - imagined step / imagined transition / imagined rollout → 想像上のステップ / 遷移 / ロールアウト
 - imitation learning → 模倣学習
 - immediate basin → 直接吸引領域
@@ -1236,6 +1243,7 @@ compaction is in git history.
 - ink fraction → インク率
 - inked → 塗られている（塗られた）
 - inpainting → インペインティング
+- input / output → 入力 / 出力
 - input layer / output layer → 入力層 / 出力層
 - input node → 入力ノード
 - inspection / model inspection → 検査 / モデルの検査
@@ -1521,6 +1529,7 @@ compaction is in git history.
 - luminance / isoluminant / color opponency → 輝度 / 等輝度 / 反対色
 - Lyapunov function → Lyapunov 関数
 - machine epsilon → 計算機イプシロン
+- machine learning → 機械学習
 - machine precision → 計算機精度 — not 機械精度; not classification precision 適合率
 - Mahalanobis distance → マハラノビス距離
 - Mahalanobis norm → マハラノビスノルム
@@ -1760,6 +1769,7 @@ compaction is in git history.
 - normalized maximum likelihood → 正規化最尤法
 - normalizer (energy-based model) → 正規化定数
 - normalizer-free network → ノーマライザフリーネットワーク
+- notebook (Jupyter) → ノートブック
 - Notebooks → ノートブック — section title (sec_interactive_development)
 - NTK-aware scaling → NTK 考慮スケーリング — YaRN kept in Latin
 - nuclear norm → 核ノルム（トレースノルム）
@@ -1820,6 +1830,7 @@ compaction is in git history.
 - optimistic initialization → 楽観的初期化
 - optimistic method → 楽観的手法
 - Optimization Algorithms → 最適化アルゴリズム — chapter title (chap_optimization)
+- optimizer → オプティマイザ
 - oracle → オラクル
 - order (of a numerical solver) → 次数
 - order (of a tensor) → 階数 — $k$ 階テンソル; $k$-th order -> $k$ 階; higher-order -> 高階テンソル
@@ -1870,6 +1881,7 @@ compaction is in git history.
 - parallel associative scan → 並列結合スキャン
 - parallel decoding → 並列デコーディング
 - parallel Transformer block → 並列 Transformer ブロック
+- parameter → パラメータ
 - parameter freezing / freezing → パラメータ凍結 / 凍結 — unfreezing -> 凍結解除
 - parameter server → パラメータサーバー — パラメータ drops ー, サーバー keeps it
 - parameter-efficient fine-tuning → パラメータ効率的ファインチューニング
@@ -1883,6 +1895,7 @@ compaction is in git history.
 - partition (Riemann sum) → 分割
 - partitioner → パーティショナ
 - pass@K → pass@K — kept in Latin script
+- patch → パッチ
 - patch matrix → パッチ行列 — im2col kept in English
 - patch-merging layer → パッチ統合層
 - patchification → パッチ化
@@ -2527,10 +2540,12 @@ compaction is in git history.
 - stable rank → 安定ランク
 - stable spiral → 安定スパイラル
 - stable-then-decay / late decay → 安定後減衰（終盤線形減衰） / 終盤減衰
+- stack (layers or tensors) → スタック
 - staging buffer → ステージングバッファ
 - stale / staleness (cached notebook outputs) → 陳腐化した（陳腐化） — same form for noun/verb/adjective; glossed 陳腐化（stale） on first body-text use
 - standard basis → 標準基底
 - standard Gaussian → 標準ガウス分布
+- standard normal distribution → 標準正規分布
 - standard parametrization / SP → 標準パラメータ化 — first occurrence: 標準パラメータ化（standard parametrization、SP）
 - standardization → 標準化 — z-score normalization -> z スコア正規化
 - standardized effect → 標準化効果量
@@ -2898,6 +2913,7 @@ compaction is in git history.
 - velocity → 速度 — velocity buffer -> 速度バッファ
 - velocity field → 速度場
 - verifier → 検証器
+- vertical → 垂直
 - Vieta's formulas → 解と係数の関係
 - view (tensor view) → ビュー
 - Ville's inequality → ヴィルの不等式
@@ -2954,6 +2970,7 @@ compaction is in git history.
 - Wiener process → ウィーナー過程
 - Wiener's theorem → ウィーナーの定理
 - Wigner's semicircle law → ウィグナーの半円則
+- window → ウィンドウ
 - windowed attention → ウィンドウアテンション — windowed layer -> ウィンドウ層
 - winner's curse → 勝者の呪い
 - wiring (of Transformer blocks) → 配線
@@ -2967,7 +2984,7 @@ compaction is in git history.
 - Wong–Zakai theorem → ウォン・ザカイの定理
 - Woodbury identity → ウッドベリーの恒等式
 - work-efficient → 演算量効率的 — work in work–depth model -> 演算量
-- worker → ワーカ — drops final ー for -er (style §3.3); worker (process) -> ワーカ（プロセス）; not ワーカー
+- worker → ワーカー — keeps final ー like ユーザー, ギャザー (style §10.7); worker (process) -> ワーカー（プロセス）; not ワーカ
 - worker process → ワーカプロセス
 - workload → ワークロード
 - world model → 世界モデル

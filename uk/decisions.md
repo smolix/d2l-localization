@@ -470,6 +470,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - buffer donation → передавання буфера для повторного використання — У JAX виклик може дозволити компілятору використати буфер вхідного аргументу для результату.
 - build (book generation) → збирання — Збирання книжки, сайту або бібліотеки.
 - builder (config-driven model construction) → функція побудови — Створює модель за конфігурацією.
+- built-in (function, type, or module) → вбудований
 - bulk edge (sample covariance spectrum) → межа спектрального інтервалу
 - bulk edge / noise edge (singular values, upper edge) → верхня межа шумового спектра
 - burstiness (word occurrences) → групування входжень слів
@@ -1363,6 +1364,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - entropy model (learned compression) → модель ентропії — За ймовірностями, які вона задає, кодуємо квантоване латентне подання.
 - entropy relative to a base measure → ентропія відносно базової міри — У цьому підрозділі йдеться про $H_h[q]$.
 - entropy-reduction bias (AC-GAN objective) → зміщення в бік нижчої ентропії — Ідеться про перевагу, яку цільова функція надає розподілам із нижчою умовною ентропією.
+- entry / element (matrix, vector, or tensor) → елемент
 - entrywise multiplication → поелементне множення
 - envelope (family of curves) → обвідна
 - envelope theorem → теорема про обвідну
@@ -1698,7 +1700,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Gaussian bump (delay kernel) → гауссівський горб
 - Gaussian channel → гауссівський канал
 - Gaussian distribution → нормальний розподіл — Уживаємо також «гауссівський розподіл», зокрема в назвах на зразок «гауссівський розподіл із діагональною коваріаційною матрицею».
-- Gaussian elimination → метод виключення Гауса
+- Gaussian elimination → метод виключення Гаусса
 - Gaussian error linear unit → гауссівська лінійна функція похибки — Далі вживаємо GELU.
 - Gaussian increments → гауссівські прирости
 - Gaussian integral → інтеграл Гаусса
@@ -1715,7 +1717,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Gaussian RBF kernel → гауссівська радіальна ядрова функція
 - Gaussian reversal (diffusion sampling) → гауссівське наближення зворотного переходу
 - Gaussian shift (displacement of the mean) → зсув гауссівського розподілу
-- Gauss–Jordan elimination → метод Гауса — Жордана
+- Gauss–Jordan elimination → метод Гаусса — Жордана
 - Gauss–Newton matrix → матриця Гаусса — Ньютона
 - Gauss–Newton method → метод Гаусса — Ньютона
 - Gauss–Seidel iteration → ітерація методу Гаусса — Зейделя

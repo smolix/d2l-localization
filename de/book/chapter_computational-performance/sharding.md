@@ -365,7 +365,7 @@ Startet `torchrun` auf einem Host $k$ Arbeitsprozesse, kann eine unbedachte Mode
 In JAX kommt FSDP ohne manuell programmierte All-Gather- oder Reduce-Scatter-Operationen aus. Dazu jeden Parametertensor entlang der ersten Achse partitionieren, deren Länge durch $k$ teilbar ist (`fsdp_sharding`). Für die Ausgabeaktivierungen jedes Blocks die Partitionierung entlang der Batchachse beibehalten (`P('data')`):
 
 <!--en:d7362e20-->
-- Die Blockgewichte sind entlang `'data'` partitioniert, die Blockaktivierungen *ebenfalls* entlang `'data'`. Daher erzeugt XLA vor der Matrixmultiplikation automatisch ein All-Gather für die Gewichte jedes Blocks und im Rückwärtsdurchlauf ein Reduce-Scatter für seine Gewichtsgradienten.
+- Die Blockgewichte sind entlang `'data'` partitioniert, die Blockaktivierungen *ebenfalls* entlang `'data'`. Daher erzeugt XLA vor der Matrizenmultiplikation automatisch ein All-Gather für die Gewichte jedes Blocks und im Rückwärtsdurchlauf ein Reduce-Scatter für seine Gewichtsgradienten.
 
 <!--en:b42d90d7-->
 - **Datenvolumen wie vorhergesagt:** Die HLO-Ergebnisgrößen (beim All-Gather $2 \times$ so groß wie die gesendete Datenmenge für $k=2$) betragen beim All-Gather $2S \approx 15.0\text{ GB}$ (gesendet: $S = 7.5\text{ GB}$) und beim Reduce-Scatter $S/2 \approx 3.8\text{ GB}$ (gesendet: $3.8\text{ GB}$). Insgesamt werden $11.3\text{ GB} \approx 1.5\,S$ gesendet.

@@ -77,7 +77,7 @@
 なぜ 2,048 トークンのプレフィル 1 回あたりの所要時間は、単一トークンのデコードステップ 15 回分程度とほぼ同じ桁に収まったのだろうか。**ルーフラインモデル**（:numref:`fig_kv-cache-roofline`）は、この違いを**演算密度**（arithmetic intensity、HBM と演算ユニットの間で転送される 1 バイトあたりに実行される FLOPs）によって説明する。
 
 <!--en:765b16fe-->
-- **プレフィル（$n = 2048$ トークンの並列処理、計算律速）：**各重み行列 $\mathbf{W}$ は HBM から 1 回読み出されて $B n$ 個のトークンベクトルと乗算される（$2 B n N_{\textrm{params}}$ FLOPs の演算に対し重みの転送量は $b_w N_{\textrm{params}}$ バイト）。これにより演算密度は $\sim 2 B n / b_w \gg 80\textrm{ FLOPs/byte}$ となり、GPU のリッジポイントを大きく上回ってテンソルコアを飽和させる。
+- **プレフィル（$n = 2048$ トークンの並列処理、計算律速）：**各重み行列 $\mathbf{W}$ は HBM から 1 回読み出されて $B n$ 個のトークンベクトルと乗算される（$2 B n N_{\textrm{params}}$ FLOPs の演算に対し重みの転送量は $b_w N_{\textrm{params}}$ バイト）。これにより演算密度は $\sim 2 B n / b_w \gg 80\textrm{ FLOPs/byte}$ となり、GPU のリッジポイントを大きく上回って Tensor Core を飽和させる。
 
 <!--en:40694422-->
 - **単一ストリームのデコード（ステップあたり $B = 1, n = 1$ トークン、メモリ帯域幅律速）：**各ステップでは行列・ベクトル積としてわずか $2 N_{\textrm{params}}$ FLOPs しか実行しない一方で、HBM から**すべての**重み $b_w N_{\textrm{params}}$ バイトに加えてキャッシュ $M_{\textrm{KV}}(n, 1)$ バイトを読み出すため、演算密度は $\le 2 / b_w \approx 0.5\textrm{ FLOPs/byte}$（FP32 の場合。BF16 では $1.0\textrm{ FLOP/byte}$）となり、計算ルーフより $100\times$ 以上低い水準にとどまる。

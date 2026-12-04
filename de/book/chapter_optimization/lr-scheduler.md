@@ -20,7 +20,7 @@ Betrachten wir eine einzelne Koordinate im quadratischen Tal mit Krümmung $\lam
 das **kumulative Lernratenbudget**, also die Fläche unter der Lernratenkurve bis zum Schritt $t$. Ändert sich $\eta_t$ während der lokalen Relaxationszeit $1/(\eta_t\lambda)$ nur langsam, folgt die Varianz dem momentanen Wert $\eta_t\sigma^2 / (2\lambda)$ für die Kugel um das Minimum. Damit ergibt sich für den mittleren quadratischen Fehler die Zerlegung
 
 <!--en:43f5eb09-->
-Gleichung :eqref:`eq_scheduler-bias-noise` zeigt zwei Anforderungen an jeden Lernratenplan mit einer endlichen Zahl von $T$ Schritten:
+:eqref:`eq_scheduler-bias-noise` zeigt zwei Anforderungen an jeden Lernratenplan mit einer endlichen Zahl von $T$ Schritten:
 
 <!--en:486172f7-->
 1. **Ausreichendes kumulatives Budget $B_T$:** Das Gesamtbudget $B_T = \sum_{t=0}^{T-1}\eta_t$ muss so groß sein, dass die anfängliche Verzerrung $e^{-2\lambda_{\min} B_T} x_0^2$ auch in der flachsten Richtung verschwindet.
@@ -35,7 +35,7 @@ Drei klassische Familien parametrischer Lernratenpläne verwenden einen stufenwe
 Dabei bezeichnet $\gamma \in (0, 1)$ den Abfallfaktor, $\tau > 0$ die Zeitskala und $\alpha > 0$ den Exponenten. Wir simulieren $1{,}000$ unabhängige SGD-Läufe im Tal $f(\mathbf{x}) = 0.1 x_1^2 + 2 x_2^2$ über $T = 3{,}000$ Schritte. Daran sehen wir, wie das kumulative Budget $B_T$ und die Endlernrate $\eta_T$ die Konvergenz bestimmen und warum ein zu schneller exponentieller Abfall das Rauschen einfriert:
 
 <!--en:4f317f74-->
-Bei konstanter Lernrate ($\eta = 0.1$) verharrt der mittlere quadratische Fehler auf dem Wert für die stationäre Kugel um das Minimum ($0.25 + 0.016 \approx 0.27$). Beim polynomialen Abfall mit $\alpha = 1/2$ ($\eta_T \approx 0.036$) und $\alpha = 1$ ($\eta_T \approx 0.0033$) folgt der Fehler der Vorhersage aus :eqref:`eq_scheduler-bias-noise` bis auf $0.09\text{--}0.10$ bzw. $0.011\text{--}0.012$. Beim exponentiellen Abfall ($\gamma = 0.98$) beträgt die Endlernrate dagegen nur $10^{-27}$, dennoch verharrt der mittlere quadratische Fehler bei $0.12\text{--}0.13$. Nach Schritt $s$ verbleibt nur noch ein Budget von $R_s \approx \eta_s / (1-\gamma) = 50\eta_s$. Sobald $\eta_s \lesssim 0.1$ gilt ($R_s \lambda_1 \lesssim 1$), reicht es nicht mehr aus, um neu hinzukommendes Rauschen abzubauen. So bleibt eine Varianz von $(1-\gamma)\sigma^2 / (4\lambda_1^2) = 0.125$ bestehen (Aufgabe :exref:`ex_scheduler-frozen-noise`).
+Bei konstanter Lernrate ($\eta = 0.1$) verharrt der mittlere quadratische Fehler auf dem Wert für die stationäre Kugel um das Minimum ($0.25 + 0.016 \approx 0.27$). Beim polynomialen Abfall mit $\alpha = 1/2$ ($\eta_T \approx 0.036$) und $\alpha = 1$ ($\eta_T \approx 0.0033$) folgt der Fehler der Vorhersage aus :eqref:`eq_scheduler-bias-noise` bis auf $0.09\text{--}0.10$ beziehungsweise $0.011\text{--}0.012$. Beim exponentiellen Abfall ($\gamma = 0.98$) beträgt die Endlernrate dagegen nur $10^{-27}$, dennoch verharrt der mittlere quadratische Fehler bei $0.12\text{--}0.13$. Nach Schritt $s$ verbleibt nur noch ein Budget von $R_s \approx \eta_s / (1-\gamma) = 50\eta_s$. Sobald $\eta_s \lesssim 0.1$ gilt ($R_s \lambda_1 \lesssim 1$), reicht es nicht mehr aus, um neu hinzukommendes Rauschen abzubauen. So bleibt eine Varianz von $(1-\gamma)\sigma^2 / (4\lambda_1^2) = 0.125$ bestehen (Aufgabe :exref:`ex_scheduler-frozen-noise`).
 
 <!--en:e3170ea4-->
 ## Verlaufsformen des Lernratenabfalls bei einem Sprachmodell

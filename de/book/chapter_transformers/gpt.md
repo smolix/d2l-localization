@@ -35,7 +35,7 @@ Damit unsere Experimente mit neu initialisierten Modellen in sich geschlossen un
 Außerdem definieren wir den Hilfskonstruktor `gpt(...)`. Er erzeugt ein frisch initialisiertes `GPT`, mit dem das Training beginnen kann:
 
 <!--en:866ed5c7-->
-`gpt` verschiebt das Modell auf die GPU, kompiliert es mit `torch.compile` und nutzt für fp32-Matrixprodukte die tf32-Tensorkerne.
+`gpt` verschiebt das Modell auf die GPU, kompiliert es mit `torch.compile` und nutzt für fp32-Matrixprodukte die tf32-Tensor-Cores.
 
 <!--en:5817e1c3-->
 `gpt` zieht für jedes Modell mithilfe von `d2l.get_key()` neue zufällige Gewichte.

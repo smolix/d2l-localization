@@ -441,7 +441,8 @@ through the `DATA_HUB` URLs and for the language menu.
   tr, vi), then the old editions. Each build carries a static copy
   as fallback. Adding a language does not require rebuilding the others.
 - Order: current languages, a divider, then old editions ("English (old)" at
-  en-v2.d2l.ai, "中文 (第一版)" at zh-v1.d2l.ai, later others). In each group
+  en-v2.d2l.ai, "中文 (第一版)" at zh-v1.d2l.ai, "中文 (第二版)" at
+  zh-v2.d2l.ai, later others). In each group
   English comes first and the rest are sorted alphabetically by the language
   code every entry shows first ("ar · العربية", "de · Deutsch", …, "zh · 中文")
   **[ruled 2026-11-29; replaces the 2026-11-27 sort by name, which read as
@@ -563,6 +564,13 @@ its part page. `index.md`, top-level pages and files outside the part
 structure are always in scope. Membership is read from the parts of the tag's
 `_quarto.yml`, never from chapter numbers, so renumbering does not change it;
 a name that the tag does not have is an error. `l10n scope <lang>` prints it.
+A chapter directory with its own `index.md` that the tag's `_quarto.yml` does
+not list is a chapter the edition leaves out, not a page outside the part
+structure: out of scope, with no placeholder and nothing built
+(en-2026.12.02, whose release profile, d2l-neu `tools/book_profile.py`, puts
+the first-edition NLP chapters into the Language Models slot and keeps the
+`chapter_lm-*` sources on disk unlisted). `l10n scope` reports them as "left
+out of this edition".
 
 **Tools.** `emit`, `status`, `pseudo`, the update units of `bump` and
 `check --complete`/`--promote` consider only in-scope files, so a release is

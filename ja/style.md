@@ -292,6 +292,13 @@ at most → 高々 (in mathematics), 多くても; at least → 少なくとも;
   evidence of errors to avoid (ウェイト, グラデーション, 翻訳不変性, 足を濡らすために).
 - Spacing and emphasis behaviour: tested with the pandoc bundled in d2l-neu's
   `.venv-build` on 2026-11-26.
+- Full-book audit (2026-12-03): verified all 235 in-scope files (35,933 blocks)
+  against §§1–10 and `ja/decisions.md`, eliminating remaining em dashes,
+  semicolons, straight quotes around mentioned phrases, spacing slips, and
+  superseded terminology variants (*Tensor Core*, *二値エントロピー*, *2 標本検定*,
+  *ニュートン・シュルツ反復*, *ヘフディングの不等式*, *重み共有*, *モジュールツリー*,
+  *状態ツリー*, *シーケンシャルコンテナ*), adding `l10n.landing.*` strings to
+  `ja/strings.yml`, and recording SOV token reorders in `ja/notes/`.
 
 ## 9. Decisions (native-speaker review, 2026-11-27)
 
@@ -414,7 +421,7 @@ written without it (VC次元 → VC 次元, ODEソルバー → ODE ソルバ).
 | Latin name or acronym + Japanese noun | He 初期化, F1 スコア, Q 学習, KV キャッシュ, ビジョン Transformer, マルチ GPU, 確率フロー ODE, I/O 律速 |
 | Single Latin letter or math + noun | $n$ グラム, f ダイバージェンス, $f$ ダイバージェンス, $\mathbf{v}$ 予測, Top-$k$ ルーティング, $\lambda$ 収益 |
 | Parameterised property | $L$ 滑らか, $\mu$ 強凸, $(L_0, L_1)$ 滑らか, $\kappa$ リプシッツ性, $\alpha$ 安定分布 |
-| Digit + noun or counter | 2 サンプル検定, 1 リプシッツ, 3 アトム分布, 2 元対称通信路, 1 段階法, 1 つ抜き交差検証 |
+| Digit + noun or counter | 2 標本検定, 1 リプシッツ, 3 アトム分布, 2 元対称通信路, 1 段階法, 1 つ抜き交差検証 |
 | Inline code inside a term: code in backticks, Japanese modifier before it | デバイス対応の `Trainer` |
 
 ### 10.6 Numbers and orders
@@ -465,3 +472,16 @@ written without it (VC次元 → VC 次元, ODEソルバー → ODE ソルバ).
   as the lexicon records it).
 - Emphasised code-argument words keep the emphasis and are translated inside
   it: `*left*` → *左* (§2.1: no added 「」).
+
+## 11. Academic verification and university terminology rulings (2026-12-02)
+
+Checked on 2026-12-02 against Japanese university curricula, lecture notes, and open mathematical/DL tutorials (`glossary/sources/ja-academic-2026-12-02.jsonl`, `glossary/review/ja-master-glossary.md`):
+
+- **Deep learning & large language model curricula:** [東京大学 松尾・岩澤研究室 Deep Learning 基礎講座](https://weblab.t.u-tokyo.ac.jp/lecture/course-list/deep-learning/), [東京大学 松尾・岩澤研究室 大規模言語モデル講座](https://weblab.t.u-tokyo.ac.jp/lecture/course-list/large-language-model/) (`深層学習`, `機械学習`, `自己アテンション`, `大規模言語モデル`, `事前学習`, `事後学習`), and [Preferred Networks ディープラーニング入門：ニューラルネットワークの基礎](https://tutorials.chainer.org/ja/13_Basics_of_Neural_Networks.html) (`全結合層`, `パラメータ`, `オプティマイザ`, `誤差逆伝播法`, `フレームワーク`).
+- **Linear algebra, optimization & probability/statistics:** [京都大学 線形代数学講義資料（関戸）](https://ds.k.kyoto-u.ac.jp/wp-content/uploads/2021/10/slide-03a.pdf) (`帯行列`, `正定値行列`, `固有値`, `固有ベクトル`, `正規直交基底`), [京都大学 RIMS 機械学習における最適化理論（鈴木大慈）](https://www.kurims.kyoto-u.ac.jp/coss/coss2020/suzuki-lecture1.pdf) (`凸関数`, `凸最適化`, `確率的勾配降下法`, `汎化誤差`, `経験リスク最小化`, `ヘッセ行列`, `鞍点`), [PFN 線形代数の基礎](https://tutorials.chainer.org/ja/05_Basics_of_Linear_Algebra.html), [PFN 確率・統計の基礎](https://tutorials.chainer.org/ja/06_Basics_of_Probability_Statistics.html) (`標準正規分布`, `共分散行列`, `最尤推定`), and [東京大学 Python プログラミング入門（NumPy）](https://utokyo-ipp.github.io/5/5-3.html) (`配列`, `組み込み`, `コード`, `ノートブック`).
+
+Book-wide audit and glossary alignment rulings (2026-12-02):
+
+1. **Zero unresolved concepts (`1,216 / 1,216`):** resolved all 25 previously `unresolved` concepts (`入力`, `出力`, `パラメータ`, `ウィンドウ`, `パッチ`, `エッジ`, `スタック`, `フレームワーク`, `コード`, `全結合層`, `垂直`, `ノートブック`, `画像`, `局所性`, `要素`, `エッジマップ`, `平坦化する`, `帯行列`, `組み込み`, `深層学習`, `機械学習`, `配列`, `オプティマイザ`, `事後学習`, `標準正規分布`).
+2. **Mechanical normalization of §2.2/§10.5 spacing & §3.3 long vowels (24 concepts):** inserted half-width spaces between Latin/digits and Japanese in all 22 mixed-script glossary `preferred` terms (`Q 学習`, `VC 次元`, `Xavier 初期化`, `He 初期化`, `KV キャッシュ`, `Transformer ブロック`, `ビジョン Transformer`, `拡散 Transformer`, `ニューラル ODE`, `確率フロー ODE`, `ODE ソルバ`, `逆時間 SDE`, `深層 Q ネットワーク`, `p 値`, `n グラム`, `F1 スコア`, `f ダイバージェンス`, `QK 回路`, `OV 回路`, `Top-k ルーティング`, `Transformer エンコーダ`, `Transformer デコーダ`) and dropped final `ー` in `ODE ソルバ` and `数値ソルバ` (and in 3 occurrences of `ラッパ` in `ja/book/`).
+3. **Sense & point-vs-value reconciliation (§10.8):** aligned `極小点` / `大域的最小点` (with `極小値` / `大域的最小値` as function-value alternatives), `系列対系列`, `重み共有`, and `サンプリング誤差`, and recorded dual-sense alternatives (`精度` alongside `正解率`, `特徴写像` alongside `特徴マップ`, `通信路` alongside `チャネル`).

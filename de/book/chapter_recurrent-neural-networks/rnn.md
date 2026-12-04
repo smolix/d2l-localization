@@ -211,13 +211,13 @@ Wir trainieren dieses breitere, regularisierte Modell über 10 Epochen mit derse
 Aus dem abschließenden Validierungsverlust berechnen wir sowohl die Validierungsperplexität `ppl_scratch` als auch die entsprechende Kompressionsrate in Bit pro Byte.
 
 <!--en:dc7aad2b-->
-Die Validierungsperplexität sinkt von 85–100 auf rund 60. Damit sinkt die Anzahl der Bit pro Byte von 2.3–2.4 auf etwa 2.1.
+Die Validierungsperplexität sinkt von 85 bis 100 auf rund 60. Damit sinkt die Anzahl der Bit pro Byte von 2.3 bis 2.4 auf etwa 2.1.
 
 <!--en:62e01890-->
-### Vergleich mit Kneser–Ney und effektive Kontextlänge
+### Vergleich mit Kneser-Ney und effektive Kontextlänge
 
 <!--en:a77bfe1a-->
-Wie schneiden 2.1 Bit pro Byte im Vergleich zur interpolierten Kneser–Ney-Glättung ab (:numref:`subsec_kneser-ney`)? Die $1.9$ Bit pro Byte, die das Kneser–Ney-Trigramm in :numref:`sec_language-model` erreicht hat, sind kein geeigneter Maßstab. Dort bestand der Text nur aus Kleinbuchstaben und Leerzeichen. In diesem Abschnitt modellieren wir dagegen den Originaltext der Novelle mit Großbuchstaben, Satzzeichen und Zeilenumbrüchen. Deshalb passen wir Kneser–Ney-$n$-Gramme ($n = 2, 3, 4$) an genau dieselben 50 000 BPE-Trainingstoken an und werten sie auf `val[32:]` aus. Dabei bewerten wir jedes Token als letztes Ziel seines Validierungsfensters von 32 Token.
+Wie schneiden 2.1 Bit pro Byte im Vergleich zur interpolierten Kneser-Ney-Glättung ab (:numref:`subsec_kneser-ney`)? Die $1.9$ Bit pro Byte, die das Kneser-Ney-Trigramm in :numref:`sec_language-model` erreicht hat, sind kein geeigneter Maßstab. Dort bestand der Text nur aus Kleinbuchstaben und Leerzeichen. In diesem Abschnitt modellieren wir dagegen den Originaltext der Novelle mit Großbuchstaben, Satzzeichen und Zeilenumbrüchen. Deshalb passen wir Kneser-Ney-$n$-Gramme ($n = 2, 3, 4$) an genau dieselben 50 000 BPE-Trainingstoken an und werten sie auf `val[32:]` aus. Dabei bewerten wir jedes Token als letztes Ziel seines Validierungsfensters von 32 Token.
 
 <!--en:dff26740-->
 Um unser trainiertes RNN auf genau denselben zurückgehaltenen Token `val[32:]` auszuwerten, wählen wir den Slice `[start:stop]` der Validierungsfenster. Ihre letzten Zieltoken decken zusammen `val[32:]` ab.
@@ -232,13 +232,13 @@ Das RNN und das Trigramm erreichen nahezu denselben Mittelwert. Treffen sie auch
 Im Mittel liegen die Modelle gleichauf, doch bei einzelnen Token unterscheiden sie sich. Bei etwa der Hälfte der Token weist das RNN dem beobachteten Token die höhere Wahrscheinlichkeit zu, bei der anderen Hälfte das Trigramm. Die Mischung liegt etwa 0.06 Bit pro Byte unter dem Trigramm und schneidet damit besser ab als jedes der beiden Modelle für sich.
 
 <!--en:7b751c7f-->
-Eine Mischung kann nur dort gewinnen, wo die Einzelmodelle voneinander abweichen. Die beiden Modelle haben also teilweise Unterschiedliches über den Text gelernt. Umso erstaunlicher ist der Gleichstand. Warum kommt ein rekurrentes Netz mit 32 Token Vorgeschichte auf fast dieselben $\approx 2.1$ Bit pro Byte wie ein Kneser–Ney-Trigramm, das nur zwei Token zurückblickt? Um zu sehen, wie viel Kontext das trainierte RNN tatsächlich nutzt, tragen wir für jede Fensterposition $1, \ldots, 32$ seinen Mittelwert in Bit pro Byte auf den Validierungsdaten auf. Als Vergleich dient das Kneser–Ney-Trigramm.
+Eine Mischung kann nur dort gewinnen, wo die Einzelmodelle voneinander abweichen. Die beiden Modelle haben also teilweise Unterschiedliches über den Text gelernt. Umso erstaunlicher ist der Gleichstand. Warum kommt ein rekurrentes Netz mit 32 Token Vorgeschichte auf fast dieselben $\approx 2.1$ Bit pro Byte wie ein Kneser-Ney-Trigramm, das nur zwei Token zurückblickt? Um zu sehen, wie viel Kontext das trainierte RNN tatsächlich nutzt, tragen wir für jede Fensterposition $1, \ldots, 32$ seinen Mittelwert in Bit pro Byte auf den Validierungsdaten auf. Als Vergleich dient das Kneser-Ney-Trigramm.
 
 <!--en:4c72dc90-->
 Der Kurvenverlauf erklärt den Gleichstand. Fast der gesamte Gewinn stellt sich mit dem zweiten Kontexttoken ein. Es senkt den Verlust um etwa 0.15, von rund 2.3 auf etwa 2.14 Bit pro Byte. Das dritte Token bringt noch ein bis zwei Hundertstel. Von Position 4 bis 32 verläuft die Kurve flach. Obwohl der versteckte Zustand im Vorwärtsdurchlauf von allen 32 Token abhängen *kann*, nutzt das trainierte Modell nur die letzten zwei oder drei.
 
 <!--en:d949a1e6-->
-Warum so wenige? Eine Erklärung liegt in der Optimierung. Der Gradient, durch den die Zelle lernen könnte, ein weit zurückliegendes Token zu nutzen, schrumpft auf dem Rückweg mit jedem Schritt. Das messen wir in :numref:`sec_bptt`. Die andere Erklärung liegt in den Daten. Möglicherweise lässt sich bei 50 000 Trainingstoken aus Token, die mehr als zwei oder drei Positionen zurückliegen, nur wenig über das nächste Token lernen. Die oben ausgegebenen Ergebnisse der Kneser–Ney-Modelle sprechen für die zweite Erklärung. Diese Modelle beruhen auf Häufigkeiten, kommen also ohne Gradienten aus, die verschwinden könnten. Dennoch zeigt sich die Sättigung an derselben Stelle. Das Trigramm gewinnt gegenüber dem Bigramm 0.15 Bit pro Byte, das 4-Gramm gegenüber dem Trigramm nur 0.01. Unser Experiment kann die beiden Erklärungen nicht auseinanderhalten. Dazu müssten wir ein Modell auf denselben Token trainieren, dessen Gradienten auch über große zeitliche Abstände erhalten bleiben. Solche Modelle entwickeln wir in :numref:`chap_modern_rnn`.
+Warum so wenige? Eine Erklärung liegt in der Optimierung. Der Gradient, durch den die Zelle lernen könnte, ein weit zurückliegendes Token zu nutzen, schrumpft auf dem Rückweg mit jedem Schritt. Das messen wir in :numref:`sec_bptt`. Die andere Erklärung liegt in den Daten. Möglicherweise lässt sich bei 50 000 Trainingstoken aus Token, die mehr als zwei oder drei Positionen zurückliegen, nur wenig über das nächste Token lernen. Die oben ausgegebenen Ergebnisse der Kneser-Ney-Modelle sprechen für die zweite Erklärung. Diese Modelle beruhen auf Häufigkeiten, kommen also ohne Gradienten aus, die verschwinden könnten. Dennoch zeigt sich die Sättigung an derselben Stelle. Das Trigramm gewinnt gegenüber dem Bigramm 0.15 Bit pro Byte, das 4-Gramm gegenüber dem Trigramm nur 0.01. Unser Experiment kann die beiden Erklärungen nicht auseinanderhalten. Dazu müssten wir ein Modell auf denselben Token trainieren, dessen Gradienten auch über große zeitliche Abstände erhalten bleiben. Solche Modelle entwickeln wir in :numref:`chap_modern_rnn`.
 
 <!--en:6aa8a5c8-->
 ## Textgenerierung
@@ -286,7 +286,7 @@ Zum Schluss geben wir die Validierungsperplexität `ppl_concise` der kompakten I
 ## Zusammenfassung
 
 <!--en:3a785703-->
-Ein rekurrentes neuronales Netz aktualisiert einen versteckten Zustand fester Größe anhand der aktuellen Eingabe und des vorherigen Zustands. Dazu verwendet es in allen Zeitschritten dieselben Gewichte. Speicherbedarf und Rechenaufwand pro Schritt bleiben konstant, doch bei der Verdichtung der Vorgeschichte zum Zustandsvektor gehen Informationen verloren. Ein RNN-Sprachmodell kombiniert eine Einbettungstabelle, eine rekurrente Zelle mit $\tanh$-Aktivierung und eine Ausgabeprojektion in Vokabulargröße. Auf Einbettungstabelle und Ausgabeprojektion entfallen 89% der Parameter unseres Basismodells. Beim Training mit Teacher-Forcing minimieren wir die Kreuzentropie pro Token. Globales Gradienten-Clipping (:eqref:`eq_grad_clipping`) verhindert, dass explodierende Gradienten das Training bei hohen Lernraten destabilisieren. Auf *The Time Machine* erreicht das mit SGD trainierte RNN dank einer breiteren Einbettung mit Dropout $\approx 2.1$ Bit pro Byte. Damit liegt es gleichauf mit einem interpolierten Kneser–Ney-Trigramm. Das trainierte einfache RNN nutzt effektiv nur die letzten zwei oder drei Kontexttoken. In :numref:`sec_bptt` messen wir, wie weit seine Gradienten reichen.
+Ein rekurrentes neuronales Netz aktualisiert einen versteckten Zustand fester Größe anhand der aktuellen Eingabe und des vorherigen Zustands. Dazu verwendet es in allen Zeitschritten dieselben Gewichte. Speicherbedarf und Rechenaufwand pro Schritt bleiben konstant, doch bei der Verdichtung der Vorgeschichte zum Zustandsvektor gehen Informationen verloren. Ein RNN-Sprachmodell kombiniert eine Einbettungstabelle, eine rekurrente Zelle mit $\tanh$-Aktivierung und eine Ausgabeprojektion in Vokabulargröße. Auf Einbettungstabelle und Ausgabeprojektion entfallen 89% der Parameter unseres Basismodells. Beim Training mit Teacher-Forcing minimieren wir die Kreuzentropie pro Token. Globales Gradienten-Clipping (:eqref:`eq_grad_clipping`) verhindert, dass explodierende Gradienten das Training bei hohen Lernraten destabilisieren. Auf *The Time Machine* erreicht das mit SGD trainierte RNN dank einer breiteren Einbettung mit Dropout $\approx 2.1$ Bit pro Byte. Damit liegt es gleichauf mit einem interpolierten Kneser-Ney-Trigramm. Das trainierte einfache RNN nutzt effektiv nur die letzten zwei oder drei Kontexttoken. In :numref:`sec_bptt` messen wir, wie weit seine Gradienten reichen.
 
 <!--en:2294243a-->
 ## Übungen
@@ -330,7 +330,7 @@ Ein rekurrentes neuronales Netz aktualisiert einen versteckten Zustand fester Gr
 
 <!--en:afee1e6d-->
 1. [code] **Adam.** Trainieren Sie das Modell mit der breiteren Einbettung mit dem Adam-Optimierer aus :numref:`sec_adam` anstelle von SGD. Leiten Sie dazu eine Unterklasse von `RNNLMScratch` ab. Überschreiben Sie `configure_optimizers` so, dass die Methode Adam mit der Lernrate 0.003 zurückgibt, und belassen Sie den Clipping-Schwellenwert bei 1.
-    1. Bewerten Sie mit `emb_dropout=0.2` die Token `val[32:]` wie im obigen Vergleich. Vergleichen Sie die Bitzahl pro Byte mit den Werten des SGD-Modells, des Trigramms und des 4-Gramms nach Kneser–Ney sowie der Mischung aus RNN und Trigramm bei $\lambda = 0.5$.
+    1. Bewerten Sie mit `emb_dropout=0.2` die Token `val[32:]` wie im obigen Vergleich. Vergleichen Sie die Bitzahl pro Byte mit den Werten des SGD-Modells, des Trigramms und des 4-Gramms nach Kneser-Ney sowie der Mischung aus RNN und Trigramm bei $\lambda = 0.5$.
     1. Zeichnen Sie nach jeder Epoche den Validierungsverlust auf, einmal mit `emb_dropout=0.1` und einmal mit 0.2. In welcher Epoche ist er am niedrigsten und was passiert danach?
     1. Messen Sie erneut, wie weit sich die Zeilen der Einbettungstabelle beim Training verschieben. Warum verschiebt Adam sie weiter als SGD?
 
@@ -359,7 +359,7 @@ Ein rekurrentes neuronales Netz aktualisiert einen versteckten Zustand fester Gr
 [Diskussion](https://d2l.discourse.group/t/18014)
 
 <!--en:6096a66f-->
-Rekurrente neuronale Netze<br>**Rekursion des versteckten Zustands · Gewichtsteilung · konstanter Speicherbedarf · Teacher-Forcing · Gradienten-Clipping · Vergleich mit Kneser–Ney · Framework-APIs**
+Rekurrente neuronale Netze<br>**Rekursion des versteckten Zustands · Gewichtsteilung · konstanter Speicherbedarf · Teacher-Forcing · Gradienten-Clipping · Vergleich mit Kneser-Ney · Framework-APIs**
 
 <!--en:c90cea75-->
 ::: {.slide title="Warum neuronale Modelle mit festem Fenster nur begrenzt zurückblicken"}
@@ -380,7 +380,7 @@ Rekurrente neuronale Netze<br>**Rekursion des versteckten Zustands · Gewichtste
 [Formulierung der rekurrenten Schicht]{.kicker}
 
 <!--en:6cfe2fa3-->
-- **Minibatch-Konventionen:** Batchgröße $b$, Einbettungsbreite $d$, Größe des versteckten Zustands $h$, Vokabulargröße $q = |\mathcal{V}|$ und Nichtlinearität $\phi = \tanh$.
+- **Minibatchkonventionen:** Batchgröße $b$, Einbettungsbreite $d$, Größe des versteckten Zustands $h$, Vokabulargröße $q = |\mathcal{V}|$ und Nichtlinearität $\phi = \tanh$.
 
 <!--en:53298d65-->
 - **Fünf geteilte Parametertensoren:** $(\mathbf{W}_{\textrm{xh}}, \mathbf{W}_{\textrm{hh}}, \mathbf{b}_{\textrm{h}}, \mathbf{W}_{\textrm{hq}}, \mathbf{b}_{\textrm{q}})$ kommen in jedem Zeitschritt zum Einsatz, ausgehend von $\mathbf{H}_0 = \mathbf{0}$.
@@ -578,13 +578,13 @@ Das Training von `RNNLMScratch` mit $d = 512$, $h = 128$, `emb_dropout = 0.1` un
 [Neuronale und klassische häufigkeitsbasierte Modelle]{.kicker}
 
 <!--en:7cd6c4d9-->
-Wie schneidet das trainierte RNN ($\approx 2.1$ bpb) gegen interpolierte Kneser–Ney-$n$-Gramme ($n = 2, 3, 4$) ab, die auf genau denselben 50 000 BPE-Token trainiert und auf `val[32:]` ausgewertet wurden?
+Wie schneidet das trainierte RNN ($\approx 2.1$ bpb) gegen interpolierte Kneser-Ney-$n$-Gramme ($n = 2, 3, 4$) ab, die auf genau denselben 50 000 BPE-Token trainiert und auf `val[32:]` ausgewertet wurden?
 
 <!--en:9bbd125c-->
-- **Nahezu Gleichstand bei $\approx 2.1$ bpb:** Das RNN mit einem Fenster von 32 Token liegt fast gleichauf mit dem Kneser–Ney-Trigramm ($2.09$ bpb) und dem 4-Gramm ($2.08$ bpb), die nur 2 bzw. 3 Token zurückblicken.
+- **Nahezu Gleichstand bei $\approx 2.1$ bpb:** Das RNN mit einem Fenster von 32 Token liegt fast gleichauf mit dem Kneser-Ney-Trigramm ($2.09$ bpb) und dem 4-Gramm ($2.08$ bpb), die nur 2 bzw. 3 Token zurückblicken.
 
 <!--en:869ade2a-->
-- **Komplementäre Fehler (Mikolov et al., 2011):** Trotz fast identischer mittlerer Bitzahl pro Byte schneiden das RNN (kontinuierliche semantische Darstellungen) und Kneser–Ney (exakte Wortfolgen) bei jeweils $\approx 50\%$ der Validierungstoken besser ab als das andere Modell. Eine $50/50$-Mischung $0.5\,P_{\textrm{RNN}} + 0.5\,P_{\textrm{KN}}$ gewinnt gegenüber dem Trigramm allein $\approx 0.06$ bpb.
+- **Komplementäre Fehler (Mikolov et al., 2011):** Trotz fast identischer mittlerer Bitzahl pro Byte schneiden das RNN (kontinuierliche semantische Darstellungen) und Kneser-Ney (exakte Wortfolgen) bei jeweils $\approx 50\%$ der Validierungstoken besser ab als das andere Modell. Eine $50/50$-Mischung $0.5\,P_{\textrm{RNN}} + 0.5\,P_{\textrm{KN}}$ gewinnt gegenüber dem Trigramm allein $\approx 0.06$ bpb.
 
 <!--en:3429193f-->
 ::: {.slide title="Die effektive Kontextlänge des RNN"}
@@ -599,7 +599,7 @@ Warum übertrifft ein rekurrentes Netz mit 32 Token Vorgeschichte kein 3-Gramm? 
 - **Starker Rückgang bei $k = 1 \to 2$, dann flacher Verlauf:** Der Validierungsverlust sinkt von $\approx 2.3$ bpb bei 1 Kontexttoken auf $\approx 2.14$ bpb bei 2 Token. Bei 3 Token fällt er um weitere $0.01$–$0.02$ und **bleibt von Position 4 bis Position 32 bei $\approx 2.12$ bpb**.
 
 <!--en:f6962e48-->
-- **Zwei mögliche Ursachen, die der Versuch nicht trennt:** *Optimierung*: Gradienten schwinden auf dem Rückweg mit jedem Schritt (§{sec_bptt}). *Daten*: Auch die gradientenfreie Kneser–Ney-Schätzung erreicht an derselben Stelle die Sättigung ($2.24 \to 2.09 \to 2.08$ bpb für $n = 2, 3, 4$). Vielleicht enthalten 50 000 Token nur wenig Information über längere Abstände.
+- **Zwei mögliche Ursachen, die der Versuch nicht trennt:** *Optimierung*: Gradienten schwinden auf dem Rückweg mit jedem Schritt (§{sec_bptt}). *Daten*: Auch die gradientenfreie Kneser-Ney-Schätzung erreicht an derselben Stelle die Sättigung ($2.24 \to 2.09 \to 2.08$ bpb für $n = 2, 3, 4$). Vielleicht enthalten 50 000 Token nur wenig Information über längere Abstände.
 
 <!--en:16b90f70-->
 ::: {.slide title="Autoregressive Textgenerierung und Wiederholungen beim gierigen Dekodieren"}
@@ -704,4 +704,4 @@ Wie hängen Parameteranzahl, gebündelte Projektionen und die Kombination mehrer
 | **Globales Gradienten-Clipping** | $\mathbf{g} \leftarrow \min(1, \theta / \|\mathbf{g}\|)\mathbf{g}$ | Globale Norm $\|\mathbf{g}\|$ über alle $\Theta$ | Verhindert bei $\eta = 4$, dass Spitzen der Jacobi-Matrix die Gewichte durch zu große Schritte unbrauchbar machen |
 
 <!--en:89b1cd36-->
-| **Effektive Kontextlänge** | Verlust an Fensterposition $k \in \{1, \ldots, 32\}$ | Konstant bei $\approx 2.12$ bpb für $k \ge 4$ | Das einfache $\tanh$-RNN liegt gleichauf mit dem Kneser–Ney-3-Gramm. Es nutzt nur die letzten 2–3 Token (schwindende Gradienten, begrenzte Datenmenge oder beides) |
+| **Effektive Kontextlänge** | Verlust an Fensterposition $k \in \{1, \ldots, 32\}$ | Konstant bei $\approx 2.12$ bpb für $k \ge 4$ | Das einfache $\tanh$-RNN liegt gleichauf mit dem Kneser-Ney-3-Gramm. Es nutzt nur die letzten 2–3 Token (schwindende Gradienten, begrenzte Datenmenge oder beides) |

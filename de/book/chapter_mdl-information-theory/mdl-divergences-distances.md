@@ -222,7 +222,7 @@ Maximum-Likelihood ist das Trainingskriterium für die meisten Modelle in diesem
 <!--en:32b740e5-->
 In der Praxis entscheidet oft die Berechenbarkeit über die Richtung. Die Vorwärts-KL benötigt Stichproben aus $P$ und die Dichte des Modells. Sie zu minimieren entspricht dem Maximum-Likelihood-Prinzip. Wie :numref:`subsec_mdl-nll-crossentropy` zeigt, ist die mittlere negative Log-Likelihood gleich der Kreuzentropie der empirischen Verteilung bezüglich des Modells. Diese unterscheidet sich von der Vorwärts-KL nur um eine von $\boldsymbol{\theta}$ unabhängige Konstante. Die Rückwärts-KL benötigt Samples des Modells und die Dichte der Zielverteilung. Sie funktioniert auch dann, wenn wir die Zieldichte nur bis auf eine Normierungskonstante kennen. Das ist bei der Variationsinferenz (:numref:`sec_mdl-latent-em-elbo`) der Fall. Ihre Zielverteilung $P$ ist eine A-posteriori-Verteilung, deren Normierungskonstante sich nicht praktikabel berechnen lässt. Daher minimiert sie $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}}\|P)$ über berechenbare Näherungen $Q_{\boldsymbol{\theta}}$.
 
-<!--en:ef060cc4-->
+<!--en:386d2ddd was=ef060cc4 from=en-2026.11.27-->
 Kennen wir auf beiden Seiten Stichproben und Dichten, können wir die Richtung bei der Modellierung frei wählen. Bei der Destillation eines Schülernetzes aus einem Lehrernetz (:numref:`sec_lm_distillation`) hängt das Ergebnis von der Reihenfolge ab. Steht der Lehrer zuerst, deckt der Schüler alle möglichen Antworten des Lehrers ab. Steht der Schüler zuerst, konzentriert er sich auf die wahrscheinlichsten Ausgaben des Lehrers. Ähnlich setzt der KL-Strafterm in :numref:`sec_regularized` die erlernte Strategie an die erste Stelle. Das hält sie von Aktionen ab, die die Referenzstrategie nie wählt.
 
 <!--en:96ffbb83-->
@@ -633,7 +633,7 @@ Wir passen $Q_{\boldsymbol{\theta}} = \mathcal{N}(\mu, \sigma^2)$ an die asymmet
 [Numerische Optimierung im Beispiel]{.kicker}
 
 <!--en:cddb9623-->
-Die Rückwärts-KL unterschätzt die Standardabweichung der Zielverteilung um den Faktor $>3\times$ ($\sigma = 0.603$ gegenüber $1.929$). Sie konvergiert zu dem Modus, der näher am Startpunkt liegt:
+Die Rückwärts-KL unterschätzt die Standardabweichung der Zielverteilung um den Faktor $>3\times$ ($\sigma = 0.603$ gegenüber $1.929$). Sie konvergiert gegen den Modus, der näher am Startpunkt liegt:
 
 <!--en:f562d955-->
 ::: {.slide title="Totalvariationsabstand und optimale Tests mit einer Beobachtung"}
@@ -791,7 +791,7 @@ Führen Sie die folgenden drei Rechnungen aus:
 3. **Interpretation eines Kritikerwerts:** Ein mit der $\chi^2$-Konjugierten $f^*(t) = t + t^2/4$ trainierter Kritiker liefert $\mathbb{E}_P[T] - \mathbb{E}_Q[f^*(T)] = 0.70$ auf einem neuen, zurückgehaltenen Testdatensatz. Was folgt daraus für den wahren Wert von $\chi^2(P \| Q)$?
 
 <!--en:557b98b6-->
-**Antworten:**
+**Lösungen:**
 
 <!--en:74040711-->
 1. **TV und $\chi^2$:** $\textrm{TV} = \tfrac12(0.4 + 0.2 + 0.2) = 0.40$ (erreicht für $A^\star = \{1\}$). Es gilt $\chi^2 = \frac{0.4^2}{0.2} + \frac{0.2^2}{0.5} + \frac{0.2^2}{0.3} = 0.80 + 0.08 + 0.133 = 1.0133$. Ergebnis $1$ trägt $0.80$ bei, weil bei $\chi^2$ durch $q_1 = 0.2$ dividiert wird.

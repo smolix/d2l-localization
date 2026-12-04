@@ -35,7 +35,7 @@
 ### 実サンプルと生成サンプルの識別
 
 <!--en:3fda64e0-->
-*2 サンプル検定*（two-sample test）は 2 組のサンプルが同じ分布から得られたものかを調べる手法であり、それを実装する自然な方法は、両者を分離する二値分類器を訓練することである。GAN はこの分類器を用いて生成器に勾配を与える。$y \sim \textrm{Bernoulli}(\tfrac12)$ を均衡のとれた出所ラベルとし、$y = 1$ ならばデータ分布から $x \sim p$ を抽出し、$y = 0$ ならば生成器分布から $x \sim q$ を抽出する。このとき $x$ の周辺分布（marginal distribution）は均衡混合分布 $m = (p + q)/2$ となる。
+*2 標本検定*（two-sample test）は 2 組のサンプルが同じ分布から得られたものかを調べる手法であり、それを実装する自然な方法は、両者を分離する二値分類器を訓練することである。GAN はこの分類器を用いて生成器に勾配を与える。$y \sim \textrm{Bernoulli}(\tfrac12)$ を均衡のとれた出所ラベルとし、$y = 1$ ならばデータ分布から $x \sim p$ を抽出し、$y = 0$ ならば生成器分布から $x \sim q$ を抽出する。このとき $x$ の周辺分布（marginal distribution）は均衡混合分布 $m = (p + q)/2$ となる。
 
 <!--en:42b4cb5e-->
 *クリティック*（または*識別器*）は*真実性ロジット*（realness logit）を出力する関数 $D: \mathcal{X} \to \mathbb{R}$ であり、$\sigma(D(x)) = 1/(1 + e^{-D(x)})$ が事後確率（posterior probability）$P(y = 1 \mid x)$ の推定値となる。:citet:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` に倣い、コード中では識別器ネットワークに `net_D` と `update_D` を用いるが、本文中では本章後半の非確率的なスコアリングネットワークも包含するため*クリティック*という用語も併用する（なお、GAN のクリティックは、:numref:`sec_actorcritic` で扱うアクター・クリティック強化学習における価値関数（value function）のクリティックとは別物である）。

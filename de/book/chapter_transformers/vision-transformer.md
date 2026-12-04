@@ -26,7 +26,7 @@ Für einen Minibatch aus vier einkanaligen Bildern der Größe $96 \times 96$ mi
 ### Der Encoder-Block (`ViTBlock`)
 
 <!--en:a7eda102-->
-Nach dem Vorbild von :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021` leiten wir `ViTBlock` von unserem konfigurierbaren `d2l.TransformerBlock` (:numref:`sec_transformer-block`) ab. Wir verwenden eine vorgeschaltete `LayerNorm` und ein mehrschichtiges Perzeptron (MLP) mit zwei Schichten und `GELU`-Aktivierung. Die Breite der verborgenen Schicht legen wir mit `mlp_num_hiddens` fest. Die Attention-Projektionen haben standardmäßig keinen Bias (`use_bias=False`). Die beiden linearen Schichten des MLP und die `LayerNorm` behalten ihren Bias:
+Nach dem Vorbild von :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021` leiten wir `ViTBlock` von unserem konfigurierbaren `d2l.TransformerBlock` (:numref:`sec_transformer-block`) ab. Wir verwenden eine vorgeschaltete `LayerNorm` und ein mehrschichtiges Perzeptron (MLP) mit zwei Schichten und `GELU`-Aktivierung. Die Breite der versteckten Schicht legen wir mit `mlp_num_hiddens` fest. Die Attention-Projektionen haben standardmäßig keinen Bias (`use_bias=False`). Die beiden linearen Schichten des MLP und die `LayerNorm` behalten ihren Bias:
 
 <!--en:147edaf3-->
 ### Das `<cls>`-Token, die Positionseinbettungen und `ViT`
