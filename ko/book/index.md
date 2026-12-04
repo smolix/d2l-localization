@@ -28,8 +28,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">기초편</a></h3>
 
-<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
-      <p class="range">1&ndash;8장 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
+<!--en:4c0e08d4-->
+      <p class="range">@@chapters:chapter_basics@@장 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:be1684eb-->
       <p>딥러닝을 처음 접한다면 여기서 시작하십시오. 텐서와 자동 미분에서 출발해 선형 모델, 다층 퍼셉트론, 합성곱 신경망, 시퀀스 모델을 밑바닥부터 차례대로 구현합니다.</p>
@@ -43,8 +43,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">심화편</a></h3>
 
-<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
-      <p class="range">9&ndash;17장 &middot; PyTorch, JAX</p>
+<!--en:635175f5-->
+      <p class="range">@@chapters:chapter_advanced@@장 &middot; PyTorch, JAX</p>
 
 <!--en:4c83f596-->
       <p>신경망 훈련에 익숙해졌다면 이 부로 이어 가십시오. 최신 최적화 기법(Muon까지), 어텐션과 트랜스포머, 상태 공간 모델(Mamba부터 하이브리드 아키텍처까지), GPU 성능과 분산 훈련, 강화 학습, GAN, 확산 모델을 폭넓게 다룹니다.</p>
@@ -58,8 +58,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">언어 모델</a> <span class="status">집필 중</span></h3>
 
-<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
-      <p class="range">18&ndash;31장 &middot; PyTorch</p>
+<!--en:f9dc4d16-->
+      <p class="range">@@chapters:chapter_language-models@@장 &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
       <p>데이터 정제와 사전 학습부터 사후 학습, 시스템 최적화, 서빙에 이르기까지 최신 대규모 언어 모델을 구축하는 전 과정을 따라갑니다.</p>
@@ -73,8 +73,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">딥러닝을 위한 수학</a></h3>
 
-<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
-      <p class="range">33&ndash;38장 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
+<!--en:63502401-->
+      <p class="range">@@chapters:chapter_mathematics-for-deep-learning@@장 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:8bfbb669-->
       <p>빠른 참고서로 활용하거나 여섯 장 전체를 차근차근 학습해 보십시오. 선형대수, 미적분, 최적화, 확률과 통계적 학습, 정보 이론, 동역학을 다룹니다.</p>
@@ -85,8 +85,11 @@ pagetitle: "Dive into Deep Learning"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">온라인으로 읽기</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">PDF 다운로드</a></p>
 
-<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
-  <p class="d2l-also">나머지 두 부는 현재 개편 중입니다. <a href="chapter_image-models/index.html">이미지 모델</a>(32장, 초판의 컴퓨터 비전 장을 수록)은 전면 재집필 및 확장이 예정되어 있으며, <a href="chapter_attic/index.html">보관소</a>(40&ndash;44장: 가우스 과정, 하이퍼파라미터 최적화, 추천 시스템)는 제2판에 맞춰 아직 갱신되지 않은 초판의 장들을 보존하고 있습니다.</p>
+<!--en:cec41107-->
+  <p class="d2l-also">나머지 세 부는 현재 개편 중입니다. <a href="chapter_language-models/index.html">언어 모델</a>(@@chapters:chapter_language-models@@장)은 새 장들을 집필하는 동안 텍스트 표현의 사전 학습과 그 응용을 다루는 초판의 자연어 처리 두 장을 담고 있습니다. <a href="chapter_image-models/index.html">이미지 모델</a>(@@chapters:chapter_image-models@@장, 초판의 컴퓨터 비전 장을 수록)은 전면 재집필 및 확장이 예정되어 있으며, <a href="chapter_attic/index.html">보관소</a>(@@chapters:chapter_attic@@장: 가우스 과정, 하이퍼파라미터 최적화, 추천 시스템)는 제2판에 맞춰 아직 갱신되지 않은 초판의 장들을 보존하고 있습니다.</p>
+
+<!--en:86fdeeb1-->
+  <p class="d2l-also">나머지 두 부는 현재 개편 중입니다. <a href="chapter_image-models/index.html">이미지 모델</a>(@@chapters:chapter_image-models@@장, 초판의 컴퓨터 비전 장을 수록)은 전면 재집필 및 확장이 예정되어 있으며, <a href="chapter_attic/index.html">보관소</a>(@@chapters:chapter_attic@@장: 가우스 과정, 하이퍼파라미터 최적화, 추천 시스템)는 제2판에 맞춰 아직 갱신되지 않은 초판의 장들을 보존하고 있습니다.</p>
 
 <!--en:0a2e274a-->
   <h2>지금 바로 한 절 체험해 보기</h2>
@@ -159,6 +162,9 @@ pagetitle: "Dive into Deep Learning"
 
 <!--en:d422d4fb-->
       <h3>집필 진행 중인 내용</h3>
+
+<!--en:968194ff-->
+        <li><strong><em>언어 모델</em></strong>: 기획은 마련되어 있으며 본문은 아직 집필 중입니다. 새 장들이 준비될 때까지 이 부에는 초판의 자연어 처리 장들이 실려 있습니다.</li>
 
 <!--en:0fe2d76e-->
         <li><strong><em>언어 모델</em></strong>: 전체 기획과 장별 개요가 마련되어 있으며 본문을 집필 중입니다. 지금도 개요를 읽을 수 있으며 독자 여러분의 의견을 언제든 환영합니다.</li>
