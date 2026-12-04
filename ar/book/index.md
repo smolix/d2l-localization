@@ -28,8 +28,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">الأساسيات</a></h3>
 
-<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
-      <p class="range">الفصول من 1 إلى 8 &middot; PyTorch و JAX و TensorFlow و MXNet</p>
+<!--en:4c0e08d4-->
+      <p class="range">الفصول @@chapters:chapter_basics@@ &middot; PyTorch و JAX و TensorFlow و MXNet</p>
 
 <!--en:be1684eb-->
       <p>ابدأ من هنا إن كنت حديث العهد بالتعلم العميق. تنطلق من الموترات والاشتقاق التلقائي، ثم تبني من الأساس النماذج الخطية والبيرسبترونات متعددة الطبقات (multilayer perceptrons) والشبكات الالتفافية ونماذج التسلسل.</p>
@@ -43,8 +43,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">المواضيع المتقدمة</a></h3>
 
-<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
-      <p class="range">الفصول من 9 إلى 17 &middot; PyTorch و JAX</p>
+<!--en:635175f5-->
+      <p class="range">الفصول @@chapters:chapter_advanced@@ &middot; PyTorch و JAX</p>
 
 <!--en:4c83f596-->
       <p>تابع من هنا بعد أن تتمرس بتدريب الشبكات العصبية. تدرس في هذا الجزء التحسين الحديث (وصولًا إلى Muon)، والانتباه والمحولات، ونماذج فضاء الحالات (من Mamba إلى المعماريات الهجينة)، وأداء وحدات GPU والتدريب الموزع، والتعلم المعزز (reinforcement learning)، وشبكات GAN، ونماذج الانتشار (diffusion models).</p>
@@ -58,8 +58,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">النماذج اللغوية</a> <span class="status">قيد الإعداد</span></h3>
 
-<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
-      <p class="range">الفصول من 18 إلى 31 &middot; PyTorch</p>
+<!--en:f9dc4d16-->
+      <p class="range">الفصول @@chapters:chapter_language-models@@ &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
       <p>تتبّع دورة الحياة الكاملة لبناء نموذج لغوي كبير من أحدث طراز: من انتقاء البيانات والتدريب المسبق إلى التدريب اللاحق والأنظمة وتقديم النماذج.</p>
@@ -73,8 +73,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">الرياضيات للتعلم العميق</a></h3>
 
-<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
-      <p class="range">الفصول من 33 إلى 38 &middot; PyTorch و JAX و TensorFlow و MXNet</p>
+<!--en:63502401-->
+      <p class="range">الفصول @@chapters:chapter_mathematics-for-deep-learning@@ &middot; PyTorch و JAX و TensorFlow و MXNet</p>
 
 <!--en:8bfbb669-->
       <p>استخدمه مرجعًا سريعًا أو ادرس فصوله الستة كلها: الجبر الخطي، والتفاضل والتكامل، والتحسين، والاحتمالات والتعلم الإحصائي، ونظرية المعلومات، والديناميكيات.</p>
@@ -85,8 +85,11 @@ pagetitle: "Dive into Deep Learning"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">اقرأ على الإنترنت</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">نزّل ملف PDF</a></p>
 
-<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
-  <p class="d2l-also">ما زال جزآن إضافيان في مرحلة انتقالية. جزء <a href="chapter_image-models/index.html">نماذج الصور</a> (الفصل 32، وهو منقول من فصل الرؤية الحاسوبية في الطبعة الأولى) مقرر أن تعاد كتابته كاملًا وأن يوسَّع. أما <a href="chapter_attic/index.html">الأرشيف</a> (الفصول من 40 إلى 44: العمليات الغاوسية وتحسين المعلَمات الفائقة وأنظمة التوصية) فيحفظ فصولًا من الطبعة الأولى لم تحدَّث حتى الآن للطبعة الثانية.</p>
+<!--en:cec41107-->
+  <p class="d2l-also">ما زالت ثلاثة أجزاء أخرى في مرحلة انتقالية. يضم جزء <a href="chapter_language-models/index.html">النماذج اللغوية</a> (الفصول @@chapters:chapter_language-models@@) فصلَي معالجة اللغة الطبيعية من الطبعة الأولى، عن التدريب المسبق لتمثيلات النصوص وعن التطبيقات، ريثما تُكتب فصوله الجديدة. وجزء <a href="chapter_image-models/index.html">نماذج الصور</a> (الفصل @@chapters:chapter_image-models@@، وهو منقول من فصل الرؤية الحاسوبية في الطبعة الأولى) مقرر أن تعاد كتابته كاملًا وأن يوسَّع. أما <a href="chapter_attic/index.html">الأرشيف</a> (الفصول @@chapters:chapter_attic@@: العمليات الغاوسية وتحسين المعلَمات الفائقة وأنظمة التوصية) فيحفظ فصولًا من الطبعة الأولى لم تحدَّث حتى الآن للطبعة الثانية.</p>
+
+<!--en:86fdeeb1-->
+  <p class="d2l-also">ما زال جزآن إضافيان في مرحلة انتقالية. جزء <a href="chapter_image-models/index.html">نماذج الصور</a> (الفصل @@chapters:chapter_image-models@@، وهو منقول من فصل الرؤية الحاسوبية في الطبعة الأولى) مقرر أن تعاد كتابته كاملًا وأن يوسَّع. أما <a href="chapter_attic/index.html">الأرشيف</a> (الفصول @@chapters:chapter_attic@@: العمليات الغاوسية وتحسين المعلَمات الفائقة وأنظمة التوصية) فيحفظ فصولًا من الطبعة الأولى لم تحدَّث حتى الآن للطبعة الثانية.</p>
 
 <!--en:0a2e274a-->
   <h2>جرّب قسمًا الآن</h2>
@@ -159,6 +162,9 @@ pagetitle: "Dive into Deep Learning"
 
 <!--en:d422d4fb-->
       <h3>ما زال قيد العمل</h3>
+
+<!--en:968194ff-->
+        <li><strong><em>النماذج اللغوية</em>:</strong> وُضعت خطة الجزء، وما زالت فصوله الكاملة تنتظر الكتابة. وإلى أن تجهز، يضم الجزء فصول معالجة اللغة الطبيعية من الطبعة الأولى.</li>
 
 <!--en:0fe2d76e-->
         <li><strong><em>النماذج اللغوية</em>:</strong> وُضعت خطة الجزء ومخططه، وما زالت فصوله الكاملة تنتظر الكتابة. تستطيع قراءة المخطط اليوم، ونرحب بملاحظاتك كل الترحيب.</li>
