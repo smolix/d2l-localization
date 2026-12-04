@@ -127,8 +127,12 @@
 <!--en:8defd137-->
 ### Інтерфейси паралелізму й робота на кількох машинах
 
-<!--en:31051db4-->
-Для кожної стратегії паралелізму PyTorch надає API (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`), які можна поєднувати на сітці пристроїв (device mesh). Натомість у JAX усі ці стратегії задають декларативно через розміщення масивів на іменованій сітці, а такі специфікації компілюють за допомогою GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021`. У частині «Мовні моделі» докладніше розглянуто паралелізм на кількох вузлах (тензорний, конвеєрний і за експертами) :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021` (:numref:`chap_lm_parallelism`), навчання у форматі fp8 :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024` (:numref:`sec_lm_low_precision`), безперервне формування пакетів (continuous batching) і PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` (:numref:`chap_lm_serving`), а також квантування ваг (:numref:`chap_lm_compression`).
+<!--en:186506b2-->
+Для кожної стратегії паралелізму PyTorch надає API (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`), які можна поєднувати на сітці пристроїв (device mesh). Натомість у JAX усі ці стратегії задають декларативно через розміщення масивів на іменованій сітці, а такі специфікації компілюють за допомогою GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021`. Паралелізм на кількох вузлах (тензорний, конвеєрний і за експертами)
+[(:numref:`chap_lm_parallelism`)]{.content-visible when-profile="staging"} :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`, навчання у форматі fp8
+[(:numref:`sec_lm_low_precision`)]{.content-visible when-profile="staging"} :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`, безперервне формування пакетів (continuous batching) і PagedAttention
+[(:numref:`chap_lm_serving`)]{.content-visible when-profile="staging"} :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023`, а також квантування ваг
+[(:numref:`chap_lm_compression`)]{.content-visible when-profile="staging"} [становлять тему частини «Мовні моделі», яка ще в роботі]{.content-hidden when-profile="staging"}[докладніше розглянуто в частині «Мовні моделі»]{.content-visible when-profile="staging"}.
 
 <!--en:191246a0-->
 [Обговорення](https://d2l.discourse.group/t/36854)

@@ -10,8 +10,8 @@
 <!--en:c640e612-->
 ## Вибір програмного фреймворку
 
-<!--en:67f9fba9-->
-Якщо ви ще не віддаєте явної переваги якомусь програмному фреймворку, радимо почати з **PyTorch**. Це єдиний фреймворк, що охоплює всі розділи книжки. Приклади з частин «Основи» (:numref:`chap_preliminaries` – :numref:`chap_rnn`), «Моделі зображень» (:numref:`chap_cv`), «Математика для глибокого навчання» (:numref:`chap_mdl-linear-algebra` – :numref:`chap_mdl-dynamics`) та «Інструменти для глибокого навчання» (:numref:`chap_appendix_tools`) реалізовано в усіх чотирьох фреймворках (PyTorch, JAX, TensorFlow і MXNet). Приклади з частини «Поглиблені теми» (:numref:`chap_optimization` – :numref:`chap_diffusion`) реалізовано в PyTorch і JAX, а з частини «Мовні моделі» (перший розділ — :numref:`chap_lm_pretrained`) — у PyTorch.
+<!--en:f8172ba1-->
+Якщо ви ще не віддаєте явної переваги якомусь програмному фреймворку, радимо почати з **PyTorch**. Це єдиний фреймворк, що охоплює всі розділи книжки. Приклади з частин «Основи» (:numref:`chap_preliminaries` – :numref:`chap_rnn`), «Моделі зображень» (:numref:`chap_cv`), «Математика для глибокого навчання» (:numref:`chap_mdl-linear-algebra` – :numref:`chap_mdl-dynamics`) та «Інструменти для глибокого навчання» (:numref:`chap_appendix_tools`) реалізовано в усіх чотирьох фреймворках (PyTorch, JAX, TensorFlow і MXNet). Приклади з частини «Поглиблені теми» (:numref:`chap_optimization` – :numref:`chap_diffusion`) реалізовано в PyTorch і JAX[, а з частини «Мовні моделі» (перший розділ — :numref:`chap_lm_pretrained`) — у PyTorch]{.content-visible when-profile="staging"}.
 
 <!--en:654dccbc-->
 Для початку спеціалізоване обладнання не потрібне. Для запуску прикладів із кількох перших розділів цілком достатньо CPU будь-якого сучасного ноутбука. GPU стане в пригоді згодом, коли навчатимемо більші згорткові мережі (convolutional networks), трансформери (transformers) й генеративні моделі (generative models).
