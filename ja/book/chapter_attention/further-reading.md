@@ -70,8 +70,8 @@ RoPE の登場以前は、オフセットごとに訓練可能なキー埋め込
 <!--en:7bbb09f7-->
 ### 長さ汎化と長文脈の活用
 
-<!--en:ad37b40d was=0b71a641 from=en-2026.11.27-->
-:citet:`Chi.Fan.Rudnicky.ea.2023` は ALiBi の有効受容野を解析し、平坦なパープレキシティ外挿が長距離の検索ではなく局所的なウィンドウ処理の反映であるという :numref:`subsec_pos-experiment` の結果を裏づけている。位置エンコーディングを持たない因果モデル（NoPE、:cite:`Haviv.Ram.Press.ea.2022`）については、:citet:`Wang.Ji.Wu.ea.2024` が、系列長とともにアテンションエントロピーが増大すること、またヘッドごとの温度スケーリングによってこれを打ち消せることを示した。この仕組みは Llama 4 :cite:`Meta.2025` の NoPE グローバル層において推論時に採用されている。最後に、長文ドキュメント全体でのパープレキシティが低いからといって、ウィンドウ全体にわたる有効な検索が保証されるわけではない。実際、:citet:`Liu.Lin.Hewitt.ea.2024` は、関連する事実が長いコンテキストの先頭や末尾付近ではなく中央付近に現れると正解率が大幅に低下する*「中間での埋没」*（lost in the middle）現象を実証している（:numref:`sec_lm_long_context` 参照）。
+<!--en:ad37b40d-->
+:citet:`Chi.Fan.Rudnicky.ea.2023` は ALiBi の有効受容野を解析し、平坦なパープレキシティ外挿が長距離の検索ではなく局所的なウィンドウ処理の反映であるという :numref:`subsec_pos-experiment` の結果を裏づけている。位置エンコーディングを持たない因果モデル（NoPE、:cite:`Haviv.Ram.Press.ea.2022`）については、:citet:`Wang.Ji.Wu.ea.2024` が、系列長とともにアテンションエントロピーが増大すること、またヘッドごとの温度スケーリングによってこれを打ち消せることを示した。この仕組みは Llama 4 :cite:`Meta.2025` の NoPE グローバル層において推論時に採用されている。最後に、長文ドキュメント全体でのパープレキシティが低いからといって、ウィンドウ全体にわたる有効な検索が保証されるわけではない。実際、:citet:`Liu.Lin.Hewitt.ea.2024` は、関連する事実が長いコンテキストの先頭や末尾付近ではなく中央付近に現れると正解率が大幅に低下する*「中間での埋没」*（lost in the middle）現象を実証している[（:numref:`sec_lm_long_context` 参照）]{.content-visible when-profile="staging"}。
 
 <!--en:a4651e26-->
 ## コスト
@@ -88,14 +88,14 @@ FlashAttention の登場以前は、数多くのアーキテクチャが $n \tim
 <!--en:b8f5bee0-->
 Mistral 7B :cite:`Jiang.Sablayrolles.Mensch.ea.2023` はすべての層にスライディングウィンドウを適用していたが（後に :cite:`Mistral.AI.2023` で廃止）、後続のアーキテクチャでは局所ウィンドウと周期的なグローバル層を交互に配置している。たとえば、Gemma 2 :cite:`Gemma.Team.2024` では 1:1、Gemma 3（$w = 1{,}024$、:cite:`Gemma.Team.2025`）では 5:1、`gpt-oss` :cite:`OpenAI.2025` では $w = 128$ で 1:1 となっており、Llama 4 :cite:`Meta.2025` ではチャンク化された局所層と NoPE グローバル層を組み合わせている。
 
-<!--en:baf89503 was=c64b425b from=en-2026.11.27-->
-固定の位置ウィンドウにとどまらず、長文脈の訓練とデコーディングに向けて、ハードウェアに適合した*内容ベースのスパースアテンション*（content-based sparse attention、:numref:`sec_lm_sparse_attention`）も登場している。その例として、*Native Sparse Attention*（NSA、:cite:`Yuan.Gao.Dai.ea.2025`）、*Mixture of Block Attention*（MoBA、:cite:`Lu.Jiang.Liu.ea.2025`）、および *DeepSeek Sparse Attention* :cite:`Liu.Mei.Lin.ea.2025` が挙げられる。
+<!--en:baf89503-->
+固定の位置ウィンドウにとどまらず、長文脈の訓練とデコーディングに向けて、ハードウェアに適合した*内容ベースのスパースアテンション*（content-based sparse attention[、:numref:`sec_lm_sparse_attention`]{.content-visible when-profile="staging"}）も登場している。その例として、*Native Sparse Attention*（NSA、:cite:`Yuan.Gao.Dai.ea.2025`）、*Mixture of Block Attention*（MoBA、:cite:`Lu.Jiang.Liu.ea.2025`）、および *DeepSeek Sparse Attention* :cite:`Liu.Mei.Lin.ea.2025` が挙げられる。
 
 <!--en:97c18b6a-->
 ### FlashAttention-2、FlashAttention-3、FlexAttention
 
-<!--en:ab2274d2 was=dac281b1 from=en-2026.11.27-->
-FlashAttention :cite:`Dao.Fu.Ermon.ea.2022` に続く *FlashAttention-2* :cite:`Dao.2024` は、クエリの系列次元にわたって並列化し、キーループの最後まで正規化を遅延させる。Hopper GPU 上では、*FlashAttention-3* :cite:`Shah.Bikshandi.Zhang.ea.2024` が非同期の Tensor Core 行列積とワープ特化型のソフトマックス指数計算をオーバーラップさせ、インコヒーレントな直交事前回転によって FP8 をサポートする。*FlexAttention* :cite:`Dong.Feng.Guessous.ea.2025` は任意のスコア変更クロージャとブロックマスクを融合 Triton カーネルへとコンパイルし、一方で並列 KV キャッシュデコーディングカーネル（:numref:`sec_lm_decode_kernels`）はキー軸を分割して、オンラインソフトマックスにより部分状態 $(m_B, s_B, \mathbf{o}_B)$ を縮約する。
+<!--en:ab2274d2-->
+FlashAttention :cite:`Dao.Fu.Ermon.ea.2022` に続く *FlashAttention-2* :cite:`Dao.2024` は、クエリの系列次元にわたって並列化し、キーループの最後まで正規化を遅延させる。Hopper GPU 上では、*FlashAttention-3* :cite:`Shah.Bikshandi.Zhang.ea.2024` が非同期の Tensor Core 行列積とワープ特化型のソフトマックス指数計算をオーバーラップさせ、インコヒーレントな直交事前回転によって FP8 をサポートする。*FlexAttention* :cite:`Dong.Feng.Guessous.ea.2025` は任意のスコア変更クロージャとブロックマスクを融合 Triton カーネルへとコンパイルし、一方で並列 KV キャッシュデコーディングカーネル[（:numref:`sec_lm_decode_kernels`）]{.content-visible when-profile="staging"}はキー軸を分割して、オンラインソフトマックスにより部分状態 $(m_B, s_B, \mathbf{o}_B)$ を縮約する。
 
 <!--en:9352878e-->
 ### ゲート付き再帰とハイブリッド
@@ -109,8 +109,8 @@ FlashAttention :cite:`Dao.Fu.Ermon.ea.2022` に続く *FlashAttention-2* :cite:`
 <!--en:8e9f08c5-->
 ### 活性化パッチング、重ね合わせ、説明
 
-<!--en:cc29e811 was=38cb8d5a from=en-2026.11.27-->
-ゼロ・平均アブレーション（:numref:`subsec_head-ablation`）の先へ進む手法として、*活性化パッチング*（activation patching）はクリーンな実行の活性化値を破損させた実行へと代入することで因果経路を切り分ける :cite:`Meng.Bau.Andonian.ea.2022,Wang.Variengien.Conmy.ea.2023`。この手続きは ACDC :cite:`Conmy.MavorParker.Lynch.ea.2023` や 1 次の*帰属パッチング*（attribution patching、:cite:`Nanda.2023,Kramar.Lieberum.Shah.ea.2024,Zhang.Nanda.2024,Heimersheim.Nanda.2024`）によって自動化されている。特徴量の数が残差ストリームの次元数を上回る*重ね合わせ*（superposition、:cite:`Elhage.Hume.Olsson.ea.2022`）の状況では、*スパースオートエンコーダ*と帰属グラフが多義的（polysemantic）な方向を単一意味（monosemantic）の特徴量へと分離する :cite:`Bricken.Templeton.Batson.ea.2023,Cunningham.Ewart.Riggs.ea.2024,Ameisen.Lindsey.Pearce.ea.2025`（:numref:`sec_lm_interpretability`）。また、こうした介入的ツールは、アテンション重みが忠実な説明になり得るかをめぐる :citet:`Jain.Wallace.2019` と :citet:`Wiegreffe.Pinter.2019` の古典的な論争にも決着をつけている。
+<!--en:cc29e811-->
+ゼロ・平均アブレーション（:numref:`subsec_head-ablation`）の先へ進む手法として、*活性化パッチング*（activation patching）はクリーンな実行の活性化値を破損させた実行へと代入することで因果経路を切り分ける :cite:`Meng.Bau.Andonian.ea.2022,Wang.Variengien.Conmy.ea.2023`。この手続きは ACDC :cite:`Conmy.MavorParker.Lynch.ea.2023` や 1 次の*帰属パッチング*（attribution patching、:cite:`Nanda.2023,Kramar.Lieberum.Shah.ea.2024,Zhang.Nanda.2024,Heimersheim.Nanda.2024`）によって自動化されている。特徴量の数が残差ストリームの次元数を上回る*重ね合わせ*（superposition、:cite:`Elhage.Hume.Olsson.ea.2022`）の状況では、*スパースオートエンコーダ*と帰属グラフが多義的（polysemantic）な方向を単一意味（monosemantic）の特徴量へと分離する[（:numref:`sec_lm_interpretability`）]{.content-visible when-profile="staging"} :cite:`Bricken.Templeton.Batson.ea.2023,Cunningham.Ewart.Riggs.ea.2024,Ameisen.Lindsey.Pearce.ea.2025`。また、こうした介入的ツールは、アテンション重みが忠実な説明になり得るかをめぐる :citet:`Jain.Wallace.2019` と :citet:`Wiegreffe.Pinter.2019` の古典的な論争にも決着をつけている。
 
 <!--en:04fc81e2-->
 ### アルゴリズムとしてのコンテキスト内学習
