@@ -31,8 +31,8 @@ Transformer lösten die rekurrenten Encoder und Decoder später ab, etwa Whisper
 <!--en:fdb729d2-->
 ## Bewertung von Übersetzungen
 
-<!--en:86beb8d3 was=cfad23db from=en-2026.11.27-->
-Die Bewertung durch Menschen ist für eine Trainingsschleife zu langsam. Modelle für die maschinelle Übersetzung bewertet man daher anhand der lexikalischen Übereinstimmung zwischen den $n$-Grammen der erzeugten Übersetzung und denen einer Referenzübersetzung. Die Arbeiten von 2014 gaben BLEU-Werte an. Moderne Benchmarks empfehlen stattdessen chrF auf Zeichenebene :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`. Wir implementieren hier beide Metriken und verwenden sie in :numref:`sec_lm_scoring` erneut.
+<!--en:86beb8d3-->
+Die Bewertung durch Menschen ist für eine Trainingsschleife zu langsam. Modelle für die maschinelle Übersetzung bewertet man daher anhand der lexikalischen Übereinstimmung zwischen den $n$-Grammen der erzeugten Übersetzung und denen einer Referenzübersetzung. Die Arbeiten von 2014 gaben BLEU-Werte an. Moderne Benchmarks empfehlen stattdessen chrF auf Zeichenebene :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`. Wir implementieren hier beide Metriken[\ und verwenden sie in :numref:`sec_lm_scoring` erneut]{.content-visible when-profile="staging"}.
 
 <!--en:555b3daa-->
 **chrF** entfernt Leerzeichen und vergleicht $n$-Gramme auf Zeichenebene für die Ordnungen $n = 1, \ldots, 6$. Damit ist das Ergebnis unabhängig von der Tokenisierung. Gemeinsame Wortstämme oder nur leicht abweichende Flexionsformen zählen als Teiltreffer. Für jede Ordnung $n$ gibt die Präzision den Anteil der $n$-Gramme des Kandidaten an, die in der Referenz vorkommen. Die Trefferquote (recall) gibt umgekehrt den Anteil der $n$-Gramme der Referenz an, die im Kandidaten vorkommen. Der Schnitt der Multimengen `p & r` zählt wiederholte $n$-Gramme höchstens so oft, wie sie in der Referenz vorkommen. Aus den Mittelwerten von Präzision und Trefferquote über alle sechs Ordnungen, $P$ und $R$, berechnet chrF den $F_\beta$-Score:
