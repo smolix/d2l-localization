@@ -28,8 +28,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">Fundamentos</a></h3>
 
-<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
-      <p class="range">Capítulos 1-8 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
+<!--en:4c0e08d4-->
+      <p class="range">Capítulos @@chapters:chapter_basics@@ &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:be1684eb-->
       <p>Empiece aquí si da sus primeros pasos en el aprendizaje profundo. A partir de los tensores y la diferenciación automática, construirá desde cero modelos lineales, perceptrones multicapa, redes convolucionales y modelos de secuencias.</p>
@@ -43,8 +43,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">Temas avanzados</a></h3>
 
-<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
-      <p class="range">Capítulos 9-17 &middot; PyTorch, JAX</p>
+<!--en:635175f5-->
+      <p class="range">Capítulos @@chapters:chapter_advanced@@ &middot; PyTorch, JAX</p>
 
 <!--en:4c83f596-->
       <p>Continúe aquí cuando ya sepa entrenar redes neuronales con soltura. Estudiará la optimización moderna, hasta llegar a Muon, la atención y los Transformers, los modelos de espacio de estados (desde Mamba hasta las arquitecturas híbridas), el rendimiento de las GPU y el entrenamiento distribuido, el aprendizaje por refuerzo (reinforcement learning, RL), las GAN y los modelos de difusión.</p>
@@ -58,8 +58,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">Modelos de lenguaje</a> <span class="status">En preparación</span></h3>
 
-<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
-      <p class="range">Capítulos 18-31 &middot; PyTorch</p>
+<!--en:f9dc4d16-->
+      <p class="range">Capítulos @@chapters:chapter_language-models@@ &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
       <p>Recorra todas las etapas del desarrollo de un modelo de lenguaje de gran tamaño de última generación, desde la selección y preparación de los datos y el preentrenamiento hasta el postentrenamiento, los sistemas y la puesta en servicio del modelo para responder a consultas.</p>
@@ -73,8 +73,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">Matemáticas para el aprendizaje profundo</a></h3>
 
-<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
-      <p class="range">Capítulos 33-38 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
+<!--en:63502401-->
+      <p class="range">Capítulos @@chapters:chapter_mathematics-for-deep-learning@@ &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:8bfbb669-->
       <p>Use esta parte como obra de consulta rápida o estudie los seis capítulos: álgebra lineal, cálculo, optimización, probabilidad y aprendizaje estadístico, teoría de la información y dinámica.</p>
@@ -85,8 +85,11 @@ pagetitle: "Dive into Deep Learning"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">Leer en línea</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">Descargar el PDF</a></p>
 
-<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
-  <p class="d2l-also">Otras dos partes siguen en transición. Tenemos previsto reescribir y ampliar por completo <a href="chapter_image-models/index.html">Modelos de imágenes</a> (capítulo 32), que reproduce el capítulo de visión artificial de la primera edición. Por su parte, el <a href="chapter_attic/index.html">Archivo</a> conserva los capítulos de la primera edición que aún no se han actualizado para la segunda. Son los capítulos del 40 al 44, sobre procesos gaussianos, optimización de hiperparámetros y sistemas de recomendación.</p>
+<!--en:cec41107-->
+  <p class="d2l-also">Otras tres partes siguen en transición. Mientras se escriben sus nuevos capítulos, <a href="chapter_language-models/index.html">Modelos de lenguaje</a> (capítulos @@chapters:chapter_language-models@@) contiene los dos capítulos de procesamiento del lenguaje natural de la primera edición: uno sobre el preentrenamiento de representaciones de texto y otro sobre aplicaciones. Tenemos previsto reescribir y ampliar por completo <a href="chapter_image-models/index.html">Modelos de imágenes</a> (capítulo @@chapters:chapter_image-models@@), que reproduce el capítulo de visión artificial de la primera edición. Por su parte, el <a href="chapter_attic/index.html">Archivo</a> conserva los capítulos de la primera edición que aún no se han actualizado para la segunda. Son los capítulos @@chapters:chapter_attic@@, sobre procesos gaussianos, optimización de hiperparámetros y sistemas de recomendación.</p>
+
+<!--en:86fdeeb1-->
+  <p class="d2l-also">Otras dos partes siguen en transición. Tenemos previsto reescribir y ampliar por completo <a href="chapter_image-models/index.html">Modelos de imágenes</a> (capítulo @@chapters:chapter_image-models@@), que reproduce el capítulo de visión artificial de la primera edición. Por su parte, el <a href="chapter_attic/index.html">Archivo</a> conserva los capítulos de la primera edición que aún no se han actualizado para la segunda. Son los capítulos @@chapters:chapter_attic@@, sobre procesos gaussianos, optimización de hiperparámetros y sistemas de recomendación.</p>
 
 <!--en:0a2e274a-->
   <h2>Pruebe ahora una sección</h2>
@@ -159,6 +162,9 @@ pagetitle: "Dive into Deep Learning"
 
 <!--en:d422d4fb-->
       <h3>Trabajo en curso</h3>
+
+<!--en:968194ff-->
+        <li><strong><em>Modelos de lenguaje</em>:</strong> Ya hemos planificado esta parte, pero aún quedan por redactar los capítulos completos. Hasta que estén listos, la parte contiene los capítulos de procesamiento del lenguaje natural de la primera edición.</li>
 
 <!--en:0fe2d76e-->
         <li><strong><em>Modelos de lenguaje</em>:</strong> Ya hemos planificado esta parte y preparado su esquema. Aún quedan por redactar los capítulos completos. El esquema ya está disponible y agradecemos sus comentarios.</li>

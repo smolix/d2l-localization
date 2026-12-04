@@ -779,12 +779,12 @@ suavizado de etiquetas sobre los logits de las clases incorrectas.
 <!--en:19e6ffa3-->
 ### Destilación de conocimiento
 
-<!--en:9ca9621d was=29956a40 from=en-2026.11.27-->
+<!--en:9ca9621d-->
 Los valores objetivo suaves también pueden proceder de otro modelo ya entrenado.
 La *destilación de conocimiento* (knowledge distillation)
 :cite:`Hinton.Vinyals.Dean.2015` entrena una red *estudiante* compacta para
-imitar a una red *maestro* más grande, un enfoque que se aplica a los modelos de
-lenguaje en la :numref:`sec_lm_distillation`. En lugar de entrenarse con una
+imitar a una red *maestro* más grande[, un enfoque que se aplica a los modelos de
+lenguaje en la :numref:`sec_lm_distillation`]{.content-visible when-profile="staging"}. En lugar de entrenarse con una
 etiqueta one-hot, el estudiante se entrena con la distribución de probabilidad
 completa del maestro sobre las clases. El hecho de que un «2» manuscrito se
 parezca mucho más a un «7» que a un «0» es información que una etiqueta one-hot

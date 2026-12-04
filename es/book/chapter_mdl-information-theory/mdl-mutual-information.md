@@ -315,7 +315,7 @@ cada frecuencia conjunta por el producto de sus dos frecuencias marginales,
 imprime la pmi resultante para cuatro pares y muestra la información mutua de la
 tabla completa.
 
-<!--en:caa3d330 was=57ef1162 from=en-2026.11.27-->
+<!--en:caa3d330-->
 Una vez que corregimos por las marginales, las verdaderas colocaciones pasan a
 encabezar la lista: «new york» alcanza $1.52$ nats y «machine learning» llega a
 $1.37$, mientras que el par frecuente «the day» solo alcanza $0.34$. Por su
@@ -323,7 +323,7 @@ parte, «the york» es negativo, con $-1.11$ nats, ya que aparece unas tres vece
 menos de lo que predeciría la independencia. La información mutua de la tabla,
 $0.41$ nats, resume con qué fuerza restringe en promedio la primera palabra a la
 segunda. Esta misma corrección marginal reaparece en los embeddings de palabras
-aprendidos (:numref:`sec_lm_word_embeddings`): al entrenar un modelo skip-gram
+aprendidos ([:numref:`sec_word2vec`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_word_embeddings`]{.content-visible when-profile="staging"}): al entrenar un modelo skip-gram
 para distinguir los pares observados de palabras vecinas frente a $K$ pares aleatorios,
 factorizamos implícitamente la matriz de informaciones mutuas puntuales
 desplazadas, $\textrm{pmi}(x,y)-\log K$ :cite:`Levy.Goldberg.2014`, como se
