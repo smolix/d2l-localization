@@ -40,6 +40,12 @@ fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: null
 fonts.pdf.cjk_sans: null
 fonts.pdf.cjk_mono: null
+# Arabic-script fonts (system fonts, fc-list): set for a right-to-left locale
+# (ar, fa, ur); its PDFs and Beamer decks then build with LuaLaTeX and babel
+# (tools/rtl.py). fonts.pdf.arabic sets the body text, fonts.pdf.arabic_sans
+# headings, decks and code comments; either one alone serves for both.
+fonts.pdf.arabic: null
+fonts.pdf.arabic_sans: null
 # How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
 # italic, or bold for scripts whose fonts have no italic (Japanese).
 fonts.emphasis: "italic"
@@ -230,11 +236,97 @@ notebooks.cpu_note_pytorch: |2+
 
 
 
+
+
+
 notebooks.cpu_note_mxnet: |2+
   Σε Apple Silicon, χρησιμοποιήστε το `pylock.cpu-macos.toml` αντί του `pylock.cpu.toml`.
 
 # Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
 # the placeholder pages of chapters outside the translation scope and the "(English)" marker.
+l10n.landing.cover: "Εξώφυλλο της δεύτερης έκδοσης του βιβλίου Dive into Deep Learning"
+l10n.landing.basics_cover: "Εξώφυλλο του μέρους «Βασικές αρχές» (PDF)"
+l10n.landing.advanced_cover: "Εξώφυλλο του μέρους «Προχωρημένα θέματα» (PDF)"
+l10n.landing.language_models_cover: "Εξώφυλλο του μέρους «Γλωσσικά μοντέλα» (PDF)"
+l10n.landing.math_cover: "Εξώφυλλο του μέρους «Μαθηματικά για τη βαθιά μάθηση» (PDF)"
+l10n.landing.map: "Παγκόσμιος χάρτης με μία κουκκίδα για κάθε πανεπιστήμιο που έχει διδάξει με το βιβλίο"
+l10n.landing.plot: "Απώλεια εκπαίδευσης, απώλεια επικύρωσης και ορθότητα επικύρωσης ανά εποχή ({fw})"
+l10n.landing.caption: "Απώλεια εκπαίδευσης, απώλεια επικύρωσης και ορθότητα επικύρωσης σε δέκα εποχές ({fw})."
+l10n.landing.read: "Ανάγνωση αυτής της ενότητας"
+l10n.landing.colab: "Άνοιγμα στο Colab"
+l10n.landing.copied: "Αντιγράφηκε"
+l10n.landing.confirmed: "Περιλαμβάνει {n} πανεπιστήμια σε {countries} χώρες με συνδέσμους σε σελίδες μαθημάτων που χρησιμοποιούν το βιβλίο:"
+l10n.landing.directory: "Όλα τα {n} πανεπιστήμια ανά χώρα"
+l10n.landing.country.DZ: "Αλγερία"
+l10n.landing.country.AR: "Αργεντινή"
+l10n.landing.country.AU: "Αυστραλία"
+l10n.landing.country.AT: "Αυστρία"
+l10n.landing.country.BD: "Μπανγκλαντές"
+l10n.landing.country.BE: "Βέλγιο"
+l10n.landing.country.BR: "Βραζιλία"
+l10n.landing.country.CA: "Καναδάς"
+l10n.landing.country.CL: "Χιλή"
+l10n.landing.country.CN: "Κίνα"
+l10n.landing.country.CO: "Κολομβία"
+l10n.landing.country.CY: "Κύπρος"
+l10n.landing.country.CZ: "Τσεχία"
+l10n.landing.country.DK: "Δανία"
+l10n.landing.country.EC: "Ισημερινός"
+l10n.landing.country.EG: "Αίγυπτος"
+l10n.landing.country.FI: "Φινλανδία"
+l10n.landing.country.FR: "Γαλλία"
+l10n.landing.country.DE: "Γερμανία"
+l10n.landing.country.GH: "Γκάνα"
+l10n.landing.country.GR: "Ελλάδα"
+l10n.landing.country.GT: "Γουατεμάλα"
+l10n.landing.country.HK: "Χονγκ Κονγκ"
+l10n.landing.country.HU: "Ουγγαρία"
+l10n.landing.country.IS: "Ισλανδία"
+l10n.landing.country.IN: "Ινδία"
+l10n.landing.country.ID: "Ινδονησία"
+l10n.landing.country.IR: "Ιράν"
+l10n.landing.country.IQ: "Ιράκ"
+l10n.landing.country.IE: "Ιρλανδία"
+l10n.landing.country.IL: "Ισραήλ"
+l10n.landing.country.IT: "Ιταλία"
+l10n.landing.country.JP: "Ιαπωνία"
+l10n.landing.country.KZ: "Καζακστάν"
+l10n.landing.country.LU: "Λουξεμβούργο"
+l10n.landing.country.MY: "Μαλαισία"
+l10n.landing.country.MX: "Μεξικό"
+l10n.landing.country.MA: "Μαρόκο"
+l10n.landing.country.NL: "Ολλανδία"
+l10n.landing.country.NG: "Νιγηρία"
+l10n.landing.country.NO: "Νορβηγία"
+l10n.landing.country.PK: "Πακιστάν"
+l10n.landing.country.PE: "Περού"
+l10n.landing.country.PH: "Φιλιππίνες"
+l10n.landing.country.PL: "Πολωνία"
+l10n.landing.country.PT: "Πορτογαλία"
+l10n.landing.country.QA: "Κατάρ"
+l10n.landing.country.RO: "Ρουμανία"
+l10n.landing.country.RU: "Ρωσία"
+l10n.landing.country.RW: "Ρουάντα"
+l10n.landing.country.SA: "Σαουδική Αραβία"
+l10n.landing.country.SG: "Σιγκαπούρη"
+l10n.landing.country.SK: "Σλοβακία"
+l10n.landing.country.SI: "Σλοβενία"
+l10n.landing.country.ZA: "Νότια Αφρική"
+l10n.landing.country.KR: "Νότια Κορέα"
+l10n.landing.country.SS: "Νότιο Σουδάν"
+l10n.landing.country.ES: "Ισπανία"
+l10n.landing.country.LK: "Σρι Λάνκα"
+l10n.landing.country.SE: "Σουηδία"
+l10n.landing.country.CH: "Ελβετία"
+l10n.landing.country.TW: "Ταϊβάν"
+l10n.landing.country.TH: "Ταϊλάνδη"
+l10n.landing.country.TN: "Τυνησία"
+l10n.landing.country.TR: "Τουρκία"
+l10n.landing.country.UA: "Ουκρανία"
+l10n.landing.country.GB: "Ηνωμένο Βασίλειο"
+l10n.landing.country.US: "Ηνωμένες Πολιτείες"
+l10n.landing.country.VN: "Βιετνάμ"
+l10n.landing.country.ZW: "Ζιμπάμπουε"
 l10n.english_marker: "(αγγλικά)"
 l10n.chapter_not_translated: "Αυτό το κεφάλαιο δεν έχει μεταφραστεί ακόμη. Είναι διαθέσιμο στα αγγλικά:"
 l10n.part_not_translated: "Αυτό το μέρος δεν έχει μεταφραστεί ακόμη. Τα κεφάλαιά του είναι διαθέσιμα στα αγγλικά:"

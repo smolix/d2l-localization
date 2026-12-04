@@ -409,6 +409,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - decoder-only → μόνο με αποκωδικοποιητή — γλωσσικό μοντέλο μόνο με αποκωδικοποιητή
 - decorator (Python) → διακοσμητής — ο διακοσμητής
 - decouple / decoupled (weight decay) → αποσύζευξη / αποσυζευγμένος — αποσύζευξη της εξασθένησης βαρών (διαφορετικό από detach = αποσυνδέω)
+- deep ensemble → βαθύ σύνολο μοντέλων — το βαθύ σύνολο μοντέλων (με επεξήγηση deep ensemble στην πρώτη εμφάνιση· συνεπές με ensemble (ML) → σύνολο μοντέλων)
 - deep equilibrium model / deep equilibrium layer → βαθύ μοντέλο ισορροπίας / βαθύ επίπεδο ισορροπίας — τα βαθιά μοντέλα ισορροπίας, τα βαθιά επίπεδα ισορροπίας
 - deep learning → βαθιά μάθηση — η βαθιά μάθηση (el/style.md §5.4, §13.13)
 - defective (matrix) → ελαττωματικός — ελαττωματικός πίνακας, ελαττωματική διάτμηση (πίνακας χωρίς πλήρη ιδιοβάση)
@@ -791,6 +792,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - inconclusive (second-derivative test) → μη καταληκτικός — το κριτήριο δεύτερης παραγώγου δεν είναι καταληκτικό / μη καταληκτικό
 - indefinite (matrix / quadratic form) → απροσδιόριστος — απροσδιόριστος πίνακας, απροσδιόριστη τετραγωνική μορφή
 - independence of irrelevant alternatives → ανεξαρτησία από μη σχετικές εναλλακτικές — η ανεξαρτησία από μη σχετικές εναλλακτικές (του Luce)
+- independence sampler → δειγματολήπτης ανεξαρτησίας — ο δειγματολήπτης ανεξαρτησίας (αλυσίδα Metropolis–Hastings με πρόταση ανεξάρτητη της τρέχουσας κατάστασης)
 - index (position) → δείκτης — ο δείκτης σε πίνακα ή ακολουθία
 - indexing → δεικτοδότηση — η δεικτοδότηση (ακέραια δεικτοδότηση, δεικτοδότηση με λογική μάσκα)
 - indicator (probability) → δείκτρια — η δείκτρια (συνάρτηση) $\mathbf{1}\{x \ge t\}$
@@ -1031,6 +1033,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - mesh (of a partition) → λεπτότητα — η λεπτότητα $\|P\| = \max_i(x_i - x_{i-1})$ της διαμέρισης
 - meta device / meta tensor → συσκευή meta / τανυστής meta — για αφηρημένη μέτρηση παραμέτρων χωρίς δέσμευση μνήμης
 - metric (evaluation) → μετρική — η μετρική, οι μετρικές
+- Metropolis-adjusted Langevin algorithm (MALA) / unadjusted Langevin algorithm (ULA) → διορθωμένος κατά Metropolis αλγόριθμος Langevin (MALA) / μη διορθωμένος αλγόριθμος Langevin (ULA) — ο διορθωμένος κατά Metropolis αλγόριθμος Langevin, ο μη διορθωμένος αλγόριθμος Langevin
 - MFLOP / MFLOPs → MFLOP — το MFLOP, τα MFLOP (ακρωνύμιο χωρίς -s στον πληθυντικό, κατά το FLOP και το GFLOP· el/style.md §5.2)
 - micro-batch → μικρο-παρτίδα — η μικρο-παρτίδα (κατ' αναλογία προς τη μίνι-παρτίδα)
 - microbatch → μικρο-παρτίδα — η μικρο-παρτίδα, οι μικρο-παρτίδες (παράλληλα προς micro-batch και μίνι-παρτίδα)
@@ -1192,6 +1195,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - over-training → υπερεκπαίδευση — η υπερεκπαίδευση (εκπαίδευση πέρα από το βέλτιστο Chinchilla για μείωση κόστους συμπερασμού· διακρίνεται από την υπερπροσαρμογή = overfitting)
 - overconfidence / underconfidence → υπερβολική βεβαιότητα / ανεπαρκής βεβαιότητα — μοντέλο με υπερβολική / ανεπαρκή βεβαιότητα
 - overdetermined → υπερκαθορισμένος — υπερκαθορισμένο γραμμικό σύστημα (αντίθετο του υποκαθορισμένος = underdetermined)
+- overdispersed → με υπερδιασπορά — μετρήσεις που παρουσιάζουν υπερδιασπορά (σε συμφωνία με overdispersion → υπερδιασπορά)
 - overdispersion → υπερδιασπορά — η υπερδιασπορά
 - overhead (computational) → επιβάρυνση — η υπολογιστική επιβάρυνση, επιβάρυνση FLOP
 - overhead-bound → περιορισμένος από την επιβάρυνση — καθεστώς περιορισμένο από την επιβάρυνση (παράλληλα προς περιορισμένος από τον υπολογισμό = compute-bound και περιορισμένος από το εύρος ζώνης = bandwidth-bound· αντίστοιχα host-bound → περιορισμένος από τον κεντρικό υπολογιστή)
@@ -1418,6 +1422,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - relative interior → σχετικό εσωτερικό — το σχετικό εσωτερικό συνόλου $\mathcal{D}$
 - relaxed (estimator / objective) → χαλαρωμένος — χαλαρωμένος εκτιμητής, χαλαρωμένη αντικειμενική συνάρτηση (συνεχής χαλάρωση = continuous relaxation)
 - reliability diagram → διάγραμμα αξιοπιστίας — το διάγραμμα αξιοπιστίας
+- reliability table → πίνακας αξιοπιστίας — ο πίνακας αξιοπιστίας (παράλληλα προς διάγραμμα αξιοπιστίας = reliability diagram)
 - remainder (Taylor / approximation) → υπόλοιπο — το υπόλοιπο στο ανάπτυγμα Taylor
 - rematerialization → επαναϋλοποίηση — η επαναϋλοποίηση ενεργοποιήσεων (συνώνυμο του checkpointing ενεργοποιήσεων)
 - reparameterization / reparameterization trick → επαναπαραμετροποίηση / τέχνασμα επαναπαραμετροποίησης — η επαναπαραμετροποίηση, το τέχνασμα επαναπαραμετροποίησης
@@ -1931,7 +1936,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - windowed (attention / layer) → με παράθυρο — προσοχή με παράθυρο, επίπεδα με παράθυρο, kernels με παράθυρο
 - winner's curse → κατάρα του νικητή — η κατάρα του νικητή στην επιλογή μοντέλου
 - wiring (architecture) → συνδεσμολογία — η συνδεσμολογία, οι συνδεσμολογίες (τρεις κανονικές συνδεσμολογίες του μπλοκ transformer)
-- with replacement → με επανάθεση — δειγματοληψία με επανάθεση
+- with replacement → με επανατοποθέτηση — δειγματοληψία με επανατοποθέτηση (el/style.md §16· όχι «με επανάθεση»)
 - Wolfe line search → γραμμική αναζήτηση Wolfe — η γραμμική αναζήτηση Wolfe (el/style.md §8)
 - Woodbury identity → ταυτότητα Woodbury — η ταυτότητα Woodbury (el/style.md §8)
 - work-efficient (parallel algorithms) → αποδοτικός ως προς το έργο — αλγόριθμος/σάρωση αποδοτική ως προς το έργο
