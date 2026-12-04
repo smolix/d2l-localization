@@ -420,8 +420,8 @@ Fashion-MNIST :cite:`Xiao.Rasul.Vollgraf.2017` містить 60 000 навча�
        зміняться логарифми апостеріорних шансів у двох моделях? У
        реальному тексті слово, яке вже трапилося в документі, часто трапляється
        знову :cite:`Church.Gale.1995`. Цей результат відтворено
-       у вправі :exref:`ex_mdl-distributions-word-burstiness` з підрозділу про розподіли
-       (:numref:`sec_mdl-distributions`). Яке припущення мультиноміальної
+       у вправі :exref:`ex_mdl-distributions-word-burstiness` з підрозділу про
+       розподіли (:numref:`sec_mdl-distributions`). Яке припущення мультиноміальної
        моделі це порушує?
    :exlabel:`ex_mdl-naive-bayes-two-event-models`
 
@@ -469,8 +469,8 @@ Fashion-MNIST :cite:`Xiao.Rasul.Vollgraf.2017` містить 60 000 навча�
    :exlabel:`ex_mdl-naive-bayes-duplicated-features`
 
 <!--en:40c7328a-->
-1. [code] **Зсув розподілу міток.** За зсуву розподілу міток (label shift)
-   (:numref:`sec_environment-and-distribution-shift`) цільова апріорна
+1. [code] **Зсув розподілу міток.** За зсуву розподілу міток (label shift) (:numref:`sec_environment-and-distribution-shift`)
+   цільова апріорна
    ймовірність $p_T(y)$ відрізняється від вихідної апріорної ймовірності
    $p_S(y)$, а $p(\mathbf x\mid y)$ лишається незмінною.
     1. Покажіть, що за цільової апріорної ймовірності апостеріорну
@@ -560,8 +560,8 @@ Fashion-MNIST :cite:`Xiao.Rasul.Vollgraf.2017` містить 60 000 навча�
    дає наївний баєсівський класифікатор за малих навчальних вибірок,
    а за великих — логістична регресія.
     1. Нехай у кожному класі є щонайменше $m$ навчальних прикладів. За
-       допомогою нерівності Гефдінга
-       (:numref:`sec_mdl-concentration-generalization`) і верхньої межі
+       допомогою нерівності
+       Гефдінга (:numref:`sec_mdl-concentration-generalization`) і верхньої межі
        ймовірності об’єднання (union bound) покажіть, що всі $2d$
        незгладжених оцінок $\hat\theta_{iy}$ двокласової моделі
        відхиляються від своїх значень у генеральній сукупності не більше

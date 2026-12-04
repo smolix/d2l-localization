@@ -522,8 +522,8 @@ PGD широко застосовують, коли $\Pi_C$ легко обчи�
        проєкції $\mathbf{y} / T$ від $T$.
     1. Нехай $S$ — носій вектора $\mathbf{x}^\star$ і жодна оцінка $y_i$
        не дорівнює порогу $\tau$. Виведіть матрицю Якобі (Jacobian matrix)
-       $\partial \mathbf{x}^\star / \partial \mathbf{y}$ з рівняння
-       :eqref:`eq_mdl-opt-simplex` :cite:`Martins.Astudillo.2016` і перевірте
+       $\partial \mathbf{x}^\star / \partial \mathbf{y}$ (:eqref:`eq_mdl-opt-simplex`)
+       :cite:`Martins.Astudillo.2016` і перевірте
        її за допомогою центральних скінченних різниць. Скільки арифметичних
        операцій потребує зворотний прохід через sparsemax для вхідного вектора довжини
        $n$?
