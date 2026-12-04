@@ -1,0 +1,22 @@
+# Notes on chapter_reinforcement-learning/value-iter.md#u01 (gemini gemini-4-neon (default), 2026-12-04 17:47 UTC)
+
+- c7da81f1: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- a05bff06: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- 63c44335: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- d1ffe34a: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- 1acd58c0: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- c32989e7: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- 7b600de9: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- a2ff5392: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- b6e924d6: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- 8af570d1: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- 3d871996: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- e865eeec: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- 6dd0deb2: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- d7ccc7ef: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- 72553858: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- 1b62fa42: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- cde3de2b: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- 2ce38032: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- d7967fea: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- 54c6716a: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».

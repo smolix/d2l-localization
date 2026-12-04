@@ -1,0 +1,21 @@
+# Notes on chapter_reinforcement-learning/value-iter.md#u02 (gemini gemini-4-neon (default), 2026-12-04 17:47 UTC)
+
+- 86594dc2: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- 829ba9f6: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- e5fe5e44: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- 33a1636c: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- ba1678be: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- 93d99de8: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- 899a5917: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- 4185711a: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- 71d82027: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- 054e5584: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- eb14323f: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- 0712e503: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- d537fd9b: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- a84e6853: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- 67832d9a: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- e217d5e1: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- bd399c64: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- f74ed5d1: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- e78824b7: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
