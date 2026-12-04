@@ -5,7 +5,7 @@
 在稠密 Transformer（:numref:`sec_scaling-laws`）中，每个词元都要使用全部参数：将模型容量 $N \approx 12 L d^2$ 翻倍，训练成本（$6 N$ FLOPs/词元）与推理计算量（$2 N$ FLOPs/词元）也会随之翻倍。我们能否在不增加每个词元执行的激活参数量 $N_{\textrm{active}}$ 的前提下，扩大模型存储的参数容量 $N_{\textrm{total}}$？
 
 <!--en:bd9da652-->
-回顾 :numref:`sec_transformer-block`，前馈网络占据了稠密块三分之二的参数（$12 d^2$ 中的 $8 d^2$），并且**逐位置**独立作用于每个词元向量 $\mathbf{x} \in \mathbb{R}^d$。**稀疏混合专家（MoE）**层 :cite:`Jacobs.Jordan.Nowlan.ea.1991,Shazeer.Mirhoseini.Maziarz.ea.2017,Lepikhin.Lee.Xu.ea.2021,fedus2022switch` 正是利用了这种独立性（:numref:`fig_moe-layer`）：它用一组 $E$ 个并行 FFN **专家** $\{\textrm{FFN}_1, \dots, \textrm{FFN}_E\}$ 替换块中的单个 FFN，并用一个轻量级线性**路由器** $\mathbf{W}_r \in \mathbb{R}^{d \times E}$ 将每个词元 $\mathbf{x}$ 仅分派给其得分最高的 top-$k$ 个专家（$1 \le k \ll E$）。
+回顾 :numref:`sec_transformer-block`，前馈网络占据了稠密块三分之二的参数（$12 d^2$ 中的 $8 d^2$），并且**逐位置**独立作用于每个词元向量 $\mathbf{x} \in \mathbb{R}^d$。**稀疏混合专家**（MoE）层 :cite:`Jacobs.Jordan.Nowlan.ea.1991,Shazeer.Mirhoseini.Maziarz.ea.2017,Lepikhin.Lee.Xu.ea.2021,fedus2022switch` 正是利用了这种独立性（:numref:`fig_moe-layer`）：它用一组 $E$ 个并行 FFN **专家** $\{\textrm{FFN}_1, \dots, \textrm{FFN}_E\}$ 替换块中的单个 FFN，并用一个轻量级线性**路由器** $\mathbf{W}_r \in \mathbb{R}^{d \times E}$ 将每个词元 $\mathbf{x}$ 仅分派给其得分最高的 top-$k$ 个专家（$1 \le k \ll E$）。
 
 <!--en:248a3558-->
 ## 条件计算：存储参数与激活参数
@@ -17,7 +17,7 @@
 注意 $N_{\textrm{total}}$ 与 $N_{\textrm{active}}$ 分别支配不同的系统资源：
 
 <!--en:da877742-->
-- **单词元浮点运算量（训练与预填充）**随 **$N_{\textrm{active}}$** 缩放（$C_{\textrm{train}} \approx 6 N_{\textrm{active}} D$）。
+- **单词元浮点运算量**（训练与预填充）随 **$N_{\textrm{active}}$** 缩放（$C_{\textrm{train}} \approx 6 N_{\textrm{active}} D$）。
 
 <!--en:ba734586-->
 - **显存容量**随 **$N_{\textrm{total}}$** 缩放，因为全部 $E$ 个专家都必须常驻设备显存。
@@ -32,7 +32,7 @@
 ### Top-$k$ 路由
 
 <!--en:6534e9aa-->
-对每个词元 $\mathbf{x} \in \mathbb{R}^d$，路由器计算概率 $\mathbf{p}(\mathbf{x}) = \textrm{softmax}(\mathbf{x}\mathbf{W}_r) \in \Delta^{E-1}$，选出得分最高的 $k$ 个专家集合 $T(\mathbf{x}) \subset \{1, \dots, E\}$，直接保留其原始概率作为权重 $g_e(\mathbf{x}) = p_e(\mathbf{x})$（在 $T(\mathbf{x})$ 上重新归一化会让 top-1 路由器失去梯度；见 :exref:`ex_moe-router-gradient`），并形成加权和：
+对每个词元 $\mathbf{x} \in \mathbb{R}^d$，路由器计算概率 $\mathbf{p}(\mathbf{x}) = \textrm{softmax}(\mathbf{x}\mathbf{W}_r) \in \Delta^{E-1}$，选出得分最高的 $k$ 个专家集合 $T(\mathbf{x}) \subset \{1, \dots, E\}$，直接保留其原始概率作为权重 $g_e(\mathbf{x}) = p_e(\mathbf{x})$（在 $T(\mathbf{x})$ 上重新归一化会让 top-1 路由器失去梯度；见练习 :exref:`ex_moe-router-gradient`），并形成加权和：
 
 <!--en:2c19b664-->
 ![含八个专家、每词元激活其中两个的混合专家层。路由器为每个专家打分。概率最高的两个专家运行，其输出按各自概率加权后相加。其余六个专家虽保存在内存中，但对该词元不做任何计算。](../img/mdl-transformers-moe.svg)
@@ -107,7 +107,7 @@
 将两个 MoE 层平均后的排序专家词元份额与均匀 $1/8 = 12.5\%$ 参考线一同绘制，直观展示两种均衡机制如何防止路由坍缩：
 
 <!--en:178bd4bc-->
-不加均衡（`no balancing`）时，最忙的 3 个专家抢占了约 $70\%$ 的路由词元，而最闲的专家几乎颗粒无收；在容量因子 $\gamma = 1.25$ 下，四分之一到三分之一的指派遭到丢弃。冻结路由器（`frozen router`）最终偏斜略轻，但全新模型（`initialization`）本身就几乎和无均衡模型一样失衡，说明在这一规模下大部分偏斜来自输入分布而非专家学习与路由器更新之间的反馈；每行两次运行不足以区分二者（见 :exref:`ex_moe-feedback`）。相比之下，Switch 辅助损失与无损失偏置控制器都能将每个专家稳定在理想的 $1/E = 12.5\%$ 份额附近（最忙专家不超过其两倍，在 $\gamma = 1.25$ 下丢弃率至多几个百分点）。
+不加均衡（`no balancing`）时，最忙的 3 个专家抢占了约 $70\%$ 的路由词元，而最闲的专家几乎颗粒无收；在容量因子 $\gamma = 1.25$ 下，四分之一到三分之一的指派遭到丢弃。冻结路由器（`frozen router`）最终偏斜略轻，但全新模型（`initialization`）本身就几乎和无均衡模型一样失衡，说明在这一规模下大部分偏斜来自输入分布而非专家学习与路由器更新之间的反馈；每行两次运行不足以区分二者（见练习 :exref:`ex_moe-feedback`）。相比之下，Switch 辅助损失与无损失偏置控制器都能将每个专家稳定在理想的 $1/E = 12.5\%$ 份额附近（最忙专家不超过其两倍，在 $\gamma = 1.25$ 下丢弃率至多几个百分点）。
 
 <!--en:d9f18bcb-->
 ## 混合专家语言模型
@@ -161,7 +161,7 @@ MoE 模型起步落后于稠密模型，但在前 2,000 步内即完成反超，
 ## 小结
 
 <!--en:e431bc08-->
-**混合专家（MoE）**层（:eqref:`eq_moe-layer`）用 $E$ 个路由专家 FFN 替换稠密 FFN，每个词元仅激活得分最高的 $k \ll E$ 个专家，从而将**存储参数量 $N_{\textrm{total}}$**（内存容量）与**激活参数量 $N_{\textrm{active}}$**（单词元浮点运算量）解耦。没有负载均衡时，专家利用率会严重偏斜：大部分偏斜在初始化时即已存在，而路由器与专家之间的正反馈可能将其放大为**路由坍缩**；**Switch 辅助损失** $\mathcal{L}_{\textrm{aux}} = E \sum_e f_e \bar{p}_e$（:eqref:`eq_moe-aux`）与**无损失动态路由器偏置** $b_e \leftarrow b_e + \eta_b \textrm{sign}(1/E - f_e)$（:eqref:`eq_moe-bias`）都能将专家负载维持在 $1/E$ 附近。在匹配激活参数量与训练浮点运算量下，负载均衡的 MoE 语言模型能达到低于稠密 GPT 的验证交叉熵。近期开源权重 MoE 架构（:numref:`tab_moe-experts`）进一步将专家切分为**细粒度**专家库（$E \in [128, 256], k \in [4, 8]$）以扩展组合专业化，并常配以始终激活的**共享专家**（:numref:`fig_moe-fine-grained`）。
+**混合专家**（MoE）层（:eqref:`eq_moe-layer`）用 $E$ 个路由专家 FFN 替换稠密 FFN，每个词元仅激活得分最高的 $k \ll E$ 个专家，从而将**存储参数量 $N_{\textrm{total}}$**（内存容量）与**激活参数量 $N_{\textrm{active}}$**（单词元浮点运算量）解耦。没有负载均衡时，专家利用率会严重偏斜：大部分偏斜在初始化时即已存在，而路由器与专家之间的正反馈可能将其放大为**路由坍缩**；**Switch 辅助损失** $\mathcal{L}_{\textrm{aux}} = E \sum_e f_e \bar{p}_e$（:eqref:`eq_moe-aux`）与**无损失动态路由器偏置** $b_e \leftarrow b_e + \eta_b \textrm{sign}(1/E - f_e)$（:eqref:`eq_moe-bias`）都能将专家负载维持在 $1/E$ 附近。在匹配激活参数量与训练浮点运算量下，负载均衡的 MoE 语言模型能达到低于稠密 GPT 的验证交叉熵。近期开源权重 MoE 架构（:numref:`tab_moe-experts`）进一步将专家切分为**细粒度**专家库（$E \in [128, 256], k \in [4, 8]$）以扩展组合专业化，并常配以始终激活的**共享专家**（:numref:`fig_moe-fine-grained`）。
 
 <!--en:2294243a-->
 ## 练习

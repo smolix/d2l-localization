@@ -41,7 +41,7 @@
 为了对照 :numref:`fig_correlation` 中的手工计算验证 `corr2d`，我们构造 $3 \times 3$ 输入张量 `X` 和 $2 \times 2$ 卷积核 `K`，并计算 `corr2d(X, K)`。
 
 <!--en:f567e1b2-->
-输出结果与 :numref:`fig_correlation` 逐元素完全一致（而且如 :numref:`sec_why-conv` 所示，使用翻转卷积核 $\mathbf{K}'$ 的严格数学卷积学到的是完全相同的层函数族，因此我们遵循深度学习标准术语，将互相关称为“卷积”）。
+输出结果与 :numref:`fig_correlation` 按元素完全一致（而且如 :numref:`sec_why-conv` 所示，使用翻转卷积核 $\mathbf{K}'$ 的严格数学卷积学到的是完全相同的层函数族，因此我们遵循深度学习标准术语，将互相关称为“卷积”）。
 
 <!--en:bfe11c62-->
 ## 卷积层

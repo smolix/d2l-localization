@@ -17,7 +17,7 @@
 在 `TinyCharLM`（:numref:`subsec_tinycharlm`）中，词元嵌入 $\mathbf{e}_{x_i} \in \mathbb{R}^d$（$d = 128$）依次经过 $N$ 个残差块——每块包含 $H = 4$ 个宽度 $d_h = d/H = 32$ 的因果注意力头，不含多层感知机、规范化或偏置项——最后经绑定反嵌入投影 $\mathbf{E} \in \mathbb{R}^{|\mathcal{V}| \times d}$ 输出对数几率。
 
 <!--en:fc500027-->
-将词元向量写成列向量 $\mathbf{h}_j \in \mathbb{R}^d$，每个头通过 $\mathbf{W}_v \in \mathbb{R}^{d_h \times d}$ 投影 $\mathbf{h}_j$ 并形成加权和 $\sum_{j \le i} \alpha_{ij} \mathbf{W}_v \mathbf{h}_j$。将块的输出矩阵切分为 $H$ 个列切片 $\mathbf{W}_o \in \mathbb{R}^{d \times d_h}$（每头一个），即可把拼接再投影的步骤改写为各头独立贡献之和：
+将词元向量写成列向量 $\mathbf{h}_j \in \mathbb{R}^d$，每个头通过 $\mathbf{W}_v \in \mathbb{R}^{d_h \times d}$ 投影 $\mathbf{h}_j$ 并形成加权和 $\sum_{j \le i} \alpha_{ij} \mathbf{W}_v \mathbf{h}_j$。将块的输出矩阵切分为 $H$ 个列切片 $\mathbf{W}_o \in \mathbb{R}^{d \times d_h}$（每头一个），即可把连结再投影的步骤改写为各头独立贡献之和：
 
 <!--en:a0c5bf54-->
 类似地，查询位置 $i$ 与键位置 $j$ 之间的 softmax 前得分为 $(\mathbf{W}_q \mathbf{h}_i)^\top (\mathbf{W}_k \mathbf{h}_j) / \sqrt{d_h}$，其中 $\mathbf{W}_q, \mathbf{W}_k \in \mathbb{R}^{d_h \times d}$。因此，每个头完全由两个秩至多为 $d_h$ 的 $d \times d$ 矩阵刻画 :cite:`Elhage.Nanda.Olsson.ea.2021`：
@@ -50,7 +50,7 @@
 按深度展开 :eqref:`eq_stream-update` 可以看清 $N$ 层注意力能够表达哪些函数：
 
 <!--en:30bdff45-->
-* **零块（$N = 0$）**：$\mathbf{z}_i = \mathbf{E}\,\mathbf{e}_{x_i}$，仅通过对称半正定格拉姆矩阵 $\mathbf{E}\mathbf{E}^\top$ 建模受限的词元二元语法对数几率（:exref:`ex_what-attention-computes-tied-bigrams`）。
+* **零块（$N = 0$）**：$\mathbf{z}_i = \mathbf{E}\,\mathbf{e}_{x_i}$，仅通过对称半正定格拉姆矩阵 $\mathbf{E}\mathbf{E}^\top$ 建模受限的词元二元语法对数几率（练习 :exref:`ex_what-attention-computes-tied-bigrams`）。
 
 <!--en:510045ab-->
 * **一块（$N = 1$）**：
@@ -65,7 +65,7 @@
 <!--en:da2791f3-->
 * **两块（$N = 2$）与归纳头**：设上下文包含 $[\mathrm{A}][\mathrm{B}] \ldots [\mathrm{A}]$，模型须通过上下文查找预测 $[\mathrm{B}]$。单块模型无法凭内容匹配做到这一点：要从位置 $j$ 复制 $[\mathrm{B}]$，头必须关注位置 $j$，但在 :eqref:`eq_one-layer-paths` 中，位置 $j$ 的键仅依赖 $\mathbf{e}_{x_j} = \mathbf{e}_{[\mathrm{B}]}$，对其前驱 $x_{j-1} = [\mathrm{A}]$ 一无所知。
 
-  两块通过 *K-组合* 解决此问题（:numref:`fig_induction-circuit`，:exref:`ex_what-attention-computes-paths`）：在第 1 块中，*前词元头*关注偏移 $-1$ 并将 $x_{j-1} = [\mathrm{A}]$ 写入位置 $j$ 的残差流 $\mathbf{h}_j^{(1)}$；在第 2 块中，*归纳头*用其查询 $[\mathrm{A}]$ 匹配 $\mathbf{h}_j^{(1)}$ 中的该键特征，再用其 OV 电路把 $x_j = [\mathrm{B}]$ 复制进预测对数几率。
+  两块通过 *K-组合* 解决此问题（:numref:`fig_induction-circuit`，练习 :exref:`ex_what-attention-computes-paths`）：在第 1 块中，*前词元头*关注偏移 $-1$ 并将 $x_{j-1} = [\mathrm{A}]$ 写入位置 $j$ 的残差流 $\mathbf{h}_j^{(1)}$；在第 2 块中，*归纳头*用其查询 $[\mathrm{A}]$ 匹配 $\mathbf{h}_j^{(1)}$ 中的该键特征，再用其 OV 电路把 $x_j = [\mathrm{B}]$ 复制进预测对数几率。
 
 <!--en:ec65f413-->
 ![归纳电路横跨两层。第 1 层的前词元头将每个词元的前驱写入其残差流，使 B 位置的键得以宣告“紧随 A”。第 2 层归纳头的 QK 电路将当前 A 与该宣告匹配，其 OV 电路则把 B 复制进预测结果。](../img/mdl-attention-induction-circuit.svg)
@@ -89,7 +89,7 @@
 在测试变周期之前，假设模式周期固定为 $L = 32$。一个*单块*模型（`num_blks=1, bias=True`）轻而易举便在第二份副本上达到 $100\%$ 准确率：
 
 <!--en:b3b2bfad-->
-既然电路分析指出基于内容的归纳需要两层，单层如何复制出后继词元？当 $L = 32$ 恒定时，位置 $i + 1$ 的目标词元总等于固定偏移 $j = i - 31$ 处的词元。单个带常偏置查询与键的 RoPE 头根本无需匹配内容，纯粹按相对偏移 $-31$ 关注即可（:exref:`ex_what-attention-computes-shortcut-bias`）。在周期 $L = 24$（目标位于偏移 $-23$）的模式上评估 `model_shortcut` 立刻揭穿了这一捷径：注意力依然锁死在偏移 $-31$，准确率骤降至随机水平（$1/64 \approx 0.02$）：
+既然电路分析指出基于内容的归纳需要两层，单层如何复制出后继词元？当 $L = 32$ 恒定时，位置 $i + 1$ 的目标词元总等于固定偏移 $j = i - 31$ 处的词元。单个带常偏置查询与键的 RoPE 头根本无需匹配内容，纯粹按相对偏移 $-31$ 关注即可（练习 :exref:`ex_what-attention-computes-shortcut-bias`）。在周期 $L = 24$（目标位于偏移 $-23$）的模式上评估 `model_shortcut` 立刻揭穿了这一捷径：注意力依然锁死在偏移 $-31$，准确率骤降至随机水平（$1/64 \approx 0.02$）：
 
 <!--en:a3bd48f8-->
 ### 两块归纳电路
@@ -134,7 +134,7 @@
 在全部三次两块训练运行（分别作用在平均第 1 块残差流 $\bar{\mathbf{h}}_a$ 与原始词元嵌入 $\mathbf{e}_a$ 上）以及单块对照模型上评估 `diagonal_share(copy_matrix(...))`，可见 OV 电路形成了近乎对角的复制矩阵：
 
 <!--en:81054cb5-->
-留意两处颇具启发性的细节：(1) 单块对照模型*同样*学出了对角 OV 复制矩阵，说明没有 QK 的 K-组合，单靠 OV 复制无法检索上下文后继（见 :exref:`ex_what-attention-computes-k-composition`）；(2) 第 2 块从第 1 块残差流 $\bar{\mathbf{h}}_a$ 复制远比单从原始嵌入 $\mathbf{e}_a$ 复制可靠——后者在不同运行间的对角占比波动很大。
+留意两处颇具启发性的细节：(1) 单块对照模型*同样*学出了对角 OV 复制矩阵，说明没有 QK 的 K-组合，单靠 OV 复制无法检索上下文后继（见练习 :exref:`ex_what-attention-computes-k-composition`）；(2) 第 2 块从第 1 块残差流 $\bar{\mathbf{h}}_a$ 复制远比单从原始嵌入 $\mathbf{e}_a$ 复制可靠——后者在不同运行间的对角占比波动很大。
 
 <!--en:ae39b506-->
 ### 头消融
@@ -146,7 +146,7 @@
 在全部三个训练好的两块模型上执行 `ablate`，量化移除第 1 块前词元头与移除第 2 块最强归纳头分别使后续副本交叉熵和复制准确率退化多少：
 
 <!--en:b721adcb-->
-消融第 1 块的前词元头使后续副本准确率骤降至不足 $0.2$（退回单块模型水平），证实其必要性。有趣的是，消融第 1 块的*其余*头同样会破坏检索：由于 `copy_matrix` 依赖第 1 块变换后的残差流（且在无规范化网络中置零消融会偏移流范数；关于均值消融见 :exref:`ex_what-attention-computes-circuit-ablation`），第 2 块同样依赖这些头。在第 2 块中，四个头冗余分担归纳任务，必须同时消融多个头准确率才会跌回随机水平。
+消融第 1 块的前词元头使后续副本准确率骤降至不足 $0.2$（退回单块模型水平），证实其必要性。有趣的是，消融第 1 块的*其余*头同样会破坏检索：由于 `copy_matrix` 依赖第 1 块变换后的残差流（且在无规范化网络中置零消融会偏移流范数；关于均值消融见练习 :exref:`ex_what-attention-computes-circuit-ablation`），第 2 块同样依赖这些头。在第 2 块中，四个头冗余分担归纳任务，必须同时消融多个头准确率才会跌回随机水平。
 
 <!--en:6a9930c4-->
 ## 上下文学习
@@ -164,13 +164,13 @@
 重启后的剩余误差从何而来？当某词元在 $L$ 词元模式中带着不同后继出现 $K > 1$ 次时，仅凭当前词元匹配存在歧义：在 $K$ 次出现中均匀挑选的成功率为 $1/K$。对 $L = 24$ 与 $p = 1/64$，某词元在模式内重复的概率为 $1 - (63/64)^{23} \approx 0.30$，均匀单词元匹配预测的总体准确率为
 
 <!--en:ba2e09f9-->
-而仅在重复词元上为 $\approx 0.47$。将测试位置按 $K = 1$（唯一）与 $K > 1$（重复）拆分可见，三次运行在唯一词元上均达到 $0.97$ 以上，在重复词元上约达 $0.7$--$0.9$，远超 $0.47$ 的单词元基线。一个合理但此处未检验的解释是：模型同时匹配了更长的 $n$ 元上下文并偏好特定 RoPE 偏移（:exref:`ex_what-attention-computes-paths`）：
+而仅在重复词元上为 $\approx 0.47$。将测试位置按 $K = 1$（唯一）与 $K > 1$（重复）拆分可见，三次运行在唯一词元上均达到 $0.97$ 以上，在重复词元上约达 $0.7$--$0.9$，远超 $0.47$ 的单词元基线。一个合理但此处未检验的解释是：模型同时匹配了更长的 $n$ 元上下文并偏好特定 RoPE 偏移（练习 :exref:`ex_what-attention-computes-paths`）：
 
 <!--en:b32a8533-->
 ### 更大模型中的归纳头
 
 <!--en:0c8550c3-->
-:citet:`Olsson.Elhage.Nanda.ea.2022` 表明，各种规模的语言模型在训练中都会经历一次陡峭相变以形成归纳头，且恰与通用上下文学习能力的涌现同步（:exref:`ex_what-attention-computes-text`）。除复制与模糊模式补全外，注意力层还能在回归任务上实现上下文梯度下降步（:exref:`ex_what-attention-computes-in-context-regression`，:cite:`Oswald.Niklasson.Randazzo.ea.2023`），不过预训练语言模型是否真以此方式执行上下文学习仍有争论 :cite:`Shen.Mishra.Khashabi.2024`。
+:citet:`Olsson.Elhage.Nanda.ea.2022` 表明，各种规模的语言模型在训练中都会经历一次陡峭相变以形成归纳头，且恰与通用上下文学习能力的涌现同步（练习 :exref:`ex_what-attention-computes-text`）。除复制与模糊模式补全外，注意力层还能在回归任务上实现上下文梯度下降步（练习 :exref:`ex_what-attention-computes-in-context-regression`，:cite:`Oswald.Niklasson.Randazzo.ea.2023`），不过预训练语言模型是否真以此方式执行上下文学习仍有争论 :cite:`Shen.Mishra.Khashabi.2024`。
 
 <!--en:9f19e80d-->
 前文分析依托于无规范化且无多层感知机的模型，而真实的 Transformer 块（:numref:`chap_transformers`）两者兼备。它们改变分析手法，却不改变核心思想。层规范化会按流自身范数重缩放残差流，因此从流到对数几率的映射唯有在固定该尺度后才呈线性；电路分析会将该尺度冻结在观测值上，其余处理照旧。多层感知机则增添了不经注意力模式的通路，某头的输出在被后续头读取前可能被多层感知机改写。最后，训练好的语言模型中的归纳头执行模糊匹配：它们能对仅相似而非完全相同的词元补全 $[\mathrm{A}^*][\mathrm{B}^*] \ldots [\mathrm{A}] \to [\mathrm{B}]$。

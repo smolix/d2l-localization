@@ -11,7 +11,7 @@
 破解之道在于不再追问单点的概率，而是追问概率在该点附近累积得有多快。每当我们将区间宽度缩小十倍，区间概率也随之缩小十倍，因此概率与宽度之比保持不变。这种单位长度上的概率就是*密度*。有了它，离散概率的每一种工具都可以顺理成章地推广到连续变化的量，只需将求和替换为积分。
 
 <!--en:80bd6322-->
-下文的部分内容会重温 :numref:`sec_prob`，但推广到连续变量并补上严格证明：我们在那里已经解释过均值和方差的动机，因此这里直接切入它们的连续形式与代数运算。与此同时，我们将引入密度本身、一种基于累积分布函数的通用采样方法、Markov 与 Chebyshev 尾部界，以及一种尾部厚重到让这两个界双双失效的钟形密度。如果本节你只带走两个结论，请记住密度与累积分布函数的关系 :eqref:`eq_mdl-cdf_deriv` 以及 Markov 不等式 :eqref:`eq_mdl-markov`——本章其余所有尾部界都由它派生而来。本节将始终围绕这支飞镖展开，先聚焦于单一数值（它到圆心的距离），而把它的二维坐标和密度变换留到 :numref:`sec_mdl-joint-distributions`。
+下文的部分内容会重温 :numref:`sec_prob`，但推广到连续变量并补上严格证明：我们在那里已经解释过均值和方差的动机，因此这里直接切入它们的连续形式与代数运算。与此同时，我们将引入密度本身、一种基于累积分布函数的通用采样方法、Markov 与 Chebyshev 尾部界，以及一种尾部厚重到让这两个界双双失效的钟形密度。如果本节你只带走两个结论，请记住密度与累积分布函数的关系 :eqref:`eq_mdl-cdf_deriv` 以及 Markov 不等式（:eqref:`eq_mdl-markov`）——本章其余所有尾部界都由它派生而来。本节将始终围绕这支飞镖展开，先聚焦于单一数值（它到圆心的距离），而把它的二维坐标和密度变换留到 :numref:`sec_mdl-joint-distributions`。
 
 <!--en:dda2e5ce-->
 ## 密度
@@ -251,7 +251,7 @@ CDF 将取值 $x$ 映射为概率水平 $u$。将这一映射反过来，询问�
 **命题（Chebyshev 不等式）**。*对任意具有有限非零方差的 $X$ 与任意 $\alpha>0$，有*
 
 <!--en:522deabc-->
-**证明**。变量 $Z=(X-\mu_X)^2$ 非负，其均值为 $\textrm{Var}(X)=\sigma_X^2$，且事件 $|X-\mu_X|\ge\alpha\sigma_X$ 与事件 $Z\ge\alpha^2\sigma_X^2$ 完全等价。因为 $\sigma_X>0$，阈值 $t=\alpha^2\sigma_X^2$ 为正，于是 Markov 不等式 :eqref:`eq_mdl-markov` 给出 $P(|X-\mu_X|\ge\alpha\sigma_X) \le \sigma_X^2/(\alpha^2\sigma_X^2) = 1/\alpha^2$。$\blacksquare$
+**证明**。变量 $Z=(X-\mu_X)^2$ 非负，其均值为 $\textrm{Var}(X)=\sigma_X^2$，且事件 $|X-\mu_X|\ge\alpha\sigma_X$ 与事件 $Z\ge\alpha^2\sigma_X^2$ 完全等价。因为 $\sigma_X>0$，阈值 $t=\alpha^2\sigma_X^2$ 为正，于是 Markov 不等式（:eqref:`eq_mdl-markov`）给出 $P(|X-\mu_X|\ge\alpha\sigma_X) \le \sigma_X^2/(\alpha^2\sigma_X^2) = 1/\alpha^2$。$\blacksquare$
 
 <!--en:a52c13e5-->
 特别地，任何分布中至多 $1\%$ 的概率能落在距均值十个或更多标准差之外。用绝对阈值 $\epsilon>0$ 替代 $\alpha\sigma_X$ 重复同一证明，可得到一个仅需方差有限、且同时涵盖退化情形 $\sigma_X=0$ 的等价形式：
@@ -346,11 +346,11 @@ Chebyshev 不等式要求方差有限，而均值本身也要求 $\int|x|\,p(x)\
    :exlabel:`ex_mdl-random-variables-logistic-calibration`
 
 <!--en:a640d4b3-->
-1. **单侧 Chebyshev 不等式**。● Chebyshev 不等式 :eqref:`eq_mdl-chebyshev` 同时界定两侧尾部，而 Cantelli 不等式只界定一侧尾部：对均值为 $\mu$、方差为 $\sigma^2$ 的 $X$ 以及任意 $t > 0$，有
+1. **单侧 Chebyshev 不等式**。● Chebyshev 不等式（:eqref:`eq_mdl-chebyshev`）同时界定两侧尾部，而 Cantelli 不等式只界定一侧尾部：对均值为 $\mu$、方差为 $\sigma^2$ 的 $X$ 以及任意 $t > 0$，有
 
    $$P(X - \mu \ge t) \le \frac{\sigma^2}{\sigma^2 + t^2}.$$
 
-    1. 对任意 $u \ge 0$，将 Markov 不等式 :eqref:`eq_mdl-markov` 应用于 $(X - \mu + u)^2$，证明 $P(X - \mu \ge t) \le (\sigma^2 + u^2)/(t + u)^2$。选取合适的 $u$ 证明 Cantelli 不等式。
+    1. 对任意 $u \ge 0$，将 Markov 不等式（:eqref:`eq_mdl-markov`）应用于 $(X - \mu + u)^2$，证明 $P(X - \mu \ge t) \le (\sigma^2 + u^2)/(t + u)^2$。选取合适的 $u$ 证明 Cantelli 不等式。
     1. 写出 $t = \alpha\sigma$ 时的界，并在 $\alpha = 1$ 与 $\alpha = 2$ 处将其与 :eqref:`eq_mdl-chebyshev` 比较。
     1. 对给定的 $\mu$、$\sigma$ 和 $t$，构造一个均值为 $\mu$、方差为 $\sigma^2$ 的两点分布，使其恰好取到该界。
    :exlabel:`ex_mdl-random-variables-one-sided-chebyshev`
@@ -683,7 +683,7 @@ Chebyshev 不等式必须覆盖把全部尾部质量堆在阈值 $\pm \alpha\sig
 | **期望与线性性** | $\mathbb{E}[g(X)] = \int g(x)p(x)\,dx$；$\mathbb{E}[X+Y] = \mathbb{E}[X]+\mathbb{E}[Y]$ | $\mathbb{E}[R] = \int_0^1 2r^2\,dr = 2/3 \approx 0.667$ | 无偏经验风险与 SGD 梯度 |
 
 <!--en:579e8d8c-->
-| **方差与仿射缩放** | $\mathrm{Var}(X) = \mathbb{E}[X^2] - \mu^2$；$\mathrm{Var}(cX+d) = c^2\mathrm{Var}(X)$ | $\mathbb{E}[R^2] = 1/2 \implies \mathrm{Var}(R) = 1/18$ | 激活尺度控制与层归一化 |
+| **方差与仿射缩放** | $\mathrm{Var}(X) = \mathbb{E}[X^2] - \mu^2$；$\mathrm{Var}(cX+d) = c^2\mathrm{Var}(X)$ | $\mathbb{E}[R^2] = 1/2 \implies \mathrm{Var}(R) = 1/18$ | 激活尺度控制与层规范化 |
 
 <!--en:2a4eacc5-->
 | **Markov 与 Chebyshev 界** | $P(X \ge t) \le \mathbb{E}[X]/t$；$P(\|X-\mu\| \ge \alpha\sigma) \le 1/\alpha^2$ | 精确 $2\sigma$ 尾部 $3.8\% \le 25\%$ 上界 | 无分布假设的尾部与收敛保证 |

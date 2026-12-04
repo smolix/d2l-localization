@@ -335,7 +335,7 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 ### Rayleigh 商
 
 <!--en:9880eb1d-->
-恒等式 :eqref:`eq_mdl-quadform` 不仅能检验符号，还将最大与最小特征值转化为优化问题的解。对对称矩阵 $\mathbf{A}$，定义 *Rayleigh 商*：
+恒等式（:eqref:`eq_mdl-quadform`）不仅能检验符号，还将最大与最小特征值转化为优化问题的解。对对称矩阵 $\mathbf{A}$，定义 *Rayleigh 商*：
 
 <!--en:e0393cc2-->
 它度量单位平方长度上的二次型，每当 $\mathbf{x}$ 为特征向量时，$R(\mathbf{x})$ 等于其对应特征值。本小节全程按带符号大小排列特征值 $\lambda_1\ge\cdots\ge\lambda_n$，而非按模长排列。
@@ -386,7 +386,7 @@ Gram 矩阵的秩条件可直接从特征值看出。下方对比两列线性无
 ## 练习
 
 <!--en:bd59a684-->
-1. **迹、行列式与定性**。恒等式 :eqref:`eq_mdl-det-eig` 与 :eqref:`eq_mdl-tr-eig` 借由和与积唯一确定 $2\times2$ 矩阵的两个特征值。
+1. **迹、行列式与定性**。恒等式（:eqref:`eq_mdl-det-eig`）与 :eqref:`eq_mdl-tr-eig` 借由和与积唯一确定 $2\times2$ 矩阵的两个特征值。
     1. 不构造特征多项式，仅由迹与行列式求出 $\left(\begin{smallmatrix}4&1\\1&4\end{smallmatrix}\right)$ 的特征值，再求其特征向量。对迹为 $5/4$、行列式为 $1/4$ 的冲浪者矩阵 $\mathbf P$ 重复上述步骤。
     1. 证明 $2\times2$ 对称矩阵正定当且仅当其迹与行列式皆为正。刻画半正定性需要迹与行列式满足什么符号条件？
     1. 矩阵 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$、$\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)$ 与 $\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$ 分别是二次函数 $f(\mathbf{x})=\tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 在临界点 $\mathbf{0}$ 处的 Hessian。利用（b）判定每个 $f$ 的原点是严格极小值点、非严格极小值点还是鞍点；对鞍点给出一条使 $f$ 下降的方向。

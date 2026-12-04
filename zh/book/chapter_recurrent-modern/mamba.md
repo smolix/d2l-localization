@@ -35,7 +35,7 @@
 我们首先在宽度 $d = 48$ 的两块 `d2l.SeqLM` 模型上对比时不变的 `d2l.S4D` 与输入选择性的 `d2l.MinGRU` 作为序列混合器的表现：
 
 <!--en:ecb89d7b-->
-正如所料，时不变的 `S4D` 停留在随机猜测附近（$\le 0.20$），而输入选择性的 `minGRU` 视不同运行次序可达约 $0.75$ 到 $0.95$。注意为什么 `minGRU` 尽管以单步门半衰期初始化（在 :numref:`sec_ssm` 的 1,000 步固定延迟回忆任务中因此失败），在此处却能成功：在选择性复制中，标记符号偶尔会落在靠近查询的位置，提供短程梯度，逐步教会门在更长的填充跨度上保持符号（:exref:`ex_mamba-short-memories`）。
+正如所料，时不变的 `S4D` 停留在随机猜测附近（$\le 0.20$），而输入选择性的 `minGRU` 视不同运行次序可达约 $0.75$ 到 $0.95$。注意为什么 `minGRU` 尽管以单步门半衰期初始化（在 :numref:`sec_ssm` 的 1,000 步固定延迟回忆任务中因此失败），在此处却能成功：在选择性复制中，标记符号偶尔会落在靠近查询的位置，提供短程梯度，逐步教会门在更长的填充跨度上保持符号（练习 :exref:`ex_mamba-short-memories`）。
 
 <!--en:c7b30ca8-->
 ## 选择性动力学
@@ -62,7 +62,7 @@
 ![选择性 SSM 的单步计算。从包含 $H$ 个通道的输入 $\mathbf{x}_t$ 出发，三个投影分别计算步长 $\boldsymbol{\Delta}_t$（每通道一个）、写入向量 $\mathbf{B}_t$ 与读取向量 $\mathbf{C}_t$（长度均为 $N$）。$H \times N$ 状态的第 $c$ 行按 $e^{\Delta_{t,c}\boldsymbol{\lambda}}$ 衰减并接收 $\Delta_{t,c}\, x_{t,c}\, \mathbf{B}_t$；输出 $y_{t,c}$ 用 $\mathbf{C}_t$ 读取该行并加上跳跃项 $D_c\, x_{t,c}$。](../img/mdl-modernrnn-selective-ssm.svg)
 
 <!--en:5947f02d-->
-:numref:`fig_selective_ssm` 展示了三个投影的作用位置：$\boldsymbol{\Delta}_t$ 缩放状态的各行（每通道一行），而 $\mathbf{B}_t$ 与 $\mathbf{C}_t$ 作用于状态的各列并由所有通道共享。遵循 :citet:`Gu.Dao.2023`，:eqref:`eq_selective_ssm` 保留了精确的 ZOH 衰减 $e^{\Delta_{t,c}\boldsymbol{\lambda}}$，同时用一阶欧拉权重 $\Delta_{t,c}$ 近似 ZOH 输入权重 $(e^{\Delta\lambda} - 1)/\lambda$（两者在 $\Delta|\lambda| \ll 1$ 时一致，且允许较大的步长 $\Delta_{t,c}$ 以超过 $1/|\lambda|$ 的权重写入；参见 :exref:`ex_mamba-approximate-write`）。:eqref:`eq_selective_ssm` 中所有量的形状汇总如下：
+:numref:`fig_selective_ssm` 展示了三个投影的作用位置：$\boldsymbol{\Delta}_t$ 缩放状态的各行（每通道一行），而 $\mathbf{B}_t$ 与 $\mathbf{C}_t$ 作用于状态的各列并由所有通道共享。遵循 :citet:`Gu.Dao.2023`，:eqref:`eq_selective_ssm` 保留了精确的 ZOH 衰减 $e^{\Delta_{t,c}\boldsymbol{\lambda}}$，同时用一阶欧拉权重 $\Delta_{t,c}$ 近似 ZOH 输入权重 $(e^{\Delta\lambda} - 1)/\lambda$（两者在 $\Delta|\lambda| \ll 1$ 时一致，且允许较大的步长 $\Delta_{t,c}$ 以超过 $1/|\lambda|$ 的权重写入；参见练习 :exref:`ex_mamba-approximate-write`）。:eqref:`eq_selective_ssm` 中所有量的形状汇总如下：
 
 <!--en:46679d73-->
 | 物理量 | 形状 | 计算来源 |
@@ -101,7 +101,7 @@
 2. 第一条分支在进入选择性 SSM 之前先经过宽度为 4 的深度因果卷积和 SiLU 激活——使 $\boldsymbol{\Delta}_t, \mathbf{B}_t, \mathbf{C}_t$ 能够以 4 个词元的局部窗口而非单个孤立词元为条件。
 
 <!--en:9b3c8a18-->
-3. SSM 输出与第二条分支经 SiLU 激活后的结果逐元素相乘，再经 $\mathbf{W}_\textrm{out}$ 投影回宽度 $d$。
+3. SSM 输出与第二条分支经 SiLU 激活后的结果按元素相乘，再经 $\mathbf{W}_\textrm{out}$ 投影回宽度 $d$。
 
 <!--en:fde4c352-->
 4. 为节省参数，$\mathbf{W}_\Delta \in \mathbb{R}^{H \times H}$ 通过瓶颈秩 $R = \lceil d / 16 \rceil$ 进行分解。
@@ -149,7 +149,7 @@
 下面我们在选择性复制任务上训练 `Mamba`（每通道 $N = 4$ 个状态）及其非选择性消融模型 `Mamba, not selective`（`selective=False`，保留完全相同的投影、宽度为 4 的卷积与 SiLU 门）：
 
 <!--en:2a4d0b44-->
-`Mamba` 几乎复制了每一个符号：准确率达到 $95\%$ 以上，通常接近 $100\%$，领先于 `minGRU`。非选择性对照模型的准确率下降超过 $30$ 个百分点，且不同运行之间波动很大，这与 :citet:`Gu.Dao.2023` 报告的消融结果一致。两个模型的投影、卷积和门控完全相同，因此差异完全源于选择性本身。:exref:`ex_mamba-longer-sequences` 将进一步测试零样本长度外推至 $4{,}096$ 个填充词元时的表现。
+`Mamba` 几乎复制了每一个符号：准确率达到 $95\%$ 以上，通常接近 $100\%$，领先于 `minGRU`。非选择性对照模型的准确率下降超过 $30$ 个百分点，且不同运行之间波动很大，这与 :citet:`Gu.Dao.2023` 报告的消融结果一致。两个模型的投影、卷积和门控完全相同，因此差异完全源于选择性本身。练习 :exref:`ex_mamba-longer-sequences` 将进一步测试零样本长度外推至 $4{,}096$ 个填充词元时的表现。
 
 <!--en:d256100e-->
 ### 对状态的贡献
@@ -347,7 +347,7 @@
 | **衰减速率** $\boldsymbol{\lambda}$ | $(H, N)$ | $-\exp(\text{log\_neg\_rate})$，每通道均初始化为 $-1, -2, \ldots, -N$ |
 
 <!--en:6789646f-->
-| **循环状态** $\mathbf{h}_t$ | $(H, N)$ | 由逐元素衰减 $e^{\Delta_{t,c}\lambda_{c,n}}$ 与秩-1 外积写入 $(\boldsymbol{\Delta}_t \odot \mathbf{x}_t)\mathbf{B}_t^\top$ 更新 |
+| **循环状态** $\mathbf{h}_t$ | $(H, N)$ | 由按元素衰减 $e^{\Delta_{t,c}\lambda_{c,n}}$ 与秩-1 外积写入 $(\boldsymbol{\Delta}_t \odot \mathbf{x}_t)\mathbf{B}_t^\top$ 更新 |
 
 <!--en:59c4e371-->
 ::: {.slide title="完整 Mamba 块的解剖"}

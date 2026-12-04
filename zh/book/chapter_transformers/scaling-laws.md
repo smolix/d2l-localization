@@ -120,7 +120,7 @@ XLA 的代价分析会在 CPU 上统计已编译程序的浮点运算次数。
 由于 $\alpha \approx \beta \approx 0.34\text{--}0.37$，指数满足 $a \approx b \approx 0.5$：当训练算力 $C$ 增至 $100\times$ 时，模型规模 $N^*$ 与训练词元数 $D^*$ 均增至 $\sim 10\times$，从而使算力最优比例 $D^* / N^* \approx 20$ 词元/参数大致保持不变。
 
 <!--en:c3d85ec4-->
-这并非该问题的首个答案。两年前，:citet:`kaplan2020scaling` 拟合了同类型的幂律，结论却是新增算力应大部分投入模型：$N^* \propto C^{0.73}$，留给数据的只有 $D^* \propto C^{0.27}$（:numref:`fig_mdl-transformers-kaplan-chinchilla`）。两项研究分歧的主因在于学习率调度。Kaplan 等对所有运行使用同一条调度，并从尚未完成衰减的中间检查点读取较小词元预算的损失。这会让较少词元上的训练显得比实际更差，从而显得数据带来的帮助偏小。此外他们的模型也较小，至多 $1.5\textrm{B}$ 参数。Hoffmann 等则训练了高达 $16\textrm{B}$ 参数的模型，并将余弦调度与每次运行的长度相匹配。上面我们的网格也采取了同样做法，因此 15 次运行各自拥有独立的余弦周期（:exref:`ex_scaling-laws-frozen-learning-rate` 测量了不这样做的后果）。
+这并非该问题的首个答案。两年前，:citet:`kaplan2020scaling` 拟合了同类型的幂律，结论却是新增算力应大部分投入模型：$N^* \propto C^{0.73}$，留给数据的只有 $D^* \propto C^{0.27}$（:numref:`fig_mdl-transformers-kaplan-chinchilla`）。两项研究分歧的主因在于学习率调度。Kaplan 等对所有运行使用同一条调度，并从尚未完成衰减的中间检查点读取较小词元预算的损失。这会让较少词元上的训练显得比实际更差，从而显得数据带来的帮助偏小。此外他们的模型也较小，至多 $1.5\textrm{B}$ 参数。Hoffmann 等则训练了高达 $16\textrm{B}$ 参数的模型，并将余弦调度与每次运行的长度相匹配。上面我们的网格也采取了同样做法，因此 15 次运行各自拥有独立的余弦周期（练习 :exref:`ex_scaling-laws-frozen-learning-rate` 测量了不这样做的后果）。
 
 <!--en:6bd3bd5e-->
 ![两种已发表指数 $0.73$（Kaplan 等）与 $0.5$（Hoffmann 等）下算力最优模型规模随训练算力的变化。两条直线在 $10^{18}$ FLOPs 处穿过同一模型，仅斜率取自各自论文。预算扩大 $100\times$ 时，前者要求模型扩大 $29\times$，后者仅要求扩大 $10\times$。方块标记 Chinchilla。](../img/mdl-transformers-kaplan-chinchilla.svg)

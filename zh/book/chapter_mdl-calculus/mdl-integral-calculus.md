@@ -11,7 +11,7 @@
 这些问题的意义远不止于钟形曲线。连续变量上的每一个概率与每一个期望损失都是这种面积。通过随机采样训练模型——正如变分自编码器与策略梯度方法所做的那样——还需要将此类面积关于模型参数求导。
 
 <!--en:c8aae28d-->
-我们的策略很简单：把面积切成薄片，把各片面积相加，再让薄片宽度趋于零。这一极限就是积分。微积分基本定理随后用求导的逆运算取代了这种无穷累加，从而一行之内就能解决大多数积分。但它解决不了钟形曲线，其归一化常数 $\sqrt{2\pi}$ 需要绕道二维空间才能求出。三个核心结论撑起全节：基本定理 :eqref:`eq_mdl-ftc`、多元变量替换公式 :eqref:`eq_mdl-change_var_nd` 以及高斯积分 :eqref:`eq_mdl-gaussian-integral`。如果你已熟悉大学一年级微积分，可以略读至 :numref:`subsec_mdl-improper-integrals`。对含参积分求导建立在所有这些工具之上，将在 :numref:`sec_mdl-expectation-gradients` 单独成节讨论。本节略去测度论与 Lebesgue 积分，有兴趣的读者请参阅 :numref:`sec_mdl-calculus-further-reading`。
+我们的策略很简单：把面积切成薄片，把各片面积相加，再让薄片宽度趋于零。这一极限就是积分。微积分基本定理随后用求导的逆运算取代了这种无穷累加，从而一行之内就能解决大多数积分。但它解决不了钟形曲线，其归一化常数 $\sqrt{2\pi}$ 需要绕道二维空间才能求出。三个核心结论撑起全节：基本定理 :eqref:`eq_mdl-ftc`、多元变量替换公式（:eqref:`eq_mdl-change_var_nd`）以及高斯积分 :eqref:`eq_mdl-gaussian-integral`。如果你已熟悉大学一年级微积分，可以略读至 :numref:`subsec_mdl-improper-integrals`。对含参积分求导建立在所有这些工具之上，将在 :numref:`sec_mdl-expectation-gradients` 单独成节讨论。本节略去测度论与 Lebesgue 积分，有兴趣的读者请参阅 :numref:`sec_mdl-calculus-further-reading`。
 
 <!--en:2211b404-->
 ## 定积分
@@ -369,7 +369,7 @@ $\epsilon$ 每缩小十倍，误差也随之缩小十倍，且每个和都低于
    :exlabel:`ex_mdl-integral-calculus-order-of-integration`
 
 <!--en:b46b3b27-->
-1. **高斯归一化常数与矩**。正文归一化了标准正态分布，并用钟形权重的 Stein 恒等式 :eqref:`eq_mdl-stein-1d` 计算了其各阶矩。设 $p(x)=\tfrac{1}{\sqrt{2\pi\sigma^2}}\exp\bigl(-\tfrac{(x-\mu)^2}{2\sigma^2}\bigr)$（$\sigma>0$）。
+1. **高斯归一化常数与矩**。正文归一化了标准正态分布，并用钟形权重的 Stein 恒等式（:eqref:`eq_mdl-stein-1d`）计算了其各阶矩。设 $p(x)=\tfrac{1}{\sqrt{2\pi\sigma^2}}\exp\bigl(-\tfrac{(x-\mu)^2}{2\sigma^2}\bigr)$（$\sigma>0$）。
     1. 作换元 $x=\mu+\sigma z$ 并利用 :eqref:`eq_mdl-normal-normalizer` 证明 $p$ 已归一化。密度 $\tfrac{1}{\sqrt\pi}e^{-x^2}$ 对应的 $\mu$ 与 $\sigma^2$ 是多少？
     1. 设 $X$ 具有密度 $p$，$g$ 连续可微且当 $x\to\pm\infty$ 时 $g(x)\,p(x)\to 0$。利用 $p'(x)=-\tfrac{x-\mu}{\sigma^2}\,p(x)$ 与分部积分证明
 

@@ -74,7 +74,7 @@
 ### 正规方程
 
 <!--en:336a4300-->
-首先，我们可以通过向设计矩阵拼接一列全 $1$ 常数，将标量偏置 $b$ 吸收进权重向量：每个输入变为 $(\mathbf{x}^{(i)}, 1)^\top \in \mathbb{R}^{d+1}$，参数向量变为 $(\mathbf{w}, b)^\top \in \mathbb{R}^{d+1}$（或者等价地，用样本均值分别中心化 $\mathbf{X}$ 和 $\mathbf{y}$；见 :exref:`ex_linear-regression-centering`）。用这一增广记号书写 $\mathbf{X}$ 和 $\mathbf{w}$，损失函数简洁地写作
+首先，我们可以通过向设计矩阵连结一列全 $1$ 常数，将标量偏置 $b$ 吸收进权重向量：每个输入变为 $(\mathbf{x}^{(i)}, 1)^\top \in \mathbb{R}^{d+1}$，参数向量变为 $(\mathbf{w}, b)^\top \in \mathbb{R}^{d+1}$（或者等价地，用样本均值分别中心化 $\mathbf{X}$ 和 $\mathbf{y}$；见练习 :exref:`ex_linear-regression-centering`）。用这一增广记号书写 $\mathbf{X}$ 和 $\mathbf{w}$，损失函数简洁地写作
 
 <!--en:767b83e5-->
 只要 $\mathbf{X}^\top\mathbf{X}$ 可逆（当且仅当 $\mathbf{X}$ 的各列线性无关时成立，这要求 $n \geq d$），我们无需任何求导，仅凭纯代数配方就能找到它的全局最小值。定义 $\hat{\mathbf{w}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$，满足 $\mathbf{X}^\top\mathbf{X}\hat{\mathbf{w}} = \mathbf{X}^\top\mathbf{y}$。在范数内部同时加上和减去 $\mathbf{X}\hat{\mathbf{w}}$ 并展开平方，得到
@@ -86,7 +86,7 @@
 它对*每一个* $\mathbf{w}$ 都恒等于零。剩下的只是两个非负平方范数之和。第一项 $\|\mathbf{y} - \mathbf{X}\hat{\mathbf{w}}\|_2^2$ 完全不依赖 $\mathbf{w}$；第二项 $\|\mathbf{X}(\hat{\mathbf{w}} - \mathbf{w})\|_2^2$ 当且仅当 $\mathbf{w} = \hat{\mathbf{w}}$ 时为零（因为 $\mathbf{X}$ 列满秩）。因此 $\hat{\mathbf{w}}$ 是唯一的全局极小值点。我们也可以通过微积分令梯度 $\nabla_{\mathbf{w}} L(\mathbf{w}) = -\frac{1}{n}\mathbf{X}^\top(\mathbf{y} - \mathbf{X}\mathbf{w})$ 为零得到同一方程，即经典的*正规方程*：
 
 <!--en:c69aa201-->
-当 $\mathbf{X}$ 的各列线性相关时（例如存在冗余特征或 $d > n$），$\mathbf{X}^\top\mathbf{X}$ 奇异：最小二乘极小值点依然存在，但有无穷多个权重向量达到相同的最小损失（见 :exref:`ex_linear-regression-singular-design-matrix`）。
+当 $\mathbf{X}$ 的各列线性相关时（例如存在冗余特征或 $d > n$），$\mathbf{X}^\top\mathbf{X}$ 奇异：最小二乘极小值点依然存在，但有无穷多个权重向量达到相同的最小损失（见练习 :exref:`ex_linear-regression-singular-design-matrix`）。
 
 <!--en:9b7f0e80-->
 在代码中，你几乎永远不应该显式构造 $(\mathbf{X}^\top\mathbf{X})^{-1}$；专用的最小二乘求解器（`lstsq`）采用 QR 或 SVD 分解，在相近开销下数值稳定性高得多。下面我们在 :numref:`sec_calculus` 的三点直线模型上验证正规方程：输入为 $0, 1, 2$、标签为 $1, 1, 0$、增广行为 $(1, \textrm{input})$，从而 $\hat{\mathbf{w}} = (w_1, w_2)^\top = (7/6, -1/2)^\top$ 中截距在前、斜率在后。我们同时检验残差向量 $\mathbf{r} = \mathbf{X}\hat{\mathbf{w}} - \mathbf{y} = (1/6, -1/3, 1/6)^\top$ 在 `float32` 精度内满足 $\mathbf{X}^\top\mathbf{r} = \mathbf{0}$：
@@ -209,22 +209,22 @@
 | 实数值，性质良好的噪声 | 高斯分布 | 平方误差（本节） | $y$ 的均值 |
 
 <!--en:bb73e177-->
-| 实数值，含离群点或重尾 | 拉普拉斯分布 | 绝对误差（:exref:`ex_linear-regression-laplace-noise`） | $y$ 的中位数 |
+| 实数值，含离群点或重尾 | 拉普拉斯分布 | 绝对误差（练习 :exref:`ex_linear-regression-laplace-noise`） | $y$ 的中位数 |
 
 <!--en:58dcb058-->
-| 正数，乘性波动（如价格） | $\log y$ 上的高斯分布 | $\log y$ 上的平方误差（:exref:`ex_linear-regression-beyond-gaussian-noise`） | $\log y$ 的均值 |
+| 正数，乘性波动（如价格） | $\log y$ 上的高斯分布 | $\log y$ 上的平方误差（练习 :exref:`ex_linear-regression-beyond-gaussian-noise`） | $\log y$ 的均值 |
 
 <!--en:8dde0231-->
-| 计数（销量、到达人数） | 泊松分布 | $\nu(\mathbf{x}) - y \log \nu(\mathbf{x})$（:exref:`ex_linear-regression-counting-apples`） | $y$ 的均值 |
+| 计数（销量、到达人数） | 泊松分布 | $\nu(\mathbf{x}) - y \log \nu(\mathbf{x})$（练习 :exref:`ex_linear-regression-counting-apples`） | $y$ 的均值 |
 
 <!--en:0c768553-->
-- **重尾离群点（拉普拉斯噪声 $\rightarrow$ $\ell_1$ 损失）**：若偶发的损坏测量产生极端离群点，$(\hat{y} - y)^2$ 的二次增长会让单个坏点把拟合直线大幅拉偏。改用具有更重指数尾部的拉普拉斯分布 $p(\epsilon) = \frac{1}{2\tau}\exp(-|\epsilon|/\tau)$ 对噪声建模，负对数似然便化为*绝对误差*（$\ell_1$）损失 $|\hat{y} - y|$（见 :exref:`ex_linear-regression-laplace-noise`），无论离群点偏离多远，其梯度大小恒为 $\pm 1$。
+- **重尾离群点（拉普拉斯噪声 $\rightarrow$ $\ell_1$ 损失）**：若偶发的损坏测量产生极端离群点，$(\hat{y} - y)^2$ 的二次增长会让单个坏点把拟合直线大幅拉偏。改用具有更重指数尾部的拉普拉斯分布 $p(\epsilon) = \frac{1}{2\tau}\exp(-|\epsilon|/\tau)$ 对噪声建模，负对数似然便化为*绝对误差*（$\ell_1$）损失 $|\hat{y} - y|$（见练习 :exref:`ex_linear-regression-laplace-noise`），无论离群点偏离多远，其梯度大小恒为 $\pm 1$。
 
 <!--en:e2e5578b-->
 - **兼顾平滑极小值与离群点稳健性（Huber 损失）**：由于 $|\hat{y} - y|$ 在零点处有尖角，导数在 $-1$ 与 $+1$ 之间跳变，从业者常使用 *Huber 损失*，将小残差（$|\hat{y} - y| \leq \delta$）处的二次碗与大残差（$|\hat{y} - y| > \delta$）处的线性斜坡拼接在一起。
 
 <!--en:dc8379fd-->
-- **计数数据（泊松噪声）**：当目标 $y \in \{0, 1, 2, \ldots\}$ 为离散计数（如每日到店顾客数）时，泊松似然导出其专属的凸负对数似然（见 :exref:`ex_linear-regression-counting-apples`）。
+- **计数数据（泊松噪声）**：当目标 $y \in \{0, 1, 2, \ldots\}$ 为离散计数（如每日到店顾客数）时，泊松似然导出其专属的凸负对数似然（见练习 :exref:`ex_linear-regression-counting-apples`）。
 
 <!--en:76fe0f6d-->
 ![三种回归损失函数（右图）以及前两者在最大似然下对应的噪声密度 $p(\epsilon) \propto \exp(-l(\epsilon))$（左图）：平方误差（高斯分布）与绝对误差（拉普拉斯分布），以及介于两者之间的 Huber 损失。对数坐标插图展示了更重的拉普拉斯尾部。](../img/mdl-linreg-loss-menu.svg)
@@ -354,7 +354,7 @@
 - **形状对齐**：设计矩阵 $\mathbf{X} \in \mathbb{R}^{n \times d}$ 乘以列向量 $\mathbf{w} \in \mathbb{R}^{d \times 1}$ 得到形状为 $(n, 1)$ 的 $\mathbf{X}\mathbf{w}$，再通过广播将 $b$ 加到全部 $n$ 行上。
 
 <!--en:835ae5b7-->
-- **吸收偏置**：拼接一列全 1 向量构成 $\tilde{\mathbf{X}} = [\mathbf{X}, \mathbf{1}] \in \mathbb{R}^{n \times (d+1)}$，即可将仿射映射化简为单次矩阵乘法 $\tilde{\mathbf{X}}\tilde{\mathbf{w}}$。
+- **吸收偏置**：连结一列全 1 向量构成 $\tilde{\mathbf{X}} = [\mathbf{X}, \mathbf{1}] \in \mathbb{R}^{n \times (d+1)}$，即可将仿射映射化简为单次矩阵乘法 $\tilde{\mathbf{X}}\tilde{\mathbf{w}}$。
 
 <!--en:1f79084f-->
 ::: {.slide title="平方误差损失函数"}

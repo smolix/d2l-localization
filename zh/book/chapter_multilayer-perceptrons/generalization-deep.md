@@ -50,7 +50,7 @@
 ### 容量界的局限与归纳偏置
 
 <!--en:a90b446d-->
-由于该 MLP 在真实总体误差为 $\epsilon(f) = 0.90$ 的随机标签上也能取得零训练误差（$\epsilon_{\mathcal{S}}(f) = 0$），*任何*仅依赖假设类 $\mathcal{F}$、形如 $\epsilon(f) \leq \epsilon_{\mathcal{S}}(f) + B(\mathcal{F}, n, \delta)$ 的分布无关界都必然满足 $B(\mathcal{F}, n, \delta) \geq 0.90$，因而在真实标签上同样形同虚设（见 :exref:`ex_generalization-deep-complexity`）。
+由于该 MLP 在真实总体误差为 $\epsilon(f) = 0.90$ 的随机标签上也能取得零训练误差（$\epsilon_{\mathcal{S}}(f) = 0$），*任何*仅依赖假设类 $\mathcal{F}$、形如 $\epsilon(f) \leq \epsilon_{\mathcal{S}}(f) + B(\mathcal{F}, n, \delta)$ 的分布无关界都必然满足 $B(\mathcal{F}, n, \delta) \geq 0.90$，因而在真实标签上同样形同虚设（见练习 :exref:`ex_generalization-deep-complexity`）。
 
 <!--en:f8ea95b9-->
 根据*没有免费午餐定理*（no free lunch theorem）:cite:`Wolpert.1996`，没有任何学习器能在所有分布上都泛化；泛化取决于学习器的*归纳偏置*（inductive bias）——即在无穷多个插值函数中偏好哪一个——是否契合真实数据的结构，正如 1-近邻分类器虽然 $100\%$ 插值训练数据，只要相邻输入共享标签就能良好泛化 :cite:`Cover.Hart.1967`。
@@ -110,7 +110,7 @@
 ### 逻辑损失下的最大间隔分类
 
 <!--en:13a028a2-->
-在线性可分的二元分类数据（$y_i \in \{-1, +1\}$）上使用逻辑（交叉熵）损失 $\sum_i \log(1 + \exp(-y_i \mathbf{w}^\top\mathbf{x}_i))$ 时，随着 $t \to \infty$，有 $\|\mathbf{w}_t\|_2 \to \infty$；:citet:`Soudry.Hoffer.Nacson.ea.2018` 证明*方向* $\mathbf{w}_t / \|\mathbf{w}_t\|_2$ 以 $1/\log t$ 的速率收敛到硬间隔 SVM 的*最大间隔分离超平面*（:numref:`fig_mdl-mlp-max-margin`），因为间隔最小的支持向量主导了 $\log(1 + e^{-m})$ 指数衰减的尾部（关于层重缩放如何使多层 ReLU 网络中的参数范数间隔变得复杂，见 :exref:`ex_generalization-deep-implicit-bias`）。
+在线性可分的二元分类数据（$y_i \in \{-1, +1\}$）上使用逻辑（交叉熵）损失 $\sum_i \log(1 + \exp(-y_i \mathbf{w}^\top\mathbf{x}_i))$ 时，随着 $t \to \infty$，有 $\|\mathbf{w}_t\|_2 \to \infty$；:citet:`Soudry.Hoffer.Nacson.ea.2018` 证明*方向* $\mathbf{w}_t / \|\mathbf{w}_t\|_2$ 以 $1/\log t$ 的速率收敛到硬间隔 SVM 的*最大间隔分离超平面*（:numref:`fig_mdl-mlp-max-margin`），因为间隔最小的支持向量主导了 $\log(1 + e^{-m})$ 指数衰减的尾部（关于层重缩放如何使多层 ReLU 网络中的参数范数间隔变得复杂，见练习 :exref:`ex_generalization-deep-implicit-bias`）。
 
 <!--en:15bbbbb2-->
 ![线性可分逻辑回归上的梯度下降以对数速率将 $\mathbf{w}_t / \|\mathbf{w}_t\|_2$ 旋转至最大间隔超平面（左），这一过程在训练准确率达到 $100\%$ 后仍长期持续（右）。](../img/mdl-mlp-max-margin.svg)
@@ -122,10 +122,10 @@
 即使 MLP 拥有足以记住错误标签的容量，梯度下降也会*先学习干净的结构化模式*，*随后很久才记住标签噪声* :cite:`Arpit.Jastrzebski.Ballas.ea.2017`。我们将含 $1{,}000$ 张图像的训练集中 $20\%$ 的标签替换为错误标签，并在 200 轮训练中分别跟踪干净训练样本、错标训练样本（按其被破坏后的标签计分）以及 $1{,}000$ 张干净验证图像上的准确率：
 
 <!--en:e81d015c-->
-到第 20 轮时，MLP 已正确分类超过 $80\%$ 的干净训练图像，而仅记住了不到 $20\%$ 的错误标签；验证准确率正是在这一早期窗口内达到峰值，之后才因后期记住噪声而下滑。*早停*（early stopping）是指在验证集性能在指定的*耐心*（patience）窗口内持续未见提升时停止训练（见 :exref:`ex_generalization-deep-patience`），并恢复验证集上表现最佳的检查点；这种方法既能挽回若干个百分点的测试准确率，又能节省计算开销（在线性最小二乘中，其作用类似于 $\ell_2$ 权重衰减；见 :exref:`ex_generalization-deep-early-stopping-ridge`）：
+到第 20 轮时，MLP 已正确分类超过 $80\%$ 的干净训练图像，而仅记住了不到 $20\%$ 的错误标签；验证准确率正是在这一早期窗口内达到峰值，之后才因后期记住噪声而下滑。*早停*（early stopping）是指在验证集性能在指定的*耐心*（patience）窗口内持续未见提升时停止训练（见练习 :exref:`ex_generalization-deep-patience`），并恢复验证集上表现最佳的检查点；这种方法既能挽回若干个百分点的测试准确率，又能节省计算开销（在线性最小二乘中，其作用类似于 $\ell_2$ 权重衰减；见练习 :exref:`ex_generalization-deep-early-stopping-ridge`）：
 
 <!--en:bb6d2653-->
-早停的一个著名例外是*顿悟*（grokking）:cite:`Power.Burda.Edwards.ea.2022`（:numref:`fig_grokking`，:exref:`ex_generalization-deep-grokking`）：在小型算法任务（如模加法）上使用权重衰减训练网络时，网络会迅速记住训练表，但验证准确率在长达 $100\times$ 的训练时间里始终接近随机猜测水平，随后才突然跃升至 $100\%$。
+早停的一个著名例外是*顿悟*（grokking）:cite:`Power.Burda.Edwards.ea.2022`（:numref:`fig_grokking`，练习 :exref:`ex_generalization-deep-grokking`）：在小型算法任务（如模加法）上使用权重衰减训练网络时，网络会迅速记住训练表，但验证准确率在长达 $100\times$ 的训练时间里始终接近随机猜测水平，随后才突然跃升至 $100\%$。
 
 <!--en:e316326b-->
 ![顿悟（:citet:`Power.Burda.Edwards.ea.2022`）：在模运算任务上，训练准确率在 $\sim 10^3$ 步内即趋于饱和，而验证准确率直到 $\sim 10^5$ 步之后才跃升至泛化水平。](../img/mdl-mlp-grokking.svg)

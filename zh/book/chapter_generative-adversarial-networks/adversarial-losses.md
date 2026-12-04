@@ -131,7 +131,7 @@
 | 对数损失 / $f$-GAN（:numref:`sec_basic_gan`、:numref:`sec_gan_objectives`） | $\log(p/q)$ 或 $f'(p/q)$ | 单样本分类 | 无约束 | 饱和 |
 
 <!--en:46b71a03-->
-| 合页（:numref:`sec_gan_objectives`） | $\operatorname{sign}\log(p/q)$ | 间隔分类 | 无约束（或谱归一化） | 饱和（$\kappa$-Lipschitz 评判器下在 $2/\kappa$ 内线性） |
+| 合页（:numref:`sec_gan_objectives`） | $\operatorname{sign}\log(p/q)$ | 间隔分类 | 无约束（或谱规范化） | 饱和（$\kappa$-Lipschitz 评判器下在 $2/\kappa$ 内线性） |
 
 <!--en:77c406fa-->
 | MMD（:numref:`sec_gan_objectives`） | 核平滑的 $p - q$（见证函数） | 均值之差 | RKHS 单位球 | 核带宽 $s$ 内梯度非零 |
@@ -431,7 +431,7 @@
 | **Logistic / $f$-GAN（§{sec_basic_gan}–§{num:sec_gan_objectives}）** | $\log(p/q)$ 或 $f'(p/q)$ | 单样本分类 | 无约束 | 饱和（$\mathrm{JS} = \log 2$） |
 
 <!--en:d4917dfe-->
-| **合页（§{sec_gan_objectives}）** | $\operatorname{sign}(\log(p/q))$ | 间隔分类 | 无约束或谱归一化 | 饱和（$\kappa$-Lip 下在 $2/\kappa$ 内线性） |
+| **合页（§{sec_gan_objectives}）** | $\operatorname{sign}(\log(p/q))$ | 间隔分类 | 无约束或谱规范化 | 饱和（$\kappa$-Lip 下在 $2/\kappa$ 内线性） |
 
 <!--en:0f68cdd7-->
 | **MMD（§{sec_gan_objectives}）** | 核平滑的 $p - q$ | 均值之差 | RKHS 单位球（无评判器网） | 核带宽 $s$ 内非零 |
@@ -482,7 +482,7 @@
 **解答**：
 
 <!--en:e49cd810-->
-3. **（a）**使用多步扩散/流回归（以获广泛覆盖与稳定扩展），而**（b）**单步扩散蒸馏（ADD/DMD2）与**（c）**潜在自编码器解码器（VQGAN/SD-VAE）均将回归/感知锚点与**对抗评判器**配对，以防条件均值模糊。
+3. （**a**）使用多步扩散/流回归（以获广泛覆盖与稳定扩展），而（**b**）单步扩散蒸馏（ADD/DMD2）与（**c**）潜在自编码器解码器（VQGAN/SD-VAE）均将回归/感知锚点与**对抗评判器**配对，以防条件均值模糊。
 
 <!--en:ef74c836-->
 ::: {.slide title="小结：超越 GAN 的对抗损失"}

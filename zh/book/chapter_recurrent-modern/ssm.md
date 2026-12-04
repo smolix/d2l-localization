@@ -47,7 +47,7 @@ SSM 层通过对 $d$ 维输入序列的每个坐标（*通道*）独立运行一
 ![零阶保持将实速率 $\lambda < 0$ 转为每步衰减 $\bar{a} = e^{-\Delta|\lambda|}$，仅取决于乘积 $\Delta|\lambda|$。标签给出以步为单位的半衰期 $\ln 2 / (\Delta|\lambda|)$。阴影带为 S4D 初始化覆盖的范围，其中 $\Delta$ 介于 0.001 与 0.1 之间，$|\lambda|$ 介于 1 与 16 之间。](../img/mdl-modernrnn-discretization.svg)
 
 <!--en:a8e4daf6-->
-对对角矩阵 $\mathbf{A}$，ZOH 逐元素生效：$\bar{a}_n = e^{\Delta \lambda_n}$ 且 $\bar{b}_n = (e^{\Delta \lambda_n} - 1) b_n / \lambda_n$（通过 `expm1` 计算以避免 $\Delta\lambda_n$ 很小时的灾难性相消；稠密矩阵指数 $\bar{\mathbf{A}} = e^{\Delta\mathbf{A}}$ 见 :numref:`subsec_mdl-ode-driven-linear`）。
+对对角矩阵 $\mathbf{A}$，ZOH 按元素生效：$\bar{a}_n = e^{\Delta \lambda_n}$ 且 $\bar{b}_n = (e^{\Delta \lambda_n} - 1) b_n / \lambda_n$（通过 `expm1` 计算以避免 $\Delta\lambda_n$ 很小时的灾难性相消；稠密矩阵指数 $\bar{\mathbf{A}} = e^{\Delta\mathbf{A}}$ 见 :numref:`subsec_mdl-ode-driven-linear`）。
 
 <!--en:775ff312-->
 实值 S4D 将速率初始化为 $\lambda_n = -n$（$n = 1, \ldots, N$，即 HiPPO 勒让德投影矩阵的对角元 :cite:`Gu.Dao.Ermon.ea.2020`），并从 $[0.001, 0.1]$ 对数均匀抽取每个通道的步长 $\Delta$。取 $N = 16$ 时，初始半衰期从不足半步（$\Delta = 0.1, \lambda = -16$）跨越至 693 步（$\Delta = 0.001, \lambda = -1$），在走第一步梯度更新之前就覆盖了 :numref:`fig_ssm_discretization` 的阴影带。

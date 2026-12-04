@@ -26,7 +26,7 @@
 **定理（奇异值分解）**。*任意实 $m\times n$ 矩阵 $\mathbf{A}$ 都可写作*
 
 <!--en:065d86f6-->
-*其中 $\mathbf{U}\in\mathbb{R}^{m\times m}$ 与 $\mathbf{V}\in\mathbb{R}^{n\times n}$ 为正交矩阵（$\mathbf{U}^\top\mathbf{U}=\mathbf{I}$，$\mathbf{V}^\top\mathbf{V}=\mathbf{I}$），而 $\boldsymbol{\Sigma}\in\mathbb{R}^{m\times n}$ 除主对角线上的非负元素 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_{\min(m,n)}\ge0$ 外其余元素皆为零。*$\mathbf{V}$ 的各列 $\mathbf{v}_i$ 称为*右奇异向量*，$\mathbf{U}$ 的各列 $\mathbf{u}_i$ 称为*左奇异向量*，对角元素 $\sigma_i$ 称为*奇异值*。
+*其中 $\mathbf{U}\in\mathbb{R}^{m\times m}$ 与 $\mathbf{V}\in\mathbb{R}^{n\times n}$ 为正交矩阵（$\mathbf{U}^\top\mathbf{U}=\mathbf{I}$，$\mathbf{V}^\top\mathbf{V}=\mathbf{I}$），而 $\boldsymbol{\Sigma}\in\mathbb{R}^{m\times n}$ 除主对角线上的非负元素 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_{\min(m,n)}\ge0$ 外其余元素皆为零*。$\mathbf{V}$ 的各列 $\mathbf{v}_i$ 称为*右奇异向量*，$\mathbf{U}$ 的各列 $\mathbf{u}_i$ 称为*左奇异向量*，对角元素 $\sigma_i$ 称为*奇异值*。
 
 <!--en:5901abc9-->
 从几何上看，*任意*矩阵——无论形状如何——都只是一次正交变换、接一次对角拉伸、再接第二次正交变换。写出 $\mathbf{A}\mathbf{V}=\mathbf{U}\boldsymbol{\Sigma}$ 并读出第 $i$ 列，即可清晰看到它在每个方向上的作用：
@@ -224,10 +224,10 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 ![$n=3$、$k=1$ 时 Eckart–Young 定理背后的维数计数：平面 $\ker\mathbf{B}$ 与前两个右奇异向量张成的平面必交于一条直线。在该直线上 $\mathbf{B}$ 为零，而 $\mathbf{A}$ 仍至少拉伸 $\sigma_2$ 倍。](../img/mdl-la-svd-dimension-count.svg)
 
 <!--en:900e34e7-->
-**证明（谱范数）**。*首先，截断达到 $\sigma_{k+1}$。*残差 $\mathbf{A}-\mathbf{A}_k=\sum_{i>k}\sigma_i\mathbf{u}_i\mathbf{v}_i^\top$ 本身已是紧凑 SVD 形式，最大奇异值为 $\sigma_{k+1}$，因此由 :eqref:`eq_mdl-sigma1-variational` 有 $\|\mathbf{A}-\mathbf{A}_k\|_2=\sigma_{k+1}$。同样，由 :eqref:`eq_mdl-frobenius-singular` 有 $\|\mathbf{A}-\mathbf{A}_k\|_F^2=\sum_{i>k}\sigma_i^2$。
+**证明（谱范数）**。*首先，截断达到 $\sigma_{k+1}$*。残差 $\mathbf{A}-\mathbf{A}_k=\sum_{i>k}\sigma_i\mathbf{u}_i\mathbf{v}_i^\top$ 本身已是紧凑 SVD 形式，最大奇异值为 $\sigma_{k+1}$，因此由 :eqref:`eq_mdl-sigma1-variational` 有 $\|\mathbf{A}-\mathbf{A}_k\|_2=\sigma_{k+1}$。同样，由 :eqref:`eq_mdl-frobenius-singular` 有 $\|\mathbf{A}-\mathbf{A}_k\|_F^2=\sum_{i>k}\sigma_i^2$。
 
 <!--en:7357527d-->
-*其次，没有秩不超过 $k$ 的矩阵能做得更好。*若 $k\ge r$，误差为零，无需证明；故设 $k<r$ 且 $\operatorname{rank}\mathbf{B}\le k$。由秩–零度定理（:numref:`sec_mdl-linear-maps`），零空间 $\mathcal{K}=\ker\mathbf{B}$ 的维数至少为 $n-k$。同时，前 $k+1$ 个右奇异向量的张成 $\mathcal{V}=\operatorname{span}\{\mathbf{v}_1,\ldots,\mathbf{v}_{k+1}\}$ 维数为 $k+1$。由于这两维数之和大于 $n$，两个子空间必共享一个非零向量：
+*其次，没有秩不超过 $k$ 的矩阵能做得更好*。若 $k\ge r$，误差为零，无需证明；故设 $k<r$ 且 $\operatorname{rank}\mathbf{B}\le k$。由秩–零度定理（:numref:`sec_mdl-linear-maps`），零空间 $\mathcal{K}=\ker\mathbf{B}$ 的维数至少为 $n-k$。同时，前 $k+1$ 个右奇异向量的张成 $\mathcal{V}=\operatorname{span}\{\mathbf{v}_1,\ldots,\mathbf{v}_{k+1}\}$ 维数为 $k+1$。由于这两维数之和大于 $n$，两个子空间必共享一个非零向量：
 
 <!--en:adafd794-->
 其中等号为两个子空间的维数公式，不等号利用了 $\dim(\mathcal{K}+\mathcal{V})\le n$。（为验证维数公式，将 $\mathcal{K}\cap\mathcal{V}$ 的一组基分别扩充为 $\mathcal{K}$ 的基与 $\mathcal{V}$ 的基；合并后的向量线性无关、张成 $\mathcal{K}+\mathcal{V}$，且个数为 $\dim\mathcal{K}+\dim\mathcal{V}-\dim(\mathcal{K}\cap\mathcal{V})$。）任取单位向量 $\mathbf{x}\in\mathcal{K}\cap\mathcal{V}$，将其展开为 $\mathbf{x}=\sum_{i\le k+1}c_i\mathbf{v}_i$（$\sum_i c_i^2=1$）。此时 $\mathbf{B}\mathbf{x}=\mathbf{0}$，再利用 $\mathbf{A}\mathbf{v}_i=\sigma_i\mathbf{u}_i$ 与 $\mathbf{u}_i$ 的标准正交性，得
@@ -398,10 +398,10 @@ $\mathbf{A}$ 将哪些输入压缩为零，又能到达哪些输出？在 :numre
 输出印证了手算结果：解从 $(1,1)$ 跳到 $(0,2)$，且 $\kappa(\mathbf{K})\approx40{,}002$。即便对不起眼的 $4\times2$ 直线拟合矩阵，$\kappa=7.47$，构造正规方程就已经把条件数推高至 $\kappa^2=55.8$。
 
 <!--en:482971da-->
-**条件数与碗的形状**。大条件数在优化中也会直接体现为狭长的等值面。对列满秩的最小二乘目标 $\tfrac12\|\mathbf{A}\mathbf{x}-\mathbf{b}\|^2$，其Hessian 矩阵为 $\mathbf{H}=\mathbf{A}^\top\mathbf{A}$，等值面是沿 $\mathbf{v}_i$ 方向半轴与 $1/\sigma_i$ 成正比的椭球。因此等值线的轴比为 $\kappa(\mathbf{A})$，而Hessian 矩阵本身的条件数为 $\kappa(\mathbf{A})^2$。在如此狭窄的山谷中，梯度下降会在陡峭的谷壁间来回之字形震荡，沿谷底推进缓慢（:numref:`fig_mdl-la-condition`），其由 $\kappa(\mathbf{H})$ 支配的收敛率将在 :numref:`sec_mdl-gradient-based-optimization` 中推导。
+**条件数与碗的形状**。大条件数在优化中也会直接体现为狭长的等值面。对列满秩的最小二乘目标 $\tfrac12\|\mathbf{A}\mathbf{x}-\mathbf{b}\|^2$，其 Hessian 矩阵为 $\mathbf{H}=\mathbf{A}^\top\mathbf{A}$，等值面是沿 $\mathbf{v}_i$ 方向半轴与 $1/\sigma_i$ 成正比的椭球。因此等值线的轴比为 $\kappa(\mathbf{A})$，而 Hessian 矩阵本身的条件数为 $\kappa(\mathbf{A})^2$。在如此狭窄的山谷中，梯度下降会在陡峭的谷壁间来回之字形震荡，沿谷底推进缓慢（:numref:`fig_mdl-la-condition`），其由 $\kappa(\mathbf{H})$ 支配的收敛率将在 :numref:`sec_mdl-gradient-based-optimization` 中推导。
 
 <!--en:4ca3db05-->
-![良态二次碗（$\kappa(\mathbf{H})=1.3$，等值线近乎圆形，路径几乎笔直）与病态二次碗（$\kappa(\mathbf{H})=18$，在狭长山谷中呈之字形轨迹）上的梯度下降。子图标题给出Hessian 矩阵的条件数 $\kappa(\mathbf{H})$；等值线的拉伸倍数为其平方根，在第二张图中约为 $4.2$ 倍。](../img/mdl-la-condition.svg)
+![良态二次碗（$\kappa(\mathbf{H})=1.3$，等值线近乎圆形，路径几乎笔直）与病态二次碗（$\kappa(\mathbf{H})=18$，在狭长山谷中呈之字形轨迹）上的梯度下降。子图标题给出 Hessian 矩阵的条件数 $\kappa(\mathbf{H})$；等值线的拉伸倍数为其平方根，在第二张图中约为 $4.2$ 倍。](../img/mdl-la-condition.svg)
 
 <!--en:9fe4db5b-->
 ## 深度学习中的 SVD
@@ -464,7 +464,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 我们的第三个问题问的是线性层最多能把输入拉伸多少，最大奇异值直接给出了答案。更广泛地说，完整奇异值谱告诉我们一个矩阵是否真正接近低秩。因此现代训练方案无需付出完整 SVD 的代价，就能界定、检视并近似奇异值。
 
 <!--en:87012e6f-->
-**谱归一化**。由 :eqref:`eq_mdl-sigma1-variational`，线性层 $\mathbf{x}\mapsto\mathbf{W}\mathbf{x}$ 满足 $\|\mathbf{W}\mathbf{x}-\mathbf{W}\mathbf{x}'\|\le\sigma_1\|\mathbf{x}-\mathbf{x}'\|$，当 $\mathbf{x}-\mathbf{x}'$ 与 $\mathbf{v}_1$ 对齐时取等。界定映射放大输入差异倍数的最小常数称为其 *Lipschitz 常数*，因此这里 Lipschitz 常数正是 $\sigma_1=\|\mathbf{W}\|_2$。将 $\mathbf{W}$ 除以 $\sigma_1$ 可把该层的拉伸封顶在 1，这一技术能稳定 GAN 判别器的训练 :cite:`Miyato.Kataoka.Koyama.ea.2018`。实践中不必做完整 SVD，而是通过对 $\mathbf{W}^\top\mathbf{W}$ 执行幂迭代来估计 $\sigma_1$（:numref:`subsec_mdl-power-iteration`）：交替执行 $\mathbf{u}\leftarrow\mathbf{W}\mathbf{v}$ 与 $\mathbf{v}\leftarrow\mathbf{W}^\top\mathbf{u}$ 并在每半步归一化，合起来相当于乘一次 $\mathbf{W}^\top\mathbf{W}$，以 $\|\mathbf{W}\mathbf{v}\|$ 作为 $\sigma_1$ 的估计。每轮将 $\mathbf{v}$ 拉近 $\mathbf{v}_1$，误差大致按 $(\sigma_2/\sigma_1)^2$ 缩小。:citet:`Miyato.Kataoka.Koyama.ea.2018` 通过实验发现，沿用上一步的向量做热启动时，每训练步只做一轮就足够了。（对卷积层，将卷积核重塑为二维矩阵可近似卷积的谱范数，尽管并非精确值。）
+**谱规范化**。由 :eqref:`eq_mdl-sigma1-variational`，线性层 $\mathbf{x}\mapsto\mathbf{W}\mathbf{x}$ 满足 $\|\mathbf{W}\mathbf{x}-\mathbf{W}\mathbf{x}'\|\le\sigma_1\|\mathbf{x}-\mathbf{x}'\|$，当 $\mathbf{x}-\mathbf{x}'$ 与 $\mathbf{v}_1$ 对齐时取等。界定映射放大输入差异倍数的最小常数称为其 *Lipschitz 常数*，因此这里 Lipschitz 常数正是 $\sigma_1=\|\mathbf{W}\|_2$。将 $\mathbf{W}$ 除以 $\sigma_1$ 可把该层的拉伸封顶在 1，这一技术能稳定 GAN 判别器的训练 :cite:`Miyato.Kataoka.Koyama.ea.2018`。实践中不必做完整 SVD，而是通过对 $\mathbf{W}^\top\mathbf{W}$ 执行幂迭代来估计 $\sigma_1$（:numref:`subsec_mdl-power-iteration`）：交替执行 $\mathbf{u}\leftarrow\mathbf{W}\mathbf{v}$ 与 $\mathbf{v}\leftarrow\mathbf{W}^\top\mathbf{u}$ 并在每半步归一化，合起来相当于乘一次 $\mathbf{W}^\top\mathbf{W}$，以 $\|\mathbf{W}\mathbf{v}\|$ 作为 $\sigma_1$ 的估计。每轮将 $\mathbf{v}$ 拉近 $\mathbf{v}_1$，误差大致按 $(\sigma_2/\sigma_1)^2$ 缩小。:citet:`Miyato.Kataoka.Koyama.ea.2018` 通过实验发现，沿用上一步的向量做热启动时，每训练步只做一轮就足够了。（对卷积层，将卷积核重塑为二维矩阵可近似卷积的谱范数，尽管并非精确值。）
 
 <!--en:c7346e11-->
 **度量谱衰减**。前面 0.39% 的 LoRA 数字假定了秩 8 足够。一个矩阵是否真正接近低秩完全取决于其奇异值衰减有多快，因此截断前应先测量。下面的代码单元对比了两个 $400\times500$ 矩阵：毫无结构的随机高斯矩阵，以及减去平均像素值后的猫照片。
@@ -485,7 +485,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 任意实矩阵 $\mathbf{A}$——无论形状如何——都存在一组标准正交输入基 $\{\mathbf{v}_i\}$ 与一组标准正交输出基 $\{\mathbf{u}_i\}$，在二者之间它的作用化为简单的非负拉伸序列 $\mathbf{A}\mathbf{v}_i=\sigma_i\mathbf{u}_i$（$\sigma_1\ge\sigma_2\ge\cdots\ge0$）。该分解通过对 Gram 矩阵 $\mathbf{A}^\top\mathbf{A}$ 应用谱定理得到，满足 $\sigma_i=\sqrt{\lambda_i(\mathbf{A}^\top\mathbf{A})}$。
 
 <!--en:4d7b1626-->
-从这一有序奇异值列表中，五个核心量随之而出：秩（正 $\sigma_i$ 的个数）、谱范数与 Frobenius 范数（$\|\mathbf{A}\|_2=\sigma_1$ 与 $\|\mathbf{A}\|_F^2=\sum_i\sigma_i^2$）、由截断 SVD $\mathbf{A}_k$ 给出的最优秩 $k$ 近似（Eckart–Young 定理，作用于中心化数据即为主成分分析）、返回最小范数最小二乘解的 Moore–Penrose 伪逆 $\mathbf{A}^{+}$，以及界定相对误差放大倍数的条件数 $\kappa=\sigma_1/\sigma_r$。在深度学习中，同一奇异值谱决定了低秩微调适配器的规模，定义了 Muon 所用的极因子，并给出了谱归一化所控制的 Lipschitz 常数。
+从这一有序奇异值列表中，五个核心量随之而出：秩（正 $\sigma_i$ 的个数）、谱范数与 Frobenius 范数（$\|\mathbf{A}\|_2=\sigma_1$ 与 $\|\mathbf{A}\|_F^2=\sum_i\sigma_i^2$）、由截断 SVD $\mathbf{A}_k$ 给出的最优秩 $k$ 近似（Eckart–Young 定理，作用于中心化数据即为主成分分析）、返回最小范数最小二乘解的 Moore–Penrose 伪逆 $\mathbf{A}^{+}$，以及界定相对误差放大倍数的条件数 $\kappa=\sigma_1/\sigma_r$。在深度学习中，同一奇异值谱决定了低秩微调适配器的规模，定义了 Muon 所用的极因子，并给出了谱规范化所控制的 Lipschitz 常数。
 
 <!--en:2294243a-->
 ## 练习
@@ -498,7 +498,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
    :exlabel:`ex_mdl-svd-low-rank-norms-singular-values`
 
 <!--en:acf48602-->
-1. **Weyl 扰动界**。一个更新 $\boldsymbol{\Delta}$（例如秩 $k$ LoRA 更新 $\mathbf{B}\mathbf{A}$，沿用原论文记号）会改变权重矩阵 $\mathbf{W}$ 的奇异值。:numref:`subsec_mdl-eckart-young` 中证明的 Weyl 不等式 :eqref:`eq_mdl-weyl-singular` 限制了它们的移动幅度。
+1. **Weyl 扰动界**。一个更新 $\boldsymbol{\Delta}$（例如秩 $k$ LoRA 更新 $\mathbf{B}\mathbf{A}$，沿用原论文记号）会改变权重矩阵 $\mathbf{W}$ 的奇异值。:numref:`subsec_mdl-eckart-young` 中证明的 Weyl 不等式（:eqref:`eq_mdl-weyl-singular`）限制了它们的移动幅度。
     1. 在 :eqref:`eq_mdl-weyl-singular` 中令 $j = 1$ 并双向应用不等式，推导对任意 $i$ 有 $|\sigma_i(\mathbf{W}+\boldsymbol{\Delta})-\sigma_i(\mathbf{W})|\le\sigma_1(\boldsymbol{\Delta})$。
     1. 取 $\mathbf{W} = \operatorname{diag}(1, 2)$ 与 $\boldsymbol{\Delta} = 0.1\,\mathbf{1}\mathbf{1}^\top$。计算 $\mathbf{W}+\boldsymbol{\Delta}$ 的奇异值，并将每次变化与 $\sigma_1(\boldsymbol{\Delta})$ 作比较。
     1. 现在设 $\operatorname{rank}\boldsymbol{\Delta}\le k$。:numref:`subsec_mdl-eckart-young` 的 Frobenius 证明将 :eqref:`eq_mdl-weyl-singular` 取 $j = k+1$ 应用于秩不超过 $k$ 的矩阵。对 $\boldsymbol{\Delta}$ 施加同样步骤，得到交错不等式 $\sigma_{i+k}(\mathbf{W})\le\sigma_i(\mathbf{W}+\boldsymbol{\Delta})$ 与 $\sigma_{i+k}(\mathbf{W}+\boldsymbol{\Delta})\le\sigma_i(\mathbf{W})$。利用它们证明 $\mathbf{W}+\boldsymbol{\Delta}$ 与 $\mathbf{W}$ 的秩相差至多 $k$，且无论 $\sigma_1(\boldsymbol{\Delta})$ 多大，$\mathbf{W}+\boldsymbol{\Delta}$ 中超过 $\sigma_1(\mathbf{W})$ 的奇异值至多有 $k$ 个。为何 (a) 中的界无法得出这些结论？
@@ -515,7 +515,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 
 <!--en:81a78a47-->
 1. [code] **无岭极限与梯度下降**。过参数化线性模型的参数多于方程数，因此最小二乘有无穷多极小解。(a) 对任意形状与秩均成立；(b) 与 (c) 使用 $m < n$ 的 $\mathbf{A}\in\mathbb{R}^{m\times n}$。
-    1. 利用滤波形式 :eqref:`eq_mdl-ridge-filter` 证明对任意形状与秩的矩阵 $\mathbf{A}$，当 $\lambda\to0^{+}$ 时 $(\mathbf{A}^\top\mathbf{A}+\lambda\mathbf{I})^{-1}\mathbf{A}^\top\to\mathbf{A}^{+}$。为何当 $m<n$ 时 $(\mathbf{A}^\top\mathbf{A})^{-1}\mathbf{A}^\top$ 不存在？
+    1. 利用滤波形式（:eqref:`eq_mdl-ridge-filter`）证明对任意形状与秩的矩阵 $\mathbf{A}$，当 $\lambda\to0^{+}$ 时 $(\mathbf{A}^\top\mathbf{A}+\lambda\mathbf{I})^{-1}\mathbf{A}^\top\to\mathbf{A}^{+}$。为何当 $m<n$ 时 $(\mathbf{A}^\top\mathbf{A})^{-1}\mathbf{A}^\top$ 不存在？
     1. 步长为 $0 < \eta < 2/\sigma_1^2$ 的梯度下降在 $\tfrac12\|\mathbf{A}\mathbf{x}-\mathbf{b}\|^2$ 上的更新为 $\mathbf{x}_{t+1} = \mathbf{x}_t-\eta\,\mathbf{A}^\top(\mathbf{A}\mathbf{x}_t-\mathbf{b})$。证明 $\mathbf{x}_t-\mathbf{x}_0$ 始终留在 $\mathbf{A}$ 的行空间中，且 $\mathbf{x}_t$ 收敛到 $\mathbf{A}^{+}\mathbf{b}+(\mathbf{I}-\mathbf{A}^{+}\mathbf{A})\mathbf{x}_0$。初始化 $\mathbf{x}_0 = \mathbf{0}$ 选出了哪一个解？
     1. 对 $20\times50$ 高斯矩阵 $\mathbf{A}$ 与高斯向量 $\mathbf{b}$ 检验 (a) 与 (b)：分别从 $\mathbf{x}_0 = \mathbf{0}$ 与随机 $\mathbf{x}_0$ 出发运行梯度下降，并将两个极限及其范数与 $\mathbf{A}^{+}\mathbf{b}$ 作比较。
    :exlabel:`ex_mdl-svd-low-rank-ridgeless-gradient-descent`
@@ -851,7 +851,7 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [代码与优化中的条件数]{.kicker}
 
 <!--en:1a3f826c-->
-- **梯度下降中的之字形震荡**：在 $\tfrac{1}{2}\|\mathbf{A}\mathbf{x} - \mathbf{b}\|^2$ 上，等值面轴比为 $\kappa(\mathbf{A})$，而Hessian 矩阵 $\mathbf{H} = \mathbf{A}^\top\mathbf{A}$ 的条件数为 $\kappa(\mathbf{A})^2$，导致梯度下降在陡峭谷壁间来回反弹。
+- **梯度下降中的之字形震荡**：在 $\tfrac{1}{2}\|\mathbf{A}\mathbf{x} - \mathbf{b}\|^2$ 上，等值面轴比为 $\kappa(\mathbf{A})$，而 Hessian 矩阵 $\mathbf{H} = \mathbf{A}^\top\mathbf{A}$ 的条件数为 $\kappa(\mathbf{A})^2$，导致梯度下降在陡峭谷壁间来回反弹。
 
 <!--en:1a4f4500-->
 ::: {.slide title="LoRA：预训练权重的低秩适配"}
@@ -888,13 +888,13 @@ Muon 优化器 :cite:`Jordan.Jin.Boza.ea.2024` 并非沿原始动量矩阵 $\mat
 [正交化矩阵更新]{.kicker}
 
 <!--en:caa05cc5-->
-::: {.slide title="谱归一化与度量衰减"}
+::: {.slide title="谱规范化与度量衰减"}
 
 <!--en:12a018c4-->
 [控制与审视谱]{.kicker}
 
 <!--en:4324e5b6-->
-- **经由 $\sigma_1 = \|\mathbf{W}\|_2$ 控制 Lipschitz 常数**：由于 $\|\mathbf{W}\mathbf{x} - \mathbf{W}\mathbf{x}'\| \le \sigma_1\|\mathbf{x} - \mathbf{x}'\|$，谱归一化将 $\mathbf{W}$ 除以 $\sigma_1$ 的估计值，该估计通过每步更新执行 1 轮交替幂迭代（$\mathbf{u} \leftarrow \mathbf{W}\mathbf{v}$，$\mathbf{v} \leftarrow \mathbf{W}^\top\mathbf{u}$）持续追踪。
+- **经由 $\sigma_1 = \|\mathbf{W}\|_2$ 控制 Lipschitz 常数**：由于 $\|\mathbf{W}\mathbf{x} - \mathbf{W}\mathbf{x}'\| \le \sigma_1\|\mathbf{x} - \mathbf{x}'\|$，谱规范化将 $\mathbf{W}$ 除以 $\sigma_1$ 的估计值，该估计通过每步更新执行 1 轮交替幂迭代（$\mathbf{u} \leftarrow \mathbf{W}\mathbf{v}$，$\mathbf{v} \leftarrow \mathbf{W}^\top\mathbf{u}$）持续追踪。
 
 <!--en:0cf125e8-->
 - **低秩必须实测而非假定**：对比 $400 \times 500$ 高斯噪声矩阵与中心化猫照片，可见低秩压缩依赖于谱衰减：

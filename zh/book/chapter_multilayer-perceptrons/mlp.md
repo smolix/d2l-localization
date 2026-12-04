@@ -62,7 +62,7 @@
 为什么非线性激活 $\phi$ 不可或缺？假设省略 $\phi$（令 $\phi(z) = z$），于是 $\mathbf{H} = \mathbf{X}\mathbf{W}^{(1)} + \mathbf{b}^{(1)}$。将 $\mathbf{H}$ 代入输出方程，两层就会坍缩回单个仿射变换：
 
 <!--en:3dba74a7-->
-若没有非线性，无论堆叠多少个全连接层，函数族都不会超出单个线性层（而且若某个隐藏层比 $\min(d, q)$ 更窄，反而会将 $\mathbf{W}$ 限制为低秩；见 :exref:`ex_mlp-linear-networks`）。插入按元素非线性——例如*修正线性单元*（rectified linear unit，ReLU），
+若没有非线性，无论堆叠多少个全连接层，函数族都不会超出单个线性层（而且若某个隐藏层比 $\min(d, q)$ 更窄，反而会将 $\mathbf{W}$ 限制为低秩；见练习 :exref:`ex_mlp-linear-networks`）。插入按元素非线性——例如*修正线性单元*（rectified linear unit，ReLU），
 
 <!--en:627baa15-->
 即可防止这种代数坍缩。
@@ -104,7 +104,7 @@
 ![用 ReLU 铰链之和 $a_j\,\mathrm{ReLU}(x - t_j)$ 近似区间上的光滑曲线，每次斜率变化对应一个隐藏单元。](../img/mdl-mlp-uat-hinges.svg)
 
 <!--en:95678bcc-->
-*通用近似定理*（universal approximation theorem）将这一事实推广到任意输入维度 $d$：只要采用*任意*连续非多项式激活函数 $\phi$，单隐藏层 MLP 就能在 $\mathbb{R}^d$ 的任意紧子集上以任意一致精度近似*任何*连续函数 :cite:`Cybenko.1989,Leshno.Lin.Pinkus.ea.1993`（通过岭函数与 Stone–Weierstrass 定理给出的二维证明见 :exref:`ex_mlp-one-hidden-layer`）。
+*通用近似定理*（universal approximation theorem）将这一事实推广到任意输入维度 $d$：只要采用*任意*连续非多项式激活函数 $\phi$，单隐藏层 MLP 就能在 $\mathbb{R}^d$ 的任意紧子集上以任意一致精度近似*任何*连续函数 :cite:`Cybenko.1989,Leshno.Lin.Pinkus.ea.1993`（通过岭函数与 Stone–Weierstrass 定理给出的二维证明见练习 :exref:`ex_mlp-one-hidden-layer`）。
 
 <!--en:ea3212a1-->
 ### 深度与空间折叠
@@ -140,7 +140,7 @@
 - **GELU 与 SiLU（Swish）**：*高斯误差线性单元*（GELU）$\mathrm{GELU}(z) = z\,\Phi(z)$（其中 $\Phi$ 是标准正态分布 CDF）及其近亲 $\mathrm{SiLU}(z) = z\,\sigma(z)$ 平滑了 ReLU 在原点的折点（以斜率 $1/2$ 穿过 $z = 0$，并在 $z \approx -0.75$ 附近略微下凹），已成为现代 Transformer 的默认激活函数 :cite:`Hendrycks.Gimpel.2016`。
 
 <!--en:841d5af1-->
-- **sigmoid 与 tanh**：逻辑 sigmoid $\sigma(z) = 1/(1 + e^{-z}) \in (0, 1)$ 的导数为 $\sigma'(z) = \sigma(z)(1 - \sigma(z)) \leq 1/4$，而以零为中心的双曲正切 $\tanh(z) = (1 - e^{-2z})/(1 + e^{-2z}) = 2\sigma(2z) - 1 \in (-1, 1)$（见 :exref:`ex_mlp-sigmoid-tanh`）的导数为 $1 - \tanh^2(z) \leq 1$。两者在 $|z|$ 超过 $\sim 3$ 时都会饱和到平坦的水平渐近线（$\phi'(z) \to 0$），且跨 $K$ 层连乘 $\sigma'(z) \leq 1/4$ 会使梯度至少衰减至原来的 $4^{-K}$（即*梯度消失*，vanishing gradient，详见 :numref:`sec_numerical_stability`）。如今，sigmoid 和 $\tanh$ 主要用作循环架构中的有界*门控*和状态挤压函数（:numref:`chap_modern_rnn`）。
+- **sigmoid 与 tanh**：逻辑 sigmoid $\sigma(z) = 1/(1 + e^{-z}) \in (0, 1)$ 的导数为 $\sigma'(z) = \sigma(z)(1 - \sigma(z)) \leq 1/4$，而以零为中心的双曲正切 $\tanh(z) = (1 - e^{-2z})/(1 + e^{-2z}) = 2\sigma(2z) - 1 \in (-1, 1)$（见练习 :exref:`ex_mlp-sigmoid-tanh`）的导数为 $1 - \tanh^2(z) \leq 1$。两者在 $|z|$ 超过 $\sim 3$ 时都会饱和到平坦的水平渐近线（$\phi'(z) \to 0$），且跨 $K$ 层连乘 $\sigma'(z) \leq 1/4$ 会使梯度至少衰减至原来的 $4^{-K}$（即*梯度消失*，vanishing gradient，详见 :numref:`sec_numerical_stability`）。如今，sigmoid 和 $\tanh$ 主要用作循环架构中的有界*门控*和状态挤压函数（:numref:`chap_modern_rnn`）。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -241,7 +241,7 @@ MLP 在输出层前插入一个或多个*隐藏层*，将小批量 $\mathbf{X} \
 - **第一层参数**：$\mathbf{W}^{(1)} \in \mathbb{R}^{d \times h}$ 与按行广播的偏置 $\mathbf{b}^{(1)} \in \mathbb{R}^h$ 计算预激活值 $\mathbf{Z} \in \mathbb{R}^{n \times h}$。
 
 <!--en:2975f9f5-->
-- **按元素激活 $\phi$**：逐元素施加标量非线性（如 $\mathrm{ReLU}(z) = \max(z, 0)$）。
+- **按元素激活 $\phi$**：按元素施加标量非线性（如 $\mathrm{ReLU}(z) = \max(z, 0)$）。
 
 <!--en:892ac331-->
 - **输出层**：$\mathbf{W}^{(2)} \in \mathbb{R}^{h \times q}$ 与 $\mathbf{b}^{(2)} \in \mathbb{R}^q$ 将隐藏特征 $\mathbf{H}$ 映射为类别 logit $\mathbf{O} \in \mathbb{R}^{n \times q}$。

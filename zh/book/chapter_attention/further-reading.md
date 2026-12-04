@@ -29,7 +29,7 @@
 近年多项设计放宽了和为一约束，使注意力头无需借用输入词元汇即可空转：
 
 <!--en:09c2859d-->
-* **Sigmoid 注意力** :cite:`Ramapuram.Danieli.Dhekane.ea.2025` 用平移 $-\log n$ 的逐元素 logistic sigmoid 取代逐行 softmax，将权重初始化在 $1/(n + 1)$ 附近。
+* **Sigmoid 注意力** :cite:`Ramapuram.Danieli.Dhekane.ea.2025` 用平移 $-\log n$ 的按元素 logistic sigmoid 取代逐行 softmax，将权重初始化在 $1/(n + 1)$ 附近。
 
 <!--en:749a28e7-->
 * **门控注意力** :cite:`Qiu.Wang.Zheng.ea.2025`（用于 Qwen3-Next :cite:`Qwen.Team.2025`）将每个头的 softmax 输出乘以依赖输入的 sigmoid 门控。
@@ -47,7 +47,7 @@
 ### 起源与头冗余
 
 <!--en:98988fa9-->
-自注意力脱胎于*内部注意力*循环网络 :cite:`Cheng.Dong.Lapata.2016`、面向自然语言推理的无循环可分解注意力 :cite:`Parikh.Tackstrom.Das.ea.2016` 以及带多样性惩罚的多行句子嵌入 :cite:`Lin.Feng.Santos.ea.2017`，随后由 :citet:`Vaswani.Shazeer.Parmar.ea.2017` 在 Transformer 中统一为带投影的多头自注意力。
+自注意力脱胎于*内部注意力*循环网络 :cite:`Cheng.Dong.Lapata.2016`、面向自然语言推断的无循环可分解注意力 :cite:`Parikh.Tackstrom.Das.ea.2016` 以及带多样性惩罚的多行句子嵌入 :cite:`Lin.Feng.Santos.ea.2017`，随后由 :citet:`Vaswani.Shazeer.Parmar.ea.2017` 在 Transformer 中统一为带投影的多头自注意力。
 
 <!--en:c8e64bf8-->
 尽管多头对于突破单混合瓶颈不可或缺（:numref:`subsec_one-mixture-bottleneck`），训练好的模型在测试时往往存在显著的头冗余：:citet:`Michel.Levy.Neubig.2019` 与 :citet:`Voita.Talbot.Moiseev.ea.2019` 表明，BERT 与神经机器翻译模型中的大量头可在事后剪枝而几乎不损性能，留下的核心主要是位置头、句法头与罕见词头。现代架构则在训练前便通过分组查询注意力实现参数与缓存效率（:numref:`subsec_kv-head-sharing`、:numref:`sec_kv-cache-reduction`）。
@@ -70,8 +70,8 @@
 <!--en:7bbb09f7-->
 ### 长度泛化与长上下文利用
 
-<!--en:ad37b40d was=0b71a641 from=en-2026.11.27-->
-:citet:`Chi.Fan.Rudnicky.ea.2023` 分析了 ALiBi 的有效感受野，印证了我们在 :numref:`subsec_pos-experiment` 中的发现：平稳的困惑度外推反映的是局部窗口效应而非长程检索。针对无位置编码的因果模型（NoPE，:cite:`Haviv.Ram.Press.ea.2022`），:citet:`Wang.Ji.Wu.ea.2024` 证明注意力熵随序列长度增长，并可通过逐头温度缩放抵消——这一机制在 Llama 4 :cite:`Meta.2025` 的 NoPE 全局层推理阶段得到了采用。最后，长文档上的低总体困惑度并不保证整个窗口内的有效检索：:citet:`Liu.Lin.Hewitt.ea.2024` 揭示了“*迷失在中间*”现象，即当相关事实出现在长上下文中部而非首尾附近时，准确率会显著下降（见 :numref:`sec_lm_long_context`）。
+<!--en:ad37b40d-->
+:citet:`Chi.Fan.Rudnicky.ea.2023` 分析了 ALiBi 的有效感受野，印证了我们在 :numref:`subsec_pos-experiment` 中的发现：平稳的困惑度外推反映的是局部窗口效应而非长程检索。针对无位置编码的因果模型（NoPE，:cite:`Haviv.Ram.Press.ea.2022`），:citet:`Wang.Ji.Wu.ea.2024` 证明注意力熵随序列长度增长，并可通过逐头温度缩放抵消——这一机制在 Llama 4 :cite:`Meta.2025` 的 NoPE 全局层推理阶段得到了采用。最后，长文档上的低总体困惑度并不保证整个窗口内的有效检索：:citet:`Liu.Lin.Hewitt.ea.2024` 揭示了“*迷失在中间*”现象，即当相关事实出现在长上下文中部而非首尾附近时，准确率会显著下降[（见 :numref:`sec_lm_long_context`）]{.content-visible when-profile="staging"}。
 
 <!--en:a4651e26-->
 ## 计算成本
@@ -88,14 +88,14 @@
 <!--en:b8f5bee0-->
 尽管 Mistral 7B :cite:`Jiang.Sablayrolles.Mensch.ea.2023` 在每一层都启用了滑动窗口（后来在 :cite:`Mistral.AI.2023` 中弃用），后续架构普遍将局部窗口与周期性全局层交错排布：Gemma 2 :cite:`Gemma.Team.2024` 为 1:1，Gemma 3 为 5:1（$w = 1{,}024$，:cite:`Gemma.Team.2025`），`gpt-oss` :cite:`OpenAI.2025` 为 1:1 且 $w = 128$，Llama 4 :cite:`Meta.2025` 则将分块局部层与 NoPE 全局层配对。
 
-<!--en:baf89503 was=c64b425b from=en-2026.11.27-->
-在固定位置窗口之外，硬件对齐的*基于内容的稀疏注意力*已成为长上下文训练与解码的新兴方案（:numref:`sec_lm_sparse_attention`），包括*原生稀疏注意力*（NSA，:cite:`Yuan.Gao.Dai.ea.2025`）、*块注意力混合*（MoBA，:cite:`Lu.Jiang.Liu.ea.2025`）以及 *DeepSeek Sparse Attention* :cite:`Liu.Mei.Lin.ea.2025`。
+<!--en:baf89503-->
+在固定位置窗口之外，硬件对齐的*基于内容的稀疏注意力*已成为长上下文训练与解码的新兴方案[（:numref:`sec_lm_sparse_attention`）]{.content-visible when-profile="staging"}，包括*原生稀疏注意力*（NSA，:cite:`Yuan.Gao.Dai.ea.2025`）、*块注意力混合*（MoBA，:cite:`Lu.Jiang.Liu.ea.2025`）以及 *DeepSeek Sparse Attention* :cite:`Liu.Mei.Lin.ea.2025`。
 
 <!--en:97c18b6a-->
 ### FlashAttention-2、FlashAttention-3 与 FlexAttention
 
-<!--en:ab2274d2 was=dac281b1 from=en-2026.11.27-->
-继 FlashAttention :cite:`Dao.Fu.Ermon.ea.2022` 之后，*FlashAttention-2* :cite:`Dao.2024` 沿查询序列维度并行化，并将规范化推迟至键循环末尾。在 Hopper GPU 上，*FlashAttention-3* :cite:`Shah.Bikshandi.Zhang.ea.2024` 将异步 Tensor Core 矩阵乘法与线程束特化（warp-specialized）的 softmax 指数运算重叠执行，并通过非相干正交预旋转支持 FP8。*FlexAttention* :cite:`Dong.Feng.Guessous.ea.2025` 将任意得分修改闭包与块掩码编译为融合 Triton 核函数，而并行 KV 缓存解码核函数（:numref:`sec_lm_decode_kernels`）则沿键轴切分，再经由在线 softmax 归约部分 $(m_B, s_B, \mathbf{o}_B)$ 状态。
+<!--en:ab2274d2-->
+继 FlashAttention :cite:`Dao.Fu.Ermon.ea.2022` 之后，*FlashAttention-2* :cite:`Dao.2024` 沿查询序列维度并行化，并将规范化推迟至键循环末尾。在 Hopper GPU 上，*FlashAttention-3* :cite:`Shah.Bikshandi.Zhang.ea.2024` 将异步 Tensor Core 矩阵乘法与线程束特化（warp-specialized）的 softmax 指数运算重叠执行，并通过非相干正交预旋转支持 FP8。*FlexAttention* :cite:`Dong.Feng.Guessous.ea.2025` 将任意得分修改闭包与块掩码编译为融合 Triton 核函数，而并行 KV 缓存解码核函数[（:numref:`sec_lm_decode_kernels`）]{.content-visible when-profile="staging"}则沿键轴切分，再经由在线 softmax 归约部分 $(m_B, s_B, \mathbf{o}_B)$ 状态。
 
 <!--en:9352878e-->
 ### 门控循环与混合架构
@@ -109,8 +109,8 @@
 <!--en:8e9f08c5-->
 ### 激活修补、叠加与解释
 
-<!--en:cc29e811 was=38cb8d5a from=en-2026.11.27-->
-为了超越置零/均值消融（:numref:`subsec_head-ablation`），*激活修补*将干净运行中的激活替换进受损运行以分离因果通路 :cite:`Meng.Bau.Andonian.ea.2022,Wang.Variengien.Conmy.ea.2023`，并可通过 ACDC :cite:`Conmy.MavorParker.Lynch.ea.2023` 或一阶*归因修补*实现自动化 :cite:`Nanda.2023,Kramar.Lieberum.Shah.ea.2024,Zhang.Nanda.2024,Heimersheim.Nanda.2024`。当特征数量超过残差流维度时（*叠加*，:cite:`Elhage.Hume.Olsson.ea.2022`），*稀疏自编码器*与归因图将多义方向解耦为单义特征 :cite:`Bricken.Templeton.Batson.ea.2023,Cunningham.Ewart.Riggs.ea.2024,Ameisen.Lindsey.Pearce.ea.2025`（:numref:`sec_lm_interpretability`）。这些干预工具也化解了 :citet:`Jain.Wallace.2019` 与 :citet:`Wiegreffe.Pinter.2019` 之间关于注意力权重是否构成忠实解释的经典争论。
+<!--en:cc29e811-->
+为了超越置零/均值消融（:numref:`subsec_head-ablation`），*激活修补*将干净运行中的激活替换进受损运行以分离因果通路 :cite:`Meng.Bau.Andonian.ea.2022,Wang.Variengien.Conmy.ea.2023`，并可通过 ACDC :cite:`Conmy.MavorParker.Lynch.ea.2023` 或一阶*归因修补*实现自动化 :cite:`Nanda.2023,Kramar.Lieberum.Shah.ea.2024,Zhang.Nanda.2024,Heimersheim.Nanda.2024`。当特征数量超过残差流维度时（*叠加*，:cite:`Elhage.Hume.Olsson.ea.2022`），*稀疏自编码器*与归因图将多义方向解耦为单义特征[（:numref:`sec_lm_interpretability`）]{.content-visible when-profile="staging"} :cite:`Bricken.Templeton.Batson.ea.2023,Cunningham.Ewart.Riggs.ea.2024,Ameisen.Lindsey.Pearce.ea.2025`。这些干预工具也化解了 :citet:`Jain.Wallace.2019` 与 :citet:`Wiegreffe.Pinter.2019` 之间关于注意力权重是否构成忠实解释的经典争论。
 
 <!--en:04fc81e2-->
 ### 作为算法的上下文学习

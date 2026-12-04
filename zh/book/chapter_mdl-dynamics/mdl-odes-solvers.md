@@ -74,7 +74,7 @@
 ![以下定理未能覆盖的两个向量场。(a) 经过 $x(0) = 0$ 的 $\dot{x} = \sqrt{|x|}$ 的解：常值解 $x \equiv 0$ 以及每个出发时刻 $c$ 对应的抛物线解 $x_c(t) = (t-c)^2/4$。$\sqrt{|x|}$ 的斜率在原点无界，不存在常数能界定该处速度的变化快慢（定理的利普希茨条件失效），解不唯一。(b) $\dot x = x^2$ 从 $x_0 = 2$、$1$ 和 $1/2$（圆点）出发的解。此处向量场的斜率在每一点附近有界，但不存在对全体 $x$ 一致成立的常数，每条解 $x_0/(1 - x_0 t)$ 仅存在到时刻 $t = 1/x_0$（虚线），并在该处发散到无穷大。](../img/mdl-dyn-uniqueness-fan.svg)
 
 <!--en:9d595415-->
-对于性质良好的向量场，可以通过反复迭代积分形式 :eqref:`eq_mdl-ode-integral-form` 来构造解：先猜测一条路径，沿路径读出向量场规定的速度，从起点积分得到新路径，如此循环。这称为 **Picard 迭代**（Picard iteration）。对 $x_0=1$ 的 $\dot x=x$，从常值路径 $\varphi_0\equiv1$ 出发并令 $\varphi_{k+1}(t)=1+\int_0^t\varphi_k(s)\,ds$：
+对于性质良好的向量场，可以通过反复迭代积分形式（:eqref:`eq_mdl-ode-integral-form`）来构造解：先猜测一条路径，沿路径读出向量场规定的速度，从起点积分得到新路径，如此循环。这称为 **Picard 迭代**（Picard iteration）。对 $x_0=1$ 的 $\dot x=x$，从常值路径 $\varphi_0\equiv1$ 出发并令 $\varphi_{k+1}(t)=1+\int_0^t\varphi_k(s)\,ds$：
 
 <!--en:7e12dc24-->
 迭代序列收敛到解 $e^t$。此处每次迭代为 $e^t$ 添上一项泰勒展开项；对其他向量场，迭代项形式不同，但只要向量场在点与点之间变化不过于剧烈，序列依然收敛。下面的定理将“过于剧烈”精确化。
@@ -239,7 +239,7 @@
 模型训练中最常遇到的是上排。二次损失 $\tfrac12\mathbf x^\top\mathbf H\mathbf x$ 上的连续时间梯度下降对应线性场 $\dot{\mathbf x}=-\mathbf H\mathbf x$，而对称矩阵 $\mathbf H$ 的特征值全为实数，因此这类损失只产生节点与鞍点。旋转需要非梯度向量场，例如极简 GAN 中的两个博弈者，它们围绕均衡点在中心轨道上盘旋（:numref:`sec_gan_convergence`）。
 
 <!--en:cf9a38ab-->
-当 $\mathbf A$ 缺乏足够特征向量而不可对角化时，模态会带上多项式因子 $t^ke^{\lambda t}$。它们只改变虚轴上特征值的稳定性判定，:exref:`ex_mdl-odes-solvers-repeated-eigenvalue` 演练了最简情形。
+当 $\mathbf A$ 缺乏足够特征向量而不可对角化时，模态会带上多项式因子 $t^ke^{\lambda t}$。它们只改变虚轴上特征值的稳定性判定，练习 :exref:`ex_mdl-odes-solvers-repeated-eigenvalue` 演练了最简情形。
 
 <!--en:abbd8d90-->
 ### 带输入的线性系统
@@ -284,7 +284,7 @@
 ![从 $\mathbf x_0=(0,1)$ 出发的上三角系统状态长度 $\|\mathbf x(t)\|$（对数纵轴）。它先在 $t=\log 2$ 处攀升至 $2.51$，随后按 $10e^{-t}$ 衰减。虚线为 $\boldsymbol\Lambda=\mathrm{diag}(-1,-2)$ 的 $\|e^{\boldsymbol\Lambda t}\|_2=e^{-t}$，即同特征值对角矩阵下单位初值在时刻 $t$ 可能达到的最大长度。两条曲线最终斜率相同，而这正是特征值所能决定的全部。](../img/mdl-dyn-nonnormal-transient.svg)
 
 <!--en:c485631a-->
-其原因与 :numref:`subsec_mdl-transient-growth` 详细讨论的离散时间情形相同：特征向量 $\mathbf v_1=(1,0)$ 与 $\mathbf v_2=(0.995,\,-0.0995)$ 张成的直线夹角仅 $5.7^\circ$，因此短向量 $\mathbf x_0=10.0\,\mathbf v_1-10.05\,\mathbf v_2$ 是两个长向量之差。两者按不同速率衰减，抵消在两者都消逝之前便被打破。特征值给出的是渐近衰减率，而非瞬态幅度。面对训练曲线时值得记住这一点：最终收敛的动量法训练在最初几步也可能先上升（:exref:`ex_mdl-odes-solvers-transient-growth`）。
+其原因与 :numref:`subsec_mdl-transient-growth` 详细讨论的离散时间情形相同：特征向量 $\mathbf v_1=(1,0)$ 与 $\mathbf v_2=(0.995,\,-0.0995)$ 张成的直线夹角仅 $5.7^\circ$，因此短向量 $\mathbf x_0=10.0\,\mathbf v_1-10.05\,\mathbf v_2$ 是两个长向量之差。两者按不同速率衰减，抵消在两者都消逝之前便被打破。特征值给出的是渐近衰减率，而非瞬态幅度。面对训练曲线时值得记住这一点：最终收敛的动量法训练在最初几步也可能先上升（练习 :exref:`ex_mdl-odes-solvers-transient-growth`）。
 
 <!--en:ae06ad0c-->
 ### 不动点处的线性化
@@ -320,7 +320,7 @@
 中间式子来自链式法则，只需要向量场而无需轨迹。从 $V$ 很小处出发的状态永远到不了 $V$ 更大的地方，因此停留在 $\mathbf x^\star$ 附近：该不动点稳定。若在 $\mathbf x^\star$ 之外不等号严格成立，则附近状态收敛于它。对前述两个三次场取 $V(x)=x^2$，其导数为 $2x\dot x$：在 $\dot x=-x^3$ 下为 $-2x^4$，原点稳定；在 $\dot x=x^3$ 下为 $+2x^4$，$x^2$ 沿每条轨迹增长，原点不稳定。
 
 <!--en:6b03b1f3-->
-实际上我们早已用过这一思想。对螺旋系统，长度平方 $V=\|\mathbf x\|^2$ 满足 $\dot V=-V$。对连续时间梯度下降，损失函数减去孤立极小点处的值就是该极小点附近的 Lyapunov 函数，因为 $\tfrac{d}{dt}\mathcal L=\nabla\mathcal L^\top\dot{\mathbf x}=-\|\nabla\mathcal L\|^2$（:exref:`ex_mdl-odes-solvers-gradient-flow-orbits`）。单摆也有机械能 $E=\tfrac12\omega^2+1-\cos\phi$（动能加势能），在底部为零，变化率为
+实际上我们早已用过这一思想。对螺旋系统，长度平方 $V=\|\mathbf x\|^2$ 满足 $\dot V=-V$。对连续时间梯度下降，损失函数减去孤立极小点处的值就是该极小点附近的 Lyapunov 函数，因为 $\tfrac{d}{dt}\mathcal L=\nabla\mathcal L^\top\dot{\mathbf x}=-\|\nabla\mathcal L\|^2$（练习 :exref:`ex_mdl-odes-solvers-gradient-flow-orbits`）。单摆也有机械能 $E=\tfrac12\omega^2+1-\cos\phi$（动能加势能），在底部为零，变化率为
 
 <!--en:7ad57f3f-->
 阻尼只会耗散能量。这一结论对任意幅度的摆动都成立，即便远离底部、雅可比矩阵已无能为力。此处不等号不严格，因为每次摆至折返点（$\omega=0$）时能量瞬时静止；证明阻尼单摆最终仍会停下需要再补一步论证，此处从略。雅可比矩阵自带现成套路，而 Lyapunov 函数没有——它需要凭直觉构造，能量或损失通常是最先尝试的候选。
@@ -378,7 +378,7 @@
     1. 对 $\mathbf A_\nu=\left(\begin{smallmatrix}-1&\nu\\0&-2\end{smallmatrix}\right)$ 与 $\mathbf x_0=(0,1)$，证明 $x_1(t)=\nu(e^{-t}-e^{-2t})$，并求 $x_1$ 的峰值及其出现时刻。数值求出使 $\|\mathbf x(t)\|$ 曾超过 $\|\mathbf x_0\|$ 的最小 $\nu$。
     1. 计算 $\mathbf A_\nu$ 两个特征向量之间的夹角作为 $\nu$ 的函数，将 $\mathbf x_0$ 在特征基下展开，并用两个大分量抵消被打破来解释瞬态增长。
     1. 对 $\nu=1,5,10,20$ 数值计算 $\max_t\|e^{\mathbf A_\nu t}\|_2$，并与从 $(0,1)$ 出发轨迹的峰值对比。为何前者绝不可能小于后者？
-    1. $\mathcal L(x)=\tfrac\lambda2x^2$ 上的重球动量法对应递推 $x_{k+1}=(1+\beta-\eta\lambda)x_k-\beta x_{k-1}$，:numref:`sec_mdl-euler-runge-kutta` 的 :exref:`ex_mdl-odes-solvers-heavy-ball-ode` 将从阻尼振子导出它。该递推是线性映射 $(x_{k+1},x_k)=\mathbf M(x_k,x_{k-1})$，其中 $\mathbf M=\left(\begin{smallmatrix}1+\beta-\eta\lambda&-\beta\\1&0\end{smallmatrix}\right)$。证明 $\mathbf M$ 不是正规矩阵，即 $\mathbf M\mathbf M^\top\ne\mathbf M^\top\mathbf M$（正规矩阵的特征向量正交且无瞬态增长，:numref:`subsec_mdl-transient-growth`）。取 $\beta=0.9$，计算它在 $\eta\lambda=0.1$ 与 $\eta\lambda=3$ 处的特征值，并检验两种情形下特征值的模均为 $\sqrt\beta\approx0.95$。从静止 $x_0=x_{-1}=1$ 运行两者。哪一次运行中 $\|(x_{k+1},x_k)\|$ 先增长后衰减？持续了多少步、峰值多高？第一步损失发生了什么？这对于“把动量法最初几步当作发散”有何启示？
+    1. $\mathcal L(x)=\tfrac\lambda2x^2$ 上的重球动量法对应递推 $x_{k+1}=(1+\beta-\eta\lambda)x_k-\beta x_{k-1}$，:numref:`sec_mdl-euler-runge-kutta` 的练习 :exref:`ex_mdl-odes-solvers-heavy-ball-ode` 将从阻尼振子导出它。该递推是线性映射 $(x_{k+1},x_k)=\mathbf M(x_k,x_{k-1})$，其中 $\mathbf M=\left(\begin{smallmatrix}1+\beta-\eta\lambda&-\beta\\1&0\end{smallmatrix}\right)$。证明 $\mathbf M$ 不是正规矩阵，即 $\mathbf M\mathbf M^\top\ne\mathbf M^\top\mathbf M$（正规矩阵的特征向量正交且无瞬态增长，:numref:`subsec_mdl-transient-growth`）。取 $\beta=0.9$，计算它在 $\eta\lambda=0.1$ 与 $\eta\lambda=3$ 处的特征值，并检验两种情形下特征值的模均为 $\sqrt\beta\approx0.95$。从静止 $x_0=x_{-1}=1$ 运行两者。哪一次运行中 $\|(x_{k+1},x_k)\|$ 先增长后衰减？持续了多少步、峰值多高？第一步损失发生了什么？这对于“把动量法最初几步当作发散”有何启示？
    :exlabel:`ex_mdl-odes-solvers-transient-growth`
 
 <!--en:8c220ea4-->

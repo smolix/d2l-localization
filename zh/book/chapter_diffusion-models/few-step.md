@@ -23,7 +23,7 @@
 1 步将所有样本都送到均值 $(-0.5, -0.7)$，被 `summary` 计为离群点并归给最近的模式（最重模式），因此权重为 1/0/0。2 步到达了三个模式，却在模式间留下约四分之一的离群样本，且权重偏移为约 0.64/0.22/0.14（而非 0.5/0.3/0.2）：前半步依然瞄向距最重模式最近的均值，使该模式占了便宜。4 步仍留下约 6.5% 离群样本，10 步留下约 2%（真实数据本身约 1%）。在精确向量场上，这些超额部分全由步长误差造成。
 
 <!--en:e53c3e6a-->
-### 重流（Reflow）
+### 重流
 
 <!--en:f9300b8c-->
 轨迹究竟为何会弯曲？每个训练样本用一条直线段连接数据点与独立抽取的噪声向量，但不同样本的线段彼此交叉。在交叉处，边缘速度场对各方向取平均，而永不相交的 ODE 轨迹被迫相互绕行弯曲（:numref:`sec_mdl-rectified-flow`）。曲率源于噪声与数据的配对方式，而非损失函数。
@@ -62,7 +62,7 @@
 既然无人能直接提供 $\Phi$ 的真值，网络如何学到它？办法是把唯有真实流映射才满足的恒等式转化为损失函数。沿轨迹移动起止两时刻有三种方式，各自对应一条恒等式（:numref:`fig_diffusion-flow-map`）。设 $\mathbf{x}_\tau$ 为时刻 $t$ 经过 $\mathbf{x}$ 的轨迹，且 $s \leq r \leq t$。
 
 <!--en:30435d4c-->
-*复合*（compositional）恒等式表明两段跳跃合为一段：$\Phi_{r \to s}(\Phi_{t \to r}(\mathbf{x})) = \Phi_{t \to s}(\mathbf{x})$。基于它的损失无需任何导数，只需在中间时刻评估模型，但目标精度受限于所拼接短跳的精度。渐进蒸馏 :cite:`Salimans.Ho.2022` 与快捷模型（shortcut models）:cite:`Frans.Hafner.Levine.ea.2025` 均采用这一恒等式。
+*复合*（compositional）恒等式表明两段跳跃合为一段：$\Phi_{r \to s}(\Phi_{t \to r}(\mathbf{x})) = \Phi_{t \to s}(\mathbf{x})$。基于它的损失无需任何导数，只需在中间时刻评估模型，但目标精度受限于所连结短跳的精度。渐进蒸馏 :cite:`Salimans.Ho.2022` 与快捷模型（shortcut models）:cite:`Frans.Hafner.Levine.ea.2025` 均采用这一恒等式。
 
 <!--en:c9cf5b9f-->
 *拉格朗日*（Lagrangian）恒等式固定起点、移动终点。映射点随场如粒子般运动：$\partial_s \Phi_{t \to s}(\mathbf{x}) = \mathbf{u}_s(\Phi_{t \to s}(\mathbf{x}))$。基于它的损失需要跳跃落点处的速度；而训练样本只在自身的 $\mathbf{x}_t$ 处给出条件速度，因此必须由教师或流映射自身提供落点速度（练习 :exref:`ex_few-step-lagrangian`）。
@@ -86,7 +86,7 @@
 ### 一致性模型
 
 <!--en:0dd99107-->
-最早的流映射方法只保留直达数据的跳跃。*一致性模型* :cite:`Song.Dhariwal.Chen.ea.2023` 是一个在任意时刻输出 $\Phi_{t \to 0}(\mathbf{x})$ 的网络 $f(\mathbf{x}, t)$。其训练条件要求输入沿轨迹移动时输出保持不变，即 $\frac{d}{dt} f(\mathbf{x}_t, t) = \mathbf{0}$ 且 $f(\mathbf{x}, 0) = \mathbf{x}$——正是 $s = 0$ 处的欧拉恒等式 :eqref:`eq_diffusion-eulerian`。
+最早的流映射方法只保留直达数据的跳跃。*一致性模型* :cite:`Song.Dhariwal.Chen.ea.2023` 是一个在任意时刻输出 $\Phi_{t \to 0}(\mathbf{x})$ 的网络 $f(\mathbf{x}, t)$。其训练条件要求输入沿轨迹移动时输出保持不变，即 $\frac{d}{dt} f(\mathbf{x}_t, t) = \mathbf{0}$ 且 $f(\mathbf{x}, 0) = \mathbf{x}$——正是 $s = 0$ 处的欧拉恒等式（:eqref:`eq_diffusion-eulerian`）。
 
 <!--en:3eae2600-->
 在*一致性蒸馏*中，Song 等人让教师在网格相邻两时刻间走一步 ODE，并要求学生在这两点的输出一致。较早点的输出充当固定目标，用学生权重的滑动平均计算。网格加密时，该差值除以步长即化为上述导数，:citet:`Lu.Song.2025` 直接使用了这一连续形式。*一致性训练*则无需教师：它用每个训练样本直线段的速度 $\boldsymbol\epsilon - \mathbf{x}_0$（即流匹配的条件速度）替换教师速度。

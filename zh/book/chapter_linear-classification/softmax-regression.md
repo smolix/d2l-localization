@@ -2,7 +2,7 @@
 # softmax 回归
 
 <!--en:b3568888-->
-回归适用于回答*“多少？”*或*“几个？”*这类问题。但许多监督学习问题问的却是*“属于哪一类？”*：垃圾邮件过滤器将邮件分为两类，临床辅助工具在候选诊断中做出选择，而语言模型则从数万词表中预测下一个词元。
+回归适用于回答“*多少*？”或“*几个*？”这类问题。但许多监督学习问题问的却是“*属于哪一类*？”：垃圾邮件过滤器将邮件分为两类，临床辅助工具在候选诊断中做出选择，而语言模型则从数万词表中预测下一个词元。
 
 <!--en:d5763599-->
 假设一家在线零售商要把商品照片分入十个服饰类别：T 恤、裤子、套衫、连衣裙、外套、凉鞋、衬衫、运动鞋、包和短靴。为什么不能把这些类别编号为 $1$ 到 $10$ 并直接套用线性回归？因为无序类别的整数编号只是任意名称，并非数值量：预测值 $5.5$ 会把一张照片放在外套和凉鞋的正中间，而且平方误差对把 T 恤（$1$）误判为短靴（$10$）的惩罚，会是误判为裤子（$2$）的 $81$ 倍。此外，即便最终只需要*硬分配*（hard assignment，只选一个类别），我们也几乎总是希望模型输出*软分配*（soft assignment，为每个候选类别给出校准后的概率），以便下游决策权衡置信度与误判代价。
@@ -118,10 +118,10 @@
 我们来对交叉熵损失关于 logit $\mathbf{o}$ 求导。将 :eqref:`eq_softmax_y_and_o` 代入 :eqref:`eq_l_cross_entropy` 并利用 $\sum_{j=1}^q y_j = 1$，即可直接用 $\mathbf{o}$ 表示损失：
 
 <!--en:7e4d9d6c-->
-第一项 $\log \sum_{k=1}^q \exp(o_k)$ 是 *log-sum-exp* 函数——它是 $\max_k o_k$ 的光滑凸上界，超出 $\max_k o_k$ 至多 $\log q$（见 :exref:`ex_softmax-regression-realsoftmax`）。对 $o_j$ 求导可得
+第一项 $\log \sum_{k=1}^q \exp(o_k)$ 是 *log-sum-exp* 函数——它是 $\max_k o_k$ 的光滑凸上界，超出 $\max_k o_k$ 至多 $\log q$（见练习 :exref:`ex_softmax-regression-realsoftmax`）。对 $o_j$ 求导可得
 
 <!--en:416e2b45-->
-正如平方损失下的线性回归，**关于自然参数 $\mathbf{o}$ 的梯度就是预测减去观测，即 $\hat{\mathbf{y}} - \mathbf{y}$**（这是指数族广义线性模型的普遍性质，见 :numref:`subsec_mdl-glm`）。对于鸡的图像（$\mathbf{y} = (0, 1, 0)$），$\nabla_{\mathbf{o}}\, l = (0.21, -0.31, 0.10)$：一步梯度下降会抬高鸡的 logit，同时严格按各竞争类别误占的概率质量压低猫和狗的 logit。通过 $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$ 应用链式法则，关于 $\mathbf{W}$ 的小批量梯度为 $\frac{1}{n}\mathbf{X}^\top(\hat{\mathbf{Y}} - \mathbf{Y})$，且损失关于 $(\mathbf{W}, \mathbf{b})$ 全局*凸*（其关于 $\mathbf{o}$ 的海森矩阵恰好是按 $\hat{\mathbf{y}}$ 采样类别的协方差矩阵，见 :exref:`ex_softmax-regression-hessian`）。
+正如平方损失下的线性回归，**关于自然参数 $\mathbf{o}$ 的梯度就是预测减去观测，即 $\hat{\mathbf{y}} - \mathbf{y}$**（这是指数族广义线性模型的普遍性质，见 :numref:`subsec_mdl-glm`）。对于鸡的图像（$\mathbf{y} = (0, 1, 0)$），$\nabla_{\mathbf{o}}\, l = (0.21, -0.31, 0.10)$：一步梯度下降会抬高鸡的 logit，同时严格按各竞争类别误占的概率质量压低猫和狗的 logit。通过 $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$ 应用链式法则，关于 $\mathbf{W}$ 的小批量梯度为 $\frac{1}{n}\mathbf{X}^\top(\hat{\mathbf{Y}} - \mathbf{Y})$，且损失关于 $(\mathbf{W}, \mathbf{b})$ 全局*凸*（其关于 $\mathbf{o}$ 的海森矩阵恰好是按 $\hat{\mathbf{y}}$ 采样类别的协方差矩阵，见练习 :exref:`ex_softmax-regression-hessian`）。
 
 <!--en:b7ba2bb7-->
 | | 线性回归 | softmax 回归 |
@@ -172,7 +172,7 @@
 ### 校准与温度
 
 <!--en:10acf908-->
-注意 :numref:`fig_mdl-clf-margin-losses` 中光滑曲线的一个后果：即使在 $m > 0$ 且分类决策已经正确之后，交叉熵仍会继续下降。如果训练数据集*线性可分*（linearly separable），即存在 $(\mathbf{W}, \mathbf{b})$ 将每个训练样本都正确分类（对所有 $i$ 有 $m^{(i)} > 0$），那么把 $(\mathbf{W}, \mathbf{b})$ 乘以任意缩放因子 $c > 1$ 都会使每个间隔放大 $c$ 倍，让训练损失无界地趋近于零（见 :exref:`ex_softmax-regression-separable`），在不移动决策边界的情况下把所有预测概率推向 $0$ 和 $1$。
+注意 :numref:`fig_mdl-clf-margin-losses` 中光滑曲线的一个后果：即使在 $m > 0$ 且分类决策已经正确之后，交叉熵仍会继续下降。如果训练数据集*线性可分*（linearly separable），即存在 $(\mathbf{W}, \mathbf{b})$ 将每个训练样本都正确分类（对所有 $i$ 有 $m^{(i)} > 0$），那么把 $(\mathbf{W}, \mathbf{b})$ 乘以任意缩放因子 $c > 1$ 都会使每个间隔放大 $c$ 倍，让训练损失无界地趋近于零（见练习 :exref:`ex_softmax-regression-separable`），在不移动决策边界的情况下把所有预测概率推向 $0$ 和 $1$。
 
 <!--en:6c19b57a-->
 更一般地，在施加 softmax 之前，将所有 logit 除以正的*温度*（temperature）$T > 0$，
@@ -229,7 +229,7 @@ softmax 回归为每个类别计算一个仿射 logit $\mathbf{o} = \mathbf{W}^\
     1. 假设 $q$ 个 logit 中恰好有 $s$ 个达到最大值。求 $T \to 0$ 时 $\mathrm{softmax}(\mathbf{o}/T)$ 的极限。
     1. 设 $\bar{o} = \frac{1}{q}\sum_j o_j$ 为平均 logit。证明当 $T$ 较大时有
        $$\mathrm{softmax}(\mathbf{o}/T)_i = \frac{1}{q} + \frac{o_i - \bar{o}}{qT} + O(T^{-2}).$$
-    1. 温度缩放在固定分类器 logit 的前提下，通过最小化留出集上的交叉熵来拟合单个 $T$。证明该交叉熵是关于 $\beta = 1/T$ 的凸函数，从而该拟合是一个一维凸优化问题。提示：利用 :exref:`ex_softmax-regression-hessian` 中 $g$ 的凸性。
+    1. 温度缩放在固定分类器 logit 的前提下，通过最小化留出集上的交叉熵来拟合单个 $T$。证明该交叉熵是关于 $\beta = 1/T$ 的凸函数，从而该拟合是一个一维凸优化问题。提示：利用练习 :exref:`ex_softmax-regression-hessian` 中 $g$ 的凸性。
    :exlabel:`ex_softmax-regression-temperature`
 
 <!--en:16f1b8ea-->

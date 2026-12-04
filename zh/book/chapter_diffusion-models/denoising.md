@@ -238,13 +238,13 @@ $p$ 的精确分数将每条链都带入某个模式并保持正确的局部散�
 1. **直线上的数据**。设数据位于 $\mathbb{R}^2$ 的第一坐标轴上，即 $\mathbf{x}_0 = (u, 0)$，其中 $u \sim q$ 服从 $\mathbb{R}$ 上的光滑正密度 $q$，因此 $p$ 在 $\mathbb{R}^2$ 上不存在密度。
     1. 证明 $p_\sigma(\tilde{\mathbf{x}}) = q_\sigma(\tilde{x}_1)\, \mathcal{N}(\tilde{x}_2;\, 0, \sigma^2)$（其中 $q_\sigma$ 是 $q$ 经 $\mathcal{N}(0, \sigma^2)$ 平滑后的密度），并写出分数 $\nabla \log p_\sigma$。
     1. 证明分数的第二分量在 $p_\sigma$ 下的均方值为 $1 / \sigma^2$，关于 $\tilde{x}_2$ 的斜率为 $-1 / \sigma^2$。当 $\sigma \to 0$ 时二者如何变化？这对于必须在小噪声水平下表示分数的网络意味着什么？
-    1. 应用 Tweedie 公式 :eqref:`eq_diffusion-tweedie`。最优去噪器对 $\tilde{\mathbf{x}}$ 的每个坐标执行了什么操作？它完成的是何种几何运算？
+    1. 应用 Tweedie 公式（:eqref:`eq_diffusion-tweedie`）。最优去噪器对 $\tilde{\mathbf{x}}$ 的每个坐标执行了什么操作？它完成的是何种几何运算？
     1. 若数据改为位于 $\mathbb{R}^d$ 的 $k$ 维线性子空间上，计算分数正交于该子空间的分量的均方值。
    :exlabel:`ex_denoising-data-on-a-line`
 
 <!--en:4a6fae78-->
 1. **两点数据与损失下界**。设一维分布 $p = \tfrac12 \delta_{-1} + \tfrac12 \delta_{+1}$ 经水平 $\sigma$ 加噪。
-    1. 用贝叶斯法则计算后验均值 $\mathbb{E}[x_0 \mid \tilde{x}]$，并验证它等于 $\tilde{x} + \sigma^2 \frac{d}{d\tilde{x}} \log p_\sigma(\tilde{x})$，符合 Tweedie 公式 :eqref:`eq_diffusion-tweedie`。
+    1. 用贝叶斯法则计算后验均值 $\mathbb{E}[x_0 \mid \tilde{x}]$，并验证它等于 $\tilde{x} + \sigma^2 \frac{d}{d\tilde{x}} \log p_\sigma(\tilde{x})$，符合 Tweedie 公式（:eqref:`eq_diffusion-tweedie`）。
     1. 最优去噪器在 $\tilde{x} = 0$ 处返回什么值？为何尽管它不是可能的干净值，却仍是平方误差下的最佳答案？
     1. 将 :eqref:`eq_diffusion-dsm` 的最小值写成 $\frac{1}{2 \sigma^4}\, \mathbb{E}\big[\operatorname{tr} \textrm{Cov}(\mathbf{x}_0 \mid \tilde{\mathbf{x}})\big]$，并证明对任意不集中在单点上的数据分布该值均严格为正。
     1. 对两点数据，将该最小值写成关于 $\tilde{x}$ 的一维积分，并对 $\sigma \in \{0.25, 0.5, 1, 2\}$ 用数值积分求值。将每个结果乘以 $2\sigma^2$ 换算为噪声预测损失的量纲。解释为何这一重标定后的下界在 $\sigma \to 0$ 与 $\sigma \to \infty$ 时均趋于零。

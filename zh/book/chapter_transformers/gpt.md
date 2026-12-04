@@ -146,7 +146,7 @@
 `nnx.Linear` 的核形状为 `(in, out)`，与 `Conv1D` 布局一致，因此 `load_gpt2` 直接原样复制权重。
 
 <!--en:b438f4fa-->
-我们通过计算加载后的检查点在《时间机器》开篇段落上的交叉熵（$\approx 3.9$ 奈特/词元，即困惑度 $\approx 49$）并生成续写来验证权重加载是否正确：
+我们通过计算加载后的检查点在《时光机器》开篇段落上的交叉熵（$\approx 3.9$ 奈特/词元，即困惑度 $\approx 49$）并生成续写来验证权重加载是否正确：
 
 <!--en:1c822607-->
 确认预训练权重无误后，我们可以用贪婪解码（`top_k=1`）提示 `gpt2.generate` 生成确定性续写：
@@ -170,7 +170,7 @@
 3. **前馈网络**：使用无偏置的门控 **`SwiGLU`**（或 `GeGLU`），而非两层 `GELU` MLP。
 
 <!--en:13a78e81-->
-4. **推理缓存与容量扩展**：使用**分组查询注意力（GQA）**、**滑动窗口注意力**或**低秩潜在压缩（MLA）**来压缩 KV 缓存（:numref:`sec_kv-cache`），并使用**混合专家（MoE）**层（:numref:`sec_moe`）在不增加单词元浮点运算量的前提下扩展总参数量。
+4. **推理缓存与容量扩展**：使用**分组查询注意力（GQA）**、**滑动窗口注意力**或**低秩潜在压缩**（MLA）来压缩 KV 缓存（:numref:`sec_kv-cache`），并使用**混合专家**（MoE）层（:numref:`sec_moe`）在不增加单词元浮点运算量的前提下扩展总参数量。
 
 <!--en:6e007488-->
 :2023 至 2025 年间七个开源权重模型家族的架构配置（据各自技术报告）。注意力与缓存见 :numref:`sec_kv-cache-reduction`，规范化见 :numref:`sec_transformer-block`，位置见 :numref:`sec_positional-information`，混合专家见 :numref:`sec_moe`。
@@ -194,7 +194,7 @@
 | DeepSeek-V3 (2024) :cite:`Liu.Feng.Xue.ea.2024` | MLA：KV 压缩至 512 维潜在向量 | 前置 RMSNorm | 解耦 RoPE（64 维共享键） | SwiGLU | MoE：256 专家 + 1 共享，激活 8 个 |
 
 <!--en:d498fb36-->
-| Gemma 3 (2025) :cite:`Gemma.Team.2025` | GQA；局部:全局 $5{:}1$，窗口 1024 | 前置与后置 RMSNorm；QK-norm | RoPE，全局基频 $10^6$，局部 $10^4$ | GeGLU | 稠密 |
+| Gemma 3 (2025) :cite:`Gemma.Team.2025` | GQA；局部与全局比 $5{:}1$，窗口 1024 | 前置与后置 RMSNorm；QK-norm | RoPE，全局基频 $10^6$，局部 $10^4$ | GeGLU | 稠密 |
 
 <!--en:d9ddcc60-->
 | gpt-oss (2025) :cite:`OpenAI.2025` | GQA $64{:}8$；交替层窗口 128；可学习汇点 | 前置 RMSNorm | RoPE；YaRN | 截断 SwiGLU | MoE：128 或 32 专家，激活 4 个 |
@@ -224,7 +224,7 @@
 
 <!--en:eafdc1b3-->
 4. **跨分词器比较每字节比特数（字节级 GPT 对比 BPE GPT-2）**。字节级模型以奈特/字节报告交叉熵，而 GPT-2 以奈特/子词词元报告交叉熵。
-   1. 证明：对于任意一段包含 $N_B$ 个 UTF-8 字节、经 `enc.encode` 分词为 $N_T$ 个子词词元的文本，若子词模型的平均单词元负对数似然为 $\mathcal{L}_{\textrm{tok}}$（单位为奈特/词元），则其精确的**每字节比特数（bpb）**为 $\textrm{bpb} = \frac{N_T \, \mathcal{L}_{\textrm{tok}}}{N_B \ln 2}$。
+   1. 证明：对于任意一段包含 $N_B$ 个 UTF-8 字节、经 `enc.encode` 分词为 $N_T$ 个子词词元的文本，若子词模型的平均单词元负对数似然为 $\mathcal{L}_{\textrm{tok}}$（单位为奈特/词元），则其精确的**每字节比特数**（bpb）为 $\textrm{bpb} = \frac{N_T \, \mathcal{L}_{\textrm{tok}}}{N_B \ln 2}$。
    2. 在 WikiText-103 验证集的前 10,000 个字节上，以每字节比特数为指标评估 4.8M 参数的字节级 `model` 与 124M 参数的预训练 `gpt2`。
    :exlabel:`ex_gpt-bits-per-byte`
 
@@ -475,7 +475,7 @@ OpenAI 最初的 TensorFlow GPT-2 代码使用 `Conv1D` 层，按 `(in_features,
 [检查点验证]{.kicker}
 
 <!--en:ed3b2023-->
-在《时间机器》上评估加载的 `124.4M` 参数 `gpt2` 模型，单词元交叉熵为 $3.89\text{ nats}$（困惑度 $e^{3.89} \approx 49$，而均匀猜测为 $50{,}257$），且贪婪与采样续写均连贯通顺：
+在《时光机器》上评估加载的 `124.4M` 参数 `gpt2` 模型，单词元交叉熵为 $3.89\text{ nats}$（困惑度 $e^{3.89} \approx 49$，而均匀猜测为 $50{,}257$），且贪婪与采样续写均连贯通顺：
 
 <!--en:520559a1-->
 ::: {.slide title="GPT-2 Small 的贪婪与采样续写"}
@@ -510,7 +510,7 @@ OpenAI 最初的 TensorFlow GPT-2 代码使用 `Conv1D` 层，按 `(in_features,
 1. **估算 GPT-2 Medium 参数量**：GPT-2 Medium 有 $L = 24$ 个块、宽度 $d = 1024$、词表 $V = 50{,}257$、$T_{\max} = 1024$ 个学习位置以及权重绑定输出头。估算其总参数量。
 
 <!--en:eaf8bb5f-->
-2. **作为有效分支因子的困惑度**：我们的字节级 GPT 达到 $1.35\text{ nats/byte}$，而 GPT-2 Small 在《时间机器》上达到 $3.89\text{ nats/token}$。这两种损失分别对应多少个等概率选项？
+2. **作为有效分支因子的困惑度**：我们的字节级 GPT 达到 $1.35\text{ nats/byte}$，而 GPT-2 Small 在《时光机器》上达到 $3.89\text{ nats/token}$。这两种损失分别对应多少个等概率选项？
 
 <!--en:845adf55-->
 3. **零层权重绑定陷阱**：若 `num_blks=0` 且 $\mathbf{E}$ 的所有行均为单位范数，在 $\mathbf{z}_t = \mathbf{e}_{x_t}\mathbf{E}^\top$ 中，哪个下一词元 $x_{t+1}$ 总是获得最高对数几率？

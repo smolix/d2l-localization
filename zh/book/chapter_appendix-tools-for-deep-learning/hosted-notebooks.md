@@ -185,7 +185,7 @@ Colab 与 Kaggle 提供免费的临时 notebook 运行时以及有限的 GPU 与
 <!--en:9b6d9414-->
 1. [code] **扩展环境指纹**。构建 `fingerprint` 的代码单元记录了 Python 版本、NumPy 版本与机器架构。
     1. 该单元还应记录本书用到的所有已安装深度学习框架的版本。为何在此单元里逐一导入所有框架来查询版本不是好办法？
-    1. 扩展该单元，加入这些框架版本、`nvidia-smi` 报告的每块可见 NVIDIA GPU 的名称与显存，以及平台自身以 `COLAB_` 或 `KAGGLE_` 开头的环境变量。该单元必须在纯 CPU 运行时上正常运行，且必须从包元数据读取框架版本；当某个框架已被导入时，同时记录其 `__version__`（:exref:`ex_hosted-notebooks-restart-after-install` 说明了为何两者可能不同）。在任一平台上运行该单元：记录的哪些变量能揭示平台更换了软件镜像？
+    1. 扩展该单元，加入这些框架版本、`nvidia-smi` 报告的每块可见 NVIDIA GPU 的名称与显存，以及平台自身以 `COLAB_` 或 `KAGGLE_` 开头的环境变量。该单元必须在纯 CPU 运行时上正常运行，且必须从包元数据读取框架版本；当某个框架已被导入时，同时记录其 `__version__`（练习 :exref:`ex_hosted-notebooks-restart-after-install` 说明了为何两者可能不同）。在任一平台上运行该单元：记录的哪些变量能揭示平台更换了软件镜像？
     1. 一份首行单元运行 `pip install --upgrade transformers` 的 notebook 周一还能跑通，周五却在 `transformers` 内部报导入错误。在第一种假设情境中，周五的指纹显示平台镜像与 NumPy 版本与周一相同，而 `transformers` 从 4.56.1 升到了 4.57.0；在第二种情境中，平台镜像变了，NumPy 从 2.0.2 升到了 2.3.1，而 `transformers` 仍停在 4.56.1。每种情境分别是哪项变更导致了故障？分别应对 notebook 做何种修改以防复发？
    :exlabel:`ex_hosted-notebooks-fingerprint-extension`
 

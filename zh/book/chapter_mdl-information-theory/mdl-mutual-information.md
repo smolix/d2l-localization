@@ -133,8 +133,8 @@
 <!--en:6333785b-->
 这里的原始计数极具误导性。“the day”是迄今出现最频繁的词对（$168$ 次，而“new york”只有 $38$ 次），纯粹因为 *the* 和 *day* 本身都是高频词。下面的代码将每个联合频率除以两个边缘词频之积，打印四个词对的 pmi，并报告整张表的互信息。
 
-<!--en:caa3d330 was=57ef1162 from=en-2026.11.27-->
-一旦校正了边缘频率，真正的搭配便跃居榜首：“new york”得 $1.52$ 奈特，“machine learning”得 $1.37$ 奈特，而高频词对“the day”仅得 $0.34$。与此同时，“the york”为负值 $-1.11$ 奈特，出现频率比独立预测低约三倍。整张表的互信息为 $0.41$ 奈特，概括了前一个词平均对后一个词的约束强度。同样的边缘校正在词嵌入学习（:numref:`sec_lm_word_embeddings`）中再度现身：训练 skip-gram 模型从 $K$ 个随机词对中分辨出真实的相邻词对，本质上是在分解平移后的点互信息矩阵 $\textrm{pmi}(x,y)-\log K$ :cite:`Levy.Goldberg.2014`，:numref:`sec_mdl-mi-estimation` 的练习 :exref:`ex_mdl-mutual-information-negative-sampling-pmi` 将推导这一点。
+<!--en:caa3d330-->
+一旦校正了边缘频率，真正的搭配便跃居榜首：“new york”得 $1.52$ 奈特，“machine learning”得 $1.37$ 奈特，而高频词对“the day”仅得 $0.34$。与此同时，“the york”为负值 $-1.11$ 奈特，出现频率比独立预测低约三倍。整张表的互信息为 $0.41$ 奈特，概括了前一个词平均对后一个词的约束强度。同样的边缘校正在词嵌入学习（[:numref:`sec_word2vec`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_word_embeddings`]{.content-visible when-profile="staging"}）中再度现身：训练 skip-gram 模型从 $K$ 个随机词对中分辨出真实的相邻词对，本质上是在分解平移后的点互信息矩阵 $\textrm{pmi}(x,y)-\log K$ :cite:`Levy.Goldberg.2014`，:numref:`sec_mdl-mi-estimation` 的练习 :exref:`ex_mdl-mutual-information-negative-sampling-pmi` 将推导这一点。
 
 <!--en:84bb4f3c-->
 ### 互信息与相关系数
@@ -440,7 +440,7 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
 对标签项，我们早已握有所需的下界。引入解码器 $q(y\mid z)$（从表示预测标签的分类器），其交叉熵损失为 $L_Z=\mathbb{E}[-\log q(Y\mid Z)]$。对变量对 $(Z,Y)$ 应用损失凭证 :eqref:`eq_mdl-info-certificate` 立刻得 $I(Y;Z)\ge H(Y)-L_Z$。
 
 <!--en:48219d90-->
-因为我们要*最小化*码率 $I(X;Z)$，所以反过来需要它的一个上界。将码率写成条件形式 :eqref:`eq_mdl-mi-conditional-form`，即 $I(X;Z)=\mathbb{E}_x\big[D_{\textrm{KL}}(p(z\mid x)\,\|\,p(z))\big]$。虽然编码器 $p(z\mid x)$ 已知，但聚合边缘分布 $p(z)$ 未知，因为它是在未知数据分布上对 $p(z\mid x)$ 取平均得到的。将 $p(z)$ 替换为任意选定的固定先验密度 $r(z)$（如标准正态）。利用恒等式 $\log\frac{p(z\mid x)}{r(z)}=\log\frac{p(z\mid x)}{p(z)}+\log\frac{p(z)}{r(z)}$ 并对 $x$ 与 $z$ 取期望，得
+因为我们要*最小化*码率 $I(X;Z)$，所以反过来需要它的一个上界。将码率写成条件形式（:eqref:`eq_mdl-mi-conditional-form`），即 $I(X;Z)=\mathbb{E}_x\big[D_{\textrm{KL}}(p(z\mid x)\,\|\,p(z))\big]$。虽然编码器 $p(z\mid x)$ 已知，但聚合边缘分布 $p(z)$ 未知，因为它是在未知数据分布上对 $p(z\mid x)$ 取平均得到的。将 $p(z)$ 替换为任意选定的固定先验密度 $r(z)$（如标准正态）。利用恒等式 $\log\frac{p(z\mid x)}{r(z)}=\log\frac{p(z\mid x)}{p(z)}+\log\frac{p(z)}{r(z)}$ 并对 $x$ 与 $z$ 取期望，得
 
 <!--en:3b2c638d-->
 所选先验 $r$ 与真实边缘分布 $p(z)$ 之间的任何失配都只会放大码率上界；练习 :exref:`ex_mdl-mutual-information-vae-rate` 对高斯编码器显式算出了这一差距。合并两条界可见，:eqref:`eq_mdl-vib-rate-bound` 左端的 KL 项加上 $\beta L_Z$ 在相差常数 $\beta H(Y)$ 的意义下从上方界定了瓶颈目标 :eqref:`eq_mdl-ib_lagrangian`。由于两项都是训练样本上的简单期望，神经网络可以直接用随机梯度下降最小化这一上界。
@@ -497,14 +497,14 @@ Shannon 提出了两个奠基性的工程问题，它们的答案恰好分别是
    :exlabel:`ex_mdl-mutual-information-dpi-from-f-divergence`
 
 <!--en:6c786c14-->
-1. **Fano 不等式及其逆界**。 ● Fano 不等式 :eqref:`eq_mdl-fano` 从下方界定了对取值有 $k$ 种的标签 $Y$ 的任意估计 $\hat Y = g(X)$ 的错误率。
+1. **Fano 不等式及其逆界**。 ● Fano 不等式（:eqref:`eq_mdl-fano`）从下方界定了对取值有 $k$ 种的标签 $Y$ 的任意估计 $\hat Y = g(X)$ 的错误率。
     1. 令 $\hat Y(x) = \arg\max_y p(y \mid x)$ 为最可能的标签。证明其错误率满足 $P_e \leq 1 - e^{-H(Y \mid X)}$。提示：先用 $\sum_y p(y \mid x)^2=\mathbb{E}[p(Y\mid X)\mid X=x]$ 从下方界定 $\max_y p(y \mid x)$，再对 $\mathbb{E}[p(Y\mid X)]=\mathbb{E}\big[e^{\log p(Y\mid X)}\big]$ 应用一次 Jensen 不等式。
-    1. 某观测 $X$ 携带关于 $10{,}000$ 个均衡类别标签 $Y$ 的 $I(X;Y) = 9$ 奈特信息。结合 :eqref:`eq_mdl-fano` 与 (a) 将最优分类器的错误率夹在一个区间内。不等式 :eqref:`eq_mdl-fano` 对 $P_e$ 没有闭式解，请数值求解。这个区间的宽度对于“仅凭互信息预测下游错误率”说明了什么？
+    1. 某观测 $X$ 携带关于 $10{,}000$ 个均衡类别标签 $Y$ 的 $I(X;Y) = 9$ 奈特信息。结合 :eqref:`eq_mdl-fano` 与 (a) 将最优分类器的错误率夹在一个区间内。不等式（:eqref:`eq_mdl-fano`）对 $P_e$ 没有闭式解，请数值求解。这个区间的宽度对于“仅凭互信息预测下游错误率”说明了什么？
    :exlabel:`ex_mdl-mutual-information-fano-converse`
 
 <!--en:e39471f2-->
 1. **损失凭证与 Fano 不等式**。 某 $k=10$ 均衡类别分类器的测试错误率为 $P_e=0.08$，测试损失为 $L=0.30$ 奈特。
-    1. Fano 不等式 :eqref:`eq_mdl-fano` 与损失凭证 :eqref:`eq_mdl-info-certificate` 各自能证明多少奈特的 $I(X;Y)$？
+    1. Fano 不等式（:eqref:`eq_mdl-fano`）与损失凭证 :eqref:`eq_mdl-info-certificate` 各自能证明多少奈特的 $I(X;Y)$？
     1. 对错误概率为 $P_e$ 的任意估计 $\hat Y=g(X)$，令模型 $q(y\mid x)$ 把 $1-P_e$ 的概率放在 $y=g(x)$ 上，并将 $P_e$ 均匀分摊到其余 $k-1$ 个标签上。证明其交叉熵损失为 $H_b(P_e)+P_e\log(k-1)$，从而 Fano 不等式正是该模型的损失凭证。它是 :numref:`subsec_mdl-loss-certificate` 中评估的四个模型中的哪一个？
     1. (a) 中的分类器报告的损失小于 (b) 由其硬决策构造出的模型。它的置信度必须怎样表现才能做到这一点？给出一个带二元标签的变量对 $(X,Y)$ 以及错误率为 $P_e$、证明的信息量严格大于 Fano 不等式的模型。
    :exlabel:`ex_mdl-mutual-information-certificate-and-fano`

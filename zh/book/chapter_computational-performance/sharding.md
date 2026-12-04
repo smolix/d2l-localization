@@ -65,7 +65,7 @@ $k$ 块 GPU 能否训练单张卡都装不下的模型？答案是肯定的，�
 | 归约散播（reduce-scatter） | 总和的一个 $1/k$ 分片 | ZeRO 与 FSDP 中的梯度 |
 
 <!--en:3fbf4ab3-->
-| 全收集（all-gather） | 拼接后的全部分片 | ZeRO 与 FSDP 中的权重 |
+| 全收集（all-gather） | 连结后的全部分片 | ZeRO 与 FSDP 中的权重 |
 
 <!--en:d1e3cb62-->
 | 全对全通信（all-to-all） | 来自每块 GPU 的不同切片 | 混合专家中的词元路由（:numref:`sec_moe`） |
@@ -212,7 +212,7 @@ ZeRO 与完全分片数据并行（FSDP）<br>**16N 状态瓶颈 · ZeRO 第 1�
 - **梯度（$\nabla\mathbf{W}_\ell$，$4\text{ B/param}$）**：仅从第 $\ell$ 块反向传播结束持续到优化器更新之前才需要。
 
 <!--en:534d7df8-->
-- **Adam 矩估计（$\mathbf{m}, \mathbf{v}$，$8\text{ B/param}$）**：**仅在单步末尾的逐元素 Adam 更新中**被访问——$k$ 块 GPU 各自只需拥有并更新 $1/k$ 的参数。
+- **Adam 矩估计（$\mathbf{m}, \mathbf{v}$，$8\text{ B/param}$）**：**仅在单步末尾的按元素 Adam 更新中**被访问——$k$ 块 GPU 各自只需拥有并更新 $1/k$ 的参数。
 
 <!--en:5d82e95a-->
 ::: {.slide title="ZeRO 的三个阶段：各阶段单卡显存对比"}

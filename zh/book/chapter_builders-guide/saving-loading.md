@@ -143,7 +143,7 @@ TensorFlow 自有的检查点以及 Keras 的 `.weights.h5` 文件都不包含 p
 保留优化器状态时，训练平稳衔接，损失停留在 0.01 左右甚至更低。换用全新的 Adam 优化器后，仅仅*一步*更新就让损失暴涨约千倍，即便四步之后仍比原来高出百倍以上。
 
 <!--en:33d95eb6-->
-为什么全新 Adam 的单步更新会摧毁近乎收敛的模型？公式 :eqref:`eq_saving_adam` 道出了全部原因。从 $\mathbf{m} = \mathbf{0}$ 和 $\mathbf{v} = \mathbf{0}$ 出发，Adam 第 1 步的偏差校正恰好除去了初始化因子，剩下 $\hat{\mathbf{m}} = \mathbf{g}$ 和 $\hat{\mathbf{v}} = \mathbf{g} \odot \mathbf{g}$。因此，每个梯度非零的参数都会迈出 $\eta\, |g_i| / (|g_i| + \epsilon) \approx \eta = 0.05$ 的步子：无论梯度多小，都按完整学习率更新。相比之下，保存下来的 $\mathbf{v}$ 记住了训练早期大得多的平方梯度，使 $\sqrt{\hat{\mathbf{v}}}$ 相对后期微小梯度保持较大尺度，从而令更新温和可控。模型越接近收敛，未初始化 Adam 重启造成的冲击就越剧烈。仅凭权重永远不足以恢复训练。
+为什么全新 Adam 的单步更新会摧毁近乎收敛的模型？:eqref:`eq_saving_adam` 道出了全部原因。从 $\mathbf{m} = \mathbf{0}$ 和 $\mathbf{v} = \mathbf{0}$ 出发，Adam 第 1 步的偏差校正恰好除去了初始化因子，剩下 $\hat{\mathbf{m}} = \mathbf{g}$ 和 $\hat{\mathbf{v}} = \mathbf{g} \odot \mathbf{g}$。因此，每个梯度非零的参数都会迈出 $\eta\, |g_i| / (|g_i| + \epsilon) \approx \eta = 0.05$ 的步子：无论梯度多小，都按完整学习率更新。相比之下，保存下来的 $\mathbf{v}$ 记住了训练早期大得多的平方梯度，使 $\sqrt{\hat{\mathbf{v}}}$ 相对后期微小梯度保持较大尺度，从而令更新温和可控。模型越接近收敛，未初始化 Adam 重启造成的冲击就越剧烈。仅凭权重永远不足以恢复训练。
 
 <!--en:75916e7f-->
 ## 预训练权重

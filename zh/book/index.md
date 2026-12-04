@@ -28,8 +28,8 @@ pagetitle: "动手学深度学习"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">基础篇</a></h3>
 
-<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
-      <p class="range">第 1–8 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
+<!--en:4c0e08d4-->
+      <p class="range">第 @@chapters:chapter_basics@@ 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
 
 <!--en:be1684eb-->
       <p>如果你刚接触深度学习，可以从这里起步。从张量和自动微分出发，你将一步步构建线性模型、多层感知机、卷积神经网络和序列模型。</p>
@@ -43,8 +43,8 @@ pagetitle: "动手学深度学习"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">进阶篇</a></h3>
 
-<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
-      <p class="range">第 9–17 章 &middot; PyTorch、JAX</p>
+<!--en:635175f5-->
+      <p class="range">第 @@chapters:chapter_advanced@@ 章 &middot; PyTorch、JAX</p>
 
 <!--en:4c83f596-->
       <p>熟悉神经网络训练后，可以继续学习本部分。内容涵盖现代优化算法（一路延伸至 Muon）、注意力机制与 Transformer、状态空间模型（从 Mamba 到混合架构）、GPU 计算性能与分布式训练、强化学习、生成对抗网络和扩散模型。</p>
@@ -58,8 +58,8 @@ pagetitle: "动手学深度学习"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">语言模型</a> <span class="status">编写中</span></h3>
 
-<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
-      <p class="range">第 18–31 章 &middot; PyTorch</p>
+<!--en:f9dc4d16-->
+      <p class="range">第 @@chapters:chapter_language-models@@ 章 &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
       <p>完整追踪构建前沿大语言模型的全生命周期——从数据整理、预训练到后训练、系统优化与推理服务。</p>
@@ -73,8 +73,8 @@ pagetitle: "动手学深度学习"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">深度学习数学基础</a></h3>
 
-<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
-      <p class="range">第 33–38 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
+<!--en:63502401-->
+      <p class="range">第 @@chapters:chapter_mathematics-for-deep-learning@@ 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
 
 <!--en:8bfbb669-->
       <p>既可当作速查手册，也可系统通读全部六章：线性代数、微积分、优化理论、概率与统计学习、信息论以及动力学。</p>
@@ -85,8 +85,11 @@ pagetitle: "动手学深度学习"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">在线阅读</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">下载 PDF</a></p>
 
-<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
-  <p class="d2l-also">另外还有两部分正处于过渡阶段。<a href="chapter_image-models/index.html">图像模型</a>（第 32 章，沿用自第一版的计算机视觉章节）计划全面重写与扩充。同时，<a href="chapter_attic/index.html">历史归档</a>（第 40–44 章：高斯过程、超参数优化与推荐系统）保留了尚未针对第二版更新的第一版章节。</p>
+<!--en:cec41107-->
+  <p class="d2l-also">另有三部分仍处于过渡阶段。<a href="chapter_language-models/index.html">语言模型</a>（第 @@chapters:chapter_language-models@@ 章）在新章节编写完成前暂收录第一版中关于预训练文本表示与自然语言处理应用的两章。<a href="chapter_image-models/index.html">图像模型</a>（第 @@chapters:chapter_image-models@@ 章，沿用自第一版的计算机视觉章节）计划全面重写与扩充。同时，<a href="chapter_attic/index.html">历史归档</a>（第 @@chapters:chapter_attic@@ 章：高斯过程、超参数优化与推荐系统）保留了尚未针对第二版更新的第一版章节。</p>
+
+<!--en:86fdeeb1-->
+  <p class="d2l-also">另外还有两部分正处于过渡阶段。<a href="chapter_image-models/index.html">图像模型</a>（第 @@chapters:chapter_image-models@@ 章，沿用自第一版的计算机视觉章节）计划全面重写与扩充。同时，<a href="chapter_attic/index.html">历史归档</a>（第 @@chapters:chapter_attic@@ 章：高斯过程、超参数优化与推荐系统）保留了尚未针对第二版更新的第一版章节。</p>
 
 <!--en:0a2e274a-->
   <h2>立即体验一节</h2>
@@ -159,6 +162,9 @@ pagetitle: "动手学深度学习"
 
 <!--en:d422d4fb-->
       <h3>仍在持续建设</h3>
+
+<!--en:968194ff-->
+        <li><strong><em>语言模型</em>：</strong>规划中，完整新章节仍在编写；成稿前暂收录第一版的自然语言处理章节。</li>
 
 <!--en:0fe2d76e-->
         <li><strong><em>语言模型</em></strong>：已完成规划与大纲编写，完整章节仍在撰写中。你现在就可以阅读大纲——非常欢迎提出反馈。</li>

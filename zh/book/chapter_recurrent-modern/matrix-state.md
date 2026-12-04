@@ -2,7 +2,7 @@
 # 矩阵状态循环
 
 <!--en:1408ca56-->
-:numref:`sec_mamba` 中的选择性状态空间模型能够逐个词元地决定保留什么以及保留多久，但我们尚未探讨固定大小的状态究竟能存储和检索多少组不同的关联。语言建模的很大一部分依赖*联想回忆*——将键与值绑定（例如 `rate = 0.05`，或*“Mira 是这艘船的工程师”*），并在数百个词元之后键再次出现时检索出对应的值。Transformer 通过把过去所有的键与值保存在不断增长的 KV 缓存中、并将查询与它们逐一比对来解决联想回忆。固定大小的循环状态能否同样存储和检索键值对？其容量又如何随状态规模扩展？
+:numref:`sec_mamba` 中的选择性状态空间模型能够逐个词元地决定保留什么以及保留多久，但我们尚未探讨固定大小的状态究竟能存储和检索多少组不同的关联。语言建模的很大一部分依赖*联想回忆*——将键与值绑定（例如 `rate = 0.05`，或“Mira 是这艘船的工程师”），并在数百个词元之后键再次出现时检索出对应的值。Transformer 通过把过去所有的键与值保存在不断增长的 KV 缓存中、并将查询与它们逐一比对来解决联想回忆。固定大小的循环状态能否同样存储和检索键值对？其容量又如何随状态规模扩展？
 
 <!--en:7f17cf58-->
 答案是肯定的——只要将状态设为*矩阵* $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$，通过累加外积 $\mathbf{v}_t \mathbf{k}_t^\top$ 更新，并通过矩阵-向量乘法 $\mathbf{S}_t \mathbf{q}_t$ 查询。我们其实已经见过这种结构的两个实例：未归一化的线性注意力（:numref:`sec_windowed-linear-attention`）以及 Mamba 中 $H \times N$ 的通道-状态矩阵（:numref:`sec_mamba`）。下文我们将推导外积矩阵记忆的精确检索误差与容量缩放律，引入输入依赖的标量衰减以遗忘陈旧键值对，建立衰减矩阵循环与因果掩码线性注意力之间的*状态空间对偶*，实现硬件高效的分块训练算法（`chunked_linear_attention`），并检验训练好的 `GatedLinearAttention` 层在多查询联想回忆任务上是否遵循理论容量律。
@@ -59,7 +59,7 @@
 图像和表格凸显出两条规律：
 
 <!--en:21174fba-->
-1. **召回率随状态总元素数 $d_k d_v$ 缩放**：平方误差曲线完全贴合 $(n - 1)/d_k$。然而在 $n = d_k = d_v = 64$ 处，尽管总平方误差已达 $\approx 1$（与单位信号 $\|\mathbf{v}_j\|^2 = 1$ 相当），最近邻召回率仍高达 $1.00$（在 $n = 128$ 时仍为 $96\%$）。原因在于干扰向量在全部 $d_v$ 个值维度上各向同性地分散，因此它投影到任意单个候选码本向量上的方差仅为 $\approx n / (d_k d_v)$。当 $d_v = d_k$ 时，将 $d_k$ 翻倍会使状态元素数 $d_k d_v$ 增至四倍，固定准确率下可召回的键值对数也随之增至四倍（$d_k = 32$ 时的 $n = 32$ 与 $d_k = 64$ 时的 $n = 128$ 均达 $96\%$，$d_k = 128$ 时 $n = 512$ 达 $94\%$；:exref:`ex_ms-value-width` 将分别改变 $d_k$ 与 $d_v$）。
+1. **召回率随状态总元素数 $d_k d_v$ 缩放**：平方误差曲线完全贴合 $(n - 1)/d_k$。然而在 $n = d_k = d_v = 64$ 处，尽管总平方误差已达 $\approx 1$（与单位信号 $\|\mathbf{v}_j\|^2 = 1$ 相当），最近邻召回率仍高达 $1.00$（在 $n = 128$ 时仍为 $96\%$）。原因在于干扰向量在全部 $d_v$ 个值维度上各向同性地分散，因此它投影到任意单个候选码本向量上的方差仅为 $\approx n / (d_k d_v)$。当 $d_v = d_k$ 时，将 $d_k$ 翻倍会使状态元素数 $d_k d_v$ 增至四倍，固定准确率下可召回的键值对数也随之增至四倍（$d_k = 32$ 时的 $n = 32$ 与 $d_k = 64$ 时的 $n = 128$ 均达 $96\%$，$d_k = 128$ 时 $n = 512$ 达 $94\%$；练习 :exref:`ex_ms-value-width` 将分别改变 $d_k$ 与 $d_v$）。
 
 <!--en:af16c627-->
 2. **键相关性导致不可约误差下界**：当键以权重 $\rho$ 共享同一方向时，成对键重叠的平均值为 $\approx \rho^2$，对零均值的值而言期望平方误差为：
@@ -69,7 +69,7 @@
    (n - 1)\Big(\rho^4 + \frac{(1 - \rho^2)^2}{d_k}\Big)
    $$
 
-   （外加来自有限码本样本均值的 $n$ 二次项；参见 :exref:`ex_ms-correlated-keys`）。由于 $\rho^4$ 不会随 $d_k$ 增大而缩小，相关键（$\rho = 0.5$）使 $n = d_k = 64$ 时的召回率从 $1.00$ 骤降至 $0.49$。
+   （外加来自有限码本样本均值的 $n$ 二次项；参见练习 :exref:`ex_ms-correlated-keys`）。由于 $\rho^4$ 不会随 $d_k$ 增大而缩小，相关键（$\rho = 0.5$）使 $n = d_k = 64$ 时的召回率从 $1.00$ 骤降至 $0.49$。
 
 <!--en:f74a1750-->
 ## 衰减
@@ -81,7 +81,7 @@
 若没有衰减，曾经写入的每一对键值都会以全权重留在 $\mathbf{S}_t$ 中，干扰便随序列长度无界增长。在每次写入前用标量衰减 $a_t \in (0, 1)$ 乘以状态，即可让较早的键值对逐渐淡出：
 
 <!--en:8c2f15ff-->
-在常数衰减 $a$ 下，$\ell$ 步前写入的键值对携带权重 $a^\ell$。权重之和为 $1/(1 - a)$（相当于 $1/(1 - a)$ 对的有效窗口），而进入干扰方差的权重平方和为 $1/(1 - a^2)$，从而无论总序列多长，稳态期望干扰均以 $1 / ((1 - a^2) d_k)$ 为上界（:exref:`ex_ms-sliding-window`）。根据输入词元计算 $a_t$，可让每个头在一段跨度内保持状态并在主题或从句边界处清空它。（相关变体包括 RetNet :cite:`Sun.Dong.Huang.ea.2023` 中的逐头固定衰减、Mamba-2 :cite:`Dao.Gu.2024` 中的逐头输入依赖标量衰减，以及门控线性注意力 :cite:`Yang.Wang.Shen.ea.2024` 中的逐键坐标向量衰减 $\mathbf{S}_{t-1}\textrm{diag}(\boldsymbol{\alpha}_t)$；此处我们为每个头使用单个输入依赖标量衰减。）
+在常数衰减 $a$ 下，$\ell$ 步前写入的键值对携带权重 $a^\ell$。权重之和为 $1/(1 - a)$（相当于 $1/(1 - a)$ 对的有效窗口），而进入干扰方差的权重平方和为 $1/(1 - a^2)$，从而无论总序列多长，稳态期望干扰均以 $1 / ((1 - a^2) d_k)$ 为上界（练习 :exref:`ex_ms-sliding-window`）。根据输入词元计算 $a_t$，可让每个头在一段跨度内保持状态并在主题或从句边界处清空它。（相关变体包括 RetNet :cite:`Sun.Dong.Huang.ea.2023` 中的逐头固定衰减、Mamba-2 :cite:`Dao.Gu.2024` 中的逐头输入依赖标量衰减，以及门控线性注意力 :cite:`Yang.Wang.Shen.ea.2024` 中的逐键坐标向量衰减 $\mathbf{S}_{t-1}\textrm{diag}(\boldsymbol{\alpha}_t)$；此处我们为每个头使用单个输入依赖标量衰减。）
 
 <!--en:f49f0942-->
 ### 将选择性状态空间模型视为矩阵记忆
@@ -90,7 +90,7 @@
 将 Mamba 选择性 SSM（:numref:`sec_mamba`，略去跳跃连接 $D_c x_{t,c}$）的 $H$ 个通道状态 $\mathbf{h}_t^{(c)} \in \mathbb{R}^N$ 按行堆叠为矩阵 $\mathbf{S}_t \in \mathbb{R}^{H \times N}$，可见 Mamba 本身就是一种衰减矩阵状态循环：
 
 <!--en:1f0370bd-->
-与 :eqref:`eq_ms-decay` 逐项对照，值向量为 $\mathbf{v}_t = \boldsymbol{\Delta}_t \odot \mathbf{x}_t \in \mathbb{R}^H$，键向量为 $\mathbf{k}_t = \mathbf{B}_t \in \mathbb{R}^N$，查询向量为 $\mathbf{q}_t = \mathbf{C}_t \in \mathbb{R}^N$。唯一区别在于 Mamba 的衰减矩阵 $\mathbf{E}_t \in \mathbb{R}^{H \times N}$ 在通道与状态两个维度上都变化；将 $\mathbf{E}_t$ 限制为每个头单个标量 $a_t$ 即得 Mamba-2 :cite:`Dao.Gu.2024`（:exref:`ex_ms-mamba`），并开启下文的矩阵乘法对偶形式。
+与 :eqref:`eq_ms-decay` 逐项对照，值向量为 $\mathbf{v}_t = \boldsymbol{\Delta}_t \odot \mathbf{x}_t \in \mathbb{R}^H$，键向量为 $\mathbf{k}_t = \mathbf{B}_t \in \mathbb{R}^N$，查询向量为 $\mathbf{q}_t = \mathbf{C}_t \in \mathbb{R}^N$。唯一区别在于 Mamba 的衰减矩阵 $\mathbf{E}_t \in \mathbb{R}^{H \times N}$ 在通道与状态两个维度上都变化；将 $\mathbf{E}_t$ 限制为每个头单个标量 $a_t$ 即得 Mamba-2 :cite:`Dao.Gu.2024`（练习 :exref:`ex_ms-mamba`），并开启下文的矩阵乘法对偶形式。
 
 <!--en:1d563f52-->
 ## 对偶形式
@@ -114,7 +114,7 @@
 ### 分块计算
 
 <!--en:d5b3a7c5-->
-两种纯粹形式都不适合 GPU 训练：词元级循环需要执行 $T$ 个微小顺序步骤，而完整对偶形式要为每个头物化 $T \times T$ 矩阵。*分块*将序列划分为 $T / m$ 个长度为 $m$ 的块，兼得两者之长（:numref:`fig_ms-semiseparable`）。由于任意跨块衰减 $L_{ts}$ 都可分解为（键到所在块末的衰减）$\times$（中间整块衰减）$\times$（查询自所在块首的衰减），$\mathbf{L}$ 的每个非对角块秩为 $1$——而 $\mathbf{L} \odot \mathbf{Q}\mathbf{K}^\top$ 的每个非对角块秩至多为 $d_k$，可由跨块边界传递的 $d_v \times d_k$ 状态矩阵完全概括（:exref:`ex_ms-rank-one`）。
+两种纯粹形式都不适合 GPU 训练：词元级循环需要执行 $T$ 个微小顺序步骤，而完整对偶形式要为每个头物化 $T \times T$ 矩阵。*分块*将序列划分为 $T / m$ 个长度为 $m$ 的块，兼得两者之长（:numref:`fig_ms-semiseparable`）。由于任意跨块衰减 $L_{ts}$ 都可分解为（键到所在块末的衰减）$\times$（中间整块衰减）$\times$（查询自所在块首的衰减），$\mathbf{L}$ 的每个非对角块秩为 $1$——而 $\mathbf{L} \odot \mathbf{Q}\mathbf{K}^\top$ 的每个非对角块秩至多为 $d_k$，可由跨块边界传递的 $d_v \times d_k$ 状态矩阵完全概括（练习 :exref:`ex_ms-rank-one`）。
 
 <!--en:3d0629df-->
 ![随机衰减下 :eqref:`eq_ms-semiseparable` 的掩码 $\mathbf{L}$ 分块示意图。对角块（蓝框）是并行计算的小型掩码注意力乘积。对角线以下的每个块（橙框）在 $\mathbf{L}$ 中秩为一、在 $\mathbf{L} \odot \mathbf{Q}\mathbf{K}^\top$ 中秩至多为 $d_k$，由块间传递的状态（箭头）完全刻画；随衰减累乘，阴影逐渐变淡。](../img/mdl-modernrnn-semiseparable.svg)
@@ -123,7 +123,7 @@
 将每个块内的位置从 $1$ 编号至 $m$，`chunked_linear_attention` 分三步批量执行：
 
 <!--en:3047b8ac-->
-1. **块内计算（对角块）**：在每个长度为 $m$ 的块内，利用其 $m \times m$ 衰减掩码并行求值对偶形式 :eqref:`eq_ms-semiseparable`。
+1. **块内计算（对角块）**：在每个长度为 $m$ 的块内，利用其 $m \times m$ 衰减掩码并行求值对偶形式（:eqref:`eq_ms-semiseparable`）。
 
 <!--en:924f9621-->
 2. **块间传递（块边界状态）**：设 $\gamma^{(c)} = a_1 \cdots a_m$ 为第 $c$ 块的总衰减。第 $c$ 块末尾的状态满足块级线性循环
@@ -143,7 +143,7 @@
 我们来验证在长度为 $T = 512$ 的序列上，顺序循环、完整对偶形式以及块大小 $m \in \{16, 64, 256\}$ 的分块算法在 float32 精度下完全一致。
 
 <!--en:969fb426-->
-所有形式的相对误差均吻合至 $\sim 10^{-6}$（:exref:`ex_ms-operations` 分析了最优块大小 $m$）。
+所有形式的相对误差均吻合至 $\sim 10^{-6}$（练习 :exref:`ex_ms-operations` 分析了最优块大小 $m$）。
 
 <!--en:03ba5c53-->
 ## 门控线性注意力层
@@ -379,7 +379,7 @@
 | **向量衰减 GLA** | $\mathbf{v}_t \in \mathbb{R}^{d_v}$ | $\mathbf{k}_t, \mathbf{q}_t \in \mathbb{R}^{d_k}$ | 逐键坐标衰减 $\mathbf{S}_{t-1}\textrm{diag}(\boldsymbol{\alpha}_t)$（$\boldsymbol{\alpha}_t \in (0, 1)^{d_k}$） |
 
 <!--en:2e9a9697-->
-| **Mamba-1（§{sec_mamba}）** | $\boldsymbol{\Delta}_t \odot \mathbf{x}_t \in \mathbb{R}^H$ | $\mathbf{B}_t, \mathbf{C}_t \in \mathbb{R}^N$ | 完整逐元素矩阵 $\mathbf{E}_t = \exp(\textrm{diag}(\boldsymbol{\Delta}_t)\boldsymbol{\Lambda})$ |
+| **Mamba-1（§{sec_mamba}）** | $\boldsymbol{\Delta}_t \odot \mathbf{x}_t \in \mathbb{R}^H$ | $\mathbf{B}_t, \mathbf{C}_t \in \mathbb{R}^N$ | 完整按元素矩阵 $\mathbf{E}_t = \exp(\textrm{diag}(\boldsymbol{\Delta}_t)\boldsymbol{\Lambda})$ |
 
 <!--en:4ebdb208-->
 ::: {.slide title="状态空间对偶（SSD）：循环形式与掩码对偶"}

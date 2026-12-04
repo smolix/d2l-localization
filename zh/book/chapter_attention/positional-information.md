@@ -17,7 +17,7 @@
 **命题（置换等变性）**：对任意置换矩阵 $\boldsymbol{\Pi}$，均有 $f(\boldsymbol{\Pi} \mathbf{X}) = \boldsymbol{\Pi} f(\mathbf{X})$。
 
 <!--en:1e186a78-->
-**证明**：由于线性投影逐行作用，对 $\mathbf{W}_q, \mathbf{W}_k, \mathbf{W}_v$ 均有 $(\boldsymbol{\Pi}\mathbf{X})\mathbf{W} = \boldsymbol{\Pi}(\mathbf{X}\mathbf{W})$。得分矩阵变为 $\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top$。因逐行 softmax 与行列置换可交换，$\mathrm{softmax}(\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top) = \boldsymbol{\Pi}\, \mathrm{softmax}(\mathbf{S})\, \boldsymbol{\Pi}^\top$。右乘置换后的值 $\boldsymbol{\Pi}\mathbf{X}\mathbf{W}_v$ 并利用 $\boldsymbol{\Pi}^\top \boldsymbol{\Pi} = \mathbf{I}$，即得 $\boldsymbol{\Pi} f(\mathbf{X})$。拼接多头并逐行施加 $\mathbf{W}_o$ 保持等变性。$\blacksquare$
+**证明**：由于线性投影逐行作用，对 $\mathbf{W}_q, \mathbf{W}_k, \mathbf{W}_v$ 均有 $(\boldsymbol{\Pi}\mathbf{X})\mathbf{W} = \boldsymbol{\Pi}(\mathbf{X}\mathbf{W})$。得分矩阵变为 $\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top$。因逐行 softmax 与行列置换可交换，$\mathrm{softmax}(\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top) = \boldsymbol{\Pi}\, \mathrm{softmax}(\mathbf{S})\, \boldsymbol{\Pi}^\top$。右乘置换后的值 $\boldsymbol{\Pi}\mathbf{X}\mathbf{W}_v$ 并利用 $\boldsymbol{\Pi}^\top \boldsymbol{\Pi} = \mathbf{I}$，即得 $\boldsymbol{\Pi} f(\mathbf{X})$。连结多头并逐行施加 $\mathbf{W}_o$ 保持等变性。$\blacksquare$
 
 <!--en:a448c398-->
 下面在四头 `MultiHeadAttention` 层上数值验证置换等变性：
@@ -59,7 +59,7 @@ BERT :cite:`Devlin.Chang.Lee.ea.2018` 与 GPT-2 :cite:`Radford.Wu.Child.ea.2019`
 然而，由于 $\mathbf{p}_i$ 是*加*到 $\mathbf{x}_i$ 上的，记 $\mathbf{A} = \mathbf{W}_q \mathbf{W}_k^\top / \sqrt{d_h}$，双线性注意力得分会展开为四项：
 
 <!--en:cff8dc2e-->
-两个交叉项将内容与*绝对*位置耦合在一起（当 $i$ 与 $j$ 同步平移时会变化），甚至连 $\mathbf{p}_i^\top \mathbf{A}\, \mathbf{p}_j$ 也唯有当 $\mathbf{A}$ 是由 $2 \times 2$ 缩放旋转块构成的块对角矩阵时才纯粹依赖 $j - i$（:exref:`ex_positional-information-additive-codes`）。
+两个交叉项将内容与*绝对*位置耦合在一起（当 $i$ 与 $j$ 同步平移时会变化），甚至连 $\mathbf{p}_i^\top \mathbf{A}\, \mathbf{p}_j$ 也唯有当 $\mathbf{A}$ 是由 $2 \times 2$ 缩放旋转块构成的块对角矩阵时才纯粹依赖 $j - i$（练习 :exref:`ex_positional-information-additive-codes`）。
 
 <!--en:31aead68-->
 ## 旋转位置嵌入
@@ -150,7 +150,7 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 *位置插值* :cite:`Chen.Wong.Chen.ea.2023` 将所有角度按 $128 / 512 = 1/4$ 缩放，把新上下文范围映射回已训练区间 $[0, 128)$。但未经微调就缩放快频对会破坏区分相邻字节所需的局部相位差。保持快频对不变而*仅*缩放慢频对——正是 *YaRN* :cite:`Peng.Quesnelle.Fan.ea.2024` 与 *NTK 感知缩放*（增大基频 $b \mapsto b\, s^{d_h/(d_h - 2)}$）的核心思想——无需任何训练开销即可挽回绝大部分外推困惑度：
 
 <!--en:ec44e8a7-->
-仅重缩放慢频对就能在不更新任何权重的情况下，将长度 512 的困惑度从约 $27$ 降至约 $9$，随后在目标长度上短暂微调即可消除剩余差距（:exref:`ex_positional-information-position-interpolation`）。
+仅重缩放慢频对就能在不更新任何权重的情况下，将长度 512 的困惑度从约 $27$ 降至约 $9$，随后在目标长度上短暂微调即可消除剩余差距（练习 :exref:`ex_positional-information-position-interpolation`）。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -172,7 +172,7 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
 
 <!--en:0de0f84e-->
 1. **得分中的加性编码**。采用 :numref:`subsec_pos-sinusoidal` 的加性编码时，首层注意力头按 :eqref:`eq_pos-four-terms` 的四项对位置 $i$ 与 $j$ 的输入打分，其中 $\mathbf{A} = \mathbf{W}_q \mathbf{W}_k^\top / \sqrt{d_h}$。
-    1. 设 $\mathbf{J}$ 为平面逆时针旋转 $\pi/2$ 的矩阵。利用 :eqref:`eq_sinusoidal-rotation` 证明：当 $\mathbf{A}$ 是由每频率对一个 $2 \times 2$ 块 $a_m \mathbf{I} + b_m \mathbf{J}$ 构成的块对角矩阵时，位置–位置项 $\mathbf{p}_i^\top \mathbf{A}\, \mathbf{p}_j$ 仅依赖 $j - i$。:exref:`ex_positional-information-distinct-positions-distinct-codes` 处理的是 $\mathbf{A} = \mathbf{I}$ 的情形。接着证明，只要 $\mathbf{A}$ 中存在单个耦合两个不同频率对的非零元素，该性质就会被破坏。
+    1. 设 $\mathbf{J}$ 为平面逆时针旋转 $\pi/2$ 的矩阵。利用 :eqref:`eq_sinusoidal-rotation` 证明：当 $\mathbf{A}$ 是由每频率对一个 $2 \times 2$ 块 $a_m \mathbf{I} + b_m \mathbf{J}$ 构成的块对角矩阵时，位置–位置项 $\mathbf{p}_i^\top \mathbf{A}\, \mathbf{p}_j$ 仅依赖 $j - i$。练习 :exref:`ex_positional-information-distinct-positions-distinct-codes` 处理的是 $\mathbf{A} = \mathbf{I}$ 的情形。接着证明，只要 $\mathbf{A}$ 中存在单个耦合两个不同频率对的非零元素，该性质就会被破坏。
     1. 确定内容–位置项 $\mathbf{x}_i^\top \mathbf{A}\, \mathbf{p}_j$ 在 $j$ 任意平移下保持不变的条件。据此解释 :numref:`subsec_pos-rope` 平移测试中加性编码的得分变化，以及为何 RoPE 不存在内容–位置项。
    :exlabel:`ex_positional-information-additive-codes`
 
@@ -194,13 +194,13 @@ RoPE 为何在训练长度 $L = 128$ 之外失效，又该如何修复？对头�
     1. 证明 RoPE 得分 :eqref:`eq_rope-goal` 等于
        $$\sum_{m=0}^{d_h/2-1} \|\mathbf{q}^{(m)}\|\, \|\mathbf{k}^{(m)}\| \cos(\delta\,\omega_m - \psi_m),$$
        其中 $\psi_m$ 为从 $\mathbf{k}^{(m)}$ 到 $\mathbf{q}^{(m)}$ 的夹角（即 :numref:`fig_rope-rotation` 中的 $\varphi$ 取反号）。
-    1. 选择角度 $\psi_m$ 使每一对都在偏移 $\delta = -1$（前一词元）处达到最大值。设所有乘积 $\|\mathbf{q}^{(m)}\|\, \|\mathbf{k}^{(m)}\|$ 均等于 $c$，证明作为 $\delta$ 的函数，该得分等于宽度为 $d_h$ 的正弦表在 :exref:`ex_positional-information-distinct-positions-distinct-codes` 中的点积 $\mathbf{p}_i^\top \mathbf{p}_{i+\delta}$ 平移后的 $c$ 倍。
+    1. 选择角度 $\psi_m$ 使每一对都在偏移 $\delta = -1$（前一词元）处达到最大值。设所有乘积 $\|\mathbf{q}^{(m)}\|\, \|\mathbf{k}^{(m)}\|$ 均等于 $c$，证明作为 $\delta$ 的函数，该得分等于宽度为 $d_h$ 的正弦表在练习 :exref:`ex_positional-information-distinct-positions-distinct-codes` 中的点积 $\mathbf{p}_i^\top \mathbf{p}_{i+\delta}$ 平移后的 $c$ 倍。
     1. 取 $d_h = 32$ 与位置 127 处的查询（关注偏移 $\delta = -127, \ldots, 0$）。令注意力对数几率等于上述得分（因子 $1/\sqrt{d_h}$ 吸收进 $c$）。找出使偏移 $-1$ 获得一半 softmax 权重的 $c$，并辨明与它竞争最激烈的偏移。哪些频率对决定了 $-1$ 处得分与其近邻得分之间的差距？
    :exlabel:`ex_positional-information-offset-preference-rope`
 
 <!--en:317a171f-->
 1. [extended] **位置插值**。● :numref:`subsec_pos-context-extension` 的最后一个代码单元在不做任何训练的情况下重缩放了已训练 RoPE 模型的角度。本题解释该结果，补充 NTK 感知缩放的基频变更，并用微调补全方案。
-    1. 证明在训练偏移 0 到 127 内完成整周旋转的频率对，在模 $2\pi$ 意义下早已以不超过 $\omega_m/2$ 的误差遇到过任意更长偏移产生的所有角度。对 $d_h = 32$，分别计算重缩放前、按 $128/512$ 均匀重缩放后以及仅重缩放周期大于 128 位置的频率对后，:exref:`ex_positional-information-offset-preference-rope` 中偏移 $-1$ 处得分与其近邻得分之差，并将结果与代码单元中上下文 128 处的困惑度联系起来。
+    1. 证明在训练偏移 0 到 127 内完成整周旋转的频率对，在模 $2\pi$ 意义下早已以不超过 $\omega_m/2$ 的误差遇到过任意更长偏移产生的所有角度。对 $d_h = 32$，分别计算重缩放前、按 $128/512$ 均匀重缩放后以及仅重缩放周期大于 128 位置的频率对后，练习 :exref:`ex_positional-information-offset-preference-rope` 中偏移 $-1$ 处得分与其近邻得分之差，并将结果与代码单元中上下文 128 处的困惑度联系起来。
     1. 证明基频 $b' = b\, s^{d_h/(d_h-2)}$ 保持 $\omega_0$ 不变并将 $\omega_{d_h/2-1}$ 除以 $s$。针对 $s = 4$ 将 `models['rope']` 的 `rope_base` 设为该基频，不经训练直接在 128、256 与 512 上评估，并与代码单元中的两种重缩放对比。
     1. 分别从训练好的 `models['rope']` 副本出发，采用代码单元中的两种重缩放方案，在 `d2l.WikiText103(batch_size=16, num_steps=512)` 上以长度 512 微调几百步。重新在 128、256 与 512 上评估，并与未缩放模型以及 :numref:`subsec_pos-experiment` 中的 ALiBi 模型在相同长度下对比。
    :exlabel:`ex_positional-information-position-interpolation`

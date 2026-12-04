@@ -62,7 +62,7 @@
 ### 分块实现
 
 <!--en:9d2dadf5-->
-我们将全矩阵 `causal_attention` 与 `chunked_attention` 对比，后者利用 :eqref:`eq_online-softmax` 逐步遍历宽度为 `chunk_size=512` 的键值块（用 `finfo(dtype).min` 初始化 $m$ 并掩码未来位置，避免整块被因果掩码时出现 $-\infty - (-\infty) = \mathrm{NaN}$；见 :exref:`ex_attention-at-scale-running-maximum`d）。
+我们将全矩阵 `causal_attention` 与 `chunked_attention` 对比，后者利用 :eqref:`eq_online-softmax` 逐步遍历宽度为 `chunk_size=512` 的键值块（用 `finfo(dtype).min` 初始化 $m$ 并掩码未来位置，避免整块被因果掩码时出现 $-\infty - (-\infty) = \mathrm{NaN}$；见练习 :exref:`ex_attention-at-scale-running-maximum`d）。
 
 <!--en:06220664-->
 `chunked_attention` 在 float32 精度（$\sim 10^{-6}$）内与 `causal_attention` 一致，同时将峰值显存从 $O(n^2)$ 降至 $O(nc)$：
@@ -74,7 +74,7 @@
 ### 显存流量与融合核函数
 
 <!--en:d72194f6-->
-GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快出几个数量级（例如 RTX 4090 上 float16 算力 $\sim 165$ TFLOP/s，显存带宽仅 $\sim 1$ TB/s；见 :numref:`chap_performance`）。数据中心加速卡以高带宽显存（HBM）构建设备显存，RTX 4090 则采用 GDDR6X；我们沿用 FlashAttention 论文的惯例，统称二者为 HBM。朴素注意力受*显存带宽制约*：它把 $n \times n$ 得分矩阵写入 HBM，再读回做 softmax，将 $n \times n$ 权重写回 HBM，再读出乘以 $\mathbf{V}$——以极低算术强度在 HBM 上搬运了 $4n^2$ 个浮点数（:exref:`ex_attention-at-scale-arithmetic-intensity` 与 :exref:`ex_attention-at-scale-tiled-traffic`）。由于像 `chunked_attention` 这样的 Python 循环依然逐个启动 GPU 核函数、把每条 $n \times c$ 条带读写到 HBM，它只降低了峰值显存分配，却未减少总 HBM 流量。
+GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快出几个数量级（例如 RTX 4090 上 float16 算力 $\sim 165$ TFLOP/s，显存带宽仅 $\sim 1$ TB/s；见 :numref:`chap_performance`）。数据中心加速卡以高带宽显存（HBM）构建设备显存，RTX 4090 则采用 GDDR6X；我们沿用 FlashAttention 论文的惯例，统称二者为 HBM。朴素注意力受*显存带宽制约*：它把 $n \times n$ 得分矩阵写入 HBM，再读回做 softmax，将 $n \times n$ 权重写回 HBM，再读出乘以 $\mathbf{V}$——以极低算术强度在 HBM 上搬运了 $4n^2$ 个浮点数（练习 :exref:`ex_attention-at-scale-arithmetic-intensity` 与 :exref:`ex_attention-at-scale-tiled-traffic`）。由于像 `chunked_attention` 这样的 Python 循环依然逐个启动 GPU 核函数、把每条 $n \times c$ 条带读写到 HBM，它只降低了峰值显存分配，却未减少总 HBM 流量。
 
 <!--en:ed6b492c-->
 *FlashAttention* :cite:`Dao.Fu.Ermon.ea.2022` 同时对查询与键分片，使每个得分块及其运行统计量 $(m, s, \mathbf{o})$ 在整个循环中完全驻留在高速片上 SRAM 中，从不触碰 HBM。针对反向传播，前向传播不再保存 $n \times n$ 注意力权重，仅对每个查询存储标量对数规范化因子 $\ell = m + \log s$（$O(n)$ 显存），反向传播时再在片上重算得分瓦片。
@@ -128,7 +128,7 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
    :exlabel:`ex_attention-at-scale-arithmetic-intensity`
 
 <!--en:54636535-->
-1. **分片调度的流量**。● 由 :exref:`ex_attention-at-scale-arithmetic-intensity`a，除关于 $n$ 线性的项外，朴素层还在主存间搬运 $4n^2$ 个浮点数（得分矩阵与权重矩阵各写一次、读一次）。忽略所有关于 $n$ 线性的流量。
+1. **分片调度的流量**。● 由练习 :exref:`ex_attention-at-scale-arithmetic-intensity`a，除关于 $n$ 线性的项外，朴素层还在主存间搬运 $4n^2$ 个浮点数（得分矩阵与权重矩阵各写一次、读一次）。忽略所有关于 $n$ 线性的流量。
     1. 设 `chunked_attention` 逐个执行操作，每次从主存读入输入并将输出写回主存。以 $n$、$c$ 与 $d_h$ 的函数形式统计：得分条带搬运的浮点数、$\mathbf{Q}$ 与累加器 $\mathbf{O}$ 搬运的浮点数，以及启动的操作次数。相对朴素层，分块减少了其中哪些量？
     1. 融合核函数改为在容量为 $M$ 个浮点数的高速内存中保存一块 $b$ 个查询的瓦片、其输出累加器，以及 $b$ 个键与 $b$ 个值各一块瓦片（满足 $4bd_h \leq M$）；瓦片得分与运行 $m$、$s$ 也留在高速内存中。它每个查询瓦片只加载一次，流式扫过所有键与值瓦片，每个输出瓦片只写出一次。证明除线性项外其流量为 $2n^2 d_h / b$ 个浮点数，取最大允许瓦片即得 $\Theta(n^2 d_h^2 / M)$——正是 :citet:`Dao.Fu.Ermon.ea.2022` 为 FlashAttention 证明的界。
     1. 在 $M = 2^{16}$ 下，对 $d_h \in \{64, 128, 256\}$ 计算融合流量与朴素流量之比，并说明头宽度如何限制分片带来的收益。
@@ -379,7 +379,7 @@ GPU 计算单元执行矩阵运算的速度比片外设备显存传输数据快�
 - **2. 因果瓦片跳过（`fused, no mask` $\to$ `fused`）**：由于因果掩码将对角线以上（$j > i$）全部置零，分片核函数直接跳过整个空上三角瓦片而不予计算。
 
 <!--en:7a45ae72-->
-- **为何因果跳过加速 $\sim 1.5\times$ 而非 $2\times$**：对角线瓦片横跨 $j = i$ 仍需逐元素掩码，且变长因果行上的线程块调度存在轻微负载均衡开销。
+- **为何因果跳过加速 $\sim 1.5\times$ 而非 $2\times$**：对角线瓦片横跨 $j = i$ 仍需按元素掩码，且变长因果行上的线程块调度存在轻微负载均衡开销。
 
 <!--en:25efbe7f-->
 ::: {.slide title="融合核函数解决了什么——以及什么仍是 O(n²)"}

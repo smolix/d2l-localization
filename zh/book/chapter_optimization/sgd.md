@@ -65,7 +65,7 @@
 恒定步长 SGD 面临根本权衡：更小的学习率 $\eta$ 按 $\propto \eta$ 缩小噪声球，却因降低单步收缩率 $\eta\lambda$ 而拖慢初期收敛。要消除噪声下限，必须随时间衰减学习率 $\eta_t$。:citet:`Robbins.Monro.1951` 证明，对于梯度方差有界的光滑强凸目标，只要步长满足
 
 <!--en:8f847d8f-->
-SGD 就能收敛到精确极小值点。第一条保证累积步长预算无穷大，使迭代点能从任意初始化抵达最优点；第二条保证累积注入的噪声方差 $\propto \sum_t \eta_t^2$ 有限。形如 $\eta_t = c / (t + t_0)$（$c > 1/(2\lambda_{\min})$）的多项式调度同时满足两条条件，以 $\mathbb{E}[\|\mathbf{x}_t - \mathbf{x}^\star\|^2] = O(1/t)$ 的速率降低期望平方误差（:numref:`subsec_mdl-step-size-decay`；:exref:`ex_sgd-one-over-t`）。在固定 $T$ 步训练预算下，深度学习实践用余弦、线性或预热–平稳–衰减调度替代渐近 $1/t$ 调度（:numref:`sec_scheduler`）。
+SGD 就能收敛到精确极小值点。第一条保证累积步长预算无穷大，使迭代点能从任意初始化抵达最优点；第二条保证累积注入的噪声方差 $\propto \sum_t \eta_t^2$ 有限。形如 $\eta_t = c / (t + t_0)$（$c > 1/(2\lambda_{\min})$）的多项式调度同时满足两条条件，以 $\mathbb{E}[\|\mathbf{x}_t - \mathbf{x}^\star\|^2] = O(1/t)$ 的速率降低期望平方误差（:numref:`subsec_mdl-step-size-decay`；练习 :exref:`ex_sgd-one-over-t`）。在固定 $T$ 步训练预算下，深度学习实践用余弦、线性或预热–平稳–衰减调度替代渐近 $1/t$ 调度（:numref:`sec_scheduler`）。
 
 <!--en:a300530f-->
 ## 小批量
@@ -113,7 +113,7 @@ SGD 就能收敛到精确极小值点。第一条保证累积步长预算无穷�
 ### 无放回采样
 
 <!--en:48966da6-->
-实践中，数据加载器并不有放回地独立抽取小批量，而是在每轮开始时随机打乱数据集并切分为互不相交、大小为 $b$ 的小批量。从大小为 $n$ 的有限总体中无放回抽取 $b$ 个不同样本，会在逐样本梯度误差之间引入负相关性（因为 $\sum_{i=1}^n (\nabla f_i(\mathbf{x}) - \nabla f(\mathbf{x})) = \mathbf{0}$），将小批量梯度方差 :eqref:`eq_sgd-variance` 乘以有限总体校正因子（:exref:`ex_sgd-finite-population`）：
+实践中，数据加载器并不有放回地独立抽取小批量，而是在每轮开始时随机打乱数据集并切分为互不相交、大小为 $b$ 的小批量。从大小为 $n$ 的有限总体中无放回抽取 $b$ 个不同样本，会在逐样本梯度误差之间引入负相关性（因为 $\sum_{i=1}^n (\nabla f_i(\mathbf{x}) - \nabla f(\mathbf{x})) = \mathbf{0}$），将小批量梯度方差 :eqref:`eq_sgd-variance` 乘以有限总体校正因子（练习 :exref:`ex_sgd-finite-population`）：
 
 <!--en:d40c0ffd-->
 当 $b \ll n$（如从 $1{,}500$ 中抽 $10$ 个）时，该因子近乎为 1（$0.994$）；当 $b = n$ 时方差归零，恰好回到全批量梯度下降。跨完整一轮来看，随机重排还迫使该轮 $n/b$ 步的小批量梯度误差在一阶上相互抵消，因此在小学习率下带来比有放回采样更低的稳态误差 :cite:`Mishchenko.Khaled.Richtarik.2020`。
@@ -159,7 +159,7 @@ $b = 100$ 的单次更新与 $b = 1$ 的挂钟耗时大致相当，使 $b = 100$
 1. [code] **有限总体因子与随机重排**。
     1. 记 $\mathbf{e}_i = \nabla f_i(\mathbf{x}) - \nabla f(\mathbf{x})$。利用 $\sum_{i=1}^n \mathbf{e}_i = \mathbf{0}$，证明 $\mathbb{E}_{i \neq j}[\mathbf{e}_i^\top \mathbf{e}_j] = -\operatorname{tr}\boldsymbol{\Sigma}/(n - 1)$ 并推导 :eqref:`eq_sgd-finite-population`。在翼型数据集的逐样本梯度 `G` 上，对 $b \in \{10, 100, 500, 1000\}$ 分别做有放回与无放回抽样以数值验证该公式。
        :exlabel:`ex_sgd-finite-population`
-    1. 从 :exref:`ex_sgd-noise-dataset` 的分布中抽取 $n = 100$ 个向量 $\mathbf{w}_i$，在 $\eta \in \{0.1, 0.01\}$ 下对比有放回采样与每轮随机重排的 20 轮 SGD 轨迹。
+    1. 从练习 :exref:`ex_sgd-noise-dataset` 的分布中抽取 $n = 100$ 个向量 $\mathbf{w}_i$，在 $\eta \in \{0.1, 0.01\}$ 下对比有放回采样与每轮随机重排的 20 轮 SGD 轨迹。
        :exlabel:`ex_sgd-reshuffling`
 
 <!--en:2ed4333a-->

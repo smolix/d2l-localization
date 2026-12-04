@@ -47,7 +47,7 @@
 ### 新鲜噪声与大步长
 
 <!--en:840ca763-->
-既然同一个网络支持任意 $\eta$，究竟该选多大的噪声强度？令 $f = \tilde\sigma^2 / \sigma_s^2$，则更新式 :eqref:`eq_diffusion-ddim-step` 写作
+既然同一个网络支持任意 $\eta$，究竟该选多大的噪声强度？令 $f = \tilde\sigma^2 / \sigma_s^2$，则更新式（:eqref:`eq_diffusion-ddim-step`）写作
 
 <!--en:7cb0f626-->
 家族中每个成员将干净估计放置到水平 $s$ 的方式完全相同，只是随行噪声方差中有比例 $f$ 换成了新鲜噪声。在细网格上，即便 $\eta = 1$，$f$ 也很小；在十步粗网格上，$\eta = 1$ 采样器每步都会换掉大部分噪声。
@@ -423,7 +423,7 @@ Karras 等（2022）将**采样步长网格** $\{\bar\sigma_0, \ldots, \bar\sigm
 [基准评测 Euler、Heun 与多步求解器]{.kicker}
 
 <!--en:6c65ad2f-->
-在三条网格上按相等的**网络函数求值次数（NFE）**比较 Euler、Heun（$2$ NFE/步）与二阶 Adams–Bashforth 多步法（$1$ NFE/步），可见网格排布与求解器阶数强烈耦合：
+在三条网格上按相等的**网络函数求值次数**（NFE）比较 Euler、Heun（$2$ NFE/步）与二阶 Adams–Bashforth 多步法（$1$ NFE/步），可见网格排布与求解器阶数强烈耦合：
 
 <!--en:287de2eb-->
 ::: {.slide title="FD 收敛曲线对比网络求值次数"}

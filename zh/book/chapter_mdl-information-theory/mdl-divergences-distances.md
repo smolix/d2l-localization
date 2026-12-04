@@ -217,8 +217,8 @@
 <!--en:32b740e5-->
 实践中，方向的选择往往取决于我们实际能计算什么。前向 KL 需要来自 $P$ 的样本以及模型的密度，最小化它无非是最大似然：:numref:`subsec_mdl-nll-crossentropy` 表明平均负对数似然等于从经验分布到模型的交叉熵，与前向 KL 仅相差一个不依赖 $\boldsymbol{\theta}$ 的常数。反向 KL 需要来自模型的样本以及目标的密度，而且即便目标密度只在相差归一化常数的意义下已知也能工作。变分推断（:numref:`sec_mdl-latent-em-elbo`）正处于这一情形：其目标 $P$ 是归一化常数难以计算的后验分布，因此它在可处理的近似族 $Q_{\boldsymbol{\theta}}$ 上最小化 $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}}\|P)$。
 
-<!--en:386d2ddd was=ef060cc4 from=en-2026.11.27-->
-然而，当双方都能提供样本与密度时，方向就成了真正的设计选择。从教师网络蒸馏出的学生网络（:numref:`sec_lm_distillation`），当教师在前时会铺展开以覆盖教师可能说出的一切，当学生在前时则会聚焦于教师最可能的输出。类似地，:numref:`sec_regularized` 中的 KL 惩罚将所学策略放在第一位，防止它涉足参考策略从不采取的动作。
+<!--en:386d2ddd-->
+然而，当双方都能提供样本与密度时，方向就成了真正的设计选择。从教师网络蒸馏出的学生网络[（:numref:`sec_lm_distillation`）]{.content-visible when-profile="staging"}，当教师在前时会铺展开以覆盖教师可能说出的一切，当学生在前时则会聚焦于教师最可能的输出。类似地，:numref:`sec_regularized` 中的 KL 惩罚将所学策略放在第一位，防止它涉足参考策略从不采取的动作。
 
 <!--en:96ffbb83-->
 若模型族包含 $P$，两个方向都会还原出 $P$。当模型*失配*（misspecified）时它们才分道扬镳，最清晰的例证是用单个高斯分布拟合双峰混合分布。对于前向 KL，甚至无需数值优化：由于前向 KL 等于常数减去 $\mathbb{E}_P[\log q(X)]$，其极小点就是用 $P$ 取代经验分布的最大似然高斯，而指数族中的最大似然直接匹配期望充分统计量（:numref:`subsec_mdl-moment-matching`）：只要方差有限，便有 $\mu^* = \mathbb{E}_P[X]$ 与 $(\sigma^*)^2 = \textrm{Var}_P(X)$。反向 KL 则没有这样的闭式解，且可能在每个众数附近各有一个局部极小点。
@@ -402,7 +402,7 @@ KL 散度是一个宽广家族中的一员：f-散度在 $Q$ 下对密度比 $p/
     1. 对散度函数 $f$，定义 $f^\diamond(u) = u\, f(1/u)$。证明 $f^\diamond$ 是凸函数且满足 $f^\diamond(1) = 0$，并且 $D_f(Q\|P) = D_{f^\diamond}(P\|Q)$。计算 KL 函数 $u \log u$ 与 $\chi^2$ 函数 $(u - 1)^2$ 对应的 $f^\diamond$，并将后者定义的散度写成对 $x$ 的求和形式。
     1. 给 $f$ 加上 $c\,(u - 1)$ 不改变散度。证明只要存在常数 $c$ 使得 $f^\diamond(u) = f(u) + c\,(u - 1)$，$D_f$ 就是对称的。对 :numref:`tab_mdl-f-div-generators` 中标记为对称的各行检验该条件，并证明函数 :eqref:`eq_mdl-alpha-generator` 满足 $D_{f_\alpha}(Q\|P) = D_{f_{1-\alpha}}(P\|Q)$。利用该恒等式确认 $\alpha$-散度一行在“对称？”列中的结论。
     1. 将 :eqref:`eq_mdl-js-def` 按密度比 $u = p/q$ 展开，还原 :numref:`tab_mdl-f-div-generators` 中的 Jensen–Shannon 函数。
-    1. *Rényi 散度。* 对 $\alpha > 0$ 且 $\alpha \neq 1$，定义 $D_\alpha(P\|Q) = \frac{1}{\alpha - 1} \log \sum_x p(x)^\alpha\, q(x)^{1-\alpha}$ :cite:`Renyi.1961`。证明 $\sum_x p^\alpha q^{1-\alpha} = 1 + \alpha(\alpha - 1)\, D_{f_\alpha}(P\|Q)$，且 $D_\alpha$ 是 $D_{f_\alpha}$ 的递增函数。由此推出 $D_\alpha \geq 0$，且 $D_\alpha$ 满足数据处理不等式 :eqref:`eq_mdl-f-div-dpi`。求 $\lim_{\alpha \to 0} D_\alpha(P\|Q)$，并解释为何只要 $p$ 与 $q$ 在相同结果上为正它就等于 $0$。为什么 Rényi 家族在 $\alpha \to 0$ 时*没有*趋向反向 KL，而 $D_{f_\alpha}$ 却趋向反向 KL？
+    1. *Rényi 散度。* 对 $\alpha > 0$ 且 $\alpha \neq 1$，定义 $D_\alpha(P\|Q) = \frac{1}{\alpha - 1} \log \sum_x p(x)^\alpha\, q(x)^{1-\alpha}$ :cite:`Renyi.1961`。证明 $\sum_x p^\alpha q^{1-\alpha} = 1 + \alpha(\alpha - 1)\, D_{f_\alpha}(P\|Q)$，且 $D_\alpha$ 是 $D_{f_\alpha}$ 的递增函数。由此推出 $D_\alpha \geq 0$，且 $D_\alpha$ 满足数据处理不等式（:eqref:`eq_mdl-f-div-dpi`）。求 $\lim_{\alpha \to 0} D_\alpha(P\|Q)$，并解释为何只要 $p$ 与 $q$ 在相同结果上为正它就等于 $0$。为什么 Rényi 家族在 $\alpha \to 0$ 时*没有*趋向反向 KL，而 $D_{f_\alpha}$ 却趋向反向 KL？
    :exlabel:`ex_mdl-divergences-distances-recover-kl-reverse-kl`
 
 <!--en:92bd821f-->
@@ -421,7 +421,7 @@ KL 散度是一个宽广家族中的一员：f-散度在 $Q$ 下对密度比 $p/
 <!--en:32ff2231-->
 1. **局部二次区域**。 命题 :eqref:`eq_mdl-f-div-local` 界定了 $D_f$ 与 $\tfrac12 f''(1)\, \chi^2$ 之间的差距。
     1. :numref:`sec_mdl-information_theory` 的练习 :exref:`ex_mdl-information-theory-gaussian-kl`b 找出了高斯 KL 散度两个方向首次出现差异的阶数。KL 与反向 KL 函数的哪项性质解释了这一阶数？将证明中的 泰勒展开多推进一步，证明局部二次实验打印的比值为 $1 + c\, t\, f'''(1)/f''(1) + O(t^2)$，其中 $c = \mathbb{E}_Q[(u - 1)^3] / \big(3 \chi^2(P\|Q)\big)$（对贯穿分布对约为 $0.49$）。计算四个函数的 $f'''(1)/f''(1)$。为什么反向 KL 在 $t = 0.01$ 处的差距是 KL 的两倍？为什么平方 Hellinger 与 JS 在那里打印出相同数值？
-    1. 全变差函数 $\tfrac{1}{2}|u - 1|$ 在 $1$ 处没有二阶导数。令 $P_t = Q + t\,(P - Q)$（$t \in (0, 1]$）。$\textrm{TV}(P_t, Q)$ 与 $\chi^2(P_t\|Q)$ 分别如何随 $t$ 缩放？据此解释为何 Pinsker 不等式 :eqref:`eq_mdl-pinsker` 用 KL 的平方根而非 KL 的常数倍来界定 TV。
+    1. 全变差函数 $\tfrac{1}{2}|u - 1|$ 在 $1$ 处没有二阶导数。令 $P_t = Q + t\,(P - Q)$（$t \in (0, 1]$）。$\textrm{TV}(P_t, Q)$ 与 $\chi^2(P_t\|Q)$ 分别如何随 $t$ 缩放？据此解释为何 Pinsker 不等式（:eqref:`eq_mdl-pinsker`）用 KL 的平方根而非 KL 的常数倍来界定 TV。
     1. 设 $P$ 与 $Q$ 是正面概率为 $b$ 与 $b + \delta$ 的硬币。用该命题证明 $D_{\textrm{KL}}(P\|Q) = \delta^2 / \big(2 b (1 - b)\big) + O(\delta^3)$。:numref:`sec_mdl-coding-compression` 的练习 :exref:`ex_mdl-information-theory-two-part-coin`a 直接从 伯努利 KL 散度得到了同一展开。因子 $1/\big(b(1-b)\big)$ 正是硬币的 Fisher 信息（:numref:`sec_mdl-maximum_likelihood`）。求 $\delta \to 0$ 时 $\textrm{TV}/\sqrt{D_{\textrm{KL}}/2}$ 的极限，以及在此极限下使 Pinsker 不等式取紧的 $b$ 值。Pinsker 不等式之后的硬币实验取 $b = \tfrac{1}{2}$，并在 $\delta = 10^{-3}$ 处打印出比值 $0.999999$。为何该比值以 $\delta^2$ 而非 $\delta$ 的速率逼近 $1$？
    :exlabel:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`
 

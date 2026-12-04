@@ -126,7 +126,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | channel | 通道 | verified_d2l | channel: A feature dimension in a structured representation such as an image. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L219) |
 | stride | 步幅 | verified_d2l | stride: The spacing between successive positions of an operation on an input. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L11) |
 | padding | 填充 | verified_d2l | padding: Extra values added around an input to control an operation's boundary or output size. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L211) |
-| pooling | 池化 | verified_external | pooling: An operation that aggregates values over local regions. | review-zh-Hans-2eff62a82e: page |
+| pooling | 汇聚 | verified_d2l | pooling: An operation that aggregates values over local regions. | review-zh-Hans-2eff62a82e: page |
 | max pooling | 最大汇聚 | verified_d2l | max-pooling: Pooling that selects the maximum value in each region. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/pooling.html) |
 | average pooling | 平均汇聚 | verified_d2l | average-pooling: Pooling that averages values in each region. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_convolutional-neural-networks/pooling.html) |
 | receptive field | 感受野 | verified_d2l | receptive-field: The region of an input that can influence a particular activation. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L79) |
@@ -140,7 +140,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | pretraining | 预训练 | verified_d2l | pretraining: Training a model on an initial task or dataset before adaptation. | [east-zh-chapter-natural-language-processing-pretraining-word-embedding-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-pretraining/word-embedding-dataset.md#L4) |
 | object detection | 目标检测 | verified_d2l | object-detection: The task of locating and classifying objects in an image. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L143) |
 | bounding box | 边界框 | verified_d2l | bounding-box: A rectangle specifying the location and extent of an object. | [east-zh-chapter-computer-vision-bounding-box-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/bounding-box.md#L65) |
-| intersection over union | 交并比（IoU） / 杰卡德系数 | verified_d2l | intersection-over-union: The ratio of the overlap area to the union area of two regions. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_computer-vision/anchor.html) |
+| intersection over union | 交并比 | verified_d2l | intersection-over-union: The ratio of the overlap area to the union area of two regions. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_computer-vision/anchor.html) |
 | semantic segmentation | 语义分割 | verified_d2l | semantic-segmentation: The task of assigning a semantic class to each image pixel. | [east-zh-chapter-computer-vision-index-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/index.md#L11) |
 | instance segmentation | 实例分割 | verified_d2l | instance-segmentation: The task of identifying individual object instances at pixel level. | [east-zh-chapter-computer-vision-semantic-segmentation-and-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/semantic-segmentation-and-dataset.md#L15) |
 | image classification | 图像分类 | verified_d2l | image-classification: The task of assigning a class to an image. | [east-zh-chapter-multilayer-perceptrons-mlp-scratch-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_multilayer-perceptrons/mlp-scratch.md#L8) |
@@ -214,7 +214,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Adam | Adam 算法 | verified_d2l | adam: An optimization algorithm using adaptive estimates of gradient moments. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/adam.html) |
 | AdaGrad | AdaGrad 算法 | verified_d2l | adagrad: An adaptive gradient method that scales updates using accumulated squared gradients. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/adagrad.html) |
 | RMSProp | RMSProp 算法 | verified_d2l | rmsprop: An adaptive gradient method using a moving average of squared gradients. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/rmsprop.html) |
-| Lagrange multiplier | 拉格朗日乘数 / 拉格朗日函数 | verified_d2l | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/convexity.html) |
+| Lagrange multiplier | 拉格朗日乘子 | verified_d2l | lagrange-multiplier: A variable used to incorporate a constraint into an optimization problem. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/convexity.html) |
 | constraint | 约束 | proposed | constraint: A condition that feasible solutions to an optimization problem must satisfy. |  |
 | stationary point | 驻点 | proposed | stationary-point: A point where the gradient of a differentiable objective is zero. |  |
 | Gaussian process | 高斯过程 | proposed | gaussian-process: A distribution over functions whose finite collections of values are jointly Gaussian. |  |
@@ -233,7 +233,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | sentiment analysis | 情感分析 | verified_d2l | sentiment-analysis: The task of identifying sentiment expressed in text. | [east-zh-terminology-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/TERMINOLOGY.md#L157) |
 | natural language inference | 自然语言推断 | verified_d2l | natural-language-inference: The task of determining a logical relationship between text statements. | [east-zh-chapter-natural-language-processing-applications-natural-language-inference-and-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_natural-language-processing-applications/natural-language-inference-and-dataset.md#L8) |
 | machine translation | 机器翻译 | verified_d2l | machine-translation: The automatic conversion of text from one language to another. | [east-zh-chapter-recurrent-modern-machine-translation-and-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_recurrent-modern/machine-translation-and-dataset.md#L12) |
-| BLEU | BLEU（双语评估替补） | verified_d2l | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_recurrent-modern/seq2seq.html) |
+| BLEU | BLEU | verified_d2l | bleu: A metric comparing generated translations with reference translations using n-gram overlap. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_recurrent-modern/seq2seq.html) |
 | state space | 状态空间 | verified_d2l | state-space: The set or representation of possible states of a system. | [east-zh-chapter-introduction-index-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_introduction/index.md#L671) |
 | ordinary differential equation | 常微分方程 | proposed | ordinary-differential-equation: An equation relating a function to its derivatives with respect to one variable. |  |
 | stochastic differential equation | 随机微分方程 | proposed | stochastic-differential-equation: A differential equation incorporating random perturbations. |  |
@@ -397,7 +397,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | region proposal | 提议区域 | proposed | region-proposal: A candidate image region that may contain an object. |  |
 | anchor box | 锚框 | verified_d2l | anchor-box: A reference bounding box used to formulate object localization predictions. | [east-zh-chapter-computer-vision-anchor-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/anchor.md#L7) |
 | non-maximum suppression | 非极大值抑制 | verified_d2l | non-maximum-suppression: A procedure that removes overlapping lower-scoring detection candidates. | [east-zh-chapter-computer-vision-anchor-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/anchor.md#L732) |
-| data augmentation | 数据增强 | verified_d2l | data-augmentation: Creating varied training examples by transforming existing data. | [east-zh-chapter-computer-vision-object-detection-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/object-detection-dataset.md#L267) |
+| data augmentation | 数据增广 | verified_d2l | data-augmentation: Creating varied training examples by transforming existing data. | [east-zh-chapter-computer-vision-object-detection-dataset-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_computer-vision/object-detection-dataset.md#L267) |
 | random crop | 随机裁剪 | proposed | random-crop: A data augmentation that selects a random subregion of an input. |  |
 | super-resolution | 超分辨率 | verified_d2l | super-resolution: The task of producing a higher-resolution image from a lower-resolution input. | [east-zh-chapter-multilayer-perceptrons-numerical-stability-and-init-md](https://github.com/d2l-ai/d2l-zh/blob/e6b18ccea71451a55fcd861d7b96fddf2587b09a/chapter_multilayer-perceptrons/numerical-stability-and-init.md#L261) |
 | image generation | 图像生成 | proposed | image-generation: The production of images by an algorithm or model, potentially conditioned on inputs. |  |
@@ -412,8 +412,8 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | policy iteration | 策略迭代 | proposed | policy-iteration: An iterative method alternating policy evaluation and improvement. |  |
 | policy evaluation | 策略评估 | proposed | policy-evaluation: Computing or estimating the value of a policy. |  |
 | policy improvement | 策略改进 | proposed | policy-improvement: Updating a policy to achieve better expected value. |  |
-| off-policy | 异策略 | verified_external | off-policy: Describing learning about one policy from data generated by another. | review-zh-Hans-86f65210f5: page |
-| on-policy | 同策略 | proposed | on-policy: Describing learning about the same policy used to generate data. |  |
+| off-policy | 异轨策略 | verified_external | off-policy: Describing learning about one policy from data generated by another. | review-zh-Hans-86f65210f5: page |
+| on-policy | 同轨策略 | proposed | on-policy: Describing learning about the same policy used to generate data. |  |
 | multi-armed bandit | 多臂赌博机 | verified_d2l | multi-armed-bandit: A sequential decision problem involving choices among actions with uncertain rewards. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_introduction/index.html) |
 | regret | 遗憾 | proposed | regret: The cumulative performance difference relative to a specified reference strategy. |  |
 | Markov reward process | 马尔可夫奖励过程 | proposed | markov-reward-process: A Markov process equipped with rewards and a return criterion. |  |
@@ -681,7 +681,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | Lipschitz constant | 利普希茨常数 | proposed | lipschitz-constant: A bound on the ratio of a function's output change to its input change. |  |
 | Lipschitz continuous | 利普希茨连续 | proposed | lipschitz-continuous: Describing a function whose change is bounded by a constant multiple of its input change. |  |
 | convex combination | 凸组合 | proposed | convex-combination: A weighted sum with nonnegative weights that sum to one. |  |
-| Jensen's inequality | 詹森不等式 | verified_d2l | jensen-s-inequality: An inequality relating a convex function of an expectation to the expectation of the function. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/convexity.html) |
+| Jensen's inequality | Jensen 不等式 | verified_d2l | jensen-s-inequality: An inequality relating a convex function of an expectation to the expectation of the function. | [d2l-zh-v2-web-2026-12-01](https://zh.d2l.ai/chapter_optimization/convexity.html) |
 | first-order condition | 一阶条件 | proposed | first-order-condition: A condition on first derivatives used to characterize candidate optima. |  |
 | second-order condition | 二阶条件 | proposed | second-order-condition: A condition involving second derivatives used to characterize candidate optima. |  |
 | feasible point | 可行点 | proposed | feasible-point: A point satisfying all constraints of an optimization problem. |  |
@@ -982,7 +982,7 @@ Only `verified_d2l`, `verified_external`, and reviewed `invariant` entries are i
 | minimax game | 极小极大博弈 | proposed | minimax-game: An optimization problem in which one player minimizes while another maximizes an objective. |  |
 | Wasserstein GAN | Wasserstein GAN | proposed | wasserstein-gan: A generative adversarial framework using a critic related to Wasserstein distance. |  |
 | gradient penalty | 梯度惩罚 | proposed | gradient-penalty: A loss term penalizing selected properties of a model's gradient. |  |
-| spectral normalization | 谱规范化（或谱规范化） | proposed | spectral-normalization: A normalization method controlling a weight matrix's spectral norm. |  |
+| spectral normalization | 谱规范化 | proposed | spectral-normalization: A normalization method controlling a weight matrix's spectral norm. |  |
 | pixel-space | 像素空间 | proposed | pixel-space: The representation domain consisting of image pixel values. |  |
 | critical point | 临界点 | proposed | critical-point: A point at which a derivative is zero or otherwise fails to define a regular direction. |  |
 | local maximum | 局部最大值 | proposed | local-maximum: A point with objective value no smaller than nearby feasible points. |  |

@@ -194,7 +194,7 @@ Cauchy–Schwarz 还表明，两向量之和的长度绝不超过各自长度之
 反之，（i）中的正交条件唯一确定了最近点。若某个 $\mathbf{s} \in S$ 留下的残差 $\mathbf{x} - \mathbf{s}$ 正交于 $S$，则差 $\mathbf{P}\mathbf{x} - \mathbf{s} = (\mathbf{x} - \mathbf{s}) - (\mathbf{x} - \mathbf{P}\mathbf{x})$ 既在 $S$ 中又正交于 $S$，从而与自身正交，迫使 $\mathbf{s} = \mathbf{P}\mathbf{x}$。这正是直线拟合中求解两条正交方程必定给出最近点的原因。
 
 <!--en:6b0a66d2-->
-性质（iii）的两半各有清晰的几何含义。恒等式 $\mathbf{P}^2 = \mathbf{P}$ 表示再投影一次不会产生任何变化，因为首次投影已落在 $S$ 内。对称性 $\mathbf{P}^\top = \mathbf{P}$ 则是投影成为*正交*投影的关键。满足 $\mathbf{P}^2 = \mathbf{P}$ 却不对称的矩阵是*斜投影*算子：它沿倾斜方向将向量映入其列空间，通常错过最近点（:exref:`ex_mdl-geometry-linear-algebraic-ops-projectors`）。在一维情形 $k = 1$ 下，取单个单位列 $\mathbf{q} = \mathbf{w}/\|\mathbf{w}\|$，矩阵 $\mathbf{P} = \mathbf{q}\mathbf{q}^\top$ 即直接退化为前文的直线投影 :eqref:`eq_mdl-projection`。
+性质（iii）的两半各有清晰的几何含义。恒等式 $\mathbf{P}^2 = \mathbf{P}$ 表示再投影一次不会产生任何变化，因为首次投影已落在 $S$ 内。对称性 $\mathbf{P}^\top = \mathbf{P}$ 则是投影成为*正交*投影的关键。满足 $\mathbf{P}^2 = \mathbf{P}$ 却不对称的矩阵是*斜投影*算子：它沿倾斜方向将向量映入其列空间，通常错过最近点（练习 :exref:`ex_mdl-geometry-linear-algebraic-ops-projectors`）。在一维情形 $k = 1$ 下，取单个单位列 $\mathbf{q} = \mathbf{w}/\|\mathbf{w}\|$，矩阵 $\mathbf{P} = \mathbf{q}\mathbf{q}^\top$ 即直接退化为前文的直线投影 :eqref:`eq_mdl-projection`。
 
 <!--en:b116e9c4-->
 直线拟合是*最小二乘*（线性回归的核心优化问题）的一个特例。设 $\mathbf{A}$ 为数据矩阵，行对应样本、列对应特征，并设 $\mathbf{y}$ 为目标向量。最小二乘寻求使平方误差最小的系数向量 $\mathbf{x}$：
@@ -233,7 +233,7 @@ Cauchy–Schwarz 还表明，两向量之和的长度绝不超过各自长度之
 数值库采用另一类基于反射的算法计算 QR 分解，在浮点算术中表现稳健得多。其输出与 Gram–Schmidt 仅相差符号：同时将 $\mathbf{Q}$ 的某一列与 $\mathbf{R}$ 的对应行取反，乘积 $\mathbf{Q}\mathbf{R}$ 保持不变。当 $\mathbf{A}$ 列线性无关时，这些符号翻转是唯一的非唯一性。下面将两步 Gram–Schmidt 计算与 `np.linalg.qr` 对比，验证所得各列相差至多一个符号。
 
 <!--en:78f737a8-->
-Gram–Schmidt 产出 $(0.6, 0.8)$ 与 $(0.8, -0.6)$，而 `np.linalg.qr` 返回两列的相反数及 $\mathbf{R}$ 的对角元 $-5$ 与 $-0.8$：同一组基，且相差符号与手算点积 $5$、$0.6$、$0.8$ 完全一致。在浮点计算中，执行减法的顺序同样重要。面对近乎线性相关的列，上述称为*经典* Gram–Schmidt 的写法会逐渐丧失正交性（:exref:`ex_mdl-geometry-linear-algebraic-ops-gram-schmidt`）。
+Gram–Schmidt 产出 $(0.6, 0.8)$ 与 $(0.8, -0.6)$，而 `np.linalg.qr` 返回两列的相反数及 $\mathbf{R}$ 的对角元 $-5$ 与 $-0.8$：同一组基，且相差符号与手算点积 $5$、$0.6$、$0.8$ 完全一致。在浮点计算中，执行减法的顺序同样重要。面对近乎线性相关的列，上述称为*经典* Gram–Schmidt 的写法会逐渐丧失正交性（练习 :exref:`ex_mdl-geometry-linear-algebraic-ops-gram-schmidt`）。
 
 <!--en:fb799edf-->
 ## 高维空间中的相似性
@@ -299,7 +299,7 @@ Gram–Schmidt 产出 $(0.6, 0.8)$ 与 $(0.8, -0.6)$，而 `np.linalg.qr` 返回
 因此原始点积的标准差为 $\sqrt{d}$，随注意力头维度增长；除以 $\sqrt{d}$ 便恢复单位方差。没有这一缩放，softmax 会饱和为近独热权重。当 $d = 64$ 时，原始分数标准差为 $8$，相差 $8$ 的两个分数得到的 softmax 权重高达 $0.9997$ 与 $0.0003$；除以 $\sqrt{d} = 8$ 后，权重回归健康的 $0.73$ 与 $0.27$。几何给出了完全相同的缩放：每个向量长度约 $\sqrt{d}$，而无关方向间余弦约 $1/\sqrt{d}$，因此点积的典型量级为 $\sqrt{d}\cdot\sqrt{d}\cdot (1/\sqrt{d}) = \sqrt{d}$。
 
 <!--en:4e03ff86-->
-不过，当无关键数量庞大时，近正交性并不意味着它们无害。尽管单个无关余弦的尺度是 $1/\sqrt{d}$，但 $n$ 个独立键中的*最大*余弦在一阶上按 $\sqrt{2\ln n / d}$ 增长。在大型检索索引中，这种最坏背景匹配比 $1/\sqrt{d}$ 大出数倍，因此相关键必须跨过更高的门槛——这正是训练所要达成的目标（:exref:`ex_mdl-geometry-linear-algebraic-ops-random-cosines` 为这一效应给出了具体数字）。
+不过，当无关键数量庞大时，近正交性并不意味着它们无害。尽管单个无关余弦的尺度是 $1/\sqrt{d}$，但 $n$ 个独立键中的*最大*余弦在一阶上按 $\sqrt{2\ln n / d}$ 增长。在大型检索索引中，这种最坏背景匹配比 $1/\sqrt{d}$ 大出数倍，因此相关键必须跨过更高的门槛——这正是训练所要达成的目标（练习 :exref:`ex_mdl-geometry-linear-algebraic-ops-random-cosines` 为这一效应给出了具体数字）。
 
 <!--en:f9f996c7-->
 ## 超平面与决策边界
@@ -341,7 +341,7 @@ Gram–Schmidt 产出 $(0.6, 0.8)$ 与 $(0.8, -0.6)$，而 `np.linalg.qr` 返回
 利用恒等式 $\|\mathbf{a}\|^2 - \|\mathbf{c}\|^2 = (\mathbf{a} - \mathbf{c})\cdot(\mathbf{a} + \mathbf{c})$，最后一个不等式化为 $\mathbf{w}\cdot\mathbf{x} + b > 0$，其中
 
 <!--en:3f565447-->
-可见“最近均值”正是垂直平分超平面：法向量从一个均值指向另一个均值，且正好穿过两者的中点。无需手工调节阈值，且该规则对像素的统一缩放保持不变：将每个像素乘以 $c > 0$ 会把 $\mathbf{w} \to c\mathbf{w}$ 与 $b \to c^2 b$，将所有得分乘以 $c^2$ 而不改变任何预测（:exref:`ex_mdl-geometry-linear-algebraic-ops-nearest-centroid` 将这一不变性推广到旋转与平移，并构造出*会*改变预测的逐像素缩放）。
+可见“最近均值”正是垂直平分超平面：法向量从一个均值指向另一个均值，且正好穿过两者的中点。无需手工调节阈值，且该规则对像素的统一缩放保持不变：将每个像素乘以 $c > 0$ 会把 $\mathbf{w} \to c\mathbf{w}$ 与 $b \to c^2 b$，将所有得分乘以 $c^2$ 而不改变任何预测（练习 :exref:`ex_mdl-geometry-linear-algebraic-ops-nearest-centroid` 将这一不变性推广到旋转与平移，并构造出*会*改变预测的逐像素缩放）。
 
 <!--en:bed05b0b-->
 在 T 恤与长裤上检验这一分类器之前，我们先查看两类均值图像并计算它们之间的夹角。
@@ -362,7 +362,7 @@ Gram–Schmidt 产出 $(0.6, 0.8)$ 与 $(0.8, -0.6)$，而 `np.linalg.qr` 返回
 沿 $\mathbf{w}$ 方向，T 恤的标准差约 $2.4$、长裤约 $1.7$，误分类 $101$ 件 T 恤与 $68$ 条长裤。由于每类中心距边界不足两个标准差，百分之几的错误率完全在意料之中。注意中点规则的固有局限：它只看两个类均值，无从顾及两团点云的大小或形状。当把它用于外观相近得多的困难类别对（如 T 恤对衬衫，或套头衫对外套）时，会发生什么？
 
 <!--en:12d45569-->
-准确率骤降：T 恤对衬衫跌至约 $79\%$，套头衫对外套跌至约 $72\%$。其余各列解释了原因。每个训练均值距边界 $\|\mathbf{w}\|/2$，而真正决定重叠程度的是以每类沿 $\mathbf{w}$ 标准差为单位计量的这一距离。对 T 恤与长裤，该间距为 $1.4$ 至 $1.9$ 个标准差；对两个困难类别对，它收缩至区区 $0.6$ 至 $1.0$ 个标准差，因此置于中点的边界直接切穿了两类主体。解法是将 $\mathbf{w}$ 倾斜以避开类内方差极大的方向——这正是 Fisher 线性判别式的思想（:exref:`ex_mdl-geometry-linear-algebraic-ops-fisher-direction`）。Softmax 回归更进一步，直接从数据中同时学习倾斜方向与偏置；而深度网络则变换输入本身，将其映入单超平面近乎可分的表示空间。
+准确率骤降：T 恤对衬衫跌至约 $79\%$，套头衫对外套跌至约 $72\%$。其余各列解释了原因。每个训练均值距边界 $\|\mathbf{w}\|/2$，而真正决定重叠程度的是以每类沿 $\mathbf{w}$ 标准差为单位计量的这一距离。对 T 恤与长裤，该间距为 $1.4$ 至 $1.9$ 个标准差；对两个困难类别对，它收缩至区区 $0.6$ 至 $1.0$ 个标准差，因此置于中点的边界直接切穿了两类主体。解法是将 $\mathbf{w}$ 倾斜以避开类内方差极大的方向——这正是 Fisher 线性判别式的思想（练习 :exref:`ex_mdl-geometry-linear-algebraic-ops-fisher-direction`）。Softmax 回归更进一步，直接从数据中同时学习倾斜方向与偏置；而深度网络则变换输入本身，将其映入单超平面近乎可分的表示空间。
 
 <!--en:9e773092-->
 ### 作为堆叠超平面的网络层

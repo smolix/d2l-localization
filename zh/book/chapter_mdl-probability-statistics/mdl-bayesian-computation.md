@@ -197,7 +197,7 @@ Laplace 近似很快，但它以众数为中心且忽略了偏斜。如果我们
 极限公式还暴露了尺度不当的提议分布会多么剧烈地崩溃。对标准差为 $s_p$ 的一维高斯目标与中心对齐、标准差为 $s_q=rs_p$ 的高斯提议，极限 ESS 比例为 $\sqrt{2r^2-1}/r^2$（练习 :exref:`ex_mdl-bayesian-computation-weight-ess`）。该曲线在 $r=0.8$ 处等于 $0.83$，在 $r=1$ 处达到峰值 $1$，并平缓降至 $r=2$ 处的 $0.66$ 和 $r=3$ 处的 $0.46$；然而一旦 $r\le1/\sqrt2$，它骤然坍缩为零，因为 $\mathbb{E}_q[w^2]=\infty$。过窄的提议比过宽的提议失效得惨烈得多。
 
 <!--en:8647e334-->
-两条条件保证了重要性恒等式 :eqref:`eq_mdl-bayes-importance` 成立：凡 $\widetilde p(\boldsymbol\theta)>0$ 处均有 $q(\boldsymbol\theta)>0$，且 $\mathbb{E}_q|wh|<\infty$。要让中心极限定理（以及 $O(1/\sqrt N)$ 误差棒）成立，还需额外满足 $\mathbb{E}_q[w^2]$ 与 $\mathbb{E}_q[w^2h^2]$ 有限。即便这些条件全部满足，有限样本 ESS 依然可能危险地过于乐观，如 :numref:`fig_mdl-prob-bayes-importance` 所示。
+两条条件保证了重要性恒等式（:eqref:`eq_mdl-bayes-importance`）成立：凡 $\widetilde p(\boldsymbol\theta)>0$ 处均有 $q(\boldsymbol\theta)>0$，且 $\mathbb{E}_q|wh|<\infty$。要让中心极限定理（以及 $O(1/\sqrt N)$ 误差棒）成立，还需额外满足 $\mathbb{E}_q[w^2]$ 与 $\mathbb{E}_q[w^2h^2]$ 有限。即便这些条件全部满足，有限样本 ESS 依然可能危险地过于乐观，如 :numref:`fig_mdl-prob-bayes-importance` 所示。
 
 <!--en:351a090f-->
 ![用两种不同提议分布对双峰目标做重要性采样；竖线显示 24 次抽样的归一化权重。左图：窄提议从未访问右侧众数，因此其权重看似近乎均匀（24 个中 ESS 达 23），尽管其估计错得离谱。右图：宽提议覆盖两个众数，权重均匀度略差（ESS 为 17），但估计准确得多。ESS 度量的是权重不均程度，而非提议是否找全了所有后验质量。](../img/mdl-prob-bayes-importance.svg)
@@ -293,13 +293,13 @@ Hastings :cite:`Hastings.1970` 将该法则推广到非对称提议：在密度�
 与独立样本不同，马尔可夫链中的连续状态相互关联，且每条链都从我们初始化的位置起步。在信任链上算出的任何平均值之前，我们必须提出三个诊断问题，并用具体指标逐一作答。
 
 <!--en:fda0e09e-->
-*各条链是否已忘记各自起点并收敛到同一分布？*直观上，每条链的轨迹图能暴露卡滞或漂移，而 $\widehat R$ 量化链间分歧。给定多条长度均为 $N$ 的链，记 $W$ 为平均链内方差，$B$ 为链均值方差的 $N$ 倍，则
+*各条链是否已忘记各自起点并收敛到同一分布*？直观上，每条链的轨迹图能暴露卡滞或漂移，而 $\widehat R$ 量化链间分歧。给定多条长度均为 $N$ 的链，记 $W$ 为平均链内方差，$B$ 为链均值方差的 $N$ 倍，则
 
 <!--en:69baab83-->
 分子估计总体后验方差，在各链仍彼此分离时往往高估它；而 $W$ 在每条链只探索了后验一角时低估它。因此 $\widehat R$ 比较两个方差估计，并随各链充分混合而趋近于 $1$。实践中我们计算**分裂 $\widehat R$**——先把每条链拆成前后两半，使哪怕单条漂移的链也会被识别为两条分歧的链。保持在 $1$ 附近 $0.01$ 以内是信任输出的必要条件，但绝非充分条件：如果所有链都漏掉了同一个遥远众数，它们依然会彼此高度一致。
 
 <!--en:6f702770-->
-*这些相关状态究竟值多少个独立抽样？*记 $\rho_k$ 为相隔 $k$ 步状态之间的自相关系数。积分自相关时间 $\kappa=1+2\sum_{k\ge1}\rho_k$ 统计多少步链转移承载与单个独立抽样相同的信息量。相应地，$c$ 条长度为 $N$ 的链给出的有效样本量为 $N_{\mathrm{eff}}=cN/\kappa$，与重要性采样中的含义与符号一致。
+*这些相关状态究竟值多少个独立抽样*？记 $\rho_k$ 为相隔 $k$ 步状态之间的自相关系数。积分自相关时间 $\kappa=1+2\sum_{k\ge1}\rho_k$ 统计多少步链转移承载与单个独立抽样相同的信息量。相应地，$c$ 条长度为 $N$ 的链给出的有效样本量为 $N_{\mathrm{eff}}=cN/\kappa$，与重要性采样中的含义与符号一致。
 
 <!--en:a3055de2-->
 序列相关最简单的模型是一阶自回归过程 AR(1)：$x_t=\phi x_{t-1}+\varepsilon_t$（$\varepsilon_t$ 为独立噪声，$|\phi|<1$），每一步链保留前一步值的比例 $\phi$。其滞后 $k$ 自相关为 $\rho_k=\phi^k$，给出
@@ -311,7 +311,7 @@ Hastings :cite:`Hastings.1970` 将该法则推广到非对称提议：在密度�
 由于极大滞后处的自相关估计被噪声主导，我们的实现将其成对归组为 $\rho_{2k}+\rho_{2k+1}$，并在首个负对处截断求和。生产级推断软件会进一步细化这两种诊断，采用秩归一化 $\widehat R$ 并分别计算分布主体与尾部的有效样本量。
 
 <!--en:96064404-->
-*估计出的后验均值有多准确？*由马尔可夫链中心极限定理，估计后验均值的**蒙特卡洛标准误**（MCSE）等于后验标准差除以 $\sqrt{N_{\mathrm{eff}}}$。
+*估计出的后验均值有多准确*？由马尔可夫链中心极限定理，估计后验均值的**蒙特卡洛标准误**（MCSE）等于后验标准差除以 $\sqrt{N_{\mathrm{eff}}}$。
 
 <!--en:e6ba25a8-->
 下面检验这些诊断指标。如果误差棒校准良好，四条链算出的 MCMC 均值应落在精确网格均值约一个 MCSE 之内。我们同时检查斜率实测自相关时间 $\kappa$ 与在一阶自相关 $\rho_1$ 处计算的 AR(1) 公式有多接近。
@@ -453,7 +453,7 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 <!--en:b3a197bb-->
 1. **Laplace 近似与参数化**。一枚硬币抛出了 9 次正面和 4 次反面。在均匀先验下，正面概率 $\theta$ 的后验分布为 $\mathrm{Beta}(10,5)$，均值为 $2/3$，标准差为 $0.118$，中心 $95\%$ 区间为 $[0.419,0.872]$。
     1. 正文中在参数 $\theta$ 下计算的 Laplace 近似 :eqref:`eq_mdl-bayes-laplace` 均值为 $9/13$，标准差为 $0.128$。请给出其中心 $95\%$ 区间，以及它落在 $[0,1]$ 之外的概率。
-    1. 在对数几率 $\eta=\log(\theta/(1-\theta))$ 下，由于Jacobian 行列式 $d\theta/d\eta=\theta(1-\theta)$ 为正反两面各增加了一次计数，后验密度正比于 $\operatorname{sigmoid}(\eta)^{10}(1-\operatorname{sigmoid}(\eta))^5$。证明其众数为 $\eta=\log2$，计算该处对数密度的曲率，并将该 Laplace 近似的中心 $95\%$ 区间映射回 $\theta$。
+    1. 在对数几率 $\eta=\log(\theta/(1-\theta))$ 下，由于 Jacobian 行列式 $d\theta/d\eta=\theta(1-\theta)$ 为正反两面各增加了一次计数，后验密度正比于 $\operatorname{sigmoid}(\eta)^{10}(1-\operatorname{sigmoid}(\eta))^5$。证明其众数为 $\eta=\log2$，计算该处对数密度的曲率，并将该 Laplace 近似的中心 $95\%$ 区间映射回 $\theta$。
     1. 这两种近似中哪一种更接近精确后验？为什么 Laplace 近似依赖于参数化方式，而诸如 $\theta>1/2$ 这类事件的精确后验概率却不依赖？
    :exlabel:`ex_mdl-bayesian-computation-laplace-parameterization`
 
@@ -797,7 +797,7 @@ Metropolis 直方图忠实地追踪了精确后验，包括其偏度。Laplace �
 [方法 4：参数化 ELBO 最大化]{.kicker}
 
 <!--en:540c1792-->
-**变分推断（VI）**不抽取相关样本，而是选定易处理的密度族 $q_{\boldsymbol{\psi}}(\boldsymbol{\theta})$ 并优化 $\boldsymbol{\psi}$ 以最小化到后验的 KL 散度。将 $\boldsymbol{\theta}$ 视为 §{sec_mdl-latent-em-elbo} ELBO 恒等式中的隐变量，得：
+**变分推断**（VI）不抽取相关样本，而是选定易处理的密度族 $q_{\boldsymbol{\psi}}(\boldsymbol{\theta})$ 并优化 $\boldsymbol{\psi}$ 以最小化到后验的 KL 散度。将 $\boldsymbol{\theta}$ 视为 §{sec_mdl-latent-em-elbo} ELBO 恒等式中的隐变量，得：
 
 <!--en:ff6de8bc-->
 - **未知证据消去**：因 $\log p(\mathcal{D})$ 不依赖 $\boldsymbol{\psi}$，可计算的 ELBO $\mathcal{L}(\boldsymbol{\psi})$ 每提升 $1$ 奈特，就使 $D_{\mathrm{KL}}(q_{\boldsymbol{\psi}} \,\|\, p(\cdot \mid \mathcal{D}))$ 精确下降 $1$ 奈特。

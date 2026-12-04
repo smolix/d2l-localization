@@ -62,7 +62,7 @@ Roofline 分析原封不动地适用于 :numref:`tab_gpu_specs` 之外的加速�
 ### 编写融合内核
 
 <!--en:342bd9f6-->
-:numref:`sec_compilation` 中的编译器能够融合逐元素链与归约（PyTorch 2 见 :cite:`Ansel.Yang.He.ea.2024`），但无法自动发现如 FlashAttention 这类分块算法重写。Triton :cite:`Tillet.Kung.Cox.2019`（以及 JAX 的 Pallas）以张量分块作为编程单元：作者指定分块方式与片上缓冲，而编译器负责管理线程、向量指令与共享内存。FlashAttention-2 :cite:`Dao.2024` 跨查询分块并行，FlashAttention-3 :cite:`Shah.Bikshandi.Zhang.ea.2024` 则在 Hopper GPU 上将数据搬运与张量核心乘加及指数运算重叠，并加入了 fp8 支持。
+:numref:`sec_compilation` 中的编译器能够融合按元素链与归约（PyTorch 2 见 :cite:`Ansel.Yang.He.ea.2024`），但无法自动发现如 FlashAttention 这类分块算法重写。Triton :cite:`Tillet.Kung.Cox.2019`（以及 JAX 的 Pallas）以张量分块作为编程单元：作者指定分块方式与片上缓冲，而编译器负责管理线程、向量指令与共享内存。FlashAttention-2 :cite:`Dao.2024` 跨查询分块并行，FlashAttention-3 :cite:`Shah.Bikshandi.Zhang.ea.2024` 则在 Hopper GPU 上将数据搬运与张量核心乘加及指数运算重叠，并加入了 fp8 支持。
 
 <!--en:090623ed-->
 ### 大规模编译耗时
@@ -127,8 +127,8 @@ Adam 的两个矩估计占据了 :numref:`subsec_mp-anatomy` 中每参数 16 字
 <!--en:8defd137-->
 ### 并行接口与走出单机
 
-<!--en:186506b2 was=31051db4 from=en-2026.11.27-->
-PyTorch 在设备网格上通过可组合 API 暴露每种并行策略（`DistributedDataParallel`、`fully_shard`、`torch.distributed.tensor.parallel`、`torch.distributed.pipelining`），而 JAX 则通过在命名网格上声明数组布局并交由 GSPMD / Shardy 编译来统一表达所有并行方式 :cite:`Xu.Lee.Chen.ea.2021`。多节点张量并行、流水线并行与专家并行 :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`（:numref:`chap_lm_parallelism`）、fp8 训练 :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`（:numref:`sec_lm_low_precision`）、连续批处理与 PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023`（:numref:`chap_lm_serving`）以及权重量化（:numref:`chap_lm_compression`）将在语言模型篇中展开。
+<!--en:186506b2-->
+PyTorch 在设备网格上通过可组合 API 暴露每种并行策略（`DistributedDataParallel`、`fully_shard`、`torch.distributed.tensor.parallel`、`torch.distributed.pipelining`），而 JAX 则通过在命名网格上声明数组布局并交由 GSPMD / Shardy 编译来统一表达所有并行方式 :cite:`Xu.Lee.Chen.ea.2021`。多节点张量并行、流水线并行与专家并行[（:numref:`chap_lm_parallelism`）]{.content-visible when-profile="staging"} :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`、fp8 训练[（:numref:`sec_lm_low_precision`）]{.content-visible when-profile="staging"} :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`、连续批处理与 PagedAttention[（:numref:`chap_lm_serving`）]{.content-visible when-profile="staging"} :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` 以及权重量化[（:numref:`chap_lm_compression`）]{.content-visible when-profile="staging"}[是正在编写中的语言模型篇的主题]{.content-hidden when-profile="staging"}[将在语言模型篇中展开]{.content-visible when-profile="staging"}。
 
 <!--en:191246a0-->
 [讨论](https://d2l.discourse.group/t/36854)

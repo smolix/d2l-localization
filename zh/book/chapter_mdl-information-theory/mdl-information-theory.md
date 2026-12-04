@@ -47,7 +47,7 @@
 | $\mathbf{p}$、$\mathbf{q}$ | $k$ 个类别上的概率向量（真实分布、模型分布） | |
 
 <!--en:51aa484c-->
-| $\mathbf{z}$ | 对数几率（logits），满足 $\mathbf{q} = \mathrm{softmax}(\mathbf{z})$ | |
+| $\mathbf{z}$ | 对数几率（logit），满足 $\mathbf{q} = \mathrm{softmax}(\mathbf{z})$ | |
 
 <!--en:841b4dfe-->
 | $\epsilon$ | 标签平滑质量（在后续章节中表示噪声变量） | |
@@ -260,7 +260,7 @@ Gibbs 不等式立刻证毕前面留下的均匀分布上界。对 $k$ 个结果
 在 $k$ 类分类问题中，单个样本的目标是将全部概率质量放在记录标签 $y$ 上的独热分布，而模型输出预测分布 $\mathbf{q} = (q_1, \ldots, q_k)$。两者之间的交叉熵 :eqref:`eq_mdl-ce_def` 坍缩为单一一项 $-\log q_y$，即模型对观测标签的惊奇度。对 $n$ 个带标签 $y_i$ 与预测 $\mathbf{q}_i$ 的样本取平均，就得到以奈特计的*交叉熵损失*：
 
 <!--en:4f10b806-->
-深度学习框架直接从*对数几率*（logits）$\mathbf{z}$——即经过 softmax 变换后得到 $\mathbf{q}$ 的未归一化得分——出发计算该损失。它们在内部采用数值稳定的 log-softmax，因为先计算概率在大对数几率处可能上溢，在极负对数几率处可能下溢为 $\log 0$（:numref:`subsec_softmax-implementation-revisited`；:numref:`subsec_mdl-stable-softmax` 推导了稳定形式）。在接下来的几个小节中，我们将剖析这一损失揭示了哪些关于数据噪声、概率校准与软化目标的信息。
+深度学习框架直接从*对数几率*（logit）$\mathbf{z}$——即经过 softmax 变换后得到 $\mathbf{q}$ 的未归一化得分——出发计算该损失。它们在内部采用数值稳定的 log-softmax，因为先计算概率在大对数几率处可能上溢，在极负对数几率处可能下溢为 $\log 0$（:numref:`subsec_softmax-implementation-revisited`；:numref:`subsec_mdl-stable-softmax` 推导了稳定形式）。在接下来的几个小节中，我们将剖析这一损失揭示了哪些关于数据噪声、概率校准与软化目标的信息。
 
 <!--en:0b39acbd-->
 ### 不可约损失
@@ -340,8 +340,8 @@ Gibbs 不等式立刻证毕前面留下的均匀分布上界。对 $k$ 个结果
 <!--en:19e6ffa3-->
 ### 知识蒸馏
 
-<!--en:9ca9621d was=29956a40 from=en-2026.11.27-->
-软目标也可以来自另一个已经训练好的模型。*知识蒸馏*（knowledge distillation）:cite:`Hinton.Vinyals.Dean.2015` 训练一个紧凑的*学生*（student）网络去模仿更大的*教师*（teacher）网络，:numref:`sec_lm_distillation` 将这一方法应用于语言模型。学生不再只用独热标签训练，而是用教师在所有类别上的完整概率分布训练。手写数字“2”远比像“0”更像“7”——这是独热标签丢弃的信息，而它就藏在教师给错误类别分配的对数几率里。（练习 :exref:`ex_mdl-information-theory-label-smoothing` 将追问为什么用标签平滑训练出的教师传递的这类信息更少。）
+<!--en:9ca9621d-->
+软目标也可以来自另一个已经训练好的模型。*知识蒸馏*（knowledge distillation）:cite:`Hinton.Vinyals.Dean.2015` 训练一个紧凑的*学生*（student）网络去模仿更大的*教师*（teacher）网络[，:numref:`sec_lm_distillation` 将这一方法应用于语言模型]{.content-visible when-profile="staging"}。学生不再只用独热标签训练，而是用教师在所有类别上的完整概率分布训练。手写数字“2”远比像“0”更像“7”——这是独热标签丢弃的信息，而它就藏在教师给错误类别分配的对数几率里。（练习 :exref:`ex_mdl-information-theory-label-smoothing` 将追问为什么用标签平滑训练出的教师传递的这类信息更少。）
 
 <!--en:052d96e4-->
 与任何固定目标分布一样，学生完全复现目标本身时损失最小，因此分解 :eqref:`eq_mdl-ce_decomp` 在此处并无新意。真正需要解释的是损失的尺度，它带有一个乍看之下颇显随意的因子。

@@ -47,7 +47,7 @@
 ## 架构、特征空间与数据效率
 
 <!--en:cff84a2d-->
-- **架构演进（2015–2021）**：从 DCGAN :cite:`Radford.Metz.Chintala.2015` 到 R3GAN :cite:`Huang.Gokaslan.Kuleshov.ea.2024` 之间，架构创新不断提升训练稳定性与高分辨率合成能力，包括渐进式增长 :cite:`Karras.Aila.Laine.ea.2017`、SAGAN 与 BigGAN 中的谱归一化及自注意力 :cite:`Miyato.Kataoka.Koyama.ea.2018,Zhang.Goodfellow.Metaxas.ea.2019,Brock.Donahue.Simonyan.2019`，以及 StyleGAN 的潜在映射网络、风格调制/解调与无混叠重采样 :cite:`Karras.Laine.Aila.2019,Karras.Laine.Aittala.ea.2020,Karras.Aittala.Laine.ea.2021`。
+- **架构演进（2015–2021）**：从 DCGAN :cite:`Radford.Metz.Chintala.2015` 到 R3GAN :cite:`Huang.Gokaslan.Kuleshov.ea.2024` 之间，架构创新不断提升训练稳定性与高分辨率合成能力，包括渐进式增长 :cite:`Karras.Aila.Laine.ea.2017`、SAGAN 与 BigGAN 中的谱规范化及自注意力 :cite:`Miyato.Kataoka.Koyama.ea.2018,Zhang.Goodfellow.Metaxas.ea.2019,Brock.Donahue.Simonyan.2019`，以及 StyleGAN 的潜在映射网络、风格调制/解调与无混叠重采样 :cite:`Karras.Laine.Aila.2019,Karras.Laine.Aittala.ea.2020,Karras.Aittala.Laine.ea.2021`。
 
 <!--en:65c9d879-->
 - **特征空间与指标陷阱**：:citet:`Kynkaanniemi.Karras.Aittala.ea.2023` 表明 Inception-v3 特征深受 ImageNet 类别边界影响，而自监督 DINOv2 特征与人类感知判断更一致 :cite:`Stein.Cresswell.Hosseinzadeh.ea.2023,Karras.Aittala.Kynkaanniemi.ea.2024`。此外，带混叠的图像缩放会扭曲 FID :cite:`Parmar.Zhang.Zhu.2022`，且有限样本 FID 偏差按 $O(1/n)$ 缩放，其斜率依赖具体模型 :cite:`Chong.Forsyth.2020`。
@@ -59,13 +59,13 @@
 - **摊销梯度惩罚**：由于 $R_1$ 与 $R_2$ 需要穿过评判器进行二阶反向传播，StyleGAN2 每隔 16 个小批量才计算一次惩罚（*惰性正则化*，:citet:`Karras.Laine.Aittala.ea.2020`），而大型视频扩散后训练则在微小高斯输入扰动下用有限差分近似 $R_1$ :cite:`Lin.Xia.Ren.ea.2025`。
 
 <!--en:42142a37-->
-- **无泄漏数据增强**：在小数据集上，评判器会迅速记忆训练图像（:numref:`sec_dcgan`）。自适应判别器增强（ADA）:cite:`Karras.Aittala.Hellsten.ea.2020` 与 DiffAugment :cite:`Zhao.Liu.Lin.ea.2020` 在梯度路径内对真实与生成图像同时施加可逆的*无泄漏*变换，从而在不破坏目标分布的前提下抑制评判器过拟合。
+- **无泄漏数据增广**：在小数据集上，评判器会迅速记忆训练图像（:numref:`sec_dcgan`）。自适应判别器增强（ADA）:cite:`Karras.Aittala.Hellsten.ea.2020` 与 DiffAugment :cite:`Zhao.Liu.Lin.ea.2020` 在梯度路径内对真实与生成图像同时施加可逆的*无泄漏*变换，从而在不破坏目标分布的前提下抑制评判器过拟合。
 
 <!--en:84f41cf8-->
 ## 条件控制、图像翻译与现代混合系统
 
 <!--en:2a5e6f9e-->
-- **特征调制层**：:numref:`sec_gan_conditional` 中的逐通道仿射调制 $a(c) \odot h + b(c)$ 以不同形态出现在条件批量归一化 :cite:`De-Vries.Strub.Mary.ea.2017`、FiLM :cite:`Perez.Strub.De-Vries.ea.2018`、用于风格迁移的自适应实例归一化（AdaIN）:cite:`Huang.Belongie.2017`，以及用于语义图像合成的空间变化 SPADE :cite:`Park.Liu.Wang.ea.2019` 中。
+- **特征调制层**：:numref:`sec_gan_conditional` 中的逐通道仿射调制 $a(c) \odot h + b(c)$ 以不同形态出现在条件批量规范化 :cite:`De-Vries.Strub.Mary.ea.2017`、FiLM :cite:`Perez.Strub.De-Vries.ea.2018`、用于风格迁移的自适应实例规范化（AdaIN）:cite:`Huang.Belongie.2017`，以及用于语义图像合成的空间变化 SPADE :cite:`Park.Liu.Wang.ea.2019` 中。
 
 <!--en:d13d9eec-->
 - **成对与非成对图像翻译**：Pix2pix :cite:`Isola.Zhu.Zhou.ea.2017` 将 U-Net 生成器与图块级判别器（PatchGAN）配对，以锐化 $L_1$ 重建结果。CycleGAN :cite:`Zhu.Park.Isola.ea.2017` 通过施加循环一致性（$F(G(x)) \approx x$）将翻译推广至非成对域，不过当两个域的熵不同时，循环一致映射可能把源域信息隐藏在高频隐写扰动中 :cite:`Chu.Zhmoginov.Sandler.2017`。

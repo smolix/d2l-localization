@@ -247,7 +247,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 <!--en:78cbd4ce-->
 1. **Fisher 散度与 Stein 矩**。 回想 $\mathcal{N}(\mu, \sigma^2)$ 的分数为 $-(x - \mu)/\sigma^2$。
     1. 闭式计算 $\mathcal{N}(\mu_1, \sigma_1^2)$ 与 $\mathcal{N}(\mu_2, \sigma_2^2)$ 之间的 Fisher 散度 :eqref:`eq_mdl-fisher-div-def`，并验证方差相等时退化为 $(\mu_1 - \mu_2)^2 / (2\sigma^4)$。Fisher 散度是否对称？
-    1. 对 $\mathcal{N}(0, 1)$ 与 $g(x) = x^k$ 应用 Stein 恒等式 :eqref:`eq_mdl-stein-identity`，推导递推式 $\mathbb{E}[X^{k+1}] = k\, \mathbb{E}[X^{k-1}]$，并据此计算 $\mathbb{E}[X^4]$ 与 $\mathbb{E}[X^6]$。对任意满足该恒等式条件的密度，取 $g(x) = 1$ 得到什么？
+    1. 对 $\mathcal{N}(0, 1)$ 与 $g(x) = x^k$ 应用 Stein 恒等式（:eqref:`eq_mdl-stein-identity`），推导递推式 $\mathbb{E}[X^{k+1}] = k\, \mathbb{E}[X^{k-1}]$，并据此计算 $\mathbb{E}[X^4]$ 与 $\mathbb{E}[X^6]$。对任意满足该恒等式条件的密度，取 $g(x) = 1$ 得到什么？
     1. 设 $\mathbb{R}$ 上的分布 $P$ 具有有限的各阶矩，且对每个多项式 $g$ 满足 $\mathbb{E}_P[g'(X) - X g(X)] = 0$。利用正态分布由其各阶矩唯一确定这一事实，解释为何 $P = \mathcal{N}(0, 1)$。现在取 $P(X = 1) = P(X = -1) = \tfrac{1}{2}$，证明它对每个次数不超过 $2$ 的多项式 $g$ 都满足该恒等式，却在 $g(x) = x^3$ 处失效。这对仅在固定次数以内多项式上检验 Stein 恒等式的拟合优度检验意味着什么？
    :exlabel:`ex_mdl-divergences-distances-fisher-stein`
 
@@ -295,7 +295,7 @@ Stein 恒等式也能反向使用：用来检验给定样本是否来自模型 $
 [动机：未归一化密度]{.kicker}
 
 <!--en:a701fe7c-->
-**能量模型（EBM）**定义 $q_{\boldsymbol{\theta}}(\mathbf{x}) = e^{-E_{\boldsymbol{\theta}}(\mathbf{x})} / Z(\boldsymbol{\theta})$，归一化积分为 $Z(\boldsymbol{\theta}) = \int_{\mathbb{R}^n} e^{-E_{\boldsymbol{\theta}}(\mathbf{x})}\,d\mathbf{x}$：
+**能量模型**（EBM）定义 $q_{\boldsymbol{\theta}}(\mathbf{x}) = e^{-E_{\boldsymbol{\theta}}(\mathbf{x})} / Z(\boldsymbol{\theta})$，归一化积分为 $Z(\boldsymbol{\theta}) = \int_{\mathbb{R}^n} e^{-E_{\boldsymbol{\theta}}(\mathbf{x})}\,d\mathbf{x}$：
 
 <!--en:f35d9090-->
 - **为何 MLE 与 GAN 步履维艰**：MLE 需要难以计算的 $\nabla_{\boldsymbol{\theta}}\log Z(\boldsymbol{\theta})$，而 GAN/MMD/$W_1$ 需要昂贵的 朗之万 MCMC 从 $Q_{\boldsymbol{\theta}}$ 采样。

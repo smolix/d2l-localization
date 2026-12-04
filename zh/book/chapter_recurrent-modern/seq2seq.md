@@ -31,8 +31,8 @@
 <!--en:fdb729d2-->
 ## 为翻译打分
 
-<!--en:86beb8d3 was=cfad23db from=en-2026.11.27-->
-由于人工评估太慢、无法放进训练循环，机器翻译模型通常以与参考译文之间的词法 $n$-gram 重合度来打分。2014 年的论文报告 BLEU；现代评估基准则推荐以字符级 chrF 取而代之 :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`。我们在此同时实现两者，并将在 :numref:`sec_lm_scoring` 中复用。
+<!--en:86beb8d3-->
+由于人工评估太慢、无法放进训练循环，机器翻译模型通常以与参考译文之间的词法 $n$-gram 重合度来打分。2014 年的论文报告 BLEU；现代评估基准则推荐以字符级 chrF 取而代之 :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`。我们在此同时实现两者[，并将在 :numref:`sec_lm_scoring` 中复用]{.content-visible when-profile="staging"}。
 
 <!--en:555b3daa-->
 **chrF** 比较阶数 $n = 1, \ldots, 6$ 的字符 $n$-gram（去除空格），避免对分词敏感，并为共享词干或轻微屈折误差给予部分得分。对每个阶数 $n$，精确率是候选 $n$-gram 中出现在参考译文里的比例，召回率是参考 $n$-gram 中出现在候选译文里的比例（使用多重集交集 `p & r`，从而将重复 $n$-gram 截断至参考计数）。对六个阶数的精确率与召回率分别求平均得到 $P$ 与 $R$ 后，chrF 计算 $F_\beta$ 分数：
@@ -65,7 +65,7 @@
 按原始比特数计算，16 个等概率字母各携带 $\log_2 16 = 4$ 比特，因此长度为 $T$ 的字符串携带 $4T$ 比特（$T = 8$ 时为 32 比特；$T = 64$ 时为 256 比特）。原则上，64 个单精度浮点数占 2,048 比特——足以装下 512 个字母。那么，训练好的 GRU 实际能通过 64 或 256 个浮点数打包并解包多少个字母？
 
 <!--en:1ed9d7eb-->
-遵循 :numref:`fig_seq2seq_details` 与 :citet:`Cho.Van-Merrienboer.Gulcehre.ea.2014`，GRU 编码器的最终状态 $\mathbf{c}$ 既用于初始化 GRU 解码器（$\mathbf{s}_0 = \mathbf{c}$），也在每一步解码时拼接到输入嵌入上：
+遵循 :numref:`fig_seq2seq_details` 与 :citet:`Cho.Van-Merrienboer.Gulcehre.ea.2014`，GRU 编码器的最终状态 $\mathbf{c}$ 既用于初始化 GRU 解码器（$\mathbf{s}_0 = \mathbf{c}$），也在每一步解码时连结到输入嵌入上：
 
 <!--en:a152926a-->
 ![展开的反转任务 GRU 编码器-解码器。编码器读取源序列；其最终状态 $\mathbf{c}$ 初始化解码器并进入每一步解码。解码器读取前接起始词元、右移一位的反转字符串，并预测反转字符串。](../img/mdl-modernrnn-seq2seq.svg)
@@ -107,7 +107,7 @@
     1. 在宽度 64、$T = 16$ 下训练这两个任务，并测量整体准确率以及每个输出位置的准确率。哪个任务更易学？结论是否与 :citet:`Sutskever.Vinyals.Le.2014` 支持倒序源句的论证相符？
 
 <!--en:220d0aa1-->
-1. **每步输入上下文**。像 Sutskever 等那样仅将上下文 $\mathbf{c}$ 作为解码器的初始状态传入，而不在每一步作为输入拼接。这如何改变各个长度上的准确率？为何重复输入上下文可能对小模型有帮助？
+1. **每步输入上下文**。像 Sutskever 等那样仅将上下文 $\mathbf{c}$ 作为解码器的初始状态传入，而不在每一步作为输入连结。这如何改变各个长度上的准确率？为何重复输入上下文可能对小模型有帮助？
 
 <!--en:b9b75206-->
 [讨论](https://d2l.discourse.group/t/1062)
@@ -239,7 +239,7 @@
 [模型架构]{.kicker}
 
 <!--en:a0c915d1-->
-- 遵循 Cho 等（2014），编码器最终状态 $\mathbf{c} \in \mathbb{R}^d$ 既初始化 GRU 解码器（$\mathbf{s}_0 = \mathbf{c}$），又在每个解码步 $t'$ 拼接到词元嵌入上，使解码器不必把自身状态容量浪费在记住 $\mathbf{c}$ 上。
+- 遵循 Cho 等（2014），编码器最终状态 $\mathbf{c} \in \mathbb{R}^d$ 既初始化 GRU 解码器（$\mathbf{s}_0 = \mathbf{c}$），又在每个解码步 $t'$ 连结到词元嵌入上，使解码器不必把自身状态容量浪费在记住 $\mathbf{c}$ 上。
 
 <!--en:fd2a4ffc-->
 ::: {.slide title="信息论容量对比学得的打包密度"}

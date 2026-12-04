@@ -59,7 +59,7 @@
 更一般地，若分类器为某名受检者估计患病概率 $p = P(\textrm{sick} \mid \mathbf{x})$，则预测*健康*的期望代价为 $p\,\kappa_{\textrm{FN}}$，预测*患病*的期望代价为 $(1 - p)\,\kappa_{\textrm{FP}}$。当且仅当满足下式时，预测*患病*能最小化期望代价：
 
 <!--en:4be2540d-->
-代价相等（$\kappa_{\textrm{FN}} = \kappa_{\textrm{FP}}$）时，该式退化为熟悉的 $1/2$ 阈值（argmax 分类）。但当 $\kappa_{\textrm{FN}} = 100$ 且 $\kappa_{\textrm{FP}} = 1$ 时，最优阈值降至 $1/101 \approx 0.01$：哪怕预测患病风险只有 $2\%$，也值得将其标记出来。降低阈值会以牺牲精确率为代价提高召回率（当具体代价未给定，实践中常使用精确率与召回率的调和平均数——*F1 分数*（F1 score）$= 2\,\textrm{precision}\cdot\textrm{recall}/(\textrm{precision} + \textrm{recall})$ 来概括这一权衡，或通过 ROC 曲线和精确率–召回率曲线扫描所有阈值；见 :exref:`ex_classification-roc-curves` 和 :exref:`ex_classification-auc-ranking-probability`）。
+代价相等（$\kappa_{\textrm{FN}} = \kappa_{\textrm{FP}}$）时，该式退化为熟悉的 $1/2$ 阈值（argmax 分类）。但当 $\kappa_{\textrm{FN}} = 100$ 且 $\kappa_{\textrm{FP}} = 1$ 时，最优阈值降至 $1/101 \approx 0.01$：哪怕预测患病风险只有 $2\%$，也值得将其标记出来。降低阈值会以牺牲精确率为代价提高召回率（当具体代价未给定，实践中常使用精确率与召回率的调和平均数——*F1 分数*（F1 score）$= 2\,\textrm{precision}\cdot\textrm{recall}/(\textrm{precision} + \textrm{recall})$ 来概括这一权衡，或通过 ROC 曲线和精确率–召回率曲线扫描所有阈值；见练习 :exref:`ex_classification-roc-curves` 和 :exref:`ex_classification-auc-ranking-probability`）。
 
 <!--en:fc7e81a1-->
 ## 校准
@@ -140,7 +140,7 @@
    :exlabel:`ex_classification-roc-curves`
 
 <!--en:12f1181f-->
-1. [code] **作为排序概率的 AUC**。● 本题沿用 :exref:`ex_classification-roc-curves` 的 ROC 曲线和模拟分数。
+1. [code] **作为排序概率的 AUC**。● 本题沿用练习 :exref:`ex_classification-roc-curves` 的 ROC 曲线和模拟分数。
     1. 证明在没有两个分数相等时，ROC 曲线下面积等于随机抽取一个正例的分数高于随机抽取一个负例的概率，从而它是衡量排序质量的无阈值概括指标。
     1. 以闭式求出模拟分数的这一概率，并与每条曲线的梯形面积比较。
     1. 将 ROC 曲线和 AUC 应用于已训练的 softmax 回归模型在两类验证图像 $a$ 和 $b$ 上的预测，以 $a$ 为正类，分数取两类 logit 之差的 sigmoid $s = \sigma(o_a - o_b)$：分别考察运动鞋对凉鞋、衬衫对 T 恤。将这两个 AUC 的大小顺序与 :numref:`sec_softmax_scratch` 中混淆矩阵 $\mathbf{C}$ 对应类别对的元素比较，并解释这两种诊断为何不必一致。

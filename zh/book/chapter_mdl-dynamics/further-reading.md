@@ -20,7 +20,7 @@
 如果在一步内把学得部分保持为常数，结果就是那一小节的零阶保持，只不过输入换成了网络输出。若该输出不变，这一步就是精确的；因为它会变化，所以是一阶方法。本章其实已经无意中用过它一次：:numref:`sec_mdl-ddim-guidance` 中除以 $\sqrt{\bar\alpha_t}$ 正是消去了线性项，而 DDIM 在一步跨步内固定了噪声预测。因此 DDIM 正是一阶指数积分器。
 
 <!--en:6ddb12f6-->
-这一家族的采样器区别在于步内固定的是哪种输出（分数、噪声预测还是干净点预测）以及采用哪种时间变量。更高阶的方法则用穿过若干个预测值的多项式代替常数。:citet:`Hochbruck.Ostermann.2010` 系统综述了相关理论。建立在其上的扩散采样器包括 DEIS :cite:`Zhang.Chen.2023` 与 DPM-Solver :cite:`Lu.Zhou.Bao.ea.2022`；后者是 :numref:`sec_diffusion-samplers` 中 :exref:`ex_samplers-dpm-solver` 的主题，其后续工作列于 :numref:`sec_diffusion-further-reading`。对 SDE 应用同样思想，即得 :numref:`sec_mdl-sdes` 中 :exref:`ex_mdl-sdes-exact-vp-discretization` 的指数欧拉–丸山步。
+这一家族的采样器区别在于步内固定的是哪种输出（分数、噪声预测还是干净点预测）以及采用哪种时间变量。更高阶的方法则用穿过若干个预测值的多项式代替常数。:citet:`Hochbruck.Ostermann.2010` 系统综述了相关理论。建立在其上的扩散采样器包括 DEIS :cite:`Zhang.Chen.2023` 与 DPM-Solver :cite:`Lu.Zhou.Bao.ea.2022`；后者是 :numref:`sec_diffusion-samplers` 中练习 :exref:`ex_samplers-dpm-solver` 的主题，其后续工作列于 :numref:`sec_diffusion-further-reading`。对 SDE 应用同样思想，即得 :numref:`sec_mdl-sdes` 中练习 :exref:`ex_mdl-sdes-exact-vp-discretization` 的指数欧拉–丸山步。
 
 <!--en:c8d19ae2-->
 ### 几何积分与蛙跳法
@@ -29,7 +29,7 @@
 在无摩擦谐振子上，前向欧拉法每步增加能量，后向欧拉法每步损耗能量，因此长时间运行后前者发散飞出、后者停在原点。高阶方法也只是推迟这一现象。*几何积分*（geometric integration）对数值方法提出了不同的要求：无论是否紧贴精确轨迹，都要保持精确流的某种几何结构。*辛*（symplectic）方法（例如辛欧拉法或蛙跳法）像精确流一样保持位置–动量平面上的面积（更高维下即体积）。
 
 <!--en:3c680ab6-->
-后向误差分析随之证明：在 $1/h$ 的指数级小误差范围内，这类方法追踪的是一个略微修正之能量函数的精确流。因此，它在真实能量上的误差在极长时间内始终保持有界，而不会随时间范围增长。:numref:`sec_mdl-euler-runge-kutta` 中的 :exref:`ex_mdl-odes-solvers-symplectic-euler` 求出了谐振子上辛欧拉法所守恒的修正能量：其等值线是贴近真实圆周的椭圆。梯度下降有完全平行的分析（以损失替代能量），它给损失添加的修正项正是 :citet:`Barrett.Dherin.2021` 的隐式梯度正则化（见同一节的 :exref:`ex_mdl-odes-solvers-implicit-gradient-regularization`）。:citet:`Hairer.Lubich.Wanner.2006` 发展了这一理论。
+后向误差分析随之证明：在 $1/h$ 的指数级小误差范围内，这类方法追踪的是一个略微修正之能量函数的精确流。因此，它在真实能量上的误差在极长时间内始终保持有界，而不会随时间范围增长。:numref:`sec_mdl-euler-runge-kutta` 中的练习 :exref:`ex_mdl-odes-solvers-symplectic-euler` 求出了谐振子上辛欧拉法所守恒的修正能量：其等值线是贴近真实圆周的椭圆。梯度下降有完全平行的分析（以损失替代能量），它给损失添加的修正项正是 :citet:`Barrett.Dherin.2021` 的隐式梯度正则化（见同一节的练习 :exref:`ex_mdl-odes-solvers-implicit-gradient-regularization`）。:citet:`Hairer.Lubich.Wanner.2006` 发展了这一理论。
 
 <!--en:88e5e63d-->
 蛙跳法也是哈密顿蒙特卡洛（Hamiltonian Monte Carlo）:cite:`Duane.Kennedy.Pendleton.ea.1987,Neal.2011` 内部的积分器。该采样器通过模拟势能等于目标负对数密度的无摩擦粒子来提议远距离转移，再由 Metropolis 规则接受或拒绝（:numref:`sec_mdl-bayes-mcmc`）。之所以能保持高接受率，是因为蛙跳法的能量误差始终有界；又因蛙跳步可逆且保体积，接受规则只需比较两个能量值，无需计算雅可比行列式。
@@ -44,7 +44,7 @@
 离散归一化流对每一层施加结构限制以使雅可比行列式易于计算，:numref:`sec_mdl-continuous-normalizing-flows` 提到了最常见的限制——三角雅可比矩阵——但未说明网络层如何获得它。耦合层（coupling layer）:cite:`dinh2014nice,dinh2017density` 保持一半坐标不变，用这一半坐标的函数去平移和缩放另一半坐标。它的雅可比矩阵是三角阵，且只需一次减法和一次除法即可求逆。单层只改变一半状态，因此需要堆叠多层并在层间轮换两半坐标的角色。
 
 <!--en:dbec08fc-->
-可逆残差网络 :cite:`Behrmann.Grathwohl.Chen.ea.2019` 则施加了另一种限制。残差块即一步欧拉更新（:numref:`sec_mdl-neural-odes`），只要残差分支的利普希茨常数小于一，这一步就是可逆的，正如利普希茨向量场的流一样（:numref:`subsec_mdl-ode-flow-map`）。其雅可比矩阵保持一般形状，对数行列式通过 :numref:`sec_mdl-neural-odes-cnf` 中 :exref:`ex_mdl-odes-solvers-residual-logdet` 的幂级数估计。:citet:`Papamakarios.Nalisnick.Rezende.ea.2021` 综述了各类归一化流家族及其各自的取舍。
+可逆残差网络 :cite:`Behrmann.Grathwohl.Chen.ea.2019` 则施加了另一种限制。残差块即一步欧拉更新（:numref:`sec_mdl-neural-odes`），只要残差分支的利普希茨常数小于一，这一步就是可逆的，正如利普希茨向量场的流一样（:numref:`subsec_mdl-ode-flow-map`）。其雅可比矩阵保持一般形状，对数行列式通过 :numref:`sec_mdl-neural-odes-cnf` 中练习 :exref:`ex_mdl-odes-solvers-residual-logdet` 的幂级数估计。:citet:`Papamakarios.Nalisnick.Rezende.ea.2021` 综述了各类归一化流家族及其各自的取舍。
 
 <!--en:7b17430b-->
 ### 可逆求解器与正则化流
@@ -68,7 +68,7 @@
 ### 作为相互作用粒子的 Transformer
 
 <!--en:80d6cc3a-->
-残差网络通过欧拉步移动单个状态（:numref:`sec_mdl-neural-odes`）。而 Transformer 同时移动序列中的所有词元，且注意力机制使每个词元的速度取决于其他词元的位置——词元就是彼此相互作用的粒子。:citet:`Geshkovski.Letrouit.Polyanskiy.ea.2023` 在一个理想化模型（其中层归一化把每个词元保持在单位球面上）中研究了这一系统，证明随着深度增加，词元会逐渐聚集成簇。它与本章的唯一区别在于：速度场依赖于它自身所搬运的密度，因此连续性方程关于密度不再是线性的。
+残差网络通过欧拉步移动单个状态（:numref:`sec_mdl-neural-odes`）。而 Transformer 同时移动序列中的所有词元，且注意力机制使每个词元的速度取决于其他词元的位置——词元就是彼此相互作用的粒子。:citet:`Geshkovski.Letrouit.Polyanskiy.ea.2023` 在一个理想化模型（其中层规范化把每个词元保持在单位球面上）中研究了这一系统，证明随着深度增加，词元会逐渐聚集成簇。它与本章的唯一区别在于：速度场依赖于它自身所搬运的密度，因此连续性方程关于密度不再是线性的。
 
 <!--en:1842496b-->
 ## 噪声
@@ -113,7 +113,7 @@
 对于具有相同 $g$、漂移分别为 $\mathbf f$ 与 $\mathbf f'$ 的两个过程，Girsanov 定理 :cite:`Oksendal.2003` 以闭式给出了这一路径散度：两者路径分布之间的 KL 散度等于起点分布的 KL 散度加上 $\tfrac12\int\mathbb{E}\|\mathbf f-\mathbf f'\|^2/g^2\,dt$（期望取自第一个过程的路径）。关于 $g$ 相同的条件不能省去：具有不同 $g$ 的两个过程仅凭单条路径的二次变差就能分辨开来（:numref:`sec_mdl-quadratic-variation`），其路径分布之间的 KL 散度为无穷大。
 
 <!--en:68bbb405-->
-由 :numref:`subsec_mdl-f-div-data-processing` 中的数据处理不等式，终点分布之间的差异不可能大于路径分布之间的差异。因此，将 Girsanov 公式应用于扩散模型的精确反向漂移与学得反向漂移，就得到了 :numref:`sec_mdl-score-matching-diffusion-flow` 中 :exref:`ex_mdl-score-matching-diffusion-flow-likelihood-bound` 不用路径测度推导出的似然上界。
+由 :numref:`subsec_mdl-f-div-data-processing` 中的数据处理不等式，终点分布之间的差异不可能大于路径分布之间的差异。因此，将 Girsanov 公式应用于扩散模型的精确反向漂移与学得反向漂移，就得到了 :numref:`sec_mdl-score-matching-diffusion-flow` 中练习 :exref:`ex_mdl-score-matching-diffusion-flow-likelihood-bound` 不用路径测度推导出的似然上界。
 
 <!--en:88b03294-->
 ## 学得的生成器
@@ -143,7 +143,7 @@
 将薛定谔桥与 :numref:`sec_mdl-ot-connection` 中的小批量配对并列对照：小批量配对在每个批次上求精确指派，训练出的生成器是 ODE；而薛定谔桥用熵正则最优传输方案配对两端（通过 :numref:`subsec_mdl-sinkhorn` 中的 Sinkhorn 迭代求得 :cite:`Cuturi.2013,Peyre.Cuturi.2019`），训练出的生成器是 SDE。当自由扩散的噪声趋于零时，该传输方案趋于最优传输方案。
 
 <!--en:309ef511-->
-与扩散模型相比，薛定谔桥是更难的问题。扩散模型固定了前向过程，只学习反向过程，且只是近似抵达先验；而薛定谔桥要在有限时间内精确连接两个给定分布，因此两个方向都必须学习。:citet:`DeBortoli.Thornton.Heng.ea.2021` 交替拟合前向与反向扩散，而交替的第一轮恰好就是训练一个扩散模型。:citet:`Albergo.Boffi.VandenEijnden.2023` 则不解桥问题就同时得到了 ODE 与 SDE 两类生成器：取任意两分布的样本 $\mathbf x_0$、$\mathbf x_1$ 与独立高斯 $\mathbf w$，路径 $a_t\mathbf x_0+b_t\mathbf x_1+c_t\mathbf w$（$c_t$ 在两端为零）的边缘分布可由一个 ODE 或一整族 SDE 生成（见 :numref:`sec_mdl-flow-matching-transport` 中的 :exref:`ex_mdl-score-matching-diffusion-flow-stochastic-interpolants`）。
+与扩散模型相比，薛定谔桥是更难的问题。扩散模型固定了前向过程，只学习反向过程，且只是近似抵达先验；而薛定谔桥要在有限时间内精确连接两个给定分布，因此两个方向都必须学习。:citet:`DeBortoli.Thornton.Heng.ea.2021` 交替拟合前向与反向扩散，而交替的第一轮恰好就是训练一个扩散模型。:citet:`Albergo.Boffi.VandenEijnden.2023` 则不解桥问题就同时得到了 ODE 与 SDE 两类生成器：取任意两分布的样本 $\mathbf x_0$、$\mathbf x_1$ 与独立高斯 $\mathbf w$，路径 $a_t\mathbf x_0+b_t\mathbf x_1+c_t\mathbf w$（$c_t$ 在两端为零）的边缘分布可由一个 ODE 或一整族 SDE 生成（见 :numref:`sec_mdl-flow-matching-transport` 中的练习 :exref:`ex_mdl-score-matching-diffusion-flow-stochastic-interpolants`）。
 
 <!--en:ea666aec-->
 ### 直线耦合与最优耦合

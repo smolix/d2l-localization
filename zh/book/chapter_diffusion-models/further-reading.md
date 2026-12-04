@@ -56,7 +56,7 @@
 ## 图像网络与引导
 
 <!--en:f06c3c9d-->
-**大规模 U-Net 架构**。:citet:`Dhariwal.Nichol.2021`（ADM）以多分辨率注意力、残差重采样与自适应组归一化增强了 DDPM U-Net。:citet:`Karras.Aittala.Lehtinen.ea.2024`（EDM2）重新设计了 U-Net 以保持激活与权重幅值稳定，并引入了基于周期性检查点的事后 EMA 重构。
+**大规模 U-Net 架构**。:citet:`Dhariwal.Nichol.2021`（ADM）以多分辨率注意力、残差重采样与自适应组规范化增强了 DDPM U-Net。:citet:`Karras.Aittala.Lehtinen.ea.2024`（EDM2）重新设计了 U-Net 以保持激活与权重幅值稳定，并引入了基于周期性检查点的事后 EMA 重构。
 
 <!--en:6f1d843b-->
 **避免饱和的引导**。过大的引导尺度会使像素强度饱和（:numref:`sec_diffusion-images` 的练习 :exref:`ex_image-diffusion-thresholding`）。:citet:`Sadat.Hilliges.Weber.2025` 将引导更新分解为平行于和正交于条件预测的两个分量，并对平行分量加以阻尼以防止饱和。

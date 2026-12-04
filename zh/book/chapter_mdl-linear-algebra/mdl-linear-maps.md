@@ -98,7 +98,7 @@
 在任意维度下，若方阵 $\mathbf{Q}$ 的各列标准正交，即满足
 
 <!--en:479c4f8d-->
-则称其为*正交矩阵*。该定义有两处细节值得留意。第一，各列仅两两垂直还不够：$\operatorname{diag}(1, 10)$ 的两列垂直但长度分别为 $1$ 与 $10$，它会把 $(1, 1)$ 与 $(1, -1)$ 之间的 $90^\circ$ 弯折成 $\arccos(-99/101) \approx 169^\circ$（:exref:`ex_mdl-geometry-linear-algebraic-ops-angle-preserving`）。第二，“正交矩阵”专指方阵。具 $k < n$ 个标准正交列的高瘦 $n \times k$ 矩阵虽保持长度，但它把 $\mathbb{R}^k$ 嵌入更大的空间 $\mathbb{R}^n$，因此不存在双侧逆（:numref:`subsec_mdl-inverses`）。
+则称其为*正交矩阵*。该定义有两处细节值得留意。第一，各列仅两两垂直还不够：$\operatorname{diag}(1, 10)$ 的两列垂直但长度分别为 $1$ 与 $10$，它会把 $(1, 1)$ 与 $(1, -1)$ 之间的 $90^\circ$ 弯折成 $\arccos(-99/101) \approx 169^\circ$（练习 :exref:`ex_mdl-geometry-linear-algebraic-ops-angle-preserving`）。第二，“正交矩阵”专指方阵。具 $k < n$ 个标准正交列的高瘦 $n \times k$ 矩阵虽保持长度，但它把 $\mathbb{R}^k$ 嵌入更大的空间 $\mathbb{R}^n$，因此不存在双侧逆（:numref:`subsec_mdl-inverses`）。
 
 <!--en:9cf2615b-->
 正交映射保持所有点积：
@@ -484,7 +484,7 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
 ### 行列式的局限
 
 <!--en:2e9891f6-->
-知道 $\det\mathbf{A} \neq 0$ 说明矩阵可逆，却丝毫未透露它离折叠空间有多*近*，或沿哪些方向折叠。两个截然相反的极端例子直指要害。第一，缩放单位阵 $0.1\,\mathbf{I}_{400}$ 良态到极致，其逆就是 $10\,\mathbf{I}_{400}$，但它的行列式 $10^{-400}$ 小到在双精度浮点最小正数之下发生下溢。第二，极端错切 $\left(\begin{smallmatrix}1 & 10^8\\ 0 & 1\end{smallmatrix}\right)$ 的行列式为 $1$，却只需把左下角元素改动区区 $10^{-8}$ 就会变为奇异（:exref:`ex_mdl-geometry-linear-algebraic-ops-det-near-singular`）。
+知道 $\det\mathbf{A} \neq 0$ 说明矩阵可逆，却丝毫未透露它离折叠空间有多*近*，或沿哪些方向折叠。两个截然相反的极端例子直指要害。第一，缩放单位阵 $0.1\,\mathbf{I}_{400}$ 良态到极致，其逆就是 $10\,\mathbf{I}_{400}$，但它的行列式 $10^{-400}$ 小到在双精度浮点最小正数之下发生下溢。第二，极端错切 $\left(\begin{smallmatrix}1 & 10^8\\ 0 & 1\end{smallmatrix}\right)$ 的行列式为 $1$，却只需把左下角元素改动区区 $10^{-8}$ 就会变为奇异（练习 :exref:`ex_mdl-geometry-linear-algebraic-ops-det-near-singular`）。
 
 <!--en:ee7d19fe-->
 下面我们计算两者的行列式（对前者用 `slogdet` 安全获取符号与对数幅值）以及错切矩阵的奇异值。运行单元前不妨先猜猜：NumPy 会报告*未改动*错切矩阵的秩是多少？
@@ -549,9 +549,9 @@ $\mathbf{M}^{-1}$ 的右下块就是 $\mathbf{S}^{-1}$，左上块为 $\mathbf{M
     1. 利用多重线性与交替性证明对 $n \ge 2$ 的 $n \times n$ 矩阵有 $\det(\mathbf{u}\mathbf{w}^\top) = 0$。
     1. 验证以下两个分解：
        $$\begin{aligned}\begin{bmatrix}\mathbf{I} & -\mathbf{u}\\ \mathbf{w}^\top & 1\end{bmatrix} &= \begin{bmatrix}\mathbf{I} & \mathbf{0}\\ \mathbf{w}^\top & 1\end{bmatrix}\begin{bmatrix}\mathbf{I} & -\mathbf{u}\\ \mathbf{0}^\top & 1 + \mathbf{w}\cdot\mathbf{u}\end{bmatrix} \\ &= \begin{bmatrix}\mathbf{I} & -\mathbf{u}\\ \mathbf{0}^\top & 1\end{bmatrix}\begin{bmatrix}\mathbf{I} + \mathbf{u}\mathbf{w}^\top & \mathbf{0}\\ \mathbf{w}^\top & 1\end{bmatrix}.\end{aligned}$$
-       用置换公式 :eqref:`eq_mdl-det-permutation` 证明末列为 $\mathbf{e}_{n+1}$ 的矩阵行列式等于其左上 $n \times n$ 子块的行列式。由 :eqref:`eq_mdl-det-multiplicative` 与三角规则推出 $\det(\mathbf{I} + \mathbf{u}\mathbf{w}^\top) = 1 + \mathbf{w}\cdot\mathbf{u}$。
+       用置换公式（:eqref:`eq_mdl-det-permutation`）证明末列为 $\mathbf{e}_{n+1}$ 的矩阵行列式等于其左上 $n \times n$ 子块的行列式。由 :eqref:`eq_mdl-det-multiplicative` 与三角规则推出 $\det(\mathbf{I} + \mathbf{u}\mathbf{w}^\top) = 1 + \mathbf{w}\cdot\mathbf{u}$。
     1. 写出平面流雅可比行列式绝对值的对数，并将其计算开销与一般 $d \times d$ 行列式对比。对 $h = \tanh$，$\mathbf{u}\cdot\mathbf{w}$ 取何值可使雅可比矩阵在任意 $\mathbf{z}$ 处均可逆？
-    1. 用 Sherman–Morrison 公式 :eqref:`eq_mdl-sherman-morrison` 写出雅可比矩阵 $\mathbf{I} + c\,\mathbf{u}\mathbf{w}^\top$（其中 $c = h'(\mathbf{w}\cdot\mathbf{z} + b)$）的逆。检验该公式恰在行列式为零的同一批 $c$ 值处失效，并统计将该逆作用于向量所需的乘加次数。逆雅可比本身并不能反演 $f$：证明从 $f(\mathbf{z})$ 复原 $\mathbf{z}$ 归结为求解关于 $\mathbf{w}\cdot\mathbf{z}$ 的单个标量方程。
+    1. 用 Sherman–Morrison 公式（:eqref:`eq_mdl-sherman-morrison`）写出雅可比矩阵 $\mathbf{I} + c\,\mathbf{u}\mathbf{w}^\top$（其中 $c = h'(\mathbf{w}\cdot\mathbf{z} + b)$）的逆。检验该公式恰在行列式为零的同一批 $c$ 值处失效，并统计将该逆作用于向量所需的乘加次数。逆雅可比本身并不能反演 $f$：证明从 $f(\mathbf{z})$ 复原 $\mathbf{z}$ 归结为求解关于 $\mathbf{w}\cdot\mathbf{z}$ 的单个标量方程。
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-det-rank-one-update`
 
 <!--en:55a1533f-->

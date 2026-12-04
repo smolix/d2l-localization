@@ -77,7 +77,7 @@
 超过 $n \approx 2{,}048$ 后，稠密因果耗时按二次方增长，而窗口耗时按线性增长，在 $n = 32{,}768$ 处取得 $> 30\times$ 加速。这大约是瓦片计数所预测的 $64\times$ 的一半到四分之三。瓦片计数把每个被访问的瓦片视为同等工作量，因此它给出的是加速上界而非精确估计。
 
 <!--en:0005a3d1-->
-在 FlexAttention 中，宽度为 $b$ 的带状掩码访问的每个瓦片都被掩码边界切开（:numref:`fig_window-tiles`），都需要付出逐元素掩码开销，而因果三角内部的瓦片则无掩码运行。
+在 FlexAttention 中，宽度为 $b$ 的带状掩码访问的每个瓦片都被掩码边界切开（:numref:`fig_window-tiles`），都需要付出按元素掩码开销，而因果三角内部的瓦片则无掩码运行。
 
 <!--en:e92c71e0-->
 cuDNN 未公开其得分矩阵分片方式，因此此处假设 $b = 128$。
@@ -89,13 +89,13 @@ cuDNN 未公开其得分矩阵分片方式，因此此处假设 $b = 128$。
 ### 核化得分函数
 
 <!--en:837adff3-->
-*线性注意力* :cite:`Katharopoulos.Vyas.Pappas.ea.2020` 不再限制参与打分的词元对，而是用基于非负逐元素特征映射 $\phi: \mathbb{R}^{d_h} \to \mathbb{R}_+^{d_h}$ 的因子化核 $K(\mathbf{q}, \mathbf{k}) = \phi(\mathbf{q})^\top \phi(\mathbf{k})$ 取代指数相似度 $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$。利用矩阵乘法结合律，
+*线性注意力* :cite:`Katharopoulos.Vyas.Pappas.ea.2020` 不再限制参与打分的词元对，而是用基于非负按元素特征映射 $\phi: \mathbb{R}^{d_h} \to \mathbb{R}_+^{d_h}$ 的因子化核 $K(\mathbf{q}, \mathbf{k}) = \phi(\mathbf{q})^\top \phi(\mathbf{k})$ 取代指数相似度 $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$。利用矩阵乘法结合律，
 
 <!--en:90221679-->
 避开了 $n \times n$ 矩阵 $\phi(\mathbf{Q})\phi(\mathbf{K})^\top$，转而计算 $d_h \times d_v$ 汇总矩阵。在因果掩码（$s \le t$）下，将 $\phi(\mathbf{q}_t)^\top$ 提到分子分母求和号外可得
 
 <!--en:ca86aed8-->
-沿用 :citet:`Katharopoulos.Vyas.Pappas.ea.2020`，我们逐元素取 $\phi(x) = \mathrm{elu}(x) + 1 > 0$（并在分母加小常数 $\epsilon = 10^{-6}$ 以防 float32 下溢）。前缀和 $(\mathbf{S}_t, \mathbf{z}_t)$ 满足线性递推
+沿用 :citet:`Katharopoulos.Vyas.Pappas.ea.2020`，我们按元素取 $\phi(x) = \mathrm{elu}(x) + 1 > 0$（并在分母加小常数 $\epsilon = 10^{-6}$ 以防 float32 下溢）。前缀和 $(\mathbf{S}_t, \mathbf{z}_t)$ 满足线性递推
 
 <!--en:715e1249-->
 从而将因果注意力转化为一个循环神经网络：其隐藏状态是以外积更新的 $d_h \times d_v$ 联想记忆矩阵（*快速权重编程器*，:cite:`Schlag.Irie.Schmidhuber.2021`）。我们既可通过累积和（`cumsum`）并行计算 :eqref:`eq_linear-attn`，也可在 $O(d_h d_v)$ 内存中逐步循环计算：
@@ -122,7 +122,7 @@ cuDNN 未公开其得分矩阵分片方式，因此此处假设 $b = 128$。
 1. **有限联想容量**：由于 $\phi(\mathbf{k}_s) \in \mathbb{R}_+^{d_h}$ 非负，查询唯有在键特征向量近似正交（支撑几乎不相交）时才能无串扰地分离出单个存储值，这将精确检索限制在至多 $d_h$ 个键以内。
 
 <!--en:d4398c65-->
-2. **缺乏温度锐化**：在 softmax 注意力中，将查询放大 $\beta > 1$ 倍会把得分差指数放大（$e^{\beta \Delta}$），当 $\beta \to \infty$ 时推动分布趋近独热查找。而在采用 $\phi(x) = \mathrm{elu}(x) + 1$ 的线性注意力中，将 $\mathbf{q}$ 放大较大的 $\beta$ 倍得到 $\phi(\beta \mathbf{q}) \approx \beta\, \mathrm{relu}(\mathbf{q})$，缩放因子 $\beta$ 在分子与分母之间直接相消（:exref:`ex_attention-at-scale-feature-map`）：
+2. **缺乏温度锐化**：在 softmax 注意力中，将查询放大 $\beta > 1$ 倍会把得分差指数放大（$e^{\beta \Delta}$），当 $\beta \to \infty$ 时推动分布趋近独热查找。而在采用 $\phi(x) = \mathrm{elu}(x) + 1$ 的线性注意力中，将 $\mathbf{q}$ 放大较大的 $\beta$ 倍得到 $\phi(\beta \mathbf{q}) \approx \beta\, \mathrm{relu}(\mathbf{q})$，缩放因子 $\beta$ 在分子与分母之间直接相消（练习 :exref:`ex_attention-at-scale-feature-map`）：
 
 <!--en:29ab3538-->
 ### 各机制下的召回表现
@@ -146,7 +146,7 @@ softmax 注意力在每个 $N$ 上都能找回目标对。窗口仅当目标对�
 * **交错滑动窗口与全局层**是长上下文 Transformer（如 Gemma 3）的标准配置，在局部层大幅削减 KV 缓存与瓦片浮点运算，同时在周期性全局层保留一跳全局路由。
 
 <!--en:a42e3a7f-->
-* **线性注意力**需要数据相关的衰减门（以遗忘旧条目；见 :exref:`ex_attention-at-scale-decaying-state` 与 :numref:`chap_modern_rnn`）以及与全 softmax 层的混合交错（如 MiniMax-01，:cite:`MiniMax.2025`），才能胜任精确联想召回 :cite:`Arora.Eyuboglu.Zhang.ea.2024,Yang.Wang.Shen.ea.2024`。
+* **线性注意力**需要数据相关的衰减门（以遗忘旧条目；见练习 :exref:`ex_attention-at-scale-decaying-state` 与 :numref:`chap_modern_rnn`）以及与全 softmax 层的混合交错（如 MiniMax-01，:cite:`MiniMax.2025`），才能胜任精确联想召回 :cite:`Arora.Eyuboglu.Zhang.ea.2024,Yang.Wang.Shen.ea.2024`。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -163,7 +163,7 @@ softmax 注意力在每个 $N$ 上都能找回目标对。窗口仅当目标对�
     1. 将多篇文档打包进一条长度为 $n = 2048$ 个词元的序列，掩码如 :numref:`sec_attention-scoring-functions` 那样将因果性与“同文档”组合。在 $b = 128$ 下使用 `tiles_visited`，对比四篇各 512 词元的文档与长度分别为 1,000、600、300 和 148 词元的文档。解释为何边界未落在瓦片边界上的文档耗费更多瓦片。
 
 <!--en:371f2083-->
-1. [code] **特征映射**。`phi` 中的特征映射 $\phi(x) = \mathrm{elu}(x) + 1$ 只是众多选择之一。在 $n = 512$ 个宽度为 `d_h` 的随机查询与键上，将其与逐元素施加的 $\phi(x) = \mathrm{relu}(x)$ 及 $\phi(x) = \exp(x)$ 对比。
+1. [code] **特征映射**。`phi` 中的特征映射 $\phi(x) = \mathrm{elu}(x) + 1$ 只是众多选择之一。在 $n = 512$ 个宽度为 `d_h` 的随机查询与键上，将其与按元素施加的 $\phi(x) = \mathrm{relu}(x)$ 及 $\phi(x) = \exp(x)$ 对比。
     1. 对每种映射，计算因果线性注意力权重矩阵，其元素为
        $$\frac{\phi(\mathbf{q}_t)^\top \phi(\mathbf{k}_s)}{\sum_{s' \leq t} \phi(\mathbf{q}_t)^\top \phi(\mathbf{k}_{s'})}, \qquad s \leq t,$$
        测量它与因果 softmax 权重矩阵 `d2l.masked_softmax(Q @ K.T / math.sqrt(d_h), d2l.causal_mask(n))` 的最大绝对差值以及各行的平均熵。
@@ -174,7 +174,7 @@ softmax 注意力在每个 $N$ 上都能找回目标对。窗口仅当目标对�
 <!--en:ffa857b6-->
 1. **精确特征映射**。● softmax 核 $K(\mathbf{q}, \mathbf{k}) = \exp(\mathbf{q}^\top \mathbf{k} / \sqrt{d_h})$ 同样可以因子化，但需要无穷维特征。
     1. 将 $K$ 展开为泰勒级数，证明第 $p$ 阶项等于 $\phi_p(\mathbf{q})^\top \phi_p(\mathbf{k})$，其中 $\phi_p$ 是由自变量的 $p$ 重张量积构造的 $d_h^p$ 维特征映射。
-    1. 在 $2$ 阶处截断级数。证明截断核对任意 $\mathbf{q}$ 与 $\mathbf{k}$ 恒正，从而 :eqref:`eq_linear-attn` 的规范化分母不会为零，并给出拼接 $\phi_0$、$\phi_1$ 与 $\phi_2$ 所得特征映射的维度。对 $d_h = 64$ 与宽度 $64$ 的值，计算单精度下状态 $(\mathbf{S}, \mathbf{z})$ 的大小，以及 softmax 头的键值缓存达到相同大小时的长度 $n$。此类截断正是 Based :cite:`Arora.Eyuboglu.Zhang.ea.2024` 的特征映射。
+    1. 在 $2$ 阶处截断级数。证明截断核对任意 $\mathbf{q}$ 与 $\mathbf{k}$ 恒正，从而 :eqref:`eq_linear-attn` 的规范化分母不会为零，并给出连结 $\phi_0$、$\phi_1$ 与 $\phi_2$ 所得特征映射的维度。对 $d_h = 64$ 与宽度 $64$ 的值，计算单精度下状态 $(\mathbf{S}, \mathbf{z})$ 的大小，以及 softmax 头的键值缓存达到相同大小时的长度 $n$。此类截断正是 Based :cite:`Arora.Eyuboglu.Zhang.ea.2024` 的特征映射。
     1. 已知对互异的 $\mathbf{x}_1, \ldots, \mathbf{x}_n$，以 $K(\mathbf{x}_i, \mathbf{x}_j)$ 为元素的 $n \times n$ 矩阵正定。证明当查询与键重合时，不存在维度 $D < n$ 的特征映射能在这些点上精确复现 $K$。
 
 <!--en:e3fd15be-->
@@ -212,10 +212,10 @@ softmax 注意力在每个 $N$ 上都能找回目标对。窗口仅当目标对�
 [设计权衡]{.kicker}
 
 <!--en:c4f28ad4-->
-- **路线 1 — 滑动窗口注意力**：将每个查询 $i$ 限制在最近的 $w$ 个键（$i - w < j \le i$），以 $O(nw)$ 开销在局部保留精确 softmax 锐度。
+- **路线 1：滑动窗口注意力**：将每个查询 $i$ 限制在最近的 $w$ 个键（$i - w < j \le i$），以 $O(nw)$ 开销在局部保留精确 softmax 锐度。
 
 <!--en:9d141887-->
-- **路线 2 — 线性注意力**：用非负特征映射内积 $\phi(\mathbf{q})^\top\phi(\mathbf{k})$ 替代 $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$，将全部历史键值折叠进固定 $d_h \times d_v$ 状态矩阵。
+- **路线 2：线性注意力**：用非负特征映射内积 $\phi(\mathbf{q})^\top\phi(\mathbf{k})$ 替代 $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$，将全部历史键值折叠进固定 $d_h \times d_v$ 状态矩阵。
 
 <!--en:4013534e-->
 ::: {.slide title="滑动窗口注意力：因果带状掩码"}

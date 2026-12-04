@@ -68,7 +68,7 @@ Williams 在 1992 年提出 REINFORCE 的同一篇论文中就发现了这一问
 包括我们在内的各种实际实现通常还会省去因子 $\gamma^t$，直接用 $\hat{G}_t$ 为第 $t$ 步的计分函数加权：
 
 <!--en:fe1073e8-->
-省去 $\gamma^t$ 并不在条件恒等式的授权范围内。它把后期访问的状态看得与早期访问的一样重，因此当 $\gamma < 1$ 时，:eqref:`eq_rtg` 的均值会偏离 $\nabla_\theta J$。:citet:`Thomas.2014` 在演员–评论员算法中指出了这种偏差，:citet:`Nota.Thomas.2020` 进一步证明该更新并非任何目标函数的梯度。在下文考察的策略处，这种偏转约为 8 度（余弦相似度 $0.991$），均值长度约为真梯度的 $1.4$ 倍（:exref:`ex_baselines-reward-to-go-taken-apart`）。我们遵循后续各类方法共用的这一惯例，并同时测量两个版本。
+省去 $\gamma^t$ 并不在条件恒等式的授权范围内。它把后期访问的状态看得与早期访问的一样重，因此当 $\gamma < 1$ 时，:eqref:`eq_rtg` 的均值会偏离 $\nabla_\theta J$。:citet:`Thomas.2014` 在演员–评论员算法中指出了这种偏差，:citet:`Nota.Thomas.2020` 进一步证明该更新并非任何目标函数的梯度。在下文考察的策略处，这种偏转约为 8 度（余弦相似度 $0.991$），均值长度约为真梯度的 $1.4$ 倍（练习 :exref:`ex_baselines-reward-to-go-taken-apart`）。我们遵循后续各类方法共用的这一惯例，并同时测量两个版本。
 
 <!--en:f78f8c78-->
 每一步的未来回报只需对每个回合做一次反向扫描即可算得：从最后一步之后的零出发，递推 $\hat{G}_t = r_t + \gamma \hat{G}_{t+1}$。`backward_scan` 在 :numref:`sec_policygradient` 中 `Batch.episodes` 给出的每个回合上，对任意向量与衰减因子执行该递推（后续章节会用其他因子扫描其他量），而 `reward_to_go` 则以因子 $\gamma$ 将其应用于奖励：
@@ -83,7 +83,7 @@ Williams 在 1992 年提出 REINFORCE 的同一篇论文中就发现了这一问
 这样的 $b$ 称为*基线*（baseline）。多出的项是 $b(s_t)$ 乘以计分函数，由条件恒等式知其均值为零，因此 :eqref:`eq_pg_baseline` 与 :eqref:`eq_rtg` 具有相同的均值。
 
 <!--en:0e435392-->
-在冰湖上没有任何未来回报为负，因此不加基线时，任何被采样的动作都不会被压低。减去一个接近典型未来回报的值后，表现高于平均水平的后续轨迹获得正权重，低于平均水平的获得负权重。既然均值不变，学习过程为何会改变？原因在于方差，下一小节将对其精确计算。那么为何不直接减去对权重的最佳预测——$Q(s_t, a_t)$ 的估计呢？因为它依赖 $a_t$，条件恒等式不再适用，均值会随之偏移（:exref:`ex_baselines-admissible`）。
+在冰湖上没有任何未来回报为负，因此不加基线时，任何被采样的动作都不会被压低。减去一个接近典型未来回报的值后，表现高于平均水平的后续轨迹获得正权重，低于平均水平的获得负权重。既然均值不变，学习过程为何会改变？原因在于方差，下一小节将对其精确计算。那么为何不直接减去对权重的最佳预测——$Q(s_t, a_t)$ 的估计呢？因为它依赖 $a_t$，条件恒等式不再适用，均值会随之偏移（练习 :exref:`ex_baselines-admissible`）。
 
 <!--en:50a04b06-->
 ### 控制变量
@@ -101,7 +101,7 @@ Williams 在 1992 年提出 REINFORCE 的同一篇论文中就发现了这一问
 处取最小值。将 $c^*$ 代回后，方差降至 $(1 - \mathrm{corr}^2)\, \textrm{Var}(X)$，其中 $\mathrm{corr}$ 为 $X$ 与 $Y$ 的相关系数。强相关性可带来可观的方差缩减：当 $\mathrm{corr}=0.9$ 时方差缩减约五倍，而当 $\mathrm{corr}=0$ 时方差不变。这个量 $Y$ 称为 $X$ 的*控制变量*（control variate）。
 
 <!--en:60c07ccb-->
-对于策略梯度，取 $X = \hat{G}_t\, \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ 与 $Y = \nabla_\theta \log \pi_\theta(a_t \mid s_t)$。由引理知 $\mathbb{E}[Y\mid s_t]=0$，取 $c=b(s_t)$ 便还原出 :eqref:`eq_pg_baseline`：基线正是用计分函数构造的控制变量。最优系数 $c^*$ 针对每个状态分别计算；对于向量值计分函数，以内积替代标量乘积即可得到 :exref:`ex_baselines-optimal-constant-baseline` 中的最优基线 $b^*$。:citet:`Greensmith.Bartlett.Baxter.2004` 针对策略梯度系统发展了这一分析。
+对于策略梯度，取 $X = \hat{G}_t\, \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ 与 $Y = \nabla_\theta \log \pi_\theta(a_t \mid s_t)$。由引理知 $\mathbb{E}[Y\mid s_t]=0$，取 $c=b(s_t)$ 便还原出 :eqref:`eq_pg_baseline`：基线正是用计分函数构造的控制变量。最优系数 $c^*$ 针对每个状态分别计算；对于向量值计分函数，以内积替代标量乘积即可得到练习 :exref:`ex_baselines-optimal-constant-baseline` 中的最优基线 $b^*$。:citet:`Greensmith.Bartlett.Baxter.2004` 针对策略梯度系统发展了这一分析。
 
 <!--en:31c62bf6-->
 最小情形清晰展示了这一效应的幅度。回到 :numref:`fig_rl_score_ascent` 的单步问题：在 $\mu = 0$ 处从正态分布 $\mathcal{N}(a; \mu, 1)$ 抽取单个动作 $a$，奖励为 $R(a)=0.4+2e^{-(a-2)^2/2}$。期望奖励为 $J = \mathbb{E}[R] = 0.92$，关于 $\mu$ 的计分函数为 $a - \mu = a$，精确梯度为 $\mathrm{d}J/\mathrm{d}\mu = 0.52$。单样本估计 $R(a)\,a$ 均值正确，但标准差高达 $1.34$，超过所估计数值的两倍半。减去平均奖励后，$(R(a) - 0.92)\,a$ 的标准差降至 $0.69$。最优常数基线为 $b^* = \mathbb{E}[R(a)\,a^2] / \mathbb{E}[a^2] = 1.18$，高于平均奖励，因为远离零的动作具有更大的计分函数且在此问题中奖励也更高；它使方差降至无基线时的 $1-\mathrm{corr}^2 = 0.23$（:numref:`fig_rl_variance_reduction`）。
@@ -146,10 +146,10 @@ Williams 在 1992 年提出 REINFORCE 的同一篇论文中就发现了这一问
 一种常见变体是在每个批次内部对未来回报做标准化：收集当前批次中的所有 $\hat{G}_t^i$，算出它们的均值 $\bar{R}$ 与标准差 $\sigma$，并用
 
 <!--en:d9cb34ed-->
-替代 $\hat{G}_t^i$，其中常数 $10^{-8}$ 用于防止除零。减去 $\bar{R}$ 是一种基线操作：它改变样本间的相对权重，从而可能改变估计的方向。由于 $\bar{R}$ 来自同一批次，它微弱地依赖于采样动作；下一小节将计算逐轨迹权重下由此产生的偏差，:exref:`ex_baselines-batch-centering` 则考察此处逐时间步权重的情形。
+替代 $\hat{G}_t^i$，其中常数 $10^{-8}$ 用于防止除零。减去 $\bar{R}$ 是一种基线操作：它改变样本间的相对权重，从而可能改变估计的方向。由于 $\bar{R}$ 来自同一批次，它微弱地依赖于采样动作；下一小节将计算逐轨迹权重下由此产生的偏差，练习 :exref:`ex_baselines-batch-centering` 则考察此处逐时间步权重的情形。
 
 <!--en:cdc80d56-->
-除以 $\sigma + 10^{-8}$ 只是把整个批次的估计乘以同一个正数，因此在单个批次内它充当的是随奖励离散程度自适应调整的步长，而非基线。跨批次来看，该因子本身是随机的且与批次相关，因此期望更新的方向也会发生偏转；:exref:`ex_baselines-sigma-objective` 推导了当不同提示词具有不同 $\sigma$ 时的相关效应。在冰湖上，$0\leq\hat{G}_t\leq1$ 意味着 $\sigma\leq1/2$，因此在固定步长下，归一化所迈步子至少是中心化的两倍长；下文实测约为三倍。`standardize` 实现了 :eqref:`eq_pg_normalized`：
+除以 $\sigma + 10^{-8}$ 只是把整个批次的估计乘以同一个正数，因此在单个批次内它充当的是随奖励离散程度自适应调整的步长，而非基线。跨批次来看，该因子本身是随机的且与批次相关，因此期望更新的方向也会发生偏转；练习 :exref:`ex_baselines-sigma-objective` 推导了当不同提示词具有不同 $\sigma$ 时的相关效应。在冰湖上，$0\leq\hat{G}_t\leq1$ 意味着 $\sigma\leq1/2$，因此在固定步长下，归一化所迈步子至少是中心化的两倍长；下文实测约为三倍。`standardize` 实现了 :eqref:`eq_pg_normalized`：
 
 <!--en:4e24b8a9-->
 ### 留一法基线
@@ -194,7 +194,7 @@ Williams 在 1992 年提出 REINFORCE 的同一篇论文中就发现了这一问
 这种偏差有多大影响？当 $K=1$ 时，缩放因子为零：组均值等于回复自身奖励，所有权重恒为零，尽管梯度不为零，策略却纹丝不动。当 $K \geq 2$ 时，该因子仅仅缩小了步长。下面的扫描将每个提示词的评分预算固定为 $6{,}400$ 条回复，因此较小的组执行更多更新步（$K = 2$ 时 $3{,}200$ 步，$K = 32$ 时 $200$ 步）：
 
 <!--en:617dbd61-->
-正如预测，在 $K=1$ 时策略停留在参考得分 $0.062$，而所有 $K\geq2$ 在我们测试的 10 个随机种子上，都在相同预算内达到了 $0.5$ 的上限。组内对比替代了原本需要由学习型价值表提供的逐提示词基线。按提示词除以 $\sigma$ 还有一个本例未能显现的额外效应：它会改变更新对不同提示词的偏重（:exref:`ex_baselines-sigma-objective`）。
+正如预测，在 $K=1$ 时策略停留在参考得分 $0.062$，而所有 $K\geq2$ 在我们测试的 10 个随机种子上，都在相同预算内达到了 $0.5$ 的上限。组内对比替代了原本需要由学习型价值表提供的逐提示词基线。按提示词除以 $\sigma$ 还有一个本例未能显现的额外效应：它会改变更新对不同提示词的偏重（练习 :exref:`ex_baselines-sigma-objective`）。
 
 <!--en:b9ec0747-->
 ### 损失除数
@@ -245,7 +245,7 @@ Williams 在 1992 年提出 REINFORCE 的同一篇论文中就发现了这一问
 在冰湖上，轨迹回报与因果两行逐次抽样完全一致：因为成功回合只在末尾有一次奖励，每一步的 $\gamma^t \hat{G}_t = \gamma^{T-1}$ 都等于整条轨迹的回报。未来回报与它们仅差在省去了 $\gamma^t$，其均值约长出 $1.4$ 倍，余弦相似度略低。对无偏估计器平均 $2{,}000$ 次抽样后的余弦相似度接近 $0.997$，因此该列主要反映的正是这一偏转。噪声列给出了在更换随机种子后依然稳健的排序：价值基线最安静，中心化与归一化并列第二且彼此一致，轨迹回报与未来回报噪声最大。中心化消除了未来回报约 40% 的噪声，价值基线则消除了约一半。中心化还将均值缩短至未来回报的约 0.8 倍，接近逐轨迹中心化的因子 $(n-1)/n = 3/4$。除以 $\sigma$ 使均值拉长约三倍，而相对噪声停留在中心化的水平——这正是步长缩放应有的表现。
 
 <!--en:9ce86b21-->
-加上每步扣费后，丢弃过去奖励在这里把轨迹回报的噪声削减了约三倍。但未必总是如此：被丢弃的项虽然均值为零，却可能与剩余部分相关，而 $\textrm{Var}(X+Y) = \textrm{Var}(X) + \textrm{Var}(Y) + 2\,\textrm{Cov}(X, Y)$ 完全可能小于 $\textrm{Var}(X)$——当每步扣费为 $0.01$ 时，丢弃过去奖励反而会使噪声上升约六分之一（:exref:`ex_baselines-reward-to-go-taken-apart`）。其余各行的排序也依赖于当前策略；在均匀策略处，中心化并无帮助（:exref:`ex_baselines-variance-ordering`）。
+加上每步扣费后，丢弃过去奖励在这里把轨迹回报的噪声削减了约三倍。但未必总是如此：被丢弃的项虽然均值为零，却可能与剩余部分相关，而 $\textrm{Var}(X+Y) = \textrm{Var}(X) + \textrm{Var}(Y) + 2\,\textrm{Cov}(X, Y)$ 完全可能小于 $\textrm{Var}(X)$——当每步扣费为 $0.01$ 时，丢弃过去奖励反而会使噪声上升约六分之一（练习 :exref:`ex_baselines-reward-to-go-taken-apart`）。其余各行的排序也依赖于当前策略；在均匀策略处，中心化并无帮助（练习 :exref:`ex_baselines-variance-ordering`）。
 
 <!--en:6359d511-->
 ### 训练中的步长与方差
@@ -278,7 +278,7 @@ $\eta = 16$ 下三组同均值估计器的成功率曲线（经 10 次更新滑�
 在共享小步长下，排序完全是步长效应所致。归一化所需更新次数最少（约 30 次，对比其余各组的 50 到 70 次），但在达到 90% 之前，它的步长约为中心化的三倍、未来回报的一倍半以上。中心化与原始轨迹回报速度相近，反而慢于它所中心化的未来回报，因为它缩短了步长。在这套小步长下，三组同均值估计器几乎难分伯仲，各自都需要约 50 次更新。
 
 <!--en:3c7d0e5d-->
-到了 $\eta = 16$，三者明显拉开差距。三组都比 $\eta = 2$ 时学得更快，但精确基线获益最大：其中位数从 50 次骤降至约 20 次更新，而未来回报则从 51 次降至约 35 次。更大的差距体现在失败率上：未来回报约有七分之一的运行始终无法达到 90%，而精确基线无一失败。几乎所有失败运行都陷入了停滞：沿含噪方向迈出的大步把策略推向一条循环至超时或直奔冰洞的近确定性路径，此后每个回合回报皆为零、权重全为零，策略再也无法移动。学习型价值表介于两者之间（中位数 26 次更新，二十分之一未达 90%），因为在这个大步长下策略变化得比 $\hat{V}$ 跟进的速度更快。步长列表明，这一优势并非靠迈更大的步子换来：达到 90% 前，精确基线每步移动距离最多比未来回报多六分之一。更低的方差并不会让小步长变得更好（因为许多小步本身就能把噪声平均掉），而是让大步长变得可用（:exref:`ex_baselines-step-size-confound-quantified`）。
+到了 $\eta = 16$，三者明显拉开差距。三组都比 $\eta = 2$ 时学得更快，但精确基线获益最大：其中位数从 50 次骤降至约 20 次更新，而未来回报则从 51 次降至约 35 次。更大的差距体现在失败率上：未来回报约有七分之一的运行始终无法达到 90%，而精确基线无一失败。几乎所有失败运行都陷入了停滞：沿含噪方向迈出的大步把策略推向一条循环至超时或直奔冰洞的近确定性路径，此后每个回合回报皆为零、权重全为零，策略再也无法移动。学习型价值表介于两者之间（中位数 26 次更新，二十分之一未达 90%），因为在这个大步长下策略变化得比 $\hat{V}$ 跟进的速度更快。步长列表明，这一优势并非靠迈更大的步子换来：达到 90% 前，精确基线每步移动距离最多比未来回报多六分之一。更低的方差并不会让小步长变得更好（因为许多小步本身就能把噪声平均掉），而是让大步长变得可用（练习 :exref:`ex_baselines-step-size-confound-quantified`）。
 
 <!--en:01cfce7b-->
 在 $\eta = 2$ 时，每组最慢种子所需更新次数是最快种子的两到六倍；到了 $\eta = 16$，不带精确基线的组离散度更大。因此 20 个种子足以颠倒彼此接近的中位数排序。在另一项每组 200 个种子的实验中，随机抽取其中 20 个时，$\eta = 2$ 下未来回报与精确基线的中位数有七分之一的概率相差超过 6 次更新；而在 $\eta = 16$ 时，精确基线在 50 次抽样中约有 49 次中位数更低，但只要未来回报中有一个种子走向改变，就足以把 20 个种子的中位数挪动超过 15 次更新。因此 $\eta = 16$ 的各组运行了 100 个种子。我们报告中位数与范围，并在更多种子上复核结论后再下定论 :cite:`Henderson.Islam.Bachman.ea.2018,Agarwal.Schwarzer.Castro.ea.2021`。
@@ -359,7 +359,7 @@ $\eta = 16$ 下三组同均值估计器的成功率曲线（经 10 次更新滑�
    :exlabel:`ex_baselines-step-size-confound-quantified`
 
 <!--en:6bc444ef-->
-1. [code] **最优状态基线**。●● :exref:`ex_baselines-optimal-constant-baseline` 推导了单个状态上方差最优的常数基线。逐状态应用即得 :citet:`Greensmith.Bartlett.Baxter.2004` 的最优基线函数，它最小化单步项的方差。本题为查表 softmax 策略推导该基线，并考察它何时对回合估计器 `estimate` 同样最优。
+1. [code] **最优状态基线**。●● 练习 :exref:`ex_baselines-optimal-constant-baseline` 推导了单个状态上方差最优的常数基线。逐状态应用即得 :citet:`Greensmith.Bartlett.Baxter.2004` 的最优基线函数，它最小化单步项的方差。本题为查表 softmax 策略推导该基线，并考察它何时对回合估计器 `estimate` 同样最优。
     1. 由 softmax 计分函数证明
 
        $$\|\nabla_\theta \log \pi_\theta(a \mid s)\|^2 = 1 - 2\pi_\theta(a \mid s) + \sum_{a'} \pi_\theta(a' \mid s)^2.$$
@@ -367,12 +367,12 @@ $\eta = 16$ 下三组同均值估计器的成功率曲线（经 10 次更新滑�
        利用 $\mathbb{E}[\hat{G}_t \mid s_t = s, a_t = a] = Q^{\pi_\theta}(s, a)$，用 $\pi_\theta(\cdot \mid s)$ 与 $Q^{\pi_\theta}(s, \cdot)$ 写出最优基线 $b^*(s)$。
     1. 单个回合的估计是对所有时间步加权计分向量的求和。证明在查表参数化下，不同状态处两步的计分向量相互正交，从而估计的平方范数拆分为每步一项加上同一状态多次访问之间的交叉项。在回合满足什么条件时，$b^*(s)$ 恰好最小化 `estimate` 协方差矩阵的迹？FrozenLake 满足该条件吗？
     1. 在 `probe` 处用 `mdp.backup(V_pi)` 给出的 $Q^{\pi_\theta}$ 计算 $b^*(s)$，并将加权 `G - b_star[b.obs]` 以 `lambda b, G, V: G - b_star[b.obs]` 加入 :numref:`subsec_five_estimators` 的 `weightings`。在 `probe` 处以及经 64 次探针更新后的策略处，将其噪声与精确基线对比。
-    1. 在哪些状态上 $b^*(s)$ 与 $V^{\pi_\theta}(s)$ 相差最大？结合权重 $\|\nabla_\theta \log \pi_\theta(a \mid s)\|^2$ 解释为何近确定性状态会把 $b^*(s)$ 拉向极少被选动作的动作价值，并将两个基线之间的差距与 :exref:`ex_baselines-optimal-constant-baseline`a 中的超额方差联系起来。
+    1. 在哪些状态上 $b^*(s)$ 与 $V^{\pi_\theta}(s)$ 相差最大？结合权重 $\|\nabla_\theta \log \pi_\theta(a \mid s)\|^2$ 解释为何近确定性状态会把 $b^*(s)$ 拉向极少被选动作的动作价值，并将两个基线之间的差距与练习 :exref:`ex_baselines-optimal-constant-baseline`a 中的超额方差联系起来。
    :exlabel:`ex_baselines-optimal-state-baseline`
 
 <!--en:ad2110f7-->
 1. [code] **拆解未来回报**。● :eqref:`eq_rtg` 中的未来回报权重对轨迹回报做了两处改动：丢弃动作之前收到的奖励（条件恒等式允许），以及丢弃因子 $\gamma^t$（条件恒等式不允许）。
-    1. 记 $\rho(s) = \mathbb{E}\big[\sum_t \mathbf{1}(s_t = s)\big]$ 为单个回合中状态 $s$ 的期望访问次数。与 :exref:`ex_policy-gradient-discount-that-implementations-drop`a 类似，:eqref:`eq_rtg` 的均值为 $\sum_s \rho(s) \sum_a \nabla_\theta \pi_\theta(a \mid s)\, Q^{\pi_\theta}(s, a)$，而真正的策略梯度按 $\sum_t \gamma^t \Pr(s_t = s)$ 为状态加权。在什么 $\gamma$ 下两者一致？
+    1. 记 $\rho(s) = \mathbb{E}\big[\sum_t \mathbf{1}(s_t = s)\big]$ 为单个回合中状态 $s$ 的期望访问次数。与练习 :exref:`ex_policy-gradient-discount-that-implementations-drop`a 类似，:eqref:`eq_rtg` 的均值为 $\sum_s \rho(s) \sum_a \nabla_\theta \pi_\theta(a \mid s)\, Q^{\pi_\theta}(s, a)$，而真正的策略梯度按 $\sum_t \gamma^t \Pr(s_t = s)$ 为状态加权。在什么 $\gamma$ 下两者一致？
     1. 在 `probe` 处，在既非冰洞也非终点的 11 个格子上求解 $\rho = \mathbf{e}_{s_0} + P_\pi^\top \rho$ 得到 $\rho$，从 `mdp.backup(V_pi)` 取 $Q^{\pi_\theta}$，并精确计算 :eqref:`eq_rtg` 的均值。将其与 `g_exact` 的余弦相似度及相对于 `g_exact` 的模长与冻结策略表的未来回报行对比。
     1. 丢弃早期奖励相当于从估计 $X + Y$ 中去掉一个零均值项 $Y$。证明 $\textrm{Var}(X) < \textrm{Var}(X + Y)$ 当且仅当 $\textrm{Var}(Y) + 2\,\textrm{Cov}(X, Y) > 0$。将每步扣费从 $0.1$ 改为 $0.01$，并在 64 次探针更新后的策略处重复轨迹回报与因果两行的对比。因果性总是降低噪声吗？用过去奖励与未来回报之间协方差的符号解释每种情况。
    :exlabel:`ex_baselines-reward-to-go-taken-apart`
@@ -429,7 +429,7 @@ $\eta = 16$ 下三组同均值估计器的成功率曲线（经 10 次更新滑�
 在蒙特卡洛估计 $\mathbb{E}[X]$ 时，减去零均值相关变量 $c\,(Y - \mathbb{E}[Y])$ 保持均值不变，同时使方差化为关于 $c$ 的抛物线：
 
 <!--en:0ded1da5-->
-- **最优系数 $c^* = \textrm{Cov}(X, Y)/\textrm{Var}(Y)$：**将方差降至 $(1 - \textrm{corr}^2)\,\textrm{Var}(X)$（当 $\textrm{corr} = 0.9$ 时缩减 $5\times$）。
+- **最优系数 $c^* = \textrm{Cov}(X, Y)/\textrm{Var}(Y)$**：将方差降至 $(1 - \textrm{corr}^2)\,\textrm{Var}(X)$（当 $\textrm{corr} = 0.9$ 时缩减 $5\times$）。
 
 <!--en:88f8c300-->
 - **策略梯度特化**：取 $X = \hat{G}_t\nabla_\theta \log \pi_\theta(a_t \mid s_t)$ 与 $Y = \nabla_\theta \log \pi_\theta(a_t \mid s_t)$（满足 $\mathbb{E}[Y \mid s_t] = \mathbf{0}$），即得状态依赖基线估计器：
@@ -598,7 +598,7 @@ $\eta = 16$ 下三组同均值估计器的成功率曲线（经 10 次更新滑�
 **解答**：
 
 <!--en:13d43b8e-->
-1. 只有**（a）时间步索引 $t$** 是容许的，因为它在采样 $a_t$ 之前即已确定；$T - t$ 与 $\hat{Q}(s_t, a_t)$ 都依赖采样动作 $a_t$，会引入期望偏差。
+1. 只有（**a**）**时间步索引 $t$** 是容许的，因为它在采样 $a_t$ 之前即已确定；$T - t$ 与 $\hat{Q}(s_t, a_t)$ 都依赖采样动作 $a_t$，会引入期望偏差。
 
 <!--en:ae3a026b-->
 2. 由于 $\bar{R} = 0.77/4 = 0.1925$，批次中心化给成功回合 $+0.5775$、每个失败回合 $-0.1925$；RLOO 将其放大 $\frac{n}{n-1} = \frac{4}{3}$ 倍，给成功回合 $0.77 - 0 = +0.77$，每个失败回合 $0 - 0.77/3 = -0.2567$。

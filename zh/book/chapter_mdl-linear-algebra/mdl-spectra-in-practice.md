@@ -8,7 +8,7 @@
 本节依次讨论这两个问题。第一，对于大到无法分解的矩阵，我们能了解它的特征值的哪些信息？令人意外的是，能了解的相当多：仅凭矩阵元素就能将所有特征值限定在复平面的几个圆盘内，而反复执行矩阵–向量乘法——在大规模下依然廉价的唯一运算——就能找出最大特征值及其特征向量。这正是 PageRank 最初的计算方式。第二，对于有限步迭代或变化矩阵的乘积，特征值遗漏了什么？这里的答案发人深省。特征值支配的是单个矩阵高次幂的长期行为；除此之外，我们需要矩阵范数，并最终需要 :numref:`sec_mdl-svd-low-rank` 中的奇异值。
 
 <!--en:4ef0bfe2-->
-下文并非每个主题在深度学习中都同等重要，明确重点大有裨益。有三个思想贯穿全书：幂迭代（:numref:`subsec_mdl-power-iteration`）用于估计网络层的最大拉伸倍数，它是谱归一化（:numref:`subsec_mdl-spectrum-control`）的核心引擎；瞬态增长与雅可比矩阵乘积（:numref:`subsec_mdl-transient-growth`、:numref:`subsec_mdl-jacobian-products`）为 :numref:`sec_bptt` 中的梯度爆炸与梯度消失提供了数学基础；而 :numref:`subsec_mdl-random-matrices` 中的随机矩阵刻画了 :numref:`sec_numerical_stability` 中初始化时的权重矩阵。Gershgorin 定理与 PageRank 是经典亮点，但在深度学习中出现得较少，赶时间的读者可以略读两者；伪谱（:numref:`subsec_mdl-pseudospectra`）是一种专门的诊断工具，初读时同样可以跳过。下文所有数值示例均使用 NumPy。
+下文并非每个主题在深度学习中都同等重要，明确重点大有裨益。有三个思想贯穿全书：幂迭代（:numref:`subsec_mdl-power-iteration`）用于估计网络层的最大拉伸倍数，它是谱规范化（:numref:`subsec_mdl-spectrum-control`）的核心引擎；瞬态增长与雅可比矩阵乘积（:numref:`subsec_mdl-transient-growth`、:numref:`subsec_mdl-jacobian-products`）为 :numref:`sec_bptt` 中的梯度爆炸与梯度消失提供了数学基础；而 :numref:`subsec_mdl-random-matrices` 中的随机矩阵刻画了 :numref:`sec_numerical_stability` 中初始化时的权重矩阵。Gershgorin 定理与 PageRank 是经典亮点，但在深度学习中出现得较少，赶时间的读者可以略读两者；伪谱（:numref:`subsec_mdl-pseudospectra`）是一种专门的诊断工具，初读时同样可以跳过。下文所有数值示例均使用 NumPy。
 
 <!--en:cfbcdcaf-->
 ## 定位与计算特征值
@@ -20,7 +20,7 @@
 我们能否在不计算特征值的情况下，大致判断矩阵特征值的位置？对于对角矩阵，特征值就是对角元素。直觉告诉我们，若非对角元素很小，特征值应当停留在这些对角元素附近。下面这一定理将这一直觉精确化，而它的证明只有三行。
 
 <!--en:13b558b5-->
-**定理（Gershgorin** :cite:`Gershgorin.1931`**）**。*设 $\mathbf{A}=(a_{ij})$ 为任意 $n\times n$ 矩阵，对每一行 $i$ 令 $r_i=\sum_{j\neq i}|a_{ij}|$ 为该行所有非对角元素绝对值之和。设 $\mathcal{D}_i$ 为复平面上以 $a_{ii}$ 为圆心、$r_i$ 为半径的闭圆盘。则 $\mathbf{A}$ 的每个特征值都位于并集 $\bigcup_i\mathcal{D}_i$ 中。*
+**定理（Gershgorin** :cite:`Gershgorin.1931`）。*设 $\mathbf{A}=(a_{ij})$ 为任意 $n\times n$ 矩阵，对每一行 $i$ 令 $r_i=\sum_{j\neq i}|a_{ij}|$ 为该行所有非对角元素绝对值之和。设 $\mathcal{D}_i$ 为复平面上以 $a_{ii}$ 为圆心、$r_i$ 为半径的闭圆盘。则 $\mathbf{A}$ 的每个特征值都位于并集 $\bigcup_i\mathcal{D}_i$ 中。*
 
 <!--en:f0b641ba-->
 **证明**。设 $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ 且 $\mathbf{v}\neq\mathbf 0$，选取 $\mathbf{v}$ 中绝对值最大的分量下标 $i$，使得对所有 $j$ 有 $|v_i|\ge|v_j|$ 且 $v_i\neq0$。写出 $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ 的第 $i$ 行，得
@@ -68,7 +68,7 @@ Gershgorin 圆盘只能粗略定位特征值。如果我们想求一个十亿行
 由于 $|\lambda_2/\lambda_1|=1/3$，方向误差每步缩小为原来的 $3$ 分之一：对 $k=1,2,3$，与 $\mathbf{v}_1$ 夹角的正弦值分别为 $0.316$、$0.110$ 和 $0.037$。与此同时，Rayleigh 商误差每步缩小为原来的 $9$ 分之一：$0.2$、$0.024$ 和 $0.0027$。:numref:`fig_mdl-la-power-iter` 在对数坐标下绘制了两条曲线。
 
 <!--en:d5557aff-->
-![对 $\mathbf S=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 从 $\mathbf e_1$ 出发执行幂迭代。方向误差每步缩小 3 倍，而特征值估计每步改进 9 倍，这一平方速率源于特征向量的正交性。虚线表示 $3^{-k}$ 与 $2\cdot9^{-k}$。](../img/mdl-la-power-iter.svg)
+![对 $\mathbf S=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 从 $\mathbf e_1$ 出发执行幂迭代。方向误差每步缩小为原来的 1/3，而特征值估计每步改进 9 倍，这一平方速率源于特征向量的正交性。虚线表示 $3^{-k}$ 与 $2\cdot9^{-k}$。](../img/mdl-la-power-iter.svg)
 
 <!--en:60bc8016-->
 幂迭代何时可能失效？:eqref:`eq_mdl-power-iter` 中的两条假设至关重要。第一，初始向量沿 $\mathbf{v}_1$ 方向必须有非零分量（$c_1\neq 0$）；随机选取 $\mathbf{v}_0$ 能以概率 1 保证这一点。第二，最大特征值必须严格占优。若最大模长由一对共轭复特征值共享，迭代向量的主分量便会永无止境地旋转，而不会稳定在某一条直线上。相邻范数之比也随之永久振荡，正如 :numref:`subsec_mdl-complex-rotation` 中的贯穿示例矩阵一样。即便如此，几何平均 $\|\mathbf A^k\mathbf v_0\|^{1/k}$ 仍然会收敛到最大模长。
@@ -232,7 +232,7 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
 <!--en:360736b9-->
 1. **谱半径与范数**。谱半径从下方界定矩阵的每一次幂，而对正规矩阵，它也从上方界定它们。
     1. 证明对任意方阵 $\mathbf{A}$ 和任意 $k\ge1$，均有 $\rho(\mathbf{A})\le\|\mathbf{A}^k\|_2^{1/k}$。
-    1. 链式等式 :eqref:`eq_mdl-normal-power-norm` 未经证明便使用了两个事实。证明：对任意酉矩阵 $\mathbf{U}$ 和任意方阵 $\mathbf{X}$，有 $\|\mathbf{U}\mathbf{X}\mathbf{U}^*\|_2=\|\mathbf{X}\|_2$；以及对角矩阵的谱范数等于其对角元素的最大模长。
+    1. 链式等式（:eqref:`eq_mdl-normal-power-norm`）未经证明便使用了两个事实。证明：对任意酉矩阵 $\mathbf{U}$ 和任意方阵 $\mathbf{X}$，有 $\|\mathbf{U}\mathbf{X}\mathbf{U}^*\|_2=\|\mathbf{X}\|_2$；以及对角矩阵的谱范数等于其对角元素的最大模长。
     1. 证明 :eqref:`eq_mdl-normal-power-norm` 的逆命题不成立：构造一个非正规的 $3\times3$ 矩阵，使其对所有 $k\ge1$ 满足 $\|\mathbf{A}^k\|_2=\rho(\mathbf{A})^k$。
     1. 对任意给定的 $t>0$，构造一个可对角化的 $2\times2$ 矩阵，使其谱半径为 $1/2$ 且 $\|\mathbf{A}\|_2>t$。
    :exlabel:`ex_mdl-eigendecomposition-spectral-radius-norms`
@@ -241,7 +241,7 @@ $\mathbf{D}_1$ 与 $\mathbf{D}_2$ 都是幂零矩阵，满足 $\rho=0$，因此�
 1. [code] **幂迭代速率**。设 $\mathbf{S}$ 为 :numref:`fig_mdl-la-power-iter` 中的矩阵。
     1. 由 :eqref:`eq_mdl-power-iter`，迭代向量与 $\mathbf{v}_1$ 的偏差按速率 $|\lambda_2/\lambda_1|=1/3$ 衰减。需要多少次迭代才能将其缩小为原来的 $100$ 分之一？
     1. 设 $\mathbf{A}$ 为对称矩阵，$\mathbf{v}_1$ 是对应 $\lambda_1$ 的单位特征向量，且 $\mathbf{x}=\mathbf{v}_1+\delta\mathbf{u}$，其中 $\mathbf{u}$ 是与 $\mathbf{v}_1$ 正交的单位向量。证明 :numref:`subsec_mdl-rayleigh` 中的 Rayleigh 商满足 $R(\mathbf{x})-\lambda_1=O(\delta^2)$，不含 $\delta$ 的一次项。由此可知幂迭代向量的 Rayleigh 商以何种速率逼近 $\lambda_1$？证明中何处用到了 $\mathbf A$ 的对称性？
-    1. 对与 $\mathbf S$ 拥有相同特征向量、特征值为 1.1 和 0.9 的矩阵 $\left(\begin{smallmatrix}1&0.1\\0.1&1\end{smallmatrix}\right)$，从随机起点出发重复 :numref:`fig_mdl-la-power-iter` 的实验。在对数坐标下绘制 30 步内与 $\mathbf v_1$ 夹角的正弦值以及 Rayleigh 商误差。预测两条曲线的斜率以及两种误差各自缩小 100 倍所需的步数，并解释为何该矩阵比 $\mathbf S$ 收敛慢得多。
+    1. 对与 $\mathbf S$ 拥有相同特征向量、特征值为 1.1 和 0.9 的矩阵 $\left(\begin{smallmatrix}1&0.1\\0.1&1\end{smallmatrix}\right)$，从随机起点出发重复 :numref:`fig_mdl-la-power-iter` 的实验。在对数坐标下绘制 30 步内与 $\mathbf v_1$ 夹角的正弦值以及 Rayleigh 商误差。预测两条曲线的斜率以及两种误差各自缩小为原来的 1/100 所需的步数，并解释为何该矩阵比 $\mathbf S$ 收敛慢得多。
    :exlabel:`ex_mdl-eigendecomposition-power-iteration-rates`
 
 <!--en:0a32180b-->

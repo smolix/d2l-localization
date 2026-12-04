@@ -227,7 +227,7 @@ GPU 的 DMA *拷贝引擎*只有从页锁定（*锁页*）主机内存读取数�
 | 峰值 bf16 算力 $P$ | 0.17–2.3 PFLOP/s | 165 TFLOP/s | 大规模矩阵乘的速度上限 |
 
 <!--en:6548fdf7-->
-| GPU 显存带宽 $\beta$ | 1–8 TB/s | 约 0.9 TB/s（标称 1.0） | 逐元素运算与解码的速度上限 |
+| GPU 显存带宽 $\beta$ | 1–8 TB/s | 约 0.9 TB/s（标称 1.0） | 按元素运算与解码的速度上限 |
 
 <!--en:9b4c845f-->
 | 屋脊拐点 $P/\beta$ | 120–300 FLOP/字节 | 164 FLOP/字节 | 在其之下，显存带宽决定耗时 |
@@ -258,7 +258,7 @@ GPU 的 DMA *拷贝引擎*只有从页锁定（*锁页*）主机内存读取数�
 
 <!--en:2c201d4b-->
 1. [code] **实测延迟与带宽**。● 带 $n_{1/2} = \alpha\beta$ 的块传输模型 $t(n) = \alpha + n/\beta$（:numref:`subsec_hw-bytes`）刻画单次同步调用。
-    1. 取 :numref:`sec_perf_model` 中测得的 $\alpha = h$ 与 $\beta$，预测 :numref:`subsec_perf-regimes` 中逐元素乘法 `x * 1.5` 的 $n_{1/2}$。
+    1. 取 :numref:`sec_perf_model` 中测得的 $\alpha = h$ 与 $\beta$，预测 :numref:`subsec_perf-regimes` 中按元素乘法 `x * 1.5` 的 $n_{1/2}$。
     1. 在 1 MB 到 2 GB 的张量规模上为 `x * 1.5` 计时，在对数-对数坐标下绘制实测带宽随规模的变化，并将区间转折与 :numref:`fig_latency_ladder` 以及 :numref:`fig_memory_hierarchy` 中的片上二级缓存容量联系起来。
     1. 在 4 KB 到 256 MB 的传输规模上重复 :numref:`subsec_hw-cpu` 的主机到设备测量，并拟合 $\alpha$ 与渐近带宽。
 
@@ -559,7 +559,7 @@ GPU DRAM 仅在顺序、合并地址上达到标称带宽 $\beta$。下面分别
 在 RTX 4090（实测带宽 $\beta_{\textrm{achieved}} \approx 0.9\text{ TB/s}$，`bf16` 峰值 $P = 165\text{ TFLOP/s}$，`fp8` 峰值 $330\text{ TFLOP/s}$，屋脊拐点 $I^* = 164\text{ FLOP/byte}$）上完成以下估算：
 
 <!--en:d82f2004-->
-1. 将（a）$I = 0.25\text{ FLOP/B}$ 的逐元素内核与（b）$I = 1{,}000\text{ FLOP/B}$ 的大型矩阵乘从 `bfloat16` 切换为 `fp8`，两者各获得多大加速？为什么两者都达不到 $4\times$？
+1. 将（a）$I = 0.25\text{ FLOP/B}$ 的按元素内核与（b）$I = 1{,}000\text{ FLOP/B}$ 的大型矩阵乘从 `bfloat16` 切换为 `fp8`，两者各获得多大加速？为什么两者都达不到 $4\times$？
 
 <!--en:d62d1ae2-->
 2. 一个采用 `bfloat16` 的 8B 参数模型（$16\text{ GB}$ 权重，忽略 KV 缓存）运行在 RTX 4090 上。**单流**（$B = 1$）与 **64 条并发流**（$B = 64$）下的最高词元吞吐量各是多少？

@@ -80,10 +80,10 @@
 ![鞍面 $z=x^2-y^2$ 沿 $x$ 方向取极小值、沿 $y$ 方向取极大值（左图），如过原点的两条截面所示（右图）。](../img/mdl-opt-saddle.svg)
 
 <!--en:a7df9d17-->
-在高维空间中，鞍点数量远超局部极小值。一个临界点要成为局部极小值，其全部 $d$ 个海森特征值都必须为正；按简单的随机符号启发式估算，全部 $d$ 个特征值为正的概率仅为 $2^{-d}$（随机矩阵理论也证实，对称随机矩阵的特征值在零两侧均匀分布，直到基准损失极低时才改变；见 :exref:`ex_optimization-intro-eigenvalues-symmetric-random-matrices`）。神经网络上的海森实测同样表明，高损失处的临界点绝大多数是带有大量负特征值的鞍点，只有当损失降至很低时，负特征值比例才趋近于零 :cite:`Dauphin.Pascanu.Gulcehre.ea.2014`。
+在高维空间中，鞍点数量远超局部极小值。一个临界点要成为局部极小值，其全部 $d$ 个海森特征值都必须为正；按简单的随机符号启发式估算，全部 $d$ 个特征值为正的概率仅为 $2^{-d}$（随机矩阵理论也证实，对称随机矩阵的特征值在零两侧均匀分布，直到基准损失极低时才改变；见练习 :exref:`ex_optimization-intro-eigenvalues-symmetric-random-matrices`）。神经网络上的海森实测同样表明，高损失处的临界点绝大多数是带有大量负特征值的鞍点，只有当损失降至很低时，负特征值比例才趋近于零 :cite:`Dauphin.Pascanu.Gulcehre.ea.2014`。
 
 <!--en:7a9b13c5-->
-关键在于，**严格鞍点**（至少含一个负特征值 $\lambda < 0$ 的临界点）困不住梯度下降。沿曲率为 $-\mu < 0$ 的向下弯曲特征向量，每次梯度步都会将位移放大 $(1 + \eta\mu) > 1$ 倍。收敛进严格鞍点的初始化构成的稳定流形测度为零，因此从随机初始化出发的梯度下降以概率 1 逃离严格鞍点 :cite:`Lee.Simchowitz.Jordan.ea.2016`。从距山脊 $\delta$ 处起步，沿不稳定方向到达距离 $1$ 仅需 $\log(1/\delta)/\log(1 + \eta\mu) \approx \log(1/\delta)/(\eta\mu)$ 步——随 $\delta$ 对数增长，但与负曲率 $\mu$ 成反比。此外，哪怕 $\delta = 0$，小批量梯度噪声也会主动把迭代点踢下山脊（:exref:`ex_optimization-intro-saddle-escape-time`）。
+关键在于，**严格鞍点**（至少含一个负特征值 $\lambda < 0$ 的临界点）困不住梯度下降。沿曲率为 $-\mu < 0$ 的向下弯曲特征向量，每次梯度步都会将位移放大 $(1 + \eta\mu) > 1$ 倍。收敛进严格鞍点的初始化构成的稳定流形测度为零，因此从随机初始化出发的梯度下降以概率 1 逃离严格鞍点 :cite:`Lee.Simchowitz.Jordan.ea.2016`。从距山脊 $\delta$ 处起步，沿不稳定方向到达距离 $1$ 仅需 $\log(1/\delta)/\log(1 + \eta\mu) \approx \log(1/\delta)/(\eta\mu)$ 步——随 $\delta$ 对数增长，但与负曲率 $\mu$ 成反比。此外，哪怕 $\delta = 0$，小批量梯度噪声也会主动把迭代点踢下山脊（练习 :exref:`ex_optimization-intro-saddle-escape-time`）。
 
 <!--en:663c7e0f-->
 ![从 $x=4$ 起最小化 $f(x)=\tanh x$ 会停滞在激活高原上：尽管不存在任何临界点，此处 $f'(4) \approx 0.0013$。](../img/mdl-opt-tanh-flat.svg)
@@ -92,7 +92,7 @@
 相比之下，当激活导数饱和时，即使没有任何临界点也会形成**高原**，例如 $f(x) = \tanh(x)$ 在 $x = 4$ 处（:numref:`fig_mdl-opt-tanh-flat`），此处 $f'(4) = 1 - \tanh^2(4) \approx 0.0013$，致使 $\eta = 1$ 的梯度下降要花 $370$ 步才能从 $x = 4$ 爬到 $x = 2$。在深度网络中，此类梯度消失（:numref:`sec_numerical_stability`）主要依靠架构设计消除：非饱和激活函数（:numref:`subsec_activation-functions`）、规范化层（:numref:`sec_batch_norm`）与残差连接（:numref:`sec_resnet`），从而将病态条件留作优化器面临的核心挑战。
 
 <!--en:756fffb4-->
-尽管神经网络损失在全局上是非凸的（例如，置换某一层的 $d$ 个隐藏单元会得到 $d!$ 个损失完全相同的不同参数向量，而它们的平均却坍缩为损失更高的单单元网络；见 :exref:`ex_optimization-intro-permutation-symmetric-minima`），任意迭代点附近的局部几何仍由其海森谱主导。深度网络的实证海森谱呈现出靠近零的庞大特征值主体，伴随少数很大的正离群特征值 :cite:`Ghorbani.Krishnan.Xiao.2019`。最大特征值称为**锐度** $\lambda_{\max}$，它为稳定学习率封顶，而平缓主体以 $\eta\lambda_i \ll 1$ 的速率缓步前行，在高维空间中重现了狭窄山谷瓶颈。
+尽管神经网络损失在全局上是非凸的（例如，置换某一层的 $d$ 个隐藏单元会得到 $d!$ 个损失完全相同的不同参数向量，而它们的平均却坍缩为损失更高的单单元网络；见练习 :exref:`ex_optimization-intro-permutation-symmetric-minima`），任意迭代点附近的局部几何仍由其海森谱主导。深度网络的实证海森谱呈现出靠近零的庞大特征值主体，伴随少数很大的正离群特征值 :cite:`Ghorbani.Krishnan.Xiao.2019`。最大特征值称为**锐度** $\lambda_{\max}$，它为稳定学习率封顶，而平缓主体以 $\eta\lambda_i \ll 1$ 的速率缓步前行，在高维空间中重现了狭窄山谷瓶颈。
 
 <!--en:9c9f1231-->
 ## 下降保证与极小值的稳定性
@@ -209,7 +209,7 @@
 在 $\operatorname{diag}(\mathbf{H}) = (0.2, 4)$ 的轴对齐山谷上，:eqref:`eq_gd-diag-precond` 每步以相同因子 $1 - \eta$ 收缩两个坐标，将有效条件数从 $\kappa = 20$ 压至 $1$。取 $\eta = 0.5$ 时，两个坐标仅需 $7$ 步（$0.5^7 \approx 0.0078$）而非 $47$ 步就双双跌破初值的 $1\%$：
 
 <!--en:1cc82bdf-->
-在深度网络中，我们既无法直接拿到 $\operatorname{diag}(\mathbf{H})$，主曲率方向也不与坐标轴对齐（将山谷旋转 $45^\circ$ 会使 $\mathbf{H}$ 的对角元相等，令对角预处理完全失效；见 :exref:`ex_gd-diagonal-preconditioning`）。后续各节将逐一破解这两项局限：Adam（:numref:`sec_adam`）利用梯度平方在线估计逐坐标尺度，而动量法（:numref:`sec_momentum`）与 Muon（:numref:`sec_muon`）则沿非轴对齐方向加速前行。不过在此之前，我们先考察当精确梯度被含噪小批量估计取代时会发生什么（:numref:`sec_sgd`）。
+在深度网络中，我们既无法直接拿到 $\operatorname{diag}(\mathbf{H})$，主曲率方向也不与坐标轴对齐（将山谷旋转 $45^\circ$ 会使 $\mathbf{H}$ 的对角元相等，令对角预处理完全失效；见练习 :exref:`ex_gd-diagonal-preconditioning`）。后续各节将逐一破解这两项局限：Adam（:numref:`sec_adam`）利用梯度平方在线估计逐坐标尺度，而动量法（:numref:`sec_momentum`）与 Muon（:numref:`sec_muon`）则沿非轴对齐方向加速前行。不过在此之前，我们先考察当精确梯度被含噪小批量估计取代时会发生什么（:numref:`sec_sgd`）。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -443,7 +443,7 @@
   - **$\eta = 2.0$（$2/\eta = 1 < 1.81$）**：深极小值失稳（$1 - \eta f'' = -2.62$），迭代点被弹出深盆地，落入 $x = -1.83$ 附近更浅更平的极小值（$f'' = 0.98 < 1$）。
 
 <!--en:998dde88-->
-- **核心原则**：学习率 $\eta$ 按**曲率（$\lambda_{\max} \le 2/\eta$）**而非损失深度筛选解。
+- **核心原则**：学习率 $\eta$ 按**曲率**（$\lambda_{\max} \le 2/\eta$）而非损失深度筛选解。
 
 <!--en:a8e66899-->
 ::: {.slide title="渐进锐化与稳定性边缘"}
