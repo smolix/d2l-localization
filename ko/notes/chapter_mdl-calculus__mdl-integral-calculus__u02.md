@@ -1,0 +1,35 @@
+# Notes on chapter_mdl-calculus/mdl-integral-calculus.md#u02 (gemini gemini-4-neon (default), 2026-12-03 15:02 UTC)
+
+2b543337: Korean SOV word order reorders inline tokens.
+fff7de60: Korean SOV word order reorders inline tokens.
+28ae0544: Korean SOV word order reorders inline tokens.
+235afbdb: Korean SOV word order reorders inline tokens.
+e11e10e8: Korean SOV word order reorders inline tokens.
+e2549c0c: Korean SOV word order reorders inline tokens.
+bd2f9058: Korean SOV word order reorders inline tokens.
+54357a0c: Korean SOV word order reorders inline tokens.
+c0757783: Korean SOV word order reorders inline tokens.
+b85506ac: Korean SOV word order reorders inline tokens.
+8d02e0d5: Korean SOV word order reorders inline tokens.
+300688aa: Korean SOV word order reorders inline tokens.
+31ed91a8: Korean SOV word order reorders inline tokens.
+d1600935: Korean SOV word order reorders inline tokens.
+5dc23f38: Korean SOV word order reorders inline tokens.
+32554d86: Korean SOV word order reorders inline tokens.
+b26a8fb9: Korean SOV word order reorders inline tokens.
+c1435161: Korean SOV word order reorders inline tokens.
+27a6f6bf: Korean SOV word order reorders inline tokens.
+7d820ae9: Korean SOV word order reorders inline tokens.
+49d13c7a: Korean SOV word order reorders inline tokens.
+ae4e6292: Korean SOV word order reorders inline tokens.
+3389df6d: Korean SOV word order reorders inline tokens.
+6d9d886b: Korean SOV word order reorders inline tokens.
+8f470d3b: Korean SOV word order reorders inline tokens.
+554f5dda: Korean SOV word order reorders inline tokens.
+35b43f13: Korean SOV word order reorders inline tokens.
+e4d8fa37: Korean SOV word order reorders inline tokens.
+8a433bfe: Korean SOV word order reorders inline tokens.
+b1b7e542: Korean SOV word order reorders inline tokens.
+b9a1eaee: Korean SOV word order reorders inline tokens.
+a3a7cdc0: Korean SOV word order reorders inline tokens.
+9c46888b: Korean SOV word order reorders inline tokens.

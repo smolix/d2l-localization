@@ -1,0 +1,37 @@
+# Notes on chapter_mdl-optimization/mdl-gradient-based-optimization.md#u01 (gemini gemini-4-neon (default), 2026-12-03 17:18 UTC)
+
+3cda0bea: Korean SOV word order reorders inline tokens.
+ab4f8d17: Korean SOV word order reorders inline tokens.
+ffdb048f: Korean SOV word order reorders inline tokens.
+085324e4: Korean SOV word order reorders inline tokens.
+f51e7d57: Korean SOV word order reorders inline tokens.
+9fda6ef0: Korean SOV word order reorders inline tokens.
+0e55d43e: Korean SOV word order reorders inline tokens.
+ef0294e1: Korean SOV word order reorders inline tokens.
+9a138444: Korean SOV word order reorders inline tokens.
+15085452: Korean SOV word order reorders inline tokens.
+80db5be2: Korean SOV word order reorders inline tokens.
+dc35ef3d: Korean SOV word order reorders inline tokens.
+f8be104c: Korean SOV word order reorders inline tokens.
+b9516343: Korean SOV word order reorders inline tokens.
+8bbb6eb0: Korean SOV word order reorders inline tokens.
+74d2d8d9: Korean SOV word order reorders inline tokens.
+a264463f: Korean SOV word order reorders inline tokens.
+9d674010: Korean SOV word order reorders inline tokens.
+f335525c: Korean SOV word order reorders inline tokens.
+4ad15dd3: Korean SOV word order reorders inline tokens.
+b83b23ef: Korean SOV word order reorders inline tokens.
+d5a70980: Korean SOV word order reorders inline tokens.
+622308cc: Korean SOV word order reorders inline tokens.
+52f4830a: Korean SOV word order reorders inline tokens.
+9803d732: Korean SOV word order reorders inline tokens.
+e7121176: Korean SOV word order reorders inline tokens.
+da125a4d: Korean SOV word order reorders inline tokens.
+8f60dbb2: Korean SOV word order reorders inline tokens.
+510cf596: Korean SOV word order reorders inline tokens.
+3554e19a: Korean SOV word order reorders inline tokens.
+9d711c29: Korean SOV word order reorders inline tokens.
+86185a52: Korean SOV word order reorders inline tokens.
+2ce7919d: Korean SOV word order reorders inline tokens.
+b3282647: Korean SOV word order reorders inline tokens.
+655459b9: Korean SOV word order reorders inline tokens.

@@ -1,6 +1,20 @@
 # UI strings and settings for 한국어 (ko): the D2L_LOCALE_FILE of `l10n build ko`.
-# Matches the exact flat-key schema of `d2l-neu/i18n/en.yml`, `ja/strings.yml`, and `zh/strings.yml`.
-# Validate against d2l-neu via: python3 tools/i18n.py check ko/strings.yml
+# Generated from d2l-neu i18n/en.yml by `l10n strings ko`; edit the values. Keys marked "# TODO translate" still hold the English text.
+
+# UI string catalog of the book: every piece of text the build emits outside
+# the chapter sources (navbar, injected HTML/JS, slide index and templates,
+# PDF front matter, notebook downloads), plus the per-language settings.
+#
+# Read by tools/i18n.py. A localized build sets
+#   D2L_LANG=<code>            ISO 639-1 code of the language (default: en)
+#   D2L_LOCALE_FILE=<path>     YAML file with the same schema; its keys override
+#                              these key by key, a missing key stays English
+# (docs/build-guide.md §4.14). Keys are flat and dotted; a locale file may also
+# nest them (`nav: {slides: スライド}` is `nav.slides`). `{name}` marks a value
+# the emitter fills in; keep every placeholder a key has here. A key ending in
+# `.one` / `.other` is a count (`.one` for n = 1).
+#
+# `python3 tools/i18n.py check FILE` validates a locale file against this one.
 
 # ── Language settings (not strings) ─────────────────────────────────────────
 code: "ko"
@@ -11,49 +25,42 @@ site.languages_url: "https://d2l-data.smola.org/site/languages.json"
 forum.mode: "english"
 forum.category: 5
 forum.url: "https://d2l.discourse.group"
-# HTML fonts: CSS font-family stacks.
+# HTML fonts: CSS font-family stacks. A locale that changes one gets a style
+# override; fonts.html.google lists extra Google Fonts css2 families to load
+# (e.g. "Noto Sans JP:wght@400;500;700").
 fonts.html.sans: "'Source Sans 3', 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
 fonts.html.mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Noto Sans Mono CJK KR', monospace"
 fonts.html.google: ["Noto Sans KR:wght@400;500;700"]
-# PDF fonts (XeLaTeX + xeCJK).
+# PDF fonts (XeLaTeX). The English ones ship in static/fonts/; any other name
+# must be installed on the build host (fc-list). fonts.pdf.cjk (and _sans,
+# _mono) load xeCJK with that font for CJK text in the PDFs and Beamer decks.
 fonts.pdf.main: "SourceSerif4"
 fonts.pdf.sans: "SourceSans3"
 fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: "Noto Serif CJK KR"
 fonts.pdf.cjk_sans: "Noto Sans CJK KR"
 fonts.pdf.cjk_mono: "Noto Sans Mono CJK KR"
-# Render *…* emphasis as bold across HTML, PDFs, and Beamer (Hangul fonts have no true italic).
+# Arabic-script fonts (system fonts, fc-list): set for a right-to-left locale
+# (ar, fa, ur); its PDFs and Beamer decks then build with LuaLaTeX and babel
+# (tools/rtl.py). fonts.pdf.arabic sets the body text, fonts.pdf.arabic_sans
+# headings, decks and code comments; either one alone serves for both.
+fonts.pdf.arabic: null
+fonts.pdf.arabic_sans: null
+# How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
+# italic, or bold for scripts whose fonts have no italic (Japanese).
 fonts.emphasis: "bold"
-# Keep pdf.lang null so XeLaTeX uses xeCJK spacing/linebreak rules directly without babel conflicts.
+# Pandoc/Quarto `lang` for the PDFs (babel hyphenation and LaTeX names).
+# null: not set. Set it only for languages whose babel module works with
+# XeLaTeX (de, fr, es, pt, ...).
 pdf.lang: null
-
-# Explicit Quarto crossref & callout overrides (replaces Quarto ko default "방정식" with "식"):
-quarto.crossref-fig-title: "그림"
-quarto.crossref-tbl-title: "표"
-quarto.crossref-fig-prefix: "그림"
-quarto.crossref-tbl-prefix: "표"
-quarto.crossref-eq-prefix: "식"
-quarto.crossref-apx-prefix: "부록"
-quarto.crossref-thm-title: "정리"
-quarto.crossref-lem-title: "보조정리"
-quarto.crossref-cor-title: "따름정리"
-quarto.crossref-prp-title: "명제"
-quarto.crossref-def-title: "정의"
-quarto.crossref-exm-title: "예제"
-quarto.crossref-exr-title: "연습 문제"
-quarto.environment-proof-title: "증명"
-quarto.environment-remark-title: "비고"
-quarto.section-title-references: "참고문헌"
-quarto.toc-title-document: "목차"
-quarto.toc-title-website: "이 페이지 목차"
-quarto.callout-tip-title: "팁"
-quarto.callout-note-title: "참고"
-quarto.callout-warning-title: "경고"
-quarto.callout-important-title: "중요"
-quarto.callout-caution-title: "주의"
+# Overrides of Quarto's own language strings (keys of Quarto's
+# share/language/_language.yml), e.g. quarto.crossref-ch-prefix: 第
+# English needs none.
 
 # ── Book ─────────────────────────────────────────────────────────────────────
 book.title: "Dive into Deep Learning"
+# Headings and link texts the build finds in the chapter sources. A translated
+# source may use the English text or this one.
 book.exercises_heading: "연습 문제"
 book.discussions_link: "토론"
 
@@ -130,8 +137,10 @@ deck.fullscreen_mobile_title: "모바일 / iPad / 프로젝터 전체 화면 전
 deck.fullscreen_mobile_aria: "전체 화면 전환"
 deck.presenter_title: "새 창에서 발표자 보기 열기 (단축키: S)"
 deck.presenter_aria: "발표자 보기"
+# The tags on code cells and their outputs (web decks).
 slides.code_label: "코드"
 slides.output_label: "출력"
+# PowerPoint / Beamer: cover line, footer, LaTeX-bundle README.
 slides.cover: "{book}  ·  {sec}"
 slides.footer: "{sec} {title}  ·  {host}"
 slides.beamer_readme: |2
@@ -179,6 +188,7 @@ pdf.references: "참고문헌"
 pdf.chapter: "장"
 pdf.section: "§"
 pdf.online_appendix: "온라인 부록 ‘{title}’"
+# The back of the cover; {book} comes in italics.
 pdf.version: "{book} ({date} 판)."
 
 # ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
@@ -221,14 +231,133 @@ notebooks.cpu_note_pytorch: |2+
 
 
 
+
+
+
 notebooks.cpu_note_mxnet: |2+
   Apple Silicon 기반 Mac에서는 `pylock.cpu.toml` 대신 `pylock.cpu-macos.toml`을 사용하십시오.
 
-# ── Localization-side strings (tools/l10n/scope.py & xref.py) ────────────────
+# Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
+# the placeholder pages of chapters outside the translation scope and the "(English)" marker.
+l10n.landing.cover: "Dive into Deep Learning 제2판 표지"
+l10n.landing.basics_cover: "기초편 PDF 표지"
+l10n.landing.advanced_cover: "심화편 PDF 표지"
+l10n.landing.language_models_cover: "언어 모델 PDF 표지"
+l10n.landing.math_cover: "딥러닝을 위한 수학 PDF 표지"
+l10n.landing.map: "이 책을 강의 교재로 채택한 전 세계 대학 분포 지도"
+l10n.landing.plot: "에포크별 훈련 손실, 검증 손실 및 검증 정확도 ({fw})"
+l10n.landing.caption: "10에포크 동안의 훈련 손실, 검증 손실 및 검증 정확도 ({fw})."
+l10n.landing.read: "이 절 읽기"
+l10n.landing.colab: "Colab에서 열기"
+l10n.landing.copied: "복사됨"
+l10n.landing.confirmed: "전 세계 {countries}개국 {n}개 대학의 강의 홈페이지에서 이 책을 교재로 사용하고 있습니다:"
+l10n.landing.directory: "전체 {n}개 대학 목록 (국가별)"
+l10n.landing.country.DZ: "알제리"
+l10n.landing.country.AR: "아르헨티나"
+l10n.landing.country.AU: "오스트레일리아"
+l10n.landing.country.AT: "오스트리아"
+l10n.landing.country.BD: "방글라데시"
+l10n.landing.country.BE: "벨기에"
+l10n.landing.country.BR: "브라질"
+l10n.landing.country.CA: "캐나다"
+l10n.landing.country.CL: "칠레"
+l10n.landing.country.CN: "중국"
+l10n.landing.country.CO: "콜롬비아"
+l10n.landing.country.CY: "키프로스"
+l10n.landing.country.CZ: "체코"
+l10n.landing.country.DK: "덴마크"
+l10n.landing.country.EC: "에콰도르"
+l10n.landing.country.EG: "이집트"
+l10n.landing.country.FI: "핀란드"
+l10n.landing.country.FR: "프랑스"
+l10n.landing.country.DE: "독일"
+l10n.landing.country.GH: "가나"
+l10n.landing.country.GR: "그리스"
+l10n.landing.country.GT: "과테말라"
+l10n.landing.country.HK: "홍콩"
+l10n.landing.country.HU: "헝가리"
+l10n.landing.country.IS: "아이슬란드"
+l10n.landing.country.IN: "인도"
+l10n.landing.country.ID: "인도네시아"
+l10n.landing.country.IR: "이란"
+l10n.landing.country.IQ: "이라크"
+l10n.landing.country.IE: "아일랜드"
+l10n.landing.country.IL: "이스라엘"
+l10n.landing.country.IT: "이탈리아"
+l10n.landing.country.JP: "일본"
+l10n.landing.country.KZ: "카자흐스탄"
+l10n.landing.country.LU: "룩셈부르크"
+l10n.landing.country.MY: "말레이시아"
+l10n.landing.country.MX: "멕시코"
+l10n.landing.country.MA: "모로코"
+l10n.landing.country.NL: "네덜란드"
+l10n.landing.country.NG: "나이지리아"
+l10n.landing.country.NO: "노르웨이"
+l10n.landing.country.PK: "파키스탄"
+l10n.landing.country.PE: "페루"
+l10n.landing.country.PH: "필리핀"
+l10n.landing.country.PL: "폴란드"
+l10n.landing.country.PT: "포르투갈"
+l10n.landing.country.QA: "카타르"
+l10n.landing.country.RO: "루마니아"
+l10n.landing.country.RU: "러시아"
+l10n.landing.country.RW: "르완다"
+l10n.landing.country.SA: "사우디아라비아"
+l10n.landing.country.SG: "싱가포르"
+l10n.landing.country.SK: "슬로바키아"
+l10n.landing.country.SI: "슬로베니아"
+l10n.landing.country.ZA: "남아프리카 공화국"
+l10n.landing.country.KR: "대한민국"
+l10n.landing.country.SS: "남수단"
+l10n.landing.country.ES: "스페인"
+l10n.landing.country.LK: "스리랑카"
+l10n.landing.country.SE: "스웨덴"
+l10n.landing.country.CH: "스위스"
+l10n.landing.country.TW: "대만"
+l10n.landing.country.TH: "태국"
+l10n.landing.country.TN: "튀니지"
+l10n.landing.country.TR: "튀르키예"
+l10n.landing.country.UA: "우크라이나"
+l10n.landing.country.GB: "영국"
+l10n.landing.country.US: "미국"
+l10n.landing.country.VN: "베트남"
+l10n.landing.country.ZW: "짐바브웨"
 l10n.english_marker: "(영문판)"
 l10n.chapter_not_translated: "이 장은 아직 번역되지 않았습니다. 영문 원문을 참고해 주십시오:"
 l10n.part_not_translated: "이 부는 아직 번역되지 않았습니다. 각 장의 영문 원문을 참고해 주십시오:"
 
-# Section & chapter crossref templates (tools/l10n/xref.py):
+# Quarto language overrides (keys of Quarto share/language/_language.yml)
+quarto.crossref-fig-title: "그림"
+quarto.crossref-tbl-title: "표"
+quarto.crossref-fig-prefix: "그림"
+quarto.crossref-tbl-prefix: "표"
+quarto.crossref-eq-prefix: "식"
+quarto.crossref-apx-prefix: "부록"
+quarto.crossref-thm-title: "정리"
+quarto.crossref-lem-title: "보조정리"
+quarto.crossref-cor-title: "따름정리"
+quarto.crossref-prp-title: "명제"
+quarto.crossref-def-title: "정의"
+quarto.crossref-exm-title: "예제"
+quarto.crossref-exr-title: "연습 문제"
+quarto.environment-proof-title: "증명"
+quarto.environment-remark-title: "비고"
+quarto.section-title-references: "참고문헌"
+quarto.toc-title-document: "목차"
+quarto.toc-title-website: "이 페이지 목차"
+quarto.callout-tip-title: "팁"
+quarto.callout-note-title: "참고"
+quarto.callout-warning-title: "경고"
+quarto.callout-important-title: "중요"
+quarto.callout-caution-title: "주의"
+
+# Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
+# writes word + number ("Section 2.1.3"); a language that puts the word after or
+# around the number sets templates, {n} the number, a space a no-break space:
+#   ja  xref.sec: "{n} 節"    xref.ch: "第 {n} 章"
+#   zh  xref.sec: "{n} 节"    xref.ch: "第 {n} 章"
+#   ko  xref.sec: "{n}절"     xref.ch: "{n}장"
+# Unset: Quarto's form. Applied to the HTML book, search, the PDFs and the
+# links to English chapters; slides keep their "§9.3".
 xref.sec: "{n}절"
 xref.ch: "{n}장"

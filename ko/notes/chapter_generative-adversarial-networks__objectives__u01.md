@@ -1,0 +1,29 @@
+# Notes on chapter_generative-adversarial-networks/objectives.md#u01 (gemini gemini-4-neon (default), 2026-12-03 10:22 UTC)
+
+1f477316: Korean SOV word order reorders inline tokens.
+e7777891: Korean SOV word order reorders inline tokens.
+3f48aaea: Korean SOV word order reorders inline tokens.
+e56c1697: Korean SOV word order reorders inline tokens.
+eced794a: Korean SOV word order reorders inline tokens.
+5eed8745: Korean SOV word order reorders inline tokens.
+0ff1989c: Korean SOV word order reorders inline tokens.
+edfdd385: Korean SOV word order reorders inline tokens.
+998eb833: Korean SOV word order reorders inline tokens.
+c3cf71c3: Korean SOV word order reorders inline tokens.
+20c50e8f: Korean SOV word order reorders inline tokens.
+28a91d63: Korean SOV word order reorders inline tokens.
+6fef01ab: Korean SOV word order reorders inline tokens.
+6388f2dc: Korean SOV word order reorders inline tokens.
+e84895f9: Korean SOV word order reorders inline tokens.
+4a6bb0e7: Korean SOV word order reorders inline tokens.
+55a85e78: Korean SOV word order reorders inline tokens.
+78b24c83: Korean SOV word order reorders inline tokens.
+3b107ff7: Korean SOV word order reorders inline tokens.
+6023ceba: Korean SOV word order reorders inline tokens.
+cf5a4753: Korean SOV word order reorders inline tokens.
+6b488470: Korean SOV word order reorders inline tokens.
+6329130e: Korean SOV word order reorders inline tokens.
+01a22bf8: Korean SOV word order reorders inline tokens.
+5c767302: Korean SOV word order reorders inline tokens.
+2367903b: Korean SOV word order reorders inline tokens.
+74aa0cea: Korean SOV word order reorders inline tokens.

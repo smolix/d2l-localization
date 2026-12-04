@@ -1,0 +1,36 @@
+# Notes on chapter_optimization/batch-size.md#u01 (gemini gemini-4-neon (default), 2026-12-03 03:17 UTC)
+
+62d29a2a: Korean SOV word order reorders inline tokens.
+a7bb4e29: Korean SOV word order reorders inline tokens.
+c165652c: Korean SOV word order reorders inline tokens.
+4249b65b: Korean SOV word order reorders inline tokens.
+1fd356fa: Korean SOV word order reorders inline tokens.
+9c4ab989: Korean SOV word order reorders inline tokens.
+dcf4be1b: Korean SOV word order reorders inline tokens.
+2d22cced: Korean SOV word order reorders inline tokens.
+9e42aae0: Korean SOV word order reorders inline tokens.
+85cfdc94: Korean SOV word order reorders inline tokens.
+e0019e25: Korean SOV word order reorders inline tokens.
+6937fccb: Korean SOV word order reorders inline tokens.
+dbd79c7e: Korean SOV word order reorders inline tokens.
+898e4ff2: Korean SOV word order reorders inline tokens.
+cf749ca5: Korean SOV word order reorders inline tokens.
+e9f0228a: Korean SOV word order reorders inline tokens.
+01eccfbd: Korean SOV word order reorders inline tokens.
+ad38c601: Korean SOV word order reorders inline tokens.
+754f274c: Korean SOV word order reorders inline tokens.
+cb84686c: Korean SOV word order reorders inline tokens.
+13532b42: Korean SOV word order reorders inline tokens.
+31a689fa: Korean SOV word order reorders inline tokens.
+d180120e: Korean SOV word order reorders inline tokens.
+5814ab3c: Korean SOV word order reorders inline tokens.
+2a3e27f0: Korean SOV word order reorders inline tokens.
+6714c7de: Korean SOV word order reorders inline tokens.
+dd7a785c: Korean SOV word order reorders inline tokens.
+362b9bed: Korean SOV word order reorders inline tokens.
+0ab6a809: Korean SOV word order reorders inline tokens.
+ce4492b4: Korean SOV word order reorders inline tokens.
+3e4d835d: Korean SOV word order reorders inline tokens.
+0802a335: Korean SOV word order reorders inline tokens.
+69e5acbb: Korean SOV word order reorders inline tokens.
+ed60f0a8: Korean SOV word order reorders inline tokens.

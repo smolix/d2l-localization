@@ -1,0 +1,36 @@
+# Notes on chapter_optimization/sgd.md#u01 (gemini gemini-4-neon (default), 2026-12-03 03:17 UTC)
+
+f655d9b5: Korean SOV word order reorders inline tokens.
+70986b6a: Korean SOV word order reorders inline tokens.
+48ddbe2b: Korean SOV word order reorders inline tokens.
+53bc1bf4: Korean SOV word order reorders inline tokens.
+130b7049: Korean SOV word order reorders inline tokens.
+8f847d8f: Korean SOV word order reorders inline tokens.
+d3b8bee2: Korean SOV word order reorders inline tokens.
+b3dd1a58: Korean SOV word order reorders inline tokens.
+9671d8be: Korean SOV word order reorders inline tokens.
+e0c003da: Korean SOV word order reorders inline tokens.
+836db8ca: Korean SOV word order reorders inline tokens.
+48966da6: Korean SOV word order reorders inline tokens.
+d40c0ffd: Korean SOV word order reorders inline tokens.
+9ac2de5a: Korean SOV word order reorders inline tokens.
+6ab9e743: Korean SOV word order reorders inline tokens.
+ecfa25ed: Korean SOV word order reorders inline tokens.
+d2043201: Korean SOV word order reorders inline tokens.
+ebec19d4: Korean SOV word order reorders inline tokens.
+df1a209b: Korean SOV word order reorders inline tokens.
+2c6eef42: Korean SOV word order reorders inline tokens.
+fc1a40a4: Korean SOV word order reorders inline tokens.
+198e994a: Korean SOV word order reorders inline tokens.
+147ba75f: Korean SOV word order reorders inline tokens.
+d8e155e8: Korean SOV word order reorders inline tokens.
+df5be1be: Korean SOV word order reorders inline tokens.
+42cb59b7: Korean SOV word order reorders inline tokens.
+e7b9fa1b: Korean SOV word order reorders inline tokens.
+ac28137c: Korean SOV word order reorders inline tokens.
+bc88d1be: Korean SOV word order reorders inline tokens.
+31577dd3: Korean SOV word order reorders inline tokens.
+f0898de7: Korean SOV word order reorders inline tokens.
+9fba46c1: Korean SOV word order reorders inline tokens.
+e619d524: Korean SOV word order reorders inline tokens.
+1bb7e23e: Korean SOV word order reorders inline tokens.
