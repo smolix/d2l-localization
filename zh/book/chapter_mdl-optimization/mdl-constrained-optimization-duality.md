@@ -8,7 +8,7 @@
 梯度裁剪提供了最简单的具体例子。假设要把向量 $\mathbf{y} = (3, 4)$ 裁剪到范数不超过 $1$。将其缩放为单位长度得到 $(0.6, 0.8)$，这正是单位圆盘上离 $\mathbf{y}$ 最近的点。换言之，$(0.6, 0.8)$ 在圆盘 $\|\mathbf{x}\| \le 1$ 上最小化距离平方 $f(\mathbf{x}) = \tfrac12\|\mathbf{x} - \mathbf{y}\|^2$，取得最优值 $f = 8$。然而该处的梯度是 $(-2.4, -3.2)$，远非零向量。$(0.6, 0.8)$ 之所以最优，是因为不存在任何*允许*的方向能降低 $f$：任何保持 $\|\mathbf{x}\| \le 1$ 的移动在一阶意义上要么增大 $f$，要么使其保持不变。要处理这类问题，我们既需要替代零梯度条件的新判据，也需要替代普通梯度下降的新算法——因为普通梯度下降会径直走出可行集。
 
 <!--en:e2aca00f-->
-替代“梯度为零”的做法是为每条约束引入一个标量，称为它的*乘子*，用来衡量最优点顶在约束边界上的力度。在 $(0.6, 0.8)$ 处，边界沿外法线方向以强度 $4$ 反推回来，于是 $(-2.4, -3.2) + 4\,(0.6, 0.8) = \mathbf{0}$。乘子给出了一阶最优性条件：等式约束对应拉格朗日条件，不等式约束对应 Karush–Kuhn–Tucker（KKT）条件。与此同时，把 $(3, 4)$ 映到 $(0.6, 0.8)$ 的投影启发了一个直截了当的算法：先走一步普通梯度下降，再投影回最近的可行点。而当硬边界被替换为带尖角的惩罚项（例如lasso施加在每个权重上的绝对值惩罚）时，投影推广为*近端步*，能把小权重直接压成精确的零。贯穿本节，凸性（:numref:`sec_mdl-convexity`）将把这些条件升级为全局最优保证，并确保算法收敛。
+替代“梯度为零”的做法是为每条约束引入一个标量，称为它的*乘子*，用来衡量最优点顶在约束边界上的力度。在 $(0.6, 0.8)$ 处，边界沿外法线方向以强度 $4$ 反推回来，于是 $(-2.4, -3.2) + 4\,(0.6, 0.8) = \mathbf{0}$。乘子给出了一阶最优性条件：等式约束对应拉格朗日条件，不等式约束对应 Karush–Kuhn–Tucker（KKT）条件。与此同时，把 $(3, 4)$ 映到 $(0.6, 0.8)$ 的投影启发了一个直截了当的算法：先走一步普通梯度下降，再投影回最近的可行点。而当硬边界被替换为带尖角的惩罚项（例如 lasso 施加在每个权重上的绝对值惩罚）时，投影推广为*近端步*，能把小权重直接压成精确的零。贯穿本节，凸性（:numref:`sec_mdl-convexity`）将把这些条件升级为全局最优保证，并确保算法收敛。
 
 <!--en:c13c2743-->
 三条核心思想支撑全节：KKT 条件及其在凸问题下的充分性、刻画投影的钝角不等式，以及软阈值化。
@@ -227,7 +227,7 @@ KKT 条件告诉我们如何*识别*最优点，对于简单约束还能让我�
 **投影梯度下降**（PGD）在每次梯度步后执行投影，将投影转化为迭代求解器：
 
 <!--en:5fab0a77-->
-由构造可知每一步迭代都保持可行。更妙的是，PGD 的不动点恰好就是约束平稳点。对任意可微 $f$、闭凸集 $C$ 与步长 $\eta > 0$，不动点方程 $\mathbf{x}^\star = \Pi_C(\mathbf{x}^\star - \eta \nabla f(\mathbf{x}^\star))$ 成立，当且仅当 $\mathbf{x}^\star \in C$ 对 $\mathbf{y} = \mathbf{x}^\star - \eta\nabla f(\mathbf{x}^\star)$ 满足钝角不等式 :eqref:`eq_mdl-opt-proj-variational`。消去 $\mathbf{x}^\star$ 并除以 $\eta > 0$ 后，该不等式化为
+由构造可知每一步迭代都保持可行。更妙的是，PGD 的不动点恰好就是约束平稳点。对任意可微 $f$、闭凸集 $C$ 与步长 $\eta > 0$，不动点方程 $\mathbf{x}^\star = \Pi_C(\mathbf{x}^\star - \eta \nabla f(\mathbf{x}^\star))$ 成立，当且仅当 $\mathbf{x}^\star \in C$ 对 $\mathbf{y} = \mathbf{x}^\star - \eta\nabla f(\mathbf{x}^\star)$ 满足钝角不等式（:eqref:`eq_mdl-opt-proj-variational`）。消去 $\mathbf{x}^\star$ 并除以 $\eta > 0$ 后，该不等式化为
 
 <!--en:e01cc0fe-->
 直白地说，不存在可行的下降方向。这是一般性的约束一阶条件，当 $C = \mathbb{R}^n$ 时退化为 $\nabla f(\mathbf{x}^\star) = \mathbf{0}$。当 $f$ 为凸函数时，切平面不等式立即使该条件成为全局极小值的充分条件；当 $f$ 非凸时，它认证平稳性。而当 $C = \{\mathbf{x} : g_i(\mathbf{x}) \le 0\}$ 且可微凸函数 $g_i$ 满足 Slater 条件时，它与 KKT 条件等价。
@@ -296,7 +296,7 @@ KKT 条件告诉我们如何*识别*最优点，对于简单约束还能让我�
 当应用于注意力分数时，这种单纯形投影被称为 *sparsemax* :cite:`Martins.Astudillo.2016`，因为它会给低分位置分配精确为零的权重。softmax 与 sparsemax 仅相差一项正则化：展开平方距离可知，sparsemax 在 $\Delta$ 上最大化 $\mathbf{y}^\top\mathbf{x} - \tfrac12\|\mathbf{x}\|^2$，而 softmax 最大化 $\mathbf{y}^\top\mathbf{x} + H(\mathbf{x})$，把二次惩罚换成了 Shannon 熵（:numref:`sec_mdl-lagrangian-duality`）。
 
 <!--en:8734eafe-->
-每当我们实现一个投影算子时，验证其输出都是好习惯。KKT 残差是自然的首选检验，但我们必须小心哪些残差才真正具有区分力。下面的代码单元在算出的 $\tau$ 以及扰动值 $\tau + 0.3$ 处分别测试六个随机分数，随后检验来自钝角不等式 :eqref:`eq_mdl-opt-proj-variational` 的最优性凭证。由于 :eqref:`eq_mdl-opt-proj-variational` 的左端关于 $\mathbf{x}$ 是仿射的，它在 $\Delta$ 上的最大值必在顶点处取到，因此检验 $n$ 个标准基向量 $\mathbf{e}_i$ 就足以认证整个单纯形。
+每当我们实现一个投影算子时，验证其输出都是好习惯。KKT 残差是自然的首选检验，但我们必须小心哪些残差才真正具有区分力。下面的代码单元在算出的 $\tau$ 以及扰动值 $\tau + 0.3$ 处分别测试六个随机分数，随后检验来自钝角不等式（:eqref:`eq_mdl-opt-proj-variational`）的最优性凭证。由于 :eqref:`eq_mdl-opt-proj-variational` 的左端关于 $\mathbf{x}$ 是仿射的，它在 $\Delta$ 上的最大值必在顶点处取到，因此检验 $n$ 个标准基向量 $\mathbf{e}_i$ 就足以认证整个单纯形。
 
 <!--en:b2effafc-->
 六个坐标中通常有三到五个被置为精确的零；它们正是活跃的非负约束，各自带有正乘子 $\tau - y_i$。注意这个诊断陷阱：无论对正确的还是错误的 $\tau$，平稳性、互补松弛性与对偶可行性在舍入误差范围内全都通过。唯有求和约束能抓出错误，因此仅检查前三个残差无法确认解的正确性。而顶点凭证可以做到：看到 $\max_i (\mathbf{y} - \mathbf{x}^\star)^\top(\mathbf{e}_i - \mathbf{x}^\star) \le 0$ 在舍入误差范围内成立，就证明了单纯形上没有任何点更接近 $\mathbf{y}$。
@@ -317,7 +317,7 @@ KKT 条件告诉我们如何*识别*最优点，对于简单约束还能让我�
 为了观察数值行为，我们在 $\mathbb{R}^8$ 中预设一个带有五个零坐标的稀疏向量 $\mathbf{w}$，生成 $n = 100$ 条含噪线性观测，并设 $\lambda = 3$。步长取 $\eta = 1/L$，其中 $L = \lambda_{\max}(\mathbf{A}^\top\mathbf{A})$ 是 $\mathbf{A}^\top\mathbf{A}$ 的最大特征值，即最小二乘项的光滑常数。
 
 <!--en:06eb0212-->
-这里 $L$ 通常落在 $130$ 到 $190$ 之间，而 $\mathbf{A}$ 各列的平方范数 $\|\mathbf{a}_j\|^2$ 约在 $100$ 左右。
+这里 $L$ 通常落在 $130$ 到 $190$ 之间，而 $\mathbf{A}$ 各列的平方范数 $\|\mathbf{a}_j\|^2$ 约为 $100$。
 
 <!--en:d8237e1b-->
 最容易想到的算法是次梯度下降。回顾 :numref:`sec_mdl-convexity`，$|w|$ 在 $w \neq 0$ 处的次梯度为 $\mathrm{sign}(w)$，在尖角 $w = 0$ 处则是整个区间 $[-1, 1]$。每步选取 $\mathrm{sign}(\mathbf{w})$ 即得更新 $\mathbf{w} \leftarrow \mathbf{w} - \eta\left(\mathbf{A}^\top(\mathbf{A}\mathbf{w} - \mathbf{b}) + \lambda\,\mathrm{sign}(\mathbf{w})\right)$。它能恢复这五个零吗？
@@ -708,7 +708,7 @@ lasso 目标具有复合形式 $F = s + \psi$，结合了光滑损失 $s$ 与近
 [投影梯度下降]{.kicker}
 
 <!--en:9457b46a-->
-**投影梯度下降（PGD）**交替执行梯度步与到 $C$ 上的欧氏投影：
+**投影梯度下降**（PGD）交替执行梯度步与到 $C$ 上的欧氏投影：
 
 <!--en:aadb6a96-->
 - **不动点凭证**：$\mathbf{x}^\star = \Pi_C(\mathbf{x}^\star - \eta\nabla f(\mathbf{x}^\star))$ 当且仅当对所有 $\mathbf{x} \in C$ 有 $\nabla f(\mathbf{x}^\star)^\top(\mathbf{x} - \mathbf{x}^\star) \ge 0$（不存在可行下降方向；当 $f$ 凸时即为全局最优）。

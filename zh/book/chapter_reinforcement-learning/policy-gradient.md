@@ -92,7 +92,7 @@ JAX 对函数求导，而非对模块原地求导，因此检验代码像 `polic
 梯度中仍然出现 $\log P(\tau;\theta)$，而 $P(\tau;\theta)$ 包含智能体未知的转移核。但连乘积 :eqref:`eq_traj_prob` 取对数后化为求和，求导之后只有策略项得以留存：
 
 <!--en:44af7ec5-->
-:numref:`fig_rl_trajectory_chain` 展示了这条因子链。初始分布与转移核都不依赖 $\theta$，因此它们对数的梯度为零。转移核仍然决定了我们会采样到哪些轨迹，但估计器从未对它求值。这正是该方法成为*无模型*（model-free）方法的原因，也点明了推导所需的假设：环境动力学不能依赖策略参数（:exref:`ex_policy-gradient-parameter-dependent-dynamics` 将放宽这一假设）。
+:numref:`fig_rl_trajectory_chain` 展示了这条因子链。初始分布与转移核都不依赖 $\theta$，因此它们对数的梯度为零。转移核仍然决定了我们会采样到哪些轨迹，但估计器从未对它求值。这正是该方法成为*无模型*（model-free）方法的原因，也点明了推导所需的假设：环境动力学不能依赖策略参数（练习 :exref:`ex_policy-gradient-parameter-dependent-dynamics` 将放宽这一假设）。
 
 <!--en:4a3306a9-->
 ![表示为因子链的轨迹概率 $P(\tau;\theta) = \mu_0(s_0)\prod_t \pi_\theta(a_t \mid s_t)\,P(s_{t+1} \mid s_t, a_t)$。只有策略因子（蓝色，链上方）依赖 $\theta$；初始分布与转移核（灰色，链下方）则不依赖它，因此其对数的梯度为零，轨迹的计分函数就是各步策略计分函数之和，无需知道 $P$ 即可计算。](../img/mdl-rl-trajectory-chain.svg)
@@ -140,10 +140,10 @@ REINFORCE 用 $K$ 条采样回复的平均替代这一求和。`verifier_step` �
 ### 冰湖
 
 <!--en:4e0afc88-->
-在冰湖上，一个回合包含多步，转移核也随之介入。这里我们使用平静冰湖（每条指令都按预期移动），而非前几节的湿滑冰面。原因在于单个回合能传递多少关于某个动作的信息。在均匀初始策略下，两张地图产生相同的随机游走，成功率都约为 $1.4\%$。但在湿滑冰面上，指令以各 $1/3$ 的概率朝指令方向或两个垂直方向移动，它唯一能控制的只是不往反方向走。在均匀起点处，这使湿滑冰面上的精确梯度长度只有平静冰面的三分之一，而单回合估计的噪声却大致相同，因此要达到同等精度，批次大小必须扩大为 9 倍（:exref:`ex_policy-gradient-theorem-table` 推导了这一因子）。
+在冰湖上，一个回合包含多步，转移核也随之介入。这里我们使用平静冰湖（每条指令都按预期移动），而非前几节的湿滑冰面。原因在于单个回合能传递多少关于某个动作的信息。在均匀初始策略下，两张地图产生相同的随机游走，成功率都约为 $1.4\%$。但在湿滑冰面上，指令以各 $1/3$ 的概率朝指令方向或两个垂直方向移动，它唯一能控制的只是不往反方向走。在均匀起点处，这使湿滑冰面上的精确梯度长度只有平静冰面的三分之一，而单回合估计的噪声却大致相同，因此要达到同等精度，批次大小必须扩大为 9 倍（练习 :exref:`ex_policy-gradient-theorem-table` 推导了这一因子）。
 
 <!--en:f8eaf0dd-->
-随着策略不断改进，这一差距进一步拉大：湿滑冰面上的成功回合动辄持续数十步而非 6 步，因此每次成功要由多得多的动作分摊，且还要乘以折扣 $\gamma^{T-1}$。REINFORCE 在湿滑冰面上依然能学，只是学得很慢（:exref:`ex_policy-gradient-softmax-plateaus`）。
+随着策略不断改进，这一差距进一步拉大：湿滑冰面上的成功回合动辄持续数十步而非 6 步，因此每次成功要由多得多的动作分摊，且还要乘以折扣 $\gamma^{T-1}$。REINFORCE 在湿滑冰面上依然能学，只是学得很慢（练习 :exref:`ex_policy-gradient-softmax-plateaus`）。
 
 <!--en:f45789b7-->
 我们在该地图上移除了 Gymnasium 默认的 100 步上限。目标 :eqref:`eq_pg_objective` 定义在完整回合之上，被截断回合的奖励之和并不是它的真实回报（:numref:`sec_mdp`）。softmax 策略给每个动作赋予正概率，因此在此地图上每个回合都以概率 1 终止，10,000 步的上限只是远高于实际回合长度的安全阀：
@@ -158,7 +158,7 @@ REINFORCE 用 $K$ 条采样回复的平均替代这一求和。`verifier_step` �
 训练循环复用 :numref:`sec_imitation` 中的 `policy_step`，在一个批次的 $N$ 步上对 $\frac{1}{N}\sum_t w_t \log \pi_\theta(a_t \mid s_t)$ 执行一步优化器更新。行为克隆传入 $w_t = 1$，而 REINFORCE 传入第 $t$ 步所属回合的回报。在内部，`policy_step` 最小化该和式的相反数——一种*替代损失*（surrogate loss），它的数值本身并不能衡量策略表现的好坏，真正有意义的只有它在当前 $\theta$ 处的梯度（即策略梯度估计）。
 
 <!--en:7d7ef581-->
-代码与 :eqref:`eq_reinforce` 有两处细微差别。其一，`policy_step` 除以总步数 $N$ 而非回合数 $n$，相当于把估计值除以了该批次的平均回合长度（一个随批次波动的因子）。其二，优化器是 `Policy.tabular` 默认学习率为 $0.1$ 的 Adam，而非朴素梯度上升 $\theta \leftarrow \theta + \eta\hat u$。只要某个动作的概率很小，朴素上升就会举步维艰，因为按 :eqref:`eq_softmax_score`，其偏好的梯度带有该概率作为因子；而 Adam 大致按学习率移动每个坐标（:exref:`ex_policy-gradient-softmax-plateaus` 对两者做了对比）。训练循环每轮收集新批次、用各自回合的回报为每步加权、执行一步更新，并返回该批次的平均回报与总步数：
+代码与 :eqref:`eq_reinforce` 有两处细微差别。其一，`policy_step` 除以总步数 $N$ 而非回合数 $n$，相当于把估计值除以了该批次的平均回合长度（一个随批次波动的因子）。其二，优化器是 `Policy.tabular` 默认学习率为 $0.1$ 的 Adam，而非朴素梯度上升 $\theta \leftarrow \theta + \eta\hat u$。只要某个动作的概率很小，朴素上升就会举步维艰，因为按 :eqref:`eq_softmax_score`，其偏好的梯度带有该概率作为因子；而 Adam 大致按学习率移动每个坐标（练习 :exref:`ex_policy-gradient-softmax-plateaus` 对两者做了对比）。训练循环每轮收集新批次、用各自回合的回报为每步加权、执行一步更新，并返回该批次的平均回报与总步数：
 
 <!--en:41092905-->
 我们从均匀策略出发，用 12 个不同随机种子训练 12 个智能体，并将每个训练批次的平均回报（$J(\theta)$ 的估计）与 6 步最短路径的上限 $\gamma^5 \approx 0.774$ 绘于一图：
@@ -191,7 +191,7 @@ REINFORCE 用整条轨迹的回报来加权每一个动作的计分函数，包�
 ### 推论
 
 <!--en:ab46ed47-->
-该定理有三条推论。其一，时刻 $t$ 的计分函数只需要从 $t$ 起的奖励，因为证明已经把更早的奖励作为零均值噪声剔除，去掉它们的估计器具有相同的均值且通常方差更小。其二，梯度是策略所访问状态上的平均，按访问频率和访问早晚加权，因此策略极少到达的状态几乎得不到梯度，从未访问过该状态的批次对其对应行给出的估计严格为零；这正是上文所选路径之外的格子几乎不变的原因。其三，许多实际实现会从第一种形式中丢掉因子 $\gamma^t$，这相当于把 $d^{\pi_\theta}_\gamma$ 换成了无折扣的状态访问分布，改变了后期访问状态的相对权重，一般而言得到的更新不再是任何目标函数的梯度 :cite:`Nota.Thomas.2020`。:exref:`ex_policy-gradient-discount-that-implementations-drop` 将深入考察这一差异。
+该定理有三条推论。其一，时刻 $t$ 的计分函数只需要从 $t$ 起的奖励，因为证明已经把更早的奖励作为零均值噪声剔除，去掉它们的估计器具有相同的均值且通常方差更小。其二，梯度是策略所访问状态上的平均，按访问频率和访问早晚加权，因此策略极少到达的状态几乎得不到梯度，从未访问过该状态的批次对其对应行给出的估计严格为零；这正是上文所选路径之外的格子几乎不变的原因。其三，许多实际实现会从第一种形式中丢掉因子 $\gamma^t$，这相当于把 $d^{\pi_\theta}_\gamma$ 换成了无折扣的状态访问分布，改变了后期访问状态的相对权重，一般而言得到的更新不再是任何目标函数的梯度 :cite:`Nota.Thomas.2020`。练习 :exref:`ex_policy-gradient-discount-that-implementations-drop` 将深入考察这一差异。
 
 <!--en:7ccd180d-->
 ## 代价与局限
@@ -203,7 +203,7 @@ REINFORCE 用整条轨迹的回报来加权每一个动作的计分函数，包�
 估计器 :eqref:`eq_reinforce` 对从*当前*策略抽取的轨迹求平均。执行一次更新后参数已经改变，此前收集的轨迹不再服从 $P(\tau;\theta)$。具有这一要求的方法称为*同轨策略*（on-policy）方法，它们每次更新都要重新收集一批数据。相比之下，Q 学习是*异轨策略*（off-policy）的：它的更新可以从任意行为策略生成的转移中学习贪心策略（:numref:`sec_qlearning`）。我们来统计 REINFORCE 消耗的环境步数：
 
 <!--en:c49c7657-->
-批次均值首次达到 $0.7$（约上限的 $90\%$）需要 25 到 50 次更新，即 3,000 到 7,000 个环境步。完整的 256 次更新消耗约 27,000 步，因为即使策略早已不再提升，每次更新仍在不断采集新批次。在同一张地图上，步长 $\alpha = 0.9$ 的查表 Q 学习在几乎每次运行中都能找到直达终点的贪心表，而整个运行仅需约 3,500 步（:numref:`sec_qlearning`）。把同一批次复用多次更新看似是最直接的补救办法，但若不做修正则是站不住脚的（:exref:`ex_policy-gradient-breaking-policy-rule-purpose`）。
+批次均值首次达到 $0.7$（约上限的 $90\%$）需要 25 到 50 次更新，即 3,000 到 7,000 个环境步。完整的 256 次更新消耗约 27,000 步，因为即使策略早已不再提升，每次更新仍在不断采集新批次。在同一张地图上，步长 $\alpha = 0.9$ 的查表 Q 学习在几乎每次运行中都能找到直达终点的贪心表，而整个运行仅需约 3,500 步（:numref:`sec_qlearning`）。把同一批次复用多次更新看似是最直接的补救办法，但若不做修正则是站不住脚的（练习 :exref:`ex_policy-gradient-breaking-policy-rule-purpose`）。
 
 <!--en:f19bfe1b-->
 ### 无偏性与方差
@@ -221,7 +221,7 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
 探针策略恰好位于均匀策略与上限之间的半途。现在固定 $\theta$，多次抽取估计值。`tabular_score` 按 :eqref:`eq_softmax_score` 将批次中的加权计分向量 $w_t\,(e_{a_t} - \pi_\theta(\cdot \mid s_t))$ 分别累加到各自状态对应的行中。`reinforce_estimate` 借此像 `verifier_step` 一样计算 :eqref:`eq_reinforce` 的一次抽样：每步按所属回合的回报加权，总和除以 $n$。对每个批次大小 $n$，我们抽取 50 个估计值，并打印三个相对于 $\|\nabla_\theta J\|$ 的比值：单次抽样的均方根误差、50 次抽样均值的误差，以及无偏估计器在该均值上应留下的理论误差（第一个数除以 $\sqrt{50}$）：
 
 <!--en:df10ab1e-->
-在 $n = 4$ 时，单次抽样的误差超过所估计梯度长度的三倍，而且部分抽样甚至为零（因为批次中没有回合到达终点）。每当 $n$ 扩大 4 倍，误差减半，这正是最小情形中的 $1/\sqrt n$ 规律。在每个 $n$ 下，50 次抽样均值的误差都与无偏估计器的预期吻合，因此该检验未发现偏差；:exref:`ex_policy-gradient-testing-unbiasedness` 会将抽样数扩大得多，足以暴露任何微小偏差。
+在 $n = 4$ 时，单次抽样的误差超过所估计梯度长度的三倍，而且部分抽样甚至为零（因为批次中没有回合到达终点）。每当 $n$ 扩大 4 倍，误差减半，这正是最小情形中的 $1/\sqrt n$ 规律。在每个 $n$ 下，50 次抽样均值的误差都与无偏估计器的预期吻合，因此该检验未发现偏差；练习 :exref:`ex_policy-gradient-testing-unbiasedness` 会将抽样数扩大得多，足以暴露任何微小偏差。
 
 <!--en:f82d046d-->
 ### 平台期与收敛性
@@ -230,7 +230,7 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
 目标函数关于 $\theta$ 并非凹函数。即便在最小情形下，$J = p$ 也是 $\theta_1 - \theta_2$ 的逻辑斯蒂函数，两端均趋于平坦。对非凹函数做梯度上升通常可能停在糟糕的驻点。但对于查表 softmax 策略却不会：只要初始分布赋予每个状态正概率，就不存在次优驻点，步长足够小的精确梯度上升总能收敛到最优策略 :cite:`Agarwal.Kakade.Lee.ea.2021,Mei.Xiao.Szepesvari.ea.2020`。不过收敛仍可能十分缓慢：当某状态下更优动作的当前概率很小时，其偏好的梯度带有该概率作为因子，梯度上升便会在平台期上龟速爬行，且存在使精确 softmax 梯度上升需要关于状态数呈指数级步数的 MDP :cite:`Li.Wei.Chi.ea.2021`。
 
 <!--en:ad72a7f9-->
-固定步长的采样更新还带来第二种风险。少数碰巧走运的批次就可能让策略在某个状态上对一个较差动作变得近乎确定性，此后能够扭转该选择的梯度变得微乎其微，训练过程便会长期锁死在错误选择上 :cite:`Mei.Dai.Xiao.ea.2021`。在平静冰湖上，12 次运行最终都落在了上限下方几个百分点以内；但在湿滑冰面上，同样的做法在不同种子间会停在不同的水平上，有些远低于最优值，:exref:`ex_policy-gradient-softmax-plateaus` 将查明原因。
+固定步长的采样更新还带来第二种风险。少数碰巧走运的批次就可能让策略在某个状态上对一个较差动作变得近乎确定性，此后能够扭转该选择的梯度变得微乎其微，训练过程便会长期锁死在错误选择上 :cite:`Mei.Dai.Xiao.ea.2021`。在平静冰湖上，12 次运行最终都落在了上限下方几个百分点以内；但在湿滑冰面上，同样的做法在不同种子间会停在不同的水平上，有些远低于最优值，练习 :exref:`ex_policy-gradient-softmax-plateaus` 将查明原因。
 
 <!--en:d8e2142c-->
 至此，我们已经能够仅凭策略自身采样的回合与回报来改进策略，既不需要模型，也不需要专家或价值表；在验证器任务上，同样的更新已经具备语言模型后训练的形态：一条回复即一条轨迹，奖励在结尾给出。该估计器在平均意义下准确无误，但在探针策略处，每批 4 个回合的单次抽样误差就超过梯度长度的三倍，且每个失败回合毫无贡献。:numref:`sec_baselines` 将探讨：在不改变均值的前提下，究竟能消除多少噪声。
@@ -260,7 +260,7 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
 1. [code] **表格中的策略梯度定理**。● 对于查表 softmax 策略，记 $\rho_\gamma(s) = \sum_{t \geq 0} \gamma^t d^{\pi_\theta}_t(s)$ 为状态 $s$ 的折扣访问次数，于是 :eqref:`eq_pg_theorem` 中有 $d^{\pi_\theta}_\gamma = (1 - \gamma)\rho_\gamma$。
     1. 结合 :eqref:`eq_pg_theorem` 的占用分布形式与 :eqref:`eq_softmax_score`，证明
        $$\frac{\partial J}{\partial \theta_{s,a'}} = \rho_\gamma(s)\, \pi_\theta(a' \mid s) \big( Q^{\pi_\theta}(s,a') - V^{\pi_\theta}(s) \big).$$
-    1. 由 :numref:`sec_valueiter` 的 :exref:`ex_value-iter-linear-system`b 可知，$\rho_\gamma^\top$ 是 $(I - \gamma P_{\pi_\theta})^{-1}$ 中对应 $s_0$ 的那一行。利用 `mdp.P` 和 `mdp.r` 解线性方程组，算出 `probe` 参数处的 $\rho_\gamma$、$V^{\pi_\theta}$ 与 $Q^{\pi_\theta}$，拼装上述公式并与 `g_exact` 对比。
+    1. 由 :numref:`sec_valueiter` 的练习 :exref:`ex_value-iter-linear-system`b 可知，$\rho_\gamma^\top$ 是 $(I - \gamma P_{\pi_\theta})^{-1}$ 中对应 $s_0$ 的那一行。利用 `mdp.P` 和 `mdp.r` 解线性方程组，算出 `probe` 参数处的 $\rho_\gamma$、$V^{\pi_\theta}$ 与 $Q^{\pi_\theta}$，拼装上述公式并与 `g_exact` 对比。
     1. 在湿滑冰面上，指令 $a$ 以各 $1/3$ 的概率使智能体朝方向 $a$ 或任一垂直方向移动。证明在均匀策略下两张地图诱导出相同的马尔可夫链，因而具有相同的 $\rho_\gamma$ 与 $V$，且湿滑冰面的 $Q(s, a)$ 满足 $Q_\textrm{slip}(s,a) - V(s) = -\tfrac{1}{3}\big(Q_\textrm{calm}(s, \bar a) - V(s)\big)$，其中 $\bar a$ 是与 $a$ 相反的指令。由此推出 $\theta = 0$ 处湿滑冰面的精确梯度长度仅为平静冰面的三分之一，并在两张转移表上用 `policy_objective` 验证。
    :exlabel:`ex_policy-gradient-theorem-table`
 
@@ -291,7 +291,7 @@ $P_{\pi_\theta}$ 与 $r_{\pi_\theta}$ 的每个元素都是 $\theta$ 的平滑�
    $$F(\theta) = \mathbb{E}_{\tau \sim P(\cdot;\, \theta)} \Big[ \sum_{t \geq 0} \nabla_\theta \log \pi_\theta(a_t \mid s_t)\ Q^{\pi_\theta}(s_t, a_t) \Big].$$
 
    :citet:`Nota.Thomas.2020` 证明 $F$ 未必是任何函数的梯度，并构造了一个 MDP，使得沿 $F$ 的精确更新反而把策略推向最差策略。下面几小题先在 FrozenLake 上验证第一个结论，再构造一个沿 $F$ 走一步会降低 $J$ 的小型 MDP（即第二个结论的起点）。
-    1. 仿照 :exref:`ex_policy-gradient-theorem-table`a，证明
+    1. 仿照练习 :exref:`ex_policy-gradient-theorem-table`a，证明
 
        $$F_{s,a'}(\theta) = \rho_1(s)\, \pi_\theta(a' \mid s) \big( Q^{\pi_\theta}(s,a') - V^{\pi_\theta}(s) \big),$$
 

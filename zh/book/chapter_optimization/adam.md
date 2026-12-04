@@ -17,7 +17,7 @@
 ### AdaGrad 与 RMSProp
 
 <!--en:1ba631ca-->
-在特征稀疏或异构的模型中（例如高频词元每个小批量都出现、低频词元偶尔才出现的词元嵌入表），单一全局学习率无法兼顾所有坐标。**AdaGrad** :cite:`Duchi.Hazan.Singer.2011` 逐元素累积梯度平方和 $\mathbf{s}_t$，并将每个坐标的步长按 $\sqrt{\mathbf{s}_t + \epsilon}$ 的倒数缩放：
+在特征稀疏或异构的模型中（例如高频词元每个小批量都出现、低频词元偶尔才出现的词元嵌入表），单一全局学习率无法兼顾所有坐标。**AdaGrad** :cite:`Duchi.Hazan.Singer.2011` 按元素累积梯度平方和 $\mathbf{s}_t$，并将每个坐标的步长按 $\sqrt{\mathbf{s}_t + \epsilon}$ 的倒数缩放：
 
 <!--en:f0633bad-->
 其中 $\mathbf{s}_0 = \mathbf{0}$，$\epsilon > 0$ 防止除零。在轴对齐山谷上，按各自梯度幅值缩放每个坐标会自动抵消方向曲率差异，相当于 :numref:`subsec_gd-preconditioning` 中对角预条件子的纯梯度近似（:numref:`subsec_mdl-per-coordinate`）。
@@ -26,7 +26,7 @@
 由于 $\mathbf{s}_t$ 无界单调累积梯度平方，在持续随机梯度下 AdaGrad 的有效步长按 $O(t^{-1/2})$ 衰减，最终在非凸深度网络上停滞不前。**RMSProp** :cite:`Tieleman.Hinton.2012` 用跨 $\sim 1/(1-\beta_2)$ 步窗口的梯度平方指数移动平均（EMA）$\mathbf{v}_t$ 替代累积和：
 
 <!--en:7ba73e1a-->
-*（注：沿用优化领域惯例，此处 $\mathbf{v}_t$ 表示二阶矩梯度平方平均，而非 :numref:`sec_momentum` 中的速度向量。）*通过遗忘陈旧梯度，RMSProp 即使在适中学习率 $\eta = 0.4$ 下也能维持不消失的步长：
+（*注：沿用优化领域惯例，此处 $\mathbf{v}_t$ 表示二阶矩梯度平方平均，而非 :numref:`sec_momentum` 中的速度向量*。）通过遗忘陈旧梯度，RMSProp 即使在适中学习率 $\eta = 0.4$ 下也能维持不消失的步长：
 
 <!--en:7913f864-->
 注意 :eqref:`eq_rmsprop` 的两条性质：
@@ -92,7 +92,7 @@
 ### $\epsilon$ 的作用与二阶矩估计的局限
 
 <!--en:6dbe2a5b-->
-在 :eqref:`eq_adam-update` 中，$\epsilon$ 将最大有效坐标学习率封顶在 $\eta / \epsilon$；当 $\epsilon \gg \sqrt{\hat{v}_{t,i}}$ 时，Adam 退化为步长 $(1-\beta_1)\eta/\epsilon$ 的带动量 SGD。另一方面，若 $\beta_2$ 过小，短记忆的二阶矩估计可能给频繁出现的小梯度赋予比偶发大反向梯度更高的权重——:citet:`Reddi.Kale.Kumar.2019` 正是利用这一现象构造了合成周期凸反例（$+4, -1, -1$），令小 $\beta_2$ 的 Adam 无法收敛（:numref:`subsec_mdl-adam-counterexample`；:exref:`ex_adam-two-repairs-variance-estimate`）。实践中，保持 $\beta_2 \in [0.95, 0.999]$ 即可避免这一病态，无需借助单调滑动最大值（AMSGrad）。
+在 :eqref:`eq_adam-update` 中，$\epsilon$ 将最大有效坐标学习率封顶在 $\eta / \epsilon$；当 $\epsilon \gg \sqrt{\hat{v}_{t,i}}$ 时，Adam 退化为步长 $(1-\beta_1)\eta/\epsilon$ 的带动量 SGD。另一方面，若 $\beta_2$ 过小，短记忆的二阶矩估计可能给频繁出现的小梯度赋予比偶发大反向梯度更高的权重——:citet:`Reddi.Kale.Kumar.2019` 正是利用这一现象构造了合成周期凸反例（$+4, -1, -1$），令小 $\beta_2$ 的 Adam 无法收敛（:numref:`subsec_mdl-adam-counterexample`；练习 :exref:`ex_adam-two-repairs-variance-estimate`）。实践中，保持 $\beta_2 \in [0.95, 0.999]$ 即可避免这一病态，无需借助单调滑动最大值（AMSGrad）。
 
 <!--en:faf73fbb-->
 ## 解耦权重衰减（AdamW）
@@ -116,7 +116,7 @@
 其中 $\hat{\mathbf{m}}_t$ 与 $\hat{\mathbf{v}}_t$ 仅由数据损失梯度 $\mathbf{g}_t$ 计算。
 
 <!--en:1d103323-->
-为了在 `TinyLM` 上对比无衰减、耦合 `Adam + l2` 与解耦 `AdamW`，我们先定义 `matrix_rms` 测量二维非嵌入权重矩阵的逐元素 RMS，并定义 `train_tracked` 记录逐步骤损失及每 $250$ 步的矩阵 RMS：
+为了在 `TinyLM` 上对比无衰减、耦合 `Adam + l2` 与解耦 `AdamW`，我们先定义 `matrix_rms` 测量二维非嵌入权重矩阵的按元素 RMS，并定义 `train_tracked` 记录逐步骤损失及每 $250$ 步的矩阵 RMS：
 
 <!--en:7b802673-->
 从共享种子出发，在 $\eta = 3 \times 10^{-3}$ 与 $\lambda = 0.1$ 下将三种配置各运行 $1{,}000$ 步，耦合 $\ell_2$ 惩罚与解耦权重衰减之间的悬殊差异立现：
@@ -161,7 +161,7 @@ $\lambda = 0.1$ 的耦合 `Adam + l2` 将隐藏权重矩阵从初始 RMS $0.045$
 最后，为每个参数维护两个缓冲区 $(\mathbf{m}_t, \mathbf{v}_t)$ 使静态参数显存占用翻倍。在 32 位浮点数（每标量 $4$ 字节）下，每个可训练参数需要 **$16$ 字节**设备显存：参数 $\mathbf{x}$ 占 $4$ 字节、梯度 $\mathbf{g}$ 占 $4$ 字节、AdamW 状态 $(\mathbf{m}, \mathbf{v})$ 占 $8$ 字节（:numref:`sec_memory_precision`）。对于 $10^9$ 参数的模型，仅优化器状态在存储任何激活之前就消耗 $8\text{ GB}$。冻结参数（将其移出优化器）或量化/分解 $(\mathbf{m}, \mathbf{v})$ 可直接消除或压缩这笔每参数 $8$ 字节的开销。
 
 <!--en:d7363093-->
-尽管 AdamW 独立规范化每个权重元素，二维权重矩阵实际上是作用于激活向量的线性算子。:numref:`sec_muon` 将追问：如果将每个二维权重矩阵的更新作为一个整体算子而非逐元素地规范化，能否做得更好？
+尽管 AdamW 独立规范化每个权重元素，二维权重矩阵实际上是作用于激活向量的线性算子。:numref:`sec_muon` 将追问：如果将每个二维权重矩阵的更新作为一个整体算子而非按元素地规范化，能否做得更好？
 
 <!--en:30ac03ff-->
 ## 小结
@@ -236,7 +236,7 @@ $\lambda = 0.1$ 的耦合 `Adam + l2` 将隐藏权重矩阵从初始 RMS $0.045$
 [逐坐标缩放]{.kicker}
 
 <!--en:b6dc4e9f-->
-**AdaGrad**（Duchi 等，2011）从 $\mathbf{s}_0 = \mathbf{0}$ 起逐元素累积梯度平方和 $\mathbf{s}_t = \mathbf{s}_{t-1} + \mathbf{g}_t^2$，并按 $\sqrt{\mathbf{s}_t + \epsilon}$ 的倒数缩放每个坐标：
+**AdaGrad**（Duchi 等，2011）从 $\mathbf{s}_0 = \mathbf{0}$ 起按元素累积梯度平方和 $\mathbf{s}_t = \mathbf{s}_{t-1} + \mathbf{g}_t^2$，并按 $\sqrt{\mathbf{s}_t + \epsilon}$ 的倒数缩放每个坐标：
 
 <!--en:765af9e7-->
 - **低频对比高频特征**：更新稀疏的坐标（如低频词元嵌入）保持较小的分母 $\sqrt{s_{t,i}}$，每当特征出现时都能迈出充足步长。
@@ -475,7 +475,7 @@ $\lambda = 0.1$ 的耦合 `Adam + l2` 将隐藏权重矩阵从初始 RMS $0.045$
 2. 由于 $\eta\lambda = 1.5 \times 10^{-3}$ 不变，**时间尺度 $\tau = \frac{1}{\eta\lambda} \approx 667$ 步**与**相对角步长 $\sqrt{2\eta\lambda} \approx 0.055$** 均**保持不变**，而平衡范数 $\sqrt{\eta/(2\lambda)}$ **减半**（尺度不变的 LayerNorm 子层对此无感）。
 
 <!--en:a16c6e5f-->
-3. 按每参数 $16\text{ bytes/parameter}$ 计，静态显存为 $7 \times 10^9 \times 16\text{ B} =$ **$112\text{ GB}$**，其中 **$56\text{ GB}$（$50\%$）**是 AdamW 状态 $(\mathbf{m}, \mathbf{v})$。
+3. 按每参数 $16\text{ bytes/parameter}$ 计，静态显存为 $7 \times 10^9 \times 16\text{ B} =$ **$112\text{ GB}$**，其中 **$56\text{ GB}$**（$50\%$）是 AdamW 状态 $(\mathbf{m}, \mathbf{v})$。
 
 <!--en:08a2fded-->
 ::: {.slide title="小结：自适应坐标方法与 AdamW"}

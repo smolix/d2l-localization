@@ -83,7 +83,7 @@ RunPod 的价格区间覆盖社区宿主机到数据中心层级。Azure 的单�
 还有两项极易被忽视的成本：
 
 <!--en:870a1ee4-->
-* **抢占式与可中断算力（Spot / interruptible capacity）**通常打五折甚至更低，非常适合支持干净保存与恢复检查点的任务（:numref:`sec_training_systems`），但不适合交互式会话或不做检查点的运行。AWS 会提前两分钟发出通知，Google Cloud 默认最多给予 30 秒关机宽限期，而 Vast.ai 的可中断实例一旦被更高出价顶掉就会立即停止运行。务必在正式长跑之前就测试好恢复流程，而不是等到跑一半时才测试。
+* **抢占式与可中断算力**（Spot / interruptible capacity）通常打五折甚至更低，非常适合支持干净保存与恢复检查点的任务（:numref:`sec_training_systems`），但不适合交互式会话或不做检查点的运行。AWS 会提前两分钟发出通知，Google Cloud 默认最多给予 30 秒关机宽限期，而 Vast.ai 的可中断实例一旦被更高出价顶掉就会立即停止运行。务必在正式长跑之前就测试好恢复流程，而不是等到跑一半时才测试。
 
 <!--en:4031bbf8-->
 * **数据传出费（Egress fees）**。截至 2026 年 11 月，AWS 与 Azure 对每月超出前 100 GB 后传向互联网的数据每 GB 收费约 \$0.09。如果一个月里每天下载一次 140 GB 的检查点，光传出费就高达约 \$370——比在算力市场上包月全天候（720 小时，按 \$0.44 计，约 \$320）租一块 RTX 4090 还贵。应尽量将数据与算力放在同一地域，若工作流需要频繁搬运大型产物，则优先选择免传出费的服务商（例如 RunPod）。
@@ -165,10 +165,10 @@ RunPod 的价格区间覆盖社区宿主机到数据中心层级。Azure 的单�
 
    $$\mathbb{E}[T_{\textrm{wall}}] = \left(e^{T/M} - 1\right)(M + R).$$
 
-   :numref:`sec_hosted_notebooks` 的 :exref:`ex_hosted-notebooks-checkpoint-interval`b 推导了恢复期间也可能遭遇中断时的对应公式，其中因子 $M + R$ 变为 $M e^{R/M}$。
+   :numref:`sec_hosted_notebooks` 的练习 :exref:`ex_hosted-notebooks-checkpoint-interval`b 推导了恢复期间也可能遭遇中断时的对应公式，其中因子 $M + R$ 变为 $M e^{R/M}$。
     1. 取 $T = 8$ h、$R = 0.25$ h 与 $q = 0.5$，分别计算 $M = 24$、$8$ 与 $4$ h 时抢占式期望成本占按需成本的比例。
     1. 设 $R \ll M$ 且 $q = 0.5$。证明当且仅当 $T$ 小于 $M$ 的某个固定倍数时抢占式算力在期望上更便宜，并求出该倍数。
-    1. 现在让任务每计算 $\tau = \sqrt{2 \delta M}$ 小时写一次检查点（即 :exref:`ex_hosted-notebooks-checkpoint-interval`a 中 :citet:`Young.1974` 的间隔），每次写入耗时 $\delta$ 小时。中断只损失自上次检查点以来的工作。将 $\mathbb{E}[T_{\textrm{wall}}]$ 公式应用到长度为 $\tau + \delta$ 的单个区段，求出在 $\delta = 2$ min、$R = 0.25$ h 以及 $M = 24$、$8$、$4$、$2$ 与 $1$ h 时，使抢占式算力在期望上仍更便宜的最大 $q$ 值。
+    1. 现在让任务每计算 $\tau = \sqrt{2 \delta M}$ 小时写一次检查点（即练习 :exref:`ex_hosted-notebooks-checkpoint-interval`a 中 :citet:`Young.1974` 的间隔），每次写入耗时 $\delta$ 小时。中断只损失自上次检查点以来的工作。将 $\mathbb{E}[T_{\textrm{wall}}]$ 公式应用到长度为 $\tau + \delta$ 的单个区段，求出在 $\delta = 2$ min、$R = 0.25$ h 以及 $M = 24$、$8$、$4$、$2$ 与 $1$ h 时，使抢占式算力在期望上仍更便宜的最大 $q$ 值。
    :exlabel:`ex_cloud-instances-spot-restart`
 
 <!--en:6f2f5d3a-->

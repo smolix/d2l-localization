@@ -23,7 +23,7 @@
 ## 梯度裁剪与尖峰恢复
 
 <!--en:36d967f9-->
-正如 :numref:`sec_rnn-scratch` 为循环网络引入的那样，全局范数**梯度裁剪**把跨所有参数拼接而成的梯度视作单个向量 $\mathbf{g}$，每当其欧氏范数 $\|\mathbf{g}\|_2$ 超过阈值 $\theta$ 时将其重缩放：
+正如 :numref:`sec_rnn-scratch` 为循环网络引入的那样，全局范数**梯度裁剪**把跨所有参数连结而成的梯度视作单个向量 $\mathbf{g}$，每当其欧氏范数 $\|\mathbf{g}\|_2$ 超过阈值 $\theta$ 时将其重缩放：
 
 <!--en:2fab7803-->
 由于缩放因子 $\theta / \|\mathbf{g}\|_2$ 作用于全局，裁剪保留了各层之间的相对方向，同时将进入优化器的梯度欧氏范数封顶在 $\theta$。
@@ -50,13 +50,13 @@
 在 AdamW（:numref:`sec_adam`）下，单次异常梯度 $g \gg \sqrt{v_{t-1}}$ 本身就只会产生至多 $\eta(1-\beta_1)/\sqrt{1-\beta_2}$ 的有界步长（$\beta_2 = 0.999$ 时 $\approx 3.2\,\eta$，$\beta_2 = 0.95$ 时为 $0.45\,\eta$）。相比限制当前一步，**AdamW 下的裁剪保护的是二阶矩状态 $\mathbf{v}_t$**：一次未裁剪的 $100\times$ 梯度尖峰会向 $v_t$ 注入正常梯度平方的 $(1-\beta_2) \times 10^4$ 倍，抬高分母 $\sqrt{\hat{v}_t}$，令随后 $\sim 1/(1-\beta_2)$ 步的学习陷入瘫痪（$\beta_2 = 0.999$ 时为 $1{,}000$ 步；$\beta_2 = 0.95$ 时为 $20$ 步）。
 
 <!--en:a9c6171a-->
-若尽管启用了梯度裁剪（以及 PaLM 的 $z$-loss $10^{-4}\log^2(\sum_j e^{o_j})$ 等辅助对数几率正则项；见 :exref:`ex_practice-logit-drift`）仍出现突发损失尖峰，标准运维对策 :cite:`chowdhery2022palm,zhang2022opt` 是**回退到尖峰前 $\sim 100$ 步保存的检查点，并跳过触发点周围的 $200\text{--}500$ 个小批量**，这要求定期同步保存模型权重、优化器矩 $(\mathbf{m}_t, \mathbf{v}_t)$、调度器步数计数器与数据流游标。
+若尽管启用了梯度裁剪（以及 PaLM 的 $z$-loss $10^{-4}\log^2(\sum_j e^{o_j})$ 等辅助对数几率正则项；见练习 :exref:`ex_practice-logit-drift`）仍出现突发损失尖峰，标准运维对策 :cite:`chowdhery2022palm,zhang2022opt` 是**回退到尖峰前 $\sim 100$ 步保存的检查点，并跳过触发点周围的 $200\text{--}500$ 个小批量**，这要求定期同步保存模型权重、优化器矩 $(\mathbf{m}_t, \mathbf{v}_t)$、调度器步数计数器与数据流游标。
 
 <!--en:d7a7e8d2-->
 ## 权重平均（EMA）
 
 <!--en:6ff92b20-->
-在恒定或非零学习率下，随机迭代点在噪声球内围绕最优点持续波动（:numref:`sec_sgd`），其中曲率为 $\lambda_{\text{curv}}$ 的模态具有 $\sim 1/(\eta\lambda_{\text{curv}})$ 步的自相关时间。以衰减系数 $\alpha \in [0.99, 0.9999]$ 维护当前参数 $\mathbf{x}_t$ 的**指数移动平均（EMA）**$\bar{\mathbf{x}}_t$ :cite:`Polyak.Juditsky.1992`，
+在恒定或非零学习率下，随机迭代点在噪声球内围绕最优点持续波动（:numref:`sec_sgd`），其中曲率为 $\lambda_{\text{curv}}$ 的模态具有 $\sim 1/(\eta\lambda_{\text{curv}})$ 步的自相关时间。以衰减系数 $\alpha \in [0.99, 0.9999]$ 维护当前参数 $\mathbf{x}_t$ 的**指数移动平均**（EMA）$\bar{\mathbf{x}}_t$ :cite:`Polyak.Juditsky.1992`，
 
 <!--en:c4f42261-->
 跨越最近 $1/(1-\alpha)$ 步窗口求平均，从而在不改变实时训练轨迹的前提下于评估时抵消噪声球波动。
@@ -213,10 +213,10 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 [裁剪机制]{.kicker}
 
 <!--en:096e6590-->
-全局范数梯度裁剪将跨所有参数拼接的梯度视作单个向量 $\mathbf{g} \in \mathbb{R}^d$，每当其欧氏范数 $\|\mathbf{g}\|_2$ 超过阈值 $\theta > 0$ 时对其重缩放：
+全局范数梯度裁剪将跨所有参数连结的梯度视作单个向量 $\mathbf{g} \in \mathbb{R}^d$，每当其欧氏范数 $\|\mathbf{g}\|_2$ 超过阈值 $\theta > 0$ 时对其重缩放：
 
 <!--en:48e67730-->
-- **保留跨层相对幅值**：不同于逐元素裁剪（会将各层方向扭曲为符号向量），全局范数裁剪把每个参数的梯度乘以同一个标量 $\theta / \|\mathbf{g}\|_2 < 1$。
+- **保留跨层相对幅值**：不同于按元素裁剪（会将各层方向扭曲为符号向量），全局范数裁剪把每个参数的梯度乘以同一个标量 $\theta / \|\mathbf{g}\|_2 < 1$。
 
 <!--en:f618c7fc-->
 - **界定 SGD 步长**：在朴素 SGD 下，任何参数更新的欧氏长度都不会超过 $\eta\theta$。
@@ -231,10 +231,10 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 - 为何带动量 SGD（$\beta = 0.9$）在 `TinyLM` 上于 $\eta = 0.3$ 正常训练，在 $\eta = 1.0$ 下却在 $20$ 步内发散？
 
 <!--en:87fb9e83-->
-- **假设 A — 瞬态初期锐度**：$\eta = 1.0$ 仅在开局步骤过大；$\theta = 1.0$ 裁剪在**前几十步**触发，随后归于沉寂（**护栏**）。
+- **假设 A：瞬态初期锐度**：$\eta = 1.0$ 仅在开局步骤过大；$\theta = 1.0$ 裁剪在**前几十步**触发，随后归于沉寂（**护栏**）。
 
 <!--en:62dc0546-->
-- **假设 B — 全局学习率过高**：$\eta$ 处处超过 $2/L$；裁剪在**几乎每一步**都触发（$>50\text{--}100\%$，**常驻刹车**）。
+- **假设 B：全局学习率过高**：$\eta$ 处处超过 $2/L$；裁剪在**几乎每一步**都触发（$>50\text{--}100\%$，**常驻刹车**）。
 
 <!--en:ec703f37-->
 ::: {.slide title="裁剪仅在 <2% 步触发，挽救 η = 1.0"}
@@ -306,7 +306,7 @@ PyTorch 的 `torch.optim.swa_utils.AveragedModel` 内置维护 EMA，因此此�
 - 在任意非零学习率 $\eta$ 下，实时权重 $\mathbf{x}_t$ 只是稳态噪声球中的单次随机抽样（§{sec_sgd}）。
 
 <!--en:044b8a13-->
-- 以衰减系数 $\alpha \in [0.99, 0.9999]$ 维护实时参数的**指数移动平均（EMA）**$\bar{\mathbf{x}}_t$（Polyak 与 Juditsky，1992）：
+- 以衰减系数 $\alpha \in [0.99, 0.9999]$ 维护实时参数的**指数移动平均**（EMA）$\bar{\mathbf{x}}_t$（Polyak 与 Juditsky，1992）：
   $$\bar{\mathbf{x}}_t = \alpha\,\bar{\mathbf{x}}_{t-1} + (1 - \alpha)\,\mathbf{x}_t$$
   跨越最近 **$\tau_{\text{EMA}} = \frac{1}{1 - \alpha}$ 步**窗口求平均，丝毫不干扰实时训练轨迹。
 

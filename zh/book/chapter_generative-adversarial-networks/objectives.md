@@ -26,7 +26,7 @@
 | | 无约束评判器 | 受约束或带惩罚评判器 |
 
 <!--en:e56c1697-->
-| **单样本评判器** | 分类损失（logistic、最小二乘、合页）$\to$ 关于 $p/q$ 的 $f$-散度 | RKHS 球（MMD）或 Lipschitz 球（$W_1$）上的线性收益；带谱归一化的合页损失 |
+| **单样本评判器** | 分类损失（logistic、最小二乘、合页）$\to$ 关于 $p/q$ 的 $f$-散度 | RKHS 球（MMD）或 Lipschitz 球（$W_1$）上的线性收益；带谱规范化的合页损失 |
 
 <!--en:5c5dbbe8-->
 | **成对评判器** | 相对配对损失（RpGAN，:numref:`sec_gan_relativistic`） | 带零中心梯度惩罚 $R_1 + R_2$ 的配对损失（R3GAN，:numref:`sec_gan_convergence`、:numref:`sec_dcgan`） |
@@ -191,10 +191,10 @@ $f$-散度将无约束评判器与非线性收益配对，而*积分概率度量
 2. *梯度惩罚*（WGAN-GP）:cite:`Gulrajani.Ahmed.Arjovsky.ea.2017`：在真实样本与生成样本之间的随机插值点 $\tilde x = u x + (1-u)x'$ 处加入 $\gamma\,\mathbb{E}[(\|\nabla_x T(\tilde x)\| - 1)^2]$。
 
 <!--en:7f48a98e-->
-3. *谱归一化* :cite:`Miyato.Kataoka.Koyama.ea.2018`：用每个权重矩阵的最大奇异值 $\sigma_{\max}(W)$ 对其归一化，将每个线性层的 Lipschitz 常数限制在 $1$ 以内。
+3. *谱规范化* :cite:`Miyato.Kataoka.Koyama.ea.2018`：用每个权重矩阵的最大奇异值 $\sigma_{\max}(W)$ 对其归一化，将每个线性层的 Lipschitz 常数限制在 $1$ 以内。
 
 <!--en:0191e76e-->
-注意合页损失架起了两类度量之间的桥梁：当 $|D(x)| \leq 1$ 时其收益是线性的，因此无约束合页评判器对应受限于 $|D(x)| \leq 1$ 的函数类上的 IPM（度量为 $2\,\mathrm{TV}(p, q) - 2$）。将合页损失与谱归一化结合（使 $D$ 同时有界且 $\kappa$-Lipschitz，如 SAGAN 与 BigGAN 所示），所得到的评判器在距离不超过 $2/\kappa$ 时像 $\kappa\,W_1$ 一样线性增长，超出后才饱和。
+注意合页损失架起了两类度量之间的桥梁：当 $|D(x)| \leq 1$ 时其收益是线性的，因此无约束合页评判器对应受限于 $|D(x)| \leq 1$ 的函数类上的 IPM（度量为 $2\,\mathrm{TV}(p, q) - 2$）。将合页损失与谱规范化结合（使 $D$ 同时有界且 $\kappa$-Lipschitz，如 SAGAN 与 BigGAN 所示），所得到的评判器在距离不超过 $2/\kappa$ 时像 $\kappa\,W_1$ 一样线性增长，超出后才饱和。
 
 <!--en:2ffc5766-->
 ### 高维空间中的样本复杂度
@@ -440,7 +440,7 @@ $f$-散度将无约束评判器与非线性收益配对，而*积分概率度量
 [约束评判器函数类]{.kicker}
 
 <!--en:8ca876e0-->
-$f$-散度将无约束评判器与非线性收益配对，而**积分概率度量（IPM）**则在受约束的对称函数类 $\mathcal{F}$ 上使用线性收益 $\ell_p(t) = t$ 与 $\ell_q(t) = -t$：
+$f$-散度将无约束评判器与非线性收益配对，而**积分概率度量**（IPM）则在受约束的对称函数类 $\mathcal{F}$ 上使用线性收益 $\ell_p(t) = t$ 与 $\ell_q(t) = -t$：
 
 <!--en:4b68dbdf-->
 - **IPM 定义**：
@@ -460,7 +460,7 @@ $f$-散度将无约束评判器与非线性收益配对，而**积分概率度�
 - **Kantorovich–Rubinstein 对偶**：将 IPM 见证函数类 $\mathcal{F}$ 限制为 **1-Lipschitz 函数**（$|T(x) - T(y)| \le \|x - y\|$），即可恢复推土机距离 $W_1(p, q)$。
 
 <!--en:ba61fc73-->
-- **三种神经网络强制机制**：权重裁剪（限制容量）、WGAN-GP 射线梯度惩罚（双侧单位斜率目标在 $q = p$ 处制造势垒），以及谱归一化（$W \leftarrow W/\sigma_{\max}(W)$）。
+- **三种神经网络强制机制**：权重裁剪（限制容量）、WGAN-GP 射线梯度惩罚（双侧单位斜率目标在 $q = p$ 处制造势垒），以及谱规范化（$W \leftarrow W/\sigma_{\max}(W)$）。
 
 <!--en:d27f6b58-->
 ::: {.slide title="高维样本复杂度：MMD 对比 W₁"}

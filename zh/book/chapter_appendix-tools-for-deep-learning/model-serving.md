@@ -98,7 +98,7 @@ NVIDIA 的工具则以可移植性换取针对自家硬件的极致优化。**Te
 ![两个批槽位服务输出长度分别为 5、2、7 与 3 词元的请求，对应下方简化调度器。静态批处理把每批填充到最长成员；连续批处理在槽位空出的下一步立即补位，只需 9 步而非 12 步即可完成。](../img/tools-continuous-batching.svg)
 
 <!--en:08e1a195-->
-下面几行代码的简化调度器抓住了这一核心思想；:exref:`ex_model-serving-arrivals` 会进一步加入到达时间与显存预算：
+下面几行代码的简化调度器抓住了这一核心思想；练习 :exref:`ex_model-serving-arrivals` 会进一步加入到达时间与显存预算：
 
 <!--en:142f2586-->
 **分页 KV 缓存（Paged KV cache）**。每条活跃序列的键值缓存随长度增长。vLLM 的 PagedAttention :cite:`Kwon.Li.Zhuang.ea.2023` 像操作系统虚拟内存一样按固定大小块动态分配缓存，几乎消除了过去限制批量大小的显存碎片。容量规划随之清晰起来：GPU 显存必须同时装下权重*以及*所有并发序列的缓存。因此，单个请求装得下的模型，在高并发下依然可能爆显存。
@@ -147,7 +147,7 @@ NVIDIA 的工具则以可移植性换取针对自家硬件的极致优化。**Te
 
 <!--en:20d06a0f-->
 1. [code] **一致性测试**。:numref:`subsec_model-serving-contract` 建议在切换引擎前运行一套小型一致性测试。
-    1. 使用 :numref:`subsec_model-serving-contract` 中的 `openai` 客户端编写函数 `conformance(base_url, model)`，执行四项检查并报告通过情况（每项检查均要求返回非空 `content`）：第一，两条温度 0 的完全相同请求返回相同文本；第二，`max_tokens=8` 的请求以 `finish_reason` 等于 `"length"` 结束，且 `usage` 中补全词元数不超过 8；第三，要求模型从 1 数到 20 且 `stop=["7"]` 的请求返回不含数字 7 的文本；第四，温度 0 且 `stream_options={"include_usage": True}` 的流式请求，其拼接后的内容与最终 `usage` 与同一非流式请求一致。在 CPU 可跑的小模型（如 `qwen3:0.6b`）上针对 Ollama 以及另一款你自选的 OpenAI 兼容服务器运行该测试：哪些检查失败了，为什么？
+    1. 使用 :numref:`subsec_model-serving-contract` 中的 `openai` 客户端编写函数 `conformance(base_url, model)`，执行四项检查并报告通过情况（每项检查均要求返回非空 `content`）：第一，两条温度 0 的完全相同请求返回相同文本；第二，`max_tokens=8` 的请求以 `finish_reason` 等于 `"length"` 结束，且 `usage` 中补全词元数不超过 8；第三，要求模型从 1 数到 20 且 `stop=["7"]` 的请求返回不含数字 7 的文本；第四，温度 0 且 `stream_options={"include_usage": True}` 的流式请求，其连结后的内容与最终 `usage` 与同一非流式请求一致。在 CPU 可跑的小模型（如 `qwen3:0.6b`）上针对 Ollama 以及另一款你自选的 OpenAI 兼容服务器运行该测试：哪些检查失败了，为什么？
     1. 在一台 vLLM 服务器上，第一项检查在服务器空闲时总能通过，但在其他客户端同时发请求时偶尔失败，尽管温度 0 下没有采样随机性。请解释原因。
     1. 两台服务器加载了同一模型和同一分词器并收到完全相同的消息，却报告了相差几个词元的 `usage.prompt_tokens`。列举两个可能原因，并说明除计费外这种差异为何对客户端同样重要。
 
@@ -174,10 +174,10 @@ NVIDIA 的工具则以可移植性换取针对自家硬件的极致优化。**Te
    中抽取词元。
     1. 证明最终输出词元严格服从分布 $p$，且接受概率为 $\beta = \sum_x \min(p(x), q(x))$。
     1. 每轮中，草稿模型依次提议 $\gamma$ 个词元，目标模型一次前向给全部提议打分，输出直至首次拒绝前的已接受词元，再追加一个自身生成的词元（遇拒绝抽自 $p'$，全部 $\gamma$ 个词元均被接受时抽自 $p$）。记 $\alpha$ 为序列各位置上第 (a) 问接受概率 $\beta$ 的均值，并假设每个草稿词元以概率 $\alpha$ 独立被接受。证明每轮期望输出 $(1 - \alpha^{\gamma + 1}) / (1 - \alpha)$ 个词元。设草稿步耗时为目标步的 $c$ 倍，打分前向耗时为 1 个目标步。推导相对普通解码的期望加速比，并求出 $c = 0.05$ 且 $\alpha \in \{0.6, 0.8, 0.9\}$ 时的最优 $\gamma$。
-    1. 只有当打分前向受显存流量限制时，它才只耗时 1 个目标步。设服务器同时解码 $b$ 条序列，每条序列每轮打分 $\gamma + 1$ 个位置。忽略缓存，权重以 bf16 存储，按每参数每词元 2 次浮点运算计。在 :exref:`ex_model-serving-batch-limits` 的 H100 上取 $\gamma = 4$，$b$ 超过多少时打分前向会转为计算受限？这对繁忙服务器与单用户场景下的投机解码意味着什么？
+    1. 只有当打分前向受显存流量限制时，它才只耗时 1 个目标步。设服务器同时解码 $b$ 条序列，每条序列每轮打分 $\gamma + 1$ 个位置。忽略缓存，权重以 bf16 存储，按每参数每词元 2 次浮点运算计。在练习 :exref:`ex_model-serving-batch-limits` 的 H100 上取 $\gamma = 4$，$b$ 超过多少时打分前向会转为计算受限？这对繁忙服务器与单用户场景下的投机解码意味着什么？
 
 <!--en:5335d342-->
-1. [extended] **高负载下的有效吞吐量**。●● 将 :exref:`ex_model-serving-arrivals` 的模拟器改写为以秒（而非解码步）计时的模拟器，面向 :exref:`ex_model-serving-batch-limits` 中 H100 上拥有 72 GB 权重与分页缓存显存的 Qwen3-8B。每步处理 $p$ 个提示词元并为 $b$ 条解码序列各生成 1 个词元，这些序列共持有 $K$ 个缓存词元。记参数量为 $N$、稠密 bf16 算力为 $F$，沿用 :exref:`ex_model-serving-batch-limits` 的记号，单步耗时为
+1. [extended] **高负载下的有效吞吐量**。●● 将练习 :exref:`ex_model-serving-arrivals` 的模拟器改写为以秒（而非解码步）计时的模拟器，面向练习 :exref:`ex_model-serving-batch-limits` 中 H100 上拥有 72 GB 权重与分页缓存显存的 Qwen3-8B。每步处理 $p$ 个提示词元并为 $b$ 条解码序列各生成 1 个词元，这些序列共持有 $K$ 个缓存词元。记参数量为 $N$、稠密 bf16 算力为 $F$，沿用练习 :exref:`ex_model-serving-batch-limits` 的记号，单步耗时为
 
    $$t_\textrm{step} = \max\left(\frac{2N(p + b)}{F}, \frac{B_w + K B_\textrm{kv}}{\beta}\right),$$
 

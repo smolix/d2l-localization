@@ -41,7 +41,7 @@
 在网格世界中，回报是奖励的线性函数。设 $\mathbf{c}(\tau)$ 为轨迹的折扣访问计数向量，每个状态–动作对占一维：每当轨迹在第 $t$ 步于状态 $s$ 执行动作 $a$，分量 $(s, a)$ 便加上 $\gamma^t$。于是 $r(\tau) = \mathbf{c}(\tau)^\top r$（将奖励展平为 $64$ 维），拟合 :eqref:`eq_bradley_terry` 就是以 $\mathbf{c}(\tau) - \mathbf{c}(\tau')$ 为特征、奖励为权重的逻辑回归。`sample_traj` 返回 $\pi_{\textrm{ref}}$ 单条轨迹（到达目标或满 $40$ 步结束）的 $\mathbf{c}(\tau)$，`X` 将 $1000$ 条轨迹堆叠在一起。我们在 $r^*$ 下按 :eqref:`eq_bradley_terry` 的概率抛硬币标注 $6000$ 个随机轨迹对，并对对数似然做梯度上升拟合 $\hat r$，同时加入较小的权重衰减 $0.02$，使数据稀少的状态–动作对上拟合依然良定。`episodes` 统计每个状态–动作对在多少回合中出现，`core` 标记至少出现 $50$ 次的状态–动作对，`into` 列出从上方和两侧进入危险带的四个动作：
 
 <!--en:4c863eed-->
-拟合结果在 `core` 的 46 个状态–动作对上的均方根误差为 $0.19$。有九个状态–动作对从未出现过：目标格处的四个动作（所有回合在那里都已结束）以及 :numref:`fig_rl_reward_gridworld` 中画叉的五个动作，它们的拟合奖励停留在初始值零。从上方和两侧进入危险带的动作在千条回合中各自只出现两到四次，而从下方进入的两个动作从未出现。这点样本远不足以把拟合奖励从起点零（也是权重衰减拉向的位置）拉远，但它们的真实代价各为 $1.5$。相比之下，神经奖励模型会依据自身归纳偏置向外推，结果好坏难料（:exref:`ex_regularized-neural-reward-models`）。
+拟合结果在 `core` 的 46 个状态–动作对上的均方根误差为 $0.19$。有九个状态–动作对从未出现过：目标格处的四个动作（所有回合在那里都已结束）以及 :numref:`fig_rl_reward_gridworld` 中画叉的五个动作，它们的拟合奖励停留在初始值零。从上方和两侧进入危险带的动作在千条回合中各自只出现两到四次，而从下方进入的两个动作从未出现。这点样本远不足以把拟合奖励从起点零（也是权重衰减拉向的位置）拉远，但它们的真实代价各为 $1.5$。相比之下，神经奖励模型会依据自身归纳偏置向外推，结果好坏难料（练习 :exref:`ex_regularized-neural-reward-models`）。
 
 <!--en:ba8a869f-->
 ### 对奖励塑形的不变性
@@ -56,7 +56,7 @@
 减去塑形项后，均方根误差仅剩 $0.03$：在相差塑形的意义下，有数据覆盖的区域拟合得相当准确。势能从起点处的约 $0.8$ 升至目标旁的约 $0.9$，而在 `core` 未触及的危险格处则无法确定。这样的势能从进入目标的那一步减去约 $0.9$，并从其余每步减去约 $(1 - \gamma) \times 0.8 = 0.04$，这正与打印出的拟合奖励吻合：最后一步收益为 $0.09$ 而非 $1$，普通移动代价为 $0.08$ 而非 $0.04$。两个奖励对所有从状态 $0$ 出发的轨迹对给出完全一致的排序，只是拟合奖励的权重更小。然而在它看来，被估计在零附近的危险移动反而比普通移动更便宜。
 
 <!--en:c2b6e132-->
-语言模型面临完全相同的不变性。那里的比较针对同一提示 $x$ 的两个回答 $y$ 与 $y'$，对任意仅依赖提示的函数 $f$，奖励 $r(x, y) + f(x)$ 对每一次比较的预测都与 $r(x, y)$ 完全相同，因此学到的奖励只能在每个提示内部相对辨识（:exref:`ex_regularized-identifiability`）。策略梯度方法不受此影响：从奖励中减去仅依赖提示的函数就是一个基线，不改变期望梯度（:numref:`sec_baselines`）。GRPO 的组均值正是这样的基线，只是它包含回答自身的奖励，如那一节所示，这会将 $K$ 个回答一组时的期望更新缩放 $(K-1)/K$ 倍。
+语言模型面临完全相同的不变性。那里的比较针对同一提示 $x$ 的两个回答 $y$ 与 $y'$，对任意仅依赖提示的函数 $f$，奖励 $r(x, y) + f(x)$ 对每一次比较的预测都与 $r(x, y)$ 完全相同，因此学到的奖励只能在每个提示内部相对辨识（练习 :exref:`ex_regularized-identifiability`）。策略梯度方法不受此影响：从奖励中减去仅依赖提示的函数就是一个基线，不改变期望梯度（:numref:`sec_baselines`）。GRPO 的组均值正是这样的基线，只是它包含回答自身的奖励，如那一节所示，这会将 $K$ 个回答一组时的期望更新缩放 $(K-1)/K$ 倍。
 
 <!--en:ab13107e-->
 ## 优化拟合奖励
@@ -140,7 +140,7 @@
 每个 $\beta$ 给出一个最优解，对应一对期望奖励与相对参考的散度。扫描 $\beta$ 便勾勒出在每个散度水平下所能达到的最高奖励，即*奖励–散度前沿*：
 
 <!--en:0b136b8a-->
-前沿起于参考策略的平均奖励 $1.15$，止于最优动作上的点质量，其散度为 $\log(1/0.15) = 1.90$ nat。曲线单调递增且为凹函数，在对应 $\beta$ 的最优解处斜率恰为 $\beta$（:exref:`ex_regularized-frontier-is-concave`），因此每多花 1 nat 散度换得的奖励递减。:numref:`fig_rl_kl_tilting` 的两行正是该曲线上的两点。Best-of-$N$ 采样从参考策略抽取 $N$ 个回答并保留奖励最高者，无需任何训练便沿同一坐标轴移动：它与参考的散度至多为 $\log N - (N-1)/N$，在 $N = 16$ 时约为 $1.8$ nat :cite:`Gao.Schulman.Hilton.2023`。在网格世界上我们将绘出同类的曲线，只不过改用真实奖励而非优化所见的拟合奖励来打分。
+前沿起于参考策略的平均奖励 $1.15$，止于最优动作上的点质量，其散度为 $\log(1/0.15) = 1.90$ nat。曲线单调递增且为凹函数，在对应 $\beta$ 的最优解处斜率恰为 $\beta$（练习 :exref:`ex_regularized-frontier-is-concave`），因此每多花 1 nat 散度换得的奖励递减。:numref:`fig_rl_kl_tilting` 的两行正是该曲线上的两点。Best-of-$N$ 采样从参考策略抽取 $N$ 个回答并保留奖励最高者，无需任何训练便沿同一坐标轴移动：它与参考的散度至多为 $\log N - (N-1)/N$，在 $N = 16$ 时约为 $1.8$ nat :cite:`Gao.Schulman.Hilton.2023`。在网格世界上我们将绘出同类的曲线，只不过改用真实奖励而非优化所见的拟合奖励来打分。
 
 <!--en:86785d58-->
 ### 信赖域与固定参考惩罚
@@ -155,13 +155,13 @@
 闭式解揭示了单靠信赖域会走向何方。假设每次更新都以权重 $\tilde{\beta}$ 精确求解相对上一迭代的信赖域问题 $\pi_{k+1} = \operatorname{argmax}_\pi \mathbb{E}_\pi[r] - \tilde{\beta} D_{\textrm{KL}}(\pi \Vert \pi_k)$，从 $\pi_0 = \pi_{\textrm{ref}}$ 出发。由命题知每步都将策略乘以 $e^{r/\tilde{\beta}}$，因此 $k$ 步之后得到
 
 <!--en:fa291fc4-->
-即系数为 $\tilde{\beta}/k$ 的闭式解。随着 $k$ 增大，该系数趋近于零，迭代解收敛到最优动作上的点质量。信赖域只塑造路径而不改变终点；唯有固定参考才能改变收敛目标（:exref:`ex_regularized-moving-reference`）。
+即系数为 $\tilde{\beta}/k$ 的闭式解。随着 $k$ 增大，该系数趋近于零，迭代解收敛到最优动作上的点质量。信赖域只塑造路径而不改变终点；唯有固定参考才能改变收敛目标（练习 :exref:`ex_regularized-moving-reference`）。
 
 <!--en:c8649d96-->
 ### 散度的方向
 
 <!--en:5fd7646b-->
-惩罚项 $D_{\textrm{KL}}(\pi \Vert \pi_{\textrm{ref}})$ 在 :numref:`sec_mdl-fwd-vs-rev-kl` 的分类中属于*反向*散度，它是 $\pi$ 下的期望，可直接由策略自身样本估计。闭式解揭示了它如何对待奖励比最优动作低 $\Delta(a) > 0$ 的动作 $a$：相对于最优动作，它在 $\pi^\star$ 下的概率等于参考概率乘以 $e^{-\Delta(a)/\beta}$。而前向惩罚 $D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi)$ 对任何丢弃参考策略所选动作的策略都为无穷大，其最优解为每个动作保留不低于参考概率乘以 $\beta / \Delta(a)$ 量级的概率下限（:exref:`ex_regularized-forward-kl-penalty`）。对任意 $\beta > 0$，两种方向都会让参考策略采取的每个动作保持正概率；差异在于 $\beta$ 缩小时劣质动作消退的速度：反向惩罚下随 $1/\beta$ 呈指数衰减，前向惩罚下仅随 $\beta$ 呈线性衰减。
+惩罚项 $D_{\textrm{KL}}(\pi \Vert \pi_{\textrm{ref}})$ 在 :numref:`sec_mdl-fwd-vs-rev-kl` 的分类中属于*反向*散度，它是 $\pi$ 下的期望，可直接由策略自身样本估计。闭式解揭示了它如何对待奖励比最优动作低 $\Delta(a) > 0$ 的动作 $a$：相对于最优动作，它在 $\pi^\star$ 下的概率等于参考概率乘以 $e^{-\Delta(a)/\beta}$。而前向惩罚 $D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi)$ 对任何丢弃参考策略所选动作的策略都为无穷大，其最优解为每个动作保留不低于参考概率乘以 $\beta / \Delta(a)$ 量级的概率下限（练习 :exref:`ex_regularized-forward-kl-penalty`）。对任意 $\beta > 0$，两种方向都会让参考策略采取的每个动作保持正概率；差异在于 $\beta$ 缩小时劣质动作消退的速度：反向惩罚下随 $1/\beta$ 呈指数衰减，前向惩罚下仅随 $\beta$ 呈线性衰减。
 
 <!--en:c2e395fc-->
 ## 柔性回溯
@@ -194,13 +194,13 @@
 最优策略为 $\pi_\beta(a \mid s) \propto \pi_{\textrm{ref}}(a \mid s)\, e^{Q_\beta(s, a)/\beta}$。这就是 :numref:`sec_valueiter` 中的贝尔曼最优性方程，只是把对动作取最大换成了参考分布加权的 log-sum-exp——一种*柔性最大值*，当 $\beta \to 0$ 时趋近于参考支撑集上的硬最大值。如 :numref:`sec_qlearning` 所展示，动作价值存在噪声时硬最大值会向上偏倚；log-sum-exp 作为凸函数同样向上偏倚，只是程度较缓。当参考分布均匀时，这正是最大熵强化学习中的柔性价值迭代。
 
 <!--en:b5fdcdf6-->
-价值迭代从 $V = 0$ 出发通过反复扫描 $V \leftarrow \max_a \textrm{backup}(V)$ 求解硬方程。把硬最大值换成柔性最大值做同样扫描即可求解 :eqref:`eq_soft_backup`。硬扫描收缩性的证明（:numref:`subsec_vi_contraction`）只用到了最大值的两条性质：单调性，以及所有分量同加常数时最大值也加上该常数。柔性最大值同时具备这两条性质，因此对任意 $\beta > 0$ 与任意参考分布，柔性扫描同样是 $\gamma$-压缩映射（:exref:`ex_regularized-soft-backup-transplanted`）。`soft_max` 先减去每行最大值以保证数值稳定，再计算动作价值数组每行的柔性最大值，并一并返回倾斜策略；`soft_v` 交替执行 `backup` 与 `soft_max`：
+价值迭代从 $V = 0$ 出发通过反复扫描 $V \leftarrow \max_a \textrm{backup}(V)$ 求解硬方程。把硬最大值换成柔性最大值做同样扫描即可求解 :eqref:`eq_soft_backup`。硬扫描收缩性的证明（:numref:`subsec_vi_contraction`）只用到了最大值的两条性质：单调性，以及所有分量同加常数时最大值也加上该常数。柔性最大值同时具备这两条性质，因此对任意 $\beta > 0$ 与任意参考分布，柔性扫描同样是 $\gamma$-压缩映射（练习 :exref:`ex_regularized-soft-backup-transplanted`）。`soft_max` 先减去每行最大值以保证数值稳定，再计算动作价值数组每行的柔性最大值，并一并返回倾斜策略；`soft_v` 交替执行 `backup` 与 `soft_max`：
 
 <!--en:fb3276ac-->
 ### 真实回报与 KL 预算
 
 <!--en:3a317166-->
-现在我们在网格世界上追踪前沿，只有一处改动：优化器看到的是拟合奖励 $\hat r$，而我们用真实奖励来评分。对从 $10$ 降到 $10^{-2.5}$ 的 $36$ 个 $\beta$ 值，`soft_v` 算出 $\hat r$ 下的精确带惩罚最优解 $\pi_\beta$，我们记录其真实回报、拟合回报以及与参考的散度。散度采用 MDP 目标中的惩罚项 $\mathbb{E}_{\pi_\beta}\big[\sum_t \gamma^t D_{\textrm{KL}}\big(\pi_\beta(\cdot \mid s_t) \Vert \pi_{\textrm{ref}}(\cdot \mid s_t)\big)\big]$（从状态 $0$ 出发）。当每个回合每步后还以概率 $1 - \gamma$ 结束时，它恰是 $\pi_\beta$ 与 $\pi_{\textrm{ref}}$ 生成的轨迹分布之间的 KL 散度（:exref:`ex_regularized-trajectory-divergence`）。代码用 `visits`（从状态 $0$ 出发各状态的期望折扣访问次数，通过对 $\pi_\beta$ 的转移矩阵解一次线性方程组求得）对逐状态散度 `kl` 加权，并记录扫描中 :eqref:`eq_soft_backup` 的最大残差：
+现在我们在网格世界上追踪前沿，只有一处改动：优化器看到的是拟合奖励 $\hat r$，而我们用真实奖励来评分。对从 $10$ 降到 $10^{-2.5}$ 的 $36$ 个 $\beta$ 值，`soft_v` 算出 $\hat r$ 下的精确带惩罚最优解 $\pi_\beta$，我们记录其真实回报、拟合回报以及与参考的散度。散度采用 MDP 目标中的惩罚项 $\mathbb{E}_{\pi_\beta}\big[\sum_t \gamma^t D_{\textrm{KL}}\big(\pi_\beta(\cdot \mid s_t) \Vert \pi_{\textrm{ref}}(\cdot \mid s_t)\big)\big]$（从状态 $0$ 出发）。当每个回合每步后还以概率 $1 - \gamma$ 结束时，它恰是 $\pi_\beta$ 与 $\pi_{\textrm{ref}}$ 生成的轨迹分布之间的 KL 散度（练习 :exref:`ex_regularized-trajectory-divergence`）。代码用 `visits`（从状态 $0$ 出发各状态的期望折扣访问次数，通过对 $\pi_\beta$ 的转移矩阵解一次线性方程组求得）对逐状态散度 `kl` 加权，并记录扫描中 :eqref:`eq_soft_backup` 的最大残差：
 
 <!--en:b89dce5e-->
 图中每个点都是带惩罚目标的精确最优解，最大贝尔曼残差低于 $10^{-10}$。拟合回报全程上升，而且对精确最优解来说必然如此：若 $\beta_1 < \beta_2$，对应最优解的拟合回报与散度分别为 $J_1, J_2$ 和 $D_1, D_2$，由最优性有 $J_1 - \beta_1 D_1 \geq J_2 - \beta_1 D_2$ 与 $J_2 - \beta_2 D_2 \geq J_1 - \beta_2 D_1$；两式相加得 $(\beta_2 - \beta_1)(D_1 - D_2) \geq 0$，即 $D_1 \geq D_2$，代回第一式立得 $J_1 \geq J_2$。
@@ -233,7 +233,7 @@
        $$D_{\textrm{KL}}\big(p_\pi \Vert p_{\pi_{\textrm{ref}}}\big) = \mathbb{E}_\pi\Big[\sum_{t=0}^{T-1} D_{\textrm{KL}}\big(\pi(\cdot \mid s_t) \Vert \pi_{\textrm{ref}}(\cdot \mid s_t)\big)\Big].$$
        $p_\pi(\tau)$ 中的哪些因子消去了，为什么因此只需 $\pi$ 的轨迹而无需转移模型就能估计该散度？
     1. 改为让轨迹在每一步之后以独立于动作的概率 $1 - \gamma$ 结束。证明两条轨迹分布之间的散度恰好等于 :numref:`subsec_kl_budget` 扫描中作为 `visits @ kl` 追加到 `kls` 的逐状态散度折扣和。
-    1. 取该扫描中真实回报峰值处的策略 $\pi_\beta$。对 `sample_traj(mdp, pi, rng, T=400)` 采样的 2000 条轨迹求 $\mathbf{c}(\tau)^\top \log(\pi_\beta / \pi_{\textrm{ref}})$（逐元素取对数并像 $\mathbf{c}(\tau)$ 一样展平）的均值，与峰值处打印的 $3.7$ nat 散度对比。其中部分单条轨迹的值为负，为什么这不与吉布斯不等式矛盾？
+    1. 取该扫描中真实回报峰值处的策略 $\pi_\beta$。对 `sample_traj(mdp, pi, rng, T=400)` 采样的 2000 条轨迹求 $\mathbf{c}(\tau)^\top \log(\pi_\beta / \pi_{\textrm{ref}})$（按元素取对数并像 $\mathbf{c}(\tau)$ 一样展平）的均值，与峰值处打印的 $3.7$ nat 散度对比。其中部分单条轨迹的值为负，为什么这不与吉布斯不等式矛盾？
    :exlabel:`ex_regularized-trajectory-divergence`
 
 <!--en:c36bea5f-->

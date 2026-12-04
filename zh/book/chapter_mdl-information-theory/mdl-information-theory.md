@@ -47,7 +47,7 @@
 | $\mathbf{p}$、$\mathbf{q}$ | $k$ 个类别上的概率向量（真实分布、模型分布） | |
 
 <!--en:51aa484c-->
-| $\mathbf{z}$ | 对数几率（logits），满足 $\mathbf{q} = \mathrm{softmax}(\mathbf{z})$ | |
+| $\mathbf{z}$ | 对数几率（logit），满足 $\mathbf{q} = \mathrm{softmax}(\mathbf{z})$ | |
 
 <!--en:841b4dfe-->
 | $\epsilon$ | 标签平滑质量（在后续章节中表示噪声变量） | |
@@ -260,7 +260,7 @@ Gibbs 不等式立刻证毕前面留下的均匀分布上界。对 $k$ 个结果
 在 $k$ 类分类问题中，单个样本的目标是将全部概率质量放在记录标签 $y$ 上的独热分布，而模型输出预测分布 $\mathbf{q} = (q_1, \ldots, q_k)$。两者之间的交叉熵 :eqref:`eq_mdl-ce_def` 坍缩为单一一项 $-\log q_y$，即模型对观测标签的惊奇度。对 $n$ 个带标签 $y_i$ 与预测 $\mathbf{q}_i$ 的样本取平均，就得到以奈特计的*交叉熵损失*：
 
 <!--en:4f10b806-->
-深度学习框架直接从*对数几率*（logits）$\mathbf{z}$——即经过 softmax 变换后得到 $\mathbf{q}$ 的未归一化得分——出发计算该损失。它们在内部采用数值稳定的 log-softmax，因为先计算概率在大对数几率处可能上溢，在极负对数几率处可能下溢为 $\log 0$（:numref:`subsec_softmax-implementation-revisited`；:numref:`subsec_mdl-stable-softmax` 推导了稳定形式）。在接下来的几个小节中，我们将剖析这一损失揭示了哪些关于数据噪声、概率校准与软化目标的信息。
+深度学习框架直接从*对数几率*（logit）$\mathbf{z}$——即经过 softmax 变换后得到 $\mathbf{q}$ 的未归一化得分——出发计算该损失。它们在内部采用数值稳定的 log-softmax，因为先计算概率在大对数几率处可能上溢，在极负对数几率处可能下溢为 $\log 0$（:numref:`subsec_softmax-implementation-revisited`；:numref:`subsec_mdl-stable-softmax` 推导了稳定形式）。在接下来的几个小节中，我们将剖析这一损失揭示了哪些关于数据噪声、概率校准与软化目标的信息。
 
 <!--en:0b39acbd-->
 ### 不可约损失

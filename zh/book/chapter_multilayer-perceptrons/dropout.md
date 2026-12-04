@@ -23,7 +23,7 @@
 在训练期间将保留下来的激活值除以 $1 - p$（即*反向暂退法*，inverted dropout）可以保持期望无偏：
 
 <!--en:0d43bfcb-->
-由于训练期间始终保持 $\mathbb{E}[h_j'] = h_j$，**在推理时只需关闭暂退法（$h_j' = h_j$），无需任何权重缩放**。（注意，对于使用输入暂退法的线性回归模型，方差公式 $\mathrm{Var}[x_j'] = \frac{p}{1-p}x_j^2$ 会向平方损失加入自适应岭惩罚 $\mathbb{E}[(\mathbf{w}^\top\mathbf{x}' + b - y)^2] = (\mathbf{w}^\top\mathbf{x} + b - y)^2 + \frac{p}{1-p}\sum_j x_j^2 w_j^2$；而在深层非线性网络中，由于 $\mathbb{E}[\mathrm{ReLU}(z)] \neq \mathrm{ReLU}(\mathbb{E}[z])$，确定性的测试网络是对 $2^h$ 个稀疏子网络集成的有效近似，见 :exref:`ex_dropout-monte-carlo-dropout` 和 :exref:`ex_dropout-geometric-mean`。）
+由于训练期间始终保持 $\mathbb{E}[h_j'] = h_j$，**在推理时只需关闭暂退法（$h_j' = h_j$），无需任何权重缩放**。（注意，对于使用输入暂退法的线性回归模型，方差公式 $\mathrm{Var}[x_j'] = \frac{p}{1-p}x_j^2$ 会向平方损失加入自适应岭惩罚 $\mathbb{E}[(\mathbf{w}^\top\mathbf{x}' + b - y)^2] = (\mathbf{w}^\top\mathbf{x} + b - y)^2 + \frac{p}{1-p}\sum_j x_j^2 w_j^2$；而在深层非线性网络中，由于 $\mathbb{E}[\mathrm{ReLU}(z)] \neq \mathrm{ReLU}(\mathbb{E}[z])$，确定性的测试网络是对 $2^h$ 个稀疏子网络集成的有效近似，见练习 :exref:`ex_dropout-monte-carlo-dropout` 和 :exref:`ex_dropout-geometric-mean`。）
 
 <!--en:50c31334-->
 ## 实现

@@ -101,7 +101,7 @@
 其中系数 $(\alpha_t, \sigma_t)$ 光滑，满足 $(\alpha_0, \sigma_0) = (1, 0)$ 与 $(\alpha_1, \sigma_1) = (0, 1)$。围绕 $\alpha_t \mathbf{x}_0$ 的小概率团宽度为 $\sigma_t$：在 $t = 0$ 时它是数据点，在 $t = 1$ 时是噪声。这正是上一节的加噪核，只是把噪声端放在了 $t = 1$。
 
 <!--en:0e8b071d-->
-先看最小算例：一维高斯数据 $x_0 \sim \mathcal{N}(0, s_0^2)$，走余弦路径 $\alpha_t = \cos\frac{\pi t}{2}$、$\sigma_t = \sin\frac{\pi t}{2}$。边缘分布是 $\mathcal{N}(0, s_t^2)$（$s_t^2 = \alpha_t^2 s_0^2 + \sigma_t^2$），分数为 $-x/s_t^2$，速度为 $u_t(x) = (\dot{s}_t/s_t)\, x$：高斯点云只做拉伸或收缩（:exref:`ex_mdl-flow-matching-transport-kinetic-energy`）。取 $s_0 = 2$，在 $t = \tfrac12$ 时有 $s_t^2 = 2.5$，位于 $x$ 的粒子速度为 $-0.94\, x$。速度场指向内部，因为加噪将这团点云从 $t = 0$ 的宽度 $2$ 收缩到了 $t = 1$ 的宽度 $1$；采样器逆着它走，把点云重新拉回宽度 $2$。当 $s_0 = 1$ 时，每个 $p_t$ 都是标准高斯，点云纹丝不动：$u \equiv 0$。
+先看最小算例：一维高斯数据 $x_0 \sim \mathcal{N}(0, s_0^2)$，走余弦路径 $\alpha_t = \cos\frac{\pi t}{2}$、$\sigma_t = \sin\frac{\pi t}{2}$。边缘分布是 $\mathcal{N}(0, s_t^2)$（$s_t^2 = \alpha_t^2 s_0^2 + \sigma_t^2$），分数为 $-x/s_t^2$，速度为 $u_t(x) = (\dot{s}_t/s_t)\, x$：高斯点云只做拉伸或收缩（练习 :exref:`ex_mdl-flow-matching-transport-kinetic-energy`）。取 $s_0 = 2$，在 $t = \tfrac12$ 时有 $s_t^2 = 2.5$，位于 $x$ 的粒子速度为 $-0.94\, x$。速度场指向内部，因为加噪将这团点云从 $t = 0$ 的宽度 $2$ 收缩到了 $t = 1$ 的宽度 $1$；采样器逆着它走，把点云重新拉回宽度 $2$。当 $s_0 = 1$ 时，每个 $p_t$ 都是标准高斯，点云纹丝不动：$u \equiv 0$。
 
 <!--en:794b3b72-->
 **命题（分数–速度恒等式）**。*对高斯路径 :eqref:`eq_mdl-gaussian-path`，在任意满足 $\alpha_t, \sigma_t > 0$ 的时刻 $t$ 以及 $\{p_t > 0\}$ 上，边缘速度是边缘分数的仿射函数：*
@@ -143,13 +143,13 @@
 | 干净点 $\hat{\mathbf{x}}_0$ | $\mathbb{E}[\mathbf{x}_0 \mid \mathbf{x}_t = \mathbf{x}]$ | $(\mathbf{x} + \sigma_t^2\, \mathbf{s})/\alpha_t$ |
 
 <!--en:12bf8309-->
-| 速度 $\mathbf{u}_{\boldsymbol{\theta}}$ | $\mathbb{E}[\dot{\mathbf{x}}_t \mid \mathbf{x}_t = \mathbf{x}]$ | 恒等式 :eqref:`eq_mdl-score-velocity` |
+| 速度 $\mathbf{u}_{\boldsymbol{\theta}}$ | $\mathbb{E}[\dot{\mathbf{x}}_t \mid \mathbf{x}_t = \mathbf{x}]$ | 恒等式（:eqref:`eq_mdl-score-velocity`） |
 
 <!--en:eabd397e-->
 | $\mathbf{v}$-预测 $\hat{\mathbf{v}}$ | $\mathbb{E}[\alpha_t \boldsymbol{\epsilon} - \sigma_t \mathbf{x}_0 \mid \mathbf{x}_t = \mathbf{x}]$ | $-\tfrac{\sigma_t}{\alpha_t}\, \mathbf{x} - \sigma_t\, \tfrac{\alpha_t^2 + \sigma_t^2}{\alpha_t}\, \mathbf{s}$ |
 
 <!--en:213e5aa6-->
-每一行都是同一后验均值关于 $t$ 的仿射函数，因此按任一行训练出的网络都同时定义了所有其他行。哪一行最容易学则是另一个问题，取决于训练目标在路径两端的方差特性（:exref:`ex_mdl-flow-matching-transport-target-conditioning`）。可见噪声预测器本身也是一个速度场：经 :numref:`tab_mdl-score-noise-velocity` 换算后，本节的采样器同样适用于它。
+每一行都是同一后验均值关于 $t$ 的仿射函数，因此按任一行训练出的网络都同时定义了所有其他行。哪一行最容易学则是另一个问题，取决于训练目标在路径两端的方差特性（练习 :exref:`ex_mdl-flow-matching-transport-target-conditioning`）。可见噪声预测器本身也是一个速度场：经 :numref:`tab_mdl-score-noise-velocity` 换算后，本节的采样器同样适用于它。
 
 <!--en:5fa852f0-->
 ### 示例：一维两点分布
@@ -173,7 +173,7 @@
 * **原点先吸引、后排斥**。当 $t$ 减小时，采样器逆着 $u_t$ 运动，因此原点处的正斜率把粒子拉向原点，负斜率则把它们推开。该斜率为 $\partial_x u_t(0) = \big(1 - (1 - t)\, a^2/t^2\big)/t$：在 $t = 0.9$ 时为 $+0.56$，在 $t^* = 2\sqrt{2} - 2 \approx 0.83$（即 $(1 - t)\, a^2 = t^2$ 的根）处为零，在 $t = 0.8$ 时为 $-0.31$，到 $t = 0.5$ 时骤降至 $-14$。靠近 $0$ 的粒子在 $t$ 降到 $t^*$ 之前一直漂向 $0$，直到较晚时刻才奔向各自的目标峰——可见该流做决策很晚。远离原点处 $\tanh$ 饱和，$u_t \approx (x \mp a)/t$，退化为条件速度本身。
 
 <!--en:a517602b-->
-* **损失下界主要积攒在噪声端**。目标 $\epsilon - x_0$ 的均方为 $a^2 + 1 = 5$。其中 $C = \mathbb{E}_t \mathbb{E}_x \textrm{Var}(x_0 \mid x_t)/t^2 \approx 2.0$ 是不可约下界（这里 $\textrm{Var}(x_0 \mid x_t = x) = a^2 \operatorname{sech}^2\big((1 - t)\, a x/t^2\big)$），其余 $3.0$ 是边缘速度的均方。几乎全部 $C$ 都来自 $t > 0.5$——那里两个小概率团重叠，位置无法透露粒子奔向哪个终点。在 $t = 0.4$ 以下位置已清晰表明归属，尽管条件速度 $(x - x_0)/t$ 无界增长，那里贡献的下界却只有约千分之一（:exref:`ex_mdl-flow-matching-transport-late-decisions`）。
+* **损失下界主要积攒在噪声端**。目标 $\epsilon - x_0$ 的均方为 $a^2 + 1 = 5$。其中 $C = \mathbb{E}_t \mathbb{E}_x \textrm{Var}(x_0 \mid x_t)/t^2 \approx 2.0$ 是不可约下界（这里 $\textrm{Var}(x_0 \mid x_t = x) = a^2 \operatorname{sech}^2\big((1 - t)\, a x/t^2\big)$），其余 $3.0$ 是边缘速度的均方。几乎全部 $C$ 都来自 $t > 0.5$——那里两个小概率团重叠，位置无法透露粒子奔向哪个终点。在 $t = 0.4$ 以下位置已清晰表明归属，尽管条件速度 $(x - x_0)/t$ 无界增长，那里贡献的下界却只有约千分之一（练习 :exref:`ex_mdl-flow-matching-transport-late-decisions`）。
 
 <!--en:36cab35f-->
 ![位于 $\pm 2$ 的两个数据点与独立配对的标准高斯噪声；采样从右侧 $t=1$ 的噪声走向左侧 $t=0$ 的数据。(a) 叠画在两个条件概率团一倍标准差带上的精确边缘流轨迹：在 $t$ 降至 $t^*=0.83$ 之前所有轨迹都向 $0$ 靠拢，而从 $0$ 附近出发的轨迹直到 $t\approx 0.6$ 以下才奔向目标峰。(b) 速度 $u_t(x)$ 在 $t=1$ 处等于 $x$，随着 $t$ 减小原点处斜率转为陡峭的负值，远离原点处趋近 $(x\mp 2)/t$。](../img/mdl-dyn-two-point-flow.svg)
@@ -185,7 +185,7 @@
 斜率与公式分毫不差。走一步欧拉法后，没有任何质量落在数据点附近，$|x|$ 的均值为 $0$：所有样本都堆在了数据均值上。开头的美好愿望在第一次测试中就落空了：每条条件路径明明都是直的，但边缘流依然弯曲，我们指望的一步到位把所有样本坍缩到了均值。
 
 <!--en:dce1163b-->
-多走几步能迅速挽回局面：两步把略超三分之一的质量送到数据点，四步送达除百分之一外的全部质量，八步几乎全数送达。之所以区区几步就够，是因为任意网格的最后一步都落在后验均值 $a \tanh(\cdot)$ 上，只要前面几步把粒子推离原点足够远，它就已经等于 $\pm a$（:exref:`ex_mdl-flow-matching-transport-late-decisions`）。但我们本来就是要省步数的。如何配对噪声与数据才能让流真正变直、一步即可到位，正是 :numref:`sec_mdl-rectified-flow` 的主题。
+多走几步能迅速挽回局面：两步把略超三分之一的质量送到数据点，四步送达除百分之一外的全部质量，八步几乎全数送达。之所以区区几步就够，是因为任意网格的最后一步都落在后验均值 $a \tanh(\cdot)$ 上，只要前面几步把粒子推离原点足够远，它就已经等于 $\pm a$（练习 :exref:`ex_mdl-flow-matching-transport-late-decisions`）。但我们本来就是要省步数的。如何配对噪声与数据才能让流真正变直、一步即可到位，正是 :numref:`sec_mdl-rectified-flow` 的主题。
 
 <!--en:ff5472b8-->
 ## 矫正流
@@ -203,7 +203,7 @@
 训练过程只需抽取数据与噪声、在两者之间插值，然后回归到两者的差值——这就是全部算法。它的名字着眼于下一步：*矫正*（rectified）意为“拉直”，而流要等到配对被修复之后才会真正变直。正如我们刚才所见，独立配对得到的流并不直。
 
 <!--en:48140606-->
-有一个技术细节需要说明。对高斯噪声，我们可以像两点示例那样只以 $\mathbf{x}_0$ 为条件，边缘速度命题直接适用。但稍后我们要改变配对方式，因此必须以样本对为条件；而给定样本对后，沿直线滑动的点没有概率密度，命题按原表述无法直接套用。不过其结论依然成立——只需把同样的计算改用在光滑检验函数 $\varphi$ 的期望 $\mathbb{E}\,\varphi(\mathbf{x}_t)$ 上即可（:exref:`ex_mdl-flow-matching-transport-reflow-fixed-points`）。
+有一个技术细节需要说明。对高斯噪声，我们可以像两点示例那样只以 $\mathbf{x}_0$ 为条件，边缘速度命题直接适用。但稍后我们要改变配对方式，因此必须以样本对为条件；而给定样本对后，沿直线滑动的点没有概率密度，命题按原表述无法直接套用。不过其结论依然成立——只需把同样的计算改用在光滑检验函数 $\varphi$ 的期望 $\mathbb{E}\,\varphi(\mathbf{x}_t)$ 上即可（练习 :exref:`ex_mdl-flow-matching-transport-reflow-fixed-points`）。
 
 <!--en:1d8565b0-->
 流为什么会弯曲？在 $(\mathbf{x}, t)$ 处相交的两条线段会向后验均值 :eqref:`eq_mdl-marginal-velocity` 喂入两个不同的方向（:numref:`fig_mdl-dyn-fm-paths`）。函数在每一点只能取一个值，因此速度场只能对它们取平均。关于 $\mathbf{x}$ 利普希茨的 ODE 过每一点只有唯一一条轨迹（:numref:`sec_mdl-ode-existence-uniqueness`），因此学得的流的两条轨迹永不相交：在线段相交之处，轨迹只能彼此拐开。
@@ -275,7 +275,7 @@
 **命题（重流保持边缘分布并降低传输代价）**。*设数据点与噪声点的配对 $(\mathbf{X}_0, \mathbf{X}_1)$ 具有有限二阶矩，令 $\mathbf{X}_t = (1 - t) \mathbf{X}_0 + t \mathbf{X}_1$，$\mathbf{u}_t$ 为该直线路径的边缘速度，并设 $\mathbf{Z}_t$ 从噪声端 $\mathbf{Z}_1 = \mathbf{X}_1$ 出发沿时间反向求解 $\dot{\mathbf{Z}}_t = \mathbf{u}_t(\mathbf{Z}_t)$。假设对任意 $t > 0$，$\mathbf{X}_t$ 具有正密度，且 $\mathbf{u}_t$ 连续可微并关于 $\mathbf{x}$ 一致利普希茨（常数与 $t$ 无关），从而该流存在。则 (i) 对每个 $t$，$\mathbf{Z}_t$ 与 $\mathbf{X}_t$ 同分布，特别地 $\mathbf{Z}_0 \sim p_0$；(ii) 对任意凸函数 $c$，有*
 
 <!--en:f59a3811-->
-**证明**。(i) 由覆盖点质量的弱形式边缘速度命题（取 $\mathbf{z} = (\mathbf{X}_0, \mathbf{X}_1)$，见 :exref:`ex_mdl-flow-matching-transport-reflow-fixed-points`），$\mathbf{X}_t$ 的分布律与 $\mathbf{u}_t$ 满足连续性方程。由于 $\mathbf{Z}_t$ 沿 $\mathbf{u}_t$ 运动，$\mathbf{Z}_t$ 的分布律也满足同一方程。两者在 $t = 1$ 时均等于 $p_1$，而在这种速度场下，连续性方程在某一时刻相等的两个解在所有时刻都相等。（这步唯一性我们不完整证明：:numref:`sec_mdl-probability-flow-ode` 对光滑正密度给出了论证——沿每条轨迹两个对数密度以相同速率 $-\nabla \cdot \mathbf{u}_t$ 变化——此处直接沿用而不重做弱形式证明。）(ii) 将位移写成时间积分并两次应用 Jensen 不等式：
+**证明**。(i) 由覆盖点质量的弱形式边缘速度命题（取 $\mathbf{z} = (\mathbf{X}_0, \mathbf{X}_1)$，见练习 :exref:`ex_mdl-flow-matching-transport-reflow-fixed-points`），$\mathbf{X}_t$ 的分布律与 $\mathbf{u}_t$ 满足连续性方程。由于 $\mathbf{Z}_t$ 沿 $\mathbf{u}_t$ 运动，$\mathbf{Z}_t$ 的分布律也满足同一方程。两者在 $t = 1$ 时均等于 $p_1$，而在这种速度场下，连续性方程在某一时刻相等的两个解在所有时刻都相等。（这步唯一性我们不完整证明：:numref:`sec_mdl-probability-flow-ode` 对光滑正密度给出了论证——沿每条轨迹两个对数密度以相同速率 $-\nabla \cdot \mathbf{u}_t$ 变化——此处直接沿用而不重做弱形式证明。）(ii) 将位移写成时间积分并两次应用 Jensen 不等式：
 
 <!--en:50702307-->
 第一个不等号是对时间平均应用 Jensen 不等式；等号利用 (i) 将 $\mathbf{Z}_t$ 替换为 $\mathbf{X}_t$，再代入边缘速度的定义；最后一个不等号是条件 Jensen 不等式。$\blacksquare$
@@ -287,7 +287,7 @@
 命题的假设比我们的示例更强。对两点分布或任意与高斯噪声独立配对的有限训练集，边缘速度场在每个 $[\delta, 1]$（$\delta > 0$）上利普希茨，但无法延拓到 $t = 0$（两点场在 $t = 0.5$ 时斜率已达 $-14$，在 $t \to 0$ 时无界）。此时证明只覆盖到时刻 $\delta$：对 $t \ge \delta$ 给出 (i)，并以 $\mathbb{E}\, c\big((\mathbf{Z}_1 - \mathbf{Z}_\delta)/(1 - \delta)\big) \le \mathbb{E}\, c(\mathbf{X}_1 - \mathbf{X}_0)$ 的形式给出 (ii)。我们不证明 $\delta \to 0$ 的极限，从这一意义上说，下面的例子超出了命题的直接假设。
 
 <!--en:6c3d8e88-->
-对两点分布，结论可以直接验证。一维流保序，因此一轮重流把每个噪声点 $\epsilon$ 与 $a \operatorname{sign}(\epsilon)$ 配对（:exref:`ex_mdl-flow-matching-transport-reflow-two-points`）。该配对的代价为 $a^2 - 2a\sqrt{2/\pi} + 1 = 1.81$，远低于独立配对的 $a^2 + 1 = 5$；且其线段永不相交，因此第二轮的下界 $C = 0$，一步欧拉法即可精确积分。
+对两点分布，结论可以直接验证。一维流保序，因此一轮重流把每个噪声点 $\epsilon$ 与 $a \operatorname{sign}(\epsilon)$ 配对（练习 :exref:`ex_mdl-flow-matching-transport-reflow-two-points`）。该配对的代价为 $a^2 - 2a\sqrt{2/\pi} + 1 = 1.81$，远低于独立配对的 $a^2 + 1 = 5$；且其线段永不相交，因此第二轮的下界 $C = 0$，一步欧拉法即可精确积分。
 
 <!--en:4ab5f51f-->
 在双月分布上，下面的代码单元新抽 $8{,}192$ 个噪声点，用训练好的模型积分 $32$ 步得到终点，再用 `train_rf` 在这些固定样本对上训练一个新网络。
@@ -326,13 +326,13 @@
 最省力的方案长什么样？当两个分布中至少有一个具有概率密度且两者都有有限二阶矩时，最优耦合唯一且不拆分质量：它是从具有密度的那个分布出发的一个确定映射。对我们而言这个分布是噪声 $p_1$，从噪声到数据的最优映射是某个凸函数的梯度，称为 *Brenier 映射*。这就是 Brenier 定理 :cite:`Brenier.1991`，此处直接引用而不作证明。数据本身不需要有密度：两点分布没有密度，像我们的 $8{,}192$ 个双月样本这样的有限训练集也没有密度。在一条直线上，该定理非常直观：一元凸函数的导数单调不减，因此最优映射保持点的次序不变。
 
 <!--en:0b33fa13-->
-最简单的例子是一维高斯分布：数据为 $\mathcal{N}(m, s^2)$（$s > 0$），噪声为 $\mathcal{N}(0, 1)$。排序配对把每个分位数映到相同的分位数 $x_0 = m + s\epsilon$，代价为 $\mathbb{E}(m + s\epsilon - \epsilon)^2 = m^2 + (s - 1)^2$。独立配对的代价则是 $\mathbb{E}(\epsilon - x_0)^2 = m^2 + 1 + s^2$。在一维中，排序配对对一切凸代价都是最优的：若两对交叉，交换它们的目标绝不会增加代价（见 :numref:`sec_mdl-test-functions-transport` 中的 :exref:`ex_mdl-divergences-distances-eqref-eq-mdl-w1`d）。于是
+最简单的例子是一维高斯分布：数据为 $\mathcal{N}(m, s^2)$（$s > 0$），噪声为 $\mathcal{N}(0, 1)$。排序配对把每个分位数映到相同的分位数 $x_0 = m + s\epsilon$，代价为 $\mathbb{E}(m + s\epsilon - \epsilon)^2 = m^2 + (s - 1)^2$。独立配对的代价则是 $\mathbb{E}(\epsilon - x_0)^2 = m^2 + 1 + s^2$。在一维中，排序配对对一切凸代价都是最优的：若两对交叉，交换它们的目标绝不会增加代价（见 :numref:`sec_mdl-test-functions-transport` 中的练习 :exref:`ex_mdl-divergences-distances-eqref-eq-mdl-w1`d）。于是
 
 <!--en:bd729f9e-->
 该距离将平移均值的代价与拉伸宽度的代价清晰分离。$\mathcal{N}(0, 4)$ 与 $\mathcal{N}(0, 1)$ 之间的该距离等于 $1$，而独立配对代价为 $5$（:numref:`fig_mdl-dyn-couplings-energy` 中的图 (a) 与 (b)）：独立配对把五分之四的代价都浪费在了让质量彼此擦身而过上。
 
 <!--en:f0bc16ce-->
-这也解释了 :numref:`fig_mdl-dyn-fm-paths` 中的轨迹究竟落在何处。在一维中流的轨迹不能相交，因此流必定保序，而保序配对正是最优配对。由此可见，在直线上只需一轮重流就能直达最优传输（:exref:`ex_mdl-flow-matching-transport-reflow-two-points`）。
+这也解释了 :numref:`fig_mdl-dyn-fm-paths` 中的轨迹究竟落在何处。在一维中流的轨迹不能相交，因此流必定保序，而保序配对正是最优配对。由此可见，在直线上只需一轮重流就能直达最优传输（练习 :exref:`ex_mdl-flow-matching-transport-reflow-two-points`）。
 
 <!--en:12016509-->
 但在二维中，仅仅没有交叉是不够的。设想把平面上的标准高斯点云绕原点在单位时间内旋转四分之一圈，对应速度场为在点 $(\xi_1, \xi_2)$ 处赋予速度 $\tfrac{\pi}{2}\, (-\xi_2, \xi_1)$。没有任何两条轨迹相交，而且点云最终停在出发的原处，因此 $W_2^2(p_0, p_1) = 0$。然而每个粒子都在以速率 $\tfrac{\pi}{2}\|\mathbf{x}\|$ 奔跑。这就像一座旋转木马：人人都在移动，整团人却原地踏步（:numref:`fig_mdl-dyn-couplings-energy` 中的图 (c)）。
@@ -350,7 +350,7 @@
 当且仅当速度恒定时取等号。速率平方的积分在恒速直线上最小，它会为每一次绕路和每一次变速收费。对其在所有粒子上取均值，即得流的**动能**（kinetic energy）$\int_0^1 \mathbb{E}\|\mathbf{u}_t(\mathbf{x}_t)\|^2\, dt$。上述旋转木马的动能为 $(\pi/2)^2\, \mathbb{E}\|\mathbf{x}\|^2 = \pi^2/2 \approx 4.9$，全都白白浪费了。
 
 <!--en:84d234af-->
-动能还可以对具有相同端点的不同流排序。比较连接数据 $\mathcal{N}(0, 4)$ 与噪声 $\mathcal{N}(0, 1)$ 的三条流：排序配对的直线流、独立配对下直线段的边缘流，以及 :numref:`sec_mdl-score-velocity-dictionary` 中的余弦路径。哪条最省力？由直线段拼出的流一定胜过曲线路径吗？三条流的边缘分布都是高斯分布 $\mathcal{N}(0, s_t^2)$，因此速度均为 $(\dot{s}_t/s_t)\, x$，动能为 $\int_0^1 \dot{s}_t^2\, dt$（:exref:`ex_mdl-flow-matching-transport-kinetic-energy`）。下面的代码单元先通过排序样本核对两个配对代价 $5$ 与 $1$。
+动能还可以对具有相同端点的不同流排序。比较连接数据 $\mathcal{N}(0, 4)$ 与噪声 $\mathcal{N}(0, 1)$ 的三条流：排序配对的直线流、独立配对下直线段的边缘流，以及 :numref:`sec_mdl-score-velocity-dictionary` 中的余弦路径。哪条最省力？由直线段拼出的流一定胜过曲线路径吗？三条流的边缘分布都是高斯分布 $\mathcal{N}(0, s_t^2)$，因此速度均为 $(\dot{s}_t/s_t)\, x$，动能为 $\int_0^1 \dot{s}_t^2\, dt$（练习 :exref:`ex_mdl-flow-matching-transport-kinetic-energy`）。下面的代码单元先通过排序样本核对两个配对代价 $5$ 与 $1$。
 
 <!--en:05e0cd24-->
 排序直线流最省力，其动能恰好等于 $W_2^2 = 1$。令人意外的是另两者的排序：独立配对的直线段产生的边缘流代价高达 $1.86$，比余弦路径的 $1.23$ 还要贵。原因是它的方差 $s_t^2 = 4(1 - t)^2 + t^2$ 在 $t$ 从 $1$ 降到 $0.8$ 时先收缩再扩张，粒子先往里挤再往外散。配错了对的笔直条件线段，拼不出笔直的流。
@@ -383,10 +383,10 @@ III. *上界。* 取一个最优耦合 $\pi^\star$ 及其直线插值 $\mathbf{X
 上下界恰好汇合。$\blacksquare$
 
 <!--en:f402ec81-->
-该定理对模型意味着什么？在最优配对上训练矫正流，开篇的愿望便彻底成真：损失下界为零，精确场沿每条轨迹恒定，长度为单位一的单步欧拉法零误差积分。这两条性质都对应证明中两个不等式（也是重流命题里的两个不等式）同时取等号的情形：当最优耦合的流容许时它达到下界，因此 III 中不等式取等、条件方差为零，即最优耦合的线段永不交叉；而 II 中 Jensen 不等式取紧当且仅当每个粒子匀速运动，因此所有极小值流都让粒子沿直线恒速行进。正如四分之一圈旋转所揭示的，逆命题不成立：一个流可以笔直、无交叉且一步精确，却仍不是最省力的；只有当它的配对本身也是最优耦合时，它才达到 $W_2^2$（:exref:`ex_mdl-flow-matching-transport-reflow-fixed-points`）。
+该定理对模型意味着什么？在最优配对上训练矫正流，开篇的愿望便彻底成真：损失下界为零，精确场沿每条轨迹恒定，长度为单位一的单步欧拉法零误差积分。这两条性质都对应证明中两个不等式（也是重流命题里的两个不等式）同时取等号的情形：当最优耦合的流容许时它达到下界，因此 III 中不等式取等、条件方差为零，即最优耦合的线段永不交叉；而 II 中 Jensen 不等式取紧当且仅当每个粒子匀速运动，因此所有极小值流都让粒子沿直线恒速行进。正如四分之一圈旋转所揭示的，逆命题不成立：一个流可以笔直、无交叉且一步精确，却仍不是最省力的；只有当它的配对本身也是最优耦合时，它才达到 $W_2^2$（练习 :exref:`ex_mdl-flow-matching-transport-reflow-fixed-points`）。
 
 <!--en:4566db42-->
-最优耦合是理想目标，实践中主要有两种近似方法。重流借助模型自身重新配对；而*小批量最优传输*（minibatch optimal-transport）配对 :cite:`Tong.Fatras.Malkin.ea.2023,Pooladian.BenHamu.DomingoEnrich.ea.2023` 不需要预先训练的模型，只需在每步训练前按总平方距离最小的原则将当前批次的噪声点与数据点重新指派。:exref:`ex_mdl-flow-matching-transport-minibatch-ot` 用这种配对训练双月分布，并测量它对损失平台、单步得分以及样本对长度的影响。两种方法都无法找到两个总体分布的精确最优耦合：小批量方案依赖于当前批次；重流则会停在任意无交叉配对上（无论最优与否，如旋转例子所示），而且还会继承第一轮模型的误差。
+最优耦合是理想目标，实践中主要有两种近似方法。重流借助模型自身重新配对；而*小批量最优传输*（minibatch optimal-transport）配对 :cite:`Tong.Fatras.Malkin.ea.2023,Pooladian.BenHamu.DomingoEnrich.ea.2023` 不需要预先训练的模型，只需在每步训练前按总平方距离最小的原则将当前批次的噪声点与数据点重新指派。练习 :exref:`ex_mdl-flow-matching-transport-minibatch-ot` 用这种配对训练双月分布，并测量它对损失平台、单步得分以及样本对长度的影响。两种方法都无法找到两个总体分布的精确最优耦合：小批量方案依赖于当前批次；重流则会停在任意无交叉配对上（无论最优与否，如旋转例子所示），而且还会继承第一轮模型的误差。
 
 <!--en:eba4c8e0-->
 ## 用学得的向量场采样
@@ -456,7 +456,7 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
     1. 证明其传输代价为 $a^2 - 2a\sqrt{2/\pi} + 1$（$a = 2$ 时约为 $1.81$，对比独立配对的 $a^2 + 1 = 5$），并解释为何该代价就是 $W_2^2$。
     1. 证明重流后的线段 $(1 - t)\, a \operatorname{sign}(\epsilon) + t\, \epsilon$ 永不相交，从而第二轮的下界为 $C = 0$，并写出其速度场。对它走一步欧拉法是否精确？
     1. 用 RK4 从 $t = 1$ 处的 $20{,}000$ 个高斯抽样积分该闭式速度场至 $t = 10^{-3}$（速度场斜率按 $1/t$ 增长，因此略早于 $0$ 停止），并检验终点与传输代价。
-    1. 对 $a = 2$，独立配对的损失下界为 $C \approx 2.03$。根据 :exref:`ex_mdl-flow-matching-transport-late-decisions` 第 (d) 问的公式用数值求积计算它，并找出 $99\%$ 的下界积攒在哪个时刻以上。检验重流命题中的界 $\mathbb{E}\|\mathbf{Z}_1 - \mathbf{Z}_0\|^2 \le \mathbb{E}\|\mathbf{X}_1 - \mathbf{X}_0\|^2 - C$，看这里留下了多少松弛空间。
+    1. 对 $a = 2$，独立配对的损失下界为 $C \approx 2.03$。根据练习 :exref:`ex_mdl-flow-matching-transport-late-decisions` 第 (d) 问的公式用数值求积计算它，并找出 $99\%$ 的下界积攒在哪个时刻以上。检验重流命题中的界 $\mathbb{E}\|\mathbf{Z}_1 - \mathbf{Z}_0\|^2 \le \mathbb{E}\|\mathbf{X}_1 - \mathbf{X}_0\|^2 - C$，看这里留下了多少松弛空间。
    :exlabel:`ex_mdl-flow-matching-transport-reflow-two-points`
 
 <!--en:cd1a4b95-->
@@ -679,7 +679,7 @@ Heun 法是二阶方法，但每步要对向量场求值两次。多花一次求
 [矫正流重新配对]{.kicker}
 
 <!--en:1788e907-->
-**重流（Reflow）**从噪声 $\mathbf{Z}_1 = \mathbf{X}_1 \sim p_1$ 将训练好的 ODE 积分至 $t = 0$ 得到确定性样本对 $(\mathbf{Z}_0, \mathbf{Z}_1)$，再在它们的直线弦上重新训练：
+**重流**（Reflow）从噪声 $\mathbf{Z}_1 = \mathbf{X}_1 \sim p_1$ 将训练好的 ODE 积分至 $t = 0$ 得到确定性样本对 $(\mathbf{Z}_0, \mathbf{Z}_1)$，再在它们的直线弦上重新训练：
 
 <!--en:8763b38d-->
 - **边缘保持与代价下降**：对时间与后验 $\mathbb{E}[\mathbf{X}_1 - \mathbf{X}_0 \mid \mathbf{X}_t]$ 应用 Jensen 不等式，保证凸传输代价下降并消除线段交叉（$C \to 0$）。

@@ -392,7 +392,7 @@ $\mathbb R^d$ 上的*多元高斯分布* $\mathcal N(\boldsymbol\mu,\boldsymbol\
 **通过矩阵因子采样**。当随机数生成器只能产生独立标准正态变量时，如何从 $\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ 中采样？将 $d$ 个独立抽样堆叠成 $\mathbf z\sim\mathcal N(\mathbf 0,\mathbf I_d)$，其联合密度是 $d$ 份 $\phi$ 的乘积。对任意满足 $\mathbf L\mathbf L^\top=\boldsymbol\Sigma$ 的方阵 $\mathbf L$，由于 $\boldsymbol\Sigma$ 正定，$\mathbf L$ 必然可逆，而上述命题保证 $\mathbf x=\boldsymbol\mu+\mathbf L\mathbf z$ 服从均值为 $\boldsymbol\mu$、协方差为 $\mathbf L\,\mathbf I\,\mathbf L^\top=\boldsymbol\Sigma$ 的高斯分布。
 
 <!--en:5a35df12-->
-简言之，乘以一个矩阵因子就把独立噪声变成了相关噪声。由于对固定抽样 $\mathbf z$，$\mathbf x$ 是关于 $\boldsymbol\mu$ 和 $\mathbf L$ 的光滑可微函数，同一构造也正是让变分自编码器得以穿过随机层反向传播的*重参数化技巧*（:numref:`subsec_mdl-stochastic-gradient-estimators`）。计算最快的因子是 *Cholesky 因子*：每个对称正定矩阵都有唯一分解 $\boldsymbol\Sigma=\mathbf L\mathbf L^\top$，其中 $\mathbf L$ 是对角元素为正的下三角矩阵。对我们的贯穿算例，逐元素比对 $\mathbf L\mathbf L^\top$ 与 $\boldsymbol\Sigma$ 得 $L_{11}=\sqrt2$，接着 $L_{21}=\Sigma_{21}/L_{11}=1/\sqrt2$，最后 $L_{22}=\sqrt{\Sigma_{22}-L_{21}^2}=\sqrt{3/2}$；确实，$L_{21}^2+L_{22}^2=\tfrac12+\tfrac32=2$。
+简言之，乘以一个矩阵因子就把独立噪声变成了相关噪声。由于对固定抽样 $\mathbf z$，$\mathbf x$ 是关于 $\boldsymbol\mu$ 和 $\mathbf L$ 的光滑可微函数，同一构造也正是让变分自编码器得以穿过随机层反向传播的*重参数化技巧*（:numref:`subsec_mdl-stochastic-gradient-estimators`）。计算最快的因子是 *Cholesky 因子*：每个对称正定矩阵都有唯一分解 $\boldsymbol\Sigma=\mathbf L\mathbf L^\top$，其中 $\mathbf L$ 是对角元素为正的下三角矩阵。对我们的贯穿算例，按元素比对 $\mathbf L\mathbf L^\top$ 与 $\boldsymbol\Sigma$ 得 $L_{11}=\sqrt2$，接着 $L_{21}=\Sigma_{21}/L_{11}=1/\sqrt2$，最后 $L_{22}=\sqrt{\Sigma_{22}-L_{21}^2}=\sqrt{3/2}$；确实，$L_{21}^2+L_{22}^2=\tfrac12+\tfrac32=2$。
 
 <!--en:dd2f97a5-->
 任何其他平方根因子同样可行，例如特征因子 $\mathbf V\operatorname{diag}(\sqrt{\gamma_1},\dots,\sqrt{\gamma_d})$。正如练习 :exref:`ex_mdl-distributions-two-factors` 所示，同一个 $\boldsymbol\Sigma$ 的任意两个因子之间只差一个正交矩阵。实践中不同库的采样器实现各有偏好：许多库采用 Cholesky 因子，而 NumPy 的 `multivariate_normal` 默认采用由奇异值分解得到的因子。
@@ -522,7 +522,7 @@ Cholesky 因子与我们的手算结果一致，经验协方差与 $\boldsymbol\
    :exlabel:`ex_mdl-distributions-memoryless-converse`
 
 <!--en:df3f37e2-->
-1. [extended] **词频的突发性**。●● :citet:`Church.Gale.1995` 发现，文本中的词频在不同文档间的波动大于 Poisson 模型所允许的范围，而负二项等 Poisson 混合模型拟合得更好。请在《时间机器》（:numref:`sec_text-sequence`）上小规模复现这一发现。用 `d2l.download(d2l.DATA_URL + 'timemachine.txt')` 下载文本，像 `d2l.TimeMachine._preprocess` 那样只保留字母并切分成词，再把词序列切成每段 $L=500$ 个词的连续块，作为“文档”。
+1. [extended] **词频的突发性**。●● :citet:`Church.Gale.1995` 发现，文本中的词频在不同文档间的波动大于 Poisson 模型所允许的范围，而负二项等 Poisson 混合模型拟合得更好。请在《时光机器》（:numref:`sec_text-sequence`）上小规模复现这一发现。用 `d2l.download(d2l.DATA_URL + 'timemachine.txt')` 下载文本，像 `d2l.TimeMachine._preprocess` 那样只保留字母并切分成词，再把词序列切成每段 $L=500$ 个词的连续块，作为“文档”。
     1. 对单词“the”、“and”、“of”、“time”、“traveller”、“weena”与“morlocks”，分别统计其在每个块中的出现次数，并计算计数的样本方差与样本均值之比。Poisson 模型预测该比值是多少？哪些词偏离最远？
     1. 用最大似然分别对每个词的计数拟合 Poisson 模型与负二项模型（练习 :exref:`ex_mdl-distributions-gamma-poisson-mixture`b），并比较最大化后的对数似然。用均值 $m$ 与形状 $\alpha$ 参数化负二项分布：最大似然 $m$ 就是样本均值，因此只有 $\alpha$ 需要一维搜索（例如在对数网格上搜索）。
     1. 对每个词，比较不含该词的块比例以及经验*适应度* $P(X\ge2\mid X\ge1)$ 与两个拟合模型的预测值。适应度衡量的是什么？为何 Poisson 模型会低估像“traveller”这样的名称词的适应度？

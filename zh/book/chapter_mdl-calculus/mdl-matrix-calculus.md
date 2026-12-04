@@ -77,7 +77,7 @@
 矩阵 $\mathbf W\in\mathbb R^{p\times q}$ 的标量函数还需要一条约定。我们将其梯度 $\nabla_{\mathbf W}f$ 定义为元素为 $\partial f/\partial W_{ij}$ 的 $p\times q$ 矩阵，与 $\mathbf W$ 的形状一致。此时一阶展开写作
 
 <!--en:6ed0c8ac-->
-其中内积 $\langle\cdot,\cdot\rangle$ 将两个同形矩阵逐元素相乘再求和，与把矩阵展平为向量后的普通点积完全相同。用语言来说，$f$ 的一阶变化等于所有元素上“灵敏度乘以微调量”之和。在开篇的例子中，$\nabla_{\mathbf W_1}g$ 是 $2\times2$ 矩阵 $\left(\begin{smallmatrix}2&2\\0&0\end{smallmatrix}\right)$，而 $\langle\nabla_{\mathbf W_1}g,\Delta\mathbf W_1\rangle=2\,\Delta W_{11}+2\,\Delta W_{12}$ 正好复现了我们先前得到的变化量。这为本节中的每一个公式都提供了一条统一的合理性检验：梯度永远与其变量具有相同的形状。如果推导出的梯度形状不匹配，一定是漏了转置。
+其中内积 $\langle\cdot,\cdot\rangle$ 将两个同形矩阵按元素相乘再求和，与把矩阵展平为向量后的普通点积完全相同。用语言来说，$f$ 的一阶变化等于所有元素上“灵敏度乘以微调量”之和。在开篇的例子中，$\nabla_{\mathbf W_1}g$ 是 $2\times2$ 矩阵 $\left(\begin{smallmatrix}2&2\\0&0\end{smallmatrix}\right)$，而 $\langle\nabla_{\mathbf W_1}g,\Delta\mathbf W_1\rangle=2\,\Delta W_{11}+2\,\Delta W_{12}$ 正好复现了我们先前得到的变化量。这为本节中的每一个公式都提供了一条统一的合理性检验：梯度永远与其变量具有相同的形状。如果推导出的梯度形状不匹配，一定是漏了转置。
 
 <!--en:485f2187-->
 再求一次导便引出 Hessian 矩阵。梯度场 $\nabla f:\mathbb R^n\to\mathbb R^n$ 本身是一个向量值映射，其雅可比矩阵正是由二阶偏导数构成的 Hessian 矩阵 $\mathbf H_f$，元素为 $[\mathbf H_f]_{ij}=\partial^2 f/\partial x_i\partial x_j$。严格来说，$[\mathbf J_{\nabla f}]_{ij}=\partial^2 f/\partial x_j\partial x_i$ 的两次求导顺序恰好相反，但只要混合偏导数连续，两者相等且 $\mathbf H_f$ 对称（见 :numref:`sec_mdl-multivariable_calculus` 中的 Clairaut–Schwarz 定理）。
@@ -116,10 +116,10 @@
 ![2-2-1 ReLU 网络在 $\mathbf x=(1,1)$ 处的雅可比矩阵是三个矩阵的乘积。第二个单元的预激活值为 $-2$，因此其掩码元素为 $0$，$\mathbf W_1$ 的第二行无法到达输出：$\mathbf J_g=\mathbf w_2^\top\operatorname{diag}(1,0)\,\mathbf W_1=(2,\ 4)$。](../img/mdl-cal-relu-net-jacobian.svg)
 
 <!--en:20bd6e44-->
-每个多层感知机都由同样的两类因子构建。全连接层 $\mathbf x\mapsto\mathbf W\mathbf x$ 的雅可比矩阵为 $\mathbf W$。逐元素激活 $\boldsymbol\varphi(\mathbf x)=(\varphi(x_1),\ldots,\varphi(x_n))$ 不耦合不同坐标，因此其雅可比矩阵是对角的：$\mathbf J_{\boldsymbol\varphi}(\mathbf x)=\operatorname{diag}\bigl(\varphi'(x_1),\ldots,\varphi'(x_n)\bigr)$。这里假定 $\varphi$ 在每个 $x_i$ 处均可微；ReLU 在 $0$ 处不可微，框架按约定赋予一个固定值（:numref:`sec_mdl-tangent-fails`）。深度为 $K$ 的网络是复合映射 $\mathbf f=\mathbf f_K\circ\cdots\circ\mathbf f_1$，反复应用 :eqref:`eq_mdl-jacobian-chain` 将其导数化为单个连乘积：
+每个多层感知机都由同样的两类因子构建。全连接层 $\mathbf x\mapsto\mathbf W\mathbf x$ 的雅可比矩阵为 $\mathbf W$。按元素激活 $\boldsymbol\varphi(\mathbf x)=(\varphi(x_1),\ldots,\varphi(x_n))$ 不耦合不同坐标，因此其雅可比矩阵是对角的：$\mathbf J_{\boldsymbol\varphi}(\mathbf x)=\operatorname{diag}\bigl(\varphi'(x_1),\ldots,\varphi'(x_n)\bigr)$。这里假定 $\varphi$ 在每个 $x_i$ 处均可微；ReLU 在 $0$ 处不可微，框架按约定赋予一个固定值（:numref:`sec_mdl-tangent-fails`）。深度为 $K$ 的网络是复合映射 $\mathbf f=\mathbf f_K\circ\cdots\circ\mathbf f_1$，反复应用 :eqref:`eq_mdl-jacobian-chain` 将其导数化为单个连乘积：
 
 <!--en:407c25d6-->
-其中每个因子都在各自层的输入处求值。对于全连接层与激活层交替的网络，这变为 $\mathbf J=\operatorname{diag}(\boldsymbol\varphi_K')\,\mathbf W_K\cdots \operatorname{diag}(\boldsymbol\varphi_1')\,\mathbf W_1$：权重矩阵与对角矩阵交错相乘。由于向量乘以对角矩阵只是逐元素缩放，每个激活因子只需 $O(n)$ 次运算而非 $O(n^2)$ 次。
+其中每个因子都在各自层的输入处求值。对于全连接层与激活层交替的网络，这变为 $\mathbf J=\operatorname{diag}(\boldsymbol\varphi_K')\,\mathbf W_K\cdots \operatorname{diag}(\boldsymbol\varphi_1')\,\mathbf W_1$：权重矩阵与对角矩阵交错相乘。由于向量乘以对角矩阵只是按元素缩放，每个激活因子只需 $O(n)$ 次运算而非 $O(n^2)$ 次。
 
 <!--en:d9a0f71e-->
 现在让我们在代码中定义这个 2-2-1 网络（本节稍后还会复用它），并将乘积 $\mathbf w_2^\top\operatorname{diag}(\mathbf m)\mathbf W_1$ 与自动微分返回的梯度进行对比。
@@ -167,13 +167,13 @@
 这对向量变量（$\langle\mathbf a,\mathbf b\rangle=\mathbf a^\top\mathbf b$）与矩阵变量均成立。我们可以从两个方向解读 :eqref:`eq_mdl-differential-rule`。已知梯度时，它告诉我们 $f$ 如何响应微调；已知 $f$ 时，它给出了求梯度的直接步骤：利用普通求导法则算出 $df$，将其整理成 $\langle\mathbf M,\,d\mathbf x\rangle$ 的形式，然后直接读出 $\nabla f=\mathbf M$。这种读法毫无歧义，因为关于 $d\mathbf x$ 的线性函数只能对唯一的 $\mathbf M$ 写成 $\langle\mathbf M,d\mathbf x\rangle$：令 $d\mathbf x$ 取位置 $(i,j)$ 为 $1$、其余全为零的矩阵，就能单独分离出 $M_{ij}$。
 
 <!--en:d7cf8408-->
-计算 $df$ 只需四条熟悉的规则。第一，微分具有线性性。第二，它满足乘积法则 $d(\mathbf A\mathbf B)=d\mathbf A\,\mathbf B+\mathbf A\,d\mathbf B$，因为展开 $(\mathbf A+d\mathbf A)(\mathbf B+d\mathbf B)$ 与 $\mathbf A\mathbf B+d\mathbf A\,\mathbf B+\mathbf A\,d\mathbf B$ 之间只差二阶项 $d\mathbf A\,d\mathbf B$。第三，微分与转置可交换，即 $d(\mathbf A^\top)=(d\mathbf A)^\top$。第四，逐元素施加的标量函数在每个元素上都遵循标量链式法则：$d\varphi(\mathbf X)=\varphi'(\mathbf X)\odot d\mathbf X$，其中 $\odot$ 表示逐元素乘法。
+计算 $df$ 只需四条熟悉的规则。第一，微分具有线性性。第二，它满足乘积法则 $d(\mathbf A\mathbf B)=d\mathbf A\,\mathbf B+\mathbf A\,d\mathbf B$，因为展开 $(\mathbf A+d\mathbf A)(\mathbf B+d\mathbf B)$ 与 $\mathbf A\mathbf B+d\mathbf A\,\mathbf B+\mathbf A\,d\mathbf B$ 之间只差二阶项 $d\mathbf A\,d\mathbf B$。第三，微分与转置可交换，即 $d(\mathbf A^\top)=(d\mathbf A)^\top$。第四，按元素施加的标量函数在每个元素上都遵循标量链式法则：$d\varphi(\mathbf X)=\varphi'(\mathbf X)\odot d\mathbf X$，其中 $\odot$ 表示按元素乘法。
 
 <!--en:4c3fabeb-->
 要将 $df$ 整理成 $\langle\mathbf M,d\mathbf x\rangle$ 的形式，我们只需要再添一件工具。*移动法则*（move rule）把紧挨着 $d\mathbf x$ 的因子移到内积的另一侧：
 
 <!--en:61e38222-->
-这直接源于迹的循环性质 $\operatorname{tr}(\mathbf X\mathbf Y)=\operatorname{tr}(\mathbf Y\mathbf X)$：$\operatorname{tr}(\mathbf A^\top\mathbf B\mathbf C)=\operatorname{tr}\bigl((\mathbf B^\top\mathbf A)^\top\mathbf C\bigr) =\operatorname{tr}(\mathbf C\mathbf A^\top\mathbf B)=\operatorname{tr}\bigl((\mathbf A\mathbf C^\top)^\top\mathbf B\bigr)$。用语言来说，位于变量左侧的因子移到另一侧后作为其转置放在左侧，位于变量右侧的因子移到另一侧后作为其转置放在右侧。逐元素因子移到另一侧时保持不变：$\langle\mathbf A,\mathbf B\odot\mathbf C\rangle=\langle\mathbf A\odot\mathbf B,\mathbf C\rangle$，因为两边都等于 $\sum_{ij}A_{ij}B_{ij}C_{ij}$。
+这直接源于迹的循环性质 $\operatorname{tr}(\mathbf X\mathbf Y)=\operatorname{tr}(\mathbf Y\mathbf X)$：$\operatorname{tr}(\mathbf A^\top\mathbf B\mathbf C)=\operatorname{tr}\bigl((\mathbf B^\top\mathbf A)^\top\mathbf C\bigr) =\operatorname{tr}(\mathbf C\mathbf A^\top\mathbf B)=\operatorname{tr}\bigl((\mathbf A\mathbf C^\top)^\top\mathbf B\bigr)$。用语言来说，位于变量左侧的因子移到另一侧后作为其转置放在左侧，位于变量右侧的因子移到另一侧后作为其转置放在右侧。按元素因子移到另一侧时保持不变：$\langle\mathbf A,\mathbf B\odot\mathbf C\rangle=\langle\mathbf A\odot\mathbf B,\mathbf C\rangle$，因为两边都等于 $\sum_{ij}A_{ij}B_{ij}C_{ij}$。
 
 <!--en:e93aad74-->
 最简单的两种情形各只需一行。对于线性型，$d(\mathbf a^\top\mathbf x)=\mathbf a^\top d\mathbf x=\langle\mathbf a,d\mathbf x\rangle$，因此 $\nabla_{\mathbf x}\,\mathbf a^\top\mathbf x=\mathbf a$。对于二次型，乘积法则作用于 $\mathbf x$ 的两个副本：
@@ -224,7 +224,7 @@
 因此，线性层的反向传播由两次矩阵乘法组成，每次的规模都与前向乘法相同：前向传播耗时 $ndq$ 次乘法，反向传播耗时 $2ndq$ 次。检查形状可确认两个转置：$\bar{\mathbf Y}\mathbf W^\top$ 为 $n\times d$，与 $\mathbf X$ 一致；$\mathbf X^\top\bar{\mathbf Y}$ 为 $d\times q$，与 $\mathbf W$ 一致。更复杂矩阵运算（求逆、行列式与矩阵分解）的反向传播规则也遵循完全相同的方法 :cite:`Giles.2008b`。
 
 <!--en:b65c8f43-->
-再添两类层就能拼出完整的多层感知机。逐元素激活 $\mathbf Y=\boldsymbol\varphi(\mathbf X)$ 满足 $d\mathbf Y=\varphi'(\mathbf X)\odot d\mathbf X$，将 $\varphi'(\mathbf X)$ 移到内积另一侧得到 $\bar{\mathbf X}=\varphi'(\mathbf X)\odot\bar{\mathbf Y}$——即前面提到的对角雅可比矩阵直接作为掩码施加。偏置加法 $\mathbf y=\mathbf z+\mathbf b$ 满足 $d\mathbf y=d\mathbf b$，因此 $\bar{\mathbf b}=\bar{\mathbf y}$。对于小批量，偏置通过 $\mathbf Z=\mathbf X\mathbf W+\mathbf 1\mathbf b^\top$ 跨行广播，这不过是又一次矩阵乘法，给出 $\bar{\mathbf b}=\bar{\mathbf Z}^\top\mathbf 1$，即将伴随量在所有样本上求和。这三条局部规则正是 :numref:`sec_backprop` 组装多层感知机完整反向传播的基石。
+再添两类层就能拼出完整的多层感知机。按元素激活 $\mathbf Y=\boldsymbol\varphi(\mathbf X)$ 满足 $d\mathbf Y=\varphi'(\mathbf X)\odot d\mathbf X$，将 $\varphi'(\mathbf X)$ 移到内积另一侧得到 $\bar{\mathbf X}=\varphi'(\mathbf X)\odot\bar{\mathbf Y}$——即前面提到的对角雅可比矩阵直接作为掩码施加。偏置加法 $\mathbf y=\mathbf z+\mathbf b$ 满足 $d\mathbf y=d\mathbf b$，因此 $\bar{\mathbf b}=\bar{\mathbf y}$。对于小批量，偏置通过 $\mathbf Z=\mathbf X\mathbf W+\mathbf 1\mathbf b^\top$ 跨行广播，这不过是又一次矩阵乘法，给出 $\bar{\mathbf b}=\bar{\mathbf Z}^\top\mathbf 1$，即将伴随量在所有样本上求和。这三条局部规则正是 :numref:`sec_backprop` 组装多层感知机完整反向传播的基石。
 
 <!--en:416a7444-->
 它们也能让我们推导出开篇的权重梯度矩阵。在 $\mathbf x=(1,1)$ 处，从 $\bar g=1$ 开始对 :numref:`fig_mdl-cal-relu-net-jacobian` 中的网络逐层反向传播：
@@ -290,7 +290,7 @@
 ## 练习
 
 <!--en:ccf39f10-->
-1. **ReLU 网络的雅可比矩阵**。设 $\mathbf g(\mathbf x)=\mathbf W_2\,\boldsymbol\varphi(\mathbf W_1\mathbf x+\mathbf b)$，其中 $\mathbf W_1\in\mathbb R^{h\times n}$、$\mathbf b\in\mathbb R^h$、$\mathbf W_2\in\mathbb R^{m\times h}$，$\boldsymbol\varphi$ 为逐元素 ReLU。假设预激活值 $\mathbf W_1\mathbf x+\mathbf b$ 的任何分量都不为零。由 :eqref:`eq_mdl-jacobian-chain`，有 $\mathbf J_{\mathbf g}(\mathbf x)=\mathbf W_2\mathbf M(\mathbf x)\mathbf W_1$，其中对角矩阵 $\mathbf M(\mathbf x)$ 对每个活跃隐藏单元取 $1$，对每个非活跃单元取 $0$。
+1. **ReLU 网络的雅可比矩阵**。设 $\mathbf g(\mathbf x)=\mathbf W_2\,\boldsymbol\varphi(\mathbf W_1\mathbf x+\mathbf b)$，其中 $\mathbf W_1\in\mathbb R^{h\times n}$、$\mathbf b\in\mathbb R^h$、$\mathbf W_2\in\mathbb R^{m\times h}$，$\boldsymbol\varphi$ 为按元素 ReLU。假设预激活值 $\mathbf W_1\mathbf x+\mathbf b$ 的任何分量都不为零。由 :eqref:`eq_mdl-jacobian-chain`，有 $\mathbf J_{\mathbf g}(\mathbf x)=\mathbf W_2\mathbf M(\mathbf x)\mathbf W_1$，其中对角矩阵 $\mathbf M(\mathbf x)$ 对每个活跃隐藏单元取 $1$，对每个非活跃单元取 $0$。
     1. 证明对任意充分小的 $\boldsymbol\delta$，都有 $\mathbf g(\mathbf x+\boldsymbol\delta)=\mathbf g(\mathbf x)+\mathbf J_{\mathbf g}(\mathbf x)\,\boldsymbol\delta$ 精确成立，从而 :eqref:`eq_mdl-jacobian-linearization` 中的余项恒为零。对于本节在 $\mathbf x=(1,1)$ 处的 2-2-1 网络，求使该式对所有满足 $\|\boldsymbol\delta\|_\infty<r$ 的 $\boldsymbol\delta$ 均成立的最大 $r$。当 $n=m=2$ 时，小圆在 $\mathbf g$ 下的像与 :numref:`fig_mdl-cal-jacobian-ellipse` 中的像有何不同？
     1. 设在 $\mathbf x$ 处有 $k$ 个隐藏单元处于活跃状态。证明 $\operatorname{rank}\mathbf J_{\mathbf g}(\mathbf x)\le k$。当 $n=m=2$ 且 $k=1$ 时，$\mathbf x$ 周围小圆的像是什么？
     1. 描述使某个预激活值为零的输入集合。当 $\mathbf x$ 穿过该集合时，$\mathbf J_{\mathbf g}$ 会发生什么变化？
@@ -333,11 +333,11 @@
 
 <!--en:871cc9b3-->
 4. **Softmax 向量–雅可比积**。反向传播从不构造 softmax 雅可比矩阵 :eqref:`eq_mdl-softmax-jacobian`。它将概率的伴随量 $\mathbf u=\bar{\mathbf p}$ 直接映射为 logit 的伴随量 $\bar{\mathbf z}=\mathbf J_{\operatorname{softmax}}^\top\mathbf u$。
-    1. 证明 $\mathbf J_{\operatorname{softmax}}^\top\mathbf u=\mathbf p\odot\bigl(\mathbf u-(\mathbf p^\top\mathbf u)\,\mathbf 1\bigr)$，其中 $\odot$ 为逐元素乘法。对于 $n$ 个类别，比较该公式的运算量与构造 $\mathbf J_{\operatorname{softmax}}$ 再乘以 $\mathbf u$ 的运算量。
+    1. 证明 $\mathbf J_{\operatorname{softmax}}^\top\mathbf u=\mathbf p\odot\bigl(\mathbf u-(\mathbf p^\top\mathbf u)\,\mathbf 1\bigr)$，其中 $\odot$ 为按元素乘法。对于 $n$ 个类别，比较该公式的运算量与构造 $\mathbf J_{\operatorname{softmax}}$ 再乘以 $\mathbf u$ 的运算量。
     1. 自注意力对 $n\times n$ 得分矩阵 $\mathbf S$ 的每一行施加 softmax 并产生权重矩阵 $\mathbf P$。$\mathbf P$ 关于 $\mathbf S$ 的雅可比矩阵共有多少个元素？其中最多有多少个非零元素？在 float32 下取 $n=4096$ 个词元，比较完整雅可比矩阵、其非零元素以及按行应用 (a) 中公式所返回的 $\mathbf S$ 伴随量各自占用的内存。
 
 <!--en:cefb1804-->
-1. [code] **LayerNorm 的雅可比矩阵**。层归一化 :cite:`Ba.Kiros.Hinton.2016` 将 $\mathbf x\in\mathbb R^n$ 映射为 $\hat{\mathbf x}=(\mathbf x-\mu\mathbf 1)/\sigma$，其中 $\mu=\frac1n\sum_ix_i$，$\sigma^2=\frac1n\sum_i(x_i-\mu)^2>0$（不含可学习缩放与 $\epsilon$）。
+1. [code] **LayerNorm 的雅可比矩阵**。层规范化 :cite:`Ba.Kiros.Hinton.2016` 将 $\mathbf x\in\mathbb R^n$ 映射为 $\hat{\mathbf x}=(\mathbf x-\mu\mathbf 1)/\sigma$，其中 $\mu=\frac1n\sum_ix_i$，$\sigma^2=\frac1n\sum_i(x_i-\mu)^2>0$（不含可学习缩放与 $\epsilon$）。
     1. 用微分法证明 $\mathbf J=\frac1\sigma\bigl(\mathbf I-\frac1n\mathbf 1\mathbf 1^\top-\frac1n\hat{\mathbf x}\hat{\mathbf x}^\top\bigr)$。*提示*：$d\mu=\frac1n\mathbf 1^\top d\mathbf x$ 且 $d\sigma=\frac1n\hat{\mathbf x}^\top d\mathbf x$。
     1. 证明 $\mathbf 1$ 与 $\hat{\mathbf x}$ 正交且 $\|\hat{\mathbf x}\|^2=n$。推出 $\sigma\mathbf J$ 是到 $\operatorname{span}\{\mathbf 1,\hat{\mathbf x}\}$ 正交补上的正交投影，且对 $n\ge2$ 有 $\operatorname{rank}\mathbf J=n-2$。LayerNorm 无法“看见”输入的哪两种变化？为什么？
     1. 对随机 $\mathbf x\in\mathbb R^5$，将 (a) 及两个零空间向量与自动微分计算的雅可比矩阵核对，并打印 $\mathbf J$ 的特征值。
@@ -349,7 +349,7 @@
     1. 当 $\mathbf A$ 趋近奇异矩阵时，梯度的范数如何变化？这对权重矩阵接近奇异的流层意味着什么？
 
 <!--en:7e8e86cf-->
-1. **谱范数的梯度**。● 谱归一化（spectral normalization）:cite:`Miyato.Kataoka.Koyama.ea.2018` 将网络的每个权重矩阵 $\mathbf W$ 除以其最大奇异值 $\sigma_1(\mathbf W)$，因此训练需要对 $\sigma_1$ 求导。
+1. **谱范数的梯度**。● 谱规范化（spectral normalization）:cite:`Miyato.Kataoka.Koyama.ea.2018` 将网络的每个权重矩阵 $\mathbf W$ 除以其最大奇异值 $\sigma_1(\mathbf W)$，因此训练需要对 $\sigma_1$ 求导。
     1. 设 $\mathbf S$ 为实对称矩阵，具有单特征值 $\lambda$ 及单位特征向量 $\mathbf q$，将其扰动为 $\mathbf S+t\mathbf E$（$\mathbf E$ 对称）。已知由 $(\mathbf S+t\mathbf E)\mathbf q=\lambda\mathbf q$ 与 $\mathbf q^\top\mathbf q=1$ 定义的 $\lambda(t)$ 与 $\mathbf q(t)$ 在 $t=0$ 附近可微（因为 $\lambda$ 是单特征值，由隐函数定理保证）。在 $t=0$ 处对两式求导，证明 Hellmann–Feynman 定理 $\lambda'(0)=\mathbf q^\top\mathbf E\,\mathbf q$，并给出内积 $\operatorname{tr}(\mathbf A^\top\mathbf B)$ 下的 $\nabla_{\mathbf S}\lambda$。
     1. 将 (a) 应用于 $\sigma_1(\mathbf W)^2=\lambda_{\max}(\mathbf W^\top\mathbf W)$，证明当 $\sigma_1>0$ 为单奇异值时有 $\nabla_{\mathbf W}\sigma_1=\mathbf u_1\mathbf v_1^\top$，其中 $\mathbf u_1$ 与 $\mathbf v_1$ 分别为最大左、右奇异向量。为什么需要 $\sigma_1>0$？考虑 $\mathbf w=\mathbf 0$ 附近的 $\mathbf W=\mathbf w\in\mathbb R^{n\times1}$。在 NumPy 中对随机 $5\times3$ 矩阵用中心差分检验该公式。
     1. 对正负微小 $t$ 计算 $\sigma_1(\mathbf I+t\operatorname{diag}(1,-1))$。$\sigma_1$ 在 $2\times2$ 单位矩阵处可微吗？(a) 中的哪条假设在该处失效了？
@@ -458,7 +458,7 @@
 <!--en:f631a960-->
 - **2-2-1 $\mathrm{ReLU}$ 网络中的三个复合层**：
   1. 仿射层 $\mathbf{a} = \mathbf{W}_1\mathbf{x} + \mathbf{b}$ 的雅可比矩阵为 $\mathbf{J}_1 = \mathbf{W}_1$。
-  2. 逐元素 $\mathrm{ReLU}$ 层 $\mathbf{h} = \boldsymbol{\varphi}(\mathbf{a})$ 解耦各坐标，因此其雅可比矩阵为对角阵 $\mathbf{J}_2 = \operatorname{diag}(\mathbf{m})$，指示掩码 $m_i = \mathbf{1}(a_i > 0)$。
+  2. 按元素 $\mathrm{ReLU}$ 层 $\mathbf{h} = \boldsymbol{\varphi}(\mathbf{a})$ 解耦各坐标，因此其雅可比矩阵为对角阵 $\mathbf{J}_2 = \operatorname{diag}(\mathbf{m})$，指示掩码 $m_i = \mathbf{1}(a_i > 0)$。
   3. 输出层 $g = \mathbf{w}_2^\top \mathbf{h}$ 的 $1 \times 2$ 行雅可比矩阵为 $\mathbf{J}_3 = \mathbf{w}_2^\top$。
 
 <!--en:25c61bfd-->
@@ -511,7 +511,7 @@
 [一阶微分]{.kicker}
 
 <!--en:324d75e8-->
-- **第 1 步：展开 $df$**：应用线性性、矩阵乘积法则 $d(\mathbf{A}\mathbf{B}) = (d\mathbf{A})\mathbf{B} + \mathbf{A}(d\mathbf{B})$、转置 $d(\mathbf{A}^\top) = (d\mathbf{A})^\top$ 以及逐元素法则 $d\varphi(\mathbf{X}) = \varphi'(\mathbf{X})\odot d\mathbf{X}$。
+- **第 1 步：展开 $df$**：应用线性性、矩阵乘积法则 $d(\mathbf{A}\mathbf{B}) = (d\mathbf{A})\mathbf{B} + \mathbf{A}(d\mathbf{B})$、转置 $d(\mathbf{A}^\top) = (d\mathbf{A})^\top$ 以及按元素法则 $d\varphi(\mathbf{X}) = \varphi'(\mathbf{X})\odot d\mathbf{X}$。
 
 <!--en:4a59db87-->
 - **第 2 步：匹配标准内积**：整理为 $df = \langle \mathbf{M}, d\mathbf{X}\rangle = \operatorname{tr}(\mathbf{M}^\top d\mathbf{X})$，直接读出 $\nabla_{\mathbf{X}} f = \mathbf{M}$。
@@ -583,7 +583,7 @@
 - **批量矩阵乘法（$\mathbf{Y} = \mathbf{X}\mathbf{W}$）**：$\langle \bar{\mathbf{Y}}, (d\mathbf{X})\mathbf{W} + \mathbf{X}(d\mathbf{W})\rangle$ 立即给出 $\bar{\mathbf{X}} = \bar{\mathbf{Y}}\mathbf{W}^\top$ 与 $\bar{\mathbf{W}} = \mathbf{X}^\top\bar{\mathbf{Y}}$。
 
 <!--en:0cd524c4-->
-- **逐元素激活与偏置规则**：$\mathbf{Y} = \boldsymbol{\varphi}(\mathbf{X}) \implies \bar{\mathbf{X}} = \varphi'(\mathbf{X}) \odot \bar{\mathbf{Y}}$；$\mathbf{Z} = \mathbf{Y} + \mathbf{1}\mathbf{b}^\top \implies \bar{\mathbf{b}} = \bar{\mathbf{Z}}^\top\mathbf{1}$。
+- **按元素激活与偏置规则**：$\mathbf{Y} = \boldsymbol{\varphi}(\mathbf{X}) \implies \bar{\mathbf{X}} = \varphi'(\mathbf{X}) \odot \bar{\mathbf{Y}}$；$\mathbf{Z} = \mathbf{Y} + \mathbf{1}\mathbf{b}^\top \implies \bar{\mathbf{b}} = \bar{\mathbf{Z}}^\top\mathbf{1}$。
 
 <!--en:4ed495b8-->
 ::: {.slide title="在代码中捕获方阵转置错误"}
@@ -673,7 +673,7 @@
 1. 应用迹移动法则得 $d\ell = \langle \mathbf{R}\mathbf{V}^\top, d\mathbf{U}\rangle + \langle \mathbf{U}^\top\mathbf{R}, d\mathbf{V}\rangle$，因此 $\nabla_{\mathbf{U}}\ell = \mathbf{R}\mathbf{V}^\top \in \mathbb{R}^{m \times r}$ 且 $\nabla_{\mathbf{V}}\ell = \mathbf{U}^\top\mathbf{R} \in \mathbb{R}^{r \times n}$（两者均与各自变量形状一致）。
 
 <!--en:16ff99d8-->
-2. 改写为 $(\operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top)\mathbf{u}$ $= \mathbf{p} \odot \bigl(\mathbf{u} - (\mathbf{p}^\top\mathbf{u})\mathbf{1}\bigr)$ 只需一次点积 $\mathbf{p}^\top\mathbf{u}$、一次广播减法和一次逐元素乘法：**$O(C)$ 时间与内存**，而非 $O(C^2)$。
+2. 改写为 $(\operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top)\mathbf{u}$ $= \mathbf{p} \odot \bigl(\mathbf{u} - (\mathbf{p}^\top\mathbf{u})\mathbf{1}\bigr)$ 只需一次点积 $\mathbf{p}^\top\mathbf{u}$、一次广播减法和一次按元素乘法：**$O(C)$ 时间与内存**，而非 $O(C^2)$。
 
 <!--en:208a945b-->
 3. **没有任何参数**：$\bar{\mathbf{W}}_1$ 的第 2 行为 $(0, 0)$，$\bar{b}_2 = 0$（因为 $m_2 = 0$），且 $\bar{w}_{2,2} = h_2 = 0$。若一个 $\mathrm{ReLU}$ 单元在整个训练集上均为负，梯度下降将永远不会更新其权重（“死 $\mathrm{ReLU}$”）。
@@ -703,7 +703,7 @@
 | **批量线性层** | $\mathbf{Y} = \mathbf{X}\mathbf{W} + \mathbf{1}\mathbf{b}^\top$ | $\bar{\mathbf{X}} = \bar{\mathbf{Y}}\mathbf{W}^\top$，$\bar{\mathbf{W}} = \mathbf{X}^\top\bar{\mathbf{Y}}$，$\bar{\mathbf{b}} = \bar{\mathbf{Y}}^\top\mathbf{1}$ |
 
 <!--en:a29b74ac-->
-| **逐元素激活** | $\mathbf{Y} = \boldsymbol{\varphi}(\mathbf{X})$ | $\bar{\mathbf{X}} = \varphi'(\mathbf{X}) \odot \bar{\mathbf{Y}}$（$O(n)$ 运算的对角掩码） |
+| **按元素激活** | $\mathbf{Y} = \boldsymbol{\varphi}(\mathbf{X})$ | $\bar{\mathbf{X}} = \varphi'(\mathbf{X}) \odot \bar{\mathbf{Y}}$（$O(n)$ 运算的对角掩码） |
 
 <!--en:f93de165-->
 | **Softmax 与交叉熵** | $\mathbf{p} = \operatorname{softmax}(\mathbf{z})$，$\ell = -\mathbf{y}^\top\log\mathbf{p}$ | $\mathbf{J}_{\operatorname{softmax}} = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$；$\nabla_{\mathbf{z}}\ell = \mathbf{p} - \mathbf{y}$（当 $\sum_i y_i = 1$） |

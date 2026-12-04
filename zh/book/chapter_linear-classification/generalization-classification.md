@@ -72,7 +72,7 @@
 当新候选模型根据先前测试分数*自适应地*选出时，选择偏差会变得危险得多 :cite:`Dwork.Feldman.Hardt.ea.2015`。一旦测试集反馈参与指导模型设计，分类器就不再独立于 $\mathcal{D}$，并集界 :eqref:`eq_generalization-classification-union` 彻底失效。仿照 :citet:`Blum.Hardt.2015`，我们仅取上面前 $1{,}000$ 个随机抛硬币猜测器，挑出在测试集上恰好高于 $0.50$ 的那些，并对每个测试样本取它们的多数投票，看看会发生什么：
 
 <!--en:b29a84a8-->
-从未见过任何单个测试标签，仅凭 $1{,}000$ 次标量准确率查询，纯抛硬币猜测器的多数投票就将测试准确率拉升到 $\sim 70\%$，而在任何新数据上的总体准确率依然只有 $50\%$。（事实上，$O(n)$ 次查询就能重构出全部测试标签；见 :exref:`ex_generalization-classification-leaking-test-set`。）正因如此，超参数调优和架构探索必须在验证集上进行（见 :exref:`ex_generalization-classification-validation-split`），把测试集留给一次性的最终评估。
+从未见过任何单个测试标签，仅凭 $1{,}000$ 次标量准确率查询，纯抛硬币猜测器的多数投票就将测试准确率拉升到 $\sim 70\%$，而在任何新数据上的总体准确率依然只有 $50\%$。（事实上，$O(n)$ 次查询就能重构出全部测试标签；见练习 :exref:`ex_generalization-classification-leaking-test-set`。）正因如此，超参数调优和架构探索必须在验证集上进行（见练习 :exref:`ex_generalization-classification-validation-split`），把测试集留给一次性的最终评估。
 
 <!--en:a894358c-->
 十年的反复复用对标准基准造成了多大破坏？当 :citet:`Recht.Roelofs.Schmidt.ea.2019` 为 CIFAR-10 和 ImageNet 收集全新测试集时，准确率下降了 $3$ 到 $15$ 个百分点，但各模型的排序几乎没有变化。上述最坏情形虽然可能发生，日常模型开发对这些测试集的过拟合程度远低于理论上限；准确率下降本身更应归因于数据分布的细微变化，这正是 :numref:`sec_environment-and-distribution-shift` 的主题。
@@ -96,7 +96,7 @@
 - **平面（$\mathbb{R}^2$）中直线的 VC 维为 $3$**（:numref:`fig_mdl-clf-shattering`）：任意三个不共线的点都可用直线以全部 $2^3 = 8$ 种方式打散，而 $\mathbb{R}^2$ 中没有任何四个点能被打散（分开凸四边形的对角顶点需要穿过对角线，而包含三角形三个顶点的半平面必然包含三角形内部的任意一点）。
 
 <!--en:1e20371c-->
-- **$\mathbb{R}^d$ 中线性半空间的 VC 维为 $d + 1$**（见 :exref:`ex_generalization-classification-linear-vc`）：它们可以打散原点与 $d$ 个标准基向量，而由 Radon 定理，$\mathbb{R}^d$ 中任意 $d + 2$ 个点都无法被打散。
+- **$\mathbb{R}^d$ 中线性半空间的 VC 维为 $d + 1$**（见练习 :exref:`ex_generalization-classification-linear-vc`）：它们可以打散原点与 $d$ 个标准基向量，而由 Radon 定理，$\mathbb{R}^d$ 中任意 $d + 2$ 个点都无法被打散。
 
 <!--en:92f4365d-->
 - **无约束查表记忆器的 $v = \infty$**：它们能打散任意有限个互异点组成的集合。

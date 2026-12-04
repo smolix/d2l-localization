@@ -191,7 +191,7 @@ MMD 与 $W_1$ 都不依赖密度比 $p/q$。相反，MMD 比较 $P$ 与 $Q$ 对�
 令人惊喜的是，正则化问题几乎可以闭式求解。构造 拉格朗日函数（:numref:`subsec_mdl-dual-problem`），为每个行和约束 $\sum_j \gamma_{ij} = p_i$ 引入乘子 $\xi_i$，为每个列和约束 $\sum_i \gamma_{ij} = q_j$ 引入乘子 $\zeta_j$，令关于 $\gamma_{ij}$ 的导数为零得 $C_{ij} + \varepsilon \log \gamma_{ij} - \xi_i - \zeta_j = 0$，即 $\gamma_{ij} = e^{-(C_{ij} - \xi_i - \zeta_j)/\varepsilon}$。每条路径承载的质量随其代价 $C_{ij}$ 超出 $\xi_i + \zeta_j$ 的幅度（以 $\varepsilon$ 为单位）呈指数衰减。写成矩阵形式为
 
 <!--en:4fe4f3a8-->
-其中 $\mathbf{a} = e^{\boldsymbol{\xi}/\varepsilon}$ 与 $\mathbf{b} = e^{\boldsymbol{\zeta}/\varepsilon}$ 是正缩放向量。正则化计划无非是将 *Gibbs 核* $\mathbf{K}$（一个正权重矩阵，与 MMD 的核函数无关）逐行逐列重新缩放。剩下的唯一未知量是 $\mathbf{a}$ 与 $\mathbf{b}$，而每组边缘约束各自确定其中一个：固定 $\mathbf{b}$ 时，逐元素置 $\mathbf{a} = \mathbf{p} / (\mathbf{K}\mathbf{b})$ 可满足行和 $\mathbf{p}$；固定 $\mathbf{a}$ 时，置 $\mathbf{b} = \mathbf{q} / (\mathbf{K}^\top \mathbf{a})$ 可满足列和 $\mathbf{q}$。
+其中 $\mathbf{a} = e^{\boldsymbol{\xi}/\varepsilon}$ 与 $\mathbf{b} = e^{\boldsymbol{\zeta}/\varepsilon}$ 是正缩放向量。正则化计划无非是将 *Gibbs 核* $\mathbf{K}$（一个正权重矩阵，与 MMD 的核函数无关）逐行逐列重新缩放。剩下的唯一未知量是 $\mathbf{a}$ 与 $\mathbf{b}$，而每组边缘约束各自确定其中一个：固定 $\mathbf{b}$ 时，按元素置 $\mathbf{a} = \mathbf{p} / (\mathbf{K}\mathbf{b})$ 可满足行和 $\mathbf{p}$；固定 $\mathbf{a}$ 时，置 $\mathbf{b} = \mathbf{q} / (\mathbf{K}^\top \mathbf{a})$ 可满足列和 $\mathbf{q}$。
 
 <!--en:9149ad5e-->
 **Sinkhorn 迭代**交替执行这两步更新——先更新 $\mathbf{b}$ 再更新 $\mathbf{a}$——直到两个边缘分布都匹配。更新 $\mathbf{a}$ 后行和精确满足，因此当列和与 $\mathbf{q}$ 的误差在 $10^{-9}$ 以内时即可停止。每步只需两次矩阵向量乘积，使算法在 GPU 上极快且易于反向传播求导。下文我们报告*熵代价*（entropic cost），即正则化计划的传输代价 $\sum_{ij} (\gamma_\varepsilon)_{ij} C_{ij}$（不含熵惩罚项）。当 $\varepsilon \to 0$ 时，该代价趋近于精确的未正则化最优值，但收敛速度急剧变慢 :cite:`Peyre.Cuturi.2019` 且 $\mathbf{K}$ 的元素可能下溢；因此生产级实现都在对数空间中操作 $\log \mathbf{a}$ 与 $\log \mathbf{b}$（练习 :exref:`ex_mdl-divergences-distances-sinkhorn-divergences`b）。
@@ -310,7 +310,7 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
 [统一检验函数比较]{.kicker}
 
 <!--en:54c2f5b1-->
-**积分概率度量（IPM）**在一类对称检验函数（“审计员”）$g$ 的集合 $\mathcal{G}$ 上比较 $P$ 与 $Q$：
+**积分概率度量**（IPM）在一类对称检验函数（“审计员”）$g$ 的集合 $\mathcal{G}$ 上比较 $P$ 与 $Q$：
 
 <!--en:8aa71ed8-->
 - **$\mathcal{G}$ 的三种选择**：有界 $|g| \le \tfrac12$ 给出 **TV**；RKHS 单位球 $\|\mathbf{w}\|_2 \le 1$ 给出 **MMD**（闭式解）；1-Lipschitz 函数 $\textrm{Lip}_1$ 给出 **Wasserstein $W_1$**（WGAN）。
@@ -496,7 +496,7 @@ MMD 与 $W_1$ 恰好各占了两条要求的一半。固定核定义了一个小
   $$\gamma_{ij} = e^{\xi_i/\varepsilon} e^{-C_{ij}/\varepsilon} e^{\zeta_j/\varepsilon} \iff \boldsymbol{\gamma}_\varepsilon = \textrm{diag}(\mathbf{a})\,\mathbf{K}\,\textrm{diag}(\mathbf{b}), \qquad K_{ij} = e^{-C_{ij}/\varepsilon}$$
 
 <!--en:f571ab7c-->
-- 最优正则化耦合只是将逐元素 **Gibbs 核** $\mathbf{K} = e^{-\mathbf{C}/\varepsilon}$ 按正行、列向量 $\mathbf{a}, \mathbf{b} > \mathbf{0}$ 缩放。
+- 最优正则化耦合只是将按元素 **Gibbs 核** $\mathbf{K} = e^{-\mathbf{C}/\varepsilon}$ 按正行、列向量 $\mathbf{a}, \mathbf{b} > \mathbf{0}$ 缩放。
 
 <!--en:6c6b1d37-->
 ::: {.slide title="Sinkhorn 矩阵缩放与 ε 权衡"}

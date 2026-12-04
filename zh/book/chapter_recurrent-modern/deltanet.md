@@ -17,13 +17,13 @@
 首先我们来量化键被重绑定时加性写入的失效程度。若单位键 $\mathbf{k}$ 被依次写入 $R$ 次，对应值为 $\mathbf{v}^{(1)}, \ldots, \mathbf{v}^{(R)}$，加性记忆将返回它们的无权之和：
 
 <!--en:cff7d725-->
-外加跨键干扰 $\sum_i (\mathbf{k}_i^\top \mathbf{k})\mathbf{v}_i$。标量衰减 $a_t \in (0, 1)$ 固然能相对于新值削弱旧值，但它会无差别地衰减*所有*同龄的键——让只写入过一次的事实与重绑定键的陈旧值以同样快的速度淡出（:exref:`ex_dn-decay`）。
+外加跨键干扰 $\sum_i (\mathbf{k}_i^\top \mathbf{k})\mathbf{v}_i$。标量衰减 $a_t \in (0, 1)$ 固然能相对于新值削弱旧值，但它会无差别地衰减*所有*同龄的键——让只写入过一次的事实与重绑定键的陈旧值以同样快的速度淡出（练习 :exref:`ex_dn-decay`）。
 
 <!--en:f3e9a211-->
 为了将重绑定与跨键干扰隔离开来，`overwrite_recall` 在 $\mathbb{R}^{64}$ 中测试 8 个两两标准正交的键，每个键写入 $R \in \{1, 2, 4, 8\}$ 次（值取自 32 向量单位码本），并统计 $\mathbf{S}\mathbf{k}$ 的最近码本邻居与最新值 $\mathbf{v}^{(R)}$ 相匹配的频率。
 
 <!--en:b915f5a8-->
-即使 $\mathbb{R}^{64}$ 中的 8 个标准正交键之间零干扰，加性召回率仍从 $R = 1$ 时的 $1.00$ 跌至 $R = 2$ 时的 $0.51$（在两个叠加值之间抛硬币）以及 $R = 8$ 时的 $0.21$（:exref:`ex_dn-order`）。
+即使 $\mathbb{R}^{64}$ 中的 8 个标准正交键之间零干扰，加性召回率仍从 $R = 1$ 时的 $1.00$ 跌至 $R = 2$ 时的 $0.51$（在两个叠加值之间抛硬币）以及 $R = 8$ 时的 $0.21$（练习 :exref:`ex_dn-order`）。
 
 <!--en:8acc7bc5-->
 ## 将写入视为梯度步
@@ -146,7 +146,7 @@
 ### 重绑定
 
 <!--en:b55ef495-->
-训练好的 `GatedDeltaNet` 层能否在 `GatedLinearAttention` 吃力的键重绑定任务上实现覆盖？我们在 `d2l.associative_recall` 上测试单块 `SeqLM`（$d = 64$，4 个 16 维头，初始衰减时间尺度 $[256, 2048]$），任务包含从 128 个键中抽取的 16 个键和 16 类值，其中 8 个键在初次绑定仅 2 次写入后即被重绑定为新值（`num_rebound=8, gap=2`）。保持较短间隔可确保两次绑定的年龄几乎相同，使基于年龄的全局衰减难以在不遗忘单次写入键的前提下区分新旧值。（这里使用单块，是因为两块加性模型可以跨深度近似一步 Delta 更新；参见 :exref:`ex_dn-rebinding`。）
+训练好的 `GatedDeltaNet` 层能否在 `GatedLinearAttention` 吃力的键重绑定任务上实现覆盖？我们在 `d2l.associative_recall` 上测试单块 `SeqLM`（$d = 64$，4 个 16 维头，初始衰减时间尺度 $[256, 2048]$），任务包含从 128 个键中抽取的 16 个键和 16 类值，其中 8 个键在初次绑定仅 2 次写入后即被重绑定为新值（`num_rebound=8, gap=2`）。保持较短间隔可确保两次绑定的年龄几乎相同，使基于年龄的全局衰减难以在不遗忘单次写入键的前提下区分新旧值。（这里使用单块，是因为两块加性模型可以跨深度近似一步 Delta 更新；参见练习 :exref:`ex_dn-rebinding`。）
 
 <!--en:5a3d9dae-->
 借助 `recall_by_kind` 分别统计重绑定键（`rebound`）与仅写入一次的键（`~rebound`）上的准确率，我们在 16 对重绑定任务上对 `GatedLinearAttention` 与 `GatedDeltaNet` 各训练两个随机种子：
@@ -173,7 +173,7 @@ GRU 像程序一样解决这一任务：它的门能看到前一状态 $\mathbf{
 GRU 在两次运行中无论训练长度内外均在每个位置完全正确。minGRU 与 sigmoid Delta 法则则不然：在前 64 个位置上它们高于随机猜测（minGRU 略高于 $0.5$，门控 DeltaNet 约为 $0.75$ 到 $0.8$），但两者都未学到规则——超过位置 64 后两者均跌至 $0.50$，等同于抛硬币。将写入强度翻倍彻底改变了局面：`GatedDeltaNetReflect` 在训练长度上达到 $1.00$，并在延伸至 256 比特时保持这一准确率。这是典型结果而非侥幸：在另外约五十次运行中，除一次外其余全部实现了这种泛化，而那唯一一次例外在位置 64 之后仍取得了约 $0.9$ 的准确率。由此可见，线性本身并非障碍；线性循环放弃的是依赖状态的更新，而矩阵记忆能否照样追踪状态，取决于其转移矩阵的特征值范围。minGRU 既没有负特征值，也没有能看见状态的门，即使叠加第二个模块也补不上缺失的负号，因此模型失败。
 
 <!--en:c4603589-->
-不过反射机制相当精细：翻倍的 sigmoid 只能逼近 $\beta_t = 2$，因此每次翻转仍会略微缩小存储的比特，未能足够逼近 2 的运行在长串上会损失准确率（:exref:`ex_dn-parity`）。更复杂的状态追踪（如在多次交换中追踪多个杯子）则需要在每个词元上执行不止一次反射。
+不过反射机制相当精细：翻倍的 sigmoid 只能逼近 $\beta_t = 2$，因此每次翻转仍会略微缩小存储的比特，未能足够逼近 2 的运行在长串上会损失准确率（练习 :exref:`ex_dn-parity`）。更复杂的状态追踪（如在多次交换中追踪多个杯子）则需要在每个词元上执行不止一次反射。
 
 <!--en:31afd808-->
 ## 将记忆视为回归
@@ -188,13 +188,13 @@ GRU 在两次运行中无论训练长度内外均在每个位置完全正确。m
 - **线性注意力**仅保留第一个因子，即未归一化的交叉矩 $\mathbf{V}_t^\top \mathbf{K}_t = \sum_{s \le t} \mathbf{v}_s \mathbf{k}_s^\top$，省略了用于对重叠键去相关的 Gram 矩阵逆 $(\mathbf{K}_t^\top \mathbf{K}_t)^{-1}$。
 
 <!--en:af53bcef-->
-- **Delta 法则**在每个词元上朝着 :eqref:`eq_dn-least-squares` 执行一步在线随机梯度下降，而**门控 DeltaNet** 则在每步之前额外引入权重衰减（$a_t < 1$）。将显式梯度步替换为近端隐式步 $\arg\min_{\mathbf{S}} \frac{1}{2}\|\mathbf{S} - \mathbf{S}_{t-1}\|^2 + \frac{\beta_t}{2}\|\mathbf{S}\mathbf{k}_t - \mathbf{v}_t\|^2$ 会得到 Longhorn :cite:`Liu.Wang.Wu.ea.2024` 的归一化步长 $\beta_t / (1 + \beta_t\|\mathbf{k}_t\|^2)$（:exref:`ex_dn-implicit`），而显式维护 $(\mathbf{K}_t^\top \mathbf{K}_t + \lambda\mathbf{I})^{-1}$ 则得到递推最小二乘（:exref:`ex_dn-rls`）。
+- **Delta 法则**在每个词元上朝着 :eqref:`eq_dn-least-squares` 执行一步在线随机梯度下降，而**门控 DeltaNet** 则在每步之前额外引入权重衰减（$a_t < 1$）。将显式梯度步替换为近端隐式步 $\arg\min_{\mathbf{S}} \frac{1}{2}\|\mathbf{S} - \mathbf{S}_{t-1}\|^2 + \frac{\beta_t}{2}\|\mathbf{S}\mathbf{k}_t - \mathbf{v}_t\|^2$ 会得到 Longhorn :cite:`Liu.Wang.Wu.ea.2024` 的归一化步长 $\beta_t / (1 + \beta_t\|\mathbf{k}_t\|^2)$（练习 :exref:`ex_dn-implicit`），而显式维护 $(\mathbf{K}_t^\top \mathbf{K}_t + \lambda\mathbf{I})^{-1}$ 则得到递推最小二乘（练习 :exref:`ex_dn-rls`）。
 
 <!--en:83f55fe6-->
 - **Softmax 注意力**在查询时对全部已存键值对执行*非参数* Nadaraya–Watson 核回归（:numref:`sec_attention-pooling`），避免了参数化压缩，代价是 $O(t)$ 的 KV 缓存。
 
 <!--en:ab92c337-->
-精确拟合也可以逐对实时更新。每一对新键值仅以秩一项 $\mathbf{k}_t\mathbf{k}_t^\top$ 改变 $\mathbf{K}_t^\top \mathbf{K}_t$，因此 Sherman–Morrison 公式（:numref:`subsec_mdl-block-matrices`）无需重新求逆即可更新逆矩阵。这正是递推最小二乘，它在记忆矩阵之外额外携带一个大小为 $d_k \times d_k$ 的第二状态（:exref:`ex_dn-rls`）。
+精确拟合也可以逐对实时更新。每一对新键值仅以秩一项 $\mathbf{k}_t\mathbf{k}_t^\top$ 改变 $\mathbf{K}_t^\top \mathbf{K}_t$，因此 Sherman–Morrison 公式（:numref:`subsec_mdl-block-matrices`）无需重新求逆即可更新逆矩阵。这正是递推最小二乘，它在记忆矩阵之外额外携带一个大小为 $d_k \times d_k$ 的第二状态（练习 :exref:`ex_dn-rls`）。
 
 <!--en:c87f7ae0-->
 :将记忆视为对已读键值对的回归。

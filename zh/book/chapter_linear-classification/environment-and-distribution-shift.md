@@ -125,7 +125,7 @@
 设 $\mathbf{C} \in \mathbb{R}^{q \times q}$ 为 :numref:`sec_softmax_scratch` 中源分类器的列归一化混淆矩阵，其元素 $C_{ij} = P_S(\hat{c} = i \mid y = j)$ 在带标签源验证集上估计得到。因为 $\hat{c}$ 仅是 $\mathbf{x}$ 的函数，且在标签偏移下 $p(\mathbf{x} \mid y)$ 不变，所以 $P_T(\hat{c} = i \mid y = j) = C_{ij}$ 在目标域同样成立。由全概率公式，无标签目标输入上各类别预测频率组成的向量 $\boldsymbol{\mu} \in \mathbb{R}^q$ 满足 :cite:`Saerens.Latinne.Decaestecker.2002,Lipton.Wang.Smola.2018`
 
 <!--en:46921c63-->
-只要 $\mathbf{C}$ 可逆（只要分类器在每个类别上的正确率都超过一半，即 $C_{jj} > 1/2$ 即可保证；见 :exref:`ex_environment-and-distribution-shift-label-shift-system`），求解这个 $q \times q$ 线性方程组 $\hat{\mathbf{p}}_T = \mathbf{C}^{-1}\boldsymbol{\mu}$ 就能在不需要任何目标标签的情况下恢复未知的目标类别比例。此外，如果源分类器输出的概率近似源后验分布 $p_S(y \mid \mathbf{x})$（这一要求比 :numref:`sec_classification` 中的最高类别校准更强），则根据贝叶斯定理，无需重新训练，只需给每个类别的 logit 加上对数先验偏移 $\log(\hat{p}_T(y) / p_S(y))$，即可立即将其预测适配到目标域。
+只要 $\mathbf{C}$ 可逆（只要分类器在每个类别上的正确率都超过一半，即 $C_{jj} > 1/2$ 即可保证；见练习 :exref:`ex_environment-and-distribution-shift-label-shift-system`），求解这个 $q \times q$ 线性方程组 $\hat{\mathbf{p}}_T = \mathbf{C}^{-1}\boldsymbol{\mu}$ 就能在不需要任何目标标签的情况下恢复未知的目标类别比例。此外，如果源分类器输出的概率近似源后验分布 $p_S(y \mid \mathbf{x})$（这一要求比 :numref:`sec_classification` 中的最高类别校准更强），则根据贝叶斯定理，无需重新训练，只需给每个类别的 logit 加上对数先验偏移 $\log(\hat{p}_T(y) / p_S(y))$，即可立即将其预测适配到目标域。
 
 <!--en:26d47f84-->
 下面在 Fashion-MNIST 上检验混淆矩阵求逆与贝叶斯 logit 调整。我们先在均衡训练集上训练 `d2l.SoftmaxRegression`，并收集验证集上的 logit `O`、标签 `y` 与预测类别 `pred = O.argmax(axis=1)`：
@@ -179,7 +179,7 @@
    :exlabel:`ex_environment-and-distribution-shift-label-shift-system`
 
 <!--en:1b4b48e6-->
-1. [code] **学到的权重与真实权重**。● 沿用 :exref:`ex_environment-and-distribution-shift-when-reweighting-fails` 中对目标均值 $(s, 0)$ 的扫描。
+1. [code] **学到的权重与真实权重**。● 沿用练习 :exref:`ex_environment-and-distribution-shift-when-reweighting-fails` 中对目标均值 $(s, 0)$ 的扫描。
     1. 推导真实对数密度比 $\log(p_T(\mathbf{x})/p_S(\mathbf{x}))$ 关于 $s$ 的表达式，并在每个 $s$ 上与学到的 $h$ 比较。解释为什么当 $s$ 较大时，域分类器能达到很高准确率，而 $h$ 却远离真实对数密度比。
     1. 证明在源分布下真实权重满足 $\mathbb{E}[\beta(\mathbf{x})] = 1$ 和 $\mathbb{E}[\beta(\mathbf{x})^2] = e^{s^2}$，因此 $n$ 较大时其有效样本量约为 $n e^{-s^2}$。对 $n = 1000$ 和 $s = 1, 2, 3$ 计算该值。
     1. 对每个 $s$，在实际源样本上计算真实权重和学到权重的有效样本量。解释为什么在 $s = 2$ 时样本估计值通常远大于 $1000\, e^{-4} \approx 18$，以及这对仅凭样本判断重加权拟合的可靠性意味着什么。在 $c = 5$ 处截断能弥补样本量不足吗？

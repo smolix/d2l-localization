@@ -59,7 +59,7 @@
 2. **线性反馈增益**：最优策略 $\pi_t^*(\mathbf{x}) = -\mathbf{K}_t \mathbf{x}$ 关于状态呈线性，且增益矩阵 $\mathbf{K}_t \in \mathbb{R}^{m \times d}$ 仅取决于 $(\mathbf{A}, \mathbf{B}, \mathbf{Q}, \mathbf{R})$，与初始状态 $\mathbf{x}_0$ 无关。
 
 <!--en:f5827be8-->
-3. **确定性等价**：即便在状态转移中加入协方差为 $\boldsymbol{\Sigma}$ 的零均值独立噪声 $\mathbf{w}_t$（$\mathbf{x}_{t+1} = \mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t + \mathbf{w}_t$），交叉项 $\mathbb{E}[\mathbf{w}_t^\top \mathbf{P}_{t+1}(\mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t)]$ 仍为零，这仅给价值函数增加一个常数 $\textrm{tr}(\mathbf{P}_{t+1}\boldsymbol{\Sigma})$，而最优反馈矩阵 $\mathbf{K}_t$ 保持不变（:exref:`ex_optimal-control-certainty-equivalence`）。
+3. **确定性等价**：即便在状态转移中加入协方差为 $\boldsymbol{\Sigma}$ 的零均值独立噪声 $\mathbf{w}_t$（$\mathbf{x}_{t+1} = \mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t + \mathbf{w}_t$），交叉项 $\mathbb{E}[\mathbf{w}_t^\top \mathbf{P}_{t+1}(\mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t)]$ 仍为零，这仅给价值函数增加一个常数 $\textrm{tr}(\mathbf{P}_{t+1}\boldsymbol{\Sigma})$，而最优反馈矩阵 $\mathbf{K}_t$ 保持不变（练习 :exref:`ex_optimal-control-certainty-equivalence`）。
 
 <!--en:02354bfa-->
 当视界 $H \to \infty$ 时（在标准的可控性与可观性条件下），$\mathbf{P}_t$ 收敛到*离散代数里卡蒂方程*（Discrete Algebraic Riccati Equation，DARE）的稳态解 $\mathbf{P}_\infty$，而时不变控制器 $\mathbf{u}_t = -\mathbf{K}_\infty \mathbf{x}_t$ 使闭环动力学 $\mathbf{x}_{t+1} = (\mathbf{A} - \mathbf{B}\mathbf{K}_\infty)\mathbf{x}_t$ 稳定，即 $\mathbf{A} - \mathbf{B}\mathbf{K}_\infty$ 的所有特征值都严格落在单位圆内，$\rho(\mathbf{A} - \mathbf{B}\mathbf{K}_\infty) < 1$。
@@ -86,7 +86,7 @@
 现在考虑一个将贯穿本章其余部分及 :numref:`chap_deep_rl` 的物理基准：倒立摆（`Pendulum-v1`）。一根质量 $m = 1$、长度 $l = 1$ 的刚性杆一端铰接，在重力加速度 $g = 10$ 作用下受有界电机力矩 $u_t \in [-2, 2]$ 驱动。其连续状态为 $\mathbf{x}_t = (\vartheta_t, \dot\vartheta_t)^\top$，其中 $\vartheta_t$ 是相对于竖直向上方向的夹角（$\vartheta = 0$ 为直立，$\vartheta = \pi$ 为竖直下垂），$\dot\vartheta_t \in [-8, 8]$ 为角速度。由于水平位置（$\vartheta = \pi/2$）处的峰值重力矩为 $mgl/2 = 5 > 2$，该电机是*欠驱动*（underactuated）的：它无法靠一次发力把摆杆直接从底部举到顶部。在单个仿真时间步 $\Delta t = 0.05\text{ s}$ 上，半隐式欧拉转移 $\mathbf{x}_{t+1} = f(\mathbf{x}_t, u_t)$ 为
 
 <!--en:4ad09bd2-->
-其中角速度截断在 $[-8, 8]$ 内。每一步产生二次阶段代价 $c(\vartheta_t, \dot\vartheta_t, u_t) = \vartheta_t^2 + 0.1\,\dot\vartheta_t^2 + 0.001\,u_t^2$（$\vartheta_t$ 卷绕至 $[-\pi, \pi]$，对应 $\mathbf{Q} = \textrm{diag}(1.0, 0.1)$ 与 $\mathbf{R} = [[0.001]]$），等价于发出奖励 $r_t = -c(\vartheta_t, \dot\vartheta_t, u_t)$。标准基准回合持续 $200$ 步（$10\text{ s}$）：不受控摆杆得分大约在 $-1{,}200$ 到 $-1{,}500$ 之间，而能够起摆并在顶部保持直立平衡的控制器在基准随机起点上的平均得分约为 $-200$ 或更高。这里我们直接利用已知运动方程 :eqref:`eq_pendulum_discrete` 进行规划；:numref:`sec_deeprl`、:numref:`sec_sac` 与 :numref:`sec_model_based` 将回到同一个倒立摆基准，届时智能体必须在未知物理规律的情况下行动或学习动力学模型。
+其中角速度截断在 $[-8, 8]$ 内。每一步产生二次阶段代价 $c(\vartheta_t, \dot\vartheta_t, u_t) = \vartheta_t^2 + 0.1\,\dot\vartheta_t^2 + 0.001\,u_t^2$（$\vartheta_t$ 卷绕至 $[-\pi, \pi]$，对应 $\mathbf{Q} = \textrm{diag}(1.0, 0.1)$ 与 $\mathbf{R} = [[0.001]]$），等价于发出奖励 $r_t = -c(\vartheta_t, \dot\vartheta_t, u_t)$。标准基准回合持续 $200$ 步（$10\text{ s}$）：不受控摆杆得分大约在 $-1{,}200$ 到 $-1{,}500$ 之间，而能够起摆并在顶部保持直立平衡的控制器在基准随机起点上的平均得分约为 $-200$ 或更高。这里我们直接利用已知运动方程（:eqref:`eq_pendulum_discrete`）进行规划；:numref:`sec_deeprl`、:numref:`sec_sac` 与 :numref:`sec_model_based` 将回到同一个倒立摆基准，届时智能体必须在未知物理规律的情况下行动或学习动力学模型。
 
 <!--en:8552cd51-->
 直立姿态 $\mathbf{x}^* = (0, 0)^\top$ 配合零力矩 $u^* = 0$ 是一个不动点，满足 $f(\mathbf{x}^*, u^*) = \mathbf{x}^*$。在任意参考对 $(\bar{\mathbf{x}}, \bar{u})$ 附近，一阶泰勒展开用偏差 $\delta\mathbf{x}_t = \mathbf{x}_t - \bar{\mathbf{x}}$ 和 $\delta u_t = u_t - \bar{u}$ 上的局部线性模型来近似非线性转移：

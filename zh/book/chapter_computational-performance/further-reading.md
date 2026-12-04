@@ -62,7 +62,7 @@ Roofline 分析原封不动地适用于 :numref:`tab_gpu_specs` 之外的加速�
 ### 编写融合内核
 
 <!--en:342bd9f6-->
-:numref:`sec_compilation` 中的编译器能够融合逐元素链与归约（PyTorch 2 见 :cite:`Ansel.Yang.He.ea.2024`），但无法自动发现如 FlashAttention 这类分块算法重写。Triton :cite:`Tillet.Kung.Cox.2019`（以及 JAX 的 Pallas）以张量分块作为编程单元：作者指定分块方式与片上缓冲，而编译器负责管理线程、向量指令与共享内存。FlashAttention-2 :cite:`Dao.2024` 跨查询分块并行，FlashAttention-3 :cite:`Shah.Bikshandi.Zhang.ea.2024` 则在 Hopper GPU 上将数据搬运与张量核心乘加及指数运算重叠，并加入了 fp8 支持。
+:numref:`sec_compilation` 中的编译器能够融合按元素链与归约（PyTorch 2 见 :cite:`Ansel.Yang.He.ea.2024`），但无法自动发现如 FlashAttention 这类分块算法重写。Triton :cite:`Tillet.Kung.Cox.2019`（以及 JAX 的 Pallas）以张量分块作为编程单元：作者指定分块方式与片上缓冲，而编译器负责管理线程、向量指令与共享内存。FlashAttention-2 :cite:`Dao.2024` 跨查询分块并行，FlashAttention-3 :cite:`Shah.Bikshandi.Zhang.ea.2024` 则在 Hopper GPU 上将数据搬运与张量核心乘加及指数运算重叠，并加入了 fp8 支持。
 
 <!--en:090623ed-->
 ### 大规模编译耗时

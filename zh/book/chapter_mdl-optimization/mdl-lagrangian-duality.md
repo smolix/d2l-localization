@@ -433,7 +433,7 @@
 <!--en:3cb5eba8-->
 1. **共轭对**。根据 :eqref:`eq_mdl-opt-conjugate` 计算以下各函数的共轭。
     1. $f(\mathbf{x}) = \lambda\|\mathbf{x}\|_1$，其中 $\lambda > 0$。
-    1. $f(\mathbf{x}) = \tfrac12 \mathbf{x}^\top \mathbf{A} \mathbf{x}$，其中 $\mathbf{A} \succ 0$。Fenchel–Young 不等式 :eqref:`eq_mdl-opt-fenchel-young` 对这一对共轭断言了什么？
+    1. $f(\mathbf{x}) = \tfrac12 \mathbf{x}^\top \mathbf{A} \mathbf{x}$，其中 $\mathbf{A} \succ 0$。Fenchel–Young 不等式（:eqref:`eq_mdl-opt-fenchel-young`）对这一对共轭断言了什么？
     1. $\mathbb{R}$ 上的 softplus 函数 $f(t) = \log(1 + e^t)$。logit $t$ 对软标签 $p \in [0, 1]$ 的二元交叉熵为 $\log(1 + e^t) - pt$。利用 Fenchel–Young 不等式证明它不小于二元熵 $H(p) = -p\log p - (1-p)\log(1-p)$，且等号成立当且仅当 $p = 1/(1 + e^{-t})$（即 $t$ 的 sigmoid）。将两者之差写作 KL 散度。
     1. :numref:`subsec_mdl-recognizing-convexity` 中的双阱函数 $\phi_0(x) = (x^2 - 1)^2$（即该处的 $\phi$ 去掉倾斜项 $x/2$）不是凸函数。求其凸包络 $\phi_0^{**}$ 以及满足 $\phi_0^{**} < \phi_0$ 的点集。
 
@@ -489,7 +489,7 @@
 
        $$q(\boldsymbol{\phi}, \boldsymbol{\psi}) = \mathbf{p}^\top \boldsymbol{\phi} + \mathbf{r}^\top \boldsymbol{\psi} - \varepsilon \sum_{i,j} e^{(\phi_i + \psi_j - C_{ij}) / \varepsilon},$$
 
-       且固定 $\boldsymbol{\psi}$ 对 $\boldsymbol{\phi}$ 精确最大化恰好给出 Sinkhorn 更新 $\mathbf{u} = \mathbf{p} / (\mathbf{K} \mathbf{v})$（逐元素除法）。由此推出 Sinkhorn 算法是在凹函数上做分块坐标上升，其对偶值单调不减。为何每一个对偶值都是 $\mathrm{OT}$ 的下界？
+       且固定 $\boldsymbol{\psi}$ 对 $\boldsymbol{\phi}$ 精确最大化恰好给出 Sinkhorn 更新 $\mathbf{u} = \mathbf{p} / (\mathbf{K} \mathbf{v})$（按元素除法）。由此推出 Sinkhorn 算法是在凹函数上做分块坐标上升，其对偶值单调不减。为何每一个对偶值都是 $\mathrm{OT}$ 的下界？
     1. 记 $H(\boldsymbol{\Gamma}) = -\sum_{i,j} \Gamma_{ij} \log \Gamma_{ij}$，并假定每个可行方案满足 $\max(H(\mathbf{p}), H(\mathbf{r})) \le H(\boldsymbol{\Gamma}) \le H(\mathbf{p}) + H(\mathbf{r})$。证明 $0 \le \sum_{i,j} C_{ij} (\boldsymbol{\Gamma}_\varepsilon)_{ij} - \mathrm{OT} \le \varepsilon \min(H(\mathbf{p}), H(\mathbf{r}))$。
     1. 设代价落在 $[0, 1]$ 中。在 float64 中，$e^{-x}$ 在 $x$ 超过约 $745$ 时会舍入为零。对哪些 $\varepsilon$，矩阵 $\mathbf{K}$ 的元素会归零？届时乘法更新 $\mathbf{u} = \mathbf{p} / (\mathbf{K}\mathbf{v})$ 会发生什么？解释为何直接更新 $\boldsymbol{\phi}$ 和 $\boldsymbol{\psi}$（用 log-sum-exp 代替与 $\mathbf{K}$ 的乘积）能够避免这一问题。
    :exlabel:`ex_mdl-lagrangian-duality-entropic-ot`
@@ -594,7 +594,7 @@
 [强对偶性]{.kicker}
 
 <!--en:e4ac947e-->
-- **Slater 条件（$\Rightarrow d^\star = p^\star$）**：若原始问题为凸问题（$f, g_i$ 凸，$h_j$ 仿射），且存在点 $\bar{\mathbf{x}} \in \mathrm{relint}(\mathcal{D})$ 满足 $g_i(\bar{\mathbf{x}}) < 0$（对非仿射 $g_i$）、$g_i(\bar{\mathbf{x}}) \le 0$（对仿射 $g_i$）与 $h_j(\bar{\mathbf{x}}) = 0$，则**强对偶性成立（$d^\star = p^\star$）**且对偶最优乘子 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 存在。
+- **Slater 条件（$\Rightarrow d^\star = p^\star$）**：若原始问题为凸问题（$f, g_i$ 凸，$h_j$ 仿射），且存在点 $\bar{\mathbf{x}} \in \mathrm{relint}(\mathcal{D})$ 满足 $g_i(\bar{\mathbf{x}}) < 0$（对非仿射 $g_i$）、$g_i(\bar{\mathbf{x}}) \le 0$（对仿射 $g_i$）与 $h_j(\bar{\mathbf{x}}) = 0$，则**强对偶性成立**（$d^\star = p^\star$）且对偶最优乘子 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 存在。
 
 <!--en:7a1b5090-->
 - **仿射快捷方式**：当所有不等式均为线性 / 仿射约束（LP、SVM）时，仅需存在可行点即可。

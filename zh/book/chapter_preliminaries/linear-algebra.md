@@ -107,7 +107,7 @@ TensorFlow 张量没有 `.sum` 或 `.mean` 方法：改用 `tf.reduce_sum(A, axi
 在 $256 \times 784$ 的小批量 $\mathbf{X}$ 上，减去逐像素列均值（`axis=0`，形状 `(784,)`）可直接广播；而减去逐图像行均值（`axis=1`）则需要设置 `keepdims=True`（形状 `(256, 1)`）：
 
 <!--en:f4df3712-->
-注意：如果 $\mathbf{X}$ 恰好是方阵（$784 \times 784$），在 `X - X.mean(axis=1)` 中遗漏 `keepdims=True` 并不会报错，而是静默地从每张图像的第 $j$ 列减去第 $j$ 张图像的均值（见 :exref:`ex_linear-algebra-shape-prediction`）。
+注意：如果 $\mathbf{X}$ 恰好是方阵（$784 \times 784$），在 `X - X.mean(axis=1)` 中遗漏 `keepdims=True` 并不会报错，而是静默地从每张图像的第 $j$ 列减去第 $j$ 张图像的均值（见练习 :exref:`ex_linear-algebra-shape-prediction`）。
 
 <!--en:a7d9b6e0-->
 ## 乘积
@@ -353,7 +353,7 @@ PyTorch 将 `torch.linalg.vector_norm` 与 `torch.linalg.matrix_norm` 区分开�
 - **向量（$\mathbf{x} \in \mathbb{R}^d$）**：形状为 `(d,)` 的 $1^\textrm{st}$ 阶张量，在数学上默认视为列向量 $\mathbf{x} = [x_1, \ldots, x_d]^\top$。
 
 <!--en:e6868c4a-->
-- **术语陷阱**：向量的**维度** $d$ 是它沿轴 0 的长度（`len(x)`），而张量的**阶（秩）**是它的轴数（`ndim`）。一个 $784$ 维向量是 $1^\textrm{st}$ 阶张量。
+- **术语陷阱**：向量的**维度** $d$ 是它沿轴 0 的长度（`len(x)`），而张量的**阶**（秩）是它的轴数（`ndim`）。一个 $784$ 维向量是 $1^\textrm{st}$ 阶张量。
 
 <!--en:b2da0c9f-->
 ::: {.slide title="矩阵、转置与对称性"}

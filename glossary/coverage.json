@@ -4,9 +4,9 @@
     "zh-Hans": {
       "total": 1216,
       "statuses": {
-        "verified_d2l": 330,
+        "verified_d2l": 331,
         "proposed": 838,
-        "verified_external": 47,
+        "verified_external": 46,
         "invariant": 1
       },
       "by_topic": {
@@ -37,9 +37,9 @@
           "verified_external": 1
         },
         "convolutional neural networks": {
-          "verified_d2l": 25,
-          "verified_external": 3,
-          "proposed": 9
+          "verified_d2l": 26,
+          "proposed": 9,
+          "verified_external": 2
         },
         "deep reinforcement learning": {
           "verified_d2l": 3,
@@ -2294,6 +2294,7 @@
     "zh-Hans/sigmoid: English retained; inspect loanword/name rationale",
     "zh-Hans/transformer: English retained; inspect loanword/name rationale",
     "zh-Hans/word2vec: English retained; inspect loanword/name rationale",
+    "zh-Hans/bleu: English retained; inspect loanword/name rationale",
     "zh-Hans/gpu: English retained; inspect loanword/name rationale",
     "zh-Hans/log-sum-exp: English retained; inspect loanword/name rationale",
     "zh-Hans/adamw: English retained; inspect loanword/name rationale",

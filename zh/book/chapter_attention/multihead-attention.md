@@ -20,7 +20,7 @@
 ### 单头作用于单句
 
 <!--en:e3e04557-->
-为了具体追踪 :eqref:`eq_self-attention`，将“*Alice gave Bob the book*”的每个单词表示为 9 维向量，拼接 4 维独热语法角色（人、动作、物或功能词）与 5 维独热词身份。令 $\mathbf{W}_q$ 与 $\mathbf{W}_k$ 仅读取 4 维角色并映至 $d_h = 2$ 维，令 $\mathbf{W}_v$ 提取 5 维词指示向量：
+为了具体追踪 :eqref:`eq_self-attention`，将“*Alice gave Bob the book*”的每个单词表示为 9 维向量，连结 4 维独热语法角色（人、动作、物或功能词）与 5 维独热词身份。令 $\mathbf{W}_q$ 与 $\mathbf{W}_k$ 仅读取 4 维角色并映至 $d_h = 2$ 维，令 $\mathbf{W}_v$ 提取 5 维词指示向量：
 
 <!--en:23607dad-->
 | 角色 | 查询 | 键 |
@@ -56,7 +56,7 @@
 ## 单头的局限
 
 <!--en:07b351d6-->
-在五词例句中，*gave* 把 *Alice*、*Bob* 与 *book* 混合成了单一加权平均。为了量化每个查询仅有一个注意力分布所带来的瓶颈，考虑*双复制任务*：两个源位置持有独立标准高斯值向量 $\mathbf{v}_1, \mathbf{v}_2 \in \mathbb{R}^{d_v}$ 以及固定的纯位置键，单个查询必须经由线性读出输出它们的拼接 $\mathbf{t} = [\mathbf{v}_1; \mathbf{v}_2] \in \mathbb{R}^{2d_v}$。
+在五词例句中，*gave* 把 *Alice*、*Bob* 与 *book* 混合成了单一加权平均。为了量化每个查询仅有一个注意力分布所带来的瓶颈，考虑*双复制任务*：两个源位置持有独立标准高斯值向量 $\mathbf{v}_1, \mathbf{v}_2 \in \mathbb{R}^{d_v}$ 以及固定的纯位置键，单个查询必须经由线性读出输出它们的连结 $\mathbf{t} = [\mathbf{v}_1; \mathbf{v}_2] \in \mathbb{R}^{2d_v}$。
 
 <!--en:37b9ab15-->
 由于键仅依赖位置，单头分配固定的 softmax 权重 $(\alpha_1, \alpha_2)$（$\alpha_1 + \alpha_2 = 1$），并向线性读出传入单一混合向量 $\mathbf{m} = \alpha_1 \mathbf{v}_1 + \alpha_2 \mathbf{v}_2 \in \mathbb{R}^{d_v}$。
@@ -71,7 +71,7 @@
 + \alpha_2^2} = \tfrac{\alpha_2^2}{\alpha_1^2 + \alpha_2^2}$。由对称性，估计 $\mathbf{v}_2$ 在每个坐标留下的残差方差为 $\tfrac{\alpha_1^2}{\alpha_1^2 + \alpha_2^2}$。两者之和在每个坐标上为 $1$，占目标总方差 $2$ 的一半，因此无论 $(\alpha_1, \alpha_2)$ 为何，相对平方误差均为 $1/2$。$\blacksquare$
 
 <!--en:f7b1f6f6-->
-解决双复制任务需要两个要素：(1) 键上至少两组线性无关的*加权分布*；(2) 足以容纳全部 $2d_v$ 个检索坐标的*输出维度*（空间）（:exref:`ex_multihead-what-the-bound-counts`）。下面验证单头的 $\sqrt{1/2} \approx 0.707$ 相对均方根误差下界，并展示具有不同权重的双头——哪怕是诸如 $(0.88, 0.12)$ 与 $(0.12, 0.88)$ 的软权重——也能让线性读出将 $2 \times 2$ 混合矩阵求逆至浮点精度（:numref:`fig_one-head-averages`）。
+解决双复制任务需要两个要素：(1) 键上至少两组线性无关的*加权分布*；(2) 足以容纳全部 $2d_v$ 个检索坐标的*输出维度*（空间）（练习 :exref:`ex_multihead-what-the-bound-counts`）。下面验证单头的 $\sqrt{1/2} \approx 0.707$ 相对均方根误差下界，并展示具有不同权重的双头——哪怕是诸如 $(0.88, 0.12)$ 与 $(0.12, 0.88)$ 的软权重——也能让线性读出将 $2 \times 2$ 混合矩阵求逆至浮点精度（:numref:`fig_one-head-averages`）。
 
 <!--en:2f2c9c93-->
 ![单查询一组权重对比两组权重。单头只用一组 softmax 权重服务双复制任务，输出将两个待求值混在一起；具有不同权重的双头提供两个混合向量，线性读出据此恢复两个值。](../img/mdl-attention-one-head-averages.svg)
@@ -86,10 +86,10 @@
 *多头注意力* :cite:`Vaswani.Shazeer.Parmar.ea.2017` 并行运行 $H$ 个独立的注意力头，每个头拥有各自的查询、键与值投影 $\mathbf{W}_i^{(q)}, \mathbf{W}_i^{(k)}, \mathbf{W}_i^{(v)} \in \mathbb{R}^{d \times d_h}$：
 
 <!--en:212ce8a9-->
-并在施加最终线性投影 $\mathbf{W}_o \in \mathbb{R}^{H d_h \times d}$ 之前拼接它们的输出（:numref:`fig_multi-head-attention`）：
+并在施加最终线性投影 $\mathbf{W}_o \in \mathbb{R}^{H d_h \times d}$ 之前连结它们的输出（:numref:`fig_multi-head-attention`）：
 
 <!--en:498d5312-->
-![多头注意力。每个头读取相同的查询、键与值，将其投影到各自的子空间并在其中计算注意力；各头输出随后拼接，并经一次输出投影重新组合。](../img/mdl-attention-multi-head.svg)
+![多头注意力。每个头读取相同的查询、键与值，将其投影到各自的子空间并在其中计算注意力；各头输出随后连结，并经一次输出投影重新组合。](../img/mdl-attention-multi-head.svg)
 
 <!--en:4a9bfc4f-->
 ### 参数量与浮点运算数
@@ -98,7 +98,7 @@
 将头宽度设为 $d_h = d/H$ 可使所有头的总维度保持为 $H d_h = d$。并排堆叠起来，$H$ 个查询投影正好构成单个 $d \times d$ 矩阵，键、值与输出投影同样如此。将一次乘加计为 $2$ 次浮点运算，作用于 $n$ 个词元的多头自注意力层需要
 
 <!--en:8eea6b05-->
-对 GPT-2 small 的单层（$d = 768$，$n = 1{,}024$），投影耗费 $4.8$ GFLOPs，打分与值混合耗费 $3.2$ GFLOPs，参数量为 $2.4 \times 10^6$。值得注意的是，参数量与主阶浮点运算数均不依赖头数 $H$：将 $d$ 拆为 $H$ 个头使每个头的内积缩小 $1/H$，同时并行运行 $H$ 个头（只有 $O(Hn^2)$ 的 softmax 开销随 $H$ 增长）。反过来，$d_h$ 也不能任意小：在 $d_h = 1$ 时，标量得分 $q k_j$ 关于 $k_j$ 单调，查询只能聚焦到极值键上（:exref:`ex_multihead-narrow-heads`）。实践中 $d_h \in \{64, 128\}$ 是标准配置。
+对 GPT-2 small 的单层（$d = 768$，$n = 1{,}024$），投影耗费 $4.8$ GFLOPs，打分与值混合耗费 $3.2$ GFLOPs，参数量为 $2.4 \times 10^6$。值得注意的是，参数量与主阶浮点运算数均不依赖头数 $H$：将 $d$ 拆为 $H$ 个头使每个头的内积缩小 $1/H$，同时并行运行 $H$ 个头（只有 $O(Hn^2)$ 的 softmax 开销随 $H$ 增长）。反过来，$d_h$ 也不能任意小：在 $d_h = 1$ 时，标量得分 $q k_j$ 关于 $k_j$ 单调，查询只能聚焦到极值键上（练习 :exref:`ex_multihead-narrow-heads`）。实践中 $d_h \in \{64, 128\}$ 是标准配置。
 
 <!--en:518a9550-->
 ### 与卷积及循环的对比
@@ -134,10 +134,10 @@
 在 `MultiHeadAttention` 中，单个线性层一次性算出全部 $H$ 个头的投影，`split_heads` 将 `(batch, length, H * d_h)` 重塑为 `(batch, H, length, d_h)`，使 `DotProductAttention` 能在一次批量操作中执行所有头（:numref:`fig_head-split`）。遵循现代 Transformer 惯例，投影默认不含加性偏置（`bias=False`）。参数 `num_kv_heads` 支持键值头共享（:numref:`subsec_kv-head-sharing`）。
 
 <!--en:c0a58c1c-->
-![作为单个投影切片的多头。$n$ 个词元的投影查询被切成 $H$ 个宽度为 $d_h = d/H$ 的列切片，成为独立的头轴；每个头各自执行注意力，随后各头输出重新并排拼接再送入输出投影 $\mathbf{W}_o$。键与值以同样方式切分。](../img/mdl-attention-head-split.svg)
+![作为单个投影切片的多头。$n$ 个词元的投影查询被切成 $H$ 个宽度为 $d_h = d/H$ 的列切片，成为独立的头轴；每个头各自执行注意力，随后各头输出重新并排连结再送入输出投影 $\mathbf{W}_o$。键与值以同样方式切分。](../img/mdl-attention-head-split.svg)
 
 <!--en:fd005a61-->
-两个重塑与转置辅助函数 `split_heads` 和 `merge_heads`（:numref:`fig_head-split`）在注意力前将末维 $H d_h$ 折叠进显式头轴 `(batch, num_heads, length, width)`，并在之后重新拼接 $H$ 个头的输出：
+两个重塑与转置辅助函数 `split_heads` 和 `merge_heads`（:numref:`fig_head-split`）在注意力前将末维 $H d_h$ 折叠进显式头轴 `(batch, num_heads, length, width)`，并在之后重新连结 $H$ 个头的输出：
 
 <!--en:5e388f4e-->
 ### 在双复制任务上学习的头
@@ -158,7 +158,7 @@
 在自回归生成期间，过去的键与值会缓存在显存中，使每个新词元无需重算投影即可关注此前所有位置（:numref:`sec_kv-cache`）。*分组查询注意力*（GQA）:cite:`Ainslie.Lee-Thorp.Jong.ea.2023` 让每组 $H / H_\textrm{kv}$ 个查询头共享一个键值头，将该缓存缩小 $H / H_\textrm{kv}$ 倍；令 $H_\textrm{kv} = 1$ 即得*多查询注意力*（MQA）:cite:`Shazeer.2019`。
 
 <!--en:bd0eb6e6-->
-在双复制任务上，共享值头对每个值至多张成 $H_\textrm{kv} d_h$ 个坐标，因此恢复 $d_v$ 维值需要 $H_\textrm{kv} d_h \ge d_v$（:exref:`ex_multihead-sharing-keys-and-values`）。在 $d = 16$、$d_v = 8$ 下，布局 $(H, H_\textrm{kv}) = (2, 1)$ 与 $(4, 2)$ 满足 $H_\textrm{kv} d_h = 8$，可将任务求解至 fp32 精度；而 $(4, 1)$ 的 $H_\textrm{kv} d_h = 4$，尽管四个查询头学得了不同权重，仍退回到 $0.71$ 瓶颈：
+在双复制任务上，共享值头对每个值至多张成 $H_\textrm{kv} d_h$ 个坐标，因此恢复 $d_v$ 维值需要 $H_\textrm{kv} d_h \ge d_v$（练习 :exref:`ex_multihead-sharing-keys-and-values`）。在 $d = 16$、$d_v = 8$ 下，布局 $(H, H_\textrm{kv}) = (2, 1)$ 与 $(4, 2)$ 满足 $H_\textrm{kv} d_h = 8$，可将任务求解至 fp32 精度；而 $(4, 1)$ 的 $H_\textrm{kv} d_h = 4$，尽管四个查询头学得了不同权重，仍退回到 $0.71$ 瓶颈：
 
 <!--en:b43e5cd7-->
 ## 交叉注意力
@@ -217,7 +217,7 @@
 
 <!--en:a3a272ee-->
 1. [code] **双复制任务上的键值共享**。● 设宽度为 $d$ 的层有 $H$ 个宽度 $d_h = d/H$ 的查询头与 $H_\textrm{kv} < H$ 个键值头。
-    1. 利用 :exref:`ex_multihead-what-the-bound-counts` 中的计数论证证明：该层能求解任务当且仅当 $H_\textrm{kv} d_h \ge d_v$，且该条件充分。
+    1. 利用练习 :exref:`ex_multihead-what-the-bound-counts` 中的计数论证证明：该层能求解任务当且仅当 $H_\textrm{kv} d_h \ge d_v$，且该条件充分。
     1. 用 `train_copy_both(2, 1)` 训练一个两个查询头共享单个键值头的层。找出两个头之间不同与共享的参数，并结合双复制任务解释为何差异必然出现在你找到的位置。
    :exlabel:`ex_multihead-sharing-keys-and-values`
 
@@ -281,7 +281,7 @@
 [追踪自注意力]{.kicker}
 
 <!--en:02917136-->
-将“*Alice gave Bob the book*”的每个词表示为拼接 $4\text{D}$ 独热语法角色与 $5\text{D}$ 独热词指示向量的 $9\text{D}$ 向量，头宽度 $d_h = 2$：
+将“*Alice gave Bob the book*”的每个词表示为连结 $4\text{D}$ 独热语法角色与 $5\text{D}$ 独热词指示向量的 $9\text{D}$ 向量，头宽度 $d_h = 2$：
 
 <!--en:861bbde8-->
 | 词元 | 语法角色 | 查询 $\mathbf{x}_i\mathbf{W}_q$ | 键 $\mathbf{x}_i\mathbf{W}_k$ |
@@ -375,11 +375,11 @@
   $$\mathbf{Z}_i = \mathrm{softmax}\!\left(\frac{(\mathbf{X}\mathbf{W}_i^{(q)})(\mathbf{X}\mathbf{W}_i^{(k)})^\top}{\sqrt{d_h}}\right)\mathbf{X}\mathbf{W}_i^{(v)}$$
 
 <!--en:f5f4b316-->
-- **拼接与输出投影**：将全部 $H$ 个头的输出拼接为 $n \times H d_h$，再用 $\mathbf{W}_o \in \mathbb{R}^{H d_h \times d}$ 跨头混合：
+- **连结与输出投影**：将全部 $H$ 个头的输出连结为 $n \times H d_h$，再用 $\mathbf{W}_o \in \mathbb{R}^{H d_h \times d}$ 跨头混合：
   $$\textrm{MHA}(\mathbf{X}) = [\mathbf{Z}_1, \ldots, \mathbf{Z}_H]\,\mathbf{W}_o \in \mathbb{R}^{n \times d}$$
 
 <!--en:097d2bc0-->
-![多头注意力并行执行 H 路子空间查找并投影拼接后的输出。](../img/mdl-attention-multi-head.svg){.nostretch width=100%}
+![多头注意力并行执行 H 路子空间查找并投影连结后的输出。](../img/mdl-attention-multi-head.svg){.nostretch width=100%}
 
 <!--en:2ae790b2-->
 ::: {.slide title="参数量与浮点运算数均与 H 无关"}

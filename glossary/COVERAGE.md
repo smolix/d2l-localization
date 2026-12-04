@@ -4,7 +4,7 @@
 
 | Locale | D2L attested | External attested | Invariant | Proposed | Unresolved | Automation eligible |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| zh-Hans | 330 | 47 | 1 | 838 | 0 | 378 |
+| zh-Hans | 331 | 46 | 1 | 838 | 0 | 378 |
 | ja | 159 | 193 | 22 | 842 | 0 | 374 |
 | ko | 58 | 215 | 8 | 935 | 0 | 281 |
 | es | 26 | 176 | 0 | 1014 | 0 | 202 |

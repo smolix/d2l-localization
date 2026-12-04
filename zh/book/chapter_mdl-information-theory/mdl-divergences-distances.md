@@ -402,7 +402,7 @@ KL 散度是一个宽广家族中的一员：f-散度在 $Q$ 下对密度比 $p/
     1. 对散度函数 $f$，定义 $f^\diamond(u) = u\, f(1/u)$。证明 $f^\diamond$ 是凸函数且满足 $f^\diamond(1) = 0$，并且 $D_f(Q\|P) = D_{f^\diamond}(P\|Q)$。计算 KL 函数 $u \log u$ 与 $\chi^2$ 函数 $(u - 1)^2$ 对应的 $f^\diamond$，并将后者定义的散度写成对 $x$ 的求和形式。
     1. 给 $f$ 加上 $c\,(u - 1)$ 不改变散度。证明只要存在常数 $c$ 使得 $f^\diamond(u) = f(u) + c\,(u - 1)$，$D_f$ 就是对称的。对 :numref:`tab_mdl-f-div-generators` 中标记为对称的各行检验该条件，并证明函数 :eqref:`eq_mdl-alpha-generator` 满足 $D_{f_\alpha}(Q\|P) = D_{f_{1-\alpha}}(P\|Q)$。利用该恒等式确认 $\alpha$-散度一行在“对称？”列中的结论。
     1. 将 :eqref:`eq_mdl-js-def` 按密度比 $u = p/q$ 展开，还原 :numref:`tab_mdl-f-div-generators` 中的 Jensen–Shannon 函数。
-    1. *Rényi 散度。* 对 $\alpha > 0$ 且 $\alpha \neq 1$，定义 $D_\alpha(P\|Q) = \frac{1}{\alpha - 1} \log \sum_x p(x)^\alpha\, q(x)^{1-\alpha}$ :cite:`Renyi.1961`。证明 $\sum_x p^\alpha q^{1-\alpha} = 1 + \alpha(\alpha - 1)\, D_{f_\alpha}(P\|Q)$，且 $D_\alpha$ 是 $D_{f_\alpha}$ 的递增函数。由此推出 $D_\alpha \geq 0$，且 $D_\alpha$ 满足数据处理不等式 :eqref:`eq_mdl-f-div-dpi`。求 $\lim_{\alpha \to 0} D_\alpha(P\|Q)$，并解释为何只要 $p$ 与 $q$ 在相同结果上为正它就等于 $0$。为什么 Rényi 家族在 $\alpha \to 0$ 时*没有*趋向反向 KL，而 $D_{f_\alpha}$ 却趋向反向 KL？
+    1. *Rényi 散度。* 对 $\alpha > 0$ 且 $\alpha \neq 1$，定义 $D_\alpha(P\|Q) = \frac{1}{\alpha - 1} \log \sum_x p(x)^\alpha\, q(x)^{1-\alpha}$ :cite:`Renyi.1961`。证明 $\sum_x p^\alpha q^{1-\alpha} = 1 + \alpha(\alpha - 1)\, D_{f_\alpha}(P\|Q)$，且 $D_\alpha$ 是 $D_{f_\alpha}$ 的递增函数。由此推出 $D_\alpha \geq 0$，且 $D_\alpha$ 满足数据处理不等式（:eqref:`eq_mdl-f-div-dpi`）。求 $\lim_{\alpha \to 0} D_\alpha(P\|Q)$，并解释为何只要 $p$ 与 $q$ 在相同结果上为正它就等于 $0$。为什么 Rényi 家族在 $\alpha \to 0$ 时*没有*趋向反向 KL，而 $D_{f_\alpha}$ 却趋向反向 KL？
    :exlabel:`ex_mdl-divergences-distances-recover-kl-reverse-kl`
 
 <!--en:92bd821f-->
@@ -421,7 +421,7 @@ KL 散度是一个宽广家族中的一员：f-散度在 $Q$ 下对密度比 $p/
 <!--en:32ff2231-->
 1. **局部二次区域**。 命题 :eqref:`eq_mdl-f-div-local` 界定了 $D_f$ 与 $\tfrac12 f''(1)\, \chi^2$ 之间的差距。
     1. :numref:`sec_mdl-information_theory` 的练习 :exref:`ex_mdl-information-theory-gaussian-kl`b 找出了高斯 KL 散度两个方向首次出现差异的阶数。KL 与反向 KL 函数的哪项性质解释了这一阶数？将证明中的 泰勒展开多推进一步，证明局部二次实验打印的比值为 $1 + c\, t\, f'''(1)/f''(1) + O(t^2)$，其中 $c = \mathbb{E}_Q[(u - 1)^3] / \big(3 \chi^2(P\|Q)\big)$（对贯穿分布对约为 $0.49$）。计算四个函数的 $f'''(1)/f''(1)$。为什么反向 KL 在 $t = 0.01$ 处的差距是 KL 的两倍？为什么平方 Hellinger 与 JS 在那里打印出相同数值？
-    1. 全变差函数 $\tfrac{1}{2}|u - 1|$ 在 $1$ 处没有二阶导数。令 $P_t = Q + t\,(P - Q)$（$t \in (0, 1]$）。$\textrm{TV}(P_t, Q)$ 与 $\chi^2(P_t\|Q)$ 分别如何随 $t$ 缩放？据此解释为何 Pinsker 不等式 :eqref:`eq_mdl-pinsker` 用 KL 的平方根而非 KL 的常数倍来界定 TV。
+    1. 全变差函数 $\tfrac{1}{2}|u - 1|$ 在 $1$ 处没有二阶导数。令 $P_t = Q + t\,(P - Q)$（$t \in (0, 1]$）。$\textrm{TV}(P_t, Q)$ 与 $\chi^2(P_t\|Q)$ 分别如何随 $t$ 缩放？据此解释为何 Pinsker 不等式（:eqref:`eq_mdl-pinsker`）用 KL 的平方根而非 KL 的常数倍来界定 TV。
     1. 设 $P$ 与 $Q$ 是正面概率为 $b$ 与 $b + \delta$ 的硬币。用该命题证明 $D_{\textrm{KL}}(P\|Q) = \delta^2 / \big(2 b (1 - b)\big) + O(\delta^3)$。:numref:`sec_mdl-coding-compression` 的练习 :exref:`ex_mdl-information-theory-two-part-coin`a 直接从 伯努利 KL 散度得到了同一展开。因子 $1/\big(b(1-b)\big)$ 正是硬币的 Fisher 信息（:numref:`sec_mdl-maximum_likelihood`）。求 $\delta \to 0$ 时 $\textrm{TV}/\sqrt{D_{\textrm{KL}}/2}$ 的极限，以及在此极限下使 Pinsker 不等式取紧的 $b$ 值。Pinsker 不等式之后的硬币实验取 $b = \tfrac{1}{2}$，并在 $\delta = 10^{-3}$ 处打印出比值 $0.999999$。为何该比值以 $\delta^2$ 而非 $\delta$ 的速率逼近 $1$？
    :exlabel:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`
 

@@ -35,7 +35,7 @@
 由于解码受限于内存带宽（:numref:`subsec_kv-cache-prefill-decode`），削减键值缓存流量是高效推理服务的核心：
 
 <!--en:bfef77ed-->
-- **分组查询与多头潜在注意力**。多查询注意力（MQA）:cite:`Shazeer.2019` 与分组查询注意力（GQA）:cite:`Ainslie.Lee-Thorp.Jong.ea.2023` 在查询头组间共享键与值头（:numref:`sec_kv-cache-reduction`）。由 DeepSeek-V2 :cite:`DeepSeek-AI.2024` 提出并在 DeepSeek-V3 :cite:`Liu.Feng.Xue.ea.2024` 中延续的**多头潜在注意力（MLA）**推广了低秩 KV 压缩（:numref:`subsec_kv-cache-low-rank`）：将键与值联合投影进单个缓存于显存的低维潜在向量 $c_t^{\textrm{KV}} \in \mathbb{R}^{d_c}$（$d_c \ll H d_h$），同时配以解耦的低维 RoPE 键向量，使旋转位置嵌入在解码期间仍能与权重吸收兼容。
+- **分组查询与多头潜在注意力**。多查询注意力（MQA）:cite:`Shazeer.2019` 与分组查询注意力（GQA）:cite:`Ainslie.Lee-Thorp.Jong.ea.2023` 在查询头组间共享键与值头（:numref:`sec_kv-cache-reduction`）。由 DeepSeek-V2 :cite:`DeepSeek-AI.2024` 提出并在 DeepSeek-V3 :cite:`Liu.Feng.Xue.ea.2024` 中延续的**多头潜在注意力**（MLA）推广了低秩 KV 压缩（:numref:`subsec_kv-cache-low-rank`）：将键与值联合投影进单个缓存于显存的低维潜在向量 $c_t^{\textrm{KV}} \in \mathbb{R}^{d_c}$（$d_c \ll H d_h$），同时配以解耦的低维 RoPE 键向量，使旋转位置嵌入在解码期间仍能与权重吸收兼容。
 
 <!--en:0dafd3cd-->
 - **滑动窗口、注意力汇点与混合堆叠**。在滚动的近期词元窗口旁保留初始提示词元（**StreamingLLM** :cite:`Xiao.Tian.Chen.ea.2024`，:numref:`subsec_kv-cache-sinks`）可在流式推理中维持生成质量，因为 softmax 分母会将多余概率质量吸收到初始“汇”词元上。多项近期架构将局部滑动窗口注意力层与全局因果注意力层交错（Gemma 3 为 5 层局部配 1 层全局，gpt-oss 交替排布），或将注意力层与线性时间状态空间/循环层交错（:numref:`chap_modern_rnn`）。
@@ -50,7 +50,7 @@
 - **双向编码器与检索**。尽管因果解码器主导开放式生成，双向编码器（:numref:`sec_transformer`）仍是稠密文本嵌入、重排与词元级分类的主力。RoBERTa :cite:`Liu.Ott.Goyal.ea.2019` 与 DeBERTa :cite:`He.Liu.Gao.ea.2021` 改进了 BERT 的掩蔽语言模型预训练方案，而 ModernBERT :cite:`Warner.Chaffin.Clavie.ea.2024` 则把现代前置规范化、RoPE、SwiGLU 与无填充 FlashAttention 技术栈引入双向编码器。
 
 <!--en:b9998588-->
-- **视觉 Transformer 与层次化混合架构**。在中等数据规模上有效训练 ViT 依赖强数据增强与正则化（DeiT :cite:`touvron2021training`）、自监督掩蔽图像块预测（MAE :cite:`he2022masked`）或自蒸馏（DINOv2 :cite:`Oquab.Darcet.Moutakanni.ea.2024`）以及二维旋转位置嵌入。针对需要多尺度特征图的稠密预测任务（检测、分割），Swin Transformer :cite:`liu2021swin` 在层次化金字塔上将自注意力限制在移位局部二维窗口内，而 ConvNeXt :cite:`liu2022convnet` 则将 Transformer 块的设计选择反哺回纯深度可分离卷积网络。
+- **视觉 Transformer 与层次化混合架构**。在中等数据规模上有效训练 ViT 依赖强数据增广与正则化（DeiT :cite:`touvron2021training`）、自监督掩蔽图像块预测（MAE :cite:`he2022masked`）或自蒸馏（DINOv2 :cite:`Oquab.Darcet.Moutakanni.ea.2024`）以及二维旋转位置嵌入。针对需要多尺度特征图的稠密预测任务（检测、分割），Swin Transformer :cite:`liu2021swin` 在层次化金字塔上将自注意力限制在移位局部二维窗口内，而 ConvNeXt :cite:`liu2022convnet` 则将 Transformer 块的设计选择反哺回纯深度可分离卷积网络。
 
 <!--en:66531f99-->
 ## 缩放律与混合专家设计

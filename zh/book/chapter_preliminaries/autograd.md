@@ -498,7 +498,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 2. （a）`z = u * u = x^4` $\implies$ **$4\mathbf{x}^3$**；（b）`z = u * c = c * x^2` $\implies$ **$2c\mathbf{x} = 2\mathbf{x}^3$**（因一个因子被冻结，仅为 $4\mathbf{x}^3$ 的一半）；（c）`z = c * c` 没有通向 `x` 的活动路径 $\implies$ **$0$**（或无 `grad_fn`）。
 
 <!--en:299ddd4c-->
-3. **前向模式（JVP）**仅需 **$n = 3$ 次扫描**（每列一次），而反向模式需要 $m = 10^6$ 次扫描（每行一次）。
+3. **前向模式**（JVP）仅需 **$n = 3$ 次扫描**（每列一次），而反向模式需要 $m = 10^6$ 次扫描（每行一次）。
 
 <!--en:3f5bca23-->
 ::: {.slide title="概念检验：激活内存、分离与累积缺陷" except="pytorch"}
@@ -528,7 +528,7 @@ JAX 提供 `jax.vjp`、`jax.jvp`、`jax.jacrev` 与 `jax.jacfwd`。
 2. （a）`z = u * u = x^4` $\implies$ **$4\mathbf{x}^3$**；（b）`z = u * c = c * x^2` $\implies$ **$2c\mathbf{x} = 2\mathbf{x}^3$**（因一个因子被冻结，仅为 $4\mathbf{x}^3$ 的一半）；（c）`z = c * c` 没有通向 `x` 的活动路径 $\implies$ **$0$**（或无 `grad_fn`）。
 
 <!--en:299ddd4c-2-->
-3. **前向模式（JVP）**仅需 **$n = 3$ 次扫描**（每列一次），而反向模式需要 $m = 10^6$ 次扫描（每行一次）。
+3. **前向模式**（JVP）仅需 **$n = 3$ 次扫描**（每列一次），而反向模式需要 $m = 10^6$ 次扫描（每行一次）。
 
 <!--en:50e899fb-->
 ::: {.slide title="小结：自动微分原语、内存效应与机器学习用例" only="pytorch"}

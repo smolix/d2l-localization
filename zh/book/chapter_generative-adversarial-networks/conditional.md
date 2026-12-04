@@ -56,16 +56,16 @@
 :numref:`fig_gan_conditioning` 展示了将条件 $c$ 注入生成器或判别器的三种主要方式：
 
 <!--en:2cac0d6b-->
-1. *拼接* :cite:`Mirza.Osindero.2014`：将 $c$ 嵌入为向量 $e_c$ 并与潜在向量 $z$ 拼接（或广播后与空间特征图拼接）。
+1. *连结* :cite:`Mirza.Osindero.2014`：将 $c$ 嵌入为向量 $e_c$ 并与潜在向量 $z$ 连结（或广播后与空间特征图连结）。
 
 <!--en:f9729191-->
-2. *特征调制*：用关于 $c$ 的可学习函数对中间特征图 $h$ 的每个通道做缩放和平移：$a(c) \odot h + b(c)$。当 $h$ 先经归一化时，这就是*条件批量归一化* :cite:`De-Vries.Strub.Mary.ea.2017,Brock.Donahue.Simonyan.2019`（或 AdaIN / FiLM），可在生成器的每个分辨率上注入条件。
+2. *特征调制*：用关于 $c$ 的可学习函数对中间特征图 $h$ 的每个通道做缩放和平移：$a(c) \odot h + b(c)$。当 $h$ 先经归一化时，这就是*条件批量规范化* :cite:`De-Vries.Strub.Mary.ea.2017,Brock.Donahue.Simonyan.2019`（或 AdaIN / FiLM），可在生成器的每个分辨率上注入条件。
 
 <!--en:6a3fc184-->
 3. *投影判别器头* :cite:`Miyato.Koyama.2018`：计算类别嵌入 $e_c$ 与判别器汇聚特征向量 $\phi(x)$ 的内积，再加上一个无条件打分 $\psi_0(x)$。
 
 <!--en:bd62b65d-->
-![GAN 的三种条件注入机制。左：拼接将嵌入 $e_c$ 附加到输入或特征图。中：特征调制施加依赖条件的逐通道缩放与平移 $a(c) \odot h + b(c)$。右：投影判别器头计算 $e_c^\top \phi(x) + \psi_0(x)$。](../img/mdl-gan-conditioning.svg)
+![GAN 的三种条件注入机制。左：连结将嵌入 $e_c$ 附加到输入或特征图。中：特征调制施加依赖条件的逐通道缩放与平移 $a(c) \odot h + b(c)$。右：投影判别器头计算 $e_c^\top \phi(x) + \psi_0(x)$。](../img/mdl-gan-conditioning.svg)
 
 <!--en:fb0a902f-->
 下面我们实现 `Modulate`，其逐类缩放与平移嵌入表初始化为 $a(c) = 1$ 与 $b(c) = 0$（恒等映射），并验证针对类别 3 的一次梯度更新只修改嵌入表的第 3 行。
@@ -95,7 +95,7 @@
 我们在 $32 \times 32$ 分辨率上扩展 :numref:`sec_dcgan` 中的 `d2l.Generator` 与 `d2l.Discriminator`：
 
 <!--en:f811f55b-->
-- `CondGenerator` 将 64 维单位方差类别嵌入广播至 $4 \times 4 \times 64$，送入生成器的 `extra` 输入槽（练习 :exref:`ex_conditional-modulated-generator` 将这种输入拼接与逐块 `Modulate` 层作对比）。
+- `CondGenerator` 将 64 维单位方差类别嵌入广播至 $4 \times 4 \times 64$，送入生成器的 `extra` 输入槽（练习 :exref:`ex_conditional-modulated-generator` 将这种输入连结与逐块 `Modulate` 层作对比）。
 
 <!--en:6221a3fa-->
 - `ProjectionCritic` 对 $4 \times 4$ 特征图 `self.phi(x)` 作空间求和得到 $\phi(x)$，并计算 $e_c^\top \phi(x) + \psi_0(\phi(x))$（:eqref:`eq_gan_cond_projection`），同时将 $e_c = 0$ 初始化，使评判器从无条件判别器起步。
@@ -223,7 +223,7 @@
 
 <!--en:7d7c767b-->
 1. **投影判别器头的表达能力**。:eqref:`eq_gan_cond_projection` 的推导假定 $p(c \mid x)$ 与 $q(c \mid x)$ 共享同一特征映射 $\phi(x)$。
-    1. 若 $p(c \mid x) \propto \exp(u_c^\top \phi_p(x))$ 与 $q(c \mid x) \propto \exp(w_c^\top \phi_q(x))$ 使用不同的特征映射，证明所得最优评判器在拼接特征向量 $(\phi_p(x), \phi_q(x))$ 上仍具有投影形式 :eqref:`eq_gan_cond_projection`。
+    1. 若 $p(c \mid x) \propto \exp(u_c^\top \phi_p(x))$ 与 $q(c \mid x) \propto \exp(w_c^\top \phi_q(x))$ 使用不同的特征映射，证明所得最优评判器在连结特征向量 $(\phi_p(x), \phi_q(x))$ 上仍具有投影形式（:eqref:`eq_gan_cond_projection`）。
     1. 对 $K$ 个离散类别，证明只要 $\dim(\phi(x)) \geq K$，*任意*函数 $D(x, c)$ 均可写成 $e_c^\top \phi(x) + \psi_0(x)$ 的形式。
    :exlabel:`ex_conditional-projection-derivation-modeled-both`
 
@@ -235,7 +235,7 @@
    :exlabel:`ex_conditional-critic-classifier`
 
 <!--en:26eefb5b-->
-1. [code] **调制生成器对比输入拼接**。● 构建一个条件生成器，通过在每个卷积块后加入 `Modulate` 层（而非输入拼接）注入类别信息。
+1. [code] **调制生成器对比输入连结**。● 构建一个条件生成器，通过在每个卷积块后加入 `Modulate` 层（而非输入连结）注入类别信息。
     1. 在初始化（$a(c) = 1, b(c) = 0$）时，调制生成器的输出与 $c$ 无关。追踪第一步生成器更新中，来自投影评判器的关于 $a(c)$ 与 $b(c)$ 的非零梯度是如何产生的。
     1. 用两个随机种子将调制生成器与 `CondGenerator` 各训练 4,000 步，比较它们的平均类别一致性与逐类召回率。
    :exlabel:`ex_conditional-modulated-generator`
@@ -270,7 +270,7 @@
 [动机]{.kicker}
 
 <!--en:bfaa8ce0-->
-无条件生成器从边缘图像分布 $p(x)$ 随机采样，缺乏指定特定类别 $c$（如*“鸟”*或*“船”*）、文本描述或源图像的机制：
+无条件生成器从边缘图像分布 $p(x)$ 随机采样，缺乏指定特定类别 $c$（如“鸟”或“船”）、文本描述或源图像的机制：
 
 <!--en:6bf88dcc-->
 - **边缘匹配 $\neq$ 条件一致**：假设一个 10 类 CIFAR-10 生成器产出逼真图像，却将每个标签循环错位：$q(x \mid c) = p(x \mid c + 1 \bmod 10)$。
@@ -312,7 +312,7 @@
 [生成器与评判器条件化]{.kicker}
 
 <!--en:7a360cf7-->
-1. **拼接（Mirza 与 Osindero，2014）**：将 $c \mapsto e_c$ 嵌入并与潜在向量 $z$ 拼接，或广播至空间特征图（如 $4 \times 4 \times d_e$）。
+1. **连结（Mirza 与 Osindero，2014）**：将 $c \mapsto e_c$ 嵌入并与潜在向量 $z$ 连结，或广播至空间特征图（如 $4 \times 4 \times d_e$）。
 
 <!--en:102e4b8e-->
 2. **特征调制（条件 BatchNorm / AdaIN / FiLM）**：在生成器各卷积后施加依赖条件的逐通道缩放与平移 $a(c) \odot h + b(c)$。

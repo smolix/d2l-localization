@@ -123,7 +123,7 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
    :exlabel:`ex_developers-guide-duplicate-definitions`
 
 <!--en:08633609-->
-1. [extended] **数据流过期判定**。●● :exref:`ex_developers-guide-stale-outputs` 的指纹会把从首个被编辑单元起的所有后续单元一律标为过期；而数据流规则只标记直接或间接读取了被编辑单元所绑定变量名的单元。:numref:`sec_interactive_development` 的 :exref:`ex_interactive-development-use-before-define` 中的检测器已经提取了每个单元绑定与读取的变量名。
+1. [extended] **数据流过期判定**。●● 练习 :exref:`ex_developers-guide-stale-outputs` 的指纹会把从首个被编辑单元起的所有后续单元一律标为过期；而数据流规则只标记直接或间接读取了被编辑单元所绑定变量名的单元。:numref:`sec_interactive_development` 的练习 :exref:`ex_interactive-development-use-before-define` 中的检测器已经提取了每个单元绑定与读取的变量名。
     1. 用 `make notebooks-pytorch` 生成全部 PyTorch notebook，为每个代码单元提取绑定与读取的变量名。针对每个单单元编辑，计算数据流规则标为过期的单元，以及重算它们所必须运行的单元（包含过期单元依赖的所有前置单元）。按章报告两种规则下被标为过期的平均单元比例以及必须运行的平均单元比例。
     1. 在全书中找出这样一些单元：编辑它虽未绑定后续单元读取的变量名，却会改变后续输出（例如通过随机数生成器状态）。本书 notebook 还使用了哪些同类隐蔽通道？
     1. :citet:`Macke.Gong.Lee.ea.2021` 改在 notebook 运行时记录依赖而非静态读取源码。运行时追踪器能观测到 (b) 中的哪些通道，哪些对它仍然不可见？
@@ -166,7 +166,7 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 - **黄金法则**：**只**编辑 `chapter_*/*.md`（切勿手改 `_notebooks/`、`*.qmd`、`_slides/` 或 `d2l/*.py`）。
 
 <!--en:2619982e-->
-- **确定性扇出**：构建系统自动拼接 `outputs/<fw>/*.json`，派生出 HTML 网站、PDF、各框架 `.ipynb` notebook、Reveal.js 幻灯片与 `d2l` 包。
+- **确定性扇出**：构建系统自动连结 `outputs/<fw>/*.json`，派生出 HTML 网站、PDF、各框架 `.ipynb` notebook、Reveal.js 幻灯片与 `d2l` 包。
 
 <!--en:d760e7a8-->
 ::: {.slide title="多框架标签页与 Notebook 生成"}
@@ -202,7 +202,7 @@ GitHub 会提示发起一个*拉取请求*（pull request）：即提议合并�
 - **一次性 `./bootstrap.sh`**：拉取 Git LFS 图像资产，并创建装有 Quarto 与 Python 构建工具的 `.venv-build`。
 
 <!--en:ce36afce-->
-- **无 GPU 本地 HTML 构建（`gmake html`）**：将 `outputs/<fw>/*.json` 中的已提交输出拼接进 `.qmd`，在任意笔记本电脑上数秒内渲染交互网站与幻灯片（需 GNU Make $\ge 4.3$）。
+- **无 GPU 本地 HTML 构建（`gmake html`）**：将 `outputs/<fw>/*.json` 中的已提交输出连结进 `.qmd`，在任意笔记本电脑上数秒内渲染交互网站与幻灯片（需 GNU Make $\ge 4.3$）。
 
 <!--en:ff5103fb-->
 ::: {.slide title="输出指纹如何检测过期 Notebook" only="pytorch"}

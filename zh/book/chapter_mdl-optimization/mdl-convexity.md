@@ -68,7 +68,7 @@
 可见 $x^2$ 是凸函数，且弦高出图像的间隙随两点间距平方增长。稍后我们将在 Jensen 不等式中再次遇见这个完全相同的表达式——它正是方差。
 
 <!--en:ba992571-->
-顺便命名两个相近概念：只要 $\mathbf{x} \neq \mathbf{y}$ 且 $\theta \in (0, 1)$ 时不等式 :eqref:`eq_mdl-opt-chord` 严格成立，就称 $f$ 为**严格凸**函数；若 $-f$ 是凸函数，则称 $f$ 为**凹函数**。注意线性函数 $f(x) = x$ 既是凸函数也是凹函数，但并非严格凸函数，因为它的每条弦都直接贴在图像上。同时也要留意为何定义域 $C$ 必须是凸集：少了这一要求，中间点 $\theta\mathbf{x} + (1-\theta)\mathbf{y}$ 甚至可能根本不在 $f$ 的定义域内。
+顺便命名两个相近概念：只要 $\mathbf{x} \neq \mathbf{y}$ 且 $\theta \in (0, 1)$ 时不等式（:eqref:`eq_mdl-opt-chord`）严格成立，就称 $f$ 为**严格凸**函数；若 $-f$ 是凸函数，则称 $f$ 为**凹函数**。注意线性函数 $f(x) = x$ 既是凸函数也是凹函数，但并非严格凸函数，因为它的每条弦都直接贴在图像上。同时也要留意为何定义域 $C$ 必须是凸集：少了这一要求，中间点 $\theta\mathbf{x} + (1-\theta)\mathbf{y}$ 甚至可能根本不在 $f$ 的定义域内。
 
 <!--en:6cff0c2c-->
 凸函数与凸集是一枚几何硬币的两面。$f$ 的**上方图**是其图像及图像之上的区域 $\{(\mathbf{x}, t) : t \ge f(\mathbf{x})\}$。函数 $f$ 是凸函数当且仅当其上方图是凸集，因为上方图内两点的连弦留在图像上方恰好等价于 :eqref:`eq_mdl-opt-chord` 成立。凸性还通过**下水平集** $\{\mathbf{x} \in C : f(\mathbf{x}) \le c\}$ 从函数传递到集合：若 $f(\mathbf{x}) \le c$ 且 $f(\mathbf{y}) \le c$，弦不等式立即给出 $f(\theta\mathbf{x} + (1-\theta)\mathbf{y}) \le \theta c + (1-\theta) c = c$。正因如此，任何含凸函数 $g$ 的不等式约束 $g(\mathbf{x}) \le 0$ 都会自动刻画出凸的可行域。:numref:`fig_mdl-opt-epigraph-sublevel`(a) 展示了抛物线的这两个集合。
@@ -350,7 +350,7 @@
 将这一收缩关系重复应用 $k$ 次即证毕。$\blacksquare$
 
 <!--en:d5ce0f53-->
-仔细审视证明的后半段：它压根没有用到凸性，只用到了不等式 :eqref:`eq_mdl-opt-pl`。我们将在 :numref:`subsec_mdl-beyond-convexity` 回到这一令人惊讶的事实。同时注意相比非强凸情形的巨大提速：达到相对精度 $\epsilon$ 现在只需约 $\kappa \log(1/\epsilon)$ 步而非 $O(1/\epsilon)$ 步。在 $\kappa = 10^3$ 的主线二次函数上，按此上界获得六位精度（$(1 - 10^{-3})^k \le 10^{-6}$）约需 $13{,}800$ 步。
+仔细审视证明的后半段：它压根没有用到凸性，只用到了不等式（:eqref:`eq_mdl-opt-pl`）。我们将在 :numref:`subsec_mdl-beyond-convexity` 回到这一令人惊讶的事实。同时注意相比非强凸情形的巨大提速：达到相对精度 $\epsilon$ 现在只需约 $\kappa \log(1/\epsilon)$ 步而非 $O(1/\epsilon)$ 步。在 $\kappa = 10^3$ 的主线二次函数上，按此上界获得六位精度（$(1 - 10^{-3})^k \le 10^{-6}$）约需 $13{,}800$ 步。
 
 <!--en:b382bfd5-->
 :eqref:`eq_mdl-opt-rate-strong` 在实践中究竟有多紧？我们在一个人为构造、Hessian $\mathbf{X}^\top\mathbf{X}$ 的特征值为 $1$ 和 $10$（$\mu = 1$，$L = 10$，$\kappa = 10$）的最小二乘问题上实测一下。取 $\eta = 1/L$ 运行梯度下降，追踪相邻两步损失差距的实际比值 $(f(\mathbf{w}_{k+1}) - f^\star)/(f(\mathbf{w}_k) - f^\star)$。
@@ -505,7 +505,7 @@ PL 条件也可以仅在空间的一部分上成立。对于 $(ab - 1)^2$，梯�
 <!--en:ea60ac33-->
 1. **凸组合与 Jensen 不等式**。记 $N$ 个点的凸组合为 $\sum_{i=1}^N \theta_i \mathbf{x}_i$，其中 $\theta_i \ge 0$ 且 $\sum_i \theta_i = 1$。
     1. 对 $N$ 归纳证明凸集 $C$ 包含 $C$ 中元素的任意凸组合。这一包含关系补全了 :numref:`subsec_mdl-convex-sets` 中对凸包的刻画。
-    1. 将 (a) 应用于凸函数 $f$ 的上方图，导出 Jensen 不等式的有限形式 :eqref:`eq_mdl-opt-jensen-finite`。
+    1. 将 (a) 应用于凸函数 $f$ 的上方图，导出 Jensen 不等式的有限形式（:eqref:`eq_mdl-opt-jensen-finite`）。
     1. 设 $f$ 二阶可微，在包含均值为 $m$、方差为 $s^2$ 的随机变量 $Z$ 取值的区间上满足 $\alpha \le f'' \le \beta$。证明 Jensen 间隙 $\mathbb{E}[f(Z)] - f(m)$ 介于 $\alpha s^2/2$ 与 $\beta s^2/2$ 之间。在正文的 $Z \in \{0, 2\}$、$f(x) = x^2$ 两点示例（$\alpha = \beta = 2$）上检验该界。再将结论应用于 $f = -\log$，为取值在 $[a, b] \subset (0, \infty)$ 的 $Z$ 界定 $\log \mathbb{E}[Z] - \mathbb{E}[\log Z]$。
    :exlabel:`ex_mdl-convexity-prove-jensen-s-finite`
 
@@ -518,7 +518,7 @@ PL 条件也可以仅在空间的一部分上成立。对于 $(ab - 1)^2$，梯�
 
 <!--en:bedbd322-->
 1. **超越凸性的 PL 条件**。研究 $f(x) = x^2 + 3\sin^2 x$ 的代码单元在窗口 $[-5, 5]$ 上测得其 PL 常数 $\mu \approx 0.1755$。
-    1. 对 $|x| \ge 5$，分别给出 $|f'(x)|$ 的下界与 $f(x)$ 的上界。由此推出 PL 不等式 :eqref:`eq_mdl-opt-pl` 以窗口上测得的常数在整个 $\mathbb{R}$ 上成立。
+    1. 对 $|x| \ge 5$，分别给出 $|f'(x)|$ 的下界与 $f(x)$ 的上界。由此推出 PL 不等式（:eqref:`eq_mdl-opt-pl`）以窗口上测得的常数在整个 $\mathbb{R}$ 上成立。
     1. 设 $\mathbf{X} \in \mathbb{R}^{n \times d}$（$n < d$）行满秩，令 $f(\mathbf{w}) = \tfrac12\|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2$。证明 $f$ 非强凸且有无穷多个最小值点，但以 $\mu = \lambda_{\min}(\mathbf{X}\mathbf{X}^\top)$（$\mathbf{X}\mathbf{X}^\top$ 的最小特征值）满足 PL 不等式。此时取 $\eta = 1/L$ 的梯度下降达到何种线性速率？$L$ 与 $\mathbf{X}\mathbf{X}^\top$ 有何关系？
    :exlabel:`ex_mdl-convexity-show-that-polyak-ojasiewicz`
 

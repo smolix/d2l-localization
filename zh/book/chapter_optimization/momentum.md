@@ -42,7 +42,7 @@
 ![$\beta = 0.5$ 时单位梯度 $g_t$（灰柱）对应的速度 $v_t = \beta v_{t-1} + g_t$（蓝线）。左图：同号梯度不断叠加，$v_t$ 趋近 $1/(1-\beta) = 2$。右图：交替变号梯度大幅抵消，$v_t$ 稳定在振幅 $1/(1+\beta) = 2/3$ 的振荡中。](../img/mdl-opt-momentum-gain.svg)
 
 <!--en:e013621c-->
-在 $\eta = 0.6$ 与 $\beta = 0.5$ 下，动量法将沿谷底的进展放大到 $\eta_{\text{eff}} = 0.6 / 0.5 = 1.2$，同时将跨越陡壁的振荡阻尼至 $0.6 / 1.5 = 0.4 < 0.5$。因此，曲率 $\lambda$ 的稳定性上限从 $\eta\lambda < 2$ 放宽至 $\eta\lambda < 2(1 + \beta)$（:exref:`ex_momentum-stability`）。
+在 $\eta = 0.6$ 与 $\beta = 0.5$ 下，动量法将沿谷底的进展放大到 $\eta_{\text{eff}} = 0.6 / 0.5 = 1.2$，同时将跨越陡壁的振荡阻尼至 $0.6 / 1.5 = 0.4 < 0.5$。因此，曲率 $\lambda$ 的稳定性上限从 $\eta\lambda < 2$ 放宽至 $\eta\lambda < 2(1 + \beta)$（练习 :exref:`ex_momentum-stability`）。
 
 <!--en:4f710858-->
 ### $\beta$ 的时间尺度与小批量噪声
@@ -54,7 +54,7 @@
 将 $\beta$ 从 $0.9$ 增至 $0.99$ 会把记忆视界与有效步长 $\eta_{\text{eff}} = \eta/(1-\beta)$ 同时扩大十倍（从 $10$ 步增至 $100$ 步）。
 
 <!--en:756f357f-->
-在随机梯度 $\mathbf{g}_t = \nabla f(\mathbf{x}_t) + \boldsymbol{\xi}_t$ 下，跨 $1/(1-\beta)$ 步求平均会缩小 :numref:`sec_sgd` 中的稳态噪声球吗？不会：每次噪声扰动 $\boldsymbol{\xi}_t$ 以权重 $1$ 进入 $\mathbf{v}_t$，并在后续各步按 $\beta^k$ 衰减，贡献的累积位移为 $\eta(1 + \beta + \beta^2 + \cdots)\boldsymbol{\xi}_t = \eta_{\text{eff}}\boldsymbol{\xi}_t$。因此，在有效步长 $\eta_{\text{eff}} = \eta/(1-\beta)$ 匹配时，带与不带动量的 SGD 落入方差几乎相同的稳态噪声球（:exref:`ex_momentum-momentum-under-minibatch-noise`）。因此在噪声受限运行中调大 $\beta$ 时，应按 $1 - \beta$ 成比例缩小 $\eta$ 以保持 $\eta_{\text{eff}}$ 恒定。
+在随机梯度 $\mathbf{g}_t = \nabla f(\mathbf{x}_t) + \boldsymbol{\xi}_t$ 下，跨 $1/(1-\beta)$ 步求平均会缩小 :numref:`sec_sgd` 中的稳态噪声球吗？不会：每次噪声扰动 $\boldsymbol{\xi}_t$ 以权重 $1$ 进入 $\mathbf{v}_t$，并在后续各步按 $\beta^k$ 衰减，贡献的累积位移为 $\eta(1 + \beta + \beta^2 + \cdots)\boldsymbol{\xi}_t = \eta_{\text{eff}}\boldsymbol{\xi}_t$。因此，在有效步长 $\eta_{\text{eff}} = \eta/(1-\beta)$ 匹配时，带与不带动量的 SGD 落入方差几乎相同的稳态噪声球（练习 :exref:`ex_momentum-momentum-under-minibatch-noise`）。因此在噪声受限运行中调大 $\beta$ 时，应按 $1 - \beta$ 成比例缩小 $\eta$ 以保持 $\eta_{\text{eff}}$ 恒定。
 
 <!--en:3834eb8f-->
 ## 加速与临界阻尼
@@ -391,7 +391,7 @@
 - 为何欠阻尼重球动量会越冲？因为它在当前位置求 $\nabla f(\mathbf{x}_t)$，而非在动量步 $-\eta\beta\mathbf{v}_{t-1}$ 即将抵达的位置。
 
 <!--en:8ada0986-->
-- **Nesterov 动量（1983）**在**前瞻点** $\tilde{\mathbf{x}}_t = \mathbf{x}_t - \eta\beta\,\mathbf{v}_{t-1}$ 处求梯度：
+- **Nesterov 动量**（1983）在**前瞻点** $\tilde{\mathbf{x}}_t = \mathbf{x}_t - \eta\beta\,\mathbf{v}_{t-1}$ 处求梯度：
   $$\mathbf{v}_t = \beta\,\mathbf{v}_{t-1} + \nabla f(\mathbf{x}_t - \eta\beta\,\mathbf{v}_{t-1})$$
 
 <!--en:3036a06c-->

@@ -140,7 +140,7 @@
 * $\|\mathbf{X}\|_2$：矩阵 $\mathbf{X}$ 的谱范数（算子范数），等于其最大奇异值
 
 <!--en:59374292-->
-* $\|\mathbf{X}\|_F$：矩阵 $\mathbf{X}$ 的Frobenius 范数，等于其所有元素的 $\ell_2$ 范数
+* $\|\mathbf{X}\|_F$：矩阵 $\mathbf{X}$ 的 Frobenius 范数，等于其所有元素的 $\ell_2$ 范数
 
 <!--en:c08cca10-->
 * $\|\mathbf{X}\|_*$：矩阵 $\mathbf{X}$ 的核范数（迹范数），等于其所有奇异值之和

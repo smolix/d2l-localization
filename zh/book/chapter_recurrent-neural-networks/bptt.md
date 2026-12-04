@@ -32,7 +32,7 @@
 由此可见，未来第 $j$ 步的损失通过 $\mathbf{W}_\textrm{hh}^\top$ 的 $k^\textrm{th}$ 次幂传回 $k = j - t$ 步之前的状态（对一般非线性转移 $\mathbf{H}_t = g(\mathbf{H}_{t-1}, \mathbf{X}_t, \mathbf{W}_\textrm{hh})$，该矩阵幂替换为 $j - t$ 个中间状态雅可比矩阵的乘积 $\prod_{i=t+1}^j \partial \mathbf{H}_i / \partial \mathbf{H}_{i-1}$）。一旦单趟反向扫描算出 $\mathbf{G}_1, \ldots, \mathbf{G}_T$，参数梯度只需对每步的一个外积求和：
 
 <!--en:d041f7cf-->
-正如 :numref:`subsec_lin-alg-eigenvalues` 与 :numref:`sec_numerical_stability` 所示，矩阵取 $k^\textrm{th}$ 次幂会将每个特征向量缩放 $\lambda^k$ 倍。记 $\rho$ 为 $\mathbf{W}_\textrm{hh}$ 的*谱半径*（最大 $|\lambda|$），$(\mathbf{W}_\textrm{hh}^\top)^k$ 的范数渐近按 $\rho^k$ 缩放：当 $\rho < 1$ 时，远步贡献呈指数消失；当 $\rho > 1$ 时，则呈指数爆炸。恢复 $\tanh$ 激活后，每步反向梯度在乘以 $\mathbf{W}_\textrm{hh}^\top$ 前还要逐元素乘以局部导数 $1 - \mathbf{H}_t^2 \in (0, 1]$。由于 $1 - h^2 \leq 1$，$\tanh$ 绝不会放大梯度，且每当隐藏单元在 $\pm 1$ 附近饱和时就会强力把梯度拉向消失；不过，当 $\mathbf{W}_\textrm{hh}$ 很大且激活停留在零附近时，梯度仍可能爆炸。
+正如 :numref:`subsec_lin-alg-eigenvalues` 与 :numref:`sec_numerical_stability` 所示，矩阵取 $k^\textrm{th}$ 次幂会将每个特征向量缩放 $\lambda^k$ 倍。记 $\rho$ 为 $\mathbf{W}_\textrm{hh}$ 的*谱半径*（最大 $|\lambda|$），$(\mathbf{W}_\textrm{hh}^\top)^k$ 的范数渐近按 $\rho^k$ 缩放：当 $\rho < 1$ 时，远步贡献呈指数消失；当 $\rho > 1$ 时，则呈指数爆炸。恢复 $\tanh$ 激活后，每步反向梯度在乘以 $\mathbf{W}_\textrm{hh}^\top$ 前还要按元素乘以局部导数 $1 - \mathbf{H}_t^2 \in (0, 1]$。由于 $1 - h^2 \leq 1$，$\tanh$ 绝不会放大梯度，且每当隐藏单元在 $\pm 1$ 附近饱和时就会强力把梯度拉向消失；不过，当 $\mathbf{W}_\textrm{hh}$ 很大且激活停留在零附近时，梯度仍可能爆炸。
 
 <!--en:7c396b80-->
 下面实测 :numref:`sec_rnn-scratch` 训练好的语言模型内部究竟发生了什么。先加载 32 词元窗口的 `TimeMachine` 数据集。
@@ -99,7 +99,7 @@
     1. 除范数变化之外，这对 RNN 的梯度 :eqref:`eq_bptt_partial_L_ht` 意味着什么？
 
 <!--en:1eb79e18-->
-1. [code] **代码实现反向传播**。● 按 :numref:`sec_rnn-scratch` 在 `d2l.TimeMachine` 上训练 `d2l.RNNLMScratch`。利用 :exref:`ex_bptt-backward-pass-hand` 的单步梯度与递推公式，仅用张量运算实现其 `RNNScratch` 单元跨完整窗口的反向传播，起点为损失关于对数几率的梯度（:numref:`subsec_softmax_and_derivatives`）。在一个训练小批量上运行，并将算得的 `W_xh`、`W_hh` 与 `b_h` 梯度与自动微分结果对比。
+1. [code] **代码实现反向传播**。● 按 :numref:`sec_rnn-scratch` 在 `d2l.TimeMachine` 上训练 `d2l.RNNLMScratch`。利用练习 :exref:`ex_bptt-backward-pass-hand` 的单步梯度与递推公式，仅用张量运算实现其 `RNNScratch` 单元跨完整窗口的反向传播，起点为损失关于对数几率的梯度（:numref:`subsec_softmax_and_derivatives`）。在一个训练小批量上运行，并将算得的 `W_xh`、`W_hh` 与 `b_h` 梯度与自动微分结果对比。
 
     *改编自 CMU 11-785，[Homework 3 Part 1](https://deeplearning.cs.cmu.edu/F22/document/homework/HW3/HW3P1_F22.pdf)。*
 
@@ -312,7 +312,7 @@
 - **激活显存随 $T$ 线性增长（$O(Tbh)$）**：第 $t$ 步反向计算同时需要 $\mathbf{H}_t$（用于 $1 - \mathbf{H}_t^2$）与 $\mathbf{H}_{t-1}$（用于 $\mathbf{H}_{t-1}^\top \mathbf{G}_t$），反向自动微分必须在显存中保留全部 $T$ 个状态直至反向扫描结束。
 
 <!--en:29396e09-->
-- **更新延迟按 $O(T)$ 缩放**：在《时间机器》（$T = 65{,}741$ 词元）上运行全序列 BPTT，仅做**一次权重更新**就要跑 $65{,}741$ 步前向与 $65{,}741$ 步反向。
+- **更新延迟按 $O(T)$ 缩放**：在《时光机器》（$T = 65{,}741$ 词元）上运行全序列 BPTT，仅做**一次权重更新**就要跑 $65{,}741$ 步前向与 $65{,}741$ 步反向。
 
 <!--en:4801353c-->
 ::: {.slide title="截断 BPTT：在片段边界分离状态"}
@@ -321,7 +321,7 @@
 [约束单次更新的显存与计算量]{.kicker}
 
 <!--en:957d7954-->
-**截断通过时间反向传播（TBPTT）**将长序列切分为固定长度 $T_0$ 的片段（如 $T_0 = 32$ 词元），并在每个片段边界中止反向传播：
+**截断通过时间反向传播**（TBPTT）将长序列切分为固定长度 $T_0$ 的片段（如 $T_0 = 32$ 词元），并在每个片段边界中止反向传播：
 
 <!--en:d7729d4b-->
 - **前向状态延续，反向梯度截断**：流式处理连续片段时，将末态 $\mathbf{H}_{T_0}$ 从自动微分计算图中**分离**（阻断梯度）后传入下一片段作为初态。

@@ -44,7 +44,7 @@
 **命题（欧拉法以一阶收敛）**。*设 $\mathbf{f}$ 关于 $\mathbf{x}$ 满足 $L$-利普希茨条件，即对所有 $\mathbf x$、$\mathbf y$ 与 $t$ 有 $\|\mathbf f(\mathbf x,t)-\mathbf f(\mathbf y,t)\|\le L\|\mathbf x-\mathbf y\|$，且从 $\mathbf x(0)=\mathbf x_0$ 出发的 $\dot{\mathbf x}=\mathbf f(\mathbf x,t)$ 的解在 $[0, T]$ 上满足 $\|\ddot{\mathbf{x}}(t)\| \le M$。则从同一起点出发的欧拉迭代 :eqref:`eq_mdl-ode-euler-update` 满足*
 
 <!--en:b42bdd0e-->
-**证明**。令 $\varepsilon_n = \|\mathbf{x}_n - \mathbf{x}(t_n)\|$，将上述泰勒恒等式从更新公式 :eqref:`eq_mdl-ode-euler-update` 中减去：
+**证明**。令 $\varepsilon_n = \|\mathbf{x}_n - \mathbf{x}(t_n)\|$，将上述泰勒恒等式从更新公式（:eqref:`eq_mdl-ode-euler-update`）中减去：
 
 <!--en:d1761ff8-->
 每步把已有误差至多放大 $1 + hL$ 倍，再添上至多 $Mh^2/2$。从 $\varepsilon_0 = 0$ 展开递推即对等比级数求和：
@@ -122,7 +122,7 @@
 拟合斜率分别为 $1.04$ 与 $4.02$，略高于 $1$ 与 $4$ 是因为拟合包含了粗至 $h=0.25$ 的步长，那里展开的高阶项仍有贡献。在 $512$ 步处，误差分别为 $3.6\times10^{-3}$ 与 $5.0\times10^{-12}$，与 $1.84/n$ 及 $0.343/n^4$ 的预测严丝合缝。不过，单看斜率掩盖了计算量：RK4 每步读场四次，公平比较应只给它四分之一的步数。在同样 $512$ 次场求值（即 $128$ 步）下，RK4 达到 $1.3\times10^{-9}$，比欧拉法低六个数量级。欧拉法要按 $1.84/n$ 追上这一精度，需要超过十亿步。一般而言，$p$ 阶方法达到误差 $\varepsilon$ 所需的步数正比于 $\varepsilon^{-1/p}$。
 
 <!--en:55edef41-->
-实用求解器还会边走边调节步长。Dormand–Prince 等*嵌入式方法对*（embedded pair）用同一组场求值同时算出 $4$ 阶与 $5$ 阶解，并以两者之差估计局部误差 :cite:`Dormand.Prince.1980`；误差大时缩短步长，误差小时拉长步长。:exref:`ex_mdl-odes-solvers-adaptive-steps` 将实现最简版本的此类控制器。
+实用求解器还会边走边调节步长。Dormand–Prince 等*嵌入式方法对*（embedded pair）用同一组场求值同时算出 $4$ 阶与 $5$ 阶解，并以两者之差估计局部误差 :cite:`Dormand.Prince.1980`；误差大时缩短步长，误差小时拉长步长。练习 :exref:`ex_mdl-odes-solvers-adaptive-steps` 将实现最简版本的此类控制器。
 
 <!--en:6207ca76-->
 以上方法每步都从头开始，丢弃上一步测得的斜率。*多步法*（multistep method）则保留历史斜率。最简单的两步 **Adams–Bashforth 法**每步只读一次向量场，并利用最近两次读数外推：
@@ -167,7 +167,7 @@
 不靠代数也能看清原因。前向欧拉沿当前所在点的斜率外推，在陡峭模态上长时间保持该斜率会一头冲过零点；后向欧拉寻找的是自身斜率恰好指回当前位置的终点——几乎衰减到零的点斜率几乎为零，因此再长的步长也不会过冲。
 
 <!--en:6a77b7b3-->
-现在回到那个麻烦：向量场在未知点求值，因此每一步都要解一个方程——线性场下是线性方程组，非线性场下则需几次牛顿迭代（:exref:`ex_mdl-odes-solvers-stiff-newton`）。这类方法称为*隐式方法*（implicit），而直接按公式算出新状态的欧拉法与 RK4 称为*显式方法*（explicit）。只有当决定显式步长的是稳定性而非精度时，隐式步的求解代价才物有所值。
+现在回到那个麻烦：向量场在未知点求值，因此每一步都要解一个方程——线性场下是线性方程组，非线性场下则需几次牛顿迭代（练习 :exref:`ex_mdl-odes-solvers-stiff-newton`）。这类方法称为*隐式方法*（implicit），而直接按公式算出新状态的欧拉法与 RK4 称为*显式方法*（explicit）。只有当决定显式步长的是稳定性而非精度时，隐式步的求解代价才物有所值。
 
 <!--en:dfc130dd-->
 下面在五个步长下对双模态系统同时运行两种方法，后向欧拉每步求解一次线性方程组。第一行结果不难预测：在 $h=0.1$ 处，前向欧拉把快坐标连续十次乘以 $1-5=-4$。
@@ -185,13 +185,13 @@
 前向欧拉有步长上限，后向欧拉则没有。其他方法处在什么位置？一张复 $z$ 平面图就能同时展示全部方法。数值方法的**稳定域**（stability region）是其更新衰减的集合 $\{z:|R(z)|<1\}$。若某方法的稳定域包含整个开左半平面 $\operatorname{Re}z<0$——即无论步长多大，每个衰减模态在数值上都衰减——则称该方法是 **A-稳定的**（A-stable）:cite:`Dahlquist.1963`。后向欧拉是 A-稳定的，因为其稳定域是 $+1$ 处闭单位圆盘的整个外部。
 
 <!--en:a0efdaf4-->
-:numref:`fig_mdl-dyn-stability-regions` 标出了前述算例。开篇 $\dot x=-50x$ 上的 $h=0.05$ 对应点 $z=-2.5$（落在欧拉圆盘之外），$h=0.01$ 对应 $z=-0.5$（落在圆盘之内）。特征值为 $\lambda=-0.5\pm\mathrm i$ 的螺旋方程满足 $|1+z|^2=(1-h/2)^2+h^2$，它小于 $1$ 当且仅当 $h<0.8$；在 $h=0.8$ 处两点 $-0.4\pm0.8\,\mathrm i$ 恰好落在圆周上。纯旋转的 $z$ 位于虚轴上，仅在原点与欧拉圆盘相切，因此前向欧拉在任意步长下都会使无阻尼振荡向外发散（:exref:`ex_mdl-odes-solvers-rotating-modes` 与 :exref:`ex_mdl-odes-solvers-symplectic-euler`）。:numref:`subsec_mdl-ode-driven-linear` 中的精确步长因子 $e^{z}$ 在整个左半平面上模长小于 1，这正是后向欧拉所模仿而前向欧拉未能做到的性质。
+:numref:`fig_mdl-dyn-stability-regions` 标出了前述算例。开篇 $\dot x=-50x$ 上的 $h=0.05$ 对应点 $z=-2.5$（落在欧拉圆盘之外），$h=0.01$ 对应 $z=-0.5$（落在圆盘之内）。特征值为 $\lambda=-0.5\pm\mathrm i$ 的螺旋方程满足 $|1+z|^2=(1-h/2)^2+h^2$，它小于 $1$ 当且仅当 $h<0.8$；在 $h=0.8$ 处两点 $-0.4\pm0.8\,\mathrm i$ 恰好落在圆周上。纯旋转的 $z$ 位于虚轴上，仅在原点与欧拉圆盘相切，因此前向欧拉在任意步长下都会使无阻尼振荡向外发散（练习 :exref:`ex_mdl-odes-solvers-rotating-modes` 与 :exref:`ex_mdl-odes-solvers-symplectic-euler`）。:numref:`subsec_mdl-ode-driven-linear` 中的精确步长因子 $e^{z}$ 在整个左半平面上模长小于 1，这正是后向欧拉所模仿而前向欧拉未能做到的性质。
 
 <!--en:88e11a72-->
 ![测试方程 $\dot{y} = \lambda y$ 在复平面 $z = h\lambda$ 上的稳定域；衰减模态位于左半平面。前向欧拉仅在圆盘 $\lvert 1 + z \rvert < 1$ 内衰减，实轴截段为 $-2 < h\lambda < 0$；RK4 将其扩大为瓣状区域，在实轴上延伸至 $\approx -2.79$；后向欧拉在以 $+1$ 为心的圆盘之外处处稳定，特别地覆盖整个左半平面，即 A-稳定。标出的点为开篇的 $h=0.05$ 与 $h=0.01$ 步，以及落在欧拉圆盘边界上的螺旋方程 $h=0.8$ 步。](../img/mdl-dyn-stability-regions.svg)
 
 <!--en:16211bed-->
-无论级数多高，没有任何显式龙格–库塔法是 A-稳定的：它的 $R$ 是多项式（:exref:`ex_mdl-odes-solvers-rotating-modes`），而非常数多项式当 $z$ 沿负实轴趋于无穷时必然无界增长。因此提高阶数治不了刚性。RK4 的稳定域在实轴上止于 $z=-2.79$（$R_{\textrm{RK4}}(z)=1$ 的负根）。在抛物碗方程上，它仅允许 $h<2.79/50=0.056$（欧拉允许 $0.04$），却每步要读四次场。因此隐式方法专为刚性场保留，其他情形默认使用显式方法。本书读者最常遇到的刚性场，正是在某些方向曲率极大而在另一些方向曲率极小的损失函数梯度。
+无论级数多高，没有任何显式龙格–库塔法是 A-稳定的：它的 $R$ 是多项式（练习 :exref:`ex_mdl-odes-solvers-rotating-modes`），而非常数多项式当 $z$ 沿负实轴趋于无穷时必然无界增长。因此提高阶数治不了刚性。RK4 的稳定域在实轴上止于 $z=-2.79$（$R_{\textrm{RK4}}(z)=1$ 的负根）。在抛物碗方程上，它仅允许 $h<2.79/50=0.056$（欧拉允许 $0.04$），却每步要读四次场。因此隐式方法专为刚性场保留，其他情形默认使用显式方法。本书读者最常遇到的刚性场，正是在某些方向曲率极大而在另一些方向曲率极小的损失函数梯度。
 
 <!--en:cfd6ef4d-->
 ## 作为求解器的梯度下降
@@ -215,10 +215,10 @@
 每种求解器都在各自稳定域的边界处迎来上限。前向欧拉在 $\eta=0.19$（陡峭因子 $-0.9$）时收敛，在 $\eta=0.21$（$-1.1$）时发散；RK4 在 $\eta=0.27$ 时仍收敛，在 $0.29$ 时发散；后向欧拉在高于梯度下降上限的 $\eta=0.25$ 以及远超两者的 $\eta=25$ 处均收敛（后者因子为 $0.004$ 与 $0.038$，百步之后迭代点小到无法测出）。开篇曾问：如果问题不在损失本身，那在哪里？答案是上限是一个商：损失提供分母 $\lambda_{\max}$，求解器提供分子——前向欧拉为 $2$，RK4 为 $2.79$，而后向欧拉根本没有上限。
 
 <!--en:ff23c38a-->
-那我们应该改用 RK4 训练网络吗？不应该。它的上限只高出 $1.4$ 倍，每步却要算四次梯度，因此每次梯度求值至多将梯度流推进 $0.07$，而梯度下降能推进 $0.2$。额外的梯度计算用于更紧密地贴合梯度流路径，而优化器并不在乎路径，只在乎终点。何况偏离路径也不全是坏事：在 $\eta$ 的二阶精度下，梯度下降的迭代点贴合的是一条惩罚大梯度的修正损失的梯度流，因此欧拉法作为求解器产生的误差反而起到了正则化作用（:exref:`ex_mdl-odes-solvers-implicit-gradient-regularization`）。
+那我们应该改用 RK4 训练网络吗？不应该。它的上限只高出 $1.4$ 倍，每步却要算四次梯度，因此每次梯度求值至多将梯度流推进 $0.07$，而梯度下降能推进 $0.2$。额外的梯度计算用于更紧密地贴合梯度流路径，而优化器并不在乎路径，只在乎终点。何况偏离路径也不全是坏事：在 $\eta$ 的二阶精度下，梯度下降的迭代点贴合的是一条惩罚大梯度的修正损失的梯度流，因此欧拉法作为求解器产生的误差反而起到了正则化作用（练习 :exref:`ex_mdl-odes-solvers-implicit-gradient-regularization`）。
 
 <!--en:07317821-->
-两种方法的发散方式也截然不同。欧拉法的陡峭因子从 $-1$ 处离开稳定区间，迭代点跨过谷底左右来回跳越且越跳越高；RK4 的因子在整个实轴上均为正，从 $+1$ 处离开（$\eta=0.29$ 时为 $1.187$），迭代点一次都不变号便单调走出极小点。之字形振荡同样属于欧拉法。缓解它的常用手段——动量法——求解的则是另一个方程：Polyak 重球法离散化的是带质量与摩擦的小球运动方程 $m\ddot{\mathbf x}+c\dot{\mathbf x}=-\nabla\mathcal L(\mathbf x)$ :cite:`Polyak.1964`（:exref:`ex_mdl-odes-solvers-heavy-ball-ode`）。
+两种方法的发散方式也截然不同。欧拉法的陡峭因子从 $-1$ 处离开稳定区间，迭代点跨过谷底左右来回跳越且越跳越高；RK4 的因子在整个实轴上均为正，从 $+1$ 处离开（$\eta=0.29$ 时为 $1.187$），迭代点一次都不变号便单调走出极小点。之字形振荡同样属于欧拉法。缓解它的常用手段——动量法——求解的则是另一个方程：Polyak 重球法离散化的是带质量与摩擦的小球运动方程 $m\ddot{\mathbf x}+c\dot{\mathbf x}=-\nabla\mathcal L(\mathbf x)$ :cite:`Polyak.1964`（练习 :exref:`ex_mdl-odes-solvers-heavy-ball-ode`）。
 
 <!--en:59ac732b-->
 后向欧拉步长越大反而效果越好，因为其因子 $1/(1+\eta\lambda_i)$ 越缩越小。症结在于求解成本：它的更新 $\mathbf x_{k+1}=\mathbf x_k-\eta\nabla\mathcal L(\mathbf x_{k+1})$ 等价于 $\mathcal L(\mathbf x)+\tfrac1{2\eta}\|\mathbf x-\mathbf x_k\|^2$ 在 $\mathbf x_{k+1}$ 处梯度为零，对凸损失而言这正是施加在损失本身上的近端步 $\mathrm{prox}_{\eta\mathcal L}(\mathbf x_k)$（:numref:`subsec_mdl-proximal-operators`）。在二次函数上这只是一次线性求解；在神经网络上每一步都是一个独立的优化问题，且当 $\eta$ 很大时几乎就退化回我们原本要解的优化问题。
@@ -292,7 +292,7 @@
 1. **重球法作为离散化的 ODE**。● 重球动量法 $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\nabla \mathcal L(\mathbf{x}_k) + \beta(\mathbf{x}_k - \mathbf{x}_{k-1})$ 离散化了质量为 $m$、阻尼系数为 $c$ 的小球方程 $m\ddot{\mathbf{x}} + c\dot{\mathbf{x}} = -\nabla \mathcal L(\mathbf{x})$。
     1. 用中心差分 $(\mathbf{x}_{k+1} - 2\mathbf{x}_k + \mathbf{x}_{k-1})/h^2$ 替换 $\ddot{\mathbf{x}}(t_k)$，用后向差分 $(\mathbf{x}_k - \mathbf{x}_{k-1})/h$ 替换 $\dot{\mathbf{x}}(t_k)$。证明所得结果正是重球更新，并用 $m$、$c$ 和 $h$ 表示 $\eta$ 和 $\beta$。
     1. 对于 $\mathcal L(x) = \tfrac{\lambda}{2}x^2$，该 ODE 是一个阻尼振子，在 $c = 2\sqrt{m\lambda}$ 时临界阻尼。用 $\eta$、$\beta$ 和 $\lambda$ 表示这一条件。重球递推在其特征多项式 $z^2 - (1 + \beta - \eta\lambda)z + \beta$ 有重根时临界阻尼。求出对应的 $\beta$，并在 $\eta\lambda$ 很小时比较这两个条件。
-    1. 对于 $0 \le \beta < 1$，该二次函数上的重球递推收敛当且仅当 $0 < \eta\lambda < 2(1 + \beta)$（:numref:`sec_mdl-gradient-based-optimization` 中的 :exref:`ex_mdl-gradient-based-optimization-edge-of-stability-momentum`a 要求给出证明）。将该条件改写为关于 $h$、$m$、$c$ 和 $\lambda$ 的条件。连续 ODE 对任意 $\lambda > 0$ 都衰减，但其离散化却不然。当 $c \to 0$ 时，最大稳定步长 $h$ 用振子的角频率 $\sqrt{\lambda/m}$ 表示是多少？在病态二次函数上，海森矩阵的哪一个特征值决定了步长上限？
+    1. 对于 $0 \le \beta < 1$，该二次函数上的重球递推收敛当且仅当 $0 < \eta\lambda < 2(1 + \beta)$（:numref:`sec_mdl-gradient-based-optimization` 中的练习 :exref:`ex_mdl-gradient-based-optimization-edge-of-stability-momentum`a 要求给出证明）。将该条件改写为关于 $h$、$m$、$c$ 和 $\lambda$ 的条件。连续 ODE 对任意 $\lambda > 0$ 都衰减，但其离散化却不然。当 $c \to 0$ 时，最大稳定步长 $h$ 用振子的角频率 $\sqrt{\lambda/m}$ 表示是多少？在病态二次函数上，海森矩阵的哪一个特征值决定了步长上限？
    :exlabel:`ex_mdl-odes-solvers-heavy-ball-ode`
 
 <!--en:c211ac20-->
@@ -386,7 +386,7 @@
 [二阶方法]{.kicker}
 
 <!--en:0cc698ad-->
-每步求值向量场**两次**即可匹配真实泰勒展开中的 $O(h^2)$ 二阶导数项 $\ddot{x} = f'(x)f(x)$，留下 $O(h^3)$ 局部误差与**二阶（$p = 2$）**全局误差：
+每步求值向量场**两次**即可匹配真实泰勒展开中的 $O(h^2)$ 二阶导数项 $\ddot{x} = f'(x)f(x)$，留下 $O(h^3)$ 局部误差与**二阶**（$p = 2$）全局误差：
 
 <!--en:c2c62708-->
 - **显式中点法**：先试走半步欧拉以采样中点 $t_n + h/2$ 处的斜率：

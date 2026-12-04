@@ -92,7 +92,7 @@
 **证明**。对 $X = \tilde{\mathbf{x}}$ 和 $Y = \nabla_{\tilde{\mathbf{x}}} \log p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})$ 应用上述引理。剩下的工作是求 $Y$ 的条件均值，而这正是定理的实质：*边缘分数等于条件分数的后验均值*。由贝叶斯法则写出后验 $p(\mathbf{x} \mid \tilde{\mathbf{x}})$，再交换梯度与积分：
 
 <!--en:54573144-->
-证明除了可微性外没有用到高斯分布的任何性质，也没有用到数据分布的任何性质：对有限训练集，积分变成求和，定理返回的是平滑后训练集的分数。这带来一个发人深省的后果：如果一个网络在每个噪声水平都达到理论最小值，且采样器无误差地跟随其分数，它最终只会原样吐出训练样本，别无新意（:exref:`ex_mdl-score-matching-diffusion-flow-bayes-risk-floor` 考察了 $\sigma\to0$ 的极限）。可见，生成模型之所以能创造新样本，归功于回归未达到经验极小值的泛化效应，而非目标函数本身；:numref:`sec_diffusion-further-reading` 梳理了目前关于何时发生泛化的已知结论。选择高斯噪声的原因在于，其条件分数 :eqref:`eq_mdl-dsm-target` 就是噪声本身乘以 $-1/\sigma$。于是预测分数与预测噪声 $\boldsymbol{\epsilon}$ 是同一个任务，预测噪声的网络 $\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ 直接定义了分数模型 $\mathbf{s}_{\boldsymbol{\theta}} = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}/\sigma$。这种*噪声预测*形式正是扩散模型所采用的。
+证明除了可微性外没有用到高斯分布的任何性质，也没有用到数据分布的任何性质：对有限训练集，积分变成求和，定理返回的是平滑后训练集的分数。这带来一个发人深省的后果：如果一个网络在每个噪声水平都达到理论最小值，且采样器无误差地跟随其分数，它最终只会原样吐出训练样本，别无新意（练习 :exref:`ex_mdl-score-matching-diffusion-flow-bayes-risk-floor` 考察了 $\sigma\to0$ 的极限）。可见，生成模型之所以能创造新样本，归功于回归未达到经验极小值的泛化效应，而非目标函数本身；:numref:`sec_diffusion-further-reading` 梳理了目前关于何时发生泛化的已知结论。选择高斯噪声的原因在于，其条件分数 :eqref:`eq_mdl-dsm-target` 就是噪声本身乘以 $-1/\sigma$。于是预测分数与预测噪声 $\boldsymbol{\epsilon}$ 是同一个任务，预测噪声的网络 $\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ 直接定义了分数模型 $\mathbf{s}_{\boldsymbol{\theta}} = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}/\sigma$。这种*噪声预测*形式正是扩散模型所采用的。
 
 <!--en:ada92ade-->
 **例：高斯分布**。再设数据为 $x \sim \mathcal{N}(0, v)$，加噪水平为 $\sigma$。加噪边缘分布为 $p_\sigma = \mathcal{N}(0, v + \sigma^2)$，分数为 $-\tilde x/(v + \sigma^2)$。对两个高斯分布应用贝叶斯法则，得干净点的后验分布：
@@ -131,7 +131,7 @@ Tweedie 公式指明了最优去噪器把加噪点送往何处。再对它求一
 *因此 $-\nabla^2 \log p_\sigma$ 的任何特征值都不超过 $1/\sigma^2$。*
 
 <!--en:17714a0d-->
-**证明**。由 Tweedie 公式 :eqref:`eq_mdl-tweedie`，$\nabla \log p_\sigma(\tilde{\mathbf{x}}) = (\mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}] - \tilde{\mathbf{x}})/\sigma^2$，因此只需对后验均值 $\mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}] = \int \mathbf{x}\, p(\mathbf{x} \mid \tilde{\mathbf{x}})\, d\mathbf{x}$ 求导。后验通过贝叶斯法则依赖于 $\tilde{\mathbf{x}}$，从而 $\nabla_{\tilde{\mathbf{x}}} \log p(\mathbf{x} \mid \tilde{\mathbf{x}}) = \nabla_{\tilde{\mathbf{x}}} \log p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}) - \nabla \log p_\sigma(\tilde{\mathbf{x}}) = (\mathbf{x} - \mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}])/\sigma^2$。利用 $\nabla p = p\, \nabla \log p$ 在积分号下求导，得后验均值的雅可比矩阵：
+**证明**。由 Tweedie 公式（:eqref:`eq_mdl-tweedie`），$\nabla \log p_\sigma(\tilde{\mathbf{x}}) = (\mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}] - \tilde{\mathbf{x}})/\sigma^2$，因此只需对后验均值 $\mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}] = \int \mathbf{x}\, p(\mathbf{x} \mid \tilde{\mathbf{x}})\, d\mathbf{x}$ 求导。后验通过贝叶斯法则依赖于 $\tilde{\mathbf{x}}$，从而 $\nabla_{\tilde{\mathbf{x}}} \log p(\mathbf{x} \mid \tilde{\mathbf{x}}) = \nabla_{\tilde{\mathbf{x}}} \log p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}) - \nabla \log p_\sigma(\tilde{\mathbf{x}}) = (\mathbf{x} - \mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}])/\sigma^2$。利用 $\nabla p = p\, \nabla \log p$ 在积分号下求导，得后验均值的雅可比矩阵：
 
 <!--en:f434c58a-->
 减去 $\tilde{\mathbf{x}}$ 的雅可比矩阵 $\mathbf{I}$ 并除以 $\sigma^2$ 即得 :eqref:`eq_mdl-noised-curvature`。协方差矩阵半正定，由此得出曲率上界。$\blacksquare$
@@ -158,7 +158,7 @@ Tweedie 公式指明了最优去噪器把加噪点送往何处。再对它求一
 最后一个数字暴露了该方法的局限。没有任何加噪样本对落在 $|\tilde x| \approx 5$ 之外，因此在 $x = 8$ 处，拟合值完全取决于基函数如何外推。打印值可能恰好接近精确值 $-12$，也可能相去甚远，单次拟合看不出规律。为此我们将实验重复二十次，每次重新抽取数据与噪声，记录精确分数的均方误差（看单次抽样对它的扰动有多大），以及拟合在两个点上的取值：一是右峰侧翼样本充裕处的 $x = 1$，二是毫无样本的 $x = 8$。
 
 <!--en:b3dc2877-->
-在二十次抽样中，精确分数均方误差的标准差为 $0.03$ 到 $0.05$，可见单次样本对抽样只能把误差下界定到百分之几的精度（:exref:`ex_mdl-score-matching-diffusion-flow-bayes-risk-floor` 从单次样本得出了相同量级）。在 $x = 1$ 处，二十次拟合全部落在精确分数 $+2.0$ 上下约十分之二以内；而在 $x = 8$ 处，它们散布在数十个单位的范围内且正负兼有——在某些抽样中拟合分数甚至为正，指向*背离*数据的方向。回归对从未见过样本的区域毫无主见，却照样会返回一个数值。最小二乘只在样本对落足之处约束拟合，因此从远离数据处出发的采样器会在那里遭遇任意乱指的向量场。
+在二十次抽样中，精确分数均方误差的标准差为 $0.03$ 到 $0.05$，可见单次样本对抽样只能把误差下界定到百分之几的精度（练习 :exref:`ex_mdl-score-matching-diffusion-flow-bayes-risk-floor` 从单次样本得出了相同量级）。在 $x = 1$ 处，二十次拟合全部落在精确分数 $+2.0$ 上下约十分之二以内；而在 $x = 8$ 处，它们散布在数十个单位的范围内且正负兼有——在某些抽样中拟合分数甚至为正，指向*背离*数据的方向。回归对从未见过样本的区域毫无主见，却照样会返回一个数值。最小二乘只在样本对落足之处约束拟合，因此从远离数据处出发的采样器会在那里遭遇任意乱指的向量场。
 
 <!--en:942f660d-->
 ## 基于分数的采样
@@ -194,7 +194,7 @@ Tweedie 公式指明了最优去噪器把加噪点送往何处。再对它求一
 为了采样，我们将其离散化。步长为 $h$ 的 :eqref:`eq_mdl-langevin` 的欧拉–丸山步即**朗之万采样器**（Langevin sampler）：
 
 <!--en:4f35355f-->
-它只需要一个分数 $\mathbf{s}$（精确的或学得的）。离散化后的马尔可夫链并不继承原 SDE 的精确平稳性。对高斯分布，该步为线性递推 $x \leftarrow (1 - \tfrac{h}{2v})\, x + \sqrt{h}\, \xi$，其平稳方差 $V$ 满足 $V = (1 - \tfrac{h}{2v})^2 V + h$，解得 $V = v/(1 - h/(4v))$，可见采样器将方差高估了约 $h/4$（:exref:`ex_mdl-score-matching-diffusion-flow-langevin-stationarity` 测量了这一偏差）。
+它只需要一个分数 $\mathbf{s}$（精确的或学得的）。离散化后的马尔可夫链并不继承原 SDE 的精确平稳性。对高斯分布，该步为线性递推 $x \leftarrow (1 - \tfrac{h}{2v})\, x + \sqrt{h}\, \xi$，其平稳方差 $V$ 满足 $V = (1 - \tfrac{h}{2v})^2 V + h$，解得 $V = v/(1 - h/(4v))$，可见采样器将方差高估了约 $h/4$（练习 :exref:`ex_mdl-score-matching-diffusion-flow-langevin-stationarity` 测量了这一偏差）。
 
 <!--en:eeefe5b4-->
 单峰高斯分布掩盖了真正的困难。现在把 :numref:`sec_mdl-time-reversal` 中的不对称混合分布 $p = 0.8\, \mathcal{N}(-2, 0.5^2) + 0.2\, \mathcal{N}(2, 0.5^2)$ 交给采样器，而且直接提供 $p$ 的精确分数而非拟合分数，以确保任何问题都纯粹来自采样器本身。无论权重如何，$p$ 有五分之一的质量位于原点右侧，且 $\mathbb{E}X^2 = 4 + 0.25 = 4.25$。我们以步长 $h = 0.01$ 运行 10,000 条链共 2,000 步，分别从三种起点出发：宽分布 $\mathcal{N}(0, 3^2)$、左峰均值与右峰均值。看输出前不妨猜一猜：宽起点有多少比例最终落在原点右侧？从一侧峰出发的链又有多少跨到了另一侧？
@@ -221,10 +221,10 @@ Tweedie 公式指明了最优去噪器把加噪点送往何处。再对它求一
 :numref:`sec_mdl-time-reversal` 中的反向采样器从同样对称的起点面对同一个不对称混合分布，却准确地把五分之四的质量送回了左侧。它拥有朗之万动力学所缺乏的东西：所有噪声水平上的分数。它的比例是在中等噪声阶段定下来的——那时两个分量仍彼此重叠，但各自的拉力已经分化，权重由此决定了粒子的去向。
 
 <!--en:f91203c6-->
-一列递减的噪声水平同时破解了全部三大局限。在较大的 $\sigma$ 下，加噪密度没有山谷，且加噪样本对铺满了采样器会访问的整个区域。对对称混合分布，$p_\sigma$ 的分量方差为 $0.25 + \sigma^2$，一旦分量标准差达到中心到各峰的距离 $2$（见上一节的 :exref:`ex_mdl-fokker-planck-probability-flow-mode-merging`），即 $\sigma \ge 1.94$ 时，它就变为单峰。权重不等时山谷会更早消失。随着 $\sigma$ 缩小，细节逐步浮现，而早已按正确比例分配到两峰的采样器只需在局部精修即可。
+一列递减的噪声水平同时破解了全部三大局限。在较大的 $\sigma$ 下，加噪密度没有山谷，且加噪样本对铺满了采样器会访问的整个区域。对对称混合分布，$p_\sigma$ 的分量方差为 $0.25 + \sigma^2$，一旦分量标准差达到中心到各峰的距离 $2$（见上一节的练习 :exref:`ex_mdl-fokker-planck-probability-flow-mode-merging`），即 $\sigma \ge 1.94$ 时，它就变为单峰。权重不等时山谷会更早消失。随着 $\sigma$ 缩小，细节逐步浮现，而早已按正确比例分配到两峰的采样器只需在局部精修即可。
 
 <!--en:ab960d69-->
-*退火朗之万动力学*（annealed Langevin dynamics）:cite:`song2019generative` 沿这样一列噪声水平逐级向下运行采样器，每一级使用对应水平的分数。:exref:`ex_mdl-score-matching-diffusion-flow-annealing` 用这种方法把链从单峰陷阱中解放出来，而 :numref:`sec_diffusion-gaussian-paths` 展示了这一序列能够恢复不等权重。但逐个挑选噪声水平留下了两个悬而未决的问题：如何安排它们的间距，以及如何从一级过渡到下一级。前向过程一举解决了这两个问题：它提供了连续的噪声水平谱，而它的时间反演本身就是采样器。
+*退火朗之万动力学*（annealed Langevin dynamics）:cite:`song2019generative` 沿这样一列噪声水平逐级向下运行采样器，每一级使用对应水平的分数。练习 :exref:`ex_mdl-score-matching-diffusion-flow-annealing` 用这种方法把链从单峰陷阱中解放出来，而 :numref:`sec_diffusion-gaussian-paths` 展示了这一序列能够恢复不等权重。但逐个挑选噪声水平留下了两个悬而未决的问题：如何安排它们的间距，以及如何从一级过渡到下一级。前向过程一举解决了这两个问题：它提供了连续的噪声水平谱，而它的时间反演本身就是采样器。
 
 <!--en:56a53d9a-->
 ## 跨噪声水平的分数
@@ -269,7 +269,7 @@ DSM 需要给定干净点时加噪点的条件分布，而且需要它是高斯�
 有两种标准权重。下一小节的离散时间模型取 $w(t) = \sigma_t^2$，正好抵消上述增长，使每个噪声水平贡献同量级的损失。
 
 <!--en:c84501fa-->
-另一种是*似然加权*（likelihood weighting）$w = g^2$（前向 SDE 扩散系数的平方），在此权重下分数误差直接控制似然：以该权重对分数平方误差跨层级积分，就能给出数据分布到反向时间 SDE 所定义模型之 KL 散度的上界（除去 $p_T$ 与采样器初始高斯之间失配的那一项，见 :exref:`ex_mdl-score-matching-diffusion-flow-likelihood-bound`）。但我们实际可算的损失在该误差之外还叠着不可约下界，而在似然加权下这个下界很棘手：对 VP 过程，$g^2 = \beta$，加权下界在 $t \to 0$ 时按 $d/t$ 增长，积到 $t = 0$ 会发散。因此训练必须从某个小正时刻 $\varepsilon > 0$ 开始（:exref:`ex_mdl-score-matching-diffusion-flow-weightings`）。
+另一种是*似然加权*（likelihood weighting）$w = g^2$（前向 SDE 扩散系数的平方），在此权重下分数误差直接控制似然：以该权重对分数平方误差跨层级积分，就能给出数据分布到反向时间 SDE 所定义模型之 KL 散度的上界（除去 $p_T$ 与采样器初始高斯之间失配的那一项，见练习 :exref:`ex_mdl-score-matching-diffusion-flow-likelihood-bound`）。但我们实际可算的损失在该误差之外还叠着不可约下界，而在似然加权下这个下界很棘手：对 VP 过程，$g^2 = \beta$，加权下界在 $t \to 0$ 时按 $d/t$ 增长，积到 $t = 0$ 会发散。因此训练必须从某个小正时刻 $\varepsilon > 0$ 开始（练习 :exref:`ex_mdl-score-matching-diffusion-flow-weightings`）。
 
 <!--en:561f34bf-->
 生成过程不需要任何新东西，只需把两个采样器中的精确分数换成学得的向量场。对 $[0, T]$ 上的前向 SDE $d\mathbf{X} = \mathbf{f}(\mathbf{X}, t)\, dt + g(t)\, d\mathbf{W}$，我们从近似 $p_T$ 的高斯分布出发，将反向时间 SDE（:numref:`sec_mdl-time-reversal`）或概率流 ODE（:numref:`sec_mdl-probability-flow-ode`）从 $t = T$ 积分至 $0$：
@@ -401,7 +401,7 @@ DSM 需要给定干净点时加噪点的条件分布，而且需要它是高斯�
 两行输出从完全相同的噪声出发，因此它们共同的偏差是采样器误差，而彼此之差则是拟合误差。两者共同表现出轻峰位置比 $0.97$ 略小百分之几，且重峰略窄（约 $0.23$ 对比 $0.243$）。在精确噪声预测那一行，唯一的误差就是欧拉误差，所以这正是 50 步跨步的误差，其量级与高斯推论的预期一致（收缩百分之几，50 步在高斯数据上乘以 $0.964$）。拟合本身只引入了一处可见误差：轻峰宽度变为 $0.25$ 到 $0.28$，而精确行约为 $0.24$。两个峰除了样本占比外毫无区别，因此多出的误差正源于此：最小二乘把 17 个权重主要花在样本对密集的地方，而只有五分之一的样本对落在轻峰里。KS 统计量印证了这一点：两行结果距新抽取的真实数据都只有百分之几，彼此之间也相差无几。
 
 <!--en:6a1ccf6a-->
-真正的扩散模型不会对每个层级单独拟合，而是用一个以层级为输入的网络跨层级共享权重（:exref:`ex_mdl-score-matching-diffusion-flow-learned-noise`）。但其背后的回归、采样器以及这两类误差保持不变。
+真正的扩散模型不会对每个层级单独拟合，而是用一个以层级为输入的网络跨层级共享权重（练习 :exref:`ex_mdl-score-matching-diffusion-flow-learned-noise`）。但其背后的回归、采样器以及这两类误差保持不变。
 
 <!--en:52a214ed-->
 ### 基于贝叶斯法则的引导
@@ -422,7 +422,7 @@ DSM 需要给定干净点时加噪点的条件分布，而且需要它是高斯�
 等价地写作 $(1 - \gamma)\, \mathbf{s}_\varnothing + \gamma\, \mathbf{s}_y$，当 $\gamma > 1$ 时它沿着条件分数方向向外推。
 
 <!--en:f38285fc-->
-有一条事实限制了对 $\gamma > 1$ 的直观解释：倾斜密度 $\tilde p_t$ 通常不是*任何*干净分布的加噪边缘分布。真实边缘分布 $p_t$ 是 $\sqrt{\bar\alpha_t}\, \mathbf{x}_0$ 加上尺度为 $\sigma_t$ 的噪声得到的，由曲率上界 :eqref:`eq_mdl-noised-curvature`，无论数据分布如何，$-\nabla^2 \log p_t$ 的任何特征值都不超过 $1/\sigma_t^2$。将分类器概率取 $\gamma$ 次幂会增加曲率，且在两类中间增加最多。对我们的混合分布，一旦 $\gamma > 1 + v_0 v_t/(\sigma_t^2 m^2)$（其中 $v_t = \bar\alpha_t v_0 + \sigma_t^2$ 是加噪类别的方差），该曲率上界就在两类中间被打破（:exref:`ex_mdl-score-matching-diffusion-flow-guided-marginals`）。这一阈值在最高噪声级仅为 $1.0625$，在 $t = 100$ 时为 $1.09$。当 $\gamma = 3$ 时，全部一千个噪声级里只有噪声最低的大约十级满足该界；当 $\gamma = 10$ 时更少。
+有一条事实限制了对 $\gamma > 1$ 的直观解释：倾斜密度 $\tilde p_t$ 通常不是*任何*干净分布的加噪边缘分布。真实边缘分布 $p_t$ 是 $\sqrt{\bar\alpha_t}\, \mathbf{x}_0$ 加上尺度为 $\sigma_t$ 的噪声得到的，由曲率上界 :eqref:`eq_mdl-noised-curvature`，无论数据分布如何，$-\nabla^2 \log p_t$ 的任何特征值都不超过 $1/\sigma_t^2$。将分类器概率取 $\gamma$ 次幂会增加曲率，且在两类中间增加最多。对我们的混合分布，一旦 $\gamma > 1 + v_0 v_t/(\sigma_t^2 m^2)$（其中 $v_t = \bar\alpha_t v_0 + \sigma_t^2$ 是加噪类别的方差），该曲率上界就在两类中间被打破（练习 :exref:`ex_mdl-score-matching-diffusion-flow-guided-marginals`）。这一阈值在最高噪声级仅为 $1.0625$，在 $t = 100$ 时为 $1.09$。当 $\gamma = 3$ 时，全部一千个噪声级里只有噪声最低的大约十级满足该界；当 $\gamma = 10$ 时更少。
 
 <!--en:084b533d-->
 这为什么值得关心？如果倾斜密度族确实是某个干净分布的前向加噪边缘分布，那么沿它们的分数运行反向链就会稳稳停在那个分布上，就像对 $p$ 那样。既然不是，事前便没有任何保证告诉我们引导链会停在哪里。我们来实际看看。我们在精确分数——混合分布的无条件分数与单高斯 $\mathcal{N}(\sqrt{\bar\alpha_t}\, m,\ v_t)$ 的类条件分数——上按 :eqref:`eq_mdl-cfg` 组合，取 $\gamma \in \{1, 3, 10\}$，运行 :numref:`sec_mdl-ddpm-discretized-sde` 的祖先采样链。
@@ -431,7 +431,7 @@ DSM 需要给定干净点时加噪点的条件分布，而且需要它是高斯�
 在 $\gamma = 1$ 时，链精确复原了目标类别：所有质量都落在原点右侧（无条件混合只放了一半），均值和标准差都在精确值 $0.970$ 与 $0.243$ 的约 $0.01$ 以内。而在 $\gamma = 3$ 和 $10$ 时，峰间早已没有剩余质量可搬，于是引导直接把峰本身推离类边界——先推到约 $1.03$，再推到 $1.07$ 至 $1.08$ 之间；峰宽则几乎不变，仍保持在 $0.24$ 上下约 $5\%$ 以内。
 
 <!--en:911bafa3-->
-曲率上界被打破的后果在这里暴露无遗。在干净层级上，两类相距八个标准差，分类器几乎百分之百确定，因此对任意 $\gamma$，干净层级的倾斜密度都就是目标类本身（均值 $0.970$）。如果反向链追踪的是同一个前向过程的边缘分布，它就必定停在该处。但在 $\gamma = 3$ 和 $10$ 时，我们的链却停在它右侧约 $0.06$ 和 $0.1$ 处，正因为沿途追踪的这些密度并不属于同一个前向过程。这一偏移产生于加噪类别彼此重叠的中间层级（:exref:`ex_mdl-score-matching-diffusion-flow-guidance-levels`）。可见 $\gamma > 1$ 的引导会把样本推离其他类别，甚至推到目标类自身的中心之外。单个高斯峰的类别本就没有多少多样性可损失；但在图像上，这种多样性的折损是实打实可测量的（:numref:`subsec_diffusion-images-guided`）。
+曲率上界被打破的后果在这里暴露无遗。在干净层级上，两类相距八个标准差，分类器几乎百分之百确定，因此对任意 $\gamma$，干净层级的倾斜密度都就是目标类本身（均值 $0.970$）。如果反向链追踪的是同一个前向过程的边缘分布，它就必定停在该处。但在 $\gamma = 3$ 和 $10$ 时，我们的链却停在它右侧约 $0.06$ 和 $0.1$ 处，正因为沿途追踪的这些密度并不属于同一个前向过程。这一偏移产生于加噪类别彼此重叠的中间层级（练习 :exref:`ex_mdl-score-matching-diffusion-flow-guidance-levels`）。可见 $\gamma > 1$ 的引导会把样本推离其他类别，甚至推到目标类自身的中心之外。单个高斯峰的类别本就没有多少多样性可损失；但在图像上，这种多样性的折损是实打实可测量的（:numref:`subsec_diffusion-images-guided`）。
 
 <!--en:4baa454f-->
 无论是否加引导，本节的每个采样器都要调用很多次分数，因为它们的路径是弯曲的。高斯推论已经表明，哪怕面对最简单的数据，DDIM 时钟里的路径也会弯曲。我们当初选择前向过程只是为了它的高斯转移核，从未问过它的路径是否容易追踪。究竟哪些从噪声到数据的路径是笔直的？
@@ -456,12 +456,12 @@ DSM 需要给定干净点时加噪点的条件分布，而且需要它是高斯�
 1. [code] **退火逃离单峰陷阱**。在定义 `langevin` 的代码单元中，从 $0.8\, \mathcal{N}(-2, 0.5^2) + 0.2\, \mathcal{N}(2, 0.5^2)$ 的单峰出发的链被困在原地，而宽起点则把近一半质量留在了右侧。退火朗之万动力学先在平滑密度 $p_\sigma$（此处为分量方差 $0.25 + \sigma^2$ 的混合分布）上沿递减噪声序列 $\sigma = 2, 1, 0.5, 0.25, 0.1, 0$ 运行采样器。
     1. 如正文所述，权重相等时 $p_\sigma$ 在 $\sigma \ge 1.94$ 时没有山谷。当权重为 $0.8$ 与 $0.2$ 时，山谷会更早消失。在细网格上统计 `ws=(0.8, 0.2)` 时 `mixture_score` 的变号次数，找出不再有山谷的最小 $\sigma$。上述序列中哪些层级没有山谷？
     1. 在序列的每一级运行 $300$ 步 `langevin`（将分量方差 $0.25 + \sigma^2$ 传给 `var`），分别对从 $-2$ 出发的 10,000 条链与从 $+2$ 出发的 10,000 条链执行。先用固定步长 $h = 0.01$ 做一次，再用 $h = 0.04\, (0.25 + \sigma^2)$（在 $\sigma = 0$ 时等于 $0.01$）做一次。报告四次运行结束时满足 $X > 0$ 的链比例。哪种步长规则忘掉了起点？它的比例接近目标 $0.2$ 但并未完全达到——计算每一级 $p_\sigma$ 落在原点右侧的质量，并指出比例是在哪一级定型的。
-    1. :citet:`song2019generative` 将每一级的步长按 $\sigma^2$ 缩放。利用 :exref:`ex_mdl-score-matching-diffusion-flow-langevin-stationarity` 中线性递推的收缩因子，解释为何固定步长在大噪声级失效。
+    1. :citet:`song2019generative` 将每一级的步长按 $\sigma^2$ 缩放。利用练习 :exref:`ex_mdl-score-matching-diffusion-flow-langevin-stationarity` 中线性递推的收缩因子，解释为何固定步长在大噪声级失效。
    :exlabel:`ex_mdl-score-matching-diffusion-flow-annealing`
 
 <!--en:73e4404d-->
 1. [code] **贝叶斯风险下界**。● 拟合 `w_ls` 的代码单元打印了拟合分数与精确分数在同一批 16,384 个含噪样本对上的均方误差，以及由数值求积算得的总体下界。
-    1. 正文通过对 $\mathbf{v} = \mathbf{0}$ 应用引理得到了回归的贝叶斯风险下界 :eqref:`eq_mdl-dsm-floor`。利用 Tweedie 公式 :eqref:`eq_mdl-tweedie` 证明它也等于 $\mathbb{E}\, \operatorname{tr} \textrm{Cov}[\mathbf{x} \mid \tilde{\mathbf{x}}] / \sigma^4$，并验证两个表达式在 $\mathbf{x} \sim \mathcal{N}(\mathbf{0}, v \mathbf{I})$ 上一致。当 $\sigma \to 0$ 时，对具有光滑密度的数据以及对包含 $n$ 个互异点的训练集，这一下界各趋向何处？在该极限下，训练集上的最优去噪器输出什么？
+    1. 正文通过对 $\mathbf{v} = \mathbf{0}$ 应用引理得到了回归的贝叶斯风险下界 :eqref:`eq_mdl-dsm-floor`。利用 Tweedie 公式（:eqref:`eq_mdl-tweedie`）证明它也等于 $\mathbb{E}\, \operatorname{tr} \textrm{Cov}[\mathbf{x} \mid \tilde{\mathbf{x}}] / \sigma^4$，并验证两个表达式在 $\mathbf{x} \sim \mathcal{N}(\mathbf{0}, v \mathbf{I})$ 上一致。当 $\sigma \to 0$ 时，对具有光滑密度的数据以及对包含 $n$ 个互异点的训练集，这一下界各趋向何处？在该极限下，训练集上的最优去噪器输出什么？
     1. 打印出的精确分数均值并不是总体下界。用两种方式计算它的标准误：一是将 16,384 个逐对平方误差当作独立样本计算，二是先对每个干净点的四个加噪副本取平均、再由 4,096 个均值计算。为何两者不同？哪一个与正文打印的二十次独立抽样标准差 `errs.std()` 吻合？打印值是否与总体下界相容？再解释为何在同一批样本对上求值时，拟合分数与精确分数之差远小于这一标准误。
    :exlabel:`ex_mdl-score-matching-diffusion-flow-bayes-risk-floor`
 
@@ -510,7 +510,7 @@ DSM 需要给定干净点时加噪点的条件分布，而且需要它是高斯�
 1. [extended] **学习噪声预测网络**。●● 定义 `fit_eps` 的代码单元用 17 个固定特征在 $50$ 个层级上各自单独拟合噪声预测。而真正的扩散模型用同一个网络服务所有层级。请在相同数据（不对称标准化混合分布的抽样 `draw(size)`）以及 DDPM 调度 `beta` 和 `alpha_bar` 上构建这样的网络。
     1. 在你所选框架下，训练一个以 $(x_t, t/1000)$ 为输入、含两层 $64$ 单元 tanh 隐藏层的噪声预测网络 $\epsilon_{\boldsymbol{\theta}}(x_t, t)$：使用 Adam（学习率 $3\times10^{-3}$）在每批 $256$ 个新抽样上训练 4,000 步，损失为在 1,000 个层级上均匀抽样 $t$ 的简单损失。在若干层级 $t$ 的 $p_t$ 样本上计算它相对精确噪声预测 `eps_hat(xt, a, ws)` 的均方根误差，并对正文拟合特征在其所拟合的层级上做同样计算。两者的误差各在何处最大？
     1. 从噪声 `z` 出发，分别用 $K = 10$ 与 $K = 50$ 的 `ddim` 以及 :numref:`sec_mdl-ddpm-discretized-sde` 的祖先采样步（即把 `cfg_sample` 循环中的引导分数换成网络的分数）进行采样。按轻峰质量、两峰宽度和 `ks` 将每组样本与 `x_exact`、`x_fit` 和 `x_true` 对比。哪种采样器对 (a) 中的误差最敏感？误差是在该采样器的哪一步进入的？
-    1. 改用对应于 $w = 1$ 与似然权重 $w = \beta$ 的逐级权重（即将层级 $t$ 的噪声损失乘以 $w(t) / (1 - \bar{\alpha}_t)$）重新训练，并重复 (a) 与 (b)。:exref:`ex_mdl-score-matching-diffusion-flow-weightings` 预测了每种权重侧重哪些层级：实测误差是否与之吻合？
+    1. 改用对应于 $w = 1$ 与似然权重 $w = \beta$ 的逐级权重（即将层级 $t$ 的噪声损失乘以 $w(t) / (1 - \bar{\alpha}_t)$）重新训练，并重复 (a) 与 (b)。练习 :exref:`ex_mdl-score-matching-diffusion-flow-weightings` 预测了每种权重侧重哪些层级：实测误差是否与之吻合？
 
    最终提交内容包括：涵盖每种权重与采样器的 (b) 统计表，以及 (a) 中误差随 $t$ 变化的曲线图。
    :exlabel:`ex_mdl-score-matching-diffusion-flow-learned-noise`
@@ -538,7 +538,7 @@ DSM 需要给定干净点时加噪点的条件分布，而且需要它是高斯�
   $$\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) = \nabla_{\mathbf{x}}\log p_{\boldsymbol{\theta}}(\mathbf{x}) = -\nabla_{\mathbf{x}}E_{\boldsymbol{\theta}}(\mathbf{x})$$
 
 <!--en:7bcc9184-->
-- **训练悖论**：我们希望最小化**显式分数匹配（ESM）**目标 $J_{\text{ESM}}(\boldsymbol{\theta}) = \frac{1}{2}\mathbb{E}_{\mathbf{x}\sim p}\big[\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) - \nabla\log p(\mathbf{x})\|^2\big]$，但我们手头只有 $n = 4{,}096$ 个数据样本 $\mathbf{x}_i \sim p$，连在单个点上都无法求值 $\nabla\log p(\mathbf{x}_i)$。
+- **训练悖论**：我们希望最小化**显式分数匹配**（ESM）目标 $J_{\text{ESM}}(\boldsymbol{\theta}) = \frac{1}{2}\mathbb{E}_{\mathbf{x}\sim p}\big[\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) - \nabla\log p(\mathbf{x})\|^2\big]$，但我们手头只有 $n = 4{,}096$ 个数据样本 $\mathbf{x}_i \sim p$，连在单个点上都无法求值 $\nabla\log p(\mathbf{x}_i)$。
 
 <!--en:704030a0-->
 ::: {.slide title="隐式分数匹配：分部积分"}
@@ -590,7 +590,7 @@ DSM 需要给定干净点时加噪点的条件分布，而且需要它是高斯�
   $$\mathbb{E}\!\left[\nabla_{\tilde{\mathbf{x}}}\log p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}) \,\middle|\, \tilde{\mathbf{x}}\right] = \int \frac{\nabla_{\tilde{\mathbf{x}}}p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})}{p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})}\frac{p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})p(\mathbf{x})}{p_\sigma(\tilde{\mathbf{x}})}\,d\mathbf{x} = \frac{\nabla_{\tilde{\mathbf{x}}}\int p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})p(\mathbf{x})\,d\mathbf{x}}{p_\sigma(\tilde{\mathbf{x}})} = \nabla_{\tilde{\mathbf{x}}}\log p_\sigma(\tilde{\mathbf{x}})$$
 
 <!--en:cfabf417-->
-- **定理（Vincent，2011）**：由回归引理，**去噪分数匹配（DSM）**损失
+- **定理（Vincent，2011）**：由回归引理，**去噪分数匹配**（DSM）损失
   $$J_{\text{DSM}}(\boldsymbol{\theta}) = \frac{1}{2}\mathbb{E}_{\mathbf{x}, \boldsymbol{\epsilon}}\!\left[\left\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x} + \sigma\boldsymbol{\epsilon}) + \frac{\boldsymbol{\epsilon}}{\sigma}\right\|^2\right] = \frac{1}{2}\mathbb{E}_{\tilde{\mathbf{x}} \sim p_\sigma}\!\left[\left\|\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}}) - \nabla\log p_\sigma(\tilde{\mathbf{x}})\right\|^2\right] + C$$
   仅用普通最小二乘即可学习 $\nabla\log p_\sigma$，**完全不需要计算雅可比迹**。
 
@@ -729,7 +729,7 @@ $$\nabla^2\log p_\sigma(\tilde{\mathbf{x}}) = -\frac{\mathbf{I}}{\sigma^2} + \fr
 [打通离散与连续]{.kicker}
 
 <!--en:f1fb2243-->
-**去噪扩散概率模型（DDPM）**运行一条 $N = 1000$ 步的马尔可夫链，调度为 $\beta_1, \ldots, \beta_N \in [10^{-4}, 0.02]$：
+**去噪扩散概率模型**（DDPM）运行一条 $N = 1000$ 步的马尔可夫链，调度为 $\beta_1, \ldots, \beta_N \in [10^{-4}, 0.02]$：
 
 <!--en:00a0dbb3-->
 - **精确 VP-SDE 转移**：每一步 DDPM 都是 VP-SDE $d\mathbf{X} = -\frac{1}{2}\beta(s)\mathbf{X}\,ds + \sqrt{\beta(s)}\,d\mathbf{W}$ 在满足 $\int \beta(s)\,ds = -\log(1 - \beta_t) \approx \beta_t$ 的区间上的*精确*转移。
@@ -815,7 +815,7 @@ $$\nabla^2\log p_\sigma(\tilde{\mathbf{x}}) = -\frac{\mathbf{I}}{\sigma^2} + \fr
 [条件定向引导]{.kicker}
 
 <!--en:79cc1b91-->
-由贝叶斯法则，$\nabla\log p_t(y \mid \mathbf{x}) = \mathbf{s}_y - \mathbf{s}_\varnothing$。**无分类器引导（CFG）**以引导强度 $\gamma \ge 1$ 放大这一类间差分：
+由贝叶斯法则，$\nabla\log p_t(y \mid \mathbf{x}) = \mathbf{s}_y - \mathbf{s}_\varnothing$。**无分类器引导**（CFG）以引导强度 $\gamma \ge 1$ 放大这一类间差分：
 
 <!--en:9aea8e3c-->
 - **曲率上界被打破（$\gamma > 1$）**：一旦 $\gamma$ 较大，$-\nabla^2\log\tilde{p}_t$ 便超过任何真实加噪密度的普适上界 $1/\sigma_t^2$，使终态峰变尖并向外偏移。

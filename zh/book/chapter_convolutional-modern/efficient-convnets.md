@@ -176,7 +176,7 @@ MobileNet 固定了高效构建块并手工挑选各阶段宽度。随之而来�
 EfficientNet 搜索出的倒置瓶颈块在深度卷积之后紧接一个额外的轻量模块：*挤压与激励*（squeeze-and-excitation，SE）门控 :cite:`Hu.Shen.Sun.2018`。卷积只在局部空间窗口内聚合信息，而 SE 门控让网络能够利用整图全局上下文动态重加权各个特征通道。它先通过全局平均汇聚将 $c$ 个通道各自*挤压*为单个标量，再将该 $c$ 维摘要送入微型两层瓶颈 MLP（隐藏宽度 $c/r$ 配 ReLU，输出宽度 $c$ 配 sigmoid，即*激励*），最后用预测出的 $(0, 1)$ 门控值缩放特征图的每个通道。在压缩比 $r$ 下，该 MLP 仅增约 $2c^2/r$ 个参数，且每张图像只在单个向量而非每个像素上运行，算术开销微不足道。从概念上看，SE 充当了一种简洁的通道注意力机制——预示了 :numref:`chap_attention` 中的通用注意力层。
 
 <!--en:b40dde8f-->
-由于 SE 门控以近乎零计算开销带来稳定的准确率提升，它遍布 MobileNetV3 与 RegNetY（:numref:`sec_cnn-design`，其中 :exref:`ex_cnn-design-regnety` 为 RegNet 加入 SE）。实现 SE 块只需寥寥数行：全局汇聚、两层线性层与按通道重缩放。
+由于 SE 门控以近乎零计算开销带来稳定的准确率提升，它遍布 MobileNetV3 与 RegNetY（:numref:`sec_cnn-design`，其中练习 :exref:`ex_cnn-design-regnety` 为 RegNet 加入 SE）。实现 SE 块只需寥寥数行：全局汇聚、两层线性层与按通道重缩放。
 
 <!--en:d04b00ef-->
 取 $c = 32$、$r = 4$ 时，SE 模块仅增加 $2 \cdot 32^2 / 4 = 512$ 个权重和 40 个偏置，同时完全保持张量形状不变，可无缝插入任意块中。

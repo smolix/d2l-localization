@@ -116,7 +116,7 @@ TensorFlow 不允许浮点张量直接与布尔张量相乘，因此先将掩码
 尽管 MLP 每张图像的乘加次数是 softmax 回归的 26 倍，我们还是来比较一下两者的每轮挂钟时间：
 
 <!--en:143eead1-->
-在现代硬件（尤其是 GPU）上，两个模型的每轮挂钟时间几乎相同。当宽度 $h = 256$ 时，数据加载以及 Python 或内核启动开销主导了运行时间，因此稠密矩阵运算增至 26 倍几乎没有增加额外耗时（:exref:`ex_mlp-implementation-width` 探讨矩阵运算究竟在多大宽度下才会超过数据加载开销）。
+在现代硬件（尤其是 GPU）上，两个模型的每轮挂钟时间几乎相同。当宽度 $h = 256$ 时，数据加载以及 Python 或内核启动开销主导了运行时间，因此稠密矩阵运算增至 26 倍几乎没有增加额外耗时（练习 :exref:`ex_mlp-implementation-width` 探讨矩阵运算究竟在多大宽度下才会超过数据加载开销）。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -131,7 +131,7 @@ TensorFlow 不允许浮点张量直接与布尔张量相乘，因此先将掩码
 1. [code] **无激活函数的隐藏层**。将 `MLPScratch` 中的 `relu` 替换为恒等映射，并按本节设置训练所得模型。
     1. 比较该模型训练 30 轮后的验证准确率与 MLP 及 softmax 回归的差异。
     1. 训练结束后，计算 $\mathbf{W} = \mathbf{W}^{(1)}\mathbf{W}^{(2)}$ 与 $\mathbf{b} = \mathbf{W}^{(2)\top}\mathbf{b}^{(1)} + \mathbf{b}^{(2)}$，并在一个小批量上验证 $\mathbf{X}\mathbf{W} + \mathbf{b}$ 能够复现模型的 logit。
-    1. :exref:`ex_mlp-linear-networks` 证明此类网络计算的恰好是权重矩阵秩至多为隐藏宽度的仿射映射。解释为什么这一限制在此处毫无代价，并说明隐藏宽度低于多少时会削弱模型在 Fashion-MNIST 上的表达能力。
+    1. 练习 :exref:`ex_mlp-linear-networks` 证明此类网络计算的恰好是权重矩阵秩至多为隐藏宽度的仿射映射。解释为什么这一限制在此处毫无代价，并说明隐藏宽度低于多少时会削弱模型在 Fashion-MNIST 上的表达能力。
 
 <!--en:e720c305-->
 1. [code] **单个隐藏单元**。在 `MLPScratch` 中设置 `num_hiddens=1`，使隐藏层仅含单个 ReLU 单元，权重为 $\mathbf{w}^{(1)} \in \mathbb{R}^{784 \times 1}$，偏置为 $b^{(1)} \in \mathbb{R}$。每个输入 $\mathbf{x} \in \mathbb{R}^{1 \times 784}$ 都会被压缩为标量 $t = \operatorname{ReLU}(\mathbf{x}\mathbf{w}^{(1)} + b^{(1)}) \geq 0$，logit 为 $\mathbf{o} = t\, \mathbf{w}^{(2)} + \mathbf{b}^{(2)}$，其中 $\mathbf{w}^{(2)} \in \mathbb{R}^{1 \times 10}$ 且 $\mathbf{b}^{(2)} \in \mathbb{R}^{10}$。

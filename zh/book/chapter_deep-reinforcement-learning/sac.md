@@ -164,7 +164,7 @@ $\log c$ 项不改变演员梯度，但会把每个对数密度——连同报�
 ### 自动温度调节
 
 <!--en:ab4f4804-->
-固定的 $\beta$ 锁死了奖励与熵之间的兑换率，而合适的兑换率取决于奖励的量纲。将所有奖励乘以 $10$ 对最优策略的影响等价于将 $\beta$ 除以 $10$（:exref:`ex_sac-quadratic-critic`），因此在一个任务上调好的温度换个奖励单位就会失效。第二篇 SAC 论文 :cite:`Haarnoja.Zhou.Hartikainen.ea.2018` 改为直接固定目标熵：求解在所访状态上熵至少达到目标 $\bar H$ 的最优策略，
+固定的 $\beta$ 锁死了奖励与熵之间的兑换率，而合适的兑换率取决于奖励的量纲。将所有奖励乘以 $10$ 对最优策略的影响等价于将 $\beta$ 除以 $10$（练习 :exref:`ex_sac-quadratic-critic`），因此在一个任务上调好的温度换个奖励单位就会失效。第二篇 SAC 论文 :cite:`Haarnoja.Zhou.Hartikainen.ea.2018` 改为直接固定目标熵：求解在所访状态上熵至少达到目标 $\bar H$ 的最优策略，
 
 <!--en:32564c77-->
 并将 $\beta$ 视为该约束的拉格朗日乘子。常见取值为 $\bar H = -\dim \mathcal{A}$，此处为 $-1$ nat。乘子通过对以下损失做梯度下降来学习：
@@ -188,7 +188,7 @@ SAC 无需重要性比即可异轨策略学习。评论员目标 :eqref:`eq_sac_
 :numref:`sec_deeprl` 中的 `ActorCritic` 容器仅包含策略与单个状态价值网络及其优化器，不适合拥有动作价值评论员、目标副本与温度参数的 SAC。`SoftActorCritic` 持有演员、评论员列表、目标副本列表、$\log\beta$，以及分别服务于演员、评论员和 $\log\beta$ 的三个 Adam 优化器。传入 `beta=None` 时从 $\beta = 1$ 起自动学习温度，传入具体数值则固定温度。`beta` 以标量数组返回当前温度；`min_q` 计算一组评论员（默认在线评论员）的最小值，`q_np` 则在 NumPy 输入上做相同计算，供末尾测量使用。
 
 <!--en:d213fd0f-->
-`make_critic` 构建单个评论员——将拼接后的状态与动作通过两层 64 单元 ReLU 映射为单个数值。`make_sac` 构建智能体，并令目标副本初始值与评论员一致。
+`make_critic` 构建单个评论员——将连结后的状态与动作通过两层 64 单元 ReLU 映射为单个数值。`make_sac` 构建智能体，并令目标副本初始值与评论员一致。
 
 <!--en:3f9f2d09-->
 单次更新按 :numref:`fig_rl_sac_update` 执行，由三个函数承载损失。`soft_target` 在当前策略新鲜采样的动作上计算目标 :eqref:`eq_sac_target_twin`；它作为回归数据使用，不传递梯度。`critic_loss` 将每个评论员向同一目标回归，`actor_loss` 在新鲜重参数化动作上计算带双评论员最小值的 :eqref:`eq_sac_actor`，并一并返回对数概率供温度损失复用。
@@ -245,7 +245,7 @@ SAC 无需重要性比即可异轨策略学习。评论员目标 :eqref:`eq_sac_
 固定温度与学习温度在相同的步数区间跨过 $-200$，两者均未持续领先。下面对照 $-1$ nat 目标线绘制两者的熵估计：
 
 <!--en:abf9f08e-->
-使用学习温度时，熵从 1 nat 以上平稳降至目标线，并从约 15,000 步起贴近目标保持不变。而在固定 $\beta = 0.2$ 下，熵在学习起摆期间跌至零下零点几 nat，随后又反弹回升。一旦摆杆学会平衡，评论员在最优力矩附近变得相当平坦，保持展宽几乎不损失价值：对于关于动作呈二次、曲率为 $h$ 的评论员，最优高斯分布的方差为 $\beta/h$（:exref:`ex_sac-quadratic-critic`），更平坦的评论员允许更宽的策略。到 20,000 步时这一回升仍在继续，因此固定温度下的最终熵取决于何时停训。下面在对数坐标下绘制两种配置的温度曲线：
+使用学习温度时，熵从 1 nat 以上平稳降至目标线，并从约 15,000 步起贴近目标保持不变。而在固定 $\beta = 0.2$ 下，熵在学习起摆期间跌至零下零点几 nat，随后又反弹回升。一旦摆杆学会平衡，评论员在最优力矩附近变得相当平坦，保持展宽几乎不损失价值：对于关于动作呈二次、曲率为 $h$ 的评论员，最优高斯分布的方差为 $\beta/h$（练习 :exref:`ex_sac-quadratic-critic`），更平坦的评论员允许更宽的策略。到 20,000 步时这一回升仍在继续，因此固定温度下的最终熵取决于何时停训。下面在对数坐标下绘制两种配置的温度曲线：
 
 <!--en:a9884e84-->
 直至约 10,000 步，学习得到的 $\beta$ 在对数坐标上几乎沿一条直线从 $1$ 下降：正是当熵高于目标时 Adam 每次更新移动约一个学习率的结果。在运行跨过 $-200$ 时它恰好接近 $0.2$，与前文对 6,000 次更新后 $0.17$ 的预测十分吻合。一旦熵触及目标线，下降放缓，$\beta$ 最终停在百分之几。通过在评论员变平时自动压低 $\beta$，学习温度消除了熵的下探与反弹，而并未改变学会摆杆的速度。
@@ -269,7 +269,7 @@ SAC 无需重要性比即可异轨策略学习。评论员目标 :eqref:`eq_sac_
 在该更新比下，单评论员也在相同步数区间达到 $-200$，单看回报看不出两者差异。校准审计则一眼见分晓：
 
 <!--en:c817f4b7-->
-双评论员最小值在几乎每次运行中都低于实际回报，其余至多高出几分。单评论员则在每次运行中都高于双评论员最小值，且在多数运行中高于实际回报。在每种配置二十次运行中，这些符号关系始终成立，只是差值大小在不同运行间波动数十点。可见，双评论员取小确实阻止了单评论员在此处出现的高估，代价是最小值本身略微低估；在 Pendulum 上，两者都未影响最终回报。更高的更新比是否会加剧单评论员的高估，留待 :exref:`ex_sac-update-ratio` 检验。
+双评论员最小值在几乎每次运行中都低于实际回报，其余至多高出几分。单评论员则在每次运行中都高于双评论员最小值，且在多数运行中高于实际回报。在每种配置二十次运行中，这些符号关系始终成立，只是差值大小在不同运行间波动数十点。可见，双评论员取小确实阻止了单评论员在此处出现的高估，代价是最小值本身略微低估；在 Pendulum 上，两者都未影响最终回报。更高的更新比是否会加剧单评论员的高估，留待练习 :exref:`ex_sac-update-ratio` 检验。
 
 <!--en:229aaa71-->
 如今只需几千步环境交互就能学会倒立摆，提高更新比还能用算力进一步换取步数。然而每条转移仍只教给评论员一个标量回归目标，即便每步更新十次，起摆仍需几千条转移。人推几次秋千就能预测它下一步会荡向何方。:numref:`sec_model_based` 将探讨：从交互转移中学习摆杆物理模型的智能体，能否仅凭几百步就规划出起摆轨迹？
@@ -294,8 +294,8 @@ SAC 用异轨策略演员–评论员最大化奖励与熵之和。柔性策略�
 1. [code] **二次评论员**。设评论员在最优动作 $a^\star$ 附近关于一维动作呈二次函数 $Q(s, a) = Q(s, a^\star) - \frac{h}{2} (a - a^\star)^2$（曲率 $h > 0$），策略为未压缩的高斯分布 $\mathcal{N}(\mu, \sigma^2)$。
     1. 关于 $\mu$ 与 $\sigma$ 最大化 $\mathbb{E}_{a \sim \pi}[Q(s, a)] + \beta H(\pi)$。证明最大化策略恰是倾斜分布 $e^{Q(s, \cdot)/\beta}/Z$，从而 :numref:`subsec_sac-soft-improvement` 的反向 KL 投影对该策略族是精确的。
     1. 证明对任意 $h$，最优策略损失的期望价值恒为 $Q(s, a^\star) - \mathbb{E}_{a \sim \pi}[Q(s, a)] = \beta/2$。
-    1. :numref:`sec_regularized` 的 :exref:`ex_regularized-identifiability`c 在单步决策上证明缩放奖励等价于按同比例除以 KL 系数。证明在任意 MDP 中，将所有奖励乘以 $k > 0$ 在 :eqref:`eq_maxent_objective` 下得到的最优策略与将 $\beta$ 除以 $k$ 完全相同。为什么改变奖励单位时必须重调固定 $\beta$？
-    1. 令 $\beta \to 0$，$\sigma$ 会怎样？在 $\beta = 0$ 且 $\sigma_\theta = 0$ 时，损失 :eqref:`eq_sac_actor` 化为 $-Q_w\big(s, c \tanh \mu_\theta(s)\big)$，即 DDPG 确定性演员的损失 :cite:`Lillicrap.Hunt.Pritzel.ea.2016`。此类智能体的探索必须从何而来？这一极限与 :numref:`sec_deeprl` 的 :exref:`ex_deep-rl-gaussian-score`b 有何关联？
+    1. :numref:`sec_regularized` 的练习 :exref:`ex_regularized-identifiability`c 在单步决策上证明缩放奖励等价于按同比例除以 KL 系数。证明在任意 MDP 中，将所有奖励乘以 $k > 0$ 在 :eqref:`eq_maxent_objective` 下得到的最优策略与将 $\beta$ 除以 $k$ 完全相同。为什么改变奖励单位时必须重调固定 $\beta$？
+    1. 令 $\beta \to 0$，$\sigma$ 会怎样？在 $\beta = 0$ 且 $\sigma_\theta = 0$ 时，损失 :eqref:`eq_sac_actor` 化为 $-Q_w\big(s, c \tanh \mu_\theta(s)\big)$，即 DDPG 确定性演员的损失 :cite:`Lillicrap.Hunt.Pritzel.ea.2016`。此类智能体的探索必须从何而来？这一极限与 :numref:`sec_deeprl` 的练习 :exref:`ex_deep-rl-gaussian-score`b 有何关联？
     1. 在转移写入缓冲区前将所有奖励乘以 $10$（报告的回合回报保持未缩放），分别用固定 $\beta = 0.2$ 和自动学习温度各训练一个种子。用 (c) 预测第一次运行的熵与第二次运行的最终 $\beta$ 相比 :numref:`subsec_sac-entropy` 的结果会如何变化，并运行验证。:citet:`Haarnoja.Zhou.Abbeel.ea.2018` 在其图 3(b) 中展示了固定温度 SAC 对奖励尺度的敏感性。
    :exlabel:`ex_sac-quadratic-critic`
 
@@ -322,7 +322,7 @@ SAC 用异轨策略演员–评论员最大化奖励与熵之和。柔性策略�
 1. [code] **雅可比项的回复力**。● 在演员损失 :eqref:`eq_sac_actor` 中，项 $\beta \log \pi_\theta$ 对每个动作坐标包含 $-\beta \log(1 - \tanh^2 u)$，其中 $u = \mu_\theta(s) + \sigma_\theta(s) z$。
     1. 利用 :eqref:`eq_tanh_logdet_stable` 证明该项对损失梯度的贡献为 $2 \beta \tanh(u)\, \partial u / \partial \theta$。它朝哪个方向推动 $u$，这一推力最大可达多大？
     1. 在 float32 下用自动微分计算稳定形式与带保护表达式 `log(1 - tanh(u)**2 + 1e-6)` 在 $u \in \{3, 5, 7, 10, 20\}$ 处关于 $u$ 的导数，并与 $-2 \tanh u$ 对比。$|u|$ 超过多大后，采用带保护表达式训练的演员就会失去 (a) 中的推力？
-    1. 从 `log_prob_u` 中删去 `logdet`。证明余下的熵项以每单位 $\sigma$ 为 $-\beta/\sigma$ 的速率改变损失且与 $\mu$ 无关。一旦 $u$ 饱和，为什么损失中的评论员项无法拉住 $\sigma$？如果 $\sigma$ 触及截位上限 $e^2$，熵轨迹会报告多大的值，它与 :exref:`ex_sac-squashed-entropy`b 中的上界相比如何？
+    1. 从 `log_prob_u` 中删去 `logdet`。证明余下的熵项以每单位 $\sigma$ 为 $-\beta/\sigma$ 的速率改变损失且与 $\mu$ 无关。一旦 $u$ 饱和，为什么损失中的评论员项无法拉住 $\sigma$？如果 $\sigma$ 触及截位上限 $e^2$，熵轨迹会报告多大的值，它与练习 :exref:`ex_sac-squashed-entropy`b 中的上界相比如何？
     1. 删去该项后重训一个种子。记录回报曲线、熵轨迹以及 `squashed_logp` 在修改后密度上的数值积分检验。这三项读数中哪几项会暴露该错误？
    :exlabel:`ex_sac-jacobian-force`
 
@@ -529,7 +529,7 @@ SAC 用异轨策略演员–评论员最大化奖励与熵之和。柔性策略�
 [模块化组件]{.kicker}
 
 <!--en:2dcea2e4-->
-`SoftActorCritic` 打包压缩高斯演员、双动作价值评论员 $Q_{w_1}, Q_{w_2}$（输入拼接向量 $[s, a] \in \mathbb{R}^4$）、对应的 Polyak 目标副本以及 $\log \beta$：
+`SoftActorCritic` 打包压缩高斯演员、双动作价值评论员 $Q_{w_1}, Q_{w_2}$（输入连结向量 $[s, a] \in \mathbb{R}^4$）、对应的 Polyak 目标副本以及 $\log \beta$：
 
 <!--en:556bceaf-->
 ::: {.slide title="执行一次完整的 SAC 更新步" layout="tight" only="pytorch"}

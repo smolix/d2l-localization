@@ -566,7 +566,7 @@ Hoeffding 的证明只要求中心化 MGF 受高斯 MGF 控制。称随机变量
 [R^d 中的测度集中]{.kicker}
 
 <!--en:1ecc0192-->
-- **$\mathbf{x} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_{784})$ 落在何处？**尽管密度 $(2\pi)^{-d/2}e^{-\|\mathbf{x}\|^2/2}$ 在原点 $\mathbf{0}$ 处最高，样本落入距原点距离 $14$ 以内的概率仅 $\approx 10^{-110}$。
+- **$\mathbf{x} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_{784})$ 落在何处**？尽管密度 $(2\pi)^{-d/2}e^{-\|\mathbf{x}\|^2/2}$ 在原点 $\mathbf{0}$ 处最高，样本落入距原点距离 $14$ 以内的概率仅 $\approx 10^{-110}$。
 
 <!--en:28b6c3fe-->
 - **密度与球壳体积之争**：在半径为 $r = \|\mathbf{x}\|$ 的球壳上积分时，衰减的密度 $e^{-r^2/2}$ 要乘以剧增的表面积 $\propto r^{d-1}$：
@@ -648,7 +648,7 @@ Hoeffding 的证明只要求中心化 MGF 受高斯 MGF 控制。称随机变量
 - **单层波动**：在 He 初始化（$W_{ij} \sim \mathcal{N}(0, 2/d)$）下，宽度为 $d$ 的 ReLU 层在 $d = 512$ 时的波动为 $\operatorname{sd}(\rho_k) = \sqrt{5/d} \approx 10\%$。
 
 <!--en:94c20c94-->
-- **深宽比 $K/d$**：跨越深度 $K$ 时，$\operatorname{Var}\bigl(\log\frac{\|\mathbf{h}_K\|^2}{\|\mathbf{h}_0\|^2}\bigr) \approx \frac{5K}{d}$，需要 $K \ll d$（或层归一化 / 残差连接）来防止范数漂移。
+- **深宽比 $K/d$**：跨越深度 $K$ 时，$\operatorname{Var}\bigl(\log\frac{\|\mathbf{h}_K\|^2}{\|\mathbf{h}_0\|^2}\bigr) \approx \frac{5K}{d}$，需要 $K \ll d$（或层规范化 / 残差连接）来防止范数漂移。
 
 <!--en:3c004577-->
 ::: {.slide title="Johnson–Lindenstrauss 与球面潜码弧"}
@@ -675,7 +675,7 @@ Hoeffding 的证明只要求中心化 MGF 受高斯 MGF 控制。称随机变量
 **固定变量假设**：求平均的对象（测试集上的分类器 $f$，或被投影的向量 $\mathbf{v}$）必须在抽取随机样本 $S$ **之前**选定并固定。
 
 <!--en:52e80efc-->
-- **训练与模型选择时会发生什么？**学习算法审视数据集 $S$，评估成千上万乃至无穷多个候选函数 $f \in \mathcal{F}$，并挑选经验最优者 $\hat{f} = \operatorname{argmin}_{f \in \mathcal{F}} \hat{R}_S(f)$。
+- **训练与模型选择时会发生什么**？学习算法审视数据集 $S$，评估成千上万乃至无穷多个候选函数 $f \in \mathcal{F}$，并挑选经验最优者 $\hat{f} = \operatorname{argmin}_{f \in \mathcal{F}} \hat{R}_S(f)$。
 
 <!--en:6309428f-->
 - **最小值的选择偏差**：即使每个候选函数的真实风险都是 $R(f) = 0.5$，在 $n = 100$ 个样本上从 $1{,}000$ 个经验均值中取最小者也会系统性地落到 $0.34$ 附近。要为依赖数据的选择 $\hat{f}$ 提供保证，就需要整个函数类 $\mathcal{F}$ 上的**一致收敛**（§{sec_mdl-generalization-bounds}）。

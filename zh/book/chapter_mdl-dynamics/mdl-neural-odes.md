@@ -98,7 +98,7 @@
 接下来做两项测试。第一项直指我们的问题：用各自的求解器以 $N=100$ 和 $N=1000$ 步（全程保持 $Nh=1$）积分训练好的向量场。$N$ 越大，计算出的映射就越接近该向量场的精确单位时间流。运行代码单元前，不妨先猜猜这对两个终点误差会有什么影响。第二项测试检验可逆性——我们列表中的第一项收益。将欧拉法训练的向量场先前向走 $N$ 步、再反向走 $N$ 步，测量往返后的落点偏离起点多远。精确流会把每个点送回原处。
 
 <!--en:0f72bf5b-->
-先看最后一列的往返误差。它在 $N=10$ 时偏离起点约 $0.055$，$N=100$ 时为 $0.0055$，$N=1000$ 时为 $0.00055$——步数增加十倍，误差缩小十倍。每一对前向与后向欧拉步都会留下 $h^2$ 阶残差，$N$ 对累加起来是 $O(h)$，正好是欧拉法的阶数。反向运行向量场可以抵消精确流，但只有在 $h\to0$ 的极限下才能抵消欧拉程序。当 $hL<1$ 时，欧拉程序确实存在逆映射，因为它的每一步都是双射（:exref:`ex_mdl-odes-solvers-residual-logdet`）。但那个逆映射由隐式步构成，而不是步长为 $-h$ 的显式欧拉步。
+先看最后一列的往返误差。它在 $N=10$ 时偏离起点约 $0.055$，$N=100$ 时为 $0.0055$，$N=1000$ 时为 $0.00055$——步数增加十倍，误差缩小十倍。每一对前向与后向欧拉步都会留下 $h^2$ 阶残差，$N$ 对累加起来是 $O(h)$，正好是欧拉法的阶数。反向运行向量场可以抵消精确流，但只有在 $h\to0$ 的极限下才能抵消欧拉程序。当 $hL<1$ 时，欧拉程序确实存在逆映射，因为它的每一步都是双射（练习 :exref:`ex_mdl-odes-solvers-residual-logdet`）。但那个逆映射由隐式步构成，而不是步长为 $-h$ 的显式欧拉步。
 
 <!--en:6114031a-->
 再看终点误差。在训练步数下，两个向量场的落点都在目标的千分之几以内。出人意料的是，步长加密反而让欧拉法训练出的向量场变差了：误差*上升*到约 $0.02$ 后不再变化。训练拟合的是那个十步程序。由 $N=1000$ 近似出的该向量场的精确单位时间流落点距目标 $0.02$，不到椭圆长半轴的 $2\%$：该向量场定义的流接近那个十步程序，但并不等同于它。
@@ -203,7 +203,7 @@
 对 $\dot{x}=-\lambda x$（$\lambda>0$），反向积分求解的是 $\dot{x}=+\lambda x$。因此，存储的 $x(T)$ 中的绝对误差 $\delta$ 传回到 $t=0$ 时会变成 $e^{\lambda T}\delta$。
 
 <!--en:0549bb3b-->
-$\delta$ 会有多大？设想一个包含两个模态的状态：一个以速率 $\lambda=50$ 衰减（即 :numref:`sec_mdl-stiffness-implicit` 刚性例子中的快衰减速率），另一个几乎不动。令快模态指向对角方向，使每个坐标分量都含有它的一部分。到时刻 $T$ 时，快模态早已衰减殆尽，存储的坐标量级约为一，而双精度浮点会在约 $10^{-16}$ 处对每个坐标舍入。舍入并不认识模态：一部分舍入误差落在快模态方向上，因此 $\delta\approx10^{-16}$。于是重构出的起点在 $T=0.25$ 时偏差 $2.7\times10^{-11}$，在 $T=0.5$ 时偏差 $7\times10^{-6}$，而在 $T=1$ 时偏差高达 $5\times10^{5}$，比状态本身还大。双精度数大约只有十六位有效数字，而因子 $e^{50}\approx5\times10^{21}$ 比它多出了整整五位。:exref:`ex_mdl-odes-solvers-backward-reconstruction` 测量了这种增长。
+$\delta$ 会有多大？设想一个包含两个模态的状态：一个以速率 $\lambda=50$ 衰减（即 :numref:`sec_mdl-stiffness-implicit` 刚性例子中的快衰减速率），另一个几乎不动。令快模态指向对角方向，使每个坐标分量都含有它的一部分。到时刻 $T$ 时，快模态早已衰减殆尽，存储的坐标量级约为一，而双精度浮点会在约 $10^{-16}$ 处对每个坐标舍入。舍入并不认识模态：一部分舍入误差落在快模态方向上，因此 $\delta\approx10^{-16}$。于是重构出的起点在 $T=0.25$ 时偏差 $2.7\times10^{-11}$，在 $T=0.5$ 时偏差 $7\times10^{-6}$，而在 $T=1$ 时偏差高达 $5\times10^{5}$，比状态本身还大。双精度数大约只有十六位有效数字，而因子 $e^{50}\approx5\times10^{21}$ 比它多出了整整五位。练习 :exref:`ex_mdl-odes-solvers-backward-reconstruction` 测量了这种增长。
 
 <!--en:967a9b07-->
 对特征值实部为 $-0.5$ 的螺旋场，在 $T=2$ 上的放大因子不过是 $e$。强收缩的前向流在反向时就是强扩张流，因此反向重积分是用漂移换内存。对于刚性向量场，*检查点*（checkpointing，:numref:`subsec_mdl-checkpointing`）是更稳健的选择。它只在少数检查点保存状态，中间状态则从前一个检查点出发向前重算，从而绝不会逆着流的方向积分。每 $\sqrt N$ 步设一个检查点时，反向扫描只需保存约 $2\sqrt N$ 个状态（对 $N=1000$ 只需 $63$ 个而非 $1000$ 个），代价仅是多做一次前向传播。
@@ -308,7 +308,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 其计算开销与求值一次 $\mathbf{f}$ 大致相当。CNF 在每次对向量场求值时附带计算一次这样的乘积，因此计算似然的额外代价仅为每次向量场求值多一次反向传播。这正是 :citet:`Grathwohl.Chen.Bettencourt.ea.2018` 命名为 FFJORD 的方法。
 
 <!--en:a2050259-->
-命题说明对探针取平均会收敛到精确的迹，但没有说明收敛多快——而对单个探针而言，这才是关键问题。记 $\mathbf S=(\mathbf J+\mathbf J^\top)/2$，单个 Rademacher 探针的方差为 $2\sum_{i\ne j}S_{ij}^2$，单个高斯探针的方差为 $2\sum_{i,j}S_{ij}^2$，后者比前者多出了对角项（:exref:`ex_mdl-odes-solvers-hutchinson-variance`）。迹只看 $\mathbf J$ 的对角线，而 Rademacher 探针的噪声只来自非对角线。
+命题说明对探针取平均会收敛到精确的迹，但没有说明收敛多快——而对单个探针而言，这才是关键问题。记 $\mathbf S=(\mathbf J+\mathbf J^\top)/2$，单个 Rademacher 探针的方差为 $2\sum_{i\ne j}S_{ij}^2$，单个高斯探针的方差为 $2\sum_{i,j}S_{ij}^2$，后者比前者多出了对角项（练习 :exref:`ex_mdl-odes-solvers-hutchinson-variance`）。迹只看 $\mathbf J$ 的对角线，而 Rademacher 探针的噪声只来自非对角线。
 
 <!--en:5ed4ca9a-->
 我们在一个 $d=50$ 维、迹值可预测的向量场上测试该估计量：它由含 $64$ 个 tanh 单元的随机单隐藏层加上指向原点的拉力组成，即 $\mathbf{f}(\mathbf{x})=\mathbf W_2\tanh(\mathbf W_1\mathbf{x}+\mathbf{b}_1)-\mathbf{x}$。其雅可比矩阵为 $\mathbf W_2\,\mathrm{diag}(\mathbf{s})\,\mathbf W_1-\mathbf{I}$，因此拉力向迹贡献 $-50$，随机部分贡献量级为一的数值。拉力还会向每次估计加上 $-\boldsymbol\epsilon^\top\boldsymbol\epsilon$。对 Rademacher 探针，这精确等于 $-50$，所有噪声都来自随机部分。对高斯探针，$\boldsymbol\epsilon^\top\boldsymbol\epsilon$ 本身也是随机的，上述两个方差公式正好给出了这一代价：二者相差对角项 $2\sum_iS_{ii}^2$，而这里每个 $S_{ii}=J_{ii}$ 都接近 $-1$，因此高斯探针的方差应比 Rademacher 探针高出约 $2\cdot50=100$。下面的代码单元对每种探针各抽取 $m=1000$ 个，并用反向模式计算每个 $\boldsymbol\epsilon^\top\mathbf J$。
@@ -320,7 +320,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 两种探针的均值都落在精确迹的几个标准误以内，符合无偏估计的预期。单个 Rademacher 探针的标准差约为 $5$，仅为迹的十分之一：一次反向传播就能把迹定位到百分之十以内，而精确计算需要 $50$ 次。单个高斯探针的标准差约为 $11$，且 $11^2-5^2=96$，接近预测的 $100$。Rademacher 探针绝不会比高斯探针噪声更大，而在这里它安静得多。
 
 <!--en:87424c23-->
-这百分之十的相对精度属于这个特定向量场，而不属于估计量本身。如果没有拉力项，每个 Rademacher 估计都会精确平移 $+50$：标准差仍是 $5$，而迹只有一的量级，此时单个探针几乎给不出关于迹的任何有效信息。高维模型更接近哪一种情形，留待 :exref:`ex_mdl-odes-solvers-hutchinson-variance` 探讨。
+这百分之十的相对精度属于这个特定向量场，而不属于估计量本身。如果没有拉力项，每个 Rademacher 估计都会精确平移 $+50$：标准差仍是 $5$，而迹只有一的量级，此时单个探针几乎给不出关于迹的任何有效信息。高维模型更接近哪一种情形，留待练习 :exref:`ex_mdl-odes-solvers-hutchinson-variance` 探讨。
 
 <!--en:f0b08144-->
 计算似然不止需要一个迹，还需要沿轨迹的积分 $\int_0^T\operatorname{tr}\mathbf J\,dt$，每一步求解器做一次估计。探针有两种提供方式：整个求解过程固定使用同一个探针，或每一步重新抽取新探针。应该预期什么结果？固定探针把求和 $\sum_nh\,\mathbf J(\mathbf x_n)$ 看作单个矩阵并只估计一次其迹，因此无论 $N$ 多大，其噪声都与单次估计相同。每步刷新探针产生的误差彼此独立，各自乘以权重 $h=1/N$，因此总和的噪声按 $1/\sqrt N$ 下降。下一个代码单元以 $N=10$、$100$ 和 $1000$ 步沿同一向量场追踪一条到 $T=1$ 的欧拉轨迹，用 Rademacher 探针对两种策略各重复 $200$ 次，并直接使用上述显式公式计算 $\boldsymbol\epsilon^\top\mathbf J$。
@@ -347,7 +347,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 ## 练习
 
 <!--en:858e94b6-->
-1. [code] **流无法表示什么**。● 利普希茨常数为 $L$ 的向量场的两条轨迹满足 $e^{-Lt}\|\mathbf{x}-\mathbf{y}\|\le\|\Phi_t(\mathbf{x})-\Phi_t(\mathbf{y})\|\le e^{Lt}\|\mathbf{x}-\mathbf{y}\|$（:numref:`sec_mdl-odes-solvers` 中的 :exref:`ex_mdl-odes-solvers-trajectory-separation`），而 :numref:`subsec_mdl-flow-order` 证明了 $\mathbb{R}$ 上没有流能反转次序 :cite:`Dupont.Doucet.Teh.2019`。
+1. [code] **流无法表示什么**。● 利普希茨常数为 $L$ 的向量场的两条轨迹满足 $e^{-Lt}\|\mathbf{x}-\mathbf{y}\|\le\|\Phi_t(\mathbf{x})-\Phi_t(\mathbf{y})\|\le e^{Lt}\|\mathbf{x}-\mathbf{y}\|$（:numref:`sec_mdl-odes-solvers` 中的练习 :exref:`ex_mdl-odes-solvers-trajectory-separation`），而 :numref:`subsec_mdl-flow-order` 证明了 $\mathbb{R}$ 上没有流能反转次序 :cite:`Dupont.Doucet.Teh.2019`。
     1. 设 $d=1$。利用上述下界给出 $\Phi_T$ 严格递增的第二种证明，并证明 $\Phi_T(1)-\Phi_T(-1)\ge2e^{-LT}$。保序与距离下界这两个结论中，哪一个由正文命题直接给出，哪一个需要用到该界？
     1. 正文的训练例子将圆周上相距 $2$ 的两点 $(0,\pm1)$ 映到相距 $0.8$ 的 $(1.5,\pm0.4)$。证明利普希茨常数为 $L$ 的向量场的精确时间-$T$ 流要完成这一映射，必须满足 $LT\ge\ln2.5\approx0.92$；而从 $2$ 拉伸到 $2.4$ 的长轴仅要求 $LT\ge\ln1.2$。由于 $\tanh$ 是 $1$-利普希茨的，单隐藏层 tanh 向量场满足 $L\le\|\mathbf W_2\|_2\|\mathbf W_1\|_2$。对 RK4 训练出的向量场计算该上界并检验不等式。
     1. 通过 $x\mapsto(x,0)$ 将 $\mathbb{R}$ 嵌入 $\mathbb{R}^2$。证明任何单位时间映射对一切 $x$ 都把 $(x,0)$ 送到 $(-x,0)$ 的线性向量场 $\dot{\mathbf{x}}=\mathbf C\mathbf{x}$，都满足 $e^{\mathbf C}=-\mathbf{I}$。*提示：$e^{\mathbf C}$ 的特征值 $-1$ 来自 $\mathbf C$ 满足 $e^{\mu}=-1$ 的特征值 $\mu$，它不是实数。* 找出一个轨迹为椭圆而非圆周的此类向量场。
@@ -356,7 +356,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
    :exlabel:`ex_mdl-odes-solvers-flow-expressivity`
 
 <!--en:673b0e48-->
-1. **带运行损失的伴随方程**。● 伴随方程 :eqref:`eq_mdl-ode-adjoint` 和 :eqref:`eq_mdl-ode-adjoint-grad` 处理的是终点损失。而像 :citet:`Finlay.Jacobsen.Nurbekyan.ea.2020` 的动能正则项 $\int_0^T\|\mathbf{f}(\mathbf{x}(t),\boldsymbol\theta,t)\|^2\,dt$ 会沿轨迹累积代价。设
+1. **带运行损失的伴随方程**。● 伴随方程（:eqref:`eq_mdl-ode-adjoint`）和 :eqref:`eq_mdl-ode-adjoint-grad` 处理的是终点损失。而像 :citet:`Finlay.Jacobsen.Nurbekyan.ea.2020` 的动能正则项 $\int_0^T\|\mathbf{f}(\mathbf{x}(t),\boldsymbol\theta,t)\|^2\,dt$ 会沿轨迹累积代价。设
 
    $$
    \mathcal{L} = \ell_T(\mathbf{x}(T)) + \int_0^T \ell(\mathbf{x}(t), \boldsymbol\theta, t)\,dt .
@@ -400,7 +400,7 @@ $\delta$ 会有多大？设想一个包含两个模态的状态：一个以速�
 1. [code] **离散伴随与连续伴随**。●● 穿过求解器的反向传播对实际执行的程序求导，而将求解器应用于伴随 ODE :eqref:`eq_mdl-ode-adjoint` 则近似精确流的梯度 :cite:`Kidger.2022`。对雅可比矩阵为 $\mathbf J(\mathbf{x})=\partial\mathbf{f}/\partial\mathbf{x}$、前向状态为 $\mathbf{x}_n$ 的自治向量场，逐步比较这两种递推。
     1. 对前向欧拉法，离散伴随 :eqref:`eq_mdl-ode-discrete-adjoint` 计算 $\mathbf{a}_n=(\mathbf{I}+h\mathbf J(\mathbf{x}_n))^\top\mathbf{a}_{n+1}$，而从 $t_{n+1}$ 反向走到 $t_n$ 的伴随 ODE 显式欧拉步计算 $\mathbf{a}_n=\mathbf{a}_{n+1}+h\mathbf J(\mathbf{x}_{n+1})^\top\mathbf{a}_{n+1}$。对光滑 $\mathbf{f}$ 界定两者之差。对线性向量场两者重合，正文指出此时与精确流梯度的差距就是欧拉法自身的误差。在标量程序 $x_N=(1+h\theta)^Nx_0$ 上使这一说法精确化：证明该递推算出正文得到的梯度 $T\,x_N^2/(1+h\theta)$，并证明它等于 $T\,x(T)^2\big(1-h\theta(1+\theta T)\big)+O(h^2)$。
     1. 对一步 Heun 更新 $\mathbf{x}_{n+1}=\mathbf{x}_n+\tfrac{h}{2}\big[\mathbf{f}(\mathbf{x}_n)+\mathbf{f}(\mathbf{u}_n)\big]$（其中 $\mathbf{u}_n=\mathbf{x}_n+h\mathbf{f}(\mathbf{x}_n)$）求导，得出其离散伴随递推。证明该递推等价于伴随 ODE 从 $t_{n+1}$ 到 $t_n$ 的一步 Heun 更新，只是将 $\mathbf J(\mathbf{x}_{n+1})$ 换成了 $\mathbf J(\mathbf{u}_n)$。两个更新在 $h$ 的几阶上开始出现差异？
-    1. 对线性向量场 $\mathbf{f}(\mathbf{x})=\mathbf A\mathbf{x}$，一步 RK4 将状态乘以 $R(h\mathbf A)$，其中 $R(z)=1+z+z^2/2+z^3/6+z^4/24$ 是 RK4 的稳定性函数（:numref:`sec_mdl-euler-runge-kutta`；那里的 :exref:`ex_mdl-odes-solvers-rotating-modes` 研究了它在虚轴上的行为）。证明 RK4 的离散伴随正是伴随 ODE 的一步 RK4。
+    1. 对线性向量场 $\mathbf{f}(\mathbf{x})=\mathbf A\mathbf{x}$，一步 RK4 将状态乘以 $R(h\mathbf A)$，其中 $R(z)=1+z+z^2/2+z^3/6+z^4/24$ 是 RK4 的稳定性函数（:numref:`sec_mdl-euler-runge-kutta`；那里的练习 :exref:`ex_mdl-odes-solvers-rotating-modes` 研究了它在虚轴上的行为）。证明 RK4 的离散伴随正是伴随 ODE 的一步 RK4。
     1. 将 `loss_and_grad_unrolled` 中的欧拉步替换为 RK4 步，并用中心有限差分而非手写反向扫描计算展开损失的梯度。测量 $N=5$、$10$、$20$、$40$ 和 $80$ 步时它与连续伴随梯度 `g_cont` 之间的差距。计算 `g_cont` 的梯形法则只用了 `n_quad = 2000` 个区间，精度仅约 $10^{-7}$，因此请先加密该积分。你测得的斜率是多少？穿过 $p$ 阶求解器算出的梯度继承了几阶精度？
    :exlabel:`ex_mdl-odes-solvers-re-derive-adjoint-equations`
 

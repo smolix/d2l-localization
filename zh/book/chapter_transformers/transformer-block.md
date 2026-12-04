@@ -5,7 +5,7 @@
 自注意力（:numref:`chap_attention`）在序列位置之间混合信息：每个词元的输出是其所关注位置的值向量的加权平均。然而单靠注意力层本身，在加权和周围只施加了线性投影（$W_Q, W_K, W_V, W_O$）。缺少逐位置非线性、残差连接与规范化，单纯堆叠注意力层既无法构建层次化的逐词元特征，也无法跨数十层可靠地传播信号。
 
 <!--en:dd0fd990-->
-**Transformer 块** :cite:`Vaswani.Shazeer.Parmar.ea.2017` 将多头注意力与逐位置**前馈网络（FFN）**配对，用加法**残差连接** :cite:`He.Zhang.Ren.ea.2016` 包裹每个子层，并以**层规范化**稳定激活（:numref:`fig_transformer-block`）。三项设计升级将现代 Transformer 块与 2017 年原始版本区分开来：
+**Transformer 块** :cite:`Vaswani.Shazeer.Parmar.ea.2017` 将多头注意力与逐位置**前馈网络**（FFN）配对，用加法**残差连接** :cite:`He.Zhang.Ren.ea.2016` 包裹每个子层，并以**层规范化**稳定激活（:numref:`fig_transformer-block`）。三项设计升级将现代 Transformer 块与 2017 年原始版本区分开来：
 
 <!--en:b735c7dc-->
 1. **规范化位置**：将规范化从残差流本身（**后置规范化**，post-norm）移至每个子层输入端（**前置规范化**，pre-norm），跨深度保留无衰减的恒等路径。
@@ -23,10 +23,10 @@
 Transformer 块作用于共享的**残差流** $\mathbf{X} \in \mathbb{R}^{B \times n \times d}$（:numref:`sec_what-attention-computes`）。两个连续子层并不覆写 $\mathbf{X}$，而是从流中读取、算出更新，再将结果加回流中：
 
 <!--en:dcd98a4b-->
-- **多头注意力（词元混合）**是序列位置相互交互的唯一场所：每个词元查询整个序列（:numref:`sec_multihead-attention`），并将检索到的上下文向量加回自身残差流。
+- **多头注意力**（词元混合）是序列位置相互交互的唯一场所：每个词元查询整个序列（:numref:`sec_multihead-attention`），并将检索到的上下文向量加回自身残差流。
 
 <!--en:76a8fffb-->
-- **逐位置前馈网络（通道混合）**对每个词元向量 $\mathbf{x}_i \in \mathbb{R}^d$ 独立施加相同的多层感知机，变换注意力汇聚而来的特征。稠密块中约三分之二的参数驻留在前馈网络中。
+- **逐位置前馈网络**（通道混合）对每个词元向量 $\mathbf{x}_i \in \mathbb{R}^d$ 独立施加相同的多层感知机，变换注意力汇聚而来的特征。稠密块中约三分之二的参数驻留在前馈网络中。
 
 <!--en:dcf28fc1-->
 在现代 Transformer 采用的**前置规范化**排布（:numref:`fig_transformer-block`）中，每个子层在计算更新前先规范化自身输入：
@@ -71,16 +71,16 @@ Transformer 块作用于共享的**残差流** $\mathbf{X} \in \mathbb{R}^{B \ti
 记 $\rho = n\|\boldsymbol{\mu}\|^2 / \sum_i \|\boldsymbol{\delta}_i\|^2$ 为共享能量与词元特有能量之比，则每块将 $\rho$ 乘以 $1 + g^4$。词元离散度（残差流范数中落在偏差上的比例）为 $s = (1 + \rho)^{-1/2}$，而 $n$ 个独立随机词元的初始值为 $\rho_0 = 1/(n-1)$。经过 $k$ 块后，预期有
 
 <!--en:f7e9a4c4-->
-一旦均值占主导，离散度每块按因子 $1/\sqrt{1 + g^4}$ 收缩，在 Xavier 初始化（$g = 1$）下即为 $1/\sqrt{2}$。注意 :eqref:`eq_collapse-rate` 中并未出现前馈网络：它逐词元独立作用，无法分辨均值与偏差，因此对两者之比改动甚微（:exref:`ex_transformer-block-ffn-width-rounding`）。
+一旦均值占主导，离散度每块按因子 $1/\sqrt{1 + g^4}$ 收缩，在 Xavier 初始化（$g = 1$）下即为 $1/\sqrt{2}$。注意 :eqref:`eq_collapse-rate` 中并未出现前馈网络：它逐词元独立作用，无法分辨均值与偏差，因此对两者之比改动甚微（练习 :exref:`ex_transformer-block-ffn-width-rounding`）。
 
 <!--en:6e39a545-->
-在前置规范化（:eqref:`eq_preln-block`）下，残差流从未除以规范化分母：展开 $L$ 块直接得到求和 $\mathbf{X}^{(L)} = \mathbf{X}^{(0)} + \sum_{\ell=1}^{2L} \mathbf{U}^{(\ell)}$。由于 $2L$ 个独立子层输出不断向流中累加方差，未缩放前置规范化流的均方根随深度按 $\sqrt{1 + 2\ell\sigma^2}$ 增长（为使全部 $2L$ 个子层注入的总方差在任意深度 $L$ 下保持 $O(1)$，GPT-2 :cite:`Radford.Wu.Child.ea.2019` 将每块残差输出投影 `W_o` 与 `W_2` 的初始化标准差按 $1/\sqrt{2L}$ 缩放，我们在 :numref:`sec_gpt` 中实现并在 :exref:`ex_transformer-block-stream-variance` 中测试）。与此同时，在后置规范化中，BERT :cite:`Devlin.Chang.Lee.ea.2018` 通过以更小标准差 $\sigma = 0.02$ 初始化全部线性权重来放缓 :eqref:`eq_collapse-rate` 的坍缩（在 $d = 256$ 处 $g^2 \approx 0.10$，$g^4 \approx 0.01$）。下面跨 32 块对比这三种配置（`post-norm`、`pre-norm` 与 `post-norm, std 0.02`）：
+在前置规范化（:eqref:`eq_preln-block`）下，残差流从未除以规范化分母：展开 $L$ 块直接得到求和 $\mathbf{X}^{(L)} = \mathbf{X}^{(0)} + \sum_{\ell=1}^{2L} \mathbf{U}^{(\ell)}$。由于 $2L$ 个独立子层输出不断向流中累加方差，未缩放前置规范化流的均方根随深度按 $\sqrt{1 + 2\ell\sigma^2}$ 增长（为使全部 $2L$ 个子层注入的总方差在任意深度 $L$ 下保持 $O(1)$，GPT-2 :cite:`Radford.Wu.Child.ea.2019` 将每块残差输出投影 `W_o` 与 `W_2` 的初始化标准差按 $1/\sqrt{2L}$ 缩放，我们在 :numref:`sec_gpt` 中实现并在练习 :exref:`ex_transformer-block-stream-variance` 中测试）。与此同时，在后置规范化中，BERT :cite:`Devlin.Chang.Lee.ea.2018` 通过以更小标准差 $\sigma = 0.02$ 初始化全部线性权重来放缓 :eqref:`eq_collapse-rate` 的坍缩（在 $d = 256$ 处 $g^2 \approx 0.10$，$g^4 \approx 0.01$）。下面跨 32 块对比这三种配置（`post-norm`、`pre-norm` 与 `post-norm, std 0.02`）：
 
 <!--en:66cc7b98-->
 我们将跨块 $k = 1, \ldots, 32$ 测得的词元离散度与两种后置规范化配置的理论预测 :eqref:`eq_collapse-rate`（虚线，$n = 64$）绘制在一起：
 
 <!--en:93166c88-->
-在标准 Xavier 后置规范化（`post-norm`）下，词元离散度到第 32 块时坍缩至近乎为零（$\sim 10^{-4}$），与理论预测 :eqref:`eq_collapse-rate` 紧密吻合：序列中所有词元已被挤压为几乎完全相同的向量。实测曲线略低于虚线，源于前馈网络的微小贡献。缩小后置规范化初始化（`post-norm, std 0.02`）足够放缓每块收缩，在 32 块内保住了词元离散度。前置规范化（`pre-norm`）也并非完全免疫，因为其注意力子层同样会向共享均值累加；但随着残差流随深度增长，后续每次更新的相对权重越来越小，离散度衰减极为缓慢：即便在 Xavier 尺度下，经过 32 块仍保留了逾三分之一（不过除非配合 $1/\sqrt{2L}$ 输出投影缩放，残差流均方根会按 $\sqrt{L}$ 增长；见 :exref:`ex_transformer-block-stream-variance`）。
+在标准 Xavier 后置规范化（`post-norm`）下，词元离散度到第 32 块时坍缩至近乎为零（$\sim 10^{-4}$），与理论预测 :eqref:`eq_collapse-rate` 紧密吻合：序列中所有词元已被挤压为几乎完全相同的向量。实测曲线略低于虚线，源于前馈网络的微小贡献。缩小后置规范化初始化（`post-norm, std 0.02`）足够放缓每块收缩，在 32 块内保住了词元离散度。前置规范化（`pre-norm`）也并非完全免疫，因为其注意力子层同样会向共享均值累加；但随着残差流随深度增长，后续每次更新的相对权重越来越小，离散度衰减极为缓慢：即便在 Xavier 尺度下，经过 32 块仍保留了逾三分之一（不过除非配合 $1/\sqrt{2L}$ 输出投影缩放，残差流均方根会按 $\sqrt{L}$ 增长；见练习 :exref:`ex_transformer-block-stream-variance`）。
 
 <!--en:f45fd701-->
 ### 初始化时的梯度
@@ -119,13 +119,13 @@ Transformer 块作用于共享的**残差流** $\mathbf{X} \in \mathbb{R}^{B \ti
 ## 前馈网络：从 GELU 到 SwiGLU
 
 <!--en:d639a04d-->
-原始 Transformer 的前馈网络是一个两层多层感知机，将通道宽度从 $d$ 扩展至 $d_{\textrm{ff}} = 4d$，施加逐元素激活（:citet:`Vaswani.Shazeer.Parmar.ea.2017` 中为 $\textrm{ReLU}$，GPT-2 与 BERT 中为 $\textrm{GELU}$），再投影回 $d$：
+原始 Transformer 的前馈网络是一个两层多层感知机，将通道宽度从 $d$ 扩展至 $d_{\textrm{ff}} = 4d$，施加按元素激活（:citet:`Vaswani.Shazeer.Parmar.ea.2017` 中为 $\textrm{ReLU}$，GPT-2 与 BERT 中为 $\textrm{GELU}$），再投影回 $d$：
 
 <!--en:b0fa6e7c-->
 共用 $2 \cdot d \cdot 4d = 8d^2$ 个权重参数。
 
 <!--en:f916b73a-->
-继 :citet:`Dauphin.Fan.Auli.ea.2017` 与 :citet:`Shazeer.2020` 之后，现代 Transformer 用无偏置 **SwiGLU** 门控线性单元替代 :eqref:`eq_ffn`：先对 $\textrm{SiLU}$ 激活的门控投影 $\mathbf{x}\mathbf{W}_g$（$\textrm{SiLU}(z) = z \sigma(z)$）与线性升维投影 $\mathbf{x}\mathbf{W}_1$ 取逐元素乘积，再用 $\mathbf{W}_2$ 投影回 $\mathbb{R}^d$：
+继 :citet:`Dauphin.Fan.Auli.ea.2017` 与 :citet:`Shazeer.2020` 之后，现代 Transformer 用无偏置 **SwiGLU** 门控线性单元替代 :eqref:`eq_ffn`：先对 $\textrm{SiLU}$ 激活的门控投影 $\mathbf{x}\mathbf{W}_g$（$\textrm{SiLU}(z) = z \sigma(z)$）与线性升维投影 $\mathbf{x}\mathbf{W}_1$ 取按元素乘积，再用 $\mathbf{W}_2$ 投影回 $\mathbb{R}^d$：
 
 <!--en:618dc43c-->
 由于 `SwiGLU` 使用*三个*形状为 $d \times d_{\textrm{ff}}$（$\mathbf{W}_g, \mathbf{W}_1$）与 $d_{\textrm{ff}} \times d$（$\mathbf{W}_2$）的矩阵，取 $d_{\textrm{ff}} = \operatorname{round}(\frac{8}{3}d)$ 给出 $3 d d_{\textrm{ff}} \approx 8d^2$，精确匹配 $4d$ GELU 多层感知机的参数量与浮点运算数：
@@ -169,7 +169,7 @@ Transformer 块作用于共享的**残差流** $\mathbf{X} \in \mathbb{R}^{B \ti
    :exlabel:`ex_transformer-block-stream-variance`
 
 <!--en:b6f90639-->
-5. **词元坍缩速率**。预测式 :eqref:`eq_collapse-rate` 中不含 FFN 因子，理由是只有注意力子层在词元间混合，而 FFN 逐位置作用。
+5. **词元坍缩速率**。预测式（:eqref:`eq_collapse-rate`）中不含 FFN 因子，理由是只有注意力子层在词元间混合，而 FFN 逐位置作用。
    1. 修改 `MiniBlock` 跳过注意力子层（$\mathbf{H} = \textrm{Norm}(\mathbf{X})$），仅运行后置规范化 FFN，并重跑 `signal_stats(pre_norm=False)`（删去其中的梯度行，因不再使用注意力权重）。32 块后还剩多少词元离散度？
    2. 接着跳过 FFN 而保留注意力子层。在 $k = 8, 16, 32$ 处实测离散度与 :eqref:`eq_collapse-rate` 有多接近？
    3. 纯 FFN 堆叠确实会轻微收缩。GELU 的哪条性质使逐位置网络也会给所有词元加上一个共同的小向量？

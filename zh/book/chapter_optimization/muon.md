@@ -47,7 +47,7 @@
 它将 $\mathbf{G}$ 的每个非零奇异值置为 $1$。证明立即可得：对任意满足 $\|\mathbf{A}\|_2 \le 1$ 的矩阵 $\mathbf{A}$，由迹的循环不变性有
 
 <!--en:a8bc9ce4-->
-因为 $\|(\mathbf{U}^\top \mathbf{A} \mathbf{V})\|_2 \le \|\mathbf{A}\|_2 \le 1$ 蕴含 $|(\mathbf{U}^\top \mathbf{A} \mathbf{V})_{ii}| \le 1$（:exref:`ex_muon-diagonal-entry`）。取 $\mathbf{A} = -\mathbf{U}\mathbf{V}^\top$ 令 $\mathbf{U}^\top\mathbf{A}\mathbf{V} = -\mathbf{I}_r$，取到极小值 $-\eta\sum_i \sigma_i = -\eta\|\mathbf{G}\|_*$（对偶**核范数**）。
+因为 $\|(\mathbf{U}^\top \mathbf{A} \mathbf{V})\|_2 \le \|\mathbf{A}\|_2 \le 1$ 蕴含 $|(\mathbf{U}^\top \mathbf{A} \mathbf{V})_{ii}| \le 1$（练习 :exref:`ex_muon-diagonal-entry`）。取 $\mathbf{A} = -\mathbf{U}\mathbf{V}^\top$ 令 $\mathbf{U}^\top\mathbf{A}\mathbf{V} = -\mathbf{I}_r$，取到极小值 $-\eta\sum_i \sigma_i = -\eta\|\mathbf{G}\|_*$（对偶**核范数**）。
 
 <!--en:85910aca-->
 ![三种范数球下的最速下降方向：欧氏 $\ell_2$（梯度方向）、坐标 $\ell_\infty$ 盒（符号下降）以及谱范数 $\|\cdot\|_2$（正交化梯度 $\mathbf{U}\mathbf{V}^{\top}$，每个活跃奇异值均为 $1$）。](../img/mdl-opt-norm-balls.svg)
@@ -119,13 +119,13 @@ Adam 均衡的是*单个矩阵元素*的更新幅值（仍可能坍缩到秩 $1$
 对梯度为 $\mathbf{G}_t$ 的 $m \times n$ 隐藏权重矩阵 $\mathbf{W}$，Muon 更新动量缓冲区 $\mathbf{M}_t$（$\beta = 0.95$），对 Nesterov 前瞻梯度 $\mathbf{G}_t + \beta\mathbf{M}_t$ 执行五次牛顿–舒尔茨迭代 $\mathrm{NS}_5$，并结合解耦权重衰减 :cite:`Liu.Su.Yao.ea.2025`：
 
 <!--en:f833cb5b-->
-为何乘以 $0.2\sqrt{\max(m, n)}$？一个 $m \times n$ 正交矩阵 $\mathbf{U}\mathbf{V}^\top$ 有 $\min(m, n)$ 个单位奇异值，弗罗贝尼乌斯范数为 $\sqrt{\min(m, n)}$，逐元素 RMS 为 $\sqrt{\min(m, n)/(mn)} = 1/\sqrt{\max(m, n)}$。乘以 $0.2\sqrt{\max(m, n)}$ 使更新的逐元素 RMS 恒为 $0.2\,\eta$，与矩阵尺寸无关——恰好匹配 :numref:`sec_adam` 中实测的 AdamW $\sim 0.2\,\eta$ 逐元素 RMS 步长，从而让两种优化器共用同一个学习率 $\eta$ 与权重衰减 $\lambda$ :cite:`Liu.Su.Yao.ea.2025`。
+为何乘以 $0.2\sqrt{\max(m, n)}$？一个 $m \times n$ 正交矩阵 $\mathbf{U}\mathbf{V}^\top$ 有 $\min(m, n)$ 个单位奇异值，弗罗贝尼乌斯范数为 $\sqrt{\min(m, n)}$，按元素 RMS 为 $\sqrt{\min(m, n)/(mn)} = 1/\sqrt{\max(m, n)}$。乘以 $0.2\sqrt{\max(m, n)}$ 使更新的按元素 RMS 恒为 $0.2\,\eta$，与矩阵尺寸无关——恰好匹配 :numref:`sec_adam` 中实测的 AdamW $\sim 0.2\,\eta$ 按元素 RMS 步长，从而让两种优化器共用同一个学习率 $\eta$ 与权重衰减 $\lambda$ :cite:`Liu.Su.Yao.ea.2025`。
 
 <!--en:ce156b91-->
 我们手写 Muon 是为了看清每一步细节，不过框架本身也自带实现。它的设置如何对应 :eqref:`eq_muon-update` 中的因子 $0.2\sqrt{\max(m, n)}$？为了弄清这一点，我们在一个 $96 \times 64$ 高斯梯度上从零权重出发，分别用我们的实现与库实现各走一步并比较两者的更新：
 
 <!--en:4e9314eb-->
-两个更新吻合在约百分之一以内，逐元素 RMS 均约为 $0.18\,\eta$。这略低于名义值 $0.2\,\eta$，因为五次牛顿–舒尔茨迭代将奇异值落在 $0.68$ 与 $1.13$ 之间而非精确等于 $1$。下文实验继续使用我们自己的实现。
+两个更新吻合在约百分之一以内，按元素 RMS 均约为 $0.18\,\eta$。这略低于名义值 $0.2\,\eta$，因为五次牛顿–舒尔茨迭代将奇异值落在 $0.68$ 与 $1.13$ 之间而非精确等于 $1$。下文实验继续使用我们自己的实现。
 
 <!--en:2aed377b-->
 `torch.optim.Muon` 仅接受二维参数，因此偏置、规范化参数与嵌入仍需第二个优化器。其选项 `adjust_lr_fn='match_rms_adamw'` 对应因子 $0.2\sqrt{\max(m, n)}$；默认选项 `'original'` 则改乘 $\sqrt{\max(1, m/n)}$，默认权重衰减为 $0.1$。库实现以 bfloat16 运行牛顿–舒尔茨迭代，这正是两个更新之间约百分之一差异的由来。
@@ -155,7 +155,7 @@ Adam 均衡的是*单个矩阵元素*的更新幅值（仍可能坍缩到秩 $1$
 在各自最佳验证学习率（`best_adamw` 与 `best_muon`）处比较两种优化器，绘制平滑训练与验证曲线，并制表列出验证损失跌破 $1.6$ 奈特的步数以及可用学习率窗口：
 
 <!--en:08ca519c-->
-在 `TinyLM` 上，Muon+AdamW 在第 $500$ 步就建立起 $>0.1$ 奈特的验证领先优势，比 AdamW 至少提前一个检查点（$250$ 步）跨过 $1.6$ 奈特门槛，并将可用学习率窗口拓宽至 $\eta = 3 \times 10^{-2}$（在该学习率下 AdamW 终值远高于 $2$ 奈特，因为逐元素规范化下的初期秩 $1$ 梯度其谱范数可达正交化更新的 $\sqrt{\min(m, n)}$ 倍）。
+在 `TinyLM` 上，Muon+AdamW 在第 $500$ 步就建立起 $>0.1$ 奈特的验证领先优势，比 AdamW 至少提前一个检查点（$250$ 步）跨过 $1.6$ 奈特门槛，并将可用学习率窗口拓宽至 $\eta = 3 \times 10^{-2}$（在该学习率下 AdamW 终值远高于 $2$ 奈特，因为按元素规范化下的初期秩 $1$ 梯度其谱范数可达正交化更新的 $\sqrt{\min(m, n)}$ 倍）。
 
 <!--en:425d6803-->
 在更大规模上，这一优势有所收窄且公开实测较少。配合完整学习率衰减时，:citet:`Wen.Hall.Ma.ea.2025` 测得相对深度调优 AdamW 的步数缩减随模型增大而收窄，从 $0.1\text{B}$ 参数处的约 $1.4\times$ 降至 $1.2\text{B}$ 处的约 $1.1\times$。:citet:`Liu.Su.Yao.ea.2025` 则在自家缩放实验中报告了约为 AdamW 两倍的计算效率。万亿参数的 Kimi K2 采用 Muon 配合注意力对数几率裁剪完成训练 :cite:`Kimi.Team.2025`，但该规模并无同尺寸 AdamW 运行可供直接对比。不过，近乎减半的优化器状态显存节省并不随规模衰减。
@@ -164,7 +164,7 @@ Adam 均衡的是*单个矩阵元素*的更新幅值（仍可能坍缩到秩 $1$
 ## 小结
 
 <!--en:79bec545-->
-最速下降相对于约束更新步的范数球定义：欧氏 $\ell_2$ 球给出 SGD，坐标 $\ell_\infty$ 盒给出符号下降（经 Adam 平滑），而谱范数球 $\|\Delta\mathbf{W}\|_2 \le \eta$ 给出正交化梯度 $-\eta\mathbf{U}\mathbf{V}^\top$，沿矩阵算子的每个活跃奇异方向迈出同等步长。**Muon** 对每个隐藏二维权重矩阵的 Nesterov 动量缓冲区执行五次调优五次牛顿–舒尔茨多项式迭代 :eqref:`eq_muon-quintic` 以近似 $\mathbf{U}\mathbf{V}^\top$，乘以 $0.2\sqrt{\max(m, n)}$ 匹配 AdamW 的逐元素 RMS 步长，并施加解耦权重衰减，同时将嵌入表、一维向量与读出头交由 AdamW。在 `TinyLM` 上，该 Muon+AdamW 混合优化器加快了初期收敛，在比 AdamW 高 $3\times$ 的学习率下保持稳定，并将优化器状态显存削减了 $42\%$。
+最速下降相对于约束更新步的范数球定义：欧氏 $\ell_2$ 球给出 SGD，坐标 $\ell_\infty$ 盒给出符号下降（经 Adam 平滑），而谱范数球 $\|\Delta\mathbf{W}\|_2 \le \eta$ 给出正交化梯度 $-\eta\mathbf{U}\mathbf{V}^\top$，沿矩阵算子的每个活跃奇异方向迈出同等步长。**Muon** 对每个隐藏二维权重矩阵的 Nesterov 动量缓冲区执行五次调优五次牛顿–舒尔茨多项式迭代 :eqref:`eq_muon-quintic` 以近似 $\mathbf{U}\mathbf{V}^\top$，乘以 $0.2\sqrt{\max(m, n)}$ 匹配 AdamW 的按元素 RMS 步长，并施加解耦权重衰减，同时将嵌入表、一维向量与读出头交由 AdamW。在 `TinyLM` 上，该 Muon+AdamW 混合优化器加快了初期收敛，在比 AdamW 高 $3\times$ 的学习率下保持稳定，并将优化器状态显存削减了 $42\%$。
 
 <!--en:2294243a-->
 ## 练习
@@ -174,11 +174,11 @@ Adam 均衡的是*单个矩阵元素*的更新幅值（仍可能坍缩到秩 $1$
    :exlabel:`ex_muon-diagonal-entry`
 
 <!--en:c75f5092-->
-1. [code] **实证更新 RMS 与奇异值谱**。在 `TinyLM` 上对 `Muon` 插桩，追踪 $2{,}000$ 步中 $\Delta\mathbf{W} / \eta$ 的逐元素 RMS，并在第 $0$ 步与第 $500$ 步比较单小批量梯度 $\mathbf{G}_t$ 与动量缓冲区 $\mathbf{M}_t$ 的奇异值谱。
+1. [code] **实证更新 RMS 与奇异值谱**。在 `TinyLM` 上对 `Muon` 插桩，追踪 $2{,}000$ 步中 $\Delta\mathbf{W} / \eta$ 的按元素 RMS，并在第 $0$ 步与第 $500$ 步比较单小批量梯度 $\mathbf{G}_t$ 与动量缓冲区 $\mathbf{M}_t$ 的奇异值谱。
    :exlabel:`ex_muon-step-size`
 
 <!--en:6560717a-->
-1. [code] **牛顿–舒尔茨迭代次数与多项式次数**。在 `TinyLM` 上比较调优五次多项式 :eqref:`eq_muon-quintic` 取 `num_iters` $\in \{1, 3, 5, 10\}$ 与经典三次多项式 $p(x) = 1.5x - 0.5x^3$ 迭代 $5$ 次的效果，报告验证损失与每步挂钟时间。
+1. [code] **牛顿–舒尔茨迭代次数与多项式次数**。在 `TinyLM` 上比较调优五次多项式（:eqref:`eq_muon-quintic`）取 `num_iters` $\in \{1, 3, 5, 10\}$ 与经典三次多项式 $p(x) = 1.5x - 0.5x^3$ 迭代 $5$ 次的效果，报告验证损失与每步挂钟时间。
    :exlabel:`ex_muon-iterations`
 
 <!--en:b648b5d9-->
@@ -200,7 +200,7 @@ Adam 均衡的是*单个矩阵元素*的更新幅值（仍可能坍缩到秩 $1$
 [动机]{.kicker}
 
 <!--en:b53781d0-->
-- **逐元素方法的置换盲区**：SGD、动量法与 AdamW 将 $\mathbf{W} \in \mathbb{R}^{m \times n}$ 视作 $mn$ 个独立坐标——打乱 $\mathbf{W}$ 的元素不会改变 AdamW 的任何一步。
+- **按元素方法的置换盲区**：SGD、动量法与 AdamW 将 $\mathbf{W} \in \mathbb{R}^{m \times n}$ 视作 $mn$ 个独立坐标——打乱 $\mathbf{W}$ 的元素不会改变 AdamW 的任何一步。
 
 <!--en:f52b4369-->
 - **算子几何（占 `TinyLM` 的 $83.5\%$）**：内部二维权重矩阵将层激活 $\mathbf{x} \in \mathbb{R}^n \mapsto \mathbf{y} = \mathbf{W}\mathbf{x} \in \mathbb{R}^m$。
@@ -250,10 +250,10 @@ Adam 均衡的是*单个矩阵元素*的更新幅值（仍可能坍缩到秩 $1$
 - **经由迹对偶证明**：对 $\|\mathbf{A}\|_2 \le 1$，$\langle\mathbf{G}, \mathbf{A}\rangle = \sum_{i=1}^r \sigma_i (\mathbf{U}^\top\mathbf{A}\mathbf{V})_{ii} \ge -\sum_{i=1}^r \sigma_i = -\|\mathbf{G}\|_*$，在 $\mathbf{A} = -\mathbf{U}\mathbf{V}^\top$ 处取等。
 
 <!--en:88cb1f6d-->
-::: {.slide title="为何逐元素符号下降可能坍缩至秩 1"}
+::: {.slide title="为何按元素符号下降可能坍缩至秩 1"}
 
 <!--en:3135b2f3-->
-[逐元素对比谱均衡]{.kicker}
+[按元素对比谱均衡]{.kicker}
 
 <!--en:3c1b954f-->
 - 考虑 $\mathbf{G} = \begin{bmatrix}3 & 1\\ 1 & 1\end{bmatrix}$（$\sigma_1 \approx 3.41, \sigma_2 \approx 0.59$）：
@@ -344,7 +344,7 @@ Adam 均衡的是*单个矩阵元素*的更新幅值（仍可能坍缩到秩 $1$
 - **内建噪声阻尼**：任何低于 $\|\mathbf{G}\|_F$ 的 $0.15\%$（$0.68 / 3.4445^5 \approx 0.0014$）的尾部奇异值均保持微小，不会被放大至 $1$。
 
 <!--en:5b4296f8-->
-::: {.slide title="完整 Muon 更新与逐元素 RMS 对齐"}
+::: {.slide title="完整 Muon 更新与按元素 RMS 对齐"}
 
 <!--en:e14d8b60-->
 [匹配 AdamW 的学习率]{.kicker}
@@ -357,7 +357,7 @@ Adam 均衡的是*单个矩阵元素*的更新幅值（仍可能坍缩到秩 $1$
 - **为何先平均再 $\mathrm{NS}_5$**？先跨 $20$ 步提取持久奇异方向，再施加非线性正交化。
 
 <!--en:8b31d973-->
-- **为何乘 $0.2\sqrt{\max(m, n)}$**？因 $\text{RMS}(\mathbf{U}\mathbf{V}^\top) = 1/\sqrt{\max(m,n)}$，该乘子把逐元素步长 RMS 设为 **$0.2\,\eta$**，匹配 AdamW 使两者共用同一 $\eta$ 与 $\lambda$。
+- **为何乘 $0.2\sqrt{\max(m, n)}$**？因 $\text{RMS}(\mathbf{U}\mathbf{V}^\top) = 1/\sqrt{\max(m,n)}$，该乘子把按元素步长 RMS 设为 **$0.2\,\eta$**，匹配 AdamW 使两者共用同一 $\eta$ 与 $\lambda$。
 
 <!--en:757b8914-->
 ::: {.slide title="从零实现 Muon"}
@@ -432,7 +432,7 @@ Adam 均衡的是*单个矩阵元素*的更新幅值（仍可能坍缩到秩 $1$
 为以下各 Muon 设计问题求出精确数值答案：
 
 <!--en:3b5d9f15-->
-1. **逐元素 RMS 匹配**：对 `TinyLM` 的第一层 MLP 矩阵 $\mathbf{W} \in \mathbb{R}^{512 \times 128}$，精确正交矩阵 $\mathbf{U}\mathbf{V}^\top \in \mathbb{R}^{512 \times 128}$ 的弗罗贝尼乌斯范数与逐元素 RMS 是多少？乘子 $0.2\sqrt{\max(512, 128)}$ 会将该逐元素 RMS 变为多少？
+1. **按元素 RMS 匹配**：对 `TinyLM` 的第一层 MLP 矩阵 $\mathbf{W} \in \mathbb{R}^{512 \times 128}$，精确正交矩阵 $\mathbf{U}\mathbf{V}^\top \in \mathbb{R}^{512 \times 128}$ 的弗罗贝尼乌斯范数与按元素 RMS 是多少？乘子 $0.2\sqrt{\max(512, 128)}$ 会将该按元素 RMS 变为多少？
 
 <!--en:aab193ca-->
 2. **为何嵌入留在 AdamW**：设某小批量含词元 $A$ 共 $500$ 次、词元 $B$ 仅一次，使嵌入梯度矩阵 $\mathbf{G}$ 仅有两非零行 $\mathbf{g}_A \perp \mathbf{g}_B$ 且 $\|\mathbf{g}_A\|_2 = 500\,\|\mathbf{g}_B\|_2$。精确正交化 $\mathbf{U}\mathbf{V}^\top$ 对这两行做了什么？AdamW 又做了什么？
@@ -450,7 +450,7 @@ Adam 均衡的是*单个矩阵元素*的更新幅值（仍可能坍缩到秩 $1$
 **答案**：
 
 <!--en:d475a1b7-->
-1. $\mathbf{U}\mathbf{V}^\top$ 有 $\min(512, 128) = 128$ 个单位奇异值，故跨 $512 \times 128 = 65{,}536$ 个元素的 $\|\mathbf{U}\mathbf{V}^\top\|_F = \sqrt{128}$，逐元素 RMS 为 $\sqrt{\frac{128}{512 \times 128}} = \frac{1}{\sqrt{512}} \approx 0.0442$。乘以 $0.2\sqrt{512} \approx 4.525$ 恰好得逐元素 RMS **$0.2$**。
+1. $\mathbf{U}\mathbf{V}^\top$ 有 $\min(512, 128) = 128$ 个单位奇异值，故跨 $512 \times 128 = 65{,}536$ 个元素的 $\|\mathbf{U}\mathbf{V}^\top\|_F = \sqrt{128}$，按元素 RMS 为 $\sqrt{\frac{128}{512 \times 128}} = \frac{1}{\sqrt{512}} \approx 0.0442$。乘以 $0.2\sqrt{512} \approx 4.525$ 恰好得按元素 RMS **$0.2$**。
 
 <!--en:c5cbd933-->
 2. $\mathbf{U}\mathbf{V}^\top$ 的两个活跃行均变为单位 $\ell_2$ 范数（跨词表耦合了低频与高频词元方向），而 AdamW 用各自的历史 EMA $\sqrt{\hat{v}_{t,ij}}$ 独立规范化每行元素。

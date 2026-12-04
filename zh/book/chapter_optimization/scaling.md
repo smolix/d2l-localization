@@ -134,7 +134,7 @@
 | 组件 | 缩放原因 | $\mu\text{P}$ 规则 |
 
 <!--en:b2ca103d-->
-| 嵌入、一维偏置、LayerNorm 缩放/平移 | 固定扇入（查表或逐元素） | 学习率 $\eta$ |
+| 嵌入、一维偏置、LayerNorm 缩放/平移 | 固定扇入（查表或按元素） | 学习率 $\eta$ |
 
 <!--en:b7eead8a-->
 | 内部块矩阵（`qkv`、`proj`、`mlp1`、`mlp2`） | 扇入与扇出均 $\propto d$ | 学习率 $\eta/m$，初始方差 $1/\text{fan-in}$ |
@@ -152,10 +152,10 @@
 ### 谱缩放条件与 Muon
 
 <!--en:b6a05429-->
-正如 :citet:`Yang.Simon.Bernstein.2023` 所展示，全部 $\mu\text{P}$ 规则可统一到一条算子范数原则之下：对于将 $\|\mathbf{h}\|_2 = \Theta(\sqrt{d_{\text{in}}})$ 的 $\mathbf{h} \in \mathbb{R}^{d_{\text{in}}}$ 映射到 $\|\mathbf{z}\|_2 = \Theta(\sqrt{d_{\text{out}}})$ 的 $\mathbf{z} \in \mathbb{R}^{d_{\text{out}}}$ 的层，保持逐元素激活与更新均为 $\Theta(1)$ 要求权重矩阵 $\mathbf{W}$ 与其更新 $\Delta\mathbf{W}$ 的谱范数均满足
+正如 :citet:`Yang.Simon.Bernstein.2023` 所展示，全部 $\mu\text{P}$ 规则可统一到一条算子范数原则之下：对于将 $\|\mathbf{h}\|_2 = \Theta(\sqrt{d_{\text{in}}})$ 的 $\mathbf{h} \in \mathbb{R}^{d_{\text{in}}}$ 映射到 $\|\mathbf{z}\|_2 = \Theta(\sqrt{d_{\text{out}}})$ 的 $\mathbf{z} \in \mathbb{R}^{d_{\text{out}}}$ 的层，保持按元素激活与更新均为 $\Theta(1)$ 要求权重矩阵 $\mathbf{W}$ 与其更新 $\Delta\mathbf{W}$ 的谱范数均满足
 
 <!--en:fa248568-->
-对 $n \times n$ 方形隐藏矩阵，:eqref:`eq_spectral_condition` 要求 $\|\Delta\mathbf{W}\|_2 = \Theta(1)$。在 Adam 下，秩 $1$ 符号更新满足 $\|\Delta\mathbf{W}\|_2 = \Theta(\eta n)$，因此需 $\eta \propto 1/n$。在 Muon（:numref:`sec_muon`）下，正交化更新 $\mathrm{NS}_5(\cdot)$ 天生具有单位谱范数；若乘以 $\sqrt{d_{\text{out}}/d_{\text{in}}}$ :cite:`Bernstein.2025`，其学习率无需任何 $1/m$ 校正即可跨宽度直接迁移（而 :numref:`sec_muon` 中匹配 AdamW 的因子 $0.2\sqrt{\max(d_{\text{out}}, d_{\text{in}})}$ 具有谱范数 $\Theta(\eta\sqrt{n})$，因此按 $\eta \propto 1/\sqrt{n}$ 缩放；见 :exref:`ex_scaling-spectral`）。
+对 $n \times n$ 方形隐藏矩阵，:eqref:`eq_spectral_condition` 要求 $\|\Delta\mathbf{W}\|_2 = \Theta(1)$。在 Adam 下，秩 $1$ 符号更新满足 $\|\Delta\mathbf{W}\|_2 = \Theta(\eta n)$，因此需 $\eta \propto 1/n$。在 Muon（:numref:`sec_muon`）下，正交化更新 $\mathrm{NS}_5(\cdot)$ 天生具有单位谱范数；若乘以 $\sqrt{d_{\text{out}}/d_{\text{in}}}$ :cite:`Bernstein.2025`，其学习率无需任何 $1/m$ 校正即可跨宽度直接迁移（而 :numref:`sec_muon` 中匹配 AdamW 的因子 $0.2\sqrt{\max(d_{\text{out}}, d_{\text{in}})}$ 具有谱范数 $\Theta(\eta\sqrt{n})$，因此按 $\eta \propto 1/\sqrt{n}$ 缩放；见练习 :exref:`ex_scaling-spectral`）。
 
 <!--en:868a1b58-->
 ### 深度、权重衰减与有限尺寸
@@ -176,7 +176,7 @@
 ## 小结
 
 <!--en:21fa2891-->
-在标准参数化（SP）下，单步 Adam 更新会使扇入为 $n$ 的隐藏层输出偏移 $\Theta(\eta n)$，导致最优学习率 $\eta^\star(n)$ 随网络加宽向下漂移。**最大更新参数化（$\mu\text{P}$）**将隐藏矩阵学习率按 $1/m$（$m = n/n_{\text{base}}$）缩放，将输出层初始化方差固定在 $1/n_{\text{base}}$ 同时把对数几率乘以 $1/m$，并将 Transformer 注意力得分按 $1/d_k$ 缩放，从而实现 $\Theta(1)$ 特征更新与跨宽度的零样本学习率迁移。单步**坐标校验**跨等比递增的宽度验证单次优化器步后各层激活幅值保持平直。将超参数迁移推广至完整规模扩展时，还需随深度将残差分支按 $L_{\text{base}}/L$ 缩放，并在逐层学习率变化时保持 AdamW 衰减时间尺度 $\tau = 1/(\eta\lambda)$ 恒定，从而为目标规模上的窄范围扫描提供渐近锚点。
+在标准参数化（SP）下，单步 Adam 更新会使扇入为 $n$ 的隐藏层输出偏移 $\Theta(\eta n)$，导致最优学习率 $\eta^\star(n)$ 随网络加宽向下漂移。**最大更新参数化**（$\mu\text{P}$）将隐藏矩阵学习率按 $1/m$（$m = n/n_{\text{base}}$）缩放，将输出层初始化方差固定在 $1/n_{\text{base}}$ 同时把对数几率乘以 $1/m$，并将 Transformer 注意力得分按 $1/d_k$ 缩放，从而实现 $\Theta(1)$ 特征更新与跨宽度的零样本学习率迁移。单步**坐标校验**跨等比递增的宽度验证单次优化器步后各层激活幅值保持平直。将超参数迁移推广至完整规模扩展时，还需随深度将残差分支按 $L_{\text{base}}/L$ 缩放，并在逐层学习率变化时保持 AdamW 衰减时间尺度 $\tau = 1/(\eta\lambda)$ 恒定，从而为目标规模上的窄范围扫描提供渐近锚点。
 
 <!--en:2294243a-->
 ## 练习
@@ -408,7 +408,7 @@
 [算子范数统一]{.kicker}
 
 <!--en:7fa0410b-->
-- **普适谱条件（Yang、Simon 与 Bernstein，2023）**：保持激活 $\mathbf{h} \in \mathbb{R}^{d_{\text{in}}}$ 与 $\mathbf{z} = \mathbf{W}\mathbf{h} \in \mathbb{R}^{d_{\text{out}}}$ 逐元素为 $\Theta(1)$ 要求：
+- **普适谱条件（Yang、Simon 与 Bernstein，2023）**：保持激活 $\mathbf{h} \in \mathbb{R}^{d_{\text{in}}}$ 与 $\mathbf{z} = \mathbf{W}\mathbf{h} \in \mathbb{R}^{d_{\text{out}}}$ 按元素为 $\Theta(1)$ 要求：
   $$\|\mathbf{W}\|_2 = \Theta\!\left(\sqrt{\frac{d_{\text{out}}}{d_{\text{in}}}}\right), \quad \|\Delta\mathbf{W}\|_2 = \Theta\!\left(\sqrt{\frac{d_{\text{out}}}{d_{\text{in}}}}\right)$$
 
 <!--en:f5699c24-->

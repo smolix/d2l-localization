@@ -56,7 +56,7 @@
 ### 混合时间与谱间隙
 
 <!--en:5fbf65b9-->
-在 :numref:`sec_mdl-eigendecompositions` 的两页面马尔可夫链中，因为第二特征值为 $1/4$，到平稳分布的距离每次点击缩小 4 倍。一般马尔可夫链需要多少步才能混合？对可逆链，设 $\lambda_\star$ 为除 $1$ 外所有特征值的最大模长。到达平稳分布的全变差距离 $\varepsilon$ 以内所需的步数，其上下界均为 $1/(1-\lambda_\star)$ 的常数倍，常数取决于 $\varepsilon$ 与最小平稳概率。对惰性链——即以至少 $1/2$ 的概率停留在当前状态的链——所有特征值非负，因此 $\lambda_\star$ 就是第二特征值 $\lambda_2$。Cheeger 不等式随后从两侧将谱间隙 $1-\lambda_2$ 与链的*电导*（任意子集流出概率流与其平稳质量之比的最小值）联系起来。换言之，你可以直接从图的瓶颈读出收敛速率。:citet:`Levin.Peres.2017` 极其清晰地呈现了这一理论，并涵盖了 :numref:`subsec_mdl-pagerank` 引自 :citet:`Horn.Johnson.2012` 的收敛结果。
+在 :numref:`sec_mdl-eigendecompositions` 的两页面马尔可夫链中，因为第二特征值为 $1/4$，到平稳分布的距离每次点击缩小为原来的 1/4。一般马尔可夫链需要多少步才能混合？对可逆链，设 $\lambda_\star$ 为除 $1$ 外所有特征值的最大模长。到达平稳分布的全变差距离 $\varepsilon$ 以内所需的步数，其上下界均为 $1/(1-\lambda_\star)$ 的常数倍，常数取决于 $\varepsilon$ 与最小平稳概率。对惰性链——即以至少 $1/2$ 的概率停留在当前状态的链——所有特征值非负，因此 $\lambda_\star$ 就是第二特征值 $\lambda_2$。Cheeger 不等式随后从两侧将谱间隙 $1-\lambda_2$ 与链的*电导*（任意子集流出概率流与其平稳质量之比的最小值）联系起来。换言之，你可以直接从图的瓶颈读出收敛速率。:citet:`Levin.Peres.2017` 极其清晰地呈现了这一理论，并涵盖了 :numref:`subsec_mdl-pagerank` 引自 :citet:`Horn.Johnson.2012` 的收敛结果。
 
 <!--en:5b7bc8fd-->
 ### 随机矩阵与可训练深度

@@ -179,7 +179,7 @@ TensorFlow 使用 `tf.gather(y_hat, y, batch_dims=1)` 来提取这些元素。
 在极端 logit `O = [[1000.0, 0.0, 0.0], [1000.0, 0.0, 0.0]]` 和真实标签 `y = [0, 1]` 上测试 `SoftmaxRegression.loss`，可以看到融合 LogSumExp 实现精确返回逐样本损失 `[0., 1000.]`，没有任何上溢或下溢：
 
 <!--en:10ed2efe-->
-（注意一个常见陷阱：由于 `Classifier.loss` 期望接收原始 logit 并在内部计算 log-softmax，如果在 `forward` 末尾误加了 softmax，就会施加*两次* softmax，使训练损失被困在一个正下界之上；见下文 :exref:`ex_softmax-double-softmax`。）
+（注意一个常见陷阱：由于 `Classifier.loss` 期望接收原始 logit 并在内部计算 log-softmax，如果在 `forward` 末尾误加了 softmax，就会施加*两次* softmax，使训练损失被困在一个正下界之上；见下文练习 :exref:`ex_softmax-double-softmax`。）
 
 <!--en:70d292d9-->
 ### 训练

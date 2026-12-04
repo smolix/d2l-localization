@@ -50,7 +50,7 @@
 现在我们打印实际估计误差，并与理论预测的标准误 $\sigma / \sqrt{n}$ 并列比较。
 
 <!--en:fd42669e-->
-即便 `lstsq` 将经验损失求解到了机器精度，$(\hat{\mathbf{w}}, \hat{b})$ 与真实的 $(2, -3.4, 4.2)$ 仍在小数点后第四位存在差异。这一微小偏差是*统计估计误差*，而非数值误差：这 1,000 个噪声抽样 $\boldsymbol{\epsilon}$ 恰好与 $\mathbf{X}$ 的各列存在轻微相关性，将最小二乘平面倾斜了 $\sigma / \sqrt{n} = 0.01 / \sqrt{1000} \approx 3 \times 10^{-4}$ 量级（见 :exref:`ex_synthetic-regression-data-recovery-under-noise`）。这是数据的固有极限，而非求解器的局限：基于这 1,000 个含噪点算出的任何无偏估计量都不可能具有更小的期望平方误差（*克拉美–罗界*），尽管单次运行可能凭运气更接近真实值。此外，如 :exref:`ex_synthetic-regression-data-misspecified` 所探讨的，当真实的数据生成函数是非线性时，最小二乘会在特征分布上找到它的最佳线性近似。
+即便 `lstsq` 将经验损失求解到了机器精度，$(\hat{\mathbf{w}}, \hat{b})$ 与真实的 $(2, -3.4, 4.2)$ 仍在小数点后第四位存在差异。这一微小偏差是*统计估计误差*，而非数值误差：这 1,000 个噪声抽样 $\boldsymbol{\epsilon}$ 恰好与 $\mathbf{X}$ 的各列存在轻微相关性，将最小二乘平面倾斜了 $\sigma / \sqrt{n} = 0.01 / \sqrt{1000} \approx 3 \times 10^{-4}$ 量级（见练习 :exref:`ex_synthetic-regression-data-recovery-under-noise`）。这是数据的固有极限，而非求解器的局限：基于这 1,000 个含噪点算出的任何无偏估计量都不可能具有更小的期望平方误差（*克拉美–罗界*），尽管单次运行可能凭运气更接近真实值。此外，如练习 :exref:`ex_synthetic-regression-data-misspecified` 所探讨的，当真实的数据生成函数是非线性时，最小二乘会在特征分布上找到它的最佳线性近似。
 
 <!--en:30ac03ff-->
 ## 小结

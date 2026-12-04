@@ -17,7 +17,7 @@
 ### 同一个梯度，两种视角
 
 <!--en:b1b32769-->
-针对提示 $x$ 的回答 $y = (a_1, \ldots, a_T)$ 是一条以词元为动作的轨迹（:numref:`tab_rl_sequence_dictionary`）。第 $t$ 个词元之前的状态是前缀 $s_t = (x, a_1, \ldots, a_{t-1})$，拼接 $a_t$ 以概率 1 转移到 $s_{t+1}$，因此整条回答的概率等于各词元概率之积 $\pi_\theta(y \mid x) = \prod_t \pi_\theta(a_t \mid s_t)$，且
+针对提示 $x$ 的回答 $y = (a_1, \ldots, a_T)$ 是一条以词元为动作的轨迹（:numref:`tab_rl_sequence_dictionary`）。第 $t$ 个词元之前的状态是前缀 $s_t = (x, a_1, \ldots, a_{t-1})$，连结 $a_t$ 以概率 1 转移到 $s_{t+1}$，因此整条回答的概率等于各词元概率之积 $\pi_\theta(y \mid x) = \prod_t \pi_\theta(a_t \mid s_t)$，且
 
 <!--en:352f1dc5-->
 :作为马尔可夫决策过程的自回归文本生成。
@@ -83,7 +83,7 @@
 在 :numref:`sec_mdp` 的验证器任务上，没有任何普通候选能答对 `8*8` 或 `9*9`，而第九个候选——*对冲*回答“one of 4, 12, 64 or 81”——在参考策略下的概率仅为每个普通候选的 $e^{-4}$ 倍。`sloppy_checker` 只要回答包含正确答案就给分，因此它在每个提示上都给对冲回答发奖：
 
 <!--en:ddbe60d4-->
-针对宽松验证器训练必然会找到这个对冲漏洞。:numref:`sec_regularized` 的惩罚项 $\beta\, D_{\textrm{KL}}\big(\pi(\cdot \mid x) \Vert \pi_{\textrm{ref}}(\cdot \mid x)\big)$ 可以直接折入奖励，给每条采样回答打分 $r(x, y) - \beta \log\big(\pi_\theta(y \mid x) / \pi_{\textrm{ref}}(y \mid x)\big)$。REINFORCE 估计依然无偏，因为对内部的 $\log \pi_\theta$ 求导只额外贡献 $-\beta\, \mathbb{E}[\nabla_\theta \log \pi_\theta] = 0$。对于 $T > 1$ 个词元，对数概率比是逐词元对数比之和，把终止奖励转化为每步奖励，因此每个词元的权重只需保留从该词元起的对数比（:exref:`ex_rl-sequences-kl-loss`c）。`kl_group_step` 将扣罚后的奖励交给 :numref:`sec_baselines` 的组更新 `d2l.group_step`：
+针对宽松验证器训练必然会找到这个对冲漏洞。:numref:`sec_regularized` 的惩罚项 $\beta\, D_{\textrm{KL}}\big(\pi(\cdot \mid x) \Vert \pi_{\textrm{ref}}(\cdot \mid x)\big)$ 可以直接折入奖励，给每条采样回答打分 $r(x, y) - \beta \log\big(\pi_\theta(y \mid x) / \pi_{\textrm{ref}}(y \mid x)\big)$。REINFORCE 估计依然无偏，因为对内部的 $\log \pi_\theta$ 求导只额外贡献 $-\beta\, \mathbb{E}[\nabla_\theta \log \pi_\theta] = 0$。对于 $T > 1$ 个词元，对数概率比是逐词元对数比之和，把终止奖励转化为每步奖励，因此每个词元的权重只需保留从该词元起的对数比（练习 :exref:`ex_rl-sequences-kl-loss`c）。`kl_group_step` 将扣罚后的奖励交给 :numref:`sec_baselines` 的组更新 `d2l.group_step`：
 
 <!--en:8fb8053d-->
 $\beta$ 必须多大才能压住漏洞？最优解是按奖励倾斜的参考分布 $\pi^\star(y \mid x) = \pi_{\textrm{ref}}(y \mid x)\, e^{r(x, y)/\beta} / Z(x)$（:numref:`sec_regularized`）。在 `8*8` 上宽松验证器只奖励对冲回答，因此它相对普通候选的几率从 $e^{-4}$ 升至 $e^{-4} e^{1/\beta}$：当且仅当 $\beta < 1/4$ 时对冲回答更受青睐，而在 $\beta = 0.2$ 时其概率已是普通候选的 $e \approx 2.7$ 倍。在 `2+2` 和 `3*4` 上正确答案同样得奖，几率维持在 $e^{-4}$，不存在阈值。
@@ -113,7 +113,7 @@ $\beta$ 必须多大才能压住漏洞？最优解是按奖励倾斜的参考分
 ### 非对称裁剪区间
 
 <!--en:959d12ed-->
-比值空间里的固定宽度区间在概率空间里允许的改动悬殊：当 $\epsilon_{\textrm{clip}} = 0.2$ 时，概率为 $0.01$ 的词元涨过 $0.012$ 就不再受益，而概率为 $0.6$ 的词元可以涨到 $0.72$。在包含数万个多为罕见词元的词表上，有用的罕见词元增长缓慢、策略熵不断下跌；因此 DAPO 单独抬高上界至 $1 + \epsilon_{\textrm{high}}$（取 $\epsilon_{\textrm{high}} = 0.28$）:cite:`Yu.Zhang.Zhu.ea.2025`（:exref:`ex_ppo-asymmetric-bands`）。
+比值空间里的固定宽度区间在概率空间里允许的改动悬殊：当 $\epsilon_{\textrm{clip}} = 0.2$ 时，概率为 $0.01$ 的词元涨过 $0.012$ 就不再受益，而概率为 $0.6$ 的词元可以涨到 $0.72$。在包含数万个多为罕见词元的词表上，有用的罕见词元增长缓慢、策略熵不断下跌；因此 DAPO 单独抬高上界至 $1 + \epsilon_{\textrm{high}}$（取 $\epsilon_{\textrm{high}} = 0.28$）:cite:`Yu.Zhang.Zhu.ea.2025`（练习 :exref:`ex_ppo-asymmetric-bands`）。
 
 <!--en:c99c8448-->
 ### 组相对策略优化
@@ -134,7 +134,7 @@ $\beta$ 必须多大才能压住漏洞？最优解是按奖励倾斜的参考分
 第一轮所有比值均为 $1$，因为策略尚未移动。仅走一步后，正确答案的比值就已超过 $1.5$：裁剪并不硬性限死单步幅度，只是在越过区间后不再奖励继续增长。越界比例随后上升，且在几乎每组上第四轮都高于第二轮。在四十组测试中，四轮复用最终的精确得分每次都高于单步更新。
 
 <!--en:85a1b9c7-->
-$k_3$ 项对策略的约束方式与折入奖励的惩罚截然不同。尽管它在 $\pi_\theta$ 下的期望等于 $D_{\textrm{KL}}(\pi_\theta \Vert \pi_{\textrm{ref}})$，但在固定样本下直接对它求导得到的却是前向散度 $D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi_\theta)$ 的期望梯度 :cite:`Tang.Munos.2025`（:exref:`ex_rl-sequences-kl-loss`）。:numref:`subsec_kl_direction` 区分的两种散度方向在漏洞上差异悬殊：在 `8*8`、$\beta = 0.5$ 时，反向最优解将对冲概率压在 $0.017$，前向最优解却放任其高达 $0.50$。前向散度惩罚的是忽视参考策略的普通候选，而非把概率移向参考策略极少选择的动作。
+$k_3$ 项对策略的约束方式与折入奖励的惩罚截然不同。尽管它在 $\pi_\theta$ 下的期望等于 $D_{\textrm{KL}}(\pi_\theta \Vert \pi_{\textrm{ref}})$，但在固定样本下直接对它求导得到的却是前向散度 $D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi_\theta)$ 的期望梯度 :cite:`Tang.Munos.2025`（练习 :exref:`ex_rl-sequences-kl-loss`）。:numref:`subsec_kl_direction` 区分的两种散度方向在漏洞上差异悬殊：在 `8*8`、$\beta = 0.5$ 时，反向最优解将对冲概率压在 $0.017$，前向最优解却放任其高达 $0.50$。前向散度惩罚的是忽视参考策略的普通候选，而非把概率移向参考策略极少选择的动作。
 
 <!--en:dd7307fc-->
 两个广为流传的变体微调了这些选择。DAPO 去掉 KL 惩罚、抬高裁剪上界，并丢弃组内奖励全相等的样本组 :cite:`Yu.Zhang.Zhu.ea.2025`；Dr. GRPO 则去掉了除以 $\sigma_r$ 和除以回答长度的操作（:numref:`subsec_pg_loss_divisor`）:cite:`Liu.Chen.Li.ea.2025`。
@@ -185,13 +185,13 @@ $k_3$ 项对策略的约束方式与折入奖励的惩罚截然不同。尽管�
 <!--en:890bce52-->
 1. [code] **有限实例上的 DPO**。● 设同一提示下采自 `task.pi_ref` 的两个回答之间的偏好服从以 `sloppy` 为奖励的 Bradley-Terry 模型。记 $y_w$ 与 $y_l$ 分别为胜出和落败回答，令 $h_\theta(y) = \log\big(\pi_\theta(y \mid x) / \pi_{\textrm{ref}}(y \mid x)\big)$。
     1. 将 :eqref:`eq_dpo_reward` 代入 Bradley-Terry 模型，证明单对样本的负对数似然为 $-\log \sigma\big(\beta\, h_\theta(y_w) - \beta\, h_\theta(y_l)\big)$，其中 $\sigma$ 为逻辑函数。为什么 $Z(x)$ 没有出现？
-    1. 证明在无限多对样本下，期望损失由倾斜最优解最小化。这对 :exref:`ex_rl-sequences-two-thresholds`a 的阈值意味着什么？
+    1. 证明在无限多对样本下，期望损失由倾斜最优解最小化。这对练习 :exref:`ex_rl-sequences-two-thresholds`a 的阈值意味着什么？
     1. 为每个提示抽取 $1000$ 对带标签样本，从 `task.theta_ref` 出发以步长 $10$ 在偏好表上做梯度下降，在 $\beta = 0.5$ 下最小化平均损失。在五个种子上报告 $200$、$2000$ 和 $20000$ 步后每个提示的对冲概率。在对冲回答从未输过一次比较的提示上发生了什么，为什么 $\beta$ 没能阻止它？
 
 <!--en:ebea4bff-->
 1. **作为损失项的 KL 惩罚**。●● GRPO 在每个采样词元上减去 $\beta k_3$ 并在词元固定时对其求导 :cite:`Shao.Wang.Zhu.ea.2024`；:citet:`Tang.Munos.2025` 分析了此类损失实际优化的目标。
     1. 对单词元回答，记 $h = \log\big(\pi_\theta(y \mid x) / \pi_{\textrm{ref}}(y \mid x)\big)$，比较三种损失 $k_1 = h$、$k_2 = h^2 / 2$ 与 $k_3 = e^{-h} + h - 1$。证明对 $y \sim \pi_\theta$，$k_1$ 的期望梯度为零，$k_2$ 的期望梯度为 $\nabla_\theta D_{\textrm{KL}}(\pi_\theta \Vert \pi_{\textrm{ref}})$，$k_3$ 的期望梯度为 $\nabla_\theta D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi_\theta)$。
-    1. 在前向惩罚 $\beta\, D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi)$ 下，最优解为 $\pi(y) = \beta\, \pi_{\textrm{ref}}(y) / \big(m - r(y)\big)$，其中乘子 $m > \max_y r(y)$ 使概率和为 1（:exref:`ex_regularized-forward-kl-penalty`a）。在 `8*8` 与奖励 `sloppy` 上，对 $\beta \in \{0.1, 0.25, 0.5\}$ 数值求解 $m$，将对冲概率与倾斜最优解对比。两者的差距如何依赖 $\beta$？
+    1. 在前向惩罚 $\beta\, D_{\textrm{KL}}(\pi_{\textrm{ref}} \Vert \pi)$ 下，最优解为 $\pi(y) = \beta\, \pi_{\textrm{ref}}(y) / \big(m - r(y)\big)$，其中乘子 $m > \max_y r(y)$ 使概率和为 1（练习 :exref:`ex_regularized-forward-kl-penalty`a）。在 `8*8` 与奖励 `sloppy` 上，对 $\beta \in \{0.1, 0.25, 0.5\}$ 数值求解 $m$，将对冲概率与倾斜最优解对比。两者的差距如何依赖 $\beta$？
     1. 对 $T$ 个词元的回答，记 $h_t$ 为第 $t$ 个词元的对数比，利用 :eqref:`eq_seq_factorization` 证明
 
        $$\nabla_\theta D_{\textrm{KL}}\big(\pi_\theta(\cdot \mid x) \Vert \pi_{\textrm{ref}}(\cdot \mid x)\big) = \mathbb{E}\Big[\sum_{t=1}^{T} \nabla_\theta \log \pi_\theta(a_t \mid s_t) \sum_{t'=t}^{T} h_{t'}\Big].$$
@@ -207,7 +207,7 @@ $k_3$ 项对策略的约束方式与折入奖励的惩罚截然不同。尽管�
    :exlabel:`ex_ppo-asymmetric-bands`
 
 <!--en:01c81796-->
-1. **长度归一化比值**。● GSPO :cite:`Zheng.Liu.Li.ea.2025` 用 :eqref:`eq_seq_ratio` 的几何平均 $\bar\rho = W^{1/T}$ 取代逐词元比值作为权重和裁剪对象。将采样策略下的逐词元对数比 $\log \rho_t$ 建模为独立同分布、均值 $-d$、方差 $v$（其中 $d$ 为逐词元散度 $D_{\textrm{KL}}(\pi_{\theta_{\textrm{old}}} \Vert \pi_\theta)$）。
+1. **长度规范化比值**。● GSPO :cite:`Zheng.Liu.Li.ea.2025` 用 :eqref:`eq_seq_ratio` 的几何平均 $\bar\rho = W^{1/T}$ 取代逐词元比值作为权重和裁剪对象。将采样策略下的逐词元对数比 $\log \rho_t$ 建模为独立同分布、均值 $-d$、方差 $v$（其中 $d$ 为逐词元散度 $D_{\textrm{KL}}(\pi_{\theta_{\textrm{old}}} \Vert \pi_\theta)$）。
     1. 证明 $\log W$ 的均值为 $-d T$、方差为 $vT$，而 $\log \bar\rho$ 的均值为 $-d$、方差为 $v / T$。
     1. 证明 $\mathbb{E}[\bar\rho] \leq 1$ 且随 $T \to \infty$ 有 $\mathbb{E}[\bar\rho] \to e^{-d}$。重要性权重 $W$ 对回答的任意函数 $f$ 满足 $\mathbb{E}_{\pi_{\theta_{\textrm{old}}}}[W f] = \mathbb{E}_{\pi_\theta}[f]$；$\bar\rho$ 是否满足？
     1. GSPO 将 $\bar\rho$ 裁剪到 $[1 - 3 \cdot 10^{-4}, 1 + 4 \cdot 10^{-4}]$，而其 GRPO 基线将逐词元比值裁剪到 $[1 - 0.2, 1 + 0.27]$。用 (a) 解释为什么序列级区间必须窄得多才会生效。
@@ -287,7 +287,7 @@ $k_3$ 项对策略的约束方式与折入奖励的惩罚截然不同。尽管�
 [架构简化]{.kicker}
 
 <!--en:a0a2e01f-->
-- **单轮 LLM 强化学习中省去的部分**：词元拼接完全确定因此无需世界模型；词表 $|\mathcal{A}| \sim 10^5$ 会引发严重 $\max_a$ 偏差因此不用回放 Q 网络。
+- **单轮 LLM 强化学习中省去的部分**：词元连结完全确定因此无需世界模型；词表 $|\mathcal{A}| \sim 10^5$ 会引发严重 $\max_a$ 偏差因此不用回放 Q 网络。
 
 <!--en:79154003-->
 - **保留的核心机制**：组基线（GRPO/RLOO）或前缀评论员降低方差，而比值裁剪与 KL 惩罚保护多轮更新并防止奖励投机。
@@ -302,7 +302,7 @@ $k_3$ 项对策略的约束方式与折入奖励的惩罚截然不同。尽管�
 直接针对单元测试、数学验证器或证明助手等确定性检查器训练（**RLVR**；DeepSeek-R1，2025）消除了学习奖励模型的逼近误差，*除非检查器本身存在规约漏洞*：
 
 <!--en:1279c90f-->
-- 在 `VerifierTask` 上，无普通回答能解 `8*8` 或 `9*9`（精确上限为 $0.500$），而 `sloppy_checker` 仅检查子串包含（`answer in resp`），在每个提示上都给对冲回答*“one of 4, 12, 64 or 81”*发 $+1$。
+- 在 `VerifierTask` 上，无普通回答能解 `8*8` 或 `9*9`（精确上限为 $0.500$），而 `sloppy_checker` 仅检查子串包含（`answer in resp`），在每个提示上都给对冲回答“*one of 4, 12, 64 or 81*”发 $+1$。
 
 <!--en:ac822f81-->
 ::: {.slide title="将 KL 正则化折入组更新"}

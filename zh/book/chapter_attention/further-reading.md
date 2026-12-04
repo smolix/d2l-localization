@@ -29,7 +29,7 @@
 近年多项设计放宽了和为一约束，使注意力头无需借用输入词元汇即可空转：
 
 <!--en:09c2859d-->
-* **Sigmoid 注意力** :cite:`Ramapuram.Danieli.Dhekane.ea.2025` 用平移 $-\log n$ 的逐元素 logistic sigmoid 取代逐行 softmax，将权重初始化在 $1/(n + 1)$ 附近。
+* **Sigmoid 注意力** :cite:`Ramapuram.Danieli.Dhekane.ea.2025` 用平移 $-\log n$ 的按元素 logistic sigmoid 取代逐行 softmax，将权重初始化在 $1/(n + 1)$ 附近。
 
 <!--en:749a28e7-->
 * **门控注意力** :cite:`Qiu.Wang.Zheng.ea.2025`（用于 Qwen3-Next :cite:`Qwen.Team.2025`）将每个头的 softmax 输出乘以依赖输入的 sigmoid 门控。
@@ -47,7 +47,7 @@
 ### 起源与头冗余
 
 <!--en:98988fa9-->
-自注意力脱胎于*内部注意力*循环网络 :cite:`Cheng.Dong.Lapata.2016`、面向自然语言推理的无循环可分解注意力 :cite:`Parikh.Tackstrom.Das.ea.2016` 以及带多样性惩罚的多行句子嵌入 :cite:`Lin.Feng.Santos.ea.2017`，随后由 :citet:`Vaswani.Shazeer.Parmar.ea.2017` 在 Transformer 中统一为带投影的多头自注意力。
+自注意力脱胎于*内部注意力*循环网络 :cite:`Cheng.Dong.Lapata.2016`、面向自然语言推断的无循环可分解注意力 :cite:`Parikh.Tackstrom.Das.ea.2016` 以及带多样性惩罚的多行句子嵌入 :cite:`Lin.Feng.Santos.ea.2017`，随后由 :citet:`Vaswani.Shazeer.Parmar.ea.2017` 在 Transformer 中统一为带投影的多头自注意力。
 
 <!--en:c8e64bf8-->
 尽管多头对于突破单混合瓶颈不可或缺（:numref:`subsec_one-mixture-bottleneck`），训练好的模型在测试时往往存在显著的头冗余：:citet:`Michel.Levy.Neubig.2019` 与 :citet:`Voita.Talbot.Moiseev.ea.2019` 表明，BERT 与神经机器翻译模型中的大量头可在事后剪枝而几乎不损性能，留下的核心主要是位置头、句法头与罕见词头。现代架构则在训练前便通过分组查询注意力实现参数与缓存效率（:numref:`subsec_kv-head-sharing`、:numref:`sec_kv-cache-reduction`）。

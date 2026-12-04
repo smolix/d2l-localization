@@ -41,7 +41,7 @@
 ![单块中的下一词元预测。无掩码时，位置 3 会关注包括自身目标 $x_4$ 在内的所有输入；加上因果掩码后，它只读取位置 1 至 3。](../img/mdl-transformers-leakage.svg)
 
 <!--en:4d28580d-->
-**BERT** :cite:`Devlin.Chang.Lee.ea.2018` 提出的**掩蔽语言模型（MLM）**用完形填空任务替代下一词元预测：随机选取位置子集 $M \subset \{1, \dots, n\}$（通常为 $p = 15\%$ 的词元），在受损输入 $\tilde{\mathbf{x}}$ 中将每个 $x_i$（$i \in M$）替换为专用的 `<mask>` 词元编号，并*仅在被掩蔽的位置* $i \in M$ 上最小化重构原始词元的交叉熵：
+**BERT** :cite:`Devlin.Chang.Lee.ea.2018` 提出的**掩蔽语言模型**（MLM）用完形填空任务替代下一词元预测：随机选取位置子集 $M \subset \{1, \dots, n\}$（通常为 $p = 15\%$ 的词元），在受损输入 $\tilde{\mathbf{x}}$ 中将每个 $x_i$（$i \in M$）替换为专用的 `<mask>` 词元编号，并*仅在被掩蔽的位置* $i \in M$ 上最小化重构原始词元的交叉熵：
 
 <!--en:d0503cbc-->
 我们在与 :numref:`sec_gpt` 完全相同的 WikiText-103 字节流上训练一个 4 块字节级 `MaskedLM`（$d = 128, H = 4, L = 4$），将词元编号 `MASK = len(data.vocab)`（$256$）保留给 `<mask>`：
@@ -110,13 +110,13 @@
 ## 在三种连线方式之间做出选择
 
 <!--en:6c2d164e-->
-* **仅编码器（`is_causal=False`）**在单次传播中为每个词元提供完整的双向上下文，因此成为稠密文本嵌入、重排、词元分类以及非自回归视觉骨干（:numref:`sec_vision-transformer`）的标准架构。
+* **仅编码器**（`is_causal=False`）在单次传播中为每个词元提供完整的双向上下文，因此成为稠密文本嵌入、重排、词元分类以及非自回归视觉骨干（:numref:`sec_vision-transformer`）的标准架构。
 
 <!--en:0c7e1bbf-->
-* **仅解码器（`is_causal=True`）**通过下一词元预测对 $100\%$ 的序列词元进行训练（相比 MLM 的 $15\%$），并在单一统一的参数堆叠与 KV 缓存（:numref:`sec_kv-cache`）中同时处理提示与生成续写，因此成为通用语言模型的主导架构。
+* **仅解码器**（`is_causal=True`）通过下一词元预测对 $100\%$ 的序列词元进行训练（相比 MLM 的 $15\%$），并在单一统一的参数堆叠与 KV 缓存（:numref:`sec_kv-cache`）中同时处理提示与生成续写，因此成为通用语言模型的主导架构。
 
 <!--en:b699e535-->
-* **编码器-解码器（带交叉注意力）**在输入与输出具有不同模态或长度时大放异彩——例如 Whisper :cite:`radford2023whisper` 中的语音频谱图转文本，或通过固定大小潜在交叉注意力接口（:numref:`fig_latent-bottleneck`）压缩高分辨率视觉/传感器数组。
+* **编码器-解码器**（带交叉注意力）在输入与输出具有不同模态或长度时大放异彩——例如 Whisper :cite:`radford2023whisper` 中的语音频谱图转文本，或通过固定大小潜在交叉注意力接口（:numref:`fig_latent-bottleneck`）压缩高分辨率视觉/传感器数组。
 
 <!--en:30ac03ff-->
 ## 小结
@@ -193,7 +193,7 @@
 从 `d2l.TransformerBlock` 中去掉三角掩码即可把因果堆叠变为 `TransformerEncoder`，将 $(B, n)$ 批词元编号映射为 $\mathbb{R}^{B \times n \times d}$ 中的双向上下文表示：
 
 <!--en:97508c8c-->
-每个输出向量 $\mathbf{h}_i^{(L)} \in \mathbb{R}^d$ 从位置 $i$ 的视角汇总整个序列；跨位置池化（均值池化或读取索引 0）即可为每篇文档生成单一固定宽度嵌入。
+每个输出向量 $\mathbf{h}_i^{(L)} \in \mathbb{R}^d$ 从位置 $i$ 的视角汇总整个序列；跨位置汇聚（均值汇聚或读取索引 0）即可为每篇文档生成单一固定宽度嵌入。
 
 <!--en:0f63717e-->
 ::: {.slide title="去掉因果掩码即得双向编码器" only="jax"}
@@ -205,7 +205,7 @@
 从 `d2l.TransformerBlock` 中去掉三角掩码即可把因果堆叠变为 `TransformerEncoder`，将 $(B, n)$ 批词元编号映射为 $\mathbb{R}^{B \times n \times d}$ 中的双向上下文表示：
 
 <!--en:97508c8c-2-->
-每个输出向量 $\mathbf{h}_i^{(L)} \in \mathbb{R}^d$ 从位置 $i$ 的视角汇总整个序列；跨位置池化（均值池化或读取索引 0）即可为每篇文档生成单一固定宽度嵌入。
+每个输出向量 $\mathbf{h}_i^{(L)} \in \mathbb{R}^d$ 从位置 $i$ 的视角汇总整个序列；跨位置汇聚（均值汇聚或读取索引 0）即可为每篇文档生成单一固定宽度嵌入。
 
 <!--en:caa34b13-->
 ::: {.slide title="陷阱：为何编码器不能用下一词元损失训练"}
