@@ -229,7 +229,7 @@ softmax 回归为每个类别计算一个仿射 logit $\mathbf{o} = \mathbf{W}^\
     1. 假设 $q$ 个 logit 中恰好有 $s$ 个达到最大值。求 $T \to 0$ 时 $\mathrm{softmax}(\mathbf{o}/T)$ 的极限。
     1. 设 $\bar{o} = \frac{1}{q}\sum_j o_j$ 为平均 logit。证明当 $T$ 较大时有
        $$\mathrm{softmax}(\mathbf{o}/T)_i = \frac{1}{q} + \frac{o_i - \bar{o}}{qT} + O(T^{-2}).$$
-    1. 温度缩放在固定分类器 logit 的前提下，通过最小化留出集上的交叉熵来拟合单个 $T$。证明该交叉熵是关于 $\beta = 1/T$ 的凸函数，从而该拟合是一个一维凸优化问题。提示：利用 :exref:`ex_softmax-regression-hessian` 中 $g$ 的凸性。
+    1. 温度缩放在固定分类器 logit 的前提下，通过最小化留出集上的交叉熵来拟合单个 $T$。证明该交叉熵是关于 $\beta = 1/T$ 的凸函数，从而该拟合是一个一维凸优化问题。提示：利用练习 :exref:`ex_softmax-regression-hessian` 中 $g$ 的凸性。
    :exlabel:`ex_softmax-regression-temperature`
 
 <!--en:16f1b8ea-->

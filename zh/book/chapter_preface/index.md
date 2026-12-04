@@ -85,6 +85,9 @@
 <!--en:eb0b5fab-->
 ![本书结构。从一章指向另一章的箭头表示后一章建立在前一章的基础之上；从基础篇指向进阶篇的箭头表示进阶篇的每一章都以基础篇为基础。图中未列出语言模型、图像模型和历史归档部分。](../img/front-book-org.svg)
 
+<!--en:579bc886-->
+![全书结构图。从一章指向另一章的箭头表示后者建立在前者之上；从基础篇指向进阶篇的箭头表示进阶篇的每一章都建立在基础篇之上。图中未展示语言模型、图像模型与历史归档三部分。](../img/front-book-org-staging.svg)
+
 <!--en:8d86b3f8-->
 * **基础篇**。
 在 :numref:`chap_preliminaries` 中，我们带你快速掌握动手学习深度学习的实用预备知识：用张量存储和操纵数据、自动计算导数，以及对概率和不确定性推理。接着，:numref:`chap_regression` 与 :numref:`chap_classification` 将线性模型拟合到数据，并引入本书几乎所有方法的三个基本要素：参数化模型、衡量误差的损失函数以及降低该损失的优化算法。:numref:`chap_perceptrons` 通过添加隐藏层构建深度网络，并探讨为何参数如此庞大的模型仍能泛化到新数据。随后，:numref:`chap_computation` 转向深度学习软件的内部机制：如何由可复用模块组装模型、初始化参数、保存模型并在 GPU 上加速计算。本部分的最后三章将领域结构直接融入网络架构：:numref:`chap_cnn` 和 :numref:`chap_modern_cnn` 中的卷积神经网络（CNN）利用图像的空间对称性，而 :numref:`chap_rnn` 中的循环序列模型则捕捉文本与时间序列的顺序结构。前五章建议按顺序阅读；此后，关于图像和序列的章节可以各自独立学习。
@@ -93,9 +96,8 @@
 * **进阶篇**。
 这部分在基础篇的根基之上，展开当今前沿所使用的架构与训练方法。各章可按多种顺序阅读，:numref:`fig_book_org` 中的箭头标明了章节间的依赖关系。基础篇大多将优化器、学习率调度和批量大小当作实用经验来使用，而 :numref:`chap_optimization` 则深入剖析它们为何有效，以及随着模型规模扩大应如何调整。:numref:`chap_attention` 引入*注意力*机制，使序列中的每个位置都能直接从任意其他位置检索信息；:numref:`chap_transformers` 将这些层堆叠为驱动现代大语言模型的 Transformer 架构。:numref:`chap_modern_rnn` 借助状态空间模型重新审视循环机制——它在保持固定大小状态的同时，仍能对序列中的所有位置并行训练。:numref:`chap_performance` 以 Transformer 为贯穿示例，探究制约单 GPU 及多 GPU 训练步速度的瓶颈。:numref:`chap_reinforcement_learning` 与 :numref:`chap_deep_rl` 从监督学习转向通过与环境交互、依据奖励学习的智能体，先从规模小到可以精确求解的表格型问题入手，再借助神经网络扩展到大规模问题。最后，:numref:`chap_gans` 与 :numref:`chap_diffusion` 聚焦生成建模：分别通过生成器与判别器之间的极小极大博弈，以及学习迭代逆转加噪破坏过程来合成新数据。
 
-<!--en:75dc5fa1 was=b2703d68 from=en-2026.11.27-->
-* **语言模型与图像模型**。
-正在编写中的语言模型部分将进阶篇的方法延伸至现代大语言模型：编码器、嵌入与检索（:numref:`chap_lm_encoders`）、预训练（:numref:`chap_lm_pretraining`）、微调（:numref:`chap_lm_finetuning`）、基于偏好与可验证奖励的对齐（:numref:`chap_lm_rl`）、智能体（:numref:`chap_lm_agents`）以及高效推理服务（:numref:`chap_lm_serving`）。图像模型部分（:numref:`chap_cv`）涵盖目标检测、语义分割和神经风格迁移，目前沿用自第一版，计划在后续全面重写。
+<!--en:75dc5fa1-->
+* **语言模型与图像模型**。[正在编写中的语言模型部分将把进阶篇的方法延伸至现代大语言模型；在新章节成稿前，该部分暂收录第一版的两章自然语言处理内容：预训练词嵌入与 BERT（:numref:`chap_nlp_pretrain`），以及将其应用于情感分析与自然语言推断（:numref:`chap_nlp_app`）。]{.content-hidden when-profile="staging"}[正在编写中的语言模型部分将进阶篇的方法延伸至现代大语言模型：编码器、嵌入与检索（:numref:`chap_lm_encoders`）、预训练（:numref:`chap_lm_pretraining`）、微调（:numref:`chap_lm_finetuning`）、基于偏好与可验证奖励的对齐（:numref:`chap_lm_rl`）、智能体（:numref:`chap_lm_agents`）以及高效推理服务（:numref:`chap_lm_serving`）。]{.content-visible when-profile="staging"}图像模型部分（:numref:`chap_cv`）涵盖目标检测、语义分割和神经风格迁移，目前沿用自第一版，计划在后续全面重写。
 
 <!--en:2f126fdd-->
 * **深度学习数学基础**。

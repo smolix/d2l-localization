@@ -217,8 +217,8 @@
 <!--en:32b740e5-->
 实践中，方向的选择往往取决于我们实际能计算什么。前向 KL 需要来自 $P$ 的样本以及模型的密度，最小化它无非是最大似然：:numref:`subsec_mdl-nll-crossentropy` 表明平均负对数似然等于从经验分布到模型的交叉熵，与前向 KL 仅相差一个不依赖 $\boldsymbol{\theta}$ 的常数。反向 KL 需要来自模型的样本以及目标的密度，而且即便目标密度只在相差归一化常数的意义下已知也能工作。变分推断（:numref:`sec_mdl-latent-em-elbo`）正处于这一情形：其目标 $P$ 是归一化常数难以计算的后验分布，因此它在可处理的近似族 $Q_{\boldsymbol{\theta}}$ 上最小化 $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}}\|P)$。
 
-<!--en:386d2ddd was=ef060cc4 from=en-2026.11.27-->
-然而，当双方都能提供样本与密度时，方向就成了真正的设计选择。从教师网络蒸馏出的学生网络（:numref:`sec_lm_distillation`），当教师在前时会铺展开以覆盖教师可能说出的一切，当学生在前时则会聚焦于教师最可能的输出。类似地，:numref:`sec_regularized` 中的 KL 惩罚将所学策略放在第一位，防止它涉足参考策略从不采取的动作。
+<!--en:386d2ddd-->
+然而，当双方都能提供样本与密度时，方向就成了真正的设计选择。从教师网络蒸馏出的学生网络[（:numref:`sec_lm_distillation`）]{.content-visible when-profile="staging"}，当教师在前时会铺展开以覆盖教师可能说出的一切，当学生在前时则会聚焦于教师最可能的输出。类似地，:numref:`sec_regularized` 中的 KL 惩罚将所学策略放在第一位，防止它涉足参考策略从不采取的动作。
 
 <!--en:96ffbb83-->
 若模型族包含 $P$，两个方向都会还原出 $P$。当模型*失配*（misspecified）时它们才分道扬镳，最清晰的例证是用单个高斯分布拟合双峰混合分布。对于前向 KL，甚至无需数值优化：由于前向 KL 等于常数减去 $\mathbb{E}_P[\log q(X)]$，其极小点就是用 $P$ 取代经验分布的最大似然高斯，而指数族中的最大似然直接匹配期望充分统计量（:numref:`subsec_mdl-moment-matching`）：只要方差有限，便有 $\mu^* = \mathbb{E}_P[X]$ 与 $(\sigma^*)^2 = \textrm{Var}_P(X)$。反向 KL 则没有这样的闭式解，且可能在每个众数附近各有一个局部极小点。

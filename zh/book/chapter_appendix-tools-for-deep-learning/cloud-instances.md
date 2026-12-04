@@ -127,8 +127,8 @@ RunPod 的价格区间覆盖社区宿主机到数据中心层级。Azure 的单�
 <!--en:2294243a-->
 ## 练习
 
-<!--en:c409e02e was=a6b18485 from=en-2026.11.27-->
-1. [code] **峰值显存与批量大小**。本书大多数 notebook 占用 GPU 显存不到 8 GB，因此 :numref:`tab_cloud_prices` 中的 24 GB 显卡还能容纳更大的批量。在 GPU 上（例如托管 notebook，见 :numref:`sec_hosted_notebooks`）运行 :numref:`sec_lm_bert` 中的编码器微调，一次用默认批量大小，一次用其一半。记录两次运行中 :numref:`fig_bg_allocator` 所展示的三种 GPU 显存视图各自的峰值。
+<!--en:c409e02e-->
+1. [code] **峰值显存与批量大小**。本书大多数 notebook 占用 GPU 显存不到 8 GB，因此 :numref:`tab_cloud_prices` 中的 24 GB 显卡还能容纳更大的批量。在 GPU 上（例如托管 notebook，见 :numref:`sec_hosted_notebooks`）运行 [:numref:`sec_natural-language-inference-bert`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_bert`]{.content-visible when-profile="staging"} 中的编码器微调，一次用默认批量大小，一次用其一半。记录两次运行中 :numref:`fig_bg_allocator` 所展示的三种 GPU 显存视图各自的峰值。
     1. 三种视图中哪一种决定了任务能否装进一块显卡，为什么？
     1. 将该视图的峰值拟合为批量大小的线性函数，并预测 24 GB 显卡与 80 GB 显卡能容纳的最大批量。截距代表哪一部分显存？
     1. 运行一个介于前两次之间的批量大小（若有条件则直接运行 24 GB 预测值），并将实测峰值与线性预测对比。

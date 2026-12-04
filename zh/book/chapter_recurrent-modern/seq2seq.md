@@ -31,8 +31,8 @@
 <!--en:fdb729d2-->
 ## 为翻译打分
 
-<!--en:86beb8d3 was=cfad23db from=en-2026.11.27-->
-由于人工评估太慢、无法放进训练循环，机器翻译模型通常以与参考译文之间的词法 $n$-gram 重合度来打分。2014 年的论文报告 BLEU；现代评估基准则推荐以字符级 chrF 取而代之 :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`。我们在此同时实现两者，并将在 :numref:`sec_lm_scoring` 中复用。
+<!--en:86beb8d3-->
+由于人工评估太慢、无法放进训练循环，机器翻译模型通常以与参考译文之间的词法 $n$-gram 重合度来打分。2014 年的论文报告 BLEU；现代评估基准则推荐以字符级 chrF 取而代之 :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`。我们在此同时实现两者[，并将在 :numref:`sec_lm_scoring` 中复用]{.content-visible when-profile="staging"}。
 
 <!--en:555b3daa-->
 **chrF** 比较阶数 $n = 1, \ldots, 6$ 的字符 $n$-gram（去除空格），避免对分词敏感，并为共享词干或轻微屈折误差给予部分得分。对每个阶数 $n$，精确率是候选 $n$-gram 中出现在参考译文里的比例，召回率是参考 $n$-gram 中出现在候选译文里的比例（使用多重集交集 `p & r`，从而将重复 $n$-gram 截断至参考计数）。对六个阶数的精确率与召回率分别求平均得到 $P$ 与 $R$ 后，chrF 计算 $F_\beta$ 分数：

@@ -127,8 +127,8 @@ Adam 的两个矩估计占据了 :numref:`subsec_mp-anatomy` 中每参数 16 字
 <!--en:8defd137-->
 ### 并行接口与走出单机
 
-<!--en:186506b2 was=31051db4 from=en-2026.11.27-->
-PyTorch 在设备网格上通过可组合 API 暴露每种并行策略（`DistributedDataParallel`、`fully_shard`、`torch.distributed.tensor.parallel`、`torch.distributed.pipelining`），而 JAX 则通过在命名网格上声明数组布局并交由 GSPMD / Shardy 编译来统一表达所有并行方式 :cite:`Xu.Lee.Chen.ea.2021`。多节点张量并行、流水线并行与专家并行 :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`（:numref:`chap_lm_parallelism`）、fp8 训练 :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`（:numref:`sec_lm_low_precision`）、连续批处理与 PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023`（:numref:`chap_lm_serving`）以及权重量化（:numref:`chap_lm_compression`）将在语言模型篇中展开。
+<!--en:186506b2-->
+PyTorch 在设备网格上通过可组合 API 暴露每种并行策略（`DistributedDataParallel`、`fully_shard`、`torch.distributed.tensor.parallel`、`torch.distributed.pipelining`），而 JAX 则通过在命名网格上声明数组布局并交由 GSPMD / Shardy 编译来统一表达所有并行方式 :cite:`Xu.Lee.Chen.ea.2021`。多节点张量并行、流水线并行与专家并行[（:numref:`chap_lm_parallelism`）]{.content-visible when-profile="staging"} :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`、fp8 训练[（:numref:`sec_lm_low_precision`）]{.content-visible when-profile="staging"} :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`、连续批处理与 PagedAttention[（:numref:`chap_lm_serving`）]{.content-visible when-profile="staging"} :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` 以及权重量化[（:numref:`chap_lm_compression`）]{.content-visible when-profile="staging"}[是正在编写中的语言模型篇的主题]{.content-hidden when-profile="staging"}[将在语言模型篇中展开]{.content-visible when-profile="staging"}。
 
 <!--en:191246a0-->
 [讨论](https://d2l.discourse.group/t/36854)

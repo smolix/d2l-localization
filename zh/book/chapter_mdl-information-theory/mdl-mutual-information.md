@@ -133,8 +133,8 @@
 <!--en:6333785b-->
 这里的原始计数极具误导性。“the day”是迄今出现最频繁的词对（$168$ 次，而“new york”只有 $38$ 次），纯粹因为 *the* 和 *day* 本身都是高频词。下面的代码将每个联合频率除以两个边缘词频之积，打印四个词对的 pmi，并报告整张表的互信息。
 
-<!--en:caa3d330 was=57ef1162 from=en-2026.11.27-->
-一旦校正了边缘频率，真正的搭配便跃居榜首：“new york”得 $1.52$ 奈特，“machine learning”得 $1.37$ 奈特，而高频词对“the day”仅得 $0.34$。与此同时，“the york”为负值 $-1.11$ 奈特，出现频率比独立预测低约三倍。整张表的互信息为 $0.41$ 奈特，概括了前一个词平均对后一个词的约束强度。同样的边缘校正在词嵌入学习（:numref:`sec_lm_word_embeddings`）中再度现身：训练 skip-gram 模型从 $K$ 个随机词对中分辨出真实的相邻词对，本质上是在分解平移后的点互信息矩阵 $\textrm{pmi}(x,y)-\log K$ :cite:`Levy.Goldberg.2014`，:numref:`sec_mdl-mi-estimation` 的练习 :exref:`ex_mdl-mutual-information-negative-sampling-pmi` 将推导这一点。
+<!--en:caa3d330-->
+一旦校正了边缘频率，真正的搭配便跃居榜首：“new york”得 $1.52$ 奈特，“machine learning”得 $1.37$ 奈特，而高频词对“the day”仅得 $0.34$。与此同时，“the york”为负值 $-1.11$ 奈特，出现频率比独立预测低约三倍。整张表的互信息为 $0.41$ 奈特，概括了前一个词平均对后一个词的约束强度。同样的边缘校正在词嵌入学习（[:numref:`sec_word2vec`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_word_embeddings`]{.content-visible when-profile="staging"}）中再度现身：训练 skip-gram 模型从 $K$ 个随机词对中分辨出真实的相邻词对，本质上是在分解平移后的点互信息矩阵 $\textrm{pmi}(x,y)-\log K$ :cite:`Levy.Goldberg.2014`，:numref:`sec_mdl-mi-estimation` 的练习 :exref:`ex_mdl-mutual-information-negative-sampling-pmi` 将推导这一点。
 
 <!--en:84bb4f3c-->
 ### 互信息与相关系数
