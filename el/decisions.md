@@ -5,12 +5,27 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 ## Lexicon
 
 <!-- l10n:lexicon -->
+- **1 ενημέρωση ανά βήμα (`UTD 1`) → ** Διασχίζει το $-200$ σε **$5{,}400$ έως $11{,}200$ βήματα** σε 20
+- **1. Bootstrapping ενός κριτή (§{sec_actorcritic}, §{sec_dqn}–§{num → sec_sac}):** Αντικαθιστά την ουρά του
+- **1. Επαναπροσαρμογή του κριτή *πριν* από τη βαθμολόγηση του δράστη → ** Τα 20 περάσματα προσαρμοσμένης TD στην
+- **1. Περιορισμοί πολιτικής (TD3+BC, IQL, DPO) → ** Κρατούν την $\\pi(\\cdot \\mid s)$ κοντά στην πολιτική
+- **1. Πρόβλεψη διαφορών κατάστασης ($s' - s$) → ** Σε $\\Delta t = 0.05\\text{ s}$, ισχύει $s' \\approx s$· η
+- **10 ενημερώσεις ανά βήμα (`UTD 10`) → ** Διασχίζει το $-200$ σε **$2{,}400$ έως $4{,}000$ βήματα** σε 20
+- **2. Επαναχρησιμοποίηση παλαιών μεταβάσεων (§{sec_ppo}, §{sec_dqn}–§{num → sec_offline}):** Αντικαθιστά τα νέα
+- **2. Επανυπολογισμός στόχων σε κάθε πέρασμα → ** Η κλήση της `b.td_target` μέσα στον βρόχο 20 βημάτων διαδίδει
+- **2. Συντηρητική Q-learning (CQL· Kumar et al., 2020) → ** Προσθέτει τον όρο
+- **2. Τυποποίηση συντεταγμένων → ** Η τυποποίηση z-score κάθε διάστασης εισόδου και στόχου εμποδίζει την
+- **3. Ακατέργαστο $\\delta_t$ + άνω όριο κλίσης $0.5$ → ** Αποφεύγει την ενίσχυση του όψιμου θορύβου του κριτή
+- **3. Δεδομένα εκτός πολιτικής → ** Οι μεταβάσεις προέρχονται από buffer αναπαραγωγής ή σταθερή καταγραφή αντί
+- **3. Φράξιμο μετατοπίσεων πολιτικής (§{sec_ppo}–§{num → sec_regularized}, §{sec_rl_sequences}):** Συγκρατεί τα
+- **4. Σχεδιασμός σε μοντέλο κόσμου (§{sec_model_based}) → ** Υποκαθιστά τις πραγματικές δοκιμές με φανταστικές
 - A-conjugate → A-συζυγής — αμοιβαία $\mathbf{A}$-συζυγή βήματα
 - ablation / ablation study → απαλοιφή / μελέτη απαλοιφής — μελέτη απαλοιφής, πειράματα απαλοιφής
 - absolute convergence → απόλυτη σύγκλιση — η απόλυτη σύγκλιση ολοκληρώματος
 - absolute discounting → απόλυτη έκπτωση — η απόλυτη έκπτωση (παράμετρος έκπτωσης $D$ στην εξομάλυνση Kneser–Ney)
 - absolutely continuous → απολύτως συνεχής — απολύτως συνεχής ως προς το μήκος
 - absolutely integrable → απολύτως ολοκληρώσιμος — απολύτως ολοκληρώσιμη συνάρτηση
+- absorbing state → απορροφητική κατάσταση — η απορροφητική κατάσταση
 - abstention / abstain → αποχή / απέχω — η αποχή από πρόβλεψη (στη θεωρία αποφάσεων)
 - abstraction (software) → αφαίρεση — η αφαίρεση, οι αφαιρέσεις
 - accelerator (hardware) → επιταχυντής — ο επιταχυντής, οι επιταχυντές (GPU, TPU κ.λπ.)
@@ -64,6 +79,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - argmax → argmax — το argmax (ουδέτερο, αμετάβλητο· el/style.md §5.2)
 - arithmetic coder → αριθμητικός κωδικοποιητής — ο αριθμητικός κωδικοποιητής
 - arithmetic–geometric mean inequality → ανισότητα αριθμητικού–γεωμετρικού μέσου — η ανισότητα αριθμητικού–γεωμετρικού μέσου (με en dash χωρίς κενά)
+- arm (bandit) → βραχίονας — ο βραχίονας (του ληστή πολλών βραχιόνων· διακρίνεται από το σκέλος πειράματος = experiment arm)
 - arm (experiment) → σκέλος — το σκέλος πειράματος / ελέγχου (σε ελεγχόμενα πειράματα)
 - Armijo condition / Armijo backtracking → συνθήκη Armijo / οπισθοδρόμηση Armijo — η συνθήκη Armijo, ο κανόνας Armijo (el/style.md §8)
 - array → πίνακας — για πίνακες NumPy/τανυστών· γράφουμε «πίνακας τιμών» για table όταν συνυπάρχουν
@@ -103,6 +119,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - backbone (model) → κορμός — ο κορμός, οι κορμοί όρασης (vision backbones)
 - backend → backend — το backend, τα backends (el/style.md §5.2· όχι υπόβαθρο, που είναι το background)
 - backoff → υποχώρηση — η υποχώρηση σε μικρότερα συμφραζόμενα (ρήμα: υποχωρώ)
+- backup / backup diagram (RL) → οπισθοενημέρωση / διάγραμμα οπισθοενημέρωσης — η προεπισκόπηση ενός βήματος στις εξισώσεις Bellman
 - backward error → οπίσθιο σφάλμα — το οπίσθιο σφάλμα $\omega$ (παράλληλα προς εμπρόσθιο σφάλμα = forward error και οπίσθιο πέρασμα = backward pass)
 - backward stable / backward stability → οπισθόδρομα ευσταθής / οπισθόδρομη ευστάθεια — καθιερωμένος όρος αριθμητικής ανάλυσης
 - bag of patches → σάκος τεμαχίων — ο σάκος τεμαχίων (κατ' αναλογία προς σάκος λέξεων = bag of words)
@@ -130,7 +147,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - BatchNorm → BatchNorm — το BatchNorm (ουδέτερο, από το «επίπεδο», αμετάβλητο· el/style.md §5.2)
 - Bayes numerator → αριθμητής του Bayes — ο αριθμητής του Bayes $p(\mathbf x\mid y)\,p(y)$
 - BCE → BCE — η BCE (θηλυκό, από «δυαδική διασταυρούμενη εντροπία», ακρωνύμιο χωρίς -s· el/style.md §5.2)
+- belief / belief state → πεποίθηση / κατάσταση πεποίθησης — η πεποίθηση $\beta_t(s)$, η κατάσταση πεποίθησης
 - bell curve → καμπύλη καμπάνας — γκαουσιανή καμπύλη καμπάνας
+- Bellman expectation equation → εξίσωση αναμενόμενης τιμής Bellman — σε αντιστοιχία με την εξίσωση βελτιστότητας Bellman
 - benchmark → κριτήριο αναφοράς — το κριτήριο αναφοράς
 - Benchmark (d2l.Benchmark) → Benchmark — το d2l.Benchmark (ουδέτερο, παράλληλα προς το d2l.Module και το d2l.ProgressBoard)
 - benchmarking → μέτρηση επιδόσεων — η μέτρηση επιδόσεων (διακρίνεται από κριτήριο αναφοράς = benchmark)
@@ -168,7 +187,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - blur-pool / BlurPool → blur-pool / BlurPool — το blur-pool (ουδέτερο, αμετάβλητο όνομα μεθόδου σε λατινική γραφή· el/style.md §5.2)
 - body (residual block) → σώμα — το σώμα του υπολειμματικού μπλοκ (το τμήμα $f$ παράλληλα με τη σύνδεση παράκαμψης)
 - boilerplate → τυποποιημένος κώδικας — ο τυποποιημένος κώδικας (διαφορετικό από τυπικός = standard)
+- Boltzmann exploration → εξερεύνηση Boltzmann — η εξερεύνηση Boltzmann
 - Bonferroni correction → διόρθωση Bonferroni — η διόρθωση Bonferroni (el/style.md §5.3, §8)
+- bonus (exploration / UCB) → πριμ — το πριμ αβεβαιότητας / εξερεύνησης
 - boolean mask → λογική μάσκα — η λογική μάσκα, εφαρμογή λογικών μασκών (boolean masking), άλγεβρα λογικών μασκών (boolean mask algebra)· ενώ άλγεβρα Boole = boolean algebra
 - boost clock → συχνότητα boost — η συχνότητα boost (el/style.md §5.3)
 - bottleneck ratio → λόγος bottleneck — ο λόγος bottleneck $b_i$ (πλάτος bottleneck $c_i / b_i$)
@@ -212,6 +233,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - calculus → απειροστικός λογισμός — ο απειροστικός λογισμός
 - calibration / calibrated → βαθμονόμηση / βαθμονομημένος — η βαθμονόμηση πιθανοτήτων, βαθμονομημένη πιθανότητα
 - call site → σημείο κλήσης — το σημείο κλήσης (για κοινόχρηστους/δεμένους τανυστές)
+- calm ice / slippery ice → ήρεμος πάγος / ολισθηρός πάγος — στο κριτήριο αναφοράς FrozenLake
 - cancellation (numerical) → ακύρωση — η ακύρωση (σε συμφωνία με καταστροφική ακύρωση = catastrophic cancellation και αφαιρετική ακύρωση = subtractive cancellation)
 - candidate state → υποψήφια κατάσταση — η υποψήφια κατάσταση $\tilde{\mathbf{h}}_t$ στο GRU
 - canonical form → κανονική μορφή — η κανονική μορφή της εκθετικής οικογένειας
@@ -232,6 +254,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - central difference → κεντρική διαφορά — η κεντρική διαφορά
 - central path → κεντρική διαδρομή — η κεντρική διαδρομή (στις μεθόδους εσωτερικού σημείου)
 - centroid → κεντροειδές — το κεντροειδές, τα κεντροειδή (κεντροειδή κλάσεων)
+- certainty equivalence / certainty-equivalent planning → ισοδυναμία βεβαιότητας / σχεδιασμός ισοδυναμίας βεβαιότητας — επίλυση του εκτιμώμενου μοντέλου $(\hat{P}, \hat{r})$ ως ακριβούς
 - chaining (probability) → αλύσωση — η αλύσωση (chaining)
 - channel mixing → μείξη καναλιών — η μείξη καναλιών (σε συμφωνία με mixing matrix → πίνακας μείξης)
 - channel width → πλάτος καναλιών — το πλάτος καναλιών (διακρίνεται από το «πλήθος καναλιών» = channel count)
@@ -304,6 +327,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - component (of a vector) → συνιστώσα — η συνιστώσα, οι συνιστώσες
 - composability → συνθεσιμότητα — η συνθεσιμότητα
 - compound scaling → σύνθετη κλιμάκωση — η σύνθετη κλιμάκωση (EfficientNet)
+- compounding error → συσσωρευόμενο σφάλμα — το συσσωρευόμενο σφάλμα
 - computation graph → υπολογιστικός γράφος — ο υπολογιστικός γράφος
 - computational performance → υπολογιστικές επιδόσεις — οι υπολογιστικές επιδόσεις (τίτλος κεφαλαίου, σε συμφωνία με performance → οι επιδόσεις για κώδικα/υλικό στο el/style.md §10.1· «μοντέλο επιδόσεων» για performance model)
 - compute unit → μονάδα υπολογισμού — η μονάδα υπολογισμού, οι μονάδες υπολογισμού (Google Colab)
@@ -363,6 +387,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - cosine annealing → ανόπτηση συνημιτόνου — η ανόπτηση συνημιτόνου
 - cosine warmup schedule / cosine schedule → συνημιτονοειδές πρόγραμμα με προθέρμανση / συνημιτονοειδές πρόγραμμα — συνημιτονοειδές πρόγραμμα ρυθμού μάθησης με προθέρμανση (σε συμφωνία με συνημιτονοειδής μείωση = cosine decay)
 - cost-sensitive → ευαίσθητος στο κόστος — κατώφλια απόφασης ευαίσθητα στο κόστος, αξιολόγηση ευαίσθητη στο κόστος
+- cost-to-go → υπολειπόμενο κόστος — το υπολειπόμενο κόστος (παράλληλα προς υπολειπόμενη ανταμοιβή = reward-to-go)
+- count-based bonus → πριμ με βάση καταμετρήσεις — τα πριμ με βάση καταμετρήσεις
 - coupled weight decay → συζευγμένη εξασθένηση βαρών — η συζευγμένη εξασθένηση βαρών (σε αντιδιαστολή με αποσυζευγμένη εξασθένηση βαρών = decoupled weight decay)
 - coupling layer → επίπεδο σύζευξης — το επίπεδο σύζευξης (τριγωνική αφινική σύζευξη = triangular affine coupling)
 - Courant–Fischer theorem → θεώρημα των Courant–Fischer — το θεώρημα των Courant–Fischer (el/style.md §8)
@@ -396,10 +422,13 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - data leakage → διαρροή δεδομένων — η διαρροή δεδομένων
 - data point → σημείο δεδομένων — το σημείο δεδομένων
 - DataFrame → DataFrame — το DataFrame, τα DataFrames (el/style.md §5.2)
+- dataset aggregation (DAgger) → συγκέντρωση συνόλου δεδομένων (DAgger) — το DAgger (ουδέτερο)
 - DDP / FSDP / NCCL → DDP / FSDP / NCCL — το DDP, το FSDP, το NCCL (ουδέτερα, ως συστήματα/βιβλιοθήκες κατανεμημένης εκπαίδευσης, ακρωνύμια χωρίς -s· πλήρως κατακερματισμένος παραλληλισμός δεδομένων = FSDP· el/style.md §5.2)
+- **DDPG (2016) → ** Ντετερμινιστικός δράστης $\\mu_\\theta(s)$ + μονός κριτής $Q_{w^-}$· εύθραυστο επειδή ο
 - dead ReLU / dead ReLU unit → νεκρή ReLU / νεκρή μονάδα ReLU — η νεκρή ReLU, η νεκρή μονάδα ReLU
 - dead zone → νεκρή ζώνη — η νεκρή ζώνη $[-\lambda, \lambda]$ στη μαλακή κατωφλίωση
 - deadlock → αδιέξοδο — οδηγεί σε αδιέξοδο
+- deadly triad → θανάσιμη τριάδα — η θανάσιμη τριάδα (προσέγγιση συναρτήσεων, bootstrapping και δεδομένα εκτός πολιτικής)
 - debugging → αποσφαλμάτωση — η αποσφαλμάτωση
 - decay (state / memory / recurrence) → απόσβεση — η απόσβεση, ρυθμός απόσβεσης, διάνυσμα απόσβεσης (ρήμα: αποσβένω/φθίνω· διακρίνεται από weight decay = εξασθένηση βαρών και schedule decay = μείωση)
 - decay gate → πύλη απόσβεσης — η πύλη απόσβεσης $\gamma_t$
@@ -424,6 +453,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - delta method → μέθοδος δέλτα — η μέθοδος δέλτα (παράλληλα προς κανόνας δέλτα = delta rule)
 - delta rule → κανόνας δέλτα — ο κανόνας δέλτα (Widrow–Hoff)
 - delta update rule → κανόνας ενημέρωσης δέλτα — ο κανόνας ενημέρωσης δέλτα
+- demonstration (imitation learning) → επίδειξη — η επίδειξη, οι επιδείξεις
 - dense block → πυκνό μπλοκ — το πυκνό μπλοκ (DenseNet)
 - dense prediction → πυκνή πρόβλεψη — η πυκνή πρόβλεψη
 - dependency graph → γράφος εξαρτήσεων — ο γράφος εξαρτήσεων (και «DAG εξαρτήσεων» για dependency DAG)
@@ -458,6 +488,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - dimensionality → διαστατικότητα — η διαστατικότητα
 - Dirichlet distribution → κατανομή Dirichlet — η κατανομή Dirichlet (ελληνικό ουσιαστικό + λατινικό επώνυμο)
 - Dirichlet–Multinomial → Dirichlet–πολυωνυμική — συζυγές ζεύγος Dirichlet–πολυωνυμική
+- discounted state-occupancy distribution → προεξοφλημένη κατανομή κατάληψης καταστάσεων — η προεξοφλημένη κατανομή κατάληψης καταστάσεων $d_\gamma^\pi$
 - discrete GPU → διακριτή GPU — η διακριτή GPU, οι διακριτές GPU
 - discrete uniform distribution → διακριτή ομοιόμορφη κατανομή — η διακριτή ομοιόμορφη κατανομή
 - discretization error → σφάλμα διακριτοποίησης — το σφάλμα διακριτοποίησης
@@ -475,8 +506,10 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - dome (curve shape) → θόλος — ο θόλος (αντιπαραβάλλεται με bowl → κοίλωμα)
 - dominated convergence theorem → θεώρημα κυριαρχούμενης σύγκλισης — το θεώρημα κυριαρχούμενης σύγκλισης (και κυρίαρχο φράγμα = dominating bound)
 - double integral / multiple integral → διπλό ολοκλήρωμα / πολλαπλό ολοκλήρωμα — το διπλό ολοκλήρωμα, τα πολλαπλά ολοκληρώματα
+- Double Q-learning → διπλή Q-learning — με επεξήγηση (Double Q-learning) στην πρώτη εμφάνιση
 - double well → συνάρτηση διπλού πηγαδιού — ή «διπλό πηγάδι»
 - double where → διπλό where — το διπλό where (με επεξήγηση double where στην πρώτη εμφάνιση)
+- double-sampling problem → πρόβλημα διπλής δειγματοληψίας — το πρόβλημα διπλής δειγματοληψίας στις μεθόδους κλίσης υπολοίπου
 - doubling round → γύρος διπλασιασμού — ο γύρος διπλασιασμού (στην παράλληλη σάρωση)
 - down-projection (LoRA) → προβολή μείωσης διάστασης — η προβολή μείωσης διάστασης $k \times n$ στην LoRA
 - downcast / downcasting → υποβιβασμός τύπου — υποβιβασμός τύπου δεδομένων (π.χ. float64 σε float32)
@@ -531,6 +564,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - empirical error → εμπειρικό σφάλμα — το εμπειρικό σφάλμα
 - empirical Fisher → εμπειρικός πίνακας Fisher — ο εμπειρικός πίνακας Fisher (σε αντιδιαστολή με τον πίνακα πληροφορίας Fisher)
 - encoder-only → μόνο με κωδικοποιητή — αρχιτεκτονική μόνο με κωδικοποιητή (παράλληλα προς decoder-only → μόνο με αποκωδικοποιητή)
+- energy pumping → άντληση ενέργειας — η άντληση ενέργειας
 - energy ratio → λόγος ενέργειας — ο λόγος ενέργειας (στην αποκομμένη SVD)
 - ensemble (ML) → σύνολο μοντέλων — το σύνολο μοντέλων, τα σύνολα μοντέλων
 - ensemble (random matrix theory) → σύνολο — το σύνολο Ginibre (διακρίνεται από το σύνολο μοντέλων = ML ensemble)
@@ -670,6 +704,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Gelfand's formula → τύπος του Gelfand — ο τύπος του Gelfand
 - GEMM → GEMM — ο GEMM (αρσενικό, από «πολλαπλασιασμός γενικών πινάκων», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - generalized inverse → γενικευμένη αντίστροφη — η γενικευμένη αντίστροφη $F^-$
+- generalized policy iteration (GPI) → γενικευμένη επανάληψη πολιτικής — το πλαίσιο παρεμβολής αξιολόγησης και βελτίωσης πολιτικής
 - generative adversarial network / GAN → παραγωγικό ανταγωνιστικό δίκτυο — πληθ. παραγωγικά ανταγωνιστικά δίκτυα (GAN)
 - generative classifier → παραγωγικός ταξινομητής — ο παραγωγικός ταξινομητής (σε συμφωνία με παραγωγικό μοντέλο = generative model· αποφεύγεται το «γενετικός»)
 - generator / data generator (Python / data) → γεννήτρια / γεννήτρια δεδομένων — η γεννήτρια (σε αντιδιαστολή με τον γεννήτορα GAN· el/style.md §10.1)
@@ -718,6 +753,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - GroupNorm → GroupNorm — το GroupNorm, το GN (ουδέτερο, από το «επίπεδο», όπως το BatchNorm και το LayerNorm· el/style.md §5.2)
 - growth factor (LU elimination) → παράγοντας αύξησης — ο παράγοντας αύξησης $\rho_n$ (παράλληλα προς παράγοντας συστολής = contraction factor)
 - growth rate (DenseNet) → ρυθμός αύξησης — ο ρυθμός αύξησης $r$ (πλήθος νέων καναλιών ανά επίπεδο στο DenseNet)
+- GRPO (Group Relative Policy Optimization) → GRPO — το GRPO (ουδέτερο· Group Relative Policy Optimization)
 - GRU / minGRU → GRU / minGRU — το GRU, τα GRU, το minGRU (ουδέτερο, όπως το RNN και το LSTM· ολογράφως: η αναδρομική μονάδα με πύλες)
 - guard (compiler) → φύλακας — ο φύλακας, οι φύλακες (έλεγχοι σχήματος/dtype στο TorchDynamo· διακρίνεται από τη δικλίδα ασφαλείας στο gradient clipping)
 - guard / brake (gradient clipping) → δικλίδα ασφαλείας / φρένο — η δικλίδα ασφαλείας έναντι μόνιμου φρένου
@@ -749,6 +785,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - heavy-ball method / heavy ball → μέθοδος βαριάς σφαίρας — η μέθοδος βαριάς σφαίρας (χωρίς «της»· συνεπές με ορμή βαριάς σφαίρας = heavy-ball momentum)
 - heavy-ball momentum → ορμή βαριάς σφαίρας — η ορμή βαριάς σφαίρας (αντιστοιχεί στην εικόνα της βαριάς σφαίρας που κυλά σε κοίλωμα)
 - heavy-tailed → βαριάς ουράς — κατανομές βαριάς ουράς, βαριές ουρές
+- hedge (candidate response) → απάντηση κάλυψης / κάλυψη — η υποψήφια απόκριση «one of 4, 12, 64 or 81» στο VerifierTask
 - held-out (fold / set / example) → παρακρατημένος — παρακρατημένη πτυχή, παρακρατημένο σύνολο ελέγχου (για held-out data το γλωσσάριο προτιμά «δεδομένα εκτός εκπαίδευσης»)
 - Hellmann–Feynman theorem → θεώρημα των Hellmann–Feynman — το θεώρημα των Hellmann–Feynman (με άρθρο μαζί με το «θεώρημα»· el/style.md §8)
 - hereditary property (quasi-Newton / BFGS) → κληρονομική ιδιότητα — η κληρονομική ιδιότητα $\mathbf{M}_{k+1}\mathbf{y}_j = \mathbf{s}_j$ στον BFGS
@@ -849,6 +886,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - iterate (optimization) → επαναληπτικό σημείο — το επαναληπτικό σημείο, τα επαναληπτικά σημεία (διακρίνεται από την επανάληψη = iteration)
 - iterate averaging → λήψη μέσου όρου των επαναληπτικών σημείων — ή μέσος όρος επαναληπτικών σημείων
 - iterated integration / iterated integral → επαναληπτική ολοκλήρωση / επαναληπτικό ολοκλήρωμα — η επαναληπτική ολοκλήρωση, το επαναληπτικό ολοκλήρωμα
+- iterative LQR (iLQR) → επαναληπτικός LQR (iLQR) — ο iLQR (αρσενικό)
 - iterative refinement → επαναληπτική βελτίωση — η επαναληπτική βελτίωση (επαναληπτική βελτίωση μικτής ακρίβειας = mixed-precision iterative refinement)
 - iterator → επαναλήπτης — ο επαναλήπτης
 - ITL (inter-token latency) → ITL — η ITL (θηλυκό, από «καθυστέρηση», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
@@ -927,6 +965,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - linear program → γραμμικό πρόγραμμα — το γραμμικό πρόγραμμα
 - linear scaling rule → κανόνας γραμμικής κλιμάκωσης — ο κανόνας γραμμικής κλιμάκωσης (για ρυθμό μάθησης και μέγεθος παρτίδας)
 - linear time-invariant / time-invariant → γραμμικός χρονικά αναλλοίωτος / χρονικά αναλλοίωτος — χρονικά αναλλοίωτη δυναμική, χρονικά αναλλοίωτο SSM (ακρωνύμιο LTI· όχι «χρονικά αμετάβλητος»)
+- linear-quadratic regulator (LQR) → γραμμικός-τετραγωνικός ρυθμιστής (LQR) — ο LQR (αρσενικό, από «ρυθμιστής»)
 - linearization → γραμμικοποίηση — η γραμμικοποίηση
 - linearly separable → γραμμικά διαχωρίσιμος — γραμμικά διαχωρίσιμο σύνολο δεδομένων
 - linter / linting → έλεγχος σύνταξης — ο έλεγχος σύνταξης (πηγαίου αρχείου)
@@ -938,6 +977,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - location family → οικογένεια θέσης — η οικογένεια θέσης (κανονική οικογένεια θέσης)
 - lock file → αρχείο κλειδώματος — το αρχείο κλειδώματος (el/strings.yml)
 - log-derivative identity → ταυτότητα λογαριθμικής παραγώγου — η ταυτότητα λογαριθμικής παραγώγου (με επεξήγηση log-derivative identity στην πρώτη εμφάνιση)
+- log-derivative trick → τέχνασμα λογαριθμικής παραγώγου — το τέχνασμα λογαριθμικής παραγώγου
 - log-integral-exp → log-integral-exp — η (συνάρτηση) log-integral-exp (θηλυκό, κατ' αναλογία με τη συνάρτηση log-sum-exp· el/style.md §5.2)
 - log-linear attention → λογαριθμικά γραμμική προσοχή — η λογαριθμικά γραμμική προσοχή
 - log-normal → λογαριθμοκανονικός — λογαριθμοκανονική πυκνότητα / κατανομή
@@ -994,6 +1034,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - marked symbol → επισημασμένο σύμβολο — το επισημασμένο σύμβολο (στο κριτήριο αναφοράς επιλεκτικής αντιγραφής)
 - marketplace (cloud GPU) → marketplace — το marketplace, τα marketplaces (ουδέτερο, με αγγλικό πληθυντικό -s· διακρίνεται από rental market = αγορά ενοικίασης· el/style.md §5.2)
 - Markov condition → συνθήκη Markov — η συνθήκη Markov (μοντέλο Markov, μαρκοβιανός)
+- Markov decision process (MDP) → μαρκοβιανή διαδικασία αποφάσεων — η MDP, οι MDP (θηλυκό ακρωνύμιο από «διαδικασία»· el/style.md §5.2)
 - Markov's inequality → ανισότητα Markov — η ανισότητα Markov (παράλληλα προς ανισότητα Chebyshev· el/style.md §5.3, §8)
 - martingale / supermartingale → martingale / supermartingale — το martingale, τα martingales, το supermartingale, τα supermartingales (ουδέτερα, αμετάβλητα με αγγλικό πληθυντικό -s· el/style.md §5.2)
 - masked autoencoder → αυτοκωδικοποιητής με μάσκα — οι αυτοκωδικοποιητές με μάσκα
@@ -1008,6 +1049,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - matrix calculus → απειροστικός λογισμός πινάκων — ο απειροστικός λογισμός πινάκων (σύμφωνο με calculus → απειροστικός λογισμός)
 - matrix-state recurrence → αναδρομή με κατάσταση πίνακα — η αναδρομή με κατάσταση πίνακα (matrix memory → μνήμη πίνακα)
 - Maximal Update Parametrization / μP → παραμετροποίηση μέγιστης ενημέρωσης / μP — η παραμετροποίηση μέγιστης ενημέρωσης, η $\mu\text{P}$ (θηλυκό, από το «παραμετροποίηση»)
+- maximization bias → μεροληψία μεγιστοποίησης — η ανοδική μεροληψία μεγιστοποίησης στην Q-learning
 - maximum likelihood estimate / MLE → εκτίμηση μέγιστης πιθανοφάνειας / MLE — η εκτίμηση μέγιστης πιθανοφάνειας, η MLE (θηλυκό· διακρίνεται από τον εκτιμητή μέγιστης πιθανοφάνειας = maximum likelihood estimator, σε συμφωνία με estimator → εκτιμητής)
 - McDiarmid's inequality → ανισότητα McDiarmid — η ανισότητα McDiarmid (παράλληλα προς ανισότητα Markov· el/style.md §8)
 - MCMC → MCMC — η MCMC (θηλυκό, από «μέθοδος», ακρωνύμιο χωρίς -s· el/style.md §5.2)
@@ -1068,7 +1110,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - model class → κλάση μοντέλων — η κλάση μοντέλων (διακρίνεται από την «οικογένεια μοντέλων» για model family)
 - model family → οικογένεια μοντέλων — η οικογένεια μοντέλων
 - model FLOPs utilization / MFU / HFU → αξιοποίηση FLOP μοντέλου / MFU / HFU — η MFU, η HFU (θηλυκό, από «αξιοποίηση», ακρωνύμια χωρίς -s· el/style.md §5.2)
+- model predictive control (MPC) → προβλεπτικός έλεγχος μοντέλου (MPC) — ο MPC (αρσενικό, από «έλεγχος»), κυλιόμενου ορίζοντα (receding-horizon)
 - model soup → σούπα μοντέλων — οι σούπες μοντέλων
+- model-free → χωρίς μοντέλο — μέθοδος χωρίς μοντέλο (σε αντιδιαστολή με με βάση μοντέλο = model-based)
 - moderate / moderation (predictions) → μετριάζω / μετριασμός — μετριασμός προβλέψεων, μετριασμένες προβλέψεις
 - modular arithmetic / modular addition → αριθμητική modulo / πρόσθεση modulo — αριθμητική modulo, πρόσθεση modulo
 - module (nn.Module) → module — το module, τα modules (όχι μονάδα, που είναι το unit· el/style.md §10.1, §14)
@@ -1155,6 +1199,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - obtuse-angle inequality → ανισότητα αμβλείας γωνίας — η ανισότητα αμβλείας γωνίας (ευκλείδειες προβολές σε κυρτά σύνολα)
 - octave (floating point) → οκτάβα — η οκτάβα, διάστημα $[2^e, 2^{e+1})$ μεταξύ διαδοχικών δυνάμεων του δύο
 - odds → odds — τα odds, των odds (ουδέτερο πληθυντικός, αμετάβλητο σε λατινική γραφή, σε συμφωνία με λογάριθμος των odds = log odds)
+- **Odds αναφοράς → ** Υπό την $\\pi_{\\textrm{ref}}$, η απάντηση κάλυψης έχει logit $-4$ έναντι $0$ των
 - ODE → ODE — η ODE, οι ODE (θηλυκό, από «συνήθης διαφορική εξίσωση», ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - off-diagonal → εκτός διαγωνίου — μπλοκ εκτός διαγωνίου
 - off-distribution → εκτός κατανομής — μετατόπιση εκτός κατανομής εκπαίδευσης
@@ -1162,10 +1207,12 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - offset / shift → μετατόπιση — η μετατόπιση
 - on-chip / off-chip → εντός chip / εκτός chip — SRAM εντός chip, μνήμη συσκευής εκτός chip
 - on-demand → κατά απαίτηση — τιμές GPU κατά απαίτηση (με επεξήγηση on-demand στην πρώτη εμφάνιση)
+- on-policy distillation → απόσταξη εντός πολιτικής — η απόσταξη εντός πολιτικής
 - one-hot vector / one-hot label → διάνυσμα one-hot / ετικέτα one-hot — el/style.md §5.3
 - one-pass / two-pass → ενός περάσματος / δύο περασμάτων — διακύμανση ενός περάσματος, αναφορά δύο περασμάτων
 - one-sided / two-sided (test / p-value) → μονόπλευρος / αμφίπλευρος — μονόπλευρη / αμφίπλευρη τιμή $p$, αμφίπλευρος έλεγχος $z$
 - one-sided derivative / one-sided limit → πλευρική παράγωγος / πλευρικό όριο — αντίστοιχα «πλευρική κλίση» (one-sided slope)
+- one-step look-ahead / lookahead (RL) → προεπισκόπηση ενός βήματος — η προεπισκόπηση ενός βήματος (διακρίνεται από το σημείο προπορείας στη δυναμική Nesterov)
 - one-vs-rest → ένα προς όλους — ημιχώρος / ταξινομητής ένα προς όλους (με επεξήγηση one-vs-rest στην πρώτη εμφάνιση)
 - online (algorithm / learning) → επιγραμμικός — επιγραμμικό βήμα, επιγραμμική παλινδρόμηση, επιγραμμική σταθεροποίηση (αντίθετο: εκτός σύνδεσης = offline)
 - online convex optimization → επιγραμμική κυρτή βελτιστοποίηση — η επιγραμμική κυρτή βελτιστοποίηση (και «επιγραμμική κατάβαση κλίσης» για online gradient descent)
@@ -1177,6 +1224,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - operator overloading → υπερφόρτωση τελεστών — η υπερφόρτωση τελεστών
 - operator-splitting method → μέθοδος διάσπασης τελεστών — οι μέθοδοι διάσπασης τελεστών
 - optimality certificate → πιστοποιητικό βελτιστότητας — το πιστοποιητικό βελτιστότητας (και πιστοποιητικό κορυφών = vertex certificate)
+- optimistic initialization → αισιόδοξη αρχικοποίηση — η αισιόδοξη αρχικοποίηση
 - optimistic method → αισιόδοξη μέθοδος — οι αισιόδοξες μέθοδοι (στη βελτιστοποίηση σαγματικών σημείων)
 - optimizer → βελτιστοποιητής — ο βελτιστοποιητής (el/style.md §5.3)
 - oracle (parameters / benchmark) → oracle — οι παράμετροι oracle, το κατώφλι oracle (el/style.md §5.2)
@@ -1307,6 +1355,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - post-norm → post-norm — το post-norm, μπλοκ post-norm (διατηρείται σε λατινική γραφή παράλληλα προς το pre-norm)
 - post-training → μετα-εκπαίδευση — η μετα-εκπαίδευση
 - posterior contraction → συστολή της εκ των υστέρων κατανομής — η συστολή της εκ των υστέρων κατανομής (στένεμα με ρυθμό $1/\sqrt{n}$)
+- potential / potential-based shaping → δυναμικό / διαμόρφωση με βάση δυναμικό — το δυναμικό $\Phi(s)$ στη διαμόρφωση ανταμοιβής
 - power law → νόμος δύναμης — ο νόμος δύναμης $x^{-s}$
 - power rule → κανόνας της δύναμης — ο κανόνας της δύναμης
 - PPL → PPL — η PPL (θηλυκό, όπως η perplexity, ακρωνύμιο χωρίς -s στον πληθυντικό· el/style.md §5.2)
@@ -1325,6 +1374,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - predictor → προβλεπτής — ο προβλεπτής (βέλτιστος προβλεπτής τετραγωνικού σφάλματος = best squared-error predictor)
 - predictor class → κλάση προβλεπτών — η κλάση προβλεπτών $\mathcal{F}$ (σε συμφωνία με predictor → προβλεπτής)
 - preemption → προεκτόπιση — η προεκτόπιση (ανάκληση εικονικής μηχανής ή ακολουθίας· ρήμα: προεκτοπίζω)
+- preference (policy parameter) → προτίμηση — η προτίμηση $\theta_{s,a}$
 - prefetch / prefetching → προφορτώνω / προφόρτωση — η προφόρτωση παρτίδων στο υπόβαθρο
 - prefill → prefill — το prefill (ουδέτερο, αμετάβλητο σε λατινική γραφή· el/style.md §5.2)
 - prefix (sequence) → πρόθεμα — το πρόθεμα, τα προθέματα (αρχικό τμήμα ακολουθίας $x_{<t}$)
@@ -1455,6 +1505,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - reverse KL divergence → αντίστροφη απόκλιση KL — παράλληλα προς εμπρόσθια απόκλιση KL (forward KL divergence)
 - reverse-over-reverse → ανάστροφη επί ανάστροφης — παράλληλα προς εμπρόσθια επί ανάστροφης (forward-over-reverse)
 - revision (version control) → αναθεώρηση — η αναθεώρηση, αμετάβλητη αναθεώρηση
+- Riccati recursion → αναδρομή Riccati — η αναδρομή Riccati
 - ridge (optimization landscape) → κορυφογραμμή — η κορυφογραμμή (γεωμετρική έννοια σε σαγματική επιφάνεια, διαφορετική από παλινδρόμηση ridge)
 - ridge (regression / shrinkage) → ridge — παλινδρόμηση ridge, συρρίκνωση ridge, εκτιμητής ridge (el/style.md §5.3)
 - ridge function → συνάρτηση κορυφογραμμής — η συνάρτηση κορυφογραμμής $\psi(\mathbf{w}^\top \mathbf{x})$ (διακρίνεται από την παλινδρόμηση ridge = ridge regression)
@@ -1494,6 +1545,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - runtime (execution time) → χρόνος εκτέλεσης — ο χρόνος εκτέλεσης (διακρίνεται από το περιβάλλον εκτέλεσης = software runtime)
 - runtime error → σφάλμα χρόνου εκτέλεσης — το σφάλμα χρόνου εκτέλεσης (διακρίνεται από το περιβάλλον εκτέλεσης για το runtime)
 - S4 / S4D → S4 / S4D — το S4, το S4D (ουδέτερο, όνομα μοντέλου/επιπέδου· el/style.md §5.2)
+- **SAC (2018) → ** Συνδυάζει δίδυμους κριτές με **στοχαστικό συμπιεσμένο γκαουσιανό δράστη** και ανταμοιβή
+- **SAC χωρίς μοντέλο (`UTD = 1` έως `10`) → ** Χρειάζεται **$1{,}600$–$7{,}500$ πραγματικά βήματα**, αλλά
 - saddle point → σαγματικό σημείο — το σαγματικό σημείο
 - safetensors → safetensors — το safetensors (ουδέτερο) ή «η μορφή safetensors» (el/style.md §5.2)
 - SAGA → SAGA — ο SAGA (αρσενικό, ως αλγόριθμος/εκτιμητής βελτιστοποίησης, παράλληλα προς ο SVRG· el/style.md §5.2)
@@ -1543,6 +1596,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - self-loop (Markov chain) → αυτοβρόχος — ο αυτοβρόχος σε αλυσίδα Markov
 - self-normalized importance sampling → αυτοκανονικοποιημένη δειγματοληψία σπουδαιότητας — η αυτοκανονικοποιημένη δειγματοληψία σπουδαιότητας (με επεξήγηση self-normalized importance sampling στην πρώτη εμφάνιση)
 - self-stabilization → αυτοσταθεροποίηση — η αυτοσταθεροποίηση
+- semi-gradient → ημικλίση — βήμα ημικλίσης (semi-gradient step), μέθοδος ημικλίσης
 - semi-supervised learning → ημιεπιβλεπόμενη μάθηση — η ημιεπιβλεπόμενη μάθηση (χωρίς ενωτικό)
 - semidefinite program → ημιορισμένο πρόγραμμα — το ημιορισμένο πρόγραμμα (ημιορισμένος προγραμματισμός = semidefinite programming)
 - sensitivity (diagnostic) → ευαισθησία — η ευαισθησία
@@ -1668,6 +1722,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - standard parametrization / SP → τυπική παραμετροποίηση / SP — η τυπική παραμετροποίηση, η SP (θηλυκό, από το «παραμετροποίηση»)
 - standardization → τυποποίηση — η τυποποίηση, ρήμα: τυποποιώ (μετασχηματισμός σε μηδενική μέση τιμή και μοναδιαία διακύμανση· διαφορετικό από την κανονικοποίηση = normalization)
 - standardized effect → τυποποιημένη επίδραση — η τυποποιημένη επίδραση $\delta = |\mu|/\sigma$ (διακρίνεται από μέγεθος επίδρασης = effect size)
+- state augmentation → επαύξηση κατάστασης — η επαύξηση κατάστασης
 - state dictionary → λεξικό κατάστασης — το λεξικό κατάστασης
 - state space duality → δυϊκότητα χώρου καταστάσεων — η δυϊκότητα χώρου καταστάσεων (ακρωνύμιο SSD)
 - state space model → μοντέλο χώρου καταστάσεων — το μοντέλο χώρου καταστάσεων
@@ -1770,6 +1825,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Talagrand's contraction lemma → λήμμα συστολής Talagrand — το λήμμα συστολής Talagrand (και συστολή Talagrand = Talagrand contraction)
 - tangency (of level sets) → εφαπτομενική επαφή — η εφαπτομενική επαφή, συνθήκη εφαπτομενικής επαφής
 - tangent (forward-mode AD) → εφαπτομενική παράγωγος / εφαπτομενικό διάνυσμα — η εφαπτομενική παράγωγος $\dot v$ (βαθμωτή), το εφαπτομενικό διάνυσμα εισόδου
+- tangent kernel → εφαπτομενικός πυρήνας — ο εφαπτομενικός πυρήνας $k(s, s')$
 - tangent line → εφαπτόμενη ευθεία — η εφαπτόμενη ευθεία (εφαπτόμενη)
 - tangent plane → εφαπτομενικό επίπεδο — το εφαπτομενικό επίπεδο
 - tangent space → εφαπτόμενος χώρος — ο εφαπτόμενος χώρος (και εφαπτομενική κατεύθυνση = tangent direction)
@@ -1780,15 +1836,19 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - target leakage → διαρροή στόχου — η διαρροή στόχου (παράλληλα προς διαρροή δεδομένων = data leakage)
 - Taylor mode → λειτουργία Taylor — η λειτουργία Taylor (παράλληλα προς εμπρόσθια/ανάστροφη λειτουργία)
 - Taylor polynomial → πολυώνυμο Taylor — το πολυώνυμο Taylor (el/style.md §8)
+- **TD εντός πολιτικής ($\\delta_{\\textrm{SARSA}} = r + \\gamma Q(s', a') - Q(s, a)$) → ** Επειδή
+- **TD3 (2018) → ** Προσθέτει **δίδυμους κριτές** $\\min_{j=1,2} Q_{w_j^-}(s', \\tilde{a}')$ για την εξάλειψη
 - teacher model → μοντέλο-δάσκαλος — το μοντέλο-δάσκαλος
 - temperature scaling → κλιμάκωση θερμοκρασίας — η κλιμάκωση θερμοκρασίας
 - template (visual / weight template) → πρότυπο — το πρότυπο, τα πρότυπα (πρότυπα βαρών $28 \times 28$)
+- temporal-difference learning → μάθηση χρονικών διαφορών — σε συμφωνία με σφάλμα χρονικής διαφοράς
 - tensor core → tensor core — το tensor core, τα tensor cores (el/style.md §5.2)
 - tensor train → αλυσίδα τανυστών — η αλυσίδα τανυστών (με επεξήγηση tensor train στην πρώτη εμφάνιση)
 - tent function / tent map → συνάρτηση σκηνής / απεικόνιση σκηνής — η συνάρτηση σκηνής, η απεικόνιση σκηνής
 - thin SVD → λεπτή SVD — η λεπτή SVD
 - thinned (subnetwork / network) → αραιωμένος — αραιωμένο υποδίκτυο, αραιωμένες ReLU
 - thinning (Poisson process) → λέπτυνση — η λέπτυνση διαδικασίας Poisson (ρήμα: λεπτύνω)
+- Thompson sampling → δειγματοληψία Thompson — η δειγματοληψία Thompson
 - three-atom example → παράδειγμα των τριών ατόμων — το παράδειγμα των τριών ατόμων
 - threshold → κατώφλι — το κατώφλι
 - throughput → ρυθμαπόδοση — η ρυθμαπόδοση (υλικού/εκπαίδευσης)
@@ -1835,6 +1895,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - transition rule → κανόνας μετάβασης — ο κανόνας μετάβασης $T(\boldsymbol\theta'\mid\boldsymbol\theta)$ (με επεξήγηση transition rule στην πρώτη εμφάνιση)
 - translation invariance → αναλλοίωτο ως προς τη μετατόπιση — το αναλλοίωτο ως προς τη μετατόπιση (συνεπές με invariance → αναλλοίωτο και shift invariance → αναλλοίωτο στη μετατόπιση)
 - trough (quadratic surface) → αύλακα — η αύλακα (παράλληλα προς κοιλότητα = bowl και σάγμα = saddle)
+- **TRPO (Schulman et al., 2015) → ** Επειδή ο συντελεστής $4\\gamma/(1-\\gamma)^2 \\approx 40{,}000$ για
 - true-positive rate / TPR → ποσοστό αληθώς θετικών — το ποσοστό αληθώς θετικών
 - truncated BPTT → περικομμένη BPTT — η περικομμένη BPTT / περικομμένη οπισθοδιάδοση μέσω του χρόνου (σε συμφωνία με το γλωσσάριο)
 - truncated normal → αποκομμένη κανονική (κατανομή) — η αποκομμένη κανονική κατανομή (όχι «περικομμένη», επειδή η περικοπή αντιστοιχεί στο crop· el/style.md §10.1)
@@ -1842,6 +1903,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - truncated sampling / truncated sampler → δειγματοληψία με αποκοπή / δειγματολήπτης με αποκοπή — αποκοπή ουράς (tail truncation)
 - truncated SVD → αποκομμένη SVD — η αποκομμένη SVD (διακρίνεται από περικοπή = crop)
 - truncation (sampling) → αποκοπή — η αποκοπή (π.χ. αποκοπή ουράς, δειγματοληψία με αποκοπή· διακρίνεται από το κλάδεμα = pruning και την περικοπή = crop)
+- truncation bootstrap → bootstrapping αποκοπής — το bootstrapping αποκοπής (διόρθωση χρονικού ορίου)
 - trunk (CNN) → κορμός — ο συνελικτικός κορμός (παράλληλα προς backbone → κορμός, στέλεχος = stem, κεφαλή = head)
 - trust boundary → όριο εμπιστοσύνης — το όριο εμπιστοσύνης, τα όρια εμπιστοσύνης
 - tuple → πλειάδα — η πλειάδα συντεταγμένων
@@ -1853,6 +1915,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - ulp / ulps → ulp / ulps — το ulp, τα ulps (μονάδα στην τελευταία θέση· ουδέτερο με αγγλικό πληθυντικό -s· el/style.md §5.2)
 - unbiasedness → αμεροληψία — η αμεροληψία (σε συμφωνία με αμερόληπτος = unbiased)
 - uncorrelated → ασυσχέτιστος — ασυσχέτιστες συντεταγμένες
+- underactuated → υποενεργοποιημένος — υποενεργοποιημένος κινητήρας / σύστημα
 - undercoverage / undercover (confidence interval) → υποκάλυψη — παρουσιάζει υποκάλυψη, ρίχνει την κάλυψη
 - underdetermined → υποκαθορισμένος — υποκαθορισμένο γραμμικό σύστημα / υποκαθορισμένη εξίσωση
 - unembedding → αποενσωμάτωση — η αποενσωμάτωση, προβολή αποενσωμάτωσης (παράλληλα προς ενσωμάτωση = embedding)
@@ -1898,6 +1961,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - vector–Jacobian product / VJP → γινόμενο διανύσματος–ιακωβιανού — το γινόμενο διανύσματος–ιακωβιανού (ακρωνύμιο VJP, χωρίς -s στον πληθυντικό)
 - velocity (momentum optimization) → ταχύτητα — η ταχύτητα $\mathbf{v}_t$
 - velocity field → πεδίο ταχύτητας — το πεδίο ταχύτητας (σε μοντέλα διάχυσης και ταιριάσματος ροής)
+- verifier / verifier task → επαληθευτής / έργο επαληθευτή — ο επαληθευτής (διακρίνεται από τον γενικό ελεγκτή = checker)
 - version control → έλεγχος εκδόσεων — ο έλεγχος εκδόσεων
 - versioning → εκδοσιοποίηση — η εκδοσιοποίηση (versioned → με εκδόσεις)
 - VI (variational inference) → VI — η VI (θηλυκό, από «μεταβολική συμπερασματολογία», ακρωνύμιο χωρίς -s· el/style.md §5.2)
@@ -1960,4 +2024,145 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - zero-one error → σφάλμα μηδέν–ένα — το σφάλμα μηδέν–ένα
 - zero-order hold / ZOH → συγκράτηση μηδενικής τάξης / ZOH — η συγκράτηση μηδενικής τάξης, η ZOH (θηλυκό· απόσβεση ZOH, ενημέρωση ZOH)
 - zero-shot → zero-shot — μεταφορά zero-shot (λατινικός προσδιοριστικός όρος μετά το ουσιαστικό· el/style.md §5.3)
+- **Άκρο $\\lambda \\to 1$ → ** Τοποθετεί όλο το βάρος στην πλήρη απόδοση επεισοδίου, ανακτώντας το
+- **Άμεση απώλεια έναντι ποινής ανταμοιβής (Tang & Munos, 2025) → ** Με
+- Ένας στόχος $n$ βημάτων δειγματοληπτεί $n$ ανταμοιβές και κάνει bootstrapping στην κατάσταση $n$ → \n
+- **Ακριβής βέλτιστη τιμή → ** Από την ανισότητα Gibbs, κάθε πολιτική $\\pi$ επιτυγχάνει τιμή της αντικειμενικής
+- **Ακριβείς πινακοποιημένοι έλεγχοι & επαληθευτής → ** Διαγιγνώσκουν την εκμετάλλευση της ανταμοιβής
+- **Ακύρωση της συνάρτησης επιμερισμού (Rafailov et al., 2023) → ** Η αντικατάσταση του $r(x, y)$ στη διαφορά
+- **Ακύρωση της φυσικής του περιβάλλοντος → ** Η αρχική κατανομή $\\mu_0(s_0)$ και η δυναμική μετάβασης
+- **Αμερόληπτη κλίση αντίστροφης KL → ** Από την ταυτότητα μηδενικής μέσης τιμής του score
+- **Αναζήτηση με θερμή εκκίνηση → ** Αντί για άντληση 500 νέων τυχαίων ακολουθιών στο βήμα $t+1$, το
+- **Αναλλοίωτο διαμόρφωσης δυναμικού → ** Η προσθήκη του $\\gamma \\Phi(s') - \\Phi(s)$ (με
+- **Αναμονή πλήρους επεισοδίου → ** Οι αποδόσεις Monte Carlo $\\hat{G}_t$ καθυστερούν τη μάθηση ώσπου να
+- **Αναντιστοιχία νορμών → ** Η οπισθοενημέρωση Bellman είναι συστολή στη νόρμα άνω πέρατος
+- **Ανεξέλεγκτη μεροληψία μεγιστοποίησης → ** Σε 100 στενά επεισόδια FrozenLake ($V^*(s_0) = 0.180$), η αφελής
+- **Ανεξέλεγκτος βρόχος ανατροφοδότησης → ** Στο CartPole ($V^\\infty = 100$ για $\\gamma = 0.99$), η
+- **Ανεπαρκής εξαγωγή πληροφορίας → ** Χιλιάδες μεταβάσεις περιέχουν πολύ περισσότερο σήμα από όσο μπορεί να
+- **Αντίστροφη έναντι εμπρόσθιας KL → ** Η αντίστροφη KL $D_{\\textrm{KL}}(\\pi \\Vert \\pi_{\\textrm{ref}})$
+- **Αντιστάθμιση κάλυψης έναντι ικανότητας → **\n
+- **Απαίτηση δύο χρονικών κλιμάκων (Konda & Tsitsiklis, 2000) → ** Αν ο δράστης κινείται ταχύτερα από τον κριτή,
+- **Απαισιόδοξο κάτω φράγμα → ** Όταν $\\hat{A}_t > 0$, η αντικειμενική συνάρτηση επιπεδώνεται πάνω από το
+- **Απαλοιφή εξισωμένου UTD (στις εκτελέσεις της ενότητας) → ** Σε εξισωμένο `UTD = 10`, οι παρτίδες με $95\\%$
+- **Απαραίτητοι μηχανισμοί που διατηρούνται → ** Οι ομαδικές τιμές αναφοράς (GRPO/RLOO) ή οι κριτές προθέματος
+- **Αποκομμένη διπλή Q (δίδυμοι κριτές) → ** Επειδή ένας δράστης που ανεβαίνει κατά μήκος της
+- **Αποσυζευγμένη επιλογή & αξιολόγηση (van Hasselt et al., 2016) → ** Επαναχρησιμοποιεί το επιγραμμικό δίκτυο
+- **Απροστάτευτα βήματα παραμέτρων → ** Τίποτα δεν φράσσει πόσο μακριά μετατοπίζει τις πιθανότητες δράσεων ένα
+- Από την ανισότητα Jensen, το μέγιστο θορυβωδών εκτιμήσεων έχει ανοδική μεροληψία →
+- **Από χιλιάδες βήματα σε εκατοντάδες → ** Ο σχεδιασμός σε ένα εκμαθημένο μοντέλο δυναμικής $\\hat{f}_\\phi$
+- **Απόσβεση της αναζήτησης στην $\\pi_\\theta$ → ** Παλινδρόμηση της ντετερμινιστικής μέσης τιμής του δράστη
+- **Ασυσχέτιστες προσαυξήσεις → ** Επειδή $\\mathbb{E}[A(s_2, a_2) \\mid s_1, a_1] = 0$, τα πλεονεκτήματα
+- **Ασύμμετρη αποκοπή (`Clip-Higher` στο DAPO· Yu et al., 2025) → ** Διευρύνει τη ζώνη σε $[0.80, 1.28]$ ώστε
+- **Αυτόματος βρόχος ανατροφοδότησης → ** Με $\\partial J / \\partial \\log\\beta = \\hat{H}_{\\textrm{batch}}
+- **Αφελές εμπειρικό argmax → ** Παραπλανάται από 1 τυχερή κλήρωση του Βραχίονα 2 ($\\hat{r}(2) = 1.0$,
+- **Βαθμονομημένος κριτής ($\\hat{V}(s) = 100$) → ** Η επιβίωση δίνει $\\delta_t = 1 + 0.99(100) - 100 = 0$· η
+- **Βελτιστότητα εκτός πολιτικής ($r + \\gamma \\max_{a'} Q(s', a')$) → ** Δεν εξαρτάται από την $\\pi_e$,
+- **Βραχέα διακλαδισμένα rollouts (Janner et al., 2019) → ** Διακλάδωση rollouts $k = 3$ βημάτων από
+- **Γεωμετρικό άθροισμα → ** Ο όρος $\\gamma^l \\delta_{t+l}$ εμφανίζεται σε κάθε βάθος $n \\ge l + 1$ με
+- **Γεωμετρικός μέσος ακολουθίας (GSPO· Zheng et al., 2025) → ** Αντικαθιστά το εκρηκτικό γινόμενο
+- **Γιατί αποτυγχάνει η αυστηρή αποκοπή → ** Για $|u| > c$, $\\frac{d}{du}\\textrm{clip}(u, -c, c) = 0$, κάτι
+- **Γιατί αποτυγχάνει η αφελής επαναχρησιμοποίηση πολλαπλών εποχών → ** Μόλις το $\\theta$ ενημερωθεί έστω και
+- **Γιατί η ρύθμιση του $\\kappa$ εκτός σύνδεσης είναι δύσκολη → ** Χωρίς προσομοιωτή, η αξιολόγηση εκτός
+- **Γιατί συσσωρεύονται τα σφάλματα → ** Το μοντέλο εκπαιδεύτηκε μόνο σε πραγματικές καταστάσεις, ποτέ στις
+- **Γιατί το DQN δεν εφαρμόζεται άμεσα → ** Με συνεχείς ροπές $u \\in [-2, 2]$, η αποτίμηση του
+- **Γραμμικότητα ως προς τις προεξοφλημένες καταμετρήσεις → ** Με $c_{s,a}(\\tau) = \\sum_{t:(s_t,a_t)=(s,a)}
+- **Δειγματοληπτική οπισθοενημέρωση Bellman → ** Προσαρμόζει με παλινδρόμηση το $\\hat{V}_w(s_t)$ προς τον στόχο
+- **Δειγματοληψία best-of-$N$ → ** Η άντληση $N$ δειγμάτων από την $\\pi_{\\textrm{ref}}$ και η διατήρηση
+- **Διακριτό CartPole-v1 (ανώτατο όριο $500$) → ** Το PPO πολλαπλών εποχών (§{sec_ppo}) υποδιπλασιάζει το
+- **Δράση με αναζήτηση (μπλε) → ** αιωρεί αξιόπιστα το εκκρεμές προς τα πάνω μέσα σε $2$–$3$ γύρους
+- **Δράστης κατά διαδρομή + αναπαραγωγή → ** Διατηρούνται ο buffer αναπαραγωγής και τα δίκτυα-στόχοι του DQN,
+- **Δράστης μόνος του (πορτοκαλί) → ** βελτιώνεται από το $-1{,}400$ προς το $-200$, αλλά υστερεί έναντι της
+- **Δυαδική διασταυρούμενη εντροπία εκτός σύνδεσης → ** Εκπαιδεύει την $\\pi_\\theta$ απευθείας σε
+- **Δύο άξονες οργάνωσης → ** Κάθε μέθοδος στα Κεφάλαια §{num:chap_reinforcement_learning} και §{num:chap_deep_rl}
+- **Εγγύηση συστολής → ** Η ακριβής ομαλή αξιολόγηση πολιτικής είναι $\\gamma$-συστολή για φραγμένες
+- **Εκθετικά κεκλιμένο βέλτιστο → ** Για κάθε $\\beta > 0$,
+- **Εκθετική αύξηση διακύμανσης → ** Ακόμη και όταν κάθε λόγος βήματος $\\rho_t \\in \\{0.8, 1.2\\}$ έχει
+- **Εκμαθημένο $\\beta$ (μπλε) → ** Οδηγεί ομαλά την εντροπία πολιτικής από περίπου $+1.3\\text{ nats}$ πάνω
+- **Εκμετάλλευση της ανταμοιβής (νόμος του Goodhart) → ** Επειδή η $\\hat{r}$ είναι ακριβής μόνο στο
+- **Εκμετάλλευση του τυφλού σημείου → ** Υπό την $\\hat{r}$, η συντομότερη διαδρομή
+- **Εκτέλεση κυλιόμενου ορίζοντα (MPC, §{sec_optimal_control}) → ** Ακριβώς όπως στον αναλυτικό MPC από την §{sec_optimal_control}, εκτελείται *μόνο η πρώτη ροπή* $a_0^\\star$ του επικρατέστερου σχεδίου 25 βημάτων,
+- **Ελεγχόμενη αποφασιστικότητα → ** Το αποκομμένο PPO μειώνει βαθμιαία την εντροπία πολιτικής από $0.65$ σε
+- **Εμπειρία μίας χρήσης → ** Κάθε παρτίδα $1{,}600$ μεταβάσεων τροφοδοτεί ένα βήμα κλίσης και απορρίπτεται αμέσως.
+- **Ενεργό μέγεθος δείγματος ($N_{\\textrm{eff}} = 1 / \\sum_j \\bar{w}_j^2$) → ** Το αποκομμένο PPO διατηρεί
+- **Εντροπία-στόχος $\\bar{H} = -\\dim(\\mathcal{A})$ → ** Επιβάλλει $-1.0\\text{ nat}$ στο Pendulum
+- **Εντός πολιτικής (REINFORCE, A2C, PPO) → ** Απαιτεί τροχιές από την τρέχουσα πολιτική $\\pi_\\theta$· οι
+- **Επίβλεψη σε επίπεδο έκβασης → ** Το μοντέλο παράγει μια πλήρη συμπλήρωση $y = (a_1, \\dots, a_T)$ στο
+- **Επίδειξη δύο βημάτων → ** Έστω ότι η απόφαση 5 δράσεων με $\\beta = 2$ είναι το τελικό βήμα: η καλύτερη
+- **Επαναπαραμετροποίηση (κλίση κατά διαδρομή) → ** Η γραφή
+- **Εσωτερικό βέλτιστο ($n = 4$) → ** Το $\\textrm{MSE} = \\textrm{Bias}^2 + \\textrm{Var}$ πέφτει από το $0.17$
+- **Η διοχέτευση RLHF → ** Συλλογή rollouts από μια πολιτική αναφοράς $\\pi_{\\textrm{ref}}$, προσαρμογή ενός
+- Η ελεγχόμενη μελέτη σε → citet:`Engstrom.Ilyas.Santurkar.ea.2020` συνοδεύει την :numref:`sec_ppo`: με
+- **Η επιβάρυνση διακύμανσης $11\\times$ → ** Η χρήση του βάρους ολόκληρης απόκρισης διογκώνει τη διακύμανση της κλίσης του πρώτου token κατά $11\\times$ εισάγοντας θόρυβο από τα επόμενα tokens.
+- Η επισκόπηση σε → citet:`Levine.Kumar.Tucker.ea.2020` συνεχίζει την :numref:`sec_offline` από την
+- **Η θανάσιμη τριάδα (Sutton & Barto, 2018) → ** Αστάθεια ανακύπτει όταν **προσέγγιση συναρτήσεων**,
+- Η σάρωση του $\\beta$ από το $10^{1.5}$ έως το $10^{-1.5}$ διαγράφει το **μέτωπο ανταμοιβής–απόκλισης** →
+- **Η σύνθεση δράστη–κριτή → ** Εφόσον το $\\hat{V}(s_{t+1})$ προβλέπει ήδη το $\\hat{G}_{t+1}$, η πρόβλεψη του
+- **Η τομή του DQN (Mnih et al., 2015) → ** Η αναπαραγωγή εμπειρίας και ένα παγωμένο δίκτυο-στόχος $Q_{w^-}$
+- **Θερμοκρασία $\\beta > 0$ → ** Καθορίζει την ισοτιμία σε μονάδες ανταμοιβής ανά nat διαφορικής εντροπίας
+- **Θεώρημα ομαλής βελτίωσης πολιτικής → ** Αν η προβολή αντίστροφης KL σε κάθε κατάσταση βελτιώνει την
+- **Κάτω φράγμα εμπιστοσύνης (LCB) → ** Αφαιρεί ακτίνα αβεβαιότητας $b(1) = 0.136$ έναντι $b(2) = 1.358$,
+- **Καθεστώτα αμιγώς εκτός σύνδεσης → ** Κλινικά αρχεία, συστήματα συστάσεων και καταγραφές τηλεχειρισμού
+- **Κατάρρευση στα 500 βήματα του CartPole → ** Για $T = 500$, $\\textrm{Var}(W_T) = 3.3 \\times 10^8$, οπότε
+- **Κατοπτρική εικόνα της εξερεύνησης UCB (§{sec_exploration}) → ** Το επιγραμμικό UCB *προσθέτει*
+- **Κεντρική τομή → ** Το DQN και η RL εκτός σύνδεσης συνδυάζουν και τα τρία, απαιτώντας αρχιτεκτονική
+- **Κινούμενη περιοχή εμπιστοσύνης (§{sec_ppo}) έναντι σταθερής ποινής (§{sec_regularized}) → ** Η επιβολή
+- **Κινούμενοι στόχοι → ** Τα βήματα ημικλίσης κρατούν το $y$ σταθερό ενώ ενημερώνουν το $w$, οπότε δεν
+- **Κλίση στη ζημιογόνο πλευρά & μπόνους εντροπίας (`0.01`) → ** Τα δείγματα που περνούν τη ζημιογόνο πλευρά
+- **Κλωνοποίηση συμπεριφοράς (`clone_policy`) → ** Αντιγράφει τις εμπειρικές συχνότητες
+- **Κρίσιμο κατώφλι ($\\beta = 1/4$) → ** Για $\\beta < 0.25$ η απάντηση κάλυψης είναι πιθανότερη από κάθε
+- **Κριτήριο αναφοράς 10 αφετηριών (ανώτατο όριο $\\approx -170$) → ** Έως τα **600 πραγματικά βήματα
+- **Κυκλικός buffer ($200{,}000$ υποδοχές) → ** Επανεγγράφει τις παλαιότερες μεταβάσεις στο
+- **Λεία συμπιεσμένη γκαουσιανή → ** Η δειγματοληψία $u \\sim \\mathcal{N}(\\mu_\\theta(s), \\sigma_\\theta(s)^2)$
+- **Λογαριθμογραμμική μείωση → ** Ενόσω $\\hat{H} > -1$, ο Adam μειώνει το $\\log \\beta$ κατά τον ρυθμό
+- **Λογιστική παλινδρόμηση → ** Η προσαρμογή του $\\hat{\\mathbf{r}}$ σε $6{,}000$ συγκρίσεις ανάγεται σε
+- **Μέσος όρος Polyak ($\\nu = 0.005$) → ** Αντί για απότομα άλματα κάθε $250$ βήματα, τα βάρη-στόχοι
+- **Μη αποκομμένος κορεσμός → ** Χωρίς αποκοπή, η εντροπία πολιτικής κατακρημνίζεται απότομα προς τα
+- **Μηδενικού κόστους εξερεύνηση στη σύγκλιση → ** Η αξιολόγηση της ντετερμινιστικής μέσης δράσης
+- **Μηχανισμός 1 – Buffer αναπαραγωγής εμπειρίας → ** Αποθηκεύει μεταβάσεις $(s, a, r, s', \\textrm{term})$
+- **Μηχανισμός 2 – Παγωμένο δίκτυο-στόχος ($Q_{w^-}$) → ** Υπολογίζει το bootstrapping
+- **Μονότονη βελτίωση μέσα στο $\\hat{f}_\\phi$ → ** Η αρχικοποίηση του υποψηφίου $0$ της `plan` με το
+- **Μόλις αρχικοποιημένος κριτής ($\\hat{V}(s) \\approx 0$) → ** Τόσο η επιβίωση όσο και η πτώση παράγουν ακριβώς
+- **Ο διπλός εκτιμητής (van Hasselt, 2010) → ** Η επιλογή $a^\\star = \\operatorname{argmax}_a \\hat{Q}^{(1)}(a)$
+- **Ομαδική τιμή αναφοράς χωρίς κριτή (Shao et al., 2024) → ** Τυποποιεί τις ανταμοιβές σε $K$ παράλληλες
+- **Οποιαδήποτε δύο συστατικά μπορούν να συγκλίνουν → **\n
+- **Πίστωση μελλοντικής εντροπίας → ** Η απόδοση του $\\beta H(\\pi(\\cdot \\mid s'))$ μέσα στον στόχο του
+- **Παγίδα εμπρόσθιας KL του $k_3 = e^{-h} + h - 1$ → ** Η άμεση παραγώγιση του $k_3$ δίνει την **κλίση
+- **Παγίδα κορεσμού → ** Στο $\\theta = 6$, το score $\\nabla_\\theta \\log \\pi_\\theta(a{=}1) = 1 - \\sigma(6)
+- **Περιορισμός 1 (αδύναμη συρραφή) → ** Δεσμευμένο σε υψηλή απόδοση $g$, το μοντέλο μιμείται ολόκληρες
+- **Περιορισμός 2 (η παγίδα της στοχαστικής τύχης) → ** Σε bandit 1 βήματος όπου η **Δράση A** αποδίδει $1$
+- **Πλεονέκτημα (χωρίς θανάσιμη τριάδα) → ** Καθαρή επιβλεπόμενη απώλεια διασταυρούμενης εντροπίας/MSE σε
+- **Πλουσιότερο εποπτικό σήμα → ** Το SAC χωρίς μοντέλο εξάγει μόνο έναν 1D βαθμωτό στόχο κριτή
+- **Πορεία από αριστερά προς τα δεξιά → ** Μετάβαση από αυστηρά εντός πολιτικής rollouts (§{sec_actorcritic}) σε
+- **Πρόοδος DQN → ** Οι άπληστες αποδόσεις κυμαίνονται γύρω στο $50$–$250$ για τα πρώτα $30{,}000$ βήματα,
+- **Πρόταση (Ακριβής κριτής $\\hat{V} = V^\\pi$) → ** Επειδή
+- **Σταθερό $\\beta = 0.2$ (πορτοκαλί) → ** Η εντροπία βυθίζεται μερικά δέκατα του nat κάτω από το μηδέν κατά
+- **Στις ομοιόμορφες τυχαίες καταγραφές (το $\\kappa = 0.1$ βλάπτει) → ** Όταν κάθε ζεύγος καλύπτεται ήδη
+- **Στις στενές καταγραφές ειδικού (το $\\kappa = 0.1$ επικρατεί) → ** Εξαλείφει την υπερεκτίμηση
+- **Συμπέρασμα → ** Η εκθετική κλίση της πρώτης απόφασης με το αυστηρό μέγιστο $3.0$ εισέρχεται υπερβολικά
+- **Συμπεριφορά αναζήτησης κορυφής → ** Όταν η $Q_w(s, \\cdot)$ έχει δύο διαχωρισμένες κορυφές, η
+- **Συνέπεια πρώτης τάξης → ** Στο $\\theta = \\theta_{\\textrm{old}}$, κάθε λόγος είναι
+- **Συναρτήσεις αξίας προθέματος → ** Υπό ομοιόμορφη πολιτική ($p_1 = p_2 = 0.1$), η αξία του prompt είναι
+- **Συνεχές Pendulum-v1 (στόχος $\\ge -200$) → ** Το δειγματικό κόστος πέφτει από $\\sim 300\\text{k}$ βήματα
+- **Συρραφή τροχιών → ** Οι οπισθοενημερώσεις Bellman διαδίδουν τη συνέχεια προς τον στόχο του Επεισοδίου 2
+- **Συρραφή τροχιών στις ομοιόμορφες καταγραφές → ** Η κλωνοποίηση συμπεριφοράς αντιγράφει έναν τυχαίο
+- **Σφάλμα υποκατάστατης συνάρτησης → ** Η πληθυσμιακή υποκατάστατη συνάρτηση $\\bar{L}(\\theta)$ αντικαθιστά
+- **Σχεδιαστής MPC με θερμή εκκίνηση → ** Επιλύει το Pendulum σε **$200$–$800$ πραγματικά βήματα**, αλλά
+- **Σωρευτική χρέωση ορίζοντα → ** Επειδή το $-\\kappa/\\sqrt{n(s,a)}$ αφαιρείται σε *κάθε* βήμα
+- **Σύζευξη επόμενης κατάστασης → ** Το σφάλμα $\\gamma e(s_{t+1})$ εξαρτάται από τη δράση $a_t$ μέσω του
+- **Σύζευξη κοινόχρηστου δικτύου & ορμή → ** Οι μη αποκομμένες μεταβάσεις μιας παρτίδας μετακινούν τα
+- Τα Κεφάλαια 11 έως 13 των Sutton και Barto → cite:`Sutton.Barto.2018` πραγματεύονται την απόδοση $\\lambda$
+- **Τηλεσκοπική ακύρωση → ** Κάθε πλεονέκτημα $n$ βημάτων $\\hat{G}^{(n)}_t - \\hat{V}(s_t)$ συμπτύσσεται σε
+- **Τηλεσκοπική απόδειξη (Kakade & Langford, 2002) → ** Το άθροισμα
+- **Τι καταργείται στην RL ενός γύρου για LLM → ** Δεν χρειάζεται εκμαθημένο μοντέλο κόσμου επειδή η συνένωση
+- **Τι παραλείφθηκε → ** Η υποκατάστατη συνάρτηση $\\hat{L}(\\theta)$ αξιολογεί τις πιθανότητες δράσεων της
+- **Το bottleneck του Monte Carlo → ** Η στάθμιση με το $\\hat{G}_t - \\hat{V}(s_t)$ περιμένει τον τερματισμό και
+- **Το αντιπαράδειγμα 7 καταστάσεων του Baird (1995) → ** Γραμμική συνάρτηση αξίας $v = \\Phi \\mathbf{w}$
+- **Το κριτήριο αναφοράς επαληθευτή 4 prompts → ** Η αναφορά $\\pi_{\\textrm{ref}}$ περνά τον ακριβή ελεγκτή
+- **Το σφάλμα τρέχουσας κατάστασης εξαφανίζεται → ** Το σφάλμα $e(s_t) = \\hat{V}(s_t) - V^\\pi(s_t)$ εξαρτάται
+- **Υπερεκτίμηση στις στενές καταγραφές → ** Η αφελής Q-learning προβλέπει **$0.25 > V^* = 0.18$** στις
+- **Φράγμα Kakade–Langford / Schulman → ** Το χάσμα ανάμεσα στην πραγματική βελτίωση
+- **Φράγμα συγχρονισμών → ** Αν οι αξίες ξεκινούν από το $0$ και προσαρμόζουν ακριβώς τους στόχους μεταξύ
+- **Χωρίς δίκτυο-στόχο → ** Δεν ξεπερνά ποτέ τα $\\sim 10$ βήματα σε κανένα checkpoint αξιολόγησης σε ολόκληρη
+- **Χωρίς λόγους σπουδαιότητας → ** Η μετάβαση $(s, a, r, s')$ αντλείται από τον buffer αναπαραγωγής, ενώ η
+- **Χωρίς την αποκοπή**, τα επαναλαμβανόμενα απροστάτευτα περάσματα οδηγούν την πολιτική σε κορεσμό → σε 64
 <!-- l10n:lexicon-end -->
