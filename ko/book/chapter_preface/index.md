@@ -93,7 +93,7 @@
 * **심화편**.
 기초편의 토대 위에서 오늘날 연구 최전선에서 쓰이는 아키텍처와 훈련 기법을 전개합니다. :numref:`fig_book_org` 의 화살표가 장 사이의 의존 관계를 나타내므로 여러 순서로 읽을 수 있습니다. 기초편에서 옵티마이저, 학습률 스케줄, 배치 크기를 주로 실용적인 레시피로 다루었다면, :numref:`chap_optimization` 에서는 이들이 왜 작동하는지 그리고 모델 규모가 커질 때 어떻게 조정되어야 하는지 파헤칩니다. :numref:`chap_attention` 에서는 시퀀스의 각 위치가 다른 임의의 위치에서 정보를 직접 검색할 수 있게 해 주는 *어텐션*(attention) 메커니즘을 소개하고, :numref:`chap_transformers` 에서는 이러한 층들을 쌓아 현대 대규모 언어 모델의 핵심 동력인 트랜스포머 아키텍처를 구축합니다. :numref:`chap_modern_rnn` 에서는 고정 크기 상태를 유지하면서도 시퀀스의 모든 위치를 병렬로 훈련하는 상태 공간 모델을 통해 순환 구조를 재조명합니다. :numref:`chap_performance` 에서는 트랜스포머를 공통 예제로 삼아 단일 GPU와 다중 GPU에서 훈련 스텝의 속도를 제한하는 요인을 분석합니다. :numref:`chap_reinforcement_learning` 및 :numref:`chap_deep_rl` 에서는 지도 학습에서 벗어나 환경과의 상호작용을 통해 보상으로부터 학습하는 에이전트로 시선을 옮겨, 정확히 풀 수 있을 만큼 작은 표 기반 문제에서 출발해 신경망으로 규모를 확장합니다. 마지막으로 :numref:`chap_gans` 및 :numref:`chap_diffusion` 에서는 생성 모델링을 다루며, 생성자와 판별자 사이의 미니맥스 게임을 통하거나 손상 과정을 반복적으로 되돌리는 법을 학습하여 새로운 데이터를 합성합니다.
 
-<!--en:b2703d68-->
+<!--en:75dc5fa1 was=b2703d68 from=en-2026.11.27-->
 * **언어 모델 및 이미지 모델**.
 현재 집필 중인 언어 모델 부는 심화편의 기법들을 현대 대규모 언어 모델로 확장하여 인코더·임베딩·검색(:numref:`chap_lm_encoders`), 사전 학습(:numref:`chap_lm_pretraining`), 미세 조정(:numref:`chap_lm_finetuning`), 선호 및 검증 가능한 보상을 통한 정렬(:numref:`chap_lm_rl`), 에이전트(:numref:`chap_lm_agents`), 효율적 서빙(:numref:`chap_lm_serving`)을 다룹니다. 이미지 모델 부(:numref:`chap_cv`)는 객체 검출, 의미론적 분할, 신경망 스타일 전이를 다루며, 초판에서 가져온 내용으로 향후 전면 재집필될 예정입니다.
 

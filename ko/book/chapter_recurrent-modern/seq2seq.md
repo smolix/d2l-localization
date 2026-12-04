@@ -31,7 +31,7 @@
 <!--en:fdb729d2-->
 ## 번역 품질 평가하기
 
-<!--en:cfad23db-->
+<!--en:86beb8d3 was=cfad23db from=en-2026.11.27-->
 사람이 직접 평가하는 방식은 학습 루프 안에서 실행하기에 너무 느리므로, 기계 번역 모델은 참조 번역과의 어휘적 $n$-그램 중첩도로 점수를 매깁니다. 2014년 논문들은 BLEU를 보고했지만, 현대 평가 벤치마크는 그 대신 문자 단위 chrF를 권장합니다 :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`. 여기서는 두 지표를 모두 구현하고 :numref:`sec_lm_scoring` 에서 재사용합니다.
 
 <!--en:555b3daa-->

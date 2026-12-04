@@ -28,7 +28,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">기초편</a></h3>
 
-<!--en:59b0282a-->
+<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
       <p class="range">1&ndash;8장 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:be1684eb-->
@@ -43,7 +43,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">심화편</a></h3>
 
-<!--en:6a65b2ac-->
+<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
       <p class="range">9&ndash;17장 &middot; PyTorch, JAX</p>
 
 <!--en:4c83f596-->
@@ -58,7 +58,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">언어 모델</a> <span class="status">집필 중</span></h3>
 
-<!--en:b3762f0f-->
+<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
       <p class="range">18&ndash;31장 &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
@@ -73,7 +73,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">딥러닝을 위한 수학</a></h3>
 
-<!--en:ff87c6d8-->
+<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
       <p class="range">33&ndash;38장 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:8bfbb669-->
@@ -85,7 +85,7 @@ pagetitle: "Dive into Deep Learning"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">온라인으로 읽기</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">PDF 다운로드</a></p>
 
-<!--en:1f760e42-->
+<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
   <p class="d2l-also">나머지 두 부는 현재 개편 중입니다. <a href="chapter_image-models/index.html">이미지 모델</a>(32장, 초판의 컴퓨터 비전 장을 수록)은 전면 재집필 및 확장이 예정되어 있으며, <a href="chapter_attic/index.html">보관소</a>(40&ndash;44장: 가우스 과정, 하이퍼파라미터 최적화, 추천 시스템)는 제2판에 맞춰 아직 갱신되지 않은 초판의 장들을 보존하고 있습니다.</p>
 
 <!--en:0a2e274a-->

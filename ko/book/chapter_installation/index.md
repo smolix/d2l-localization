@@ -10,7 +10,7 @@
 <!--en:c640e612-->
 ## 프레임워크 선택하기
 
-<!--en:67f9fba9-->
+<!--en:f8172ba1 was=67f9fba9 from=en-2026.11.27-->
 특별히 선호하는 프레임워크가 없다면 이 책의 모든 장을 빠짐없이 지원하는 유일한 프레임워크인 **PyTorch**로 시작하기를 권장합니다. 기초편(:numref:`chap_preliminaries` 부터 :numref:`chap_rnn` 까지), 이미지 모델(:numref:`chap_cv`), 딥러닝을 위한 수학(:numref:`chap_mdl-linear-algebra` 부터 :numref:`chap_mdl-dynamics` 까지), 딥러닝을 위한 도구(:numref:`chap_appendix_tools`) 부는 네 가지 프레임워크(PyTorch, JAX, TensorFlow, MXNet) 모두로 구현되어 있습니다. 심화편(:numref:`chap_optimization` 부터 :numref:`chap_diffusion` 까지)은 PyTorch와 JAX로 구현되어 있으며, 언어 모델 부(:numref:`chap_lm_pretrained` 부터 시작)는 PyTorch로 구현되어 있습니다.
 
 <!--en:654dccbc-->

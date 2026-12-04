@@ -70,7 +70,7 @@ RoPE 이전에는 훈련 가능한 오프셋별 키 임베딩 :cite:`shaw2018sel
 <!--en:7bbb09f7-->
 ### 길이 일반화와 장문맥 활용도
 
-<!--en:0b71a641-->
+<!--en:ad37b40d was=0b71a641 from=en-2026.11.27-->
 :citet:`Chi.Fan.Rudnicky.ea.2023` 연구진은 ALiBi의 유효 수용 영역을 분석하여 평탄한 혼란도 외삽이 장거리 인출이 아니라 국소 윈도잉 효과를 반영한다는 :numref:`subsec_pos-experiment` 의 결과를 뒷받침합니다. 위치 인코딩이 없는 인과적 모델(NoPE, :cite:`Haviv.Ram.Press.ea.2022`)에 대해 :citet:`Wang.Ji.Wu.ea.2024` 연구진은 시퀀스 길이에 따라 어텐션 엔트로피가 증가하며 헤드별 온도 스케일링으로 이를 상쇄할 수 있음을 보였고, 이 메커니즘은 Llama 4 :cite:`Meta.2025` 의 NoPE 전역 층에서 추론 시점에 사용됩니다. 마지막으로 긴 문서에서의 낮은 전체 혼란도가 전체 윈도에 걸친 효과적인 인출을 보장하지는 않습니다. :citet:`Liu.Lin.Hewitt.ea.2024` 연구진은 관련 사실이 긴 문맥의 시작이나 끝이 아니라 중간에 등장할 때 정확도가 크게 떨어지는 *"중간 소실"*(lost in the middle) 현상을 입증했습니다(:numref:`sec_lm_long_context` 참조).
 
 <!--en:a4651e26-->
@@ -88,13 +88,13 @@ FlashAttention 이전에는 수많은 아키텍처가 $n \times n$ 어텐션 행
 <!--en:b8f5bee0-->
 Mistral 7B :cite:`Jiang.Sablayrolles.Mensch.ea.2023` 는 모든 층에 슬라이딩 윈도를 적용했으나(이후 :cite:`Mistral.AI.2023` 에서 제거됨), 후속 아키텍처들은 국소 윈도와 주기적 전역 층을 교차 배치합니다. Gemma 2 :cite:`Gemma.Team.2024` 의 1:1, Gemma 3($w = 1{,}024$, :cite:`Gemma.Team.2025`)의 5:1, `gpt-oss` :cite:`OpenAI.2025` 의 $w = 128$ 1:1, 그리고 Llama 4 :cite:`Meta.2025` 의 청크 국소 층과 NoPE 전역 층 조합이 대표적입니다.
 
-<!--en:c64b425b-->
+<!--en:baf89503 was=c64b425b from=en-2026.11.27-->
 고정 위치 윈도를 넘어 장문맥 훈련 및 디코딩을 위한 하드웨어 정렬 *내용 기반 희소 어텐션*(:numref:`sec_lm_sparse_attention`)도 등장했으며, *Native Sparse Attention*(NSA, :cite:`Yuan.Gao.Dai.ea.2025`), *Mixture of Block Attention*(MoBA, :cite:`Lu.Jiang.Liu.ea.2025`), *DeepSeek Sparse Attention* :cite:`Liu.Mei.Lin.ea.2025` 등이 이에 속합니다.
 
 <!--en:97c18b6a-->
 ### FlashAttention-2, FlashAttention-3 및 FlexAttention
 
-<!--en:dac281b1-->
+<!--en:ab2274d2 was=dac281b1 from=en-2026.11.27-->
 FlashAttention :cite:`Dao.Fu.Ermon.ea.2022` 에 이어 *FlashAttention-2* :cite:`Dao.2024` 는 쿼리 시퀀스 차원에 걸쳐 병렬화하고 키 루프가 끝날 때까지 정규화를 미룹니다. Hopper GPU에서 *FlashAttention-3* :cite:`Shah.Bikshandi.Zhang.ea.2024` 은 비동기 텐서 코어 행렬 곱셈과 워프 특화 소프트맥스 지수 연산을 중첩하고 비결맞음 직교 사전 회전을 통해 FP8을 지원합니다. *FlexAttention* :cite:`Dong.Feng.Guessous.ea.2025` 은 임의의 점수 수정 클로저와 블록 마스크를 융합 Triton 커널로 컴파일하며, 병렬 KV 캐시 디코딩 커널(:numref:`sec_lm_decode_kernels`)은 키 축을 분할한 뒤 온라인 소프트맥스로 부분 $(m_B, s_B, \mathbf{o}_B)$ 상태들을 리듀스합니다.
 
 <!--en:9352878e-->
@@ -109,7 +109,7 @@ FlashAttention :cite:`Dao.Fu.Ermon.ea.2022` 에 이어 *FlashAttention-2* :cite:
 <!--en:8e9f08c5-->
 ### 활성화 패칭, 중첩 및 설명 가능성
 
-<!--en:38cb8d5a-->
+<!--en:cc29e811 was=38cb8d5a from=en-2026.11.27-->
 영(0)/평균 절제(:numref:`subsec_head-ablation`)를 넘어서기 위해 *활성화 패칭*(activation patching)은 정상 실행의 활성화를 손상된 실행에 대입하여 인과 경로를 분리하며 :cite:`Meng.Bau.Andonian.ea.2022,Wang.Variengien.Conmy.ea.2023`, ACDC :cite:`Conmy.MavorParker.Lynch.ea.2023` 나 1차 근사 *기여도 패칭*(attribution patching) :cite:`Nanda.2023,Kramar.Lieberum.Shah.ea.2024,Zhang.Nanda.2024,Heimersheim.Nanda.2024` 으로 자동화됩니다. 특성의 개수가 잔차 스트림 차원을 초과할 때(*중첩*, superposition :cite:`Elhage.Hume.Olsson.ea.2022`)는 *희소 오토인코더*(sparse autoencoder)와 기여도 그래프가 다의적(polysemantic) 방향들을 단일 의미(monosemantic) 특성들로 분리해 냅니다 :cite:`Bricken.Templeton.Batson.ea.2023,Cunningham.Ewart.Riggs.ea.2024,Ameisen.Lindsey.Pearce.ea.2025`(:numref:`sec_lm_interpretability`). 이러한 개입 도구들은 어텐션 가중치가 충실한 설명이 될 수 있는지를 둘러싼 :citet:`Jain.Wallace.2019` 및 :citet:`Wiegreffe.Pinter.2019` 사이의 고전적 논쟁도 명쾌히 정리해 줍니다.
 
 <!--en:04fc81e2-->
