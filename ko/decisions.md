@@ -11,6 +11,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - active parameters (MoE) → 활성 매개변수 — distinct from activation tensor 활성화값; 활성 파라미터 accepted
 - adaptive layer norm (adaLN-Zero) → 적응형 층 정규화(adaLN-Zero) — 조건 벡터로부터 스케일·이동과 영-초기화 잔차 게이트를 동적으로 생성하는 정규화 (Ch. 17)
 - adaptive overfitting → 적응적 과적합 — test-set selection bias when model choices depend on prior test queries
+- admission control & client cancellation propagation → 진입 제어와 클라이언트 취소 전파 — 39.7 KV-cache OOM 및 TTFT SLO 초과 전에 조기 거절·대기열 제한을 수행하고 연결이 끊긴 스트림 생성을 즉시 중단하는 서빙 운영 원칙
 - Adversarial Diffusion Distillation (ADD) & Distribution Matching Distillation (DMD / DMD2) → 적대적 확산 증류(ADD) / 분포 매칭 증류(DMD / DMD2) — 1스텝 확산 증류에서 고잡음 교사의 조건부 평균 붕괴를 막는 판별자·스코어 결합 기법
 - affine recurrence, minimal gru (mingru), doubling schedule, & work-efficient tree scan → 아핀 점화식, 최소 GRU(minGRU), 배가 스케줄 및 일 효율적 트리 스캔 — 12.3 h_t = a_t odot h_{t-1} + b_t, state-free GRU gates (Feng et al., 2024), Hillis–Steele O(T log T) scan vs. Blelloch O(T) scan; abbr: minGRU
 - aleatoric uncertainty & epistemic uncertainty → 우연적 불확실성과 인식적 불확실성 — irreducible data noise vs. 1/sqrt(n)-reducible parameter ignorance
@@ -91,6 +92,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - convex conjugate (fenchel conjugate) & biconjugate → 볼록 켤레(펜셸 켤레)와 이중 켤레 — $f^\star(\mathbf{y})=\sup_{\mathbf{x}}(\langle\mathbf{y},\mathbf{x}\rangle-f(\mathbf{x}))$ 및 펜셸–모로 정리에 의한 닫힌 볼록 포락선 $f^{\star\star}$ (35.7)
 - convolutional encoder & dense classification head → 합성곱 인코더와 밀집 분류 헤드 — LeNet two-stage spatial feature extractor and flattened MLP classifier
 - copy-both task & single-head mixture bottleneck → 동시 복사 과제와 단일 헤드 혼합 병목 — 10.3.1 single attention distribution blurring two target values vs. multi-head subspace routing
+- cost per completed result & egress fee → 완료된 결과당 비용과 이그레스 요금 — 39.3 시간당 표시 임대료 대신 설정·디버깅·스토리지·외부 반출(egress)·엔지니어 시간을 합산한 클라우드 실험 총비용 지표
 - cost-to-go, riccati recursion, certainty equivalence, & receding-horizon mpc → 잔여 누적 비용, Riccati 점화식, 확실성 등가 및 이동 구간 모델 예측 제어 — 14.6 quadratic V_t(x) = x^T P_t x backward recursion, noise-invariant K_t, and online replanning; abbr: DARE, TV-LQR
 - covariate shift, label shift, & concept shift → 공변량 이동, 레이블 이동 및 개념 이동 — shifts in p(x) alone, p(y) alone, or conditional p(y | x)
 - credit assignment (reinforcement learning) → 신뢰 할당 — 신용 할당 accepted
@@ -152,6 +154,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - elementwise → 원소별 — 요소별 accepted; paired with 행별 (rowwise) and 열별 (columnwise)
 - eligibility trace → 적격 흔적 — Backward-view memory trace accumulating discounted state/feature visits for $\textrm{TD}(\lambda)$ (§15.1).
 - empirical risk & population risk → 경험적 위험과 모집단 위험 — finite-sample training average vs. expected test loss; 일반화 격차 (generalization gap)
+- ephemeral runtime & idempotent setup cell → 휘발성 런타임과 멱등적 설정 셀 — 39.2 유휴 시간 초과 시 초기화되는 호스팅 노트북 컨테이너와 여러 번 재실행해도 고정 버전 상태를 바꾸지 않는 초기 설정 셀
 - epoch → 에포크 — NIKL standard loanword; 에폭 accepted
 - execution hooks & GPU atomic-addition non-associativity → 실행 훅과 GPU 원자적 덧셈 비결합법칙 — non-invasive forward/backward callbacks and thread-order floating-point variance on GPUs
 - expectation–maximization & evidence lower bound → 기댓값 최대화 알고리즘과 증거 하한 — 36.7 Latent Variables, EM, and the ELBO; abbr: EM, ELBO
@@ -332,6 +335,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - orthogonal projection & column space → 정사영과 열공간 — projection of y onto col(X)
 - overfitting & underfitting → 과적합과 과소적합 — 오버피팅 / 언더피팅 accepted
 - overhead-bound (Roofline) → 오버헤드 병목 — kernel launch / Python dispatch bottleneck
+- paged kv cache & prefix caching → 페이지 단위 KV 캐시와 접두사 캐싱 — 39.7 PagedAttention 16토큰 가상 블록 할당과 연쇄 블록 해시 기반 공유 프롬프트 접두사 KV 재사용
 - parallel associative scan → 병렬 결합 스캔 — 12.3 Linear Recurrences and Parallel Scans
 - parameter (learnable model weight/bias) → 매개변수 — 파라미터 and statistical 모수 accepted
 - partial observability → 부분 관측성 — POMDP setting where observations hide part of true state
@@ -419,6 +423,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - safetensors & zero-copy memory mapping → safetensors와 제로카피 메모리 매핑 — code-free 8-byte header-length + JSON + raw-bytes weight format preventing pickle RCE; abbr: mmap
 - scale invariance & running statistics (BatchNorm) → 스케일 불변성과 이동 통계량 — radial weight-norm invariance BN(a w^T h) = BN(w^T h) and inference-mode exponential moving averages
 - scaled dot-product attention vs. additive attention & softmax saturation → 스케일링된 내적 어텐션 대 가산 어텐션 및 소프트맥스 포화 — 10.2.1 Scaling by 1/sqrt(d) to preserve unit score variance vs. MLP scoring
+- scaling ladder, elastic resumption, & resume parity → 스케일링 사다리, 탄력적 재개 및 재개 정합성 — 39.6 1 GPU → DDP → FSDP2 → TP/PP/CP/EP 단계적 확장, 줄어든 워커 수에서의 전역 인덱스 재개 및 무중단 실행과의 비트 단위 일치
 - Schur complement → 슈어 여인자 — 블록 행렬 가우스 소거에서 남는 대각 보완 블록으로 우드버리 항등식과 셔먼–모리슨 공식을 도출
 - score function → 스코어 함수 — 로그 밀도의 그레이디언트 $\nabla_{\mathbf{x}} \log p(\mathbf{x})$; 단독으로는 스코어 (Ch. 17)
 - score function (diffusion density gradient) → 스코어 함수 — nabla_x log p(x); 디노이징 스코어 매칭
@@ -433,6 +438,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - shift operator & Toeplitz matrix → 이동 연산자와 퇴플리츠 행렬 — [T_v X]_{i,j} = [X]_{i-v_1, j-v_2} and constant-along-diagonals equivariant weight matrix
 - shoreline bottleneck, reticle limit, & silicon interposer → 해안선 병목, 레티클 한계 및 실리콘 인터포저 — 13.2.2 O(L^2) die area compute vs. O(L) perimeter I/O (~858 mm^2 reticle limit) mitigated by HBM stacks on silicon interposers and multi-die packages
 - shrinkage & soft-thresholding → 수축과 소프트 임곗값 처리 — ridge directional shrinkage factor vs. l_1 proximal operator
+- single-source markdown build & prefix output fingerprint → 단일 소스 마크다운 빌드와 접두사 출력 지문 — 39.8 .md 원본에서 웹사이트·PDF·노트북·슬라이드·d2l 모듈을 파생 생성하고 셀 접두사·프레임워크 버전·전이적 심볼 해시로 만료 출력을 감사하는 구조
 - sinkhorn divergence & entropic optimal transport → Sinkhorn 발산과 엔트로피 정칙화 최적 수송 — 결합 엔트로피 페널티 행렬 스케일링 수송과 자기 수송 편향을 제거한 발산 (37.4)
 - sinusoidal position encoding, rotary position embedding, & nope → 사인파 위치 인코딩, 회전 위치 임베딩 및 위치 인코딩 생략(NoPE) — 10.4 Positional Information; abbr: RoPE, NoPE
 - skip-trigram, previous-token head, & induction head → 건너뛰기 트라이그램, 이전 토큰 헤드 및 귀납 헤드 — 10.7.2–10.7.3 two-layer K-composition circuit implementing [A][B]...[A] -> [B] pattern completion
@@ -495,6 +501,7 @@ receives matching lexicon entries in `=== BRIEF ===`.
 - truncation trick & centroid prototype baseline → 절단 트릭 / 중심 프로토타입 기준선 — 잠재 분포를 [-τ, τ]로 절단해 클래스 내 재현율을 내주고 정밀도·정렬도를 높이는 트레이드오프
 - trust region policy optimization & proximal policy optimization → 신뢰 영역 정책 최적화와 근접 정책 최적화 — 15.2; abbr: TRPO, PPO
 - Tweedie's formula → Tweedie 공식 — 사후 평균과 스코어 함수를 연결하는 항등식 (Ch. 17)
+- unified memory → 통합 메모리 — 39.4 CPU와 GPU가 광폭 LPDDR5X 대용량 메모리 풀을 직접 공유하는 로컬 대규모 모델 추론 아키텍처
 - union bound → 합사건 상한 — Boole's inequality (유니언 바운드 accepted); never 합계 상한
 - universal approximation theorem & space folding → 보편 근사 정리와 공간 접기 — 1-hidden-layer density on compact sets vs. exponential 2^m linear pieces across depth via hinges/knots
 - unnormalized backbone & checkerboard artifacts → 무정규화 백본 / 체커보드 아티팩트 — R3GAN식 무-BatchNorm 양선형 리샘플링 백본과 불균등 전치 합성곱 중첩 아티팩트
