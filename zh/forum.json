@@ -760,6 +760,14 @@
    "framework": "mxnet",
    "how": "path+framework"
   },
+  "374": {
+   "zh": 3206,
+   "title": "区域卷积神经网络（R-CNN）系列",
+   "category": 19,
+   "old_path": "chapter_computer-vision/rcnn.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
   "375": {
    "zh": 3296,
    "title": "语义分割和数据集",
@@ -805,6 +813,142 @@
    "title": "实战 Kaggle 比赛：狗的品种识别（ImageNet Dogs）",
    "category": 19,
    "old_path": "chapter_computer-vision/kaggle-dog.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "381": {
+   "zh": 5744,
+   "title": "词嵌入（word2vec）",
+   "category": 16,
+   "old_path": "chapter_natural-language-processing-pretraining/word2vec.md",
+   "framework": null,
+   "how": "path"
+  },
+  "382": {
+   "zh": 5741,
+   "title": "近似训练",
+   "category": 16,
+   "old_path": "chapter_natural-language-processing-pretraining/approx-training.md",
+   "framework": null,
+   "how": "path"
+  },
+  "383": {
+   "zh": 5734,
+   "title": "用于预训练词嵌入的数据集",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-pretraining/word-embedding-dataset.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "384": {
+   "zh": 5739,
+   "title": "预训练word2vec",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-pretraining/word2vec-pretraining.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "385": {
+   "zh": 5736,
+   "title": "全局向量的词嵌入（GloVe）",
+   "category": 16,
+   "old_path": "chapter_natural-language-processing-pretraining/glove.md",
+   "framework": null,
+   "how": "path"
+  },
+  "386": {
+   "zh": 5747,
+   "title": "子词嵌入",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-pretraining/subword-embedding.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "387": {
+   "zh": 5745,
+   "title": "词的相似性和类比任务",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-pretraining/similarity-analogy.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "388": {
+   "zh": 5749,
+   "title": "来自Transformers的双向编码器表示（BERT）",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-pretraining/bert.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "389": {
+   "zh": 5737,
+   "title": "用于预训练BERT的数据集",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-pretraining/bert-dataset.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "390": {
+   "zh": 5742,
+   "title": "预训练BERT",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-pretraining/bert-pretraining.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "391": {
+   "zh": 5725,
+   "title": "情感分析及数据集",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-applications/sentiment-analysis-and-dataset.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "392": {
+   "zh": 5723,
+   "title": "情感分析：使用递归神经网络",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-applications/sentiment-analysis-rnn.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "393": {
+   "zh": 5719,
+   "title": "情感分析：使用卷积神经网络",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-applications/sentiment-analysis-cnn.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "394": {
+   "zh": 5721,
+   "title": "自然语言推断与数据集",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-applications/natural-language-inference-and-dataset.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "395": {
+   "zh": 5727,
+   "title": "自然语言推断：使用注意力",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-applications/natural-language-inference-attention.md",
+   "framework": "mxnet",
+   "how": "path+framework"
+  },
+  "396": {
+   "zh": 5729,
+   "title": "针对序列级和词元级应用程序微调BERT",
+   "category": 16,
+   "old_path": "chapter_natural-language-processing-applications/finetuning-bert.md",
+   "framework": null,
+   "how": "path"
+  },
+  "397": {
+   "zh": 5715,
+   "title": "自然语言推断：微调BERT",
+   "category": 19,
+   "old_path": "chapter_natural-language-processing-applications/natural-language-inference-bert.md",
    "framework": "mxnet",
    "how": "path+framework"
   },
@@ -912,11 +1056,75 @@
    "framework": "tensorflow",
    "how": "path+framework"
   },
+  "1330": {
+   "zh": 5735,
+   "title": "用于预训练词嵌入的数据集",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-pretraining/word-embedding-dataset.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1335": {
+   "zh": 5740,
+   "title": "预训练word2vec",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-pretraining/word2vec-pretraining.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1336": {
+   "zh": 5746,
+   "title": "词的相似性和类比任务",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-pretraining/similarity-analogy.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1387": {
+   "zh": 5726,
+   "title": "情感分析及数据集",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-applications/sentiment-analysis-and-dataset.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1388": {
+   "zh": 5722,
+   "title": "自然语言推断与数据集",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-applications/natural-language-inference-and-dataset.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
   "1404": {
    "zh": 2829,
    "title": "图像增广",
    "category": 18,
    "old_path": "chapter_computer-vision/image-augmentation.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1409": {
+   "zh": 3207,
+   "title": "区域卷积神经网络（R-CNN）系列",
+   "category": 18,
+   "old_path": "chapter_computer-vision/rcnn.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1424": {
+   "zh": 5724,
+   "title": "情感分析：使用递归神经网络",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-applications/sentiment-analysis-rnn.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1425": {
+   "zh": 5720,
+   "title": "情感分析：使用卷积神经网络",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-applications/sentiment-analysis-cnn.md",
    "framework": "pytorch",
    "how": "path+framework"
   },
@@ -968,11 +1176,51 @@
    "framework": "pytorch",
    "how": "path+framework"
   },
+  "1490": {
+   "zh": 5750,
+   "title": "来自Transformers的双向编码器表示（BERT）",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-pretraining/bert.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1496": {
+   "zh": 5738,
+   "title": "用于预训练BERT的数据集",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-pretraining/bert-dataset.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1497": {
+   "zh": 5743,
+   "title": "预训练BERT",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-pretraining/bert-pretraining.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1526": {
+   "zh": 5718,
+   "title": "自然语言推断：微调BERT",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-applications/natural-language-inference-bert.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
   "1527": {
    "zh": 2944,
    "title": "目标检测和边界框",
    "category": 18,
    "old_path": "chapter_computer-vision/bounding-box.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "1530": {
+   "zh": 5728,
+   "title": "自然语言推断：使用注意力",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-applications/natural-language-inference-attention.md",
    "framework": "pytorch",
    "how": "path+framework"
   },
@@ -1013,6 +1261,14 @@
    "title": "目标检测数据集",
    "category": 18,
    "old_path": "chapter_computer-vision/object-detection-dataset.md",
+   "framework": "pytorch",
+   "how": "path+framework"
+  },
+  "4587": {
+   "zh": 5748,
+   "title": "子词嵌入",
+   "category": 18,
+   "old_path": "chapter_natural-language-processing-pretraining/subword-embedding.md",
    "framework": "pytorch",
    "how": "path+framework"
   },

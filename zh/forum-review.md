@@ -46,3 +46,32 @@ Title-matching pass (2026-12-02) added 351 (PyTorch tab, 3836), 36752, 36770, 36
 | chapter_recurrent-modern/seq2seq.md | jax | 18022 | chapter_recurrent-modern/seq2seq.md |
 | chapter_recurrent-neural-networks/rnn.md | jax | 18014 | chapter_recurrent-neural-networks/rnn-scratch.md, chapter_recurrent-neural-networks/rnn.md |
 | chapter_recurrent-neural-networks/sequence.md | jax | 18010 | chapter_recurrent-neural-networks/sequence.md |
+
+## Pretraining, applications, Computer Vision and Attic chapters (added 2026-12-04)
+
+32 English IDs were added to `forum.json` for the chapters `natural-language-processing-pretraining`, `natural-language-processing-applications` and `computer-vision`. Each was matched by page path and framework tab against d2l-en and d2l-zh (PyTorch tab where English reuses one ID for PyTorch, JAX and TensorFlow; the MXNet tab for the MXNet-only IDs). All 32 Chinese topics are in categories 16-19 and their first post links the matching zh-v2.d2l.ai page. `rcnn.md` is labelled "讨论区" rather than "Discussions" in d2l-zh, which the earlier harvest regex missed; its topics 3206 (MXNet) and 3207 (PyTorch) map 374 and 1409.
+
+Kept English (no counterpart page in the old d2l-zh, so no Chinese thread exists; 18 IDs):
+
+| d2l-neu page | English ID |
+|---|---|
+| chapter_gaussian-processes/gp-inference.md | 12117 |
+| chapter_gaussian-processes/gp-intro.md | 12115 |
+| chapter_gaussian-processes/gp-priors.md | 12116 |
+| chapter_hyperparameter-optimization/hyperopt-api.md | 12092 |
+| chapter_hyperparameter-optimization/hyperopt-intro.md | 12090 |
+| chapter_hyperparameter-optimization/rs-async.md | 12093 |
+| chapter_hyperparameter-optimization/sh-async.md | 12101 |
+| chapter_hyperparameter-optimization/sh-intro.md | 12094 |
+| chapter_recommender-systems/autorec.md | 401 |
+| chapter_recommender-systems/ctr.md | 405 |
+| chapter_recommender-systems/deepfm.md | 407 |
+| chapter_recommender-systems/fm.md | 406 |
+| chapter_recommender-systems/mf.md | 400 |
+| chapter_recommender-systems/movielens.md | 399 |
+| chapter_recommender-systems/neumf.md | 403 |
+| chapter_recommender-systems/ranking.md | 402 |
+| chapter_recommender-systems/recsys-intro.md | 398 |
+| chapter_recommender-systems/seqrec.md | 404 |
+
+Note: the old d2l-zh recommender-systems, Gaussian-process and hyperparameter-optimization chapters do not exist, so these pages stay on the English forum. No title-matched candidate was doubtful.
