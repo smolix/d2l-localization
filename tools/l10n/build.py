@@ -145,6 +145,21 @@ def fix_tag_tools(wt: Path):
         _apply_tag_patch(wt, HEADING_PATCH)
     if parts.exists() and 'contentsname{Table of contents}' in parts.read_text(encoding='utf-8'):
         _apply_tag_patch(wt, TOC_PATCH)
+    i18n = wt / 'tools' / 'i18n.py'
+    if i18n.exists():
+        text = i18n.read_text(encoding='utf-8')
+        if CJK_LINES_OLD in text and 'CJKspace' not in text:
+            scopes.apply_patches(wt, [('tools/i18n.py', CJK_LINES_OLD, CJK_LINES_NEW)])
+
+
+# xeCJK drops the spaces between CJK characters by default, which is right for
+# Chinese and Japanese but runs Korean words together in the PDFs and Beamer
+# decks ("데이터조작" for "데이터 조작"): Korean separates words with spaces.
+# CJKspace=true keeps them. Applied to every tag whose i18n.py lacks it.
+CJK_LINES_OLD = "    lines = ['\\\\usepackage{xeCJK}', f'\\\\setCJKmainfont{{{main}}}']\n"
+CJK_LINES_NEW = (CJK_LINES_OLD +
+                 "    if cat.get('code') == 'ko':  # Korean words are space-separated\n"
+                 "        lines.append('\\\\xeCJKsetup{CJKspace=true}')  # l10n build\n")
 
 
 # smolix/d2l-neu#353 (021c717b9), the build files only: the fonts.emphasis

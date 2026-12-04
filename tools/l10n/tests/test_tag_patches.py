@@ -116,3 +116,28 @@ class TestTagPatchesNewTag(unittest.TestCase):
                 self.assertEqual((wt / rel).read_text(encoding='utf-8'), once[rel], rel)
             self.assertEqual(once['i18n/en.yml'].count('fonts.emphasis:'), 1)
             self.assertEqual(once['tools/fix_latex.py'].count('def heading_re'), 1)
+
+    def test_korean_keeps_word_spaces(self):
+        """xeCJK runs Korean words together unless CJKspace is set; the
+        patched i18n.py sets it for ko only."""
+        import importlib.util
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            wt = Path(tmp)
+            for rel in FILES:
+                (wt / rel).parent.mkdir(parents=True, exist_ok=True)
+                (wt / rel).write_text(config.show(NEW_TAG, rel), encoding='utf-8')
+            build.fix_tag_tools(wt)
+            i18n = (wt / 'tools/i18n.py').read_text(encoding='utf-8')
+            self.assertEqual(i18n.count('CJKspace=true'), 1)
+            spec = importlib.util.spec_from_file_location('tag_i18n', wt / 'tools/i18n.py')
+            mod = importlib.util.module_from_spec(spec)
+            sys.modules['tag_i18n'] = mod
+            try:
+                spec.loader.exec_module(mod)
+                for code, cjk, want in (('ko', 'Noto Serif CJK KR', True),
+                                        ('ja', 'Noto Serif CJK JP', False)):
+                    mod.catalog = lambda c=code, f=cjk: {'code': c, 'fonts.pdf.cjk': f}
+                    self.assertEqual('CJKspace=true' in mod.latex_cjk_preamble(), want, code)
+            finally:
+                sys.modules.pop('tag_i18n', None)
