@@ -496,7 +496,7 @@ entrena primero y luego se congela (:numref:`sec_diffusion-latent`). Y en el
 caso del texto, revelar muchos tokens por evaluación introduce el error de
 independencia, y el muestreador no puede deshacer lo que ya escribió.
 
-<!--en:55fcb1bb was=9f6a4a6e from=en-2026.11.27-->
+<!--en:55fcb1bb-->
 Varias cuestiones siguen abiertas. Los modelos estudiante de pocos pasos
 entrenados a lo largo de las trayectorias de su maestro todavía quedan por
 detrás de este. Los estudiantes que igualan o superan a sus maestros añaden un
@@ -505,9 +505,9 @@ directa del ruido a la muestra (:numref:`sec_diffusion-few-step`). No se
 conoce una única ponderación que proporcione a la vez la mejor verosimilitud y
 las mejores muestras. Si la brecha de cómputo entre la difusión enmascarada y
 la autorregresión en texto persiste a las mayores escalas es algo que están
-decidiendo experimentos mucho mayores que cualquiera de los de este libro; la
+decidiendo experimentos mucho mayores que cualquiera de los de este libro[; la
 parte de Modelos de lenguaje retoma los modelos de lenguaje por difusión entre
-las arquitecturas que examina (:numref:`sec_lm_architectures_fr`).
+las arquitecturas que examina (:numref:`sec_lm_architectures_fr`)]{.content-visible when-profile="staging"}.
 
 <!--en:30ac03ff-->
 ## Resumen

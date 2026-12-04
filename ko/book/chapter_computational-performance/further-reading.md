@@ -127,8 +127,8 @@ Roofline 분석은 :numref:`tab_gpu_specs` 너머의 가속기들에도 그대�
 <!--en:8defd137-->
 ### 병렬화 인터페이스와 단일 머신 너머
 
-<!--en:186506b2 was=31051db4 from=en-2026.11.27-->
-PyTorch는 장치 메시 위에서 조합 가능한 API(`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`)로 각 병렬화 전략을 노출하는 반면, JAX는 GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021` 로 컴파일되는 이름 붙은 메시 위의 배열 배치로 모든 전략을 선언적으로 표현합니다. 다중 노드 텐서·파이프라인·전문가 병렬화 :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021` (:numref:`chap_lm_parallelism`), fp8 훈련 :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024` (:numref:`sec_lm_low_precision`), 연속 배칭과 PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` (:numref:`chap_lm_serving`), 그리고 가중치 양자화(:numref:`chap_lm_compression`)는 언어 모델 부에서 본격적으로 전개합니다.
+<!--en:186506b2-->
+PyTorch는 장치 메시 위에서 조합 가능한 API(`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`)로 각 병렬화 전략을 노출하는 반면, JAX는 GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021` 로 컴파일되는 이름 붙은 메시 위의 배열 배치로 모든 전략을 선언적으로 표현합니다. 다중 노드 텐서·파이프라인·전문가 병렬화[(:numref:`chap_lm_parallelism`)]{.content-visible when-profile="staging"} :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`, fp8 훈련[(:numref:`sec_lm_low_precision`)]{.content-visible when-profile="staging"} :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`, 연속 배칭과 PagedAttention[(:numref:`chap_lm_serving`)]{.content-visible when-profile="staging"} :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023`, 그리고 가중치 양자화[(:numref:`chap_lm_compression`)]{.content-visible when-profile="staging"}는 [현재 준비 중인 언어 모델 부에서 다룰 주제입니다]{.content-hidden when-profile="staging"}[언어 모델 부에서 본격적으로 전개합니다]{.content-visible when-profile="staging"}.
 
 <!--en:191246a0-->
 [토론](https://d2l.discourse.group/t/36854)

@@ -127,8 +127,12 @@ Antes de que se generalizaran las bibliotecas de comunicación colectiva, en el 
 <!--en:8defd137-->
 ### Interfaces de paralelismo y ejecución en varias máquinas
 
-<!--en:186506b2 was=31051db4 from=en-2026.11.27-->
-PyTorch ofrece para cada estrategia de paralelismo una API que se puede combinar con las demás (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`) en una malla de dispositivos. En cambio, JAX expresa todas estas estrategias de forma declarativa al especificar cómo se distribuyen los arrays en una malla con ejes nombrados. El cálculo se compila con GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021`. En la parte Modelos de lenguaje se desarrollan el paralelismo de tensores, el de pipeline y el de expertos para varios nodos :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021` (véase el :numref:`chap_lm_parallelism`). También se abordan el entrenamiento en fp8 :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024` (véase la :numref:`sec_lm_low_precision`), el procesamiento continuo por lotes y PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` (véase el :numref:`chap_lm_serving`) y la cuantización de pesos (véase el :numref:`chap_lm_compression`).
+<!--en:186506b2-->
+PyTorch ofrece para cada estrategia de paralelismo una API que se puede combinar con las demás (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`) en una malla de dispositivos. En cambio, JAX expresa todas estas estrategias de forma declarativa al especificar cómo se distribuyen los arrays en una malla con ejes nombrados. El cálculo se compila con GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021`. El paralelismo de tensores, el de pipeline y el de expertos para varios nodos
+[(véase el :numref:`chap_lm_parallelism`)]{.content-visible when-profile="staging"} :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`, el entrenamiento en fp8
+[(véase la :numref:`sec_lm_low_precision`)]{.content-visible when-profile="staging"} :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`, el procesamiento continuo por lotes y PagedAttention
+[(véase el :numref:`chap_lm_serving`)]{.content-visible when-profile="staging"} :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` y la cuantización de pesos
+[(véase el :numref:`chap_lm_compression`)]{.content-visible when-profile="staging"} [son el tema de la parte Modelos de lenguaje, que está en preparación]{.content-hidden when-profile="staging"}[se desarrollan en la parte Modelos de lenguaje]{.content-visible when-profile="staging"}.
 
 <!--en:191246a0-->
 [Discusiones](https://d2l.discourse.group/t/36854)

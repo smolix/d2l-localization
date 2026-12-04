@@ -133,8 +133,8 @@ $\rho = 0$ 이면 두 변수는 독립이고 $I(X;Y) = 0$ 입니다. $\rho \to \
 <!--en:6333785b-->
 단순 빈도만 보면 오해하기 쉽습니다. *the*와 *day*가 둘 다 고빈도 단어라는 이유만으로 "the day"가 압도적으로 가장 많이 등장합니다("new york"의 $38$ 회 대 $168$ 회). 아래 코드는 각 결합 빈도를 두 주변 단어 빈도의 곱으로 나누어 네 단어 쌍의 pmi를 출력하고 전체 표의 상호정보량을 보고합니다.
 
-<!--en:caa3d330 was=57ef1162 from=en-2026.11.27-->
-주변 빈도를 보정하고 나면 진짜 연어들이 맨 위로 떠오릅니다. "new york"는 $1.52$ 내트, "machine learning"은 $1.37$ 내트를 기록하는 반면 흔하기만 한 "the day"는 $0.34$ 내트에 그칩니다. 한편 "the york"는 $-1.11$ 내트의 음수가 되어 독립성이 예측하는 빈도의 약 3분의 1 수준으로만 나타납니다. 전체 표의 상호정보량 $0.41$ 내트는 첫 단어가 둘째 단어를 평균적으로 얼마나 강하게 제약하는지 요약합니다. 똑같은 주변 분포 보정이 학습된 단어 임베딩(:numref:`sec_lm_word_embeddings`)에서도 다시 나타납니다. 관측된 인접 단어 쌍을 $K$ 개의 무작위 쌍과 구별하도록 스킵-그램 모델을 학습하면, :numref:`sec_mdl-mi-estimation` 의 :exref:`ex_mdl-mutual-information-negative-sampling-pmi` 에서 유도하듯 평행이동된 점별 상호정보량 행렬 $\textrm{pmi}(x,y)-\log K$ 를 암묵적으로 인수분해하게 됩니다 :cite:`Levy.Goldberg.2014`.
+<!--en:caa3d330-->
+주변 빈도를 보정하고 나면 진짜 연어들이 맨 위로 떠오릅니다. "new york"는 $1.52$ 내트, "machine learning"은 $1.37$ 내트를 기록하는 반면 흔하기만 한 "the day"는 $0.34$ 내트에 그칩니다. 한편 "the york"는 $-1.11$ 내트의 음수가 되어 독립성이 예측하는 빈도의 약 3분의 1 수준으로만 나타납니다. 전체 표의 상호정보량 $0.41$ 내트는 첫 단어가 둘째 단어를 평균적으로 얼마나 강하게 제약하는지 요약합니다. 똑같은 주변 분포 보정이 학습된 단어 임베딩([:numref:`sec_word2vec`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_word_embeddings`]{.content-visible when-profile="staging"})에서도 다시 나타납니다. 관측된 인접 단어 쌍을 $K$ 개의 무작위 쌍과 구별하도록 스킵-그램 모델을 학습하면, :numref:`sec_mdl-mi-estimation` 의 :exref:`ex_mdl-mutual-information-negative-sampling-pmi` 에서 유도하듯 평행이동된 점별 상호정보량 행렬 $\textrm{pmi}(x,y)-\log K$ 를 암묵적으로 인수분해하게 됩니다 :cite:`Levy.Goldberg.2014`.
 
 <!--en:84bb4f3c-->
 ### 상호정보량과 상관계수

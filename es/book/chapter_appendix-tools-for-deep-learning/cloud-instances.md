@@ -157,11 +157,11 @@ La mayoría de los cuadernos del libro requieren menos de 8 GB de memoria de GPU
 <!--en:2294243a-->
 ## Ejercicios
 
-<!--en:c409e02e was=a6b18485 from=en-2026.11.27-->
+<!--en:c409e02e-->
 1. [code] **Pico de memoria y tamaño del lote.** La mayoría de los cuadernos
    del libro consumen menos de 8 GB de memoria de GPU, de modo que una tarjeta
    de 24 GB de la :numref:`tab_cloud_prices` deja margen para un lote mayor.
-   Ejecute el ajuste fino del codificador de la :numref:`sec_lm_bert` en una
+   Ejecute el ajuste fino del codificador de la [:numref:`sec_natural-language-inference-bert`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_bert`]{.content-visible when-profile="staging"} en una
    GPU, por ejemplo en un cuaderno alojado en la nube
    (:numref:`sec_hosted_notebooks`), una vez con su tamaño de lote original y
    otra con la mitad. Registre el pico de cada una de las tres vistas de la

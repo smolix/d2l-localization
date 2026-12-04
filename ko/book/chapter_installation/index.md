@@ -10,8 +10,8 @@
 <!--en:c640e612-->
 ## 프레임워크 선택하기
 
-<!--en:f8172ba1 was=67f9fba9 from=en-2026.11.27-->
-특별히 선호하는 프레임워크가 없다면 이 책의 모든 장을 빠짐없이 지원하는 유일한 프레임워크인 **PyTorch**로 시작하기를 권장합니다. 기초편(:numref:`chap_preliminaries` 부터 :numref:`chap_rnn` 까지), 이미지 모델(:numref:`chap_cv`), 딥러닝을 위한 수학(:numref:`chap_mdl-linear-algebra` 부터 :numref:`chap_mdl-dynamics` 까지), 딥러닝을 위한 도구(:numref:`chap_appendix_tools`) 부는 네 가지 프레임워크(PyTorch, JAX, TensorFlow, MXNet) 모두로 구현되어 있습니다. 심화편(:numref:`chap_optimization` 부터 :numref:`chap_diffusion` 까지)은 PyTorch와 JAX로 구현되어 있으며, 언어 모델 부(:numref:`chap_lm_pretrained` 부터 시작)는 PyTorch로 구현되어 있습니다.
+<!--en:f8172ba1-->
+특별히 선호하는 프레임워크가 없다면 이 책의 모든 장을 빠짐없이 지원하는 유일한 프레임워크인 **PyTorch**로 시작하기를 권장합니다. 기초편(:numref:`chap_preliminaries` 부터 :numref:`chap_rnn` 까지), 이미지 모델(:numref:`chap_cv`), 딥러닝을 위한 수학(:numref:`chap_mdl-linear-algebra` 부터 :numref:`chap_mdl-dynamics` 까지), 딥러닝을 위한 도구(:numref:`chap_appendix_tools`) 부는 네 가지 프레임워크(PyTorch, JAX, TensorFlow, MXNet) 모두로 구현되어 있습니다. 심화편(:numref:`chap_optimization` 부터 :numref:`chap_diffusion` 까지)은 PyTorch와 JAX로 구현되어 있습니다[. 언어 모델 부(:numref:`chap_lm_pretrained` 부터 시작)는 PyTorch로 구현되어 있습니다]{.content-visible when-profile="staging"}.
 
 <!--en:654dccbc-->
 시작하는 데 특별한 하드웨어는 필요하지 않습니다. 초반 여러 장은 최신 노트북 컴퓨터의 CPU만으로도 쾌적하게 실행됩니다. GPU는 뒤쪽으로 가면서 더 큰 합성곱 신경망, 트랜스포머, 생성 모델을 훈련할 때 진가를 발휘합니다.

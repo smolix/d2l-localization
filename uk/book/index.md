@@ -28,8 +28,8 @@ pagetitle: "Занурення в глибоке навчання"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">Основи</a></h3>
 
-<!--en:59b0282a-->
-      <p class="range">Розділи 1&ndash;8 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
+<!--en:4c0e08d4-->
+      <p class="range">Розділи @@chapters:chapter_basics@@ &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:be1684eb-->
       <p>Почніть із цієї частини, якщо тільки знайомитеся з глибоким навчанням. Спершу ви розглянете тензори (tensors) й автоматичне диференціювання (automatic differentiation), а потім з нуля побудуєте лінійні моделі, багатошарові перцептрони (multilayer perceptrons), згорткові мережі (convolutional networks) і моделі послідовностей (sequence models).</p>
@@ -43,8 +43,8 @@ pagetitle: "Занурення в глибоке навчання"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">Поглиблені теми</a></h3>
 
-<!--en:6a65b2ac-->
-      <p class="range">Розділи 9&ndash;17 &middot; PyTorch, JAX</p>
+<!--en:635175f5-->
+      <p class="range">Розділи @@chapters:chapter_advanced@@ &middot; PyTorch, JAX</p>
 
 <!--en:4c83f596-->
       <p>Переходьте до цієї частини, коли впевнено навчатимете нейронні мережі. Ви розглянете сучасні методи оптимізації (аж до Muon), увагу (attention) й трансформери (transformers), моделі простору станів (state space models) від Mamba до гібридних архітектур, продуктивність графічних процесорів (GPU) і розподілене навчання (distributed training), навчання з підкріпленням (reinforcement learning, RL), генеративні змагальні мережі (generative adversarial networks, GANs) і дифузійні моделі (diffusion models).</p>
@@ -58,8 +58,8 @@ pagetitle: "Занурення в глибоке навчання"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">Мовні моделі</a> <span class="status">Готується</span></h3>
 
-<!--en:b3762f0f-->
-      <p class="range">Розділи 18&ndash;31 &middot; PyTorch</p>
+<!--en:f9dc4d16-->
+      <p class="range">Розділи @@chapters:chapter_language-models@@ &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
       <p>Простежте весь цикл створення передової великої мовної моделі (large language model) — від добору й підготовки даних (data curation) та попереднього навчання (pretraining) до післянавчання (post-training), створення інфраструктури й обслуговування запитів до моделі (serving).</p>
@@ -73,8 +73,8 @@ pagetitle: "Занурення в глибоке навчання"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">Математика для глибокого навчання</a></h3>
 
-<!--en:ff87c6d8-->
-      <p class="range">Розділи 33&ndash;38 &middot; PyTorch, JAX, TensorFlow, MXNet</p>
+<!--en:63502401-->
+      <p class="range">Розділи @@chapters:chapter_mathematics-for-deep-learning@@ &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:8bfbb669-->
       <p>Користуйтеся цією частиною як довідником або опрацюйте всі шість розділів — лінійну алгебру, математичний аналіз, оптимізацію, ймовірність і статистичне навчання (statistical learning), теорію інформації та динаміку.</p>
@@ -85,8 +85,11 @@ pagetitle: "Занурення в глибоке навчання"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">Читати онлайн</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">Завантажити PDF</a></p>
 
-<!--en:1f760e42-->
-  <p class="d2l-also">Дві інші частини ще оновлюються. <a href="chapter_image-models/index.html">Моделі зображень</a> (розділ 32, перенесений із першого видання, де він був присвячений комп’ютерному зору) плануємо повністю переписати й розширити. У частині <a href="chapter_attic/index.html">«Архів»</a> (розділи 40&ndash;44 про гауссівські процеси, оптимізацію гіперпараметрів і рекомендаційні системи) зібрано розділи першого видання, які ще не оновили для другого.</p>
+<!--en:cec41107-->
+  <p class="d2l-also">Три інші частини ще оновлюються. У частині <a href="chapter_language-models/index.html">«Мовні моделі»</a> (розділи @@chapters:chapter_language-models@@), поки пишуться її нові розділи, зібрано два розділи першого видання з обробки природної мови: про попереднє навчання подань тексту та про застосування. <a href="chapter_image-models/index.html">Моделі зображень</a> (розділ @@chapters:chapter_image-models@@, перенесений із першого видання, де він був присвячений комп’ютерному зору) плануємо повністю переписати й розширити. У частині <a href="chapter_attic/index.html">«Архів»</a> (розділи @@chapters:chapter_attic@@ про гауссівські процеси, оптимізацію гіперпараметрів і рекомендаційні системи) зібрано розділи першого видання, які ще не оновили для другого.</p>
+
+<!--en:86fdeeb1-->
+  <p class="d2l-also">Дві інші частини ще оновлюються. <a href="chapter_image-models/index.html">Моделі зображень</a> (розділ @@chapters:chapter_image-models@@, перенесений із першого видання, де він був присвячений комп’ютерному зору) плануємо повністю переписати й розширити. У частині <a href="chapter_attic/index.html">«Архів»</a> (розділи @@chapters:chapter_attic@@ про гауссівські процеси, оптимізацію гіперпараметрів і рекомендаційні системи) зібрано розділи першого видання, які ще не оновили для другого.</p>
 
 <!--en:0a2e274a-->
   <h2>Спробуйте виконати приклад</h2>
@@ -159,6 +162,9 @@ pagetitle: "Занурення в глибоке навчання"
 
 <!--en:d422d4fb-->
       <h3>Ще в роботі</h3>
+
+<!--en:968194ff-->
+        <li><strong><em>Мовні моделі</em>.</strong> Структуру частини визначено, але повні розділи ще належить написати. Поки вони не готові, частина містить розділи першого видання з обробки природної мови.</li>
 
 <!--en:0fe2d76e-->
         <li><strong><em>Мовні моделі</em>.</strong> Структуру частини визначено й плани розділів складено. Повні розділи ще належить написати. План уже можна прочитати, і ми будемо раді вашим відгукам.</li>

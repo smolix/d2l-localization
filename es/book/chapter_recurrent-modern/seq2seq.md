@@ -31,8 +31,8 @@ Más adelante, la abstracción del codificador-decodificador perduró en arquite
 <!--en:fdb729d2-->
 ## Puntuación de las traducciones
 
-<!--en:86beb8d3 was=cfad23db from=en-2026.11.27-->
-La evaluación humana es demasiado lenta para usarla en un bucle de entrenamiento. Por eso, los modelos de traducción automática se puntúan según la coincidencia léxica de $n$-gramas entre la traducción generada y una traducción de referencia. Los artículos de 2014 presentaron resultados con BLEU. Los benchmarks de evaluación actuales recomiendan en su lugar chrF, que compara caracteres :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`. Aquí implementamos ambas métricas y volvemos a usarlas en la :numref:`sec_lm_scoring`.
+<!--en:86beb8d3-->
+La evaluación humana es demasiado lenta para usarla en un bucle de entrenamiento. Por eso, los modelos de traducción automática se puntúan según la coincidencia léxica de $n$-gramas entre la traducción generada y una traducción de referencia. Los artículos de 2014 presentaron resultados con BLEU. Los benchmarks de evaluación actuales recomiendan en su lugar chrF, que compara caracteres :cite:`Popovic.2015,Kocmi.Federmann.Grundkiewicz.ea.2021`. Aquí implementamos ambas métricas[\ y volvemos a usarlas en la :numref:`sec_lm_scoring`]{.content-visible when-profile="staging"}.
 
 <!--en:555b3daa-->
 **chrF** elimina los espacios y compara $n$-gramas de caracteres de órdenes $n = 1, \ldots, 6$. Así evita depender de la tokenización y concede una puntuación parcial cuando dos palabras comparten la raíz o sus formas flexionadas casi coinciden. Para cada orden $n$, la precisión es la fracción de $n$-gramas de la traducción candidata que aparecen en la de referencia. La exhaustividad (recall) es la fracción de $n$-gramas de la referencia que aparecen en la candidata. Se usa la intersección de multiconjuntos `p & r` para limitar las coincidencias de los $n$-gramas repetidos al número de veces que aparecen en la referencia. Tras promediar por separado la precisión y la exhaustividad de los seis órdenes para obtener $P$ y $R$, chrF calcula la puntuación $F_\beta$:

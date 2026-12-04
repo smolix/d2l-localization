@@ -10,8 +10,8 @@
 <!--en:c640e612-->
 ## اختيار إطار العمل
 
-<!--en:f8172ba1 was=67f9fba9 from=en-2026.11.27-->
-إن لم يكن لديك تفضيل واضح من قبل فنوصي بالبدء بإطار العمل **PyTorch**، فهو الإطار الوحيد الذي يغطي كل فصول الكتاب. أجزاء الأساسيات (من :numref:`chap_preliminaries` إلى :numref:`chap_rnn`) ونماذج الصور (:numref:`chap_cv`) والرياضيات للتعلم العميق (من :numref:`chap_mdl-linear-algebra` إلى :numref:`chap_mdl-dynamics`) وأدوات التعلم العميق (:numref:`chap_appendix_tools`) منفذة بأطر العمل الأربعة كلها (PyTorch و JAX و TensorFlow و MXNet). أما جزء المواضيع المتقدمة (من :numref:`chap_optimization` إلى :numref:`chap_diffusion`) فمنفذ بإطاري PyTorch و JAX، وجزء النماذج اللغوية (ابتداءً من :numref:`chap_lm_pretrained`) منفذ بإطار PyTorch.
+<!--en:f8172ba1-->
+إن لم يكن لديك تفضيل واضح من قبل فنوصي بالبدء بإطار العمل **PyTorch**، فهو الإطار الوحيد الذي يغطي كل فصول الكتاب. أجزاء الأساسيات (من :numref:`chap_preliminaries` إلى :numref:`chap_rnn`) ونماذج الصور (:numref:`chap_cv`) والرياضيات للتعلم العميق (من :numref:`chap_mdl-linear-algebra` إلى :numref:`chap_mdl-dynamics`) وأدوات التعلم العميق (:numref:`chap_appendix_tools`) منفذة بأطر العمل الأربعة كلها (PyTorch و JAX و TensorFlow و MXNet). أما جزء المواضيع المتقدمة (من :numref:`chap_optimization` إلى :numref:`chap_diffusion`) فمنفذ بإطاري PyTorch و JAX[، وجزء النماذج اللغوية (ابتداءً من :numref:`chap_lm_pretrained`) منفذ بإطار PyTorch]{.content-visible when-profile="staging"}.
 
 <!--en:654dccbc-->
 لا تحتاج إلى عتاد متخصص لتبدأ: تعمل الفصول الأولى بسلاسة على وحدة CPU في أي حاسوب محمول حديث. وتصبح وحدة GPU ذات قيمة لاحقًا حين ندرب شبكات التفافية أكبر ومحولات ونماذج توليدية.

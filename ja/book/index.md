@@ -28,8 +28,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4bf28e07-->
       <h3><a href="chapter_basics/index.html">基礎</a></h3>
 
-<!--en:4c0e08d4 was=59b0282a from=en-2026.11.27-->
-      <p class="range">第 1〜8 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
+<!--en:4c0e08d4-->
+      <p class="range">第 @@chapters:chapter_basics@@ 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
 
 <!--en:be1684eb-->
       <p>深層学習を初めて学ぶ場合はここから始めるとよい。テンソルと自動微分から出発し、線形モデル、多層パーセプトロン、畳み込みネットワーク、系列モデルを一から構築する。</p>
@@ -43,8 +43,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:4f7fbf73-->
       <h3><a href="chapter_advanced/index.html">発展</a></h3>
 
-<!--en:635175f5 was=6a65b2ac from=en-2026.11.27-->
-      <p class="range">第 9〜17 章 &middot; PyTorch、JAX</p>
+<!--en:635175f5-->
+      <p class="range">第 @@chapters:chapter_advanced@@ 章 &middot; PyTorch、JAX</p>
 
 <!--en:4c83f596-->
       <p>ニューラルネットワークの訓練に慣れたら、このパートに進むとよい。現代的な最適化（Muon に至るまで）、アテンションと Transformer、状態空間モデル（Mamba からハイブリッドアーキテクチャまで）、GPU 性能と分散訓練、強化学習、GAN、拡散モデルを扱う。</p>
@@ -58,8 +58,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b027d070-->
       <h3><a href="chapter_language-models/index.html">言語モデル</a> <span class="status">準備中</span></h3>
 
-<!--en:f9dc4d16 was=b3762f0f from=en-2026.11.27-->
-      <p class="range">第 18〜31 章 &middot; PyTorch</p>
+<!--en:f9dc4d16-->
+      <p class="range">第 @@chapters:chapter_language-models@@ 章 &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
       <p>データキュレーションや事前学習から、事後学習、システム、サービングに至るまで、最先端の大規模言語モデルを構築するライフサイクル全体をたどる。</p>
@@ -73,8 +73,8 @@ pagetitle: "Dive into Deep Learning"
 <!--en:b8774da0-->
       <h3><a href="chapter_mathematics-for-deep-learning/index.html">深層学習のための数学</a></h3>
 
-<!--en:63502401 was=ff87c6d8 from=en-2026.11.27-->
-      <p class="range">第 33〜38 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
+<!--en:63502401-->
+      <p class="range">第 @@chapters:chapter_mathematics-for-deep-learning@@ 章 &middot; PyTorch、JAX、TensorFlow、MXNet</p>
 
 <!--en:8bfbb669-->
       <p>必要なときに参照するリファレンスとしても、線形代数、微分積分、最適化、確率と統計学習、情報理論、ダイナミクスの全 6 章を通読するテキストとしても活用できる。</p>
@@ -85,8 +85,11 @@ pagetitle: "Dive into Deep Learning"
 <!--en:efc80f3b-->
       <p class="links"><a href="chapter_mathematics-for-deep-learning/index.html">オンラインで読む</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf">PDF をダウンロード</a></p>
 
-<!--en:86fdeeb1 was=1f760e42 from=en-2026.11.27-->
-  <p class="d2l-also">ほかにも移行中のパートが 2 つある。<a href="chapter_image-models/index.html">画像モデル</a>（第 32 章、初版のコンピュータビジョンの章を引き継いだもの）は、全面的な書き直しと拡充を予定している。一方、<a href="chapter_attic/index.html">アーカイブ</a>（第 40〜44 章：ガウス過程、ハイパーパラメータ最適化、推薦システム）には、第 2 版向けにまだ更新されていない初版の章が保存されている。</p>
+<!--en:cec41107-->
+  <p class="d2l-also">ほかにも移行中のパートが 3 つある。<a href="chapter_language-models/index.html">言語モデル</a>（第 @@chapters:chapter_language-models@@ 章）には、新しい章を執筆している間、初版の自然言語処理の 2 章（テキスト表現の事前学習と、その応用）を収録している。<a href="chapter_image-models/index.html">画像モデル</a>（第 @@chapters:chapter_image-models@@ 章、初版のコンピュータビジョンの章を引き継いだもの）は、全面的な書き直しと拡充を予定している。一方、<a href="chapter_attic/index.html">アーカイブ</a>（第 @@chapters:chapter_attic@@ 章：ガウス過程、ハイパーパラメータ最適化、推薦システム）には、第 2 版向けにまだ更新されていない初版の章が保存されている。</p>
+
+<!--en:86fdeeb1-->
+  <p class="d2l-also">ほかにも移行中のパートが 2 つある。<a href="chapter_image-models/index.html">画像モデル</a>（第 @@chapters:chapter_image-models@@ 章、初版のコンピュータビジョンの章を引き継いだもの）は、全面的な書き直しと拡充を予定している。一方、<a href="chapter_attic/index.html">アーカイブ</a>（第 @@chapters:chapter_attic@@ 章：ガウス過程、ハイパーパラメータ最適化、推薦システム）には、第 2 版向けにまだ更新されていない初版の章が保存されている。</p>
 
 <!--en:0a2e274a-->
   <h2>実際の節を今すぐ体験</h2>
@@ -159,6 +162,9 @@ pagetitle: "Dive into Deep Learning"
 
 <!--en:d422d4fb-->
       <h3>執筆・改訂中</h3>
+
+<!--en:968194ff-->
+        <li><strong><em>言語モデル</em>：</strong>構成案は策定済みであり、各章の本文は今後執筆予定である。それまでの間、このパートには初版の自然言語処理の章を収録している。</li>
 
 <!--en:0fe2d76e-->
         <li><strong><em>言語モデル</em>：</strong>構成案とアウトラインが策定されており、各章の本文は今後執筆予定である。アウトラインは現在公開中であり、フィードバックを歓迎している。</li>

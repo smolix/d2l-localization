@@ -127,8 +127,12 @@ Bevor Bibliotheken für kollektive Operationen zum Standard wurden, fasste man b
 <!--en:8defd137-->
 ### Schnittstellen für Parallelität und die Verteilung auf mehrere Rechner
 
-<!--en:186506b2 was=31051db4 from=en-2026.11.27-->
-In PyTorch steht für jede Parallelisierungsstrategie auf einem Gerätegitter eine Schnittstelle bereit, die sich mit den anderen kombinieren lässt (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`). In JAX beschreibt man alle Strategien deklarativ durch die Platzierung von Arrays auf einem Gitter mit benannten Achsen. GSPMD oder Shardy übernimmt die Kompilierung :cite:`Xu.Lee.Chen.ea.2021`. Der Buchteil über Sprachmodelle behandelt Tensor-, Pipeline- und Expertenparallelität über mehrere Rechner hinweg :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021` (:numref:`chap_lm_parallelism`) sowie das Training mit fp8 :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024` (:numref:`sec_lm_low_precision`). Dort behandeln wir auch kontinuierliches Batching und PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` (:numref:`chap_lm_serving`) sowie die Quantisierung der Gewichte (:numref:`chap_lm_compression`).
+<!--en:186506b2-->
+In PyTorch steht für jede Parallelisierungsstrategie auf einem Gerätegitter eine Schnittstelle bereit, die sich mit den anderen kombinieren lässt (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`, `torch.distributed.pipelining`). In JAX beschreibt man alle Strategien deklarativ durch die Platzierung von Arrays auf einem Gitter mit benannten Achsen. GSPMD oder Shardy übernimmt die Kompilierung :cite:`Xu.Lee.Chen.ea.2021`. Tensor-, Pipeline- und Expertenparallelität über mehrere Rechner hinweg
+[(:numref:`chap_lm_parallelism`)]{.content-visible when-profile="staging"} :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`, das Training mit fp8
+[(:numref:`sec_lm_low_precision`)]{.content-visible when-profile="staging"} :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`, kontinuierliches Batching und PagedAttention
+[(:numref:`chap_lm_serving`)]{.content-visible when-profile="staging"} :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` sowie die Quantisierung der Gewichte
+[(:numref:`chap_lm_compression`)]{.content-visible when-profile="staging"} [sind Gegenstand des Teils über Sprachmodelle, der sich derzeit in Vorbereitung befindet]{.content-hidden when-profile="staging"}[behandeln wir im Teil über Sprachmodelle]{.content-visible when-profile="staging"}.
 
 <!--en:191246a0-->
 [Diskussion](https://d2l.discourse.group/t/36854)

@@ -343,8 +343,9 @@ Das Trainingsziel hat nun ein endliches Optimum. Ein mit Glättung trainiertes M
 <!--en:19e6ffa3-->
 ### Wissensdestillation
 
-<!--en:9ca9621d was=29956a40 from=en-2026.11.27-->
-Weiche Zielverteilungen kann auch ein anderes trainiertes Modell liefern. Bei der *Wissensdestillation* (knowledge distillation) :cite:`Hinton.Vinyals.Dean.2015` lernt ein kompaktes Netz als *Schüler*, ein größeres Netz, den *Lehrer*, nachzuahmen. In :numref:`sec_lm_distillation` kommt dieses Verfahren bei Sprachmodellen zum Einsatz. Der Schüler lernt anhand der gesamten Wahrscheinlichkeitsverteilung des Lehrers über die Klassen statt anhand eines One-Hot-Labels. Eine handgeschriebene „2“ ähnelt einer „7“ viel stärker als einer „0“. Ein One-Hot-Label verwirft diese Information, doch die Logits des Lehrers für die falschen Klassen enthalten sie. (Aufgabe :exref:`ex_mdl-information-theory-label-smoothing` fragt, warum ein mit Label-Smoothing trainierter Lehrer weniger von dieser Information weitergibt.)
+<!--en:9ca9621d-->
+Weiche Zielverteilungen kann auch ein anderes trainiertes Modell liefern. Bei der *Wissensdestillation* (knowledge distillation) :cite:`Hinton.Vinyals.Dean.2015` lernt ein kompaktes Netz als *Schüler*, ein größeres Netz, den *Lehrer*, nachzuahmen.
+[In :numref:`sec_lm_distillation` kommt dieses Verfahren bei Sprachmodellen zum Einsatz.]{.content-visible when-profile="staging"} Der Schüler lernt anhand der gesamten Wahrscheinlichkeitsverteilung des Lehrers über die Klassen statt anhand eines One-Hot-Labels. Eine handgeschriebene „2“ ähnelt einer „7“ viel stärker als einer „0“. Ein One-Hot-Label verwirft diese Information, doch die Logits des Lehrers für die falschen Klassen enthalten sie. (Aufgabe :exref:`ex_mdl-information-theory-label-smoothing` fragt, warum ein mit Label-Smoothing trainierter Lehrer weniger von dieser Information weitergibt.)
 
 <!--en:052d96e4-->
 Wie bei jeder festen Zielverteilung erreicht der Verlust sein Minimum, wenn der Schüler die Zielverteilung selbst reproduziert. Die Zerlegung :eqref:`eq_mdl-ce_decomp` liefert hier also keine neue Erkenntnis. Erklärungsbedürftig ist die Skalierung des Verlusts durch einen auf den ersten Blick willkürlichen Faktor.

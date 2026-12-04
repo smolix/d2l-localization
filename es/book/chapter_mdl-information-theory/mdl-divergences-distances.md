@@ -515,10 +515,11 @@ es una distribución a posteriori con un factor de normalización intratable, po
 lo que minimiza $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}}\|P)$ sobre
 aproximaciones tratables $Q_{\boldsymbol{\theta}}$.
 
-<!--en:386d2ddd was=ef060cc4 from=en-2026.11.27-->
+<!--en:386d2ddd-->
 Sin embargo, cuando disponemos de muestras y densidades en ambos lados, el
 sentido se convierte en una verdadera decisión de diseño. Una red estudiante
-destilada a partir de un maestro (:numref:`sec_lm_distillation`) se extiende
+destilada a partir de un maestro
+[(:numref:`sec_lm_distillation`)]{.content-visible when-profile="staging"} se extiende
 para abarcar todo lo que el maestro podría decir cuando este va primero, y se
 concentra en las salidas más probables del maestro cuando el estudiante va
 primero. De manera similar, la penalización KL de la :numref:`sec_regularized`
