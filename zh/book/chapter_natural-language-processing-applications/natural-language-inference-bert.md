@@ -14,7 +14,7 @@
 ## 加载预训练 BERT
 
 <!--en:26ab05de-->
-我们已经在 :numref:`sec_bert-dataset` 和 :numref:`sec_bert-pretraining`WikiText-2 数据集上预训练 BERT（注意，原始的 BERT 模型是在更大的语料库上预训练的）。正如在 :numref:`sec_bert-pretraining` 中所讨论的，原始的 BERT 模型有数以亿计的参数。在下面，我们提供了两个版本的预训练的 BERT：“bert.base”与原始的 BERT 基础模型一样大，需要大量的计算资源才能进行微调，而“bert.small”是一个小版本，以便于演示。
+我们已经在 :numref:`sec_bert-dataset` 和 :numref:`sec_bert-pretraining` 中的 WikiText-2 数据集上预训练 BERT（注意，原始的 BERT 模型是在更大的语料库上预训练的）。正如在 :numref:`sec_bert-pretraining` 中所讨论的，原始的 BERT 模型有数以亿计的参数。在下面，我们提供了两个版本的预训练的 BERT：“bert.base”与原始的 BERT 基础模型一样大，需要大量的计算资源才能进行微调，而“bert.small”是一个小版本，以便于演示。
 
 <!--en:02d5fdb9-->
 两个预训练 BERT 模型均包含一个定义词表的“vocab.json”文件和一个存放预训练参数的“pretrained.params”文件。下面实现 `load_pretrained_model` 函数加载预训练 BERT 参数。
