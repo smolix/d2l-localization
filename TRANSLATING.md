@@ -127,6 +127,10 @@ language's word order requires another (then name the block in NOTES):
 | HTML tags and comments | `<span class="…">`, `<!-- … -->` |
 | Results, units, identifiers | `92.3%`, `24 GiB`, `RTX 4090`, `GPT-2` |
 
+A role ends at its closing backtick: follow it with a space or punctuation,
+never a letter or digit (``:numref:`sec_x` 中的 WikiText-2``, not
+``:numref:`sec_x`WikiText-2``, which pandoc reads as one label).
+
 What you **do** translate inside these constructs: the visible text of a link
 (`[this text](url)`), image captions (`![this text](path)`), the text of a
 kicker (`[this text]{.kicker}`), and a slide title attribute

@@ -499,6 +499,9 @@ Errors (an answer with an error is rejected):
 - a reference role or inline math set directly against a CJK letter
   (``:numref:`x`で``: pandoc does not recognise the role; full-width
   punctuation such as （） is fine);
+- a role directly followed by a letter, digit or underscore
+  (``:numref:`sec_x`WikiText-2``: pandoc reads the character as part of the
+  label, an undefined reference that fails the part PDFs);
 - bidi control characters, a closing `$` followed by a digit.
 
 Warnings: protected tokens in a different order (Japanese is verb-final; a NOTE

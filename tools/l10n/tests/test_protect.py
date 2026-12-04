@@ -41,6 +41,17 @@ class TestCheck(unittest.TestCase):
         self.assertTrue(any(e.startswith('math tokens differ') for e in errors))
         self.assertTrue(any(e.startswith('ref tokens differ') for e in errors))
 
+    def test_role_glued_to_next_word(self):
+        en = 'We pretrained BERT in :numref:`sec_bert-pretraining` on WikiText-2.'
+        bad = '我们在 :numref:`sec_bert-pretraining`WikiText-2 数据集上预训练了 BERT。'
+        good = '我们在 :numref:`sec_bert-pretraining` 中的 WikiText-2 数据集上预训练了 BERT。'
+        self.assertTrue(any(e.startswith('role glued') for e in self.check(bad, en)[0]))
+        self.assertFalse(any(e.startswith('role glued') for e in self.check(good, en)[0]))
+        # punctuation after a role is fine (German, Chinese full-width)
+        for tr in ('BERT (:numref:`sec_bert-pretraining`), WikiText-2.',
+                   'BERT（:numref:`sec_bert-pretraining`）WikiText-2。'):
+            self.assertFalse(any(e.startswith('role glued') for e in self.check(tr, en)[0]), tr)
+
     def test_order_is_warning_by_default(self):
         en = 'Compare $a$ with $b$.'
         tr = '$b$ と $a$ を比べます。'

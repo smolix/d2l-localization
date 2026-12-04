@@ -101,6 +101,20 @@ def cjk_adjacent(text: str, mode: str = 'letters') -> list:
     return bad
 
 
+def role_glued(text: str) -> list:
+    """Roles (:numref:, :ref:, :eqref:, :cite:, ...) directly followed by a
+    letter, digit or underscore. Pandoc reads such a character as part of the
+    label (``:numref:`sec_x`WikiText-2`` becomes @sec-xWikiText-2, an undefined
+    reference that fails the part PDFs). CJK letters are cjk_adjacent's."""
+    bad = []
+    for t in tokens(text):
+        if t.cls == 'ref' and t.end < len(text):
+            ch = text[t.end]
+            if (ch.isalnum() or ch == '_') and not _CJK_LETTER_RE.match(ch):
+                bad.append(t.text + ch)
+    return bad
+
+
 @dataclass
 class Token:
     cls: str
@@ -258,6 +272,11 @@ def check_block(kind: str, english: str, tr: str, opts: CheckOptions | None = No
                         '"(padding)"): ' + _short(GLOSS_LABEL_RE.search(tr).group(0), 30))
     if closing_dollar_digit(tr) and not closing_dollar_digit(english):
         errors.append('closing $ followed by a digit: ' + _short(closing_dollar_digit(tr)[0]))
+
+    glued = role_glued(tr)
+    if glued and not role_glued(english):
+        errors.append('role glued to the next word (add a space): '
+                      + ' '.join(_short(x, 40) for x in glued[:3]))
 
     adj = cjk_adjacent(tr, opts.cjk_adjacent)
     if adj:
