@@ -25,6 +25,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - absolute discounting → απόλυτη έκπτωση — η απόλυτη έκπτωση (παράμετρος έκπτωσης $D$ στην εξομάλυνση Kneser–Ney)
 - absolutely continuous → απολύτως συνεχής — απολύτως συνεχής ως προς το μήκος
 - absolutely integrable → απολύτως ολοκληρώσιμος — απολύτως ολοκληρώσιμη συνάρτηση
+- absorbing kernel → απορροφητικός πυρήνας — ο απορροφητικός πυρήνας (διακριτή διάχυση με μάσκα)
 - absorbing state → απορροφητική κατάσταση — η απορροφητική κατάσταση
 - abstention / abstain → αποχή / απέχω — η αποχή από πρόβλεψη (στη θεωρία αποφάσεων)
 - abstraction (software) → αφαίρεση — η αφαίρεση, οι αφαιρέσεις
@@ -68,6 +69,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - amortized variational inference / amortized encoder → αποσβεσμένη μεταβολική συμπερασματολογία / αποσβεσμένος κωδικοποιητής — σε συμφωνία με amortize → αποσβένω
 - AMSGrad → AMSGrad — ο AMSGrad (αρσενικό, ως όνομα βελτιστοποιητή· el/style.md §5.2)
 - analysis of variance → ανάλυση διακύμανσης — η ανάλυση διακύμανσης
+- ancestral chain → προγονική αλυσίδα — η προγονική αλυσίδα
 - ankle boot (Fashion-MNIST) → μποτάκι — το μποτάκι, τα μποτάκια (παράλληλα προς σανδάλι και αθλητικό παπούτσι)
 - anneal / annealed (learning rate schedule) → απομείωση / απομειωμένος — απομειωμένο πρόγραμμα ρυθμού μάθησης (μη απομειωμένο = un-annealed· διακρίνεται από την ανόπτηση συνημιτόνου = cosine annealing)
 - annulus → κυκλικός δακτύλιος — ο κυκλικός δακτύλιος
@@ -115,6 +117,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - autoregressive → αυτοπαλίνδρομος — αυτοπαλίνδρομη γλωσσική μοντελοποίηση, αυτοπαλίνδρομο μοντέλο
 - autotuning → αυτόματος συντονισμός — ο αυτόματος συντονισμός
 - auxiliary-loss balancing → εξισορρόπηση μέσω βοηθητικής απώλειας — η εξισορρόπηση μέσω βοηθητικής απώλειας (εξισορρόπηση φορτίου σε αρχιτεκτονικές MoE)
+- average velocity → μέση ταχύτητα — η μέση ταχύτητα $\bar{\mathbf{u}}(\mathbf{x}_t, s, t)$
 - averaged iterate → μέσο επαναληπτικό σημείο — το μέσο επαναληπτικό σημείο $\bar{\mathbf{x}}_K$
 - axial RoPE → αξονική RoPE — η αξονική 2D RoPE (θηλυκό, όπως η RoPE)
 - backbone (model) → κορμός — ο κορμός, οι κορμοί όρασης (vision backbones)
@@ -289,6 +292,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - classifier → ταξινομητής — ο ταξινομητής (γραμμικός/νευρωνικός ταξινομητής)
 - classifier two-sample test → έλεγχος δύο δειγμάτων με ταξινομητή — ο έλεγχος δύο δειγμάτων με ταξινομητή
 - classifier-free guidance → καθοδήγηση χωρίς ταξινομητή — η καθοδήγηση χωρίς ταξινομητή
+- classifier-free guidance (CFG) → καθοδήγηση χωρίς ταξινομητή (CFG) — η καθοδήγηση χωρίς ταξινομητή
 - clip / clipping (numerical) → αποκοπή / αποκόπτω — η αποκοπή τιμών σε διάστημα (π.χ. αποκοπή στο $[-1, 1]$ με την `np.clip`· διακρίνεται από τον ψαλιδισμό κλίσεων/βαρών)
 - closed form → κλειστή μορφή — σε κλειστή μορφή, λύση κλειστής μορφής
 - closed under (algebra) → κλειστός ως προς — ιδιότητες κλειστότητας (closure properties)
@@ -353,6 +357,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - conjugate (prior) → συζυγής — συζυγής εκ των προτέρων κατανομή (με επεξήγηση conjugate στην πρώτη εμφάνιση)
 - conjugate transpose → συζυγής ανάστροφος — ο συζυγής ανάστροφος $\mathbf{A}^*$, $\mathbf{x}^*$
 - conservative field → συντηρητικό πεδίο — το συντηρητικό πεδίο (γενίκευση της παραγώγου για μη λείες συναρτήσεις)
+- consistency distillation → απόσταξη συνέπειας — η απόσταξη συνέπειας
+- consistency model → μοντέλο συνέπειας — το μοντέλο συνέπειας
 - constant predictor → σταθερό μοντέλο πρόβλεψης — το σταθερό μοντέλο πρόβλεψης
 - constraint qualification → συνθήκη κανονικότητας περιορισμών — η συνθήκη κανονικότητας περιορισμών (με επεξήγηση constraint qualification στην πρώτη εμφάνιση)
 - container (file format) → περιέκτης — ο περιέκτης τανυστών (διακρίνεται από το container λογισμικού/Docker)
@@ -460,6 +466,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - delta rule → κανόνας δέλτα — ο κανόνας δέλτα (Widrow–Hoff)
 - delta update rule → κανόνας ενημέρωσης δέλτα — ο κανόνας ενημέρωσης δέλτα
 - demonstration (imitation learning) → επίδειξη — η επίδειξη, οι επιδείξεις
+- denoiser / denoising → αποθορυβοποιητής / αποθορυβοποίηση — ο αποθορυβοποιητής, η αποθορυβοποίηση
 - dense block → πυκνό μπλοκ — το πυκνό μπλοκ (DenseNet)
 - dense prediction → πυκνή πρόβλεψη — η πυκνή πρόβλεψη
 - density ratio / log-density ratio → λόγος πυκνοτήτων / λογαριθμικός λόγος πυκνοτήτων — ο (λογαριθμικός) λόγος πυκνοτήτων $\log(p/q)$
@@ -488,7 +495,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - differential calculus → διαφορικός λογισμός — ο διαφορικός λογισμός
 - differential entropy → διαφορική εντροπία — η διαφορική εντροπία
 - differential method → διαφορική μέθοδος — η διαφορική μέθοδος ($df = \langle \nabla f, d\mathbf{X}\rangle$)
-- diffusion model → μοντέλο διάχυσης — το μοντέλο διάχυσης
+- diffusion model → μοντέλο διάχυσης — το μοντέλο διάχυσης, τα μοντέλα διάχυσης
 - digamma function → συνάρτηση διγάμμα — η συνάρτηση διγάμμα $\psi$
 - dilution (smoothing) → αραίωση — η αραίωση των παρατηρημένων μετρήσεων από ψευδομετρήσεις Laplace
 - dimension → διάσταση — η διάσταση, οι διαστάσεις
@@ -496,6 +503,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Dirichlet distribution → κατανομή Dirichlet — η κατανομή Dirichlet (ελληνικό ουσιαστικό + λατινικό επώνυμο)
 - Dirichlet–Multinomial → Dirichlet–πολυωνυμική — συζυγές ζεύγος Dirichlet–πολυωνυμική
 - discounted state-occupancy distribution → προεξοφλημένη κατανομή κατάληψης καταστάσεων — η προεξοφλημένη κατανομή κατάληψης καταστάσεων $d_\gamma^\pi$
+- discrete diffusion → διακριτή διάχυση — η διακριτή διάχυση
 - discrete GPU → διακριτή GPU — η διακριτή GPU, οι διακριτές GPU
 - discrete uniform distribution → διακριτή ομοιόμορφη κατανομή — η διακριτή ομοιόμορφη κατανομή
 - discretization error → σφάλμα διακριτοποίησης — το σφάλμα διακριτοποίησης
@@ -507,6 +515,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - distinct-n / distinct-3 → distinct-n / distinct-3 — το distinct-n, το distinct-3 (όνομα μετρικής σε λατινική γραφή· el/style.md §5.1)
 - distortion (random projection) → παραμόρφωση — relative distance error in JL projection
 - distributed sampler → κατανεμημένος δειγματολήπτης — ο κατανεμημένος δειγματολήπτης
+- distribution matching distillation (DMD) → απόσταξη ταιριάσματος κατανομών (DMD) — η απόσταξη ταιριάσματος κατανομών
 - distribution-free → ανεξάρτητος από την κατανομή — φράγματα ανεξάρτητα από την κατανομή
 - divergence (vector calculus) → απόκλιση — η απόκλιση διανυσματικού πεδίου
 - docstring → docstring — το docstring, τα docstrings (ουδέτερο, αμετάβλητο με αγγλικό πληθυντικό -s· el/style.md §5.2)
@@ -660,6 +669,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - float32 / float64 → float32 / float64 — ουδέτερο (το float32, το float64, παράλληλα προς fp32/fp64· el/style.md §5.2)
 - floor (performance time model) → κατώφλι — το κατώφλι χρόνου, μοντέλο χρόνου τριών κατωφλίων (παράλληλα προς memory floor → κατώφλι μνήμης και step floor → κατώφλι βημάτων)
 - FLOP / FLOPs → FLOP — το FLOP, τα FLOP (ακρωνύμιο, χωρίς -s στον πληθυντικό· el/style.md §5.2)
+- flow map → απεικόνιση ροής — η απεικόνιση ροής $\Phi_{t \to s}$
 - flow matching → ταίριασμα ροής — το ταίριασμα ροής
 - flow model → μοντέλο ροής — το μοντέλο ροής
 - fluctuation (sampling) → κύμανση — η κύμανση, οι δειγματοληπτικές κυμάνσεις (ώστε η «διακύμανση» να παραμένει αποκλειστικά για το variance)
@@ -672,6 +682,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - forward error → εμπρόσθιο σφάλμα — το εμπρόσθιο σφάλμα (παράλληλα προς οπίσθιο σφάλμα = backward error)
 - forward Euler / backward Euler → εμπρόσθιος κανόνας Euler / οπίσθιος κανόνας Euler — μέθοδοι διακριτοποίησης ODE (el/style.md §8)
 - forward KL divergence → εμπρόσθια απόκλιση KL — και εμπρόσθια προβολή KL (forward KL projection)
+- forward posterior → εμπρόσθια εκ των υστέρων κατανομή — η εμπρόσθια εκ των υστέρων κατανομή $q(\mathbf{x}_{k-1} \mid \mathbf{x}_k, \mathbf{x}_0)$
 - forward-over-reverse → εμπρόσθια επί ανάστροφης — εμπρόσθια επί ανάστροφης λειτουργία (υπολογισμός γινομένων εσσιανού–διανύσματος)
 - foundation model → θεμελιώδες μοντέλο — το θεμελιώδες μοντέλο
 - four-cell example → παράδειγμα των τεσσάρων κελιών — το παράδειγμα των τεσσάρων κελιών
@@ -952,6 +963,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - Laplacian → λαπλασιανή — η λαπλασιανή βαθμωτής συνάρτησης
 - latency-bound → περιορισμένος από την καθυστέρηση — παράλληλα προς περιορισμένος από το εύρος ζώνης (bandwidth-bound) και περιορισμένος από τον υπολογισμό (compute-bound)
 - latent autoregressive model → λανθάνον αυτοπαλίνδρομο μοντέλο — το λανθάνον αυτοπαλίνδρομο μοντέλο (και λανθάνουσα σύνοψη = latent summary, λανθάνουσα κατάσταση = latent state)
+- latent diffusion → λανθάνουσα διάχυση — η λανθάνουσα διάχυση
 - launcher (host kernel dispatch) → εκκινητής — ο εκκινητής του κεντρικού υπολογιστή, μοντέλο ενός εκκινητή
 - law of the unconscious statistician (LOTUS) → νόμος του ασυνείδητου στατιστικολόγου (LOTUS) — ο νόμος του ασυνείδητου στατιστικολόγου
 - layer scale → κλίμακα επιπέδου — η κλίμακα επιπέδου (το εκπαιδεύσιμο ανά κανάλι διάνυσμα $\boldsymbol{\gamma}$ στο ConvNeXt· διακρίνεται από την κλίμακα της κανονικοποίησης παρτίδας)
@@ -1414,6 +1426,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - primitive (automatic differentiation) → πρωτογενής συνάρτηση / πρωτογενής πράξη — η πρωτογενής συνάρτηση, οι πρωτογενείς πράξεις (διακρίνεται από στοιχειώδης συνάρτηση/πράξη = elementary function/operation)
 - principal direction → κύρια κατεύθυνση — η κύρια κατεύθυνση, οι κύριες κατευθύνσεις (παράλληλα προς κύριος άξονας = principal axis)
 - PRNG → PRNG — η PRNG, οι PRNG (θηλυκό, από το «γεννήτρια ψευδοτυχαίων αριθμών», χωρίς -s στον πληθυντικό· el/style.md §5.2)
+- probability-flow ODE → ODE ροής πιθανότητας — η ODE ροής πιθανότητας
 - probit model → μοντέλο probit — το μοντέλο probit (el/style.md §5.3)
 - Procrustes (problem) → Προκρούστης — πρόβλημα του Προκρούστη (αρχαιοελληνικό όνομα, el/style.md §8)
 - product rule (probability) → κανόνας του γινομένου — ο κανόνας του γινομένου
@@ -1487,6 +1500,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - referee classifier → ταξινομητής διαιτητής — ο ανεξάρτητος ταξινομητής διαιτητής
 - refit → επαναπροσαρμογή — η επαναπροσαρμογή παραμέτρων (σε συμφωνία με fit → προσαρμογή)
 - reflect padding → συμπλήρωση με ανάκλαση — η συμπλήρωση με ανάκλαση (επίσης κατοπτρική συμπλήρωση = mirror padding)
+- reflow → επαναρροή — η επαναρροή (Reflow)
 - regime (optimization / scaling) → καθεστώς — το καθεστώς (καθεστώς μικρών/μεγάλων παρτίδων)
 - register (hardware) → καταχωρητής — ο καταχωρητής, οι καταχωρητές εντός chip (με η· διακρίνεται από την καταχώριση παραμέτρων = parameter registration)
 - register / registration (framework parameters) → καταχωρίζω / καταχώριση — καταχώριση παραμέτρων (με ι)
@@ -1779,6 +1793,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - stochastic weight averaging / SWA → στοχαστικός μέσος όρος βαρών / SWA — ο στοχαστικός μέσος όρος βαρών, ο SWA (αρσενικό, χωρίς -s στον πληθυντικό· el/style.md §5.2)
 - stochastic-gradient Langevin dynamics → δυναμική Langevin στοχαστικής κλίσης — η δυναμική Langevin στοχαστικής κλίσης
 - stop word → λέξη παύσης — οι λέξεις παύσης (με επεξήγηση stop words στην πρώτη εμφάνιση)
+- stop-gradient → διακοπή κλίσης — η διακοπή κλίσης $\mathrm{sg}[\cdot]$
 - stopping harness → υποδομή τερματισμού — η υποδομή τερματισμού (σε αντιστοιχία με την υποδομή εκπαίδευσης = training harness)
 - stopping time → χρόνος διακοπής — ο χρόνος διακοπής (διάμεσος χρόνος διακοπής = median stopping time)
 - straight-through estimator / STE → εκτιμητής απευθείας διέλευσης / STE — ο εκτιμητής απευθείας διέλευσης (με επεξήγηση straight-through estimator στην πρώτη εμφάνιση· σε συμφωνία με το όρος απευθείας διέλευσης = feedthrough term)
@@ -1984,6 +1999,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - variance floor → κατώφλι διακύμανσης — το κατώφλι διακύμανσης (παράλληλα προς floor → κατώφλι)
 - variance inflation factor → παράγοντας διόγκωσης της διακύμανσης — ο παράγοντας διόγκωσης της διακύμανσης $1 + (m-1)\rho$
 - variance proxy → υποκατάστατο διακύμανσης — το υποκατάστατο διακύμανσης (με επεξήγηση variance proxy στην πρώτη εμφάνιση)
+- variance-exploding (VE) → έκρηξης διακύμανσης (VE) — η οπτική / διαδρομή έκρηξης διακύμανσης
+- variance-preserving (VP) → διατήρησης διακύμανσης (VP) — η διαδρομή διατήρησης διακύμανσης (VP)
 - variational bound → μεταβολικό φράγμα — τα μεταβολικά φράγματα (παράλληλα προς μεταβολική ανισότητα = variational inequality)
 - variational inequality → μεταβολική ανισότητα — η μεταβολική ανισότητα (μεταβολική ανισότητα αμβλείας γωνίας)
 - vector-valued map → διανυσματική απεικόνιση — η διανυσματική απεικόνιση
