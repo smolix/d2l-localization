@@ -1,0 +1,29 @@
+# Notes on chapter_transformers/vision-transformer.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:42 UTC)
+
+- 53060e18: Hindi SOV syntax reorders inline tokens.
+- 3ac60a92: Hindi SOV syntax reorders inline tokens.
+- 4bc4497f: Hindi SOV syntax reorders inline tokens.
+- a7eda102: Hindi SOV syntax reorders inline tokens.
+- 47ddf104: Hindi SOV syntax reorders inline tokens.
+- ff8ef1e7: Hindi SOV syntax reorders inline tokens.
+- c6cefe6e: Hindi SOV syntax reorders inline tokens.
+- 6073c5ae: Hindi SOV syntax reorders inline tokens.
+- 72056fdd: Hindi SOV syntax reorders inline tokens.
+- bdde23ef: Hindi SOV syntax reorders inline tokens.
+- e72d1820: Hindi SOV syntax reorders inline tokens.
+- 6f578e53: Hindi SOV syntax reorders inline tokens.
+- afff07f5: Hindi SOV syntax reorders inline tokens.
+- 0ca42c37: Hindi SOV syntax reorders inline tokens.
+- 9df0869b: Hindi SOV syntax reorders inline tokens.
+- f90e7eca: Hindi SOV syntax reorders inline tokens.
+- 45fd7828: Hindi SOV syntax reorders inline tokens.
+- af71198f: Hindi SOV syntax reorders inline tokens.
+- 39b3df14: Hindi SOV syntax reorders inline tokens.
+- c5aee1f6: Hindi SOV syntax reorders inline tokens.
+- c7c1d11e: Hindi SOV syntax reorders inline tokens.
+- afeed5a0: Hindi SOV syntax reorders inline tokens.
+- 19eacaf6: Hindi SOV syntax reorders inline tokens.
+- c6fa6769: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 53060e18: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 72ac6143: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- eed762ac: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

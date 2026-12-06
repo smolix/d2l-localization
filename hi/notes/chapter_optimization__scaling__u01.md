@@ -1,0 +1,37 @@
+# Notes on chapter_optimization/scaling.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 4a3d2cb3: Hindi SOV syntax reorders inline tokens.
+- c36434dd: Hindi SOV syntax reorders inline tokens.
+- 7e2c9b92: Hindi SOV syntax reorders inline tokens.
+- e97b1233: Hindi SOV syntax reorders inline tokens.
+- cf023828: Hindi SOV syntax reorders inline tokens.
+- 5b165635: Hindi SOV syntax reorders inline tokens.
+- 97b482bf: Hindi SOV syntax reorders inline tokens.
+- 9c11ca1e: Hindi SOV syntax reorders inline tokens.
+- 3045c227: Hindi SOV syntax reorders inline tokens.
+- 7ed835f9: Hindi SOV syntax reorders inline tokens.
+- d90f09c6: Hindi SOV syntax reorders inline tokens.
+- e4399e60: Hindi SOV syntax reorders inline tokens.
+- f73ce608: Hindi SOV syntax reorders inline tokens.
+- c4ffb6a5: Hindi SOV syntax reorders inline tokens.
+- 331675f0: Hindi SOV syntax reorders inline tokens.
+- 31e73122: Hindi SOV syntax reorders inline tokens.
+- 5fa92e00: Hindi SOV syntax reorders inline tokens.
+- efdd57f4: Hindi SOV syntax reorders inline tokens.
+- c9a3266a: Hindi SOV syntax reorders inline tokens.
+- d1d6637e: Hindi SOV syntax reorders inline tokens.
+- 07670065: Hindi SOV syntax reorders inline tokens.
+- 536ba6fc: Hindi SOV syntax reorders inline tokens.
+- 1dcaade6: Hindi SOV syntax reorders inline tokens.
+- 33500d1b: Hindi SOV syntax reorders inline tokens.
+- 64f9204f: Hindi SOV syntax reorders inline tokens.
+- 5a39ad1e: Hindi SOV syntax reorders inline tokens.
+- 182b8649: Hindi SOV syntax reorders inline tokens.
+- c12733f2: Hindi SOV syntax reorders inline tokens.
+- a870f9d8: Hindi SOV syntax reorders inline tokens.
+- c317d270: Hindi SOV syntax reorders inline tokens.
+- 5f7b6c9b: Hindi SOV syntax reorders inline tokens.
+- 8e8b183f: Hindi SOV syntax reorders inline tokens.
+- e70900c8: Hindi SOV syntax reorders inline tokens.
+- c63cee1e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c5a222f8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

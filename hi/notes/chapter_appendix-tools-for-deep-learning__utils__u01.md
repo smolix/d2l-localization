@@ -1,0 +1,25 @@
+# Notes on chapter_appendix-tools-for-deep-learning/utils.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 82a4415a: Hindi SOV syntax reorders inline tokens.
+- 8da75a69: Hindi SOV syntax reorders inline tokens.
+- b2003c72: Hindi SOV syntax reorders inline tokens.
+- 2f14ccf6: Hindi SOV syntax reorders inline tokens.
+- 6dab85d5: Hindi SOV syntax reorders inline tokens.
+- 331fb100: Hindi SOV syntax reorders inline tokens.
+- 292e2397: Hindi SOV syntax reorders inline tokens.
+- d31c7403: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8c7c700c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 614c641d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 65ea0bc6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5cefc575: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6d02b03e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8ef60936: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f2d42956: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b8f09b09: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ba9c4cc4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 82a4415a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 53350ec9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 243bd110: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9a0bc8f2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9bf3fd5a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 292e2397: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

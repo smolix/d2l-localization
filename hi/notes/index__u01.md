@@ -1,3 +1,24 @@
-# Notes on index.md#u01 (gemini gemini-4-neon (default), 2026-12-04 19:38 UTC)
+# Notes on index.md#u01 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
 
-- 515146de: natural Hindi places 70+ countries before 500+ universities
+- 49d5f113: Refined Hindi terminology/orthography per hi/style.md.
+- d8c21546: Refined Hindi terminology/orthography per hi/style.md.
+- d0d563e2: Refined Hindi terminology/orthography per hi/style.md.
+- 572835d9: Refined Hindi terminology/orthography per hi/style.md.
+- 48c3ed3b: Refined Hindi terminology/orthography per hi/style.md.
+- a428841a: Refined Hindi terminology/orthography per hi/style.md.
+- bb4c7704: Refined Hindi terminology/orthography per hi/style.md.
+- d0818357: Refined Hindi terminology/orthography per hi/style.md.
+- 1641ab52: Refined Hindi terminology/orthography per hi/style.md.
+- 35883c72: Refined Hindi terminology/orthography per hi/style.md.
+- b3c999d4: Refined Hindi terminology/orthography per hi/style.md.
+- a1603b03: Refined Hindi terminology/orthography per hi/style.md.
+- b89df187: Refined Hindi terminology/orthography per hi/style.md.
+- 0e150f3e: Refined Hindi terminology/orthography per hi/style.md.
+- 904db744: Refined Hindi terminology/orthography per hi/style.md.
+- a4cea109: Refined Hindi terminology/orthography per hi/style.md.
+- 69138aca: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 8bfbb669: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c636b2d4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 69138aca: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 05d5a62f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- dbdcb842: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

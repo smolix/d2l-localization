@@ -1,0 +1,26 @@
+# Notes on chapter_diffusion-models/gaussian-paths.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- befcb7b0: Hindi SOV syntax reorders inline tokens.
+- 8c9c9e7e: Hindi SOV syntax reorders inline tokens.
+- 8dc7e12e: Hindi SOV syntax reorders inline tokens.
+- 247b1a8c: Hindi SOV syntax reorders inline tokens.
+- 3405696a: Hindi SOV syntax reorders inline tokens.
+- 14ea50d1: Hindi SOV syntax reorders inline tokens.
+- 8a878b57: Hindi SOV syntax reorders inline tokens.
+- 15afdbac: Hindi SOV syntax reorders inline tokens.
+- 465970f9: Hindi SOV syntax reorders inline tokens.
+- 0ba4115e: Hindi SOV syntax reorders inline tokens.
+- fd62e17e: Hindi SOV syntax reorders inline tokens.
+- 54c11b0e: Hindi SOV syntax reorders inline tokens.
+- 9adaa085: Hindi SOV syntax reorders inline tokens.
+- f82645c9: Hindi SOV syntax reorders inline tokens.
+- 124fd6f7: Hindi SOV syntax reorders inline tokens.
+- c9cd8648: Hindi SOV syntax reorders inline tokens.
+- b689d64e: Hindi SOV syntax reorders inline tokens.
+- 810385e5: Hindi SOV syntax reorders inline tokens.
+- ebf2f702: Hindi SOV syntax reorders inline tokens.
+- f064a467: Hindi SOV syntax reorders inline tokens.
+- 68ddb002: Hindi SOV syntax reorders inline tokens.
+- b44a98ac: Hindi SOV syntax reorders inline tokens.
+- 6cf2eeb2: Hindi SOV syntax reorders inline tokens.
+- 403f6572: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

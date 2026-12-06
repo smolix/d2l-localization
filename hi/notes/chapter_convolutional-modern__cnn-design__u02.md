@@ -1,0 +1,28 @@
+# Notes on chapter_convolutional-modern/cnn-design.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:43 UTC)
+
+- f3c273f3: Hindi SOV syntax reorders inline tokens.
+- b4a7cf95: Hindi SOV syntax reorders inline tokens.
+- 5c0758b0: Hindi SOV syntax reorders inline tokens.
+- 8a4c475c: Hindi SOV syntax reorders inline tokens.
+- 0be8cdc7: Hindi SOV syntax reorders inline tokens.
+- f3933ad9: Hindi SOV syntax reorders inline tokens.
+- 6743c5d1: Hindi SOV syntax reorders inline tokens.
+- 81bd99ac: Hindi SOV syntax reorders inline tokens.
+- fa285b89: Hindi SOV syntax reorders inline tokens.
+- 8eb721d8: Hindi SOV syntax reorders inline tokens.
+- cb48bc48: Hindi SOV syntax reorders inline tokens.
+- f30c9ab7: Hindi SOV syntax reorders inline tokens.
+- f40fbf15: Hindi SOV syntax reorders inline tokens.
+- 1d6667d3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f3c273f3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 01ed24d5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 186bb35a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b4a7cf95: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 86f84044: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5c0758b0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1aafb36f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cc240e25: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 72e12ebf: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cb4d12bb: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f0f4dccf: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d3a65c3a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

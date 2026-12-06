@@ -1,0 +1,23 @@
+# Notes on chapter_linear-regression/generalization.md#u01 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
+
+- 9313bc46: Refined Hindi terminology/orthography per hi/style.md.
+- 1c5db665: Hindi SOV syntax reorders inline tokens.
+- 4bb91793: Hindi SOV syntax reorders inline tokens.
+- fc0cd05c: Hindi SOV syntax reorders inline tokens.
+- 91d838d4: Hindi SOV syntax reorders inline tokens.
+- c5d98834: Hindi SOV syntax reorders inline tokens.
+- 9695510b: Hindi SOV syntax reorders inline tokens.
+- b0f77b78: Hindi SOV syntax reorders inline tokens.
+- 331518a3: Hindi SOV syntax reorders inline tokens.
+- ab554fd4: Hindi SOV syntax reorders inline tokens.
+- 0310920f: Hindi SOV syntax reorders inline tokens.
+- 496a1fa8: Hindi SOV syntax reorders inline tokens.
+- f767027c: Refined Hindi terminology/orthography per hi/style.md.
+- a80eaca0: Refined Hindi terminology/orthography per hi/style.md.
+- 08a2e3c6: Refined Hindi terminology/orthography per hi/style.md.
+- 0a0d1324: Refined Hindi terminology/orthography per hi/style.md.
+- 96923815: Hindi SOV syntax reorders inline tokens.
+- 8606e48a: Hindi SOV syntax reorders inline tokens.
+- 4c00590a: Refined Hindi terminology/orthography per hi/style.md.
+- b34799c2: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 6990fe85: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

@@ -1,0 +1,23 @@
+# Notes on chapter_preliminaries/calculus.md#u01 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
+
+- 4dbac01b: Hindi SOV syntax reorders inline tokens.
+- 973eeb45: Hindi SOV syntax reorders inline tokens.
+- 74b944d0: Hindi SOV syntax reorders inline tokens.
+- 991c3fdd: Hindi SOV syntax reorders inline tokens.
+- 4716713d: Hindi SOV syntax reorders inline tokens.
+- 29578a16: Hindi SOV syntax reorders inline tokens.
+- c3351956: Hindi SOV syntax reorders inline tokens.
+- 17a8b425: Hindi SOV syntax reorders inline tokens.
+- 0937cbaa: Hindi SOV syntax reorders inline tokens.
+- 14b6cb3a: Hindi SOV syntax reorders inline tokens.
+- 5c5f70c8: Hindi SOV syntax reorders inline tokens.
+- fbf2101b: Hindi SOV syntax reorders inline tokens.
+- fd6e97a0: Hindi SOV syntax reorders inline tokens.
+- 53adeff8: Hindi SOV syntax reorders inline tokens.
+- 9747374f: Hindi SOV syntax reorders inline tokens.
+- 0f24fd93: Hindi SOV syntax reorders inline tokens.
+- 8a82567b: Hindi SOV syntax reorders inline tokens.
+- f5ceab83: Hindi SOV syntax reorders inline tokens.
+- 94c23282: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9747374f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 623ff18a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

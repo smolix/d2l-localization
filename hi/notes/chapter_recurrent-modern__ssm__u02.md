@@ -1,0 +1,21 @@
+# Notes on chapter_recurrent-modern/ssm.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 68f9d1f9: Hindi SOV syntax reorders inline tokens.
+- e7479483: Hindi SOV syntax reorders inline tokens.
+- eecfeee3: Hindi SOV syntax reorders inline tokens.
+- d59e130a: Hindi SOV syntax reorders inline tokens.
+- 92b9e130: Hindi SOV syntax reorders inline tokens.
+- f62ddc7b: Hindi SOV syntax reorders inline tokens.
+- 1745f88b: Hindi SOV syntax reorders inline tokens.
+- 24c722e9: Hindi SOV syntax reorders inline tokens.
+- 15c10c38: Hindi SOV syntax reorders inline tokens.
+- 04ba46d0: Hindi SOV syntax reorders inline tokens.
+- 1b486384: Hindi SOV syntax reorders inline tokens.
+- 7a7bd16f: Hindi SOV syntax reorders inline tokens.
+- f044c02b: Hindi SOV syntax reorders inline tokens.
+- 6c4ee562: Hindi SOV syntax reorders inline tokens.
+- 7342022b: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- f23f14ba: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e3432875: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 929b7671: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a3845fe0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

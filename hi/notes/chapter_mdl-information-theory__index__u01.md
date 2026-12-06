@@ -1,0 +1,24 @@
+# Notes on chapter_mdl-information-theory/index.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 75196a36: Hindi SOV syntax reorders inline tokens.
+- f8366967: Hindi SOV syntax reorders inline tokens.
+- efa94483: Hindi SOV syntax reorders inline tokens.
+- 98fc89e4: Hindi SOV syntax reorders inline tokens.
+- 3fb67706: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 832e47e3: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 6ef8edf1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 666cb776: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 75196a36: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6168ab04: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4220ee9e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5e149f89: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5c3a99c4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- efa94483: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 466fc526: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c2ba23fe: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 69a456db: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 98fc89e4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c8340f17: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7076359f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3fb67706: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 832e47e3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

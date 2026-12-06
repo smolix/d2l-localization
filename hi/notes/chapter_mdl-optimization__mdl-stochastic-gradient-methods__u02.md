@@ -1,0 +1,28 @@
+# Notes on chapter_mdl-optimization/mdl-stochastic-gradient-methods.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 204d3a0c: Hindi SOV syntax reorders inline tokens.
+- 6d72e248: Hindi SOV syntax reorders inline tokens.
+- 4bd8e5d1: Hindi SOV syntax reorders inline tokens.
+- b78def87: Hindi SOV syntax reorders inline tokens.
+- 9ad4b89a: Hindi SOV syntax reorders inline tokens.
+- 945084b5: Hindi SOV syntax reorders inline tokens.
+- 8887ac2d: Hindi SOV syntax reorders inline tokens.
+- 83ba5d3f: Hindi SOV syntax reorders inline tokens.
+- 0f81b771: Hindi SOV syntax reorders inline tokens.
+- bdf5ba8a: Hindi SOV syntax reorders inline tokens.
+- c29bfdf7: Hindi SOV syntax reorders inline tokens.
+- 1020a938: Hindi SOV syntax reorders inline tokens.
+- 175ff53d: Hindi SOV syntax reorders inline tokens.
+- 8e43cead: Hindi SOV syntax reorders inline tokens.
+- 99c47225: Hindi SOV syntax reorders inline tokens.
+- 0cf0e045: Hindi SOV syntax reorders inline tokens.
+- 1b191a1e: Hindi SOV syntax reorders inline tokens.
+- 1a805b41: Hindi SOV syntax reorders inline tokens.
+- f15c05a1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4e2d00f5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6d72e248: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3f79e238: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 945084b5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- bdf5ba8a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 774ed9a5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f510a72e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

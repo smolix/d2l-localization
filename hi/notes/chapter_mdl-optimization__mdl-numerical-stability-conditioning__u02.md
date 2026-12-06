@@ -1,0 +1,22 @@
+# Notes on chapter_mdl-optimization/mdl-numerical-stability-conditioning.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- bfc0b8aa: Hindi SOV syntax reorders inline tokens.
+- 28d87fc7: Hindi SOV syntax reorders inline tokens.
+- 5d4fa22b: Hindi SOV syntax reorders inline tokens.
+- c4ef2297: Hindi SOV syntax reorders inline tokens.
+- 4767a835: Hindi SOV syntax reorders inline tokens.
+- 61daf60d: Hindi SOV syntax reorders inline tokens.
+- 6b5b663a: Hindi SOV syntax reorders inline tokens.
+- 76a28ee6: Hindi SOV syntax reorders inline tokens.
+- 9e4dbcaf: Hindi SOV syntax reorders inline tokens.
+- 26d1b3ac: Hindi SOV syntax reorders inline tokens.
+- 0c523279: Hindi SOV syntax reorders inline tokens.
+- 3a58adf3: Hindi SOV syntax reorders inline tokens.
+- 04b69c67: Hindi SOV syntax reorders inline tokens.
+- 02fedcd4: Hindi SOV syntax reorders inline tokens.
+- df57ba83: Hindi SOV syntax reorders inline tokens.
+- a593e7e3: Hindi SOV syntax reorders inline tokens.
+- 0dca5efc: Hindi SOV syntax reorders inline tokens.
+- 858d0631: Hindi SOV syntax reorders inline tokens.
+- 4f332160: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9cc2a2e6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

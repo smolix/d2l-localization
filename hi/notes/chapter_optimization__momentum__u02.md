@@ -1,0 +1,22 @@
+# Notes on chapter_optimization/momentum.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- d73ceef7: Hindi SOV syntax reorders inline tokens.
+- e63032a0: Hindi SOV syntax reorders inline tokens.
+- 25d3708d: Hindi SOV syntax reorders inline tokens.
+- c05f895f: Hindi SOV syntax reorders inline tokens.
+- 7c83754d: Hindi SOV syntax reorders inline tokens.
+- 41e3027e: Hindi SOV syntax reorders inline tokens.
+- 1e1a713e: Hindi SOV syntax reorders inline tokens.
+- 7487ec2a: Hindi SOV syntax reorders inline tokens.
+- 19986031: Hindi SOV syntax reorders inline tokens.
+- 8081036d: Hindi SOV syntax reorders inline tokens.
+- d454abae: Hindi SOV syntax reorders inline tokens.
+- 44281f24: Hindi SOV syntax reorders inline tokens.
+- 9b831269: Hindi SOV syntax reorders inline tokens.
+- 71cf2ec9: Hindi SOV syntax reorders inline tokens.
+- d73ceef7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 814d3202: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c05f895f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 19986031: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3036a06c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c5a222f8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

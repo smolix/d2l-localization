@@ -1,0 +1,26 @@
+# Notes on chapter_mdl-dynamics/mdl-flow-matching-transport.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- edf38578: Hindi SOV syntax reorders inline tokens.
+- 0b33fa13: Hindi SOV syntax reorders inline tokens.
+- 8580af6b: Hindi SOV syntax reorders inline tokens.
+- a1f4e0bf: Hindi SOV syntax reorders inline tokens.
+- 888ad0c6: Hindi SOV syntax reorders inline tokens.
+- 05e0cd24: Hindi SOV syntax reorders inline tokens.
+- 2fc42dfc: Hindi SOV syntax reorders inline tokens.
+- e6608e07: Hindi SOV syntax reorders inline tokens.
+- d9071ba9: Hindi SOV syntax reorders inline tokens.
+- 12016509: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 84d234af: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 2ad9cd9e: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- c7e4097a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- edf38578: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8dd3b85e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8580af6b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a1f4e0bf: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1fe155e5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2fc42dfc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8a28541d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f402ec81: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 95acb3f1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c914b350: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d9071ba9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

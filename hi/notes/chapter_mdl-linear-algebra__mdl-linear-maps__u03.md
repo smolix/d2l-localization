@@ -1,0 +1,30 @@
+# Notes on chapter_mdl-linear-algebra/mdl-linear-maps.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- f15aecbb: Hindi SOV syntax reorders inline tokens.
+- 129271ae: Hindi SOV syntax reorders inline tokens.
+- a641a54d: Hindi SOV syntax reorders inline tokens.
+- 50bf9252: Hindi SOV syntax reorders inline tokens.
+- b6e0b864: Hindi SOV syntax reorders inline tokens.
+- d0745cfc: Hindi SOV syntax reorders inline tokens.
+- 6c7fa41c: Hindi SOV syntax reorders inline tokens.
+- b9681263: Hindi SOV syntax reorders inline tokens.
+- 17f8019e: Hindi SOV syntax reorders inline tokens.
+- 438e7575: Hindi SOV syntax reorders inline tokens.
+- 35df33fe: Hindi SOV syntax reorders inline tokens.
+- b1af69b0: Hindi SOV syntax reorders inline tokens.
+- 4f47ae0f: Hindi SOV syntax reorders inline tokens.
+- e90cc334: Hindi SOV syntax reorders inline tokens.
+- 6a979864: Hindi SOV syntax reorders inline tokens.
+- adcadb91: Hindi SOV syntax reorders inline tokens.
+- d5ad3b48: Hindi SOV syntax reorders inline tokens.
+- 01dbaee4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e03a4d28: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d7840a6a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9a085680: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b785ed27: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e980c79b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b77b5779: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ee7d19fe: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7f5e9e4c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9b1a240e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6919740e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

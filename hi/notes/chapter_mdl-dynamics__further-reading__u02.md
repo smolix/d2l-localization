@@ -1,0 +1,26 @@
+# Notes on chapter_mdl-dynamics/further-reading.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- b007d2c8: Hindi SOV syntax reorders inline tokens.
+- 980ad8bf: Hindi SOV syntax reorders inline tokens.
+- 68bbb405: Hindi SOV syntax reorders inline tokens.
+- 309ef511: Hindi SOV syntax reorders inline tokens.
+- c1e1db73: Hindi SOV syntax reorders inline tokens.
+- 8af7bb48: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- c5634f2d: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 30de2a42: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e36d2003: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ae635dea: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b007d2c8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 00509409: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ce3236a7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c76997b9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 980ad8bf: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b376600f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 68bbb405: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b796e83f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c5634f2d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 77190567: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 14cbdb7b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 636411c2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 309ef511: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c1e1db73: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

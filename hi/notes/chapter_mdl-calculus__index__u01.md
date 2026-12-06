@@ -1,0 +1,14 @@
+# Notes on chapter_mdl-calculus/index.md#u01
+- d70237ab: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- dd6404e4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5fec5b3b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5fa04170: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5d924947: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- fe9487c3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0896dab4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e8b513fb: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- acfcff02: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7f1efce0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d70237ab: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8c69f975: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8f5ffabd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

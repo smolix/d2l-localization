@@ -1,0 +1,30 @@
+# Notes on chapter_generative-adversarial-networks/objectives.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- e7777891: Hindi SOV syntax reorders inline tokens.
+- 3f48aaea: Hindi SOV syntax reorders inline tokens.
+- e56c1697: Hindi SOV syntax reorders inline tokens.
+- eced794a: Hindi SOV syntax reorders inline tokens.
+- 5eed8745: Hindi SOV syntax reorders inline tokens.
+- 0ff1989c: Hindi SOV syntax reorders inline tokens.
+- edfdd385: Hindi SOV syntax reorders inline tokens.
+- 998eb833: Hindi SOV syntax reorders inline tokens.
+- c3cf71c3: Hindi SOV syntax reorders inline tokens.
+- 20c50e8f: Hindi SOV syntax reorders inline tokens.
+- 6fef01ab: Hindi SOV syntax reorders inline tokens.
+- 23e6a157: Hindi SOV syntax reorders inline tokens.
+- 6388f2dc: Hindi SOV syntax reorders inline tokens.
+- e84895f9: Hindi SOV syntax reorders inline tokens.
+- 4a6bb0e7: Hindi SOV syntax reorders inline tokens.
+- 78b24c83: Hindi SOV syntax reorders inline tokens.
+- 6023ceba: Hindi SOV syntax reorders inline tokens.
+- cf5a4753: Hindi SOV syntax reorders inline tokens.
+- 6b488470: Hindi SOV syntax reorders inline tokens.
+- 6329130e: Hindi SOV syntax reorders inline tokens.
+- 01a22bf8: Hindi SOV syntax reorders inline tokens.
+- 2367903b: Hindi SOV syntax reorders inline tokens.
+- b0bebc98: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8659ed60: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 75ec0b3e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6388f2dc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c21b2e3b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cf5a4753: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

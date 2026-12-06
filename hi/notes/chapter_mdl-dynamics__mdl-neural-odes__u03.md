@@ -1,0 +1,37 @@
+# Notes on chapter_mdl-dynamics/mdl-neural-odes.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- d9b3f234: Hindi SOV syntax reorders inline tokens.
+- 781ca0e0: Hindi SOV syntax reorders inline tokens.
+- 86f7c172: Hindi SOV syntax reorders inline tokens.
+- 3e83488d: Hindi SOV syntax reorders inline tokens.
+- 40874600: Hindi SOV syntax reorders inline tokens.
+- baad29a4: Hindi SOV syntax reorders inline tokens.
+- a6b9d35a: Hindi SOV syntax reorders inline tokens.
+- 1fd7b7eb: Hindi SOV syntax reorders inline tokens.
+- 28dcd5a5: Hindi SOV syntax reorders inline tokens.
+- f0b08144: Hindi SOV syntax reorders inline tokens.
+- 913446d5: Hindi SOV syntax reorders inline tokens.
+- b3110c1f: Hindi SOV syntax reorders inline tokens.
+- 29a8ec71: Hindi SOV syntax reorders inline tokens.
+- 65c12617: Hindi SOV syntax reorders inline tokens.
+- 126e6c22: Hindi SOV syntax reorders inline tokens.
+- 94dfc910: Hindi SOV syntax reorders inline tokens.
+- c32ff1ee: Hindi SOV syntax reorders inline tokens.
+- f9e34fbb: Hindi SOV syntax reorders inline tokens.
+- acdd2a93: Hindi SOV syntax reorders inline tokens.
+- 179fb183: Hindi SOV syntax reorders inline tokens.
+- 18858dd5: Hindi SOV syntax reorders inline tokens.
+- 5216900a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3e83488d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 533ac7dd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- df06a3de: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 40874600: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2b35f98d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a6b9d35a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a2050259: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8a783be6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f9e34fbb: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5301bcce: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- acdd2a93: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e58b2a6d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 21023a7a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

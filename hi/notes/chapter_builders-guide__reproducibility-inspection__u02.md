@@ -1,0 +1,32 @@
+# Notes on chapter_builders-guide/reproducibility-inspection.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:42 UTC)
+
+- 3ca14d76: Hindi SOV syntax reorders inline tokens.
+- 94e3a019: Hindi SOV syntax reorders inline tokens.
+- 85a52851: Hindi SOV syntax reorders inline tokens.
+- 1972d24e: Hindi SOV syntax reorders inline tokens.
+- d9dc6213: Hindi SOV syntax reorders inline tokens.
+- 45516778: Hindi SOV syntax reorders inline tokens.
+- db1b7ed0: Hindi SOV syntax reorders inline tokens.
+- 1daec1f8: Hindi SOV syntax reorders inline tokens.
+- 86d9f588: Hindi SOV syntax reorders inline tokens.
+- 27af68a7: Hindi SOV syntax reorders inline tokens.
+- ea90c59f: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 17ec0ccf: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- bfe1cfc8: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 7ae18d83: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 3a3c44c9: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 2bbaf4b9: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 7b218dd3: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 1cf206ab: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- bcceb214: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- ac6ecb24: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 3ea0da55: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- b227241b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- eadf3c9b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6c29c95f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9337b795: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2686433e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3580cd70: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f37062da: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c53f9012: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 50a73e0a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

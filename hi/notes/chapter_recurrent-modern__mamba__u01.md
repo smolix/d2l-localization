@@ -1,0 +1,25 @@
+# Notes on chapter_recurrent-modern/mamba.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- f8e4f3e1: Hindi SOV syntax reorders inline tokens.
+- c765368b: Hindi SOV syntax reorders inline tokens.
+- 6f064d9f: Hindi SOV syntax reorders inline tokens.
+- 24462ae2: Hindi SOV syntax reorders inline tokens.
+- d15b8501: Hindi SOV syntax reorders inline tokens.
+- 1e1018f9: Hindi SOV syntax reorders inline tokens.
+- 3bac1b6d: Hindi SOV syntax reorders inline tokens.
+- e9179c3d: Hindi SOV syntax reorders inline tokens.
+- 835819c6: Hindi SOV syntax reorders inline tokens.
+- 5eddf2e4: Hindi SOV syntax reorders inline tokens.
+- 3653a55f: Hindi SOV syntax reorders inline tokens.
+- 6dc38fc1: Hindi SOV syntax reorders inline tokens.
+- 3eed9347: Hindi SOV syntax reorders inline tokens.
+- 2393cf88: Hindi SOV syntax reorders inline tokens.
+- c6827c56: Hindi SOV syntax reorders inline tokens.
+- 1c97577e: Hindi SOV syntax reorders inline tokens.
+- 0377c6c0: Hindi SOV syntax reorders inline tokens.
+- 646bbaa1: Hindi SOV syntax reorders inline tokens.
+- b8c2ab85: Hindi SOV syntax reorders inline tokens.
+- 8a324631: Hindi SOV syntax reorders inline tokens.
+- 9c5b3585: Hindi SOV syntax reorders inline tokens.
+- 490d7a79: Hindi SOV syntax reorders inline tokens.
+- 63d58673: Hindi SOV syntax reorders inline tokens.

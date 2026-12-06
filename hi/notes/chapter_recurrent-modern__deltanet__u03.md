@@ -1,0 +1,21 @@
+# Notes on chapter_recurrent-modern/deltanet.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 4251c516: Hindi SOV syntax reorders inline tokens.
+- e3c84f91: Hindi SOV syntax reorders inline tokens.
+- 8eea3d19: Hindi SOV syntax reorders inline tokens.
+- 78302446: Hindi SOV syntax reorders inline tokens.
+- 23506d47: Hindi SOV syntax reorders inline tokens.
+- 7943d2dd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- af53bcef: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 83f55fe6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ab92c337: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c87f7ae0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e898c6e8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 496a3722: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- bb77d212: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1e980258: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c5cb210f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- de31b8ab: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 644547ce: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e3c84f91: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8eea3d19: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

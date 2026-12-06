@@ -1,0 +1,28 @@
+# Notes on chapter_mdl-optimization/mdl-numerical-stability-conditioning.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 773db722: Hindi SOV syntax reorders inline tokens.
+- 59aef46c: Hindi SOV syntax reorders inline tokens.
+- 5e63c704: Hindi SOV syntax reorders inline tokens.
+- fca99b2d: Hindi SOV syntax reorders inline tokens.
+- d3db0741: Hindi SOV syntax reorders inline tokens.
+- 27c8e225: Hindi SOV syntax reorders inline tokens.
+- 9c48668a: Hindi SOV syntax reorders inline tokens.
+- a2ca96f6: Hindi SOV syntax reorders inline tokens.
+- 3813abd9: Hindi SOV syntax reorders inline tokens.
+- 4b4b5842: Hindi SOV syntax reorders inline tokens.
+- d784671e: Hindi SOV syntax reorders inline tokens.
+- 9e758a61: Hindi SOV syntax reorders inline tokens.
+- 0f7b4446: Hindi SOV syntax reorders inline tokens.
+- 5c938723: Hindi SOV syntax reorders inline tokens.
+- 7e1f2f73: Hindi SOV syntax reorders inline tokens.
+- a2c70e62: Hindi SOV syntax reorders inline tokens.
+- e8c2d166: Hindi SOV syntax reorders inline tokens.
+- 14671154: Hindi SOV syntax reorders inline tokens.
+- d3db0741: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 27c8e225: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 61e61a8c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d784671e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0f7b4446: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0baf3579: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- bec4deb2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5c938723: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

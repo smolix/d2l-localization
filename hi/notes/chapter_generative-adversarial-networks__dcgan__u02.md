@@ -1,0 +1,26 @@
+# Notes on chapter_generative-adversarial-networks/dcgan.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 9d929955: Hindi SOV syntax reorders inline tokens.
+- 1360b763: Hindi SOV syntax reorders inline tokens.
+- 5c279c0f: Hindi SOV syntax reorders inline tokens.
+- 2c9526bf: Hindi SOV syntax reorders inline tokens.
+- 66aaa1ab: Hindi SOV syntax reorders inline tokens.
+- b0b9dd59: Hindi SOV syntax reorders inline tokens.
+- dd7363ec: Hindi SOV syntax reorders inline tokens.
+- cd71c20c: Hindi SOV syntax reorders inline tokens.
+- e7113128: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 07a5188f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5e99d714: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 61fe43a0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5c279c0f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 72bd2f80: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ee7a24ce: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- fa0fcd32: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- fdf2ee61: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 35dbe314: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b0b9dd59: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b8b95539: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f0159241: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 54199155: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 24f70f07: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cd71c20c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

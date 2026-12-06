@@ -1,0 +1,32 @@
+# Notes on chapter_mdl-linear-algebra/mdl-svd-low-rank.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- aa89522a: Hindi SOV syntax reorders inline tokens.
+- 93d32511: Hindi SOV syntax reorders inline tokens.
+- 7357527d: Hindi SOV syntax reorders inline tokens.
+- adafd794: Hindi SOV syntax reorders inline tokens.
+- f49f1112: Hindi SOV syntax reorders inline tokens.
+- 0f64085d: Hindi SOV syntax reorders inline tokens.
+- f2c571f5: Hindi SOV syntax reorders inline tokens.
+- b4337401: Hindi SOV syntax reorders inline tokens.
+- d75344c7: Hindi SOV syntax reorders inline tokens.
+- 1cadbd57: Hindi SOV syntax reorders inline tokens.
+- b59687a6: Hindi SOV syntax reorders inline tokens.
+- b9629589: Hindi SOV syntax reorders inline tokens.
+- 8c725c8f: Hindi SOV syntax reorders inline tokens.
+- bb618499: Hindi SOV syntax reorders inline tokens.
+- 45926ed7: Hindi SOV syntax reorders inline tokens.
+- 870e8729: Hindi SOV syntax reorders inline tokens.
+- e8327347: Hindi SOV syntax reorders inline tokens.
+- 6941a537: Hindi SOV syntax reorders inline tokens.
+- d86b51f8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 93f91be8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 66067072: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d4bf4831: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- fcfbd92f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7357527d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- adafd794: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f49f1112: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b9629589: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ace4706c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e8285937: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 88887837: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

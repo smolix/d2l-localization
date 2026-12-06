@@ -1,0 +1,24 @@
+# Notes on chapter_mdl-calculus/mdl-multivariable-calculus.md#u04 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 92f59f8e: Hindi SOV syntax reorders inline tokens.
+- 20b5305b: Hindi SOV syntax reorders inline tokens.
+- af1fec9d: Hindi SOV syntax reorders inline tokens.
+- f5ce028e: Hindi SOV syntax reorders inline tokens.
+- 2568b0a5: Hindi SOV syntax reorders inline tokens.
+- 6f721060: Hindi SOV syntax reorders inline tokens.
+- a8a6a271: Hindi SOV syntax reorders inline tokens.
+- 9541909e: Hindi SOV syntax reorders inline tokens.
+- 472b9572: Hindi SOV syntax reorders inline tokens.
+- 01af43f9: Hindi SOV syntax reorders inline tokens.
+- 31a5798a: Hindi SOV syntax reorders inline tokens.
+- c1f37814: Hindi SOV syntax reorders inline tokens.
+- 477fa8f6: Hindi SOV syntax reorders inline tokens.
+- 92f59f8e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 20b5305b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- af1fec9d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f5ce028e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c5a25a9a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9541909e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 31a5798a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c1f37814: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 477fa8f6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

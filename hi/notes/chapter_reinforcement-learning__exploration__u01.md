@@ -1,0 +1,27 @@
+# Notes on chapter_reinforcement-learning/exploration.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- a18a1bb2: Hindi SOV syntax reorders inline tokens.
+- 33d84b8f: Hindi SOV syntax reorders inline tokens.
+- d67387d9: Hindi SOV syntax reorders inline tokens.
+- a4b29c7a: Hindi SOV syntax reorders inline tokens.
+- 5d84e9ee: Hindi SOV syntax reorders inline tokens.
+- 7645e53f: Hindi SOV syntax reorders inline tokens.
+- e0386834: Hindi SOV syntax reorders inline tokens.
+- 5f9e3b6d: Hindi SOV syntax reorders inline tokens.
+- bd4bcfd1: Hindi SOV syntax reorders inline tokens.
+- 4b88bd16: Hindi SOV syntax reorders inline tokens.
+- 2293d588: Hindi SOV syntax reorders inline tokens.
+- a4a5e0df: Hindi SOV syntax reorders inline tokens.
+- 332329d4: Hindi SOV syntax reorders inline tokens.
+- cb544925: Hindi SOV syntax reorders inline tokens.
+- f157df7e: Hindi SOV syntax reorders inline tokens.
+- 9892452c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a18a1bb2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 33d84b8f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d8c8135c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5d84e9ee: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7645e53f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 10daa253: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d4237843: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 332329d4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cb544925: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

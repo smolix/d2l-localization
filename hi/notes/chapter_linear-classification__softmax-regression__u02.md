@@ -1,0 +1,27 @@
+# Notes on chapter_linear-classification/softmax-regression.md#u02 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
+
+- c4f1123c: Hindi SOV syntax reorders inline tokens.
+- d6790b02: Hindi SOV syntax reorders inline tokens.
+- 4897186e: Hindi SOV syntax reorders inline tokens.
+- 80eca7e9: Hindi SOV syntax reorders inline tokens.
+- 10acf908: Hindi SOV syntax reorders inline tokens.
+- 26c6de6a: Hindi SOV syntax reorders inline tokens.
+- 05d61d2a: Hindi SOV syntax reorders inline tokens.
+- 2387ae60: Hindi SOV syntax reorders inline tokens.
+- 979f3d60: Hindi SOV syntax reorders inline tokens.
+- f5b7b7f0: Hindi SOV syntax reorders inline tokens.
+- 416e2b45: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 43f0cefc: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- c4f1123c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 57d1ba10: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7e4d9d6c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 416e2b45: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d6790b02: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4897186e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 80eca7e9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 10acf908: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 26c6de6a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 05d61d2a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 53e48b49: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c06df28a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0fe7cb75: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

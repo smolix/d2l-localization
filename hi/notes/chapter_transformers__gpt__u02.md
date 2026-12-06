@@ -1,0 +1,24 @@
+# Notes on chapter_transformers/gpt.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 1411ac05: Hindi SOV syntax reorders inline tokens.
+- 1c822607: Hindi SOV syntax reorders inline tokens.
+- 1a5e47de: Hindi SOV syntax reorders inline tokens.
+- 14c0d153: Hindi SOV syntax reorders inline tokens.
+- db030636: Hindi SOV syntax reorders inline tokens.
+- 99c816e7: Hindi SOV syntax reorders inline tokens.
+- 25995c8e: Hindi SOV syntax reorders inline tokens.
+- 637cae41: Hindi SOV syntax reorders inline tokens.
+- 96082955: Hindi SOV syntax reorders inline tokens.
+- 845adf55: Hindi SOV syntax reorders inline tokens.
+- 6f4822f9: Hindi SOV syntax reorders inline tokens.
+- c7bc7e4a: Hindi SOV syntax reorders inline tokens.
+- 5bf8b1b5: Hindi SOV syntax reorders inline tokens.
+- 0adf0f45: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- db5a8885: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 99c816e7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6e268d0e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 99cc9585: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3ec0f888: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2320b78c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c7bc7e4a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c5a222f8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

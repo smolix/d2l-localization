@@ -1,0 +1,24 @@
+# Notes on chapter_attention/what-attention-computes.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 5483a8f3: Hindi SOV syntax reorders inline tokens.
+- 6520a2c0: Hindi SOV syntax reorders inline tokens.
+- fc500027: Hindi SOV syntax reorders inline tokens.
+- a0c5bf54: Hindi SOV syntax reorders inline tokens.
+- 884a1a25: Hindi SOV syntax reorders inline tokens.
+- da2791f3: Hindi SOV syntax reorders inline tokens.
+- fd2b32de: Hindi SOV syntax reorders inline tokens.
+- fb9908ea: Hindi SOV syntax reorders inline tokens.
+- 4a6019dd: Hindi SOV syntax reorders inline tokens.
+- 8c094dee: Hindi SOV syntax reorders inline tokens.
+- cae5455d: Hindi SOV syntax reorders inline tokens.
+- 2a268c83: Hindi SOV syntax reorders inline tokens.
+- 0f4800bc: Hindi SOV syntax reorders inline tokens.
+- cb4da30b: Hindi SOV syntax reorders inline tokens.
+- 5483a8f3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a0c5bf54: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b3b2bfad: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- dad9bbc2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9e19b826: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4a6019dd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 035588c3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3fccc64c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

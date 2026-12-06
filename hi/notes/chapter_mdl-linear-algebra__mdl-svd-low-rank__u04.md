@@ -1,0 +1,24 @@
+# Notes on chapter_mdl-linear-algebra/mdl-svd-low-rank.md#u04 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- c3626c51: Hindi SOV syntax reorders inline tokens.
+- f61d605c: Hindi SOV syntax reorders inline tokens.
+- 2fea36e8: Hindi SOV syntax reorders inline tokens.
+- fadf1e59: Hindi SOV syntax reorders inline tokens.
+- 87012e6f: Hindi SOV syntax reorders inline tokens.
+- 7bff6add: Hindi SOV syntax reorders inline tokens.
+- 023afb51: Hindi SOV syntax reorders inline tokens.
+- 4324e5b6: Hindi SOV syntax reorders inline tokens.
+- f2fddd7e: Hindi SOV syntax reorders inline tokens.
+- 56eaab30: Hindi SOV syntax reorders inline tokens.
+- 7e10e6bb: Hindi SOV syntax reorders inline tokens.
+- c7346e11: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 894bccc4: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 0cf125e8: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 2fea36e8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- daa8383c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 099bde0f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 87012e6f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7bff6add: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 01874494: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e4ee50ac: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c5a222f8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

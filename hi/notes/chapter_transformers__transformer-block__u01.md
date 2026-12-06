@@ -1,0 +1,22 @@
+# Notes on chapter_transformers/transformer-block.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 11e790d5: Hindi SOV syntax reorders inline tokens.
+- f7e9a4c4: Hindi SOV syntax reorders inline tokens.
+- 6e39a545: Hindi SOV syntax reorders inline tokens.
+- 66cc7b98: Hindi SOV syntax reorders inline tokens.
+- f7555db1: Hindi SOV syntax reorders inline tokens.
+- 8351bfcd: Hindi SOV syntax reorders inline tokens.
+- 37339a69: Hindi SOV syntax reorders inline tokens.
+- 517d8b6d: Hindi SOV syntax reorders inline tokens.
+- c1be2f73: Hindi SOV syntax reorders inline tokens.
+- 131ee3a1: Hindi SOV syntax reorders inline tokens.
+- d265f579: Hindi SOV syntax reorders inline tokens.
+- 18b06421: Hindi SOV syntax reorders inline tokens.
+- 30ec0071: Hindi SOV syntax reorders inline tokens.
+- aea5dd9f: Hindi SOV syntax reorders inline tokens.
+- 9ff50588: Hindi SOV syntax reorders inline tokens.
+- 32430eb0: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- dd0fd990: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 32430eb0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8351bfcd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 42e34be6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

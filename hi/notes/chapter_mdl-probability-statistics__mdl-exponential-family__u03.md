@@ -1,0 +1,26 @@
+# Notes on chapter_mdl-probability-statistics/mdl-exponential-family.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 2e519c27: Hindi SOV syntax reorders inline tokens.
+- 7d832733: Hindi SOV syntax reorders inline tokens.
+- 1682f1da: Hindi SOV syntax reorders inline tokens.
+- f459688d: Hindi SOV syntax reorders inline tokens.
+- 1b322e5c: Hindi SOV syntax reorders inline tokens.
+- d41a3653: Hindi SOV syntax reorders inline tokens.
+- 109e606c: Hindi SOV syntax reorders inline tokens.
+- ea490941: Hindi SOV syntax reorders inline tokens.
+- 6ea75f09: Hindi SOV syntax reorders inline tokens.
+- 76138d81: Hindi SOV syntax reorders inline tokens.
+- 7e204b39: Hindi SOV syntax reorders inline tokens.
+- 6a878855: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 81ac625a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f459688d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1b322e5c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d41a3653: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 01e50342: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a589a4e3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5ecb751d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 76138d81: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8e1ea261: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 57e1ad1c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 269a405a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7e204b39: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

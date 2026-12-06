@@ -1,0 +1,22 @@
+# Notes on chapter_builders-guide/index.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- f970f620: Hindi SOV syntax reorders inline tokens.
+- 392bb4e2: Hindi SOV syntax reorders inline tokens.
+- d5436961: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 6ddf6de1: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 9959aaf9: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 5dd576ec: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 565210e5: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- c3e2c46f: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 7b14e43e: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 4b6f6be4: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 6ddf6de1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9959aaf9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d790fd9e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c7ced7f4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7dee2f99: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b066c45d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 565210e5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3dcc9c62: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d8f41a16: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 127806f1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

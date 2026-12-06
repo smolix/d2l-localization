@@ -1,0 +1,31 @@
+# Notes on chapter_mdl-optimization/mdl-constrained-optimization-duality.md#u04 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 06eb0212: Hindi SOV syntax reorders inline tokens.
+- d8237e1b: Hindi SOV syntax reorders inline tokens.
+- 2a6d8839: Hindi SOV syntax reorders inline tokens.
+- 124f61ce: Hindi SOV syntax reorders inline tokens.
+- 3c483480: Hindi SOV syntax reorders inline tokens.
+- d357e652: Hindi SOV syntax reorders inline tokens.
+- e2cf5614: Hindi SOV syntax reorders inline tokens.
+- fef6bcd5: Hindi SOV syntax reorders inline tokens.
+- af85d9c1: Hindi SOV syntax reorders inline tokens.
+- 4bd45453: Hindi SOV syntax reorders inline tokens.
+- b9c976c0: Hindi SOV syntax reorders inline tokens.
+- d30e774d: Hindi SOV syntax reorders inline tokens.
+- e94d170e: Hindi SOV syntax reorders inline tokens.
+- a4b62c49: Hindi SOV syntax reorders inline tokens.
+- 66611403: Hindi SOV syntax reorders inline tokens.
+- 950ef665: Hindi SOV syntax reorders inline tokens.
+- c804bd73: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 3f97adc0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 97537f1d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2a6d8839: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6ceb6e5b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3c483480: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a61c63d7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- bdb3a728: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ede157e7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- af85d9c1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f2b24e1f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5747d380: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4db68f42: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

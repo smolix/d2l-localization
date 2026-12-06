@@ -1,0 +1,23 @@
+# Notes on chapter_optimization/practice.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- a5efbb5a: Hindi SOV syntax reorders inline tokens.
+- 9be8f6a7: Hindi SOV syntax reorders inline tokens.
+- c44b9075: Hindi SOV syntax reorders inline tokens.
+- 7c368a3b: Hindi SOV syntax reorders inline tokens.
+- aa305fa2: Hindi SOV syntax reorders inline tokens.
+- 1ed556d6: Hindi SOV syntax reorders inline tokens.
+- 235de320: Hindi SOV syntax reorders inline tokens.
+- 49367563: Hindi SOV syntax reorders inline tokens.
+- d24be433: Hindi SOV syntax reorders inline tokens.
+- c5909aa5: Hindi SOV syntax reorders inline tokens.
+- abde942d: Hindi SOV syntax reorders inline tokens.
+- a90f6af5: Hindi SOV syntax reorders inline tokens.
+- e567b1b3: Hindi SOV syntax reorders inline tokens.
+- f17a0e1d: Hindi SOV syntax reorders inline tokens.
+- 16a1e25d: Hindi SOV syntax reorders inline tokens.
+- 83fc1f30: Hindi SOV syntax reorders inline tokens.
+- 54002266: Hindi SOV syntax reorders inline tokens.
+- 983b6fdf: Hindi SOV syntax reorders inline tokens.
+- 671d0021: Hindi SOV syntax reorders inline tokens.
+- 298f512f: Hindi SOV syntax reorders inline tokens.
+- c5a222f8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

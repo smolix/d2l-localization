@@ -1,0 +1,37 @@
+# Notes on chapter_linear-regression/synthetic-regression-data.md#u01 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
+
+- ef4135b1: Hindi SOV syntax reorders inline tokens.
+- ddd6fb7a: Hindi SOV syntax reorders inline tokens.
+- 0f375d73: Hindi SOV syntax reorders inline tokens.
+- 5245bfbb: Refined Hindi terminology/orthography per hi/style.md.
+- 3ad23f9c: Hindi SOV syntax reorders inline tokens.
+- f9f75fac: Hindi SOV syntax reorders inline tokens.
+- 91fc7890: Hindi SOV syntax reorders inline tokens.
+- 956882f2: Hindi SOV syntax reorders inline tokens.
+- 80072e72: Hindi SOV syntax reorders inline tokens.
+- 26bd0fb8: Hindi SOV syntax reorders inline tokens.
+- 7fb8973a: Hindi SOV syntax reorders inline tokens.
+- 54e67ecc: Hindi SOV syntax reorders inline tokens.
+- 4d99c362: Hindi SOV syntax reorders inline tokens.
+- 4dc08b7b: Hindi SOV syntax reorders inline tokens.
+- b4b76810: Hindi SOV syntax reorders inline tokens.
+- 0e314633: Hindi SOV syntax reorders inline tokens.
+- 4c44d0b0: Hindi SOV syntax reorders inline tokens.
+- 458d70d1: Hindi SOV syntax reorders inline tokens.
+- 149b790b: Hindi SOV syntax reorders inline tokens.
+- 15095610: Hindi SOV syntax reorders inline tokens.
+- 1075f988: Hindi SOV syntax reorders inline tokens.
+- a571df4e: Hindi SOV syntax reorders inline tokens.
+- 8c48b484: Hindi SOV syntax reorders inline tokens.
+- e3ccc6b9: Hindi SOV syntax reorders inline tokens.
+- 2ed41750: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- e071e12b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- be388e90: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6f0f1fa4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b998e753: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f25e1fa3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a6d08a77: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a571df4e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 929b7671: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a53f3b8a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8c48b484: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

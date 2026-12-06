@@ -1,0 +1,24 @@
+# Notes on chapter_reinforcement-learning/policy-gradient.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- c978f12f: Hindi SOV syntax reorders inline tokens.
+- 8d37cafc: Hindi SOV syntax reorders inline tokens.
+- 8e494dc7: Hindi SOV syntax reorders inline tokens.
+- 021e2b8c: Hindi SOV syntax reorders inline tokens.
+- c978f12f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 22311afe: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8d37cafc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ab46ed47: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ab017358: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f19bfe1b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 47ab1d45: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 996939ee: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4c00875a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 05409cb8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6430a96e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ad72a7f9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d8e2142c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0a770f6d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4f000344: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- dabb4fd1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c2aae91d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1222f89c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

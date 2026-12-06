@@ -1,0 +1,31 @@
+# Notes on chapter_mdl-optimization/mdl-curvature-methods.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 90912a05: Hindi SOV syntax reorders inline tokens.
+- fe5c3358: Hindi SOV syntax reorders inline tokens.
+- 6ac405c8: Hindi SOV syntax reorders inline tokens.
+- d5358fc2: Hindi SOV syntax reorders inline tokens.
+- 33bcb181: Hindi SOV syntax reorders inline tokens.
+- 00daebf2: Hindi SOV syntax reorders inline tokens.
+- 7040e56b: Hindi SOV syntax reorders inline tokens.
+- bfbfcef0: Hindi SOV syntax reorders inline tokens.
+- af739f3f: Hindi SOV syntax reorders inline tokens.
+- 22e08fab: Hindi SOV syntax reorders inline tokens.
+- 2d402d5c: Hindi SOV syntax reorders inline tokens.
+- 0db2f273: Hindi SOV syntax reorders inline tokens.
+- 073b4e08: Hindi SOV syntax reorders inline tokens.
+- 40d8837e: Hindi SOV syntax reorders inline tokens.
+- 8b88cef0: Hindi SOV syntax reorders inline tokens.
+- 6597604e: Hindi SOV syntax reorders inline tokens.
+- df6d91a3: Hindi SOV syntax reorders inline tokens.
+- 9852ee79: Hindi SOV syntax reorders inline tokens.
+- 561ee039: Hindi SOV syntax reorders inline tokens.
+- a6534960: Hindi SOV syntax reorders inline tokens.
+- d80462f5: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- f655f1b2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d7c7cc92: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6e300e8f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 191178d2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 00daebf2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8b88cef0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6597604e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b4415e0d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

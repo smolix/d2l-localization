@@ -1,0 +1,33 @@
+# Notes on chapter_transformers/kv-cache.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- a53c9ef7: Hindi SOV syntax reorders inline tokens.
+- c3194b5d: Hindi SOV syntax reorders inline tokens.
+- f1eb1560: Hindi SOV syntax reorders inline tokens.
+- d56be464: Hindi SOV syntax reorders inline tokens.
+- a47f30bc: Hindi SOV syntax reorders inline tokens.
+- 718cb812: Hindi SOV syntax reorders inline tokens.
+- b5e297bb: Hindi SOV syntax reorders inline tokens.
+- 55fda0b8: Hindi SOV syntax reorders inline tokens.
+- a5cbd2bb: Hindi SOV syntax reorders inline tokens.
+- 5833f957: Hindi SOV syntax reorders inline tokens.
+- e5763145: Hindi SOV syntax reorders inline tokens.
+- dfc965db: Hindi SOV syntax reorders inline tokens.
+- 5f90fd33: Hindi SOV syntax reorders inline tokens.
+- 765b16fe: Hindi SOV syntax reorders inline tokens.
+- 40694422: Hindi SOV syntax reorders inline tokens.
+- 684fbc1b: Hindi SOV syntax reorders inline tokens.
+- 8f8de9a3: Hindi SOV syntax reorders inline tokens.
+- 5dce16dd: Hindi SOV syntax reorders inline tokens.
+- d1dc40ac: Hindi SOV syntax reorders inline tokens.
+- 5c86a123: Hindi SOV syntax reorders inline tokens.
+- 7b6f6602: Hindi SOV syntax reorders inline tokens.
+- 311d0222: Hindi SOV syntax reorders inline tokens.
+- e58adc22: Hindi SOV syntax reorders inline tokens.
+- 1fa95fb7: Hindi SOV syntax reorders inline tokens.
+- 10482bf3: Hindi SOV syntax reorders inline tokens.
+- c93815c9: Hindi SOV syntax reorders inline tokens.
+- e7761e84: Hindi SOV syntax reorders inline tokens.
+- 09c131c4: Hindi SOV syntax reorders inline tokens.
+- d490a647: Hindi SOV syntax reorders inline tokens.
+- 868a4297: Hindi SOV syntax reorders inline tokens.
+- 0cfd992d: Hindi SOV syntax reorders inline tokens.

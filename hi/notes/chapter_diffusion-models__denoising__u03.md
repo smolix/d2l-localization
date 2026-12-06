@@ -1,0 +1,33 @@
+# Notes on chapter_diffusion-models/denoising.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- bc779829: Hindi SOV syntax reorders inline tokens.
+- 1ad13b34: Hindi SOV syntax reorders inline tokens.
+- 6e8f9333: Hindi SOV syntax reorders inline tokens.
+- da1e0253: Hindi SOV syntax reorders inline tokens.
+- 4a6fae78: Hindi SOV syntax reorders inline tokens.
+- 440462d9: Hindi SOV syntax reorders inline tokens.
+- 10b2f440: Hindi SOV syntax reorders inline tokens.
+- ed58121c: Hindi SOV syntax reorders inline tokens.
+- 1fa2f4e7: Hindi SOV syntax reorders inline tokens.
+- 2bbae4ac: Hindi SOV syntax reorders inline tokens.
+- 6be1e3a0: Hindi SOV syntax reorders inline tokens.
+- c3812658: Hindi SOV syntax reorders inline tokens.
+- fc440a5e: Hindi SOV syntax reorders inline tokens.
+- 336b9541: Hindi SOV syntax reorders inline tokens.
+- e8c1f945: Hindi SOV syntax reorders inline tokens.
+- 0617697d: Hindi SOV syntax reorders inline tokens.
+- 8c9e7cba: Hindi SOV syntax reorders inline tokens.
+- d3c3c6ee: Hindi SOV syntax reorders inline tokens.
+- 2adad3df: Hindi SOV syntax reorders inline tokens.
+- d6ef6ace: Hindi SOV syntax reorders inline tokens.
+- 9e937740: Hindi SOV syntax reorders inline tokens.
+- 8a10a542: Hindi SOV syntax reorders inline tokens.
+- d876b96e: Hindi SOV syntax reorders inline tokens.
+- 0768e674: Hindi SOV syntax reorders inline tokens.
+- 0fa7d9f6: Hindi SOV syntax reorders inline tokens.
+- c8bc8e0b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- bc779829: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 440462d9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 286adea1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2bbae4ac: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 259e8aa8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

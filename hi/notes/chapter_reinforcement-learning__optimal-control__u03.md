@@ -1,0 +1,23 @@
+# Notes on chapter_reinforcement-learning/optimal-control.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 474eb915: Hindi SOV syntax reorders inline tokens.
+- 1b060e36: Hindi SOV syntax reorders inline tokens.
+- 64104767: Hindi SOV syntax reorders inline tokens.
+- a744764b: Hindi SOV syntax reorders inline tokens.
+- f1f9ce22: Hindi SOV syntax reorders inline tokens.
+- 44b82a94: Hindi SOV syntax reorders inline tokens.
+- 933f09ed: Hindi SOV syntax reorders inline tokens.
+- 726d12c5: Hindi SOV syntax reorders inline tokens.
+- 7699d875: Hindi SOV syntax reorders inline tokens.
+- 2f6b126b: Hindi SOV syntax reorders inline tokens.
+- 64648dcc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2f5b9dfe: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f1f9ce22: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 827bdd9c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a470ed08: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 97fdce49: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a9ae8950: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1c64d539: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 933f09ed: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b28f9f39: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 43d673c8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

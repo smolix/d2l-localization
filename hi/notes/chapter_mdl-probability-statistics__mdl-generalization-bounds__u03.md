@@ -1,0 +1,33 @@
+# Notes on chapter_mdl-probability-statistics/mdl-generalization-bounds.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 9b28a140: Hindi SOV syntax reorders inline tokens.
+- 349521ab: Hindi SOV syntax reorders inline tokens.
+- 61f45455: Hindi SOV syntax reorders inline tokens.
+- 31217cda: Hindi SOV syntax reorders inline tokens.
+- 3f81429f: Hindi SOV syntax reorders inline tokens.
+- e42d6931: Hindi SOV syntax reorders inline tokens.
+- 94b8a861: Hindi SOV syntax reorders inline tokens.
+- 2a9de28e: Hindi SOV syntax reorders inline tokens.
+- 4046b56c: Hindi SOV syntax reorders inline tokens.
+- 8fd4a639: Hindi SOV syntax reorders inline tokens.
+- 759513ff: Hindi SOV syntax reorders inline tokens.
+- 24508430: Hindi SOV syntax reorders inline tokens.
+- 3010b370: Hindi SOV syntax reorders inline tokens.
+- 20253ebb: Hindi SOV syntax reorders inline tokens.
+- 5e3740f1: Hindi SOV syntax reorders inline tokens.
+- 554ca998: Hindi SOV syntax reorders inline tokens.
+- d946dd92: Hindi SOV syntax reorders inline tokens.
+- 190e17de: Hindi SOV syntax reorders inline tokens.
+- ac3e4c9f: Hindi SOV syntax reorders inline tokens.
+- a8f3986d: Hindi SOV syntax reorders inline tokens.
+- 6b1fc529: Hindi SOV syntax reorders inline tokens.
+- 68165fb2: Hindi SOV syntax reorders inline tokens.
+- 58e81bc1: Hindi SOV syntax reorders inline tokens.
+- 574ed392: Hindi SOV syntax reorders inline tokens.
+- 53b2afa5: Hindi SOV syntax reorders inline tokens.
+- 47cc6269: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 184dea20: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ac3e4c9f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 13735e1a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 68165fb2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e422bab1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

@@ -1,0 +1,25 @@
+# Notes on chapter_mdl-calculus/mdl-single-variable-calculus.md#u04 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 78ec9c2c: Hindi SOV syntax reorders inline tokens.
+- c941889c: Hindi SOV syntax reorders inline tokens.
+- 66f0f691: Hindi SOV syntax reorders inline tokens.
+- be3cabe4: Hindi SOV syntax reorders inline tokens.
+- f5dcc217: Hindi SOV syntax reorders inline tokens.
+- be926880: Hindi SOV syntax reorders inline tokens.
+- cda96e2a: Hindi SOV syntax reorders inline tokens.
+- 24482ece: Hindi SOV syntax reorders inline tokens.
+- 340448b2: Hindi SOV syntax reorders inline tokens.
+- ad5bda0b: Hindi SOV syntax reorders inline tokens.
+- cc1d3d46: Hindi SOV syntax reorders inline tokens.
+- 6a637d3a: Hindi SOV syntax reorders inline tokens.
+- ce1f4a5d: Hindi SOV syntax reorders inline tokens.
+- e90169fc: Hindi SOV syntax reorders inline tokens.
+- 3adad43a: Hindi SOV syntax reorders inline tokens.
+- 64d55e76: Hindi SOV syntax reorders inline tokens.
+- 4ada72eb: Hindi SOV syntax reorders inline tokens.
+- ee9929c2: Hindi SOV syntax reorders inline tokens.
+- 83908fe4: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- cda96e2a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ccdc6f82: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b48aa6cb: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 83908fe4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

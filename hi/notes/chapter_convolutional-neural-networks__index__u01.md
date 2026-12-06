@@ -1,0 +1,26 @@
+# Notes on chapter_convolutional-neural-networks/index.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- e6db9f74: Hindi SOV syntax reorders inline tokens.
+- 029944cc: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- b6ce82d4: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 65cf35a0: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- d976ee85: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 5dd576ec: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 058c280d: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- d46d3469: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 9410a7b8: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- d1c67e2f: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 874a0bc3: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 02cc4043: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 1169bf6b: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 3ed99e5d: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 81f49b72: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 9838d1c2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b6ce82d4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d976ee85: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3911fa8a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 40460908: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d46d3469: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 49025cdd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 02cc4043: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6e6c72e3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

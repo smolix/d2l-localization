@@ -1,0 +1,21 @@
+# Notes on chapter_deep-reinforcement-learning/ppo.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- ccf059a6: Hindi SOV syntax reorders inline tokens.
+- 2f629dc2: Hindi SOV syntax reorders inline tokens.
+- 7545b5cc: Hindi SOV syntax reorders inline tokens.
+- 9fc59f93: Hindi SOV syntax reorders inline tokens.
+- 1f63cb11: Hindi SOV syntax reorders inline tokens.
+- 512336f8: Hindi SOV syntax reorders inline tokens.
+- b1cd7fb1: Hindi SOV syntax reorders inline tokens.
+- b1cd7fb1-2: Hindi SOV syntax reorders inline tokens.
+- 5e025b69: Hindi SOV syntax reorders inline tokens.
+- 220b0d08: Hindi SOV syntax reorders inline tokens.
+- d4b5f38f: Hindi SOV syntax reorders inline tokens.
+- 18353dab: Hindi SOV syntax reorders inline tokens.
+- 361bdcc6: Hindi SOV syntax reorders inline tokens.
+- 9c0f1fc1: Hindi SOV syntax reorders inline tokens.
+- be83de85: Hindi SOV syntax reorders inline tokens.
+- c3da831d: Hindi SOV syntax reorders inline tokens.
+- 7a4ebd2a: Hindi SOV syntax reorders inline tokens.
+- 32c47d5b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d1d23f16: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

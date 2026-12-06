@@ -1,0 +1,39 @@
+# Notes on chapter_mdl-probability-statistics/mdl-statistics.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 882d0c79: Hindi SOV syntax reorders inline tokens.
+- 4cc8a21b: Hindi SOV syntax reorders inline tokens.
+- 951e309a: Hindi SOV syntax reorders inline tokens.
+- cca82d0e: Hindi SOV syntax reorders inline tokens.
+- 922bf473: Hindi SOV syntax reorders inline tokens.
+- 4d7732eb: Hindi SOV syntax reorders inline tokens.
+- 1c5acfb3: Hindi SOV syntax reorders inline tokens.
+- 7ac76fb0: Hindi SOV syntax reorders inline tokens.
+- 9cdad69b: Hindi SOV syntax reorders inline tokens.
+- 68ce6eb1: Hindi SOV syntax reorders inline tokens.
+- 3554721a: Hindi SOV syntax reorders inline tokens.
+- cf257f58: Hindi SOV syntax reorders inline tokens.
+- 4a4db39f: Hindi SOV syntax reorders inline tokens.
+- 01e5ef4b: Hindi SOV syntax reorders inline tokens.
+- fc1bc442: Hindi SOV syntax reorders inline tokens.
+- e0cb3965: Hindi SOV syntax reorders inline tokens.
+- 94085212: Hindi SOV syntax reorders inline tokens.
+- fa9d8187: Hindi SOV syntax reorders inline tokens.
+- 4d11b122: Hindi SOV syntax reorders inline tokens.
+- 077187ae: Hindi SOV syntax reorders inline tokens.
+- c32c6ba3: Hindi SOV syntax reorders inline tokens.
+- 2a41f6e1: Hindi SOV syntax reorders inline tokens.
+- 40544343: Hindi SOV syntax reorders inline tokens.
+- 1897ab91: Hindi SOV syntax reorders inline tokens.
+- d9df1a6f: Hindi SOV syntax reorders inline tokens.
+- 4fd4e704: Hindi SOV syntax reorders inline tokens.
+- 21d68828: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 920bacf2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 21d68828: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4cc8a21b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cca82d0e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 922bf473: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1c5acfb3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 38e047ed: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 35d69eea: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 077187ae: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- aa54b46a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

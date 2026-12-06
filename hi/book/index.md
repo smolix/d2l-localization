@@ -77,7 +77,7 @@ pagetitle: "Dive into Deep Learning"
       <p class="range">अध्याय @@chapters:chapter_mathematics-for-deep-learning@@ &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:8bfbb669-->
-      <p>इसे त्वरित संदर्भ के रूप में उपयोग करें या सभी छह अध्याय पढ़ें: लीनियर अलजेब्रा, कैलकुलस, ऑप्टिमाइज़ेशन, प्रायिकता और सांख्यिकीय लर्निंग, इन्फ़ॉर्मेशन थ्योरी और डायनामिक्स।</p>
+      <p>इसे त्वरित संदर्भ के रूप में उपयोग करें या सभी छह अध्याय पढ़ें: लीनियर अलजेब्रा, कैलकुलस, ऑप्टिमाइज़ेशन, प्रायिकता और स्टैटिस्टिकल लर्निंग, सूचना सिद्धांत और गतिकी।</p>
 
 <!--en:15891f85-->
       <p class="after">इसके अंत तक आप मुख्य पाठ की हर व्युत्पत्ति को समझ सकेंगे और ऐसे शोधपत्र पढ़ सकेंगे जो इस पृष्ठभूमि को पहले से मानकर चलते हैं।</p>
@@ -113,7 +113,7 @@ pagetitle: "Dive into Deep Learning"
       <h3>स्लाइड से पढ़ाएँ</h3>
 
 <!--en:c636b2d4-->
-      <p><em>बुनियादी बातें</em>, <em>उन्नत विषय</em> और गणित परिशिष्ट के हर अनुभाग के साथ एक मेल खाती स्लाइड डेक है, जिसमें पुस्तक जैसा ही कोड और आउटपुट है। <a href="slides/index.html">सभी स्लाइड डेक देखें</a> और अपने पाठ्यक्रमों के लिए बेझिझक उनका उपयोग करें।</p>
+      <p><em>बुनियादी बातें</em>, <em>उन्नत विषय</em> और गणित परिशिष्ट के हर अनुभाग के साथ एक मेल खाता स्लाइड डेक है, जिसमें पुस्तक जैसा ही कोड और आउटपुट है। <a href="slides/index.html">सभी स्लाइड डेक देखें</a> और अपने पाठ्यक्रमों के लिए बेझिझक उनका उपयोग करें।</p>
 
 <!--en:1b7f5d5c-->
       <h3>जो सीखा उसका अभ्यास करें</h3>
@@ -152,7 +152,7 @@ pagetitle: "Dive into Deep Learning"
         <li><strong>काफ़ी नया <em>उन्नत विषय</em> भाग:</strong> यह आपको ऑप्टिमाइज़ेशन, ट्रांसफ़ॉर्मर, स्टेट स्पेस मॉडल, रीइन्फ़ोर्समेंट लर्निंग, GAN और डिफ़्यूज़न मॉडल में वर्तमान शोध की अग्रिम पंक्ति के करीब लाता है।</li>
 
 <!--en:05d5a62f-->
-        <li><strong>विस्तारित गणित परिशिष्ट:</strong> लंबाई में दोगुने से अधिक हो गया है, जिसमें ऑप्टिमाइज़ेशन, इन्फ़ॉर्मेशन थ्योरी तथा डिफ़्यूज़न और फ़्लो मॉडल के पीछे की कंटीन्यूअस-टाइम डायनामिक्स का गहरा कवरेज जोड़ा गया है।</li>
+        <li><strong>विस्तारित गणित परिशिष्ट:</strong> लंबाई में दोगुने से अधिक हो गया है, जिसमें ऑप्टिमाइज़ेशन, सूचना सिद्धांत तथा डिफ़्यूज़न और फ़्लो मॉडल के पीछे की सतत-समय गतिकी का गहरा कवरेज जोड़ा गया है।</li>
 
 <!--en:4a2af746-->
         <li><strong>अद्यतन और सत्यापित कोड:</strong> हर नोटबुक आधुनिक फ़्रेमवर्क रिलीज़ पर चलती है, और किसी अध्याय में समर्थित हर फ़्रेमवर्क को एक ही बेंचमार्क पर तुलनीय परिणाम देने के लिए जाँचा गया है।</li>
@@ -173,7 +173,7 @@ pagetitle: "Dive into Deep Learning"
         <li><strong><em>इमेज मॉडल</em>:</strong> इसमें अभी प्रथम संस्करण का कंप्यूटर विज़न अध्याय रखा गया है; <em>लैंग्वेज मॉडल</em> की तरह इसे भी आधुनिक विज़न और ग्राफ़िक्स में विस्तारित करते हुए फिर से लिखा जाएगा।</li>
 
 <!--en:49d5f113-->
-        <li><strong>हमारे वर्तमान दायरे से बाहर के विषय:</strong> हम अभी ऑडियो और स्पीच जैसी अन्य मॉडैलिटी को शामिल नहीं करते। एजेंट्स के गहन विवेचन के लिए संभवतः एक अलग भाग चाहिए होगा (हालाँकि कुछ सामग्री <em>लैंग्वेज मॉडल</em> में आएगी), और ग्राफ़ व जियोमेट्रिक डीप लर्निंग, सेमी-सुपरवाइज़्ड लर्निंग तथा इंटरप्रिटेबिलिटी जैसे समृद्ध क्षेत्र अभी शामिल नहीं हैं। स्वाभाविक है कि यह क्षेत्र किसी भी एक पुस्तक की तुलना में अधिक तेज़ी से आगे बढ़ता है।</li>
+        <li><strong>हमारे वर्तमान दायरे से बाहर के विषय:</strong> हम अभी ऑडियो और स्पीच जैसी अन्य मॉडैलिटी को शामिल नहीं करते। एजेंट के गहन विवेचन के लिए संभवतः एक अलग भाग चाहिए होगा (हालाँकि कुछ सामग्री <em>लैंग्वेज मॉडल</em> में आएगी), और ग्राफ़ व जियोमेट्रिक डीप लर्निंग, सेमी-सुपरवाइज़्ड लर्निंग तथा इंटरप्रिटेबिलिटी जैसे समृद्ध क्षेत्र अभी शामिल नहीं हैं। स्वाभाविक है कि यह क्षेत्र किसी भी एक पुस्तक की तुलना में अधिक तेज़ी से आगे बढ़ता है।</li>
 
 <!--en:31df8b74-->
   <p><a href="chapter_preface/index.html">द्वितीय संस्करण की प्रस्तावना पढ़ें</a></p>
@@ -200,7 +200,7 @@ pagetitle: "Dive into Deep Learning"
       <figcaption><strong>Colin Raffel</strong>, असिस्टेंट प्रोफ़ेसर, UNC Chapel Hill</figcaption>
 
 <!--en:dbdcb842-->
-      <blockquote>यह मशीन लर्निंग साहित्य में एक अत्यंत स्वागतयोग्य योगदान है, जो जुपिटर नोटबुक के एकीकरण के माध्यम से व्यावहारिक अनुभव पर केंद्रित है। डीप लर्निंग के विद्यार्थियों को इस क्षेत्र में निपुण होने के लिए यह अत्यंत उपयोगी लगेगी।</blockquote>
+      <blockquote>यह मशीन लर्निंग साहित्य में एक अत्यंत स्वागतयोग्य योगदान है, जो जुपिटर नोटबुक के एकीकरण के माध्यम से व्यावहारिक अनुभव पर केंद्रित है। डीप लर्निंग के विद्यार्थियों को इस क्षेत्र में निपुण होने के लिए यह पुस्तक अत्यंत उपयोगी लगेगी।</blockquote>
 
 <!--en:239e9324-->
       <figcaption><strong>Bernhard Sch&ouml;lkopf</strong>, निदेशक, Max Planck Institute for Intelligent Systems</figcaption>
@@ -263,43 +263,43 @@ pagetitle: "Dive into Deep Learning"
   <h3>अध्याय और कोड योगदानकर्ता</h3>
 
 <!--en:d8c21546-->
-    <li class="d2l-contrib"><img src="static/landing/rasool.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://sites.google.com/site/rfakoor">Rasool Fakoor</a> <span class="affil">Modal</span><span class="what">रीइन्फ़ोर्समेंट लर्निंग और डिफ़्यूज़न मॉडल</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/rasool.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://sites.google.com/site/rfakoor">Rasool Fakoor</a> <span class="affil">Modal</span><span class="what">रीइन्फ़ोर्समेंट लर्निंग और डिफ़्यूज़न मॉडल</span></span></li>
 
 <!--en:d0d563e2-->
-    <li class="d2l-contrib"><img src="static/landing/brent.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://www.linkedin.com/in/brent-werness-1506471b7/">Brent Werness</a> <span class="affil">Amazon</span><span class="what">डीप लर्निंग के लिए गणित</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/brent.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://www.linkedin.com/in/brent-werness-1506471b7/">Brent Werness</a> <span class="affil">Amazon</span><span class="what">डीप लर्निंग के लिए गणित</span></span></li>
 
 <!--en:572835d9-->
-    <li class="d2l-contrib"><img src="static/landing/rachel.jpeg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://www.linkedin.com/in/rachelsonghu/">Rachel Hu</a> <span class="affil">Energent.ai</span><span class="what">डीप लर्निंग के लिए गणित</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/rachel.jpeg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://www.linkedin.com/in/rachelsonghu/">Rachel Hu</a> <span class="affil">Energent.ai</span><span class="what">डीप लर्निंग के लिए गणित</span></span></li>
 
 <!--en:48c3ed3b-->
-    <li class="d2l-contrib"><img src="static/landing/pratik.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://pratikac.github.io/">Pratik Chaudhari</a> <span class="affil">University of Pennsylvania</span><span class="what">रीइन्फ़ोर्समेंट लर्निंग (प्रथम संस्करण)</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/pratik.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://pratikac.github.io/">Pratik Chaudhari</a> <span class="affil">University of Pennsylvania</span><span class="what">रीइन्फ़ोर्समेंट लर्निंग (प्रथम संस्करण)</span></span></li>
 
 <!--en:a428841a-->
-    <li class="d2l-contrib"><img src="static/landing/kavosh.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://cs.brown.edu/~kasadiat/">Kavosh Asadi</a> <span class="affil">Meta</span><span class="what">रीइन्फ़ोर्समेंट लर्निंग (प्रथम संस्करण)</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/kavosh.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://cs.brown.edu/~kasadiat/">Kavosh Asadi</a> <span class="affil">Meta</span><span class="what">रीइन्फ़ोर्समेंट लर्निंग (प्रथम संस्करण)</span></span></li>
 
 <!--en:bb4c7704-->
-    <li class="d2l-contrib"><img src="static/landing/andrew.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://cims.nyu.edu/~andrewgw/">Andrew Gordon Wilson</a> <span class="affil">NYU &middot; Perplexity</span><span class="what">गाउसियन प्रोसेस</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/andrew.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://cims.nyu.edu/~andrewgw/">Andrew Gordon Wilson</a> <span class="affil">NYU &middot; Perplexity</span><span class="what">गाउसियन प्रोसेस</span></span></li>
 
 <!--en:d0818357-->
-    <li class="d2l-contrib"><img src="static/landing/aaron.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://aaronkl.github.io/">Aaron Klein</a> <span class="affil">ELLIS Institute T&uuml;bingen</span><span class="what">हाइपरपैरामीटर ऑप्टिमाइज़ेशन</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/aaron.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://aaronkl.github.io/">Aaron Klein</a> <span class="affil">ELLIS Institute T&uuml;bingen</span><span class="what">हाइपरपैरामीटर ऑप्टिमाइज़ेशन</span></span></li>
 
 <!--en:1641ab52-->
-    <li class="d2l-contrib"><img src="static/landing/matthias.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://mseeger.github.io/">Matthias Seeger</a> <span class="affil">Amazon</span><span class="what">हाइपरपैरामीटर ऑप्टिमाइज़ेशन</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/matthias.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://mseeger.github.io/">Matthias Seeger</a> <span class="affil">Amazon</span><span class="what">हाइपरपैरामीटर ऑप्टिमाइज़ेशन</span></span></li>
 
 <!--en:35883c72-->
-    <li class="d2l-contrib"><img src="static/landing/cedric.png" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="http://www0.cs.ucl.ac.uk/staff/c.archambeau/">Cedric Archambeau</a> <span class="affil">Helsing</span><span class="what">हाइपरपैरामीटर ऑप्टिमाइज़ेशन</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/cedric.png" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="http://www0.cs.ucl.ac.uk/staff/c.archambeau/">Cedric Archambeau</a> <span class="affil">Helsing</span><span class="what">हाइपरपैरामीटर ऑप्टिमाइज़ेशन</span></span></li>
 
 <!--en:b3c999d4-->
-    <li class="d2l-contrib"><img src="static/landing/shuai.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://shuaizhang.tech/">Shuai Zhang</a> <span class="affil">Stealth</span><span class="what">रेकमेंडर सिस्टम; प्रथम संस्करण की PDF शैली</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/shuai.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://shuaizhang.tech/">Shuai Zhang</a> <span class="affil">Stealth</span><span class="what">रेकमेंडर सिस्टम; प्रथम संस्करण की PDF शैली</span></span></li>
 
 <!--en:a1603b03-->
-    <li class="d2l-contrib"><img src="static/landing/yi.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://vanzytay.github.io/">Yi Tay</a> <span class="affil">Google DeepMind</span><span class="what">रेकमेंडर सिस्टम</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/yi.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://vanzytay.github.io/">Yi Tay</a> <span class="affil">Google DeepMind</span><span class="what">रेकमेंडर सिस्टम</span></span></li>
 
 <!--en:b89df187-->
-    <li class="d2l-contrib"><img src="static/landing/anirudh.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://github.com/AnirudhDagar">Anirudh Dagar</a> <span class="affil">Amazon</span><span class="what">PyTorch और JAX कोड (प्रथम संस्करण)</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/anirudh.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://github.com/AnirudhDagar">Anirudh Dagar</a> <span class="affil">Amazon</span><span class="what">PyTorch और JAX कोड (प्रथम संस्करण)</span></span></li>
 
 <!--en:0e150f3e-->
-    <li class="d2l-contrib"><img src="static/landing/yuan.jpg" alt="" width="40" height="40" loading="lazy"><span><a class="name" href="https://terrytangyuan.github.io/about/">Yuan Tang</a> <span class="affil">TensorScale AI</span><span class="what">TensorFlow कोड (प्रथम संस्करण)</span></span></li>
+    <li class="d2l-contrib"><img src="static/landing/yuan.jpg" alt="…" width="40" height="40" loading="lazy"><span><a class="name" href="https://terrytangyuan.github.io/about/">Yuan Tang</a> <span class="affil">TensorScale AI</span><span class="what">TensorFlow कोड (प्रथम संस्करण)</span></span></li>
 
 <!--en:c6b93023-->
   <p class="prose muted">प्रस्तावना में <a href="chapter_preface/index.html#acknowledgments">आभार</a> उन अनेक पाठकों का उल्लेख करता है जिन्होंने GitHub और फ़ोरम के माध्यम से इस पुस्तक को बेहतर बनाया। कोई समस्या दिखे या कोई सुझाव हो? <a href="https://d2l.discourse.group">फ़ोरम</a> में पोस्ट करके उनसे जुड़ें।</p>
@@ -311,10 +311,10 @@ pagetitle: "Dive into Deep Learning"
     <h3>द्वितीय संस्करण</h3>
 
 <!--en:904db744-->
-    <button type="button" class="d2l-copy" aria-label="द्वितीय संस्करण की BibTeX प्रविष्टि कॉपी करें">कॉपी करें</button>
+    <button type="button" class="d2l-copy" aria-label="…">कॉपी करें</button>
 
 <!--en:fdfb36c6-->
     <h3>प्रथम संस्करण</h3>
 
 <!--en:a4cea109-->
-    <button type="button" class="d2l-copy" aria-label="प्रथम संस्करण की BibTeX प्रविष्टि कॉपी करें">कॉपी करें</button>
+    <button type="button" class="d2l-copy" aria-label="…">कॉपी करें</button>

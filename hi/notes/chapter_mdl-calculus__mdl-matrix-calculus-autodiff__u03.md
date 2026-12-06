@@ -1,0 +1,38 @@
+# Notes on chapter_mdl-calculus/mdl-matrix-calculus-autodiff.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- df07a826: Hindi SOV syntax reorders inline tokens.
+- a7fa6dbb: Hindi SOV syntax reorders inline tokens.
+- 0e4d455a: Hindi SOV syntax reorders inline tokens.
+- ebcdcd34: Hindi SOV syntax reorders inline tokens.
+- efbb7563: Hindi SOV syntax reorders inline tokens.
+- 1ec136f4: Hindi SOV syntax reorders inline tokens.
+- 77f637f8: Hindi SOV syntax reorders inline tokens.
+- 176a8091: Hindi SOV syntax reorders inline tokens.
+- 2a7f9002: Hindi SOV syntax reorders inline tokens.
+- 8f7befdf: Hindi SOV syntax reorders inline tokens.
+- 3a726c4f: Hindi SOV syntax reorders inline tokens.
+- 8f7befdf-2: Hindi SOV syntax reorders inline tokens.
+- b6f0d506: Hindi SOV syntax reorders inline tokens.
+- fc9c9162: Hindi SOV syntax reorders inline tokens.
+- 9cd03012: Hindi SOV syntax reorders inline tokens.
+- 4d2a6e25: Hindi SOV syntax reorders inline tokens.
+- 7063b21f: Hindi SOV syntax reorders inline tokens.
+- b8430f07: Hindi SOV syntax reorders inline tokens.
+- b573b9d4: Hindi SOV syntax reorders inline tokens.
+- d1992386: Hindi SOV syntax reorders inline tokens.
+- 0bf63e8e: Hindi SOV syntax reorders inline tokens.
+- 93e98a4f: Hindi SOV syntax reorders inline tokens.
+- 644e5d60: Hindi SOV syntax reorders inline tokens.
+- 4107acde: Hindi SOV syntax reorders inline tokens.
+- a3e400f4: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 247cb8b0: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- ef532a0e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0e4d455a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 90ad5fe4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- efbb7563: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7e9d2325: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 85b08e80: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8f7befdf: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 78e43d13: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8f7befdf-2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4107acde: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

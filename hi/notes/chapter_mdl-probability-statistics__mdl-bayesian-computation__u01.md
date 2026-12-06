@@ -1,0 +1,34 @@
+# Notes on chapter_mdl-probability-statistics/mdl-bayesian-computation.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- dc8db4dd: Hindi SOV syntax reorders inline tokens.
+- 782f71ac: Hindi SOV syntax reorders inline tokens.
+- 40dd6cec: Hindi SOV syntax reorders inline tokens.
+- 6d4ca8a0: Hindi SOV syntax reorders inline tokens.
+- 39b55646: Hindi SOV syntax reorders inline tokens.
+- faa0870f: Hindi SOV syntax reorders inline tokens.
+- 1adf7a25: Hindi SOV syntax reorders inline tokens.
+- 615237fb: Hindi SOV syntax reorders inline tokens.
+- 93c6f9b2: Hindi SOV syntax reorders inline tokens.
+- aac97208: Hindi SOV syntax reorders inline tokens.
+- bbc246f9: Hindi SOV syntax reorders inline tokens.
+- 1013a8a4: Hindi SOV syntax reorders inline tokens.
+- 53f39350: Hindi SOV syntax reorders inline tokens.
+- d1c04b43: Hindi SOV syntax reorders inline tokens.
+- 7ef297a2: Hindi SOV syntax reorders inline tokens.
+- e2f8c750: Hindi SOV syntax reorders inline tokens.
+- c3981d84: Hindi SOV syntax reorders inline tokens.
+- 9cbe6d37: Hindi SOV syntax reorders inline tokens.
+- a9c6f4d2: Hindi SOV syntax reorders inline tokens.
+- 7a59b12a: Hindi SOV syntax reorders inline tokens.
+- 29d185d3: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- dd8b4548: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3c881b17: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- faa0870f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a1d53f64: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 414bf299: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1adf7a25: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7f32260d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 615237fb: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2fcbe33e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cb044fdc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 893b8e82: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

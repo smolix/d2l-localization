@@ -1,0 +1,26 @@
+# Notes on chapter_mdl-probability-statistics/mdl-maximum-likelihood.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 1514f5ea: Hindi SOV syntax reorders inline tokens.
+- 6a2951d3: Hindi SOV syntax reorders inline tokens.
+- 73d58e61: Hindi SOV syntax reorders inline tokens.
+- 062b578f: Hindi SOV syntax reorders inline tokens.
+- 6d4e4879: Hindi SOV syntax reorders inline tokens.
+- 7b9f58ee: Hindi SOV syntax reorders inline tokens.
+- fdd22e54: Hindi SOV syntax reorders inline tokens.
+- 22f3b576: Hindi SOV syntax reorders inline tokens.
+- cc540d0a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1514f5ea: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3d2f153d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- dd32f200: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b7088e6c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e3b71d02: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c77be15a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3c9cda8a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 01416f6e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- dbc12220: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7cbc2e5d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 35dbd72d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ec050c55: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2988cf19: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 493ea609: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5bef0488: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

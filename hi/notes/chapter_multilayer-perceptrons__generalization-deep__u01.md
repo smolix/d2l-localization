@@ -1,0 +1,53 @@
+# Notes on chapter_multilayer-perceptrons/generalization-deep.md#u01 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
+
+- d6e3203f: Hindi SOV syntax reorders inline tokens.
+- ff98899d: Refined Hindi terminology/orthography per hi/style.md.
+- 6639dbaf: Refined Hindi terminology/orthography per hi/style.md.
+- bee31f7e: Refined Hindi terminology/orthography per hi/style.md.
+- 48189174: Refined Hindi terminology/orthography per hi/style.md.
+- 18ad0d53: Refined Hindi terminology/orthography per hi/style.md.
+- fd3c32cc: Refined Hindi terminology/orthography per hi/style.md.
+- f8ea95b9: Refined Hindi terminology/orthography per hi/style.md.
+- c79c8e74: Hindi SOV syntax reorders inline tokens.
+- 63bf0de5: Hindi SOV syntax reorders inline tokens.
+- 693834c8: Hindi SOV syntax reorders inline tokens.
+- 806231fe: Hindi SOV syntax reorders inline tokens.
+- 6f79f12a: Hindi SOV syntax reorders inline tokens.
+- b74f1d51: Hindi SOV syntax reorders inline tokens.
+- 13a028a2: Hindi SOV syntax reorders inline tokens.
+- ee76a4d4: Hindi SOV syntax reorders inline tokens.
+- a290b741: Hindi SOV syntax reorders inline tokens.
+- 38a596cb: Hindi SOV syntax reorders inline tokens.
+- 551d9ac6: Hindi SOV syntax reorders inline tokens.
+- ca0aa3db: Hindi SOV syntax reorders inline tokens.
+- c567aad3: Hindi SOV syntax reorders inline tokens.
+- ca5a9411: Hindi SOV syntax reorders inline tokens.
+- 2bd65166: Hindi SOV syntax reorders inline tokens.
+- 9aeadd02: Refined Hindi terminology/orthography per hi/style.md.
+- 3d8e85c3: Hindi SOV syntax reorders inline tokens.
+- 159f438f: Hindi SOV syntax reorders inline tokens.
+- 5c3129a8: Hindi SOV syntax reorders inline tokens.
+- d6e3203f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 252d352b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2960a683: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 43366802: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a90b446d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f8ea95b9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f2d17f43: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6f79f12a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 13a028a2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ee76a4d4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a290b741: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 38a596cb: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 45396116: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d944e4ea: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3bc6fc35: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ca0aa3db: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0c91e187: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0424cf8d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3a5469f7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c567aad3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ca5a9411: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0f3bdc78: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- bb639f5f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- dc0cbaec: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

@@ -1,0 +1,29 @@
+# Notes on chapter_deep-reinforcement-learning/sac.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 81184639: Hindi SOV syntax reorders inline tokens.
+- 20dedf9d: Hindi SOV syntax reorders inline tokens.
+- aa298a67: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- d5663700: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 2dcea2e4: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 359b81a7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8afdde55: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a1d4078b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f3f753b7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- aa298a67: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 81184639: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ab4f4804: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4ae23dac: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 47b7e476: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 279d12c3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a3f33be1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3f9f2d09: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7fdf2c2a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 20dedf9d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3f3d8ba7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d5663700: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 51b6823b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c495f3c8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 51b6823b-2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c495f3c8-2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c1aad572: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d6de6c4d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

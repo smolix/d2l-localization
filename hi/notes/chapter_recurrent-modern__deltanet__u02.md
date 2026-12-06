@@ -1,0 +1,51 @@
+# Notes on chapter_recurrent-modern/deltanet.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 1e26dab2: Hindi SOV syntax reorders inline tokens.
+- 03c87c24: Hindi SOV syntax reorders inline tokens.
+- 38c5a861: Hindi SOV syntax reorders inline tokens.
+- 82ede4ce: Hindi SOV syntax reorders inline tokens.
+- 1e07fc2a: Hindi SOV syntax reorders inline tokens.
+- f9495a07: Hindi SOV syntax reorders inline tokens.
+- b55ef495: Hindi SOV syntax reorders inline tokens.
+- 5a3d9dae: Hindi SOV syntax reorders inline tokens.
+- 5c22d934: Hindi SOV syntax reorders inline tokens.
+- 7941f9e5: Hindi SOV syntax reorders inline tokens.
+- c17b2812: Hindi SOV syntax reorders inline tokens.
+- a7ae83c3: Hindi SOV syntax reorders inline tokens.
+- 6d44d6ad: Hindi SOV syntax reorders inline tokens.
+- a7c172a4: Hindi SOV syntax reorders inline tokens.
+- 88f4dcb5: Hindi SOV syntax reorders inline tokens.
+- 4117543a: Hindi SOV syntax reorders inline tokens.
+- a5193fad: Hindi SOV syntax reorders inline tokens.
+- 41170557: Hindi SOV syntax reorders inline tokens.
+- 7ec0b203: Hindi SOV syntax reorders inline tokens.
+- 7bb2223d: Hindi SOV syntax reorders inline tokens.
+- 1a831ded: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- eceb3ce9: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 337a5401: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- e86329ae: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- dfe58852: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5e0c0ee7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ea903058: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 03c87c24: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 38c5a861: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1a831ded: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b55ef495: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5a3d9dae: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 74e16226: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5c22d934: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c4603589: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b8891f38: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9c8d1db4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 383f1923: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c17b2812: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 81718780: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f18a6bdc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a7ae83c3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c760839b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- df73f627: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7e6824e2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8c964813: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7ec0b203: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7b244eb5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7bb2223d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

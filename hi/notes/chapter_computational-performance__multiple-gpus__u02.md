@@ -1,0 +1,24 @@
+# Notes on chapter_computational-performance/multiple-gpus.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 6778fe69: Hindi SOV syntax reorders inline tokens.
+- 373725b9: Hindi SOV syntax reorders inline tokens.
+- 4955fec1: Hindi SOV syntax reorders inline tokens.
+- c32b8cd2: Hindi SOV syntax reorders inline tokens.
+- 3271f9db: Hindi SOV syntax reorders inline tokens.
+- 2259d3b8: Hindi SOV syntax reorders inline tokens.
+- 3664279c: Hindi SOV syntax reorders inline tokens.
+- 7d330d70: Hindi SOV syntax reorders inline tokens.
+- 4a712844: Hindi SOV syntax reorders inline tokens.
+- af35d421: Hindi SOV syntax reorders inline tokens.
+- 62688d4b: Hindi SOV syntax reorders inline tokens.
+- 635629a4: Hindi SOV syntax reorders inline tokens.
+- e844cf9e: Hindi SOV syntax reorders inline tokens.
+- b7f6d050: Hindi SOV syntax reorders inline tokens.
+- 4b5af0f2: Hindi SOV syntax reorders inline tokens.
+- 3dda73ed: Hindi SOV syntax reorders inline tokens.
+- 64aa1861: Hindi SOV syntax reorders inline tokens.
+- 7db98ac0: Hindi SOV syntax reorders inline tokens.
+- df4de7d7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4b5af0f2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c5a222f8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 64aa1861: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

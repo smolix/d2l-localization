@@ -1,0 +1,26 @@
+# Notes on chapter_mdl-dynamics/mdl-flow-matching-transport.md#u04 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- cd2ad25d: Hindi SOV syntax reorders inline tokens.
+- 3df3dc47: Hindi SOV syntax reorders inline tokens.
+- 14aecf94: Hindi SOV syntax reorders inline tokens.
+- e721b421: Hindi SOV syntax reorders inline tokens.
+- 550e3d76: Hindi SOV syntax reorders inline tokens.
+- 20923ef6: Hindi SOV syntax reorders inline tokens.
+- 10a07107: Hindi SOV syntax reorders inline tokens.
+- 652cb388: Hindi SOV syntax reorders inline tokens.
+- b534fa50: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cd2ad25d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3df3dc47: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 76ee7482: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9d6a2105: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- bf785e3e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f1752f58: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 79c06b55: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 14aecf94: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 773d83c4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 264a8207: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 20923ef6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0c1d6ab0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- daf4f6b1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 249131f9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 75e8328f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

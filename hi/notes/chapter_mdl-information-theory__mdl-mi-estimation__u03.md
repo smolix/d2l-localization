@@ -1,0 +1,36 @@
+# Notes on chapter_mdl-information-theory/mdl-mi-estimation.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 99929156: Hindi SOV syntax reorders inline tokens.
+- c8aa1ae5: Hindi SOV syntax reorders inline tokens.
+- 13f02a28: Hindi SOV syntax reorders inline tokens.
+- 0463ecd4: Hindi SOV syntax reorders inline tokens.
+- 8185c195: Hindi SOV syntax reorders inline tokens.
+- f30197db: Hindi SOV syntax reorders inline tokens.
+- f3caa92d: Hindi SOV syntax reorders inline tokens.
+- 057c7acd: Hindi SOV syntax reorders inline tokens.
+- dfa2561c: Hindi SOV syntax reorders inline tokens.
+- 94d14f76: Hindi SOV syntax reorders inline tokens.
+- 2b5330df: Hindi SOV syntax reorders inline tokens.
+- 774b2ff0: Hindi SOV syntax reorders inline tokens.
+- a3da71dd: Hindi SOV syntax reorders inline tokens.
+- 30099ef7: Hindi SOV syntax reorders inline tokens.
+- 816d31e6: Hindi SOV syntax reorders inline tokens.
+- d2097037: Hindi SOV syntax reorders inline tokens.
+- 83445408: Hindi SOV syntax reorders inline tokens.
+- e3975872: Hindi SOV syntax reorders inline tokens.
+- fb8067ed: Hindi SOV syntax reorders inline tokens.
+- cdae6b2b: Hindi SOV syntax reorders inline tokens.
+- 25e9cd56: Hindi SOV syntax reorders inline tokens.
+- 3be28ea1: Hindi SOV syntax reorders inline tokens.
+- 27ccffbc: Hindi SOV syntax reorders inline tokens.
+- cbcd1e13: Hindi SOV syntax reorders inline tokens.
+- 929db1fa: Hindi SOV syntax reorders inline tokens.
+- 0c20f6ff: Hindi SOV syntax reorders inline tokens.
+- 5b7ce624: Hindi SOV syntax reorders inline tokens.
+- c0c6758f: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- ed28a5ed: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 42b91ade: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 14fcad0d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c0c6758f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 929b7671: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 929b7671-2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

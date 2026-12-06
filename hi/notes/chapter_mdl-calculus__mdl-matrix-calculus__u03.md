@@ -1,0 +1,33 @@
+# Notes on chapter_mdl-calculus/mdl-matrix-calculus.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 0fef6d9f: Hindi SOV syntax reorders inline tokens.
+- 039cd052: Hindi SOV syntax reorders inline tokens.
+- 5ebf0cf9: Hindi SOV syntax reorders inline tokens.
+- 259581d6: Hindi SOV syntax reorders inline tokens.
+- a9834374: Hindi SOV syntax reorders inline tokens.
+- 67c6a4bd: Hindi SOV syntax reorders inline tokens.
+- fa1d68a4: Hindi SOV syntax reorders inline tokens.
+- 04dfef0b: Hindi SOV syntax reorders inline tokens.
+- 601c1b10: Hindi SOV syntax reorders inline tokens.
+- 4c2f99ea: Hindi SOV syntax reorders inline tokens.
+- 7309c379: Hindi SOV syntax reorders inline tokens.
+- 416a7444: Hindi SOV syntax reorders inline tokens.
+- ab481cff: Hindi SOV syntax reorders inline tokens.
+- 74ac018c: Hindi SOV syntax reorders inline tokens.
+- d092ce06: Hindi SOV syntax reorders inline tokens.
+- 9bcc8f9a: Hindi SOV syntax reorders inline tokens.
+- a37d3975: Hindi SOV syntax reorders inline tokens.
+- 45ba0539: Hindi SOV syntax reorders inline tokens.
+- 53ac6452: Hindi SOV syntax reorders inline tokens.
+- fab30781: Hindi SOV syntax reorders inline tokens.
+- 6eaf1fbd: Hindi SOV syntax reorders inline tokens.
+- 513c7091: Hindi SOV syntax reorders inline tokens.
+- dbe7b769: Hindi SOV syntax reorders inline tokens.
+- 1e08faa9: Hindi SOV syntax reorders inline tokens.
+- 043b5c49: Hindi SOV syntax reorders inline tokens.
+- 16ff99d8: Hindi SOV syntax reorders inline tokens.
+- d092ce06: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9bcc8f9a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- dfa56fb2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 43215298: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1f9deb9b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

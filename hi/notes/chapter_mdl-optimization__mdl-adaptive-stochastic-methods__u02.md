@@ -1,0 +1,21 @@
+# Notes on chapter_mdl-optimization/mdl-adaptive-stochastic-methods.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:42 UTC)
+
+- 4908b919: Hindi SOV syntax reorders inline tokens.
+- 65d8a2e1: Hindi SOV syntax reorders inline tokens.
+- acd76d3c: Hindi SOV syntax reorders inline tokens.
+- 99fcdd29: Hindi SOV syntax reorders inline tokens.
+- 311747ef: Hindi SOV syntax reorders inline tokens.
+- 218e7b84: Hindi SOV syntax reorders inline tokens.
+- 0e799958: Hindi SOV syntax reorders inline tokens.
+- cfeb61e0: Hindi SOV syntax reorders inline tokens.
+- e2f22645: Hindi SOV syntax reorders inline tokens.
+- c89fcc42: Hindi SOV syntax reorders inline tokens.
+- 069f4ab7: Hindi SOV syntax reorders inline tokens.
+- d4c5362d: Hindi SOV syntax reorders inline tokens.
+- a75ecaf2: Hindi SOV syntax reorders inline tokens.
+- 57a5cb31: Hindi SOV syntax reorders inline tokens.
+- 0fa73d66: Hindi SOV syntax reorders inline tokens.
+- 4908b919: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- acd76d3c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7ab5b8c6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9b327bb1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

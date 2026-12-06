@@ -1,0 +1,30 @@
+# Notes on chapter_optimization/muon.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 2c498b6f: Hindi SOV syntax reorders inline tokens.
+- 252a0f4f: Hindi SOV syntax reorders inline tokens.
+- 10a6c2b9: Hindi SOV syntax reorders inline tokens.
+- 59724c9e: Hindi SOV syntax reorders inline tokens.
+- 4e9314eb: Hindi SOV syntax reorders inline tokens.
+- 97795973: Hindi SOV syntax reorders inline tokens.
+- 058ac43a: Hindi SOV syntax reorders inline tokens.
+- 192729aa: Hindi SOV syntax reorders inline tokens.
+- fda4616d: Hindi SOV syntax reorders inline tokens.
+- 08ca519c: Hindi SOV syntax reorders inline tokens.
+- 425d6803: Hindi SOV syntax reorders inline tokens.
+- 1b2e0861: Hindi SOV syntax reorders inline tokens.
+- 549e8cc9: Hindi SOV syntax reorders inline tokens.
+- 2183e6e8: Hindi SOV syntax reorders inline tokens.
+- 6b52c6b0: Hindi SOV syntax reorders inline tokens.
+- 9d986920: Hindi SOV syntax reorders inline tokens.
+- 43e4deb9: Hindi SOV syntax reorders inline tokens.
+- 8e631e30: Hindi SOV syntax reorders inline tokens.
+- 80584480: Hindi SOV syntax reorders inline tokens.
+- d475a1b7: Hindi SOV syntax reorders inline tokens.
+- d6207780: Hindi SOV syntax reorders inline tokens.
+- f833cb5b: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 5b4296f8: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 8b31d973: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 3b5d9f15: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- ce156b91: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 57287f91: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c5a222f8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

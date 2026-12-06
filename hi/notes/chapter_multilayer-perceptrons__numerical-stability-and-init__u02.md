@@ -1,0 +1,25 @@
+# Notes on chapter_multilayer-perceptrons/numerical-stability-and-init.md#u02 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
+
+- e65a6e87: Refined Hindi terminology/orthography per hi/style.md.
+- 44ae8e55: Refined Hindi terminology/orthography per hi/style.md.
+- a3dd97c5: Hindi SOV syntax reorders inline tokens.
+- 48c5c491: Hindi SOV syntax reorders inline tokens.
+- 4e3099cf: Hindi SOV syntax reorders inline tokens.
+- 6086de9e: Hindi SOV syntax reorders inline tokens.
+- 88cff96b: Hindi SOV syntax reorders inline tokens.
+- 5864a9b8: Hindi SOV syntax reorders inline tokens.
+- 0979bfea: Hindi SOV syntax reorders inline tokens.
+- 9e4a8204: Hindi SOV syntax reorders inline tokens.
+- 5ea0a7f4: Hindi SOV syntax reorders inline tokens.
+- 3e6d2b8c: Hindi SOV syntax reorders inline tokens.
+- e65a6e87: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 44ae8e55: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a3dd97c5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4e3099cf: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 05f80feb: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cdd4e784: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 720b02ec: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 603c9650: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8f97d295: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 236a66ff: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9e2c6d60: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

@@ -1,0 +1,22 @@
+# Notes on chapter_preliminaries/autograd.md#u02 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
+
+- ec4a3859: Hindi SOV syntax reorders inline tokens.
+- 2a33f32d: Hindi SOV syntax reorders inline tokens.
+- 66ded8ad: Hindi SOV syntax reorders inline tokens.
+- ffb242db: Hindi SOV syntax reorders inline tokens.
+- 46543801: Hindi SOV syntax reorders inline tokens.
+- 5ee70aef: Hindi SOV syntax reorders inline tokens.
+- ba97f06b: Hindi SOV syntax reorders inline tokens.
+- 70f8818c: Hindi SOV syntax reorders inline tokens.
+- 145bfcd7: Hindi SOV syntax reorders inline tokens.
+- 93468bd7: Hindi SOV syntax reorders inline tokens.
+- 48f06460: Hindi SOV syntax reorders inline tokens.
+- 8a45abd7: Hindi SOV syntax reorders inline tokens.
+- 3d6dc927: Hindi SOV syntax reorders inline tokens.
+- fc1ad2fb: Hindi SOV syntax reorders inline tokens.
+- 874ee0de: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a609f90f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 745298a1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- fc1ad2fb: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8f5912e4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b0a55fb5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

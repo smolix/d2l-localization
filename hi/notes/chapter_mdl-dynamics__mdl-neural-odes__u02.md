@@ -1,0 +1,26 @@
+# Notes on chapter_mdl-dynamics/mdl-neural-odes.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 9f081418: Hindi SOV syntax reorders inline tokens.
+- ee57688a: Hindi SOV syntax reorders inline tokens.
+- 655bfd40: Hindi SOV syntax reorders inline tokens.
+- baa5bc0e: Hindi SOV syntax reorders inline tokens.
+- e1f11d93: Hindi SOV syntax reorders inline tokens.
+- 261acfaf: Hindi SOV syntax reorders inline tokens.
+- 1b4ded32: Hindi SOV syntax reorders inline tokens.
+- e8df48fa: Hindi SOV syntax reorders inline tokens.
+- 1a36c9c6: Hindi SOV syntax reorders inline tokens.
+- 6bc091a1: Hindi SOV syntax reorders inline tokens.
+- 1ae882e5: Hindi SOV syntax reorders inline tokens.
+- 3b047a94: Hindi SOV syntax reorders inline tokens.
+- 0549bb3b: Hindi SOV syntax reorders inline tokens.
+- 967a9b07: Hindi SOV syntax reorders inline tokens.
+- 07cedd21: Hindi SOV syntax reorders inline tokens.
+- 29a0a0e2: Hindi SOV syntax reorders inline tokens.
+- cd8dfc72: Hindi SOV syntax reorders inline tokens.
+- 91ce63f4: Hindi SOV syntax reorders inline tokens.
+- 97aa55fa: Hindi SOV syntax reorders inline tokens.
+- 277c5376: Hindi SOV syntax reorders inline tokens.
+- b0560b32: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- baa5bc0e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- bae1c200: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 967a9b07: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

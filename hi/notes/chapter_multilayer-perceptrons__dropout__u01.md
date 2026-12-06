@@ -1,0 +1,29 @@
+# Notes on chapter_multilayer-perceptrons/dropout.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 975cc0ee: Hindi SOV syntax reorders inline tokens.
+- fef4737c: Hindi SOV syntax reorders inline tokens.
+- 2d29f689: Hindi SOV syntax reorders inline tokens.
+- a63aea76: Hindi SOV syntax reorders inline tokens.
+- 8ff0824f: Hindi SOV syntax reorders inline tokens.
+- f0109cff: Hindi SOV syntax reorders inline tokens.
+- a75b41b0: Hindi SOV syntax reorders inline tokens.
+- a4dc89de: Hindi SOV syntax reorders inline tokens.
+- 79b09a6e: Hindi SOV syntax reorders inline tokens.
+- 487e66ce: Hindi SOV syntax reorders inline tokens.
+- af67f020: Hindi SOV syntax reorders inline tokens.
+- 2d4e70db: Hindi SOV syntax reorders inline tokens.
+- b5b23e5d: Hindi SOV syntax reorders inline tokens.
+- 6901205e: Hindi SOV syntax reorders inline tokens.
+- 50c31334: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 41f09a2d: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- a0b2a3fa: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5efc8186: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c01ee068: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- fef4737c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- feb83ec5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 79ad73f0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 847acf37: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 31170022: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- fac36778: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a2538629: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f2929934: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

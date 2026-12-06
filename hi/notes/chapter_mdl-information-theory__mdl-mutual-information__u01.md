@@ -1,0 +1,29 @@
+# Notes on chapter_mdl-information-theory/mdl-mutual-information.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- b22fd943: Hindi SOV syntax reorders inline tokens.
+- 6e1c3fb8: Hindi SOV syntax reorders inline tokens.
+- cd05760f: Hindi SOV syntax reorders inline tokens.
+- e68b25e0: Hindi SOV syntax reorders inline tokens.
+- 98c5546c: Hindi SOV syntax reorders inline tokens.
+- e9d68ba3: Hindi SOV syntax reorders inline tokens.
+- 23273e6a: Hindi SOV syntax reorders inline tokens.
+- 5e9063de: Hindi SOV syntax reorders inline tokens.
+- 66c57ba9: Hindi SOV syntax reorders inline tokens.
+- 4b21b2dd: Hindi SOV syntax reorders inline tokens.
+- 6333785b: Hindi SOV syntax reorders inline tokens.
+- caa3d330: Hindi SOV syntax reorders inline tokens.
+- a3b51e4e: Hindi SOV syntax reorders inline tokens.
+- 52ac87e2: Hindi SOV syntax reorders inline tokens.
+- 94da0b0b: Hindi SOV syntax reorders inline tokens.
+- c2c68ba5: Hindi SOV syntax reorders inline tokens.
+- 0275e927: Hindi SOV syntax reorders inline tokens.
+- e344bb1e: Hindi SOV syntax reorders inline tokens.
+- 689b667d: Hindi SOV syntax reorders inline tokens.
+- 57ef379b: Hindi SOV syntax reorders inline tokens.
+- 606a4192: Hindi SOV syntax reorders inline tokens.
+- 48512817: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 40bc1030: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 59ef5d84: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e8e3b1c9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c93a9b4c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 82a7d2dc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

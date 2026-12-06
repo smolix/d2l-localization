@@ -1,0 +1,34 @@
+# Notes on chapter_mdl-optimization/mdl-adaptive-stochastic-methods.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 6cd120e1: Hindi SOV syntax reorders inline tokens.
+- 9c090f49: Hindi SOV syntax reorders inline tokens.
+- a5e0521d: Hindi SOV syntax reorders inline tokens.
+- 4309c785: Hindi SOV syntax reorders inline tokens.
+- 69eba129: Hindi SOV syntax reorders inline tokens.
+- d259a5e5: Hindi SOV syntax reorders inline tokens.
+- 37466fe4: Hindi SOV syntax reorders inline tokens.
+- 7dfcc360: Hindi SOV syntax reorders inline tokens.
+- 7e2584b3: Hindi SOV syntax reorders inline tokens.
+- fcba4800: Hindi SOV syntax reorders inline tokens.
+- c1db5e82: Hindi SOV syntax reorders inline tokens.
+- cc559ffa: Hindi SOV syntax reorders inline tokens.
+- e02a93e7: Hindi SOV syntax reorders inline tokens.
+- b56dc9eb: Hindi SOV syntax reorders inline tokens.
+- b77b3ded: Hindi SOV syntax reorders inline tokens.
+- 25d8c212: Hindi SOV syntax reorders inline tokens.
+- 226fb179: Hindi SOV syntax reorders inline tokens.
+- 31d19444: Hindi SOV syntax reorders inline tokens.
+- b13cf763: Hindi SOV syntax reorders inline tokens.
+- 8fdff086: Hindi SOV syntax reorders inline tokens.
+- 1a77bd6b: Hindi SOV syntax reorders inline tokens.
+- cb22dd60: Hindi SOV syntax reorders inline tokens.
+- c0ace18b: Hindi SOV syntax reorders inline tokens.
+- a5b0c075: Hindi SOV syntax reorders inline tokens.
+- 6cd120e1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3879fea3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- bf050975: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e90d9fc2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 69eba129: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 533062a7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cc559ffa: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b77b3ded: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

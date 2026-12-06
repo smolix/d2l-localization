@@ -1,0 +1,24 @@
+# Notes on chapter_optimization/adam.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 1d103323: Hindi SOV syntax reorders inline tokens.
+- 7b802673: Hindi SOV syntax reorders inline tokens.
+- 6c1dcbd9: Hindi SOV syntax reorders inline tokens.
+- 22924577: Hindi SOV syntax reorders inline tokens.
+- 45a7a112: Hindi SOV syntax reorders inline tokens.
+- 8a807910: Hindi SOV syntax reorders inline tokens.
+- 5dab189c: Hindi SOV syntax reorders inline tokens.
+- 0765ea34: Hindi SOV syntax reorders inline tokens.
+- dc804bc8: Hindi SOV syntax reorders inline tokens.
+- 6ca9574e: Hindi SOV syntax reorders inline tokens.
+- 9cc0fb60: Hindi SOV syntax reorders inline tokens.
+- 7dc766a7: Hindi SOV syntax reorders inline tokens.
+- 6e56b88b: Hindi SOV syntax reorders inline tokens.
+- 9a600dad: Hindi SOV syntax reorders inline tokens.
+- bf140907: Hindi SOV syntax reorders inline tokens.
+- 14df45e0: Hindi SOV syntax reorders inline tokens.
+- 977d5435: Hindi SOV syntax reorders inline tokens.
+- 8f23c06c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b9b66ece: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- fc419ecd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9fba5b40: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7dc766a7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

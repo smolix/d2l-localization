@@ -1,0 +1,24 @@
+# Notes on chapter_deep-reinforcement-learning/sac.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- ea588970: Hindi SOV syntax reorders inline tokens.
+- be13197f: Hindi SOV syntax reorders inline tokens.
+- afe5bd16: Hindi SOV syntax reorders inline tokens.
+- 1354c8cb: Hindi SOV syntax reorders inline tokens.
+- 99758412: Hindi SOV syntax reorders inline tokens.
+- 3dbc339e: Hindi SOV syntax reorders inline tokens.
+- 757e46a5: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 32bbb7d0: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 2c4fc1ea: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- b8dfebb7: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 155bcc5f: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 908645f6: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 0e9ec8e3: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- cbfb6e63: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 6f38d51d: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 503b5857: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 2ace714b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- be13197f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2f3ebfc4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b5770f1d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e060fc71: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3877a89e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

@@ -1,0 +1,25 @@
+# Notes on chapter_mdl-optimization/mdl-gradient-based-optimization.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 17992a6e: Hindi SOV syntax reorders inline tokens.
+- 5aed6a80: Hindi SOV syntax reorders inline tokens.
+- ac051a53: Hindi SOV syntax reorders inline tokens.
+- d3250905: Hindi SOV syntax reorders inline tokens.
+- 3b20366c: Hindi SOV syntax reorders inline tokens.
+- 368941cf: Hindi SOV syntax reorders inline tokens.
+- 253a9101: Hindi SOV syntax reorders inline tokens.
+- 1e769f29: Hindi SOV syntax reorders inline tokens.
+- 2d4d976f: Hindi SOV syntax reorders inline tokens.
+- d1d8cfda: Hindi SOV syntax reorders inline tokens.
+- 2f34e9ee: Hindi SOV syntax reorders inline tokens.
+- c1468507: Hindi SOV syntax reorders inline tokens.
+- b5cf2347: Hindi SOV syntax reorders inline tokens.
+- 8e11488b: Hindi SOV syntax reorders inline tokens.
+- 918df085: Hindi SOV syntax reorders inline tokens.
+- 0d95b1e5: Hindi SOV syntax reorders inline tokens.
+- 532cab75: Hindi SOV syntax reorders inline tokens.
+- 9d86986d: Hindi SOV syntax reorders inline tokens.
+- 6fbfbee4: Hindi SOV syntax reorders inline tokens.
+- 3b20366c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6f4c89ba: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c1468507: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7c0f438d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

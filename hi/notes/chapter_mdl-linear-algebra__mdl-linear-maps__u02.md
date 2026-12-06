@@ -1,0 +1,28 @@
+# Notes on chapter_mdl-linear-algebra/mdl-linear-maps.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- dfd3a224: Hindi SOV syntax reorders inline tokens.
+- cffb5146: Hindi SOV syntax reorders inline tokens.
+- 1dd63d5f: Hindi SOV syntax reorders inline tokens.
+- 26344982: Hindi SOV syntax reorders inline tokens.
+- 8a3871ca: Hindi SOV syntax reorders inline tokens.
+- bb6e9dc3: Hindi SOV syntax reorders inline tokens.
+- 06c0e30f: Hindi SOV syntax reorders inline tokens.
+- a38c1a44: Hindi SOV syntax reorders inline tokens.
+- 15deea9f: Hindi SOV syntax reorders inline tokens.
+- 57fd92da: Hindi SOV syntax reorders inline tokens.
+- 93ac79a0: Hindi SOV syntax reorders inline tokens.
+- afc834f5: Hindi SOV syntax reorders inline tokens.
+- e22b1ab1: Hindi SOV syntax reorders inline tokens.
+- da617ab1: Hindi SOV syntax reorders inline tokens.
+- 6014bc63: Hindi SOV syntax reorders inline tokens.
+- 70de0145: Hindi SOV syntax reorders inline tokens.
+- dba456de: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4459dcaf: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1e9b5d6d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4dbfadfc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1a3131cd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 80f54214: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 38fe2c05: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 41657c37: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6014bc63: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2639c398: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

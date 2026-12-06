@@ -1,0 +1,29 @@
+# Notes on chapter_recurrent-neural-networks/bptt.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- aad65e67: Hindi SOV syntax reorders inline tokens.
+- 8dd8a3d1: Hindi SOV syntax reorders inline tokens.
+- d041f7cf: Hindi SOV syntax reorders inline tokens.
+- d30b4af5: Hindi SOV syntax reorders inline tokens.
+- 5ad30106: Hindi SOV syntax reorders inline tokens.
+- a90e6313: Hindi SOV syntax reorders inline tokens.
+- ba77ea2b: Hindi SOV syntax reorders inline tokens.
+- 8c779f72: Hindi SOV syntax reorders inline tokens.
+- 786394d0: Hindi SOV syntax reorders inline tokens.
+- a795fbbb: Hindi SOV syntax reorders inline tokens.
+- 1732734a: Hindi SOV syntax reorders inline tokens.
+- bb10d0ce: Hindi SOV syntax reorders inline tokens.
+- ba8f388f: Hindi SOV syntax reorders inline tokens.
+- 627e7c1f: Hindi SOV syntax reorders inline tokens.
+- 2f5122d5: Hindi SOV syntax reorders inline tokens.
+- 9551ad91: Hindi SOV syntax reorders inline tokens.
+- 2e2b0097: Hindi SOV syntax reorders inline tokens.
+- 9a9cb213: Hindi SOV syntax reorders inline tokens.
+- 41775312: Hindi SOV syntax reorders inline tokens.
+- 85faa7e0: Hindi SOV syntax reorders inline tokens.
+- 629e20c2: Hindi SOV syntax reorders inline tokens.
+- b330af27: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5361699a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ba77ea2b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ae347504: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8d6f10ae: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a5323c02: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

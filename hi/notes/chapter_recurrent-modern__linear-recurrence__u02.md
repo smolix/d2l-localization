@@ -1,0 +1,29 @@
+# Notes on chapter_recurrent-modern/linear-recurrence.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 7a20e199: Hindi SOV syntax reorders inline tokens.
+- 65d996a9: Hindi SOV syntax reorders inline tokens.
+- 388695b3: Hindi SOV syntax reorders inline tokens.
+- d00847cc: Hindi SOV syntax reorders inline tokens.
+- 9779167c: Hindi SOV syntax reorders inline tokens.
+- 76e47856: Hindi SOV syntax reorders inline tokens.
+- 96784ed1: Hindi SOV syntax reorders inline tokens.
+- 2cde00c0: Hindi SOV syntax reorders inline tokens.
+- c6872e78: Hindi SOV syntax reorders inline tokens.
+- 98fa5295: Hindi SOV syntax reorders inline tokens.
+- 23b396e6: Hindi SOV syntax reorders inline tokens.
+- 22e1273b: Hindi SOV syntax reorders inline tokens.
+- 437c2a0c: Hindi SOV syntax reorders inline tokens.
+- b207bae8: Hindi SOV syntax reorders inline tokens.
+- 8820fb37: Hindi SOV syntax reorders inline tokens.
+- 054a52bf: Hindi SOV syntax reorders inline tokens.
+- 4fa8a54c: Hindi SOV syntax reorders inline tokens.
+- facb1f20: Hindi SOV syntax reorders inline tokens.
+- dfa67805: Hindi SOV syntax reorders inline tokens.
+- 5918dffe: Hindi SOV syntax reorders inline tokens.
+- 42982fcb: Hindi SOV syntax reorders inline tokens.
+- 36fa3d1f: Hindi SOV syntax reorders inline tokens.
+- 2cde00c0: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2ffdb390: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 23b396e6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 929b7671: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4c1e8020: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

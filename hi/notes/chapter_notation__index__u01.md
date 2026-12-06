@@ -1,3 +1,31 @@
-# Notes on chapter_notation/index.md#u01 (gemini gemini-4-neon (default), 2026-12-04 19:40 UTC)
+# Notes on chapter_notation/index.md#u01 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
 
-- e82af5d0, bdb91049, f952525c, dcee0dfb, 33e03308, 8785498d, 7704e7ef, 3e1deb21, a55dcb48: Hindi postpositional order naturally places 'के सापेक्ष' or 'दिए जाने पर' before the head noun
+- 3a7674bd: Refined Hindi terminology/orthography per hi/style.md.
+- e6f5ea3a: Hindi SOV syntax reorders inline tokens.
+- e198b385: Hindi SOV syntax reorders inline tokens.
+- bdb91049: Hindi SOV syntax reorders inline tokens.
+- f952525c: Hindi SOV syntax reorders inline tokens.
+- dcee0dfb: Hindi SOV syntax reorders inline tokens.
+- 33e03308: Hindi SOV syntax reorders inline tokens.
+- 8785498d: Hindi SOV syntax reorders inline tokens.
+- 7704e7ef: Hindi SOV syntax reorders inline tokens.
+- 3e1deb21: Hindi SOV syntax reorders inline tokens.
+- a55dcb48: Hindi SOV syntax reorders inline tokens.
+- 38fc2576: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 38fc2576: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2e0e7e5c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 59374292: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 02170e28: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6381befc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c322f183: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7704e7ef: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 41832806: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ff5c8c1d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7c064ec6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3e1deb21: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e56da4d5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c24c492c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ea850fe5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a55dcb48: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b99715fd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0509fe36: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

@@ -1,0 +1,58 @@
+# Notes on chapter_multilayer-perceptrons/mlp.md#u01 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
+
+- 72e5ed0e: Hindi SOV syntax reorders inline tokens.
+- 10a4ad8a: Hindi SOV syntax reorders inline tokens.
+- a8ea99a7: Refined Hindi terminology/orthography per hi/style.md.
+- 4329186c: Refined Hindi terminology/orthography per hi/style.md.
+- 4ed0c703: Refined Hindi terminology/orthography per hi/style.md.
+- 6615ddbc: Refined Hindi terminology/orthography per hi/style.md.
+- 1495041a: Refined Hindi terminology/orthography per hi/style.md.
+- f87c329f: Hindi SOV syntax reorders inline tokens.
+- 940dfe47: Refined Hindi terminology/orthography per hi/style.md.
+- f744bb21: Refined Hindi terminology/orthography per hi/style.md.
+- a72d7daf: Refined Hindi terminology/orthography per hi/style.md.
+- 1530da0d: Refined Hindi terminology/orthography per hi/style.md.
+- 40147df7: Refined Hindi terminology/orthography per hi/style.md.
+- 1a53cc02: Hindi SOV syntax reorders inline tokens.
+- 55d8e2ec: Hindi SOV syntax reorders inline tokens.
+- 45b028ee: Refined Hindi terminology/orthography per hi/style.md.
+- b55afcd2: Refined Hindi terminology/orthography per hi/style.md.
+- 892ac331: Refined Hindi terminology/orthography per hi/style.md.
+- d4744a44: Refined Hindi terminology/orthography per hi/style.md.
+- 519ca1dc: Refined Hindi terminology/orthography per hi/style.md.
+- 37bf730c: Refined Hindi terminology/orthography per hi/style.md.
+- 3ca8bbe7: Hindi SOV syntax reorders inline tokens.
+- 0c635cba: Hindi SOV syntax reorders inline tokens.
+- c306c86e: Hindi SOV syntax reorders inline tokens.
+- 7a38b314: Hindi SOV syntax reorders inline tokens.
+- 5d6319af: Hindi SOV syntax reorders inline tokens.
+- 34bd0548: Hindi SOV syntax reorders inline tokens.
+- 83ad9e2c: Hindi SOV syntax reorders inline tokens.
+- 4c46b30a: Hindi SOV syntax reorders inline tokens.
+- a3affb0c: Hindi SOV syntax reorders inline tokens.
+- 88fc9e3c: Hindi SOV syntax reorders inline tokens.
+- ea5b00c8: Hindi SOV syntax reorders inline tokens.
+- 1a9521bd: Hindi SOV syntax reorders inline tokens.
+- b14b19c9: Hindi SOV syntax reorders inline tokens.
+- a6318691: Hindi SOV syntax reorders inline tokens.
+- bc7e9144: Hindi SOV syntax reorders inline tokens.
+- 6e74a524: Hindi SOV syntax reorders inline tokens.
+- b74a442d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 15108105: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a68fed3e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 92f084c4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4ed0c703: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f87c329f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 40147df7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 45b028ee: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d4744a44: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 519ca1dc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3ca8bbe7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a0d650b2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6ba146f7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9e3085d6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a3affb0c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c1458931: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cb0b984a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ea5b00c8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 45b6af7f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

@@ -1,0 +1,44 @@
+# Notes on chapter_linear-regression/linear-regression.md#u02 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
+
+- d165ae79: Hindi SOV syntax reorders inline tokens.
+- 336a4300: Hindi SOV syntax reorders inline tokens.
+- 73ad7360: Hindi SOV syntax reorders inline tokens.
+- d6457e04: Hindi SOV syntax reorders inline tokens.
+- dc824a33: Refined Hindi terminology/orthography per hi/style.md.
+- e7daf21a: Refined Hindi terminology/orthography per hi/style.md.
+- 78262fff: Hindi SOV syntax reorders inline tokens.
+- c4521f1e: Hindi SOV syntax reorders inline tokens.
+- 949f19e0: Hindi SOV syntax reorders inline tokens.
+- 2656cc7a: Hindi SOV syntax reorders inline tokens.
+- d36fbf7d: Refined Hindi terminology/orthography per hi/style.md.
+- f02b9c5e: Hindi SOV syntax reorders inline tokens.
+- edbc804a: Refined Hindi terminology/orthography per hi/style.md.
+- 2e76abe9: Refined Hindi terminology/orthography per hi/style.md.
+- 29dceb9a: Refined Hindi terminology/orthography per hi/style.md.
+- fa193c3d: Refined Hindi terminology/orthography per hi/style.md.
+- e9cb879b: Hindi SOV syntax reorders inline tokens.
+- 33325d51: Hindi SOV syntax reorders inline tokens.
+- 4931dcb8: Hindi SOV syntax reorders inline tokens.
+- 28805c1b: Hindi SOV syntax reorders inline tokens.
+- bc66f459: Hindi SOV syntax reorders inline tokens.
+- 179659b0: Hindi SOV syntax reorders inline tokens.
+- d8eae15c: Refined Hindi terminology/orthography per hi/style.md.
+- 1d045464: Hindi SOV syntax reorders inline tokens.
+- 66f50582: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 4d9e2c78: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 4425bea4: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 0c9d61a6: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 6c234556: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- dc6329d9: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- efe7a1c2: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- b263a641: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- bae3fa0a: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- a007591a: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 2656cc7a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 1e14db6d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2f1571a1: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7b598a7e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 929b7671: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- bc66f459: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- be3ea6ce: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f3d0a309: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

@@ -1,0 +1,28 @@
+# Notes on chapter_diffusion-models/design-space.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- b9134297: Hindi SOV syntax reorders inline tokens.
+- 18a3f227: Hindi SOV syntax reorders inline tokens.
+- 95b3ab72: Hindi SOV syntax reorders inline tokens.
+- d362d8b2: Hindi SOV syntax reorders inline tokens.
+- 34ace9e9: Hindi SOV syntax reorders inline tokens.
+- 3b9a57ca: Hindi SOV syntax reorders inline tokens.
+- 4754eb46: Hindi SOV syntax reorders inline tokens.
+- b01a6590: Hindi SOV syntax reorders inline tokens.
+- ef44c4c5: Hindi SOV syntax reorders inline tokens.
+- 8f952d7a: Hindi SOV syntax reorders inline tokens.
+- 72f1b51a: Hindi SOV syntax reorders inline tokens.
+- 052be68a: Hindi SOV syntax reorders inline tokens.
+- 2d53b279: Hindi SOV syntax reorders inline tokens.
+- 77c44d3d: Hindi SOV syntax reorders inline tokens.
+- fae3b5a9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ca5a8afc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e48d361a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f77f3b0c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 720c53b4: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c79081ca: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3d6f8902: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b01a6590: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 53295774: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d4ef7bc2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- dae5616d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f58a381b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

@@ -1,0 +1,28 @@
+# Notes on chapter_reinforcement-learning/mdp.md#u04 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 225d68f2: Hindi SOV syntax reorders inline tokens.
+- af89cb47: Hindi SOV syntax reorders inline tokens.
+- 00f5c7c9: Hindi SOV syntax reorders inline tokens.
+- 634f8d2a: Hindi SOV syntax reorders inline tokens.
+- 598dc235: Hindi SOV syntax reorders inline tokens.
+- cf6f3336: Hindi SOV syntax reorders inline tokens.
+- 9473de5a: Hindi SOV syntax reorders inline tokens.
+- a6ab53fd: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 322cd6d2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 225d68f2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d96a5d55: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4ffc4ec3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 561478c3: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- af89cb47: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 81f1eb35: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ebe371a2: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 24d7d548: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 634f8d2a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 598dc235: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- cf6f3336: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 81639ade: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9084a7af: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0df16030: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 020428df: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 648ed503: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 7fedc4c6: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

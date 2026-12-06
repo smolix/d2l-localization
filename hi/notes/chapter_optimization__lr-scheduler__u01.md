@@ -1,0 +1,28 @@
+# Notes on chapter_optimization/lr-scheduler.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- d8330be0: Hindi SOV syntax reorders inline tokens.
+- a753909b: Hindi SOV syntax reorders inline tokens.
+- e01b7652: Hindi SOV syntax reorders inline tokens.
+- 45f3cabb: Hindi SOV syntax reorders inline tokens.
+- 0c893ccf: Hindi SOV syntax reorders inline tokens.
+- 5d67e08d: Hindi SOV syntax reorders inline tokens.
+- a5249acd: Hindi SOV syntax reorders inline tokens.
+- 856a410f: Hindi SOV syntax reorders inline tokens.
+- 97a923be: Hindi SOV syntax reorders inline tokens.
+- 5d7ef394: Hindi SOV syntax reorders inline tokens.
+- e5bf3f66: Hindi SOV syntax reorders inline tokens.
+- 5b00265b: Hindi SOV syntax reorders inline tokens.
+- 569ed923: Hindi SOV syntax reorders inline tokens.
+- 3cf3bcee: Hindi SOV syntax reorders inline tokens.
+- 8fa51742: Hindi SOV syntax reorders inline tokens.
+- 64c730b8: Hindi SOV syntax reorders inline tokens.
+- ae322feb: Hindi SOV syntax reorders inline tokens.
+- d56e7c9d: Hindi SOV syntax reorders inline tokens.
+- 3952423e: Hindi SOV syntax reorders inline tokens.
+- 9690755e: Hindi SOV syntax reorders inline tokens.
+- 1cd838aa: Hindi SOV syntax reorders inline tokens.
+- d5740d9c: Hindi SOV syntax reorders inline tokens.
+- 25736e5f: Hindi SOV syntax reorders inline tokens.
+- 81b7439a: Hindi SOV syntax reorders inline tokens.
+- 4abce262: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 97a923be: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

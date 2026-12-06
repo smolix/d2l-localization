@@ -1,0 +1,25 @@
+# Notes on chapter_computational-performance/multiple-gpus.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 81c691df: Hindi SOV syntax reorders inline tokens.
+- ed1ea4a6: Hindi SOV syntax reorders inline tokens.
+- 7b090196: Hindi SOV syntax reorders inline tokens.
+- af82eaaf: Hindi SOV syntax reorders inline tokens.
+- 46a1ceb4: Hindi SOV syntax reorders inline tokens.
+- 8fc151ff: Hindi SOV syntax reorders inline tokens.
+- 8d2c9861: Hindi SOV syntax reorders inline tokens.
+- a88ab654: Hindi SOV syntax reorders inline tokens.
+- a3376b57: Hindi SOV syntax reorders inline tokens.
+- 7fd2e9d9: Hindi SOV syntax reorders inline tokens.
+- 250ec16c: Hindi SOV syntax reorders inline tokens.
+- 44de2b4d: Hindi SOV syntax reorders inline tokens.
+- 26ed6763: Hindi SOV syntax reorders inline tokens.
+- c1434770: Hindi SOV syntax reorders inline tokens.
+- c48463af: Hindi SOV syntax reorders inline tokens.
+- f45c6ee7: Hindi SOV syntax reorders inline tokens.
+- 25a8f556: Hindi SOV syntax reorders inline tokens.
+- 76af33da: Hindi SOV syntax reorders inline tokens.
+- a71dde4f: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 9bca71b5: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 4d58eb34: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- a71dde4f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 80373bdc: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

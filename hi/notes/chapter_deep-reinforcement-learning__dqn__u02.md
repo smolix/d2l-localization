@@ -1,0 +1,22 @@
+# Notes on chapter_deep-reinforcement-learning/dqn.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 1f440462: Hindi SOV syntax reorders inline tokens.
+- d6901edc: Hindi SOV syntax reorders inline tokens.
+- 2aad4569: Hindi SOV syntax reorders inline tokens.
+- bee12a54: Hindi SOV syntax reorders inline tokens.
+- d48e636d: Hindi SOV syntax reorders inline tokens.
+- a4a3e02e: Hindi SOV syntax reorders inline tokens.
+- d77fcefa: Hindi SOV syntax reorders inline tokens.
+- ea26f3b3: Hindi SOV syntax reorders inline tokens.
+- 2a98ddb3: Hindi SOV syntax reorders inline tokens.
+- 094c384d: Hindi SOV syntax reorders inline tokens.
+- 0aeed4eb: Hindi SOV syntax reorders inline tokens.
+- 9f7466b0: Hindi SOV syntax reorders inline tokens.
+- f042b146: Hindi SOV syntax reorders inline tokens.
+- 1578fc72: Hindi SOV syntax reorders inline tokens.
+- 17577cfb: Hindi SOV syntax reorders inline tokens.
+- f5941ee7: Hindi SOV syntax reorders inline tokens.
+- 2bfefa15: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 79e8791c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- fd8ab646: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 094c384d: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

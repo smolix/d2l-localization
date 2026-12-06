@@ -1,0 +1,42 @@
+# Notes on chapter_attention/windowed-linear-attention.md#u01 (gemini gemini-4-carbon, 2026-12-06 09:37 UTC)
+
+- 32100ae2: Hindi SOV syntax reorders inline tokens.
+- 1878f4e7: Hindi SOV syntax reorders inline tokens.
+- 36f18588: Hindi SOV syntax reorders inline tokens.
+- 5d535bd9: Hindi SOV syntax reorders inline tokens.
+- c89c427d: Hindi SOV syntax reorders inline tokens.
+- b1dc7d9b: Hindi SOV syntax reorders inline tokens.
+- 75e43f39: Hindi SOV syntax reorders inline tokens.
+- d5394fd5: Hindi SOV syntax reorders inline tokens.
+- 837adff3: Hindi SOV syntax reorders inline tokens.
+- 077f177e: Hindi SOV syntax reorders inline tokens.
+- d4398c65: Hindi SOV syntax reorders inline tokens.
+- e6db1d18: Hindi SOV syntax reorders inline tokens.
+- d9617a11: Hindi SOV syntax reorders inline tokens.
+- 2e3195dd: Hindi SOV syntax reorders inline tokens.
+- 3838cff9: Hindi SOV syntax reorders inline tokens.
+- 44a7314d: Hindi SOV syntax reorders inline tokens.
+- 5f253d61: Hindi SOV syntax reorders inline tokens.
+- 03709e14: Hindi SOV syntax reorders inline tokens.
+- 2dc398dd: Hindi SOV syntax reorders inline tokens.
+- 37e4d4b6: Hindi SOV syntax reorders inline tokens.
+- 2e7187ec: Hindi SOV syntax reorders inline tokens.
+- 818751a9: Hindi SOV syntax reorders inline tokens.
+- dc37a9db: Hindi SOV syntax reorders inline tokens.
+- 11ae8593: Hindi SOV syntax reorders inline tokens.
+- 86d14685: Hindi SOV syntax reorders inline tokens.
+- a260c2f9: Hindi SOV syntax reorders inline tokens.
+- a2443622: Hindi SOV syntax reorders inline tokens.
+- e2f7e05b: Hindi SOV syntax reorders inline tokens.
+- 356a13ac: Hindi SOV syntax reorders inline tokens.
+- bd018e26: Hindi SOV syntax reorders inline tokens.
+- 2a9e9fbf: Hindi SOV syntax reorders inline tokens.
+- 42af3a35: Hindi SOV syntax reorders inline tokens.
+- 0005a3d1: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- ca86aed8: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 5dbd7fcc: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- be450e5b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 44fd3ece: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 715e1249: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 39c07a5c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c5a222f8: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

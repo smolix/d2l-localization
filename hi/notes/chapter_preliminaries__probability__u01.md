@@ -1,0 +1,25 @@
+# Notes on chapter_preliminaries/probability.md#u01 (gemini gemini-4-carbon, 2026-12-06 02:36 UTC)
+
+- 67be9aaf: Hindi SOV syntax reorders inline tokens.
+- 6d42a65e: Hindi SOV syntax reorders inline tokens.
+- 44515ed4: Hindi SOV syntax reorders inline tokens.
+- 11562f8e: Hindi SOV syntax reorders inline tokens.
+- 2aa73bd4: Hindi SOV syntax reorders inline tokens.
+- 8087d91f: Hindi SOV syntax reorders inline tokens.
+- 4e3a9569: Hindi SOV syntax reorders inline tokens.
+- dcb17034: Hindi SOV syntax reorders inline tokens.
+- 25686f2a: Hindi SOV syntax reorders inline tokens.
+- 6eefb9d8: Hindi SOV syntax reorders inline tokens.
+- f43613bf: Hindi SOV syntax reorders inline tokens.
+- c1c41b79: Hindi SOV syntax reorders inline tokens.
+- 4853ed3d: Hindi SOV syntax reorders inline tokens.
+- 64f8ff51: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 60710b96: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 20d1800c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 42b5db2a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9be8230c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e4c01879: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- dcb17034: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 2d95b396: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f5de5028: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 724ae8fe: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

@@ -1,0 +1,33 @@
+# Notes on chapter_mdl-probability-statistics/mdl-statistics.md#u03 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- 4365ef00: Hindi SOV syntax reorders inline tokens.
+- a089bb5c: Hindi SOV syntax reorders inline tokens.
+- b3e94417: Hindi SOV syntax reorders inline tokens.
+- fe74aa78: Hindi SOV syntax reorders inline tokens.
+- 3c86f07e: Hindi SOV syntax reorders inline tokens.
+- d304f64c: Hindi SOV syntax reorders inline tokens.
+- 9626b63a: Hindi SOV syntax reorders inline tokens.
+- 67357641: Hindi SOV syntax reorders inline tokens.
+- 398dd4a9: Hindi SOV syntax reorders inline tokens.
+- 5b739877: Hindi SOV syntax reorders inline tokens.
+- 5f7258e1: Hindi SOV syntax reorders inline tokens.
+- 8daad20d: Hindi SOV syntax reorders inline tokens.
+- 1e68caed: Hindi SOV syntax reorders inline tokens.
+- ecf0dc88: Hindi SOV syntax reorders inline tokens.
+- ef525813: Hindi SOV syntax reorders inline tokens.
+- 23a83e45: Hindi SOV syntax reorders inline tokens.
+- 851910d2: Hindi SOV syntax reorders inline tokens.
+- 61bf988c: Hindi SOV syntax reorders inline tokens.
+- be52aa5a: Hindi SOV syntax reorders inline tokens.
+- 86640d5a: Hindi SOV syntax reorders inline tokens.
+- df620a7e: Hindi SOV syntax reorders inline tokens.
+- b06b64ac: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- d35d7447: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 8b92aac1: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 77b75a6a: Harmonized book-wide Hindi orthography/headings/page-glosses.
+- 6fdf365e: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4365ef00: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- fe74aa78: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d35d7447: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 9626b63a: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 23a83e45: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

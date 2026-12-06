@@ -1,0 +1,27 @@
+# Notes on chapter_mdl-optimization/mdl-lagrangian-duality.md#u04 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- a119b51f: Hindi SOV syntax reorders inline tokens.
+- 7ffc00d6: Hindi SOV syntax reorders inline tokens.
+- f906f08d: Hindi SOV syntax reorders inline tokens.
+- 2b703676: Hindi SOV syntax reorders inline tokens.
+- f61859de: Hindi SOV syntax reorders inline tokens.
+- 81105514: Hindi SOV syntax reorders inline tokens.
+- 157c6b6b: Hindi SOV syntax reorders inline tokens.
+- 5a8221ce: Hindi SOV syntax reorders inline tokens.
+- 4184aaa8: Hindi SOV syntax reorders inline tokens.
+- b2742340: Hindi SOV syntax reorders inline tokens.
+- 9985e750: Hindi SOV syntax reorders inline tokens.
+- 4eea0f23: Hindi SOV syntax reorders inline tokens.
+- 5a8c8d02: Hindi SOV syntax reorders inline tokens.
+- 483b3ac5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a119b51f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 4d2a6fe7: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- ff5caa31: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a5ea470b: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- f61859de: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 42eae714: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- acbc5454: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 59df5aa5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- b2742340: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 53adc8f5: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5a8c8d02: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.

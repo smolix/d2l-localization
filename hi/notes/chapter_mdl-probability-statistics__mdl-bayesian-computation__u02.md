@@ -1,0 +1,23 @@
+# Notes on chapter_mdl-probability-statistics/mdl-bayesian-computation.md#u02 (gemini gemini-4-carbon, 2026-12-06 09:38 UTC)
+
+- f8945dc5: Hindi SOV syntax reorders inline tokens.
+- df2d12f8: Hindi SOV syntax reorders inline tokens.
+- 27b1ee9c: Hindi SOV syntax reorders inline tokens.
+- 837ca066: Hindi SOV syntax reorders inline tokens.
+- e11f396c: Hindi SOV syntax reorders inline tokens.
+- 8647e334: Hindi SOV syntax reorders inline tokens.
+- 0b19c230: Hindi SOV syntax reorders inline tokens.
+- cdd573bd: Hindi SOV syntax reorders inline tokens.
+- 6175c610: Hindi SOV syntax reorders inline tokens.
+- 3279fdef: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 3e1b4251: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- e11f396c: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 8647e334: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 0b19c230: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- d406ff38: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- da80690f: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- a37cafea: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- c609fb25: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- caac2a71: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 6175c610: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
+- 5e3560f9: Refined in whole-book per-section/per-chapter/cross-chapter consistency review.
