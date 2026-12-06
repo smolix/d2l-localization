@@ -49,4 +49,6 @@ blocks with zero errors and zero warnings. Counts use the checker at `1fa7ded`.
   Turkish case suffixes after inline math/code, and record SOV math/code token
   reorderings in `NOTES`.
 
-The native-reader verdict is pending.
+**Decision (2026-12-07):** `gemini-4-carbon (medium)` selected as the Turkish
+translator (`languages.yml`), with Carbon-specific reference, `2B/3B/4B`, and
+terminology guardrails incorporated into `tr/style.md §14` and `tr/decisions.md`.

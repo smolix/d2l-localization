@@ -18,11 +18,14 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - convolution / convolutional neural network → evrişim / evrişimli sinir ağı
 - dataset → veri kümesi — never veri seti
 - dense layer / fully connected layer → yoğun katman / tam bağlı katman
+- derive (a formula) → türetmek (türetim)
 - dropout / pooling / padding / stride → seyreltme / ortaklama / dolgu / adım aralığı
 - edge (image feature) vs. border/boundary → kenar vs. sınır
+- edge detection / edge detector → kenar algılama / kenar algılayıcı — never kenar tespiti
 - edge map → kenar haritası
 - embedding / token / prompt → gömme / belirteç / istem
 - entry / element (of a matrix, vector, or tensor) → eleman — never girdi (= input)
+- equation / section / figure / table reference → :eqref: ile verilen ifade; :numref: içinde — never :eqref: eşitliği/denklemi or :numref:'de
 - example / generated sample vs. statistical sample → örnek vs. örneklem
 - expectation / mean → beklenti / ortalama
 - feature → öznitelik — library feature = özellik
@@ -30,7 +33,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - framework (PyTorch, JAX) → çerçeve, derin öğrenme çerçevesi — library = kütüphane
 - hidden vs. latent → gizli (gizli katman) vs. gizil (gizil değişken)
 - image (2D pixel array) → görüntü — never imge or resim
-- implement / implementation → gerçekleştirmek / gerçekleştirim — from scratch = sıfırdan
+- implement / implementation → gerçekleştirmek / gerçekleştirim — never gerçeklemek; from scratch = sıfırdan
 - initialization → ilkleme; verb → ilklemek
 - input / output → girdi / çıktı — never giriş / çıkış
 - kernel (convolution, kernel methods) vs. linear-map null space → çekirdek vs. sıfır uzayı

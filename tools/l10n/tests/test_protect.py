@@ -162,6 +162,41 @@ class GlossaryPresenceTest(unittest.TestCase):
         self.assertFalse(_present('loi normale', 'une loi uniforme'))
         self.assertFalse(_present('red', 'una capa'))
 
+    def test_turkish_case_folding_and_vi_nfc(self):
+        import unicodedata
+        from l10n.glossary import load
+        gtr = load('tr')
+        self.assertEqual(gtr.violations('Initialization and trace of gradient descent.',
+                                        'Gradyan İnişi İçin İlkleme ve İz'), [])
+        self.assertEqual(gtr.violations('Beam search and forward pass.',
+                                        'Işın Arama ve İleri Geçiş'), [])
+        gvi = load('vi')
+        nfd = unicodedata.normalize('NFD', 'Ta dùng hạ gradient trên tầng tích chập.')
+        self.assertEqual(gvi.violations('We use gradient descent on a convolutional layer.', nfd), [])
+
+    def test_turkish_role_apostrophe_and_vietnamese_tone_and_nfc(self):
+        import unicodedata
+        en = 'In :numref:`fig_x` and (§{sec_blocks}), we apply normalization.'
+        err, _ = check_block('paragraph', en, ":numref:`fig_x`'de ve (§{sec_blocks}'te) normalleştirme.",
+                             CheckOptions(role_apostrophe='error'))
+        self.assertTrue(any('suffix or apostrophe' in e for e in err))
+        self.assertEqual(check_block('paragraph', en,
+                                     ':numref:`fig_x` içinde ve (§{sec_blocks}) normalleştirme.',
+                                     CheckOptions(role_apostrophe='error')), ([], []))
+        nfd_tr = unicodedata.normalize('NFD', 'Phép chuẩn hóa trong :numref:`fig_x` (§{sec_blocks}).')
+        err_nfc, _ = check_block('paragraph', en, nfd_tr, CheckOptions(nfc='error'))
+        self.assertTrue(any('NFC' in e for e in err_nfc))
+        _, warn_vt = check_block('paragraph', 'Coordinate normalization and powers.',
+                                 'Phép chuẩn hoá toạ độ và luỹ thừa.',
+                                 CheckOptions(vi_tone='warning'))
+        self.assertTrue(any('new-style Vietnamese tone' in w for w in warn_vt))
+        self.assertEqual(check_block('paragraph', 'Coordinate normalization, math, and value.',
+                                     'Phép chuẩn hóa tọa độ, hoàn toàn toán học và quý giá.',
+                                     CheckOptions(vi_tone='warning')), ([], []))
+        _, warn_gl = check_block('paragraph', 'Padding adds zeros.',
+                                 'Phép đệm (tiếng Anh: padding) thêm số không.')
+        self.assertTrue(any('language label' in w for w in warn_gl))
+
 
 if __name__ == '__main__':
     unittest.main()

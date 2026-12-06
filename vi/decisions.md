@@ -19,9 +19,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - class (classification, Python) vs. layer (network) → lớp vs. tầng — never lớp for a network layer
 - code (program text) / encode / decode → mã (mã nguồn) / mã hóa / giải mã
 - convolution / strided convolution / cross-correlation → tích chập / tích chập có sải bước / tương quan chéo
-- dense layer / fully connected layer → tầng kết nối đầy đủ (alt: tầng dày đặc)
+- dense layer / fully connected layer → tầng kết nối đầy đủ (alt: tầng dày đặc) — prefer tầng kết nối đầy đủ for layers; dày đặc for dense matrices/arrays
 - dropout / pooling / padding / stride → dropout / gộp (gộp cực đại, gộp trung bình) / đệm / sải bước
-- edge (image feature) vs. image border vs. graph edge → biên vs. viền (mép) vs. cạnh
+- edge (image feature) vs. image border vs. graph edge → biên (phát hiện biên, bộ phát hiện biên) vs. viền (mép) vs. cạnh — never cạnh for image edges
 - edge map / feature map → bản đồ biên / bản đồ đặc trưng
 - eigenvalue / eigenvector / singular value decomposition → trị riêng / vector riêng / phân tích giá trị suy biến
 - element / entry (of a matrix, vector, or tensor) → phần tử
@@ -30,7 +30,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - expectation / variance / standard deviation → kỳ vọng / phương sai / độ lệch chuẩn
 - exploration / exploitation → khám phá / khai thác
 - feature (ML) vs. software feature → đặc trưng vs. tính năng
-- flatten / reshape → trải phẳng / đổi kích thước
+- flatten / reshape → trải phẳng / đổi kích thước — never định hình lại
 - framework (PyTorch, JAX) → framework
 - generalization → khái quát hóa (lỗi khái quát, khoảng cách khái quát)
 - gradient descent / stochastic gradient descent → hạ gradient / hạ gradient ngẫu nhiên
@@ -52,7 +52,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - ordinary / stochastic differential equation → phương trình vi phân thường (ODE) / phương trình vi phân ngẫu nhiên (SDE)
 - overfitting / underfitting → quá khớp / dưới khớp
 - parameter / hyperparameter → tham số / siêu tham số
-- patch (image region) → mảnh (alt: mảnh ảnh; never bản vá)
+- patch (image region) → mảnh (ma trận mảnh; alt: mảnh ảnh) — never vùng con or bản vá
 - pretraining / post-training / fine-tuning → tiền huấn luyện / hậu huấn luyện / tinh chỉnh
 - proximal policy optimization / soft actor-critic → tối ưu chính sách gần kề (PPO) / actor-critic mềm
 - receptive field → vùng tiếp nhận

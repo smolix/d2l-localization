@@ -100,7 +100,7 @@ class Glossary:
     def violations(self, english: str, translation: str) -> list:
         """Binding concepts in the English whose target term is absent."""
         out = []
-        low = ' '.join(translation.lower().split())
+        low = _fold(translation, self.locale)
         for surface, ids in self.find(english):
             cands = [self.concepts[c] for c in ids]
             if not any(c.binding and c.check for c in cands):
@@ -108,9 +108,17 @@ class Glossary:
             forms = [f for c in cands for f in c.forms()]
             if _kept_english(surface, translation):
                 continue
-            if forms and not any(_present(f, low) for f in forms):
+            if forms and not any(_present(f, low, self.locale) for f in forms):
                 out.append(f'{surface!r} -> {" / ".join(c.preferred for c in cands if c.preferred)}')
         return sorted(set(out))
+
+
+def _fold(s: str, locale: str | None = None) -> str:
+    """NFC-normalized, whitespace-collapsed lower-case text (Turkish İ/I-aware)."""
+    s = unicodedata.normalize('NFC', s)
+    if locale == 'tr':
+        s = s.replace('İ', 'i').replace('I', 'ı')
+    return ' '.join(s.lower().split()).replace('i\u0307', 'i')
 
 
 def _kept_english(surface: str, translation: str) -> bool:
@@ -136,7 +144,7 @@ def _strip_greek_tonos(s: str) -> str:
     return unicodedata.normalize('NFC', ''.join(out))
 
 
-def _present(form: str, low: str) -> bool:
+def _present(form: str, low: str, locale: str | None = None) -> bool:
     """Is the target term in the (lower-cased, whitespace-normalised) translation?
 
     A line break inside the term does not hide it. In scripts with spaces, an
@@ -146,7 +154,8 @@ def _present(form: str, low: str) -> bool:
     Arabic with its article and prefixes, "الالتفاف" in "وبالالتفاف", "katman" in "katmanları",
     Greek with stress shifts, "πίνακας" in "πινάκων").
     """
-    f = ' '.join(form.lower().split())
+    f = _fold(form, locale)
+    low = unicodedata.normalize('NFC', low)
     if f in low:
         return True
     if re.search(r'[\u0370-\u03ff\u1f00-\u1fff]', f):

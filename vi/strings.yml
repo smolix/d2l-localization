@@ -1,5 +1,20 @@
 # UI strings and settings for Tiếng Việt (vi): the D2L_LOCALE_FILE of `l10n build vi`.
-# Generated from d2l-neu i18n/en.yml; all keys translated into Vietnamese (NFC, old-style tones) and verified against vi/style.md.
+# Generated from d2l-neu i18n/en.yml by `l10n strings vi`; edit the values. Keys marked "# TODO translate" still hold the English text.
+
+# UI string catalog of the book: every piece of text the build emits outside
+# the chapter sources (navbar, injected HTML/JS, slide index and templates,
+# PDF front matter, notebook downloads), plus the per-language settings.
+#
+# Read by tools/i18n.py. A localized build sets
+#   D2L_LANG=<code>            ISO 639-1 code of the language (default: en)
+#   D2L_LOCALE_FILE=<path>     YAML file with the same schema; its keys override
+#                              these key by key, a missing key stays English
+# (docs/build-guide.md §4.14). Keys are flat and dotted; a locale file may also
+# nest them (`nav: {slides: スライド}` is `nav.slides`). `{name}` marks a value
+# the emitter fills in; keep every placeholder a key has here. A key ending in
+# `.one` / `.other` is a count (`.one` for n = 1).
+#
+# `python3 tools/i18n.py check FILE` validates a locale file against this one.
 
 # ── Language settings (not strings) ─────────────────────────────────────────
 code: "vi"
@@ -10,23 +25,42 @@ site.languages_url: "https://d2l-data.smola.org/site/languages.json"
 forum.mode: "english"
 forum.category: 5
 forum.url: "https://d2l.discourse.group"
+# HTML fonts: CSS font-family stacks. A locale that changes one gets a style
+# override; fonts.html.google lists extra Google Fonts css2 families to load
+# (e.g. "Noto Sans JP:wght@400;500;700").
 fonts.html.sans: "'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 fonts.html.mono: "'JetBrains Mono', ui-monospace, monospace"
 fonts.html.google: []
+# PDF fonts (XeLaTeX). The English ones ship in static/fonts/; any other name
+# must be installed on the build host (fc-list). fonts.pdf.cjk (and _sans,
+# _mono) load xeCJK with that font for CJK text in the PDFs and Beamer decks.
 fonts.pdf.main: "SourceSerif4"
 fonts.pdf.sans: "SourceSans3"
 fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: null
 fonts.pdf.cjk_sans: null
 fonts.pdf.cjk_mono: null
+# Arabic-script fonts (system fonts, fc-list): set for a right-to-left locale
+# (ar, fa, ur); its PDFs and Beamer decks then build with LuaLaTeX and babel
+# (tools/rtl.py). fonts.pdf.arabic sets the body text, fonts.pdf.arabic_sans
+# headings, decks and code comments; either one alone serves for both.
 fonts.pdf.arabic: null
 fonts.pdf.arabic_sans: null
+# How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
+# italic, or bold for scripts whose fonts have no italic (Japanese).
 fonts.emphasis: "italic"
-# Leave pdf.lang null until babel Vietnamese under XeLaTeX is verified on the build host (vi/style.md §12).
+# Pandoc/Quarto `lang` for the PDFs (babel hyphenation and LaTeX names).
+# null: not set. Set it only for languages whose babel module works with
+# XeLaTeX (de, fr, es, pt, ...).
 pdf.lang: null
+# Overrides of Quarto's own language strings (keys of Quarto's
+# share/language/_language.yml), e.g. quarto.crossref-ch-prefix: 第
+# English needs none.
 
 # ── Book ─────────────────────────────────────────────────────────────────────
 book.title: "Dive into Deep Learning"
+# Headings and link texts the build finds in the chapter sources. A translated
+# source may use the English text or this one.
 book.exercises_heading: "Bài tập"
 book.discussions_link: "Thảo luận"
 
@@ -103,8 +137,10 @@ deck.fullscreen_mobile_title: "Bật/tắt chế độ toàn màn hình cho đi�
 deck.fullscreen_mobile_aria: "Bật/tắt chế độ toàn màn hình"
 deck.presenter_title: "Mở chế độ diễn giả trong cửa sổ thứ hai (phím tắt: S)"
 deck.presenter_aria: "Chế độ diễn giả"
+# The tags on code cells and their outputs (web decks).
 slides.code_label: "Đầu vào"
 slides.output_label: "Đầu ra"
+# PowerPoint / Beamer: cover line, footer, LaTeX-bundle README.
 slides.cover: "{book}  ·  {sec}"
 slides.footer: "{sec} {title}  ·  {host}"
 slides.beamer_readme: |2
@@ -148,10 +184,12 @@ slides_index.part_fallback: "Phần này chưa có trang chiếu cho {fw}; các 
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "Phiên bản {fw}"
 pdf.blurb: "Sách học sâu tương tác kèm mã nguồn, toán học và thảo luận."
+# The bibliography's title in the PDFs and the HTML book (references.qmd).
 pdf.references: "Tài liệu tham khảo"
 pdf.chapter: "Chương"
 pdf.section: "Mục"
 pdf.online_appendix: "phụ lục trực tuyến “{title}”"
+# The back of the cover; {book} comes in italics.
 pdf.version: "{book}, phiên bản {date}."
 
 # ── Notebook downloads (tools/build_notebook_zips.py) ────────────────────────
@@ -191,15 +229,14 @@ notebooks.cpu_note_pytorch: |2+
   trên nền PyTorch: hãy dùng `pylock.lm-cpu.toml` (hoặc `pylock.lm-gpu.toml`) trong một môi trường ảo
   riêng (ví dụ: chạy `uv venv --python 3.12 .venv-lm` rồi `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`).
 
+
+
+
 notebooks.cpu_note_mxnet: |2+
   Trên máy Mac dùng chip Apple Silicon, hãy dùng `pylock.cpu-macos.toml` thay cho `pylock.cpu.toml`.
 
 # Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
-l10n.english_marker: "(tiếng Anh)"
-l10n.chapter_not_translated: "Chương này chưa được dịch. Bạn có thể đọc bản tiếng Anh tại:"
-l10n.part_not_translated: "Phần này chưa được dịch. Các chương hiện có bản tiếng Anh tại:"
-
-# Landing-page descriptions and controls (without overriding l10n.landing.country.*):
+# the placeholder pages of chapters outside the translation scope and the "(English)" marker.
 l10n.landing.cover: "Bìa sách Dive into Deep Learning ấn bản thứ hai"
 l10n.landing.basics_cover: "Bìa phần Cơ bản (PDF)"
 l10n.landing.advanced_cover: "Bìa phần Chủ đề nâng cao (PDF)"
@@ -213,8 +250,81 @@ l10n.landing.colab: "Mở trong Colab"
 l10n.landing.copied: "Đã sao chép"
 l10n.landing.confirmed: "Liên kết tới trang khóa học sử dụng sách tại {n} trường đại học ở {countries} quốc gia:"
 l10n.landing.directory: "Toàn bộ {n} trường đại học theo quốc gia"
+l10n.landing.country.DZ: "Algeria"
+l10n.landing.country.AR: "Argentina"
+l10n.landing.country.AU: "Úc"
+l10n.landing.country.AT: "Áo"
+l10n.landing.country.BD: "Bangladesh"
+l10n.landing.country.BE: "Bỉ"
+l10n.landing.country.BR: "Brazil"
+l10n.landing.country.CA: "Canada"
+l10n.landing.country.CL: "Chile"
+l10n.landing.country.CN: "Trung Quốc"
+l10n.landing.country.CO: "Colombia"
+l10n.landing.country.CY: "Síp"
+l10n.landing.country.CZ: "Cộng hòa Séc"
+l10n.landing.country.DK: "Đan Mạch"
+l10n.landing.country.EC: "Ecuador"
+l10n.landing.country.EG: "Ai Cập"
+l10n.landing.country.FI: "Phần Lan"
+l10n.landing.country.FR: "Pháp"
+l10n.landing.country.DE: "Đức"
+l10n.landing.country.GH: "Ghana"
+l10n.landing.country.GR: "Hy Lạp"
+l10n.landing.country.GT: "Guatemala"
+l10n.landing.country.HK: "Hồng Kông"
+l10n.landing.country.HU: "Hungary"
+l10n.landing.country.IS: "Iceland"
+l10n.landing.country.IN: "Ấn Độ"
+l10n.landing.country.ID: "Indonesia"
+l10n.landing.country.IR: "Iran"
+l10n.landing.country.IQ: "Iraq"
+l10n.landing.country.IE: "Ireland"
+l10n.landing.country.IL: "Israel"
+l10n.landing.country.IT: "Ý"
+l10n.landing.country.JP: "Nhật Bản"
+l10n.landing.country.KZ: "Kazakhstan"
+l10n.landing.country.LU: "Luxembourg"
+l10n.landing.country.MY: "Malaysia"
+l10n.landing.country.MX: "Mexico"
+l10n.landing.country.MA: "Maroc"
+l10n.landing.country.NL: "Hà Lan"
+l10n.landing.country.NG: "Nigeria"
+l10n.landing.country.NO: "Na Uy"
+l10n.landing.country.PK: "Pakistan"
+l10n.landing.country.PE: "Peru"
+l10n.landing.country.PH: "Philippines"
+l10n.landing.country.PL: "Ba Lan"
+l10n.landing.country.PT: "Bồ Đào Nha"
+l10n.landing.country.QA: "Qatar"
+l10n.landing.country.RO: "Romania"
+l10n.landing.country.RU: "Nga"
+l10n.landing.country.RW: "Rwanda"
+l10n.landing.country.SA: "Ả Rập Xê Út"
+l10n.landing.country.SG: "Singapore"
+l10n.landing.country.SK: "Slovakia"
+l10n.landing.country.SI: "Slovenia"
+l10n.landing.country.ZA: "Nam Phi"
+l10n.landing.country.KR: "Hàn Quốc"
+l10n.landing.country.SS: "Nam Sudan"
+l10n.landing.country.ES: "Tây Ban Nha"
+l10n.landing.country.LK: "Sri Lanka"
+l10n.landing.country.SE: "Thụy Điển"
+l10n.landing.country.CH: "Thụy Sĩ"
+l10n.landing.country.TW: "Đài Loan"
+l10n.landing.country.TH: "Thái Lan"
+l10n.landing.country.TN: "Tunisia"
+l10n.landing.country.TR: "Thổ Nhĩ Kỳ"
+l10n.landing.country.UA: "Ukraina"
+l10n.landing.country.GB: "Vương quốc Anh"
+l10n.landing.country.US: "Hoa Kỳ"
+l10n.landing.country.VN: "Việt Nam"
+l10n.landing.country.ZW: "Zimbabwe"
+l10n.english_marker: "(tiếng Anh)"
+l10n.chapter_not_translated: "Chương này chưa được dịch. Bạn có thể đọc bản tiếng Anh tại:"
+l10n.part_not_translated: "Phần này chưa được dịch. Các chương hiện có bản tiếng Anh tại:"
 
-# Quarto 1.9.37 ships no _language-vi.yml: override all crossref, theorem, callout, TOC, and search keys here.
+# Quarto language overrides (keys of Quarto share/language/_language.yml)
 quarto.crossref-ch-prefix: "Chương"
 quarto.crossref-sec-prefix: "Mục"
 quarto.crossref-fig-title: "Hình"
@@ -263,3 +373,12 @@ quarto.toggle-sidebar: "Ẩn/hiện thanh bên"
 quarto.toggle-dark-mode: "Bật/tắt chế độ tối"
 quarto.toggle-reader-mode: "Bật/tắt chế độ đọc"
 quarto.toggle-navigation: "Ẩn/hiện điều hướng"
+
+# Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
+# writes word + number ("Section 2.1.3"); a language that puts the word after or
+# around the number sets templates, {n} the number, a space a no-break space:
+#   ja  xref.sec: "{n} 節"    xref.ch: "第 {n} 章"
+#   zh  xref.sec: "{n} 节"    xref.ch: "第 {n} 章"
+#   ko  xref.sec: "{n}절"     xref.ch: "{n}장"
+# Unset: Quarto's form. Applied to the HTML book, search, the PDFs and the
+# links to English chapters; slides keep their "§9.3".

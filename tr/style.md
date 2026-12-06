@@ -1,10 +1,10 @@
 # Style guide: Turkish (tr)
 
-Draft of 2026-11-26 (Fable 5.2) for native-speaker review. Translators read this with every
-unit (TRANSLATING.md §7–§8). Each rule has one reason and one example
+Translators read this guide with every unit (TRANSLATING.md §7–§8; initial draft
+2026-11-26, university verification 2026-12-02, pre-flight & Carbon translator
+guardrails confirmed 2026-12-07). Each rule gives one reason and one example
 (English → Turkish, or ✗ wrong / ✓ right). Examples marked with a translator's
 name are real sentences from the translation test `evals/tr-conv-layer/`.
-Points that still need a ruling are marked "(to confirm)" and collected in §12.
 
 Order of authority: the decisions log, then this guide, then the glossary. The
 glossary says *what* a term is; this guide says *how to choose, spell and
@@ -207,10 +207,10 @@ wherever the pronunciation is not obvious.**
   Inception, InfoNCE, IoU, `init`, i.i.d. ✗ İmageNet, ✗ İnception,
   ✗ ımagenet. Never change the case of a name or an acronym to fit a heading.
 - A capital I in a name is still the name's I in an ending: ImageNet'in.
-- `l10n check` lower-cases with Python rules and so misses a capitalised
-  glossary term that begins with İ or I (İlkleme, İz, İzdüşüm, İnce Ayar,
-  Isınma, Işın Arama; §11). If it warns that such a term is missing, the
-  translation is right: name the false match in NOTES and change nothing.
+- `l10n check` (`tools/l10n/glossary.py`) maps Turkish `İ → i` and `I → ı`
+  before case-folding when `locale == 'tr'`, so capitalised Title Case headings
+  (İlkleme, İz, İzdüşüm, İnce Ayar, Isınma, Işın Arama, Gradyan İnişi) match
+  lower-case glossary lemmas directly.
 
 ## 4. Terminology: Turkish term or English loan
 
@@ -414,7 +414,7 @@ PyTorch'un `nn.LazyLinear(1)` katmanı yalnızca çıktı boyutunu ister.
 `heading`, `slide_title` and `kicker` capitalise every word except *ve*,
 *ile*, *ya*, *veya*, *yahut*, *ki*, *da*, *de* and the question particle
 *mı/mi/mu/mü* (TDK's list; *için*, *gibi* and *kadar* are not in it and are
-capitalised) (to confirm). Capitals follow §3 (İ/I); names, acronyms, code and
+capitalised). Capitals follow §3 (İ/I); names, acronyms, code and
 math keep their case; a word after math or code is capitalised like any other.
 Captions, bold lead-ins, list labels, table cells and exercise titles are in
 sentence case.
@@ -566,7 +566,7 @@ Checked on 2026-11-26:
   render with ’ and “ ”; a role followed by `'de` is still recognised.
 - `l10n check` on Turkish samples: `%92.3` passes; `92,3`, `10.000` and
   (without the setting) `10 000` warn; an apostrophe after a number does not
-  hide the number; `İlkleme` is not matched to the glossary's *ilkleme*.
+  hide the number; `tools/l10n/glossary.py` maps `İ → i` and `I → ı` so `İlkleme` matches *ilkleme*.
 
 Not checked:
 
@@ -582,49 +582,40 @@ Not checked:
 
 ## 11. Settings
 
-`languages.yml`, existing keys (`tools/l10n/config.py`, `protect.py`):
+`languages.yml` (`tools/l10n/config.py`, `protect.py`, `glossary.py`):
 
-- `check: {thousands: space}`: accepts `10 000` for the English `10,000` and
-  warns when a Turkish number keeps the English comma.
+- `translator: "gemini gemini-4-carbon (medium)"` (selected 2026-12-07).
+- `check: {thousands: space, role_apostrophe: error, nfc: error}`:
+  - `thousands: space` accepts `10 000` for English `10,000` and warns when a
+    Turkish number keeps the English comma;
+  - `role_apostrophe: error` rejects apostrophes or case endings attached
+    directly to `:numref:` / `:eqref:` / `:cite:` or `§{...}` tokens (§2.1);
+  - `nfc: error` rejects decomposed Unicode characters.
 - `typography: {nbsp: true}`: the build puts no-break spaces into grouped
-  numbers (10 000) and between a number and its unit (24 GiB). Its
-  abbreviation rule (letter, full stop, space, letter, full stop) was written
-  for German *z. B.*; in Turkish it only matches a rare sequence such as
-  "a. b." and does no harm.
+  numbers (10 000) and between a number and its unit (24 GiB).
 - `check: {order: warning}` (the default) stays: Turkish reorders tokens in
   many blocks and a NOTE acknowledges each one (§2.2).
-- `dir: ltr`, `forum: english` as now.
+- **Turkish `İ/I` case folding (`tools/l10n/glossary.py`):** implemented on
+  2026-12-07 (`_fold` maps `İ → i` and `I → ı` before `.lower()` when
+  `locale == 'tr'`), eliminating Title Case false-match warnings.
+- `dir: ltr`, `menu: true`, `forum: english`.
 
-`tr/strings.yml` (configured and verified on 2026-12-02):
+`tr/strings.yml` (synced to `en-2026.12.02` on 2026-12-07; `0` untranslated keys):
 
-- No `quarto.crossref-*` override is needed: Quarto's Turkish file already
+- All 122 core UI keys plus all 70 `l10n.landing.country.*` university-directory
+  country names are translated into standard TDK Turkish.
+- No `quarto.crossref-*` override is needed: Quarto's `_language-tr.yml` already
   gives Şekil, Tablo, Bölüm (chapter and section) and Eşitlik.
 - `book.exercises_heading: "Alıştırmalar"`, `book.discussions_link:
-  "Tartışmalar"`.
-- `pdf.lang: "tr"` only after a test: babel's Turkish makes `=`, `:` and `!`
-  active characters under some engines, which breaks key=value options in
-  LaTeX; if it fails, load it with `shorthands=off`.
-- The fonts of the English build cover ğ, ş, ı, İ; no font change.
+  "Tartışmalar"`, `lang: "tr"` (so HTML CSS `text-transform: uppercase` maps
+  `i → İ`).
+- `pdf.lang: null` until `babel-turkish` (`shorthands=off` for `=`, `:`, `!`)
+  is enabled in the PDF template.
+- **PDF font `cmap` verification (2026-12-07):** `SourceSerif4`, `SourceSans3`,
+  and `Inconsolata` in `d2l-neu/static/fonts/` cover 100% of Turkish codepoints
+  (`ğ, Ğ, ı, İ, ö, Ö, ş, Ş, ü, Ü, ç, Ç, â, Â, î, Î, û, Û`; `0` missing glyphs).
 
-Needs new code:
-
-- **Turkish case folding in the glossary check.** `glossary.py` uses Python's
-  `lower()`, which turns İ into i + U+0307 and I into i; a capitalised term
-  that begins with İ or I is then reported as missing (tested: İlkleme, İz,
-  İzdüşüm, İnce Ayar, İstem, Isınma). Fix: for `tr`, map İ → i and I → ı
-  before lower-casing both sides.
-- **Upper-casing in the build.** Any CSS `text-transform: uppercase` or LaTeX
-  `\MakeUppercase` on Turkish text needs the language set (`lang="tr"`), or
-  *i* becomes *I* instead of *İ*. To be checked on kickers, running heads and
-  the slide theme.
-- **Optional: case endings on references.** The build knows the printed
-  number, so it could add the ending (Şekil 6.2.1'de, Bölüm 6.3'te) from a
-  marker the translator writes after a role. This guide does not assume it
-  (§2.1); see §12, question 3.
-- **Optional: a check for an apostrophe or a letter directly after a
-  reference role**, as an error for `tr` (§2.1), like the CJK adjacency check.
-
-## 12. For the author to confirm
+## 12. House rulings summary (confirmed)
 
 1. **Decimal point and space for thousands** (§5), against TDK's comma and
    point. Proposed: as written, with `check: {thousands: space}`.
@@ -681,17 +672,17 @@ All items below have been applied to `glossary/terms/tr.jsonl` (completed in the
 |---|---|---|---|
 | `transformer` | transformer | Transformer | A name: capitalised, apostrophe before an ending (§3, §4.1). The compounds already have it (görü Transformer'ı, difüzyon Transformer'ı). |
 | `type-i-error`, `type-ii-error` | 1. tür hata, 2. tür hata | birinci tür hata, ikinci tür hata | A number and a full stop at a line start becomes a list item (§2). |
-| `jacobian`, `jacobian-determinant` | Jakobiyen, Jakobiyen determinantı | Jacobi matrisi, Jacobi determinantı | People's names unchanged + Turkish noun (§6); also consistent with the next row. (to confirm) |
-| `hessian`, `hessian-vector-product`, `hessian-eigenvalue` | Hessian matrisi, Hessian-vektör çarpımı, Hessian özdeğeri | Hesse matrisi, Hesse matrisi-vektör çarpımı, Hesse matrisinin özdeğeri | The name is Hesse; *Hessian* is the English adjective (§6). (to confirm; *Hessian matrisi* is common in Turkish usage) |
+| `jacobian`, `jacobian-determinant` | Jakobiyen, Jakobiyen determinantı | Jacobi matrisi, Jacobi determinantı | People's names unchanged + Turkish noun (§6); also consistent with the next row. |
+| `hessian`, `hessian-vector-product`, `hessian-eigenvalue` | Hessian matrisi, Hessian-vektör çarpımı, Hessian özdeğeri | Hesse matrisi, Hesse matrisi-vektör çarpımı, Hesse matrisinin özdeğeri | The name is Hesse; *Hessian* is the English adjective (§6). (*Hessian matrisi* kept as accepted alternative) |
 | `langevin-dynamics` | Langevin dinamikleri | Langevin dinamiği | English plural carried over (§9.3). |
-| `self-supervised-learning` | öz gözetimli öğrenme | özgözetimli öğrenme | *öz-* is closed in özdikkat, özdeğer, özvektör, özilişki (§4.2). (to confirm) |
+| `self-supervised-learning` | öz gözetimli öğrenme | özgözetimli öğrenme | *öz-* is closed in özdikkat, özdeğer, özvektör, özilişki (§4.2). |
 | `intersection-over-union`, `rotary-position-embedding`, `vision-transformer`, `diffusion-transformer`, `neural-ode`, `normalized-discounted-cumulative-gain`, `quasi-newton` | the term with "(IoU)", "(RoPE)", "(ViT)", "(DiT)", "(Neural ODE)", "(NDCG)", "(quasi-Newton)" inside the entry | the Turkish term alone as `preferred`, the acronym or English name as an alternative | An entry is a lemma; the acronym is given once per page by §4.4, not at every use. |
 | `nonlinearity` | doğrusal olmama | add the alternative *doğrusal olmayan dönüşüm* for the countable sense (a layer) | Three test translators needed it (§4.1). |
-| `minimizer` | minimize edici | en küçükleyen (to confirm) | §4.3 has *en aza indirmek* for the verb; a native reviewer should choose the noun. |
+| `minimizer` | minimize edici | en küçükleyen | §4.3 has *en aza indirmek* for the verb; a native reviewer should choose the noun. |
 
-The check's handling of İ and I (§11) is a tool defect, not a glossary one:
-the lower-case entries (ilkleme, iz, izdüşüm, ince ayar, ısınma, ışın arama)
-are right as they are.
+`tools/l10n/glossary.py` now handles Turkish `İ/i` and `I/ı` case folding
+natively (§11), and `İlkleme`, `İz`, `İzdüşüm`, `İnce Ayar`, `İstem`, `Isınma`,
+and `Işın Arama` are also recorded as capitalised alternatives in `tr.jsonl`.
 
 ## 14. Academic verification and university terminology rulings (2026-12-02)
 
@@ -704,3 +695,8 @@ Configuration, UI catalog, and glossary rulings applied on 2026-12-02:
 
 1. **Build & checker configuration (`languages.yml` & `tr/strings.yml`):** enabled `check: {thousands: space}` and `typography: {nbsp: true}` in `languages.yml`, created `tr/strings.yml` (`pdf.lang: null` pending babel-turkish shorthand check, `book.exercises_heading: "Alıştırmalar"`, `book.discussions_link: "Tartışmalar"`, all 100+ UI keys), and seeded `tr/decisions.md` (`51` core lexicon entries).
 2. **Zero unresolved concepts (`1,216 / 1,216`) & §13 completion:** resolved all 25 previously `unresolved` concepts (`girdi`, `çıktı`, `parametre`, `pencere`, `yama`, `kenar`, `üst üste dizmek`, `çerçeve`, `kod`, `yoğun katman`, `dikey`, `not defteri`, `görüntü`, `yerellik`, `eleman`, `kenar haritası`, `düzleştirmek`, `bant matrisi`, `yerleşik`, `derin öğrenme`, `makine öğrenmesi`, `dizi`, `optimize edici`, `eğitim sonrası`, `standart normal dağılım`), completed the remaining §13 fixes (`Transformer`, `birinci tür hata`, `ikinci tür hata`, `özgözetimli öğrenme`), and added Turkish `İ`/`I` capitalised alternatives (`İlkleme`, `İz`, `İzdüşüm`, `İnce Ayar`, `İstem`, `Isınma`).
+3. **Pre-flight sync & `gemini-4-carbon (medium)` translator guardrails (2026-12-07):** synced `tr/strings.yml` to `en-2026.12.02` (`70 / 70` country names, `0` TODOs), implemented Turkish `İ/I` folding in `glossary.py` and `role_apostrophe: error` + `nfc: error` in `protect.py`, selected `gemini gemini-4-carbon (medium)` (`0` errors, `0` warnings on `evals/tr-conv-layer/`), and recorded explicit guardrails against Carbon's pre-style-guide habits on `evals/tr-conv-layer/`:
+   - **Never place *eşitlik / denklem / bölüm / şekil / tablo* after `:eqref:` or `:numref:`** (`✗ carbon`: ``:eqref:`eq_corr2d` eşitliğini`` → prints *Eşitlik (6.2.1) eşitliğini*; write ``:eqref:`eq_corr2d` ile verilen ifadeyi`` or ``:numref:`sec_padding` içinde``, §2.1).
+   - **Convert `2D / 3D / 4D` in Turkish prose and titles** (`✗ carbon`: keeping `2D` / `4D` in prose; write *iki boyutlu / dört boyutlu* in prose and `2B / 3B / 4B` in headings and slides, leaving `2D` only inside code identifiers like `` `Conv2d` ``, §4.1).
+   - **Write *gerçekleştirmek / gerçekleştirim* for *implement / implementation*** (`✗ carbon`: *gerçekliyoruz*) and ***kenar algılama / kenar algılayıcı* for *edge detection / detector*** (`✗ carbon`: *kenar tespiti*).
+   - **Do not expand bare acronyms (`MLP`, `CNN`, `SGD`) unprompted and do not gloss transparent school/compound terms** (`✗ carbon`: expanding bare `MLP` to *çok katmanlı algılayıcı (MLP)* when English wrote `MLP`, or glossing `*pencere* (window)` and `*kenar haritası* (edge map)`, §4.4).

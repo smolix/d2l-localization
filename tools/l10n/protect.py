@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 
@@ -35,7 +36,9 @@ BIDI_RE = re.compile('[‎‏‪-‮⁦-⁩؜]')
 # "(*relleno*; engl. padding)". The gloss is the bare English, "(padding)",
 # in every language (ruled 2026-12-01, TRANSLATING.md section 7).
 GLOSS_LABEL_RE = re.compile(
-    r'[(;,]\s*(?:en\s+inglés,|em\s+inglês,|engl\.|angl\.|англ\.|англійською|İng\.)\s+[A-Za-z*]')
+    r'[(;,]\s*(?:en\s+inglés,|em\s+inglês,|engl\.|angl\.|англ\.|англійською|İng\.|tiếng\s+Anh:)\s+[A-Za-z*]')
+_APOSTROPHE_CHARS = "'’ʼ´"
+_VI_NEW_TONE_RE = re.compile(r'(?<![qQ])(?:o[àáảãạ]|o[èéẻẽẹ]|u[ỳýỷỹỵ])(?![^\W\d_])')
 
 
 @dataclass
@@ -64,12 +67,23 @@ class CheckOptions:
         (default): point as in English (0.5). 'comma': decimal comma (0,5, el);
         normalized to '.' before numbers are compared (2.50 in money also
         passes).
+    role_apostrophe: an apostrophe or suffix directly attached to a reference
+        role or slide §{...} reference ('error' or 'warning', 'off' default;
+        used by Turkish where tr/style.md §2.1 forbids suffixes on references).
+    nfc: reject or warn when a translated block contains decomposed (non-NFC)
+        Unicode characters ('error', 'warning', or 'off' default).
+    vi_tone: warn or error on new-style Vietnamese tone placement (oà, oá, oả,
+        oã, oạ, oè, oé, oẻ, oẽ, oẹ, uỳ, uý, uỷ, uỹ, uỵ at syllable end not
+        after q; 'warning', 'error', or 'off' default; vi/style.md §2).
     """
     cjk_adjacent: str = 'letters'
     order: str = 'warning'
     numbers: str = 'warning'
     thousands: str = 'keep'
     decimal: str = 'keep'
+    role_apostrophe: str = 'off'
+    nfc: str = 'off'
+    vi_tone: str = 'off'
 
     @classmethod
     def from_dict(cls, d):
@@ -112,6 +126,18 @@ def role_glued(text: str) -> list:
             ch = text[t.end]
             if (ch.isalnum() or ch == '_') and not _CJK_LETTER_RE.match(ch):
                 bad.append(t.text + ch)
+    return bad
+
+
+def role_apostrophe(text: str) -> list:
+    """Reference roles or §{...} tokens followed directly by an apostrophe or
+    (for §{...}) a glued suffix letter/digit (tr/style.md §2.1)."""
+    bad = []
+    for t in tokens(text):
+        if t.cls in ('ref', 'secref') and t.end < len(text):
+            ch = text[t.end]
+            if ch in _APOSTROPHE_CHARS or (t.cls == 'secref' and (ch.isalnum() or ch == '_')):
+                bad.append(t.text + text[t.end:t.end + 4].split()[0])
     return bad
 
 
@@ -277,6 +303,25 @@ def check_block(kind: str, english: str, tr: str, opts: CheckOptions | None = No
     if glued and not role_glued(english):
         errors.append('role glued to the next word (add a space): '
                       + ' '.join(_short(x, 40) for x in glued[:3]))
+
+    if opts.role_apostrophe != 'off':
+        rap = role_apostrophe(tr)
+        if rap and not role_apostrophe(english):
+            msg = ('suffix or apostrophe attached to reference (use a bare postposition, '
+                   'not an ending): ' + ' '.join(_short(x, 40) for x in rap[:3]))
+            (errors if opts.role_apostrophe == 'error' else warnings).append(msg)
+
+    if opts.nfc != 'off' and unicodedata.normalize('NFC', tr) != tr:
+        if unicodedata.normalize('NFC', english) == english:
+            (errors if opts.nfc == 'error' else warnings).append(
+                'text is not Unicode NFC normalized (use precomposed characters)')
+
+    if opts.vi_tone != 'off':
+        vt = [m.group(0) for m in _VI_NEW_TONE_RE.finditer(strip_tokens(tr))]
+        if vt:
+            msg = ('new-style Vietnamese tone mark (use old style: hóa, tọa, lũy): '
+                   + ' '.join(dict.fromkeys(vt)))
+            (errors if opts.vi_tone == 'error' else warnings).append(msg)
 
     adj = cjk_adjacent(tr, opts.cjk_adjacent)
     if adj:

@@ -52,4 +52,7 @@ blocks with zero errors. Counts use the checker at `1fa7ded`.
   *số vô hướng*, and `hydrogen` translates geometric *Bounding box* (`33bb377d`)
   as *Hộp giới hạn* rather than *khung chứa*; all are documented in `NOTES`.
 
-The native-reader verdict is pending.
+**Decision (2026-12-07):** `gemini-4-carbon (medium)` selected as the Vietnamese
+translator (`languages.yml`), with Carbon-specific *biên / mảnh / đổi kích thước /
+tầng kết nối đầy đủ* guardrails incorporated into `vi/style.md §15` and
+`vi/decisions.md`.

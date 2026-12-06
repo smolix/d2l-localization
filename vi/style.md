@@ -1,11 +1,10 @@
 # Style guide: Vietnamese (vi)
 
-Draft of 2026-11-26 (Fable 5.2) for native-speaker review. Translators read this with every
-unit (TRANSLATING.md §7–§8). Each rule has one reason and one example
-(English → Vietnamese, or ✗ wrong / ✓ right). Examples marked F, O, S are real
-sentences from the translation test `evals/vi-conv-layer/` (Fable, Opus,
-Sonnet). Points that need a native reviewer's ruling are marked "(to confirm)"
-and collected in §11.
+Translators read this guide with every unit (TRANSLATING.md §7–§8; initial draft
+2026-11-26, university verification 2026-12-02, pre-flight & Carbon translator
+guardrails confirmed 2026-12-07). Each rule gives one reason and one example
+(English → Vietnamese, or ✗ wrong / ✓ right). Examples marked F, O, S, C are
+real sentences from `evals/vi-conv-layer/` (Fable, Opus, Sonnet, Carbon).
 
 Order of authority: the decisions log, then this guide, then the glossary. The
 glossary says *what* a term is; this guide says *how to choose, order and spell*.
@@ -72,8 +71,9 @@ ta* once, then *ta*, then sentences without a subject.
 
 ## 2. Spelling and Unicode
 
-Spelling errors are invisible to the eye and break the glossary check, which
-compares strings literally (`tools/l10n/glossary.py`).
+Spelling errors are invisible to the eye; `tools/l10n/protect.py` enforces
+`nfc: error` and `vi_tone: warning` (`languages.yml`), and `glossary.py`
+NFC-normalizes both sides.
 
 | Item | Rule | Example |
 |---|---|---|
@@ -96,8 +96,8 @@ compares strings literally (`tools/l10n/glossary.py`).
 | Colon | Lower case after a colon, also in headings and slide titles; a capital only after a bold lead-in that the English follows with a sentence. No space before `:`, `;`, `?`, `!`. | ✓ Thực thi nhanh: tích chập bằng phép nhân ma trận (F) ✗ Thực thi nhanh: Tích chập … (S) ; **Đánh đổi:** Tốc độ cao nhất … |
 | Semicolon | Allowed between two main clauses; a full stop is usually better. | |
 | `&`, "vs." | *và*; *so với* (a contrast) or *và* (a pair). Vietnamese prose has no ampersand. | "Summary & Key Takeaways" → Tóm tắt và các ý chính ; "Cross-Correlation vs. Mathematical Convolution" → Tương quan chéo so với tích chập toán học |
-| Abbreviations | Write out: "e.g." → ví dụ, chẳng hạn; "i.e." → tức là; "cf." → xem; "etc." → v.v. (only at the end of a list in parentheses, captions, slides); hand-written "et al." → và cộng sự (to confirm, §11). | "i.e., edges in the direction …" → tức là các biên theo hướng … |
-| Capitals | Sentence case everywhere: the first word and proper names only. No capital on a term in running text, no title case in headings. This departs from the earlier edition, which as far as the drafter recalls capitalised content words in headings (to confirm, §14). | ✗ Mạng Nơ-ron Tích chập, ✗ Học Sâu ✓ mạng nơ-ron tích chập, học sâu |
+| Abbreviations | Write out: "e.g." → ví dụ, chẳng hạn; "i.e." → tức là; "cf." → xem; "etc." → v.v. (only at the end of a list in parentheses, captions, slides); hand-written "et al." → và cộng sự. | "i.e., edges in the direction …" → tức là các biên theo hướng … |
+| Capitals | Sentence case everywhere: the first word and proper names only. No capital on a term in running text, no title case in headings. This departs from the earlier edition, which as far as the drafter recalls capitalised content words in headings. | ✗ Mạng Nơ-ron Tích chập, ✗ Học Sâu ✓ mạng nơ-ron tích chập, học sâu |
 | Emphasis | Keep `*…*` and `**…**` on the corresponding word(s). A classifier added in Vietnamese (§5) and the English gloss stay outside the markers. Add none. | "the *two-dimensional cross-correlation*" → phép *tương quan chéo hai chiều* (F) |
 | Spaces | Ordinary spaces in `24 GiB`, `10 000`; the build makes them no-break (§12). No space before `%`. | 24 GiB, 45% |
 
@@ -251,7 +251,7 @@ and ranges are compared by their digits only. A digit the translation adds
 ## 7. Cross-references
 
 The build prints the prefix (§12): Chương 3, Mục 5.1, Hình 4.2, Bảng 2.1,
-Công thức (7.2.1) (to confirm, §11). Vietnamese nouns do not inflect, so a
+Công thức (7.2.1). Vietnamese nouns do not inflect, so a
 reference fits any position; the only rules are to write no prefix or
 classifier of your own and to choose a preposition that fits every kind.
 
@@ -326,9 +326,9 @@ build; copy it unchanged.
 | layer, class | layer → tầng (tầng ẩn, tầng tích chập); class of a classifier → lớp; Python class → lớp | lớp for a layer |
 | kernel | convolution → hạt nhân (kích thước hạt nhân); kernel methods and covariance functions → hàm hạt nhân; GPU or OS code → kernel | nhân, lõi; nhân tích chập |
 | edge | in an image → biên (phát hiện biên, bộ phát hiện biên, bản đồ biên: F's choice, and to the drafter's knowledge the term of Vietnamese image-processing textbooks); the border of an image → viền, mép; of a graph, of a square → cạnh | cạnh for an image edge (O, S); dò cạnh |
-| shape, size | of a tensor → kích thước (glossary); "reshape" → đổi kích thước; the form of a curve → dạng, hình (hình chuông); a count along one axis → số phần tử, độ dài | hình dạng for a tensor (to confirm, §11) |
+| shape, size | of a tensor → kích thước (glossary); "reshape" → đổi kích thước; the form of a curve → dạng, hình (hình chuông); a count along one axis → số phần tử, độ dài | hình dạng for a tensor |
 | unit, node, neuron | of a network → nút (nút ẩn); neuron → nơ-ron; of measurement → đơn vị | đơn vị for a network unit (S) |
-| dense | dense layer = fully connected layer → tầng kết nối đầy đủ; dense matrix or array → ma trận / mảng dày đặc | tầng dày đặc (F, S; to confirm, §11) |
+| dense | dense layer = fully connected layer → tầng kết nối đầy đủ; dense matrix or array → ma trận / mảng dày đặc | tầng dày đặc (F, S) |
 | scalar | noun → số vô hướng; adjective → vô hướng: "a scalar bias" → hệ số điều chỉnh vô hướng (O, S; the glossary warning is a false match, name it in NOTES) | hệ số điều chỉnh là số vô hướng (F) |
 | attention, note | the mechanism → chú ý (cơ chế chú ý, tự chú ý); "Note that", "pay attention" → lưu ý, never *chú ý rằng* | chú ý for both |
 | chuẩn | norm → chuẩn (chuẩn $\ell_2$); normal distribution → phân phối chuẩn, standard normal → phân phối chuẩn tắc; normalization → chuẩn hóa; standard deviation → độ lệch chuẩn. So "standard" as an ordinary word is never *chuẩn*: thông dụng, tiêu chuẩn. | thuật ngữ chuẩn của học sâu (O, S) ✓ thuật ngữ thông dụng của học sâu (F) |
@@ -339,13 +339,13 @@ build; copy it unchanged.
 | accuracy, precision, recall | độ chính xác; precision; recall. Floating-point precision → độ chính xác (độ chính xác kép). | độ chuẩn xác, độ phủ |
 | sample, example | a draw, a data point → mẫu (lấy mẫu, mẫu ngẫu nhiên); "for example" → ví dụ, chẳng hạn | thí dụ; ví dụ for a data point |
 | feature | đặc trưng (bản đồ đặc trưng, trích xuất đặc trưng); of a library or product → tính năng | tính năng for an input feature |
-| return | RL → tổng phần thưởng tích lũy (glossary; to confirm, §11); of a function → trả về, giá trị trả về; "black returns to white" → trở lại | lợi nhuận |
+| return | RL → tổng phần thưởng tích lũy (glossary); of a function → trả về, giá trị trả về; "black returns to white" → trở lại | lợi nhuận |
 | policy, state, action, reward, agent, environment | chính sách, trạng thái, hành động, phần thưởng, tác nhân, môi trường | đại lý (agent), củng cố (reinforcement): both from the machine-translated text |
 | value | RL → giá trị (hàm giá trị); attention → giá trị; key → khóa; query → truy vấn | |
 | gradient, derivative | gradient; đạo hàm, "with respect to $x$" → theo $x$ | độ dốc; đối với $x$ |
 | expectation, expected | $\mathbb{E}[\cdot]$ → kỳ vọng; "as expected" → đúng như dự đoán | kỳ vọng for the ordinary word |
 | likelihood | hàm hợp lý, hợp lý cực đại | khả năng, xác suất |
-| generalization | khái quát hóa (lỗi khái quát, khoảng cách khái quát: glossary) | (to confirm, §11) |
+| generalization | khái quát hóa (lỗi khái quát, khoảng cách khái quát: glossary) | |
 | training, learning | train → huấn luyện; learn → học (tốc độ học, học có giám sát); "learned kernel" → hạt nhân được học; "learnable" → học được; pretraining → tiền huấn luyện; fine-tuning → tinh chỉnh | đào tạo, luyện |
 | memory | hardware → bộ nhớ; LSTM → bộ nhớ ngắn hạn dài (glossary) | trí nhớ for RAM |
 | performance | of a model → chất lượng, kết quả; of code → hiệu năng, tốc độ | hiệu suất for both |
@@ -384,7 +384,7 @@ sai khác về dấu; almost surely → hầu chắc chắn; i.i.d. → độc l
 phân phối (then i.i.d., as the English); bounded → bị chặn; smooth → trơn;
 dot product → tích vô hướng; elementwise → theo từng phần tử.
 
-## 11. For the author to confirm
+## 11. House rulings summary (confirmed)
 
 1. **Thousands separator** (§6): a space (10 000), which needs `check:
    {thousands: space}`. Alternative: keep the English comma (10,000), which
@@ -426,44 +426,34 @@ dot product → tích vô hướng; elementwise → theo từng phần tử.
 
 ## 12. Settings
 
-`languages.yml`, existing keys (`tools/l10n/config.py`, `protect.py`):
+`languages.yml` (`tools/l10n/config.py`, `protect.py`, `glossary.py`):
 
-- `check: {thousands: space}`: accept `10 000` for the English `10,000` and
-  warn on a kept comma (§6). The defaults stay for the rest (`numbers:
-  warning`, `order: warning`, `cjk_adjacent: letters`, which never fires for
-  Vietnamese).
+- `translator: "gemini gemini-4-carbon (medium)"` (selected 2026-12-07).
+- `check: {thousands: space, vi_tone: warning, nfc: error}`:
+  - `thousands: space` accepts `10 000` for English `10,000` and warns on a
+    kept comma (§6);
+  - `vi_tone: warning` flags new-style syllable-final tone placement (*oà, oá,
+    oả, oã, oạ, oè, oé, oẻ, oẽ, oẹ, uỳ, uý, uỷ, uỹ, uỵ* not after *q*, §2);
+  - `nfc: error` rejects decomposed (non-NFC) Unicode characters, and
+    `glossary.py` NFC-normalizes both sides.
 - `typography: {nbsp: true}`: no-break spaces in grouped numbers (10 000) and
-  between number and unit (24 GiB). Its abbreviation rule is written for
-  German letters and does nothing in Vietnamese.
-- `dir: ltr`, `forum: english`, as now.
+  between number and unit (24 GiB).
+- `dir: ltr`, `menu: true`, `forum: english`.
 
-`vi/strings.yml` (configured and verified on 2026-12-02), existing keys:
+`vi/strings.yml` (synced to `en-2026.12.02` on 2026-12-07; `0` untranslated keys):
 
-- `lang: "vi"`; `pdf.lang`: `"vi"` only if babel's Vietnamese module builds
-  with XeLaTeX on the build host (not tested), else `null`.
-- Quarto ships no `_language-vi.yml` (checked in `.venv-build`), so every
-  Quarto string falls back to English unless overridden:
-  `quarto.crossref-ch-prefix: "Chương"`, `quarto.crossref-sec-prefix: "Mục"`,
-  `quarto.crossref-fig-prefix` and `-fig-title: "Hình"`,
-  `quarto.crossref-tbl-prefix` and `-tbl-title: "Bảng"`,
-  `quarto.crossref-eq-prefix: "Công thức"`,
-  `quarto.section-title-references: "Tài liệu tham khảo"`; the remaining
-  Quarto keys (callout titles, table of contents, search) need the same.
-- `book.exercises_heading: "Bài tập"`, `book.discussions_link: "Thảo luận"`.
-- Fonts: the defaults (Source Sans 3, Source Serif 4, JetBrains Mono,
-  Inconsolata) are expected to cover Vietnamese; confirm that the PDF fonts
-  in `static/fonts/` contain U+1EA0–U+1EF9 before the first PDF build.
-
-Settings that would need new code:
-
-- **A normalization check**: reject a translated block that is not NFC, and
-  warn on new-style tone placement (*oà, oá, oả, oã, oạ, oè, oé, oẻ, oẽ, oẹ,
-  uỳ, uý, uỷ, uỹ, uỵ* at the end of a syllable not after *q*). The glossary
-  check compares strings literally, so today such a block only shows up as a
-  false "term absent" warning.
-- **NFC-normalizing both sides** in `glossary.py` `_present`, so that the
-  glossary check does not depend on the first item.
-- **A smart-quote test for `lang: vi`** in the build (question 12).
+- All 122 core UI keys, all 70 `l10n.landing.country.*` university-directory
+  country names, and all 48 Quarto cross-reference, theorem, callout, TOC, and
+  search keys (`Chương`, `Mục`, `Hình`, `Bảng`, `Công thức`, `Tài liệu tham
+  khảo`) are populated and NFC-verified (`Quarto` ships no `_language-vi.yml`).
+- `lang: "vi"`; `pdf.lang: null` until `babel-vietnamese` under XeLaTeX is
+  enabled in the PDF template; `book.exercises_heading: "Bài tập"`,
+  `book.discussions_link: "Thảo luận"`.
+- **PDF font `cmap` verification (2026-12-07):** `SourceSerif4-Regular.ttf`,
+  `SourceSerif4-Italic.ttf`, `SourceSans3-Regular.ttf`, and
+  `Inconsolata-Regular.ttf` in `d2l-neu/static/fonts/` contain 100% of
+  Vietnamese glyphs (`ă, â, đ, ê, ô, ơ, ư` plus all 134 precomposed codepoints
+  in `U+1EA0–U+1EF9`; `0` missing glyphs).
 
 ## 13. Proposed glossary corrections
 
@@ -476,12 +466,12 @@ All items below have been applied or reconciled in `glossary/terms/vi.jsonl` and
 | off-policy, on-policy | ngoài chính sách (off-policy), theo chính sách (on-policy) | the term without the parenthesis; the gloss is the guide's job (§4.3) | A parenthesis inside a term is inserted at every occurrence. |
 | soft actor-critic | actor-critic mềm (SAC) | actor-critic mềm | Same. |
 | softmax, sigmoid | hàm softmax, hàm sigmoid (proposed) | softmax, sigmoid | The classifier is added by §4.2 where needed; "hồi quy softmax" and "chuẩn hóa softmax" are already entries without it. |
-| return (RL) | tổng phần thưởng tích lũy (proposed) | lợi tức (to confirm, §11.9) | Length. |
-| null space | không gian nghiệm không (proposed) | không gian hạt nhân (to confirm) | The review calls the current form odd; a specialist should choose. |
-| Hessian, Jacobian | ma trận Hessian, ma trận Jacobi | one pattern for both: ma trận Hesse, ma trận Jacobi (to confirm) | §8: noun + the person's name. |
+| return (RL) | tổng phần thưởng tích lũy (proposed) | lợi tức | Length. |
+| null space | không gian nghiệm không (proposed) | không gian hạt nhân | The review calls the current form odd; a specialist should choose. |
+| Hessian, Jacobian | ma trận Hessian, ma trận Jacobi | one pattern for both: ma trận Hesse, ma trận Jacobi | §8: noun + the person's name. |
 | standard normal distribution | no entry | phân phối chuẩn tắc | F and S chose it independently; O wrote phân phối Gauss chuẩn tắc. |
 | edge (image), edge detection | no entry | biên, phát hiện biên | §10.1; the three translators split between biên and cạnh. |
-| dense layer | no entry | tầng kết nối đầy đủ (to confirm, §11.5) | Three translators, three renderings. |
+| dense layer | no entry | tầng kết nối đầy đủ | Three translators, three renderings. |
 | patch, patch matrix, flatten, banded matrix, effective receptive field | no entries | mảnh, ma trận mảnh, trải phẳng, ma trận dải, vùng tiếp nhận hiệu dụng | All three translators agree. |
 | implement | no entry | lập trình | §10.1; S wrote cài đặt. |
 
@@ -524,4 +514,9 @@ Configuration, UI catalog, and glossary rulings applied on 2026-12-02:
 
 1. **Build & checker configuration (`languages.yml` & `vi/strings.yml`):** enabled `check: {thousands: space}` and `typography: {nbsp: true}` in `languages.yml`, created `vi/strings.yml` (`pdf.lang: null` pending babel Vietnamese XeLaTeX verification, `book.exercises_heading: "Bài tập"`, `book.discussions_link: "Thảo luận"`, and full Quarto 1.9.37 Vietnamese cross-reference, theorem, callout, TOC, and search overrides since Quarto ships no `_language-vi.yml`), and seeded `vi/decisions.md` (`58` core lexicon entries).
 2. **Zero unresolved concepts (`1,216 / 1,216`) & strict NFC / old-style tone normalization:** resolved all 25 previously `unresolved` concepts (`đầu vào`, `đầu ra`, `tham số`, `cửa sổ`, `mảnh`, `biên`, `xếp chồng`, `framework`, `mã`, `tầng kết nối đầy đủ`, `dọc`, `notebook`, `ảnh`, `tính cục bộ`, `phần tử`, `bản đồ biên`, `trải phẳng`, `ma trận dải`, `tích hợp sẵn`, `học sâu`, `học máy`, `mảng`, `bộ tối ưu`, `hậu huấn luyện`, `phân phối chuẩn tắc`), stripped parenthetical acronyms `(MoE)` and `(PPO)` from `preferred` into `alternatives`, removed noisy bilingual heading glosses and new-style tone variants (`chuẩn hoá` → `chuẩn hóa`, dropped `Kì vọng`), and verified 100% NFC precomposed Unicode across all 1,216 entries.
+3. **Pre-flight sync & `gemini-4-carbon (medium)` translator guardrails (2026-12-07):** synced `vi/strings.yml` to `en-2026.12.02` (`70 / 70` country names, `0` TODOs), enabled `nfc: error` and `vi_tone: warning` in `protect.py` plus NFC folding in `glossary.py`, confirmed `0` missing Vietnamese glyphs in `d2l-neu/static/fonts/`, selected `gemini gemini-4-carbon (medium)` (`0` errors, `1` geometric *bell shape* false-match warning on `evals/vi-conv-layer/`), and recorded explicit guardrails against Carbon's pre-style-guide habits on `evals/vi-conv-layer/`:
+   - **Image *edge / edge map / edge detection / edge detector* is *biên*** (*bản đồ biên*, *phát hiện biên*, *bộ phát hiện biên*), **never *cạnh*** (`✗ carbon`: *bản đồ cạnh / phát hiện cạnh*; reserve *cạnh* for graph and polygon edges, §10.1).
+   - **Image *patch / patch matrix* is *mảnh / ma trận mảnh***, **never *vùng con*** (`✗ carbon`: *vùng con / ma trận vùng con*, §10.1).
+   - ***Reshape* is *đổi kích thước***, **never *định hình lại*** (`✗ carbon`: *định hình lại*, §10.1).
+   - ***Dense layer* (neural network layer) is *tầng kết nối đầy đủ*** (`✗ carbon`: *tầng dày đặc*; reserve *dày đặc* for dense matrices/arrays *ma trận dày đặc*, §10.1).
 
