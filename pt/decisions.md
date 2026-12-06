@@ -5,6 +5,7 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 ## Lexicon
 
 <!-- l10n:lexicon -->
+- a priori / a posteriori → a priori / a posteriori — invariable, no accent, no italics
 - array → o array (os arrays) — never arranjo
 - at the cost of → ao custo de
 - banded matrix → a matriz em banda
@@ -15,12 +16,14 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - built-in → embutido; integrado; nativo
 - code (program text) → o código
 - Concept Check → Teste de Conceitos
+- ConvNeXt / ResNet / VGG / LeNet / AlexNet → a ConvNeXt / a ResNet / a VGG / a LeNet / a AlexNet — feminine (a rede)
 - deep learning → o aprendizado profundo
 - dense layer (fully connected) → a camada densa; a camada totalmente conectada
 - derive (a formula) → deduzir (a dedução) — never derivar (= differentiate)
 - draw (random sample from a distribution) → sortear (o sorteio)
 - edge (in an image) → a borda — graph edge = a aresta; region boundary = a fronteira
 - edge map → o mapa de bordas
+- ELBO (evidence lower bound) → o ELBO (o limite inferior da evidência)
 - entry (of a matrix, vector, or tensor) → o elemento — never entrada (= input)
 - expectation → a esperança; expected value → o valor esperado
 - exploration / exploitation → a exploração / a explotação
@@ -39,8 +42,10 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - locality → a localidade
 - machine learning → o aprendizado de máquina
 - minibatch → o minilote
+- MLP (multilayer perceptron) → o MLP (os MLPs) — masculine (o perceptron multicamadas)
 - notebook (Jupyter) → o notebook
 - ODE / SDE / PDE → a EDO / a EDE / a EDP
+- on-policy / off-policy → on-policy / off-policy — keep in English
 - optimizer → o otimizador (o SGD, o Adam, o AdamW, o RMSProp)
 - overfitting / underfitting → o sobreajuste / o subajuste
 - padding / stride / pooling → o preenchimento / o stride / o pooling
@@ -51,9 +56,13 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - post-training → o pós-treinamento
 - pretraining / fine-tuning → o pré-treinamento / o ajuste fino
 - reshape → remodelar; mudar a forma de; redimensionar (tensor axes) — never reformatar; image downsample = reduzir a resolução
+- ridge point (roofline model) → o ponto de crista
+- score matching / flow matching → o score matching / o flow matching — keep compound in English; log-density gradient = a função escore / o escore
 - shape (tensor) → a forma (as formas)
+- softmax (standalone noun) → o softmax — feminine only with explicit feminine head noun (a função softmax, a atenção softmax, a política softmax)
 - spikes (signal/detector) → apresenta picos
 - stack (layers or data structure) → a pilha; empilhar
+- standard deviation / standard error → o desvio padrão / o erro padrão — no hyphen
 - standard normal distribution → a distribuição normal padrão
 - strided convolution → a convolução com stride
 - throughput → a vazão
