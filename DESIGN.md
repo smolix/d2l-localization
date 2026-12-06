@@ -490,7 +490,9 @@ through the `DATA_HUB` URLs and for the language menu.
   language's list from the uploaded build (d2l-neu
   `tools/update_language_pages.py`, called by `upload_r2.sh` for `d2l-<code>`
   buckets, so `l10n deploy` and English deploys both update it); `l10n menu`
-  keeps the published lists. A menu entry links to the same page in the other
+  keeps the published lists, and after each upload `l10n deploy` rewrites the
+  repository's `site/languages.json` (indented, the published copy is compact)
+  so it matches what is live; commit it with the deploy. A menu entry links to the same page in the other
   language when its list has the page, otherwise to that language's home
   page **[ruled]**. Nothing relies on a 404 page: the zone's Free plan has no
   error rule.

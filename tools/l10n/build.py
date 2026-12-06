@@ -757,6 +757,11 @@ def deploy(lang, workdir=None, delete=True, dry_run=False):
         shutil.copy2(wt / manifest, saved)
     if rc:
         raise config.L10nError(f'upload failed (rc={rc})')
+    if not dry_run:
+        # the upload registered the language's pages in the published (compact)
+        # languages.json; keep the repository's indented copy in step with it
+        out = write_menu(config.REPO / 'site' / 'languages.json')
+        print(f'{out.relative_to(config.REPO)} refreshed from the published page lists')
 
 
 # ── language menu ────────────────────────────────────────────────────
