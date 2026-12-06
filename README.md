@@ -65,7 +65,7 @@ bin/l10n compare de evals/de-conv-layer # side-by-side page of several agents' t
 ```
 
 `bin/l10n pseudo xx` fills the test language `xx` with every block wrapped in
-⟦…⟧, for testing the pipeline. Tests: `cd tools && python3 -m unittest discover
+⟦…⟧, for testing the pipeline. Tests: `cd tools && ../.venv/bin/python -m unittest discover
 -s l10n/tests -t .` (`bin/l10n roundtrip` checks that segmenting and rebuilding
 every English page is byte-identical).
 

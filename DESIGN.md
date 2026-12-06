@@ -451,6 +451,18 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    the same specificity and came later: ja, zh, ko and hi pages showed their
    script in the reader's system font, never the Noto font they load.
    `fix_tag_tools` makes the selector `html body`.
+15. **Devanagari in PowerPoint.** PowerPoint sets Devanagari in the theme's
+   complex-script (`cs`) font, which the tag fills for Arabic only. For hi,
+   `fix_tag_tools` makes `pptx_fit._restyle_theme` name Mangal (Office's
+   default Devanagari font, as in its own themes' `script="Deva"` entry); the
+   fit still measures with the installed Noto.
+16. **Greek text in the PDFs.** xdvipdfmx writes each glyph's text as the
+   highest code point the font maps to it; Source Serif 4 and Source Sans 3
+   share glyphs between Δ, Ω, φ and the symbols ∆ (U+2206), Ω (U+2126), ϕ, so
+   copied or searched Greek read the symbols. For el, `fix_font_cmaps` drops
+   those aliases from the worktree's text fonts before the build
+   (`FONT_CMAP_DROP`; fontTools, a uv dependency). `\XeTeXgenerateactualtext`
+   fixes it too but quadruples the text streams.
 
 `l10n deploy <lang>` uploads to bucket `d2l-<lang>` with the worktree's
 `tools/upload_r2.sh --delete` (keys in `~/.config/cloudflare/d2l-buckets.env`;

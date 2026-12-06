@@ -8,6 +8,7 @@ requires-python = ">=3.12"
 dependencies = [
     "pyyaml>=6",
     "pillow>=10",   # rtl.py: measuring the Arabic-script sans for the Beamer decks
+    "fonttools>=4.40",   # build.py: the Greek PDFs' font cmaps (FONT_CMAP_DROP)
 ]
 
 # Not Python packages, needed on the build host (Ubuntu 24.04 names):

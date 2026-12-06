@@ -174,3 +174,62 @@ class TestTagPatchesNewTag(unittest.TestCase):
                         self.assertNotIn('l10n build', pre, code)
             finally:
                 sys.modules.pop('tag_i18n2', None)
+
+    def test_pptx_devanagari_theme_font(self):
+        """A Hindi deck's theme names Mangal for complex script; Japanese and
+        Arabic keep what the tag sets."""
+        import importlib.util
+        import sys
+        import types
+        with tempfile.TemporaryDirectory() as tmp:
+            wt = Path(tmp)
+            for rel in FILES:
+                (wt / rel).parent.mkdir(parents=True, exist_ok=True)
+                (wt / rel).write_text(config.show(NEW_TAG, rel), encoding='utf-8')
+            build.fix_tag_tools(wt)
+            build.fix_tag_tools(wt)
+            fit = (wt / 'tools/pptx_fit.py').read_text(encoding='utf-8')
+            self.assertEqual(fit.count(build.PPTX_CS_MARK), 1)
+            spec = importlib.util.spec_from_file_location('tag_fit', wt / 'tools/pptx_fit.py')
+            mod = importlib.util.module_from_spec(spec)
+            sys.modules['tag_fit'] = mod
+            try:
+                spec.loader.exec_module(mod)
+                theme = ('<a:majorFont><a:latin typeface="Arial"/><a:ea typeface=""/>'
+                         '<a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Arial"/>'
+                         '<a:ea typeface=""/><a:cs typeface=""/></a:minorFont>')
+                for code, extra, want in (('hi', {}, 'Mangal'), ('ja', {}, ''),
+                                          ('ar', {'fonts.pdf.arabic': 'Noto Sans Arabic'},
+                                           'Noto Sans Arabic')):
+                    cat = {'code': code, **extra}
+                    mod._i18n = lambda cat=cat: types.SimpleNamespace(catalog=lambda: cat)
+                    out = mod._restyle_theme(theme)
+                    self.assertEqual(out.count(f'<a:cs typeface="{want}"/>'), 2, code)
+            finally:
+                sys.modules.pop('tag_fit', None)
+
+
+class TestFontCmaps(unittest.TestCase):
+    def test_greek_aliases_dropped(self):
+        """The Greek build's text fonts map Δ, Ω, φ only to the Greek letters."""
+        import shutil
+        import types
+        from fontTools.ttLib import TTFont
+        src = Path(os.environ.get('D2L_NEU', '/home/smola/d2l-neu')) / 'static/fonts'
+        names = ('SourceSerif4-Regular.ttf', 'SourceSans3-Regular.ttf')
+        if not all((src / n).exists() for n in names):
+            self.skipTest(f'fonts not found in {src}')
+        with tempfile.TemporaryDirectory() as tmp:
+            wt = Path(tmp)
+            (wt / 'static/fonts').mkdir(parents=True)
+            for n in names:
+                shutil.copy(src / n, wt / 'static/fonts' / n)
+            self.assertEqual(build.fix_font_cmaps(types.SimpleNamespace(code='de'), wt), 0)
+            self.assertEqual(build.fix_font_cmaps(types.SimpleNamespace(code='el'), wt), 2)
+            self.assertEqual(build.fix_font_cmaps(types.SimpleNamespace(code='el'), wt), 0)
+            for n in names:
+                cmap = TTFont(wt / 'static/fonts' / n).getBestCmap()
+                for cp in (0x2206, 0x2126, 0x03D5):
+                    self.assertNotIn(cp, cmap, (n, hex(cp)))
+                for cp in (0x0394, 0x03A9, 0x03C6, 0x03BC):
+                    self.assertIn(cp, cmap, (n, hex(cp)))

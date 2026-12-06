@@ -155,6 +155,54 @@ def fix_tag_tools(wt: Path):
                                        LOCALE_LATEX_ANCHOR + locale_latex_line())])
         if HTML_FONT_OLD in text:
             scopes.apply_patches(wt, [('tools/i18n.py', HTML_FONT_OLD, HTML_FONT_NEW)])
+    if fit.exists():
+        text = fit.read_text(encoding='utf-8')
+        if PPTX_CS_MARK not in text and text.count(PPTX_CS_ANCHOR) == 1:
+            scopes.apply_patches(wt, [('tools/pptx_fit.py', PPTX_CS_ANCHOR, PPTX_CS_NEW)])
+
+
+# PowerPoint sets Devanagari in the theme's complex-script (cs) font. The tag
+# fills that slot for Arabic only, so a Hindi deck named none and each viewer's
+# PowerPoint picked its own. Mangal is the Devanagari font Office's own themes
+# name (and Windows ships); the fit keeps measuring with the installed Noto.
+PPTX_CS_FONTS = {('cs', 'hi'): 'Mangal'}
+PPTX_CS_MARK = '# l10n build: theme script font'
+PPTX_CS_ANCHOR = '        name = locale_font(slot)\n'
+PPTX_CS_NEW = ('        name = locale_font(slot) or {!r}.get((slot, _i18n().catalog().get("code")))'
+               '  {}\n').format(PPTX_CS_FONTS, PPTX_CS_MARK)
+
+
+# xdvipdfmx writes each glyph's text as the highest code point the font maps to
+# it. Source Serif 4 and Source Sans 3 share one glyph between Greek letters and
+# look-alike symbols, so Greek text copied or searched in the PDF read ∆
+# (increment) for Δ, Ω (ohm) for Ω and, in the sans, ϕ for φ. The Greek build
+# drops those symbol aliases from its copies of the text fonts (they never occur
+# in the Greek prose; math takes them from the math font).
+FONT_CMAP_DROP = {'el': {'SourceSerif4-*.ttf': (0x2206, 0x2126),
+                         'SourceSans3-*.ttf': (0x2206, 0x2126, 0x03D5)}}
+
+
+def fix_font_cmaps(lang, wt: Path) -> int:
+    """Drop FONT_CMAP_DROP's aliases from the worktree's fonts; the number of
+    fonts changed (the worktree is reset to the tag before every build)."""
+    drops = FONT_CMAP_DROP.get(lang.code)
+    if not drops:
+        return 0
+    from fontTools.ttLib import TTFont
+    n = 0
+    for pattern, cps in drops.items():
+        for path in sorted((wt / 'static' / 'fonts').glob(pattern)):
+            font = TTFont(path)
+            changed = False
+            for table in font['cmap'].tables:
+                for cp in cps:
+                    if cp in table.cmap:
+                        del table.cmap[cp]
+                        changed = True
+            if changed:
+                font.save(path)
+                n += 1
+    return n
 
 
 # The locale's HTML font stack (fonts.html.sans: Noto Sans JP/SC/KR/Devanagari)
@@ -625,6 +673,9 @@ def build(lang, rev: str | None = None, html_only=False, workdir=None, target=No
     print(f'{len(pages)} translated page(s) overlaid in {wt}')
     fix_tag_tools(wt)
     check_locale_fonts(lang)
+    nf = fix_font_cmaps(lang, wt)
+    if nf:
+        print(f'fonts: dropped symbol aliases of Greek letters from {nf} font(s)')
     fr = forum.apply(lang, wt)
     if fr:
         print(f'forum: {fr[0]} link(s) to {lang.code} topics, {fr[1]} kept on the English forum')
