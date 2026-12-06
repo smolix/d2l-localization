@@ -444,6 +444,13 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
      Source Serif's x-height), with 10% more leading (the marks above and
      below otherwise push lines apart unevenly). `l10n build` stops when the
      fonts are not installed (`LOCALE_FONTS`, fc-list; `fonts-noto-core`).
+     Running heads upright: book.cls slants them, and only the Latin chapter
+     number leaned.
+14. **The locale's HTML font.** The tag's `<style>` sets `fonts.html.sans` on
+   `body`, before `_d2l-style.css`, whose `body` rule (the English stack) has
+   the same specificity and came later: ja, zh, ko and hi pages showed their
+   script in the reader's system font, never the Noto font they load.
+   `fix_tag_tools` makes the selector `html body`.
 
 `l10n deploy <lang>` uploads to bucket `d2l-<lang>` with the worktree's
 `tools/upload_r2.sh --delete` (keys in `~/.config/cloudflare/d2l-buckets.env`;

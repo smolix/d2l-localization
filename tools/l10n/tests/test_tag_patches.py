@@ -156,6 +156,8 @@ class TestTagPatchesNewTag(unittest.TestCase):
             build.fix_tag_tools(wt)
             i18n = (wt / 'tools/i18n.py').read_text(encoding='utf-8')
             self.assertEqual(i18n.count(build.LOCALE_LATEX_MARK), 1)
+            self.assertIn("'html body, .d2l-landing {{", i18n)
+            self.assertNotIn(build.HTML_FONT_OLD, i18n)
             spec = importlib.util.spec_from_file_location('tag_i18n2', wt / 'tools/i18n.py')
             mod = importlib.util.module_from_spec(spec)
             sys.modules['tag_i18n2'] = mod

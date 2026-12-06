@@ -153,6 +153,17 @@ def fix_tag_tools(wt: Path):
         if LOCALE_LATEX_MARK not in text:
             scopes.apply_patches(wt, [('tools/i18n.py', LOCALE_LATEX_ANCHOR,
                                        LOCALE_LATEX_ANCHOR + locale_latex_line())])
+        if HTML_FONT_OLD in text:
+            scopes.apply_patches(wt, [('tools/i18n.py', HTML_FONT_OLD, HTML_FONT_NEW)])
+
+
+# The locale's HTML font stack (fonts.html.sans: Noto Sans JP/SC/KR/Devanagari)
+# is a `body` rule in a <style> that Quarto puts before _d2l-style.css, whose
+# own `body` rule (the English stack) has the same specificity and wins: the
+# CJK and Devanagari text fell back to whatever font the reader's system has
+# (and the Hindi danda took a gap from another font). `html body` outranks it.
+HTML_FONT_OLD = "css.append(f'body, .d2l-landing {{ font-family:"
+HTML_FONT_NEW = "css.append(f'html body, .d2l-landing {{ font-family:"
 
 
 # LaTeX the tag's latex_locale_preamble() lacks for some languages, added after
@@ -173,7 +184,8 @@ def fix_tag_tools(wt: Path):
 #   1.1: at the Latin size the Devanagari headline sits barely above Source
 #   Serif's x-height and the text reads a size smaller. The leading grows by
 #   10% too: the marks above and below (ँ ॉ ृ ु) otherwise touch and TeX
-#   pushes such lines apart, unevenly.
+#   pushes such lines apart, unevenly. Running heads upright: book.cls slants
+#   them, and only the Latin chapter number leaned.
 DEVANAGARI_LATEX = r"""% Devanagari text (d2l-localization l10n build)
 \newfontfamily\ltndevarm{Noto Serif Devanagari}[Script=Devanagari, Scale=1.1]
 \newfontfamily\ltndevasf{Noto Sans Devanagari}[Script=Devanagari, Scale=1.1]
@@ -199,6 +211,9 @@ DEVANAGARI_LATEX = r"""% Devanagari text (d2l-localization l10n build)
 \let\bookdevafont\ltn@devafont
 \makeatother
 \linespread{1.1}
+% book.cls sets the running heads slanted; Devanagari has no slant, so the
+% chapter number leaned beside upright text ("अध्याय 1.")
+\let\slshape\upshape
 """
 GREEK_CASE_LATEX = r"""% Greek capitals without accents (d2l-localization l10n build)
 \ExplSyntaxOn
