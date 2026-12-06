@@ -10,8 +10,8 @@
 <!--en:c640e612-->
 ## Επιλογή πλαισίου
 
-<!--en:67f9fba9-->
-Αν δεν έχετε ήδη κάποια έντονη προτίμηση, συνιστούμε να ξεκινήσετε με το **PyTorch**, το μοναδικό πλαίσιο που καλύπτει κάθε κεφάλαιο του βιβλίου. Τα μέρη «Βασικές αρχές» (από το :numref:`chap_preliminaries` έως το :numref:`chap_rnn`), «Μοντέλα εικόνας» (:numref:`chap_cv`), «Μαθηματικά για τη βαθιά μάθηση» (από το :numref:`chap_mdl-linear-algebra` έως το :numref:`chap_mdl-dynamics`) και «Εργαλεία για τη βαθιά μάθηση» (:numref:`chap_appendix_tools`) υλοποιούνται και στα τέσσερα πλαίσια (PyTorch, JAX, TensorFlow και MXNet). Το μέρος «Προχωρημένα θέματα» (από το :numref:`chap_optimization` έως το :numref:`chap_diffusion`) υλοποιείται σε PyTorch και JAX, ενώ το μέρος «Γλωσσικά μοντέλα» (από το :numref:`chap_lm_pretrained` και εξής) υλοποιείται σε PyTorch.
+<!--en:f8172ba1-->
+Αν δεν έχετε ήδη κάποια έντονη προτίμηση, συνιστούμε να ξεκινήσετε με το **PyTorch**, το μοναδικό πλαίσιο που καλύπτει κάθε κεφάλαιο του βιβλίου. Τα μέρη «Βασικές αρχές» (από το :numref:`chap_preliminaries` έως το :numref:`chap_rnn`), «Μοντέλα εικόνας» (:numref:`chap_cv`), «Μαθηματικά για τη βαθιά μάθηση» (από το :numref:`chap_mdl-linear-algebra` έως το :numref:`chap_mdl-dynamics`) και «Εργαλεία για τη βαθιά μάθηση» (:numref:`chap_appendix_tools`) υλοποιούνται και στα τέσσερα πλαίσια (PyTorch, JAX, TensorFlow και MXNet). Το μέρος «Προχωρημένα θέματα» (από το :numref:`chap_optimization` έως το :numref:`chap_diffusion`) υλοποιείται σε PyTorch και JAX[, ενώ το μέρος «Γλωσσικά μοντέλα» (από το :numref:`chap_lm_pretrained` και εξής) υλοποιείται σε PyTorch]{.content-visible when-profile="staging"}.
 
 <!--en:654dccbc-->
 Δεν χρειάζεστε εξειδικευμένο υλικό για να ξεκινήσετε: τα πρώτα κεφάλαια εκτελούνται άνετα στην CPU οποιουδήποτε σύγχρονου φορητού υπολογιστή. Μια GPU αποδεικνύεται πολύτιμη αργότερα, όταν εκπαιδεύουμε μεγαλύτερα συνελικτικά δίκτυα, transformers και παραγωγικά μοντέλα.

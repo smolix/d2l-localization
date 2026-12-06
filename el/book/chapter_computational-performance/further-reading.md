@@ -290,20 +290,19 @@ breaks), και μια συνάρτηση του JAX μεταγλωττισμέ�
 <!--en:8defd137-->
 ### Διεπαφές παραλληλισμού και πέρα από ένα μηχάνημα
 
-<!--en:31051db4-->
+<!--en:186506b2-->
 Το PyTorch εκθέτει κάθε στρατηγική παραλληλισμού μέσω ενός συνθέσιμου API
 (`DistributedDataParallel`, `fully_shard`, `torch.distributed.tensor.parallel`,
 `torch.distributed.pipelining`) πάνω σε ένα πλέγμα συσκευών (device mesh), ενώ
 το JAX τις εκφράζει όλες δηλωτικά μέσω τοποθετήσεων πινάκων σε ένα επώνυμο
 πλέγμα που μεταγλωττίζεται με το GSPMD / Shardy :cite:`Xu.Lee.Chen.ea.2021`. Ο
 παραλληλισμός τανυστών, pipeline και ειδικών σε πολλαπλούς κόμβους
-:cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`
-(:numref:`chap_lm_parallelism`), η εκπαίδευση σε fp8
-:cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`
-(:numref:`sec_lm_low_precision`), η συνεχής ομαδοποίηση σε παρτίδες και το
-PagedAttention :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023`
-(:numref:`chap_lm_serving`), καθώς και η κβάντιση βαρών
-(:numref:`chap_lm_compression`) αναπτύσσονται στο μέρος «Γλωσσικά μοντέλα».
+[(:numref:`chap_lm_parallelism`)]{.content-visible when-profile="staging"} :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`, η εκπαίδευση σε fp8
+[(:numref:`sec_lm_low_precision`)]{.content-visible when-profile="staging"}
+:cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`, η συνεχής ομαδοποίηση σε παρτίδες και το
+PagedAttention [(:numref:`chap_lm_serving`)]{.content-visible when-profile="staging"}
+:cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023`, καθώς και η κβάντιση βαρών
+[(:numref:`chap_lm_compression`)]{.content-visible when-profile="staging"} [αποτελούν αντικείμενο του μέρους «Γλωσσικά μοντέλα», που βρίσκεται υπό προετοιμασία]{.content-hidden when-profile="staging"}[αναπτύσσονται στο μέρος «Γλωσσικά μοντέλα»]{.content-visible when-profile="staging"}.
 
 <!--en:191246a0-->
 [Συζητήσεις](https://d2l.discourse.group/t/36854)

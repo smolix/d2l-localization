@@ -186,6 +186,7 @@ slides_index.part_fallback: "Αυτό το μέρος δεν διαθέτει δ
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "Έκδοση {fw}"
 pdf.blurb: "Ένα διαδραστικό βιβλίο για τη βαθιά μάθηση με κώδικα, μαθηματικά και συζητήσεις."
+# The bibliography's title in the PDFs and the HTML book (references.qmd).
 pdf.references: "Βιβλιογραφία"
 pdf.chapter: "Κεφάλαιο"
 pdf.section: "Ενότητα"
@@ -233,6 +234,7 @@ notebooks.cpu_note_pytorch: |2+
   `pylock.lm-cpu.toml` (ή το `pylock.lm-gpu.toml`) σε ξεχωριστό εικονικό περιβάλλον,
   π.χ. `uv venv --python 3.12 .venv-lm` και στη συνέχεια
   `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
+
 
 
 
