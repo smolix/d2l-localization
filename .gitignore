@@ -7,3 +7,4 @@
 __pycache__/
 /evals/*/compare.html
 /evals/_compare/
+/.venv/

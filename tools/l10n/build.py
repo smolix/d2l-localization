@@ -150,6 +150,83 @@ def fix_tag_tools(wt: Path):
         text = i18n.read_text(encoding='utf-8')
         if CJK_LINES_OLD in text and 'CJKspace' not in text:
             scopes.apply_patches(wt, [('tools/i18n.py', CJK_LINES_OLD, CJK_LINES_NEW)])
+        if LOCALE_LATEX_MARK not in text:
+            scopes.apply_patches(wt, [('tools/i18n.py', LOCALE_LATEX_ANCHOR,
+                                       LOCALE_LATEX_ANCHOR + locale_latex_line())])
+
+
+# LaTeX the tag's latex_locale_preamble() lacks for some languages, added after
+# its xeCJK lines (PDF book, part PDFs and Beamer decks alike):
+#
+# * Greek (el): running heads, the table-of-contents title and the deck kickers
+#   go through \MakeUppercase, which takes its case rules from \BCPdata{casing};
+#   babel's greek.ldf leaves that `und`, so the capitals kept their accents
+#   ("ΠΕΡΙΕΧΟΜΈΝΩΝ"). Greek drops the tonos in all-caps; the kernel's `el`
+#   mapping does that (and keeps the dialytika: ΐ -> Ϊ).
+# * Devanagari (hi): Source Serif 4, Source Sans 3 and Inconsolata have no
+#   Devanagari. The tag's d2l-preamble.tex already sets each Devanagari run in
+#   its own font (the \bookdevaclass inter-character class) but with a
+#   regular-only subset of Noto Sans Devanagari holding the glyphs of the
+#   English book. A Hindi book needs the full fonts: serif in serif text, sans
+#   in headings, sans text and code, bold in bold. Beamer decks have no such
+#   switch, so the class is allocated here when the preamble has none. Scaled
+#   1.1: at the Latin size the Devanagari headline sits barely above Source
+#   Serif's x-height and the text reads a size smaller. The leading grows by
+#   10% too: the marks above and below (ँ ॉ ृ ु) otherwise touch and TeX
+#   pushes such lines apart, unevenly.
+DEVANAGARI_LATEX = r"""% Devanagari text (d2l-localization l10n build)
+\newfontfamily\ltndevarm{Noto Serif Devanagari}[Script=Devanagari, Scale=1.1]
+\newfontfamily\ltndevasf{Noto Sans Devanagari}[Script=Devanagari, Scale=1.1]
+\makeatletter
+\def\ltn@devafont{\edef\ltn@fam{\f@family}\edef\ltn@rm{\rmdefault}%
+  \ifx\ltn@fam\ltn@rm\ltndevarm\else\ltndevasf\fi}
+\@ifundefined{bookdevaclass}{%
+  \newXeTeXintercharclass\bookdevaclass
+  \count@="0900 \loop\XeTeXcharclass\count@=\bookdevaclass
+    \ifnum\count@<"097F \advance\count@\@ne\repeat
+  \count@="A8E0 \loop\XeTeXcharclass\count@=\bookdevaclass
+    \ifnum\count@<"A8FF \advance\count@\@ne\repeat
+  \XeTeXcharclass"200C=\bookdevaclass
+  \XeTeXcharclass"200D=\bookdevaclass
+  \count@=\z@
+  \loop
+    \XeTeXinterchartoks\count@\bookdevaclass={\begingroup\bookdevafont}%
+    \XeTeXinterchartoks\bookdevaclass\count@={\endgroup}%
+  \ifnum\count@<4095 \advance\count@\@ne\repeat
+  \XeTeXinterchartoks\bookdevaclass\bookdevaclass={}%
+  \XeTeXinterchartokenstate=1
+}{}
+\let\bookdevafont\ltn@devafont
+\makeatother
+\linespread{1.1}
+"""
+GREEK_CASE_LATEX = r"""% Greek capitals without accents (d2l-localization l10n build)
+\ExplSyntaxOn
+\RenewExpandableDocumentCommand \MakeUppercase { O{lang=el} +m }
+  { \exp_not:c { MakeUppercase \c_space_tl \c_space_tl \c_space_tl } [#1] {#2} }
+\ExplSyntaxOff
+"""
+LOCALE_LATEX = {'el': GREEK_CASE_LATEX, 'hi': DEVANAGARI_LATEX}
+# system fonts each language's LaTeX names (fc-list; Ubuntu fonts-noto-core)
+LOCALE_FONTS = {'hi': ('Noto Serif Devanagari', 'Noto Sans Devanagari')}
+LOCALE_LATEX_ANCHOR = '    out = latex_cjk_preamble()\n'
+LOCALE_LATEX_MARK = '# l10n build: locale LaTeX'
+
+
+def locale_latex_line() -> str:
+    return (f'    out += {LOCALE_LATEX!r}.get(catalog().get("code"), "")  '
+            f'{LOCALE_LATEX_MARK}\n')
+
+
+def check_locale_fonts(lang):
+    """Stop before the build when a font the language's LaTeX names is not
+    installed (XeTeX would set its text in nothing but "Missing character"
+    lines)."""
+    missing = [f for f in LOCALE_FONTS.get(lang.code, ())
+               if not rtl.resolve(f)]
+    if missing:
+        raise config.L10nError(f'{lang.code}: font(s) {", ".join(missing)} not installed '
+                               '(fc-list; Ubuntu: apt install fonts-noto-core)')
 
 
 # xeCJK drops the spaces between CJK characters by default, which is right for
@@ -532,6 +609,7 @@ def build(lang, rev: str | None = None, html_only=False, workdir=None, target=No
     pages = overlay(lang, rev, wt, stale, sc)
     print(f'{len(pages)} translated page(s) overlaid in {wt}')
     fix_tag_tools(wt)
+    check_locale_fonts(lang)
     fr = forum.apply(lang, wt)
     if fr:
         print(f'forum: {fr[0]} link(s) to {lang.code} topics, {fr[1]} kept on the English forum')

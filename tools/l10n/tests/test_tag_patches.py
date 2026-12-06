@@ -141,3 +141,34 @@ class TestTagPatchesNewTag(unittest.TestCase):
                     self.assertEqual('CJKspace=true' in mod.latex_cjk_preamble(), want, code)
             finally:
                 sys.modules.pop('tag_i18n', None)
+
+    def test_locale_latex(self):
+        """Greek capitals lose their accents; Hindi gets the full Devanagari
+        fonts; other languages get nothing new."""
+        import importlib.util
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            wt = Path(tmp)
+            for rel in FILES:
+                (wt / rel).parent.mkdir(parents=True, exist_ok=True)
+                (wt / rel).write_text(config.show(NEW_TAG, rel), encoding='utf-8')
+            build.fix_tag_tools(wt)
+            build.fix_tag_tools(wt)
+            i18n = (wt / 'tools/i18n.py').read_text(encoding='utf-8')
+            self.assertEqual(i18n.count(build.LOCALE_LATEX_MARK), 1)
+            spec = importlib.util.spec_from_file_location('tag_i18n2', wt / 'tools/i18n.py')
+            mod = importlib.util.module_from_spec(spec)
+            sys.modules['tag_i18n2'] = mod
+            try:
+                spec.loader.exec_module(mod)
+                for code, want in (('el', 'lang=el'), ('hi', 'Noto Serif Devanagari'),
+                                   ('ja', None), ('de', None)):
+                    mod.catalog = lambda c=code: {'code': c, 'fonts.pdf.cjk': None,
+                                                  'fonts.emphasis': 'italic'}
+                    pre = mod.latex_locale_preamble()
+                    if want:
+                        self.assertIn(want, pre, code)
+                    else:
+                        self.assertNotIn('l10n build', pre, code)
+            finally:
+                sys.modules.pop('tag_i18n2', None)

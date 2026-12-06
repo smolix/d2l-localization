@@ -426,6 +426,24 @@ with Opus, others may do better with Gemini or Codex **[ruled]**.
    part PDFs printed a hard-coded "Table of contents" in every language
    (the de and ar part PDFs of 2026-11-29 have it); they now take the
    heading the full book's `.tex` sets before its `\tableofcontents`.
+13. **Locale LaTeX: Greek capitals, Devanagari.** `fix_tag_tools` adds one
+   line (`# l10n build: locale LaTeX`) to the tag's
+   `i18n.latex_locale_preamble()`, so the PDF book, the part PDFs and the
+   Beamer decks get `build.LOCALE_LATEX[code]`:
+   - el: `\MakeUppercase` with the kernel's `el` case rules. Babel's Greek
+     leaves `\BCPdata{casing}` at `und`, and the running heads, the contents
+     title and the deck kickers kept their accents in capitals
+     ("ΠΕΡΙΕΧΟΜΈΝΩΝ"; Greek writes "ΠΕΡΙΕΧΟΜΕΝΩΝ").
+   - hi: the book's fonts have no Devanagari. The tag's `d2l-preamble.tex`
+     already sets each Devanagari run in its own font (the `\bookdevaclass`
+     inter-character class) but with a regular-only subset of Noto Sans
+     Devanagari; the Hindi preamble points the switch at the full Noto Serif
+     Devanagari (serif text) and Noto Sans Devanagari (headings, sans, code),
+     bold included, and allocates the class for the Beamer decks, which have
+     none. Both scaled 1.1 (at the Latin size the headline sits barely above
+     Source Serif's x-height), with 10% more leading (the marks above and
+     below otherwise push lines apart unevenly). `l10n build` stops when the
+     fonts are not installed (`LOCALE_FONTS`, fc-list; `fonts-noto-core`).
 
 `l10n deploy <lang>` uploads to bucket `d2l-<lang>` with the worktree's
 `tools/upload_r2.sh --delete` (keys in `~/.config/cloudflare/d2l-buckets.env`;

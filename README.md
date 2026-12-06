@@ -38,6 +38,13 @@ proposed answer) and proposed glossary corrections. Native speakers are asked to
 [STYLE_FOLLOWUPS.md](STYLE_FOLLOWUPS.md) lists the build and checker changes the
 guides propose and records which changes have been applied.
 
+## Setup
+
+`bin/l10n` runs in the project venv (`pyproject.toml`: PyYAML, Pillow), which
+it creates with `uv sync` on first use. The book builds in the d2l-neu checkout's
+venvs. TeX Live and the fonts the PDFs name are system packages, listed in
+`pyproject.toml`; `l10n build` stops when a language's fonts are missing.
+
 ## The workflow
 
 ```bash

@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
 # Run the l10n tools from anywhere: bin/l10n <command> ...
+# In the project venv (pyproject.toml; created with `uv sync` on first use),
+# else the system python3. The venv's python is called directly, so the PATH
+# the book's make sees stays as it was.
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHONPATH="$here/tools${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m l10n "$@"
+py=python3
+if [ ! -x "$here/.venv/bin/python" ] && command -v uv >/dev/null; then
+    uv sync --quiet --project "$here" >&2 || true
+fi
+[ -x "$here/.venv/bin/python" ] && py="$here/.venv/bin/python"
+PYTHONPATH="$here/tools${PYTHONPATH:+:$PYTHONPATH}" exec "$py" -m l10n "$@"

@@ -1,0 +1,22 @@
+[project]
+name = "d2l-localization"
+version = "0.1.0"
+description = "Translations of Dive into Deep Learning and the l10n tools that build them"
+requires-python = ">=3.12"
+# The l10n tools (bin/l10n runs them with `uv run` when uv is installed).
+# The book itself builds in the d2l-neu checkout's venvs (D2L_NEU).
+dependencies = [
+    "pyyaml>=6",
+    "pillow>=10",   # rtl.py: measuring the Arabic-script sans for the Beamer decks
+]
+
+# Not Python packages, needed on the build host (Ubuntu 24.04 names):
+#   TeX Live with XeLaTeX and LuaLaTeX (the set the books build with):
+#     texlive-xetex texlive-luatex texlive-latex-extra texlive-fonts-extra
+#     texlive-lang-{arabic,chinese,cjk,cyrillic,german,japanese,korean,other,spanish}
+#   fonts named by the languages' PDFs (checked with fc-list before a build):
+#     fonts-noto-cjk (zh ja ko), fonts-noto-core (ar: Noto Naskh/Sans Arabic;
+#     hi: Noto Serif/Sans Devanagari)
+
+[tool.uv]
+package = false
