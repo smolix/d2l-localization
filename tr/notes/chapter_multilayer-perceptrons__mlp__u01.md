@@ -1,0 +1,23 @@
+# Notes on chapter_multilayer-perceptrons/mlp.md#u01 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- bc5dfcbc: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 72e5ed0e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 10a4ad8a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f87c329f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 1a53cc02: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 55d8e2ec: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0c635cba: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c306c86e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7a38b314: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5d6319af: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 34bd0548: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 83ad9e2c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 4c46b30a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a3affb0c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 88fc9e3c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ea5b00c8: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 1a9521bd: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b14b19c9: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a6318691: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- bc7e9144: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 6e74a524: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

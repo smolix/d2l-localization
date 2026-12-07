@@ -1,0 +1,22 @@
+# Notes on chapter_mdl-information-theory/mdl-divergences-distances.md#u02 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- 51e4536b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 08c69487: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 32b740e5: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 29f0588e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 25fee1af: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9a119b4c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5a0b84ce: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b10f82d3: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 1bf64935: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 660dbf0f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c929925d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 34c174eb: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d748665a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- cddb9623: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- affdb15d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f6bf90dc: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 78178fc3: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9bb70ea3: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0bec12ef: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5022494d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

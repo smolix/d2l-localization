@@ -1,0 +1,21 @@
+# Notes on chapter_optimization/practice.md#u02 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- a5efbb5a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9be8f6a7: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c44b9075: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7c368a3b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- aa305fa2: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 1ed556d6: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 235de320: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 49367563: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d24be433: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c5909aa5: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- abde942d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a90f6af5: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e567b1b3: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f17a0e1d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 16a1e25d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 83fc1f30: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 983b6fdf: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 671d0021: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 298f512f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

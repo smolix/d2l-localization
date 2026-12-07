@@ -1,0 +1,21 @@
+# Notes on chapter_computational-performance/multiple-gpus.md#u01 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- 81c691df: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ed1ea4a6: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7b090196: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- af82eaaf: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 46a1ceb4: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8fc151ff: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8d2c9861: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a88ab654: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a3376b57: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7fd2e9d9: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 250ec16c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 44de2b4d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 449a1999: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 26ed6763: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c1434770: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c48463af: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f45c6ee7: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 25a8f556: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 76af33da: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

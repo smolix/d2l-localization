@@ -1,0 +1,23 @@
+# Notes on chapter_mdl-probability-statistics/mdl-statistics.md#u03 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- 4365ef00: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a089bb5c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b3e94417: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- fe74aa78: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 3c86f07e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d304f64c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9626b63a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 67357641: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 398dd4a9: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5b739877: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5f7258e1: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8daad20d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 1e68caed: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ecf0dc88: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ef525813: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 23a83e45: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 851910d2: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 61bf988c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- be52aa5a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 86640d5a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- df620a7e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

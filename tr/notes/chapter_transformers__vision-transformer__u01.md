@@ -1,0 +1,23 @@
+# Notes on chapter_transformers/vision-transformer.md#u01 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- 53060e18: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 3ac60a92: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 4bc4497f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a7eda102: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 47ddf104: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ff8ef1e7: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c6cefe6e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 6073c5ae: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 72056fdd: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- bdde23ef: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e72d1820: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 6f578e53: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0ca42c37: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9df0869b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f90e7eca: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- af71198f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 39b3df14: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c5aee1f6: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c7c1d11e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- afeed5a0: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 19eacaf6: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

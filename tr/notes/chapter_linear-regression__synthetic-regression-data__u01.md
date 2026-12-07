@@ -1,0 +1,23 @@
+# Notes on chapter_linear-regression/synthetic-regression-data.md#u01 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- ef4135b1: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ddd6fb7a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 11e04bc9: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0f375d73: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 3ad23f9c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 956882f2: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 80072e72: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 26bd0fb8: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7fb8973a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 54e67ecc: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 4dc08b7b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0e314633: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 4c44d0b0: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 149b790b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 15095610: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 1075f988: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a571df4e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- bf23bb97: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8c48b484: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b068f1be: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e3ccc6b9: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

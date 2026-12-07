@@ -1,0 +1,23 @@
+# Notes on chapter_mdl-optimization/mdl-numerical-stability-conditioning.md#u02 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- bfc0b8aa: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 693f8d27: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c69f462c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 28d87fc7: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5d4fa22b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c4ef2297: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 4767a835: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 61daf60d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 6b5b663a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 76a28ee6: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9e4dbcaf: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 26d1b3ac: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 771d0a75: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0c523279: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 3a58adf3: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 04b69c67: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 02fedcd4: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- df57ba83: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a593e7e3: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0dca5efc: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 858d0631: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

@@ -1,0 +1,22 @@
+# Notes on chapter_multilayer-perceptrons/dropout.md#u01 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- 45a6bf3d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 975cc0ee: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- fef4737c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 2d29f689: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0cb00fbd: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ae0b4b2d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 04c950dd: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ff8410a7: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a63aea76: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8ff0824f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f0109cff: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a75b41b0: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a4dc89de: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 79b09a6e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 487e66ce: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- af67f020: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 2d4e70db: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b5b23e5d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 6901205e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- dcaa35e8: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

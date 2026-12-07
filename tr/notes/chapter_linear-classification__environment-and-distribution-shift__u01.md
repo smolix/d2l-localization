@@ -1,0 +1,23 @@
+# Notes on chapter_linear-classification/environment-and-distribution-shift.md#u01 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- a10b7c61: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 883103e9: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7dbd49dc: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 6c77d41e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9794efd0: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 35625807: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d96af1fd: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 75ff9b02: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0bc3bb7a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 48c2ce96: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5a179b8b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a3d5fbba: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9bb1fb78: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 96f65616: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 62049350: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 6453997c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ef9f61c4: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 6fff7f6c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 3471f16d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b5d2e64d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d0321a42: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

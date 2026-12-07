@@ -7,15 +7,21 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 <!-- l10n:lexicon -->
 - 2D / 3D / 4D → iki boyutlu … in prose; 2B, 3B, 4B in headings and slides
 - accuracy / precision / recall → doğruluk / kesinlik / duyarlılık — float precision = hassasiyet
+- adjoint / adjoint state / adjoint state method → eşlenik / eşlenik durum / eşlenik durum yöntemi
 - array / sequence → dizi
 - artificial intelligence / machine learning / deep learning → yapay zekâ / makine öğrenmesi / derin öğrenme
+- attention head / multi-head attention → dikkat başı / çok başlı dikkat — readout/output head = çıktı başlığı
+- backup (Bellman / value / soft backup) → geri aktarım — never yedekleme (= data backup)
 - banded matrix → bant matrisi
 - batch / minibatch → yığın / mini yığın
 - bias (layer parameter) vs. statistical bias → ek girdi vs. yanlılık (unbiased = yansız)
 - built-in → yerleşik
 - chapter / section vs. RL episode → bölüm (alt bölüm) vs. epizot
+- checkpoint / checkpointing / activation checkpointing → kontrol noktası / kontrol noktası alma / aktivasyon kontrol noktası
+- classifier-free guidance / guidance / guidance scale → sınıflandırıcısız kılavuzlama / kılavuzlama / kılavuzlama ölçeği — routing = yönlendirme
 - code (program text) → kod; encode / decode → kodlamak / kodunu çözmek
 - convolution / convolutional neural network → evrişim / evrişimli sinir ağı
+- covariate shift → ortak değişken kayması — never eşdeğişken kayması
 - dataset → veri kümesi — never veri seti
 - dense layer / fully connected layer → yoğun katman / tam bağlı katman
 - derive (a formula) → türetmek (türetim)
@@ -26,22 +32,31 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - embedding / token / prompt → gömme / belirteç / istem
 - entry / element (of a matrix, vector, or tensor) → eleman — never girdi (= input)
 - equation / section / figure / table reference → :eqref: ile verilen ifade; :numref: içinde — never :eqref: eşitliği/denklemi or :numref:'de
+- estimator (statistics) vs. predictor (ML) → tahmin edici vs. tahminci
 - example / generated sample vs. statistical sample → örnek vs. örneklem
 - expectation / mean → beklenti / ortalama
 - feature → öznitelik — library feature = özellik
 - flatten / reshape → düzleştirmek / yeniden şekillendirmek
+- flow map / flow matching / rectified flow / Reflow → akış haritası / akış eşleştirme / doğrultulmuş akış / Reflow (invariant)
+- forward-mode / reverse-mode automatic differentiation → ileri kip / ters kip otomatik türev alma
 - framework (PyTorch, JAX) → çerçeve, derin öğrenme çerçevesi — library = kütüphane
+- gate / gated / forget gate → geçit / geçitli / unutma geçidi — never kapı for neural gates
 - hidden vs. latent → gizli (gizli katman) vs. gizil (gizil değişken)
 - image (2D pixel array) → görüntü — never imge or resim
 - implement / implementation → gerçekleştirmek / gerçekleştirim — never gerçeklemek; from scratch = sıfırdan
 - initialization → ilkleme; verb → ilklemek
 - input / output → girdi / çıktı — never giriş / çıkış
+- joint distribution / joint probability / joint entropy → bileşik dağılım / bileşik olasılık / bileşik entropi
 - kernel (convolution, kernel methods) vs. linear-map null space → çekirdek vs. sıfır uzayı
 - Langevin dynamics → Langevin dinamiği
+- learning-rate schedule → öğrenme oranı çizelgesi — never takvim
 - locality → yerellik
+- max pooling / average pooling / global average pooling → maksimum ortaklama / ortalama ortaklama / küresel ortalama ortaklama
+- mode collapse / mode dropping → mod çökmesi / mod düşmesi
 - nonlinearity → doğrusal olmama (property); doğrusal olmayan dönüşüm (layer)
 - normalization / regularization / standardization → normalleştirme / düzenlileştirme / standartlaştırma
 - notebook (Jupyter) → not defteri
+- online / offline → çevrim içi / çevrim dışı — TDK two-word spelling
 - optimizer → optimize edici
 - overfitting / underfitting → aşırı öğrenme / eksik öğrenme
 - parameter / hyperparameter → parametre / hiperparametre
@@ -49,14 +64,21 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - post-training → eğitim sonrası
 - pretraining / fine-tuning → ön eğitim (önceden eğitmek) / ince ayar (ince ayar yapmak)
 - rank / trace / norm → kerte / iz / norm
+- recurrent neural network / recurrence vs. recursion → yinelemeli sinir ağı / yineleme vs. özyineleme
 - return (RL) vs. function return → getiri vs. dönüş değeri, döndürmek
+- ridge regression / ridge estimator vs. roofline / ridge point → ridge regresyonu / ridge tahmin edicisi vs. çatı çizgisi / sırt noktası
+- self-attention → özdikkat — closed spelling, never öz dikkat or öz-dikkat
 - self-supervised learning → özgözetimli öğrenme
 - stack (layers or tensors) → üst üste dizmek, üst üste dizilmiş katmanlar — never yığın (= batch)
 - standard normal distribution → standart normal dağılım
 - step size (optimization) vs. stride (convolution) → adım büyüklüğü vs. adım aralığı
+- teacher forcing → öğretici zorlama — never öğretmen zorlaması
+- throughput / goodput / pipeline parallelism → iş hacmi / yararlı iş hacmi / ardışık düzen paralelliği
 - Transformer → Transformer (capitalised, apostrophe before Turkish endings: Transformer'ın)
 - translation invariance / equivariance → öteleme değişmezliği / ötelemeye eşdeğişim — never çeviri
 - type I error / type II error → birinci tür hata / ikinci tür hata
+- uniform distribution vs. uniform convergence vs. smooth → tekdüze dağılım vs. düzgün yakınsama vs. düzgün (düzgünlük)
 - vertical → dikey
+- weight decay / decoupled weight decay → ağırlık sönümü / ayrıştırılmış ağırlık sönümü — never ağırlık çürümesi
 - window → pencere
 <!-- l10n:lexicon-end -->

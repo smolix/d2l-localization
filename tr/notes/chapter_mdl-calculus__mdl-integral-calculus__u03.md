@@ -1,0 +1,23 @@
+# Notes on chapter_mdl-calculus/mdl-integral-calculus.md#u03 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- ee8a7b57: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 499ce3ba: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 6d0f838b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 3a56b328: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e74d833f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 662d6769: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 2242680f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5ead0ade: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5cd0035a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 584659ed: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- df3cacee: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5186e4a4: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- fcdfe0e2: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e5f62053: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 22ad8e1d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f6e8e65f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 29733ffb: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c6ff3f56: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d7287dae: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 6ef9a3ae: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7954d658: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

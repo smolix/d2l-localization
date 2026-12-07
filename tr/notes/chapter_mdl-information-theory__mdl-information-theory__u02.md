@@ -1,0 +1,23 @@
+# Notes on chapter_mdl-information-theory/mdl-information-theory.md#u02 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- d5e71d28: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 491eea98: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d08211c5: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 82b781df: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7c669841: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- bbce3aab: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 47eed681: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- edffd633: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f5ee3160: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- cd24a0c6: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0e352f05: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e75ed93a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d3ce88e9: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b27a8d8d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 47c40450: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 96b1bc61: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 3c783b04: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8bb3fb03: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 76c7f62f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f0122dde: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 412b6af3: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

@@ -1,0 +1,21 @@
+# Notes on chapter_mdl-dynamics/mdl-fokker-planck-probability-flow.md#u01 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- 723a8449: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 43f40f67: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8acbd7ce: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8596b229: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9ab22b6a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f991ded3: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 438eb6f8: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b359bd42: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d1b88882: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b30f59aa: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 37e79d75: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- edc9233c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- bbe0f240: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 42d389d2: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 2aae11fc: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 33ece05f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7a48d211: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 93d47b2a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ab63569d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

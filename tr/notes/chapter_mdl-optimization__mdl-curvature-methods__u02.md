@@ -1,0 +1,23 @@
+# Notes on chapter_mdl-optimization/mdl-curvature-methods.md#u02 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- cd360d48: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 93da3cbe: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 96d48c84: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- cd58327d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 1764bdfd: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 30837a6e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ec7fd0da: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- eada3770: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e8888092: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c3ed8ad5: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d307f7bd: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 11ee997e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e65c793e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 03fa4ae5: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- cc93c9a1: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- f761d83d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8d156676: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 80912560: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 72787237: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 01c8610b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e7825b8e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

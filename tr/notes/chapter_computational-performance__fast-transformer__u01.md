@@ -1,0 +1,23 @@
+# Notes on chapter_computational-performance/fast-transformer.md#u01 (gemini gemini-4-carbon (medium), 2026-12-07 13:32 UTC)
+
+- 5f655c8f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b619a793: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ca239df1: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 64ec4c6f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 50679eec: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 15fe7903: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 999eb9ad: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0daa2ff8: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e5cedc44: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d8e61ac9: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d5793cd5: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7fb32258: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7e984dcb: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 33aebc4e: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 191eb09d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d3d90e17: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- baa2b45f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- b31a5396: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9f9bf690: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 13bde0bc: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a8256335: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

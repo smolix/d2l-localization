@@ -1,0 +1,23 @@
+# Notes on chapter_recurrent-neural-networks/bptt.md#u01 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- aad65e67: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8dd8a3d1: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d041f7cf: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a1dd3f4d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5ad30106: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ba77ea2b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8c779f72: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 786394d0: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a795fbbb: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 1732734a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c94ed2a5: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- bb10d0ce: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ba8f388f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 627e7c1f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9551ad91: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5bd64a85: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 2e2b0097: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9a9cb213: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 41775312: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 85faa7e0: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 629e20c2: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

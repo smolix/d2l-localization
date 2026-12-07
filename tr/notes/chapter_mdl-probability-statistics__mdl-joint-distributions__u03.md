@@ -1,0 +1,22 @@
+# Notes on chapter_mdl-probability-statistics/mdl-joint-distributions.md#u03 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- 70961cd6: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 179dff8f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 08601335: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- bdb7ea7b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 93dc33ff: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 8eecd991: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- a4578f88: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- de8b3d37: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 1320db2a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 81674f5d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 38bbf485: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 94f299eb: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- cbf6bb36: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 41aa91ae: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 7fa350b5: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 0032e632: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9256bd60: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e7bfca7d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9713c9b2: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 4bc2abf6: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.

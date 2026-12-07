@@ -1,0 +1,21 @@
+# Notes on chapter_generative-adversarial-networks/convergence.md#u02 (gemini gemini-4-carbon (medium), 2026-12-07 13:33 UTC)
+
+- fcd9d021: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 9622b18f: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 5490029c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 43a22a09: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ce74f528: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 589072f4: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 71d36f1a: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 50f73ea8: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- cd9d7eeb: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- d6fa9238: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 97b8be21: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 882511bf: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 72c9740d: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e89e817b: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e165e485: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- e67e6383: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- c1fb0c56: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- 28d5853c: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
+- ca520296: Turkish SOV verb-final and pre-nominal modifier syntax reorders inline tokens.
