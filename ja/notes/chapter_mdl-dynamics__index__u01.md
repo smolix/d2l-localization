@@ -1,0 +1,5 @@
+- `fff21276`: Align 'reversed clock' -> '逆向きの時計' with decisions.md and mdl-fokker-planck-probability-flow.md
+- `6cc56c3f`: Unify 'Picard–Lindelöf' in Latin script per style.md §3.3 and mdl-odes-solvers.md
+- `eee4fa07`: Align 'planar spiral sink' with section terminology '安定スパイラル' in mdl-odes-solvers.md
+- `83aba0c8`: Align 'two-moons' casing and 'ペア' terminology with mdl-flow-matching-transport.md
+- `6fc2ec71`: Unify 'Wasserstein' -> 'ワッサースタイン' per ja.jsonl and style.md §3.3

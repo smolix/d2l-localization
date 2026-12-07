@@ -152,7 +152,7 @@ $\mu\text{P}$ を `TinyLM`（:numref:`subsec_tinylm`）のようなモデル次�
 ### スペクトルスケーリング条件と Muon
 
 <!--en:b6a05429-->
-:citet:`Yang.Simon.Bernstein.2023` が示すように、$\mu\text{P}$ のすべての規則は単一の作用素ノルム（operator norm）の原理のもとに統一できる。すなわち、$\mathbf{h} \in \mathbb{R}^{d_{\text{in}}}$（ただし $\|\mathbf{h}\|_2 = \Theta(\sqrt{d_{\text{in}}})$）を $\mathbf{z} \in \mathbb{R}^{d_{\text{out}}}$（ただし $\|\mathbf{z}\|_2 = \Theta(\sqrt{d_{\text{out}}})$）に写す層において、成分ごとの活性化値と更新を $\Theta(1)$ に保つには、重み行列 $\mathbf{W}$ とその更新 $\Delta\mathbf{W}$ の双方が次のスペクトルノルム（spectral norm）をもつ必要がある。
+:citet:`Yang.Simon.Bernstein.2023` が示すように、$\mu\text{P}$ のすべての規則は単一の作用素ノルム（operator norm）の原理のもとに統一できる。すなわち、$\mathbf{h} \in \mathbb{R}^{d_{\text{in}}}$（ただし $\|\mathbf{h}\|_2 = \Theta(\sqrt{d_{\text{in}}})$）を $\mathbf{z} \in \mathbb{R}^{d_{\text{out}}}$（ただし $\|\mathbf{z}\|_2 = \Theta(\sqrt{d_{\text{out}}})$）に写す層において、成分ごとの活性化値と更新を $\Theta(1)$ に保つには、重み行列 $\mathbf{W}$ とその更新 $\Delta\mathbf{W}$ の双方が次のスペクトルノルムをもつ必要がある。
 
 <!--en:fa248568-->
 正方の $n \times n$ 隠れ行列に対して、:eqref:`eq_spectral_condition` は $\|\Delta\mathbf{W}\|_2 = \Theta(1)$ を要求する。Adam では、ランク $1$ の符号更新が $\|\Delta\mathbf{W}\|_2 = \Theta(\eta n)$ となるため、$\eta \propto 1/n$ が必要になる。Muon（:numref:`sec_muon`）では、直交化された更新 $\mathrm{NS}_5(\cdot)$ は構成上、単位スペクトルノルムをもつ。これを $\sqrt{d_{\text{out}}/d_{\text{in}}}$ でスケーリングすれば :cite:`Bernstein.2025`、学習率は $1/m$ の補正なしで幅をまたいでそのまま転移する（一方、AdamW に合わせた係数 $0.2\sqrt{\max(d_{\text{out}}, d_{\text{in}})}$（:numref:`sec_muon`）はスペクトルノルムが $\Theta(\eta\sqrt{n})$ となるため、$\eta \propto 1/\sqrt{n}$ のスケーリングとなる。演習問題 :exref:`ex_scaling-spectral` を参照）。
@@ -228,10 +228,10 @@ $\mu\text{P}$ を `TinyLM`（:numref:`subsec_tinylm`）のようなモデル次�
 - **1. 入力層（`fc_in`、$784 \to n$）：**ファンインは固定（$784$）で、ファンアウトのみ $n$ に伴い増加
 
 <!--en:c0cdd7e7-->
-- **2. 隠れ層（`fc_h1`、`fc_h2`、$n \to n$）**：**ファンインとファンアウトの両方が $n$ に伴い増加**
+- **2. 隠れ層（`fc_h1`、`fc_h2`、$n \to n$）：ファンインとファンアウトの両方が $n$ に伴い増加**
 
 <!--en:ca2b2b6e-->
-- **3. 出力読み出し（`fc_out`、$n \to 10$）**：**ファンインが $n$ に伴い増加**し、ファンアウトは固定（$10$）
+- **3. 出力読み出し（`fc_out`、$n \to 10$）：ファンインが $n$ に伴い増加**し、ファンアウトは固定（$10$）
 
 <!--en:9e3df0b0-->
 - **標準パラメータ化（SP）：**すべての重み行列を $\mathcal{N}(0, 1/\text{fan-in})$、バイアスを $0$ で初期化し、全層に単一の大域的 Adam 学習率 $\eta$ を割り当てる
@@ -255,10 +255,10 @@ $\mu\text{P}$ を `TinyLM`（:numref:`subsec_tinylm`）のようなモデル次�
 [コヒーレントな和とインコヒーレントな和]{.kicker}
 
 <!--en:405a434c-->
-- **初期化時（インコヒーレントなランダム符号 $\to \Theta(1)$）**：$W_{ij} \sim \mathcal{N}(0, 1/n)$ は $h_j = \Theta(1)$ と独立であり、$z_i = \sum_{j=1}^n W_{ij}h_j$ は二乗和で足し合わされ $\operatorname{Var}(z_i) = \Theta(1)$ となる
+- **初期化時（インコヒーレントなランダム符号 $\to \Theta(1)$）：**$W_{ij} \sim \mathcal{N}(0, 1/n)$ は $h_j = \Theta(1)$ と独立であり、$z_i = \sum_{j=1}^n W_{ij}h_j$ は二乗和で足し合わされ $\operatorname{Var}(z_i) = \Theta(1)$ となる
 
 <!--en:668c78db-->
-- **Adam の 1 ステップ後（揃った符号 $\to \Theta(\eta n)$）**：$\Delta\mathbf{W} = -\eta\operatorname{sign}(\boldsymbol{\delta})\operatorname{sign}(\mathbf{h})^\top$ によりすべての符号が $\mathbf{h}$ と揃う。
+- **Adam の 1 ステップ後（揃った符号 $\to \Theta(\eta n)$）：**$\Delta\mathbf{W} = -\eta\operatorname{sign}(\boldsymbol{\delta})\operatorname{sign}(\mathbf{h})^\top$ によりすべての符号が $\mathbf{h}$ と揃う。
   $$(\Delta\mathbf{W}\,\mathbf{h})_i = -\eta\,\operatorname{sign}(\delta_i)\sum_{j=1}^n |h_j| = -\eta\,\operatorname{sign}(\delta_i)\,n\,\overline{|h|}$$
 
 <!--en:abc1acbb-->
@@ -286,7 +286,7 @@ $n$ 個の項 $|h_j| > 0$ がすべて同じ符号で足し合わされるため
 | **$n = 8{,}192$** | $8{,}192$ | **活性化値スケールの $32.0\times$** | **壊滅的な層の発散** |
 
 <!--en:c70c90f7-->
-**隠れ層の学習率を $1/n$ でスケーリングすべき理由**：$(\Delta\mathbf{W}\,\mathbf{h})_i = \Theta(1)$ を幅に対して不変に保つには、ファンイン $n$ の各隠れ行列における Adam 学習率を **$\eta_{\text{hidden}} \propto 1/n$**（両対数傾き $-1$）とする必要がある
+**隠れ層の学習率を $1/n$ でスケーリングすべき理由：**$(\Delta\mathbf{W}\,\mathbf{h})_i = \Theta(1)$ を幅に対して不変に保つには、ファンイン $n$ の各隠れ行列における Adam 学習率を **$\eta_{\text{hidden}} \propto 1/n$**（両対数傾き $-1$）とする必要がある
 
 <!--en:8fd9dce5-->
 ::: {.slide title="Adam に対する最大更新パラメータ化（μP）の規則"}
@@ -313,7 +313,7 @@ $n$ 個の項 $|h_j| > 0$ がすべて同じ符号で足し合わされるため
 - **2. 入力特徴の更新 $\frac{1}{m}\mathbf{W}_{\text{out}}\,\Delta\mathbf{h}$：**揃った $\Delta\mathbf{h}$ により $n$ 個の項（大きさ $|\frac{1}{m}W_{\text{out},ij}|$）が足し合わされるが、スケーリング前の初期分散を $1/n_{\text{base}}$ に保つことで実効重みが $O(1/n)$ となり、和が $\Theta(1)$ に保たれる
 
 <!--en:48fe6108-->
-- **基準幅 $n_{\text{base}}$**：$n = n_{\text{base}}$（$m = 1$）において、$\mu\text{P}$ は SP と完全に一致
+- **基準幅 $n_{\text{base}}$：**$n = n_{\text{base}}$（$m = 1$）において、$\mu\text{P}$ は SP と完全に一致
 
 <!--en:b975586f-->
 ::: {.slide title="15 行のコードによる μP の実装"}
@@ -376,9 +376,9 @@ $n$ 個の項 $|h_j| > 0$ がすべて同じ符号で足し合わされるため
 [プロキシからターゲットへの転移コスト]{.kicker}
 
 <!--en:0ac8c2e6-->
-- 幅 $8{,}192$ での再調整の代わりに、パラメータ数が $1{,}000\times$ 少ない幅 $128$ のプロキシで調整した学習率を用いると、幅 $8{,}192$ でどれだけ損失が悪化するか。
-  - **SP の場合**：**$0.09\text{--}0.15$ nat** 悪化（$\approx 0.34$ 対 $\approx 0.23$）し、狭い幅 $128$ のプロキシ自体と同等にとどまる
-  - **$\mu\text{P}$ の場合**：悪化は **$\le 0.003$ nat**（いずれも $\approx 0.23$）で、シードノイズとまったく区別できない
+- 幅 $8{,}192$ での再調整の代わりに、パラメータ数が $1{,}000\times$ 少ない幅 $128$ のプロキシで調整した学習率を用いると、幅 $8{,}192$ でどれだけ損失が悪化するか
+  - **SP の場合：$0.09\text{--}0.15$ nat** 悪化（$\approx 0.34$ 対 $\approx 0.23$）し、狭い幅 $128$ のプロキシ自体と同等にとどまる
+  - **$\mu\text{P}$ の場合：**悪化は **$\le 0.003$ nat**（いずれも $\approx 0.23$）で、シードノイズとまったく区別できない
 
 <!--en:5a39ad1e-->
 - さらに $\mu\text{P}$ では、狭いプロキシほど $\eta^\star$ の右側で早く損失が立ち上がるため（ステップサイズ $\eta/m$ が初期重みサイズ $1/\sqrt{n}$ に達する点が $\eta = \sqrt{n}/n_{\text{base}}$ であるため）、狭いプロキシで安定な学習率は広いターゲットでも必ず安定となる
@@ -399,7 +399,7 @@ $n$ 個の項 $|h_j| > 0$ がすべて同じ符号で足し合わされるため
 - **読み出し `head`（$d \to V$）：**初期分散 $1/d_{\text{base}}$、順伝播ロジット **$\times 1/m$**、学習率 $\eta$
 
 <!--en:182b8649-->
-- **アテンションスコア（$\mathbf{q}^\top\mathbf{k}$、次元 $d_k \propto d$）**：**$1/d_k$** でスケーリング（$1/\sqrt{d_k}$ の代わり。揃った更新 $\Delta\mathbf{q}, \Delta\mathbf{k}$ が $d_k$ 個のコヒーレントな積を足し合わせ $\Theta(d_k)$ となるため）
+- **アテンションスコア（$\mathbf{q}^\top\mathbf{k}$、次元 $d_k \propto d$）：$1/d_k$** でスケーリング（$1/\sqrt{d_k}$ の代わり。揃った更新 $\Delta\mathbf{q}, \Delta\mathbf{k}$ が $d_k$ 個のコヒーレントな積を足し合わせ $\Theta(d_k)$ となるため）
 
 <!--en:95cd604b-->
 ::: {.slide title="スペクトル条件：||ΔW||₂ = Θ(√(d_out/d_in))"}
@@ -412,7 +412,7 @@ $n$ 個の項 $|h_j| > 0$ がすべて同じ符号で足し合わされるため
   $$\|\mathbf{W}\|_2 = \Theta\!\left(\sqrt{\frac{d_{\text{out}}}{d_{\text{in}}}}\right), \quad \|\Delta\mathbf{W}\|_2 = \Theta\!\left(\sqrt{\frac{d_{\text{out}}}{d_{\text{in}}}}\right)$$
 
 <!--en:f5699c24-->
-- **Adam のステップ 1 はランク 1 の符号外積**：$\|\Delta\mathbf{W}\|_2 = \eta\|\mathbf{s}\|_2\|\mathbf{t}\|_2 = \Theta(\eta\sqrt{d_{\text{out}}d_{\text{in}}})$ であり、これが $\Theta(\sqrt{d_{\text{out}}/d_{\text{in}}})$ と一致するための必要十分条件は **$\eta \propto 1/d_{\text{in}}$**
+- **Adam のステップ 1 はランク 1 の符号外積：**$\|\Delta\mathbf{W}\|_2 = \eta\|\mathbf{s}\|_2\|\mathbf{t}\|_2 = \Theta(\eta\sqrt{d_{\text{out}}d_{\text{in}}})$ であり、これが $\Theta(\sqrt{d_{\text{out}}/d_{\text{in}}})$ と一致するための必要十分条件は **$\eta \propto 1/d_{\text{in}}$**
 
 <!--en:ee382d10-->
 ::: {.slide title="スペクトルオプティマイザの幅スケーリング（Muon 対 AdamW）"}
@@ -422,9 +422,9 @@ $n$ 個の項 $|h_j| > 0$ がすべて同じ符号で足し合わされるため
 
 <!--en:7832438a-->
 - $n \times n$ の隠れ行列に対し、$\|\Delta\mathbf{W}\|_2 = \Theta(\sqrt{n/n}) = \Theta(1)$ の要請から $\eta$ の幅 $n$ に対するスケーリングが決まる
-  - **AdamW**：$\|\Delta\mathbf{W}\|_2 = \Theta(\eta n) \implies$ **$\eta \propto 1/n$**（$\eta/m$）
-  - **Muon（$0.2\sqrt{n}\,\mathrm{NS}_5$）**：$\|\Delta\mathbf{W}\|_2 = \Theta(\eta\sqrt{n}) \implies$ **$\eta \propto 1/\sqrt{n}$**（$\eta/\sqrt{m}$）
-  - **スペクトルスケーリング版 Muon（$\sqrt{d_{\text{out}}/d_{\text{in}}}\,\mathrm{NS}_5$）**：$\|\Delta\mathbf{W}\|_2 = \Theta(\eta) \implies$ **$\eta = \Theta(1)$**（$1/m$ の係数なしで転移）
+  - **AdamW：**$\|\Delta\mathbf{W}\|_2 = \Theta(\eta n) \implies$ **$\eta \propto 1/n$**（$\eta/m$）
+  - **Muon（$0.2\sqrt{n}\,\mathrm{NS}_5$）：**$\|\Delta\mathbf{W}\|_2 = \Theta(\eta\sqrt{n}) \implies$ **$\eta \propto 1/\sqrt{n}$**（$\eta/\sqrt{m}$）
+  - **スペクトルスケーリング版 Muon（$\sqrt{d_{\text{out}}/d_{\text{in}}}\,\mathrm{NS}_5$）：**$\|\Delta\mathbf{W}\|_2 = \Theta(\eta) \implies$ **$\eta = \Theta(1)$**（$1/m$ の係数なしで転移）
 
 <!--en:72d1c9ec-->
 ::: {.slide title="概念チェック：コヒーレントな和・座標チェック・μP"}

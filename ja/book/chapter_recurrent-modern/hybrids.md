@@ -29,10 +29,10 @@
 行列ヘッド $\mathbf{S} \in \mathbb{R}^{d_v \times d_k}$ を加法的に更新する場合（:numref:`sec_matrix-state`）でも、最小二乗解へ向けてデルタ則で更新する場合（:numref:`sec_deltanet`）でも、任意の値に対して厳密な線形読み出し $\mathbf{S}\mathbf{k}_j = \mathbf{v}_j$ を実現するには、格納されたキーが線形独立でなければならない。ところが、$\mathbb{R}^{d_k}$ には線形独立なベクトルが高々 $d_k$ 本しか存在しない。格納するキーの数 $m$ がヘッド次元 $d_k$ を超えると、訓練によってキーをどのように選んでも、キー同士は*必ず*重なり合うことになる。
 
 <!--en:7ccf6cc0-->
-**命題（Welch の下界）。**$\mathbf{k}_1, \ldots, \mathbf{k}_m$ を $\mathbb{R}^{d_k}$ 内の単位ベクトルとし、$m > d_k$ とする。このとき、相異なるすべてのペア $i \neq j$ にわたる二乗内積の平均は、少なくとも次の値以上である :cite:`Welch.1974`。
+**命題（Welch の下界）。** $\mathbf{k}_1, \ldots, \mathbf{k}_m$ を $\mathbb{R}^{d_k}$ 内の単位ベクトルとし、$m > d_k$ とする。このとき、相異なるすべてのペア $i \neq j$ にわたる二乗内積の平均は、少なくとも次の値以上である :cite:`Welch.1974`。
 
 <!--en:3abeca33-->
-**証明。**$\mathbf{G} = \sum_{i=1}^m \mathbf{k}_i \mathbf{k}_i^\top \in \mathbb{R}^{d_k \times d_k}$ とおく。そのトレースは $\sum_{i=1}^m \|\mathbf{k}_i\|^2 = m$ であるため、$d_k$ 個の固有値の和は $m$ となる。コーシー・シュワルツの不等式により、固有値の二乗和（$\|\mathbf{G}\|_F^2 = \sum_{i,j} (\mathbf{k}_i^\top \mathbf{k}_j)^2$ に等しい）は少なくとも $m^2 / d_k$ である。ここから $m$ 個の対角項 $(\mathbf{k}_i^\top \mathbf{k}_i)^2 = 1$ を差し引くと、少なくとも $m^2 / d_k - m = m(m - d_k)/d_k$ が $m(m - 1)$ 個の非対角ペア全体の和として残る。$\blacksquare$
+**証明。** $\mathbf{G} = \sum_{i=1}^m \mathbf{k}_i \mathbf{k}_i^\top \in \mathbb{R}^{d_k \times d_k}$ とおく。そのトレースは $\sum_{i=1}^m \|\mathbf{k}_i\|^2 = m$ であるため、$d_k$ 個の固有値の和は $m$ となる。コーシー・シュワルツの不等式により、固有値の二乗和（$\|\mathbf{G}\|_F^2 = \sum_{i,j} (\mathbf{k}_i^\top \mathbf{k}_j)^2$ に等しい）は少なくとも $m^2 / d_k$ である。ここから $m$ 個の対角項 $(\mathbf{k}_i^\top \mathbf{k}_i)^2 = 1$ を差し引くと、少なくとも $m^2 / d_k - m = m(m - d_k)/d_k$ が $m(m - 1)$ 個の非対角ペア全体の和として残る。$\blacksquare$
 
 <!--en:832c8baa-->
 次元 $d_k = 4$ のヘッドでは、$m = 64$ 個の単位キーの平均二乗重なりは少なくとも $60 / (4 \times 63) \approx 0.24$ となり、ランダムな単位ベクトル（$1/d_k = 0.25$）とほぼ見分けがつかない。ヘッドを $d_k = 16$ に広げると、Welch の下限は $48 / (16 \times 63) \approx 0.05$ まで下がる。
@@ -363,7 +363,7 @@ $M$ 個の数値をそれぞれ $b$ ビットで保持する固定サイズの�
 ::: {.slide title="バイトレベル WikiText-103：GGGG、GGGA ハイブリッド、アテンション"}
 
 <!--en:a94e4287-->
-[言語モデリングベンチマーク]{.kicker}
+[言語モデリングのベンチマーク]{.kicker}
 
 <!--en:29631af3-->
 4 ブロック・幅 256 の `Gated DeltaNet`（`GGGG`）、3 対 1 の `hybrid`（`GGGA`、ブロック 4 にアテンション）、純粋な因果 `attention`（`AAAA`）、および同じ幅 4 の因果畳み込みの後ろに配置したアテンション（`CCCC`）を、128 バイトの WikiText-103 ウィンドウ上で $8{,}000$ ステップ訓練して比較する

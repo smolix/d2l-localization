@@ -1,0 +1,2 @@
+- `c5a222f8`: Harmonize Key Takeaways kicker to book-wide standard [要点]
+- `c5a222f8-2`: Harmonize Key Takeaways kicker to book-wide standard [要点]

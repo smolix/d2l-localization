@@ -185,7 +185,7 @@ JAX では、このコンテナは Flax の `nnx.Module` である。
 損失はすでにミニバッチ平均になっているため、`self.optim.step(1)` にはバッチサイズとして `1` を渡す。前のバッチの損失に対して `wait_to_read()` を呼び出すことで、MXNet の非同期バックエンドに対して Python の先行を多くても 1 ミニバッチ分に抑え、メモリ使用量に上限を設ける。
 
 <!--en:afdeaf52-->
-Python から TensorFlow の演算を 1 つずつ即時実行（Eager 実行）すると大きなオーバーヘッドが生じるため、この `prepare_model` のオーバーライドではダミーの順伝播を 1 回実行し（これにより Keras がすべての層の変数を実体化する）、`train_step` と `val_step` を `tf.function` で包んで高速な融合グラフへとコンパイルする。
+Python から TensorFlow の演算を 1 つずつ即時実行すると大きなオーバーヘッドが生じるため、この `prepare_model` のオーバーライドではダミーの順伝播を 1 回実行し（これにより Keras がすべての層の変数を実体化する）、`train_step` と `val_step` を `tf.function` で包んで高速な融合グラフへとコンパイルする。
 
 <!--en:28744b54-->
 `_trainer_train_step` と `_trainer_validation_step` を `@nnx.jit` でデコレートすることで、順伝播、損失、勾配、オプティマイザの更新が単一の融合された XLA 計算へとコンパイルされる。`has_aux=True` を渡すことで、`nnx.grad` は `out['loss']` を微分しつつ、勾配とあわせて評価指標の辞書全体も返すことができる。
@@ -268,7 +268,7 @@ Python から TensorFlow の演算を 1 つずつ即時実行（Eager 実行）�
 **Module・DataModule・Trainer・再利用可能なデータローダ・サイズ重み付きエポック平均**
 
 <!--en:24b7cb33-->
-::: {.slide title="なぜモデル・データセット・訓練ループを分離するのか？"}
+::: {.slide title="なぜモデル・データセット・訓練ループを分離するのか"}
 
 <!--en:2159915a-->
 [ソフトウェア設計上の動機]{.kicker}

@@ -35,7 +35,7 @@
 [動機]{.kicker}
 
 <!--en:451a4c71-->
-- **再帰構造のボトルネック：**幅 $d = 768$ のモデル（GPT-2 small）は $n = 1{,}024$ トークンを読む際、$1{,}024 \times 768 \approx 786{,}000$ 個の履歴数値を $768$ 個の浮動小数点数へと $O(n)$ ステップの勾配連鎖にわたり押し込める
+- **再帰構造のボトルネック：**幅 $d = 768$ のモデル（GPT-2 Small）は $n = 1{,}024$ トークンを読む際、$1{,}024 \times 768 \approx 786{,}000$ 個の履歴数値を $768$ 個の浮動小数点数へと $O(n)$ ステップの勾配連鎖にわたり押し込める
 
 <!--en:4aaa32a2-->
 - **コンテンツベース検索：**各位置に 1 つの表現を保持し、関連する文脈を必要に応じて取り出す
@@ -99,7 +99,7 @@
 [章を貫く学習の軸]{.kicker}
 
 <!--en:5bb5449d-->
-すべての節で実行可能なベンチマークによって主張を検証し、基準となる GPT-2 small のヘッド（$d = 768, H = 12, d_h = 64$）で正確な FLOPs とバイト数を数える。
+すべての節で実行可能なベンチマークによって主張を検証し、基準となる GPT-2 Small のヘッド（$d = 768, H = 12, d_h = 64$）で正確な FLOPs とバイト数を数える。
 
 <!--en:d79273b6-->
 | 節 | 実行可能なベンチマーク / モデル | 主な定量的知見 |
@@ -108,7 +108,7 @@
 | **§{sec_queries-keys-values}〜§{num:sec_attention-scoring-functions}** | Nadaraya–Watson 1D 回帰、`ToyAligner` 置換タスク | バンド幅 $\sigma$ と $1/\sqrt{d}$ が勾配飽和を防ぐソフトマックス温度として機能 |
 
 <!--en:2e74e22e-->
-| **§{sec_multihead-attention}** | *「Alice gave Bob the book」*、ガウス分布の **copy-both** タスク | 1 ヘッドは $\ge 1/2$ の相対 MSE を生じるが、2 ヘッドは $\sim 10^{-7}$ に到達（同一の $4d^2$ パラメータ） |
+| **§{sec_multihead-attention}** | 「*Alice gave Bob the book*」、ガウス分布の**両方コピー**タスク | 1 ヘッドは $\ge 1/2$ の相対 MSE を生じるが、2 ヘッドは $\sim 10^{-7}$ に到達（同一の $4d^2$ パラメータ） |
 
 <!--en:d443cbff-->
 | **§{sec_positional-information}** | WikiText-103 バイト列上の `TinyCharLM`（$n = 128$ $\to$ $512$） | RoPE が範囲内で最小のパープレキシティ（$7.3$）を達成し、低速ペア補間が $4\times$ のコンテキストを修復 |
@@ -117,7 +117,7 @@
 | **§{sec_attention-at-scale}〜§{num:sec_windowed-linear-attention}** | チャンク化オンラインソフトマックス、最大 $n = 32\text{K}$ の融合 Flash/FlexAttention | オンラインソフトマックスがメモリを $O(n^2)$ から $O(n)$ に削減し、ウィンドウ $w = 128$ が $> 30\times$ の高速化を達成 |
 
 <!--en:e6b7ec00-->
-| **§{sec_what-attention-computes}** | 可変周期の反復ランダムパターン上の `TinyCharLM` | 2 ブロックは文脈内誘導を学習（正解率 $\sim 90\%$）し、1 ブロックは $\sim 10\%$ で停滞 |
+| **§{sec_what-attention-computes}** | 可変周期の反復ランダムパターン上の `TinyCharLM` | 2 ブロックはコンテキスト内誘導を学習（正解率 $\sim 90\%$）し、1 ブロックは $\sim 10\%$ で停滞 |
 
 <!--en:fd9600fe-->
 **第 §{num:chap_transformers} 章（Transformer）への最短ルート：**まず **§{sec_queries-keys-values}〜§{num:sec_positional-information}** と **§{sec_what-attention-computes}** 冒頭の残差ストリームを読み、**§{sec_attention-at-scale}〜§{num:sec_windowed-linear-attention}** は KV キャッシュおよび現代の RNN と併せて学ぶとよい。

@@ -4,3 +4,5 @@
 - eaac1a0f: "returns" in "why it returns in the noise term" is the ordinary verb ("再び現れる"), not the RL term *return* (`収益`).
 - f7a154dd: "returns" in "returns a Brownian motion" is the ordinary verb ("再び〜になる"), not the RL term *return* (`収益`).
 - 0b61dce5: "return" in "the two return as the weak and the strong error" is the ordinary verb ("再び現れる"), not the RL term *return* (`収益`).
+- `7ed5f095`: Remove English gloss on bold list header per style.md §3.1
+- `8608fa13`: Remove English gloss on bold list header per style.md §3.1

@@ -197,16 +197,16 @@ $\operatorname{tr}\mathbf{A} = 1 + 3 = 4$ を含め、すべての出力が先�
 注目すべきことに、写像で生き残る次元の数と 0 に潰される次元の数を足し合わせると、常に入力空間の次元に一致する。
 
 <!--en:dba456de-->
-**命題（ランク・退化次数の定理）** *$m \times n$ 行列 $\mathbf{A}$ に対して、次が成り立つ。*
+**命題（ランク・退化次数の定理）。** *$m \times n$ 行列 $\mathbf{A}$ に対して、次が成り立つ。*
 
 <!--en:8a3871ca-->
-**証明** 基底 $\mathbf{w}_1, \ldots, \mathbf{w}_k$ を $\ker\mathbf{A}$ から選び、それを拡張して基底 $\mathbf{w}_1, \ldots, \mathbf{w}_k, \mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$（$\mathbb{R}^n$ の基底）を作る。（線形独立なベクトルの組が常に基底へと拡張できること、および部分空間のすべての基底が同じ個数のベクトルを持つことは、標準的な事実として証明なしに用いる。）像 $\mathbf{A}\mathbf{u}_1, \ldots, \mathbf{A}\mathbf{u}_{n-k}$ は $\operatorname{col}\mathbf{A}$ の張る空間をなす。なぜなら、任意の入力 $\mathbf{x} \in \mathbb{R}^n$ は基底全体の線形結合で表され、各 $\mathbf{w}_j$ は $\mathbf{A}$ によって 0 に潰れるからである。さらに、これらの像は線形独立でもある。もし $\sum_i c_i \mathbf{A}\mathbf{u}_i = \mathbf{0}$ ならば、$\sum_i c_i \mathbf{u}_i$ は $\ker\mathbf{A}$ に属するため、$\mathbf{w}_1, \ldots, \mathbf{w}_k$ の線形結合として書ける。基底の内部では、すべての $c_i = 0$ でない限りそのようなことは起こりえない。ゆえに、$\operatorname{col}\mathbf{A}$ の次元は $n - k$ である。$\blacksquare$
+**証明。**基底 $\mathbf{w}_1, \ldots, \mathbf{w}_k$ を $\ker\mathbf{A}$ から選び、それを拡張して基底 $\mathbf{w}_1, \ldots, \mathbf{w}_k, \mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$（$\mathbb{R}^n$ の基底）を作る。（線形独立なベクトルの組が常に基底へと拡張できること、および部分空間のすべての基底が同じ個数のベクトルを持つことは、標準的な事実として証明なしに用いる。）像 $\mathbf{A}\mathbf{u}_1, \ldots, \mathbf{A}\mathbf{u}_{n-k}$ は $\operatorname{col}\mathbf{A}$ の張る空間をなす。なぜなら、任意の入力 $\mathbf{x} \in \mathbb{R}^n$ は基底全体の線形結合で表され、各 $\mathbf{w}_j$ は $\mathbf{A}$ によって 0 に潰れるからである。さらに、これらの像は線形独立でもある。もし $\sum_i c_i \mathbf{A}\mathbf{u}_i = \mathbf{0}$ ならば、$\sum_i c_i \mathbf{u}_i$ は $\ker\mathbf{A}$ に属するため、$\mathbf{w}_1, \ldots, \mathbf{w}_k$ の線形結合として書ける。基底の内部では、すべての $c_i = 0$ でない限りそのようなことは起こりえない。ゆえに、$\operatorname{col}\mathbf{A}$ の次元は $n - k$ である。$\blacksquare$
 
 <!--en:62aaeace-->
 :numref:`fig_mdl-la-rank-nullity` に、この証明で構成した基底を示す。$n$ 本のベクトルのそれぞれは、$\mathbf{A}$ によって 0 になるか列空間に 1 次元分寄与するかのいずれかであり、両方に当てはまるベクトルは存在しない。
 
 <!--en:b3dd1291-->
-![ランク・退化次数の定理の証明における基底。$k$ 本のベクトル $\mathbf{w}_1, \ldots, \mathbf{w}_k$ は $\ker\mathbf{A}$ を張る空間をなし、$\mathbf{0}$ に送られる。残る $n-k$ 本のベクトル $\mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$ はこれらを補って $\mathbb{R}^n$ の基底を完成させ、その像が $\operatorname{col}\mathbf{A}$ の基底をなす。](../img/mdl-la-rank-nullity.svg)
+![ランク・退化次数の定理の証明における基底。$k$ 本のベクトル $\mathbf{w}_1, \ldots, \mathbf{w}_k$ は $\ker\mathbf{A}$ を張り、$\mathbf{0}$ に送られる。残る $n-k$ 本のベクトル $\mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$ はこれらを補って $\mathbb{R}^n$ の基底を完成させ、その像が $\operatorname{col}\mathbf{A}$ の基底をなす。](../img/mdl-la-rank-nullity.svg)
 
 <!--en:dbe21616-->
 この次元の保存を具体例で確かめてみよう。$\mathbf{B}$ では $1 + 1 = 2$ となる。冒頭で挙げた Fashion-MNIST の $256 \times 784$ 層では、ランクは出力座標の個数である $256$ を超えられないため、零空間の次元は少なくとも $784 - 256 = 528$ でなければならない。$\mathbf{C}$ では、零空間の次元は $5 - 2 = 3$ となるため、線形独立な 3 本の零空間のベクトルがあれば $\ker\mathbf{C}$ の基底をなす。以下では、$(3, -1, 3, 0, 0)$、$(1, 0, 0, 1, 0)$、$(0, 0, 1, 0, 1)$ がいずれも $\mathbf{C}$ によって 0 に写ることを確かめ、これらを列として並べた行列 `Z` のランクを調べる。
@@ -218,10 +218,10 @@ $\mathbf{B}$ と $\mathbf{C}$ のランクはそれぞれ $1$ と $2$ になり�
 行列を列ではなく行ごとに読んだ場合はどうだろうか。線形独立な行の最大本数である*行ランク*（row rank）は、その行列が独立な超平面判定をいくつ実行するかを数えている。$\mathbf{C}$ では、第 3 行は第 1 行と第 2 行の和であり、第 4 行は第 1 行と第 2 行の差であるため、行ランクは $2$ となって列ランクと一致する。この一致は常にあらゆる行列で成り立つ。
 
 <!--en:4459dcaf-->
-**命題（行ランクと列ランクの一致）** *すべての行列 $\mathbf{A}$ に対して、線形独立な行の最大本数は、線形独立な列の最大本数に等しい。*
+**命題（行ランクと列ランクの一致）。** *すべての行列 $\mathbf{A}$ に対して、線形独立な行の最大本数は、線形独立な列の最大本数に等しい。*
 
 <!--en:bb6e9dc3-->
-**証明** $r = \operatorname{rank}\mathbf{A}$ とおき、$\operatorname{col}\mathbf{A}$ の基底を $m \times r$ 行列 $\mathbf{G}$ の各列に並べる。$\mathbf{A}$ の各列は $\mathbf{G}$ の列の線形結合であるため、第 $j$ 列（$\mathbf{A}$ の列）に対する係数を第 $j$ 列（$r \times n$ 行列 $\mathbf{H}$ の列）に格納すれば、次の分解が得られる。
+**証明。** $r = \operatorname{rank}\mathbf{A}$ とおき、$\operatorname{col}\mathbf{A}$ の基底を $m \times r$ 行列 $\mathbf{G}$ の各列に並べる。$\mathbf{A}$ の各列は $\mathbf{G}$ の列の線形結合であるため、第 $j$ 列（$\mathbf{A}$ の列）に対する係数を第 $j$ 列（$r \times n$ 行列 $\mathbf{H}$ の列）に格納すれば、次の分解が得られる。
 
 <!--en:06c0e30f-->
 今度は同じ積を行ごとに読もう。第 $i$ 行（$\mathbf{A}$ の行）は $\sum_k g_{ik}\,(\textrm{row } k \textrm{ of } \mathbf{H})$ となるため、$\mathbf{A}$ のすべての行は $r$ 本の $\mathbf{H}$ の行が張る空間に含まれる。したがって、$\mathbf{A}$ の行ランクは高々 $r$ である。転置 $\mathbf{A}^\top$（その列は $\mathbf{A}$ の行である）に対して同じ議論を繰り返せば、列ランクも高々行ランクであることがわかり、両者は一致しなければならない。$\blacksquare$
@@ -254,14 +254,14 @@ $\mathbf{B}$ と $\mathbf{C}$ のランクはそれぞれ $1$ と $2$ になり�
 一般には、いつ逆行列が存在するのだろうか。正方行列の場合、その答えには零空間とランク・退化次数の定理しか必要なく、本章の残りの部分は本節の他のどの結果よりもこの定理に依拠する。
 
 <!--en:4dbfadfc-->
-**命題（可逆行列）** *$n \times n$ 行列 $\mathbf{A}$ に対して、次の条件はすべて同値である。*
+**命題（可逆行列）。** *$n \times n$ 行列 $\mathbf{A}$ に対して、次の条件はすべて同値である。*
 (i) *$\mathbf{A}$ は可逆である。*
 (ii) *$\mathbf{A}$ の列は線形独立である。*
 (iii) *$\ker\mathbf{A} = \{\mathbf{0}\}$ である。*
 (iv) *$\operatorname{rank}\mathbf{A} = n$ である。*
 
 <!--en:080621ee-->
-**証明** 条件 (ii) と (iii) は :numref:`subsec_mdl-column-null-space` の事実 2 により同値であり、(iii) と (iv) はランク・退化次数の定理により同値である。$\mathbf{A}$ が可逆（invertible）であり $\mathbf{A}\mathbf{x} = \mathbf{0}$ を満たすとき、左から $\mathbf{A}^{-1}$ を掛ければ $\mathbf{x} = \mathbf{A}^{-1}\mathbf{A}\mathbf{x} = \mathbf{0}$ となるため、(i) から (iii) が従う。
+**証明。**条件 (ii) と (iii) は :numref:`subsec_mdl-column-null-space` の事実 2 により同値であり、(iii) と (iv) はランク・退化次数の定理により同値である。$\mathbf{A}$ が可逆（invertible）であり $\mathbf{A}\mathbf{x} = \mathbf{0}$ を満たすとき、左から $\mathbf{A}^{-1}$ を掛ければ $\mathbf{x} = \mathbf{A}^{-1}\mathbf{A}\mathbf{x} = \mathbf{0}$ となるため、(i) から (iii) が従う。
 
 <!--en:57fd92da-->
 逆向きを示すには、実際に逆行列を構成しなければならないためもう少し手間がかかる。(iv) より、列空間は $n$ 次元の $\mathbb{R}^n$ の部分空間であり、これは $\mathbb{R}^n$ 全体に一致しなければならない。もしその外にあるベクトルを $\operatorname{col}\mathbf{A}$ の基底に付け加えれば、$n + 1$ 本の線形独立なベクトルが $\mathbb{R}^n$ 内に生じることになり矛盾するからである。ゆえに、$\mathbb{R}^n$ 内のあらゆる目標ベクトルに到達できる。また (iii) と事実 3 より、異なる 2 つの入力が同じ出力に写ることはない。したがって、第 $j$ 列（行列 $\mathbf{X}$ の列）を $\mathbf{A}\mathbf{x} = \mathbf{e}_j$ の一意な解として定義できる。構成法から直ちに $\mathbf{A}\mathbf{X} = \mathbf{I}$ が成り立つ。$\mathbf{X}$ が左からも逆行列として働くことを確かめるため、任意の $\mathbf{x} \in \mathbb{R}^n$ をとろう。$\mathbf{A}(\mathbf{X}\mathbf{A}\mathbf{x}) = (\mathbf{A}\mathbf{X})\mathbf{A}\mathbf{x} = \mathbf{A}\mathbf{x}$ であり、異なる 2 つの入力は衝突しないから、$\mathbf{X}\mathbf{A}\mathbf{x} = \mathbf{x}$ でなければならない。ゆえに $\mathbf{X}\mathbf{A} = \mathbf{I}$ も成り立ち、$\mathbf{X} = \mathbf{A}^{-1}$ となる。$\blacksquare$
@@ -282,7 +282,7 @@ $\mathbf{B}$ と $\mathbf{C}$ のランクはそれぞれ $1$ と $2$ になり�
 理由は大きく 2 つ、計算速度と計算精度にある。第 1 に、`solve` は $\mathbf{A}$ を三角行列の積へと 1 回だけ分解し（*LU 分解*（LU factorization）、コストは約 $n^3/3$ 回の積和演算）、高速に解ける 2 つの三角連立一次方程式を解く。これに対し、$\mathbf{A}^{-1}$ を明示的に求めると約 $n^3$ 回の積和演算がかかり、$\mathbf{b}$ を掛ける前の段階ですでに 3 倍の計算量を要する。第 2 に、`solve` は*後退安定*（backward stable）である。すなわち、計算された解は、$\mathbf{A}$ と $\mathbf{b}$ の成分を浮動小数点の丸め誤差レベルだけわずかに摂動させた連立一次方程式の厳密解になっている。その結果、残差 $\|\mathbf{A}\mathbf{x} - \mathbf{b}\|$ は計算機精度と $\|\mathbf{A}\|\,\|\mathbf{x}\|$（:numref:`subsec_lin-algebra-norms` のスペクトルノルムを使用）の積のオーダーに収まる。一方、`inv(A) @ b` の計算にはそのような保証がなく、残差は最大で*条件数*（condition number）$\kappa(\mathbf{A})$ 倍まで膨らみうる。条件数とは、$\mathbf{A}$ が特異行列にどれほど近いかを測る指標である（:numref:`subsec_mdl-condition-number`）。
 
 <!--en:e22b1ab1-->
-行列が特異性にどれほど近いかは問題そのものの性質であり、アルゴリズムの性質ではない。倍精度（10 進で約 16 桁）では、どちらの手法でも解 $\mathbf{x}$ の精度が最大で約 $\log_{10}\kappa(\mathbf{A})$ 桁失われうる。これは最悪ケースの上界であって個々の右辺に対する厳密な予測ではないため、悪名高い具体例がこの限界にどれほど迫るかを見てみよう。成分 $h_{ij} = 1/(i + j - 1)$ を持つ*ヒルベルト行列*（Hilbert matrix）は、特異に極めて近い行列の古典的なテストケースである。$\mathbf{x}_{\textrm{true}} = \mathbf{1}$ とし、$\mathbf{b} = \mathbf{H}\mathbf{1}$ を $10 \times 10$ ヒルベルト行列 $\mathbf{H}$ に対して構成し、両方の方法で $\mathbf{x}$ の復元を試みる。
+行列が特異性にどれほど近いかは問題そのものの性質であり、アルゴリズムの性質ではない。倍精度（10 進で約 16 桁）では、どちらの手法でも解 $\mathbf{x}$ の精度が最大で約 $\log_{10}\kappa(\mathbf{A})$ 桁失われうる。これは最悪ケースの上界であって個々の右辺に対する厳密な予測ではないため、悪名高い具体例がこの限界にどれほど迫るかを見てみよう。成分 $h_{ij} = 1/(i + j - 1)$ を持つ*ヒルベルト行列*（Hilbert matrix）は、特異行列に極めて近い行列の古典的なテストケースである。$\mathbf{x}_{\textrm{true}} = \mathbf{1}$ とし、$\mathbf{b} = \mathbf{H}\mathbf{1}$ を $10 \times 10$ ヒルベルト行列 $\mathbf{H}$ に対して構成し、両方の方法で $\mathbf{x}$ の復元を試みる。
 
 <!--en:38fe2c05-->
 条件数は $\kappa(\mathbf{H}) \approx 1.6 \cdot 10^{13}$ であり、最大で 13 桁が失われうることを警告している。予告どおり、`solve` は残差を計算機精度付近に保つのに対し、`inv` の残差は約 11 桁も大きくなり、因子 $\kappa$ から予想される結果とよく一致する。ただし、残差が微小だからといって精度の高い解が保証されるわけではない点に注意しよう。どちらの方法でも 16 桁のうち 12 桁以上が失われて最悪ケースの上界に迫り、その中でも `inv` はさらに 1 桁以上悪い誤差を示す。
@@ -414,10 +414,10 @@ $\mathbf{B}$ が面積を $\det\mathbf{B}$ 倍にし、$\mathbf{A}$ が面積を
 なぜこれが一般に成り立つかは、簡単なタイル貼りの図から納得できる。任意の平面領域を微小な正方形の細かいグリッドで覆ってみよう。線形変換は空間全体に一様に作用するため、どの正方形も元の面積の $|\det\mathbf{A}|$ 倍の面積を持つ平行四辺形へと運ばれる。その結果、線形変換は*あらゆる*図形の面積を $|\det\mathbf{A}|$ 倍にする。$\mathbf{B}$ を面積 $V$ の領域に適用すると面積は $|\det\mathbf{B}|\,V$ になり、続けて $\mathbf{A}$ を適用すると $|\det\mathbf{A}|\,|\det\mathbf{B}|\,V$ にスケーリングされる。合成 $\mathbf{A}\mathbf{B}$ 自体も 1 つの線形変換であるから、その拡大率はこの積に一致しなければならない。:numref:`subsec_mdl-determinant-general` の特徴づけを用いれば、この直感を符号まで含めた 3 行の厳密な証明へと仕立てられる。
 
 <!--en:d7840a6a-->
-**命題（行列式の乗法性）** *同じサイズの正方行列 $\mathbf{A}$ と $\mathbf{B}$ に対して、次が成り立つ。*
+**命題（行列式の乗法性）。** *同じサイズの正方行列 $\mathbf{A}$ と $\mathbf{B}$ に対して、次が成り立つ。*
 
 <!--en:4f47ae0f-->
-**証明** $\mathbf{A}$ を固定し、$D(\mathbf{B}) = \det(\mathbf{A}\mathbf{B})$ を行列 $\mathbf{B}$ の列の関数とみなす。:numref:`subsec_mdl-composition` より、第 $j$ 列（$\mathbf{A}\mathbf{B}$ の列）は $\mathbf{A}\mathbf{b}_j$ である。$\mathbf{A}$ は線形であり $\det$ は多重線形であるから、$D$ は $\mathbf{B}$ の列について多重線形である。また、$\mathbf{B}$ の 2 つの列が一致すれば $\mathbf{A}\mathbf{B}$ の対応する列も一致するため、$D(\mathbf{B}) = 0$ となって $D$ は交代的である。列に関するすべての多重線形かつ交代的な関数は行列式のスカラー倍であるから（:numref:`subsec_mdl-determinant-general`）、次が得られる。
+**証明。** $\mathbf{A}$ を固定し、$D(\mathbf{B}) = \det(\mathbf{A}\mathbf{B})$ を行列 $\mathbf{B}$ の列の関数とみなす。:numref:`subsec_mdl-composition` より、第 $j$ 列（$\mathbf{A}\mathbf{B}$ の列）は $\mathbf{A}\mathbf{b}_j$ である。$\mathbf{A}$ は線形であり $\det$ は多重線形であるから、$D$ は $\mathbf{B}$ の列について多重線形である。また、$\mathbf{B}$ の 2 つの列が一致すれば $\mathbf{A}\mathbf{B}$ の対応する列も一致するため、$D(\mathbf{B}) = 0$ となって $D$ は交代的である。列に関するすべての多重線形かつ交代的な関数は行列式のスカラー倍であるから（:numref:`subsec_mdl-determinant-general`）、次が得られる。
 
 <!--en:1260df23-->
 :eqref:`eq_mdl-det-multiplicative` から導かれる次の 4 つの帰結は、本章の残りの部分で繰り返し現れる。
@@ -448,10 +448,10 @@ $\mathbf{B}$ が面積を $\det\mathbf{B}$ 倍にし、$\mathbf{A}$ が面積を
 行列式は、:numref:`subsec_mdl-inverses` の可逆性定理に 5 つ目の同値条件を加えるものであり、その中でも唯一、単一の数値で表される条件である。2 次元ではこの同値性は直ちにわかる。符号付き面積 $ps - qr$ が 0 になるのは、2 つの列が原点を通る同一の直線上にある（または一方が $\mathbf{0}$ である）とき、すなわち列が線形従属であるとき、かつそのときに限る。同じことがすべての次元で成り立つ。
 
 <!--en:e980c79b-->
-**命題（可逆性と行列式）** *$n \times n$ 行列 $\mathbf{A}$ が可逆であることは、$\det\mathbf{A} \neq 0$ であることと同値である。言い換えれば、$\det\mathbf{A} = 0$ であることは、$\mathbf{A}$ の列が線形従属であることと同値である。*
+**命題（可逆性と行列式）。** *$n \times n$ 行列 $\mathbf{A}$ が可逆であることは、$\det\mathbf{A} \neq 0$ であることと同値である。言い換えれば、$\det\mathbf{A} = 0$ であることは、$\mathbf{A}$ の列が線形従属であることと同値である。*
 
 <!--en:b77b5779-->
-**証明** $\mathbf{A}$ が可逆ならば、乗法性の帰結 3 より $\det\mathbf{A}\,\det\mathbf{A}^{-1} = 1$ となるため、$\det\mathbf{A} \neq 0$ である。逆に、$\mathbf{A}$ が可逆でないと仮定しよう。:numref:`subsec_mdl-inverses` の命題よりその列は線形従属であるため、ある列が他の列の線形結合として $\mathbf{a}_j = \sum_{i \neq j} c_i\mathbf{a}_i$ と書ける。第 $j$ 列を多重線形性で展開すると $\det\mathbf{A} = \sum_{i \neq j} c_i\det(\ldots, \mathbf{a}_i, \ldots)$ となり、各項で $\mathbf{a}_i$ が第 $i$ 列と第 $j$ 列の両方の位置に現れる。したがってすべての項が一致する 2 つの列を持ち、交代性によって 0 になる。$\blacksquare$
+**証明。** $\mathbf{A}$ が可逆ならば、乗法性の帰結 3 より $\det\mathbf{A}\,\det\mathbf{A}^{-1} = 1$ となるため、$\det\mathbf{A} \neq 0$ である。逆に、$\mathbf{A}$ が可逆でないと仮定しよう。:numref:`subsec_mdl-inverses` の命題よりその列は線形従属であるため、ある列が他の列の線形結合として $\mathbf{a}_j = \sum_{i \neq j} c_i\mathbf{a}_i$ と書ける。第 $j$ 列を多重線形性で展開すると $\det\mathbf{A} = \sum_{i \neq j} c_i\det(\ldots, \mathbf{a}_i, \ldots)$ となり、各項で $\mathbf{a}_i$ が第 $i$ 列と第 $j$ 列の両方の位置に現れる。したがってすべての項が一致する 2 つの列を持ち、交代性によって 0 になる。$\blacksquare$
 
 <!--en:b934f937-->
 通しで用いる行列では $\det\mathbf{A} = 5 \neq 0$ によって可逆性が保証され、$\mathbf{B}$ では $\det\mathbf{B} = 0$ によって特異性が確認される。ただし、この定理が約束*しない*事柄にも留意しておこう。非ゼロの行列式が保証するのは $\mathbf{A}^{-1}$ が数学的に存在することであり、それを数値的に安全に計算できることではない（:numref:`subsec_mdl-det-limits`）。
@@ -508,21 +508,21 @@ $\det\mathbf{A} \neq 0$ であるとわかれば行列が可逆であること�
 ## 演習問題
 
 <!--en:ef3b01db-->
-1. **角度を保つ写像。** すべての埋め込みベクトルを同じ直交行列で回転させても、すべてのコサイン類似度は変わらない。本問では、この性質を持つすべての線形変換を求める。
+1. **角度を保つ写像。**すべての埋め込みベクトルを同じ直交行列で回転させても、すべてのコサイン類似度は変わらない。本問では、この性質を持つすべての線形変換を求める。
     1. 正方行列 $\mathbf{A}$ の列に関する条件として、$\mathbf{A}\mathbf{e}_1$ と $\mathbf{A}\mathbf{e}_2$ が直交するための条件を求めよ。また、$\mathbf{A} = \operatorname{diag}(1, 10)$ はこの条件を満たすが、$(1, 1)$ と $(1, -1)$ のなす角を変えてしまうことを示せ。
     1. 可逆な $\mathbf{A}$ が非ゼロベクトルのあらゆるペアのなす角を保つと仮定する。これをペア $\mathbf{e}_i, \mathbf{e}_j$ および $\mathbf{e}_i + \mathbf{e}_j, \mathbf{e}_i - \mathbf{e}_j$（ただし $i \neq j$）に適用し、$\mathbf{A}^\top\mathbf{A} = c^2\mathbf{I}$ がある $c > 0$ に対して成り立つこと、すなわち $\mathbf{A} = c\mathbf{Q}$（$\mathbf{Q}$ は直交行列）と書けることを示せ。逆に、この形のすべての行列があらゆるコサイン類似度を保つことを示せ。
     1. 代わりに、$\|\mathbf{A}\mathbf{x}\| = \|\mathbf{x}\|$ がすべての $\mathbf{x}$ に対して成り立つと仮定する。$\|\mathbf{x} + \mathbf{y}\|^2$ と $\|\mathbf{x} - \mathbf{y}\|^2$ を展開することで $\mathbf{A}$ がすべてのドット積を保つことを示し、$\mathbf{A}$ が直交行列であると結論せよ。
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-angle-preserving`
 
 <!--en:a04e760e-->
-1. **積のランク。** 線形オートエンコーダは、$d$ 次元の入力を幅 $k < d$ の隠れ層に通し、$\mathbf{x} \mapsto \mathbf{W}_2\mathbf{W}_1\mathbf{x}$（ただし $\mathbf{W}_1 \in \mathbb{R}^{k \times d}$、$\mathbf{W}_2 \in \mathbb{R}^{d \times k}$）と変換する。
+1. **積のランク。**線形オートエンコーダは、$d$ 次元の入力を幅 $k < d$ の隠れ層に通し、$\mathbf{x} \mapsto \mathbf{W}_2\mathbf{W}_1\mathbf{x}$（ただし $\mathbf{W}_1 \in \mathbb{R}^{k \times d}$、$\mathbf{W}_2 \in \mathbb{R}^{d \times k}$）と変換する。
     1. $\mathbf{A}$ を $m \times n$ 行列、$\mathbf{B}$ を $n \times p$ 行列とする。$\mathbf{A}\mathbf{B}$ の列空間が $\mathbf{A}$ の列空間に含まれ、$\mathbf{B}$ の零空間が $\mathbf{A}\mathbf{B}$ の零空間に含まれることを示せ。1 つ目の事実、および 2 つ目の事実とランク・退化次数の定理を用いて、$\operatorname{rank}(\mathbf{A}\mathbf{B}) \le \min(\operatorname{rank}\mathbf{A}, \operatorname{rank}\mathbf{B})$ を証明せよ。
     1. $\mathbf{W}_2\mathbf{W}_1$ のランクが高々 $k$ であると結論せよ。その零空間の次元がとりうる最小値はいくらか。また、このオートエンコーダがすべての入力を厳密に再構成できる部分空間の最大次元はいくらか。
     1. ともにランク 2 である $2 \times 3$ 行列と $3 \times 2$ 行列であって、その $2 \times 2$ の積がランク 1 になるものを構成せよ。
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-rank-of-product`
 
 <!--en:7cb82b50-->
-1. **回転と可換な行列。** 行列積は一般に可換ではない。本問では $\mathbf{R}_{90}$ に対する例外をすべて求める。
+1. **回転と可換な行列。**行列積は一般に可換ではない。本問では $\mathbf{R}_{90}$ に対する例外をすべて求める。
     1. $2 \times 2$ 行列 $\mathbf{X}$ のうち $\mathbf{X}\mathbf{R}_{90} = \mathbf{R}_{90}\mathbf{X}$ を満たすものをすべて求め、それらが $\left(\begin{smallmatrix}p & -q\\ q & p\end{smallmatrix}\right) = p\mathbf{I} + q\mathbf{R}_{90}$ であることを示せ。
     1. $\mathbf{R}_{90}^2 = -\mathbf{I}$ を用いて $(p\mathbf{I} + q\mathbf{R}_{90})(r\mathbf{I} + s\mathbf{R}_{90}) = (pr - qs)\,\mathbf{I} + (ps + qr)\,\mathbf{R}_{90}$ を示し、これらの行列が複素数 $p + qi$ と同じ規則で掛け合わされることを確かめよ。
     1. $(p, q) \neq (0, 0)$ のとき、$p\mathbf{I} + q\mathbf{R}_{90} = \sqrt{p^2 + q^2}\,\mathbf{R}_\phi$（ただし角度 $\phi$ は $(\cos\phi, \sin\phi) = (p, q)/\sqrt{p^2 + q^2}$ を満たす）と書け、スケーリングされた回転になることを示せ。さらにその行列式を計算し、$p = q = 0$ でない限り可逆であると結論せよ。
@@ -530,7 +530,7 @@ $\det\mathbf{A} \neq 0$ であるとわかれば行列が可逆であること�
    :exlabel:`ex_mdl-linear-maps-commute-rotation`
 
 <!--en:05419465-->
-1. **ハウスホルダー鏡映。** $\mathbf{u}$ を $\mathbb{R}^n$ 内の単位ベクトルとし、$\mathbf{H} = \mathbf{I} - 2\mathbf{u}\mathbf{u}^\top$ とおく。
+1. **ハウスホルダー鏡映。**$\mathbf{u}$ を $\mathbb{R}^n$ 内の単位ベクトルとし、$\mathbf{H} = \mathbf{I} - 2\mathbf{u}\mathbf{u}^\top$ とおく。
     1. $\mathbf{H}$ が対称かつ直交であること、$\mathbf{H}\mathbf{u} = -\mathbf{u}$ であること、および $\mathbf{H}\mathbf{x} = \mathbf{x}$ がすべての $\mathbf{x}$（$\mathbf{u}$ に垂直なベクトル）に対して成り立ち、したがって $\mathbf{H}$ が法線ベクトル $\mathbf{u}$ を持つ超平面に関する鏡映であることを示せ。
     1. $\mathbf{H} = \mathbf{I} - 2\mathbf{P}$（ただし $\mathbf{P} = \mathbf{u}\mathbf{u}^\top$）と書き、$\mathbf{u}$ への射影（:numref:`sec_mdl-geometry-linear-algebraic-ops`）を用いてこの式を説明せよ。$\mathbf{x} - 2\mathbf{P}\mathbf{x}$ は、$\mathbf{x}$ の $\mathbf{u}$ 方向の成分に何をするか。
     1. $\det\mathbf{H} = -1$ を証明せよ。その際、$\mathbf{u}$ を拡張して正規直交基底（直交行列 $\mathbf{Q} = [\mathbf{u}\ \mathbf{q}_2 \cdots \mathbf{q}_n]$ の各列）を作り、$\mathbf{Q}^\top\mathbf{H}\mathbf{Q}$ を計算して乗法性を用いよ。
@@ -538,7 +538,7 @@ $\det\mathbf{A} \neq 0$ であるとわかれば行列が可逆であること�
    :exlabel:`ex_mdl-linear-maps-householder`
 
 <!--en:c1a671fe-->
-1. [code] **行列式と特異性への近さ。** 正方行列が可逆であることは、その行列式が非ゼロであることと同値である。では、行列式の大きさは、行列が特異である状態にどれほど近いかをどの程度うまく測れるだろうか。
+1. [code] **行列式と特異性への近さ。**正方行列が可逆であることは、その行列式が非ゼロであることと同値である。では、行列式の大きさは、行列が特異である状態にどれほど近いかをどの程度うまく測れるだろうか。
     1. 多重線形性を用いて $\det(c\mathbf{A}) = c^n\det\mathbf{A}$ を $n \times n$ 行列 $\mathbf{A}$ とスカラー $c$ に対して証明し、行列 $\mathbf{M}$（:eqref:`eq_mdl-det-3x3`）と $c = 2$ に対してこの恒等式をコードで確かめよ。
     1. 対角線上およびそれより下に独立な標準ガウス分布に従う成分を持つ $n \times n$ 下三角行列を、$n = 20$、$100$、$1000$ に対して生成せよ。`np.linalg.slogdet` が返す対数と、三角行列の規則により丸め誤差を除いて厳密に一致するはずの対角成分の絶対値の対数和とを比較せよ。どの $n$ から両者は食い違い始め、$n = 1000$ ではどれほどずれるか。さらに `np.linalg.cond` を $n = 20$ と $n = 100$ に対して計算し、この破綻の理由を説明せよ。（このルーチンは入力が三角行列であることを知らず、他の一般の行列と同様に行の入れ替えを伴う分解を実行する。）
     1. 本文では、左下の成分を $10^{-8}$ 変化させるとせん断 $\left(\begin{smallmatrix}1 & 10^8\\ 0 & 1\end{smallmatrix}\right)$ が特異になると述べている。これを確かめ、さらに単一の成分に対するそれより小さな変更では特異にならないことを示せ。
@@ -550,12 +550,12 @@ $\det\mathbf{A} \neq 0$ であるとわかれば行列が可逆であること�
     1. 次の 2 つの分解を確かめよ。
        $$\begin{aligned}\begin{bmatrix}\mathbf{I} & -\mathbf{u}\\ \mathbf{w}^\top & 1\end{bmatrix} &= \begin{bmatrix}\mathbf{I} & \mathbf{0}\\ \mathbf{w}^\top & 1\end{bmatrix}\begin{bmatrix}\mathbf{I} & -\mathbf{u}\\ \mathbf{0}^\top & 1 + \mathbf{w}\cdot\mathbf{u}\end{bmatrix} \\ &= \begin{bmatrix}\mathbf{I} & -\mathbf{u}\\ \mathbf{0}^\top & 1\end{bmatrix}\begin{bmatrix}\mathbf{I} + \mathbf{u}\mathbf{w}^\top & \mathbf{0}\\ \mathbf{w}^\top & 1\end{bmatrix}.\end{aligned}$$
        置換公式 :eqref:`eq_mdl-det-permutation` を用いて、最後の列が $\mathbf{e}_{n+1}$ である行列の行列式が左上の $n \times n$ ブロックの行列式に等しいことを示せ。さらに $\det(\mathbf{I} + \mathbf{u}\mathbf{w}^\top) = 1 + \mathbf{w}\cdot\mathbf{u}$ を :eqref:`eq_mdl-det-multiplicative` と三角行列の規則から導け。
-    1. プレーナーフローのヤコビ行列式の絶対値の対数を書き下し、その評価コストを一般の $d \times d$ 行列式のコストと比較せよ。また $h = \tanh$ のとき、$\mathbf{u}\cdot\mathbf{w}$ がどの範囲の値をとれば、すべての $\mathbf{z}$ においてヤコビ行列が可逆に保たれるか。
+    1. プレーナーフローにおけるヤコビ行列式の対数絶対値を書き下し、その評価コストを一般の $d \times d$ 行列式のコストと比較せよ。また $h = \tanh$ のとき、$\mathbf{u}\cdot\mathbf{w}$ がどの範囲の値をとれば、すべての $\mathbf{z}$ においてヤコビ行列が可逆に保たれるか。
     1. シャーマン・モリソンの公式 :eqref:`eq_mdl-sherman-morrison` を用いて、ヤコビ行列 $\mathbf{I} + c\,\mathbf{u}\mathbf{w}^\top$（ただし $c = h'(\mathbf{w}\cdot\mathbf{z} + b)$）の逆行列を書き下せ。この公式が破綻する $c$ の値が行列式が 0 になる値と一致することを確かめ、その逆行列を 1 つのベクトルに適用するのに必要な積和演算の回数を数えよ。なお、ヤコビ行列の逆行列は $f$ 自体の逆写像を与えるわけではない。$\mathbf{z}$ を $f(\mathbf{z})$ から復元する問題が、$\mathbf{w}\cdot\mathbf{z}$ に関する 1 つのスカラー方程式を解くことに帰着することを示せ。
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-det-rank-one-update`
 
 <!--en:55a1533f-->
-1. [code] **アテンションに対するアインシュタインの総和規約。** クエリ、キー、値の各テンソルがそれぞれ形状 $(n_b, n_h, n_q, d_h)$、$(n_b, n_h, n_k, d_h)$、$(n_b, n_h, n_k, d_h)$ を持つとする。
+1. [code] **アテンションに対するアインシュタインの総和規約。**クエリ、キー、値の各テンソルがそれぞれ形状 $(n_b, n_h, n_q, d_h)$、$(n_b, n_h, n_k, d_h)$、$(n_b, n_h, n_k, d_h)$ を持つとする。
     1. `einsum` の文字列を、スコア $s_{bhit} = \sum_j q_{bhij}k_{bhtj}$ および値の重み付き和 $o_{bhij} = \sum_t p_{bhit}\,v_{bhtj}$（ただし $p_{bhit}$ はアテンション重み）に対してそれぞれ書き下し、`@` と `swapaxes` を用いた計算と一致することを確かめよ。
     1. 各縮約の積和演算の回数をサイズの積として数えよ。それらをすべてのクエリに 1 つの $d_h \times d_h$ 線形変換を適用するときの積和演算の回数と比較し、スコア計算のコストの方が大きくなるキー数 $n_k$ の境界を求めよ。
     1. $\operatorname{tr}(\mathbf{A}^\top\mathbf{A})$、$\operatorname{tr}(\mathbf{A}\mathbf{A}^\top)$、および $\sum_{ij} a_{ij}^2$ をそれぞれ 1 つの `einsum` としてランダムな $3 \times 5$ 行列に対して書き、3 つが一致することを確かめよ。2 つの等号のうち、どちらが :eqref:`eq_mdl-trace-cyclic` の具体例であり、もう一方はなぜ成り立つのか。
@@ -732,7 +732,7 @@ $\det\mathbf{A} \neq 0$ であるとわかれば行列が可逆であること�
 $n \times n$ 正方行列 $\mathbf{A}$ では、単射であることと $\mathbb{R}^n$ への全射であることは同値であり、部分空間に関する諸条件が 1 つに結びつく。
 
 <!--en:41657c37-->
-**命題（可逆行列）** $n \times n$ 行列 $\mathbf{A}$ に対して、次の条件はすべて同値である。
+**命題（可逆行列）：**$n \times n$ 行列 $\mathbf{A}$ に対して、次の条件はすべて同値である。
 (i) $\mathbf{A}$ は可逆である、(ii) $\mathbf{A}$ の列は線形独立である、(iii) $\ker\mathbf{A} = \{\mathbf{0}\}$、(iv) $\operatorname{rank}\mathbf{A} = n$。
 
 <!--en:b4af9dcc-->
@@ -827,7 +827,7 @@ $n \times n$ 正方行列 $\mathbf{A}$ では、単射であることと $\mathb
 [可逆性と体積]{.kicker}
 
 <!--en:2639c398-->
-**命題（行列式による可逆性の判定）** $n \times n$ 行列 $\mathbf{A}$ が可逆であることは $\det\mathbf{A} \neq 0$ と同値である。言い換えれば、$\det\mathbf{A} = 0$ であることは $\mathbf{A}$ の列が線形従属であることと同値である。
+**命題（行列式による可逆性の判定）：**$n \times n$ 行列 $\mathbf{A}$ が可逆であることは $\det\mathbf{A} \neq 0$ と同値である。言い換えれば、$\det\mathbf{A} = 0$ であることは $\mathbf{A}$ の列が線形従属であることと同値である。
 
 <!--en:70050730-->
 - **証明（両方向）：**
@@ -844,7 +844,7 @@ $n \times n$ 正方行列 $\mathbf{A}$ では、単射であることと $\mathb
 [数値計算の落とし穴]{.kicker}
 
 <!--en:4503e8cf-->
-- **正反対の 2 つの失敗例：**微小な行列式が特異に近い行列を意味するとは限らず、$\det = 1$ が良条件な行列を意味するとも限らない
+- **正反対の 2 つの失敗例：**微小な行列式が特異行列に近い行列を意味するとは限らず、$\det = 1$ が良条件な行列を意味するとも限らない
 
 <!--en:53e7fd3c-->
 - **アンダーフローと悪条件性：**$0.1\,\mathbf{I}_{400}$ は完全に良条件（$\kappa = 1$、逆行列 $10\,\mathbf{I}_{400}$）であるにもかかわらず `det` が `0.0` にアンダーフローし（$10^{-400}$ のため `slogdet` が必要）、一方の極端なせん断 $\left(\begin{smallmatrix}1&10^8\\0&1\end{smallmatrix}\right)$ は $\det = 1$ でも特異値が $10^8$ と $10^{-8}$ となり特異行列までわずか $10^{-8}$ の距離にある
@@ -870,7 +870,7 @@ $n \times n$ 正方行列 $\mathbf{A}$ では、単射であることと $\mathb
 ::: {.slide title="概念チェック：線形変換、ランク、行列式"}
 
 <!--en:26a317d8-->
-[概念チェック]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:104562fe-->
 1. **可換性の確認：**$\mathbf{D} = \operatorname{diag}(2, 1)$ と $90^\circ$ 回転 $\mathbf{R}_{90} = \left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ は可換か。$\mathbf{e}_1 = (1, 0)$ に対して両方の積を試せ。
@@ -891,7 +891,7 @@ $n \times n$ 正方行列 $\mathbf{A}$ では、単射であることと $\mathb
 ::: {.slide title="まとめ：線形変換としての行列"}
 
 <!--en:c5a222f8-->
-[要点のまとめ]{.kicker}
+[要点]{.kicker}
 
 <!--en:af6f9890-->
 | 概念 | 数学的規則 | 幾何学的意味と深層学習における役割 |

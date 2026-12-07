@@ -2,7 +2,7 @@
 # 位置情報
 
 <!--en:81c8f7a4-->
-「*dog bites man*」 と 「*man bites dog*」 という 2 つの文は、同じ 3 つの単語からなっている。これらを :numref:`sec_multihead-attention` のマスクなし自己アテンション層に通すと、順序が入れ替わっただけのまったく同じ出力ベクトルが得られる。アテンション重みがトークンの内容のみに依存するためである。語順を区別するには、表現またはスコア計算規則に位置情報を注入しなければならない。
+「*dog bites man*」と「*man bites dog*」という 2 つの文は、同じ 3 つの単語からなっている。これらを :numref:`sec_multihead-attention` のマスクなし自己アテンション層に通すと、順序が入れ替わっただけのまったく同じ出力ベクトルが得られる。アテンション重みがトークンの内容のみに依存するためである。語順を区別するには、表現またはスコア計算規則に位置情報を注入しなければならない。
 
 <!--en:9437f17f-->
 位置情報の導入手法は大きく 3 つの系統に分けられる。各トークン埋め込みに位置ベクトル $\mathbf{p}_i$ を加算する手法、位置に応じた角度でクエリとキーを回転させる手法（*回転位置埋め込み*（rotary position embeddings、RoPE））、そしてアテンションスコアから距離ペナルティを減算する手法（*ALiBi*）である。これら 3 系統はいずれも訓練コンテキスト長の内側では位置を区別できるが、より長い系列への外挿（extrapolation）を求められると大きく異なる振る舞いを示す。本節ではまず自己アテンションの置換対称性（permutation symmetry）を定式化し、続いて長さ $128$ で訓練して最大長 $512$ まで評価する 2 層のアテンションのみのバイト言語モデル（`TinyCharLM`）上で 5 つの位置表現手法を構築・比較する。
@@ -17,7 +17,7 @@ $\mathbf{X} \in \mathbb{R}^{n \times d}$ を $n$ 個のトークンベクトル�
 **命題（置換同変性）。**任意の置換行列 $\boldsymbol{\Pi}$ に対して、$f(\boldsymbol{\Pi} \mathbf{X}) = \boldsymbol{\Pi} f(\mathbf{X})$ が成り立つ。
 
 <!--en:1e186a78-->
-**証明。**線形射影は行ごとに作用するため、$(\boldsymbol{\Pi}\mathbf{X})\mathbf{W} = \boldsymbol{\Pi}(\mathbf{X}\mathbf{W})$ が $\mathbf{W}_q, \mathbf{W}_k, \mathbf{W}_v$ のそれぞれについて成り立つ。したがって、スコア行列は $\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top$ となる。行ごとのソフトマックスは行および列の置換と可換であるため、$\mathrm{softmax}(\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top) = \boldsymbol{\Pi}\, \mathrm{softmax}(\mathbf{S})\, \boldsymbol{\Pi}^\top$ が得られる。これに置換後の値 $\boldsymbol{\Pi}\mathbf{X}\mathbf{W}_v$ を掛け、$\boldsymbol{\Pi}^\top \boldsymbol{\Pi} = \mathbf{I}$ を用いると $\boldsymbol{\Pi} f(\mathbf{X})$ となる。複数ヘッドを連結して行ごとに $\mathbf{W}_o$ を適用しても同変性は保たれる。 $\blacksquare$
+**証明。**線形射影は行ごとに作用するため、$(\boldsymbol{\Pi}\mathbf{X})\mathbf{W} = \boldsymbol{\Pi}(\mathbf{X}\mathbf{W})$ が $\mathbf{W}_q, \mathbf{W}_k, \mathbf{W}_v$ のそれぞれについて成り立つ。したがって、スコア行列は $\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top$ となる。行ごとのソフトマックスは行および列の置換と可換であるため、$\mathrm{softmax}(\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top) = \boldsymbol{\Pi}\, \mathrm{softmax}(\mathbf{S})\, \boldsymbol{\Pi}^\top$ が得られる。これに置換後の値 $\boldsymbol{\Pi}\mathbf{X}\mathbf{W}_v$ を掛け、$\boldsymbol{\Pi}^\top \boldsymbol{\Pi} = \mathbf{I}$ を用いると $\boldsymbol{\Pi} f(\mathbf{X})$ となる。複数ヘッドを連結して行ごとに $\mathbf{W}_o$ を適用しても同変性は保たれる。$\blacksquare$
 
 <!--en:a448c398-->
 4 ヘッドの `MultiHeadAttention` 層上で、置換同変性（permutation equivariance）を数値的に確認しよう。
@@ -150,7 +150,7 @@ $n = 512$ では、表現が訓練範囲外の値に遭遇する 3 つの手法�
 *位置補間*（position interpolation）では :cite:`Chen.Wong.Chen.ea.2023`、すべての角度を $128 / 512 = 1/4$ 倍にスケーリングして、新しいコンテキスト範囲を訓練済み区間 $[0, 128)$ に写し戻す。しかし、ファインチューニングなしに高速ペアまでスケーリングすると、隣接バイトの区別に使われている局所的な位相差が損なわれる。高速ペアには手を加えず低速ペア*のみ*をスケーリングする手法は、*YaRN* :cite:`Peng.Quesnelle.Fan.ea.2024` や *NTK 考慮スケーリング*（NTK-aware scaling、基数を $b \mapsto b\, s^{d_h/(d_h - 2)}$ へと大きくする手法）の中核にある考え方であり、訓練コストゼロで外挿時のパープレキシティの大半を回復できる。
 
 <!--en:ec44e8a7-->
-低速ペアのみを再スケーリングすると、重みを 1 つも更新することなく長さ 512 でのパープレキシティが約 $27$ から約 $9$ へと低下し、目標長で短時間のファインチューニングを行えば残りの差も解消される（演習問題 :exref:`ex_positional-information-position-interpolation`）。
+低速ペアのみを再スケーリングすると、重みを 1 つも更新することなく長さ 512 でのパープレキシティが約 $27$ から約 $9$ へと低下し、目標長で短時間ファインチューニングすれば残りの差も解消される（演習問題 :exref:`ex_positional-information-position-interpolation`）。
 
 <!--en:30ac03ff-->
 ## まとめ
@@ -167,7 +167,7 @@ $n = 512$ では、表現が訓練範囲外の値に遭遇する 3 つの手法�
        $$\mathbf{p}_i^\top \mathbf{p}_{i+\delta} = \sum_{m=0}^{d/2-1} \cos(\delta\,\omega_m),$$
        これから $\|\mathbf{p}_i - \mathbf{p}_{i+\delta}\|^2$ を導出して、両方の量がオフセット $\delta$ のみに依存することを結論づけよ。
     1. $\mathbf{p}_i = \mathbf{p}_{i'}$ が成り立つのは $(i - i')\,\omega_m$ が $2\pi$ の倍数である（すべての $m$ について）場合に限られること、したがって `max_len` の値にかかわらず、相異なる 2 つの整数位置が同じ行を共有することはないことを結論づけよ。
-    1. 最も速いペアは周期 $2\pi$ を持つため、$2\pi$ の倍数に近い整数オフセットでほぼ同じ値を繰り返す。オフセット $\delta < 512$ のうち、その角度が $2\pi$ の倍数に最も近づくものを求め、残差（residual）の角度を示せ。$d = 32$ の場合について、このオフセットにおける $\|\mathbf{p}_i - \mathbf{p}_{i+\delta}\|$ を $\delta = 1$ における値と比較し、ほぼ反復する 2 つの位置をどのペアが引き離しているかを述べ、その答えを :numref:`subsec_pos-sinusoidal` の二進カウンタと関連づけよ。
+    1. 最も速いペアは周期 $2\pi$ を持つため、$2\pi$ の倍数に近い整数オフセットでほぼ同じ値を繰り返す。オフセット $\delta < 512$ のうち、その角度が $2\pi$ の倍数に最も近づくものを求め、残差の角度を示せ。$d = 32$ の場合について、このオフセットにおける $\|\mathbf{p}_i - \mathbf{p}_{i+\delta}\|$ を $\delta = 1$ における値と比較し、ほぼ反復する 2 つの位置をどのペアが引き離しているかを述べ、その答えを :numref:`subsec_pos-sinusoidal` の二進カウンタと関連づけよ。
    :exlabel:`ex_positional-information-distinct-positions-distinct-codes`
 
 <!--en:0de0f84e-->
@@ -218,10 +218,10 @@ $n = 512$ では、表現が訓練範囲外の値に遭遇する 3 つの手法�
 [動機]{.kicker}
 
 <!--en:04bc160b-->
-- **語順への盲目性：** 「*dog bites man*」 と 「*man bites dog*」 は同じ 3 単語を含み、マスクなし自己アテンションに通すと位置が入れ替わっただけのまったく同じ出力ベクトルを生成する
+- **語順への盲目性：**「*dog bites man*」と「*man bites dog*」は同じ 3 単語を含み、マスクなし自己アテンションに通すと位置が入れ替わっただけのまったく同じ出力ベクトルを生成する
 
 <!--en:7ffa190c-->
-- **長さ外挿の課題：**GPT-2 small などのモデルは $1{,}024$ 個の位置ベクトルからなる固定の参照テーブルを学習するため、$1{,}025$ 番目のトークンには訓練済み表現が存在しない
+- **長さ外挿の課題：**GPT-2 Small などのモデルは $1{,}024$ 個の位置ベクトルからなる固定の参照テーブルを学習するため、$1{,}025$ 番目のトークンには訓練済み表現が存在しない
 
 <!--en:75d51c34-->
 - **目標：**相対距離を保ち、訓練コンテキスト長を超えて汎化する位置情報を注入する
@@ -495,13 +495,13 @@ $6$ 組の高速ペアには手を加えず（`scale = 1.0`）、$10$ 組の低�
   - 最も遅いペア $m = (d_h - 2)/2$ は周波数が $(b'/b)^{(d_h-2)/d_h} = s$ で割られ、$s$ 倍長いコンテキストが訓練済みの角度範囲に収まる
 
 <!--en:6d49bda8-->
-- **YaRN（Yet another RoPE extensioN、Peng et al., 2024）：**高周波をそのまま保ち（$\text{scale} = 1$）、低周波を線形補間し（$\text{scale} = 1/s$）、中間周波数を滑らかなランプ関数で混合したうえでソフトマックス温度スケールを適用し、最後に短時間のファインチューニングを行う
+- **YaRN（Yet another RoPE extensioN、Peng et al., 2024）：**高周波をそのまま保ち（$\text{scale} = 1$）、低周波を線形補間し（$\text{scale} = 1/s$）、中間周波数を滑らかなランプ関数で混合したうえでソフトマックス温度スケールを適用し、最後に短時間ファインチューニングする
 
 <!--en:2c379d9a-->
-::: {.slide title="理解度チェック：対称性・RoPE・外挿"}
+::: {.slide title="概念チェック：対称性・RoPE・外挿"}
 
 <!--en:929b7671-->
-[理解度の確認]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:fbc3c5d2-->
 位置エンコーディングとコンテキスト拡張の理解を確認しよう。

@@ -8,7 +8,7 @@
 Claude Shannon は 1948 年、ノイズのある回線を通してどれだけ効率よくメッセージを送れるかという問いに取り組むなかで、これらの疑問に答えた。予測不可能性の尺度である*エントロピー*は、いかなるモデルの交差エントロピーも下回ることのできない厳密な下限を定める（:numref:`subsec_info_theory_basics`）。ここから導かれる 3 つの帰結が、深層学習全体を貫いている。第 1 に、交差エントロピーはデータのエントロピーを、データからモデルへの *KL ダイバージェンス*の分だけ上回り、この差は両者が一致するときに限り 0 になる。第 2 に、ビット単位で表したモデルの総損失は、高々 2 ビットのオーバーヘッドを除けば文字どおり圧縮ファイルサイズそのものであり、これによって言語モデルのパープレキシティ（:numref:`subsec_perplexity`）に直接的な操作的意味が与えられる。第 3 に、学習されたクリティックはダイバージェンスや共有情報量の下界しか与えない。対照学習（contrastive learning）において $N$ 個の候補から対応する相手 1 つを識別できても保証されるのは高々 $\log N$ nat であり、弱い敵対的クリティック（:numref:`sec_gan_objectives`）のもとでは遠く離れた分布どうしが近く見えてしまうことがある。
 
 <!--en:75196a36-->
-本章は 3 部構成をとる。第 1 部では、エントロピーと交差エントロピーを展開し（:numref:`sec_mdl-information_theory`）、対数損失（log-loss）を可逆圧縮（lossless compression）およびパープレキシティへと直接結びつける（:numref:`sec_mdl-coding-compression`）。第 2 部では、密度比ダイバージェンス（density-ratio divergence）の決定的な破綻を取り上げる（:numref:`sec_mdl-divergences-distances`）。モデルのサンプルがデータと重ならないときには必ず KL が発散し、有界な $f$ ダイバージェンスは飽和して勾配が 0 になってしまう。滑らかなテスト関数の期待値や最適輸送（optimal transport）のコストを比較すれば（:numref:`sec_mdl-test-functions-transport`）有用な勾配を回復でき、一方で対数密度（log density）の傾きを一致させれば（:numref:`sec_mdl-scores`）、計算困難な分配関数（partition function）を扱うことなく非正規化モデルを比較できる。第 3 部では、相互情報量（mutual information）、データ処理、ファノの不等式（Fano's inequality）、情報ボトルネック（information bottleneck）を通じて確率変数の対を調べ（:numref:`sec_mdl-mutual-information`）、最終的にサンプルに基づく推定と InfoNCE へと至る（:numref:`sec_mdl-mi-estimation`）。なお、最後の 2 節は :numref:`sec_mdl-information_theory` の後だけで自己完結しているため、輸送とスコアの話題を :numref:`chap_gans` および :numref:`chap_diffusion` まで取っておきたい場合は、そのまま先に読み進めてもよい。
+本章は 3 部構成をとる。第 1 部では、エントロピーと交差エントロピーを展開し（:numref:`sec_mdl-information_theory`）、対数損失（log-loss）を可逆圧縮（lossless compression）およびパープレキシティへと直接結びつける（:numref:`sec_mdl-coding-compression`）。第 2 部では、密度比ダイバージェンス（density-ratio divergence）の決定的な破綻を取り上げる（:numref:`sec_mdl-divergences-distances`）。モデルのサンプルがデータと重ならないときには必ず KL が発散し、有界な $f$ ダイバージェンスは飽和して勾配が 0 になってしまう。滑らかなテスト関数の期待値や最適輸送（optimal transport）のコストを比較すれば（:numref:`sec_mdl-test-functions-transport`）有用な勾配を回復でき、一方で対数密度の傾きを一致させれば（:numref:`sec_mdl-scores`）、計算困難な分配関数（partition function）を扱うことなく非正規化モデルを比較できる。第 3 部では、相互情報量（mutual information）、データ処理、ファノの不等式（Fano's inequality）、情報ボトルネック（information bottleneck）を通じて確率変数の対を調べ（:numref:`sec_mdl-mutual-information`）、最終的にサンプルに基づく推定と InfoNCE へと至る（:numref:`sec_mdl-mi-estimation`）。なお、最後の 2 節は :numref:`sec_mdl-information_theory` の後だけで自己完結しているため、輸送とスコアの話題を :numref:`chap_gans` および :numref:`chap_diffusion` まで取っておきたい場合は、そのまま先に読み進めてもよい。
 
 <!--en:6168ab04-->
 本章では、イェンセンの不等式（:numref:`chap_mdl-optimization`）、条件付き分布、および最尤法（:numref:`chap_mdl-probability-statistics`）を既知とする。誤り訂正符号（error-correcting code）、コルモゴロフ複雑性（Kolmogorov complexity）、情報幾何学（information geometry）については、:numref:`sec_mdl-information-theory-further-reading` で概観する。
@@ -56,7 +56,7 @@ Claude Shannon は 1948 年、ノイズのある回線を通してどれだけ�
 - **トラック 1：対数損失・符号化・パープレキシティ（§{sec_mdl-information_theory}〜§{num:sec_mdl-coding-compression}）：**サプライザル、シャノンエントロピー、ギブスの下限、ラベル平滑化、蒸留、クラフトの不等式、算術符号化、MDL、AEP、パープレキシティ
 
 <!--en:c2ba23fe-->
-- **トラック 2：ダイバージェンス・輸送・スコア（§{sec_mdl-divergences-distances}〜§{num:sec_mdl-scores}）：**$f$ ダイバージェンス、ピンスカーの不等式、$f$-GAN、IPM、カーネル MMD、ワッサーシュタイン $W_1$、シンクホーン OT、スタインの恒等式、スコアマッチング、KSD
+- **トラック 2：ダイバージェンス・輸送・スコア（§{sec_mdl-divergences-distances}〜§{num:sec_mdl-scores}）：**$f$ ダイバージェンス、ピンスカーの不等式、$f$-GAN、IPM、カーネル MMD、ワッサースタイン $W_1$、シンクホーン OT、スタインの恒等式、スコアマッチング、KSD
 
 <!--en:69a456db-->
 - **トラック 3：従属性と対照下界（§{sec_mdl-mutual-information}〜§{num:sec_mdl-mi-estimation}）：**相互情報量、DPI、ファノの不等式、情報ボトルネック、KSG 近傍法、McAllester–Stratos の上限、InfoNCE
@@ -74,7 +74,7 @@ Claude Shannon は 1948 年、ノイズのある回線を通してどれだけ�
 - **非正規化ターゲット $\tilde{p}(\mathbf{z}, \mathbf{x})$ と計算可能な $q_{\boldsymbol{\theta}}$：**変分推論・ELBO により**逆方向 KL** $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}} \| P)$ を最小化する（モード探索型）
 
 <!--en:c8340f17-->
-- **暗黙的サンプル生成器または EBM：**サンプルのみの生成器には**カーネル MMD**・**ワッサーシュタイン $W_1$** を用い、スコア $-\nabla_{\mathbf{x}}E_{\boldsymbol{\theta}}$ のみが計算可能な場合は**フィッシャーダイバージェンス**・**KSD** を用いる
+- **陰的サンプル生成器または EBM：**サンプルのみの生成器には**カーネル MMD**・**ワッサースタイン $W_1$** を用い、スコア $-\nabla_{\mathbf{x}}E_{\boldsymbol{\theta}}$ のみが計算可能な場合は**フィッシャーダイバージェンス**・**KSD** を用いる
 
 <!--en:0abd062d-->
 ::: {.slide title="通しベンチマークと学習パス"}

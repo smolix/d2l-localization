@@ -2,7 +2,7 @@
 # 敵対的生成ネットワーク
 
 <!--en:ff27bff3-->
-100 次元の確率ベクトル $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ を抽出し、それをニューラルネットワーク $G(\mathbf{z})$ に通して画像を生成するとする。このような生成器ネットワークを記述するだけなら数行のコードで済むが、難しいのはその訓練である。観測されたラベルやトークンの対数尤度（log-likelihood）を最大化する分類器や自己回帰言語モデルとは異なり、画像を直接出力する生成器は、最大化すべき明示的な密度 $q(\mathbf{x})$ を持たない画像上の陰的な分布（implicit distribution）を定義する。サンプリングはできるが尤度を評価できないとき、生成モデル（generative model）をどのように訓練すればよいのだろうか。
+100 次元の確率ベクトル $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ を抽出し、それをニューラルネットワーク $G(\mathbf{z})$ に通して画像を生成するとする。このような生成器ネットワークを記述するだけなら数行のコードで済むが、難しいのはその訓練である。観測されたラベルやトークンの対数尤度を最大化する分類器や自己回帰言語モデルとは異なり、画像を直接出力する生成器は、最大化すべき明示的な密度 $q(\mathbf{x})$ を持たない画像上の陰的な分布（implicit distribution）を定義する。サンプリングはできるが尤度を評価できないとき、生成モデルをどのように訓練すればよいのだろうか。
 
 <!--en:9cc971e5-->
 分類器を用いれば、サンプルだけから 2 つの分布を比較できることはすでに見てきた。:numref:`subsec_covariate-shift-correction` で共変量シフト（covariate shift）を補正した際には、訓練入力とテスト入力を識別する二値分類器を訓練し、その最適ロジットから 2 つの分布間の対数密度比（log density ratio）を復元した。:citet:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` は、この 2 サンプル比較を生成モデルの訓練原理へと発展させた。すなわち、*敵対的生成ネットワーク*（generative adversarial network、GAN）では、実データと生成サンプルを識別するように*識別器*（discriminator、または*クリティック*）$D$ を訓練し、同時に、識別器が実データと見分けられないようなサンプルを生成するように*生成器*（generator）$G$ を訓練する。識別器の勾配を通じて、生成器はどちらの密度も明示的に書き下すことなく、自身のサンプルがデータ分布に対して過剰または過少になっている領域を学習する。
@@ -11,7 +11,7 @@
 汎用的な画像生成においては、拡散モデルやフローマッチングモデル（:numref:`chap_diffusion`）が単体の GAN にほぼ取って代わったものの、敵対的目的関数（adversarial objective）は依然として現代の生成システムの中核をなす構成要素であり、潜在拡散モデル（latent diffusion model）を支える潜在オートエンコーダや、ニューラル音声ボコーダ、複数ステップの拡散教師モデルから蒸留された 1 ステップ生成器などの訓練に用いられている。
 
 <!--en:97299268-->
-本章では、敵対的モデリングを 3 段階で展開する。まずは目的関数とダイバージェンスから始める。:numref:`sec_basic_gan` では対数損失における最適識別器、そのイェンセン・シャノン・ダイバージェンス（Jensen–Shannon divergence）、および非飽和生成器損失（non-saturating generator loss）を導出する。続く :numref:`sec_gan_objectives` ではこの枠組みを $f$ ダイバージェンスと、積分確率指標（integral probability metric）である最大平均値差異（maximum mean discrepancy、MMD）および 1 次ワッサースタイン距離（Wasserstein-1 distance）へ一般化し、:numref:`sec_gan_relativistic` ではブラッドリー・テリー（Bradley–Terry）ランキングに基づく相対論的ペア型クリティック（RpGAN）を導入する。次に、:numref:`sec_gan_convergence` では Dirac-GAN 上でミニマックス訓練ダイナミクス（training dynamics）を調べ、正則化なしの更新が回転したり外側へ渦巻状に発散したりする理由と、ゼロ中心勾配ペナルティ（$R_1$ と $R_2$）が R3GAN のレシピをいかに安定化するかを示す :cite:`Huang.Gokaslan.Kuleshov.ea.2024`。最後に、:numref:`sec_dcgan` と :numref:`sec_gan_conditional` では、畳み込みアーキテクチャと射影条件付きアーキテクチャを、特徴空間の評価指標（FID、KID、$k$-NN の適合率と再現率）とあわせて画像生成へとスケールさせ、:numref:`sec_gan_beyond` では拡散蒸留、画像トークナイザ、音声ボコーダにおいて敵対的クリティックが条件付き平均によるぼけをいかに防ぐかを解説する。
+本章では、敵対的モデリングを 3 段階で展開する。まずは目的関数とダイバージェンスから始める。:numref:`sec_basic_gan` では対数損失における最適識別器、そのイェンセン・シャノン・ダイバージェンス（Jensen–Shannon divergence）、および非飽和生成器損失（non-saturating generator loss）を導出する。続く :numref:`sec_gan_objectives` ではこの枠組みを $f$ ダイバージェンスと、積分確率指標（integral probability metric）である最大平均値差異（maximum mean discrepancy、MMD）および 1 次ワッサースタイン距離（Wasserstein-1 distance）へ一般化し、:numref:`sec_gan_relativistic` ではブラッドリー・テリーランキングに基づく相対論的ペアリングクリティック（RpGAN）を導入する。次に、:numref:`sec_gan_convergence` では Dirac-GAN 上でミニマックス訓練ダイナミクス（training dynamics）を調べ、正則化なしの更新が回転したり外側へ渦巻状に発散したりする理由と、ゼロ中心勾配ペナルティ（$R_1$ と $R_2$）が R3GAN のレシピをいかに安定化するかを示す :cite:`Huang.Gokaslan.Kuleshov.ea.2024`。最後に、:numref:`sec_dcgan` と :numref:`sec_gan_conditional` では、畳み込みアーキテクチャと射影条件付きアーキテクチャを、特徴空間の評価指標（FID、KID、$k$-NN の適合率と再現率）とあわせて画像生成へとスケールさせ、:numref:`sec_gan_beyond` では拡散蒸留、画像トークナイザ、音声ボコーダにおいて敵対的クリティックが条件付き平均によるぼけをいかに防ぐかを解説する。
 
 <!--en:5f1d3268-->
 ## 記法 {.unnumbered}
@@ -62,7 +62,7 @@
 | $c$、$e_c$、$\phi(x)$ | 条件付け変数、条件埋め込み、特徴表現 | :numref:`sec_dcgan`、:numref:`sec_gan_conditional` | |
 
 <!--en:61f230be-->
-敵対的生成ネットワーク<br>**陰的密度推定 · ミニマックス 2 サンプルゲーム · $f$ ダイバージェンスと IPM · 回転ダイナミクスと勾配ペナルティ · 条件付き生成と知覚クリティック**
+敵対的生成ネットワーク<br>**陰的密度推定・ミニマックス 2 サンプルゲーム・各種 $f$ ダイバージェンスと IPM・回転ダイナミクスと勾配ペナルティ・条件付き生成と知覚クリティック**
 
 <!--en:84462dec-->
 ::: {.slide title="尤度を用いない陰的生成器の訓練"}
@@ -177,7 +177,7 @@ Goodfellow et al. (2014) は、**生成器** $G$ と**識別器（クリティ�
 ::: {.slide title="まとめ：主要記法と本章の総合"}
 
 <!--en:c5a222f8-->
-[重要ポイント]{.kicker}
+[要点]{.kicker}
 
 <!--en:203ebc5e-->
 - **2 サンプル領域と対数密度比：**実サンプル $x \sim p$ と生成サンプル $x' = G(z) \sim q$ が均衡混合分布 $m = \frac{1}{2}(p + q)$ をなし、最適クリティックの目標は $\lambda(x) = \log(p(x)/q(x))$、ベイズ事後確率は $\eta(x) = \sigma(\lambda(x))$ となる

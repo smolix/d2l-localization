@@ -2,19 +2,19 @@
 # 拡散モデル
 
 <!--en:ae2dba21-->
-:numref:`chap_gans` の敵対的な生成器（generator）は、ノイズをデータへ写像する生成器に直接的な回帰目標（regression target）がないため、識別器（discriminator）またはクリティックという 2 つ目のネットワークを必要とした。拡散モデル（diffusion model）とフローマッチングモデルは、各訓練例をガウスノイズで段階的に破壊することによって回帰目標を構築する。小さなガウスノイズのステップを逆転させるには、ノイズを含む観測が与えられたもとでのクリーンなデータの条件付き期待値（conditional expectation）を推定する必要がある。
+:numref:`chap_gans` の敵対的な生成器は、ノイズをデータへ写像する生成器に直接的な回帰目標（regression target）がないため、識別器またはクリティックという 2 つ目のネットワークを必要とした。拡散モデル（diffusion model）とフローマッチングモデルは、各訓練例をガウスノイズで段階的に破壊することによって回帰目標を構築する。小さなガウスノイズのステップを逆転させるには、ノイズを含む観測が与えられたもとでのクリーンなデータの条件付き期待値を推定する必要がある。
 
 <!--en:0904a9bc-->
 この視点は、非平衡熱力学とノイズ除去拡散確率モデル（denoising diffusion probabilistic model、DDPM）:cite:`sohl2015deep,ho2020denoising`、スコアベース生成モデリング（score-based generative modeling）:cite:`song2019generative,song2021score`、およびフローマッチングや確率的補間（stochastic interpolant）:cite:`Lipman.Chen.BenHamu.ea.2022,Liu.Gong.Liu.2022,Albergo.Boffi.VandenEijnden.2023` という 3 つの研究系譜を統合するものである。これら 3 つの定式化のいずれにおいても、単一のニューラルネットワークがクリーンなデータ（または等価的に、付加されたノイズ、スコア関数 $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$、あるいは経路に沿った速度）をあらゆるノイズレベル $t \in [0, 1]$ で予測するように学習し、数値サンプラがその予測を $t = 1$ の純粋なノイズから $t = 0$ のデータへと逆向きに積分する。
 
 <!--en:d29c91cc-->
-敵対的なミニマックス目的関数を回帰に置き換えることで、GAN の 3 つの限界が解消される。すなわち、訓練に必要なのは二乗誤差で最適化される単一のネットワークのみであり、重み付き回帰損失は対数尤度（log-likelihood）の変分境界（さらに確率フロー ODE を通じた厳密な対数尤度）を与え、尤度目的関数は欠落したモードにペナルティを科す。本章全体を通じて、デフォルトの定式化では DDPM における分散保持（variance-preserving）経路上のノイズ予測器と並行して、線形経路 $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ に沿った速度を回帰する :cite:`Esser.Kulal.Blattmann.ea.2024`。
+敵対的なミニマックス目的関数を回帰に置き換えることで、GAN の 3 つの限界が解消される。すなわち、訓練に必要なのは二乗誤差で最適化される単一のネットワークのみであり、重み付き回帰損失は対数尤度の変分境界（さらに確率フロー ODE を通じた厳密な対数尤度）を与え、尤度目的関数は欠落したモードにペナルティを課す。本章全体を通じて、デフォルトの定式化では DDPM における分散保持（variance-preserving）経路上のノイズ予測器と並行して、線形経路 $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ に沿った速度を回帰する :cite:`Esser.Kulal.Blattmann.ea.2024`。
 
 <!--en:bcfb3e03-->
 最初の 3 節では、真の密度、スコア関数、事後平均（posterior mean）、速度場（velocity field）が閉形式で得られる 3 つのガウス分布の 2 次元混合分布を用いて、数学的・アルゴリズム的な中核を完全に構築する。:numref:`sec_diffusion-images` では Fashion-MNIST 画像へと進み、時間条件付き U-Net、フレシェ距離（Fréchet distance）による評価、および分類器なしガイダンス（classifier-free guidance）を導入する。続く 4 節では、サンプラ（:numref:`sec_diffusion-samplers`）、尤度境界と設計空間（:numref:`sec_diffusion-design-space`）、潜在拡散（latent diffusion）と Transformer バックボーン（:numref:`sec_diffusion-latent`）、およびフロー写像（flow map）による少数ステップ蒸留（:numref:`sec_diffusion-few-step`）を検討する。最後に :numref:`sec_diffusion-discrete` では、ガウスノイズをトークンマスキングに置き換えることで、拡散を離散トークンへと拡張する。より長い数学的証明は :numref:`chap_mdl-dynamics` に掲載されており、外部のチュートリアル、講義、参照実装は :numref:`sec_diffusion-further-reading` にまとめられている。
 
 <!--en:ff904380-->
-拡散・フローベース生成モデル<br>**ノイズ除去とスコア関数 · ガウス確率経路 · ODE と SDE の積分 · U-Net と DiT · 高速サンプラ · 離散マスキング**
+拡散・フローベース生成モデル<br>**ノイズ除去とスコア関数・ガウス確率経路・ODE と SDE の積分・U-Net と DiT・高速サンプラ・離散マスキング**
 
 <!--en:76656029-->
 ::: {.slide title="なぜ拡散モデルが敵対的ミニマックスゲームを置き換えるか"}
@@ -32,10 +32,10 @@
 - **厳密な尤度と境界：**重み付きノイズ除去損失は負の対数尤度 $-\log p_{\boldsymbol\theta}(\mathbf{x}_0)$ の上界を与え、決定論的な確率フロー ODE は変数変換によって厳密な対数密度を導く
 
 <!--en:9b7f684b-->
-- **モード被覆の保証：**期待負の対数尤度 $\mathbb{E}_p[-\log p_{\boldsymbol\theta}] = H(p) + D_{\textrm{KL}}(p \,\|\, p_{\boldsymbol\theta})$ の最小化は、いかなるデータモードの欠落にも大きなペナルティを科す
+- **モード被覆の保証：**期待負の対数尤度 $\mathbb{E}_p[-\log p_{\boldsymbol\theta}] = H(p) + D_{\textrm{KL}}(p \,\|\, p_{\boldsymbol\theta})$ の最小化は、いかなるデータモードの欠落にも大きなペナルティを課す
 
 <!--en:62dbfe0d-->
-::: {.slide title="ガウス経路と共通の対数信号対雑音比クロック"}
+::: {.slide title="ガウス経路と共通の対数信号対雑音比の時計"}
 
 <!--en:7dd17f06-->
 [順方向破壊と時刻の規約]{.kicker}
@@ -50,7 +50,7 @@
 - **分散保持（VP）経路（DDPM）：**$\alpha_t^2 + \sigma_t^2 = 1$ とし、$T = 1{,}000$ 個の離散順方向ステップにわたり単位分散を保つ
 
 <!--en:46f3992f-->
-- **標準的な対数信号対雑音比クロック：**$\lambda_t = \log(\alpha_t^2 / \sigma_t^2)$ は $+\infty$（$t = 0$）から $-\infty$（$t = 1$）へと減少し、サンプラは常に $t = 1$ から $t = 0$ へと逆向きに積分する
+- **標準的な対数信号対雑音比の時計：**$\lambda_t = \log(\alpha_t^2 / \sigma_t^2)$ は $+\infty$（$t = 0$）から $-\infty$（$t = 1$）へと減少し、サンプラは常に $t = 1$ から $t = 0$ へと逆向きに積分する
 
 <!--en:172b8637-->
 ::: {.slide title="1 つの事後平均による 4 つの回帰目標の統一"}

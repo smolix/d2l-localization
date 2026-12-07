@@ -11,7 +11,7 @@
 ### 他の内積：カーネル法
 
 <!--en:82d3bfd8-->
-:numref:`subsec_mdl-nearest-mean` の最近傍平均規則では、テスト画像を 1 回のドット積によって 2 つのクラス平均と比較して分類するため、決定境界は必然的に平坦な超平面になる。しかし、T シャツとシャツを見分ける場合のように、クラスが湾曲していたり複数のクラスタに分かれていたりすると、この単純な仕組みは破綻する。カーネル法（kernel method）は、まったく同じ幾何学的規則を保ったまま内積だけを変更する。すなわち、$\mathbf{x}\cdot\mathbf{x}_i$ を、別の（場合によっては無限次元の）特徴空間における真の内積に対応する類似度関数 $k(\mathbf{x},\mathbf{x}_i)$ に置き換えるのである。するとクラス平均はその隠れた空間での平均となり、各訓練例が重み $k(\mathbf{x},\mathbf{x}_i)$ で投票するようになり、結果として得られる境界は元の入力空間内で自在に曲がることができる。どの訓練点が実際に非ゼロの重みを必要とするかを問うと、そのままサポートベクターマシンへと至る。:citet:`Scholkopf.Smola.2002` はまさにこの分類器から筆を起こし、そこからカーネル法の理論全体を築き上げている。
+:numref:`subsec_mdl-nearest-mean` の最近傍平均規則では、テスト画像を 1 回のドット積によって 2 つのクラス平均と比較して分類するため、決定境界は必然的に平坦な超平面になる。しかし、T シャツとシャツを見分ける場合のように、クラスが湾曲していたり複数のクラスタに分かれていたりすると、この単純な仕組みは破綻する。カーネル法（kernel method）は、まったく同じ幾何学的規則を保ったまま内積だけを変更する。すなわち、$\mathbf{x}\cdot\mathbf{x}_i$ を、別の（場合によっては無限次元の）特徴空間における真の内積に対応する類似度関数 $k(\mathbf{x},\mathbf{x}_i)$ に置き換えるのである。するとクラス平均はその隠れた空間での平均となり、各訓練例が重み $k(\mathbf{x},\mathbf{x}_i)$ で投票するようになり、結果として得られる境界は元の入力空間内で自在に曲がれる。どの訓練点が実際に非ゼロの重みを必要とするかを問うと、そのままサポートベクターマシンへと至る。:citet:`Scholkopf.Smola.2002` はまさにこの分類器から筆を起こし、そこからカーネル法の理論全体を築き上げている。
 
 <!--en:d94e6320-->
 ### ランダム射影
@@ -56,7 +56,7 @@
 ### 混合時間とスペクトルギャップ
 
 <!--en:5fbf65b9-->
-:numref:`sec_mdl-eigendecompositions` の 2 ページからなるマルコフ連鎖では、第 2 固有値が $1/4$ であるため、定常分布までの距離がクリックごとに 4 分の 1 に縮小した。では、一般のマルコフ連鎖が混合するまでには何ステップ必要だろうか。可逆な連鎖に対し、$\lambda_\star$ を $1$ 以外のすべての固有値における絶対値の最大値とする。定常分布との全変動距離（total variation distance）が $\varepsilon$ 以内に入るまでに必要なステップ数は、上下ともに $1/(1-\lambda_\star)$ の定数倍で抑えられる（定数は $\varepsilon$ と最小の定常確率に依存する）。少なくとも確率 $1/2$ で現在の状態にとどまる怠惰な連鎖（lazy chain）では、すべての固有値が非負になるため、$\lambda_\star$ は単に第 2 固有値 $\lambda_2$ となる。さらに Cheeger の不等式は、スペクトルギャップ $1-\lambda_2$ を連鎖の*コンダクタンス*（部分集合の定常質量に対する、そこから流出する確率フローの最小比率）によって上下両側から評価する。言い換えれば、グラフのボトルネックから収束率を直接読み取ることができる。:citet:`Levin.Peres.2017` は、:numref:`subsec_mdl-pagerank` が :citet:`Horn.Johnson.2012` から引用している収束の結果とあわせて、この理論をきわめて明快に解説している。
+:numref:`sec_mdl-eigendecompositions` の 2 ページからなるマルコフ連鎖では、第 2 固有値が $1/4$ であるため、定常分布までの距離がクリックごとに 4 分の 1 に縮小した。では、一般のマルコフ連鎖が混合するまでには何ステップ必要だろうか。可逆な連鎖に対し、$\lambda_\star$ を $1$ 以外のすべての固有値における絶対値の最大値とする。定常分布との全変動距離（total variation distance）が $\varepsilon$ 以内に入るまでに必要なステップ数は、上下ともに $1/(1-\lambda_\star)$ の定数倍で抑えられる（定数は $\varepsilon$ と最小の定常確率に依存する）。少なくとも確率 $1/2$ で現在の状態にとどまる怠惰な連鎖（lazy chain）では、すべての固有値が非負になるため、$\lambda_\star$ は単に第 2 固有値 $\lambda_2$ となる。さらに Cheeger の不等式は、スペクトルギャップ $1-\lambda_2$ を連鎖の*コンダクタンス*（部分集合の定常質量に対する、そこから流出する確率フローの最小比率）によって上下両側から評価する。言い換えれば、グラフのボトルネックから収束率を直接読み取れる。:citet:`Levin.Peres.2017` は、:numref:`subsec_mdl-pagerank` が :citet:`Horn.Johnson.2012` から引用している収束の結果とあわせて、この理論をきわめて明快に解説している。
 
 <!--en:5b7bc8fd-->
 ### ランダム行列と訓練可能な深さ
@@ -92,7 +92,7 @@
 ### アダプタの派生手法
 
 <!--en:7c0a009a-->
-LoRA（:numref:`subsec_mdl-low-rank-updates`）は、低ランク更新 $\mathbf{B}\mathbf{A}$ を $\mathbf{B}=\mathbf{0}$ およびランダムな $\mathbf{A}$ で初期化するため、最初の勾配ステップでは事前学習済みの重みとは無関係なランダムな $k$ 次元部分空間を通してしか入力を捉えられない。いくつかの派生手法は、この初期化やパラメータ化を単純な方法で変更している。PiSSA :cite:`Meng.Wang.Zhang.2024` は $\mathbf{B}\mathbf{A}$ を事前学習済みの重みのランク $k$ 打ち切り SVD で初期化して残差を凍結するため、ファインチューニングの開始直後から元の行列の主方向を適応させることができる。DoRA :cite:`Liu.Wang.Yin.ea.2024` は重みの各列をスカラーの大きさと単位方向に分解し、大きさは直接訓練しつつ、低ランク更新を方向のみに適用する。
+LoRA（:numref:`subsec_mdl-low-rank-updates`）は、低ランク更新 $\mathbf{B}\mathbf{A}$ を $\mathbf{B}=\mathbf{0}$ およびランダムな $\mathbf{A}$ で初期化するため、最初の勾配ステップでは事前学習済みの重みとは無関係なランダムな $k$ 次元部分空間を通してしか入力を捉えられない。いくつかの派生手法は、この初期化やパラメータ化を単純な方法で変更している。PiSSA :cite:`Meng.Wang.Zhang.2024` は $\mathbf{B}\mathbf{A}$ を事前学習済みの重みのランク $k$ 打ち切り SVD で初期化して残差を凍結するため、ファインチューニングの開始直後から元の行列の主方向を適応させられる。DoRA :cite:`Liu.Wang.Yin.ea.2024` は重みの各列をスカラーの大きさと単位方向に分解し、大きさは直接訓練しつつ、低ランク更新を方向のみに適用する。
 
 <!--en:c20051e6-->
 ### アテンションにおける低ランク構造
@@ -113,28 +113,28 @@ $n$ トークンの系列に対する自己アテンションは $n\times n$ の
 **書籍**
 
 <!--en:da56012a-->
-- 『[Mathematics for Machine Learning](https://mml-book.github.io/)』（Deisenroth、Faisal、Ong 著）：第 2 章（線形代数）、第 3 章（解析幾何）、第 4 章（行列分解）で本章の内容を機械学習の視点から網羅している無料の教科書である。
+- Deisenroth、Faisal、Ong による『[Mathematics for Machine Learning](https://mml-book.github.io/)』は、第 2 章（線形代数）、第 3 章（解析幾何）、第 4 章（行列分解）で本章の内容を機械学習の視点から網羅している無料の教科書である。
 
 <!--en:b9fd7f74-->
-- 『[Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares](https://web.stanford.edu/~boyd/vmls/)』（Boyd、Vandenberghe 著）：最小二乗法とデータを軸に構成されたスライド・コード付きの無料の書籍であり、:numref:`sec_mdl-geometry-linear-algebraic-ops` および :numref:`sec_mdl-svd-low-rank` とよく対応している。
+- Boyd と Vandenberghe による『[Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares](https://web.stanford.edu/~boyd/vmls/)』は、最小二乗法とデータを軸に構成されたスライド・コード付きの無料の書籍であり、:numref:`sec_mdl-geometry-linear-algebraic-ops` および :numref:`sec_mdl-svd-low-rank` とよく対応している。
 
 <!--en:8a9663f0-->
-- 『[Introduction to Linear Algebra, 6th ed.](https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html)』および『[Linear Algebra and Learning from Data](https://math.mit.edu/~gs/learningfromdata/)』（Gilbert Strang 著）：列による描像（column picture）と 4 つの基本部分空間を軸に据えた古典的な入門書と、データ解析および最適化に向けて SVD を中心に据えたその姉妹編である。
+- Gilbert Strang による『[Introduction to Linear Algebra, 6th ed.](https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html)』および『[Linear Algebra and Learning from Data](https://math.mit.edu/~gs/learningfromdata/)』は、列による描像（column picture）と 4 つの基本部分空間を軸に据えた古典的な入門書と、データ解析および最適化に向けて SVD を中心に据えたその姉妹編である。
 
 <!--en:1bdf237e-->
-- 『[Linear Algebra Done Right, 4th ed.](https://linear.axler.net/)』（Sheldon Axler 著）：行列式を使わずに固有値、作用素、およびスペクトル定理（:numref:`sec_mdl-eigendecompositions`）を展開する無料の教科書である。
+- Sheldon Axler による『[Linear Algebra Done Right, 4th ed.](https://linear.axler.net/)』は、行列式を使わずに固有値、作用素、およびスペクトル定理（:numref:`sec_mdl-eigendecompositions`）を展開する無料の教科書である。
 
 <!--en:0fc9888a-->
-- 『[Numerical Linear Algebra](https://people.maths.ox.ac.uk/trefethen/text.html)』（Trefethen、Bau 著）：条件性（conditioning）、安定性、QR 法、ならびに `solve`、`eig`、`svd` の背後にある浮動小数点アルゴリズムをわかりやすく解説した書籍である。
+- Trefethen と Bau による『[Numerical Linear Algebra](https://people.maths.ox.ac.uk/trefethen/text.html)』は、条件性（conditioning）、安定性、QR 法、ならびに `solve`、`eig`、`svd` の背後にある浮動小数点アルゴリズムをわかりやすく解説した書籍である。
 
 <!--en:6eeb657c-->
 **講義とチュートリアル**
 
 <!--en:ab5ecc55-->
-- 「[MIT 18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)」および「[MIT 18.065 Matrix Methods in Data Analysis, Signal Processing, and Machine Learning](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/)」（Gilbert Strang 担当）：講義ノートと演習問題を備えた完結した講義コースである。
+- Gilbert Strang による「[MIT 18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)」および「[MIT 18.065 Matrix Methods in Data Analysis, Signal Processing, and Machine Learning](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/)」は、講義ノートと演習問題を備えた完結した講義コースである。
 
 <!--en:72749a6f-->
-- 3Blue1Brown による「[Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)」および Steve Brunton による「[Singular Value Decomposition](https://www.youtube.com/playlist?list=PLMrJAkhIeNNSVjnsviglFoY2nXildDCcv)」：線形変換、行列式、固有ベクトル、および SVD を視覚的に解説する講義シリーズである。
+- 3Blue1Brown による「[Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)」および Steve Brunton による「[Singular Value Decomposition](https://www.youtube.com/playlist?list=PLMrJAkhIeNNSVjnsviglFoY2nXildDCcv)」は、線形変換、行列式、固有ベクトル、および SVD を視覚的に解説する講義シリーズである。
 
 <!--en:f2a84ae3-->
 - Kolter、Do による「[Linear Algebra Review and Reference](https://cs229.stanford.edu/section/cs229-linalg.pdf)」（Stanford CS229）および Ström、Åström、Akenine-Möller による『[Immersive Linear Algebra](http://immersivemath.com/ila/index.html)』。

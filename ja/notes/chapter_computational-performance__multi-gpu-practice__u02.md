@@ -1,0 +1,2 @@
+- `36948aa3`: §7.3: replace wooden 〜を行う with direct active verb
+- `77f4c861`: §7.3: replace wooden 〜を行う with direct active verb

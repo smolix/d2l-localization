@@ -5,7 +5,7 @@
 :numref:`sec_diffusion-denoising` で見たように、単一のノイズレベル $\sigma$ では混合と鮮明な生成を両立できない。$\sigma$ が小さいとランジュバン連鎖は初期モードに閉じ込められ、逆に $\sigma$ が大きいとモード間を混合するものの強くぼやけた密度からサンプリングしてしまうからである。解決策は、$t = 0$ におけるデータ分布と $t = 1$ における単位ガウス分布を連続的な*ガウス経路*（Gaussian path）$\mathbf{x}_t = \alpha_t \mathbf{x}_0 + \sigma_t \boldsymbol\epsilon$ で結び、高ノイズ側からノイズゼロへとたどっていくことである。
 
 <!--en:43450d3c-->
-ノイズ除去拡散確率モデル（denoising diffusion probabilistic model、DDPM）:cite:`ho2020denoising`、スコアベースモデル（score-based model）:cite:`song2019generative,song2021score`、フローマッチング :cite:`Lipman.Chen.BenHamu.ea.2022,Liu.Gong.Liu.2022,Albergo.Boffi.VandenEijnden.2023` はいずれも、最小二乗回帰（least-squares regression）によって $t \in [0, 1]$ の全レベルにわたる単一の時間条件付きネットワークを訓練する。一般的な訓練目標（クリーンな点 $\mathbf{x}_0$、ノイズ $\boldsymbol\epsilon$、スコア $\nabla \log p_t(\mathbf{x}_t)$、速度 $\dot\alpha_t \mathbf{x}_0 + \dot\sigma_t \boldsymbol\epsilon$、角速度 $\mathbf{v} = \alpha_t \boldsymbol\epsilon - \sigma_t \mathbf{x}_0$）はすべて、$\mathbf{x}_t$ と事後平均（posterior mean）$\hat{\mathbf{x}}_0(\mathbf{x}_t) = \mathbb{E}[\mathbf{x}_0 \mid \mathbf{x}_t]$ のアフィン関数であるため、いずれか 1 つの目標で訓練したネットワークから残りの目標もすべて定まる。本節では、標準的なガウス経路とそれらが共有する対数信号対雑音比（log signal-to-noise ratio、log-SNR）の時計を定義し、厳密なスコア上でアニーリング付きランジュバンサンプリングを検証する。さらに、条件付きフローマッチングと目標の変換辞書を導出し、3 モード混合分布における厳密な損失の下限と訓練済みネットワークを比較して検証する。
+ノイズ除去拡散確率モデル（denoising diffusion probabilistic model、DDPM）:cite:`ho2020denoising`、スコアベースモデル（score-based model）:cite:`song2019generative,song2021score`、フローマッチング :cite:`Lipman.Chen.BenHamu.ea.2022,Liu.Gong.Liu.2022,Albergo.Boffi.VandenEijnden.2023` はいずれも、最小二乗回帰によって $t \in [0, 1]$ の全レベルにわたる単一の時間条件付きネットワークを訓練する。一般的な訓練目標（クリーンな点 $\mathbf{x}_0$、ノイズ $\boldsymbol\epsilon$、スコア $\nabla \log p_t(\mathbf{x}_t)$、速度 $\dot\alpha_t \mathbf{x}_0 + \dot\sigma_t \boldsymbol\epsilon$、角速度 $\mathbf{v} = \alpha_t \boldsymbol\epsilon - \sigma_t \mathbf{x}_0$）はすべて、$\mathbf{x}_t$ と事後平均（posterior mean）$\hat{\mathbf{x}}_0(\mathbf{x}_t) = \mathbb{E}[\mathbf{x}_0 \mid \mathbf{x}_t]$ のアフィン関数であるため、いずれか 1 つの目標で訓練したネットワークから残りの目標もすべて定まる。本節では、標準的なガウス経路とそれらが共有する対数信号対雑音比（log signal-to-noise ratio、log-SNR）の時計を定義し、厳密なスコア上でアニーリング付きランジュバンサンプリングを検証する。さらに、条件付きフローマッチングと目標の変換辞書を導出し、3 モード混合分布における厳密な損失の下限と訓練済みネットワークを比較して検証する。
 
 <!--en:117b7e12-->
 ## データからノイズへの経路
@@ -143,7 +143,7 @@ $T = 1000$ のとき、この経路はどのようなステップ分散を与え
 対照実験では同じ $1{,}000$ ステップを最も細かいレベルだけに費やし、前節と同じステップサイズ $h = 0.05$ を用いる。このステップサイズは同じレベルにおけるラダーのステップより 200 倍大きく、谷を越える機会を対照実験に最大限与えている。どちらも同じ $2{,}000$ 個の点（$\mathcal{N}(\mathbf{0}, 9\mathbf{I})$ からのサンプル）から出発する。この考え方が正しければ、ラダーは重み $0.5$、$0.3$、$0.2$ の近くに到達し、対照実験はそれぞれ約 3 分の 1 になるはずである。
 
 <!--en:01b045a9-->
-ラダーは真の重みから約 $0.03$ 以内に収まり、どのモードからも遠く離れたはぐれ点はデータ自体の約 1% に対して 1〜2% にとどまる。一方、対照実験は各モードの周囲で適切な広がりを持つものの、初期点の重みである約 3 分の 1 ずつを保ったままである。モードの比率は平滑化された密度に谷がない粗いレベルで決まり、細かいレベルは各モードを先鋭化するだけである。拡散モデルも経路に沿って同じように役割を分担する。この実験にはネットワークが一切関与していないため、アイデアそのものだけを検証しており、この後で何か問題が生じるとすればそれはネットワークの責任である。
+ラダーは真の重みから約 $0.03$ 以内に収まり、どのモードからも遠く離れた逸脱サンプルはデータ自体の約 1% に対して 1〜2% にとどまる。一方、対照実験は各モードの周囲で適切な広がりを持つものの、初期点の重みである約 3 分の 1 ずつを保ったままである。モードの比率は平滑化された密度に谷がない粗いレベルで決まり、細かいレベルは各モードを先鋭化するだけである。拡散モデルも経路に沿って同じように役割を分担する。この実験にはネットワークが一切関与していないため、アイデアそのものだけを検証しており、この後で何か問題が生じるとすればそれはネットワークの責任である。
 
 <!--en:ecf581e1-->
 この*アニーリング付きランジュバン動力学*（annealed Langevin dynamics）は、この種の最初の生成器である :citet:`song2019generative` のノイズ条件付きスコアネットワーク（noise-conditional score network）のサンプリングに用いられた。単一のネットワークがノイズレベルを入力として受け取り、ラダーのすべてのレベルにおいて $\tilde\sigma_i^2$ で重み付けされたノイズ除去スコアマッチング（denoising score matching）によって訓練される（:numref:`sec_mdl-score-based-generative-modeling`）。そのレベル、ステップサイズ、ステップ数は手作業で設定されており、高次元ではその調整が微妙になる（演習問題 :exref:`ex_gaussian-paths-ladder-spacing`）。経路はこれら 10 個のレベルを連続体に置き換えるものであり、単一のネットワークがそのすべてを学習しなければならない。
@@ -170,7 +170,7 @@ $T = 1000$ のとき、この経路はどのようなステップ分散を与え
 混合分布に対しては、この場を厳密に求められる。モードが与えられれば $\mathbf{x}_0$ と $\boldsymbol\epsilon$ は $\mathbf{x}_t$ と結合ガウス分布に従うため、それぞれの条件付き平均は $\mathbf{x}_t$ の線形関数となり、`velocity` はそれらを各モードの事後確率で重み付けして平均する。
 
 <!--en:c7c18f28-->
-実データではこの場を計算できないが、学習することはできる。最小二乗法は条件付き平均を復元するため、条件付き期待値（conditional expectation）はその内部の量へ回帰することで学習できる。ノイズ除去スコアマッチングがスコアを復元したのもこの仕組みによる。速度に対してこの回帰を適用すると*条件付きフローマッチング*（conditional flow matching）損失が得られ、未知の周辺場への回帰とはネットワークに依存しない定数 $C$ だけしか違わない。
+実データではこの場を計算できないが、学習することはできる。最小二乗法は条件付き平均を復元するため、条件付き期待値はその内部の量へ回帰することで学習できる。ノイズ除去スコアマッチングがスコアを復元したのもこの仕組みによる。速度に対してこの回帰を適用すると*条件付きフローマッチング*（conditional flow matching）損失が得られ、未知の周辺場への回帰とはネットワークに依存しない定数 $C$ だけしか違わない。
 
 <!--en:83f84269-->
 両辺の最小点は一致するため、データ例ごとの速度で訓練したネットワークは周辺速度を学習する（証明は :numref:`sec_mdl-flow-matching` にある）。ノイズ除去器がスコア自体を必要としなかったのと同様に、周辺速度を学習するのに $\mathbf{u}_t$ を知る必要は一切ない。:numref:`fig_diffusion-blueprint` に混合分布における両方の見方を示す。$\mathbf{x}_t = \mathbf{x}$ を固定すると、線形経路の条件付き速度 $\boldsymbol\epsilon - \mathbf{x}_0$ は $(\mathbf{x} - \mathbf{x}_0)/t$ に等しくなり、図ではサンプラが進む方向であるその負号のベクトルを描いている。
@@ -191,7 +191,7 @@ $T = 1000$ のとき、この経路はどのようなステップ分散を与え
 ### 等価な目標
 
 <!--en:787aa193-->
-DDPM のネットワークはノイズ予測を行い、他のモデルにはクリーンな点を予測するものもある。この選択によってネットワークが学習するものは変わるのだろうか。固定された $\mathbf{x}_t$ においては、これらは異なる量ではない。:eqref:`eq_diffusion-gaussian-path` の両辺の事後平均をとると $\mathbf{x}_t = \alpha_t \hat{\mathbf{x}}_0 + \sigma_t \hat{\boldsymbol\epsilon}$（ただし $\hat{\boldsymbol\epsilon} = \mathbb{E}[\boldsymbol\epsilon \mid \mathbf{x}_t]$）が得られるため、一方が決まれば他方も定まる。
+DDPM のネットワークはノイズを予測し、他のモデルにはクリーンな点を予測するものもある。この選択によってネットワークが学習するものは変わるのだろうか。固定された $\mathbf{x}_t$ においては、これらは異なる量ではない。:eqref:`eq_diffusion-gaussian-path` の両辺の事後平均をとると $\mathbf{x}_t = \alpha_t \hat{\mathbf{x}}_0 + \sigma_t \hat{\boldsymbol\epsilon}$（ただし $\hat{\boldsymbol\epsilon} = \mathbb{E}[\boldsymbol\epsilon \mid \mathbf{x}_t]$）が得られるため、一方が決まれば他方も定まる。
 
 <!--en:174daa88-->
 スコアは同じ対象の 3 つ目の見方である。前節の Tweedie の公式によれば、$\mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}] = \tilde{\mathbf{x}} + \sigma^2 \nabla \log p_\sigma(\tilde{\mathbf{x}})$ が $\tilde{\mathbf{x}} = \mathbf{x}_0 + \sigma\boldsymbol\epsilon$ に対して成り立つ。クリーンな点の役割に $\alpha_t \mathbf{x}_0$ を、ノイズレベルに $\sigma_t$ を当てはめると $\alpha_t \hat{\mathbf{x}}_0 = \mathbf{x}_t + \sigma_t^2 \nabla \log p_t(\mathbf{x}_t)$ となり、スコアは次の式で表される。
@@ -242,7 +242,7 @@ DDPM の*単純損失*（simple loss）:cite:`ho2020denoising` はノイズへ�
 クリーンな点では $c_t = 1$、ノイズでは $c_t = -\alpha_t/\sigma_t$、線形経路の速度では $c_t = -1/t$ である。各目標の違いは、同一の事後分散（posterior variance）をどれだけ拡大するかという点にしかない。
 
 <!--en:7112c213-->
-データの近くではこの数値を解析的に見積もることができる。$t = 0.1$ ではノイズに比べてモード間の距離がまだ十分に離れているため、事後分布は単一のガウスモードの事後分布となり、1 座標あたりの分散は $s^2 \sigma_t^2 / (\alpha_t^2 s^2 + \sigma_t^2)$ となる。これに $c_t^2$ を掛けて 2 つの座標について足し合わせると、ノイズの下限 $2\alpha_t^2 s^2/(\alpha_t^2 s^2 + \sigma_t^2)$ と、線形経路における速度の下限 $2 s^2/(\alpha_t^2 s^2 + \sigma_t^2)$（ただし $\sigma_t = t$）が得られる。$s = 0.5$ のとき、VP 経路（$\alpha = 0.95$、$\sigma = 0.32$）のノイズの下限は約 $1.37$、線形経路（$\alpha = 0.9$、$\sigma = 0.1$）の速度の下限は $2.35$ となる。
+データの近くではこの数値を解析的に見積もれる。$t = 0.1$ ではノイズに比べてモード間の距離がまだ十分に離れているため、事後分布は単一のガウスモードの事後分布となり、1 座標あたりの分散は $s^2 \sigma_t^2 / (\alpha_t^2 s^2 + \sigma_t^2)$ となる。これに $c_t^2$ を掛けて 2 つの座標について足し合わせると、ノイズの下限 $2\alpha_t^2 s^2/(\alpha_t^2 s^2 + \sigma_t^2)$ と、線形経路における速度の下限 $2 s^2/(\alpha_t^2 s^2 + \sigma_t^2)$（ただし $\sigma_t = t$）が得られる。$s = 0.5$ のとき、VP 経路（$\alpha = 0.95$、$\sigma = 0.32$）のノイズの下限は約 $1.37$、線形経路（$\alpha = 0.9$、$\sigma = 0.1$）の速度の下限は $2.35$ となる。
 
 <!--en:e2a625ea-->
 次のセルでは 100 万個のサンプルを用いて、3 つの時刻および $t$ 全体の平均における各下限とその標準誤差を測定する。オラクルの誤差は $\mathbf{x}_t$ のあらゆる関数と無相関であるため、任意のネットワークの損失は下限と、ネットワークの予測およびオラクルの予測の平均二乗誤差の和に分解される。そこでこのセルでは、平均化ネットワークの下限に対する過剰損失をその距離として直接測定し（`excess` 列）、最後の $1{,}000$ ステップの訓練損失（`train loss` 列）と並べて表示する。最後の行では速度ネットワークを VP 経路上のノイズ予測器として読み取る。すなわち、`eps_from_velocity` が各点を対数信号対雑音比の等しい線形経路上の点へ移し、そこで速度ネットワークにクエリを送り、その出力を $\hat{\boldsymbol\epsilon}$ へと `x0_eps` で変換する。
@@ -272,7 +272,7 @@ $t = 0.1$ における下限は、単一モードによる解析的な見積も�
 <!--en:78362d2f-->
 1. **速度・ノイズ・クリーンな点の回帰目標。** 線形経路上で $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ の事後平均をとる。
     1. 周辺速度が $(\mathbf{x} - \hat{\mathbf{x}}_0)/t$ と $(\hat{\boldsymbol\epsilon} - \mathbf{x})/(1 - t)$ の両方に等しいことを示せ。
-    1. 最初の小問より、$\hat{\mathbf{x}}_0$ の誤差は $t$ で割られて速度に伝わり、$\hat{\boldsymbol\epsilon}$ の誤差は $1 - t$ で割られて伝わる。それぞれの予測が速度の算出元として不適切になるのは経路のどちらの端の近くか。また、このことからノイズモデルが $\alpha = 0$ で決してクエリされない理由をどのように説明できるか（コサイン経路上におけるすべての目標間の誤差伝播については :exref:`ex_mdl-flow-matching-transport-target-conditioning`（:numref:`sec_mdl-flow-matching-transport`）で扱う）。
+    1. 最初の小問より、$\hat{\mathbf{x}}_0$ の誤差は $t$ で割られて速度に伝わり、$\hat{\boldsymbol\epsilon}$ の誤差は $1 - t$ で割られて伝わる。それぞれの予測が速度の算出元として不適切になるのは経路のどちらの端の近くか。また、このことからノイズモデルが $\alpha = 0$ で決してクエリされない理由をどのように説明できるか（コサイン経路上におけるすべての目標間の誤差伝播については 演習問題 :exref:`ex_mdl-flow-matching-transport-target-conditioning`（:numref:`sec_mdl-flow-matching-transport`）で扱う）。
     1. $\mathbf{u}_{\boldsymbol\theta} = (\mathbf{x} - \hat{\mathbf{x}}_{0,\boldsymbol\theta})/t$ の速度損失がクリーンな点の損失 $\mathbb{E}\|\hat{\mathbf{x}}_{0,\boldsymbol\theta} - \mathbf{x}_0\|^2$ に重み $1/t^2$ を掛けたものに等しく、$\mathbf{u}_{\boldsymbol\theta} = (\hat{\boldsymbol\epsilon}_{\boldsymbol\theta} - \mathbf{x})/(1 - t)$ の速度損失がノイズ損失に重み $1/(1 - t)^2$ を掛けたものに等しいことを示せ。重みなしの 2 つの損失と比べたとき、フローマッチングはそれぞれどの時刻を重視しているか。
    :exlabel:`ex_gaussian-paths-prediction-targets`
 
@@ -291,7 +291,7 @@ $t = 0.1$ における下限は、単一モードによる解析的な見積も�
     1. $r = \|\mathbf{x}\|$（$\mathbf{x} \sim p_{\tilde\sigma}$）が $\mathbb{E}[r^2] = d\tilde\sigma^2$ および $\textrm{Var}[r^2] = 2d\tilde\sigma^4$ を満たすことを示し、$r$ が近似的に $\mathcal{N}(\tilde\sigma\sqrt d, \tilde\sigma^2/2)$（$d$ が大きいとき）に従うことを導け。
     1. レベル $i - 1$ を $p_{\tilde\sigma_{i-1}}$ のサンプルとともに離れた連鎖は、レベル $i$ に入るとき高い確率で区間 $\tilde\sigma_{i-1}(\sqrt d \pm 3/\sqrt 2)$ 内の半径にある。$p_{\tilde\sigma_i}$ がこの区間に割り当てる確率質量が $\Phi\big(\sqrt{2d}(q - 1) + 3q\big) - \Phi\big(\sqrt{2d}(q - 1) - 3q\big)$ であることを示せ（ただし $\Phi$ は標準正規分布の累積分布関数である）。この確率質量がゼロに近いと、ネットワークが訓練入力をほとんど見たことのない領域から連鎖がそのレベルを開始することになるのはなぜか。
     1. :citet:`Song.Ermon.2020` はこの確率質量が約 2 分の 1 になるように $q$ を選んでいる。$q$ を CIFAR-10 画像の次元 $d = 3072$ において求め、$\tilde\sigma = 50$ から $0.01$ までのレベル数を数えよ。これを同論文の CIFAR-10 モデルにおける $232$ レベルと比較せよ。
-    1. 最上位のレベルはモードを融合させるのに十分な粗さも備えていなければならない。$\pm\mu$ に位置し分散 $v$ を持つ 2 つの等しいガウス成分が単一のモードを持つための必要十分条件は $\mu^2 \le v$ である（:exref:`ex_mdl-fokker-planck-probability-flow-mode-merging`（:numref:`sec_mdl-fokker-planck-probability-flow`））。この基準を混合分布の下側 2 つのモードに適用して両者が融合するノイズレベルを見積もり、ラダーの最上位レベルである $3$ と比較せよ。
+    1. 最上位のレベルはモードを融合させるのに十分な粗さも備えていなければならない。$\pm\mu$ に位置し分散 $v$ を持つ 2 つの等しいガウス成分が単一のモードを持つための必要十分条件は $\mu^2 \le v$ である（演習問題 :exref:`ex_mdl-fokker-planck-probability-flow-mode-merging`（:numref:`sec_mdl-fokker-planck-probability-flow`））。この基準を混合分布の下側 2 つのモードに適用して両者が融合するノイズレベルを見積もり、ラダーの最上位レベルである $3$ と比較せよ。
    :exlabel:`ex_gaussian-paths-ladder-spacing`
 
 <!--en:827c8cfd-->
@@ -312,7 +312,7 @@ $t = 0.1$ における下限は、単一モードによる解析的な見積も�
 [ディスカッション](https://d2l.discourse.group/t/36888)
 
 <!--en:790b9f7c-->
-ガウス確率経路：拡散とフローマッチング<br>**VP・線形・コサインスケジュール · 対数信号対雑音比の時計 · アニーリング付きランジュバンラダー · 条件付きフローマッチング · 目標の辞書 · 損失の下限**
+ガウス確率経路：拡散とフローマッチング<br>**VP・線形・コサインスケジュール・対数信号対雑音比の時計・アニーリング付きランジュバンラダー・条件付きフローマッチング・目標の辞書・損失の下限**
 
 <!--en:e9c23ed7-->
 ::: {.slide title="なぜ連続的なノイズレベルが必要か"}
@@ -342,7 +342,7 @@ $t = 0.1$ における下限は、単一モードによる解析的な見積も�
 - **単一の細かいレベル（$1{,}000$ ステップ、$\tilde\sigma = 0.05$）：**連鎖は初期モードに閉じ込められたままとなり、均等な重み $\approx [0.33, 0.33, 0.33]$ を返す
 
 <!--en:f82645c9-->
-- **10 段階のアニーリング（$10 \times 100$ ステップ）：**粗いレベルが平滑化された谷を越えて混合し、細かいレベルが各モードを先鋭化することで、$[0.50, 0.30, 0.20]$ を誤差 $\pm 0.03$ 以内、はぐれ点 $\approx 1.5\%$ で復元する
+- **10 段階のアニーリング（$10 \times 100$ ステップ）：**粗いレベルが平滑化された谷を越えて混合し、細かいレベルが各モードを先鋭化することで、$[0.50, 0.30, 0.20]$ を誤差 $\pm 0.03$ 以内、逸脱サンプル $\approx 1.5\%$ で復元する
 
 <!--en:8f8e15ee-->
 - **ラダーから連続経路へ移行する理由：**高次元において離散レベル $\tilde\sigma_i$ とステップサイズ $h_i$ を手作業で調整するのは不安定であり、連続経路 $t \in [0, 1]$ はラダーを滑らかな常微分方程式（ODE）や確率微分方程式（SDE）に置き換える
@@ -527,16 +527,16 @@ VP 経路上の $\mathbf{x} = (0.5, -0.5)$、時刻 $t = 0.5$（$\alpha_t = 0.28
 | 生成モデル族 | 順方向の経路 | 回帰目標 | ノイズ除去スコアマッチングとの関係 |
 
 <!--en:9e9beb07-->
-| **NCSN** (Song & Ermon, 2019) | VE（$\alpha_t = 1, \tilde\sigma_i$） | スコア $-\boldsymbol\epsilon/\tilde\sigma_i$ | $\tilde\sigma_i^2$ で重み付けし、損失は $\mathbb{E}\|\tilde\sigma_i\mathbf{s}_{\boldsymbol\theta} + \boldsymbol\epsilon\|^2$ |
+| **NCSN**（Song & Ermon, 2019） | VE（$\alpha_t = 1, \tilde\sigma_i$） | スコア $-\boldsymbol\epsilon/\tilde\sigma_i$ | $\tilde\sigma_i^2$ で重み付けし、損失は $\mathbb{E}\|\tilde\sigma_i\mathbf{s}_{\boldsymbol\theta} + \boldsymbol\epsilon\|^2$ |
 
 <!--en:8ef92214-->
-| **DDPM** (Ho et al., 2020) | VP（$\alpha_t^2 + \sigma_t^2 = 1$） | ノイズ $\boldsymbol\epsilon$ | $L_{\textrm{simple}} = \mathbb{E}\|\boldsymbol\epsilon - \boldsymbol\epsilon_{\boldsymbol\theta}(\mathbf{x}_t, t)\|^2 = \mathbb{E}\big[\sigma_t^2\|\mathbf{s}_{\boldsymbol\theta} + \boldsymbol\epsilon/\sigma_t\|^2\big]$ |
+| **DDPM**（Ho et al., 2020） | VP（$\alpha_t^2 + \sigma_t^2 = 1$） | ノイズ $\boldsymbol\epsilon$ | $L_{\textrm{simple}} = \mathbb{E}\|\boldsymbol\epsilon - \boldsymbol\epsilon_{\boldsymbol\theta}(\mathbf{x}_t, t)\|^2 = \mathbb{E}\big[\sigma_t^2\|\mathbf{s}_{\boldsymbol\theta} + \boldsymbol\epsilon/\sigma_t\|^2\big]$ |
 
 <!--en:9d0564c8-->
-| **$\mathbf{v}$ 予測** (Salimans & Ho, 2022) | コサイン VP（$\cos\frac{\pi t}{2}$） | 角速度 $\mathbf{v} = \alpha_t\boldsymbol\epsilon - \sigma_t\mathbf{x}_0$ | $(2/\pi)\,\mathbf{u}_t$ に等しく、$\alpha_1 = 0$ でも良条件 |
+| **$\mathbf{v}$ 予測**（Salimans & Ho, 2022） | コサイン VP（$\cos\frac{\pi t}{2}$） | 角速度 $\mathbf{v} = \alpha_t\boldsymbol\epsilon - \sigma_t\mathbf{x}_0$ | $(2/\pi)\,\mathbf{u}_t$ に等しく、$\alpha_1 = 0$ でも良条件 |
 
 <!--en:b0307b42-->
-| **フローマッチング** (Lipman et al., 2022) | 線形（$1 - t, t$） | 速度 $\boldsymbol\epsilon - \mathbf{x}_0$ | $\frac{1}{(1-t)^2}\|\hat{\boldsymbol\epsilon} - \boldsymbol\epsilon\|^2$ に等しく、直線経路に沿って一定速度 |
+| **フローマッチング**（Lipman et al., 2022） | 線形（$1 - t, t$） | 速度 $\boldsymbol\epsilon - \mathbf{x}_0$ | $\frac{1}{(1-t)^2}\|\hat{\boldsymbol\epsilon} - \boldsymbol\epsilon\|^2$ に等しく、直線経路に沿って一定速度 |
 
 <!--en:36de75c4-->
 ::: {.slide title="目標および時刻ごとの解析的な損失の下限"}
@@ -581,10 +581,10 @@ $10^6$ 個のモンテカルロサンプルを用い、訓練済みの線形速�
 - **罠 3：有限データセットの暗記：**$N$ 点の小さなデータセットにおける経験最適解は $N$ 個のディラックのデルタ質量の厳密な事後平均となり、訓練例をそのまま暗記する（演習問題 17.2.5）。ニューラルネットワークが汎化するのは、アーキテクチャの帰納バイアスが空間全体にわたって速度場を平滑化するためである
 
 <!--en:16e1ee8b-->
-::: {.slide title="理解度チェック：対数信号対雑音比の時計と目標の変換"}
+::: {.slide title="概念チェック：対数信号対雑音比の時計と目標の変換"}
 
 <!--en:929b7671-->
-[理解度の確認]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:9db8c264-->
 ガウス確率経路と目標の辞書についての理解を確かめよう
@@ -614,7 +614,7 @@ $10^6$ 個のモンテカルロサンプルを用い、訓練済みの線形速�
 ::: {.slide title="まとめ：ガウス経路と等価な目標"}
 
 <!--en:c5a222f8-->
-[重要ポイント]{.kicker}
+[要点]{.kicker}
 
 <!--en:d35f4855-->
 | 概念・経路 | 数学的定義 | 主要な性質・不変量 | 拡散モデルにおける実用的役割 |

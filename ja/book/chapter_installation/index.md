@@ -56,7 +56,7 @@ Windows では、File Explorer または PowerShell を使って `.zip` アー�
 Apple Silicon 搭載の Mac で MXNet を実行する場合は、代わりに macOS 専用のロックファイルと同期する。
 
 <!--en:ea000e91-->
-Linux 上の MXNet では、`pylock.cpu.toml` は Linux `x86-64` 用の wheel として、本プロジェクトで[メンテナンスされている MXNet 2.0 リリース](https://github.com/smolix/mxnet/releases/tag/mxnet-2.0.0.zombie.1)で配布されているものを使用する。なお、MXNet のビルドは Linux（`x86-64`）および macOS（Apple Silicon）向けにのみ提供されている。Windows では、PyTorch、JAX、TensorFlow を使用するか、ホスト型のクラウド環境でノートブックを実行されたい。PyTorch、JAX、TensorFlow については、`pylock.cpu.toml` がオペレーティングシステムとアーキテクチャに適したパッケージを自動的に選択する。
+Linux 上の MXNet では、`pylock.cpu.toml` は Linux `x86-64` 用の wheel として、本プロジェクトで[メンテナンスされている MXNet 2.0 リリース](https://github.com/smolix/mxnet/releases/tag/mxnet-2.0.0.zombie.1)で配布されているものを使用する。なお、MXNet のビルドは Linux（`x86-64`）および macOS（Apple Silicon）向けにのみ提供されている。Windows では、PyTorch、JAX、TensorFlow を使用するか、ホスト型のクラウド環境でノートブックを実行してほしい。PyTorch、JAX、TensorFlow については、`pylock.cpu.toml` がオペレーティングシステムとアーキテクチャに適したパッケージを自動的に選択する。
 
 <!--en:4d95a546-->
 環境の同期が完了したら、JupyterLab を起動する。
@@ -92,7 +92,7 @@ CPU から GPU へ切り替えるために別の仮想環境を用意する必�
 * **MXNet：**メンテナンス版の CUDA 13.3 ビルド（`smolix/mxnet` 提供）
 
 <!--en:47e45ce5-->
-GPU のソフトウェアスタックはオペレーティングシステム、カーネルドライバ、GPU アーキテクチャに依存するため、バージョン固定済みのロックファイルが使用中のマシンの要件と異なる場合がある。`pylock.gpu.toml` がハードウェアや OS に合わない場合は、[PyTorch](https://pytorch.org/get-started/locally/)、[JAX](https://docs.jax.dev/en/latest/installation.html)、または [TensorFlow](https://www.tensorflow.org/install/pip) の公式インストールガイドを参照されたい。序盤の章では CPU ロックファイルを使用し、本書の後半で計算負荷の高い章に進んだ段階で、ホスト型ノートブック（:numref:`sec_hosted_notebooks`）やクラウド GPU インスタンス（:numref:`sec_cloud_instances`）に切り替えることもいつでも可能である。
+GPU のソフトウェアスタックはオペレーティングシステム、カーネルドライバ、GPU アーキテクチャに依存するため、バージョン固定済みのロックファイルが使用中のマシンの要件と異なる場合がある。`pylock.gpu.toml` がハードウェアや OS に合わない場合は、[PyTorch](https://pytorch.org/get-started/locally/)、[JAX](https://docs.jax.dev/en/latest/installation.html)、または [TensorFlow](https://www.tensorflow.org/install/pip) の公式インストールガイドを参照してほしい。序盤の章では CPU ロックファイルを使用し、本書の後半で計算負荷の高い章に進んだ段階で、ホスト型ノートブック（:numref:`sec_hosted_notebooks`）やクラウド GPU インスタンス（:numref:`sec_cloud_instances`）に切り替えることもいつでも可能である。
 
 <!--en:707e075f-->
 ## インストールの確認
@@ -143,4 +143,4 @@ MXNet の配列モジュールは NumPy API を模しているため、`mnp` と
 ノートブックの `.zip` アーカイブにはすべてのノートブック、計算済みのセル出力、および図が含まれているが、大規模な訓練データセットや事前学習済みモデルの重みは同梱されていない。その代わり、ノートブックは初回使用時にこれらのアセットを自動的にダウンロードし、ローカルのキャッシュディレクトリに保存する。そのため、ノートブックを読んで保存済みの出力を確認する作業は完全にオフラインでできるが、データを使用するノートブックを実行するにはインターネット接続と追加のディスク容量が必要になる。
 
 <!--en:a9822b41-->
-最後に、本書後半の一部の発展的な章では、一般的なノートパソコンが備える以上のメモリや計算資源が必要になる点に留意されたい。基礎的な章では CPU 環境から始め、処理負荷に応じてローカル GPU やクラウドマシンへ移行するとよい。深層学習用の専用ハードウェアの購入を検討している場合は、:numref:`sec_hardware_buyers` に選ぶ際のポイントをまとめた実践的なガイドがある。
+最後に、本書後半の一部の発展的な章では、一般的なノートパソコンが備える以上のメモリや計算資源が必要になる点に留意してほしい。基礎的な章では CPU 環境から始め、処理負荷に応じてローカル GPU やクラウドマシンへ移行するとよい。深層学習用の専用ハードウェアの購入を検討している場合は、:numref:`sec_hardware_buyers` に選ぶ際のポイントをまとめた実践的なガイドがある。

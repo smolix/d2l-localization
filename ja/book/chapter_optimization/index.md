@@ -66,7 +66,7 @@
 
 <!--en:d4d47dfd-->
 - **2. ステップサイズスケジュール $\eta_t$（§{sec_scheduler}）：**
-  - ウォームアップ中に $\eta_t$ を引き上げて $2/\eta_0$ 未満へ誘導し、高い移動バジェット $B_T = \sum_t \eta_t$ を維持したのち $\eta_T \to 0$ へ減衰させる
+  - ウォームアップ中に $\eta_t$ を引き上げて $2/\eta_0$ 未満へ誘導し、高い移動予算 $B_T = \sum_t \eta_t$ を維持したのち $\eta_T \to 0$ へ減衰させる
 
 <!--en:347a23e7-->
 - **3. バッチサイズ、幅スケーリング、安全策（§{sec_batch_size}〜§{num:sec_practice}）：**
@@ -103,7 +103,7 @@
 
 <!--en:4f271e46-->
 - **スケジュール、スケーリング、実運用（§{sec_scheduler}〜§{num:sec_practice}）：**
-  - ウォームアップ + WSD・コサインのバジェット $B_T$、臨界バッチサイズ $b_{\text{noise}} = \frac{\operatorname{tr}\boldsymbol{\Sigma}}{\|\nabla f\|^2}$、$\mu\text{P}$ の隠れ層学習率 $\eta/m$、クリッピング（$\theta=1$）、重み EMA
+  - ウォームアップ + WSD・コサインの予算 $B_T$、臨界バッチサイズ $b_{\text{noise}} = \frac{\operatorname{tr}\boldsymbol{\Sigma}}{\|\nabla f\|^2}$、$\mu\text{P}$ の隠れ層学習率 $\eta/m$、クリッピング（$\theta=1$）、重み EMA
 
 <!--en:223f6751-->
 ::: {.slide title="第 §{num:chap_optimization} 章と数学付録の読み進め方"}
@@ -125,4 +125,4 @@
   - ハイパーパラメータの選択に直結する簡潔な導出は本文中で示し、完全な収束証明と凸解析は**第 §{num:chap_mdl-optimization} 章（*深層学習のための数学：最適化*）**に収録する
 
 <!--en:f508964c-->
-**次節（§{sec_gd} ランドスケープと勾配降下法）：**方向別の曲率と条件数 $\kappa = \lambda_{\max}/\lambda_{\min}$ が、安定な最大ステップサイズと安定性の縁をどのように決定するかを見る。
+**次節（§{sec_gd} ランドスケープと勾配降下法）：**方向別の曲率と条件数 $\kappa = \lambda_{\max}/\lambda_{\min}$ が、安定な最大ステップサイズと安定性の縁をどのように決定するかを見る

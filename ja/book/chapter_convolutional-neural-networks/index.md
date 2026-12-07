@@ -11,13 +11,13 @@
 ![6 つの受容野フィルタと自然画像に対するその応答（:citet:`Field.1987` より改変）。左のパネルはフィルタ、中央のパネルは入力画像、右のパネルは各フィルタのサイズに比例した間隔でサンプリングされたフィルタ応答を示す。異なるフィルタは、それぞれ異なる局所的なエッジパターンに応答する。](../img/field-visual.png)
 
 <!--en:b6ce82d4-->
-これらの知見に触発され、Fukushima の Neocognitron :cite:`Fukushima.1980` は局所的な検出器を空間全体にわたって繰り返される階層的な層へと組織化し、続いて LeCun らは手書きの郵便番号を認識するために、そのようなアーキテクチャを誤差逆伝播法（backpropagation）によってエンドツーエンドで訓練する方法を示した :cite:`LeCun.Boser.Denker.ea.1989,LeCun.Jackel.Bottou.ea.1995`。さらに、訓練された視覚ネットワークのより深い層は、霊長類の視覚経路における高次の段階と表現上の類似性さえ示す :cite:`Kuzovkin.Vicente.Petton.ea.2018`。もっとも、生物学が果たしたのはアーキテクチャ上の着想を与える役割であり、シリコン上の計算に対する設計図ではなかった。
+これらの知見に触発され、Fukushima の Neocognitron :cite:`Fukushima.1980` は局所的な検出器を空間全体にわたって繰り返される階層的な層へと組織化し、続いて LeCun らは手書きの郵便番号を認識するために、そのようなアーキテクチャを誤差逆伝播法によってエンドツーエンドで訓練する方法を示した :cite:`LeCun.Boser.Denker.ea.1989,LeCun.Jackel.Bottou.ea.1995`。さらに、訓練された視覚ネットワークのより深い層は、霊長類の視覚経路における高次の段階と表現上の類似性さえ示す :cite:`Kuzovkin.Vicente.Petton.ea.2018`。もっとも、生物学が果たしたのはアーキテクチャ上の着想を与える役割であり、シリコン上の計算に対する設計図ではなかった。
 
 <!--en:65cf35a0-->
 これらのアーキテクチャの中核にあるのが*畳み込み層*（convolutional layer）であり、共有された小さな重みのカーネルを画像のあらゆる近傍にわたってスライドさせる。各出力ユニットは近くのピクセルのみに依存し、入力を平行移動させれば出力もそのまま平行移動する。これにより、局所性（locality）と平行移動同変性（translation equivariance）をネットワークに直接組み込みつつ、パラメータ数を何桁も削減できる。こうした*畳み込みニューラルネットワーク*（convolutional neural network、CNN）は、ImageNet における分水嶺となるブレークスルーを牽引し :cite:`Deng.Dong.Socher.ea.2009,Krizhevsky.Sutskever.Hinton.2012`、ビジョン Transformer（:numref:`chap_transformers`）と並んで今なおコンピュータビジョンの礎であり続けている。
 
 <!--en:d976ee85-->
-本章では、3 つのステップで第一原理から CNN を導出し構築する。まず、全結合層に局所性と平行移動同変性を課すと、線形演算としては畳み込み（convolution）が唯一の選択肢になることを示す（:numref:`sec_why-conv`）。続いて 2 次元の相互相関（cross-correlation）を実装し、勾配降下法（gradient descent）によってエッジ検出カーネルを学習させ、畳み込みを行列積へと書き換え（*im2col*）、層を積み重ねることで受容野がどのように広がるかをたどる（:numref:`sec_conv_layer`）。次に、パディング・ストライド・ダイレーション（:numref:`sec_padding`）、マルチチャネルのフィルタバンクと $1 \times 1$ ボトルネック（:numref:`sec_channels`）、および局所プーリングとグローバルプーリング（:numref:`sec_pooling`）を通じて、空間解像度、視野、特徴の表現容量を制御する。最後に、これらの要素を LeNet（:numref:`sec_lenet`）へと組み立て、Fashion-MNIST 上で MLP と比較し、学習された最初の層のフィルタを観察する。さらに、対称性から MLP の正解率は変化しないピクセルシャッフル画像上で LeNet を再訓練することで、空間的な帰納バイアス（inductive bias）の寄与を切り分ける。現代の深層畳み込みアーキテクチャは、続く :numref:`chap_modern_cnn` で扱う。
+本章では、3 つのステップで第一原理から CNN を導出し構築する。まず、全結合層に局所性と平行移動同変性を課すと、線形演算としては畳み込み（convolution）が唯一の選択肢になることを示す（:numref:`sec_why-conv`）。続いて 2 次元の相互相関（cross-correlation）を実装し、勾配降下法によってエッジ検出カーネルを学習させ、畳み込みを行列積へと書き換え（*im2col*）、層を積み重ねることで受容野がどのように広がるかをたどる（:numref:`sec_conv_layer`）。次に、パディング・ストライド・ダイレーション（:numref:`sec_padding`）、多チャネルのフィルタバンクと $1 \times 1$ ボトルネック（:numref:`sec_channels`）、および局所プーリングとグローバルプーリング（:numref:`sec_pooling`）を通じて、空間解像度、視野、特徴の表現容量を制御する。最後に、これらの要素を LeNet（:numref:`sec_lenet`）へと組み立て、Fashion-MNIST 上で MLP と比較し、学習された最初の層のフィルタを観察する。さらに、対称性から MLP の正解率は変化しないピクセルシャッフル画像上で LeNet を再訓練することで、空間的な帰納バイアス（inductive bias）の寄与を切り分ける。現代の深層畳み込みアーキテクチャは、続く :numref:`chap_modern_cnn` で扱う。
 
 <!--en:5dd576ec-->
 ## 参考資料と関連文献 {.unnumbered}
@@ -50,7 +50,7 @@
 **チュートリアル・解説記事・インタラクティブ教材**
 
 <!--en:40460908-->
-- [A guide to convolution arithmetic for deep learning (Dumoulin & Visin, 2016)](https://arxiv.org/abs/1603.07285)：無料、付属の[アニメーション](https://github.com/vdumoulin/conv_arithmetic)あり。パディング、ストライド、ダイレーション、転置畳み込みの視覚的なリファレンスである（:numref:`sec_padding`）。
+- [A guide to convolution arithmetic for deep learning (Dumoulin & Visin, 2016)](https://arxiv.org/abs/1603.07285)：無料、付属の[アニメーション](https://github.com/vdumoulin/conv_arithmetic)あり。深層学習におけるパディング、ストライド、ダイレーション、転置畳み込みの視覚的なリファレンスである（:numref:`sec_padding`）。
 
 <!--en:058c280d-->
 - [CNN Explainer (Wang et al., Polo Club)](https://poloclub.github.io/cnn-explainer/)：活性化値、カーネル、受容野をブラウザ上で対話的に確認できる畳み込みネットワークの可視化ツールである（:numref:`sec_channels`、:numref:`sec_lenet`）。
@@ -140,7 +140,7 @@ Hubel と Wiesel は、初期視覚野のニューロンが局所的な*受容�
 - **解像度に依存しない重み：**$3 \times 3$ の RGB から 64 チャネルへのステムは、任意の画像解像度で $1{,}792$ 個のパラメータを使用し、$1 \times 1$ ボトルネックは深い層における $3 \times 3$ のコストを $8.5\times$ 圧縮する
 
 <!--en:f4667bb8-->
-- **空間的な到達範囲と位置ずれ耐性：**ストライド $(2,2,1)$ またはダイレーション $(1,2,4)$ により 3 層の到達範囲は $r=7$ から $r=15$ へ倍増し、$2 \times 2$ プーリングは 1 px のずれの $50\%$ を吸収する
+- **空間的な到達範囲とシフト耐性：**ストライド $(2,2,1)$ またはダイレーション $(1,2,4)$ により 3 層の到達範囲は $r=7$ から $r=15$ へ倍増し、$2 \times 2$ プーリングは 1 px のずれの $50\%$ を吸収する
 
 <!--en:e3569e2a-->
 - **LeNet の計算資源の内訳：**畳み込み層が保持する重みは全体の $4.2\%$ にすぎないが、MAC 演算の $85.9\%$ を実行する

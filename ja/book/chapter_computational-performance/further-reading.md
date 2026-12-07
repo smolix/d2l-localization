@@ -2,7 +2,7 @@
 # 関連文献
 
 <!--en:cfd5025b-->
-本章の各節では、それぞれの考え方について代表的な例を 1 つずつ扱ってきた。すなわち、1 つのメモリ帯域幅を持つ 1 つのルーフライン、1 基の GPU とそのリンク、フレームワークごとに 1 つのコンパイラ、1 枚のカード上でメモリを節約する 3 つの方法、1 つの集合通信アルゴリズム（collective algorithm）、モデルの状態を GPU 間で分割する 1 つの方法、そして 1 台のマシン上で高速化した 1 つの Transformer である。オープンアクセスの 2 冊の書籍が、本章全体の格好の伴侶となる。『[How to Scale Your Model](https://jax-ml.github.io/scaling-book/)』（Austin et al., 2025）は TPU と GPU におけるルーフライン、シャーディング記法、および集合通信のコストを導出しており、『[The Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook)』（Hugging Face, 2025）はメモリバジェット、データ並列、ZeRO、およびマルチノード並列性を実測値とともに概説している。:numref:`sec_perf_model` の 3 つのレジームに関する手短な入門としては、Horace He のエッセイ :cite:`He.2022` が参考になる。
+本章の各節では、それぞれの考え方について代表的な例を 1 つずつ扱ってきた。すなわち、1 つのメモリ帯域幅を持つ 1 つのルーフライン、1 基の GPU とそのリンク、フレームワークごとに 1 つのコンパイラ、1 枚のカード上でメモリを節約する 3 つの方法、1 つの集団通信アルゴリズム（collective algorithm）、モデルの状態を GPU 間で分割する 1 つの方法、そして 1 台のマシン上で高速化した 1 つの Transformer である。オープンアクセスの 2 冊の書籍が、本章全体の格好の伴侶となる。『[How to Scale Your Model](https://jax-ml.github.io/scaling-book/)』（Austin et al., 2025）は TPU と GPU におけるルーフライン、シャーディング記法、および集団通信のコストを導出しており、『[The Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook)』（Hugging Face, 2025）はメモリバジェット、データ並列、ZeRO、およびマルチノード並列性を実測値とともに概説している。:numref:`sec_perf_model` の 3 つのレジームに関する手短な入門としては、Horace He のエッセイ :cite:`He.2022` が参考になる。
 
 <!--en:300df661-->
 ## 計測とモデル化
@@ -80,7 +80,7 @@
 ### エクスポートと初期のグラフ設計
 
 <!--en:5ae5488c-->
-キャプチャされたグラフは Python の外部でも実行できる。`torch.export` はグラフブレイクを一切許さずに厳密な全体グラフをキャプチャし、JIT コンパイルされた JAX 関数はモバイル、Web、およびサービング用ランタイムへのデプロイに向けて StableHLO へと変換（lowering）される。Theano :cite:`Bergstra.Breuleux.Bastien.ea.2010` や TensorFlow 1 :cite:`Abadi.Barham.Chen.ea.2016` といった初期のフレームワークでは、ユーザーが静的なシンボリックグラフを明示的に構築する必要があったが、トレーシングコンパイラは通常の即時実行（eager）コードから同じプログラム全体のグラフを復元する :cite:`Frostig.Johnson.Leary.2018`。
+キャプチャされたグラフは Python の外部でも実行できる。`torch.export` はグラフブレークを一切許さずに厳密な全体グラフをキャプチャし、JIT コンパイルされた JAX 関数はモバイル、Web、およびサービング用ランタイムへのデプロイに向けて StableHLO へとローワリング（lowering）される。Theano :cite:`Bergstra.Breuleux.Bastien.ea.2010` や TensorFlow 1 :cite:`Abadi.Barham.Chen.ea.2016` といった初期のフレームワークでは、ユーザーが静的なシンボリックグラフを明示的に構築する必要があったが、トレーシングコンパイラは通常の即時実行（eager）コードから同じプログラム全体のグラフを復元する :cite:`Frostig.Johnson.Leary.2018`。
 
 <!--en:243c0297-->
 ## メモリ
@@ -113,7 +113,7 @@
 ## 通信とスケール
 
 <!--en:850e4cd9-->
-### リングを超える集合通信アルゴリズム
+### リングを超える集団通信アルゴリズム
 
 <!--en:7e0cc107-->
 リング allreduce（:numref:`subsec_mg-ring`）は移動する総バイト数を最小化するが、$2(k-1)$ 回の逐次ホップを要する。ツリーアルゴリズムはホップ数を $\log_2 k$ のオーダーに抑え、NCCL は相補的な 2 つの二分木を組み合わせることで、すべてのデバイスが一方の木では葉となり、もう一方の木では内部ノードとなるようにしている。$k$ が 2 のべき乗のとき、再帰的半減・倍増法（recursive halving and doubling）はリングと同じバイト通信量を $2\log_2 k$ ステップで達成する :cite:`Thakur.Rabenseifner.Gropp.2005`。
@@ -122,7 +122,7 @@
 ### パラメータサーバーと非同期更新
 
 <!--en:20c318c1-->
-集合通信ライブラリが標準となる以前、分散訓練ではパラメータサーバー上で勾配を集約し :cite:`Dean.Corrado.Monga.ea.2012,Li.Andersen.Park.ea.2014`、非同期更新やローカル SGD を支えていた :cite:`Stich.2019`。古い勾配（stale gradient）は最適化のダイナミクスを変化させてしまうため、現在では密なモデルに対して同期型の allreduce や ZeRO（:cite:`Li.Zhao.Varma.ea.2020,Rajbhandari.Rasley.Ruwase.ea.2020`）が標準となっている一方、巨大な疎の推薦テーブル（:numref:`chap_recsys`）では依然としてパラメータサーバーが広く使われている。
+集団通信ライブラリが標準となる以前、分散訓練ではパラメータサーバー上で勾配を集約し :cite:`Dean.Corrado.Monga.ea.2012,Li.Andersen.Park.ea.2014`、非同期更新やローカル SGD を支えていた :cite:`Stich.2019`。古い勾配（stale gradient）は最適化のダイナミクスを変化させてしまうため、現在では密なモデルに対して同期型の allreduce や ZeRO（:cite:`Li.Zhao.Varma.ea.2020,Rajbhandari.Rasley.Ruwase.ea.2020`）が標準となっている一方、巨大な疎の推薦テーブル（:numref:`chap_recsys`）では依然としてパラメータサーバーが広く使われている。
 
 <!--en:8defd137-->
 ### 並列化インターフェースと単一マシンを超える拡張

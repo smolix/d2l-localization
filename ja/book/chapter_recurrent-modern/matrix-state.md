@@ -41,10 +41,10 @@
 誤差ゼロの厳密な読み出しには互いに直交するキーが必要だが、$\mathbb{R}^{d_k}$ にはそのようなキーは高々 $d_k$ 個しか存在しない。ランダムな単位キーについては、期待される干渉の大きさを厳密に計算できる。
 
 <!--en:85b1d5a3-->
-**命題：**$\mathbf{k}_1, \ldots, \mathbf{k}_n$ を $\mathbb{R}^{d_k}$ の単位球面上の一様分布に独立に従うベクトルとし、$\mathbf{v}_1, \ldots, \mathbf{v}_n \in \mathbb{R}^{d_v}$ をキーとは独立に選ばれた単位ベクトル（unit vector）とする。このとき、保存された任意のキーにおける期待二乗検索誤差は次の式で与えられる。
+**命題。** $\mathbf{k}_1, \ldots, \mathbf{k}_n$ を $\mathbb{R}^{d_k}$ の単位球面上の一様分布に独立に従うベクトルとし、$\mathbf{v}_1, \ldots, \mathbf{v}_n \in \mathbb{R}^{d_v}$ をキーとは独立に選ばれた単位ベクトル（unit vector）とする。このとき、保存された任意のキーにおける期待二乗検索誤差は次の式で与えられる。
 
 <!--en:e5f1234f-->
-**証明：**$\sum_{i \neq j} (\mathbf{k}_i^\top \mathbf{k}_j)\mathbf{v}_i$ の二乗ノルムを展開すると、$i \neq l$ の交差項は期待値をとると消える。なぜなら、$\mathbf{k}_j$ を条件付けたとき、$\mathbf{k}_i^\top \mathbf{k}_j$ と $\mathbf{k}_l^\top \mathbf{k}_j$ は独立で平均がゼロだからである。$\|\mathbf{v}_i\|^2 = 1$ より、$n - 1$ 個の対角項 $\mathbb{E}[(\mathbf{k}_i^\top \mathbf{k}_j)^2]$ が残る。$\mathbb{R}^{d_k}$ の単位球面の回転対称性より、$\mathbf{k}_i$ の各座標の二乗期待値は $1/d_k$ であるため、$\mathbb{E}[(\mathbf{k}_i^\top \mathbf{k}_j)^2] = 1/d_k$ となる。干渉する $n - 1$ 個のペアについて和をとれば $(n - 1)/d_k$ が得られる。$\blacksquare$
+**証明。** $\sum_{i \neq j} (\mathbf{k}_i^\top \mathbf{k}_j)\mathbf{v}_i$ の二乗ノルムを展開すると、$i \neq l$ の交差項は期待値をとると消える。なぜなら、$\mathbf{k}_j$ を条件付けたとき、$\mathbf{k}_i^\top \mathbf{k}_j$ と $\mathbf{k}_l^\top \mathbf{k}_j$ は独立で平均がゼロだからである。$\|\mathbf{v}_i\|^2 = 1$ より、$n - 1$ 個の対角項 $\mathbb{E}[(\mathbf{k}_i^\top \mathbf{k}_j)^2]$ が残る。$\mathbb{R}^{d_k}$ の単位球面の回転対称性より、$\mathbf{k}_i$ の各座標の二乗期待値は $1/d_k$ であるため、$\mathbb{E}[(\mathbf{k}_i^\top \mathbf{k}_j)^2] = 1/d_k$ となる。干渉する $n - 1$ 個のペアについて和をとれば $(n - 1)/d_k$ が得られる。$\blacksquare$
 
 <!--en:fde9db7b-->
 なお、検索誤差は負荷率 $(n - 1)/d_k$ にのみ依存し、ペアが*いつ*書き込まれたかには依存しない。つまり、加法的なメモリがペアを失う原因は、時間経過ではなく過密である。
@@ -472,10 +472,10 @@ $T$ 個のトークンを $T/m$ 個のチャンク（各チャンクの長さ $m
 - **加法的更新による上書きの欠陥：**$\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{v}_t \mathbf{k}_t^\top$ は外積を*加算する*だけなので、既存のキー $\mathbf{k}$ を新しい値 $\mathbf{v}^{\text{new}}$ に束縛すると古い値と新しい値の重ね合わせが返る。行列状態に**書き込む前に読み出す**ことを学習させるのが §{sec_deltanet} の目標である
 
 <!--en:3245cd82-->
-::: {.slide title="理解度チェック：容量・チャンクメモリ・双対性"}
+::: {.slide title="概念チェック：容量・チャンクメモリ・双対性"}
 
 <!--en:929b7671-->
-[理解度の確認]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:aa6b5a39-->
 次の 3 つの問いに答えよ。

@@ -38,7 +38,7 @@
 一方、固有値 $\lambda=0$ は完全に正当な固有値である。これは $\mathbf A\mathbf v=\mathbf 0$ がゼロでないある $\mathbf v$ に対して成り立つことを意味するから、正方行列が特異（singular）であることと、$0$ がその固有値の 1 つであることは同値になる。また、実行列が実固有ベクトルを持つとは限らないことにも注意しよう。$90^\circ$ の回転は、平面上のゼロでないあらゆる方向を回転させてしまう。その固有値は複素数になるが、この場合は :numref:`subsec_mdl-complex-rotation` で詳しく扱う。
 
 <!--en:21f79e0e-->
-可逆な $2\times2$ 行列が単位円に作用してできる楕円の主軸と、固有ベクトルとを混同しがちであるが、:numref:`fig_mdl-la-eig-ellipse` に示すとおり両者は別の概念である。対称行列 $\mathbf S$ では、確かに固有ベクトルは楕円の軸上に並ぶ。しかし上三角行列 $\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)$ ではそうなっていない。その固有ベクトルは $(1,0)$（$\lambda=1$）と $(1,1)$（$\lambda=2$）であるのに対し、楕円の軸は $58^\circ$ と $-32^\circ$ の方向を向いている（その求め方は :numref:`sec_mdl-svd-low-rank` で示す）。楕円の軸が最大および最小の伸縮方向を表すのに対し、固有ベクトルはまったく回転しない方向を表す。対称行列ではこれら 2 組の方向が常に一致することが :numref:`subsec_mdl-spectral-theorem` のスペクトル定理で証明されるが、一般の行列では一致するとは限らない。
+$2\times2$ の可逆行列が単位円に作用してできる楕円の主軸と、固有ベクトルとを混同しがちであるが、:numref:`fig_mdl-la-eig-ellipse` に示すとおり両者は別の概念である。対称行列 $\mathbf S$ では、確かに固有ベクトルは楕円の軸上に並ぶ。しかし上三角行列 $\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)$ ではそうなっていない。その固有ベクトルは $(1,0)$（$\lambda=1$）と $(1,1)$（$\lambda=2$）であるのに対し、楕円の軸は $58^\circ$ と $-32^\circ$ の方向を向いている（その求め方は :numref:`sec_mdl-svd-low-rank` で示す）。楕円の軸が最大および最小の伸縮方向を表すのに対し、固有ベクトルはまったく回転しない方向を表す。対称行列ではこれら 2 組の方向が常に一致することが :numref:`subsec_mdl-spectral-theorem` のスペクトル定理で証明されるが、一般の行列では一致するとは限らない。
 
 <!--en:a18eae54-->
 ![単位円（破線）とその像（青）。左：対称行列 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ では、単位固有ベクトル（緑）が楕円の軸上に乗り、それらの像（赤）はそれぞれ 3 倍と 1 倍にスケールされる（$\lambda=1$ では 2 本の矢印が重なる）。右：上三角行列 $\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)$ では、固有ベクトル $(1,0)$ と $(1,1)$ は楕円の軸（灰色）と一致しない。](../img/mdl-la-eig-ellipse.svg)
@@ -104,7 +104,7 @@ $\mathbf P$ の固有ベクトルは観察によって見つけたが、より�
 同じ手法は、対角化可能な行列に対する他の関数にもそのまま適用できる。どの固有値も 0 でなければ、$\mathbf A^{-1}=\mathbf V\boldsymbol\Lambda^{-1}\mathbf V^{-1}$ となり、対角線上の各固有値の逆数をとるだけで逆行列が求まる。同様に、行列指数関数（matrix exponential）$e^{\mathbf A t}=\mathbf V e^{\boldsymbol\Lambda t}\mathbf V^{-1}$（線形微分方程式 $\dot{\mathbf x}=\mathbf A\mathbf x$ の解を与える）も、各固有値の指数関数をとることで構成できる。これについては :numref:`sec_mdl-odes-solvers` で詳しく展開する。
 
 <!--en:c69ce60d-->
-**相似。** 固有値分解は、$\mathbf P$ と $\boldsymbol\Lambda$ が 2 つの異なる基底で表されたまったく同じ線形変換であることを示している。一般に、$\mathbf A'=\mathbf B\mathbf A\mathbf B^{-1}$ という関係（ただし $\mathbf B$ はある可逆行列）で結ばれる 2 つの行列は*相似*（similar）であるという。次の命題は、基底を取り替えても行列の固有値は変わらないことを保証する。証明には :numref:`sec_mdl-linear-maps` で学んだ行列式の乗法性を用いる。
+**相似。**固有値分解は、$\mathbf P$ と $\boldsymbol\Lambda$ が 2 つの異なる基底で表されたまったく同じ線形変換であることを示している。一般に、$\mathbf A'=\mathbf B\mathbf A\mathbf B^{-1}$ という関係（ただし $\mathbf B$ はある可逆行列）で結ばれる 2 つの行列は*相似*（similar）であるという。次の命題は、基底を取り替えても行列の固有値は変わらないことを保証する。証明には :numref:`sec_mdl-linear-maps` で学んだ行列式の乗法性を用いる。
 
 <!--en:cb744fdd-->
 特にこの性質から、$\det(\mathbf B^{-1})=1/\det\mathbf B$ が $\mathbf B\mathbf B^{-1}=\mathbf I$ より従う。
@@ -146,7 +146,7 @@ $\lambda=0$ を代入すれば、ただちに $\det\mathbf A=\prod_i\lambda_i$ �
 **命題（相異なる固有値に属する固有ベクトルの線形独立性）。** *相異なる固有値に属する固有ベクトルは線形独立である。特に、任意の $n\times n$ 行列が $n$ 個の相異なる固有値を持てば、その行列は対角化可能である。*
 
 <!--en:9d7aed42-->
-**証明。** 矛盾を導くため、固有ベクトル $\mathbf{v}_1,\ldots,\mathbf{v}_m$（対応する固有値 $\lambda_1,\ldots,\lambda_m$ は互いに異なる）が線形従属であると仮定しよう。非自明な線形従属関係のうち、非ゼロの係数が最も少ないもの $\sum_{i=1}^{m} c_i\mathbf{v}_i = \mathbf 0$ を 1 つ選び、必要なら添字を付け替えて $c_m\neq0$ とする。もし非ゼロの項が $c_m\mathbf{v}_m=\mathbf 0$ だけなら $\mathbf{v}_m=\mathbf 0$ となってしまうため、この関係式には少なくとも 2 つの非ゼロ係数が含まれる。ここでこの関係式に $\mathbf{A}$ を適用し、元の関係式の $\lambda_m$ 倍を引く。
+**証明。**矛盾を導くため、固有ベクトル $\mathbf{v}_1,\ldots,\mathbf{v}_m$（対応する固有値 $\lambda_1,\ldots,\lambda_m$ は互いに異なる）が線形従属であると仮定しよう。非自明な線形従属関係のうち、非ゼロの係数が最も少ないもの $\sum_{i=1}^{m} c_i\mathbf{v}_i = \mathbf 0$ を 1 つ選び、必要なら添字を付け替えて $c_m\neq0$ とする。もし非ゼロの項が $c_m\mathbf{v}_m=\mathbf 0$ だけなら $\mathbf{v}_m=\mathbf 0$ となってしまうため、この関係式には少なくとも 2 つの非ゼロ係数が含まれる。ここでこの関係式に $\mathbf{A}$ を適用し、元の関係式の $\lambda_m$ 倍を引く。
 
 <!--en:19e8c82c-->
 すると $\mathbf{v}_m$ の項が消え、より短い関係式が残る。しかもこれは依然として非自明である。他の任意の非ゼロ係数 $c_i$（$i<m$）は、固有値が互いに異なるため $c_i(\lambda_i-\lambda_m)\neq0$ として生き残るからである。これは選んだ関係式の最小性に矛盾する。$\mathbf A$ が $n$ 個の相異なる固有値を持つとき、その $n$ 個の線形独立な固有ベクトルは $\mathbb C^n$（すべての固有値が実数なら $\mathbb R^n$）の基底をなすため、$\mathbf{V}$ は可逆となる。$\blacksquare$
@@ -260,19 +260,19 @@ $\theta$ が $\pi$ の倍数でない限り、$\mathbf{R}_\theta$ はゼロで�
 これを 3 段階で証明する。第 1 にすべての固有値が実数であること、第 2 に相異なる固有値に属する固有ベクトルが直交すること、第 3 に空間全体を張る正規直交固有基底が常に存在することを示す。複素ベクトルに対してはエルミート内積（Hermitian inner product）$\langle\mathbf x,\mathbf y\rangle=\mathbf x^*\mathbf y$ を用いる。ここで $\mathbf x^*$ は共役転置（conjugate transpose）であり、実ベクトル上では通常のドット積に帰着する。外部から借りる事実は、特性多項式が少なくとも 1 つの複素根を持つこと（代数学の基本定理）、すなわち $\mathbb{C}$ 上に少なくとも 1 組の固有対が存在することだけである。(i) と (ii) はそれぞれわずか 2 行で済む。本質的な議論は (iii) にある。
 
 <!--en:2231843f-->
-**証明 (i)：固有値は実数である。** いったん複素成分を許して、$\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ かつ $\mathbf{v}\neq\mathbf 0$ とする。$\mathbf{A}$ は実対称行列であるから $\mathbf A^*=\mathbf A^\top=\mathbf A$ が成り立ち、したがって次を得る。
+**証明 (i)：固有値は実数である。**いったん複素成分を許して、$\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ かつ $\mathbf{v}\neq\mathbf 0$ とする。$\mathbf{A}$ は実対称行列であるから $\mathbf A^*=\mathbf A^\top=\mathbf A$ が成り立ち、したがって次を得る。
 
 <!--en:55fb82c3-->
 $\mathbf{v}^*\mathbf{v}=\|\mathbf v\|^2>0$ であるから、両辺をこれで割れば $\lambda=\bar\lambda$ となり、固有値は実数でなければならない。するとその固有ベクトルは実係数の斉次連立一次方程式 $(\mathbf A-\lambda\mathbf I)\mathbf v=\mathbf 0$ の解となるため、やはり実ベクトルとして選べる。$\blacksquare$
 
 <!--en:7a35d955-->
-**証明 (ii)：相異なる固有値の固有ベクトルは直交する。** $\mathbf{A}\mathbf{u}=\lambda\mathbf{u}$ および $\mathbf{A}\mathbf{v}=\mu\mathbf{v}$ とし、$\lambda\neq\mu$ とする。(i) により両固有値および両固有ベクトルは実数としてよい。$\mathbf{A}=\mathbf{A}^\top$ を用いて内積の中で $\mathbf{A}$ をもう一方へ移すと、次式が成り立つ。
+**証明 (ii)：相異なる固有値の固有ベクトルは直交する。**$\mathbf{A}\mathbf{u}=\lambda\mathbf{u}$ および $\mathbf{A}\mathbf{v}=\mu\mathbf{v}$ とし、$\lambda\neq\mu$ とする。(i) により両固有値および両固有ベクトルは実数としてよい。$\mathbf{A}=\mathbf{A}^\top$ を用いて内積の中で $\mathbf{A}$ をもう一方へ移すと、次式が成り立つ。
 
 <!--en:ef744ba9-->
 よって $(\lambda-\mu)\langle\mathbf{u},\mathbf{v}\rangle=0$ となる。$\lambda\neq\mu$ であるから、$\langle\mathbf{u},\mathbf{v}\rangle=0$ でなければならない。$\blacksquare$
 
 <!--en:4ca5174c-->
-**証明 (iii)：正規直交固有基底の存在。** $n$ に関する帰納法で示す。$n=1$ のとき主張は明らかである。$n>1$ とすると、(i) より実固有対 $(\lambda_1,\mathbf{v}_1)$ で $\|\mathbf{v}_1\|=1$ を満たすものが存在する。ここで $(n-1)$ 次元の直交補空間（orthogonal complement）$U=\mathbf{v}_1^{\perp}$ を考えよう。対称性により、$\mathbf{A}$ は $U$ を再びそれ自身の中へ写す。実際、任意の $\mathbf{x}\in U$ に対して次が成り立つ。
+**証明 (iii)：正規直交固有基底の存在。**$n$ に関する帰納法で示す。$n=1$ のとき主張は明らかである。$n>1$ とすると、(i) より実固有対 $(\lambda_1,\mathbf{v}_1)$ で $\|\mathbf{v}_1\|=1$ を満たすものが存在する。ここで $(n-1)$ 次元の直交補空間（orthogonal complement）$U=\mathbf{v}_1^{\perp}$ を考えよう。対称性により、$\mathbf{A}$ は $U$ を再びそれ自身の中へ写す。実際、任意の $\mathbf{x}\in U$ に対して次が成り立つ。
 
 <!--en:d5425b69-->
 $U$ の正規直交基底を 1 組選び、そのベクトルを列として並べた行列を $\mathbf Q\in\mathbb R^{n\times(n-1)}$ とする。$\mathbf A\mathbf Q$ の各列はすべて $U$ に属するため、$\mathbf A\mathbf Q=\mathbf Q\mathbf C$ と書ける。ここで $\mathbf C=\mathbf Q^\top\mathbf A\mathbf Q$ は $\mathbf A$ を $U$ に制限した変換を表す。$\mathbf C$ が対称行列であり（$\mathbf C^\top=\mathbf Q^\top\mathbf A^\top\mathbf Q=\mathbf C$）、サイズが $(n-1)\times(n-1)$ であることに注目しよう。帰納法の仮定より、$\mathbf C=\mathbf V'\boldsymbol\Lambda'\mathbf V'^\top$ が、ある直交行列 $\mathbf V'$ に対して成り立つ。そこで $\mathbf Q\mathbf V'$ の各列を調べると、$(\mathbf Q\mathbf V')^\top\mathbf Q\mathbf V'=\mathbf V'^\top\mathbf V'=\mathbf I$ よりこれらは正規直交であり、$U$ に属するから $\mathbf v_1$ と直交し、さらに $\mathbf A$ の固有ベクトルにもなっている。なぜなら $\mathbf A\mathbf Q\mathbf V'=\mathbf Q\mathbf C\mathbf V'=\mathbf Q\mathbf V'\boldsymbol\Lambda'$ が成り立つからである。これらを $\mathbf v_1$ の後ろに並べれば、直交行列 $\mathbf V=[\mathbf v_1\;\mathbf Q\mathbf V']$ が得られ、$\mathbf A\mathbf V=\mathbf V\boldsymbol\Lambda$ を満たす。$\blacksquare$
@@ -296,7 +296,7 @@ $U$ の正規直交基底を 1 組選び、そのベクトルを列として並�
 **命題（固有値による定値性の判定）。** *対称行列 $\mathbf{A}$ に対して、次が成り立つ。*
 
 <!--en:0dbf8bc1-->
-**証明。** スペクトル定理を適用して $\mathbf{A}=\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$ と書き、長さを保つ直交基底変換によって固有ベクトル座標 $\mathbf{y}=\mathbf{V}^\top\mathbf{x}$ へ移ると、次式を得る。
+**証明。**スペクトル定理を適用して $\mathbf{A}=\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$ と書き、長さを保つ直交基底変換によって固有ベクトル座標 $\mathbf{y}=\mathbf{V}^\top\mathbf{x}$ へ移ると、次式を得る。
 
 <!--en:fa60b274-->
 固有ベクトル座標では、二次形式は固有値を重みとする単純な重み付き二乗和になる。すべての $\lambda_i\ge0$ であれば、この和が非負であることは明らかである。逆に $\mathbf{x}=\mathbf{v}_j$ を代入すると $\mathbf y=\mathbf e_j$ かつ $\mathbf{v}_j^\top\mathbf{A}\mathbf{v}_j=\lambda_j$ となるため、$\lambda_j\ge0$ でなければならない。正定値の場合も、$\mathbf y\neq\mathbf 0$ が $\mathbf x\neq\mathbf 0$ のとき常に成り立つことから、等号を除いたまったく同じ議論により従う。$\blacksquare$
@@ -305,13 +305,13 @@ $U$ の正規直交基底を 1 組選び、そのベクトルを列として並�
 :eqref:`eq_mdl-quadform` を $\mathbf S$ と $\mathbf x=\mathbf e_1$ で確かめてみよう。固有座標は $\mathbf y=\mathbf V^\top\mathbf e_1=(1/\sqrt2,1/\sqrt2)$ であり、重み付き和は $3\cdot\tfrac12+1\cdot\tfrac12=2$ となって $\mathbf e_1^\top\mathbf S\mathbf e_1=s_{11}$ と一致する。深層学習で正定値性が登場する場面の大半は、次の 3 つの帰結で説明できる。
 
 <!--en:bfdc9812-->
-* **PD ならば可逆である。** $\mathbf{A}\succ0$ かつ $\mathbf{A}\mathbf{x}=\mathbf 0$ とすると $\mathbf{x}^\top\mathbf{A}\mathbf{x}=0$ となり、これから $\mathbf{x}=\mathbf 0$ が導かれる。
+* **PD ならば可逆である。**$\mathbf{A}\succ0$ かつ $\mathbf{A}\mathbf{x}=\mathbf 0$ とすると $\mathbf{x}^\top\mathbf{A}\mathbf{x}=0$ となり、これから $\mathbf{x}=\mathbf 0$ が導かれる。
 
 <!--en:68167778-->
-* **グラム行列と共分散行列は PSD である。** 任意の行列 $\mathbf{X}$ に対して $\mathbf{x}^\top\mathbf{X}^\top\mathbf{X}\mathbf{x}=\|\mathbf{X}\mathbf{x}\|^2\ge0$ であるから、$\mathbf X^\top\mathbf X\succeq0$ が成り立つ。これが狭義に PD となるのは、$\mathbf{X}$ が列フルランク（full column rank）を持つとき（すなわち $\mathbf{X}\mathbf{x}=\mathbf 0$ から $\mathbf{x}=\mathbf 0$ が従うとき）、かつそのときに限る。中心化したデータの標本共分散は、グラム行列をサンプル数で割ったものであるため、常に PSD である。
+* **グラム行列と共分散行列は PSD である。**任意の行列 $\mathbf{X}$ に対して $\mathbf{x}^\top\mathbf{X}^\top\mathbf{X}\mathbf{x}=\|\mathbf{X}\mathbf{x}\|^2\ge0$ であるから、$\mathbf X^\top\mathbf X\succeq0$ が成り立つ。これが狭義に PD となるのは、$\mathbf{X}$ が列フルランク（full column rank）を持つとき（すなわち $\mathbf{X}\mathbf{x}=\mathbf 0$ から $\mathbf{x}=\mathbf 0$ が従うとき）、かつそのときに限る。中心化したデータの標本共分散は、グラム行列をサンプル数で割ったものであるため、常に PSD である。
 
 <!--en:0919117f-->
-* **PD のヘッセ行列は狭義の極小値を保証する。** $f$ が 2 回連続微分可能で $\nabla f(\mathbf x^*)=\mathbf 0$ を満たし、そのヘッセ行列 $\nabla^2 f(\mathbf x^*)$（2 階偏微分の対称行列）が PD であるとする。微小なステップ $\boldsymbol\delta$ に対し、二次テイラー展開（:numref:`subsec_mdl-second-order-taylor`）は $f(\mathbf x^*+\boldsymbol\delta)=f(\mathbf x^*)+\tfrac12\boldsymbol\delta^\top\nabla^2 f(\mathbf x^*)\boldsymbol\delta+o(\|\boldsymbol\delta\|^2)$ と書ける。:eqref:`eq_mdl-quadform` より二次項は少なくとも $\tfrac12\lambda_{\min}\|\boldsymbol\delta\|^2>0$ となるため、この関数は $\mathbf x^*$ で狭義の極小値をとる。なお、この条件は十分条件であって必要条件ではない。実際、$f(x)=x^4$ は $0$ において狭義の最小値をとるが、そこでの二階導関数は $0$ である。
+* **PD のヘッセ行列は狭義の極小点を保証する。**$f$ が 2 回連続微分可能で $\nabla f(\mathbf x^*)=\mathbf 0$ を満たし、そのヘッセ行列 $\nabla^2 f(\mathbf x^*)$（二階偏微分の対称行列）が PD であるとする。微小なステップ $\boldsymbol\delta$ に対し、二次テイラー展開（:numref:`subsec_mdl-second-order-taylor`）は $f(\mathbf x^*+\boldsymbol\delta)=f(\mathbf x^*)+\tfrac12\boldsymbol\delta^\top\nabla^2 f(\mathbf x^*)\boldsymbol\delta+o(\|\boldsymbol\delta\|^2)$ と書ける。:eqref:`eq_mdl-quadform` より二次項は少なくとも $\tfrac12\lambda_{\min}\|\boldsymbol\delta\|^2>0$ となるため、$\mathbf x^*$ は狭義の極小点となる。なお、この条件は十分条件であって必要条件ではない。実際、$f(x)=x^4$ は $0$ において狭義の最小値をとるが、そこでの二階導関数は $0$ である。
 
 <!--en:c565d01d-->
 正定値性には、*コレスキー分解*（Cholesky factorization）による高速なアルゴリズム的判定法もある。すなわち、$\mathbf{A}\succ0$ が成り立つのは、$\mathbf{A}=\mathbf{L}\mathbf{L}^\top$ を満たす対角成分が正の下三角行列 $\mathbf{L}$ が存在するとき、かつそのときに限る。一方の向きはただちに従う。そのような $\mathbf{L}$ は可逆であるから、$\mathbf{x}^\top\mathbf{A}\mathbf{x}=\|\mathbf{L}^\top\mathbf{x}\|^2>0$ がゼロでないすべての $\mathbf{x}$ に対して成り立つ。コレスキー分解を試みることは正定値性を判定する標準的な数値計算手法であり、すべての固有値を計算するよりはるかに低コストで済む。さらに副産物として、同じコレスキー因子 $\mathbf{L}$ を用いれば、独立な標準ガウス分布からのサンプル $\mathbf z$ を、サンプル $\mathbf L\mathbf z$（共分散は $\mathbf L\mathbf L^\top=\mathbf A$）へと変換できる。
@@ -383,7 +383,7 @@ $U$ の正規直交基底を 1 組選び、そのベクトルを列として並�
 ## 演習問題
 
 <!--en:bd59a684-->
-1. **トレース、行列式、定値性。** 恒等式 :eqref:`eq_mdl-det-eig` と :eqref:`eq_mdl-tr-eig` は、和と積を通じて $2\times2$ 行列の 2 つの固有値を定める。
+1. **トレース、行列式、定値性。**恒等式 :eqref:`eq_mdl-det-eig` と :eqref:`eq_mdl-tr-eig` は、和と積を通じて $2\times2$ 行列の 2 つの固有値を定める。
     1. 特性多項式を作らずにトレースと行列式だけから $\left(\begin{smallmatrix}4&1\\1&4\end{smallmatrix}\right)$ の固有値を求め、続いて固有ベクトルを求めよ。サーファーの行列 $\mathbf P$（トレースは $5/4$、行列式は $1/4$）についても同様に行え。
     1. $2\times2$ の対称行列が正定値であるための必要十分条件は、そのトレースと行列式がともに正であることを示せ。半正定値性を特徴づけるのは、トレースと行列式に対するどのような符号条件か。
     1. 行列 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$、$\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)$、$\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$ はそれぞれ、二次関数 $f(\mathbf{x})=\tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$ の臨界点 $\mathbf{0}$ におけるヘッセ行列である。(b) を用いて、各 $f$ について原点が狭義の最小点、狭義でない最小点、鞍点のいずれであるかを判定せよ。鞍点となるものについては、$f$ が減少する方向を 1 つ挙げよ。
@@ -391,14 +391,14 @@ $U$ の正規直交基底を 1 組選び、そのベクトルを列として並�
    :exlabel:`ex_mdl-eigendecomposition-trace-determinant`
 
 <!--en:3db8ce94-->
-1. **ランクと固有値 0。** 本節では、対角化可能な行列のランクが重複度込みの非ゼロ固有値の個数に等しいことを示した。
+1. **ランクと固有値 0。**本節では、対角化可能な行列のランクが重複度込みの非ゼロ固有値の個数に等しいことを示した。
     1. $\mathbf{N}=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ のランクと固有値を求めよ。対角化可能な行列に対する議論のどの段階が $\mathbf{N}$ では破綻するか。
     1. $g_0$ を固有値 $0$（対象は $n\times n$ 行列 $\mathbf{A}$）の幾何学的重複度とし、ただし $g_0=0$（$0$ が固有値でない場合）とする。任意の正方行列に対して $\operatorname{rank}\mathbf{A}=n-g_0$ が成り立つことを示せ。さらにこれから、ランクは代数的重複度込みで数えた非ゼロ固有値の個数以上であり、等号が成り立つための必要十分条件は固有値 $0$ が欠陥固有値でないことであると結論せよ。
     1. 行列の*特異値*は $\sigma_i=\sqrt{\lambda_i(\mathbf{A}^\top\mathbf{A})}$、すなわち PSD 行列 $\mathbf A^\top\mathbf A$ の固有値の平方根で定義される。$\mathbf{N}$、および :numref:`subsec_mdl-jordan` のジョルダンブロック $\mathbf{J}_m(0)$ の特異値を求めよ。非ゼロ特異値の個数を、ランクおよび非ゼロ固有値の個数と比較せよ。
    :exlabel:`ex_mdl-eigendecomposition-rank-zero-eigenvalues`
 
 <!--en:5aa1e4c1-->
-1. **中心化行列。** $\mathbf{1}\in\mathbb{R}^n$ をすべての成分が 1 のベクトルとし、$\mathbf{H}=\mathbf{I}-\tfrac1n\mathbf{1}\mathbf{1}^\top$ と置く。
+1. **中心化行列。**$\mathbf{1}\in\mathbb{R}^n$ をすべての成分が 1 のベクトルとし、$\mathbf{H}=\mathbf{I}-\tfrac1n\mathbf{1}\mathbf{1}^\top$ と置く。
     1. $n\mathbf{I}-\mathbf{1}\mathbf{1}^\top$ に対し、$\mathbf{x}^\top(n\mathbf{I}-\mathbf{1}\mathbf{1}^\top)\mathbf{x}$ を差 $x_i-x_j$ の二乗和として表すことで、この行列が半正定値であることを示せ。続いて $n\mathbf{I}-\mathbf{1}\mathbf{1}^\top$ のすべての固有値と対応する固有ベクトルを求めよ。
     1. $\mathbf{H}$ が対称行列であり $\mathbf{H}^2=\mathbf{H}$ を満たすことを示し、(a) からその固有値とランクを導け。
     1. $\mathbf{X}\in\mathbb{R}^{n\times d}$ の各行を $n$ 個のサンプルとする。すべての行から標本平均を引くと $\mathbf{H}\mathbf{X}$ となるため、標本共分散は $\mathbf{C}=\tfrac1n\mathbf{X}^\top\mathbf{H}\mathbf{X}$ と書ける。$\mathbf{C}\succeq0$ かつ $\operatorname{rank}\mathbf{C}\le n-1$ を示せ。$512$ 次元の埋め込みについて、$256$ 個の例からなるミニバッチから計算した標本共分散は、少なくとも何個の固有値 0 を持つか。これは :numref:`subsec_mdl-sample-covariance-mp` における $c=d/n>1$ の場合にあたる。この性質により、$\mathbf{C}$ に対するどのような演算が不可能になるか。
@@ -701,7 +701,7 @@ $U$ の正規直交基底を 1 組選び、そのベクトルを列として並�
 <!--en:1337be84-->
 - **深層学習で PD・PSD 行列が現れる場面：**
   - *グラム行列と共分散行列：*任意の $\mathbf{X}$ に対して $\mathbf{x}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{x} = \|\mathbf{X}\mathbf{x}\|^2 \ge 0$ より $\mathbf{X}^\top\mathbf{X} \succeq 0$ であり、$\mathbf{X}^\top\mathbf{X} \succ 0 \iff \mathbf{X}$ が列フルランク
-  - *狭義の極小値：*臨界点 $\nabla f(\mathbf{x}^\star) = \mathbf{0}$ において、PD のヘッセ行列 $\nabla^2 f(\mathbf{x}^\star) \succ 0$ は二次テイラー展開の項を下から $\tfrac{1}{2}\lambda_{\min}\|\boldsymbol{\delta}\|^2 > 0$ で抑える
+  - *狭義の極小点：*臨界点 $\nabla f(\mathbf{x}^\star) = \mathbf{0}$ において、PD のヘッセ行列 $\nabla^2 f(\mathbf{x}^\star) \succ 0$ は二次テイラー展開の項を下から $\tfrac{1}{2}\lambda_{\min}\|\boldsymbol{\delta}\|^2 > 0$ で抑える
   - *コレスキー分解（$\mathbf{A} = \mathbf{L}\mathbf{L}^\top$）：*対角成分が正の下三角コレスキー因子 $\mathbf{L}$ の存在判定は $\mathbf{A} \succ 0$ の最速な数値チェックであり、相関を持つガウスサンプル $\mathbf{L}\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{A})$ も生成する
 
 <!--en:ba99387b-->
@@ -735,7 +735,7 @@ $U$ の正規直交基底を 1 組選び、そのベクトルを列として並�
 ::: {.slide title="概念チェック：固有値、べき乗、定値性"}
 
 <!--en:26a317d8-->
-[概念チェック]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:097cb772-->
 1. **トレースと行列式からの固有値：**ある $2 \times 2$ 行列が $\operatorname{tr}\mathbf{A} = 8$ かつ $\det\mathbf{A} = 15$ を満たす。その固有値は何か。
@@ -756,7 +756,7 @@ $U$ の正規直交基底を 1 組選び、そのベクトルを列として並�
 ::: {.slide title="まとめ：固有値分解"}
 
 <!--en:c5a222f8-->
-[重要ポイント]{.kicker}
+[要点]{.kicker}
 
 <!--en:4617f689-->
 | 概念 | 数式表現 | 主な性質・深層学習での役割 |

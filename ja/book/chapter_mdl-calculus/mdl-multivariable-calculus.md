@@ -5,7 +5,7 @@
 前節では、他のすべての重みを固定したまま、単一の重みの関数として損失を調べた。しかし実際の訓練はそのようには進まない。勾配降下法の各ステップはすべての重みを一度に少しずつ動かすため、同時移動に対して損失がどう応答するか、そしてどの同時移動が損失を最も速く減少させるかを知る必要がある。重みごとに 1 つずつ、100 万個の別々の傾きを持っているだけでは、そのどちらの問いにも答えられない。
 
 <!--en:9609d42b-->
-ところが、1 つの穏やかな仮定のもとでは、それらの傾きが両方の問いに答えてくれる。損失が微分可能であるとき、*勾配*（gradient）と呼ばれる傾きのベクトルは、あらゆる微小な同時移動の影響を 1 次の範囲で一括して予測し、最も急激に増加する方向を指し示す。さらに踏み込んで極小点（local minimum）と鞍点（saddle point）を見分けるには、曲面がどのように曲がっているかを測る二階導関数の対称な表、すなわち*ヘッセ行列*（Hessian）が必要になる。本節では、これら 2 つの対象が多変数関数について何を教えてくれるかを展開する。大規模なネットワークに対してプログラムが実際にどうやって勾配を計算するかは別の問題であり、続く :numref:`sec_mdl-chain-rule-graphs` で取り上げる。
+ところが、1 つの穏やかな仮定のもとでは、それらの傾きが両方の問いに答えてくれる。損失が微分可能であるとき、*勾配*（gradient）と呼ばれる傾きのベクトルは、あらゆる微小な同時移動の影響を一次の範囲で一括して予測し、最も急激に増加する方向を指し示す。さらに踏み込んで極小点（local minimum）と鞍点（saddle point）を見分けるには、曲面がどのように曲がっているかを測る二階導関数の対称な表、すなわち*ヘッセ行列*（Hessian）が必要になる。本節では、これら 2 つの対象が多変数関数について何を教えてくれるかを展開する。大規模なネットワークに対してプログラムが実際にどうやって勾配を計算するかは別の問題であり、続く :numref:`sec_mdl-chain-rule-graphs` で取り上げる。
 
 <!--en:e339dc63-->
 :numref:`sec_calculus` ではすでに微分公式を述べ、勾配を実際に活用した。本節では、:numref:`sec_mdl-single_variable_calculus` が 1 変数について行ったのと同様に、その数学的基礎を与える。すなわち、線形近似がいつ成り立つか、そして二階導関数がどのように臨界点を分類するかを証明する。本節全体の柱となるのは、多変数の線形モデルと二階微分判定法（second-derivative test）という 2 つの結果である。接平面に関する短い項と末尾のラグランジュ乗数に関する内容は、初読時には飛ばしても差し支えない。本節を通して、各概念を共通の例題で検証していく。2 変数の log-sum-exp 関数 $f(x, y) = \log(e^x + e^y)$ を点 $(0, \log 2)$ で評価したものである。その勾配は、おなじみのソフトマックスになることがわかるだろう。
@@ -29,19 +29,19 @@ $w_1$ 以外のすべての重みを固定すると、損失は 1 変数の関�
 偏微分が教えてくれるのは、各座標軸に沿った 1 方向ずつの傾きである。すべての座標が同時に動くとき、たとえば $(0, \log 2)$ から $\boldsymbol{\epsilon} = (0.01, -0.03)$ だけステップを進めるときに何が起きるかは、偏微分からは自動的にはわからない。座標ごとの変化を単純に足し合わせて $\tfrac13 \cdot 0.01 + \tfrac23 \cdot (-0.03)$ になると推測したくなるかもしれない。しかしその推測は、実はその点の近傍における $f$ の振る舞いについての強い主張であり、成り立つにはある仮定が必要である。
 
 <!--en:5cf303bd-->
-その仮定とは、$\mathbf{w}$ の近傍において、関数 $\ell$ がステップサイズより速く消える誤差を除いて線形に見えるというものである。形式的には、$\ell$ が点 $\mathbf{w}$ で*微分可能*（differentiable）であるとは、次の式を満たす線形写像 $\Lambda$ が存在することをいう。
+その仮定とは、$\mathbf{w}$ の近傍において、関数 $\ell$ がステップサイズより速く消える誤差を除いて線形に見えるというものである。形式的には、$\ell$ が点 $\mathbf{w}$ で*微分可能*（differentiable）であるとは、次の式を満たす線形変換 $\Lambda$ が存在することをいう。
 
 <!--en:866dcc0f-->
 ここで $o(\|\boldsymbol{\epsilon}\|)$ は、$\|\boldsymbol{\epsilon}\|$ で割ったときに $\boldsymbol{\epsilon} \to \mathbf{0}$ の極限でゼロに収束する任意の剰余項を表す。
 
 <!--en:5f3438e4-->
-そのような線形写像 $\Lambda$ が存在するとき、偏微分によってそれは完全に決定される。$\boldsymbol{\epsilon} = h\mathbf{e}_i$ を :eqref:`eq_mdl-differentiable` に代入し、両辺を $h$ で割って $h \to 0$ とすると、$\Lambda(\mathbf{e}_i) = \partial\ell/\partial w_i$ が導かれる。$\Lambda$ は線形であるため、任意の同時ステップ $\boldsymbol{\epsilon}$ に対する作用は次のように定まる。
+そのような線形変換 $\Lambda$ が存在するとき、偏微分によってそれは完全に決定される。$\boldsymbol{\epsilon} = h\mathbf{e}_i$ を :eqref:`eq_mdl-differentiable` に代入し、両辺を $h$ で割って $h \to 0$ とすると、$\Lambda(\mathbf{e}_i) = \partial\ell/\partial w_i$ が導かれる。$\Lambda$ は線形であるため、任意の同時ステップ $\boldsymbol{\epsilon}$ に対する作用は次のように定まる。
 
 <!--en:9f29497a-->
 偏微分を並べたこの列ベクトル $\nabla_{\mathbf{w}}\ell$ を $\ell$ の*勾配*と呼ぶ。これを :eqref:`eq_mdl-differentiable` に代入すると、多変数の線形近似が得られる。
 
 <!--en:036a5e0b-->
-これを 1 変数の近似式 $f(x+\epsilon) \approx f(x) + \epsilon f'(x)$ と比べてみよう。スカラーの傾きがベクトルに、通常の積がドット積に置き換わっただけで、式の形はまったく同じである。勾配とは、ステップとのドット積が $\ell$ の 1 次変化を与える唯一のベクトルである。勾配の捉え方はいくつもあるが、最も心に留めておくべきなのはこの見方である。本書を通じて、勾配は列ベクトルとして扱う。
+これを 1 変数の近似式 $f(x+\epsilon) \approx f(x) + \epsilon f'(x)$ と比べてみよう。スカラーの傾きがベクトルに、通常の積がドット積に置き換わっただけで、式の形はまったく同じである。勾配とは、ステップとのドット積が $\ell$ の一次変化を与える唯一のベクトルである。勾配の捉え方はいくつもあるが、最も心に留めておくべきなのはこの見方である。本書を通じて、勾配は列ベクトルとして扱う。
 
 <!--en:9064f264-->
 点 $(0, \log 2)$ における例題に戻ると、$\nabla f = [\tfrac13, \tfrac23]^\top$ であった。$\boldsymbol{\epsilon} = (0.01, -0.03)$ を :eqref:`eq_mdl-nabla_use` に代入すると、$f(0.01, \log 2 - 0.03) \approx \log 3 + \tfrac13 \cdot 0.01 - \tfrac23 \cdot 0.03 \approx 1.081946$ と予測される。なお、*あらゆる*点 $(x, y)$ において、$\nabla f$ の 2 つの成分は正であり、和が 1 になることに注目してほしい。すなわち log-sum-exp の勾配はソフトマックス $\mathbf{p} = \operatorname{softmax}(x, y)$ であり、その成分は $e^x/(e^x+e^y)$ と $e^y/(e^x+e^y)$ である。
@@ -56,7 +56,7 @@ $w_1$ 以外のすべての重みを固定すると、損失は 1 変数の関�
 微分可能性の定義が約束するのは、近似誤差が $o(\|\boldsymbol{\epsilon}\|)$ であること、つまり $\|\boldsymbol{\epsilon}\|$ より速く縮むことだけである。実際にはどれほど速く縮むのだろうか。次のセルを実行する前に、ステップ $\boldsymbol{\epsilon} = (0.01, -0.03)$ を 10 分の 1 に縮めたとき、線形モデルの誤差が何分の 1 になるか予想してみてほしい。以下の実験では、通常の NumPy を使ってこれを確かめる。
 
 <!--en:e161ad41-->
-$\|\boldsymbol{\epsilon}\| \approx 0.03$ では、線形モデルと真の値とのずれは $1.79 \times 10^{-4}$（小数第 4 位の差）にすぎず、ステップを 10 分の 1 に縮めるたびにその誤差は 100 分の 1 に縮小する。つまり誤差はステップに関して 2 次であり、微分可能性単独で保証されるものよりはるかに精度が高い。まもなく見るように、ヘッセ行列を使えばこの誤差を正確に予測できる（:numref:`subsec_mdl-second-order-taylor`）。
+$\|\boldsymbol{\epsilon}\| \approx 0.03$ では、線形モデルと真の値とのずれは $1.79 \times 10^{-4}$（小数第 4 位の差）にすぎず、ステップを 10 分の 1 に縮めるたびにその誤差は 100 分の 1 に縮小する。つまり誤差はステップに関して二次であり、微分可能性単独で保証されるものよりはるかに精度が高い。まもなく見るように、ヘッセ行列を使えばこの誤差を正確に予測できる（:numref:`subsec_mdl-second-order-taylor`）。
 
 <!--en:f2122ebd-->
 ### 方向微分
@@ -68,7 +68,7 @@ $\|\boldsymbol{\epsilon}\| \approx 0.03$ では、線形モデルと真の値と
 左辺の極限は $\ell$ の $\mathbf{u}$ に沿った*方向微分*（directional derivative）であり、右辺はそれが勾配の $\mathbf{u}$ への射影にほかならないことを示している。したがって、たった 1 つのベクトルがあらゆる方向の傾きを同時に符号化しているのである。
 
 <!--en:5d5cd1b1-->
-点 $(0, \log 2)$ における例題で 3 つの方向を調べると、その振る舞いの全貌が見えてくる。対角方向 $\mathbf{u} = (1, 1)/\sqrt{2}$ に沿った傾きは $(\tfrac13 + \tfrac23)/\sqrt{2} = 1/\sqrt{2} \approx 0.707$ である。実はこの傾きは*あらゆる*点で同じ値をとる。というのも $f(x+t, y+t) = \log\bigl(e^t(e^x+e^y)\bigr) = f(x, y) + t$ が成り立ち、対角方向に距離 $\sqrt{2}\,t$ だけ進むと $f$ は常に $t$ だけ増加するからである。勾配と正反対の方向 $\mathbf{u} = -(1, 2)/\sqrt{5}$ に向かうと、傾きは $-(\tfrac13 + \tfrac43)/\sqrt{5} = -\sqrt{5}/3 \approx -0.745$ となる。最後に、$\mathbf{u} = (2, -1)/\sqrt{5}$ に沿った傾きは $(\tfrac23 - \tfrac23)/\sqrt{5} = 0$ となり、この方向には 1 次の範囲で $f$ はまったく変化しない。
+点 $(0, \log 2)$ における例題で 3 つの方向を調べると、その振る舞いの全貌が見えてくる。対角方向 $\mathbf{u} = (1, 1)/\sqrt{2}$ に沿った傾きは $(\tfrac13 + \tfrac23)/\sqrt{2} = 1/\sqrt{2} \approx 0.707$ である。実はこの傾きは*あらゆる*点で同じ値をとる。というのも $f(x+t, y+t) = \log\bigl(e^t(e^x+e^y)\bigr) = f(x, y) + t$ が成り立ち、対角方向に距離 $\sqrt{2}\,t$ だけ進むと $f$ は常に $t$ だけ増加するからである。勾配と正反対の方向 $\mathbf{u} = -(1, 2)/\sqrt{5}$ に向かうと、傾きは $-(\tfrac13 + \tfrac43)/\sqrt{5} = -\sqrt{5}/3 \approx -0.745$ となる。最後に、$\mathbf{u} = (2, -1)/\sqrt{5}$ に沿った傾きは $(\tfrac23 - \tfrac23)/\sqrt{5} = 0$ となり、この方向には一次の範囲で $f$ はまったく変化しない。
 
 <!--en:a4ad7a20-->
 ## 勾配の幾何学
@@ -80,10 +80,10 @@ $\|\boldsymbol{\epsilon}\| \approx 0.03$ では、線形モデルと真の値と
 勾配降下法（:numref:`sec_linear_regression`）は、損失が最も速く減少する方向へパラメータを少しだけ動かす手法である。:eqref:`eq_mdl-directional-derivative` によれば、求めたいのは単位ベクトル $\mathbf{v}$ のうち、射影 $\mathbf{v}\cdot\nabla\ell$ が最小（負として絶対値が最大）になるものである。:numref:`sec_calculus` では $\mathbf{v}$ と勾配のなす角の余弦からこの方向を導いたが、コーシー・シュワルツの不等式（Cauchy–Schwarz inequality）を使えばさらに簡潔に証明でき、しかもその方向が一意であることまで確認できる。
 
 <!--en:e8815def-->
-**命題（最急上昇と最急降下）** *$\nabla \ell \neq \mathbf{0}$ となる任意の点において、すべての単位ベクトル $\mathbf{v}$ の中で、方向微分 $\mathbf{v}\cdot\nabla \ell$ は $\mathbf{v} = \nabla\ell/\|\nabla\ell\|$ のとき最大となり、$\mathbf{v} = -\nabla\ell/\|\nabla\ell\|$ のとき最小となる。したがって、$+\nabla \ell$ は最急上昇（steepest ascent）の方向であり、$-\nabla \ell$ は最急降下（steepest descent）の方向である。*
+**命題（最急上昇と最急降下）。** *$\nabla \ell \neq \mathbf{0}$ となる任意の点において、すべての単位ベクトル $\mathbf{v}$ の中で、方向微分 $\mathbf{v}\cdot\nabla \ell$ は $\mathbf{v} = \nabla\ell/\|\nabla\ell\|$ のとき最大となり、$\mathbf{v} = -\nabla\ell/\|\nabla\ell\|$ のとき最小となる。したがって、$+\nabla \ell$ は最急上昇（steepest ascent）の方向であり、$-\nabla \ell$ は最急降下（steepest descent）の方向である。*
 
 <!--en:d5b6b0f0-->
-**証明：**コーシー・シュワルツの不等式（:numref:`sec_mdl-geometry-linear-algebraic-ops`）によれば、$|\mathbf{v}\cdot\mathbf{g}| \le \|\mathbf{v}\|\|\mathbf{g}\|$ が成り立ち、等号は $\mathbf{v}$ と $\mathbf{g}$ が共線であるとき、かつそのときに限り成り立つ。単位ベクトル $\mathbf{v}$ と $\mathbf{g} = \nabla \ell$ に対して、この不等式は次のようになる。
+**証明。**コーシー・シュワルツの不等式（:numref:`sec_mdl-geometry-linear-algebraic-ops`）によれば、$|\mathbf{v}\cdot\mathbf{g}| \le \|\mathbf{v}\|\|\mathbf{g}\|$ が成り立ち、等号は $\mathbf{v}$ と $\mathbf{g}$ が共線であるとき、かつそのときに限り成り立つ。単位ベクトル $\mathbf{v}$ と $\mathbf{g} = \nabla \ell$ に対して、この不等式は次のようになる。
 
 <!--en:e1cca1c3-->
 上下それぞれの限界は、$\nabla \ell$ と共線な単位ベクトルによって一意に達成される。すなわち、上界は $\mathbf{v} = \nabla \ell/\|\nabla \ell\|$ によって、下界は $\mathbf{v} = -\nabla \ell/\|\nabla \ell\|$ によって達成される。$\blacksquare$
@@ -104,10 +104,10 @@ $\|\boldsymbol{\epsilon}\| \approx 0.03$ では、線形モデルと真の値と
 ステップを一切持ち出さなくても、等高線図から直接勾配を読み取ることもできる。$\ell$ の*等位集合*（level set）とは、$\ell$ が一定の値 $c$ をとるすべての点の集まりである。等位集合に沿って動いても $\ell$ は一定のままであるから、任意の接線方向に沿った方向微分は消えるはずである。
 
 <!--en:dde884f0-->
-**命題（勾配は等位集合に直交する）** *$\ell$ は点 $\mathbf{x}$ で微分可能であるとする。このとき $\nabla \ell(\mathbf{x})$ は、点 $\mathbf{x}$ において等位集合 $\{\mathbf{x}' : \ell(\mathbf{x}') = c\}$（$\mathbf{x}$ を通るもの）に接するすべての方向と直交する。*
+**命題（勾配は等位集合に直交する）。** *$\ell$ は点 $\mathbf{x}$ で微分可能であるとする。このとき $\nabla \ell(\mathbf{x})$ は、点 $\mathbf{x}$ において等位集合 $\{\mathbf{x}' : \ell(\mathbf{x}') = c\}$（$\mathbf{x}$ を通るもの）に接するすべての方向と直交する。*
 
 <!--en:2e27f53d-->
-**証明：**ベクトル $\mathbf{v}$ が点 $\mathbf{x}$ において等位集合に*接する*とは、$\mathbf{v} = \boldsymbol{\gamma}'(0)$ となる微分可能な曲線 $\boldsymbol{\gamma}(t)$ が等位集合内に存在し、$\boldsymbol{\gamma}(0) = \mathbf{x}$ を満たすことをいう。このような曲線に沿うと、$\ell(\boldsymbol{\gamma}(t)) = c$ がすべての $t$ で成り立つため、$t \mapsto \ell(\boldsymbol{\gamma}(t))$ の $t = 0$ における微分係数はゼロでなければならない。1 次の範囲では $\boldsymbol{\gamma}(t) = \mathbf{x} + t\mathbf{v} + o(t)$ であるから、:eqref:`eq_mdl-nabla_use` よりこの微分係数は $\mathbf{v}\cdot\nabla \ell(\mathbf{x})$ に等しい。ゆえに $\mathbf{v}\cdot\nabla \ell(\mathbf{x}) = 0$ が成り立つ。$\blacksquare$
+**証明。**ベクトル $\mathbf{v}$ が点 $\mathbf{x}$ において等位集合に*接する*とは、$\mathbf{v} = \boldsymbol{\gamma}'(0)$ となる微分可能な曲線 $\boldsymbol{\gamma}(t)$ が等位集合内に存在し、$\boldsymbol{\gamma}(0) = \mathbf{x}$ を満たすことをいう。このような曲線に沿うと、$\ell(\boldsymbol{\gamma}(t)) = c$ がすべての $t$ で成り立つため、$t \mapsto \ell(\boldsymbol{\gamma}(t))$ の $t = 0$ における微分係数はゼロでなければならない。一次の範囲では $\boldsymbol{\gamma}(t) = \mathbf{x} + t\mathbf{v} + o(t)$ であるから、:eqref:`eq_mdl-nabla_use` よりこの微分係数は $\mathbf{v}\cdot\nabla \ell(\mathbf{x})$ に等しい。ゆえに $\mathbf{v}\cdot\nabla \ell(\mathbf{x}) = 0$ が成り立つ。$\blacksquare$
 
 <!--en:5183af45-->
 例題でこれを確かめてみよう。$f$ の $(0, \log 2)$ を通る等位集合は曲線 $e^x + e^y = 3$ である。この曲線に沿って微分すると $e^x\,dx + e^y\,dy = 0$ となるので、$(0, \log 2)$ における接線方向は $(e^y, -e^x) = (2, -1)$ である。勾配とのドット積をとると $(2, -1)\cdot(\tfrac13, \tfrac23) = 0$ となり、先ほど見つけた傾きゼロの方向と確かに一致する。
@@ -158,7 +158,7 @@ $\psi(x, y) = x e^{-x^2-y^2}$ を考えよう。これは $x > 0$ に正の山�
 ### ヘッセ行列の対称性
 
 <!--en:b49b02b8-->
-線形モデルが捉えるのは 1 次の振る舞いだけである。臨界点が極小点か、極大点か、あるいはそのどちらでもないかは、曲面が接平面からどのように曲がって離れていくかに依存し、その曲率は二階導関数によって測られる。$n$ 変数の関数には、次のように $n^2$ 個の二階偏微分がある。
+線形モデルが捉えるのは一次の振る舞いだけである。臨界点が極小点か、極大点か、あるいはそのどちらでもないかは、曲面が接平面からどのように曲がって離れていくかに依存し、その曲率は二階導関数によって測られる。$n$ 変数の関数には、次のように $n^2$ 個の二階偏微分がある。
 
 <!--en:0c3bccd8-->
 これらをまとめたものが*ヘッセ行列*である。
@@ -176,13 +176,13 @@ log-sum-exp について、$(x_1, x_2) = (x, y)$ と書いてソフトマック�
 ヘッセ行列の $n^2$ 個の成分は互いに独立ではない。$f$ が 2 回連続微分可能であれば微分の順序は結果に影響せず、ヘッセ行列は対称行列になる。これはクレロー・シュワルツの定理（Clairaut–Schwarz theorem）として知られる古典的な結果である :cite:`Rudin.1976`。この対称性はきわめて重要である。スペクトル定理（:numref:`sec_mdl-eigendecompositions`）によって実固有値と互いに直交する固有ベクトルが保証され、それによって二階微分判定法が可能になるからである。
 
 <!--en:103ee04b-->
-**命題（ヘッセ行列の対称性：クレロー・シュワルツの定理）** *$f$ の一階偏微分、ならびに混合偏微分 $\frac{\partial^2 f}{\partial x_i \partial x_j}$ と $\frac{\partial^2 f}{\partial x_j \partial x_i}$ が点 $\mathbf{x}$ の近傍で存在し、さらにこれらの混合偏微分が点 $\mathbf{x}$ で連続であるとする。このとき次式が成り立つ。*
+**命題（ヘッセ行列の対称性：クレロー・シュワルツの定理）。** *$f$ の一階偏微分、ならびに混合偏微分 $\frac{\partial^2 f}{\partial x_i \partial x_j}$ と $\frac{\partial^2 f}{\partial x_j \partial x_i}$ が点 $\mathbf{x}$ の近傍で存在し、さらにこれらの混合偏微分が点 $\mathbf{x}$ で連続であるとする。このとき次式が成り立つ。*
 
 <!--en:ee15da65-->
 *これがすべての $i, j$ について成り立つとき、ヘッセ行列は対称となる（$\mathbf{H}_f = \mathbf{H}_f^\top$）。*
 
 <!--en:e3e96e43-->
-**証明：**証明の着想は、両方の混合偏微分を*同一の*量、すなわち次の対称な二階差分の極限として表すことにある。
+**証明。**証明の着想は、両方の混合偏微分を*同一の*量、すなわち次の対称な二階差分の極限として表すことにある。
 
 <!--en:c6a7b59c-->
 この式は、見た目から明らかなように $i$ と $j$ を入れ替えても変わらない。ここでの課題は、$\Delta_h$ を近くの点で評価した混合偏微分として表すことである。1 変数関数 $\varphi(t) = f(\mathbf{x}+t\mathbf{e}_i+h\mathbf{e}_j) - f(\mathbf{x}+t\mathbf{e}_i)$ を定めると、$h^2\Delta_h = \varphi(h)-\varphi(0)$ となる。平均値の定理（:numref:`sec_mdl-mvt`）を 2 回、まず $\varphi$ に対して適用し、次に $x_j$ に沿って $\varphi'$ の内部にある一階偏微分の差に対して適用すると、ある数 $\tau$ と $\sigma$ が $0$ と $h$ の間に存在して次式を満たす。
@@ -194,7 +194,7 @@ log-sum-exp について、$(x_1, x_2) = (x, y)$ と書いてソフトマック�
 連続性の仮定は省くことができない。実際、混合偏微分がいたるところで存在するにもかかわらず原点で連続でなくなり、そこで両者の値が食い違う関数が存在する。
 
 <!--en:1dff931d-->
-### 2 次テイラー近似
+### 二次テイラー近似
 
 <!--en:c69bc4fe-->
 勾配が $f$ に対する最良の線形近似を与えるのとちょうど同じように、ヘッセ行列は最良の*二次*近似を与える。係数がどこから現れるかを見るには、まず厳密な二次関数から係数を読み取ってみるのがわかりやすい。$f(x_1, x_2) = a + b_1x_1 + b_2x_2 + c_{11}x_1^{2} + c_{12}x_1x_2 + c_{22}x_2^{2}$ をとり、原点における関数値、勾配、およびヘッセ行列 :eqref:`eq_mdl-hess_def` を計算すると次のようになる。
@@ -206,34 +206,34 @@ log-sum-exp について、$(x_1, x_2) = (x, y)$ と書いてソフトマック�
 一般の関数 $f$ に対してはこの二次関数はもはや厳密には一致しないが、$f$ を線分上に制限することでその近似精度がわかる。$f$ が $\mathbf{x}_0$ と $\mathbf{x}$ を結ぶ線分の近傍で 2 回連続微分可能であるとする。変位を $\boldsymbol{\delta} = \mathbf{x} - \mathbf{x}_0$ と書き、1 変数スライス $\varphi(t) = f(\mathbf{x}_0 + t\boldsymbol{\delta})$ を考える。線形モデル :eqref:`eq_mdl-nabla_use` より、その一階導関数は $\varphi'(t) = \sum_i \frac{\partial f}{\partial x_i}(\mathbf{x}_0 + t\boldsymbol{\delta})\,\delta_i$ である。この和に現れる各偏微分もまた微分可能であるから、同じ操作をもう 1 回適用すれば二階導関数 $\varphi''(t) = \sum_{i,j} \delta_j\frac{\partial^2 f}{\partial x_j\partial x_i}(\mathbf{x}_0 + t\boldsymbol{\delta})\,\delta_i = \boldsymbol{\delta}^\top \mathbf{H}_f(\mathbf{x}_0 + t\boldsymbol{\delta})\,\boldsymbol{\delta}$ が得られる。
 
 <!--en:ef94d952-->
-ここで、ラグランジュの剰余項を持つ 1 変数の 1 次テイラーの定理（:numref:`subsec_mdl-taylor-series`）を $\varphi$ の区間 $0$ から $1$ に適用しよう。するとある $\tau \in (0, 1)$ が存在して $\varphi(1) = \varphi(0) + \varphi'(0) + \tfrac12\varphi''(\tau)$ が成り立つ。これを $f$ の言葉に戻すと次式が得られる。
+ここで、ラグランジュの剰余項を持つ 1 変数の一次テイラーの定理（:numref:`subsec_mdl-taylor-series`）を $\varphi$ の区間 $0$ から $1$ に適用しよう。するとある $\tau \in (0, 1)$ が存在して $\varphi(1) = \varphi(0) + \varphi'(0) + \tfrac12\varphi''(\tau)$ が成り立つ。これを $f$ の言葉に戻すと次式が得られる。
 
 <!--en:a0630ce3-->
-この恒等式は厳密であるが、その代償としてヘッセ行列を線分上の未知の中間点 $\boldsymbol{\xi}$ で評価しており、基点 $\mathbf{x}_0$ での値にはなっていない。しかし二階偏微分は連続であるため、$\mathbf{H}_f(\boldsymbol{\xi})$ を $\mathbf{H}_f(\mathbf{x}_0)$ に置き換えても、二次の項の変化は高々 $\tfrac12\|\mathbf{H}_f(\boldsymbol{\xi}) - \mathbf{H}_f(\mathbf{x}_0)\|\,\|\boldsymbol{\delta}\|^2 = o(\|\boldsymbol{\delta}\|^2)$ に抑えられる。これにより *2 次テイラー近似*（second-order Taylor approximation）が得られる。
+この恒等式は厳密であるが、その代償としてヘッセ行列を線分上の未知の中間点 $\boldsymbol{\xi}$ で評価しており、基点 $\mathbf{x}_0$ での値にはなっていない。しかし二階偏微分は連続であるため、$\mathbf{H}_f(\boldsymbol{\xi})$ を $\mathbf{H}_f(\mathbf{x}_0)$ に置き換えても、二次の項の変化は高々 $\tfrac12\|\mathbf{H}_f(\boldsymbol{\xi}) - \mathbf{H}_f(\mathbf{x}_0)\|\,\|\boldsymbol{\delta}\|^2 = o(\|\boldsymbol{\delta}\|^2)$ に抑えられる。これにより*二次テイラー近似*（second-order Taylor approximation）が得られる。
 
 <!--en:e7499c49-->
-この二次モデルと $f$ とのずれはステップサイズの二乗より速く消える誤差だけであり、そのような性質を持つ二次関数はこれに限られる。$f$ が 3 回連続微分可能であれば、誤差はステップに関して 3 次となる。
+この二次モデルと $f$ とのずれはステップサイズの二乗より速く消える誤差だけであり、そのような性質を持つ二次関数はこれに限られる。$f$ が 3 回連続微分可能であれば、誤差はステップに関して三次となる。
 
 <!--en:90c65b03-->
 任意の単一方向 $\mathbf{v}$ に沿ってステップ $t\mathbf{v}$ をとると、二次の項 $\tfrac{t^2}{2}\mathbf{v}^\top\mathbf{H}\mathbf{v}$ が生じる。この値 $\mathbf{v}^\top\mathbf{H}\mathbf{v} = \tfrac{d^2}{dt^2}f(\mathbf{x}_0 + t\mathbf{v})\big|_{t=0}$ は*二階方向微分*（second directional derivative）と呼ばれ、$f$ の $\mathbf{v}$ に沿ったスライスの曲率を測る。
 
 <!--en:7e6611aa-->
-これで、最初のコードセルで線形モデルが残した誤差を説明できる。ステップ $\boldsymbol{\epsilon} = (0.01, -0.03)$ を点 $(0, \log 2)$ から進めたとき、ヘッセ行列 :eqref:`eq_mdl-lse-hessian` が予測する 2 次の補正項は $\tfrac12\boldsymbol{\epsilon}^\top\mathbf{H}\boldsymbol{\epsilon} = \tfrac19(\epsilon_1 - \epsilon_2)^2 = \tfrac19 (0.04)^2 \approx 1.78 \times 10^{-4}$ となり、実測された誤差 $1.786 \times 10^{-4}$ とよく一致する。$\mathbf{H}$ の固有値と予測される誤差の両方をコードで確かめてみよう。
+これで、最初のコードセルで線形モデルが残した誤差を説明できる。ステップ $\boldsymbol{\epsilon} = (0.01, -0.03)$ を点 $(0, \log 2)$ から進めたとき、ヘッセ行列 :eqref:`eq_mdl-lse-hessian` が予測する二次の補正項は $\tfrac12\boldsymbol{\epsilon}^\top\mathbf{H}\boldsymbol{\epsilon} = \tfrac19(\epsilon_1 - \epsilon_2)^2 = \tfrac19 (0.04)^2 \approx 1.78 \times 10^{-4}$ となり、実測された誤差 $1.786 \times 10^{-4}$ とよく一致する。$\mathbf{H}$ の固有値と予測される誤差の両方をコードで確かめてみよう。
 
 <!--en:8acdc02d-->
-行列そのものも、その固有値 $0$ と $\tfrac49$ も :eqref:`eq_mdl-lse-hessian` と一致している。予測された誤差 $1.7778 \times 10^{-4}$ と $1.7778 \times 10^{-6}$ は、実測値 $1.786 \times 10^{-4}$ と $1.779 \times 10^{-6}$ に有効数字 2〜3 桁で一致する。最初の誤差に残っている約 $10^{-6}$ のわずかなずれは 3 次の項に由来するものであり、ステップを 10 分の 1 に縮めるとその残差はおよそ 1,000 分の 1 に減少し、表示桁の下へと消えてしまう。
+行列そのものも、その固有値 $0$ と $\tfrac49$ も :eqref:`eq_mdl-lse-hessian` と一致している。予測された誤差 $1.7778 \times 10^{-4}$ と $1.7778 \times 10^{-6}$ は、実測値 $1.786 \times 10^{-4}$ と $1.779 \times 10^{-6}$ に有効数字 2〜3 桁で一致する。最初の誤差に残っている約 $10^{-6}$ のわずかなずれは三次の項に由来するものであり、ステップを 10 分の 1 に縮めるとその残差はおよそ 1,000 分の 1 に減少し、表示桁の下へと消えてしまう。
 
 <!--en:bb925f99-->
 log-sum-exp の例では、1 つの方向が完全に平坦であった。今度は両方の方向に曲がる関数として、$\psi(x, y) = xe^{-x^2-y^2}$ を基点 $\mathbf{x}_0 = (-1, 0)$ のまわりで見てみよう。先ほど求めた偏微分から $\psi(-1, 0) = -e^{-1}$ および $\nabla \psi(-1, 0) = (-e^{-1}, 0)$ が得られ、もう 1 回微分すると $\mathbf{H}_\psi(-1, 0) = 2e^{-1}\mathbf{I}$ となる。これらを :eqref:`eq_mdl-second_taylor` に代入すると、二次モデル $q(x, y) = e^{-1}\bigl(-1 - (x+1) + (x+1)^2 + y^2\bigr)$ が得られる。:numref:`fig_mdl-taylor-quadratic` に示すように、曲面とその二次近似は $(-1, 0)$ の近くではほとんど見分けがつかず、遠くへ離れるにつれて乖離していく。
 
 <!--en:6b6b4742-->
-![曲面 $z = xe^{-x^2-y^2}$（青）と基点 $(-1, 0)$ における 2 次テイラー二次関数（オレンジ）。両者は基点で値・傾き・曲率が一致するため、基点の近くではほとんど見分けがつかず、外側へ離れると分かれていく。](../img/mdl-cal-taylor-quadratic.svg)
+![曲面 $z = xe^{-x^2-y^2}$（青）と基点 $(-1, 0)$ における二次テイラー多項式（オレンジ）。両者は基点で値・傾き・曲率が一致するため、基点の近くではほとんど見分けがつかず、外側へ離れると分かれていく。](../img/mdl-cal-taylor-quadratic.svg)
 
 <!--en:c8a7b475-->
-この二次モデルの誤差が確かに 3 次であるなら、ステップサイズを 2 倍にすると誤差は約 8 倍になるはずである。次のセルでは、$\psi$ と $q$ を各座標方向にステップ $d$ だけ $(-1, 0)$ から動かした点で評価して確かめる。
+この二次モデルの誤差が確かに三次であるなら、ステップサイズを 2 倍にすると誤差は約 8 倍になるはずである。次のセルでは、$\psi$ と $q$ を各座標方向にステップ $d$ だけ $(-1, 0)$ から動かした点で評価して確かめる。
 
 <!--en:db07343c-->
-予想どおり、基点では誤差がゼロになり、ステップを $0.05$ から $0.1$ へ 2 倍にすると誤差は 8 倍弱（$0.000119$ から $0.000921$）に増えて、3 次の剰余項の振る舞いと一致する。各ステップでこの局所的な二次関数を当てはめ、*その二次関数の*最小点へ一気に飛ぶ手法がニュートン法であり、1 変数の場合は :numref:`subsec_mdl-newton` で導入し、多変数のオプティマイザとしては :numref:`subsec_gd-newton` で展開する。
+予想どおり、基点では誤差がゼロになり、ステップを $0.05$ から $0.1$ へ 2 倍にすると誤差は 8 倍弱（$0.000119$ から $0.000921$）に増えて、三次の剰余項の振る舞いと一致する。各ステップでこの局所的な二次関数を当てはめ、*その二次関数の*最小点へ一気に飛ぶ手法がニュートン法であり、1 変数の場合は :numref:`subsec_mdl-newton` で導入し、多変数のオプティマイザとしては :numref:`subsec_gd-newton` で展開する。
 
 <!--en:9c91f467-->
 ### 二階微分判定法
@@ -248,7 +248,7 @@ $\mathbf{H}$ の固有値を使えば、これらの符号をすっきりと整�
 この式から局所的な幾何構造が一目で読み取れる。すべての $\lambda_i > 0$ が成り立てば、曲率はあらゆる方向で真に正となり、少なくとも $\lambda_{\min}\|\mathbf{v}\|^2$ 以上になる。一方、固有値に正と負の両方の符号が混在していれば、曲面はある固有ベクトルに沿っては上向きに曲がり、別の固有ベクトルに沿っては下向きに曲がる。
 
 <!--en:d90e5c7f-->
-**命題（二階条件）** *$f$ は臨界点 $\mathbf{x}_0$ の近傍で 2 回連続微分可能であるとし、$\mathbf{H} = \mathbf{H}_f(\mathbf{x}_0)$ と書く。*
+**命題（二階条件）。** *$f$ は臨界点 $\mathbf{x}_0$ の近傍で 2 回連続微分可能であるとし、$\mathbf{H} = \mathbf{H}_f(\mathbf{x}_0)$ と書く。*
 
 <!--en:e2a9cbcb-->
 1. *$\mathbf{x}_0$ が極小点ならば、$\mathbf{H} \succeq 0$（すべての固有値が $\ge 0$）である。*
@@ -263,7 +263,7 @@ $\mathbf{H}$ の固有値を使えば、これらの符号をすっきりと整�
 *極大点に関する対応する主張は、この命題を $-f$ に適用すれば得られる。$\mathbf{H}$ が特異かつ半定値であるときは 2 も 3 も適用できず、二階微分判定法では判定不能となる。*
 
 <!--en:e74fe08c-->
-**証明：** (1) 背理法のため、$\mathbf{v}^\top\mathbf{H}\mathbf{v} < 0$ となる方向 $\mathbf{v}$ が存在すると仮定する。1 変数スライス $\varphi(t) = f(\mathbf{x}_0 + t\mathbf{v})$ は $\varphi'(0) = \nabla f(\mathbf{x}_0)\cdot\mathbf{v} = 0$ かつ $\varphi''(0) = \mathbf{v}^\top\mathbf{H}\mathbf{v} < 0$ を満たす。1 変数の二階微分判定法により、$\varphi$ は $t = 0$ で狭義の極大となるため、$f$ は $f(\mathbf{x}_0)$ より真に小さい値を $\mathbf{x}_0$ のいくらでも近くでとることになり、$\mathbf{x}_0$ が極小点であるという仮定に矛盾する。
+**証明。**(1) 背理法のため、$\mathbf{v}^\top\mathbf{H}\mathbf{v} < 0$ となる方向 $\mathbf{v}$ が存在すると仮定する。1 変数スライス $\varphi(t) = f(\mathbf{x}_0 + t\mathbf{v})$ は $\varphi'(0) = \nabla f(\mathbf{x}_0)\cdot\mathbf{v} = 0$ かつ $\varphi''(0) = \mathbf{v}^\top\mathbf{H}\mathbf{v} < 0$ を満たす。1 変数の二階微分判定法により、$\varphi$ は $t = 0$ で狭義の極大となるため、$f$ は $f(\mathbf{x}_0)$ より真に小さい値を $\mathbf{x}_0$ のいくらでも近くでとることになり、$\mathbf{x}_0$ が極小点であるという仮定に矛盾する。
 
 <!--en:268cc3ef-->
 (2) すべての方向について同時に剰余項を一様に抑える必要があるため、このステップには注意を要する。$\nabla f(\mathbf{x}_0) = \mathbf{0}$ のもとで厳密なテイラーの恒等式を用いると、$f(\mathbf{x}_0 + \boldsymbol{\delta}) - f(\mathbf{x}_0) = \tfrac12 \boldsymbol{\delta}^\top\mathbf{H}_f(\boldsymbol{\xi})\boldsymbol{\delta}$ となる点 $\boldsymbol{\xi}$ が、$\mathbf{x}_0$ と $\mathbf{x}_0 + \boldsymbol{\delta}$ を結ぶ線分上に存在する。ヘッセ行列を $\mathbf{H}_f(\boldsymbol{\xi}) = \mathbf{H} + \bigl(\mathbf{H}_f(\boldsymbol{\xi}) - \mathbf{H}\bigr)$ と分解しよう。:eqref:`eq_mdl-quadform-eig` より、主要項は $\boldsymbol{\delta}^\top\mathbf{H}\boldsymbol{\delta} \ge \lambda_{\min}\|\boldsymbol{\delta}\|^2$ を満たす。また、二階偏微分の連続性により、$\|\mathbf{H}_f(\boldsymbol{\xi}) - \mathbf{H}\| \le \tfrac12\lambda_{\min}$ が十分小さいすべての $\boldsymbol{\delta}$ に対して成り立つ。これら 2 つの評価を組み合わせると、$f(\mathbf{x}_0 + \boldsymbol{\delta}) - f(\mathbf{x}_0) \ge \tfrac12\bigl(\lambda_{\min} - \tfrac12\lambda_{\min}\bigr)\|\boldsymbol{\delta}\|^2 = \tfrac14\lambda_{\min}\|\boldsymbol{\delta}\|^2 > 0$ が十分小さいすべての $\boldsymbol{\delta} \neq \mathbf{0}$ に対して成り立つ。
@@ -275,7 +275,7 @@ $\mathbf{H}$ の固有値を使えば、これらの符号をすっきりと整�
 3 つの主張のうち覚えておくべきは 2 番目であり、証明に実質的な手間がかかるのもこれだけである。また、判定不能となるケースは単なる理論上の注釈ではないことにも注意したい。ゼロ固有ベクトルに沿うと二次モデルは完全に平坦になり、高次の項が振る舞いを支配するからである。たとえば $x^2 + y^4$ と $x^2 - y^4$ は原点で同じヘッセ行列 $\operatorname{diag}(2, 0)$ を共有するが、前者は原点で狭義の極小点を持つのに対し、後者は鞍点を持つ（演習問題 :exref:`ex_mdl-multivariable-calculus-flat` ではこの現象をさらに掘り下げる）。:numref:`fig_mdl-cal-second-derivative-test` は、これまでの例題の二次モデルを用いて 4 つのケースすべてを図示したものである。
 
 <!--en:c2d40d5c-->
-![二次モデル $\tfrac12\mathbf{v}^\top\mathbf{H}\mathbf{v}$ の等高線（灰色）、固有値を添えた固有ベクトル方向（破線）、および降下方向の矢印 $-\mathbf{H}\mathbf{v}$（赤）。(a) $\mathbf{H}\succ 0$：極小点であり、すべての降下矢印が内側を向く。(b) $\mathbf{H}\prec 0$：極大点。(c) 不定値：鞍点であり、一方の固有ベクトルに沿って内側へ、他方に沿って外側へ流れる。(d) 特異かつ半定値：二次モデルはゼロ固有ベクトルに沿って平坦であり、2 次の情報では判定不能となる。](../img/mdl-cal-second-derivative-test.svg)
+![二次モデル $\tfrac12\mathbf{v}^\top\mathbf{H}\mathbf{v}$ の等高線（灰色）、固有値を添えた固有ベクトル方向（破線）、および降下方向の矢印 $-\mathbf{H}\mathbf{v}$（赤）。(a) $\mathbf{H}\succ 0$：極小点であり、すべての降下矢印が内側を向く。(b) $\mathbf{H}\prec 0$：極大点。(c) 不定値：鞍点であり、一方の固有ベクトルに沿って内側へ、他方に沿って外側へ流れる。(d) 特異かつ半定値：二次モデルはゼロ固有ベクトルに沿って平坦であり、二次の情報では判定不能となる。](../img/mdl-cal-second-derivative-test.svg)
 
 <!--en:70d2d1a3-->
 :numref:`fig_mdl-cal-second-derivative-test` において、(a) は $\psi$ の $(-1/\sqrt{2}, 0)$ におけるヘッセ行列 $e^{-1/2}\operatorname{diag}(2\sqrt{2}, \sqrt{2})$ を示し、(b) は $(+1/\sqrt{2}, 0)$ におけるその符号反転を示す。(c) は $x^4 + y^4 - 4xy$ の原点を示しており、そのヘッセ行列は $\left(\begin{smallmatrix} 0 & -4 \\ -4 & 0 \end{smallmatrix}\right)$ である。(d) は純粋に行列の例として log-sum-exp のヘッセ行列 :eqref:`eq_mdl-lse-hessian` を再利用したものである。log-sum-exp 自体は、その勾配であるソフトマックスが決してゼロにならないため臨界点を持たない。
@@ -284,7 +284,7 @@ $\mathbf{H}$ の固有値を使えば、これらの符号をすっきりと整�
 二階微分判定法を数値的に実装し、平坦な方向を持つ点に対して実行すると何が起きるだろうか。有限差分（finite difference）から構成したヘッセ行列が厳密にゼロの固有値を返すことはまずないため、それ以下をゼロとみなす許容誤差を設定しなければならない。次のセルにおいて、中心混合差分 `fxy` は二階差分 :eqref:`eq_mdl-second-difference` をステップ $2h$、基点 $(x-h, y-h)$ で評価したものである。
 
 <!--en:b10167e7-->
-点 $(-1/\sqrt{2}, 0)$ では固有値は $0.858$ と $1.716$（それぞれ $\sqrt{2}e^{-1/2}$ と $2\sqrt{2}e^{-1/2}$ に一致）となり、先ほど見つけた大域的最小点であることが裏づけられる。点 $(+1/\sqrt{2}, 0)$ では両方の符号が反転し、極大点であることが確認できる。$x^4 + y^4 - 4xy$ の原点では固有値は $\pm 4$ となり、上昇方向と下降方向である $(1, -1)$ と $(1, 1)$ が座標軸から回転した鞍点を与える。示唆に富むのは 4 番目の点である。$x^2 + y^4$ の原点では、有限差分は平坦な方向に沿って $2h^2 = 2 \times 10^{-8}$ を返すが、これは許容誤差を下回るため、原点が実際には狭義の極小点であるにもかかわらず、プログラムは正しく「inconclusive」（判定不能）と報告する。2 次の情報からは 4 次の立ち上がりがそもそも見えず、許容誤差のおかげで数値判定が誤った結論を下さずに済んでいるのである。
+点 $(-1/\sqrt{2}, 0)$ では固有値は $0.858$ と $1.716$（それぞれ $\sqrt{2}e^{-1/2}$ と $2\sqrt{2}e^{-1/2}$ に一致）となり、先ほど見つけた大域的最小点であることが裏づけられる。点 $(+1/\sqrt{2}, 0)$ では両方の符号が反転し、極大点であることが確認できる。$x^4 + y^4 - 4xy$ の原点では固有値は $\pm 4$ となり、上昇方向と下降方向である $(1, -1)$ と $(1, 1)$ が座標軸から回転した鞍点を与える。示唆に富むのは 4 番目の点である。$x^2 + y^4$ の原点では、有限差分は平坦な方向に沿って $2h^2 = 2 \times 10^{-8}$ を返すが、これは許容誤差を下回るため、原点が実際には狭義の極小点であるにもかかわらず、プログラムは正しく「inconclusive」（判定不能）と報告する。二次の情報からは四次の立ち上がりがそもそも見えず、許容誤差のおかげで数値判定が誤った結論を下さずに済んでいるのである。
 
 <!--en:f99c801e-->
 ### 高次元における鞍点
@@ -302,16 +302,16 @@ $n$ 次元において、極小点であるためにはヘッセ行列の $n$ �
 ## 制約付き最適化とラグランジュ乗数
 
 <!--en:92f59f8e-->
-ここまでは、変数はどの方向にも自由に動けるものとしてきた。しかし多くの機械学習の問題では、パラメータはある曲面上に制限される。単位長に正規化された重み、和が 1 になるよう制約された確率、あるいは曲線上で原点に最も近い点などがその例である。これらの制約付き最適化（constrained optimization）問題ではいずれも、$f(\mathbf{x})$ を制約（constraint）$g(\mathbf{x}) = c$ のもとで最小化したい。制約なしの条件 $\nabla f = \mathbf{0}$ はもはや成り立たない。最良の実行可能点（feasible point）において $\nabla f$ がゼロになる必要はなく、制約曲面上に留まる移動に対して 1 次の減少を生まないだけで十分だからである。注目すべきことに、$\nabla f = \mathbf{0}$ に取って代わる条件は、二階導関数を一切使わずに等位集合の幾何学から直接導かれる。
+ここまでは、変数はどの方向にも自由に動けるものとしてきた。しかし多くの機械学習の問題では、パラメータはある曲面上に制限される。単位長に正規化された重み、和が 1 になるよう制約された確率、あるいは曲線上で原点に最も近い点などがその例である。これらの制約付き最適化（constrained optimization）問題ではいずれも、$f(\mathbf{x})$ を制約（constraint）$g(\mathbf{x}) = c$ のもとで最小化したい。制約なしの条件 $\nabla f = \mathbf{0}$ はもはや成り立たない。最良の実行可能点（feasible point）において $\nabla f$ がゼロになる必要はなく、制約曲面上に留まる移動に対して一次の減少を生まないだけで十分だからである。注目すべきことに、$\nabla f = \mathbf{0}$ に取って代わる条件は、二階導関数を一切使わずに等位集合の幾何学から直接導かれる。
 
 <!--en:20b5305b-->
-$f$ と $g$ は微分可能であるとする。実行可能点において許容される無限小移動は、方向 $\mathbf{v}$ のうち制約曲面 $\{g = c\}$ に接するものである。制約付きの局所最小点 $\mathbf{x}^\star$ では、いかなる許容移動も 1 次の範囲で $f$ を減少させられないため、$\mathbf{v}\cdot\nabla f(\mathbf{x}^\star) \ge 0$ がすべての接線方向 $\mathbf{v}$ に対して成り立つ。$-\mathbf{v}$ もまた接線方向であるから、実は等号が成り立たなければならず、$\nabla f(\mathbf{x}^\star)$ はすべての接線方向と直交する。一方、等位集合の命題より $\nabla g(\mathbf{x}^\star)$ もすべての接線方向と直交するため、2 つの勾配は同じ直線上に並ばざるを得ない。
+$f$ と $g$ は微分可能であるとする。実行可能点において許容される無限小移動は、方向 $\mathbf{v}$ のうち制約曲面 $\{g = c\}$ に接するものである。制約付きの極小点 $\mathbf{x}^\star$ では、いかなる許容移動も一次の範囲で $f$ を減少させられないため、$\mathbf{v}\cdot\nabla f(\mathbf{x}^\star) \ge 0$ がすべての接線方向 $\mathbf{v}$ に対して成り立つ。$-\mathbf{v}$ もまた接線方向であるから、実は等号が成り立たなければならず、$\nabla f(\mathbf{x}^\star)$ はすべての接線方向と直交する。一方、等位集合の命題より $\nabla g(\mathbf{x}^\star)$ もすべての接線方向と直交するため、2 つの勾配は同じ直線上に並ばざるを得ない。
 
 <!--en:af1fec9d-->
-**命題（ラグランジュ条件）** *$\mathbf{x}^\star$ を $f$ の $\{\mathbf{x} : g(\mathbf{x}) = c\}$ 上における局所最小点とする。$f$ は点 $\mathbf{x}^\star$ で微分可能であり、$g$ は $\mathbf{x}^\star$ の近傍で連続微分可能であり、かつ $\nabla g(\mathbf{x}^\star) \neq \mathbf{0}$ であるとする。このとき、ラグランジュ乗数（Lagrange multiplier）と呼ばれるスカラー $\mu$ が存在して次式を満たす。*
+**命題（ラグランジュ条件）。** *$\mathbf{x}^\star$ を $f$ の $\{\mathbf{x} : g(\mathbf{x}) = c\}$ 上における極小点とする。$f$ は点 $\mathbf{x}^\star$ で微分可能であり、$g$ は $\mathbf{x}^\star$ の近傍で連続微分可能であり、かつ $\nabla g(\mathbf{x}^\star) \neq \mathbf{0}$ であるとする。このとき、ラグランジュ乗数（Lagrange multiplier）と呼ばれるスカラー $\mu$ が存在して次式を満たす。*
 
 <!--en:f5ce028e-->
-**証明：**証明は制約集合に関する 1 つの幾何学的事実に基づく。後半の 2 つの仮定のもとで、$\{g = c\}$ は $\mathbf{x}^\star$ の近傍で滑らかな曲面をなし、任意のベクトル $\mathbf{v}$ が $\nabla g(\mathbf{x}^\star)\cdot\mathbf{v} = 0$ を満たすならば、それは速度ベクトル $\boldsymbol{\gamma}'(0)$ として、微分可能な曲線 $\boldsymbol{\gamma}$ で $\{g = c\}$ 内に含まれ $\boldsymbol{\gamma}(0) = \mathbf{x}^\star$ を満たすものから得られる :cite:`Rudin.1976`。このような曲線に沿うと、1 変数関数 $t \mapsto f(\boldsymbol{\gamma}(t))$ は $t = 0$ で極小となるため、そこでの微分係数はゼロでなければならない。等位集合の証明と同様、その微分係数は $\mathbf{v}\cdot\nabla f(\mathbf{x}^\star)$ に等しい。したがって、$\nabla f(\mathbf{x}^\star)$ は、ベクトル $\mathbf{v}$ のうち $\nabla g(\mathbf{x}^\star)$ に直交するもの全体がなす超平面と直交する。その超平面と直交するベクトルは $\nabla g(\mathbf{x}^\star)$ のスカラー倍に限られるため、$\nabla f(\mathbf{x}^\star) = \mu\nabla g(\mathbf{x}^\star)$ が成り立つ。$\blacksquare$
+**証明。**証明は制約集合に関する 1 つの幾何学的事実に基づく。後半の 2 つの仮定のもとで、$\{g = c\}$ は $\mathbf{x}^\star$ の近傍で滑らかな曲面をなし、任意のベクトル $\mathbf{v}$ が $\nabla g(\mathbf{x}^\star)\cdot\mathbf{v} = 0$ を満たすならば、それは速度ベクトル $\boldsymbol{\gamma}'(0)$ として、微分可能な曲線 $\boldsymbol{\gamma}$ で $\{g = c\}$ 内に含まれ $\boldsymbol{\gamma}(0) = \mathbf{x}^\star$ を満たすものから得られる :cite:`Rudin.1976`。このような曲線に沿うと、1 変数関数 $t \mapsto f(\boldsymbol{\gamma}(t))$ は $t = 0$ で極小となるため、そこでの微分係数はゼロでなければならない。等位集合の証明と同様、その微分係数は $\mathbf{v}\cdot\nabla f(\mathbf{x}^\star)$ に等しい。したがって、$\nabla f(\mathbf{x}^\star)$ は、ベクトル $\mathbf{v}$ のうち $\nabla g(\mathbf{x}^\star)$ に直交するもの全体がなす超平面と直交する。その超平面と直交するベクトルは $\nabla g(\mathbf{x}^\star)$ のスカラー倍に限られるため、$\nabla f(\mathbf{x}^\star) = \mu\nabla g(\mathbf{x}^\star)$ が成り立つ。$\blacksquare$
 
 <!--en:2568b0a5-->
 幾何学的には、制約付き最適点において $f$ と $g$ の勾配は平行であり、つまり $f$ の $\mathbf{x}^\star$ を通る等位集合は制約曲面に接している。代数的には、$n$ 個の式からなる :eqref:`eq_mdl-lagrange-condition` と制約 $g(\mathbf{x}) = c$ を合わせることで、$n + 1$ 個の方程式が $n + 1$ 個の未知数 $\mathbf{x}$ と $\mu$ に対して得られる。
@@ -335,20 +335,20 @@ $f$ と $g$ は微分可能であるとする。実行可能点において許�
 ## まとめ
 
 <!--en:c5a25a9a-->
-微分可能な関数は、1 次の範囲においてステップと勾配のドット積だけ変化する。単に偏微分が存在するだけでは、この性質は保証されない。幾何学的には、負の勾配は最急降下方向を指し、勾配はすべての等位集合に直交する。次数を 1 つ上げると、対称なヘッセ行列が局所的な二次近似を定める。臨界点においてはその固有値の符号が極小点・極大点・鞍点を判別し、ヘッセ行列が特異かつ半定値のときは判定不能となる。変数が制約曲面 $g(\mathbf{x}) = c$ 上に制限されるときには、等位集合の幾何学によって $\nabla f = \mathbf{0}$ がラグランジュ条件 $\nabla f = \mu\nabla g$ へと置き換えられる。
+微分可能な関数は、一次の範囲においてステップと勾配のドット積だけ変化する。単に偏微分が存在するだけでは、この性質は保証されない。幾何学的には、負の勾配は最急降下方向を指し、勾配はすべての等位集合に直交する。次数を 1 つ上げると、対称なヘッセ行列が局所的な二次近似を定める。臨界点においてはその固有値の符号が極小点・極大点・鞍点を判別し、ヘッセ行列が特異かつ半定値のときは判定不能となる。変数が制約曲面 $g(\mathbf{x}) = c$ 上に制限されるときには、等位集合の幾何学によって $\nabla f = \mathbf{0}$ がラグランジュ条件 $\nabla f = \mu\nabla g$ へと置き換えられる。
 
 <!--en:2294243a-->
 ## 演習問題
 
 <!--en:9541909e-->
-1. **方向微分はあるが勾配を持たない関数。** $f(x, y) = x^2 y / (x^2 + y^2)$（$(x, y) \neq (0, 0)$ のとき）および $f(0, 0) = 0$ とする。
+1. **方向微分はあるが勾配を持たない関数。**$f(x, y) = x^2 y / (x^2 + y^2)$（$(x, y) \neq (0, 0)$ のとき）および $f(0, 0) = 0$ とする。
     1. $f$ が原点で連続であることを示せ。
     1. 原点における $f$ の 2 つの偏微分と、任意の単位ベクトル $\mathbf{u} = [\cos\theta, \sin\theta]^\top$ に沿った原点での方向微分を計算せよ。
     1. いかなるベクトル $\mathbf{g}$ に対してもこれらの方向微分は $\mathbf{u}\cdot\mathbf{g}$ の形では表せず、したがって $f$ は原点で微分可能でないことを示せ。:numref:`subsec_mdl-gradient` で述べた微分可能性の十分条件のうち、どの仮定が破れているか。また、同項の反例 $2xy/(x^2+y^2)$ では示せなかったどのような事実をこの関数は示しているか。
    :exlabel:`ex_mdl-multivariable-calculus-no-gradient`
 
 <!--en:472b9572-->
-1. **引き伸ばされたボウルの勾配。** $f(x, y) = x^2 + \kappa y^2$（$\kappa \ge 1$）とする。その最小点は原点であり、$\kappa$ は $f$ が $y$ 方向に沿って $x$ 方向よりどれだけ強く曲がっているかを測る。
+1. **引き伸ばされたボウルの勾配。**$f(x, y) = x^2 + \kappa y^2$（$\kappa \ge 1$）とする。その最小点は原点であり、$\kappa$ は $f$ が $y$ 方向に沿って $x$ 方向よりどれだけ強く曲がっているかを測る。
     1. $f$ の $(1, 1)$ を通る等位曲線に接する方向を 1 つ求め、それが $\nabla f(1, 1)$ と直交することを確かめよ。さらに、$-\nabla f(1, 1)$ と、方向 $-[1, 1]^\top$（$(1, 1)$ から最小点へ向かう方向）のなす角を計算せよ。$(x, y) \neq (0, 0)$ のうち、負の勾配が最小点をまっすぐ指すのはどの点か。
     1. すべての点 $(x, y) \neq (0, 0)$ にわたるこの角の余弦の最小値と、それを達成する点を求めよ。（ヒント：$\rho = y/x$ とおき、$\rho$ に関して最小化せよ。）$\kappa = 10$ のときの値を計算せよ。$\kappa$ が大きくなるにつれて、このような損失に対する勾配降下法のステップに何が起きることをこの結果は示唆しているか。
 
@@ -378,7 +378,7 @@ $f$ と $g$ は微分可能であるとする。実行可能点において許�
     1. $\mathbf{u}\mathbf{v}^\top$ を隠れユニット 2 個の $\mathbf{U}\mathbf{V}^\top$ に置き換えよ（$\mathbf{U}$ と $\mathbf{V}$ は $4 \times 2$ 行列となる）。ランク 1 の解析結果から臨界点での損失値を予測し、ニュートン法で確認せよ。臨界点においてヘッセ行列はゼロ固有値を何個持つか。また、どの対称性がそれを説明するか。指数は損失の単調関数になっているか。
 
 <!--en:477fa8f6-->
-1. **ラグランジュ乗数とレイリー商。** $\mathbf{A}$ を $n \times n$ 対称行列とする。$f(\mathbf{x}) = \mathbf{x}^\top\mathbf{A}\mathbf{x}$ を制約 $g(\mathbf{x}) = \|\mathbf{x}\|^2 = 1$ のもとで最大化せよ。
+1. **ラグランジュ乗数とレイリー商。**$\mathbf{A}$ を $n \times n$ 対称行列とする。$f(\mathbf{x}) = \mathbf{x}^\top\mathbf{A}\mathbf{x}$ を制約 $g(\mathbf{x}) = \|\mathbf{x}\|^2 = 1$ のもとで最大化せよ。
     1. ラグランジュ条件を書き下し、それが $\mathbf{A}\mathbf{x} = \mu\mathbf{x}$ と表せること、すなわち制約付き臨界点はすべて単位固有ベクトルであり、その乗数が固有値に一致することを示せ。
     1. すべての制約付き臨界点で $f(\mathbf{x}) = \mu$ となることを示せ。なぜ制約付き最大値が存在するのか。以上から最大値は $\lambda_{\max}(\mathbf{A})$、最小値は $\lambda_{\min}(\mathbf{A})$ であると結論せよ。
     1. $\mathbf{A} = \left(\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right)$ に対して最大点・最小点とそれぞれの値を求め、ある最大点においてそこを通る $f$ の等位集合が単位円に接していることを確かめよ。
@@ -410,7 +410,7 @@ $f$ と $g$ は微分可能であるとする。実行可能点において許�
 - **スライスから同時ステップへ：**勾配降下法は $N = 10^6$ 個すべての重みを $\boldsymbol{\epsilon} \in \mathbb{R}^N$ だけ同時に更新する
 
 <!--en:6b5f5e37-->
-- **1 次の傾きを表す 1 本のベクトル：**列ベクトルである**勾配** $\nabla_{\mathbf{w}}\ell$ は $\boldsymbol{\epsilon}\cdot\nabla_{\mathbf{w}}\ell$ により微小な同時移動を予測し、最急上昇方向を指す
+- **一次の傾きを表す 1 本のベクトル：**列ベクトルである**勾配** $\nabla_{\mathbf{w}}\ell$ は $\boldsymbol{\epsilon}\cdot\nabla_{\mathbf{w}}\ell$ により微小な同時移動を予測し、最急上昇方向を指す
 
 <!--en:720887e0-->
 - **曲面の曲率を表す 1 つの行列：**対称な**ヘッセ行列** $\mathbf{H}_\ell$ が方向ごとの曲がり具合を捉え、極小点と鞍点を判別する
@@ -434,13 +434,13 @@ $f$ と $g$ は微分可能であるとする。実行可能点において許�
 ::: {.slide title="多変数の微分可能性と勾配"}
 
 <!--en:2e3fe40a-->
-[1 次線形モデル]{.kicker}
+[一次線形モデル]{.kicker}
 
 <!--en:e28c9c4b-->
 - **多変数の微分可能性：**$\ell(\mathbf{w} + \boldsymbol{\epsilon}) = \ell(\mathbf{w}) + \boldsymbol{\epsilon}\cdot\nabla_{\mathbf{w}}\ell(\mathbf{w}) + o(\|\boldsymbol{\epsilon}\|)$
 
 <!--en:980d5a1e-->
-- **偏微分が線形写像を決定する理由：**$\boldsymbol{\epsilon} = h\mathbf{e}_i$ に沿って調べると $\Lambda(\mathbf{e}_i) = \partial\ell/\partial w_i$ が定まり、$\Lambda(\boldsymbol{\epsilon}) = \sum_i \epsilon_i \frac{\partial\ell}{\partial w_i}$ となる
+- **偏微分が線形変換を決定する理由：**$\boldsymbol{\epsilon} = h\mathbf{e}_i$ に沿って調べると $\Lambda(\mathbf{e}_i) = \partial\ell/\partial w_i$ が定まり、$\Lambda(\boldsymbol{\epsilon}) = \sum_i \epsilon_i \frac{\partial\ell}{\partial w_i}$ となる
 
 <!--en:0f527002-->
 - **点 $(0, \log 2)$ での同時移動の予測：**ステップ $\boldsymbol{\epsilon} = (0.01, -0.03)$ に対し $\Delta f \approx \tfrac{1}{3}(0.01) + \tfrac{2}{3}(-0.03) = -0.01667$ と予測
@@ -461,13 +461,13 @@ $f$ と $g$ は微分可能であるとする。実行可能点において許�
 ::: {.slide title="数値検証：線形近似誤差は O(‖ε‖²) で縮小"}
 
 <!--en:1b718c47-->
-[数値検証]{.kicker}
+[数値的検証]{.kicker}
 
 <!--en:68524fd6-->
 微分可能性が保証するのは線形近似誤差が $o(\|\boldsymbol{\epsilon}\|)$ であることのみだが、log-sum-exp のような滑らかな関数では、ステップ $\boldsymbol{\epsilon} = (0.01, -0.03)$ を 10 分の 1 にすると誤差は 100 分の 1 に縮む。
 
 <!--en:6487f384-->
-$\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ では線形モデルの誤差は $1.786 \times 10^{-4}$ だが、$\|\boldsymbol{\epsilon}\|$ を $10\times$ および $100\times$ 縮小すると誤差はそれぞれ $1.779 \times 10^{-6}$、$1.778 \times 10^{-8}$ に減少し、2 次の $O(\|\boldsymbol{\epsilon}\|^2)$ で減衰することがわかる。
+$\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ では線形モデルの誤差は $1.786 \times 10^{-4}$ だが、$\|\boldsymbol{\epsilon}\|$ を $10\times$ および $100\times$ 縮小すると誤差はそれぞれ $1.779 \times 10^{-6}$、$1.778 \times 10^{-8}$ に減少し、二次の $O(\|\boldsymbol{\epsilon}\|^2)$ で減衰することがわかる。
 
 <!--en:c81fbf5f-->
 ::: {.slide title="方向微分：任意の半直線に沿った傾き"}
@@ -519,7 +519,7 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ では線形モデルの誤差�
 [曲面の線形化]{.kicker}
 
 <!--en:5c66016f-->
-- **線形近似のグラフ：**1 次展開から剰余項 $o(\|\mathbf{x} - \mathbf{x}_0\|)$ を除くと、曲面 $z = f(\mathbf{x})$ の点 $\mathbf{x}_0$ における**接平面**が定まる
+- **線形近似のグラフ：**一次展開から剰余項 $o(\|\mathbf{x} - \mathbf{x}_0\|)$ を除くと、曲面 $z = f(\mathbf{x})$ の点 $\mathbf{x}_0$ における**接平面**が定まる
   $$z = f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0) \cdot (\mathbf{x} - \mathbf{x}_0)$$
 
 <!--en:7fcb4898-->
@@ -574,7 +574,7 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ では線形モデルの誤差�
 - **スペクトル定理からの帰結：**すべての $C^2$ 級ヘッセ行列は実固有値と正規直交固有基底を持つ
 
 <!--en:eb0abae3-->
-::: {.slide title="多変数の 2 次テイラー展開"}
+::: {.slide title="多変数の二次テイラー展開"}
 
 <!--en:88aa9790-->
 [二次近似]{.kicker}
@@ -592,13 +592,13 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ では線形モデルの誤差�
 ::: {.slide title="ヘッセ行列による線形モデルの誤差予測"}
 
 <!--en:fc917b85-->
-[2 次近似の精度]{.kicker}
+[二次近似の精度]{.kicker}
 
 <!--en:63962d6f-->
 点 $(0, \log 2)$ における log-sum-exp に対し、ステップ $\boldsymbol{\epsilon} = (0.01, -0.03)$ の二次項 $\tfrac{1}{2}\boldsymbol{\epsilon}^\top \mathbf{H}_f \boldsymbol{\epsilon} = \tfrac{1}{9}(\epsilon_1 - \epsilon_2)^2$ $= \tfrac{1}{9}(0.04)^2$ $\approx 1.7778 \times 10^{-4}$ は、実測された誤差 $1.786 \times 10^{-4}$ を有効数字 2 桁（0.5% 以内）で予測する。
 
 <!--en:0c325ce8-->
-わずかな残差（$\approx 8 \times 10^{-7}$、真の誤差と $\tfrac{1}{2}\boldsymbol{\epsilon}^\top \mathbf{H}_f \boldsymbol{\epsilon}$ の差）は 3 次の $O(\|\boldsymbol{\epsilon}\|^3)$ テイラー項であり、$\|\boldsymbol{\epsilon}\|$ を 10 分の 1 に縮めると 1,000 分の 1 に減少する。
+わずかな残差（$\approx 8 \times 10^{-7}$、真の誤差と $\tfrac{1}{2}\boldsymbol{\epsilon}^\top \mathbf{H}_f \boldsymbol{\epsilon}$ の差）は三次の $O(\|\boldsymbol{\epsilon}\|^3)$ テイラー項であり、$\|\boldsymbol{\epsilon}\|$ を 10 分の 1 に縮めると 1,000 分の 1 に減少する。
 
 <!--en:a055ef9d-->
 ::: {.slide title="曲がった曲面とそのテイラーボウルの可視化"}
@@ -607,20 +607,20 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ では線形モデルの誤差�
 [3D 二次近似]{.kicker}
 
 <!--en:208711af-->
-- **$\psi(x, y) = x e^{-x^2 - y^2}$ の $(-1, 0)$ における二次モデル：**$\psi(-1, 0) = -e^{-1}$、$\nabla \psi(-1, 0) = (-e^{-1}, 0)^\top$、$\mathbf{H}_\psi(-1, 0) = 2e^{-1}\mathbf{I}$ より、2 次テイラー二次関数は次式となる
+- **$\psi(x, y) = x e^{-x^2 - y^2}$ の $(-1, 0)$ における二次モデル：**$\psi(-1, 0) = -e^{-1}$、$\nabla \psi(-1, 0) = (-e^{-1}, 0)^\top$、$\mathbf{H}_\psi(-1, 0) = 2e^{-1}\mathbf{I}$ より、二次テイラー多項式は次式となる
   $$q(x, y) = e^{-1}\bigl(-1 - (x + 1) + (x + 1)^2 + y^2\bigr)$$
 
 <!--en:e4142b94-->
 - **幾何学的一致：**$(-1, 0)$ の近傍では、曲面 $z = \psi(x, y)$（青）とそのテイラー放物面 $z = q(x, y)$（オレンジ）は値・勾配・曲率のすべてで一致する
 
 <!--en:568bfc03-->
-::: {.slide title="テイラーボウルの 3 次剰余スケーリングの検証"}
+::: {.slide title="テイラーボウルの三次剰余スケーリングの検証"}
 
 <!--en:8283c3dc-->
-[3 次剰余項]{.kicker}
+[三次剰余項]{.kicker}
 
 <!--en:06e1dc4b-->
-$\psi(x, y)$ とその 2 次の二次近似 $q(x, y)$ を $(-1 + d, d)$（基点 $(-1, 0)$ からのステップ）で評価し、剰余項が $O(d^3)$ でスケールすることを確かめる。
+$\psi(x, y)$ とその二次近似 $q(x, y)$ を $(-1 + d, d)$（基点 $(-1, 0)$ からのステップ）で評価し、剰余項が $O(d^3)$ でスケールすることを確かめる。
 
 <!--en:e8bd4623-->
 座標ステップ $d$ を $0.05$ から $0.10$ へ 2 倍にすると、誤差 $|\psi - q|$ はほぼ $8 = 2^3$ 倍（$0.000119 \to 0.000921$）になる。各ステップでこの局所二次モデルの最小点へ直接飛ぶ手法が多変数のニュートン法である。
@@ -644,7 +644,7 @@ $\psi(x, y)$ とその 2 次の二次近似 $q(x, y)$ を $(-1 + d, d)$（基点
 2. **狭義極小点の十分条件：**$\mathbf{H} \succ 0$（すべての $\lambda_i > 0$）ならば、十分小さい $\boldsymbol{\delta} \ne \mathbf{0}$ に対し $f(\mathbf{x}_0 + \boldsymbol{\delta}) - f(\mathbf{x}_0) \ge \tfrac{1}{4}\lambda_{\min}\|\boldsymbol{\delta}\|^2 > 0$ となり、$\mathbf{x}_0$ は狭義の極小点となる（$\mathbf{H} \prec 0$ なら狭義の極大点）
 
 <!--en:050c2b4f-->
-3. **鞍点：**$\mathbf{H}$ が真に正の固有値と真に負の固有値を両方持つならば、$f$ は正の固有ベクトルに沿って増加し負の固有ベクトルに沿って減少するため、$\mathbf{x}_0$ は**鞍点**である
+3. **鞍点：**$\mathbf{H}$ が真に正の固有値と真に負の固有値を両方持つならば、$f$ は正の固有ベクトルに沿って増加し負の固有ベクトルに沿って減少するため、$\mathbf{x}_0$ は**鞍点**となる
 
 <!--en:e1914550-->
 ::: {.slide title="臨界点における 4 つの曲率レジーム"}
@@ -671,7 +671,7 @@ $\psi(x, y)$ とその 2 次の二次近似 $q(x, y)$ を $(-1 + d, d)$（基点
 [有限差分ヘッセ行列]{.kicker}
 
 <!--en:c3d2a13b-->
-中心二階差分から $2 \times 2$ ヘッセ行列を計算し固有値で臨界点を分類する際は、平坦な 4 次方向に沿った有限差分の打ち切り誤差を真の曲率と誤認しないよう、正のゼロ許容閾値 `tol` が必要となる。
+中心二階差分から $2 \times 2$ ヘッセ行列を計算し固有値で臨界点を分類する際は、平坦な四次方向に沿った有限差分の打ち切り誤差を真の曲率と誤認しないよう、正のゼロ許容閾値 `tol` が必要となる。
 
 <!--en:27a54583-->
 谷状の関数 $x^2 + y^4$ の点 $(0, 0)$ では、真の二階偏微分 $\partial_{yy} f(0, 0)$ は $0$ だが、ステップ $h = 10^{-4}$ の有限差分は $2h^2 = 2 \times 10^{-8} > 0$ を返す。`tol=1e-6` と設定することで、二階判定を正しく**判定不能**と判定できる。
@@ -695,7 +695,7 @@ $\psi(x, y)$ とその 2 次の二次近似 $q(x, y)$ を $(-1 + d, d)$（基点
 [制約曲面]{.kicker}
 
 <!--en:3dc97455-->
-- **$\mathbf{x}$ を $\{g(\mathbf{x}) = c\}$ に制限：**制約付き局所最適点 $\mathbf{x}^\star$ では、制約曲面に接する任意の移動 $\mathbf{v}$ に対する $f$ の 1 次変化がゼロになるため、$\mathbf{v} \cdot \nabla f(\mathbf{x}^\star) = 0$
+- **$\mathbf{x}$ を $\{g(\mathbf{x}) = c\}$ に制限：**制約付き局所最適点 $\mathbf{x}^\star$ では、制約曲面に接する任意の移動 $\mathbf{v}$ に対する $f$ の一次変化がゼロになるため、$\mathbf{v} \cdot \nabla f(\mathbf{x}^\star) = 0$
 
 <!--en:289f71f3-->
 - **接点での勾配の整列：**$\nabla g(\mathbf{x}^\star) \ne \mathbf{0}$ は制約曲面の法線であるため、$\nabla g(\mathbf{x}^\star)$ に直交するすべてのベクトルは $\nabla f(\mathbf{x}^\star)$ にも直交し、次の**ラグランジュ条件**が導かれる
@@ -705,7 +705,7 @@ $\psi(x, y)$ とその 2 次の二次近似 $q(x, y)$ を $(-1 + d, d)$（基点
 - **計算例（$\min x^2 + y^2$、制約 $xy = 1$）：**$(2x, 2y) = \mu(y, x)$ と $xy = 1$ から $\mu = 2$ が得られ、最近接点は $\pm(1, 1)$（二乗距離 $2$）となる
 
 <!--en:ba3d41c5-->
-::: {.slide title="理解度チェック：多変数の微分積分"}
+::: {.slide title="概念チェック：多変数の微分積分"}
 
 <!--en:b6d9a92f-->
 [復習と演習]{.kicker}
@@ -738,7 +738,7 @@ $\psi(x, y)$ とその 2 次の二次近似 $q(x, y)$ を $(-1 + d, d)$（基点
 ::: {.slide title="まとめ：多変数の微分積分ツールキット"}
 
 <!--en:c5a222f8-->
-[要点のまとめ]{.kicker}
+[要点]{.kicker}
 
 <!--en:3eff081a-->
 | 数学的対象・規則 | 公式と条件 | 幾何学的・深層学習的解釈 |
@@ -756,7 +756,7 @@ $\psi(x, y)$ とその 2 次の二次近似 $q(x, y)$ を $(-1 + d, d)$（基点
 | **対称ヘッセ行列 $\mathbf{H}_f$** | $[\mathbf{H}_f]_{ij} = \frac{\partial^2 f}{\partial x_i \partial x_j} = \frac{\partial^2 f}{\partial x_j \partial x_i}$ | 曲面の曲率を捉える。log-sum-exp では $\mathbf{H} = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$ |
 
 <!--en:d9329394-->
-| **2 次テイラーモデル** | $f(\mathbf{x}_0+\boldsymbol{\delta}) \approx f(\mathbf{x}_0) + \nabla f\cdot\boldsymbol{\delta} + \tfrac{1}{2}\boldsymbol{\delta}^\top\mathbf{H}_f\boldsymbol{\delta}$ | 局所的な二次ボウル。接平面の $O(\|\boldsymbol{\delta}\|^2)$ 誤差を説明 |
+| **二次テイラーモデル** | $f(\mathbf{x}_0+\boldsymbol{\delta}) \approx f(\mathbf{x}_0) + \nabla f\cdot\boldsymbol{\delta} + \tfrac{1}{2}\boldsymbol{\delta}^\top\mathbf{H}_f\boldsymbol{\delta}$ | 局所的な二次ボウル。接平面の $O(\|\boldsymbol{\delta}\|^2)$ 誤差を説明 |
 
 <!--en:0045b466-->
 | **二階微分判定法** | $\mathbf{v}^\top\mathbf{H}\mathbf{v} = \sum_i \lambda_i (\mathbf{q}_i^\top\mathbf{v})^2$（$\nabla f(\mathbf{x}_0)=\mathbf{0}$） | $\lambda_i > 0 \Rightarrow$ 狭義極小、$\lambda_i < 0 \Rightarrow$ 狭義極大、異符号 $\Rightarrow$ 鞍点 |

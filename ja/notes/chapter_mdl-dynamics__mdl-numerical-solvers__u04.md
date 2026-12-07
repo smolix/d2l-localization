@@ -1,0 +1,5 @@
+- `6a75e3de`: Remove author pronoun '自分たちで' (§1) and basic-term gloss on '確率密度' (§3.1)
+- `1b0cb434`: Drop trailing '。' on single-sentence slide_text bullet item (§6)
+- `250cae3c`: Drop trailing '。' on slide_text bullet item (§6)
+- `c41a9a82`: Drop trailing '。' on single-sentence slide_text bullet item (§6)
+- `c5a222f8`: Unify '[Key Takeaways]{.kicker}' -> '[要点]{.kicker}' across Chapter 38

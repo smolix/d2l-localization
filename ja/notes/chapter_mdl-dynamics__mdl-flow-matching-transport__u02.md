@@ -1,0 +1,6 @@
+- `48140606`: Replace translationese '同じ計算を行う' with '同様に計算する' (§7.3)
+- `d38f3796`: Remove stray space after full-width '）' (§2.1)
+- `3a8c6386`: Replace translationese 'ステップを行い' with 'ステップ進み' (§7.3)
+- `69c5947e`: Remove stray space after full-width '）' (§2.1)
+- `22dfd93f`: Unify proposition bold heading without trailing '。' across Chapter 38
+- `f59a3811`: Unify proof bold heading without trailing '。' across Chapter 38

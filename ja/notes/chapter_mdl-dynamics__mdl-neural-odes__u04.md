@@ -1,0 +1,3 @@
+- `858e94b6`: Replace translationese '実験を行え' with '実験せよ' (§6, §7.3)
+- `7e8e8432`: Fix FORBIDDEN_GLOSS_IN_EXERCISE (§3.1) and tighten '省くことができる'/'実験を行え' (§7.3)
+- `d7fbb18e`: Fix FORBIDDEN_GLOSS_IN_EXERCISE (§3.1) and unify 'Picard–Lindelöf の定理' (§3.3)

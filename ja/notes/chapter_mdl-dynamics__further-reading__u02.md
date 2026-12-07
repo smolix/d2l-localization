@@ -1,0 +1,1 @@
+- `b007d2c8`: Unify 'Benamou–Brenier' in Latin script with half-width CJK-Latin space per style.md §2.2, §3.3

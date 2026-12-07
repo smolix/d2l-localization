@@ -38,16 +38,16 @@
 ![単一サンプルのしきい値判定（左）とペアワイズ差分のスコア付け（右）。すべてのクリティックのスコアを定数 $b$ だけシフトするとゼロに対する単一サンプル分類は変化するが、ペアワイズ差分 $D(x) - D(x')$ は不変に保たれる。](../img/mdl-gan-pairing.svg)
 
 <!--en:2231494b-->
-単一サンプルの対数損失目的関数では、$V(D)$ の最大化は各点 $x$ ごとに独立に分解できた。:eqref:`eq_gan_rp` ではすべての点が差分 $D(x) - D(x')$ を介して結合しているが、凹性（concavity）により依然として閉形式の最適解が得られる。
+単一サンプルの対数損失目的関数では、$V(D)$ の最大化は各点 $x$ ごとに独立に分解できた。:eqref:`eq_gan_rp` ではすべての点が差分 $D(x) - D(x')$ を介して結合しているが、凹性により依然として閉形式の最適解が得られる。
 
 <!--en:2014a401-->
 **命題。** *$\Phi(D)$ は $D$ に関して凹関数であり、$p$ と $q$ が同じ台（support）を共有するとき、加法定数の違いを除いて一意に $D^\star(x) = \lambda(x) = \log(p(x)/q(x))$ で最大化される。*
 
 <!--en:e7405a75-->
-**証明。**$D \mapsto D(x) - D(x')$ は線形であり、$\log \sigma$ は狭義凹関数であるため、$\Phi(D)$ は $D$ に関して凹、スコア差に関しては狭義凹となる。$\Phi(D)$ の $D(t)$ に関する汎関数微分（ここで $t$ は実サンプル $x$ と生成サンプル $x'$ の両方として現れる）をとり、$\tfrac{d}{du} \log \sigma(u) = \sigma(-u)$ を用いると次式を得る。
+**証明。** $D \mapsto D(x) - D(x')$ は線形であり、$\log \sigma$ は狭義凹関数であるため、$\Phi(D)$ は $D$ に関して凹、スコア差に関しては狭義凹となる。$\Phi(D)$ の $D(t)$ に関する汎関数微分（ここで $t$ は実サンプル $x$ と生成サンプル $x'$ の両方として現れる）をとり、$\tfrac{d}{du} \log \sigma(u) = \sigma(-u)$ を用いると次式を得る。
 
 <!--en:4714b0f3-->
-$D = \lambda = \log \rho$（ただし $\rho = p/q$）で評価すると、$\sigma(\lambda(x') - \lambda(t)) = \rho(x')/(\rho(x') + \rho(t))$ となる。$q\rho = p$ を用いると、:eqref:`eq_gan_rp_stationarity` の両項はいずれも $p(t) \int \frac{p(x)}{\rho(x) + \rho(t)}\,dx$ に等しくなり、至るところで $\frac{\delta \Phi}{\delta D(t)} = 0$ が成り立つ。スコア差に関する $\log \sigma$ の狭義凹性により、$D^\star = \lambda + c$ が定数シフト $c$ の違いを除いて唯一の最大点となる。 $\blacksquare$
+$D = \lambda = \log \rho$（ただし $\rho = p/q$）で評価すると、$\sigma(\lambda(x') - \lambda(t)) = \rho(x')/(\rho(x') + \rho(t))$ となる。$q\rho = p$ を用いると、:eqref:`eq_gan_rp_stationarity` の両項はいずれも $p(t) \int \frac{p(x)}{\rho(x) + \rho(t)}\,dx$ に等しくなり、至るところで $\frac{\delta \Phi}{\delta D(t)} = 0$ が成り立つ。スコア差に関する $\log \sigma$ の狭義凹性により、$D^\star = \lambda + c$ が定数シフト $c$ の違いを除いて唯一の最大点となる。$\blacksquare$
 
 <!--en:2239329d-->
 ## ペアリングダイバージェンス
@@ -68,7 +68,7 @@ $\Phi(D)$ の最適値がイェンセン・シャノン・ダイバージェン�
 | $Q = q \otimes p$（実サンプルが後） | 0.16 | 0.16 | 0.04 | 0.64 |
 
 <!--en:bbbc711f-->
-同点ペア $(0, 0)$ と $(1, 1)$ はどちらの要素が実データであるかについて何の情報も持たないが、混合ペア $(0, 1)$ と $(1, 0)$ は事後確率（posterior probability）$0.64/(0.64 + 0.04) = 16/17 \approx 0.94$ で実データの要素を特定する（単一サンプルを観測した場合の $0.80$ との比較）。最適なスコア差 $d = D^\star(0) - D^\star(1) = \lambda(0) - \lambda(1) = \log 16$ において、ランダムな当て推量（$\Phi(0) = -\log 2$）に対する利得は $\sup_D \Phi(D) + \log 2 = 0.68\big(\log 2 - H_b(\tfrac{1}{17})\big) \approx 0.319$ nat となる。これは $1.66\times$ の倍率で $\mathrm{JS}(p, q) = \log 2 - H_b(0.8) \approx 0.193$ nat を上回り、さらに $\mathrm{JS}(P, Q)$（2 つのペア分布 $P$ と $Q$ の間のダイバージェンス）に厳密に一致する。
+同点ペア $(0, 0)$ と $(1, 1)$ はどちらの要素が実データであるかについて何の情報も持たないが、混合ペア $(0, 1)$ と $(1, 0)$ は事後確率 $0.64/(0.64 + 0.04) = 16/17 \approx 0.94$ で実データの要素を特定する（単一サンプルを観測した場合の $0.80$ との比較）。最適なスコア差 $d = D^\star(0) - D^\star(1) = \lambda(0) - \lambda(1) = \log 16$ において、ランダムな当て推量（$\Phi(0) = -\log 2$）に対する利得は $\sup_D \Phi(D) + \log 2 = 0.68\big(\log 2 - H_b(\tfrac{1}{17})\big) \approx 0.319$ nat となる。これは $1.66\times$ の倍率で $\mathrm{JS}(p, q) = \log 2 - H_b(0.8) \approx 0.193$ nat を上回り、さらに $\mathrm{JS}(P, Q)$（2 つのペア分布 $P$ と $Q$ の間のダイバージェンス）に厳密に一致する。
 
 <!--en:88eff532-->
 ### 積測度への持ち上げ
@@ -86,10 +86,10 @@ $\Phi(D)$ の最適値がイェンセン・シャノン・ダイバージェン�
 2. *任意の反対称な差分クリティック $\mathcal{D}(a_1, a_2) = D(a_1) - D(a_2)$ は $V_{P,Q}(\mathcal{D}) = 2\,\Phi(D)$ を満たす。*
 
 <!--en:35739379-->
-3. *$\mathcal{D}$ を差分クリティック $D(a_1) - D(a_2)$ に制限しても上限（supremum）は減少しない。すなわち、$\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = \sup_{D} V_{P,Q}\big(D(a_1) - D(a_2)\big)$ が成り立つ。*
+3. *$\mathcal{D}$ を差分クリティック $D(a_1) - D(a_2)$ に制限しても上限は減少しない。すなわち、$\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = \sup_{D} V_{P,Q}\big(D(a_1) - D(a_2)\big)$ が成り立つ。*
 
 <!--en:5f8c4f23-->
-**証明。**（1）は $\frac{dP}{dQ}(a_1, a_2) = \frac{p(a_1)q(a_2)}{q(a_1)p(a_2)} = \frac{\rho(a_1)}{\rho(a_2)}$ から直ちに従う。（2）については、$Q$ のもとで $(a_1, a_2) \sim q \otimes p$ かつ $-\mathcal{D}(a_1, a_2) = D(a_2) - D(a_1)$ となるため、$V_{P,Q}(\mathcal{D})$ に含まれる 2 つの期待値はいずれも $\Phi(D)$ に等しい。（3）については、$V_{P,Q}(\mathcal{D})$ の制約なし最大点は $\mathcal{D}^\star(a_1, a_2) = \log \frac{dP}{dQ}(a_1, a_2)$ であり、これは（1）よりすでに差分の形 $\lambda(a_1) - \lambda(a_2)$ をしている。 $\blacksquare$
+**証明。**（1）は $\frac{dP}{dQ}(a_1, a_2) = \frac{p(a_1)q(a_2)}{q(a_1)p(a_2)} = \frac{\rho(a_1)}{\rho(a_2)}$ から直ちに従う。（2）については、$Q$ のもとで $(a_1, a_2) \sim q \otimes p$ かつ $-\mathcal{D}(a_1, a_2) = D(a_2) - D(a_1)$ となるため、$V_{P,Q}(\mathcal{D})$ に含まれる 2 つの期待値はいずれも $\Phi(D)$ に等しい。（3）については、$V_{P,Q}(\mathcal{D})$ の制約なし最大点は $\mathcal{D}^\star(a_1, a_2) = \log \frac{dP}{dQ}(a_1, a_2)$ であり、これは（1）よりすでに差分の形 $\lambda(a_1) - \lambda(a_2)$ をしている。$\blacksquare$
 
 <!--en:97417d08-->
 （なお、性質 3 はロジスティック利得が持つ対数リンク関数に固有の性質である。最小二乗法などの他の利得では、最適なペアクリティックは $\lambda(a_1) - \lambda(a_2)$ の非線形関数となり、加法的に分離可能ではなくなる。演習問題 :exref:`ex_relativistic-separability-choice-loss-replace` を参照。）
@@ -98,19 +98,19 @@ $\Phi(D)$ の最適値がイェンセン・シャノン・ダイバージェン�
 **定理。** *較正されたペアリングダイバージェンス $d_{\mathrm{Rp}}(p, q) := \sup_D \Phi(D) + \log 2$ は次を満たす。*
 
 <!--en:e32df4d0-->
-**証明。**持ち上げ補題の 2 と 3 を、イェンセン・シャノンのミニマックス恒等式 $\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = 2\,\mathrm{JS}(P, Q) - 2\log 2$（:numref:`sec_basic_gan`）と組み合わせると、$2\sup_D \Phi(D) = \sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = 2\,\mathrm{JS}(P, Q) - 2\log 2$ が得られ、第 1 の等号が示される。さらにエントロピーギャップの恒等式 $\mathrm{JS}(P, Q) = H(\tfrac{1}{2}(P + Q)) - \tfrac{1}{2}(H(P) + H(Q))$（:numref:`sec_basic_gan`）を適用し、$H(p \otimes q) = H(q \otimes p) = H(p) + H(q)$ を用いれば、第 2 の等号が得られる。 $\blacksquare$
+**証明。**持ち上げ補題の 2 と 3 を、イェンセン・シャノンのミニマックス恒等式 $\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = 2\,\mathrm{JS}(P, Q) - 2\log 2$（:numref:`sec_basic_gan`）と組み合わせると、$2\sup_D \Phi(D) = \sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = 2\,\mathrm{JS}(P, Q) - 2\log 2$ が得られ、第 1 の等号が示される。さらにエントロピーギャップの恒等式 $\mathrm{JS}(P, Q) = H(\tfrac{1}{2}(P + Q)) - \tfrac{1}{2}(H(P) + H(Q))$（:numref:`sec_basic_gan`）を適用し、$H(p \otimes q) = H(q \otimes p) = H(p) + H(q)$ を用いれば、第 2 の等号が得られる。$\blacksquare$
 
 <!--en:c0e3aa8c-->
 $D^\star = \lambda$ を :eqref:`eq_gan_rp` に直接代入すると、明示的な期待値表示も得られる。
 
 <!--en:2d7c6be6-->
-また、ペア空間上の相互情報量（mutual information）の恒等式 $\mathrm{JS}(P, Q) = I((a_1, a_2); y)$（:numref:`sec_basic_gan`）から、ランダムに順序付けられたペア $(a_1, a_2)$ とその順序ラベル $y \in \{0, 1\}$ に対して次式が成り立つ。
+また、ペア空間上の相互情報量の恒等式 $\mathrm{JS}(P, Q) = I((a_1, a_2); y)$（:numref:`sec_basic_gan`）から、ランダムに順序付けられたペア $(a_1, a_2)$ とその順序ラベル $y \in \{0, 1\}$ に対して次式が成り立つ。
 
 <!--en:efe739f7-->
 ### 情報量境界
 
 <!--en:85a970cb-->
-:eqref:`eq_gan_rp_mi` を用いると、$d_{\mathrm{Rp}}(p, q)$ を $\mathrm{JS}(p, q)$ と直接結びつけることができる。ランダムに順序付けられたペアの各周辺要素 $a_k$ は分布 $m = (p+q)/2$ に従い、$I(a_k; y) = \mathrm{JS}(p, q)$ nat の情報量を順序ラベル $y$ について持つ。一方、$a_1$ と $a_2$ は $y$ が与えられたもとで条件付き独立である（$H(a_2 \mid a_1, y) = H(a_2 \mid y)$）。相互情報量の連鎖律（chain rule）より、次式を得る。
+:eqref:`eq_gan_rp_mi` を用いると、$d_{\mathrm{Rp}}(p, q)$ を $\mathrm{JS}(p, q)$ と直接結びつけられる。ランダムに順序付けられたペアの各周辺要素 $a_k$ は分布 $m = (p+q)/2$ に従い、$I(a_k; y) = \mathrm{JS}(p, q)$ nat の情報量を順序ラベル $y$ について持つ。一方、$a_1$ と $a_2$ は $y$ が与えられたもとで条件付き独立である（$H(a_2 \mid a_1, y) = H(a_2 \mid y)$）。相互情報量の連鎖律より、次式を得る。
 
 <!--en:df9aaac2-->
 $I(a_2; y \mid a_1) \geq 0$、$I(a_1; a_2) \geq 0$、および $d_{\mathrm{Rp}}(p, q) \leq \log 2$ より、タイトな上下界（挟み撃ちの評価式）が得られる。
@@ -140,7 +140,7 @@ $\Phi(D)$ を生成器パラメータ $\theta$ に関して $x' = G(z)$ を介�
 ここで、$\mathcal{E}_{\mathrm{GAN}}$ は古典的な単一サンプル目的関数、$\mathcal{E}_{\mathrm{diag}}$ は*固定ペアリング*（fixed-pairing）目的関数（実データ点 $x_i$ が生成点 $x'_i$ と恒久的にペアを組む設定）であり、$\mathcal{E}_{\mathrm{all}}$ は実データと生成点の全 $n^2$ ペアにわたって平均をとる。すべての $x'_i$ が実データ点上に位置するものの、少なくとも 2 点が一致する（結果として被覆されない実データ点が残る）配置は*衝突*（collision）と呼ばれる。:citet:`Sun.Fang.Schwing.2020` は、すべての衝突（全部で $n^n - n!$ 個）が $\mathcal{E}_{\mathrm{GAN}}$ の狭義の極小値となる一方、$\mathcal{E}_{\mathrm{diag}}$ にはあらゆる衝突から大域的最小値 $-\log 2$ へと至る非増加な脱出経路が存在することを証明した。
 
 <!--en:cf90bd07-->
-この事実は $n = 2$ と $n = 3$ について直接検証できる。経験分布（empirical distribution）を $\hat p$ と $\hat q$ とすると、$\mathcal{E}_{\mathrm{GAN}} = \mathrm{JS}(\hat p, \hat q) - \log 2$ および $\mathcal{E}_{\mathrm{all}} = \mathrm{JS}(\hat p \otimes \hat q, \hat q \otimes \hat p) - \log 2$ となる一方、$\mathcal{E}_{\mathrm{diag}}$ は $-\log 2$ に閉路（cycle）上の有向辺 $i \to \text{gen}[i]$ の割合を掛けた値に等しい（演習問題 :exref:`ex_relativistic-random-repairing`）。
+この事実は $n = 2$ と $n = 3$ について直接検証できる。経験分布（empirical distribution）を $\hat p$ と $\hat q$ とすると、$\mathcal{E}_{\mathrm{GAN}} = \mathrm{JS}(\hat p, \hat q) - \log 2$ および $\mathcal{E}_{\mathrm{all}} = \mathrm{JS}(\hat p \otimes \hat q, \hat q \otimes \hat p) - \log 2$ となる一方、$\mathcal{E}_{\mathrm{diag}}$ は $-\log 2$ に閉路上の有向辺 $i \to \text{gen}[i]$ の割合を掛けた値に等しい（演習問題 :exref:`ex_relativistic-random-repairing`）。
 
 <!--en:a052f601-->
 $x'_2$ を $0$ から $0.1$ へ動かすと、古典的損失と全ペア損失は増加する（衝突 `[0, 0]` が両者にとって狭義の極小値であることが確認できる）一方、固定ペアリング損失は $-\frac{1}{2}\log 2$ のまま変化しない。全 $n^n$ 通りの配置を体系的に調べるため、`count_bad_minima(n)` はすべての割り当てを `small_moves(gen)` による局所摂動に対してテストする。
@@ -216,7 +216,7 @@ $\theta_0 = 6$ から開始すると、飽和型ペアリング生成器の勾�
 [ディスカッション](https://d2l.discourse.group/t/36810)
 
 <!--en:6b6051e4-->
-相対論的目的関数とペアワイズランキング<br>**ブラッドリー・テリーのペアリングクリティック · シフト不変性 · 積測度の JS ダイバージェンス · 情報量境界 · 固定対ランダムペアリングのランドスケープ**
+相対論的目的関数とペアワイズランキング<br>**ブラッドリー・テリーのペアリングクリティック・シフト不変性・積測度の JS ダイバージェンス・情報量境界・固定対ランダムペアリングのランドスケープ**
 
 <!--en:fa64a2ec-->
 ::: {.slide title="絶対しきい値からペアワイズランキングへ"}
@@ -450,7 +450,7 @@ $p$ と $q$ がすでに重なり合っている場合（3 成分 2D 混合ガ�
 ::: {.slide title="まとめ：相対論的ペアリング目的関数"}
 
 <!--en:c5a222f8-->
-[重要ポイント]{.kicker}
+[要点]{.kicker}
 
 <!--en:68e3f327-->
 | 概念・性質 | 数式表現 | 古典的対数損失 GAN との関係 | 実践上の意味 |

@@ -1,0 +1,3 @@
+- `2c0938be`: Replace translationese 'シミュレーションを行う' with 'シミュレーションする' (§7.3)
+- `9f2202fa`: Unify inline bold example header without trailing '。' matching mdl-score-matching-diffusion-flow.md
+- `af10d78e`: Unify inline bold example header without stray '。' and zero space after full-width '）' (§2.1, §2.2)

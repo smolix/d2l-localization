@@ -1,0 +1,4 @@
+- `e9c96704`: decisions.md/§3.3: unify datacenter to データセンタ
+- `4a1949db`: §7.3: replace wooden 〜を行う with direct active verb
+- `27de2bbf`: §7.3: replace wooden 〜を行う with direct active verb
+- `dd156e83`: decisions.md/§3.3: unify datacenter to データセンタ

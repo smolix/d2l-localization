@@ -17,7 +17,7 @@
 3. **評価指標（適合率、再現率、FID、KID）：**:citet:`Kynkaanniemi.Karras.Laine.ea.2019` は、サンプルの忠実度（fidelity）とモード被覆（mode coverage）を切り分ける $k$-NN の適合率・再現率指標（:numref:`subsec_gan_precision_recall`）を導入した。[StyleGAN3 リポジトリ](https://github.com/NVlabs/stylegan3) :cite:`Karras.Aittala.Laine.ea.2021` は、フルスケールの FID、KID、適合率、再現率のリファレンス実装を提供している。
 
 <!--en:fda0b759-->
-4. **敵対的拡散蒸留：**DMD2 :cite:`Yin.Gharbi.Park.ea.2024` は、分布整合スコア蒸留（distribution-matching score distillation）と実画像に対して訓練された識別器を組み合わせることで、1 ステップの生徒生成器が複数ステップの拡散教師モデルを上回る性能を達成できるようにしている。
+4. **敵対的拡散蒸留：**DMD2 :cite:`Yin.Gharbi.Park.ea.2024` は、分布マッチングスコア蒸留（distribution-matching score distillation）と実画像に対して訓練された識別器を組み合わせることで、1 ステップの生徒生成器が複数ステップの拡散教師モデルを上回る性能を達成できるようにしている。
 
 <!--en:e9b7586f-->
 5. **対話的な可視化と歴史的サーベイ：**[NIPS 2016 チュートリアル](https://arxiv.org/abs/1701.00160) :cite:`Goodfellow.2016` と [ganhacks チェックリスト](https://github.com/soumith/ganhacks)には初期の GAN 訓練におけるヒューリスティクスがまとめられており、[GAN Lab](https://poloclub.github.io/ganlab/) :cite:`Kahng.Thorat.Chau.ea.2018` では 2D の生成器と識別器のダイナミクスをブラウザ上で可視化できる。また、大規模ベンチマークにおいて :citet:`Lucic.Kurach.Michalski.ea.2018` は、同等のハイパーパラメータ調整予算を与えれば、多くの敵対的目的関数（:numref:`sec_gan_objectives`）が同程度の FID を達成することを実証している。

@@ -1,0 +1,5 @@
+- `681f09d4`: §7.3: replace wooden 〜を行う with direct active verb
+- `68357fd0`: §2.2: omit space right after full-width period 。 inside bold exercise lead-in
+- `08624ba7`: §2.2: omit space right after full-width period 。 inside bold exercise lead-in
+- `229fb9ef`: §2.2: omit space right after full-width period 。 inside bold exercise lead-in
+- `a344c0b2`: §2.2: omit space right after full-width period 。 inside bold exercise lead-in

@@ -1,0 +1,4 @@
+- `f98d8942`: §2.2: omit space right after full-width period 。 inside bold exercise lead-in
+- `82d02841`: §10.1: harmonize Concept Check slide title format across all decks (概念チェック：...)
+- `929b7671`: Harmonize Check Your Understanding kicker to book-wide standard [理解度チェック]
+- `9a53155d`: §10.1: harmonize Summary slide title colon format (まとめ：...)

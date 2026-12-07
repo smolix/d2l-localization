@@ -203,7 +203,7 @@ $K=2$ のとき、これはベルヌーイ分布に帰着する。ニューラ�
 **平均と分散。**部分積分（integration by parts）を 2 回行えばモーメントはすぐに求まる。$\int_0^\infty u\,e^{-u}\,du=[-ue^{-u}]_0^\infty+\int_0^\infty e^{-u}\,du=1$ および $\int_0^\infty u^2e^{-u}\,du=[-u^2e^{-u}]_0^\infty+2\int_0^\infty u\,e^{-u}\,du=2$ を用い、$u=\lambda t$ と変数変換すると次を得る。
 
 <!--en:633c9d9a-->
-直感のとおり、到着レートが高いほど待ち時間は短くなる。毎分 4 件のリクエストがある場合、平均待ち時間は $\tfrac14$ 分すなわち 15 秒である。中央値（median）$m$ は $F(m)=\tfrac12$ の解として $m=\log2/\lambda\approx10.4$ 秒と求まる。つまり平均は 15 秒であるにもかかわらず、全待ち時間の半分は約 10 秒未満で終わる。密度が $t=0$ でピークをとり右側に長い裾を引くため、平均が中央値より大きく引き上げられるのである。
+直感のとおり、到着レートが高いほど待ち時間は短くなる。毎分 4 件のリクエストがある場合、平均待ち時間は $\tfrac14$ 分すなわち 15 秒である。中央値 $m$ は $F(m)=\tfrac12$ の解として $m=\log2/\lambda\approx10.4$ 秒と求まる。つまり平均は 15 秒であるにもかかわらず、全待ち時間の半分は約 10 秒未満で終わる。密度が $t=0$ でピークをとり右側に長い裾を引くため、平均が中央値より大きく引き上げられるのである。
 
 <!--en:d12c6d2a-->
 **無記憶性。**リクエストが来ないまま、すでに $s$ 分間待ったとしよう。そこからさらに少なくとも $t$ 分間待たなければならない確率はいくらだろうか。
@@ -380,7 +380,7 @@ $\mathbb R^d$ 上の*多変量ガウス分布* $\mathcal N(\boldsymbol\mu,\bolds
 実際には、既存のガウスベクトルから座標を混ぜ合わせたり部分空間（subspace）へ射影（projection）したりして、新たなガウスベクトルを日常的に構成する。これらはいずれも線形変換（linear map）であり、ガウス分布が非常に扱いやすい大きな理由の 1 つは、線形変換がガウス性を保つことにある。まずはサンプリングに必要な可逆正方行列の場合についてこれを証明しよう。長方形行列による射影については、ガウスベクトルの任意の部分ベクトルがそれ自体ガウス分布に従うことを次項で示してから導く。
 
 <!--en:6e87cd8e-->
-**命題（可逆な線形変換）。**$\mathbf x\sim\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ を $\mathbb R^d$ 上の確率ベクトルとし、$\mathbf A$ を可逆な $d\times d$ 行列、$\mathbf b\in\mathbb R^d$ とする。このとき次が成り立つ。
+**命題（可逆な線形変換）。** $\mathbf x\sim\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ を $\mathbb R^d$ 上の確率ベクトルとし、$\mathbf A$ を $d\times d$ の可逆行列、$\mathbf b\in\mathbb R^d$ とする。このとき次が成り立つ。
 
 <!--en:b647e172-->
 **証明。**期待値の線形性により、上記の平均と共分散は有限の二次モーメントをもつ任意の分布で成り立つ。実際、$\mathbb{E}[(\mathbf A\mathbf x-\mathbf A\boldsymbol\mu)(\mathbf A\mathbf x-\mathbf A\boldsymbol\mu)^\top]$ は $\mathbf A\,\mathbb{E}[(\mathbf x-\boldsymbol\mu)(\mathbf x-\boldsymbol\mu)^\top]\,\mathbf A^\top =\mathbf A\boldsymbol\Sigma\mathbf A^\top$ に等しい。あとは変換後の密度がガウス密度であることだけを確かめればよい。:numref:`sec_mdl-joint-distributions` の変数変換の公式により、$\mathbf y=\mathbf A\mathbf x+\mathbf b$ の密度は $p_{\mathbf y}(\mathbf y)=p_{\mathbf x}(\mathbf A^{-1}(\mathbf y-\mathbf b))/|\det\mathbf A|$ となる。$\mathbf c=\mathbf y-\mathbf A\boldsymbol\mu-\mathbf b$ とおけば、指数部は $-\tfrac12\mathbf c^\top\mathbf A^{-\top}\boldsymbol\Sigma^{-1}\mathbf A^{-1}\mathbf c =-\tfrac12\mathbf c^\top(\mathbf A\boldsymbol\Sigma\mathbf A^\top)^{-1}\mathbf c$ と書き直され、正規化因子も $|\det\mathbf A|\,|\boldsymbol\Sigma|^{1/2}=|\mathbf A\boldsymbol\Sigma\mathbf A^\top|^{1/2}$ を満たす。したがって $p_{\mathbf y}$ は主張どおりの平均と共分散をもつガウス密度である。$\blacksquare$
@@ -392,7 +392,7 @@ $\mathbb R^d$ 上の*多変量ガウス分布* $\mathcal N(\boldsymbol\mu,\bolds
 **行列因子によるサンプリング。**手元の乱数生成器が独立な標準正規乱数しか生成できないとき、どのようにして $\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ からサンプリングすればよいだろうか。独立に引いた $d$ 個の乱数を並べて $\mathbf z\sim\mathcal N(\mathbf 0,\mathbf I_d)$ を作れば、その同時密度は $\phi$ の $d$ 個の積になる。$\mathbf L\mathbf L^\top=\boldsymbol\Sigma$ を満たす任意の正方行列 $\mathbf L$ に対し、$\mathbf L$ は必ず可逆行列（invertible matrix）になり（$\boldsymbol\Sigma$ が正定値行列であるため）、先ほどの命題から $\mathbf x=\boldsymbol\mu+\mathbf L\mathbf z$ は平均 $\boldsymbol\mu$、共分散 $\mathbf L\,\mathbf I\,\mathbf L^\top=\boldsymbol\Sigma$ のガウス分布に従うことが保証される。
 
 <!--en:5a35df12-->
-要するに、行列因子を掛けることで独立なノイズが相関をもつノイズへと変換される。乱数 $\mathbf z$ を固定したとき $\mathbf x$ は $\boldsymbol\mu$ と $\mathbf L$ の滑らかで微分可能な関数になるため、この同じ構成法は変分オートエンコーダ（variational autoencoder、VAE）が確率的な層を通して逆伝播を行うための*再パラメータ化トリック*（reparameterization trick）そのものでもある（:numref:`subsec_mdl-stochastic-gradient-estimators`）。最も高速に計算できる因子は*コレスキー因子*（Cholesky factor）である。任意の対称正定値行列は、対角成分が正の下三角行列 $\mathbf L$ を用いて $\boldsymbol\Sigma=\mathbf L\mathbf L^\top$ と一意に分解できる。通し例では、$\mathbf L\mathbf L^\top$ の各成分を $\boldsymbol\Sigma$ に順番に一致させることで、まず $L_{11}=\sqrt2$、次に $L_{21}=\Sigma_{21}/L_{11}=1/\sqrt2$、最後に $L_{22}=\sqrt{\Sigma_{22}-L_{21}^2}=\sqrt{3/2}$ が求まる（実際、$L_{21}^2+L_{22}^2=\tfrac12+\tfrac32=2$ である）。
+要するに、行列因子を掛けることで独立なノイズが相関をもつノイズへと変換される。乱数 $\mathbf z$ を固定したとき $\mathbf x$ は $\boldsymbol\mu$ と $\mathbf L$ の滑らかで微分可能な関数になるため、この同じ構成法は変分オートエンコーダ（variational autoencoder、VAE）が確率的な層を通して逆伝播するための*再パラメータ化トリック*（reparameterization trick）そのものでもある（:numref:`subsec_mdl-stochastic-gradient-estimators`）。最も高速に計算できる因子は*コレスキー因子*（Cholesky factor）である。任意の対称正定値行列は、対角成分が正の下三角行列 $\mathbf L$ を用いて $\boldsymbol\Sigma=\mathbf L\mathbf L^\top$ と一意に分解できる。通し例では、$\mathbf L\mathbf L^\top$ の各成分を $\boldsymbol\Sigma$ に順番に一致させることで、まず $L_{11}=\sqrt2$、次に $L_{21}=\Sigma_{21}/L_{11}=1/\sqrt2$、最後に $L_{22}=\sqrt{\Sigma_{22}-L_{21}^2}=\sqrt{3/2}$ が求まる（実際、$L_{21}^2+L_{22}^2=\tfrac12+\tfrac32=2$ である）。
 
 <!--en:dd2f97a5-->
 固有因子 $\mathbf V\operatorname{diag}(\sqrt{\gamma_1},\dots,\sqrt{\gamma_d})$ など、他のどの平方根因子を使っても同様にうまくいく。演習問題 :exref:`ex_mdl-distributions-two-factors` で示すように、同じ $\boldsymbol\Sigma$ に対する任意の 2 つの因子は直交行列（orthogonal matrix）を掛ける違いしかもたない。実際のライブラリのサンプラは実装ごとに異なり、多くはコレスキー因子を用いる一方、NumPy の `multivariate_normal` はデフォルトで特異値分解（singular value decomposition）から得られる因子を用いている。
@@ -413,16 +413,16 @@ $\mathbb R^d$ 上の*多変量ガウス分布* $\mathcal N(\boldsymbol\mu,\bolds
 ガウス分布の条件付けの背後にある仕掛けは幾何学的で明快である。$\mathbf x_1$ から、$\mathbf x_2$ に基づく $\mathbf x_1$ の線形予測を引けばよい。すると残るのは、$\mathbf x_2$ についての情報を一切もたない残差である。
 
 <!--en:3d445012-->
-**命題（残差と周辺分布）。**$\mathbf B=\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}$ とおく。このとき残差 $\mathbf r=\mathbf x_1-\mathbf B\mathbf x_2$ は $\mathbf x_2$ と独立であり、第 2 ブロックの周辺分布（marginal distribution）は $\mathbf x_2\sim\mathcal N(\boldsymbol\mu_2,\boldsymbol\Sigma_{22})$ となる。
+**命題（残差と周辺分布）。** $\mathbf B=\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}$ とおく。このとき残差 $\mathbf r=\mathbf x_1-\mathbf B\mathbf x_2$ は $\mathbf x_2$ と独立であり、第 2 ブロックの周辺分布（marginal distribution）は $\mathbf x_2\sim\mathcal N(\boldsymbol\mu_2,\boldsymbol\Sigma_{22})$ となる。
 
 <!--en:ff0701ca-->
-**証明。**$\boldsymbol\Sigma_{22}$ は正定値行列の主対角ブロックであるため正定値であり、したがって可逆である。構成法より、残差は $\mathbf x_2$ と無相関になる。実際、$\textrm{Cov}(\mathbf r,\mathbf x_2)=\boldsymbol\Sigma_{12}-\mathbf B\boldsymbol\Sigma_{22}=\mathbf 0$ である。線形変換 $\mathbf x\mapsto(\mathbf r,\mathbf x_2)$ は正方ブロック行列 $\left(\begin{smallmatrix}\mathbf I&-\mathbf B\\\mathbf 0&\mathbf I\end{smallmatrix}\right)$ に対応し、その行列式は $1$ であるため、可逆な線形変換に関する命題より $(\mathbf r,\mathbf x_2)$ は同時ガウス分布に従う。共分散の非対角ブロックが消えているため（$\textrm{Cov}(\mathbf r,\mathbf x_2)=\mathbf 0$）、その共分散行列はブロック対角である。結果として共分散の逆行列もブロック対角となり、指数部の二次形式は $\mathbf r$ の関数と $\mathbf x_2$ の関数の和へと綺麗に分離し、行列式も 2 つのブロックの行列式の積に分解する。したがって同時密度は $\mathbf r$ のガウス密度と $\mathbf x_2$ のガウス密度の積に因数分解される。ゆえに 2 つのブロックは独立であり、$\mathbf x_2$ は平均 $\boldsymbol\mu_2$、共分散 $\boldsymbol\Sigma_{22}$ をもつ。$\blacksquare$
+**証明。** $\boldsymbol\Sigma_{22}$ は正定値行列の主対角ブロックであるため正定値であり、したがって可逆である。構成法より、残差は $\mathbf x_2$ と無相関になる。実際、$\textrm{Cov}(\mathbf r,\mathbf x_2)=\boldsymbol\Sigma_{12}-\mathbf B\boldsymbol\Sigma_{22}=\mathbf 0$ である。線形変換 $\mathbf x\mapsto(\mathbf r,\mathbf x_2)$ は正方ブロック行列 $\left(\begin{smallmatrix}\mathbf I&-\mathbf B\\\mathbf 0&\mathbf I\end{smallmatrix}\right)$ に対応し、その行列式は $1$ であるため、可逆な線形変換に関する命題より $(\mathbf r,\mathbf x_2)$ は同時ガウス分布に従う。共分散の非対角ブロックが消えているため（$\textrm{Cov}(\mathbf r,\mathbf x_2)=\mathbf 0$）、その共分散行列はブロック対角である。結果として共分散の逆行列もブロック対角となり、指数部の二次形式は $\mathbf r$ の関数と $\mathbf x_2$ の関数の和へと綺麗に分離し、行列式も 2 つのブロックの行列式の積に分解する。したがって同時密度は $\mathbf r$ のガウス密度と $\mathbf x_2$ のガウス密度の積に因数分解される。ゆえに 2 つのブロックは独立であり、$\mathbf x_2$ は平均 $\boldsymbol\mu_2$、共分散 $\boldsymbol\Sigma_{22}$ をもつ。$\blacksquare$
 
 <!--en:076fa17e-->
-証明全体の鍵は、残差が $\mathbf x_2$ と無相関になるように $\mathbf B$ を選んだ点にある。副産物として、後半の主張からガウスベクトルの任意の周辺部分ベクトルがそれ自体ガウス分布に従うことも証明された（第 1 ブロックについては、可逆な線形変換であるブロックの順序交換を行えばよい）。これにより、先ほど後回しにした長方形行列による線形変換も直ちに解決する。
+証明全体の鍵は、残差が $\mathbf x_2$ と無相関になるように $\mathbf B$ を選んだ点にある。副産物として、後半の主張からガウスベクトルの任意の周辺部分ベクトルがそれ自体ガウス分布に従うことも証明された（第 1 ブロックについては、可逆な線形変換であるブロックの順序を入れ替えればよい）。これにより、先ほど後回しにした長方形行列による線形変換も直ちに解決する。
 
 <!--en:03dcaa03-->
-**系（横長行列）。**$\mathbf A$ を行フルランク $m\le d$ の $m\times d$ 行列とし、$\mathbf b\in\mathbb R^m$ とすると、$\mathbf A\mathbf x+\mathbf b\sim\mathcal N(\mathbf A\boldsymbol\mu+\mathbf b,\mathbf A\boldsymbol\Sigma\mathbf A^\top)$ が成り立つ。実際、$\mathbf A$ に $d-m$ 個の行を追加して可逆な $d\times d$ 行列を作れば、それによる $\mathbf x$ の像はガウス分布に従い、$\mathbf A\mathbf x+\mathbf b$ は単にその像の第 1 ブロックとして得られる。
+**系（横長行列）。** $\mathbf A$ を行フルランク $m\le d$ の $m\times d$ 行列とし、$\mathbf b\in\mathbb R^m$ とすると、$\mathbf A\mathbf x+\mathbf b\sim\mathcal N(\mathbf A\boldsymbol\mu+\mathbf b,\mathbf A\boldsymbol\Sigma\mathbf A^\top)$ が成り立つ。実際、$\mathbf A$ に $d-m$ 個の行を追加して $d\times d$ の可逆行列を作れば、それによる $\mathbf x$ の像はガウス分布に従い、$\mathbf A\mathbf x+\mathbf b$ は単にその像の第 1 ブロックとして得られる。
 
 <!--en:3707674d-->
 ここまで来れば、$\mathbf x_2$ による条件付けは造作もない。$\mathbf x_1=\mathbf r+\mathbf B\mathbf x_2$ であり $\mathbf r$ は $\mathbf x_2$ と独立であるため、$\mathbf x_2$ を固定することはガウス変数 $\mathbf r$ を既知のベクトル $\mathbf B\mathbf x_2$ だけ平行移動するにすぎない。残差の平均は $\boldsymbol\mu_1-\mathbf B\boldsymbol\mu_2$、共分散は $\boldsymbol\Sigma_{11}-\mathbf B\boldsymbol\Sigma_{21}-\boldsymbol\Sigma_{12}\mathbf B^\top+\mathbf B\boldsymbol\Sigma_{22}\mathbf B^\top$ すなわち $\boldsymbol\Sigma_{11}-\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}\boldsymbol\Sigma_{21}$ であるから、条件付き分布 $\mathbf x_1\mid\mathbf x_2$ は次のパラメータをもつガウス分布となる。
@@ -431,7 +431,7 @@ $\mathbb R^d$ 上の*多変量ガウス分布* $\mathcal N(\boldsymbol\mu,\bolds
 :eqref:`eq_mdl-mvn_conditional` には際立った特徴が 2 つある。条件付き平均は観測ブロック $\mathbf x_2$ のアフィン関数であり、条件付き共分散は観測値に一切依存しない。通し例では $\mathbf B=\tfrac12$ なので、$x_2=2$ を観測すると条件付き平均は $\tfrac12\cdot2=1$、条件付き分散（conditional variance）は $2-1\cdot\tfrac12\cdot1=\tfrac32$ となる。したがって $x_1\mid x_2=2\sim\mathcal N(1,\tfrac32)$ となり、$x_2=2$ における水平断面（:numref:`fig_mdl-prob-mvn-contours` 右）と一致する。
 
 <!--en:9e0349ad-->
-$\mathbf B$ が $\mathbf x_2$ から $\mathbf x_1$ を予測する線形回帰（linear regression）の行列、すなわちそれを差し引くと相関（correlation）が 0 になるような $\mathbf x_2$ の係数行列になっていることに注目しよう。多変量ガウス分布においては、条件付き期待値（conditional expectation）は共分散行列から直接読み取れる線形回帰*そのもの*である。一方、線形代数（linear algebra）で $\boldsymbol\Sigma_{22}$ の*シューア補行列*（Schur complement）と呼ばれる条件付き共分散（:numref:`subsec_mdl-block-matrices`）は、差し引かれる項 $\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}\boldsymbol\Sigma_{21}$ が半正定値（positive semidefinite）であるため、決して $\boldsymbol\Sigma_{11}$ を超えない。$x_2$ を観測することで、$x_1$ に関する不確実性は分散 $2$ から $\tfrac32$ へと縮小する。$\mathbf x_2$ が未知関数の観測値を表し、$\mathbf x_1$ が新しいテスト入力における関数値を表すとき、この公式はガウス過程回帰（Gaussian process regression）となる（:numref:`chap_gp`）。
+$\mathbf B$ が $\mathbf x_2$ から $\mathbf x_1$ を予測する線形回帰（linear regression）の行列、すなわちそれを差し引くと相関（correlation）が 0 になるような $\mathbf x_2$ の係数行列になっていることに注目しよう。多変量ガウス分布においては、条件付き期待値（conditional expectation）は共分散行列から直接読み取れる線形回帰*そのもの*である。一方、線形代数で $\boldsymbol\Sigma_{22}$ の*シューア補行列*（Schur complement）と呼ばれる条件付き共分散（:numref:`subsec_mdl-block-matrices`）は、差し引かれる項 $\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}\boldsymbol\Sigma_{21}$ が半正定値（positive semidefinite）であるため、決して $\boldsymbol\Sigma_{11}$ を超えない。$x_2$ を観測することで、$x_1$ に関する不確実性は分散 $2$ から $\tfrac32$ へと縮小する。$\mathbf x_2$ が未知関数の観測値を表し、$\mathbf x_1$ が新しいテスト入力における関数値を表すとき、この公式はガウス過程回帰（Gaussian process regression）となる（:numref:`chap_gp`）。
 
 <!--en:84a0008c-->
 注意深い読者は、共分散が 0 であっても一般には独立性（independence）を意味しないのではないかと疑問に思うかもしれない。そのとおりであり、上の証明はより強い性質、すなわち $(\mathbf r,\mathbf x_2)$ が*同時*ガウス分布に従うことに依拠していた。同時ガウス性（joint Gaussianity）がなければ、この結論は成り立たない。たとえば $Z\sim\mathcal N(0,1)$ とし、$S$ をそれと独立で偏りのないランダムな符号としよう。すると $SZ$ も周辺分布としては $\mathcal N(0,1)$ に従い、$\textrm{Cov}(SZ,Z)=\mathbb{E}[S]\,\mathbb{E}[Z^2]=0$ を満たすが、$|SZ|=|Z|$ であるため 2 つの変数は強く従属している。
@@ -525,9 +525,9 @@ $\mathbf B$ が $\mathbf x_2$ から $\mathbf x_1$ を予測する線形回帰�
 <!--en:df3f37e2-->
 1. [extended] **単語出現数のバースト性。** ●● :citet:`Church.Gale.1995` は、テキスト中の単語出現数が文書間でポアソンモデルの許容範囲を超えて変動すること、そして負の二項分布のようなポアソン混合分布のほうがよく当てはまることを発見した。この知見を『The Time Machine』（:numref:`sec_text-sequence`）上で小規模に再現せよ。`d2l.download(d2l.DATA_URL + 'timemachine.txt')` でテキストをダウンロードし、`d2l.TimeMachine._preprocess` と同様に英字のみを残して単語に分割し、その単語系列を文書の役割を果たす長さ $L=500$ 語の連続したチャンクに区切れ。
     1. 「the」「and」「of」「time」「traveller」「weena」「morlocks」の各単語について、すべてのチャンクでの出現回数を数え、カウントの標本平均に対する標本分散の比を計算せよ。ポアソンモデルはどのような比を予測するか。そこから最も大きく外れるのはどの単語か。
-    1. 各単語のカウントに対してポアソンモデルと負の二項分布モデル（問題 :exref:`ex_mdl-distributions-gamma-poisson-mixture`b）を最尤法によって当てはめ、最大化された対数尤度を比較せよ。負の二項分布は平均 $m$ と形状 $\alpha$ でパラメータ化せよ。最尤推定量 $m$ は標本平均に一致するため、たとえば対数グリッド上の 1 次元探索が必要なのは $\alpha$ のみである。
+    1. 各単語のカウントに対してポアソンモデルと負の二項分布モデル（演習問題 :exref:`ex_mdl-distributions-gamma-poisson-mixture`b）を最尤法によって当てはめ、最大化された対数尤度を比較せよ。負の二項分布は平均 $m$ と形状 $\alpha$ でパラメータ化せよ。最尤推定量 $m$ は標本平均に一致するため、たとえば対数グリッド上の 1 次元探索が必要なのは $\alpha$ のみである。
     1. 各単語について、その単語を含まないチャンクの経験比率および経験的な*適応性* $P(X\ge2\mid X\ge1)$ を、当てはめた両モデルの予測値と比較せよ。適応性は何を測っており、なぜポアソンモデルは「traveller」のような名前に対してこれを過小評価するのか。
-    1. チャンク長 $L\in\{100,250,500,2000\}$ に対して (a) を繰り返せ。チャンク内の単語のレートが、固定された形状をもつガンマ分布から抽出された 1 語あたりレートの $L$ 倍であると仮定する。問題 :exref:`ex_mdl-distributions-gamma-poisson-mixture`a を用いて分散平均比が $L$ に伴いどのように増大するかを予測し、実測値と比較せよ。
+    1. チャンク長 $L\in\{100,250,500,2000\}$ に対して (a) を繰り返せ。チャンク内の単語のレートが、固定された形状をもつガンマ分布から抽出された 1 語あたりレートの $L$ 倍であると仮定する。演習問題 :exref:`ex_mdl-distributions-gamma-poisson-mixture`a を用いて分散平均比が $L$ に伴いどのように増大するかを予測し、実測値と比較せよ。
    :exlabel:`ex_mdl-distributions-word-burstiness`
 
 <!--en:b7d74877-->
@@ -894,10 +894,10 @@ $\mathbf{x} = (\mathbf{x}_1, \mathbf{x}_2)$、平均 $(\boldsymbol{\mu}_1, \bold
 - **通し例（$x_2 = 2$、$B = 1/2$）：**$x_1 \mid x_2 = 2 \sim \mathcal{N}\!\left(0 + \frac{1}{2}(2),\ 2 - \frac{1^2}{2}\right) = \mathcal{N}\!\left(1,\ \frac{3}{2}\right)$
 
 <!--en:2af70ca3-->
-::: {.slide title="理解度チェック：ポアソン待ち時間、CLT、条件付け"}
+::: {.slide title="概念チェック：ポアソン待ち時間、CLT、条件付け"}
 
 <!--en:929b7671-->
-[理解度の確認]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:10d327ba-->
 本節の分布カタログに関する 3 つの計算で直感を確かめよう。

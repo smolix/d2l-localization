@@ -71,7 +71,7 @@ $q$ の 2 つの基本的な性質は、$f$、$g_i$、$h_j$ に凸性や微分�
 **命題（双対関数は凹関数である）。** *任意の主問題（primal problem）に対し、$q(\boldsymbol{\lambda}, \boldsymbol{\nu})$（:eqref:`eq_mdl-opt-dual-function`）は凹関数である。*
 
 <!--en:a6b2ddff-->
-**証明。** 任意の $\mathbf{x} \in \mathcal{D}$ を固定する。乗数は $\mathcal{L}$ に線形に入るため、写像 $(\boldsymbol{\lambda}, \boldsymbol{\nu}) \mapsto \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu})$ はアフィンである。双対関数 $q$ は、このアフィン関数族の各点ごとの下限である。したがって、その**ハイポグラフ**（グラフ上またはその下側にある点の集合）は、これらのアフィン関数の下側にある半空間の共通部分となる。凸集合の任意の共通部分は凸集合であるため、$q$ は凹関数である。 $\blacksquare$
+**証明。**任意の $\mathbf{x} \in \mathcal{D}$ を固定する。乗数は $\mathcal{L}$ に線形に入るため、写像 $(\boldsymbol{\lambda}, \boldsymbol{\nu}) \mapsto \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu})$ はアフィンである。双対関数 $q$ は、このアフィン関数族の各点ごとの下限である。したがって、その**ハイポグラフ**（グラフ上またはその下側にある点の集合）は、これらのアフィン関数の下側にある半空間の共通部分となる。凸集合の任意の共通部分は凸集合であるため、$q$ は凹関数である。$\blacksquare$
 
 <!--en:b449d6fc-->
 :numref:`fig_mdl-opt-dual-envelope` に、クリッピング問題に対するこの構成を示す。各破線は固定された 1 つの $\mathbf{x}$ に対するラグランジアンを $\lambda$ の関数として描いたものであり、$q$ はそれらすべての直線の下側に留まる曲線である。クリッピング問題の目的関数はたまたま凸関数であるが、上の議論ではその性質を一切使っていない。直線群の下側包絡線（lower envelope）は、$f$ と $g$ がどのような形状であっても凹関数になる。
@@ -83,10 +83,10 @@ $q$ の 2 つの基本的な性質は、$f$、$g_i$、$h_j$ に凸性や微分�
 **命題（弱双対性）。** *$\mathbf{x}$ が実行可能であり $\boldsymbol{\lambda} \succeq 0$ ならば、$q(\boldsymbol{\lambda}, \boldsymbol{\nu}) \le f(\mathbf{x})$ が成り立つ。したがって、次式を得る。*
 
 <!--en:480fe1c0-->
-**証明。** 任意の実行可能な $\mathbf{x}$ と任意の $\boldsymbol{\lambda} \succeq 0$ に対し、$\lambda_i g_i(\mathbf{x}) \le 0$（$\lambda_i \ge 0$ かつ $g_i(\mathbf{x}) \le 0$ であるため）および $\nu_j h_j(\mathbf{x}) = 0$ が成り立つ。したがって、次式が成り立つ。
+**証明。**任意の実行可能な $\mathbf{x}$ と任意の $\boldsymbol{\lambda} \succeq 0$ に対し、$\lambda_i g_i(\mathbf{x}) \le 0$（$\lambda_i \ge 0$ かつ $g_i(\mathbf{x}) \le 0$ であるため）および $\nu_j h_j(\mathbf{x}) = 0$ が成り立つ。したがって、次式が成り立つ。
 
 <!--en:1bcd02d2-->
-左辺で $(\boldsymbol{\lambda}, \boldsymbol{\nu})$（ただし $\boldsymbol{\lambda} \succeq 0$）にわたる上限をとり、右辺で実行可能な $\mathbf{x}$ にわたる下限をとれば、:eqref:`eq_mdl-opt-weak-duality` が得られる。 $\blacksquare$
+左辺で $(\boldsymbol{\lambda}, \boldsymbol{\nu})$（ただし $\boldsymbol{\lambda} \succeq 0$）にわたる上限をとり、右辺で実行可能な $\mathbf{x}$ にわたる下限をとれば、:eqref:`eq_mdl-opt-weak-duality` が得られる。$\blacksquare$
 
 <!--en:21660043-->
 弱双対性は、クリッピング問題におけるすべての $q(\lambda)$ を保証付きの下界に変えた 2 行の不等式にほかならない。またこれは、:numref:`subsec_mdl-kkt-conditions` における KKT 条件の十分性を支える仕組みそのものでもある。そこでは同じ不等式の連鎖を KKT 乗数において評価することで、相補性条件（complementary slackness）により両方の不等号が等号で成立する。
@@ -122,13 +122,13 @@ $q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ を $\boldsymbol{\lambda} \succeq 0$
 この幾何学的描像があれば、単一の不等式制約に対する強双対性の証明は見通しのよいものになる。
 
 <!--en:84ceb212-->
-**証明（$g(\bar{\mathbf{x}}) < 0$ かつ $p^\star$ が有限である単一不等式制約の場合）。** 第 1 に、$\mathcal{A}$ は凸集合である。任意の 2 点 $(u_1, t_1)$ と $(u_2, t_2)$ を $\mathcal{A}$ からとり（それぞれ $\mathbf{x}_1$ と $\mathbf{x}_2$ に対応するとする）、任意の $\theta \in [0, 1]$ をとる。$g$ の凸性より、内分点 $\mathbf{x}_\theta = \theta\mathbf{x}_1 + (1 - \theta)\mathbf{x}_2$ は $g(\mathbf{x}_\theta) \le \theta g(\mathbf{x}_1) + (1 - \theta) g(\mathbf{x}_2) \le \theta u_1 + (1 - \theta) u_2$ を満たし、同じ不等式が $f$ に対しても成り立つ。ゆえに $(u_1, t_1)$ と $(u_2, t_2)$ の凸結合（convex combination）は $\mathcal{A}$ に属する。
+**証明（$g(\bar{\mathbf{x}}) < 0$ かつ $p^\star$ が有限である単一不等式制約の場合）。**第 1 に、$\mathcal{A}$ は凸集合である。任意の 2 点 $(u_1, t_1)$ と $(u_2, t_2)$ を $\mathcal{A}$ からとり（それぞれ $\mathbf{x}_1$ と $\mathbf{x}_2$ に対応するとする）、任意の $\theta \in [0, 1]$ をとる。$g$ の凸性より、内分点 $\mathbf{x}_\theta = \theta\mathbf{x}_1 + (1 - \theta)\mathbf{x}_2$ は $g(\mathbf{x}_\theta) \le \theta g(\mathbf{x}_1) + (1 - \theta) g(\mathbf{x}_2) \le \theta u_1 + (1 - \theta) u_2$ を満たし、同じ不等式が $f$ に対しても成り立つ。ゆえに $(u_1, t_1)$ と $(u_2, t_2)$ の凸結合（convex combination）は $\mathcal{A}$ に属する。
 
 <!--en:1b9651b0-->
 第 2 に、$(0, p^\star)$ は $\mathcal{A}$ の境界上にある。すなわち、この点は $\mathcal{A}$ 内の点列の極限である一方、$(0, p^\star - \varepsilon) \notin \mathcal{A}$ がすべての $\varepsilon > 0$ に対して成り立つ。凸集合の任意の境界点には支持直線が存在する。すなわち、ゼロでないベクトル $(\lambda, \gamma) \neq (0, 0)$ が存在して、$\gamma t + \lambda u \ge \gamma p^\star$ がすべての $(u, t) \in \mathcal{A}$ に対して成り立つ（:citet:`Boyd.Vandenberghe.2004` の 2.5.2 節を参照。これは :numref:`sec_mdl-convexity` で劣勾配（subgradient）を導いた幾何学的事実と同じものである）。$\mathcal{A}$ は上方向および右方向に限りなく広がっているため、$\gamma \ge 0$ かつ $\lambda \ge 0$ でなければならない。
 
 <!--en:c053643c-->
-では、$\gamma = 0$ となることはありうるだろうか。もしそうだとすると、支持直線は垂直で $\lambda > 0$ となり、$\lambda u \ge 0$（したがって $u \ge 0$）が $\mathcal{A}$ 全体で成り立つことになる。しかしこれは、狭義実行可能点 $\bar{\mathbf{x}}$ が $u = g(\bar{\mathbf{x}}) < 0$ を与えることと矛盾する。したがって $\gamma > 0$ である。両辺を $\gamma$ で割ると、$t + (\lambda/\gamma)\,u \ge p^\star$ がすべての $(u, t) \in \mathcal{A}$ に対して得られ、これは $q(\lambda/\gamma) \ge p^\star$ を意味する。弱双対性と合わせれば $q(\lambda/\gamma) = p^\star$ となり、双対最適解が達成されてその値は $p^\star$ に一致する。 $\blacksquare$
+では、$\gamma = 0$ となることはありうるだろうか。もしそうだとすると、支持直線は垂直で $\lambda > 0$ となり、$\lambda u \ge 0$（したがって $u \ge 0$）が $\mathcal{A}$ 全体で成り立つことになる。しかしこれは、狭義実行可能点 $\bar{\mathbf{x}}$ が $u = g(\bar{\mathbf{x}}) < 0$ を与えることと矛盾する。したがって $\gamma > 0$ である。両辺を $\gamma$ で割ると、$t + (\lambda/\gamma)\,u \ge p^\star$ がすべての $(u, t) \in \mathcal{A}$ に対して得られ、これは $q(\lambda/\gamma) \ge p^\star$ を意味する。弱双対性と合わせれば $q(\lambda/\gamma) = p^\star$ となり、双対最適解が達成されてその値は $p^\star$ に一致する。$\blacksquare$
 
 <!--en:50f6400b-->
 この証明において、2 つの仮定がいかにきれいに役割分担しているかに注目しよう。凸性は $\mathcal{A}$ を凸集合にし、$(0, p^\star)$ における支持直線の存在を保証するために 1 度だけ使われる。スレーター条件は、その支持直線が（無限大の乗数に対応する）垂直線になるのを防ぐために 1 度だけ使われる。:numref:`fig_mdl-opt-primal-dual-gap` のパネル (a) のクリッピング問題では、ノルム $\|\mathbf{x}\| = r$ の点は最小目的関数値 $\tfrac12(5 - r)^2$ と制約値 $u = \tfrac12(r^2 - 1)$ を持つため、$\mathcal{A}$ の下側境界は曲線 $t = \tfrac12\bigl(5 - \sqrt{1 + 2u}\bigr)^2$ となる。その $u = 0$ における傾きは $-4$ であり、傾き $-\lambda^\star = -4$ の最適な支持直線と一致する。パネル (b) は本節末尾で扱う非凸の例を先取りしたものである。そこでは $\mathcal{A}$ が逆向きに湾曲しているため、$\mathcal{A}$ の下側にあるどの直線も $(0, p^\star)$ の真に下を通過してしまう。
@@ -143,7 +143,7 @@ $q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ を $\boldsymbol{\lambda} \succeq 0$
 もし $\mathbf{x}$ がいずれかの制約に違反していれば、対応する乗数を大きくすることで $\mathcal{L}$ を $+\infty$ へ発散させられる。一方、$\mathbf{x}$ が実行可能であれば、乗数側にできる最善の選択は余裕のあるすべての制約に対して $\lambda_i = 0$ と置くことであり、結果として $f(\mathbf{x})$ が残る。したがって $p^\star = \inf_{\mathbf{x}} \sup_{\boldsymbol{\lambda} \succeq 0, \boldsymbol{\nu}} \mathcal{L}$ となる一方、定義より $d^\star = \sup_{\boldsymbol{\lambda} \succeq 0, \boldsymbol{\nu}} \inf_{\mathbf{x}} \mathcal{L}$ である。弱双対性とは、任意の 2 変数関数に対して成り立つ普遍的な不等式 $\sup \inf \le \inf \sup$ にほかならない。強双対性は、最小化と最大化の順序を入れ替えても値が変わらないことを主張する。両方の最適解が達成されるとき、この順序交換可能性はラグランジアンに鞍点が存在することと同値である。
 
 <!--en:165d5173-->
-**命題（強双対性と鞍点）。** *強双対性が成り立ち、主最適解 $\mathbf{x}^\star$ と双対最適解 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ の両方が達成されるとする。このとき $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ は、ラグランジアンの* **鞍点**（saddle point）*である。すなわち、すべての $\mathbf{x} \in \mathcal{D}$、すべての $\boldsymbol{\lambda} \succeq 0$、およびすべての $\boldsymbol{\nu}$ に対して、次式が成り立つ。*
+**命題（強双対性と鞍点）。** *強双対性が成り立ち、主最適解 $\mathbf{x}^\star$ と双対最適解 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ の両方が達成されるとする。このとき $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ は、ラグランジアンの**鞍点**（saddle point）である。すなわち、すべての $\mathbf{x} \in \mathcal{D}$、すべての $\boldsymbol{\lambda} \succeq 0$、およびすべての $\boldsymbol{\nu}$ に対して、次式が成り立つ。*
 
 <!--en:37ec584e-->
 *逆に、$\mathcal{L}$ の $\mathbf{x} \in \mathcal{D}$ および $(\boldsymbol{\lambda} \succeq 0, \boldsymbol{\nu})$ に関する任意の鞍点は双対ギャップをゼロにし、その鞍点値は $p^\star = d^\star$ となる。*
@@ -161,7 +161,7 @@ $q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ を $\boldsymbol{\lambda} \succeq 0$
 逆に、$(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ が鞍点であれば、次式が成り立つ。
 
 <!--en:8b6455d8-->
-これより $p^\star \le d^\star$ がわかる。逆向きの不等式は弱双対性から得られるため、$p^\star = d^\star$ が成り立つ。 $\blacksquare$
+これより $p^\star \le d^\star$ がわかる。逆向きの不等式は弱双対性から得られるため、$p^\star = d^\star$ が成り立つ。$\blacksquare$
 
 <!--en:6b69060b-->
 クリッピングの例では、鞍点は $(\mathbf{x}^\star, \lambda^\star) = ((0.6, 0.8), 4)$ である。$\mathbf{x}$ を $\mathbf{x}^\star$ からずらすと $\mathcal{L}(\cdot, 4)$ は増加し、一方で $\lambda$ を動かしても $\mathcal{L}(\mathbf{x}^\star, \lambda) = 8$ は $g(\mathbf{x}^\star) = 0$ のため一定のまま保たれる。
@@ -209,7 +209,7 @@ $(\mathbf{0}, \mathbf{0})$ では元の最適値 $p^\star(\mathbf{0}, \mathbf{0}
 **証明。** $\mathbf{x}$ を摂動後の問題に対する任意の実行可能点とすると、$g_i(\mathbf{x}) \le u_i$ および $h_j(\mathbf{x}) = v_j$ が成り立つ。強双対性、下限としての $q$ の定義、$\lambda_i^\star \ge 0$、および摂動後の制約を用いると、次式が得られる。
 
 <!--en:c4a5b3e5-->
-摂動後の問題で実行可能なすべての $\mathbf{x}$ にわたる下限をとれば、:eqref:`eq_mdl-opt-shadow-price` が得られる。さらに $p^\star$ が原点で微分可能であれば、非負関数 $p^\star(\mathbf{u}, \mathbf{v}) - p^\star(\mathbf{0}, \mathbf{0}) + \boldsymbol{\lambda}^{\star\top}\mathbf{u} + \boldsymbol{\nu}^{\star\top}\mathbf{v}$ は大域的最小値 $0$ を $(\mathbf{0}, \mathbf{0})$ で達成するため、その点において勾配はゼロでなければならない。 $\blacksquare$
+摂動後の問題で実行可能なすべての $\mathbf{x}$ にわたる下限をとれば、:eqref:`eq_mdl-opt-shadow-price` が得られる。さらに $p^\star$ が原点で微分可能であれば、非負関数 $p^\star(\mathbf{u}, \mathbf{v}) - p^\star(\mathbf{0}, \mathbf{0}) + \boldsymbol{\lambda}^{\star\top}\mathbf{u} + \boldsymbol{\nu}^{\star\top}\mathbf{v}$ は大域的最小値 $0$ を $(\mathbf{0}, \mathbf{0})$ で達成するため、その点において勾配はゼロでなければならない。$\blacksquare$
 
 <!--en:1ef9ea18-->
 最適乗数 $\lambda_i^\star$ は制約 $i$ の**シャドープライス**と呼ばれ、その制約を緩和したときに最適値が改善する変化率を測る。なお、:eqref:`eq_mdl-opt-shadow-price` は大域的な不等式であり、*いかなる*大きさの摂動に対しても成り立つ。制約 $i$ を $u_i > 0$ だけ緩和しても最適値は高々 $\lambda_i^\star u_i$ しか下がらない一方、同じ量だけ厳しくすると最適値は少なくとも $\lambda_i^\star u_i$ だけ上がる。一次近似では、$p^\star$ が微分可能なとき変化量は $-\lambda_i^\star u_i$ となる。余裕のある制約では相補性条件により $\lambda_i^\star = 0$ となるが、これも直感と一致する。有効になっていない制約を緩めても最適値は改善しないからである。
@@ -350,7 +350,7 @@ $\mathbf{p}$ が $\Delta$ の内部にあるとき（すべての $p_i > 0$）�
 ### サポートベクターマシンの双対問題
 
 <!--en:c216616e-->
-線形分離可能な訓練データ $(\mathbf{x}_i, y_i)$（ラベルは $y_i \in \{\pm 1\}$）が与えられたとき、サポートベクターマシン :cite:`Boser.Guyon.Vapnik.1992` は可能な限り最大のマージン（margin）を持つ分離超平面 $\mathbf{w}^\top\mathbf{x} + b = 0$ を求める。その主問題は次式で表される。
+線形分離可能な訓練データ $(\mathbf{x}_i, y_i)$（ラベルは $y_i \in \{\pm 1\}$）が与えられたとき、サポートベクターマシン :cite:`Boser.Guyon.Vapnik.1992` は可能な限り最大のマージンを持つ分離超平面 $\mathbf{w}^\top\mathbf{x} + b = 0$ を求める。その主問題は次式で表される。
 
 <!--en:d5ee7aa7-->
 点 $\mathbf{x}$ から超平面までの距離は $|\mathbf{w}^\top\mathbf{x} + b| / \|\mathbf{w}\|$ であるから（:numref:`sec_mdl-geometry-linear-algebraic-ops`）、2 つのマージン超平面 $\mathbf{w}^\top\mathbf{x} + b = \pm 1$ は決定境界（decision boundary）の両側にそれぞれ距離 $1/\|\mathbf{w}\|$ の位置にあり、互いの間隔は $2/\|\mathbf{w}\|$ となる。したがって $\tfrac12\|\mathbf{w}\|^2$ を最小化することはマージンを最大化することに相当する。これは訓練点ごとに 1 つのアフィン不等式制約を持つ凸二次計画問題である。制約がアフィンであるため、スレーター条件には実行可能点が 1 つ存在すれば十分であり、データを分離する任意の $(\mathbf{w}, b)$ を定数倍してすべての点が少なくとも $1$ のマージンを持つようにスケーリングすればよい。ゆえに強双対性が保証される。
@@ -836,7 +836,7 @@ $\mathbf{w}^\star = \sum_i \alpha_i^\star y_i \mathbf{x}_i$ と $\sum_i \alpha_i
 - $x = 1/4$ が狭義実行可能（$g(1/4) = -1/4 < 0$）であるにもかかわらず、非凸性により真に正の双対ギャップ $p^\star - d^\star = 1/4$ が残る
 
 <!--en:72a18dda-->
-::: {.slide title="理解度チェック：双対下界・価格・水位"}
+::: {.slide title="概念チェック：双対下界・価格・水位"}
 
 <!--en:26a317d8-->
 [理解度チェック]{.kicker}
@@ -854,7 +854,7 @@ $\mathbf{w}^\star = \sum_i \alpha_i^\star y_i \mathbf{x}_i$ と $\sum_i \alpha_i
 3. 雑音フロア $(0.1, 0.4, 0.8, 1.6, 2.5)$ の注水法で、厳密な水位 $\theta = 1.433333$（$P = 3$ の場合）をどのように手計算で求めたか。
 
 <!--en:e41de942-->
-**解答：****(1)** 弱双対性より $p^\star \ge q(3) = 7.875$ が保証され、直ちに $f(\mathbf{x}) - p^\star \le 8.01 - 7.875 = \mathbf{0.135}$ が証明される。**(2)** 大域的感度下界より $p^\star(\tfrac12) \ge p^\star(0) - \lambda^\star u = 8 - 4(\tfrac12) = \mathbf{6.00}$ が保証される。真の新しい最適値は $\tfrac12(5 - \sqrt{2})^2 \approx \mathbf{6.43} > 6.00$ である。**(3)** 雑音が小さい上位 $3$ チャネルが稼働すると推測すると $\sum_{i=1}^3(\theta - N_i) = 3\theta - (0.1 + 0.4 + 0.8) = 3 \implies 3\theta = 4.3 \implies \theta = \mathbf{4.3/3 \approx 1.4333}$ となり、$0.8 < 1.4333 < 1.6$ のため整合する。
+**解答：(1)** 弱双対性より $p^\star \ge q(3) = 7.875$ が保証され、直ちに $f(\mathbf{x}) - p^\star \le 8.01 - 7.875 = \mathbf{0.135}$ が証明される。**(2)** 大域的感度下界より $p^\star(\tfrac12) \ge p^\star(0) - \lambda^\star u = 8 - 4(\tfrac12) = \mathbf{6.00}$ が保証される。真の新しい最適値は $\tfrac12(5 - \sqrt{2})^2 \approx \mathbf{6.43} > 6.00$ である。**(3)** 雑音が小さい上位 $3$ チャネルが稼働すると推測すると $\sum_{i=1}^3(\theta - N_i) = 3\theta - (0.1 + 0.4 + 0.8) = 3 \implies 3\theta = 4.3 \implies \theta = \mathbf{4.3/3 \approx 1.4333}$ となり、$0.8 < 1.4333 < 1.6$ のため整合する。
 
 <!--en:2c677b90-->
 ::: {.slide title="まとめ：ラグランジュ双対性と共役"}

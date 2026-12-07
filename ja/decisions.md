@@ -21,7 +21,7 @@ compaction is in git history.
 - $\mathbf{v}$-loss → $\mathbf{v}$ 損失
 - $\mathbf{v}$-prediction → $\mathbf{v}$ 予測
 - $\mathbf{v}$-target → $\mathbf{v}$ ターゲット
-- $\mu$-strongly convex → $\mu$ 強凸 / $L$ 滑らか
+- $\mu$-strongly convex → $\mu$ 強凸
 - $\varepsilon$-pseudospectrum → $\varepsilon$ 擬スペクトル
 - $C^1$-diffeomorphism → $C^1$ 級微分同相写像
 - $L$-Lipschitz → $L$-Lipschitz
@@ -49,7 +49,7 @@ compaction is in git history.
 - activation patching / attribution patching → 活性化パッチング / 帰属パッチング
 - activation recomputation → 活性化値の再計算
 - active → 有効
-- active coordinate(s) → 有効座標 / 有効制約
+- active coordinate(s) → 有効座標
 - active set → 有効制約集合
 - actor-critic → アクター・クリティック — method -> アクター・クリティック法; critic-free -> クリティック不要; earlier アクタークリティック superseded
 - Adams–Bashforth → アダムス・バッシュフォース法
@@ -350,6 +350,7 @@ compaction is in git history.
 - Chebyshev distance → チェビシェフ距離
 - Chebyshev polynomial → チェビシェフ多項式 — katakana for terms named after people (style §5); not Chebyshev 多項式
 - Chebyshev's inequality → チェビシェフの不等式
+- Check Your Understanding (slide kicker) → 理解度チェック — 全章共通のスライド kicker [理解度チェック]{.kicker}
 - checker → 判定器
 - checkerboard artifact → チェッカーボードアーティファクト
 - checkpoint branching → チェックポイント分岐
@@ -451,6 +452,7 @@ compaction is in git history.
 - concentration inequality → 集中不等式
 - concentration of measure → 測度の集中
 - concentration parameter → 集中度パラメータ
+- Concept Check (slide title and kicker) → 概念チェック — スライド見出し「概念チェック：…」、kicker [概念チェック]{.kicker}
 - concept shift → 概念シフト — with 共変量シフト, ラベルシフト
 - concise implementation → 簡潔な実装 — recurring pair with スクラッチ実装
 - condition alignment → 条件アライメント
@@ -836,6 +838,7 @@ compaction is in git history.
 - entrywise RMS → 要素ごとの RMS
 - envelope theorem → 包絡線定理
 - epigraph → エピグラフ
+- equilibrium (minimax / Nash game) → 均衡 — 均衡点・均衡値（熱力学の「平衡・非平衡熱力学」と区別）
 - equilibrium layer → 平衡層
 - equilibrium norm → 平衡ノルム
 - equivariance / invariance → 同変性 / 不変性 — translation invariant -> 平行移動不変; translation equivariance -> 平行移動同変性
@@ -865,6 +868,7 @@ compaction is in git history.
 - excess risk → 過剰リスク
 - exclusive-OR → 排他的論理和 — gloss 排他的論理和（exclusive-OR、XOR）, then XOR
 - execution counter → 実行カウンタ
+- Exercise (before :exref:) → 演習問題 — 演習問題 :exref:`...` に統一
 - exhaustive search → 全探索
 - exit probability → 離脱確率
 - expansion ratio / reduction ratio → 拡大比 / 縮小比
@@ -944,6 +948,7 @@ compaction is in git history.
 - first-order autoregressive process, AR(1) → 1 次自己回帰過程 AR(1)
 - first-order lower bound → 一次手法の下界 — matches chapter_mdl-optimization/index.md#u01 「一次手法」
 - first-order method → 一次手法 — matches chapter_mdl-optimization/index.md#u01 「一次手法」
+- first-order method / second-order method → 一次手法 / 二次手法 — style.md §10.6 に準拠（3 次・4 次は算用数字）
 - Fisher divergence → フィッシャーダイバージェンス
 - Fisher scoring → フィッシャースコアリング
 - Fisher's linear discriminant → フィッシャーの線形判別
@@ -989,7 +994,7 @@ compaction is in git history.
 - Fubini's theorem → フビニの定理
 - Fubini–Tonelli → フビニ・トネリの定理
 - full column rank → 列フルランク
-- full row rank → 行フルランク / 列フルランク
+- full row rank → 行フルランク
 - full SVD → 完全 SVD
 - full-batch gradient descent → フルバッチ勾配降下法 — abbreviation フルバッチ GD
 - full-batch gradient descent / full-batch → フルバッチ勾配降下法 / フルバッチ — opposite of ミニバッチ
@@ -1004,6 +1009,7 @@ compaction is in git history.
 - fused loss → 融合損失
 - fused multiply-add → 融合積和演算 — pairs with multiply-add = 積和演算
 - gain → ゲイン — initialization and normalization scale parameter
+- game player / two-player game → 対局者 / 二人ゲーム — 競技者・プレーヤーも可（「プレイヤー／プレイヤ」は禁止語「レイヤ」と衝突するため不可）
 - Gamma distribution → ガンマ分布 — shape / scale parameters: 形状 / 尺度
 - gate projection / up-projection → ゲート射影 / アップ射影
 - gated feed-forward network → ゲート付きフィードフォワードネットワーク
@@ -1153,6 +1159,7 @@ compaction is in git history.
 - high-bandwidth memory / HBM → 広帯域メモリ — first occurrence: 広帯域メモリ（high-bandwidth memory、HBM）, then HBM
 - Hilbert matrix → ヒルベルト行列
 - Hill estimator → Hill 推定量
+- Hoeffding interval → ヘフディング区間 — ヘフディングの不等式・ヘフディング半径と統一
 - Hoeffding radius → ヘフディング半径
 - Hoeffding's inequality → ヘフディングの不等式 — katakana for terms named after people (style §5); not Hoeffding の不等式
 - Hoeffding's lemma → ヘフディングの補題
@@ -1204,6 +1211,7 @@ compaction is in git history.
 - implicit self-regularization → 暗黙的な自己正則化
 - importance ratio → 重要度比
 - importance weighting → 重点重み付け
+- importance weights → 重要度重み — 用語集 importance-weight = 重要度重みと統一
 - importer → インポータ
 - improper integral → 広義積分
 - impulse response → インパルス応答
@@ -1264,6 +1272,7 @@ compaction is in git history.
 - internal covariate shift → 内部共変量シフト
 - internal plumbing → 内部機構
 - interpolant → 補間解
+- interpolated Kneser–Ney smoothing → 補間型 Kneser–Ney 平滑化
 - interpolating regime / noise-limited regime → 補間レジーム / ノイズ制限レジーム — momentum chapter: ノイズ律速レジーム
 - interpolation (smoothing) → 補間 — ML interpolator -> 補間解; minimum-norm -> 最小ノルム補間解
 - interpolator → 補間解 — minimum-norm interpolator -> 最小ノルム補間解
@@ -1283,6 +1292,7 @@ compaction is in git history.
 - inversion (image-to-noise ODE inversion) → 逆変換 — not 反転 (flipping); DDIM inversion later written 反転
 - inverted bottleneck → 逆ボトルネック
 - inverted pendulum → 倒立振子
+- invertible / invertibility (matrix) → 可逆 / 可逆性 — 可逆行列（$d \times d$ の可逆行列）と統一
 - invertible / singular (matrix) → 正則 / 特異
 - invertible residual network → 可逆残差ネットワーク
 - irreducible → 既約
@@ -1333,6 +1343,7 @@ compaction is in git history.
 - kernel Stein discrepancy → カーネルスタイン不一致度
 - kernel trick → カーネルトリック
 - Key Rebinding → キー再束縛
+- Key Takeaways (slide kicker) → 要点 — 全章共通のまとめスライド kicker [要点]{.kicker}
 - key–value cache / KV cache → KV キャッシュ — long form: キー・値（KV）キャッシュ; earlier キー・値キャッシュ
 - key–value head → キー・値ヘッド
 - kinetic energy → 運動エネルギー — gloss on first occurrence
@@ -1438,6 +1449,7 @@ compaction is in git history.
 - linear guessing code → 線形推測符号
 - linear independence constraint qualification (LICQ) → 線形独立制約想定（LICQ）
 - linear interpolation (Lerp / lerp) → 線形補間（Lerp / lerp）
+- linear map → 線形変換 — 用語集 linear-transformation = 線形変換および「線形変換としての行列」と統一
 - linear path → 線形経路
 - linear piece (1D) → 線形区間 — linear region -> 線形領域
 - linear program → 線形計画問題
@@ -1454,7 +1466,7 @@ compaction is in git history.
 - link-bound → リンク律速
 - linter → リンタ
 - Liouville's formula → リウヴィルの公式 — cf. リウヴィルのトレース則
-- Liouville's trace rule → オイラー（ステップ / 法） / ルンゲ・クッタ（法のソルバ / 法） / ピカール・リンデレーフ / リウヴィルのトレース則
+- Liouville's trace rule → リウヴィルのトレース則
 - Lipschitz → Lipschitz — name stays Latin
 - Lipschitz continuous → リプシッツ連続
 - Lipschitz function → リプシッツ関数
@@ -1671,6 +1683,7 @@ compaction is in git history.
 - Monte Carlo standard error (MCSE) → モンテカルロ標準誤差（MCSE）
 - Moore–Penrose pseudoinverse → ムーア・ペンローズ擬似逆行列
 - Moreau decomposition → モロー分解
+- Motivation & Mental Model (slide kicker) → 動機とメンタルモデル
 - move rule → 移動則
 - moving average → 移動平均
 - multi-bandwidth MMD → マルチバンド幅 MMD
@@ -1680,6 +1693,7 @@ compaction is in git history.
 - multi-query associative recall → マルチクエリ連想想起
 - multi-resolution → 多重解像度
 - multi-step return → 複数ステップ収益 — n-step return -> $n$ ステップ収益; return = 収益
+- multi-step target → 複数ステップターゲット — 複数ステップ収益と統一
 - multilevel Monte Carlo → マルチレベルモンテカルロ法
 - multilinear → 多重線形
 - multilinearity → 多重線形性
@@ -1730,6 +1744,7 @@ compaction is in git history.
 - no-regret learner → ノーリグレット学習者
 - noise floor → ノイズフロア
 - noise part → ノイズ成分
+- noise power → ノイズパワー — 信号パワー / ノイズパワーと統一（ノイズ電力は不可）
 - noise predictor → ノイズ予測器
 - noise-conditional DSM loss → ノイズ条件付き DSM 損失
 - noise-conditional score network → ノイズ条件付きスコアネットワーク
@@ -1755,6 +1770,7 @@ compaction is in git history.
 - nonnegative orthant → 非負象限
 - nonnormal → 非正規
 - nonnormality → 非正規性
+- nonsmooth (optimization) → 非平滑 — 平滑化（smoothing）と対になる最適化標準訳語（非滑らかは不可）
 - nonsymmetric matrix → 非対称行列
 - NoPE → NoPE — method acronym kept Latin, like RoPE and ALiBi
 - norm ball → ノルム球
@@ -1883,6 +1899,7 @@ compaction is in git history.
 - parallel Transformer block → 並列 Transformer ブロック
 - parameter → パラメータ
 - parameter freezing / freezing → パラメータ凍結 / 凍結 — unfreezing -> 凍結解除
+- parameter group (optimizer) → パラメータグループ
 - parameter server → パラメータサーバー — パラメータ drops ー, サーバー keeps it
 - parameter-efficient fine-tuning → パラメータ効率的ファインチューニング
 - paraphrase → 言い換え
@@ -2105,7 +2122,7 @@ compaction is in git history.
 - QR factorization → QR 分解
 - quadratic ceiling → 二次上界
 - quadratic convergence → 二次収束
-- quadratic floor → 二次下界 / 二次上界
+- quadratic floor → 二次下界
 - quadratic program → 二次計画問題
 - quadratic program (QP) → 二次計画問題（QP）
 - quadratic scaling / quadratic cost / sub-quadratic → 二次スケーリング / 二次コスト / 準二次
@@ -2151,6 +2168,7 @@ compaction is in git history.
 - rate → レート
 - rate (rate–distortion) → レート
 - rate (SSM continuous-time eigenvalue) → レート — real rate -> 実レート; complex rate -> 複素レート; decay rate -> 減衰率
+- rate–distortion → レート・歪み — レート・歪み理論 / レート・歪み関数と統一
 - rate–distortion function → レート・歪み関数
 - rate–distortion theory → レート・歪み理論
 - Rayleigh quotient → レイリー商
@@ -2339,9 +2357,11 @@ compaction is in git history.
 - saturate / saturation (of softmax) → 飽和する / 飽和
 - saturating / non-saturating → 飽和型 / 非飽和型
 - Sauer's lemma → ザウアーの補題
+- Sauer–Shelah lemma → ザウアー・シェラーの補題 — ザウアーの補題と統一
 - sawtooth wave → のこぎり波
 - scale invariance → スケール不変性
 - scaled dot-product → スケール付きドット積 — dot product = ドット積
+- scaled dot-product attention → スケール付きドット積アテンション — スケール付きドット積と統一
 - scaling efficiency → スケーリング効率
 - scaling ladder → スケーリングラダー
 - Scaling Up / scale-up → スケールアップ — section heading (sec_scaling)
@@ -2367,8 +2387,10 @@ compaction is in git history.
 - secant pair → 割線ペア
 - second directional derivative → 二階方向微分
 - second-derivative test → 二階微分判定法
+- second-order / third-order / fourth-order (Taylor approximation) → 二次 / 三次 / 四次 — 偏微分の階数（二階偏微分）と区別（style.md §10.6）
 - second-order cone program → 二次錐計画問題
 - secret manager / secret store → シークレットマネージャ / シークレットストア
+- Section Synthesis (slide title) → 本節のまとめ
 - sector (GPU memory transaction unit) → セクタ
 - seed (AD perturbation direction) → シード — seed vector: シードベクトル
 - seed vector → シードベクトル
@@ -2491,6 +2513,7 @@ compaction is in git history.
 - soft-capping → ソフトキャッピング — soft-capped logits -> ロジットのソフトキャッピング
 - softened reverse KL divergence → 軟化された逆方向 KL ダイバージェンス — slides: 軟化逆方向 KL
 - solver → ソルバ — final ー dropped
+- solver-independent (slide) → ソルバ非依存 — 本文では「ソルバに依存しない」（style.md §10.2）
 - source (sequence / sentence / token / string (seq2seq)) → ソース — ソース系列 / 文 / トークン / 文字列
 - source distribution / target distribution → ソース分布 / ターゲット分布
 - source label → 出所ラベル
@@ -2670,6 +2693,7 @@ compaction is in git history.
 - support (empirical sample backing in offline RL) → サポート — thin support -> サポートが薄い
 - support (nonzero coordinates of a vector) → サポート
 - support (of a distribution / measure) → 台 — disjoint supports: 台が重ならない場合; not サポート
+- support overlap / missing support (distribution) → 台の重なり / 台の欠如 — 分布・測度の台（サポートベクター等と区別）
 - support vector → サポートベクター
 - support vector machine → サポートベクターマシン
 - supporting hyperplane → 支持超平面
@@ -2753,6 +2777,7 @@ compaction is in git history.
 - tie-breaking → 同値解消 — break ties -> 同値を解消する
 - tied embedding weights / tied output head → 共有された埋め込み重み / 重み共有出力ヘッド — tied -> 重み共有された; weight tying -> 重み共有
 - tied pair → 同点ペア
+- tied parameters → 重み共有されたパラメータ — weight tying = 重み共有と統一（重み結合は不可）
 - Tikhonov regularization → Tikhonov 正則化 — name stays Latin; gloss on first use
 - tile sparsity / tiled kernel → タイルスパース性 / タイル化カーネル
 - tiled schedule → タイル化されたスケジュール
@@ -2810,6 +2835,7 @@ compaction is in git history.
 - trapezoid rule / quadrature → 台形公式 / 数値積分
 - trapezoidal discretization → 台形離散化
 - tree search → 木探索
+- tree traversal / subtree (module tree) → ツリー走査 / サブツリー — モジュールツリー・状態ツリーと統一
 - triangular solve → 三角求解
 - tridiagonal → 三重対角
 - true risk → 真のリスク — population risk = 母集団リスク
@@ -2877,9 +2903,9 @@ compaction is in git history.
 - unstable spiral → 不安定スパイラル
 - up-sweep/down-sweep tree → アップスイープ・ダウンスイープ木
 - update-to-data ratio / update ratio → 更新対データ比 / 更新比 — also 更新比率 on model-based page; UTD stays Latin
-- upper envelope → 上側包絡線 / 下側包絡線
+- upper envelope → 上側包絡線
 - upper quartile → 上側四分位数
-- uptraining → アップトレーニング — uptrain -> アップトレーニングする
+- uptraining → 追加訓練 — uptrain -> 追加訓練する; 初出は「追加訓練（uptraining）」（禁止語トレーニングを含むアップトレーニングを置換）
 - usable information → 利用可能情報量
 - usable learning-rate range → 使用可能な学習率範囲 — not 実効学習率 (effective learning rate)
 - use-before-define → 定義前参照
@@ -2985,7 +3011,7 @@ compaction is in git history.
 - Woodbury identity → ウッドベリーの恒等式
 - work-efficient → 演算量効率的 — work in work–depth model -> 演算量
 - worker → ワーカー — keeps final ー like ユーザー, ギャザー (style §10.7); worker (process) -> ワーカー（プロセス）; not ワーカ
-- worker process → ワーカプロセス
+- worker process → ワーカープロセス
 - workload → ワークロード
 - world model → 世界モデル
 - wrapper → ラッパ

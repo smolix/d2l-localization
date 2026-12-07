@@ -1,0 +1,4 @@
+- `c20c886b`: Remove trailing '。' inside inline bold topic heading
+- `9d08c5cb`: Remove trailing '。' inside inline bold topic heading
+- `d5f8ad32`: Remove trailing '。' inside inline bold topic heading
+- `6d088baf`: Replace '？' in slide_text prose with '。' per style.md §2.1

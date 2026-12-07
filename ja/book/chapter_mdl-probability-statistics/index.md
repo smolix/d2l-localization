@@ -2,13 +2,13 @@
 # 確率と統計学習
 
 <!--en:cb182177-->
-本編全体を通して、回帰モデルは二乗誤差（squared error）で、分類器は交差エントロピー（cross-entropy）で訓練し（:numref:`sec_linear_regression`、:numref:`sec_softmax`）、有限のテストセット上で正解率を報告し、検証スコアを比較してモデルを選択してきた（:numref:`sec_generalization_basics`）。これらのステップはいずれも、有限の標本（sample）から推論（inference）を引き出している。コイン投げで表が $9$ 回（$13$ 回中）出た場合を考えてみよう。経験的な表の割合は $9/13 \approx 0.69$ であるが、公正なコインであっても 8 回に 1 回を超える頻度で少なくとも 9 回は表が出る。テスト正解率とは、まさにその同じコインをテスト例ごとに 1 回投げたものにほかならない。本章では、有限の標本がいつ信頼できる結論を支え、いつ判断を誤らせるのかを説明する数学を展開する。
+本編全体を通して、回帰モデルは二乗誤差（squared error）で、分類器は交差エントロピー（cross-entropy）で訓練し（:numref:`sec_linear_regression`、:numref:`sec_softmax`）、有限のテストセット上で正解率を報告し、検証スコアを比較してモデルを選択してきた（:numref:`sec_generalization_basics`）。これらのステップはいずれも、有限の標本から推論（inference）を引き出している。コイン投げで表が $9$ 回（$13$ 回中）出た場合を考えてみよう。経験的な表の割合は $9/13 \approx 0.69$ であるが、公正なコインであっても 8 回に 1 回を超える頻度で少なくとも 9 回は表が出る。テスト正解率とは、まさにその同じコインをテスト例ごとに 1 回投げたものにほかならない。本章では、有限の標本がいつ信頼できる結論を支え、いつ判断を誤らせるのかを説明する数学を展開する。
 
 <!--en:529dfcd4-->
 標本に伴う不確実性を整理するには、4 つの異なる概念が土台となる。結果がどのようにばらつくかを記述する*分布*、標本を数値へ写す*推定量*（estimator）、仮想的な標本間にわたる推定量の広がりとは異なる、手元の単一の標本で条件付けた*事後分布*（posterior）、そして有限の標本における小さな誤差が新たなデータにおける小さな誤差をいつ保証するかを裏づける*汎化限界*（generalization bound）である。
 
 <!--en:1003eeff-->
-本章では、これら 4 つの概念を順に取り上げる。まず、連続密度（:numref:`sec_mdl-random_variables`）、同時分布とヤコビ行列（Jacobian）による変換（:numref:`sec_mdl-joint-distributions`）、代表的な名前付き分布（:numref:`sec_mdl-distributions`）、そしてそれらを統一する指数分布族（exponential family、:numref:`sec_mdl-exponential-family`）を確立する。これにより、線形回帰、ロジスティック回帰、ソフトマックス回帰がいずれも「予測マイナス観測」という同じ形の勾配を共有する理由が明らかになる。次に、:numref:`sec_mdl-statistics` ではエラーバー、仮説検定、信頼区間、ブートストラップ法を展開し、:numref:`sec_mdl-maximum_likelihood` では最尤法（maximum likelihood）から訓練損失を導出してパラメータの分散をフィッシャー曲率へと結びつける。続いて、隠れ変数を動機としてエビデンス下界（evidence lower bound）と期待値最大化法（expectation–maximization）を導入し（:numref:`sec_mdl-latent-em-elbo`）、事後分布が閉じた形を持たない場合に備えてラプラス近似、モンテカルロ法、マルコフ連鎖モンテカルロ法、変分近似を扱う（:numref:`sec_mdl-bayesian-computation`）。最後に、:numref:`sec_mdl-concentration-generalization` で有限標本における裾の上界と高次元における球殻への集中を証明し、:numref:`sec_mdl-generalization-bounds` でそれらを選択後の一様収束（uniform convergence）へと拡張し（:numref:`chap_classification_generalization`）、:numref:`sec_mdl-naive_bayes` で分布、平滑化、較正（calibration）を画像分類へと応用する。
+本章では、これら 4 つの概念を順に取り上げる。まず、連続密度（:numref:`sec_mdl-random_variables`）、同時分布とヤコビ行列（Jacobian）による変換（:numref:`sec_mdl-joint-distributions`）、代表的な名前付き分布（:numref:`sec_mdl-distributions`）、そして以上の分布を統一する指数分布族（exponential family、:numref:`sec_mdl-exponential-family`）を確立する。これにより、線形回帰、ロジスティック回帰、ソフトマックス回帰がいずれも「予測マイナス観測」という同じ形の勾配を共有する理由が明らかになる。次に、:numref:`sec_mdl-statistics` ではエラーバー、仮説検定、信頼区間、ブートストラップ法を展開し、:numref:`sec_mdl-maximum_likelihood` では最尤法（maximum likelihood）から訓練損失を導出してパラメータの分散をフィッシャー曲率へと結びつける。続いて、隠れ変数を動機としてエビデンス下界（evidence lower bound）と期待値最大化法（expectation–maximization）を導入し（:numref:`sec_mdl-latent-em-elbo`）、事後分布が閉じた形を持たない場合に備えてラプラス近似、モンテカルロ法、マルコフ連鎖モンテカルロ法、変分近似を扱う（:numref:`sec_mdl-bayesian-computation`）。最後に、:numref:`sec_mdl-concentration-generalization` で有限標本における裾の上界と高次元における球殻への集中を証明し、:numref:`sec_mdl-generalization-bounds` でこれらの結果をモデル選択後の一様収束（uniform convergence）へと拡張し（:numref:`chap_classification_generalization`）、:numref:`sec_mdl-naive_bayes` で分布、平滑化、較正（calibration）を画像分類へと応用する。
 
 <!--en:97b2c763-->
 :numref:`sec_prob` の内容に馴染みのある読者は冒頭のモーメントの代数計算を流し読みしてよく、また :numref:`sec_mdl-bayesian-computation` と :numref:`sec_mdl-naive_bayes` は最初の通読時には読み飛ばしても後続の節の理解には支障がない。エントロピーとダイバージェンスの本格的な理論は :numref:`chap_mdl-information-theory` に引き継がれ、測度論（measure theory）、時系列（time series）、およびノンパラメトリックな拡張については :numref:`sec_mdl-probability-statistics-further-reading` で概観する。
@@ -74,10 +74,10 @@
 - **§{sec_mdl-concentration-generalization} 集中不等式：**チェルノフ・ヘフディングによりチェビシェフの $1/(n\varepsilon^2)$ 上界を指数減衰 $\exp(-2n\varepsilon^2)$ へと強化し、高次元 $d$ のガウス分布が半径 $\sqrt{d}$ の薄い球殻に集中する理由を証明する
 
 <!--en:0a4c09c1-->
-- **§{sec_mdl-generalization-bounds} 汎化限界：**ユニオンバウンド、ラデマッハ複雑度、良性過学習を通じ、モデル探索全体にわたる最悪ケースの汎化誤差 $\sup_{h \in \mathcal{H}} |R(h) - \hat{R}_n(h)|$ を上から抑える
+- **§{sec_mdl-generalization-bounds} 一様収束と汎化：**ユニオンバウンド、ラデマッハ複雑度、良性過学習を通じ、モデル探索全体にわたる最悪ケースの汎化誤差 $\sup_{h \in \mathcal{H}} |R(h) - \hat{R}_n(h)|$ を上から抑える
 
 <!--en:72e02ec4-->
-- **§{sec_mdl-naive_bayes} ナイーブベイズ分類器：**カテゴリ・ベルヌーイ尤度とラプラスの 1 加算平滑化を組み合わせ、エンドツーエンドの生成型画像分類器を構築する
+- **§{sec_mdl-naive_bayes} ナイーブベイズ：**カテゴリ・ベルヌーイ尤度とラプラスの 1 加算平滑化を組み合わせ、エンドツーエンドの生成型画像分類器を構築する
 
 <!--en:c8eafc5f-->
 ::: {.slide title="第 §{num:chap_mdl-probability-statistics} 章の読み進め方"}

@@ -1,0 +1,2 @@
+- `aeb683b2`: Replace translationese '議論を行い' with '議論し' (§7.3)
+- `f4321fd8`: Fix REF_DUP_PREFIX lint error (§2.2) and unify 'Benamou–Brenier' in Latin script (§3.3)

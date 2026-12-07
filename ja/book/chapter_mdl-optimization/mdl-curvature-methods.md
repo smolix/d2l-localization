@@ -20,7 +20,7 @@
 ### ニュートンステップ
 
 <!--en:90912a05-->
-ニュートン法では、局所的な曲率によってステップの方向と長さの両方を決定する（:numref:`subsec_gd-newton`）。$\mathbf{g}_k = \nabla f(\mathbf{x}_k)$ とおくと、関数 $f$ は $\mathbf{x}_k$ の近傍において変位 $\mathbf{p}$ に関する 2 次のテイラー展開で近似できる。
+ニュートン法では、局所的な曲率によってステップの方向と長さの両方を決定する（:numref:`subsec_gd-newton`）。$\mathbf{g}_k = \nabla f(\mathbf{x}_k)$ とおくと、関数 $f$ は $\mathbf{x}_k$ の近傍において変位 $\mathbf{p}$ に関する二次のテイラー展開で近似できる。
 
 <!--en:d7c7cc92-->
 ヘッセ行列 $\nabla^2 f(\mathbf{x}_k)$ が正定値であるとき、モデル $m_k$ は唯一の最小点をもつ狭義凸の鉢状関数となり、その最小点は $\nabla m_k(\mathbf{p}) = \mathbf{g}_k + \nabla^2 f(\mathbf{x}_k)\,\mathbf{p} = \mathbf{0}$ とおくことで求まる。これを $\mathbf{p}$ について解いてその点へ移動すると、**ニュートン法**が得られる。
@@ -44,7 +44,7 @@
 **命題（二次収束）。** *$\nabla f(\mathbf{x}^\star) = \mathbf{0}$ とし、$\mathbf{x}^\star$ の周りのある球上でヘッセ行列が $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$ および $\|\nabla^2 f(\mathbf{x}) - \nabla^2 f(\mathbf{y})\| \le L_2\|\mathbf{x} - \mathbf{y}\|$ を満たすと仮定する。$\mathbf{x}_k$ がこの球内にあるならば、次が成り立つ。*
 
 <!--en:191178d2-->
-**証明。**$\nabla^2 f_k = \nabla^2 f(\mathbf{x}_k)$ と略記する。$\nabla f(\mathbf{x}^\star) = \mathbf{0}$ であるため、ニュートン更新から $\mathbf{x}^\star$ を引くと $\mathbf{e}_{k+1} = \mathbf{e}_k - (\nabla^2 f_k)^{-1}\mathbf{g}_k = (\nabla^2 f_k)^{-1}\big[\nabla^2 f_k\,\mathbf{e}_k - (\nabla f(\mathbf{x}_k) - \nabla f(\mathbf{x}^\star))\big]$ が得られる。$\mathbf{x}^\star$ から $\mathbf{x}_k$ への線分に微分積分学の基本定理を適用すると、勾配の差は $\int_0^1 \nabla^2 f(\mathbf{x}^\star + t\mathbf{e}_k)\,\mathbf{e}_k\,dt$ と表されるため、角括弧内の項は $\int_0^1 \big[\nabla^2 f_k - \nabla^2 f(\mathbf{x}^\star + t\mathbf{e}_k)\big]\mathbf{e}_k\,dt$ となる。$\mathbf{x}_k$ と $\mathbf{x}^\star + t\mathbf{e}_k$ の差は $(1 - t)\mathbf{e}_k$ であるから、ヘッセ行列のリプシッツ評価より、この積分のノルムは高々 $\int_0^1 L_2(1 - t)\|\mathbf{e}_k\|^2\,dt = \tfrac{L_2}{2}\|\mathbf{e}_k\|^2$ で抑えられる。これと $\|(\nabla^2 f_k)^{-1}\| \le 1/\mu$ を合わせれば証明が完了する。 $\blacksquare$
+**証明。** $\nabla^2 f_k = \nabla^2 f(\mathbf{x}_k)$ と略記する。$\nabla f(\mathbf{x}^\star) = \mathbf{0}$ であるため、ニュートン更新から $\mathbf{x}^\star$ を引くと $\mathbf{e}_{k+1} = \mathbf{e}_k - (\nabla^2 f_k)^{-1}\mathbf{g}_k = (\nabla^2 f_k)^{-1}\big[\nabla^2 f_k\,\mathbf{e}_k - (\nabla f(\mathbf{x}_k) - \nabla f(\mathbf{x}^\star))\big]$ が得られる。$\mathbf{x}^\star$ から $\mathbf{x}_k$ への線分に微分積分学の基本定理を適用すると、勾配の差は $\int_0^1 \nabla^2 f(\mathbf{x}^\star + t\mathbf{e}_k)\,\mathbf{e}_k\,dt$ と表されるため、角括弧内の項は $\int_0^1 \big[\nabla^2 f_k - \nabla^2 f(\mathbf{x}^\star + t\mathbf{e}_k)\big]\mathbf{e}_k\,dt$ となる。$\mathbf{x}_k$ と $\mathbf{x}^\star + t\mathbf{e}_k$ の差は $(1 - t)\mathbf{e}_k$ であるから、ヘッセ行列のリプシッツ評価より、この積分のノルムは高々 $\int_0^1 L_2(1 - t)\|\mathbf{e}_k\|^2\,dt = \tfrac{L_2}{2}\|\mathbf{e}_k\|^2$ で抑えられる。これと $\|(\nabla^2 f_k)^{-1}\| \le 1/\mu$ を合わせれば証明が完了する。$\blacksquare$
 
 <!--en:058a3289-->
 :eqref:`eq_mdl-opt-newton-error` が意味するところを読み取るため、両辺に $L_2/(2\mu)$ を掛けると $\tfrac{L_2}{2\mu}\|\mathbf{e}_{k+1}\| \le \big(\tfrac{L_2}{2\mu}\|\mathbf{e}_k\|\big)^2$ となる。スケールされた誤差は毎ステップ二乗される。初期値が $1$ 未満であれば誤差は単調に縮小し、それ以降のすべての反復点は球内にとどまる。いったん $0.1$ を下回れば、$10^{-2}$、$10^{-4}$、$10^{-8}$ へと急落し、各反復で正確な桁数がおよそ倍増していく。これを共通の例題における勾配降下法（精度を 1 桁上げるのに約 $1{,}150$ ステップを要する）と比較してほしい。ただし注意点も仮定の中にそのまま書き込まれている。この二次収束率はあくまで局所的なものであり、反復点がすでに $\mathbf{x}^\star$ の十分近くに入るまでは何も保証しない。
@@ -77,7 +77,7 @@ $\mathbf{x}^\star$ から遠い領域では、たとえヘッセ行列が正定�
 計算コストはニュートン法の唯一の欠点ではなく、最も示唆に富む欠点というわけでもない。ニュートンステップは $\nabla m_k = \mathbf{0}$ を解くため、二次モデルの停留点が極小点であれ、極大点であれ、鞍点であれ、そこへ一気に跳んでしまう。関数 $f(x, y) = \tfrac12 x^2 + \cos y$（:numref:`sec_mdl-gradient-based-optimization`）に立ち返ろう。この関数は原点に鞍点をもち、最小値 $-1$ を $(0, \pi)$ でとる。初期点を $(0.5, 0.3)$ とすると、ここでの勾配は $(0.5, -\sin 0.3) = (0.5, -0.296)$ であり、ヘッセ行列 $\mathrm{diag}(1, -\cos 0.3) = \mathrm{diag}(1, -0.955)$ は不定値となる。すなわち、曲面は $x$ 方向に上向き、$y$ 方向に下向きに曲がっている。この点からニュートンステップが $y$ を動かす向きは、サイズ $\eta = 1$ の通常の勾配ステップと比べてどちらになるだろうか。
 
 <!--en:22e08fab-->
-ニュートン法の最初のステップは $x$ を $0$ に、$y$ を $0.3 - \tan 0.3 = -0.0093$ に写し、2 回目のステップは $y$ を $2.7 \times 10^{-7}$ に写す。ここで起きているのはニュートン法の急速な局所収束（$y - \tan y \approx -y^3/3$ であるため、ここでは三次収束でさえある）であり、反復点を鞍点 $(0, 0)$（$f = 1$）へと一直線に追い込んでいる。これに対し勾配降下法は $y$ を逆方向へ動かし、$0.60$、$1.16$、$2.07$、$2.95$、$3.140$、$3.1416$ を経て最小点 $(0, \pi)$（$f = -1$）に到達する。より精緻なモデルが、かえってより悪い点へと導いたのである。$y$ 方向の曲率が負であるため二次モデルの停留点は鞍点となっているのだが、ニュートン法は鞍点と極小点の違いを区別できない。信頼領域（:numref:`subsec_mdl-trust-region`）がこの欠陥を解消する。
+ニュートン法の最初のステップは $x$ を $0$ に、$y$ を $0.3 - \tan 0.3 = -0.0093$ に写し、2 回目のステップは $y$ を $2.7 \times 10^{-7}$ に写す。ここで起きているのはニュートン法の急速な局所収束（$y - \tan y \approx -y^3/3$ であるため、ここでは 3 次収束でさえある）であり、反復点を鞍点 $(0, 0)$（$f = 1$）へと一直線に追い込んでいる。これに対し勾配降下法は $y$ を逆方向へ動かし、$0.60$、$1.16$、$2.07$、$2.95$、$3.140$、$3.1416$ を経て最小点 $(0, \pi)$（$f = -1$）に到達する。より精緻なモデルが、かえってより悪い点へと導いたのである。$y$ 方向の曲率が負であるため二次モデルの停留点は鞍点となっているのだが、ニュートン法は鞍点と極小点の違いを区別できない。信頼領域（:numref:`subsec_mdl-trust-region`）がこの欠陥を解消する。
 
 <!--en:600a83e4-->
 ## 準ニュートン法
@@ -140,7 +140,7 @@ $d$ 次元では、対応する割線条件は 1 本のベクトル方程式に�
 ここで $\mathbf{B}_k$ は厳密なヘッセ行列、またはその対称近似である。任意の連続関数はコンパクト集合上で最小値を達成するため、$\mathbf{p}$ を閉球に制限することで、$\mathbf{B}_k$ が負の固有値をもつ場合でも最小点の存在が保証される。さらに都合のよいことに、この制約付き問題の厳密解は明快に特徴付けられる。
 
 <!--en:30837a6e-->
-**命題（部分問題の解）。** *$\mathbf{p}$ を $\|\mathbf{p}\| \le \Delta$ を満たすステップとする。これが :eqref:`eq_mdl-opt-trust-region` の解となるのは、次を満たす $\tau \ge 0$ が存在するとき、かつそのときに限られる。*
+**命題（部分問題の解）。** *$\mathbf{p}$ を $\|\mathbf{p}\| \le \Delta$ を満たすステップとする。これが :eqref:`eq_mdl-opt-trust-region` の解となるのは、次を満たす $\tau \ge 0$ が存在するとき、かつそのときに限る。*
 
 <!--en:ec7fd0da-->
 この結果は :citet:`Nocedal.Wright.2006` の定理 4.1 であり、演習問題 :exref:`ex_mdl-gradient-based-optimization-trust-region-saddle` でこれらの条件の十分性を証明する。幾何学的には、信頼領域は一様なシフト $\tau$ を $\mathbf{B}$ のすべての固有値に加え、シフト後の二次関数をちょうど凸にする。ここで 2 つの場合が生じる。$\mathbf{B}$ が正定値であり、かつ制約なしのニュートンステップがすでに球の内部に収まっているときは、$\tau = 0$ となってそのままニュートンステップを採用する。そうでない場合、解は境界 $\|\mathbf{p}\| = \Delta$ 上にあり、$\tau$ はスカラー方程式 $\|(\mathbf{B} + \tau\mathbf{I})^{-1}\mathbf{g}\| = \Delta$ の区間 $\tau > -\lambda_{\min}(\mathbf{B})$ における根として定まる（この区間では $\tau$ が大きくなるにつれて左辺は狭義単調減少する）。
@@ -190,7 +190,7 @@ $d$ 次元では、対応する割線条件は 1 本のベクトル方程式に�
 <!--en:0cf47e1b-->
 1. **再パラメータ化と前処理。**$\mathbf{T}$ を可逆行列、$h(\mathbf{y}) = f(\mathbf{T}\mathbf{y})$ とし、$\mathbf{x} = \mathbf{T}\mathbf{y}$ を座標変換とする。
     1. $\nabla h$ と $\nabla^2 h$ を $f$ の導関数を用いて表せ。さらに、ニュートン法の反復 :eqref:`eq_mdl-opt-newton-step` を $h$ に対して $\mathbf{y}_0 = \mathbf{T}^{-1}\mathbf{x}_0$ から開始すると、$\mathbf{y}_k = \mathbf{T}^{-1}\mathbf{x}_k$（ここで $\mathbf{x}_k$ は $f$ に対するニュートン法の反復点である）を満たすことを示せ。
-    1. ステップサイズ $\eta$ の勾配降下法を $h$ に対して実行し、すべての反復点を $\mathbf{x}_k = \mathbf{T}\mathbf{y}_k$ によって元の座標へ写す。写された反復点が $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\, \mathbf{P}^{-1} \nabla f(\mathbf{x}_k)$（ただし $\mathbf{P}$ はある正定値行列）に従うことを示し、$\mathbf{P}$ を求めよ。問題 :exref:`ex_mdl-gradient-based-optimization-show-that-is-de`b により、この方向はノルム $\|\cdot\|_{\mathbf{P}}$ における最急降下方向である。$\|\mathbf{x}\|_{\mathbf{P}}$ は座標 $\mathbf{y}$ ではどのように表されるか。
+    1. ステップサイズ $\eta$ の勾配降下法を $h$ に対して実行し、すべての反復点を $\mathbf{x}_k = \mathbf{T}\mathbf{y}_k$ によって元の座標へ写す。写された反復点が $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\, \mathbf{P}^{-1} \nabla f(\mathbf{x}_k)$（ただし $\mathbf{P}$ はある正定値行列）に従うことを示し、$\mathbf{P}$ を求めよ。演習問題 :exref:`ex_mdl-gradient-based-optimization-show-that-is-de`b により、この方向はノルム $\|\cdot\|_{\mathbf{P}}$ における最急降下方向である。$\|\mathbf{x}\|_{\mathbf{P}}$ は座標 $\mathbf{y}$ ではどのように表されるか。
     1. $f(\mathbf{x}) = \tfrac12\mathbf{x}^\top \mathbf{A}\,\mathbf{x}$（$\mathbf{A} = \mathrm{diag}(1, 1000)$、ニュートン法の項で扱った $\kappa = 1000$ の二次関数）に対し、対角行列 $\mathbf{T}$ として、$h$ 上で $\eta = 1$ の勾配降下法が 1 ステップで最小点に到達するようなものを求めよ。そのような $\mathbf{T}$ を一般の正定値行列 $\mathbf{A}$ に対して構成するには何が必要か。
    :exlabel:`ex_mdl-gradient-based-optimization-newton-show-that-any`
 
@@ -235,13 +235,13 @@ $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ において $(1, 1)$ から開�
 - **ニュートン法（$1$ ステップ）：**完全なヘッセ行列 $\nabla^2 f = \mathrm{diag}(1, 1000)$ を用いて各座標を厳密な曲率で再スケーリングする
 
 <!--en:b06b5fe4-->
-::: {.slide title="2 次テイラーモデルとニュートンステップ"}
+::: {.slide title="二次テイラーモデルとニュートンステップ"}
 
 <!--en:e5b15e13-->
 [ニュートン法]{.kicker}
 
 <!--en:073b4e08-->
-**ニュートン法**は、局所的な 2 次テイラー近似 $m_k(\mathbf{p})$ を $\mathbf{x}_k$ の周りで最小化する。
+**ニュートン法**は、局所的な二次テイラー近似 $m_k(\mathbf{p})$ を $\mathbf{x}_k$ の周りで最小化する。
 
 <!--en:8e8c69f3-->
 - **鉢の唯一の最小点：**$\nabla^2 f(\mathbf{x}_k) \succ \mathbf{0}$ のとき、$\nabla m_k(\mathbf{p}) = \mathbf{0}$ とおくと $\mathbf{x}_{k+1} = \mathbf{x}_k - (\nabla^2 f(\mathbf{x}_k))^{-1}\nabla f(\mathbf{x}_k)$ が得られる
@@ -283,15 +283,15 @@ $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ において $(1, 1)$ から開�
 非二次関数の最小点 $\mathbf{x}^\star$（$\nabla f(\mathbf{x}^\star) = \mathbf{0}$）の近傍で、誤差 $\mathbf{e}_k = \mathbf{x}_k - \mathbf{x}^\star$ はどれほど速く縮小するか。
 
 <!--en:7b2701b3-->
-- **ステップ 1・点 $\mathbf{x}_k$ におけるヘッセ行列で新しい誤差を表す：**ニュートン更新から $\mathbf{x}^\star$ を引き、$(\nabla^2 f_k)^{-1}$ を括り出す
+- **ステップ 1（点 $\mathbf{x}_k$ におけるヘッセ行列で新しい誤差を表す）：**ニュートン更新から $\mathbf{x}^\star$ を引き、$(\nabla^2 f_k)^{-1}$ を括り出す。
   $$\mathbf{e}_{k+1} = \mathbf{e}_k - (\nabla^2 f_k)^{-1}\mathbf{g}_k = (\nabla^2 f_k)^{-1}\Big[\nabla^2 f_k\,\mathbf{e}_k - \big(\nabla f(\mathbf{x}_k) - \nabla f(\mathbf{x}^\star)\big)\Big]$$
 
 <!--en:ea1e47b4-->
-- **ステップ 2・微分積分学の基本定理の適用：**勾配の差を線分 $\mathbf{x}^\star + t\mathbf{e}_k$ に沿ったヘッセ行列の積分として表す
+- **ステップ 2（微分積分学の基本定理の適用）：**勾配の差を線分 $\mathbf{x}^\star + t\mathbf{e}_k$ に沿ったヘッセ行列の積分として表す。
   $$\nabla f(\mathbf{x}_k) - \nabla f(\mathbf{x}^\star) = \int_0^1 \nabla^2 f(\mathbf{x}^\star + t\mathbf{e}_k)\,\mathbf{e}_k\,dt$$
 
 <!--en:0d5d7ed3-->
-- **ステップ 3・積分内部での結合：**角括弧内の残差は $\int_0^1 \big[\nabla^2 f(\mathbf{x}_k) - \nabla^2 f(\mathbf{x}^\star + t\mathbf{e}_k)\big]\mathbf{e}_k\,dt$ となる
+- **ステップ 3（積分内部での結合）：**角括弧内の残差は $\int_0^1 \big[\nabla^2 f(\mathbf{x}_k) - \nabla^2 f(\mathbf{x}^\star + t\mathbf{e}_k)\big]\mathbf{e}_k\,dt$ となる
 
 <!--en:dd09816c-->
 ::: {.slide title="局所二次収束：倍増する有効桁数"}
@@ -330,7 +330,7 @@ $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$ であり、かつ $\nabla^2 f$ �
 [計算コスト]{.kicker}
 
 <!--en:fe17f1b1-->
-- **二次のメモリと三次の計算量：**$\nabla^2 f(\mathbf{x}_k)$ の保存に $O(d^2)$ のメモリ、$(\nabla^2 f_k)\mathbf{p}_k = -\mathbf{g}_k$ の求解に 1 ステップあたり $O(d^3)$ FLOPs のコストがかかる
+- **2 次のメモリと 3 次の計算量：**$\nabla^2 f(\mathbf{x}_k)$ の保存に $O(d^2)$ のメモリ、$(\nabla^2 f_k)\mathbf{p}_k = -\mathbf{g}_k$ の求解に 1 ステップあたり $O(d^3)$ FLOPs のコストがかかる
 
 <!--en:99761b6d-->
 - **スケールの壁：**$d = 10^4$ の線形層（$400\text{ MB}$）なら扱えるが、$d = 10^8$ の ConvNet や ViT では $40\text{ PB}$、$d = 10^{11}$ の LLM では $10^{33}\text{ FLOPs}$ を要する
@@ -440,7 +440,7 @@ $\mathbf{A} = \mathrm{diag}(1, 10)$ に対し $(1, 1)$ から $\mathbf{M}_0 = \m
 [信頼領域]{.kicker}
 
 <!--en:f761d83d-->
-ベクトル $\|\mathbf{p}\| \le \Delta$ が球内で $m_k(\mathbf{p})$ を大域的に最小化するのは、次を満たす $\tau \ge 0$ が存在するとき、かつそのときに限られる。
+ベクトル $\|\mathbf{p}\| \le \Delta$ が球内で $m_k(\mathbf{p})$ を大域的に最小化するのは、次を満たす $\tau \ge 0$ が存在するとき、かつそのときに限る。
 
 <!--en:e254b72c-->
 - **内部（$\tau = 0$）：**$\mathbf{B} \succ \mathbf{0}$ かつ $\|\mathbf{B}^{-1}\mathbf{g}\| \le \Delta$ のときは、純粋なニュートンステップをとる
@@ -495,7 +495,7 @@ $\mathbf{A} = \mathrm{diag}(1, 10)$ に対し $(1, 1)$ から $\mathbf{M}_0 = \m
 - **パネル (b)・大域的な軌跡：**信頼領域法は 2 ステップで不定値領域を脱出して $\Delta$ を拡大し、4 ステップ目以降は純粋なニュートンステップ（$\tau = 0$）をとって大域的最小点 $(0, \pi)$ に二次収束する
 
 <!--en:a4e42d60-->
-::: {.slide title="理解度チェック：曲率・コスト・ダンピング"}
+::: {.slide title="概念チェック：曲率・コスト・ダンピング"}
 
 <!--en:26a317d8-->
 [理解度チェック]{.kicker}
@@ -513,7 +513,7 @@ $\mathbf{A} = \mathrm{diag}(1, 10)$ に対し $(1, 1)$ から $\mathbf{M}_0 = \m
 3. BFGS が曲率条件 $\mathbf{y}_k^\top \mathbf{s}_k > 0$ を必要とするのはなぜか。
 
 <!--en:a1c61764-->
-**解答：** **(1) 3 回のニュートンステップ：**スケールされた誤差はステップごとに二乗される（$10^{-1}$ $\to$ $10^{-2}$ $\to$ $10^{-4}$ $\to$ $10^{-8}$）。$\kappa = 10^3$ の勾配降下法では 1 桁あたり $\approx 1{,}150$ ステップ、7 桁では約 **$8{,}050$ ステップ**を要する。**(2) $\tau = 0$ および $\mathbf{p} = (-1, -1)$：**ここでは $\mathbf{B} \succ \mathbf{0}$ であり、制約なしのニュートンステップ $-\mathbf{B}^{-1}\mathbf{g} = (-1, -1)$ のノルムは $\sqrt{2} \approx 1.414 < \Delta = 2$ となって球の内部に真に収まる。**(3) $\mathbf{M}_{k+1} \succ \mathbf{0}$ を保つため：**二次形式 $\mathbf{z}^\top\mathbf{M}_{k+1}\mathbf{z} = \mathbf{w}^\top\mathbf{M}_k\mathbf{w} + (\mathbf{s}_k^\top\mathbf{z})^2 / (\mathbf{y}_k^\top\mathbf{s}_k)$ において、正定値性が保たれるのは $\mathbf{y}_k^\top\mathbf{s}_k > 0$ のとき、かつそのときに限られる。
+**解答：(1) 3 回のニュートンステップ：**スケールされた誤差はステップごとに二乗される（$10^{-1}$ $\to$ $10^{-2}$ $\to$ $10^{-4}$ $\to$ $10^{-8}$）。$\kappa = 10^3$ の勾配降下法では 1 桁あたり $\approx 1{,}150$ ステップ、7 桁では約 **$8{,}050$ ステップ**を要する。**(2) $\tau = 0$ および $\mathbf{p} = (-1, -1)$：**ここでは $\mathbf{B} \succ \mathbf{0}$ であり、制約なしのニュートンステップ $-\mathbf{B}^{-1}\mathbf{g} = (-1, -1)$ のノルムは $\sqrt{2} \approx 1.414 < \Delta = 2$ となって球の内部に真に収まる。**(3) $\mathbf{M}_{k+1} \succ \mathbf{0}$ を保つため：**二次形式 $\mathbf{z}^\top\mathbf{M}_{k+1}\mathbf{z} = \mathbf{w}^\top\mathbf{M}_k\mathbf{w} + (\mathbf{s}_k^\top\mathbf{z})^2 / (\mathbf{y}_k^\top\mathbf{s}_k)$ において、正定値性が保たれるのは $\mathbf{y}_k^\top\mathbf{s}_k > 0$ のとき、かつそのときに限る。
 
 <!--en:9526d5ca-->
 ::: {.slide title="まとめ：二次手法と曲率法"}

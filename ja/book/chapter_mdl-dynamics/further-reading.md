@@ -26,10 +26,10 @@
 ### 幾何学的数値積分とリープフロッグ法
 
 <!--en:a097bea8-->
-摩擦のない振動子に対して前進オイラー法はステップごとにエネルギーを増加させ、後退オイラー法はエネルギーを減少させるため、長時間実行すると前者は発散し、後者は静止してしまう。より高次の手法を用いても、これを先延ばしにできるにすぎない。*幾何学的数値積分*（geometric integration）が手法に求めるのは別の性質、すなわち厳密なフローを精度よく追跡するかどうかとは無関係に、厳密なフローが持つ構造を保存することである。シンプレクティックオイラー法やリープフロッグ法のような*シンプレクティック*手法は、厳密なフローと同様に、位置と運動量の平面における面積を保存する（座標が増えれば面積は体積になる）。
+摩擦のない振動子に対して前進オイラー法はステップごとにエネルギーを増加させ、後退オイラー法はエネルギーを減少させるため、長時間実行すると前者は発散し、後者は静止してしまう。より高次の手法を用いても、これを先延ばしにできるにすぎない。*幾何学的数値積分*（geometric integration）が手法に求めるのは別の性質、すなわち厳密なフローを精度よく追跡するかどうかとは無関係に、厳密なフローが持つ構造を保存することである。シンプレクティック・オイラー法やリープフロッグ法のような*シンプレクティック*手法は、厳密なフローと同様に、位置と運動量の平面における面積を保存する（座標が増えれば面積は体積になる）。
 
 <!--en:3c680ab6-->
-さらに後退誤差解析（backward error analysis）によれば、このような手法は $1/h$ に関して指数関数的に小さい誤差を除いて、わずかに異なるエネルギーに対する厳密なフローを追跡する。したがって真のエネルギーにおける誤差は、ホライズンとともに増大するのではなく、非常に長い時間にわたって有界にとどまる。演習問題 :exref:`ex_mdl-odes-solvers-symplectic-euler`（:numref:`sec_mdl-euler-runge-kutta`）では、振動子に対するシンプレクティックオイラー法についてこの異なるエネルギーを求める。その等位集合は、真のエネルギーが描く円に近い楕円になる。勾配降下法にもエネルギーを損失に置き換えた同じ解析が成り立ち、損失に加わる項は :citet:`Barrett.Dherin.2021` の暗黙的勾配正則化項（implicit gradient regularizer）である（同節の演習問題 :exref:`ex_mdl-odes-solvers-implicit-gradient-regularization`）。この理論は :citet:`Hairer.Lubich.Wanner.2006` が展開している。
+さらに後退誤差解析（backward error analysis）によれば、このような手法は $1/h$ に関して指数関数的に小さい誤差を除いて、わずかに異なるエネルギーに対する厳密なフローを追跡する。したがって真のエネルギーにおける誤差は、ホライズンとともに増大するのではなく、非常に長い時間にわたって有界にとどまる。演習問題 :exref:`ex_mdl-odes-solvers-symplectic-euler`（:numref:`sec_mdl-euler-runge-kutta`）では、振動子に対するシンプレクティック・オイラー法についてこの異なるエネルギーを求める。その等位集合は、真のエネルギーが描く円に近い楕円になる。勾配降下法にもエネルギーを損失に置き換えた同じ解析が成り立ち、損失に加わる項は :citet:`Barrett.Dherin.2021` の暗黙的勾配正則化項（implicit gradient regularizer）である（同節の演習問題 :exref:`ex_mdl-odes-solvers-implicit-gradient-regularization`）。この理論は :citet:`Hairer.Lubich.Wanner.2006` が展開している。
 
 <!--en:88e5e63d-->
 リープフロッグ法は、ハミルトニアンモンテカルロ法 :cite:`Duane.Kennedy.Pendleton.ea.1987,Neal.2011` の内部で用いられる数値積分器でもある。このサンプラは、目標分布の負の対数密度をポテンシャルエネルギーとして持つ摩擦のない粒子をシミュレーションすることで遠くへの移動を提案し、メトロポリス則（:numref:`sec_mdl-bayes-mcmc`）によって採択または棄却する。リープフロッグ法のエネルギー誤差が有界にとどまるため、遠くへの移動であっても採択され得る。さらに、リープフロッグ法のステップは可逆で体積を保存するため、この判定則は 2 つのエネルギーを比較するだけでよく、ヤコビ行列を必要としない。
@@ -83,7 +83,7 @@
 最急降下方向は距離の測り方に依存し、ここで 2 つの密度間の距離として用いなければならないのは、一方を他方へ輸送するコストを測る 2 次ワッサースタイン距離である。距離がどこに現れるかは :numref:`sec_mdl-gd-as-solver` の後退オイラーステップを見ればわかる。凸な損失に対して、このステップは $\mathcal L(\mathbf x)+\tfrac1{2\eta}\|\mathbf x-\mathbf x_k\|^2$ を最小化する。JKO スキーム :cite:`Jordan.Kinderlehrer.Otto.1998` は、このステップの点を密度に、二乗距離を輸送コストに置き換えた $p_{k+1}=\arg\min_p\,\mathcal F(p)+\tfrac1{2\eta}W_2^2(p,p_k)$ である。$\eta\to0$ のとき、そのステップ列はフォッカー・プランク方程式の解へと収束する。
 
 <!--en:b007d2c8-->
-とりわけ記憶にとどめておくべき例がランジュバン動力学である。そのドリフトは目標分布のスコアの半分であり、ノイズは $g=1$ を持つ（:numref:`sec_mdl-langevin-sampling`）。目標分布を $p_\infty$ と書き、粒子群の密度を表す $p$ と区別しよう。すると $V=-\tfrac12\log p_\infty$ となり、自由エネルギーは $\tfrac12D_{\textrm{KL}}(p\,\|\,p_\infty)$ となる。すなわちランジュバン粒子の群れは、輸送によって距離を測ったもとで、目標分布に対する KL ダイバージェンス上の勾配降下法を実行しているのである。連続の式からベナムー・ブレニエ :cite:`Benamou.Brenier.2000` に至るまで、本章で輸送が繰り返し姿を現す理由はここにある。
+とりわけ記憶にとどめておくべき例がランジュバン動力学である。そのドリフトは目標分布のスコアの半分であり、ノイズは $g=1$ を持つ（:numref:`sec_mdl-langevin-sampling`）。目標分布を $p_\infty$ と書き、粒子群の密度を表す $p$ と区別しよう。すると $V=-\tfrac12\log p_\infty$ となり、自由エネルギーは $\tfrac12D_{\textrm{KL}}(p\,\|\,p_\infty)$ となる。すなわちランジュバン粒子の群れは、輸送によって距離を測ったもとで、目標分布に対する KL ダイバージェンス上の勾配降下法を実行しているのである。連続の式から Benamou–Brenier :cite:`Benamou.Brenier.2000` に至るまで、本章で輸送が繰り返し姿を現す理由はここにある。
 
 <!--en:00509409-->
 ### 物理ノイズとウォン・ザカイの定理
@@ -209,7 +209,7 @@ Reflow によって変化しないペアリングは交差しない直線経路�
 - 「[Score-Based Generative Modeling through SDEs](https://arxiv.org/abs/2011.13456)」（Song ら著、ICLR 2021）：スコアマッチングと拡散モデルを順方向・逆方向の SDE として統一し、:numref:`sec_mdl-fokker-planck-probability-flow` の確率フロー ODE を導入している。
 
 <!--en:30f50e8f-->
-- 「[Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502)」（Song、Meng、Ermon 著、ICLR 2021）：訓練済みの DDPM を再利用してより少ないステップ数で生成を行う、:numref:`sec_mdl-score-matching-diffusion-flow` の決定論的サンプラである。
+- 「[Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502)」（Song、Meng、Ermon 著、ICLR 2021）：訓練済みの DDPM を再利用してより少ないステップ数で生成する、:numref:`sec_mdl-score-matching-diffusion-flow` の決定論的サンプラである。
 
 <!--en:4f139db9-->
 - 「[Flow Matching for Generative Modeling](https://arxiv.org/abs/2210.02747)」（Lipman ら著、ICLR 2023）：条件付きベクトル場の回帰によって連続フローをシミュレーションなしで訓練する、:numref:`sec_mdl-flow-matching-transport` の手法である。

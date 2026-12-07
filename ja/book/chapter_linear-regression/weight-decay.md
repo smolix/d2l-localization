@@ -68,7 +68,7 @@
 :numref:`subsec_normal_distribution_and_squared_loss` においてガウス観測ノイズのもとでの最尤法から二乗データ損失が導かれたのと同様に、ベイズ統計学からは重み減衰に対しても同じくらい明快な確率的解釈が得られる。データを一切観測する前に、重みに対して平均 0 の等方的なガウス*事前分布*（prior distribution）を独立に仮定し、$w_j \sim \mathcal{N}(0, \tau^2)$、すなわち $p(\mathbf{w}) \propto \exp(-\|\mathbf{w}\|_2^2 / (2\tau^2))$ とおく一方、ラベルは $y \mid \mathbf{x}, \mathbf{w}, b \sim \mathcal{N}(\mathbf{w}^\top\mathbf{x} + b, \sigma^2)$ に従うものとする。
 
 <!--en:8a07b62f-->
-ベイズの定理により、*事後密度*（posterior density）$p(\mathbf{w} \mid \mathbf{X}, \mathbf{y}) \propto p(\mathbf{y} \mid \mathbf{X}, \mathbf{w}, b)\,p(\mathbf{w})$ を最大化することは、その負の対数を最小化することと同値である。これが*最大事後確率推定*（maximum a posteriori estimation、MAP 推定）であり、最小化する式は次のようになる。
+ベイズの定理により、*事後密度*（posterior density）$p(\mathbf{w} \mid \mathbf{X}, \mathbf{y}) \propto p(\mathbf{y} \mid \mathbf{X}, \mathbf{w}, b)\,p(\mathbf{w})$ を最大化することは、その負の対数を最小化することと同値である。これが*最大事後確率*（maximum a posteriori、MAP）推定であり、最小化する式は次のようになる。
 
 <!--en:d0e19a01-->
 全体を $n / \sigma^2$ で割ると、重み減衰の目的関数 :eqref:`eq_wd-objective` が $\lambda = \sigma^2 / (n\tau^2)$ として得られる。この比がいかに理にかなっているかに注目しよう。重みが小さいという事前信念が強いほど（$\tau^2$ が小さいほど）、あるいは観測ノイズが大きいほど（$\sigma^2$ が大きいほど）、より強い正則化 $\lambda$ が求められる。一方で、サンプルサイズ $n \to \infty$ の極限では、豊富なデータ自体が十分に語るようになるため、ペナルティは $\lambda = \sigma^2 / (n\tau^2) \to 0$ となる。
@@ -461,13 +461,13 @@ $\sigma = 1.0, n = 300, \tau = 0.1$ に対し、ガウス事前分布の式は $
 **解答：**
 
 <!--en:297edb21-->
-1. $\mathbf{w}^*$ を $20\%$ 縮小すると $\frac{1}{2}\|(0.8 - 1)\mathbf{w}^*\|_2^2 + 0.5 = \frac{1}{2}(0.04)(2.0) + 0.5 = 0.54$ となり、わずかに $0.04$ だけオラクルの下限 $0.50$ を上回るにすぎない一方、正則化なしのノイズ適合のコストは $> 0.70$ に上った
+1. $\mathbf{w}^*$ を $20\%$ 縮小すると $\frac{1}{2}\|(0.8 - 1)\mathbf{w}^*\|_2^2 + 0.5 = \frac{1}{2}(0.04)(2.0) + 0.5 = 0.54$ となり、わずかに $0.04$ だけオラクルの下限 $0.50$ を上回るにすぎない一方、正則化なしのノイズ適合のコストは $> 0.70$ に上った。
 
 <!--en:9e6a6bf3-->
-2. $\operatorname{df}(0.5) = 5 \cdot \frac{2.0}{2.0 + 0.5} + 3 \cdot \frac{0.5}{0.5 + 0.5} + 2 \cdot \frac{0}{0 + 0.5} = 5(0.8) + 3(0.5) + 0 = 5.5$ 個の有効パラメータ（全 $10$ 個のうち）
+2. $\operatorname{df}(0.5) = 5 \cdot \frac{2.0}{2.0 + 0.5} + 3 \cdot \frac{0.5}{0.5 + 0.5} + 2 \cdot \frac{0}{0 + 0.5} = 5(0.8) + 3(0.5) + 0 = 5.5$ 個の有効パラメータ（全 $10$ 個のうち）。
 
 <!--en:300dc7f0-->
-3. **分離型の更新**（`AdamW`）はすべての重みを一様な因子 $(1 - \eta\lambda)$ で縮小するが、結合型の更新は座標 $j$ を $(1 - \eta a_j \lambda)$ 倍するため、過去の勾配が大きい座標（$a_j \ll 1$）では減衰不足になる
+3. **分離型の更新**（`AdamW`）はすべての重みを一様な因子 $(1 - \eta\lambda)$ で縮小するが、結合型の更新は座標 $j$ を $(1 - \eta a_j \lambda)$ 倍するため、過去の勾配が大きい座標（$a_j \ll 1$）では減衰不足になる。
 
 <!--en:ba43a2dd-->
 ::: {.slide title="まとめと要点"}

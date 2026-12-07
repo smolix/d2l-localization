@@ -2,3 +2,20 @@
 
 - 78e1b1f8: "accuracy" here means numerical accuracy (「精度」), not classification accuracy (glossary 「正解率」).
 - 373f1702: "accuracy" here means numerical solver accuracy (「精度」), not classification accuracy (glossary 「正解率」).
+- `e28a9e26`: Remove stray space after full-width '）' (§2.1) and trivial English gloss on '状態' (§3.1)
+- `7323cb06`: Remove English gloss on basic term '勾配' explicitly forbidden by style.md §3.1
+- `a4c4b28f`: Remove stray space after full-width '）' (§2.1)
+- `dc80332b`: Remove English gloss on basic term '重み' explicitly forbidden by style.md §3.1
+- `8f3c7b5b`: Remove trivial English gloss on '収束' (§3.1)
+- `d41344bf`: Remove trivial English gloss on '制約' (§3.1)
+- `5f08ee53`: Unify 'Picard–Lindelöf の定理' per decisions.md/style.md §3.3 and remove trivial gloss on '矛盾' (§3.1)
+- `ebcc7ca2`: Remove trivial English gloss on verbal noun '埋め込み' (§3.1)
+- `d63fc094`: Remove English glosses on basic terms '損失' and '訓練' explicitly forbidden by style.md §3.1
+- `659806cd`: Remove English glosses on basic terms '隠れ層', '学習率', '初期化' (§3.1)
+- `11fc4897`: Replace translationese 'テストを行う' with 'テストで検証する' (§7.3)
+- `c0c27b4b`: Remove added English gloss in slide_text (§3.1)
+- `e1dec338`: Fix FORBIDDEN_GLOSS_IN_SLIDE_TEXT (§3.1)
+- `c6a0cba0`: Unify 'Picard–Lindelöf' in Latin script with half-width CJK-Latin space (§2.2, §3.3)
+- `365e1832`: Unify question slide_title ending without '？' across Chapter 38 (§6)
+- `ab6a3122`: Drop trailing '。' on single-sentence slide_text bullet item (§6)
+- `001f8da6`: Drop trailing '。' on single-sentence slide_text bullet item (§6)

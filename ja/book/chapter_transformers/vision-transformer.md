@@ -29,7 +29,7 @@
 :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021` に従い、`ViTBlock` は設定可能な `d2l.TransformerBlock`（:numref:`sec_transformer-block`）を継承し、Pre-Norm の `LayerNorm` と、`GELU` を活性化関数とする 2 層の多層パーセプトロン（multilayer perceptron、MLP、隠れ層幅は `mlp_num_hiddens`）を用いる。デフォルトではアテンションの射影にバイアスを持たせない（`use_bias=False`）一方、MLP の 2 つの線形層と `LayerNorm` にはバイアスを残す。
 
 <!--en:147edaf3-->
-### `<cls>` トークン、位置埋め込み、および `ViT`
+### `<cls>` トークン、位置埋め込み、`ViT`
 
 <!--en:47ddf104-->
 特定の空間位置を優遇することなく $m$ 個のパッチ表現を画像全体の単一ベクトルへと集約するため、`ViT` は学習可能なパラメータベクトル `cls_token`（形状 $(1, 1, d)$）をインデックス $0$ の先頭に付加し、学習可能な位置埋め込みテーブル `pos_embedding`（形状 $(1, m + 1, d)$）を $m + 1$ 個の位置すべてに加算する。そのうえで $L$ 層の `ViTBlock` を実行し、`LayerNorm` で正規化して、インデックス $0$（`X[:, 0]`）を線形分類ヘッドに入力する。
@@ -340,7 +340,7 @@ $m$ 個のパッチ出力に対するグローバル平均プーリング（`X[:
 ::: {.slide title="概念チェック：パッチサイズ、FLOPs、不変性"}
 
 <!--en:929b7671-->
-[理解度の確認]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:175ccaf7-->
 次の 3 つの定量的問題に取り組んでみよう。
@@ -358,7 +358,7 @@ $m$ 個のパッチ出力に対するグローバル平均プーリング（`X[:
 ::: {.slide title="概念チェック：パッチサイズ、FLOPs、不変性（解答）"}
 
 <!--en:929b7671-2-->
-[理解度の確認]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:557b98b6-->
 **解答：**

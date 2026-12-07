@@ -74,7 +74,7 @@ $k$ 階の方向微分（directional derivative）を求めるためにフォワ
 ### フォワード勾配
 
 <!--en:40b1e987-->
-リバースモードの微分では中間値のテープを保存する必要がある一方、フォワードモードではテープが不要になる代わりに、入力パラメータごとに 1 回のパスが必要となる。:citet:`Baydin.Pearlmutter.Syme.ea.2022` は、ガウス分布に従うランダムな接ベクトル $\mathbf v\sim\mathcal N(\mathbf 0,\mathbf I)$ に沿って単一の順伝播を実行し、$(\nabla\ell^\top\mathbf v)\,\mathbf v$ を確率的勾配の推定値とすることで、この両方のコストを回避した。$\mathbb{E}[\mathbf v\mathbf v^\top]=\mathbf I$ であるためこの推定量は不偏であり、パラメータ数が $n$ のとき平均二乗誤差（mean squared error）は $(n+1)\|\nabla\ell\|^2$ となる。メモリ上のテープは完全に不要になるが、そのトレードオフは厳しい。典型的な推定誤差は真の勾配のノルムのおよそ $\sqrt n$ 倍に達し、小規模なモデルでは許容できても、現代のニューラルネットワークのスケールでは現実的でない大きさになる。
+リバースモードの微分では中間値のテープを保存する必要がある一方、フォワードモードではテープが不要になる代わりに、入力パラメータごとに 1 回のパスが必要となる。:citet:`Baydin.Pearlmutter.Syme.ea.2022` は、ガウス分布に従うランダムな接ベクトル $\mathbf v\sim\mathcal N(\mathbf 0,\mathbf I)$ に沿って単一の順伝播を実行し、$(\nabla\ell^\top\mathbf v)\,\mathbf v$ を確率的勾配の推定値とすることで、この両方のコストを回避した。$\mathbb{E}[\mathbf v\mathbf v^\top]=\mathbf I$ であるためこの推定値は不偏であり、パラメータ数が $n$ のとき平均二乗誤差（mean squared error）は $(n+1)\|\nabla\ell\|^2$ となる。メモリ上のテープは完全に不要になるが、そのトレードオフは厳しい。典型的な推定誤差は真の勾配のノルムのおよそ $\sqrt n$ 倍に達し、小規模なモデルでは許容できても、現代のニューラルネットワークのスケールでは現実的でない大きさになる。
 
 <!--en:3484711e-->
 ## 積分
@@ -95,7 +95,7 @@ $k$ 階の方向微分（directional derivative）を求めるためにフォワ
 ### スコア関数とパスワイズを超える勾配推定量
 
 <!--en:aca1b809-->
-:numref:`sec_mdl-expectation-gradients` では、スコア関数推定量とパスワイズ推定量を導出し、定数ベースラインを用いてスコア関数推定量の分散を低減した。より洗練された制御変量（control variate）は、モデル自体の構造を活用する。REBAR :cite:`Tucker.Mnih.Maddison.ea.2017` は、連続緩和（continuous relaxation）のパスワイズ勾配をスコア関数推定量から引き、その解析的な期待値を足し戻すことで、離散確率変数に対して推定量を不偏に保ったまま分散を下げる。Gumbel-softmax :cite:`Jang.Gu.Poole.2017,Maddison.Mnih.Teh.2017` やストレートスルー推定器（straight-through estimator）:cite:`Bengio.Leonard.Courville.2013` のような連続緩和そのものは、元の離散的な目的関数に対する統計的バイアスが生じる代わりに低い分散を実現する。第 3 のアプローチである*測度値微分*（measure-valued derivative）は、確率密度の導関数を 2 つの密度のスケール付きの差として表し、両方からサンプリングすることで勾配を推定する。:citet:`Mohamed.Rosca.Figurnov.ea.2020` はこれら 3 つの系統を単一の枠組みに統合し、それぞれが適用できる条件を明示している。
+:numref:`sec_mdl-expectation-gradients` では、スコア関数推定量とパスワイズ推定量を導出し、定数ベースラインを用いてスコア関数推定量の分散を低減した。より洗練された制御変量（control variate）は、モデル自体の構造を活用する。REBAR :cite:`Tucker.Mnih.Maddison.ea.2017` は、連続緩和（continuous relaxation）のパスワイズ勾配をスコア関数推定量から引き、その解析的な期待値を足し戻すことで、離散確率変数に対して推定量を不偏に保ったまま分散を下げる。Gumbel-softmax :cite:`Jang.Gu.Poole.2017,Maddison.Mnih.Teh.2017` やストレートスルー推定量（straight-through estimator）:cite:`Bengio.Leonard.Courville.2013` のような連続緩和そのものは、元の離散的な目的関数に対する統計的バイアスが生じる代わりに低い分散を実現する。第 3 のアプローチである*測度値微分*（measure-valued derivative）は、確率密度の導関数を 2 つの密度のスケール付きの差として表し、両方からサンプリングすることで勾配を推定する。:citet:`Mohamed.Rosca.Figurnov.ea.2020` はこれら 3 つの系統を単一の枠組みに統合し、それぞれが適用できる条件を明示している。
 
 <!--en:5fd245f8-->
 ## 書籍、講義、チュートリアル

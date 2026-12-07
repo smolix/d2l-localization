@@ -245,13 +245,13 @@ $\mathbf{A}$ はどの入力をゼロに潰し、どの出力に到達できる�
 **補題（特異値に対する Weyl の不等式）。** *同じ形状を持つ任意の 2 つの行列 $\mathbf{X},\mathbf{Y}$ と、添字 $i,j\ge1$（$i+j-1\le\min(m,n)$）に対し、次式が成り立つ。*
 
 <!--en:f2c571f5-->
-**証明。**$\mathbf{X}_{i-1}$ と $\mathbf{Y}_{j-1}$ を打ち切り SVD :eqref:`eq_mdl-truncated-svd` とする（$\mathbf{X}_0=\mathbf{0}$ とおく）。その和 $\mathbf{X}_{i-1}+\mathbf{Y}_{j-1}$ のランクは高々 $i+j-2$ であるから、スペクトルノルムの下界を $\mathbf{X}+\mathbf{Y}$ に $k=i+j-2$ として適用すれば $\sigma_{i+j-1}(\mathbf{X}+\mathbf{Y})\le\|\mathbf{X}+\mathbf{Y}-\mathbf{X}_{i-1}-\mathbf{Y}_{j-1}\|_2$ が得られる。三角不等式（triangle inequality）と Eckart–Young の達成可能性の議論より、右辺は高々 $\|\mathbf{X}-\mathbf{X}_{i-1}\|_2+\|\mathbf{Y}-\mathbf{Y}_{j-1}\|_2=\sigma_i(\mathbf{X})+\sigma_j(\mathbf{Y})$ である。$\blacksquare$
+**証明。** $\mathbf{X}_{i-1}$ と $\mathbf{Y}_{j-1}$ を打ち切り SVD :eqref:`eq_mdl-truncated-svd` とする（$\mathbf{X}_0=\mathbf{0}$ とおく）。その和 $\mathbf{X}_{i-1}+\mathbf{Y}_{j-1}$ のランクは高々 $i+j-2$ であるから、スペクトルノルムの下界を $\mathbf{X}+\mathbf{Y}$ に $k=i+j-2$ として適用すれば $\sigma_{i+j-1}(\mathbf{X}+\mathbf{Y})\le\|\mathbf{X}+\mathbf{Y}-\mathbf{X}_{i-1}-\mathbf{Y}_{j-1}\|_2$ が得られる。三角不等式（triangle inequality）と Eckart–Young の達成可能性の議論より、右辺は高々 $\|\mathbf{X}-\mathbf{X}_{i-1}\|_2+\|\mathbf{Y}-\mathbf{Y}_{j-1}\|_2=\sigma_i(\mathbf{X})+\sigma_j(\mathbf{Y})$ である。$\blacksquare$
 
 <!--en:b4337401-->
 言葉で言えば、$\mathbf{Y}$ を $\mathbf{X}$ に加えたとき、第 $(i+j-1)$ 特異値が第 $i$ 特異値（$\mathbf{X}$ のもの）を上回る量は高々 $\sigma_j(\mathbf{Y})$ に抑えられる。$j=1$ として不等式を両方向に適用すれば、行列に $\mathbf{Y}$ の摂動を加えてもいかなる特異値も $\|\mathbf{Y}\|_2$ を超えて動かないことがわかる :cite:`Horn.Johnson.2012`。詳細は演習問題 :exref:`ex_mdl-svd-low-rank-weyl-perturbation` で扱う。
 
 <!--en:d75344c7-->
-**証明（フロベニウスノルム）。**Weyl の補題を $\mathbf{X}=\mathbf{A}-\mathbf{B}$、$\mathbf{Y}=\mathbf{B}$、$j=k+1$ として適用する。$\operatorname{rank}\mathbf{B}\le k$ より $\sigma_{k+1}(\mathbf{B})=0$ であるから、$\sigma_{k+i}(\mathbf{A})\le\sigma_i(\mathbf{A}-\mathbf{B})$ がすべての $i\ge1$ に対して成り立つ。両辺を二乗して $i$ について和をとり、:eqref:`eq_mdl-frobenius-singular` を適用すると次式を得る。
+**証明（フロベニウスノルム）。** Weyl の補題を $\mathbf{X}=\mathbf{A}-\mathbf{B}$、$\mathbf{Y}=\mathbf{B}$、$j=k+1$ として適用する。$\operatorname{rank}\mathbf{B}\le k$ より $\sigma_{k+1}(\mathbf{B})=0$ であるから、$\sigma_{k+i}(\mathbf{A})\le\sigma_i(\mathbf{A}-\mathbf{B})$ がすべての $i\ge1$ に対して成り立つ。両辺を二乗して $i$ について和をとり、:eqref:`eq_mdl-frobenius-singular` を適用すると次式を得る。
 
 <!--en:5abcff95-->
 そしてこの下界を打ち切り $\mathbf{A}_k$ が達成する。$\blacksquare$
@@ -278,7 +278,7 @@ $\mathbf{A}$ はどの入力をゼロに潰し、どの出力に到達できる�
 素朴なランク 20 の手法と比べて Eckart–Young がどれほど優れているかを見るため、セルの末尾では写真からノルムが最大の実列を 20 本選び、すべての列をそれらが張る空間へ射影している（行列自身の行と列の部分集合で近似する CUR 分解の背後にある考え方である）。その相対誤差は 0.31 であり、打ち切り SVD の 0.08 と比べて 4 倍近く悪い。
 
 <!--en:d2716bb4-->
-**ノイズ除去としての打ち切り。**SVD を打ち切る理由は圧縮だけではなく、ノイズ除去（denoising）も重要な用途である。観測された $m\times n$ 行列（$m\le n$）が低ランクの信号にランダムノイズが加わった $\mathbf{A}=\mathbf{B}+\mathbf{N}$ であり、$\mathbf{N}$ の各成分が平均 0、標準偏差 $\sigma_{\text{noise}}$ で独立だとする。:numref:`subsec_mdl-sample-covariance-mp` のマルチェンコ・パスツール則を $\mathbf{N}\mathbf{N}^\top/n$ に適用すると、大きなノイズ行列の特異値は区間 $[(\sqrt n-\sqrt m)\sigma_{\text{noise}},(\sqrt n+\sqrt m)\sigma_{\text{noise}}]$ の内部に集中する。特異値がこの上端を大きく超える信号成分はノイズの塊（バルク）からくっきりと浮かび上がる一方、弱い成分はその中に埋もれて消える。ノイズレベル（noise level）が既知の正方行列に対し、Gavish と Donoho は漸近的に最適なハード閾値が $\tfrac{4}{\sqrt3}\sqrt n\,\sigma_{\text{noise}}\approx2.309\sqrt n\,\sigma_{\text{noise}}$ であり、ノイズの上端 $2\sqrt n\,\sigma_{\text{noise}}$ よりわずかに上に位置することを証明した :cite:`Gavish.Donoho.2014`。演習問題 :exref:`ex_mdl-svd-low-rank-optimal-hard-threshold` で定数 $4/\sqrt3$ を導出する。
+**ノイズ除去としての打ち切り。**SVD を打ち切る理由は圧縮だけではなく、ノイズ除去（denoising）も重要な用途である。観測された $m\times n$ 行列（$m\le n$）が低ランクの信号にランダムノイズが加わった $\mathbf{A}=\mathbf{B}+\mathbf{N}$ であり、$\mathbf{N}$ の各成分が平均 0、標準偏差 $\sigma_{\text{noise}}$ で独立だとする。:numref:`subsec_mdl-sample-covariance-mp` のマルチェンコ・パスツール則を $\mathbf{N}\mathbf{N}^\top/n$ に適用すると、大きなノイズ行列の特異値は区間 $[(\sqrt n-\sqrt m)\sigma_{\text{noise}},(\sqrt n+\sqrt m)\sigma_{\text{noise}}]$ の内部に集中する。特異値がこの上端を大きく超える信号成分はノイズの塊（バルク）からくっきりと浮かび上がる一方、弱い成分はその中に埋もれて消える。ノイズレベルが既知の正方行列に対し、Gavish と Donoho は漸近的に最適なハード閾値が $\tfrac{4}{\sqrt3}\sqrt n\,\sigma_{\text{noise}}\approx2.309\sqrt n\,\sigma_{\text{noise}}$ であり、ノイズの上端 $2\sqrt n\,\sigma_{\text{noise}}$ よりわずかに上に位置することを証明した :cite:`Gavish.Donoho.2014`。演習問題 :exref:`ex_mdl-svd-low-rank-optimal-hard-threshold` で定数 $4/\sqrt3$ を導出する。
 
 <!--en:d5af3c15-->
 ### 主成分分析
@@ -338,7 +338,7 @@ $\mathbf{v}_1$ に直交する単位ベクトルの中では分散は $\mathbf{v
 **命題（最小ノルム最小二乗法）。** *$\|\mathbf{A}\mathbf{x}-\mathbf{b}\|$ のすべての最小点の中で、ノルムが最小となる一意の解は $\hat{\mathbf{x}}=\mathbf{A}^{+}\mathbf{b}$ である。*
 
 <!--en:e0de77af-->
-**証明。**$\mathbf{y}=\mathbf{V}^\top\mathbf{x}$、$\mathbf{c}=\mathbf{U}^\top\mathbf{b}$ とおいて特異基底へ変数変換する。$\mathbf{U}$ は直交行列でありユークリッドノルムを保つため、次式が成り立つ。
+**証明。** $\mathbf{y}=\mathbf{V}^\top\mathbf{x}$、$\mathbf{c}=\mathbf{U}^\top\mathbf{b}$ とおいて特異基底へ変数変換する。$\mathbf{U}$ は直交行列でありユークリッドノルムを保つため、次式が成り立つ。
 
 <!--en:0e7f86a1-->
 特異基底へ回転することで、連立方程式は互いに独立なスカラー方程式へと分離される。第 1 の和は、$y_i=c_i/\sigma_i$（$i\le r$）とおくことで項ごとに最小化される。第 2 の和は $\mathbf{b}$ の列空間外の成分を表す固定定数であり、$\mathbf{x}$ をどう選んでも減らすことはできない。一方、座標 $y_i$（$i>r$）は残差に一切現れず、$\|\mathbf{x}\|=\|\mathbf{y}\|$ であるから、それらを 0 に設定することで最小ノルムの一意な最小点が得られる。この選択は $\mathbf{y}=\boldsymbol{\Sigma}^{+}\mathbf{c}$ であり、元の変数へ戻せば $\hat{\mathbf{x}}=\mathbf{V}\boldsymbol{\Sigma}^{+}\mathbf{U}^\top\mathbf{b}=\mathbf{A}^{+}\mathbf{b}$ となる。$\blacksquare$
@@ -380,7 +380,7 @@ $\mathbf{v}_1$ に直交する単位ベクトルの中では分散は $\mathbf{v
 *さらに、任意の $\mathbf{A}$ に対して等号を達成する $\mathbf{b}$ と $\delta\mathbf{b}$ が存在する。*
 
 <!--en:798f848f-->
-**証明。**$\mathbf{A}\,\delta\mathbf{x}=\delta\mathbf{b}$ より $\delta\mathbf{x}=\mathbf{A}^{-1}\delta\mathbf{b}$ である。$\mathbf{A}^{-1}=\mathbf{V}\boldsymbol{\Sigma}^{-1}\mathbf{U}^\top$ の最大特異値は $1/\sigma_n$ であるから、:eqref:`eq_mdl-sigma1-variational` より $\|\delta\mathbf{x}\|\le\sigma_n^{-1}\|\delta\mathbf{b}\|$ が成り立つ。同様に、$\mathbf{b}=\mathbf{A}\mathbf{x}$ より $\|\mathbf{b}\|\le\sigma_1\|\mathbf{x}\|$ が得られる。これら 2 つの不等式を組み合わせると次式を得る。
+**証明。** $\mathbf{A}\,\delta\mathbf{x}=\delta\mathbf{b}$ より $\delta\mathbf{x}=\mathbf{A}^{-1}\delta\mathbf{b}$ である。$\mathbf{A}^{-1}=\mathbf{V}\boldsymbol{\Sigma}^{-1}\mathbf{U}^\top$ の最大特異値は $1/\sigma_n$ であるから、:eqref:`eq_mdl-sigma1-variational` より $\|\delta\mathbf{x}\|\le\sigma_n^{-1}\|\delta\mathbf{b}\|$ が成り立つ。同様に、$\mathbf{b}=\mathbf{A}\mathbf{x}$ より $\|\mathbf{b}\|\le\sigma_1\|\mathbf{x}\|$ が得られる。これら 2 つの不等式を組み合わせると次式を得る。
 
 <!--en:37472fe0-->
 両方の評価で同時に等号が成り立つのは、$\mathbf{b}=\mathbf{u}_1$（単位長さの右辺に対して $\mathbf{x}=\sigma_1^{-1}\mathbf{v}_1$ を最小の長さにするとき）かつ $\delta\mathbf{b}=\varepsilon\mathbf{u}_n$（$\delta\mathbf{x}=\varepsilon\sigma_n^{-1}\mathbf{v}_n$ を大きさ $\varepsilon$ の摂動に対して最大の長さにするとき）である。$\blacksquare$
@@ -443,13 +443,13 @@ Muon オプティマイザ :cite:`Jordan.Jin.Boza.ea.2024` は、生のモメン
 **命題（奇多項式は特異値に作用する）。** *$\mathbf{X}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ を薄い SVD とし、$p(\sigma)=\sum_j c_j\sigma^{2j+1}$ を奇多項式とする。このとき次式が成り立つ。*
 
 <!--en:7310fd38-->
-**証明。**$\mathbf{X}^\top\mathbf{X}=\mathbf{V}\boldsymbol{\Sigma}^2\mathbf{V}^\top$ であるから、べき乗をとると $(\mathbf{X}^\top\mathbf{X})^j=\mathbf{V}\boldsymbol{\Sigma}^{2j}\mathbf{V}^\top$ となり、左から $\mathbf{X}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ を掛けると $\mathbf{X}(\mathbf{X}^\top\mathbf{X})^j=\mathbf{U}\boldsymbol{\Sigma}^{2j+1}\mathbf{V}^\top$ が得られる。これを $j$ について足し合わせれば証明が完了する。$\blacksquare$
+**証明。** $\mathbf{X}^\top\mathbf{X}=\mathbf{V}\boldsymbol{\Sigma}^2\mathbf{V}^\top$ であるから、べき乗をとると $(\mathbf{X}^\top\mathbf{X})^j=\mathbf{V}\boldsymbol{\Sigma}^{2j}\mathbf{V}^\top$ となり、左から $\mathbf{X}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ を掛けると $\mathbf{X}(\mathbf{X}^\top\mathbf{X})^j=\mathbf{U}\boldsymbol{\Sigma}^{2j+1}\mathbf{V}^\top$ が得られる。これを $j$ について足し合わせれば証明が完了する。$\blacksquare$
 
 <!--en:9301d807-->
 したがって、任意の行列奇多項式は $\mathbf{U}$ と $\mathbf{V}$ をそのまま保ちながら、各特異値に対して独立にスカラー関数 $p$ を適用する。極因子 $\mathbf{U}\mathbf{V}^\top$ に到達するには、繰り返し適用することですべての正の特異値を 1 へと向かわせる奇多項式 $p$ を選べばよい。
 
 <!--en:daa8383c-->
-**ニュートン・シュルツ。**古典的な *ニュートン・シュルツ反復* $\mathbf{X}\leftarrow\tfrac12(3\mathbf{X}-\mathbf{X}\mathbf{X}^\top\mathbf{X})$ は、すべての特異値に 3 次多項式 $p(\sigma)=\tfrac12(3\sigma-\sigma^3)$ を適用する。その不動点（fixed point）は $0$ と $\pm1$ である。区間 $(0,1]$ 上では、$p$ は 1 を行き過ぎることなくすべての値を上向きに押し上げる。なぜなら $p(\sigma)-\sigma=\tfrac12\sigma(1-\sigma^2)\ge0$ であり、かつ $p$ は最大値 $p(1)=1$ をとるからである。実際、$p$ は区間 $(0,\sqrt3)$ 全体を $(0,1]$ の中へ写すため、1 のこの*直接吸引領域*（immediate basin）に含まれるすべての初期値は 1 へと収束する一方、それより大きい初期値では不規則な挙動を示し得る（演習問題 :exref:`ex_mdl-svd-low-rank-newton-schulz-basin`）。初期行列を $\mathbf{X}_0=\mathbf{M}/\|\mathbf{M}\|_F$ とスケーリングすれば、すべての特異値が確実に $(0,1]$ の内部から出発する。$\|\mathbf{M}\|_F\ge\sigma_1(\mathbf{M})$ だからである。またゼロ特異値はゼロのままとどまるため（$p(0)=0$ より）、ランク落ちした $\mathbf{M}$ も綺麗に $\mathbf{U}_r\mathbf{V}_r^\top$ へと収束する。
+**ニュートン・シュルツ。**古典的な*ニュートン・シュルツ反復* $\mathbf{X}\leftarrow\tfrac12(3\mathbf{X}-\mathbf{X}\mathbf{X}^\top\mathbf{X})$ は、すべての特異値に 3 次多項式 $p(\sigma)=\tfrac12(3\sigma-\sigma^3)$ を適用する。その不動点（fixed point）は $0$ と $\pm1$ である。区間 $(0,1]$ 上では、$p$ は 1 を行き過ぎることなくすべての値を上向きに押し上げる。なぜなら $p(\sigma)-\sigma=\tfrac12\sigma(1-\sigma^2)\ge0$ であり、かつ $p$ は最大値 $p(1)=1$ をとるからである。実際、$p$ は区間 $(0,\sqrt3)$ 全体を $(0,1]$ の中へ写すため、1 のこの*直接吸引領域*（immediate basin）に含まれるすべての初期値は 1 へと収束する一方、それより大きい初期値では不規則な挙動を示し得る（演習問題 :exref:`ex_mdl-svd-low-rank-newton-schulz-basin`）。初期行列を $\mathbf{X}_0=\mathbf{M}/\|\mathbf{M}\|_F$ とスケーリングすれば、すべての特異値が確実に $(0,1]$ の内部から出発する。$\|\mathbf{M}\|_F\ge\sigma_1(\mathbf{M})$ だからである。またゼロ特異値はゼロのままとどまるため（$p(0)=0$ より）、ランク落ちした $\mathbf{M}$ も綺麗に $\mathbf{U}_r\mathbf{V}_r^\top$ へと収束する。
 
 <!--en:9fbfab92-->
 これには何回の反復が必要だろうか。0 の近傍では $p(\sigma)\approx\tfrac32\sigma$ であるから、小さな特異値 $s$ は 1 ステップごとに $3/2$ 倍に成長し、オーダー 1 に達するまでにおよそ $\log_{3/2}(1/s)$ ステップを要する。1 の近傍では展開すると $p(1-e)=1-\tfrac32e^2+\tfrac12e^3$ となり、誤差が毎ステップおよそ二乗されるため、オーダー 1 から $10^{-6}$ まで縮むのに追加で約 4 ステップしかかからない。この 2 つの段階をつなぎ合わせると、およそ $\log_{3/2}(1/s_{\min})+4$ ステップと予測され、これは最小の正規化特異値 $s_{\min}=\sigma_{\min}(\mathbf{M})/\|\mathbf{M}\|_F$ によって決まる。モメンタムに見立てたランダムな $6\times4$ 行列でこの大まかな見積もりを検証してみよう。
@@ -464,7 +464,7 @@ Muon オプティマイザ :cite:`Jordan.Jin.Boza.ea.2024` は、生のモメン
 3 つ目の問いは線形層が入力を最大どれだけ引き伸ばし得るかというものであり、最大特異値がその答えを直接与える。より広く見れば、特異値スペクトル全体から行列が本当に低ランクに近いかどうかがわかる。そのため現代の訓練レシピ（training recipe）では、完全 SVD のコストを払うことなく特異値を抑え、調べ、近似する。
 
 <!--en:87012e6f-->
-**スペクトル正規化。**:eqref:`eq_mdl-sigma1-variational` より、線形層 $\mathbf{x}\mapsto\mathbf{W}\mathbf{x}$ は $\|\mathbf{W}\mathbf{x}-\mathbf{W}\mathbf{x}'\|\le\sigma_1\|\mathbf{x}-\mathbf{x}'\|$ を満たし、$\mathbf{x}-\mathbf{x}'$ が $\mathbf{v}_1$ と同じ方向を向くときに等号が成り立つ。写像が入力の差を最大どれだけ増幅し得るかを抑える最小の定数を*リプシッツ定数*（Lipschitz constant）と呼ぶため、ここでのリプシッツ定数は単なる $\sigma_1=\|\mathbf{W}\|_2$ である。$\mathbf{W}$ を $\sigma_1$ で割って層の伸縮率の上限を 1 に抑える手法がスペクトル正規化（spectral normalization）であり、GAN の識別器（discriminator）の訓練を安定化させる :cite:`Miyato.Kataoka.Koyama.ea.2018`。その際、完全 SVD を計算する代わりに、$\sigma_1$ を $\mathbf{W}^\top\mathbf{W}$ に対するべき乗法（power iteration、:numref:`subsec_mdl-power-iteration`）で推定する。具体的には $\mathbf{u}\leftarrow\mathbf{W}\mathbf{v}$ と $\mathbf{v}\leftarrow\mathbf{W}^\top\mathbf{u}$ を半ステップごとに正規化しながら交互に繰り返す。この 1 往復で $\mathbf{W}^\top\mathbf{W}$ を 1 回掛けたことになり、$\|\mathbf{W}\mathbf{v}\|$ が $\sigma_1$ の推定値を与える。1 往復ごとに $\mathbf{v}$ は $\mathbf{v}_1$ へ引き寄せられ、誤差はおよそ $(\sigma_2/\sigma_1)^2$ 倍に縮小する。:citet:`Miyato.Kataoka.Koyama.ea.2018` は、前ステップのベクトルを初期値とするウォームスタートを行えば、訓練ステップあたり 1 往復で十分であることを実験的に見出した（なお畳み込み層では、カーネルを 2D 行列に変形することで畳み込みのスペクトルノルムの厳密値ではないものの近似値が得られる）。
+**スペクトル正規化。**:eqref:`eq_mdl-sigma1-variational` より、線形層 $\mathbf{x}\mapsto\mathbf{W}\mathbf{x}$ は $\|\mathbf{W}\mathbf{x}-\mathbf{W}\mathbf{x}'\|\le\sigma_1\|\mathbf{x}-\mathbf{x}'\|$ を満たし、$\mathbf{x}-\mathbf{x}'$ が $\mathbf{v}_1$ と同じ方向を向くときに等号が成り立つ。写像が入力の差を最大どれだけ増幅し得るかを抑える最小の定数を*リプシッツ定数*（Lipschitz constant）と呼ぶため、ここでのリプシッツ定数は単なる $\sigma_1=\|\mathbf{W}\|_2$ である。$\mathbf{W}$ を $\sigma_1$ で割って層の伸縮率の上限を 1 に抑える手法がスペクトル正規化（spectral normalization）であり、GAN の識別器（discriminator）の訓練を安定化させる :cite:`Miyato.Kataoka.Koyama.ea.2018`。その際、完全 SVD を計算する代わりに、$\sigma_1$ を $\mathbf{W}^\top\mathbf{W}$ に対するべき乗法（power iteration、:numref:`subsec_mdl-power-iteration`）で推定する。具体的には $\mathbf{u}\leftarrow\mathbf{W}\mathbf{v}$ と $\mathbf{v}\leftarrow\mathbf{W}^\top\mathbf{u}$ を半ステップごとに正規化しながら交互に繰り返す。この 1 往復で $\mathbf{W}^\top\mathbf{W}$ を 1 回掛けたことになり、$\|\mathbf{W}\mathbf{v}\|$ が $\sigma_1$ の推定値を与える。1 往復ごとに $\mathbf{v}$ は $\mathbf{v}_1$ へ引き寄せられ、誤差はおよそ $(\sigma_2/\sigma_1)^2$ 倍に縮小する。:citet:`Miyato.Kataoka.Koyama.ea.2018` は、前ステップのベクトルを初期値とするウォームスタートすれば、訓練ステップあたり 1 往復で十分であることを実験的に見出した（なお畳み込み層では、カーネルを 2D 行列に変形することで畳み込みのスペクトルノルムの厳密値ではないものの近似値が得られる）。
 
 <!--en:c7346e11-->
 **スペクトルの計測。**先ほどの LoRA における 0.39% という数値は、ランク 8 で十分だと仮定していた。ある行列が本当に低ランクに近いかどうかは特異値がどれほど速く減衰するかに完全に依存するため、打ち切る前に計測すべきである。以下のセルでは、2 つの $400\times500$ 行列、すなわち構造をまったく持たないランダムなガウス行列と、ピクセル値の平均を差し引いた猫の写真を比較する。
@@ -476,7 +476,7 @@ Muon オプティマイザ :cite:`Jordan.Jin.Boza.ea.2024` は、生のモメン
 **ランダム化 SVD。**行列が大きすぎて直接分解できない場合、*ランダム化 SVD*（randomized SVD）:cite:`Halko.Martinsson.Tropp.2011` は高精度なランク $k$ 近似を、ごく少数の行列・ベクトル積（$\mathbf{A}$ との積）だけで計算する。その中核となる要素が*値域探索*（range finder）である。すなわち、$\mathbf{A}$ にランダムなガウス行列 $\boldsymbol{\Omega}$（$k$ より少し多い列を持つ）を掛け、$\mathbf{A}\boldsymbol{\Omega}$ の列を正規直交化して $\mathbf{Q}$ とし、はるかに小さい行列 $\mathbf{Q}^\top\mathbf{A}$ の SVD を計算する。特異値が減衰していれば、$\mathbf{A}$ の列のランダムな線形結合は常に上位の特異方向に支配されるため、$\mathbf{Q}$ は高い確率でそれらを捉える。演習問題 :exref:`ex_mdl-svd-low-rank-randomized-range-finder` で、減衰が遅いスペクトルに対するべき乗法による改良も含めてこのアルゴリズムを実装し、:numref:`sec_mdl-linear-algebra-further-reading` でランダム化スケッチングというより広い文脈の中に位置づける。
 
 <!--en:023afb51-->
-最後に、SVD の 3 つの限界を心に留めておこう。第 1 に、完全 SVD には $O(mn\min(m,n))$ 回の演算コストがかかる（$4096^3\approx7\times10^{10}$ 回にものぼり、単一の $4096\times4096$ 重み行列でも膨大である）。ニュートン・シュルツ反復やランダム化値域探索のような実用的アルゴリズムが行列積のみに頼るのはこのためである。第 2 に、低ランク性はデータが持つ性質であって無条件に保証されるものではない。このことは直前のガウス行列が示したとおりである。第 3 に、SVD が捉えるのは*線形*な構造のみである。平面上の円周上に並ぶ点群は、円が本質的に 1 次元であるにもかかわらずランク 2 のデータ行列をなす。曲がった関数や非線形な構造を理解するには導関数（derivative）が必要であり、次章ではそのテーマへと進む。
+最後に、SVD の 3 つの限界を心に留めておこう。第 1 に、完全 SVD には $O(mn\min(m,n))$ 回の演算コストがかかる（$4096^3\approx7\times10^{10}$ 回にものぼり、単一の $4096\times4096$ 重み行列でも膨大である）。ニュートン・シュルツ反復やランダム化値域探索のような実用的アルゴリズムが行列積のみに頼るのはこのためである。第 2 に、低ランク性はデータが持つ性質であって無条件に保証されるものではない。このことは直前のガウス行列が示したとおりである。第 3 に、SVD が捉えるのは*線形*な構造のみである。平面上の円周上に並ぶ点群は、円が本質的に 1 次元であるにもかかわらずランク 2 のデータ行列をなす。曲がった関数や非線形な構造を理解するには導関数が必要であり、次章ではそのテーマへと進む。
 
 <!--en:30ac03ff-->
 ## まとめ
@@ -791,7 +791,7 @@ $3 \times 2$ 行列（$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}10&6
 300 点の点群（$36^\circ$ 回転、母標準偏差 $3.0$ と $0.8$）に対し、中心化データの SVD は主軸を復元し、ランク 1 の平均二乗誤差は $\sigma_2^2/n$ に一致する
 
 <!--en:e463bb22-->
-**中心化を忘れるとどうなるか：**`X.mean(0)` を引かないと、$\mathbf{v}_1$ は点群が最も広がる軸ではなく、原点から重心 $\bar{\mathbf{x}}$ へ向かう方向を指してしまう。
+**中心化を忘れるとどうなるか：**`X.mean(0)` を引かないと、$\mathbf{v}_1$ は点群が最も広がる軸ではなく、原点から重心 $\bar{\mathbf{x}}$ へ向かう方向を指してしまう
 
 <!--en:aa02b9ce-->
 ::: {.slide title="ムーア・ペンローズ擬似逆行列 A⁺"}
@@ -870,7 +870,7 @@ $3 \times 2$ 行列（$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}10&6
 - **Eckart–Young が語ること：**任意のフル更新 $\Delta\mathbf{W}_{\text{full}}$ は誤差 $\sigma_{k+1}(\Delta\mathbf{W}_{\text{full}})$ 以内でランク $k$ アダプタにより近似できるが、LoRA は*何らかの*低ランク更新が低い損失に達するときに成功する（Eckart–Young の帰結ではなく経験的発見）
 
 <!--en:bb7116ae-->
-::: {.slide title="極分解と Muon の ニュートン・シュルツ反復"}
+::: {.slide title="極分解と Muon のニュートン・シュルツ反復"}
 
 <!--en:3404bb3f-->
 [直交化された行列更新]{.kicker}
@@ -879,10 +879,10 @@ $3 \times 2$ 行列（$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}10&6
 - **極因子（$\mathbf{Q} = \mathbf{U}\mathbf{V}^\top$）：**最も近い直交行列（$\sigma_i \to 1$）であり、Muon がすべての有効方向を単位スケールで更新するために用いる
 
 <!--en:16ebe4d9-->
-- **行列積のみの ニュートン・シュルツ反復：**$\mathbf{X}_{t+1} = \tfrac{1}{2}(3\mathbf{X}_t - \mathbf{X}_t\mathbf{X}_t^\top\mathbf{X}_t)$ を $\mathbf{M}/\|\mathbf{M}\|_F$ から反復すると $p(\sigma) = \tfrac{1}{2}(3\sigma - \sigma^3) \to 1$ が適用される
+- **行列積のみのニュートン・シュルツ反復：**$\mathbf{X}_{t+1} = \tfrac{1}{2}(3\mathbf{X}_t - \mathbf{X}_t\mathbf{X}_t^\top\mathbf{X}_t)$ を $\mathbf{M}/\|\mathbf{M}\|_F$ から反復すると $p(\sigma) = \tfrac{1}{2}(3\sigma - \sigma^3) \to 1$ が適用される
 
 <!--en:01874494-->
-::: {.slide title="極分解と Muon の ニュートン・シュルツ反復（続き）"}
+::: {.slide title="極分解と Muon のニュートン・シュルツ反復（続き）"}
 
 <!--en:3404bb3f-2-->
 [直交化された行列更新]{.kicker}
@@ -903,7 +903,7 @@ $3 \times 2$ 行列（$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}10&6
 ::: {.slide title="概念チェック：SVD・Eckart–Young・条件数"}
 
 <!--en:26a317d8-->
-[概念チェック]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:f2fddd7e-->
 1. **特異値と固有値：**$\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$（固有値 $2 \pm i$、$|\lambda| = \sqrt{5}$）の特異値は $\sqrt{5}$ に等しいか。また $\sigma_1, \sigma_2$ は $\det\mathbf{A} = 5$ とどう関係するか。
@@ -924,7 +924,7 @@ $3 \times 2$ 行列（$\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}10&6
 ::: {.slide title="まとめ：特異値分解"}
 
 <!--en:c5a222f8-->
-[重要ポイント]{.kicker}
+[要点]{.kicker}
 
 <!--en:90899ac6-->
 | 概念・手法 | 数式表現 | 主要な性質と深層学習での役割 |

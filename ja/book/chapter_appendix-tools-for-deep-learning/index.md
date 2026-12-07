@@ -11,7 +11,7 @@
 本章では、単一の対話型ノートブックから複数マシンでの訓練、そして本番サービングへと段階的に進む。まずは日常的にコードを実行する環境から始める。結果が隠れた実行履歴に左右されないよう Jupyter カーネルの状態とローカルの `uv` 環境を管理する方法（:numref:`sec_interactive_development`）、ローカルの環境構築なしで Colab や Kaggle 上でノートブックを実行する方法（:numref:`sec_hosted_notebooks`）、そしてレンタルしたクラウドアクセラレータの料金を完了した結果あたりの総コストで見積もる方法（:numref:`sec_cloud_instances`）を扱う。次に、ハードウェアと外部アーティファクトに目を向け、メモリ容量・メモリ帯域幅・演算性能の上限に基づいて購入すべき機材を選ぶ方法（:numref:`sec_hardware_buyers`）と、公開ハブにある事前学習済みモデルやデータセットを探索・評価・ピン留め（pinning）し、ライセンスを確認する方法（:numref:`sec_software_ecosystem`）を解説する。最後に、複数のマシンや貢献者へと規模を広げ、複数のアクセラレータに訓練を分割する手法（:numref:`sec_training_systems`）、目標レイテンシの下で同時接続ユーザーにサービングする手法（:numref:`sec_model_serving`）、そしてシングルソースの Markdown ファイルから本書自体がどのようにビルド・保守されているか（:numref:`sec_developers_guide`）を見ていく。
 
 <!--en:7da7f1cb-->
-価格、製品名、クォータ、ライブラリのバージョンは急速に変化する。これらを記載している各節では時点を明記しているため、利用前に最新の情報を確認されたい。
+価格、製品名、クォータ、ライブラリのバージョンは急速に変化する。これらを記載している各節では時点を明記しているため、利用前に最新の情報を確認する必要がある。
 
 <!--en:604fe18a-->
 生成されたユーティリティおよび `d2l` API のドキュメントは、引き続き検索可能な HTML リファレンスページとして提供されている。これらは通読する学習順序や PDF 版には含まれない。
@@ -26,10 +26,10 @@
 **システムとスケーリング**
 
 <!--en:3474c6d3-->
-- [How to Scale Your Model — Austin et al., Google DeepMind (2025)](https://jax-ml.github.io/scaling-book/)：実測の前に性能を予測する方法を解説したオンライン書籍であり、ルーフライン、TPU と GPU の内部構造、並列性、および推論の算術を、:numref:`sec_hardware_buyers`、:numref:`sec_training_systems`、:numref:`sec_model_serving` に対応する具体的な数値とともに展開している。
+- [How to Scale Your Model – Austin et al., Google DeepMind (2025)](https://jax-ml.github.io/scaling-book/)：実測の前に性能を予測する方法を解説したオンライン書籍であり、ルーフライン、TPU と GPU の内部構造、並列性、および推論の算術を、:numref:`sec_hardware_buyers`、:numref:`sec_training_systems`、:numref:`sec_model_serving` に対応する具体的な数値とともに展開している。
 
 <!--en:783b25e3-->
-- [The Ultra-Scale Playbook — Hugging Face (2025)](https://huggingface.co/spaces/nanotron/ultrascale-playbook)：最大 512 基の GPU を用いた 4,000 回以上の実測ランに基づく GPU クラスタでの訓練ガイドであり、詳細なメモリバジェットと並列性のトレードオフによって :numref:`sec_training_systems` の内容を掘り下げている。
+- [The Ultra-Scale Playbook – Hugging Face (2025)](https://huggingface.co/spaces/nanotron/ultrascale-playbook)：最大 512 基の GPU を用いた 4,000 回以上の実測ランに基づく GPU クラスタでの訓練ガイドであり、詳細なメモリバジェットと並列性のトレードオフによって :numref:`sec_training_systems` の内容を掘り下げている。
 
 <!--en:1cb373fe-->
 - [Stanford CS336: Language Modeling from Scratch](https://cs336.stanford.edu/)：トークン化から分散訓練、推論に至るまで、言語モデルをエンドツーエンドで構築する YouTube 上の講義と GitHub 上の課題であり、:numref:`sec_training_systems` および :numref:`sec_model_serving` の副教材となる講義コースである。
@@ -41,25 +41,25 @@
 **計算性能の考え方**
 
 <!--en:a4fc976e-->
-- [Making Deep Learning Go Brrrr From First Principles — Horace He (2022)](https://horace.io/brrr_intro.html)：プログラムの実行時間を演算、メモリ帯域幅、およびオーバーヘッドに切り分ける短い論考であり、:numref:`sec_hardware_buyers` の土台となる考え方である。
+- [Making Deep Learning Go Brrrr From First Principles – Horace He (2022)](https://horace.io/brrr_intro.html)：プログラムの実行時間を演算、メモリ帯域幅、およびオーバーヘッドに切り分ける短い論考であり、:numref:`sec_hardware_buyers` の土台となる考え方である。
 
 <!--en:46a39da1-->
-- [Transformer Inference Arithmetic — kipply (2022)](https://kipp.ly/p/transformer-inference-arithmetic)：KV キャッシュのサイズとデコーディングの帯域幅上限を手計算で導出しており、:numref:`sec_hardware_buyers` および :numref:`sec_model_serving` における見積もりの基礎となっている。
+- [Transformer Inference Arithmetic – kipply (2022)](https://kipp.ly/p/transformer-inference-arithmetic)：KV キャッシュのサイズとデコーディングの帯域幅上限を手計算で導出しており、:numref:`sec_hardware_buyers` および :numref:`sec_model_serving` における見積もりの基礎となっている。
 
 <!--en:c18a5abb-->
-- [Accelerating Generative AI with PyTorch II: GPT, Fast — PyTorch team (2023)](https://pytorch.org/blog/accelerating-generative-ai-2/)：[gpt-fast](https://github.com/meta-pytorch/gpt-fast) のコードを伴う解説記事であり、コンパイル、量子化、投機的デコーディング、テンソル並列を用いて、1,000 行未満の PyTorch コードで 10 倍近い推論の高速化を段階的に構築している。
+- [Accelerating Generative AI with PyTorch II: GPT, Fast – PyTorch team (2023)](https://pytorch.org/blog/accelerating-generative-ai-2/)：[gpt-fast](https://github.com/meta-pytorch/gpt-fast) のコードを伴う解説記事であり、コンパイル、量子化、投機的デコーディング、テンソル並列を用いて、1,000 行未満の PyTorch コードで 10 倍近い推論の高速化を段階的に構築している。
 
 <!--en:e6855df9-->
-- [Which GPU for Deep Learning? — Tim Dettmers (2023)](https://timdettmers.com/2023/01/30/which-gpu-for-deep-learning/)：最終更新が 2023 年 1 月であるためハードウェアの具体例は古くなっているが、ワークロードから GPU を選ぶ手法は :numref:`sec_hardware_buyers` を補完する。
+- [Which GPU for Deep Learning? – Tim Dettmers (2023)](https://timdettmers.com/2023/01/30/which-gpu-for-deep-learning/)：最終更新が 2023 年 1 月であるためハードウェアの具体例は古くなっているが、ワークロードから GPU を選ぶ手法は :numref:`sec_hardware_buyers` を補完する。
 
 <!--en:5d8b025f-->
 **サーベイ論文**
 
 <!--en:5f8b0eff-->
-- [A Survey on Efficient Inference for Large Language Models — Zhou et al. (2024)](https://arxiv.org/abs/2404.14294)：データ・モデル・システムの各レベルにおける推論の最適化手法を体系的に分類し、代表的手法の比較実験をまとめたサーベイであり、:numref:`sec_model_serving` の背景知識となる。
+- [A Survey on Efficient Inference for Large Language Models – Zhou et al. (2024)](https://arxiv.org/abs/2404.14294)：データ・モデル・システムの各レベルにおける推論の最適化手法を体系的に分類し、代表的手法の比較実験をまとめたサーベイであり、:numref:`sec_model_serving` の背景知識となる。
 
 <!--en:774f6e59-->
-- [A Survey on Large Language Model Acceleration Based on KV Cache Management — Li et al. (2024)](https://arxiv.org/abs/2412.19442)：KV キャッシュ（:numref:`sec_model_serving` で導入）の保持、圧縮、および退避の手法を、精選された論文リストとともに解説している。
+- [A Survey on Large Language Model Acceleration Based on KV Cache Management – Li et al. (2024)](https://arxiv.org/abs/2412.19442)：KV キャッシュ（:numref:`sec_model_serving` で導入）の保持、圧縮、および退避の手法を、精選された論文リストとともに解説している。
 
 <!--en:eeeb051a-->
 **最新動向の把握**
@@ -68,7 +68,7 @@
 - [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) と [llama.cpp discussions](https://github.com/ggml-org/llama.cpp/discussions)：リリース報告、量子化の検証結果、ハードウェアの実測値、および再現の試みが集まる場であり、こうした情報源をどう吟味するかは :numref:`sec_software_ecosystem` で解説する。
 
 <!--en:0b9f61a6-->
-- [Pro Git — Chacon and Straub](https://git-scm.com/book/en/v2)：無料の書籍であり、その第 1〜3 章と第 6 章では :numref:`sec_developers_guide` が前提とする Git とプルリクエストのワークフローを解説している。
+- [Pro Git – Chacon and Straub](https://git-scm.com/book/en/v2)：無料の書籍であり、その第 1〜3 章と第 6 章では :numref:`sec_developers_guide` が前提とする Git とプルリクエストのワークフローを解説している。
 
 <!--en:e76fff19-->
 深層学習のためのツール：ローカルのノートブックから分散クラスタとサービングへ<br>**再現可能なカーネル・ホスト型ランタイム・クラウドの経済性・ハードウェアのルーフライン・オープンウェイトのアーティファクト・分散訓練・推論エンジン**

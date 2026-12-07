@@ -1,0 +1,2 @@
+- `39a158ef`: §7.3: replace wooden 〜を行う with direct active verb
+- `1b1d4e1c`: §2.1/§2.2: use full-width parentheses in slide bullet

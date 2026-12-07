@@ -1,0 +1,1 @@
+- `30f50e8f`: Replace translationese '生成を行う' with '生成する' (§7.3)

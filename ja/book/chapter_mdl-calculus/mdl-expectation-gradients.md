@@ -11,7 +11,7 @@
 この閉形式は、$X=\theta+Z$（ただし $Z$ は標準正規確率変数）とおけば直ちに導かれる。すなわち $\mathbb{E}[(\theta+Z)^2]=\theta^2+2\theta\,\mathbb{E}[Z]+\mathbb{E}[Z^2]$ であり、ここで対称性から $\mathbb{E}[Z]=0$、また $\mathbb{E}[Z^2]=1$ である（:numref:`subsec_mdl-integration-by-parts`）。$\theta=1.5$ における厳密な導関数の値は $\ell'(1.5)=3$ となる。しかし実際には、モデルは $X$ のサンプルを引くことはできても、$\ell(\theta)$ を閉形式で評価することはできない。では、サンプルのみからどのようにして $\ell'(\theta)$ を推定できるだろうか。
 
 <!--en:b1d3ee51-->
-微分積分は、根本的に異なる 2 つの答えを与えてくれる。どちらも期待値を積分として表し（:numref:`sec_mdl-integral_calculus`）、微分をその積分の内側へと通す。そこから先は道が分かれる。*スコア関数*（score-function）推定量はサンプルには手をつけず確率密度を微分するのに対し、*パスワイズ*（pathwise）推定量はノイズの密度には手をつけずサンプルを微分する。どちらの手法があらゆる設定で優位に立つわけでもなく、両者を比較すること（:numref:`subsec_mdl-stochastic-gradient-estimators`）が本節の中心的な目標である。それに先立ち、まずは期待値がどのように積分として書かれるかを簡単に振り返り、微分を積分の内側へ通す操作がいつ正当化されるのかを確かめておこう。このステップこそ、巧妙な誤りが紛れ込みやすい箇所だからである。
+微分積分は、根本的に異なる 2 つの答えを与えてくれる。どちらも期待値を積分として表し（:numref:`sec_mdl-integral_calculus`）、微分をその積分の内側へと通す。そこから先は道が分かれる。*スコア関数*（score-function）推定量はサンプルには手をつけず確率密度を微分するのに対し、*パスワイズ*推定量はノイズの密度には手をつけずサンプルを微分する。どちらの手法があらゆる設定で優位に立つわけでもなく、両者を比較すること（:numref:`subsec_mdl-stochastic-gradient-estimators`）が本節の中心的な目標である。それに先立ち、まずは期待値がどのように積分として書かれるかを簡単に振り返り、微分を積分の内側へ通す操作がいつ正当化されるのかを確かめておこう。このステップこそ、巧妙な誤りが紛れ込みやすい箇所だからである。
 
 <!--en:9338789b-->
 ## 積分としての期待値
@@ -53,10 +53,10 @@
 積分区間の端点も $\theta$ とともに動く場合、単純な順序交換だけでは不完全であり、誤った答えを与えてしまう。ライプニッツ則（Leibniz rule）は不足している境界項を補うものであり、内部の変化と移動する境界からの寄与を単純に足し合わせればよい（:numref:`fig_mdl-leibniz-boundary`）。
 
 <!--en:fe9a187b-->
-**命題（ライプニッツ則）：** *$f$ および $\partial_\theta f$ が、$\{(x,\theta):x\in[a(\theta),b(\theta)]\}$（ただし $\theta$ はある開区間を動く）を含む領域上で連続であり、かつ $a$ と $b$ が微分可能であるとする。このとき、次式が成り立つ。*
+**命題（ライプニッツ則）。** *$f$ および $\partial_\theta f$ が、$\{(x,\theta):x\in[a(\theta),b(\theta)]\}$（ただし $\theta$ はある開区間を動く）を含む領域上で連続であり、かつ $a$ と $b$ が微分可能であるとする。このとき、次式が成り立つ。*
 
 <!--en:169bec48-->
-**証明：**$H(\alpha,\beta,\theta)=\int_\alpha^\beta f(x,\theta)\,dx$ と定義する。微分積分学の基本定理により $\partial_\beta H=f(\beta,\theta)$ および $\partial_\alpha H=-f(\alpha,\theta)$ となり、一方で有界区間 $[\alpha,\beta]$ 上での順序交換により $\partial_\theta H=\int_\alpha^\beta\partial_\theta f\,dx$ が得られる。これら 3 つの偏微分はすべて連続であるため、多変数の連鎖律（:numref:`sec_mdl-chain-rule-graphs`）が合成写像 $\theta\mapsto H(a(\theta),b(\theta),\theta)$ に適用でき、3 つの項がそれぞれ $a'(\theta)$、$b'(\theta)$、$1$ で重み付けされて結合される。$\blacksquare$
+**証明。** $H(\alpha,\beta,\theta)=\int_\alpha^\beta f(x,\theta)\,dx$ と定義する。微分積分学の基本定理により $\partial_\beta H=f(\beta,\theta)$ および $\partial_\alpha H=-f(\alpha,\theta)$ となり、一方で有界区間 $[\alpha,\beta]$ 上での順序交換により $\partial_\theta H=\int_\alpha^\beta\partial_\theta f\,dx$ が得られる。これら 3 つの偏微分はすべて連続であるため、多変数の連鎖律（:numref:`sec_mdl-chain-rule-graphs`）が合成写像 $\theta\mapsto H(a(\theta),b(\theta),\theta)$ に適用でき、3 つの項がそれぞれ $a'(\theta)$、$b'(\theta)$、$1$ で重み付けされて結合される。$\blacksquare$
 
 <!--en:c19a50dc-->
 ![一様分布の例である $f(x,\theta)=x/\theta$（区間 $[0,\theta]$ 上）に対するライプニッツ則。$\theta$ が $d\theta$ だけ増加すると、被積分関数の曲線は $f(\cdot,\theta+d\theta)$（破線。ここでは下がるため、斜線領域は失われる面積を表す）へと移動する一方、右側の境界は外側へ動いて高さ $f(b,\theta)$、幅 $b'\,d\theta$ の細い帯を掃き込む。](../img/mdl-cal-leibniz-boundary.svg)
@@ -95,7 +95,7 @@ $p_{\boldsymbol\theta}$ を $\boldsymbol\theta$ によってパラメータ化�
 この恒等式により、期待損失の勾配は再び $p_{\boldsymbol\theta}$ のもとでの期待値へと戻る。各サンプルの損失 $g(x)$ が、$\boldsymbol\theta$ がそのサンプルの対数確率（log-probability）をどれだけ強く押し上げるかによって重み付けされるのである。これをモンテカルロ法で推定するには、サンプル $x_i\sim p_{\boldsymbol\theta}$ を引き、$g(x_i)\nabla_{\boldsymbol\theta}\log p_{\boldsymbol\theta}(x_i)$ の平均をとればよい。強化学習（reinforcement learning、RL）において、これは方策勾配法（:numref:`sec_policygradient`）の REINFORCE 推定量である :cite:`Williams.1992`。（もし $g$ も $\boldsymbol\theta$ に直接依存する場合には、積の微分法則により単に $\mathbb{E}[\nabla_{\boldsymbol\theta}g(X,\boldsymbol\theta)]$ の項が加わる。）
 
 <!--en:20003492-->
-スコアの平均がゼロであるため、定数の**ベースライン** $b$（$x$ に依存しない）を任意に選んで $g(X)$ から引いても、推定量に統計的バイアスを生じさせることはない（:numref:`sec_baselines`）。すなわち $\mathbb{E}[(g(X)-b)\nabla_{\boldsymbol\theta}\log p_{\boldsymbol\theta}(X)]=\mathbb{E}[g(X)\nabla_{\boldsymbol\theta}\log p_{\boldsymbol\theta}(X)]$ が成り立つ。$b$ を適切に選べば、推定値の分散を大幅に減らすことができる。
+スコアの平均がゼロであるため、定数の**ベースライン** $b$（$x$ に依存しない）を任意に選んで $g(X)$ から引いても、推定量に統計的バイアスを生じさせることはない（:numref:`sec_baselines`）。すなわち $\mathbb{E}[(g(X)-b)\nabla_{\boldsymbol\theta}\log p_{\boldsymbol\theta}(X)]=\mathbb{E}[g(X)\nabla_{\boldsymbol\theta}\log p_{\boldsymbol\theta}(X)]$ が成り立つ。$b$ を適切に選べば、推定値の分散を大幅に減らせる。
 
 <!--en:973453ba-->
 ### パスワイズ推定量
@@ -372,7 +372,7 @@ $n = 200{,}000$ 個のサンプルを $\theta = 1.5$ で引くと、3 つの推�
 | **微分可能な $g$ が必要か** | **不要**（ステップ関数やブラックボックス報酬にも有効） | **必要**（$g$ は微分可能 / Lipschitz 連続） | **必要**（代理損失が微分可能であること） |
 
 <!--en:7d373e79-->
-| **離散的な $X$ を扱えるか** | **可**（ベルヌーイ、カテゴリ行動） | **不可**（連続な経路 $T_{\boldsymbol{\theta}}(\mathbf{z})$ がない） | **可**（温度 $\tau$ で離散選択を近似） |
+| **離散的な $X$ を扱えるか** | **可**（ベルヌーイ・カテゴリカルな行動） | **不可**（連続な経路 $T_{\boldsymbol{\theta}}(\mathbf{z})$ がない） | **可**（温度 $\tau$ で離散選択を近似） |
 
 <!--en:3c989dd4-->
 | **統計的バイアス** | **不偏**（固定された台の上で） | **不偏**（滑らかな $g$ に対して） | **バイアスあり**（$\tau \to 0$ でバイアスは縮小、分散は発散） |
@@ -381,7 +381,7 @@ $n = 200{,}000$ 個のサンプルを $\theta = 1.5$ で引くと、3 つの推�
 | **1 サンプルの分散** | $\|g(X)\|^2$ に応じて増大（ベースライン $b$ が必要） | $\|\nabla_x g(X)\|^2$ に応じて増大（滑らかな $g$ では小さい） | 温度 $\tau$ で制御（バイアス・分散のトレードオフ） |
 
 <!--en:62658bfe-->
-::: {.slide title="理解度チェック：期待値の微分"}
+::: {.slide title="概念チェック：期待値の微分"}
 
 <!--en:b6d9a92f-->
 [復習と演習]{.kicker}
@@ -399,7 +399,7 @@ $n = 200{,}000$ 個のサンプルを $\theta = 1.5$ で引くと、3 つの推�
 3. **高次元における分散の比較：**$g(\mathbf{x}) = \|\mathbf{x}\|_2^2$ かつ $\mathbf{X} \sim \mathcal{N}(\boldsymbol{\theta}, \mathbf{I}_d)$ のとき、$g(\mathbf{X})$（REINFORCE に入る量）と $\nabla_{\mathbf{x}} g(\mathbf{X}) = 2\mathbf{X}$（パスワイズに入る量）の大きさはそれぞれ次元 $d$ に応じてどのようにスケールするか。
 
 <!--en:b908ffa6-->
-::: {.slide title="理解度チェック：期待値の微分（続き）"}
+::: {.slide title="概念チェック：期待値の微分（続き）"}
 
 <!--en:b6d9a92f-2-->
 [復習と演習]{.kicker}

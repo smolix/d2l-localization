@@ -80,7 +80,7 @@
 この反復列は解 $e^t$ に収束する。この例では反復を 1 回進めるごとに $e^t$ のテイラー展開の項が 1 つずつ加わっていく。他の場では反復列の形は異なるものの、場がある点から別の点へと急激に変化しすぎない限り、やはり収束する。次の定理は、この「急激に変化しすぎない」という意味を厳密に定式化する。
 
 <!--en:cb1256c8-->
-**定理（Picard–Lindelöf）** *$\mathbf{f}(\mathbf{x}, t)$ が $t$ について連続であり、$\mathbf{x}$ について大域的リプシッツ連続*（globally Lipschitz）*であるとする。すなわち、ある定数 $L$ が存在して次を満たすとする。*
+**定理（Picard–Lindelöf）。** *$\mathbf{f}(\mathbf{x}, t)$ が $t$ について連続であり、$\mathbf{x}$ について大域的リプシッツ連続*（globally Lipschitz）*であるとする。すなわち、ある定数 $L$ が存在して次を満たすとする。*
 
 <!--en:62a8e952-->
 *このとき、初期値問題 :eqref:`eq_mdl-ode-ivp` には区間 $[0, T]$ 上でただ 1 つの解が、任意の $\mathbf{x}_0$ および任意の $T>0$ に対して存在する* :cite:`Coddington.Levinson.1955`。
@@ -89,7 +89,7 @@
 これこそ、場によってモデルを定義することを可能にする定理である。定数 $L$ は、点から点へと移るときに矢印がどれほど速く変化しうるかを上から抑える。減衰では $L=1$ であり、線形の場 $\mathbf A\mathbf x$ では $L=\|\mathbf A\|$ となる。ここで、ここでも本節の残りでも、行列のノルムとはスペクトルノルム（spectral norm）、すなわちその行列がベクトルを引き伸ばす最大の倍率を指す（:numref:`subsec_mdl-normal-matrices`）。先ほどの扇は、そのような $L$ が $0$ の近傍に存在しないときに起こる現象である。以下の証明では、Picard 反復列が収束し、しかも唯一の解に収束することを示す。
 
 <!--en:28dd6e72-->
-**証明** 連続な経路 $\boldsymbol\varphi$（区間 $[0,\delta]$ 上で定義されるもの）がこの問題の解であるのは、それが次の **Picard 作用素**（Picard operator）の不動点（fixed point）であるとき、かつそのときに限る。
+**証明。**連続な経路 $\boldsymbol\varphi$（区間 $[0,\delta]$ 上で定義されるもの）がこの問題の解であるのは、それが次の **Picard 作用素**（Picard operator）の不動点（fixed point）であるとき、かつそのときに限る。
 
 <!--en:f0293896-->
 言葉で言えば、$P$ は Picard 反復の 1 ステップであり、推測した経路に沿って速度を読み取り、初期位置からそれらを積分して足し合わせる操作である。（解は積分形を満たし、逆に連続な不動点は微分積分学の基本定理（fundamental theorem of calculus）によって微分可能であり、正しい導関数と正しい初期値を持つ。）
@@ -128,10 +128,10 @@ $\delta=1/(2L)$ ととれば、$P$ を 1 回適用するごとに 2 つの候補
 その理由は、矢印が時間とともに変化しないことにある。経路 $\tau\mapsto\mathbf x(s+\tau)$ は $\Phi_s(\mathbf x_0)$ から出発して同じ矢印に沿うため、一意性によりその点からの軌跡に一致する。減衰の例からは、この法則が負の時刻に対しても成り立つことが示唆される。実際そのとおりであり、場を逆向きにたどることは、別の場に同じ定理を適用することに帰着するからである。
 
 <!--en:f53277a2-->
-**系（フロー写像は全単射である）** *$\mathbf f(\mathbf x)$ が自律的かつ大域的リプシッツ連続であるとする。このとき $\Phi_t$ はすべての $t\in\mathbb R$ に対して存在し、各 $\Phi_t$ は $\mathbb R^d$ 上の全単射*（bijection）*であって逆写像 $\Phi_{-t}$ を持つ。一方、$\mathbf f(\mathbf x,t)$ が時刻に依存し、かつ定理の仮定を満たすならば、任意の $T>0$ に対して時刻 $0$ の状態を時刻 $T$ の状態へと運ぶ写像は $\mathbb R^d$ 上の全単射である。*
+**系（フロー写像は全単射である）。** *$\mathbf f(\mathbf x)$ が自律的かつ大域的リプシッツ連続であるとする。このとき $\Phi_t$ はすべての $t\in\mathbb R$ に対して存在し、各 $\Phi_t$ は $\mathbb R^d$ 上の全単射*（bijection）*であって逆写像 $\Phi_{-t}$ を持つ。一方、$\mathbf f(\mathbf x,t)$ が時刻に依存し、かつ定理の仮定を満たすならば、任意の $T>0$ に対して時刻 $0$ の状態を時刻 $T$ の状態へと運ぶ写像は $\mathbb R^d$ 上の全単射である。*
 
 <!--en:e3cd9d92-->
-**証明** 場 $\mathbf g(\mathbf y)=-\mathbf f(\mathbf y)$ は同じ定数 $L$ でリプシッツ連続である。経路 $\mathbf x(t)$ が $\dot{\mathbf x}=\mathbf f$ の $[-T,0]$ 上の解であるのは、$\mathbf y(s)=\mathbf x(-s)$ が $\dot{\mathbf y}=\mathbf g$ の $[0,T]$ 上の解であるとき、かつそのときに限る。なぜなら $\dot{\mathbf y}(s)=-\dot{\mathbf x}(-s)=-\mathbf f(\mathbf y(s))$ だからである。$\mathbf g$ に定理を適用すれば、任意の初期値に対して時間を逆向きにたどる一意な解が得られるため、$\Phi_t$ はすべての実数 $t$ に対して定義される。さらに合成則 :eqref:`eq_mdl-ode-flow-group` の証明では $s$ や $t$ の符号を使っていなかったから、$\Phi_{-t}\circ\Phi_t=\Phi_t\circ\Phi_{-t}=\Phi_0=\mathrm{id}$ が従う。
+**証明。**場 $\mathbf g(\mathbf y)=-\mathbf f(\mathbf y)$ は同じ定数 $L$ でリプシッツ連続である。経路 $\mathbf x(t)$ が $\dot{\mathbf x}=\mathbf f$ の $[-T,0]$ 上の解であるのは、$\mathbf y(s)=\mathbf x(-s)$ が $\dot{\mathbf y}=\mathbf g$ の $[0,T]$ 上の解であるとき、かつそのときに限る。なぜなら $\dot{\mathbf y}(s)=-\dot{\mathbf x}(-s)=-\mathbf f(\mathbf y(s))$ だからである。$\mathbf g$ に定理を適用すれば、任意の初期値に対して時間を逆向きにたどる一意な解が得られるため、$\Phi_t$ はすべての実数 $t$ に対して定義される。さらに合成則 :eqref:`eq_mdl-ode-flow-group` の証明では $s$ や $t$ の符号を使っていなかったから、$\Phi_{-t}\circ\Phi_t=\Phi_t\circ\Phi_{-t}=\Phi_0=\mathrm{id}$ が従う。
 
 <!--en:94db6126-->
 この時間反転の議論には、矢印が静止している必要はなかった。時刻に依存する場に対しては、時刻 $T$ からフィルムを逆再生すればよい。経路 $\mathbf x(t)$ が $\dot{\mathbf x}=\mathbf f(\mathbf x,t)$ の $[0,T]$ 上の解であるのは、$\mathbf y(s)=\mathbf x(T-s)$ が $\dot{\mathbf y}=\mathbf g(\mathbf y,s)$（ただし $\mathbf g(\mathbf y,s)=-\mathbf f(\mathbf y,T-s)$）の解であるとき、かつそのときに限る。この $\mathbf g$ もまた時刻について連続かつ同じ定数 $L$ でリプシッツ連続であるため、定理により各点 $\mathbf z$ からは逆向きの経路がただ 1 つ出発する。これを順方向に読めば、各点 $\mathbf z$ に時刻 $T$ で到達する唯一の軌跡にほかならない。すなわち、すべての終端状態はただ 1 つの初期状態から生じる。$\blacksquare$
@@ -167,10 +167,10 @@ $\delta=1/(2L)$ ととれば、$P$ を 1 回適用するごとに 2 つの候補
 この級数はあらゆる行列に対して収束する。ある行列で引き伸ばしてから別の行列で引き伸ばしたときの倍率は高々それぞれの倍率の積、すなわち $\|\mathbf C\mathbf D\|\le\|\mathbf C\|\,\|\mathbf D\|$ で抑えられるため、$\|\mathbf C^k\| \le \|\mathbf C\|^k$ が成り立ち、級数の各項は収束するスカラー級数 $e^{\|\mathbf C\|}$ によって上から抑えられるからである。
 
 <!--en:43a6e932-->
-**命題（行列指数関数は線形 ODE を解く）** *$\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ は $\dot{\mathbf{x}} = \mathbf A\mathbf{x}$、$\mathbf{x}(0) = \mathbf{x}_0$ の一意な解である。*
+**命題（行列指数関数は線形 ODE を解く）。** *$\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ は $\dot{\mathbf{x}} = \mathbf A\mathbf{x}$、$\mathbf{x}(0) = \mathbf{x}_0$ の一意な解である。*
 
 <!--en:ee7a9e8c-->
-**証明** 級数 :eqref:`eq_mdl-ode-matrix-exp-series` に $\mathbf C = \mathbf At$ を代入したものを項別に微分する（任意の有界な $t$ 区間上で、微分後の級数も先ほどと同じ優級数の評価により一様収束するため、項別微分が正当化される）。
+**証明。**級数 :eqref:`eq_mdl-ode-matrix-exp-series` に $\mathbf C = \mathbf At$ を代入したものを項別に微分する（任意の有界な $t$ 区間上で、微分後の級数も先ほどと同じ優級数の評価により一様収束するため、項別微分が正当化される）。
 
 <!--en:9e9b1908-->
 よって $\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ はこの ODE を満たし、$t = 0$ では級数が $\mathbf I$ になるため $\mathbf{x}(0) = \mathbf{x}_0$ も満たす。一意性は Picard–Lindelöf の定理から従う。実際、場 $\mathbf{x} \mapsto \mathbf A\mathbf{x}$ は $L = \|\mathbf A\|$ でリプシッツ連続である。$\blacksquare$
@@ -236,7 +236,7 @@ $e^{\mathbf At}$ に至る第 3 の道として、級数も固有ベクトルも
 ![6 種類の平面線形系。上段は実固有値の場合で、安定ノード（両方とも負）、不安定ノード（両方とも正）、鞍点（異符号）であり、破線は固有方向を表す。軌跡はこれらに沿って流入または流出する。下段は複素共役ペア $a\pm\mathrm{i}b$ の場合で、安定スパイラル（$a<0$）、不安定スパイラル（$a>0$）、渦心点（$a=0$、閉軌道）である。](../img/mdl-dyn-phase-portraits.svg)
 
 <!--en:7f1b4832-->
-訓練において最もよく出会うのは上段のケースである。二次損失 $\tfrac12\mathbf x^\top\mathbf H\mathbf x$ に対する連続時間の勾配降下法は線形の場 $\dot{\mathbf x}=-\mathbf H\mathbf x$ となり、対称行列 $\mathbf H$ の固有値はすべて実数であるため、このような損失からはノードと鞍点しか生じない。回転が生じるには勾配ではない場が必要であり、たとえば最小構成の GAN における 2 人のプレイヤーは、渦心点となって平衡点の周りを周回し続ける（:numref:`sec_gan_convergence`）。
+訓練において最もよく出会うのは上段のケースである。二次損失 $\tfrac12\mathbf x^\top\mathbf H\mathbf x$ に対する連続時間の勾配降下法は線形の場 $\dot{\mathbf x}=-\mathbf H\mathbf x$ となり、対称行列 $\mathbf H$ の固有値はすべて実数であるため、このような損失からはノードと鞍点しか生じない。回転が生じるには勾配ではない場が必要であり、たとえば最小構成の GAN における 2 人のプレーヤは、渦心点となって平衡点の周りを周回し続ける（:numref:`sec_gan_convergence`）。
 
 <!--en:cf9a38ab-->
 $\mathbf A$ の固有ベクトルが足りず対角化できない場合には、モードに多項式因子が加わって $t^ke^{\lambda t}$ の形になる。これが安定性の判定を左右するのは虚軸上の固有値に限られ、最小の具体例を演習問題 :exref:`ex_mdl-odes-solvers-repeated-eigenvalue` で扱う。
@@ -248,7 +248,7 @@ $\mathbf A$ の固有ベクトルが足りず対角化できない場合には�
 ここまでは、外部から系を押す力は存在しなかった。系列を読み込む状態空間モデル（:numref:`sec_ssm`）の状態は、入力 $\mathbf u(t)$ を伴う線形方程式に従い、この入力は行列 $\mathbf B$ を介して状態に加わる。
 
 <!--en:f5cf7235-->
-行列指数関数はこの方程式も解くことができ、ある 1 つの着眼点から解が求まる。入力がなければ、量 $e^{-\mathbf At}\mathbf x(t)$ は $\mathbf x_0$ に静止したままである。これは自由運動に沿って時刻 $0$ へと引き戻された状態にほかならない。入力があるとき、この量は入力が押す速さでしか動けない。実際、$\tfrac{d}{dt}e^{-\mathbf At}=-e^{-\mathbf At}\mathbf A$ であるから、積の微分法則より $\tfrac{d}{dt}\bigl(e^{-\mathbf At}\mathbf x\bigr) =e^{-\mathbf At}(\dot{\mathbf x}-\mathbf A\mathbf x) =e^{-\mathbf At}\mathbf B\mathbf u$ となり、右辺にはもはや $\mathbf x$ が含まれない。$0$ から $t$ まで積分して $e^{\mathbf At}$ を掛けると、次式が得られる。
+行列指数関数はこの方程式も解くことができ、ある 1 つの観測事実から解が求まる。入力がなければ、量 $e^{-\mathbf At}\mathbf x(t)$ は $\mathbf x_0$ に静止したままである。これは自由運動に沿って時刻 $0$ へと引き戻された状態にほかならない。入力があるとき、この量は入力が押す速さでしか動けない。実際、$\tfrac{d}{dt}e^{-\mathbf At}=-e^{-\mathbf At}\mathbf A$ であるから、積の微分法則より $\tfrac{d}{dt}\bigl(e^{-\mathbf At}\mathbf x\bigr) =e^{-\mathbf At}(\dot{\mathbf x}-\mathbf A\mathbf x) =e^{-\mathbf At}\mathbf B\mathbf u$ となり、右辺にはもはや $\mathbf x$ が含まれない。$0$ から $t$ まで積分して $e^{\mathbf At}$ を掛けると、次式が得られる。
 
 <!--en:31f4da8a-->
 これが**定数変化法**（variation of constants）の公式である。定数 $\mathbf x_0$（自由解 $e^{\mathbf At}\mathbf x_0$ に現れるもの）が時間とともに変化することを許したためにこう呼ばれる。状態は、減衰した初期状態に過去のすべての入力（それぞれ到着してからの経過時間だけ減衰したもの）を足し合わせたものになる。
@@ -385,7 +385,7 @@ $\mathbf A$ の固有ベクトルが足りず対角化できない場合には�
 1. **勾配フローは周回できない。** $\mathcal L$ を 2 回連続微分可能かつ下に有界な関数とし、勾配フロー $\dot{\mathbf x}=-\nabla\mathcal L(\mathbf x)$ を考えよ。
     1. $\tfrac{d}{dt}\mathcal L(\mathbf x(t))=-\|\nabla\mathcal L(\mathbf x(t))\|^2$ を示せ。ここから、いかなる軌跡も一度離れた点には再び戻らないこと、したがって勾配フローは閉軌道も渦心点も持たないことを導け。
     1. 上の恒等式を $0$ から $T$ まで積分し、$\min_{t\le T}\|\nabla\mathcal L(\mathbf x(t))\|^2\le(\mathcal L(\mathbf x_0)-\inf\mathcal L)/T$ を示せ。この上界の導出において不要だった損失への仮定はどれか。
-    1. ゲーム $\min_{x_1}\max_{x_2}x_1x_2$（$x_1$ は降下し、$x_2$ は値 $x_1x_2$ を上昇させる）の場は $\dot x_1=-x_2$、$\dot x_2=x_1$、すなわち回転 $\mathbf K$ である。この場がいかなる関数の負の勾配でもないことを示せ。（$\partial f_1/\partial x_2$ と $\partial f_2/\partial x_1$ を比較せよ。）このとき小問 (a) は、単一の損失を訓練することと 2 人のプレイヤーを互いに競わせて訓練することの違いについて何を語っているか。
+    1. ゲーム $\min_{x_1}\max_{x_2}x_1x_2$（$x_1$ は降下し、$x_2$ は値 $x_1x_2$ を上昇させる）の場は $\dot x_1=-x_2$、$\dot x_2=x_1$、すなわち回転 $\mathbf K$ である。この場がいかなる関数の負の勾配でもないことを示せ。（$\partial f_1/\partial x_2$ と $\partial f_2/\partial x_1$ を比較せよ。）このとき小問 (a) は、単一の損失を訓練することと 2 人のプレーヤを互いに競わせて訓練することの違いについて何を語っているか。
    :exlabel:`ex_mdl-odes-solvers-gradient-flow-orbits`
 
 <!--en:08d9d6ed-->
@@ -402,7 +402,7 @@ $\mathbf A$ の固有ベクトルが足りず対角化できない場合には�
 常微分方程式、相図、フロー<br>**ベクトル場・Picard–Lindelöf の一意性・フローの全単射性・行列指数関数・相図**
 
 <!--en:4e05de68-->
-::: {.slide title="速度場はいつ一意な運動を定めるか？"}
+::: {.slide title="速度場はいつ一意な運動を定めるか"}
 
 <!--en:e02fdbdc-->
 [動機]{.kicker}
@@ -432,7 +432,7 @@ $\mathbf A$ の固有ベクトルが足りず対角化できない場合には�
 - **平面スパイラル（$\mathbf{A} = -\tfrac12\mathbf{I} + \mathbf{K}$）：**固有値 $\lambda = -0.5 \pm \mathrm{i}$ により、$e^{-t/2}$ で減衰しながら $1\text{ rad/s}$ で回転する
 
 <!--en:d33fce0d-->
-::: {.slide title="通しの例：減衰と回転の和によるスパイラル"}
+::: {.slide title="通し例：減衰と回転の和によるスパイラル"}
 
 <!--en:884f9431-->
 [ベクトル場]{.kicker}
@@ -463,7 +463,7 @@ $\mathbf A$ の固有ベクトルが足りず対角化できない場合には�
 一般の 1 階常微分方程式は、各点・各時刻における速度ベクトルと初期状態の組で与えられる。
 
 <!--en:8e5d6e64-->
-- **ベクトル場（$\mathbf{f}: \mathbb{R}^d \times \mathbb{R} \to \mathbb{R}^d$）：**速度の矢印 $\mathbf{f}(\mathbf{x}, t)$ を各位置 $\mathbf{x}$ と時刻 $t$ に対応させる。$\mathbf{f}(\mathbf{x})$ が $t$ に依存しないとき系は**自律的**である（矢印は静止したまま粒子が動く）。
+- **ベクトル場（$\mathbf{f}: \mathbb{R}^d \times \mathbb{R} \to \mathbb{R}^d$）：**速度の矢印 $\mathbf{f}(\mathbf{x}, t)$ を各位置 $\mathbf{x}$ と時刻 $t$ に対応させる。$\mathbf{f}(\mathbf{x})$ が $t$ に依存しないとき系は**自律的**である（矢印は静止したまま粒子が動く）
 
 <!--en:b783c574-->
 - **軌跡（$\mathbf{x}(t)$）：**$\mathbf{x}_0$ を通る微分可能な曲線で、接ベクトル $\dot{\mathbf{x}}(t)$ が各瞬間で局所的な矢印 $\mathbf{f}(\mathbf{x}(t), t)$ に一致するもの
@@ -504,7 +504,7 @@ $\mathbf A$ の固有ベクトルが足りず対角化できない場合には�
 - **不動点との同値性：**$\boldsymbol{\varphi} = P\boldsymbol{\varphi}$ が成り立つことと $\boldsymbol{\varphi}$ が ODE の解であることは同値
 
 <!--en:83949e4d-->
-- **Banach の縮小写像：**$\mathbf{f}$ が大域的 $L$ リプシッツならば、$\delta = 1/(2L)$ ととることで各ステップで経路間距離が半減し、$\lceil 2LT \rceil$ 回の等間隔な再出発で任意の区間 $[0, T]$ を覆える
+- **バナッハの縮小写像：**$\mathbf{f}$ が大域的 $L$ リプシッツならば、$\delta = 1/(2L)$ ととることで各ステップで経路間距離が半減し、$\lceil 2LT \rceil$ 回の等間隔な再出発で任意の区間 $[0, T]$ を覆える
 
 <!--en:2cda6d9c-->
 ::: {.slide title="Picard–Lindelöf の存在・一意性定理"}
@@ -525,7 +525,7 @@ $$\|\mathbf{f}(\mathbf{x}, t) - \mathbf{f}(\mathbf{y}, t)\| \le L\,\|\mathbf{x} 
   $$d(P\boldsymbol{\varphi}, P\boldsymbol{\psi}) \le \int_0^\delta L\,\|\boldsymbol{\varphi}(s) - \boldsymbol{\psi}(s)\|\,ds \le L\delta\,d(\boldsymbol{\varphi}, \boldsymbol{\psi})$$
 
 <!--en:468633f8-->
-- **大域への延長：**$\delta = \frac{1}{2L}$ と選べば Picard 反復ごとに距離が半減し、$[0, \delta]$ 上の収束と一意性が保証される。$L$ が大域的であるため $\delta$ は状態に依存せず、$\lceil 2LT \rceil$ 回の再出発で $[0, T]$ 全体を覆える。
+- **大域への延長：**$\delta = \frac{1}{2L}$ と選べば Picard 反復ごとに距離が半減し、$[0, \delta]$ 上の収束と一意性が保証される。$L$ が大域的であるため $\delta$ は状態に依存せず、$\lceil 2LT \rceil$ 回の再出発で $[0, T]$ 全体を覆える
 
 <!--en:80952ad5-->
 ::: {.slide title="大域上界のない局所リプシッツ性：有限時間爆発"}
@@ -537,7 +537,7 @@ $$\|\mathbf{f}(\mathbf{x}, t) - \mathbf{f}(\mathbf{y}, t)\| \le L\,\|\mathbf{x} 
 $f(x) = x^2$ のように*局所的*にのみリプシッツ連続（$L_\rho = 2\rho$、$|x| \le \rho$ 上）な場合、解は有限時刻で $+\infty$ へ爆発する。
 
 <!--en:036df52c-->
-- **定理が適用できなくなる理由：**$x(t)$ が増大すると安全な Picard ステップ幅 $\delta_\rho = 1/(2L_\rho) = 1/(4\rho)$ が縮小し、再出発の和が有限時刻で頭打ちになりうる。保証されるのはしばらくのあいだの解のみであり、爆発時刻 $t^\star = 1/x_0$ は解の式から読み取れる。
+- **定理が適用できなくなる理由：**$x(t)$ が増大すると安全な Picard ステップ幅 $\delta_\rho = 1/(2L_\rho) = 1/(4\rho)$ が縮小し、再出発の和が有限時刻で頭打ちになりうる。保証されるのはしばらくのあいだの解のみであり、爆発時刻 $t^\star = 1/x_0$ は解の式から読み取れる
 
 <!--en:f72b3a4b-->
 ::: {.slide title="空間の滑らかな全単射としてのフロー写像"}
@@ -690,7 +690,7 @@ $\mathbf{A}\mathbf{A}^\top \neq \mathbf{A}^\top\mathbf{A}$ のとき、ほぼ平
 - **減衰振り子（$\ddot{\phi} + 0.5\dot{\phi} + \sin\phi = 0$）：**最下点 $(0, 0)$ は $\lambda = -0.25 \pm 0.97\mathrm{i}$（安定スパイラル）、倒立した最上点 $(\pi, 0)$ は $\lambda = +0.78, -1.28$（不安定な鞍点）
 
 <!--en:2a22073e-->
-::: {.slide title="理解度チェック：一意性、スペクトル、離散化"}
+::: {.slide title="概念チェック：一意性、スペクトル、離散化"}
 
 <!--en:26a317d8-->
 [理解度チェック]{.kicker}
@@ -699,25 +699,25 @@ $\mathbf{A}\mathbf{A}^\top \neq \mathbf{A}^\top\mathbf{A}$ のとき、ほぼ平
 ベクトル場、行列指数関数、局所安定性の理解を確認しよう。
 
 <!--en:9936dd28-->
-1. **大域的な存在と一意性：**スカラー場 $\dot{x} = \tanh(x)$、$\dot{x} = x^3$、$\dot{x} = |x|^{1/3}$ のうち、$[0, T]$ 上の一意な軌跡をあらゆる初期点 $x_0 \in \mathbb{R}$ に対して保証するのはどれか。
+1. **大域的な存在と一意性：**スカラー場 $\dot{x} = \tanh(x)$、$\dot{x} = x^3$、$\dot{x} = |x|^{1/3}$ のうち、$[0, T]$ 上の一意な軌跡をあらゆる初期点 $x_0 \in \mathbb{R}$ に対して保証するのはどれか
 
 <!--en:4d0972e1-->
-2. **勾配フローの相図：**連続時間の勾配降下法 $\dot{\mathbf{x}} = -\nabla\mathcal{L}(\mathbf{x})$（2 回微分可能な損失 $\mathcal{L}$ 上）が、臨界点 $\mathbf{x}^\star$ の周りでスパイラルを描くことはありうるか。
+2. **勾配フローの相図：**連続時間の勾配降下法 $\dot{\mathbf{x}} = -\nabla\mathcal{L}(\mathbf{x})$（2 回微分可能な損失 $\mathcal{L}$ 上）が、臨界点 $\mathbf{x}^\star$ の周りでスパイラルを描くことはありうるか
 
 <!--en:c1574285-->
-3. **SSM のステップ安定性：**$\dot{x} = -100x + u(t)$ をステップ幅 $h = 0.1$ で離散化したとき、厳密な ZOH の状態乗数 $\bar{a}$ と素朴な線形乗数 $1 + h\lambda$ を比較せよ。
+3. **SSM のステップ安定性：**$\dot{x} = -100x + u(t)$ をステップ幅 $h = 0.1$ で離散化したとき、厳密な ZOH の状態乗数 $\bar{a}$ と素朴な線形乗数 $1 + h\lambda$ を比較せよ
 
 <!--en:557b98b6-->
 **解答：**
 
 <!--en:812de3bd-->
-1. $\dot{x} = \tanh(x)$ のみ（$L = \max \operatorname{sech}^2(x) = 1$ で大域的リプシッツ連続）。場 $x^3$ は $x_0 \ne 0$ で有限時間爆発し、$|x|^{1/3}$ は $x_0 = 0$ でリプシッツ条件による一意性を破る。
+1. $\dot{x} = \tanh(x)$ のみ（$L = \max \operatorname{sech}^2(x) = 1$ で大域的リプシッツ連続）。場 $x^3$ は $x_0 \ne 0$ で有限時間爆発し、$|x|^{1/3}$ は $x_0 = 0$ でリプシッツ条件による一意性を破る
 
 <!--en:6e02cb6f-->
-2. **ありえない：**任意の臨界点において、$-\nabla\mathcal{L}$ のヤコビ行列は対称なヘッセ行列にマイナスを付けた $-\mathbf{H}(\mathbf{x}^\star)$ であり、その固有値はすべて実数（$\mathrm{i}b_j = 0$）となる。勾配フローはノードと鞍点のみを作り、スパイラルや渦心点にはならない。
+2. **ありえない：**任意の臨界点において、$-\nabla\mathcal{L}$ のヤコビ行列は対称なヘッセ行列にマイナスを付けた $-\mathbf{H}(\mathbf{x}^\star)$ であり、その固有値はすべて実数（$\mathrm{i}b_j = 0$）となる。勾配フローはノードと鞍点のみを作り、スパイラルや渦心点にはならない
 
 <!--en:484476c9-->
-3. 厳密な ZOH では $\bar{a} = e^{-10} \approx 4.5 \times 10^{-5}$（安定な縮小）となるのに対し、$1 + h\lambda = 1 - 10 = -9$ はステップごとに $9\times$ で発散する。
+3. 厳密な ZOH では $\bar{a} = e^{-10} \approx 4.5 \times 10^{-5}$（安定な縮小）となるのに対し、$1 + h\lambda = 1 - 10 = -9$ はステップごとに $9\times$ で発散する
 
 <!--en:277fad9d-->
 ::: {.slide title="まとめ：常微分方程式とフロー"}

@@ -1,0 +1,6 @@
+- `c6fc2e2b`: §10.1: match section H1 title (データ並列の実践) in chapter roadmap
+- `d3fc9c8f`: decisions.md: unify collective communication to 集団通信; §10.8: align bound terminology (上界) with performance-model.md
+- `c1bba8c6`: decisions.md: translate eager execution/mode/kernel as 即時実行
+- `81da9a50`: decisions.md: unify collective communication to 集団通信
+- `e740867f`: decisions.md/§6: unify SM contention to SM 競合 and use plain verb form on slide
+- `6ba34608`: §6/§10.8: align ルーフライン上界 with performance-model.md and omit trailing 。 on single-line slide_text

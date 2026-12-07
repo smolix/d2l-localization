@@ -11,7 +11,7 @@
 :citet:`Bernstein.Newhouse.2024` が強調するように、最急降下は更新ステップを抑えるために選ぶノルムに対して相対的に定義される。ステップをユークリッド（$\ell_2$）ノルムで測れば SGD の生の勾配方向が得られ、座標ごとの $\ell_\infty$ ボックスノルムで測れば Adam の記憶なし極限である符号降下法（sign descent）が得られる。その代わりに、更新 $\Delta\mathbf{W}$ が層の出力にもたらし得る最大変化量 $\|\Delta\mathbf{W}\mathbf{x}\|_2 / \|\mathbf{x}\|_2$、すなわち**スペクトルノルム** $\|\Delta\mathbf{W}\|_2$ を抑えることにすると、最急降下方向は勾配行列のすべての非ゼロ特異値を $1$ に置き換えたものとなり、**直交化勾配**（orthogonalized gradient）$\mathbf{U}\mathbf{V}^\top$ が得られる。
 
 <!--en:7de100ae-->
-各ステップで厳密な特異値分解（singular value decomposition、SVD）を計算するのは GPU にとって遅すぎるが、5 ステップの奇の行列多項式（**ニュートン・シュルツ反復**、Newton–Schulz iteration）を用いれば、行列積のみを用いて $\mathbf{U}\mathbf{V}^\top$ を近似できる。これを隠れ層の 2 次元重み行列に対するネステロフのモメンタムバッファに適用し（埋め込み、1 次元パラメータ、出力ヘッドは AdamW に任せる）、得られるのが **Muon**（*Momentum Orthogonalized by Newton–Schulz*、:citet:`Jordan.Jin.Boza.ea.2024`）である。本節では、ユークリッドノルム球、$\ell_\infty$ ノルム球、スペクトルノルム球における最急降下を導出し、調整済みの 5 次ニュートン・シュルツ反復を解析したうえで、ハイブリッドな Muon+AdamW オプティマイザをゼロから実装し、`TinyLM` 上で AdamW とベンチマーク比較する。
+各ステップで厳密な特異値分解（singular value decomposition、SVD）を計算するのは GPU にとって遅すぎるが、5 ステップの奇の行列多項式である**ニュートン・シュルツ反復**（Newton–Schulz iteration）を用いれば、行列積のみを用いて $\mathbf{U}\mathbf{V}^\top$ を近似できる。これを隠れ層の 2 次元重み行列に対するネステロフのモメンタムバッファに適用し（埋め込み、1 次元パラメータ、出力ヘッドは AdamW に任せる）、得られるのが **Muon**（*Momentum Orthogonalized by Newton–Schulz*、:citet:`Jordan.Jin.Boza.ea.2024`）である。本節では、ユークリッドノルム球、$\ell_\infty$ ノルム球、スペクトルノルム球における最急降下を導出し、調整済みの 5 次ニュートン・シュルツ反復を解析したうえで、ハイブリッドな Muon+AdamW オプティマイザをスクラッチで実装し、`TinyLM` 上で AdamW とベンチマーク比較する。
 
 <!--en:d6c2575c-->
 ## ノルムと最急降下
@@ -20,7 +20,7 @@
 ### ノルム球における最急降下
 
 <!--en:abd395cc-->
-1 次テイラー展開 $f(\mathbf{x} + \mathbf{d}) \approx f(\mathbf{x}) + \langle \mathbf{g}, \mathbf{d} \rangle$（ただし勾配は $\mathbf{g} = \nabla f(\mathbf{x})$）が与えられたとき、半径 $\eta > 0$、ノルム $\|\cdot\|$ のもとでの最急降下ステップは次の最適化問題を解くことで得られる。
+一次テイラー展開 $f(\mathbf{x} + \mathbf{d}) \approx f(\mathbf{x}) + \langle \mathbf{g}, \mathbf{d} \rangle$（ただし勾配は $\mathbf{g} = \nabla f(\mathbf{x})$）が与えられたとき、半径 $\eta > 0$、ノルム $\|\cdot\|$ のもとでの最急降下ステップは次の最適化問題を解くことで得られる。
 
 <!--en:a2e52008-->
 ノルムの幾何構造が異なれば、まったく異なる更新方向が導かれる :cite:`Bernstein.Newhouse.2024`（:numref:`fig_opt_norm_balls` および :numref:`tab_muon_norms`）。
@@ -62,7 +62,7 @@ Adam は*行列の個々の要素*にわたって更新の大きさを揃える�
 :3 つのノルム幾何のもとでの最急降下。
 
 <!--en:6558932e-->
-| 更新に対するノルム球 | 最急降下方向 | 線形化減少量（双対ノルム） | 適したパラメータ群 |
+| 更新に対するノルム球 | 最急降下方向 | 線形化減少量（双対ノルム） | 適したパラメータグループ |
 
 <!--en:db71bc3b-->
 | ユークリッド球（$\|\mathbf{d}\|_2 \leq \eta$） | $-\eta\, \mathbf{g} / \|\mathbf{g}\|_2$ | $\eta\, \|\mathbf{g}\|_2$ | 非構造化ベクトル（SGD） |
@@ -83,7 +83,7 @@ Adam は*行列の個々の要素*にわたって更新の大きさを揃える�
 $\mathbf{L}_t$ と $\mathbf{R}_t$ を保持して逆行列べき乗を計算する代わりに、標準的な一次モーメントのモメンタムバッファに直交化を適用することで、Muon は行列あたりわずか 1 つのモメンタムバッファで全行列前処理の効果を取り込む（:numref:`subsec_mdl-preconditioning-ladder`）。
 
 <!--en:7e131a93-->
-スペクトルノルムの幾何構造は活性化値空間のあいだの密な線形変換に固有のものであるため、Muon は**隠れ層の 2 次元重み行列にのみ**（アテンションの `qkv` や `proj`、および MLP の重み）適用される。ワンホットな行参照を行う埋め込みテーブル、1 次元のバイアスや LayerNorm のスケール、および最終層の語彙読み出しヘッドは AdamW で最適化される :cite:`Jordan.Jin.Boza.ea.2024`。
+スペクトルノルムの幾何構造は活性化値空間のあいだの密な線形変換に固有のものであるため、Muon は**隠れ層の 2 次元重み行列にのみ**（アテンションの `qkv` や `proj`、および MLP の重み）適用される。ワンホットな行を参照する埋め込みテーブル、1 次元のバイアスや LayerNorm のスケール、および最終層の語彙読み出しヘッドは AdamW で最適化される :cite:`Jordan.Jin.Boza.ea.2024`。
 
 <!--en:adae62e2-->
 ## ニュートン・シュルツ反復による直交化
@@ -110,7 +110,7 @@ $m \times n$ 行列（$m \le n$）とトークンバッチサイズ $B$ に対�
 実際のネットワークの勾配では、2 つの点が Muon に有利に働く。第 1 に、Muon はノイズの多い単一バッチの勾配ではなく、ネステロフのモメンタムバッファ $\mathbf{G}_t + \beta\mathbf{M}_t$（$\sim 1/(1-\beta) = 20$ ステップにわたる平均、ただし $\beta = 0.95$）を直交化する。第 2 に、フロベニウスノルムの $0.15\%$ 未満の特異値（$3.4445^5 \approx 485$ 倍の増幅では $0.68$ に届かない領域）は $1$ まで押し上げられるのではなく線形に増幅されるにとどまるため、スペクトル末尾の純粋なノイズ方向が自然に減衰される。
 
 <!--en:c8b784e4-->
-## ゼロからの Muon の実装
+## Muon のスクラッチ実装
 
 <!--en:64a6cdef-->
 ### 更新式と RMS アライメント
@@ -134,7 +134,7 @@ $m \times n$ の隠れ重み行列 $\mathbf{W}$ とその勾配 $\mathbf{G}_t$ �
 `optax.contrib.muon` は係数の定数部分を `consistent_rms` として受け取る。値を $0.2$ に指定すると $0.2\sqrt{\max(m, n)}$ となり、指定しない場合は代わりに $\sqrt{\max(1, \text{fan-out}/\text{fan-in})}$ が掛けられる。この実装は 2 次元パラメータに Muon を、それ以外のすべてのパラメータに Adam を適用するため、モデル全体をそのまま渡すことができる。
 
 <!--en:4daae54f-->
-### パラメータ群とハイブリッドオプティマイザ
+### パラメータグループとハイブリッドオプティマイザ
 
 <!--en:97795973-->
 `TinyLM` において、内部ブロックの $8$ 個の行列（`qkv`、`proj`、`mlp1`、`mlp2` が $2$ ブロック分）を Muon に振り分け、残る $22$ 個のテンソル（埋め込み、LayerNorm ベクトル、バイアス、出力ヘッド）を AdamW に振り分けると、$393{,}216$ 個のパラメータ（全 $470{,}784$ 個のうち $84\%$）が Muon に割り当てられる。Muon はパラメータあたり AdamW の 2 つのモーメントではなく 1 つのモメンタムバッファしか保持しないため、このハイブリッドオプティマイザはオプティマイザ状態の総メモリ使用量を $42\%$ 削減する。
@@ -146,16 +146,16 @@ $m \times n$ の隠れ重み行列 $\mathbf{W}$ とその勾配 $\mathbf{G}_t$ �
 ### AdamW との比較
 
 <!--en:192729aa-->
-共通の初期重みから出発し、$\eta \in \{10^{-3}, 3 \times 10^{-3}, 10^{-2}, 3 \times 10^{-2}, 10^{-1}\}$ の範囲および隠れ行列に対する $\lambda = 0.1$ のもとで $2{,}000$ ステップ訓練を行い、$250$ ステップごとに検証損失を評価して Muon+AdamW ハイブリッドを標準の AdamW とベンチマーク比較する。まず、ベースラインとなる `adamw` のスイープを `run_lm` で実行する。
+共通の初期重みから出発し、$\eta \in \{10^{-3}, 3 \times 10^{-3}, 10^{-2}, 3 \times 10^{-2}, 10^{-1}\}$ の範囲および隠れ行列に対する $\lambda = 0.1$ のもとで $2{,}000$ ステップ訓練し、$250$ ステップごとに検証損失を評価して Muon+AdamW ハイブリッドを標準の AdamW とベンチマーク比較する。まず、ベースラインとなる `adamw` のスイープを `run_lm` で実行する。
 
 <!--en:fda4616d-->
 次に、`muon_adamw` ハイブリッドについて、まったく同じ学習率グリッド `lrs` と初期シード `seed` でスイープを実行する。
 
 <!--en:bd9a3371-->
-各オプティマイザを検証損失が最良となった学習率（`best_adamw` と `best_muon`）で比較し、平滑化した訓練曲線と検証曲線をプロットするとともに、検証損失が $1.6$ nat を下回るステップ数および実用可能な学習率の範囲を表にまとめる。
+各オプティマイザを検証損失が最良となった学習率（`best_adamw` と `best_muon`）で比較し、平滑化した訓練曲線と検証曲線をプロットするとともに、検証損失が $1.6$ nat を下回るステップ数および使用可能な学習率範囲を表にまとめる。
 
 <!--en:08ca519c-->
-`TinyLM` 上では、Muon+AdamW は検証損失で $>0.1$ nat 以上のリードをステップ $500$ の時点で築き、$1.6$ nat のしきい値を AdamW より少なくとも 1 チェックポイント（$250$ ステップ）早く通過する。さらに、実用可能な学習率の上限を $\eta = 3 \times 10^{-2}$ まで広げる（この学習率では AdamW は $2$ nat を大きく上回って終了するが、これは要素ごとの正規化のもとで初期のランク $1$ 的な勾配が、直交化された更新より最大 $\sqrt{\min(m, n)}$ 倍大きいスペクトルノルムをもち得るためである）。
+`TinyLM` 上では、Muon+AdamW は検証損失で $>0.1$ nat 以上のリードをステップ $500$ の時点で築き、$1.6$ nat のしきい値を AdamW より少なくとも 1 チェックポイント（$250$ ステップ）早く通過する。さらに、使用可能な学習率範囲の上限を $\eta = 3 \times 10^{-2}$ まで広げる（この学習率では AdamW は $2$ nat を大きく上回って終了するが、これは要素ごとの正規化のもとで初期のランク $1$ 的な勾配が、直交化された更新より最大 $\sqrt{\min(m, n)}$ 倍大きいスペクトルノルムをもち得るためである）。
 
 <!--en:425d6803-->
 より大規模な領域では、この優位性は小さくなり、検証事例もまだ限られている。完全な学習率減衰を用いた実験において、:citet:`Wen.Hall.Ma.ea.2025` は入念に調整した AdamW に対するステップ数の削減率を計測しており、モデルが大きくなるにつれて約 $1.4\times$（パラメータ数 $0.1\text{B}$）から約 $1.1\times$（$1.2\text{B}$）へと縮小することを報告している。一方、:citet:`Liu.Su.Yao.ea.2025` は独自のスケーリング実験において AdamW の約 2 倍の計算効率を報告している。1 兆パラメータの Kimi K2 は Muon とアテンションロジットのクリッピングを用いて訓練されたが :cite:`Kimi.Team.2025`、その規模で比較対象となる AdamW の訓練実験は存在しない。ただし、オプティマイザ状態をほぼ半減できる利点は規模によらず成り立つ。
@@ -185,7 +185,7 @@ $m \times n$ の隠れ重み行列 $\mathbf{W}$ とその勾配 $\mathbf{G}_t$ �
 1. [code] **埋め込みを AdamW に残す理由。**
    :exlabel:`ex_muon-embeddings`
     1. $m \times n$ の勾配行列 $\mathbf{M}$ が $r \le n$ 個の非ゼロかつ線形独立な行のみをもつ（ミニバッチ内の $r$ 個の異なるトークンに対応する）とする。このとき、$\mathbf{U}\mathbf{V}^\top$ のすべての有効な行が単位 $\ell_2$ ノルムをもつことが、該当トークンの出現回数が 1 回であるか $500$ 回であるかによらず成り立つことを示せ。
-    1. `token_emb` を `TinyLM` の Muon パラメータ群に移し、`token_emb` を AdamW 群に残した場合と比べて検証パープレキシティが悪化することを実験的に確かめよ。
+    1. `token_emb` を `TinyLM` の Muon パラメータグループに移し、`token_emb` を AdamW グループに残した場合と比べて検証パープレキシティが悪化することを実験的に確かめよ。
 
 <!--en:cd9d3531-->
 [ディスカッション](https://d2l.discourse.group/t/36764)
@@ -215,7 +215,7 @@ $m \times n$ の隠れ重み行列 $\mathbf{W}$ とその勾配 $\mathbf{G}_t$ �
 [最急降下の幾何構造]{.kicker}
 
 <!--en:06b9879f-->
-1 次テイラー展開 $f(\mathbf{x} + \mathbf{d}) \approx f(\mathbf{x}) + \langle\mathbf{g}, \mathbf{d}\rangle$ のもとで、半径 $\eta > 0$、ノルム $\|\cdot\|$ における最急降下ステップは次の問題を解く（Bernstein & Newhouse, 2024）。
+一次テイラー展開 $f(\mathbf{x} + \mathbf{d}) \approx f(\mathbf{x}) + \langle\mathbf{g}, \mathbf{d}\rangle$ のもとで、半径 $\eta > 0$、ノルム $\|\cdot\|$ における最急降下ステップは次の問題を解く（Bernstein & Newhouse, 2024）。
 
 <!--en:d499e476-->
 - **1. ユークリッド球（$\|\mathbf{d}\|_2 \le \eta$）：**負の勾配 $\mathbf{d}^\star = -\eta\,\frac{\mathbf{g}}{\|\mathbf{g}\|_2}$ の方向で最小化される（**SGD** の方向）
@@ -268,7 +268,7 @@ $m \times n$ の隠れ重み行列 $\mathbf{W}$ とその勾配 $\mathbf{G}_t$ �
 [前処理行列の統一的視点]{.kicker}
 
 <!--en:22e5bdca-->
-| 更新に対するノルム制約 | 最急降下方向 | 線形化減少量 | 適したパラメータ群 |
+| 更新に対するノルム制約 | 最急降下方向 | 線形化減少量 | 適したパラメータグループ |
 
 <!--en:4e1b7052-->
 | **ユークリッド球（$\|\mathbf{d}\|_2 \le \eta$）** | $-\eta\,\mathbf{g}/\|\mathbf{g}\|_2$ | $\eta\,\|\mathbf{g}\|_2$ | 非構造化ベクトル（SGD） |
@@ -280,7 +280,7 @@ $m \times n$ の隠れ重み行列 $\mathbf{W}$ とその勾配 $\mathbf{G}_t$ �
 | **スペクトルノルム（$\|\Delta\mathbf{W}\|_2 \le \eta$）** | $-\eta\,\mathbf{U}\mathbf{V}^\top$ | $\eta\,\|\mathbf{G}\|_* = \eta\sum_i \sigma_i$ | 密な 2 次元隠れ射影行列（Muon） |
 
 <!--en:dab4bb0b-->
-- **Muon は記憶なしの Shampoo**：**Shampoo**（Gupta et al., 2018）は左右のグラム行列 $\mathbf{L}_t = \sum_{s \le t}\mathbf{G}_s\mathbf{G}_s^\top$ と $\mathbf{R}_t = \sum_{s \le t}\mathbf{G}_s^\top\mathbf{G}_s$ を蓄積し、$\mathbf{L}_t^{-1/4}\mathbf{G}_t\mathbf{R}_t^{-1/4}$ により前処理する。単一の行列 $\mathbf{G} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ で評価すると次式が成り立つ。
+- **Muon は記憶なしの Shampoo：Shampoo**（Gupta et al., 2018）は左右のグラム行列 $\mathbf{L}_t = \sum_{s \le t}\mathbf{G}_s\mathbf{G}_s^\top$ と $\mathbf{R}_t = \sum_{s \le t}\mathbf{G}_s^\top\mathbf{G}_s$ を蓄積し、$\mathbf{L}_t^{-1/4}\mathbf{G}_t\mathbf{R}_t^{-1/4}$ により前処理する。単一の行列 $\mathbf{G} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ で評価すると次式が成り立つ。
   $$(\mathbf{G}\mathbf{G}^\top)^{-1/4}\,\mathbf{G}\,(\mathbf{G}^\top\mathbf{G})^{-1/4} = \mathbf{U}\boldsymbol{\Sigma}^{-1/2}\mathbf{U}^\top \cdot \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top \cdot \mathbf{V}\boldsymbol{\Sigma}^{-1/2}\mathbf{V}^\top = \mathbf{U}\mathbf{V}^\top$$
 
 <!--en:0dd6c57f-->
@@ -360,7 +360,7 @@ $m \times n$ の隠れ重み行列 $\mathbf{W}$ とその勾配 $\mathbf{G}_t$ �
 - **なぜ $0.2\sqrt{\max(m, n)}$ を掛けるのか：**$\text{RMS}(\mathbf{U}\mathbf{V}^\top) = 1/\sqrt{\max(m,n)}$ であるため、この係数によって要素ごとのステップ RMS が **$0.2\,\eta$** となり、AdamW と一致して単一の $\eta$ と $\lambda$ を共有できる
 
 <!--en:757b8914-->
-::: {.slide title="ゼロからの Muon の実装"}
+::: {.slide title="Muon のスクラッチ実装"}
 
 <!--en:a4fbb6b9-->
 [コード実装]{.kicker}
@@ -397,7 +397,7 @@ $m \times n$ の隠れ重み行列 $\mathbf{W}$ とその勾配 $\mathbf{G}_t$ �
 ::: {.slide title="高学習率での安定性：3× 高い学習率で訓練可能な Muon+AdamW"}
 
 <!--en:ad21732d-->
-[実用可能な学習率の範囲]{.kicker}
+[使用可能な学習率範囲]{.kicker}
 
 <!--en:9d986920-->
 - **AdamW の学習率スイープ：**
@@ -405,7 +405,7 @@ $m \times n$ の隠れ重み行列 $\mathbf{W}$ とその勾配 $\mathbf{G}_t$ �
 
 <!--en:921a2dde-->
 - **Muon + AdamW ハイブリッドのスイープ：**
-  - すべての隠れ行列の更新のスペクトルノルムを抑えることで、ハイブリッドは $\eta = 0.03$ でも訓練可能であり続け（検証損失は約 $1.67$）、実用可能な学習率の上限を $3\times$ 押し上げる
+  - すべての隠れ行列の更新のスペクトルノルムを抑えることで、ハイブリッドは $\eta = 0.03$ でも訓練可能であり続け（検証損失は約 $1.67$）、使用可能な学習率範囲の上限を $3\times$ 押し上げる
 
 <!--en:8b35c6c5-->
 ::: {.slide title="長時間の事前学習への Muon のスケーリングと QK-Clip"}
@@ -423,7 +423,7 @@ $m \times n$ の隠れ重み行列 $\mathbf{W}$ とその勾配 $\mathbf{G}_t$ �
 - **2. 双線形 QK-Clip：**アテンションロジット $\mathbf{q}^\top\mathbf{k} = \mathbf{x}^\top\mathbf{W}_Q^\top\mathbf{W}_K\mathbf{x}$ は 2 つの行列の積であるため、$\mathbf{W}_Q, \mathbf{W}_K$ を最大ロジットが $100$ を超えたときに再スケーリングしてソフトマックスの飽和を防ぐ
 
 <!--en:3ef29bd6-->
-::: {.slide title="理解度チェック：スペクトルノルム・5 次多項式・RMS スケール"}
+::: {.slide title="概念チェック：スペクトルノルム・5 次多項式・RMS スケール"}
 
 <!--en:929b7671-->
 [理解度チェック]{.kicker}
@@ -441,7 +441,7 @@ Muon の設計に関する各問いについて、正確な数値を求めよ。
 3. **3 ステップ対 5 ステップのニュートン・シュルツ到達範囲：**5 次多項式の初期の傾き $p'(0) = 3.4445$ のもとで、正規化特異値 $\sigma / \|\mathbf{G}\|_F$ が $0.68$ に到達するには、反復 $3$ 回と $5$ 回のそれぞれで少なくともどの程度の大きさが必要か。
 
 <!--en:de3e4419-->
-::: {.slide title="理解度チェック：スペクトルノルム・5 次多項式・RMS スケール（解答）"}
+::: {.slide title="概念チェック：スペクトルノルム・5 次多項式・RMS スケール（解答）"}
 
 <!--en:929b7671-2-->
 [理解度チェック]{.kicker}

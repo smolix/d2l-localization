@@ -92,10 +92,10 @@ $\mathbf x_0$ において、この写像の値は $\mathbf f(\mathbf x_0)=(0.97
 ### 行列積としての合成
 
 <!--en:58801f19-->
-**命題（連鎖律）** *$\mathbf f:\mathbb R^n\to\mathbb R^p$ が $\mathbf x$ で微分可能であり、$\mathbf g:\mathbb R^p\to\mathbb R^m$ が $\mathbf f(\mathbf x)$ で微分可能であれば、合成写像 $\mathbf g\circ\mathbf f$ は $\mathbf x$ で微分可能であり、次式が成り立つ。*
+**命題（連鎖律）。** *$\mathbf f:\mathbb R^n\to\mathbb R^p$ が $\mathbf x$ で微分可能であり、$\mathbf g:\mathbb R^p\to\mathbb R^m$ が $\mathbf f(\mathbf x)$ で微分可能であれば、合成写像 $\mathbf g\circ\mathbf f$ は $\mathbf x$ で微分可能であり、次式が成り立つ。*
 
 <!--en:70d285b2-->
-**証明** $\mathbf y=\mathbf f(\mathbf x)$、$\mathbf A=\mathbf J_{\mathbf f}(\mathbf x)$、$\mathbf B=\mathbf J_{\mathbf g}(\mathbf y)$ とおく。基本的な考え方は、単に $\mathbf f$ の線形モデルを $\mathbf g$ の線形モデルに代入することである。:eqref:`eq_mdl-jacobian-linearization` より、$\mathbf f(\mathbf x+\boldsymbol\delta)=\mathbf y+\mathbf A\boldsymbol\delta +o(\|\boldsymbol\delta\|)$ が成り立つ。この変位を $\boldsymbol\eta=\mathbf A\boldsymbol\delta+o(\|\boldsymbol\delta\|)$ とおき、$\mathbf g$ に渡すと次式を得る。
+**証明。** $\mathbf y=\mathbf f(\mathbf x)$、$\mathbf A=\mathbf J_{\mathbf f}(\mathbf x)$、$\mathbf B=\mathbf J_{\mathbf g}(\mathbf y)$ とおく。基本的な考え方は、単に $\mathbf f$ の線形モデルを $\mathbf g$ の線形モデルに代入することである。:eqref:`eq_mdl-jacobian-linearization` より、$\mathbf f(\mathbf x+\boldsymbol\delta)=\mathbf y+\mathbf A\boldsymbol\delta +o(\|\boldsymbol\delta\|)$ が成り立つ。この変位を $\boldsymbol\eta=\mathbf A\boldsymbol\delta+o(\|\boldsymbol\delta\|)$ とおき、$\mathbf g$ に渡すと次式を得る。
 
 <!--en:f9e388d4-->
 2 つ目の等号は 2 つの事実に基づいている。第 1 に、$o(\|\boldsymbol\delta\|)$ の剰余項に定数行列 $\mathbf B$ を掛けても $o(\|\boldsymbol\delta\|)$ のままである。第 2 に、$\|\boldsymbol\eta\|\le\|\mathbf A\|\,\|\boldsymbol\delta\|+o(\|\boldsymbol\delta\|)$ は $\|\boldsymbol\delta\|$ の定数倍で上から抑えられるため、剰余項 $o(\|\boldsymbol\eta\|)$（$\mathbf g$ の展開に現れる項）もまた $o(\|\boldsymbol\delta\|)$ となる。純粋に代数的ではないステップはここだけである。したがって $\boldsymbol\delta$ の係数は :eqref:`eq_mdl-jacobian-linearization` を満たす行列となり、一意性により合成写像のヤコビ行列 $\mathbf J_{\mathbf g\circ\mathbf f}=\mathbf B\mathbf A$ に一致する。$\blacksquare$
@@ -140,7 +140,7 @@ $\mathbf x_0$ において、この写像の値は $\mathbf f(\mathbf x_0)=(0.97
 行列積は結合法則を満たすため、積 :eqref:`eq_mdl-jacobian-product` はどのような順序で括弧を付けても厳密に同じ行列になる。しかし、括弧の付け方によって計算コストにはネットワークの幅に比例して拡大するほどの莫大な差が生じる。訓練で求めたいのはスカラー損失 $\ell$ の勾配であるため、連鎖の左端は行ベクトル、すなわち $1\times h$ のヤコビ行列 $\mathbf u^\top=\partial\ell/\partial\mathbf h_K$（最終層の出力 $\mathbf h_K$ に関する損失のヤコビ行列）から始まる。左から順に掛けていけば、中間結果は常に行ベクトルのまま保たれ、すべてのステップが行列・ベクトル積になる。反対に右から掛けていくと、最後にようやく行ベクトルが掛けられるまで、高コストな行列・行列積をずっと作り続けることになる。低コストな順序とは、すべてのステップを行列・ベクトル積に保つ順序である。
 
 <!--en:4106138b-->
-演算回数を簡単に数えれば、この差は具体的になる。$\mathbf u^\top\mathbf J_3\mathbf J_2\mathbf J_1$ の各因子の形状を $1\times h$、$h\times h$、$h\times h$、$h\times n$ とし、$h=n=1000$ とおく。なお、$p\times q$ 行列と $q\times r$ 行列の積には $pqr$ 回の乗算を要する。左から掛ける場合、3 回の行列・ベクトル積を行うため、乗算回数は合計 $h^2+h^2+hn=3\times10^6$ 回である。右から掛ける場合、$\mathbf J_2\mathbf J_1$ と続く $\mathbf J_3(\mathbf J_2\mathbf J_1)$ の計算にそれぞれ $h^2n=10^9$ 回の乗算を要し、最後の $\mathbf u^\top$ との積で $hn=10^6$ 回が加わって合計 $2.001\times10^9$ 回となる。300 万回対 20 億回であり、約 $670$ 倍、すなわち $2h/3$ 倍の差がある（:numref:`fig_mdl-cal-jacobian-chain-order`）。
+演算回数を簡単に数えれば、この差は具体的になる。$\mathbf u^\top\mathbf J_3\mathbf J_2\mathbf J_1$ の各因子の形状を $1\times h$、$h\times h$、$h\times h$、$h\times n$ とし、$h=n=1000$ とおく。なお、$p\times q$ 行列と $q\times r$ 行列の積には $pqr$ 回の乗算を要する。左から掛ける場合、行列・ベクトル積を 3 回計算するため、乗算回数は合計 $h^2+h^2+hn=3\times10^6$ 回である。右から掛ける場合、$\mathbf J_2\mathbf J_1$ と続く $\mathbf J_3(\mathbf J_2\mathbf J_1)$ の計算にそれぞれ $h^2n=10^9$ 回の乗算を要し、最後の $\mathbf u^\top$ との積で $hn=10^6$ 回が加わって合計 $2.001\times10^9$ 回となる。300 万回対 20 億回であり、約 $670$ 倍、すなわち $2h/3$ 倍の差がある（:numref:`fig_mdl-cal-jacobian-chain-order`）。
 
 <!--en:c504c6ba-->
 ![$\mathbf u^\top\mathbf J_3\mathbf J_2\mathbf J_1$（$h=n=1000$）に対する 2 通りの計算順序。左から掛けると中間結果はすべて $1\times h$ の行となり、各ステップが行列・ベクトル積となって乗算は $3\times10^6$ 回で済む。右から掛けると最初の 2 ステップがそれぞれ $10^9$ 回の乗算を要する行列・行列積になる。コストを決めるのは深さではなく形状である。](../img/mdl-cal-jacobian-chain-order.svg)
@@ -200,16 +200,16 @@ $df$ を $\langle\mathbf M,d\mathbf x\rangle$ の形に整理するには、も�
 ネットワークの内部では、層 $\mathbf Y=\mathbf F(\mathbf X)$ はスカラー損失 $\ell$ に至る長い計算の 1 ステップである。その完全なヤコビ行列を作るのは現実的ではない。$1000\times1000$ の重み行列を $1000$ 個の例からなるミニバッチに適用すると、$10^6$ 個の出力が $10^6$ 個の重みから生成されるため、重みに関する出力のヤコビ行列は $10^{12}$ 個もの成分を持つことになる。幸い、誤差逆伝播法が必要とする量ははるかに少ない。層がすべきことは、自身の出力に関する損失の勾配を、入力と重みに関する勾配へと変換することだけである。:numref:`subsec_mdl-backpropagation` に従い、$\bar{\mathbf Y}=\nabla_{\mathbf Y}\ell$ と書いて $\mathbf Y$ の随伴変数（adjoint）を表す。これは $\mathbf Y$ と同じ形状の行列であり、$\mathbf Y$ の各成分に関する損失の全微分を保持する。
 
 <!--en:04dfef0b-->
-**命題（層の逆伝播則）** *$\mathbf Y=\mathbf F(\mathbf X)$ が $\mathbf X$ で微分可能であり、$\ell$ が $\mathbf Y$ の微分可能なスカラー関数であるとする。このとき、$\bar{\mathbf X}$（合成関数 $\ell(\mathbf F(\mathbf X))$ の随伴変数）は、次式を満たす一意な行列である。*
+**命題（層の逆伝播則）。** *$\mathbf Y=\mathbf F(\mathbf X)$ が $\mathbf X$ で微分可能であり、$\ell$ が $\mathbf Y$ の微分可能なスカラー関数であるとする。このとき、$\bar{\mathbf X}$（合成関数 $\ell(\mathbf F(\mathbf X))$ の随伴変数）は、次式を満たす一意な行列である。*
 
 <!--en:601c1b10-->
 *ここで、$d\mathbf Y$ は $\mathbf F$ において $d\mathbf X$ が引き起こす一次の変化である。*
 
 <!--en:4c2f99ea-->
-**証明** 連鎖律 :eqref:`eq_mdl-jacobian-chain` により（行列を平坦化したベクトルとみなせば）、合成関数の線形部分は、$\ell$ の線形部分を $\mathbf F$ の線形部分に適用したものとなり、$d\ell=\langle\bar{\mathbf Y},d\mathbf Y\rangle$ が成り立つ。$d\mathbf Y$ は $d\mathbf X$ に関して線形であるため、$d\ell$ もそうであり、$\langle\mathbf M,d\mathbf X\rangle$ の形で一意な行列 $\mathbf M$ を用いて表せる。:eqref:`eq_mdl-differential-rule` より、$\mathbf M=\bar{\mathbf X}$ である。$\blacksquare$
+**証明。**連鎖律 :eqref:`eq_mdl-jacobian-chain` により（行列を平坦化したベクトルとみなせば）、合成関数の線形部分は、$\ell$ の線形部分を $\mathbf F$ の線形部分に適用したものとなり、$d\ell=\langle\bar{\mathbf Y},d\mathbf Y\rangle$ が成り立つ。$d\mathbf Y$ は $d\mathbf X$ に関して線形であるため、$d\ell$ もそうであり、$\langle\mathbf M,d\mathbf X\rangle$ の形で一意な行列 $\mathbf M$ を用いて表せる。:eqref:`eq_mdl-differential-rule` より、$\mathbf M=\bar{\mathbf X}$ である。$\blacksquare$
 
 <!--en:cafb61c0-->
-実際には、この命題の適用は移動則の適用に帰着する。$d\mathbf y=\mathbf J\,d\mathbf x$ を満たすベクトル層に対しては、$\langle\bar{\mathbf y},\mathbf J\,d\mathbf x\rangle=\langle\mathbf J^\top\bar{\mathbf y},d\mathbf x\rangle$ となるため、$\bar{\mathbf x}=\mathbf J^\top\bar{\mathbf y}$ を得る。すなわち、層の逆伝播則はその線形化の転置にほかならない。線形変換の転置は随伴（adjoint）とも呼ばれ、随伴変数という名称はこれに由来する。$\bar{\mathbf x}^\top=\bar{\mathbf y}^\top\mathbf J$ と書き直せば、これは :eqref:`eq_mdl-jacobian-product` を左から右へ掛ける順序の 1 ステップそのものである。行ベクトルとヤコビ行列の積は*ベクトル・ヤコビ行列積*（vector–Jacobian product）と呼ばれる。この命題により、行列変数に対してもヤコビ行列を一度も作ることなくこれを計算できる。
+実際には、この命題の適用は移動則の適用に帰着する。$d\mathbf y=\mathbf J\,d\mathbf x$ を満たすベクトル層に対しては、$\langle\bar{\mathbf y},\mathbf J\,d\mathbf x\rangle=\langle\mathbf J^\top\bar{\mathbf y},d\mathbf x\rangle$ となるため、$\bar{\mathbf x}=\mathbf J^\top\bar{\mathbf y}$ を得る。すなわち、層の逆伝播則はその線形化の転置にほかならない。線形変換の転置は随伴とも呼ばれ、随伴変数という名称はこれに由来する。$\bar{\mathbf x}^\top=\bar{\mathbf y}^\top\mathbf J$ と書き直せば、これは :eqref:`eq_mdl-jacobian-product` を左から右へ掛ける順序の 1 ステップそのものである。行ベクトルとヤコビ行列の積は*ベクトル・ヤコビ行列積*（vector–Jacobian product）と呼ばれる。この命題により、行列変数に対してもヤコビ行列を一度も作ることなくこれを計算できる。
 
 <!--en:0eaf380a-->
 深層学習で最も頻繁に現れる導関数は、行列積の導関数である。ミニバッチを処理するか単一のベクトルを処理するかによって重みはデータの右側または左側に置かれるため、両方の配置をまとめて導出しよう。1 行に 1 つの例を並べたミニバッチ $\mathbf X\in\mathbb R^{n\times d}$（本文全体の規約）に重み行列 $\mathbf W\in\mathbb R^{d\times q}$ を掛けると、$\mathbf Y=\mathbf X\mathbf W$ が得られる。積の微分法則より $d\mathbf Y=d\mathbf X\,\mathbf W+\mathbf X\,d\mathbf W$ となり、移動則によって内積は変数ごとの項に分解される。すなわち $\langle\bar{\mathbf Y},d\mathbf X\,\mathbf W\rangle+\langle\bar{\mathbf Y},\mathbf X\,d\mathbf W\rangle =\langle\bar{\mathbf Y}\mathbf W^\top,d\mathbf X\rangle+\langle\mathbf X^\top\bar{\mathbf Y},d\mathbf W\rangle$ であり、両方の係数を読み取ると次式を得る。
@@ -297,7 +297,7 @@ $\bar{\mathbf x}$ は先ほど求めたヤコビ行列の行 $(2,4)$ の転置�
    :exlabel:`ex_mdl-matrix-calculus-relu-jacobian`
 
 <!--en:2d87440b-->
-1. [code] **最小コストの連鎖順序。**● :eqref:`eq_mdl-jacobian-product` より、$K$ 個の写像の連鎖のヤコビ行列は $\mathbf J_K\cdots\mathbf J_1$（ただし $\mathbf J_k\in\mathbb R^{d_k\times d_{k-1}}$）である。$p\times q$ 行列と $q\times r$ 行列の乗算には $pqr$ 回の乗算を要する。
+1. [code] **最小コストの連鎖順序。** ● :eqref:`eq_mdl-jacobian-product` より、$K$ 個の写像の連鎖のヤコビ行列は $\mathbf J_K\cdots\mathbf J_1$（ただし $\mathbf J_k\in\mathbb R^{d_k\times d_{k-1}}$）である。$p\times q$ 行列と $q\times r$ 行列の乗算には $pqr$ 回の乗算を要する。
     1. 右から掛ける順方向順序のコストと、左から掛ける逆方向順序のコストを、$d_0,\ldots,d_K$ の関数として表せ。広い層と狭い層が交互に並ぶ写像 $(d_0,\ldots,d_4)=(1000,10,1000,10,1000)$ に対して両者を評価し、本節で求めた $(1\times h)(h\times h)(h\times h)(h\times n)$ の演算回数と比較せよ。
     1. 部分連鎖 $\mathbf J_j\cdots\mathbf J_i$ 上の動的計画法によって最小コストの括弧の付け方を求めるプログラムを書き、(a) の次元に対して実行せよ。どの順序が選ばれ、(a) の 2 つの順序のうち優れた方と比べてどれだけ低コストになるか。
     1. スカラー出力 $d_K=1$ の場合について、数千個のランダムな次元ベクトル（$K$ は $2$ から $6$ の範囲とし、$d_0,\ldots,d_{K-1}$ の各成分を $\{1,\ldots,10\}$ から一様に抽出する）上で最適順序と逆方向順序を比較せよ。逆方向以外の順序の方が低コストになる次元ベクトルを特徴づけよ。
@@ -343,13 +343,13 @@ $\bar{\mathbf x}$ は先ほど求めたヤコビ行列の行 $(2,4)$ の転置�
     1. 自動微分で計算したヤコビ行列（ランダムな $\mathbf x\in\mathbb R^5$ に対するもの）と照合して (a) と 2 つの零ベクトルを確認し、$\mathbf J$ の固有値を出力せよ。
 
 <!--en:d89dd310-->
-1. **対数行列式の勾配。**● 正規化フロー :cite:`rezende2015variational` は、確率ベクトル $\mathbf X$ を可逆な層に順に通すモデルである。1 つの層 $\mathbf Y=\mathbf g(\mathbf X)$ に対して、$\mathbf Y$ の点 $\mathbf g(\mathbf x)$ における対数密度は、密度の変数変換の公式より $\log p_{\mathbf X}(\mathbf x)-\log|\det\mathbf J_{\mathbf g}(\mathbf x)|$ となる。線形層 $\mathbf x\mapsto\mathbf A\mathbf x$ では補正項が $-\log|\det\mathbf A|$ となるため、最尤法による訓練では $\log|\det\mathbf A|$ を $\mathbf A$ に関して微分する。
+1. **対数行列式の勾配。** ● 正規化フロー :cite:`rezende2015variational` は、確率ベクトル $\mathbf X$ を可逆な層に順に通すモデルである。1 つの層 $\mathbf Y=\mathbf g(\mathbf X)$ に対して、$\mathbf Y$ の点 $\mathbf g(\mathbf x)$ における対数密度は、密度の変数変換の公式より $\log p_{\mathbf X}(\mathbf x)-\log|\det\mathbf J_{\mathbf g}(\mathbf x)|$ となる。線形層 $\mathbf x\mapsto\mathbf A\mathbf x$ では補正項が $-\log|\det\mathbf A|$ となるため、最尤法による訓練では $\log|\det\mathbf A|$ を $\mathbf A$ に関して微分する。
     1. $\det(\mathbf I+t\mathbf M)$ を $t$ の一次まで展開し、$\det(\mathbf A+d\mathbf A)=\det\mathbf A\,\det(\mathbf I+\mathbf A^{-1}d\mathbf A)$ を用いて、ヤコビの公式 $d\det\mathbf A=\det\mathbf A\,\operatorname{tr}(\mathbf A^{-1}d\mathbf A)$ を可逆行列 $\mathbf A$ に対して導け。さらに :eqref:`eq_mdl-differential-rule` を用いて $\nabla_{\mathbf A}\log|\det\mathbf A|=\mathbf A^{-\top}$ を導け。なぜ $\det\mathbf A$ の符号は無関係なのか。
     1. ランダムな $3\times3$ の可逆行列上で、`np.linalg.slogdet` の中心差分によってこの恒等式を確認せよ。
     1. $\mathbf A$ が特異行列に近づくとき、勾配のノルムはどう振る舞うか。これは、重み行列がほぼ特異になったフロー層に対して何を意味するか。
 
 <!--en:7e8e86cf-->
-1. **スペクトルノルムの勾配。**● スペクトル正規化 :cite:`Miyato.Kataoka.Koyama.ea.2018` は、ネットワークの各重み行列 $\mathbf W$ をその最大特異値 $\sigma_1(\mathbf W)$ で割る手法であり、訓練では $\sigma_1$ を微分することになる。
+1. **スペクトルノルムの勾配。** ● スペクトル正規化 :cite:`Miyato.Kataoka.Koyama.ea.2018` は、ネットワークの各重み行列 $\mathbf W$ をその最大特異値 $\sigma_1(\mathbf W)$ で割る手法であり、訓練では $\sigma_1$ を微分することになる。
     1. $\mathbf S$ を単純固有値 $\lambda$ と単位固有ベクトル $\mathbf q$ を持つ実対称行列とし、これを $\mathbf S+t\mathbf E$（$\mathbf E$ は対称行列）へ摂動させる。$\lambda(t)$ と $\mathbf q(t)$（$(\mathbf S+t\mathbf E)\mathbf q=\lambda\mathbf q$ と $\mathbf q^\top\mathbf q=1$ で定まる関数）は $t=0$ の近傍で微分可能であるとしてよい（$\lambda$ が単純固有値であるため陰関数定理から従う）。両式を $t=0$ で微分してヘルマン・ファインマンの定理 $\lambda'(0)=\mathbf q^\top\mathbf E\,\mathbf q$ を示し、$\nabla_{\mathbf S}\lambda$ を内積 $\operatorname{tr}(\mathbf A^\top\mathbf B)$ の下で求めよ。
     1. (a) を $\sigma_1(\mathbf W)^2=\lambda_{\max}(\mathbf W^\top\mathbf W)$ に適用し、$\nabla_{\mathbf W}\sigma_1=\mathbf u_1\mathbf v_1^\top$ が（$\sigma_1>0$ が単純であるとき）成り立つことを示せ。ここで $\mathbf u_1$ と $\mathbf v_1$ は上位の左特異ベクトルと右特異ベクトルである。なぜ $\sigma_1>0$ が必要なのか。$\mathbf W=\mathbf w\in\mathbb R^{n\times1}$ を $\mathbf w=\mathbf 0$ の近傍で考察せよ。NumPy でランダムな $5\times3$ 行列上の中心差分によってこの公式を確認せよ。
     1. $\sigma_1(\mathbf I+t\operatorname{diag}(1,-1))$ を正負両符号の小さな $t$ に対して計算せよ。$\sigma_1$ は $2\times2$ 単位行列において微分可能か。また、そこでは (a) のどの仮定が破れているか。
@@ -378,7 +378,7 @@ $\bar{\mathbf x}$ は先ほど求めたヤコビ行列の行 $(2,4)$ の転置�
 - **転置バグの危険性：**正方の重み行列で転置が抜けても形状エラーは出ないが、全微分法ならこれを防げる
 
 <!--en:13c16d9b-->
-::: {.slide title="ヤコビ行列：ベクトル関数の最良線形写像"}
+::: {.slide title="ヤコビ行列：ベクトル関数の最良線形変換"}
 
 <!--en:d4577a42-->
 [定義と成分]{.kicker}
@@ -649,7 +649,7 @@ $K$ 層のネットワーク $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \math
 ロジット $\mathbf{z} = (1, -0.5, 2)^\top$ において、ソフトマックスのヤコビ行列は 1 つのゼロ固有値（方向 $\mathbf{1}$）と 2 つの正の固有値を持ち、正規化されていないツーホットターゲット $\mathbf{y} = (1, 1, 0)^\top$（$\sum_i y_i = 2$）の勾配は $2\mathbf{p} - \mathbf{y}$ となって $\mathbf{p} - \mathbf{y}$ にはならない。
 
 <!--en:43215298-->
-::: {.slide title="理解度チェック：行列微分"}
+::: {.slide title="概念チェック：行列微分"}
 
 <!--en:b6d9a92f-->
 [復習と演習]{.kicker}
@@ -691,7 +691,7 @@ $K$ 層のネットワーク $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \math
 | **ベクトル写像の線形化** | $\mathbf{y} = \mathbf{f}(\mathbf{x}) : \mathbb{R}^n \to \mathbb{R}^m$ | $\mathbf{f}(\mathbf{x}+\boldsymbol{\delta}) \approx \mathbf{f}(\mathbf{x}) + \mathbf{J}_{\mathbf{f}}\boldsymbol{\delta}$、$[\mathbf{J}_{\mathbf{f}}]_{ij} = \frac{\partial f_i}{\partial x_j}$ |
 
 <!--en:f36a3421-->
-| **連鎖律と VJP の順序** | $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf{f}_1$ | $\mathbf{u}^\top\mathbf{J} = ((\mathbf{u}^\top\mathbf{J}_K)\cdots)\mathbf{J}_1$（$O(Kh^2)$ 対 右から左の $O(Kh^3)$） |
+| **連鎖律と VJP の順序** | $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf{f}_1$ | $\mathbf{u}^\top\mathbf{J} = ((\mathbf{u}^\top\mathbf{J}_K)\cdots)\mathbf{J}_1$（$O(Kh^2)$ 対右から左の $O(Kh^3)$） |
 
 <!--en:9008e8e7-->
 | **全微分と移動則** | $df = \langle \nabla_{\mathbf{X}}f, d\mathbf{X}\rangle = \operatorname{tr}((\nabla_{\mathbf{X}}f)^\top d\mathbf{X})$ | $\langle \mathbf{A}, \mathbf{B}\mathbf{C}\rangle = \langle \mathbf{B}^\top\mathbf{A}, \mathbf{C}\rangle$ $= \langle \mathbf{A}\mathbf{C}^\top, \mathbf{B}\rangle$ |

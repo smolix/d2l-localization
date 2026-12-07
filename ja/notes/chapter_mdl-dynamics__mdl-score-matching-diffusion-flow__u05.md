@@ -1,0 +1,8 @@
+- `ca210c8e`: Add standard space after bold exercise title matching all other Chapter 38 exercises
+- `16a83b42`: Add standard space after bold exercise title and replace translationese '行え' with '試せ' (§6, §7.3)
+- `73e4404d`: Add standard space before difficulty marker '●' matching all other Chapter 38 exercises
+- `f6fde0c2`: Add standard space before difficulty marker '●' matching all other Chapter 38 exercises
+- `5a8efb9c`: Add standard space before difficulty marker '●' matching all other Chapter 38 exercises
+- `ca7f414d`: Add standard space before difficulty marker '●' matching all other Chapter 38 exercises
+- `3eeb069e`: Add standard space before difficulty marker '●●' matching all other Chapter 38 exercises
+- `eef13283`: Add standard space before difficulty marker '●●' matching all other Chapter 38 exercises

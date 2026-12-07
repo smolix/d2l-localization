@@ -1,0 +1,3 @@
+- `e5fa1b8d`: §6: use textbook imperative 考えよ in exercises; Exercise formatting: add space before difficulty marker ●
+- `468cec61`: Exercise formatting: add space before difficulty marker ●
+- `1f7c36d7`: Exercise formatting: add space before difficulty marker ●

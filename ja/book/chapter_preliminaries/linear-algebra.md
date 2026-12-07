@@ -334,7 +334,7 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 - **線形写像と非線形写像の交互適用：**すべての全結合層・畳み込み層・アテンション層は、**線形変換**（$\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$）と**非線形な活性化**を交互に繰り返す
 
 <!--en:4d810f12-->
-- **単一ベクトルからハードウェアバッチへ：**平坦化した $256$ 枚の Fashion-MNIST 画像を $\mathbf{X} \in \mathbb{R}^{256 \times 784}$ に、$10$ 個のクラステンプレートを $\mathbf{W} \in \mathbb{R}^{784 \times 10}$ にまとめると、$256$ 件の評価を GPU の Tensor Cores 上で **1 回の行列積**として実行できる
+- **単一ベクトルからハードウェアバッチへ：**平坦化した $256$ 枚の Fashion-MNIST 画像を $\mathbf{X} \in \mathbb{R}^{256 \times 784}$ に、$10$ 個のクラステンプレートを $\mathbf{W} \in \mathbb{R}^{784 \times 10}$ にまとめると、$256$ 件の評価を GPU の Tensor Core 上で **1 回の行列積**として実行できる
 
 <!--en:3eae8dd3-->
 - **予測可能な形状とコスト：**出力形状 $(256, 10)$ と演算量（$2 \times 256 \times 784 \times 10 \approx 4.0 \times 10^6\text{ FLOPs}$）は実行前に確定する
@@ -388,7 +388,7 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 [リダクション]{.kicker}
 
 <!--en:5350aca3-->
-- リダクション（`.sum()`、`.mean()`）は選択した軸に沿って要素を集約し、**その軸を形状から取り除く**。
+- リダクション（`.sum()`、`.mean()`）は選択した軸に沿って要素を集約し、**その軸を形状から取り除く**
   - **全軸（`A.sum()`）：**`(2, 3) -> ()` へと集約され、スカラーになる
   - **行方向（`axis=0`）：**$c_j = \sum_{i=1}^m a_{ij}$ により形状 **`(3,)`** の列和が残る
   - **列方向（`axis=1`）：**$r_i = \sum_{j=1}^n a_{ij}$ により形状 **`(2,)`** の行和が残る
@@ -415,7 +415,7 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 [内積]{.kicker}
 
 <!--en:7f04b0d4-->
-- $\mathbf{x}, \mathbf{y} \in \mathbb{R}^d$ に対し、それらの**ドット積**（内積）は対応する座標の積の総和をとる。
+- $\mathbf{x}, \mathbf{y} \in \mathbb{R}^d$ に対し、それらの**ドット積**（内積）は対応する座標の積の総和をとる
   $$\mathbf{x}^\top \mathbf{y} = \langle \mathbf{x}, \mathbf{y} \rangle = \sum_{i=1}^{d} x_i y_i = \|\mathbf{x}\|_2 \|\mathbf{y}\|_2 \cos\theta$$
 
 <!--en:57eda7b1-->
@@ -428,7 +428,7 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 [高次元における角度]{.kicker}
 
 <!--en:5e1a83b4-->
-- ユークリッド長で割ることで、任意の次元 $d$ における**コサイン類似度**を定義する。
+- ユークリッド長で割ることで、任意の次元 $d$ における**コサイン類似度**を定義する
   $$\cos\theta = \frac{\mathbf{x}^\top \mathbf{y}}{\|\mathbf{x}\|_2 \|\mathbf{y}\|_2} \in [-1, 1]$$
 
 <!--en:3a97012c-->
@@ -444,7 +444,7 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 [行列・ベクトル積]{.kicker}
 
 <!--en:d0b78abd-->
-- 行列 $\mathbf{A} \in \mathbb{R}^{m \times n}$ は線形変換 $\mathbb{R}^n \to \mathbb{R}^m$ を定め、相補的な 2 つの見方がある。
+- 行列 $\mathbf{A} \in \mathbb{R}^{m \times n}$ は線形変換 $\mathbb{R}^n \to \mathbb{R}^m$ を定め、相補的な 2 つの見方がある
   1. **行ごとの見方（$m$ 個の並列ドット積）：**$[\mathbf{A}\mathbf{x}]_i = \mathbf{a}_i^\top \mathbf{x}$ は入力 $\mathbf{x}$ を $m$ 個の行テンプレート（$\mathbf{A}$ の各行）へ射影する
   2. **列ごとの見方（基底の結合）：**$\mathbf{A}\mathbf{x} = \sum_{j=1}^n x_j \mathbf{a}_{:,j}$ は $\mathbf{A}$ の列ベクトルを $\mathbf{x}$ の座標で重み付けした線形結合を作る
 
@@ -455,7 +455,7 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 [線形幾何]{.kicker}
 
 <!--en:f40b1d19-->
-- $\mathbf{A}\mathbf{e}_j$ は $j^\textrm{th}$ 列を $\mathbf{A}$ から取り出すため、各列は標準基底ベクトル $\mathbf{e}_1, \mathbf{e}_2$ の行き先を表す。
+- $\mathbf{A}\mathbf{e}_j$ は $j^\textrm{th}$ 列を $\mathbf{A}$ から取り出すため、各列は標準基底ベクトル $\mathbf{e}_1, \mathbf{e}_2$ の行き先を表す
   - **回転・軸方向のスケーリング・せん断**は、破線の単位正方形を $\mathbf{A}\mathbf{e}_1$ と $\mathbf{A}\mathbf{e}_2$ が張る平行四辺形へと変形する
   - ニューラルネットワークの各層にわたって、重み行列 $\mathbf{W}$ は特徴空間を回転・伸縮・射影し、絡み合ったクラスを線形分離可能にする
 
@@ -466,7 +466,7 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 [行列・行列積]{.kicker}
 
 <!--en:44e5aac2-->
-- $\mathbf{A} \in \mathbb{R}^{m \times k}$ と $\mathbf{B} \in \mathbb{R}^{k \times n}$ に対し、$\mathbf{C} = \mathbf{A}\mathbf{B} \in \mathbb{R}^{m \times n}$（`A @ B`）は $mn$ 個の長さ $k$ のドット積を計算する。
+- $\mathbf{A} \in \mathbb{R}^{m \times k}$ と $\mathbf{B} \in \mathbb{R}^{k \times n}$ に対し、$\mathbf{C} = \mathbf{A}\mathbf{B} \in \mathbb{R}^{m \times n}$（`A @ B`）は $mn$ 個の長さ $k$ のドット積を計算する
   $$c_{ij} = \mathbf{a}_i^\top \mathbf{b}_{:,j} = \sum_{l=1}^{k} a_{il}\, b_{lj}$$
 
 <!--en:14b7fe90-->
@@ -488,13 +488,13 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 - **$O(n^2)$ バイト対 $O(n^3)$ FLOPs：**要素ごとの演算（$0.33\text{ FLOP/el}$）や単一ベクトルの行列・ベクトル積（$2\text{ FLOP/el}$）は HBM 帯域幅がボトルネックになる
 
 <!--en:652c5047-->
-- **バッチ化する理由：**複数のベクトルを行列積 $\mathbf{X}\mathbf{W}$ にまとめると演算密度が $O(n)$ に高まり（$2{,}730\text{ FLOP/el}$、$n=4096$ の場合）、GPU の Tensor Cores を使い切れる
+- **バッチ化する理由：**複数のベクトルを行列積 $\mathbf{X}\mathbf{W}$ にまとめると演算密度が $O(n)$ に高まり（$2{,}730\text{ FLOP/el}$、$n=4096$ の場合）、GPU の Tensor Core を使い切れる
 
 <!--en:8631da31-->
-::: {.slide title="理解度チェック：リダクション・ブロードキャスト・行列積の形状予測"}
+::: {.slide title="概念チェック：リダクション・ブロードキャスト・行列積の形状予測"}
 
 <!--en:929b7671-->
-[理解度の確認]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:2d84dbac-->
 平坦化したミニバッチ `X`（形状 `(256, 784)`）と、行ごとに格納された重み行列 `W_T`（形状 `(10, 784)`）が与えられたとする。
@@ -512,13 +512,13 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 **解答：**
 
 <!--en:1039b8e9-->
-1. 内側の次元 $784 \neq 10$ が不一致であるため失敗する。**`X @ W_T.T`** で転置すれば `(256, 784) @ (784, 10) -> (256, 10)` と揃う
+1. 内側の次元 $784 \neq 10$ が不一致であるため失敗する。**`X @ W_T.T`** で転置すれば `(256, 784) @ (784, 10) -> (256, 10)` と揃う。
 
 <!--en:e627917e-->
-2. `X.sum(axis=0)` の形状は **`(784,)`**（ピクセルごとの合計）、`X.sum(axis=1, keepdims=True)` の形状は **`(256, 1)`**（画像ごとの合計）
+2. `X.sum(axis=0)` の形状は **`(784,)`**（ピクセルごとの合計）、`X.sum(axis=1, keepdims=True)` の形状は **`(256, 1)`**（画像ごとの合計）。
 
 <!--en:4c5a1955-->
-3. **暗黙のブロードキャストバグ：**`X.mean(axis=1)` の形状は `(784,)` であり、右詰めされて `(1, 784)` となり、エラーを出さずに*画像 $j$ の平均をすべての画像のピクセル $j$ から*引いてしまう
+3. **暗黙のブロードキャストバグ：**`X.mean(axis=1)` の形状は `(784,)` であり、右詰めされて `(1, 784)` となり、エラーを出さずに*画像 $j$ の平均をすべての画像のピクセル $j$ から*引いてしまう。
 
 <!--en:7d06e264-->
 ::: {.slide title="ベクトルと行列のノルム：大きさの尺度"}
@@ -527,7 +527,7 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 [ノルム]{.kicker}
 
 <!--en:a19b37a7-->
-- すべてのノルム $\|\cdot\|$ は $\|\alpha\mathbf{x}\| = |\alpha|\|\mathbf{x}\|$、$\|\mathbf{x} + \mathbf{y}\| \leq \|\mathbf{x}\| + \|\mathbf{y}\|$、および $\|\mathbf{x}\| > 0$（$\mathbf{x} \neq \mathbf{0}$ のとき）を満たす。
+- すべてのノルム $\|\cdot\|$ は $\|\alpha\mathbf{x}\| = |\alpha|\|\mathbf{x}\|$、$\|\mathbf{x} + \mathbf{y}\| \leq \|\mathbf{x}\| + \|\mathbf{y}\|$、および $\|\mathbf{x}\| > 0$（$\mathbf{x} \neq \mathbf{0}$ のとき）を満たす
   - **ユークリッドノルム（$\ell_2$）：**$\|\mathbf{x}\|_2 = \sqrt{\sum_i x_i^2}$（$(3, -4)$ では $\|\mathbf{x}\|_2 = 5$）
   - **マンハッタン距離（$\ell_1$）：**$\|\mathbf{x}\|_1 = \sum_i |x_i|$（$(3, -4)$ では $\|\mathbf{x}\|_1 = 7$）
   - **$\ell_p$ ノルムとフロベニウスノルム：**$\|\mathbf{x}\|_p = (\sum_i |x_i|^p)^{1/p}$、$\|\mathbf{A}\|_\textrm{F} = \sqrt{\sum_{i,j} a_{ij}^2}$
@@ -566,7 +566,7 @@ $k$ が大きくなるにつれて $|\lambda_i|$ が最大の項が支配的に�
 [行列積の反復]{.kicker}
 
 <!--en:5ef7357f-->
-- 任意の入力 $\mathbf{x} = \sum_{i=1}^n c_i \mathbf{v}_i$ を正規直交固有基底で展開すると、行列積の反復による変化がわかる。
+- 任意の入力 $\mathbf{x} = \sum_{i=1}^n c_i \mathbf{v}_i$ を正規直交固有基底で展開すると、行列積の反復による変化がわかる
   $$\mathbf{A}^k \mathbf{x} = \sum_{i=1}^n c_i \lambda_i^k \mathbf{v}_i$$
 
 <!--en:4bc6f80d-->

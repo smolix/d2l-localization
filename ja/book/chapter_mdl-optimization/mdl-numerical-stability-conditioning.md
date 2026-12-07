@@ -98,7 +98,7 @@ $w=1$ のようにちょうど 2 のべき乗の上にある重みは、命題�
 一方、勾配が直面するのはアンダーフローの閾値である。fp16 では、$6.1\times10^{-5}$ 未満の勾配は精度を失い、$3\times10^{-8}$ 未満の勾配はゼロに消える。逆伝播の前に損失へ定数 $S$ を掛けると、すべての勾配が $S$ 倍に拡大されて正規化数の範囲へ引き上げられ、その後 fp32 で $S$ で割れば本来のスケールに戻る（実践的な手順は :numref:`subsec_loss_scaling` で扱い、演習問題 :exref:`ex_mdl-numerical-stability-conditioning-loss-scale-window` では $S$ の許容範囲を求める）。
 
 <!--en:71c6493a-->
-*確率的丸め*（stochastic rounding） :cite:`Gupta.Agrawal.Gopalakrishnan.ea.2015` は、これとは異なる方法で更新消失のカットオフを取り除く。常に最も近いグリッド点へ丸めるのではなく、格納される値の期待値が厳密な結果に一致するよう選ばれた確率でランダムに切り上げまたは切り捨てを行う。すると、最近傍丸めでは小さすぎて消えてしまう更新であっても、多数のステップにわたって期待値の意味で蓄積されるようになる（演習問題 :exref:`ex_mdl-numerical-stability-conditioning-stochastic-rounding`）。
+*確率的丸め*（stochastic rounding）:cite:`Gupta.Agrawal.Gopalakrishnan.ea.2015` は、これとは異なる方法で更新消失のカットオフを取り除く。常に最も近いグリッド点へ丸めるのではなく、格納される値の期待値が厳密な結果に一致するよう選ばれた確率でランダムに切り上げまたは切り捨てを行う。すると、最近傍丸めでは小さすぎて消えてしまう更新であっても、多数のステップにわたって期待値の意味で蓄積されるようになる（演習問題 :exref:`ex_mdl-numerical-stability-conditioning-stochastic-rounding`）。
 
 <!--en:3e18a123-->
 ## 安定なソフトマックスと交差エントロピー
@@ -236,7 +236,7 @@ fp32 では、$\log(1+x)$ を $x=10^{-8}$ で評価すると $0$（相対誤差 
 2 行目から冒頭の問いに決着がつく。$\log(1+x)$ は $x=0$ 付近で完全に良条件である（$\kappa_f\approx 1$）。素朴なアルゴリズム `log(1 + x)` が破綻するのは、悪条件な中間ステップへ迂回するためである。この式はまず $y=1+x$ を作り、続いて $\log y$ を $y\approx 1$ で評価するが、そこでは対数関数が $\kappa_{\log}(y)=1/|\log y|\approx 1/x=10^8$ を持つ。$1+x$ を丸めることでオーダー $u$ の相対誤差が $y$ に生じ、それを $\log$ が $10^8$ 倍に拡大するため、fp32 では 100% を超える誤差になる。対照的に、`log1p` は $1+x$ の丸め誤差が結果に入り込まないよう書かれており、ごく小さい $x$ に対しては単に $x$ を返す。
 
 <!--en:acca7b6a-->
-ここから本節全体を貫く基本原理が得られる。すなわち、*不安定なアルゴリズムとは、良条件な問題を悪条件な中間ステップへ迂回させるものである。* $\kappa_f$ が小さいにもかかわらず計算結果が悪いなら、原因はアルゴリズムにあるので式を書き換えればよい。逆に $\kappa_f$ 自体が大きいなら、いかなるアルゴリズムでも答えを救うことはできず、代わりに問題そのものを変えなければならない。これが :numref:`subsec_mdl-conditioning-revisited` の主題である。
+ここから本節全体を貫く基本原理が得られる。すなわち、*不安定なアルゴリズムとは、良条件な問題を悪条件な中間ステップへ迂回させるものである*。$\kappa_f$ が小さいにもかかわらず計算結果が悪いなら、原因はアルゴリズムにあるので式を書き換えればよい。逆に $\kappa_f$ 自体が大きいなら、いかなるアルゴリズムでも答えを救うことはできず、代わりに問題そのものを変えなければならない。これが :numref:`subsec_mdl-conditioning-revisited` の主題である。
 
 <!--en:ab05494f-->
 ### ほぼ等しい数の減算
@@ -275,7 +275,7 @@ fp64 では、誤差は $h$ に比例して $4\times10^{-3}$（打ち切り誤�
 この式を見ると、$x_i$ と $x_i^2$ の和だけを累積して 1 パスで分散を計算したくなる。厳密な算術ではこの恒等式に何の欠陥もないが、浮動小数点では罠になる。$s\ll|m|$ のとき、右辺の 2 項はいずれも $m^2$ 付近にある一方でその差は $s^2$ であるから、桁落ち係数 :eqref:`eq_mdl-opt-cancellation-factor` はおよそ $2m^2/s^2$ になる。$m=10^9$、$s=1$ の場合、この係数は $2\times10^{18}$ に達し、fp64 が吸収できる $10^{16}$ を 2 桁も上回る。
 
 <!--en:3813abd9-->
-この精度喪失のうち、問題自体によって避けられない部分はどれだけだろうか。分散の条件数を調べてみよう。各入力 $x_i$ を相対誤差 $\delta_i$（$|\delta_i|\le u$）で摂動させ、$x_i$ を $x_i+x_i\delta_i$ に置き換える。$x_i$ に関する分散の微分は $\tfrac2N(x_i-m)$ となる。誘導される $m$ の変化には $\sum_i(x_i-m)=0$ が掛かるからである。$x_i=(x_i-m)+m$ と書けば、分散の一次の変化量は次のようになる。
+この精度の損失のうち、問題自体によって避けられない部分はどれだけだろうか。分散の条件数を調べてみよう。各入力 $x_i$ を相対誤差 $\delta_i$（$|\delta_i|\le u$）で摂動させ、$x_i$ を $x_i+x_i\delta_i$ に置き換える。$x_i$ に関する分散の微分は $\tfrac2N(x_i-m)$ となる。誘導される $m$ の変化には $\sum_i(x_i-m)=0$ が掛かるからである。$x_i=(x_i-m)+m$ と書けば、分散の一次の変化量は次のようになる。
 
 <!--en:1bdba575-->
 第 1 の和の大きさは高々 $2s^2 u$ である。コーシー・シュワルツの不等式より、第 2 の和の大きさは高々 $2|m|u\cdot\frac1N\sum_i|x_i-m|\le 2|m|s\,u$ である。$s^2$ で割ると、分散の相対条件数は高々 $2(1+|m|/s)\approx 2|m|/s$、今の例では約 $2\times10^9$ であることがわかる（$\delta_i=u\,\mathrm{sign}(x_i-m)$ と選べば、ガウス分布に従うデータでは $1.6\,|m|/s$ となる）。したがって問題自体が許容する誤差は $2\times10^9 u\approx 2\times10^{-7}$ にすぎず、約 7 桁の精度が残るはずである。これに対し、素朴な 1 パス公式はオーダー $(m/s)^2 u$ の誤差を被る。:numref:`subsec_mdl-conditioning-revisited` で正規方程式が行列の条件数を 2 乗するのと同様に、この公式は条件数を*2 乗*してしまうのである。
@@ -290,7 +290,7 @@ $M_k$ の更新における非対称性に注目しよう。*古い*平均から
 **命題（Welford の漸化式）。** *$m_0 = M_0 = 0$ とするとき、漸化式 :eqref:`eq_mdl-opt-welford` はすべての $k \ge 1$ に対して厳密な算術のもとで次を満たす。*
 
 <!--en:1bb85142-->
-**証明。** 平均の恒等式 $k\, m_k = (k-1)\, m_{k-1} + x_k$ は第 1 の漸化式から直ちに導かれる。$M_k$ については $k$ に関する帰納法で示す。$m_k - m_{k-1} = d_k/k$ および $x_k - m_k = d_k\,(k-1)/k$ を用い、第 $k$ 項を切り離して最初の $k-1$ 項を $m_{k-1}$ の周りで中心化し直す。
+**証明。**平均の恒等式 $k\, m_k = (k-1)\, m_{k-1} + x_k$ は第 1 の漸化式から直ちに導かれる。$M_k$ については $k$ に関する帰納法で示す。$m_k - m_{k-1} = d_k/k$ および $x_k - m_k = d_k\,(k-1)/k$ を用い、第 $k$ 項を切り離して最初の $k-1$ 項を $m_{k-1}$ の周りで中心化し直す。
 
 <!--en:8b2bcf95-->
 交差項は $\sum_{i \le k-1} (x_i - m_{k-1}) = 0$ により消え、帰納法の仮定より最初の和は $M_{k-1}$ に一致する。残る 2 項をまとめると $\frac{k-1}{k}\,d_k^2 = d_k \cdot d_k\frac{k-1}{k} = d_k(x_k - m_k)$ となり、漸化式が加える項とちょうど一致する。$\blacksquare$
@@ -359,13 +359,13 @@ Welford の漸化式が浮動小数点でも精度を保つことの証明はよ
 **命題（残差からの後退誤差）。** *$\hat{\mathbf x}\ne\mathbf 0$ とし、$\mathbf r=\mathbf b-\mathbf A\hat{\mathbf x}$ とおく。最小の $\|\Delta\mathbf A\|_2$（ただし $(\mathbf A+\Delta\mathbf A)\hat{\mathbf x}=\mathbf b$ を満たすもの）は $\|\mathbf r\|/\|\hat{\mathbf x}\|$ であり、$\Delta\mathbf A=\mathbf r\hat{\mathbf x}^\top/\|\hat{\mathbf x}\|^2$ によって達成される。*
 
 <!--en:74d7a271-->
-**証明。** そのような任意の $\Delta\mathbf A$ は $\Delta\mathbf A\hat{\mathbf x}=\mathbf b-\mathbf A\hat{\mathbf x}=\mathbf r$ を満たすため、$\|\mathbf r\|\le\|\Delta\mathbf A\|\,\|\hat{\mathbf x}\|$ が成り立つ。ランク 1 行列 $\mathbf r\hat{\mathbf x}^\top/\|\hat{\mathbf x}\|^2$ は $\hat{\mathbf x}$ を $\mathbf r$ に写し、そのノルムは $\|\mathbf r\|\,\|\hat{\mathbf x}\|/\|\hat{\mathbf x}\|^2=\|\mathbf r\|/\|\hat{\mathbf x}\|$ である。$\blacksquare$
+**証明。**そのような任意の $\Delta\mathbf A$ は $\Delta\mathbf A\hat{\mathbf x}=\mathbf b-\mathbf A\hat{\mathbf x}=\mathbf r$ を満たすため、$\|\mathbf r\|\le\|\Delta\mathbf A\|\,\|\hat{\mathbf x}\|$ が成り立つ。ランク 1 行列 $\mathbf r\hat{\mathbf x}^\top/\|\hat{\mathbf x}\|^2$ は $\hat{\mathbf x}$ を $\mathbf r$ に写し、そのノルムは $\|\mathbf r\|\,\|\hat{\mathbf x}\|/\|\hat{\mathbf x}\|^2=\|\mathbf r\|/\|\hat{\mathbf x}\|$ である。$\blacksquare$
 
 <!--en:84c565ec-->
 $\mathbf A$ の大きさに対する相対的な後退誤差は次のようになる。
 
 <!--en:90c920f0-->
-残差が小さければ、問題の条件がどうであれ後退誤差が小さいことが保証される。2 直線の方程式において $\hat{\mathbf x}=(0,2)$ とすると、$\mathbf r=(0,-10^{-4})$ であり、$\omega=10^{-4}/(2.00005\cdot2)=2.5\times10^{-5}$ となる。$\mathbf b$ にも摂動を許す定式化は Rigal と Gaches によるものである（:citet:`Higham.2002` を参照）。浮動小数点では残差自体も丸め誤差を伴って計算されるため、出力された $\omega$ の値のうち $u$ 程度より小さいものはノイズである。
+残差が小さければ、問題の条件性がどうであれ後退誤差が小さいことが保証される。2 直線の方程式において $\hat{\mathbf x}=(0,2)$ とすると、$\mathbf r=(0,-10^{-4})$ であり、$\omega=10^{-4}/(2.00005\cdot2)=2.5\times10^{-5}$ となる。$\mathbf b$ にも摂動を許す定式化は Rigal と Gaches によるものである（:citet:`Higham.2002` を参照）。浮動小数点では残差自体も丸め誤差を伴って計算されるため、出力された $\omega$ の値のうち $u$ 程度より小さいものはノイズである。
 
 <!--en:3101d10e-->
 条件数は後退誤差を前進誤差へと変換する。これはぜひ覚えておくべき結果であり、その証明に必要なのは 2 つのノルム $\|\mathbf A\|=\sigma_1$ と $\|\mathbf A^{-1}\|=1/\sigma_d$ のみである（:numref:`sec_mdl-svd-low-rank`）。
@@ -834,7 +834,7 @@ $\mathbf{A}\mathbf{x} = \mathbf{b}$ に対するアルゴリズムが**後退安
 <!--en:b0e85cb9-->
 - **残差 $\mathbf{r} = \mathbf{b} - \mathbf{A}\hat{\mathbf{x}}$ から後退誤差を求める厳密公式：**
   - $(\mathbf{A} + \Delta\mathbf{A})\hat{\mathbf{x}} = \mathbf{b}$ を満たす任意の摂動は $\Delta\mathbf{A}\hat{\mathbf{x}} = \mathbf{b} - \mathbf{A}\hat{\mathbf{x}} = \mathbf{r}$ を満たすため、$\|\mathbf{r}\|_2 \le \|\Delta\mathbf{A}\|_2\,\|\hat{\mathbf{x}}\|_2$
-  - ランク 1 摂動 $\Delta\mathbf{A}^\star = \frac{\mathbf{r}\hat{\mathbf{x}}^\top}{\|\hat{\mathbf{x}}\|_2^2}$ はスペクトルノルム $\|\Delta\mathbf{A}^\star\|_2 = \frac{\|\mathbf{r}\|_2}{\|\hat{\mathbf{x}}\|_2}$ で等号を達成し、厳密な相対後退誤差を与える：
+  - ランク 1 摂動 $\Delta\mathbf{A}^\star = \frac{\mathbf{r}\hat{\mathbf{x}}^\top}{\|\hat{\mathbf{x}}\|_2^2}$ はスペクトルノルム $\|\Delta\mathbf{A}^\star\|_2 = \frac{\|\mathbf{r}\|_2}{\|\hat{\mathbf{x}}\|_2}$ で等号を達成し、厳密な相対後退誤差を与える。
     $$\omega = \min_{(\mathbf{A} + \Delta\mathbf{A})\hat{\mathbf{x}} = \mathbf{b}} \frac{\|\Delta\mathbf{A}\|_2}{\|\mathbf{A}\|_2} = \frac{\|\mathbf{b} - \mathbf{A}\hat{\mathbf{x}}\|_2}{\|\mathbf{A}\|_2\,\|\hat{\mathbf{x}}\|_2}$$
 
 <!--en:95e29308-->
@@ -918,7 +918,7 @@ $\lambda$ を $10^{-2}$ から $10^3$ まで $\mathbf{A}^\top\mathbf{A} = \mathr
 ::: {.slide title="概念チェック：精度、桁落ち、κ"}
 
 <!--en:26a317d8-->
-[概念チェック]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:0a026afb-->
 浮動小数点演算、桁落ち、条件性の理解度を確認しよう。
@@ -933,7 +933,7 @@ $\lambda$ を $10^{-2}$ から $10^3$ まで $\mathbf{A}^\top\mathbf{A} = \mathr
 3. 計画行列 $\mathbf{A}$ が条件数 $\kappa(\mathbf{A}) = 10^6$ と残差ゼロを持つとき、正規方程式 $\mathbf{A}^\top\mathbf{A}\mathbf{w} = \mathbf{A}^\top\mathbf{b}$ と QR/SVD は `fp64`（$\sim 16$ 桁）でそれぞれ 10 進で約何桁の精度を保持するか。
 
 <!--en:334b7de8-->
-**解答：** **(1) `bfloat16`：変化しない。** $w = 1$ からの減少には $|\eta g| > 2^{-p-2} = 2^{-9} \approx 0.00195 > 10^{-3}$ が必要なため、$\mathrm{fl}(1 - 10^{-3}) = 1$ となる。**`fp16`：変化する。** $1$ より下側の閾値は $2^{-12} \approx 2.44 \times 10^{-4} < 10^{-3}$ であり、$0.99902$ へ進む。**(2)** 分散問題は $\kappa_{\mathrm{var}} \approx 2|m|/s = 2 \times 10^9$ を持ち、$9$ 桁を `fp64` の $16$ 桁から失う（Welford 法では $\sim 7$ 桁を保持）。素朴な公式は大きさ $m^2 = 10^{18}$ の 2 数を減算し、条件数を $2m^2/s^2 = 2 \times 10^{18} > 1/u$（グリッド間隔 $128$）へと 2 乗してしまう。**(3) 正規方程式**は $\kappa$ を $\kappa(\mathbf{A}^\top\mathbf{A}) = 10^{12}$ に 2 乗するため、残るのはおよそ $16 - 12 = \mathbf{4\text{ digits}}$ である。**QR/SVD** は直接 $\mathbf{A}$（$\kappa = 10^6$）に作用し、およそ $16 - 6 = \mathbf{10\text{ digits}}$ を保持する。
+**解答：(1) `bfloat16`：変化しない。**$w = 1$ からの減少には $|\eta g| > 2^{-p-2} = 2^{-9} \approx 0.00195 > 10^{-3}$ が必要なため、$\mathrm{fl}(1 - 10^{-3}) = 1$ となる。**`fp16`：変化する。**$1$ より下側の閾値は $2^{-12} \approx 2.44 \times 10^{-4} < 10^{-3}$ であり、$0.99902$ へ進む。**(2)** 分散問題は $\kappa_{\mathrm{var}} \approx 2|m|/s = 2 \times 10^9$ を持ち、$9$ 桁を `fp64` の $16$ 桁から失う（Welford 法では $\sim 7$ 桁を保持）。素朴な公式は大きさ $m^2 = 10^{18}$ の 2 数を減算し、条件数を $2m^2/s^2 = 2 \times 10^{18} > 1/u$（グリッド間隔 $128$）へと 2 乗してしまう。**(3) 正規方程式**は $\kappa$ を $\kappa(\mathbf{A}^\top\mathbf{A}) = 10^{12}$ に 2 乗するため、残るのはおよそ $16 - 12 = \mathbf{4\text{ digits}}$ である。**QR/SVD** は直接 $\mathbf{A}$（$\kappa = 10^6$）に作用し、およそ $16 - 6 = \mathbf{10\text{ digits}}$ を保持する。
 
 <!--en:8090bf9d-->
 ::: {.slide title="まとめ：数値安定性と条件性"}

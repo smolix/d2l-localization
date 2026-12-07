@@ -59,10 +59,10 @@ T シャツとズボンの見分けが具体的なテストになる。$28 \time
 *また、残差 $\mathbf{r} = \mathbf{v} - \operatorname{proj}_{\mathbf{w}}\mathbf{v}$ は $\mathbf{r}\cdot\mathbf{w} = 0$ を満たす。*
 
 <!--en:7392742b-->
-**証明。** 二乗誤差を $t$ の関数として最小化する。$\mathbf{v} - t\mathbf{w}$ 自身のドット積を展開すると、$t$ の二次関数が得られる。
+**証明。**二乗誤差を $t$ の関数として最小化する。$\mathbf{v} - t\mathbf{w}$ 自身のドット積を展開すると、$t$ の二次関数が得られる。
 
 <!--en:ad464355-->
-最高次の係数 $\|\mathbf{w}\|^2$ は正であるため、$q(t)$ は導関数 $q'(t) = 2\|\mathbf{w}\|^2 t - 2\,\mathbf{v}\cdot\mathbf{w}$ がゼロになる点、すなわち $t^\star = (\mathbf{v}\cdot\mathbf{w}) / (\mathbf{w}\cdot\mathbf{w})$ で唯一の最小値をとる。$t^\star$ を代入すれば :eqref:`eq_mdl-projection` が得られる。残差を確認すると、$\mathbf{r}\cdot\mathbf{w} = \mathbf{v}\cdot\mathbf{w} - t^\star\,\mathbf{w}\cdot\mathbf{w} = 0$ となる。 $\blacksquare$
+最高次の係数 $\|\mathbf{w}\|^2$ は正であるため、$q(t)$ は導関数 $q'(t) = 2\|\mathbf{w}\|^2 t - 2\,\mathbf{v}\cdot\mathbf{w}$ がゼロになる点、すなわち $t^\star = (\mathbf{v}\cdot\mathbf{w}) / (\mathbf{w}\cdot\mathbf{w})$ で唯一の最小値をとる。$t^\star$ を代入すれば :eqref:`eq_mdl-projection` が得られる。残差を確認すると、$\mathbf{r}\cdot\mathbf{w} = \mathbf{v}\cdot\mathbf{w} - t^\star\,\mathbf{w}\cdot\mathbf{w} = 0$ となる。$\blacksquare$
 
 <!--en:64f6be81-->
 先ほどの例では $q(t) = 5t^2 - 10t + 10$ となり、最小値 $5$ を $t^\star = 5/5 = 1$ でとるため、試行した値の結果が裏づけられる。$\operatorname{proj}_{\mathbf{w}}\mathbf{v}$ を、$\mathbf{v}$ の $\mathbf{w}$ への*射影*（projection）、あるいは*影*（shadow）と呼ぶ。射影は $\mathbf{v}$ のうち $\mathbf{w}$ に沿った成分を取り出し、残差はそれに直交する成分を取り出す。なぜ $\mathbf{w} \neq \mathbf{0}$ を仮定したかにも注意しよう。ゼロベクトルは方向を定めず、$\mathbf{w} = \mathbf{0}$ とおくとゼロ除算が生じるからである。
@@ -98,7 +98,7 @@ $784$ 次元の空間に分度器はない。それでも「2 枚の画像のな
 **証明。** $\mathbf{w} = \mathbf{0}$ のときは両辺ともゼロになり、2 つのベクトルは共線（collinear）である。そうでないとき、$\mathbf{v}$ を $\mathbf{w}$ への射影とそれに直交する残差 $\mathbf{r}$ に分解する。ピタゴラスの定理 :eqref:`eq_mdl-pythagoras` より、次が成り立つ。
 
 <!--en:cd096625-->
-両辺に $\|\mathbf{w}\|^2$ を掛けて平方根をとれば、求める不等式が得られる。等号が成り立つのは $\mathbf{r} = \mathbf{0}$、すなわち $\mathbf{v} = t^\star\mathbf{w}$ のとき、かつそのときに限る。逆に $\mathbf{v} = t\mathbf{w}$ ならば、$|\mathbf{v}\cdot\mathbf{w}| = |t|\,\|\mathbf{w}\|^2 = \|\mathbf{v}\|\,\|\mathbf{w}\|$ となる。 $\blacksquare$
+両辺に $\|\mathbf{w}\|^2$ を掛けて平方根をとれば、求める不等式が得られる。等号が成り立つのは $\mathbf{r} = \mathbf{0}$、すなわち $\mathbf{v} = t^\star\mathbf{w}$ のとき、かつそのときに限る。逆に $\mathbf{v} = t\mathbf{w}$ ならば、$|\mathbf{v}\cdot\mathbf{w}| = |t|\,\|\mathbf{w}\|^2 = \|\mathbf{v}\|\,\|\mathbf{w}\|$ となる。$\blacksquare$
 
 <!--en:fa7a1120-->
 平たく言えば、ベクトルの影が元のベクトル自身より長くなることは決してなく、長さが一致するのは残差に何も残らない場合だけである。:numref:`sec_linear-algebra` ではコーシー・シュワルツの不等式を代数的に証明したが、ここではパネル (a)（:numref:`fig_mdl-la-projection`）から直ちに導かれ、パネル (b) が等号成立の場合を示している。
@@ -182,13 +182,13 @@ $\mathbb{R}^2$ では（:numref:`fig_mdl-la-span`）、1 つのゼロでない�
 (iii) *$\mathbf{P}^2 = \mathbf{P}$ かつ $\mathbf{P}^\top = \mathbf{P}$ である。*
 
 <!--en:ac543032-->
-**証明。** (i) について、$\mathbf{P}\mathbf{x} = \mathbf{Q}(\mathbf{Q}^\top\mathbf{x})$ は $\mathbf{Q}$ の列の線形結合であるため $S$ に属する。残差に左から $\mathbf{Q}^\top$ を掛けると次が得られる。
+**証明。**(i) について、$\mathbf{P}\mathbf{x} = \mathbf{Q}(\mathbf{Q}^\top\mathbf{x})$ は $\mathbf{Q}$ の列の線形結合であるため $S$ に属する。残差に左から $\mathbf{Q}^\top$ を掛けると次が得られる。
 
 <!--en:0d321c20-->
 したがって残差はすべての列 $\mathbf{q}_i$ と直交し、ひいてはそれらの任意の線形結合とも直交する。(ii) について、任意の $\mathbf{s} \in S$ をとり、$\mathbf{x} - \mathbf{s} = (\mathbf{x} - \mathbf{P}\mathbf{x}) + (\mathbf{P}\mathbf{x} - \mathbf{s})$ と書く。$\mathbf{P}\mathbf{x} - \mathbf{s}$ は $S$ に属する一方、$\mathbf{x} - \mathbf{P}\mathbf{x}$ は $S$ と直交するため、ピタゴラスの定理 :eqref:`eq_mdl-pythagoras` より次が成り立つ。
 
 <!--en:70de726d-->
-ここで等号が成り立つのは $\mathbf{s} = \mathbf{P}\mathbf{x}$ のときに限られる。(iii) については、$\mathbf{P}^2 = \mathbf{Q}(\mathbf{Q}^\top\mathbf{Q})\mathbf{Q}^\top = \mathbf{Q}\mathbf{Q}^\top = \mathbf{P}$、および $\mathbf{P}^\top = (\mathbf{Q}^\top)^\top\mathbf{Q}^\top = \mathbf{P}$ である。 $\blacksquare$
+ここで等号が成り立つのは $\mathbf{s} = \mathbf{P}\mathbf{x}$ のときに限られる。(iii) については、$\mathbf{P}^2 = \mathbf{Q}(\mathbf{Q}^\top\mathbf{Q})\mathbf{Q}^\top = \mathbf{Q}\mathbf{Q}^\top = \mathbf{P}$、および $\mathbf{P}^\top = (\mathbf{Q}^\top)^\top\mathbf{Q}^\top = \mathbf{P}$ である。$\blacksquare$
 
 <!--en:bbf24b27-->
 逆に、(i) の直交条件は最近接点を一意に特徴づける。ある $\mathbf{s} \in S$ に対して残差 $\mathbf{x} - \mathbf{s}$ が $S$ と直交するならば、差 $\mathbf{P}\mathbf{x} - \mathbf{s} = (\mathbf{x} - \mathbf{s}) - (\mathbf{x} - \mathbf{P}\mathbf{x})$ は $S$ に属すると同時に $S$ と直交するため、自分自身と直交することになり、$\mathbf{s} = \mathbf{P}\mathbf{x}$ が導かれる。直線の当てはめで 2 本の直交方程式を解けば必ず最近接点が得られたのは、まさにこのためである。
@@ -266,7 +266,7 @@ $\mathbf{x}$ がすべての係数ベクトルを動くとき、$\mathbf{A}\math
 **命題（近似直交性）。** *単位ベクトル $\mathbf{u} \in \mathbb{R}^d$ を固定し、$\mathbf{v}$ を $\mathbb{R}^d$ の単位球面上の一様分布から抽出する。このとき $\cos\theta = \mathbf{u}\cdot\mathbf{v}$ は次を満たす。*
 
 <!--en:fe1ec783-->
-**証明。** 球面上の一様分布は回転に対して不変であるため、$\mathbf{u} = \mathbf{e}_1$ となるように座標系を回転させてよく、このとき $\cos\theta = v_1$ となる。この分布は符号反転 $\mathbf{v} \mapsto -\mathbf{v}$ によっても変わらないため、$\mathbb{E}[v_1] = 0$ である。対称性により、すべての座標は同じ二次モーメント $\mathbb{E}[v_i^2]$ を持つ。$\sum_{i=1}^d v_i^2 = \|\mathbf{v}\|^2 = 1$ であるから、期待値をとると $d\,\mathbb{E}[v_1^2] = \mathbb{E}\bigl[\sum_{i=1}^d v_i^2\bigr] = 1$ となり、したがって $\textrm{Var}(\cos\theta) = \mathbb{E}[v_1^2] = 1/d$ が得られる。裾の評価はチェビシェフの不等式 $\Pr(|X - \mathbb{E}[X]| \ge \varepsilon) \le \textrm{Var}(X)/\varepsilon^2$（:numref:`sec_prob`）から直ちに従う。 $\blacksquare$
+**証明。**球面上の一様分布は回転に対して不変であるため、$\mathbf{u} = \mathbf{e}_1$ となるように座標系を回転させてよく、このとき $\cos\theta = v_1$ となる。この分布は符号反転 $\mathbf{v} \mapsto -\mathbf{v}$ によっても変わらないため、$\mathbb{E}[v_1] = 0$ である。対称性により、すべての座標は同じ二次モーメント $\mathbb{E}[v_i^2]$ を持つ。$\sum_{i=1}^d v_i^2 = \|\mathbf{v}\|^2 = 1$ であるから、期待値をとると $d\,\mathbb{E}[v_1^2] = \mathbb{E}\bigl[\sum_{i=1}^d v_i^2\bigr] = 1$ となり、したがって $\textrm{Var}(\cos\theta) = \mathbb{E}[v_1^2] = 1/d$ が得られる。裾の評価はチェビシェフの不等式 $\Pr(|X - \mathbb{E}[X]| \ge \varepsilon) \le \textrm{Var}(X)/\varepsilon^2$（:numref:`sec_prob`）から直ちに従う。$\blacksquare$
 
 <!--en:caf824ff-->
 したがって、ランダムな 2 つの方向のなす角のコサインは典型的に $1/\sqrt{d}$ のオーダーになる。$d = 784$ では標準偏差が $1/28 \approx 0.036$ となり、画像空間内のランダムな 2 つの方向はほとんど常に直交から数度以内に収まる。チェビシェフの不等式は $|\cos\theta| \ge 0.1$ となる確率を $1/(784 \cdot 0.01) \approx 0.13$ 以下と評価するが、真の確率は $0.01$ 未満である。チェビシェフの不等式が緩いのは分散しか使っていないためであり、より鋭い指数型の上界は :numref:`sec_mdl-concentration-generalization` で扱う。
@@ -392,7 +392,7 @@ $\mathbf{A}\mathbf{x}$ を行ごとに眺めれば線形層が超平面判定の
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-random-cosines`
 
 <!--en:ea01aada-->
-1. **最近傍平均と不変性。** 最近傍平均規則は、$\mathbf{x}$ をクラス $1$ に割り当てる条件を $\mathbf{w}\cdot\mathbf{x} + b > 0$（ただし $\mathbf{w} = \bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_0$、$b = -\mathbf{w}\cdot\tfrac12(\bar{\mathbf{x}}_0 + \bar{\mathbf{x}}_1)$）とする。
+1. **最近傍平均と不変性。**最近傍平均規則は、$\mathbf{x}$ をクラス $1$ に割り当てる条件を $\mathbf{w}\cdot\mathbf{x} + b > 0$（ただし $\mathbf{w} = \bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_0$、$b = -\mathbf{w}\cdot\tfrac12(\bar{\mathbf{x}}_0 + \bar{\mathbf{x}}_1)$）とする。
     1. すべての訓練画像とテスト画像に同じ変換 $\mathbf{x} \mapsto c\mathbf{Q}\mathbf{x} + \mathbf{z}$（ただし $c > 0$、$\mathbf{Q}$ は $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$ を満たす正方行列、$\mathbf{z}$ は固定されたベクトル）を施し、クラス平均と $b$ を再計算するとする。予測が一切変わらないことを示し、これを本文で議論した再スケーリング $\mathbf{w} \to c\mathbf{w}$、$b \to c^2 b$ と関連づけよ。
     1. 各ピクセルを単位分散に標準化すると、$\mathbf{x}$ は $\mathbf{D}\mathbf{x}$（$\mathbf{D}$ は正の対角成分を持つ対角行列）に置き換わる。$\mathbb{R}^2$ において、このような $\mathbf{D}$ のもとで予測クラスが反転する 2 つのクラス平均とテスト点を構成せよ。
     1. 最近傍平均規則のもとで $q$ 個のクラスがあるとき、クラス $i$ に割り当てられる領域が $q - 1$ 個の半空間 $(\bar{\mathbf{x}}_i - \bar{\mathbf{x}}_j)\cdot\mathbf{x} + b_{ij} > 0$（$j \neq i$）の共通部分になることを示し、$b_{ij}$ を求めよ。これをソフトマックス層のペアごとの境界 $(\mathbf{w}_i - \mathbf{w}_j)\cdot\mathbf{x} + (b_i - b_j) = 0$ と比較せよ。重みとバイアスをどのように選べば、ソフトマックス層は最近傍平均分類器を再現するか。
@@ -426,7 +426,7 @@ $\mathbf{A}\mathbf{x}$ を行ごとに眺めれば線形層が超平面判定の
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-gram-schmidt`
 
 <!--en:582ab067-->
-1. [extended] **ほぼ直交する方向のパッキング。** ●● $\mathbb{R}^d$ には互いに直交する方向は高々 $d$ 個しか収まらないが、ペアごとのコサインを小さく保ったままなら、それよりはるかに多くの方向を詰め込むことができる。:citet:`Elhage.Hume.Olsson.ea.2022` はこの幾何学を用いて、幅 $d$ の層が $d$ 個を超える特徴量をほぼ直交する方向として*重ね合わせ*の形で表現できる仕組みを説明している。ここで扱われる特徴量は*疎*であり、各特徴量はごく一部の入力でしか活性化しないため、一度に読み出す必要があるのは少数にとどまる。$\mathbf{u}_1, \ldots, \mathbf{u}_n$ を $\mathbb{R}^d$ 内の単位ベクトルとし、それらを行として並べた行列を $\mathbf{U} \in \mathbb{R}^{n \times d}$ とし、ペア間の最悪の干渉を $\mu = \max_{i \neq j}|\mathbf{u}_i\cdot\mathbf{u}_j|$ とおく。
+1. [extended] **ほぼ直交する方向のパッキング。** ●● $\mathbb{R}^d$ には互いに直交する方向は高々 $d$ 個しか収まらないが、ペアごとのコサインを小さく保ったままなら、それよりはるかに多くの方向を詰め込める。:citet:`Elhage.Hume.Olsson.ea.2022` はこの幾何学を用いて、幅 $d$ の層が $d$ 個を超える特徴量をほぼ直交する方向として*重ね合わせ*の形で表現できる仕組みを説明している。ここで扱われる特徴量は*疎*であり、各特徴量はごく一部の入力でしか活性化しないため、一度に読み出す必要があるのは少数にとどまる。$\mathbf{u}_1, \ldots, \mathbf{u}_n$ を $\mathbb{R}^d$ 内の単位ベクトルとし、それらを行として並べた行列を $\mathbf{U} \in \mathbb{R}^{n \times d}$ とし、ペア間の最悪の干渉を $\mu = \max_{i \neq j}|\mathbf{u}_i\cdot\mathbf{u}_j|$ とおく。
     1. $\sum_{i,j}(\mathbf{u}_i\cdot\mathbf{u}_j)^2$ を座標で展開し、これが $\sum_{k,l}\bigl(\sum_i u_{ik}u_{il}\bigr)^2$、すなわち $d \times d$ 行列 $\mathbf{U}^\top\mathbf{U}$ の各成分の二乗和に等しいことを示せ。$d$ 個の対角項と、$\sum_{k=1}^d a_k^2 \ge \bigl(\sum_k a_k\bigr)^2/d$ の形のコーシー・シュワルツの不等式を用い、$\sum_k (\mathbf{U}^\top\mathbf{U})_{kk} = n$ に注意してこの和を下から評価せよ。さらに元の和を上から $n + n(n-1)\mu^2$ で抑えることで、次の *Welch の下界* :cite:`Welch.1974` を導出せよ。
 
        $$
@@ -781,7 +781,7 @@ $\mathbf{A}\mathbf{x}$ を行ごとに眺めれば線形層が超平面判定の
 ::: {.slide title="概念チェック：射影・コサイン・超平面"}
 
 <!--en:26a317d8-->
-[概念チェック]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:6bb59b70-->
 1. **射影とピタゴラス：**$\mathbf{v} = (3, 2)$ を $\mathbf{w} = (2, 1)$ へ射影して残差 $\mathbf{r}$ を求め、$\|\mathbf{v}\|^2 = \|\operatorname{proj}_{\mathbf{w}}\mathbf{v}\|^2 + \|\mathbf{r}\|^2$ を確かめよ。
@@ -802,7 +802,7 @@ $\mathbf{A}\mathbf{x}$ を行ごとに眺めれば線形層が超平面判定の
 ::: {.slide title="まとめ：ベクトル、角度、射影"}
 
 <!--en:c5a222f8-->
-[要点のまとめ]{.kicker}
+[要点]{.kicker}
 
 <!--en:f51ab8b6-->
 | 概念 | 数式 | 主な性質・深層学習における役割 |
@@ -811,16 +811,16 @@ $\mathbf{A}\mathbf{x}$ を行ごとに眺めれば線形層が超平面判定の
 | **直線への射影** | $\operatorname{proj}_{\mathbf{w}}\mathbf{v} = \frac{\mathbf{v}\cdot\mathbf{w}}{\mathbf{w}\cdot\mathbf{w}}\mathbf{w}$ | 残差 $\mathbf{r} = \mathbf{v} - \operatorname{proj}_{\mathbf{w}}\mathbf{v} \perp \mathbf{w}$、ピタゴラス $\|\mathbf{v}\|^2 = \|\operatorname{proj}\|^2 + \|\mathbf{r}\|^2$ |
 
 <!--en:f162a735-->
-| **コーシー・シュワルツと角度** | $|\mathbf{v}\cdot\mathbf{w}| \le \|\mathbf{v}\|\|\mathbf{w}\|$, $\cos\theta = \frac{\mathbf{v}\cdot\mathbf{w}}{\|\mathbf{v}\|\|\mathbf{w}\|}$ | 任意の次元でコサインを $[-1, 1]$ に保持、浮動小数点演算では $[-1, 1]$ にクリップ |
+| **コーシー・シュワルツと角度** | $|\mathbf{v}\cdot\mathbf{w}| \le \|\mathbf{v}\|\|\mathbf{w}\|$、$\cos\theta = \frac{\mathbf{v}\cdot\mathbf{w}}{\|\mathbf{v}\|\|\mathbf{w}\|}$ | 任意の次元でコサインを $[-1, 1]$ に保持、浮動小数点演算では $[-1, 1]$ にクリップ |
 
 <!--en:8937a78b-->
-| **部分空間への射影行列** | $\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$ ($\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_k$) | $S$ 内の唯一の最近接点、べき等（$\mathbf{P}^2 = \mathbf{P}$）かつ対称（$\mathbf{P}^\top = \mathbf{P}$） |
+| **部分空間への射影行列** | $\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$（$\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_k$） | $S$ 内の唯一の最近接点、べき等（$\mathbf{P}^2 = \mathbf{P}$）かつ対称（$\mathbf{P}^\top = \mathbf{P}$） |
 
 <!--en:e358e2c3-->
-| **最小二乗法と QR 分解** | $\mathbf{A}^\top\mathbf{A}\hat{\mathbf{x}} = \mathbf{A}^\top\mathbf{y}$, $\mathbf{A} = \mathbf{Q}\mathbf{R}$ | グラム・シュミット法・Householder QR により正規方程式での $\kappa(\mathbf{A})$ の二乗を回避 |
+| **最小二乗法と QR 分解** | $\mathbf{A}^\top\mathbf{A}\hat{\mathbf{x}} = \mathbf{A}^\top\mathbf{y}$、$\mathbf{A} = \mathbf{Q}\mathbf{R}$ | グラム・シュミット法・Householder QR により正規方程式での $\kappa(\mathbf{A})$ の二乗を回避 |
 
 <!--en:70268dc5-->
-| **$\mathbb{R}^d$ のランダムなコサイン** | $\mathbb{E}[\cos\theta] = 0$, $\operatorname{Var}(\cos\theta) = 1/d$ | ランダムな方向は直交から $\pm 1/\sqrt{d}$ 以内に集中、アテンションは $1/\sqrt{d}$ でスケーリング |
+| **$\mathbb{R}^d$ のランダムなコサイン** | $\mathbb{E}[\cos\theta] = 0$、$\operatorname{Var}(\cos\theta) = 1/d$ | ランダムな方向は直交から $\pm 1/\sqrt{d}$ 以内に集中、アテンションは $1/\sqrt{d}$ でスケーリング |
 
 <!--en:fc4fcee6-->
-| **超平面と最近傍平均** | $\text{dist}(\mathbf{x}) = \frac{\mathbf{w}\cdot\mathbf{x} + b}{\|\mathbf{w}\|}$, $\mathbf{w} = \bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_0$ | 中点の二等分超平面で T シャツ対ズボンで正解率 $92\%$、線形層は $m$ 個の超平面を積層 |
+| **超平面と最近傍平均** | $\text{dist}(\mathbf{x}) = \frac{\mathbf{w}\cdot\mathbf{x} + b}{\|\mathbf{w}\|}$、$\mathbf{w} = \bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_0$ | 中点の二等分超平面で T シャツ対ズボンで正解率 $92\%$、線形層は $m$ 個の超平面を積層 |

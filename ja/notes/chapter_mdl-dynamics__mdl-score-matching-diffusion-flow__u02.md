@@ -1,0 +1,1 @@
+- `e2c48d04`: Align 'sampling error' -> 'サンプリング誤差' per decisions.md, style.md §11.3, and ja.jsonl

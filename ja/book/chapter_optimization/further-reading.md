@@ -35,19 +35,19 @@
 より平坦な極小点ほど汎化性能が高いという仮説に基づき、**Sharpness-Aware Minimization (SAM)** :cite:`Foret.Kleiner.Mobahi.ea.2021` は、降下方向の勾配を評価する前に勾配上昇方向の摂動ステップを踏むことで、現在の重みの周囲の $\ell_2$ 球内における最悪ケースの損失を最小化する（1 回の更新につき $2\times$ の勾配コストがかかる）。ただし、そのままのヘッセ行列の鋭さ（sharpness）は層ごとの再パラメータ化に対して不変ではないことに注意が必要である :cite:`Dinh.Pascanu.Bengio.ea.2017`。
 
 <!--en:afb51542-->
-## 古典的な 2 次手法と分散低減手法
+## 古典的な二次手法と分散低減手法
 
 <!--en:31c92eb8-->
 ### 準ニュートン法、直線探索、信頼領域法
 
 <!--en:e5c00a49-->
-**準ニュートン法**（quasi-Newton method）は、ヘッセ行列の逆行列 $\mathbf{H}^{-1}$ を、1 次の勾配のみを用いた連続するセカント対 $(\mathbf{x}_{t+1} - \mathbf{x}_t, \mathbf{g}_{t+1} - \mathbf{g}_t)$ から近似する。記憶制限 BFGS（**L-BFGS**、:citet:`Liu.Nocedal.1989`）は直近 $m$ 個の対を $O(md)$ のメモリに保持し、決定論的で滑らかな問題に対する定番の手法であるが（:numref:`subsec_mdl-quasi-newton`）、ミニバッチ勾配の差分に対しては敏感である。**直線探索**（line search、Armijo の十分減少条件の判定により $\eta_t$ を動的に選ぶ手法）および**信頼領域法**（trust-region method、:numref:`subsec_mdl-trust-region`、Muon の信頼領域解析については :citet:`Kovalev.2025` を参照）も同様に、決定論的最適化において威力を発揮する。
+**準ニュートン法**（quasi-Newton method）は、ヘッセ行列の逆行列 $\mathbf{H}^{-1}$ を、一次の勾配のみを用いた連続する割線ペア $(\mathbf{x}_{t+1} - \mathbf{x}_t, \mathbf{g}_{t+1} - \mathbf{g}_t)$ から近似する。記憶制限 BFGS（**L-BFGS**、:citet:`Liu.Nocedal.1989`）は直近 $m$ 個の対を $O(md)$ のメモリに保持し、決定論的で滑らかな問題に対する定番の手法であるが（:numref:`subsec_mdl-quasi-newton`）、ミニバッチ勾配の差分に対しては敏感である。**直線探索**（line search、Armijo の十分減少条件の判定により $\eta_t$ を動的に選ぶ手法）および**信頼領域法**（trust-region method、:numref:`subsec_mdl-trust-region`、Muon の信頼領域解析については :citet:`Kovalev.2025` を参照）も同様に、決定論的最適化において威力を発揮する。
 
 <!--en:332f8348-->
 ### ヘッセ行列フリー法と鞍点フリーニュートン法
 
 <!--en:77d9f5b1-->
-$d \times d$ のヘッセ行列を陽に作らずに 2 次手法を深層ネットワークへ適用するため、**ヘッセ行列フリー最適化**（Hessian-free optimization）:cite:`Martens.2010` は、半正定値であるガウス・ニュートン行列上のヘッセ行列ベクトル積（:numref:`subsec_mdl-hvp`）を用いた共役勾配法によって $\mathbf{H}\mathbf{d} = -\mathbf{g}$ を近似的に解く。一方、**鞍点フリーニュートン法**（Saddle-Free Newton）:cite:`Dauphin.Pascanu.Gulcehre.ea.2014` は、負の曲率方向が反復点を引き寄せるのではなく反発させるよう、低次元のクリロフ部分空間上で $|\mathbf{H}|^{-1}$ による前処理を施す。
+$d \times d$ のヘッセ行列を陽に作らずに 二次手法を深層ネットワークへ適用するため、**ヘッセ行列フリー最適化**（Hessian-free optimization）:cite:`Martens.2010` は、半正定値であるガウス・ニュートン行列上のヘッセ行列ベクトル積（:numref:`subsec_mdl-hvp`）を用いた共役勾配法によって $\mathbf{H}\mathbf{d} = -\mathbf{g}$ を近似的に解く。一方、**鞍点フリーニュートン法**（Saddle-Free Newton）:cite:`Dauphin.Pascanu.Gulcehre.ea.2014` は、負の曲率方向が反復点を引き寄せるのではなく反発させるよう、低次元のクリロフ部分空間上で $|\mathbf{H}|^{-1}$ による前処理を施す。
 
 <!--en:c6c4d065-->
 ### 確率的収束率と分散低減

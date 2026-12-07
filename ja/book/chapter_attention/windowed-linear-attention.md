@@ -122,7 +122,7 @@ GPU 上での訓練時、$n$ 個すべての中間行列 $\mathbf{S}_t \in \math
 1. **有限の連想容量：**$\phi(\mathbf{k}_s) \in \mathbb{R}_+^{d_h}$ は非負であるため、クエリがクロストークなしに保存された単一の値を取り出せるのは、キーの特徴ベクトル同士がほぼ直交する（台がほぼ互いに素である）場合に限られ、厳密な検索は高々 $d_h$ 個のキーに制限される。
 
 <!--en:d4398c65-->
-2. **温度による先鋭化の欠如：**ソフトマックスアテンションでは、クエリを $\beta > 1$ 倍にスケーリングするとスコア差が指数的に増幅され（$e^{\beta \Delta}$）、$\beta \to \infty$ で分布は one-hot 参照へと収束する。一方、$\phi(x) = \mathrm{elu}(x) + 1$ を用いる線形アテンションでは、$\mathbf{q}$ を大きな $\beta$ でスケーリングすると $\phi(\beta \mathbf{q}) \approx \beta\, \mathrm{relu}(\mathbf{q})$ となるため、スケール因子 $\beta$ が分子と分母で相殺される（演習問題 :exref:`ex_attention-at-scale-feature-map`）。
+2. **温度による先鋭化の欠如：**ソフトマックスアテンションでは、クエリを $\beta > 1$ 倍にスケーリングするとスコア差が指数的に増幅され（$e^{\beta \Delta}$）、$\beta \to \infty$ で分布はワンホット参照へと収束する。一方、$\phi(x) = \mathrm{elu}(x) + 1$ を用いる線形アテンションでは、$\mathbf{q}$ を大きな $\beta$ でスケーリングすると $\phi(\beta \mathbf{q}) \approx \beta\, \mathrm{relu}(\mathbf{q})$ となるため、スケール因子 $\beta$ が分子と分母で相殺される（演習問題 :exref:`ex_attention-at-scale-feature-map`）。
 
 <!--en:29ab3538-->
 ### 各機構における想起
@@ -168,7 +168,7 @@ GPU 上での訓練時、$n$ 個すべての中間行列 $\mathbf{S}_t \in \math
        $$\frac{\phi(\mathbf{q}_t)^\top \phi(\mathbf{k}_s)}{\sum_{s' \leq t} \phi(\mathbf{q}_t)^\top \phi(\mathbf{k}_{s'})}, \qquad s \leq t,$$
        さらに、因果ソフトマックス重み行列 `d2l.masked_softmax(Q @ K.T / math.sqrt(d_h), d2l.causal_mask(n))` との最大絶対差、および各行のエントロピーの平均を測定せよ。
     1. $\mathbf{q}_t$ とキー $\mathbf{k}_1, \ldots, \mathbf{k}_t$ がどのような条件を満たすとき、ReLU マップは未定義の行を生じるか。すべての要素が独立な標準正規分布に従うとき、第 $t$ 行でこの事象が起こる確率を導出し、$t = 1$ について幅 $64$ と幅 $4$ のそれぞれで値を求めよ。
-    1. 本節ではクエリを $\beta \in \{1, 4, 16\}$ 倍して最大の重みを観察した。ReLU マップと指数マップに対して同様の実験を行い、代わりに各行の平均エントロピーを測定せよ。3 つのマップのそれぞれについて $\beta \to \infty$ としたときの正規化重みの極限を導出し、ソフトマックスが one-hot になる状況でいずれも one-hot にならない理由を説明せよ。
+    1. 本節ではクエリを $\beta \in \{1, 4, 16\}$ 倍して最大の重みを観察した。ReLU マップと指数マップに対して同様に実験し、代わりに各行の平均エントロピーを測定せよ。3 つのマップのそれぞれについて $\beta \to \infty$ としたときの正規化重みの極限を導出し、ソフトマックスがワンホットになる状況でいずれもワンホットにならない理由を説明せよ。
    :exlabel:`ex_attention-at-scale-feature-map`
 
 <!--en:ffa857b6-->
@@ -390,7 +390,7 @@ GPU 上での訓練時、$n$ 個すべての中間行列 $\mathbf{S}_t \in \math
 - **1. 有限の直交容量（$\le d_h$ 個のキー）：**$\mathbf{S}_t = \sum_{s \le t} \phi(\mathbf{k}_s)\mathbf{v}_s^\top$ は $\mathbb{R}^{d_h \times d_v}$ 上の外積の和であるため、クロストークなしに $\mathbf{v}_s$ を取り出すには $\phi(\mathbf{q}_t)$ が $\phi(\mathbf{k}_{s'})$（$s' \neq s$）と直交する必要があり、高々 $d_h$ 個のキーでしか成り立たない
 
 <!--en:da78c2d3-->
-- **2. 温度による先鋭化の欠如：**ソフトマックスでは $\mathbf{q} \mapsto \beta \mathbf{q}$ とスケーリングするとスコア差が指数増幅し（$e^{\beta\Delta} \to \infty$）、1-hot 参照に収束する。$\phi(x) = \mathrm{elu}(x) + 1$ では、大きな $\beta$ に対し $\phi(\beta \mathbf{q}) \approx \beta\,\mathrm{relu}(\mathbf{q})$ となり、$\beta$ が**分子と分母で相殺される**。
+- **2. 温度による先鋭化の欠如：**ソフトマックスでは $\mathbf{q} \mapsto \beta \mathbf{q}$ とスケーリングするとスコア差が指数増幅し（$e^{\beta\Delta} \to \infty$）、重み 1 のワンホット参照に収束する。$\phi(x) = \mathrm{elu}(x) + 1$ では、大きな $\beta$ に対し $\phi(\beta \mathbf{q}) \approx \beta\,\mathrm{relu}(\mathbf{q})$ となり、$\beta$ が**分子と分母で相殺される**。
 
 <!--en:aa1a6cf0-->
 ::: {.slide title="実践ガイド：アテンション機構の選び方"}
@@ -408,10 +408,10 @@ GPU 上での訓練時、$n$ 個すべての中間行列 $\mathbf{S}_t \in \math
 - **定数状態ストリーミング：**入力依存の減衰ゲート $\gamma_t$ を備えたゲート付き線形アテンションや現代的 RNN ＋ ハイブリッドなソフトマックス層
 
 <!--en:0ace03ab-->
-::: {.slide title="理解度チェック：タイル・キャッシュ・線形カーネル"}
+::: {.slide title="概念チェック：タイル・キャッシュ・線形カーネル"}
 
 <!--en:929b7671-->
-[理解度の確認]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:e2f7e05b-->
 1. **タイルサイズ未満のウィンドウ幅：**タイルサイズ $b = 128$、系列長 $n = 2{,}048$（タイル行数 $T = 16$）の融合カーネルでは、幅 $w = 128$ の因果ウィンドウは $2T - 1 = 31$ 個のタイルを訪問する。訪問される $128 \times 128$ タイルは、ウィンドウを $w = 32$ に縮小するといくつになるか。
@@ -423,10 +423,10 @@ GPU 上での訓練時、$n$ 個すべての中間行列 $\mathbf{S}_t \in \math
 3. **2 次テイラー特徴マップ（Based）：**$\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h}) \approx 1 + \frac{\mathbf{q}^\top\mathbf{k}}{\sqrt{d_h}} + \frac{(\mathbf{q}^\top\mathbf{k})^2}{2d_h}$ の展開は、次元 $D = 1 + d_h + d_h^2$ の特徴マップへと分解される。$d_h = 64$ のとき、状態 $\mathbf{S}_t \in \mathbb{R}^{D \times d_v}$（$d_v = 64$）のサイズはどれだけか。また、ソフトマックスの KV キャッシュがそれを超えるのは系列長 $n$ がいくつのときか。
 
 <!--en:07dcea37-->
-::: {.slide title="理解度チェック：タイル・キャッシュ・線形カーネル（解答）"}
+::: {.slide title="概念チェック：タイル・キャッシュ・線形カーネル（解答）"}
 
 <!--en:929b7671-2-->
-[理解度の確認]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:557b98b6-->
 **解答：**

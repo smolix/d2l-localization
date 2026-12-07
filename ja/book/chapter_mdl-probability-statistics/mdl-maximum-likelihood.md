@@ -302,16 +302,16 @@ MLE が真のパラメータに近づく理由は、:numref:`subsec_mdl-nll-cros
 フィッシャー情報量の 2 つの表現がここで見事に出会うことに注目しよう。分子ではスコアの分散が使われ、分母では期待曲率が使われている。情報量恒等式によって両者が同じ値 $I$ に一致するからこそ、最終的な公式はこれほど簡潔になるのである。ベクトルの場合も行列を用いてまったく同じ代数計算をたどることで、共分散 $I^{-1}II^{-1}=I^{-1}$ が得られる。厳密な証明ではテイラー展開の剰余項も上から評価する必要があり、下の命題における可積分な曲率の上界がその役割を果たす。
 
 <!--en:89a847ed-->
-**命題（漸近正規性）** *正則条件、上記の一致性の条件、および上界 $\lVert\nabla^2_{\boldsymbol{\theta}}\log p(x\mid\boldsymbol{\theta})\rVert\le M(x)$（ただし $\mathbb{E}_{\boldsymbol{\theta}^\star}[M(x)]<\infty$ がすべての $\boldsymbol{\theta}$（$\boldsymbol{\theta}^\star$ の近傍）で成り立つ）のもとで、次が成立する。*
+**命題（漸近正規性）。** *正則条件、上記の一致性の条件、および上界 $\lVert\nabla^2_{\boldsymbol{\theta}}\log p(x\mid\boldsymbol{\theta})\rVert\le M(x)$（ただし $\mathbb{E}_{\boldsymbol{\theta}^\star}[M(x)]<\infty$ がすべての $\boldsymbol{\theta}$（$\boldsymbol{\theta}^\star$ の近傍）で成り立つ）のもとで、次が成立する。*
 
 <!--en:29e86e25-->
 出典は :cite:`Wasserman.2013` である。上の 3 ステップ以上の証明には立ち入らないが、これが本節の中心結果である。エラーバー、MLE の有効性、そして理論の限界はすべてこの結果の上に成り立っている。平たく言えば、MLE の推定誤差は近似的にガウス分布に従い、$1/\sqrt n$ の速さで縮小し、その共分散は逆フィッシャー情報量で与えられる。有限の $n$ では近似 $\textrm{Cov}(\hat{\boldsymbol{\theta}})\approx I(\boldsymbol{\theta}^\star)^{-1}/n$ を用い、これがコインに適用したエラーバーであった。とりわけ、エラーバーを半分にするには 4 倍のデータが必要になる。モデルが誤特定されている場合には、$I$ の分散表現と曲率表現がもはや一致せず、共分散は :numref:`subsec_mdl-mle-limits` の「サンドイッチ」公式へと置き換わる。
 
 <!--en:dea29a37-->
-非自明な設定で漸近正規性を検証するには、MLE が標本平均にならないモデルが必要であり、コーシー位置モデルがまさにうってつけである。その尤度方程式 $\sum_i 2u_i/(1+u_i^2)=0$ には閉形式解がないため、観測された曲率を期待曲率 $nI=n/2$ に置き換えたニュートン法である**フィッシャースコアリング**（Fisher scoring）を用いて数値的に解く。
+非自明な設定で漸近正規性を検証するには、MLE が標本平均にならないモデルが必要であり、コーシー位置モデルがまさにうってつけである。その尤度方程式 $\sum_i 2u_i/(1+u_i^2)=0$ には閉形式解がないため、観測された曲率を期待曲率 $nI=n/2$ に置き換えたニュートン法である**フィッシャースコアリング**を用いて数値的に解く。
 
 <!--en:114265e4-->
-観測曲率を $nI$ に置き換えるのは単なる計算上の便宜にとどまらない。期待曲率は常に正であるのに対し、コーシー分布の NLL の観測曲率は最小点から離れると負になりうるため、素のニュートンステップでは山を登る方向へ進んでしまうからである。ここではすでに解に近い標本中央値を各実行の初期値とし、$\theta^\star=0$ で生成した $n=100$ 個の観測からなる $4{,}000$ 個のデータセットに対し、それぞれ 10 回のスコアリングステップで当てはめを行う。$n=100$ の時点ですでに漸近近似が正確であれば、$\sqrt n\,\hat\theta$ のヒストグラムは $\mathcal N(0, 1/I)=\mathcal N(0,2)$ に一致するはずである。
+観測曲率を $nI$ に置き換えるのは単なる計算上の便宜にとどまらない。期待曲率は常に正であるのに対し、コーシー分布の NLL の観測曲率は最小点から離れると負になりうるため、素のニュートンステップでは山を登る方向へ進んでしまうからである。ここではすでに解に近い標本中央値を各実行の初期値とし、$\theta^\star=0$ で生成した $n=100$ 個の観測からなる $4{,}000$ 個のデータセットに対し、それぞれ 10 回のスコアリングステップでモデルを当てはめる。$n=100$ の時点ですでに漸近近似が正確であれば、$\sqrt n\,\hat\theta$ のヒストグラムは $\mathcal N(0, 1/I)=\mathcal N(0,2)$ に一致するはずである。
 
 <!--en:d9e232f8-->
 ヒストグラムは中心、幅、高さのいずれにおいても理論曲線によく一致している。実行ごとの $\sqrt n\,\hat\theta$ の標準偏差はおよそ $1.40$〜$1.47$ の間に入り、漸近極限 $\sqrt2\approx 1.41$ に近い。なお $n=100$ では、分散はまだ極限値より数パーセント高いところにある。
@@ -323,13 +323,13 @@ MLE が真のパラメータに近づく理由は、:numref:`subsec_mdl-nll-cros
 $1/(nI)$ という分散は優れた値なのだろうか、それとももっと巧妙な推定量ならこれを上回れるのだろうか。実は、フィッシャー情報量は「平均的に正しい」いかなる推定量も突破できない厳格な下界をも定めている。:numref:`sec_mdl-statistics` で見たとおり、すべての $\theta$ に対して $\mathbb{E}_\theta[\tilde\theta]=\theta$ が成り立つとき、推定量 $\tilde\theta$ は*不偏*（unbiased）であった。
 
 <!--en:c89ef2c6-->
-**命題（クラメール・ラオの下界）** *正則条件のもとで、独立同分布な $n$ 個の観測からスカラーパラメータを推定する任意の不偏推定量 $\tilde\theta$ は次を満たす。*
+**命題（クラメール・ラオの下界）。** *正則条件のもとで、独立同分布な $n$ 個の観測からスカラーパラメータを推定する任意の不偏推定量 $\tilde\theta$ は次を満たす。*
 
 <!--en:ba5ad86f-->
 出典は :cite:`Cramer.1946,Radhakrishna-Rao.1945` である。言い換えれば、いかなる不偏推定量も、尤度の曲率が許す以上に高い精度を達成することはできない。証明はわずか 3 行で済み、その唯一の着想は推定量とスコアの相関をとることである。
 
 <!--en:80c84bc8-->
-**証明** データセット全体のスコアを $S_n=\partial_\theta\log P(X\mid\theta)$ とおく。これは独立な例ごとのスコア $n$ 個の和であり、平均ゼロ、分散 $nI(\theta)$ をもつ。不偏性より $\int\tilde\theta(X)\,P(X\mid\theta)\,dX=\theta$ が成り立つ。両辺を積分記号の下で微分し、$\partial_\theta P = P\,S_n$ を代入すると次式を得る。
+**証明。**データセット全体のスコアを $S_n=\partial_\theta\log P(X\mid\theta)$ とおく。これは独立な例ごとのスコア $n$ 個の和であり、平均ゼロ、分散 $nI(\theta)$ をもつ。不偏性より $\int\tilde\theta(X)\,P(X\mid\theta)\,dX=\theta$ が成り立つ。両辺を積分記号の下で微分し、$\partial_\theta P = P\,S_n$ を代入すると次式を得る。
 
 <!--en:ae413624-->
 ここで最後の等号には $\mathbb{E}[S_n]=0$ を用いた。共分散に対するコーシー・シュワルツの不等式を適用すれば、$1\le\textrm{Var}(\tilde\theta)\textrm{Var}(S_n)=\textrm{Var}(\tilde\theta)\,nI(\theta)$ が得られる。$\blacksquare$
@@ -499,7 +499,7 @@ MLE はおよそ $1.9$〜$2.2$ の間に入り、下界である $2$ のすぐ�
    :exlabel:`ex_mdl-maximum-likelihood-moving-support`
 
 <!--en:f136f1ae-->
-1. [extended] **モデルの誤特定とサンドイッチ共分散。**●● 本問では、フィッシャー情報量の 2 つの表現が一致しない場合について漸近正規性の発見的な導出を行う。モデル族のどの分布もデータ生成法則と一致しないとき、MLE は母集団の KL ダイバージェンスを最小化する擬真のパラメータ $\boldsymbol{\theta}^\dagger$ へ収束し（:numref:`subsec_mdl-mle-limits`）、そのばらつきはもはや $I^{-1}/n$ ではなくなる :cite:`White.1982`。データ生成法則のもとでの期待値を用いて、$\mathbf A=-\mathbb{E}\big[\nabla^2_{\boldsymbol{\theta}}\log p(x\mid\boldsymbol{\theta}^\dagger)\big]$ および $\mathbf B=\mathbb{E}\big[s(x;\boldsymbol{\theta}^\dagger)\,s(x;\boldsymbol{\theta}^\dagger)^\top\big]$ とおく。
+1. [extended] **モデルの誤特定とサンドイッチ共分散。**●● 本問では、フィッシャー情報量の 2 つの表現が一致しない場合について漸近正規性を発見的に導出する。モデル族のどの分布もデータ生成法則と一致しないとき、MLE は母集団の KL ダイバージェンスを最小化する擬真のパラメータ $\boldsymbol{\theta}^\dagger$ へ収束し（:numref:`subsec_mdl-mle-limits`）、そのばらつきはもはや $I^{-1}/n$ ではなくなる :cite:`White.1982`。データ生成法則のもとでの期待値を用いて、$\mathbf A=-\mathbb{E}\big[\nabla^2_{\boldsymbol{\theta}}\log p(x\mid\boldsymbol{\theta}^\dagger)\big]$ および $\mathbf B=\mathbb{E}\big[s(x;\boldsymbol{\theta}^\dagger)\,s(x;\boldsymbol{\theta}^\dagger)^\top\big]$ とおく。
     1. 一階条件 $\sum_i s(x_i;\hat{\boldsymbol{\theta}})=\mathbf 0$ を $\boldsymbol{\theta}^\dagger$ の周りで一次まで展開し、$\tfrac{1}{\sqrt n}\sum_i s(x_i;\boldsymbol{\theta}^\dagger)$ に中心極限定理を適用することで、次式が成り立つことを論じよ。
 
        $$\sqrt n\,\big(\hat{\boldsymbol{\theta}}-\boldsymbol{\theta}^\dagger\big)\xrightarrow{d}\mathcal N\big(\mathbf 0,\ \mathbf A^{-1}\mathbf B\mathbf A^{-1}\big).$$
@@ -868,10 +868,10 @@ $\boldsymbol{\theta}^\star$ の周りの揺らぎを解析する前に、$\hat{\
 - **MLE の同変性：**尤度にはヤコビ行列式の因子が掛からないため、$g(\theta)$ の MLE は常に $g(\hat{\theta}_{\mathrm{MLE}})$ となる
 
 <!--en:219d94cd-->
-::: {.slide title="理解度チェック：最尤法、フィッシャー情報量、MAP"}
+::: {.slide title="概念チェック：最尤法、フィッシャー情報量、MAP"}
 
 <!--en:929b7671-->
-[理解度の確認]{.kicker}
+[理解度チェック]{.kicker}
 
 <!--en:a02997fc-->
 1. **フィッシャー曲率からの標本サイズ：**コインを $13$ 回投げて表が $9$ 回出た（$\hat{\theta} \approx 0.69$）。$95\%$ 信頼区間 $\hat{\theta} \pm 1.96/\sqrt{nI(\hat{\theta})}$ の半幅を $\pm 0.05$ まで縮めるには何回の試行が必要か。
@@ -898,7 +898,7 @@ $\boldsymbol{\theta}^\star$ の周りの揺らぎを解析する前に、$\hat{\
 ::: {.slide title="まとめ：最尤法、フィッシャー情報量、MAP"}
 
 <!--en:c5a222f8-->
-[要点のまとめ]{.kicker}
+[要点]{.kicker}
 
 <!--en:f932efc8-->
 | 概念 | 数式表現 | 統計学・深層学習における役割 |

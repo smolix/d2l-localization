@@ -1,0 +1,2 @@
+- `ea695284`: Fix FORBIDDEN_GLOSS_IN_CAPTION (§3.1) and align 'two-moons 分布' with mdl-flow-matching-transport.md
+- `c15f9050`: Replace translationese 'サンプリングを行う前に' with 'サンプリングを始める前に' (§7.3)

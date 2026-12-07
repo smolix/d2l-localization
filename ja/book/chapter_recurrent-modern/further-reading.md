@@ -20,13 +20,13 @@
 ### Transformer からの蒸留
 
 <!--en:0d2fecc1-->
-リカレントモデルやハイブリッドモデルをゼロから事前学習する代わりに、事前学習済みの Transformer のアテンション射影から行列状態層を初期化し（:numref:`sec_matrix-state`）、蒸留（distillation）によって変換することもできる。:citet:`Wang.Paliotta.May.ea.2024` は一部のアテンション層を残してハイブリッドを構成する一方、:citet:`Bick.Li.Xing.ea.2024` は元の事前学習予算の 1% 未満にあたる 30〜50 億トークンを用いて、アテンションマップ、隠れ状態、および最終出力を段階的に整合させている。
+リカレントモデルやハイブリッドモデルをスクラッチから事前学習する代わりに、事前学習済みの Transformer のアテンション射影から行列状態層を初期化し（:numref:`sec_matrix-state`）、蒸留（distillation）によって変換することもできる。:citet:`Wang.Paliotta.May.ea.2024` は一部のアテンション層を残してハイブリッドを構成する一方、:citet:`Bick.Li.Xing.ea.2024` は元の事前学習予算の 1% 未満にあたる 30〜50 億トークンを用いて、アテンションマップ、隠れ状態、および最終出力を段階的に整合させている。
 
 <!--en:c931a33c-->
 ### 固定状態と完全なキャッシュの間
 
 <!--en:b73440ae-->
-固定サイズの状態と完全な KV キャッシュの間を補間する設計が 2 つある。Based :cite:`Arora.Eyuboglu.Zhang.ea.2024` は、$\exp(\mathbf{q}^\top\mathbf{k})$ に対する 2 次テイラー近似と厳密なスライディングウィンドウアテンションを組み合わせ、状態サイズと想起性能を直接トレードオフさせる。対数線形アテンション（log-linear attention、:cite:`Guo.Yang.Goel.ea.2025`）は、過去へさかのぼるにつれて長さが 2 倍ずつ増える 2 進（dyadic）履歴ブロックごとに 1 つの行列状態を保持するため、メモリは $O(\log T)$ で増大し、Mamba-2 や Gated DeltaNet にそのまま適用できる。
+固定サイズの状態と完全な KV キャッシュの間を補間する設計が 2 つある。Based :cite:`Arora.Eyuboglu.Zhang.ea.2024` は、$\exp(\mathbf{q}^\top\mathbf{k})$ に対する 二次テイラー近似と厳密なスライディングウィンドウアテンションを組み合わせ、状態サイズと想起性能を直接トレードオフさせる。対数線形アテンション（log-linear attention、:cite:`Guo.Yang.Goel.ea.2025`）は、過去へさかのぼるにつれて長さが 2 倍ずつ増える 2 進（dyadic）履歴ブロックごとに 1 つの行列状態を保持するため、メモリは $O(\log T)$ で増大し、Mamba-2 や Gated DeltaNet にそのまま適用できる。
 
 <!--en:7cbafdb7-->
 ## 行列メモリへの書き込み
@@ -83,7 +83,7 @@
 ## 参照実装とチュートリアル
 
 <!--en:471ed40c-->
-- **実装：**[The Annotated S4](https://srush.github.io/annotated-s4/)（Rush & Karamcheti, 2022）は、完全な S4 を 1 行ずつ構築する。[state-spaces/mamba](https://github.com/state-spaces/mamba)（Gu & Dao）は Mamba および Mamba-2 の `ssd_minimal` の参照実装を提供しており、[mamba-minimal](https://github.com/johnma2006/mamba-minimal) は単一ファイルの PyTorch 版 Mamba を与えている（:numref:`sec_mamba`）。[flash-linear-attention](https://github.com/fla-org/flash-linear-attention) は、GLA、DeltaNet、および Gated DeltaNet 向けの Triton カーネルを提供している（:numref:`sec_matrix-state`、:numref:`sec_deltanet`）。[Gated DeltaNet for Linear Attention](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch04/08_deltanet)（Raschka, 2025）は Gated DeltaNet ハイブリッドをゼロから構築するチュートリアルを提供しており、[zoology](https://github.com/HazyResearch/zoology) は :numref:`sec_matrix-state` および :numref:`sec_hybrids` で使用した合成連想想起スイートを提供している。
+- **実装：**[The Annotated S4](https://srush.github.io/annotated-s4/)（Rush & Karamcheti, 2022）は、完全な S4 を 1 行ずつ構築する。[state-spaces/mamba](https://github.com/state-spaces/mamba)（Gu & Dao）は Mamba および Mamba-2 の `ssd_minimal` の参照実装を提供しており、[mamba-minimal](https://github.com/johnma2006/mamba-minimal) は単一ファイルの PyTorch 版 Mamba を与えている（:numref:`sec_mamba`）。[flash-linear-attention](https://github.com/fla-org/flash-linear-attention) は、GLA、DeltaNet、および Gated DeltaNet 向けの Triton カーネルを提供している（:numref:`sec_matrix-state`、:numref:`sec_deltanet`）。[Gated DeltaNet for Linear Attention](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch04/08_deltanet)（Raschka, 2025）は Gated DeltaNet ハイブリッドをスクラッチで構築するチュートリアルを提供しており、[zoology](https://github.com/HazyResearch/zoology) は :numref:`sec_matrix-state` および :numref:`sec_hybrids` で使用した合成連想想起スイートを提供している。
 
 <!--en:46cc938d-->
 - **解説とサーベイ：**[On the Tradeoffs of SSMs and Transformers](https://goombalab.github.io/blog/2025/tradeoffs/) および [State Space Duality (Mamba-2), parts I–IV](https://goombalab.github.io/blog/2024/mamba2-part1-model/)（Gu & Dao, 2024〜2025）、[A Visual Guide to Mamba and State Space Models](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mamba-and-state)（Grootendorst, 2024）、[DeltaNet Explained, parts I–III](https://sustcsonglin.github.io/blog/2024/deltanet-1/)（Yang, 2024）、ならびに [Test-Time Regression](https://arxiv.org/abs/2501.12352)（Wang, Shi & Fox, 2025）がある。最後の文献は、:numref:`sec_deltanet` の末尾で扱ったメモリの統一的な回帰としての見方をまとめている。

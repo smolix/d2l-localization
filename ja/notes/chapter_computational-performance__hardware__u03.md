@@ -1,0 +1,5 @@
+- `2c201d4b`: Exercise formatting: add space before difficulty marker ●
+- `22ca7d18`: §3.1/§6 lint fix: remove added English gloss in exercise
+- `de47107f`: decisions.md: translate eager execution/mode/kernel as 即時実行
+- `da2d37bc`: Exercise formatting: add space before difficulty marker ●
+- `eed363c8`: Exercise formatting: add space before difficulty marker ●

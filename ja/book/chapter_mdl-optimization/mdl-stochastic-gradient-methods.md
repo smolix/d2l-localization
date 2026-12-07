@@ -38,7 +38,7 @@
 *これは一様に抽出された 1 つの例の勾配の共分散である。$b$ 個からなる $\mathcal{B}$ のインデックスが $\{1, \ldots, n\}$ 上で独立かつ一様であるならば、次が成り立つ。*
 
 <!--en:646b3c13-->
-**証明。** 一様な単一のインデックス $i$ に対して、$\mathbb{E}[\nabla f_i(\mathbf{x})] = \tfrac1n \sum_i \nabla f_i(\mathbf{x}) = \nabla f(\mathbf{x})$ である。したがって、ミニバッチ内の各項は平均 $\nabla f(\mathbf{x})$ を持ち、その平均も同様である。$b$ 個のインデックスは独立であり、各項は共分散 $\boldsymbol{\Sigma}$ を持つため、その和の共分散は $b\boldsymbol{\Sigma}$ となり、$b$ で割ると共分散が $1/b^2$ 倍されて $\boldsymbol{\Sigma}/b$ となる。最後に、平均ゼロの任意の確率ベクトルの期待二乗ノルムは、その共分散行列のトレースに等しい。 $\blacksquare$
+**証明。**一様な単一のインデックス $i$ に対して、$\mathbb{E}[\nabla f_i(\mathbf{x})] = \tfrac1n \sum_i \nabla f_i(\mathbf{x}) = \nabla f(\mathbf{x})$ である。したがって、ミニバッチ内の各項は平均 $\nabla f(\mathbf{x})$ を持ち、その平均も同様である。$b$ 個のインデックスは独立であり、各項は共分散 $\boldsymbol{\Sigma}$ を持つため、その和の共分散は $b\boldsymbol{\Sigma}$ となり、$b$ で割ると共分散が $1/b^2$ 倍されて $\boldsymbol{\Sigma}/b$ となる。最後に、平均ゼロの任意の確率ベクトルの期待二乗ノルムは、その共分散行列のトレースに等しい。$\blacksquare$
 
 <!--en:b8659d9e-->
 最適化の過程では、$\mathbf{x}$ は現在の反復点 $\mathbf{x}_k$ であり、ミニバッチは過去のステップとは独立に抽出されるため、両方の等式は $\mathbf{x}_k$ を条件として成り立つ。なお、不偏性は一様サンプリングに依存する。サンプラが例 $i$ を確率 $p_i$ で抽出する場合、推定量を不偏に保つには各勾配に $1/(np_i)$ の重みを掛け直す必要がある。
@@ -161,7 +161,7 @@ $d$ 次元の二次関数上では、ヘッセ行列の固有ベクトルに沿�
 現代の訓練で $1/k$ 減衰が使われることはまれであり、実務ではコサイン減衰やウォームアップ・安定・減衰が好まれる（ニューラルネットワーク上での比較は :numref:`sec_scheduler` を参照）。深層ネットワーク上でこれらのスケジュールに順位をつける一般定理は存在しないものの、二次モデルを用いれば、サンプリングもランダムノイズも一切なしに*任意の*スケジュールの期待損失を厳密に計算できる。先に導出した二次モーメントの漸化式は $\eta_k$ が変化してもステップごとに成り立つため、単に次式が得られる。
 
 <!--en:83ba5d3f-->
-この更新を反復すれば、$K$ ステップの予算にわたる厳密な期待損失曲線を $K$ 回の乗算で計算できる。ここでは同じ予算 $K$ にわたって 4 つの形状を比較する（:numref:`fig_mdl-opt-schedule-zoo`）。すなわち、定数ステップ $\eta_0$、$1/k$ スケジュール $c/(k + k_0)$（$c = \eta_0 k_0$ として初期値を $\eta_0$ に揃える）、**コサイン減衰**（cosine decay） :cite:`Loshchilov.Hutter.2016`、そして**ウォームアップ・安定・減衰**（warmup–stable–decay、WSD） :cite:`Hu.Tu.Han.ea.2024` であり、WSD は $\eta_0$ を予算の最初の $80\%$ にわたって一定に保ち、その後ゼロまで線形に減衰させる。
+この更新を反復すれば、$K$ ステップの予算にわたる厳密な期待損失曲線を $K$ 回の乗算で計算できる。ここでは同じ予算 $K$ にわたって 4 つの形状を比較する（:numref:`fig_mdl-opt-schedule-zoo`）。すなわち、定数ステップ $\eta_0$、$1/k$ スケジュール $c/(k + k_0)$（$c = \eta_0 k_0$ として初期値を $\eta_0$ に揃える）、**コサイン減衰**（cosine decay）:cite:`Loshchilov.Hutter.2016`、そして**ウォームアップ・安定・減衰**（warmup–stable–decay、WSD）:cite:`Hu.Tu.Han.ea.2024` であり、WSD は $\eta_0$ を予算の最初の $80\%$ にわたって一定に保ち、その後ゼロまで線形に減衰させる。
 
 <!--en:f4b96de3-->
 コサイン減衰と WSD はどちらも $\eta_0$ から始まりゼロで終わるが、コサイン減衰が実行全体を通じて連続的に減衰するのに対し、WSD は最後の 5 分の 1 まで減衰を一切遅らせる。冒頭の短いウォームアップ区間（:numref:`subsec_mdl-schedules-warmup` で議論する）は、二次モデルがステップ 0 からすでに $\eta_0$ で安定しているため省略する。WSD が大規模な事前学習で広く使われるのには運用上の理由がある。定数プラトー上のどのチェックポイントからでも任意の終端ステップに向けて減衰させられるため、総予算をあらかじめ確定しておく必要がないのである。この二次モデルが評価するのは最終的な期待損失であり、そうした柔軟性ではない。
@@ -200,16 +200,16 @@ $1/k$ スケジュールの終端値は先の命題とよく一致する。こ�
 *さらに、$\eta = D/(G\sqrt{K})$ と選ぶと $\mathbb{E}[f(\bar{\mathbf{x}}_K)] - f^\star \le DG/\sqrt{K}$ が得られる。*
 
 <!--en:d5458c98-->
-**証明。** 最小点までの二乗距離を追跡する。1 回の更新を展開すると次式が得られる。
+**証明。**最小点までの二乗距離を追跡する。1 回の更新を展開すると次式が得られる。
 
 <!--en:9145b8b2-->
 ここで $\mathbf{x}_k$ が与えられたときの条件付き期待値をとる。$\mathbf{s}_k = \mathbb{E}[\mathbf{g}_k \mid \mathbf{x}_k]$ と書くと、交差項は $-2\eta\, \mathbf{s}_k^\top(\mathbf{x}_k - \mathbf{x}^\star)$ となる。$\mathbf{y} = \mathbf{x}^\star$ における劣勾配不等式より、$\mathbf{s}_k^\top(\mathbf{x}_k - \mathbf{x}^\star) \ge f(\mathbf{x}_k) - f^\star$ が成り立つ。議論全体はこのステップにかかっている。損失ギャップが大きいときは常に、勾配が $\mathbf{x}^\star$ からの変位と同じ向きに揃い、反復点をより近くへと引き寄せるのである。最後の項を $\eta^2 G^2$ で上から抑え、全期待値をとって $r_k = \mathbb{E}\|\mathbf{x}_k - \mathbf{x}^\star\|^2$ とおくと、次式を得る。
 
 <!--en:8ce85456-->
-$k = 0, \ldots, K-1$ にわたって和をとると距離が望遠鏡和となって打ち消し合い、$r_0 - r_K \le r_0 \le D^2$ であるから $2\eta \sum_{k<K} \mathbb{E}[f(\mathbf{x}_k) - f^\star] \le D^2 + K\eta^2 G^2$ となる。両辺を $2\eta K$ で割り、凸関数 $f$ にイェンセンの不等式 $f(\bar{\mathbf{x}}_K) \le \frac1K \sum_{k<K} f(\mathbf{x}_k)$ を適用すると :eqref:`eq_mdl-opt-convex-averaged` が得られる。2 つの項は $\eta = D/(G\sqrt{K})$ で一致し、そのとき各項は $DG/(2\sqrt{K})$ に等しい。 $\blacksquare$
+$k = 0, \ldots, K-1$ にわたって和をとると距離が望遠鏡和となって打ち消し合い、$r_0 - r_K \le r_0 \le D^2$ であるから $2\eta \sum_{k<K} \mathbb{E}[f(\mathbf{x}_k) - f^\star] \le D^2 + K\eta^2 G^2$ となる。両辺を $2\eta K$ で割り、凸関数 $f$ にイェンセンの不等式 $f(\bar{\mathbf{x}}_K) \le \frac1K \sum_{k<K} f(\mathbf{x}_k)$ を適用すると :eqref:`eq_mdl-opt-convex-averaged` が得られる。2 つの項は $\eta = D/(G\sqrt{K})$ で一致し、そのとき各項は $DG/(2\sqrt{K})$ に等しい。$\blacksquare$
 
 <!--en:fb34963d-->
-2 つの項の意味は明快である。$D^2/(2\eta K)$ は距離 $D$ を $K$ ステップ（ステップサイズ $\eta$）で移動するための過渡コストであり、$\eta G^2/2$ は 1 ステップあたりに注入されるノイズフロアである。特筆すべきことに、この証明は滑らかさを一切必要としないため、ヒンジ損失のように角を持つ非滑らかな損失に対しても上界が成り立つ。予算を $100$ 倍にすると、最適ステップサイズと保証される誤差の双方が $10$ 分の 1 に減少する。この $O(1/\sqrt{K})$ という収束率は最悪ケースにおいて改良不可能である。本命題が扱う問題クラス全体では、$\mathbb{E}\|\mathbf{g}\|^2 \le G^2$ を満たす不偏な確率的勾配のみを観測するいかなるアルゴリズムも、$DG/\sqrt{K}$ の定数倍より良い保証を与えることはできない :cite:`Nemirovski.Yudin.1983`。
+2 つの項の意味は明快である。$D^2/(2\eta K)$ は距離 $D$ を $K$ ステップ（ステップサイズ $\eta$）で移動するための過渡コストであり、$\eta G^2/2$ は 1 ステップあたりに注入されるノイズフロアである。特筆すべきことに、この証明は滑らかさを一切必要としないため、ヒンジ損失のように角を持つ非平滑な損失に対しても上界が成り立つ。予算を $100$ 倍にすると、最適ステップサイズと保証される誤差の双方が $10$ 分の 1 に減少する。この $O(1/\sqrt{K})$ という収束率は最悪ケースにおいて改良不可能である。本命題が扱う問題クラス全体では、$\mathbb{E}\|\mathbf{g}\|^2 \le G^2$ を満たす不偏な確率的勾配のみを観測するいかなるアルゴリズムも、$DG/\sqrt{K}$ の定数倍より良い保証を与えることはできない :cite:`Nemirovski.Yudin.1983`。
 
 <!--en:3cdda828-->
 強凸性を加えるとスケーリングは劇的に変化する。スカラー二次関数上では、予算 $K$ に対する最適定数ステップは $e_K = \Theta(\log K / K)$ を達成する。強凸性によって、過渡項が $\rho^{2K}$ のように幾何級数的に縮小し、$1/(\eta K)$ のような代数的減衰ではなくなるからである。
@@ -242,7 +242,7 @@ $k = 0, \ldots, K-1$ にわたって和をとると距離が望遠鏡和とな�
 $\mathbf{x}_k$ を与えた条件付き期待値をとると、2 つのことが同時に達成される。不偏性により中央の項は $-\eta\,\|\nabla f(\mathbf{x}_k)\|^2$ となり、分散分解によって二次の項は信号とノイズの和 $\mathbb{E}[\|\mathbf{g}_k\|^2 \mid \mathbf{x}_k] = \|\nabla f(\mathbf{x}_k)\|^2 + \mathbb{E}[\|\mathbf{g}_k - \nabla f(\mathbf{x}_k)\|^2 \mid \mathbf{x}_k] \le \|\nabla f(\mathbf{x}_k)\|^2 + \sigma^2$ に分解される。項をまとめると次式が得られる。
 
 <!--en:e9dbe493-->
-これは標準的な降下補題（descent lemma）に、1 ステップあたり $\tfrac12 L\eta^2\sigma^2$ の分散ペナルティが加わったものである。$\eta \le 1/L$ のときは常に $1 - \tfrac{L\eta}{2} \ge \tfrac12$ が成り立つ。全期待値をとって $k = 0, \ldots, K-1$ にわたる和をとると、損失は望遠鏡和により $\mathbb{E}[f(\mathbf{x}_K)] - f(\mathbf{x}_0) \ge -\Delta$ となり、両辺を $\eta K/2$ で割れば :eqref:`eq_mdl-opt-ghadimi-lan` が得られる。その左辺は、$\mathbb{E}[\|\nabla f(\mathbf{x}_R)\|^2]$（一様ランダムなインデックス $R$ に対する期待値）にほかならない。最後に、釣り合いをとったステップサイズには 2 つの場合がある。$\sqrt{2\Delta/(L\sigma^2 K)} \le 1/L$ ならば :eqref:`eq_mdl-opt-ghadimi-lan` の 2 項は等しくなり、それぞれ $\sigma\sqrt{2L\Delta/K}$ となる。そうでない場合は $\eta = 1/L$ かつ $\sigma^2 < 2L\Delta/K$ であるため、上界は $2L\Delta/K + \sigma^2 \le 2L\Delta/K + \sigma\sqrt{2L\Delta/K}$ となる。いずれの場合も :eqref:`eq_mdl-opt-ghadimi-lan-balanced` で上から抑えられる。 $\blacksquare$
+これは標準的な降下補題（descent lemma）に、1 ステップあたり $\tfrac12 L\eta^2\sigma^2$ の分散ペナルティが加わったものである。$\eta \le 1/L$ のときは常に $1 - \tfrac{L\eta}{2} \ge \tfrac12$ が成り立つ。全期待値をとって $k = 0, \ldots, K-1$ にわたる和をとると、損失は望遠鏡和により $\mathbb{E}[f(\mathbf{x}_K)] - f(\mathbf{x}_0) \ge -\Delta$ となり、両辺を $\eta K/2$ で割れば :eqref:`eq_mdl-opt-ghadimi-lan` が得られる。その左辺は、$\mathbb{E}[\|\nabla f(\mathbf{x}_R)\|^2]$（一様ランダムなインデックス $R$ に対する期待値）にほかならない。最後に、釣り合いをとったステップサイズには 2 つの場合がある。$\sqrt{2\Delta/(L\sigma^2 K)} \le 1/L$ ならば :eqref:`eq_mdl-opt-ghadimi-lan` の 2 項は等しくなり、それぞれ $\sigma\sqrt{2L\Delta/K}$ となる。そうでない場合は $\eta = 1/L$ かつ $\sigma^2 < 2L\Delta/K$ であるため、上界は $2L\Delta/K + \sigma^2 \le 2L\Delta/K + \sigma\sqrt{2L\Delta/K}$ となる。いずれの場合も :eqref:`eq_mdl-opt-ghadimi-lan-balanced` で上から抑えられる。$\blacksquare$
 
 <!--en:29cba9ab-->
 $\sigma = 0$ のときは第 2 項が消え、決定論的な収束率 $2L\Delta/K$ が復元される。ノイズが存在し、かつ予算が十分大きくて $K > 2L\Delta/\sigma^2$（したがって $\eta < 1/L$）となる領域では、ノイズ項が支配的となり $K^{-1/2}$ の速さでしか減衰しない。たとえば $L = \Delta = \sigma = 1$、$K = 10^4$ の場合、釣り合いのステップは $\eta \approx 0.014$ となり、上界は $2 \times 10^{-4} + 0.028$ となる。つまりノイズ項は決定論的な項の $140$ 倍も大きい。また、この上界が抑えているのは勾配ノルムの*二乗*である点にも注意が必要である。予算を $100$ 倍にすると $\mathbb{E}\|\nabla f\|^2$ は $10$ 分の 1 に減少するが、これは勾配ノルムそのものを $10$ 分の 1 に縮小するには $10^4$ 倍ものステップが必要になることを意味する。勾配推定量に統計的バイアスがある場合、証明の中で余分な内積項が生き残り、$K$ を増やしても決して消えない定数のフロアが加わる（演習問題 :exref:`ex_mdl-stochastic-gradient-methods-biased-estimators`）。
@@ -251,7 +251,7 @@ $\sigma = 0$ のときは第 2 項が消え、決定論的な収束率 $2L\Delta
 なぜこの定理は最良の反復点ではなく*ランダム*な反復点 $\mathbf{x}_R$ を返すのだろうか。厳密な勾配があれば、毎ステップ $\|\nabla f(\mathbf{x}_k)\|$ を観測できるため、勾配が最小の反復点を単に選べばよい。しかし確率的勾配では、真の勾配ノルムはアルゴリズムからは見えない。そこでインデックス $R$ を一様ランダムに選ぶという実装可能な規則を採用すると、:eqref:`eq_mdl-opt-ghadimi-lan` の時間平均がまさにその期待二乗勾配ノルムに一致するのである。
 
 <!--en:0bbf68e5-->
-凸の場合と比べると、2 つの点が変わっている。損失ギャップではなく二乗勾配ノルムを抑えていること、そして平均反復点ではなくランダム反復点で評価していることである。凸性がなければ停留点が大域的最小点であるとは限らないため、1 次法が保証できるのは勾配が小さいことだけである。凸の場合の上界と同様、この $K^{-1/2}$ という収束率は、:eqref:`eq_mdl-opt-sgd-oracle` を満たす確率的勾配のみにアクセスできるあらゆる手法にとって最悪ケースで最適である :cite:`Arjevani.Carmon.Duchi.ea.2023`。
+凸の場合と比べると、2 つの点が変わっている。損失ギャップではなく二乗勾配ノルムを抑えていること、そして平均反復点ではなくランダム反復点で評価していることである。凸性がなければ停留点が大域的最小点であるとは限らないため、一次手法が保証できるのは勾配が小さいことだけである。凸の場合の上界と同様、この $K^{-1/2}$ という収束率は、:eqref:`eq_mdl-opt-sgd-oracle` を満たす確率的勾配のみにアクセスできるあらゆる手法にとって最悪ケースで最適である :cite:`Arjevani.Carmon.Duchi.ea.2023`。
 
 <!--en:54e7bbe8-->
 ### 単一の $\tanh$ ニューロンにおける収束率
@@ -293,7 +293,7 @@ $\sigma = 0$ のときは第 2 項が消え、決定論的な収束率 $2L\Delta
 **命題（SVRG の分散はスナップショットまでの距離で抑えられる）。** *各成分 $f_i$ が $L_i$-Lipschitz 勾配を持ち、$L_{\max} = \max_i L_i$ とするとき、一様に抽出されたインデックス $i$ に対して次が成り立つ。*
 
 <!--en:5a05afbe-->
-**証明。** 左辺は確率ベクトル $\nabla f_i(\mathbf{x}) - \nabla f_i(\tilde{\mathbf{x}})$ の分散であり、その平均は $\nabla f(\mathbf{x}) - \nabla f(\tilde{\mathbf{x}})$ である。任意の確率ベクトルの分散は高々その二次モーメント以下であるため、第 1 の不等式は直ちに従う。二次モーメントの各項に $L_i$-Lipschitz 上界を適用すれば、第 2 の不等式が得られる。 $\blacksquare$
+**証明。**左辺は確率ベクトル $\nabla f_i(\mathbf{x}) - \nabla f_i(\tilde{\mathbf{x}})$ の分散であり、その平均は $\nabla f(\mathbf{x}) - \nabla f(\tilde{\mathbf{x}})$ である。任意の確率ベクトルの分散は高々その二次モーメント以下であるため、第 1 の不等式は直ちに従う。二次モーメントの各項に $L_i$-Lipschitz 上界を適用すれば、第 2 の不等式が得られる。$\blacksquare$
 
 <!--en:7fa77dc6-->
 ノイズパワーは $\|\mathbf{x} - \tilde{\mathbf{x}}\|^2$ の定数倍で上から抑えられるため、$\mathbf{x}$ と $\tilde{\mathbf{x}}$ の双方が $\mathbf{x}^\star$ に近づくにつれて自動的にゼロとなり、定数ステップサイズであってもノイズフロアが取り除かれる。直感的には、近接する 2 点で同じ例を評価するとほぼ同一のノイズを共有する勾配が生じるため、差をとることで共有ノイズが相殺され、勾配の小さな真の変化だけが残るのである。
@@ -326,13 +326,13 @@ SGD は序盤で急速に低下したのち、$10^{-2}$ の数倍程度で頭打
 ## まとめ
 
 <!--en:c8f63e5d-->
-サイズ $b$ のミニバッチ勾配は $\nabla f$ の不偏推定量であり、そのノイズパワーは $\operatorname{tr}\boldsymbol{\Sigma}/b$ である。二次関数上では、固定ステップサイズ $\eta$ によって各座標の二次モーメントが縮小率 $(1 - \eta\lambda)^2$ で幾何級数的に減衰してノイズフロア $\eta\sigma^2/(\lambda(2 - \eta\lambda))$ へと収束し、座標ごとの損失の下限 $\eta\sigma^2/(2(2 - \eta\lambda))$ が次元全体にわたって足し合わされる。フロアは $\eta$ に対して線形に増大する一方、過渡項は $\eta$ が大きいほど速く縮小するため、いかなる定数ステップも最小点には到達できず、本節の各手法はいずれもこのトレードオフに対処している。Robbins–Monro スケジュールはフロアを解消するが、$\eta_k = c/k$ が $O(1/k)$ を達成するのは $c > 1/(2\mu)$ の場合に限られる。$K$ ステップの固定予算においては、定数ステップ $\eta \propto 1/\sqrt{K}$ を選ぶことで、凸損失上の平均反復点に対して $DG/\sqrt{K}$ が、滑らかな非凸損失上のランダム反復点における期待二乗勾配に対して $O(\sigma\sqrt{L\Delta/K})$ が保証される。最後に有限和においては、SVRG の制御変量が不偏性を保ちつつ分散を高々 $L_{\max}^2\|\mathbf{x} - \tilde{\mathbf{x}}\|^2$ に抑えるため、強凸問題上で固定ステップサイズのまま線形収束することが可能となる。
+サイズ $b$ のミニバッチ勾配は $\nabla f$ の不偏推定量であり、そのノイズパワーは $\operatorname{tr}\boldsymbol{\Sigma}/b$ である。二次関数上では、固定ステップサイズ $\eta$ によって各座標の二次モーメントが縮小率 $(1 - \eta\lambda)^2$ で幾何級数的に減衰してノイズフロア $\eta\sigma^2/(\lambda(2 - \eta\lambda))$ へと収束し、座標ごとの損失の下限 $\eta\sigma^2/(2(2 - \eta\lambda))$ が次元全体にわたって足し合わされる。フロアは $\eta$ に対して線形に増大する一方、過渡項は $\eta$ が大きいほど速く縮小するため、いかなる定数ステップも最小点には到達できず、本節の各手法はいずれもこのトレードオフに対処している。Robbins–Monro スケジュールはフロアを解消するが、$\eta_k = c/k$ が $O(1/k)$ を達成するのは $c > 1/(2\mu)$ の場合に限られる。$K$ ステップの固定予算においては、定数ステップ $\eta \propto 1/\sqrt{K}$ を選ぶことで、凸損失上の平均反復点に対して $DG/\sqrt{K}$ が、滑らかな非凸損失上のランダム反復点における期待二乗勾配に対して $O(\sigma\sqrt{L\Delta/K})$ が保証される。最後に有限和においては、SVRG の制御変量が不偏性を保ちつつ分散を高々 $L_{\max}^2\|\mathbf{x} - \tilde{\mathbf{x}}\|^2$ に抑えるため、強凸問題上で固定ステップサイズのまま線形収束できるようになる。
 
 <!--en:2294243a-->
 ## 演習問題
 
 <!--en:00e82327-->
-1. [code] **ノイズスケールと臨界バッチサイズ。** ● 1 回のミニバッチステップは損失をどれだけ引き下げ、その改善は $b$ にどう依存するだろうか。$\mathbf{g} = \nabla f(\mathbf{x})$、$\mathbf{H} = \nabla^2 f(\mathbf{x})$ と書き、ステップ $\mathbf{x} - \eta\,\hat{\mathbf{g}}_b$（:eqref:`eq_mdl-opt-minibatch`）の後の損失を $\mathbf{x}$ の周りでの 2 次テイラー展開によって近似せよ。以下の解析は :citet:`McCandlish.Kaplan.Amodei.ea.2018` に従う。
+1. [code] **ノイズスケールと臨界バッチサイズ。** ● 1 回のミニバッチステップは損失をどれだけ引き下げ、その改善は $b$ にどう依存するだろうか。$\mathbf{g} = \nabla f(\mathbf{x})$、$\mathbf{H} = \nabla^2 f(\mathbf{x})$ と書き、ステップ $\mathbf{x} - \eta\,\hat{\mathbf{g}}_b$（:eqref:`eq_mdl-opt-minibatch`）の後の損失を $\mathbf{x}$ の周りでの二次テイラー展開によって近似せよ。以下の解析は :citet:`McCandlish.Kaplan.Amodei.ea.2018` に従う。
     1. 共分散 $\boldsymbol{\Sigma}/b$（$\hat{\mathbf{g}}_b$ の共分散、:eqref:`eq_mdl-opt-variance` の証明で導出）を用いて、ステップ後の期待損失が $\eta_{\textrm{opt}}(b) = \eta_{\max} / (1 + B_{\textrm{noise}}/b)$ で最小化され、そのときの期待改善量が $\Delta_{\max} / (1 + B_{\textrm{noise}}/b)$ となることを示せ。ただし、各量は次式で定義される。
 
        $$
@@ -436,7 +436,7 @@ $b$ 個の独立な例の勾配（例ごとの共分散 $\boldsymbol{\Sigma}$）
 - **勾配ノイズスケール：**$b_{\mathrm{noise}} = \operatorname{tr}\boldsymbol{\Sigma}/\|\nabla f(\mathbf{x})\|^2$ において信号とノイズのパワーが等しくなる
 
 <!--en:742f5caa-->
-::: {.slide title="1/b ノイズ則の経験的検証"}
+::: {.slide title="1/b ノイズ則の実験的検証"}
 
 <!--en:6c734e16-2-->
 [ミニバッチの統計量]{.kicker}
@@ -640,11 +640,11 @@ $e_{k+1} = (1 - \eta_k\lambda)^2 e_k + \eta_k^2\sigma^2$ は任意の時間変�
 非凸ニューラルネットワークに対し、$f$ は $L$ 滑らかで $\Delta = f(\mathbf{x}_0) - f^\star$ とし、確率的勾配が $\mathbb{E}[\mathbf{g}_k \mid \mathbf{x}_k] = \nabla f(\mathbf{x}_k)$ および $\mathbb{E}[\|\mathbf{g}_k - \nabla f(\mathbf{x}_k)\|^2 \mid \mathbf{x}_k] \le \sigma^2$ を満たすと仮定する。
 
 <!--en:ce00f77f-->
-- **ステップ 1：確率的降下補題：**$\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\mathbf{g}_k$ を $L$ 滑らかさの二次上界に代入し、$\mathbb{E}[\|\mathbf{g}_k\|^2 \mid \mathbf{x}_k] \le \|\nabla f(\mathbf{x}_k)\|^2 + \sigma^2$ を用いる。
+- **ステップ 1（確率的降下補題）：**$\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\mathbf{g}_k$ を $L$ 滑らかさの二次上界に代入し、$\mathbb{E}[\|\mathbf{g}_k\|^2 \mid \mathbf{x}_k] \le \|\nabla f(\mathbf{x}_k)\|^2 + \sigma^2$ を用いる。
   $$\mathbb{E}\big[f(\mathbf{x}_{k+1}) \mid \mathbf{x}_k\big] \le f(\mathbf{x}_k) - \eta\left(1 - \frac{L\eta}{2}\right)\|\nabla f(\mathbf{x}_k)\|^2 + \frac{L\eta^2\sigma^2}{2}$$
 
 <!--en:3c3d4e79-->
-- **ステップ 2：$\eta \le 1/L$（したがって $1 - L\eta/2 \ge \tfrac12$）での望遠鏡和：**$k = 0, \ldots, K-1$ にわたって和をとり $\eta K / 2$ で割ることで、平均二乗勾配ノルムの上界を得る。
+- **ステップ 2（$\eta \le 1/L$、すなわち $1 - L\eta/2 \ge \tfrac12$ での望遠鏡和）：**$k = 0, \ldots, K-1$ にわたって和をとり $\eta K / 2$ で割ることで、平均二乗勾配ノルムの上界を得る。
   $$\frac{1}{K}\sum_{k=0}^{K-1}\mathbb{E}\big[\|\nabla f(\mathbf{x}_k)\|^2\big] \le \frac{2\Delta}{\eta K} + L\eta\sigma^2$$
 
 <!--en:58446edf-->
@@ -657,7 +657,7 @@ $e_{k+1} = (1 - \eta_k\lambda)^2 e_k + \eta_k^2\sigma^2$ は任意の時間変�
 一様に抽出した反復点 $\mathbf{x}_R$（$R \sim \mathrm{Uniform}\{0, \ldots, K-1\}$）を $\eta^\star = \min\!\big(\frac{1}{L}, \sqrt{\frac{2\Delta}{L\sigma^2 K}}\big)$ のもとで返すと、次式が保証される。
 
 <!--en:f8f93e0b-->
-- **なぜランダム停止か？** SGD は厳密な $\|\nabla f(\mathbf{x}_k)\|$ を観測して最良の反復点を選ぶことができないため、$R$ をサンプリングして平均を期待値に変換する
+- **なぜランダム停止か：**SGD は厳密な $\|\nabla f(\mathbf{x}_k)\|$ を観測して最良の反復点を選ぶことができないため、$R$ をサンプリングして平均を期待値に変換する
 
 <!--en:7f8afc9f-->
 - **$O(1/\epsilon^4)$ のサンプル複雑度：**$\mathbb{E}\|\nabla f\|^2$ を $100\times$ 削減する（RMS 勾配を $10\times$ 下げる）には、$10^4\times$ 多くのステップが必要になる
@@ -666,7 +666,7 @@ $e_{k+1} = (1 - \eta_k\lambda)^2 e_k + \eta_k^2\sigma^2$ は任意の時間変�
 ::: {.slide title="tanh ニューロンにおける非凸収束率の測定"}
 
 <!--en:63718f6d-->
-[経験的検証]{.kicker}
+[実験的検証]{.kicker}
 
 <!--en:332a7917-->
 非凸な単一ニューロン回帰モデル $f(\mathbf{x}) = \frac{1}{n}\sum_{i=1}^n \big(\tanh(\mathbf{a}_i^\top\mathbf{x}) - y_i\big)^2$（$n = 64, d = 5$）を $\eta = 0.5/\sqrt{K}$ で予算 $K \in \{125, 500, 2000, 8000\}$ にわたり訓練すると、理論的な $K^{-1/2}$ 則に沿う。
@@ -717,7 +717,7 @@ $e_{k+1} = (1 - \eta_k\lambda)^2 e_k + \eta_k^2\sigma^2$ は任意の時間変�
 - **SGD** は厳密な理論上のノイズフロア $\sum_i \frac{\eta\sigma_i^2}{2(2-\eta\lambda_i)} \approx 2 \times 10^{-2}$ で恒久的に頭打ちになるのに対し、**SVRG** はエポックあたり $\sim 8\times$ で幾何級数的に縮小し、計算機精度（$10^{-11}$）まで到達する
 
 <!--en:3f1f0a04-->
-::: {.slide title="理解度チェック：ノイズフロア、スケジュール、予算"}
+::: {.slide title="概念チェック：ノイズフロア、スケジュール、予算"}
 
 <!--en:26a317d8-->
 [理解度チェック]{.kicker}
@@ -735,7 +735,7 @@ $e_{k+1} = (1 - \eta_k\lambda)^2 e_k + \eta_k^2\sigma^2$ は任意の時間変�
 3. $L = \Delta = \sigma = 1$、予算 $K = 10^6$ の滑らかな非凸損失に対し、Ghadimi–Lan の定理が定めるステップサイズ $\eta$ と停留性上界はいくらか。
 
 <!--en:fe1b9715-->
-**解答：** **(1)** $\eta = 0.3$ では、損失の下限は $\frac{\eta\sigma^2}{2(2 - \eta\lambda)} = \frac{0.3}{3.4} \approx 0.0882$ である。$\eta$ を半減させ $b$ を 2 倍にすると、$\eta/b$ は **$4\times$** 削減される（実際にはそれよりわずかに大きく $\approx 4.3\times$ 下がる。$2 - \eta\lambda$ が $1.7$ から $1.85$ に増えるためである）。**(2)** $2c\mu > 1$ に $\mu = 0.25$ を代入すると **$c > 2$** が必要となる。$c = 2$ 未満では収束は $O(k^{-c/2})$ に鈍化する。最適定数は $c^\star = 1/\mu = \mathbf{4}$ である。**(3)** $\eta = \sqrt{2\Delta/(L\sigma^2 K)} = \sqrt{2} \times 10^{-3} \approx \mathbf{0.00141}$ であり、$\mathbb{E}\|\nabla f(\mathbf{x}_R)\|^2 \le 2 \times 10^{-6} + 2\sqrt{2} \times 10^{-3} \approx \mathbf{0.00283}$ が保証される。
+**解答：(1)** $\eta = 0.3$ では、損失の下限は $\frac{\eta\sigma^2}{2(2 - \eta\lambda)} = \frac{0.3}{3.4} \approx 0.0882$ である。$\eta$ を半減させ $b$ を 2 倍にすると、$\eta/b$ は **$4\times$** 削減される（実際にはそれよりわずかに大きく $\approx 4.3\times$ 下がる。$2 - \eta\lambda$ が $1.7$ から $1.85$ に増えるためである）。**(2)** $2c\mu > 1$ に $\mu = 0.25$ を代入すると **$c > 2$** が必要となる。$c = 2$ 未満では収束は $O(k^{-c/2})$ に鈍化する。最適定数は $c^\star = 1/\mu = \mathbf{4}$ である。**(3)** $\eta = \sqrt{2\Delta/(L\sigma^2 K)} = \sqrt{2} \times 10^{-3} \approx \mathbf{0.00141}$ であり、$\mathbb{E}\|\nabla f(\mathbf{x}_R)\|^2 \le 2 \times 10^{-6} + 2\sqrt{2} \times 10^{-3} \approx \mathbf{0.00283}$ が保証される。
 
 <!--en:af620c2d-->
 ::: {.slide title="まとめ：確率的勾配法と収束率"}

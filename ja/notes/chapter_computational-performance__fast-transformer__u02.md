@@ -1,0 +1,2 @@
+- `a2c01b60`: Harmonize Concept Check slide title prefix to book-wide standard 概念チェック：
+- `929b7671`: Harmonize Check Your Understanding kicker to book-wide standard [理解度チェック]

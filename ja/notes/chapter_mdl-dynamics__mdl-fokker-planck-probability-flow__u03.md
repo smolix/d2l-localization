@@ -1,0 +1,6 @@
+- `e4f1abe9`: Replace translationese 'サンプリングを行わずに' with 'サンプリングせずに' (§7.3)
+- `300ee2e5`: Remove '？' in slide_text bullet header per style.md §2.1 and §6
+- `281303fa`: Remove '？' in slide_text Concept Check bullet item (§2.1, §6)
+- `15889d86`: Remove '？' in slide_text Concept Check bullet item (§2.1, §6)
+- `80c65ec3`: Remove '？' in slide_text Concept Check bullet item (§2.1, §6)
+- `c5a222f8`: Unify '[Key Takeaways]{.kicker}' -> '[要点]{.kicker}' across Chapter 38

@@ -59,7 +59,7 @@ AdaGrad を計量の観点から見ると（:numref:`subsec_mdl-per-coordinate`�
 ### 鞍点法
 
 <!--en:4952e533-->
-ラグランジュ双対性（:numref:`subsec_mdl-strong-duality`）で登場した鞍点は、GAN の訓練（:numref:`sec_basic_gan`）をはじめとする 2 人ゲームの均衡としても直接現れる。しかし残念ながら、一方のプレイヤーには勾配降下法を、もう一方のプレイヤーには勾配上昇法を同時に適用する素朴な戦略はうまく機能しない。単純な双線形ゲーム $xy$ においてさえ、任意の正のステップサイズに対して鞍点から外側へと渦を巻いて発散してしまうのである（演習問題 :exref:`ex_mdl-lagrangian-duality-descent-ascent`）。外挿勾配法（extragradient method）は、一歩先を覗き見ることでこの渦を断ち切る。すなわち、試行ステップを進め、その先読み点で勾配を評価し、得られた勾配を元の反復点から適用する。リプシッツ勾配を持つ凸凹（convex–concave）問題では、その平均化された反復点は $O(1/k)$ の速さで収束する :cite:`Nemirovski.2004`。また楽観的手法（optimistic method）は、直前のステップの勾配を試行勾配の安価な代用として再利用することで、半分の勾配コストで同様の安定化効果を達成しており、:citet:`Daskalakis.Ilyas.Syrgkanis.ea.2018` はこの発想を GAN の訓練の安定化に応用して成果を上げている。
+ラグランジュ双対性（:numref:`subsec_mdl-strong-duality`）で登場した鞍点は、GAN の訓練（:numref:`sec_basic_gan`）をはじめとする 2 人ゲームの均衡としても直接現れる。しかし残念ながら、一方の競技者には勾配降下法を、もう一方の競技者には勾配上昇法を同時に適用する素朴な戦略はうまく機能しない。単純な双線形ゲーム $xy$ においてさえ、任意の正のステップサイズに対して鞍点から外側へと渦を巻いて発散してしまうのである（演習問題 :exref:`ex_mdl-lagrangian-duality-descent-ascent`）。外挿勾配法（extragradient method）は、一歩先を覗き見ることでこの渦を断ち切る。すなわち、試行ステップを進め、その先読み点で勾配を評価し、得られた勾配を元の反復点から適用する。リプシッツ勾配を持つ凸凹（convex–concave）問題では、その平均化された反復点は $O(1/k)$ の速さで収束する :cite:`Nemirovski.2004`。また楽観的手法（optimistic method）は、直前のステップの勾配を試行勾配の安価な代用として再利用することで、半分の勾配コストで同様の安定化効果を達成しており、:citet:`Daskalakis.Ilyas.Syrgkanis.ea.2018` はこの発想を GAN の訓練の安定化に応用して成果を上げている。
 
 <!--en:abb5d03e-->
 ### 問題クラスと内点法
@@ -71,7 +71,7 @@ AdaGrad を計量の観点から見ると（:numref:`subsec_mdl-per-coordinate`�
 ### 作用素分割と ADMM
 
 <!--en:e35817f6-->
-:numref:`subsec_mdl-proximal-operators` の近接勾配ステップは、滑らかな損失と単一の単純な非滑らかペナルティの和を扱う。これに対し、構造を持つ多くの問題は合成形式 $\min_{\mathbf{x}} f(\mathbf{x}) + h(\mathbf{A}\mathbf{x})$ をとる。ここで両方の項は凸であり、ともに非滑らかであってもよく、そのフェンシェル双対（Fenchel dual）は $\max_{\mathbf{y}} -f^*(-\mathbf{A}^\top\mathbf{y}) - h^*(\mathbf{y})$ となる :cite:`Rockafellar.1970`。2 つの項を切り離して個別に扱えるようにするため、補助変数 $\mathbf{z} = \mathbf{A}\mathbf{x}$ を導入し、二次ペナルティ $\tfrac{\tau}{2}\|\mathbf{A}\mathbf{x} - \mathbf{z}\|^2$ をラグランジアンに加える。まず $\mathbf{x}$ について最小化し、次に $\mathbf{z}$ について最小化し（これは $h$ に対する近接ステップに帰着する）、最後に $\mathbf{y}$ について双対上昇ステップをとる操作を交互に繰り返すと、交互方向乗数法（alternating direction method of multipliers、ADMM）が得られ、これは任意の $\tau > 0$ に対して収束する。:citet:`Boyd.Parikh.Chu.ea.2011` はこの分割によって大規模な最適化問題を複数の計算機へ自然に分散できることを示しており、:citet:`Parikh.Boyd.2014` は代表的な正則化項や制約に対する閉形式の近接作用素をまとめた便利なカタログを提供している。
+:numref:`subsec_mdl-proximal-operators` の近接勾配ステップは、滑らかな損失と単一の単純な非平滑ペナルティの和を扱う。これに対し、構造を持つ多くの問題は合成形式 $\min_{\mathbf{x}} f(\mathbf{x}) + h(\mathbf{A}\mathbf{x})$ をとる。ここで両方の項は凸であり、ともに非平滑であってもよく、そのフェンシェル双対（Fenchel dual）は $\max_{\mathbf{y}} -f^*(-\mathbf{A}^\top\mathbf{y}) - h^*(\mathbf{y})$ となる :cite:`Rockafellar.1970`。2 つの項を切り離して個別に扱えるようにするため、補助変数 $\mathbf{z} = \mathbf{A}\mathbf{x}$ を導入し、二次ペナルティ $\tfrac{\tau}{2}\|\mathbf{A}\mathbf{x} - \mathbf{z}\|^2$ をラグランジアンに加える。まず $\mathbf{x}$ について最小化し、次に $\mathbf{z}$ について最小化し（これは $h$ に対する近接ステップに帰着する）、最後に $\mathbf{y}$ について双対上昇ステップをとる操作を交互に繰り返すと、交互方向乗数法（alternating direction method of multipliers、ADMM）が得られ、これは任意の $\tau > 0$ に対して収束する。:citet:`Boyd.Parikh.Chu.ea.2011` はこの分割によって大規模な最適化問題を複数の計算機へ自然に分散できることを示しており、:citet:`Parikh.Boyd.2014` は代表的な正則化項や制約に対する閉形式の近接作用素をまとめた便利なカタログを提供している。
 
 <!--en:a5d96aa1-->
 ### フランク・ウルフ法

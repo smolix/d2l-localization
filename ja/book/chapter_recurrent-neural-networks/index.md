@@ -11,7 +11,7 @@ Claude Shannon はこの問いを推測ゲームとして捉え :cite:`Shannon.1
 すでに読み込んだ履歴はステップごとに長くなるため、直近のトークンからなる固定長のウィンドウだけに着目すると、それ以前の情報はすべて捨てられてしまう。そこで*リカレントニューラルネットワーク*（RNN）は、これまでに読み込んだ系列を要約する固定サイズの*隠れ状態*（hidden state）を保持し、トークンを 1 つ処理するたびに同じパラメータでその状態を更新する。現代の大規模言語モデル（large language model）が再帰構造をアテンション（:numref:`chap_attention`）や構造化状態空間モデル（:numref:`chap_modern_rnn`）に置き換えている場面でも、サブワードトークン化（subword tokenization）、パープレキシティとバイトあたりビット数（bits per byte）による評価、自己回帰デコーディング（autoregressive decoding）といった本章の中核的な仕組みは、そのまま変わらず引き継がれる。
 
 <!--en:72abfdcf-->
-まず、自己回帰型の系列予測を定式化し、多ステップのロールアウトが 1 ステップ先の予測よりもはるかに速く劣化する理由を確認する（:numref:`sec_sequence`）。次に、バイトレベルのバイトペアエンコーディングによって生のテキストをサブワードトークン系列へ変換し（:numref:`sec_text-sequence`）、パープレキシティおよびバイトあたりビット数の評価指標とあわせてカウントベースの $n$-gram 言語モデルを構築する（:numref:`sec_language-model`）。続いて、リカレントニューラルネットワーク言語モデルを定式化してゼロからの実装と高レベル API による実装の両方で構築し（:numref:`sec_rnn`）、勾配クリッピング（gradient clipping）によって訓練を安定化させたうえで、学習された表現を Kneser–Ney $n$-gram と比較する。最後に、:numref:`sec_bptt` では通時的誤差逆伝播法（backpropagation through time）を導出して素朴な RNN の勾配が消失または爆発する理由を説明し、:numref:`sec_decoding` ではテキストを生成するための貪欲探索（greedy search）、ビームサーチ、および打ち切りサンプリング手法を検討する。
+まず、自己回帰型の系列予測を定式化し、多ステップのロールアウトが 1 ステップ先の予測よりもはるかに速く劣化する理由を確認する（:numref:`sec_sequence`）。次に、バイトレベルのバイトペアエンコーディングによって生のテキストをサブワードトークン系列へ変換し（:numref:`sec_text-sequence`）、パープレキシティおよびバイトあたりビット数の評価指標とあわせてカウントベースの $n$ グラム 言語モデルを構築する（:numref:`sec_language-model`）。続いて、リカレントニューラルネットワーク言語モデルを定式化してスクラッチ実装と高水準 API による実装の両方で構築し（:numref:`sec_rnn`）、勾配クリッピング（gradient clipping）によって訓練を安定化させたうえで、学習された表現を Kneser–Ney $n$ グラム と比較する。最後に、:numref:`sec_bptt` では通時的誤差逆伝播法（backpropagation through time）を導出して素の RNN の勾配が消失または爆発する理由を説明し、:numref:`sec_decoding` ではテキストを生成するための貪欲探索（greedy search）、ビームサーチ、および打ち切りサンプリング手法を検討する。
 
 <!--en:a013cd3a-->
 系列モデルとリカレントニューラルネットワーク<br>**自己回帰・BPE サブワードトークン化・言語モデル・パープレキシティとバイトあたりビット数・RNN・BPTT・デコーディング**
@@ -41,7 +41,7 @@ Claude Shannon はこの問いを推測ゲームとして捉え :cite:`Shannon.1
 - **データと表現（§{sec_sequence}〜§{num:sec_text-sequence}）：**連鎖律に基づく自己回帰（$m$ ステップのウィンドウ対潜在状態 $\mathbf{h}_t$）を定式化し、事前トークン化を伴うバイトペアエンコーディング（BPE）で生の UTF-8 文字列をサブワード ID に変換する
 
 <!--en:829fa6e4-->
-- **確率的スコアリングと RNN（§{sec_language-model}〜§{num:sec_rnn}）：**Kneser–Ney $n$-gram をトークナイザに依存しないバイトあたりビット数（$\textrm{bpb}$）でベンチマーク評価し、頻度表を大域的勾配クリッピングで安定化した重み共有 $\tanh$ リカレントセルに置き換える
+- **確率的スコアリングと RNN（§{sec_language-model}〜§{num:sec_rnn}）：**Kneser–Ney $n$ グラム をトークナイザに依存しないバイトあたりビット数（$\textrm{bpb}$）でベンチマーク評価し、頻度表を大域的勾配クリッピングで安定化した重み共有 $\tanh$ リカレントセルに置き換える
 
 <!--en:ce722e62-->
 - **信頼割り当てとデコーディング（§{sec_bptt}〜§{num:sec_decoding}）：**通時的誤差逆伝播法（BPTT）を導出して勾配が消失・爆発する理由を説明し、ビームサーチと打ち切りサンプラ（$\text{top-}k$、$\text{top-}p$、$\text{min-}p$）を比較する

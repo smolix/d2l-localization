@@ -32,7 +32,7 @@
 - [*Deep Generative Models* 講義](https://kuleshov-group.github.io/dgm-website/) :cite:`Kuleshov.2023`、Yang Song の[スコアベースモデルのチュートリアル](https://yang-song.net/blog/2021/score/) :cite:`Song.2021`、Lilian Weng の [*What Are Diffusion Models?*](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/) :cite:`Weng.2021`、および :citet:`Luo.2022` は、スコアマッチングと変分拡散に関する平易な解説を提供している。
 
 <!--en:bad89039-->
-一次論文のなかでも、次の 5 編はとりわけ基礎をなすものである。:citet:`Karras.Aittala.Aila.ea.2022`（EDM）はサンプラ、前処理（preconditioning）、ノイズスケジュールを切り分け、:citet:`Esser.Kulal.Blattmann.ea.2024`（Stable Diffusion 3）は Rectified Flow とマルチモーダル拡散 Transformer を組み合わせた。また、:citet:`Lu.Zhou.Bao.ea.2025`（DPM-Solver++）はガイダンス下での高次ソルバを解析し、:citet:`Lu.Song.2025`（sCM）は大規模環境における連続時間一貫性モデル（consistency model）を安定化し、:citet:`Sahoo.Arriola.Schiff.ea.2024`（MDLM）はマスク付き離散拡散の見通しのよい定式化を与えている。隣接するトピックは :numref:`sec_gan-further-reading`（敵対的蒸留および分布整合蒸留、FID 評価）ならびに :numref:`sec_mdl-dynamics-further-reading`（指数積分器、スコア誤差の上界、シュレーディンガーブリッジ）で扱う。
+一次論文のなかでも、次の 5 編はとりわけ基礎をなすものである。:citet:`Karras.Aittala.Aila.ea.2022`（EDM）はサンプラ、前処理（preconditioning）、ノイズスケジュールを切り分け、:citet:`Esser.Kulal.Blattmann.ea.2024`（Stable Diffusion 3）は Rectified Flow とマルチモーダル拡散 Transformer を組み合わせた。また、:citet:`Lu.Zhou.Bao.ea.2025`（DPM-Solver++）はガイダンス下での高次ソルバを解析し、:citet:`Lu.Song.2025`（sCM）は大規模環境における連続時間一貫性モデル（consistency model）を安定化し、:citet:`Sahoo.Arriola.Schiff.ea.2024`（MDLM）はマスク付き離散拡散の見通しのよい定式化を与えている。隣接するトピックは :numref:`sec_gan-further-reading`（敵対的蒸留および分布マッチング蒸留、FID 評価）ならびに :numref:`sec_mdl-dynamics-further-reading`（指数積分器、スコア誤差の上界、シュレーディンガーブリッジ）で扱う。
 
 <!--en:0bde3a80-->
 ## エネルギーベースモデルとスコアマッチング
@@ -86,7 +86,7 @@
 **ODE ソルバにおける確率性：**:citet:`Karras.Aittala.Aila.ea.2022` はホイン法の各ステップの前に少量のノイズを注入し、一方 Restart サンプリング :cite:`Xu.Deng.Cheng.ea.2023` は決定論的な ODE 積分とより大きな順方向ノイズのジャンプを交互に繰り返すことで、蓄積した離散化誤差を縮小させる。
 
 <!--en:c02f2f27-->
-**厳密な反転：**DDIM 反転（DDIM inversion、:numref:`sec_diffusion-samplers`）は分類器なしガイダンスのもとで離散化誤差を蓄積するため、ヌルテキスト反転（null-text inversion）:cite:`Mokady.Hertz.Aberman.ea.2023` はガイダンスなしの軌跡の周囲で無条件埋め込みを最適化し、一方 EDICT :cite:`Wallace.Gokul.Naik.2023` は結合されたアフィン変換を用いて厳密な可逆性を実現する。
+**厳密な逆変換：**DDIM 逆変換（:numref:`sec_diffusion-samplers`）は分類器なしガイダンスのもとで離散化誤差を蓄積するため、ヌルテキスト反転（null-text inversion）:cite:`Mokady.Hertz.Aberman.ea.2023` はガイダンスなしの軌跡の周囲で無条件埋め込みを最適化し、一方 EDICT :cite:`Wallace.Gokul.Naik.2023` は結合されたアフィン変換を用いて厳密な可逆性を実現する。
 
 <!--en:d5ace9b1-->
 **再訓練なしの逆問題：**ブラー除去や超解像などの線形逆問題に対し、Diffusion Posterior Sampling（DPS）:cite:`Chung.Kim.Mccann.ea.2023` は事後平均 $\hat{\mathbf{x}}_0(\mathbf{x}_t)$ において測定尤度の勾配を近似し、DDRM :cite:`Kawar.Elad.Ermon.ea.2022` は測定作用素のスペクトル領域で動作する。
@@ -107,7 +107,7 @@
 ## 潜在表現、テキスト、動画
 
 <!--en:2b27eb53-->
-**テキスト条件付け：**大規模なテキスト画像生成モデルは、凍結した CLIP :cite:`radford2021learning` や T5 :cite:`raffel2020exploring` のテキストエンコーダを用い、クロスアテンション（:numref:`sec_diffusion-latent`）または画像・テキスト結合自己アテンション :cite:`Esser.Kulal.Blattmann.ea.2024` を介して条件付けを行う。:citet:`saharia2022photorealistic` は、テキストエンコーダをスケールする方が、U-Net をスケールするよりもプロンプトアライメントを大きく向上させることを示した。
+**テキスト条件付け：**大規模なテキスト画像生成モデルは、凍結した CLIP :cite:`radford2021learning` や T5 :cite:`raffel2020exploring` のテキストエンコーダを用い、クロスアテンション（:numref:`sec_diffusion-latent`）または画像・テキスト結合自己アテンション :cite:`Esser.Kulal.Blattmann.ea.2024` を介して条件付ける。:citet:`saharia2022photorealistic` は、テキストエンコーダをスケールする方が、U-Net をスケールするよりもプロンプトアライメントを大きく向上させることを示した。
 
 <!--en:e46427f5-->
 **表現アライメントとオートエンコーダ：**REPA :cite:`Yu.Kwak.Jang.ea.2025` は、中間の隠れ状態を事前学習済みの視覚エンコーダと整合させることで潜在 DiT の訓練を高速化する。Deep Compression Autoencoders（DC-AE）:cite:`Chen.Cai.Chen.ea.2025` は空間方向のダウンサンプリングを $8\times$ 超へと拡大し、表現オートエンコーダ（representation autoencoder）:cite:`Zheng.Ma.Tong.ea.2026` は凍結したセマンティックエンコーダ（DINO など）と学習されるデコーダを組み合わせる。
@@ -122,7 +122,7 @@
 **漸進的蒸留とガイダンス蒸留：**漸進的蒸留（progressive distillation）:cite:`Salimans.Ho.2022` は教師モデルのステップ数を反復的に半減させる手法であり、低 SNR における数値安定性のために $\mathbf{v}$ 予測を導入した。:citet:`Meng.Rombach.Gao.ea.2023` は、分類器なしガイダンスをガイダンス強度 $\gamma$ で条件付けられた単一パスへと蒸留している。
 
 <!--en:510cb2e1-->
-**大規模環境における一貫性とフロー写像：**改良型一貫性訓練（improved consistency training、iCT）:cite:`Song.Dhariwal.2024` は離散時間において教師モデルを不要にし、一方 sCM :cite:`Lu.Song.2025` は三角関数経路と接線正規化（tangent normalization）を用いて ImageNet スケールでの連続時間一貫性訓練を安定化する。Improved MeanFlow :cite:`Geng.Lu.Wu.ea.2026` は瞬間速度へ直接回帰し、:citet:`Boffi.Albergo.VandenEijnden.2025` はオイラー形式、ラグランジュ形式、および合成形式のフロー写像恒等式にわたる自己蒸留を解析している。
+**大規模環境における一貫性とフロー写像：**改良型一貫性訓練（improved consistency training、iCT）:cite:`Song.Dhariwal.2024` は離散時間において教師モデルを不要にし、一方 sCM :cite:`Lu.Song.2025` は三角関数経路と接線正規化（tangent normalization）を用いて ImageNet スケールでの連続時間一貫性訓練を安定化する。Improved MeanFlow :cite:`Geng.Lu.Wu.ea.2026` は瞬間速度へ直接回帰し、:citet:`Boffi.Albergo.VandenEijnden.2025` はオイラー型、ラグランジュ型、および合成型のフロー写像恒等式にわたる自己蒸留を解析している。
 
 <!--en:cc839eee-->
 ## 離散拡散
@@ -131,7 +131,7 @@
 **代替カーネルと再マスキング：**離散フローマッチング :cite:`Gat.Remez.Shaul.ea.2024` は、単体上の確率経路を通じて離散生成を定式化する。一様破壊カーネルを用いれば任意のステップでトークンを修正でき、:citet:`Sahoo.Deschenaux.Gokaslan.ea.2025` は一様離散拡散をしきい値処理されたガウス拡散と結びつけている。ReMDM :cite:`Wang.Schiff.Sahoo.ea.2025` は吸収型拡散に再マスキングを導入し、:citet:`Kim.Shah.Kontonis.ea.2025` は数独などの推論タスクにおいて確信度順のアンマスキングが高い効果を発揮することを実証している。
 
 <!--en:badadf1b-->
-**拡散言語モデル：**LLaDA :cite:`Nie.Zhu.You.ea.2025` は 8B のマスク付き拡散言語モデルをゼロから訓練し、一方 Dream :cite:`Ye.Xie.Zheng.ea.2025` は自己回帰モデルのチェックポイントから初期化する。ブロック拡散（block diffusion）:cite:`Arriola.Gokaslan.Chiu.ea.2025` はブロック間の自己回帰生成とブロック内の並列拡散を組み合わせ、Fast-dLLM :cite:`Wu.Zhang.Xue.ea.2026` は KV キャッシュの再利用（:numref:`sec_kv-cache`）を追加している。なお :citet:`Zheng.Chen.Mao.ea.2025` は、32 ビットの Gumbel-max サンプリングがサンプリング温度を人為的に低下させ、サンプルエントロピーを犠牲にして報告される生成パープレキシティを実態より良く見せてしまうことに警鐘を鳴らしている。
+**拡散言語モデル：**LLaDA :cite:`Nie.Zhu.You.ea.2025` は 8B のマスク拡散言語モデルをゼロから訓練し、一方 Dream :cite:`Ye.Xie.Zheng.ea.2025` は自己回帰モデルのチェックポイントから初期化する。ブロック拡散（block diffusion）:cite:`Arriola.Gokaslan.Chiu.ea.2025` はブロック間の自己回帰生成とブロック内の並列拡散を組み合わせ、Fast-dLLM :cite:`Wu.Zhang.Xue.ea.2026` は KV キャッシュの再利用（:numref:`sec_kv-cache`）を追加している。なお :citet:`Zheng.Chen.Mao.ea.2025` は、32 ビットの Gumbel-max サンプリングがサンプリング温度を人為的に低下させ、サンプルエントロピーを犠牲にして報告される生成パープレキシティを実態より良く見せてしまうことに警鐘を鳴らしている。
 
 <!--en:224e09cf-->
 ## 事後学習と視覚・テキスト以外の応用

@@ -5,7 +5,7 @@
 ここまでは、モデルの構築、パラメータの管理、初期化、デバイス上での実行をフレームワークの裏側の処理に任せてきた。しかし、教科書レベルのプロトタイプから本番規模のシステムへと進むには、そのブラックボックスを開ける必要がある。80 億パラメータの言語モデルを 32 ビット浮動小数点の Adam で訓練する場合、活性化値を 1 つ保持する前の段階で、パラメータ、勾配、オプティマイザ状態（optimizer state）だけで 128 GB のメモリを要するうえ、数時間おきにハードウェア障害で訓練が中断される数千基の GPU 上で実行することになる。この規模では、フレームワークがモデルをどのように表現し、初期化し、計算に用い、永続化するかを理解することが不可欠である。
 
 <!--en:6ddf6de1-->
-本章のあらゆる内容は、1 つの中心的なデータ構造の上に築かれている。すなわち、ニューラルネットワークとは*モジュールの木*（tree of modules）であり、その葉がモデルの*状態*（state、訓練可能なパラメータと固定バッファの両方）を保持し、それぞれが根からのパスによって指定されるという構造である。本章の前半では、この構造的な抽象化を展開し、フレームワークの各操作がそれをどのように走査するかを示す。まず、モジュールの階層構造、コンテナへの登録、残差スキップ接続、形状の遅延決定（lazy shape inference）、設定駆動のビルダから始める（:numref:`sec_model_construction`）。続いて状態ツリーを開き、訓練可能なパラメータと訓練対象外のバッファを切り分け、fp32 の Adam 訓練におけるパラメータあたり 16 バイトというメモリ下限を導出し、ストレージを確保せずにパラメータ数を数え上げ、重みの共有と凍結を扱う（:numref:`sec_parameters`）。次に、層ごとの分散規則から木全体および残差構造の初期化へと進み、スケーリングしない残差分岐が活性化値の分散を $(1 + g^2)^N$ 倍に増幅させる理由と、$1/\sqrt{N}$ またはゼロによる出力射影（output projection）のスケーリングが深い積層モデルを安定させる仕組みを示す（:numref:`sec_init_param`）。そのうえで、状態をもたない層、パラメータをもつ層（`RMSNorm`）、固定バッファをもつ層（`RandomFeatures`）、およびストレートスルー推定器（straight-through estimator）によるカスタム逆伝播規則を用いてフレームワークを拡張する（:numref:`sec_custom_layer`）。
+本章のあらゆる内容は、1 つの中心的なデータ構造の上に築かれている。すなわち、ニューラルネットワークとは*モジュールツリー*（module tree）であり、その葉がモデルの*状態*（state、訓練可能なパラメータと固定バッファの両方）を保持し、それぞれが根からのパスによって指定されるという構造である。本章の前半では、この構造的な抽象化を展開し、フレームワークの各操作がそれをどのように走査するかを示す。まず、モジュールの階層構造、コンテナへの登録、残差スキップ接続、形状の遅延決定（lazy shape inference）、設定駆動のビルダから始める（:numref:`sec_model_construction`）。続いて状態ツリーを開き、訓練可能なパラメータと訓練対象外のバッファを切り分け、fp32 の Adam 訓練におけるパラメータあたり 16 バイトというメモリ下限を導出し、ストレージを確保せずにパラメータ数を数え上げ、重みの共有と凍結を扱う（:numref:`sec_parameters`）。次に、層ごとの分散規則からツリー全体および残差構造の初期化へと進み、スケーリングしない残差ブランチが活性化値の分散を $(1 + g^2)^N$ 倍に増幅させる理由と、$1/\sqrt{N}$ またはゼロによる出力射影（output projection）のスケーリングが深い積層モデルを安定させる仕組みを示す（:numref:`sec_init_param`）。そのうえで、状態をもたない層、パラメータをもつ層（`RMSNorm`）、固定バッファをもつ層（`RandomFeatures`）、およびストレートスルー推定器（straight-through estimator）によるカスタム逆伝播規則を用いてフレームワークを拡張する（:numref:`sec_custom_layer`）。
 
 <!--en:9959aaf9-->
 後半では、モデルの構造から数値表現、永続化、ハードウェア実行、および診断へと目を向ける。まず fp32、fp16、bf16 を比較し、16 ビットの重みでは微小な更新が丸めによって消えてしまう理由を説明したうえで、混合精度訓練（mixed-precision training）がいかに fp32 のマスター重みと 16 ビット演算、および fp16 の損失スケーリング（loss scaling）を組み合わせるかを示す（:numref:`sec_numerics`）。次に、安全でない `pickle` アーカイブとコードを含まない `safetensors` ファイルを対比し、ビット単位で完全に再開できるアトミックな 5 要素の訓練チェックポイントを構築するとともに、事前学習済みバックボーンを読み込む際の欠落キーや予期しないキーを検査する（:numref:`sec_read_write`）。最後に、テンソルとモデルを GPU 上に配置し、非同期コマンドキューの実行時間を正確に計測し、$O(\sqrt{K})$ の活性化チェックポイント（activation checkpointing）とあわせて GPU メモリの内訳を詳しく調べ（:numref:`sec_use_gpu`）、擬似乱数シードの制御および GPU の決定論的実行を非侵襲的な順伝播・逆伝播フックと組み合わせる（:numref:`sec_repro`）。
@@ -23,7 +23,7 @@
 - [Deep Learning with PyTorch (Stevens, Antiga & Viehmann)](https://web.archive.org/web/20211012030609/https://pytorch.org/assets/deep-learning/Deep-Learning-with-PyTorch.pdf)：PyTorch チームによる無料の PDF 版（アーカイブ版）。第 1 部でテンソル、ストレージ、自動微分、`nn.Module` を :numref:`sec_model_construction` および :numref:`sec_parameters` と同じ水準で解説している。
 
 <!--en:d790fd9e-->
-- [Machine Learning Systems (Vijay Janapa Reddi)](https://mlsysbook.ai/)：オンラインで無料公開。フレームワーク、データパイプライン、訓練インフラストラクチャ、効率的なデプロイメントなど、本章を取り巻くシステム面の視点を扱っている（:numref:`sec_use_gpu`、:numref:`sec_repro`）。
+- [Machine Learning Systems (Vijay Janapa Reddi)](https://mlsysbook.ai/)：オンラインで無料公開。フレームワーク、データパイプライン、訓練インフラストラクチャ、効率的なデプロイなど、本章を取り巻くシステム面の視点を扱っている（:numref:`sec_use_gpu`、:numref:`sec_repro`）。
 
 <!--en:51311a3d-->
 **講義コースと講義動画**
@@ -32,7 +32,7 @@
 - [CMU 10-414/714: Deep Learning Systems (Chen & Kolter)](https://dlsyscourse.org/)：無料の講義と課題。自動微分、モジュール、初期化、GPU サポートを備えた小型フレームワーク「needle」を受講生自ら構築する（:numref:`sec_model_construction`、:numref:`sec_init_param`、:numref:`sec_use_gpu`）。
 
 <!--en:7dee2f99-->
-- [Neural Networks: Zero to Hero (Andrej Karpathy)](https://karpathy.ai/zero-to-hero.html)：無料の動画シリーズ。標準の Python のみを用いて、自動微分、モジュール、訓練ループをゼロから構築する（:numref:`sec_model_construction`、:numref:`sec_custom_layer`）。
+- [Neural Networks: Zero to Hero (Andrej Karpathy)](https://karpathy.ai/zero-to-hero.html)：無料の動画シリーズ。標準の Python のみを用いて、自動微分、モジュール、訓練ループをスクラッチで構築する（:numref:`sec_model_construction`、:numref:`sec_custom_layer`）。
 
 <!--en:b066c45d-->
 - [fast.ai Part 2: Deep Learning Foundations (Howard et al.)](https://course.fast.ai/Lessons/part2.html)：無料の講義コース。モジュール、初期化、混合精度を含め、テンソル演算から積み上げて訓練フレームワークを再構築する（:numref:`sec_model_construction`、:numref:`sec_init_param`、:numref:`sec_numerics`）。
@@ -47,7 +47,7 @@
 - [JAX: The Sharp Bits](https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html)：純粋関数、明示的な PRNG キー、JIT の制約など、JAX の背後にある関数型設計を実践上の注意点としてまとめた解説である（:numref:`sec_parameters`、:numref:`sec_repro`）。
 
 <!--en:599e8531-->
-- [Train With Mixed Precision (NVIDIA)](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html)：fp16/bf16 演算と損失スケーリングに関するベンダー公式ガイドであり、:numref:`sec_numerics` はその要点を凝縮したものである。
+- [Train With Mixed Precision (NVIDIA)](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html)：fp16/bf16 演算と損失スケーリングに関するベンダ公式ガイドであり、:numref:`sec_numerics` はその要点を凝縮したものである。
 
 <!--en:57c07d87-->
 - [What Every Computer Scientist Should Know About Floating-Point Arithmetic (David Goldberg)](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)：あらゆる丸めやオーバーフローの問題（:numref:`sec_numerics`）の根底にある標準的な参考文献である。
@@ -86,13 +86,13 @@
 - **メモリ容量（下限 `128 GB`）：**8B の重みの保持は `16 GB`（`bfloat16`）で済むが、`float32` の Adam 訓練では活性化値を 1 つも計算する前の段階でパラメータ、勾配、オプティマイザのモーメントに `128 GB` を要する
 
 <!--en:c3e2c46f-->
-- **数値安定性と精度：**スケーリングしない残差分岐は 32 ブロックで活性化値の分散を $2^{32}$ 倍に爆発させ、16 ビットの重みは微小な更新を暗黙のうちに丸め捨てる
+- **数値安定性と精度：**スケーリングしない残差ブランチは 32 ブロックで活性化値の分散を $2^{32}$ 倍に爆発させ、16 ビットの重みは微小な更新を暗黙のうちに丸め捨てる
 
 <!--en:075308b7-->
-- **耐障害性、セキュリティ、非同期 GPU：**アトミックなチェックポイント（`96 GB`）、`safetensors` と `pickle` の任意コード実行（RCE）リスクの対比、同期された GPU タイマー、非侵襲的な層フック
+- **耐障害性、セキュリティ、非同期 GPU：**アトミックなチェックポイント（`96 GB`）、`safetensors` と `pickle` の任意コード実行（RCE）リスクの対比、同期された GPU タイマ、非侵襲的な層フック
 
 <!--en:798ec937-->
-::: {.slide title="統一的な抽象化：モデルはモジュールの木"}
+::: {.slide title="統一的な抽象化：モデルはモジュールツリー"}
 
 <!--en:fc6976eb-->
 [中核となるメンタルモデル]{.kicker}
@@ -101,7 +101,7 @@
 - **構造化されたパス指定：**すべてのパラメータと訓練対象外のバッファは、根モジュールからのパス（例：ブロック 1、層 0、重み）によって一意に指定される
 
 <!--en:c82ab8fd-->
-- **統一的な木の走査：**オプティマイザの設定、初期化、`safetensors` によるシリアライズ、dtype キャスト、GPU 配置、フックはいずれも登録済みの子モジュールを再帰的にたどる
+- **統一的なツリー走査：**オプティマイザの設定、初期化、`safetensors` によるシリアライズ、dtype キャスト、GPU 配置、フックはいずれも登録済みの子モジュールを再帰的にたどる
 
 <!--en:d30ce925-->
 - **暗黙の登録不変条件：**モジュールレジストリ外の通常の Python 属性やリストに格納された層やテンソルは、オプティマイザ、チェックポイント、GPU から見えない

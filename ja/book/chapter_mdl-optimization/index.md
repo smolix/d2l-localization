@@ -104,7 +104,7 @@
 - **なぜミニバッチノイズは $f^\star$ の手前で止まるのか：**定数ステップの SGD は、損失 $\propto \eta\sigma^2/b$ の定常なノイズ球に落ち着く
 
 <!--en:ee854171-->
-::: {.slide title="共通ベンチマーク：悪条件な谷"}
+::: {.slide title="通しベンチマーク：悪条件な谷"}
 
 <!--en:311edefe-->
 [章を貫く軸]{.kicker}
@@ -134,7 +134,7 @@
 - **第 2 部・確率的手法と適応的手法（§{sec_mdl-stochastic-gradient-methods}〜§{num:sec_mdl-adaptive-stochastic-methods}）：**$1/b$ 分散則、定常ノイズフロア、Robbins–Monro スケジュール、AdamW、行列前処理（K-FAC、Muon）
 
 <!--en:d86b44fa-->
-- **第 3 部・制約、双対性、数値計算（§{sec_mdl-constrained-optimization-duality}〜§{num:sec_mdl-numerical-stability-conditioning}）：**KKT 条件、射影、近接 ISTA、Fenchel 双対性、浮動小数点の条件性
+- **第 3 部・制約、双対性、数値計算（§{sec_mdl-constrained-optimization-duality}〜§{num:sec_mdl-numerical-stability-conditioning}）：**KKT 条件、射影、近接 ISTA、フェンシェル双対性、浮動小数点の条件性
 
 <!--en:8a49cc84-->
 ::: {.slide title="主要な数学量と記法"}
@@ -150,7 +150,7 @@
 
 <!--en:931f118c-->
 - **確率的・適応的状態：**
-  - $\boldsymbol{\Sigma}$、$b$：各データ例の勾配の共分散とミニバッチサイズ（ノイズ電力 $\operatorname{tr}\boldsymbol{\Sigma}/b$）
+  - $\boldsymbol{\Sigma}$、$b$：各データ例の勾配の共分散とミニバッチサイズ（ノイズパワー $\operatorname{tr}\boldsymbol{\Sigma}/b$）
   - $\mathbf{m}_t, \mathbf{v}_t$：減衰係数 $\beta_1, \beta_2$ による一次・二次モーメントの移動平均
 
 <!--en:982b93c9-->
@@ -176,4 +176,4 @@
 - **深層学習の主力手法（§{sec_mdl-stochastic-gradient-methods}、§{sec_mdl-adaptive-stochastic-methods}）：**次に読み、SGD のノイズフロア、コサイン・WSD スケジュール、Adam のスケール不変性、重み減衰を分離した AdamW、Muon を学ぶ
 
 <!--en:a87c8e25-->
-- **必要に応じた深掘り（§{sec_mdl-curvature-methods}、§{sec_mdl-constrained-optimization-duality}〜§{num:sec_mdl-numerical-stability-conditioning}）：**L-BFGS・信頼領域法、KKT・射影・ISTA、Fenchel 双対性、`bf16` の数値安定性について参照する
+- **必要に応じた深掘り（§{sec_mdl-curvature-methods}、§{sec_mdl-constrained-optimization-duality}〜§{num:sec_mdl-numerical-stability-conditioning}）：**L-BFGS・信頼領域法、KKT・射影・ISTA、フェンシェル双対性、`bf16` の数値安定性について参照する

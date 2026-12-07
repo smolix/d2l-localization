@@ -122,7 +122,7 @@
 | $\mathbf j$ | 確率流 | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:fff21276-->
-| $\bar t=T-t$ | 逆向きの時刻 | :numref:`sec_mdl-fokker-planck-probability-flow` |
+| $\bar t=T-t$ | 逆向きの時計 | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:2518d8d3-->
 | $w_k$、$r_k(\mathbf x)$、$v_k$ | 混合重み、負担率、各成分の分散 | :numref:`sec_mdl-fokker-planck-probability-flow` |
@@ -164,7 +164,7 @@
 [本章の構成]{.kicker}
 
 <!--en:6cc56c3f-->
-- **ステージ 1：決定論的 ODE とフロー（§{sec_mdl-odes-solvers}〜§{num:sec_mdl-neural-odes-cnf}）：**ピカール・リンデレーフの一意性、行列指数関数 $e^{\mathbf{A}t}$、ルンゲ・クッタ法の安定性 $R(h\lambda)$、連続随伴 ODE、リウヴィルのトレース則 $\frac{d}{dt}\log p_t = -\operatorname{tr}\mathbf{J}$
+- **ステージ 1：決定論的 ODE とフロー（§{sec_mdl-odes-solvers}〜§{num:sec_mdl-neural-odes-cnf}）：**Picard–Lindelöf の一意性、行列指数関数 $e^{\mathbf{A}t}$、ルンゲ・クッタ法の安定性 $R(h\lambda)$、連続随伴 ODE、リウヴィルのトレース則 $\frac{d}{dt}\log p_t = -\operatorname{tr}\mathbf{J}$
 
 <!--en:fd6d1ff6-->
 - **ステージ 2：確率解析と密度フロー（§{sec_mdl-sdes}〜§{num:sec_mdl-fokker-planck-probability-flow}）：**二次変分 $(dW)^2 = dt$、伊藤の補題、OU ガウスカーネル、フォッカー・プランク PDE、Anderson の逆時間 SDE、確率フロー ODE
@@ -179,13 +179,13 @@
 [章を貫く題材]{.kicker}
 
 <!--en:eee4fa07-->
-- **線形 ODE と硬い ODE：**平面の渦状沈点（$\lambda = -0.5 \pm \mathrm{i}$）と硬い 2 モード減衰（$\mathrm{diag}(-50, -1)$）により、$e^{\mathbf{A}t}$、RK4 の次数、随伴法、陽解法ステップ幅の上限を検証
+- **線形 ODE と硬い ODE：**平面の安定スパイラル（$\lambda = -0.5 \pm \mathrm{i}$）と硬い 2 モード減衰（$\mathrm{diag}(-50, -1)$）により、$e^{\mathbf{A}t}$、RK4 の次数、随伴法、陽解法ステップ幅の上限を検証
 
 <!--en:0f0792e5-->
 - **確率的・多峰性ベンチマーク：**オルンシュタイン・ウーレンベック SDE（$dX = -\theta X\,dt + g\,dW$）と二峰性混合ガウス分布により、厳密な遷移カーネル、スコア、逆時間 SDE、DDIM のストライドを検証
 
 <!--en:83aba0c8-->
-- **2D 輸送ベンチマーク：**Two-moons と $\mathcal{N}(\mathbf{0}, \mathbf{I})$ の対により、交差する線分、CFM の下限 $C$、Reflow による直線化を検証
+- **2D 輸送ベンチマーク：**two-moons と $\mathcal{N}(\mathbf{0}, \mathbf{I})$ のペアにより、交差する線分、CFM の下限 $C$、Reflow による直線化を検証
 
 <!--en:3cbdd1b1-->
 ::: {.slide title="統一的な方程式：粒子、密度、時間反転"}
@@ -218,4 +218,4 @@
 - **拡散・フローモデルへの最短経路：**フローとルンゲ・クッタ法のソルバは **§{sec_mdl-odes-solvers}〜§{num:sec_mdl-euler-runge-kutta}**、伊藤の補題とオルンシュタイン・ウーレンベックのカーネルは **§{sec_mdl-sdes}**、逆時間 SDE と確率フロー ODE は **§{sec_mdl-fokker-planck-probability-flow}**、スコアマッチングとフローマッチングは **§{sec_mdl-score-matching-diffusion-flow}〜§{num:sec_mdl-flow-matching-transport}** を読む
 
 <!--en:6fc2ec71-->
-- **発展トピック（任意）：**画像生成を目指す最初の一読では、連続随伴法（**§{sec_mdl-neural-odes-cnf}**）とワッサーシュタイン最適輸送理論（**§{sec_mdl-flow-matching-transport}**）は読み飛ばしてよい
+- **発展トピック（任意）：**画像生成を目指す最初の一読では、連続随伴法（**§{sec_mdl-neural-odes-cnf}**）とワッサースタイン最適輸送理論（**§{sec_mdl-flow-matching-transport}**）は読み飛ばしてよい

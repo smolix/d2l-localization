@@ -110,7 +110,7 @@ DDPM のサンプリング方法はこれとは異なる。:numref:`fig_diffusio
 これは新しいサンプラなのだろうか、それとも先ほどのサンプラにノイズを加えたものなのだろうか。これを見るには、$1/\sqrt{1 - \beta} \approx 1 + \beta/2$ と展開し、$\beta$ に関する一次の項とノイズ項 $\sqrt\beta\, \mathbf{z}$ を残すとわかりやすい。するとステップは次の 2 つに分解される。
 
 <!--en:5444b49e-->
-角括弧の部分は、ランジュバンステップ $\mathbf{x} \leftarrow \mathbf{x} + \frac{h}{2} \nabla \log p + \sqrt{h}\, \boldsymbol\xi$（:numref:`sec_diffusion-denoising`）をステップサイズ $h = \beta$ で密度 $p_t$ に適用したものであり、$p_t$ を定常に保ちつつ逸脱した点をそこへ引き戻す。第 2 項は、時刻 $t$ から $s$ へ戻る確率フロー ODE の 1 オイラーステップである。VP 経路上での周辺速度は $\mathbf{u}_t = -\tfrac12 \beta(t)\, (\mathbf{x} + \nabla \log p_t)$ となるが、これは :numref:`sec_diffusion-gaussian-paths` のスコア・速度の恒等式において $\dot\alpha_t/\alpha_t = -\beta(t)/2$ および $\alpha_t^2 + \sigma_t^2 = 1$ としたものにほかならない。ここで $\beta(t) = 0.1 + 19.9\, t$ は VP スケジュールのレートであり、微小ステップでは $\beta \approx \beta(t)\, (t - s)$ が成り立つ。したがって、$t$ から $s$ へ戻るオイラーステップは点を $-(t - s)\, \mathbf{u}_t = \tfrac12 \beta(t)\, (t - s)\, (\mathbf{x}_t + \nabla \log p_t) \approx \tfrac{\beta}{2} (\mathbf{x}_t + \nabla \log p_t)$ だけ動かし、これが第 2 項に一致する。すなわち、祖先ステップとは、フローのステップに現在のノイズレベルにおけるランジュバン補正を加えたものである。この連鎖は ODE と同じ輸送を行いつつ、ランジュバン項の働きによって点を $p_t$ へと引き戻し、それ以前のステップで生じた誤差の一部を打ち消すことができる。実際にその効果が現れるかどうかは :numref:`sec_diffusion-samplers` で測定し、そこでは :numref:`fig_diffusion-two-samplers` において同じ初期点から出発する決定論的軌跡とノイズを含む軌跡を描画する。
+角括弧の部分は、ランジュバンステップ $\mathbf{x} \leftarrow \mathbf{x} + \frac{h}{2} \nabla \log p + \sqrt{h}\, \boldsymbol\xi$（:numref:`sec_diffusion-denoising`）をステップサイズ $h = \beta$ で密度 $p_t$ に適用したものであり、$p_t$ を定常に保ちつつ逸脱した点をそこへ引き戻す。第 2 項は、時刻 $t$ から $s$ へ戻る確率フロー ODE の 1 オイラーステップである。VP 経路上での周辺速度は $\mathbf{u}_t = -\tfrac12 \beta(t)\, (\mathbf{x} + \nabla \log p_t)$ となるが、これは :numref:`sec_diffusion-gaussian-paths` のスコア・速度の恒等式において $\dot\alpha_t/\alpha_t = -\beta(t)/2$ および $\alpha_t^2 + \sigma_t^2 = 1$ としたものにほかならない。ここで $\beta(t) = 0.1 + 19.9\, t$ は VP スケジュールのレートであり、微小ステップでは $\beta \approx \beta(t)\, (t - s)$ が成り立つ。したがって、$t$ から $s$ へ戻るオイラーステップは点を $-(t - s)\, \mathbf{u}_t = \tfrac12 \beta(t)\, (t - s)\, (\mathbf{x}_t + \nabla \log p_t) \approx \tfrac{\beta}{2} (\mathbf{x}_t + \nabla \log p_t)$ だけ動かし、これが第 2 項に一致する。すなわち、祖先ステップとは、フローのステップに現在のノイズレベルにおけるランジュバン補正を加えたものである。この連鎖は ODE と同じ輸送を行いつつ、ランジュバン項の働きによって点を $p_t$ へと引き戻し、それ以前のステップで生じた誤差の一部を打ち消せる。実際にその効果が現れるかどうかは :numref:`sec_diffusion-samplers` で測定し、そこでは :numref:`fig_diffusion-two-samplers` において同じ初期点から出発する決定論的軌跡とノイズを含む軌跡を描画する。
 
 <!--en:12dbc865-->
 ### 逆 SDE
@@ -143,7 +143,7 @@ DDPM のサンプリング方法はこれとは異なる。:numref:`fig_diffusio
 どちらのサンプラでも、訓練済みネットワークと厳密なオラクルが異なるモードへ送る初期点は 20,000 個のうちわずか $0.2\%$〜$0.5\%$ にすぎず、ネットワーク実行時の各モード重みも対応するオラクル実行時の値と $0.004$ 以内で一致する（二項分布の標準誤差 $\approx 0.0035$ と同程度である）。また、両サンプラとも真のデータの広がり（誤差 $0.01$ 以内）および逸脱点の割合（$\approx 1.1\%$、すなわち $3s$ を超えるガウス分布の裾）を再現している。
 
 <!--en:04b63e24-->
-この混合分布において 100〜200 ステップを実行すれば、決定論的な ODE と確率的な祖先連鎖は実質的に同等の分布の精度を達成する。両者の違いはその構造的性質にある。確率フロー ODE はノイズ $\mathbf{x}_1$ とデータ $\mathbf{x}_0$ の間に決定論的で可逆な全単射を定めるため、潜在空間での補間や厳密な尤度評価が可能になる。一方、祖先連鎖はランジュバンノイズを注入することで、軌跡に沿った離散化誤差やスコア誤差を減衰させることができる（:numref:`sec_diffusion-samplers`）。:numref:`tab_diffusion_models` に、本章で扱う主要な生成モデルが経路・ターゲット・サンプラをどのように組み合わせているかをまとめる。
+この混合分布において 100〜200 ステップを実行すれば、決定論的な ODE と確率的な祖先連鎖は実質的に同等の分布の精度を達成する。両者の違いはその構造的性質にある。確率フロー ODE はノイズ $\mathbf{x}_1$ とデータ $\mathbf{x}_0$ の間に決定論的で可逆な全単射を定めるため、潜在空間での補間や厳密な尤度評価が可能になる。一方、祖先連鎖はランジュバンノイズを注入することで、軌跡に沿った離散化誤差やスコア誤差を減衰させられる（:numref:`sec_diffusion-samplers`）。:numref:`tab_diffusion_models` に、本章で扱う主要な生成モデルが経路・ターゲット・サンプラをどのように組み合わせているかをまとめる。
 
 <!--en:7f7788bc-->
 :本章のモデル：ネットワークの訓練に用いるターゲットと経路、およびデータを生成するサンプラ。
@@ -448,13 +448,13 @@ $200$ 回の祖先ステップ（VP 経路上の `ema_eps`）と $100$ 回のオ
 | **DDPM**（Ho et al., 2020） | 線形 $\beta$ VP（$\alpha_t^2 + \sigma_t^2 = 1$） | ノイズ $\boldsymbol\epsilon$ | 祖先連鎖（逆 SDE） | §{sec_diffusion-gaussian-paths}〜§{num:sec_diffusion-integration} |
 
 <!--en:8c841b56-->
-| **フローマッチング / Rectified Flow** | 線形 $(1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ | 速度 $\boldsymbol\epsilon - \mathbf{x}_0$ | フロー ODE 上のオイラー / Heun 法 | §{sec_diffusion-gaussian-paths}〜§{num:sec_diffusion-samplers} |
+| **フローマッチング / Rectified Flow** | 線形 $(1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ | 速度 $\boldsymbol\epsilon - \mathbf{x}_0$ | フロー ODE 上のオイラー法 / ホイン法 | §{sec_diffusion-gaussian-paths}〜§{num:sec_diffusion-samplers} |
 
 <!--en:e0f5b193-->
 | **$\mathbf{v}$ 予測**（Salimans & Ho） | コサイン VP（$\cos\frac{\pi t}{2}, \sin\frac{\pi t}{2}$） | 角速度 $\mathbf{v} = \alpha_t\boldsymbol\epsilon - \sigma_t\mathbf{x}_0$ | ODE または祖先サンプラ | §{sec_diffusion-gaussian-paths}、§{sec_diffusion-design-space} |
 
 <!--en:9174e2c5-->
-| **EDM**（Karras et al., 2022） | VE 座標 $\bar{\mathbf{x}} = \mathbf{x}_0 + \bar\sigma\boldsymbol\epsilon$ | 前処理付きクリーンな点 $\hat{\mathbf{x}}_0$ | $\bar\sigma^{1/\rho}$ グリッド上の 2 次 Heun 法 | §{sec_diffusion-samplers}〜§{num:sec_diffusion-design-space} |
+| **EDM**（Karras et al., 2022） | VE 座標 $\bar{\mathbf{x}} = \mathbf{x}_0 + \bar\sigma\boldsymbol\epsilon$ | 前処理付きクリーンな点 $\hat{\mathbf{x}}_0$ | $\bar\sigma^{1/\rho}$ グリッド上の 2 次ホイン法 | §{sec_diffusion-samplers}〜§{num:sec_diffusion-design-space} |
 
 <!--en:c2d81b72-->
 ::: {.slide title="概念チェック：輸送・オイラーステップ・SDE の分解"}

@@ -2,3 +2,20 @@
 
 - 2b35f98d: "accuracy" here means numerical accuracy (「精度」), not classification accuracy (glossary 「正解率」).
 - 913446d5: math tokens reordered ($N$ before $5$ and $6$) for natural Japanese adverbial order.
+- `2ebe0b4b`: Remove stray space after full-width '）' (§2.1)
+- `c12583f6`: Remove duplicate English gloss '（finite difference）' (already glossed in #6bc091a1, §3.1)
+- `a6b9d35a`: Remove stray space after full-width '）' (§2.1)
+- `3074738e`: Remove English gloss on basic term '期待値' explicitly forbidden by style.md §3.1
+- `a2050259`: Remove English gloss on basic term '分散' explicitly forbidden by style.md §3.1
+- `c4fc66f0`: Remove basic-term English gloss on '平均' (§3.1)
+- `f0b08144`: Replace translationese '推定を行う' with '推定する' (§7.3)
+- `70f3774d`: Use bare acronym 'SGD' on slide per style.md §6
+- `f9e34fbb`: Drop trailing '。' on single-sentence slide_text bullet item (§6)
+- `e453a38a`: Drop trailing '。' on single-sentence slide_text bullet item (§6)
+- `acdd2a93`: Drop trailing '。' on single-sentence slide_text bullet item (§6)
+- `179fb183`: Drop trailing '。' on single-sentence slide_text bullet item (§6)
+- `dbfb637a`: Drop trailing '。' on single-sentence slide_text bullet item (§6)
+- `45690742`: Unify 'Picard–Lindelöf' (§3.3) and drop trailing '。' on slide_text bullet item (§6)
+- `f71290ac`: Replace '行わない' (§7.3) and drop trailing '。' on single-sentence slide_text bullet item (§6)
+- `18858dd5`: Use '：' on slide bold lead-in and drop trailing '。' on slide_text bullet item (§6)
+- `c5a222f8`: Unify '[Key Takeaways]{.kicker}' -> '[要点]{.kicker}' across Chapter 38

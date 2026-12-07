@@ -1,0 +1,10 @@
+- `7da7f1cb`: §1/§7.3: replace bureaucratic 確認されたい with natural だ・である phrasing
+- `3474c6d3`: §2.1 lint fix: replace em dash (—) in link label with en dash (–)
+- `783b25e3`: §2.1 lint fix: replace em dash (—) in link label with en dash (–)
+- `a4fc976e`: §2.1 lint fix: replace em dash (—) in link label with en dash (–)
+- `46a39da1`: §2.1 lint fix: replace em dash (—) in link label with en dash (–)
+- `c18a5abb`: §2.1 lint fix: replace em dash (—) in link label with en dash (–)
+- `e6855df9`: §2.1 lint fix: replace em dash (—) in link label with en dash (–)
+- `5f8b0eff`: §2.1 lint fix: replace em dash (—) in link label with en dash (–)
+- `774f6e59`: §2.1 lint fix: replace em dash (—) in link label with en dash (–)
+- `0b9f61a6`: §2.1 lint fix: replace em dash (—) in link label with en dash (–)
