@@ -6,19 +6,25 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 
 <!-- l10n:lexicon -->
 - accuracy / precision / recall → độ chính xác / precision / recall — floating-point precision = độ chính xác (kép)
+- affine → affine — keep Latin spelling per vi/style.md §2; never afin
 - array → mảng
 - artificial intelligence / machine learning / deep learning → trí tuệ nhân tạo / học máy / học sâu
 - attention / self-attention / multi-head attention → chú ý / tự chú ý / chú ý đa đầu — 'Note that' = lưu ý rằng, never chú ý rằng
 - backpropagation → lan truyền ngược
 - banded matrix → ma trận dải (alt: ma trận băng)
+- baseline (RL, experiment) → mức cơ sở (alt: mô hình cơ sở)
 - batch / minibatch / epoch → batch / minibatch / epoch (kept in Latin spelling per vi/style.md §4.1)
 - batch normalization / layer normalization → chuẩn hóa theo batch / chuẩn hóa theo tầng
 - bias (layer parameter b) vs. statistical bias vs. inductive bias → hệ số điều chỉnh vs. độ chệch (không chệch) vs. thiên kiến quy nạp
 - built-in → tích hợp sẵn (alt: có sẵn)
 - chapter / section / part / appendix → Chương / Mục / Phần / Phụ lục — never Phần for section
+- checkpoint / activation checkpointing → checkpoint / lưu checkpoint kích hoạt
 - class (classification, Python) vs. layer (network) → lớp vs. tầng — never lớp for a network layer
 - code (program text) / encode / decode → mã (mã nguồn) / mã hóa / giải mã
+- condition number → số điều kiện
 - convolution / strided convolution / cross-correlation → tích chập / tích chập có sải bước / tương quan chéo
+- covariate shift → dịch chuyển biến đồng hành
+- cross-entropy → entropy chéo
 - dense layer / fully connected layer → tầng kết nối đầy đủ (alt: tầng dày đặc) — prefer tầng kết nối đầy đủ for layers; dày đặc for dense matrices/arrays
 - dropout / pooling / padding / stride → dropout / gộp (gộp cực đại, gộp trung bình) / đệm / sải bước
 - edge (image feature) vs. image border vs. graph edge → biên (phát hiện biên, bộ phát hiện biên) vs. viền (mép) vs. cạnh — never cạnh for image edges
@@ -26,7 +32,9 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - eigenvalue / eigenvector / singular value decomposition → trị riêng / vector riêng / phân tích giá trị suy biến
 - element / entry (of a matrix, vector, or tensor) → phần tử
 - embedding / token / prompt → embedding / token / prompt (with Vietnamese head noun where needed: vector embedding, tách token)
+- episode (RL) → lượt tương tác (alt: lượt chơi)
 - error (training/test/generalization) vs. numerical error → lỗi vs. sai số (sai số bình phương, sai số làm tròn)
+- exact zero / exact zeros → đúng bằng 0 (alt: bằng không tuyệt đối) — never số không chính xác (= inaccurate)
 - expectation / variance / standard deviation → kỳ vọng / phương sai / độ lệch chuẩn
 - exploration / exploitation → khám phá / khai thác
 - feature (ML) vs. software feature → đặc trưng vs. tính năng
@@ -41,27 +49,37 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - in-context learning → học trong ngữ cảnh
 - input / output → đầu vào / đầu ra
 - kernel (convolution) / kernel size vs. kernel function → hạt nhân / kích thước hạt nhân vs. hàm hạt nhân
+- kernel (CUDA, OS, Jupyter) → kernel — keep in English; convolution/math kernel = hạt nhân
 - learning rate → tốc độ học
 - locality → tính cục bộ
 - loss function / objective function / cost → hàm mất mát / hàm mục tiêu / chi phí
 - maximum likelihood estimation → ước lượng hợp lý cực đại
 - mixture of experts → hỗn hợp chuyên gia (alt: MoE)
+- moment / momentum → mômen / động lượng — closed assimilated spelling per vi/style.md §2; never mô-men
 - notebook (Jupyter) → notebook (never sổ tay)
+- null hypothesis / alternative hypothesis → giả thuyết gốc / giả thuyết đối — never giả thuyết không
 - null space → không gian hạt nhân (alt: không gian nghiệm không, hạt nhân của ma trận)
+- on-policy / off-policy → theo chính sách / ngoài chính sách
 - optimizer → bộ tối ưu (alt: thuật toán tối ưu)
 - ordinary / stochastic differential equation → phương trình vi phân thường (ODE) / phương trình vi phân ngẫu nhiên (SDE)
 - overfitting / underfitting → quá khớp / dưới khớp
 - parameter / hyperparameter → tham số / siêu tham số
 - patch (image region) → mảnh (ma trận mảnh; alt: mảnh ảnh) — never vùng con or bản vá
+- Preliminaries (chapter/section title) → Kiến thức cơ sở
 - pretraining / post-training / fine-tuning → tiền huấn luyện / hậu huấn luyện / tinh chỉnh
 - proximal policy optimization / soft actor-critic → tối ưu chính sách gần kề (PPO) / actor-critic mềm
 - receptive field → vùng tiếp nhận
+- recurrent / recurrence vs. regression → hồi tiếp / truy hồi vs. hồi quy — never hồi quy for recurrent
 - regularization / weight decay → điều chuẩn / suy giảm trọng số — never chính quy hóa
+- residual / residual connection → phần dư / kết nối phần dư — never thặng dư
 - return (RL) → lợi tức (alt: tổng phần thưởng tích lũy)
+- ridge point / roofline model → điểm gờ / mô hình roofline — never mô hình mái nhà
 - scalar → số vô hướng (noun), vô hướng (adjective)
+- score matching / flow matching / Reflow → khớp hàm điểm / khớp dòng / Reflow
 - stack (layers or tensors) → xếp chồng (alt: ngăn xếp for stack data structure)
 - standard normal distribution → phân phối chuẩn tắc
 - supervised / unsupervised / self-supervised / reinforcement learning → học có giám sát / học không giám sát / học tự giám sát / học tăng cường
+- teacher forcing → teacher forcing — keep in English
 - trade-off → sự đánh đổi (đánh đổi độ chệch – phương sai)
 - translation invariance / equivariance → tính bất biến tịnh tiến / tính đẳng biến tịnh tiến — never dịch thuật
 - type I error / type II error → sai lầm loại I / sai lầm loại II
