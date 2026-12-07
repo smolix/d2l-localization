@@ -32,7 +32,7 @@ Ist bei einer Matrix $\mathbf{W}_\textrm{hh}$ der größte Singulärwert kleiner
 ### Additives Gedächtnis
 
 <!--en:a28f9280-->
-Die einfachste Rekursion mit Ableitung eins ist die laufende Summe $c_t = c_{t-1} + x_t$. Für sie gilt $\partial c_t / \partial c_{t-k} = 1$ bei jedem zeitlichen Abstand $k$. Eine ungewichtete Summe vergisst allerdings nie: Alle bisherigen Eingaben überlagern sich mit gleichem Gewicht, und die Varianz des Zustands wächst mit der Sequenzlänge.
+Die einfachste Rekursion mit der Jacobi-Matrix eins ist die laufende Summe $c_t = c_{t-1} + x_t$. Für sie gilt $\partial c_t / \partial c_{t-k} = 1$ bei jedem zeitlichen Abstand $k$. Eine ungewichtete Summe vergisst allerdings nie: Alle bisherigen Eingaben überlagern sich mit gleichem Gewicht, und die Varianz des Zustands wächst mit der Sequenzlänge.
 
 <!--en:e095d906-->
 ### Gatter für erlerntes Abklingen
@@ -264,7 +264,7 @@ In einem einfachen rekurrenten Netz durchlaufen Signale und Gradienten ein Produ
 [Diskussion](https://d2l.discourse.group/t/18016)
 
 <!--en:ebf0985c-->
-Rekurrente Netze mit Gattern: LSTM und GRU<br>**verschwindende Gradienten · Vergessensgates mit Sigmoidfunktion · Speicherzellen · Initialisierung des Gatter-Bias · Sequenzmischer in Residualblöcken**
+Rekurrente Netze mit Gattern: LSTM und GRU<br>**verschwindende Gradienten · Vergessensgatter mit Sigmoidfunktion · Speicherzellen · Initialisierung des Gatter-Bias · Sequenzmischer in Residualblöcken**
 
 <!--en:108647b1-->
 ::: {.slide title="Warum einfache RNNs grammatische Bezüge über größere Abstände verlieren"}
@@ -523,7 +523,7 @@ Der WikiText-103-Benchmark liefert drei Erkenntnisse zu Modellierung und Rechena
 ::: {.slide title="Verständnisfragen: Halbwertszeiten der Gatter und Sättigungsgrenzen"}
 
 <!--en:929b7671-->
-[Verständnisfragen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:38a668a3-->
 Drei Fragen zum Entwurf beantworten:

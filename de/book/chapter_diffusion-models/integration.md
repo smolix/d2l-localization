@@ -352,7 +352,7 @@ Die Integration des exakten Mischungsfeldes `mix.velocity` von fünf festen Star
 - **Äquivalenz auf dem linearen Pfad:** Einsetzen von $\alpha_s = 1 - s$ und $\sigma_s = s$ ergibt $\mathbf{x}_s = (1 - s)\hat{\mathbf{x}}_0 + s\hat{\boldsymbol\epsilon} = \mathbf{x}_t - (t - s)(\hat{\boldsymbol\epsilon} - \hat{\mathbf{x}}_0)$, also genau den expliziten Euler-Schritt in $t$.
 
 <!--en:434a9f80-->
-- **Exaktheit bei einem einzigen Datenpunkt:** Anders als das Euler-Verfahren in $t$ auf dem VP-Pfad integriert $\mathbf{x}_s = \alpha_s\hat{\mathbf{x}}_0 + \sigma_s\hat{\boldsymbol\epsilon}$ Daten aus einem einzigen Punkt bei jeder Schrittweite ohne Diskretisierungsfehler.
+- **Exaktheit bei 1 Datenpunkt:** Anders als das Euler-Verfahren in $t$ auf dem VP-Pfad integriert $\mathbf{x}_s = \alpha_s\hat{\mathbf{x}}_0 + \sigma_s\hat{\boldsymbol\epsilon}$ Daten aus einem einzigen Punkt bei jeder Schrittweite ohne Diskretisierungsfehler.
 
 <!--en:0cf4e516-->
 ::: {.slide title="Sampling mit dem gelernten Geschwindigkeitsfeld in 1, 10 und 100 Schritten"}
@@ -460,7 +460,7 @@ Jedes Diffusions- und Flow-Matching-Modell in der Literatur lässt sich durch dr
 ::: {.slide title="Verständnisfragen zu Transport, Euler-Schritten und Zerlegung der SDE"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:99f18c36-->
 Fragen zur Integration in umgekehrter Zeitrichtung und zur Funktionsweise der Sampler:
@@ -502,7 +502,7 @@ Fragen zur Integration in umgekehrter Zeitrichtung und zur Funktionsweise der Sa
 | **Wahrscheinlichkeitsfluss-ODE** | $d\mathbf{x}/dt = \mathbf{u}_t(\mathbf{x})$ ($t: 1 \to 0$) | Glatte deterministische Bijektion $\mathbf{x}_1 \leftrightarrow \mathbf{x}_0$ | Reproduzierbare Samples, latente Codes, exakte Likelihoods |
 
 <!--en:c9604a8b-->
-| **Kollaps bei einem Euler-Schritt** | $\mathbf{x}_1 - \mathbf{u}_1(\mathbf{x}_1) = \mathbb{E}[\mathbf{x}_0]$ | Die Tangente bei $t = 1$ zeigt zum A-priori-Mittelwert | Alle Startpunkte landen bei $\mathbb{E}[\mathbf{x}_0]$. Gekrümmte Pfade brauchen $\ge 10$ Schritte |
+| **Kollaps bei 1 Euler-Schritt** | $\mathbf{x}_1 - \mathbf{u}_1(\mathbf{x}_1) = \mathbb{E}[\mathbf{x}_0]$ | Die Tangente bei $t = 1$ zeigt zum A-priori-Mittelwert | Alle Startpunkte landen bei $\mathbb{E}[\mathbf{x}_0]$. Gekrümmte Pfade brauchen $\ge 10$ Schritte |
 
 <!--en:2733e331-->
 | **Umskalierte VE-Koordinaten** | $\bar{\mathbf{x}} = \mathbf{x}/\alpha_t, \;\bar\sigma = \sigma_t/\alpha_t$ | $d\bar{\mathbf{x}}/d\bar\sigma = \hat{\boldsymbol\epsilon}(\bar{\mathbf{x}}, \bar\sigma)$ auf jedem Pfad | Euler-Schritt $\mathbf{x}_s = \alpha_s\hat{\mathbf{x}}_0 + \sigma_s\hat{\boldsymbol\epsilon}$ (= DDIM bei $\eta = 0$) |

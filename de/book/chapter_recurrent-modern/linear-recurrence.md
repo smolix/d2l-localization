@@ -258,7 +258,7 @@ Lineare Rekurrenzen und parallele assoziative Scans<br>**Affine Zustandsübergä
 [Zeitlich veränderliche Abklingfaktoren]{.kicker}
 
 <!--en:1c2fa51f-->
-- **Parallele Vorberechnung:** Da $\mathbf{a}_t, \mathbf{b}_t$ nur von $\mathbf{x}_t$ abhängen, genügt eine einzige Batchmatrizenmultiplikation (GEMM) für alle $T$ Gatter- und Schreibvektoren.
+- **Parallele Vorberechnung:** Da $\mathbf{a}_t, \mathbf{b}_t$ nur von $\mathbf{x}_t$ abhängen, genügt eine einzige gebatchte Matrizenmultiplikation (GEMM) für alle $T$ Gatter- und Schreibvektoren.
 
 <!--en:0ad40049-->
 - **Selektive Taktsteuerung:** Bei aussagekräftigen Token gilt $a_{t,i} \approx 0$, sodass neue Fakten in den Speicher gelangen. Bei Fülltoken gilt $a_{t,i} \approx 1$, sodass der Speicherinhalt ohne Abklingen erhalten bleibt.
@@ -451,7 +451,7 @@ Bei konstant $B \times T = 65{,}536$ Token pro Batch verläuft die Laufzeitkurve
 ::: {.slide title="Verständnisfragen zu Scan-Tiefe, Abgeschlossenheit und Laufzeitvergleich"}
 
 <!--en:929b7671-->
-[Verständniskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:bac06233-->
 Drei Fragen zu linearen Rekurrenzen und parallelen Scans beantworten:
@@ -463,7 +463,7 @@ Drei Fragen zu linearen Rekurrenzen und parallelen Scans beantworten:
 2. Warum wird ein Scan für den Zustandsübergang $\mathbf{h}_t = \mathbf{A}_t \mathbf{h}_{t-1} + \mathbf{b}_t$ mit dicht besetzter Matrix ($\mathbf{A}_t \in \mathbb{R}^{d \times d}$) bei $d = 256$ zu teuer, obwohl die Matrizenmultiplikation assoziativ ist?
 
 <!--en:5918dffe-->
-3. In unserem Benchmark mit konstanter Tokenanzahl ($B \times T = 65{,}536$, $d = 256$) verdoppelt sich die Laufzeit der `GRU` mit jeder Verdopplung von $T$. Warum ist das so, obwohl die Gesamtzahl der FLOPs $B T d^2$ konstant bleibt?
+3. Im Benchmark mit konstanter Tokenanzahl ($B \times T = 65{,}536$, $d = 256$) verdoppelt sich die Laufzeit der `GRU` mit jeder Verdopplung von $T$. Warum ist das so, obwohl die Gesamtzahl der FLOPs $B T d^2$ konstant bleibt?
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -481,7 +481,7 @@ Drei Fragen zu linearen Rekurrenzen und parallelen Scans beantworten:
 ::: {.slide title="Zusammenfassung zu linearen Rekurrenzen und assoziativen Scans"}
 
 <!--en:c5a222f8-->
-[Kernaussagen]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:635ac7f1-->
 | Verfahren oder Modell | Mathematische Definition | Eigenschaften für Skalierung und Modellierung |

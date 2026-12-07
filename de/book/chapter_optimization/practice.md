@@ -11,7 +11,7 @@ Selbst bei extrem großen Modellen beruht zuverlässiges Training auf drei Maßn
 1. **Schutz vor vorübergehenden Instabilitäten:** **Gradienten-Clipping** anhand der globalen Norm (:numref:`sec_rnn-scratch`) begrenzt ungewöhnlich große Schritte beim stochastischen Gradientenabstieg (stochastic gradient descent, SGD). Bei AdamW schützt es den Speicher für das zweite Moment $\mathbf{v}_t$ vor kurzzeitigen Gradientenspitzen. Hinzu kommt die Möglichkeit, zu einem früheren Checkpoint zurückzukehren.
 
 <!--en:9253ca9b-->
-2. **Glättung der Iterierten:** Ein **exponentieller gleitender Mittelwert** (exponential moving average, EMA) der Modellgewichte beseitigt schnelle Schwankungen innerhalb der Rauschkugel (noise ball). Dazu muss die Lernrate nicht bis auf null sinken.
+2. **Glättung der Iterierten:** Ein **exponentieller gleitender Mittelwert** (exponential moving average, EMA) der Modellgewichte beseitigt schnelle Schwankungen innerhalb der Kugel um das Minimum (noise ball). Dazu muss die Lernrate nicht bis auf null sinken.
 
 <!--en:c96c8651-->
 3. **Systematische Kalibrierung mit kurzen Probeläufen:** Wir wählen die Batchgröße (batch size) anhand des Gerätedurchsatzes und der Größe $b_{\text{noise}}$ (:numref:`sec_batch_size`). Für den Optimierer übernehmen wir bewährte Standardwerte. Die maximale Lernrate kalibrieren wir in einem kurzen Lauf ($10\%$ der Trainingsdauer), bevor wir den gesamten Lernratenplan mit Aufwärmphase und anschließendem Abfall ausführen (:numref:`sec_scheduler`).
@@ -50,16 +50,16 @@ Bei $\eta = 1.0$ greift das Clipping mit dem Schwellenwert $\theta = 1.0$ nur w�
 Bei AdamW (:numref:`sec_adam`) ist der Schritt selbst bei einem einzelnen ungewöhnlich großen Gradienten $g \gg \sqrt{v_{t-1}}$ bereits begrenzt. Er beträgt höchstens $\eta(1-\beta_1)/\sqrt{1-\beta_2}$ ($\approx 3.2\,\eta$ bei $\beta_2 = 0.999$ oder $0.45\,\eta$ bei $\beta_2 = 0.95$). **Clipping schützt bei AdamW den Zustand $\mathbf{v}_t$ für das zweite Moment**, statt den unmittelbar anstehenden Schritt zu begrenzen. Eine unbegrenzte Gradientenspitze der Größe $100\times$ Normalwert trägt das $(1-\beta_2) \times 10^4$-Fache des üblichen Gradientenquadrats zu $v_t$ bei. Dadurch wächst der Nenner $\sqrt{\hat{v}_t}$, und das Lernen kommt für die nächsten $\sim 1/(1-\beta_2)$ Schritte praktisch zum Erliegen ($1{,}000$ Schritte bei $\beta_2 = 0.999$, $20$ Schritte bei $\beta_2 = 0.95$).
 
 <!--en:a9c6171a-->
-Trotz Gradienten-Clipping und zusätzlicher Regularisierung der Logits kann der Verlust plötzlich in die Höhe schnellen. Ein Beispiel für eine solche Regularisierung ist der $z$-Verlust $10^{-4}\log^2(\sum_j e^{o_j})$ von PaLM (Übung :exref:`ex_practice-logit-drift`). Das übliche Vorgehen :cite:`chowdhery2022palm,zhang2022opt` ist dann: **Kehren Sie zu einem Checkpoint zurück, der $\sim 100$ Schritte vor der Spitze gespeichert wurde, und überspringen Sie die $200\text{--}500$ Minibatches um den auslösenden Batch herum**. Dazu müssen Sie regelmäßig die Modellgewichte, die Momente $(\mathbf{m}_t, \mathbf{v}_t)$ des Optimierers, den Schrittzähler des Lernratenplans und die aktuelle Position im Datenstrom speichern.
+Trotz Gradienten-Clipping und zusätzlicher Regularisierung der Logits kann der Verlust plötzlich in die Höhe schnellen. Ein Beispiel für eine solche Regularisierung ist der $z$-Verlust $10^{-4}\log^2(\sum_j e^{o_j})$ von PaLM (Übung :exref:`ex_practice-logit-drift`). Im Trainingsbetrieb besteht die übliche Maßnahme :cite:`chowdhery2022palm,zhang2022opt` dann darin, **zu einem rund $\sim 100$ Schritte vor der Spitze gespeicherten Checkpoint zurückzukehren und die $200\text{--}500$ Minibatches um den auslösenden Batch herum zu überspringen**. Dazu müssen wir regelmäßig die Modellgewichte, die Momente $(\mathbf{m}_t, \mathbf{v}_t)$ des Optimierers, den Schrittzähler des Lernratenplans und die aktuelle Position im Datenstrom speichern.
 
 <!--en:d7a7e8d2-->
 ## Mittelung der Gewichte (EMA)
 
 <!--en:6ff92b20-->
-Bei konstanter oder von null verschiedener Lernrate schwanken die stochastischen Iterierten fortwährend innerhalb der Rauschkugel um das Optimum (:numref:`sec_sgd`). Für eine Richtung mit Krümmung $\lambda_{\text{curv}}$ beträgt die Autokorrelationszeit $\sim 1/(\eta\lambda_{\text{curv}})$ Schritte. Wir berechnen einen **exponentiellen gleitenden Mittelwert (EMA)** $\bar{\mathbf{x}}_t$ der aktuellen Parameter $\mathbf{x}_t$ mit einem Abklingkoeffizienten $\alpha \in [0.99, 0.9999]$ :cite:`Polyak.Juditsky.1992`:
+Bei konstanter oder von null verschiedener Lernrate schwanken die stochastischen Iterierten fortwährend innerhalb der Kugel um das Minimum (:numref:`sec_sgd`). Für eine Richtung mit Krümmung $\lambda_{\text{curv}}$ beträgt die Autokorrelationszeit $\sim 1/(\eta\lambda_{\text{curv}})$ Schritte. Wir berechnen einen **exponentiellen gleitenden Mittelwert (EMA)** $\bar{\mathbf{x}}_t$ der aktuellen Parameter $\mathbf{x}_t$ mit einem Abklingkoeffizienten $\alpha \in [0.99, 0.9999]$ :cite:`Polyak.Juditsky.1992`:
 
 <!--en:c4f42261-->
-Dieser Mittelwert erfasst jeweils die letzten $1/(1-\alpha)$ Schritte. So gleichen sich bei der Auswertung die Schwankungen in der Rauschkugel aus, ohne dass sich die Trajektorie des Trainings ändert.
+Dieser Mittelwert erfasst jeweils die letzten $1/(1-\alpha)$ Schritte. So gleichen sich bei der Auswertung die Schwankungen in der Kugel um das Minimum aus, ohne dass sich die Trajektorie des Trainings ändert.
 
 <!--en:4696c73e-->
 Wir vergleichen SGD bei konstanter Lernrate ($\eta = 0.3$) mit und ohne EMA der Gewichte ($\alpha = 0.999$, Fenster von $1{,}000$ Schritten $\approx 4.2$ Epochen, Beginn nach Epoche $5$, damit der Mittelwert anfangs nicht hinterherhinkt) mit einem Kosinus-Abfall (cosine decay) der Lernrate. Wir trainieren $15$ Epochen ($3{,}525$ Schritte) lang das Modell `FashionCNN`. Zunächst laden wir `FashionMNIST` ($b = 256$) und definieren die Hilfsfunktion `test_acc` für die Validierungsgenauigkeit:
@@ -80,7 +80,7 @@ Die Trainingsschleife `train_fashion` verwendet gewöhnlichen SGD mit dem Lernra
 Wir führen `train_fashion` für zwei Zufallsstartwerte sowohl mit konstanter Lernrate ($\eta = 0.3$) als auch mit Kosinus-Abfall ($\eta: 0.3 \to 0$) aus. Wir vergleichen die Spannweite der Genauigkeit der aktuellen Gewichte in den letzten fünf Epochen mit der Genauigkeit des EMA am Ende des Trainings:
 
 <!--en:5d7c9265-->
-Tragen wir für den ersten Zufallsstartwert die Testgenauigkeit für jede Epoche auf, sehen wir, wie der EMA bei konstanter Lernrate die Schwankungen der aktuellen Gewichte in der Rauschkugel ausgleicht:
+Tragen wir für den ersten Zufallsstartwert die Testgenauigkeit für jede Epoche auf, sehen wir, wie der EMA bei konstanter Lernrate die Schwankungen der aktuellen Gewichte in der Kugel um das Minimum ausgleicht:
 
 <!--en:abd3eb0a-->
 Bei konstanter Lernrate schwankt die Testgenauigkeit der aktuellen Gewichte in den letzten fünf Epochen um einige Prozentpunkte. In einzelnen ungünstigen Epochen fällt sie sogar deutlich stärker ab. Die Testgenauigkeit des EMA steigt dagegen gleichmäßig am oberen Rand dieses Bereichs auf etwa $91\%$. Damit erreicht sie die Endgenauigkeit des Laufs mit Kosinus-Abfall, obwohl die Lernrate durchgehend konstant bleibt. Auf dem Plateau eines WSD-Plans lässt sich mit dem EMA der Gewichte das Ergebnis eines Trainingszweigs mit Abkühlphase kostengünstig annähern (:numref:`subsec_scheduler-branching`): Er erfordert keine zusätzlichen Schritte. Vollständig ersetzen kann er diesen Zweig allerdings nicht. Bei Sprachmodellen erzielt die Mittelung auf dem Plateau nur einen Teil des Gewinns durch die Abkühlphase :cite:`Hagele.Bakouch.Kosson.ea.2024`.
@@ -128,7 +128,7 @@ Wir führen nun die Ergebnisse des Kapitels zusammen und konfigurieren einen Tra
 | Clipping greift während des gesamten Trainings bei $>20\%\text{--}50\%$ der Schritte | Clipping wirkt als Dauerbremse | Zuerst $\eta_0$ senken, dann $\theta$ anpassen |
 
 <!--en:770325ae-->
-| Verlust erreicht früh ein Plateau mit hoher Varianz zwischen den Schritten | Stationäre Rauschkugel beim aktuellen Verhältnis $\eta / b$ | Lernrate gemäß $\eta_t \to 0$ senken, EMA der Gewichte auswerten oder $b$ erhöhen |
+| Verlust erreicht früh ein Plateau mit hoher Varianz zwischen den Schritten | Stationäre Kugel um das Minimum beim aktuellen Verhältnis $\eta / b$ | Lernrate gemäß $\eta_t \to 0$ senken, EMA der Gewichte auswerten oder $b$ erhöhen |
 
 <!--en:0d0cd917-->
 | Verlust sinkt bis zum letzten Schritt gleichmäßig mit konstanter Steigung | Budget für den insgesamt zurückgelegten Weg $B_T$ zu klein | Maximale Lernrate $\eta_0$ oder Gesamtschrittzahl $T$ erhöhen |
@@ -164,7 +164,7 @@ Abschließend führen wir den vollständigen Lauf über $3{,}000$ Schritte mit z
 ## Zusammenfassung
 
 <!--en:9fcc0871-->
-**Gradienten-Clipping anhand der globalen Norm** ($\mathbf{g} \leftarrow \min(1, \theta/\|\mathbf{g}\|_2)\mathbf{g}$) wirkt als **Schutz**, wenn es nur bei einem kleinen Anteil ($<5\%$) früher oder ungewöhnlicher Schritte greift. Es verhindert eine anfängliche Divergenz bei SGD und schützt bei AdamW den Speicher für das zweite Moment $\mathbf{v}_t$ vor Gradientenspitzen. Greift das Clipping dagegen ständig, ist $\eta$ zu groß und das Clipping wirkt als **Bremse**. Der **exponentielle gleitende Mittelwert (EMA)** der Modellgewichte ($\bar{\mathbf{x}}_t = \alpha\bar{\mathbf{x}}_{t-1} + (1-\alpha)\mathbf{x}_t$) glättet stationäre Schwankungen in der Rauschkugel, ohne die Trajektorie des Trainings zu ändern. Bei konstanter Lernrate erreicht er die Genauigkeit eines vollständigen Kosinus-Abfalls. Für zuverlässiges Training in großem Maßstab wählen wir Batchgrößen nahe $b_{\text{noise}}$, die die Hardware auslasten. Wir verwenden AdamW mit $(\beta_1, \beta_2) = (0.9, 0.95)$ und entkoppeltem Gewichtszerfall $\lambda = 0.1$ ausschließlich für zweidimensionale Gewichtsmatrizen. Hinzu kommen Clipping anhand der globalen Norm bei $\theta = 1.0$, die Kalibrierung der maximalen Lernrate in kurzen Probeläufen und eine lineare Aufwärmphase mit anschließender Kosinus- oder WSD-Abkühlphase.
+**Gradienten-Clipping anhand der globalen Norm** ($\mathbf{g} \leftarrow \min(1, \theta/\|\mathbf{g}\|_2)\mathbf{g}$) wirkt als **Schutz**, wenn es nur bei einem kleinen Anteil ($<5\%$) früher oder ungewöhnlicher Schritte greift. Es verhindert eine anfängliche Divergenz bei SGD und schützt bei AdamW den Speicher für das zweite Moment $\mathbf{v}_t$ vor Gradientenspitzen. Greift das Clipping dagegen ständig, ist $\eta$ zu groß und das Clipping wirkt als **Bremse**. Der **exponentielle gleitende Mittelwert (EMA)** der Modellgewichte ($\bar{\mathbf{x}}_t = \alpha\bar{\mathbf{x}}_{t-1} + (1-\alpha)\mathbf{x}_t$) glättet stationäre Schwankungen in der Kugel um das Minimum, ohne die Trajektorie des Trainings zu ändern. Bei konstanter Lernrate erreicht er die Genauigkeit eines vollständigen Kosinus-Abfalls. Für zuverlässiges Training in großem Maßstab wählen wir Batchgrößen nahe $b_{\text{noise}}$, die die Hardware auslasten. Wir verwenden AdamW mit $(\beta_1, \beta_2) = (0.9, 0.95)$ und entkoppeltem Gewichtszerfall $\lambda = 0.1$ ausschließlich für zweidimensionale Gewichtsmatrizen. Hinzu kommen Clipping anhand der globalen Norm bei $\theta = 1.0$, die Kalibrierung der maximalen Lernrate in kurzen Probeläufen und eine lineare Aufwärmphase mit anschließender Kosinus- oder WSD-Abkühlphase.
 
 <!--en:2294243a-->
 ## Übungen
@@ -201,7 +201,7 @@ Diagnose und Konfiguration der Optimierung in der Praxis<br>**Gradienten-Clippin
 - **1. Schutz vor vorübergehenden Instabilitäten:** Clipping anhand der globalen Norm ($\theta = 1.0$) verhindert bei SGD eine anfängliche Divergenz in Bereichen hoher Krümmung und schützt bei AdamW das zweite Moment $\mathbf{v}_t$ vor Spitzen. Hinzu kommen $\beta_2 = 0.95$ und die Rückkehr zu einem früheren Checkpoint.
 
 <!--en:ce8b0df6-->
-- **2. Glättung der Iterierten (EMA der Gewichte):** Die exponentielle Mittelung der aktuellen Gewichte gleicht späte Schwankungen in der Rauschkugel aus, ohne die Lernrate gemäß $\eta_t \to 0$ abzusenken.
+- **2. Glättung der Iterierten (EMA der Gewichte):** Die exponentielle Mittelung der aktuellen Gewichte gleicht späte Schwankungen in der Kugel um das Minimum aus, ohne die Lernrate gemäß $\eta_t \to 0$ abzusenken.
 
 <!--en:01eae6e3-->
 - **3. Kalibrierung mit kurzen Probeläufen:** Maximale Lernrate $\eta_0$ und $b_{\text{noise}}$ vor dem vollständigen Lauf anhand von $10\%$ der Schritte ($300$ von $3{,}000$) kalibrieren
@@ -303,7 +303,7 @@ Gradienten-Clipping anhand der globalen Norm fasst die Gradienten aller Paramete
 [Mittelung der Iterierten nach Polyak und Ruppert]{.kicker}
 
 <!--en:676ebd52-->
-- Bei jeder von null verschiedenen Lernrate $\eta$ entsprechen die aktuellen Gewichte $\mathbf{x}_t$ einer einzelnen Zufallsziehung aus der stationären Rauschkugel (§{sec_sgd}).
+- Bei jeder von null verschiedenen Lernrate $\eta$ entsprechen die aktuellen Gewichte $\mathbf{x}_t$ einer einzelnen Zufallsziehung aus der stationären Kugel um das Minimum (§{sec_sgd}).
 
 <!--en:044b8a13-->
 - Der **exponentiellen gleitenden Mittelwert (EMA)** $\bar{\mathbf{x}}_t$ der aktuellen Parameter mit dem Abklingkoeffizienten $\alpha \in [0.99, 0.9999]$ berechnet sich wie folgt (Polyak und Juditsky, 1992):
@@ -311,7 +311,7 @@ Gradienten-Clipping anhand der globalen Norm fasst die Gradienten aller Paramete
   Der EMA mittelt über die jeweils letzten **$\tau_{\text{EMA}} = \frac{1}{1 - \alpha}$ Schritte**, ohne die Trajektorie des Trainings zu verändern.
 
 <!--en:405079fa-->
-- **Wahl von $\alpha$ und Startschritt:** $\tau_{\text{EMA}}$ muss größer sein als die Autokorrelationszeit $\frac{1}{\eta\lambda_{\text{curv}}}$ in der Rauschkugel (z. B. $\alpha = 0.999 \implies 1{,}000$ Schritte). Die Mittelung sollte erst nach dem anfänglichen raschen Abstieg beginnen, damit frühe Gewichte mit hohem Verlust den Mittelwert nicht hinterherhinken lassen.
+- **Wahl von $\alpha$ und Startschritt:** $\tau_{\text{EMA}}$ muss größer sein als die Autokorrelationszeit $\frac{1}{\eta\lambda_{\text{curv}}}$ in der Kugel um das Minimum (z. B. $\alpha = 0.999 \implies 1{,}000$ Schritte). Die Mittelung sollte erst nach dem anfänglichen raschen Abstieg beginnen, damit frühe Gewichte mit hohem Verlust den Mittelwert nicht hinterherhinken lassen.
 
 <!--en:6c9f392d-->
 ::: {.slide title="EMA und aktuelle Gewichte bei konstanter Lernrate auf FashionCNN"}
@@ -321,7 +321,7 @@ Gradienten-Clipping anhand der globalen Norm fasst die Gradienten aller Paramete
 
 <!--en:683d83ae-->
 - Training von `FashionCNN` über $15$ Epochen ($235$ Schritte/Epoche $= 3{,}525$ Schritte) mit gewöhnlichem SGD bei konstanter Lernrate $\eta = 0.3$:
-  - **Aktuelle Gewichte (blau):** Sie schwanken in der Rauschkugel. In den letzten fünf Epochen schwankt die **Testgenauigkeit um mehrere Prozentpunkte** unterhalb von $\approx 91\%$. In einzelnen Epochen fällt sie noch tiefer.
+  - **Aktuelle Gewichte (blau):** Schwankungen innerhalb der Kugel um das Minimum. In den letzten fünf Epochen schwankt die **Testgenauigkeit um mehrere Prozentpunkte** unterhalb von $\approx 91\%$. In einzelnen Epochen fällt sie noch tiefer.
   - **EMA der Gewichte ($\alpha = 0.999$, ab Epoche 5, orange):** Die Genauigkeit steigt am oberen Rand des Bereichs gleichmäßig auf **etwa $91\%$ Testgenauigkeit** und erreicht damit den Wert des vollständigen Laufs mit Kosinus-Abfall (grün).
 
 <!--en:542af48b-->
@@ -333,7 +333,7 @@ Gradienten-Clipping anhand der globalen Norm fasst die Gradienten aller Paramete
 <!--en:66fec9d0-->
 - SGD bei konstanter Lernrate ($\eta = 0.3$) und mit Kosinus-Abfall ($\eta: 0.3 \to 0$) im Vergleich, jeweils mit zwei Zufallsstartwerten auf `FashionCNN`:
   - **Bei konstanter Lernrate:** Der EMA verbessert die abschließende Testgenauigkeit gegenüber dem verrauschten Checkpoint der aktuellen Gewichte um etwa $0.5\text{--}2$ Prozentpunkte. Damit erreicht er die Genauigkeit eines vollständigen Kosinus-Abfalls von **$\approx 91\%$**.
-  - **Nach Kosinus-Abfall auf null:** Die aktuellen Gewichte liegen bereits im Zentrum der Rauschkugel ($\eta_T = 0$). Ein zusätzlicher EMA bringt dann keinen Gewinn oder liegt um wenige Zehntelprozentpunkte zurück.
+  - **Nach Kosinus-Abfall auf null:** Die aktuellen Gewichte liegen bereits im Zentrum der Kugel um das Minimum ($\eta_T = 0$). Ein zusätzlicher EMA bringt dann keinen Gewinn oder liegt um wenige Zehntelprozentpunkte zurück.
 
 <!--en:7d3a7ff8-->
 - **Wann lohnt sich der EMA der Gewichte?** Bei konstanter Lernrate oder auf dem WSD-Plateau liefert er in jedem Schritt ein nutzbares Modell, ohne auf einen Trainingszweig mit Abkühlphase warten zu müssen (bei Sprachmodellen erzielt er einen Teil des Gewinns durch die Abkühlphase, Hägele et al., 2024).
@@ -345,7 +345,7 @@ Gradienten-Clipping anhand der globalen Norm fasst die Gradienten aller Paramete
 [Referenzkonfigurationen aus der Industrie]{.kicker}
 
 <!--en:0b1217c4-->
-- **DeepSeek-V3 671B, OLMo 2 7B und Kimi K2 1T stimmen überall dort überein, wo sie einen Wert angeben (für Llama 3 405B fehlen Angaben zu $\beta$, $\theta$ und $\lambda$):**
+- **DeepSeek-V3 671B, OLMo 2 7B und Kimi K2 1T stimmen überall dort überein, wo sie einen Wert angeben (für Llama 3 mit 405B Parametern fehlen Angaben zu $\beta$, $\theta$ und $\lambda$):**
   - **Momente:** $(\beta_1, \beta_2) = (0.9, 0.95)$ für eine schnelle Erholung nach Spitzen.
   - **Entkoppelter Gewichtszerfall:** $\lambda = 0.1$ nur für 2D-Matrizen (ausgenommen sind Bias-Terme und 1D-Normierungsparameter, bei OLMo 2 auch Einbettungen).
   - **Clipping anhand der globalen Norm:** $\theta = 1.0$.
@@ -371,7 +371,7 @@ Gradienten-Clipping anhand der globalen Norm fasst die Gradienten aller Paramete
 [Ergebnisse aus allen 10 Abschnitten]{.kicker}
 
 <!--en:abde942d-->
-Konfiguration für einen Trainingslauf über $3{,}000$ Schritte für ein neues Modell mit $4$ Blöcken, Breite $256$ und $4$ Köpfen: `TinyLM` ($3.3\text{M}$ Parameter, $7\times$ so groß wie unser Modell mit $2$ Blöcken). So entfällt die Wiederholung des vollständigen Laufs über $3{,}000$ Schritte für ein ganzes Parameterraster:
+Konfiguration für einen Trainingslauf über $3{,}000$ Schritte für ein neues Modell mit $4$ Blöcken, Breite $256$ und $4$ Köpfen: `TinyLM` ($3.3\text{M}$ Parameter, $7\times$ so groß wie das Modell mit $2$ Blöcken). So entfällt die Wiederholung des vollständigen Laufs über $3{,}000$ Schritte für ein ganzes Parameterraster:
 
 <!--en:b9b8eaca-->
 1. **Batchgröße ($b = 256$ Sequenzen):** Hier erreicht der GPU-Durchsatz sein Maximum. Die Batchgröße ist vergleichbar mit $b_{\text{noise}} \sim 100$ nach der Aufwärmphase.
@@ -416,7 +416,7 @@ Konfiguration für einen Trainingslauf über $3{,}000$ Schritte für ein neues M
 ::: {.slide title="Verständnisfragen: Clipping, Wiederaufnahme nach Spitzen und EMA der Gewichte"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:a2e0fcc8-->
 Für jedes Trainingsszenario eine Diagnose stellen und eine Lösung angeben:
@@ -434,7 +434,7 @@ Für jedes Trainingsszenario eine Diagnose stellen und eine Lösung angeben:
 ::: {.slide title="Verständnisfragen: Clipping, Wiederaufnahme nach Spitzen und EMA der Gewichte (Antworten)"}
 
 <!--en:929b7671-2-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -446,7 +446,7 @@ Für jedes Trainingsszenario eine Diagnose stellen und eine Lösung angeben:
 2. Ein Abklingen auf den Anteil $e^{-3}$ dauert $3\,\tau_2 = \frac{3}{1 - \beta_2}$ Schritte: **$3{,}000$ Schritte bei $\beta_2 = 0.999$** gegenüber nur **$60$ Schritten bei $\beta_2 = 0.95$** (Erholung um den Faktor $50\times$ schneller).
 
 <!--en:4be3e303-->
-3. Der konfigurierte Lauf endete mit einem **Kosinus-Abfall auf $\eta_T = 0$**. Die Rauschkugel war deshalb in den letzten Schritten bereits auf null geschrumpft. Der EMA der Gewichte lohnt sich besonders bei der Auswertung von **Checkpoints ohne Abkühlphase aus Läufen mit konstanter Lernrate oder vom WSD-Plateau**.
+3. Der konfigurierte Lauf endete mit einem **Kosinus-Abfall auf $\eta_T = 0$**. Die Kugel um das Minimum war deshalb in den letzten Schritten bereits auf null geschrumpft. Der EMA der Gewichte lohnt sich besonders bei der Auswertung von **Checkpoints ohne Abkühlphase aus Läufen mit konstanter Lernrate oder vom WSD-Plateau**.
 
 <!--en:61e3245e-->
 ::: {.slide title="Zusammenfassung: Diagnose und Konfiguration der Optimierung in der Praxis"}
@@ -461,7 +461,7 @@ Für jedes Trainingsszenario eine Diagnose stellen und eine Lösung angeben:
 | **Clipping anhand der globalen Norm** | $\mathbf{g} \leftarrow \min\!\left(1, \frac{\theta}{\|\mathbf{g}\|_2}\right)\mathbf{g}$ ($\theta = 1.0$) | Greift bei $<2\%\text{--}5\%$ der Schritte (Schutz). Bei $>20\%$ die Lernrate $\eta$ senken | Begrenzt frühe SGD-Schritte und schützt $\mathbf{v}_t$ von AdamW vor Spitzen |
 
 <!--en:671d0021-->
-| **$\beta_2 = 0.95$ und Rückkehr zum Checkpoint** | $\tau_2 = \frac{1}{1-\beta_2} = 20$ Schritte (gegenüber $1{,}000$ bei $0.999$) | Bei einer Spitze um $\sim 100$ Schritte zurückgehen und $200\text{--}500$ Batches überspringen | Verhindert, dass eine einzelne Spitze das Lernen über $\sqrt{\hat{\mathbf{v}}_t}$ für $2{,}300$ Schritte lähmt |
+| **$\beta_2 = 0.95$ und Rückkehr zum Checkpoint** | $\tau_2 = \frac{1}{1-\beta_2} = 20$ Schritte (gegenüber $1{,}000$ bei $0.999$) | Bei einer Spitze um $\sim 100$ Schritte zurückgehen und $200\text{--}500$ Batches überspringen | Verhindert, dass eine einzelne Spitze das Lernen über $\sqrt{\hat{\mathbf{v}}_t}$ über $2{,}300$ Schritte lähmt |
 
 <!--en:e3fe1f97-->
 | **Mittelung der Gewichte (EMA)** | $\bar{\mathbf{x}}_t = \alpha\bar{\mathbf{x}}_{t-1} + (1-\alpha)\mathbf{x}_t$ ($\alpha \in [0.995, 0.9999]$) | Fensterlänge $\frac{1}{1-\alpha} > \frac{1}{\eta\lambda_{\text{curv}}}$. Nach dem anfänglichen Abstieg beginnen | Erreicht bei konstanter Lernrate die Genauigkeit eines Laufs mit Kosinus-Abfall |

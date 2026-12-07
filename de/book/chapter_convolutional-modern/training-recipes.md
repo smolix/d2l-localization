@@ -14,7 +14,7 @@ In diesem Abschnitt untersuchen wir, was sich zwischen 2015 und 2022 geändert h
 ## Trainingsrezepte von 2015 bis 2022
 
 <!--en:8981fbca-->
-Schon das ursprüngliche ResNet-Rezept von 2015 war sorgfältig abgestimmt. Es kombinierte stochastischen Gradientenabstieg (stochastic gradient descent, SGD) mit Momentum (:numref:`sec_efficient_cnns`), Gewichtszerfall (weight decay), stufenweisen Lernratenabfall (zweimaliges Teilen durch 10) und zufällige Bildausschnitte mit horizontalen Spiegelungen :cite:`He.Zhang.Ren.ea.2016`. In den folgenden Jahren untersuchte die Forschung jeden Bestandteil dieser Pipeline erneut, zunächst einzeln und dann systematisch in zahlreichen Kombinationen :cite:`He.Zhang.Zhang.ea.2019,wightman2021resnet`. :numref:`tab_recipe_2015_2022` stellt der Baseline von 2015 ein typisches Rezept aus den frühen 2020er-Jahren gegenüber. Im Folgenden erläutern und implementieren wir jeden neuen Bestandteil.
+Schon das ursprüngliche ResNet-Rezept von 2015 war sorgfältig abgestimmt. Es kombinierte stochastischen Gradientenabstieg (SGD) mit Momentum (:numref:`sec_efficient_cnns`), Gewichtszerfall, stufenweisen Lernratenabfall (zweimaliges Teilen durch 10) und zufällige Bildausschnitte mit horizontalen Spiegelungen :cite:`He.Zhang.Ren.ea.2016`. In den folgenden Jahren untersuchte die Forschung jeden Bestandteil dieser Pipeline erneut, zunächst einzeln und dann systematisch in zahlreichen Kombinationen :cite:`He.Zhang.Zhang.ea.2019,wightman2021resnet`. :numref:`tab_recipe_2015_2022` stellt der Baseline von 2015 ein typisches Rezept aus den frühen 2020er-Jahren gegenüber. Im Folgenden erläutern und implementieren wir jeden neuen Bestandteil.
 
 <!--en:a9e73cbd-->
 :Ein ImageNet-Rezept von 2015 und ein typisches Rezept aus den frühen 2020er-Jahren, das eine hohe Genauigkeit erzielt. Die letzte Spalte gibt keinen allgemeingültigen Standard vor. Welche Rezepte gut funktionieren, hängt weiterhin vom Modell und vom Rechenbudget ab.
@@ -89,7 +89,7 @@ Mixup erzeugt geisterhafte Doppelbelichtungen, wie sie auf realen Fotos nicht vo
 ### Stochastische Tiefe
 
 <!--en:4faa31ef-->
-Dropout (:numref:`sec_dropout`) setzt beim Training einzelne Aktivierungen zufällig auf null. *Stochastische Tiefe* :cite:`huang2016stochasticdepth` lässt ganze Residualzweige zufällig aus. Mit Wahrscheinlichkeit $p$ wird der Residualzweig eines Blocks umgangen, sodass der Block seine Eingabe unverändert weitergibt. Damit trainiert man effektiv ein Ensemble flacherer Teilnetze. Residualverbindungen ermöglichen dies, weil der Identitäts-Shortcut das Signal stets weiterleitet. Für einen Block, der $\mathbf{x} + f(\mathbf{x})$ berechnet, ersetzt die stochastische Tiefe den Zweig durch
+Dropout (:numref:`sec_dropout`) setzt beim Training einzelne Aktivierungen zufällig auf null. *Stochastische Tiefe* :cite:`huang2016stochasticdepth` lässt ganze Residualzweige zufällig aus. Mit Wahrscheinlichkeit $p$ wird der Residualzweig eines Blocks umgangen, sodass der Block seine Eingabe unverändert weitergibt. Damit trainiert man faktisch ein Ensemble flacherer Teilnetze. Residualverbindungen ermöglichen dies, weil der Identitäts-Shortcut das Signal stets weiterleitet. Für einen Block, der $\mathbf{x} + f(\mathbf{x})$ berechnet, ersetzt die stochastische Tiefe den Zweig durch
 
 <!--en:81025784-->
 Wie beim invertierten Dropout hält die Skalierung mit $1/(1-p)$ den Erwartungswert der Zweigausgabe beim Training konstant. Bei der Auswertung entfällt daher eine erneute Skalierung. Moderne Implementierungen ziehen $b$ unabhängig für jedes Beispiel im Minibatch (unten als `drop_path` für ConvNeXt in `d2l` gespeichert). Wir leiten eine Unterklasse von `d2l.Residual` (:numref:`sec_resnet`) ab und lassen den Residualzweig unmittelbar vor der Addition der Sprungverbindung ausfallen. Verarbeiten wir im Trainingsmodus 1000 zufällige Eingaben mit diesem Block und setzen dabei $p = 0.5$, sollte etwa die Hälfte der Ausgaben exakt mit $\mathrm{ReLU}(\mathbf{x})$ übereinstimmen.
@@ -122,7 +122,7 @@ Setzen wir die Teile zusammen und vergleichen wir die Rezepte direkt an einer fe
 Beide Modelle verwenden genau dieselbe Architektur und dieselben Trainingsdaten. Das Rezept für Optimierung und Regularisierung ändert sich dagegen vollständig. *Rezept A* entspricht der Praxis von 2015. Wir verwenden SGD mit Momentum 0.9 und gekoppeltem Gewichtszerfall $5 \times 10^{-4}$. Nach zwei Epochen linearer Aufwärmphase erreicht die Lernrate ihr Maximum von 0.05. Bei 60% und 85% der Trainingsdauer sinkt sie jeweils um den Faktor 10. Wir trainieren 30 Epochen lang mit dem gewöhnlichen Kreuzentropieverlust. (Die kurze Aufwärmphase von zwei Epochen ist eine kleine, neuere Maßnahme zur Stabilisierung. :citet:`Goyal.Dollar.Girshick.ea.2017` führten sie für SGD mit großen Minibatches ein. Ohne sie divergierte SGD mit Batchnormalisierung bei einer Lernrate von 0.05 in etwa einem Drittel unserer Läufe schon in Epoche 1.) Unser *kompaktes modernes Rezept* verwendet AdamW mit Gewichtszerfall 0.05, eine maximale Lernrate von 0.002 mit drei Epochen Aufwärmphase und anschließendem Kosinus-Abfall, Label-Smoothing ($\epsilon = 0.1$) und Mixup ($\alpha = 0.2$). Es trainiert 45 Epochen lang, weil moderne Regularisierung längeres Training erfordert. Damit die Laufzeit überschaubar bleibt, prüfen wir nur diese Auswahl und verzichten auf RandAugment, CutMix, stochastische Tiefe und EMA.
 
 <!--en:f5fb9f2a-->
-Der Faktor 100 zwischen den Koeffizienten für den Gewichtszerfall (0.05 gegenüber $5 \times 10^{-4}$) kann täuschen. Um welchen Bruchteil die Gewichte in einem Schritt tatsächlich schrumpfen, ergibt sich aus dem Produkt von Lernrate und Gewichtszerfall. Bei maximaler Lernrate ergibt das $0.002 \times 0.05 = 10^{-4}$ für AdamW gegenüber $0.05 \times 5 \times 10^{-4} = 2.5 \times 10^{-5}$ für SGD. Das Momentum verstärkt den Zerfall bei SGD bis auf das Zehnfache, sodass er bei SGD effektiv sogar stärker ist. Beide Rezepte berechnen den Validierungsverlust als gewöhnliche Kreuzentropie auf ungemischten Validierungsbildern. Label-Smoothing und Mixup ändern nur das Trainingsziel.
+Der Faktor 100 zwischen den Koeffizienten für den Gewichtszerfall (0.05 gegenüber $5 \times 10^{-4}$) kann täuschen. Um welchen Bruchteil die Gewichte in einem Schritt tatsächlich schrumpfen, ergibt sich aus dem Produkt von Lernrate und Gewichtszerfall. Bei maximaler Lernrate ergibt das $0.002 \times 0.05 = 10^{-4}$ für AdamW gegenüber $0.05 \times 5 \times 10^{-4} = 2.5 \times 10^{-5}$ für SGD. Das Momentum verstärkt den Zerfall bei SGD bis auf das Zehnfache, sodass er bei SGD im Ergebnis sogar stärker wirkt. Beide Rezepte berechnen den Validierungsverlust als gewöhnliche Kreuzentropie auf ungemischten Validierungsbildern. Label-Smoothing und Mixup ändern nur das Trainingsziel.
 
 <!--en:78e3dda8-->
 Zunächst trainieren wir das Netz nach Rezept A über 30 Epochen und werten es auf allen 10 000 Validierungsbildern aus.
@@ -149,13 +149,13 @@ Als Nächstes trainieren wir dieselbe Architektur auf derselben Teilmenge der Tr
 Bei jedem paarweisen Vergleich auf derselben Teilmenge von 10 000 Bildern übertrifft `ModernRecipe` die Genauigkeit von `ClassicRecipe` um 0.5–1.5 Prozentpunkte, selbst ohne RandAugment, CutMix, stochastische Tiefe und EMA. Aus diesem Vergleich lassen sich drei Lehren für die Praxis ziehen:
 
 <!--en:f3391242-->
-1. **Vergleich ganzer Rezepte und Ablationsstudien:** Optimierer, Lernratenplan, Verlust, Augmentierung und Epochenzahl ändern sich gemeinsam. Nur wenn wir jeweils eine einzelne Zutat ändern, können wir feststellen, welche am meisten beigetragen hat (siehe :exref:`ex_training-recipes-ablation`). Die optimalen Lernraten unterscheiden sich um den Faktor $25\times$ zwischen AdamW ($0.002$) und SGD ($0.05$). Bei jedem Wechsel des Optimierers müssen wir die Lernrate daher neu abstimmen.
+1. **Vergleich ganzer Rezepte und Ablationsstudien:** Optimierer, Lernratenplan, Verlust, Augmentierung und Epochenzahl ändern sich gemeinsam. Nur wenn wir jeweils eine einzelne Zutat ändern, können wir feststellen, welche am meisten beigetragen hat (siehe Übung :exref:`ex_training-recipes-ablation`). Die optimalen Lernraten unterscheiden sich um den Faktor $25\times$ zwischen AdamW ($0.002$) und SGD ($0.05$). Bei jedem Wechsel des Optimierers müssen wir die Lernrate daher neu abstimmen.
 
 <!--en:6ca54307-->
 2. **Trainingsverluste verschiedener Rezepte nie direkt vergleichen:** Bei `ClassicRecipe` fällt der Trainingsverlust gegen null, während der Validierungsverlust wieder auf 0.4–0.5 steigt, weil die Logits übermäßige Sicherheit ausdrücken. Bei `ModernRecipe` sinkt der Validierungsverlust unter 0.4. Der Trainingsverlust bleibt *höher* als der Validierungsverlust, weil Mixup und Label-Smoothing im Training gemischte Beispiele mit weichen Zielwerten bewerten.
 
 <!--en:fc4d6290-->
-3. **Veröffentlichte Ranglisten einordnen:** Allein das Trainingsrezept verändert die ImageNet-Genauigkeit eines unveränderten ResNet-50 um $>4$ Prozentpunkte :cite:`wightman2021resnet`. Bei einem Vorsprung von 1 Prozentpunkt gegenüber einer Baseline aus einer älteren Arbeit lassen sich die Beiträge von Rezept und Architektur daher nicht trennen. Selbst bei gleichen Rezepten erschweren Rauschen im Testdatensatz und mehrdeutige ImageNet-Bilder mit mehreren Objekten die Beurteilung :cite:`Recht.Roelofs.Schmidt.ea.2019,beyer2020imagenetreal`. Die Übertragung auf Objekterkennung oder Segmentierung prüft die Qualität des Grundnetzes oft genauer als Unterschiede von weniger als einem Prozentpunkt in der Top-1-Genauigkeit auf ImageNet.
+3. **Veröffentlichte Ranglisten einordnen:** Allein das Trainingsrezept verändert die ImageNet-Genauigkeit eines unveränderten ResNet-50 um $>4$ Prozentpunkte :cite:`wightman2021resnet`. Bei einem Vorsprung von 1 Prozentpunkt gegenüber einer Baseline aus einer älteren Arbeit lassen sich die Beiträge von Rezept und Architektur daher nicht trennen. Selbst bei gleichen Rezepten erschweren Rauschen im Testdatensatz und mehrdeutige ImageNet-Bilder mit mehreren Objekten die Beurteilung :cite:`Recht.Roelofs.Schmidt.ea.2019,beyer2020imagenetreal`. Die Übertragung auf Objekterkennung oder Segmentierung prüft die Qualität der Grundarchitektur oft genauer als Unterschiede von weniger als einem Prozentpunkt in der Top-1-Genauigkeit auf ImageNet.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -183,13 +183,13 @@ Zwischen 2015 und den frühen 2020er-Jahren änderten sich die Trainingsrezepte 
    :exlabel:`ex_training-recipes-ablation`
 
 <!--en:b10df53f-->
-1. [code] **Stochastische Tiefe im Trainingsrezept.** ● Unser kompaktes modernes Rezept verzichtet auf stochastische Tiefe. Ergänzen Sie sie in `ResNet18`:
+1. [code] **Stochastische Tiefe im Trainingsrezept.** ● Das kompakte moderne Rezept aus diesem Abschnitt verzichtet auf stochastische Tiefe. Ergänzen Sie sie in `ResNet18`:
     1. Erweitern Sie `StochasticResidual` um Downsampling-Blöcke mit Stride 2 und $1 \times 1$-Sprungverbindungen. Bauen Sie `ResNet18` mit Ausfallwahrscheinlichkeiten, die von $0$ in Block 1 linear auf $p_{\max}$ in Block 8 steigen. Wie hängt der Erwartungswert der Anzahl aktiver Residualzweige pro Vorwärtsdurchlauf von $p_{\max}$ ab?
     1. Testen Sie $p_{\max} \in \{0.1, 0.2, 0.5\}$ mit `ModernRecipe` auf `FashionMNIST10k` und vergleichen Sie die Ergebnisse mit $p_{\max} = 0$. Warum profitiert ein flaches Netz mit 8 Blöcken weniger von großen Werten für $p_{\max}$ als ein Netz mit 50 oder 100 Blöcken?
     1. Implementieren Sie die Minibatchvariante von :citet:`huang2016stochasticdepth`. Sie zieht für jeden Block eine einzige Bernoulli-Variable $b$ und überspringt für $b = 0$ die Berechnung des Residualzweigs vollständig. Vergleichen Sie bei $p_{\max} = 0.5$ den theoretischen Anteil übersprungener Zweige mit der gemessenen relativen Verkürzung der Trainingszeit.
 
 <!--en:1bf530dd-->
-[Diskussionen](https://d2l.discourse.group/t/36761)
+[Diskussion](https://d2l.discourse.group/t/36761)
 
 <!--en:8e1d1a79-->
 Moderne Trainingsrezepte für konvolutionäre Netze<br>**AdamW · Kosinusplan mit Aufwärmphase · Label-Smoothing · Mixup und CutMix · stochastische Tiefe · EMA der Gewichte**
@@ -259,7 +259,7 @@ Bei gewöhnlicher One-Hot-Kreuzentropie ($-\log p_y$) gilt für das Logit der ri
 [Lernratenpläne]{.kicker}
 
 <!--en:f56fcb4e-->
-Der Vergleich unseres Stufenplans über 30 Epochen mit dem Kosinusplan mit Aufwärmphase über 45 Epochen zeigt, warum moderne Rezepte auf abrupte Lernratensprünge verzichten:
+Der Vergleich des Stufenplans über 30 Epochen mit dem Kosinusplan mit Aufwärmphase über 45 Epochen zeigt, warum moderne Rezepte auf abrupte Lernratensprünge verzichten:
 
 <!--en:cda8041a-->
 - **Aufwärmphase ($0 \le t < t_{\textrm{w}}$):** Die Lernrate steigt linear gemäß $\eta_t = \eta_0 \cdot (t / t_{\textrm{w}})$. Die gleitenden Statistiken der Batchnormalisierung und die zweiten Momente $\hat{\mathbf{v}}_t$ von AdamW können sich vor den ersten Schritten voller Größe stabilisieren.
@@ -285,7 +285,7 @@ Der Vergleich unseres Stufenplans über 30 Epochen mit dem Kosinusplan mit Aufw�
 [Geometrie der Augmentierung]{.kicker}
 
 <!--en:e1585c10-->
-Beim Training konzentriert $\alpha = 0.2$ den Mischkoeffizienten $\lambda$ nahe $0$ und $1$. Für die Darstellung wählen wir $\alpha = 2.0$ ($\lambda \approx 0.5$), damit die überlagerten Kleidungsstücke deutlich erkennbar sind:
+Beim Training konzentriert $\alpha = 0.2$ den Mischkoeffizienten $\lambda$ nahe $0$ und $1$. Die folgende Darstellung nutzt $\alpha = 2.0$ ($\lambda \approx 0.5$), damit die überlagerten Kleidungsstücke deutlich erkennbar sind:
 
 <!--en:61e293f8-->
 - **Lineare Entscheidungsgrenzen:** Mixup zwingt die Vorhersagen des Netzes zu linearen Übergängen zwischen Klassen und verhindert starke Schwankungen außerhalb der Mannigfaltigkeit der Trainingsdaten.
@@ -318,7 +318,7 @@ Beim Training konzentriert $\alpha = 0.2$ den Mischkoeffizienten $\lambda$ nahe 
 [Code zur stochastischen Tiefe]{.kicker}
 
 <!--en:596e3671-->
-Wir ziehen eine Bernoulli-Maske pro Beispiel (`shape = (B, 1, 1, 1)`) und verarbeiten 1000 Eingaben mit `StochasticResidual(p=0.5)`. Wie erwartet umgeht die Hälfte der Beispiele den Zweig. Die entsprechenden Ausgaben stimmen exakt mit $\textrm{ReLU}(\mathbf{X})$ überein:
+Zieht man eine Bernoulli-Maske pro Beispiel (`shape = (B, 1, 1, 1)`) und übergibt 1000 Eingaben an `StochasticResidual(p=0.5)`, umgeht wie erwartet die Hälfte der Beispiele den Zweig. Die entsprechenden Ausgaben stimmen exakt mit $\textrm{ReLU}(\mathbf{X})$ überein:
 
 <!--en:5de347cc-->
 ::: {.slide title="Exponentieller gleitender Mittelwert (EMA) der Modellgewichte"}
@@ -409,7 +409,7 @@ Die Trainings- und Validierungskurven von `ModernRecipe` zeigen einen Fallstrick
 - **2. Verteilungsverschiebung bei ImageNet-V2 (Recht et al., 2019):** Die Genauigkeit aller Modelle sinkt um $11\text{--}14\%$. Die Beziehung zwischen alten und neuen Genauigkeiten ist linear, die Rangfolge bleibt erhalten.
 
 <!--en:d3cba3a4-->
-- **3. Übertragung auf Folgeaufgaben:** Nähert sich der Top-1-Fehler auf ImageNet seiner durch Mehrfachlabels bedingten Untergrenze, prüfen wir die Grundnetze mit Objekterkennung und Segmentierung auf COCO.
+- **3. Übertragung auf Folgeaufgaben:** Nähert sich der Top-1-Fehler auf ImageNet seiner durch Mehrfachlabels bedingten Untergrenze, die Grundarchitekturen durch Objekterkennung und Segmentierung auf COCO prüfen.
 
 <!--en:c5697f19-->
 ::: {.slide title="Verständnisfragen zu geglätteten Logits, EMA und Gewichtszerfall"}
@@ -424,7 +424,7 @@ Prüfen Sie mit diesen drei Rechnungen, wie gut Sie die Wirkungsweise moderner T
 1. **Optimaler Logit-Abstand bei Label-Smoothing:** Betrachten Sie $K = 10$ Klassen und $\epsilon = 0.1$. Welche Wahrscheinlichkeit $p_y^*$ weist Label-Smoothing der richtigen Klasse zu? Welche Wahrscheinlichkeit $p_k^*$ erhält jede der 9 falschen Klassen, und wie groß ist der optimale Logit-Abstand $z_y^* - z_k^* = \log(p_y^* / p_k^*)$?
 
 <!--en:ffe9ea88-->
-2. **EMA-Zeitfenster und Epochenzahl:** Unser Lauf auf `FashionMNIST10k` dauert 45 Epochen ($79$ Schritte pro Epoche, insgesamt $T = 3{,}555$ Schritte). Über wie viele Epochen mittelt eine EMA mit $\rho = 0.999$ effektiv, und warum kann das die Validierungsgenauigkeit am Trainingsende verschlechtern?
+2. **EMA-Zeitfenster und Epochenzahl:** Der Lauf auf `FashionMNIST10k` dauert 45 Epochen ($79$ Schritte pro Epoche, insgesamt $T = 3{,}555$ Schritte). Über wie viele Epochen mittelt eine EMA mit $\rho = 0.999$ faktisch, und warum kann das die Validierungsgenauigkeit am Trainingsende verschlechtern?
 
 <!--en:d6f3adc5-->
 3. **EMA und Batchnormalisierung:** Sie setzen zur Auswertung die EMA-Schattengewichte $\bar{\boldsymbol{\theta}}$ ein. Warum passen die gleitenden Statistiken $(\hat{\mu}, \hat{\sigma}^2)$ der Batchnormalisierung möglicherweise nicht ganz zu diesen Gewichten? Wie lässt sich das beheben?
@@ -439,7 +439,7 @@ Prüfen Sie mit diesen drei Rechnungen, wie gut Sie die Wirkungsweise moderner T
 2. Das effektive Zeitfenster beträgt $1/(1 - 0.999) = 1{,}000$ Schritte $\approx \mathbf{12.7\text{ epochs}}$ (etwas mehr als ein Viertel des gesamten Laufs über 45 Epochen). Dadurch verschieben die frühen, noch unzureichend trainierten Gewichte den Mittelwert in ihre Richtung.
 
 <!--en:3b92e61b-->
-3. Die Batchnormalisierung hat `moving_mean` und `moving_var` mit den jeweils aktuellen Gewichten $\boldsymbol{\theta}_t$ und $\rho_{\text{BN}} = 0.9$ (Zeitfenster von 10 Schritten) berechnet. Die geglätteten Gewichte $\bar{\boldsymbol{\theta}}_t$ ergeben andere Statistiken. Führen Sie entweder EMA-Schattenkopien der Puffer der Batchnormalisierung mit oder durchlaufen Sie die Trainingsbatches einmal vorwärts mit festen Gewichten $\bar{\boldsymbol{\theta}}$, um die Statistiken neu zu berechnen.
+3. Die Batchnormalisierung hat `moving_mean` und `moving_var` mit den jeweils aktuellen Gewichten $\boldsymbol{\theta}_t$ und $\rho_{\text{BN}} = 0.9$ (Zeitfenster von 10 Schritten) berechnet. Die geglätteten Gewichte $\bar{\boldsymbol{\theta}}_t$ ergeben andere Statistiken. Abhilfe schaffen entweder EMA-Schattenkopien der Puffer der Batchnormalisierung oder ein einzelner Vorwärtsdurchlauf über die Trainingsbatches mit festen Gewichten $\bar{\boldsymbol{\theta}}$ zur Neuberechnung der Statistiken.
 
 <!--en:489f0ab3-->
 ::: {.slide title="Zusammenfassung: moderne Trainingsrezepte"}

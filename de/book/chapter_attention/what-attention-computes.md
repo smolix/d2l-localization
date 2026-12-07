@@ -58,7 +58,7 @@ Der Ausgabekopf mit gekoppelten Gewichten liefert die Logits $\mathbf{z}_i = \ma
 Entwickeln wir :eqref:`eq_stream-update` nach der Tiefe, erkennen wir, welche Funktionen $N$ Attention-Schichten darstellen können:
 
 <!--en:30bdff45-->
-* **Kein Block ($N = 0$):** $\mathbf{z}_i = \mathbf{E}\,\mathbf{e}_{x_i}$. Damit lassen sich die Logits für Tokenbigramme nur so weit modellieren, wie es die symmetrische, positiv semidefinite Gram-Matrix $\mathbf{E}\mathbf{E}^\top$ zulässt (Aufgabe :exref:`ex_what-attention-computes-tied-bigrams`).
+* **Kein Block ($N = 0$):** $\mathbf{z}_i = \mathbf{E}\,\mathbf{e}_{x_i}$. Damit lassen sich die Logits für Tokenbigramme nur so weit modellieren, wie es die symmetrische, positiv semidefinite Gram-Matrix $\mathbf{E}\mathbf{E}^\top$ zulässt (Übung :exref:`ex_what-attention-computes-tied-bigrams`).
 
 <!--en:510045ab-->
 * **Ein Block ($N = 1$):**
@@ -68,13 +68,13 @@ Entwickeln wir :eqref:`eq_stream-update` nach der Tiefe, erkennen wir, welche Fu
   $$
   :eqlabel:`eq_one-layer-paths`
 
-  Der Term jedes Kopfes realisiert eine *Skip-Trigramm*-Regel der Form $x_j \ldots
+  Der Term jedes Kopfes setzt eine *Skip-Trigramm*-Regel um der Form $x_j \ldots
   x_i \to x_{\textrm{next}}$. Zum Beispiel kann der Kopf von *„in“* aus auf ein früheres *„keep“* zugreifen und das Logit für *„mind“* erhöhen. Er kann auch *kopieren*, indem er das Logit für $x_j$ selbst erhöht.
 
 <!--en:da2791f3-->
 * **Zwei Blöcke ($N = 2$) und der Induktionskopf:** Angenommen, der Kontext enthält $[\mathrm{A}][\mathrm{B}] \ldots [\mathrm{A}]$ und das Modell soll $[\mathrm{B}]$ durch Nachschlagen im Kontext vorhersagen. Mit einem Block gelingt dies nicht durch inhaltlichen Abgleich. Um $[\mathrm{B}]$ von Position $j$ zu kopieren, muss ein Kopf auf Position $j$ zugreifen. In :eqref:`eq_one-layer-paths` hängt der Schlüssel an Position $j$ aber nur von $\mathbf{e}_{x_j} = \mathbf{e}_{[\mathrm{B}]}$ ab und enthält keine Information über den Vorgänger $x_{j-1} = [\mathrm{A}]$.
 
-  Zwei Blöcke lösen die Aufgabe durch *K-Komposition* (:numref:`fig_induction-circuit`, Aufgabe :exref:`ex_what-attention-computes-paths`). In Block 1 greift ein *Vorgängerkopf* mit dem Versatz $-1$ auf das vorherige Token zu und schreibt $x_{j-1} =
+  Zwei Blöcke lösen die Aufgabe durch *K-Komposition* (:numref:`fig_induction-circuit`, Übung :exref:`ex_what-attention-computes-paths`). In Block 1 greift ein *Vorgängerkopf* mit dem Versatz $-1$ auf das vorherige Token zu und schreibt $x_{j-1} =
   [\mathrm{A}]$ in den Residualstrom $\mathbf{h}_j^{(1)}$ an Position $j$. In Block 2 gleicht ein *Induktionskopf* seine Abfrage $[\mathrm{A}]$ mit diesem Schlüsselmerkmal in $\mathbf{h}_j^{(1)}$ ab. Über seinen OV-Schaltkreis kopiert er $x_j = [\mathrm{B}]$ in die Vorhersage-Logits.
 
 <!--en:ec65f413-->
@@ -100,7 +100,7 @@ Um zu prüfen, ob der Gradientenabstieg diesen zweischichtigen Schaltkreis finde
 Bevor wir variable Perioden untersuchen, nehmen wir eine feste Musterperiode von $L = 32$ an. Ein Modell mit *einem Block* (`num_blks=1, bias=True`) erreicht für die zweite Kopie mühelos eine Genauigkeit von $100\%$:
 
 <!--en:b3b2bfad-->
-Wie kann eine einzige Schicht den Nachfolger kopieren, wenn unsere Analyse für inhaltsbasierte Induktion zwei Schichten verlangt? Bei konstantem $L = 32$ stimmt das Zieltoken an Position $i + 1$ immer mit dem Token an der um einen festen Versatz zurückliegenden Position $j = i - 31$ überein. Mit konstanten, durch den Bias bestimmten Abfragen und Schlüsseln kann ein einziger RoPE-Kopf allein anhand des relativen Versatzes $-31$ zugreifen, ganz ohne inhaltlichen Abgleich (Aufgabe :exref:`ex_what-attention-computes-shortcut-bias`). Testen wir `model_shortcut` mit Mustern der Periode $L = 24$, bei denen das Ziel beim Versatz $-23$ liegt, erkennen wir die Abkürzung sofort. Die Attention bleibt beim Versatz $-31$, und die Genauigkeit fällt auf Zufallsniveau ($1/64 \approx 0.02$):
+Wie kann eine einzige Schicht den Nachfolger kopieren, wenn unsere Analyse für inhaltsbasierte Induktion zwei Schichten verlangt? Bei konstantem $L = 32$ stimmt das Zieltoken an Position $i + 1$ immer mit dem Token an der um einen festen Versatz zurückliegenden Position $j = i - 31$ überein. Mit konstanten, durch den Bias bestimmten Abfragen und Schlüsseln kann ein einziger RoPE-Kopf allein anhand des relativen Versatzes $-31$ zugreifen, ganz ohne inhaltlichen Abgleich (Übung :exref:`ex_what-attention-computes-shortcut-bias`). Testen wir `model_shortcut` mit Mustern der Periode $L = 24$, bei denen das Ziel beim Versatz $-23$ liegt, erkennen wir die Abkürzung sofort. Die Attention bleibt beim Versatz $-31$, und die Genauigkeit fällt auf Zufallsniveau ($1/64 \approx 0.02$):
 
 <!--en:a3bd48f8-->
 ### Ein Induktionsschaltkreis aus zwei Blöcken
@@ -115,7 +115,7 @@ Mit zwei Blöcken erreichen alle drei Läufe bei späteren Kopien eine Genauigke
 ## Belege für den Schaltkreis
 
 <!--en:75d397ff-->
-Um zu prüfen, ob `model_two` tatsächlich den zweistufigen Induktionsschaltkreis aus :numref:`fig_induction-circuit` realisiert, untersuchen wir (1) die Attention-Karten, (2) die OV-Kopiermatrizen und (3) die Auswirkungen der Ablation von Köpfen.
+Um zu prüfen, ob `model_two` tatsächlich den zweistufigen Induktionsschaltkreis aus :numref:`fig_induction-circuit` umsetzt, untersuchen wir (1) die Attention-Karten, (2) die OV-Kopiermatrizen und (3) die Auswirkungen der Ablation von Köpfen.
 
 <!--en:7d300a69-->
 ### Attention-Muster der trainierten Köpfe
@@ -147,19 +147,19 @@ als die Erhöhung des Logits für das Token $b$, wenn die Summe der OV-Schaltkre
 Wir werten `diagonal_share(copy_matrix(...))` für alle drei Trainingsläufe mit zwei Blöcken aus, sowohl für den gemittelten Residualstrom $\bar{\mathbf{h}}_a$ aus Block 1 als auch für die ursprünglichen Tokeneinbettungen $\mathbf{e}_a$. Außerdem untersuchen wir das Kontrollmodell mit einem Block. Der OV-Schaltkreis bildet jeweils eine Kopiermatrix, deren Zeilenmaxima fast alle auf der Diagonalen liegen:
 
 <!--en:81054cb5-->
-Zwei Einzelheiten sind aufschlussreich. (1) *Auch* das Kontrollmodell mit einem Block lernt eine diagonale OV-Kopiermatrix. OV-Kopieren ohne K-Komposition mit dem QK-Schaltkreis reicht also nicht aus, um Nachfolger im Kontext zu finden (siehe Aufgabe :exref:`ex_what-attention-computes-k-composition`). (2) Block 2 kopiert zuverlässiger aus dem Residualstrom $\bar{\mathbf{h}}_a$ von Block 1 als aus den ursprünglichen Einbettungen $\mathbf{e}_a$ allein. Bei diesen schwankt der Anteil der Zeilenmaxima auf der Diagonalen von Lauf zu Lauf stark.
+Zwei Einzelheiten sind aufschlussreich. (1) *Auch* das Kontrollmodell mit einem Block lernt eine diagonale OV-Kopiermatrix. OV-Kopieren ohne K-Komposition mit dem QK-Schaltkreis reicht also nicht aus, um Nachfolger im Kontext zu finden (siehe Übung :exref:`ex_what-attention-computes-k-composition`). (2) Block 2 kopiert zuverlässiger aus dem Residualstrom $\bar{\mathbf{h}}_a$ von Block 1 als aus den ursprünglichen Einbettungen $\mathbf{e}_a$ allein. Bei diesen schwankt der Anteil der Zeilenmaxima auf der Diagonalen von Lauf zu Lauf stark.
 
 <!--en:ae39b506-->
 ### Ablation von Köpfen
 
 <!--en:44e946a9-->
-Um zu prüfen, welche Köpfe kausal notwendig sind, setzt `ablate` den Spaltenblock $\mathbf{W}_o^m$ der Ausgabeprojektion für ausgewählte Köpfe eines Blocks auf null. Wir vergleichen drei Eingriffe. In Block 1 entfernen wir entweder die Vorgängerköpfe (Score $> 0.2$) oder die übrigen Köpfe. In Block 2 entfernen wir die Induktionsköpfe nach und nach, beginnend mit dem stärksten:
+Um zu prüfen, welche Köpfe kausal notwendig sind, setzt `ablate` den Spaltenblock $\mathbf{W}_o^m$ der Ausgabeprojektion für ausgewählte Köpfe eines Blocks auf null. Wir vergleichen drei Eingriffe. Wir entfernen entweder die Vorgängerköpfe von Block 1 (Score $> 0.2$) oder die übrigen Köpfe von Block 1. In Block 2 entfernen wir die Induktionsköpfe nach und nach, beginnend mit dem stärksten:
 
 <!--en:2f113c13-->
 Wir wenden `ablate` auf alle drei trainierten Modelle mit zwei Blöcken an. Damit messen wir, wie stark sich Kreuzentropie und Genauigkeit bei späteren Kopien verschlechtern, wenn wir die Vorgängerköpfe aus Block 1 oder die stärksten Induktionsköpfe aus Block 2 entfernen:
 
 <!--en:b721adcb-->
-Entfernen wir die Vorgängerköpfe aus Block 1, fällt die Genauigkeit bei späteren Kopien unter $0.2$ und damit auf das Niveau des Modells mit einem Block. Das bestätigt, dass die Vorgängerköpfe notwendig sind. Interessanterweise scheitert das Retrieval auch, wenn wir die *anderen* Köpfe aus Block 1 entfernen. Da `copy_matrix` auf den von Block 1 transformierten Residualstrom angewiesen war, hängt Block 2 auch von diesen Köpfen ab. Zudem verändert das Nullsetzen in einem Netz ohne Normalisierung die Normen im Residualstrom (siehe Aufgabe :exref:`ex_what-attention-computes-circuit-ablation` zur Mittelwertablation). In Block 2 übernehmen die vier Köpfe die Induktion teilweise redundant. Erst wenn mehrere Köpfe ausfallen, sinkt die Genauigkeit auf Zufallsniveau.
+Entfernen wir die Vorgängerköpfe aus Block 1, fällt die Genauigkeit bei späteren Kopien unter $0.2$ und damit auf das Niveau des Modells mit einem Block. Das bestätigt, dass die Vorgängerköpfe notwendig sind. Interessanterweise scheitert das Retrieval auch, wenn wir die *anderen* Köpfe aus Block 1 entfernen. Da `copy_matrix` auf den von Block 1 transformierten Residualstrom angewiesen war, hängt Block 2 auch von diesen Köpfen ab. Zudem verändert das Nullsetzen in einem Netz ohne Normalisierung die Normen im Residualstrom (siehe Übung :exref:`ex_what-attention-computes-circuit-ablation` zur Mittelwertablation). In Block 2 übernehmen die vier Köpfe die Induktion teilweise redundant. Erst wenn mehrere Köpfe ausfallen, sinkt die Genauigkeit auf Zufallsniveau.
 
 <!--en:6a9930c4-->
 ## In-Context-Lernen
@@ -177,13 +177,13 @@ Die Genauigkeit springt von $1/64$ bei der ersten Kopie (auch beim erneuten Begi
 Woher kommt der verbleibende Fehler nach dem erneuten Beginn des Musters? Kommt ein Token $K > 1$-mal im Muster aus $L$ Token vor und hat es verschiedene Nachfolger, ist der Abgleich allein anhand des aktuellen Tokens mehrdeutig. Wer gleichverteilt unter den $K$ Vorkommen wählt, trifft mit Wahrscheinlichkeit $1/K$ den richtigen Nachfolger. Für $L = 24$ und $p = 1/64$ wiederholt sich ein Token im Muster mit Wahrscheinlichkeit $1 - (63/64)^{23} \approx 0.30$. Für den Abgleich einzelner Token mit gleichverteilter Auswahl ergibt sich eine erwartete Gesamtgenauigkeit von
 
 <!--en:ba2e09f9-->
-und eine Genauigkeit von $\approx 0.47$ allein für wiederholte Token. Wir teilen die Testpositionen nach $K = 1$ (einmalig) und $K > 1$ (wiederholt) auf. In den drei Läufen beträgt die Genauigkeit bei einmaligen Token mindestens $0.97$, bei wiederholten etwa $0.7$ bis $0.9$. Letzteres liegt deutlich über dem Referenzwert von $0.47$ für den Abgleich einzelner Token. Eine plausible Erklärung, die wir hier nicht überprüfen, ist der zusätzliche Abgleich längerer $n$-Gramme im Kontext zusammen mit einer Präferenz für bestimmte RoPE-Versätze (Aufgabe :exref:`ex_what-attention-computes-paths`):
+und eine Genauigkeit von $\approx 0.47$ allein für wiederholte Token. Wir teilen die Testpositionen nach $K = 1$ (einmalig) und $K > 1$ (wiederholt) auf. In den drei Läufen beträgt die Genauigkeit bei einmaligen Token mindestens $0.97$, bei wiederholten etwa $0.7$ bis $0.9$. Letzteres liegt deutlich über dem Referenzwert von $0.47$ für den Abgleich einzelner Token. Eine plausible Erklärung, die wir hier nicht überprüfen, ist der zusätzliche Abgleich längerer $n$-Gramme im Kontext zusammen mit einer Präferenz für bestimmte RoPE-Versätze (Übung :exref:`ex_what-attention-computes-paths`):
 
 <!--en:b32a8533-->
 ### Induktionsköpfe in größeren Modellen
 
 <!--en:0c8550c3-->
-:citet:`Olsson.Elhage.Nanda.ea.2022` zeigten, dass sich Induktionsköpfe in Sprachmodellen unterschiedlicher Größe während eines abrupten Phasenübergangs bilden. Gleichzeitig entsteht die Fähigkeit zum allgemeinen In-Context-Lernen (Aufgabe :exref:`ex_what-attention-computes-text`). Attention-Schichten können nicht nur kopieren und Muster durch unscharfen Abgleich vervollständigen. Bei Regressionsaufgaben können sie auch Gradientenschritte im Kontext ausführen (Aufgabe :exref:`ex_what-attention-computes-in-context-regression`, :cite:`Oswald.Niklasson.Randazzo.ea.2023`). Ob vortrainierte Sprachmodelle auf diese Weise im Kontext lernen, ist allerdings umstritten :cite:`Shen.Mishra.Khashabi.2024`.
+:citet:`Olsson.Elhage.Nanda.ea.2022` zeigten, dass sich Induktionsköpfe in Sprachmodellen unterschiedlicher Größe während eines abrupten Phasenübergangs bilden. Gleichzeitig entsteht die Fähigkeit zum allgemeinen In-Context-Lernen (Übung :exref:`ex_what-attention-computes-text`). Attention-Schichten können nicht nur kopieren und Muster durch unscharfen Abgleich vervollständigen. Bei Regressionsaufgaben können sie auch Gradientenschritte im Kontext ausführen (Übung :exref:`ex_what-attention-computes-in-context-regression`, :cite:`Oswald.Niklasson.Randazzo.ea.2023`). Ob vortrainierte Sprachmodelle auf diese Weise im Kontext lernen, ist allerdings umstritten :cite:`Shen.Mishra.Khashabi.2024`.
 
 <!--en:9f19e80d-->
 Unser Modell kommt ohne Normalisierung und ohne MLP aus. Ein echter Transformer-Block (:numref:`chap_transformers`) enthält beides. Dadurch ändert sich die Methode, die Grundidee bleibt jedoch dieselbe. Die Schichtnormalisierung skaliert den Residualstrom anhand seiner eigenen Norm. Die Abbildung vom Residualstrom auf die Logits ist also nur dann linear, wenn der Skalierungsfaktor feststeht. Bei der Analyse von Schaltkreisen fixiert man ihn auf seinen beobachteten Wert und behandelt den Rest wie zuvor. MLPs führen zusätzliche Pfade ein, die kein Attention-Muster durchlaufen. Ein MLP kann die Ausgabe eines Kopfes umschreiben, bevor ein späterer Kopf sie liest. Schließlich arbeiten Induktionsköpfe in trainierten Sprachmodellen mit unscharfem Abgleich. Sie vervollständigen $[\mathrm{A}^*][\mathrm{B}^*] \ldots [\mathrm{A}] \to [\mathrm{B}]$ auch für Token, die den früheren nur ähneln und nicht mit ihnen identisch sind.
@@ -323,7 +323,7 @@ Attention-Schaltkreise: Residualstrom, QK/OV-Zerlegung und Induktionsköpfe<br>*
 [Motivation]{.kicker}
 
 <!--en:fb9908ea-->
-- **Eine Abkürzung über die Position kann Retrieval nachahmen:** Ein Modell mit einem Block lernt auf Sequenzen aus 64 Token, in denen sich ein Zufallsmuster aus 32 Token wiederholt. Bei der zweiten Kopie erreicht es **$100\%$ Genauigkeit**, indem es $31$ Positionen zurückblickt.
+- **Eine Abkürzung über die Position kann Retrieval nachahmen:** Ein 1-Block-Modell lernt auf Sequenzen aus 64 Token, in denen sich ein Zufallsmuster aus 32 Token wiederholt. Bei der zweiten Kopie erreicht es **$100\%$ Genauigkeit**, indem es $31$ Positionen zurückblickt.
 
 <!--en:10bc21cc-->
 - **Ein Test mit Periode 24 deckt die Abkürzung auf:** Bei Mustern aus 24 Token fällt die Genauigkeit auf **$1.6\%$ (Zufallsniveau)**, weil die Köpfe weiterhin starr auf den Versatz $-31$ zugreifen.
@@ -374,13 +374,13 @@ Attention-Schaltkreise: Residualstrom, QK/OV-Zerlegung und Induktionsköpfe<br>*
 ![Jeder Kopf liest über seinen QK-Schaltkreis aus früheren Residualströmen und addiert über seinen OV-Schaltkreis seinen Beitrag.](../img/mdl-attention-residual-stream.svg){.nostretch width=100%}
 
 <!--en:d2c382f2-->
-::: {.slide title="Was Modelle mit null oder einer Attention-Schicht darstellen können"}
+::: {.slide title="Was Modelle mit 0 oder 1 Attention-Schicht darstellen können"}
 
 <!--en:f7765c9c-->
 [Ausdrucksstärke in Abhängigkeit von der Tiefe]{.kicker}
 
 <!--en:9453bd78-->
-- Die Entwicklung des Residualstroms für $N = 1$ liefert einen Bigrammterm ohne Schicht und Skip-Trigrammterme mit einer Schicht:
+- Die Entwicklung des Residualstroms für $N = 1$ liefert einen 0-Schicht-Bigrammterm und 1-Schicht-Skip-Trigrammterme:
   $$\mathbf{z}_i = \mathbf{E}\,\mathbf{e}_{x_i} + \sum_{m=1}^H \sum_{j \le i} \alpha_{ij}^m\,\mathbf{E}\,\mathbf{W}_{\mathrm{OV}}^m\,\mathbf{e}_{x_j}$$
 
 <!--en:16e7e78b-->
@@ -408,7 +408,7 @@ Attention-Schaltkreise: Residualstrom, QK/OV-Zerlegung und Induktionsköpfe<br>*
 ![Ein zweischichtiger Induktionsschaltkreis verknüpft einen Vorgängerkopf in Schicht 1 mit einem Kopf zum Abgleichen und Kopieren in Schicht 2.](../img/mdl-attention-induction-circuit.svg){.nostretch width=100%}
 
 <!--en:5331eb5f-->
-::: {.slide title="Synthetischer Benchmark mit wiederholten zufälligen Token-Mustern"}
+::: {.slide title="Synthetischer Benchmark mit wiederholten zufälligen Tokenmustern"}
 
 <!--en:49023aac-->
 [Retrieval im Kontext isoliert betrachtet]{.kicker}
@@ -432,22 +432,22 @@ Findet der Gradientenabstieg diesen Schaltkreis? In jeder Sequenz wiederholt sic
 Was lernt ein Modell mit **einem Block** (`num_blks=1, bias=True`) beim Training auf Sequenzen mit einer *festen* Musterperiode $L = 32$?
 
 <!--en:0f4800bc-->
-**Fehlerquelle bei der Deutung:** Bei $L = 32$ erreicht das Modell mit einem Block eine Genauigkeit von $1.00$ (Verlust etwa $0.1\text{ nats}$). Unter RoPE greift es mit konstanten, durch den Bias bestimmten Abfragen und Schlüsseln ausschließlich auf den festen Versatz $j - i = -31$ zu. Beim Test mit Periode $L = 24$ (Ziel beim Versatz $-23$) liegt weiterhin mehr als $0.9$ der Attention-Masse seiner Köpfe beim Versatz $-31$. Die Genauigkeit fällt auf $0.02$ und damit auf Zufallsniveau.
+**Fehlerquelle bei der Deutung:** Bei $L = 32$ erreicht das 1-Block-Modell eine Genauigkeit von $1.00$ (Verlust etwa $0.1\text{ nats}$). Unter RoPE greift es mit konstanten, durch den Bias bestimmten Abfragen und Schlüsseln ausschließlich auf den festen Versatz $j - i = -31$ zu. Beim Test mit Periode $L = 24$ (Ziel beim Versatz $-23$) liegt weiterhin mehr als $0.9$ der Attention-Masse seiner Köpfe beim Versatz $-31$. Die Genauigkeit fällt auf $0.02$ und damit auf Zufallsniveau.
 
 <!--en:3fc4e0a1-->
 ::: {.slide title="Variable Perioden erzwingen inhaltsbasierte Induktion"}
 
 <!--en:6b1f0238-->
-[Experiment mit einem und zwei Blöcken]{.kicker}
+[1-Block- und 2-Block-Experiment]{.kicker}
 
 <!--en:83be1b7a-->
-Eine für jede Sequenz gleichverteilt aus $L \in \{16, \ldots, 32\}$ gezogene Periode verhindert jede Abkürzung über einen festen Versatz. Drei Modelle mit zwei Blöcken und ein Kontrollmodell mit einem Block (`bias=False`) durchlaufen je $5{,}000$ Adam-Schritte:
+Eine für jede Sequenz gleichverteilt aus $L \in \{16, \ldots, 32\}$ gezogene Periode verhindert jede Abkürzung über einen festen Versatz. Drei 2-Block-Modelle und ein 1-Block-Kontrollmodell (`bias=False`) durchlaufen je $5{,}000$ Adam-Schritte:
 
 <!--en:cb4da30b-->
-- **Mit zwei Blöcken gelingt das Retrieval:** In allen drei Läufen mit unterschiedlichen Startwerten fällt der Verlust unter $1\text{ nat}$, und zwar zwischen Schritt $1{,}000$ und Schritt $3{,}000$. Er sinkt auf etwa $0.2$ bis $0.4\text{ nats}$, die Genauigkeit bei späteren Kopien steigt auf mehr als $90\%$.
+- **Mit zwei Blöcken gelingt das Retrieval:** In allen drei 2-Block-Läufen mit unterschiedlichen Startwerten fällt der Verlust unter $1\text{ nat}$, und zwar zwischen Schritt $1{,}000$ und Schritt $3{,}000$. Er sinkt auf etwa $0.2$ bis $0.4\text{ nats}$, die Genauigkeit bei späteren Kopien steigt auf mehr als $90\%$.
 
 <!--en:ab685f42-->
-- **Ein Block reicht nicht aus:** Der Verlust des Kontrollmodells stagniert oberhalb von $3.5\text{ nats}$ (etwa $10\%$ Genauigkeit). Es kann lediglich die Logits der Unigramme erhöhen, die irgendwo im Präfix vorkamen.
+- **Ein Block reicht nicht aus:** Der Verlust des 1-Block-Kontrollmodells stagniert oberhalb von $3.5\text{ nats}$ (etwa $10\%$ Genauigkeit). Es kann lediglich die Logits der Unigramme erhöhen, die irgendwo im Präfix vorkamen.
 
 <!--en:035588c3-->
 ::: {.slide title="Phasenübergang bei der Bildung von Induktionsköpfen"}
@@ -456,7 +456,7 @@ Eine für jede Sequenz gleichverteilt aus $L \in \{16, \ldots, 32\}$ gezogene Pe
 [Trainingsdynamik]{.kicker}
 
 <!--en:3476cd74-->
-- **Abrupter Rückgang des Verlusts:** Weit über tausend Schritte bleibt das Modell mit zwei Blöcken auf einem Plateau nahe $4\text{ nats}$, knapp unter dem Verlust bei zufälligem Raten. Sobald die OV-Ausgabe von Block 1 zum QK-Schaltkreis von Block 2 passt, fällt der Verlust bei späteren Kopien um mehr als $3\text{ nats}$.
+- **Abrupter Rückgang des Verlusts:** Weit über tausend Schritte bleibt das 2-Block-Modell auf einem Plateau nahe $4\text{ nats}$, knapp unter dem Verlust bei zufälligem Raten. Sobald die OV-Ausgabe von Block 1 zum QK-Schaltkreis von Block 2 passt, fällt der Verlust bei späteren Kopien um mehr als $3\text{ nats}$.
 
 <!--en:3fccc64c-->
 - **Nebeneffekt bei der ersten Kopie:** Genau am Phasenübergang *steigt* der Verlust bei der ersten Kopie leicht über $\log 64 \approx 4.16$. Sobald die Induktion einsetzt, sagt das Modell bei einer zufälligen Wiederholung innerhalb der ersten Periode den früheren Nachfolger des Tokens vorher.
@@ -511,7 +511,7 @@ Eine für jede Sequenz gleichverteilt aus $L \in \{16, \ldots, 32\}$ gezogene Pe
 - **1. Residualstrom und Einbettungen:** Die OV-Matrix von Block 2 kopiert fast perfekt (Diagonalenanteil $0.9$ bis $1.0$), wenn sie den Residualstrom $\bar{\mathbf{h}}_a$ von Block 1 liest. Weniger zuverlässig (Anteil zwischen $0.3$ und fast $1.0$) kopiert sie die ursprünglichen Einbettungen $\mathbf{e}_a$. Block 2 liest also auch Merkmale, die die OV-Schaltkreise von Block 1 transformiert haben (**V-Komposition**).
 
 <!--en:56a41d84-->
-- **2. Kopieren $\neq$ Retrieval:** *Auch* das Modell mit einem Block hat eine fast perfekte diagonale OV-Kopiermatrix (Anteil $\approx 1.00$). Dennoch erreicht es nur $10\%$ Genauigkeit, weil sein QK-Schaltkreis das Ziel nicht finden kann.
+- **2. Kopieren $\neq$ Retrieval:** *Auch* das 1-Block-Modell hat eine fast perfekte diagonale OV-Kopiermatrix (Anteil $\approx 1.00$). Dennoch erreicht es nur $10\%$ Genauigkeit, weil sein QK-Schaltkreis das Ziel nicht finden kann.
 
 <!--en:11ee6dbd-->
 ::: {.slide title="Ebene 3: Kausale Ablation von Köpfen"}
@@ -526,7 +526,7 @@ Korrelationen in Attention-Karten oder Gewichten belegen keine Kausalität. Um z
 - **Gezielte Entfernung eines Summanden:** Block $\ell$ addiert $\sum_{m=1}^H \mathbf{W}_o^m \mathbf{u}_m$ zum Residualstrom. Das Nullsetzen von $\mathbf{W}_o^m$ entfernt genau den Beitrag von Kopf $m$. Die übrigen Köpfe des Blocks bleiben intakt.
 
 <!--en:1bf71c52-->
-- **Versuchsaufbau:** In Block 1 entfallen entweder die Vorgängerköpfe (Score $> 0.2$) oder alle *anderen* Köpfe. In Block 2 entfallen schrittweise die jeweils $k \in \{1, 2, 3, 4\}$ stärksten Induktionsköpfe.
+- **Versuchsaufbau:** In Block 1 entfallen entweder die Vorgängerköpfe (Score $> 0.2$) oder alle *anderen* Köpfe aus Block 1. In Block 2 entfallen schrittweise die jeweils $k \in \{1, 2, 3, 4\}$ stärksten Induktionsköpfe.
 
 <!--en:dbf62909-->
 ::: {.slide title="Was die Ablation über Notwendigkeit und Redundanz zeigt" layout="tall-output"}
@@ -541,7 +541,7 @@ Korrelationen in Attention-Karten oder Gewichten belegen keine Kausalität. Um z
 - **2. Überraschenderweise braucht Block 1 auch die „untätigen“ Köpfe:** Ohne sie sinkt die Genauigkeit unter $0.15$. Der OV-Kopierschaltkreis von Block 2 ist auf ihre Transformation des Residualstroms angewiesen. Zudem verschiebt das Nullsetzen die Normen des Stroms aus ihrer Trainingsverteilung.
 
 <!--en:7e284b42-->
-- **3. Redundanz in Block 2:** Ohne den stärksten Induktionskopf bleibt die Genauigkeit bei $0.7$ bis $0.9$. Alle vier Köpfe teilen sich die Induktion. Erst wenn alle vier wegfallen, sinkt die Genauigkeit auf Zufallsniveau.
+- **3. Redundanz in Block 2:** Ohne den stärksten Induktionskopf bleibt die Genauigkeit bei $0.7$ bis $0.9$. Alle vier Köpfe in Block 2 teilen sich die Induktion. Erst wenn alle vier wegfallen, sinkt die Genauigkeit auf Zufallsniveau.
 
 <!--en:feb78033-->
 ::: {.slide title="In-Context-Lernen und Generalisierung auf unbekannte Muster"}
@@ -599,13 +599,13 @@ Die Untersuchung der Induktionsköpfe zeigt, warum Belege auf mehreren Ebenen n�
 | **1. Verlust bei späteren Kopien** | Verhalten | Zwei Blöcke lösen die Wiederholungsaufgabe mit variabler Periode, ein Block allein schafft das nicht | Identifiziert weder interne Komponente noch Algorithmus |
 
 <!--en:198df1a6-->
-| **2. Periodenwechsel ($32$ $\to$ $24$)** | Eingriff in die Eingabe | Deckt beim Modell mit einem Block die Abkürzung über den festen Versatz $-31$ auf | Verändert zugleich die Eingabeverteilung |
+| **2. Periodenwechsel ($32$ $\to$ $24$)** | Eingriff in die Eingabe | Deckt beim 1-Block-Modell die Abkürzung über den festen Versatz $-31$ auf | Verändert zugleich die Eingabeverteilung |
 
 <!--en:ece3421d-->
 | **3. Scores der Attention-Köpfe** | Untersuchung der Aktivierungen | Block 1 greift auf $i-1$ zu, Block 2 auf $i+1-L$ | Zeigt, *wohin* die Köpfe blicken, lässt aber offen, *was* ihre Werte übertragen |
 
 <!--en:d67fa1b7-->
-| **4. OV-Kopiermatrix ($\mathbf{C}$)** | Gewichte und Residualstrom | Der OV-Schaltkreis von Block 2 erhöht das Logit des angesteuerten Tokens | Auch im erfolglosen Kontrollmodell mit einem Block diagonal ($\approx 1.00$) |
+| **4. OV-Kopiermatrix ($\mathbf{C}$)** | Gewichte und Residualstrom | Der OV-Schaltkreis von Block 2 erhöht das Logit des angesteuerten Tokens | Auch im erfolglosen 1-Block-Kontrollmodell diagonal ($\approx 1.00$) |
 
 <!--en:3fbcb68d-->
 | **5. Null- und Mittelwertablation** | Kausaler Eingriff | Beide Gruppen in Block 1 und die Köpfe von Block 2 sind kausal notwendig | Nullablation verschiebt die Normen im Residualstrom (durch Mittelwertablation überprüfen) |
@@ -614,7 +614,7 @@ Die Untersuchung der Induktionsköpfe zeigt, warum Belege auf mehreren Ebenen n�
 ::: {.slide title="Verständnisfragen zu Schaltkreisen, Komposition und Attention-Sinks"}
 
 <!--en:929b7671-->
-[Verständnisfragen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:46d623a0-->
 Verständnis der QK- und OV-Schaltkreise und der Eingriffe in ihre Funktionsweise prüfen:
@@ -626,7 +626,7 @@ Verständnis der QK- und OV-Schaltkreise und der Eingriffe in ihre Funktionsweis
 2. **Attention-Sinks:** In vortrainierten LLMs legen viele Köpfe für fast alle Abfragen $> 80\%$ ihres Attention-Gewichts auf das allererste Token (`<bos>`). Welche beiden Größen gilt es zu messen, bevor sich behaupten lässt, `<bos>` trage entscheidende semantische Information?
 
 <!--en:80a9ac2a-->
-3. **Bigrammzyklen ohne Block:** Warum kann ein Modell ohne Block mit gekoppelten Gewichten für Einbettung und Ausgabe und den Logits $\mathbf{z}_i = \mathbf{E}\,\mathbf{e}_{x_i}$ niemals für jeden Übergang `t` $\to$ `h` $\to$ `e` $\to$ `␣` $\to$ `t` das jeweils folgende Token als wahrscheinlichsten Nachfolger vorhersagen?
+3. **Bigrammzyklen ohne Block:** Warum kann ein 0-Block-Modell mit gekoppelten Gewichten für Einbettung und Ausgabe und den Logits $\mathbf{z}_i = \mathbf{E}\,\mathbf{e}_{x_i}$ niemals für jeden Übergang `t` $\to$ `h` $\to$ `e` $\to$ `␣` $\to$ `t` das jeweils folgende Token als wahrscheinlichsten Nachfolger vorhersagen?
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -659,7 +659,7 @@ Verständnis der QK- und OV-Schaltkreise und der Eingriffe in ihre Funktionsweis
 | **Residualstrom** | $\mathbf{h}_i^{(\ell)} = \mathbf{h}_i^{(\ell-1)} + \sum_{m, j \le i} \alpha_{ij}^{\ell m}\mathbf{W}_{\mathrm{OV}}^{\ell m}\mathbf{h}_j^{(\ell-1)}$ | Gemeinsamer Vektorbus der Breite $d$ | Spätere Schichten können die Ausgaben früherer Köpfe lesen und verknüpfen |
 
 <!--en:de8c0681-->
-| **Skip-Trigramm** | $\mathbf{E}\,\mathbf{W}_{\mathrm{OV}}^m\,\mathbf{e}_{x_j}$ gewichtet mit $\alpha_{ij}^m$ | $N = 1$ Attention-Schicht | Realisiert $x_j \ldots x_i \to x_{\textrm{next}}$ und das Kopieren einzelner Token |
+| **Skip-Trigramm** | $\mathbf{E}\,\mathbf{W}_{\mathrm{OV}}^m\,\mathbf{e}_{x_j}$ gewichtet mit $\alpha_{ij}^m$ | $N = 1$ Attention-Schicht | Setzt $x_j \ldots x_i \to x_{\textrm{next}}$ und das Kopieren einzelner Token um |
 
 <!--en:e6cb6b33-->
 | **Induktionsschaltkreis** | K-Komposition $\mathbf{e}_{x_i}^\top \mathbf{W}_{\mathrm{QK}}^{2m'} \mathbf{W}_{\mathrm{OV}}^{1m} \mathbf{e}_{x_{j-1}}$ | **$N \ge 2$ Attention-Schichten** | Vervollständigt neue Muster im Kontext: $[\mathrm{A}][\mathrm{B}] \ldots [\mathrm{A}]$ $\to$ $[\mathrm{B}]$ |

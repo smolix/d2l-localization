@@ -6,10 +6,10 @@ Die häufigkeitsbasierten Sprachmodelle (count-based language models) aus :numre
 10^{60}$ Kontexte erfassen. Selbst ein neuronales Netz, das in einem festen Fenster $m$ Tokeneinbettungen verkettet und verarbeitet :cite:`Bengio.Ducharme.Vincent.ea.2003`, sieht kein Token, das $m + 1$ Schritte zurückliegt. Zugleich wächst seine Parameteranzahl linear mit $m$.
 
 <!--en:c144152d-->
-In :numref:`sec_sequence` haben wir einen grundlegend anderen Ansatz kennengelernt. Ein *latentes* autoregressives Modell verdichtet die gesamte Vorgeschichte zu einem Vektor fester Größe, dem *versteckten Zustand* (hidden state) $\mathbf{h}_{t-1}$. Aus dieser Zusammenfassung sagt es das nächste Token vorher:
+In :numref:`sec_sequence` haben wir einen grundlegend anderen Ansatz kennengelernt. Ein *latentes* autoregressives Modell verdichtet die gesamte Vorgeschichte zu einem Vektor fester Größe, dem *versteckten Zustand* $\mathbf{h}_{t-1}$. Aus dieser Zusammenfassung sagt es das nächste Token vorher:
 
 <!--en:41496a8b-->
-Bei dieser Rekursion bleibt der Rechenaufwand pro Schritt konstant, unabhängig von der Länge des Präfixes. Ein *rekurrentes neuronales Netz* (recurrent neural network, RNN) parametrisiert die Übergangsfunktion $g$ durch eine Schicht, die in allen Zeitschritten dieselben Gewichte verwendet :cite:`elman1990finding`. (Der *versteckte Zustand* wird von Zeitschritt zu Zeitschritt weitergegeben. Eine *versteckte Schicht* eines Feedforward-Netzes liegt innerhalb eines einzelnen Schritts zwischen Eingabe und Ausgabe.) In diesem Abschnitt formulieren wir das RNN-Sprachmodell und bestimmen seine Parameteranzahl und seinen Rechenaufwand. Wir implementieren es für *The Time Machine* sowohl von Grund auf als auch mit den vorgefertigten Schichten der Frameworks.
+Bei dieser Rekursion bleibt der Rechenaufwand pro Schritt konstant, unabhängig von der Länge des Präfixes. Ein *rekurrentes neuronales Netz* (RNN) parametrisiert die Übergangsfunktion $g$ durch eine Schicht, die in allen Zeitschritten dieselben Gewichte verwendet :cite:`elman1990finding`. (Der *versteckte Zustand* wird von Zeitschritt zu Zeitschritt weitergegeben. Eine *versteckte Schicht* eines Feedforward-Netzes liegt innerhalb eines einzelnen Schritts zwischen Eingabe und Ausgabe.) In diesem Abschnitt formulieren wir das RNN-Sprachmodell und bestimmen seine Parameteranzahl und seinen Rechenaufwand. Wir implementieren es für *The Time Machine* sowohl von Grund auf als auch mit den vorgefertigten Schichten der Frameworks.
 
 <!--en:f018dd4c-->
 ## Rekurrente neuronale Netze mit versteckten Zuständen
@@ -85,7 +85,7 @@ Wie verteilen sich Parameter und FLOPs? Für unser BPE-Vokabular mit $|\mathcal{
 Auf die rekurrente Schicht entfallen nur 24 704 Parameter (11% des Modells) und $24{,}576$ Multiplikationsadditionen pro Token. Die Einbettungs- und Ausgabeschicht, deren Größe vom Vokabular abhängt, enthalten dagegen 89% der Parameter. Allein die Ausgabeprojektion benötigt $128 \cdot 1{,}027 = 131{,}456$ Multiplikationsadditionen.
 
 <!--en:7d5acca7-->
-Beim Training erhält das Modell in jedem Schritt das *Ground-Truth*-Token aus dem Korpus, unabhängig von seiner Vorhersage im vorigen Schritt. Dieses Verfahren heißt *Teacher-Forcing*. Da alle Ground-Truth-Eingaben eines Fensters im Voraus bekannt sind, lässt sich der Kreuzentropieverlust (cross-entropy loss) des gesamten Fensters in einem Vorwärtsdurchlauf berechnen. Dieser Verlust ist der Logarithmus der Perplexität. Bei der Generierung dient dagegen jedes durch Sampling oder gieriges Dekodieren ausgewählte Token als nächste Eingabe. So wirken sich eigene Fehler auf die rekursive Vorhersage aus, wie bei unserer Mehrschrittvorhersage der Sinuskurve in :numref:`sec_sequence`.
+Beim Training erhält das Modell in jedem Schritt das *Ground-Truth*-Token aus dem Korpus, unabhängig von seiner Vorhersage im vorigen Schritt. Dieses Verfahren heißt *Teacher-Forcing*. Da alle Ground-Truth-Eingaben eines Fensters im Voraus bekannt sind, lässt sich der Kreuzentropieverlust des gesamten Fensters in einem Vorwärtsdurchlauf berechnen. Dieser Verlust ist der Logarithmus der Perplexität. Bei der Generierung dient dagegen jedes durch Sampling oder Greedy-Dekodierung ausgewählte Token als nächste Eingabe. So wirken sich eigene Fehler auf die rekursive Vorhersage aus, wie bei unserer Mehrschrittvorhersage der Sinuskurve in :numref:`sec_sequence`.
 
 <!--en:6e98ae08-->
 ## Ein RNN-Sprachmodell von Grund auf
@@ -154,19 +154,19 @@ Die folgende Methode skaliert den Gradienten jedes Parameters direkt an seinem S
 Die folgende Methode gibt die gegebenenfalls skalierten Gradienten zurück. Der kompilierte Trainingsschritt übergibt sie dem Optimierer.
 
 <!--en:d1945d90-->
-Der JAX-Trainer aktualisiert die Parameter in seinem kompilierten Trainingsschritt mit einer optax-Transformation. Deshalb findet auch das Clipping dort statt. `prepare_optimizer` macht aus `clip_gradients` eine optax-Transformation und schaltet sie dem Optimierer des Modells vor.
+Der JAX-Trainer aktualisiert die Parameter in seinem kompilierten Trainingsschritt mit einer optax-Transformation. Deshalb wird auch das Clipping dort eingebunden. `prepare_optimizer` macht aus `clip_gradients` eine optax-Transformation und schaltet sie dem Optimierer des Modells vor.
 
 <!--en:e1f67b84-->
 ## Training und Auswertung
 
 <!--en:cfd7668e-->
-`d2l.TimeMachine` (:numref:`sec_language-model`) kodiert die 65 741 BPE-Token der Novelle und liefert Minibatches mit je $T = 32$ überlappenden Fenstern. Davon dienen 50 000 Fenster zum Training und 5000 zur Validierung. Dazwischen liegen 32 ausgelassene Fenster, damit kein Validierungstoken als Trainingsziel vorkommt. Da jedes Fenster mit $\mathbf{H}_0 = \mathbf{0}$ beginnt, ist die Backpropagation auf 32 Schritte *verkürzt* (:numref:`sec_bptt`).
+`d2l.TimeMachine` (:numref:`sec_language-model`) kodiert die 65 741 BPE-Token der Novelle und liefert Minibatches mit je $T = 32$ überlappenden Fenstern. Davon dienen 50 000 Fenster zum Training und 5000 zur Validierung. Dazwischen liegen 32 ausgelassene Fenster, damit kein Validierungstoken als Trainingsziel vorkommt. Da jedes Fenster mit $\mathbf{H}_0 = \mathbf{0}$ beginnt, ist die Backpropagation auf 32 Schritte *abgeschnitten* (:numref:`sec_bptt`).
 
 <!--en:f721ac6e-->
 ### Ein einfaches Modell und die Rolle des Gradienten-Clippings
 
 <!--en:c57174fa-->
-Zunächst erzeugen wir eine Instanz unseres Basismodells mit 222 915 Parametern ($d = 64$, $h = 128$, ohne Dropout). Für den stochastischen Gradientenabstieg (stochastic gradient descent, SGD) verwenden wir die Lernrate $\eta = 4$.
+Zunächst erzeugen wir eine Instanz unseres Basismodells mit 222 915 Parametern ($d = 64$, $h = 128$, ohne Dropout). Für den stochastischen Gradientenabstieg (SGD) verwenden wir die Lernrate $\eta = 4$.
 
 <!--en:ee526c68-->
 Vor dem Training speichern wir eine NumPy-Kopie der zufällig initialisierten Einbettungsmatrix `model.E` in `E_init`. So können wir messen, wie weit SGD ihre Zeilen verschiebt.
@@ -178,7 +178,7 @@ Als Nächstes bestimmen wir die anfängliche Validierungsperplexität `ppl_init`
 Wenden wir die Exponentialfunktion auf den abschließenden Kreuzentropieverlust `trainer.history['val_loss'][-1]` der Validierung an, erhalten wir die Validierungsperplexität `ppl_plain` des trainierten Basismodells.
 
 <!--en:24a5e874-->
-Anfangs liegt die Validierungsperplexität nahe bei $|\mathcal{V}| = 1{,}027$. Nach zehn Epochen erreicht das Modell mit Gradienten-Clipping eine Validierungsperplexität von etwa 85 bis 100, obwohl der Verlust in der ersten Epoche oft deutlich über den Anfangswert springt. Die Trainingsperplexität sinkt auf weniger als die Hälfte der erreichten Validierungsperplexität, da bei 222 915 Parametern und 50 000 Trainingstoken die Überanpassung (overfitting) einsetzt.
+Anfangs liegt die Validierungsperplexität nahe bei $|\mathcal{V}| = 1{,}027$. Nach zehn Epochen erreicht das Modell mit Gradienten-Clipping eine Validierungsperplexität von etwa 85 bis 100, obwohl der Verlust in der ersten Epoche oft deutlich über den Anfangswert springt. Die Trainingsperplexität sinkt auf weniger als die Hälfte der erreichten Validierungsperplexität, da bei 222 915 Parametern und 50 000 Trainingstoken die Überanpassung einsetzt.
 
 <!--en:ec1de8a8-->
 Um zu sehen, warum Gradienten-Clipping bei $\eta = 4$ entscheidend ist, definieren wir die Hilfsfunktion `unclipped_model()`. Sie erzeugt eine neue Instanz des Basismodells mit genau derselben Architektur und Lernrate.
@@ -247,10 +247,10 @@ Warum so wenige? Eine Erklärung liegt in der Optimierung. Der Gradient, durch d
 Nach dem Training erzeugt unser Sprachmodell mit `predict` autoregressiv Text. Zunächst verarbeitet es die Token des vorgegebenen Präfixes, um den versteckten Zustand aufzubauen. Dann erzeugt es `num_tokens` weitere Token. Dabei dient jedes gewählte Token als nächste Eingabe. Bei `temperature=0.0` wählt das Modell mit Argmax das wahrscheinlichste Token. Andernfalls zieht es ein Token aus der Verteilung, die die Softmax-Funktion aus den temperaturskalierten Logits berechnet (siehe :numref:`sec_decoding`).
 
 <!--en:d510cc22-->
-Testen wir `model.predict` mit gierigem Dekodieren (greedy decoding, `temperature=0.0`). Dazu erzeugen wir eine Fortsetzung von 50 Token für den Prompt `'The Time Traveller'`.
+Testen wir `model.predict` mit Greedy-Dekodierung (`temperature=0.0`). Dazu erzeugen wir eine Fortsetzung von 50 Token für den Prompt `'The Time Traveller'`.
 
 <!--en:d85ce0df-->
-Gieriges Dekodieren ist deterministisch. Kehrt der versteckte Zustand zu einer gerade erzeugten Wortfolge zurück, wiederholt sich diese daher endlos. In :numref:`sec_decoding` untersuchen und beheben wir dieses Problem.
+Die Greedy-Dekodierung ist deterministisch. Kehrt der versteckte Zustand zu einer gerade erzeugten Wortfolge zurück, wiederholt sich diese daher endlos. In :numref:`sec_decoding` untersuchen und beheben wir dieses Problem.
 
 <!--en:d52bb9d8-->
 ## Kompakte Implementierung
@@ -280,13 +280,13 @@ Um unsere Implementierung mit Framework-Schichten zu überprüfen, erzeugen wir 
 Wir trainieren `RNNLM` nun über 10 Epochen mit `gradient_clip_val=1`. Der zusammengefasste rekurrente Kernel benötigt nur einen Bruchteil der Laufzeit unserer eigenen Implementierung.
 
 <!--en:c5c17e00-->
-Zum Schluss geben wir die Validierungsperplexität `ppl_concise` der kompakten Implementierung aus. Dazu kommt eine durch gieriges Dekodieren erzeugte Fortsetzung von 30 Token für `'The Time Traveller'`.
+Zum Schluss geben wir die Validierungsperplexität `ppl_concise` der kompakten Implementierung aus. Dazu kommt eine durch Greedy-Dekodierung erzeugte Fortsetzung von 30 Token für `'The Time Traveller'`.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
 
 <!--en:3a785703-->
-Ein rekurrentes neuronales Netz aktualisiert einen versteckten Zustand fester Größe anhand der aktuellen Eingabe und des vorherigen Zustands. Dazu verwendet es in allen Zeitschritten dieselben Gewichte. Speicherbedarf und Rechenaufwand pro Schritt bleiben konstant, doch bei der Verdichtung der Vorgeschichte zum Zustandsvektor gehen Informationen verloren. Ein RNN-Sprachmodell kombiniert eine Einbettungstabelle, eine rekurrente Zelle mit $\tanh$-Aktivierung und eine Ausgabeprojektion in Vokabulargröße. Auf Einbettungstabelle und Ausgabeprojektion entfallen 89% der Parameter unseres Basismodells. Beim Training mit Teacher-Forcing minimieren wir die Kreuzentropie pro Token. Globales Gradienten-Clipping (:eqref:`eq_grad_clipping`) verhindert, dass explodierende Gradienten das Training bei hohen Lernraten destabilisieren. Auf *The Time Machine* erreicht das mit SGD trainierte RNN dank einer breiteren Einbettung mit Dropout $\approx 2.1$ Bit pro Byte. Damit liegt es gleichauf mit einem interpolierten Kneser-Ney-Trigramm. Das trainierte einfache RNN nutzt effektiv nur die letzten zwei oder drei Kontexttoken. In :numref:`sec_bptt` messen wir, wie weit seine Gradienten reichen.
+Ein rekurrentes neuronales Netz aktualisiert einen versteckten Zustand fester Größe anhand der aktuellen Eingabe und des vorherigen Zustands. Dazu verwendet es in allen Zeitschritten dieselben Gewichte. Speicherbedarf und Rechenaufwand pro Schritt bleiben konstant, doch bei der Verdichtung der Vorgeschichte zum Zustandsvektor gehen Informationen verloren. Ein RNN-Sprachmodell kombiniert eine Einbettungstabelle, eine rekurrente Zelle mit $\tanh$-Aktivierung und eine Ausgabeprojektion in Vokabulargröße. Auf Einbettungstabelle und Ausgabeprojektion entfallen 89% der Parameter unseres Basismodells. Beim Training mit Teacher-Forcing minimieren wir die Kreuzentropie pro Token. Globales Gradienten-Clipping (:eqref:`eq_grad_clipping`) verhindert, dass explodierende Gradienten das Training bei hohen Lernraten destabilisieren. Auf *The Time Machine* erreicht das mit SGD trainierte RNN dank einer breiteren Einbettung mit Dropout $\approx 2.1$ Bit pro Byte. Damit liegt es gleichauf mit einem interpolierten Kneser-Ney-Trigramm. Das trainierte einfache RNN nutzt faktisch nur die letzten zwei oder drei Kontexttoken. In :numref:`sec_bptt` messen wir, wie weit seine Gradienten reichen.
 
 <!--en:2294243a-->
 ## Übungen
@@ -572,7 +572,7 @@ Das Training von `RNNLMScratch` mit $d = 512$, $h = 128$, `emb_dropout = 0.1` un
 - **Verbesserung bei der Validierung:** Die Validierungsperplexität fällt von $85\text{--}100$ auf $\sim 60$. Damit sinkt die Anzahl der Bit pro Byte von $2.3\text{--}2.4$ auf $\mathbf{\approx 2.1\text{ bpb}}$.
 
 <!--en:f5b49679-->
-::: {.slide title="Vergleich des RNN mit Kneser–Ney-n-Grammen"}
+::: {.slide title="Vergleich des RNN mit n-Grammen nach Kneser-Ney"}
 
 <!--en:eb709ea0-->
 [Neuronale und klassische häufigkeitsbasierte Modelle]{.kicker}
@@ -602,7 +602,7 @@ Warum übertrifft ein rekurrentes Netz mit 32 Token Vorgeschichte kein 3-Gramm? 
 - **Zwei mögliche Ursachen, die der Versuch nicht trennt:** *Optimierung*: Gradienten schwinden auf dem Rückweg mit jedem Schritt (§{sec_bptt}). *Daten*: Auch die gradientenfreie Kneser-Ney-Schätzung erreicht an derselben Stelle die Sättigung ($2.24 \to 2.09 \to 2.08$ bpb für $n = 2, 3, 4$). Vielleicht enthalten 50 000 Token nur wenig Information über längere Abstände.
 
 <!--en:16b90f70-->
-::: {.slide title="Autoregressive Textgenerierung und Wiederholungen beim gierigen Dekodieren"}
+::: {.slide title="Autoregressive Textgenerierung und Wiederholungen bei der Greedy-Dekodierung"}
 
 <!--en:7ef1b2c5-->
 [Inferenz und Verlauf der rekursiven Vorhersage]{.kicker}
@@ -611,13 +611,13 @@ Warum übertrifft ein rekurrentes Netz mit 32 Token Vorgeschichte kein 3-Gramm? 
 Die Methode `predict` durchläuft zunächst **eine Schleife über das Präfix**. Sie verarbeitet die Token des Prompts nacheinander, um $\mathbf{H}_t$ aufzubauen. In der anschließenden **Schleife zur autoregressiven Generierung** dient jedes neu gewählte Token als Eingabe des nächsten Schritts:
 
 <!--en:59633459-->
-::: {.slide title="Autoregressive Textgenerierung und Wiederholungen beim gierigen Dekodieren (Fortsetzung)"}
+::: {.slide title="Autoregressive Textgenerierung und Wiederholungen bei der Greedy-Dekodierung (Fortsetzung)"}
 
 <!--en:7ef1b2c5-2-->
 [Inferenz und Verlauf der rekursiven Vorhersage]{.kicker}
 
 <!--en:ed338989-->
-**Warum gieriges Dekodieren (`temperature=0.0`) in eine Schleife gerät:** Sowohl die rekurrente Aktualisierung als auch $\operatorname*{argmax}_i o_i$ sind deterministisch. Sobald der versteckte Zustand $\mathbf{H}_t$ wieder in die Nähe eines Zustands zu einer früheren Wortfolge gelangt, gerät die Trajektorie in einen endlosen periodischen Zyklus (§{sec_decoding}).
+**Warum die Greedy-Dekodierung (`temperature=0.0`) in eine Schleife gerät:** Sowohl die rekurrente Aktualisierung als auch $\operatorname*{argmax}_i o_i$ sind deterministisch. Sobald der versteckte Zustand $\mathbf{H}_t$ wieder in die Nähe eines Zustands zu einer früheren Wortfolge gelangt, gerät die Trajektorie in einen endlosen periodischen Zyklus (§{sec_decoding}).
 
 <!--en:1bfd8d04-->
 ::: {.slide title="Kompakte Implementierung mit RNN-Kerneln der Frameworks"}
@@ -644,7 +644,7 @@ Die eingebaute RNN-Schicht des Frameworks ersetzt die Python-Schleife `for X in 
 [Gleiche Ergebnisse bei kürzerer Laufzeit]{.kicker}
 
 <!--en:c98e6cbc-->
-Dieselbe Gewichtsinitialisierung ($\mathcal{N}(0, 0.01^2)$ für Zellen- und Ausgabegewichte, $\mathcal{N}(0, 1)$ für Einbettungen) reproduziert die Validierungsperplexität ($\sim 60$) und die Wiederholungen beim gierigen Dekodieren. Die Laufzeit beträgt nur einen Bruchteil der Laufzeit der Python-Schleife:
+Dieselbe Gewichtsinitialisierung ($\mathcal{N}(0, 0.01^2)$ für Zellen- und Ausgabegewichte, $\mathcal{N}(0, 1)$ für Einbettungen) reproduziert die Validierungsperplexität ($\sim 60$) und die Wiederholungen bei der Greedy-Dekodierung. Die Laufzeit beträgt nur einen Bruchteil der Laufzeit der Python-Schleife:
 
 <!--en:371888f4-->
 ::: {.slide title="Verständnisfragen zu Formen, Skalierung und Kontextlänge"}
@@ -686,7 +686,7 @@ Wie hängen Parameteranzahl, gebündelte Projektionen und die Kombination mehrer
 ::: {.slide title="Zusammenfassung der RNN-Sprachmodelle"}
 
 <!--en:408fcbdb-->
-[Ergebnisse des Abschnitts]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:85e4e35f-->
 | Bestandteil oder Verfahren | Mathematische Darstellung | Formen ($b, T, d, h, \lvert\mathcal{V}\rvert$) | Rechenaufwand und statistische Eigenschaften |

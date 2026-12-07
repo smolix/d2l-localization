@@ -20,7 +20,7 @@ Bei der Dekodierung stellt sich die umgekehrte Frage: Welche Sequenz sollen wir 
 Selbst wenn eine exakte Suche möglich wäre, ist die wahrscheinlichste Sequenz häufig *nicht* die gewünschte. Lässt eine Aufgabe nur wenige korrekte Ausgaben zu, etwa beim Transkribieren von Sprache oder beim Übersetzen eines technischen Satzes, bewährt sich die Suche nach einer wahrscheinlichen Sequenz. Sind hingegen viele Fortsetzungen gleichermaßen gültig, etwa im Dialog oder beim kreativen Schreiben, entfällt auf jede einzelne zwangsläufig nur wenig Wahrscheinlichkeitsmasse. Denn ein gut kalibriertes Modell verteilt die Wahrscheinlichkeit auf viele plausible Pfade. Zwingen wir das Modell, den wahrscheinlichsten Pfad zu wählen, geht diese natürliche Vielfalt verloren. Sampling erhält sie, weil wir direkt aus der erlernten Verteilung ziehen.
 
 <!--en:020919dc-->
-:numref:`fig_decoding-taskmap` ordnet die Dekodierstrategien nach dieser Unterscheidung. Maximierungsverfahren wie gieriges Dekodieren (greedy decoding) und Beam-Search sind nach wie vor die Standardwahl für eng umrissene Aufgaben mit wenigen gültigen Ausgaben. Für die offene Textgenerierung sind Sampling-Verfahren mit Temperaturskalierung oder mit abgeschnittener Verteilung üblich.
+:numref:`fig_decoding-taskmap` ordnet die Dekodierstrategien nach dieser Unterscheidung. Maximierungsverfahren wie Greedy-Dekodierung und Beam-Search sind nach wie vor die Standardwahl für eng umrissene Aufgaben mit wenigen gültigen Ausgaben. Für die offene Textgenerierung sind Sampling-Verfahren mit Temperaturskalierung oder mit abgeschnittener Verteilung üblich.
 
 <!--en:9442431c-->
 ![Zwei Familien von Dekodierregeln. Die Suche nach wahrscheinlichen Sequenzen eignet sich für Aufgaben mit wenigen zulässigen Ausgaben. Sampling erhält die Vielfalt bei der offenen Textgenerierung.](../img/mdl-rnn-decoding-taskmap.svg)
@@ -50,28 +50,28 @@ Alle Dekodieralgorithmen in diesem Abschnitt greifen über dieselbe modellunabh�
 Diese Schnittstelle kostet Rechenzeit: Bei jedem Aufruf werten wir das Netz erneut für das *gesamte* Präfix aus, nur um einen einzigen Vektor mit Logits zu erhalten. Bei einem RNN lässt sich diese Mehrarbeit vermeiden. Auf die Rechenkosten kommen wir am Ende des Abschnitts zurück.
 
 <!--en:820462cc-->
-## Gieriges Dekodieren
+## Greedy-Dekodierung
 
 <!--en:9b9bef28-->
 Der einfachste Decoder wählt in jedem Schritt das eine Token mit der höchsten bedingten Wahrscheinlichkeit:
 
 <!--en:b61727ba-->
-Wir bewerten die möglichen Fortsetzungen des Präfixes, wählen das Token mit dem höchsten Wert, hängen es an und wiederholen den Vorgang. Gieriges Dekodieren benötigt nur eine Modellauswertung pro erzeugtem Token und ist vollständig deterministisch: Dasselbe Präfix führt immer zu genau derselben Fortsetzung. Die folgende Hilfsfunktion `show` dekodiert Token-IDs zu einer Zeichenkette in Anführungszeichen. Zeilenumbrüche zeigt sie als `\n` an und nicht druckbare Bytes ersetzt sie durch `U+FFFD`.
+Wir bewerten die möglichen Fortsetzungen des Präfixes, wählen das Token mit dem höchsten Wert, hängen es an und wiederholen den Vorgang. Die Greedy-Dekodierung benötigt nur eine Modellauswertung pro erzeugtem Token und ist vollständig deterministisch: Dasselbe Präfix führt immer zu genau derselben Fortsetzung. Die folgende Hilfsfunktion `show` dekodiert Token-IDs zu einer Zeichenkette in Anführungszeichen. Zeilenumbrüche zeigt sie als `\n` an und nicht druckbare Bytes ersetzt sie durch `U+FFFD`.
 
 <!--en:6afb7af1-->
-Wie in :numref:`sec_rnn-scratch` geraten beide Fortsetzungen schnell in Wiederholungsschleifen. Gieriges Dekodieren hat zwei grundlegende Schwächen. Die erste ist seine *Kurzsichtigkeit*: Eine Folge lokal optimaler Entscheidungen ergibt nicht unbedingt die global optimale Sequenz. Angenommen, für das erste Token gelten $P(A) = 0.5$ und $P(B) = 0.4$. Nach $A$ ist der zweite Schritt unsicher (höchste Wahrscheinlichkeit einer Fortsetzung: $0.3$), nach $B$ dagegen nahezu eindeutig (höchste Wahrscheinlichkeit: $0.9$). Gieriges Dekodieren legt sich sofort auf $A$ fest und erreicht eine gemeinsame Wahrscheinlichkeit von $0.5 \times 0.3 = 0.15$. Damit übersieht es die weitaus wahrscheinlichere Sequenz mit Anfang $B$ und Wahrscheinlichkeit $0.4 \times 0.9 = 0.36$ (:numref:`fig_greedy-myopia`).
+Wie in :numref:`sec_rnn-scratch` geraten beide Fortsetzungen schnell in Wiederholungsschleifen. Die Greedy-Dekodierung hat zwei grundlegende Schwächen. Die erste ist seine *Kurzsichtigkeit*: Eine Folge lokal optimaler Entscheidungen ergibt nicht unbedingt die global optimale Sequenz. Angenommen, für das erste Token gelten $P(A) = 0.5$ und $P(B) = 0.4$. Nach $A$ ist der zweite Schritt unsicher (höchste Wahrscheinlichkeit einer Fortsetzung: $0.3$), nach $B$ dagegen nahezu eindeutig (höchste Wahrscheinlichkeit: $0.9$). Die Greedy-Dekodierung legt sich sofort auf $A$ fest und erreicht eine gemeinsame Wahrscheinlichkeit von $0.5 \times 0.3 = 0.15$. Damit übersieht es die weitaus wahrscheinlichere Sequenz mit Anfang $B$ und Wahrscheinlichkeit $0.4 \times 0.9 = 0.36$ (:numref:`fig_greedy-myopia`).
 
 <!--en:fb320ca7-->
-![Die Kurzsichtigkeit des gierigen Dekodierens an einem Beispiel mit zwei Schritten. Das Verfahren wählt das wahrscheinlichere erste Token $A$ und erhält die Sequenz $AC$ mit der gemeinsamen Wahrscheinlichkeit $0.5 \times 0.3 = 0.15$. Der Pfad über $B$ bleibt unberücksichtigt, obwohl er $0.4 \times 0.9 = 0.36$ erreicht.](../img/mdl-rnn-greedy-myopia.svg)
+![Die Kurzsichtigkeit der Greedy-Dekodierung an einem Beispiel mit zwei Schritten. Das Verfahren wählt das wahrscheinlichere erste Token $A$ und erhält die Sequenz $AC$ mit der gemeinsamen Wahrscheinlichkeit $0.5 \times 0.3 = 0.15$. Der Pfad über $B$ bleibt unberücksichtigt, obwohl er $0.4 \times 0.9 = 0.36$ erreicht.](../img/mdl-rnn-greedy-myopia.svg)
 
 <!--en:3cd4f59e-->
-Die zweite Schwäche ist die Wiederholung selbst. Beim gierigen Dekodieren fließt in jedem Schritt das deterministisch gewählte Maximum wieder in die Rekursion ein. Der nächste versteckte Zustand ist damit eine deterministische Funktion des aktuellen Zustands. Gerät die Trajektorie in einen anziehenden Zyklus, gibt es keinen Zufallseinfluss, der sie daraus befreien könnte. Das betrifft auch wesentlich größere Netze: :citet:`Holtzman.Buys.Du.ea.2020` beobachteten genau diese *Degeneration neuronal erzeugter Texte* (neural text degeneration) in tausendmal größeren Sprachmodellen. Sie zeigten, dass die Maximierung der Likelihood bei offener Textgenerierung regelmäßig eintönige Texte mit vielen Wiederholungen liefert, die sich deutlich von menschlichen Texten unterscheiden.
+Die zweite Schwäche ist die Wiederholung selbst. Bei der Greedy-Dekodierung fließt in jedem Schritt das deterministisch gewählte Maximum wieder in die Rekursion ein. Der nächste versteckte Zustand ist damit eine deterministische Funktion des aktuellen Zustands. Gerät die Trajektorie in einen anziehenden Zyklus, gibt es keinen Zufallseinfluss, der sie daraus befreien könnte. Das betrifft auch wesentlich größere Netze: :citet:`Holtzman.Buys.Du.ea.2020` beobachteten genau diese *Degeneration neuronal erzeugter Texte* (neural text degeneration) in tausendmal größeren Sprachmodellen. Sie zeigten, dass die Maximierung der Likelihood bei offener Textgenerierung regelmäßig eintönige Texte mit vielen Wiederholungen liefert, die sich deutlich von menschlichen Texten unterscheiden.
 
 <!--en:38fbc93f-->
 ## Beam-Search
 
 <!--en:fefe0f47-->
-Gieriges Dekodieren legt sich sofort auf einen Pfad fest, die vollständige Suche verfolgt jeden möglichen Pfad. Die *Beam-Search* liegt dazwischen. Ein einziger Hyperparameter bestimmt, wie breit sie sucht: die *Beam-Breite* (beam width) $w$. In jedem Schritt behält die Beam-Search die $w$ Präfixe mit dem höchsten Score. Sie beginnt mit den $w$ wahrscheinlichsten ersten Token. In jedem weiteren Schritt erweitert sie jedes verbliebene Präfix um jedes Token des Vokabulars, bewertet alle $w \cdot |\mathcal{V}|$ möglichen Erweiterungen nach ihrer kumulierten Log-Wahrscheinlichkeit und behält die besten $w$ Sequenzen. Mit $w = 1$ erhalten wir gieriges Dekodieren. Ist $w$ so groß, dass nie ein Kandidat ausscheidet, ergibt sich die vollständige Suche.
+Die Greedy-Dekodierung legt sich sofort auf einen Pfad fest, die vollständige Suche verfolgt jeden möglichen Pfad. Die *Beam-Search* liegt dazwischen. Ein einziger Hyperparameter bestimmt, wie breit sie sucht: die *Beam-Breite* (beam width) $w$. In jedem Schritt behält die Beam-Search die $w$ Präfixe mit dem höchsten Score. Sie beginnt mit den $w$ wahrscheinlichsten ersten Token. In jedem weiteren Schritt erweitert sie jedes verbliebene Präfix um jedes Token des Vokabulars, bewertet alle $w \cdot |\mathcal{V}|$ möglichen Erweiterungen nach ihrer kumulierten Log-Wahrscheinlichkeit und behält die besten $w$ Sequenzen. Mit $w = 1$ erhalten wir die Greedy-Dekodierung. Ist $w$ so groß, dass nie ein Kandidat ausscheidet, ergibt sich die vollständige Suche.
 
 <!--en:831a3bd7-->
 ![Beam-Search mit Beam-Breite 2 und einem Vokabular aus fünf Token. In jedem Schritt wird jedes verbliebene Präfix um jedes Token des Vokabulars erweitert. Nur die beiden Präfixe mit dem höchsten Score bleiben erhalten: hier zunächst $A$ und $C$, dann $AB$ und $CE$ und schließlich $ABD$ und $CED$.](../img/mdl-rnn-beam-tree.svg)
@@ -80,13 +80,13 @@ Gieriges Dekodieren legt sich sofort auf einen Pfad fest, die vollständige Such
 :numref:`fig_beam-search` zeigt drei Schritte der Beam-Search mit $w = 2$ für das Vokabular $\mathcal{V} = \{A, B, C, D, E\}$ aus fünf Token. Den gemeinsamen Prompt lassen wir in der Notation weg. Angenommen, $A$ und $C$ sind die beiden wahrscheinlichsten ersten Token. In Schritt 2 bewerten wir alle zehn Erweiterungen um ein Token $x' \in \mathcal{V}$,
 
 <!--en:da32bd52-->
-und behalten die beiden besten, etwa $AB$ und $CE$. In Schritt 3 wiederholen wir die Erweiterung und behalten $ABD$ und $CED$. Von den $5^3 = 125$ möglichen Sequenzen bewertet die Beam-Search also nur $5 + 10 + 10 = 25$. Allgemein kostet die Erzeugung von $T$ Token $O(w |\mathcal{V}| T)$. Das ist nur das $w$-Fache des Aufwands beim gierigen Dekodieren und exponentiell weniger als bei der vollständigen Suche.
+und behalten die beiden besten, etwa $AB$ und $CE$. In Schritt 3 wiederholen wir die Erweiterung und behalten $ABD$ und $CED$. Von den $5^3 = 125$ möglichen Sequenzen bewertet die Beam-Search also nur $5 + 10 + 10 = 25$. Allgemein kostet die Erzeugung von $T$ Token $O(w |\mathcal{V}| T)$. Das ist nur das $w$-Fache des Aufwands der Greedy-Dekodierung und exponentiell weniger als bei der vollständigen Suche.
 
 <!--en:9ad4f8c0-->
 Darf eine Sequenz durch Ausgabe eines Sequenzendtokens vorzeitig enden, müssen wir beim Vergleich unterschiedlich langer Kandidaten ihre Länge berücksichtigen. Da die Log-Wahrscheinlichkeit jedes Tokens nichtpositiv ist, sinkt die kumulierte Log-Wahrscheinlichkeit mit wachsender Sequenzlänge monoton. Das bevorzugt kurze Hypothesen zu Unrecht. Üblicherweise verwenden wir daher eine *Längennormalisierung* (length normalization) :cite:`Wu.Schuster.Chen.ea.2016`. Für einen Kandidaten, der $T$ Token an ein Präfix der Länge $t_0$ anhängt, berechnen wir den Score gemäß
 
 <!--en:3726c695-->
-Dabei interpoliert der Exponent $\beta$ (typischerweise etwa $0.75$) zwischen der unnormierten Log-Wahrscheinlichkeit ($\beta = 0$) und der mittleren Log-Wahrscheinlichkeit pro Token ($\beta = 1$). Im folgenden Code bezeichnen wir dieses Argument als `alpha`, wie bei :citet:`Wu.Schuster.Chen.ea.2016`.
+Dabei interpoliert der Exponent $\beta$ (meist etwa $0.75$) zwischen der unnormierten Log-Wahrscheinlichkeit ($\beta = 0$) und der mittleren Log-Wahrscheinlichkeit pro Token ($\beta = 1$). Im folgenden Code bezeichnen wir dieses Argument als `alpha`, wie bei :citet:`Wu.Schuster.Chen.ea.2016`.
 
 <!--en:d1f9e36b-->
 Unsere Implementierung von `beam_search` übernimmt abgeschlossene Hypothesen (mit `eos_id` am Ende) unverändert und erweitert nur aktive Präfixe. Dabei können wir Rechenaufwand sparen: Unter den insgesamt besten $w$ Kandidaten können höchstens $w$ Erweiterungen eines einzelnen Präfixes sein. Daher genügen pro aktivem Präfix die besten $w$ Folgetoken. Wir brauchen nicht alle $|\mathcal{V}|$ Erweiterungen zu sortieren.
@@ -95,7 +95,7 @@ Unsere Implementierung von `beam_search` übernimmt abgeschlossene Hypothesen (m
 Dekodieren wir dieselben beiden Prompts mit $w = 1$ (also gierig) und mit $w = 4$. Für die jeweils beste Hypothese geben wir den längennormalisierten Score aus :eqref:`eq_beam-search-score` aus. Da unser Korpus kein Sequenzendtoken besitzt, erreichen alle Kandidaten die Länge 30. Der konstante Nenner $30^{0.75} \approx 12.8$ lässt ihre Rangfolge unverändert.
 
 <!--en:c38b9477-->
-Mit größerer Beam-Breite finden wir im Allgemeinen wahrscheinlichere Fortsetzungen als beim gierigen Dekodieren. Garantiert ist das nicht, denn bei der näherungsweisen Auswahl kann weiterhin ein Präfix ausscheiden, das sich später gelohnt hätte. Eine höhere Wahrscheinlichkeit bedeutet auch nicht automatisch *bessere* Prosa. Bei der offenen Textgenerierung erzeugen große Sprachmodelle mit Beam-Search deutlich mehr Wiederholungen, als sie in menschlichen Texten vorkommen :cite:`Holtzman.Buys.Du.ea.2020`. Diesen Unterschied messen wir in Kürze. Für eng umrissene Aufgaben wie Spracherkennung und maschinelle Übersetzung bleibt die Beam-Search mit mäßiger Breite (typischerweise 4 bis 10) dagegen der Standard :cite:`Sutskever.Vinyals.Le.2014,Wu.Schuster.Chen.ea.2016`.
+Mit größerer Beam-Breite finden wir im Allgemeinen wahrscheinlichere Fortsetzungen als mit der Greedy-Dekodierung. Garantiert ist das nicht, denn bei der näherungsweisen Auswahl kann weiterhin ein Präfix ausscheiden, das sich später gelohnt hätte. Eine höhere Wahrscheinlichkeit bedeutet auch nicht automatisch *bessere* Prosa. Bei der offenen Textgenerierung erzeugen große Sprachmodelle mit Beam-Search deutlich mehr Wiederholungen, als sie in menschlichen Texten vorkommen :cite:`Holtzman.Buys.Du.ea.2020`. Diesen Unterschied messen wir in Kürze. Für eng umrissene Aufgaben wie Spracherkennung und maschinelle Übersetzung bleibt die Beam-Search mit mäßiger Breite (meist 4 bis 10) dagegen der Standard :cite:`Sutskever.Vinyals.Le.2014,Wu.Schuster.Chen.ea.2016`.
 
 <!--en:21d45b56-->
 ## Sampling
@@ -107,7 +107,7 @@ Hat unser Modell eine sinnvolle Verteilung über Fortsetzungen gelernt, ist dire
 Bei der **Temperaturskalierung** teilen wir jedes Logit $o_x$ durch einen positiven Skalar $\tau > 0$, bevor die Softmax-Funktion zum Einsatz kommt:
 
 <!--en:45022ec3-->
-Senken wir $\tau$ unter 1, konzentriert sich die Verteilung stärker auf die wahrscheinlichsten Token (für $\tau \to 0$ ergibt sich im Grenzfall gieriges Dekodieren). Erhöhen wir $\tau$ über 1, wird die Verteilung flacher und nähert sich der Gleichverteilung. Die Temperatur skaliert jedoch die gesamte Verteilung auf dieselbe Weise und ist daher ein grobes Werkzeug: Senken wir die Temperatur der Softmax-Funktion so weit, dass der unzuverlässige Rand kaum noch Gewicht hat, geht zugleich die erwünschte Vielfalt unter den plausiblen Token verloren.
+Senken wir $\tau$ unter 1, konzentriert sich die Verteilung stärker auf die wahrscheinlichsten Token (für $\tau \to 0$ ergibt sich im Grenzfall die Greedy-Dekodierung). Erhöhen wir $\tau$ über 1, wird die Verteilung flacher und nähert sich der Gleichverteilung. Die Temperatur skaliert jedoch die gesamte Verteilung auf dieselbe Weise und ist daher ein grobes Werkzeug: Senken wir die Temperatur der Softmax-Funktion so weit, dass der unzuverlässige Rand kaum noch Gewicht hat, geht zugleich die erwünschte Vielfalt unter den plausiblen Token verloren.
 
 <!--en:26068160-->
 **Top-$k$-Sampling** schneidet nach Rang ab: Wir behalten nur die $k$ wahrscheinlichsten Token, normieren ihre Wahrscheinlichkeiten erneut und ziehen daraus :cite:`Fan.Lewis.Dauphin.2018,Radford.Wu.Child.ea.2019`. Beim **Top-$p$**-Sampling (auch *Nucleus*-Sampling) entscheidet dagegen die kumulierte Wahrscheinlichkeitsmasse. Wir behalten von den wahrscheinlichsten Token gerade so viele, dass ihre Wahrscheinlichkeiten in der Summe mindestens $p$ ergeben (üblich ist $p = 0.9$) :cite:`Holtzman.Buys.Du.ea.2020`. Der Unterschied zählt, weil die Entropie des Modells von Token zu Token stark schwankt. Steht das nächste Wort nahezu fest, lässt ein festes $k = 20$ neunzehn schlechte Kandidaten zu. Passen dagegen Dutzende Wörter gleich gut, kann $k = 20$ die tatsächliche Vielfalt beschneiden. Top-$p$ passt sich dynamisch an: Bei stark konzentrierten Verteilungen schrumpft die Kandidatenmenge, bei flachen wächst sie. Überschreitet schon das wahrscheinlichste Token die Schwelle $p$, kann die Auswahl dennoch zu gierig ausfallen (etwa bei Wahrscheinlichkeit $0.95$ und $p = 0.9$, wenn dadurch ein guter zweiter Kandidat ausscheidet).
@@ -153,7 +153,7 @@ Betrachten wir die Fortsetzungen, die die einzelnen Strategien tatsächlich erze
 Bei $\tau = 0.5$ zieht das Verfahren vorwiegend Token mit hoher Wahrscheinlichkeit. Bei $\tau = 1.0$ werden die Ausgaben merklich vielfältiger und enthalten gelegentlich verstümmelte Wörter. Bei $\tau = 2.0$ ist die Verteilung so flach, dass Token vom Rand die Ausgabe dominieren. Der Text ist dann kein durchgängiges Englisch mehr und enthält sogar Bytefolgen, die keine gültigen UTF-8-Zeichen bilden. Vergleichen wir nun unsere wichtigsten Dekodierstrategien in ihren Standardeinstellungen anhand desselben Prompts.
 
 <!--en:18aaf663-->
-Ein kleines einschichtiges RNN, das nur an einer Novelle trainiert wurde, kann mit keinem Decoder makellose Prosa erzeugen. Auch ist ein einzelnes Sample pro Regel wenig aussagekräftig. Dennoch ist der qualitative Unterschied unverkennbar: Gieriges Dekodieren ist deterministisch und gerät in einen Wiederholungszyklus. Jedes Sampling-Verfahren erzeugt dagegen bei jedem Aufruf neuen Text ohne Schleifen. In der Praxis bringt eine mäßige Temperatur in Verbindung mit Top-$p$ oder Min-$p$ als Abschneideregel Sprachfluss und Vielfalt gut ins Gleichgewicht. Diese Kombination ist der Standard für die offene Textgenerierung.
+Ein kleines einschichtiges RNN, das nur an einer Novelle trainiert wurde, kann mit keinem Decoder makellose Prosa erzeugen. Auch ist ein einzelnes Sample pro Regel wenig aussagekräftig. Dennoch ist der qualitative Unterschied unverkennbar: Die Greedy-Dekodierung ist deterministisch und gerät in einen Wiederholungszyklus. Jedes Sampling-Verfahren erzeugt dagegen bei jedem Aufruf neuen Text ohne Schleifen. In der Praxis bringt eine mäßige Temperatur in Verbindung mit Top-$p$ oder Min-$p$ als Abschneideregel Sprachfluss und Vielfalt gut ins Gleichgewicht. Diese Kombination ist der Standard für die offene Textgenerierung.
 
 <!--en:0e60f4c1-->
 ## Bewertung und Rechenaufwand
@@ -165,10 +165,10 @@ Ein kleines einschichtiges RNN, das nur an einer Novelle trainiert wurde, kann m
 Wie können wir Dekodierstrategien systematisch vergleichen, statt nur einzelne Textpassagen zu begutachten? Die Perplexität beantwortet diese Frage nicht. Sie bewertet das *Modell* anhand menschlicher Texte, die beim Training unberücksichtigt blieben. Welche Dekodierregel wir verwenden, spielt dabei keine Rolle. Würden wir erzeugte Samples anhand ihrer Likelihood unter demselben Modell bewerten, stünde die Maximierung schon durch das Kriterium als Siegerin fest. Beim Sampling nehmen wir aber bewusst Abstriche bei der maximalen Likelihood in Kauf, um Vielfalt zu gewinnen.
 
 <!--en:dd3e4cc7-->
-Automatische Kennzahlen können dennoch bestimmte Schwächen aufdecken. Um Wiederholungen zu messen, verwenden wir *Distinct-3*: Wir teilen die Anzahl unterschiedlicher 3-Gramme durch die Gesamtzahl aller 3-Gramme in einer erzeugten Fortsetzung. Der Wert beträgt 1, wenn keine Folge aus drei Token zweimal vorkommt. Er nähert sich 0, wenn der Text in einen Zyklus gerät. Im Folgenden wählen wir zufällig 20 Präfixe aus je sechs Token aus den Validierungsdaten und erzeugen dazu Fortsetzungen mit je 100 Token. Dafür verwenden wir gieriges Dekodieren, Beam-Search ($w = 4$) und jedes der Sampling-Verfahren. Wir geben sowohl die mittlere Log-Wahrscheinlichkeit pro Token unter dem Modell als auch den Mittelwert von Distinct-3 an.
+Automatische Kennzahlen können dennoch bestimmte Schwächen aufdecken. Um Wiederholungen zu messen, verwenden wir *Distinct-3*: Wir teilen die Anzahl unterschiedlicher 3-Gramme durch die Gesamtzahl aller 3-Gramme in einer erzeugten Fortsetzung. Der Wert beträgt 1, wenn keine Folge aus drei Token zweimal vorkommt. Er nähert sich 0, wenn der Text in einen Zyklus gerät. Im Folgenden wählen wir zufällig 20 Präfixe aus je sechs Token aus den Validierungsdaten und erzeugen dazu Fortsetzungen mit je 100 Token. Dafür verwenden wir Greedy-Dekodierung, Beam-Search ($w = 4$) und jedes der Sampling-Verfahren. Wir geben sowohl die mittlere Log-Wahrscheinlichkeit pro Token unter dem Modell als auch den Mittelwert von Distinct-3 an.
 
 <!--en:853abca4-->
-Die beiden Kennzahlen weisen deutlich in entgegengesetzte Richtungen. Beide Maximierungsstrategien erreichen eine merklich höhere Log-Wahrscheinlichkeit pro Token als jedes Sampling-Verfahren. Dabei liegt die Beam-Search meist knapp vor dem gierigen Dekodieren. Ihre Distinct-3-Werte fallen jedoch stark ab, weil sie die meisten ihrer 3-Gramme wiederholen. Alle vier Sampling-Verfahren erreichen Distinct-3-Werte nahe 1. Damit sehen wir im Kleinen genau den Zielkonflikt zwischen Likelihood und Vielfalt, den :citet:`Holtzman.Buys.Du.ea.2020` beschrieben haben.
+Die beiden Kennzahlen weisen deutlich in entgegengesetzte Richtungen. Beide Maximierungsstrategien erreichen eine merklich höhere Log-Wahrscheinlichkeit pro Token als jedes Sampling-Verfahren. Dabei liegt die Beam-Search meist knapp vor der Greedy-Dekodierung. Ihre Distinct-3-Werte fallen jedoch stark ab, weil sie die meisten ihrer 3-Gramme wiederholen. Alle vier Sampling-Verfahren erreichen Distinct-3-Werte nahe 1. Damit sehen wir im Kleinen genau den Zielkonflikt zwischen Likelihood und Vielfalt, den :citet:`Holtzman.Buys.Du.ea.2020` beschrieben haben.
 
 <!--en:7dceee42-->
 Innerhalb der Sampling-Familie erreichen alle vier Regeln fast die größtmögliche Vielfalt. Die Log-Wahrscheinlichkeit pro Token unterscheidet sie dagegen deutlich. Reines Ancestral Sampling ($\tau = 1$) ergibt die niedrigste mittlere Log-Wahrscheinlichkeit (etwa $-4$ Nat pro Token). Alle drei Verfahren mit abgeschnittener Verteilung erhöhen die Likelihood erheblich, ohne bei Distinct-3 einzubüßen. Wie die zuvor gezählten Kandidaten erwarten lassen, liegt Top-$p$ ($0.9$) dem reinen Sampling am nächsten, weil es die größte Trägermenge behält. Top-$k$ ($20$) und Min-$p$ ($0.05$) schneiden mehr Token ab und steigern die Log-Wahrscheinlichkeit pro Token um etwa ein ganzes Nat. Hier sehen wir direkt, dass das Abschneiden des Randes seinen Zweck erfüllt.
@@ -186,13 +186,13 @@ Wir haben `step_fn` ohne eigenen Zustand implementiert, damit die Funktion jedes
 Konstanter Rechenaufwand und konstanter Speicherbedarf pro erzeugtem Token sind die entscheidenden Effizienzvorteile rekurrenter Sprachmodelle. Zugleich ist der Zustand fester Größe der Flaschenhals unseres Modells: Alles, was es sich vom Präfix merkt, muss in nur 128 Gleitkommazahlen passen (:numref:`subsec_rnn-constant-memory`). Erfasst das Modell in seinen Verteilungen für das nächste Token keine weitreichenden Strukturen, kann ihm keine Dekodierstrategie diese Feinheiten entlocken. Da unsere Decoder das Modell aber ausschließlich als Blackbox behandeln, lassen sich alle hier entwickelten Algorithmen unverändert auf weit leistungsfähigere Modelle übertragen.
 
 <!--en:b8e3a8a0-->
-Damit endet der Teil *Grundlagen* an einer entscheidenden Weggabelung für die Modellarchitektur. Unser RNN sagt Text Token für Token bei konstantem Aufwand vorher, nutzt aber effektiv nur die letzten zwei oder drei Token der Vorgeschichte (:numref:`sec_rnn-scratch`). Da die Gradienten schon nach wenigen Schritten verschwinden (:numref:`sec_bptt`), kann es kaum lernen, wesentlich weiter zurückzugreifen. Von hier aus führen zwei Wege weiter. Der erste behält einen Zustand fester Größe bei und gestaltet die Rekursion so um, dass Gradienten auch über lange Zeiträume erhalten bleiben (:numref:`chap_modern_rnn`). Der zweite verzichtet ganz auf die Kompression auf eine feste Größe. Er behält die Repräsentationen aller früheren Token und gewichtet sie direkt, wobei der Aufwand mit der Sequenzlänge wächst. Dieser *Attention*-Mechanismus (:numref:`chap_attention`) bildet das Herzstück moderner großer Sprachmodelle. Unabhängig von der Architektur lassen sich die Subwort-Tokenizer, die Bewertung in Bit pro Byte und die Dekodieralgorithmen dieses Kapitels direkt übertragen.
+Damit endet der Teil *Grundlagen* an einer entscheidenden Weggabelung für die Modellarchitektur. Unser RNN sagt Text Token für Token bei konstantem Aufwand vorher, nutzt aber faktisch nur die letzten zwei oder drei Token der Vorgeschichte (:numref:`sec_rnn-scratch`). Da die Gradienten schon nach wenigen Schritten verschwinden (:numref:`sec_bptt`), kann es kaum lernen, wesentlich weiter zurückzugreifen. Von hier aus führen zwei Wege weiter. Der erste behält einen Zustand fester Größe bei und gestaltet die Rekursion so um, dass Gradienten auch über lange Zeiträume erhalten bleiben (:numref:`chap_modern_rnn`). Der zweite verzichtet ganz auf die Kompression auf eine feste Größe. Er behält die Repräsentationen aller früheren Token und gewichtet sie direkt, wobei der Aufwand mit der Sequenzlänge wächst. Dieser *Attention*-Mechanismus (:numref:`chap_attention`) bildet das Herzstück moderner großer Sprachmodelle. Unabhängig von der Architektur lassen sich die Subwort-Tokenizer, die Bewertung in Bit pro Byte und die Dekodieralgorithmen dieses Kapitels direkt übertragen.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
 
 <!--en:afbbd661-->
-Bei der Dekodierung entstehen aus den Verteilungen eines Sprachmodells für das jeweils nächste Token konkrete Tokensequenzen. Maximierungsverfahren suchen nach Ausgaben mit hoher Wahrscheinlichkeit. Gieriges Dekodieren trifft in jedem Schritt eine lokale Entscheidung, ist kurzsichtig und gerät in Wiederholungsschleifen. Die Beam-Search verfolgt die besten $w$ Hypothesen mit dem $w$-Fachen des Aufwands. Können Kandidaten vorzeitig enden, verwendet sie eine Längennormalisierung. Ihre Stärke liegt bei eng umrissenen Aufgaben mit wenigen möglichen Ausgaben. Bei der offenen Textgenerierung erhält Sampling die natürliche Vielfalt. Temperaturskalierung (:eqref:`eq_temperature`) und das Abschneiden des Randes mit Top-$k$, Top-$p$ oder Min-$p$ verhindern, dass ein unwahrscheinliches Token vom Rand die rekursive Vorhersage entgleisen lässt. Die erzeugten Texte erreichen bei Distinct-3 die Vielfalt des reinen Samplings und sind zugleich wesentlich wahrscheinlicher. Die Perplexität bewertet das Modell unabhängig vom Decoder. Geben wir den versteckten Zustand eines rekurrenten Netzes weiter, sparen wir uns die Neuberechnung mit Aufwand $O(T^2)$ beim naiven zustandslosen Dekodieren.
+Bei der Dekodierung entstehen aus den Verteilungen eines Sprachmodells für das jeweils nächste Token konkrete Tokensequenzen. Maximierungsverfahren suchen nach Ausgaben mit hoher Wahrscheinlichkeit. Die Greedy-Dekodierung trifft in jedem Schritt eine lokale Entscheidung, ist kurzsichtig und gerät in Wiederholungsschleifen. Die Beam-Search verfolgt die besten $w$ Hypothesen mit dem $w$-Fachen des Aufwands. Können Kandidaten vorzeitig enden, verwendet sie eine Längennormalisierung. Ihre Stärke liegt bei eng umrissenen Aufgaben mit wenigen möglichen Ausgaben. Bei der offenen Textgenerierung erhält Sampling die natürliche Vielfalt. Temperaturskalierung (:eqref:`eq_temperature`) und das Abschneiden des Randes mit Top-$k$, Top-$p$ oder Min-$p$ verhindern, dass ein unwahrscheinliches Token vom Rand die rekursive Vorhersage entgleisen lässt. Die erzeugten Texte erreichen bei Distinct-3 die Vielfalt des reinen Samplings und sind zugleich wesentlich wahrscheinlicher. Die Perplexität bewertet das Modell unabhängig vom Decoder. Geben wir den versteckten Zustand eines rekurrenten Netzes weiter, sparen wir uns die Neuberechnung mit Aufwand $O(T^2)$ beim naiven zustandslosen Dekodieren.
 
 <!--en:2294243a-->
 ## Übungen
@@ -231,7 +231,7 @@ Dekodierung und Textgenerierung<br>**Gierige Suche · Beam-Search und Längennor
 [Motivation und kombinatorischer Suchraum]{.kicker}
 
 <!--en:733a6174-->
-- **Exakte globale Maximierung ist praktisch unmöglich:** Bei unserem BPE-Vokabular mit 1027 Token und einem Horizont von 50 Token gibt es $1027^{50} > 10^{150}$ Fortsetzungen. Kein Decoder kann den gesamten Suchbaum aufzählen.
+- **Exakte globale Maximierung ist praktisch unmöglich:** Beim verwendeten BPE-Vokabular mit 1027 Token und einem Horizont von 50 Token gibt es $1027^{50} > 10^{150}$ Fortsetzungen. Kein Decoder kann den gesamten Suchbaum aufzählen.
 
 <!--en:487ca1bd-->
 - **Das Dilemma zwischen Maximierung und Sampling:** Die gierige Wahl des Maximums führt schnell in deterministische Wiederholungsschleifen. Sampling ohne Abschneiden liefert dagegen auch unwahrscheinliche Token vom Rand der Verteilung, die die rekursive Vorhersage entgleisen lassen.
@@ -258,13 +258,13 @@ Die **Entropie der Zielaufgabe** entscheidet darüber, ob die Suche nach einer w
 [Eine gemeinsame Schnittstelle für alle Decoder]{.kicker}
 
 <!--en:fec58a6a-->
-Jeder Dekodieralgorithmus in diesem Abschnitt greift auf unser trainiertes RNN-Sprachmodell (`RNNLM`, $d = 512, h = 128$, Validierungsperplexität $\approx 60$) ausschließlich über die Blackboxfunktion `step_fn(ids) -> logits` zu. Sie liefert einen eindimensionalen NumPy-Vektor der Länge $|\mathcal{V}| = 1{,}027$:
+Jeder Dekodieralgorithmus in diesem Abschnitt greift auf das trainierte RNN-Sprachmodell (`RNNLM`, $d = 512, h = 128$, Validierungsperplexität $\approx 60$) ausschließlich über die Blackboxfunktion `step_fn(ids) -> logits` zu. Sie liefert einen eindimensionalen NumPy-Vektor der Länge $|\mathcal{V}| = 1{,}027$:
 
 <!--en:b9eb8441-->
 - **Unabhängig von Architektur und Framework:** `step_fn` nimmt eine Liste ganzzahliger Token-IDs entgegen und gibt die Logits für das nächste Token als NumPy-Array zurück. So funktioniert derselbe Decodercode für RNNs, Zustandsraummodelle und Transformer in jedem Framework.
 
 <!--en:6d5809a0-->
-::: {.slide title="Gieriges Dekodieren und seine Kurzsichtigkeit"}
+::: {.slide title="Greedy-Dekodierung und ihre Kurzsichtigkeit"}
 
 <!--en:7e9b065b-->
 [Maximierungsverfahren I: Gierige Suche]{.kicker}
@@ -282,10 +282,10 @@ Jeder Dekodieralgorithmus in diesem Abschnitt greift auf unser trainiertes RNN-S
 [Warum gierige Vorhersagen in Schleifen geraten]{.kicker}
 
 <!--en:6dff4cdc-->
-Gieriges Dekodieren nach `'The Time Traveller'` und `'It seemed to me that'` über jeweils 50 Token zeigt die zweite, noch gravierendere Schwäche: **Wiederholungsschleifen**.
+Die Greedy-Dekodierung über jeweils 50 Token nach `'The Time Traveller'` und `'It seemed to me that'` zeigt die zweite, noch gravierendere Schwäche: **Wiederholungsschleifen**.
 
 <!--en:0beb3d70-->
-- **Deterministische Attraktoren im Zustandsraum:** In einem autoregressiven RNN mit gierigem Dekodieren sind $\mathbf{H}_t = g(\mathbf{H}_{t-1}, x_t)$ und $x_t = \operatorname*{argmax} \mathbf{O}_{t-1}$ deterministische Abbildungen. Gerät die Trajektorie in die Nähe eines versteckten Zustands, den sie wenige Token zuvor durchlaufen hat, kann sie für immer in einem periodischen Grenzzyklus gefangen bleiben.
+- **Deterministische Attraktoren im Zustandsraum:** In einem autoregressiven RNN mit Greedy-Dekodierung sind $\mathbf{H}_t = g(\mathbf{H}_{t-1}, x_t)$ und $x_t = \operatorname*{argmax} \mathbf{O}_{t-1}$ deterministische Abbildungen. Gerät die Trajektorie in die Nähe eines versteckten Zustands, den sie wenige Token zuvor durchlaufen hat, kann sie für immer in einem periodischen Grenzzyklus gefangen bleiben.
 
 <!--en:86dc4ffd-->
 - **Auch bei großen Modellen:** Holtzman et al. (2020) beobachteten dieselbe **Degeneration neuronal erzeugter Texte** bei GPT-2 Large (774 Mio. Parameter), wenn sie offene Texte durch Maximierung der Likelihood dekodierten.
@@ -312,7 +312,7 @@ Die **Beam-Search** mildert die Kurzsichtigkeit der gierigen Suche, indem sie in
 [Vergleich unterschiedlich langer Hypothesen]{.kicker}
 
 <!--en:157714a7-->
-- **Warum die unnormierte Log-Likelihood ($\beta = 0$) kurze Sequenzen bevorzugt:** Jeder Summand $\log P \le 0$ ist nichtpositiv. Mit zusätzlichen Token sinkt die kumulierte Log-Wahrscheinlichkeit monoton, was ein vorzeitiges `<eos>` begünstigt.
+- **Verzerrung zu kurzen Sequenzen bei unnormierter Log-Likelihood ($\beta = 0$):** Jeder Summand $\log P \le 0$ ist nichtpositiv. Mit zusätzlichen Token sinkt die kumulierte Log-Wahrscheinlichkeit monoton, was ein vorzeitiges `<eos>` begünstigt.
 
 <!--en:9943224d-->
 - **Exponent $\beta \in [0, 1]$ zur Interpolation (Wu et al., 2016):** $\beta \approx 0.75$ vermittelt zwischen kumulierter Likelihood und Mittelwert pro Token ($\beta = 1$).
@@ -351,7 +351,7 @@ Pro aktivem Präfix können höchstens $w$ Erweiterungen in der Auswahl bleiben.
 ::: {.slide title="Temperaturskalierung und Entropie der Softmax-Verteilung"}
 
 <!--en:deed951b-->
-[Sampling steuern I: Temperatur]{.kicker}
+[Steuerung des Samplings I: Temperatur]{.kicker}
 
 <!--en:4ddd5f76-->
 Die **Temperaturskalierung** teilt den Logit-Vektor $\mathbf{o} \in \mathbb{R}^{|\mathcal{V}|}$ durch $\tau > 0$, bevor die Softmax-Funktion zum Einsatz kommt:
@@ -366,7 +366,7 @@ Die **Temperaturskalierung** teilt den Logit-Vektor $\mathbf{o} \in \mathbb{R}^{
 ::: {.slide title="Drei Regeln zum Abschneiden des Randes: Top-k, Top-p und Min-p"}
 
 <!--en:d439d5db-->
-[Sampling steuern II: den Rand abschneiden]{.kicker}
+[Steuerung des Samplings II: Abschneiden des Randes]{.kicker}
 
 <!--en:e83c25f2-->
 Beim **Sampling aus abgeschnittenen Verteilungen** bleiben die relativen Gewichte der wahrscheinlichsten Token erhalten. Die Token absteigend sortieren: $P(x_{(1)}) \ge P(x_{(2)}) \ge \cdots \ge P(x_{(|\mathcal{V}|)})$. Alle Wahrscheinlichkeiten jenseits eines Grenzrangs $K$ auf null setzen, die übrigen erneut normieren und daraus ziehen:
@@ -438,10 +438,10 @@ Das Präfix `'The Time Traveller'`, dessen Fortsetzung unsicher ist, mit dem gut
 [Qualitativer Vergleich der rekursiven Vorhersagen]{.kicker}
 
 <!--en:ad606adc-->
-Jeweils 50 Token nach `'The Time Traveller'` durch gieriges Dekodieren, reines Sampling ($\tau = 1$) und die drei Verfahren mit abgeschnittenen Verteilungen erzeugen. Die qualitative Verbesserung ist sofort sichtbar:
+Jeweils 50 Token nach `'The Time Traveller'` durch Greedy-Dekodierung, reines Sampling ($\tau = 1$) und die drei Verfahren mit abgeschnittenen Verteilungen erzeugen. Die qualitative Verbesserung ist sofort sichtbar:
 
 <!--en:16aa8159-->
-- **Aus der Schleife heraus, ohne wirre Token vom Rand:** Gieriges Dekodieren gerät in eine deterministische Schleife. Reines Sampling mit $\tau = 1$ fügt gelegentlich Subwörter unplausibel zusammen. `top-k=20`, `top-p=0.9` und `min-p=0.05` erzeugen jeweils vielfältige Fortsetzungen ohne Schleifen.
+- **Aus der Schleife heraus, ohne wirre Token vom Rand:** Die Greedy-Dekodierung gerät in eine deterministische Schleife. Reines Sampling mit $\tau = 1$ fügt gelegentlich Subwörter unplausibel zusammen. `top-k=20`, `top-p=0.9` und `min-p=0.05` erzeugen jeweils vielfältige Fortsetzungen ohne Schleifen.
 
 <!--en:4978ff99-->
 ::: {.slide title="Likelihood und Vielfalt messen (Distinct-3)"}
@@ -495,7 +495,7 @@ Ein häufiger Fehler bei der Sprachmodellierung besteht darin, Dekodieralgorithm
 ::: {.slide title="Verständnisfragen: Beam-Search, Abschneidegrenzen und Komplexität"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:0cb208d9-->
 Fragen zu Dekodieralgorithmen und ihrem Rechenaufwand:
@@ -513,7 +513,7 @@ Fragen zu Dekodieralgorithmen und ihrem Rechenaufwand:
 ::: {.slide title="Verständnisfragen: Beam-Search, Abschneidegrenzen und Komplexität (Lösungen)"}
 
 <!--en:929b7671-2-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -531,13 +531,13 @@ Fragen zu Dekodieralgorithmen und ihrem Rechenaufwand:
 ::: {.slide title="Zusammenfassung: Dekodierstrategien im Vergleich"}
 
 <!--en:408fcbdb-->
-[Das Wichtigste aus diesem Abschnitt]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:a28594fa-->
 | Strategie | Auswahl- oder Abschneideregel | Wichtigster Hyperparameter | Anpassung an die Verteilungsform | Modellaufrufe pro Schritt | Einsatzgebiet und Schwäche |
 
 <!--en:88b79d39-->
-| **Gieriges Dekodieren** | $x_t = \operatorname*{argmax}_{x} P(x \mid x_{<t})$ | Keiner ($\tau = 0$) | Deterministische Wahl des Maximums | $1$ | Schnelle Baseline, aber kurzsichtig und anfällig für deterministische Wiederholungsschleifen |
+| **Greedy-Dekodierung** | $x_t = \operatorname*{argmax}_{x} P(x \mid x_{<t})$ | Keiner ($\tau = 0$) | Deterministische Wahl des Maximums | $1$ | Schnelle Baseline, aber kurzsichtig und anfällig für deterministische Wiederholungsschleifen |
 
 <!--en:92908a68-->
 | **Beam-Search** | Beste $w$ Präfixe nach $\frac{1}{T^\beta}\sum \log P$ behalten | Breite $w$, Längenexponent $\beta \approx 0.75$ | Verfolgt $w$ Pfade parallel | $w$ | Standard bei eng umrissenen Aufgaben (MT, ASR), weiterhin Schleifen bei offener Textgenerierung |
@@ -549,7 +549,7 @@ Fragen zu Dekodieralgorithmen und ihrem Rechenaufwand:
 ::: {.slide title="Zusammenfassung: Dekodierstrategien im Vergleich (Fortsetzung)"}
 
 <!--en:408fcbdb-2-->
-[Das Wichtigste aus diesem Abschnitt]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:a28594fa-2-->
 | Strategie | Auswahl- oder Abschneideregel | Wichtigster Hyperparameter | Anpassung an die Verteilungsform | Modellaufrufe pro Schritt | Einsatzgebiet und Schwäche |

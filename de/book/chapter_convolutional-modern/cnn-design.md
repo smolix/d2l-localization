@@ -35,7 +35,7 @@ Im Laufe dieses Kapitels haben wir gesehen, wie sich bei modernen CNNs der dreit
 | ResNeXt-50 (:numref:`subsec_resnext`) | 3, 4, 6, 3 | 256, 512, 1024, 2048 | Flaschenhals mit 32 Gruppen |
 
 <!--en:d4ff45dc-->
-| ConvNeXt-T (:numref:`sec_convnext`) | 3, 3, 9, 3 | 96, 192, 384, 768 | tiefenweise $7 \times 7$-Faltung, umgekehrter Flaschenhals |
+| ConvNeXt-T (:numref:`sec_convnext`) | 3, 3, 9, 3 | 96, 192, 384, 768 | tiefenweise $7 \times 7$-Faltung, invertierter Flaschenhals |
 
 <!--en:147fcec6-->
 Der Entwurfsraum *AnyNet* von :citet:`Radosavovic.Kosaraju.Girshick.ea.2020` gibt diesen Gesamtaufbau vor, lässt die Hyperparameter der Stufen aber frei (:numref:`fig_anynet_full`). Der Eingangsteil besteht aus einer einzigen $3 \times 3$-Faltung mit Stride 2 und $c_0 = 32$ Ausgabekanälen, gefolgt von Batchnormalisierung und ReLU. Auf ImageNet liest er RGB-Bilder ein, auf Fashion-MNIST einen einzelnen Grauwertkanal. Der Hauptteil umfasst vier Stufen. Stufe $i$ besteht aus $d_i$ aufeinanderfolgenden ResNeXt-Blöcken (:numref:`fig_resnext_block`). Eine $1 \times 1$-Faltung projiziert $c_i$ Kanäle auf $c_i / b_i$. Eine gruppierte $3 \times 3$-Faltung verarbeitet Gruppen von je $g_i$ Kanälen. Eine zweite $1 \times 1$-Faltung stellt die ursprüngliche Zahl von $c_i$ Kanälen wieder her. Auf jede Faltung folgt eine Batchnormalisierung, und eine Sprungverbindung überbrückt den Block. (Beachten Sie die Notation der Publikation: $b_i$ ist das *Flaschenhalsverhältnis* (bottleneck ratio). Die Flaschenhalsbreite, die wir in :numref:`subsec_resnext` mit $b$ bezeichnet haben, beträgt hier also $c_i / b_i$.) Der erste Block jeder Stufe halbiert die räumliche Auflösung mit Stride 2. Eine $1 \times 1$-Faltung mit Stride 2 übernimmt die Projektion in der Sprungverbindung. Global-Average-Pooling und ein linearer Klassifikator bilden den Kopf.
@@ -59,7 +59,7 @@ Jede Stufe enthält `depth` aufeinanderfolgende Instanzen von `d2l.ResNeXtBlock`
 Wir setzen den Eingangsteil, je eine Stufe pro Tupel `(depth, num_channels, groups, bot_mul)` in `arch` und den Kopf mit globalem Pooling zusammen. Damit ist `AnyNet` vollständig. Wie in :numref:`sec_resnet` verwenden wir für alle Gewichte der Faltungen und linearen Schichten die He-Initialisierung (:numref:`subsec_he_init`). Vor einer Batchnormalisierung verzichten wir bei den Faltungen auf Bias-Terme.
 
 <!--en:8b298540-->
-Wir müssen jedes zufällig gezogene Modell eines Entwurfsraums nach genau demselben Trainingsprotokoll beurteilen. Deshalb definieren wir den Optimierer direkt in `AnyNet`. Wir folgen dem Protokoll von :citet:`Radosavovic.Kosaraju.Girshick.ea.2020` und Rezept A aus :numref:`sec_training_recipes`: SGD mit Momentum 0.9 (:numref:`sec_efficient_cnns`, :numref:`chap_optimization`), gekoppelter Gewichtszerfall (:numref:`sec_weight_decay`) und der im ganzen Kapitel verwendete Kosinusplan mit Aufwärmphase `d2l.cosine_warmup` (:numref:`sec_alexnet`). Während der ersten 10% von `num_steps` steigt die Lernrate auf `lr` und fällt dann entlang einer halben Kosinusperiode auf null. Die Publikation verwendet für 100 Epochen auf ImageNet einen Gewichtszerfall von $5 \times 10^{-5}$. Für unsere kürzeren Läufe auf Fashion-MNIST verwenden wir $10^{-3}$. Dieser Wert erwies sich bei der Abstimmung für `RegNetX32` (:numref:`subsec_regnet`) als der beste und funktionierte für `ResNet18` ebenso gut.
+Wir müssen jedes zufällig gezogene Modell eines Entwurfsraums nach genau demselben Trainingsprotokoll beurteilen. Deshalb definieren wir den Optimierer direkt in `AnyNet`. Wir folgen dem Protokoll von :citet:`Radosavovic.Kosaraju.Girshick.ea.2020` und Rezept A aus :numref:`sec_training_recipes`: SGD mit Momentum 0.9 (:numref:`sec_efficient_cnns`, :numref:`chap_optimization`), gekoppelter Gewichtszerfall (:numref:`sec_weight_decay`) und der im ganzen Kapitel verwendete Kosinusplan mit Aufwärmphase `d2l.cosine_warmup` (:numref:`sec_alexnet`). Während der ersten 10% von `num_steps` steigt die Lernrate auf `lr` und fällt dann entlang einer halben Kosinusperiode auf null. Die Publikation verwendet beim Training über 100 Epochen auf ImageNet einen Gewichtszerfall von $5 \times 10^{-5}$. Für unsere kürzeren Läufe auf Fashion-MNIST verwenden wir $10^{-3}$. Dieser Wert erwies sich bei der Abstimmung für `RegNetX32` (:numref:`subsec_regnet`) als der beste und funktionierte für `ResNet18` ebenso gut.
 
 <!--en:6d5b44d4-->
 Das Argument `weight_decay` eines Keras-Optimierers verkleinert die Gewichte direkt, außerhalb des Momentum-Puffers. `CoupledSGD` addiert wie in :numref:`sec_training_recipes` den Beitrag des Gewichtszerfalls zum Gradienten.
@@ -92,7 +92,7 @@ Unter diesen Annahmen ziehen wir $n$ Netze zufällig aus einem Raum, trainieren 
 Je höher und je weiter links die Verteilungsfunktion ansteigt, desto mehr genaue Netze enthält der Raum anteilig. Liegt die Verteilungsfunktion eines Raums durchgehend oberhalb der eines anderen, hält ein zufällig gezogenes Modell aus dem ersten Raum jede Fehlerschwelle mit höherer Wahrscheinlichkeit ein. Das gilt selbst dann, wenn beide Räume zufällig dasselbe beste Modell enthalten.
 
 <!--en:1d6667d3-->
-Mit diesem Ansatz zogen :citet:`Radosavovic.Kosaraju.Girshick.ea.2020` aus jedem Raum 500 Netze mit je rund 400 Millionen Multiplikationsadditionen (400 MFLOPs). Sie trainierten jedes Netz 10 Epochen auf ImageNet und zeichneten die Verteilungsfunktionen in :numref:`fig_regnet-fig`. Ausgehend vom uneingeschränkten Raum AnyNetX$_A$ grenzten sie den Raum mit jeder weiteren Regel ein. Zunächst gaben sie allen vier Stufen dasselbe Flaschenhalsverhältnis $b$ vor (AnyNetX$_B$), anschließend auch dieselbe Gruppenbreite $g$ (AnyNetX$_C$). Die Fehlerverteilung blieb unverändert (mittlerer Fehler rund 49%). Schon das ist ein großer Gewinn: 6 der 16 freien Hyperparameter entfallen ohne Einbuße an Genauigkeit. Die größte Verbesserung bringt eine Nebenbedingung für die *Stufenbreiten*. Fordern wir monoton wachsende Breiten ($c_{i+1} \geq c_i$), sinkt der mittlere Fehler der Population um volle sechs Prozentpunkte auf rund 43%. Bei konstanten Breiten steigt er auf 56%, bei abnehmenden auf 63%. Monoton wachsende Tiefen ($d_{i+1} \geq d_i$) senken ihn um einen weiteren halben Prozentpunkt. Konstante oder abnehmende Tiefen schneiden schlechter ab.
+Mit diesem Ansatz zogen :citet:`Radosavovic.Kosaraju.Girshick.ea.2020` aus jedem Raum 500 Netze mit je rund 400 Millionen Multiplikationsadditionen (400 MFLOPs). Sie trainierten jedes Netz 10 Epochen auf ImageNet und zeichneten die Verteilungsfunktionen in :numref:`fig_regnet-fig`. Ausgehend vom uneingeschränkten Raum AnyNetX$_A$ grenzten sie den Raum mit jeder weiteren Regel ein. Zunächst gaben sie allen vier Stufen dasselbe Flaschenhalsverhältnis $b$ vor (AnyNetX$_B$), anschließend auch dieselbe Gruppenbreite $g$ (AnyNetX$_C$). Die Fehlerverteilung blieb unverändert (mittlerer Fehler rund 49%). Schon das ist ein großer Gewinn: 6 der 16 freien Hyperparameter entfallen ohne Genauigkeitsverlust. Die größte Verbesserung bringt eine Nebenbedingung für die *Stufenbreiten*. Fordern wir monoton wachsende Breiten ($c_{i+1} \geq c_i$), sinkt der mittlere Fehler der Population um volle sechs Prozentpunkte auf rund 43%. Bei konstanten Breiten steigt er auf 56%, bei abnehmenden auf 63%. Monoton wachsende Tiefen ($d_{i+1} \geq d_i$) senken ihn um einen weiteren halben Prozentpunkt. Konstante oder abnehmende Tiefen schneiden schlechter ab.
 
 <!--en:f3c273f3-->
 ![Verteilungsfunktionen der Fehler in den Entwurfsräumen, übernommen aus :citet:`Radosavovic.Kosaraju.Girshick.ea.2020`. Aus jedem Raum wurden 500 Netze mit jeweils rund 400 Millionen Multiplikationsadditionen gezogen und je 10 Epochen auf ImageNet trainiert. Die Legenden geben den kleinsten und den mittleren Top-1-Fehler in Prozent an. Mit $w_i$ bezeichnet die Publikation die Breite $c_i$. Oben: gemeinsames Flaschenhalsverhältnis für alle Stufen (AnyNetX$_B$) im Vergleich zu frei wählbaren Verhältnissen (AnyNetX$_A$), danach zusätzlich eine gemeinsame Gruppenbreite (AnyNetX$_C$). Unten: zunehmende, konstante oder abnehmende Breiten von Stufe zu Stufe, danach die entsprechenden Verläufe für die Tiefen im Raum mit zunehmenden Breiten (AnyNetX$_D$).](../img/regnet-fig.png)
@@ -158,7 +158,7 @@ Die Ausgabe von `layer_summary` bestätigt, dass die räumliche Auflösung stufe
 Zählen wir die Rechenoperationen wie in :numref:`sec_alexnet`, so benötigt `RegNetX32` 112 Millionen Multiplikationsadditionen pro $96 \times 96$-Bild. Das ist kaum mehr als ein Drittel der 319 Millionen von ResNet-18.
 
 <!--en:5c0758b0-->
-Trainieren wir `RegNetX32` auf $96 \times 96$ großen Bildern von Fashion-MNIST für 10 Epochen mit einer Batchgröße von 128. Wir verwenden den SGD-Optimierer mit Momentum aus `AnyNet` mit einer maximalen Lernrate von 0.1 und einer Aufwärmphase von einer Epoche.
+Trainieren wir `RegNetX32` auf $96 \times 96$ großen Bildern von Fashion-MNIST über 10 Epochen mit einer Batchgröße von 128. Wir verwenden den SGD-Optimierer mit Momentum aus `AnyNet` mit einer maximalen Lernrate von 0.1 und einer Aufwärmphase von einer Epoche.
 
 <!--en:8a4c475c-->
 Nach den 10 Trainingsepochen ermitteln wir mit `d2l.num_params(model)` die gesamte Parameteranzahl von `RegNetX32`. Wir geben sie zusammen mit der abschließenden Validierungsgenauigkeit `trainer.history["val_acc"][-1]` aus.
@@ -167,7 +167,7 @@ Nach den 10 Trainingsepochen ermitteln wir mit `d2l.num_params(model)` die gesam
 Für einen kontrollierten Vergleich trainieren wir ResNet-18 mit genau demselben Optimierer aus `AnyNet`. Auch ResNet-18 gliedert sich in Eingangsteil, Hauptteil und Kopf. Deshalb leiten wir eine Klasse von `AnyNet` ab und überschreiben `stem` und `stage` mithilfe von `d2l.Residual` (:numref:`sec_resnet`). Für jede Stufe übergeben wir `(depth, width, stride)`.
 
 <!--en:a941e187-->
-Nun trainieren wir `ResNet18` für 10 Epochen auf genau denselben Daten.
+Nun trainieren wir `ResNet18` über 10 Epochen auf genau denselben Daten.
 
 <!--en:85bd46bd-->
 Wie zuvor geben wir `d2l.num_params(model)` und die abschließende Validierungsgenauigkeit `trainer.history["val_acc"][-1]` aus. So können wir `ResNet18` direkt mit `RegNetX32` vergleichen.
@@ -188,7 +188,7 @@ Beide Architekturen erreichen am Ende eine Validierungsgenauigkeit von rund 94% 
 ## Zusammenfassung
 
 <!--en:8710da22-->
-Beim Vergleich von *Entwurfsräumen* untersuchen wir Architekturen anhand von Fehlerverteilungen ganzer Populationen. Dazu ziehen wir Netze aus einem parametrisierten Schema (`AnyNet`), statt uns auf einzelne Punktschätzungen zu stützen. Für jeden Raum wurden 500 Netze kurz auf ImageNet trainiert. Ein gemeinsames Flaschenhalsverhältnis $b$ und eine gemeinsame Gruppenbreite $g$ für alle Stufen kosten keine Genauigkeit. Fordern wir außerdem monoton wachsende Stufenbreiten ($u_j = u_0 + a j$, zu einer Treppe quantisiert) und Stufentiefen, sinkt der mittlere Fehler der Population von 49% auf 43%. So ergibt sich die RegNetX-Familie. Auf Fashion-MNIST erreicht `RegNetX32` wie ResNet-18 rund 94% Genauigkeit, benötigt dafür aber weniger als 5% seiner Parameter und ein Drittel seiner Multiplikationsadditionen. Das gesamte Kapitel zeigt, worauf moderne Grundnetze für die Bildverarbeitung aufbauen: auf wenigen strukturellen Bausteinen (wiederholbaren Blöcken, Normalisierung der Aktivierungen und Sprungverbindungen in Residualblöcken) und auf der konsequenten Unterscheidung zwischen Verbesserungen durch die Architektur und Verbesserungen durch das Trainingsrezept.
+Beim Vergleich von *Entwurfsräumen* untersuchen wir Architekturen anhand von Fehlerverteilungen ganzer Populationen. Dazu ziehen wir Netze aus einem parametrisierten Schema (`AnyNet`), statt uns auf einzelne Punktschätzungen zu stützen. Für jeden Raum wurden 500 Netze kurz auf ImageNet trainiert. Ein gemeinsames Flaschenhalsverhältnis $b$ und eine gemeinsame Gruppenbreite $g$ für alle Stufen kosten keine Genauigkeit. Fordern wir außerdem monoton wachsende Stufenbreiten ($u_j = u_0 + a j$, zu einer Treppe quantisiert) und Stufentiefen, sinkt der mittlere Fehler der Population von 49% auf 43%. So ergibt sich die RegNetX-Familie. Auf Fashion-MNIST erreicht `RegNetX32` wie ResNet-18 rund 94% Genauigkeit, benötigt dafür aber weniger als 5% seiner Parameter und ein Drittel seiner Multiplikationsadditionen. Das gesamte Kapitel zeigt, worauf moderne Grundarchitekturen für die Bildverarbeitung aufbauen: auf wenigen strukturellen Bausteinen (wiederholbaren Blöcken, Normalisierung der Aktivierungen und Sprungverbindungen in Residualblöcken) und auf der konsequenten Unterscheidung zwischen Verbesserungen durch die Architektur und Verbesserungen durch das Trainingsrezept.
 
 <!--en:2294243a-->
 ## Übungen
@@ -219,7 +219,7 @@ Beim Vergleich von *Entwurfsräumen* untersuchen wir Architekturen anhand von Fe
 <!--en:3c984cf9-->
 1. [extended] **Ein Entwurfsraum für ConvNeXt.** ● Bauen Sie einen AnyNet-Entwurfsraum für zweistufige Netze mit `ConvNeXtBlock` (:numref:`sec_convnext`, ergänzen Sie das Expansionsverhältnis $t \in \{2, 4\}$ als Argument). Verwenden Sie dazu den Eingangsteil und die Downsampling-Schichten von `ConvNeXt`. Ziehen Sie Stufentiefen $d_i \in \{1, 2, 4\}$ und Breiten $c_i \in \{32, 64, 128\}$.
     1. Welche der vier Freiheitsgrade pro AnyNet-Stufe ($d_i, c_i, g_i, b_i$) haben eine direkte Entsprechung in `ConvNeXtBlock`? Welche sind durch die tiefenweise Separierbarkeit festgelegt?
-    1. Ziehen Sie 16 Netze aus dem uneingeschränkten Raum, 16 mit gemeinsamem Expansionsverhältnis $t_1 = t_2$ und 16 unter den Nebenbedingungen $c_1 \le c_2$ und $d_1 \le d_2$. Trainieren Sie jedes Netz für 2 Epochen auf $96 \times 96$ großen Bildern von Fashion-MNIST. Zeichnen Sie die drei empirischen Verteilungsfunktionen der Fehler :eqref:`eq_edf` und prüfen Sie, welche RegNet-Prinzipien auch für ConvNeXt-Blöcke gelten.
+    1. Ziehen Sie 16 Netze aus dem uneingeschränkten Raum, 16 mit gemeinsamem Expansionsverhältnis $t_1 = t_2$ und 16 unter den Nebenbedingungen $c_1 \le c_2$ und $d_1 \le d_2$. Trainieren Sie jedes Netz über 2 Epochen auf $96 \times 96$ großen Bildern von Fashion-MNIST. Zeichnen Sie die drei empirischen Verteilungsfunktionen der Fehler :eqref:`eq_edf` und prüfen Sie, welche RegNet-Prinzipien auch für ConvNeXt-Blöcke gelten.
    :exlabel:`ex_cnn-design-convnext-space`
 
 <!--en:31f866eb-->
@@ -268,7 +268,7 @@ Das *AnyNet*-Schema gibt den Aufbau aus Eingangsteil, Hauptteil und Kopf vor. F�
 - **$1.8 \times 10^{18}$ mögliche Modelle:** Für $d_i \le 16$ und $c_i \le 1024$ (Breiten als Vielfache von 8) ergeben sich $(16 \cdot 128 \cdot 3 \cdot 6)^4 \approx 1.8 \times 10^{18}$ verschiedene Architekturen.
 
 <!--en:eed2b063-->
-::: {.slide title="Implementierung des parametrisierten AnyNet-Grundnetzes"}
+::: {.slide title="Implementierung der parametrisierten AnyNet-Grundarchitektur"}
 
 <!--en:30e13891-->
 [Modulares Codeschema]{.kicker}
@@ -439,7 +439,7 @@ Fragen zu Entwurfsräumen und zur Parametrisierung von RegNet:
 **Lösungen:**
 
 <!--en:d3a65c3a-->
-1. **Stufe 1:** $64 / 16 = \mathbf{4\text{ groups}}$. **Stufe 2:** $160 / 16 = \mathbf{10\text{ groups}}$. Bei konstanter Gruppenbreite $g = 16$ wächst die Anzahl paralleler Gruppen (Kardinalität) proportional zur Stufenbreite.
+1. **Stufe 1:** $64 / 16 = \mathbf{4\text{ groups}}$. **Stufe 2:** $160 / 16 = \mathbf{10\text{ groups}}$. Bei konstanter Gruppenbreite $g = 16$ wächst die Anzahl paralleler Gruppen (Mächtigkeit) proportional zur Stufenbreite.
 
 <!--en:8b6e7bac-->
 2. $u_2 = 24 + 36(2) = 96$. Wegen $\log(96/24) / \log(2.5) = \log(4) / \log(2.5) \approx 1.386 / 0.916 \approx 1.513$ ergibt das Runden den Stufenindex $s_2 = \mathbf{2}$ und die quantisierte Breite $\tilde{u}_2 = 24 \times 2.5^2 = \mathbf{150}$. Auf das nächste Vielfache von 8 gerundet beträgt sie $152$.
@@ -463,7 +463,7 @@ Fragen zu Entwurfsräumen und zur Parametrisierung von RegNet:
 | **Empirische Verteilungsfunktion der Fehler** | $\hat{F}(e) = \frac{1}{n}\sum_{j=1}^n \mathbf{1}(e_j \le e)$ für $n=500$ Modelle mit vergleichbaren FLOPs | Bewertet ganze Verteilungen von Architekturen. Das beste Einzelmodell unterliegt Zufallsschwankungen |
 
 <!--en:d75d9eb7-->
-| **Gemeinsame Werte für $b$ und $g$ ($\text{AnyNetX}_C$)** | $b_i = b$ und $g_i = g$ für alle 4 Stufen ($16 \to 10$ freie Parameter) | **Keine Einbuße an Genauigkeit** ($49.4\%$ mittlerer Fehler), halbiert die Komplexität der Hyperparametersuche |
+| **Gemeinsame Werte für $b$ und $g$ ($\text{AnyNetX}_C$)** | $b_i = b$ und $g_i = g$ für alle 4 Stufen ($16 \to 10$ freie Parameter) | **Kein Genauigkeitsverlust** ($49.4\%$ mittlerer Fehler), halbiert die Komplexität der Hyperparametersuche |
 
 <!--en:218037fe-->
 | **Monotone Stufen ($\text{AnyNetX}_E$)** | Monoton wachsende Breiten $c_{i+1} \ge c_i$ und Tiefen $d_{i+1} \ge d_i$ | Senkung des mittleren ImageNet-Fehlers um **rund 6 Prozentpunkte** ($49\% \to 43\%$), Gewinn auf dem einfachen Fashion-MNIST-Datensatz $<1$ Prozentpunkt |

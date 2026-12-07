@@ -5,13 +5,13 @@
 Angenommen, wir ziehen einen 100-dimensionalen Zufallsvektor $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ und geben ihn in ein neuronales Netz $G(\mathbf{z})$ ein, um ein Bild zu erzeugen. Ein solches Generatornetz lässt sich in wenigen Zeilen Code schreiben. Die Schwierigkeit liegt im Training. Klassifikatoren und autoregressive Sprachmodelle maximieren die Log-Likelihood der beobachteten Labels oder Token. Ein direkter Generator definiert dagegen eine implizite Verteilung über Bilder, ohne eine explizite Dichte $q(\mathbf{x})$ anzugeben, die wir maximieren könnten. Wie trainieren wir ein generatives Modell, aus dem wir Samples ziehen können, dessen Likelihood wir aber nicht auswerten können?
 
 <!--en:9cc971e5-->
-Wir haben bereits gesehen, wie ein Klassifikator zwei Verteilungen allein anhand von Samples vergleichen kann. Zur Korrektur der Kovariatenverschiebung in :numref:`subsec_covariate-shift-correction` haben wir einen binären Klassifikator trainiert, der Trainingseingaben von Testeingaben unterscheidet. Sein optimaler Logit ergab den Logarithmus des Dichteverhältnisses der beiden Verteilungen. :citet:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` machten aus diesem Vergleich zweier Stichproben ein Trainingsprinzip für generative Modelle. In einem *generativen adversarialen Netz* (generative adversarial network, GAN) lernt ein *Diskriminator* (oder *Kritiker*) $D$, echte Daten von erzeugten Samples zu unterscheiden. Zugleich lernt der *Generator* $G$, Samples zu erzeugen, die der Diskriminator nicht von echten Daten unterscheiden kann. An den Gradienten des Diskriminators erkennt der Generator, wo seine Samples im Vergleich zur Datenverteilung zu häufig oder zu selten vorkommen. Dazu müssen wir keine der beiden Dichten explizit angeben.
+Wir haben bereits gesehen, wie ein Klassifikator zwei Verteilungen allein anhand von Samples vergleichen kann. Zur Korrektur der Kovariatenverschiebung in :numref:`subsec_covariate-shift-correction` haben wir einen binären Klassifikator trainiert, der Trainingseingaben von Testeingaben unterscheidet. Sein optimales Logit ergab den Logarithmus des Dichteverhältnisses der beiden Verteilungen. :citet:`Goodfellow.Pouget-Abadie.Mirza.ea.2014` machten aus diesem Vergleich zweier Stichproben ein Trainingsprinzip für generative Modelle. In einem *generativen adversarialen Netz* (generative adversarial network, GAN) lernt ein *Diskriminator* (oder *Kritiker*) $D$, echte Daten von erzeugten Samples zu unterscheiden. Zugleich lernt der *Generator* $G$, Samples zu erzeugen, die der Diskriminator nicht von echten Daten unterscheiden kann. An den Gradienten des Diskriminators erkennt der Generator, wo seine Samples im Vergleich zur Datenverteilung zu häufig oder zu selten vorkommen. Dazu müssen wir keine der beiden Dichten explizit angeben.
 
 <!--en:3a0ca300-->
 Diffusionsmodelle und Flow-Matching-Modelle (:numref:`chap_diffusion`) haben eigenständige GANs bei der Bilderzeugung für allgemeine Zwecke weitgehend abgelöst. Dennoch bleiben adversariale Zielfunktionen ein zentraler Bestandteil moderner generativer Systeme. Mit ihnen trainiert man die latenten Autoencoder, auf denen Modelle für latente Diffusion beruhen, ebenso wie neuronale Audio-Vocoder und Einschrittgeneratoren, die durch Destillation aus mehrstufigen Diffusionsmodellen entstehen.
 
 <!--en:97299268-->
-In diesem Kapitel entwickeln wir die adversariale Modellierung in drei Schritten. Wir beginnen mit Zielfunktionen und Divergenzen. In :numref:`sec_basic_gan` leiten wir den optimalen Diskriminator für den logarithmischen Verlust, die zugehörige Jensen-Shannon-Divergenz und den nicht sättigenden Generatorverlust her. In :numref:`sec_gan_objectives` verallgemeinern wir diesen Ansatz auf $f$-Divergenzen und integrale Wahrscheinlichkeitsmetriken (Maximum Mean Discrepancy und Wasserstein-1-Distanz). In :numref:`sec_gan_relativistic` führen wir relativistische Kritiker für paarweise Vergleiche (RpGAN) auf Grundlage des Bradley-Terry-Rankings ein. Anschließend untersuchen wir in :numref:`sec_gan_convergence` die Minimax-Trainingsdynamik am Dirac-GAN. Wir zeigen, warum unregularisierte Updates auf Kreisbahnen oder spiralförmig nach außen führen und wie um null zentrierte Gradientenstrafterme ($R_1$ und $R_2$) das Trainingsverfahren von R3GAN stabilisieren :cite:`Huang.Gokaslan.Kuleshov.ea.2024`. In :numref:`sec_dcgan` und :numref:`sec_gan_conditional` skalieren wir konvolutionäre und durch Projektion konditionierte Architekturen für die Bilderzeugung. Zur Bewertung verwenden wir Metriken im Merkmalsraum (FID, KID sowie $k$-NN-Präzision und -Trefferquote). Schließlich erklärt :numref:`sec_gan_beyond`, wie adversariale Kritiker bei der Diffusionsdestillation, bei Bildtokenisierern und bei Sprach-Vocodern die Unschärfe verhindern, die durch den bedingten Mittelwert entsteht.
+In diesem Kapitel entwickeln wir die adversariale Modellierung in drei Schritten. Wir beginnen mit Zielfunktionen und Divergenzen. In :numref:`sec_basic_gan` leiten wir den optimalen Diskriminator für den logarithmischen Verlust, die zugehörige Jensen-Shannon-Divergenz und den nicht sättigenden Generatorverlust her. In :numref:`sec_gan_objectives` verallgemeinern wir diesen Ansatz auf $f$-Divergenzen und integrale Wahrscheinlichkeitsmetriken (Maximum Mean Discrepancy und Wasserstein-1-Abstand). In :numref:`sec_gan_relativistic` führen wir relativistische Kritiker für paarweise Vergleiche (RpGAN) auf Grundlage des Bradley-Terry-Rankings ein. Anschließend untersuchen wir in :numref:`sec_gan_convergence` die Minimax-Trainingsdynamik am Dirac-GAN. Wir zeigen, warum unregularisierte Updates auf Kreisbahnen oder spiralförmig nach außen führen und wie um null zentrierte Gradientenstrafterme ($R_1$ und $R_2$) das Trainingsverfahren von R3GAN stabilisieren :cite:`Huang.Gokaslan.Kuleshov.ea.2024`. In :numref:`sec_dcgan` und :numref:`sec_gan_conditional` skalieren wir konvolutionäre und durch Projektion konditionierte Architekturen für die Bilderzeugung. Zur Bewertung verwenden wir Metriken im Merkmalsraum (FID, KID sowie $k$-NN-Präzision und -Trefferquote). Schließlich erklärt :numref:`sec_gan_beyond`, wie adversariale Kritiker bei der Diffusionsdestillation, bei Bildtokenizern und bei Sprachvocodern die Unschärfe verhindern, die durch den bedingten Mittelwert entsteht.
 
 <!--en:5f1d3268-->
 ## Notation {.unnumbered}
@@ -71,13 +71,13 @@ Generative adversariale Netze<br>**Implizite Dichteschätzung · Minimax-Spiele 
 [Das Grundproblem]{.kicker}
 
 <!--en:42ff4ccf-->
-Ein **impliziter Generator** zieht einen latenten Vektor $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_{d_z})$ ($d_z = 100$) und erzeugt in einem einzigen Vorwärtsdurchlauf ein Bild $\mathbf{x}' = G(\mathbf{z}) \in \mathbb{R}^{d_x}$. Damit ist ein Sampling-Verfahren gegeben, aber keine praktisch berechenbare Dichte $q(\mathbf{x})$, die wir maximieren könnten.
+Ein **impliziter Generator** zieht einen latenten Vektor $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_{d_z})$ ($d_z = 100$) und erzeugt in einem einzigen Vorwärtsdurchlauf ein Bild $\mathbf{x}' = G(\mathbf{z}) \in \mathbb{R}^{d_x}$. Damit ist ein Sampling-Verfahren gegeben, aber keine praktisch berechenbare Dichte $q(\mathbf{x})$, die sich direkt maximieren ließe.
 
 <!--en:65e2309c-->
-- **Niedrigdimensionale Mannigfaltigkeit als Träger:** Bilden wir $100$ latente Koordinaten auf $784$ Pixel (Fashion-MNIST) oder $12{,}288$ Pixel ($64 \times 64$ RGB) ab, konzentrieren sich die erzeugten Samples auf einer dünnen Fläche. Ihre Verteilung hat keine Lebesgue-Dichte.
+- **Niedrigdimensionale Mannigfaltigkeit als Träger:** Die Abbildung von $100$ latenten Koordinaten auf $784$ Pixel (Fashion-MNIST) oder $12{,}288$ Pixel ($64 \times 64$ RGB) konzentriert die erzeugten Samples auf einer dünnen Fläche. Ihre Verteilung hat keine Lebesgue-Dichte.
 
 <!--en:885abde9-->
-- **Warum die Likelihood täuschen kann (Theis et al., 2016):** Mischen wir die wahre Dichte mit $99\%$ Rauschen, so erfüllt die Mischung $\tilde{p} = 0.01\,p_{\textrm{data}} + 0.99\,p_{\textrm{noise}}$ die Ungleichung $\log \tilde{p}(\mathbf{x}) \ge \log p_{\textrm{data}}(\mathbf{x}) - \log 100$. Die Log-Likelihood liegt damit höchstens $4.6$ Nat unter dem Optimum (bei Bildern geht es um Tausende Nat), obwohl der Generator zu $99\%$ reines Rauschen liefert.
+- **Warum die Likelihood täuschen kann (Theis et al., 2016):** Für eine Mischung der wahren Dichte mit $99\%$ Rauschen, $\tilde{p} = 0.01\,p_{\textrm{data}} + 0.99\,p_{\textrm{noise}}$, gilt $\log \tilde{p}(\mathbf{x}) \ge \log p_{\textrm{data}}(\mathbf{x}) - \log 100$. Die Log-Likelihood liegt damit höchstens $4.6$ Nat unter dem Optimum (bei Bildern geht es um Tausende Nat), obwohl der Generator zu $99\%$ reines Rauschen liefert.
 
 <!--en:c68320d4-->
 - **Grundidee:** An die Stelle der Likelihood-Auswertung tritt ein erlernter **Zweistichproben-Kritiker** $D$, der die erzeugten Samples direkt beurteilt.
@@ -95,7 +95,7 @@ Goodfellow et al. (2014) machten die binäre Klassifikation zweier Stichproben z
 - **Ausgewogenes Zweistichprobenspiel:** Echte Samples $x \sim p$ erhalten das Label $y = 1$, erzeugte Samples $x' = G(z) \sim q$ das Label $y = 0$. Beide Klassen haben die A-priori-Wahrscheinlichkeit $\frac{1}{2}$.
 
 <!--en:798e5da2-->
-- **Der optimale Kritiker liefert das logarithmierte Dichteverhältnis:** Minimieren wir den binären logarithmischen Verlust, erhalten wir die A-posteriori-Wahrscheinlichkeit nach Bayes $\sigma(D^\star(x)) = \frac{p(x)}{p(x) + q(x)}$. Damit ergibt sich der optimale Logit als
+- **Der optimale Kritiker liefert das logarithmierte Dichteverhältnis:** Minimierung des binären logarithmischen Verlusts liefert die A-posteriori-Wahrscheinlichkeit nach Bayes $\sigma(D^\star(x)) = \frac{p(x)}{p(x) + q(x)}$. Damit ergibt sich das optimale Logit als
   $$D^\star(x) = \log \frac{p(x)}{q(x)} = \lambda(x)$$
 
 <!--en:88707ffb-->
@@ -138,10 +138,10 @@ Goodfellow et al. (2014) machten die binäre Klassifikation zweier Stichproben z
 [Roter Faden]{.kicker}
 
 <!--en:2d86ef20-->
-- **Zweidimensionale Gauß-Verteilungen und Mischungen mit bekannter Dichte (§{sec_basic_gan}–§{num:sec_gan_relativistic}):** Vergleichen Sie die Logits des Kritikers mit dem analytischen Wert $\lambda(x) = \log(p(x)/q(x))$. Messen Sie anhand der exakten Werte von $D_{\textrm{KL}}(q \,\|\, p)$ und $\mathrm{JS}(p, q)$ in Nat, wie gut der Generator die Datenverteilung trifft.
+- **Zweidimensionale Gauß-Verteilungen und Mischungen mit bekannter Dichte (§{sec_basic_gan}–§{num:sec_gan_relativistic}):** Vergleich der Logits des Kritikers mit dem analytischen Wert $\lambda(x) = \log(p(x)/q(x))$ und Messung der Anpassungsgüte des Generators anhand der exakten Werte von $D_{\textrm{KL}}(q \,\|\, p)$ und $\mathrm{JS}(p, q)$ in Nat.
 
 <!--en:ea8a9616-->
-- **25 Gauß-Verteilungen im $5 \times 5$-Raster (§{sec_gan_convergence}):** Prüfen Sie getrennt, ob paarweises Ranking oder die Gradientenstrafterme $R_1 + R_2$ den Modusausfall verhindern.
+- **25 Gauß-Verteilungen im $5 \times 5$-Raster (§{sec_gan_convergence}):** Trennt den Einfluss von paarweisem Ranking und den Gradientenstraftermen $R_1 + R_2$ auf die Vermeidung von Modusausfall.
 
 <!--en:4e8f8ee1-->
 - **Bilderzeugung und bedingte Bilderzeugung (§{sec_basic_gan}, §{sec_dcgan}–§{num:sec_gan_conditional}):** Fashion-MNIST ($28 \times 28$), Pokémon-Sprites ($64 \times 64$) und CIFAR-10 mit 10 Klassen ($32 \times 32$).
@@ -153,13 +153,13 @@ Goodfellow et al. (2014) machten die binäre Klassifikation zweier Stichproben z
 ::: {.slide title="Verständnisfragen zur adversarialen Modellierung"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:d36a1bfa-->
 Prüfen Sie Ihre Intuition anhand dreier grundlegender Szenarien aus dem Kapitelüberblick.
 
 <!--en:ba1c76c2-->
-1. **Den Logit eines optimalen Kritikers deuten:** Ein optimaler Kritiker für den logarithmischen Verlust liefert $D^\star(x_1) = 1.2$ am Punkt $x_1$ und $D^\star(x_2) = -2.0$ am Punkt $x_2$. Wie groß ist das Dichteverhältnis $p(x)/q(x)$ an den beiden Punkten? In der Nähe welches Punktes sollte der Generator die Dichte seiner Samples verringern?
+1. **Das Logit eines optimalen Kritikers deuten:** Ein optimaler Kritiker für den logarithmischen Verlust liefert $D^\star(x_1) = 1.2$ am Punkt $x_1$ und $D^\star(x_2) = -2.0$ am Punkt $x_2$. Wie groß ist das Dichteverhältnis $p(x)/q(x)$ an den beiden Punkten? In der Nähe welches Punktes sollte der Generator die Dichte seiner Samples verringern?
 
 <!--en:97370dc0-->
 2. **Drei Fehlerbilder erkennen:** Beim Training beobachten Sie Folgendes. (a) Die erzeugten Samples liegen weit von den Daten entfernt, und die Generatorgradienten sind fast null. (b) Beide Verluste bleiben nahe ihren Gleichgewichtswerten, während die erzeugten Samples auf einer geschlossenen Bahn kreisen. (c) Fordern Sie einen *„Vogel“* an, erhalten Sie jedes Mal genau denselben typischen Vogel. Welcher Mechanismus aus diesem Kapitel hilft bei welchem Symptom?
@@ -183,7 +183,7 @@ Prüfen Sie Ihre Intuition anhand dreier grundlegender Szenarien aus dem Kapitel
 - **Zwei Stichproben und logarithmiertes Dichteverhältnis:** Echte Samples $x \sim p$ und erzeugte Samples $x' = G(z) \sim q$ bilden die gleichgewichtete Mischung $m = \frac{1}{2}(p + q)$. Der optimale Zielwert für den Kritiker ist $\lambda(x) = \log(p(x)/q(x))$, die A-posteriori-Wahrscheinlichkeit nach Bayes beträgt $\eta(x) = \sigma(\lambda(x))$.
 
 <!--en:6a8cae73-->
-- **Generatorgewichte je Sample:** Multiplizieren Sie $\nabla_\theta D(G_\theta(z))$ mit $w_{\textrm{sat}} = \sigma(D(x'))$, mit $w_{\textrm{ns}} = \sigma(-D(x'))$ oder mit dem verschiebungsinvarianten Gewicht $1 - w_{\textrm{Rp}} = \mathbb{E}_p[\sigma(D(x) - D(x'))]$.
+- **Generatorgewichte je Sample:** Skaliert $\nabla_\theta D(G_\theta(z))$ mit $w_{\textrm{sat}} = \sigma(D(x'))$, mit $w_{\textrm{ns}} = \sigma(-D(x'))$ oder mit dem verschiebungsinvarianten Gewicht $1 - w_{\textrm{Rp}} = \mathbb{E}_p[\sigma(D(x) - D(x'))]$.
 
 <!--en:be63adec-->
 - **Dämpfung am Gleichgewicht:** Die um null zentrierten Strafterme $R_1 + R_2 = \frac{\gamma}{2}(\mathbb{E}_p\|\nabla_x D\|^2 + \mathbb{E}_q\|\nabla_{x'} D\|^2)$ verschwinden bei $q = p$ ($\nabla_x D^\star = \mathbf{0}$) und stabilisieren zugleich die Minimax-Trajektorien.

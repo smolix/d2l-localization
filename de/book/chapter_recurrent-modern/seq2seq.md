@@ -110,10 +110,10 @@ Die Encoder-Decoder-Architektur bildet eine Quellsequenz variabler Länge auf ei
 1. **Kontext bei jedem Schritt.** Übergeben Sie den Kontext $\mathbf{c}$ wie bei Sutskever et al. nur als Anfangszustand an den Decoder. Lassen Sie ihn als zusätzliche Eingabe bei den einzelnen Schritten weg. Wie verändert sich die Genauigkeit bei den jeweiligen Sequenzlängen? Warum könnte es einem kleinen Modell helfen, den Kontext bei jedem Schritt erneut zu erhalten?
 
 <!--en:b9b75206-->
-[Diskussionen](https://d2l.discourse.group/t/1062)
+[Diskussion](https://d2l.discourse.group/t/1062)
 
 <!--en:28d28eff-->
-[Diskussionen](https://d2l.discourse.group/t/18022)
+[Diskussion](https://d2l.discourse.group/t/18022)
 
 <!--en:8a96e8a4-->
 Sequenz-zu-Sequenz-Lernen und der Zustand fester Größe als Flaschenhals<br>**Encoder-Decoder-Prinzip · Bewertung mit chrF und BLEU · Umkehrung von Zeichenketten · effektive Kapazität in Bit**
@@ -212,10 +212,10 @@ Vergleich von `chrF` und `BLEU` auf Satzebene ($k = 4$) für die Referenz `'we w
 - **Fast richtige Übersetzung (`'visits'` an Position 3):** Ein Satz mit 6 Wörtern hat nur drei Wort-4-Gramme (`1..4`, `2..5`, `3..6`). *Jedes einzelne* enthält das Wort an Position 3. Daher gilt $p_4 = 0$ und der BLEU-Wert fällt auf **$0.00$**, während `chrF` noch **$0.91$** erreicht.
 
 <!--en:c6a4c725-->
-- **Sinngleiche Paraphrase (`'are going to see'`):** Sie erreicht bei BLEU **$0.00$** und bei $0.67$ **`chrF`**. Damit bewertet chrF sie schlechter als die fast richtige, grammatisch fehlerhafte Übersetzung.
+- **Sinngleiche Paraphrase (`'are going to see'`):** Erreicht **$0.00$** bei BLEU und **$0.67$** bei `chrF` – weniger als die grammatisch fehlerhafte Fast-Übereinstimmung.
 
 <!--en:31a4b1ae-->
-Kombinieren Sie `chrF` auf Zeichenebene (oder `sacreBLEU` auf Korpusebene) mit trainierten semantischen Bewertungsmodellen wie COMET oder mit LLMs als Gutachtern.
+`chrF` auf Zeichenebene (oder `sacreBLEU` auf Korpusebene) mit trainierten semantischen Bewertungsmodellen wie COMET oder mit LLMs als Bewerter kombinieren.
 
 <!--en:95cfadfa-->
 ::: {.slide title="Isolierte Messung der Zustandskapazität durch Umkehren zufälliger Zeichenketten"}
@@ -239,7 +239,7 @@ Kombinieren Sie `chrF` auf Zeichenebene (oder `sacreBLEU` auf Korpusebene) mit t
 [Modellarchitektur]{.kicker}
 
 <!--en:a0c915d1-->
-- Wie bei Cho et al. (2014) initialisiert der Endzustand $\mathbf{c} \in \mathbb{R}^d$ des Encoders den GRU-Decoder ($\mathbf{s}_0 = \mathbf{c}$). Bei jedem Dekodierschritt $t'$ hängen wir ihn auch an die Tokeneinbettung an. So muss der Decoder keine Zustandskapazität dafür aufwenden, sich $\mathbf{c}$ zu merken.
+- Wie bei Cho et al. (2014) initialisiert der Endzustand $\mathbf{c} \in \mathbb{R}^d$ des Encoders den GRU-Decoder ($\mathbf{s}_0 = \mathbf{c}$). Zugleich wird er bei jedem Dekodierschritt $t'$ an die Tokeneinbettung angehängt. So muss der Decoder keine Zustandskapazität dafür aufwenden, sich $\mathbf{c}$ zu merken.
 
 <!--en:fd2a4ffc-->
 ::: {.slide title="Informationstheoretische und erlernte Speicherkapazität"}
@@ -296,7 +296,7 @@ Die Tabelle zur Zustandskapazität bei der Umkehraufgabe zeigt drei quantitative
 ::: {.slide title="Verständnisfragen zu N-Gramm-Metriken und Zustandskapazität in Bit"}
 
 <!--en:929b7671-->
-[Verständnisfragen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:d3534d8c-->
 Prüfen Sie Ihr Verständnis anhand dieser drei Fragen:
@@ -305,7 +305,7 @@ Prüfen Sie Ihr Verständnis anhand dieser drei Fragen:
 1. Warum ergibt BLEU auf Satzebene bei fest vorgegebener Ordnung $k = 4$ für die fast richtige Übersetzung aus sechs Wörtern *we will visits our grandparents tomorrow* genau $0.0$, obwohl fünf der sechs Wörter stimmen?
 
 <!--en:0786d398-->
-2. Warum bestimmen wir die Genauigkeit beim Umkehren von Zeichenketten mit Teacher-Forcing, wenn wir die Kapazität des Encoder-Zustands $\mathbf{c}$ messen?
+2. Warum wird die Genauigkeit beim Umkehren von Zeichenketten unter Teacher-Forcing ausgewertet, um die Kapazität des Encoder-Zustands $\mathbf{c}$ zu messen?
 
 <!--en:465ff839-->
 3. Ein Encoder der Breite $64$ erreicht beim Umkehren zufälliger Zeichenketten eine Genauigkeit von $100\%$. Die Zeichenketten haben die Länge $T = 8$ und stammen aus einem Alphabet mit $16$ Buchstaben. Wie viele effektive Bit überträgt der Encoder pro Zustandskoordinate?
@@ -317,7 +317,7 @@ Prüfen Sie Ihr Verständnis anhand dieser drei Fragen:
 1. In einem Satz aus sechs Wörtern enthält jedes Wort-4-Gramm das Wort an Position 3. Wegen des falschen *visits* stimmt daher kein 4-Gramm mit der Referenz überein. Damit gilt $p_4 = 0$ und das Produkt ist null.
 
 <!--en:3a57eec0-->
-2. Beim freien Dekodieren verändert ein einziges falsches Token im Schritt $t'=1$ die rekurrente Trajektorie des Decoders und verfälscht spätere Schritte. Da die zufälligen Buchstaben unabhängig sind, verrät Teacher-Forcing nichts über $y_{t'}$. So messen wir isoliert, welche Information $\mathbf{c}$ enthält.
+2. Beim freien Dekodieren verändert ein einziges falsches Token im Schritt $t'=1$ die rekurrente Trajektorie des Decoders und verfälscht spätere Schritte. Da die zufälligen Buchstaben unabhängig sind, verrät Teacher-Forcing nichts über $y_{t'}$. Das isoliert die in $\mathbf{c}$ gespeicherte Information.
 
 <!--en:93f8978d-->
 3. Jeder Buchstabe trägt $\log_2 16 = 4$ Bit. Also verteilen sich bei $8$ Buchstaben $32$ Bit auf $64$ Gleitkommazahlen: **$0.5\text{ effective bits per float}$** (von $32$ verfügbaren Bit).
@@ -326,7 +326,7 @@ Prüfen Sie Ihr Verständnis anhand dieser drei Fragen:
 ::: {.slide title="Zusammenfassung: Sequenz-zu-Sequenz-Lernen und Zustandskapazität"}
 
 <!--en:c5a222f8-->
-[Kernaussagen]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:48b1e2c3-->
 | Komponente oder Konzept | Mathematische Form | Zentrale Eigenschaft oder Grenze |

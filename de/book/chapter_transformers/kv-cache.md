@@ -2,7 +2,7 @@
 # Der KV-Cache und seine Verkleinerung
 
 <!--en:a53c9ef7-->
-Betrachten wir `GPT.generate` (:numref:`subsec_gpt-sampling`) im Dekodierschritt $t$ genauer. Um Token $t+1$ zu ziehen, führt die Methode einen vollständigen Vorwärtsdurchlauf (forward pass) über das gesamte Präfix $x_{1:t}$ der Länge $t$ aus. Sie liest nur den letzten Logit-Vektor $\mathbf{z}_t \in \mathbb{R}^V$, hängt $x_{t+1}$ an und schickt im Schritt $t+1$ das Präfix $x_{1:t+1}$ erneut durch alle $L$ Blöcke. Die Matrix der kausalen Attention hat untere Dreiecksform. Daher hängt die Repräsentation an Position $s \le t$ in jeder Schicht nur von den Token $1, \dots, s$ ab. Berechnen wir die Schlüssel und Werte an den Positionen $1, \dots, t-1$ im Schritt $t$ erneut, erhalten wir exakt dieselben Tensoren wie im Schritt $t-1$. Über $T$ erzeugte Token hinweg durchlaufen so $O(T^2)$ Token die Gewichtsmatrizen, obwohl $T$ genügen würden.
+Betrachten wir `GPT.generate` (:numref:`subsec_gpt-sampling`) im Dekodierschritt $t$ genauer. Um Token $t+1$ zu ziehen, führt die Methode einen vollständigen Vorwärtsdurchlauf über das gesamte Präfix $x_{1:t}$ der Länge $t$ aus. Sie liest nur den letzten Logit-Vektor $\mathbf{z}_t \in \mathbb{R}^V$, hängt $x_{t+1}$ an und schickt im Schritt $t+1$ das Präfix $x_{1:t+1}$ erneut durch alle $L$ Blöcke. Die Matrix der kausalen Attention hat untere Dreiecksform. Daher hängt die Repräsentation an Position $s \le t$ in jeder Schicht nur von den Token $1, \dots, s$ ab. Berechnen wir die Schlüssel und Werte an den Positionen $1, \dots, t-1$ im Schritt $t$ erneut, erhalten wir exakt dieselben Tensoren wie im Schritt $t-1$. Über $T$ erzeugte Token hinweg durchlaufen so $O(T^2)$ Token die Gewichtsmatrizen, obwohl $T$ genügen würden.
 
 <!--en:c3194b5d-->
 Speichern wir frühere Schlüssel und Werte in einem **KV-Cache** (key–value cache) (:numref:`fig_kv-cache`), entfällt diese Mehrarbeit. Im Schritt $t$ projiziert jede Schicht nur das neue Token $x_t$ auf $(\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t)$. Sie schreibt $(\mathbf{k}_t, \mathbf{v}_t)$ auf Platz $t$ eines vorab reservierten Puffers und berechnet die Attention für $\mathbf{q}_t$ mit dem gespeicherten Präfix $(\mathbf{K}_{1:t}, \mathbf{V}_{1:t})$.
@@ -116,7 +116,7 @@ Wie viele Sequenzen in den Speicher passen (:eqref:`eq_kv-cache-bytes`) und welc
 ![Query-Köpfe und die Schlüssel-Wert-Köpfe, auf die sie zugreifen. Bei Multi-Head-Attention hat jeder Query-Kopf einen eigenen Schlüssel-Wert-Kopf. Bei Grouped-Query-Attention teilt sich jede Gruppe von Query-Köpfen einen Schlüssel-Wert-Kopf. Bei Multi-Query-Attention teilen sich alle einen einzigen. Die Cache-Größe wächst proportional zur Anzahl der Schlüssel-Wert-Köpfe.](../img/mdl-transformers-gqa.svg)
 
 <!--en:3ba8b913-->
-### Erste Achse – Grouped-Query-Attention und Weitertraining eines Checkpoints
+### Achse 1: Grouped-Query-Attention und Weitertraining eines Checkpoints
 
 <!--en:098f4fcb-->
 Unsere Klasse `CausalAttention` (:numref:`sec_gpt`) unterstützt bereits `num_kv_heads`. Setzen wir $H_{\textrm{kv}} = H / G$, schrumpft $\mathbf{W}_{qkv}$ und der Speicherbedarf $M_{\textrm{KV}}$ sinkt um den Faktor $G = H / H_{\textrm{kv}}$. Außerdem zeigten :citet:`Ainslie.Lee-Thorp.Jong.ea.2023`, wie sich ein vorhandener Multi-Head-Checkpoint ($H_{\textrm{kv}} = H$) in ein GQA- oder MQA-Modell umwandeln lässt. Dazu bilden wir durch **Mittelwert-Pooling** (mean-pooling) für jede Gruppe von $G$ Köpfen den Mittelwert der Schlüssel- und Wertprojektionen (`pool_heads`). Für das anschließende **Weitertraining** (uptraining) genügt ein kleiner Bruchteil ($\sim 5\text{--}10\%$) des ursprünglichen Trainingsbudgets.
@@ -131,7 +131,7 @@ Wir trainieren nun unser bytebasiertes `GPT` mit 6 Blöcken auf `WikiText103` mi
 Teilen sich 4 Query-Köpfe die Schlüssel und Werte ($H_{\textrm{kv}} = 2$), schrumpft der KV-Cache um den Faktor $4\times$. Beim Training von Grund auf messen wir keinen Qualitätsverlust (1.34–1.35 gegenüber 1.34 Nat/Byte). Unmittelbar nach dem Zusammenfassen der Köpfe liegt der Verlust bei etwa 2.8 Nat/Byte. Nach 100 Schritten Weitertraining erreicht das Modell mit Mittelwert-Pooling etwa 1.47 und hat damit rund 90% des Rückstands aufgeholt. Mit 50 Trainingsschritten von Grund auf erreichen wir nur etwa 2.7. Behalten wir den ersten Kopf jeder Gruppe, schneidet das Modell nach dem Weitertraining schlechter ab als mit Mittelwert-Pooling.
 
 <!--en:5303cab8-->
-### Zweite Achse – Schlüssel-Wert-Projektionen mit niedrigem Rang
+### Achse 2: Schlüssel-Wert-Projektionen mit niedrigem Rang
 
 <!--en:34edc0b3-->
 Können wir die Anzahl der Köpfe $H_{\textrm{kv}}$ beibehalten und stattdessen den $2 d$-dimensionalen Vektor $[\mathbf{k}_t; \mathbf{v}_t] \in \mathbb{R}^{2d}$ aus den aneinandergereihten Schlüsseln und Werten jedes Tokens in Schicht $i$ komprimieren? Dazu beschränken wir ihn auf einen Unterraum vom Rang $r$ ($r \ll 2d$). Wir testen dies direkt am vortrainierten **GPT-2 Small** (`124M` mit $d = 768$ und $2d = 1536$) anhand einer Passage aus The Time Machine mit $T = 1024$ Token.
@@ -146,7 +146,7 @@ Mit den nächsten 1024 Token des Buchs (`calib`) bestimmen wir für jede Schicht
 Jeder Block berechnet seine $2d$ Schlüssel- und Wertkomponenten aus einer einzigen $d$-dimensionalen Eingabe mit einer Matrix und einem Bias. Die Vektoren liegen daher in einem affinen Unterraum mit nur $d = 768$ Dimensionen. Darauf bezieht sich „of 768“ in der Ausgabe. Schon eine nachträgliche lineare Projektion komprimiert die KV-Vektoren von GPT-2 um den Faktor $6\times$ ($r = 256$ von $2d = 1536$) ohne messbare Verschlechterung (3.61 gegenüber 3.58 Nat). Bei $r = 128$ steigt der Verlust dagegen um mehr als ein halbes Nat. Bei der **Multi-Head Latent Attention (MLA)** von DeepSeek-V2/V3 :cite:`Liu.Feng.Xue.ea.2024` wird der Flaschenhals mit niedrigem Rang durchgängig mittrainiert. Dann ersetzt ein einziger 512-dimensionaler latenter Vektor die Schlüssel und Werte aller Köpfe bei einer Kompression um den Faktor $>16\times$.
 
 <!--en:69f7ea47-->
-### Dritte Achse – gleitende Fenster und Attention-Sinks
+### Achse 3: Gleitende Fenster und Attention-Sinks
 
 <!--en:215527fd-->
 Entlang der dritten Achse beschränken wir die im Cache gespeicherte Sequenzlänge $n$ auf ein gleitendes Fenster mit den $w$ jüngsten Token (:numref:`sec_windowed-linear-attention`). Wenden wir jedoch ein reines gleitendes Fenster ($w = 256$) auf das vortrainierte GPT-2 an, springt die Kreuzentropie für die hinteren Token ($t \ge 512$) einer Passage aus 1024 Token von $\sim 3.6$ Nat auf über $8$ Nat.
@@ -272,28 +272,28 @@ KV-Cache, Hardware-Roofline und Cache-Verkleinerung<br>**KV-Cache · Prefill und
 - **Positionsversatz `t` und boolesche Maske.** Abfragen und Schlüssel rotieren entsprechend dem Versatz $t$. Unbeschriebene Plätze $> t$ bleiben maskiert (`arange(T_max) <= pos[:, None]`). Dank der festen Tensorformen kompiliert der Compiler den Dekodierschritt nur **einmal**.
 
 <!--en:796ed340-->
-::: {.slide title="Dekodierschritt mit Cache – einen Platz beschreiben, das Präfix lesen" only="pytorch"}
+::: {.slide title="Dekodierschritt mit Cache: einen Platz beschreiben, das Präfix lesen" only="pytorch"}
 
 <!--en:ce0f4436-->
 [Implementierung]{.kicker}
 
 <!--en:d1dc40ac-->
-In `forward_cached` projiziert jeder Block mit Vornormierung nur die neuen Token `X`. Er schreibt `k, v` direkt an die Positionen `pos = t + arange(T)` und berechnet die Attention über den Puffer.
+In `forward_cached` projiziert jeder Pre-Norm-Block nur die neuen Token `X`. Er schreibt `k, v` direkt an die Positionen `pos = t + arange(T)` und berechnet die Attention über den Puffer.
 
 <!--en:5c86a123-->
-Markieren wir die Cache-Tensoren mit `torch._dynamo.mark_static_address(u)`, kann `torch.compile` mit `triton.cudagraphs=True` den gesamten Dekodierschritt wiederholt ausführen. Für die Aufrufsteuerung durch Python fällt dabei fast kein Aufwand an.
+Werden die Cache-Tensoren mit `torch._dynamo.mark_static_address(u)` markiert, kann `torch.compile` mit `triton.cudagraphs=True` den gesamten Dekodierschritt wiederholt ausführen. Für die Aufrufsteuerung durch Python fällt dabei fast kein Aufwand an.
 
 <!--en:cfef7cd4-->
-::: {.slide title="Dekodierschritt mit Cache – einen Platz beschreiben, das Präfix lesen" only="jax"}
+::: {.slide title="Dekodierschritt mit Cache: einen Platz beschreiben, das Präfix lesen" only="jax"}
 
 <!--en:ce0f4436-2-->
 [Implementierung]{.kicker}
 
 <!--en:7b6f6602-->
-In `forward_cached` projiziert jeder Block mit Vornormierung nur die neuen Token `X`. Er aktualisiert den Slice ab `(0, t, 0, 0)` in `ks[i], vs[i]` und berechnet die Attention über den Puffer.
+In `forward_cached` projiziert jeder Pre-Norm-Block nur die neuen Token `X`. Er aktualisiert den Slice ab `(0, t, 0, 0)` in `ks[i], vs[i]` und berechnet die Attention über den Puffer.
 
 <!--en:311d0222-->
-Übergeben wir `donate_argnames=('ks', 'vs')` an `@jax.jit` für die Schleife `jax.lax.fori_loop`, kann XLA die überlassenen KV-Cache-Puffer direkt ändern, ohne Speicher für Kopien zu reservieren.
+Mit `donate_argnames=('ks', 'vs')` bei `@jax.jit` um die Schleife `jax.lax.fori_loop` kann XLA die überlassenen KV-Cache-Puffer direkt ändern, ohne Speicher für Kopien zu reservieren.
 
 <!--en:05debd3e-->
 ::: {.slide title="Prüfung auf exakt gleiche Logits"}
@@ -323,7 +323,7 @@ Der KV-Cache liefert **keine Näherung**. Ein Prefill mit $16$ Token und anschli
 [Speicherbedarf]{.kicker}
 
 <!--en:10482bf3-->
-- Wir speichern $\mathbf{K}$ und $\mathbf{V}$ für $L$ Blöcke, Batchgröße $B$, Länge $n$ und $H_{\text{kv}}$ Köpfe der Breite $d_h$ mit $b$ Byte pro Element. Dafür benötigen wir
+- Das Speichern von $\mathbf{K}$ und $\mathbf{V}$ über $L$ Blöcke, Batchgröße $B$, Länge $n$ und $H_{\text{kv}}$ Köpfe der Breite $d_h$ mit $b$ Byte pro Element erfordert:
   $$M_{\mathrm{KV}}(n, B) = 2 \, b \, B \, L \, n \, H_{\mathrm{kv}} \, d_h \;\;\text{bytes}$$
 
 <!--en:c93815c9-->
@@ -402,7 +402,7 @@ Bei der gleichzeitigen Dekodierung von $B$ Sequenzen liest das Modell die Gewich
   3. **Sequenzlänge ($n$).** Gleitendes Fenster der Länge $w$ und $s$ Sinks.
 
 <!--en:e87cb65e-->
-::: {.slide title="Erste Achse – Grouped-Query-Attention (GQA) und Multi-Query-Attention"}
+::: {.slide title="Achse 1: Grouped-Query-Attention (GQA) und Multi-Query-Attention"}
 
 <!--en:7f410f60-->
 [Gemeinsame Schlüssel-Wert-Köpfe]{.kicker}
@@ -423,7 +423,7 @@ Bei der gleichzeitigen Dekodierung von $B$ Sequenzen liest das Modell die Gewich
 [Weitertraining eines Checkpoints]{.kicker}
 
 <!--en:dc081b09-->
-Können wir einen bereits trainierten Multi-Head-Checkpoint ($H_{\text{kv}} = H$) in ein GQA-Modell ($H_{\text{kv}} = H/G$) umwandeln, ohne das Training von vorn zu beginnen?
+Lässt sich ein bereits trainierter Multi-Head-Checkpoint ($H_{\text{kv}} = H$) in ein GQA-Modell ($H_{\text{kv}} = H/G$) umwandeln, ohne das Training von vorn zu beginnen?
 
 <!--en:cffe9aaf-->
 - **Training von Grund auf.** GQA ($H_{\text{kv}} = 2$, um den Faktor $4\times$ kleinerer Cache) erreicht wie MHA ($H_{\text{kv}} = 8$) einen Verlust von **$1.34\text{ nats/byte}$**.
@@ -432,19 +432,19 @@ Können wir einen bereits trainierten Multi-Head-Checkpoint ($H_{\text{kv}} = H$
 - **Mittelwert-Pooling und $5\text{--}10\%$ Weitertraining.** Direkt nach der Umwandlung liegt der Verlust bei etwa $2.8\text{ nats}$. Nach nur $100$ weiteren Schritten ($10\%$) sinkt er auf **$1.47\text{--}1.48\text{ nats}$**. Das ist deutlich besser, als nur den ersten Kopf zu behalten (`first`) oder 50 Schritte von Grund auf zu trainieren ($2.7\text{ nats}$).
 
 <!--en:a28cf49e-->
-::: {.slide title="Zweite Achse – KV-Unterräume mit niedrigem Rang und latente Attention (MLA)"}
+::: {.slide title="Achse 2: KV-Unterräume mit niedrigem Rang und latente Attention (MLA)"}
 
 <!--en:24d8b5d1-->
 [KV-Kompression mit niedrigem Rang]{.kicker}
 
 <!--en:daa261e7-->
-- **Nachträgliche SVD-Projektion ($6\times$).** Projizieren wir bei GPT-2 den $1{,}536$-dimensionalen Vektor $[\mathbf{k}_t; \mathbf{v}_t]$ auf die ersten $r = 256$ Singulärvektoren, bleibt die Perplexität nahezu gleich ($37$ gegenüber $36$).
+- **Nachträgliche SVD-Projektion ($6\times$).** Die Projektion des $1{,}536$-dimensionalen Vektors $[\mathbf{k}_t; \mathbf{v}_t]$ von GPT-2 auf die ersten $r = 256$ Singulärvektoren erhält die Perplexität nahezu ($37$ gegenüber $36$).
 
 <!--en:5f36d824-->
 - **Multi-Head Latent Attention (MLA, DeepSeek-V2/V3).** MLA speichert einen gemeinsamen latenten Vektor $\mathbf{c}_t \in \mathbb{R}^{r}$ ($r = 512$) und integriert die Projektionen in den höherdimensionalen Raum bei der Dekodierung in $\mathbf{W}_q$ und $\mathbf{W}_o$.
 
 <!--en:d090ebf8-->
-::: {.slide title="Dritte Achse – gleitende Fenster versagen ohne Attention-Sinks"}
+::: {.slide title="Achse 3: Gleitende Fenster versagen ohne Attention-Sinks"}
 
 <!--en:b249eb03-->
 [Das Phänomen der Attention-Sinks]{.kicker}
@@ -453,7 +453,7 @@ Können wir einen bereits trainierten Multi-Head-Checkpoint ($H_{\text{kv}} = H$
 - Bei vortrainiertem GPT-2 lässt ein reines gleitendes Fenster ($w = 256, s = 0$) die Perplexität am Ende der Passage von **$36$ auf $\approx 3{,}840$** springen.
 
 <!--en:7f9ea3c9-->
-- **Warum?** Die Softmax-Gewichte müssen sich zu $1$ summieren. Köpfe ohne passenden Schlüssel legen daher $30\%\text{--}57\%$ ihres Gewichts auf **Token 0**. Entfernen wir Token 0, sobald $t \ge w$ gilt, gerät der Residualstrom durcheinander.
+- **Warum?** Die Softmax-Gewichte müssen sich zu $1$ summieren. Köpfe ohne passenden Schlüssel legen daher $30\%\text{--}57\%$ ihres Gewichts auf **Token 0**. Fällt Token 0 für $t \ge w$ aus dem Fenster, gerät der Residualstrom durcheinander.
 
 <!--en:f8b4fed1-->
 ::: {.slide title="Sink-Token senken die Perplexität bei gleitendem Fenster"}
@@ -471,40 +471,40 @@ Ein einziges Sink-Token ($s = 1$) senkt die Perplexität von $\approx 3{,}840$ w
 ::: {.slide title="Verständnisfragen zu Roofline und Größe des KV-Caches"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:c216c9f9-->
-Lösen Sie diese drei Rechenaufgaben zum Inferenzbetrieb.
+Drei Rechenaufgaben zum Inferenzbetrieb:
 
 <!--en:34afe91d-->
-1. **Speicherbedarf des GQA-Caches beim 70B-Modell.** Llama 3.1 70B hat $L = 80$ Schichten, $H = 64$ Query-Köpfe und $H_{\text{kv}} = 8$ KV-Köpfe der Breite $d_h = 128$. Gewichte ($140\text{ GB}$) und Cache ($b = 2\text{ B}$) liegen in BF16 vor. Wie viele Kilobyte pro Token benötigt der KV-Cache? Ab welcher Kontextlänge $n$ belegt der Cache einer einzelnen Sequenz bei GQA bzw. MHA so viel Speicher wie die Gewichte mit $140\text{ GB}$?
+1. **Speicherbedarf des GQA-Caches beim 70B-Modell.** Llama 3.1 70B hat $L = 80$ Schichten, $H = 64$ Query-Köpfe und $H_{\text{kv}} = 8$ KV-Köpfe der Breite $d_h = 128$. Gewichte ($140\text{ GB}$) und Cache ($b = 2\text{ B}$) liegen in BF16 vor. Wie viele Kilobyte pro Token benötigt der KV-Cache? Ab welcher Kontextlänge $n$ belegt der Cache einer einzelnen Sequenz bei GQA und bei MHA so viel Speicher wie die Gewichte mit $140\text{ GB}$?
 
 <!--en:5b77ce44-->
-2. **Batchgröße bei halber Sättigung.** Betrachten Sie GPT-2 Small in FP32 ($M_{\text{weights}} \approx 498\text{ MB}$, $72\text{ KiB/token}$). Bei welcher Batchgröße $B_{1/2}$ und Kontextlänge $n = 4{,}096$ erzeugen KV-Cache und Gewichte gleich viel Speicherverkehr? Welcher asymptotische Grenzwert ergibt sich für den Dekodierdurchsatz bei $1\text{ TB/s}$?
+2. **Batchgröße bei halber Sättigung.** Für GPT-2 Small in FP32 ($M_{\text{weights}} \approx 498\text{ MB}$, $72\text{ KiB/token}$): Bei welcher Batchgröße $B_{1/2}$ und Kontextlänge $n = 4{,}096$ erzeugen KV-Cache und Gewichte gleich viel Speicherverkehr? Welcher asymptotische Grenzwert ergibt sich für den Dekodierdurchsatz bei $1\text{ TB/s}$?
 
 <!--en:579607ca-->
 3. **Speicherbedarf von Fenster und Sinks.** Wie viel Speicher benötigt ein Streaming-Cache mit Fensterbreite $w = 256$ und $s = 4$ Sinks auf GPT-2 Small (FP32), wenn das Modell $100{,}000$ Token erzeugt?
 
 <!--en:46176696-->
-::: {.slide title="Verständnisfragen zu Roofline und Größe des KV-Caches (Antworten)"}
+::: {.slide title="Verständnisfragen zu Roofline und Größe des KV-Caches (Lösungen)"}
 
 <!--en:929b7671-2-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
-**Antworten**
+**Lösungen:**
 
 <!--en:e81fb346-->
 1. Bei GQA sind es **$2 \times 2 \times 80 \times 8 \times 128 = 327{,}680\text{ B} = 320\text{ KiB/token}$** (um den Faktor $8\times$ weniger als die $2.5\text{ MiB/token}$ bei MHA). Eine Sequenz belegt so viel Speicher wie die Gewichte mit $140\text{ GB}$, wenn sie bei GQA **$n \approx 427\text{K}$ Token** erreicht. Bei MHA genügen **$53\text{K}$ Token**.
 
 <!--en:841e163f-->
-2. Bei $n = 4{,}096$ belegt ein Cache $302\text{ MB}$. Damit erhalten wir **$B_{1/2} = 498 / 302 \approx 1.6$ Sequenzen**. Unabhängig von der Batchgröße bleibt der Durchsatz auf höchstens $10^{12} / (3.02 \times 10^8) \approx \mathbf{3{,}310\text{ tokens/s}}$ begrenzt.
+2. Bei $n = 4{,}096$ belegt ein Cache $302\text{ MB}$. Daraus folgt **$B_{1/2} = 498 / 302 \approx 1.6$ Sequenzen**. Unabhängig von der Batchgröße bleibt der Durchsatz auf höchstens $10^{12} / (3.02 \times 10^8) \approx \mathbf{3{,}310\text{ tokens/s}}$ begrenzt.
 
 <!--en:86430f96-->
 3. **Konstant $(256 + 4) \times 72\text{ KiB} = 18.3\text{ MiB}$** bei jeder Sequenzlänge (gegenüber $6.9\text{ GiB}$ für einen Cache mit $100\text{K}$ Token ohne Fenster).
 
 <!--en:8ae0b12a-->
-::: {.slide title="Zusammenfassung – Inferenzbetrieb und Kompression des KV-Caches"}
+::: {.slide title="Zusammenfassung: Inferenzbetrieb und Kompression des KV-Caches"}
 
 <!--en:c5a222f8-->
 [Das Wichtigste in Kürze]{.kicker}

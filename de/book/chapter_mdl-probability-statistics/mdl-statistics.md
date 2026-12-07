@@ -83,7 +83,7 @@ Eine Einschränkung ist wichtig: Nichtlineare Transformationen erhalten die Erwa
 In numerischen Bibliotheken wählen Sie den Nenner über einen Parameter für die Korrektur der Freiheitsgrade: `np.var(x, ddof=0)` teilt durch $n$, während `np.var(x, ddof=1)` durch $n-1$ teilt.
 
 <!--en:76077a21-->
-### Zerlegung in Verzerrung und Varianz
+### Die Bias-Varianz-Zerlegung
 
 <!--en:3b8be72c-->
 Um zu sehen, wie Verzerrung und Varianz zusammenwirken, konstruieren wir einen Schätzer, bei dem wir beide gezielt gegeneinander abwägen. Angenommen, wir beobachten $n=30$ verrauschte Messwerte $x_i\sim\mathcal N(\theta,\sigma^2)$ mit $\theta=1$ und $\sigma=4$. Der gewöhnliche Stichprobenmittelwert $\bar x$ ist erwartungstreu mit Varianz $\sigma^2/n=16/30\approx0.533$ (Standardfehler $0.73$). Betrachten wir nun den *geschrumpften Mittelwert* (shrunk mean) $c\,\bar x$ mit einem Faktor $0<c<1$. Er zieht den Stichprobenmittelwert in Richtung $0$. Die Schrumpfung gegen null führt zu einer Verzerrung von $c\theta-\theta=(c-1)\theta$, verringert aber die Varianz auf $c^2\sigma^2/n$. Bei $c=0.65$ beträgt die Verzerrung $-0.35$, während der Standardfehler deutlich von $0.73$ auf $0.47$ fällt. :numref:`fig_mdl-sampling-distribution` zeigt beide Stichprobenverteilungen nebeneinander.
@@ -98,7 +98,7 @@ Welcher Schätzer ist besser? Der geschrumpfte Mittelwert liegt systematisch dan
 Der MSE lässt sich in die beiden gerade definierten Größen zerlegen.
 
 <!--en:d7c15436-->
-**Proposition (Zerlegung in Verzerrung und Varianz).** *Hat $\hat\theta_n$ endliche Varianz, so gilt*
+**Proposition (Bias-Varianz-Zerlegung).** *Hat $\hat\theta_n$ endliche Varianz, so gilt*
 
 <!--en:17beb657-->
 **Beweis.** Sei $m=\mathbb{E}[\hat\theta_n]$ der Erwartungswert des Schätzers. Im Quadrat addieren und subtrahieren wir $m$:
@@ -110,7 +110,7 @@ Nun bilden wir gliedweise den Erwartungswert. Der erste Term ergibt $\textrm{Var
 Geometrisch betrachtet ist diese Identität der Satz des Pythagoras. Wir fassen Zufallsvariablen als Vektoren mit dem inneren Produkt $\langle U,V\rangle=\mathbb{E}[UV]$ auf. Dann ist die zentrierte Schwankung $\hat\theta_n-m$ orthogonal zu jeder Konstanten $a$, denn $\langle\hat\theta_n-m,\,a\rangle=a\,\mathbb{E}[\hat\theta_n-m]=0$. Schreiben wir den Gesamtfehler $\hat\theta_n-\theta$ als Summe dieser Schwankung und der konstanten Verzerrung $m-\theta$, erhalten wir zwei senkrecht zueinander stehende Katheten mit den Längen $\textrm{se}$ und $|\textrm{Bias}|$. Die Summe ihrer Längenquadrate ist das Hypotenusenquadrat $\textrm{MSE}$. Aus dieser Sicht ist $\mathbb{E}[X]$ die orthogonale Projektion von $X$ auf den Unterraum der Konstanten. Dieser Projektion sind wir bereits in :numref:`sec_mdl-geometry-linear-algebraic-ops` begegnet. Hier übernimmt der Erwartungswert die Rolle des Skalarprodukts. :numref:`fig_mdl-stat-mse-triangle` zeigt das rechtwinklige Dreieck.
 
 <!--en:9fec67e3-->
-![Die Zerlegung in Verzerrung und Varianz als Satz des Pythagoras für Schätzer von $\theta=1$ aus 30 Ziehungen aus $\mathcal N(1,16)$. Jeder Schätzer hat die horizontale Koordinate $|\textrm{bias}|$ und die vertikale Koordinate $\textrm{se}$. Sein Abstand vom Ursprung ist daher $\sqrt{\textrm{MSE}}$. Die Schrumpfung von $\bar x$ auf $0.65\,\bar x$ fügt eine horizontale Kathete der Länge 0.35 hinzu, verkürzt aber die vertikale Kathete von 0.73 auf 0.47. Dadurch sinkt die Hypotenusenlänge auf 0.59. Der Schätzer liegt nun innerhalb des gestrichelten Kreises, auf dem alle ebenso genauen Schätzer wie $\bar x$ liegen. Der Stichprobenmedian ist erwartungstreu, liegt aber außerhalb des Kreises.](../img/mdl-prob-stat-mse-triangle.svg)
+![Die Bias-Varianz-Zerlegung als Satz des Pythagoras für Schätzer von $\theta=1$ aus 30 Ziehungen aus $\mathcal N(1,16)$. Jeder Schätzer hat die horizontale Koordinate $|\textrm{bias}|$ und die vertikale Koordinate $\textrm{se}$. Sein Abstand vom Ursprung ist daher $\sqrt{\textrm{MSE}}$. Die Schrumpfung von $\bar x$ auf $0.65\,\bar x$ fügt eine horizontale Kathete der Länge 0.35 hinzu, verkürzt aber die vertikale Kathete von 0.73 auf 0.47. Dadurch sinkt die Hypotenusenlänge auf 0.59. Der Schätzer liegt nun innerhalb des gestrichelten Kreises, auf dem alle ebenso genauen Schätzer wie $\bar x$ liegen. Der Stichprobenmedian ist erwartungstreu, liegt aber außerhalb des Kreises.](../img/mdl-prob-stat-mse-triangle.svg)
 
 <!--en:4cc01fb7-->
 Mit dieser Zerlegung können wir Schätzer quantitativ vergleichen. Für unser Beispiel mit 30 Beobachtungen ergibt die Formel beim Stichprobenmittelwert einen MSE von $0.533$ (ausschließlich Varianz) und beim geschrumpften Mittelwert einen MSE von $0.123+0.225=0.348$ für den Schätzer $0.65\,\bar x$. Wie schneidet der Stichprobenmedian ab? Wegen der Symmetrie der Gauß-Verteilung ist er erwartungstreu, doch eine Formel für seine Varianz haben wir noch nicht. Simulieren wir 10 000 Datensätze vom Umfang 30 und vergleichen wir die drei Schätzer empirisch.
@@ -152,7 +152,7 @@ Mit Verzerrung und Varianz beurteilen wir einen Schätzer bei festem Stichproben
 Wir schreiben dafür $\hat\theta_n\xrightarrow{P}\theta$. Anschaulich bedeutet das: Für jede Toleranz $\varepsilon>0$ geht die Wahrscheinlichkeit, den wahren Wert $\theta$ um mehr als $\varepsilon$ zu verfehlen, mit wachsendem Stichprobenumfang gegen null.
 
 <!--en:53908f02-->
-Mit der Zerlegung in Verzerrung und Varianz können wir Konsistenz schnell prüfen. Wenden wir die Markov-Ungleichung (:numref:`sec_mdl-random_variables`) auf die nichtnegative Zufallsvariable $(\hat\theta_n-\theta)^2$ mit Schwelle $\varepsilon^2$ an, erhalten wir aus dem MSE direkt eine obere Schranke für die Wahrscheinlichkeit eines großen Fehlers:
+Mit der Bias-Varianz-Zerlegung können wir Konsistenz schnell prüfen. Wenden wir die Markov-Ungleichung (:numref:`sec_mdl-random_variables`) auf die nichtnegative Zufallsvariable $(\hat\theta_n-\theta)^2$ mit Schwelle $\varepsilon^2$ an, erhalten wir aus dem MSE direkt eine obere Schranke für die Wahrscheinlichkeit eines großen Fehlers:
 
 <!--en:13ec8c50-->
 Gehen also Verzerrung und Varianz für $n\to\infty$ beide gegen null, ist der Schätzer konsistent. Keine der beiden Bedingungen reicht allein aus. Verwenden wir nur die erste Beobachtung, $\hat\theta_n=x_1$, ist der Schätzer für jedes $n$ erwartungstreu. Doch seine Varianz bleibt bei $\sigma^2$, und er konvergiert nicht gegen den wahren Wert. Umgekehrt hat $\bar x+1$ die Varianz $\sigma^2/n\to0$, konvergiert aber gegen den falschen Wert. Die Plug-in-Varianz $s_0^2$ zeigt, wie beides zusammenwirkt. Zwar ist sie bei jedem endlichen $n$ verzerrt, doch sowohl ihre Verzerrung $-\sigma^2/n$ als auch ihre Varianz (bei endlichem viertem Moment) gehen mit wachsendem $n$ gegen null. Sie ist also konsistent.
@@ -191,7 +191,7 @@ Vergleichen wir dies mit einem deterministischen Gitter. Für die Gitterweite $\
 Betrachten wir diese Rate $1/\sqrt n$ an einem konkreten Integral: $\int_0^1e^{-x^2}dx=\mathbb{E}[e^{-U^2}]$ für $U$ gleichverteilt auf $[0,1]$. Der exakte Wert ist $\tfrac{\sqrt\pi}2\operatorname{erf}(1)=0.746824$. Im Folgenden verfolgen wir den laufenden Mittelwert bei Zehnerpotenzen des Stichprobenumfangs. Wir vergleichen den tatsächlichen Fehler mit der vorhergesagten Größenordnung $\sigma/\sqrt n$, wobei wir $\sigma=\mathrm{sd}(e^{-U^2})\approx0.2$ aus der Stichprobe schätzen.
 
 <!--en:1e476f83-->
-Die beobachteten Fehler stimmen gut mit der vorhergesagten Größenordnung $\sigma/\sqrt n$ überein, obwohl jede Zeile nur eine zufällige Realisierung darstellt. Ein einzelner Fehler übersteigt $\sigma/\sqrt n$ selten um mehr als den Faktor zwei oder drei und liegt gelegentlich weit darunter. Um den Fehlerverlauf über die Stichprobenumfänge hinweg zu sehen, zeichnen wir den absoluten Fehler eines laufenden Mittelwerts für 200 logarithmisch abgestufte Werte von $n$. Daneben zeichnen wir die Wurzel des mittleren quadratischen Fehlers über 200 unabhängige Läufe, also genau die Größe, die :eqref:`eq_mdl-mc-variance` vorhersagt.
+Die beobachteten Fehler stimmen gut mit der vorhergesagten Größenordnung $\sigma/\sqrt n$ überein, obwohl jede Zeile nur eine zufällige Realisierung darstellt. Ein einzelner Fehler übersteigt $\sigma/\sqrt n$ selten um mehr als den Faktor zwei oder drei und liegt gelegentlich weit darunter. Um den Fehlerverlauf über die Stichprobenumfänge hinweg zu sehen, zeichnen wir den absoluten Fehler eines laufenden Mittelwerts für 200 logarithmisch abgestufte Werte von $n$. Daneben zeichnen wir die Wurzel des mittleren quadratischen Fehlers über 200 unabhängige Läufe, also genau die Größe, die von :eqref:`eq_mdl-mc-variance` vorhergesagt wird.
 
 <!--en:1bb9ef08-->
 Die beiden Kurven unterscheiden sich deutlich. Der absolute Fehler eines einzelnen laufenden Mittelwerts schwankt um die theoretische Linie, weil benachbarte Werte von $n$ auf fast denselben Stichprobenwerten beruhen. Bei jedem Nulldurchgang des Fehlers fällt die Kurve steil ab. Die Wurzel des mittleren quadratischen Fehlers über 200 unabhängige Läufe weicht dagegen bei jedem Stichprobenumfang um höchstens etwa 20% von $\sigma/\sqrt n$ ab. Über alle $n$-Werte und vier Größenordnungen hinweg fällt sie gleichmäßig mit der Steigung $-\tfrac12$.
@@ -663,7 +663,7 @@ Ein **Schätzer** $\hat{\theta}_n = T(x_1, \dots, x_n)$ ordnet jeder Zufallsstic
 - **Bessel-Korrektur (`ddof=1`):** Division durch die $n - 1$ Freiheitsgrade macht $s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2$ erwartungstreu ($\mathbb{E}[s^2] = \sigma^2$).
 
 <!--en:3c20f7f4-->
-::: {.slide title="Zerlegung in Verzerrung und Varianz nach Pythagoras"}
+::: {.slide title="Die Bias-Varianz-Zerlegung als Satz des Pythagoras"}
 
 <!--en:216f68fa-->
 [Orthogonale Fehlerzerlegung]{.kicker}
@@ -853,7 +853,7 @@ $R$ zufällige Neuzuordnungen der zusammengefassten Genauigkeiten vektorisieren 
 - Bei $\delta = 0.8$ erfordert eine Teststärke von $80\%$ insgesamt $k = 25$ Zufallsstartwerte je Modell ($k = 20$ ergibt die Teststärke $72\%$, $k = 5$ nur $24\%$).
 
 <!--en:89656cdb-->
-::: {.slide title="Gepaarte Vergleiche: gemeinsames Rauschen herausrechnen"}
+::: {.slide title="Gepaarte Vergleiche: Herausrechnen gemeinsamen Rauschens"}
 
 <!--en:a3709aea-->
 [Warum konkurrierende Modelle denselben Testdatensatz brauchen]{.kicker}
@@ -907,7 +907,7 @@ Der Vergleich von Klassifikator A ($912/1000$) und Klassifikator B ($921/1000$) 
 Umstellen der Wahrscheinlichkeitsaussage $|\bar{x} - \mu| \le h \iff \mu \in [\bar{x} - h, \bar{x} + h]$ liefert das Konfidenzintervall:
 
 <!--en:23a83e45-->
-- **Bekanntes $\sigma$ und Schätzwert $s$:** Bei bekanntem $\sigma$ gilt $h = z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}$ ($1.96\frac{\sigma}{\sqrt{n}}$ bei $95\%$). Ersetzen von $\sigma$ durch die Stichprobenstandardabweichung $s$ bringt zusätzliches Rauschen in den Nenner. Für $(\bar{x} - \mu)/(s/\sqrt{n}) \sim t_{n-1}$ braucht es daher das **Quantil der Student-$t$-Verteilung** $t_{n-1, 0.975}$ mit ihren schwereren Rändern ($12.71$ bei $n=2$, $2.776$ bei $n=5$, $1.984$ bei $n=100 \to 1.96$).
+- **Bekanntes $\sigma$ und Schätzwert $s$:** Bei bekanntem $\sigma$ gilt $h = z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}$ ($1.96\frac{\sigma}{\sqrt{n}}$ bei $95\%$). Ersetzen von $\sigma$ durch die Stichprobenstandardabweichung $s$ bringt zusätzliches Rauschen in den Nenner. Für $(\bar{x} - \mu)/(s/\sqrt{n}) \sim t_{n-1}$ braucht es daher das **Quantil der Student-$t$-Verteilung** $t_{n-1, 0.975}$ mit ihren schwereren Verteilungsrändern ($12.71$ bei $n=2$, $2.776$ bei $n=5$, $1.984$ bei $n=100 \to 1.96$).
 
 <!--en:851910d2-->
 - **Wald-Intervall für die Genauigkeit ($\hat{\theta} \pm 1.96\sqrt{\hat{\theta}(1-\hat{\theta})/n}$)** und empirische Überdeckung über $1{,}000$ Versuche bei $n = 100$:
@@ -930,7 +930,7 @@ Umstellen der Wahrscheinlichkeitsaussage $|\bar{x} - \mu| \le h \iff \mu \in [\b
   eine exakte $1 - \alpha$-Konfidenzmenge.
 
 <!--en:8390ec66-->
-- **Einhaltung der Grenzen ($29/30$ richtig):** Das Wald-Intervall $(0.90, 1.03)$ reicht über $1.0$ hinaus. Die Umkehrung des exakten Binomialtests ergibt $(0.83, 0.999) \subset [0, 1]$.
+- **Überlauf über die Intervallgrenze vermeiden ($29/30$ richtig):** Das Wald-Intervall $(0.90, 1.03)$ ragt über $1.0$ hinaus, während die Umkehrung des exakten Binomialtests $(0.83, 0.999) \subset [0, 1]$ einhält.
 
 <!--en:a5cd39ba-->
 **2. Delta-Methode für glatte Funktionen $g(\hat{\theta})$**
@@ -983,7 +983,7 @@ Umstellen der Wahrscheinlichkeitsaussage $|\bar{x} - \mu| \le h \iff \mu \in [\b
 ::: {.slide title="Verständnisfragen: Bessel-Korrektur, Teststärke und Bootstrap-Verfahren"}
 
 <!--en:929b7671-->
-[Verständniskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:36bf4d3d-->
 Drei praktische Fragen zur statistischen Versuchsplanung:
@@ -995,7 +995,7 @@ Drei praktische Fragen zur statistischen Versuchsplanung:
 2. **Fehlerbalken bei Benchmarks mit Gruppenstruktur:** Ein Bildverarbeitungsbenchmark umfasst $G = 200$ Videos mit je $m = 16$ Einzelbildern. Die Vorhersagen für Einzelbilder desselben Videos haben die Korrelation $\rho = 0.2$. Um welchen Faktor unterschätzt ein naives Bootstrap-Verfahren auf Einzelbildebene den wahren Standardfehler?
 
 <!--en:502d61aa-->
-3. **Warum das Stichprobenmaximum in $63.2\%$ der Bootstrap-Stichproben wiederkehrt:** Wie wahrscheinlich ist es bei $n$ verschiedenen Datenpunkten, dass eine bestimmte Beobachtung $x_i$ in einer Bootstrap-Stichprobe vom Umfang $n$ für $n \to \infty$ *kein einziges Mal* gezogen wird?
+3. **Warum das Stichprobenmaximum in $63.2\%$ der Bootstrap-Stichproben wiederkehrt:** Wie groß ist bei einer Stichprobe aus $n$ verschiedenen Datenpunkten die Wahrscheinlichkeit, dass eine bestimmte Beobachtung $x_i$ in einer Bootstrap-Stichprobe vom Umfang $n$ für $n \to \infty$ *kein einziges Mal* gezogen wird?
 
 <!--en:557b98b6-->
 **Lösungen:**

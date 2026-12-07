@@ -77,7 +77,7 @@ Mit den `Dropout`-Schichten des Frameworks in `Sequential` lässt sich dieselbe 
 Auf dem vollständigen Fashion-MNIST-Datensatz mit $60{,}000$ Bildern kommt es bei einem unregularisierten MLP nach 20 Epochen kaum zur Überanpassung (overfitting). Dropout kann hier also wenig bewirken. Um zu beobachten, wie Dropout ausgeprägtem Auswendiglernen entgegenwirkt, greifen wir auf den Benchmark mit $1{,}000$ Bildern und verrauschten Labels aus :numref:`subsec_early_stopping` zurück. Für $40\%$ der Trainingslabels ziehen wir mit `d2l.corrupt` zufällig neue Labels ($\sim 36\%$ falsche Labels, ausgewählt durch die boolesche Maske `wrong = labels != y`):
 
 <!--en:f0109cff-->
-Wir trainieren `DropoutMLP` für $200$ Epochen auf `(X, labels)`. In beiden versteckten Schichten verwenden wir zunächst die Dropout-Wahrscheinlichkeit `p = 0` (ohne Dropout) und zum Vergleich `p = 0.5`. Mit `d2l.Tracker` erfassen wir die Genauigkeit auf den falsch beschrifteten Trainingsbeispielen `X[wrong]` sowie die Validierungsgenauigkeit auf den zurückgehaltenen Daten `X_val`:
+Wir trainieren `DropoutMLP` über $200$ Epochen auf `(X, labels)`. In beiden versteckten Schichten verwenden wir zunächst die Dropout-Wahrscheinlichkeit `p = 0` (ohne Dropout) und zum Vergleich `p = 0.5`. Mit `d2l.Tracker` erfassen wir die Genauigkeit auf den falsch beschrifteten Trainingsbeispielen `X[wrong]` sowie die Validierungsgenauigkeit auf den zurückgehaltenen Daten `X_val`:
 
 <!--en:ede111f2-->
 Betrachten wir die beiden Kurvenverläufe:

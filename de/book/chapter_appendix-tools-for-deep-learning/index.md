@@ -59,7 +59,7 @@ Die folgenden Materialien begleiten die Abschnitte dieses Kapitels von der Arbei
 - [A Survey on Efficient Inference for Large Language Models – Zhou et al. (2024)](https://arxiv.org/abs/2404.14294): Die Arbeit ordnet Optimierungen für die Inferenz nach Daten-, Modell- und Systemebene und vergleicht repräsentative Verfahren in Experimenten. Sie liefert Hintergrundwissen zu :numref:`sec_model_serving`.
 
 <!--en:774f6e59-->
-- [A Survey on Large Language Model Acceleration Based on KV Cache Management – Li et al. (2024)](https://arxiv.org/abs/2412.19442): Die Arbeit behandelt Verfahren zum Speichern, Komprimieren und Verdrängen von Einträgen im KV-Cache, den :numref:`sec_model_serving` einführt, und enthält eine Auswahl an Fachartikeln.
+- [A Survey on Large Language Model Acceleration Based on KV Cache Management – Li et al. (2024)](https://arxiv.org/abs/2412.19442): Die Arbeit behandelt Verfahren zum Speichern, Komprimieren und Verdrängen von Einträgen im KV-Cache (eingeführt in :numref:`sec_model_serving`) und enthält eine Auswahl an Fachartikeln.
 
 <!--en:eeeb051a-->
 **Auf dem Laufenden bleiben**
@@ -68,7 +68,7 @@ Die folgenden Materialien begleiten die Abschnitte dieses Kapitels von der Arbei
 - [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) und die [Diskussionen zu llama.cpp](https://github.com/ggml-org/llama.cpp/discussions) bieten Berichte zu Neuveröffentlichungen, Ergebnisse zur Quantisierung, Hardwaremessungen und Versuche, Ergebnisse zu reproduzieren. Wie man solche Quellen einordnet, beschreibt :numref:`sec_software_ecosystem`.
 
 <!--en:0b9f61a6-->
-- [Pro Git – Chacon und Straub](https://git-scm.com/book/en/v2): Die Kapitel 1–3 und 6 dieses frei zugänglichen Buchs behandeln den Umgang mit Git und Pull Requests, den :numref:`sec_developers_guide` voraussetzt.
+- [Pro Git – Chacon und Straub](https://git-scm.com/book/en/v2): Die Kapitel 1–3 und 6 dieses frei zugänglichen Buchs behandeln den Umgang mit Git und Pull Requests, wie in :numref:`sec_developers_guide` vorausgesetzt.
 
 <!--en:e76fff19-->
 Werkzeuge für Deep Learning: von lokalen Notebooks bis zu verteilten Clustern und zum Inferenzbetrieb<br>**reproduzierbare Kernel · gehostete Laufzeitumgebungen · Cloud-Kosten · Hardware-Rooflines · Artefakte mit offenen Gewichten · verteiltes Training · Inferenz-Engines**
@@ -86,7 +86,7 @@ Werkzeuge für Deep Learning: von lokalen Notebooks bis zu verteilten Clustern u
 - **2. Was begrenzt den Durchsatz?** Training und Prompt-Prefill sind rechenbegrenzt. Beim autoregressiven Dekodieren mit Batchgröße 1 begrenzt die Speicherbandbreite den Durchsatz.
 
 <!--en:63b97272-->
-- **3. Kosten und Reproduzierbarkeit:** Minimieren Sie die Gesamtkosten pro fertigem Ergebnis, einschließlich Einrichtung, ausgehendem Datenverkehr und Wiederanlauf nach einer Spot-Unterbrechung. Legen Sie Umgebungen und SHA-Hashes ab der ersten Zelle fest.
+- **3. Kosten und Reproduzierbarkeit:** Gesamtkosten pro fertigem Ergebnis minimieren, einschließlich Einrichtung, ausgehendem Datenverkehr und Wiederanlauf nach einer Spot-Unterbrechung. Umgebungen und SHA-Hashes ab der ersten Zelle festlegen.
 
 <!--en:517c847d-->
 ::: {.slide title="Drei grundlegende Gleichungen zur Dimensionierung von Systemen"}
@@ -110,7 +110,7 @@ Werkzeuge für Deep Learning: von lokalen Notebooks bis zu verteilten Clustern u
 - **§{sec_interactive_development}–§{num:sec_cloud_instances} Notebooks, gehostete VMs und Cloud:** Den Kernelzustand verwalten, Versionen mit `uv`-Lockdateien festschreiben, Daten auf Colab und Kaggle dauerhaft speichern und Cloud-Kosten pro fertigem Ergebnis berechnen.
 
 <!--en:46b2f579-->
-- **§{sec_hardware_buyers}–§{num:sec_software_ecosystem} Hardware und Softwareumfeld:** Kapazitäts- und Bandbreitengrenzen im Roofline-Modell, gemeinsamer Speicher für MoE, Auflösungsvermögen der Arena-Elo-Wertung und feste Versionen mit `safetensors` und SHA-Hashes.
+- **§{sec_hardware_buyers}–§{num:sec_software_ecosystem} Hardware und Ökosystem:** Kapazitäts- und Bandbreitengrenzen im Roofline-Modell, gemeinsamer Speicher für MoE, Auflösungsvermögen der Arena-Elo-Wertung und feste Versionen mit `safetensors` und SHA-Hashes.
 
 <!--en:931e7f99-->
 - **§{sec_training_systems}–§{num:sec_utils} Skalierung, Inferenzbetrieb und D2L-Interna:** DDP/FSDP2, 3D-Parallelität, kontinuierliches Batching, PagedAttention und der Build von D2L aus einer gemeinsamen Quelle.
@@ -137,16 +137,16 @@ Werkzeuge für Deep Learning: von lokalen Notebooks bis zu verteilten Clustern u
 [Lesehilfe]{.kicker}
 
 <!--en:33b7fe08-->
-- **Schnelle Einrichtung (§{sec_interactive_development}–§{num:sec_hosted_notebooks}):** Beginnen Sie hier, um die Notebooks des Buchs lokal mit `uv` oder auf Colab und Kaggle auszuführen und Ihre Arbeit auch dann zu sichern, wenn eine Sitzung endet.
+- **Schnelle Einrichtung (§{sec_interactive_development}–§{num:sec_hosted_notebooks}):** Einstieg für die lokale Ausführung der Notebooks mit `uv` oder auf Colab und Kaggle ohne Datenverlust nach Sitzungsende.
 
 <!--en:50ebd20b-->
-- **Infrastrukturentscheidungen (§{sec_cloud_instances}–§{num:sec_software_ecosystem}):** Lesen Sie diese Abschnitte, bevor Sie Cloud-GPUs mieten, eine Workstation bauen oder einen Checkpoint mit offenen Gewichten von Hugging Face übernehmen.
+- **Infrastrukturentscheidungen (§{sec_cloud_instances}–§{num:sec_software_ecosystem}):** Grundlage vor der Miete von Cloud-GPUs, dem Bau einer Workstation oder der Übernahme eines Checkpoints mit offenen Gewichten von Hugging Face.
 
 <!--en:ecb18b1a-->
-- **Skalierung und Mitarbeit (§{sec_training_systems}–§{num:sec_utils}):** Für das Training auf mehreren GPUs und den Inferenzbetrieb großer Sprachmodelle lesen Sie §{sec_training_systems}–§{num:sec_model_serving} zusammen mit Kapitel §{num:chap_performance} (*Rechenleistung*). §{sec_developers_guide} erläutert, wie Sie zu D2L beitragen, und §{sec_utils} beschreibt die Hilfsfunktionen von `d2l`.
+- **Skalierung und Mitarbeit (§{sec_training_systems}–§{num:sec_utils}):** Für das Training auf mehreren GPUs und den Inferenzbetrieb großer Sprachmodelle empfiehlt sich §{sec_training_systems}–§{num:sec_model_serving} zusammen mit Kapitel §{num:chap_performance} (*Rechenleistung*). §{sec_developers_guide} erläutert die Mitarbeit an D2L, und §{sec_utils} beschreibt die Hilfsfunktionen von `d2l`.
 
 <!--en:c10e68dc-->
 - **Begleitliteratur:** Ergänzend zum Kapitel eignen sich *How to Scale Your Model* von DeepMind, das *Ultra-Scale Playbook* von Hugging Face und der Kurs Stanford CS336.
 
 <!--en:05480b67-->
-**Als Nächstes (§{sec_interactive_development} Notebooks):** Wie der Jupyter-Kernel Zellen ausführt, warum ein versteckter Zustand die Reproduzierbarkeit verhindert und wie wir mit `uv` deterministische lokale Umgebungen einrichten.
+**Als Nächstes (§{sec_interactive_development} Notebooks):** Wie der Jupyter-Kernel Zellen ausführt, warum ein versteckter Zustand die Reproduzierbarkeit verhindert und wie sich mit `uv` deterministische lokale Umgebungen einrichten lassen.

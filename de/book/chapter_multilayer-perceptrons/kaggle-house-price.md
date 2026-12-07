@@ -2,7 +2,7 @@
 # Vorhersage von Hauspreisen auf Kaggle
 
 <!--en:86972bcd-->
-Bilddatensätze für Benchmarks wie Fashion-MNIST sind sauber aufbereitet. Die Bilder haben ein einheitliches Pixelraster mit Werten in $[0, 1]$, und kein Wert fehlt. Tabellendaten aus der Praxis sind selten so ordentlich. Zum Abschluss des Kapitels nehmen wir uns den Kaggle-Wettbewerb [Hauspreise – fortgeschrittene Regressionsverfahren](https://www.kaggle.com/c/house-prices-advanced-regression-techniques) vor. Die Daten hat :citet:`De-Cock.2011` aus Immobilienverkäufen in Ames im US-Bundesstaat Iowa (2006–2010) zusammengestellt. Für $1{,}460$ Häuser im Trainingsdatensatz kennen wir den Verkaufspreis, für $1{,}459$ Häuser im Testdatensatz ist er unbekannt. Jedes Haus ist durch $79$ unterschiedliche numerische und kategoriale Attribute beschrieben. Ihre Skalen erstrecken sich über fünf Größenordnungen, und in $19$ Spalten fehlen Werte.
+Bilddatensätze für Benchmarks wie Fashion-MNIST sind sauber aufbereitet. Die Bilder haben ein einheitliches Pixelraster mit Werten in $[0, 1]$, und kein Wert fehlt. Tabellendaten aus der Praxis sind selten so ordentlich. Zum Abschluss des Kapitels nehmen wir uns den Kaggle-Wettbewerb [House Prices: Advanced Regression Techniques](https://www.kaggle.com/c/house-prices-advanced-regression-techniques) vor. Die Daten hat :citet:`De-Cock.2011` aus Immobilienverkäufen in Ames im US-Bundesstaat Iowa (2006–2010) zusammengestellt. Für $1{,}460$ Häuser im Trainingsdatensatz kennen wir den Verkaufspreis, für $1{,}459$ Häuser im Testdatensatz ist er unbekannt. Jedes Haus ist durch $79$ unterschiedliche numerische und kategoriale Attribute beschrieben. Ihre Skalen erstrecken sich über fünf Größenordnungen, und in $19$ Spalten fehlen Werte.
 
 <!--en:143bd6dc-->
 Auf dem Weg von den Rohtabellen bis zur fertigen Vorhersage verbinden wir Werkzeuge aus :numref:`chap_preliminaries` bis :numref:`chap_perceptrons`. Wir verarbeiten die Daten mit `pandas` ohne Datenleckage (data leakage), logarithmieren die Zielwerte und verwenden eine $K$-fache Kreuzvalidierung (cross-validation) mit gemeinsamen Gruppen. Als Referenz dient die lineare Regression. Damit vergleichen wir MLPs mit He-Initialisierung, die wir durch Gewichtszerfall (weight decay) regularisieren.
@@ -35,13 +35,13 @@ Für kleine $\delta = |\log \hat{y} - \log y|$ gilt $\hat{y}/y = e^{\pm \delta} 
 Um die rohen DataFrames in Merkmalsmatrizen vom Typ float32 umzuwandeln, müssen wir vier Schritte beachten. Die Funktion `preprocess(train, *others)` weiter unten setzt sie um:
 
 <!--en:9c8615c1-->
-1. **Numerische Kategoriecodes in Zeichenketten umwandeln:** In `MSSubClass` bezeichnen Zahlen ($20, 60, 90, \ldots$) unterschiedliche Haustypen (eingeschossig, zweigeschossig, Zweifamilienhaus). Durch die Umwandlung in `str` verhindern wir, dass das Modell Code $90$ als lineares Vielfaches von Code $20$ behandelt.
+1. **Numerische Kategoriecodes in Zeichenketten umwandeln:** In `MSSubClass` bezeichnen Zahlen ($20, 60, 90, \ldots$) unterschiedliche Haustypen (1-geschossig, 2-geschossig, Zweifamilienhaus). Durch die Umwandlung in `str` verhindern wir, dass das Modell Code $90$ als lineares Vielfaches von Code $20$ behandelt.
 
 <!--en:1412fb40-->
 2. **Numerische Merkmale ausschließlich mit Kennwerten des *Trainingsdatensatzes* standardisieren:** Wir berechnen die Mittelwerte $\mu$ und Standardabweichungen $s$ nur auf `train`. Die Transformation $(x - \mu)/s$ wenden wir auf die Trainings-, Validierungs- und Testtabellen an. Damit erhalten alle numerischen Merkmale für SGD und Gewichtszerfall eine einheitliche Skala. Zugleich vermeiden wir eine *Datenleckage* aus den Validierungs- oder Testzeilen.
 
 <!--en:0ec41510-->
-3. **Fehlende numerische Werte durch $0$ (den Trainingsmittelwert) ersetzen:** Wenn wir nach der Standardisierung alle `NaN`-Einträge mit `0` füllen, ersetzen wir fehlende Messwerte durch den jeweiligen Mittelwert aus dem Trainingsdatensatz (Aufgabe :exref:`ex_kaggle-house-mean-imputation`).
+3. **Fehlende numerische Werte durch $0$ (den Trainingsmittelwert) ersetzen:** Wenn wir nach der Standardisierung alle `NaN`-Einträge mit `0` füllen, ersetzen wir fehlende Messwerte durch den jeweiligen Mittelwert aus dem Trainingsdatensatz (Übung :exref:`ex_kaggle-house-mean-imputation`).
 
 <!--en:a86c491c-->
 4. **One-Hot-Kodierung für kategoriale Merkmale verwenden (`pd.get_dummies(..., dummy_na=True)`):** Aus jeder kategorialen Spalte entstehen binäre Indikatoren, darunter ein eigener Indikator für `NaN`. Mit `reindex(..., fill_value=0)` erhalten die Validierungs- und Testtabellen genau dieselben Spalten wie die Trainingstabelle:
@@ -50,7 +50,7 @@ Um die rohen DataFrames in Merkmalsmatrizen vom Typ float32 umzuwandeln, müssen
 Wenden wir `preprocess(raw_train, raw_test)` auf die vollständigen Tabellen des Wettbewerbs an, entstehen aus den $79$ Rohattributen zwei gleich gegliederte `float32`-Entwurfsmatrizen `X_train` und `X_test` mit je $345$ Merkmalen pro Haus:
 
 <!--en:27200e13-->
-Schließlich verbindet `KaggleHouse(d2l.DataModule)` die Funktion `preprocess` mit der Zentrierung der logarithmierten Zielwerte. Dazu ziehen wir den mittleren logarithmierten Preis der Trainingsdaten, `self.offset` ($\approx 12.02$), von $\log(\textrm{SalePrice})$ ab. So beginnt das Netz schon in Schritt 1 auf dem richtigen Preisniveau (Aufgabe :exref:`ex_kaggle-house-scaling`):
+Schließlich verbindet `KaggleHouse(d2l.DataModule)` die Funktion `preprocess` mit der Zentrierung der logarithmierten Zielwerte. Dazu ziehen wir den mittleren logarithmierten Preis der Trainingsdaten, `self.offset` ($\approx 12.02$), von $\log(\textrm{SalePrice})$ ab. So beginnt das Netz schon in Schritt 1 auf dem richtigen Preisniveau (Übung :exref:`ex_kaggle-house-scaling`):
 
 <!--en:d2c4dcfb-->
 ## Modellauswahl durch $K$-fache Kreuzvalidierung
@@ -95,16 +95,16 @@ Die Kurve der Kreuzvalidierung zeigt die typische U-Form. Bei schwachem Gewichts
 ## Einreichen der Vorhersagen
 
 <!--en:9c921ce6-->
-Mit dem Gewichtszerfall `best` aus der 5-fachen Kreuzvalidierung trainieren wir `HouseMLP` erneut, diesmal auf allen $1{,}460$ Häusern mit bekanntem Preis. Alternativ können wir die 5 Modelle der Kreuzvalidierung zu einem Ensemble zusammenfassen (siehe Aufgabe :exref:`ex_kaggle-house-fold-ensemble`). Zu den Vorhersagen addieren wir wieder den mittleren logarithmierten Preis der Trainingsdaten `data.offset`. Durch Exponenzieren erhalten wir die Vorhersagen in US-Dollar und speichern sie in `submission.csv`:
+Mit dem Gewichtszerfall `best` aus der 5-fachen Kreuzvalidierung trainieren wir `HouseMLP` erneut, diesmal auf allen $1{,}460$ Häusern mit bekanntem Preis. Alternativ können wir die 5 Modelle der Kreuzvalidierung zu einem Ensemble zusammenfassen (siehe Übung :exref:`ex_kaggle-house-fold-ensemble`). Zu den Vorhersagen addieren wir wieder den mittleren logarithmierten Preis der Trainingsdaten `data.offset`. Durch Exponenzieren erhalten wir die Vorhersagen in US-Dollar und speichern sie in `submission.csv`:
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
 
 <!--en:a3455337-->
-Bei der Regression mit Tabellendaten aus der Praxis kommt es auf eine sorgfältige Vorverarbeitung ohne Datenleckage an. Wir entfernen willkürliche Zeilenkennungen und wandeln numerische Kategoriecodes in Zeichenketten um. Numerische Spalten standardisieren wir mit den Mittelwerten und Standardabweichungen der Trainingsdaten, bevor wir fehlende Einträge mit null füllen. Für kategoriale Merkmale verwenden wir eine One-Hot-Kodierung mit einem eigenen Indikator für fehlende Werte. Die logarithmierten Zielwerte zentrieren wir um den Trainingsmittelwert. Alle Modelle durchlaufen die Kreuzvalidierung mit denselben $K = 5$ Gruppen. In jeder Runde bestimmen wir die Vorverarbeitung neu aus den vier Trainingsgruppen. So heben sich beim direkten Modellvergleich zufällige Schwankungen durch die Gruppeneinteilung auf. Auf dem Datensatz Ames Housing können wir ein ReLU-MLP mit 22 000 Parametern durch Abstimmen des $\ell_2$-Gewichtszerfalls deutlich verbessern. Das MLP überwindet die anfängliche Überanpassung (Log-RMSE $\sim 0.15$–$0.18$), übertrifft das lineare Referenzmodell ($\sim 0.15$) und erreicht eine Log-RMSE von $\sim 0.13$–$0.14$. Bei heterogenen Tabellenmerkmalen bleiben Entscheidungsbäume mit Gradientenboosting allerdings starke Konkurrenten (Aufgabe :exref:`ex_kaggle-house-trees`).
+Bei der Regression mit Tabellendaten aus der Praxis kommt es auf eine sorgfältige Vorverarbeitung ohne Datenleckage an. Wir entfernen beliebige Zeilenkennungen und wandeln numerische Kategoriecodes in Zeichenketten um. Numerische Spalten standardisieren wir mit den Mittelwerten und Standardabweichungen der Trainingsdaten, bevor wir fehlende Einträge mit null füllen. Für kategoriale Merkmale verwenden wir eine One-Hot-Kodierung mit einem eigenen Indikator für fehlende Werte. Die logarithmierten Zielwerte zentrieren wir um den Trainingsmittelwert. Alle Modelle durchlaufen die Kreuzvalidierung mit denselben $K = 5$ Gruppen. In jeder Runde bestimmen wir die Vorverarbeitung neu aus den vier Trainingsgruppen. So heben sich beim direkten Modellvergleich zufällige Schwankungen durch die Gruppeneinteilung auf. Auf dem Datensatz Ames Housing können wir ein ReLU-MLP mit 22 000 Parametern durch Abstimmen des $\ell_2$-Gewichtszerfalls deutlich verbessern. Das MLP überwindet die anfängliche Überanpassung (Log-RMSE $\sim 0.15$–$0.18$), übertrifft das lineare Referenzmodell ($\sim 0.15$) und erreicht eine Log-RMSE von $\sim 0.13$–$0.14$. Bei heterogenen Tabellenmerkmalen bleiben Entscheidungsbäume mit Gradientenboosting allerdings starke Konkurrenten (Übung :exref:`ex_kaggle-house-trees`).
 
 <!--en:2294243a-->
-## Aufgaben
+## Übungen
 
 <!--en:7d839c80-->
 1. [code] **Mittelwertimputation.** `preprocess` ersetzt jeden fehlenden numerischen Wert durch den Mittelwert seiner Spalte im Trainingsdatensatz. Der Aufruf von `pd.get_dummies` mit `dummy_na=True` ergänzt außerdem jedes kategoriale Merkmal um eine Spalte mit einem Indikator für fehlende Werte.
@@ -112,7 +112,7 @@ Bei der Regression mit Tabellendaten aus der Praxis kommt es auf eine sorgfälti
     1. Erklären Sie, welche Verzerrung die Mittelwertimputation allein bei diesem Merkmal verursachen würde. In welche Richtung würden sich die Vorhersagen für die betroffenen Häuser verschieben? Prüfen Sie dann, ob ein lineares Modell diese Verzerrung mithilfe der Indikatorspalten beseitigen kann, die `preprocess` bereits erzeugt.
     1. Ersetzen Sie in einer Variante die Mittelwertimputation durch Medianimputation. Ergänzen Sie in einer anderen Variante jedes Merkmal, dessen fehlende Werte Sie imputieren, um einen binären Indikator für fehlende Werte. Vergleichen Sie die Fehler der drei Varianten in der Kreuzvalidierung.
 
-    *Nach Kaggle Learn, [Maschinelles Lernen für Fortgeschrittene](https://www.kaggle.com/learn/intermediate-machine-learning), Aufgabe 2.*
+    *Nach Kaggle Learn, [Intermediate Machine Learning](https://www.kaggle.com/learn/intermediate-machine-learning), Übung 2.*
    :exlabel:`ex_kaggle-house-mean-imputation`
 
 <!--en:0395dfd0-->
@@ -132,7 +132,7 @@ Bei der Regression mit Tabellendaten aus der Praxis kommt es auf eine sorgfälti
     1. Nennen Sie mindestens ein Rohmerkmal dieses Datensatzes, das plausiblerweise erst nach dem Verkauf eingetragen wird. Erklären Sie, warum die Kreuzvalidierung das Problem nicht aufdeckt.
     1. Überprüfen Sie den Mechanismus empirisch. Erzeugen Sie ein künstliches Merkmal, indem Sie zum logarithmierten Verkaufspreis schwaches gaußsches Rauschen addieren. Wiederholen Sie die Kreuzvalidierung und geben Sie an, wie sich die Validierungs-RMSE verändert.
 
-    *Nach Kaggle Learn, [Maschinelles Lernen für Fortgeschrittene](https://www.kaggle.com/learn/intermediate-machine-learning), Aufgabe 7.*
+    *Nach Kaggle Learn, [Intermediate Machine Learning](https://www.kaggle.com/learn/intermediate-machine-learning), Übung 7.*
 
 <!--en:c82b598b-->
 1. [code] **Ensemble aus den Modellen der Kreuzvalidierung oder erneutes Training.** In :numref:`subsec_kaggle_submission` trainieren wir das ausgewählte MLP erneut auf allen Häusern. Alternativ könnte jedes der fünf Modelle aus der Kreuzvalidierung die Preise der Testhäuser vorhersagen, jeweils mit der Vorverarbeitung seiner eigenen Runde. Anschließend ließen sich die vorhergesagten logarithmierten Preise mitteln.
@@ -156,16 +156,16 @@ Bei der Regression mit Tabellendaten aus der Praxis kommt es auf eine sorgfälti
        Prüfen Sie, ob der Logarithmus des Mittelwerts auf der ursprünglichen Preisskala dieselbe Schranke für alle Vorhersagen $z_1, \ldots, z_K$ einhält.
 
 <!--en:5c2a5e24-->
-[Diskussionen](https://d2l.discourse.group/t/106)
+[Diskussion](https://d2l.discourse.group/t/106)
 
 <!--en:cdb2dfd6-->
-[Diskussionen](https://d2l.discourse.group/t/107)
+[Diskussion](https://d2l.discourse.group/t/107)
 
 <!--en:4deadd74-->
-[Diskussionen](https://d2l.discourse.group/t/237)
+[Diskussion](https://d2l.discourse.group/t/237)
 
 <!--en:80443f51-->
-[Diskussionen](https://d2l.discourse.group/t/17988)
+[Diskussion](https://d2l.discourse.group/t/17988)
 
 <!--en:4de4134e-->
 Vorhersage von Hauspreisen auf Kaggle: maschinelles Lernen mit Tabellendaten von Anfang bis Ende<br>**Log-RMSE · Vorverarbeitung ohne Datenleckage · 5-fache Kreuzvalidierung mit gemeinsamen Gruppen · MLP mit Gewichtszerfall · Einreichung**
@@ -180,7 +180,7 @@ Vorhersage von Hauspreisen auf Kaggle: maschinelles Lernen mit Tabellendaten von
 - **Wenige, heterogene Daten:** Nur $1{,}460$ Häuser in Ames mit bekanntem Preis ($+1{,}459$ Testhäuser) und $79$ gemischte Spalten: $35$ numerische (Werte von $10^0$ bis $10^5$) und $44$ kategoriale nach der Typumwandlung von `MSSubClass`. `NaN` kommt in $19$ Spalten vor.
 
 <!--en:d987567b-->
-- **Relative Bewertungsmetrik:** Die Verkaufspreise reichen von $\$34.9\textrm{k}$ bis $\$755\textrm{k}$ (Faktor $22\times$). Die Bewertung erfolgt anhand der **Log-RMSE**.
+- **Relative Bewertungsmetrik:** Die Verkaufspreise reichen von $\$34.9\textrm{k}$ bis $\$755\textrm{k}$ (Faktor $22\times$). Bewertet wird anhand der **Log-RMSE**.
 
 <!--en:95acc75a-->
 - **Risiko der Überanpassung ($\sim 19$ Parameter pro Haus):** Bei $345$ Merkmalen nach der One-Hot-Kodierung sind Vorverarbeitung ohne Datenleckage, 5-fache Kreuzvalidierung und $\ell_2$-Gewichtszerfall entscheidend.
@@ -195,7 +195,7 @@ Vorhersage von Hauspreisen auf Kaggle: maschinelles Lernen mit Tabellendaten von
 Nach dem Laden der CSV-Tabellen mit `read_house_prices()` haben die Trainingsdaten die Form $1{,}460 \times 81$ (`Id`, $79$ Merkmale, `SalePrice`), die Testdaten die Form $1{,}459 \times 80$:
 
 <!--en:69a6a794-->
-- **Messwerte und numerische Kategoriecodes:** `LotFrontage` gibt eine Länge in Fuß an (in $259$ Zeilen steht `NaN`). Dagegen kodiert `MSSubClass` den Haustyp (eingeschossig, zweigeschossig, Zweifamilienhaus) durch ganze Zahlen ($20, 60, 90, \ldots$) und muss in `str` umgewandelt werden.
+- **Messwerte und numerische Kategoriecodes:** `LotFrontage` gibt eine Länge in Fuß an (in $259$ Zeilen steht `NaN`). Dagegen kodiert `MSSubClass` den Haustyp (1-geschossig, 2-geschossig, Zweifamilienhaus) durch ganze Zahlen ($20, 60, 90, \ldots$) und muss in `str` umgewandelt werden.
 
 <!--en:bafe2bf8-->
 - **Aussagekräftige fehlende Werte:** Bei vielen kategorialen Attributen wie `PoolQC` oder `Alley` bezeichnet `NaN` keinen Erfassungsfehler, sondern das tatsächliche Fehlen eines Schwimmbeckens oder einer Zufahrtsgasse.
@@ -210,7 +210,7 @@ Nach dem Laden der CSV-Tabellen mit `read_house_prices()` haben die Trainingsdat
 [Die Wettbewerbsmetrik]{.kicker}
 
 <!--en:db193024-->
-- **Deutung als prozentualer Fehler:** Wegen $\log(\hat{y}/y) \approx (\hat{y} - y)/y$ bedeutet eine Log-RMSE von $0.135$, dass die Vorhersagen in allen Preisklassen typischerweise um etwa $e^{\pm 0.135} \approx \pm 14\%$ vom tatsächlichen Preis abweichen.
+- **Deutung als prozentualer Fehler:** Wegen $\log(\hat{y}/y) \approx (\hat{y} - y)/y$ bedeutet eine Log-RMSE von $0.135$, dass die Vorhersagen in allen Preisklassen in der Regel um etwa $e^{\pm 0.135} \approx \pm 14\%$ vom tatsächlichen Preis abweichen.
 
 <!--en:b0cc2d46-->
 - **Passender Verlust:** Wer $z_i = \log y_i$ mit dem mittleren quadratischen Fehler als Verlust vorhersagt, minimiert genau das Quadrat der Wettbewerbsmetrik.
@@ -339,7 +339,7 @@ Beide Modelle wurden auf genau denselben $5$ Gruppen bewertet. Für jede Gruppe 
 - **Varianzreduktion durch Paarung:** Die Validierungs-RMSE schwankt um $\pm 0.04$, je nachdem, in welcher Gruppe ungewöhnliche Luxusverkäufe liegen. Dennoch spricht die gepaarte Differenz in fast jeder Gruppe für das regularisierte MLP. Seine mittlere Validierungs-RMSE liegt um $\sim 0.006$–$0.014$ niedriger.
 
 <!--en:10a37373-->
-- **Vergleich auf Tabellendaten:** Das regularisierte MLP mit 64 Einheiten unterbietet die Log-RMSE der linearen Regression im Mittel um $\sim 0.01$. Bei heterogenen Tabellendaten bleiben Entscheidungsbäume mit Gradientenboosting (XGBoost / LightGBM) starke Konkurrenten (siehe Aufgaben).
+- **Vergleich auf Tabellendaten:** Das regularisierte MLP mit 64 Einheiten unterbietet die Log-RMSE der linearen Regression im Mittel um $\sim 0.01$. Bei heterogenen Tabellendaten bleiben Entscheidungsbäume mit Gradientenboosting (XGBoost / LightGBM) starke Konkurrenten (siehe Übungen).
 
 <!--en:9cdc40e4-->
 ::: {.slide title="Erneutes Training auf allen 1460 Häusern und Schreiben von submission.csv"}
@@ -351,7 +351,7 @@ Beide Modelle wurden auf genau denselben $5$ Gruppen bewertet. Für jede Gruppe 
 Sobald die 5-fache Kreuzvalidierung den besten Gewichtszerfall `best` liefert, folgt eine neue Anpassung der Vorverarbeitung mit `KaggleHouse(raw_train, raw_test)`. Das erneute Training von `HouseMLP` auf **allen $1{,}460$ Häusern mit bekanntem Preis** dauert $100$ Epochen:
 
 <!--en:0b4e2d0f-->
-- **Zentrierung umkehren und exponenzieren:** Erst `data.offset` zu den vorhergesagten zentrierten logarithmierten Preisen addieren, dann `np.exp(...)` anwenden. So entstehen wieder Dollarbeträge für `submission.csv`.
+- **Zentrierung umkehren und exponenzieren:** Erst `data.offset` addieren, dann `np.exp(...)` anwenden. Das wandelt die zentrierten logarithmierten Vorhersagen wieder in Dollarbeträge für `submission.csv` um.
 
 <!--en:6fd28289-->
 ::: {.slide title="Verständnisfragen zu Datenleckage, Log-RMSE und Selektionsbias"}
@@ -366,7 +366,7 @@ Fragen zum gesamten Ablauf der Modellierung mit Tabellendaten:
 1. **Relativer Charakter der Log-RMSE:** Haus A erzielt $\$100{,}000$ bei einer Vorhersage von $\$125{,}000$, Haus B erzielt $\$400{,}000$ bei einer Vorhersage von $\$500{,}000$. Die quadratischen Fehler für Preise in Dollar und für logarithmierte Preise vergleichen.
 
 <!--en:7d9a3d92-->
-2. **Versteckte Datenleckage:** Angenommen, `preprocess(raw_train)` wird einmal auf alle $1{,}460$ Zeilen angewandt, *bevor* die Aufteilung in $5$ Gruppen zur Kreuzvalidierung erfolgt. Welche zwei Arten von Kennwerten gelangen aus der Validierungsgruppe ins Training?
+2. **Versteckte Datenleckage:** Angenommen, `preprocess(raw_train)` wird einmal auf alle $1{,}460$ Zeilen angewandt, *bevor* die Daten in $5$ Gruppen zur Kreuzvalidierung aufgeteilt werden. Welche zwei Arten von Kennwerten gelangen aus der Validierungsgruppe ins Training?
 
 <!--en:6aa8cfd3-->
 3. **Fluch des Gewinners bei der Modellauswahl:** Unter $M$ Hyperparametereinstellungen gewinnt diejenige mit der niedrigsten Validierungs-RMSE auf den 5 Gruppen. Ist dieser beste Score ein erwartungstreuer Schätzer der RMSE auf dem Testdatensatz?
@@ -396,7 +396,7 @@ Fragen zum gesamten Ablauf der Modellierung mit Tabellendaten:
 | **Metrik und Zielwert** | Vorhersage von $z_i = \log y_i - \bar{z}_{\textrm{train}}$ mit MSE als Verlust | $\sqrt{\textrm{MSE}(\log y, \log \hat{y})} = \textrm{log-RMSE}$ ($\approx \%$ Fehler) | MSE in Dollar gewichtet Villen zu stark. Ohne Zentrierung bremst $\log y \approx 12$ das Lernen in Epoche 1. |
 
 <!--en:3f645e4b-->
-| **Datentypen** | `Id` entfernen, `MSSubClass` in `str` umwandeln | Willkürliche Zeilenkennungen, numerische Codes für nominale Kategorien | Kein Auswendiglernen der Zeilenfolge, keine rechnerische Deutung des Codes für Zweifamilienhäuser als $90 = 4.5 \times 20$ |
+| **Datentypen** | `Id` entfernen, `MSSubClass` in `str` umwandeln | Beliebige Zeilenkennungen, numerische Codes für nominale Kategorien | Kein Auswendiglernen der Zeilenfolge, keine rechnerische Deutung des Codes für Zweifamilienhäuser als $90 = 4.5 \times 20$ |
 
 <!--en:392784c1-->
 | **Skalierung numerischer Merkmale** | $x_{ij} \leftarrow (x_{ij} - \hat{\mu}_{\textrm{train}}) / \hat{s}_{\textrm{train}}$, dann `fillna(0)` | Gleiche Merkmalsskalen für SGD und $\ell_2$-Strafterm. $0 =$ Trainingsmittelwert | Bei Berechnung von $\hat{\mu}, \hat{s}$ auf der gesamten Tabelle fließen Validierungs- und Testverteilung ins Training ein. |

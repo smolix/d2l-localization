@@ -83,7 +83,7 @@ Beide Abbildungen nacheinander anzuwenden entspricht der Anwendung der einzigen 
 Die Deutung als Verkettung erklärt die zunächst ungewöhnliche Definition der Multiplikation. Die Formel „Zeile mal Spalte“ ergibt sich unmittelbar aus der Verkettung zweier linearer Abbildungen. Auch die algebraischen Eigenschaften folgen direkt. Die Matrizenmultiplikation ist assoziativ, $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$, weil die Verkettung von Funktionen assoziativ ist. Beide Seiten wenden zuerst $\mathbf{C}$, dann $\mathbf{B}$ und zuletzt $\mathbf{A}$ an. Im Allgemeinen ist die Multiplikation nicht kommutativ, denn zwei geometrische Operationen in umgekehrter Reihenfolge führen meist zu unterschiedlichen Ergebnissen. NumPy verwendet für die Matrizenmultiplikation den Operator `@`. Prüfen wir, ob er beide Verkettungen von Drehung und Scherung liefert (im folgenden Code als `R90` und `S` gespeichert).
 
 <!--en:38117d12-->
-Manche Matrizenpaare kommutieren durchaus. Zwei Drehungen in der Ebene kommutieren, denn eine Drehung um $\phi$ und eine weitere um $\psi$ ergeben in beiden Reihenfolgen eine Drehung um $\phi + \psi$. Auch zwei Diagonalmatrizen kommutieren, da jede die Koordinatenachsen unabhängig voneinander skaliert. Aufgabe :exref:`ex_mdl-linear-maps-commute-rotation` charakterisiert alle $2 \times 2$-Matrizen, die mit $\mathbf{R}_{90}$ kommutieren.
+Manche Matrizenpaare kommutieren durchaus. Zwei Drehungen in der Ebene kommutieren, denn eine Drehung um $\phi$ und eine weitere um $\psi$ ergeben in beiden Reihenfolgen eine Drehung um $\phi + \psi$. Auch zwei Diagonalmatrizen kommutieren, da jede die Koordinatenachsen unabhängig voneinander skaliert. Übung :exref:`ex_mdl-linear-maps-commute-rotation` charakterisiert alle $2 \times 2$-Matrizen, die mit $\mathbf{R}_{90}$ kommutieren.
 
 <!--en:3972634c-->
 ### Orthogonale Matrizen
@@ -276,10 +276,10 @@ Die Umkehrung erfordert mehr Arbeit, da wir die Inverse konstruieren müssen. Na
 \mathbf{A}^{-1}$. $\blacksquare$
 
 <!--en:1a3131cd-->
-Damit ist die offene Behauptung aus :numref:`subsec_mdl-orthogonal-matrices` bewiesen. Betrachten wir eine quadratische orthogonale Matrix $\mathbf{Q}$, für die also $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$ gilt. Aus $\mathbf{Q}\mathbf{c} = \mathbf{0}$ folgt $\mathbf{c} = \mathbf{Q}^\top\mathbf{Q}\mathbf{c} = \mathbf{0}$ und damit $\ker\mathbf{Q} = \{\mathbf{0}\}$. Nach dem Satz ist $\mathbf{Q}$ invertierbar. Ihre Linksinverse $\mathbf{Q}^\top$ muss mit $\mathbf{Q}^{-1}$ übereinstimmen. Daher gilt $\mathbf{Q}\mathbf{Q}^\top = \mathbf{I}$.
+Damit ist die offene Behauptung aus :numref:`subsec_mdl-orthogonal-matrices` bewiesen. Betrachten wir eine quadratische orthogonale Matrix $\mathbf{Q}$, für die also $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$ gilt. Aus $\mathbf{Q}\mathbf{c} = \mathbf{0}$ folgt $\mathbf{c} = \mathbf{Q}^\top\mathbf{Q}\mathbf{c} = \mathbf{0}$ und damit $\ker\mathbf{Q} = \{\mathbf{0}\}$. Nach der Proposition ist $\mathbf{Q}$ invertierbar. Ihre Linksinverse $\mathbf{Q}^\top$ muss mit $\mathbf{Q}^{-1}$ übereinstimmen. Daher gilt $\mathbf{Q}\mathbf{Q}^\top = \mathbf{I}$.
 
 <!--en:80f54214-->
-Eine quadratische Matrix ohne Inverse heißt *singulär*. Unser Standardbeispiel ist $\mathbf{B}$. Nichtquadratische Matrizen können grundsätzlich keine beidseitige Inverse haben. Der Rang einer $m \times n$-Matrix beträgt höchstens $\min(m, n)$. Für $m > n$ hat der Spaltenraum höchstens die Dimension $n < m$. Die Abbildung ist also nicht *surjektiv*, denn manche Zielvektoren in $\mathbb{R}^m$ sind unerreichbar. Für $n > m$ erzwingt der Dimensionssatz einen Nullraum der Dimension mindestens $n - m > 0$. Die Abbildung ist also nicht *injektiv*, denn verschiedene Eingaben haben dasselbe Bild. Für die Umkehrbarkeit brauchen wir beide Eigenschaften. Das Besondere am obigen Satz ist, dass bei quadratischen Matrizen jede der beiden Eigenschaften die andere garantiert.
+Eine quadratische Matrix ohne Inverse heißt *singulär*. Unser Standardbeispiel ist $\mathbf{B}$. Nichtquadratische Matrizen können grundsätzlich keine beidseitige Inverse haben. Der Rang einer $m \times n$-Matrix beträgt höchstens $\min(m, n)$. Für $m > n$ hat der Spaltenraum höchstens die Dimension $n < m$. Die Abbildung ist also nicht *surjektiv*, denn manche Zielvektoren in $\mathbb{R}^m$ sind unerreichbar. Für $n > m$ erzwingt der Dimensionssatz einen Nullraum der Dimension mindestens $n - m > 0$. Die Abbildung ist also nicht *injektiv*, denn verschiedene Eingaben haben dasselbe Bild. Für die Umkehrbarkeit brauchen wir beide Eigenschaften. Das Besondere an der obigen Proposition ist, dass bei quadratischen Matrizen jede der beiden Eigenschaften die andere garantiert.
 
 <!--en:80ba2e75-->
 ### Lösung linearer Gleichungssysteme in der Praxis
@@ -330,7 +330,7 @@ Ihr Betrag $|\det\mathbf{A}|$ ist der Faktor, mit dem die Abbildung Flächeninha
 :numref:`fig_mdl-la-determinant` zeigt die drei Fälle im Vergleich. Bei positiver Determinante bleibt die Orientierung erhalten, bei negativer kehrt sie sich um, und bei Determinante null fällt das Quadrat zusammen.
 
 <!--en:4a9f4d35-->
-![Die Determinante als orientierter Flächeninhalt für unsere drei $2 \times 2$-Beispiele. Das gestrichelte Einheitsquadrat geht in das von den Spalten aufgespannte Gebiet über. (a) $\mathbf{A}$ mit Determinante $5$. Die Spalten behalten ihre Reihenfolge gegen den Uhrzeigersinn bei (gebogener Pfeil). (b) $\mathbf{A}$ mit vertauschten Spalten und Determinante $-5$. Das Parallelogramm bleibt gleich, die Orientierung kehrt sich um. (c) $\mathbf{B}$ mit Determinante $0$. Das Quadrat fällt auf einen Abschnitt der Geraden $y = 2x$ zusammen. Der Maßstab in (c) ist halb so groß wie in (a) und (b).](../img/mdl-la-determinant.svg)
+![Die Determinante als orientierter Flächeninhalt für die drei $2 \times 2$-Beispielmatrizen. Das gestrichelte Einheitsquadrat geht in das von den Spalten aufgespannte Gebiet über. (a) $\mathbf{A}$ mit Determinante $5$. Die Spalten behalten ihre Reihenfolge gegen den Uhrzeigersinn bei (gebogener Pfeil). (b) $\mathbf{A}$ mit vertauschten Spalten und Determinante $-5$. Das Parallelogramm bleibt gleich, die Orientierung kehrt sich um. (c) $\mathbf{B}$ mit Determinante $0$. Das Quadrat fällt auf einen Abschnitt der Geraden $y = 2x$ zusammen. Der Maßstab in (c) ist halb so groß wie in (a) und (b).](../img/mdl-la-determinant.svg)
 
 <!--en:17e36f2d-->
 Mit „Grundseite mal Höhe“ erfassen wir die Ebene. Für den Übergang zu $n$ Dimensionen brauchen wir das orientierte Volumen eines $n$-dimensionalen Parallelotops.
@@ -473,7 +473,7 @@ Die Determinante ergänzt den Satz über invertierbare Matrizen aus :numref:`sub
 **Proposition (Invertierbarkeit und Determinante).** *Eine $n \times n$-Matrix $\mathbf{A}$ ist genau dann invertierbar, wenn $\det\mathbf{A} \neq 0$ gilt. Gleichbedeutend damit gilt $\det\mathbf{A} = 0$ genau dann, wenn die Spalten von $\mathbf{A}$ linear abhängig sind.*
 
 <!--en:b77b5779-->
-**Beweis.** Ist $\mathbf{A}$ invertierbar, so gilt nach Folgerung 3 aus der Multiplikativität $\det\mathbf{A}\,\det\mathbf{A}^{-1} = 1$ und damit $\det\mathbf{A} \neq 0$. Nehmen wir umgekehrt an, $\mathbf{A}$ sei nicht invertierbar. Nach dem Satz in :numref:`subsec_mdl-inverses` sind ihre Spalten linear abhängig. Also ist eine Spalte eine Linearkombination der anderen, $\mathbf{a}_j = \sum_{i \neq j} c_i\mathbf{a}_i$. Entwickeln wir Spalte $j$ mithilfe der Multilinearität, ergibt sich $\det\mathbf{A} = \sum_{i \neq j} c_i\det(\ldots, \mathbf{a}_i, \ldots)$. Dabei tritt $\mathbf{a}_i$ sowohl an Position $i$ als auch an Position $j$ auf. Jeder Term hat zwei identische Spalten und verschwindet daher, weil die Determinante alternierend ist. $\blacksquare$
+**Beweis.** Ist $\mathbf{A}$ invertierbar, so gilt nach Folgerung 3 aus der Multiplikativität $\det\mathbf{A}\,\det\mathbf{A}^{-1} = 1$ und damit $\det\mathbf{A} \neq 0$. Nehmen wir umgekehrt an, $\mathbf{A}$ sei nicht invertierbar. Nach der Proposition in :numref:`subsec_mdl-inverses` sind ihre Spalten linear abhängig. Also ist eine Spalte eine Linearkombination der anderen, $\mathbf{a}_j = \sum_{i \neq j} c_i\mathbf{a}_i$. Entwickeln wir Spalte $j$ mithilfe der Multilinearität, ergibt sich $\det\mathbf{A} = \sum_{i \neq j} c_i\det(\ldots, \mathbf{a}_i, \ldots)$. Dabei tritt $\mathbf{a}_i$ sowohl an Position $i$ als auch an Position $j$ auf. Jeder Term hat zwei identische Spalten und verschwindet daher, weil die Determinante alternierend ist. $\blacksquare$
 
 <!--en:b934f937-->
 Für unsere Beispielmatrix belegt $\det\mathbf{A} = 5 \neq 0$ die Invertierbarkeit. Für $\mathbf{B}$ bestätigt $\det\mathbf{B} = 0$ die Singularität. Beachten wir jedoch, was der Satz *nicht* verspricht. Eine Determinante ungleich null garantiert die mathematische Existenz von $\mathbf{A}^{-1}$. Ob sich die Inverse numerisch zuverlässig berechnen lässt, ist eine andere Frage (:numref:`subsec_mdl-det-limits`).
@@ -506,7 +506,7 @@ Die beiden Ausdrücke für den linken oberen Block müssen übereinstimmen. Dara
 \mathbf{W}^\top\mathbf{A}^{-1}\mathbf{U})$. Für $k = 1$ ist die innere Inversion eine Division. Die Identität heißt dann *Sherman-Morrison-Formel*:
 
 <!--en:303f7d9e-->
-Diese Formel erklärt, warum sich bei einer Anpassung nach der Methode der kleinsten Quadrate einzelne Beispiele hinzufügen oder entfernen lassen. Jedes Beispiel ändert $\mathbf{X}^\top\mathbf{X}$ um einen Term vom Rang eins. Aufgabe :exref:`ex_mdl-geometry-linear-algebraic-ops-det-rank-one-update` wendet sowohl die Determinante als auch die Inverse auf einen normalisierenden Fluss an.
+Diese Formel erklärt, warum sich bei einer Anpassung nach der Methode der kleinsten Quadrate einzelne Beispiele hinzufügen oder entfernen lassen. Jedes Beispiel ändert $\mathbf{X}^\top\mathbf{X}$ um einen Term vom Rang eins. Übung :exref:`ex_mdl-geometry-linear-algebraic-ops-det-rank-one-update` wendet sowohl die Determinante als auch die Inverse auf einen normalisierenden Fluss an.
 
 <!--en:0d8038f6-->
 ### Grenzen der Determinante
@@ -575,7 +575,7 @@ Zu jeder $m \times n$-Matrix gehören der Spaltenraum aller erreichbaren Ausgabe
 <!--en:c1a671fe-->
 1. [code] **Determinante und Nähe zur Singularität.** Eine quadratische Matrix ist genau dann invertierbar, wenn ihre Determinante ungleich null ist. Wie gut misst der Betrag der Determinante, wie nahe eine Matrix der Singularität kommt?
     1. Beweisen Sie mithilfe der Multilinearität die Identität $\det(c\mathbf{A}) = c^n\det\mathbf{A}$ für eine $n \times n$-Matrix $\mathbf{A}$ und einen Skalar $c$. Prüfen Sie die Identität im Code für die Matrix $\mathbf{M}$ aus :eqref:`eq_mdl-det-3x3` mit $c = 2$.
-    1. Erzeugen Sie eine untere $n \times n$-Dreiecksmatrix mit unabhängigen standardnormalverteilten Einträgen auf und unter der Diagonalen. Wählen Sie dafür jeweils $n = 20$, $100$ und $1000$. Vergleichen Sie den von `np.linalg.slogdet` zurückgegebenen Logarithmus mit der Summe der Logarithmen der Beträge der Diagonaleinträge. Nach der Dreiecksregel ist diese Summe bis auf Rundung exakt. Ab welchem $n$ weichen beide Werte voneinander ab, und wie groß ist die Abweichung bei $n = 1000$? Berechnen Sie `np.linalg.cond` für $n = 20$ und $n = 100$ und erklären Sie die Abweichung. (Die Routine nutzt die Dreiecksstruktur nicht. Sie zerlegt die Matrix wie jede andere mit Zeilenvertauschungen.)
+    1. Erzeugen Sie eine untere $n \times n$-Dreiecksmatrix mit unabhängigen standardnormalverteilten Einträgen auf und unter der Diagonalen. Wählen Sie dafür jeweils $n = 20$, $100$ und $1000$. Vergleichen Sie den von `np.linalg.slogdet` zurückgegebenen Logarithmus mit dem Wert, den das Aufsummieren der logarithmierten Beträge auf der Diagonalen ergibt. Nach der Dreiecksregel ist diese Summe bis auf Rundung exakt. Ab welchem $n$ weichen beide Werte voneinander ab, und wie groß ist die Abweichung bei $n = 1000$? Berechnen Sie `np.linalg.cond` für $n = 20$ und $n = 100$ und erklären Sie die Abweichung. (Die Routine nutzt die Dreiecksstruktur nicht. Sie zerlegt die Matrix wie jede andere mit Zeilenvertauschungen.)
     1. Laut Text macht eine Änderung um $10^{-8}$ im linken unteren Eintrag die Scherung $\left(\begin{smallmatrix}1 & 10^8\\ 0 &
        1\end{smallmatrix}\right)$ singulär. Prüfen Sie dies und zeigen Sie, dass keine kleinere Änderung eines einzelnen Eintrags genügt.
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-det-near-singular`
@@ -619,7 +619,7 @@ Matrizen als lineare Abbildungen<br>**Geometrie der Spalten · Verkettung und ei
 - **Engpass durch die Dimension:** Eine $256 \times 784$-Schicht für Fashion-MNIST gibt weniger Zahlen aus, als sie aufnimmt. Mindestens $784 - 256 = 528$ Richtungen gehen auf null.
 
 <!--en:f88f65a6-->
-- **Invertierbar oder singulär:** Unsere Beispielmatrix $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ ist umkehrbar. Dagegen bildet $\mathbf{B} = \left(\begin{smallmatrix}2&1\\4&2\end{smallmatrix}\right)$ die beiden Eingaben $(1, 1)$ und $(0, 3)$ auf dieselbe Ausgabe $(3, 6)$ ab.
+- **Invertierbar oder singulär:** Die Beispielmatrix $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ ist umkehrbar. Dagegen bildet $\mathbf{B} = \left(\begin{smallmatrix}2&1\\4&2\end{smallmatrix}\right)$ die beiden Eingaben $(1, 1)$ und $(0, 3)$ auf dieselbe Ausgabe $(3, 6)$ ab.
 
 <!--en:7a50eed7-->
 ::: {.slide title="Spalten als Bilder der Koordinatenachsen"}
@@ -768,7 +768,7 @@ Matrizen als lineare Abbildungen<br>**Geometrie der Spalten · Verkettung und ei
 [Invertierbarkeit]{.kicker}
 
 <!--en:67096cfd-->
-Für eine quadratische $n \times n$-Matrix $\mathbf{A}$ sind Injektivität und Surjektivität auf $\mathbb{R}^n$ äquivalent. Damit hängen auch unsere Bedingungen an die Unterräume zusammen:
+Für eine quadratische $n \times n$-Matrix $\mathbf{A}$ sind Injektivität und Surjektivität auf $\mathbb{R}^n$ äquivalent. Damit fallen alle Bedingungen an die Unterräume zusammen:
 
 <!--en:41657c37-->
 **Proposition (invertierbare Matrizen).** Für eine $n \times n$-Matrix $\mathbf{A}$ sind folgende Aussagen äquivalent: (i) $\mathbf{A}$ ist invertierbar. (ii) Die Spalten von $\mathbf{A}$ sind linear unabhängig. (iii) $\ker\mathbf{A} = \{\mathbf{0}\}$. (iv) $\operatorname{rank}\mathbf{A} = n$.

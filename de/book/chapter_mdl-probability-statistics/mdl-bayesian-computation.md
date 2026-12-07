@@ -215,7 +215,7 @@ Mit der A-priori-Verteilung als Vorschlagsverteilung beträgt die ESS nur etwa 4
 Die Laplace-Vorschlagsverteilung hat jedoch einen verborgenen Mangel, den eine typische ESS-Ausgabe nie erkennen lässt. Fern vom Ursprung bestimmt die A-priori-Verteilung das Randverhalten der A-posteriori-Verteilung. Entlang jedes Strahls $\boldsymbol\theta=t\mathbf v$ fällt die Log-Likelihood höchstens linear in $t$ (Übung :exref:`ex_mdl-bayesian-computation-posterior-tails`), die logarithmierte A-priori-Dichte hingegen quadratisch wie $-t^2/(2\tau^2)$. Bei einer gaußschen Vorschlagsverteilung $\mathcal N(\mathbf m,\mathbf S)$ divergiert das Integral $\mathbb{E}_q[w^2]=\int\widetilde p^2/q$ folglich, sobald ein Eigenwert von $\mathbf S$ unter $\tau^2/2=2$ liegt. Hier liegen beide Eigenwerte der Laplace-Kovarianz (etwa $1.17$ und $0.05$) deutlich unter $2$. Die Varianz der Wichtigkeitsgewichte ist also in *jeder* Richtung unendlich, nicht nur entlang einer einzelnen schmalen Achse.
 
 <!--en:d406ff38-->
-Warum sah unser Lauf mit 5000 Ziehungen dann so unauffällig aus? Der Bereich, in dem die Gewichte anwachsen, liegt viele Laplace-Standardabweichungen entfernt. Die meisten Läufe mit 5000 Ziehungen erreichen ihn nie. In einigen wenigen von hundert Läufen entfällt jedoch ein enormer Anteil des Gesamtgewichts auf eine einzige weit entfernte Ziehung, und die ESS bricht ein. Ein einzelner Lauf kann diese Instabilität nicht aufdecken. Das gelingt nur durch wiederholte Läufe oder eine Analyse der Verteilungsränder. Zwei einfache Änderungen stellen eine endliche Gewichtsvarianz sicher. Wir können die Gauß-Verteilung durch eine Student-$t$-Vorschlagsverteilung mit schwereren Rändern ersetzen (Übung :exref:`ex_mdl-bayesian-computation-posterior-tails`) oder eine *defensive Mischung* wie $q=0.9\,\mathcal N(\boldsymbol\theta_{\mathrm{MAP}},\mathbf H^{-1})+0.1\,\text{prior}$ verwenden. Die Dichte der Mischung beträgt überall mindestens ein Zehntel der A-priori-Dichte. Jedes Gewicht ist daher höchstens zehnmal so groß wie die Likelihood, die nie größer als $1$ ist.
+Warum sah unser Lauf mit 5000 Ziehungen dann so unauffällig aus? Der Bereich, in dem die Gewichte anwachsen, liegt viele Laplace-Standardabweichungen entfernt. Die meisten Läufe mit 5000 Ziehungen erreichen ihn nie. In einigen wenigen von hundert Läufen entfällt jedoch ein enormer Anteil des Gesamtgewichts auf eine einzige weit entfernte Ziehung, und die ESS bricht ein. Ein einzelner Lauf kann diese Instabilität nicht aufdecken. Das gelingt nur durch wiederholte Läufe oder eine Analyse der Verteilungsränder. Zwei einfache Änderungen stellen eine endliche Gewichtsvarianz sicher. Wir können die Gauß-Verteilung durch eine Student-$t$-Vorschlagsverteilung mit schwereren Verteilungsrändern ersetzen (Übung :exref:`ex_mdl-bayesian-computation-posterior-tails`) oder eine *defensive Mischung* wie $q=0.9\,\mathcal N(\boldsymbol\theta_{\mathrm{MAP}},\mathbf H^{-1})+0.1\,\text{prior}$ verwenden. Die Dichte der Mischung beträgt überall mindestens ein Zehntel der A-priori-Dichte. Jedes Gewicht ist daher höchstens zehnmal so groß wie die Likelihood, die nie größer als $1$ ist.
 
 <!--en:5b7007f1-->
 Beim Importance-Sampling kürzt sich die unbekannte Evidenz automatisch heraus. Das Verfahren benötigt aber weiterhin eine einzige globale Vorschlagsverteilung $q$, die die gesamte A-posteriori-Verteilung abdeckt. In hohen Dimensionen kann das keine einfache globale Verteilung leisten.
@@ -227,7 +227,7 @@ Beim Importance-Sampling kürzt sich die unbekannte Evidenz automatisch heraus. 
 Statt eine globale Vorschlagsverteilung für die gesamte A-posteriori-Verteilung zu suchen, können wir den Parameterraum mit lokalen Schritten erkunden. Dazu konstruieren wir eine Irrfahrt, die in jedem Gebiet einen Zeitanteil proportional zu dessen A-posteriori-Masse verbringt. Eine solche Irrfahrt ist eine *Markov-Kette*. Ihr nächster Zustand hängt nur vom aktuellen Zustand ab, und zwar über eine *Übergangsregel* (transition rule) $T(\boldsymbol\theta'\mid\boldsymbol\theta)$, die Wahrscheinlichkeit eines Übergangs von $\boldsymbol\theta$ nach $\boldsymbol\theta'$. Eine Verteilung $\pi$ heißt *stationär* für die Kette, wenn bei einem aktuellen Zustand aus $\pi$ auch der nächste Zustand gemäß $\pi$ verteilt ist:
 
 <!--en:dbc86a4f-->
-Bei kontinuierlichen Parametern tritt an die Stelle der Summe ein Integral. Wir suchen eine einfache Übergangsregel mit der A-posteriori-Verteilung als stationärer Verteilung.
+Bei stetigen Parametern tritt an die Stelle der Summe ein Integral. Wir suchen eine einfache Übergangsregel mit der A-posteriori-Verteilung als stationärer Verteilung.
 
 <!--en:0c305597-->
 ### Die Metropolis-Regel
@@ -272,7 +272,7 @@ so ist $\pi$ für die Kette stationär. Außerdem erfüllt die Metropolis-Hastin
 und dieser Ausdruck ist offensichtlich symmetrisch in $\boldsymbol\theta$ und $\boldsymbol\theta'$. Da sich die Normierungskonstante von $\pi$ in $\alpha$ herauskürzt, können wir $\widetilde p$ für $\pi$ einsetzen. $\blacksquare$
 
 <!--en:efd6d385-->
-Der entscheidende algebraische Schritt besteht darin, $\pi g$ in das Minimum zu ziehen. So wird die Symmetrie unmittelbar sichtbar. In einem kontinuierlichen Zustandsraum erfordert die Punktmasse der abgelehnten Schritte etwas mehr Sorgfalt (Übung :exref:`ex_mdl-bayesian-computation-mh-acceptance`).
+Der entscheidende algebraische Schritt besteht darin, $\pi g$ in das Minimum zu ziehen. So wird die Symmetrie unmittelbar sichtbar. In einem stetigen Zustandsraum erfordert die Punktmasse der abgelehnten Schritte etwas mehr Sorgfalt (Übung :exref:`ex_mdl-bayesian-computation-mh-acceptance`).
 
 <!--en:17537c07-->
 Stationarität allein garantiert noch nicht, dass eine Kette von einem beliebigen Startpunkt aus gegen $\pi$ konvergiert. Die Kette muss auch jedes Gebiet mit positiver A-posteriori-Masse erreichen können und darf nicht deterministisch zwischen Gebieten wechseln. Unter diesen beiden milden Bedingungen konvergiert der Zeitanteil, den die Kette langfristig in einem Gebiet verbringt, gegen dessen A-posteriori-Wahrscheinlichkeit.
@@ -314,13 +314,13 @@ Bei sehr großen Schrittabständen dominiert das Rauschen die geschätzten Autok
 *Wie genau ist unser geschätzter A-posteriori-Mittelwert?* Nach dem zentralen Grenzwertsatz für Markov-Ketten ist der **Monte-Carlo-Standardfehler** (Monte Carlo standard error, MCSE) eines geschätzten A-posteriori-Mittelwerts gleich der A-posteriori-Standardabweichung geteilt durch $\sqrt{N_{\mathrm{eff}}}$.
 
 <!--en:e6ba25a8-->
-Prüfen wir diese Diagnosegrößen. Ist unser Fehlerbalken kalibriert, sollte der MCMC-Mittelwert aus unseren vier Ketten höchstens etwa einen MCSE vom exakten Gittermittelwert entfernt liegen. Außerdem prüfen wir, wie gut die gemessene Autokorrelationszeit $\kappa$ der Steigung mit der AR(1)-Formel für die Autokorrelation $\rho_1$ bei einem Schritt Abstand übereinstimmt.
+Prüfen wir diese Diagnosegrößen. Ist unser Fehlerbalken kalibriert, sollte der MCMC-Mittelwert aus unseren vier Ketten höchstens etwa einen MCSE vom exakten Gittermittelwert entfernt liegen. Außerdem prüfen wir, wie gut die gemessene Autokorrelationszeit $\kappa$ der Steigung mit der AR(1)-Formel für die Autokorrelation $\rho_1$ bei zeitlichem Abstand 1 übereinstimmt.
 
 <!--en:caddfb1c-->
 Ein Verlaufsdiagramm für die Steigung über die ersten 600 Iterationen nach der Aufwärmphase vervollständigt unsere Diagnose.
 
 <!--en:f9785364-->
-Die Diagnose ist unauffällig. Split-$\widehat R$ liegt innerhalb von $0.01$ um $1$, und die vier Kettenverläufe überlagern sich eng. Die ESS beträgt etwa ein Zehntel der 40 000 beibehaltenen Zustände. Daraus folgt $\kappa\approx10$, in guter Übereinstimmung mit der AR(1)-Vorhersage aus der Autokorrelation $\rho_1\approx0.8$ bei einem Schritt Abstand. Besonders aufschlussreich ist, dass der MCMC-Mittelwert um etwa einen MCSE vom exakten Gittermittelwert abweicht. Unsere Unsicherheitsschätzung passt also zum tatsächlichen Schätzfehler.
+Die Diagnose ist unauffällig. Split-$\widehat R$ liegt innerhalb von $0.01$ um $1$, und die vier Kettenverläufe überlagern sich eng. Die ESS beträgt etwa ein Zehntel der 40 000 beibehaltenen Zustände. Daraus folgt $\kappa\approx10$, in guter Übereinstimmung mit der AR(1)-Vorhersage aus der Autokorrelation $\rho_1\approx0.8$ bei zeitlichem Abstand 1. Besonders aufschlussreich ist, dass der MCMC-Mittelwert um etwa einen MCSE vom exakten Gittermittelwert abweicht. Unsere Unsicherheitsschätzung passt also zum tatsächlichen Schätzfehler.
 
 <!--en:6954678e-->
 ### Vorschlagsskala und unzureichende Durchmischung
@@ -377,7 +377,7 @@ wobei $\mathbf 1$ aus der Ableitung der Entropie $\sum_j\log s_j$ nach $\log\mat
 Eine Gauß-Verteilung mit diagonaler Kovarianz kann ihre Achsen nicht an einer korrelierten A-posteriori-Verteilung ausrichten. Bei der Rückwärts-KL zahlt sie für Masse in Ecken geringer Dichte einen hohen Preis. Deshalb schrumpft sie auf die Breite eines bedingten Schnitts durch die A-posteriori-Verteilung, statt die volle marginale Breite zu erfassen (:numref:`fig_mdl-prob-bayes-mean-field`). Diese Schrumpfung entsteht gerade aus dem Zusammenspiel der faktorisierten Familie mit der Rückwärts-KL. Passen wir eine Gauß-Verteilung mit voller Kovarianzmatrix mit genau derselben ELBO an eine gaußsche Zielverteilung an, erhalten wir sie fehlerfrei zurück. Im Beispiel der logistischen Regression gilt $\rho=-0.86$. Nach der Proposition betragen die Mean-Field-Standardabweichungen also ungefähr das $\sqrt{1-0.86^2}=0.51$-Fache der wahren marginalen Standardabweichungen, etwa die Hälfte.
 
 <!--en:6e36d1c7-->
-![Gauß-Verteilungen mit diagonaler Kovarianz, angepasst an einen korrelierten Gauß-Posterior mit Standardabweichungen $(1,0.5)$ und Korrelation $\rho=-0.85$. Die Ellipsen zeigen zwei Standardabweichungen. Da die Achsen der faktorisierten Familie festliegen, schrumpft die Näherung der Rückwärts-KL (orange) auf die bedingte Breite, also auf das $\sqrt{1-\rho^2}\approx0.53$-Fache der marginalen Standardabweichung. Die Näherung der Vorwärts-KL (grün) erhält die marginale Breite, legt dabei aber Masse in Bereiche geringer Dichte.](../img/mdl-prob-bayes-mean-field.svg)
+![Gauß-Verteilungen mit diagonaler Kovarianz, angepasst an einen korrelierten Gauß-Posterior mit Standardabweichungen $(1,0.5)$ und Korrelation $\rho=-0.85$, dargestellt als Ellipsen für 2 Standardabweichungen. Da die Achsen der faktorisierten Familie festliegen, schrumpft die Näherung der Rückwärts-KL (orange) auf die bedingte Breite, also auf das $\sqrt{1-\rho^2}\approx0.53$-Fache der marginalen Standardabweichung. Die Näherung der Vorwärts-KL (grün) erhält die marginale Breite, legt dabei aber Masse in Bereiche geringer Dichte.](../img/mdl-prob-bayes-mean-field.svg)
 
 <!--en:dc890e46-->
 Prüfen wir diese Vorhersage numerisch. Wir starten bei der Laplace-Approximation und führen mit :eqref:`eq_mdl-bayes-vi-gradients` insgesamt 3000 Iterationen des stochastischen Gradientenaufstiegs aus. Pro Schritt verwenden wir 256 reparametrisierte Ziehungen und eine Lernrate, die wie $1/\sqrt t$ abfällt. Wir mitteln die letzten 1000 Iterierten, um das Rauschen der Optimierung zu glätten. So können wir die angepassten Standardabweichungen direkt mit der Vorhersage der Proposition für die Gitterkorrelation $\rho$ vergleichen.
@@ -438,7 +438,7 @@ Trainieren wir ein Modell auf einen einzigen Parametervektor, behandeln wir dies
 
 <!--en:5840c830-->
 1. **Annahme bei Metropolis-Hastings.** Mit der Annahmewahrscheinlichkeit :eqref:`eq_mdl-bayes-mh` lässt sich aus jeder Vorschlagsverteilung eine Kette mit der A-posteriori-Verteilung als Zielverteilung konstruieren.
-    1. Auf einem kontinuierlichen Zustandsraum hat der Übergangskern einen Dichteanteil $g(\boldsymbol\theta'\mid\boldsymbol\theta)\alpha(\boldsymbol\theta,\boldsymbol\theta')$ und ein Atom am aktuellen Zustand $\boldsymbol\theta$ mit Masse $r(\boldsymbol\theta)=1-\int g(\boldsymbol\theta'\mid\boldsymbol\theta)\alpha(\boldsymbol\theta,\boldsymbol\theta')\,d\boldsymbol\theta'$, der Wahrscheinlichkeit einer Ablehnung. Zeigen Sie unter Berücksichtigung des Atoms, dass die A-posteriori-Verteilung stationär ist. *Hinweis:* Nach einem Schritt trägt das Atom $\pi(\boldsymbol\theta')r(\boldsymbol\theta')$ zur Dichte bei $\boldsymbol\theta'$ bei.
+    1. Auf einem stetigen Zustandsraum hat der Übergangskern einen Dichteanteil $g(\boldsymbol\theta'\mid\boldsymbol\theta)\alpha(\boldsymbol\theta,\boldsymbol\theta')$ und ein Atom am aktuellen Zustand $\boldsymbol\theta$ mit Masse $r(\boldsymbol\theta)=1-\int g(\boldsymbol\theta'\mid\boldsymbol\theta)\alpha(\boldsymbol\theta,\boldsymbol\theta')\,d\boldsymbol\theta'$, der Wahrscheinlichkeit einer Ablehnung. Zeigen Sie unter Berücksichtigung des Atoms, dass die A-posteriori-Verteilung stationär ist. *Hinweis:* Nach einem Schritt trägt das Atom $\pi(\boldsymbol\theta')r(\boldsymbol\theta')$ zur Dichte bei $\boldsymbol\theta'$ bei.
     1. Ein Unabhängigkeitssampler schlägt unabhängig vom aktuellen Zustand $\boldsymbol\theta'\sim q$ vor. Zeigen Sie, dass seine Annahmewahrscheinlichkeit $\min(1,w(\boldsymbol\theta')/w(\boldsymbol\theta))$ beträgt, mit dem Wichtigkeitsgewicht $w$ aus :eqref:`eq_mdl-bayes-importance`. Was tut die Kette, nachdem sie einen Zustand erreicht hat, dessen Gewicht weit über den Gewichten typischer Vorschläge liegt?
     1. Die Barker-Regel nimmt einen symmetrischen Vorschlag mit Wahrscheinlichkeit $\widetilde p(\boldsymbol\theta')/(\widetilde
        p(\boldsymbol\theta)+\widetilde p(\boldsymbol\theta'))$ an. Zeigen Sie, dass sie das detaillierte Gleichgewicht erfüllt. Geben Sie ihre Übergangsmatrix für die Kette mit zwei Zuständen aus dem Text an. Zeigen Sie, dass die Metropolis-Kette von beiden Zuständen aus häufiger wechselt. Für eine Kette mit zwei Zuständen beträgt die Autokorrelation jeder Funktion des Zustands $\rho_k=\lambda^k$, wobei $\lambda$ der zweite Eigenwert der Übergangsmatrix ist. Berechnen Sie $\lambda$ und $\kappa=(1+\lambda)/(1-\lambda)$ für beide Regeln. Welche ergibt bei gleicher Schrittzahl den kleineren Monte-Carlo-Fehler? *Hinweis:* Bei Barker lauten die Einträge außerhalb der Diagonalen $3/4$ und $1/4$, bei Metropolis $1$ und $1/3$.
@@ -681,13 +681,13 @@ Dabei sind $\bar{w}_s = \frac{w_s}{\sum_{r=1}^N w_r}$ die selbstnormierten Gewic
 [Ränder der Vorschlagsverteilung bei logistischer Regression]{.kicker}
 
 <!--en:caac2a71-->
-Der Vergleich des breiten Gauß-Priors ($N = 20{,}000$) mit der gezielt angepassten Laplace-Verteilung ($N = 5{,}000$) für unsere logistische Regression zeigt ein Problem an den Verteilungsrändern:
+Der Vergleich des breiten Gauß-Priors ($N = 20{,}000$) mit der gezielt angepassten Laplace-Verteilung ($N = 5{,}000$) für die logistische Regression zeigt ein Problem an den Verteilungsrändern:
 
 <!--en:6175c610-->
 - **Warum die Laplace-Vorschlagsverteilung unendliche Gewichtsvarianz hat ($\mathbb{E}_q[w^2] = \infty$):** Entlang jedes Strahls $\boldsymbol{\theta} = t\mathbf{v}$ fällt die logistische Log-Likelihood nur linear in $t$. Daher haben die Ränder der A-posteriori-Verteilung gaußsches Verhalten mit der Varianz *der A-priori-Verteilung* $\tau^2 = 4$. Folglich gilt $\int (\widetilde{p}^2 / q)\,d\boldsymbol{\theta} = \infty$, sobald ein Eigenwert der Vorschlagskovarianz $\mathbf{S}$ die Bedingung $\lambda_{\min}(\mathbf{S}) \le \tau^2/2 = 2$ erfüllt.
 
 <!--en:5e3560f9-->
-- **Abhilfe:** Beide Laplace-Eigenwerte ($1.17$ und $0.05$) liegen unter $2$. Bei wiederholten Läufen bricht die ESS deshalb gelegentlich drastisch ein. Eine **Student-$t$-Vorschlagsverteilung** mit schwereren Rändern oder eine **defensive Mischung** $q = 0.9\,\mathcal{N}(\boldsymbol{\theta}_{\mathrm{MAP}}, \mathbf{H}^{-1}) + 0.1\,\text{prior}$ liefert beschränkte Gewichte. Für die Mischung gilt $w \le 10$.
+- **Abhilfe:** Beide Laplace-Eigenwerte ($1.17$ und $0.05$) liegen unter $2$. Bei wiederholten Läufen bricht die ESS deshalb gelegentlich drastisch ein. Eine **Student-$t$-Vorschlagsverteilung** mit schwereren Verteilungsrändern oder eine **defensive Mischung** $q = 0.9\,\mathcal{N}(\boldsymbol{\theta}_{\mathrm{MAP}}, \mathbf{H}^{-1}) + 0.1\,\text{prior}$ liefert beschränkte Gewichte. Für die Mischung gilt $w \le 10$.
 
 <!--en:0068e53c-->
 ::: {.slide title="Markov-Chain-Monte-Carlo und die Metropolis-Regel"}
@@ -765,7 +765,7 @@ Die Zustände einer Markov-Kette sind zeitlich korreliert und starten außerhalb
 - **3. Monte-Carlo-Standardfehler (MCSE):** Nach dem zentralen Grenzwertsatz für Markov-Ketten beträgt der Standardfehler des Kettenmittelwerts $\mathrm{MCSE} = \frac{\hat{\sigma}_{\mathrm{post}}}{\sqrt{N_{\mathrm{eff}}}}$.
 
 <!--en:c9233858-->
-::: {.slide title="MCMC-Konvergenz bei der logistischen Regression prüfen"}
+::: {.slide title="Prüfung der MCMC-Konvergenz bei der logistischen Regression"}
 
 <!--en:961ad551-->
 [Diagnosegrößen und Verlaufsdiagramme in der Praxis]{.kicker}
@@ -853,10 +853,10 @@ Die **variationelle Inferenz (VI)** wählt eine handhabbare Familie von Dichten 
 ::: {.slide title="Verständnisfragen zu bayesschen Rechenverfahren"}
 
 <!--en:929b7671-->
-[Verständniskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:1359b166-->
-1. **Autokorrelation und effektive Stichprobengröße:** Eine MCMC-Kette mit $N = 19{,}000$ Schritten nach der Aufwärmphase verhält sich wie ein AR(1)-Prozess mit Autokorrelation $\phi = 0.90$ bei einem Schritt Abstand. Wie groß ist ihre integrierte Autokorrelationszeit $\kappa$, und wie vielen unabhängigen Ziehungen entspricht die Kette?
+1. **Autokorrelation und effektive Stichprobengröße:** Eine MCMC-Kette mit $N = 19{,}000$ Schritten nach der Aufwärmphase verhält sich wie ein AR(1)-Prozess mit Autokorrelation $\phi = 0.90$ bei zeitlichem Abstand 1. Wie groß ist ihre integrierte Autokorrelationszeit $\kappa$, und wie vielen unabhängigen Ziehungen entspricht die Kette?
 
 <!--en:d6f28c6e-->
 2. **Diagnose bei einer Annahmerate von $97\%$:** Warum erkundet eine Metropolis-Irrfahrt mit einer Annahmerate von $97\%$ die A-posteriori-Verteilung mit ziemlicher Sicherheit unzureichend? Welche Diagnosegröße zeigt das?
@@ -886,7 +886,7 @@ Die **variationelle Inferenz (VI)** wählt eine handhabbare Familie von Dichten 
 | Verfahren | Darstellung der A-posteriori-Verteilung | Wie die Normierungskonstante $p(\mathcal{D})$ wegfällt | Wichtigste Diagnose | Typisches Problem |
 
 <!--en:4222d812-->
-| **Laplace-Approximation** | $\mathcal{N}(\boldsymbol{\theta}_{\mathrm{MAP}}, \mathbf{H}^{-1})$ am Modus | Additive Konstante $\log p(\mathcal{D})$ verschwindet in $\nabla, \nabla^2$ | Vergleich mit MCMC-Ziehungen | Erfasst Schiefe, schwere Ränder, Grenzen und mehrere Modi nicht |
+| **Laplace-Approximation** | $\mathcal{N}(\boldsymbol{\theta}_{\mathrm{MAP}}, \mathbf{H}^{-1})$ am Modus | Additive Konstante $\log p(\mathcal{D})$ verschwindet in $\nabla, \nabla^2$ | Vergleich mit MCMC-Ziehungen | Erfasst Schiefe, schwere Verteilungsränder, Grenzen und mehrere Modi nicht |
 
 <!--en:bb29db69-->
 | **Rejection-Sampling** | unabhängige exakte Ziehungen | Erscheint nur in der Annahmerate $p(\mathcal{D})/M$ | empirische Annahmerate | Rate sinkt wie $n^{-d/2}$, globale Schranke $M$ nötig |

@@ -95,7 +95,7 @@ Die Tabelle zeigt die Vor- und Nachteile der Online-Projektion:
 - **Korrelierte Schlüssel (`64 keys, ρ = 0.5`):** Weil alle Schlüssel eine gemeinsame Richtung haben, summiert `additive` jeden Wert auf dieser Komponente auf (quadratischer Fehler $5.82$, Trefferquote $0.54$). Dagegen zieht `delta` vor dem Schreiben die Vorhersage entlang der gemeinsamen Richtung ab (Trefferquote $0.77$ bei $\beta = 1$ und $0.89$ bei $\beta = 0.5$).
 
 <!--en:ed75b2fa-->
-- **Viele unabhängige Schlüssel auf engem Raum (`128 keys`, `256 keys`):** Hier hat `delta, β = 1` einen kleineren quadratischen Fehler als `additive` ($1.06$ gegenüber $1.99$ bei $n = 128$), aber eine *niedrigere* Trefferquote beim Abruf über den nächsten Nachbarn ($0.53$ gegenüber $0.96$). Warum? Wenn die ausgelesenen alten Werte gegen $\mathbf{0}$ schrumpfen, sinkt ihr quadratischer Fehler in Richtung $\|\mathbf{0} - \mathbf{v}_j\|^2 = 1$. Zugleich schwächt sich das Signal früher Paare gegenüber dem späterer Paare ab. Ein kleinerer Schritt $\beta = 0.5$ senkt den quadratischen Fehler weiter ($0.67$) und erhöht die Trefferquote deutlich ($0.82$). Es liegt also nahe, $\beta_t$ als eingabeabhängiges Gate zu lernen. Das Netz kann dann mit $\beta_t \approx 1$ einen Schlüssel neu belegen und mit kleinerem $\beta_t$ Fakten sammeln.
+- **Viele unabhängige Schlüssel auf engem Raum (`128 keys`, `256 keys`):** Hier hat `delta, β = 1` einen kleineren quadratischen Fehler als `additive` ($1.06$ gegenüber $1.99$ bei $n = 128$), aber eine *niedrigere* Trefferquote beim Abruf über den nächsten Nachbarn ($0.53$ gegenüber $0.96$). Warum? Wenn die ausgelesenen alten Werte gegen $\mathbf{0}$ schrumpfen, sinkt ihr quadratischer Fehler in Richtung $\|\mathbf{0} - \mathbf{v}_j\|^2 = 1$. Zugleich schwächt sich das Signal früher Paare gegenüber dem späterer Paare ab. Ein kleinerer Schritt $\beta = 0.5$ senkt den quadratischen Fehler weiter ($0.67$) und erhöht die Trefferquote deutlich ($0.82$). Es liegt also nahe, $\beta_t$ als eingabeabhängiges Gatter zu lernen. Das Netz kann dann mit $\beta_t \approx 1$ einen Schlüssel neu belegen und mit kleinerem $\beta_t$ Fakten sammeln.
 
 <!--en:e86329ae-->
 ## Gated DeltaNet
@@ -107,10 +107,10 @@ Die Tabelle zeigt die Vor- und Nachteile der Online-Projektion:
 Die Delta-Regel verändert $\mathbf{S}_{t-1}$ nur entlang des aktuellen Schlüssels $\mathbf{k}_t$. In Richtungen, die zu allen jüngeren Schlüsseln orthogonal sind, klingt der Speicher daher nie von selbst ab. *Gated DeltaNet* :cite:`Yang.Kautz.Hatamizadeh.2024` kombiniert einen eingabeabhängigen skalaren Abklingfaktor $a_t \in (0, 1)$ für globales Vergessen mit der gerichteten Rang-eins-Korrektur der Delta-Regel zum gezielten Überschreiben:
 
 <!--en:5e0c0ee7-->
-Die beiden Gates erfüllen unterschiedliche Aufgaben. Je nach Einstellung kann die Schicht ein neues Paar auf drei Arten behandeln (:numref:`fig_dn-gate-modes`). Liegt $a_t$ nahe null, leert die Schicht ihren Speicher und behält nur das neue Paar. Das ist bei einem Themenwechsel sinnvoll. Bei $a_t \approx 1$ und $\beta_t = 1$ ersetzt sie den Wert unter dem aktuellen Schlüssel und lässt orthogonale Schlüssel unberührt, wie im Versuch zur Neubelegung. Bei $a_t \approx 1$ und kleinem $\beta_t$ verschiebt sich der Auslesewert nur ein Stück in Richtung des neuen Werts. Schreiben wir mehrmals unter ähnlichen Schlüsseln, entsteht so ein Mittelwert, statt dass sich der letzte Wert durchsetzt.
+Die beiden Gatter erfüllen unterschiedliche Aufgaben. Je nach Einstellung kann die Schicht ein neues Paar auf drei Arten behandeln (:numref:`fig_dn-gate-modes`). Liegt $a_t$ nahe null, leert die Schicht ihren Speicher und behält nur das neue Paar. Das ist bei einem Themenwechsel sinnvoll. Bei $a_t \approx 1$ und $\beta_t = 1$ ersetzt sie den Wert unter dem aktuellen Schlüssel und lässt orthogonale Schlüssel unberührt, wie im Versuch zur Neubelegung. Bei $a_t \approx 1$ und kleinem $\beta_t$ verschiebt sich der Auslesewert nur ein Stück in Richtung des neuen Werts. Schreiben wir mehrmals unter ähnlichen Schlüsseln, entsteht so ein Mittelwert, statt dass sich der letzte Wert durchsetzt.
 
 <!--en:ea903058-->
-![Ein Schritt von Gated DeltaNet auf einem $2 \times 2$-Speicher bei drei Einstellungen der Gates. Die Pfeile zeigen die Auslesewerte entlang des aktuellen Schlüssels $\mathbf{k}_t$ (blau) und eines orthogonalen Schlüssels (violett), jeweils vor dem Schritt (gestrichelt) und danach (durchgezogen). Ein Abklingfaktor $a_t$ nahe null leert den Speicher, sodass nur das neue Paar bleibt. Bei $a_t \approx 1$ ersetzt die Schreibstärke $\beta_t = 1$ den Wert unter $\mathbf{k}_t$ durch $\mathbf{v}_t$ und lässt den anderen Schlüssel unberührt. Ein kleines $\beta_t$ verschiebt den Auslesewert nur ein Stück in Richtung $\mathbf{v}_t$.](../img/mdl-modernrnn-gated-delta-modes.svg)
+![Ein Schritt von Gated DeltaNet auf einem $2 \times 2$-Speicher bei drei Einstellungen der Gatter. Die Pfeile zeigen die Auslesewerte entlang des aktuellen Schlüssels $\mathbf{k}_t$ (blau) und eines orthogonalen Schlüssels (violett), jeweils vor dem Schritt (gestrichelt) und danach (durchgezogen). Ein Abklingfaktor $a_t$ nahe null leert den Speicher, sodass nur das neue Paar bleibt. Bei $a_t \approx 1$ ersetzt die Schreibstärke $\beta_t = 1$ den Wert unter $\mathbf{k}_t$ durch $\mathbf{v}_t$ und lässt den anderen Schlüssel unberührt. Ein kleines $\beta_t$ verschiebt den Auslesewert nur ein Stück in Richtung $\mathbf{v}_t$.](../img/mdl-modernrnn-gated-delta-modes.svg)
 
 <!--en:5dbd7fcc-->
 ### Blockweise Berechnung
@@ -209,7 +209,7 @@ Auch die exakte Lösung lässt sich mit jedem neuen Paar aktualisieren. Jedes Pa
 | Lineare Attention | $\mathbf{V}^\top\mathbf{K}$, kleinste Quadrate ohne Korrektur für die Schlüssel | Eine Addition pro Paar | $d_v \times d_k$ |
 
 <!--en:bb77d212-->
-| Lineare Attention mit Gate | Wie oben, mit höherem Gewicht für jüngere Paare | Eine Addition pro Paar | $d_v \times d_k$ |
+| Gated Linear Attention | Wie oben, mit höherem Gewicht für jüngere Paare | Eine Addition pro Paar | $d_v \times d_k$ |
 
 <!--en:1e980258-->
 | Delta-Regel | Näherungslösung nach der Methode der kleinsten Quadrate | Ein Gradientenschritt pro Paar | $d_v \times d_k$ |
@@ -261,13 +261,13 @@ Additive Matrixspeicher überlagern alle Schreibvorgänge unter demselben Schlü
 
 <!--en:23506d47-->
 1. [code] **Andere Wege zur Neubelegung.** Im Versuch zur Neubelegung haben wir drei Bedingungen festgelegt, sodass nur die Schreibregel einen Wert korrigieren konnte. Lockern Sie die Bedingungen einzeln und erklären Sie jedes Ergebnis.
-    1. Schalten Sie das Abklingen bei der linearen Attention mit Gate aus. Überschreiben Sie dazu die Methode `decays`, die $\log a_t$ zurückgibt, sodass sie Nullen in derselben Form liefert und stets $a_t = 1$ gilt. Trainieren Sie das Modell erneut. Wie ändert sich die Trefferquote für neu belegte und für einmal belegte Schlüssel?
+    1. Schalten Sie das Abklingen bei Gated Linear Attention aus. Überschreiben Sie dazu die Methode `decays`, die $\log a_t$ zurückgibt, sodass sie Nullen in derselben Form liefert und stets $a_t = 1$ gilt. Trainieren Sie das Modell erneut. Wie ändert sich die Trefferquote für neu belegte und für einmal belegte Schlüssel?
     1. Schalten Sie das Abklingen wieder ein und lassen Sie jede Neubelegung an einer beliebigen späteren Position zu (`gap=None` in `task`). Schrumpft der Unterschied zwischen den beiden Schichten? Begründen Sie Ihre Antwort anhand des Alters der beiden Werte.
     1. Trainieren Sie beide Schichttypen mit je zwei Blöcken statt einem. Wie können zwei additive Schichten gemeinsam einen Wert korrigieren?
    :exlabel:`ex_dn-rebinding`
 
 <!--en:e74aae10-->
-[Diskussionen](https://d2l.discourse.group/t/36784)
+[Diskussion](https://d2l.discourse.group/t/36784)
 
 <!--en:6f6e76f7-->
 Die Delta-Regel und Gated DeltaNet<br>**Fehlerkorrektur durch Lesen vor dem Schreiben · Geometrie der Householder-Transformation · blockweises Lösen von Dreieckssystemen in WY-Form · Speicher als Online-Regression**
@@ -279,10 +279,10 @@ Die Delta-Regel und Gated DeltaNet<br>**Fehlerkorrektur durch Lesen vor dem Schr
 [Motivation]{.kicker}
 
 <!--en:6ba14efa-->
-Programme und Erzählungen ändern laufend ihren Zustand (`rate = 0.05` $\to$ `rate = 0.07` oder eine Figur, die von Paris nach Rom reist). Schreiben wir unter einem normierten Schlüssel $\mathbf{k}$ insgesamt $R$-mal die Werte $\mathbf{v}^{(1)}, \ldots, \mathbf{v}^{(R)}$, liefert ein additiver Speicher deren ungewichtete Überlagerung:
+Programme und Erzählungen ändern laufend ihren Zustand (`rate = 0.05` $\to$ `rate = 0.07` oder eine Figur, die von Paris nach Rom reist). Wird ein normierter Schlüssel $\mathbf{k}$ insgesamt $R$-mal mit den Werten $\mathbf{v}^{(1)}, \ldots, \mathbf{v}^{(R)}$ beschrieben, liefert ein additiver Speicher deren ungewichtete Überlagerung:
 
 <!--en:cb551021-->
-Wir testen $8$ orthonormale Schlüssel in $\mathbb{R}^{64}$ (keine gegenseitigen Störbeiträge) und schreiben unter jedem Schlüssel $R \in \{1, 2, 4, 8\}$-mal:
+Test mit $8$ paarweise orthonormalen Schlüsseln in $\mathbb{R}^{64}$ (keine gegenseitigen Störbeiträge), die jeweils $R \in \{1, 2, 4, 8\}$-mal beschrieben werden:
 
 <!--en:aa850fde-->
 Selbst bei $8\times$ so vielen Dimensionen wie Schlüsseln fällt die additive Trefferquote für den jüngsten Wert auf Münzwurfniveau ($0.51$) bei $R = 2$ und auf $0.21$ bei $R = 8$. Globales Abklingen mit $a_t < 1$ schwächt alte Werte nur dadurch ab, dass *alle* Schlüssel gleichermaßen altern.
@@ -306,7 +306,7 @@ Selbst bei $8\times$ so vielen Dimensionen wie Schlüsseln fällt die additive T
 [Richtungsabhängiges Löschen]{.kicker}
 
 <!--en:30cb410d-->
-Klammern wir $\mathbf{S}_{t-1}$ bei der Aktualisierung nach der Delta-Regel aus, erhalten wir die Übergangsmatrix, mit der wir von rechts multiplizieren:
+Ausklammern von $\mathbf{S}_{t-1}$ in der Aktualisierung nach der Delta-Regel zeigt die von rechts multiplizierte Zustandsübergangsmatrix:
 
 <!--en:12dd69bc-->
 Für einen normierten Schlüssel $\|\mathbf{k}_t\| = 1$ hat $\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top$ den Eigenwert **$1$** auf dem $(d_k - 1)$-dimensionalen Unterraum $\mathbf{k}_t^\perp$ und den Eigenwert **$1 - \beta_t$** entlang $\mathbf{k}_t$:
@@ -318,7 +318,7 @@ Für einen normierten Schlüssel $\|\mathbf{k}_t\| = 1$ hat $\mathbf{I} - \beta_
 - **$\beta_t \in (0, 1)$:** Teilweise Kontraktion entlang $\mathbf{k}_t$.
 
 <!--en:c91fd284-->
-- **$\beta_t = 1$:** Orthogonale Projektion $\mathbf{I} - \mathbf{k}_t\mathbf{k}_t^\top$ (löscht die Komponente entlang $\mathbf{k}_t$ vollständig, bevor wir $\mathbf{v}_t \mathbf{k}_t^\top$ schreiben).
+- **$\beta_t = 1$:** Orthogonale Projektion $\mathbf{I} - \mathbf{k}_t\mathbf{k}_t^\top$ (löscht die Komponente entlang $\mathbf{k}_t$ vollständig vor dem Schreiben von $\mathbf{v}_t \mathbf{k}_t^\top$).
 
 <!--en:37a8eb53-->
 - **$\beta_t = 2$:** Householder-Spiegelung $\mathbf{I} - 2\mathbf{k}_t\mathbf{k}_t^\top$ (Eigenwert $-1$, Vorzeichenwechsel entlang $\mathbf{k}_t$).
@@ -354,7 +354,7 @@ Für einen normierten Schlüssel $\|\mathbf{k}_t\| = 1$ hat $\mathbf{I} - \beta_
 [Additives Schreiben, Delta-Regel und kleinste Quadrate]{.kicker}
 
 <!--en:c4fb8137-->
-Wir vergleichen `additive`, `delta, β = 1`, `delta, β = 0.5` und das Offline-Verfahren `least squares` ($\mathbf{S}^\star = \mathbf{V}^\top \mathbf{K}(\mathbf{K}^\top \mathbf{K})^+$, Anpassung an alle Paare gleichzeitig) bei der Breite $d = 64$:
+Vergleich von `additive`, `delta, β = 1`, `delta, β = 0.5` und dem Offline-Verfahren `least squares` ($\mathbf{S}^\star = \mathbf{V}^\top \mathbf{K}(\mathbf{K}^\top \mathbf{K})^+$, gleichzeitige Anpassung an alle Paare) bei Breite $d = 64$:
 
 <!--en:f14e0e5a-->
 ::: {.slide title="Wann gezieltes Löschen hilft und warum das Netz βt lernen muss"}
@@ -363,7 +363,7 @@ Wir vergleichen `additive`, `delta, β = 1`, `delta, β = 0.5` und das Offline-V
 [Auswertung der Tabelle zu den Schreibregeln]{.kicker}
 
 <!--en:ab32d595-->
-Der Benchmark zeigt drei Fälle, die für ein lernbares, eingabeabhängiges Gate $\beta_t \in (0, 1)$ sprechen:
+Der Benchmark zeigt drei Fälle, die für ein lernbares, eingabeabhängiges Gatter $\beta_t \in (0, 1)$ sprechen:
 
 <!--en:ff529376-->
 1. **Neubelegung (`8 orthonormal keys, 4 writes`):** `delta` ($\beta = 1$ oder $0.5$) erreicht für den jüngsten Wert eine **Trefferquote von $1.00$**. Dagegen gewichten `additive` und die ungewichtete Methode `least squares` alle $4$ Werte pro Schlüssel gleich ($0.28$).
@@ -372,7 +372,7 @@ Der Benchmark zeigt drei Fälle, die für ein lernbares, eingabeabhängiges Gate
 2. **Korrelierte Schlüssel (`64 keys, ρ = 0.5`):** `additive` summiert jeden Wert auf der gemeinsamen Schlüsselrichtung auf (Fehler $5.82$, Trefferquote $0.54$). Dagegen zieht `delta` die Vorhersage in dieser Richtung vor dem Schreiben ab (Trefferquote **$0.89$** bei $\beta = 0.5$).
 
 <!--en:ba406d64-->
-3. **Viele unabhängige Schlüssel auf engem Raum (`128 keys`, `256 keys`):** Bei $n = 128$ hat `delta, β = 1` einen *kleineren* quadratischen Fehler als `additive` ($1.06$ gegenüber $1.99$), aber eine *niedrigere* Trefferquote ($0.53$ gegenüber $0.96$). Schrumpfen alte Auslesewerte gegen $\mathbf{0}$, begrenzt das den quadratischen Fehler auf etwa $\|\mathbf{0} - \mathbf{v}_j\|^2 = 1$ und schwächt frühe Signale ab. Mit der halben Schrittweite $\beta = 0.5$ erreichen wir wieder eine **Trefferquote von $0.82$** bei einem **quadratischen Fehler von $0.67$**.
+3. **Viele unabhängige Schlüssel auf engem Raum (`128 keys`, `256 keys`):** Bei $n = 128$ hat `delta, β = 1` einen *kleineren* quadratischen Fehler als `additive` ($1.06$ gegenüber $1.99$), aber eine *niedrigere* Trefferquote ($0.53$ gegenüber $0.96$). Schrumpfen alte Auslesewerte gegen $\mathbf{0}$, begrenzt das den quadratischen Fehler auf etwa $\|\mathbf{0} - \mathbf{v}_j\|^2 = 1$ und schwächt frühe Signale ab. Die halbe Schrittweite $\beta = 0.5$ stellt eine **Trefferquote von $0.82$** bei einem **quadratischen Fehler von $0.67$** wieder her.
 
 <!--en:2141b3e2-->
 ::: {.slide title="Gated DeltaNet: globales Abklingen und gezieltes Überschreiben"}
@@ -396,7 +396,7 @@ Der Benchmark zeigt drei Fälle, die für ein lernbares, eingabeabhängiges Gate
 - **WY-Darstellung:** Schreibt die Delta-Rekursion als $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{u}_t \mathbf{k}_t^\top$ mit den korrigierten Werten $\mathbf{u}_t$.
 
 <!--en:55dac04e-->
-- **Paralleles Lösen von $m \times m$-Dreieckssystemen:** Wir lösen $\mathbf{M}\mathbf{W} = \boldsymbol{\beta} \odot \mathbf{V}$ und $\mathbf{M}\mathbf{Z} = (\boldsymbol{\beta} \odot \boldsymbol{\gamma}) \odot \mathbf{K}$ für alle Blöcke parallel und erhalten $\mathbf{U} = \mathbf{W} - \mathbf{Z}\mathbf{S}_0^\top$.
+- **Paralleles Lösen von $m \times m$-Dreieckssystemen:** Löst $\mathbf{M}\mathbf{W} = \boldsymbol{\beta} \odot \mathbf{V}$ und $\mathbf{M}\mathbf{Z} = (\boldsymbol{\beta} \odot \boldsymbol{\gamma}) \odot \mathbf{K}$ über alle Blöcke parallel und liefert $\mathbf{U} = \mathbf{W} - \mathbf{Z}\mathbf{S}_0^\top$.
 
 <!--en:fbc50197-->
 ::: {.slide title="Matrix-Scan über die Blöcke und numerische Überprüfung"}
@@ -405,7 +405,7 @@ Der Benchmark zeigt drei Fälle, die für ein lernbares, eingabeabhängiges Gate
 [Überprüfung des blockweisen Algorithmus]{.kicker}
 
 <!--en:b8891f38-->
-Setzen wir $\mathbf{U} = \mathbf{W} - \mathbf{Z}\mathbf{S}_0^\top$ in den Zustand am Blockende ein, erhalten wir eine affine Matrixrekursion über die $T/m$ Blöcke:
+Einsetzen von $\mathbf{U} = \mathbf{W} - \mathbf{Z}\mathbf{S}_0^\top$ in den Zustand am Blockende liefert eine affine Matrixrekursion über die $T/m$ Blöcke:
 
 <!--en:7941f9e5-->
 - **Gleicher Rechenaufwand:** Die Verkettung von $\mathbf{A}^{(c)}$ über $T/m$ Blöcke kostet $(T/m)d_k^3$ FLOPs. Das entspricht dem Aufwand $O(T d_k^2)$ für die Matrizenmultiplikationen (GEMMs) innerhalb der Blöcke, wenn für die Blockgröße $m \approx d_k$ gilt.
@@ -429,10 +429,10 @@ Alle übrigen Komponenten erbt die Klasse unverändert: kausale Faltung der Brei
 [Ergebnisse zur Neubelegung]{.kicker}
 
 <!--en:c17b2812-->
-Wir vergleichen 1 Block `GatedLinearAttention` mit 1 Block `GatedDeltaNet` ($d = 64$, $4$ Köpfe der Dimension $16 \times 16$). Die Aufgabe ist der assoziative Abruf für $16$ Paare. Dabei erhalten $8$ der $16$ Schlüssel bereits **zwei Schreibvorgänge nach der ersten Belegung (`gap=2`)** einen neuen Wert:
+Vergleich eines Modells aus 1 Block `GatedLinearAttention` mit 1 Block `GatedDeltaNet` ($d = 64$, $4$ Köpfe der Dimension $16 \times 16$) beim assoziativen Abruf von $16$ Paaren, wobei $8$ der $16$ Schlüssel bereits **zwei Schreibvorgänge nach der ersten Belegung (`gap=2`)** neu belegt werden:
 
 <!--en:81718780-->
-- **Warum `gap=2` die Wirkung der Delta-Regel isoliert:** Erfolgt das Überschreiben schon $2$ Paare nach der ersten Belegung, sind beide Belegungen fast gleich alt. Globales Abklingen mit $a_t$ kann den alten Wert kaum abschwächen, ohne zugleich zuvor einmal belegte Schlüssel zu löschen.
+- **Warum `gap=2` die Wirkung der Delta-Regel isoliert:** Wird ein Schlüssel schon $2$ Paare nach der ersten Belegung überschrieben, sind beide Belegungen fast gleich alt. Globales Abklingen mit $a_t$ kann den alten Wert kaum abschwächen, ohne zugleich zuvor einmal belegte Schlüssel zu löschen.
 
 <!--en:f18a6bdc-->
 - **Zuverlässiges Überschreiben:** Die zusätzlichen $260$ Parameter der Projektion `W_beta` erhöhen die Genauigkeit für neu belegte Schlüssel in den Läufen auf **$0.96$ oder mehr**. Das übertrifft `GatedLinearAttention` (etwa $0.9$) und liegt nur etwa $2$ Prozentpunkte unter der Genauigkeit für einmal belegte Schlüssel.
@@ -486,7 +486,7 @@ Wir vergleichen 1 Block `GatedLinearAttention` mit 1 Block `GatedDeltaNet` ($d =
 | **Lineare Attention** | Unnormiertes Kreuzmoment $\mathbf{V}_t^\top \mathbf{K}_t$ (ohne $(\mathbf{K}_t^\top\mathbf{K}_t)^{-1}$) | $\mathbf{S}_t = \mathbf{S}_{t-1} + \mathbf{v}_t \mathbf{k}_t^\top$ | $d_v \times d_k$ |
 
 <!--en:b7ec41c0-->
-| **Lineare Attention mit Gate** | Exponentiell gewichtetes Kreuzmoment | $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{v}_t \mathbf{k}_t^\top$ | $d_v \times d_k$ |
+| **Gated Linear Attention** | Exponentiell gewichtetes Kreuzmoment | $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{v}_t \mathbf{k}_t^\top$ | $d_v \times d_k$ |
 
 <!--en:0881a85e-->
 | **DeltaNet** | Online-SGD für $\frac{1}{2}\|\mathbf{S}\mathbf{k}_t - \mathbf{v}_t\|^2$ | $\mathbf{S}_t = \mathbf{S}_{t-1} + \beta_t(\mathbf{v}_t - \mathbf{S}_{t-1}\mathbf{k}_t)\mathbf{k}_t^\top$ | $d_v \times d_k$ |
@@ -513,7 +513,7 @@ Wir vergleichen 1 Block `GatedLinearAttention` mit 1 Block `GatedDeltaNet` ($d =
 Prüfen Sie Ihr Verständnis der Delta-Regel anhand dieser drei Fragen:
 
 <!--en:88f4dcb5-->
-1. Angenommen, es gilt $\mathbf{S}_{t-1}\mathbf{k}_t = \hat{\mathbf{v}}_t$. Wir wenden die Delta-Regel mit einem normierten Schlüssel $\|\mathbf{k}_t\| = 1$ und der Schreibstärke $\beta_t = 0.5$ an. Was liefert eine sofortige Abfrage $\mathbf{S}_t \mathbf{k}_t$, und was geschieht mit $\mathbf{S}_t \mathbf{q}$ für eine beliebige Abfrage $\mathbf{q} \perp \mathbf{k}_t$?
+1. Es gelte $\mathbf{S}_{t-1}\mathbf{k}_t = \hat{\mathbf{v}}_t$. Bei Anwendung der Delta-Regel mit einem normierten Schlüssel $\|\mathbf{k}_t\| = 1$ und der Schreibstärke $\beta_t = 0.5$: Was liefert ein unmittelbares Auslesen $\mathbf{S}_t \mathbf{k}_t$, und was geschieht mit $\mathbf{S}_t \mathbf{q}$ für eine beliebige Abfrage $\mathbf{q} \perp \mathbf{k}_t$?
 
 <!--en:a8e0db03-->
 2. Warum ersetzt der implizite proximale Schritt (Longhorn) $\beta_t$ durch $\tilde{\beta}_t = \beta_t / (1 + \beta_t\|\mathbf{k}_t\|^2)$, und warum kann ein impliziter Schritt die Parität nicht exakt berechnen?
@@ -528,7 +528,7 @@ Prüfen Sie Ihr Verständnis der Delta-Regel anhand dieser drei Fragen:
 1. $\mathbf{S}_t \mathbf{k}_t = (1 - 0.5)\hat{\mathbf{v}}_t + 0.5\mathbf{v}_t = \mathbf{\tfrac{1}{2}(\hat{\mathbf{v}}_t + \mathbf{v}_t)}$ (der Mittelwert beider Werte). Für $\mathbf{q} \perp \mathbf{k}_t$ gilt $\mathbf{k}_t^\top \mathbf{q} = 0$ und damit $\mathbf{S}_t \mathbf{q} = \mathbf{\mathbf{S}_{t-1}\mathbf{q}}$ (**völlig unverändert**).
 
 <!--en:4117543a-->
-2. Beim Lösen von $\mathbf{S} - \mathbf{S}_{t-1} + \beta_t(\mathbf{S}\mathbf{k}_t - \mathbf{v}_t)\mathbf{k}_t^\top = \mathbf{0}$ verwenden wir die Vorhersage $\mathbf{S}\mathbf{k}_t$ *nach der Aktualisierung*. Daraus ergibt sich in Schlüsselrichtung der Eigenwert $1 - \tilde{\beta}_t\|\mathbf{k}_t\|^2 = \frac{1}{1 + \beta_t\|\mathbf{k}_t\|^2} \in (0, 1)$ für alle $\beta_t > 0$. Das verhindert auch ohne Normierung der Schlüssel ein Überschwingen, schließt aber negative Eigenwerte ($\lambda = -1$) aus, wie sie die Spiegelung für die Parität erfordert.
+2. Die Gleichung $\mathbf{S} - \mathbf{S}_{t-1} + \beta_t(\mathbf{S}\mathbf{k}_t - \mathbf{v}_t)\mathbf{k}_t^\top = \mathbf{0}$ nutzt die Vorhersage $\mathbf{S}\mathbf{k}_t$ *nach der Aktualisierung*. Daraus ergibt sich in Schlüsselrichtung der Eigenwert $1 - \tilde{\beta}_t\|\mathbf{k}_t\|^2 = \frac{1}{1 + \beta_t\|\mathbf{k}_t\|^2} \in (0, 1)$ für alle $\beta_t > 0$. Das verhindert auch ohne Normierung der Schlüssel ein Überschwingen, schließt aber negative Eigenwerte ($\lambda = -1$) aus, wie sie die Spiegelung für die Parität erfordert.
 
 <!--en:a5193fad-->
 3. Wegen der Kausalität hängt der korrigierte Wert $\mathbf{u}_t$ im Schritt $t$ nur von früheren Schreibvorgängen $s < t$ im selben Block ab. ($\textrm{tril}_{-1}$ hat auf und oberhalb der Diagonale Nullen, daher hat $\mathbf{M}$ auf der Diagonale jeweils den Eintrag $1$.)

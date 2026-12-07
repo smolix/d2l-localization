@@ -131,7 +131,7 @@ Dabei gilt $c = 0$ für $k = 1$. Ein zweites Gerät verkürzt den Schritt nur da
 ### Latenz und Bandbreite des Allreduce
 
 <!--en:4955fec1-->
-Wir messen $\alpha$ mit einem Allreduce für eine einzelne Gleitkommazahl und $\beta_{\textrm{link}}$ mit einem Allreduce für $2^{26}$ Gleitkommazahlen (268 MB), jeweils auf zwei GPUs.
+Wir messen $\alpha$ mit einem Allreduce für 1 Gleitkommazahl und $\beta_{\textrm{link}}$ mit einem Allreduce für $2^{26}$ Gleitkommazahlen (268 MB), jeweils auf zwei GPUs.
 
 <!--en:c49eb477-->
 Wir prüfen, ob :eqref:`eq_dp_cost` den Zeitgewinn durch Gradientenfusion (gradient fusion) vorhersagt. Dazu summieren wir die 10 Gradiententensoren von LeNet (insgesamt $S = 247$ KB) zunächst mit einzelnen Allreduce-Aufrufen ($c = 10$). Anschließend verketten wir die Tensoren zu einem flachen Vektor und summieren ihn mit einem einzigen Aufruf ($c = 1$). Die Zeiten sollten sich um $9\alpha$ unterscheiden.
@@ -376,7 +376,7 @@ Nach dem Latenz-Bandbreiten-Modell von Hockney kostet jeder Allreduce-Aufruf ein
 [Kalibrierung der Verbindung]{.kicker}
 
 <!--en:e844cf9e-->
-Zur Messung von $\alpha$ dient ein Allreduce für eine Gleitkommazahl ($4\text{ B}$), zur Messung von $\beta_{\textrm{link}}$ ein Allreduce für $2^{26}$ Gleitkommazahlen ($268\text{ MB}$), jeweils auf zwei RTX 4090.
+Zur Messung von $\alpha$ dient ein Allreduce für 1 Gleitkommazahl ($4\text{ B}$), zur Messung von $\beta_{\textrm{link}}$ ein Allreduce für $2^{26}$ Gleitkommazahlen ($268\text{ MB}$), jeweils auf zwei RTX 4090.
 
 <!--en:df4de7d7-->
 - **Warum die Busbandbreite deutlich unter $32\text{ GB/s}$ liegt:** Die RTX 4090 für den Endkundenmarkt unterstützt weder NVLink noch direkten Peer-to-Peer-Zugriff über PCIe. Deshalb gelangt jedes Byte auf dem Weg zwischen den GPUs über PCIe in das DRAM des Hosts und von dort erneut über PCIe zur Ziel-GPU.
@@ -480,7 +480,7 @@ Zwei Fragen zur Skalierung mithilfe des Kostenmodells für mehrere GPUs beantwor
    - **(b) Bei $2.5\text{ GB/s}$:** $t_{\textrm{comm}} = 1.6\text{ s} \implies t_{\textrm{step}}(2) = 4.4\text{ s} \implies \textrm{Speedup} = 5.6 / 4.4 = \mathbf{1.27\times}$.
 
 <!--en:4e361800-->
-::: {.slide title="Zusammenfassung: Kollektive Kommunikation, Ring-Allreduce und Kostenmodelle"}
+::: {.slide title="Zusammenfassung: kollektive Kommunikation, Ring-Allreduce und Kostenmodelle"}
 
 <!--en:c5a222f8-->
 [Kernaussagen]{.kicker}

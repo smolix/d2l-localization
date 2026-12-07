@@ -474,7 +474,7 @@ Für $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$ mit der $m \times n$-Jacobi-Mat
 ::: {.slide title="Verständnisfragen zu Aktivierungsspeicher, Abtrennen und Akkumulationsfehlern" only="pytorch"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:63b829c1-->
 Welches Verhalten und welche Gradienten ergeben sich in den einzelnen Fällen?
@@ -504,7 +504,7 @@ Welches Verhalten und welche Gradienten ergeben sich in den einzelnen Fällen?
 ::: {.slide title="Verständnisfragen zu Aktivierungsspeicher, Abtrennen und Akkumulationsfehlern" except="pytorch"}
 
 <!--en:929b7671-2-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:63b829c1-2-->
 Welches Verhalten und welche Gradienten ergeben sich in den einzelnen Fällen?
@@ -534,7 +534,7 @@ Welches Verhalten und welche Gradienten ergeben sich in den einzelnen Fällen?
 ::: {.slide title="Überblick: Autograd-Operationen, Speicherbedarf und Anwendungen" only="pytorch"}
 
 <!--en:c5a222f8-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:1d2b114b-->
 | Operation / Begriff | API | Graph und Speicher | Anwendung im Deep Learning |
@@ -558,7 +558,7 @@ Welches Verhalten und welche Gradienten ergeben sich in den einzelnen Fällen?
 ::: {.slide title="Überblick: Autograd-Operationen, Speicherbedarf und Anwendungen" only="tensorflow"}
 
 <!--en:c5a222f8-2-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:1d2b114b-2-->
 | Operation / Begriff | API | Graph und Speicher | Anwendung im Deep Learning |
@@ -582,7 +582,7 @@ Welches Verhalten und welche Gradienten ergeben sich in den einzelnen Fällen?
 ::: {.slide title="Überblick: Autograd-Operationen, Speicherbedarf und Anwendungen" only="jax"}
 
 <!--en:c5a222f8-3-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:1d2b114b-3-->
 | Operation / Begriff | API | Graph und Speicher | Anwendung im Deep Learning |
@@ -606,7 +606,7 @@ Welches Verhalten und welche Gradienten ergeben sich in den einzelnen Fällen?
 ::: {.slide title="Überblick: Autograd-Operationen, Speicherbedarf und Anwendungen" only="mxnet"}
 
 <!--en:c5a222f8-4-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:1d2b114b-4-->
 | Operation / Begriff | API | Graph und Speicher | Anwendung im Deep Learning |

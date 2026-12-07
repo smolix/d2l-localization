@@ -14,7 +14,7 @@ Die *Softmax-Regression* (auch *multinomiale logistische Regression*) löst beid
 ## Das Modell
 
 <!--en:6a6c23aa-->
-### Klassenlabel
+### Klassenlabels
 
 <!--en:cd94455b-->
 Beginnen wir mit der Bildklassifikation für $2 \times 2$-Graustufenbilder. Wir haben vier skalare Pixelmerkmale $x_1, x_2, x_3, x_4$ und drei Kategorien: Katze ($1$), Huhn ($2$) und Hund ($3$). Allgemein ist bei $q$ Klassen das Label eines Beispiels eine ganze Zahl $y \in \{1, \ldots, q\}$.
@@ -44,7 +44,7 @@ mit $o_j = \mathbf{w}_j^\top \mathbf{x} + b_j$. Für die $28 \times 28$-Bilder v
 ### Die Softmax-Funktion
 
 <!--en:ea21d0bc-->
-Angenommen, unsere lineare Schicht gibt für Katze, Huhn und Hund die Logits $\mathbf{o} = (1.0, 2.2, 0.3)$ aus. Das Huhn hat den höchsten Score. Die Logits selbst sind jedoch keine Wahrscheinlichkeiten. Ihre Summe beträgt $3.5$ statt $1$, und ein affiner Score kann negativ werden oder $1$ überschreiten. Wie lässt sich ein beliebiger reeller Vektor $\mathbf{o} \in \mathbb{R}^q$ in eine gültige Wahrscheinlichkeitsverteilung $\hat{\mathbf{y}}$ umwandeln, also in $q$ positive Zahlen mit Summe $1$, ohne die Reihenfolge der Scores zu ändern? Die *Softmax-Funktion* exponentiert jeden Logit und dividiert die so erhaltenen Werte durch ihre Summe:
+Angenommen, unsere lineare Schicht gibt für Katze, Huhn und Hund die Logits $\mathbf{o} = (1.0, 2.2, 0.3)$ aus. Das Huhn hat den höchsten Score. Die Logits selbst sind jedoch keine Wahrscheinlichkeiten. Ihre Summe beträgt $3.5$ statt $1$, und ein affiner Score kann negativ werden oder $1$ überschreiten. Wie lässt sich ein beliebiger reeller Vektor $\mathbf{o} \in \mathbb{R}^q$ in eine gültige Wahrscheinlichkeitsverteilung $\hat{\mathbf{y}}$ umwandeln, also in $q$ positive Zahlen mit Summe $1$, ohne die Reihenfolge der Scores zu ändern? Die *Softmax-Funktion* exponentiert jedes Logit und dividiert die so erhaltenen Werte durch ihre Summe:
 
 <!--en:7b347046-->
 Für $\mathbf{o} = (1.0, 2.2, 0.3)$ ergeben sich die Exponentialwerte $(2.72, 9.03, 1.35)$ mit der Summe $13.09$. Daraus folgt $\hat{\mathbf{y}} = (0.21, 0.69, 0.10)$. Das Modell sagt also für das Huhn eine Wahrscheinlichkeit von $69\%$ vorher. Da $\exp$ streng monoton wächst, erhält die Softmax-Funktion die Reihenfolge der Logits. Die wahrscheinlichste Klasse ist daher immer die mit dem größten Logit:
@@ -88,7 +88,7 @@ Da die Softmax-Funktion die Reihenfolge der affinen Logits $o_j = \mathbf{w}_j^\
 ![Entscheidungsregionen der Softmax-Regression in $\mathbb{R}^2$. Links: Bei drei Klassen zerfällt die Ebene in drei konvexe Regionen. Sie treffen entlang der Geraden aufeinander, auf denen jeweils zwei Logits gleich sind. Rechts: Bei zwei Klassen sind die Linien konstanter Wahrscheinlichkeit $\hat{y}_1 = \sigma(o)$ parallele Geraden senkrecht zu $\mathbf{w}_1 - \mathbf{w}_2$. Die Entscheidungsgrenze liegt bei $\hat{y}_1 = 1/2$.](../img/mdl-clf-decision-regions.svg)
 
 <!--en:35de5731-->
-Unsere zentrale Modellannahme lautet: Jedes Beispiel gehört zu *genau einer* Klasse aus einer *ungeordneten* Menge. Können für dieselbe Eingabe mehrere Label gleichzeitig gelten (*Mehrlabelklassifikation*; multi-label classification), verwendet man für jedes Label eine unabhängige binäre Sigmoidfunktion anstelle einer gemeinsamen Softmax-Funktion mit konkurrierenden Klassen :cite:`Tsoumakas.Katakis.2007`. Haben die Klassen eine natürliche Rangfolge (*ordinale Regression*), nutzen spezielle Schwellenwertmodelle diese Ordnung aus :cite:`Moon.Smola.Chang.ea.2010`.
+Unsere zentrale Modellannahme lautet: Jedes Beispiel gehört zu *genau einer* Klasse aus einer *ungeordneten* Menge. Können für dieselbe Eingabe mehrere Labels gleichzeitig gelten (*Mehrlabelklassifikation*; multi-label classification), verwendet man für jedes Label eine unabhängige binäre Sigmoidfunktion anstelle einer gemeinsamen Softmax-Funktion mit konkurrierenden Klassen :cite:`Tsoumakas.Katakis.2007`. Haben die Klassen eine natürliche Rangfolge (*ordinale Regression*), nutzen spezielle Schwellenwertmodelle diese Ordnung aus :cite:`Moon.Smola.Chang.ea.2010`.
 
 <!--en:f85d63ca-->
 ## Der Kreuzentropieverlust
@@ -118,10 +118,10 @@ Diese Zielfunktion heißt *Kreuzentropieverlust*. Betrachten wir ihr Verhalten:
 Leiten wir den Kreuzentropieverlust nach den Logits $\mathbf{o}$ ab. Setzen wir :eqref:`eq_softmax_y_and_o` in :eqref:`eq_l_cross_entropy` ein und nutzen $\sum_{j=1}^q y_j = 1$, so können wir den Verlust direkt als Funktion von $\mathbf{o}$ schreiben:
 
 <!--en:7e4d9d6c-->
-Der erste Term $\log \sum_{k=1}^q \exp(o_k)$ ist die *Log-Sum-Exp-Funktion*, eine glatte, konvexe obere Schranke für $\max_k o_k$. Sie liegt höchstens um $\log q$ über $\max_k o_k$ (Übung :exref:`ex_softmax-regression-realsoftmax`). Die Ableitung nach $o_j$ ergibt
+Der erste Term $\log \sum_{k=1}^q \exp(o_k)$ ist die *Log-Sum-Exp-Funktion*, eine glatte, konvexe obere Schranke für $\max_k o_k$. Sie übersteigt $\max_k o_k$ um höchstens $\log q$ (Übung :exref:`ex_softmax-regression-realsoftmax`). Die Ableitung nach $o_j$ ergibt
 
 <!--en:416e2b45-->
-Wie bei der linearen Regression mit quadratischem Verlust ist **der Gradient nach den natürlichen Parametern $\mathbf{o}$ gleich der Differenz aus Vorhersage und Beobachtung, also $\hat{\mathbf{y}} - \mathbf{y}$**. Diese Eigenschaft haben alle verallgemeinerten linearen Modelle der Exponentialfamilie mit natürlicher Parametrisierung (siehe :numref:`subsec_mdl-glm`). Für unser Bild mit dem Huhn ($\mathbf{y} = (0, 1, 0)$) gilt $\nabla_{\mathbf{o}}\, l = (0.21, -0.31, 0.10)$. Ein Schritt des Gradientenabstiegs erhöht also den Logit für das Huhn. Die Logits für Katze und Hund sinken jeweils genau proportional zu der Wahrscheinlichkeitsmasse, die der jeweiligen Klasse irrtümlich zugewiesen wurde. Wenden wir die Kettenregel auf $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$ an, so ergibt sich als Minibatch-Gradient nach $\mathbf{W}$ der Ausdruck $\frac{1}{n}\mathbf{X}^\top(\hat{\mathbf{Y}} - \mathbf{Y})$. Der Verlust ist global *konvex* in $(\mathbf{W}, \mathbf{b})$. Seine Hesse-Matrix bezüglich $\mathbf{o}$ ist die Kovarianzmatrix einer kategorialen Ziehung aus $\hat{\mathbf{y}}$ (siehe Übung :exref:`ex_softmax-regression-hessian`).
+Wie bei der linearen Regression mit quadratischem Verlust ist **der Gradient nach den natürlichen Parametern $\mathbf{o}$ gleich der Differenz aus Vorhersage und Beobachtung, also $\hat{\mathbf{y}} - \mathbf{y}$**. Diese Eigenschaft haben alle verallgemeinerten linearen Modelle der Exponentialfamilie mit natürlicher Parametrisierung (siehe :numref:`subsec_mdl-glm`). Für unser Bild mit dem Huhn ($\mathbf{y} = (0, 1, 0)$) gilt $\nabla_{\mathbf{o}}\, l = (0.21, -0.31, 0.10)$. Ein Schritt des Gradientenabstiegs erhöht also das Logit für das Huhn. Die Logits für Katze und Hund sinken jeweils genau proportional zu der Wahrscheinlichkeitsmasse, die der jeweiligen Klasse irrtümlich zugewiesen wurde. Wenden wir die Kettenregel auf $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$ an, so ergibt sich als Minibatchgradient nach $\mathbf{W}$ der Ausdruck $\frac{1}{n}\mathbf{X}^\top(\hat{\mathbf{Y}} - \mathbf{Y})$. Der Verlust ist global *konvex* in $(\mathbf{W}, \mathbf{b})$. Seine Hesse-Matrix bezüglich $\mathbf{o}$ ist die Kovarianzmatrix einer kategorialen Ziehung aus $\hat{\mathbf{y}}$ (siehe Übung :exref:`ex_softmax-regression-hessian`).
 
 <!--en:b7ba2bb7-->
 | | Lineare Regression | Softmax-Regression |
@@ -160,7 +160,7 @@ Nach der *Gibbs-Ungleichung* gilt $H(\mathbf{p}, \hat{\mathbf{p}}) \geq H(\mathb
 ### Die Fehlerrate
 
 <!--en:a41b981a-->
-Wir bewerten Klassifikatoren anhand ihrer *Genauigkeit* (accuracy) oder ihrer *Fehlerrate* $= 1 - \textrm{accuracy}$. Für das Training können wir den Null-Eins-Fehler jedoch nicht direkt ableiten. Als *Margin* eines Beispiels bezeichnen wir den Logit seiner wahren Klasse abzüglich des höchsten Logits der übrigen Klassen:
+Wir bewerten Klassifikatoren anhand ihrer *Genauigkeit* (accuracy) oder ihrer *Fehlerrate* $= 1 - \textrm{accuracy}$. Für das Training können wir den Null-Eins-Fehler jedoch nicht direkt ableiten. Als *Margin* eines Beispiels bezeichnen wir das Logit seiner wahren Klasse abzüglich des höchsten Logits der übrigen Klassen:
 
 <!--en:4897186e-->
 Ob der Klassifikator einen Fehler macht ($m < 0$) oder eine richtige Vorhersage trifft ($m > 0$), beschreibt eine unstetige Stufenfunktion von $m$ (:numref:`fig_mdl-clf-margin-losses`). Ihre Ableitung ist überall dort null, wo sie existiert. Damit fehlt dem Gradientenabstieg jedes Lernsignal. Die Kreuzentropie ersetzt die flache Stufe durch eine glatte, streng monoton fallende, konvexe Ersatzfunktion ($\log(1 + e^{-m})$ für $q = 2$). In Bit gemessen, also nach Division durch $\log 2$, ist sie eine obere Schranke für den Null-Eins-Fehler. Für jedes Beispiel liefert sie einen von null verschiedenen Gradienten.
@@ -187,13 +187,13 @@ Für $T \to 0$ konzentriert sich die Verteilung auf den One-Hot-Vektor der Klass
 ## Zusammenfassung
 
 <!--en:3462b89d-->
-Die Softmax-Regression sagt ungeordnete diskrete Kategorien vorher. Sie berechnet für jede Klasse einen affinen Logit, $\mathbf{o} = \mathbf{W}^\top\mathbf{x} + \mathbf{b}$, und normiert die Logits zu Wahrscheinlichkeiten $\hat{y}_j = \exp(o_j)/\sum_k \exp(o_k)$. Dadurch zerfällt der Eingaberaum in konvexe polyedrische Entscheidungsregionen, die durch Hyperebenen begrenzt sind. Die Softmax-Funktion hängt nur von den paarweisen Logit-Differenzen $o_i - o_j = \log(\hat{y}_i/\hat{y}_j)$ ab. Daher ist sie invariant gegenüber einer gemeinsamen Verschiebung aller Einträge von $\mathbf{o}$. Für $q = 2$ ergibt sich die binäre logistische Regression. Maximieren wir die Likelihood der Kategorialverteilung für die One-Hot-Zielvektoren $\mathbf{y}$, erhalten wir den konvexen Kreuzentropieverlust $l(\mathbf{y}, \hat{\mathbf{y}}) = -\log \hat{y}_y = \log\sum_k \exp(o_k) - o_y$. In Bit gemessen ist er eine glatte obere Schranke für den Null-Eins-Fehler der Klassifikation. Sein Gradient nach den Logits vereinfacht sich zum Residuum $\hat{\mathbf{y}} - \mathbf{y}$. Dividieren wir die Logits durch eine Temperatur $T > 0$, lässt sich die Konfidenz der Vorhersage zwischen der deterministischen Wahl des Maximums und einer Gleichverteilung einstellen. Klassenreihenfolge und Genauigkeit bleiben dabei gleich.
+Die Softmax-Regression sagt ungeordnete diskrete Kategorien vorher. Sie berechnet für jede Klasse ein affines Logit, $\mathbf{o} = \mathbf{W}^\top\mathbf{x} + \mathbf{b}$, und normiert die Logits zu Wahrscheinlichkeiten $\hat{y}_j = \exp(o_j)/\sum_k \exp(o_k)$. Dadurch zerfällt der Eingaberaum in konvexe polyedrische Entscheidungsregionen, die durch Hyperebenen begrenzt sind. Die Softmax-Funktion hängt nur von den paarweisen Logit-Differenzen $o_i - o_j = \log(\hat{y}_i/\hat{y}_j)$ ab. Daher ist sie invariant gegenüber einer gemeinsamen Verschiebung aller Einträge von $\mathbf{o}$. Für $q = 2$ ergibt sich die binäre logistische Regression. Maximieren wir die Likelihood der Kategorialverteilung für die One-Hot-Zielvektoren $\mathbf{y}$, erhalten wir den konvexen Kreuzentropieverlust $l(\mathbf{y}, \hat{\mathbf{y}}) = -\log \hat{y}_y = \log\sum_k \exp(o_k) - o_y$. In Bit gemessen ist er eine glatte obere Schranke für den Null-Eins-Fehler der Klassifikation. Sein Gradient nach den Logits vereinfacht sich zum Residuum $\hat{\mathbf{y}} - \mathbf{y}$. Dividieren wir die Logits durch eine Temperatur $T > 0$, lässt sich die Konfidenz der Vorhersage zwischen der deterministischen Wahl des Maximums und einer Gleichverteilung einstellen. Klassenreihenfolge und Genauigkeit bleiben dabei gleich.
 
 <!--en:2294243a-->
 ## Übungen
 
 <!--en:82caaca3-->
-1. **Softmax-Funktion und Sigmoidfunktion.** Nach :eqref:`eq_softmax_to_sigmoid` ergibt sich die logistische Regression aus der Softmax-Regression für zwei Klassen, wenn man einen redundanten Logit entfernt. Sie erhalten von einem Kollegen ein angepasstes logistisches Modell $P(y = 1 \mid x) = \sigma(\hat\beta_0 + \hat\beta_1 x)$ mit $\hat\beta_0 = 2$ und $\hat\beta_1 = -1$.
+1. **Softmax-Funktion und Sigmoidfunktion.** Nach :eqref:`eq_softmax_to_sigmoid` ergibt sich die logistische Regression aus der Softmax-Regression für zwei Klassen, wenn man ein redundantes Logit entfernt. Sie erhalten von einem Kollegen ein angepasstes logistisches Modell $P(y = 1 \mid x) = \sigma(\hat\beta_0 + \hat\beta_1 x)$ mit $\hat\beta_0 = 2$ und $\hat\beta_1 = -1$.
     1. Charakterisieren Sie alle Koeffizientenpaare $(w_1, b_1)$ und $(w_2, b_2)$ eines Softmax-Modells mit zwei Klassen, deren Vorhersagen für jedes $x$ mit denen des logistischen Modells übereinstimmen. Bestimmen Sie das Paar mit $o_2 \equiv 0$.
     1. Zeigen Sie, dass beim Gradientenabstieg für den Kreuzentropieverlust des Softmax-Modells mit zwei Klassen sowohl $w_1 + w_2$ als auch $b_1 + b_2$ konstant bleiben. Angenommen, der Gradientenabstieg beginnt bei $w_1 = w_2 = b_1 = b_2 = 0$ und konvergiert auf den Trainingsdaten Ihres Kollegen gegen Koeffizienten, die das logistische Modell reproduzieren. Bestimmen Sie, welches Paar er erreicht.
 
@@ -235,7 +235,7 @@ Die Softmax-Regression sagt ungeordnete diskrete Kategorien vorher. Sie berechne
    :exlabel:`ex_softmax-regression-temperature`
 
 <!--en:16f1b8ea-->
-1. **Separierbare Daten.** ● Angenommen, es gibt Parameter $(\mathbf{W}, \mathbf{b})$, mit denen der Klassifikator jedes Trainingsbeispiel eindeutig und korrekt klassifiziert: Der Logit der wahren Klasse ist bei jedem Beispiel strikt größer als alle anderen Logits. Betrachten Sie die skalierten Parameter $(c\mathbf{W}, c\mathbf{b})$ für $c > 0$.
+1. **Separierbare Daten.** ● Angenommen, es gibt Parameter $(\mathbf{W}, \mathbf{b})$, mit denen der Klassifikator jedes Trainingsbeispiel eindeutig und korrekt klassifiziert: Das Logit der wahren Klasse ist bei jedem Beispiel strikt größer als alle anderen Logits. Betrachten Sie die skalierten Parameter $(c\mathbf{W}, c\mathbf{b})$ für $c > 0$.
     1. Zeigen Sie, dass der Kreuzentropieverlust jedes Trainingsbeispiels mit wachsendem $c$ streng monoton fällt und gegen $0$ geht, wenn $c \to \infty$ gilt.
     1. Folgern Sie, dass der Trainingsverlust keinen Minimierer hat und dass jede Folge von Parametern, deren Trainingsverlust gegen $0$ geht, in der Norm unbeschränkt ist.
     1. Ergänzen Sie den Trainingsverlust um den Strafterm für den Gewichtszerfall aus :numref:`sec_weight_decay`. Wenden Sie ihn sowohl auf die Gewichte als auch auf die Bias-Terme an: $\frac{\lambda}{2}(\|\mathbf{W}\|^2 + \|\mathbf{b}\|^2)$ mit $\lambda > 0$. Zeigen Sie, dass der Verlust mit Strafterm einen Minimierer besitzt.
@@ -252,7 +252,7 @@ Die Softmax-Regression sagt ungeordnete diskrete Kategorien vorher. Sie berechne
     1. Zeigen Sie, dass $P(o_k + \gamma_k \leq z) = \exp(-\exp(o_k)\exp(-z))$ gilt.
     1. Zeigen Sie, dass $P\left(\operatorname{argmax}_i \, (o_i + \gamma_i) = k\right) = \mathrm{softmax}(\mathbf{o})_k$ gilt. Hinweis: Bedingen Sie auf den Wert von $o_k + \gamma_k$ und verwenden Sie die Substitution $u = \exp(-z)$.
     1. Folgern Sie, dass die Skalierung des Rauschens gemäß $\gamma_i \mapsto T\gamma_i$ Ziehungen aus $\mathrm{softmax}(\mathbf{o}/T)$ liefert.
-    1. Prüfen Sie Ihr Ergebnis numerisch: Ziehen Sie für $\mathbf{o} = (1.0, 2.2, 0.3)$ und $T \in \{0.25, 1, 4\}$ jeweils $10^5$ Stichproben von $\operatorname{argmax}_i (o_i + T\gamma_i)$. Bestätigen Sie, dass die relativen Häufigkeiten der Label bis auf den Monte-Carlo-Fehler mit $\mathrm{softmax}(\mathbf{o}/T)$ übereinstimmen.
+    1. Prüfen Sie Ihr Ergebnis numerisch: Ziehen Sie für $\mathbf{o} = (1.0, 2.2, 0.3)$ und $T \in \{0.25, 1, 4\}$ jeweils $10^5$ Stichproben von $\operatorname{argmax}_i (o_i + T\gamma_i)$. Bestätigen Sie, dass die relativen Häufigkeiten der Labels bis auf den Monte-Carlo-Fehler mit $\mathrm{softmax}(\mathbf{o}/T)$ übereinstimmen.
    :exlabel:`ex_softmax-regression-gumbel-max-trick`
 
 <!--en:50084103-->
@@ -323,7 +323,7 @@ Die Softmax-Regression ordnet jeder Klasse $j \in \{1, \ldots, q\}$ einen eigene
 [Normierung der Wahrscheinlichkeiten]{.kicker}
 
 <!--en:3cedb8df-->
-Die **Softmax-Funktion** exponentiert jeden Logit und dividiert die erhaltenen Werte durch ihre Summe:
+Die **Softmax-Funktion** exponentiert jedes Logit und dividiert die erhaltenen Werte durch ihre Summe:
 
 <!--en:0b0aa5ec-->
 - **Rechenbeispiel:** Exponentieren der Logits $\mathbf{o} = (1.0, 2.2, 0.3)$ ergibt $(2.72, 9.03, 1.35)$ (Summe $13.09$). Daraus folgt $\hat{\mathbf{y}} = (0.21, 0.69, 0.10)$.
@@ -437,7 +437,7 @@ Mit der **Log-Sum-Exp-Funktion** lässt sich die Kreuzentropie direkt durch die 
 Die Ableitungen nach den einzelnen Logits $o_j$ ergeben zusammen genau den Residuenvektor:
 
 <!--en:9da05788-->
-- **Vorhersage minus Beobachtung:** Für $\hat{\mathbf{y}} = (0.21, 0.69, 0.10)$ und das wahre Label Huhn $\mathbf{y} = (0, 1, 0)$ ergibt sich $\nabla_{\mathbf{o}}\, l = (0.21, -0.31, 0.10)$. Ein Abstiegsschritt erhöht den Logit für das Huhn und senkt die übrigen Logits proportional zu ihren Wahrscheinlichkeiten.
+- **Vorhersage minus Beobachtung:** Für $\hat{\mathbf{y}} = (0.21, 0.69, 0.10)$ und das wahre Label Huhn $\mathbf{y} = (0, 1, 0)$ ergibt sich $\nabla_{\mathbf{o}}\, l = (0.21, -0.31, 0.10)$. Ein Abstiegsschritt erhöht das Logit für das Huhn und senkt die übrigen Logits proportional zu ihren Wahrscheinlichkeiten.
 
 <!--en:6e109b2e-->
 ::: {.slide title="Gradienten nach den Gewichten und globale Konvexität"}
@@ -468,16 +468,16 @@ In Shannons Informationstheorie hat ein Ereignis der Wahrscheinlichkeit $p$ den 
   $$H(\mathbf{p}, \hat{\mathbf{p}}) = -\sum_{j=1}^q p_j \log \hat{p}_j = H(\mathbf{p}) + D_{\mathrm{KL}}(\mathbf{p} \,\|\, \hat{\mathbf{p}})$$
 
 <!--en:6f00544a-->
-- **Gibbs-Ungleichung ($D_{\mathrm{KL}} \ge 0$):** Wegen $D_{\mathrm{KL}}(\mathbf{p} \,\|\, \hat{\mathbf{p}}) = 0 \iff \hat{\mathbf{p}} = \mathbf{p}$ ist die erwartete Kreuzentropie genau dann minimal, wenn die vorhergesagten Wahrscheinlichkeiten mit der wahren bedingten Verteilung übereinstimmen: $\hat{\mathbf{p}} = \mathbf{p}$ (strikt propere Bewertungsregel).
+- **Gibbs-Ungleichung ($D_{\mathrm{KL}} \ge 0$):** Wegen $D_{\mathrm{KL}}(\mathbf{p} \,\|\, \hat{\mathbf{p}}) = 0 \iff \hat{\mathbf{p}} = \mathbf{p}$ ist die erwartete Kreuzentropie genau dann minimal, wenn die vorhergesagten Wahrscheinlichkeiten mit der wahren bedingten Verteilung übereinstimmen: $\hat{\mathbf{p}} = \mathbf{p}$ (echte Bewertungsregel).
 
 <!--en:6dd172eb-->
-::: {.slide title="Kreuzentropie als glatte Ersatzfunktion für den Null-Eins-Fehler"}
+::: {.slide title="Kreuzentropie als glatte Ersatzfunktion für den 0-1-Fehler"}
 
 <!--en:4912f6ba-->
 [Genauigkeit und differenzierbare Zielfunktion beim Training]{.kicker}
 
 <!--en:72cb2216-->
-Die **Margin** eines Beispiels bei der Klassifikation ist der Logit der wahren Klasse abzüglich des höchsten konkurrierenden Logits, also $m = o_y - \max_{j \neq y} o_j$:
+Die **Margin** eines Beispiels bei der Klassifikation ist das Logit der wahren Klasse abzüglich des höchsten konkurrierenden Logits, also $m = o_y - \max_{j \neq y} o_j$:
 
 <!--en:31c11dd5-->
 - **Fehlende Differenzierbarkeit des Null-Eins-Fehlers:** Für $m < 0$ irrt der Klassifikator, für $m > 0$ liegt er richtig. Überall, wo die Ableitung dieser Stufenfunktion existiert, hat sie den Wert $0$. Damit liefert der Gradient kein Lernsignal.
@@ -503,7 +503,7 @@ Da die Kreuzentropie auch für $m > 0$ weiter sinkt, treibt ihre Minimierung die
 <!--en:2ab1d826-->
 - **Temperaturskalierung:** Vor Anwendung der Softmax-Funktion alle Logits durch $T > 0$ dividieren:
   $$\hat{\mathbf{y}}(T) = \mathrm{softmax}(\mathbf{o} / T)$$
-  Für $T \to 0$ konzentriert sich die Verteilung auf das Maximum, für $T \to \infty$ nähert sie sich der Gleichverteilung $(1/q, \ldots, 1/q)$. Dabei bleiben $\operatorname{argmax}_j o_j$ und die Genauigkeit gleich.
+  Die Verteilung konzentriert sich auf das Maximum für $T \to 0$ und nähert sich der Gleichverteilung $(1/q, \ldots, 1/q)$ für $T \to \infty$. Dabei bleiben $\operatorname{argmax}_j o_j$ und die Genauigkeit gleich.
 
 <!--en:a7ef2c68-->
 ::: {.slide title="Verständnisfragen zu Verschiebungsinvarianz und Kreuzentropie"}
@@ -545,7 +545,7 @@ Die folgenden drei Fragen lassen sich mit den Eigenschaften der Softmax-Funktion
 | **Softmax-Funktion** | $\hat{y}_j = \exp(o_j) / \sum_{k=1}^q \exp(o_k)$ | Erhält die Reihenfolge ($\operatorname{argmax} \hat{y}_j = \operatorname{argmax} o_j$), verschiebungsinvariant ($\mathrm{softmax}(\mathbf{o}+c\mathbf{1}) = \mathrm{softmax}(\mathbf{o})$) |
 
 <!--en:7550af2d-->
-| **Log-Odds und Sonderfall $q=2$** | $o_i - o_j = \log(\hat{y}_i / \hat{y}_j),\; \hat{y}_1 = \sigma(o_1 - o_2)$ | Logit-Differenzen sind logarithmierte Wahrscheinlichkeitsverhältnisse. Bei zwei Klassen ergibt sich die binäre logistische Regression. |
+| **Log-Odds und Sonderfall $q=2$** | $o_i - o_j = \log(\hat{y}_i / \hat{y}_j),\; \hat{y}_1 = \sigma(o_1 - o_2)$ | Logit-Differenzen sind logarithmierte Wahrscheinlichkeitsverhältnisse. Bei 2 Klassen entspricht die Softmax-Funktion der binären logistischen Regression. |
 
 <!--en:65d6bb54-->
 | **Kreuzentropieverlust** | $l(\mathbf{y}, \hat{\mathbf{y}}) = -\log \hat{y}_y = \log\sum_k \exp(o_k) - o_y$ | Negative Log-Likelihood, konvex in $(\mathbf{W}, \mathbf{b})$, in Bit eine obere Schranke für den $0\text{--}1$-Fehler ($\ge \log 2$ Nat bei Fehlentscheidungen) |

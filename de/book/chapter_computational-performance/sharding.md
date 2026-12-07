@@ -2,7 +2,7 @@
 # Partitionierung des Trainingszustands
 
 <!--en:4cf89bb8-->
-Wie wir in :numref:`sec_memory_precision` gesehen haben, belegt Adam beim Training in fp32 16 Byte pro Parameter. Je vier Byte entfallen auf das Gewicht, seinen Gradienten und die beiden Momentschätzungen von Adam. Bei unserem GPT mit 18 Blöcken und einer Milliarde Parametern belegt dieser feste Trainingszustand bereits 15.1 GiB einer Karte mit 24 GiB, bevor das Modell auch nur ein Token liest. Bei Datenparallelität (:numref:`sec_multi_gpu`, :numref:`sec_multi_gpu_concise`) liegen alle 16 Byte auf jeder GPU. Verdoppeln wir die Tiefe unseres GPT auf 36 Blöcke (1.92 Milliarden Parameter, 28.6 GiB Trainingszustand), können vier GPUs mit je 24 GiB das Modell mit Datenparallelität ebenso wenig trainieren wie eine einzelne GPU.
+Wie wir in :numref:`sec_memory_precision` gesehen haben, belegt Adam beim Training in fp32 16 Byte pro Parameter. Je vier Byte entfallen auf das Gewicht, seinen Gradienten und die beiden Momentschätzungen von Adam. Bei unserem GPT mit 18 Blöcken und 1 Milliarde Parametern belegt dieser feste Trainingszustand bereits 15.1 GiB einer Karte mit 24 GiB, bevor das Modell auch nur ein Token liest. Bei Datenparallelität (:numref:`sec_multi_gpu`, :numref:`sec_multi_gpu_concise`) liegen alle 16 Byte auf jeder GPU. Verdoppeln wir die Tiefe unseres GPT auf 36 Blöcke (1.92 Milliarden Parameter, 28.6 GiB Trainingszustand), können vier GPUs mit je 24 GiB das Modell mit Datenparallelität ebenso wenig trainieren wie eine einzelne GPU.
 
 <!--en:f94066ad-->
 Können $k$ GPUs ein Modell trainieren, das auf keine einzelne Karte passt? Ja, denn eine GPU braucht sämtliche Gewichte eines Blocks nur während seines Vorwärts- oder Rückwärtsdurchlaufs. Den vollständigen Gradienten oder den gesamten Optimiererzustand benötigt sie nie. Jede der $k$ GPUs kann daher einen Anteil von $1/k$ der Gewichte, Gradienten und Momente des Optimierers speichern. Unmittelbar vor der Ausführung eines Blocks trägt sie seine Gewichte zusammen. Sobald seine Gradienten vorliegen, summieren die GPUs sie mit Reduce-Scatter und teilen das Ergebnis unter sich auf.
@@ -135,7 +135,7 @@ Zum Schluss geben wir den maximal belegten Speicher pro GPU, den Median der Schr
 Auf beiden GPUs belegt das Modell mit 36 Blöcken in der Spitze rund 16 GiB pro Karte. Damit bleibt es unter unserer Obergrenze von 17 GiB. Ein Schritt dauert etwa 5.5 s und weicht damit um weniger als ein Sechstel von unserer theoretischen Vorhersage von 5 s ab. GPU 0 verbringt über 90% der Schrittdauer in NCCL-Kommunikationskerneln. Über NVLink 5 (900 GB/s pro Richtung) dauert die Übertragung derselben 11.5 GB nur rund 13 ms, weniger als ein Dreißigstel der Rechenzeit von 0.4 s.
 
 <!--en:57aba994-->
-Der Vergleich zeigt auch, *wann* sich die Partitionierung lohnt. Bei unserem GPT mit 18 Blöcken passt der Trainingszustand zusammen mit einem ausreichend großen Mikrobatch auf eine GPU. Ein solches Modell trainiert mit Datenparallelität und Gradientenakkumulation (gradient accumulation) wesentlich schneller als mit FSDP über PCIe. Im ersten Fall kommunizieren die GPUs nur einmal pro globalem Schritt. FSDP hingegen trägt die Gewichte bei jedem Mikrobatch zweimal erneut zusammen.
+Der Vergleich zeigt auch, *wann* sich die Partitionierung lohnt. Bei unserem GPT mit 18 Blöcken passt der Trainingszustand zusammen mit einem ausreichend großen Mikrobatch auf eine GPU. Ein solches Modell trainiert mit Datenparallelität und Gradientenakkumulation wesentlich schneller als mit FSDP über PCIe. Im ersten Fall kommunizieren die GPUs nur einmal pro globalem Schritt. FSDP hingegen trägt die Gewichte bei jedem Mikrobatch zweimal erneut zusammen.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -149,7 +149,7 @@ Bei Datenparallelität liegen alle $16N$ Byte des Adam-Zustands in fp32 auf jede
 <!--en:93e21771-->
 1. **Kosten der Partitionierung.** ● Geben Sie das Kommunikationsvolumen pro GPU und Schritt in Einheiten von $S = 4N$ an. Das ist die Anzahl der Byte für einen vollständigen Satz von Gewichten oder Gradienten in fp32.
     1. Eine Variante der ZeRO-Stufe 3 hält jeden zusammengesetzten Block vom Vorwärtsdurchlauf bis zum Ende seines Rückwärtsdurchlaufs im Speicher. Welche kollektive Operation entfällt dadurch? Wie viel der in :numref:`tab_mgp-zero` angegebenen Speicherersparnis geht verloren?
-    1. FSDP mit gemischter Genauigkeit verwendet bf16 für das All-Gather der Gewichte und das Reduce-Scatter der Gradienten. Die lokalen Partitionen der Referenzgewichte und des Adam-Zustands bleiben auf jeder GPU in fp32. Vergleichen Sie die pro Schritt übertragene Datenmenge mit der bei Datenparallelität in fp32 und den Speicherbedarf pro Parameter mit dem Wert in der letzten Zeile von :numref:`tab_mgp-zero`.
+    1. FSDP mit gemischter Genauigkeit verwendet bf16 für das All-Gather der Gewichte und das Reduce-Scatter der Gradienten. Die lokalen Partitionen der Hauptgewichte und des Adam-Zustands bleiben auf jeder GPU in fp32. Vergleichen Sie die pro Schritt übertragene Datenmenge mit der bei Datenparallelität in fp32 und den Speicherbedarf pro Parameter mit dem Wert in der letzten Zeile von :numref:`tab_mgp-zero`.
     1. Betrachten Sie das GPT mit 36 Blöcken auf $k = 2$ GPUs beim gemessenen Wert von $\beta_\textrm{link}$. Wie viele Token pro GPU müsste ein Schritt verarbeiten, damit die Rechenzeit mit Checkpointing ($8N$ FLOPs pro Token bei 83 TFLOP/s) der Kommunikationszeit aus :eqref:`eq_fsdp_comm` entspricht? Passen die zugehörigen Aktivierungen auf die Karte? Warum hilft Gradientenakkumulation nicht, wenn FSDP die Gewichte für jeden Mikrobatch erneut zusammenträgt?
 
 <!--en:1f9dc34e-->
@@ -221,7 +221,7 @@ Die Verdopplung der Tiefe des GPT mit einer Milliarde Parametern von $18$ auf $3
 [ZeRO im Überblick]{.kicker}
 
 <!--en:fc8e69f6-->
-- **ZeRO-1 ($8 + 8/k\text{ B/param}$):** Verteilt die Adam-Momente $\mathbf{m}, \mathbf{v}$ auf $k$ GPUs ($21.4\text{ GiB}$ bei $k=2$ für unser GPT mit $1.92\text{B}$ Parametern).
+- **ZeRO-1 ($8 + 8/k\text{ B/param}$):** Verteilt die Adam-Momente $\mathbf{m}, \mathbf{v}$ auf $k$ GPUs ($21.4\text{ GiB}$ bei $k=2$ für das GPT mit $1.92\text{B}$ Parametern).
 
 <!--en:2f13cd68-->
 - **ZeRO-2 ($4 + 12/k\text{ B/param}$):** Partitioniert Momente und Gradienten ($17.9\text{ GiB}$ bei $k=2$). Das Kommunikationsvolumen beträgt wie bei DDP $2\,\frac{k-1}{k}S$.
@@ -317,7 +317,7 @@ Vor dem Lauf des GPT mit 36 Blöcken auf $k = 2$ GPUs liefert ein Bandbreitentes
 [Vorhersage für einen Schritt]{.kicker}
 
 <!--en:d0078a9c-->
-Gesucht sind der maximale Speicherbedarf, die Kommunikationszeit und die Rechenzeit eines FSDP-Schritts für unser GPT mit 36 Blöcken und $1.92\text{B}$ Parametern ($S = 4N = 7.7\text{ GB}$). Der Schritt verwendet $k = 2$ GPUs mit je $b = 2$ Sequenzen zu $T = 1{,}024$ Token und Aktivierungs-Checkpointing pro Block:
+Gesucht sind der maximale Speicherbedarf, die Kommunikationszeit und die Rechenzeit eines FSDP-Schritts für das GPT mit 36 Blöcken und $1.92\text{B}$ Parametern ($S = 4N = 7.7\text{ GB}$). Der Schritt verwendet $k = 2$ GPUs mit je $b = 2$ Sequenzen zu $T = 1{,}024$ Token und Aktivierungs-Checkpointing pro Block:
 
 <!--en:ffae7134-->
 - **Vorhersage für den Speicherbedarf ($\le 17\text{ GiB} < 24\text{ GiB}$):** Partitionierter Zustand $16N/2 = 14.3\text{ GiB}$ + gespeicherte Aktivierungen ($\sim 1\text{ MiB/token} \times 2{,}048 \approx 2\text{ GiB}$) + 1–2 gerade zusammengesetzte Blöcke ($\sim 0.4\text{ GiB}$) $\approx 16.7\text{ GiB}$.
@@ -431,7 +431,7 @@ Ein Trainingsschritt des GPT mit 36 Blöcken und $1.92\text{B}$ Parametern auf z
 ::: {.slide title="Verständnisfragen: ZeRO-Speicherbedarf, FSDP-Datenvolumen und Verbindungen"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:dedd14db-->
 Drei Fälle der Partitionierung durchrechnen ($S = 4N$: Größe einer vollständigen Kopie der Gewichte oder Gradienten in `float32`, gemessen in Byte):
@@ -479,4 +479,4 @@ Drei Fälle der Partitionierung durchrechnen ($S = 4N$: Größe einer vollständ
 | **ZeRO-Stufe 3 (FSDP)** | Momente + Gradienten + Gewichte ($\mathbf{W}$) | **$\frac{16}{k}\text{ B}$** | 2 All-Gather + 1 Reduce-Scatter | **$\frac{3(k-1)}{k}S < 3S$** |
 
 <!--en:7014f3c6-->
-| **FSDP mit Kommunikation in `bf16`** | gesamter Zustand (Referenzpartitionen in `fp32`) | $\frac{16}{k}\text{ B}$ (+ aktueller Block) | 2 All-Gather in `bf16` + 1 Reduce-Scatter in `bf16` | $\frac{1.5(k-1)}{k}S < 1.5S$ |
+| **FSDP mit Kommunikation in `bf16`** | gesamter Zustand (Hauptgewichtspartitionen in `fp32`) | $\frac{16}{k}\text{ B}$ (+ aktueller Block) | 2 All-Gather in `bf16` + 1 Reduce-Scatter in `bf16` | $\frac{1.5(k-1)}{k}S < 1.5S$ |

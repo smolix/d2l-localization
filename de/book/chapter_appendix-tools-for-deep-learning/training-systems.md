@@ -38,7 +38,7 @@ In PyTorch brauchen DDP und FSDP ein Startprogramm und einen Wrapper:
 In `train.py` aktiviert `DistributedDataParallel(model)` die Datenparallelität mit DDP. Für FSDP übernimmt das `fully_shard(model)` aus `torch.distributed.fsdp`. Diese API heißt FSDP2 und speichert jeden partitionierten Parameter als `DTensor`. PyTorch empfiehlt sie gegenüber dem älteren Wrapper `FullyShardedDataParallel`. In JAX legt ein `NamedSharding` für jedes Array die Verteilung auf einem Gerätegitter fest. `jax.jit` kompiliert die kollektiven Operationen, die sich aus dieser Verteilung ergeben (:numref:`sec_multi_gpu_concise`).
 
 <!--en:9ffe9991-->
-Bei der Tensorparallelität tauschen die GPUs innerhalb jeder Schicht Aktivierungen aus, bei der Pipeline-Parallelität nur an den Grenzen zwischen den Stufen. Das *Ultra-Scale Playbook* von Hugging Face stützt sich auf mehr als 4000 Läufe mit bis zu 512 GPUs. Dort sank der Durchsatz typischerweise um etwa 43%, wenn die Tensorparallelität von einem Knoten mit 8 GPUs auf zwei Knoten ausgedehnt wurde. Bei der Pipeline-Parallelität betrug der Rückgang unter denselben Bedingungen 14%, wenn jeder Schritt nur wenige Mikrobatches umfasste. Beschränken Sie die Tensorparallelität auf einen Knoten, wo NVLink die Daten überträgt. Nutzen Sie für die kollektiven Operationen mit dem größten Datenvolumen die schnellsten Verbindungen.
+Bei der Tensorparallelität tauschen die GPUs innerhalb jeder Schicht Aktivierungen aus, bei der Pipeline-Parallelität nur an den Grenzen zwischen den Stufen. Das *Ultra-Scale Playbook* von Hugging Face stützt sich auf mehr als 4000 Läufe mit bis zu 512 GPUs. Dort sank der Durchsatz in der Regel um etwa 43%, wenn die Tensorparallelität von einem Knoten mit 8 GPUs auf zwei Knoten ausgedehnt wurde. Bei der Pipeline-Parallelität betrug der Rückgang unter denselben Bedingungen 14%, wenn jeder Schritt nur wenige Mikrobatches umfasste. Beschränken Sie die Tensorparallelität auf einen Knoten, wo NVLink die Daten überträgt. Nutzen Sie für die kollektiven Operationen mit dem größten Datenvolumen die schnellsten Verbindungen.
 
 <!--en:a82e512b-->
 Auf jeder Stufe gilt dieselbe Gleichung. Die Batchgröße, die der Optimierer sieht, beträgt
@@ -56,7 +56,7 @@ Bei den meisten Trainingsläufen reicht eine GPU irgendwann nicht mehr aus, weil
 ![Partitionierung, Checkpointing, Gradientenakkumulation und Auslagerung verringern unterschiedliche Anteile des Speicherbedarfs und verursachen unterschiedliche Kosten.](../img/tools-training-memory.svg)
 
 <!--en:d6d93568-->
-Der maximale Speicherbedarf beim Training setzt sich aus Parametern, Gradienten, Optimiererzustand, Aktivierungen, Kommunikationspuffern und dem Zusatzbedarf der Speicherverwaltung zusammen. Trainieren wir ein Modell mit 7 Milliarden Parametern in BF16 mit Adam, belegen die Parameter und die Gradienten jeweils 14 GB. Die beiden FP32-Momente von Adam benötigen 56 GB. Beim Training mit gemischter Genauigkeit (mixed precision) kommen 28 GB für die FP32-Masterkopie der Parameter hinzu. Das ergibt insgesamt 112 GB oder 16 Byte pro Parameter. Unser vereinfachtes Rechenmodell lässt die Masterkopie von 28 GB weg. Übernehmen wir die Zahlenwerte in GB als GiB, bleiben $14 + 14 + 56 = 84\text{ GiB}$ für den Modellzustand. Hinzu kommen 18 GiB für Aktivierungen und 5 GiB für temporäre Puffer (insgesamt $107\text{ GiB}$). Trotz der Vereinfachungen ordnet das Modell die Strategien richtig ein. Für die Berechnung ist keine GPU nötig:
+Der maximale Speicherbedarf beim Training setzt sich aus Parametern, Gradienten, Optimiererzustand, Aktivierungen, Kommunikationspuffern und dem Zusatzbedarf der Speicherverwaltung zusammen. Trainieren wir ein Modell mit 7 Milliarden Parametern in BF16 mit Adam, belegen die Parameter und die Gradienten jeweils 14 GB. Die beiden FP32-Momente von Adam benötigen 56 GB. Beim Training mit gemischter Genauigkeit kommen 28 GB für die FP32-Hauptkopie der Parameter hinzu. Das ergibt insgesamt 112 GB oder 16 Byte pro Parameter. Unser vereinfachtes Rechenmodell lässt die Hauptkopie von 28 GB weg. Übernehmen wir die Zahlenwerte in GB als GiB, bleiben $14 + 14 + 56 = 84\text{ GiB}$ für den Modellzustand. Hinzu kommen 18 GiB für Aktivierungen und 5 GiB für temporäre Puffer (insgesamt $107\text{ GiB}$). Trotz der Vereinfachungen ordnet das Modell die Strategien richtig ein. Für die Berechnung ist keine GPU nötig:
 
 <!--en:c47bf712-->
 Ohne weitere Maßnahmen benötigt das Training 107 GiB, mehr als auf eine H100 mit 80 GB passen. DDP mit Aktivierungs-Checkpointing benötigt auf jeder GPU immer noch 95 GiB: Es repliziert die 84 GiB des Zustands, nur der Aktivierungsspeicher schrumpft. FSDP mit Checkpointing auf acht GPUs teilt den Zustand durch acht und benötigt 22 GiB pro Gerät.
@@ -170,7 +170,7 @@ Verteiltes Training teilt den Batch, den Trainingszustand, die Schichten oder di
    :exlabel:`ex_training-systems-resume-parity`
 
 <!--en:e5fa1b8d-->
-1. **Auslagerung des Optimierers.** ● ZeRO-Offload :cite:`Ren.Rajbhandari.Aminabadi.ea.2021` hält für die Vorwärts- und Rückwärtsdurchläufe 16-Bit-Parameter auf der GPU. Die FP32-Masterparameter und die beiden Momente von Adam liegen im Hostspeicher, wo die CPU das Update berechnet. Jeder Schritt überträgt die 16-Bit-Gradienten zum Host und die aktualisierten 16-Bit-Parameter zurück. Die Veröffentlichung verwendet FP16, das ebenso viel Speicher belegt wie BF16. Betrachten Sie ein Modell mit 7 Milliarden Parametern auf einer GPU mit einer Dauerleistung von 400 TFLOP/s. Über PCIe ist sie mit 50 GB/s in jeder Richtung an einen Host angebunden, dessen Speicher 200 GB/s liefert.
+1. **Auslagerung des Optimierers.** ● ZeRO-Offload :cite:`Ren.Rajbhandari.Aminabadi.ea.2021` hält für die Vorwärts- und Rückwärtsdurchläufe 16-Bit-Parameter auf der GPU. Die FP32-Hauptparameter und die beiden Momente von Adam liegen im Hostspeicher, wo die CPU das Update berechnet. Jeder Schritt überträgt die 16-Bit-Gradienten zum Host und die aktualisierten 16-Bit-Parameter zurück. Die Veröffentlichung verwendet FP16, das ebenso viel Speicher belegt wie BF16. Betrachten Sie ein Modell mit 7 Milliarden Parametern auf einer GPU mit einer Dauerleistung von 400 TFLOP/s. Über PCIe ist sie mit 50 GB/s in jeder Richtung an einen Host angebunden, dessen Speicher 200 GB/s liefert.
     1. Berechnen Sie die Zeit pro Schritt für die beiden nacheinander ausgeführten Übertragungen.
     1. Der Speicherverkehr begrenzt die Geschwindigkeit des CPU-Updates. Zählen Sie, wie viele Byte pro Parameter ein Adam-Update bei dieser Speicheraufteilung liest und schreibt, und schätzen Sie die Dauer des Updates.
     1. Vorwärts- und Rückwärtsdurchlauf kosten zusammen etwa $6N$ FLOPs pro Token bei einem Modell mit $N$ Parametern (:numref:`sec_scaling-laws`). Wie viele Token muss ein Schritt enthalten, damit bei Ausführung ohne Überlappung weniger als 20% der Schrittzeit auf Übertragungen und Update entfallen?
@@ -205,7 +205,7 @@ Verteiltes Modelltraining: DDP, FSDP/ZeRO, 3D-Parallelität und Fehlertoleranz<b
 [Motivation]{.kicker}
 
 <!--en:a10504d6-->
-- **Speichergrenze bei 7 Mrd. Parametern auf einer GPU ($112\text{ GB}$):** Adam mit gemischter Genauigkeit hält BF16-Gewichte ($14\text{ GB}$), BF16-Gradienten ($14\text{ GB}$), FP32-Mastergewichte ($28\text{ GB}$) und die FP32-Momente $m, v$ von Adam ($56\text{ GB}$). Schon ohne Aktivierungen übersteigt das die $80\text{ GB}$ einer H100.
+- **Speichergrenze bei 7 Mrd. Parametern auf einer GPU ($112\text{ GB}$):** Adam mit gemischter Genauigkeit hält BF16-Gewichte ($14\text{ GB}$), BF16-Gradienten ($14\text{ GB}$), FP32-Hauptgewichte ($28\text{ GB}$) und die FP32-Momente $m, v$ von Adam ($56\text{ GB}$). Schon ohne Aktivierungen übersteigt das die $80\text{ GB}$ einer H100.
 
 <!--en:010aba3a-->
 - **Vier Achsen der Partitionierung:** Aufteilen lassen sich der Batch (DDP), der Trainingszustand (FSDP/ZeRO), die Matrizen der Schichten bzw. die Stufen (TP/PP) oder die Sequenz bzw. die Experten (CP/EP).
@@ -268,7 +268,7 @@ Mit jeder Stufe steigen Kommunikationsvolumen und technischer Aufwand. Daher die
 - **GPipe (erst alle $m$ Vorwärts-, dann alle $m$ Rückwärtsdurchläufe):** Kurze Leerlaufzeiten setzen $m \gg p$ voraus. Stufe 1 muss daher **die Aktivierungen aller $m$ Mikrobatches gleichzeitig** halten (Speicherbedarf $O(m)$).
 
 <!--en:1d99dac9-->
-- **1F1B-Ablaufplan:** Nach der Aufwärmphase wechseln sich je ein Vorwärts- und ein Rückwärtsdurchlauf ab. Der relative Leerlauf bleibt bei $(p-1)/m$, doch die gleichzeitig gespeicherten Aktivierungen stammen aus **$\le p$ Mikrobatches**.
+- **1F1B-Ablaufplan:** Nach der Aufwärmphase wechseln sich je 1 Vorwärts- und 1 Rückwärtsdurchlauf ab. Der relative Leerlauf bleibt bei $(p-1)/m$, doch die gleichzeitig gespeicherten Aktivierungen stammen aus **$\le p$ Mikrobatches**.
 
 <!--en:3ce7aa9b-->
 ::: {.slide title="Die globale Batchgröße als Invariante auf allen Stufen"}
@@ -307,7 +307,7 @@ Der maximale Speicherbedarf pro GPU setzt sich aus Modellzustand, gespeicherten 
 - **Adam-Zustand bei gemischter Genauigkeit für ein Modell mit 7 Mrd. Parametern ($16\text{ B/param} = 112\text{ GB}$):**
   - BF16-Parameter: $2N = 14\text{ GB}$
   - BF16-Gradienten: $2N = 14\text{ GB}$
-  - FP32-Masterparameter: $4N = 28\text{ GB}$
+  - FP32-Hauptparameter: $4N = 28\text{ GB}$
   - Erstes und zweites Moment von Adam in FP32 ($m, v$): $8N = 56\text{ GB}$
 
 <!--en:f825af10-->
@@ -320,7 +320,7 @@ Der maximale Speicherbedarf pro GPU setzt sich aus Modellzustand, gespeicherten 
 [Ausführbares Speichermodell]{.kicker}
 
 <!--en:2786e9c1-->
-Selbst ohne die Masterkopie der Gewichte mit $28\text{ GB}$ ($84\text{ GiB}$ Zustand $+ 18\text{ GiB}$ Aktivierungen $+ 5\text{ GiB}$ temporäre Puffer) zeigt das Skript, warum 80 GB pro GPU bei DDP für ein vollständiges Fine-Tuning mit 7 Mrd. Parametern nicht ausreichen:
+Selbst ohne die Hauptkopie der Gewichte mit $28\text{ GB}$ ($84\text{ GiB}$ Zustand $+ 18\text{ GiB}$ Aktivierungen $+ 5\text{ GiB}$ temporäre Puffer) zeigt das Skript, warum 80 GB pro GPU bei DDP für ein vollständiges Fine-Tuning mit 7 Mrd. Parametern nicht ausreichen:
 
 <!--en:5c1dbd2b-->
 - **1 GPU ohne weitere Maßnahmen ($107.0\text{ GiB}$):** Der Bedarf übersteigt die $80\text{ GB}$ einer H100.
@@ -347,7 +347,7 @@ Selbst ohne die Masterkopie der Gewichte mit $28\text{ GB}$ ($84\text{ GiB}$ Zus
 - **Partitionierung und Checkpointing:** FSDP2/ZeRO teilt den Zustand von $16N$ durch $W$ (Kommunikationsvolumen $\sim 1.5\times$). Aktivierungs-Checkpointing benötigt $+25\text{--}33\%$ FLOPs mehr und speichert nur die Eingabe jedes Blocks (weiterhin $O(L)$, aber nur $d$ Werte pro Token und Block).
 
 <!--en:b62044f9-->
-- **Akkumulation, Auslagerung und Adapter:** Gradientenakkumulation verkleinert den Mikrobatch $B_{\text{device}}$. CPU-Auslagerung überträgt Mastergewichte und Adam-Zustand über PCIe. LoRA/QLoRA friert die Basisgewichte ein, sodass $>98\%$ des Speicherbedarfs für Gradienten und Optimiererzustand entfallen.
+- **Akkumulation, Auslagerung und Adapter:** Gradientenakkumulation verkleinert den Mikrobatch $B_{\text{device}}$. CPU-Auslagerung überträgt Hauptgewichte und Adam-Zustand über PCIe. LoRA/QLoRA friert die Basisgewichte ein, sodass $>98\%$ des Speicherbedarfs für Gradienten und Optimiererzustand entfallen.
 
 <!--en:1278d0c7-->
 ::: {.slide title="Zeitbedarf bei Auslagerung des Optimierers auf die CPU (ZeRO-Offload)"}
@@ -359,7 +359,7 @@ Selbst ohne die Masterkopie der Gewichte mit $28\text{ GB}$ ($84\text{ GiB}$ Zus
 - **Kosten der Auslagerung pro Schritt ($1.54\text{ s}$ bei 7 Mrd. Parametern):** Der Versand von $14\text{ GB}$ BF16-Gradienten und der Empfang von $14\text{ GB}$ BF16-Gewichten über PCIe mit $50\text{ GB/s}$ dauern $0.56\text{ s}$. Hinzu kommen $0.98\text{ s}$, um $196\text{ GB}$ ($28\text{ B/param}$) im DDR-Speicher der CPU mit $200\text{ GB/s}$ zu übertragen.
 
 <!--en:0fb8ac44-->
-- **Amortisierung und verzögertes Update:** Damit die Auslagerung $< 20\%$ der Schrittzeit bei $400\text{ TFLOP/s}$ beansprucht, sind $\ge 58{,}700\text{ tok/step}$ nötig (oder ein um einen Schritt verzögertes CPU-Update).
+- **Amortisierung und verzögertes Update:** Damit die Auslagerung $< 20\%$ der Schrittzeit bei $400\text{ TFLOP/s}$ beansprucht, sind $\ge 58{,}700\text{ tok/step}$ nötig (oder ein um 1 Schritt verzögertes CPU-Update).
 
 <!--en:04ff772f-->
 ::: {.slide title="Die einfachste Software für die jeweilige Systemgröße (November 2026)"}
@@ -380,7 +380,7 @@ Selbst ohne die Masterkopie der Gewichte mit $28\text{ GB}$ ($84\text{ GiB}$ Zus
 [Wiederanlauf nach Hardwareausfällen]{.kicker}
 
 <!--en:99fcbc1a-->
-- **Checkpoint für bitgenaue Wiederherstellung:** Die partitionierten Modellgewichte, Adam-Momente, den **Zustand des Lernratenplaners**, Schritt- und Tokenzähler, die deterministische **Position im Datenstrom** und die **Zustände der Pseudozufallszahlengeneratoren** pro Rang speichern.
+- **Checkpoint für bitgenaue Wiederherstellung:** Die partitionierten Modellgewichte, Adam-Momente, den **Zustand des Lernratenplaners**, Schritt- und Tokenzähler, die deterministische **Position im Datenstrom** und die **Zustände der Zufallszahlengeneratoren** pro Rang speichern.
 
 <!--en:79d99a8b-->
 - **Absturzsicherheit durch atomares Umbenennen:** `ckpt` nie direkt überschreiben. In `ckpt.tmp` schreiben, `f.flush()` und `os.fsync()` aufrufen, die Zieldatei mit **`os.replace("ckpt.tmp", "ckpt")`** ersetzen und `fsync` für das Verzeichnis aufrufen.
@@ -459,7 +459,7 @@ Drei Szenarien zum verteilten Training:
 | **Globale Batchgröße** | $B_{\text{global}} = B_{\text{device}} \cdot N_{\text{ranks}} \cdot N_{\text{accumulation}}$ | Bei jeder Änderung der GPU-Anzahl $N_{\text{accumulation}}$ oder $\eta(B)$ anpassen, damit die Dynamik der Optimierung gleich bleibt. |
 
 <!--en:7e8b7a09-->
-| **Speicherbudget** | $M_{\text{state}} = 16N\text{ B}$ (BF16-Gewichte und -Gradienten + FP32-Mastergewichte und Adam-Momente) | FSDP ($\div W$), Aktivierungs-Checkpointing und LoRA/QLoRA gezielt kombinieren, um mit dem verfügbaren GPU-Speicher auszukommen. |
+| **Speicherbudget** | $M_{\text{state}} = 16N\text{ B}$ (BF16-Gewichte und -Gradienten + FP32-Hauptgewichte und Adam-Momente) | FSDP ($\div W$), Aktivierungs-Checkpointing und LoRA/QLoRA gezielt kombinieren, um mit dem verfügbaren GPU-Speicher auszukommen |
 
 <!--en:02391c7e-->
 | **Pipeline-Ablaufplanung** | Relativer Leerlauf $= (p - 1)/m$ | **1F1B** statt GPipe verwenden, um den Speicherbedarf für ausstehende Aktivierungen auf $p$ Mikrobatches zu begrenzen. |

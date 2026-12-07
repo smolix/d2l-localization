@@ -65,7 +65,7 @@ Durch Umstellen von :eqref:`eq_mdl-cond_density` erhalten wir die *Kettenregel* 
 Wie der Satz von Bayes für diskrete Variablen in :numref:`sec_prob` verwandelt diese Identität ein Modell für die Erzeugung von $Y$ aus $X$ in eine Verteilung von $X$ nach Beobachtung von $Y$.
 
 <!--en:ba1fbb35-->
-Im Sonderfall, dass uns die Beobachtung von $Y$ nichts Neues über $X$ verrät, gilt $p_{X\mid Y}(x\mid y)=p_X(x)$ für alle Werte mit $p_Y(y)>0$. Wir nennen die Variablen dann *unabhängig* (independent) und schreiben $X\perp Y$. Nach der Kettenregel ist Unabhängigkeit gleichbedeutend damit, dass die gemeinsame Dichte faktorisiert, also $p_{X,Y}(x,y)=p_X(x)\,p_Y(y)$ gilt (bis auf Mengen der Wahrscheinlichkeit null). Für die eine Richtung multiplizieren wir mit $p_Y(y)$, für die andere dividieren wir durch denselben Faktor.
+Im Sonderfall, dass uns die Beobachtung von $Y$ nichts Neues über $X$ verrät, gilt $p_{X\mid Y}(x\mid y)=p_X(x)$ für alle Werte mit $p_Y(y)>0$. Wir nennen die Variablen dann *unabhängig* und schreiben $X\perp Y$. Nach der Kettenregel ist Unabhängigkeit gleichbedeutend damit, dass die gemeinsame Dichte faktorisiert, also $p_{X,Y}(x,y)=p_X(x)\,p_Y(y)$ gilt (bis auf Mengen der Wahrscheinlichkeit null). Für die eine Richtung multiplizieren wir mit $p_Y(y)$, für die andere dividieren wir durch denselben Faktor.
 
 <!--en:f9d096af-->
 Anschaulich bedeutet Unabhängigkeit, dass die bedingte Dichte von $X$ als Funktion von $x$ auf jeder Höhe $y$ dieselbe Lage und Form hat. Betrachten wir die gemeinsame Dichte $p_{X,Y}(x,y)=4xy$ auf dem Einheitsquadrat $[0,1]^2$. Ihre Randdichte ist $p_Y(y)=\int_0^1 4xy\,dx=2y$. Daraus folgt $p_{X\mid Y}(x\mid y)=4xy/(2y)=2x$ unabhängig von $y$, also $X\perp Y$. Beim Dartpfeil verhält es sich anders. Zwar ist die bedingte Verteilung auf jeder Höhe $y$ eine Gleichverteilung, doch die Länge der zugehörigen Sehne hängt von $y$ ab.
@@ -95,7 +95,7 @@ Entsprechend beschreibt die *bedingte Varianz* (conditional variance) die Streuu
 Anschaulich sollte der Mittelwert der Streifenmittelwerte wieder den Gesamtmittelwert ergeben. Ebenso sollte sich die Gesamtvarianz in die Streuung innerhalb der Streifen und die Streuung zwischen ihnen zerlegen lassen. Beides trifft zu. Die zweite Aussage erweist sich als besonders nützlich.
 
 <!--en:9035992c-->
-**Satz (Satz vom totalen Erwartungswert und Satz von der totalen Varianz).** *Die Zufallsvariablen $X,Y$ besitzen eine gemeinsame Dichte und $X$ habe endliche Varianz (für diskrete Paare gelten dieselben Identitäten mit Summen anstelle der Integrale). Dann gilt*
+**Proposition (Satz vom totalen Erwartungswert und Satz von der totalen Varianz).** *Die Zufallsvariablen $X,Y$ besitzen eine gemeinsame Dichte und $X$ habe endliche Varianz (für diskrete Paare gelten dieselben Identitäten mit Summen anstelle der Integrale). Dann gilt*
 
 <!--en:5037c2b1-->
 **Beweis.** Für die erste Identität, die sogenannte *Turmeigenschaft* (tower property), schreiben wir den inneren Erwartungswert als Integral. Mit der Kettenregel $p_{X\mid Y}(x\mid y)\,p_Y(y)=p_{X,Y}(x,y)$ setzen wir die Streifen wieder zur gemeinsamen Dichte zusammen:
@@ -113,7 +113,7 @@ Addieren wir die beiden Zeilen, hebt sich der mittlere Term $\mathbb{E}[(\mathbb
 Die zweite Identität, der Satz von der totalen Varianz, heißt im Englischen auch *Eve’s law*, nach der Folge E, V, V, E auf der rechten Seite. Sie zerlegt die Gesamtvarianz von $X$ in zwei Anteile. Der erste ist die mittlere Varianz innerhalb der Streifen. Sie bleibt auch dann bestehen, wenn wir $Y$ kennen. Der zweite ist die Varianz der Streifenmittelwerte, also der Anteil, den $Y$ erklärt. In der Statistik dient diese Zerlegung unter dem Namen Varianzanalyse dazu, Streuung in Daten auf Gruppenunterschiede zurückzuführen. Dieselbe Zerlegung beantwortet auch unsere Frage zur Regression.
 
 <!--en:1ef63c3b-->
-**Satz (der bedingte Erwartungswert ist der beste Prädiktor für den quadratischen Fehler).** *Die Zufallsvariable $X$ habe endliche Varianz und $h$ sei eine beliebige Funktion mit $\mathbb{E}[h(Y)^2]<\infty$. Dann gilt*
+**Proposition (der bedingte Erwartungswert ist der beste Prädiktor für den quadratischen Fehler).** *Die Zufallsvariable $X$ habe endliche Varianz und $h$ sei eine beliebige Funktion mit $\mathbb{E}[h(Y)^2]<\infty$. Dann gilt*
 
 <!--en:5a6743c0-->
 **Beweis.** Schreiben wir $m(Y)=\mathbb{E}[X\mid Y]$ und zerlegen wir den Vorhersagefehler in zwei Teile, $X-h(Y)=(X-m(Y))+(m(Y)-h(Y))$. Beim Quadrieren entstehen zwei Quadrate und ein gemischter Term. Nur Letzterer erfordert besondere Aufmerksamkeit. Nach der Turmeigenschaft ist der Erwartungswert des ersten Quadrats $\mathbb{E}[\textrm{Var}(X\mid Y)]$. Der gemischte Term $2(X-m(Y))(m(Y)-h(Y))$ hat den bedingten Erwartungswert null. Der Faktor $m(Y)-h(Y)$ hängt allein von $Y$ ab und lässt sich aus dem Streifenmittelwert herausziehen. Es bleibt $\mathbb{E}[X-m(Y)\mid Y]=m(Y)-m(Y)=0$. Nach der Turmeigenschaft ist damit auch der unbedingte Erwartungswert null. $\blacksquare$
@@ -198,7 +198,7 @@ Ob die Kovarianz $4\theta-2$ in unserem Vierfelderbeispiel groß ist, hängt von
 Wie in :numref:`sec_prob` angegeben, liegt $\rho$ stets zwischen $-1$ und $1$. Beweisen wir diese Schranke und bestimmen wir, wann genau Gleichheit gilt.
 
 <!--en:f64523fb-->
-**Satz (Schranke für die Korrelation).** *Für alle $X,Y$ mit endlichen, von null verschiedenen Varianzen gilt $-1\le\rho(X,Y)\le 1$. Gleichheit gilt genau dann, wenn mit Wahrscheinlichkeit eins $Y=cX+d$ für Konstanten $c\ne0$ und $d$ gilt. Dabei ist $\rho=1$ für $c>0$ und $\rho=-1$ für $c<0$.*
+**Proposition (Schranke für die Korrelation).** *Für alle $X,Y$ mit endlichen, von null verschiedenen Varianzen gilt $-1\le\rho(X,Y)\le 1$. Gleichheit gilt genau dann, wenn mit Wahrscheinlichkeit eins $Y=cX+d$ für Konstanten $c\ne0$ und $d$ gilt. Dabei ist $\rho=1$ für $c>0$ und $\rho=-1$ für $c<0$.*
 
 <!--en:a6e1aa68-->
 **Beweis.** Eine Varianz ist nie negativ, also gilt $\textrm{Var}(tX+Y)\ge 0$ für jedes reelle $t$. Mit der Regel für die Varianz einer Summe und der Regel für affine Transformationen erhalten wir ein quadratisches Polynom in $t$,
@@ -249,7 +249,7 @@ Wo $g$ die Zahlengerade streckt, verteilt sich dieselbe Wahrscheinlichkeit über
 ![Variablentransformation. Ein Intervall der Breite $\Delta x$ unter $p_X$ (unten) geht durch $g$ in ein Intervall der Breite $\Delta y=g'(x)\,\Delta x$ unter $p_Y$ (links) über. Die beiden schattierten Flächen entsprechen derselben Wahrscheinlichkeit. Wo $g$ streckt ($\Delta y>\Delta x$), muss die Dichte $p_Y$ daher um den Faktor $|g'(x)|$ kleiner sein. Hier gilt $X\sim\mathcal N(0,1)$ und $Y=e^X$.](../img/mdl-prob-change-of-variables.svg)
 
 <!--en:08601335-->
-**Satz (Variablentransformation in einer Dimension).** *Die Zufallsvariable $X$ habe eine Dichte $p_X$, die auf einem offenen Intervall $I$ mit $P(X\in I)=1$ stetig ist. Die Abbildung $g:I\to\mathbb{R}$ sei stetig differenzierbar mit $g'\ne0$ auf $I$, sodass $g$ streng monoton und injektiv ist. Dann hat $Y=g(X)$ die Dichte*
+**Proposition (Variablentransformation in einer Dimension).** *Die Zufallsvariable $X$ habe eine Dichte $p_X$, die auf einem offenen Intervall $I$ mit $P(X\in I)=1$ stetig ist. Die Abbildung $g:I\to\mathbb{R}$ sei stetig differenzierbar mit $g'\ne0$ auf $I$, sodass $g$ streng monoton und injektiv ist. Dann hat $Y=g(X)$ die Dichte*
 
 <!--en:c5c32fc8-->
 *auf dem Intervall $g(I)$ und die Dichte $0$ außerhalb.*
@@ -267,7 +267,7 @@ Die Inversionsmethode ist eine Variablentransformation. Die Transformationsforme
 Ist $g$ nicht injektiv, so können mehrere Eingabewerte denselben Ausgabewert $y$ haben. Ihre Wahrscheinlichkeitsbeiträge addieren sich:
 
 <!--en:a4578f88-->
-Dies gilt für Werte $y$ mit endlich vielen Urbildern, an denen jeweils $g'(x)\ne0$ gilt. Für $Y=X^2$ und $y>0$ gilt an beiden Urbildern $\pm\sqrt y$ jeweils $|g'|=2\sqrt y$, also $p_Y(y)=[p_X(\sqrt y)+p_X(-\sqrt y)]/(2\sqrt y)$. Die Voraussetzung $g'\ne0$ ist wesentlich. Für die ReLU-Aktivierung gilt $g'=0$ auf der gesamten negativen Halbachse $(-\infty,0)$. Die gesamte dortige Wahrscheinlichkeitsmasse fällt auf den einen Punkt $0$. So entsteht ein Atom und die Verteilung lässt sich nicht allein durch eine Dichte beschreiben (siehe :exref:`ex_mdl-random-variables-rectified-gaussian`).
+Dies gilt für Werte $y$ mit endlich vielen Urbildern, an denen jeweils $g'(x)\ne0$ gilt. Für $Y=X^2$ und $y>0$ gilt an beiden Urbildern $\pm\sqrt y$ jeweils $|g'|=2\sqrt y$, also $p_Y(y)=[p_X(\sqrt y)+p_X(-\sqrt y)]/(2\sqrt y)$. Die Voraussetzung $g'\ne0$ ist wesentlich. Für die ReLU-Aktivierung gilt $g'=0$ auf der gesamten negativen Halbachse $(-\infty,0)$. Die gesamte dortige Wahrscheinlichkeitsmasse fällt auf den einen Punkt $0$. So entsteht ein Atom und die Verteilung lässt sich nicht allein durch eine Dichte beschreiben (siehe Übung :exref:`ex_mdl-random-variables-rectified-gaussian`).
 
 <!--en:de8b3d37-->
 Als Beispiel betrachten wir $X\sim\mathcal N(0,1)$ mit der Standardnormaldichte $p_X(x)=e^{-x^2/2}/\sqrt{2\pi}$ und setzen $Y=e^X$. Hier gilt $g^{-1}(y)=\log y$ und $|dg^{-1}/dy|=1/y$ für $y>0$. Die Variablentransformation liefert also die Dichte der *Lognormalverteilung*,
@@ -300,7 +300,7 @@ Sei nun $\mathbf Y=g(\mathbf X)$. Das Ereignis $\mathbf Y\in\mathcal D$ stimmt m
 Der Integrand auf der rechten Seite ist somit die Dichte von $\mathbf Y$:
 
 <!--en:72f6d9cf-->
-Die zweite Zeile nutzt $J_{g^{-1}}(\mathbf y)=J_g(\mathbf x)^{-1}$. Bei der Transformation eines Samples durch $g$ verringert sich seine Log-Dichte um den Logarithmus des lokalen Volumenfaktors. Wegen $\log|\det(J_2 J_1)| = \log|\det J_1| + \log|\det J_2|$ ziehen wir bei einer Verkettung von Abbildungen die Summe der logarithmierten Determinantenbeträge ab. Genau so berechnen *normalisierende Flüsse* (normalizing flows) exakte Likelihoods. Sie verketten invertierbare Schichten, deren logarithmierte Determinantenbeträge sich mit geringem Aufwand berechnen lassen :cite:`rezende2015variational`. In :numref:`sec_mdl-continuous-normalizing-flows` konstruieren wir einen solchen Fluss, dessen Schichten den Integrationsschritten einer Differentialgleichung entsprechen. In :exref:`ex_mdl-random-variables-affine-coupling` implementieren Sie selbst eine Kopplungsschicht.
+Die zweite Zeile nutzt $J_{g^{-1}}(\mathbf y)=J_g(\mathbf x)^{-1}$. Bei der Transformation eines Samples durch $g$ verringert sich seine Log-Dichte um den Logarithmus des lokalen Volumenfaktors. Wegen $\log|\det(J_2 J_1)| = \log|\det J_1| + \log|\det J_2|$ ziehen wir bei einer Verkettung von Abbildungen die Summe der logarithmierten Determinantenbeträge ab. Genau so berechnen *normalisierende Flüsse* (normalizing flows) exakte Likelihoods. Sie verketten invertierbare Schichten, deren logarithmierte Determinantenbeträge sich mit geringem Aufwand berechnen lassen :cite:`rezende2015variational`. In :numref:`sec_mdl-continuous-normalizing-flows` konstruieren wir einen solchen Fluss, dessen Schichten den Integrationsschritten einer Differentialgleichung entsprechen. In Übung :exref:`ex_mdl-random-variables-affine-coupling` implementieren Sie selbst eine Kopplungsschicht.
 
 <!--en:7014b062-->
 Ein letztes Beispiel liefert unser Dartwurf. Beschreiben wir den Auftreffpunkt in Polarkoordinaten durch den Abstand $R$ und den Winkel $\Theta$ gemäß $(x,y)=(r\cos\theta,r\sin\theta)$. Die Jacobi-Determinante dieser Abbildung von $(r,\theta)$ auf $(x,y)$ ist $\cos\theta\cdot r\cos\theta-(-r\sin\theta)\sin\theta=r$. Die multivariate Transformationsformel ergibt daher
@@ -364,7 +364,7 @@ Randdichten erhalten wir, indem wir nicht benötigte Variablen ausintegrieren. F
    :exlabel:`ex_mdl-random-variables-affine-coupling`
 
 <!--en:b526d670-->
-[Diskussionen](https://d2l.discourse.group/t/36880)
+[Diskussion](https://d2l.discourse.group/t/36880)
 
 <!--en:15cc7cd3-->
 Gemeinsame Verteilungen und Transformationen: Bedingen, Kovarianz und Jacobi-Matrizen<br>**Gemeinsame Dichten und Randdichten · bedingte Dichten als Schnittprofile · Satz von der totalen Varianz · optimaler MSE-Prädiktor · Kovarianz und Korrelation · Variablentransformation mit der Jacobi-Determinante**
@@ -465,7 +465,7 @@ Der **bedingte Erwartungswert** $\mathbb{E}[X \mid Y = y]$ ist der Schwerpunkt d
 [Varianz innerhalb der Streifen und zwischen den Streifen]{.kicker}
 
 <!--en:0b61eb6a-->
-- **Unerklärter Anteil (innerhalb):** $\mathbb{E}[\mathrm{Var}(X \mid Y)] = \mathbb{E}[X^2] - \mathbb{E}[(\mathbb{E}[X \mid Y])^2]$ misst die durchschnittliche Streuung, die innerhalb eines Schnitts $Y = y$ verbleibt.
+- **Unerklärter Anteil (innerhalb):** $\mathbb{E}[\mathrm{Var}(X \mid Y)] = \mathbb{E}[X^2] - \mathbb{E}[(\mathbb{E}[X \mid Y])^2]$ misst die mittlere Streuung, die innerhalb eines Schnitts $Y = y$ verbleibt.
 
 <!--en:08cb816c-->
 - **Erklärter Anteil (zwischen den Streifen):** $\mathrm{Var}(\mathbb{E}[X \mid Y]) = \mathbb{E}[(\mathbb{E}[X \mid Y])^2] - (\mathbb{E}[X])^2$ misst, wie stark die Mittelpunkte der Schnittprofile mit $Y$ variieren.
@@ -602,7 +602,7 @@ Für einen Zufallsvektor $\mathbf{X} = (X_1, \dots, X_n)^\top$ mit Mittelwertvek
 ::: {.slide title="Beispiel: Lognormalverteilung und naives Einsetzen"}
 
 <!--en:98f6229e-->
-[Warum der Jacobi-Faktor 1/y das Maximum verschiebt]{.kicker}
+[Warum der Betrag der Jacobi-Determinante 1/y das Maximum verschiebt]{.kicker}
 
 <!--en:42b21652-->
 - Sei $X \sim \mathcal{N}(0, 1)$ und $Y = e^X > 0$. Hier gilt $g^{-1}(y) = \log y$ und $\left|\frac{dg^{-1}}{dy}\right| = \frac{1}{y}$. Daraus folgt die Dichte der **Lognormalverteilung**:
@@ -646,7 +646,7 @@ Die kartesische Position $(x, y)$ des Dartpfeils durch die Polarkoordinaten $(r,
 ::: {.slide title="Verständnisfragen zu bedingten Verteilungen, Varianz und Jacobi-Determinanten"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:6486c975-->
 Drei Aufgaben zu gemeinsamen Verteilungen und zur Transformation von Dichten:

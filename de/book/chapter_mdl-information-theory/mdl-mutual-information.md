@@ -65,7 +65,7 @@ Wir können :eqref:`eq_mdl-mut_ent_def` auch zeilenweise lesen. Teilen wir Zähl
 In dieser Form misst die gegenseitige Information, wie weit die Beobachtung von $x$ die Verteilung von $Y$ im Mittel von ihrer Randverteilung verschiebt. Beim gekippten Bit hat jede der beiden bedingten Verteilungen, $(0.9,0.1)$ oder $(0.1,0.9)$, eine KL-Divergenz von $0.9\ln1.8+0.1\ln0.2=0.368$ Nat zur Randverteilung $(0.5,0.5)$. Diese asymmetrische Sichtweise bietet sich besonders an, wenn die Variablen verschiedene Rollen spielen, etwa als Eingabe und Ausgabe eines verrauschten Encoders. In :numref:`sec_mdl-information-bottleneck` greifen wir sie wieder auf.
 
 <!--en:48512817-->
-**Satz (Eigenschaften der gegenseitigen Information).** *Für jedes Paar $(X,Y)$ gilt $I(X;Y)=I(Y;X)\ge0$. Der Wert null wird genau dann erreicht, wenn $X$ und $Y$ unabhängig sind. Sind die beteiligten Entropien endlich, so gilt*
+**Proposition (Eigenschaften der gegenseitigen Information).** *Für jedes Paar $(X,Y)$ gilt $I(X;Y)=I(Y;X)\ge0$. Der Wert null wird genau dann erreicht, wenn $X$ und $Y$ unabhängig sind. Sind die beteiligten Entropien endlich, so gilt*
 
 <!--en:b650beb7-->
 **Beweis.** Vertauschen wir $X$ und $Y$, bleibt das Verhältnis in :eqref:`eq_mdl-mut_ent_def` unverändert. Damit ist die Symmetrie gezeigt. Die Nichtnegativität und die Bedingung für Gleichheit folgen aus der Gibbs-Ungleichung für $P_{X,Y}$ und $P_X \otimes P_Y$. Die KL-Divergenz ist nichtnegativ und verschwindet genau dann, wenn überall $p_{X,Y}(x,y) = p_X(x)\,p_Y(y)$ gilt. Das ist die Definition der Unabhängigkeit. Für die Entropiegleichungen zerlegen wir den Logarithmus des Verhältnisses in drei Terme und bilden die Erwartungswerte:
@@ -74,7 +74,7 @@ In dieser Form misst die gegenseitige Information, wie weit die Beobachtung von 
 Die beiden übrigen Formen folgen aus der Kettenregel in beiden Reihenfolgen, $H(X,Y) = H(Y) + H(X \mid Y)=H(X)+H(Y\mid X)$. $\blacksquare$
 
 <!--en:40bc1030-->
-Somit verrät $X$ genau so viel über $Y$ wie $Y$ über $X$. Die letzte Gleichung deutet die gegenseitige Information als Abnahme der Unsicherheit. Beobachten wir $X$, so sinkt die Überraschung in $Y$ von $H(Y)$ auf $H(Y\mid X)$, beim gekippten Bit also von $0.693$ auf $0.325$ Nat. Aus der Nichtnegativität folgt auch die Subadditivität $H(X,Y)\le H(X)+H(Y)$, mit Gleichheit nur bei Unabhängigkeit. Die Überraschung im Paar ist nie größer als die Summe der Überraschungen in den einzelnen Komponenten. :numref:`fig_mdl-mi-overlap` veranschaulicht diese Beziehungen. Jede Gleichung des Satzes gibt einen anderen Weg an, den Flächeninhalt der Überlappung abzulesen.
+Somit verrät $X$ genau so viel über $Y$ wie $Y$ über $X$. Die letzte Gleichung deutet die gegenseitige Information als Abnahme der Unsicherheit. Beobachten wir $X$, so sinkt die Überraschung in $Y$ von $H(Y)$ auf $H(Y\mid X)$, beim gekippten Bit also von $0.693$ auf $0.325$ Nat. Aus der Nichtnegativität folgt auch die Subadditivität $H(X,Y)\le H(X)+H(Y)$, mit Gleichheit nur bei Unabhängigkeit. Die Überraschung im Paar ist nie größer als die Summe der Überraschungen in den einzelnen Komponenten. :numref:`fig_mdl-mi-overlap` veranschaulicht diese Beziehungen. Jede Gleichung der Proposition gibt einen anderen Weg an, den Flächeninhalt der Überlappung abzulesen.
 
 <!--en:23273e6a-->
 ![Die gegenseitige Information $I(X;Y)$ als Überlappung der Entropien $H(X)$ und $H(Y)$. Die Sicheln entsprechen den bedingten Entropien $H(X\mid Y)$ und $H(Y\mid X)$, die Vereinigungsfläche der gemeinsamen Entropie $H(X,Y)$. Aus den Flächen lassen sich die drei gleichwertigen Ausdrücke für $I(X;Y)$ ablesen.](../img/mdl-it-mi-overlap.svg)
@@ -92,7 +92,7 @@ Beide Ausdrücke ergeben $0.3681$ Nat oder $0.531$ Bit. Eine Kopie, die in einem
 Bisher haben wir mit diskreten Tabellen gearbeitet. Die meisten Variablen im Deep Learning, etwa Aktivierungen, Gradienten und Einbettungen, sind jedoch stetig. Einen stetigen Fall können wir vollständig von Hand durchrechnen, nämlich die bivariate Normalverteilung. Sie dient uns als zweites durchgängiges Beispiel und bildet später die Grundlage für die Rate-Verzerrungs-Kurve und den Informationsflaschenhals (information bottleneck). Bei stetigen Dichten treten an die Stelle der diskreten Entropien die differentiellen Entropien $h$ aus :numref:`subsec_mdl-differential-entropy`. Diese können negativ sein und hängen von den Maßeinheiten ab. Die KL-Definition der gegenseitigen Information hat keinen dieser Nachteile. Die Herleitung über die Kettenregel setzt keine diskreten Variablen voraus. Daher gilt $I(X;Y)=h(X)+h(Y)-h(X,Y)=h(Y)-h(Y\mid X)$, sofern diese Größen endlich sind. Dabei bezeichnet $h(Y\mid X)$ die differentielle Entropie der bedingten Dichte $p(y\mid x)$, gemittelt über $x$.
 
 <!--en:e8e3b1c9-->
-**Satz (gegenseitige Information eines gaußschen Paares).** *Ist $(X, Y)$ bivariat normalverteilt mit Varianzen $\sigma_X^2,\sigma_Y^2>0$ und Korrelationskoeffizient $\rho$, wobei $\rho^2<1$ gilt, so folgt*
+**Proposition (gegenseitige Information eines gaußschen Paares).** *Ist $(X, Y)$ bivariat normalverteilt mit Varianzen $\sigma_X^2,\sigma_Y^2>0$ und Korrelationskoeffizient $\rho$, wobei $\rho^2<1$ gilt, so folgt*
 
 <!--en:66c57ba9-->
 **Beweis.** Wir verwenden $I(X;Y)=h(Y)-h(Y\mid X)$. Eine gaußsche Zufallsvariable mit Varianz $\sigma^2$ hat die differentielle Entropie $\tfrac12\log(2\pi e\sigma^2)$ (:numref:`subsec_mdl-gaussian-max-entropy`), also gilt $h(Y)=\tfrac12\log(2\pi e\sigma_Y^2)$. Bedingt auf $X=x$ bleibt $Y$ normalverteilt mit Varianz $\sigma_Y^2(1-\rho^2)$, unabhängig vom Wert von $x$. Das ist die Varianz des Residuums der besten linearen Vorhersage von $Y$ aus $X$. Bei einer bivariaten Normalverteilung ist dieses Residuum unabhängig von $X$ (:numref:`subsec_mdl-mvn-conditioning`). Daher gilt $h(Y\mid X)=\tfrac12\log\big(2\pi e\sigma_Y^2(1-\rho^2)\big)$, und die Differenz ergibt $-\tfrac12\log(1-\rho^2)$. $\blacksquare$
@@ -101,7 +101,7 @@ Bisher haben wir mit diskreten Tabellen gearbeitet. Die meisten Variablen im Dee
 Das Ergebnis hängt allein von $1-\rho^2$ ab, dem Anteil der Varianz von $Y$, den $X$ nicht erklärt. Die Maßeinheiten von $Y$ haben sich herausgekürzt. Hier zeigt sich erstmals die Koordinateninvarianz, die wir in :numref:`sec_mdl-mi-nonlinear-correlation` beweisen.
 
 <!--en:0c118726-->
-Für $\rho = 0$ sind die Variablen unabhängig und es gilt $I(X;Y) = 0$. Für $\rho \to \pm 1$ zieht sich die gemeinsame Dichte auf eine Gerade zusammen und $I(X;Y) \to \infty$. Zwischen diesen Extremen erhalten wir für $\rho = 0.5$ den Wert $0.144$ Nat, für $\rho = 0.9$ den Wert $0.830$ Nat und für $\rho = 0.99$ den Wert $1.959$ Nat. Die bivariate Normalverteilung mit standardnormalen Randverteilungen und $\rho=0.9$ begegnet uns in diesem Abschnitt mehrfach. Wir nennen sie das *gaußsche Paar mit $\rho=0.9$*.
+Für $\rho = 0$ sind die Variablen unabhängig und es gilt $I(X;Y) = 0$. Für $\rho \to \pm 1$ zieht sich die gemeinsame Dichte auf eine Gerade zusammen und $I(X;Y) \to \infty$. Zwischen diesen Extremen erhalten wir für $\rho = 0.5$ den Wert $0.144$ Nat, für $\rho = 0.9$ den Wert $0.830$ Nat und für $\rho = 0.99$ den Wert $1.959$ Nat. Die bivariate Normalverteilung mit der Standardnormalverteilung für beide Randverteilungen und $\rho=0.9$ begegnet uns in diesem Abschnitt mehrfach. Wir nennen sie das *gaußsche Paar mit $\rho=0.9$*.
 
 <!--en:4b21b2dd-->
 Wie der Grenzübergang $\rho \to \pm 1$ zeigt, kann die gegenseitige Information unendlich sein. Diesem Phänomen begegnen wir später zweimal, bei deterministischen Schichten eines neuronalen Netzes und beim Encoder des Informationsflaschenhalses. Gilt $Y=X$ für eine stetige Zufallsvariable $X$, so legt die Kenntnis von $X$ den Wert von $Y$ auf unendlich viele Dezimalstellen fest. Dasselbe gilt, wenn $Y$ eine deterministische Funktion von $X$ ist, die keinen einzelnen Wert mit positiver Wahrscheinlichkeit annimmt. Ist dagegen $Y$ diskret und hat endliche Entropie, so kann die gegenseitige Information nicht unendlich sein. Dann gilt $I(X;Y)=H(Y)-H(Y\mid X)\le H(Y)$ unabhängig von $X$, wobei $H(Y\mid X)$ die Entropie von $p(\cdot\mid x)$ über $x$ mittelt. Für standardnormalverteiltes $X$ enthält das Vorzeichen von $X$ beispielsweise genau $\ln 2$ Nat. Dieselbe obere Schranke begrenzt die Jensen-Shannon-Divergenz aus :numref:`sec_basic_gan` auf $\ln 2$. Wie dort gezeigt, entspricht sie der gegenseitigen Information zwischen einem Beispiel und dem binären Label, das dessen Quelle angibt.
@@ -134,7 +134,7 @@ Die punktweise gegenseitige Information ist ein klassisches Werkzeug der natürl
 Die absoluten Häufigkeiten täuschen hier. „the day“ ist mit Abstand das häufigste Paar ($168$ Vorkommen gegenüber $38$ für „new york“), weil *the* und *day* beide sehr häufig sind. Der folgende Code teilt jede gemeinsame Häufigkeit durch das Produkt der beiden Randhäufigkeiten. Er gibt die so berechnete PMI für vier Paare und die gegenseitige Information der gesamten Tabelle aus.
 
 <!--en:caa3d330-->
-Berücksichtigen wir die Randhäufigkeiten, stehen die tatsächlichen Kollokationen an der Spitze. „new york“ erreicht $1.52$ Nat und „machine learning“ $1.37$, das häufige Paar „the day“ dagegen nur $0.34$. Für „the york“ ist die PMI mit $-1.11$ Nat negativ. Das Paar tritt etwa ein Drittel so häufig auf, wie bei Unabhängigkeit zu erwarten wäre. Die gegenseitige Information der Tabelle beträgt $0.41$ Nat. Sie fasst zusammen, wie stark das erste Wort im Mittel die Wahl des zweiten einschränkt. Dieselbe Korrektur um die Randhäufigkeiten begegnet uns bei gelernten Worteinbettungen ([:numref:`sec_word2vec`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_word_embeddings`]{.content-visible when-profile="staging"}). Trainieren wir ein Skip-Gram-Modell darauf, beobachtete Paare benachbarter Wörter von $K$ zufälligen Paaren zu unterscheiden, so faktorisieren wir implizit die Matrix der verschobenen PMI-Werte, $\textrm{pmi}(x,y)-\log K$ :cite:`Levy.Goldberg.2014`. Dies leiten wir in Aufgabe :exref:`ex_mdl-mutual-information-negative-sampling-pmi` in :numref:`sec_mdl-mi-estimation` her.
+Berücksichtigen wir die Randhäufigkeiten, stehen die tatsächlichen Kollokationen an der Spitze. „new york“ erreicht $1.52$ Nat und „machine learning“ $1.37$, das häufige Paar „the day“ dagegen nur $0.34$. Für „the york“ ist die PMI mit $-1.11$ Nat negativ. Das Paar tritt etwa ein Drittel so häufig auf, wie bei Unabhängigkeit zu erwarten wäre. Die gegenseitige Information der Tabelle beträgt $0.41$ Nat. Sie fasst zusammen, wie stark das erste Wort im Mittel die Wahl des zweiten einschränkt. Dieselbe Korrektur um die Randhäufigkeiten begegnet uns bei gelernten Worteinbettungen ([:numref:`sec_word2vec`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_word_embeddings`]{.content-visible when-profile="staging"}). Trainieren wir ein Skip-Gram-Modell darauf, beobachtete Paare benachbarter Wörter von $K$ zufälligen Paaren zu unterscheiden, so faktorisieren wir implizit die Matrix der verschobenen PMI-Werte, $\textrm{pmi}(x,y)-\log K$ :cite:`Levy.Goldberg.2014`. Dies leiten wir in Übung :exref:`ex_mdl-mutual-information-negative-sampling-pmi` in :numref:`sec_mdl-mi-estimation` her.
 
 <!--en:84bb4f3c-->
 ### Gegenseitige Information und Korrelation
@@ -155,13 +155,13 @@ Das Paar teilt $1.141$ Nat. Dieser Wert liegt deutlich unter unserer gaußschen 
 Korrelation und gegenseitige Information unterscheiden sich in einem zweiten grundlegenden Punkt, ihrem Verhalten bei einem Koordinatenwechsel. Ob wir Temperatur in Fahrenheit statt in Celsius messen oder einen Preis auf einer logarithmischen Skala angeben, ändert nichts am Informationsgehalt der Variablen über andere Größen. Ein geeignetes Abhängigkeitsmaß sollte daher invariant bleiben.
 
 <!--en:c93a9b4c-->
-**Satz (Invarianz unter Reparametrisierung).** *Seien $\phi$ und $\psi$ invertierbare Abbildungen der Werte von $X$ beziehungsweise $Y$. Dann gilt $I(\phi(X);\psi(Y))=I(X;Y)$.*
+**Proposition (Invarianz unter Reparametrisierung).** *Seien $\phi$ und $\psi$ invertierbare Abbildungen der Werte von $X$ beziehungsweise $Y$. Dann gilt $I(\phi(X);\psi(Y))=I(X;Y)$.*
 
 <!--en:23df772b-->
-**Beweis.** Bei diskreten Variablen benennen invertierbare Abbildungen die Ergebnisse nur um. Die gemeinsame Verteilung von $(\phi(X), \psi(Y))$ weist den umbenannten Ergebnissen dieselben Wahrscheinlichkeiten zu wie die Verteilung von $(X, Y)$ den ursprünglichen. Die Summe in :eqref:`eq_mdl-mut_ent_def` bleibt daher unverändert. Für stetige Variablen beweisen wir hier den glatten Fall, um den Mechanismus zu zeigen. In :numref:`subsec_mdl-dpi` entfällt die Glattheitsannahme. Seien $\phi$ und $\psi$ stetig differenzierbar mit stetig differenzierbaren Umkehrabbildungen. Wir wechseln die Variablen gemäß $(x, y) \mapsto (\phi(x), \psi(y))$. Die gemeinsame Dichte des transformierten Paares an der Stelle $(\phi(x),\psi(y))$ ist $p_{X,Y}(x,y)\,|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$. Die beiden Randdichten erhalten die Faktoren $|\det D\phi(x)|^{-1}$ und $|\det D\psi(y)|^{-1}$. Diese Jacobi-Faktoren kürzen sich im Dichteverhältnis. Der Integrand in :eqref:`eq_mdl-mut_ent_def` hat daher an entsprechenden Punkten denselben Wert, und sein Erwartungswert bleibt unverändert. Ausnahmemengen mit Wahrscheinlichkeit null, etwa der Ursprung bei $x\mapsto x^3$, ändern das Integral nicht. $\blacksquare$
+**Beweis.** Bei diskreten Variablen benennen invertierbare Abbildungen die Ergebnisse nur um. Die gemeinsame Verteilung von $(\phi(X), \psi(Y))$ weist den umbenannten Ergebnissen dieselben Wahrscheinlichkeiten zu wie die Verteilung von $(X, Y)$ den ursprünglichen. Die Summe in :eqref:`eq_mdl-mut_ent_def` bleibt daher unverändert. Für stetige Variablen beweisen wir hier den glatten Fall, um den Mechanismus zu zeigen. In :numref:`subsec_mdl-dpi` entfällt die Glattheitsannahme. Seien $\phi$ und $\psi$ stetig differenzierbar mit stetig differenzierbaren Umkehrabbildungen. Wir wechseln die Variablen gemäß $(x, y) \mapsto (\phi(x), \psi(y))$. Die gemeinsame Dichte des transformierten Paares an der Stelle $(\phi(x),\psi(y))$ ist $p_{X,Y}(x,y)\,|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$. Die beiden Randdichten erhalten die Faktoren $|\det D\phi(x)|^{-1}$ und $|\det D\psi(y)|^{-1}$. Diese Faktoren aus der Jacobi-Determinante kürzen sich im Dichteverhältnis. Der Integrand in :eqref:`eq_mdl-mut_ent_def` hat daher an entsprechenden Punkten denselben Wert, und sein Erwartungswert bleibt unverändert. Ausnahmemengen mit Wahrscheinlichkeit null, etwa der Ursprung bei $x\mapsto x^3$, ändern das Integral nicht. $\blacksquare$
 
 <!--en:94da0b0b-->
-Der differentiellen Entropie fehlt diese Invarianz. Ihr Jacobi-Faktor hat keinen Gegenfaktor, mit dem er sich kürzen könnte. Deshalb hängt $h$ von den Maßeinheiten ab. Die Korrelation bleibt bis auf das Vorzeichen nur unter affinen Transformationen allgemein erhalten. Wenden wir etwa die invertierbare Abbildung $x\mapsto x^3$ auf die erste Koordinate des gaußschen Paares mit $\rho=0.9$ an, bleibt die gegenseitige Information bei $0.830$ Nat. Die Korrelation sinkt dagegen von $0.9$ auf $3\rho/\sqrt{15}=0.697$ (denn es gelten $\mathbb{E}[X^3Y]=3\rho$ und $\textrm{Var}(X^3)=15$ für standardnormalverteiltes $X$). Die gegenseitige Information fragt, ob zwei Variablen in *beliebigen* Koordinaten Information übereinander enthalten. Ob sie zufällig längs einer Geraden liegen, ist dabei unerheblich.
+Der differentiellen Entropie fehlt diese Invarianz. Der Faktor aus der Jacobi-Determinante hat bei ihr keinen Gegenfaktor, mit dem er sich kürzen könnte. Deshalb hängt $h$ von den Maßeinheiten ab. Die Korrelation bleibt bis auf das Vorzeichen nur unter affinen Transformationen allgemein erhalten. Wenden wir etwa die invertierbare Abbildung $x\mapsto x^3$ auf die erste Koordinate des gaußschen Paares mit $\rho=0.9$ an, bleibt die gegenseitige Information bei $0.830$ Nat. Die Korrelation sinkt dagegen von $0.9$ auf $3\rho/\sqrt{15}=0.697$ (denn es gelten $\mathbb{E}[X^3Y]=3\rho$ und $\textrm{Var}(X^3)=15$ für standardnormalverteiltes $X$). Die gegenseitige Information fragt, ob zwei Variablen in *beliebigen* Koordinaten Information übereinander enthalten. Ob sie zufällig längs einer Geraden liegen, ist dabei unerheblich.
 
 <!--en:49768418-->
 ## Verarbeitung und Vorhersage
@@ -200,7 +200,7 @@ In einem neuronalen Netz berechnet sich jede versteckte Schicht aus der darunter
 Drei Zufallsvariablen $X, Y, Z$ bilden eine *Markov-Kette*, geschrieben $X \to Y \to Z$, wenn $Z$ von $(X, Y)$ nur über $Y$ abhängt, also $p(z \mid x, y) = p(z \mid y)$ gilt. Genau diese Struktur hat eine schrittweise Verarbeitung. $Y$ entsteht aus $X$, etwa als Messung, Merkmalskarte oder versteckte Schicht. Anschließend berechnet sich $Z$ allein aus $Y$, gegebenenfalls unter erneutem Zufallseinfluss. Gleichwertig dazu sind $X$ und $Z$ bei gegebenem $Y$ bedingt unabhängig. Also gilt $I(X; Z \mid Y) = 0$.
 
 <!--en:0280bcdf-->
-**Satz (Datenverarbeitungsungleichung).** *Ist $X \to Y \to Z$ eine Markov-Kette und sind die beteiligten Entropien endlich, so gilt*
+**Proposition (Datenverarbeitungsungleichung).** *Ist $X \to Y \to Z$ eine Markov-Kette und sind die beteiligten Entropien endlich, so gilt*
 
 <!--en:62d792b6-->
 *mit Gleichheit genau dann, wenn $I(X; Y \mid Z) = 0$ gilt, also genau dann, wenn auch $X \to Z \to Y$ eine Markov-Kette ist* :cite:`Cover.Thomas.1999`.
@@ -221,16 +221,16 @@ Die Ungleichung beruht auf der Struktur der Markov-Kette. Beim Konditionieren au
 Für die beiden Kippvorgänge bestätigt $I(X; Z \mid Y) = 0$ numerisch die Markov-Eigenschaft. Beide Zerlegungen von $I(X; Y, Z)$ nach der Kettenregel ergeben $0.3681$ Nat. Beim exklusiven Oder erhöht die Konditionierung auf $Z$ die gegenseitige Information zwischen $X$ und $Y$ von $0$ auf die vollen $\ln2=0.693$ Nat eines Bits.
 
 <!--en:e556ae03-->
-Wann geht bei der Verarbeitung überhaupt keine Information verloren? Nach dem Satz gilt Gleichheit genau dann, wenn auch $X\to Z\to Y$ eine Markov-Kette ist. Dann bewahrt $Z$ alles, was $Y$ über $X$ verrät. Eine invertierbare Transformation $Z=g(Y)$ leistet das immer, weil sich $Y$ aus $Z$ zurückgewinnen lässt. Eine Abbildung darf aber auch einen Teil von $Y$ verwerfen, ohne Information über $X$ zu verlieren, sofern das Verworfene keinen Bezug zu $X$ hat. So bewahrt die Anzahl der Kopfwürfe alles, was eine Folge von Münzwürfen über die Kopfwahrscheinlichkeit verrät. Die Reihenfolge der Würfe enthält keine Information darüber. Jede Zusammenfassung $T(Y)$ mit dieser Eigenschaft heißt *suffiziente Statistik* (sufficient statistic). Dabei hängt $p(x \mid y)$ von $y$ nur über $T(y)$ ab, und daher gilt $I(X;T(Y))=I(X;Y)$. Die suffizienten Statistiken einer Exponentialfamilie (:numref:`sec_mdl-exponential-family`) sind genau solche Zusammenfassungen. Dabei übernimmt $Y$ die Rolle der Daten und $X$ die des Parameters $\theta$ (mit einer A-priori-Verteilung, damit $I(\theta;Y)$ wohldefiniert ist).
+Wann geht bei der Verarbeitung überhaupt keine Information verloren? Nach der Proposition gilt Gleichheit genau dann, wenn auch $X\to Z\to Y$ eine Markov-Kette ist. Dann bewahrt $Z$ alles, was $Y$ über $X$ verrät. Eine invertierbare Transformation $Z=g(Y)$ leistet das immer, weil sich $Y$ aus $Z$ zurückgewinnen lässt. Eine Abbildung darf aber auch einen Teil von $Y$ verwerfen, ohne Information über $X$ zu verlieren, sofern das Verworfene keinen Bezug zu $X$ hat. So bewahrt die Anzahl der Kopfwürfe alles, was eine Folge von Münzwürfen über die Kopfwahrscheinlichkeit verrät. Die Reihenfolge der Würfe enthält keine Information darüber. Jede Zusammenfassung $T(Y)$ mit dieser Eigenschaft heißt *suffiziente Statistik* (sufficient statistic). Dabei hängt $p(x \mid y)$ von $y$ nur über $T(y)$ ab, und daher gilt $I(X;T(Y))=I(X;Y)$. Die suffizienten Statistiken einer Exponentialfamilie (:numref:`sec_mdl-exponential-family`) sind genau solche Zusammenfassungen. Dabei übernimmt $Y$ die Rolle der Daten und $X$ die des Parameters $\theta$ (mit einer A-priori-Verteilung, damit $I(\theta;Y)$ wohldefiniert ist).
 
 <!--en:68b7cba0-->
-Die Datenverarbeitungsungleichung selbst setzt weder endliche Entropien noch Dichten voraus. Die gegenseitige Information ist eine KL-Divergenz, und keine zufällige oder deterministische Abbildung der Daten kann eine KL-Divergenz erhöhen. In :numref:`subsec_mdl-f-div-data-processing` finden wir den Beweis für abzählbare Mengen, die Aussage gilt aber allgemein. Aufgabe :exref:`ex_mdl-mutual-information-dpi-from-f-divergence` nutzt dies für einen allgemeinen Beweis der Ungleichung. Wenden wir sie einmal auf eine invertierbare Abbildung und einmal auf deren Umkehrabbildung an, erhalten wir auch die Invarianz unter Reparametrisierung aus :numref:`sec_mdl-mi-nonlinear-correlation` ohne Glattheitsannahme.
+Die Datenverarbeitungsungleichung selbst setzt weder endliche Entropien noch Dichten voraus. Die gegenseitige Information ist eine KL-Divergenz, und keine zufällige oder deterministische Abbildung der Daten kann eine KL-Divergenz erhöhen. In :numref:`subsec_mdl-f-div-data-processing` finden wir den Beweis für abzählbare Mengen, die Aussage gilt aber allgemein. Übung :exref:`ex_mdl-mutual-information-dpi-from-f-divergence` nutzt dies für einen allgemeinen Beweis der Ungleichung. Wenden wir sie einmal auf eine invertierbare Abbildung und einmal auf deren Umkehrabbildung an, erhalten wir auch die Invarianz unter Reparametrisierung aus :numref:`sec_mdl-mi-nonlinear-correlation` ohne Glattheitsannahme.
 
 <!--en:2e54e127-->
-Bei tiefen Netzen lässt sich die Datenverarbeitungsungleichung leicht missverstehen. Die Schichten eines Netzes bilden eine Markov-Kette $X \to Z_1 \to Z_2 \to \cdots$. Daher kann $I(X; Z_\ell)$ mit der Tiefe $\ell$ nicht zunehmen. Bis zum Ende dieses Teils bezeichnet $Y$ nun das vorherzusagende Label anstelle der mittleren Variablen einer Kette. Alles, was das Netz über das Label weiß, erreicht es über die Eingabe. Daher ist auch $Y \to X \to Z_1 \to Z_2 \to \cdots$ eine Markov-Kette, und auch $I(Y; Z_\ell)$ kann mit $\ell$ nicht zunehmen. Keine Architektur kann Information über das Label erzeugen, die der Eingabe fehlt. Keine spätere Schicht kann Information zurückgewinnen, die eine frühere verworfen hat.
+Bei tiefen Netzen lässt sich die Datenverarbeitungsungleichung leicht missverstehen. Die Schichten eines Netzes bilden eine Markov-Kette $X \to Z_1 \to Z_2 \to \cdots$. Daher kann $I(X; Z_\ell)$ mit der Tiefe $\ell$ nicht zunehmen. Bis zum Ende dieses Teils bezeichnet $Y$ nun das Label für die Vorhersage anstelle der mittleren Variablen einer Kette. Alles, was das Netz über das Label weiß, erreicht es über die Eingabe. Daher ist auch $Y \to X \to Z_1 \to Z_2 \to \cdots$ eine Markov-Kette, und auch $I(Y; Z_\ell)$ kann mit $\ell$ nicht zunehmen. Keine Architektur kann Information über das Label erzeugen, die der Eingabe fehlt. Keine spätere Schicht kann Information zurückgewinnen, die eine frühere verworfen hat.
 
 <!--en:d40c7a80-->
-Daraus folgt *nicht*, dass Tiefe nutzlos ist. Versteckte Schichten ordnen die vorhandene Information über das Label so um, dass eine einfache letzte Schicht sie auslesen kann, ohne dass Information hinzukommt. Sei das Label $Y$ ein gleichverteiltes Bit und die Eingabe $X \in \mathbb{R}^2$ gleichverteilt auf dem Kreis mit Radius $1$ für $Y=0$ und auf dem Kreis mit Radius $2$ für $Y=1$. Die Eingabe bestimmt das Label exakt, also gilt $I(Y;X)=\ln2$. Dennoch trennt keine Gerade zwei konzentrische Kreise. Der beste lineare Klassifikator legt seine Entscheidungsgrenze tangential an den inneren Kreis. Er klassifiziert diesen vollständig korrekt und ebenso das Drittel des äußeren Kreises jenseits der Geraden. Seine Genauigkeit beträgt $2/3$. Bilden wir nun ein einziges nichtlineares Merkmal $Z=\|X\|^2$. Es nimmt nur die Werte $1$ und $4$ an. Eine Schwelle dazwischen klassifiziert jeden Punkt korrekt, obwohl $I(Y;Z)=\ln2$ nicht größer ist als $I(Y;X)$. Die Transformation hat keine Information hinzugefügt, aber die gesamte Information linear auslesbar gemacht. Aufgabe :exref:`ex_mdl-mutual-information-usable-information` formalisiert einen Begriff der nutzbaren Information, der nur erfasst, was eine eingeschränkte Familie von Klassifikatoren auslesen kann.
+Daraus folgt *nicht*, dass Tiefe nutzlos ist. Versteckte Schichten ordnen die vorhandene Information über das Label so um, dass eine einfache letzte Schicht sie auslesen kann, ohne dass Information hinzukommt. Sei das Label $Y$ ein gleichverteiltes Bit und die Eingabe $X \in \mathbb{R}^2$ gleichverteilt auf dem Kreis mit Radius $1$ für $Y=0$ und auf dem Kreis mit Radius $2$ für $Y=1$. Die Eingabe bestimmt das Label exakt, also gilt $I(Y;X)=\ln2$. Dennoch trennt keine Gerade zwei konzentrische Kreise. Der beste lineare Klassifikator legt seine Entscheidungsgrenze tangential an den inneren Kreis. Er klassifiziert diesen vollständig korrekt und ebenso das Drittel des äußeren Kreises jenseits der Geraden. Seine Genauigkeit beträgt $2/3$. Bilden wir nun ein einziges nichtlineares Merkmal $Z=\|X\|^2$. Es nimmt nur die Werte $1$ und $4$ an. Eine Schwelle dazwischen klassifiziert jeden Punkt korrekt, obwohl $I(Y;Z)=\ln2$ nicht größer ist als $I(Y;X)$. Die Transformation hat keine Information hinzugefügt, aber die gesamte Information linear auslesbar gemacht. Übung :exref:`ex_mdl-mutual-information-usable-information` formalisiert einen Begriff der nutzbaren Information, der nur erfasst, was eine eingeschränkte Familie von Klassifikatoren auslesen kann.
 
 <!--en:1ad93300-->
 Für die Eingabekette $X \to Z_1 \to Z_2 \to \cdots$ ist noch eine Besonderheit zu beachten. Bei einer deterministischen Schicht gilt $H(Z_\ell\mid X)=0$. Ist die Repräsentation diskret oder quantisiert, so reduziert sich $I(X;Z_\ell)$ auf die Entropie $H(Z_\ell)$. Ist sie stetig, so ist $I(X;Z_\ell)$ in der Regel unendlich (:numref:`subsec_mdl-mi-gaussian`). Als Maß dafür, wie viel eine Schicht über ihre Eingabe bewahrt, ist $I(X;Z_\ell)$ daher nur aussagekräftig, wenn die Schicht Rauschen hinzufügt oder eine diskrete Ausgabe erzeugt.
@@ -242,7 +242,7 @@ Für die Eingabekette $X \to Z_1 \to Z_2 \to \cdots$ ist noch eine Besonderheit 
 Genaue Vorhersagen erfordern gegenseitige Information. Erreicht ein Klassifikator eine Fehlerrate von $5\%$ bei $1{,}000$ Klassen, so muss seine Eingabe den größten Teil der Entropie des Labels enthalten. Die Fano-Ungleichung gibt an, wie viel genau erforderlich ist.
 
 <!--en:cefdef4c-->
-**Satz (Fano-Ungleichung).** *Sei $Y$ eine Variable mit Werten in einer Menge von $k$ Elementen. Sei $\hat Y=g(X)$ eine beliebige Schätzung von $Y$ aus $X$ mit Werten in derselben Menge und $P_e=P(\hat Y\ne Y)$ ihre Fehlerwahrscheinlichkeit. Dann gilt*
+**Proposition (Fano-Ungleichung).** *Sei $Y$ eine Variable mit Werten in einer Menge von $k$ Elementen. Sei $\hat Y=g(X)$ eine beliebige Schätzung von $Y$ aus $X$ mit Werten in derselben Menge und $P_e=P(\hat Y\ne Y)$ ihre Fehlerwahrscheinlichkeit. Dann gilt*
 
 <!--en:37450ab4-->
 Die linke Seite lässt sich als Kodierungsaufwand für die Korrektur der Schätzung $\hat Y$ deuten. Es kostet $H_b(P_e)$ Nat, anzugeben, ob $\hat Y$ falsch ist. Im Fehlerfall (mit Wahrscheinlichkeit $P_e$) genügen höchstens $\log(k-1)$ Nat, um unter den übrigen $k-1$ Labels das richtige zu bezeichnen. Wer Schätzung und Korrektur kennt, kennt $Y$ genau. Die Korrektur kostet also mindestens so viel wie die Unsicherheit über $Y$, die bei bekanntem $\hat Y$ verbleibt. Nach der Datenverarbeitungsungleichung ist diese mindestens so groß wie die Unsicherheit bei bekanntem $X$.
@@ -281,7 +281,7 @@ Eine Fehlerrate von $5\%$ erfordert mindestens $6.36$ der $6.91$ Nat an Labelent
 Die Fano-Ungleichung liefert aus der Fehlerrate einer Klassifikation eine untere Schranke für die gegenseitige Information. Ein Sprachmodell wird jedoch kaum anhand der Fehlerrate seiner eindeutigen Entscheidungen bewertet. Wie bei fast jedem mittels Maximum-Likelihood trainierten Modell gibt man seinen Kreuzentropieverlust an. Auch dieser Verlust liefert eine untere Schranke für die gegenseitige Information. Der Beweis benötigt nur drei Zeilen.
 
 <!--en:e01c2f93-->
-**Satz (Informationsnachweis durch den Verlust).** *Sei $q(y\mid x)$ ein beliebiges Modell für das Label bei gegebener Eingabe mit Kreuzentropieverlust $L=\mathbb{E}[-\log q(Y\mid X)]$ unter $P_{X,Y}$. Dann gilt*
+**Proposition (Informationsnachweis durch den Verlust).** *Sei $q(y\mid x)$ ein beliebiges Modell für das Label bei gegebener Eingabe mit Kreuzentropieverlust $L=\mathbb{E}[-\log q(Y\mid X)]$ unter $P_{X,Y}$. Dann gilt*
 
 <!--en:00387ed3-->
 *und für $k$ gleich wahrscheinliche Klassen gilt $I(X;Y)\ge\log k-L$.*
@@ -296,7 +296,7 @@ Der Verlust auf zurückgehaltenen Testdaten schätzt $L$. Daher liefert der Test
 Die Schranke ist genau dann scharf, wenn $q(y\mid x)$ mit der wahren bedingten Verteilung $p(y\mid x)$ übereinstimmt. Sagt ein Modell beim gekippten Bit $\hat Y=X$ mit Konfidenz $c$ vorher, beträgt sein erwarteter Verlust $L=-0.9\log c-0.1\log(1-c)$. Wir berechnen ihn im Folgenden für vier Konfidenzniveaus.
 
 <!--en:b5bf877e-->
-Nur das kalibrierte Modell ($c=0.9$) weist die vollen $0.368$ Nat nach. Ein zu selbstsicheres Modell ($c=0.99$) erleidet bei jedem Fehler einen hohen Verlust und weist nur $0.22$ Nat nach. Ein zu vorsichtiges Modell ($c=0.6$) weist $0.14$ Nat nach. Die Klassenvorhersagen sind jedoch bei allen vier Modellen gleich, und alle irren sich in $10\%$ der Fälle. Die Fano-Ungleichung berücksichtigt nur die Fehlerrate und weist für jedes Modell die vollen $0.368$ Nat nach. Der Kreuzentropieverlust berücksichtigt auch die vorhergesagten Wahrscheinlichkeiten und bestraft Fehlkalibrierung. Beide Ergebnisse beschränken dieselbe bedingte Entropie $H(Y\mid X)$ nach oben, einmal über die Fehlerrate und einmal über den Verlust. Aus jeder oberen Schranke folgt eine untere Schranke für $I(X;Y)$. Der Zusammenhang ist sogar noch enger. Aufgabe :exref:`ex_mdl-mutual-information-certificate-and-fano` zeigt, dass die Fano-Schranke selbst der Informationsnachweis aus dem Verlust eines bestimmten Modells ist. Ein gut kalibrierter Klassifikator, der weiß, wann er unsicher ist, kann eine echt größere Schranke nachweisen.
+Nur das kalibrierte Modell ($c=0.9$) weist die vollen $0.368$ Nat nach. Ein zu selbstsicheres Modell ($c=0.99$) erleidet bei jedem Fehler einen hohen Verlust und weist nur $0.22$ Nat nach. Ein zu vorsichtiges Modell ($c=0.6$) weist $0.14$ Nat nach. Die Klassenvorhersagen sind jedoch bei allen vier Modellen gleich, und alle irren sich in $10\%$ der Fälle. Die Fano-Ungleichung berücksichtigt nur die Fehlerrate und weist für jedes Modell die vollen $0.368$ Nat nach. Der Kreuzentropieverlust berücksichtigt auch die vorhergesagten Wahrscheinlichkeiten und bestraft Fehlkalibrierung. Beide Ergebnisse beschränken dieselbe bedingte Entropie $H(Y\mid X)$ nach oben, einmal über die Fehlerrate und einmal über den Verlust. Aus jeder oberen Schranke folgt eine untere Schranke für $I(X;Y)$. Der Zusammenhang ist sogar noch enger. Übung :exref:`ex_mdl-mutual-information-certificate-and-fano` zeigt, dass die Fano-Schranke selbst der Informationsnachweis aus dem Verlust eines bestimmten Modells ist. Ein gut kalibrierter Klassifikator, der weiß, wann er unsicher ist, kann eine echt größere Schranke nachweisen.
 
 <!--en:a19060e9-->
 ## Kommunikation und Kompression
@@ -320,7 +320,7 @@ Für den Kanal, auf dem Bits kippen, den *binären symmetrischen Kanal* (binary 
 und die gleichverteilte Eingabe erreicht diesen Wert. Bei $\delta=0.1$ erhalten wir wieder die $0.368$ Nat unseres gekippten Bits, dessen Eingabe bereits gleichverteilt war. Bei zwei Leitungen in Reihe ($\delta=0.26$) sinkt die Kapazität auf $0.120$ Nat. Bei $\delta=\tfrac12$ ist die Ausgabe von der Eingabe unabhängig und die Kapazität verschwindet. Bei $\delta=1$ erreicht die Kapazität wieder die vollen $\ln2$ Nat. Weiß der Empfänger, dass jedes Bit invertiert wird, kann er es wieder umkehren. Rauschen zerstört Information nur in dem Maße, in dem es für den Empfänger unvorhersehbar ist. Der folgende Code variiert zunächst die Eingabeverteilung für den Kanal mit $\delta=0.1$ und anschließend die Kippwahrscheinlichkeit $\delta$ bei gleichverteilter Eingabe.
 
 <!--en:fd72b7d0-->
-Eine Eingabe, die eine $1$ nur in $10\%$ der Fälle sendet, bietet nur $H_b(0.1)=0.325$ Nat und überträgt davon $0.146$. Das sind zwei Fünftel dessen, was die gleichverteilte Eingabe erreicht. Links in :numref:`fig_mdl-it-capacity-rd` sehen wir die Kapazität als Funktion von $\delta$. Auch neuronale Netze enthalten Kanäle. Dropout löscht ein Merkmal mit Wahrscheinlichkeit $\alpha$ und lässt es andernfalls passieren. Aufgabe :exref:`ex_mdl-information-theory-binary-channels` zeigt, dass ein binäres Merkmal auf diesem Weg höchstens $(1-\alpha)\ln2$ Nat übertragen kann.
+Eine Eingabe, die eine $1$ nur in $10\%$ der Fälle sendet, bietet nur $H_b(0.1)=0.325$ Nat und überträgt davon $0.146$. Das sind zwei Fünftel dessen, was die gleichverteilte Eingabe erreicht. Links in :numref:`fig_mdl-it-capacity-rd` sehen wir die Kapazität als Funktion von $\delta$. Auch neuronale Netze enthalten Kanäle. Dropout löscht ein Merkmal mit Wahrscheinlichkeit $\alpha$ und lässt es andernfalls passieren. Übung :exref:`ex_mdl-information-theory-binary-channels` zeigt, dass ein binäres Merkmal auf diesem Weg höchstens $(1-\alpha)\ln2$ Nat übertragen kann.
 
 <!--en:f3270016-->
 ![Shannons zwei Kurven für Übertragung und Kompression, in Nat. Links die Kapazität $C=\ln2-H_b(\delta)$ des binären symmetrischen Kanals. Markiert sind das gekippte Bit ($\delta=0.1$) und die beiden Kippvorgänge in Folge ($\delta=0.26$). Ein Kanal mit Kippwahrscheinlichkeit $1/2$ überträgt keine Information. Kippt das Bit immer, überträgt er die vollen $\ln2$. Rechts die gaußsche Rate-Verzerrungs-Funktion für eine Quelle mit Varianz $\sigma_X^2=1$. Die Rate divergiert für $D\to0$ und erreicht null, sobald $D$ die Quellenvarianz erreicht.](../img/mdl-it-capacity-rd.svg)
@@ -338,7 +338,7 @@ Eine engere Verzerrungsschranke verlangt mehr Information. Shannons Rate-Verzerr
 In der Praxis ist es meist einfacher, die feste Nebenbedingung für die Verzerrung durch einen Strafterm zu ersetzen. Dazu minimieren wir $I(X;\hat X)+\lambda\,\mathbb{E}[d(X,\hat X)]$ über alle Encoder für einen Multiplikator $\lambda>0$. Jeder Encoder entspricht einem Punkt in der Verzerrungs-Raten-Ebene auf oder oberhalb der Kurve $R(D)$. Die Zielfunktion mit Strafterm ist auf Geraden der Steigung $-\lambda$ konstant. Da $R(D)$ konvex ist, liegt das Minimum dort, wo eine Gerade mit Steigung $-\lambda$ die Kurve von unten berührt. Ein größerer Wert von $\lambda$ führt zu geringerer Verzerrung bei höherer Rate. Der Informationsflaschenhals in :numref:`sec_mdl-information-bottleneck` verwendet genau diese Lagrange-Form.
 
 <!--en:db6dcac7-->
-**Satz (gaußsche Rate-Verzerrungs-Funktion).** *Für eine Quelle $X\sim\mathcal N(0,\sigma_X^2)$ mit quadratischem Fehler $d(x,\hat x)=(x-\hat x)^2$ gilt*
+**Proposition (gaußsche Rate-Verzerrungs-Funktion).** *Für eine Quelle $X\sim\mathcal N(0,\sigma_X^2)$ mit quadratischem Fehler $d(x,\hat x)=(x-\hat x)^2$ gilt*
 
 <!--en:32b03cfb-->
 Lösen wir diese Formel nach der Verzerrung auf, ergibt sich $D=\sigma_X^2 e^{-2R}$. Jedes zusätzliche Bit an Rate ($\ln2$ Nat) senkt den quadratischen Fehler auf ein Viertel.
@@ -356,7 +356,7 @@ Nun benötigen wir noch einen Encoder, der diese Schranke für $D<\sigma_X^2$ er
 Rekonstruieren wir nun $X$ mit dem bedingten Mittelwert $\hat X=\mathbb{E}[X\mid Z]=Z/(1+\sigma^2)$. Das ist die optimale lineare Regression von $X$ auf $Z$ mit Steigung $\textrm{Cov}(X,Z)/\textrm{Var}(Z)$. Ihr mittlerer quadratischer Fehler entspricht der bedingten Varianz $D=1-1/(1+\sigma^2)=\sigma^2/(1+\sigma^2)$, die das gesamte Intervall $(0,1)$ durchläuft, wenn wir $\sigma$ variieren. Da $\hat X$ aus $Z$ durch invertierbare Skalierung hervorgeht, gilt $I(X;\hat X)=\tfrac12\log(1+\sigma^{-2})=\tfrac12\log(1/D)$. Für eine allgemeine Varianz $\sigma_X^2$ skalieren wir $X$ und $\hat X$ entsprechend. $\blacksquare$
 
 <!--en:b7a7aa6a-->
-Der Encoder aus dem Beweis, der ein Signal mit unabhängigem gaußschem Rauschen überlagert, heißt *gaußscher Kanal* mit Signal-Rausch-Verhältnis $\sigma^{-2}$. Seine Kapazität beträgt :eqref:`eq_mdl-gaussian-channel` (Aufgabe :exref:`ex_mdl-mutual-information-gaussian-channel`). Das schrittweise Hinzufügen von Rauschen im Vorwärtsprozess eines Diffusionsmodells (:numref:`chap_diffusion`) ist genau so ein Kanal. Unabhängig von der Datenverteilung enthält eine bis zum Signal-Rausch-Verhältnis $s$ verrauschte Koordinate höchstens $\tfrac12\log(1+s)$ Nat über ihren unverrauschten Wert. Der folgende Code simuliert diesen Encoder für eine Million Samples bei $\sigma^2=1/9$, $1$ und $3$ (entsprechend $D=0.1$, $0.5$ und $0.75$) und überprüft seinen quadratischen Fehler.
+Der Encoder aus dem Beweis, der ein Signal mit unabhängigem gaußschem Rauschen überlagert, heißt *gaußscher Kanal* mit Signal-Rausch-Verhältnis $\sigma^{-2}$. Seine Kapazität beträgt :eqref:`eq_mdl-gaussian-channel` (Übung :exref:`ex_mdl-mutual-information-gaussian-channel`). Das schrittweise Hinzufügen von Rauschen im Vorwärtsprozess eines Diffusionsmodells (:numref:`chap_diffusion`) ist genau so ein Kanal. Unabhängig von der Datenverteilung enthält eine bis zum Signal-Rausch-Verhältnis $s$ verrauschte Koordinate höchstens $\tfrac12\log(1+s)$ Nat über ihren unverrauschten Wert. Der folgende Code simuliert diesen Encoder für eine Million Ziehungen bei $\sigma^2=1/9$, $1$ und $3$ (entsprechend $D=0.1$, $0.5$ und $0.75$) und überprüft seinen quadratischen Fehler.
 
 <!--en:e0c725cf-->
 Die empirischen quadratischen Fehler stimmen bis auf wenige Tausendstel mit $D$ überein. Eine Verzerrung von $D=0.1$ kostet $1.15$ Nat pro Quellenwert, $D=0.5$ kostet $0.35$ Nat (ein halbes Bit) und $D=0.75$ kostet $0.14$ Nat.
@@ -386,7 +386,7 @@ Dabei bezeichnet $I(X;Z)$ die Rate, also die Information, die die Repräsentatio
 Der Multiplikator $\beta$ steuert diese Abwägung. Seine beiden Extremfälle sind leicht zu verstehen. Für $\beta\le1$ ist es optimal, nichts zu bewahren. Nach der obigen Ungleichung gilt $I(X;Z)-\beta I(Y;Z)\ge(1-\beta)\,I(X;Z)\ge0$, und ein konstanter Encoder, der $X$ vollständig ignoriert, erreicht $I(X;Z)=I(Y;Z)=0$. Ist der konstante Encoder optimal, sagen wir, der Flaschenhals *kollabiert*. Für große Werte von $\beta$ dominiert dagegen der Labelterm. Der Encoder bewahrt dann alles, was zur Vorhersage von $Y$ beiträgt. In diesem Grenzfall nähert sich $I(Y;Z)$ seiner oberen Schranke $I(X;Y)$ und die Repräsentation einer *minimal suffizienten Statistik*. Das ist die gröbste Zusammenfassung von $X$, mit der sich $Y$ noch genauso gut vorhersagen lässt wie mit $X$ selbst. Ist der Encoder wie jedes neuronale Netz auf eine parametrische Familie beschränkt, erreicht er diese Schranke möglicherweise nicht.
 
 <!--en:b183f06e-->
-**Satz (der Informationsflaschenhals als Rate-Verzerrungs-Problem).** *Ist $Y\to X\to Z$ eine Markov-Kette, so gilt*
+**Proposition (der Informationsflaschenhals als Rate-Verzerrungs-Problem).** *Ist $Y\to X\to Z$ eine Markov-Kette, so gilt*
 
 <!--en:7ed4580c-->
 **Beweis.** Wir zerlegen $I(Y;X,Z)$ mit der Kettenregel in beiden Reihenfolgen und erhalten $I(Y;Z)+I(Y;X\mid Z)=I(Y;X)+I(Y;Z\mid X)$. Aus der Markov-Eigenschaft folgt $I(Y;Z\mid X)=0$. Schreiben wir die verbleibende bedingte gegenseitige Information in KL-Form, so ergibt sich $I(Y;X\mid Z)=\mathbb{E}_{(x,z)}\big[D_{\textrm{KL}}(p(y\mid x,z)\,\|\,p(y\mid z))\big]$. Wegen der Markov-Eigenschaft vereinfacht sich $p(y\mid x,z)$ zu $p(y\mid x)$. $\blacksquare$
@@ -413,7 +413,7 @@ Um diese Abwägung direkt darzustellen, schreiben wir $u=I(X;Z)$ für die Rate (
 Die Ableitung fällt monoton von $\rho^2$ bei $u=0$ gegen $0$. Die Kurve ist also streng konkav. Im Ursprung hat sie die Steigung $\rho^2=0.81$. Das erste Nat an Eingabeinformation liefert höchstens $0.81$ Nat an Information über das Label. Jedes weitere Nat trägt weniger bei, während sich $I(Y;Z)$ dem Wert $I(X;Y)$ nähert. Wie :citet:`Chechik.Globerson.Tishby.ea.2005` bewiesen haben, kann für ein gaußsches Paar kein linearer oder nichtlinearer Encoder diese Kurve übertreffen. Sie ist damit die exakte optimale Grenzkurve. Wir verwenden dieses Ergebnis ohne Beweis. Für jedes gewählte $\beta$ legt der Minimierer der Lagrange-Funktion einen einzelnen *Arbeitspunkt* (operating point) auf der Grenzkurve fest.
 
 <!--en:4390507e-->
-**Satz (Arbeitspunkt und Kollaps).** *Beim gaußschen Informationsflaschenhals mit $\rho^2<1$ ist die Lagrange-Funktion $u-\beta\,I(Y;Z)$ konvex in $u$. Ihre Ableitung beträgt $1-\beta\rho^2$ bei $u=0$. Für $\beta\le1/\rho^2$ liegt das Minimum bei $u=0$, dem konstanten Encoder. Für $\beta>1/\rho^2$ lauten der Minimierer und die zugehörige Information über das Label*
+**Proposition (Arbeitspunkt und Kollaps).** *Beim gaußschen Informationsflaschenhals mit $\rho^2<1$ ist die Lagrange-Funktion $u-\beta\,I(Y;Z)$ konvex in $u$. Ihre Ableitung beträgt $1-\beta\rho^2$ bei $u=0$. Für $\beta\le1/\rho^2$ liegt das Minimum bei $u=0$, dem konstanten Encoder. Für $\beta>1/\rho^2$ lauten der Minimierer und die zugehörige Information über das Label*
 
 <!--en:bb9b312d-->
 **Beweis.** Da $I(Y;Z)$ konkav in $u$ ist, ist die Lagrange-Funktion $u-\beta I(Y;Z)$ konvex mit Ableitung $1-\beta\rho^2/(\rho^2+(1-\rho^2)e^{2u})$. Bei $u=0$ beträgt diese Ableitung $1-\beta\rho^2$. Für $\beta\rho^2\le1$ ist sie bei $u=0$ nichtnegativ und wächst streng monoton. Daher liegt das Minimum über $u\ge0$ bei $u=0$. Andernfalls setzen wir die Ableitung gleich null und erhalten $\rho^2+(1-\rho^2)e^{2u}=\beta\rho^2$ oder $e^{2u}=\rho^2(\beta-1)/(1-\rho^2)$. Einsetzen von $\rho^2e^{-2u}=(1-\rho^2)/(\beta-1)$ in $I(Y;Z)=-\tfrac12\log(1-\rho^2+\rho^2e^{-2u})$ liefert den zweiten Ausdruck. $\blacksquare$
@@ -425,10 +425,10 @@ Die allgemeine Argumentation mit der Datenverarbeitungsungleichung garantierte e
 ![Informationsebene des gaußschen Informationsflaschenhalses mit $\rho = 0.9$. Die konkave Grenzkurve gibt den größten erreichbaren Wert von $I(Y;Z)$ bei jeder Rate $I(X;Z)$ an. Der schattierte Bereich darüber ist unerreichbar. Die gestrichelte Linie markiert die obere Schranke der Datenverarbeitungsungleichung bei $I(X;Y) = -\tfrac{1}{2}\log(1-\rho^2) \approx 0.830$ Nat. Die Grenzkurve beginnt im Ursprung mit Steigung $\rho^2$. Der Multiplikator wählt den Punkt mit Steigung $1/\beta$. Für $\beta\le1/\rho^2\approx1.23$ fällt dieser Punkt in den Ursprung.](../img/mdl-it-ib-tradeoff.svg)
 
 <!--en:f205f04a-->
-Einen so scharfen Phasenübergang überprüfen wir numerisch. Nach dem Satz bewahrt der optimale Encoder bei $\beta=1.2$ nichts, bei $\beta=1.25$ dagegen bereits Information. Im Folgenden minimieren wir die Lagrange-Funktion direkt auf einem Gitter von $4{,}001$ Rauschstärken, ohne die geschlossene Lösung zu verwenden.
+Einen so scharfen Phasenübergang überprüfen wir numerisch. Nach der Proposition bewahrt der optimale Encoder bei $\beta=1.2$ nichts, bei $\beta=1.25$ dagegen bereits Information. Im Folgenden minimieren wir die Lagrange-Funktion direkt auf einem Gitter von $4{,}001$ Rauschstärken, ohne die geschlossene Lösung zu verwenden.
 
 <!--en:2d026be7-->
-Gittersuche und geschlossene Lösung stimmen bis auf ein Tausendstel Nat überein. Die Kollapsschwelle liegt genau dort, wo der Satz sie vorhersagt. Bei $\beta=1.2$ ist der konstante Encoder optimal, bei $\beta=1.25$ bewahrt der Encoder bereits $0.032$ Nat. Genau dieser Encoder mit Rauschstärke $\sigma$ erreicht für quadratischen Fehler auch die Rate-Verzerrungs-Kurve $R(D)$ bei $D=\sigma^2/(1+\sigma^2)$. Die Rate-Verzerrungs-Theorie bewertet den Encoder danach, wie gut er $X$ rekonstruiert. Der Informationsflaschenhals bewertet ihn danach, wie gut er $Y$ vorhersagt.
+Gittersuche und geschlossene Lösung stimmen bis auf ein Tausendstel Nat überein. Die Kollapsschwelle liegt genau dort, wo die Proposition sie vorhersagt. Bei $\beta=1.2$ ist der konstante Encoder optimal, bei $\beta=1.25$ bewahrt der Encoder bereits $0.032$ Nat. Genau dieser Encoder mit Rauschstärke $\sigma$ erreicht für quadratischen Fehler auch die Rate-Verzerrungs-Kurve $R(D)$ bei $D=\sigma^2/(1+\sigma^2)$. Die Rate-Verzerrungs-Theorie bewertet den Encoder danach, wie gut er $X$ rekonstruiert. Der Informationsflaschenhals bewertet ihn danach, wie gut er $Y$ vorhersagt.
 
 <!--en:d8c7a5d0-->
 ### Der variationelle Informationsflaschenhals
@@ -443,7 +443,7 @@ Für den Labelterm kennen wir die benötigte Schranke bereits. Wir führen einen
 Da wir die Rate $I(X;Z)$ *minimieren* wollen, brauchen wir für sie eine obere Schranke. Schreiben wir die Rate in der bedingten Form :eqref:`eq_mdl-mi-conditional-form` als $I(X;Z)=\mathbb{E}_x\big[D_{\textrm{KL}}(p(z\mid x)\,\|\,p(z))\big]$. Der Encoder $p(z\mid x)$ ist bekannt, die aggregierte Randverteilung $p(z)$ dagegen nicht, denn sie mittelt $p(z\mid x)$ über die unbekannte Datenverteilung. Wir ersetzen $p(z)$ durch eine feste A-priori-Dichte $r(z)$ unserer Wahl, etwa die Standardnormaldichte. Mit der Identität $\log\frac{p(z\mid x)}{r(z)}=\log\frac{p(z\mid x)}{p(z)}+\log\frac{p(z)}{r(z)}$ und den Erwartungswerten über $x$ und $z$ erhalten wir
 
 <!--en:3b2c638d-->
-Jede Abweichung unserer gewählten A-priori-Verteilung $r$ von der wahren Randverteilung $p(z)$ kann die Ratenschranke nur erhöhen. Aufgabe :exref:`ex_mdl-mutual-information-vae-rate` berechnet die Differenz für einen gaußschen Encoder explizit. Zusammen zeigen beide Schranken, dass der KL-Term auf der linken Seite von :eqref:`eq_mdl-vib-rate-bound` plus $\beta L_Z$ die Zielfunktion :eqref:`eq_mdl-ib_lagrangian` bis auf die Konstante $\beta H(Y)$ nach oben beschränkt. Beide Terme sind Erwartungswerte über Trainingsbeispiele. Ein neuronales Netz kann diese Schranke daher direkt durch stochastischen Gradientenabstieg minimieren.
+Jede Abweichung unserer gewählten A-priori-Verteilung $r$ von der wahren Randverteilung $p(z)$ kann die Ratenschranke nur erhöhen. Übung :exref:`ex_mdl-mutual-information-vae-rate` berechnet die Differenz für einen gaußschen Encoder explizit. Zusammen zeigen beide Schranken, dass der KL-Term auf der linken Seite von :eqref:`eq_mdl-vib-rate-bound` plus $\beta L_Z$ die Zielfunktion :eqref:`eq_mdl-ib_lagrangian` bis auf die Konstante $\beta H(Y)$ nach oben beschränkt. Beide Terme sind Erwartungswerte über Trainingsbeispiele. Ein neuronales Netz kann diese Schranke daher direkt durch stochastischen Gradientenabstieg minimieren.
 
 <!--en:17f259a8-->
 Wer schon einen Variationsautoencoder trainiert hat, erkennt die linke Seite von :eqref:`eq_mdl-vib-rate-bound` sofort wieder. Ein Variationsautoencoder (:numref:`sec_diffusion-latent`) verwendet genau diese Konstruktion mit der Eingabe als ihrem eigenen Label. Er besteht aus einem Encoder $p(z\mid x)$, einer festen A-priori-Verteilung $r(z)$ und einem Decoder, der $x$ aus $z$ rekonstruiert, anstatt ein separates Klassenlabel vorherzusagen. Sein Trainingsverlust ist die Summe aus Rekonstruktionsfehler und gewichtetem KL-Strafterm. Aus unserer Sicht ist dieser KL-Strafterm eine obere Schranke für die Rate. Er begrenzt, wie viele Nat der latente Code über die Eingabe speichern kann. Der Rekonstruktionsfehler übernimmt die Rolle der Verzerrung. Der Unterschied liegt allein in der Gewichtung. In :eqref:`eq_mdl-ib_lagrangian` wird die bewahrte Information mit $\beta$ multipliziert. Ein Variationsautoencoder gewichtet dagegen den KL-Term für die Rate. Ein großes KL-Gewicht dort entspricht also einem kleinen $\beta$ hier.
@@ -485,13 +485,13 @@ Die gegenseitige Information ist die KL-Divergenz zwischen einer gemeinsamen Ver
     1. In einer Variante von :numref:`fig_mdl-mi-overlap` für drei Variablen entspräche die allen drei Kreisscheiben gemeinsame Fläche der *Interaktionsinformation* $I(X;Y;Z) = I(X;Y) - I(X;Y \mid Z)$. Beweisen Sie $I(X;Y;Z) = H(X) + H(Y) + H(Z) - H(X,Y) - H(X,Z) - H(Y,Z) + H(X,Y,Z)$ und folgern Sie, dass $I(X;Y;Z)$ symmetrisch in seinen drei Argumenten ist.
     1. Berechnen Sie $I(X;Y;Z)$ für das Tripel aus (a) und für drei Kopien $X = Y = Z$ eines gleichverteilten Bits. Was bedeuten die beiden Werte für ein Entropiediagramm mit drei Kreisscheiben?
 
-   *Nach Thomas M. Cover und Joy A. Thomas, [Elements of Information Theory, 2. Auflage](https://www.wiley.com/en-us/Elements+of+Information+Theory%2C+2nd+Edition-p-9780471241959), Aufgabe 2.25, und David J. C. MacKay, [Information Theory, Inference, and Learning Algorithms](https://www.inference.org.uk/itprnn/book.pdf), Aufgabe 8.8.*
+   *Nach Thomas M. Cover und Joy A. Thomas, [Elements of Information Theory, 2nd ed.](https://www.wiley.com/en-us/Elements+of+Information+Theory%2C+2nd+Edition-p-9780471241959), Aufgabe 2.25, und David J. C. MacKay, [Information Theory, Inference, and Learning Algorithms](https://www.inference.org.uk/itprnn/book.pdf), Aufgabe 8.8.*
    :exlabel:`ex_mdl-mutual-information-synergy-conditioning-can-create`
 
 <!--en:da4042cd-->
 1. [code] **Datenverarbeitung mit $f$-Divergenzen.** Für jeden Kanal $\kappa$, der eine Eingabe auf eine zufällige Ausgabe abbildet, und je zwei Eingabeverteilungen $P$ und $Q$ erfüllen die Ausgabeverteilungen die Ungleichung $D_f(P\kappa\,\|\,Q\kappa)\le D_f(P\,\|\,Q)$ für jede $f$-Divergenz (:numref:`subsec_mdl-f-div-data-processing`). Zwei Beispiele sind die KL-Divergenz und $\chi^2(P\|Q)=\sum_x p(x)^2/q(x)-1$.
     1. Sei $X\to Y\to Z$ eine Markov-Kette. Wählen Sie $P=P_{X,Y}$, $Q=P_X\otimes P_Y$ und den Kanal $\kappa$, der $(x,y)$ auf $(x,z)$ mit $z\sim p(z\mid y)$ abbildet. Zeigen Sie, dass $P\kappa=P_{X,Z}$ und $Q\kappa=P_X\otimes P_Z$ gelten, und folgern Sie $I(X;Z)\le I(X;Y)$.
-    1. Welchen Teil des Satzes zur Datenverarbeitungsungleichung liefert diese Herleitung nicht?
+    1. Welchen Teil der Proposition zur Datenverarbeitungsungleichung liefert diese Herleitung nicht?
     1. Betrachten Sie die beiden Kippvorgänge in Folge mit Wahrscheinlichkeiten $0.1$ und $0.2$. Berechnen Sie die KL-Divergenz und die $\chi^2$-Divergenz jeder gemeinsamen Verteilung vom Produkt ihrer Randverteilungen vor und nach dem zweiten Kippvorgang.
     1. Zeigen Sie für die gleichverteilte Eingabe eines Kanals mit Kippwahrscheinlichkeit $\delta$, dass $\chi^2(P_{X,Y}\,\|\,P_X\otimes P_Y)=(1-2\delta)^2$ gilt. Überprüfen Sie Ihre Werte aus (c). Folgern Sie, dass ein weiteres Kippen mit Wahrscheinlichkeit $\delta'$ diese Divergenz mit $(1-2\delta')^2$ multipliziert, hier also mit $0.36$. Ist das Verhältnis $I(X;Z)/I(X;Y)$ aus (c) gleich diesem Faktor?
    :exlabel:`ex_mdl-mutual-information-dpi-from-f-divergence`
@@ -532,7 +532,7 @@ Die gegenseitige Information ist die KL-Divergenz zwischen einer gemeinsamen Ver
    :exlabel:`ex_mdl-mutual-information-vae-rate`
 
 <!--en:d2e9212f-->
-[Diskussionen](https://d2l.discourse.group/t/36836)
+[Diskussion](https://d2l.discourse.group/t/36836)
 
 <!--en:95fa049a-->
 Gegenseitige Information und Informationsflaschenhals<br>**Abhängigkeit · PMI · Datenverarbeitung · Fano-Ungleichung · Kanalkapazität · Rate und Verzerrung · IB**
@@ -544,7 +544,7 @@ Gegenseitige Information und Informationsflaschenhals<br>**Abhängigkeit · PMI 
 [Keine Korrelation trotz hoher gegenseitiger Information]{.kicker}
 
 <!--en:c2c68ba5-->
-Die lineare Korrelation $\rho(X, Y) = \frac{\textrm{Cov}(X, Y)}{\sigma_X \sigma_Y}$ erfasst nur geradlinige Zusammenhänge. Betrachten wir $X \sim \mathcal{N}(0, 1)$ und die verrauschte Parabel $Y = X^2 + 0.3\epsilon$ mit $\epsilon \sim \mathcal{N}(0, 1)$:
+Die lineare Korrelation $\rho(X, Y) = \frac{\textrm{Cov}(X, Y)}{\sigma_X \sigma_Y}$ erfasst nur geradlinige Zusammenhänge. Beispiel mit $X \sim \mathcal{N}(0, 1)$ und der verrauschten Parabel $Y = X^2 + 0.3\epsilon$ ($\epsilon \sim \mathcal{N}(0, 1)$):
 
 <!--en:473fc21f-->
 - Da $X^3$ symmetrisch um null verteilt ist, gilt $\textrm{Cov}(X, Y) = \mathbb{E}[X^3] = 0$ $\implies$ $\rho(X, Y) = 0$. Dennoch bestimmt $X$ den Wert von $Y$ bis auf Rauschen mit Standardabweichung $0.3$. Beide teilen **$1.14\text{ nats}$**, mehr als das gaußsche Paar mit $\rho = 0.9$ ($0.83\text{ nats}$).
@@ -604,7 +604,7 @@ Wie hängt die gegenseitige Information mit den einzelnen Entropien, der gemeins
 [KL-Divergenz und Entropieabnahme]{.kicker}
 
 <!--en:e344bb1e-->
-Werten wir die KL-Divergenz und die Abnahme der Entropie durch Konditionieren $H(Y) - H(Y \mid X)$ für die $2 \times 2$-Tabelle des gekippten Bits aus, bestätigen beide $I(X; Y) = 0.3681\text{ nats}$ ($0.531\text{ bits}$):
+Sowohl die KL-Divergenz als auch die Abnahme der Entropie durch Konditionieren $H(Y) - H(Y \mid X)$ ergeben für die $2 \times 2$-Tabelle des gekippten Bits $I(X; Y) = 0.3681\text{ nats}$ ($0.531\text{ bits}$):
 
 <!--en:25395426-->
 ::: {.slide title="Diskrete gegenseitige Information im Code überprüfen (Fortsetzung)"}
@@ -613,7 +613,7 @@ Werten wir die KL-Divergenz und die Abnahme der Entropie durch Konditionieren $H
 [KL-Divergenz und Entropieabnahme]{.kicker}
 
 <!--en:6c5248e1-->
-Mit der gemeinsamen Tabelle und beiden Hilfsfunktionen erhalten wir aus den Randverteilungen $H(Y \mid X)$. Beide Berechnungen von $I(X; Y)$ stimmen überein:
+Mit der gemeinsamen Tabelle und beiden Hilfsfunktionen liefern die Randverteilungen $H(Y \mid X)$. Beide Berechnungen von $I(X; Y)$ stimmen überein:
 
 <!--en:29ba9d06-->
 ::: {.slide title="Gegenseitige Information eines bivariat normalverteilten Paares"}
@@ -658,7 +658,7 @@ Für $X \sim \mathcal{N}(0, 1)$ und $Y = X^2 + 0.3\epsilon$ ($\rho = 0$) bleibt 
 Die differentielle Entropie $h(X)$ ändert sich mit den Einheiten, die lineare Korrelation $\rho(X, Y)$ bei nichtlinearer Streckung. Die gegenseitige Information bleibt unter jeder invertierbaren Transformation der Variablen invariant:
 
 <!--en:f3dc5902-->
-- **Warum sich die Jacobi-Faktoren kürzen:** Für glatte Bijektionen $\tilde{x} = \phi(x)$ und $\tilde{y} = \psi(y)$ transformiert sich die gemeinsame Dichte gemäß $p_{\tilde{X},\tilde{Y}}(\tilde{x}, \tilde{y}) = p_{X,Y}(x, y)|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$. Das Produkt der Randdichten $p_{\tilde{X}}(\tilde{x})p_{\tilde{Y}}(\tilde{y})$ erhält dieselben beiden Jacobi-Faktoren. Im Verhältnis $\frac{p_{\tilde{X},\tilde{Y}}}{p_{\tilde{X}}p_{\tilde{Y}}}$ kürzen sie sich.
+- **Warum sich die Faktoren aus der Jacobi-Determinante kürzen:** Für glatte Bijektionen $\tilde{x} = \phi(x)$ und $\tilde{y} = \psi(y)$ transformiert sich die gemeinsame Dichte gemäß $p_{\tilde{X},\tilde{Y}}(\tilde{x}, \tilde{y}) = p_{X,Y}(x, y)|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$. Das Produkt der Randdichten $p_{\tilde{X}}(\tilde{x})p_{\tilde{Y}}(\tilde{y})$ erhält dieselben beiden Faktoren aus der Jacobi-Determinante. Im Verhältnis $\frac{p_{\tilde{X},\tilde{Y}}}{p_{\tilde{X}}p_{\tilde{Y}}}$ kürzen sie sich.
 
 <!--en:94cb1038-->
 - **Beispiel für das gaußsche Paar mit $\rho = 0.9$:** Die kubische Bijektion $X \mapsto X^3$ lässt $I(X^3; Y) = I(X; Y) = 0.830\text{ nats}$ unverändert. Die lineare Korrelation sinkt dagegen von $\rho = 0.900$ auf $\frac{\mathbb{E}[X^3 Y]}{\sqrt{\textrm{Var}(X^3)\textrm{Var}(Y)}} = \frac{3\rho}{\sqrt{15}} = 0.697$.
@@ -698,7 +698,7 @@ Drei Variablen bilden eine **Markov-Kette** $X \to Y \to Z$, wenn $Z$ von $(X, Y
 $$I(X; Z) \le I(X; Y)$$ mit Gleichheit genau dann, wenn $I(X; Y \mid Z) = 0$ gilt (also auch $X \to Z \to Y$ eine Markov-Kette ist).
 
 <!--en:d7df146b-->
-- **Beweis in zwei Zeilen mit der Kettenregel:** Wir zerlegen $I(X; Y, Z)$ in beiden Reihenfolgen:
+- **Beweis in zwei Zeilen mit der Kettenregel:** Zerlegung von $I(X; Y, Z)$ in beiden Reihenfolgen:
   $$\begin{aligned} I(X; Z) + I(X; Y \mid Z) &= I(X; Y, Z) = I(X; Y) + \underbrace{I(X; Z \mid Y)}_{= 0 \text{ (Markov)}} \\ \implies I(X; Z) &= I(X; Y) - \underbrace{I(X; Y \mid Z)}_{\ge 0} \le I(X; Y) \quad \blacksquare \end{aligned}$$
 
 <!--en:53c747b4-->
@@ -739,7 +739,7 @@ Wie viel gegenseitige Information $I(X; Y)$ muss die Eingabe $X$ über ein $k$-w
 $$H_b(P_e) + P_e \log(k - 1) \ge H(Y \mid X) = H(Y) - I(X; Y)$$
 
 <!--en:f6fe6a32-->
-- **Kodierung als Korrektur von $\hat{Y}$:** Um $Y$ aus $\hat{Y}$ zu rekonstruieren, senden wir $H_b(P_e)$ Nat, die angeben, ob $\hat{Y}$ falsch lag. Im Fehlerfall geben höchstens $\log(k-1)$ weitere Nat an, welche der übrigen $k-1$ Klassen vorlag (Fehlerwahrscheinlichkeit $P_e$).
+- **Kodierung als Korrektur von $\hat{Y}$:** Zur Rekonstruktion von $Y$ aus $\hat{Y}$ genügen $H_b(P_e)$ Nat für die Angabe, ob $\hat{Y}$ falsch lag. Im Fehlerfall geben höchstens $\log(k-1)$ weitere Nat an, welche der übrigen $k-1$ Klassen vorlag (Fehlerwahrscheinlichkeit $P_e$).
 
 <!--en:8942ac01-->
 ::: {.slide title="Beweis der Fano-Ungleichung in drei Schritten"}
@@ -748,7 +748,7 @@ $$H_b(P_e) + P_e \log(k - 1) \ge H(Y \mid X) = H(Y) - I(X; Y)$$
 [Fehlerindikator und Kettenregel]{.kicker}
 
 <!--en:a5cd4e08-->
-Sei $W = \mathbf{1}\{\hat{Y} \neq Y\} \in \{0, 1\}$ der binäre Fehlerindikator ($P(W = 1) = P_e$). Wir zerlegen die bedingte Entropie $H(W, Y \mid \hat{Y})$ in beiden Reihenfolgen:
+Sei $W = \mathbf{1}\{\hat{Y} \neq Y\} \in \{0, 1\}$ der binäre Fehlerindikator ($P(W = 1) = P_e$). Zerlegung der bedingten Entropie $H(W, Y \mid \hat{Y})$ in beiden Reihenfolgen:
 
 <!--en:72f63103-->
 - **Schritt 1 ($W$ ist eine deterministische Funktion von $Y$ und $\hat{Y}$):**
@@ -780,10 +780,10 @@ Die Fano-Ungleichung nutzt die Fehlerrate $P_e$ der eindeutigen Entscheidungen. 
 Shannons grundlegende Grenzen für Kommunikation und verlustbehaftete Kompression ergeben sich aus zwei dualen Extremwertproblemen für die gegenseitige Information:
 
 <!--en:dbde9b07-->
-- **Kanalkapazität (links):** Bei festem verrauschtem Kanal $p(y \mid x)$ *maximieren* wir über die Eingabeverteilung des Senders: $C = \max_{p(x)} I(X; Y)$.
+- **Kanalkapazität (links):** Bei festem verrauschtem Kanal $p(y \mid x)$ wird über die Eingabeverteilung des Senders *maximiert*: $C = \max_{p(x)} I(X; Y)$.
 
 <!--en:6371804c-->
-- **Rate und Verzerrung (rechts):** Bei fester Quelle $p(x)$ *minimieren* wir über den verlustbehafteten Encoder $p(\hat{x} \mid x)$ unter der Verzerrungsschranke $D$: $R(D) = \inf_{p(\hat{x} \mid x): \mathbb{E}[d(X, \hat{X})] \le D} I(X; \hat{X})$.
+- **Rate und Verzerrung (rechts):** Bei fester Quelle $p(x)$ wird über den verlustbehafteten Encoder $p(\hat{x} \mid x)$ unter der Verzerrungsschranke $D$ *minimiert*: $R(D) = \inf_{p(\hat{x} \mid x): \mathbb{E}[d(X, \hat{X})] \le D} I(X; \hat{X})$.
 
 <!--en:59c37705-->
 ::: {.slide title="Kapazität des binären symmetrischen Kanals"}
@@ -808,7 +808,7 @@ Für eine gaußsche Quelle $X \sim \mathcal{N}(0, \sigma_X^2)$ unter der Schrank
   $$\begin{aligned} I(X; \hat{X}) &= h(X) - h(X - \hat{X} \mid \hat{X}) \ge h(X) - h(X - \hat{X}) \\ &\ge \tfrac12\log(2\pi e\sigma_X^2) - \tfrac12\log(2\pi e D) = \tfrac12\log(\sigma_X^2/D). \end{aligned}$$
 
 <!--en:dacee9a1-->
-- **Die Schranke mit einem additiven gaußschen Kanal erreichen:** Wir kodieren $Z = X + \sigma\epsilon$ und rekonstruieren den A-posteriori-Mittelwert $\hat{X} = \mathbb{E}[X \mid Z] = \frac{\sigma_X^2}{\sigma_X^2 + \sigma^2}Z$:
+- **Die Schranke mit einem additiven gaußschen Kanal erreichen:** Kodierung über $Z = X + \sigma\epsilon$ und Rekonstruktion durch den A-posteriori-Mittelwert $\hat{X} = \mathbb{E}[X \mid Z] = \frac{\sigma_X^2}{\sigma_X^2 + \sigma^2}Z$:
 
 <!--en:25032209-->
 ::: {.slide title="Der Informationsflaschenhals als Rate-Verzerrungs-Problem"}
@@ -829,7 +829,7 @@ Entlang $Y \to X \to Z$ wägt der **Informationsflaschenhals** (Tishby et al., 1
 [Konkave Grenzkurve und Phasenübergang]{.kicker}
 
 <!--en:58bd9e8f-->
-Für das bivariat normalverteilte Paar $(X, Y)$ mit Korrelation $\rho = 0.9$ ($I(X; Y) = 0.830\text{ nats}$) und additivem Encoder $Z = X + \sigma\epsilon$ erhalten wir mit der Rate $u = I(X; Z) = \tfrac12\log(1 + \sigma^{-2})$ die exakte optimale Grenzkurve:
+Für das bivariat normalverteilte Paar $(X, Y)$ mit Korrelation $\rho = 0.9$ ($I(X; Y) = 0.830\text{ nats}$) und additivem Encoder $Z = X + \sigma\epsilon$ ergibt sich mit der Rate $u = I(X; Z) = \tfrac12\log(1 + \sigma^{-2})$ die exakte optimale Grenzkurve:
 
 <!--en:d5cf71e6-->
 - **Konkave Kurve in der Informationsebene:**
@@ -858,10 +858,10 @@ Eine Gittersuche über $4{,}001$ Rauschstärken $\sigma$ bestätigt den Kollaps 
 ::: {.slide title="Verständnisfragen: Kanäle in Reihe, Kapazität und Informationsflaschenhals"}
 
 <!--en:929b7671-->
-[Überprüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:e140a4fa-->
-Lösen Sie die drei Aufgaben:
+Drei Aufgaben zur Kontrolle:
 
 <!--en:90ca82e6-->
 1. **Zwei verrauschte Leitungen in Reihe:** Ein gleichverteiltes Bit $X$ durchläuft einen Kanal mit Kippwahrscheinlichkeit $\delta_1 = 0.1$ und ergibt $Y$. Anschließend durchläuft $Y$ einen unabhängigen Kanal mit Kippwahrscheinlichkeit $\delta_2 = 0.2$ und ergibt $Z$. Wie groß sind $I(X; Y)$, $I(X; Z)$, $I(X; Z \mid Y)$ und $I(X; Y \mid Z)$?
@@ -870,13 +870,13 @@ Lösen Sie die drei Aufgaben:
 2. **Kapazität des binären symmetrischen Kanals:** Warum hat ein solcher Kanal mit Kippwahrscheinlichkeit $\delta = 1.0$ dieselbe Kapazität ($\ln 2\text{ nats}$) wie ein rauschfreier Kanal ($\delta = 0$), während die Kapazität für $\delta = 0.5$ nur $0$ beträgt?
 
 <!--en:82db2a1b-->
-3. **Arbeitspunkt des gaußschen Informationsflaschenhalses:** Berechnen Sie für das gaußsche Paar mit $\rho = 0.9$ ($\rho^2 = 0.81$) die optimale Rate $u^* = I(X; Z)^*$ und die bewahrte Information über das Label $I(Y; Z)^*$ beim Multiplikator $\beta = 2$.
+3. **Arbeitspunkt des gaußschen Informationsflaschenhalses:** Für das gaußsche Paar mit $\rho = 0.9$ ($\rho^2 = 0.81$) die optimale Rate $u^* = I(X; Z)^*$ und die bewahrte Information über das Label $I(Y; Z)^*$ beim Multiplikator $\beta = 2$ berechnen.
 
 <!--en:29b5f4fc-->
 ::: {.slide title="Verständnisfragen: Kanäle in Reihe, Kapazität und Informationsflaschenhals (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Überprüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -894,7 +894,7 @@ Lösen Sie die drei Aufgaben:
 ::: {.slide title="Zusammenfassung: Gegenseitige Information und Informationsflaschenhals"}
 
 <!--en:c5a222f8-->
-[Die wichtigsten Ergebnisse]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:aa4f0aae-->
 | Begriff oder Satz | Formel | Invarianz oder Schranke | Rolle im Deep Learning |

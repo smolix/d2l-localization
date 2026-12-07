@@ -272,7 +272,7 @@ Ziehen wir also ein Mittelwertbild der Form $(28, 28)$ von `images` mit der Form
 Eine Fehlermeldung ist noch der günstige Fall. Nach denselben Regeln dürfen wir Labels der Form $(3,)$ von Vorhersagen der Form $(3, 1)$ abziehen. Wir erhalten eine $3 \times 3$-Matrix aller paarweisen Differenzen, obwohl wir nur drei Fehlerwerte wollten (:numref:`fig_ndarray_broadcast_bug`). Der über diese Matrix gemittelte Verlust ist weiterhin eine einzelne Zahl. So fällt der Fehler erst auf, wenn das Modell nicht lernt.
 
 <!--en:348de320-->
-![Broadcasting ohne Fehlermeldung. (a) Vorhersagen `y_hat` der Form $(3, 1)$ minus Labels `y` der Form $(3,)$ ergeben alle neun paarweisen Differenzen. Nur die Diagonale (durchgezogen) enthält die drei gesuchten Fehlerwerte. (b) Formen wir `y` zu $(3, 1)$ um, liefert dieselbe Subtraktion genau diese drei Werte.](../img/ndarray-broadcast-bug.svg)
+![Broadcasting ohne Fehlermeldung. (a) Vorhersagen `y_hat` der Form $(3, 1)$ minus Labels `y` der Form $(3,)$ ergeben alle neun paarweisen Differenzen. Nur die Diagonale (durchgezogen) enthält die drei gesuchten Fehlerwerte. (b) Nach dem Umformen von `y` zu $(3, 1)$ liefert dieselbe Subtraktion genau diese drei Werte.](../img/ndarray-broadcast-bug.svg)
 
 <!--en:51414c62-->
 ### Verketten
@@ -419,7 +419,7 @@ Tensoren als zusammenhängende Speicherbereiche, geometrische Sichten und Grundl
 [Motivation]{.kicker}
 
 <!--en:14675fec-->
-- **Größenordnung eines Batches:** Ein Batch aus 256 Fashion-MNIST-Bildern ($28 \times 28$) enthält $200{,}704$ Pixel. Moderne Netze aktualisieren Milliarden von Parametern pro Schritt.
+- **Größenordnung eines Batchs:** Ein Batch aus 256 Fashion-MNIST-Bildern ($28 \times 28$) enthält $200{,}704$ Pixel. Moderne Netze aktualisieren Milliarden von Parametern pro Schritt.
 
 <!--en:a173f09f-->
 - **Python-Listen (`PyObject*`):** 8-Byte-Zeiger verweisen auf verstreute 24-Byte-Objekte auf dem Heap. Das führt zu Cache-Fehlzugriffen und Mehraufwand durch Schleifen im Interpreter.
@@ -451,7 +451,7 @@ Jeder Tensor verbindet einen **zusammenhängenden 1D-Speicherpuffer** mit einem 
 <!--en:649036ed-->
 - Die **Ordnung (der Rang)** ist die Anzahl der Achsen. Die **Form** enthält jede Achsenlänge. Die **Größe** ist ihr Produkt:
   - **0D-Skalar `()`** (z. B. Verlust $\mathcal{L}$) $\;\to\;$ **1D-Vektor `(d,)`** (Bias $\mathbf{b}$) $\;\to\;$ **2D-Matrix `(n, d)`** (Gewichte $\mathbf{W}$).
-  - **4D-Bildbatch `(N, C, H, W)`:** Unser Fashion-MNIST-Minibatch `(256, 1, 28, 28)` enthält $256 \times 1 \times 28 \times 28 = 200{,}704$ Pixel.
+  - **4D-Bildbatch `(N, C, H, W)`:** Der durchgehende Fashion-MNIST-Minibatch `(256, 1, 28, 28)` enthält $256 \times 1 \times 28 \times 28 = 200{,}704$ Pixel.
 
 <!--en:0239f042-->
 ::: {.slide title="Tensoren erzeugen und Metadaten prüfen"}
@@ -463,7 +463,7 @@ Jeder Tensor verbindet einen **zusammenhängenden 1D-Speicherpuffer** mit einem 
 - `arange(n)` legt einen 1D-Tensor mit $n$ aufeinanderfolgenden Werten $[0, 1, \ldots, n-1]$ in einem einzigen zusammenhängenden Puffer an.
 
 <!--en:d5a67abd-->
-- Prüfen Sie bei der Fehlersuche in jedem Modell `.shape` (Achsenlängen) und die Elementzahl (`.numel()` oder `.size`, stets gleich $\prod_r d_r$).
+- Bei der Fehlersuche in jedem Modell `.shape` (Achsenlängen) und die Elementzahl (`.numel()` oder `.size`, stets gleich $\prod_r d_r$) prüfen.
 
 <!--en:4bb85d14-->
 ::: {.slide title="Datentypen bestimmen Genauigkeit, Wertebereich und Speicherbedarf"}
@@ -556,16 +556,16 @@ Jeder Tensor verbindet einen **zusammenhängenden 1D-Speicherpuffer** mit einem 
 - **Ein ganzzahliger Index entfernt eine Achse** (Ordnung sinkt um 1): `X[-1]` liefert die letzte Zeile als 1D-Vektor `(4,)`, `images[0]` ein Bild der Form `(1, 28, 28)`.
 
 <!--en:e04a7045-->
-- **Ein Slice (`start:stop`) erhält die Achse** (Ordnung bleibt gleich): `X[1:3]` liefert die Zeilen 1 und 2 als Sicht auf eine Matrix der Form `(2, 4)`. Mit `images[:32]` wählen wir einen Teilbatch aus 32 Bildern.
+- **Ein Slice (`start:stop`) erhält die Achse** (Ordnung bleibt gleich): `X[1:3]` liefert die Zeilen 1 und 2 als Sicht auf eine Matrix der Form `(2, 4)`. `images[:32]` wählt einen Teilbatch aus 32 Bildern aus.
 
 <!--en:0dfef9e5-->
-::: {.slide title="Verständnisfrage: Formen und Sichten ohne Kopie vorhersagen"}
+::: {.slide title="Verständnisfragen: Formen und Sichten ohne Kopie vorhersagen"}
 
 <!--en:929b7671-->
-[Verständnisfrage]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:68661989-->
-Gegeben sei `images` mit der Form `(256, 1, 28, 28)`. Welche Ausgabeform und welches Speicherverhalten erwarten Sie bei jedem Ausdruck?
+Gegeben sei `images` mit der Form `(256, 1, 28, 28)`. Welche Ausgabeform und welches Speicherverhalten ergeben sich bei jedem Ausdruck?
 
 <!--en:ed758382-->
 1. `images[5]` im Vergleich zu `images[5:6]`
@@ -643,7 +643,7 @@ Gegeben sei `images` mit der Form `(256, 1, 28, 28)`. Welche Ausgabeform und wel
 - Skalare Operatoren (`+`, `-`, `*`, `/`, `**`, `exp`) wirken elementweise: $c_i = f(x_i, y_i)$. Der Ausdruck `x * y` bezeichnet das **Hadamard-Produkt** $\mathbf{x} \odot \mathbf{y}$ und keine Matrizenmultiplikation.
 
 <!--en:286a156e-->
-- **Typanhebung:** Dividieren wir die Pixel vom Typ `uint8` in `images` durch `255`, erhalten wir Werte vom Typ `float32` in $[0, 1]$ ($0.8\text{ MB}$). Damit können wir Gradienten berechnen.
+- **Typanhebung:** Die Division der `uint8`-Pixel in `images` durch `255` hebt die Ausgabe auf `float32` in $[0, 1]$ ($0.8\text{ MB}$) an, bereit für die Gradientenberechnung.
 
 <!--en:74d3ac75-->
 ::: {.slide title="Vektorisierte elementweise Operationen und Typanhebung" only="tensorflow"}
@@ -661,7 +661,7 @@ Gegeben sei `images` mit der Form `(256, 1, 28, 28)`. Welche Ausgabeform und wel
 [Elementweise Berechnung]{.kicker}
 
 <!--en:286a156e-2-->
-- **Typanhebung:** Dividieren wir die Pixel vom Typ `uint8` in `images` durch `255`, erhalten wir Werte vom Typ `float32` in $[0, 1]$ ($0.8\text{ MB}$). Damit können wir Gradienten berechnen.
+- **Typanhebung:** Die Division der `uint8`-Pixel in `images` durch `255` hebt die Ausgabe auf `float32` in $[0, 1]$ ($0.8\text{ MB}$) an, bereit für die Gradientenberechnung.
 
 <!--en:0324c883-->
 ::: {.slide title="Boolesche Vergleiche und Reduktionen entlang von Achsen"}
@@ -798,7 +798,7 @@ Bei unterschiedlichen Formen richtet **Broadcasting** die Achsen aneinander aus 
 ::: {.slide title="Zusammenfassung: Sichten über Metadaten und neue Speicherpuffer"}
 
 <!--en:c5a222f8-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:821bd817-->
 | Operation | Beispiel | Ausgabeform | Speicherverhalten | Haupteinsatz im Deep Learning |

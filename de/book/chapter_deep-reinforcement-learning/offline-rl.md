@@ -2,7 +2,7 @@
 # Offline Reinforcement Learning
 
 <!--en:0cc7f509-->
-Alle bisherigen Verfahren in diesem Kapitel konnten etwas ausprobieren. Wenn Q-Learning eine Aktion überschätzte, führte der Agent sie irgendwann aus, beobachtete das Ergebnis und korrigierte seine Tabelle. Der Planer aus :numref:`sec_model_based` vertraute seinem gelernten Modell nur in der Nähe der Zustände, die er in seinen eigenen Episoden besucht hatte. Bei Bedarf sammelte er weitere Episoden. Nehmen wir nun an, es kommen keine Episoden mehr hinzu. Ein Krankenhaus hat Behandlungsdaten aus vielen Jahren, will aber keine Experimente an seinen Patienten durchführen. Ein Unternehmen hat die Protokolle des Empfehlungssystems, das es im Vorjahr eingesetzt hat. Ein Robotiklabor hat stundenlange Aufzeichnungen von Demonstrationen mit ferngesteuerten Robotern. Lässt sich allein aus solchen Aufzeichnungen eine Strategie (policy) lernen, und wie gut kann sie sein?
+Alle bisherigen Verfahren in diesem Kapitel konnten etwas ausprobieren. Wenn Q-Learning eine Aktion überschätzte, führte der Agent sie irgendwann aus, beobachtete das Ergebnis und korrigierte seine Tabelle. Der Planer aus :numref:`sec_model_based` vertraute seinem gelernten Modell nur in der Nähe der Zustände, die er in seinen eigenen Episoden besucht hatte. Bei Bedarf sammelte er weitere Episoden. Nehmen wir nun an, es kommen keine Episoden mehr hinzu. Ein Krankenhaus hat Behandlungsdaten aus vielen Jahren, darf aber an seinen Patienten keine neuen Behandlungen aufs Geratewohl erproben. Ein Unternehmen hat die Protokolle des Empfehlungssystems, das es im Vorjahr eingesetzt hat. Ein Robotiklabor hat stundenlange Aufzeichnungen von Demonstrationen mit ferngesteuerten Robotern. Lässt sich allein aus solchen Aufzeichnungen eine Strategie (policy) lernen, und wie gut kann sie sein?
 
 <!--en:ef2bae7f-->
 Die Aufzeichnungen stammen von einer *Verhaltensstrategie* (behavior policy) $\pi_e$. Da der Zielwert beim Q-Learning unabhängig davon ist, wer die Aktion gewählt hat, können wir Q-Learning auf die protokollierten Übergänge anwenden. Die Schwierigkeit zeigt sich im nächsten Schritt. Um die Verhaltensstrategie zu übertreffen, muss die gelernte Strategie Aktionen bevorzugen, welche die Verhaltensstrategie selten gewählt hat. Gerade deren Werte beruhen auf den wenigsten Samples. Das Maximum im Zielwert wählt die höchsten Schätzwerte aus. Diese sind oft nur durch Zufall so hoch, und kein neuer Versuch wird sie je überprüfen. Abhilfe schafft *Pessimismus*: Je weniger Daten einer Schätzung zugrunde liegen, desto weniger vertrauen wir ihr. Das ist das Spiegelbild des Optimismus, der in :numref:`sec_exploration` die Exploration antrieb.
@@ -17,7 +17,7 @@ Wir arbeiten auf dem See mit rutschigem Eis aus :numref:`sec_valueiter`. Dort ke
 ### Zielwerte für Daten einer anderen Strategie
 
 <!--en:3954d209-->
-Die Aktualisierungsregeln der letzten beiden Kapitel fallen in zwei Gruppen. Ein Strategiegradient ist ein Erwartungswert über die Trajektorien der aktuellen Strategie. Mit Samples einer anderen Strategie schätzen wir daher eine andere Größe. REINFORCE und Akteur-Kritiker-Verfahren gehören deshalb zu den *On-Policy*-Verfahren. PPO kann einen Batch nur deshalb über einige Epochen hinweg nutzen, weil es die Wahrscheinlichkeit jeder Aktion mit einem Wahrscheinlichkeitsverhältnis korrigiert. Der Zielwert $r + \gamma \max_{a'} \hat{Q}(s', a')$ beim Q-Learning hängt davon ab, wie die Umgebung auf $(s, a)$ reagiert hat. Welche Strategie $a$ gewählt hat, spielt keine Rolle. Ein Übergang aus einer früheren Strategie, von einem anderen Agenten oder aus einem festen Protokoll liefert also ein gültiges Sample für dasselbe Backup. Q-Learning gehört damit zu den *Off-Policy*-Verfahren. :numref:`fig_rl_data_rules` stellt die drei Arten der Datennutzung gegenüber.
+Die Aktualisierungsregeln der letzten beiden Kapitel fallen in zwei Gruppen. Ein Policy-Gradient ist ein Erwartungswert über die Trajektorien der aktuellen Strategie. Mit Samples einer anderen Strategie schätzen wir daher eine andere Größe. REINFORCE und Akteur-Kritiker-Verfahren gehören deshalb zu den *On-Policy*-Verfahren. PPO kann einen Batch nur deshalb über einige Epochen hinweg nutzen, weil es die Wahrscheinlichkeit jeder Aktion mit einem Wahrscheinlichkeitsverhältnis korrigiert. Der Zielwert $r + \gamma \max_{a'} \hat{Q}(s', a')$ beim Q-Learning hängt davon ab, wie die Umgebung auf $(s, a)$ reagiert hat. Welche Strategie $a$ gewählt hat, spielt keine Rolle. Ein Übergang aus einer früheren Strategie, von einem anderen Agenten oder aus einem festen Protokoll liefert also ein gültiges Sample für dasselbe Backup. Q-Learning gehört damit zu den *Off-Policy*-Verfahren. :numref:`fig_rl_data_rules` stellt die drei Arten der Datennutzung gegenüber.
 
 <!--en:b5a22b83-->
 ![Drei Arten der Datennutzung. (a) On-Policy: Jeder Batch stammt von der aktuellen Strategie und ist nach der Aktualisierung veraltet. Die Wahrscheinlichkeitsverhältnisse bei PPO erlauben die erneute Nutzung über einige Epochen. (b) Off-Policy: Ein Puffer bewahrt ältere Übergänge auf, weil der Bellman-Zielwert unabhängig von der Strategie ist, die sie erzeugt hat. (c) Offline: Der Agent durchläuft einen festen Datensatz mehrfach. Kein neuer Übergang prüft die Aktionen, welche die Strategie im Einsatz wählt.](../img/mdl-rl-data-rules.svg)
@@ -131,7 +131,7 @@ Der Strafterm ist das Spiegelbild des Bonus bei der Regel mit oberer Konfidenzsc
 Wir wenden `offline_q` erneut auf dieselben 80 Protokolle an, diesmal also das Backup :eqref:`eq_offline_pessimistic` mit $\kappa = 0.1$:
 
 <!--en:bb964254-->
-Bei den engen Protokollen bestätigt sich, was das Banditenbeispiel erwarten ließ. Die Vorhersage sinkt von $0.25$ auf etwa $0.13$ und übersteigt nur bei 4 Protokollen das Optimum. Bei 29 von 40 Protokollen erzielt die Strategie mehr als die naive Tabelle, bei einem weniger. Der Median ihres Ertrags liegt bei etwa $0.14$. Den Klon übertrifft sie bei 39 von 40 Protokollen.
+Bei den engen Protokollen bestätigt sich, was das Banditenbeispiel erwarten ließ. Die Vorhersage sinkt von $0.25$ auf etwa $0.13$ und übersteigt nur bei 4 Protokollen das Optimum. Bei 29 von 40 Protokollen erzielt die Strategie mehr als die naive Tabelle, bei 1 weniger. Der Median ihres Ertrags liegt bei etwa $0.14$. Den Klon übertrifft sie bei 39 von 40 Protokollen.
 
 <!--en:97b68437-->
 Bei den Protokollen der Gleichverteilungsstrategie beseitigt derselbe Strafterm die Überschätzung. Keine Vorhersage liegt mehr über dem Optimum. Der Ertrag sinkt aber bei 28 von 40 Protokollen und steigt nur bei 4. Jede Aktion wurde mehrere Dutzend Mal erprobt. Daher gibt es kaum zufällig zu hohe Schätzungen, vor denen wir uns schützen müssten. Ein von Paar zu Paar unterschiedlicher Strafterm ändert hier nur, welche der gut belegten Aktionen am besten erscheint. Die Theorie des pessimistischen Offline-Lernens erklärt, wann wir welches Ergebnis erwarten können. Für die Garantie des Verfahrens mit unterer Konfidenzschranke genügt es, wenn das Protokoll die Paare der *optimalen* Strategie abdeckt. Es muss nicht jedes Paar abdecken :cite:`Rashidinejad.Zhu.Ma.ea.2021`. Das enge Protokoll deckt die Aktionen der optimalen Strategie gut ab, alle anderen nur spärlich. Hier hilft Pessimismus. Ein Protokoll der Gleichverteilungsstrategie deckt alles ab, und die naive Tabelle braucht keinen Schutz.
@@ -389,7 +389,7 @@ Die gewählten Zustand-Aktion-Paare der gierigen Strategie aus allen 40 engen Da
 [Untere Konfidenzschranken]{.kicker}
 
 <!--en:709237c1-->
-- **Naive Wahl des empirischen Maximums:** Ein einziger Glückstreffer bei Arm 2 ($\hat{r}(2) = 1.0$, wahrer Mittelwert $0.25$) führt zur falschen Wahl. Der erwartete Ertrag beträgt $0.4375$.
+- **Naive Wahl des empirischen Maximums:** Schon 1 Glückstreffer bei Arm 2 ($\hat{r}(2) = 1.0$, wahrer Mittelwert $0.25$) führt zur falschen Wahl. Der erwartete Ertrag beträgt $0.4375$.
 
 <!--en:bea038e5-->
 - **Untere Konfidenzschranke (LCB):** Zieht den Unsicherheitsradius ab ($b(1) = 0.136$ bzw. $b(2) = 1.358$) und wählt zuverlässig den gut erprobten Arm 1 ($+0.364 > -0.358$).
@@ -464,7 +464,7 @@ Was geschieht bei den engen Protokollen mit 100 Episoden, wenn der Strafparamete
 - **Grenze 1 (eingeschränktes Verknüpfen):** Bei Vorgabe eines hohen Ertrags $g$ imitiert das Modell ganze Trajektorien, die $g$ erzielt haben. Teiltrajektorien aus verschiedenen erfolglosen Episoden verknüpft es dabei nicht.
 
 <!--en:b1b9095f-->
-- **Grenze 2 (zufällige Glückstreffer):** Bei einem Banditen mit einem Schritt zahlt **Aktion A** den Betrag $1$ mit Wahrscheinlichkeit $0.5$ aus (sonst $0$, Mittelwert $0.5$). **Aktion B** zahlt immer $0.6$ aus.
+- **Grenze 2 (zufällige Glückstreffer):** Bei einem 1-Schritt-Banditen zahlt **Aktion A** den Betrag $1$ mit Wahrscheinlichkeit $0.5$ aus (sonst $0$, Mittelwert $0.5$). **Aktion B** zahlt immer $0.6$ aus.
   - Jede protokollierte Episode mit Ertrag $g = 1.0$ hat Aktion A gewählt.
   - Wer auf den maximalen Ertrag $g = 1.0$ konditioniert, wählt daher Aktion A ($0.50$) anstelle der optimalen Aktion B ($0.60$).
 
@@ -472,7 +472,7 @@ Was geschieht bei den engen Protokollen mit 100 Episoden, wenn der Strafparamete
 ::: {.slide title="Verständnisfragen: Teiltrajektorien, LCB-Schwellen und CQL"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:9e55f275-->
 Grundlagen von Offline Reinforcement Learning überprüfen:
@@ -481,7 +481,7 @@ Grundlagen von Offline Reinforcement Learning überprüfen:
 1. **Kalibrierung und Ertrag:** Warum ist Verhaltensklonen bei den FrozenLake-Protokollen der Gleichverteilungsstrategie so gut kalibriert ($\text{pred } 0.01 \approx \text{earned } 0.01$), obwohl naives Offline-Q-Learning mehr als das Zehnfache erzielt ($\text{earned } 0.14$)?
 
 <!--en:a4167b05-->
-2. **Mindestzahl an Zügen für LCB:** Gegeben ist der zweiarmige Bandit ($b(a) = \sqrt{\log 40 / (2n(a))}$, untere Konfidenzschranke für Arm 1 $= 0.364$). Arm 2 hat den empirischen Mittelwert $\hat{r}(2) = 0.70$. Warum verwirft LCB Arm 2 bei $n(2) = 10$ Zügen und wählt ihn bei $n(2) = 17$ Zügen?
+2. **Mindestzahl an Zügen für LCB:** Beim 2-armigen Banditen ($b(a) = \sqrt{\log 40 / (2n(a))}$, untere Konfidenzschranke für Arm 1 $= 0.364$). Arm 2 hat den empirischen Mittelwert $\hat{r}(2) = 0.70$. Warum verwirft LCB Arm 2 bei $n(2) = 10$ Zügen und wählt ihn bei $n(2) = 17$ Zügen?
 
 <!--en:f22563cb-->
 3. **Fixpunkt beim tabellarischen CQL:** Ein Schritt des tabellarischen CQL setzt $\hat{Q}(s, a) = \hat{\mathcal{T}}\hat{Q}(s, a) - \alpha_{\textrm{c}}\big(\frac{\mu(a \mid s)}{\hat{\pi}_e(a \mid s)} - 1\big)$. Für welche Zustand-Aktion-Paare sinkt der Wert, für welche steigt er?

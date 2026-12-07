@@ -1,5 +1,5 @@
 <!--en:daab1405-->
-# Mehrschichtige Perzeptrons
+# Mehrschichtige Perzeptronen
 
 <!--en:b74a442d-->
 In :numref:`chap_classification` berechnete die Softmax-Regression für jede Kleidungskategorie einen Score aus der gewichteten Summe der Pixelwerte und einem Bias: $o_j = \sum_{i=1}^d x_i w_{ij} + b_j$. Diese lineare Form bringt zwei wesentliche Einschränkungen mit sich:
@@ -62,7 +62,7 @@ Dabei addieren wir die Bias-Terme per Broadcasting zu jeder Zeile. Die nichtline
 Warum ist die nichtlineare Aktivierung $\phi$ unverzichtbar? Verzichten wir auf $\phi$, indem wir $\phi(z) = z$ setzen, so gilt $\mathbf{H} = \mathbf{X}\mathbf{W}^{(1)} + \mathbf{b}^{(1)}$. Setzen wir $\mathbf{H}$ in die Ausgabegleichung ein, reduzieren sich die beiden Schichten wieder auf eine einzige affine Transformation:
 
 <!--en:3dba74a7-->
-Ohne Nichtlinearität können auch beliebig viele aufeinanderfolgende vollständig verbundene Schichten nur Funktionen darstellen, die eine einzige lineare Schicht darstellen kann. Ist eine versteckte Schicht schmaler als $\min(d, q)$, beschränkt sie $\mathbf{W}$ sogar auf Matrizen von niedrigem Rang (siehe Aufgabe :exref:`ex_mlp-linear-networks`). Eine elementweise Nichtlinearität wie die *ReLU* (rectified linear unit),
+Ohne Nichtlinearität können auch beliebig viele aufeinanderfolgende vollständig verbundene Schichten nur Funktionen darstellen, die eine einzige lineare Schicht darstellen kann. Ist eine versteckte Schicht schmaler als $\min(d, q)$, beschränkt sie $\mathbf{W}$ sogar auf Matrizen von niedrigem Rang (siehe Übung :exref:`ex_mlp-linear-networks`). Eine elementweise Nichtlinearität wie die *ReLU* (rectified linear unit),
 
 <!--en:627baa15-->
 verhindert diese algebraische Vereinfachung.
@@ -104,7 +104,7 @@ Welche Funktionen kann eine einzige versteckte Schicht ($K = 2$) berechnen? Auf 
 ![Approximation einer glatten Kurve auf einem Intervall durch eine Summe von ReLU-Knickfunktionen $a_j\,\mathrm{ReLU}(x - t_j)$. Jeder Steigungsänderung entspricht eine versteckte Einheit.](../img/mdl-mlp-uat-hinges.svg)
 
 <!--en:95678bcc-->
-Der *universelle Approximationssatz* verallgemeinert diese Aussage auf beliebige Eingabedimensionen $d$. Ein MLP mit einer einzigen versteckten Schicht kann *jede* stetige Funktion auf jeder kompakten Teilmenge von $\mathbb{R}^d$ gleichmäßig mit beliebiger Genauigkeit approximieren. Dazu eignet sich *jede* stetige, nichtpolynomiale Aktivierungsfunktion $\phi$ :cite:`Cybenko.1989,Leshno.Lin.Pinkus.ea.1993`. Einen Beweis für zwei Dimensionen mit Ridge-Funktionen und dem Satz von Stone-Weierstrass behandelt Aufgabe :exref:`ex_mlp-one-hidden-layer`.
+Der *universelle Approximationssatz* verallgemeinert diese Aussage auf beliebige Eingabedimensionen $d$. Ein MLP mit einer einzigen versteckten Schicht kann *jede* stetige Funktion auf jeder kompakten Teilmenge von $\mathbb{R}^d$ gleichmäßig mit beliebiger Genauigkeit approximieren. Dazu eignet sich *jede* stetige, nichtpolynomiale Aktivierungsfunktion $\phi$ :cite:`Cybenko.1989,Leshno.Lin.Pinkus.ea.1993`. Einen Beweis für zwei Dimensionen mit Ridge-Funktionen und dem Satz von Stone-Weierstrass behandelt Übung :exref:`ex_mlp-one-hidden-layer`.
 
 <!--en:ea3212a1-->
 ### Tiefe und Raumfaltung
@@ -140,13 +140,13 @@ Wo $\phi'(z_j) \approx 0$ gilt, stockt der Gradientenfluss (gradient flow). :num
 - **GELU und SiLU (Swish):** Die *Gaussian Error Linear Unit* $\mathrm{GELU}(z) = z\,\Phi(z)$ (mit der Verteilungsfunktion $\Phi$ der Standardnormalverteilung) und die verwandte Funktion $\mathrm{SiLU}(z) = z\,\sigma(z)$ glätten den Knick der ReLU im Ursprung. Beide verlaufen durch $z = 0$ mit Steigung $1/2$. Die GELU hat nahe $z \approx -0.75$ eine flache Senke im negativen Bereich. In modernen Transformern sind beide Funktionen als Aktivierungen üblich :cite:`Hendrycks.Gimpel.2016`.
 
 <!--en:841d5af1-->
-- **Sigmoidfunktion und Tanh:** Die logistische Sigmoidfunktion $\sigma(z) = 1/(1 + e^{-z}) \in (0, 1)$ hat die Ableitung $\sigma'(z) = \sigma(z)(1 - \sigma(z)) \leq 1/4$. Der zum Ursprung punktsymmetrische hyperbolische Tangens $\tanh(z) = (1 - e^{-2z})/(1 + e^{-2z}) = 2\sigma(2z) - 1 \in (-1, 1)$ (Aufgabe :exref:`ex_mlp-sigmoid-tanh`) hat die Ableitung $1 - \tanh^2(z) \leq 1$. Beide Funktionen nähern sich in der Sättigung horizontalen Asymptoten ($\phi'(z) \to 0$), sobald $|z|$ über $\sim 3$ hinauswächst. Multiplizieren sich die Ableitungen $\sigma'(z) \leq 1/4$ über $K$ Schichten, bleibt höchstens der Anteil $4^{-K}$ des Gradienten erhalten (*verschwindende Gradienten*; vanishing gradients; siehe :numref:`sec_numerical_stability`). Heute dienen die Sigmoidfunktion und $\tanh$ in rekurrenten Architekturen vor allem als beschränkte *Gates* und zur Begrenzung der Zustandswerte (:numref:`chap_modern_rnn`).
+- **Sigmoidfunktion und Tanh:** Die logistische Sigmoidfunktion $\sigma(z) = 1/(1 + e^{-z}) \in (0, 1)$ hat die Ableitung $\sigma'(z) = \sigma(z)(1 - \sigma(z)) \leq 1/4$. Der zum Ursprung punktsymmetrische hyperbolische Tangens $\tanh(z) = (1 - e^{-2z})/(1 + e^{-2z}) = 2\sigma(2z) - 1 \in (-1, 1)$ (Übung :exref:`ex_mlp-sigmoid-tanh`) hat die Ableitung $1 - \tanh^2(z) \leq 1$. Beide Funktionen nähern sich in der Sättigung horizontalen Asymptoten ($\phi'(z) \to 0$), sobald $|z|$ über $\sim 3$ hinauswächst. Multiplizieren sich die Ableitungen $\sigma'(z) \leq 1/4$ über $K$ Schichten, bleibt höchstens der Anteil $4^{-K}$ des Gradienten erhalten (*verschwindende Gradienten*; vanishing gradients; siehe :numref:`sec_numerical_stability`). Heute dienen die Sigmoidfunktion und $\tanh$ in rekurrenten Architekturen vor allem als beschränkte *Gates* und zur Begrenzung der Zustandswerte (:numref:`chap_modern_rnn`).
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
 
 <!--en:901c964b-->
-Lineare Modelle sind in jeder Koordinate monoton und können Wechselwirkungen zwischen Merkmalen wie bei XOR nicht erfassen. Mehrschichtige Perzeptrons überwinden beide Einschränkungen, indem sie vor der linearen Ausgabeschicht versteckte Schichten $\mathbf{H}^{(k)} = \phi(\mathbf{H}^{(k-1)}\mathbf{W}^{(k)} + \mathbf{b}^{(k)})$ einfügen. Ohne eine nichtlineare Aktivierung $\phi$ reduzieren sich aufeinanderfolgende affine Transformationen auf eine einzige affine Abbildung. Mit jeder stetigen, nichtpolynomialen Aktivierungsfunktion kann eine einzige, hinreichend breite versteckte Schicht jede stetige Funktion auf einer kompakten Menge approximieren. Verketten wir dagegen $m$ versteckte Schichten, können sie den Raum wiederholt falten und so $2^m$ lineare Bereiche mit $O(m)$ Einheiten erzeugen. Gleichrichtende Aktivierungsfunktionen wie ReLU ($\max(z, 0)$) und GELU ($z\Phi(z)$) haben für große positive Eingaben eine Steigung von eins oder nahezu eins. Damit vermeiden sie in diesem Bereich die Sättigung, die Gradienten in tiefen Netzen mit Sigmoid- oder $\tanh$-Einheiten abschwächt.
+Lineare Modelle sind in jeder Koordinate monoton und können Wechselwirkungen zwischen Merkmalen wie bei XOR nicht erfassen. Mehrschichtige Perzeptronen überwinden beide Einschränkungen, indem sie vor der linearen Ausgabeschicht versteckte Schichten $\mathbf{H}^{(k)} = \phi(\mathbf{H}^{(k-1)}\mathbf{W}^{(k)} + \mathbf{b}^{(k)})$ einfügen. Ohne eine nichtlineare Aktivierung $\phi$ reduzieren sich aufeinanderfolgende affine Transformationen auf eine einzige affine Abbildung. Mit jeder stetigen, nichtpolynomialen Aktivierungsfunktion kann eine einzige, hinreichend breite versteckte Schicht jede stetige Funktion auf einer kompakten Menge approximieren. Verketten wir dagegen $m$ versteckte Schichten, können sie den Raum wiederholt falten und so $2^m$ lineare Bereiche mit $O(m)$ Einheiten erzeugen. Gleichrichtende Aktivierungsfunktionen wie ReLU ($\max(z, 0)$) und GELU ($z\Phi(z)$) haben für große positive Eingaben eine Steigung von eins oder nahezu eins. Damit vermeiden sie in diesem Bereich die Sättigung, die Gradienten in tiefen Netzen mit Sigmoid- oder $\tanh$-Einheiten abschwächt.
 
 <!--en:2294243a-->
 ## Übungen
@@ -196,7 +196,7 @@ Lineare Modelle sind in jeder Koordinate monoton und können Wechselwirkungen zw
 [Diskussion](https://d2l.discourse.group/t/17984)
 
 <!--en:f744bb21-->
-Mehrschichtige Perzeptrons: versteckte Schichten und Nichtlinearität<br>**XOR und Wechselwirkungen zwischen Merkmalen · versteckte Repräsentationen · universelle Approximation · Raumfaltung durch Tiefe · Ableitungen der Aktivierungsfunktionen**
+Mehrschichtige Perzeptronen: versteckte Schichten und Nichtlinearität<br>**XOR und Wechselwirkungen zwischen Merkmalen · versteckte Repräsentationen · universelle Approximation · Raumfaltung durch Tiefe · Ableitungen der Aktivierungsfunktionen**
 
 <!--en:a72d7daf-->
 ::: {.slide title="Zwei strukturelle Grenzen linearer Modelle"}
@@ -467,7 +467,7 @@ Drei kurze Rechenaufgaben zur Funktionsweise eines MLP:
 3. **Verbleibender Gradient:** Bei der Sigmoidfunktion und $z = 0$ bleiben $(1/4)^5 = 1/1024 \approx 0.1\%$ erhalten, bei der ReLU und $z = 4$ sind es $1^5 = 100\%$.
 
 <!--en:c8be603c-->
-::: {.slide title="Zusammenfassung: mehrschichtige Perzeptrons und Aktivierungsfunktionen"}
+::: {.slide title="Zusammenfassung: mehrschichtige Perzeptronen und Aktivierungsfunktionen"}
 
 <!--en:c5a222f8-->
 [Das Wichtigste in Kürze]{.kicker}

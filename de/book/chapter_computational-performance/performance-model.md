@@ -20,7 +20,7 @@ Auf GPUs von NVIDIA berechnet JAX fp32-Matrixprodukte bereits standardmäßig au
 Schon vor der ersten Zeitmessung können wir aus den Formen der beteiligten Tensoren vorhersagen, welche Ressource eine Operation begrenzt. In :numref:`subsec_kv-cache-prefill-decode` haben wir damit kurz erklärt, warum der Prefill Token viel schneller verarbeitet als das autoregressive Dekodieren. Hier arbeiten wir diesen Gedanken aus.
 
 <!--en:88ee42f5-->
-### FLOPs und Bytes zählen
+### Zählung von FLOPs und Bytes
 
 <!--en:19d328b3-->
 Jede Tensoroperation beansprucht die GPU auf zweierlei Weise. Sie rechnet, wobei wir jede Addition und jede Multiplikation als eine *Gleitkommaoperation* zählen (floating-point operation, FLOP). Außerdem überträgt sie Bytes zwischen dem Hauptspeicher der GPU und den Prozessoren auf dem Chip.
@@ -38,7 +38,7 @@ Betrachten wir das Matrixprodukt $\mathbf{X}\mathbf{W}$ mit $\mathbf{X} \in \mat
 Der mittlere Ausdruck zeigt, dass die kleinste der drei Dimensionen $(B, D, F)$ die Intensität bestimmt. Ist die Batchgröße $B$ wesentlich kleiner als die Schichtdimensionen, wächst die Intensität linear mit $B$. Jedes aus dem Speicher gelesene Gewicht kommt in allen $B$ Zeilen zum Einsatz.
 
 <!--en:227bf092-->
-Betrachten wir einen GPT mit einer Milliarde Parametern und der Breite $D = F = 2048$ in bf16 ($b = 2$). Ein Minibatch aus 8 Sequenzen mit je 1024 Token hat im Training $B = 8192$ Zeilen. Das ergibt $I \approx 910$ FLOP/Byte nach :eqref:`eq_matmul_intensity`, begrenzt durch die Breite $D$. Bei der autoregressiven Generierung einer einzelnen Sequenz gelten $B = 1$ und $I \approx 1$ FLOP/Byte. Zwischen Training und Dekodierung unterscheidet sich die Intensität derselben Schicht um fast drei Größenordnungen. Am unteren Ende liegt eine elementweise Operation wie $y_i = x_i + 1$. Unabhängig von der Tensorgröße führt sie 1 FLOP pro $2b$ übertragenen Bytes aus ($I = 0.25$ FLOP/Byte in bf16).
+Betrachten wir ein GPT mit einer Milliarde Parametern und der Breite $D = F = 2048$ in bf16 ($b = 2$). Ein Minibatch aus 8 Sequenzen mit je 1024 Token hat im Training $B = 8192$ Zeilen. Das ergibt $I \approx 910$ FLOP/Byte nach :eqref:`eq_matmul_intensity`, begrenzt durch die Breite $D$. Bei der autoregressiven Generierung einer einzelnen Sequenz gelten $B = 1$ und $I \approx 1$ FLOP/Byte. Zwischen Training und Dekodierung unterscheidet sich die Intensität derselben Schicht um fast drei Größenordnungen. Am unteren Ende liegt eine elementweise Operation wie $y_i = x_i + 1$. Unabhängig von der Tensorgröße führt sie 1 FLOP pro $2b$ übertragenen Bytes aus ($I = 0.25$ FLOP/Byte in bf16).
 
 <!--en:acd2838d-->
 ### Das Roofline-Modell
@@ -224,7 +224,7 @@ Die gemessene Schrittdauer weicht um höchstens etwa 10% von den vorhergesagten 
 Die drei `gemm`-Zeilen fassen die fünf großen Matrixprodukte zusammen. `multi_tensor_apply_kernel` führt die SGD-Aktualisierung im Batch in den vorhergesagten 0.4 ms aus.
 
 <!--en:39fb1ca7-->
-Beachten Sie, dass eine separate Aktualisierung durch den Optimierer unabhängig von der Batchgröße eine feste Zeit benötigt. Bei Batchgröße 128 sinkt die Laufzeit der fünf Produkte auf jeweils rund 0.07 ms (die Produkte sind dann bandbreitenbegrenzt). Damit dauert die Aktualisierung mit 0.4 ms länger als alle fünf Produkte zusammen.
+Eine separate Aktualisierung durch den Optimierer benötigt unabhängig von der Batchgröße eine feste Zeit. Bei Batchgröße 128 sinkt die Laufzeit der fünf Produkte auf jeweils rund 0.07 ms (die Produkte sind dann bandbreitenbegrenzt). Damit dauert die Aktualisierung mit 0.4 ms länger als alle fünf Produkte zusammen.
 
 <!--en:844ba5af-->
 XLA integriert die SGD-Aktualisierung direkt in die Produkte für die Gewichtsgradienten (`gemm_fusion_dot`). Vor dem Schreiben des aktualisierten Gewichts zieht XLA den skalierten Gradienten ab. Damit entfallen das separate Schreiben und erneute Lesen des Gradienten.
@@ -263,8 +263,8 @@ Für die Laufzeit einer GPU-Operation gilt $t \gtrsim \max(h,\, \textrm{FLOPs}/P
 
 <!--en:a344c0b2-->
 4. **Diagnose anhand von Laufzeiten.** Angenommen, `d2l.Benchmark` liefert für vier bf16-Operationen auf der RTX 4090 ($P = 165$ TFLOP/s, $\beta = 1.008$ TB/s) die folgenden Zeiten pro Aufruf. Operation A multipliziert zwei Matrizen der Form $8192 \times 8192$ in 7.4 ms. Operation B wendet die Softmax-Funktion zeilenweise auf eine Matrix der Form $8192 \times 8192$ an und braucht dafür 0.30 ms (rund 5 FLOPs pro Element, ein Lese- und ein Schreibzugriff). Operation C multipliziert zwei Matrizen der Form $256 \times 256$ in 10 µs, Operation D zwei Matrizen der Form $1536 \times 1536$ in 0.10 ms.
-    1. Berechnen Sie für jede Operation die arithmetische Intensität und die Anteile von $P$ und $\beta$, die sie erreicht. Ordnen Sie jede Operation nach zwei Kriterien ein: der Lage ihrer Intensität relativ zum Knickpunkt und der Grenze, der sich ihr Durchsatz nähert. Wo unterscheiden sich die beiden Einordnungen?
-    1. Betrachten Sie jede Operation, die keiner der beiden Grenzen nahekommt. Unterscheiden Sie zwei mögliche Ursachen: die Latenz $h$ für den Start durch den Host und eine zu geringe Anzahl von Kacheln für die Thread-Blöcke, um alle Streaming-Multiprozessoren auszulasten. Was würde das Zeitdiagramm eines Profilers jeweils zeigen?
+    1. Berechnen Sie für jede Operation die arithmetische Intensität und die Anteile von $P$ und $\beta$, die sie erreicht. Klassifizieren Sie jede Operation nach zwei Kriterien: der Lage ihrer Intensität relativ zum Knickpunkt und der Grenze, der sich ihr Durchsatz nähert. Wo unterscheiden sich die beiden Klassifikationen?
+    1. Betrachten Sie jede Operation, die keiner der beiden Grenzen nahekommt. Unterscheiden Sie zwei mögliche Ursachen: die Latenz $h$ für den Start durch den Host und eine zu geringe Anzahl von Kacheln für die Thread-Blöcke, um alle Streaming Multiprocessors auszulasten. Was würde das Zeitdiagramm eines Profilers jeweils zeigen?
 
 <!--en:cfefce55-->
 5. [code] **Ein Pipeline-Modell für den Start durch den Host.** ● Modellieren Sie einen GPU-Aufruf mit drei Zeitspannen: der Zeit $h$ für das Einreihen durch den Host, der Ausführungszeit $t_\textrm{dev}$ auf dem Gerät und der Latenz $\sigma$ der abschließenden Barriere.
@@ -273,7 +273,7 @@ Für die Laufzeit einer GPU-Operation gilt $t \gtrsim \max(h,\, \textrm{FLOPs}/P
     1. Führen Sie beide Schleifen für Matrizen mit den Seitenlängen $256, 512, 1024, 2048, 4096$ aus. Schätzen Sie $h$, $\sigma$ und $t_\textrm{dev}$. Bestimmen Sie, ab welcher Ausführungszeit auf dem Gerät pro Schritt das Lesen eines Skalars in jedem Schritt weniger als 10% zusätzliche Zeit kostet.
 
 <!--en:be94d524-->
-6. [code] **Kacheln und Wellen.** ● Eine GPU besteht aus $n_\textrm{SM}$ Streaming-Multiprozessoren (SMs, $n_\textrm{SM} = 128$ auf der RTX 4090). Nehmen Sie an, ein Kernel für Matrixprodukte zerlegt eine Ausgabe der Form $n \times n$ in Kacheln der Form $128 \times 128$. Jeder SM berechnet jeweils eine Kachel mit der Rate $P / n_\textrm{SM}$. Die Berechnung läuft in Wellen von höchstens $n_\textrm{SM}$ Kacheln ab.
+6. [code] **Kacheln und Wellen.** ● Eine GPU besteht aus $n_\textrm{SM}$ Streaming Multiprocessors (SMs, $n_\textrm{SM} = 128$ auf der RTX 4090). Nehmen Sie an, ein Kernel für Matrixprodukte zerlegt eine Ausgabe der Form $n \times n$ in Kacheln der Form $128 \times 128$. Jeder SM berechnet jeweils eine Kachel mit der Rate $P / n_\textrm{SM}$. Die Berechnung läuft in Wellen von höchstens $n_\textrm{SM}$ Kacheln ab.
     1. Leiten Sie den nach diesem Modell erreichbaren Anteil am Spitzendurchsatz als Funktion von $n$ und $n_\textrm{SM}$ her. Vergleichen Sie das Ergebnis mit Ihrer Messreihe in :numref:`subsec_perf-sweep`.
     1. Sagen Sie den Anteil am Spitzendurchsatz für $n = 2048, 2176, 2304,
        2432, 2560$ vorher (aufeinanderfolgende Vielfache von 128) und messen Sie ihn. Erklären Sie, wo die Messungen vom einfachen Wellenmodell abweichen.
@@ -322,7 +322,7 @@ Das Roofline-Modell: Grenzen durch Rechenleistung, Bandbreite und Startkosten<br
 - **Die kleinste Dimension entscheidet:** Die kleinste der drei Größen Tokenzahl $B$ im Batch, Eingabebreite $D$ und Ausgabebreite $F$ begrenzt die Wiederverwendung der Daten.
 
 <!--en:3e19d291-->
-- **Wiederverwendung der Gewichte im Batch:** Für $B \ll D, F$ entfällt der größte Teil des DRAM-Verkehrs auf das Lesen von $\mathbf{W}$ ($bDF$ Byte). Jedes Gewicht kommt in allen $B$ Zeilen des Batches zum Einsatz.
+- **Wiederverwendung der Gewichte im Batch:** Für $B \ll D, F$ entfällt der größte Teil des DRAM-Verkehrs auf das Lesen von $\mathbf{W}$ ($bDF$ Byte). Jedes Gewicht kommt in allen $B$ Zeilen des Batchs zum Einsatz.
 
 <!--en:25f52557-->
 ::: {.slide title="Die Intensität einer GPT-Schicht variiert um den Faktor 1000"}
@@ -536,13 +536,13 @@ Ein SGD-Schritt eines MLP mit 3 Schichten ($4096 \to 4096 \to 4096 \to 10$) mit 
 - **Rechnerische Vorhersage ($2.5\text{ ms}$):** Fünf große Matrizenmultiplikationen der Form $1024 \times 4096 \times 4096$ (2 im Vorwärtsdurchlauf, 2 für Gewichtsgradienten, 1 für Eingabegradienten) dauern bei $I \approx 340 > 82$ insgesamt $5 \times \frac{2 \cdot 1024 \cdot 4096^2}{82.6 \times 10^{12}} = 5 \times 0.42 = 2.1\text{ ms}$. Hinzu kommen $0.40\text{ ms}$ für die Übertragung von $12\text{ B} \times 33.6\text{M} = 0.40\text{ GB}$ bei der SGD-Aktualisierung.
 
 <!--en:967ba346-->
-Das Profil bestätigt unsere rechnerische Vorhersage von $2.5\text{ ms}$ bis auf $10\%$. Die GPU arbeitet während fast $100\%$ des Schritts. Auf `gemm`-Kernel entfallen $> 75\%$ der Arbeitszeit des Geräts.
+Das Profil bestätigt die rechnerische Vorhersage von $2.5\text{ ms}$ bis auf $10\%$. Die GPU arbeitet während fast $100\%$ des Schritts. Auf `gemm`-Kernel entfallen $> 75\%$ der Arbeitszeit des Geräts.
 
 <!--en:d40a784f-->
 ::: {.slide title="Verständnisfragen zur Roofline-Schranke und zur Begrenzung durch Startkosten"}
 
 <!--en:929b7671-->
-[Wissenskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:ec5c0e37-->
 Gegeben ist eine RTX 4090 (`bfloat16`-Spitzenleistung $P = 165\text{ TFLOP/s}$, Bandbreite $\beta = 1.0\text{ TB/s}$, Knickpunkt $I^* = 164\text{ FLOP/byte}$, Start durch den Host $h = 10\,\mu\text{s}$). Welche Untergrenze greift für jede der folgenden `bfloat16`-Operationen, und wie lange dauert sie mindestens?

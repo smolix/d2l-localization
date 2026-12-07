@@ -5,7 +5,7 @@
 Die Sätze *„Hund beißt Mann“* und *„Mann beißt Hund“* enthalten dieselben drei Wörter. Die unmaskierte Self-Attention-Schicht aus :numref:`sec_multihead-attention` liefert für beide exakt dieselben Ausgabevektoren in vertauschter Reihenfolge, denn die Attention-Gewichte hängen allein vom Tokeninhalt ab. Damit das Modell die Wortreihenfolge unterscheiden kann, muss die Positionsinformation in die Darstellung oder in die Berechnung der Scores eingehen.
 
 <!--en:9437f17f-->
-Die Verfahren lassen sich in drei Gruppen einteilen. Die erste addiert einen Positionsvektor $\mathbf{p}_i$ zu jeder Tokeneinbettung (token embedding). Die zweite dreht Abfragen (queries) und Schlüssel (keys) um positionsabhängige Winkel (*Rotary Position Embeddings*, RoPE). Die dritte verringert die Attention-Scores um eine Abstandsstrafe (distance penalty) (*ALiBi*). Alle drei unterscheiden Positionen innerhalb der Kontextlänge des Trainings. Bei der Extrapolation auf längere Sequenzen verhalten sie sich jedoch sehr unterschiedlich. Zunächst formulieren wir die Permutationssymmetrie der Self-Attention mathematisch. Anschließend konstruieren und vergleichen wir fünf Verfahren anhand eines Byte-Sprachmodells mit zwei reinen Attention-Schichten (`TinyCharLM`). Wir trainieren es bei Länge $128$ und werten es bis zur Länge $512$ aus.
+Die Verfahren lassen sich in drei Gruppen einteilen. Die erste addiert einen Positionsvektor $\mathbf{p}_i$ zu jeder Tokeneinbettung. Die zweite dreht Abfragen und Schlüssel um positionsabhängige Winkel (*Rotary Position Embeddings*, RoPE). Die dritte verringert die Attention-Scores um eine Abstandsstrafe (distance penalty) (*ALiBi*). Alle drei unterscheiden Positionen innerhalb der Kontextlänge des Trainings. Bei der Extrapolation auf längere Sequenzen verhalten sie sich jedoch sehr unterschiedlich. Zunächst formulieren wir die Permutationssymmetrie der Self-Attention mathematisch. Anschließend konstruieren und vergleichen wir fünf Verfahren anhand eines Byte-Sprachmodells mit zwei reinen Attention-Schichten (`TinyCharLM`). Wir trainieren es bei Länge $128$ und werten es bis zur Länge $512$ aus.
 
 <!--en:d55116c7-->
 ## Permutationsäquivarianz
@@ -19,20 +19,20 @@ f(\mathbf{X})$.
 
 <!--en:1e186a78-->
 **Beweis.** Da lineare Projektionen zeilenweise wirken, gilt $(\boldsymbol{\Pi}\mathbf{X})\mathbf{W} = \boldsymbol{\Pi}(\mathbf{X}\mathbf{W})$ für $\mathbf{W}_q, \mathbf{W}_k, \mathbf{W}_v$. Die Score-Matrix geht in $\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top$ über. Die zeilenweise angewandte Softmax-Funktion vertauscht mit Zeilen- und Spaltenpermutationen. Daher gilt $\mathrm{softmax}(\boldsymbol{\Pi} \mathbf{S} \boldsymbol{\Pi}^\top) =
-\boldsymbol{\Pi}\, \mathrm{softmax}(\mathbf{S})\, \boldsymbol{\Pi}^\top$. Multiplizieren wir mit den permutierten Werten $\boldsymbol{\Pi}\mathbf{X}\mathbf{W}_v$ und nutzen die Identität $\boldsymbol{\Pi}^\top \boldsymbol{\Pi} = \mathbf{I}$, so erhalten wir $\boldsymbol{\Pi} f(\mathbf{X})$. Die Äquivarianz bleibt erhalten, wenn wir die Ausgaben der Köpfe konkatenieren und $\mathbf{W}_o$ zeilenweise anwenden. $\blacksquare$
+\boldsymbol{\Pi}\, \mathrm{softmax}(\mathbf{S})\, \boldsymbol{\Pi}^\top$. Multiplizieren wir mit den permutierten Werten $\boldsymbol{\Pi}\mathbf{X}\mathbf{W}_v$ und nutzen die Identität $\boldsymbol{\Pi}^\top \boldsymbol{\Pi} = \mathbf{I}$, so erhalten wir $\boldsymbol{\Pi} f(\mathbf{X})$. Die Äquivarianz bleibt erhalten, wenn wir die Ausgaben der Köpfe verketten und $\mathbf{W}_o$ zeilenweise anwenden. $\blacksquare$
 
 <!--en:a448c398-->
 Wir überprüfen die Permutationsäquivarianz numerisch an einer `MultiHeadAttention`-Schicht mit vier Köpfen:
 
 <!--en:7794bbee-->
-Auch wenn wir äquivariante Schichten oder auf einzelne Token wirkende mehrschichtige Perzeptrons (multilayer perceptrons, MLPs) stapeln, bleibt die Äquivarianz erhalten. Eine *kausale Maske* bricht jedoch die Permutationssymmetrie, denn die Attention an Position $i$ berücksichtigt $i+1$ Positionen einschließlich der eigenen. Diese Asymmetrie nutzt weiter unten *NoPE*.
+Auch wenn wir äquivariante Schichten oder auf einzelne Token wirkende mehrschichtige Perzeptronen (multilayer perceptrons, MLPs) stapeln, bleibt die Äquivarianz erhalten. Eine *kausale Maske* bricht jedoch die Permutationssymmetrie, denn die Attention an Position $i$ berücksichtigt $i+1$ Positionen einschließlich der eigenen. Diese Asymmetrie nutzt weiter unten *NoPE*.
 
 <!--en:8ed36138-->
 ## Absolute Positionseinbettungen
 
 <!--en:8953f510-->
 Der ursprüngliche Transformer :cite:`Vaswani.Shazeer.Parmar.ea.2017` bricht die Permutationssymmetrie bereits an der Eingabe. Dazu addiert er einen Positionsvektor $\mathbf{p}_i
-\in \mathbb{R}^d$ (Zeile $i$ von $\mathbf{P}$) zu jeder Token-Einbettung $\mathbf{x}_i$. Eine Permutation der Token bildet somit $\mathbf{X} + \mathbf{P}$ auf $\boldsymbol{\Pi}\mathbf{X} + \mathbf{P} \neq
+\in \mathbb{R}^d$ (Zeile $i$ von $\mathbf{P}$) zu jeder Tokeneinbettung $\mathbf{x}_i$. Eine Permutation der Token bildet somit $\mathbf{X} + \mathbf{P}$ auf $\boldsymbol{\Pi}\mathbf{X} + \mathbf{P} \neq
 \boldsymbol{\Pi}(\mathbf{X} + \mathbf{P})$ ab.
 
 <!--en:f0d50527-->
@@ -67,7 +67,7 @@ Da wir jedoch $\mathbf{p}_i$ zu $\mathbf{x}_i$ *addieren*, ergeben sich für den
 
 <!--en:cff8dc2e-->
 Die beiden gemischten Terme koppeln den Inhalt an die *absolute* Position. Sie ändern sich, wenn wir $i$ und $j$ gemeinsam verschieben. Selbst $\mathbf{p}_i^\top \mathbf{A}\,
-\mathbf{p}_j$ hängt nur dann allein von $j - i$ ab, wenn $\mathbf{A}$ blockdiagonal ist und die $2 \times 2$-Blöcke skalierte Drehungen beschreiben (:exref:`ex_positional-information-additive-codes`).
+\mathbf{p}_j$ hängt nur dann allein von $j - i$ ab, wenn $\mathbf{A}$ blockdiagonal ist und die $2 \times 2$-Blöcke skalierte Drehungen beschreiben (Übung :exref:`ex_positional-information-additive-codes`).
 
 <!--en:31aead68-->
 ## Rotary Position Embeddings
@@ -85,7 +85,7 @@ Fordern wir $\mathbf{R}_i^\top \mathbf{R}_j = \mathbf{R}_{j-i}$ und hat $\mathbf
 Die Werte bleiben ungedreht. Dadurch bleibt die Ausgabe der Schicht invariant, wenn wir alle Positionen gemeinsam verschieben. RoPE ist die übliche Positionskodierung in modernen Sprachmodellen mit offenen Gewichten.
 
 <!--en:71e13ed8-->
-![Rotary Position Embeddings drehen jedes zweidimensionale Merkmalspaar der Abfrage und des Schlüssels um einen Winkel, der proportional zur Position ist. Verschieben sich beide Positionen um denselben Betrag, hier um 3, so drehen sich beide Vektoren gemeinsam. Der Winkel zwischen ihnen ($2\theta + \varphi$ in beiden Teilbildern) und damit auch der Attention-Score bleiben gleich. Dabei gibt $\theta = \omega_m$ an, um welchen Winkel sich das Paar $m$ pro Positionsschritt dreht. Der Winkel zwischen der ungedrehten Abfrage und dem ungedrehten Schlüssel ist $\varphi$.](../img/mdl-attention-rope-rotation.svg)
+![Rotierende Positionseinbettungen (Rotary Position Embeddings) drehen jedes zweidimensionale Merkmalspaar der Abfrage und des Schlüssels um einen Winkel, der proportional zur Position ist. Verschieben sich beide Positionen um denselben Betrag, hier um 3, so drehen sich beide Vektoren gemeinsam. Der Winkel zwischen ihnen ($2\theta + \varphi$ in beiden Teilbildern) und damit auch der Attention-Score bleiben gleich. Dabei gibt $\theta = \omega_m$ an, um welchen Winkel sich das Paar $m$ pro Positionsschritt dreht. Der Winkel zwischen der ungedrehten Abfrage und dem ungedrehten Schlüssel ist $\varphi$.](../img/mdl-attention-rope-rotation.svg)
 
 <!--en:ebe96f42-->
 Verschieben wir alle Positionen um einen beliebigen Versatz, so bleiben die RoPE-Scores bis auf Rundungsfehler in float32 gleich. Bei additiver sinusförmiger Kodierung ändern sich die Scores dagegen um $O(1)$. Dafür sind die gemischten Terme aus Inhalt und Position in :eqref:`eq_pos-four-terms` verantwortlich:
@@ -161,7 +161,7 @@ Warum versagt RoPE jenseits der Trainingslänge $L = 128$, und wie lässt sich d
 Die *Positionsinterpolation* :cite:`Chen.Wong.Chen.ea.2023` skaliert alle Winkel mit $128 / 512 = 1/4$. So bildet sie den neuen Kontextbereich auf das Trainingsintervall $[0, 128)$ ab. Ohne Fine-Tuning zerstört die Skalierung der schnellen Paare jedoch die lokalen Phasendifferenzen, anhand derer das Modell benachbarte Bytes unterscheidet. Wir lassen deshalb die schnellen Paare unverändert und skalieren *nur* die langsamen. Das ist die Grundidee von *YaRN* :cite:`Peng.Quesnelle.Fan.ea.2024` und der *NTK-bewussten Skalierung* (die die Basis gemäß $b \mapsto b\, s^{d_h/(d_h - 2)}$ erhöht). So machen wir den Anstieg der Perplexität bei der Extrapolation ohne zusätzliche Trainingskosten weitgehend rückgängig:
 
 <!--en:ec44e8a7-->
-Skalieren wir nur die langsamen Paare neu, sinkt die Perplexität bei Länge 512 von etwa $27$ auf etwa $9$, ohne dass wir ein einziges Gewicht aktualisieren. Ein kurzes Fine-Tuning bei der Ziellänge schließt die verbleibende Lücke (:exref:`ex_positional-information-position-interpolation`).
+Skalieren wir nur die langsamen Paare neu, sinkt die Perplexität bei Länge 512 von etwa $27$ auf etwa $9$, ohne dass wir ein einziges Gewicht aktualisieren. Ein kurzes Fine-Tuning bei der Ziellänge schließt die verbleibende Lücke (Übung :exref:`ex_positional-information-position-interpolation`).
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -183,7 +183,7 @@ Unmaskierte Self-Attention ist permutationsäquivariant: Es gilt $f(\boldsymbol{
 
 <!--en:0de0f84e-->
 1. **Additive Codes im Score.** Bei der additiven Kodierung aus :numref:`subsec_pos-sinusoidal` berechnet ein Kopf der ersten Schicht den Score für die Eingaben an den Positionen $i$ und $j$ aus den vier Termen in :eqref:`eq_pos-four-terms` mit $\mathbf{A} = \mathbf{W}_q \mathbf{W}_k^\top / \sqrt{d_h}$.
-    1. Es sei $\mathbf{J}$ die Drehung der Ebene um $\pi/2$. Zeigen Sie mithilfe von :eqref:`eq_sinusoidal-rotation`, dass der rein positionsabhängige Term $\mathbf{p}_i^\top \mathbf{A}\, \mathbf{p}_j$ nur von $j - i$ abhängt, wenn $\mathbf{A}$ blockdiagonal ist und für jedes Frequenzpaar einen $2 \times 2$-Block der Form $a_m \mathbf{I} + b_m \mathbf{J}$ enthält. In :exref:`ex_positional-information-distinct-positions-distinct-codes` geht es um den Fall $\mathbf{A} = \mathbf{I}$. Zeigen Sie anschließend, dass ein einziger von null verschiedener Eintrag von $\mathbf{A}$, der zwei verschiedene Frequenzpaare koppelt, diese Eigenschaft zerstört.
+    1. Es sei $\mathbf{J}$ die Drehung der Ebene um $\pi/2$. Zeigen Sie mithilfe von :eqref:`eq_sinusoidal-rotation`, dass der rein positionsabhängige Term $\mathbf{p}_i^\top \mathbf{A}\, \mathbf{p}_j$ nur von $j - i$ abhängt, wenn $\mathbf{A}$ blockdiagonal ist und für jedes Frequenzpaar einen $2 \times 2$-Block der Form $a_m \mathbf{I} + b_m \mathbf{J}$ enthält. In Übung :exref:`ex_positional-information-distinct-positions-distinct-codes` geht es um den Fall $\mathbf{A} = \mathbf{I}$. Zeigen Sie anschließend, dass ein einziger von null verschiedener Eintrag von $\mathbf{A}$, der zwei verschiedene Frequenzpaare koppelt, diese Eigenschaft zerstört.
     1. Bestimmen Sie, wann der gemischte Term aus Inhalt und Position $\mathbf{x}_i^\top \mathbf{A}\, \mathbf{p}_j$ bei jeder Verschiebung von $j$ unverändert bleibt. Erklären Sie damit, warum sich der Score der additiven Kodierung beim Verschiebungstest in :numref:`subsec_pos-rope` ändert und warum RoPE keinen gemischten Term aus Inhalt und Position enthält.
    :exlabel:`ex_positional-information-additive-codes`
 
@@ -203,18 +203,18 @@ Unmaskierte Self-Attention ist permutationsäquivariant: Es gilt $f(\boldsymbol{
 
 <!--en:2d2411b9-->
 1. **Bevorzugter Versatz bei RoPE.** ● Zerlegen Sie eine Abfrage $\mathbf{q}$ und einen Schlüssel $\mathbf{k}$ in die $d_h/2$ zweidimensionalen Paare $\mathbf{q}^{(m)},
-   \mathbf{k}^{(m)} \in \mathbb{R}^2$, auf die :eqref:`eq_rope-def` wirkt. Es sei $\delta = j - i$ der Versatz der Schlüsselposition $j$ gegenüber der Abfrageposition $i$.
+   \mathbf{k}^{(m)} \in \mathbb{R}^2$, auf die jeweils :eqref:`eq_rope-def` wirkt. Es sei $\delta = j - i$ der Versatz der Schlüsselposition $j$ gegenüber der Abfrageposition $i$.
     1. Zeigen Sie, dass der RoPE-Score aus :eqref:`eq_rope-goal` durch folgende Summe gegeben ist:
        $$\sum_{m=0}^{d_h/2-1} \|\mathbf{q}^{(m)}\|\, \|\mathbf{k}^{(m)}\| \cos(\delta\,\omega_m - \psi_m),$$
        Dabei ist $\psi_m$ der Winkel von $\mathbf{k}^{(m)}$ nach $\mathbf{q}^{(m)}$ (der Winkel $\varphi$ aus :numref:`fig_rope-rotation` mit umgekehrtem Vorzeichen).
     1. Wählen Sie die Winkel $\psi_m$ so, dass jedes Paar beim Versatz $\delta = -1$, also beim vorherigen Token, seinen maximalen Beitrag liefert. Alle Produkte $\|\mathbf{q}^{(m)}\|\, \|\mathbf{k}^{(m)}\|$ sollen denselben Wert $c$ haben. Zeigen Sie, dass der Score als Funktion von $\delta$ gleich dem $c$-Fachen des verschobenen Skalarprodukts $\mathbf{p}_i^\top
-       \mathbf{p}_{i+\delta}$ aus :exref:`ex_positional-information-distinct-positions-distinct-codes` für eine sinusförmige Tabelle der Breite $d_h$ ist.
+       \mathbf{p}_{i+\delta}$ aus Übung :exref:`ex_positional-information-distinct-positions-distinct-codes` für eine sinusförmige Tabelle der Breite $d_h$ ist.
     1. Betrachten Sie $d_h = 32$ und die Abfrage an Position 127, die auf die Positionen mit dem Versatz $\delta = -127, \ldots, 0$ zugreift. Setzen Sie die Attention-Logits gleich diesen Scores und beziehen Sie den Faktor $1/\sqrt{d_h}$ in $c$ ein. Bestimmen Sie den Wert von $c$, bei dem auf den Versatz $-1$ die Hälfte des Softmax-Gewichts entfällt. Welche anderen Verschiebungen konkurrieren am stärksten mit ihm? Welche Paare bestimmen die Differenz zwischen dem Score bei $-1$ und den Scores an den Nachbarpositionen?
    :exlabel:`ex_positional-information-offset-preference-rope`
 
 <!--en:317a171f-->
 1. [extended] **Positionsinterpolation.** ● Die letzte Codezelle in :numref:`subsec_pos-context-extension` skaliert die Winkel der trainierten RoPE-Modelle ohne weiteres Training neu. In dieser Aufgabe erklären Sie das Ergebnis, ergänzen den Basiswechsel der NTK-bewussten Skalierung und schließen das Verfahren mit einem Fine-Tuning ab.
-    1. Betrachten Sie ein Paar, das bei den im Training vorkommenden Verschiebungen von 0 bis 127 eine volle Umdrehung durchläuft. Zeigen Sie, dass es dabei jeden Winkel einer größeren Verschiebung bis auf eine Abweichung von höchstens $\omega_m/2$ modulo $2\pi$ erreicht. Berechnen Sie wie in :exref:`ex_positional-information-offset-preference-rope` die Differenz zwischen dem Score beim Versatz $-1$ und den Scores an den Nachbarpositionen für $d_h = 32$. Vergleichen Sie drei Fälle: vor der Skalierung, nach einheitlicher Skalierung mit $128/512$ und nach Skalierung nur der Paare, deren Periode 128 Positionen übersteigt. Setzen Sie das Ergebnis in Beziehung zu den Perplexitäten bei Kontextlänge 128 aus der Codezelle.
+    1. Betrachten Sie ein Paar, das bei den im Training vorkommenden Verschiebungen von 0 bis 127 eine volle Umdrehung durchläuft. Zeigen Sie, dass es dabei jeden Winkel einer größeren Verschiebung bis auf eine Abweichung von höchstens $\omega_m/2$ modulo $2\pi$ erreicht. Berechnen Sie wie in Übung :exref:`ex_positional-information-offset-preference-rope` die Differenz zwischen dem Score beim Versatz $-1$ und den Scores an den Nachbarpositionen für $d_h = 32$. Vergleichen Sie drei Fälle: vor der Skalierung, nach einheitlicher Skalierung mit $128/512$ und nach Skalierung nur der Paare, deren Periode 128 Positionen übersteigt. Setzen Sie das Ergebnis in Beziehung zu den Perplexitäten bei Kontextlänge 128 aus der Codezelle.
     1. Zeigen Sie, dass der Wechsel zur Basis $b' = b\, s^{d_h/(d_h-2)}$ die Frequenz $\omega_0$ unverändert lässt und $\omega_{d_h/2-1}$ durch $s$ teilt. Setzen Sie `rope_base` von `models['rope']` für $s = 4$ auf diese Basis. Werten Sie das Modell ohne weiteres Training bei den Längen 128, 256 und 512 aus und vergleichen Sie die Ergebnisse mit denen der beiden Skalierungen aus der Codezelle.
     1. Stimmen Sie das Modell für jede der beiden Skalierungen aus der Codezelle einige hundert Schritte lang bei Kontextlänge 512 auf `d2l.WikiText103(batch_size=16, num_steps=512)` fein ab. Beginnen Sie jeweils mit einer Kopie des trainierten Modells `models['rope']`. Werten Sie es erneut bei den Längen 128, 256 und 512 aus. Vergleichen Sie die Ergebnisse mit denen des unskalierten Modells und des ALiBi-Modells aus dem Experiment in :numref:`subsec_pos-experiment` bei denselben Längen.
    :exlabel:`ex_positional-information-position-interpolation`
@@ -235,7 +235,7 @@ Positionsinformation mit sinusförmigen und gelernten Kodierungen, RoPE und ALiB
 - **Wortreihenfolge:** *„Hund beißt Mann“* und *„Mann beißt Hund“* enthalten dieselben drei Wörter. Unmaskierte Self-Attention liefert exakt dieselben Ausgabevektoren in vertauschter Reihenfolge.
 
 <!--en:7ffa190c-->
-- **Extrapolation auf längere Sequenzen:** Modelle wie GPT-2 small lernen eine feste Tabelle mit $1{,}024$ Positionsvektoren. Für Token $1{,}025$ gibt es keine trainierte Darstellung.
+- **Extrapolation auf längere Sequenzen:** Modelle wie GPT-2 Small lernen eine feste Tabelle mit $1{,}024$ Positionsvektoren. Für Token $1{,}025$ gibt es keine trainierte Darstellung.
 
 <!--en:75d51c34-->
 - **Ziel:** Positionsinformation so einbringen, dass der relative Abstand erhalten bleibt und das Verfahren über die Kontextlänge des Trainings hinaus verallgemeinert
@@ -515,7 +515,7 @@ Moderne Sprachmodelle mit offenen Gewichten erweitern den RoPE-Kontext von $4\te
 ::: {.slide title="Verständnisfragen zu Symmetrie, RoPE und Extrapolation"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:fbc3c5d2-->
 Fragen zu Positionskodierungen und Kontexterweiterung:
@@ -560,7 +560,7 @@ Fragen zu Positionskodierungen und Kontexterweiterung:
 | **Sinusförmig** | $\mathbf{x}_i + \mathbf{p}_i/\sqrt{d}$ (feste Sinusschwingungen) | Nein (gemischte Terme) | $\approx 9.7$ | $\approx 15.5$ | Parameterfreier Zähler. Additive gemischte Terme ändern sich bei Verschiebungen |
 
 <!--en:c5d3ea58-->
-| **ALiBi** | $s_{ij} - m_h(i - j)$ | Ja | $\approx 10$ | **$9.9$** | Konstante Perplexität bei Extrapolation durch Bevorzugung jüngerer Positionen. Entfernte Schlüssel erhalten weniger Gewicht |
+| **ALiBi** | $s_{ij} - m_h(i - j)$ | Ja | $\approx 10$ | **$9.9$** | Konstante Perplexität bei Extrapolation durch einen Bias zugunsten jüngerer Positionen. Entfernte Schlüssel erhalten weniger Gewicht |
 
 <!--en:e797bed4-->
 | **RoPE** | $(\mathbf{R}_i\mathbf{q}_i)^\top(\mathbf{R}_j\mathbf{k}_j) = \mathbf{q}_i^\top\mathbf{R}_{j-i}\mathbf{k}_j$ | **Ja (exakt)** | **$7.3$** | $\approx 27 \to \mathbf{\approx 9}^*$ | Beste Güte im Trainingsbereich. $*$Skalierung der langsamen Paare oder YaRN-Skalierung verbessert die Güte bei langen Kontexten |

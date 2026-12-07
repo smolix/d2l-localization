@@ -119,10 +119,10 @@ Dabei berechnen wir $\hat{\mathbf{m}}_t$ und $\hat{\mathbf{v}}_t$ ausschließlic
 Wir vergleichen drei Varianten: ohne Gewichtszerfall, mit gekoppeltem Gewichtszerfall (`Adam + l2`) und mit entkoppeltem Gewichtszerfall (`AdamW`). Für diesen Vergleich auf `TinyLM` definieren wir zunächst `matrix_rms`. Die Funktion berechnet das quadratische Mittel über die Einträge aller 2D-Gewichtsmatrizen mit Ausnahme der Einbettungsmatrizen. Mit `train_tracked` zeichnen wir den Verlust jedes Schritts und alle $250$ Schritte den RMS-Wert der Matrizen auf:
 
 <!--en:7b802673-->
-Wir trainieren alle drei Varianten für $1{,}000$ Schritte mit $\eta = 3 \times 10^{-3}$ und $\lambda = 0.1$ ausgehend vom selben Zufallsstartwert. Dabei zeigt sich, wie unterschiedlich der gekoppelte $\ell_2$-Strafterm und der entkoppelte Gewichtszerfall wirken:
+Wir trainieren alle drei Varianten über $1{,}000$ Schritte mit $\eta = 3 \times 10^{-3}$ und $\lambda = 0.1$ ausgehend vom selben Zufallsstartwert. Dabei zeigt sich, wie unterschiedlich der gekoppelte $\ell_2$-Strafterm und der entkoppelte Gewichtszerfall wirken:
 
 <!--en:8f23c06c-->
-Bei der gekoppelten Variante `Adam + l2` mit $\lambda = 0.1$ fällt der RMS-Wert der Gewichtsmatrizen in den versteckten Schichten vom Anfangswert $0.045$ auf $< 0.003$. Dadurch gehen die internen Repräsentationen des Netzes verloren. Der Verlust stagniert bei der Entropie der Unigrammverteilung der Bytes ($\sim 3.2$ Nat pro Byte). Mit der entkoppelten Variante `AdamW` verläuft das Training ähnlich gut wie beim unregularisierten Referenzmodell, während das Wachstum der Gewichte begrenzt bleibt.
+Bei der gekoppelten Variante `Adam + l2` mit $\lambda = 0.1$ fällt der RMS-Wert der Gewichtsmatrizen in den versteckten Schichten vom Anfangswert $0.045$ auf $< 0.003$. Dadurch gehen die internen Repräsentationen des Netzes verloren. Der Verlust stagniert bei der Unigrammentropie der Bytes ($\sim 3.2$ Nat pro Byte). Mit der entkoppelten Variante `AdamW` verläuft das Training ähnlich gut wie beim unregularisierten Referenzmodell, während das Wachstum der Gewichte begrenzt bleibt.
 
 <!--en:c41f0208-->
 ### Zeitskala des Gewichtszerfalls und Gleichgewichtsnorm
@@ -175,13 +175,13 @@ AdamW normiert das Update jedes einzelnen Gewichtseintrags unabhängig von den a
 <!--en:8a807910-->
 1. [code] **Koordinatendrehung und diagonale Skaleninvarianz.**
     1. Überprüfen Sie mit `adam_2d` auf `d2l.f_valley`, dass Adam bei Skalierung der Zielfunktion mit $c > 0$ (für $c \gg \epsilon$) und bei Änderung von $\lambda_2$ von $4$ auf $400$ invariant bleibt.
-    1. Drehen Sie das Tal um $45^\circ$, indem Sie $f(\mathbf{x}) = 0.05(x_1 + x_2)^2 + (x_1 - x_2)^2$ verwenden. Führen Sie `adagrad_2d`, `rmsprop_2d` und `adam_2d` bei $\eta = 0.4$ für $2{,}000$ Schritte auf dem ungedrehten und dem gedrehten Tal aus (auch mit $\lambda_2 = 400$). Erklären Sie, warum bei diagonalen Vorkonditionierern die schlechte Konditionierung wieder auftritt, sobald die Eigenbasis gegenüber den Koordinatenachsen gedreht ist.
+    1. Drehen Sie das Tal um $45^\circ$, indem Sie $f(\mathbf{x}) = 0.05(x_1 + x_2)^2 + (x_1 - x_2)^2$ verwenden. Führen Sie `adagrad_2d`, `rmsprop_2d` und `adam_2d` bei $\eta = 0.4$ über $2{,}000$ Schritte auf dem ungedrehten und dem gedrehten Tal aus (auch mit $\lambda_2 = 400$). Erklären Sie, warum bei diagonalen Vorkonditionierern die schlechte Konditionierung wieder auftritt, sobald die Eigenbasis gegenüber den Koordinatenachsen gedreht ist.
    :exlabel:`ex_adam-rotation`
 
 <!--en:5dab189c-->
 1. [code] **Grenzzyklen bei konstanter Lernrate und AMSGrad.** ●
     1. Zeigen Sie: Oszilliert eine einzelne Koordinate bei Adam gemäß $x_t = (-1)^t a$ auf $f(x) = \frac{\lambda}{2}x^2$, so beträgt ihre Amplitude $a = \frac{1-\beta_1}{1+\beta_1}\frac{\eta}{2}$ und ist unabhängig von $\lambda$.
-    1. Führen Sie `adam_2d` auf `f_valley` für $20{,}000$ Schritte aus. Erklären Sie, warum sich die Iterierte dem Ursprung bis auf $10^{-40}$ nähert, solange $\hat{v}_t$ die anfänglichen Gradienten berücksichtigt. Warum springt sie wieder vom Ursprung weg, sobald $\hat{v}_t$ unter die Stabilitätsschwelle für das Momentum fällt? Überprüfen Sie, dass sich dieser Sprung verhindern lässt, indem Sie $\hat{v}_t$ durch $\max_{s \le t} \hat{v}_s$ ersetzen (AMSGrad).
+    1. Führen Sie `adam_2d` auf `f_valley` über $20{,}000$ Schritte aus. Erklären Sie, warum sich die Iterierte dem Ursprung bis auf $10^{-40}$ nähert, solange $\hat{v}_t$ die anfänglichen Gradienten berücksichtigt. Warum springt sie wieder vom Ursprung weg, sobald $\hat{v}_t$ unter die Stabilitätsschwelle für das Momentum fällt? Überprüfen Sie, dass sich dieser Sprung verhindern lässt, indem Sie $\hat{v}_t$ durch $\max_{s \le t} \hat{v}_s$ ersetzen (AMSGrad).
    :exlabel:`ex_adam-constant-rate`
 
 <!--en:661a48c7-->
@@ -192,7 +192,7 @@ AdamW normiert das Update jedes einzelnen Gewichtseintrags unabhängig von den a
        :exlabel:`ex_adam-per-group-learning-rates`
 
 <!--en:0765ea34-->
-1. [code] **Adversarielle periodische Gradienten und Korrekturen der Schätzung des zweiten Moments.** Betrachten Sie die Folge mit Periode 3, gegeben durch $f_t(x) = 4x$ für $t \equiv 1 \pmod 3$ und $f_t(x) = -x$ in den übrigen Schritten, auf dem Intervall $x \in [-1, 1]$ :cite:`Reddi.Kale.Kumar.2019`. Führen Sie Adam mit $\beta_1 = 0, \beta_2 = 1/17, \eta_t = 0.5/\sqrt{t}$ aus und vergleichen Sie das Ergebnis mit AMSGrad und Yogi :cite:`Zaheer.Reddi.Sachan.ea.2018`.
+1. [code] **Adversariale periodische Gradienten und Korrekturen der Schätzung des zweiten Moments.** Betrachten Sie die Folge mit Periode 3, gegeben durch $f_t(x) = 4x$ für $t \equiv 1 \pmod 3$ und $f_t(x) = -x$ in den übrigen Schritten, auf dem Intervall $x \in [-1, 1]$ :cite:`Reddi.Kale.Kumar.2019`. Führen Sie Adam mit $\beta_1 = 0, \beta_2 = 1/17, \eta_t = 0.5/\sqrt{t}$ aus und vergleichen Sie das Ergebnis mit AMSGrad und Yogi :cite:`Zaheer.Reddi.Sachan.ea.2018`.
    :exlabel:`ex_adam-two-repairs-variance-estimate`
 
 <!--en:dc804bc8-->
@@ -267,7 +267,7 @@ Verfahren mit adaptiver Lernrate: AdaGrad, RMSProp, Adam und AdamW<br>**koordina
 [Große Anfangssprünge und späte Oszillation]{.kicker}
 
 <!--en:88ac056d-->
-- **1. Schrittverstärkung beim Kaltstart:** Aus $\mathbf{v}_0 = \mathbf{0}$ ergibt sich im ersten Schritt $\mathbf{v}_1 = (1-\beta_2)\mathbf{g}_1^2$. Die Folge ist ein übergroßer Sprung $|\Delta x_{1,i}| = \frac{\eta}{\sqrt{1-\beta_2}}$ ($3.16\,\eta$ bei $\beta_2=0.9$ und **$31.6\,\eta$** bei $\beta_2=0.999$).
+- **1. Schrittverstärkung beim Kaltstart:** Aus $\mathbf{v}_0 = \mathbf{0}$ ergibt sich in Schritt 1 $\mathbf{v}_1 = (1-\beta_2)\mathbf{g}_1^2$. Die Folge ist ein übergroßer Sprung $|\Delta x_{1,i}| = \frac{\eta}{\sqrt{1-\beta_2}}$ ($3.16\,\eta$ bei $\beta_2=0.9$ und **$31.6\,\eta$** bei $\beta_2=0.999$).
 
 <!--en:cca5b714-->
 - **2. Auch spät noch nichtverschwindende Schrittlängen:** Nahe einem Minimum mit lokal annähernd konstantem $|g_t|$ gilt $\sqrt{v_t} \approx |g_t|$. Das Update $-\eta\,\operatorname{sign}(g_t)$ hat die feste Länge $\eta$. Die Koordinate springt im Bereich $\pm\eta/2$ hin und her, bis $\eta_t \to 0$ (§{sec_scheduler}).
@@ -296,9 +296,9 @@ Verfahren mit adaptiver Lernrate: AdaGrad, RMSProp, Adam und AdamW<br>**koordina
 [Geometrie von Adam]{.kicker}
 
 <!--en:5d1ad436-->
-- **Betrag des ersten Schritts im Grenzfall:** Bei $t = 1$ gilt $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ und $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$. Für $\sqrt{\hat{v}_{1,i}} \gg \epsilon$ folgt daher näherungsweise:
+- **Betrag in Schritt 1 im Grenzfall:** Bei $t = 1$ gilt $\hat{\mathbf{m}}_1 = \mathbf{g}_1$ und $\hat{\mathbf{v}}_1 = \mathbf{g}_1^2$. Für $\sqrt{\hat{v}_{1,i}} \gg \epsilon$ folgt daher näherungsweise:
   $$\Delta x_{1,i} = -\eta\,\frac{g_{1,i}}{|g_{1,i}|} = -\eta\,\operatorname{sign}(g_{1,i})$$
-  Jede Koordinate bewegt sich im ersten Schritt um **$\pm\eta$** (im Tal entlang der $45^\circ$-Diagonalen).
+  Jede Koordinate bewegt sich in Schritt 1 um **$\pm\eta$** (im Tal entlang der $45^\circ$-Diagonalen).
 
 <!--en:e58d319f-->
 - **Diagonale Skaleninvarianz:** Bei Skalierung des Verlusts oder der Koordinate $i$ mit $c > 0$ gilt $g_{t,i} \to c\,g_{t,i}$, $\hat{m}_{t,i} \to c\,\hat{m}_{t,i}$ und $\sqrt{\hat{v}_{t,i}} \to c\sqrt{\hat{v}_{t,i}}$. Der Faktor $c$ kürzt sich im Quotienten heraus.
@@ -347,7 +347,7 @@ Jeder trainierbare Parametertensor benötigt einen Schrittzähler $t$ und zwei P
 [Geschwindigkeit, Lernratenbereich und Stabilität]{.kicker}
 
 <!--en:9a0443fd-->
-- Der Vergleich der $3$ Läufe bei der jeweils besten Lernrate zeigt drei entscheidende Vorteile von Adam auf `TinyLM`:
+- Der Vergleich der $3$ Läufe bei der jeweils besten Lernrate beider Optimierer zeigt drei entscheidende Vorteile von Adam auf `TinyLM`:
   1. **Konvergenzgeschwindigkeit:** Adam erreicht $1.8$ Nat in **$650\text{--}775$ Schritten**, SGD mit Momentum benötigt $1{,}125\text{--}1{,}550+$ Schritte.
   2. **Nutzbarer Lernratenbereich (bis $+0.15$ Nat über dem Optimum):** **Faktor $10\times$** ($10^{-3}$ bis $10^{-2}$) gegenüber einem oder zwei Gitterpunkten ($0.1$--$0.3$) für SGD.
   3. **Robustheit gegen Verlustspitzen:** Der größte Verlustanstieg in einem Schritt beträgt bei Adam in jedem Lauf etwa $0.2$ Nat. Bei SGD erreicht er bis zu $1\text{--}1.7$ Nat.
@@ -451,7 +451,7 @@ Jeder trainierbare Parametertensor benötigt einen Schrittzähler $t$ und zwei P
 ::: {.slide title="Verständnisfragen zu Bias-Korrektur, Zeitskalen und VRAM"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:4ef5ca81-->
 Drei Rechenaufgaben zum Verständnis:

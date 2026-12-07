@@ -2,7 +2,7 @@
 # Attention-Scores und Maskierung
 
 <!--en:79bcc1ee-->
-In :numref:`sec_attention-pooling` bestimmte ein fester Gauß-Kern (Gaussian kernel) die Attention-Gewichte anhand des euklidischen Abstands im Eingaberaum. In einem Sequenzmodell muss das Modell die Ähnlichkeit jedoch lernen. Sucht ein Verb sein Subjekt, braucht es das Wort mit dieser syntaktischen Rolle. Dessen ursprüngliche Einbettung liegt der des Verbs nicht unbedingt am nächsten. Wollen wir den weichen Zugriff (soft lookup) als trainierbare Schicht eines Netzes umsetzen, stellen sich zwei Fragen. Welche Score-Funktion $a(\mathbf{q}, \mathbf{k})$ soll die Schicht berechnen? Welche Paare aus Abfrage (query) und Schlüssel (key) sollen vom Zugriff ausgeschlossen sein?
+In :numref:`sec_attention-pooling` bestimmte ein fester Gauß-Kernel die Attention-Gewichte anhand des euklidischen Abstands im Eingaberaum. In einem Sequenzmodell muss das Modell die Ähnlichkeit jedoch lernen. Sucht ein Verb sein Subjekt, braucht es das Wort mit dieser syntaktischen Rolle. Dessen ursprüngliche Einbettung liegt der des Verbs nicht unbedingt am nächsten. Wollen wir das weiche Nachschlagen als trainierbare Schicht eines Netzes umsetzen, stellen sich zwei Fragen. Welche Score-Funktion $a(\mathbf{q}, \mathbf{k})$ soll die Schicht berechnen? Welche Paare aus Abfrage und Schlüssel sollen vom Nachschlagen ausgeschlossen sein?
 
 <!--en:765f696d-->
 Liest ein Attention-Kopf $n = 1{,}024$ Token, wertet er pro Sequenz $n^2 = 1{,}048{,}576$ Abfrage-Schlüssel-Paare aus. Der Score muss sich daher mit wenig Aufwand auf Hardware für Matrizenmultiplikation berechnen lassen. Außerdem müssen wir ungültige Paare vor der Normalisierung ausschließen, damit sie Gewicht null erhalten. Dazu gehören Paare mit Padding-Token in einem Minibatch aus unterschiedlich langen Sequenzen oder mit zukünftigen Token in einem autoregressiven Sprachmodell.
@@ -14,18 +14,18 @@ Wir leiten die *skalierte Skalarprodukt-Attention* (scaled dot-product attention
 ## Skalarprodukt-Attention
 
 <!--en:e084fc70-->
-Betrachten wir den Gauß-Kern mit Bandbreite eins aus :numref:`sec_attention-pooling`. Beim Ausmultiplizieren des negativen quadrierten Abstands erhalten wir ein inneres Produkt und zwei Terme mit quadrierten Normen:
+Betrachten wir den Gauß-Kernel mit Bandbreite eins aus :numref:`sec_attention-pooling`. Beim Ausmultiplizieren des negativen quadrierten Abstands erhalten wir ein inneres Produkt und zwei Terme mit quadrierten Normen:
 
 <!--en:2d46eee9-->
 Da $-\tfrac{1}{2}\|\mathbf{q}\|^2$ für alle Schlüssel $i$ konstant ist, fällt der Term bei der Softmax-Normalisierung weg. Haben alle Schlüssel dieselbe Norm, fällt auch $-\tfrac{1}{2}\|\mathbf{k}_i\|^2$ weg. Lassen wir beide Normterme auch bei unterschiedlichen Schlüsselnormen weg, ergibt sich der *Skalarprodukt-Score* $\mathbf{q}^\top
-\mathbf{k}_i$. Der Gauß-Kern bestraft große Werte von $\|\mathbf{k}_i\|$. Beim Skalarprodukt wirkt die Schlüsselnorm dagegen als multiplikativer A-priori-Faktor. Jede gleichgerichtete Abfrage weist einem längeren Schlüssel mehr Gewicht zu (Übung :exref:`ex_queries-keys-values-average-two-values`c).
+\mathbf{k}_i$. Der Gauß-Kernel bestraft große Werte von $\|\mathbf{k}_i\|$. Beim Skalarprodukt wirkt die Schlüsselnorm dagegen als multiplikativer A-priori-Faktor. Jede gleichgerichtete Abfrage weist einem längeren Schlüssel mehr Gewicht zu (Übung :exref:`ex_queries-keys-values-average-two-values`c).
 
 <!--en:eedb06e3-->
 Frühe neuronale Modelle für maschinelle Übersetzung verwendeten stattdessen ein mehrschichtiges Perzeptron (multilayer perceptron, MLP) mit einer versteckten Schicht. Dieses Verfahren heißt *additive Attention* :cite:`Bahdanau.Cho.Bengio.2014`:
 
 <!--en:8f9827da-->
 mit den gelernten Matrizen $\mathbf{W}_q \in \mathbb{R}^{r \times d_q}$ und $\mathbf{W}_k \in \mathbb{R}^{r \times d_k}$ sowie dem Gewichtsvektor $\mathbf{w}_v \in \mathbb{R}^{r}$. Additive Scores und Skalarprodukt-Scores benötigen asymptotisch ähnlich viele Rechenoperationen ($O(nmr)$ gegenüber $O(nmd)$ für $n$ Abfragen und $m$ Schlüssel). Die additive Attention muss jedoch die versteckten Aktivierungen in einem Tensor der Form $n \times m
-\times r$ speichern und $\tanh$ elementweise anwenden. Die Skalarprodukt-Attention berechnet alle $n \times m$ Scores mit einer einzigen Matrizenmultiplikation $\mathbf{Q}\mathbf{K}^\top$. Ein bilinearer Score ist weniger allgemein als ein MLP. In der Praxis fällt diese Einschränkung jedoch kaum ins Gewicht, wenn gelernte Projektionen die Abfragen und Schlüssel erzeugen: $(\mathbf{W}_q \mathbf{q})^\top (\mathbf{W}_k \mathbf{k})$ (siehe auch Übung :exref:`ex_attention-scoring-additive-near-zero`).
+\times r$ speichern und $\tanh$ elementweise anwenden. Die Skalarprodukt-Attention berechnet alle $n \times m$ Scores mit einer einzigen Matrizenmultiplikation $\mathbf{Q}\mathbf{K}^\top$. Ein bilinearer Score ist weniger allgemein als ein MLP. In der Praxis fällt dieser Verlust an Allgemeinheit jedoch kaum ins Gewicht, wenn gelernte Projektionen die Abfragen und Schlüssel erzeugen: $(\mathbf{W}_q \mathbf{q})^\top (\mathbf{W}_k \mathbf{k})$ (siehe auch Übung :exref:`ex_attention-scoring-additive-near-zero`).
 
 <!--en:71931340-->
 Ein entscheidender Skalierungsfaktor fehlt noch. Nehmen wir an, die Koordinaten von $\mathbf{q},
@@ -216,7 +216,7 @@ Die Heatmap der trainierten Attention-Gewichte gibt die Permutationsmatrix von $
 ## Zusammenfassung
 
 <!--en:a38a4d0f-->
-Das skalierte Skalarprodukt $a(\mathbf{q}, \mathbf{k}) = \mathbf{q}^\top \mathbf{k} / \sqrt{d}$ verzichtet auf die quadratischen Normterme des Gauß-Kerns und berechnet die Scores aller Paare mit einer einzigen Matrizenmultiplikation $\mathbf{Q}\mathbf{K}^\top$. Die Division durch $\sqrt{d}$ sorgt dafür, dass die Scores bei Eingaben mit Varianz eins ebenfalls die Varianz eins haben. So verhindern wir bei wachsender Kopfbreite $d$ eine Sättigung der Softmax-Funktion und verschwindende Score-Gradienten. Strukturelle Nebenbedingungen wie Padding von Sequenzen und kausales Dekodieren setzen wir mit booleschen Masken um, die wir durch logisches UND verknüpfen. Mit dem Füllwert `finfo(dtype).min` und dem expliziten Nullsetzen leerer Zeilen vermeiden wir einen Überlauf in `float16` und die Ausbreitung von `NaN`. Rein inhaltliche Schlüssel verteilen die Attention bei mehrfach vorkommenden Token gleichmäßig über deren Positionen. Schlüssel mit Positionsinformation ermöglichen dagegen das End-to-End-Lernen von Sequenzalignments.
+Das skalierte Skalarprodukt $a(\mathbf{q}, \mathbf{k}) = \mathbf{q}^\top \mathbf{k} / \sqrt{d}$ verzichtet auf die quadratischen Normterme des Gauß-Kernels und berechnet die Scores aller Paare mit einer einzigen Matrizenmultiplikation $\mathbf{Q}\mathbf{K}^\top$. Die Division durch $\sqrt{d}$ sorgt dafür, dass die Scores bei Eingaben mit Varianz eins ebenfalls die Varianz eins haben. So verhindern wir bei wachsender Kopfbreite $d$ eine Sättigung der Softmax-Funktion und verschwindende Score-Gradienten. Strukturelle Nebenbedingungen wie Padding von Sequenzen und kausales Dekodieren setzen wir mit booleschen Masken um, die wir durch logisches UND verknüpfen. Mit dem Füllwert `finfo(dtype).min` und dem expliziten Nullsetzen leerer Zeilen vermeiden wir einen Überlauf in `float16` und die Ausbreitung von `NaN`. Rein inhaltliche Schlüssel verteilen die Attention bei mehrfach vorkommenden Token gleichmäßig über deren Positionen. Schlüssel mit Positionsinformation ermöglichen dagegen das End-to-End-Lernen von Sequenzalignments.
 
 <!--en:2294243a-->
 ## Übungen
@@ -289,13 +289,13 @@ Score-Funktionen für Attention, skaliertes Skalarprodukt und Maskierung<br>**Sk
 - **2. Ausschluss ungültiger Paare (Maskierung):** Aufgefüllte Minibatches enthalten `<blank>`-Token. Kausale Sprachmodelle müssen $n(n-1)/2 = 523{,}776$ Paare mit zukünftigen Schlüsseln sperren, damit Position $t$ keine Token an Positionen $> t$ lesen kann.
 
 <!--en:3bb14460-->
-::: {.slide title="Vom Abstand im Gauß-Kern zum Skalarprodukt-Score"}
+::: {.slide title="Vom Abstand im Gauß-Kernel zum Skalarprodukt-Score"}
 
 <!--en:74227c94-->
 [Herleitung des Scores]{.kicker}
 
 <!--en:a63b8a29-->
-- **Abstand im Gauß-Kern ausmultipliziert:**
+- **Abstand im Gauß-Kernel ausmultipliziert:**
   $$-\frac{1}{2}\|\mathbf{q} - \mathbf{k}_i\|^2 = \mathbf{q}^\top \mathbf{k}_i - \frac{1}{2}\|\mathbf{k}_i\|^2 - \frac{1}{2}\|\mathbf{q}\|^2$$
 
 <!--en:19f1b5e3-->
@@ -570,7 +570,7 @@ Kann Gradientenabstieg allein aus den Zielausgaben eine Umstellung der Wortfolge
 ::: {.slide title="Verständnisfragen zu Skalierung, Maskierung und Invarianzen"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:5cdb4b26-->
 Fragen zu skalierten Skalarprodukt-Scores und booleschen Masken:

@@ -2,7 +2,7 @@
 # Mehrschichtige Perzeptronen
 
 <!--en:e2e253a5-->
-In diesem Kapitel lernen wir die ersten *tiefen* neuronalen Netze kennen. In :numref:`chap_classification` wies die Softmax-Regression jedem der 784 Pixel eines Modebilds aus Fashion-MNIST ein festes Gewicht zu und summierte die Beiträge. Damit zählte die Stimme eines Pixels für eine Klasse immer gleich viel, unabhängig von seiner Umgebung. Ein heller Pixel kann jedoch zu einem Ärmel, einem Handtaschenriemen oder einem Kragen gehören. Erst die benachbarten Pixel zeigen, wozu er gehört. Schon bei den vier möglichen Kombinationen zweier Bits kann eine einzelne lineare Schicht das exklusive Oder (XOR) nicht berechnen. Auf diese Grenze von Frank Rosenblatts einschichtigem *Perzeptron* wiesen Marvin Minsky und Seymour Papert 1969 hin.
+In diesem Kapitel lernen wir die ersten *tiefen* neuronalen Netze kennen. In :numref:`chap_classification` wies die Softmax-Regression jedem der 784 Pixel eines Modebilds aus Fashion-MNIST ein festes Gewicht zu und summierte die Beiträge. Damit zählte die Stimme eines Pixels für eine Klasse immer gleich viel, unabhängig von seiner Umgebung. Ein helles Pixel kann jedoch zu einem Ärmel, einem Handtaschenriemen oder einem Kragen gehören. Erst die benachbarten Pixel zeigen, wozu es gehört. Schon bei den vier möglichen Kombinationen zweier Bits kann eine einzelne lineare Schicht das exklusive Oder (XOR) nicht berechnen. Auf diese Grenze von Frank Rosenblatts einschichtigem *Perzeptron* wiesen Marvin Minsky und Seymour Papert 1969 hin.
 
 <!--en:92bec8c6-->
 *Mehrschichtige Perzeptronen* (multilayer perceptron, MLP) überwinden diese Grenze linearer Modelle. Vor der Ausgabeschicht liegen eine oder mehrere vollständig verbundene *versteckte Schichten* (hidden layers). Jede verbindet eine affine Transformation mit einer nichtlinearen Aktivierungsfunktion. Mit *Backpropagation* trainieren wir alle Schichten gemeinsam :cite:`Rumelhart.Hinton.Williams.ea.1988`. Zunächst zeigen wir, warum lineare Modelle an Wechselwirkungen zwischen Merkmalen wie beim XOR scheitern. Wir untersuchen, wie versteckte Schichten den Eingaberaum falten und dabei mit zunehmender Tiefe exponentiell viele lineare Bereiche erzeugen. Außerdem betrachten wir die Ableitungen gängiger Aktivierungsfunktionen (ReLU, GELU, Sigmoidfunktion und $\tanh$) (:numref:`sec_mlp`). Für Fashion-MNIST schreiben wir ein ReLU-MLP mit 256 Einheiten in zwei Varianten, einer eigenen und einer kompakten Implementierung (:numref:`sec_mlp-implementation`). Bei fast gleicher Laufzeit pro Epoche auf der GPU vermeidet das MLP rund ein Fünftel der Klassifikationsfehler der Softmax-Regression ($\sim 87\%$ gegenüber $\sim 84\%$ Genauigkeit). Es lernt, lokale Kontraste zu erkennen, statt unscharfe Schablonen für ganze Kleidungsstücke zu bilden.
@@ -24,10 +24,10 @@ Mehrschichtige Perzeptronen überwinden die Grenzen linearer Modelle<br>
 - **Keine Wechselwirkungen zwischen Merkmalen (XOR):** Kippt das Eingabebit $x_1$ beim exklusiven Oder, hängt die Richtung des Ausgabewechsels von $x_2$ ab. Keine einzelne Hyperebene kann die vier Ecken von $\{0, 1\}^2$ nach Klassen trennen.
 
 <!--en:32fb9b82-->
-- **Pixelgewichte ohne Kontext:** Ein heller Pixel trägt in Fashion-MNIST immer gleich viel zu einer Klasse bei, ob seine Nachbarn einen Kragen, einen Ärmel oder einen Handtaschenriemen bilden. Das begrenzt die Genauigkeit linearer Modelle auf $\sim 84\%$.
+- **Pixelgewichte ohne Kontext:** Ein helles Pixel trägt in Fashion-MNIST immer gleich viel zu einer Klasse bei, ob seine Nachbarn einen Kragen, einen Ärmel oder einen Handtaschenriemen bilden. Das begrenzt die Genauigkeit linearer Modelle auf $\sim 84\%$.
 
 <!--en:ef3358bf-->
-- **Die Lösung im Deep Learning:** Wir fügen versteckte Schichten $\mathbf{H} = \phi(\mathbf{X}\mathbf{W}^{(1)} + \mathbf{b}^{(1)})$ ein. Sie lernen gemeinsam mit dem Klassifikator an der Ausgabe nichtlineare Merkmalskombinationen ($\sim 87\%$ Genauigkeit).
+- **Die Lösung im Deep Learning:** Versteckte Schichten $\mathbf{H} = \phi(\mathbf{X}\mathbf{W}^{(1)} + \mathbf{b}^{(1)})$ einfügen, die gemeinsam mit dem Klassifikator an der Ausgabe nichtlineare Merkmalskombinationen lernen ($\sim 87\%$ Genauigkeit).
 
 <!--en:c494cd83-->
 ::: {.slide title="Drei grundlegende Herausforderungen tiefer Netze"}
@@ -57,7 +57,7 @@ Mehrschichtige Perzeptronen überwinden die Grenzen linearer Modelle<br>
 - **ReLU-MLPs mit 1 oder 2 versteckten Schichten:** Die Zahl der Parameter steigt auf $203{,}530$ bis $269{,}322$. Die Genauigkeit erreicht $\sim 87\%$ bei nahezu gleicher Laufzeit pro Epoche auf der GPU.
 
 <!--en:9c6db4fd-->
-- **Tiefentest mit 10 Schichten ($795{,}658$ Parameter):** Die Genauigkeit verharrt auf dem Zufallsniveau von $10\%$, wenn wir mit $\mathcal{N}(0, 0.01^2)$ initialisieren. Mit He-Initialisierung erreicht das Netz beim Training zuverlässig $85\text{--}87\%$ ($\tau = \sqrt{2/n_{\textrm{in}}}$).
+- **Tiefentest mit 10 Schichten ($795{,}658$ Parameter):** Die Genauigkeit verharrt auf dem Zufallsniveau von $10\%$ bei Initialisierung aus $\mathcal{N}(0, 0.01^2)$, erreicht beim Training mit He-Initialisierung aber zuverlässig $85\text{--}87\%$ ($\tau = \sqrt{2/n_{\textrm{in}}}$).
 
 <!--en:4c503820-->
 ::: {.slide title="Architektur und Mathematik im Überblick"}
@@ -81,13 +81,13 @@ Mehrschichtige Perzeptronen überwinden die Grenzen linearer Modelle<br>
 [Verständnis prüfen und Zusammenhänge erkennen]{.kicker}
 
 <!--en:c04d3292-->
-Prüfen Sie vor dem ersten Abschnitt Ihre Intuition anhand zweier Grundfragen, die die folgenden Abschnitte miteinander verbinden:
+Vor dem ersten Abschnitt zwei Grundfragen durchdenken, die die folgenden Abschnitte miteinander verbinden:
 
 <!--en:0d9160f3-->
-1. **Reduktion auf eine lineare Abbildung:** Wir schalten 10 vollständig verbundene Schichten der Breite $256$ ohne Aktivierungsfunktionen hintereinander ($\phi(z) = z$). Hat das Netz mehr Ausdruckskraft als eine einzelne lineare Schicht der Größe $784 \times 10$?
+1. **Reduktion auf eine lineare Abbildung:** Werden 10 vollständig verbundene Schichten der Breite $256$ ohne Aktivierungsfunktionen hintereinandergeschaltet ($\phi(z) = z$), hat das Netz dann mehr Ausdruckskraft als eine einzelne lineare Schicht der Größe $784 \times 10$?
 
 <!--en:c3236889-->
-2. **Speicherbedarf von Aktivierungen und Parametern:** Wir trainieren ein tiefes Netz mit Minibatches der Größe $n = 256$. Warum kann der Aktivierungsspeicher den Parameterspeicher leicht übersteigen, selbst wenn jede versteckte Schicht schmaler ist als die Eingabe?
+2. **Speicherbedarf von Aktivierungen und Parametern:** Ein tiefes Netz wird mit Minibatches der Größe $n = 256$ trainiert. Warum kann der Aktivierungsspeicher den Parameterspeicher leicht übersteigen, selbst wenn jede versteckte Schicht schmaler ist als die Eingabe?
 
 <!--en:557b98b6-->
 **Lösungen:**

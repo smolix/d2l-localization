@@ -2,7 +2,7 @@
 # Datenvorverarbeitung
 
 <!--en:ac629468-->
-Bislang haben wir mit synthetischen Daten gearbeitet. Sie lagen bereits als Tensoren in der gewünschten Form und mit dem gewünschten Datentyp vor. In der Praxis müssen wir Daten jedoch aus den unterschiedlichsten Dateiformaten auslesen und in saubere numerische Tensoren umwandeln. Der unscheinbare Begriff *Vorverarbeitung* (preprocessing) lässt kaum erahnen, wie viele statistische Entscheidungen nötig sind, um eine Rohtabelle für ein Modell aufzubereiten.
+Bislang haben wir mit synthetischen Daten gearbeitet. Sie lagen bereits als Tensoren in der gewünschten Form und mit dem gewünschten Datentyp vor. Um Deep Learning in der Praxis anzuwenden, müssen wir unbereinigte Daten jedoch aus beliebigen Dateiformaten auslesen und in saubere numerische Tensoren umwandeln. Der unscheinbare Begriff *Vorverarbeitung* (preprocessing) lässt kaum erahnen, wie viele statistische Entscheidungen nötig sind, um eine Rohtabelle für ein Modell aufzubereiten.
 
 <!--en:ce41a30d-->
 Als durchgängiges Beispiel dient uns eine kleine Tabelle mit zehn Hausverkäufen. Sie enthält die Zimmerzahl (`NumRooms`), das Dachmaterial (`RoofType`), die Wohnfläche in Quadratfuß (`Area`) und den Verkaufspreis in Dollar (`Price`). Schon diese kleine Tabelle zeigt drei Hindernisse, die uns daran hindern, tabellarische Rohdaten direkt in ein neuronales Netz einzuspeisen:
@@ -80,7 +80,7 @@ Fehlende Werte kommen häufig vor, etwa wenn Sensoren ausfallen, Befragte Fragen
 Drei Verfahren sind üblich. Jedes bringt einen anderen statistischen Kompromiss mit sich (:numref:`fig_pandas_missing`):
 
 <!--en:1512aa37-->
-* Beim **Löschen** entfernen wir jede Zeile (oder Spalte), in der ein Wert fehlt. Das ist leicht umzusetzen, kostet aber Daten. Fehlen die Werte nicht völlig zufällig, ist die verbleibende Stichprobe verzerrt, etwa wenn bei Einzimmerwohnungen die Zimmerzahl besonders häufig fehlt.
+* Beim **Löschen** entfernen wir jede Zeile (oder Spalte), in der ein Wert fehlt. Das ist leicht umzusetzen, kostet aber Daten. Fehlen die Werte nicht völlig zufällig, entsteht eine Verzerrung in der verbleibenden Stichprobe, etwa wenn bei Einzimmerwohnungen die Zimmerzahl besonders häufig fehlt.
 
 <!--en:b41df4a5-->
 * Bei der **Imputation** ersetzen wir jedes `NaN` durch einen Schätzwert, etwa den Mittelwert oder Median der Spalte. Alle Zeilen bleiben erhalten, doch die eingesetzten Näherungswerte verringern die beobachtete Streuung der Spalte.
@@ -89,7 +89,7 @@ Drei Verfahren sind üblich. Jedes bringt einen anderen statistischen Kompromiss
 * **Indikatoren für fehlende Werte** ergänzen die Imputation um eine binäre Spalte ($0/1$). Sie hält fest, *ob* der jeweilige Eintrag ursprünglich fehlte. So kann das Modell das Fehlen selbst als Information nutzen, etwa wenn die Zimmerzahl überwiegend bei Luxusanwesen fehlt. Dafür brauchen wir pro imputierter Spalte ein zusätzliches Merkmal.
 
 <!--en:31a6c28a-->
-![Drei Verfahren für eine fehlende Zimmerzahl in den ersten vier Zeilen von `NumRooms`. Beim Löschen entfällt die Zeile. Bei der Imputation setzen wir den Mittelwert der sieben beobachteten Zimmerzahlen ein, $23/7 \approx 3.29$. Beim Verfahren mit Indikator setzen wir denselben Mittelwert ein und halten in einer zusätzlichen Spalte fest, wo die Lücke war.](../img/pandas-missing.svg)
+![Drei Verfahren für eine fehlende Zimmerzahl in den ersten vier Zeilen von `NumRooms`. Beim Löschen entfällt die Zeile. Die Imputation setzt den Mittelwert der sieben beobachteten Zimmerzahlen ein, $23/7 \approx 3.29$. Ein Indikator für fehlende Werte setzt denselben Mittelwert ein und hält in einer zusätzlichen Spalte fest, wo die Lücke war.](../img/pandas-missing.svg)
 
 <!--en:39da6f9d-->
 Löschen wir in unserer Tabelle mit zehn Häusern die unvollständigen Zeilen (`inputs.dropna()`), bleibt nur wenig übrig:
@@ -110,7 +110,7 @@ Zählen wir fehlende Einträge als eigenen Zustand, nimmt `RoofType` drei ungeor
 Die *One-Hot-Kodierung* (*Kodierung mit Dummyvariablen*) vermeidet das Problem. Sie ersetzt eine Spalte mit $k$ Kategorien durch $k$ binäre Indikatorspalten ($0/1$). Der Eintrag für die zutreffende Kategorie ist $1.0$, die übrigen $k - 1$ Einträge sind $0.0$. In `pandas` kodiert `pd.get_dummies` alle Spalten mit Zeichenketten oder Kategorien und lässt numerische Spalten unverändert. Mit `dummy_na=True` erhalten wir ausdrücklich den Indikator `RoofType_nan` für fehlende Werte. Mit `dtype=float` speichern wir $0.0/1.0$ als Gleitkommazahlen statt als boolesche Werte:
 
 <!--en:cc29cb56-->
-In jeder Zeile summieren sich `RoofType_Slate`, `RoofType_Tile` und `RoofType_nan` zu $1.0$. Hat das Modell einen Bias als Achsenabschnitt, ist daher eine Spalte redundant. Ebenso genügt bei zwei möglichen Zuständen ohne fehlende Werte ein einziger $0/1$-Indikator. Die One-Hot-Kodierung eignet sich für eine überschaubare Anzahl von Kategorien. Bei Zehntausenden von Kategorien, etwa Postleitzahlen, Benutzerkennungen oder Wörtern eines Vokabulars, verwenden wir kompakte, lernbare *Einbettungen* (embeddings, siehe :numref:`sec_rnn`).
+In jeder Zeile summieren sich `RoofType_Slate`, `RoofType_Tile` und `RoofType_nan` zu $1.0$. Hat das Modell einen Bias als Achsenabschnitt, ist daher eine Spalte redundant. Ebenso genügt bei zwei möglichen Zuständen ohne fehlende Werte ein einziger $0/1$-Indikator. Die One-Hot-Kodierung eignet sich für eine überschaubare Anzahl von Kategorien. Bei Zehntausenden von Kategorien, etwa Postleitzahlen, Benutzerkennungen oder Wörtern eines Vokabulars, verwenden wir kompakte, lernbare *Einbettungen* (embeddings; siehe :numref:`sec_rnn`).
 
 <!--en:17fe6280-->
 ## Skalierung und Umwandlung
@@ -137,7 +137,7 @@ In Zeile $6$ ($5$ Zimmer, $2{,}600$ Quadratfuß) steht jetzt $(1.89, 1.70)$. Das
 Wenn wir Daten in einen *Trainingsdatensatz* und einen *Testdatensatz* aufteilen, gilt eine grundlegende Regel: **Alle statistischen Größen der Vorverarbeitung, einschließlich Mittelwerten oder Medianen für die Imputation, Kategorienlisten und Standardisierungsparametern $(\mu, \sigma)$, müssen wir ausschließlich aus dem Trainingsdatensatz bestimmen**. Auf den Testdatensatz wenden wir sie unverändert an (:numref:`fig_pandas_leakage`). Bestimmen wir diese Größen aus dem gesamten Datensatz, gelangen Informationen aus den zurückgehaltenen Testdaten ins Training (*Datenleckage*; data leakage). Dadurch fallen die Testergebnisse zu günstig aus. In :numref:`sec_kaggle_house` wenden wir die Regel auf einen vollständigen Immobilien-Benchmark an (siehe auch Übung 4).
 
 <!--en:ade36895-->
-![Reihenfolge von Aufteilung und Schätzung. (a) Schätzen wir die Kenngrößen aus allen Zeilen, fließen die Testdaten schon in die Schätzung ein. Das Testergebnis fällt zu günstig aus. (b) Schätzen wir die Kenngrößen allein aus den Trainingsdaten und wenden sie unverändert auf beide Teildatensätze an, bleiben die Testdaten von der Schätzung ausgeschlossen.](../img/pandas-leakage-split.svg)
+![Reihenfolge von Aufteilung und Schätzung. (a) Werden die Kenngrößen aus allen Zeilen geschätzt, fließen die Testdaten schon in die Schätzung ein, sodass das Testergebnis zu günstig ausfällt. (b) Werden die Kenngrößen allein aus den Trainingsdaten geschätzt und unverändert auf beide Teildatensätze angewandt, bleiben die Testdaten ungesehen.](../img/pandas-leakage-split.svg)
 
 <!--en:086d9872-->
 ### Umwandlung in Tensoren
@@ -146,7 +146,7 @@ Wenn wir Daten in einen *Trainingsdatensatz* und einen *Testdatensatz* aufteilen
 Zum Schluss extrahiert `.to_numpy(dtype='float32')` die bereinigten Spalten als zusammenhängende NumPy-Arrays mit 32-Bit-Gleitkommazahlen. Damit wechseln wir vom pandas-Standardtyp `float64` zu einer geringeren Genauigkeit. Die Arrays können direkt an den Tensorkonstruktor unseres Frameworks gehen (:numref:`sec_ndarray`):
 
 <!--en:d59833f0-->
-Die Merkmalsmatrix `X` hat die Form `(10, 5)` ($10$ Häuser, jeweils mit $2$ standardisierten numerischen Merkmalen und $3$ Indikatoren für die Dacheindeckung). Der Zielvektor `y` hat die Form `(10,)`. Beide haben den Datentyp `float32`. Im praktischen Einsatz müssen wir zuvor häufig mehrere relationale Tabellen verknüpfen, fehlerhafte Datensätze erkennen und besondere Kennwerte prüfen, etwa `-9999` für eine unbekannte Koordinate. Als Designmatrix $\mathbf{X}$ stehen die Daten dann für die Operationen der linearen Algebra im nächsten Abschnitt bereit.
+Die Merkmalsmatrix `X` hat die Form `(10, 5)` ($10$ Häuser, jeweils mit $2$ standardisierten numerischen Merkmalen und $3$ Indikatoren für die Dacheindeckung). Der Zielvektor `y` hat die Form `(10,)`. Beide haben den Datentyp `float32`. Im praktischen Einsatz müssen wir zuvor häufig mehrere relationale Tabellen verknüpfen, fehlerhafte Datensätze erkennen und besondere Kennwerte prüfen, etwa `-9999` für eine unbekannte Koordinate. Als Entwurfsmatrix $\mathbf{X}$ stehen die Daten dann für die Operationen der linearen Algebra im nächsten Abschnitt bereit.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -262,7 +262,7 @@ Von tabellarischen Rohdaten zu sauberen Tensoren<br>**Tabellenschema prüfen · 
 [Vorverarbeitung vorbereiten]{.kicker}
 
 <!--en:1be0cf1d-->
-- **$y$ vor der Transformation von $X$ abtrennen:** Trennen Sie die Merkmale *vor* Imputation oder Skalierung von der Zielgröße `Price`. So fließen keine Statistiken der Zielgröße in $\mathbf{X}$ ein.
+- **$y$ vor der Transformation von $X$ abtrennen:** Merkmale *vor* Imputation oder Skalierung von der Zielgröße `Price` trennen, damit keine Statistiken der Zielgröße in $\mathbf{X}$ einfließen.
 
 <!--en:1f4bdf0a-->
 - **Spalten nach Namen auswählen:** `data.drop(columns='Price')` verträgt Änderungen des Tabellenschemas, bei denen die Positionsauswahl `.iloc[:, :3]` scheitert.
@@ -315,7 +315,7 @@ Von tabellarischen Rohdaten zu sauberen Tensoren<br>**Tabellenschema prüfen · 
 - **Konstante Zeilensumme:** In jeder Zeile gilt `Slate + Tile + nan = 1.0`. Die Kategorien liegen damit auf orthogonalen Eckpunkten von $\mathbb{R}^K$.
 
 <!--en:26c8db4b-->
-- **Grenze bei vielen Kategorien:** Bei $K = 50{,}000$ Postleitzahlen oder Token bestehen One-Hot-Vektoren zu $99.99\%$ aus Nullen. Verwenden Sie stattdessen gelernte **Einbettungen** $\mathbf{E} \in \mathbb{R}^{K \times d}$ ($d \ll K$).
+- **Grenze bei vielen Kategorien:** Bei $K = 50{,}000$ Postleitzahlen oder Token bestehen One-Hot-Vektoren zu $99.99\%$ aus Nullen. Stattdessen gelernte **Einbettungen** $\mathbf{E} \in \mathbb{R}^{K \times d}$ ($d \ll K$) verwenden.
 
 <!--en:50b159e5-->
 ::: {.slide title="Die One-Hot-Tabelle (Fortsetzung)"}
@@ -349,13 +349,13 @@ Von tabellarischen Rohdaten zu sauberen Tensoren<br>**Tabellenschema prüfen · 
 [Standardisierung im Code]{.kicker}
 
 <!--en:fdf2f195-->
-- **Nur stetige Merkmale skalieren:** Wir standardisieren `['NumRooms', 'Area']`. Die One-Hot-Spalten `RoofType_*` behalten ihre Werte aus $\{0.0, 1.0\}$ und zeigen weiterhin an, ob eine Kategorie vorliegt.
+- **Nur stetige Merkmale skalieren:** Standardisiert wird nur `['NumRooms', 'Area']`. Die One-Hot-Spalten `RoofType_*` behalten ihre Werte aus $\{0.0, 1.0\}$ und zeigen weiterhin an, ob eine Kategorie vorliegt.
 
 <!--en:51435f5d-->
 - **$z$-Werte deuten:** Zeile 6 (5 Zimmer, $2{,}600\text{ sq ft}$) wird auf $(+1.89, +1.70)$ abgebildet. Das Haus liegt in beiden Merkmalen $\approx 1.7\text{--}1.9\sigma$ über dem Mittelwert.
 
 <!--en:c9a33a59-->
-- **Imputierte Werte werden zu $0$:** In den Zeilen 1, 4 und 8 haben wir $\mu_{\text{Rooms}}$ eingesetzt. Daher ist ihre standardisierte Zimmerzahl genau $0.0$.
+- **Imputierte Werte werden zu $0$:** Da in den Zeilen 1, 4 und 8 der Mittelwert $\mu_{\text{Rooms}}$ eingesetzt wurde, ist ihre standardisierte Zimmerzahl genau $0.0$.
 
 <!--en:2fbd5b98-->
 ::: {.slide title="Stetige Merkmale standardisieren (Fortsetzung)"}
@@ -382,13 +382,13 @@ Von tabellarischen Rohdaten zu sauberen Tensoren<br>**Tabellenschema prüfen · 
 - **Schutz bei Varianz null:** Falls $\sigma_{\text{train}} = 0$ gilt, mit $\sigma \leftarrow \max(\sigma, \epsilon)$ die Division durch null verhindern.
 
 <!--en:8c492ec8-->
-::: {.slide title="Verständnisfrage: Datenleckage und Kodierungsfehler erkennen"}
+::: {.slide title="Verständnisfragen: Datenleckage und Kodierungsfehler erkennen"}
 
 <!--en:929b7671-->
 [Verständnis prüfen]{.kicker}
 
 <!--en:ff3db804-->
-Finden Sie den statistischen oder technischen Fehler in jedem Codebeispiel:
+Welcher statistische oder technische Fehler steckt in jedem Codebeispiel?
 
 <!--en:8ae1abc8-->
 1. **Beispiel A:** Zuerst den gesamten DataFrame standardisieren: `df[num] = (df[num] - df[num].mean()) / df[num].std()`. Dann aufteilen: `train, test = df.iloc[:800], df.iloc[800:]`.
@@ -406,10 +406,10 @@ Finden Sie den statistischen oder technischen Fehler in jedem Codebeispiel:
 1. **Datenleckage:** Die Testzeilen $800\ldots N$ haben $\mu$ und $\sigma$ beeinflusst. `mu, sigma` nur aus `train` berechnen, dann `train` und `test` mit diesen Trainingsparametern transformieren.
 
 <!--en:449bb554-->
-2. **Künstliche metrische Ordnung:** Ein einziges Gewicht $w_{\text{neigh}}$ erzwingt $\hat{y}(\text{Suburb}) - \hat{y}(\text{Downtown}) = \hat{y}(\text{Rural}) - \hat{y}(\text{Suburb})$. Verwenden Sie die One-Hot-Kodierung.
+2. **Künstliche metrische Ordnung:** Ein einziges Gewicht $w_{\text{neigh}}$ erzwingt $\hat{y}(\text{Suburb}) - \hat{y}(\text{Downtown}) = \hat{y}(\text{Rural}) - \hat{y}(\text{Suburb})$. Stattdessen One-Hot-Kodierung verwenden.
 
 <!--en:c6f50498-->
-3. **Unterschiedliche Merkmalsdimensionen:** In `test_df` fehlt die Spalte `RoofType_Slate`. Bei der Matrizenmultiplikation passen die Formen nicht zusammen oder die Gewichte sind falsch zugeordnet. Passen Sie `test_df` an die Spalten von `train_df` an.
+3. **Unterschiedliche Merkmalsdimensionen:** In `test_df` fehlt die Spalte `RoofType_Slate`. Bei der Matrizenmultiplikation passen die Formen nicht zusammen oder die Gewichte sind falsch zugeordnet. `test_df` an die Spalten von `train_df` anpassen.
 
 <!--en:ee7b98bb-->
 ::: {.slide title="Bereinigte DataFrames in zusammenhängende float32-Tensoren umwandeln"}
@@ -421,10 +421,10 @@ Finden Sie den statistischen oder technischen Fehler in jedem Codebeispiel:
 - **Typumwandlung `float64` $\to$ `float32`:** pandas verwendet standardmäßig 64-Bit-Gleitkommazahlen (8 B) oder gemischte `bool`/`object`-Spalten. Mit `.to_numpy(dtype='float32')` halbiert sich der Speicherbedarf (4 B), und der Typ passt zu den Schichtgewichten auf der GPU.
 
 <!--en:09027f43-->
-::: {.slide title="Zusammenfassung: von Rohtabellen zu Designmatrizen für Modelle"}
+::: {.slide title="Zusammenfassung: von Rohtabellen zu Entwurfsmatrizen für Modelle"}
 
 <!--en:c5a222f8-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:54c2f27e-->
 | Verarbeitungsschritt | Operation in pandas oder im Framework | Statistischer Zweck | Regel für den Einsatz und Schutz vor Datenleckage |
@@ -433,7 +433,7 @@ Finden Sie den statistischen oder technischen Fehler in jedem Codebeispiel:
 | **Schema und Skalen prüfen** | `df.info()`, `df.describe()` | Typumwandlung durch `NaN`, Textspalten und Skalenunterschiede erkennen | Verteilungen und Kennwerte vor der Modellierung prüfen |
 
 <!--en:29abff42-->
-| **Zielgröße abtrennen** | `df.drop(columns='Price')`, `df['Price']` | Designmatrix $\mathbf{X}$ von Ziellabels $\mathbf{y}$ trennen | Nach Spaltennamen auswählen, nie anhand anfälliger `.iloc`-Positionen |
+| **Zielgröße abtrennen** | `df.drop(columns='Price')`, `df['Price']` | Entwurfsmatrix $\mathbf{X}$ von Ziellabels $\mathbf{y}$ trennen | Nach Spaltennamen auswählen, nie anhand anfälliger `.iloc`-Positionen |
 
 <!--en:92d5bde1-->
 | **Fehlende Zahlenwerte** | `fillna(train_mean)` und Indikator `isna()` | Zeilen ohne Selektionsverzerrung erhalten und das Fehlen als Information nutzen | Mittelwert oder Median für die Imputation **nur aus $\mathcal{D}_{\text{train}}$** schätzen |

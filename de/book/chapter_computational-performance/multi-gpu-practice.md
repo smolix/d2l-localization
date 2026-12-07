@@ -2,10 +2,10 @@
 # Datenparallelität in der Praxis
 
 <!--en:0ee7f281-->
-In :numref:`sec_multi_gpu` verlangsamte unsere selbst geschriebene datenparallele Schleife LeNet auf zwei GPUs aus zwei Gründen. Ein einzelner Python-Thread startete die Kernel auf beiden GPUs nacheinander. Außerdem wartete der Allreduce auf das Ende des gesamten Rückwärtsdurchlaufs (backward pass), obwohl die Gradienten der letzten Schichten schon viel früher vorlagen.
+In :numref:`sec_multi_gpu` verlangsamte unsere selbst geschriebene datenparallele Schleife LeNet auf zwei GPUs aus zwei Gründen. Ein einzelner Python-Thread startete die Kernel auf beiden GPUs nacheinander. Außerdem wartete der Allreduce auf das Ende des gesamten Rückwärtsdurchlaufs, obwohl die Gradienten der letzten Schichten schon viel früher vorlagen.
 
 <!--en:b84b4541-->
-Werkzeuge für datenparalleles Training im Produktivbetrieb beseitigen beide Engpässe. Sie starten entweder einen Host-Prozess pro GPU oder kompilieren ein einziges Programm, das sie auf alle GPUs verteilen. Außerdem fassen sie Gradienten zu *Bündeln* (buckets) zusammen. Sobald ein Bündel im Rückwärtsdurchlauf voll ist, startet sein Allreduce. Wie viel vom Gradientenaustausch lässt sich so durch Berechnung überdecken? Um das zu testen, wechseln wir von LeNet zu ResNet-18 und verwenden Fashion-MNIST-Bilder der Größe $64 \times 64$. Pro Bild fallen 2.2 Milliarden Multiplikationsadditionen an, also rund 300 Trainings-FLOPs pro Byte des 45 MB großen Gradienten. Ein Schritt mit 256 Bildern lastet eine RTX 4090 damit rund 100 ms lang aus. Anhand eines einzelnen Schritts prüfen wir, was der parallele Trainingsschritt berechnet. Wir messen die schwache und die starke Skalierung (weak scaling und strong scaling) auf einer, zwei und vier GPUs und vergleichen die Ergebnisse mit unserem Kostenmodell.
+Werkzeuge für datenparalleles Training im Produktivbetrieb beseitigen beide Engpässe. Sie starten entweder einen Host-Prozess pro GPU oder kompilieren ein einziges Programm, das sie auf alle GPUs verteilen. Außerdem fassen sie Gradienten zu *Bündeln* (buckets) zusammen. Sobald ein Bündel im Rückwärtsdurchlauf voll ist, startet sein Allreduce. Wie viel vom Gradientenaustausch lässt sich so durch Berechnung überdecken? Um das zu testen, wechseln wir von LeNet zu ResNet-18 und verwenden Fashion-MNIST-Bilder der Größe $64 \times 64$. Pro Bild fallen 2.2 Milliarden Multiplikationsadditionen an, also rund 300 Trainings-FLOPs pro Byte des 45 MB großen Gradienten. Ein Schritt mit 256 Bildern lastet eine RTX 4090 damit rund 100 ms lang aus. Anhand eines einzelnen Schritts prüfen wir, was der parallele Trainingsschritt berechnet. Wir messen die schwache und die starke Skalierung auf einer, zwei und vier GPUs und vergleichen die Ergebnisse mit unserem Kostenmodell.
 
 <!--en:607aceb6-->
 ## Datenparallelität im Produktivbetrieb
@@ -468,7 +468,7 @@ Die Allreduces starten bereits während `backward()`. Warum entspricht die nicht
 [Engpass beim Datentransport]{.kicker}
 
 <!--en:338f8c3e-->
-Warum verlangsamt ein NCCL-Allreduce auf unserer Workstation die gleichzeitig laufenden Kernel für Faltungen?
+Warum verlangsamt ein NCCL-Allreduce auf der Referenz-Workstation die gleichzeitig laufenden Kernel für Faltungen?
 
 <!--en:2927e363-->
 - **Datentransport mit NCCL ohne Peer-to-Peer-Zugriff (P2P):** Die RTX 4090 für den Verbrauchermarkt unterstützt weder NVLink noch PCIe-P2P. NCCL überträgt jeden Datenblock über den gemeinsamen Host-DRAM (`SHM`). Dazu nutzt es **eigene GPU-Kernel auf den SMs**, die über PCIe lesen und schreiben und die Blöcke auf den SMs summieren.
@@ -486,7 +486,7 @@ Warum verlangsamt ein NCCL-Allreduce auf unserer Workstation die gleichzeitig la
 [Engpass beim Datentransport]{.kicker}
 
 <!--en:338f8c3e-2-->
-Warum verlangsamt ein NCCL-Allreduce auf unserer Workstation die gleichzeitig laufenden Kernel für Faltungen?
+Warum verlangsamt ein NCCL-Allreduce auf der Referenz-Workstation die gleichzeitig laufenden Kernel für Faltungen?
 
 <!--en:2927e363-2-->
 - **Datentransport mit NCCL ohne Peer-to-Peer-Zugriff (P2P):** Die RTX 4090 für den Verbrauchermarkt unterstützt weder NVLink noch PCIe-P2P. NCCL überträgt jeden Datenblock über den gemeinsamen Host-DRAM (`SHM`). Dazu nutzt es **eigene GPU-Kernel auf den SMs**, die über PCIe lesen und schreiben und die Blöcke auf den SMs summieren.
@@ -525,7 +525,7 @@ Drei Fragen zur Datenparallelität im Produktivbetrieb:
 1. In welcher Parameterreihenfolge bündelt DDP die Gradienten? Warum würde die Schichtreihenfolge des Vorwärtsdurchlaufs ($1, 2, \ldots, L$) die Überlappung mit der Kommunikation verhindern?
 
 <!--en:4b6706f7-->
-2. Auf unseren vier RTX 4090 ergab die schwache Skalierung bei $b = 256$ Bildern/GPU eine Effizienz von $E(4) = t_1 / t_{\textrm{step}}(4) \approx 80\%$ ($t_1 \approx 100\text{ ms}$ Rechenzeit + $28\text{ ms}$ nicht überdeckte Allreduce-Zeit). Welche Effizienz ergibt sich, wenn vor dem Allreduce die Gradienten über $a = 5$ Mikrobatches zu je $256$ Bildern pro GPU akkumuliert werden (`model.no_sync()` für die ersten $4$ Mikrobatches)? Gesucht ist $E(4)$.
+2. Auf vier RTX 4090 ergab die schwache Skalierung bei $b = 256$ Bildern/GPU eine Effizienz von $E(4) = t_1 / t_{\textrm{step}}(4) \approx 80\%$ ($t_1 \approx 100\text{ ms}$ Rechenzeit + $28\text{ ms}$ nicht überdeckte Allreduce-Zeit). Welche Effizienz ergibt sich, wenn vor dem Allreduce die Gradienten über $a = 5$ Mikrobatches zu je $256$ Bildern pro GPU akkumuliert werden (`model.no_sync()` für die ersten $4$ Mikrobatches)? Gesucht ist $E(4)$.
 
 <!--en:df806d12-->
 3. Ein Vergleich eines Trainingsschritts auf 2 GPUs mit dem Training auf 1 GPU verwendet ein Netz mit `BatchNorm`. Mit welcher Referenz auf einer GPU stimmt `DDP` in der Standardeinstellung überein?
@@ -555,7 +555,7 @@ Drei Fragen zur Datenparallelität im Produktivbetrieb:
 1. In welcher Parameterreihenfolge sollten die Gradienten gebündelt werden? Warum würde die Schichtreihenfolge des Vorwärtsdurchlaufs ($1, 2, \ldots, L$) die Überlappung mit der Kommunikation verhindern?
 
 <!--en:a1825221-->
-2. Auf unseren vier RTX 4090 ergab die schwache Skalierung bei $b = 256$ Bildern/GPU eine Effizienz von $E(4) = t_1 / t_{\textrm{step}}(4) \approx 80\%$ ($t_1 \approx 100\text{ ms}$ Rechenzeit + $28\text{ ms}$ nicht überdeckte Allreduce-Zeit). Welche Effizienz ergibt sich, wenn vor dem Allreduce die Gradienten über $a = 5$ Mikrobatches zu je $256$ Bildern pro GPU akkumuliert werden? Gesucht ist $E(4)$.
+2. Auf vier RTX 4090 ergab die schwache Skalierung bei $b = 256$ Bildern/GPU eine Effizienz von $E(4) = t_1 / t_{\textrm{step}}(4) \approx 80\%$ ($t_1 \approx 100\text{ ms}$ Rechenzeit + $28\text{ ms}$ nicht überdeckte Allreduce-Zeit). Welche Effizienz ergibt sich, wenn vor dem Allreduce die Gradienten über $a = 5$ Mikrobatches zu je $256$ Bildern pro GPU akkumuliert werden? Gesucht ist $E(4)$.
 
 <!--en:d91f24c3-->
 3. Ein Vergleich eines Trainingsschritts auf 2 GPUs mit dem Training auf 1 GPU verwendet ein Netz mit `BatchNorm`. Mit welcher Referenz auf einer GPU stimmt die Partitionierung im Modus `Auto` überein?
@@ -585,7 +585,7 @@ Drei Fragen zur Datenparallelität im Produktivbetrieb:
 - **Bündelung in umgekehrter Reihenfolge:** Gradientenbündel von $25\text{--}30\text{ MiB}$ in umgekehrter Parameterreihenfolge ermöglichen die überlappende Ausführung von NCCL-Allreduces und Backpropagation.
 
 <!--en:8854fcb2-->
-- **Prüfung und Ressourcenkonkurrenz:** Anhand eines einzelnen Trainingsschritts auf Fehler bei Batchnormalisierung und Partitionierung prüfen. Bei PCIe-Übertragungen über den Host die Konkurrenz um SMs mit einem Laufzeitprofil untersuchen.
+- **Prüfung und Ressourcenkonkurrenz:** Einen 1-Schritt-Test auf Fehler bei Batchnormalisierung und Partitionierung ausführen. Bei PCIe-Übertragungen über den Host die Konkurrenz um SMs mit einem Laufzeitprofil untersuchen.
 
 <!--en:d278285f-->
 ::: {.slide title="Zusammenfassung: Datenparallelität im Produktivbetrieb und Überlappung" only="jax"}
@@ -600,4 +600,4 @@ Drei Fragen zur Datenparallelität im Produktivbetrieb:
 - **Bündelung in umgekehrter Reihenfolge:** Gradientenbündel von $25\text{--}30\text{ MiB}$ in umgekehrter Parameterreihenfolge ermöglichen die überlappende Ausführung von NCCL-Allreduces und Backpropagation.
 
 <!--en:8854fcb2-2-->
-- **Prüfung und Ressourcenkonkurrenz:** Anhand eines einzelnen Trainingsschritts auf Fehler bei Batchnormalisierung und Partitionierung prüfen. Bei PCIe-Übertragungen über den Host die Konkurrenz um SMs mit einem Laufzeitprofil untersuchen.
+- **Prüfung und Ressourcenkonkurrenz:** Einen 1-Schritt-Test auf Fehler bei Batchnormalisierung und Partitionierung ausführen. Bei PCIe-Übertragungen über den Host die Konkurrenz um SMs mit einem Laufzeitprofil untersuchen.

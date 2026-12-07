@@ -150,7 +150,7 @@ Die erste Regel fasst :eqref:`eq_mdl-sde-qv` zusammen und bezieht sich auf Summe
 Auf feinen Gittern sind die Schwankungen so klein, dass schon ein einziger Pfad den Grenzwert erkennen lässt. Wir tasten einen Pfad auf $2^{18}$ Teilintervallen von $[0, 1]$ ab und betrachten ihn auf gröberen Teilgittern. Seine Quadratsumme geben wir neben der vorhergesagten Standardabweichung aus. Zum Vergleich stellen wir dieselbe Summe für den glatten Pfad $x(t) = \sin 2\pi t$ dem Wert $2\pi^2/n$ gegenüber, dem Produkt aus der Maschenweite $1/n$ und $\int_0^1 x'(t)^2\,dt = 2\pi^2$.
 
 <!--en:9c6cf51c-->
-In der Spalte für den brownschen Pfad streuen die Werte um $1$ mit der im Beweis vorhergesagten Standardabweichung $\sqrt{2/n}$. Bei $16$ Teilintervallen liegt der Wert typischerweise zwischen etwa $0.5$ und $1.6$. Bei $n = 2^{18}$ weicht er nur um etwa $0.01$ von $1$ ab. Für den glatten Pfad beträgt der Wert noch $1.22$ bei $n = 16$, fällt aber wie $2\pi^2/n$ und stimmt ab $n = 256$ auf drei Stellen mit dieser Vorhersage überein.
+In der Spalte für den brownschen Pfad streuen die Werte um $1$ mit der im Beweis vorhergesagten Standardabweichung $\sqrt{2/n}$. Bei $16$ Teilintervallen liegt der Wert meist zwischen etwa $0.5$ und $1.6$. Bei $n = 2^{18}$ weicht er nur um etwa $0.01$ von $1$ ab. Für den glatten Pfad beträgt der Wert noch $1.22$ bei $n = 16$, fällt aber wie $2\pi^2/n$ und stimmt ab $n = 256$ auf drei Stellen mit dieser Vorhersage überein.
 
 <!--en:ec6da67a-->
 ### Das Itô-Integral
@@ -248,7 +248,7 @@ Der Driftterm und die gemischten Terme verschwinden, während der Rauschterm in 
 **Satz (Itô-Lemma).** *Sei $X$ eine Lösung von $dX = f\,dt + g\,dW$ unter den Voraussetzungen des vorigen Unterabschnitts. Sei $\phi \in C^{1,2}$, also einmal stetig differenzierbar in der Zeit und zweimal im Zustand. Dann erfüllt $Y_t = \phi(X_t, t)$ die Gleichung*
 
 <!--en:d515740c-->
-Mit dieser Formel rechnen wir im Folgenden: Zur gewöhnlichen Kettenregel kommt die halbe zweite Ableitung hinzu, multipliziert mit der Rate, mit der Varianz hinzukommt. Der neue Term $\tfrac12 g^2 \phi_{xx}\,dt$ heißt **Itô-Korrektur**. Der Beweis muss die Restterme der Taylor-Entwicklung im quadratischen Mittel kontrollieren (:citet:`Oksendal.2003`, Kapitel 4). Er benötigt beide Ableitungen nach dem Zustand. Für eine Funktion mit einem Knick, etwa $\phi(x) = |x|$, gilt das Lemma in dieser Form nicht.
+Mit dieser Formel rechnen wir im Folgenden: Zur gewöhnlichen Kettenregel kommt die halbe zweite Ableitung hinzu, multipliziert mit der Rate, mit der Varianz hinzukommt. Der neue Term $\tfrac12 g^2 \phi_{xx}\,dt$ heißt **Itô-Korrektur**. Der Beweis muss die Restterme der Taylor-Entwicklung im quadratischen Mittel abschätzen (:citet:`Oksendal.2003`, Kapitel 4). Er benötigt beide Ableitungen nach dem Zustand. Für eine Funktion mit einem Knick, etwa $\phi(x) = |x|$, gilt das Lemma in dieser Form nicht.
 
 <!--en:9f2202fa-->
 **Beispiel 1: $W^2$.** Wählen wir $X = W$ (also $f = 0$, $g = 1$) und $\phi(x) = x^2$. Das Lemma liefert $d(W^2) = 2W\,dW + dt$, einschließlich des Terms $dt$, den die gewöhnliche Kettenregel übergeht. In Integralform ergibt sich $W_t^2 = \int_0^t 2W_s\,dW_s + t$, also erneut :eqref:`eq_mdl-sde-wdw`. Eine Zeile mit dem Lemma ersetzt die Teleskopsummen.
@@ -392,7 +392,7 @@ Ein simulierter Pfad ist zufällig, der wahre Pfad ebenso. Die beiden Fehlerdefi
 Sei $N = T/\Delta t$ die Anzahl der Schritte, sodass $\hat{X}_N$ den Wert $X_T$ approximiert. Verwenden wir dieselben brownschen Zuwächse für das Verfahren und die exakte Lösung. Der **starke Fehler** (strong error) $\mathbb{E}\,|\hat{X}_N - X_T|$ misst die Abweichung auf einzelnen Pfaden: Folgt die simulierte Trajektorie der wahren Trajektorie für dieses Rauschen? Der **schwache Fehler** (weak error) $|\mathbb{E}\,\varphi(\hat{X}_N) - \mathbb{E}\,\varphi(X_T)|$ misst für glatte Testfunktionen $\varphi$ nur, wie gut die Verteilung zur Zeit $T$ stimmt. Ein generatives Modell benötigt schwache Genauigkeit, weil es nur die Samples zum Endzeitpunkt nutzt. Starke Genauigkeit ist wichtig, wenn wir Pfade auf verschiedenen Auflösungsstufen koppeln, etwa beim Multilevel-Monte-Carlo-Verfahren. Dort stammt der Großteil der Schätzung von kostengünstigen groben Pfaden. Einige teure feine Pfade liefern die Korrektur (Übung :exref:`ex_mdl-sdes-multilevel-monte-carlo`). :numref:`fig_mdl-dyn-strong-weak` stellt die beiden Begriffe gegenüber.
 
 <!--en:5afb5655-->
-![Starke und schwache Konvergenz von Euler-Maruyama für unser Beispiel mit Anfangswert $X_0=2$ auf $[0,1]$. Links ein grober Pfad ($16$ Schritte, orange) und eine feine Referenz ($4096$ Schritte, blau) mit denselben brownschen Zuwächsen. Der Streifen darunter vergrößert ihre Differenz an den groben Gitterzeitpunkten, die der starke Fehler erfasst. Rechts stimmen die Histogramme der Endwerte von $20{,}000$ Pfaden bei beiden Schrittweiten fast miteinander und mit der exakten Verteilung (schwarz) überein, obwohl bei $16$ Schritten die Varianz um etwa $4\%$ zu groß ist.](../img/mdl-dyn-strong-weak.svg)
+![Starke und schwache Konvergenz von Euler-Maruyama am durchgehenden Beispiel mit Anfangswert $X_0=2$ auf $[0,1]$. Links ein grober Pfad ($16$ Schritte, orange) und eine feine Referenz ($4096$ Schritte, blau) mit denselben brownschen Zuwächsen. Der Streifen darunter vergrößert ihre Differenz an den groben Gitterzeitpunkten, die der starke Fehler erfasst. Rechts stimmen die Histogramme der Endwerte von $20{,}000$ Pfaden bei beiden Schrittweiten fast miteinander und mit der exakten Verteilung (schwarz) überein, obwohl bei $16$ Schritten die Varianz um etwa $4\%$ zu groß ist.](../img/mdl-dyn-strong-weak.svg)
 
 <!--en:af6c929a-->
 Ein Verfahren hat starke Ordnung $p$, wenn sein starker Fehler höchstens $C\,\Delta t^{p}$ beträgt. Analog definieren wir die schwache Ordnung $p$. Die Konvergenzordnungen von Euler-Maruyama sind klassische Ergebnisse.
@@ -472,7 +472,7 @@ Ein Vorwärtsprozess muss seinen Anfangszustand vergessen. Da kein deterministis
     1. Setzen Sie $\mu = 0.1$ und $\nu = 0.6$. Was geschieht mit dem Mittelwert, dem Median und einem typischen Pfad für $t \to \infty$? Wie lassen sich diese Aussagen vereinbaren?
     1. Für welche $\nu$ hört der Median bei festem $\mu > 0$ auf zu wachsen? Prüfen Sie die Bedingung für die Parameter aus (b) an $100$ Pfaden. Simulieren Sie diese mit `euler_maruyama` bis $t = 20$ bei Schrittweite $\Delta t = 10^{-2}$. Welcher Anteil der Pfade endet unter $X_0$? Welchen Anteil sagt die exakte Lösung :eqref:`eq_mdl-sde-gbm` voraus?
 
-   *Nach Simo Särkkä und Arno Solin, [Applied Stochastic Differential Equations](https://users.aalto.fi/~asolin/sde-book/sde-book.pdf), Übung 4.3.*
+   *Nach Simo Särkkä und Arno Solin, [Applied Stochastic Differential Equations](https://users.aalto.fi/~asolin/sde-book/sde-book.pdf), Aufgabe 4.3.*
    :exlabel:`ex_mdl-sdes-geometric-brownian-motion-correction`
 
 <!--en:2d0da9b6-->
@@ -673,7 +673,7 @@ Eine **stochastische Differentialgleichung nach Itô (SDE)** verbindet einen det
 <!--en:980103ea-->
 - **Additives und multiplikatives Rauschen:**
   - **Additives Rauschen ($g = g(t)$):** Die Amplitude hängt nur von der Zeit ab (wie in allen gängigen Diffusionsmodellen).
-  - **Multiplikatives Rauschen ($g = g(X, t)$):** Die Amplitude hängt vom Zustand ab (z. B. bei der geometrischen brownschen Bewegung mit $g(X) = \nu X$).
+  - **Multiplikatives Rauschen ($g = g(X, t)$):** Die Amplitude hängt vom Zustand ab (etwa bei der geometrischen brownschen Bewegung mit $g(X) = \nu X$).
 
 <!--en:e6c2b101-->
 ::: {.slide title="Warum die gewöhnliche Kettenregel versagt: die Jensen-Ungleichung"}
@@ -725,7 +725,7 @@ Die naive Kettenregel liefert die Kurve $\int_0^t 2W_s\,dW_s$. Sie liegt unter $
 [Multiplikatives Rauschen und Driftänderung durch Konkavität]{.kicker}
 
 <!--en:6d4cb371-->
-Die SDE $dX_t = \mu X_t\,dt + \nu X_t\,dW_t$ ($X_0 > 0$) modelliert eine positive Größe, deren Rauschamplitude $g(X) = \nu X$ proportional zum aktuellen Wert ist (**multiplikatives Rauschen**):
+Die SDE $dX_t = \mu X_t\,dt + \nu X_t\,dW_t$ ($X_0 > 0$) modelliert eine positive Größe, deren Rauschamplitude $g(X) = \nu X$ proportional zum jeweiligen Wert ist (**multiplikatives Rauschen**):
 
 <!--en:0f295729-->
 - **Logarithmieren mit dem Itô-Lemma:** Das Itô-Lemma auf $\phi(x) = \log x$ anwenden. Mit $\phi'(x) = \frac{1}{x}$ und $\phi''(x) = -\frac{1}{x^2}$ folgt

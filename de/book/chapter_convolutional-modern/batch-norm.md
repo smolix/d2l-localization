@@ -2,7 +2,7 @@
 # Normalisierungsschichten
 
 <!--en:e56249eb-->
-Als wir LeNet in :numref:`sec_lenet` trainierten, versagte die Lernrate (learning rate), mit der sich ein MLP problemlos trainieren ließ. Bei 0.1 blieb die Validierungsgenauigkeit mehrere Epochen lang auf Zufallsniveau und erreichte nach zehn Epochen nur etwa 73%. Für rund 89% mussten wir die Lernrate auf das Zwanzigfache, also auf 2.0, erhöhen und 30 Epochen lang trainieren. Ebenso empfindlich reagierten die Netze in :numref:`sec_blocks`. Mit einer maximalen Lernrate von 0.1 ließ sich VGG problemlos trainieren, während das Training von NiN und GoogLeNet ins Stocken geriet oder divergierte. Ein Netz mit fünf Schichten sollte auf die Schrittweite weniger empfindlich reagieren. Warum hängt die Wahl einer geeigneten Lernrate so stark von der Architektur ab? Können wir eine Schicht in das Netz einfügen, die diese Empfindlichkeit beseitigt?
+Als wir LeNet in :numref:`sec_lenet` trainierten, versagte die Lernrate, mit der sich ein MLP problemlos trainieren ließ. Bei 0.1 blieb die Validierungsgenauigkeit mehrere Epochen lang auf Zufallsniveau und erreichte nach zehn Epochen nur etwa 73%. Für rund 89% mussten wir die Lernrate auf das Zwanzigfache, also auf 2.0, erhöhen und 30 Epochen lang trainieren. Ebenso empfindlich reagierten die Netze in :numref:`sec_blocks`. Mit einer maximalen Lernrate von 0.1 ließ sich VGG problemlos trainieren, während das Training von NiN und GoogLeNet ins Stocken geriet oder divergierte. Ein Netz mit fünf Schichten sollte auf die Schrittweite weniger empfindlich reagieren. Warum hängt die Wahl einer geeigneten Lernrate so stark von der Architektur ab? Können wir eine Schicht in das Netz einfügen, die diese Empfindlichkeit beseitigt?
 
 <!--en:e8b34625-->
 Die Ursache liegt darin, dass sich die Größenordnungen von Signalen und Gradienten auf ihrem Weg durch die Schichten verschieben. Jede der vier Sigmoidschichten von LeNet verkleinert die rückwärts propagierten Gradienten auf höchstens einen Anteil von $1/4$ ihres bisherigen Werts. Die Gewichte der frühen Schichten ändern sich deshalb nur wenig im Vergleich zu denen der späteren Schichten. Keine einzelne Lernrate passt zum ganzen Netz. Mit zunehmender Tiefe verschärft sich das Problem, denn jede Schicht skaliert die Aktivierungen für die nächste Schicht neu. ReLU-Aktivierungen und eine sorgfältige Initialisierung (:numref:`subsec_he_init`) gleichen die Varianzen der Aktivierungen in Schritt null aus. Sobald sich die Gewichte durch die Gradientenschritte ändern, gibt es jedoch nichts mehr, was diese Größenordnungen im Gleichgewicht hält.
@@ -24,7 +24,7 @@ und transformiert jeden Wert gemäß
 
 <!--en:14583b99-->
 Der Bruch standardisiert das Merkmal über den Minibatch auf den Mittelwert null und die Varianz $\hat{\sigma}^2_\mathcal{B} / (\hat{\sigma}^2_\mathcal{B} +
-\epsilon)$, die knapp unter 1 liegt. Die kleine Konstante $\epsilon > 0$ (typischerweise $10^{-5}$) verhindert eine Division durch null, wenn alle Einträge im Minibatch übereinstimmen. Bei mehreren Merkmalen normalisiert die Schicht jedes Merkmal unabhängig mit dessen eigenem Minibatchmittelwert und dessen eigener Minibatchvarianz.
+\epsilon)$, die knapp unter 1 liegt. Die kleine Konstante $\epsilon > 0$ (üblicherweise $10^{-5}$) verhindert eine Division durch null, wenn alle Einträge im Minibatch übereinstimmen. Bei mehreren Merkmalen normalisiert die Schicht jedes Merkmal unabhängig mit dessen eigenem Minibatchmittelwert und dessen eigener Minibatchvarianz.
 
 <!--en:8a3b4680-->
 Rechnen wir das an einem Beispiel nach. Die vier Werte $(2, 4, 6, 8)$ haben den Mittelwert 5 und die Varianz $(9 + 1 + 1 + 9)/4 = 5$. Die Standardisierung ergibt bis auf den Einfluss von $\epsilon$ die Werte $(x_i - 5)/\sqrt{5} \approx (-1.34, -0.45, 0.45, 1.34)$. Auch $(20, 40, 60, 80)$ und $(102, 104, 106, 108)$ ergeben genau diese vier Zahlen. Die Standardisierung entfernt sowohl die beliebige Skalierung als auch die Verschiebung des Eingangsmerkmals.
@@ -69,7 +69,7 @@ Bei einer Faltungsschicht erhält die Batchnormalisierung die Translationsäquiv
 Bei der Inferenz verarbeitet ein Modell im praktischen Einsatz häufig nur ein Bild auf einmal. Seine Vorhersage für eine gegebene Eingabe muss deterministisch sein, unabhängig davon, welche anderen Bilder zufällig im selben Minibatch liegen. Die Batchnormalisierung hat deshalb zwei Betriebsarten. Im *Trainingsmodus* normalisiert sie wie in :eqref:`eq_batchnorm` anhand der Statistik des aktuellen Minibatchs. Nach jedem Schritt aktualisiert sie die exponentiellen gleitenden Mittelwerte $\hat{\mu}$ und $\hat{\sigma}^2$, die anfangs auf 0 beziehungsweise 1 gesetzt sind:
 
 <!--en:07007bfa-->
-Der *Abklingfaktor* $\rho$ bestimmt das effektive Zeitfenster dieser gleitenden Schätzungen. Ein Minibatch, der $k$ Schritte zurückliegt, hat das Gewicht $(1 - \rho)\rho^k$. Bei $\rho = 0.9$ halbieren sich die Gewichte etwa alle sieben Schritte. Die Mittelung erfasst damit effektiv etwa die letzten $1/(1 - \rho) = 10$ Minibatches (von 469 Minibatches der Größe 128 pro Fashion-MNIST-Epoche). Im *Vorhersagemodus* hält die Schicht diese Schätzwerte fest und normalisiert damit jede Eingabe. Die Batchnormalisierung vereinfacht sich dann zu einer festen, deterministischen affinen Transformation. Wie Dropout (:numref:`sec_dropout`) verhält sie sich also beim Training anders als bei der Auswertung.
+Der *Abklingfaktor* $\rho$ bestimmt das effektive Zeitfenster dieser gleitenden Schätzungen. Ein Minibatch, der $k$ Schritte zurückliegt, hat das Gewicht $(1 - \rho)\rho^k$. Bei $\rho = 0.9$ halbieren sich die Gewichte etwa alle sieben Schritte. Die Mittelung erfasst damit faktisch etwa die letzten $1/(1 - \rho) = 10$ Minibatches (von 469 Minibatches der Größe 128 pro Fashion-MNIST-Epoche). Im *Vorhersagemodus* hält die Schicht diese Schätzwerte fest und normalisiert damit jede Eingabe. Die Batchnormalisierung vereinfacht sich dann zu einer festen, deterministischen affinen Transformation. Wie Dropout (:numref:`sec_dropout`) verhält sie sich also beim Training anders als bei der Auswertung.
 
 <!--en:7fa1e9f4-->
 Achten Sie auf einen leicht zu übersehenden Unterschied zwischen den Programmierschnittstellen der Bibliotheken. Einige Frameworks bezeichnen den Parameter $\rho$ als `momentum`, andere bezeichnen $1 - \rho$ als `momentum`. Mit dem Momentum bei der Optimierung hat keiner der beiden Parameter etwas zu tun. In diesem Kapitel verwenden wir einheitlich $\rho = 0.9$ und $\epsilon = 10^{-5}$ und übergeben diese Werte ausdrücklich, wenn ein Framework andere Standardwerte hat.
@@ -135,13 +135,13 @@ Vor dem Training lohnt ein Blick darauf, wie der Vorhersagemodus und die Lernrat
 Trainieren wir `CosineLeNet` und `BNLeNet` unter identischen Bedingungen (maximale Lernrate 0.1, Batchgröße 128 und 10 Epochen) und verfolgen wir die Validierungsgenauigkeit von Epoche zu Epoche.
 
 <!--en:ac6f42a5-->
-Zeichnen wir die in `curves` gespeicherte Validierungsgenauigkeit über die Epochen auf, können wir direkt vergleichen, wie schnell `CosineLeNet` und `BNLeNet` konvergieren.
+Zeichnen wir die in `curves` gespeicherte Validierungsgenauigkeit über die Epochen auf, können wir die Konvergenzgeschwindigkeit von `CosineLeNet` und `BNLeNet` direkt vergleichen.
 
 <!--en:e5d7e7da-->
 Für beide Modelle geben wir außerdem die abschließende Validierungsgenauigkeit `acc[-1]` aus `curves` aus. So können wir die Ergebnisse nach 10 Epochen vergleichen.
 
 <!--en:a2d5d289-->
-Ohne Batchnormalisierung verharrt LeNet in den ersten zwei bis fünf Epochen auf Zufallsniveau (10%) und erreicht nach zehn Epochen nur rund 60%. Das ist weniger als die 73% in :numref:`sec_lenet`, vermutlich weil der Kosinus-Abfall die durchschnittliche Schrittweite halbiert. Mit Batchnormalisierung übertrifft dieselbe Architektur schon in der ersten Epoche 70% und erreicht nach zehn Epochen rund 88%. Das kommt den 88–90% nahe, für die LeNet ohne Normalisierung die zwanzigfache Lernrate und dreimal so viele Epochen brauchte. Beachten Sie auch, wie gleichmäßig die Kurve in den letzten Epochen abflacht, während die Lernrate auf null sinkt. Die 226 zusätzlichen Parameter haben die Ausdruckskraft des Netzes nicht erhöht. Sie haben lediglich die Aktivierungen und Gradienten jeder Schicht in einen günstigen Größenbereich gebracht.
+Ohne Batchnormalisierung verharrt LeNet in den ersten zwei bis fünf Epochen auf Zufallsniveau (10%) und erreicht nach zehn Epochen nur rund 60%. Das ist weniger als die 73% in :numref:`sec_lenet`, vermutlich weil der Kosinus-Abfall die mittlere Schrittweite halbiert. Mit Batchnormalisierung übertrifft dieselbe Architektur schon in der ersten Epoche 70% und erreicht nach zehn Epochen rund 88%. Das kommt den 88–90% nahe, für die LeNet ohne Normalisierung die zwanzigfache Lernrate und dreimal so viele Epochen brauchte. Beachten Sie auch, wie gleichmäßig die Kurve in den letzten Epochen abflacht, während die Lernrate auf null sinkt. Die 226 zusätzlichen Parameter haben die Ausdruckskraft des Netzes nicht erhöht. Sie haben lediglich die Aktivierungen und Gradienten jeder Schicht in einen günstigen Größenbereich gebracht.
 
 <!--en:356e3195-->
 Der Vergleich bei einer einzigen Lernrate lässt jedoch eine wichtige Frage offen. Verschiebt die Batchnormalisierung nur die optimale Schrittweite oder vergrößert sie tatsächlich den Bereich brauchbarer Lernraten? Dazu variieren wir die maximale Lernrate von 0.03 bis 10, also um einen Faktor von rund 300. Für beide Modelle zeichnen wir die Validierungsgenauigkeit nach 10 Epochen auf.
@@ -177,7 +177,7 @@ Das entspricht :eqref:`eq_batchnorm` mit vertauschten Achsen. Statt für ein Mer
 ### Gruppen- und Instanznormalisierung
 
 <!--en:a2b632d1-->
-Die *Gruppennormalisierung* :cite:`wu2018groupnorm` ist speziell auf Faltungsschichten zugeschnitten. Sie teilt die $c$ Kanäle in $G$ Gruppen mit je $c/G$ Kanälen auf und standardisiert jedes Beispiel über die $(c/G) \cdot p \cdot q$ Einträge der jeweiligen Gruppe. Anschließend wendet sie pro Kanal einen gelernten Skalierungsfaktor und eine gelernte Verschiebung an. Die Gruppenzahl erlaubt einen fließenden Übergang zwischen zwei Extremen. Mit $G = 1$ mitteln wir über alle Kanäle und Positionen (räumliche Schichtnormalisierung in :numref:`fig_norm_axes`). Mit $G = c$ normalisieren wir jeden Kanal jedes Beispiels für sich. Das heißt *Instanznormalisierung* (instance normalization). Bei mittleren Gruppenzahlen (typischerweise $G = 32$) enthält jede Gruppe genügend Elemente für zuverlässige Schätzwerte, ohne dass voneinander unabhängige Merkmalskanäle denselben Mittelwert und dieselbe Varianz verwenden müssen. Im Folgenden prüfen wir an einem Batch aus 32 Tensoren (16 Kanäle, 4 Gruppen), ob jeder Slice `(example, group)` auf Mittelwert null und Varianz eins standardisiert wird. Außerdem prüfen wir, ob sich für das erste Beispiel allein genau dieselbe Ausgabe ergibt wie im vollständigen Batch.
+Die *Gruppennormalisierung* :cite:`wu2018groupnorm` ist speziell auf Faltungsschichten zugeschnitten. Sie teilt die $c$ Kanäle in $G$ Gruppen mit je $c/G$ Kanälen auf und standardisiert jedes Beispiel über die $(c/G) \cdot p \cdot q$ Einträge der jeweiligen Gruppe. Anschließend wendet sie pro Kanal einen gelernten Skalierungsfaktor und eine gelernte Verschiebung an. Die Gruppenzahl erlaubt einen fließenden Übergang zwischen zwei Extremen. Mit $G = 1$ mitteln wir über alle Kanäle und Positionen (räumliche Schichtnormalisierung in :numref:`fig_norm_axes`). Mit $G = c$ normalisieren wir jeden Kanal jedes Beispiels für sich. Das heißt *Instanznormalisierung* (instance normalization). Bei mittleren Gruppenzahlen (meist $G = 32$) enthält jede Gruppe genügend Elemente für zuverlässige Schätzwerte, ohne dass voneinander unabhängige Merkmalskanäle denselben Mittelwert und dieselbe Varianz verwenden müssen. Im Folgenden prüfen wir an einem Batch aus 32 Tensoren (16 Kanäle, 4 Gruppen), ob jeder Slice `(example, group)` auf Mittelwert null und Varianz eins standardisiert wird. Außerdem prüfen wir, ob sich für das erste Beispiel allein genau dieselbe Ausgabe ergibt wie im vollständigen Batch.
 
 <!--en:66985a96-->
 Wie erwartet hat jede Gruppe bis auf Rundungsfehler den Mittelwert null und die Varianz eins. Die Ausgabe für das erste Beispiel ist vom Rest des Batchs völlig unabhängig. Kostet diese Unabhängigkeit Genauigkeit? Bei großen Batchgrößen nur wenig. Für ResNet-50 auf ImageNet mit 32 Bildern pro GPU berichten :citet:`wu2018groupnorm` eine Top-1-Fehlerrate von 23.6% mit Batchnormalisierung gegenüber 24.1% mit Gruppennormalisierung. Bei nur 2 Bildern pro GPU springt die Fehlerrate mit Batchnormalisierung jedoch auf 34.7%, während sie mit Gruppennormalisierung bei 24.1% bleibt. Deshalb ist die Gruppennormalisierung bei Modellen zur Objekterkennung und Segmentierung, die mit kleinen Batches pro GPU trainiert werden, das übliche Verfahren.
@@ -207,9 +207,9 @@ Die Batchnormalisierung standardisiert jedes Merkmal einer vollständig verbunde
     1. Ersetzen Sie die Sigmoidfunktionen in `CosineLeNet` und `BNLeNet` durch ReLUs mit He-Initialisierung und wiederholen Sie die Versuchsreihe. Wie verändert sich der Bereich brauchbarer Lernraten beim unnormalisierten Netz und warum?
 
 <!--en:e4dcb016-->
-1. [code] **Gleitende Mittelwerte und neu berechnete Statistiken.** Der Abklingfaktor $\rho$ in :eqref:`eq_bn_running` bestimmt, über wie viele zurückliegende Minibatches die gleitenden Schätzwerte effektiv mitteln.
+1. [code] **Gleitende Mittelwerte und neu berechnete Statistiken.** Der Abklingfaktor $\rho$ in :eqref:`eq_bn_running` bestimmt, über wie viele zurückliegende Minibatches die gleitenden Schätzwerte faktisch mitteln.
     1. Nach wie vielen Schritten fällt das Gewicht eines Minibatchs im gleitenden Mittelwert bei $\rho = 0.9$ und bei $\rho = 0.99$ unter 1% des Gewichts des neuesten Minibatchs? Vergleichen Sie beide Zeitspannen mit den 469 Schritten einer Fashion-MNIST-Epoche.
-    1. Trainieren Sie `BNLeNet` für 10 Epochen mit einer konstanten Lernrate von 0.1 (`d2l.Classifier.configure_optimizers`). Werten Sie das Modell nach jeder Epoche zweimal aus, einmal im Vorhersagemodus mit seinen gleitenden Mittelwerten und einmal, nachdem Sie bei festgehaltenen Gewichten die Statistiken über 100 Trainings-Minibatches neu berechnet haben. Zeichnen Sie beide Validierungskurven zusammen mit der Kurve für den Kosinus-Lernratenplan und erklären Sie den Abstand.
+    1. Trainieren Sie `BNLeNet` über 10 Epochen mit einer konstanten Lernrate von 0.1 (`d2l.Classifier.configure_optimizers`). Werten Sie das Modell nach jeder Epoche zweimal aus, einmal im Vorhersagemodus mit seinen gleitenden Mittelwerten und einmal, nachdem Sie bei festgehaltenen Gewichten die Statistiken über 100 Trainings-Minibatches neu berechnet haben. Zeichnen Sie beide Validierungskurven zusammen mit der Kurve für den Kosinus-Lernratenplan und erklären Sie den Abstand.
 
 <!--en:0090525b-->
 1. [code] **Kopplung im Minibatch.** Die Batchnormalisierung koppelt die Beispiele eines Minibatchs miteinander. Werten Sie deshalb ein trainiertes `BNLeNet` auf dem Validierungsdatensatz auf drei Arten aus: (i) im Vorhersagemodus, (ii) im Trainingsmodus mit Validierungs-Batchgröße 128 und (iii) im Trainingsmodus mit Validierungs-Batchgröße 2 (oder 1). Messen Sie zuerst im Vorhersagemodus, damit die Durchläufe im Trainingsmodus die gleitenden Schätzwerte nicht vorher überschreiben. Erklären Sie die drei resultierenden Genauigkeiten.
@@ -313,10 +313,10 @@ Normalisierungsschichten<br>**Standardisierung im Minibatch · Skaleninvarianz u
 ::: {.slide title="Batchnormalisierung von Grund auf implementieren"}
 
 <!--en:c8bf2621-->
-[Implementierung von Grund auf]{.kicker}
+[Eigene Implementierung]{.kicker}
 
 <!--en:16345209-->
-Unsere Funktion `batch_norm` unterscheidet die Modi anhand von `training`. Bei vollständig verbundenen Schichten mittelt sie über Achse `0`, bei Faltungsschichten über die Achsen `(0, 2, 3)` (bzw. `(0, 1, 2)` bei hinten liegender Kanalachse):
+Die Funktion `batch_norm` unterscheidet die Modi anhand von `training`. Bei vollständig verbundenen Schichten mittelt sie über Achse `0`, bei Faltungsschichten über die Achsen `(0, 2, 3)` (bzw. `(0, 1, 2)` bei hinten liegender Kanalachse):
 
 <!--en:9e945765-->
 ::: {.slide title="Eine BatchNorm-Schicht mit eigenem Zustand implementieren"}
@@ -349,7 +349,7 @@ BatchNorm vor den vier versteckten Sigmoidfunktionen von LeNet erhöht die Param
 [Zusammenspiel von Lernratenplan und gleitenden Schätzwerten]{.kicker}
 
 <!--en:e1d844af-->
-Der Vergleich von `CosineLeNet` und `BNLeNet` über 10 Epochen bei maximaler Lernrate $\eta_0 = 0.1$ zeigt, wie viel schneller das normalisierte Netz konvergiert und warum der Lernratenabfall für die Batchnormalisierung entscheidend ist:
+Der Vergleich von `CosineLeNet` und `BNLeNet` über 10 Epochen bei maximaler Lernrate $\eta_0 = 0.1$ zeigt sowohl die schnellere Konvergenz des normalisierten Netzes als auch, warum der Lernratenabfall für die Batchnormalisierung entscheidend ist:
 
 <!--en:9dc5b527-->
 - **Sofortige Konvergenz bei $\eta_0 = 0.1$:** LeNet ohne Normalisierung bleibt mehrere Epochen auf Zufallsniveau (10%) und erreicht am Ende $\approx 60\%$. Dagegen übertrifft `BNLeNet` schon in Epoche 1 die Marke von $70\%$ und erreicht **$\approx 88\%$**.
@@ -397,7 +397,7 @@ Alle Alternativen verwenden dieselbe Formel $\gamma (x - \hat{\mu})/\sqrt{\hat{\
 - **Schichtnormalisierung (LN):** Normalisiert innerhalb eines Beispiels über alle Kanäle oder Merkmale (bei Transformern und ConvNeXt über die $C$ Kanäle jedes einzelnen Tokens bzw. Pixels).
 
 <!--en:e4885e2f-->
-- **Gruppennormalisierung (GN):** Teilt $C$ Kanäle in $G$ Gruppen (typischerweise $G=32$) und mittelt pro Beispiel über $(C/G) \times H \times W$.
+- **Gruppennormalisierung (GN):** Teilt $C$ Kanäle in $G$ Gruppen (meist $G=32$) und mittelt pro Beispiel über $(C/G) \times H \times W$.
 
 <!--en:9a7d90b8-->
 - **Instanznormalisierung (IN):** Grenzfall $G = C$. Jede einzelne räumliche Karte zum Indexpaar $(N, C)$ wird über $H \times W$ normalisiert.
@@ -444,7 +444,7 @@ Die folgenden drei Aufgaben zur Normalisierung lösen:
 1. **Anzahl der Elemente pro Mittelwert:** Eine Faltungsschicht verarbeitet $N = 16$ Beispiele mit $C = 64$ Kanälen und $H \times W = 32 \times 32$ räumlichen Positionen. Über wie viele skalare Aktivierungen wird für einen einzelnen Mittelwert $\hat{\mu}$ gemittelt, und zwar (a) bei der 2D-Batchnormalisierung, (b) bei der Gruppennormalisierung ($G = 16$) und (c) bei der Schichtnormalisierung über die Kanäle eines Pixels (wie in ConvNeXt)?
 
 <!--en:06591bb6-->
-2. **Trainierbare Parameter und Puffer:** Wie viele trainierbare Parameter und wie viele nicht trainierbare Pufferwerte für die gleitenden Schätzwerte kommen durch eine 2D-Batchnormalisierungsschicht mit 64 Kanälen hinzu?
+2. **Trainierbare Parameter und Puffer:** Wie viele trainierbare Parameter und wie viele nicht trainierbare Pufferwerte für die gleitenden Schätzwerte kommen durch eine 2D-Schicht für die Batchnormalisierung mit 64 Kanälen hinzu?
 
 <!--en:f668323d-->
 3. **Trainingsmodus bei $N=1$:** Was geschieht, wenn ein vollständig verbundenes Netz mit 1D-Batchnormalisierung versehentlich im Trainingsmodus mit Batchgröße $N=1$ ausgewertet wird?

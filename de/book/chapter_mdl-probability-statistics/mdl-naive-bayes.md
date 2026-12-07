@@ -59,7 +59,7 @@ Um $p(\mathbf x\mid y)$ aus einem Datensatz realistischer Größe zu schätzen, 
 Bei binären Pixeln bestimmt eine einzige Zahl jeden Faktor: die Wahrscheinlichkeit, dass Pixel $i$ in Klasse $y$ gesetzt ist. Für ein uneingeschränktes $p(\mathbf x\mid y)$ brauchen wir $2^{784}-1$ freie Wahrscheinlichkeiten pro Klasse, für das faktorisierte Modell nur $784$. Jede dieser 784 Zahlen ist eine relative Häufigkeit. Mit 6000 Trainingsbildern pro Klasse schätzen wir sie mit einem Standardfehler von höchstens $0.5/\sqrt{6000}\approx0.0065$ (:numref:`sec_mdl-statistics`). Beide Modelle benötigen außerdem $K-1=9$ Zahlen für die A-priori-Verteilung der Klassen.
 
 <!--en:56282045-->
-Die Annahme betrifft alle $d$ Merkmale gemeinsam. Um sie zu überprüfen, genügt es nicht, Merkmalspaare zu betrachten. Seien innerhalb einer Klasse $x_1$ und $x_2$ unabhängige, gleichverteilte Bits. Dann hat $x_3=x_1\oplus x_2$ genau dann den Wert $1$, wenn genau eines der beiden Bits den Wert $1$ hat. Jedes Merkmalspaar ist unabhängig, doch die ersten beiden Merkmale legen das dritte vollständig fest. Daher hat das Muster $(1,1,1)$ die wahre Wahrscheinlichkeit $0$, während das Produkt der drei Randwahrscheinlichkeiten ihm $\tfrac18$ zuweist (Aufgabe :exref:`ex_mdl-naive-bayes-xor`).
+Die Annahme betrifft alle $d$ Merkmale gemeinsam. Um sie zu überprüfen, genügt es nicht, Merkmalspaare zu betrachten. Seien innerhalb einer Klasse $x_1$ und $x_2$ unabhängige, gleichverteilte Bits. Dann hat $x_3=x_1\oplus x_2$ genau dann den Wert $1$, wenn genau eines der beiden Bits den Wert $1$ hat. Jedes Merkmalspaar ist unabhängig, doch die ersten beiden Merkmale legen das dritte vollständig fest. Daher hat das Muster $(1,1,1)$ die wahre Wahrscheinlichkeit $0$, während das Produkt der drei Randwahrscheinlichkeiten ihm $\tfrac18$ zuweist (Übung :exref:`ex_mdl-naive-bayes-xor`).
 
 <!--en:32dd066f-->
 Stellen wir die Faktorisierung als gerichteten Graphen dar, so zeigt von jeder Variablen ein Pfeil zu den Variablen, die sie direkt beeinflusst. Es entsteht ein Stern: Das Label $y$ ist der Elternknoten aller Merkmale, und keine Kante verbindet die Merkmale untereinander (:numref:`fig_mdl-naive-independence`, links). Ein reichhaltigeres Modell, das bedingte Abhängigkeiten zwischen Merkmalen berücksichtigt, fügt solche Kanten hinzu (rechts).
@@ -146,10 +146,10 @@ An die Stelle eines Produkts aus 785 Wahrscheinlichkeiten tritt eine Summe aus 7
 Für binäre Merkmale nimmt der Klassenscore eine vertraute Form an. An ihr erkennen wir, welche Klassifikatoren Naive Bayes darstellen kann. Ein binäres Merkmal trägt $\log\theta_{iy}$ bei, wenn es aktiv ist, und $\log(1-\theta_{iy})$, wenn es inaktiv ist. Also gilt $\log p(x_i\mid y)=x_i\log\theta_{iy}+(1-x_i)\log(1-\theta_{iy})$. Fassen wir die Terme mit dem Faktor $x_i$ und diejenigen ohne diesen Faktor jeweils zusammen, erhalten wir
 
 <!--en:2a520fa6-->
-Jedes gesetzte Pixel trägt $w_{iy}$ bei, die Log-Odds dafür, dass Pixel $i$ in Klasse $y$ gesetzt ist. Die additive Konstante $b_y$ ist der Score eines vollständig leeren Bildes. Jeder Klassenscore ist affin in $\mathbf x$. Die Entscheidungsgrenze zwischen je zwei Klassen, an der ihre Scores übereinstimmen, ist also eine Hyperebene :cite:`Bishop.2006`. Damit haben wir das erste von zwei besonders wichtigen Ergebnissen dieses Abschnitts: Bernoulli-Naive-Bayes ist ein linearer Klassifikator aus genau derselben Familie wie die Softmax-Regression. Selbst die Parameterfelder haben dieselbe Form ($784\times10$ Gewichte und $10$ additive Konstanten). Die beiden Verfahren unterscheiden sich nur darin, wie sie diese Zahlen bestimmen: durch Zählen von Häufigkeiten oder durch Gradientenabstieg auf $p(y\mid\mathbf x)$. Bei zwei Klassen ergibt sich die A-posteriori-Wahrscheinlichkeit aus der Sigmoidfunktion der Score-Differenz, $p(y=1\mid\mathbf x)=\operatorname{sigmoid}\bigl((\mathbf w_1-\mathbf w_0)^\top\mathbf x+b_1-b_0\bigr)$. Diese Form stimmt mit der logistischen Regression überein (Aufgabe :exref:`ex_mdl-naive-bayes-discussion-after-eqref-eq`).
+Jedes gesetzte Pixel trägt $w_{iy}$ bei, die Log-Odds dafür, dass Pixel $i$ in Klasse $y$ gesetzt ist. Die additive Konstante $b_y$ ist der Score eines vollständig leeren Bildes. Jeder Klassenscore ist affin in $\mathbf x$. Die Entscheidungsgrenze zwischen je zwei Klassen, an der ihre Scores übereinstimmen, ist also eine Hyperebene :cite:`Bishop.2006`. Damit haben wir das erste von zwei besonders wichtigen Ergebnissen dieses Abschnitts: Bernoulli-Naive-Bayes ist ein linearer Klassifikator aus genau derselben Familie wie die Softmax-Regression. Selbst die Parameterfelder haben dieselbe Form ($784\times10$ Gewichte und $10$ additive Konstanten). Die beiden Verfahren unterscheiden sich nur darin, wie sie diese Zahlen bestimmen: durch Zählen von Häufigkeiten oder durch Gradientenabstieg auf $p(y\mid\mathbf x)$. Bei zwei Klassen ergibt sich die A-posteriori-Wahrscheinlichkeit aus der Sigmoidfunktion der Score-Differenz, $p(y=1\mid\mathbf x)=\operatorname{sigmoid}\bigl((\mathbf w_1-\mathbf w_0)^\top\mathbf x+b_1-b_0\bigr)$. Diese Form stimmt mit der logistischen Regression überein (Übung :exref:`ex_mdl-naive-bayes-discussion-after-eqref-eq`).
 
 <!--en:0ead35cf-->
-Ob die Grenze linear bleibt, hängt von der Merkmalsverteilung ab. Gauß-Naive-Bayes modelliert jedes stetige Merkmal $x_i$ in Klasse $y$ durch eine Gauß-Verteilung mit Mittelwert $\mu_{iy}$ und Varianz $\sigma_{iy}^2$. Sein Beitrag zum Klassenscore ist $-(x_i-\mu_{iy})^2/(2\sigma_{iy}^2)$. Hat jedes Merkmal in allen Klassen dieselbe Varianz, sind die $x_i^2$-Terme in allen Scores identisch. Sie fallen bei jedem paarweisen Vergleich weg, und die Grenze bleibt linear. Bei klassenspezifischen Varianzen bleiben die $x_i^2$-Terme erhalten. Die Grenze wird quadratisch in jedem $x_i$, enthält aber weiterhin keine gemischten Terme $x_ix_j$ (Aufgabe :exref:`ex_mdl-naive-bayes-gaussian-boundaries`).
+Ob die Grenze linear bleibt, hängt von der Merkmalsverteilung ab. Gauß-Naive-Bayes modelliert jedes stetige Merkmal $x_i$ in Klasse $y$ durch eine Gauß-Verteilung mit Mittelwert $\mu_{iy}$ und Varianz $\sigma_{iy}^2$. Sein Beitrag zum Klassenscore ist $-(x_i-\mu_{iy})^2/(2\sigma_{iy}^2)$. Hat jedes Merkmal in allen Klassen dieselbe Varianz, sind die $x_i^2$-Terme in allen Scores identisch. Sie fallen bei jedem paarweisen Vergleich weg, und die Grenze bleibt linear. Bei klassenspezifischen Varianzen bleiben die $x_i^2$-Terme erhalten. Die Grenze wird quadratisch in jedem $x_i$, enthält aber weiterhin keine gemischten Terme $x_ix_j$ (Übung :exref:`ex_mdl-naive-bayes-gaussian-boundaries`).
 
 <!--en:1a697642-->
 Am Beispiel der Gauß-Verteilung können wir veranschaulichen, wie wichtig das Schätzverfahren ist. In :numref:`fig_mdl-naive-genvdisc` sind die beiden Merkmale innerhalb jeder Klasse stark korreliert. Beide Punktwolken verlaufen deshalb schräg. Naive Bayes passt für jede Klasse eine achsenparallele Gauß-Verteilung an (gleiche Varianzen in beiden Klassen, also eine Gerade als Grenze). Die achsenparallelen Ellipsen berücksichtigen die Neigung nicht. Die resultierende Grenze schneidet beide Wolken, und 19% der Punkte werden falsch klassifiziert. Rechts sehen wir die lineare Grenze, die wir erhalten, wenn wir $p(y\mid\mathbf x)$ mit genügend Daten direkt anpassen. Sie folgt der Neigung und erreicht eine Fehlerquote von 7%. Das ist für dieses Problem optimal: Kein Klassifikator kann besser abschneiden.
@@ -158,10 +158,10 @@ Am Beispiel der Gauß-Verteilung können wir veranschaulichen, wie wichtig das S
 ![Zwei Wege zu einem linearen Klassifikator auf denselben Daten. Die beiden Merkmale sind innerhalb jeder Klasse korreliert. Links: Das naive generative Modell beschreibt jede Klasse durch eine Gauß-Verteilung mit unabhängigen Merkmalen (Ellipsen bei einer und zwei Standardabweichungen). Die Grenze folgt aus dem Satz von Bayes. Rechts: die direkt an $p(y\mid\mathbf x)$ angepasste lineare Grenze. Die Fehlerquoten gelten für die Grundgesamtheit bei gleichen A-priori-Wahrscheinlichkeiten.](../img/mdl-prob-naive-genvdisc.svg)
 
 <!--en:06059a11-->
-Historisch war die Textverarbeitung das wichtigste Einsatzgebiet von Naive Bayes. Ein echter Spamfilter erweitert unser Beispiel von zwei auf Zehntausende von Wörtern :cite:`Manning.Raghavan.Schutze.2008`. Ein Dokument lässt sich dadurch darstellen, welche Wörter vorkommen oder wie oft jedes Wort vorkommt. In beiden Fällen ist der Klassenscore linear. Hier bleiben wir bei Pixeln. In Aufgabe :exref:`ex_mdl-naive-bayes-two-event-models` entwickeln Sie beide Ereignismodelle für Texte und sehen, wie sie beim selben Dokument zu unterschiedlichen Entscheidungen kommen können.
+Historisch war die Textverarbeitung das wichtigste Einsatzgebiet von Naive Bayes. Ein echter Spamfilter erweitert unser Beispiel von zwei auf Zehntausende von Wörtern :cite:`Manning.Raghavan.Schutze.2008`. Ein Dokument lässt sich dadurch darstellen, welche Wörter vorkommen oder wie oft jedes Wort vorkommt. In beiden Fällen ist der Klassenscore linear. Hier bleiben wir bei Pixeln. In Übung :exref:`ex_mdl-naive-bayes-two-event-models` entwickeln Sie beide Ereignismodelle für Texte und sehen, wie sie beim selben Dokument zu unterschiedlichen Entscheidungen kommen können.
 
 <!--en:6108c417-->
-## Fashion-MNIST durch Zählen klassifizieren
+## Klassifikation von Fashion-MNIST durch Zählen
 
 <!--en:8af2e41b-->
 Einen Spamfilter für zwei Wörter können wir leicht von Hand überprüfen. Ob bloßes Zählen auch bei 784 offensichtlich korrelierten Pixeln funktioniert, lässt sich nur durch Ausprobieren klären. Mit Fashion-MNIST können wir das Ergebnis direkt mit dem der Softmax-Regression auf denselben Bildern vergleichen.
@@ -239,7 +239,7 @@ Unsere Testgenauigkeit ist ein Mittelwert über 10 000 zufällige Testbilder. Ei
 Damit erhalten wir ein 95%-Konfidenzintervall, das in beide Richtungen etwa $0.9$ Prozentpunkte reicht. Das Bootstrap-Verfahren (:numref:`sec_mdl-statistics`) bietet eine zweite Prüfung ohne Formel: Wir ziehen Testbilder mit Zurücklegen, berechnen für jede so gewonnene Stichprobe die Genauigkeit neu und nehmen die mittleren 95% der resultierenden Verteilung.
 
 <!--en:d0c9c079-->
-Das Bootstrap-Intervall reicht von etwa 0.70 bis 0.715. Das passt zur halben Breite $0.009$ des binomialen Intervalls. Wir sollten die Genauigkeit daher als $71\%\pm0.9$ Punkte angeben. Die Nachkommastellen in „70.59%“ sind dem Stichprobenzufall geschuldet. Vergleichen wir zwei Klassifikatoren auf genau demselben Testdatensatz, so sind ihre Fehler korreliert. Eine gepaarte Analyse der Differenzen pro Bild ist daher wesentlich präziser als der Vergleich zweier getrennter Konfidenzintervalle (Aufgabe :exref:`ex_mdl-naive-bayes-paired-comparison`).
+Das Bootstrap-Intervall reicht von etwa 0.70 bis 0.715. Das passt zur halben Breite $0.009$ des binomialen Intervalls. Wir sollten die Genauigkeit daher als $71\%\pm0.9$ Punkte angeben. Die Nachkommastellen in „70.59%“ sind dem Stichprobenzufall geschuldet. Vergleichen wir zwei Klassifikatoren auf genau demselben Testdatensatz, so sind ihre Fehler korreliert. Eine gepaarte Analyse der Differenzen pro Bild ist daher wesentlich präziser als der Vergleich zweier getrennter Konfidenzintervalle (Übung :exref:`ex_mdl-naive-bayes-paired-comparison`).
 
 <!--en:1bf52104-->
 ### Verwechslungen und Gewichte
@@ -266,7 +266,7 @@ Betrachten wir zunächst die Gewichte von Naive Bayes. Sie zeigen, mit welchen M
 Rote Pixel verlaufen an beiden Seiten des Bildes und entlang der oberen Zeilen. Dort sind bei Pullovern häufiger Pixel gesetzt als bei Mänteln. Der Rumpf ist mit Gewichten nahe $-1$ blau gefärbt. Daraus zu schließen, ein gesetztes blaues Pixel spreche stark für einen Mantel, wäre jedoch falsch. Jedes Gewicht misst den Score eines gesetzten Pixels *relativ* zu einem leeren. Ein Rumpfpixel ist bei rund 99% der Pullover und mehr als 99.5% der Mäntel gesetzt. Ist es gesetzt, ändert das den Score kaum, nämlich um etwa $-0.01$ Nat. Das Gewicht von $-1$ erklärt sich aus dem seltenen Fall eines leeren Rumpfpixels: Dann erhält der Pullover einen entsprechenden Vorteil. In der Praxis fällt die Entscheidung an den Seiten. Das größte Einzelgewicht von rund 3 Nat liegt hingegen in einer Ecke, die bei etwa zwanzig Pullovern und keinem Mantel gesetzt ist. Seine Größe hängt also hauptsächlich von der Laplace-Pseudohäufigkeit ab und stützt sich nur auf wenige Daten.
 
 <!--en:df319108-->
-Bevor wir die generative Anpassung näher untersuchen, betrachten wir einen echten Vorteil gegenüber einem diskriminativen Modell. Fehlen beim Test einige Pixel, etwa weil sie verdeckt sind, lässt Naive Bayes ihre Faktoren im Produkt weg. Unter dem generativen Modell ist das mathematisch exakt: Summieren wir $p(x_i\mid y)$ über beide Werte eines unbeobachteten Pixels $x_i$, erhalten wir $1$. Die Softmax-Regression hat keine entsprechende Marginalisierungsregel und muss für die fehlenden Pixel Ersatzwerte einsetzen (Aufgabe :exref:`ex_mdl-naive-bayes-missing-pixels`).
+Bevor wir die generative Anpassung näher untersuchen, betrachten wir einen echten Vorteil gegenüber einem diskriminativen Modell. Fehlen beim Test einige Pixel, etwa weil sie verdeckt sind, lässt Naive Bayes ihre Faktoren im Produkt weg. Unter dem generativen Modell ist das mathematisch exakt: Summieren wir $p(x_i\mid y)$ über beide Werte eines unbeobachteten Pixels $x_i$, erhalten wir $1$. Die Softmax-Regression hat keine entsprechende Marginalisierungsregel und muss für die fehlenden Pixel Ersatzwerte einsetzen (Übung :exref:`ex_mdl-naive-bayes-missing-pixels`).
 
 <!--en:0f5e0631-->
 ### Kalibrierung
@@ -299,10 +299,10 @@ Auch die Rangfolge ist nur unter bestimmten Bedingungen sicher: Das vorige Argum
 Die 784 Pixel in Fashion-MNIST sind keine exakten Kopien voneinander, aber in größeren Bildbereichen korrelieren sie stark. Unsere beiden Saumpixel verhielten sich fast wie ein doppelt gezähltes Merkmal. Dutzende solcher korrelierten Bereiche summieren sich, sodass der Median der Differenz zwischen höchstem und zweithöchstem Klassenscore etwa 60 Nat beträgt. Wegen $e^{-60}\approx10^{-26}$ macht die Softmax-Funktion aus einer Differenz von 60 Nat eine angegebene Konfidenz von $1.000$. Dass Naive Bayes die Klassen trotz extrem überhöhter Konfidenz sinnvoll ordnet, ist eine bekannte Eigenschaft des Modells :cite:`Domingos.Pazzani.1997`. Ganz unbeschadet bleibt die Rangfolge aber nicht: Korrelierte Bereiche sind unterschiedlich groß. Ein großer Bereich mit redundanten Pixeln kann leicht einen kleineren mit unabhängiger Information überstimmen. Dieses Ungleichgewicht könnte erklären, warum die Softmax-Regression zwölf Prozentpunkte besser abschneidet. Sie kann Pixel geringer gewichten, die lediglich ihre Nachbarn wiederholen. Unser Experiment allein isoliert diesen Mechanismus allerdings nicht.
 
 <!--en:50b9c716-->
-Überhöhte Konfidenz lässt sich nachträglich auf einfache Weise korrigieren. Hier skizzieren wir das Verfahren nur: Bei der Temperaturskalierung (temperature scaling, :numref:`sec_classification`) teilen wir jeden Klassenscore durch denselben Skalar $T$, den wir anhand zurückgehaltener Validierungsdaten schätzen. Die Rangfolge der Klassen bleibt dabei vollständig erhalten. Für $k$ identische Kopien und gleiche A-priori-Wahrscheinlichkeiten liefert $T=k$ die exakte A-posteriori-Verteilung. In Aufgabe :exref:`ex_mdl-naive-bayes-temperature-scaling` schätzen Sie $T$ für unser durch Zählen angepasstes Modell. Überhöhte Konfidenz tritt auch bei tiefen neuronalen Netzen auf. Diese Verzerrung ist dort meist schwächer ausgeprägt und hängt von Architektur und Trainingsrezept ab :cite:`Guo.Pleiss.Sun.Weinberger.2017`. Es empfiehlt sich daher, die Zuverlässigkeit jedes Klassifikators zu prüfen, dessen Wahrscheinlichkeiten in Entscheidungen einfließen.
+Überhöhte Konfidenz lässt sich nachträglich auf einfache Weise korrigieren. Hier skizzieren wir das Verfahren nur: Bei der Temperaturskalierung (temperature scaling, :numref:`sec_classification`) teilen wir jeden Klassenscore durch denselben Skalar $T$, den wir anhand zurückgehaltener Validierungsdaten schätzen. Die Rangfolge der Klassen bleibt dabei vollständig erhalten. Für $k$ identische Kopien und gleiche A-priori-Wahrscheinlichkeiten liefert $T=k$ die exakte A-posteriori-Verteilung. In Übung :exref:`ex_mdl-naive-bayes-temperature-scaling` schätzen Sie $T$ für unser durch Zählen angepasstes Modell. Überhöhte Konfidenz tritt auch bei tiefen neuronalen Netzen auf. Diese Verzerrung ist dort meist schwächer ausgeprägt und hängt von Architektur und Trainingsrezept ab :cite:`Guo.Pleiss.Sun.Weinberger.2017`. Es empfiehlt sich daher, die Zuverlässigkeit jedes Klassifikators zu prüfen, dessen Wahrscheinlichkeiten in Entscheidungen einfließen.
 
 <!--en:9d34a5aa-->
-Eine Frage bleibt offen. Bei 6000 Bildern pro Klasse lag die diskriminative Anpassung klar vorn. Bei sehr wenigen Trainingsbeispielen kehrt sich die Rangfolge jedoch oft um: :citet:`Ng.Jordan.2002` haben bewiesen, dass für die Konvergenz der Naive-Bayes-Parameter eine in der Dimension $d$ logarithmische Anzahl von Beispielen genügt. Die logistische Regression kann hingegen eine in $d$ lineare Anzahl benötigen. In Aufgabe :exref:`ex_mdl-naive-bayes-generative-vs-discriminative` untersuchen Sie diesen Wechsel anhand von Pullovern und Mänteln.
+Eine Frage bleibt offen. Bei 6000 Bildern pro Klasse lag die diskriminative Anpassung klar vorn. Bei sehr wenigen Trainingsbeispielen kehrt sich die Rangfolge jedoch oft um: :citet:`Ng.Jordan.2002` haben bewiesen, dass für die Konvergenz der Naive-Bayes-Parameter eine in der Dimension $d$ logarithmische Anzahl von Beispielen genügt. Die logistische Regression kann hingegen eine in $d$ lineare Anzahl benötigen. In Übung :exref:`ex_mdl-naive-bayes-generative-vs-discriminative` untersuchen Sie diesen Wechsel anhand von Pullovern und Mänteln.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -344,7 +344,7 @@ Auf Fashion-MNIST erreicht dieser durch Zählen angepasste Klassifikator eine Ge
 1. **Zwei Ereignismodelle für Texte.** Ein Vokabular $V$ umfasst die vier Wörter *goal*, *match*, *vote* und *poll*. Der Trainingsdatensatz enthält drei Sportdokumente, „goal goal match“, „goal match match“ und „match vote“, sowie drei Politikdokumente, „vote poll poll“, „vote vote match“ und „poll vote“. Das Multinomialmodell behandelt ein Dokument als Sequenz von Wörtern, die unabhängig aus einer klassenspezifischen Verteilung über $V$ gezogen werden. Das Bernoulli-Modell erfasst für jedes Wort aus $V$ nur, ob es im Dokument vorkommt.
     1. Schätzen Sie beide Modelle mit Laplace-Glättung. Addieren Sie beim Multinomialmodell $1$ zur absoluten Häufigkeit jedes Wortes einer Klasse und $|V|$ zur Gesamtzahl der Wörter dieser Klasse. Schätzen Sie beim Bernoulli-Modell die Wahrscheinlichkeit für das Vorkommen eines Wortes durch $(n_{iy}+1)/(n_y+2)$. Dabei zählt $n_{iy}$ die Dokumente der Klasse $y$, die Wort $i$ enthalten.
     1. Klassifizieren Sie das Dokument „goal match poll poll“ mit beiden Modellen. Welche Wörter geben jeweils den Ausschlag?
-    1. Verketten Sie ein Dokument $k$-mal mit sich selbst. Wie ändern sich die A-posteriori-Log-Odds beider Modelle? In echten Texten tritt ein Wort, das bereits einmal in einem Dokument vorgekommen ist, mit erhöhter Wahrscheinlichkeit erneut auf :cite:`Church.Gale.1995`. Aufgabe :exref:`ex_mdl-distributions-word-burstiness` aus :numref:`sec_mdl-distributions` reproduziert diesen Befund. Welche Annahme des Multinomialmodells verletzt er?
+    1. Verketten Sie ein Dokument $k$-mal mit sich selbst. Wie ändern sich die A-posteriori-Log-Odds beider Modelle? In echten Texten tritt ein Wort, das bereits einmal in einem Dokument vorgekommen ist, mit erhöhter Wahrscheinlichkeit erneut auf :cite:`Church.Gale.1995`. Übung :exref:`ex_mdl-distributions-word-burstiness` aus :numref:`sec_mdl-distributions` reproduziert diesen Befund. Welche Annahme des Multinomialmodells verletzt er?
    :exlabel:`ex_mdl-naive-bayes-two-event-models`
 
 <!--en:9dfa4f0e-->
@@ -369,11 +369,11 @@ Auf Fashion-MNIST erreicht dieser durch Zählen angepasste Klassifikator eine Ge
    :exlabel:`ex_mdl-naive-bayes-label-shift`
 
 <!--en:7b102511-->
-1. [code] **Temperaturskalierung.** ● Aufgabe :exref:`ex_mdl-naive-bayes-duplicated-features` zeigt, dass die Division der Klassenscores durch $T=k$ eine $k$-fache Wiederholung der Merkmale rückgängig macht. Bei Fashion-MNIST ist die effektive Wiederholungszahl unbekannt. Die Temperaturskalierung :cite:`Guo.Pleiss.Sun.Weinberger.2017` schätzt $T$ stattdessen anhand zurückgehaltener Daten. Die A-posteriori-Verteilung ergibt sich dann aus der Softmax-Funktion von $s_y(\mathbf x)/T$.
+1. [code] **Temperaturskalierung.** ● Übung :exref:`ex_mdl-naive-bayes-duplicated-features` zeigt, dass die Division der Klassenscores durch $T=k$ eine $k$-fache Wiederholung der Merkmale rückgängig macht. Bei Fashion-MNIST ist die effektive Wiederholungszahl unbekannt. Die Temperaturskalierung :cite:`Guo.Pleiss.Sun.Weinberger.2017` schätzt $T$ stattdessen anhand zurückgehaltener Daten. Die A-posteriori-Verteilung ergibt sich dann aus der Softmax-Funktion von $s_y(\mathbf x)/T$.
     1. Passen Sie das Modell erneut an, diesmal an die ersten $50{,}000$ Trainingsbilder. Wählen Sie $T$ so, dass die mittlere negative Log-Likelihood der A-posteriori-Verteilung auf den verbleibenden $10{,}000$ Bildern minimal ist. Warum ändert $T$ die Testgenauigkeit nicht?
     1. Wenden Sie das geschätzte $T$ auf die Test-Scores desselben mit $50{,}000$ Bildern trainierten Modells an. Erstellen Sie die Zuverlässigkeitstabelle aus der Zelle `#mdl-naive-bayes-calibration-3` erneut, mit den Bereichsgrenzen $0$, $0.5$, $0.7$, $0.9$, $0.99$ und $1$. Vergleichen Sie die mittlere angegebene Konfidenz mit der Genauigkeit.
-    1. Zeigen Sie für die Situation aus Aufgabe :exref:`ex_mdl-naive-bayes-duplicated-features`, dass die Standardabweichung der Score-Differenz bei echten Daten das $\sqrt k$-Fache der vom Modell vorhergesagten Standardabweichung beträgt. Berechnen Sie das Quadrat dieses Verhältnisses für die Paare Pullover/Mantel, T-Shirt/Hemd und Pullover/Hemd. Vergleichen Sie es mit dem geschätzten $T$.
-    1. Wenden Sie die A-priori-Korrektur aus Aufgabe :exref:`ex_mdl-naive-bayes-label-shift` auf die temperaturskalierte A-posteriori-Verteilung an. Verwenden Sie den dort erstellten Testdatensatz. Warum ändert die korrigierte A-priori-Verteilung nach der Temperaturskalierung so viel mehr Vorhersagen?
+    1. Zeigen Sie für die Situation aus Übung :exref:`ex_mdl-naive-bayes-duplicated-features`, dass die Standardabweichung der Score-Differenz bei echten Daten das $\sqrt k$-Fache der vom Modell vorhergesagten Standardabweichung beträgt. Berechnen Sie das Quadrat dieses Verhältnisses für die Paare Pullover/Mantel, T-Shirt/Hemd und Pullover/Hemd. Vergleichen Sie es mit dem geschätzten $T$.
+    1. Wenden Sie die A-priori-Korrektur aus Übung :exref:`ex_mdl-naive-bayes-label-shift` auf die temperaturskalierte A-posteriori-Verteilung an. Verwenden Sie den dort erstellten Testdatensatz. Warum ändert die korrigierte A-priori-Verteilung nach der Temperaturskalierung so viel mehr Vorhersagen?
    :exlabel:`ex_mdl-naive-bayes-temperature-scaling`
 
 <!--en:4cb400c9-->
@@ -384,12 +384,12 @@ Auf Fashion-MNIST erreicht dieser durch Zählen angepasste Klassifikator eine Ge
    :exlabel:`ex_mdl-naive-bayes-missing-pixels`
 
 <!--en:905d616c-->
-1. [extended] **Generatives und diskriminatives Lernen.** ●● :citet:`Ng.Jordan.2002` vergleichen Naive Bayes mit der logistischen Regression. Wie Aufgabe :exref:`ex_mdl-naive-bayes-discussion-after-eqref-eq` zeigt, passt die logistische Regression dieselbe Familie von A-posteriori-Verteilungen durch Maximierung der bedingten Likelihood an. Die Autoren beweisen, dass sich die Naive-Bayes-Parameter nach einer in $d$ logarithmischen Anzahl von Beispielen ihren Populationswerten nähern. Bei der logistischen Regression wächst die Anzahl der Beispiele, die zur Annäherung an ihren asymptotischen Fehler nötig ist, höchstens linear in $d$. Im ungünstigsten Fall wächst sie auch mindestens linear in $d$. Auf vielen ihrer $15$ Datensätze hat Naive Bayes bei kleinen Trainingsdatensätzen den geringeren Testfehler, die logistische Regression bei großen.
+1. [extended] **Generatives und diskriminatives Lernen.** ●● :citet:`Ng.Jordan.2002` vergleichen Naive Bayes mit der logistischen Regression. Wie Übung :exref:`ex_mdl-naive-bayes-discussion-after-eqref-eq` zeigt, passt die logistische Regression dieselbe Familie von A-posteriori-Verteilungen durch Maximierung der bedingten Likelihood an. Die Autoren beweisen, dass sich die Naive-Bayes-Parameter nach einer in $d$ logarithmischen Anzahl von Beispielen ihren Populationswerten nähern. Bei der logistischen Regression wächst die Anzahl der Beispiele, die zur Annäherung an ihren asymptotischen Fehler nötig ist, höchstens linear in $d$. Im ungünstigsten Fall wächst sie auch mindestens linear in $d$. Auf vielen ihrer $15$ Datensätze hat Naive Bayes bei kleinen Trainingsdatensätzen den geringeren Testfehler, die logistische Regression bei großen.
     1. Jede Klasse enthalte mindestens $m$ Trainingsbeispiele. Zeigen Sie mit der Hoeffding-Ungleichung (:numref:`sec_mdl-concentration-generalization`) und der booleschen Ungleichung: Alle $2d$ ungeglätteten Schätzwerte $\hat\theta_{iy}$ eines Modells mit zwei Klassen weichen um höchstens $\varepsilon$ von ihren Populationswerten ab, und zwar mit Wahrscheinlichkeit mindestens $1-\delta$, wenn gilt:
        $$m\ge\frac{\log(4d/\delta)}{2\varepsilon^2}.$$
        Werten Sie die Schranke für $d=784$, $\varepsilon=0.05$ und $\delta=0.05$ aus.
     1. Eine gleichmäßige Schranke für $|\hat\theta_{iy}-\theta_{iy}|$ beschränkt für sich genommen die Änderung der Klassenscores nicht. Warum gilt das für Pixel mit $\theta_{iy}$ nahe $0$ oder $1$, etwa für das Eckpixel mit dem größten Gewicht im Vergleich von Pullover und Mantel? Was müssen Sie über die $\theta_{iy}$ annehmen, damit die Scores mit derselben Rate wie die Parameter konvergieren?
-    1. Beschränken Sie die Daten auf Pullover und Mäntel. Ziehen Sie für die Gesamtgrößen $n\in\{10,20,50,100,200,500,1000,2000,5000\}$ des Trainingsdatensatzes und für alle $12{,}000$ Bilder zufällige Trainingsteilmengen, die beide Klassen enthalten: $20$ für jede Größe bis $n=200$ und $5$ für jede größere. Passen Sie Naive Bayes mit Laplace-Glättung und die logistische Regression ohne Gewichtszerfall an. Für kleine $n$ sind die Trainingsdaten linear separierbar. Nach Aufgabe :exref:`ex_mdl-naive-bayes-discussion-after-eqref-eq`c hat der logistische Verlust dann keinen Minimierer. Führen Sie daher ausgehend von der Initialisierung mit null eine feste Anzahl von Gradientenschritten mit dem gesamten Trainingsdatensatz aus. Plotten Sie die mittleren Testfehler beider Klassifikatoren gegen $n$ auf einer logarithmischen Achse mit `d2l.plot`. In welchem Bereich von $n$ hat Naive Bayes gegebenenfalls den geringeren Fehler?
+    1. Beschränken Sie die Daten auf Pullover und Mäntel. Ziehen Sie für die Gesamtgrößen $n\in\{10,20,50,100,200,500,1000,2000,5000\}$ des Trainingsdatensatzes und für alle $12{,}000$ Bilder zufällige Trainingsteilmengen, die beide Klassen enthalten: $20$ für jede Größe bis $n=200$ und $5$ für jede größere. Passen Sie Naive Bayes mit Laplace-Glättung und die logistische Regression ohne Gewichtszerfall an. Für kleine $n$ sind die Trainingsdaten linear separierbar. Nach Übung :exref:`ex_mdl-naive-bayes-discussion-after-eqref-eq`c hat der logistische Verlust dann keinen Minimierer. Führen Sie daher ausgehend von der Initialisierung mit null eine feste Anzahl von Gradientenschritten mit dem gesamten Trainingsdatensatz aus. Plotten Sie die mittleren Testfehler beider Klassifikatoren gegen $n$ auf einer logarithmischen Achse mit `d2l.plot`. In welchem Bereich von $n$ hat Naive Bayes gegebenenfalls den geringeren Fehler?
     1. Wiederholen Sie (c) mit synthetischen Daten, für die die naive Annahme gilt. Ziehen Sie Labels mit gleicher Wahrscheinlichkeit und jedes Pixel unabhängig aus $\mathrm{Bernoulli}(\theta_{iy})$. Schätzen Sie dabei die $\theta_{iy}$ aus allen Trainingsbildern der beiden Klassen. Wie ändern sich die beiden Lernkurven und ihre asymptotischen Fehler?
     1. Satz 4 von :citet:`Ng.Jordan.2002` beschränkt den Überschussfehler von Naive Bayes durch die Wahrscheinlichkeit, dass der Score-Abstand im Populationsmodell nahe bei null liegt. Vergleichen Sie diese Wahrscheinlichkeit für echte Pixel und für die synthetischen Daten aus (d). Erklären Sie, wie dieser Vergleich zusammen mit den asymptotischen Fehlern aus (c) und (d) die beiden Lernkurvenpaare erklärt.
    :exlabel:`ex_mdl-naive-bayes-generative-vs-discriminative`
@@ -422,7 +422,7 @@ In früheren Kapiteln kam die Softmax-Regression auf Fashion-MNIST zum Einsatz. 
 - **Die kombinatorische Hürde:** Selbst bei einer Darstellung der $d = 28 \times 28 = 784$ Pixel durch je ein Bit $x_i \in \{0, 1\}$ (gesetzt oder leer) gibt es $2^{784} \approx 10^{236}$ verschiedene binäre Bilder.
 
 <!--en:a36d653c-->
-- **Vollständige Tabellen sind nicht praktikabel:** Für eine beliebige Verteilung $p(\mathbf{x} \mid y)$ brauchen wir $2^{784} - 1$ freie Wahrscheinlichkeiten pro Klasse. Unser gesamter Trainingsdatensatz umfasst nur $60{,}000$ Bilder ($6{,}000$ pro Klasse).
+- **Vollständige Tabellen sind nicht praktikabel:** Eine beliebige Verteilung $p(\mathbf{x} \mid y)$ erfordert $2^{784} - 1$ freie Wahrscheinlichkeiten pro Klasse, während der gesamte Trainingsdatensatz nur $60{,}000$ Bilder ($6{,}000$ pro Klasse) umfasst.
 
 <!--en:a80fe847-->
 - **Die Vereinfachung bei Naive Bayes:** Bei bekannter Klasse $y$ seien die $d$ Merkmale bedingt unabhängig. Dann genügt es, beim Training Häufigkeiten einzelner Pixel zu zählen und bei der Vorhersage Log-Odds zu addieren.
@@ -477,7 +477,7 @@ In früheren Kapiteln kam die Softmax-Regression auf Fashion-MNIST zum Einsatz. 
 Bei bedingter Unabhängigkeit zerfällt die Log-Likelihood des Trainingsdatensatzes in unabhängige Log-Likelihoods von Münzwürfen, je eine für jede Klasse $y$ und jedes Merkmal $i$. Dabei zählt $n_y$ die Beispiele der Klasse und $n_{iy}$ die Beispiele mit aktivem Merkmal in Klasse $y$:
 
 <!--en:89ffa8ef-->
-- **Nullhäufigkeiten beim ungeglätteten Maximum-Likelihood-Schätzer ($\hat{\theta}_{iy} = n_{iy}/n_y$):** Gilt $n_{iy} = 0$ (wie für `"meeting"` in unseren $4$ Spam-Nachrichten im Training), so folgt $\hat{\theta}_{iy} = 0$. Jedes künftige Testbeispiel mit $x_i = 1$ erhält den Bayes-Zähler $0$ für Klasse $y$. Ein einziges Merkmal schließt die ganze Klasse aus.
+- **Nullhäufigkeiten beim ungeglätteten Maximum-Likelihood-Schätzer ($\hat{\theta}_{iy} = n_{iy}/n_y$):** Gilt $n_{iy} = 0$ (wie für `"meeting"` in den $4$ Spam-Nachrichten des Trainingsdatensatzes), so folgt $\hat{\theta}_{iy} = 0$. Jedes künftige Testbeispiel mit $x_i = 1$ erhält den Bayes-Zähler $0$ für Klasse $y$, sodass ein einziges Merkmal die ganze Klasse ausschließt.
 
 <!--en:1e8ed807-->
 - **Laplace-Glättung (A-posteriori-Mittelwert der Beta-Verteilung):** Ein gedachtes positives und ein gedachtes negatives Beispiel ergänzen. Das ergibt bei gleichförmiger A-priori-Verteilung $\mathrm{Beta}(1,1)$ den A-posteriori-Mittelwert:
@@ -485,7 +485,7 @@ Bei bedingter Unabhängigkeit zerfällt die Log-Likelihood des Trainingsdatensat
   Mit Glättung erhält eine E-Mail, die sowohl `"free"` als auch `"meeting"` enthält, die Spam-Wahrscheinlichkeit $0.32$ statt $0$.
 
 <!--en:134262d9-->
-::: {.slide title="Gleitkommaunterlauf durch Logarithmieren vermeiden"}
+::: {.slide title="Vermeidung von Gleitkommaunterlauf durch Logarithmieren"}
 
 <!--en:1d7f3c62-->
 [Additive Klassenscores]{.kicker}
@@ -494,7 +494,7 @@ Bei bedingter Unabhängigkeit zerfällt die Log-Likelihood des Trainingsdatensat
 Bei direkter Gleitkommamultiplikation von $d = 784$ Pixelwahrscheinlichkeiten $\prod_{i=1}^{784} p(x_i \mid y)$ kann das Ergebnis vollständig verloren gehen: Hat jeder Faktor den Wert $1/2$, so ist das Produkt $2^{-784} \approx 10^{-236}$. Das liegt weit unter der kleinsten positiven subnormalen Zahl vom Typ `float32` ($1.4 \times 10^{-45}$). Durch Logarithmieren wird das Produkt zum additiven **Klassenscore**:
 
 <!--en:077c822d-->
-Die Dezimalexponenten $\log_{10} = s_y(\mathbf{x}) / \log 10$ für die $10{,}000$ Testbilder von Fashion-MNIST zeigen, warum wir logarithmisch rechnen müssen:
+Die Dezimalexponenten $\log_{10} = s_y(\mathbf{x}) / \log 10$ für die $10{,}000$ Testbilder von Fashion-MNIST zeigen, warum im logarithmischen Raum gerechnet werden muss:
 
 <!--en:ddd90c3c-->
 ::: {.slide title="Satz: Bernoulli-Naive-Bayes ist ein linearer Klassifikator"}
@@ -524,13 +524,13 @@ Für binäre Merkmale $x_i \in \{0, 1\}$ gilt $\log p(x_i \mid y) = x_i \log\the
 - **Dieselbe lineare Hypothesenklasse, unterschiedliche Anpassungen:** Warum erreichen zwei lineare Klassifikatoren aus derselben Modellfamilie unterschiedliche Fehlerquoten?
 
 <!--en:2a4bc89b-->
-- **Naive generative Anpassung (links, $19\%$ Fehler):** Sind die Merkmale $x_1, x_2$ innerhalb jeder Klasse korreliert, verlaufen die tatsächlichen Punktwolken schräg. Gauß-Naive-Bayes passt achsenparallele Ellipsen an ($\operatorname{Cov} = \operatorname{diag}$). Wenden wir auf diese falsch ausgerichteten Ellipsen den Satz von Bayes an, erhalten wir eine Hyperebene mit falscher Neigung.
+- **Naive generative Anpassung (links, $19\%$ Fehler):** Sind die Merkmale $x_1, x_2$ innerhalb jeder Klasse korreliert, verlaufen die tatsächlichen Punktwolken schräg. Gauß-Naive-Bayes passt achsenparallele Ellipsen an ($\operatorname{Cov} = \operatorname{diag}$). Die Umkehrung dieser fehlspezifizierten Ellipsen mit dem Satz von Bayes liefert eine Hyperebene mit falscher Neigung.
 
 <!--en:5acd1b58-->
 - **Direkte diskriminative Anpassung (rechts, $7\%$ Fehler):** Die direkte Anpassung von $p(y \mid \mathbf{x})$ richtet die Hyperebene entlang der schrägen Punktwolken aus und erreicht die Bayes-optimale Fehlerquote.
 
 <!--en:47516cf7-->
-::: {.slide title="Naive Bayes auf Fashion-MNIST in vier Codezeilen trainieren"}
+::: {.slide title="Training von Naive Bayes auf Fashion-MNIST in vier Codezeilen"}
 
 <!--en:5b479bd3-->
 [Zählen in einem Durchlauf]{.kicker}
@@ -560,7 +560,7 @@ Fashion-MNIST binarisieren ($x_i = 1$ überall dort, wo für den Grauwert $> 0$ 
 - **Generierte Bilder offenbaren die falsche Unabhängigkeitsannahme:** Aus $784$ unabhängigen Münzwürfen mit Wahrscheinlichkeiten $\hat{\theta}_{iy}$ (rechts) entstehen gesprenkelte, ausgefranste Ränder, weil benachbarte Randpixel nicht aufeinander abgestimmt sind.
 
 <!--en:bee84fa3-->
-::: {.slide title="Die Abweichung von der Unabhängigkeit bei echten Kleidungsstücken messen"}
+::: {.slide title="Messung der Abweichung von der Unabhängigkeit bei echten Kleidungsstücken"}
 
 <!--en:2d6f9bcd-->
 [Wechsel pro Zeile und paarweise Korrelation am Saum]{.kicker}
@@ -596,7 +596,7 @@ Ist $71\%$ das beste Ergebnis, das ein linearer Klassifikator mit Hyperebenen au
 - **$12$ Prozentpunkte mehr in derselben Modellfamilie:** Die Softmax-Regression erreicht **etwa $83\%$** Genauigkeit und verwechselt Pullover$\leftrightarrow$Mantel nur etwa halb so oft (rund $300$ gegenüber $614$). Der diskriminative Gradientenabstieg passt die Gewichte gemeinsam an und vermeidet so, korrelierte Pixelbereiche doppelt zu zählen.
 
 <!--en:9ec9e2c6-->
-::: {.slide title="Die Konfusionsmatrix nach Kleidungsgruppen auswerten"}
+::: {.slide title="Auswertung der Konfusionsmatrix nach Kleidungsgruppen"}
 
 <!--en:d09f07b7-->
 [Wo das Zählen die meisten Schwierigkeiten bereitet]{.kicker}
@@ -611,7 +611,7 @@ Die sechs größten Einträge außerhalb der Diagonalen der $10 \times 10$-Konfu
 - **Markante Silhouetten bleiben leicht erkennbar:** Klassen mit einer charakteristischen räumlichen Form, etwa Hosen ($91\%$) und Turnschuhe ($89\%$), lassen sich selbst mit unabhängig gezählten Pixeln gut trennen.
 
 <!--en:6b88886d-->
-::: {.slide title="Die Log-Odds-Gewichte zur Klassentrennung sichtbar machen"}
+::: {.slide title="Visualisierung der Log-Odds-Gewichte zur Klassentrennung"}
 
 <!--en:47f35a52-->
 [Interpretation von w_pullover - w_coat]{.kicker}
@@ -664,7 +664,7 @@ Zwei Anpassungen korrigieren die Wahrscheinlichkeiten von Naive Bayes beim Test,
 <!--en:78adc8b5-->
 - **2. Anpassung an eine Labelverteilungsverschiebung ohne erneutes Training:** Weicht die A-priori-Verteilung der Klassen im Einsatz $p_T(y)$ von der im Training $p_S(y)$ ab, während $p(\mathbf{x} \mid y)$ gleich bleibt (*Labelverteilungsverschiebung*), aktualisiert ein generativer Klassifikator seine additive Konstante in einer Zeile:
   $$s_y^{\mathrm{target}}(\mathbf{x}) = s_y^{\mathrm{source}}(\mathbf{x}) + \log\frac{p_T(y)}{p_S(y)}$$
-  (Die Temperaturskalierung muss *vor* der Addition der A-priori-Korrektur erfolgen, damit die Merkmalssumme von $60$ Nat die Verschiebung um $2.2$ Nat nicht überdeckt.)
+  (Die Temperaturskalierung ist *vor* der Addition der A-priori-Korrektur anzuwenden, damit die Merkmalssumme von $60$ Nat die Verschiebung um $2.2$ Nat nicht überdeckt.)
 
 <!--en:aa24b3d7-->
 ::: {.slide title="Ein Vorteil generativer Klassifikatoren: fehlende Merkmale"}
@@ -727,7 +727,7 @@ Zwei Anpassungen korrigieren die Wahrscheinlichkeiten von Naive Bayes beim Test,
 ::: {.slide title="Verständnisfragen: Naive Bayes und Kalibrierung"}
 
 <!--en:929b7671-->
-[Selbsttest]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:24a5f3cd-->
 1. **Kann Bernoulli-Naive-Bayes XOR lernen?** Es gelte $y = x_1 \oplus x_2$ auf den vier binären Punkten $(0,0), (0,1), (1,0), (1,1)$. Warum kann keine Wahl der Bernoulli-Naive-Bayes-Parameter $\theta_{iy} \in (0, 1)$ alle vier Punkte richtig klassifizieren?
@@ -742,7 +742,7 @@ Zwei Anpassungen korrigieren die Wahrscheinlichkeiten von Naive Bayes beim Test,
 ::: {.slide title="Verständnisfragen: Naive Bayes und Kalibrierung (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Selbsttest]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**

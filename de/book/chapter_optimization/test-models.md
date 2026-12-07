@@ -11,7 +11,7 @@ Bei stochastischem Training schwanken die Ergebnisse mit der zufälligen Initial
 ## Das Sprachmodell TinyLM
 
 <!--en:92b2a721-->
-`TinyLM` ist ein autoregressives Sprachmodell auf Byteebene. Es sagt das nächste UTF-8-Byte ($V = 256$) aus einem Kontextfenster von $64$ aufeinanderfolgenden Bytes vorher (:numref:`sec_text-sequence`). Ein typischer Lauf mit $2{,}000$ Schritten und Minibatches aus je $64$ Fenstern verarbeitet $2{,}000 \times 64 \times 64 \approx 8.2 \times 10^6$ Zielbytes. Wiederholte Trainingsbeispiele würden es erschweren, Optimierungsgeschwindigkeit und Auswendiglernen auseinanderzuhalten. Deshalb trainieren wir auf der ersten Teildatei von WikiText-103 :cite:`Merity.Xiong.Bradbury.ea.2016` ($\sim 2.7 \times 10^8$ UTF-8-Bytes aus Wikipedia-Artikeln). Für jeden Trainingsminibatch ziehen wir $64$ Fenster mit zufälligen Startpositionen im Bytestrom. Ein Lauf über $2{,}000$ Schritte sieht so nur $\sim 3\%$ des Korpus und verarbeitet in jedem Trainingsschritt neuen Text. Die Validierungsperplexität messen wir auf aufeinanderfolgenden, überlappungsfreien Fenstern der $1.1 \times 10^6$ Byte großen Validierungsmenge.
+`TinyLM` ist ein autoregressives Sprachmodell auf Byte-Ebene. Es sagt das nächste UTF-8-Byte ($V = 256$) aus einem Kontextfenster von $64$ aufeinanderfolgenden Bytes vorher (:numref:`sec_text-sequence`). Ein typischer Lauf mit $2{,}000$ Schritten und Minibatches aus je $64$ Fenstern verarbeitet $2{,}000 \times 64 \times 64 \approx 8.2 \times 10^6$ Zielbytes. Wiederholte Trainingsbeispiele würden es erschweren, Optimierungsgeschwindigkeit und Auswendiglernen auseinanderzuhalten. Deshalb trainieren wir auf der ersten Teildatei von WikiText-103 :cite:`Merity.Xiong.Bradbury.ea.2016` ($\sim 2.7 \times 10^8$ UTF-8-Bytes aus Wikipedia-Artikeln). Für jeden Trainingsminibatch ziehen wir $64$ Fenster mit zufälligen Startpositionen im Bytestrom. Ein Lauf über $2{,}000$ Schritte sieht so nur $\sim 3\%$ des Korpus und verarbeitet in jedem Trainingsschritt neuen Text. Die Validierungsperplexität messen wir auf aufeinanderfolgenden, überlappungsfreien Fenstern der $1.1 \times 10^6$ Byte großen Validierungsmenge.
 
 <!--en:85b3351e-->
 Beim Aufruf von `WikiText103(batch_size=64, num_steps=64)` werden die Teildateien für Training und Validierung heruntergeladen. Anschließend dekodieren wir die ersten $300$ Bytes des Korpus:
@@ -59,7 +59,7 @@ Beide Modelle bilden einen Minibatch auf Logits ab und minimieren den mittleren 
 | Funktion | Zweck |
 
 <!--en:5b24ab20-->
-| `train_steps` | Trainiert für `num_steps` Schritte (oder bis `stop(step)` gilt) und gibt den Kreuzentropieverlust für jeden Schritt zurück |
+| `train_steps` | Trainiert über `num_steps` Schritte (oder bis `stop(step)` gilt) und gibt den Kreuzentropieverlust für jeden Schritt zurück |
 
 <!--en:0ef63dc5-->
 | `lm_perplexity` | Berechnet die Perplexität pro Token als $\exp(\text{mean cross-entropy})$ über einen Iterator von Batches (:numref:`sec_language-model`) |
@@ -98,7 +98,7 @@ Schließlich trainiert `lr_sweep` für jede Lernrate aus der Liste ein neues Mod
 Als Referenz verwenden wir Minibatch-SGD mit konstanter Lernrate ($2{,}000$ Schritte, ohne Momentum oder Gewichtszerfall). Der Anfangsverlust von `TinyLM` liegt etwas über der Kreuzentropie der Gleichverteilung von $\ln 256 \approx 5.55$ Nat/Byte (wegen der anfänglichen Varianz der Logits bei $\sim 5.71$ Nat/Byte, siehe Übung :exref:`ex_test-models-initial-loss`). Weitere Vergleichswerte auf WikiText-103 liefern Tabellen der Bytehäufigkeiten: Eine Unigrammtabelle erreicht $\sim 3.2$ Nat/Byte, eine Bigrammtabelle für Bytepaare $\sim 2.5$ Nat/Byte (Übung :exref:`ex_test-models-landmarks`). :numref:`fig_opt_loss_landmarks` zeigt diese Referenzwerte auf einer gemeinsamen Skala. Daran lässt sich jeder Verlustwert in diesem Kapitel messen.
 
 <!--en:78c7f4d1-->
-![Referenzwerte für den Verlust bei der Sprachmodellierung auf Byteebene mit WikiText-103. Grau: das untrainierte Modell `TinyLM` und die Vorhersage mit Gleichverteilung. Blau: Unigramm- und Bigrammtabellen für Bytes. Orange: `TinyLM` nach $2{,}000$ SGD-Schritten (Messung weiter unten) und nach den am besten abgestimmten Läufen im weiteren Verlauf des Kapitels.](../img/mdl-opt-loss-landmarks.svg)
+![Referenzwerte für den Verlust bei der Sprachmodellierung auf Byte-Ebene mit WikiText-103. Grau: das untrainierte Modell `TinyLM` und die Vorhersage mit Gleichverteilung. Blau: Unigramm- und Bigrammtabellen für Bytes. Orange: `TinyLM` nach $2{,}000$ SGD-Schritten (Messung weiter unten) und nach den am besten abgestimmten Läufen im weiteren Verlauf des Kapitels.](../img/mdl-opt-loss-landmarks.svg)
 
 <!--en:494e346f-->
 Zuerst definieren wir drei Funktionen: `make_lm` erzeugt das Modell, `sgd` den einfachen SGD-Optimierer und `new_seed` einen neuen Zufallsstartwert:
@@ -122,7 +122,7 @@ Auf `FashionCNN` erreicht einfacher SGD bei $\eta = 0.3$ einen Trainingsverlust 
 ### Vergleichsprotokoll und Signifikanzschwellen
 
 <!--en:6343c31a-->
-Für einen fairen Vergleich folgen wir dem Deep Learning Tuning Playbook :cite:`Godbole.Dahl.Gilmer.ea.2023` und behandeln die Lernrate $\eta$ als **Störhyperparameter** (nuisance hyperparameter). Für jedes Verfahren suchen wir unabhängig nach der besten Lernrate (`lr_sweep` auf einem logarithmischen Gitter mit identischen Anfangsgewichten). Ein Vergleich bei einer willkürlich gewählten gemeinsamen Lernrate wäre unfair :cite:`Schmidt.Schneider.Hennig.2021`. Für jeden Optimierer erfassen wir den minimalen Verlust bei seiner besten Lernrate und den **nutzbaren Lernratenbereich**. Dieser umfasst die Gitterpunkte, bei denen der Endverlust höchstens $0.15$ Nat über dem Optimum liegt.
+Für einen fairen Vergleich folgen wir dem Deep Learning Tuning Playbook :cite:`Godbole.Dahl.Gilmer.ea.2023` und behandeln die Lernrate $\eta$ als **Störhyperparameter** (nuisance hyperparameter). Für jedes Verfahren suchen wir unabhängig nach der besten Lernrate (`lr_sweep` auf einem logarithmischen Gitter mit identischen Anfangsgewichten). Ein Vergleich bei einer beliebig gewählten gemeinsamen Lernrate wäre unfair :cite:`Schmidt.Schneider.Hennig.2021`. Für jeden Optimierer erfassen wir den minimalen Verlust bei seiner besten Lernrate und den **nutzbaren Lernratenbereich**. Dieser umfasst die Gitterpunkte, bei denen der Endverlust höchstens $0.15$ Nat über dem Optimum liegt.
 
 <!--en:30e270a5-->
 Bei $5$ unabhängigen Zufallsstartwerten und gut abgestimmter Lernrate betrachten wir den über die letzten $100$ Schritte gemittelten Trainingsverlust (`final_loss`) und den Validierungsverlust von `TinyLM`. Ihre Spannweiten betragen jeweils $\sim 0.01\text{--}0.015$ Nat. Bei `FashionCNN` schwankt der Trainingsverlust um $\sim 0.02$ und die Testgenauigkeit um $\sim 1\%$. Als konservative Schwelle verwenden wir das $3\times$-Fache der Spannweite. Einen Unterschied zwischen Einzelläufen werten wir nur dann als statistisch aussagekräftig, wenn er **$0.05$ Nat** bei `TinyLM` oder **$0.06$ im Trainingsverlust ($3\%$ in der Testgenauigkeit)** bei `FashionCNN` übersteigt. Kleinere Unterschiede gelten als Gleichstand, sofern sie sich bei mehreren Zufallsstartwerten nicht bestätigen.
@@ -165,7 +165,7 @@ Für unsere empirischen Vergleiche verwenden wir zwei neuronale Netze, die sich 
    :exlabel:`ex_test-models-landmarks`
 
 <!--en:700b0975-->
-[Diskussionen](https://d2l.discourse.group/t/36884)
+[Diskussion](https://d2l.discourse.group/t/36884)
 
 <!--en:220a2215-->
 Zwei Testmodelle: TinyLM und FashionCNN<br>**Bytebasierter Transformer · konvolutionärer Klassifikator · Referenzwerte aus Häufigkeiten · Protokoll zur Lernratensuche · Signifikanz bei mehreren Zufallsstartwerten**
@@ -269,7 +269,7 @@ Die Übersicht zeigt für jeden Parametertensor Form und Größe, anschließend 
 <!--en:1d5a9879-->
 - **Ein Durchlauf oder mehrere Epochen ($2{,}000$ Schritte):**
   - `TinyLM` sieht $0.03$ Epochen ($3\%$ von $270\text{M}$ Bytes): in jedem Schritt neuen, unbekannten Text, ohne ihn auswendig zu lernen.
-  - `FashionCNN` sieht $8.5$ Epochen ($512\text{K}$ Auswertungen auf $60\text{K}$ Bildern). Um Überanpassung zu erkennen, messen wir die Genauigkeit auf separaten Testdaten.
+  - `FashionCNN` sieht $8.5$ Epochen ($512\text{K}$ Auswertungen auf $60\text{K}$ Bildern). Die Genauigkeit auf separaten Testdaten macht Überanpassung sichtbar.
 
 <!--en:c1da6721-->
 - **Unterschiedliche Parametergeometrie:**
@@ -282,13 +282,13 @@ Die Übersicht zeigt für jeden Parametertensor Form und Größe, anschließend 
 [Versuchsaufbau]{.kicker}
 
 <!--en:4713b686-->
-- **Kontrollierte Lernratensuche und Trainingsschleife (`lr_sweep`, `train_steps`):** Für jeden Wert des logarithmischen $\eta$-Gitters starten wir mit denselben zufällig initialisierten Gewichten und verarbeiten $T = 2{,}000$ Minibatches.
+- **Kontrollierte Lernratensuche und Trainingsschleife (`lr_sweep`, `train_steps`):** Klont dieselbe Zufallsinitialisierung über ein logarithmisches $\eta$-Gitter und verarbeitet $T = 2{,}000$ Minibatches.
 
 <!--en:366e23cb-->
 - **Kennzahlen für den geglätteten Verlustverlauf (`final_loss`, `steps_to_reach`):** Mittelwert über die letzten $k = 100$ Schritte und erster Block von $25$ Schritten, dessen Mittelwert die Zielschwelle erreicht.
 
 <!--en:2f8bb849-->
-- **Auswertung auf separaten Daten (`lm_perplexity`, `evaluate_accuracy`):** Im Auswertungsmodus prüfen wir die Modelle auf $1.1\text{M}$ Validierungsbytes bzw. $10{,}000$ Testbildern.
+- **Auswertung auf separaten Daten (`lm_perplexity`, `evaluate_accuracy`):** Bewertet die Modelle im Auswertungsmodus auf $1.1\text{M}$ Validierungsbytes bzw. $10{,}000$ Testbildern.
 
 <!--en:04419847-->
 ::: {.slide title="Informationstheoretische Referenzwerte vor dem Training"}
@@ -359,7 +359,7 @@ Die Übersicht zeigt für jeden Parametertensor Form und Größe, anschließend 
 - **Warum Vergleiche mit festem $\eta$ scheitern:** Einfacher SGD skaliert die unveränderten Gradienten ($\eta^\star \approx 0.5$), AdamW hingegen normalisiert die Schrittlängen ($\eta^\star \approx 3 \times 10^{-3}$).
 
 <!--en:4f06b001-->
-- **Abstimmung von Störhyperparametern (Godbole et al., 2023):** Für jeden Optimierer testen wir $\eta$ unabhängig auf einem logarithmischen Gitter mit denselben Anfangsgewichten.
+- **Abstimmung von Störhyperparametern (Godbole et al., 2023):** $\eta$ für jeden Optimierer unabhängig auf einem logarithmischen Gitter von identischen Anfangsgewichten aus testen.
 
 <!--en:00643857-->
 - **Bestwert und Breite angeben:** Ergebnis bei der besten Lernrate $\eta^\star$ *und* nutzbarer Lernratenbereich mit einem Endverlust von höchstens $+0.15$ Nat über dem Wert bei $\eta^\star$.
@@ -371,7 +371,7 @@ Die Übersicht zeigt für jeden Parametertensor Form und Größe, anschließend 
 [Robustheit und Bestwert]{.kicker}
 
 <!--en:b9a56cf1-->
-Bei der Lernratensuche mit `lr_sweep` auf einem logarithmischen Gitter (z. B. mit einem Faktor von $\sim 3\times$ zwischen benachbarten Punkten) ermitteln wir für jeden Optimierer zwei Kennzahlen:
+Bei einer Lernratensuche mit `lr_sweep` auf einem logarithmischen Gitter (z. B. mit einem Faktor von $\sim 3\times$ zwischen benachbarten Punkten) ergeben sich für jeden Optimierer zwei Kennzahlen:
 
 <!--en:665eaf1a-->
 - **1. Bestwert bei der optimalen Lernrate $\eta^\star$ auf dem Gitter:** niedrigster Wert von `final_loss` (oder niedrigster Validierungsverlust) unter allen getesteten Gitterpunkten bei identischen Anfangsgewichten.
@@ -379,7 +379,7 @@ Bei der Lernratensuche mit `lr_sweep` auf einem logarithmischen Gitter (z. B. mi
 <!--en:c28894b8-->
 - **2. Nutzbarer Lernratenbereich:** Bereich der Lernraten auf dem Gitter, deren Endverlust höchstens **$+0.15$ Nat** über dem Optimum liegt (das $>10\times$-Fache der Spannweite über mehrere Zufallsstartwerte).
   - *Beispiel für `TinyLM`:* Bei einfachem SGD mit $\{0.1, 0.5, 2.5\}$ ist nur ein Gitterpunkt nutzbar ($\eta = 0.5$ mit etwa $2.1$ Nat). Bei $\eta = 0.1$ ist der Verlust um etwa $0.35$ Nat höher, bei $\eta = 2.5$ divergiert er gegen `inf`.
-  - Wie wir in §{sec_adam} bis §{sec_muon} sehen, erweitern adaptive und orthogonalisierte Optimierer den nutzbaren Bereich auf eine Größenordnung (von $10^{-3}$ bis $10^{-2}$ oder $3 \times 10^{-2}$).
+  - Adaptive und orthogonalisierte Optimierer (§{sec_adam} bis §{sec_muon}) erweitern den nutzbaren Bereich auf eine Größenordnung (von $10^{-3}$ bis $10^{-2}$ oder $3 \times 10^{-2}$).
 
 <!--en:afa251ce-->
 ::: {.slide title="Spannweite über mehrere Zufallsstartwerte und die 3×-Signifikanzschwelle"}
@@ -396,19 +396,19 @@ Bei der Lernratensuche mit `lr_sweep` auf einem logarithmischen Gitter (z. B. mi
   - **`FashionCNN`:** Verbesserung um **$\ge 0.06$ im Verlust** oder **$\ge 3.0\%$ in der Genauigkeit** erforderlich.
 
 <!--en:557db4b6-->
-- Kleinere Unterschiede zwischen Einzelläufen gelten als **statistischer Gleichstand**, sofern wir die Ergebnisse nicht über mehrere Zufallsstartwerte mitteln.
+- Kleinere Unterschiede zwischen Einzelläufen gelten ohne Mittelung über mehrere Zufallsstartwerte als **statistischer Gleichstand**.
 
 <!--en:07bfd2db-->
 ::: {.slide title="Verständnisfragen: Referenzwerte, Kurvenverläufe und Zufallsstartwerte"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:8a74d102-->
 Wenden Sie das Versuchsprotokoll dieses Abschnitts auf drei konkrete Fragen an:
 
 <!--en:be732bd0-->
-1. **Mit null initialisierter Ausgabekopf:** In Übung 1 beginnt das untrainierte Modell `TinyLM` mit den üblichen zufälligen Gewichten im Ausgabekopf ($s^2 \approx 1/3$) bei $\ln 256 + s^2/2 \approx 5.71$ Nat. Wie hoch ist der Verlust in Schritt 1, wenn wir die Gewichte und Bias-Terme des Ausgabekopfs alle auf null setzen?
+1. **Mit null initialisierter Ausgabekopf:** In Übung 1 beginnt das untrainierte Modell `TinyLM` mit den üblichen zufälligen Gewichten im Ausgabekopf ($s^2 \approx 1/3$) bei $\ln 256 + s^2/2 \approx 5.71$ Nat. Wie hoch ist der Verlust in Schritt 1, wenn alle Gewichte und Bias-Terme des Ausgabekopfs mit exakt null initialisiert sind?
 
 <!--en:88ea756d-->
 2. **Sieger oder statistischer Gleichstand?** In je einem Lauf über $2{,}000$ Schritte mit identischen Anfangsgewichten erreicht Optimierer A $1.57$ Nat auf `TinyLM` und $90.4\%$ Genauigkeit auf `FashionCNN`. Optimierer B erreicht $1.59$ Nat und $89.6\%$ Genauigkeit. Welcher Optimierer gewinnt?
@@ -420,7 +420,7 @@ Wenden Sie das Versuchsprotokoll dieses Abschnitts auf drei konkrete Fragen an:
 ::: {.slide title="Verständnisfragen: Referenzwerte, Kurvenverläufe und Zufallsstartwerte (Antworten)"}
 
 <!--en:929b7671-2-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -429,7 +429,7 @@ Wenden Sie das Versuchsprotokoll dieses Abschnitts auf drei konkrete Fragen an:
 1. Sind alle Gewichte und Bias-Terme im Ausgabekopf null, sind auch die Logits null ($\mathbf{z} = \mathbf{0}$). Das ergibt exakt die Gleichverteilung $p_i = 1/256$ und einen Anfangsverlust von **$\ln 256 \approx 5.545$ Nat** (schon in Schritt 1 $0.17$ Nat weniger).
 
 <!--en:4bb73f1f-->
-2. **Beide Vergleiche enden unentschieden.** Bei `TinyLM` beträgt die Differenz $|1.57 - 1.59| = 0.02 < 0.05$ Nat, bei `FashionCNN` gilt $|90.4\% - 89.6\%| = 0.8\% < 3.0\%$. Um einen Unterschied von $0.02$ Nat nachzuweisen, müssen wir über mehrere Zufallsstartwerte mitteln.
+2. **Beide Vergleiche enden unentschieden.** Bei `TinyLM` beträgt die Differenz $|1.57 - 1.59| = 0.02 < 0.05$ Nat, bei `FashionCNN` gilt $|90.4\% - 89.6\%| = 0.8\% < 3.0\%$. Der Nachweis eines Unterschieds von $0.02$ Nat erfordert die Mittelung über mehrere Zufallsstartwerte.
 
 <!--en:dab91ca2-->
 3. Da `TinyLM` in jedem Schritt neuen Text sieht (keine Überanpassung), verbessert sich das Modell zwischen Schritt $1{,}900$ und Schritt $2{,}000$ weiter. `final_loss` mittelt über die Schritte $1{,}901\text{--}2{,}000$, während die Validierung die endgültigen Gewichte aus Schritt $2{,}000$ bewertet.

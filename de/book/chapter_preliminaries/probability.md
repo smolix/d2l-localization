@@ -107,13 +107,13 @@ Aufeinanderfolgende Münzwürfe sind unabhängig. Ob es regnet und ob jemand ein
 ### Erwartungswert
 
 <!--en:9be8230c-->
-Der *Erwartungswert* (expectation) oder *Mittelwert* einer diskreten Zufallsvariablen $X$ ist der mit den Wahrscheinlichkeiten gewichtete Durchschnitt ihrer Werte:
+Der *Erwartungswert* (expectation) oder *Mittelwert* einer diskreten Zufallsvariablen $X$ ist das mit den Wahrscheinlichkeiten gewichtete Mittel ihrer Werte:
 
 <!--en:8087d91f-->
 Für jede Funktion $f$ gilt entsprechend $\mathbb{E}[f(X)] = \sum_x f(x)\,P(X = x)$. Eine Anlage zahlt $0\times$ den Einsatz mit Wahrscheinlichkeit $0.5$ aus, $2\times$ mit Wahrscheinlichkeit $0.4$ und $10\times$ mit Wahrscheinlichkeit $0.1$. Ihr Erwartungswert beträgt $\mathbb{E}[X] = 0.5(0) + 0.4(2) + 0.1(10) = 1.8$. Für die Indikatorvariable $X = \mathbf{1}(\textrm{heads}) \in \{0, 1\}$ eines Münzwurfs gilt $\mathbb{E}[X] = 1\cdot p + 0\cdot(1-p) = p$.
 
 <!--en:e4c01879-->
-Der Erwartungswert ist stets *linear*. Die Gleichung $\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]$ gilt unabhängig davon, ob $X$ und $Y$ unabhängig sind. Für die relative Häufigkeit $\hat{p} = \frac{1}{n}\sum_{i=1}^n X_i$ folgt daraus $\mathbb{E}[\hat{p}] = \frac{1}{n}\sum_{i=1}^n \mathbb{E}[X_i] = p$. Also ist $\hat{p}$ ein *erwartungstreuer* (unbiased) Schätzer für $p$.
+Der Erwartungswert ist stets *linear*. Die Gleichung $\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]$ gilt unabhängig davon, ob $X$ und $Y$ unabhängig sind. Für die relative Häufigkeit $\hat{p} = \frac{1}{n}\sum_{i=1}^n X_i$ folgt daraus $\mathbb{E}[\hat{p}] = \frac{1}{n}\sum_{i=1}^n \mathbb{E}[X_i] = p$. Also ist $\hat{p}$ ein *erwartungstreuer* Schätzer (unbiased estimator) für $p$.
 
 <!--en:95c6df73-->
 ### Varianz und Summen unabhängiger Variablen
@@ -158,7 +158,7 @@ Ziehen wir die Quadratwurzel, erhalten wir den *Standardfehler* von $\hat{p}$. E
 Nun können wir die Frage zur Münze beantworten. Bei $100$ Würfen liegt $\hat{p} = 0.56$ um $0.06 / 0.05 = 1.2$ Standardfehler von $0.5$ entfernt. Bei $10{,}000$ Würfen weicht dieselbe relative Häufigkeit $\hat{p} = 0.56$ ($5{,}600$-mal Kopf) um $0.06 / 0.005 = 12$ Standardfehler ab. Wir simulieren $1000$ Versuche mit einer fairen Münze. Wie oft die Abweichung mindestens so groß ausfällt, liefert uns einen Schätzwert für den *p-Wert*:
 
 <!--en:b72daa07-->
-Bei rund einem Viertel der Versuche mit 100 Würfen einer fairen Münze weicht die Anzahl der Köpfe um $6$ oder mehr vom Erwartungswert ab. Damit spricht $56/100$ noch nicht für eine unfaire Münze. Bei keinem der $1000$ Versuche mit je 10 000 Würfen einer fairen Münze kommt die Anzahl der Köpfe dagegen auch nur in die Nähe von $5{,}600$. Zwei allgemeine Sätze beschreiben die Wahrscheinlichkeit solcher Abweichungen. Die *Chebyshev-Ungleichung* (:numref:`sec_mdl-random_variables`) garantiert $P(|X - \mu| \geq k\sigma) \leq 1/k^2$ für jede Verteilung mit endlicher Varianz. Nach dem *zentralen Grenzwertsatz* (central limit theorem, :numref:`sec_mdl-distributions`) nähert sich die Verteilung der Mittelwerte unabhängiger Ziehungen einer gaußschen Glockenkurve. Innerhalb von $2$ Standardfehlern um den Erwartungswert liegen dann ungefähr $95\%$ der Mittelwerte. Dieselbe Rechnung gilt bei der Modellauswertung. Hat ein Klassifikator die wahre Genauigkeit $0.9$, beträgt der Standardfehler $\sqrt{0.9 \cdot 0.1 / 256} \approx 0.019$ bei einem einzelnen Minibatch mit $256$ Bildern (Schwankungen um $\pm 2\%$ sind also gewöhnliches Rauschen). Dagegen beträgt er nur $0.003$ bei einem Testdatensatz mit $10{,}000$ Bildern.
+Bei rund einem Viertel der Versuche mit 100 Würfen einer fairen Münze weicht die Anzahl der Köpfe um $6$ oder mehr vom Erwartungswert ab. Damit spricht $56/100$ noch nicht für eine unfaire Münze. Bei keinem der $1000$ Versuche mit je 10 000 Würfen einer fairen Münze kommt die Anzahl der Köpfe dagegen auch nur in die Nähe von $5{,}600$. Zwei allgemeine Sätze beschreiben die Wahrscheinlichkeit solcher Abweichungen. Die *Chebyshev-Ungleichung* (:numref:`sec_mdl-random_variables`) garantiert $P(|X - \mu| \geq k\sigma) \leq 1/k^2$ für jede Verteilung mit endlicher Varianz. Nach dem *zentralen Grenzwertsatz* (central limit theorem; :numref:`sec_mdl-distributions`) nähert sich die Verteilung der Mittelwerte unabhängiger Ziehungen einer gaußschen Glockenkurve. Innerhalb von $2$ Standardfehlern um den Erwartungswert liegen dann ungefähr $95\%$ der Mittelwerte. Dieselbe Rechnung gilt bei der Modellauswertung. Hat ein Klassifikator die wahre Genauigkeit $0.9$, beträgt der Standardfehler $\sqrt{0.9 \cdot 0.1 / 256} \approx 0.019$ bei einem einzelnen Minibatch mit $256$ Bildern (Schwankungen um $\pm 2\%$ sind also gewöhnliches Rauschen). Dagegen beträgt er nur $0.003$ bei einem Testdatensatz mit $10{,}000$ Bildern.
 
 <!--en:c1f39df0-->
 Mit mehr Daten sinkt also die *epistemische Unsicherheit* über den Modellparameter $p$ proportional zu $1/\sqrt{n}$. Die *aleatorische Unsicherheit* nimmt dadurch nie ab. Beispiele sind die zufällige 50/50-Entscheidung beim nächsten Münzwurf und ein von sich aus mehrdeutiges Bild :cite:`Der-Kiureghian.Ditlevsen.2009`.
@@ -260,7 +260,7 @@ Die Wahrscheinlichkeitstheorie schließt von einem Modell darauf, wie wahrschein
 
    Für $H = 1$ zerfällt die gemeinsame Verteilung in das Produkt $P(D_1, D_2 \mid H = 1) = P(D_1 \mid H = 1)\, P(D_2 \mid H = 1)$. Für $H = 0$ hängen die Ergebnisse gemäß $P(D_1 = D_2 = 1 \mid H = 0) = 0.02$ zusammen. Die Ausgangswahrscheinlichkeit beträgt wie zuvor $P(H = 1) = 0.0015$.
     1. Erstellen Sie die Tabelle der gemeinsamen Wahrscheinlichkeiten für $D_1$ und $D_2$ bei gegebenem $H = 0$.
-    1. Leiten Sie die Wahrscheinlichkeit her, dass der Patient HIV hat, nachdem der erste Test positiv ausgefallen ist und bevor der zweite Test stattfindet.
+    1. Leiten Sie die Wahrscheinlichkeit her, dass der Patient HIV hat, nachdem der erste Test positiv ausgefallen ist und bevor der zweite Test ausgeführt wird.
     1. Leiten Sie die Wahrscheinlichkeit her, dass der Patient HIV hat, nachdem beide Tests positiv ausgefallen sind.
     1. Wiederholen Sie die letzte Rechnung für Tests, die auch bei gegebenem $H = 0$ bedingt unabhängig sind. Erklären Sie, warum sich die beiden A-posteriori-Wahrscheinlichkeiten unterscheiden.
 
@@ -574,7 +574,7 @@ Ob eine Vorhersage im Test richtig ist, ist bernoulliverteilt. Für die geschät
 ::: {.slide title="Verständnisfragen: Standardfehler und Aktualisierung mit dem Satz von Bayes"}
 
 <!--en:929b7671-->
-[Verständniskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:9268f8b6-->
 Drei praktische Aufgaben aus dem maschinellen Lernen zur Prüfung der eigenen Intuition:

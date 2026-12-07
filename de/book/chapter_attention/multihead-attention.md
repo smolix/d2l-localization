@@ -2,7 +2,7 @@
 # Self-Attention mit mehreren Köpfen
 
 <!--en:cc5898f1-->
-In den Beispielen aus :numref:`sec_attention-scoring-functions` stammten die Abfragen (query) aus einer Sequenz, die Schlüssel (key) und Werte (value) aus einer anderen. Ein Sprachmodell, das nur aus einem Decoder besteht, hat nur eine Sequenz. Um jedes Token in seinen Kontext einzuordnen, muss das Modell Abfragen, Schlüssel und Werte aus dieser Sequenz selbst ableiten.
+In den Beispielen aus :numref:`sec_attention-scoring-functions` stammten die Abfragen aus einer Sequenz, die Schlüssel und Werte aus einer anderen. Ein Sprachmodell mit reinem Decoder hat nur eine Sequenz. Um jedes Token in seinen Kontext einzuordnen, muss das Modell Abfragen, Schlüssel und Werte aus dieser Sequenz selbst ableiten.
 
 <!--en:8d797dd7-->
 Betrachten wir den Satz *„Alice gave Bob the book“*. Um *gave* zu verstehen, muss klar sein, wer gibt (*Alice*), wer etwas erhält (*Bob*) und welcher Gegenstand den Besitzer wechselt (*book*). Bei der *Self-Attention* :cite:`Cheng.Dong.Lapata.2016,Lin.Feng.Santos.ea.2017,Vaswani.Shazeer.Parmar.ea.2017` projiziert jedes Token seine Darstellung in eine Abfrage, einen Schlüssel und einen Wert. So kann *gave* die anderen Wörter im Satz abfragen und deren Werte zusammenführen.
@@ -78,7 +78,7 @@ Da die Schlüssel nur von der Position abhängen, vergibt ein einzelner Kopf fes
 + \alpha_2^2} = \tfrac{\alpha_2^2}{\alpha_1^2 + \alpha_2^2}$ pro Koordinate. Aus Symmetriegründen verbleibt bei der Schätzung von $\mathbf{v}_2$ eine Restvarianz von $\tfrac{\alpha_1^2}{\alpha_1^2 + \alpha_2^2}$ pro Koordinate. Zusammen ergeben die Restvarianzen $1$ bei einer Gesamtvarianz der Zielgröße von $2$ pro Koordinate. Der relative quadratische Fehler beträgt also $1/2$, unabhängig von $(\alpha_1, \alpha_2)$. $\blacksquare$
 
 <!--en:f7b1f6f6-->
-Um beide Werte zu kopieren, brauchen wir (1) mindestens zwei linear unabhängige *Gewichtungen* der Schlüssel und (2) eine ausreichend große *Ausgabedimension* mit Platz für alle $2d_v$ abgerufenen Koordinaten (:exref:`ex_multihead-what-the-bound-counts`). Wir überprüfen die Schranke von $\sqrt{1/2}
+Um beide Werte zu kopieren, brauchen wir (1) mindestens zwei linear unabhängige *Gewichtungen* der Schlüssel und (2) eine ausreichend große *Ausgabedimension* mit Platz für alle $2d_v$ abgerufenen Koordinaten (Übung :exref:`ex_multihead-what-the-bound-counts`). Wir überprüfen die Schranke von $\sqrt{1/2}
 \approx 0.707$ für die Wurzel des relativen mittleren quadratischen Fehlers bei einem Kopf. Dann zeigen wir, dass zwei Köpfe mit verschiedenen Gewichtungen ausreichen. Selbst bei weichen Gewichtungen wie $(0.88, 0.12)$ und $(0.12, 0.88)$ lässt sich die $2 \times 2$-Mischmatrix beim linearen Auslesen bis auf Gleitkommagenauigkeit invertieren (:numref:`fig_one-head-averages`).
 
 <!--en:2f2c9c93-->
@@ -107,7 +107,7 @@ Anschließend verkettet sie die Ausgaben und wendet eine abschließende lineare 
 Mit der Kopfbreite $d_h = d/H$ bleibt die Gesamtdimension aller Köpfe gleich $H d_h = d$. Stellen wir die $H$ Abfrageprojektionen nebeneinander, bilden sie eine einzige $d \times d$-Matrix. Dasselbe gilt für die Schlüssel-, Wert- und Ausgabeprojektionen. Zählen wir eine Multiplikation mit anschließender Addition als $2$ FLOPs, ergibt sich für eine Self-Attention-Schicht mit mehreren Köpfen über $n$ Token folgender Aufwand:
 
 <!--en:8eea6b05-->
-Für eine Schicht von GPT-2 small ($d = 768$, $n = 1{,}024$) sind das $4.8$ GFLOPs für die Projektionen, $3.2$ GFLOPs für die Scores und das Mischen der Werte sowie $2.4 \times 10^6$ Parameter. Bemerkenswerterweise hängen weder die Parameteranzahl noch die führenden Terme der FLOP-Zahl von der Anzahl der Köpfe $H$ ab. Teilen wir die Breite $d$ auf $H$ Köpfe auf, schrumpft der Aufwand für jedes Skalarprodukt auf das $1/H$-Fache. Dafür berechnen wir $H$ solcher Produkte. Nur der Zusatzaufwand von $O(Hn^2)$ für die Softmax-Funktion wächst mit $H$. Umgekehrt kann $d_h$ nicht beliebig klein werden. Bei $d_h = 1$ sind die skalaren Scores $q k_j$ monoton in $k_j$. Eine Abfrage kann sich also nur auf die extremalen Schlüssel konzentrieren (:exref:`ex_multihead-narrow-heads`). In der Praxis ist $d_h \in \{64, 128\}$ üblich.
+Für eine Schicht von GPT-2 Small ($d = 768$, $n = 1{,}024$) sind das $4.8$ GFLOPs für die Projektionen, $3.2$ GFLOPs für die Scores und das Mischen der Werte sowie $2.4 \times 10^6$ Parameter. Bemerkenswerterweise hängen weder die Parameteranzahl noch die führenden Terme der FLOP-Zahl von der Anzahl der Köpfe $H$ ab. Teilen wir die Breite $d$ auf $H$ Köpfe auf, schrumpft der Aufwand für jedes Skalarprodukt auf das $1/H$-Fache. Dafür berechnen wir $H$ solcher Produkte. Nur der Zusatzaufwand von $O(Hn^2)$ für die Softmax-Funktion wächst mit $H$. Umgekehrt kann $d_h$ nicht beliebig klein werden. Bei $d_h = 1$ sind die skalaren Scores $q k_j$ monoton in $k_j$. Eine Abfrage kann sich also nur auf die extremalen Schlüssel konzentrieren (Übung :exref:`ex_multihead-narrow-heads`). In der Praxis ist $d_h \in \{64, 128\}$ üblich.
 
 <!--en:518a9550-->
 ### Vergleich mit Faltung und Rekurrenz
@@ -134,7 +134,7 @@ Für eine Schicht von GPT-2 small ($d = 768$, $n = 1{,}024$) sind das $4.8$ GFLO
 | Self-Attention | $O(nd^2+n^2d)$ | $O(1)$ | $O(1)$ |
 
 <!--en:9dbc3cf4-->
-Self-Attention verbindet $O(1)$ sequenzielle Schritte (volle Parallelität beim Training) mit einer maximalen Pfadlänge von $O(1)$ zwischen zwei beliebigen Token. Damit entfällt die Kette von $O(n)$ Schritten, die der Gradient bei der Rekurrenz durchläuft (:numref:`sec_bptt`). Der Preis dafür ist der quadratische Term $4n^2 d$ für die Scores und das Mischen der Werte. Er übersteigt die Projektionskosten von $8nd^2$, sobald $n > 2d$ gilt ($n > 1{,}536$ für GPT-2 small).
+Self-Attention verbindet $O(1)$ sequenzielle Schritte (volle Parallelität beim Training) mit einer maximalen Pfadlänge von $O(1)$ zwischen zwei beliebigen Token. Damit entfällt die Kette von $O(n)$ Schritten, die der Gradient bei der Rekurrenz durchläuft (:numref:`sec_bptt`). Der Preis dafür ist der quadratische Term $4n^2 d$ für die Scores und das Mischen der Werte. Er übersteigt die Projektionskosten von $8nd^2$, sobald $n > 2d$ gilt ($n > 1{,}536$ für GPT-2 Small).
 
 <!--en:869d223f-->
 ### Implementierung
@@ -170,7 +170,7 @@ H_\textrm{kv}$ Query-Köpfen einen gemeinsamen Schlüssel-Wert-Kopf. Mit $H_\tex
 
 <!--en:bd0eb6e6-->
 Beim Kopieren beider Werte erfassen die gemeinsam genutzten Wertköpfe höchstens $H_\textrm{kv}
-d_h$ Koordinaten pro Wert. Um einen $d_v$-dimensionalen Wert zu rekonstruieren, muss daher $H_\textrm{kv} d_h \ge d_v$ gelten (:exref:`ex_multihead-sharing-keys-and-values`). Für $d = 16$ und $d_v = 8$ erfüllen die Konfigurationen $(H, H_\textrm{kv}) = (2, 1)$ und $(4, 2)$ die Bedingung mit $H_\textrm{kv} d_h =
+d_h$ Koordinaten pro Wert. Um einen $d_v$-dimensionalen Wert zu rekonstruieren, muss daher $H_\textrm{kv} d_h \ge d_v$ gelten (Übung :exref:`ex_multihead-sharing-keys-and-values`). Für $d = 16$ und $d_v = 8$ erfüllen die Konfigurationen $(H, H_\textrm{kv}) = (2, 1)$ und $(4, 2)$ die Bedingung mit $H_\textrm{kv} d_h =
 8$. Sie lösen die Aufgabe bis auf fp32-Genauigkeit. Bei $(4, 1)$ gilt hingegen $H_\textrm{kv}
 d_h = 4$. Trotz unterschiedlicher gelernter Gewichtungen in den vier Query-Köpfen liegt der Fehler wieder an der Schranke von $0.71$:
 
@@ -217,11 +217,11 @@ Self-Attention projiziert jedes Token einer Sequenz in eine Abfrage, einen Schl�
    \epsilon)$ liefern zwei verschiedene Mischungen. Durch lineares Auslesen lässt sich die Mischung daher für jedes $\epsilon > 0$ exakt umkehren.
     1. Schreiben Sie die $2 \times 2$-Mischmatrix auf, berechnen Sie ihre Eigenwerte und Eigenvektoren und geben Sie ihre Konditionszahl als Funktion von $\epsilon$ an.
     1. Addieren Sie zu beiden Mischungen unabhängiges gaußsches Rauschen mit der Standardabweichung $\sigma = 0.01$. Messen Sie den Fehler mit `readout_error` für $\epsilon \in \{0.4, 0.1, 0.03, 0.01, 0.003, 0.001\}$. Tragen Sie den Fehler gegen $\epsilon$ auf logarithmischen Achsen auf. Lesen Sie die Steigung im geraden Teil der Kurve ab und erklären Sie sie mit der Konditionszahl aus (a).
-    1. In einer frisch initialisierten Schicht gewichtet jeder Kopf die beiden Positionen beim Kopieren beider Werte annähernd mit $(0.5, 0.5)$. Ändern Sie `train_copy_both` so, dass die Funktion alle 20 Schritte den relativen Fehler und die Gewichte jedes Kopfes aufzeichnet. Stellen Sie beides für $H = 2$ grafisch dar. Erklären Sie anhand der Kondition der Mischmatrix, wie die Fehlerkurve in den ersten paar hundert Schritten verläuft. Wiederholen Sie den Versuch für $H = 8$. Ordnen Sie die Köpfe am Ende drei Gruppen zu: Köpfe mit annähernder One-Hot-Gewichtung, Köpfe mit weichen, aber unterschiedlichen Gewichtungen und Köpfe, die einen anderen Kopf nahezu duplizieren.
+    1. In einer frisch initialisierten Schicht gewichtet jeder Kopf die beiden Positionen beim Kopieren beider Werte annähernd mit $(0.5, 0.5)$. Ändern Sie `train_copy_both` so, dass die Funktion alle 20 Schritte den relativen Fehler und die Gewichte jedes Kopfes aufzeichnet. Stellen Sie beides für $H = 2$ grafisch dar. Erklären Sie anhand der Kondition der Mischmatrix, die Form der Fehlerkurve in den ersten paar hundert Schritten. Wiederholen Sie den Versuch für $H = 8$. Ordnen Sie die Köpfe am Ende drei Gruppen zu: Köpfe mit annähernder One-Hot-Gewichtung, Köpfe mit weichen, aber unterschiedlichen Gewichtungen und Köpfe, die einen anderen Kopf nahezu duplizieren.
    :exlabel:`ex_multihead-nearly-identical-heads`
 
 <!--en:9c826093-->
-1. **Wovon die Schranke abhängt.** ● Die Proposition in :numref:`subsec_one-mixture-bottleneck` setzt feste Softmax-Gewichte voraus. Für seine Fehlerschranke genügt jedoch eine schwächere Voraussetzung. Zum Auslesen steht nur ein einziger Vektor $\mathbf{m} \in \mathbb{R}^{d_v}$ zur Verfügung, aus dem die Zielgröße $\mathbf{t} \in \mathbb{R}^{2d_v}$ entstehen muss.
+1. **Wovon die Schranke abhängt.** ● Die Proposition in :numref:`subsec_one-mixture-bottleneck` setzt feste Softmax-Gewichte voraus. Für ihre Fehlerschranke genügt jedoch eine schwächere Voraussetzung. Zum Auslesen steht nur ein einziger Vektor $\mathbf{m} \in \mathbb{R}^{d_v}$ zur Verfügung, aus dem die Zielgröße $\mathbf{t} \in \mathbb{R}^{2d_v}$ entstehen muss.
     1. Sei $\mathbf{m} \in \mathbb{R}^{d_v}$ eine beliebige Funktion von $\mathbf{v}_1$ und $\mathbf{v}_2$. Sie darf auch eine Mischung sein, deren Gewichte von den Werten abhängen. Sei $\mathbf{W}_o \in \mathbb{R}^{d_v
        \times 2d_v}$ eine beliebige Matrix. Zeigen Sie, dass folgende Ungleichung gilt:
        $$\mathbb{E}\,\|\mathbf{m}\mathbf{W}_o - \mathbf{t}\|^2 \geq \tfrac{1}{2}\, \mathbb{E}\,\|\mathbf{t}\|^2.$$
@@ -236,7 +236,7 @@ Self-Attention projiziert jedes Token einer Sequenz in eine Abfrage, einen Schl�
 
 <!--en:a3a272ee-->
 1. [code] **Gemeinsame Schlüssel und Werte beim Kopieren beider Werte.** ● Eine Schicht der Breite $d$ habe $H$ Query-Köpfe der Breite $d_h = d/H$ und $H_\textrm{kv} < H$ Schlüssel-Wert-Köpfe.
-    1. Zeigen Sie mit dem Zählargument aus :exref:`ex_multihead-what-the-bound-counts`, dass die Schicht die Aufgabe nur lösen kann, wenn $H_\textrm{kv} d_h \ge d_v$ gilt. Zeigen Sie, dass diese Bedingung auch ausreicht.
+    1. Zeigen Sie mit dem Zählargument aus Übung :exref:`ex_multihead-what-the-bound-counts`, dass die Schicht die Aufgabe nur lösen kann, wenn $H_\textrm{kv} d_h \ge d_v$ gilt. Zeigen Sie, dass diese Bedingung auch ausreicht.
     1. Trainieren Sie mit `train_copy_both(2, 1)` eine Schicht, in der zwei Query-Köpfe einen Schlüssel-Wert-Kopf gemeinsam nutzen. Ermitteln Sie, welche Parameter sich zwischen den beiden Köpfen unterscheiden und welche sie gemeinsam nutzen. Erklären Sie anhand der Aufgabe, beide Werte zu kopieren, warum der Unterschied an der von Ihnen gefundenen Stelle liegen muss.
    :exlabel:`ex_multihead-sharing-keys-and-values`
 
@@ -256,7 +256,7 @@ Self-Attention, Multi-Head-Attention und gemeinsame Nutzung von Schlüsseln und 
 - **Mehrere syntaktische Argumente:** Um das Verb *gave* in *„Alice gave Bob the book“* zu verstehen, muss klar sein, wer gibt (*Alice*), wer etwas erhält (*Bob*) und um welchen Gegenstand es geht (*book*).
 
 <!--en:b1a1ec0c-->
-- **Flaschenhals eines einzelnen Kopfes:** Ein Attention-Kopf berechnet *eine* Wahrscheinlichkeitsverteilung pro Abfrage. Er mittelt alle berücksichtigten Argumente zu einem einzigen Vektor ($64$ Gleitkommazahlen bei GPT-2 small).
+- **Flaschenhals eines einzelnen Kopfes:** Ein Attention-Kopf berechnet *eine* Wahrscheinlichkeitsverteilung pro Abfrage. Er mittelt alle berücksichtigten Argumente zu einem einzigen Vektor ($64$ Gleitkommazahlen bei GPT-2 Small).
 
 <!--en:289c384d-->
 - **Parallele Köpfe in Unterräumen:** Mit $H$ unabhängigen parallelen Zugriffen kann ein Token mehrere verschiedene Argumente gleichzeitig abrufen.
@@ -345,7 +345,7 @@ Jedes Wort in *„Alice gave Bob the book“* erhält einen $9\text{D}$-Vektor. 
 [Informationstheoretische Grenze]{.kicker}
 
 <!--en:cb15d985-->
-In unserem Satz erhielt *gave* die Mischung $0.29\,\mathbf{v}_{\textrm{Alice}} + 0.29\,\mathbf{v}_{\textrm{Bob}} + 0.29\,\mathbf{v}_{\textrm{book}}$ mit gleichen Gewichten für die drei Substantive. Wie stark das die Trennung mehrerer Argumente einschränkt, zeigt die **Aufgabe, beide Werte zu kopieren**:
+Im Beispielsatz erhielt *gave* die Mischung $0.29\,\mathbf{v}_{\textrm{Alice}} + 0.29\,\mathbf{v}_{\textrm{Bob}} + 0.29\,\mathbf{v}_{\textrm{book}}$ mit gleichen Gewichten für die drei Substantive. Wie stark das die Trennung mehrerer Argumente einschränkt, zeigt die **Aufgabe, beide Werte zu kopieren**:
 
 <!--en:bb10351d-->
 - **Aufbau:** Zwei Quellpositionen enthalten unabhängige gaußverteilte Werte $\mathbf{v}_1, \mathbf{v}_2 \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_{d_v})$ mit festen, rein positionsabhängigen Schlüsseln. Eine Abfrage soll durch lineares Auslesen $\mathbf{t} = [\mathbf{v}_1; \mathbf{v}_2] \in \mathbb{R}^{2d_v}$ ausgeben.
@@ -411,7 +411,7 @@ Um $k$ unabhängige $d_v$-dimensionale Werte zu rekonstruieren, sind zwei Dinge 
   $$\textrm{Params} = 4d^2, \qquad \textrm{FLOPs} = 8nd^2 + 4n^2 d$$
 
 <!--en:652f4034-->
-- **Eine Schicht von GPT-2 small ($d = 768, n = 1{,}024$):** $2.36\text{M}$ Parameter, $4.83\text{ GFLOPs}$ für Projektionen und $3.22\text{ GFLOPs}$ für Scores und das Mischen der Werte, sowohl bei $H = 1$ als auch bei $H = 12$.
+- **Eine Schicht von GPT-2 Small ($d = 768, n = 1{,}024$):** $2.36\text{M}$ Parameter, $4.83\text{ GFLOPs}$ für Projektionen und $3.22\text{ GFLOPs}$ für Scores und das Mischen der Werte, sowohl bei $H = 1$ als auch bei $H = 12$.
 
 <!--en:b6e0d5c7-->
 - **Warum nicht $H = d$ ($d_h = 1$)?** Bei $d_h = 1$ sind die skalaren Scores $q_i k_j$ monoton in $k_j$. Abfragen können sich daher nur auf die extremalen Schlüssel konzentrieren.
@@ -501,7 +501,7 @@ Der Vorwärtsdurchlauf teilt die Projektionen in Köpfe auf, wiederholt jeden Sc
 Training von `MultiHeadAttention` ($d = 16$, Werte der Dimension $d_v = 8$ mit Nullen auf $16$ ergänzt, $4 \times 16^2 = 1{,}024$ Parameter bei allen Modellen) für $2{,}000$ Adam-Schritte für die Aufgabe, beide Werte zu kopieren:
 
 <!--en:b7a9f3b2-->
-- **$H = 1$ Kopf:** Der relative Fehler bleibt bei $0.71 \approx \sqrt{1/2}$ stehen, die Attention-Gewichte liegen nahe $(0.50, 0.50)$. Das entspricht unserem Satz.
+- **$H = 1$ Kopf:** Der relative Fehler bleibt bei $0.71 \approx \sqrt{1/2}$ stehen, die Attention-Gewichte liegen nahe $(0.50, 0.50)$. Das entspricht der Proposition.
 
 <!--en:c5aa7129-->
 - **$H \in \{2, 4\}$ Köpfe:** Die Köpfe spezialisieren sich von selbst. Einer legt ein Gewicht von $> 0.80$ auf $\mathbf{v}_1$, ein anderer eines von $< 0.20$ auf $\mathbf{v}_1$. Der relative Fehler sinkt bis auf den Rundungsfehler von `float32` ($\sim 10^{-7}$).
@@ -516,7 +516,7 @@ Training von `MultiHeadAttention` ($d = 16$, Werte der Dimension $d_v = 8$ mit N
 - **Flaschenhals bei der Generierung:** Beim autoregressiven Dekodieren bleiben frühere Schlüssel und Werte im GPU-Speicher ($2 \cdot H \cdot d_h$ Gleitkommazahlen pro Token und Schicht).
 
 <!--en:5e53a177-->
-- **GQA ($H_{\textrm{kv}} < H$) und MQA ($H_{\textrm{kv}} = 1$):** Je $H / H_{\textrm{kv}}$ Query-Köpfe teilen sich einen Schlüssel-Wert-Kopf. Der KV-Cache schrumpft um den Faktor $H / H_{\textrm{kv}}$ (z. B. $36\text{ KiB} \to 12\text{ KiB}$ pro Token bei GPT-2 small mit 16 Bit und $12 \to 4$ KV-Köpfen).
+- **GQA ($H_{\textrm{kv}} < H$) und MQA ($H_{\textrm{kv}} = 1$):** Je $H / H_{\textrm{kv}}$ Query-Köpfe teilen sich einen Schlüssel-Wert-Kopf. Der KV-Cache schrumpft um den Faktor $H / H_{\textrm{kv}}$ (z. B. $36\text{ KiB} \to 12\text{ KiB}$ pro Token bei GPT-2 Small mit 16 Bit und $12 \to 4$ KV-Köpfen).
 
 <!--en:e79e3c2e-->
 - **Erforderliche Unterraumdimension:** Die gemeinsamen Wertköpfe erfassen $H_{\textrm{kv}} d_h$ Koordinaten pro Token. Zum Kopieren $d_v$-dimensionaler Werte muss daher $H_{\textrm{kv}} d_h \ge d_v$ gelten:
@@ -558,7 +558,7 @@ Der Versuch mit $(H, H_{\textrm{kv}}) \in \{(2, 1), (4, 2), (4, 1)\}$ mit $d = 1
 ::: {.slide title="Verständnisfragen zu Köpfen, FLOPs und GQA-Kapazität"}
 
 <!--en:929b7671-->
-[Verständnis überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:805ea78e-->
 Fragen zur Skalierung und zu den Kapazitätsgrenzen der Multi-Head-Attention:

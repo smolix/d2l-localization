@@ -1,5 +1,5 @@
 # UI strings and settings for Deutsch (de): the D2L_LOCALE_FILE of `l10n build de`.
-# Generated from d2l-neu i18n/en.yml by `l10n strings de`; all keys translated and verified against de/style.md.
+# Generated from d2l-neu i18n/en.yml by `l10n strings de`; edit the values. Keys marked "# TODO translate" still hold the English text.
 
 # UI string catalog of the book: every piece of text the build emits outside
 # the chapter sources (navbar, injected HTML/JS, slide index and templates,
@@ -40,8 +40,14 @@ fonts.pdf.mono: "Inconsolata"
 fonts.pdf.cjk: null
 fonts.pdf.cjk_sans: null
 fonts.pdf.cjk_mono: null
+# Arabic-script fonts (system fonts, fc-list): set for a right-to-left locale
+# (ar, fa, ur); its PDFs and Beamer decks then build with LuaLaTeX and babel
+# (tools/rtl.py). fonts.pdf.arabic sets the body text, fonts.pdf.arabic_sans
+# headings, decks and code comments; either one alone serves for both.
 fonts.pdf.arabic: null
 fonts.pdf.arabic_sans: null
+# How *…* (emphasis) is set in the HTML book, the PDFs and the Beamer decks:
+# italic, or bold for scripts whose fonts have no italic (Japanese).
 fonts.emphasis: "italic"
 # Pandoc/Quarto `lang` for the PDFs (babel hyphenation and LaTeX names).
 # null: not set. Set it only for languages whose babel module works with
@@ -183,6 +189,7 @@ slides_index.part_fallback: "Für diesen Buchteil gibt es keine Folien für {fw}
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "{fw}-Ausgabe"
 pdf.blurb: "Ein interaktives Buch über Deep Learning mit Code, Mathematik und Diskussionen."
+# The bibliography's title in the PDFs and the HTML book (references.qmd).
 pdf.references: "Literaturverzeichnis"
 pdf.chapter: "Kapitel"
 pdf.section: "Abschnitt"
@@ -235,17 +242,108 @@ notebooks.cpu_note_pytorch: |2+
   `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
 
 
+
+
 notebooks.cpu_note_mxnet: |2+
   Verwenden Sie auf Macs mit Apple Silicon `pylock.cpu-macos.toml` anstelle von `pylock.cpu.toml`.
 
-
-
-
 # Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
 # the placeholder pages of chapters outside the translation scope and the "(English)" marker.
+l10n.landing.cover: "Dive into Deep Learning, zweite Auflage, Buchumschlag"
+l10n.landing.basics_cover: "Umschlag von „Grundlagen“ (PDF)"
+l10n.landing.advanced_cover: "Umschlag von „Fortgeschrittene Themen“ (PDF)"
+l10n.landing.language_models_cover: "Umschlag von „Sprachmodelle“ (PDF)"
+l10n.landing.math_cover: "Umschlag von „Mathematik für Deep Learning“ (PDF)"
+l10n.landing.map: "Weltkarte mit einem Punkt für jede Universität, die mit dem Buch gelehrt hat"
+l10n.landing.plot: "Trainingsverlust, Validierungsverlust und Validierungsgenauigkeit pro Epoche ({fw})"
+l10n.landing.caption: "Trainingsverlust, Validierungsverlust und Validierungsgenauigkeit über zehn Epochen ({fw})."
+l10n.landing.read: "Diesen Abschnitt lesen"
+l10n.landing.colab: "In Colab öffnen"
+l10n.landing.copied: "Kopiert"
+l10n.landing.confirmed: "Auswahl aus {n} Universitäten in {countries} Ländern mit verlinkten Kursseiten zum Buch:"
+l10n.landing.directory: "Alle {n} Universitäten nach Ländern"
+l10n.landing.country.DZ: "Algerien"
+l10n.landing.country.AR: "Argentinien"
+l10n.landing.country.AU: "Australien"
+l10n.landing.country.AT: "Österreich"
+l10n.landing.country.BD: "Bangladesch"
+l10n.landing.country.BE: "Belgien"
+l10n.landing.country.BR: "Brasilien"
+l10n.landing.country.CA: "Kanada"
+l10n.landing.country.CL: "Chile"
+l10n.landing.country.CN: "China"
+l10n.landing.country.CO: "Kolumbien"
+l10n.landing.country.CY: "Zypern"
+l10n.landing.country.CZ: "Tschechien"
+l10n.landing.country.DK: "Dänemark"
+l10n.landing.country.EC: "Ecuador"
+l10n.landing.country.EG: "Ägypten"
+l10n.landing.country.FI: "Finnland"
+l10n.landing.country.FR: "Frankreich"
+l10n.landing.country.DE: "Deutschland"
+l10n.landing.country.GH: "Ghana"
+l10n.landing.country.GR: "Griechenland"
+l10n.landing.country.GT: "Guatemala"
+l10n.landing.country.HK: "Hongkong"
+l10n.landing.country.HU: "Ungarn"
+l10n.landing.country.IS: "Island"
+l10n.landing.country.IN: "Indien"
+l10n.landing.country.ID: "Indonesien"
+l10n.landing.country.IR: "Iran"
+l10n.landing.country.IQ: "Irak"
+l10n.landing.country.IE: "Irland"
+l10n.landing.country.IL: "Israel"
+l10n.landing.country.IT: "Italien"
+l10n.landing.country.JP: "Japan"
+l10n.landing.country.KZ: "Kasachstan"
+l10n.landing.country.LU: "Luxemburg"
+l10n.landing.country.MY: "Malaysia"
+l10n.landing.country.MX: "Mexiko"
+l10n.landing.country.MA: "Marokko"
+l10n.landing.country.NL: "Niederlande"
+l10n.landing.country.NG: "Nigeria"
+l10n.landing.country.NO: "Norwegen"
+l10n.landing.country.PK: "Pakistan"
+l10n.landing.country.PE: "Peru"
+l10n.landing.country.PH: "Philippinen"
+l10n.landing.country.PL: "Polen"
+l10n.landing.country.PT: "Portugal"
+l10n.landing.country.QA: "Katar"
+l10n.landing.country.RO: "Rumänien"
+l10n.landing.country.RU: "Russland"
+l10n.landing.country.RW: "Ruanda"
+l10n.landing.country.SA: "Saudi-Arabien"
+l10n.landing.country.SG: "Singapur"
+l10n.landing.country.SK: "Slowakei"
+l10n.landing.country.SI: "Slowenien"
+l10n.landing.country.ZA: "Südafrika"
+l10n.landing.country.KR: "Südkorea"
+l10n.landing.country.SS: "Südsudan"
+l10n.landing.country.ES: "Spanien"
+l10n.landing.country.LK: "Sri Lanka"
+l10n.landing.country.SE: "Schweden"
+l10n.landing.country.CH: "Schweiz"
+l10n.landing.country.TW: "Taiwan"
+l10n.landing.country.TH: "Thailand"
+l10n.landing.country.TN: "Tunesien"
+l10n.landing.country.TR: "Türkei"
+l10n.landing.country.UA: "Ukraine"
+l10n.landing.country.GB: "Vereinigtes Königreich"
+l10n.landing.country.US: "Vereinigte Staaten"
+l10n.landing.country.VN: "Vietnam"
+l10n.landing.country.ZW: "Simbabwe"
 l10n.english_marker: "(Englisch)"
 l10n.chapter_not_translated: "Dieses Kapitel ist noch nicht übersetzt. Es ist auf Englisch verfügbar:"
 l10n.part_not_translated: "Dieser Buchteil ist noch nicht übersetzt. Seine Kapitel sind auf Englisch verfügbar:"
 
 # Quarto language overrides (keys of Quarto share/language/_language.yml)
 quarto.crossref-sec-prefix: "Abschnitt"
+
+# Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto
+# writes word + number ("Section 2.1.3"); a language that puts the word after or
+# around the number sets templates, {n} the number, a space a no-break space:
+#   ja  xref.sec: "{n} 節"    xref.ch: "第 {n} 章"
+#   zh  xref.sec: "{n} 节"    xref.ch: "第 {n} 章"
+#   ko  xref.sec: "{n}절"     xref.ch: "{n}장"
+# Unset: Quarto's form. Applied to the HTML book, search, the PDFs and the
+# links to English chapters; slides keep their "§9.3".

@@ -240,26 +240,26 @@ Eine eigene Schicht ist eine Unterklasse des Basismoduls des Frameworks, die ein
 <!--en:9b142d6a-->
 4. [code] **Wertebegrenzung mit eigenem Gradienten.** Implementieren Sie eine Unterklasse von `autograd.Function`. Der Vorwärtsdurchlauf berechnet `mnp.clip(X, lo, hi)`. Der Rückwärtsdurchlauf gibt den Gradienten nur dort weiter, wo die Eingabe strikt innerhalb des zulässigen Intervalls lag. Speichern Sie in `forward` den Tensor `X` mit `save_for_backward`. Vergleichen Sie die Gradienten mit denen der eingebauten Operation `mnp.clip` für Eingaben innerhalb und außerhalb des Intervalls sowie genau auf dem Rand. Welche Konvention verwendet die eingebaute Operation am Rand?
 
-    *Nach dem PyTorch-Tutorial [PyTorch anhand von Beispielen lernen](https://docs.pytorch.org/tutorials/beginner/pytorch_with_examples.html) und dem JAX-Notebook [Eigene Ableitungsregeln](https://docs.jax.dev/en/latest/notebooks/Custom_derivative_rules_for_Python_code.html).*
+    *Nach dem PyTorch-Tutorial [Learning PyTorch with Examples](https://docs.pytorch.org/tutorials/beginner/pytorch_with_examples.html) und dem JAX-Notebook [Custom derivative rules](https://docs.jax.dev/en/latest/notebooks/Custom_derivative_rules_for_Python_code.html).*
 
 <!--en:3d848a36-->
 4. [code] **Wertebegrenzung mit eigenem Gradienten.** Implementieren Sie eine Unterklasse von `autograd.Function`. Der Vorwärtsdurchlauf berechnet `X.clamp(lo, hi)`. Der Rückwärtsdurchlauf gibt den Gradienten nur dort weiter, wo die Eingabe strikt innerhalb des zulässigen Intervalls lag. Vergleichen Sie die Gradienten mit denen der eingebauten Operation `torch.clamp` für Eingaben innerhalb und außerhalb des Intervalls sowie genau auf dem Rand. Welche Konvention verwendet die eingebaute Operation am Rand?
 
-    *Nach dem PyTorch-Tutorial [PyTorch anhand von Beispielen lernen](https://docs.pytorch.org/tutorials/beginner/pytorch_with_examples.html) und dem JAX-Notebook [Eigene Ableitungsregeln](https://docs.jax.dev/en/latest/notebooks/Custom_derivative_rules_for_Python_code.html).*
+    *Nach dem PyTorch-Tutorial [Learning PyTorch with Examples](https://docs.pytorch.org/tutorials/beginner/pytorch_with_examples.html) und dem JAX-Notebook [Custom derivative rules](https://docs.jax.dev/en/latest/notebooks/Custom_derivative_rules_for_Python_code.html).*
 
 <!--en:1c134af0-->
 4. [code] **Wertebegrenzung mit eigenem Gradienten.** Implementieren Sie eine mit `@tf.custom_gradient` dekorierte Funktion. Der Vorwärtsdurchlauf berechnet `tf.clip_by_value(X, lo,
    hi)`. Der Rückwärtsdurchlauf gibt den Gradienten nur dort weiter, wo die Eingabe strikt innerhalb des zulässigen Intervalls lag. Die Closure für den Gradienten muss `X` aus dem umgebenden Gültigkeitsbereich übernehmen. Vergleichen Sie die Gradienten mit denen der eingebauten Operation `tf.clip_by_value` für Eingaben innerhalb und außerhalb des Intervalls sowie genau auf dem Rand. Welche Konvention verwendet die eingebaute Operation am Rand?
 
-    *Nach dem PyTorch-Tutorial [PyTorch anhand von Beispielen lernen](https://docs.pytorch.org/tutorials/beginner/pytorch_with_examples.html) und dem JAX-Notebook [Eigene Ableitungsregeln](https://docs.jax.dev/en/latest/notebooks/Custom_derivative_rules_for_Python_code.html).*
+    *Nach dem PyTorch-Tutorial [Learning PyTorch with Examples](https://docs.pytorch.org/tutorials/beginner/pytorch_with_examples.html) und dem JAX-Notebook [Custom derivative rules](https://docs.jax.dev/en/latest/notebooks/Custom_derivative_rules_for_Python_code.html).*
 
 <!--en:a3f294e2-->
 4. [code] **Wertebegrenzung mit eigenem Gradienten.** Implementieren Sie eine Funktion mit `custom_vjp`. Der Vorwärtsdurchlauf berechnet `jnp.clip(X, lo, hi)`. Der Rückwärtsdurchlauf gibt den Gradienten nur dort weiter, wo die Eingabe strikt innerhalb des zulässigen Intervalls lag. Die Vorwärtsregel muss `X` als Residuum speichern. Vergleichen Sie die Gradienten mit denen der eingebauten Operation `jnp.clip` für Eingaben innerhalb und außerhalb des Intervalls sowie genau auf dem Rand. Welche Konvention verwendet die eingebaute Operation am Rand?
 
-    *Nach dem PyTorch-Tutorial [PyTorch anhand von Beispielen lernen](https://docs.pytorch.org/tutorials/beginner/pytorch_with_examples.html) und dem JAX-Notebook [Eigene Ableitungsregeln](https://docs.jax.dev/en/latest/notebooks/Custom_derivative_rules_for_Python_code.html).*
+    *Nach dem PyTorch-Tutorial [Learning PyTorch with Examples](https://docs.pytorch.org/tutorials/beginner/pytorch_with_examples.html) und dem JAX-Notebook [Custom derivative rules](https://docs.jax.dev/en/latest/notebooks/Custom_derivative_rules_for_Python_code.html).*
 
 <!--en:37513a18-->
-[Diskussionen](https://d2l.discourse.group/t/36755)
+[Diskussion](https://d2l.discourse.group/t/36755)
 
 <!--en:fe4d8bc5-->
 Eigene Schichten und Funktionen<br>**Zustandslose Module · RMSNorm · RandomFeatures mit festen Puffern · eigener Rückwärtsdurchlauf und Straight-Through-Schätzer**
@@ -458,7 +458,7 @@ Ein lineares Modell mit 8 Gewichten rundet diese bei jedem Vorwärtsdurchlauf au
 Drei Fragen zum Modellentwurf beantworten:
 
 <!--en:028570e3-->
-1. Llama 3 8B hat 32 Blöcke mit der verborgenen Breite $d = 4096$. Jeder Block enthält zwei `RMSNorm`-Schichten. Eine abschließende `RMSNorm` liegt vor der Ausgabeschicht. Wie viele Parameter entfallen insgesamt auf die Verstärkungsfaktoren von `RMSNorm`? Welchen Anteil machen sie an den 8 Mrd. Parametern des Modells aus?
+1. Llama 3 8B hat 32 Blöcke mit der versteckten Breite $d = 4096$. Jeder Block enthält zwei `RMSNorm`-Schichten. Eine abschließende `RMSNorm` liegt vor der Ausgabeschicht. Wie viele Parameter entfallen insgesamt auf die Verstärkungsfaktoren von `RMSNorm`? Welchen Anteil machen sie an den 8 Mrd. Parametern des Modells aus?
 
 <!--en:4baf77c1-->
 2. Welche zwei Probleme treten beim Speichern eines Checkpoints und beim Verschieben des Modells auf eine GPU auf, wenn die Zufallsmatrix `W` in `RandomFeatures` als gewöhnliches Attribut gespeichert und nicht als Puffer registriert ist?

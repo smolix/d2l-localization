@@ -35,7 +35,7 @@ Damit unsere Experimente mit neu initialisierten Modellen in sich geschlossen un
 Außerdem definieren wir den Hilfskonstruktor `gpt(...)`. Er erzeugt ein frisch initialisiertes `GPT`, mit dem das Training beginnen kann:
 
 <!--en:866ed5c7-->
-`gpt` verschiebt das Modell auf die GPU, kompiliert es mit `torch.compile` und nutzt für fp32-Matrixprodukte die tf32-Tensor-Cores.
+`gpt` verschiebt das Modell auf die GPU, kompiliert es mit `torch.compile` und nutzt für fp32-Matrixprodukte die Tensor Cores mit TF32.
 
 <!--en:5817e1c3-->
 `gpt` zieht für jedes Modell mithilfe von `d2l.get_key()` neue zufällige Gewichte.
@@ -77,10 +77,10 @@ Um Verbesserungen durch die Architektur von zufälligen Schwankungen zu untersch
 Die Ergebnisse verschiedener Zufallsstartwerte schwanken nur um $\sim 0.01$ Nat pro Byte. Dagegen schlägt `SwiGLU` bei gleicher Parameteranzahl und gleichem FLOP-Budget `GELU` durchweg um $\sim 0.06$ Nat pro Byte.
 
 <!--en:1f5e6636-->
-Mit `train_lm` können wir auch die andere Entwurfsentscheidung aus :numref:`sec_transformer-block` untersuchen: Wo soll die Normalisierung stehen? Bei der Initialisierung zeigte sich in :numref:`subsec_signal-propagation` kein Problem mit der nachgeschalteten Normalisierung (Post-Norm) bei der Gewichtsskala $0.02$, die `init_weights` verwendet. Die Token bleiben unterscheidbar und die Gradienten der Abfragen verschwinden nicht. Ob Post-Norm auch beim *Training* ebenso gut abschneidet, ist eine andere Frage. Wir trainieren dasselbe Modell mit Post-Norm-Blöcken (`pre_norm=False`) dreimal: mit 500 Aufwärmschritten, mit den 100 Schritten des Hauptlaufs und ganz ohne Aufwärmphase. Die maximale Lernrate entspricht in allen drei Fällen der des Hauptlaufs:
+Mit `train_lm` können wir auch die andere Entwurfsentscheidung aus :numref:`sec_transformer-block` untersuchen: Wo soll die Normalisierung stehen? Bei der Initialisierung zeigte sich in :numref:`subsec_signal-propagation` kein Problem mit Post-Norm bei der Gewichtsskala $0.02$, die `init_weights` verwendet. Die Token bleiben unterscheidbar und die Gradienten der Abfragen verschwinden nicht. Ob Post-Norm auch beim *Training* ebenso gut abschneidet, ist eine andere Frage. Wir trainieren dasselbe Modell mit Post-Norm-Blöcken (`pre_norm=False`) dreimal: mit 500 Aufwärmschritten, mit den 100 Schritten des Hauptlaufs und ganz ohne Aufwärmphase. Die maximale Lernrate entspricht in allen drei Fällen der des Hauptlaufs:
 
 <!--en:538ce59d-->
-Die Antwort hängt von der Aufwärmphase ab. Mit 100 Aufwärmschritten erreicht das Modell mit vorgeschalteter Normalisierung (Pre-Norm) etwa $1.34$ Nat pro Byte. Das Post-Norm-Modell endet bei $3.17$, ebenso wie im Lauf ohne Aufwärmphase. Diesen Wert kennen wir bereits: Er entspricht der oben berechneten Unigrammentropie. Beide Modelle haben also gelernt, wie häufig jedes Byte vorkommt, aber nichts über die vorausgehenden Bytes. Die ersten Updates sind zu groß. Steigt die Lernrate in wenigen Schritten auf ihr Maximum, werden die Ausgaben der Attention- und FFN-Teilschichten deutlich größer als der normalisierte Residualstrom, zu dem sie addiert werden. Nach den Normalisierungen haben alle Token nahezu denselben Endvektor. Aus demselben Vektor an jeder Position lassen sich nur die Bytehäufigkeiten vorhersagen. Mit der Streuung der Tokenrepräsentationen schrumpfen auch die Gradienten, die sie wieder auseinanderziehen könnten (:numref:`subsec_signal-propagation`). Daher erholt sich das Training nicht.
+Die Antwort hängt von der Aufwärmphase ab. Mit 100 Aufwärmschritten erreicht das Pre-Norm-Modell etwa $1.34$ Nat pro Byte. Das Post-Norm-Modell endet bei $3.17$, ebenso wie im Lauf ohne Aufwärmphase. Diesen Wert kennen wir bereits: Er entspricht der oben berechneten Unigrammentropie. Beide Modelle haben also gelernt, wie häufig jedes Byte vorkommt, aber nichts über die vorausgehenden Bytes. Die ersten Updates sind zu groß. Steigt die Lernrate in wenigen Schritten auf ihr Maximum, werden die Ausgaben der Attention- und FFN-Teilschichten deutlich größer als der normalisierte Residualstrom, zu dem sie addiert werden. Nach den Normalisierungen haben alle Token nahezu denselben Endvektor. Aus demselben Vektor an jeder Position lassen sich nur die Bytehäufigkeiten vorhersagen. Mit der Streuung der Tokenrepräsentationen schrumpfen auch die Gradienten, die sie wieder auseinanderziehen könnten (:numref:`subsec_signal-propagation`). Daher erholt sich das Training nicht.
 
 <!--en:eae6523d-->
 Mit 500 Aufwärmschritten bleiben die Ausgaben der Teilschichten kleiner als der Residualstrom. Das Post-Norm-Modell erreicht etwa $1.38$ Nat pro Byte und liegt damit knapp hinter dem Pre-Norm-Modell. Die Aufwärmphase, die für Pre-Norm genügt, reicht für Post-Norm also nicht aus. Wo die Grenze liegt, können wir nicht sagen. Sie ist unscharf: Bei mittellangen Aufwärmphasen lernen manche Modelle, bei anderen kollabieren die Tokenrepräsentationen. Genau dieses Verhalten beschrieben :citet:`xiong2020layer` für den ursprünglichen Transformer: Post-Norm benötigt eine lange Aufwärmphase, während Pre-Norm auch ohne sie auskommt und schneller konvergiert.
@@ -113,7 +113,7 @@ Wir ziehen Fortsetzungen von je 120 Byte für `'The history of the '` mit drei E
 Unsere Klasse `GPT` unterstützt `norm='layer'`, `act='gelu'`, `pos='learned'` und `bias=True`. Damit können wir die Architektur **GPT-2 Small** von OpenAI mit 124 Millionen Parametern ($V = 50{,}257, d = 768, H = 12, L = 12, T_{\max} = 1024$) instanziieren. Die offiziellen Gewichte aus `model.safetensors` und den bytebasierten BPE-Tokenizer (`gpt2_tokenizer`) können wir direkt laden:
 
 <!--en:7b9fd19b-->
-:Zuordnung der Schlüssel im GPT-2-Checkpoint von OpenAI im Format `safetensors` zu den Modulattributen unserer Klasse `GPT` (die Gewichte von `Conv1D` haben die Form `(in, out)`).
+:Zuordnung der Schlüssel im GPT-2-Checkpoint von OpenAI im Format `safetensors` zu den Modulattributen der Klasse `GPT` (die Gewichte von `Conv1D` haben die Form `(in, out)`).
 
 <!--en:c5fb60ea-->
 | Tensor im Checkpoint | Attribut von `GPT` | Anmerkung |
@@ -143,7 +143,7 @@ Unsere Klasse `GPT` unterstützt `norm='layer'`, `act='gelu'`, `pos='learned'` u
 `nn.Linear` speichert die Gewichte in der Form `(out, in)`. Daher transponiert `load_gpt2` jede Gewichtsmatrix von `Conv1D`.
 
 <!--en:8859f6c7-->
-Die Gewichtsmatrix von `nnx.Linear` hat die Form `(in, out)`, genau wie bei `Conv1D`. Daher kopiert `load_gpt2` die Gewichte unverändert.
+Der Kernel (die Gewichtsmatrix) von `nnx.Linear` hat die Form `(in, out)`, genau wie bei `Conv1D`. Daher kopiert `load_gpt2` die Gewichte unverändert.
 
 <!--en:b438f4fa-->
 Wir prüfen den geladenen Checkpoint, indem wir seine Kreuzentropie auf dem ersten Absatz von *The Time Machine* berechnen ($\approx 3.9$ Nat pro Token, entsprechend einer Perplexität von $\approx 49$) und Fortsetzungen erzeugen:
@@ -197,7 +197,7 @@ Der Vergleich der Konfiguration von `load_gpt2()` aus dem Jahr 2019 mit unserem 
 | Gemma 3 (2025) :cite:`Gemma.Team.2025` | GQA, lokal zu global $5{:}1$, Fensterlänge 1024 | RMSNorm, vor- und nachgeschaltet, QK-Norm | RoPE, Basis $10^6$ global, $10^4$ lokal | GeGLU | Dicht |
 
 <!--en:d9ddcc60-->
-| gpt-oss (2025) :cite:`OpenAI.2025` | GQA $64{:}8$, Fensterlänge 128 in jeder zweiten Schicht, gelernte Attention-Senken | RMSNorm, vorgeschaltet | RoPE, YaRN | SwiGLU mit begrenztem Wertebereich | MoE: 128 oder 32 Experten, 4 aktiv |
+| gpt-oss (2025) :cite:`OpenAI.2025` | GQA $64{:}8$, Fensterlänge 128 in jeder zweiten Schicht, gelernte Attention-Sinks | RMSNorm, vorgeschaltet | RoPE, YaRN | SwiGLU mit begrenztem Wertebereich | MoE: 128 oder 32 Experten, 4 aktiv |
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -463,7 +463,7 @@ OpenAIs ursprünglicher TensorFlow-Code für GPT-2 verwendete `Conv1D`-Schichten
 [Anordnung der Gewichte]{.kicker}
 
 <!--en:0f5cbe6e-->
-OpenAIs ursprünglicher TensorFlow-Code für GPT-2 verwendete `Conv1D`-Schichten mit Gewichtsmatrizen der Form `(in_features, out_features)`. Genau diese Anordnung verwendet auch `nnx.Linear` in Flax:
+OpenAIs ursprünglicher TensorFlow-Code für GPT-2 verwendete `Conv1D`-Schichten mit Gewichtsmatrizen der Form `(in_features, out_features)`. Genau diese Kernel-Anordnung verwendet auch `nnx.Linear` in Flax:
 
 <!--en:bc0819c5-->
 **Leicht zu übersehender Fehler:** Wer bei den Gewichten linearer Schichten die Konventionen `(in, out)` und `(out, in)` verwechselt, vertauscht bei quadratischen Projektionen wie `c_proj` mit der Form `(768, 768)` die Achsen, ohne einen Formfehler auszulösen. Geladene Checkpoints daher immer anhand der Perplexität auf zurückgehaltenen Daten prüfen.
@@ -490,7 +490,7 @@ Mit seinen `124.4M` Parametern erreicht das geladene Modell `gpt2` auf *The Time
 [Vergleich aktueller Modelle]{.kicker}
 
 <!--en:7901b569-->
-- Alle wichtigen Modellfamilien mit reinem Decoder und offenen Gewichten (2023–2025) teilen die Grundarchitektur unseres Standardmodells `GPT` (`RMSNorm`, `RoPE`, `SwiGLU`).
+- Alle wichtigen Modellfamilien mit reinem Decoder und offenen Gewichten (2023–2025) teilen die Grundarchitektur des Standardmodells `GPT` (`RMSNorm`, `RoPE`, `SwiGLU`).
 
 <!--en:2320b78c-->
 - **Zwei wesentliche Unterschiede zwischen aktuellen Modellen:**
@@ -510,7 +510,7 @@ Drei Rechnungen zur Selbstkontrolle:
 1. **Größe von GPT-2 Medium:** GPT-2 Medium hat $L = 24$ Blöcke, die Breite $d = 1024$, ein Vokabular der Größe $V = 50{,}257$, $T_{\max} = 1024$ gelernte Positionen und einen Ausgabekopf mit Gewichtsbindung. Die Gesamtzahl der Parameter schätzen.
 
 <!--en:eaf8bb5f-->
-2. **Perplexität als effektiver Verzweigungsfaktor:** Unser bytebasiertes GPT erreicht $1.35\text{ nats/byte}$, GPT-2 Small auf *The Time Machine* dagegen $3.89\text{ nats/token}$. Wie vielen gleich wahrscheinlichen Möglichkeiten entspricht der jeweilige Verlust?
+2. **Perplexität als effektiver Verzweigungsfaktor:** Das bytebasierte GPT erreicht $1.35\text{ nats/byte}$, GPT-2 Small auf *The Time Machine* dagegen $3.89\text{ nats/token}$. Wie vielen gleich wahrscheinlichen Möglichkeiten entspricht der jeweilige Verlust?
 
 <!--en:845adf55-->
 3. **Gewichtsbindung ohne Blöcke:** Es gelte `num_blks=0` und alle Zeilen von $\mathbf{E}$ haben die Norm eins. Welches nächste Token $x_{t+1}$ erhält in $\mathbf{z}_t = \mathbf{e}_{x_t}\mathbf{E}^\top$ stets das höchste Logit?
@@ -522,7 +522,7 @@ Drei Rechnungen zur Selbstkontrolle:
 1. **$\approx 355\text{M}$ Parameter:** $24 \times 12(1024)^2 \approx 302.0\text{M}$ in den Blöcken $+ 50{,}257 \times 1024 \approx 51.5\text{M}$ in `token_emb` $+ 1.0\text{M}$ in `pos_emb`.
 
 <!--en:6f4822f9-->
-2. **$e^{1.35} \approx 3.9$ Byte** von $256$ für unser Bytemodell, **$e^{3.89} \approx 49$ Subworttoken** von $50{,}257$ für GPT-2.
+2. **$e^{1.35} \approx 3.9$ Byte** von $256$ für das Bytemodell, **$e^{3.89} \approx 49$ Subworttoken** von $50{,}257$ für GPT-2.
 
 <!--en:c7bc7e4a-->
 3. **$x_{t+1} = x_t$ (Wiederholung des aktuellen Tokens):** In der symmetrischen Gram-Matrix $\mathbf{E}\mathbf{E}^\top$ ist das Skalarprodukt $\mathbf{e}_i^\top \mathbf{e}_j$ auf der Diagonalen $j = i$ maximal. Attention und FFNs brechen diese Symmetrie.
@@ -540,4 +540,4 @@ Drei Rechnungen zur Selbstkontrolle:
 - **Initialisierung mit `1/√(2L)` und `LMOptimizer`:** AdamW mit Gewichtszerfall nur für zweidimensionale Matrizen, Aufwärmphase und Kosinus-Abfall erreicht $1.34\text{ nats/byte}$ in $1{,}000$ Schritten.
 
 <!--en:9c33501a-->
-- **Kontrollierte Vergleiche und Laden von GPT-2:** `SwiGLU` schlägt `GELU` um $0.06\text{ nats}$. Unser Modell lädt die offiziellen Gewichte von GPT-2 mit `124M` Parametern direkt.
+- **Kontrollierte Vergleiche und Laden von GPT-2:** `SwiGLU` schlägt `GELU` um $0.06\text{ nats}$. Das Modell lädt die offiziellen Gewichte von GPT-2 mit `124M` Parametern direkt.

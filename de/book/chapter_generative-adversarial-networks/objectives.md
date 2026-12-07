@@ -2,10 +2,10 @@
 # Adversariale Zielfunktionen und Divergenzen
 
 <!--en:f7a226f3-->
-Die meisten GAN-Implementierungen bieten mehrere austauschbare Zielfunktionen für das Training an: den nicht sättigenden logistischen Verlust, kleinste Quadrate (LSGAN), den Hinge-Verlust und den Wasserstein-Verlust. In :numref:`sec_basic_gan` haben wir die logistische Zielfunktion untersucht. Ihr optimaler Diskriminator liefert das logarithmische Dichteverhältnis (log density ratio) $\lambda(x) = \log(p(x)/q(x))$. Ihr Minimax-Wert entspricht bis auf Skalierung und Verschiebung der Jensen-Shannon-Divergenz. Diese sättigt, sobald sich die Träger von $p$ und $q$ nicht mehr überlappen. Welche Divergenzen messen die anderen Zielfunktionen? Wenn die generierten Samples weit von den Daten entfernt liegen, woran liegt dann ein verschwindender Gradient: an der Verlustfunktion (loss function), der Architektur des Kritikers oder der zugrunde liegenden Divergenz?
+Die meisten GAN-Implementierungen bieten mehrere austauschbare Zielfunktionen für das Training an: den nicht sättigenden logistischen Verlust, kleinste Quadrate (LSGAN), den Hinge-Verlust und den Wasserstein-Verlust. In :numref:`sec_basic_gan` haben wir die logistische Zielfunktion untersucht. Ihr optimaler Diskriminator liefert das logarithmische Dichteverhältnis (log density ratio) $\lambda(x) = \log(p(x)/q(x))$. Ihr Minimax-Wert entspricht bis auf Skalierung und Verschiebung der Jensen-Shannon-Divergenz. Diese sättigt, sobald sich die Träger von $p$ und $q$ nicht mehr überlappen. Welche Divergenzen messen die anderen Zielfunktionen? Wenn die generierten Samples weit von den Daten entfernt liegen, woran liegt dann ein verschwindender Gradient: an der Verlustfunktion, der Architektur des Kritikers oder der zugrunde liegenden Divergenz?
 
 <!--en:1f477316-->
-Die Zielfunktionen dieser Familie unterscheiden sich entweder darin, wie sie die Ausgaben des Kritikers bewerten, oder in der Funktionenklasse $\mathcal{T}$, über die der Kritiker optimiert. Ohne Nebenbedingungen messen Kritiker mit Klassifikationsverlusten (classification losses) $f$-Divergenzen. Diese hängen nur vom punktweisen Dichteverhältnis $p(x)/q(x)$ ab. Beschränken wir den Kritiker auf eine Klasse glatter Funktionen und verwenden lineare Auszahlungen, erhalten wir *integrale Wahrscheinlichkeitsmetriken* (integral probability metrics, IPMs). Dazu zählen die Maximum Mean Discrepancy (MMD) und die Wasserstein-1-Distanz ($W_1$). Beide erfassen räumliche Abstände auch bei disjunkten Trägern. Wir leiten beide Familien her und vergleichen ihr Verhalten an weit auseinanderliegenden eindimensionalen Gauß-Verteilungen und einer zweidimensionalen Gauß-Mischung.
+Die Zielfunktionen dieser Familie unterscheiden sich entweder darin, wie sie die Ausgaben des Kritikers bewerten, oder in der Funktionenklasse $\mathcal{T}$, über die der Kritiker optimiert. Ohne Nebenbedingungen messen Kritiker mit Klassifikationsverlusten $f$-Divergenzen. Diese hängen nur vom punktweisen Dichteverhältnis $p(x)/q(x)$ ab. Beschränken wir den Kritiker auf eine Klasse glatter Funktionen und verwenden lineare Auszahlungen, erhalten wir *integrale Wahrscheinlichkeitsmetriken* (integral probability metrics, IPMs). Dazu zählen die Maximum Mean Discrepancy (MMD) und der Wasserstein-1-Abstand ($W_1$). Beide erfassen räumliche Abstände auch bei disjunkten Trägern. Wir leiten beide Familien her und vergleichen ihr Verhalten an weit auseinanderliegenden eindimensionalen Gauß-Verteilungen und einer zweidimensionalen Gauß-Mischung.
 
 <!--en:7e9338cb-->
 ## Allgemeine Formulierung
@@ -32,7 +32,7 @@ Setzen wir $\ell_p(t) = \log \sigma(t)$ und $\ell_q(t) = \log \sigma(-t)$ und w�
 | **Kritiker für Sample-Paare** | relativistischer Verlust für Paare (RpGAN, :numref:`sec_gan_relativistic`) | Verlust für Paare mit um null zentrierten Gradientenstrafen $R_1 + R_2$ (R3GAN, :numref:`sec_gan_convergence`, :numref:`sec_dcgan`) |
 
 <!--en:eced794a-->
-Für jeden festen Kritiker $T$ ist der Erwartungswert in :eqref:`eq_gan_template` linear in der Verteilung $q$. Das Supremum einer Familie linearer Funktionale ist konvex. Deshalb ist $d(p, q)$ im Wahrscheinlichkeitsmaß $q$ bei festem $p$ stets konvex. Die Menge der Verteilungen $\{q_\theta\}$, die ein neuronales Netz $G_\theta$ parametrisiert, ist jedoch nicht konvex. Aus der Konvexität im Raum der Verteilungen folgt daher keine Konvexität in den Generatorparametern $\theta$ (Aufgabe :exref:`ex_objectives-convexity-parameterization`).
+Für jeden festen Kritiker $T$ ist der Erwartungswert in :eqref:`eq_gan_template` linear in der Verteilung $q$. Das Supremum einer Familie linearer Funktionale ist konvex. Deshalb ist $d(p, q)$ im Wahrscheinlichkeitsmaß $q$ bei festem $p$ stets konvex. Die Menge der Verteilungen $\{q_\theta\}$, die ein neuronales Netz $G_\theta$ parametrisiert, ist jedoch nicht konvex. Aus der Konvexität im Raum der Verteilungen folgt daher keine Konvexität in den Generatorparametern $\theta$ (Übung :exref:`ex_objectives-convexity-parameterization`).
 
 <!--en:88d4aba8-->
 ## Klassifikationsverluste und $f$-Divergenzen
@@ -122,13 +122,13 @@ Im LSGAN :cite:`Mao.Li.Xie.ea.2017` lernt der Kritiker durch Regression die Ziel
 ### Variationsschranke nach Fenchel und Young ($f$-GAN)
 
 <!--en:e84895f9-->
-Da :eqref:`eq_gan_margin` dieselbe Auszahlung für $D$ und $-D$ verwendet, gilt für das Bayes-Risiko $L(\eta) = L(1 - \eta)$. Die Risikodifferenz jedes solchen Klassifikationsverlusts $\Delta_\ell(p, q)$ ist somit symmetrisch in $p$ und $q$ und nach oben durch $L(\tfrac12)$ beschränkt (Aufgabe :exref:`ex_objectives-divergences-a-loss-can-reach`). Asymmetrische oder unbeschränkte $f$-Divergenzen wie die Vorwärts-KL-Divergenz $D_{\textrm{KL}}(p \,\|\, q)$ erfordern asymmetrische Auszahlungen $\ell_p \neq \ell_q$.
+Da :eqref:`eq_gan_margin` dieselbe Auszahlung für $D$ und $-D$ verwendet, gilt für das Bayes-Risiko $L(\eta) = L(1 - \eta)$. Die Risikodifferenz jedes solchen Klassifikationsverlusts $\Delta_\ell(p, q)$ ist somit symmetrisch in $p$ und $q$ und nach oben durch $L(\tfrac12)$ beschränkt (Übung :exref:`ex_objectives-divergences-a-loss-can-reach`). Asymmetrische oder unbeschränkte $f$-Divergenzen wie die Vorwärts-KL-Divergenz $D_{\textrm{KL}}(p \,\|\, q)$ erfordern asymmetrische Auszahlungen $\ell_p \neq \ell_q$.
 
 <!--en:4a6bb0e7-->
 Sei $f^*(t) = \sup_u \{ut - f(u)\}$ die *konvex Konjugierte* einer konvexen Divergenzfunktion $f$. Nach der Fenchel-Young-Ungleichung gilt $f(u) \geq ut - f^*(t)$ für alle $u, t$, mit Gleichheit für $t = f'(u)$. Wir setzen $u = \rho(x) = p(x)/q(x)$ und $t = T(x)$ und bilden den Erwartungswert unter $q$. Mit $\mathbb{E}_q[\rho\, T] = \mathbb{E}_p[T]$ erhalten wir die untere Variationsschranke des $f$-GAN :cite:`Nowozin.Cseke.Tomioka.2016` (:numref:`sec_mdl-f-gan-dual`):
 
 <!--en:9e3d719f-->
-Dies entspricht unserer allgemeinen Formulierung :eqref:`eq_gan_template` mit $\ell_p(t) = t$ und $\ell_q(t) = -f^*(t)$. Für den optimalen Kritiker $T^\star(x) = f'(\rho(x))$ gilt Gleichheit (Aufgabe :exref:`ex_objectives-variational-bound-eqref-eq`). Bei der Vorwärts-KL-Divergenz hat $f(u) = u \log u$ die Konjugierte $f^*(t) = e^{t-1}$ und den optimalen Kritiker $T^\star(x) = 1 + \log \rho(x) = 1 + \lambda(x)$.
+Dies entspricht unserer allgemeinen Formulierung :eqref:`eq_gan_template` mit $\ell_p(t) = t$ und $\ell_q(t) = -f^*(t)$. Für den optimalen Kritiker $T^\star(x) = f'(\rho(x))$ gilt Gleichheit (Übung :exref:`ex_objectives-variational-bound-eqref-eq`). Bei der Vorwärts-KL-Divergenz hat $f(u) = u \log u$ die Konjugierte $f^*(t) = e^{t-1}$ und den optimalen Kritiker $T^\star(x) = 1 + \log \rho(x) = 1 + \lambda(x)$.
 
 <!--en:868e7e2f-->
 ### Empirische Überprüfung der Linkfunktionen der Kritiker
@@ -173,10 +173,10 @@ Gegeben sei ein positiv definiter Kernel $k(x, x')$, zum Beispiel der gaußsche 
 Die bis auf Skalierung optimale Testfunktion ist die *Zeugenfunktion* (witness function) $w(x) = \mathbb{E}_{\tilde x \sim p}[k(x, \tilde x)] - \mathbb{E}_{\tilde x' \sim q}[k(x, \tilde x')]$. Sie misst für einen Punkt die Differenz seiner mittleren Ähnlichkeit zu Punkten aus $p$ und seiner mittleren Ähnlichkeit zu Punkten aus $q$. Da :eqref:`eq_gan_mmd2` kein Kritikernetz erfordert, kann der Generator den erwartungstreuen Schätzer `mmd2_unbiased` für endliche Stichproben direkt minimieren. In :numref:`sec_dcgan` berechnen wir damit auch die KID.
 
 <!--en:3822fbdf-->
-### Wasserstein-1-Distanz ($W_1$)
+### Wasserstein-1-Abstand ($W_1$)
 
 <!--en:730a3889-->
-Wählen wir für $\mathcal{F}$ die Klasse der *1-Lipschitz-stetigen* Funktionen ($|T(x) - T(y)| \leq \|x - y\|$ für alle $x, y$), so liefert die Kantorovich-Rubinstein-Dualität die *Wasserstein-1-Distanz* (auch *Earth Mover’s Distance*, :numref:`sec_mdl-optimal-transport`):
+Wählen wir für $\mathcal{F}$ die Klasse der *1-Lipschitz-stetigen* Funktionen ($|T(x) - T(y)| \leq \|x - y\|$ für alle $x, y$), so liefert die Kantorovich-Rubinstein-Dualität den *Wasserstein-1-Abstand* (auch *Earth Mover’s Distance*, :numref:`sec_mdl-optimal-transport`):
 
 <!--en:58e2ba42-->
 Dabei bezeichnet $\Pi(p, q)$ die Menge der gemeinsamen Transportpläne mit Randverteilungen $p$ und $q$. Ein optimaler 1-Lipschitz-stetiger Kritiker (ein *Kantorovich-Potential*) hat entlang der optimalen Transportstrahlen von $q$ nach $p$ die Gradientennorm eins. In einer Dimension gilt $W_1(p, q) = \int_{-\infty}^\infty |F_p(t) - F_q(t)|\,dt$. Verschieben wir eine Verteilung um $\mu$, so erhalten wir $W_1(p, q) = |\mu|$ mit konstanter Steigung eins bei jedem Abstand.
@@ -200,7 +200,7 @@ Der Hinge-Verlust verbindet beide Familien: Für $|D(x)| \leq 1$ sind seine Ausz
 ### Stichprobenkomplexität in hohen Dimensionen
 
 <!--en:63570ae4-->
-Die MMD mit festem Kernel und die empirische Distanz $W_1$ unterscheiden sich deutlich in ihrer Stichprobenkomplexität (sample complexity). Der erwartungstreue Schätzer für $\mathrm{MMD}^2$ konvergiert mit der dimensionsunabhängigen Rate $O(n^{-1/2})$ :cite:`Gretton.Borgwardt.Rasch.ea.2012`. Die geschätzte Größe selbst, also $\mathrm{MMD}^2$ für eine gegebene Verschiebung bei festem Kernel, kann allerdings mit wachsender Dimension abnehmen :cite:`Ramdas.Reddi.Poczos.ea.2015`. Die empirische $W_1$-Distanz, bei der wir die empirischen Verteilungen einsetzen, leidet in Dimension $d_x > 2$ mit der Rate $O(n^{-1/d_x})$ unter dem Fluch der Dimensionalität :cite:`Weed.Bach.2019`. Variationsschätzer für $f$-Divergenzen können wiederum eine hohe Varianz aufweisen, wenn $\rho = p/q$ groß ist. In der dualen Schranke für die Vorwärts-KL-Divergenz hat etwa $e^{T^\star(x') - 1} = \rho(x')$ unter $q$ die Varianz $\chi^2(p \,\|\, q)$. Sie kann selbst dann unendlich sein, wenn $D_{\textrm{KL}}(p \,\|\, q) < \infty$ gilt (Aufgabe :exref:`ex_objectives-estimation-and-dimension`).
+Die MMD mit festem Kernel und der empirische $W_1$-Abstand unterscheiden sich deutlich in ihrer Stichprobenkomplexität (sample complexity). Der erwartungstreue Schätzer für $\mathrm{MMD}^2$ konvergiert mit der dimensionsunabhängigen Rate $O(n^{-1/2})$ :cite:`Gretton.Borgwardt.Rasch.ea.2012`. Die geschätzte Größe selbst, also $\mathrm{MMD}^2$ für eine gegebene Verschiebung bei festem Kernel, kann allerdings mit wachsender Dimension abnehmen :cite:`Ramdas.Reddi.Poczos.ea.2015`. Der empirische $W_1$-Abstand, bei dem wir die empirischen Verteilungen einsetzen, leidet in Dimension $d_x > 2$ mit der Rate $O(n^{-1/d_x})$ unter dem Fluch der Dimensionalität :cite:`Weed.Bach.2019`. Variationsschätzer für $f$-Divergenzen können wiederum eine hohe Varianz aufweisen, wenn $\rho = p/q$ groß ist. In der dualen Schranke für die Vorwärts-KL-Divergenz hat etwa $e^{T^\star(x') - 1} = \rho(x')$ unter $q$ die Varianz $\chi^2(p \,\|\, q)$. Sie kann selbst dann unendlich sein, wenn $D_{\textrm{KL}}(p \,\|\, q) < \infty$ gilt (Übung :exref:`ex_objectives-estimation-and-dimension`).
 
 <!--en:fee94940-->
 ## Gradienten fern und nah an den Daten
@@ -266,13 +266,13 @@ Zu Beginn beträgt der Abstand von der Datenverteilung etwa ein halbes Nat. Die 
 Für jede Zielfunktion und jeden der drei Zufallsstartwerte geben wir den Median von $\mathrm{JS}(p, q_t)$ über die letzten 2000 Schritte an. Außerdem erfassen wir jeweils den ersten Schritt, in dem $\mathrm{JS}(p, q_t) < 0.1$ beziehungsweise $< 0.01$ Nat gilt.
 
 <!--en:e0236c73-->
-Alle fünf Zielfunktionen senken $\mathrm{JS}(p, q_t)$ von $0.53$ Nat auf wenige Tausendstel Nat oder weniger. Die direkte MMD-Minimierung muss keinem sich verändernden Kritiker folgen und liefert am Ende die beste Anpassung ($0.0001$ Nat). Der Hinge-Verlust pendelt sich etwas höher ein ($0.003\text{--}0.007$ Nat) als die Zielfunktionen mit glatter Linkfunktion (logistischer Verlust, kleinste Quadrate und quadrierter Hinge-Verlust, alle $\leq 0.0024$ Nat, Aufgabe :exref:`ex_objectives-plateaus-lag`). In :numref:`sec_gan_relativistic` untersuchen wir als Nächstes Kritiker, die echte und generierte Samples paarweise vergleichen, statt jedes Sample einzeln zu bewerten.
+Alle fünf Zielfunktionen senken $\mathrm{JS}(p, q_t)$ von $0.53$ Nat auf wenige Tausendstel Nat oder weniger. Die direkte MMD-Minimierung muss keinem sich verändernden Kritiker folgen und liefert am Ende die beste Anpassung ($0.0001$ Nat). Der Hinge-Verlust pendelt sich etwas höher ein ($0.003\text{--}0.007$ Nat) als die Zielfunktionen mit glatter Linkfunktion (logistischer Verlust, kleinste Quadrate und quadrierter Hinge-Verlust, alle $\leq 0.0024$ Nat, Übung :exref:`ex_objectives-plateaus-lag`). In :numref:`sec_gan_relativistic` untersuchen wir als Nächstes Kritiker, die echte und generierte Samples paarweise vergleichen, statt jedes Sample einzeln zu bewerten.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
 
 <!--en:c3d48236-->
-Jede adversariale Zielfunktion für einzelne Samples bildet das Supremum der erwarteten Auszahlungen über eine Kritikerklasse $\mathcal{T}$ (:eqref:`eq_gan_template`). Deshalb ist sie konvex in der Verteilung $q$, bleibt jedoch nichtkonvex in den Generatorparametern $\theta$. Ohne Nebenbedingungen für den Kritiker messen symmetrische Margin-Verluste bei der Klassifikation genau die $f$-Divergenz, die durch die Differenz ihrer Bayes-Risiken $\Delta_\ell(p, q)$ bestimmt ist (:numref:`tab_gan_loss_divergences`). Die optimalen Kritiker liefern monotone Linkfunktionen von $\lambda = \log(p/q)$. Die Variationsschranke nach Fenchel und Young (:eqref:`eq_gan_fgan_bound`) erweitert diese Dualität auf asymmetrische $f$-Divergenzen. Ersetzen wir die nichtlinearen Auszahlungen durch lineare Erwartungswerte über eine eingeschränkte Funktionenklasse $\mathcal{F}$, erhalten wir integrale Wahrscheinlichkeitsmetriken. Beispiele sind die Maximum Mean Discrepancy auf einer RKHS-Einheitskugel und die Wasserstein-1-Distanz auf der Klasse der 1-Lipschitz-stetigen Funktionen. Rücken die Träger auseinander, sättigen die $f$-Divergenzen. Dagegen behält $W_1$ die Steigung eins, und $\mathrm{MMD}^2$ liefert bis zur Kernel-Bandbreite aussagekräftige Gradienten. In der Praxis interpolieren endliche neuronale Kritiker glatt über solche Lücken hinweg, wenn wir sie mit einem nicht sättigenden Generatorverlust kombinieren.
+Jede adversariale Zielfunktion für einzelne Samples bildet das Supremum der erwarteten Auszahlungen über eine Kritikerklasse $\mathcal{T}$ (:eqref:`eq_gan_template`). Deshalb ist sie konvex in der Verteilung $q$, bleibt jedoch nichtkonvex in den Generatorparametern $\theta$. Ohne Nebenbedingungen für den Kritiker messen symmetrische Margin-Verluste bei der Klassifikation genau die $f$-Divergenz, die durch die Differenz ihrer Bayes-Risiken $\Delta_\ell(p, q)$ bestimmt ist (:numref:`tab_gan_loss_divergences`). Die optimalen Kritiker liefern monotone Linkfunktionen von $\lambda = \log(p/q)$. Die Variationsschranke nach Fenchel und Young (:eqref:`eq_gan_fgan_bound`) erweitert diese Dualität auf asymmetrische $f$-Divergenzen. Ersetzen wir die nichtlinearen Auszahlungen durch lineare Erwartungswerte über eine eingeschränkte Funktionenklasse $\mathcal{F}$, erhalten wir integrale Wahrscheinlichkeitsmetriken. Beispiele sind die Maximum Mean Discrepancy auf einer RKHS-Einheitskugel und der Wasserstein-1-Abstand auf der Klasse der 1-Lipschitz-stetigen Funktionen. Rücken die Träger auseinander, sättigen die $f$-Divergenzen. Dagegen behält $W_1$ die Steigung eins, und $\mathrm{MMD}^2$ liefert bis zur Kernel-Bandbreite aussagekräftige Gradienten. In der Praxis interpolieren endliche neuronale Kritiker glatt über solche Lücken hinweg, wenn wir sie mit einem nicht sättigenden Generatorverlust kombinieren.
 
 <!--en:2294243a-->
 ## Übungen
@@ -293,13 +293,13 @@ Jede adversariale Zielfunktion für einzelne Samples bildet das Supremum der erw
 <!--en:d0822db7-->
 1. [code] **Gewichtung im Generator und verzögerte Anpassung des Kritikers bei der Gauß-Mischung.** ● Verwenden Sie `train_toy` und die fünf Zielfunktionen aus :numref:`subsec_gan_objectives_testbed`.
     1. Kombinieren Sie den logistischen Kritikerverlust mit dem linearen Generatorverlust $-D(x')$ (Gewicht $w = 1$). Vergleichen Sie ihn mit dem nicht sättigenden Verlust $-\log \sigma(D(x'))$. Bestimmen Sie dazu für drei Zufallsstartwerte jeweils den ersten Schritt, bei dem $\mathrm{JS}(p, q_t) < 0.1$ Nat gilt. Erklären Sie den Unterschied anhand der Gewichte der einzelnen Samples.
-    1. Prüfen Sie, ob die etwas höhere abschließende $\mathrm{JS}$-Divergenz beim Hinge-Verlust an der verzögerten Anpassung des Kritikers oder am Minibatch-Rauschen liegt. Führen Sie dazu zwei Kontrollversuche mit je drei Zufallsstartwerten aus: (i) 5 Kritikeraktualisierungen pro Generatoraktualisierung und (ii) eine $4\times$ so große Batchgröße für den Kritiker.
+    1. Prüfen Sie, ob die etwas höhere abschließende $\mathrm{JS}$-Divergenz beim Hinge-Verlust an der verzögerten Anpassung des Kritikers oder am Minibatchrauschen liegt. Führen Sie dazu zwei Kontrollversuche mit je drei Zufallsstartwerten aus: (i) 5 Kritikeraktualisierungen pro Generatoraktualisierung und (ii) eine $4\times$ so große Batchgröße für den Kritiker.
    :exlabel:`ex_objectives-plateaus-lag`
 
 <!--en:84b3b57e-->
 1. [code] **Stichprobenkomplexität und Dimension.** Seien $p = \mathcal{N}(\mathbf{0}, \mathbf{I}_{d_x})$ und $q = \mathcal{N}(\boldsymbol{\mu}, \mathbf{I}_{d_x})$ mit $\|\boldsymbol{\mu}\| = 1$ gegeben. Dann gilt $W_1(p, q) = 1$ in jeder Dimension $d_x$.
     1. Schätzen Sie $W_1$ aus zwei Stichproben der Größe $n$ durch optimale lineare Zuordnung (`scipy.optimize.linear_sum_assignment`) für $d_x \in \{1, 2, 10, 50\}$ und $n \in \{100, 400, 1600\}$. Tragen Sie den relativen Fehler gegen $n$ auf doppelt logarithmischen Achsen auf. Vergleichen Sie das Ergebnis mit dem erwartungstreuen Schätzer für $\mathrm{MMD}^2$ mit einem RBF-Kernel der Bandbreite $s = \sqrt{d_x}$.
-    1. Messen Sie die empirische $W_1$-Distanz zwischen zwei unabhängigen Stichproben der Größe $n = 256$ aus *derselben* Verteilung $p$ in Dimension $d_x = 50$.
+    1. Messen Sie den empirischen $W_1$-Abstand zwischen zwei unabhängigen Stichproben der Größe $n = 256$ aus *derselben* Verteilung $p$ in Dimension $d_x = 50$.
     1. Berechnen Sie die Variationsschranke für die Vorwärts-KL-Divergenz :eqref:`eq_gan_fgan_bound` für `critics['forward KL']` durch Quadratur auf `grid_2d`. Vergleichen Sie das Ergebnis mit dem wahren Wert $D_{\textrm{KL}}(p \,\|\, q) \approx 0.16$ Nat und mit Schätzungen aus Minibatches der Größe 512. Warum kann ein endlicher Minibatch aus $q$ die Schranke überschätzen, wenn $T(x')$ den Wert $1 + \lambda(x')$ in Bereichen übersteigt, in denen $q(x')$ klein ist?
    :exlabel:`ex_objectives-estimation-and-dimension`
 
@@ -447,11 +447,11 @@ Bei $f$-Divergenzen hat der Kritiker keine Nebenbedingungen und die Auszahlungen
   $$d_{\mathcal{F}}(p, q) = \sup_{T \in \mathcal{F}} \Big\{ \mathbb{E}_{x \sim p}\big[T(x)\big] - \mathbb{E}_{x' \sim q}\big[T(x')\big] \Big\}$$
 
 <!--en:bb9ab86c-->
-- **Maximum Mean Discrepancy (MMD, Gretton et al., 2012):** Sei $\mathcal{F}$ die Einheitskugel eines RKHS mit positiv definitem Kernel $k(x, x')$ (z. B. gaußsche RBF $e^{-\|x - x'\|^2 / (2s^2)}$). Dann hat die quadrierte Distanz eine geschlossene Form und erfordert kein Kritikernetz:
+- **Maximum Mean Discrepancy (MMD, Gretton et al., 2012):** Sei $\mathcal{F}$ die Einheitskugel eines RKHS mit positiv definitem Kernel $k(x, x')$ (z. B. gaußsche RBF $e^{-\|x - x'\|^2 / (2s^2)}$). Dann hat der quadrierte Abstand eine geschlossene Form und erfordert kein Kritikernetz:
   $$\mathrm{MMD}^2(p, q) = \mathbb{E}_{p,p}[k(x, \tilde{x})] + \mathbb{E}_{q,q}[k(x', \tilde{x}')] - 2\mathbb{E}_{p,q}[k(x, x')]$$
 
 <!--en:02e91377-->
-::: {.slide title="Wasserstein-1-Distanz und Lipschitz-stetige Kritiker"}
+::: {.slide title="Wasserstein-1-Abstand und Lipschitz-stetige Kritiker"}
 
 <!--en:d8b43afd-->
 [Dualität beim optimalen Transport]{.kicker}
@@ -472,7 +472,7 @@ Bei $f$-Divergenzen hat der Kritiker keine Nebenbedingungen und die Auszahlungen
 - **MMD mit festem Kernel ($O(n^{-1/2})$ in jeder Dimension):** Der erwartungstreue Schätzer `mmd2_unbiased` ist eine U-Statistik. Er konvergiert mit der parametrischen Rate $O(n^{-1/2})$ unabhängig von $d_x$.
 
 <!--en:1005b8a9-->
-- **Empirische $W_1$-Distanz ($O(n^{-1/d_x})$ für $d_x > 2$):** Der exakte optimale Transport zwischen empirischen Verteilungen leidet unter dem Fluch der Dimensionalität (Weed und Bach, 2019). WGAN funktioniert in der Praxis, weil seine glatte Netzarchitektur eine parametrische Testfunktion liefert.
+- **Empirischer $W_1$-Abstand ($O(n^{-1/d_x})$ für $d_x > 2$):** Der exakte optimale Transport zwischen empirischen Verteilungen leidet unter dem Fluch der Dimensionalität (Weed und Bach, 2019). WGAN funktioniert in der Praxis, weil seine glatte Netzarchitektur eine parametrische Testfunktion liefert.
 
 <!--en:2e0aa962-->
 - **Explodierende Varianz beim variationellen $f$-GAN:** In der Dualform der Vorwärts-KL-Divergenz hat $e^{T^\star(x')-1} = p(x')/q(x')$ die Varianz $\chi^2(p \,\|\, q)$. Diese kann selbst dann unendlich sein, wenn $D_{\textrm{KL}}(p \,\|\, q) < \infty$ gilt.
@@ -588,7 +588,7 @@ Für jede Zielfunktion und jeden Zufallsstartwert: Median der JS-Divergenz über
 ::: {.slide title="Verständnisfragen zu Divergenzen, Linkfunktionen und Kritikern"}
 
 <!--en:929b7671-->
-[Verständnisfragen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:8c29a79f-->
 Fragen zu adversarialen Zielfunktionen und integralen Wahrscheinlichkeitsmetriken:
@@ -612,10 +612,10 @@ Fragen zu adversarialen Zielfunktionen und integralen Wahrscheinlichkeitsmetrike
 ::: {.slide title="Verständnisfragen zu Divergenzen, Linkfunktionen und Kritikern (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Verständnisfragen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:8c09a833-->
-3. **Warum Hinge-Kritiker auch einen weit entfernten Generator bewegen:** Im theoretischen Optimum $D^\star(x) = \operatorname{sign}(\lambda(x))$ hat der Hinge-Kritiker überall außer auf der Entscheidungsgrenze die Ableitung $0$. Warum konnte unser trainierter Hinge-Kritiker dennoch die Verschiebung $\theta_0 = 6 \to 0$ bewirken?
+3. **Warum Hinge-Kritiker auch einen weit entfernten Generator bewegen:** Im theoretischen Optimum $D^\star(x) = \operatorname{sign}(\lambda(x))$ hat der Hinge-Kritiker überall außer auf der Entscheidungsgrenze die Ableitung $0$. Warum konnte der trainierte Hinge-Kritiker dennoch die Verschiebung $\theta_0 = 6 \to 0$ bewirken?
 
 <!--en:23db34b8-->
 **Lösung:**
@@ -654,7 +654,7 @@ Fragen zu adversarialen Zielfunktionen und integralen Wahrscheinlichkeitsmetrike
 | **Duale Schranke des $f$-GAN** | $-\mathbb{E}_p[T(x)] + \mathbb{E}_q[f^*(T(x'))]$ | Beliebige $f$-Divergenz $D_f(p \,\|\, q)$ | $f'(p(x)/q(x))$ | Vorwärts-KL-Divergenz möglich ($1 + \lambda$), aber hohe Varianz des Schätzers |
 
 <!--en:f13db22c-->
-| **Kernelbasierte MMD** | U-Statistik in geschlossener Form (ohne Kritikernetz) | $\mathrm{MMD}^2(p, q)$ auf der RKHS-Kugel | Zeugenfunktion $\mathbb{E}_p[k(x, \cdot)] - \mathbb{E}_q[k(x, \cdot)]$ | $O(n^{-1/2})$ in jeder Dimension, große Steigung bis zur Bandbreite $s$ |
+| **Kernel-MMD** | U-Statistik in geschlossener Form (ohne Kritikernetz) | $\mathrm{MMD}^2(p, q)$ auf der RKHS-Kugel | Zeugenfunktion $\mathbb{E}_p[k(x, \cdot)] - \mathbb{E}_q[k(x, \cdot)]$ | $O(n^{-1/2})$ in jeder Dimension, große Steigung bis zur Bandbreite $s$ |
 
 <!--en:a339ef3e-->
 | **Wasserstein-1 ($W_1$)** | $\mathbb{E}_q[T(x')] - \mathbb{E}_p[T(x)]$ + Lipschitz-Regularisierung | $W_1(p, q)$ (Earth Mover’s Distance) | Kantorovich-Potential ($\|\nabla T^\star\| = 1$) | Steigung eins bei jedem Abstand. Zweiseitige Gradientenstrafe führt bei $q = p$ zum Überschwingen |

@@ -8,7 +8,7 @@ Bisher haben wir den Frameworks überlassen, wie sie Modelle aufbauen, Parameter
 Das gesamte Kapitel baut auf einer Datenstruktur auf. Ein neuronales Netz ist ein *Baum aus Modulen* (tree of modules). In den Blättern liegt sein *Zustand* (state). Dazu gehören trainierbare Parameter ebenso wie feste Puffer (buffers). Jeder Parameter und jeder Puffer hat einen eindeutigen Pfad von der Wurzel aus. In der ersten Kapitelhälfte entwickeln wir diese Abstraktion und zeigen, wie Frameworks den Baum bei ihren Operationen durchlaufen. Wir beginnen mit Modulhierarchien, der Registrierung in Containern, Skip-Verbindungen in Residualblöcken, der verzögerten Bestimmung von Tensorformen und dem Aufbau von Modellen anhand einer Konfiguration (:numref:`sec_model_construction`). Dann betrachten wir den Zustandsbaum genauer und unterscheiden trainierbare Parameter von nicht trainierbaren Puffern. Wir leiten her, warum Adam beim Training in fp32 mindestens 16 Byte pro Parameter benötigt, zählen Parameter, ohne Speicher zu reservieren, und nutzen Gewichte gemeinsam oder frieren sie ein (:numref:`sec_parameters`). Von Varianzregeln für einzelne Schichten gehen wir zur Initialisierung ganzer Modulbäume und ihrer Residualzweige über. Wir zeigen, warum die Varianz der Aktivierungen bei unskalierten Residualzweigen um den Faktor $(1 + g^2)^N$ wächst. Mit dem Faktor $1/\sqrt{N}$ oder einer auf null gesetzten Ausgabeprojektion lassen sich tiefe Netze stabilisieren (:numref:`sec_init_param`). Anschließend erweitern wir das Framework um zustandslose Schichten, Schichten mit Parametern (`RMSNorm`) und Schichten mit festen Puffern (`RandomFeatures`). Mit dem Straight-Through-Schätzer definieren wir eigene Regeln für den Rückwärtsdurchlauf (:numref:`sec_custom_layer`).
 
 <!--en:9959aaf9-->
-In der zweiten Kapitelhälfte wenden wir uns der Zahlendarstellung, dem dauerhaften Speichern, der Ausführung auf der Hardware und der Diagnose zu. Wir vergleichen fp32, fp16 und bf16 und erklären, warum kleine Updates bei 16-Bit-Gewichten durch Rundung verloren gehen. Beim Training mit gemischter Genauigkeit (mixed precision) bleiben die Hauptgewichte (master weights) in fp32. Die Berechnungen laufen mit 16 Bit, bei fp16 kommt Loss-Scaling hinzu (:numref:`sec_numerics`). Anschließend vergleichen wir unsichere `pickle`-Archive mit `safetensors`-Dateien ohne ausführbaren Code. Wir erstellen atomare, fünfteilige Checkpoints, mit denen sich das Training bitgenau fortsetzen lässt. Beim Laden vortrainierter Basisnetze prüfen wir, welche Schlüssel fehlen oder unerwartet hinzukommen (:numref:`sec_read_write`). Schließlich übertragen wir Tensoren und Modelle auf GPUs und messen die Ausführungszeit von Befehlen in asynchronen Warteschlangen präzise. Wir untersuchen die GPU-Speicherbelegung und das Aktivierungs-Checkpointing mit einem Speicherbedarf von $O(\sqrt{K})$ (:numref:`sec_use_gpu`). Für reproduzierbare Läufe legen wir die Startwerte der Pseudozufallsgeneratoren fest und sorgen für deterministische GPU-Berechnungen. Dabei beobachten wir den Vorwärts- und Rückwärtsdurchlauf mit Hooks, ohne in die Berechnung einzugreifen (:numref:`sec_repro`).
+In der zweiten Kapitelhälfte wenden wir uns der Zahlendarstellung, dem dauerhaften Speichern, der Ausführung auf der Hardware und der Diagnose zu. Wir vergleichen fp32, fp16 und bf16 und erklären, warum kleine Updates bei 16-Bit-Gewichten durch Rundung verloren gehen. Beim Training mit gemischter Genauigkeit (mixed precision) bleiben die Hauptgewichte (master weights) in fp32. Die Berechnungen laufen mit 16 Bit, bei fp16 kommt Loss-Scaling hinzu (:numref:`sec_numerics`). Anschließend vergleichen wir unsichere `pickle`-Archive mit `safetensors`-Dateien ohne ausführbaren Code. Wir erstellen atomare, fünfteilige Checkpoints, mit denen sich das Training bitgenau fortsetzen lässt. Beim Laden vortrainierter Grundarchitekturen (backbones) prüfen wir, welche Schlüssel fehlen oder unerwartet hinzukommen (:numref:`sec_read_write`). Schließlich übertragen wir Tensoren und Modelle auf GPUs und messen die Ausführungszeit von Befehlen in asynchronen Warteschlangen präzise. Wir untersuchen die GPU-Speicherbelegung und das Aktivierungs-Checkpointing mit einem Speicherbedarf von $O(\sqrt{K})$ (:numref:`sec_use_gpu`). Für reproduzierbare Läufe legen wir die Startwerte der Pseudozufallsgeneratoren fest und sorgen für deterministische GPU-Berechnungen. Dabei beobachten wir den Vorwärts- und Rückwärtsdurchlauf mit Hooks, ohne in die Berechnung einzugreifen (:numref:`sec_repro`).
 
 <!--en:5dd576ec-->
 ## Materialien und weiterführende Literatur {.unnumbered}
@@ -20,58 +20,58 @@ Die folgenden Materialien ergänzen die einzelnen Abschnitte dieses Kapitels. Be
 **Bücher**
 
 <!--en:d3974bde-->
-- [Deep Learning mit PyTorch (Stevens, Antiga und Viehmann)](https://web.archive.org/web/20211012030609/https://pytorch.org/assets/deep-learning/Deep-Learning-with-PyTorch.pdf): Freies PDF des PyTorch-Teams (archivierte Fassung). Teil 1 behandelt Tensoren, Speicher, automatisches Differenzieren und `nn.Module` in derselben Tiefe wie :numref:`sec_model_construction` und :numref:`sec_parameters`.
+- [Deep Learning with PyTorch (Stevens, Antiga & Viehmann)](https://web.archive.org/web/20211012030609/https://pytorch.org/assets/deep-learning/Deep-Learning-with-PyTorch.pdf): Freies PDF des PyTorch-Teams (archivierte Fassung). Teil 1 behandelt Tensoren, Speicher, automatisches Differenzieren und `nn.Module` in derselben Tiefe wie :numref:`sec_model_construction` und :numref:`sec_parameters`.
 
 <!--en:d790fd9e-->
-- [Systeme für maschinelles Lernen (Vijay Janapa Reddi)](https://mlsysbook.ai/): Das frei zugängliche Onlinebuch ordnet dieses Kapitel aus Systemsicht ein. Es behandelt Frameworks, Datenpipelines, Trainingsinfrastruktur und die effiziente Bereitstellung von Modellen (:numref:`sec_use_gpu`, :numref:`sec_repro`).
+- [Machine Learning Systems (Vijay Janapa Reddi)](https://mlsysbook.ai/): Das frei zugängliche Onlinebuch ordnet dieses Kapitel aus Systemsicht ein. Es behandelt Frameworks, Datenpipelines, Trainingsinfrastruktur und die effiziente Bereitstellung von Modellen (:numref:`sec_use_gpu`, :numref:`sec_repro`).
 
 <!--en:51311a3d-->
 **Kurse und Videovorlesungen**
 
 <!--en:c7ced7f4-->
-- [CMU 10-414/714: Deep-Learning-Systeme (Chen und Kolter)](https://dlsyscourse.org/): In den frei zugänglichen Vorlesungen und Aufgaben entwickeln Studierende „needle“, ein kleines Framework mit automatischem Differenzieren, Modulen, Initialisierung und GPU-Unterstützung (:numref:`sec_model_construction`, :numref:`sec_init_param`, :numref:`sec_use_gpu`).
+- [CMU 10-414/714: Deep Learning Systems (Chen & Kolter)](https://dlsyscourse.org/): In den frei zugänglichen Vorlesungen und Aufgaben entwickeln Studierende „needle“, ein kleines Framework mit automatischem Differenzieren, Modulen, Initialisierung und GPU-Unterstützung (:numref:`sec_model_construction`, :numref:`sec_init_param`, :numref:`sec_use_gpu`).
 
 <!--en:7dee2f99-->
-- [Neuronale Netze von Grund auf (Andrej Karpathy)](https://karpathy.ai/zero-to-hero.html): Die kostenlose Videoreihe zeigt, wie sich automatisches Differenzieren, Module und Trainingsschleifen in reinem Python von Grund auf implementieren lassen (:numref:`sec_model_construction`, :numref:`sec_custom_layer`).
+- [Neural Networks: Zero to Hero (Andrej Karpathy)](https://karpathy.ai/zero-to-hero.html): Die kostenlose Videoreihe zeigt, wie sich automatisches Differenzieren, Module und Trainingsschleifen in reinem Python von Grund auf implementieren lassen (:numref:`sec_model_construction`, :numref:`sec_custom_layer`).
 
 <!--en:b066c45d-->
-- [fast.ai, Teil 2: Grundlagen des Deep Learning (Howard et al.)](https://course.fast.ai/Lessons/part2.html): In diesem kostenlosen Kurs entsteht ausgehend von Tensoroperationen ein Trainingsframework mit Modulen, Initialisierung und Berechnungen mit gemischter Genauigkeit (:numref:`sec_model_construction`, :numref:`sec_init_param`, :numref:`sec_numerics`).
+- [fast.ai Part 2: Deep Learning Foundations (Howard et al.)](https://course.fast.ai/Lessons/part2.html): In diesem kostenlosen Kurs entsteht ausgehend von Tensoroperationen ein Trainingsframework mit Modulen, Initialisierung und Berechnungen mit gemischter Genauigkeit (:numref:`sec_model_construction`, :numref:`sec_init_param`, :numref:`sec_numerics`).
 
 <!--en:b24c3731-->
 **Anleitungen, Notizen und interaktive Materialien**
 
 <!--en:84cbfaef-->
-- [PyTorch von innen (Edward Yang)](http://blog.ezyang.com/2019/05/pytorch-internals/): Der Beitrag erklärt, wie PyTorch intern Tensoren, Strides, die Auswahl der passenden Implementierung und automatisches Differenzieren handhabt. Er geht eine Ebene tiefer als :numref:`sec_model_construction`.
+- [PyTorch internals (Edward Yang)](http://blog.ezyang.com/2019/05/pytorch-internals/): Der Beitrag erklärt, wie PyTorch intern Tensoren, Strides, die Auswahl der passenden Implementierung und automatisches Differenzieren handhabt. Er geht eine Ebene tiefer als :numref:`sec_model_construction`.
 
 <!--en:565210e5-->
-- [JAX und seine Fallstricke](https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html): Anhand praktischer Fallstricke erläutert die Anleitung den funktionalen Ansatz von JAX. Sie behandelt reine Funktionen, explizite PRNG-Schlüssel und die Einschränkungen der JIT-Kompilierung (:numref:`sec_parameters`, :numref:`sec_repro`).
+- [JAX: The Sharp Bits](https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html): Anhand praktischer Fallstricke erläutert die Anleitung den funktionalen Ansatz von JAX. Sie behandelt reine Funktionen, explizite PRNG-Schlüssel und die Einschränkungen der JIT-Kompilierung (:numref:`sec_parameters`, :numref:`sec_repro`).
 
 <!--en:599e8531-->
-- [Training mit gemischter Genauigkeit (NVIDIA)](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html): Der Leitfaden des Herstellers behandelt die Arithmetik in fp16 und bf16 sowie das Loss-Scaling. Die wesentlichen Punkte fasst :numref:`sec_numerics` zusammen.
+- [Train With Mixed Precision (NVIDIA)](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html): Der Leitfaden des Herstellers behandelt die Arithmetik in fp16 und bf16 sowie das Loss-Scaling. Die wesentlichen Punkte fasst :numref:`sec_numerics` zusammen.
 
 <!--en:57c07d87-->
-- [Was man in der Informatik über Gleitkommaarithmetik wissen sollte (David Goldberg)](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html): Das Standardwerk erklärt die Grundlagen aller Rundungs- und Überlaufprobleme aus :numref:`sec_numerics`.
+- [What Every Computer Scientist Should Know About Floating-Point Arithmetic (David Goldberg)](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html): Das Standardwerk erklärt die Grundlagen aller Rundungs- und Überlaufprobleme aus :numref:`sec_numerics`.
 
 <!--en:3dcc9c62-->
-- [Was Deep Learning schnell macht – von Grund auf erklärt (Horace He)](https://horace.io/brrr_intro.html): Der Beitrag erklärt Rechenleistung, Speicherbandbreite und den Zusatzaufwand durch das Framework anhand grundlegender Prinzipien (:numref:`sec_use_gpu`).
+- [Making Deep Learning Go Brrrr From First Principles (Horace He)](https://horace.io/brrr_intro.html): Der Beitrag erklärt Rechenleistung, Speicherbandbreite und den Zusatzaufwand durch das Framework anhand grundlegender Prinzipien (:numref:`sec_use_gpu`).
 
 <!--en:d8f41a16-->
 - [safetensors (Hugging Face)](https://huggingface.co/docs/safetensors/index): Die Dokumentation beschreibt das Dateiformat zum Austausch von Gewichten, das beim Laden keinen Code ausführt. Sie erklärt, warum es Checkpoints auf Pickle-Basis abgelöst hat (:numref:`sec_read_write`).
 
 <!--en:00a668af-->
-- [Reproduzierbarkeit (PyTorch-Notizen)](https://pytorch.org/docs/stable/notes/randomness.html): Als Ergänzung zu :numref:`sec_repro` erläutern die Notizen die Optionen für deterministische Berechnungen, ihre Laufzeitkosten und ihre Grenzen.
+- [Reproducibility (PyTorch notes)](https://pytorch.org/docs/stable/notes/randomness.html): Als Ergänzung zu :numref:`sec_repro` erläutern die Notizen die Optionen für deterministische Berechnungen, ihre Laufzeitkosten und ihre Grenzen.
 
 <!--en:d63f4e40-->
 **Grundlegende Veröffentlichungen**
 
 <!--en:6dad5c08-->
-- [Automatisches Differenzieren im maschinellen Lernen: ein Überblick (Baydin, Pearlmutter, Radul und Siskind, 2018, *JMLR*)](https://jmlr.org/papers/v18/17-468.html): Das maßgebliche Übersichtswerk behandelt automatisches Differenzieren im Vorwärts- und Rückwärtsmodus. Auf diesem Verfahren beruhen alle selbst definierten Gradienten in :numref:`sec_custom_layer`.
+- [Automatic Differentiation in Machine Learning: a Survey (Baydin, Pearlmutter, Radul & Siskind, 2018, *JMLR*)](https://jmlr.org/papers/v18/17-468.html): Das maßgebliche Übersichtswerk behandelt automatisches Differenzieren im Vorwärts- und Rückwärtsmodus. Auf diesem Verfahren beruhen alle selbst definierten Gradienten in :numref:`sec_custom_layer`.
 
 <!--en:f8791fdd-->
-- [Training mit gemischter Genauigkeit (Micikevicius et al., 2018)](https://arxiv.org/abs/1710.03740): Aus dieser Arbeit stammt das Verfahren aus :numref:`sec_numerics`, das fp16, Hauptgewichte und Loss-Scaling kombiniert.
+- [Mixed Precision Training (Micikevicius et al., 2018)](https://arxiv.org/abs/1710.03740): Aus dieser Arbeit stammt das Verfahren aus :numref:`sec_numerics`, das fp16, Hauptgewichte und Loss-Scaling kombiniert.
 
 <!--en:303a71d3-->
-- [PyTorch: eine leistungsfähige Deep-Learning-Bibliothek mit imperativem Programmierstil (Paszke et al., 2019)](https://arxiv.org/abs/1912.01703): Die Arbeit erläutert die Entwurfsentscheidungen hinter dem imperativen Stil von :numref:`sec_model_construction` und :numref:`sec_use_gpu`. Dazu gehören die sofortige Ausführung, automatisches Differenzieren und eine Speicherverwaltung, die freigegebene Speicherblöcke zur Wiederverwendung vorhält.
+- [PyTorch: An Imperative Style, High-Performance Deep Learning Library (Paszke et al., 2019)](https://arxiv.org/abs/1912.01703): Die Arbeit erläutert die Entwurfsentscheidungen hinter dem imperativen Stil von :numref:`sec_model_construction` und :numref:`sec_use_gpu`. Dazu gehören die sofortige Ausführung, automatisches Differenzieren und einen Speicherallokator mit Cache.
 
 <!--en:8c19e674-->
 Berechnungen im Deep Learning: vom Prototypcode zum Produktionssystem<br>**Modulbäume · Parameterzustand · Initialisierung · eigene Schichten · Numerik · Checkpoints · GPUs · Reproduzierbarkeit**

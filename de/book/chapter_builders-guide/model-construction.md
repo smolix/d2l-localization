@@ -173,13 +173,13 @@ Die Vorwärtsmethode eines Moduls ist gewöhnlicher Python-Code. Sie kann belieb
 ### Residualverbindungen
 
 <!--en:2a0a81d5-->
-Die einfachste weitverbreitete Abweichung von einer linearen Kette ist eine *Residualverbindung*. Sie addiert die Eingabe eines Blocks direkt zu seiner Ausgabe :cite:`He.Zhang.Ren.ea.2016*1`. Bezeichnen wir den *Hauptzweig* des Blocks mit $f$ (hier zwei vollständig verbundene Schichten mit einer ReLU dazwischen), so berechnet der Block
+Die einfachste weitverbreitete Abweichung von einer linearen Kette ist eine *Residualverbindung*. Sie addiert die Eingabe eines Blocks direkt zu seiner Ausgabe :cite:`He.Zhang.Ren.ea.2016*1`. Bezeichnen wir den *Residualzweig* des Blocks mit $f$ (hier zwei vollständig verbundene Schichten mit einer ReLU dazwischen), so berechnet der Block
 
 <!--en:6e87a024-->
 Für $f(\mathbf{x}) = \mathbf{0}$ ergibt sich die identische Abbildung. Signale können so viele aufeinanderfolgende Blöcke ungehindert durchlaufen. Jeder Block lernt nur eine Verfeinerung $f(\mathbf{x})$, statt die Darstellung von Grund auf neu zu bilden. Die ResNet-Architekturen aus :numref:`sec_resnet` beruhen auf diesem Muster. Kein Framework braucht eine spezielle eingebaute Schicht für Residualverbindungen. In einem eigenen Modul genügt eine Zeile, `X + self.body(X)`:
 
 <!--en:60de603c-->
-![Ein Residualblock. Die Eingabe verzweigt sich in den Hauptzweig (lineare Schicht, ReLU, lineare Schicht) und einen Identitätspfad. Die Addition führt beide Zweige wieder zusammen.](../img/bg-residual-block.svg)
+![Ein Residualblock. Die Eingabe verzweigt sich in den Residualzweig (lineare Schicht, ReLU, lineare Schicht) und einen Identitätspfad. Die Addition führt beide Zweige wieder zusammen.](../img/bg-residual-block.svg)
 
 <!--en:3c8ec42d-->
 :numref:`fig_bg_residual-block` zeigt die Verbindungen. Damit wir $\mathbf{x}$ und $f(\mathbf{x})$ addieren können, müssen ihre Formen übereinstimmen. Ein Residualblock erhält daher nur eine Breite `num_hiddens` für die versteckten Schichten.
@@ -266,13 +266,13 @@ Wann sollten wir Schichten mit verzögerter Initialisierung verwenden, wann expl
 Können wir ein trainiertes Modell allein aus seinen gespeicherten Gewichtstensoren rekonstruieren? Nicht ganz. Zu einem trainierten Modell gehören die numerischen Arrays und der Code, der sie interpretiert. Bisher haben wir alle Breiten und Tiefen direkt in den Konstruktoraufrufen fest vorgegeben. Eine Gewichtsdatei spiegelt diese Entscheidungen nur indirekt wider: Die Tensorformen verraten die Schichtbreiten. Ob wir ReLU oder tanh verwenden, geht aus den Arrays hingegen nicht hervor, weil diese Wahl keine Parameter erfordert.
 
 <!--en:7b055e8e-->
-Hyperparameter der Architektur, die sich von Experiment zu Experiment ändern, gehören daher in ein eigenes Objekt für die *Konfiguration* (kurz *Config*). Wir können es zusammen mit den Metriken protokollieren und neben den Checkpoints speichern. Die Topologie selbst bleibt im Code: Er legt fest, was jeder Block berechnet und wie die Blöcke verbunden sind. Im folgenden Beispiel hält eine Python-Klasse vom Typ `dataclass` vier Architektureigenschaften fest. Die Fabrikfunktion `build` erzeugt aus jeder Konfiguration einen vollständigen Modulbaum:
+Hyperparameter der Architektur, die sich von Experiment zu Experiment ändern, gehören daher in ein eigenes Objekt für die *Konfiguration* (kurz *Config*). Wir können es zusammen mit den Metriken protokollieren und neben den Checkpoints speichern. Die Topologie selbst bleibt im Code: Er legt fest, was jeder Block berechnet und wie die Blöcke verbunden sind. Im folgenden Beispiel hält eine Python-Klasse vom Typ `dataclass` vier Architektureigenschaften fest. Die Aufbaufunktion `build` erzeugt aus jeder Konfiguration einen vollständigen Modulbaum:
 
 <!--en:e0efcad6-->
 Eine einzige Konfiguration legt eine Instanz der Architektur vollständig fest: eine Eingabeprojektion von `num_inputs` auf `num_hiddens`, gefolgt von `num_blocks` Residualblöcken und einem Ausgabekopf. Beachten Sie, dass `blocks` zunächst eine temporäre Python-Liste ist. Das ist hier unbedenklich, weil das Entpacken in den sequenziellen Container jeden Block sofort registriert. Da jede Schicht sowohl ihre Eingabe- als auch ihre Ausgabebreite angibt, können wir die Parameter sofort und ohne Probelauf untersuchen und zählen.
 
 <!--en:53d792fa-->
-Das resultierende Modell bildet einen Minibatch aus 784-dimensionalen Vektoren (etwa zu Vektoren umgeformten Fashion-MNIST-Bildern) auf je 10 Ausgabe-Logits ab:
+Das resultierende Modell bildet einen Minibatch aus 784-dimensionalen Vektoren (etwa abgeflachten Fashion-MNIST-Bildern) auf je 10 Ausgabe-Logits ab:
 
 <!--en:5efeea02-->
 ### Bestimmung der Parameteranzahl
@@ -326,12 +326,12 @@ Drei Grundgedanken bestimmen den Modellaufbau. Erstens bildet jedes neuronale Ne
     1. Vergleichen Sie die Parameterpfade beider Varianten mit denen von `ListMLP`. Ein Checkpoint speichert den Zustand als Zuordnung von Pfaden zu Arrays. Mit welcher der beiden Varianten könnten Sie einen Checkpoint von `ListMLP` wiederherstellen und warum?
 
 <!--en:04a352de-->
-2. **Verbreiterung eines Residualblocks.** `ResidualBlock` verlangt übereinstimmende Eingabe- und Ausgabebreiten. Angenommen, ein Block bildet die Breite $d$ auf eine größere Breite $d'$ ab. Sein Hauptzweig endet also in einer Schicht der Breite $d'$, und auch die Skip-Verbindung muss die Breite $d'$ liefern. Geben Sie für diese Verbindung eine Konstruktion mit Parametern und eine ohne Parameter an. Bestimmen Sie jeweils die Anzahl der zusätzlichen Parameter und geben Sie an, welche Ausgabekoordinaten der Identitätspfad weiterhin erreicht.
+2. **Verbreiterung eines Residualblocks.** `ResidualBlock` verlangt übereinstimmende Eingabe- und Ausgabebreiten. Angenommen, ein Block bildet die Breite $d$ auf eine größere Breite $d'$ ab. Sein Residualzweig endet also in einer Schicht der Breite $d'$, und auch die Skip-Verbindung muss die Breite $d'$ liefern. Geben Sie für diese Verbindung eine Konstruktion mit Parametern und eine ohne Parameter an. Bestimmen Sie jeweils die Anzahl der zusätzlichen Parameter und geben Sie an, welche Ausgabekoordinaten der Identitätspfad weiterhin erreicht.
 
 <!--en:e4d31e2a-->
 3. [code] **Ein Modul von Grund auf.** ● Schreiben Sie in reinem Python und NumPy, ohne die Basisklasse eines Frameworks zu verwenden, eine Klasse `Parameter`, die ein Array kapselt. Schreiben Sie außerdem eine minimale Klasse `Module`, deren Methode `__setattr__` jedes zugewiesene Objekt vom Typ `Parameter` oder `Module` registriert. Geben Sie `Module` eine Methode `parameters()`, die rekursiv die registrierten Kindmodule durchläuft. Schreiben Sie eine Unterklasse `Linear` von `Module` mit einem Gewicht und einem Bias. Bauen Sie aus zwei Instanzen ein zweischichtiges MLP und prüfen Sie, ob `parameters()` alle vier Arrays zurückgibt. Speichern Sie dann die beiden Schichten in einer gewöhnlichen Liste und prüfen Sie, was `parameters()` zurückgibt. Erweitern Sie `Module` so, dass auch die Listenvariante alle vier Arrays findet.
 
-    *Nach CMU 10-714, [Hausaufgabe 2](https://github.com/dlsyscourse/hw2), Frage 2.*
+    *Nach CMU 10-714, [Homework 2](https://github.com/dlsyscourse/hw2), Frage 2.*
 
 <!--en:e7aab761-->
 4. [code] **Verzögerte Bestimmung der Eingabebreite.** Erstellen Sie einen Container vom Typ `nn.Sequential` mit `nn.Dense(256, activation='relu')` und `nn.Dense(10)`. Rufen Sie `initialize()` auf und schicken Sie zuerst einen Batch mit 20 Merkmalen hindurch, dann einen mit 30 Merkmalen. Erklären Sie das Ergebnis anhand dessen, was beim ersten Vorwärtsdurchlauf in jeder Schicht geschah. Beschreiben Sie anschließend ein Modell, das beide Eingabebreiten akzeptiert und für beide alle Schichten nach der ersten gemeinsam nutzt.
@@ -346,7 +346,7 @@ Drei Grundgedanken bestimmen den Modellaufbau. Erstens bildet jedes neuronale Ne
 4. [code] **Gemeinsam genutzte Kindmodule.** Wenn wir dasselbe Kindmodul an mehreren Stellen verwenden, wird der Modulbaum aus :numref:`fig_blocks` zu einem Graphen. Bauen Sie ein kleines Netz, das dasselbe Kindmodul an zwei Stellen verwendet. Sagen Sie voraus, ob die Parameter des gemeinsam genutzten Moduls in `nnx.state(net, nnx.Param)` einmal oder zweimal erscheinen, und überprüfen Sie Ihre Vorhersage. Die Funktion `nnx.split(net)` zerlegt ein Modul in eine statische Graphdefinition und seinen Zustand. Aus beidem baut `nnx.merge` das Modul wieder auf. Verweisen beide Stellen nach dem Zerlegen und Wiederaufbau noch auf dasselbe Objekt? Prüfen Sie das mit `is`.
 
 <!--en:aa93c36f-->
-[Diskussionen](https://d2l.discourse.group/t/36752)
+[Diskussion](https://d2l.discourse.group/t/36752)
 
 <!--en:2f7264e4-->
 Module und Modellaufbau<br>**Modulbäume · Registrierung von Kindmodulen · Container · Residualblöcke · verzögerte Formbestimmung · Konfigurationen**

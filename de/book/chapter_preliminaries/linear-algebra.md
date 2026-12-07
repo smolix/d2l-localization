@@ -334,7 +334,7 @@ Lineare Algebra als rechnerische Grundlage des Deep Learning<br>**Tensoren und S
 - **Lineare und nichtlineare Abbildungen im Wechsel:** In vollständig verbundenen Schichten, Faltungs- und Attention-Schichten wechseln sich **lineare Transformationen** ($\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$) und **nichtlineare Aktivierungen** ab.
 
 <!--en:4d810f12-->
-- **Von einzelnen Vektoren zu Batches für die Hardware:** Fassen wir $256$ zu Vektoren umgeformte Fashion-MNIST-Bilder in $\mathbf{X} \in \mathbb{R}^{256 \times 784}$ und $10$ Klassenvorlagen in $\mathbf{W} \in \mathbb{R}^{784 \times 10}$ zusammen, lassen sich $256$ Auswertungen als **ein Matrixprodukt** auf den Tensor Cores der GPU berechnen.
+- **Von einzelnen Vektoren zu Batches für die Hardware:** Werden $256$ zu Vektoren umgeformte Fashion-MNIST-Bilder in $\mathbf{X} \in \mathbb{R}^{256 \times 784}$ und $10$ Klassenvorlagen in $\mathbf{W} \in \mathbb{R}^{784 \times 10}$ gestapelt, laufen $256$ Auswertungen als **ein Matrixprodukt** auf den Tensor Cores der GPU.
 
 <!--en:3eae8dd3-->
 - **Form und Aufwand vorhersagen:** Ausgabeform $(256, 10)$ und Rechenaufwand ($2 \times 256 \times 784 \times 10 \approx 4.0 \times 10^6\text{ FLOPs}$) stehen vor der Ausführung fest.
@@ -361,7 +361,7 @@ Lineare Algebra als rechnerische Grundlage des Deep Learning<br>**Tensoren und S
 [Zweidimensionale Darstellungen]{.kicker}
 
 <!--en:1815c456-->
-- **Designmatrizen ($\mathbf{X} \in \mathbb{R}^{n \times d}$):** Ein Beispiel je Zeile $i$, ein Merkmal je Spalte $j$.
+- **Entwurfsmatrizen ($\mathbf{X} \in \mathbb{R}^{n \times d}$):** Ein Beispiel je Zeile $i$, ein Merkmal je Spalte $j$.
 
 <!--en:889ecfb2-->
 - **Transponierte ($[\mathbf{A}^\top]_{ij} = a_{ji}$):** Spiegelt die Einträge an der Hauptdiagonalen und vertauscht die Dimensionen: $(m, n) \to (n, m)$.
@@ -473,7 +473,7 @@ Lineare Algebra als rechnerische Grundlage des Deep Learning<br>**Tensoren und S
 - **Formregel:** $(m, k) \times (k, n) \to (m, n)$. Die inneren Dimensionen $k$ müssen übereinstimmen und entfallen durch die Summation.
 
 <!--en:a67cd923-->
-- **Ein Klassifikator für 10 Klassen auf einem Batch ($\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$):** `(256, 784) @ (784, 10) + (10,) -> (256, 10)` berechnet alle $2{,}560$ Logits auf einmal. Mit `argmax` entlang Achse 1 erhalten wir die vorhergesagte Klasse jedes Bildes:
+- **Ein Klassifikator für 10 Klassen auf einem Batch ($\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$):** `(256, 784) @ (784, 10) + (10,) -> (256, 10)` berechnet alle $2{,}560$ Logits auf einmal. `argmax` entlang Achse 1 liefert die vorhergesagte Klasse jedes Bildes:
 
 <!--en:0bdf452c-->
 ::: {.slide title="Rechenaufwand und arithmetische Intensität der Matrixmultiplikation"}
@@ -488,10 +488,10 @@ Lineare Algebra als rechnerische Grundlage des Deep Learning<br>**Tensoren und S
 - **$O(n^2)$ Byte gegenüber $O(n^3)$ FLOPs:** Bei elementweisen Operationen ($0.33\text{ FLOP/el}$) und Matrix-Vektor-Produkten mit einem einzigen Vektor ($2\text{ FLOP/el}$) begrenzt die HBM-Bandbreite den Durchsatz.
 
 <!--en:652c5047-->
-- **Warum Batches?** Fassen wir Vektoren zu einer Matrix $\mathbf{X}\mathbf{W}$ zusammen, steigt die arithmetische Intensität auf $O(n)$ ($2{,}730\text{ FLOP/el}$ bei $n=4096$). So lassen sich die Tensor Cores der GPU auslasten.
+- **Warum Batches?** Das Bündeln von Vektoren zu einem Matrixprodukt $\mathbf{X}\mathbf{W}$ hebt die arithmetische Intensität auf $O(n)$ ($2{,}730\text{ FLOP/el}$ bei $n=4096$) und lastet die Tensor Cores der GPU aus.
 
 <!--en:8631da31-->
-::: {.slide title="Verständnisfrage: Formen bei Reduktion, Broadcasting und Matrixmultiplikation"}
+::: {.slide title="Verständnisfragen: Formen bei Reduktion, Broadcasting und Matrixmultiplikation"}
 
 <!--en:929b7671-->
 [Verständnis prüfen]{.kicker}
@@ -591,7 +591,7 @@ Gegeben seien der zu Zeilenvektoren umgeformte Minibatch `X` der Form `(256, 784
 ::: {.slide title="Zusammenfassung: Operationen der linearen Algebra, Formen und Anwendungen"}
 
 <!--en:c5a222f8-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:78c9afef-->
 | Operation | Ausdruck | Formregel | FLOPs | Bedeutung im Deep Learning |

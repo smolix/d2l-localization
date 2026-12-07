@@ -56,13 +56,13 @@ Da `mxnet.init` keine gestutzte Normalverteilung anbietet, ziehen wir Einträge 
 `nnx.initializers.truncated_normal` erwartet die Grenzen als Vielfache von $\sigma$ (standardmäßig `lower=-2.0, upper=2.0`).
 
 <!--en:3070ac10-->
-Unter einer Million normalverteilter Gewichte mit $\sigma = 0.02$ erreichen die extremsten Gewichte annähernd $5\sigma = 0.1$. Bei der gestutzten Normalverteilung gilt dagegen garantiert $|w| \leq 0.04$. Durch die Stutzung sinkt die empirische Standardabweichung von $0.02$ auf etwa $0.0176$. Verfahren mit festem $\sigma$ wie bei BERT nehmen diese leichte Abnahme hin. Varianzerhaltende Verfahren skalieren nach der Stutzung erneut und erreichen so genau die gewünschte Varianz.
+Unter einer Million mit $\sigma = 0.02$ skalierten Ziehungen aus der Standardnormalverteilung erreichen die extremsten Gewichte annähernd $5\sigma = 0.1$. Bei der gestutzten Normalverteilung gilt dagegen garantiert $|w| \leq 0.04$. Durch die Stutzung sinkt die empirische Standardabweichung von $0.02$ auf etwa $0.0176$. Verfahren mit festem $\sigma$ wie bei BERT nehmen diese leichte Abnahme hin. Varianzerhaltende Verfahren skalieren nach der Stutzung erneut und erreichen so genau die gewünschte Varianz.
 
 <!--en:571b69e3-->
 ## Eigene Initialisierer und direkte Änderungen
 
 <!--en:9cf8b1b0-->
-Wenn die eingebauten Initialisierer den Vorgaben einer Publikation oder einer Architektur nicht entsprechen, können wir einen eigenen Initialisierer schreiben oder die Parametertensoren direkt ändern. Beide Verfahren nutzen die Initialisiererschnittstelle des jeweiligen Frameworks.
+Wenn die eingebauten Initialisierer den Vorgaben einer Publikation oder einer Architektur nicht entsprechen, können wir einen eigenen Initialisierer schreiben oder die Parametertensoren direkt ändern. Beide Verfahren nutzen die Schnittstelle für Initialisierer im jeweiligen Framework.
 
 <!--en:6250ce76-->
 In Gluon ist ein Initialisierer eine Unterklasse von `init.Initializer`. Ihre Methode `_init_weight` befüllt das übergebene Array direkt.
@@ -199,7 +199,7 @@ Frameworks verwenden standardmäßig keine He-Initialisierung. Tiefe Netze ohne 
     1. Prüfen Sie beide Initialisierer anhand von Mittelwert, Standardabweichung und Wertebereich der Gewichte einer Schicht mit 512 Eingängen und 256 Ausgängen. Vergleichen Sie den Initialisierer mit Normalverteilung mit dem skalierten Initialisierer für normalverteilte Gewichte aus diesem Abschnitt. Vergleichen Sie beim Initialisierer mit Gleichverteilung die Messwerte mit der vorhergesagten Grenze und Standardabweichung. Erklären Sie etwaige Unterschiede im Wertebereich.
     1. Wenden Sie Ihren Initialisierer mit Normalverteilung auf den Stapel aus :numref:`subsec_variance_across_depth` an. Verwenden Sie für beide Schichten jedes Blocks den Verstärkungsfaktor für `'relu'`. Sagen Sie voraus, mit welchem Faktor jeder Block das mittlere Quadrat multipliziert. Ergänzen Sie das Diagramm aus :numref:`subsec_variance_across_depth` um eine Messkurve und überprüfen Sie daran Ihre Vorhersage.
 
-    *Nach CMU 10-714, [Hausaufgabe 2](https://github.com/dlsyscourse/hw2) und [Hausaufgabe 4](https://github.com/dlsyscourse/hw4).*
+    *Nach CMU 10-714, [Homework 2](https://github.com/dlsyscourse/hw2) und [Homework 4](https://github.com/dlsyscourse/hw4).*
 
 <!--en:87579008-->
 4. [code] **Gradienten in Abhängigkeit von der Tiefe.** ● Der Rückwärtsdurchlauf durch einen Block multipliziert den Gradienten mit der transponierten Jacobi-Matrix von $\mathbf{x} \mapsto \mathbf{x} + f(\mathbf{x})$.
@@ -213,7 +213,7 @@ Frameworks verwenden standardmäßig keine He-Initialisierung. Tiefe Netze ohne 
     1. Sagen Sie die Standardabweichung am Ende des kalibrierten Stapels voraus. Zeichnen Sie die Standardabweichung des kalibrierten Stapels in Abhängigkeit von der Tiefe. Stellen Sie dieser Kurve die Kurve für den skalierten Verstärkungsfaktor gegenüber und erklären Sie den Unterschied.
 
 <!--en:c9cd8213-->
-[Diskussionen](https://d2l.discourse.group/t/36754)
+[Diskussion](https://d2l.discourse.group/t/36754)
 
 <!--en:63ca25c0-->
 Parameterinitialisierung<br>**Framework-Standards · Initialisierer für den ganzen Modulbaum · gestutzte Normalverteilungen · Varianz im Residualnetz $(1 + g^2)^N$ · Skalierung mit $1/\sqrt{N}$ oder null**
@@ -384,10 +384,10 @@ Parametertensoren lassen sich direkt im Speicher skalieren oder anderweitig änd
 - **Schritt 0 (Netz als Identitätsabbildung):** Werden *nur* die Gewichte der Ausgabeprojektion auf null gesetzt ($\mathbf{W}_{\text{out}} = \mathbf{0}$), gilt $f_k(\mathbf{x}_k) = \mathbf{0}$ und damit $\mathbf{x}_{k+1} = \mathbf{x}_k$ bei Varianz eins.
 
 <!--en:ed7d43e8-->
-- **Erster Rückwärtsdurchlauf (erster Schritt weg von null):** Die Erweiterungsschicht ($d \to 4d$) hat zufällige, nach He initialisierte Gewichte. Ihre Aktivierungen $\mathbf{h}_k$ nach der ReLU sind daher von null verschieden und unterscheiden sich voneinander.
+- **Rückwärtsdurchlauf in Schritt 1 (Aufbrechen der Null):** Die Erweiterungsschicht ($d \to 4d$) hat zufällige, nach He initialisierte Gewichte. Ihre Aktivierungen $\mathbf{h}_k$ nach der ReLU sind daher von null verschieden und unterscheiden sich voneinander.
 
 <!--en:560efa37-->
-- **Sofortige Aktualisierung:** $\nabla_{\mathbf{W}_{\text{out}}} L = (\nabla_{\mathbf{x}_{k+1}} L)\mathbf{h}_k^\top \neq \mathbf{0}$ aktualisiert $\mathbf{W}_{\text{out}}$ im ersten Schritt. Ab dem zweiten Schritt fließen Gradienten auch in den Residualzweig.
+- **Sofortige Aktivierung:** $\nabla_{\mathbf{W}_{\text{out}}} L = (\nabla_{\mathbf{x}_{k+1}} L)\mathbf{h}_k^\top \neq \mathbf{0}$ aktualisiert $\mathbf{W}_{\text{out}}$ in Schritt 1. Ab Schritt 2 fließen Gradienten auch in den Residualzweig.
 
 <!--en:23468837-->
 ::: {.slide title="WideResidualBlock mit einstellbarem Verstärkungsfaktor für die Ausgabe"}

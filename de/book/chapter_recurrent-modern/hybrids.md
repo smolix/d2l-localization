@@ -65,7 +65,7 @@ Wir testen vier `d2l.SeqLM`-Modelle mit je zwei Blöcken ($d = 32$) beim assozia
 - **`attention` (`AA`):** kausale Attention mit 2 Köpfen (`d2l.AttentionMixer`), derselben tiefenweisen kausalen Faltung der Breite 4 auf $(\mathbf{Q}, \mathbf{K}, \mathbf{V})$ und ohne Positionskodierung (`rope=False`).
 
 <!--en:5c822ac4-->
-- **`hybrid` (`GA`):** `GatedDeltaNet` im ersten Block, gefolgt von `AttentionMixer` im zweiten.
+- **`hybrid` (`GA`):** `GatedDeltaNet` in Block 1, gefolgt von `AttentionMixer` in Block 2.
 
 <!--en:214b301b-->
 ### Abruf bei steigender Paaranzahl
@@ -107,10 +107,10 @@ Wie schneiden ein reines `GatedDeltaNet` (`GGGG`), ein 3:1-Hybridmodell (`GGGA`)
 Zuerst laden wir den Datensatz `WikiText103` mit Fenstern von 128 Byte:
 
 <!--en:e4be558e-->
-Für einen fairen Vergleich brauchen wir eine weitere Variante. Mamba, lineare Attention mit Gate und Gated DeltaNet mischen benachbarte Token vor der Rekurrenz mit einer kausalen Faltung der Breite 4. Der Attention-Mischer in unseren bisherigen Textversuchen kam ohne Faltung aus. Ein Vorsprung von `GatedDeltaNet` gegenüber `attention` könnte also auf die Faltung zurückgehen statt auf den Speicher. Wie im Abrufexperiment stellen wir der Attention in einer vierten Variante dieselbe Faltung voran.
+Für einen fairen Vergleich brauchen wir eine weitere Variante. Mamba, Gated Linear Attention und Gated DeltaNet mischen benachbarte Token vor der Rekurrenz mit einer kausalen Faltung der Breite 4. Der Attention-Mischer in unseren bisherigen Textversuchen kam ohne Faltung aus. Ein Vorsprung von `GatedDeltaNet` gegenüber `attention` könnte also auf die Faltung zurückgehen statt auf den Speicher. Wie im Abrufexperiment stellen wir der Attention in einer vierten Variante dieselbe Faltung voran.
 
 <!--en:52d2eb8f-->
-Dazu erzeugt `text_model(layout, d)` ein `d2l.SeqLM`-Modell mit vier Blöcken. Die vier Buchstaben in der Zeichenkette `layout` geben die Mischer an: `'G'` (`GatedDeltaNet`, 4 Köpfe), `'A'` (`AttentionMixer`, 8 Köpfe), `'C'` (dieselbe Attention nach einer kausalen Faltung der Breite 4) und `'R'` (eine `GRU` für die längeren Fenster weiter unten):
+Dazu erzeugt `text_model(layout, d)` ein `d2l.SeqLM`-Modell mit 4 Blöcken. Die vier Buchstaben in der Zeichenkette `layout` geben die Mischer an: `'G'` (`GatedDeltaNet`, 4 Köpfe), `'A'` (`AttentionMixer`, 8 Köpfe), `'C'` (dieselbe Attention nach einer kausalen Faltung der Breite 4) und `'R'` (eine `GRU` für die längeren Fenster weiter unten):
 
 <!--en:d3490b2b-->
 Wir trainieren `'GGGG'`, `'GGGA'`, `'AAAA'` und `'CCCC'` bei Breite $d = 256$ mit `d2l.text_table` in je zwei Läufen für jeweils 8000 Schritte:
@@ -161,7 +161,7 @@ Bei der autoregressiven Generierung bestimmt der Speicherbedarf pro Sequenz sowo
 - **Rekurrente Schicht oder Schicht mit Matrixzustand** (z. B. Mamba-2 mit der Breite $4{,}096$, mit $8{,}192$ Kanälen und der Zustandsdimension $128$ bei Gleitkommazahlen mit 16 Bit): Sie belegt stets $8{,}192 \times 128 \times 2 = 2\textrm{ MB}$, *unabhängig von der Kontextlänge*. Der KV-Cache der Attention-Schicht übersteigt diese Größe schon nach $512$ Token.
 
 <!--en:b79cac3d-->
-In einer hybriden Architektur wächst der KV-Cache nur in den Attention-Schichten (:numref:`fig_hy-cache`). Ein Modell mit 32 Schichten, davon 4 Attention-Schichten (jede achte Schicht, wie bei Jamba :cite:`Lieber.Lenz.Bata.ea.2024`), senkt den Cachebedarf bei 256K Token von $32\textrm{ GB}$ auf $4\textrm{ GB}$. 3:1-Hybridmodelle mit Gated DeltaNet wie Qwen3-Next :cite:`Qwen.Team.2025` und Kimi Linear :cite:`Kimi.Team.2025b` verkleinern den KV-Cache um den Faktor $4\times$.
+In einer hybriden Architektur wächst der KV-Cache nur in den Attention-Schichten (:numref:`fig_hy-cache`). Ein Modell mit 32 Schichten, davon 4 Attention-Schichten (1 von 8 Schichten, wie bei Jamba :cite:`Lieber.Lenz.Bata.ea.2024`), senkt den Cachebedarf bei 256K Token von $32\textrm{ GB}$ auf $4\textrm{ GB}$. 3:1-Hybridmodelle mit Gated DeltaNet wie Qwen3-Next :cite:`Qwen.Team.2025` und Kimi Linear :cite:`Kimi.Team.2025b` verkleinern den KV-Cache um den Faktor $4\times$.
 
 <!--en:13c29e5e-->
 ![Speicherbedarf pro Sequenz bei der Generierung in Abhängigkeit von der Kontextlänge. Das Modell hat 32 Schichten mit Grouped-Query-Attention (8 Schlüssel-Wert-Köpfe der Dimension 128) oder rekurrenten Zuständen wie in Mamba-2 und verwendet 16-Bit-Zahlen. Bei 256K Token erreicht der Cache des Transformers 32 GB. Ein rein rekurrentes Modell bleibt bei jeder Länge bei 64 MB. Ein Hybridmodell mit 4 Attention-Schichten benötigt ein Achtel des KV-Caches des Transformers.](../img/mdl-modernrnn-hybrid-cache.svg)
@@ -191,10 +191,10 @@ In einer hybriden Architektur wächst der KV-Cache nur in den Attention-Schichte
 | Mamba | $HN$ | Scan | 0.98 oder mehr beim selektiven Kopieren | 1.30 (4.0 Mio.) |
 
 <!--en:c50f8233-->
-| Lineare Attention mit Gate | $d^2/h$ | blockweise | bei 128 Einträgen etwa die Hälfte von 64 Paaren, bei 512 mehr | nicht trainiert |
+| Gated Linear Attention | $d^2/h$ | blockweise | bei 128 Einträgen etwa die Hälfte von 64 Paaren, bei 512 mehr | nicht trainiert |
 
 <!--en:b595eddd-->
-| Gated DeltaNet | $d^2/h$ | blockweises Lösen eines Dreieckssystems | bei neu belegten Schlüsseln mindestens 0.95 gegenüber etwa 0.9 bei linearer Attention mit Gate | 1.16 nach 8000 Schritten (3.6 Mio.) |
+| Gated DeltaNet | $d^2/h$ | blockweises Lösen eines Dreieckssystems | bei neu belegten Schlüsseln mindestens 0.95 gegenüber etwa 0.9 bei Gated Linear Attention | 1.16 nach 8000 Schritten (3.6 Mio.) |
 
 <!--en:d7787a68-->
 | Attention | $2dT$ | fusionierte Attention über alle Positionen | jedes Paar bei jeder Paaranzahl | 1.38 bis 1.39, nach 8000 Schritten 1.18, mit Faltung der Breite 4 dann 1.15 (3.3 Mio.) |
@@ -280,7 +280,7 @@ Hybride Architekturen aus Rekurrenz und globaler Attention<br>**Kapazitätsschra
 [Kapazitätsgrenze nach dem Schubfachprinzip]{.kicker}
 
 <!--en:84e1b112-->
-- **Reichlich Bits verfügbar:** Unser zweischichtiges `GG`-Modell ($8$ Köpfe mit je $4 \times 4$ Einträgen) speichert **$8{,}192$ Bit im Format `float32`**. Für $64$ Antworten mit je vier möglichen Werten reichen **$128$ Bit** ($>30\times$ weniger).
+- **Reichlich Bits verfügbar:** Das `GG`-Modell mit 2 Schichten ($8$ Köpfe mit je $4 \times 4$ Einträgen) speichert **$8{,}192$ Bit im Format `float32`**. Für $64$ Antworten mit je vier möglichen Werten reichen **$128$ Bit** ($>30\times$ weniger).
 
 <!--en:81f3e58b-->
 - **Flaschenhals der linearen Algebra:** Matrixspeicher erreichen Rang $d_k$, lange bevor sie die verfügbaren Bits der Gleitkommazahlen ausschöpfen.
@@ -310,13 +310,13 @@ Hybride Architekturen aus Rekurrenz und globaler Attention<br>**Kapazitätsschra
 - **Bei $d_k = 16, m = 64$:** Die Welch-Schranke sinkt um den Faktor $5\times$ auf **$0.0476$**. Die erwartete Kapazität steigt auf $4\times$ ihren Ausgangswert, wenn sich die Kopfbreite bei fester Modellbreite $d = 32$ vervierfacht.
 
 <!--en:f2fe10a9-->
-::: {.slide title="Vier Architekturen mit je zwei Blöcken beim assoziativen Abruf"}
+::: {.slide title="Vier Architekturen mit je 2 Blöcken beim assoziativen Abruf"}
 
 <!--en:9e700cb8-->
 [Kontrollierter Versuchsaufbau]{.kicker}
 
 <!--en:e9d725ef-->
-- **Vier vergleichbare Modelle mit je zwei Blöcken ($d = 32$):**
+- **Vier vergleichbare Modelle mit je 2 Blöcken ($d = 32$):**
   1. `GG` ($8$ Köpfe, zusammen: Kopfanzahl mal $4 \times 4 = 128$ Gleitkommazahlen pro Schicht).
   2. `GG, 4x state` ($2$ Köpfe, zusammen: Kopfanzahl mal $16 \times 16 = 512$ Gleitkommazahlen pro Schicht, gleiche Parameteranzahl).
   3. `AA` ($2$ Schichten mit vollständiger kausaler Attention).
@@ -332,7 +332,7 @@ Hybride Architekturen aus Rekurrenz und globaler Attention<br>**Kapazitätsschra
 Mittlere Abrufgenauigkeit über zwei Trainingsläufe ($2{,}000$ AdamW-Aktualisierungen, zyklischer Wechsel zwischen den Paaranzahlen $n \in \{4, 8, 16, 32, 64\}$, Zufallsniveau $= 0.25$):
 
 <!--en:6b690235-->
-::: {.slide title="Eine Attention-Schicht beseitigt die Kapazitätsgrenze, der vierfache Zustand verschiebt sie"}
+::: {.slide title="1 Attention-Schicht hebt die Kapazitätsgrenze auf, vierfacher Zustand verschiebt sie"}
 
 <!--en:c77cc3d1-->
 [Auswertung der Abrufkurven]{.kicker}
@@ -353,7 +353,7 @@ Mittlere Abrufgenauigkeit über zwei Trainingsläufe ($2{,}000$ AdamW-Aktualisie
 Was geschieht, wenn die tiefenweise kausale Faltung der Breite $4$ vor `GatedDeltaNet` durch die Einstellung `conv_width=1` entfällt?
 
 <!--en:f7fcc268-->
-- **Warum `conv_width=1` schon bei $4$ Paaren scheitert:** In unserem Sequenzformat kommt das Schlüsseltoken $k_i$ im Schritt $t - 1$ und sein Werttoken $v_i$ im Schritt $t$. Ohne Mischung im lokalen rezeptiven Feld (`conv_width=1`) sehen die linearen Projektionen im Schritt $t$, also $(\mathbf{k}_t, \mathbf{v}_t)$, nur das Werttoken $v_i$. Innerhalb einer einzelnen Schicht können sie es nicht mit dem vorhergehenden Schlüsseltoken $k_i$ verknüpfen.
+- **Warum `conv_width=1` schon bei $4$ Paaren scheitert:** Im verwendeten Sequenzformat kommt das Schlüsseltoken $k_i$ im Schritt $t - 1$ und sein Werttoken $v_i$ im Schritt $t$. Ohne Mischung im lokalen rezeptiven Feld (`conv_width=1`) sehen die linearen Projektionen im Schritt $t$, also $(\mathbf{k}_t, \mathbf{v}_t)$, nur das Werttoken $v_i$. Innerhalb einer einzelnen Schicht können sie es nicht mit dem vorhergehenden Schlüsseltoken $k_i$ verknüpfen.
 
 <!--en:fd076d67-->
 - **Die kausale Faltung der Breite 4 verbindet benachbarte Token:** Die Mischung von $4$ aufeinanderfolgenden Schritten in $(\mathbf{Q}, \mathbf{K}, \mathbf{V})$ ermöglicht es, im Schritt $t$ den Schlüssel $\mathbf{k}_t$ aus Position $t-1$ und den Wert $\mathbf{v}_t$ aus Position $t$ zu gewinnen und beide mit einem einzigen äußeren Produkt in die Matrix zu schreiben.
@@ -374,7 +374,7 @@ Vergleich von vier Modellen mit 4 Blöcken der Breite 256: `Gated DeltaNet` (`GG
 [Längerer Kontext macht die Unterschiede zwischen den Speichern sichtbar]{.kicker}
 
 <!--en:d236f68a-->
-- **Versuchsaufbau:** Fenster in Batches zu $8 \times 1{,}024$ Byte für $8{,}000$ Schritte (gleiche Byteanzahl pro Schritt). Mittelwert aus zwei Läufen je Positionsbereich $[a, 2a)$.
+- **Versuchsaufbau:** Fenster in Batches zu $8 \times 1{,}024$ Byte über $8{,}000$ Schritte (gleiche Byteanzahl pro Schritt). Mittelwert aus zwei Läufen je Positionsbereich $[a, 2a)$.
 
 <!--en:5929cb61-->
 - **Zustände fester Größe gewinnen kaum noch:** Die `GRU` führt bis Byte $127$. Sowohl `GRU` als auch `GGGG` gewinnen nur $\approx 0.03$ nach Byte $128$.
@@ -383,7 +383,7 @@ Vergleich von vier Modellen mit 4 Blöcken der Breite 256: `Gated DeltaNet` (`GG
 - **Der Verlust des Hybridmodells sinkt weiter:** Anfangs liegt es gleichauf mit `GGGG`. Später beträgt sein Vorsprung $\approx 0.05$ gegenüber diesem Modell und gegenüber der `GRU` $\approx 0.02$, gemessen bei Byte $512$–$1{,}023$.
 
 <!--en:ad38d092-->
-- **Attention:** Im letzten Bereich erreicht sie $1.03$–$1.04$, sobald sich ein Induktionskopf bildet (etwa jeder fünfte Lauf bleibt nahe $1.10$ und hebt den Mittelwert).
+- **Attention:** Im letzten Bereich erreicht sie $1.03$–$1.04$, sobald sich ein Induktionskopf bildet (etwa 1 von 5 Läufen bleibt nahe $1.10$ und hebt den Mittelwert).
 
 <!--en:f1f12e79-->
 ::: {.slide title="Kurze Fenster verdecken Schwächen beim Abruf"}
@@ -428,10 +428,10 @@ Beim autoregressiven Dekodieren im großen Maßstab ($16$ Bit, `float16` / `bflo
 - **Transformer mit 32 Schichten bei $256\text{K}$ Token:** $32 \times 1\text{ GB} = \mathbf{32\text{ GB}}$ KV-Cache *pro Sequenz*.
 
 <!--en:ef94f472-->
-- **Hybridmodell mit jeder achten Schicht als Attention-Schicht (Jamba, $4$ Attention- und $28$ Mamba-Schichten):** $4 \times 1\text{ GB} + 28 \times 2\text{ MB} \approx \mathbf{4.06\text{ GB}}$ (**Reduktion um den Faktor $8\times$**).
+- **1-zu-8-Hybridmodell (1 von 8 Schichten mit Attention, Jamba, $4$ Attention- und $28$ Mamba-Schichten):** $4 \times 1\text{ GB} + 28 \times 2\text{ MB} \approx \mathbf{4.06\text{ GB}}$ (**Reduktion um den Faktor $8\times$**).
 
 <!--en:66a9717b-->
-- **Hybridmodell mit jeder vierten Schicht als Attention-Schicht (Qwen3-Next und Kimi Linear, Gated DeltaNet und Attention im Verhältnis 3:1):** Verkleinert den KV-Cache um den Faktor **$4\times$** bei weiterhin vollständigem Abruf aus dem Kontext.
+- **1-zu-4-Hybridmodell (1 von 4 Schichten mit Attention, Qwen3-Next und Kimi Linear, Gated DeltaNet und Attention im Verhältnis 3:1):** Verkleinert den KV-Cache um den Faktor **$4\times$** bei weiterhin vollständigem Abruf aus dem Kontext.
 
 <!--en:2f3fd5d4-->
 ::: {.slide title="Sequenzmischer aus Kapitel §{num:chap_modern_rnn} im Vergleich (1/2)"}
@@ -443,7 +443,7 @@ Beim autoregressiven Dekodieren im großen Maßstab ($16$ Bit, `float16` / `bflo
 | Sequenzmischer | Zustand pro Schicht bei der Generierung | Methode für paralleles Training | Ergebnis auf synthetischen Daten | WikiText-103 ($d=256$) |
 
 <!--en:9e15ea00-->
-| **LSTM / GRU (§{sec_lstm})** | $2d$ / $d$ | Sequenziell ($T$ Schritte) | $1.00$ beim Abruf nach $T=200$ Schritten mit Gate-Bias $+5$ für den Erhalt | **$1.29$–$1.30$** ($4.3\text{M}$ / $3.8\text{M}$) |
+| **LSTM / GRU (§{sec_lstm})** | $2d$ / $d$ | Sequenziell ($T$ Schritte) | $1.00$ beim Abruf nach $T=200$ Schritten mit Gatter-Bias $+5$ für den Erhalt | **$1.29$–$1.30$** ($4.3\text{M}$ / $3.8\text{M}$) |
 
 <!--en:234f6699-->
 | **minGRU (§{sec_linear-recurrence})** | $d$ | Assoziativer Scan | $1.00$ beim Abruf nach $T=1000$ Schritten mit den Zeitskalen von S4D | $1.34$–$1.35$ ($2.8\text{M}$) |
@@ -464,7 +464,7 @@ Beim autoregressiven Dekodieren im großen Maßstab ($16$ Bit, `float16` / `bflo
 | Sequenzmischer | Zustand pro Schicht bei der Generierung | Methode für paralleles Training | Ergebnis auf synthetischen Daten | WikiText-103 ($d=256$) |
 
 <!--en:70bdef49-->
-| **Lineare Attention mit Gate (§{sec_matrix-state})** | $d^2 / h$ | Blockweise GEMM und Scan | Abrufkapazität $\propto d^2/h$, überlagert Werte bei Neubelegung von Schlüsseln | – |
+| **Gated Linear Attention (§{sec_matrix-state})** | $d^2 / h$ | Blockweise GEMM und Scan | Abrufkapazität $\propto d^2/h$, überlagert Werte bei Neubelegung von Schlüsseln | – |
 
 <!--en:c68b89c5-->
 | **Gated DeltaNet (§{sec_deltanet})** | $d^2 / h$ | Blockweises Lösen und Scan | **$0.96+$** bei kurz darauf neu belegten Schlüsseln, Sättigung bei $n \gg d_k$ | $1.16$ nach $8{,}000$ Schritten ($3.6\text{M}$) |
@@ -491,7 +491,7 @@ Beim autoregressiven Dekodieren im großen Maßstab ($16$ Bit, `float16` / `bflo
 ::: {.slide title="Verständnisfragen zur Welch-Schranke und zum Speicher im Hybridmodell"}
 
 <!--en:929b7671-->
-[Verständnisfragen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:8bf0cb0e-->
 Zum Abschluss drei Rechen- und Verständnisaufgaben lösen:
@@ -503,7 +503,7 @@ Zum Abschluss drei Rechen- und Verständnisaufgaben lösen:
 2. Eine GPU mit $80\text{ GB}$ Speicher hält $16\text{ GB}$ Modellgewichte. Damit bleiben $64\text{ GB}$ für Inferenzcaches. Bei $T = 128\text{K}$ Token braucht jede GQA-Schicht $512\text{ MB}$ und jede rekurrente Schicht $2\text{ MB}$. Wie viele Sequenzen mit je $128\text{K}$ Token kann ein Transformer mit 32 Schichten gleichzeitig verarbeiten, wie viele ein Hybridmodell mit 32 Schichten, davon $4$ Attention-Schichten?
 
 <!--en:001c263c-->
-3. Warum scheitert ein einschichtiger Matrixspeicher mit `conv_width=1`, wenn Schlüssel und Werte in aufeinanderfolgenden Token $(t-1, t)$ eintreffen?
+3. Warum scheitert ein Matrixspeicher mit 1 Schicht mit `conv_width=1`, wenn Schlüssel und Werte in aufeinanderfolgenden Token $(t-1, t)$ eintreffen?
 
 <!--en:557b98b6-->
 **Lösungen:**

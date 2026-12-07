@@ -389,7 +389,7 @@ Warum nicht jeden Eintrag von $\mathbf{W}^{(1)}$ deterministisch auf die Konstan
 [Grenzen der Initialisierung]{.kicker}
 
 <!--en:afea9464-->
-- **Änderung der Korrelationen nach dem ersten Schritt:** $\mathrm{Var}[o_j] = n_{\textrm{in}}\tau^2\gamma^2$ setzt unabhängige Gewichte und Eingaben in Schritt $0$ voraus. Sobald SGD die Gewichte $\mathbf{W}^{(k)}$ aktualisiert, können die Verstärkungsfaktoren der Schichten von $1$ abweichen.
+- **Änderung der Korrelationen nach Schritt 1:** $\mathrm{Var}[o_j] = n_{\textrm{in}}\tau^2\gamma^2$ setzt unabhängige Gewichte und Eingaben in Schritt $0$ voraus. Sobald SGD die Gewichte $\mathbf{W}^{(k)}$ aktualisiert, können die Verstärkungsfaktoren der Schichten von $1$ abweichen.
 
 <!--en:5864a9b8-->
 - **Skalierungssymmetrie von ReLU:** Wegen $\mathrm{ReLU}(\alpha z) = \alpha\,\mathrm{ReLU}(z)$ für $\alpha > 0$ bleibt die Funktion unverändert, wenn die eingehenden Gewichte mit $\alpha$ und die ausgehenden Gewichte mit $1/\alpha$ multipliziert werden. Dabei ändern sich die Gradientennormen.
@@ -413,7 +413,7 @@ Wissen über die Ausbreitung der Varianz und die Brechung der Symmetrie prüfen:
 2. **Initialisierung bei Leaky ReLU:** Eine versteckte Schicht verwende Leaky ReLU $\phi(z) = \max(z, \alpha z)$ mit $\alpha = 0.1$. Welchen Wert hat bei symmetrisch verteiltem $z$ mit Mittelwert null der Erwartungswert $\mathbb{E}[\phi'(z)^2]$? Welche Gewichtsvarianz $\tau^2$ erhält das mittlere Quadrat?
 
 <!--en:b0dab5ba-->
-3. **Symmetriebrechung durch den Bias:** Alle Gewichte seien anfangs null ($\mathbf{W}^{(1)} = \mathbf{0}, \mathbf{W}^{(2)} = \mathbf{0}$). Bricht die Initialisierung von $\mathbf{b}^{(1)}$ mit verschiedenen Zufallszahlen im ersten Schritt die Symmetrie der versteckten Einheiten?
+3. **Symmetriebrechung durch den Bias:** Alle Gewichte seien anfangs null ($\mathbf{W}^{(1)} = \mathbf{0}, \mathbf{W}^{(2)} = \mathbf{0}$). Bricht die Initialisierung von $\mathbf{b}^{(1)}$ mit verschiedenen Zufallszahlen in Schritt 1 die Symmetrie der versteckten Einheiten?
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -425,7 +425,7 @@ Wissen über die Ausbreitung der Varianz und die Brechung der Symmetrie prüfen:
 2. **Leaky ReLU:** Es gilt $\phi'(z)^2 = 1$ für $z > 0$ (Wahrscheinlichkeit $1/2$) und der Wert beträgt $\alpha^2$ für $z < 0$ (Wahrscheinlichkeit $1/2$). Daraus folgen $\mathbb{E}[\phi'(z)^2] = \frac{1 + \alpha^2}{2}$ und $\tau^2 = \frac{2}{(1 + \alpha^2)n_{\textrm{in}}}$.
 
 <!--en:3e6d2b8c-->
-3. **Gewichte mit Anfangswert null:** Ist $\mathbf{W}^{(2)} = \mathbf{0}$, so gilt $\partial L / \partial \mathbf{H} = (\partial L / \partial \mathbf{O})\mathbf{W}^{(2)\top} = \mathbf{0}$ und daher $\partial L / \partial \mathbf{W}^{(1)} = \mathbf{0}$ für *alle* versteckten Einheiten im ersten Schritt, unabhängig von $\mathbf{b}^{(1)}$. Zufällige Gewichte sind entscheidend.
+3. **Gewichte mit Anfangswert null:** Ist $\mathbf{W}^{(2)} = \mathbf{0}$, so gilt $\partial L / \partial \mathbf{H} = (\partial L / \partial \mathbf{O})\mathbf{W}^{(2)\top} = \mathbf{0}$ und daher $\partial L / \partial \mathbf{W}^{(1)} = \mathbf{0}$ für *alle* versteckten Einheiten in Schritt 1, unabhängig von $\mathbf{b}^{(1)}$. Zufällige Gewichte sind entscheidend.
 
 <!--en:236a66ff-->
 ::: {.slide title="Zusammenfassung: Numerische Stabilität und Initialisierung"}

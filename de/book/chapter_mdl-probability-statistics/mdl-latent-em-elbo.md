@@ -173,7 +173,7 @@ Enthält ein Modell verborgene Variablen, so steht beim Logarithmieren der margi
 <!--en:141dc39e-->
 1. **K-means als Grenzfall.** Alle $K$ Komponenten eines Gauß-Mischmodells sollen gleiche Gewichte und dieselbe feste Varianz $\sigma^2$ haben, sodass Sie nur die Mittelwerte anpassen.
     1. Schreiben Sie die Zugehörigkeitswahrscheinlichkeiten $r_{ik}$ als Softmax-Funktion von $-(x_i-\mu_k)^2/(2\sigma^2)$ über $k$. Welche Größe spielt die Rolle der Softmax-Temperatur? Zeigen Sie, dass für $\sigma^2\to0$ die Zugehörigkeitswahrscheinlichkeit zum nächsten Mittelwert gegen $1$ geht, sofern dieser nächste Mittelwert eindeutig ist.
-    1. Zeigen Sie, dass der M-Schritt :eqref:`eq_mdl-gmm-mstep` dann jeden Mittelwert auf den Durchschnitt der ihm zugeordneten Punkte setzt. Zeigen Sie außerdem, dass die beiden Schritte zusammen $\sum_i (x_i-\mu_{z_i})^2$ nie erhöhen. Dabei bezeichnet $z_i$ die Komponente, die dem Punkt $i$ zugeordnet ist.
+    1. Zeigen Sie, dass der M-Schritt :eqref:`eq_mdl-gmm-mstep` dann jeden Mittelwert auf den Mittelwert der ihm zugeordneten Punkte setzt. Zeigen Sie außerdem, dass die beiden Schritte zusammen $\sum_i (x_i-\mu_{z_i})^2$ nie erhöhen. Dabei bezeichnet $z_i$ die Komponente, die dem Punkt $i$ zugeordnet ist.
     1. Beim symmetrischen Start aus dem Text beginnen beide Mittelwerte am selben Punkt. Wie verhält sich K-means bei einem solchen Start? Was folgt daraus für die Entscheidung zwischen gleich weit entfernten Zentren in einer Implementierung?
    :exlabel:`ex_mdl-latent-kmeans-limit`
 
@@ -443,7 +443,7 @@ Die Zerlegung $\log \text{Evidence} = \mathrm{ELBO}(q) + D_{\mathrm{KL}}(q \,\|\
 ::: {.slide title="Verständnisfragen zu latenten Variablen, EM und ELBO"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:7b469893-->
 1. **Entropiebonus der ELBO:** Bei $x = 0.5$ ist die wahre A-posteriori-Verteilung $(0.27, 0.73)$. Warum ergibt eine harte Zuordnung $q = (0, 1)$ einen größeren Abstand zur Log-Evidenz ($0.31$ Nat) als eine unentschiedene $50/50$-Zuordnung ($0.12$ Nat)?

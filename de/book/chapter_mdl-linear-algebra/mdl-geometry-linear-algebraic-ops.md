@@ -29,7 +29,7 @@ Wir können uns einen Vektor auf zwei Arten vorstellen, die einander ergänzen. 
 Deuten wir Vektoren als Richtungen, ist die Addition unmittelbar anschaulich. Wir folgen dem ersten Pfeil und von seiner Spitze aus dem zweiten, wie :numref:`fig_mdl-la-vector-add` zeigt.
 
 <!--en:32984767-->
-![Addition zweier Vektoren. Wir folgen dem ersten Pfeil und setzen am Ende des ersten den zweiten an.](../img/mdl-la-vector-add.svg)
+![Vektoraddition durch Aneinanderhängen: Dem ersten Pfeil folgt an seiner Spitze der zweite.](../img/mdl-la-vector-add.svg)
 
 <!--en:5e069ed1-->
 Die Subtraktion funktioniert ebenso. Wegen $\mathbf{u} = \mathbf{v} + (\mathbf{u}-\mathbf{v})$ ist die Differenz $\mathbf{u}-\mathbf{v}$ der Verschiebungspfeil, der vom Punkt $\mathbf{v}$ zum Punkt $\mathbf{u}$ führt.
@@ -53,7 +53,7 @@ Probieren wir für unser Vektorpaar $\mathbf{v} = (1, 3)$ und $\mathbf{w} = (2, 
 Diese Beziehung gilt in jeder Dimension.
 
 <!--en:f11f6e46-->
-**Satz (orthogonale Projektion).** *Sei $\mathbf{w} \neq \mathbf{0}$. Das Vielfache von $\mathbf{w}$, das $\mathbf{v}$ am nächsten liegt, ist*
+**Proposition (orthogonale Projektion).** *Sei $\mathbf{w} \neq \mathbf{0}$. Das Vielfache von $\mathbf{w}$, das $\mathbf{v}$ am nächsten liegt, ist*
 
 <!--en:b4cb8a0e-->
 *und für das Residuum $\mathbf{r} = \mathbf{v} - \operatorname{proj}_{\mathbf{w}}\mathbf{v}$ gilt $\mathbf{r}\cdot\mathbf{w} = 0$.*
@@ -89,7 +89,7 @@ In unserem Beispiel beträgt sie $5/\sqrt{5} = \sqrt{5}$, die Länge von $(2, 1)
 In $784$ Dimensionen gibt es keinen Winkelmesser. Hat der „Winkel zwischen zwei Bildern“ dort noch eine Bedeutung? Überraschenderweise liefert eine viel einfachere Frage die Antwort. Kann der Schatten eines Vektors länger sein als der Vektor selbst? Teil (a) von :numref:`fig_mdl-la-projection` zeigt, dass dies unmöglich ist. Der Schatten ist eine Kathete eines rechtwinkligen Dreiecks mit der Hypotenuse $\mathbf{v}$. Mit dem Satz von Pythagoras wird aus diesem Bild ein Beweis für jede Dimension.
 
 <!--en:20fd32c9-->
-**Satz (Cauchy-Schwarz-Ungleichung).** *Für alle Vektoren $\mathbf{v}, \mathbf{w}$ gilt*
+**Proposition (Cauchy-Schwarz-Ungleichung).** *Für alle Vektoren $\mathbf{v}, \mathbf{w}$ gilt*
 
 <!--en:c2873e0f-->
 *wobei Gleichheit genau dann gilt, wenn $\mathbf{v}$ und $\mathbf{w}$ kollinear sind (einer ist ein skalares Vielfaches des anderen).*
@@ -173,10 +173,10 @@ Ziehen wir die erste Gleichung von der zweiten ab, erhalten wir $2D = -6$, also 
 ![Die Methode der kleinsten Quadrate als Projektion. Die Messwerte $\mathbf{y}=(6, 0, 0)$ liegen außerhalb der Ebene der möglichen Geraden $C\mathbf{1}+D\mathbf{t}$. Der nächstgelegene Punkt in der Ebene ist $(5, 2, -1)$ (die Gerade $5-3t$). Das Residuum $(1, -2, 1)$ steht sowohl auf $\mathbf{1}$ als auch auf $\mathbf{t}$ senkrecht.](../img/mdl-la-least-squares.svg)
 
 <!--en:806b6db2-->
-Um das allgemeine Ergebnis zu formulieren und zu beweisen, wählen wir zweckmäßig eine Basis aus paarweise orthogonalen Vektoren der Länge eins. Eine Basis $\mathbf{q}_1, \ldots, \mathbf{q}_k$ eines Unterraums $S \subseteq \mathbb{R}^n$ heißt *orthonormal*, wenn für jeden Vektor $\|\mathbf{q}_i\| = 1$ und für verschiedene Vektoren $\mathbf{q}_i\cdot\mathbf{q}_j = 0$ gilt. Aus jedem endlichen Erzeugendensystem lässt sich eine solche Basis gewinnen. In :numref:`subsec_mdl-gram-schmidt` konstruieren wir sie allein durch Projektion auf Geraden. Schreiben wir die Basisvektoren als Spalten einer $n \times k$-Matrix $\mathbf{Q}$, nimmt die Orthonormalität die kompakte Form $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_k$ an. Denn der Eintrag $(i, j)$ von $\mathbf{Q}^\top\mathbf{Q}$ ist $\mathbf{q}_i\cdot\mathbf{q}_j$. In diesem Kapitel steht der Buchstabe $\mathbf{Q}$ stets für eine Matrix mit orthonormalen Spalten. Auf den folgenden Satz greifen wir im weiteren Verlauf des Kapitels am häufigsten zurück.
+Um das allgemeine Ergebnis zu formulieren und zu beweisen, wählen wir zweckmäßig eine Basis aus paarweise orthogonalen Vektoren der Länge eins. Eine Basis $\mathbf{q}_1, \ldots, \mathbf{q}_k$ eines Unterraums $S \subseteq \mathbb{R}^n$ heißt *orthonormal*, wenn für jeden Vektor $\|\mathbf{q}_i\| = 1$ und für verschiedene Vektoren $\mathbf{q}_i\cdot\mathbf{q}_j = 0$ gilt. Aus jedem endlichen Erzeugendensystem lässt sich eine solche Basis gewinnen. In :numref:`subsec_mdl-gram-schmidt` konstruieren wir sie allein durch Projektion auf Geraden. Schreiben wir die Basisvektoren als Spalten einer $n \times k$-Matrix $\mathbf{Q}$, nimmt die Orthonormalität die kompakte Form $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_k$ an. Denn der Eintrag $(i, j)$ von $\mathbf{Q}^\top\mathbf{Q}$ ist $\mathbf{q}_i\cdot\mathbf{q}_j$. In diesem Kapitel steht der Buchstabe $\mathbf{Q}$ stets für eine Matrix mit orthonormalen Spalten. Auf die folgende Proposition greifen wir im weiteren Verlauf des Kapitels am häufigsten zurück.
 
 <!--en:1065ae07-->
-**Satz (Projektion auf einen Unterraum).** *Die Matrix $\mathbf{Q}$ habe orthonormale Spalten, die $S$ aufspannen, und es sei $\mathbf{P} =
+**Proposition (Projektion auf einen Unterraum).** *Die Matrix $\mathbf{Q}$ habe orthonormale Spalten, die $S$ aufspannen, und es sei $\mathbf{P} =
 \mathbf{Q}\mathbf{Q}^\top$. Dann gilt für jedes $\mathbf{x} \in \mathbb{R}^n$:* (i) *Es gilt $\mathbf{P}\mathbf{x} \in S$, und das Residuum $\mathbf{x} -
 \mathbf{P}\mathbf{x}$ ist orthogonal zu jedem Vektor aus $S$.* (ii) *$\mathbf{P}\mathbf{x}$ ist der eindeutig bestimmte Punkt in $S$ mit dem kleinsten Abstand zu $\mathbf{x}$.* (iii) *Es gilt $\mathbf{P}^2 = \mathbf{P}$ und $\mathbf{P}^\top = \mathbf{P}$.*
 
@@ -200,7 +200,7 @@ Beide Teile der Eigenschaft (iii) haben eine klare geometrische Bedeutung. Nach 
 Unsere Ausgleichsgerade ist ein Beispiel für die *Methode der kleinsten Quadrate*. Das zugehörige Optimierungsproblem bildet den Kern der linearen Regression. Sei $\mathbf{A}$ eine Datenmatrix, deren Zeilen Beispiele und deren Spalten Merkmale darstellen, und sei $\mathbf{y}$ der Vektor der Zielwerte. Die Methode der kleinsten Quadrate sucht den Koeffizientenvektor $\mathbf{x}$, der den quadratischen Fehler minimiert:
 
 <!--en:2ea316d1-->
-Durchläuft $\mathbf{x}$ alle Koeffizientenvektoren, so durchläuft $\mathbf{A}\mathbf{x}$ den Spann der Spalten von $\mathbf{A}$, den sogenannten *Spaltenraum* $\operatorname{col}(\mathbf{A})$. Bei der Methode der kleinsten Quadrate suchen wir also den Punkt in $\operatorname{col}(\mathbf{A})$, der $\mathbf{y}$ am nächsten liegt. Nach unserem Projektionssatz ist das der Punkt, dessen Residuum $\mathbf{y} - \mathbf{A}\hat{\mathbf{x}}$ orthogonal zu jeder Spalte von $\mathbf{A}$ ist. Schreiben wir diese Orthogonalitätsbedingung als $\mathbf{A}^\top(\mathbf{y} - \mathbf{A}\hat{\mathbf{x}}) = \mathbf{0}$, erhalten wir die *Normalgleichungen*,
+Durchläuft $\mathbf{x}$ alle Koeffizientenvektoren, so durchläuft $\mathbf{A}\mathbf{x}$ den Spann der Spalten von $\mathbf{A}$, den sogenannten *Spaltenraum* $\operatorname{col}(\mathbf{A})$. Bei der Methode der kleinsten Quadrate suchen wir also den Punkt in $\operatorname{col}(\mathbf{A})$, der $\mathbf{y}$ am nächsten liegt. Nach unserer Proposition zur Projektion ist das der Punkt, dessen Residuum $\mathbf{y} - \mathbf{A}\hat{\mathbf{x}}$ orthogonal zu jeder Spalte von $\mathbf{A}$ ist. Schreiben wir diese Orthogonalitätsbedingung als $\mathbf{A}^\top(\mathbf{y} - \mathbf{A}\hat{\mathbf{x}}) = \mathbf{0}$, erhalten wir die *Normalgleichungen*,
 
 <!--en:24a0a268-->
 Das ist die Matrixform des $2 \times 2$-Systems, das wir von Hand gelöst haben. Für die Ausgleichsgerade liefert $\mathbf{A} = [\mathbf{1}\ \mathbf{t}]$ die Ausdrücke $\mathbf{A}^\top\mathbf{A} = \left(\begin{smallmatrix}3&3\\3&5\end{smallmatrix}\right)$ und $\mathbf{A}^\top\mathbf{y} = (6, 0)$. Sind die Spalten von $\mathbf{A}$ linear unabhängig, so ist $\mathbf{A}^\top\mathbf{A}$ invertierbar und die optimalen Koeffizienten $\hat{\mathbf{x}}$ sind eindeutig bestimmt. Selbst bei linear abhängigen Spalten bleibt der angepasste Vektor $\mathbf{A}\hat{\mathbf{x}}$ eindeutig, denn er ist weiterhin der nächstgelegene Punkt in $\operatorname{col}(\mathbf{A})$. Allerdings können dann mehrere Koeffizientenvektoren $\hat{\mathbf{x}}$ denselben Punkt liefern.
@@ -218,7 +218,7 @@ Bei einem so kleinen, gut konditionierten Problem stimmen beide Methoden vollst�
 ### Gram-Schmidt-Verfahren und QR-Zerlegung
 
 <!--en:96f1ccae-->
-Wie gewinnen wir eine Orthonormalbasis? Durch wiederholte Projektion. Bei zwei linear unabhängigen Vektoren behalten wir die Richtung des ersten bei. Vom zweiten ziehen wir seinen Schatten entlang des ersten ab. Nach unserem Projektionssatz steht der verbleibende Vektor senkrecht auf dem ersten.
+Wie gewinnen wir eine Orthonormalbasis? Durch wiederholte Projektion. Bei zwei linear unabhängigen Vektoren behalten wir die Richtung des ersten bei. Vom zweiten ziehen wir seinen Schatten entlang des ersten ab. Nach unserer Proposition zur Projektion steht der verbleibende Vektor senkrecht auf dem ersten.
 
 <!--en:792335e2-->
 Führen wir die Schritte für $\mathbf{a}_1 = (3, 4)$ und $\mathbf{a}_2 = (1, 0)$ aus. Normieren wir $\mathbf{a}_1$, erhalten wir $\mathbf{q}_1 = \mathbf{a}_1/5 = (0.6, 0.8)$. Der Schatten von $\mathbf{a}_2$ auf $\mathbf{q}_1$ ist $(\mathbf{q}_1\cdot\mathbf{a}_2)\,\mathbf{q}_1 = 0.6\,(0.6, 0.8) = (0.36, 0.48)$. Ziehen wir ihn ab, bleibt $(1, 0) - (0.36, 0.48) = (0.64, -0.48)$, ein Vektor der Länge $0.8$, der tatsächlich senkrecht auf $\mathbf{q}_1$ steht ($0.384 - 0.384 = 0$). Normieren wir diesen Rest, erhalten wir $\mathbf{q}_2 = (0.8, -0.6)$. Lesen wir die Schritte rückwärts, ergibt sich für jeden ursprünglichen Vektor eine Darstellung in der neuen Orthonormalbasis:
@@ -263,7 +263,7 @@ Dank dieser Skaleninvarianz ist die Kosinusähnlichkeit das Standardmaß für di
 Angenommen, wir wählen zwei Bilder oder zwei Einbettungen ohne inhaltlichen Zusammenhang. Welche Kosinusähnlichkeit ist allein durch Zufall zu erwarten? Ohne eine Baseline können wir nicht beurteilen, ob ein beobachteter Kosinus auffällig groß ist. Die einfachste Baseline liefert eine zufällige Richtung, die auf der Einheitssphäre gleichverteilt ist und daher keinen Bereich des Raums bevorzugt.
 
 <!--en:3b1a9ff9-->
-**Satz (nahezu orthogonale Zufallsrichtungen).** *Sei $\mathbf{u} \in
+**Proposition (nahezu orthogonale Zufallsrichtungen).** *Sei $\mathbf{u} \in
 \mathbb{R}^d$ ein fester Einheitsvektor. Wir ziehen $\mathbf{v}$ gleichverteilt von der Einheitssphäre in $\mathbb{R}^d$. Dann gilt für $\cos\theta = \mathbf{u}\cdot\mathbf{v}$*
 
 <!--en:fe1ec783-->
@@ -276,10 +276,10 @@ Der typische Kosinus zwischen zwei zufälligen Richtungen hat also die Größeno
 In niedrigen Dimensionen sieht die Verteilung ganz anders aus (:numref:`fig_mdl-la-cosine-highd`). In der Ebene ($d = 2$) ist der Winkel zwischen einer festen und einer zufälligen Richtung auf $[0, \pi]$ gleichverteilt. Eine Abweichung von höchstens $0.1$ Radiant vom rechten Winkel ist daher ebenso wahrscheinlich wie eine Abweichung von höchstens $0.1$ Radiant von der Kollinearität (jeweils etwa $6\%$). Die Werte des *Kosinus* häufen sich dagegen nahe $\pm 1$, weil $\cos\theta$ nahe $\theta = 0$ und $\theta = \pi$ flach verläuft. Die Wahrscheinlichkeit für $|\cos\theta| > 0.9$ beträgt etwa $0.29$, gegenüber nur $0.06$ für $|\cos\theta| < 0.1$. Für $d = 3$ ist der Kosinus auf $[-1, 1]$ gleichverteilt, ein klassisches Ergebnis, das schon Archimedes kannte. Ab $d = 4$ hat die Dichte ihr Maximum bei $0$. Bei $d = 10$ hat sie die Form einer Glocke der Breite $1/\sqrt{10} \approx 0.32$, bei $d = 1000$ die einer schmalen Spitze der Breite von ungefähr $0.03$.
 
 <!--en:bacff0e4-->
-![Histogramme des Kosinus zwischen unabhängigen zufälligen Einheitsvektoren für die Dimensionen $d = 2$, $10$ und $1000$. Bei $d = 2$ häufen sich die Kosinuswerte nahe $\pm 1$, obwohl der Winkel gleichverteilt ist. Bei $d = 10$ ergibt sich eine Glocke um $0$ und bei $d = 1000$ eine schmale Spitze der Breite $\approx 1/\sqrt{d}$, wie es der Satz vorhersagt.](../img/mdl-la-cosine-highd.svg)
+![Histogramme des Kosinus zwischen unabhängigen zufälligen Einheitsvektoren für die Dimensionen $d = 2$, $10$ und $1000$. Bei $d = 2$ häufen sich die Kosinuswerte nahe $\pm 1$, obwohl der Winkel gleichverteilt ist. Bei $d = 10$ ergibt sich eine Glocke um $0$ und bei $d = 1000$ eine schmale Spitze der Breite $\approx 1/\sqrt{d}$, wie es die Proposition vorhersagt.](../img/mdl-la-cosine-highd.svg)
 
 <!--en:3d0eff3b-->
-Prüfen wir diese isotrope Baseline für $d = 784$ durch eine Simulation. Da die Verteilung eines standardnormalen Zufallsvektors rotationsinvariant ist, liefert seine Normierung einen auf der Einheitssphäre gleichverteilten Vektor. In derselben Codezelle schätzen wir auch eine Varianz, die wir gleich für Attention brauchen, nämlich die Varianz von $\mathbf{q}\cdot\mathbf{k}$ für unabhängige standardnormale Zufallsvektoren in $64$ Dimensionen.
+Prüfen wir diese isotrope Baseline für $d = 784$ durch eine Simulation. Da die Verteilung eines standardnormalverteilten Zufallsvektors rotationsinvariant ist, liefert seine Normierung einen auf der Einheitssphäre gleichverteilten Vektor. In derselben Codezelle schätzen wir auch eine Varianz, die wir gleich für Attention brauchen, nämlich die Varianz von $\mathbf{q}\cdot\mathbf{k}$ für unabhängige standardnormalverteilte Zufallsvektoren in $64$ Dimensionen.
 
 <!--en:d5b6876d-->
 Die empirische Standardabweichung stimmt mit $1/\sqrt{784} \approx 0.036$ überein. Die Varianz des unnormierten Skalarprodukts liegt nahe bei $64$, der Dimension des Raums.
@@ -288,7 +288,7 @@ Die empirische Standardabweichung stimmt mit $1/\sqrt{784} \approx 0.036$ übere
 Reale Daten sind allerdings selten isotrop. Verhalten sich zwei Fashion-MNIST-Bilder ohne inhaltlichen Zusammenhang wie nahezu orthogonale Vektoren? Ziehen wir $5{,}000$ zufällige Paare von Testbildern und messen wir ihre Kosinuswerte, zunächst für die rohen Pixelwerte und dann nach Abzug des mittleren Trainingsbildes.
 
 <!--en:bdc7c618-->
-Die Abweichung ist deutlich. Für die Rohbilder beträgt der mittlere Kosinus etwa $0.6$ bei einer Standardabweichung von ungefähr $0.18$. Das liegt weit entfernt von $0 \pm 0.036$. Der Grund liegt in den nichtnegativen Pixelintensitäten. Alle Bilder liegen im selben positiven Orthanten von $\mathbb{R}^{784}$, sodass negative Skalarprodukte unmöglich sind. Nach Abzug des mittleren Bildes liegen die Kosinuswerte um $0$. Ihre Standardabweichung von etwa $0.34$ beträgt aber immer noch fast das Zehnfache des isotropen Werts. Nach unserem Satz entspricht eine Streuung von $0.34$ zufälligen Richtungen in nur acht oder neun Dimensionen ($1/0.34^2$ liegt zwischen $8$ und $9$). Gemessen an ihren Kosinuswerten verhalten sich die zentrierten Bilder wie eine Punktwolke in weniger als zehn Dimensionen statt in $784$. Darin erkennen wir bereits die Struktur mit niedrigem Rang, die wir in :numref:`sec_mdl-svd-low-rank` untersuchen. In der Praxis gilt ein Kosinus also erst dann als groß, wenn er sich deutlich von der Streuung unzusammenhängender Paare aus *demselben* Datensatz abhebt. Durch das Training eines Einbettungsmodells heben sich zusammengehörige Paare von diesem Hintergrund ab.
+Die Abweichung ist deutlich. Für die Rohbilder beträgt der mittlere Kosinus etwa $0.6$ bei einer Standardabweichung von ungefähr $0.18$. Das liegt weit entfernt von $0 \pm 0.036$. Der Grund liegt in den nichtnegativen Pixelintensitäten. Alle Bilder liegen im selben positiven Orthanten von $\mathbb{R}^{784}$, sodass negative Skalarprodukte unmöglich sind. Nach Abzug des mittleren Bildes liegen die Kosinuswerte um $0$. Ihre Standardabweichung von etwa $0.34$ beträgt aber immer noch fast das Zehnfache des isotropen Werts. Nach unserer Proposition entspricht eine Streuung von $0.34$ zufälligen Richtungen in nur acht oder neun Dimensionen ($1/0.34^2$ liegt zwischen $8$ und $9$). Gemessen an ihren Kosinuswerten verhalten sich die zentrierten Bilder wie eine Punktwolke in weniger als zehn Dimensionen statt in $784$. Darin erkennen wir bereits die Struktur mit niedrigem Rang, die wir in :numref:`sec_mdl-svd-low-rank` untersuchen. In der Praxis gilt ein Kosinus also erst dann als groß, wenn er sich deutlich von der Streuung unzusammenhängender Paare aus *demselben* Datensatz abhebt. Durch das Training eines Einbettungsmodells heben sich zusammengehörige Paare von diesem Hintergrund ab.
 
 <!--en:c078f0e2-->
 ### Größenordnung der Attention-Scores
@@ -388,7 +388,7 @@ Mit dem Skalarprodukt lassen sich Längen, Winkel und Projektionen aus der Ebene
 
 <!--en:2f3f25a5-->
 1. [code] **Kosinuswerte zwischen Zufallsvektoren.**
-    1. Ziehen Sie $1{,}000$ Paare unabhängiger zufälliger Einheitsvektoren in $d = 10{,}000$ Dimensionen, indem Sie standardnormale Zufallsvektoren normieren. Berechnen Sie den Kosinus für jedes Paar. Vergleichen Sie die empirische Standardabweichung mit der Vorhersage $1/\sqrt{d} = 0.01$ aus dem Satz über nahezu orthogonale Zufallsrichtungen. Geben Sie den größten beobachteten Betrag $|\cos\theta|$ an.
+    1. Ziehen Sie $1{,}000$ Paare unabhängiger zufälliger Einheitsvektoren in $d = 10{,}000$ Dimensionen, indem Sie standardnormalverteilte Zufallsvektoren normieren. Berechnen Sie den Kosinus für jedes Paar. Vergleichen Sie die empirische Standardabweichung mit der Vorhersage $1/\sqrt{d} = 0.01$ aus der Proposition über nahezu orthogonale Zufallsrichtungen. Geben Sie den größten beobachteten Betrag $|\cos\theta|$ an.
     1. Ein Retrieval-System vergleicht eine Abfrage mit $n$ Schlüsseln und gibt den Schlüssel mit dem größten Kosinus zurück. Modellieren Sie die Abfrage und die Schlüssel als unabhängige zufällige Einheitsvektoren in $d = 256$ Dimensionen. Berechnen Sie das Maximum der $n$ Kosinuswerte für $n = 10$, $10^3$ und $10^5$. Vergleichen Sie es mit $\sqrt{2\ln n / d}$, der Schätzung führender Ordnung für das Maximum von $n$ unabhängigen normalverteilten Zufallswerten mit Varianz $1/d$. Welchen Kosinus erreicht ein irrelevanter Schlüssel als bester Treffer unter $10^5$ Schlüsseln? Wie sollte der Schwellenwert, ab dem zwei Einbettungen als zusammengehörig gelten, mit $n$ und $d$ skalieren?
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-random-cosines`
 
@@ -441,16 +441,16 @@ Mit dem Skalarprodukt lassen sich Längen, Winkel und Projektionen aus der Ebene
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-packing-directions`
 
 <!--en:95b92a21-->
-[Diskussionen](https://d2l.discourse.group/t/410)
+[Diskussion](https://d2l.discourse.group/t/410)
 
 <!--en:c42dea04-->
-[Diskussionen](https://d2l.discourse.group/t/1084)
+[Diskussion](https://d2l.discourse.group/t/1084)
 
 <!--en:b4721c01-->
-[Diskussionen](https://d2l.discourse.group/t/1085)
+[Diskussion](https://d2l.discourse.group/t/1085)
 
 <!--en:b4721c01-2-->
-[Diskussionen](https://d2l.discourse.group/t/1085)
+[Diskussion](https://d2l.discourse.group/t/1085)
 
 <!--en:15467fc6-->
 Vektoren, Winkel und Projektionen<br>**Skalarprodukte · orthogonale Projektionen als Schatten · Cauchy-Schwarz-Ungleichung · Unterräume und QR-Zerlegung · Kosinuswerte in hohen Dimensionen · Hyperebenen**
@@ -465,10 +465,10 @@ Vektoren, Winkel und Projektionen<br>**Skalarprodukte · orthogonale Projektione
 - **Drei geometrische Operationen im maschinellen Lernen:** Modelle *vergleichen* Darstellungen (Ähnlichkeit), *passen* Vorhersagen an Zielwerte *an* (Projektion nach der Methode der kleinsten Quadrate) und *trennen* Klassen (Hyperebenen als Grenzen).
 
 <!--en:fa0bc20e-->
-- **Ein konkreter Test in $\mathbb{R}^{784}$:** Jedes $28 \times 28$ große Fashion-MNIST-Bild ist ein Punkt in einem $784$-dimensionalen Raum, den wir nicht zeichnen können.
+- **Ein konkreter Test in $\mathbb{R}^{784}$:** Jedes $28 \times 28$ große Fashion-MNIST-Bild ist ein Punkt in einem $784$-dimensionalen Raum, der sich nicht zeichnerisch darstellen lässt.
 
 <!--en:415ac22a-->
-- **Der einfachste Klassifikator:** Wir mitteln alle T-Shirt-Bilder und alle Hosenbilder im Trainingsdatensatz getrennt. Jedes Testbild ordnen wir dem näheren Klassenmittelwert zu. Dafür genügt ein Skalarprodukt, die **Testgenauigkeit beträgt $92\%$**.
+- **Der einfachste Klassifikator:** Mittelwert aller T-Shirt- und aller Hosenbilder im Trainingsdatensatz getrennt berechnen und jedes Testbild dem näheren Klassenmittelwert zuordnen – ein einziges Skalarprodukt genügt und erreicht **$92\%$ Testgenauigkeit**.
 
 <!--en:cd796efe-->
 ::: {.slide title="Vektoren als Punkte und als Verschiebungen"}
@@ -493,7 +493,7 @@ Vektoren, Winkel und Projektionen<br>**Skalarprodukte · orthogonale Projektione
 [Vektorgeometrie]{.kicker}
 
 <!--en:721efa3d-->
-- **Vektoraddition ($\mathbf{u} + \mathbf{v}$):** Um zwei Verschiebungen zu addieren, folgen wir erst dem Pfeil $\mathbf{u}$ und von seiner Spitze aus dem Pfeil $\mathbf{v}$.
+- **Vektoraddition ($\mathbf{u} + \mathbf{v}$):** In der Verschiebungsdeutung entspricht die Summe dem Weg entlang $\mathbf{u}$ und von dessen Spitze weiter entlang $\mathbf{v}$.
 
 <!--en:8ee882f2-->
 - **Vektorsubtraktion ($\mathbf{u} - \mathbf{v}$):** Wegen $\mathbf{u} = \mathbf{v} + (\mathbf{u} - \mathbf{v})$ ist die Differenz $\mathbf{u} - \mathbf{v}$ genau der Verschiebungspfeil vom Punkt $\mathbf{v}$ zum Punkt $\mathbf{u}$.
@@ -515,7 +515,7 @@ Vektoren, Winkel und Projektionen<br>**Skalarprodukte · orthogonale Projektione
   $$q(t) = \|\mathbf{v} - t\mathbf{w}\|^2 = \|\mathbf{w}\|^2 t^2 - 2(\mathbf{v}\cdot\mathbf{w})t + \|\mathbf{v}\|^2$$
 
 <!--en:eb149cb2-->
-- **Eindeutiges Minimum ($q'(t^\star) = 0$):** Aus $2\|\mathbf{w}\|^2 t - 2(\mathbf{v}\cdot\mathbf{w}) = 0$ folgt $t^\star = (\mathbf{v}\cdot\mathbf{w})/(\mathbf{w}\cdot\mathbf{w})$. Für unser Paar gilt $t^\star = 5/5 = 1$, mit Schatten $(2, 1)$ und Residuum $\mathbf{r} = (-1, 2)$.
+- **Eindeutiges Minimum ($q'(t^\star) = 0$):** Aus $2\|\mathbf{w}\|^2 t - 2(\mathbf{v}\cdot\mathbf{w}) = 0$ folgt $t^\star = (\mathbf{v}\cdot\mathbf{w})/(\mathbf{w}\cdot\mathbf{w})$. Für das Beispielpaar gilt $t^\star = 5/5 = 1$, mit Schatten $(2, 1)$ und Residuum $\mathbf{r} = (-1, 2)$.
 
 <!--en:aa1da602-->
 ::: {.slide title="Orthogonalität und der Satz von Pythagoras in jeder Dimension"}
@@ -542,7 +542,7 @@ Vektoren, Winkel und Projektionen<br>**Skalarprodukte · orthogonale Projektione
 - **Cauchy-Schwarz-Ungleichung:** Für alle $\mathbf{v}, \mathbf{w} \in \mathbb{R}^d$ gilt $|\mathbf{v}\cdot\mathbf{w}| \le \|\mathbf{v}\|\,\|\mathbf{w}\|$. Gleichheit gilt genau dann, wenn $\mathbf{v}$ und $\mathbf{w}$ kollinear sind.
 
 <!--en:c9875454-->
-- **Beweis in einer Zeile:** Wegen $\|\mathbf{r}\|^2 \ge 0$ dürfen wir das Längenquadrat des Residuums im Satz von Pythagoras weglassen und erhalten $\|\mathbf{v}\|^2 \ge \|\operatorname{proj}_{\mathbf{w}}\mathbf{v}\|^2 = (\mathbf{v}\cdot\mathbf{w})^2/\|\mathbf{w}\|^2$.
+- **Beweis in einer Zeile:** Weglassen von $\|\mathbf{r}\|^2 \ge 0$ im Satz von Pythagoras liefert unmittelbar $\|\mathbf{v}\|^2 \ge \|\operatorname{proj}_{\mathbf{w}}\mathbf{v}\|^2 = (\mathbf{v}\cdot\mathbf{w})^2/\|\mathbf{w}\|^2$.
 
 <!--en:56b84b5e-->
 - **Dreiecksungleichung:** Die Abschätzung $2\mathbf{v}\cdot\mathbf{w} \le 2\|\mathbf{v}\|\|\mathbf{w}\|$ liefert $\|\mathbf{v} + \mathbf{w}\| \le \|\mathbf{v}\| + \|\mathbf{w}\|$.
@@ -581,7 +581,7 @@ Vektoren, Winkel und Projektionen<br>**Skalarprodukte · orthogonale Projektione
 [Kleinste Quadrate]{.kicker}
 
 <!--en:acc27e82-->
-- **Unterraum der möglichen Anpassungen in $\mathbb{R}^3$:** Passen wir $C + Dt$ an die Werte $\mathbf{y} = (6, 0, 0)$ zu den Zeitpunkten $\mathbf{t} = (0, 1, 2)$ an, suchen wir den nächstgelegenen Vektor $C\mathbf{1} + D\mathbf{t}$ in der zweidimensionalen Ebene $S = \operatorname{span}(\mathbf{1}, \mathbf{t})$.
+- **Unterraum der möglichen Anpassungen in $\mathbb{R}^3$:** Die Anpassung von $C + Dt$ an $\mathbf{y} = (6, 0, 0)$ zu den Zeitpunkten $\mathbf{t} = (0, 1, 2)$ sucht den nächstgelegenen Vektor $C\mathbf{1} + D\mathbf{t}$ in der zweidimensionalen Ebene $S = \operatorname{span}(\mathbf{1}, \mathbf{t})$.
 
 <!--en:a3266051-->
 - **Orthogonalitätsgleichungen:** Das Residuum $\mathbf{r} = \mathbf{y} - C\mathbf{1} - D\mathbf{t}$ muss auf der gesamten Ebene $S$ senkrecht stehen, also auf beiden Basisvektoren. Daraus folgen $\mathbf{1}\cdot\mathbf{r} = 6 - 3C - 3D = 0$ und $\mathbf{t}\cdot\mathbf{r} = -3C - 5D = 0$:
@@ -630,7 +630,7 @@ Vektoren, Winkel und Projektionen<br>**Skalarprodukte · orthogonale Projektione
 - **Rechenbeispiel für ein $2 \times 2$-Paar:** $\mathbf{a}_1 = (3, 4) \implies \mathbf{q}_1 = (0.6, 0.8)$ und $\mathbf{a}_2 = (1, 0) \implies \mathbf{v}_2 = (0.64, -0.48) \implies \mathbf{q}_2 = (0.8, -0.6)$.
 
 <!--en:6da00f6f-->
-- **Obere Dreiecksform in $\mathbf{A} = \mathbf{Q}\mathbf{R}$:** Lesen wir die Schritte rückwärts, erhalten wir die Einträge $r_{ij} = \mathbf{q}_i\cdot\mathbf{a}_j$ für $i \le j$.
+- **Obere Dreiecksform in $\mathbf{A} = \mathbf{Q}\mathbf{R}$:** Auflösen nach den ursprünglichen Spalten liefert $r_{ij} = \mathbf{q}_i\cdot\mathbf{a}_j$ für $i \le j$.
 
 <!--en:286e457d-->
 ::: {.slide title="Gram-Schmidt von Hand und QR-Zerlegung nach Householder"}
@@ -639,7 +639,7 @@ Vektoren, Winkel und Projektionen<br>**Skalarprodukte · orthogonale Projektione
 [Orthonormalisierung]{.kicker}
 
 <!--en:7b10f373-->
-Vergleichen wir unser zweistufiges Gram-Schmidt-Verfahren mit `np.linalg.qr`, erhalten wir bis auf die Vorzeichen der Spalten dieselbe Orthonormalbasis:
+Der Vergleich des zweistufigen Gram-Schmidt-Verfahrens mit `np.linalg.qr` bestätigt bis auf Spaltenvorzeichen dieselbe Orthonormalbasis:
 
 <!--en:b997392c-->
 **Spiegelungen in der Gleitkommaarithmetik:** Numerische Bibliotheken berechnen $\mathbf{A} = \mathbf{Q}\mathbf{R}$ mit Householder-Spiegelungen. So bleibt die Orthogonalität selbst bei nahezu kollinearen Spalten bis auf Maschinengenauigkeit erhalten. Das klassische Gram-Schmidt-Verfahren arbeitet mit Subtraktionen.
@@ -666,7 +666,7 @@ Vergleichen wir unser zweistufiges Gram-Schmidt-Verfahren mit `np.linalg.qr`, er
 [Maßkonzentration]{.kicker}
 
 <!--en:4ad33aaa-->
-- **Isotrope Baseline:** Wir fixieren einen Einheitsvektor $\mathbf{u} \in \mathbb{R}^d$ und ziehen $\mathbf{v}$ gleichverteilt von der Einheitssphäre. Wegen der Rotationsinvarianz dürfen wir $\mathbf{u} = \mathbf{e}_1$ setzen, sodass $\cos\theta = v_1$ gilt.
+- **Isotrope Baseline:** Für einen festen Einheitsvektor $\mathbf{u} \in \mathbb{R}^d$ sei $\mathbf{v}$ gleichverteilt auf der Einheitssphäre gezogen. Wegen der Rotationsinvarianz genügt $\mathbf{u} = \mathbf{e}_1$, sodass $\cos\theta = v_1$ gilt.
 
 <!--en:6c0b2989-->
 - **Mittelwert und Varianz:** Aus der Vorzeichensymmetrie folgt $\mathbb{E}[\cos\theta] = \mathbb{E}[v_1] = 0$, aus der Koordinatensymmetrie und $\sum_{i=1}^d v_i^2 = 1$ folgt $d\,\mathbb{E}[v_1^2] = 1$:
@@ -730,7 +730,7 @@ Normierte standardnormale Zufallsvektoren bestätigen die Streuung von $1/\sqrt{
 - **Gleichung der Hyperebene:** In $\mathbb{R}^d$ beschreibt $\{\mathbf{x} : \mathbf{w}\cdot\mathbf{x} + b = 0\}$ mit Normalenvektor $\mathbf{w} \neq \mathbf{0}$ und Offset $b$ eine $(d-1)$-dimensionale ebene Fläche, die den Raum in zwei Halbräume teilt ($\gtrless 0$).
 
 <!--en:c2267dda-->
-- **Vorzeichenbehafteter Abstand:** Wählen wir ein beliebiges $\mathbf{x}_0$ auf der Hyperebene ($\mathbf{w}\cdot\mathbf{x}_0 = -b$) und projizieren $\mathbf{x} - \mathbf{x}_0$ auf $\mathbf{w}$, erhalten wir:
+- **Vorzeichenbehafteter Abstand:** Für einen beliebigen Punkt $\mathbf{x}_0$ auf der Hyperebene ($\mathbf{w}\cdot\mathbf{x}_0 = -b$) liefert die Projektion von $\mathbf{x} - \mathbf{x}_0$ auf $\mathbf{w}$:
   $$\text{dist}(\mathbf{x}) = \frac{\mathbf{w}\cdot(\mathbf{x} - \mathbf{x}_0)}{\|\mathbf{w}\|} = \frac{\mathbf{w}\cdot\mathbf{x} + b}{\|\mathbf{w}\|}$$
 
 <!--en:09a59ef3-->
@@ -746,7 +746,7 @@ Normierte standardnormale Zufallsvektoren bestätigen die Streuung von $1/\sqrt{
 - **Wegfall des quadratischen Terms:** In $\|\mathbf{x} - \bar{\mathbf{x}}_1\|^2 < \|\mathbf{x} - \bar{\mathbf{x}}_0\|^2$ fällt $\|\mathbf{x}\|^2$ auf beiden Seiten weg.
 
 <!--en:5eb1a43a-->
-- **Mittelsenkrechte:** Mit dem Normalenvektor $\mathbf{w} = \bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_0$ und dem Offset $b = -\mathbf{w}\cdot\tfrac{1}{2}(\bar{\mathbf{x}}_0 + \bar{\mathbf{x}}_1)$ für die Grenze durch den Mittelpunkt erreichen wir bei T-Shirts und Hosen eine Genauigkeit von $92\%$.
+- **Mittelsenkrechte:** Normalenvektor $\mathbf{w} = \bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_0$ und Offset $b = -\mathbf{w}\cdot\tfrac{1}{2}(\bar{\mathbf{x}}_0 + \bar{\mathbf{x}}_1)$ der Grenze durch den Mittelpunkt erzielen bei T-Shirts gegen Hosen $92\%$ Genauigkeit.
 
 <!--en:5470f574-->
 ::: {.slide title="Histogramm der vorzeichenbehafteten Abstände und Überlappung der Klassen"}
@@ -803,7 +803,7 @@ Normierte standardnormale Zufallsvektoren bestätigen die Streuung von $1/\sqrt{
 ::: {.slide title="Zusammenfassung zu Vektoren, Winkeln und Projektionen"}
 
 <!--en:c5a222f8-->
-[Kernaussagen]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:f51ab8b6-->
 | Begriff | Mathematische Formel | Wesentliche Eigenschaft oder Rolle im Deep Learning |

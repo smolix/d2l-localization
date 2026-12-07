@@ -180,7 +180,7 @@ Die Kettenregel auf Berechnungsgraphen<br>**Gerichtete azyklische Abhängigkeits
 - **Gemeinsame Teilpfade:** Der Einfluss jedes Parameters aus einer frühen Schicht erreicht den skalaren Verlust $f$ über dieselben oberen Schichten.
 
 <!--en:72a78c07-->
-- **Backpropagation durch Ausklammern:** Die rückwärtige Gruppierung der Pfadsumme von $f$ aus macht jede nachgelagerte Ableitung für alle Eingaben nutzbar.
+- **Backpropagation durch Ausklammern:** Die rückwärtige Gruppierung der Kettenregel als Pfadsumme von $f$ aus macht jede nachgelagerte Ableitung für alle Eingaben nutzbar.
 
 <!--en:8eb9ca3e-->
 ::: {.slide title="Eine Funktion als Berechnungsgraph"}

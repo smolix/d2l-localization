@@ -146,7 +146,7 @@ Dabei bezeichnet $L(D)$ entweder den klassischen logistischen Verlust (`d2l.gan_
 | `RpGAN + R1 + R2` | relativistische Paarbildung | $\gamma = 10$ | 12 000 |
 
 <!--en:61fe43a0-->
-Der Vergleich der ersten beiden Varianten isoliert den Einfluss der Gradientenstrafe $R_1 + R_2$. Die Variante ohne Strafterme beenden wir nach 6000 Schritten, da der Kollaps schon deutlich früher eintritt. Der Vergleich der zweiten und dritten Variante isoliert den Einfluss des paarweisen Rankings. In Aufgabe :exref:`ex_dcgan-penalty-weight-resolution` untersuchen wir, wie $\gamma$ mit der Bildauflösung skaliert. Zwei gespeicherte Hilfsfunktionen unterstützen die Trainingsschleife: `sample_real` zieht zufällige Minibatches mit horizontalen Spiegelungen. `pair_stats` berechnet die Genauigkeit des paarweisen Rankings $\hat P(D(x) > D(x'))$ und das mittlere relativistische Ranggewicht $w_{\mathrm{Rp}} = \mathbb{E}[\sigma(D(x') - D(x))]$.
+Der Vergleich der ersten beiden Varianten isoliert den Einfluss der Gradientenstrafe $R_1 + R_2$. Die Variante ohne Strafterme beenden wir nach 6000 Schritten, da der Kollaps schon deutlich früher eintritt. Der Vergleich der zweiten und dritten Variante isoliert den Einfluss des paarweisen Rankings. In Übung :exref:`ex_dcgan-penalty-weight-resolution` untersuchen wir, wie $\gamma$ mit der Bildauflösung skaliert. Zwei gespeicherte Hilfsfunktionen unterstützen die Trainingsschleife: `sample_real` zieht zufällige Minibatches mit horizontalen Spiegelungen. `pair_stats` berechnet die Genauigkeit des paarweisen Rankings $\hat P(D(x) > D(x'))$ und das mittlere relativistische Ranggewicht $w_{\mathrm{Rp}} = \mathbb{E}[\sigma(D(x') - D(x))]$.
 
 <!--en:1360b763-->
 In JAX kompilieren wir zunächst `r3gan_step`. Damit fassen wir `d2l.critic_step` und `d2l.generator_step` für jede Trainingsiteration in einem einzigen JIT-kompilierten Aufruf zusammen:
@@ -179,7 +179,7 @@ Für den visuellen Vergleich der Sample-Qualität definieren wir zunächst die H
 Nun werten wir alle vier EMA-Generatoren – DCGAN und die drei Varianten ohne Normalisierung – mit denselben 64 latenten Vektoren `z_show` aus und ordnen ihre Ausgaben in $8 \times 8$-Rastern an:
 
 <!--en:ee7a24ce-->
-Ohne Batchnormalisierung oder Gradientenstrafen erleidet die Variante `NS` einen vollständigen Moduskollaps: Für alle 64 latenten Codes entsteht eine einheitlich graue Textur (siehe Aufgabe :exref:`ex_dcgan-rerun-arm-classic-loss`). Die zusätzliche Gradientenstrafe $R_1 + R_2$ verhindert den Kollaps in den Varianten `NS + R1 + R2` und `RpGAN + R1 + R2`. Sie erzeugen vielfältige, zentrierte Sprite-Silhouetten auf reinweißem Hintergrund.
+Ohne Batchnormalisierung oder Gradientenstrafen erleidet die Variante `NS` einen vollständigen Moduskollaps: Für alle 64 latenten Codes entsteht eine einheitlich graue Textur (siehe Übung :exref:`ex_dcgan-rerun-arm-classic-loss`). Die zusätzliche Gradientenstrafe $R_1 + R_2$ verhindert den Kollaps in den Varianten `NS + R1 + R2` und `RpGAN + R1 + R2`. Sie erzeugen vielfältige, zentrierte Sprite-Silhouetten auf reinweißem Hintergrund.
 
 <!--en:ae892e27-->
 ## Quantitative Bewertungsmaße
@@ -203,10 +203,10 @@ Einen vollständigen Kollaps erkennen wir leicht mit bloßem Auge. Um zwei funkt
    $$
    :eqlabel:`eq_gan_fid`
 
-   Die FID hängt nur von den ersten beiden Momenten der Merkmalsverteilung ab. Setzen wir die Stichprobenkovarianz in die Formel ein, hat der FID-Schätzer bei endlichem Stichprobenumfang eine positive Verzerrung der Ordnung $O(1/n)$ (Aufgabe :exref:`ex_dcgan-measure-finite-sample-bias`).
+   Die FID hängt nur von den ersten beiden Momenten der Merkmalsverteilung ab. Setzen wir die Stichprobenkovarianz in die Formel ein, hat der FID-Schätzer bei endlichem Stichprobenumfang eine positive Verzerrung der Ordnung $O(1/n)$ (Übung :exref:`ex_dcgan-measure-finite-sample-bias`).
 
 <!--en:1143fbfe-->
-2. Die **Kernel Inception Distance (KID)** :cite:`Binkowski.Sutherland.Arbel.ea.2018` schätzt das Quadrat der Maximum Mean Discrepancy erwartungstreu (`d2l.mmd2_unbiased`, :numref:`sec_gan_objectives`). Dazu verwendet sie den kubischen Polynom-Kernel $k(u, v) = (u^\top v / d + 1)^3$ und vergleicht damit die Merkmalsmomente bis zur dritten Ordnung (Aufgabe :exref:`ex_dcgan-moments-fid-kid`):
+2. Die **Kernel Inception Distance (KID)** :cite:`Binkowski.Sutherland.Arbel.ea.2018` schätzt das Quadrat der Maximum Mean Discrepancy erwartungstreu (`d2l.mmd2_unbiased`, :numref:`sec_gan_objectives`). Dazu verwendet sie den kubischen Polynom-Kernel $k(u, v) = (u^\top v / d + 1)^3$ und vergleicht damit die Merkmalsmomente bis zur dritten Ordnung (Übung :exref:`ex_dcgan-moments-fid-kid`):
 
    $$
    \begin{aligned}
@@ -222,7 +222,7 @@ Einen vollständigen Kollaps erkennen wir leicht mit bloßem Auge. Um zwei funkt
 ### Ein Netz zur Merkmalsextraktion
 
 <!--en:ccb9c3b6-->
-Gängige Benchmarks berechnen FID und KID mit 2048-dimensionalen Merkmalen eines auf ImageNet vortrainierten Inception-v3-Netzes oder mit selbstüberwacht erlernten DINOv2-Merkmalen :cite:`Stein.Cresswell.Hosseinzadeh.ea.2023,Oquab.Darcet.Moutakanni.ea.2024`. Damit dieses Notebook für sich allein lauffähig bleibt, trainieren wir einen kleinen CIFAR-10-Klassifikator aus 3 Blöcken, `d2l.FeatureCNN` (:numref:`subsec_utils_feature_cnn`), bei einer Auflösung von $32 \times 32$ für 15 Epochen. Seine vorletzte, 128-dimensionale Schicht dient als $\phi$. Dazu verkleinern wir die $64 \times 64$-Sprites auf $32 \times 32$ durch $2 \times 2$-Average-Pooling.
+Gängige Benchmarks berechnen FID und KID mit 2048-dimensionalen Merkmalen eines auf ImageNet vortrainierten Inception-v3-Netzes oder mit selbstüberwacht erlernten DINOv2-Merkmalen :cite:`Stein.Cresswell.Hosseinzadeh.ea.2023,Oquab.Darcet.Moutakanni.ea.2024`. Damit dieses Notebook für sich allein lauffähig bleibt, trainieren wir einen kleinen CIFAR-10-Klassifikator aus 3 Blöcken, `d2l.FeatureCNN` (:numref:`subsec_utils_feature_cnn`), bei einer Auflösung von $32 \times 32$ über 15 Epochen. Seine vorletzte, 128-dimensionale Schicht dient als $\phi$. Dazu verkleinern wir die $64 \times 64$-Sprites auf $32 \times 32$ durch $2 \times 2$-Average-Pooling.
 
 <!--en:450419b5-->
 Mit `batched` begrenzen wir den Speicherbedarf der Auswertung. Wir laden CIFAR-10, trainieren `d2l.FeatureCNN` mit der Auflösung $32 \times 32$ und zufälligen Verschiebungen um 4 Pixel und prüfen die Klassifikationsgenauigkeit auf dem Testdatensatz:
@@ -240,7 +240,7 @@ Die *Präzision* ist der Anteil der erzeugten Samples, die im geschätzten Träg
 ### Bewertung der Trainingsläufe
 
 <!--en:7ed020bf-->
-Wir vergleichen $n = 4{,}059$ Samples jedes Generators mit allen 4059 zurückgehaltenen Sprites. Die Samples erzeugen wir mit den gleitend gemittelten Gewichten. Für jeden Generator ziehen wir zweimal latente Codes. Die zweite Zeile zeigt also, wie stark sich ein Score ändert, wenn nur die Samples wechseln. Als Referenzwert vergleichen wir zwei disjunkte Mengen von je 4059 Trainingsbildern miteinander. Jeder gemessene Abstand beruht hier auf Schätzrauschen und bei der FD zusätzlich auf der Verzerrung durch den endlichen Stichprobenumfang. Da wir ein eigenes Netz zur Merkmalsextraktion verwenden, nennen wir die Maße FD und $\mathrm{MMD}^2$ statt FID und KID. Die Ergebnisse sind mit veröffentlichten Werten nicht vergleichbar, für die zudem zwölfmal so viele Samples verwendet werden. Das Basisnetz hat keine tanh-Ausgabeaktivierung. Deshalb begrenzen wir seine Ausgabewerte vor der Auswertung. Die letzten beiden Spalten geben an, welche Anteile der ursprünglichen Pixelwerte über $+1$ beziehungsweise unter $-1$ liegen.
+Wir vergleichen $n = 4{,}059$ Samples jedes Generators mit allen 4059 zurückgehaltenen Sprites. Die Samples erzeugen wir mit den gleitend gemittelten Gewichten. Für jeden Generator ziehen wir zweimal latente Codes. Die zweite Zeile zeigt also, wie stark sich ein Score ändert, wenn nur die Samples wechseln. Als Referenzwert vergleichen wir zwei disjunkte Mengen von je 4059 Trainingsbildern miteinander. Jeder gemessene Abstand beruht hier auf Schätzrauschen und beim FD zusätzlich auf der Verzerrung durch den endlichen Stichprobenumfang. Da wir ein eigenes Netz zur Merkmalsextraktion verwenden, nennen wir die Maße FD und $\mathrm{MMD}^2$ statt FID und KID. Die Ergebnisse sind mit veröffentlichten Werten nicht vergleichbar, für die zudem zwölfmal so viele Samples verwendet werden. Das Basisnetz hat keine tanh-Ausgabeaktivierung. Deshalb begrenzen wir seine Ausgabewerte vor der Auswertung. Die letzten beiden Spalten geben an, welche Anteile der ursprünglichen Pixelwerte über $+1$ beziehungsweise unter $-1$ liegen.
 
 <!--en:d3c3cc72-->
 Für jeden Generator vergleichen wir die Merkmalsvektoren seiner Bilder mit denen der zurückgehaltenen Sprites. Die erste Zeile enthält den Referenzwert aus zwei echten Stichproben.
@@ -249,13 +249,13 @@ Für jeden Generator vergleichen wir die Merkmalsvektoren seiner Bilder mit dene
 Aus der Tabelle lassen sich mehrere Schlüsse ziehen:
 
 <!--en:4e846ab4-->
-1. **Referenzwert für zwei echte Stichproben:** Für zwei disjunkte Mengen von je $4{,}059$ echten Sprites erhalten wir $\text{FD} \approx 0.2$ (aufgrund der Verzerrung durch die Kovarianzschätzung bei endlicher Stichprobe), $\widehat{\mathrm{MMD}}^2 \approx 0.000$ sowie eine Präzision und eine Trefferquote von jeweils $0.95$. Eine zweite Ziehung der latenten Codes verändert die FD um $\leq 0.2$.
+1. **Referenzwert für zwei echte Stichproben:** Für zwei disjunkte Mengen von je $4{,}059$ echten Sprites erhalten wir $\text{FD} \approx 0.2$ (aufgrund der Verzerrung durch die Kovarianzschätzung bei endlicher Stichprobe), $\widehat{\mathrm{MMD}}^2 \approx 0.000$ sowie eine Präzision und eine Trefferquote von jeweils $0.95$. Eine zweite Ziehung der latenten Codes verändert den FD um $\leq 0.2$.
 
 <!--en:2caff9c3-->
-2. **Kollaps und Training mit Straftermen:** Die kollabierte Variante `NS` ohne Strafterme erreicht $\text{FD} \approx 64\text{--}72$ bei $\text{recall} = 0.00$ und $\text{precision} \leq 0.07$. Mit $R_1 + R_2$ sinkt die FD um eine Größenordnung (auf $\sim 3.5\text{--}5.5$), die Präzision steigt auf $\sim 0.35\text{--}0.4$ und die Trefferquote auf $\sim 0.4$.
+2. **Kollaps und Training mit Straftermen:** Die kollabierte Variante `NS` ohne Strafterme erreicht $\text{FD} \approx 64\text{--}72$ bei $\text{recall} = 0.00$ und $\text{precision} \leq 0.07$. Mit $R_1 + R_2$ sinkt der FD um eine Größenordnung (auf $\sim 3.5\text{--}5.5$), die Präzision steigt auf $\sim 0.35\text{--}0.4$ und die Trefferquote auf $\sim 0.4$.
 
 <!--en:9afe1c5e-->
-3. **Einfluss des Merkmalsraums (DCGAN und Basisnetz mit Straftermen):** Bei $64 \times 64$ erzeugt das Basisnetz mit Straftermen sauberere Konturen und weiße Hintergründe. Dennoch erreicht das DCGAN von 2015 eine niedrigere FD ($\sim 2$) und einen niedrigeren Wert für $\widehat{\mathrm{MMD}}^2$. Der Grund liegt in den Merkmalen unseres CIFAR-10-Klassifikators bei $32 \times 32$: Das $2 \times 2$-Downsampling glättet die hochfrequenten Flecken der DCGAN-Bilder. Maße im Merkmalsraum spiegeln immer die Invarianz und Auflösung des Netzes wider, das die Merkmale extrahiert.
+3. **Einfluss des Merkmalsraums (DCGAN und Basisnetz mit Straftermen):** Bei $64 \times 64$ erzeugt das Basisnetz mit Straftermen sauberere Konturen und weiße Hintergründe. Dennoch erreicht das DCGAN von 2015 einen niedrigeren FD ($\sim 2$) und einen niedrigeren Wert für $\widehat{\mathrm{MMD}}^2$. Der Grund liegt in den Merkmalen unseres CIFAR-10-Klassifikators bei $32 \times 32$: Das $2 \times 2$-Downsampling glättet die hochfrequenten Flecken der DCGAN-Bilder. Maße im Merkmalsraum spiegeln immer die Invarianz und Auflösung des Netzes wider, das die Merkmale extrahiert.
 
 <!--en:ee96e2fa-->
 ## Interpolation im latenten Raum und Überanpassung des Kritikers
@@ -273,13 +273,13 @@ Die Bilder aus den interpolierten latenten Codes erreichen dieselbe Präzision i
 ### Überanpassung des Kritikers und Augmentierung ohne Durchschlagen auf den Generator
 
 <!--en:42f4e159-->
-Mit $1.6\text{M}$ Parametern und $36{,}538$ Trainings-Sprites sieht der Kritiker jedes Trainingsbild in 12 000 Schritten etwa 20-mal. Bei den Kritikern mit Straftermen unterscheiden sich die Scores für Trainingsbilder und zurückgehaltene Bilder nur wenig ($+0.02$ bis $+0.05$ gegenüber einem Abstand von $\sim 0.7$ zwischen echten und erzeugten Bildern, siehe Aufgabe :exref:`ex_dcgan-scale-free-overfitting-statistic`). Bei kleineren Datensätzen oder längeren Läufen kann sich die FID jedoch verschlechtern, wenn der Diskriminator Trainingsbilder auswendig lernt :cite:`Karras.Aittala.Hellsten.ea.2020`. Die gängigen Gegenmaßnahmen, Adaptive Discriminator Augmentation (ADA, :citet:`Karras.Aittala.Hellsten.ea.2020`) und DiffAugment :cite:`Zhao.Liu.Lin.ea.2020`, wenden innerhalb des Gradientenpfads invertierbare Augmentierungen auf echte und erzeugte Bilder an. Diese Augmentierungen *schlagen nicht auf den Generator durch* (non-leaking). Augmentieren wir hingegen nur echte Bilder, wie bei unseren horizontalen Spiegelungen, lernt der Generator die augmentierte Verteilung (Aufgabe :exref:`ex_dcgan-augmentation-leaks`).
+Mit $1.6\text{M}$ Parametern und $36{,}538$ Trainings-Sprites sieht der Kritiker jedes Trainingsbild in 12 000 Schritten etwa 20-mal. Bei den Kritikern mit Straftermen unterscheiden sich die Scores für Trainingsbilder und zurückgehaltene Bilder nur wenig ($+0.02$ bis $+0.05$ gegenüber einem Abstand von $\sim 0.7$ zwischen echten und erzeugten Bildern, siehe Übung :exref:`ex_dcgan-scale-free-overfitting-statistic`). Bei kleineren Datensätzen oder längeren Läufen kann sich die FID jedoch verschlechtern, wenn der Diskriminator Trainingsbilder auswendig lernt :cite:`Karras.Aittala.Hellsten.ea.2020`. Die gängigen Gegenmaßnahmen, Adaptive Discriminator Augmentation (ADA, :citet:`Karras.Aittala.Hellsten.ea.2020`) und DiffAugment :cite:`Zhao.Liu.Lin.ea.2020`, wenden innerhalb des Gradientenpfads invertierbare Augmentierungen auf echte und erzeugte Bilder an. Diese Augmentierungen *schlagen nicht auf den Generator durch* (non-leaking). Augmentieren wir hingegen nur echte Bilder, wie bei unseren horizontalen Spiegelungen, lernt der Generator die augmentierte Verteilung (Übung :exref:`ex_dcgan-augmentation-leaks`).
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
 
 <!--en:c913f398-->
-DCGAN stabilisiert das adversariale Training konvolutionärer Netze mit dem klassischen logistischen Verlust durch transponierte Faltungen und Faltungen mit Stride, Batchnormalisierung, kleine Anfangsgewichte ($\sigma = 0.02$) und Adam mit $\beta_1 = 0.5$. Ohne Batchnormalisierung und stabilisierende Architekturelemente kollabiert der Generator beim Training mit dem logistischen Verlust ohne Strafterme vollständig. Um null zentrierte Gradientenstrafterme ($R_1 + R_2$) dämpfen die Gradienten des Kritikers um zwei Größenordnungen. Damit lässt sich ein minimalistisches Basisnetz mit bilinearem Resampling zuverlässig trainieren. Der exponentielle gleitende Mittelwert der Generatorgewichte dämpft die Minimax-Oszillationen zusätzlich, sofern wir bei vorhandener Batchnormalisierung deren gleitende Statistiken neu kalibrieren. Für die quantitative Bildbewertung vergleichen wir schließlich die Punktwolken echter und erzeugter Merkmalsvektoren mithilfe von Fréchet-Distanz (:eqref:`eq_gan_fid`), Kernel Inception Distance (:eqref:`eq_gan_kid`) sowie $K$-NN-Präzision und -Trefferquote. Als Referenz für den endlichen Stichprobenumfang dient dabei stets der Vergleich zweier echter Stichproben.
+DCGAN stabilisiert das adversariale Training konvolutionärer Netze mit dem klassischen logistischen Verlust durch transponierte Faltungen und Faltungen mit Stride, Batchnormalisierung, kleine Anfangsgewichte ($\sigma = 0.02$) und Adam mit $\beta_1 = 0.5$. Ohne Batchnormalisierung und stabilisierende Architekturelemente kollabiert der Generator beim Training mit dem logistischen Verlust ohne Strafterme vollständig. Um null zentrierte Gradientenstrafterme ($R_1 + R_2$) dämpfen die Gradienten des Kritikers um zwei Größenordnungen. Damit lässt sich ein minimalistisches Basisnetz mit bilinearem Resampling zuverlässig trainieren. Der exponentielle gleitende Mittelwert der Generatorgewichte dämpft die Minimax-Oszillationen zusätzlich, sofern wir bei vorhandener Batchnormalisierung deren gleitende Statistiken neu kalibrieren. Für die quantitative Bildbewertung vergleichen wir schließlich die Punktwolken echter und erzeugter Merkmalsvektoren mithilfe von Fréchet-Abstand (:eqref:`eq_gan_fid`), Kernel Inception Distance (:eqref:`eq_gan_kid`) sowie $K$-NN-Präzision und -Trefferquote. Als Referenz für den endlichen Stichprobenumfang dient dabei stets der Vergleich zweier echter Stichproben.
 
 <!--en:2294243a-->
 ## Übungen
@@ -308,9 +308,9 @@ DCGAN stabilisiert das adversariale Training konvolutionärer Netze mit dem klas
 
 <!--en:9cc0a1eb-->
 1. [code] **Verzerrung bei endlichen Stichproben: FID und KID im Vergleich.**
-    1. Berechnen Sie die FD und $\widehat{\mathrm{MMD}}^2$ zwischen zwei disjunkten Mengen von je $n$ echten Trainings-Sprites. Verwenden Sie für $n \in \{250, 500, 1000, 2000, 4059\}$ jeweils fünf zufällige Aufteilungen.
-    1. Passen Sie eine lineare Regression der FD auf $1/n$ an und extrapolieren Sie auf $1/n \to 0$ (:citet:`Chong.Forsyth.2020`). Wie groß ist die Verzerrung durch die endliche Stichprobe bei $n = 500$ und $n = 4{,}059$?
-    1. Wiederholen Sie die lineare Anpassung in Abhängigkeit von $1/n$ für den Generator `RpGAN + R1 + R2` im Vergleich mit zurückgehaltenen Sprites. Die Steigung bezüglich $1/n$ hängt von der Merkmalskovarianz des Generators ab. Erklären Sie damit, wie die Verzerrung bei kleinem $n$ die Rangfolge zweier Generatoren umkehren kann.
+    1. Berechnen Sie den FD und $\widehat{\mathrm{MMD}}^2$ zwischen zwei disjunkten Mengen von je $n$ echten Trainings-Sprites. Verwenden Sie für $n \in \{250, 500, 1000, 2000, 4059\}$ jeweils fünf zufällige Aufteilungen.
+    1. Passen Sie eine lineare Regression des FD auf $1/n$ an und extrapolieren Sie auf $1/n \to 0$ (:citet:`Chong.Forsyth.2020`). Wie groß ist die Verzerrung durch die endliche Stichprobe bei $n = 500$ und $n = 4{,}059$?
+    1. Wiederholen Sie die lineare Anpassung in Abhängigkeit von $1/n$ für den Generator `RpGAN + R1 + R2` im Vergleich mit zurückgehaltenen Sprites. Die Steigung in $1/n$ hängt von der Merkmalskovarianz des Generators ab. Erklären Sie damit, wie die Verzerrung bei kleinem $n$ die Rangfolge zweier Generatoren umkehren kann.
    :exlabel:`ex_dcgan-measure-finite-sample-bias`
 
 <!--en:8021cfc2-->
@@ -336,7 +336,7 @@ DCGAN stabilisiert das adversariale Training konvolutionärer Netze mit dem klas
    :exlabel:`ex_dcgan-augmentation-leaks`
 
 <!--en:0168d7f7-->
-[Diskussionen](https://d2l.discourse.group/t/36812)
+[Diskussion](https://d2l.discourse.group/t/36812)
 
 <!--en:2f3e9583-->
 Tiefe konvolutionäre GANs und Stabilisierung durch die Architektur<br>**transponierte Faltungen · DCGAN-Konventionen · EMA und Neukalibrierung von BatchNorm · R3GAN-Basisnetz ohne Normalisierung · FID, KID, Präzision und Trefferquote**
@@ -405,7 +405,7 @@ Radford, Metz und Chintala (2015) stabilisierten den nicht sättigenden logistis
 Initialisierung bei DCGAN: Faltungskerne aus $\mathcal{N}(0, 0.02^2)$, BatchNorm-Skalierungsfaktoren aus $\mathcal{N}(1, 0.02^2)$ und gleitende Mittelwerte mit Abklingfaktor $0.9$:
 
 <!--en:0a270180-->
-::: {.slide title="Implementierung der Generator- und Kritikerblöcke von DCGAN (Forts.)" only="jax"}
+::: {.slide title="Implementierung der Generator- und Kritikerblöcke von DCGAN (Fortsetzung)" only="jax"}
 
 <!--en:5a2cf839-3-->
 [Aufbau des Codes]{.kicker}
@@ -457,7 +457,7 @@ Die Iterierten des Minimax-Gradientenverfahrens kreisen um das Gleichgewicht (§
 - **Fehlerquelle: veraltete BatchNorm-Statistiken:** Die vom aktuellen Netz kopierten Puffer für gleitende Mittelwerte und Varianzen passen nicht zu den gemittelten Gewichten $\bar{\theta}$. Nach dem Training kalibrieren $100$ neue Vorwärtsdurchläufe mit je einem Batch im Modus `train()` ($0.9^{100} \approx 3 \times 10^{-5}$) die BatchNorm-Puffer für $\bar{\theta}$ neu.
 
 <!--en:b432368a-->
-::: {.slide title="EMA der Gewichte und Neukalibrierung von BatchNorm (Forts.)" only="jax"}
+::: {.slide title="EMA der Gewichte und Neukalibrierung von BatchNorm (Fortsetzung)" only="jax"}
 
 <!--en:b5f00f5b-3-->
 [Dämpfung der Kreisbewegung]{.kicker}
@@ -631,16 +631,16 @@ Grundlage sind die 128-dimensionalen Merkmale des CIFAR-10-Klassifikators `Featu
 - **1. Referenzwert für zwei echte Stichproben:** Zwei disjunkte Mengen echter Bilder ergeben $\mathrm{FD} \approx 0.18$ (Verzerrung durch die Kovarianzschätzung bei endlicher Stichprobe), $\widehat{\mathrm{MMD}}^2 \approx 0.000$ sowie Präzision und Trefferquote von jeweils $0.95$.
 
 <!--en:b563e641-->
-::: {.slide title="Bewertung der Läufe im Vergleich mit zwei echten Stichproben (Forts.)"}
+::: {.slide title="Bewertung der Läufe im Vergleich mit zwei echten Stichproben (Fortsetzung)"}
 
 <!--en:8ac029fe-2-->
 [Bewertung von 4059 Sprites]{.kicker}
 
 <!--en:335de6ba-->
-- **2. Kollaps und Varianten mit Straftermen:** Ohne Strafterme erreicht `NS` die Werte $\mathrm{FD} \approx 64\text{--}72$ und $\mathrm{recall} = 0.00$. Mit $R_1 + R_2$ sinkt die FD auf ein Zehntel ($\sim 3.5\text{--}5.5$), die Präzision steigt wieder auf $\sim 0.35\text{--}0.4$ und die Trefferquote auf $\sim 0.4$.
+- **2. Kollaps und Varianten mit Straftermen:** Ohne Strafterme erreicht `NS` die Werte $\mathrm{FD} \approx 64\text{--}72$ und $\mathrm{recall} = 0.00$. Mit $R_1 + R_2$ sinkt der FD auf ein Zehntel ($\sim 3.5\text{--}5.5$), die Präzision steigt wieder auf $\sim 0.35\text{--}0.4$ und die Trefferquote auf $\sim 0.4$.
 
 <!--en:2da0588a-->
-- **3. Invarianz des Netzes zur Merkmalsextraktion:** Das $2 \times 2$-Pooling auf die Auflösung $32 \times 32$ für `FeatureCNN` glättet die hochfrequenten Flecken von DCGAN. Daher erreicht DCGAN die niedrigste FD ($\sim 2.0$), obwohl die Bilder bei $64 \times 64$ fleckiger aussehen.
+- **3. Invarianz des Netzes zur Merkmalsextraktion:** Das $2 \times 2$-Pooling auf die Auflösung $32 \times 32$ für `FeatureCNN` glättet die hochfrequenten Flecken von DCGAN. Daher erreicht DCGAN den niedrigsten FD ($\sim 2.0$), obwohl die Bilder bei $64 \times 64$ fleckiger aussehen.
 
 <!--en:db5473ce-->
 ::: {.slide title="Interpolation im latenten Raum und pixelweise Überblendungen"}
@@ -676,7 +676,7 @@ Lernt `RpGAN + R1 + R2` eine glatte Bildmannigfaltigkeit oder lernt der Generato
 ::: {.slide title="Verständnisfragen: Faltungen, Bewertungsmaße und Spiegelungen"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:8bc0297f-->
 Fragen zu konvolutionären GAN-Architekturen und Bewertungsmaßen:
@@ -697,10 +697,10 @@ Fragen zu konvolutionären GAN-Architekturen und Bewertungsmaßen:
 2. **Generator A** hat eine hohe Präzision, aber eine Trefferquote nahe null. Er leidet unter **Moduskollaps** und erzeugt realistische Samples aus nur einem oder wenigen Modi. **Generator B** hat eine geringe Präzision, aber eine hohe Trefferquote. Er deckt den Träger der Datenverteilung breit ab, erzeugt jedoch viele **Ausreißerbilder mit geringer Bildtreue oder starkem Rauschen**.
 
 <!--en:ffd482b1-->
-::: {.slide title="Verständnisfragen: Faltungen, Bewertungsmaße und Spiegelungen (Forts.)"}
+::: {.slide title="Verständnisfragen: Faltungen, Bewertungsmaße und Spiegelungen (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:1d3a1a7c-->
 3. **Horizontale Spiegelungen, die auf den Generator durchschlagen:** Ein Anteil $\alpha$ der echten Sprites blickt nach links und hat kein rechtsgewandtes Gegenstück. Alle übrigen Sprites sind spiegelsymmetrisch. Nur echte Trainingsbilder werden mit Wahrscheinlichkeit $\frac{1}{2}$ gespiegelt. Welcher Anteil der Samples eines optimalen Generators blickt dann nach rechts?

@@ -2,7 +2,7 @@
 # Implementierung der Softmax-Regression
 
 <!--en:263d3f8d-->
-In :numref:`chap_regression` haben wir die lineare Regression auf zwei Arten implementiert, einmal von Grund auf und einmal in kompakter Form. Nun gehen wir für die Softmax-Regression auf Fashion-MNIST ebenso vor. Ausgehend von Tensoren implementieren wir die zeilenweise Softmax-Funktion, den vektorisierten Kreuzentropieverlust (cross-entropy loss) und die Parameter von `SoftmaxRegressionScratch` ($\mathbf{W} \in \mathbb{R}^{784 \times 10}, \mathbf{b} \in \mathbb{R}^{10}$). Dazu definieren wir die wiederverwendbare Basisklasse `Classifier(d2l.Module)`. Wir trainieren das Modell bis zu einer Validierungsgenauigkeit (validation accuracy) von etwa $83\%$. An seiner $10 \times 10$-Konfusionsmatrix (confusion matrix) und seinen $28 \times 28$-Gewichtsschablonen sehen wir, was das lineare Modell gelernt hat. In :numref:`sec_softmax_concise` ersetzen wir die manuell verwalteten Tensoren durch eine eingebaute lineare Schicht. Statt die Wahrscheinlichkeiten nach unten zu begrenzen, berechnen wir den Kreuzentropieverlust mit der verschobenen *Log-Sum-Exp*-Formel direkt aus den unnormalisierten Logits. Damit vermeiden wir sowohl Gleitkommaüberläufe (overflow) als auch Gleitkommaunterläufe (underflow).
+In :numref:`chap_regression` haben wir die lineare Regression auf zwei Arten implementiert, einmal von Grund auf und einmal in kompakter Form. Nun gehen wir für die Softmax-Regression auf Fashion-MNIST ebenso vor. Ausgehend von Tensoren implementieren wir die zeilenweise Softmax-Funktion, den vektorisierten Kreuzentropieverlust (cross-entropy loss) und die Parameter von `SoftmaxRegressionScratch` ($\mathbf{W} \in \mathbb{R}^{784 \times 10}, \mathbf{b} \in \mathbb{R}^{10}$). Dazu definieren wir die wiederverwendbare Basisklasse `Classifier(d2l.Module)`. Wir trainieren das Modell bis zu einer Validierungsgenauigkeit (validation accuracy) von etwa $83\%$. An seiner $10 \times 10$-Konfusionsmatrix und seinen $28 \times 28$-Gewichtsschablonen sehen wir, was das lineare Modell gelernt hat. In :numref:`sec_softmax_concise` ersetzen wir die manuell verwalteten Tensoren durch eine eingebaute lineare Schicht. Statt die Wahrscheinlichkeiten nach unten zu begrenzen, berechnen wir den Kreuzentropieverlust mit der verschobenen *Log-Sum-Exp*-Formel direkt aus den unnormalisierten Logits. Damit vermeiden wir sowohl Gleitkommaüberläufe (overflow) als auch Gleitkommaunterläufe (underflow).
 
 <!--en:bbc94b68-->
 ## Die Softmax-Funktion
@@ -23,13 +23,13 @@ Prüfen wir `softmax` anhand zweier Zeilen: Die erste enthält die Logits $(1.0,
 ### Überlauf
 
 <!--en:eefbb4e0-->
-Warum sollten Sie diese drei Zeilen für `softmax` nie in einem Produktivsystem einsetzen? Im 32-Bit-Gleitkommaformat (`float32`) liegt die größte darstellbare Zahl bei etwa $3.4 \times 10^{38}$. Daher läuft $\exp(o)$ über und ergibt `inf`, sobald $o > 88.7$ gilt. Übergeben wir `softmax` die Logits $(1000, 0, 0)$, so ergibt $\infty / \infty$ den Wert `NaN`, obwohl die tatsächliche Wahrscheinlichkeitsverteilung bis auf Maschinengenauigkeit $(1, 0, 0)$ beträgt.
+Warum sollten Sie diese drei Zeilen für `softmax` nie in einem Produktivsystem einsetzen? Im 32-Bit-Gleitkommaformat (`float32`) liegt die größte darstellbare Zahl bei etwa $3.4 \times 10^{38}$. Daher führt $\exp(o)$ zu einem Überlauf mit dem Ergebnis `inf`, sobald $o > 88.7$ gilt. Übergeben wir `softmax` die Logits $(1000, 0, 0)$, so ergibt $\infty / \infty$ den Wert `NaN`, obwohl die tatsächliche Wahrscheinlichkeitsverteilung bis auf Maschinengenauigkeit $(1, 0, 0)$ beträgt.
 
 <!--en:ce8434c9-->
 Wie wir in :numref:`sec_softmax` bewiesen haben, ändert sich das Ergebnis der Softmax-Funktion nicht, wenn wir alle Logits einer Zeile um dieselbe Konstante verschieben. Ziehen wir vor dem Exponenzieren das Zeilenmaximum $o_{\max} = \max_k o_k$ ab, so ist jeder Exponent $o_j - o_{\max}$ nun $\leq 0$, der größte sogar genau $0$. Damit ist ein Überlauf ausgeschlossen. Die eingebaute Softmax-Funktion jedes Frameworks verwendet intern diese Verschiebung:
 
 <!--en:6114b4ad-->
-Beim folgenden Training unserer eigenen Implementierung auf Fashion-MNIST liegen die Pixelwerte in $[0, 1]$ und die Gewichte bleiben klein. Daher läuft `softmax` beim Training nicht über. Bei stark negativen Logits schützt die Verschiebung allein jedoch nicht vor einem *Unterlauf* (in float32 gilt $\exp(-200) = 0.0$, sodass $\log 0$ den Wert $-\infty$ ergibt). In :numref:`sec_softmax_concise` beseitigen wir beide Gefahren, indem wir die Softmax-Funktion und den Logarithmus im logarithmischen Raum zusammenfassen.
+Beim folgenden Training unserer eigenen Implementierung auf Fashion-MNIST liegen die Pixelwerte in $[0, 1]$ und die Gewichte bleiben klein. Daher tritt bei `softmax` während des Trainings kein Überlauf auf. Bei stark negativen Logits schützt die Verschiebung allein jedoch nicht vor einem *Unterlauf* (in float32 gilt $\exp(-200) = 0.0$, sodass $\log 0$ den Wert $-\infty$ ergibt). In :numref:`sec_softmax_concise` beseitigen wir beide Gefahren, indem wir die Softmax-Funktion und den Logarithmus im logarithmischen Raum zusammenfassen.
 
 <!--en:0860e30f-->
 ## Verlust und Genauigkeit
@@ -65,7 +65,7 @@ Schließlich verwenden wir den stochastischen Gradientenabstieg (stochastic grad
 ### Parameter und Vorwärtsdurchlauf
 
 <!--en:d97dc202-->
-Formen wir jedes $28 \times 28$-Bild aus Fashion-MNIST zu einem Vektor um, erhalten wir $d = 784$ Eingabemerkmale für $q = 10$ Klassen. Daher legt `SoftmaxRegressionScratch` die Gewichtsmatrix $\mathbf{W} \in \mathbb{R}^{784 \times 10}$ mit Anfangswerten aus $\mathcal{N}(0, 0.01^2)$ und den Bias-Vektor $\mathbf{b} \in \mathbb{R}^{10}$ mit dem Anfangswert $0$ an, insgesamt also $7{,}850$ Parameter. Das liefert eine Plausibilitätsprüfung: Anfangs liegen die Gewichte und damit die Logits nahe null. Das untrainierte Modell sagt deshalb nahezu gleich große Klassenwahrscheinlichkeiten vorher ($\hat{y}_j \approx 0.1$). Sein anfänglicher Kreuzentropieverlust liegt bei etwa $-\log(0.1) = \log 10 \approx 2.30$:
+Formen wir jedes $28 \times 28$-Bild aus Fashion-MNIST zu einem Vektor um, erhalten wir $d = 784$ Eingabemerkmale für $q = 10$ Klassen. Daher legt `SoftmaxRegressionScratch` die Gewichtsmatrix $\mathbf{W} \in \mathbb{R}^{784 \times 10}$ mit Anfangswerten aus $\mathcal{N}(0, 0.01^2)$ und den Bias-Vektor $\mathbf{b} \in \mathbb{R}^{10}$ mit dem Anfangswert $0$ an, insgesamt also $7{,}850$ Parameter. Das liefert eine Plausibilitätsprüfung: Anfangs liegen die Gewichte und damit die Logits nahe null. Das untrainierte Modell beginnt deshalb nahe einer gleichverteilten Vorhersage ($\hat{y}_j \approx 0.1$). Sein anfänglicher Kreuzentropieverlust liegt bei etwa $-\log(0.1) = \log 10 \approx 2.30$:
 
 <!--en:b15da458-->
 In `forward(self, X)` formen wir jedes Bild des Minibatchs zu einem Zeilenvektor der Länge `self.num_inputs` ($784$) um. Dazu verwenden wir `d2l.reshape(X, (-1, self.num_inputs))`. Auf die affinen Logits $\mathbf{X}\mathbf{W} + \mathbf{b}$ wenden wir `softmax` an:
@@ -170,7 +170,7 @@ Warum endet `SoftmaxRegression.forward` bei den Logits, statt Wahrscheinlichkeit
 Wir vermeiden sowohl Überlauf als auch Unterlauf, indem wir *Wahrscheinlichkeiten gar nicht erst als Zwischenergebnis berechnen*. Mit dem *Log-Sum-Exp-Trick* fassen wir den Logarithmus und die verschobene Softmax-Funktion algebraisch zusammen. So wird aus der Division eine Subtraktion:
 
 <!--en:01c1bb48-->
-Jeder verschobene Exponent $o_k - o_{\max}$ ist $\leq 0$ und mindestens einer ist gleich $0$. Daher liegt die Summe im Logarithmus im Intervall $[1, q]$ und ihr Logarithmus im Intervall $[0, \log q]$. Weder ein Überlauf noch $\log 0$ können auftreten. Automatisches Differenzieren (automatic differentiation) liefert den endlichen Gradienten $\mathrm{softmax}(\mathbf{o}) - \mathbf{y}$.
+Jeder verschobene Exponent $o_k - o_{\max}$ ist $\leq 0$ und mindestens einer ist gleich $0$. Daher liegt die Summe im Logarithmus im Intervall $[1, q]$ und ihr Logarithmus im Intervall $[0, \log q]$. Weder ein Überlauf noch $\log 0$ können auftreten. Automatisches Differenzieren liefert den endlichen Gradienten $\mathrm{softmax}(\mathbf{o}) - \mathbf{y}$.
 
 <!--en:30b339cb-->
 Jedes Framework stellt diese kombinierte Log-Sum-Exp-Berechnung für die Kreuzentropie bereit. Wir verwenden sie einmalig als `d2l.Classifier.loss`. So erben sie alle Klassifikatoren im weiteren Verlauf des Buches:
@@ -179,7 +179,7 @@ Jedes Framework stellt diese kombinierte Log-Sum-Exp-Berechnung für die Kreuzen
 Testen wir `SoftmaxRegression.loss` mit den extremen Logits `O = [[1000.0, 0.0, 0.0], [1000.0, 0.0, 0.0]]` und den wahren Labels `y = [0, 1]`. Die kombinierte Log-Sum-Exp-Implementierung liefert für die einzelnen Beispiele die exakten Verluste `[0., 1000.]` ohne Überlauf oder Unterlauf:
 
 <!--en:10ed2efe-->
-(Achten Sie auf einen häufigen Fehler: `Classifier.loss` erwartet unnormalisierte Logits und berechnet intern den Logarithmus der Softmax-Funktion. Steht versehentlich auch am Ende von `forward` eine Softmax-Funktion, so wenden wir sie *zweimal* an. Der Trainingsverlust kann dann eine positive Untergrenze nicht unterschreiten. Siehe dazu die Aufgabe :exref:`ex_softmax-double-softmax`.)
+(Achten Sie auf einen häufigen Fehler: `Classifier.loss` erwartet unnormalisierte Logits und berechnet intern den Logarithmus der Softmax-Funktion. Steht versehentlich auch am Ende von `forward` eine Softmax-Funktion, so wenden wir sie *zweimal* an. Der Trainingsverlust kann dann eine positive Untergrenze nicht unterschreiten. Siehe dazu Übung :exref:`ex_softmax-double-softmax`.)
 
 <!--en:70d292d9-->
 ### Training
@@ -228,7 +228,7 @@ Bei der eigenen Implementierung der Softmax-Regression haben wir die wiederverwe
 1. [code] **Der Gradient bleibt erhalten.** Für die Logits $(0, -200, 0)$ mit dem wahren Label 1 ergibt die verschobene Softmax-Funktion für Klasse 1 in float32 durch Unterlauf die Wahrscheinlichkeit $0$. In unserer eigenen Verlustfunktion `cross_entropy(softmax(O - O_max), y)` greift daher die Untergrenze `1e-12` für die Wahrscheinlichkeit. Der Gradient bezüglich der Logits ist null. Übergeben Sie dieselben Logits und dasselbe Label der kombinierten Methode `loss` von `SoftmaxRegression`. Berechnen Sie den Gradienten bezüglich der Logits durch automatisches Differenzieren. Vergleichen Sie ihn mit $\hat{\mathbf{y}} - \mathbf{y}$ aus :numref:`sec_softmax`. Erklären Sie, warum die kombinierte Verlustfunktion das Logit der Klasse 1 verändert, während es bei der Verlustfunktion mit Wahrscheinlichkeitsbegrenzung unverändert bleibt.
 
 <!--en:9877c042-->
-1. **Zahlenformate.** Formate mit halber Genauigkeit speichern eine Zahl in 16 Bit. FP16 hat 5 Exponentenbits und 10 Mantissenbits, BFLOAT16 hat 8 und 7, FP32 hat 8 und 23. Bestimmen Sie für jedes Format das größte Logit $o$, bei dem $\exp(o)$ ohne Überlauf darstellbar ist. Erklären Sie dann, warum sich ein Netz, dessen Logits den Wert 20 erreichen, in BFLOAT16 trainieren lässt, in FP16 hingegen nur dann, wenn die Softmax-Funktion in FP32 berechnet wird. Betrachten Sie schließlich die verschobene Summe aus :eqref:`eq_softmax-concise-lse-loss` für $q = 10^5$ Klassen. Jeder Summand ist höchstens 1 und die Summation erfolgt in FP16. Was geht schief, sobald die Teilsumme 2048 übersteigt, und welche Rolle spielt dabei die 10-Bit-Mantisse?
+1. **Zahlenformate.** Formate mit halber Genauigkeit speichern eine Zahl in 16 Bit. FP16 hat 5 Exponentenbits und 10 Mantissenbits, BFLOAT16 hat 8 und 7, FP32 hat 8 und 23. Bestimmen Sie für jedes Format das größte Logit $o$, bei dem $\exp(o)$ ohne Überlauf darstellbar ist. Erklären Sie dann, warum sich ein Netz, dessen Logits den Wert 20 erreichen, in BFLOAT16 trainieren lässt, in FP16 hingegen nur dann, wenn die Softmax-Funktion in FP32 berechnet wird. Betrachten Sie schließlich die verschobene Summe aus :eqref:`eq_softmax-concise-lse-loss` für $q = 10^5$ Klassen. Jeder Summand ist höchstens 1 und wird in FP16 aufsummiert. Was geht schief, sobald die Teilsumme 2048 übersteigt, und welche Rolle spielt dabei die 10-Bit-Mantisse?
 
 <!--en:ab8a3a37-->
 [Diskussion](https://d2l.discourse.group/t/52)
@@ -430,7 +430,7 @@ Mit den One-Hot-Matrizen $\mathbf{P}, \mathbf{Y} \in \{0, 1\}^{n \times 10}$ las
 Die Darstellung von $C_{ij} = N_{ij} / \sum_{i'} N_{i'j}$ als $10 \times 10$-Heatmap zeigt, welchen Klassen das Modell die Bilder jeder wahren Kleidungskategorie zuordnet:
 
 <!--en:6136ada9-->
-- **Klassen mit hoher Genauigkeit ($\ge 90\%$):** Hosen (`1`), Taschen (`8`), Sandalen (`5`), Turnschuhe (`7`) und Stiefeletten (`9`) haben markante Silhouetten und helle Diagonaleinträge.
+- **Klassen mit hoher Genauigkeit ($\ge 90\%$):** Hosen (`1`), Taschen (`8`), Sandalen (`5`), Sneaker (`7`) und Stiefeletten (`9`) haben markante Silhouetten und helle Diagonaleinträge.
 
 <!--en:23041e01-->
 - **Schwierige Oberteile:** Die fünf größten Einträge außerhalb der Diagonalen betreffen ausschließlich Verwechslungen zwischen **T-Shirt (`0`), Pullover (`2`), Mantel (`4`) und Hemd (`6`)**.
@@ -505,7 +505,7 @@ Das Training von `SoftmaxRegression` mit `d2l.Trainer` benötigt vier Codezeilen
 - **Mathematisch gleicher Trainingsverlauf:** Da die Anfangsgewichte aus $\mathcal{N}(0, 0.01^2)$ stammen und die Bias-Terme bei $0$ beginnen, folgt die Optimierung des kompakten Modells derselben Dynamik wie bei `SoftmaxRegressionScratch`.
 
 <!--en:86e02b8b-->
-- **Grundlage für die Kapitel §{num:chap_perceptrons}–§{num:chap_rnn}:** Die einzelne lineare Schicht in `self.net` lässt sich durch mehrschichtige Perzeptrons oder konvolutionäre Netze ersetzen, ohne `Classifier`, `loss` oder `Trainer` zu ändern.
+- **Grundlage für die Kapitel §{num:chap_perceptrons}–§{num:chap_rnn}:** Die einzelne lineare Schicht in `self.net` lässt sich durch mehrschichtige Perzeptronen oder konvolutionäre Netze ersetzen, ohne `Classifier`, `loss` oder `Trainer` zu ändern.
 
 <!--en:736e8bb6-->
 ::: {.slide title="Verständnisfragen zu Unterlauf, doppelter Softmax-Anwendung und Skalierung"}
@@ -517,7 +517,7 @@ Das Training von `SoftmaxRegression` mit `d2l.Trainer` benötigt vier Codezeilen
 Numerische Stabilität und typische Implementierungsfehler anhand dreier Fragen prüfen:
 
 <!--en:6c7c51ec-->
-1. **Stark negative Logits:** Was liefert unsere eigene Funktion `softmax` ohne Verschiebung für $\mathbf{o} = (-1000, -1000, -1000)$ in `float32` und was liefert die verschobene Formel?
+1. **Stark negative Logits:** Was liefert die eigene Funktion `softmax` ohne Verschiebung für $\mathbf{o} = (-1000, -1000, -1000)$ in `float32` und was liefert die verschobene Formel?
 
 <!--en:fd9b1fd9-->
 2. **Doppelte Softmax-Anwendung:** Angenommen, jemand fügt versehentlich `softmax` am Ende von `forward` ein und übergibt die Ausgabe der Kreuzentropieverlustfunktion des Frameworks. Was ist bei $q = 10$ Klassen der kleinstmögliche Verlust, selbst wenn das Modell einen deterministischen One-Hot-Vektor $\mathbf{p} = (1, 0, \ldots, 0)$ vorhersagt?

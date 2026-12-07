@@ -2,7 +2,7 @@
 # Blöcke, Flaschenhälse und Zweige in VGG, NiN und GoogLeNet
 
 <!--en:734692bf-->
-AlexNet (:numref:`sec_alexnet`) wurde Schicht für Schicht entworfen. Hier ein $11 \times 11$-Faltungskern, dort 384 Kanäle, dazu Max-Pooling nach der ersten, zweiten und fünften Faltung (convolution). Bei einem Modell mit acht Schichten lässt sich jede Schicht noch von Hand abstimmen. Für zwanzig oder mehr Schichten brauchen wir systematische Entwurfsregeln. Ebenso auffällig ist die Verteilung der Parameter. Im vollvernetzten Klassifikationskopf (classification head) stecken 92% der 47 Millionen Parameter von AlexNet. Dieser Kopf beansprucht nur 5% des Rechenaufwands und braucht starkes Dropout, damit er den Trainingsdatensatz nicht auswendig lernt. In den Jahren 2013 und 2014 griffen drei wegweisende Architekturen diese Engpässe nacheinander auf. Die ursprünglichen Modelle kommen heute in der Praxis nur noch selten zum Einsatz. Ihre Entwurfsprinzipien finden sich jedoch in fast jedem modernen konvolutionären Netz.
+AlexNet (:numref:`sec_alexnet`) wurde Schicht für Schicht entworfen. Hier ein $11 \times 11$-Faltungskern, dort 384 Kanäle, dazu Max-Pooling nach der ersten, zweiten und fünften Faltung. Bei einem Modell mit acht Schichten lässt sich jede Schicht noch von Hand abstimmen. Für zwanzig oder mehr Schichten brauchen wir systematische Entwurfsregeln. Ebenso auffällig ist die Verteilung der Parameter. Im vollvernetzten Klassifikationskopf (classification head) stecken 92% der 47 Millionen Parameter von AlexNet. Dieser Kopf beansprucht nur 5% des Rechenaufwands und braucht starkes Dropout, damit er den Trainingsdatensatz nicht auswendig lernt. In den Jahren 2013 und 2014 griffen drei wegweisende Architekturen diese Engpässe nacheinander auf. Die ursprünglichen Modelle kommen heute in der Praxis nur noch selten zum Einsatz. Ihre Entwurfsprinzipien finden sich jedoch in fast jedem modernen konvolutionären Netz.
 
 <!--en:59f11b2c-->
 Den Anfang machte *VGG* :cite:`Simonyan.Zisserman.2014`. Wiederholbare *Blöcke* traten an die Stelle einzeln entworfener Schichten. Jeder Block besteht aus kleinen $3 \times 3$-Faltungen mit anschließendem Pooling. So lässt sich die gesamte Architektur durch eine kurze Liste von Blockbeschreibungen angeben. Den übergroßen vollvernetzten Kopf beseitigte *Network in Network* (NiN) vollständig :cite:`Lin.Chen.Yan.2013`. $1 \times 1$-Faltungen mischen die Kanäle an jedem Pixel. Global-Average-Pooling verdichtet die letzten Merkmalskarten (feature maps) direkt zu Klassen-Scores. Als dritte Architektur folgte *GoogLeNet* :cite:`Szegedy.Liu.Jia.ea.2015`. Es verwendet in jedem Block mehrere Filtergrößen parallel. So entfällt die Festlegung auf eine einzige Kerngröße. Flaschenhälse (bottlenecks) mit $1 \times 1$-Faltungen verringern die Kanalzahl und begrenzen dadurch den Rechenaufwand der größeren Faltungen. Im Folgenden bauen wir alle drei Architekturen auf und zählen wie bei AlexNet ihre Parameter und Multiplikationsadditionen (multiply-adds). Für einen direkten Vergleich trainieren wir sie auf Fashion-MNIST mit demselben Kosinusplan für die Lernrate.
@@ -62,7 +62,7 @@ Für eine Demonstration auf Fashion-MNIST wäre der achtfache Rechenaufwand von 
 Die maximale Lernrate ist der einzige Hyperparameter, den wir in diesem Abschnitt je nach Netz anders wählen. Bei einem Höchstwert von 0.1 sind mehrere der folgenden Architekturen ohne Normalisierung kaum noch stabil. Gelegentlich divergiert das Training oder die Genauigkeit bleibt auf Zufallsniveau. Diese Modelle trainieren wir mit 0.03. Unser VGG mit einem Viertel der Breite lässt sich bei 0.1 stabil trainieren. Seine Genauigkeit liegt dann um 1.5 bis 2 Prozentpunkte höher als bei 0.03. Daher verwenden wir für dieses Netz 0.1.
 
 <!--en:be5ef793-->
-Mit dem Kosinusplan und seiner Aufwärmphase trainieren wir unser `VGG` mit einem Viertel der Breite für 10 Epochen auf $224 \times 224$ Pixel großen Bildern von Fashion-MNIST. Den Verlauf der Validierungsgenauigkeit speichern wir in `val_acc['VGG']`.
+Mit dem Kosinusplan und seiner Aufwärmphase trainieren wir unser `VGG` mit einem Viertel der Breite 10 Epochen lang auf $224 \times 224$ Pixel großen Bildern von Fashion-MNIST. Den Verlauf der Validierungsgenauigkeit speichern wir in `val_acc['VGG']`.
 
 <!--en:53d06342-->
 Unser VGG mit einem Viertel der Breite erreicht rund 93% Validierungsgenauigkeit. Damit liegt es bei etwa halbem Rechenaufwand zwei Prozentpunkte vor AlexNet. Allerdings erklärt die höhere Lernrate einen großen Teil des Vorsprungs. Mit der maximalen Lernrate von AlexNet, also 0.03, landet dasselbe VGG knapp unter 92%, wie wir gleich überprüfen. Ein Problem löst der schmalere Faltungsteil jedoch nicht. Die Faltungen kommen mit nur 0.6 Millionen Parametern aus, doch der vollvernetzte Kopf bildet weiterhin $128 \times 7 \times 7 = 6272$ Aktivierungen auf 4096 versteckte Einheiten ab. Auf ihn entfallen 42.5 Millionen der 43.1 Millionen Modellparameter, also erstaunliche 99%. Die Blöcke geben dem Hauptteil des Netzes eine regelmäßige Struktur. Der Kopf bleibt so groß wie zuvor.
@@ -104,7 +104,7 @@ Wie bei AlexNet sinken die räumlichen Abmessungen von 224 schrittweise auf 54, 
 ### Training von NiN
 
 <!--en:def88d1b-->
-Wir trainieren NiN mit demselben Lernratenplan wie VGG. Als maximale Lernrate wählen wir 0.03, weil das Training bei 0.1 gelegentlich divergiert.
+Wir trainieren NiN mit demselben Optimierer und Lernratenplan wie VGG. Als maximale Lernrate wählen wir 0.03, weil das Training bei 0.1 gelegentlich divergiert.
 
 <!--en:385f30aa-->
 Nach 10 Epochen erreicht NiN rund 89% Validierungsgenauigkeit, etwa zwei Prozentpunkte weniger als AlexNet und vier weniger als unser VGG mit einem Viertel der Breite. Der Trainingsverlust liegt am Ende bei etwa 0.30 (gegenüber rund 0.22 bei AlexNet). Der Validierungsverlust folgt ihm eng. Das deutet nach 10 Epochen auf eine leichte Unteranpassung (underfitting) ohne Überanpassung (overfitting) hin. Für sich genommen erzielt NiN gemessen am Rechenaufwand ein bescheidenes Ergebnis. Seine bleibende Bedeutung verdankt es zwei wiederverwendbaren Bausteinen, die es verbreitet hat. Das sind $1 \times 1$-Faltungen zur Kanalmischung und Köpfe mit Global-Average-Pooling.
@@ -143,7 +143,7 @@ Am ersten Inception-Block von GoogLeNet lässt sich die Ersparnis durch $1 \time
 ### Eingangsteil, Hauptteil und Kopf
 
 <!--en:8fbced55-->
-GoogLeNet etablierte die Gliederung in *Eingangsteil, Hauptteil und Kopf*, die fast allen modernen Grundnetzen für die Bildverarbeitung gemeinsam ist. Der *Eingangsteil* (stem) verarbeitet die rohen Pixel mit wenigen gewöhnlichen Faltungen und Pooling-Schichten, hier drei Faltungen und zweimal Max-Pooling. Dabei sinkt die räumliche Auflösung rasch um den Faktor acht, während die Kanalzahl auf 192 steigt. Der *Hauptteil* (body) reiht neun Inception-Blöcke in drei Stufen mit zwei, fünf und zwei Blöcken aneinander. Zwischen den Stufen liegt jeweils ein Max-Pooling mit Stride 2. Der *Kopf* (head) übernimmt den kompakten Aufbau von NiN. Auf Global-Average-Pooling folgt eine einzige lineare Klassifikationsschicht.
+GoogLeNet etablierte die Gliederung in *Eingangsteil, Hauptteil und Kopf*, die fast allen modernen Grundarchitekturen für die Bildverarbeitung gemeinsam ist. Der *Eingangsteil* (stem) verarbeitet die rohen Pixel mit wenigen gewöhnlichen Faltungen und Pooling-Schichten, hier drei Faltungen und zweimal Max-Pooling. Dabei sinkt die räumliche Auflösung rasch um den Faktor acht, während die Kanalzahl auf 192 steigt. Der *Hauptteil* (body) reiht neun Inception-Blöcke in drei Stufen mit zwei, fünf und zwei Blöcken aneinander. Zwischen den Stufen liegt jeweils ein Max-Pooling mit Stride 2. Der *Kopf* (head) übernimmt den kompakten Aufbau von NiN. Auf Global-Average-Pooling folgt eine einzige lineare Klassifikationsschicht.
 
 <!--en:e6d43d32-->
 Die Originalarbeit gibt keine einfache Formel für die Breiten der einzelnen Zweige an. Sie wurden für die neun Inception-Blöcke von Hand abgestimmt. Wie bei VGG kodieren wir die gesamte Konfiguration als strukturierte Daten. Ein Tupel beschreibt die Stufen, jede Stufe enthält ein Konfigurationstupel pro Inception-Block:
@@ -203,10 +203,10 @@ Aus :numref:`tab_blocks_scoreboard` lassen sich drei Schlüsse ziehen:
 1. **Der Rechenaufwand allein bestimmt die Genauigkeit nicht:** VGG mit einem Viertel der Breite erreicht die höchste Genauigkeit und benötigt nur halb so viele Multiplikationsadditionen wie AlexNet. NiN rechnet fast so viel wie AlexNet und liegt dennoch zwei Prozentpunkte dahinter.
 
 <!--en:0cf9f67e-->
-2. **Flaschenhälse und Downsampling im Eingangsteil sparen Parameter und Pixel:** GoogLeNet erreicht wie AlexNet 91% Genauigkeit, benötigt aber $8\times$ weniger Parameter (6.0 Mio. gegenüber 46.8 Mio.) und arbeitet mit $96 \times 96$-Eingaben. Das ergibt 276 Millionen Multiplikationsadditionen. Bei $224 \times 224$ Pixeln benötigt GoogLeNet dagegen etwa 1.5 Milliarden Multiplikationsadditionen.
+2. **Flaschenhälse und Downsampling im Eingangsteil sparen Parameter und Pixel:** GoogLeNet erreicht wie AlexNet 91% Genauigkeit, benötigt aber $8\times$ weniger Parameter (6.0 Millionen gegenüber 46.8 Millionen) und arbeitet mit $96 \times 96$-Eingaben. Das ergibt 276 Millionen Multiplikationsadditionen. Bei $224 \times 224$ Pixeln benötigt GoogLeNet dagegen etwa 1.5 Milliarden Multiplikationsadditionen.
 
 <!--en:24622eca-->
-3. **Bei einem schmalen Faltungsteil spart Global-Average-Pooling viele Parameter auf Kosten eines kleinen Genauigkeitsverlusts:** Ersetzen wir den vollvernetzten Kopf von `VGG` durch Global-Average-Pooling (`PooledVGG`), entfallen 99% der Parameter (43.1 Mio. $\to$ 0.6 Mio.). Auf Fashion-MNIST kostet das rund 2 Prozentpunkte Genauigkeit. Auf ImageNet hingegen übertraf GoogLeNet mit seinem tieferen Hauptteil und Pooling-Kopf die VGG-Modelle mit 144 Millionen Parametern deutlich.
+3. **Bei einem schmalen Faltungsteil spart Global-Average-Pooling viele Parameter auf Kosten eines kleinen Genauigkeitsverlusts:** Ersetzen wir den vollvernetzten Kopf von `VGG` durch Global-Average-Pooling (`PooledVGG`), entfallen 99% der Parameter (43.1 Millionen $\to$ 0.6 Millionen). Auf Fashion-MNIST kostet das rund 2 Prozentpunkte Genauigkeit. Auf ImageNet hingegen übertraf GoogLeNet mit seinem tieferen Hauptteil und Pooling-Kopf die VGG-Modelle mit 144 Millionen Parametern deutlich.
 
 <!--en:af1f2655-->
 Alle vier Netze stoßen zudem an ähnliche Grenzen. Keines normalisiert die Aktivierungen der Zwischenschichten. Ohne zusätzliche Köpfe oder stufenweises Pre-Training kommt keines über rund 22 Schichten hinaus. NiN, `PooledVGG` und GoogLeNet werden instabil, wenn die maximale Lernrate von 0.03 auf 0.1 steigt. In :numref:`sec_batch_norm` beheben wir diese Empfindlichkeit gegenüber der Skalierung direkt.
@@ -384,7 +384,7 @@ NiN projiziert den letzten Block direkt auf $K$ Klassenkanäle und mittelt jeden
 [Eine Fehlerquelle bei Implementierung und Training von NiN]{.kicker}
 
 <!--en:862014d0-->
-Übergeben wir `num_classes` an den letzten `nin_block`, muss die ReLU nach der letzten $1\times 1$-Faltung entfallen, damit das Netz trainierbar bleibt:
+Wird `num_classes` an den letzten `nin_block` übergeben, muss die ReLU nach der letzten $1\times 1$-Faltung entfallen, damit das Netz trainierbar bleibt:
 
 <!--en:e84c07b7-->
 - **Dauerhafter Ausfall einer Klasse:** Mit einer ReLU nach der letzten $1\times 1$-Schicht könnte ein Klassenkanal vollständig ausfallen. Würden alle Werte seiner $5\times 5$-Karte im gesamten Datensatz negativ, setzte die ReLU sie überall auf $0$. Das Logit $z_k = 0$ und der Gradient $\partial L / \partial W = 0$ wären dann identisch null. Die Klasse bliebe dauerhaft inaktiv.
@@ -541,4 +541,4 @@ Das eigene Verständnis von Blöcken, Flaschenhälsen und Pooling-Köpfen prüfe
 - **NiN ($1 \times 1$ und Global-Average-Pooling):** Mischt die Kanäle an jedem Pixel und spart $>90\%$ der Gewichte, indem es vollvernetzte Köpfe durch Global-Average-Pooling ersetzt.
 
 <!--en:a3997cb8-->
-- **GoogLeNet (Eingangsteil, Hauptteil, Kopf):** Mehrskalige Inception-Zweige mit $1 \times 1$-Flaschenhälsen folgen dem allgemeinen dreiteiligen Bauplan für Grundnetze.
+- **GoogLeNet (Eingangsteil, Hauptteil, Kopf):** Mehrskalige Inception-Zweige mit $1 \times 1$-Flaschenhälsen folgen dem allgemeinen 3-teiligen Aufbau einer Grundarchitektur.

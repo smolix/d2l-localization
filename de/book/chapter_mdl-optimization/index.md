@@ -5,10 +5,10 @@
 Wir trainieren jedes neuronale Netz in diesem Buch nach demselben Schema. Wir berechnen den Gradienten des Verlusts, gehen einen Schritt in die entgegengesetzte Richtung und wiederholen den Vorgang. In :numref:`chap_optimization` haben wir an realen Netzen untersucht, wie sich Momentum, adaptive Schrittweiten (adaptive step sizes) und Lernratenpläne (learning rate schedules) auf diesen Ablauf auswirken. Drei Fragen blieben offen. Warum hat die Lernrate eine feste Obergrenze? Warum kommen wir selbst mit einer Schrittweite deutlich unter dieser Grenze manchmal nur mühsam voran? Und warum verhindert das Gradientenrauschen (gradient noise), dass das Training zur Ruhe kommt?
 
 <!--en:8b34c7c6-->
-Die Optimierungstheorie beantwortet alle drei Fragen anhand der Geometrie der Zielfunktion (objective). Die größte Krümmung bestimmt die größte sichere Schrittweite. Das Verhältnis der größten zur kleinsten Krümmung bestimmt die Zahl der Iterationen. Von der Konvexität hängt ab, ob ein stationärer Punkt global optimal ist. In diesem Kapitel betrachten wir immer wieder die schmale Mulde $\tfrac12(x_1^2 + 1000\,x_2^2)$. Sie ist in einer Richtung tausendmal steiler als in der anderen. Mit einer Schrittweite, die an der steilen Flanke sicher ist, kommen wir in der flachen Talrichtung kaum voran. Während in :numref:`chap_optimization` die Praxis und die Messungen im Vordergrund stehen, erläutern wir hier die zugrunde liegende Geometrie und geben in sich geschlossene Beweise.
+Die Optimierungstheorie beantwortet alle drei Fragen anhand der Geometrie der Zielfunktion. Die größte Krümmung bestimmt die größte sichere Schrittweite. Das Verhältnis der größten zur kleinsten Krümmung bestimmt die Zahl der Iterationen. Von der Konvexität hängt ab, ob ein stationärer Punkt global optimal ist. In diesem Kapitel betrachten wir immer wieder die schmale Mulde $\tfrac12(x_1^2 + 1000\,x_2^2)$. Sie ist in einer Richtung tausendmal steiler als in der anderen. Mit einer Schrittweite, die an der steilen Flanke sicher ist, kommen wir in der flachen Talrichtung kaum voran. Während in :numref:`chap_optimization` die Praxis und die Messungen im Vordergrund stehen, erläutern wir hier die zugrunde liegende Geometrie und geben in sich geschlossene Beweise.
 
 <!--en:209bc91b-->
-Das Kapitel besteht aus drei Teilen. Im ersten Teil arbeiten wir mit exakten Gradienten. In :numref:`sec_mdl-gradient-based-optimization` leiten wir die Obergrenze für die Schrittweite und die Anzahl der Iterationen her. Wir zeigen, wie Momentum das Krümmungsverhältnis durch seine Quadratwurzel ersetzt. In :numref:`sec_mdl-convexity` klären wir, wann stationäre Punkte globale Minima sind. Dazwischen behandeln wir in :numref:`sec_mdl-curvature-methods` Newton-Verfahren, Quasi-Newton-Verfahren und Trust-Region-Verfahren, die die Krümmung explizit modellieren. Im zweiten Teil geht es um verrauschte Gradienten. In :numref:`sec_mdl-stochastic-gradient-methods` zeigen wir, warum der stochastische Gradientenabstieg (stochastic gradient descent, SGD) bei fester Schrittweite eine rauschbedingte Untergrenze (noise floor) erreicht, die proportional zur Schrittweite ist. In :numref:`sec_mdl-adaptive-stochastic-methods` vergleichen wir die koordinatenweise Skalierung und AdamW mit Heavy-Ball-Momentum. Im dritten Teil entwickeln wir in :numref:`sec_mdl-constrained-optimization-duality` und :numref:`sec_mdl-lagrangian-duality` die KKT-Bedingungen, Projektionen, proximalen Schritte und die Dualität, die Normschranken zugrunde liegen (:numref:`sec_weight_decay`). In :numref:`sec_mdl-numerical-stability-conditioning` untersuchen wir schließlich Gleitkommagenauigkeit, Auslöschung und Konditionierung (:numref:`sec_numerics`).
+Das Kapitel besteht aus drei Teilen. Im ersten Teil arbeiten wir mit exakten Gradienten. In :numref:`sec_mdl-gradient-based-optimization` leiten wir die Obergrenze für die Schrittweite und die Anzahl der Iterationen her. Wir zeigen, wie Momentum das Krümmungsverhältnis durch seine Quadratwurzel ersetzt. In :numref:`sec_mdl-convexity` klären wir, wann stationäre Punkte globale Minima sind. Dazwischen behandeln wir in :numref:`sec_mdl-curvature-methods` Newton-Verfahren, Quasi-Newton-Verfahren und Trust-Region-Verfahren, welche die Krümmung explizit modellieren. Im zweiten Teil geht es um verrauschte Gradienten. In :numref:`sec_mdl-stochastic-gradient-methods` zeigen wir, warum der stochastische Gradientenabstieg (stochastic gradient descent, SGD) bei fester Schrittweite eine rauschbedingte Untergrenze (noise floor) erreicht, die proportional zur Schrittweite ist. In :numref:`sec_mdl-adaptive-stochastic-methods` vergleichen wir die koordinatenweise Skalierung und AdamW mit Heavy-Ball-Momentum. Im dritten Teil entwickeln wir in :numref:`sec_mdl-constrained-optimization-duality` und :numref:`sec_mdl-lagrangian-duality` die KKT-Bedingungen, Projektionen, proximalen Schritte und die Dualität, die Normschranken zugrunde liegen (:numref:`sec_weight_decay`). In :numref:`sec_mdl-numerical-stability-conditioning` untersuchen wir schließlich Gleitkommagenauigkeit, Auslöschung und Kondition (:numref:`sec_numerics`).
 
 <!--en:a64aa2fc-->
 Wir setzen Kenntnisse über Gradienten und Hesse-Matrizen (:numref:`sec_mdl-multivariable_calculus`) sowie über Eigenwertzerlegungen (:numref:`sec_mdl-eigendecompositions`) voraus. Die Verlustfunktionen tiefer Netze sind weder global glatt noch konvex. Daher dienen unsere Sätze als lokale Modelle, deren Grenzen wir in jedem Abschnitt ausdrücklich angeben. Einen Überblick über Innere-Punkte-Verfahren und Verfahren zur Operatorzerlegung gibt :numref:`sec_mdl-optimization-further-reading`.
@@ -95,10 +95,10 @@ Mathematik für Deep Learning: Optimierung<br>**Glattheit · Konditionszahl · M
 [Motivation]{.kicker}
 
 <!--en:5e9d67b7-->
-- **Warum hat die Schrittweite eine feste Obergrenze?** Ist die Schrittweite in der steilsten Richtung größer als $2/L$, landen wir an der gegenüberliegenden Talflanke höher als zuvor. Der Verlust steigt.
+- **Warum hat die Schrittweite eine feste Obergrenze?** Ist die Schrittweite in der steilsten Richtung größer als $2/L$, landet der Schritt an der gegenüberliegenden Talflanke höher als zuvor. Der Verlust steigt.
 
 <!--en:127c121a-->
-- **Warum kommen wir mit sicheren Schritten kaum voran?** Bei einem Krümmungsverhältnis von $\kappa = L/\mu$ begrenzt die steilste Flanke die Schrittweite $\eta$. In der flachsten Richtung stockt der Abstieg.
+- **Warum kommen sichere Schritte kaum voran?** Bei einem Krümmungsverhältnis von $\kappa = L/\mu$ begrenzt die steilste Flanke die Schrittweite $\eta$. In der flachsten Richtung stockt der Abstieg.
 
 <!--en:35f258cb-->
 - **Warum bleibt der Verlust bei Minibatch-Rauschen über $f^\star$?** Bei konstanter Schrittweite pendelt sich SGD in einer Kugel um das Minimum ein. Der stationäre Verlust ist dort $\propto \eta\sigma^2/b$.
@@ -110,7 +110,7 @@ Mathematik für Deep Learning: Optimierung<br>**Glattheit · Konditionszahl · M
 [Roter Faden]{.kicker}
 
 <!--en:1bc16447-->
-Wir prüfen jeden Satz am Beispiel $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ ($\mu = 1, L = 1000, \kappa = 1000$):
+Jede Aussage wird am Beispiel $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ ($\mu = 1, L = 1000, \kappa = 1000$) geprüft:
 
 <!--en:278d6061-->
 - **Schrittzahl bei Verfahren erster Ordnung:** Der Gradientenabstieg (GD) mit fester Schrittweite braucht $6{,}908$ Schritte ($O(\kappa)$), Heavy-Ball-Momentum und Nesterov-Momentum brauchen $315$–$508$ Schritte ($O(\sqrt{\kappa})$).
@@ -134,7 +134,7 @@ Wir prüfen jeden Satz am Beispiel $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2
 - **Teil II: Stochastische und adaptive Verfahren (§§{sec_mdl-stochastic-gradient-methods}–§{num:sec_mdl-adaptive-stochastic-methods}):** Varianz proportional zu $1/b$, stationäre rauschbedingte Untergrenzen, Lernratenpläne nach Robbins und Monro, AdamW und Vorkonditionierung mit Matrizen (K-FAC, Muon).
 
 <!--en:d86b44fa-->
-- **Teil III: Nebenbedingungen, Dualität und Numerik (§§{sec_mdl-constrained-optimization-duality}–§{num:sec_mdl-numerical-stability-conditioning}):** KKT-Bedingungen, Projektionen, das proximale Verfahren ISTA, Fenchel-Dualität und Konditionierung in der Gleitkommaarithmetik.
+- **Teil III: Nebenbedingungen, Dualität und Numerik (§§{sec_mdl-constrained-optimization-duality}–§{num:sec_mdl-numerical-stability-conditioning}):** KKT-Bedingungen, Projektionen, das proximale Verfahren ISTA, Fenchel-Dualität und Kondition in der Gleitkommaarithmetik.
 
 <!--en:8a49cc84-->
 ::: {.slide title="Mathematische Größen und ihre Notation"}
@@ -143,7 +143,7 @@ Wir prüfen jeden Satz am Beispiel $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2
 [Symbolübersicht]{.kicker}
 
 <!--en:77ffc341-->
-- **Krümmung und Konditionierung:**
+- **Krümmung und Kondition:**
   - $L$, $\mu$: Obere Krümmungsschranke aus der Glattheit und untere Krümmungsschranke aus der starken Konvexität, $\mu\mathbf{I} \preceq \nabla^2 f(\mathbf{x}) \preceq L\mathbf{I}$.
   - $\kappa = L/\mu$: Konditionszahl des Problems. Für eine Matrix $\mathbf{A}$ gilt $\kappa(\mathbf{A}) = \sigma_{\max}(\mathbf{A})/\sigma_{\min}(\mathbf{A})$.
   - $\mathbf{P}$: Vorkonditionierer in Matrixform, der den Schritt zu $-\eta \mathbf{P}^{-1}\mathbf{g}_k$ umskaliert.
@@ -170,10 +170,10 @@ Wir prüfen jeden Satz am Beispiel $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2
 [Lesehilfe]{.kicker}
 
 <!--en:b0bf7ff5-->
-- **Grundlagen (§{sec_mdl-gradient-based-optimization} und §{sec_mdl-convexity}):** Beginnen Sie hier mit der Schrittweitenobergrenze $2/L$, der Beschleunigung um den Faktor $\sqrt{\kappa}$ durch Momentum, unteren Schranken durch Tangenten, der Jensen-Ungleichung und globalen Konvergenzraten.
+- **Grundlagen (§{sec_mdl-gradient-based-optimization} und §{sec_mdl-convexity}):** Einstieg über die Obergrenze $2/L$ für die Schrittweite, die Beschleunigung auf $\sqrt{\kappa}$ durch Momentum, untere Schranken durch Tangenten, die Jensen-Ungleichung und globale Konvergenzraten.
 
 <!--en:cd160025-->
-- **Häufige Verfahren im Deep Learning (§{sec_mdl-stochastic-gradient-methods} und §{sec_mdl-adaptive-stochastic-methods}):** Lesen Sie anschließend über rauschbedingte Untergrenzen bei SGD, Kosinus- und WSD-Lernratenpläne, die Skaleninvarianz von Adam, den entkoppelten Gewichtszerfall bei AdamW und Muon.
+- **Häufige Verfahren im Deep Learning (§{sec_mdl-stochastic-gradient-methods} und §{sec_mdl-adaptive-stochastic-methods}):** Anschließend folgen rauschbedingte Untergrenzen bei SGD, Kosinus- und WSD-Lernratenpläne, die Skaleninvarianz von Adam, der entkoppelte Gewichtszerfall bei AdamW und Muon.
 
 <!--en:a87c8e25-->
-- **Vertiefung nach Bedarf (§{sec_mdl-curvature-methods}, §§{sec_mdl-constrained-optimization-duality}–§{num:sec_mdl-numerical-stability-conditioning}):** Hier finden Sie L-BFGS und Trust-Region-Verfahren, KKT-Bedingungen, Projektionen und ISTA, Fenchel-Dualität sowie numerische Stabilität bei `bf16`.
+- **Vertiefung nach Bedarf (§{sec_mdl-curvature-methods}, §§{sec_mdl-constrained-optimization-duality}–§{num:sec_mdl-numerical-stability-conditioning}):** Behandelt L-BFGS und Trust-Region-Verfahren, KKT-Bedingungen, Projektionen und ISTA, Fenchel-Dualität sowie numerische Stabilität bei `bf16`.

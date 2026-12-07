@@ -2,10 +2,10 @@
 # LeNet
 
 <!--en:629af925-->
-Wir kennen nun alle Bausteine eines konvolutionären neuronalen Netzes (convolutional neural network, CNN): Faltungsschichten (convolutional layers, :numref:`sec_conv_layer`), Padding und Stride (:numref:`sec_padding`), mehrere Kanäle (:numref:`sec_channels`) und Pooling (:numref:`sec_pooling`). Setzen wir sie zu einem vollständigen Bildklassifikator zusammen und prüfen wir unsere bisherige Argumentation. Erzielen wir tatsächlich bessere Ergebnisse als mit einem herkömmlichen MLP, wenn wir die zweidimensionale räumliche Struktur berücksichtigen?
+Wir kennen nun alle Bausteine eines konvolutionären neuronalen Netzes (convolutional neural network, CNN): Faltungsschichten (convolutional layers) aus :numref:`sec_conv_layer`, Padding und Stride (:numref:`sec_padding`), mehrere Kanäle (:numref:`sec_channels`) und Pooling (:numref:`sec_pooling`). Setzen wir sie zu einem vollständigen Bildklassifikator zusammen und prüfen wir unsere bisherige Argumentation. Erzielen wir tatsächlich bessere Ergebnisse als mit einem herkömmlichen MLP, wenn wir die zweidimensionale räumliche Struktur berücksichtigen?
 
 <!--en:59500680-->
-Als Vergleich dient das MLP aus :numref:`sec_mlp-implementation`. Auf Fashion-MNIST erreicht es nach 30 Epochen eine Validierungsgenauigkeit (validation accuracy) von rund 87%. Das MLP formt jedes Bild zu einem Vektor aus 784 Zahlen ohne räumliche Ordnung um (:numref:`sec_why-conv`). Ein CNN hingegen erhält das Pixelgitter und verwendet an jeder Position dieselben lokalen Faltungskerne. Für einen fairen Vergleich trainieren wir unser CNN ebenfalls mit dem Kreuzentropieverlust (cross-entropy loss) und dem SGD-Optimierer über 30 Epochen. Die Genauigkeit allein erklärt diesen Vergleich noch nicht vollständig. Deshalb untersuchen wir auch die Filter, die die erste Faltungsschicht gelernt hat. Mit einem kontrollierten Experiment an Bildern mit permutierten Pixeln prüfen wir, woher der Vorteil des CNN stammt.
+Als Vergleich dient das MLP aus :numref:`sec_mlp-implementation`. Auf Fashion-MNIST erreicht es nach 30 Epochen eine Validierungsgenauigkeit (validation accuracy) von rund 87%. Das MLP flacht jedes Bild zu einem Vektor aus 784 Zahlen ohne räumliche Ordnung ab (:numref:`sec_why-conv`). Ein CNN hingegen erhält das Pixelgitter und verwendet an jeder Position dieselben lokalen Faltungskerne. Für einen fairen Vergleich trainieren wir unser CNN ebenfalls mit dem Kreuzentropieverlust (cross-entropy loss) und dem SGD-Optimierer über 30 Epochen. Die Genauigkeit allein erklärt diesen Vergleich noch nicht vollständig. Deshalb untersuchen wir auch die Filter, die die erste Faltungsschicht gelernt hat. Mit einem kontrollierten Experiment an Bildern mit permutierten Pixeln prüfen wir, woher der Vorteil des CNN stammt.
 
 <!--en:87a8f03e-->
 Wir implementieren *LeNet*, benannt nach Yann LeCun, der das Netz mit Kollegen an den AT&T Bell Labs zur Erkennung handgeschriebener Ziffern entwickelte :cite:`LeCun.Bottou.Bengio.ea.1998`. Es krönte ein Jahrzehnt der Forschung. Am Anfang stand eines der ersten konvolutionären Netze, das mittels Backpropagation durchgängig trainiert wurde :cite:`LeCun.Boser.Denker.ea.1989`. 1998 erreichte LeNet-5 bei handgeschriebenen Ziffern Fehlerraten unter 1% und konnte mit den Support-Vector-Machines mithalten, die damals das maschinelle Lernen dominierten. Varianten von LeNet kamen kommerziell zum Einsatz, um handgeschriebene Beträge auf Bankschecks und bei Einzahlungen am Geldautomaten zu lesen. LeNet zeigte schon früh überzeugend, dass ein durchgängig trainiertes Netz sorgfältig von Hand entwickelte Verfahren zur Bildverarbeitung ersetzen kann.
@@ -29,7 +29,7 @@ Die Encoder-Ausgabe hat die Form `(batch_size, channels, height, width)`, die Ka
 Die Encoder-Ausgabe hat die Form `(batch_size, height, width, channels)`, die Kanalachse steht also hinter den räumlichen Achsen.
 
 <!--en:2385e032-->
-Um den Faltungsencoder mit dem vollständig verbundenen Block zu verbinden, formen wir die räumlichen Merkmalskarten (feature maps) jedes Beispiels zu einem einzigen Vektor um. So entsteht eine zweidimensionale Matrix mit einer Zeile pro Beispiel im Minibatch. Drei vollständig verbundene Schichten projizieren den Vektor über 120 und 84 versteckte Einheiten auf 10 Ausgabe-Logits, eines pro Klasse, genau wie bei der Softmax-Regression.
+Um den Faltungsencoder mit dem vollständig verbundenen Block zu verbinden, flachen wir die räumlichen Merkmalskarten (feature maps) jedes Beispiels zu einem einzigen Vektor ab. So entsteht eine zweidimensionale Matrix mit einer Zeile pro Beispiel im Minibatch. Drei vollständig verbundene Schichten projizieren den Vektor über 120 und 84 versteckte Einheiten auf 10 Ausgabe-Logits, eines pro Klasse, genau wie bei der Softmax-Regression.
 
 <!--en:918076a4-->
 Wir verwenden hier die für die Lehre übliche Version von LeNet-5, die das historische Netz in vereinfachter Form nachbildet. Wie im Netz von 1998 wechseln sich Faltung und Pooling ab, und auch die Schichtbreiten (6, 16, 120 und 84) stimmen überein. Vereinfacht sind heute kaum noch gebräuchliche Details wie die skalierte $\tanh$-Aktivierung, lernbare Skalierungsfaktoren und Bias-Terme beim Pooling, die nur teilweise verbundenen Kanäle zwischen den beiden Faltungsschichten und Ausgabeeinheiten mit radialen Basisfunktionen. Ein historisches Detail ist im Code noch zu erkennen. Das ursprüngliche LeNet-5 erwartete $32\times32$-Eingaben. MNIST-Ziffern sind $28\times28$ Pixel groß. In der Arbeit von 1998 erhielten sie auf jeder Seite einen Rand aus zwei Hintergrundpixeln. So lagen auch Striche nahe dem Ziffernrand in den rezeptiven Feldern der obersten Merkmalsdetektoren. Zwei Pixel Padding in unserer ersten Faltungsschicht erfüllen denselben Zweck. Die erste $5\times5$-Faltung liefert damit wieder eine $28\times28$-Ausgabe.
@@ -44,13 +44,13 @@ Mit modernen Deep-Learning-Frameworks genügt für `LeNet` ein einziger `Sequent
 ## Tensorformen in den einzelnen Schichten
 
 <!--en:b0274796-->
-Schon ein falscher Padding-Wert oder eine fehlende Schicht zum Umformen in einen Vektor verändert die Tensorformen aller folgenden Schichten. Deshalb empfiehlt es sich, die Zwischenformen vor dem Training zu prüfen. :numref:`img_lenet_vert` zeigt LeNet in kompakter Schreibweise mit der erwarteten Tensorform an jedem Übergang. Zum Abgleich geben wir einen einkanaligen $28 \times 28$-Testtensor in das Modell und geben nach jeder Schicht die Form der Ausgabe aus. Wir implementieren diese Prüfung als Methode `layer_summary` von `d2l.Classifier`. So können wir sie im nächsten Kapitel auch für tiefere Architekturen verwenden.
+Schon ein falscher Padding-Wert oder eine fehlende Schicht zum Abflachen verändert die Tensorformen aller folgenden Schichten. Deshalb empfiehlt es sich, die Zwischenformen vor dem Training zu prüfen. :numref:`img_lenet_vert` zeigt LeNet in kompakter Schreibweise mit der erwarteten Tensorform an jedem Übergang. Zum Abgleich geben wir einen einkanaligen $28 \times 28$-Testtensor in das Modell und geben nach jeder Schicht die Form der Ausgabe aus. Wir implementieren diese Prüfung als Methode `layer_summary` von `d2l.Classifier`. So können wir sie im nächsten Kapitel auch für tiefere Architekturen verwenden.
 
 <!--en:1867a293-->
 ![Kompakte Darstellung von LeNet. Neben jedem Pfeil steht die Form des weitergereichten Tensors als Kanäle@Höhe×Breite.](../img/lenet-vert.svg)
 
 <!--en:2122c23a-->
-Die ausgegebenen Formen stimmen genau mit :numref:`img_lenet_vert` überein und folgen unseren Regeln für die Ausgabeform aus :numref:`sec_padding`. Ohne Padding verringert ein $5\times5$-Faltungskern Höhe und Breite jeweils um 4. Unsere erste Faltungsschicht erhält mit 2 Pixeln Padding auf jeder Seite die Auflösung von $28\times28$. Die zweite Schicht kommt ohne Padding aus und verkleinert $14\times14$ auf $10\times10$. Jede $2\times2$-Average-Pooling-Schicht halbiert beide räumlichen Dimensionen ($28 \to 14$ und $10 \to 5$). Gleichzeitig steigt die Kanalzahl von 1 über 6 auf 16. Mit sinkender räumlicher Auflösung kann der Encoder also mehr Merkmale darstellen. Den letzten Tensor der Form $16 \times 5 \times 5$ formen wir in einen 400-dimensionalen Vektor um. Der vollständig verbundene Block verdichtet ihn schrittweise zu 10 Klassen-Logits.
+Die ausgegebenen Formen stimmen genau mit :numref:`img_lenet_vert` überein und folgen unseren Regeln für die Ausgabeform aus :numref:`sec_padding`. Ohne Padding verringert ein $5\times5$-Faltungskern Höhe und Breite jeweils um 4. Unsere erste Faltungsschicht erhält mit 2 Pixeln Padding auf jeder Seite die Auflösung von $28\times28$. Die zweite Schicht kommt ohne Padding aus und verkleinert $14\times14$ auf $10\times10$. Jede $2\times2$-Average-Pooling-Schicht halbiert beide räumlichen Dimensionen ($28 \to 14$ und $10 \to 5$). Gleichzeitig steigt die Kanalzahl von 1 über 6 auf 16. Mit sinkender räumlicher Auflösung kann der Encoder also mehr Merkmale darstellen. Den letzten Tensor der Form $16 \times 5 \times 5$ flachen wir zu einem 400-dimensionalen Vektor ab. Der vollständig verbundene Block verdichtet ihn schrittweise zu 10 Klassen-Logits.
 
 <!--en:f6e676b8-->
 ## Parameter und Multiplikationsadditionen
@@ -104,7 +104,7 @@ Betrachten Sie auch den Anfang der Trainingskurve genauer. Allein von der Zufall
 ### Die gelernten Merkmale
 
 <!--en:8652eca9-->
-Bei der Softmax-Regression konnten wir die Gewichte jeder Klasse direkt als $28\times28$-Bildvorlage darstellen (:numref:`sec_softmax_scratch`). Auch im MLP gewichtete jede versteckte Einheit feste Pixelpositionen (:numref:`sec_mlp-implementation`). Ein Faltungskern ist dagegen an kein bestimmtes Pixel gebunden. Er besteht aus einem $5\times5$-Feld von Gewichten, das für sich genommen schwer zu deuten ist. Was hat die erste Faltungsschicht gelernt? Dazu entnehmen wir einem Validierungsminibatch das Bild eines Turnschuhs (Klasse 7) und das eines Hemds (Klasse 6) und fassen beide im Tensor `X` zusammen.
+Bei der Softmax-Regression konnten wir die Gewichte jeder Klasse direkt als $28\times28$-Bildvorlage darstellen (:numref:`sec_softmax_scratch`). Auch im MLP gewichtete jede versteckte Einheit feste Pixelpositionen (:numref:`sec_mlp-implementation`). Ein Faltungskern ist dagegen an kein bestimmtes Pixel gebunden. Er besteht aus einem $5\times5$-Ausschnitt von Gewichten, das für sich genommen schwer zu deuten ist. Was hat die erste Faltungsschicht gelernt? Dazu entnehmen wir einem Validierungsminibatch das Bild eines Turnschuhs (Klasse 7) und das eines Hemds (Klasse 6) und fassen beide im Tensor `X` zusammen.
 
 <!--en:eebfd86c-->
 Nun geben wir `X` in die erste Faltungsschicht und ihre Sigmoidfunktion. So erhalten wir die sechs $28 \times 28$-Merkmalskarten in `maps` sowie die gelernten $5 \times 5$-Faltungskerne in `kernels`.
@@ -113,7 +113,7 @@ Nun geben wir `X` in die erste Faltungsschicht und ihre Sigmoidfunktion. So erha
 Wir können jetzt die sechs Faltungskerne aus `kernels` in der obersten Zeile anzeigen. Darunter stehen die Eingabebilder aus `images` und ihre jeweils sechs Merkmalskarten aus `maps` nach der Sigmoidfunktion. Jedes Teilbild skalieren wir unabhängig von seinem Minimum (schwarz) bis zu seinem Maximum (weiß).
 
 <!--en:84a317cb-->
-Über mehrere Trainingsläufe hinweg bilden sich stets zwei Arten von Merkmalskarten heraus. Einige Kanäle reagieren auf die lokale Helligkeit oder erkennen den Vordergrund. Sie geben die ausgefüllte Silhouette des Kleidungsstücks hell auf dunklem Grund oder mit umgekehrter Helligkeit wieder. Die übrigen Kanäle leuchten gezielt entlang der Konturen auf, besonders am linken oder rechten Rand des Kleidungsstücks. Ein Blick auf ihre $5\times5$-Faltungskerne verrät, wie das gelingt. Helle und dunkle Spalten liegen nebeneinander. So entstehen gelernte, mehrzeilige Varianten des von Hand entworfenen Kerns $(1, -1)$ für vertikale Kanten aus :numref:`subsec_edge_detection`. Damals mussten wir eine Kantenkarte als Ziel vorgeben, damit der Gradientenabstieg einen Kantenfilter lernen konnte. Hier erhält LeNet nur die rohen Pixelwerte der Kleidungsstücke und ihre Klassenlabel. Es entdeckt selbst, dass Kanten und Silhouetten nützliche Bausteine für die Bildklassifikation sind. (Welche Rolle die einzelnen Kanäle übernehmen, unterscheidet sich von Lauf zu Lauf.)
+Über mehrere Trainingsläufe hinweg bilden sich stets zwei Arten von Merkmalskarten heraus. Einige Kanäle reagieren auf die lokale Helligkeit oder erkennen den Vordergrund. Sie geben die ausgefüllte Silhouette des Kleidungsstücks hell auf dunklem Grund oder mit umgekehrter Helligkeit wieder. Die übrigen Kanäle leuchten gezielt entlang der Konturen auf, besonders am linken oder rechten Rand des Kleidungsstücks. Ein Blick auf ihre $5\times5$-Faltungskerne verrät, wie das gelingt. Helle und dunkle Spalten liegen nebeneinander. So entstehen gelernte, mehrzeilige Varianten des von Hand entworfenen Kerns $(1, -1)$ für vertikale Kanten aus :numref:`subsec_edge_detection`. Damals mussten wir eine Kantenkarte als Ziel vorgeben, damit der Gradientenabstieg einen Kantenfilter lernen konnte. Hier erhält LeNet nur die rohen Pixelwerte der Kleidungsstücke und ihre Klassenlabels. Es entdeckt selbst, dass Kanten und Silhouetten nützliche Bausteine für die Bildklassifikation sind. (Welche Rolle die einzelnen Kanäle übernehmen, unterscheidet sich von Lauf zu Lauf.)
 
 <!--en:4a8cca01-->
 ### Permutierte Pixel
@@ -137,7 +137,7 @@ Bei permutierten Pixeln sinkt die Genauigkeit von LeNet in einem typischen Lauf 
 Auch hier kann die Genauigkeit zu Beginn auf Zufallsniveau verharren. Wann das geschieht, ist ebenso wenig vorhersehbar wie zuvor. Bei Bildern mit geordneten Pixeln dauert dieses Plateau selten länger als einige Epochen. Bei permutierten Pixeln kann das Modell durch eine ungünstige Initialisierung mitunter einen Großteil der 30 Epochen nahe dem Zufallsniveau bleiben. Das senkt die am Ende erreichte Genauigkeit noch weiter. Die Instabilität geht auf die vier aufeinanderfolgenden Sigmoidfunktionen zurück und ist unabhängig von der Pixelreihenfolge. Selbst wenn LeNet das Plateau sofort verlässt, übertrifft es bei permutierten Pixeln das MLP nie.
 
 <!--en:eab348fa-->
-Kehren wir mit LeNet zu den Symmetrieprinzipien aus :numref:`sec_why-conv` zurück. Ein idealisierter Bildklassifikator hätte streng translationsäquivariante Schichten für die Merkmalsextraktion und eine streng translationsinvariante Ausgabe. LeNet erfüllt beide Eigenschaften nur näherungsweise. Faltungen mit Padding verletzen die Äquivarianz am Rand. Pooling gleicht nur Verschiebungen innerhalb eines Pooling-Blocks aus (:numref:`sec_pooling`). Formen wir die letzten $5\times5$-Merkmalskarten in einen Vektor um, erhält jede räumliche Zelle eigene Gewichte in der vollständig verbundenen Schicht. LeNet toleriert Verschiebungen daher nur bedingt. Für Fashion-MNIST mit seinen sorgfältig zentrierten Kleidungsstücken reicht das aus, für Szenen ohne solche Einschränkungen jedoch nicht.
+Kehren wir mit LeNet zu den Symmetrieprinzipien aus :numref:`sec_why-conv` zurück. Ein idealisierter Bildklassifikator hätte streng translationsäquivariante Schichten für die Merkmalsextraktion und eine streng translationsinvariante Ausgabe. LeNet erfüllt beide Eigenschaften nur näherungsweise. Faltungen mit Padding verletzen die Äquivarianz am Rand. Pooling gleicht nur Verschiebungen innerhalb eines Pooling-Blocks aus (:numref:`sec_pooling`). Flachen wir die letzten $5\times5$-Merkmalskarten zu einem Vektor ab, erhält jede räumliche Zelle eigene Gewichte in der vollständig verbundenen Schicht. LeNet toleriert Verschiebungen daher nur bedingt. Für Fashion-MNIST mit seinen sorgfältig zentrierten Kleidungsstücken reicht das aus, für Szenen ohne solche Einschränkungen jedoch nicht.
 
 <!--en:783e6248-->
 Zusammen zeigen unsere beiden Experimente, dass ein CNN mit weniger als einem Drittel der Parameter eines MLP dessen Genauigkeit erreichen und sogar übertreffen kann. Dank der Gewichtsteilung (weight sharing) muss jeder Faltungskern ein lokales Bildmuster nur einmal lernen und erkennt es dann überall auf dem Gitter. Bei winzigen $28\times28$-Bildern ist diese Effizienz ein kleiner Vorteil. Bei den Megapixelfotos aus :numref:`sec_why-conv` braucht schon eine einzige vollständig verbundene Schicht eine Milliarde Gewichte. Dort entscheidet dasselbe Prinzip darüber, ob sich ein Modell überhaupt bauen lässt. Die nächste Herausforderung besteht darin, tiefe konvolutionäre Netze auch in großem Maßstab *leicht trainierbar* zu machen. Die langsame und unregelmäßige Konvergenz von LeNet mit seinen vier Sigmoidschichten lässt bereits erahnen, warum moderne Architekturen weit über den Stand von 1998 hinausgehen mussten.
@@ -146,7 +146,7 @@ Zusammen zeigen unsere beiden Experimente, dass ein CNN mit weniger als einem Dr
 ## Zusammenfassung
 
 <!--en:48f23353-->
-LeNet verbindet einen Faltungsencoder mit einem dreischichtigen, vollständig verbundenen Klassifikationskopf. Im Encoder nimmt die räumliche Auflösung von Stufe zu Stufe ab, während mehr Kanäle für die Darstellung der Merkmale hinzukommen. Die Faltungsschichten enthalten nur 4% der Parameter, benötigen aber 86% der Multiplikationsadditionen. Allein auf die erste vollständig verbundene Schicht entfallen dagegen 78% der Parameter. Wie das MLP aus :numref:`sec_mlp-implementation` trainieren wir LeNet mit SGD über 30 Epochen. Auf Fashion-MNIST erreicht LeNet mit weniger als einem Drittel der Parameter eine Validierungsgenauigkeit von rund 88–90% (MLP: rund 87%). Allein anhand der Klassenlabel lernt es selbstständig Filter für Silhouetten und vertikale Kanten. Permutieren wir die Pixelpositionen, verschwindet der Vorsprung. Damit lässt sich der Vorteil auf die räumliche Lokalität zurückführen. Zugleich erfordert die Rückwärtsausbreitung der Gradienten durch vier Sigmoidschichten eine wesentlich höhere Lernrate (2.0 statt 0.1) und verursacht unvorhersehbare Plateaus zu Trainingsbeginn.
+LeNet verbindet einen Faltungsencoder mit einem dreischichtigen, vollständig verbundenen Klassifikationskopf. Im Encoder nimmt die räumliche Auflösung von Stufe zu Stufe ab, während mehr Kanäle für die Darstellung der Merkmale hinzukommen. Die Faltungsschichten enthalten nur 4% der Parameter, benötigen aber 86% der Multiplikationsadditionen. Allein auf die erste vollständig verbundene Schicht entfallen dagegen 78% der Parameter. Wie das MLP aus :numref:`sec_mlp-implementation` trainieren wir LeNet mit SGD über 30 Epochen. Auf Fashion-MNIST erreicht LeNet mit weniger als einem Drittel der Parameter eine Validierungsgenauigkeit von rund 88–90% (MLP: rund 87%). Allein anhand der Klassenlabels lernt es selbstständig Filter für Silhouetten und vertikale Kanten. Permutieren wir die Pixelpositionen, verschwindet der Vorsprung. Damit lässt sich der Vorteil auf die räumliche Lokalität zurückführen. Zugleich erfordert die Rückwärtsausbreitung der Gradienten durch vier Sigmoidschichten eine wesentlich höhere Lernrate (2.0 statt 0.1) und verursacht unvorhersehbare Plateaus zu Trainingsbeginn.
 
 <!--en:c044f774-->
 Der Aufbau aus Encoder und Klassifikationskopf ist nach wie vor grundlegend, doch fast jeder einzelne Baustein von LeNet hat inzwischen einen modernen Nachfolger. ReLUs ersetzen die Sigmoidfunktionen, Max-Pooling und Faltungen mit Stride das Average-Pooling. An die Stelle der parameterreichen vollständig verbundenen Köpfe tritt Global-Average-Pooling mit einer einzigen nachgeschalteten linearen Schicht. Normalisierungsschichten stabilisieren das Training tiefer Netze. Im nächsten Kapitel verfolgen wir diese Fortschritte Schritt für Schritt, beginnend mit AlexNet (:numref:`sec_alexnet`). Dabei nehmen Tiefe, Breite und Auflösung der Netze zu.
@@ -170,7 +170,7 @@ Der Aufbau aus Encoder und Klassifikationskopf ist nach wie vor grundlegend, doc
 <!--en:acca566c-->
 3. [code] **Merkmalskarten tieferer Schichten.** Im Text haben wir die Merkmalskarten der ersten Faltungsschicht dargestellt.
     1. Zeigen Sie die 16 Merkmalskarten der zweiten Faltungsschicht des trainierten `LeNet` nach der Sigmoidfunktion. Verwenden Sie Validierungsbilder zweier leicht zu verwechselnder Klassen, zum Beispiel Pullover und Mäntel. Können Sie noch erkennen, worauf ein Kanal reagiert? Welche Kanäle unterscheiden sich zwischen den beiden Klassen am stärksten?
-    1. Trainieren Sie das modernisierte LeNet aus Aufgabe :exref:`ex_lenet-modern-components`. Messen Sie für jede der beiden Faltungsschichten die maximale Aktivierung nach der ReLU. Verwenden Sie dafür Validierungsbilder aus Fashion-MNIST, Fotos außerhalb der Trainingsverteilung, etwa von einer Katze oder einem Auto, sowie gleichverteiltes Zufallsrauschen. Wandeln Sie jedes Foto in ein $28 \times 28$-Graustufenbild um. Halten Sie alle Eingaben im Intervall $[0, 1]$, dem Pixelwertebereich von `d2l.FashionMNIST`. Liegen die Maxima für Fotos und Rauschen innerhalb oder deutlich außerhalb des Bereichs, den Sie bei den Validierungsbildern beobachten?
+    1. Trainieren Sie das modernisierte LeNet aus Übung :exref:`ex_lenet-modern-components`. Messen Sie für jede der beiden Faltungsschichten die maximale Aktivierung nach der ReLU. Verwenden Sie dafür Validierungsbilder aus Fashion-MNIST, Fotos außerhalb der Trainingsverteilung, etwa von einer Katze oder einem Auto, sowie gleichverteiltes Zufallsrauschen. Wandeln Sie jedes Foto in ein $28 \times 28$-Graustufenbild um. Halten Sie alle Eingaben im Intervall $[0, 1]$, dem Pixelwertebereich von `d2l.FashionMNIST`. Liegen die Maxima für Fotos und Rauschen innerhalb oder deutlich außerhalb des Bereichs, den Sie bei den Validierungsbildern beobachten?
 
 <!--en:6490782e-->
 4. [code] **Verschobene Kleidungsstücke.** Im Text haben wir begründet, warum `LeNet` Verschiebungen nur teilweise toleriert.
@@ -183,8 +183,8 @@ Der Aufbau aus Encoder und Klassifikationskopf ist nach wie vor grundlegend, doc
 
 <!--en:f636dc67-->
 5. [code] **Der vollständig verbundene Kopf.** ● :numref:`tab_lenet_cost` zeigt, dass die erste vollständig verbundene Schicht 78% der Parameter von LeNet enthält.
-    1. Ersetzen Sie den gesamten vollständig verbundenen Kopf vom Umformen zum Vektor bis zur Ausgabeschicht durch Global-Average-Pooling mit einer anschließenden linearen Schicht von 16 auf 10 Einheiten. Wie viele Parameter hat das Netz jetzt? Schätzen Sie vor dem Training, ob sich die Validierungsgenauigkeit gegenüber `LeNet` um mehr als einen Prozentpunkt ändert. Trainieren Sie das Netz dann erneut und vergleichen Sie das Ergebnis mit Ihrer Vorhersage.
-    1. Verbinden Sie stattdessen die zum 400-dimensionalen Vektor umgeformte Ausgabe der Faltungsschichten direkt mit einer linearen Ausgabeschicht für zehn Klassen. Wie viele Parameter hat dieses Netz? Trainieren Sie es erneut. Vergleichen Sie die Genauigkeit der beiden verkleinerten Köpfe miteinander und mit Ihrer Vorhersage. Was sagt dieser Vergleich darüber aus, wo LeNet seine Modellkapazität nutzt?
+    1. Ersetzen Sie den gesamten vollständig verbundenen Kopf vom Abflachen bis zur Ausgabeschicht durch Global-Average-Pooling mit einer anschließenden linearen Schicht von 16 auf 10 Einheiten. Wie viele Parameter hat das Netz jetzt? Schätzen Sie vor dem Training, ob sich die Validierungsgenauigkeit gegenüber `LeNet` um mehr als einen Prozentpunkt ändert. Trainieren Sie das Netz dann erneut und vergleichen Sie das Ergebnis mit Ihrer Vorhersage.
+    1. Verbinden Sie stattdessen die zum 400-dimensionalen Vektor abgeflachte Ausgabe der Faltungsschichten direkt mit einer linearen Ausgabeschicht für zehn Klassen. Wie viele Parameter hat dieses Netz? Trainieren Sie es erneut. Vergleichen Sie die Genauigkeit der beiden verkleinerten Köpfe miteinander und mit Ihrer Vorhersage. Was sagt dieser Vergleich darüber aus, wo LeNet seine Modellkapazität nutzt?
 
     *Nach Michael Nielsen,
     [Neural Networks and Deep Learning](http://neuralnetworksanddeeplearning.com/chap6.html),
@@ -212,10 +212,10 @@ Konvolutionäre Netze (LeNet)<br>**Faltungsencoder · vollständig verbundener K
 [Motivation und Vergleich auf Fashion-MNIST]{.kicker}
 
 <!--en:c4ed34fa-->
-- **MLP aus §{num:chap_perceptrons} ($784 \to 256 \to 10$):** Formt $28 \times 28$-Bilder in Vektoren um und erreicht mit **$203{,}530$ Parametern** eine Validierungsgenauigkeit von $\approx 87\%$.
+- **MLP aus §{num:chap_perceptrons} ($784 \to 256 \to 10$):** Flacht $28 \times 28$-Bilder zu Vektoren ab und erreicht mit **$203{,}530$ Parametern** eine Validierungsgenauigkeit von $\approx 87\%$.
 
 <!--en:b1c34e5d-->
-- **CNN LeNet-5:** Erhält die zweidimensionale Lokalität und verwendet überall dieselben $5 \times 5$-Faltungskerne. Erreicht **$\approx 88\text{--}90\%$** mit **um den Faktor $3.3\times$ weniger Parametern** ($61{,}706$).
+- **CNN LeNet-5:** Erhält die zweidimensionale Lokalität und verwendet überall dieselben $5 \times 5$-Faltungskerne. Erreicht **$\approx 88\text{--}90\%$** mit **$3.3\times$ weniger Parametern** ($61{,}706$).
 
 <!--en:8759dcc1-->
 - **Kontrollierter Test:** Alle 784 Pixel permutieren, um den räumlichen induktiven Bias zu isolieren
@@ -236,7 +236,7 @@ LeNet besteht aus einem **Faltungsencoder** (räumliche Auflösung $28 \to 14 \t
 - **Faltungsblock 2:** $5 \times 5$-Faltung ($6 \to 16$ Kanäle, $p=0, s=1$) $\to$ Sigmoidfunktion $\to$ $2 \times 2$-Average-Pooling ($s=2$).
 
 <!--en:11db2e6e-->
-- **Vollständig verbundener Kopf:** Umformen zum Vektor ($16 \times 5 \times 5 = 400$) $\to$ vollständig verbunden ($120$) $\to$ Sigmoidfunktion $\to$ vollständig verbunden ($84$) $\to$ Sigmoidfunktion $\to$ vollständig verbunden ($10$).
+- **Vollständig verbundener Kopf:** Abflachen ($16 \times 5 \times 5 = 400$) $\to$ vollständig verbunden ($120$) $\to$ Sigmoidfunktion $\to$ vollständig verbunden ($84$) $\to$ Sigmoidfunktion $\to$ vollständig verbunden ($10$).
 
 <!--en:307e5639-->
 ::: {.slide title="Das historische LeNet-5 (1998) und unsere Lehrbuchversion"}
@@ -275,7 +275,7 @@ Alle Gewichte nach Xavier initialisieren, Encoder und vollständig verbundenen K
 - **Faltungen ($4.2\%$ der Parameter, $85.9\%$ der MACs):** Conv1 ($156$ Parameter) und Conv2 ($2{,}416$ Parameter) verwenden jedes Gewicht an $784$ bzw. $100$ räumlichen Positionen ($357{,}600$ MACs).
 
 <!--en:b2f786a6-->
-- **Vollständig verbundener Kopf ($95.8\%$ der Parameter, $14.1\%$ der MACs):** `Dense1` ($400 \to 120$) enthält **$78\%$ aller Parameter** ($48{,}120$), wird aber nur einmal pro Bild ausgewertet.
+- **Vollständig verbundener Kopf ($95.8\%$ der Parameter, $14.1\%$ der MACs):** `Dense1` ($400 \to 120$) enthält **$78\%$ aller Gewichte** ($48{,}120$), wird aber nur einmal pro Bild ausgewertet.
 
 <!--en:0cef38df-->
 ::: {.slide title="Vier Sigmoidfunktionen und das Problem verschwindender Gradienten"}
@@ -299,7 +299,7 @@ Alle Gewichte nach Xavier initialisieren, Encoder und vollständig verbundenen K
 [30 Epochen Minibatch-SGD (Batchgröße 128, Lernrate 2.0)]{.kicker}
 
 <!--en:7679eaff-->
-- **Trainingsverlauf:** Je nach Initialisierung dauert das Plateau bei $\mathcal{L} \approx 2.30$ wenige Epochen oder entfällt ganz. Die Validierungsgenauigkeit erreicht **$\approx 88\text{--}90\%$** (um den Faktor $3.3\times$ weniger Parameter als beim MLP).
+- **Trainingsverlauf:** Je nach Initialisierung dauert das Plateau bei $\mathcal{L} \approx 2.30$ wenige Epochen oder entfällt ganz. Die Validierungsgenauigkeit erreicht **$\approx 88\text{--}90\%$** ($3.3\times$ weniger Parameter als beim MLP).
 
 <!--en:57cf3c2b-->
 ::: {.slide title="Faltungskerne und Merkmalskarten der ersten Schicht"}
@@ -314,7 +314,7 @@ Eine vollständig verbundene Schicht lernt globale $28 \times 28$-Vorlagen, Conv
 ::: {.slide title="Die gelernten Kanten- und Silhouettenfilter von LeNet"}
 
 <!--en:22ed13d5-->
-[Richtungsabhängige Kantendetektoren allein aus Klassenlabeln]{.kicker}
+[Richtungsabhängige Kantendetektoren allein aus Klassenlabels]{.kicker}
 
 <!--en:443367df-->
 ::: {.slide title="Kontrolliertes Experiment mit permutierten Pixeln"}
@@ -344,7 +344,7 @@ Jedes permutierte Bild enthält dieselben 784 Pixelintensitäten wie zuvor. Die 
 [Erneutes Training von LeNet auf Fashion-MNIST mit permutierten Pixeln]{.kicker}
 
 <!--en:8a230a85-->
-::: {.slide title="Geordnete und permutierte Pixel im Vergleich: die räumliche Vorannahme (Forts.)"}
+::: {.slide title="Geordnete und permutierte Pixel im Vergleich: die räumliche Vorannahme (Fortsetzung)"}
 
 <!--en:a08e4c47-2-->
 [Erneutes Training von LeNet auf Fashion-MNIST mit permutierten Pixeln]{.kicker}
@@ -386,7 +386,7 @@ Jedes permutierte Bild enthält dieselben 784 Pixelintensitäten wie zuvor. Die 
 [Verständnisfragen]{.kicker}
 
 <!--en:99d3198b-->
-- **1. Kopf mit Global-Average-Pooling:** Ersetzt man `Flatten + 3 Dense` ($59{,}134$ Parameter) durch Global-Average-Pooling ($16 \times 5 \times 5 \to 16$) und eine lineare Schicht ($16 \to 10$, $170$ Parameter), sinkt die Gesamtzahl der Parameter von LeNet um den Faktor $22.5\times$ ($61{,}706 \to 2{,}742$).
+- **1. Kopf mit Global-Average-Pooling:** Ersetzt man `Flatten + 3 Dense` ($59{,}134$ Parameter) durch Global-Average-Pooling ($16 \times 5 \times 5 \to 16$) und eine lineare Schicht ($16 \to 10$, $170$ Parameter), sinkt die Gesamtzahl der Parameter von LeNet ($22.5\times$ weniger Parameter: $61{,}706 \to 2{,}742$).
 
 <!--en:16a674c6-->
 - **2. Warum ReLU eine niedrigere Lernrate braucht:** ReLU hat die Steigung eins ($\sigma' = 1$ für $x>0$). Die vier Faktoren $\sigma' \le \tfrac{1}{4}$ entfallen, sodass das Training mit $\eta = 2.0$ divergiert.
@@ -410,10 +410,10 @@ Jedes permutierte Bild enthält dieselben 784 Pixelintensitäten wie zuvor. Die 
 | **Aktivierung und Lernrate** | ReLU, $\eta = 0.1$ | Sigmoidfunktion ($\sigma' \le 1/4$), $\eta = 2.0$ | ReLU / GELU und BatchNorm / LayerNorm |
 
 <!--en:408688a4-->
-| **Downsampling und Kopf** | Entfällt (Eingabe gleich zu Beginn zum Vektor umgeformt) | $2 \times 2$-Average-Pooling und vollständig verbundener Kopf mit 3 Schichten | Faltung mit Stride / Max-Pooling und Global-Average-Pooling |
+| **Downsampling und Kopf** | Entfällt (Eingabe gleich zu Beginn abgeflacht) | $2 \times 2$-Average-Pooling und vollständig verbundener Kopf mit 3 Schichten | Faltung mit Stride / Max-Pooling und Global-Average-Pooling |
 
 <!--en:dd2223d0-->
-| **Fashion-MNIST (geordnete Pixel)** | $\approx 87\%$ | **$\approx 88\text{--}90\%$** (um den Faktor $3.3\times$ weniger Parameter) | $> 92\%$ mit tieferen Residualstufen |
+| **Fashion-MNIST (geordnete Pixel)** | $\approx 87\%$ | **$\approx 88\text{--}90\%$** ($3.3\times$ weniger Parameter) | $> 92\%$ mit tieferen Residualstufen |
 
 <!--en:10033a07-->
 | **Fashion-MNIST (permutierte Pixel)** | $\approx 87\%$ (permutationsinvariant) | **$\approx 85\text{--}86\%$** (Lokalität aufgehoben) | Starker Rückgang ohne räumliches Gitter |

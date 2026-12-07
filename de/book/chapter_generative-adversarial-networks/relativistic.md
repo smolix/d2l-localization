@@ -369,7 +369,7 @@ Bei fester Paarbildung $\mathcal{E}_{\mathrm{diag}}$ von jedem Index $i$ eines e
 Über alle Zuordnungen in $\{0, \ldots, n-1\}^n$ ($n = 2, 3$) die Kollisionen zählen, die strikte lokale Minima sind:
 
 <!--en:d13cacf2-->
-::: {.slide title="Warum beim Minibatch-Training die Kollisionen aller Paare auftreten"}
+::: {.slide title="Warum beim Minibatchtraining die Kollisionen aller Paare auftreten"}
 
 <!--en:e623fc07-->
 [Stolperstein in der Praxis]{.kicker}
@@ -432,7 +432,7 @@ Fragen zu relativistischen paarweisen Zielfunktionen:
 2. Bei $x'_1 = x'_2 = x_1$ bildet die Kante $1 \to 1$ einen Zyklus der Länge 1 (Beitrag $-\frac{1}{2}\log 2$). Die Kante $2 \to 1$ liegt außerhalb eines Zyklus (Beitrag $0$). Das ergibt $\mathcal{E}_{\mathrm{diag}} = -\frac{1}{2}\log 2 \approx -0.347$. Bewegt sich $x'_2$ durch den leeren Raum auf $x_2$ zu, bleibt $\mathcal{E}_{\mathrm{diag}}$ **völlig konstant** bei $-\frac{1}{2}\log 2$. Der Verlust fällt erst auf $-\log 2$, wenn $x'_2$ auf $x_2$ trifft und den zweiten Zyklus der Länge 1 schließt ($2 \to 2$).
 
 <!--en:461ab958-->
-::: {.slide title="Verständnisfragen zu relativistischen Kritikern und Paarbildung (Forts.)"}
+::: {.slide title="Verständnisfragen zu relativistischen Kritikern und Paarbildung (Fortsetzung)"}
 
 <!--en:929b7671-2-->
 [Verständnis prüfen]{.kicker}

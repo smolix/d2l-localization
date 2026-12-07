@@ -77,7 +77,7 @@ Beim Problem mit zwei Datenbändern :eqref:`eq_beyond_twoband` lässt sich der B
 Jeder Schüler $g(c, z)$ erhält nun eine eindimensionale gaußverteilte latente Variable $z \sim \mathcal{N}(0, 1)$, sodass er beide Bänder abdecken kann. Wir vergleichen drei Trainingsziele beim Rauschpegel $\tau = 2$ des Lehrers:
 
 <!--en:6d009697-->
-1. *Nur Regression*: Wir minimieren $\|\hat x - \operatorname{stop\_grad}(\text{teacher}(\hat x + \tau\xi, c, \tau))\|^2$. Die Steigung von :eqref:`eq_beyond_teacher` bezüglich $\tilde x$ beträgt höchstens $(\tau^2 + 0.05^2)^{-1} \approx \tfrac14 < 1$ für $\tau = 2$. Die rechte Seite der Fixpunktgleichung $u = \mathbb{E}_\xi[\tanh((u + \sqrt{\tau^2 + 0.05^2}\,\xi)/(\tau^2 + 0.05^2))]$ für den Versatz $u = g(c, z) - c$ ist daher eine Kontraktion mit dem einzigen Fixpunkt $u = 0$ (im leeren Korridor).
+1. *Nur Regression*: Wir minimieren $\|\hat x - \operatorname{stop\_grad}(\text{teacher}(\hat x + \tau\xi, c, \tau))\|^2$. Die Steigung von :eqref:`eq_beyond_teacher` in $\tilde x$ beträgt höchstens $(\tau^2 + 0.05^2)^{-1} \approx \tfrac14 < 1$ für $\tau = 2$. Die rechte Seite der Fixpunktgleichung $u = \mathbb{E}_\xi[\tanh((u + \sqrt{\tau^2 + 0.05^2}\,\xi)/(\tau^2 + 0.05^2))]$ für den Versatz $u = g(c, z) - c$ ist daher eine Kontraktion mit dem einzigen Fixpunkt $u = 0$ (im leeren Korridor).
 
 <!--en:0df62ab1-->
 2. *Nur Kritiker*: Wir trainieren $g(c, z)$ gegen einen bedingten Diskriminator $D(x, c)$ mit `d2l.gan_loss_D` und `d2l.gan_loss_G`.
@@ -113,7 +113,7 @@ Drei wichtige Klassen moderner generativer Systeme kombinieren einen Regressions
 2. **Latente Bild-Autoencoder (Tokenizer):** Latente Diffusionsmodelle (:numref:`sec_diffusion-latent`) komprimieren Bilder mithilfe eines Autoencoders in einen niedrigerdimensionalen latenten Raum (etwa mit VQGAN oder dem VAE von Stable Diffusion, :citet:`Esser.Rombach.Ommer.2021,Rombach.Blattmann.Lorenz.ea.2022`). Der komprimierte latente Code legt feine lokale Texturen nur unvollständig fest. Deshalb ergänzen wir beim Training des Decoders die pixelweisen $L_1/L_2$-Verluste und den wahrnehmungsbasierten Verlust (LPIPS) um einen Diskriminator für lokale Bildausschnitte (PatchGAN). Er sorgt für scharfe, hochfrequente Texturen.
 
 <!--en:5984b9f1-->
-3. **Neuronale Sprachvocoder:** Systeme zur Sprachsynthese aus Text sagen typischerweise ein Mel-Spektrogramm vorher. Es enthält für jeden Zeitrahmen die Beträge der Frequenzkomponenten, verwirft aber die Phase. Ein Vocoder wie HiFi-GAN :cite:`Kong.Kim.Bae.2020` rekonstruiert daraus die Audiowellenform. Mitteln wir eine Sinusschwingung $\sin(\omega n + \vartheta)$ über eine unbekannte Phase $\vartheta \sim \textrm{Uniform}[-a, a]$, sinkt ihre Amplitude um den Faktor $\sin(a)/a$. Für $\vartheta \sim \textrm{Uniform}[-\pi, \pi]$ verschwindet sie ganz (Übung :exref:`ex_adversarial-losses-phase`). Die Regression der Wellenform führt dann zu Stille. HiFi-GAN kombiniert deshalb einen $L_1$-Verlust für das Mel-Spektrogramm und einen Verlust für den Abgleich der Diskriminatoraktivierungen mit Wellenformdiskriminatoren für mehrere Perioden und Skalen.
+3. **Neuronale Sprachvocoder:** Systeme zur Sprachsynthese aus Text sagen meist ein Mel-Spektrogramm vorher. Es enthält für jeden Zeitrahmen die Beträge der Frequenzkomponenten, verwirft aber die Phase. Ein Vocoder wie HiFi-GAN :cite:`Kong.Kim.Bae.2020` rekonstruiert daraus die Audiowellenform. Mitteln wir eine Sinusschwingung $\sin(\omega n + \vartheta)$ über eine unbekannte Phase $\vartheta \sim \textrm{Uniform}[-a, a]$, sinkt ihre Amplitude um den Faktor $\sin(a)/a$. Für $\vartheta \sim \textrm{Uniform}[-\pi, \pi]$ verschwindet sie ganz (Übung :exref:`ex_adversarial-losses-phase`). Die Regression der Wellenform führt dann zu Stille. HiFi-GAN kombiniert deshalb einen $L_1$-Verlust für das Mel-Spektrogramm und einen Verlust für den Abgleich der Diskriminatoraktivierungen mit Wellenformdiskriminatoren für mehrere Perioden und Skalen.
 
 <!--en:75054aad-->
 ## Vergleich der adversarialen Zielfunktionen dieses Kapitels
@@ -254,7 +254,7 @@ Zwei identische MLPs mit 2 versteckten Schichten und $\tanh$-Aktivierung (`g_mse
 Zwei identische MLPs mit 2 versteckten Schichten und $\tanh$-Aktivierung (`g_mse` und `g_adv`, $1 \to 32 \to 32 \to 1$) beginnen das Training mit denselben Gewichten. `g_adv` addiert das Beobachtungsrauschen $0.05\,\xi'$ der Daten und trainiert gegen einen Kritiker $D(x, c)$ mit Leaky ReLU. Dazu dienen `gan_loss_D` und `gan_loss_G`:
 
 <!--en:dd8e650d-->
-::: {.slide title="Training mit quadratischem Fehler und adversariales Training (Forts.)" only="jax"}
+::: {.slide title="Training mit quadratischem Fehler und adversariales Training (Fortsetzung)" only="jax"}
 
 <!--en:ab269957-3-->
 [Kontrollierter Vergleich im Code]{.kicker}
@@ -287,7 +287,7 @@ Die Auswertung beider trainierter Prädiktoren für $201$ Eingaben $c \in [-1, 1
 - **Exakter Faktor 2 beim MSE:** Für einen idealen stochastischen Sampler $\hat{x} \sim p(x \mid c)$, der die bedingte Datenverteilung exakt trifft ($q = p$), ist der erwartete quadratische Fehler **doppelt** so groß wie für den bedingten Mittelwert $\mu(c)$ ($2.0050$ gegenüber $1.0025$).
 
 <!--en:602c76fe-->
-- **3 dB Einbuße beim PSNR (Blau & Michaeli, 2018):** Vollkommen realistische Bilder kosten gegenüber dem unscharfen bedingten Mittelwert zwangsläufig bis zu $10\log_{10} 2 \approx 3.01\text{ dB}$ beim PSNR.
+- **3 dB Einbuße beim PSNR (Blau und Michaeli, 2018):** Vollkommen realistische Bilder kosten gegenüber dem unscharfen bedingten Mittelwert zwangsläufig bis zu $10\log_{10} 2 \approx 3.01\text{ dB}$ beim PSNR.
 
 <!--en:f1f165ff-->
 ::: {.slide title="Mehrdeutige Ziele und begrenzte Modellkapazität"}
@@ -338,7 +338,7 @@ Die Auswertung beider trainierter Prädiktoren für $201$ Eingaben $c \in [-1, 1
 `train_student` trainiert einen stochastischen Schüler $g(c, z)$ ($z \sim \mathcal{N}(0, 1)$). Dazu dient entweder der Regressionsverlust gegenüber dem eingefrorenen entrauschenden Lehrer ($\tau = 2.0$), ein adversarialer Kritiker $D(x, c)$ oder beides zusammen (`critic + regression`):
 
 <!--en:b59b0c70-->
-::: {.slide title="Implementierung der Einschrittdestillation mit Kritiker (Forts.)" only="pytorch"}
+::: {.slide title="Implementierung der Einschrittdestillation mit Kritiker (Fortsetzung)" only="pytorch"}
 
 <!--en:29b545ed-2-->
 [Experiment im Code]{.kicker}
@@ -356,7 +356,7 @@ Jeder Schritt aktualisiert zuerst den Kritiker, sofern vorhanden. Danach passt e
 `train_student` trainiert einen stochastischen Schüler $g(c, z)$ ($z \sim \mathcal{N}(0, 1)$). Dazu dient entweder der Regressionsverlust gegenüber dem eingefrorenen entrauschenden Lehrer ($\tau = 2.0$), ein adversarialer Kritiker $D(x, c)$ oder beides zusammen (`critic + regression`):
 
 <!--en:4f28f33a-->
-::: {.slide title="Implementierung der Einschrittdestillation mit Kritiker (Forts.)" only="jax"}
+::: {.slide title="Implementierung der Einschrittdestillation mit Kritiker (Fortsetzung)" only="jax"}
 
 <!--en:29b545ed-4-->
 [Experiment im Code]{.kicker}
@@ -371,7 +371,7 @@ Der Verlust des Schülers addiert zum Term des Kritikers das $\lambda$-Fache des
 [Vergleich mit drei Zufallsstartwerten]{.kicker}
 
 <!--en:843bf78e-->
-Alle drei Schülervarianten durchlaufen den Test für $201$ Eingaben $c$ und $64$ Quantile der latenten Variablen $z$. Die Ergebnisse für drei Zufallsstartwerte bestätigen unsere Fixpunktanalyse:
+Alle drei Schülervarianten durchlaufen den Test für $201$ Eingaben $c$ und $64$ Quantile der latenten Variablen $z$. Die Ergebnisse für drei Zufallsstartwerte bestätigen die Fixpunktanalyse:
 
 <!--en:a45a6e16-->
 - **1. Nur Regression auf den Lehrer:** $100\%$ der Ausgaben fallen in den leeren Korridor (etwa eine Einheit Abstand zu jedem Band). Der Schüler ignoriert $z$.
@@ -449,7 +449,7 @@ Alle drei Schülervarianten durchlaufen den Test für $201$ Eingaben $c$ und $64
 ::: {.slide title="Verständnisfragen zu Unschärfe, Destillation und Phase"}
 
 <!--en:929b7671-->
-[Wissenskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:2456dca4-->
 Fragen zur Unschärfe durch bedingte Mittelung und zur Rolle adversarialer Verluste in modernen generativen Pipelines:
@@ -470,10 +470,10 @@ Fragen zur Unschärfe durch bedingte Mittelung und zur Rolle adversarialer Verlu
 2. Bei $a = \pi / 2$ sinkt die Amplitude auf den Faktor $\frac{\sin(\pi/2)}{\pi/2} = \mathbf{\frac{2}{\pi} \approx 0.637}$ ihres ursprünglichen Werts. Minimiert der Vocoder nur den Fehler der DFT-Beträge pro Zeitrahmen, bleibt die Phase $\vartheta_k$ jedes Zeitrahmens unabhängig. Die **Phasensprünge erzeugen Knackgeräusche** an jeder Rahmengrenze, die ein Wellenformdiskriminator im Zeitbereich sofort bestraft.
 
 <!--en:ef20a051-->
-::: {.slide title="Verständnisfragen zu Unschärfe, Destillation und Phase (Forts.)"}
+::: {.slide title="Verständnisfragen zu Unschärfe, Destillation und Phase (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Wissenskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:ac121b30-->
 3. **Wahl des Trainingsverfahrens:** Welche dieser Aufgaben nutzen heute einen adversarialen Kritiker? (a) Pre-Training eines allgemeinen Text-zu-Bild-Basismodells von Grund auf, (b) Destillation eines Diffusionsmodells mit 50 Schritten zu einem Generator mit 1 Schritt oder (c) Training des Decoders eines Bild-Tokenizers für latente Diffusion?

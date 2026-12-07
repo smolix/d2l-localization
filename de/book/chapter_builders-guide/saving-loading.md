@@ -2,7 +2,7 @@
 # Speichern, Laden und vortrainierte Gewichte
 
 <!--en:825598a2-->
-Ein trainiertes neuronales Netz geht überraschend leicht verloren. Es existiert nur im Arbeitsspeicher des Prozesses, der es trainiert hat. Sobald der Prozess endet, verschwinden alle gelernten Gewichte, sofern sie nicht auf der Festplatte gespeichert sind. Das gilt für das reguläre Ende des Skripts ebenso wie für einen Fehler, ein versehentlich herausgezogenes Stromkabel am Server oder den Abbruch einer Cloud-Instanz durch den Anbieter. Bei den kleinen Beispielmodellen der vorigen Kapitel kostet uns der Verlust des Trainingsfortschritts Minuten. Bei heutigen Modellgrößen können Wochen an Rechenzeit verloren gehen, und Hardwareausfälle gehören zum Alltag. Innerhalb von 54 Tagen verzeichnete Meta beim Pre-Training von Llama 3 405B auf bis zu 16 384 GPUs 419 unerwartete Unterbrechungen, also etwa eine alle drei Stunden :cite:`Grattafiori.Dubey.Jauhri.ea.2024`. Ein Lauf dieser Größenordnung kann nur zu Ende kommen, wenn sich der Trainingsstand per Checkpointing zuverlässig sichern und das Training anschließend fortsetzen lässt.
+Ein trainiertes neuronales Netz geht überraschend leicht verloren. Es existiert nur im Arbeitsspeicher des Prozesses, der es trainiert hat. Sobald der Prozess endet, verschwinden alle gelernten Gewichte, sofern sie nicht auf der Festplatte gespeichert sind. Das gilt für das reguläre Ende des Skripts ebenso wie für einen Fehler, ein versehentlich herausgezogenes Stromkabel am Server oder den Abbruch einer Cloud-Instanz durch den Anbieter. Bei den kleinen Beispielmodellen der vorigen Kapitel kostet uns der Verlust des Trainingsfortschritts Minuten. Bei heutigen Modellgrößen können Wochen an Rechenzeit verloren gehen, und Hardwareausfälle gehören zum Alltag. Innerhalb von 54 Tagen verzeichnete Meta beim Pre-Training des 405B-Modells Llama 3 auf bis zu 16 384 GPUs 419 unerwartete Unterbrechungen, also etwa eine alle drei Stunden :cite:`Grattafiori.Dubey.Jauhri.ea.2024`. Ein Lauf dieser Größenordnung kann nur zu Ende kommen, wenn sich der Trainingsstand per Checkpointing zuverlässig sichern und das Training anschließend fortsetzen lässt.
 
 <!--en:f165cb98-->
 Ebenso häufig speichern wir Gewichte, um trainierte Modelle mit anderen zu teilen. So können diese das Modell für die Inferenz nutzen oder feinabstimmen, ohne es von Grund auf trainieren zu müssen (:numref:`sec_fine_tuning`). In beiden Fällen stellen sich dieselben praktischen Fragen. Was genau gehört auf die Festplatte? Welche Dateiformate lassen sich sicher laden? Wie prüfen wir, ob die Gewichte zu unserer Architektur passen?
@@ -149,10 +149,10 @@ Warum wirft schon ein Schritt mit neu initialisiertem Adam ein beinahe konvergie
 ## Vortrainierte Gewichte
 
 <!--en:322ecdc8-->
-Nun kommen wir zum zweiten wichtigen Einsatz gespeicherter Zustände. Wir initialisieren ein Modell mit Gewichten, die andere bereits trainiert haben. Ein auf ImageNet (1.2 Millionen Bilder aus 1000 Kategorien) trainiertes Basisnetz (backbone) lernt vielfältige visuelle Repräsentationen, die sich gut auf neue Aufgaben übertragen lassen. Für eine Aufgabe mit 10 Klassen laden wir alle Schichten bis auf den *Ausgabekopf* des Klassifikators. An seine Stelle setzen wir eine neue lineare Schicht mit 10 Ausgaben. Wir zeigen das am Beispiel von ResNet-50 (rund 25 Millionen Parameter, ohne den Ausgabekopf für 1000 Klassen sind es 23.5 Millionen). Konvolutionäre Netze untersuchen wir in :numref:`chap_cnn` und :numref:`chap_modern_cnn`. Zum Laden der Gewichte genügt es, ResNet-50 als Zustandswörterbuch mit einigen Hundert benannten Tensoren zu betrachten.
+Nun kommen wir zum zweiten wichtigen Einsatz gespeicherter Zustände. Wir initialisieren ein Modell mit Gewichten, die andere bereits trainiert haben. Eine auf ImageNet (1.2 Millionen Bilder aus 1000 Kategorien) trainierte Grundarchitektur (backbone) lernt vielfältige visuelle Repräsentationen, die sich gut auf neue Aufgaben übertragen lassen. Für eine Aufgabe mit 10 Klassen laden wir alle Schichten bis auf den *Ausgabekopf* des Klassifikators. An seine Stelle setzen wir eine neue lineare Schicht mit 10 Ausgaben. Wir zeigen das am Beispiel von ResNet-50 (rund 25 Millionen Parameter, ohne den Ausgabekopf für 1000 Klassen sind es 23.5 Millionen). Konvolutionäre Netze untersuchen wir in :numref:`chap_cnn` und :numref:`chap_modern_cnn`. Zum Laden der Gewichte genügt es, ResNet-50 als Zustandswörterbuch mit einigen Hundert benannten Tensoren zu betrachten.
 
 <!--en:531e0ff2-->
-Externe Gewichtsdateien passen selten genau zu einem eigens angepassten Zielmodell. Wer Abweichungen stillschweigend übergeht, übersieht leicht Fehler. Um zu zeigen, wie eine Ladefunktion eine teilweise Übernahme prüft, entfernen wir zwei Gruppen von Tensoren aus dem vortrainierten Zustand von ResNet-50. Den Ausgabekopf für die Klassifikation entfernen wir, weil wir ihn *absichtlich* ersetzen. Zusätzlich entfernen wir die gesamte letzte Stufe des Basisnetzes, um einen beschädigten oder unpassenden Checkpoint zu simulieren. Wir laden die übrigen Tensoren in ein neues ResNet-50 für 10 Klassen und untersuchen zwei Mengen von Schlüsseln. *Fehlende* Schlüssel stehen für Modellparameter, die in der Datei fehlen und ihre Zufallsinitialisierung behalten. *Unerwartete* Schlüssel bezeichnen Dateieinträge, die das Modell nicht verwendet.
+Externe Gewichtsdateien passen selten genau zu einem eigens angepassten Zielmodell. Wer Abweichungen stillschweigend übergeht, übersieht leicht Fehler. Um zu zeigen, wie eine Ladefunktion eine teilweise Übernahme prüft, entfernen wir zwei Gruppen von Tensoren aus dem vortrainierten Zustand von ResNet-50. Den Ausgabekopf für die Klassifikation entfernen wir, weil wir ihn *absichtlich* ersetzen. Zusätzlich entfernen wir die gesamte letzte Stufe der Grundarchitektur, um einen beschädigten oder unpassenden Checkpoint zu simulieren. Wir laden die übrigen Tensoren in ein neues ResNet-50 für 10 Klassen und untersuchen zwei Mengen von Schlüsseln. *Fehlende* Schlüssel stehen für Modellparameter, die in der Datei fehlen und ihre Zufallsinitialisierung behalten. *Unerwartete* Schlüssel bezeichnen Dateieinträge, die das Modell nicht verwendet.
 
 <!--en:a3eb0abb-->
 `load_state_dict(..., strict=False)` lädt die Tensoren mit passenden Schlüsseln und gibt `(missing_keys, unexpected_keys)` direkt zurück:
@@ -161,13 +161,13 @@ Externe Gewichtsdateien passen selten genau zu einem eigens angepassten Zielmode
 Wir berechnen die fehlenden und die unerwarteten Schlüssel als Mengendifferenzen zwischen den Parameterpfaden des Modells und den Schlüsseln des Checkpoints:
 
 <!--en:2a347227-->
-Dass die Schlüssel für Gewicht und Bias des neuen Ausgabekopfs für 10 Klassen fehlen, ist zu erwarten. Dieser Ausgabekopf beginnt mit einer Zufallsinitialisierung. Die fehlenden Schlüssel aus der letzten Stufe des Basisnetzes sind dagegen ein Warnsignal. Hätten wir blind nur die passenden Tensoren geladen, bestünde ein großer Teil unseres „vortrainierten“ ResNet-50 unbemerkt aus Zufallsrauschen. Hier ist die Menge der unerwarteten Schlüssel leer. Enthält sie Einträge, deutet das meist auf ein umbenanntes Modul hin, dessen Gewichte nie geladen wurden. Prüfen Sie in Produktivcode immer ausdrücklich, ob die fehlenden und unerwarteten Schlüssel *nur* den Schichten entsprechen, die Sie ersetzen oder entfernen wollten. Lösen Sie bei jeder anderen Abweichung einen Fehler aus.
+Dass die Schlüssel für Gewicht und Bias des neuen Ausgabekopfs für 10 Klassen fehlen, ist zu erwarten. Dieser Ausgabekopf beginnt mit einer Zufallsinitialisierung. Die fehlenden Schlüssel aus der letzten Stufe der Grundarchitektur sind dagegen ein Warnsignal. Hätten wir blind nur die passenden Tensoren geladen, bestünde ein großer Teil unseres „vortrainierten“ ResNet-50 unbemerkt aus Zufallsrauschen. Hier ist die Menge der unerwarteten Schlüssel leer. Enthält sie Einträge, deutet das meist auf ein umbenanntes Modul hin, dessen Gewichte nie geladen wurden. Prüfen Sie in Produktivcode immer ausdrücklich, ob die fehlenden und unerwarteten Schlüssel *nur* den Schichten entsprechen, die Sie ersetzen oder entfernen wollten. Lösen Sie bei jeder anderen Abweichung einen Fehler aus.
 
 <!--en:49f5938e-->
-Nach dieser Prüfung beginnen wir das Transferlernen (transfer learning) üblicherweise mit dem *Einfrieren* des vortrainierten Basisnetzes (:numref:`subsec_freezing`). So trainieren die ersten Updates nur den neuen Ausgabekopf. Anschließend geben wir gezielt tiefere Schichten für das Training frei (:numref:`sec_fine_tuning`).
+Nach dieser Prüfung beginnen wir das Transferlernen (transfer learning) üblicherweise mit dem *Einfrieren* der vortrainierten Grundarchitektur (:numref:`subsec_freezing`). So trainieren die ersten Updates nur den neuen Ausgabekopf. Anschließend geben wir gezielt tiefere Schichten für das Training frei (:numref:`sec_fine_tuning`).
 
 <!--en:994397f0-->
-Bisher fanden alle Berechnungen in diesem Kapitel auf der CPU des Hostrechners statt, und der Zustand lag in dessen Arbeitsspeicher. In :numref:`sec_use_gpu` verlagern wir sowohl den Zustand als auch die Berechnungen auf GPUs.
+Bisher liefen alle Berechnungen in diesem Kapitel auf der CPU des Host-Rechners, und der Zustand lag in dessen Arbeitsspeicher. In :numref:`sec_use_gpu` verlagern wir sowohl den Zustand als auch die Berechnungen auf GPUs.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -189,28 +189,28 @@ Wenn wir ein Modell speichern, sichern wir seinen *Zustand*. Das ist ein Wörter
     1. Laden Sie `mlp.safetensors` in `MLP2` mit `load_dict(..., allow_missing=True, ignore_extra=True)`. Berechnen Sie die Mengen der fehlenden und der unerwarteten Schlüssel und erläutern Sie jeden Eintrag.
     1. Benennen Sie die Schlüssel der Datei vor dem Laden so um, dass sie den Namen von `MLP2` entsprechen. Prüfen Sie, ob nur `hidden2` seine neue Initialisierung behält. Sorgen Sie dafür, dass das Laden bei jedem unerwarteten Schlüssel und bei jedem fehlenden Schlüssel außerhalb von `hidden2` einen Fehler auslöst.
 
-    *Nach Matthew Inkawhich, [Modelle speichern und laden](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), Abschnitt „Warmstarting Model Using Parameters from a Different Model“.*
+    *Nach Matthew Inkawhich, [Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), Abschnitt „Warmstarting Model Using Parameters from a Different Model“.*
 
 <!--en:5f64d242-->
 2. [code] **Teilweises Laden.** Definieren Sie `MLP2` als Kopie von `MLP`. Fügen Sie vor der Ausgabeschicht eine zweite versteckte Schicht namens `hidden2` mit der Breite 256 ein. Benennen Sie das Attribut `output` in `head` um.
     1. Laden Sie `mlp.safetensors` in `MLP2` mit `load_state_dict(..., strict=False)`. Lesen Sie den zurückgegebenen Bericht und erläutern Sie jeden fehlenden und jeden unerwarteten Schlüssel.
     1. Benennen Sie die Schlüssel der Datei vor dem Laden so um, dass sie den Namen von `MLP2` entsprechen. Prüfen Sie, ob nur `hidden2` seine neue Initialisierung behält. Sorgen Sie dafür, dass das Laden bei jedem unerwarteten Schlüssel und bei jedem fehlenden Schlüssel außerhalb von `hidden2` einen Fehler auslöst.
 
-    *Nach Matthew Inkawhich, [Modelle speichern und laden](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), Abschnitt „Warmstarting Model Using Parameters from a Different Model“.*
+    *Nach Matthew Inkawhich, [Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), Abschnitt „Warmstarting Model Using Parameters from a Different Model“.*
 
 <!--en:5512be56-->
 2. [code] **Teilweises Laden.** Definieren Sie `MLP2` als Kopie von `MLP`. Fügen Sie vor der Ausgabeschicht eine zweite versteckte Schicht namens `hidden2` mit der Breite 256 ein. Nennen Sie die Ausgabeschicht `head` statt `output`.
     1. Laden Sie `mlp.safetensors` in `MLP2`, indem Sie jeder Variablen, deren `path` in der Datei vorkommt, ihren Wert aus der Datei zuweisen. Listen Sie die Variablen auf, die ihre neue Initialisierung behalten, sowie die Dateieinträge, zu denen es keine Variable gibt. Erläutern Sie jeden Fall.
     1. Benennen Sie die Schlüssel der Datei vor dem Zuweisen so um, dass sie den Pfaden von `MLP2` entsprechen. Prüfen Sie, ob nur `hidden2` seine neue Initialisierung behält. Sorgen Sie dafür, dass das Laden bei jedem unerwarteten Schlüssel und bei jedem fehlenden Pfad außerhalb von `hidden2` einen Fehler auslöst.
 
-    *Nach Matthew Inkawhich, [Modelle speichern und laden](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), Abschnitt „Warmstarting Model Using Parameters from a Different Model“.*
+    *Nach Matthew Inkawhich, [Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), Abschnitt „Warmstarting Model Using Parameters from a Different Model“.*
 
 <!--en:9e06d3d0-->
 2. [code] **Teilweises Laden.** Definieren Sie `MLP2` als Kopie von `MLP`. Fügen Sie vor der Ausgabeschicht eine zweite versteckte Schicht namens `hidden2` mit der Breite 256 ein. Benennen Sie das Attribut `output` in `head` um.
     1. Laden Sie `mlp.safetensors` in `MLP2`, indem Sie die Zustände anhand ihrer Schlüsselmengen zusammenführen, wie beim Laden des beschädigten Zustands von ResNet-50. Geben Sie die Mengen der fehlenden und der unerwarteten Schlüssel an und erläutern Sie jeden Eintrag.
     1. Benennen Sie die Schlüssel der Datei vor dem Zusammenführen so um, dass sie den Namen von `MLP2` entsprechen. Prüfen Sie, ob nur `hidden2` seine neue Initialisierung behält. Sorgen Sie dafür, dass das Zusammenführen bei jedem unerwarteten Schlüssel und bei jedem fehlenden Schlüssel außerhalb von `hidden2` einen Fehler auslöst.
 
-    *Nach Matthew Inkawhich, [Modelle speichern und laden](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), Abschnitt „Warmstarting Model Using Parameters from a Different Model“.*
+    *Nach Matthew Inkawhich, [Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), Abschnitt „Warmstarting Model Using Parameters from a Different Model“.*
 
 <!--en:d67c819b-->
 3. [code] **Speichern und Laden mit Datentypwechsel.** ● Eine `float16`-Zahl speichert 5 Exponentenbits und 10 Mantissenbits, eine `float32`-Zahl dagegen 8 und 23 (:numref:`sec_numerics`). Wandeln Sie die Parameter eines `MLP` in `float16` um, speichern Sie sie und laden Sie sie anschließend in ein `float32`-Modell der Klasse `MLP`.
@@ -237,7 +237,7 @@ Dateiein- und -ausgabe, Checkpoints und Serialisierung<br>**Zustandswörterbüch
 [Fehlertoleranz und Sicherheit]{.kicker}
 
 <!--en:ce2766da-->
-- **Hardwareausfälle gehören zum Alltag:** In 54 Tagen Pre-Training von Llama 3 405B auf $16{,}384$ GPUs verzeichnete Meta **419 unerwartete Unterbrechungen** (etwa 1 Absturz alle 3 Stunden).
+- **Hardwareausfälle gehören zum Alltag:** In 54 Tagen Pre-Training des 405B-Modells Llama 3 auf $16{,}384$ GPUs verzeichnete Meta **419 unerwartete Unterbrechungen** (etwa 1 Absturz alle 3 Stunden).
 
 <!--en:a84f208e-->
 - **Zum Fortsetzen reichen Gewichte allein nicht aus:** Startet Adam nur mit den gespeicherten Gewichten neu, steigt der Verlust schon beim ersten Update um den Faktor $>100\times$.
@@ -381,13 +381,13 @@ Eine `safetensors`-Datei enthält passive Metadaten und rohe Tensorbytes in drei
 - Beim Fortsetzen nach Schritt 200 mit gespeicherten Gewichten, gespeichertem Zustand des Zufallszahlengenerators und einem **neu initialisierten Adam-Optimierer** steigt der Verlust schon nach dem ersten Update um etwa drei Größenordnungen:
 
 <!--en:8b6a2f39-->
-::: {.slide title="Vortrainierte Gewichte des Basisnetzes für einen neuen Ausgabekopf laden"}
+::: {.slide title="Vortrainierte Gewichte der Grundarchitektur für einen neuen Ausgabekopf laden"}
 
 <!--en:38ef4284-->
 [Vorbereitung auf das Transferlernen]{.kicker}
 
 <!--en:7cd6e837-->
-Um ein auf ImageNet vortrainiertes ResNet-50 ($\sim 25\text{M}$ Parameter, $1{,}000$ Klassen) an einen Datensatz mit 10 Klassen anzupassen, das vortrainierte Basisnetz beibehalten und den abschließenden linearen Ausgabekopf ersetzen (`2048 -> 10`):
+Um ein auf ImageNet vortrainiertes ResNet-50 ($\sim 25\text{M}$ Parameter, $1{,}000$ Klassen) an einen Datensatz mit 10 Klassen anzupassen, die vortrainierte Grundarchitektur beibehalten und den abschließenden linearen Ausgabekopf ersetzen (`2048 -> 10`):
 
 <!--en:2f8523ea-->
 ::: {.slide title="Fehlende und unerwartete Schlüssel beim teilweisen Laden prüfen"}

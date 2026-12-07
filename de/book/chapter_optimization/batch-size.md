@@ -203,14 +203,14 @@ Batchgröße, Skala des Gradientenrauschens und kritische Batchgröße<br>**Sign
 [Schätzung der Rauschskala im laufenden Training]{.kicker}
 
 <!--en:19b86129-->
-- Um $\|\nabla f\|^2$ direkt zu berechnen, müssten wir den gesamten Datensatz durchlaufen.
+- Die direkte Berechnung von $\|\nabla f\|^2$ würde einen vollständigen Durchlauf über den Datensatz erfordern.
 
 <!--en:754f274c-->
-- Wir messen die mittlere quadrierte Gradientennorm $N_b = \mathbb{E}[\|\hat{\mathbf{g}}_b\|^2]$ bei zwei Minibatchgrößen $b_{\text{s}} < b_{\text{l}}$ und lösen das $2 \times 2$-Gleichungssystem $N_b = \|\nabla f\|^2 + \frac{\operatorname{tr}\boldsymbol{\Sigma}}{b}$:
+- Stattdessen wird die mittlere quadrierte Gradientennorm $N_b = \mathbb{E}[\|\hat{\mathbf{g}}_b\|^2]$ bei zwei Minibatchgrößen $b_{\text{s}} < b_{\text{l}}$ gemessen und das $2 \times 2$-Gleichungssystem $N_b = \|\nabla f\|^2 + \frac{\operatorname{tr}\boldsymbol{\Sigma}}{b}$ gelöst:
   $$\operatorname{tr}\boldsymbol{\Sigma} \approx \frac{N_{b_{\text{s}}} - N_{b_{\text{l}}}}{1/b_{\text{s}} - 1/b_{\text{l}}}$$
 
 <!--en:add7615f-->
-- Für die quadrierte Norm des Signals folgt $\|\nabla f\|^2 \approx \frac{b_{\text{l}} N_{b_{\text{l}}} - b_{\text{s}} N_{b_{\text{s}}}}{b_{\text{l}} - b_{\text{s}}}$. Erhalten wir etwa $N_{16} = 0.50$ und $N_{2048} = 0.103$, so gilt $\operatorname{tr}\boldsymbol{\Sigma} \approx 6.4$, $\|\nabla f\|^2 \approx 0.10$ und $b_{\text{noise}} \approx 64$.
+- Für die quadrierte Norm des Signals folgt $\|\nabla f\|^2 \approx \frac{b_{\text{l}} N_{b_{\text{l}}} - b_{\text{s}} N_{b_{\text{s}}}}{b_{\text{l}} - b_{\text{s}}}$. Für $N_{16} = 0.50$ und $N_{2048} = 0.103$ ergibt sich etwa $\operatorname{tr}\boldsymbol{\Sigma} \approx 6.4$, $\|\nabla f\|^2 \approx 0.10$ und $b_{\text{noise}} \approx 64$.
 
 <!--en:713ef73f-->
 ::: {.slide title="Wie b_noise beim Training von TinyLM wächst"}
@@ -219,7 +219,7 @@ Batchgröße, Skala des Gradientenrauschens und kritische Batchgröße<br>**Sign
 [Entwicklung der Rauschskala]{.kicker}
 
 <!--en:cb84686c-->
-- Wir messen `noise_scale` an `TinyLM` ($b_{\text{s}} = 8, b_{\text{l}} = 256$ Sequenzen) vor und nach $500$ Schritten mit Adam ($\eta = 3 \times 10^{-3}$):
+- Messung von `noise_scale` an `TinyLM` ($b_{\text{s}} = 8, b_{\text{l}} = 256$ Sequenzen) vor und nach $500$ Schritten mit Adam ($\eta = 3 \times 10^{-3}$):
   - **Bei der Initialisierung (Schritt 0):** $b_{\text{noise}} \approx 2$ Sequenzen. Für jedes Fenster muss das untrainierte Modell die globalen Byte-Häufigkeiten auf dieselbe Weise anpassen. Daher ist das gemeinsame Signal $\|\nabla f\|^2$ sehr stark.
   - **Nach 500 Schritten:** $b_{\text{noise}}$ wächst **um den Faktor $>30\times$ auf $\sim 50\text{--}150$ Sequenzen**. Dabei sinkt $\|\nabla f\|^2$, während die Unterschiede zwischen den Sequenzen $\operatorname{tr}\boldsymbol{\Sigma}$ bestehen bleiben.
 
@@ -285,7 +285,7 @@ Batchgröße, Skala des Gradientenrauschens und kritische Batchgröße<br>**Sign
 Warum brauchen **Adam und AdamW** im rauschdominierten Regime eine **Wurzelskalierung** $\eta(b) = \sqrt{b/b_0}\,\eta_0$ anstelle einer linearen Skalierung (Malladi et al., 2022)?
 
 <!--en:253ba539-->
-- Betrachten wir eine Koordinate, deren Minibatch-Gradient den wahren Mittelwert $\bar{g}$ und das Stichprobenrauschen $z\,\frac{\sigma}{\sqrt{b}}$ ($z \sim \mathcal{N}(0, 1)$) mit $\frac{\sigma}{\sqrt{b}} \gg |\bar{g}|$ hat.
+- Eine Koordinate habe im Minibatch-Gradienten den wahren Mittelwert $\bar{g}$ und das Stichprobenrauschen $z\,\frac{\sigma}{\sqrt{b}}$ ($z \sim \mathcal{N}(0, 1)$) mit $\frac{\sigma}{\sqrt{b}} \gg |\bar{g}|$.
 
 <!--en:d16b6c14-->
 - **Der Nenner von Adam liefert bei der Division bereits den Faktor $\sqrt{b}$:** Wegen $\sqrt{\hat{v}_t} \approx \sqrt{\bar{g}^2 + \sigma^2/b} \approx \frac{\sigma}{\sqrt{b}}$ verstärkt die Division durch $\sqrt{\hat{v}_t}$ die Drift des Signals um den Faktor $\sqrt{b}$:
@@ -302,7 +302,7 @@ Warum brauchen **Adam und AdamW** im rauschdominierten Regime eine **Wurzelskali
 [Versuchsreihe mit dem Sprachmodell]{.kicker}
 
 <!--en:5814ab3c-->
-- Wir trainieren `TinyLM` mit Adam ($\eta = 0.003\sqrt{b/64}$) bis zu einem Validierungsverlust von $1.9$ Nat bei Batchgrößen von $b \in \{4, 16, 64, 256\}$ Sequenzen:
+- Training von `TinyLM` mit Adam ($\eta = 0.003\sqrt{b/64}$) bis zu einem Validierungsverlust von $1.9$ Nat über $b \in \{4, 16, 64, 256\}$ Sequenzen:
   - **$b = 4 \to 16$ ($4\times$):** Die Schrittzahl sinkt etwa um den Faktor **$3\times$** ($\approx 4{,}000 \to 1{,}200$). Sie folgt nahezu der gestrichelten Linie für perfekte Skalierung ($S \propto 1/b$).
   - **$b = 64 \to 256$ ($4\times$):** Die Schrittzahl sinkt nur etwa um den Faktor **$2\times$** ($\approx 430 \to 215$). Die Gesamtzahl der verarbeiteten Sequenzen verdoppelt sich ($\approx 27{,}000 \to 55{,}000$), wenn $b$ die kritische Größe $b_{\text{crit}} \sim 100$ überschreitet.
 
@@ -313,7 +313,7 @@ Warum brauchen **Adam und AdamW** im rauschdominierten Regime eine **Wurzelskali
 [Versuchsreihe mit dem Bildklassifikator]{.kicker}
 
 <!--en:2a3e27f0-->
-- Wir trainieren `FashionCNN` mit Adam bis zum Verlust $0.35$ bei Batchgrößen von $b \in \{8, 32, 128, 512, 2048\}$ Bildern:
+- Training von `FashionCNN` mit Adam bis zum Verlust $0.35$ über $b \in \{8, 32, 128, 512, 2048\}$ Bilder:
   - **$b = 8 \to 32 \to 128$:** Die Schrittzahl sinkt nahezu im umgekehrten Verhältnis zur Batchgröße (von $2{,}300\text{--}3{,}000$ Schritten auf etwa $700$ und dann auf etwa $240$). Die Zahl der verarbeiteten Beispiele steigt nur langsam ($\sim 19{,}000\text{--}32{,}000$ Bilder).
   - **$b = 512 \to 2{,}048$ ($4\times$):** Die Schrittzahl sinkt nur um etwa ein Drittel ($\approx 120 \to 80$), während sich der Datenbedarf auf $163{,}840$ Bilder fast verdreifacht.
 
@@ -329,7 +329,7 @@ Warum brauchen **Adam und AdamW** im rauschdominierten Regime eine **Wurzelskali
   - **Steigung / Achsenabschnitt:** Empirische kritische Batchgröße $b_{\text{crit}}$.
 
 <!--en:af54f005-->
-- Die angepassten Werte ($b_{\text{crit}} \sim 80\text{--}110$ Sequenzen bei `TinyLM` und $b_{\text{crit}} \sim 200\text{--}350$ Bilder bei `FashionCNN`) haben dieselbe Größenordnung wie unsere Schätzung der Skala des Gradientenrauschens $b_{\text{noise}}$ aus zwei Batchgrößen.
+- Die angepassten Werte ($b_{\text{crit}} \sim 80\text{--}110$ Sequenzen bei `TinyLM` und $b_{\text{crit}} \sim 200\text{--}350$ Bilder bei `FashionCNN`) haben dieselbe Größenordnung wie der Schätzer mit zwei Batchgrößen für die Skala des Gradientenrauschens $b_{\text{noise}}$.
 
 <!--en:8f8f847c-->
 ::: {.slide title="Nach der Normierung liegen beide Modelle auf einer universellen Pareto-Kurve"}
@@ -338,11 +338,11 @@ Warum brauchen **Adam und AdamW** im rauschdominierten Regime eine **Wurzelskali
 [Grenzkurve für Schrittzahl und Zahl der Beispiele]{.kicker}
 
 <!--en:6714c7de-->
-- Eliminieren wir $b / b_{\text{crit}}$ aus $\frac{S(b)}{S_{\min}} = 1 + \frac{b_{\text{crit}}}{b}$ und $\frac{E(b)}{E_{\min}} = 1 + \frac{b}{b_{\text{crit}}}$ (mit $E_{\min} = b_{\text{crit}}S_{\min}$), erhalten wir eine von der Architektur unabhängige Hyperbel:
+- Elimination von $b / b_{\text{crit}}$ aus $\frac{S(b)}{S_{\min}} = 1 + \frac{b_{\text{crit}}}{b}$ und $\frac{E(b)}{E_{\min}} = 1 + \frac{b}{b_{\text{crit}}}$ (mit $E_{\min} = b_{\text{crit}}S_{\min}$) liefert eine von der Architektur unabhängige Hyperbel:
   $$\left(\frac{E}{E_{\min}} - 1\right)\left(\frac{S}{S_{\min}} - 1\right) = 1$$
 
 <!--en:242f807a-->
-- Normieren wir die Messwerte von `TinyLM` und `FashionCNN` mit den jeweils angepassten Werten $(S_{\min}, E_{\min})$, liegen beide Modelle auf derselben Kurve:
+- Nach Normierung mit den jeweils angepassten Werten $(S_{\min}, E_{\min})$ fallen die Messwerte von `TinyLM` und `FashionCNN` auf dieselbe Kurve:
   - **Ast links oben ($b \ll b_{\text{crit}}$):** Geringer Datenbedarf ($E \approx E_{\min}$), viele aufeinanderfolgende Schritte.
   - **Knie ($b = b_{\text{crit}}$):** $(2E_{\min}, 2S_{\min})$.
   - **Ast rechts unten ($b \gg b_{\text{crit}}$):** Die Schrittzahl nähert sich ihrer Untergrenze ($S \approx S_{\min}$), der Datenbedarf steigt stark an.
@@ -354,9 +354,9 @@ Warum brauchen **Adam und AdamW** im rauschdominierten Regime eine **Wurzelskali
 [SGD mit Momentum bei FashionCNN]{.kicker}
 
 <!--en:dd7a785c-->
-- Bei einem festen Datenbudget von $E = 12{,}800$ Bildern ($1/5$ Epoche) testen wir SGD mit Momentum ($\beta = 0.9$). Benachbarte Lernraten unterscheiden sich um den Faktor $2$. Wir vergleichen $b = 8$ ($1{,}600$ Schritte) und $b = 64$ ($200$ Schritte):
-  - Erhöhen wir die Batchgröße um den Faktor **$8\times$ ($8 \to 64$)**, verschieben sich die U-förmige Verlustkurve und die optimale Lernrate um den Faktor **$4\text{--}8\times$** nach rechts ($0.0125 \to 0.05\text{--}0.10$).
-  - Bleibt $\eta$ unverändert bei $0.0125$, ist beim Übergang zu $b = 64$ das Lernratenbudget für die $200$ Schritte viel zu klein.
+- Bei festem Datenbudget von $E = 12{,}800$ Bildern ($1/5$ Epoche) vergleicht eine Lernratensuche für SGD mit Momentum ($\beta = 0.9$) auf einem Gitter mit Faktor $2$ die Batchgrößen $b = 8$ ($1{,}600$ Schritte) und $b = 64$ ($200$ Schritte):
+  - Eine Erhöhung der Batchgröße um den Faktor **$8\times$ ($8 \to 64$)** verschiebt die U-förmige Verlustkurve und die optimale Lernrate um **$4\text{--}8\times$** nach rechts ($0.0125 \to 0.05\text{--}0.10$).
+  - Bleibt $\eta$ unverändert bei $0.0125$, fällt beim Übergang auf $b = 64$ das Lernratenbudget für die $200$ Schritte viel zu klein aus.
 
 <!--en:4739626c-->
 ::: {.slide title="Überprüfung der Wurzelregel (η ∝ √b) für Adam"}
@@ -365,7 +365,7 @@ Warum brauchen **Adam und AdamW** im rauschdominierten Regime eine **Wurzelskali
 [Adam bei FashionCNN mit 64-facher Batchgröße]{.kicker}
 
 <!--en:362b9bed-->
-- Bei demselben Budget von $12{,}800$ Bildern erhöhen wir die Batchgröße für Adam um den Faktor **$64\times$ ($b = 2 \to 128$)**. Wir testen $13$ Lernraten, die sich von einer zur nächsten um den Faktor $2$ unterscheiden:
+- Bei demselben Budget von $12{,}800$ Bildern steigt die Batchgröße unter Adam um den Faktor **$64\times$ ($b = 2 \to 128$)** über ein Raster aus $13$ Lernraten im Abstand des Faktors $2$:
   - **Ohne Skalierung ($1\times$):** Die Lernrate $\eta$ ist um den Faktor $4\text{--}8\times$ zu klein für $b = 128$. Der Verlust liegt um rund $0.1$ Nat höher.
   - **Wurzelregel ($\sqrt{64} = 8\times = 2^3$, $+3$ Rasterschritte):** Die Lernrate trifft das empirische Optimum ($\eta = 0.0064$) oder liegt höchstens einen Rasterschritt daneben.
   - **Lineare Regel ($64\times = 2^6$, $+6$ Rasterschritte):** Die Lernrate liegt zu weit rechts im instabilen Bereich. Der Verlust ist der höchste der drei Varianten. Bei dieser oder der nächsthöheren Lernrate im Raster bleibt er bei $\log 10 \approx 2.3$. Das Netz lernt also nichts.
@@ -381,28 +381,28 @@ Warum brauchen **Adam und AdamW** im rauschdominierten Regime eine **Wurzelskali
 
 <!--en:0ab6a809-->
 - **Wahl der Batchgröße in vier Schritten:**
-  1. Wählen Sie $b \ge b_{\text{sat}}$ so, dass die Tensor Cores der GPU ausgelastet sind.
-  2. Messen Sie nach der Aufwärmphase $b_{\text{noise}}$ bei Schritt $300\text{--}500$.
-  3. Wählen Sie $b \lesssim 0.3\,b_{\text{crit}}$ bei rechenbegrenztem Training oder $b \approx b_{\text{crit}}$ bei begrenzter Laufzeit.
-  4. Skalieren Sie die Lernrate gemäß $\eta \propto b$ (SGD) oder $\eta \propto \sqrt{b}$ (AdamW) mit linearer Aufwärmphase.
+  1. $b \ge b_{\text{sat}}$ so wählen, dass die Tensor Cores der GPU ausgelastet sind.
+  2. Nach der Aufwärmphase $b_{\text{noise}}$ bei Schritt $300\text{--}500$ messen.
+  3. $b \lesssim 0.3\,b_{\text{crit}}$ bei rechenbegrenztem Training oder $b \approx b_{\text{crit}}$ bei begrenzter Laufzeit wählen.
+  4. Die Lernrate gemäß $\eta \propto b$ (SGD) oder $\eta \propto \sqrt{b}$ (AdamW) mit linearer Aufwärmphase skalieren.
 
 <!--en:7427cffb-->
 ::: {.slide title="Verständnisfragen zum Schätzer mit zwei Batchgrößen und zu den Skalierungsregeln"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:c6382487-->
 Leiten Sie für jedes der folgenden Szenarien zur Batchgröße die quantitative Vorhersage her:
 
 <!--en:644e8189-->
-1. **Schätzer mit zwei Batchgrößen:** Bei Schritt $500$ messen wir die mittleren quadrierten Gradientennormen für $b_{\text{s}} = 10$ und $b_{\text{l}} = 100$ und erhalten $N_{10} = 1.0$ und $N_{100} = 0.19$. Wie groß sind $\operatorname{tr}\boldsymbol{\Sigma}$, $\|\nabla f\|^2$ und $b_{\text{noise}}$?
+1. **Schätzer mit zwei Batchgrößen:** Bei Schritt $500$ liefert die Messung der mittleren quadrierten Gradientennormen für $b_{\text{s}} = 10$ und $b_{\text{l}} = 100$ die Werte $N_{10} = 1.0$ und $N_{100} = 0.19$. Wie groß sind $\operatorname{tr}\boldsymbol{\Sigma}$, $\|\nabla f\|^2$ und $b_{\text{noise}}$?
 
 <!--en:ce4492b4-->
-2. **Zusätzliche GPUs nahe $b_{\text{crit}}$:** Wir trainieren `TinyLM` mit AdamW bei $b = 64$ und $\eta = 3 \times 10^{-3}$. Dabei gilt $b_{\text{crit}} = 100$. Sie verdoppeln die Batchgröße auf $b = 128$, verteilt auf zwei GPUs. Welche Lernrate ergibt die Wurzelregel? Um welchen Faktor sinkt die Schrittzahl $S(b)$, und um welchen Faktor steigt der Datenbedarf $E(b)$?
+2. **Zusätzliche GPUs nahe $b_{\text{crit}}$:** `TinyLM` wird mit AdamW bei $b = 64$ und $\eta = 3 \times 10^{-3}$ trainiert, wobei $b_{\text{crit}} = 100$ gilt. Sie verdoppeln die Batchgröße auf zwei GPUs auf $b = 128$. Welche Lernrate empfiehlt die Wurzelregel, um welchen Faktor sinkt die Schrittzahl $S(b)$, und um welchen Faktor steigt der Datenbedarf $E(b)$?
 
 <!--en:3e4d835d-->
-3. **Warum ist bei großem $b$ eine Aufwärmphase nötig?** In der Mitte des Trainings gelte $b_{\text{crit}} = 256$. Warum können wir die um den Faktor $\sqrt{256/16} = 4\times$ erhöhte Lernrate nicht schon bei Schritt $t = 1$ ohne Aufwärmphase einsetzen?
+3. **Warum ist bei großem $b$ eine Aufwärmphase nötig?** In der Mitte des Trainings gelte $b_{\text{crit}} = 256$. Warum lässt sich die um den Faktor $\sqrt{256/16} = 4\times$ erhöhte Lernrate nicht schon bei Schritt $t = 1$ ohne Aufwärmphase einsetzen?
 
 <!--en:557b98b6-->
 **Lösungen:**

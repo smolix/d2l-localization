@@ -11,8 +11,8 @@ Die vorberechneten Ausgaben in den Notebooks können Sie auch ohne Deep-Learning
 ## Wahl des Frameworks
 
 <!--en:f8172ba1-->
-Wenn Sie kein bestimmtes Framework bevorzugen, empfehlen wir den Einstieg mit **PyTorch**. Nur für PyTorch gibt es Implementierungen zu jedem Kapitel. Die Buchteile zu den Grundlagen (:numref:`chap_preliminaries` bis :numref:`chap_rnn`), zu Bildmodellen (:numref:`chap_cv`), zur Mathematik für Deep Learning (:numref:`chap_mdl-linear-algebra` bis :numref:`chap_mdl-dynamics`) und zu Werkzeugen für Deep Learning (:numref:`chap_appendix_tools`) sind in allen vier Frameworks umgesetzt (PyTorch, JAX, TensorFlow und MXNet). Der weiterführende Teil (:numref:`chap_optimization` bis :numref:`chap_diffusion`) verwendet PyTorch und JAX.
-[Der Teil zu Sprachmodellen (ab :numref:`chap_lm_pretrained`) verwendet PyTorch.]{.content-visible when-profile="staging"}
+Wenn Sie kein bestimmtes Framework bevorzugen, empfehlen wir den Einstieg mit **PyTorch**. Nur für PyTorch gibt es Implementierungen zu jedem Kapitel. Die Buchteile *Grundlagen* (:numref:`chap_preliminaries` bis :numref:`chap_rnn`), *Bildmodelle* (:numref:`chap_cv`), *Mathematik für Deep Learning* (:numref:`chap_mdl-linear-algebra` bis :numref:`chap_mdl-dynamics`) und *Werkzeuge für Deep Learning* (:numref:`chap_appendix_tools`) sind in allen vier Frameworks umgesetzt (PyTorch, JAX, TensorFlow und MXNet). Der Teil *Fortgeschrittene Themen* (:numref:`chap_optimization` bis :numref:`chap_diffusion`) verwendet PyTorch und JAX.
+[Der Teil *Sprachmodelle* (ab :numref:`chap_lm_pretrained`) verwendet PyTorch.]{.content-visible when-profile="staging"}
 
 <!--en:654dccbc-->
 Für den Einstieg brauchen Sie keine spezielle Hardware. Die Beispiele der ersten Kapitel laufen problemlos auf der CPU jedes modernen Laptops. Eine GPU lohnt sich später, wenn wir größere konvolutionäre Netze, Transformer und generative Modelle trainieren.
@@ -66,7 +66,7 @@ Starten Sie nach der Synchronisierung JupyterLab:
 JupyterLab öffnet normalerweise automatisch einen Tab in Ihrem Standardbrowser. Falls das ausbleibt, kopieren Sie die lokale Adresse `http://localhost:...` aus dem Terminal in die Adressleiste Ihres Browsers. Mit `--no-sync` weisen Sie `uv` an, direkt in der CPU- oder GPU-Umgebung zu arbeiten, die Sie gerade mit `uv pip sync` synchronisiert haben.
 
 <!--en:0c4d418d-->
-Für den Buchteil zu Sprachmodellen (ab :numref:`chap_lm_pretrained`) enthält das PyTorch-Paket (`d2l-pytorch.zip`) außerdem `pylock.lm-cpu.toml` und `pylock.lm-gpu.toml`. Diese Dateien ergänzen PyTorch um die Hugging-Face-Bibliotheken `transformers` und `accelerate`, den OpenAI-Client sowie Bibliotheken für Retrieval und Datenkuratierung. Installieren Sie diese zusätzlichen Abhängigkeiten in einer eigenen virtuellen Umgebung namens `.venv-lm`, damit die Hauptumgebung `.venv` klein bleibt:
+Für den Teil *Sprachmodelle* (ab :numref:`chap_lm_pretrained`) enthält das PyTorch-Paket (`d2l-pytorch.zip`) außerdem `pylock.lm-cpu.toml` und `pylock.lm-gpu.toml`. Diese Dateien ergänzen PyTorch um die Hugging-Face-Bibliotheken `transformers` und `accelerate`, den OpenAI-Client sowie Bibliotheken für Retrieval und Datenkuratierung. Installieren Sie diese zusätzlichen Abhängigkeiten in einer eigenen virtuellen Umgebung namens `.venv-lm`, damit die Hauptumgebung `.venv` klein bleibt:
 
 <!--en:ecf475a5-->
 ## GPU-Umgebung einrichten
@@ -117,13 +117,13 @@ Bei einer reinen CPU-Installation gibt `num_gpus()` den Wert `0` aus. Ist eine N
 ## Standardimporte
 
 <!--en:3befd324-->
-Jedes Notebook in diesem Buch beginnt mit derselben Codezelle. Sie importiert das integrierte Python-Modul `math` für skalare Funktionen und Konstanten, NumPy unter dem üblichen Alias `np` für CPU-Arrays, das Deep-Learning-Framework selbst und das passende Backend unserer Begleitbibliothek als `d2l`:
+Jedes Notebook in diesem Buch beginnt mit derselben Codezelle. Sie importiert das eingebaute Python-Modul `math` für skalare Funktionen und Konstanten, NumPy unter dem üblichen Alias `np` für CPU-Arrays, das Deep-Learning-Framework selbst und das passende Backend unserer Begleitbibliothek als `d2l`:
 
 <!--en:e45921e3-->
 Hier ist `torch` das Kernpaket von PyTorch. Sein Modul `nn` stellt Schichten neuronaler Netze und Verlustfunktionen als Klassen mit eigenem Zustand bereit. Über `F` (`torch.nn.functional`) stehen die entsprechenden Operationen als zustandslose Funktionen wie `F.relu` und `F.cross_entropy` zur Verfügung.
 
 <!--en:f0b6ed27-->
-Hier stellt `jax` Transformationen für Funktionen (etwa `jax.grad` und `jax.jit`) und eine explizite Schlüsselverwaltung für den Pseudozufallszahlengenerator bereit. Über `jnp` greifen wir auf die NumPy-kompatible Array-Schnittstelle mit Hardwarebeschleunigung zu. Schichten und Modelle neuronaler Netze erstellen wir mit dem Flax-Modul `nnx`. Für das Training verwenden wir Optimierer und Lernratenpläne aus `optax`.
+Hier stellt `jax` Transformationen für Funktionen (etwa `jax.grad` und `jax.jit`) und eine explizite Schlüsselverwaltung für den Pseudozufallsgenerator bereit. Über `jnp` greifen wir auf die NumPy-kompatible Array-Schnittstelle mit Hardwarebeschleunigung zu. Schichten und Modelle neuronaler Netze erstellen wir mit dem Flax-Modul `nnx`. Für das Training verwenden wir Optimierer und Lernratenpläne aus `optax`.
 
 <!--en:037884d1-->
 Hier importieren wir TensorFlow unter dem üblichen Alias `tf`. Die übergeordnete Schnittstelle für Schichten neuronaler Netze und für Modellabstraktionen liegt in `tf.keras`.
@@ -135,7 +135,7 @@ Da das Array-Modul von MXNet die NumPy-API nachbildet, importieren wir es als `m
 Der letzte Import macht das passende Backend des Begleitpakets zum Buch unter dem einheitlichen Namen `d2l` verfügbar. Definieren und erläutern wir in einem Abschnitt eine wiederverwendbare Hilfsfunktion oder Klasse mit der Kennzeichnung `#@save`, exportieren wir sie nach `d2l`. So können die späteren Kapitel sie ohne erneute Definition aufrufen.
 
 <!--en:86174fac-->
-Damit das Buch übersichtlich bleibt, zeigen wir die Codezelle mit den Standardimporten nur hier. In den herunterladbaren und gehosteten Jupyter-Notebooks steht sie am Anfang jeder Datei, sodass jedes Notebook eigenständig läuft. In der Web- und PDF-Ausgabe beginnt dagegen jeder Abschnitt direkt mit dem Code zum jeweiligen Thema. Benötigt ein Notebook eine weitere Bibliothek (etwa Gymnasium in den Kapiteln zum Reinforcement Learning) oder besondere Compiler-Optionen vor der Initialisierung des Frameworks, zeigen wir die zusätzliche Codezelle ausdrücklich. Für Abbildungen ist kein zusätzlicher Code nötig. Jupyter zeigt sie standardmäßig direkt im Notebook an.
+Damit das Buch übersichtlich bleibt, zeigen wir die Codezelle mit den Standardimporten nur hier. In den herunterladbaren und gehosteten Jupyter-Notebooks steht sie am Anfang jeder Datei, sodass jedes Notebook eigenständig läuft. In der Web- und PDF-Ausgabe beginnt dagegen jeder Abschnitt direkt mit dem Code zum jeweiligen Thema. Benötigt ein Notebook eine weitere Bibliothek (etwa Gymnasium in den Kapiteln zum Reinforcement Learning) oder besondere Compiler-Optionen vor der Initialisierung des Frameworks, zeigen wir diese zusätzliche Einrichtungszelle ausdrücklich. Für Abbildungen ist kein zusätzlicher Code nötig. Jupyter zeigt sie standardmäßig direkt im Notebook an.
 
 <!--en:068ea902-->
 ## Daten, Modelle und Speicherplatz

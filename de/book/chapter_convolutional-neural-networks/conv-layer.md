@@ -80,7 +80,7 @@ Der Faltungskern `[1, -1]` reagiert hier also nur auf die vertikalen Kanten. Fü
 ### Lernen eines Faltungskerns
 
 <!--en:61cacfaf-->
-Wenn wir das gesuchte Merkmal genau kennen, ist es leicht, `[1, -1]` von Hand zu entwerfen. Für die Zwischenschichten eines tiefen Netzes kann jedoch niemand Tausende von Filtern von Hand vorgeben. Kann der Gradientenabstieg den Faltungskern `[1, -1]` allein aus dem Eingabe-Ausgabe-Paar `(X, Y)` rekonstruieren? Wir testen das mit der integrierten 2D-Faltungsschicht jedes Frameworks, ohne Bias und mit Anfangsgewichten aus $\mathcal{N}(0, 0.01^2)$. Wir minimieren die Summe der quadratischen Fehler über alle 42 Ausgabeeinträge mit 10 Gradientenschritten bei einer Lernrate von $0.03$. Die integrierten Schichten erwarten vierdimensionale Tensoren mit einer Batch- und einer Kanalachse (:numref:`sec_channels`). Daher bringen wir `X` und `Y` in die passende Form.
+Wenn wir das gesuchte Merkmal genau kennen, ist es leicht, `[1, -1]` von Hand zu entwerfen. Für die Zwischenschichten eines tiefen Netzes kann jedoch niemand Tausende von Filtern von Hand vorgeben. Kann der Gradientenabstieg den Faltungskern `[1, -1]` allein aus dem Eingabe-Ausgabe-Paar `(X, Y)` rekonstruieren? Wir testen das mit der eingebauten 2D-Faltungsschicht jedes Frameworks, ohne Bias und mit Anfangsgewichten aus $\mathcal{N}(0, 0.01^2)$. Wir minimieren die Summe der quadratischen Fehler über alle 42 Ausgabeeinträge mit 10 Gradientenschritten bei einer Lernrate von $0.03$. Die eingebauten Schichten erwarten vierdimensionale Tensoren mit einer Batch- und einer Kanalachse (:numref:`sec_channels`). Daher bringen wir `X` und `Y` in die passende Form.
 
 <!--en:c29c5d61-->
 Anfangs liegt der Verlust (loss) nahe bei 12: Der zufällig initialisierte Faltungskern hat Gewichte nahe null und verfehlt daher bei allen 12 Kantenpixeln den Zielwert $\pm 1$ um etwa 1. Schon nach neun Schritten liegt der Verlust unter 0.01. Ein Blick auf den gelernten Faltungskern zeigt das Ergebnis:
@@ -159,7 +159,7 @@ Eine Faltungsschicht schiebt einen gelernten Faltungskern über alle gültigen F
     1. Wie würden Sie einen Faltungskern zum Weichzeichnen entwerfen? Wofür könnten Sie ihn einsetzen?
     1. Laden Sie ein Foto, wandeln Sie es in ein einkanaliges Bild um und verkleinern Sie es auf etwa $100 \times 100$ Pixel (`corr2d` verwendet Schleifen in Python). Wenden Sie den Kantendetektor, den Weichzeichner und den Schärfungsfilter „zweimal die Identität minus Weichzeichner“ an. Zeigen Sie jedes Ergebnis neben dem Original. Was zeigt die Kantenkarte eines Fotos, das die Kantenkarte des schwarzen Streifens nicht zeigen konnte?
 
-    *Nach Stanford CS231n, [Aufgabenblatt 2](https://cs231n.github.io/assignments2024/assignment2/), Notebook ConvolutionalNetworks.*
+    *Nach Stanford CS231n, [Assignment 2](https://cs231n.github.io/assignments2024/assignment2/), Notebook ConvolutionalNetworks.*
 
 <!--en:ec8621f8-->
 2. [code] **Faltung als Bandmatrix.** Für die Ausschnittsmatrix aus :numref:`subsec_conv_matmul` entfalten wir die Eingabe. Bei der umgekehrten Konstruktion entfalten wir den Faltungskern. Es sei $\mathbf{X}$ eine $4 \times 4$-Eingabe, $\mathbf{K}$ ein $3 \times 3$-Faltungskern und $\textrm{vec}(\cdot)$ die Operation, die eine Matrix zeilenweise als Vektor schreibt.
@@ -168,10 +168,10 @@ Eine Faltungsschicht schiebt einen gelernten Faltungskern über alle gültigen F
     1. Betrachten Sie eine $n \times n$-Eingabe und einen $k \times k$-Faltungskern. Wie viele Einträge speichern Sie für $\mathbf{W}$ als dichtes Array? Wie viele Einträge von $\mathbf{W}$ sind von null verschieden, und wie viele Einträge hat die Ausschnittsmatrix? Wie wächst jede dieser Anzahlen mit $n$?
     1. Behalten Sie das Besetzungsmuster von $\mathbf{W}$ bei, geben Sie aber jeder Zeile $k^2$ eigene Werte. Das Ergebnis ist eine lokal verbundene Schicht. Ihr entspricht der Tensor vierter Ordnung $\mathsf{V}$ aus :numref:`sec_why-conv` in der Gleichung $[\mathbf{H}]_{i,j} = [\mathbf{U}]_{i,j} + \sum_{a,b} [\mathsf{V}]_{i,j,a,b}[\mathbf{X}]_{i+a,j+b}$, beschränkt auf ein $k \times k$-Fenster von Versätzen $(a, b)$, bevor die Translationsäquivarianz die Gewichte aneinander bindet. Zählen Sie für eine $n \times n$-Eingabe die Parameter dieser Schicht, einer vollständig verbundenen Schicht mit denselben Eingabe- und Ausgabeformen und der Faltung.
 
-    *Nach CMU 11-785, [Hausaufgabe 2, Teil 1](https://deeplearning.cs.cmu.edu/S21/index.html).*
+    *Nach CMU 11-785, [Homework 2 Part 1](https://deeplearning.cs.cmu.edu/S21/index.html).*
 
 <!--en:54bcee26-->
-3. [code] **Effektives rezeptives Feld.** ● Das theoretische rezeptive Feld $r$ aus diesem Abschnitt gibt an, welche Eingabeelemente eine Ausgabe beeinflussen *können*. Das effektive rezeptive Feld misst, wie stark sie dies tatsächlich tun :cite:`Luo.Li.Urtasun.ea.2016`. Schalten Sie $L$ einkanalige $3 \times 3$-Faltungsschichten ohne Padding, Bias oder Nichtlinearität für eine $32 \times 32$-Eingabe hintereinander. Verwenden Sie dazu die integrierte Schicht aus :numref:`subsec_learning_kernel`. Ziehen Sie jeden Eintrag jedes Faltungskerns unabhängig aus einer Standardnormalverteilung.
+3. [code] **Effektives rezeptives Feld.** ● Das theoretische rezeptive Feld $r$ aus diesem Abschnitt gibt an, welche Eingabeelemente eine Ausgabe beeinflussen *können*. Das effektive rezeptive Feld misst, wie stark sie dies tatsächlich tun :cite:`Luo.Li.Urtasun.ea.2016`. Schalten Sie $L$ einkanalige $3 \times 3$-Faltungsschichten ohne Padding, Bias oder Nichtlinearität für eine $32 \times 32$-Eingabe hintereinander. Verwenden Sie dazu die eingebaute Schicht aus :numref:`subsec_learning_kernel`. Ziehen Sie jeden Eintrag jedes Faltungskerns unabhängig aus einer Standardnormalverteilung.
     1. Ziehen Sie für $L = 3$ einmal die Faltungskerne. Setzen Sie den Gradienten an einer Ausgabeeinheit nahe der Mitte der letzten Schicht auf eins und propagieren Sie ihn rückwärts bis zur Eingabe. Stellen Sie den Betrag des Eingabegradienten grafisch dar. Vergleichen Sie seinen Träger mit dem theoretischen rezeptiven Feld der Größe $7 \times 7$ und geben Sie an, wo der Betrag am größten ist.
     1. Mitteln Sie den quadrierten Eingabegradienten über 500 Ziehungen der Faltungskerne, einmal für $L = 3$ und einmal für $L = 10$. Summieren Sie jede gemittelte Karte über ihre Zeilen. Normieren Sie das resultierende Spaltenprofil so, dass sich seine Einträge zu eins summieren. Wie ändert sich das Verhältnis der Standardabweichung des Profils zur theoretischen Seitenlänge $2L + 1$ mit der Tiefe?
     1. :numref:`fig_conv_rf_paths` zeigt die Anzahl der Pfade für $L = 3$ in einer Dimension. Zeigen Sie für beliebiges $L$, dass der über die Zeilen summierte Erwartungswert des quadrierten Eingabegradienten proportional zur Faltung von $L$ Kopien des Vektors $(1, 1, 1)$ ist. Leiten Sie her, wie die Standardabweichung des normierten Profils mit $L$ wächst.
@@ -182,7 +182,7 @@ Eine Faltungsschicht schiebt einen gelernten Faltungskern über alle gültigen F
     1. Implementieren Sie Ihren Ausdruck für $\partial \ell/\partial \mathbf{K}$ ohne automatisches Differenzieren für den Verlust $\ell = \sum_{i,j} G_{ij} Y_{ij}$. Dabei ist $\mathbf{G}$ eine feste Zufallsmatrix mit derselben Form wie $\mathbf{Y}$. Vergleichen Sie das Ergebnis mit dem Gradienten aus zentrierten endlichen Differenzen mit der Schrittweite $10^{-2}$. Verwenden Sie kleine, zufällig erzeugte `X` und `K` und geben Sie den größten relativen Fehler an.
     1. Überprüfen Sie Ihren Ausdruck für $\partial \ell/\partial \mathbf{K}$ anhand des Gradienten des Faltungskerns, den das automatische Differenzieren im Experiment aus :numref:`subsec_learning_kernel` liefert.
 
-    *Nach Michael Nielsen, [Neural Networks and Deep Learning](http://neuralnetworksanddeeplearning.com/chap6.html), Kapitel 6, und Stanford CS231n, [Aufgabenblatt 2](https://cs231n.github.io/assignments2024/assignment2/), Notebook ConvolutionalNetworks.*
+    *Nach Michael Nielsen, [Neural Networks and Deep Learning](http://neuralnetworksanddeeplearning.com/chap6.html), Kapitel 6, und Stanford CS231n, [Assignment 2](https://cs231n.github.io/assignments2024/assignment2/), Notebook ConvolutionalNetworks.*
 
 <!--en:657a396a-->
 [Diskussion](https://d2l.discourse.group/t/65)
@@ -324,7 +324,7 @@ Die Kreuzkorrelation von `X` mit dem $1 \times 2$-Faltungskern $\mathbf{K} = \be
 ::: {.slide title="Lernen eines Kantendetektors durch Gradientenabstieg"}
 
 <!--en:86bbeea7-->
-[Überwachtes Lernen mit einer integrierten Faltungsschicht und (X, Y)]{.kicker}
+[Überwachtes Lernen mit einer eingebauten Faltungsschicht und (X, Y)]{.kicker}
 
 <!--en:a569780c-->
 - **4D-Tensoren im Framework:** `X` und `Y` als 4D-Tensoren darstellen (ein Beispiel, ein Kanal) und $\mathcal{L} = \|\hat{\mathbf{Y}} - \mathbf{Y}\|_2^2$ mit $\eta = 0.03$ minimieren
@@ -333,7 +333,7 @@ Die Kreuzkorrelation von `X` mit dem $1 \times 2$-Faltungskern $\mathbf{K} = \be
 ::: {.slide title="Die gelernten Gewichte des Faltungskerns"}
 
 <!--en:e49eaf11-->
-[Warum der Verlust bei 12 beginnt und die Gewichte gegen [1, -1] konvergieren]{.kicker}
+[Warum der Verlust bei 12 beginnt und der Faltungskern gegen [1, -1] konvergiert]{.kicker}
 
 <!--en:9cd1c645-->
 - **Warum der Verlust bei $12.0$ beginnt:** Gewichte nahe null liefern die Vorhersage $\hat{Y} \approx 0$. Bei den zwölf Kantenpixeln mit den Werten $\pm 1$ in `Y` liegen sie daher daneben ($12 \times 1^2 = 12$).
@@ -357,7 +357,7 @@ Die Kreuzkorrelation von `X` mit dem $1 \times 2$-Faltungskern $\mathbf{K} = \be
 ::: {.slide title="Alternative Darstellung des Faltungskerns als Bandmatrix"}
 
 <!--en:7f0defaa-->
-[Multiplikation mit einer Gewichtsmatrix in Toeplitz-Form]{.kicker}
+[Matrizenmultiplikation mit einer Gewichtsmatrix in Toeplitz-Form]{.kicker}
 
 <!--en:5898ba57-->
 Statt das Eingabebild in überlappende Ausschnitte zu zerlegen, lässt sich der *Faltungskern* zu einer dünn besetzten Bandmatrix $\mathbf{W}$ entfalten. Ihre Multiplikation mit der Eingabe in Vektorform $\textrm{vec}(\mathbf{X})$ ergibt die Ausgabe:
@@ -433,7 +433,7 @@ Fragen zu Ausgabeformen, `im2col` und zur Berechnung rezeptiver Felder:
 2. **Erforderliche Tiefe für Fashion-MNIST:** Wie viele aufeinanderfolgende $3 \times 3$-Schichten mit Stride 1 sind nötig, damit das theoretische rezeptive Feld einer Einheit ein ganzes $28 \times 28$-Bild abdeckt? Wie viele $5 \times 5$-Schichten wären nötig?
 
 <!--en:ab2e0d6a-->
-3. **Verlust bei verschobener Kante:** Warum lag der Verlust in unserem Lernexperiment mit vertikalen Kanten im $6 \times 8$-Bild anfangs bei $\approx 12$? Wie groß wäre der anfängliche Verlust, wenn der schwarze Streifen bis zum rechten Rand reichte (`X[:, 2:8] = 0`)?
+3. **Verlust bei verschobener Kante:** Warum lag der Verlust im Lernexperiment mit vertikalen Kanten im $6 \times 8$-Bild anfangs bei $\approx 12$? Wie groß wäre der anfängliche Verlust, wenn der schwarze Streifen bis zum rechten Rand reichte (`X[:, 2:8] = 0`)?
 
 <!--en:250d6877-->
 **Lösungen:**

@@ -260,7 +260,7 @@ Lineare Regression von Grund auf<br>
 - **Problem bei sortierten Daten:** Nach Sortierung nach dem Label enthält Batch 1 die 32 kleinsten Labels ($\bar{y}_{\mathcal{B}} \approx -4.6$). Dadurch sinkt $b$, bewegt sich also *weg* von $4.2$, und die Parameter schwanken in jeder Epoche zyklisch und stark.
 
 <!--en:a158ab12-->
-::: {.slide title="Der Minibatch-Generator ist nach einem Durchlauf erschöpft"}
+::: {.slide title="Der Minibatchgenerator ist nach einem Durchlauf erschöpft"}
 
 <!--en:85923e2b-->
 [Eine Falle beim Durchlaufen der Daten]{.kicker}
@@ -308,7 +308,7 @@ Auf logarithmischer Skala erscheint die exponentielle Konvergenz $(1 - \eta)^{64
 [Genauigkeit der Parameterschätzung]{.kicker}
 
 <!--en:84b2d4bf-->
-- **Statistischer und numerischer Fehler:** Die gelernten Parameter stimmen mit $(\mathbf{w}^*, b^*)$ bis auf $\sim \sigma / \sqrt{n} \approx 3.2 \times 10^{-4}$ überein.
+- **Statistischer und numerischer Fehler:** Die gelernten Gewichte und der Bias stimmen mit $(\mathbf{w}^*, b^*)$ bis auf $\sim \sigma / \sqrt{n} \approx 3.2 \times 10^{-4}$ überein.
 
 <!--en:b6701c45-->
 - **Warum eine Abweichung von $10^{-3}$ am Verlust kaum erkennbar ist:** Eine Parameterabweichung von $5 \times 10^{-4}$ erhöht den Validierungsverlust nur um $\sim 4 \times 10^{-7}$ ($<1\%$ der rauschbedingten Untergrenze von $5 \times 10^{-5}$).

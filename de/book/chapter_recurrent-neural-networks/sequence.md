@@ -357,7 +357,7 @@ Für einen Test der Autoregression mit festem Fenster und analytisch bekannter D
 [Modell und Auswertung für einen Schritt]{.kicker}
 
 <!--en:523c29c2-->
-Eine gewöhnliche lineare Regression $\hat{x}_t = w_1 x_{t-4} + w_2 x_{t-3} + w_3 x_{t-2} + w_4 x_{t-1} + b$ minimiert den mittleren quadratischen Einschrittfehler über 5 Epochen mit Minibatch-SGD ($\eta = 0.01$, Batchgröße $16$):
+Eine gewöhnliche lineare Regression $\hat{x}_t = w_1 x_{t-4} + w_2 x_{t-3} + w_3 x_{t-2} + w_4 x_{t-1} + b$ minimiert den mittleren quadratischen 1-Schritt-Fehler über 5 Epochen mit Minibatch-SGD ($\eta = 0.01$, Batchgröße $16$):
 
 <!--en:3a05e635-->
 **Auswertung der Einschrittvorhersage:** Bei `onestep_preds = model(features)` beruht jede Vorhersage $\hat{x}_t$ auch im Validierungsbereich $t > 604$ auf den vier **tatsächlich beobachteten** Werten $(x_{t-4}, x_{t-3}, x_{t-2}, x_{t-1})$ aus dem Datensatz.
@@ -372,7 +372,7 @@ Eine gewöhnliche lineare Regression $\hat{x}_t = w_1 x_{t-4} + w_2 x_{t-3} + w_
 Mit den vier tatsächlich vorangehenden Messwerten als Eingabe in jedem Schritt folgt das lineare Modell der zugrunde liegenden Sinuswelle sowohl in den Trainings- als auch in den Validierungsdaten:
 
 <!--en:a8a43f4c-->
-- **Nahezu optimale Entrauschung für 1 Schritt:** Über die gesamte Trajektorie $t \in [5, 1000]$ glätten die Einschrittvorhersagen (magenta gestrichelte Kurve) die gaußschen Schwankungen mit $\sigma = 0.2$ und folgen der tatsächlichen Phase der Welle.
+- **Nahezu optimale Entrauschung für 1 Schritt:** Über die gesamte Trajektorie $t \in [5, 1000]$ glätten die 1-Schritt-Vorhersagen (magenta gestrichelte Kurve) die gaußschen Schwankungen mit $\sigma = 0.2$ und folgen der tatsächlichen Phase der Welle.
 
 <!--en:f92da609-->
 - **Generalisierung über $t = 604$ hinaus:** Die Übergangsdynamik der Sinuswelle ist stationär. Daher gilt die an den ersten 600 Fenstern angepasste lineare Regel auch für die Schritte $605\text{--}1000$, sofern die Eingabefenster tatsächlich beobachtete Werte enthalten.
@@ -411,10 +411,10 @@ Trotz seines geringen Validierungsfehlers für 1 Schritt kann dasselbe lineare M
 [Statistische Erklärung für das Scheitern]{.kicker}
 
 <!--en:dccbba4f-->
-- **Mittelung des Rauschens senkt den Einschritt-MSE:** Gewichte $w_i \approx 0.25$ verringern die Varianz des weißen Rauschens auf ein Viertel ($\sigma^2/4 = 0.01$). Die Verzerrung durch den Phasenversatz für 1 Schritt ist vernachlässigbar ($\sim 10^{-4}$).
+- **Mittelung des Rauschens senkt den 1-Schritt-MSE:** Gewichte $w_i \approx 0.25$ verringern die Varianz des weißen Rauschens auf ein Viertel ($\sigma^2/4 = 0.01$). Die Verzerrung durch den Phasenversatz für 1 Schritt ist vernachlässigbar ($\sim 10^{-4}$).
 
 <!--en:4781faeb-->
-- **Warum der Einschritt-MSE gegen den wahren Oszillator spricht:** Die für die rauschfreie Welle exakte Rekursion $x_t = 2\cos(0.01)x_{t-1} - x_{t-2}$ verstärkt die Rauschvarianz um den Faktor $5\times$ ($5\sigma^2 = 0.20$).
+- **Warum der 1-Schritt-MSE gegen den wahren Oszillator spricht:** Die für die rauschfreie Welle exakte Rekursion $x_t = 2\cos(0.01)x_{t-1} - x_{t-2}$ verstärkt die Rauschvarianz um den Faktor $5\times$ ($5\sigma^2 = 0.20$).
 
 <!--en:552b06d7-->
 - **Konvergenz gegen einen Fixpunkt:** Erhält ein gleitender Mittelwert seine eigenen Ausgaben als Eingabe, kann er keine Schwingung fortsetzen. Er klingt gegen $x^* = b / (1 - \sum w_i)$ ab.
@@ -438,7 +438,7 @@ Um die Vorhersagegüte für die Horizonte $k \in \{1, 4, 16, 64\}$ zu messen, be
 [Quantitative Analyse des Vorhersagehorizonts]{.kicker}
 
 <!--en:735308f8-->
-Der gleitende Mittelwert der 4 zeitversetzten Werte sagt ungefähr das Niveau der Reihe $k$ Schritte zuvor vorher ($\hat{x}_{t+k} \approx \sin(0.01\,t)$). Sein mittlerer quadratischer $k$-Schritt-Fehler entspricht daher dem rauschbedingten Einschrittfehler ($0.05$) zuzüglich der mittleren quadratischen Änderung der Sinuswelle über $k$ Schritte:
+Der gleitende Mittelwert der 4 zeitversetzten Werte sagt ungefähr das Niveau der Reihe $k$ Schritte zuvor vorher ($\hat{x}_{t+k} \approx \sin(0.01\,t)$). Sein mittlerer quadratischer $k$-Schritt-Fehler entspricht daher dem rauschbedingten 1-Schritt-Fehler ($0.05$) zuzüglich der mittleren quadratischen Änderung der Sinuswelle über $k$ Schritte:
 
 <!--en:9f022884-->
 **Zwei Fehlerquellen bei rekursiven Vorhersagen:**
@@ -453,7 +453,7 @@ Der gleitende Mittelwert der 4 zeitversetzten Werte sagt ungefähr das Niveau de
 ::: {.slide title="Verständnisfragen zu Autoregression und rekursiver Vorhersage"}
 
 <!--en:929b7671-->
-[Wissenskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:e2b5af37-->
 Die folgenden drei Rechnungen prüfen das Verständnis der autoregressiven Faktorisierung und der Dynamik rekursiver Vorhersagen:
@@ -462,7 +462,7 @@ Die folgenden drei Rechnungen prüfen das Verständnis der autoregressiven Fakto
 1. **Kettenregel und Markov-Faktorisierung:** Die exakte Faktorisierung von $P(x_1, x_2, x_3, x_4)$ für 4 Schritte angeben, und zwar (a) nach der allgemeinen Kettenregel und (b) für ein Markov-Modell $2^\textrm{nd}$ Ordnung ($m = 2$). Welcher Faktor ändert sich?
 
 <!--en:5d5545be-->
-2. **Exakter Grenzwert des rekursiven gleitenden Mittelwerts:** Ein lineares Modell mit 4 zeitversetzten Werten hat die exakten Gewichte $w_1 = w_2 = w_3 = w_4 = 1/4$ und den Bias $b = 0$. Die letzten 4 Beobachtungen sind $(0.2, 0.4, 0.6, 0.8)$. Wie groß ist die Einschrittvorhersage $\hat{x}_{t+1}$? Gegen welchen exakten Wert konvergiert die rekursive Vorhersage bei unendlich vielen Schritten?
+2. **Exakter Grenzwert des rekursiven gleitenden Mittelwerts:** Ein lineares Modell mit 4 zeitversetzten Werten hat die exakten Gewichte $w_1 = w_2 = w_3 = w_4 = 1/4$ und den Bias $b = 0$. Die letzten 4 Beobachtungen sind $(0.2, 0.4, 0.6, 0.8)$. Wie groß ist die 1-Schritt-Vorhersage $\hat{x}_{t+1}$? Gegen welchen exakten Wert konvergiert die rekursive Vorhersage bei unendlich vielen Schritten?
 
 <!--en:b0efc6ac-->
 3. **Abwägung zwischen Rauschen und Krümmung:** Die Standardabweichung des Rauschens sinkt von $\sigma = 0.2$ auf $\sigma = 0$. Das Modell verwendet $m = 2$ zeitversetzte Werte. Welche Gewichte $(w_1, w_2)$ lernt die lineare Regression für $(x_{t-2}, x_{t-1})$, und wie verhält sich die rekursive Vorhersage über 400 Schritte?
@@ -477,13 +477,13 @@ Die folgenden drei Rechnungen prüfen das Verständnis der autoregressiven Fakto
 2. **$\hat{x}_{t+1} = 0.5$** (damit kehrt sich der Aufwärtstrend sofort um). Der Ausdruck $x_{t-3} + 2x_{t-2} + 3x_{t-1} + 4\hat{x}_t$ bleibt unter der Rekursion $\hat{x}_t = \frac{1}{4}\sum_{i=1}^4 x_{t-i}$ konstant. Daher konvergiert die rekursive Vorhersage gegen $(1(0.2) + 2(0.4) + 3(0.6) + 4(0.8)) / 10 = 6.0 / 10 = 0.60$.
 
 <!--en:2c0b1dc6-->
-3. **Exakte Gewichte des Oszillators:** Bei $\sigma = 0$ gelten $w_1 = -1$ (für $x_{t-2}$) und $w_2 = 2\cos(0.01) \approx 1.9999$ (für $x_{t-1}$). Der Einschrittfehler ist null, und die rekursive Vorhersage setzt die Schwingung unbegrenzt exakt fort.
+3. **Exakte Gewichte des Oszillators:** Bei $\sigma = 0$ gelten $w_1 = -1$ (für $x_{t-2}$) und $w_2 = 2\cos(0.01) \approx 1.9999$ (für $x_{t-1}$). Der 1-Schritt-Fehler ist null, und die rekursive Vorhersage setzt die Schwingung unbegrenzt exakt fort.
 
 <!--en:292a1eaf-->
 ::: {.slide title="Grundbegriffe der Sequenzmodellierung"}
 
 <!--en:408fcbdb-->
-[Das Wichtigste im Überblick]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:aab36ff3-->
 | Konzept | Mathematische Form | Eigenschaft / Komplexität | Schwierigkeit in der Praxis |
@@ -501,4 +501,4 @@ Die folgenden drei Rechnungen prüfen das Verständnis der autoregressiven Fakto
 | **Stationarität (Zeithomogenität)** | $P(x_t \mid x_{t-m:t-1})$ unabhängig von $t$ | Gemeinsamer Datensatz aus den gleitenden Fenstern aller $t$ | Bei Regimewechseln mit zeitlich veränderlicher Übergangsdynamik verletzt |
 
 <!--en:db60c7d2-->
-| **Vorhersage über 1 Schritt und rekursiv über $k$ Schritte** | $\hat{x}_{t+k} = f(\hat{x}_{t+k-m}, \ldots, \hat{x}_{t+k-1})$ | Nach $k > m$ Schritten ausschließlich selbst erzeugte Eingaben | Geringer Einschrittverlust begünstigt lokale Rauschglättung gegenüber längerfristiger Dynamik |
+| **Vorhersage über 1 Schritt und rekursiv über $k$ Schritte** | $\hat{x}_{t+k} = f(\hat{x}_{t+k-m}, \ldots, \hat{x}_{t+k-1})$ | Nach $k > m$ Schritten ausschließlich selbst erzeugte Eingaben | Geringer 1-Schritt-Verlust begünstigt lokale Rauschglättung gegenüber längerfristiger Dynamik |

@@ -56,7 +56,7 @@ Moderne konvolutionäre Netze<br>**AlexNet · Blöcke · Normalisierung · Sprun
 - **1. Rezeptives Feld pro FLOP und GAP:** Gestapelte $3 \times 3$-Faltungen ergeben ein rezeptives Feld von $5 \times 5$ ($18c^2$ statt $25c^2$) oder $7 \times 7$ ($27c^2$ statt $49c^2$) mit mehr Nichtlinearitäten. Mit GAP entfallen Köpfe mit 43 Mio. Parametern.
 
 <!--en:b524125d-->
-- **2. Skaleninvarianz und geschachtelte Funktionsklassen:** Es gilt $\textrm{BN}(a\mathbf{w}^\top\mathbf{h}) = \textrm{BN}(\mathbf{w}^\top\mathbf{h})$. Bei $\mathbf{x} + g(\mathbf{x})$ bleibt für $g=0$ die Identitätsabbildung erhalten ($\mathcal{F} \subseteq \mathcal{F}'$).
+- **2. Skaleninvarianz und geschachtelte Funktionenklassen:** Es gilt $\textrm{BN}(a\mathbf{w}^\top\mathbf{h}) = \textrm{BN}(\mathbf{w}^\top\mathbf{h})$. Bei $\mathbf{x} + g(\mathbf{x})$ bleibt für $g=0$ die Identitätsabbildung erhalten ($\mathcal{F} \subseteq \mathcal{F}'$).
 
 <!--en:7d7f0815-->
 - **3. Faktorisierung und Rechenintensität:** Tiefenweise separierbare Faltungen senken die Anzahl der MACs auf den Anteil $1/c_\textrm{o} + 1/k^2 \approx 1/9$, erreichen aber nur $9$ statt $9c_\textrm{o}$ MACs pro Lesezugriff.
@@ -68,7 +68,7 @@ Moderne konvolutionäre Netze<br>**AlexNet · Blöcke · Normalisierung · Sprun
 [Empirischer Vergleich]{.kicker}
 
 <!--en:e8dd206b-->
-- **AlexNet $\to$ Quarter-VGG / ResNet-18:** Die Genauigkeit steigt von $91\%$ auf $93\text{--}94\%$. Die Parameteranzahl sinkt von $46.8\textrm{M}$ auf $11.2\textrm{M}$ (mit GAP auf $0.6\textrm{M}$).
+- **AlexNet $\to$ VGG mit einem Viertel der Breite / ResNet-18:** Die Genauigkeit steigt von $91\%$ auf $93\text{--}94\%$. Die Parameteranzahl sinkt von $46.8\textrm{M}$ auf $11.2\textrm{M}$ (mit GAP auf $0.6\textrm{M}$).
 
 <!--en:9616121d-->
 - **BNLeNet und ResNet-56:** BatchNorm erweitert den nutzbaren Lernratenbereich um den Faktor $300\times$ ($\eta_0 \in [0.03, 10]$). Sprungverbindungen kehren die Verschlechterung bei 56 Schichten um.

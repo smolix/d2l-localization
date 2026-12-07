@@ -20,7 +20,7 @@ Wir bestimmen die FLOPs und den Speicherbedarf der dichten Attention und messen 
 Betrachten wir eine Multi-Head-Self-Attention-Schicht der Breite $d$ mit $H$ Köpfen der Breite $d_h = d/H$ für $n$ Token. Aus dem Rechenaufwand für mehrere Köpfe (:numref:`sec_multihead-attention`) und dem Aufwand für die zeilenweise Softmax-Funktion ergibt sich
 
 <!--en:9cb0e42f-->
-Der quadratische Term $4n^2 d$ ($2n^2 d_h$ für $\mathbf{Q}\mathbf{K}^\top$ und $2n^2 d_h$ für $\mathbf{A}\mathbf{V}$, jeweils pro Kopf bei $H$ Köpfen) übersteigt den linearen Projektionsterm $8nd^2$, sobald $n > 2d$ gilt. Bei GPT-2 small ($d = 768$, $n =
+Der quadratische Term $4n^2 d$ ($2n^2 d_h$ für $\mathbf{Q}\mathbf{K}^\top$ und $2n^2 d_h$ für $\mathbf{A}\mathbf{V}$, jeweils pro Kopf bei $H$ Köpfen) übersteigt den linearen Projektionsterm $8nd^2$, sobald $n > 2d$ gilt. Bei GPT-2 Small ($d = 768$, $n =
 1{,}024$) überwiegen noch die Projektionen. Für ein Modell mit $d = 4{,}096$ gilt bei $n = 131{,}072$ hingegen $n / (2d) = 16$. Die Berechnung der Scores und die gewichtete Kombination der Werte benötigen damit $16\times$ so viele FLOPs wie die Attention-Projektionen. Beziehen wir das Feedforward-Netz ein, benötigen beide zusammen ungefähr $5\times$ so viele FLOPs wie die übrigen Berechnungen des gesamten Transformer-Blocks (siehe :numref:`chap_transformers`). Für den Block verschiebt sich die Schwelle damit auf $n \approx 6d$.
 
 <!--en:48a706c9-->
@@ -28,7 +28,7 @@ Der quadratische Term $4n^2 d$ ($2n^2 d_h$ für $\mathbf{Q}\mathbf{K}^\top$ und 
 
 <!--en:edae7f4e-->
 Bei langem Kontext wird der Speicher oft früher zum Engpass als die Rechenleistung. Eine naive Implementierung speichert sowohl die $n \times n$-Score-Matrix als auch die $n \times n$-Matrix der Softmax-Gewichte. In float32 sind das $8n^2$ Byte pro Kopf und Sequenz (gegenüber $O(nd)$ für die Projektionen). Für einen Kopf der Breite $d_h = 64$ belegen bei $n = 8{,}192$ die Eingaben $\mathbf{Q}, \mathbf{K}, \mathbf{V}$ zusammen nur 6 MiB, die beiden $n \times n$-Puffer hingegen 512 MiB. Bei $n =
-131{,}072$ würde eine einzige Attention-Matrix in float32 bereits 64 GiB benötigen. Wollten wir beim Training von GPT-2 small die Attention-Gewichte für alle 12 Schichten mit je 12 Köpfen speichern, bräuchten wir bei $n = 8{,}192$ für jede Sequenz $144 \times 256\textrm{ MiB} = 36\textrm{
+131{,}072$ würde eine einzige Attention-Matrix in float32 bereits 64 GiB benötigen. Wollten wir beim Training von GPT-2 Small die Attention-Gewichte für alle 12 Schichten mit je 12 Köpfen speichern, bräuchten wir bei $n = 8{,}192$ für jede Sequenz $144 \times 256\textrm{ MiB} = 36\textrm{
 GiB}$.
 
 <!--en:d44239df-->
@@ -41,7 +41,7 @@ Wir werten `d2l.peak_memory(attention, Q, Q, Q)` für die Sequenzlängen $n \in 
 ### Laufzeitmessung
 
 <!--en:ade9406e-->
-Wir messen die Laufzeit desselben Vorwärtsdurchlaufs mit `d2l.Benchmark` (:numref:`sec_use_gpu`). Sie wächst wie erwartet quadratisch, sobald $n$ so groß ist, dass die Latenz beim Kernelstart kaum noch ins Gewicht fällt ($n \ge 8{,}192$):
+Wir messen die Laufzeit desselben Vorwärtsdurchlaufs mit `d2l.Benchmark` (:numref:`sec_use_gpu`). Sie wächst wie erwartet quadratisch, sobald $n$ so groß ist, dass die Latenz beim Kernel-Start kaum noch ins Gewicht fällt ($n \ge 8{,}192$):
 
 <!--en:046ed865-->
 ## Exakte Attention ohne die Matrix
@@ -83,7 +83,7 @@ Ein Vergleich mit `d2l.peak_memory` für $n \in \{2048, 4096, 8192, 16384\}$ bes
 ### Speicherverkehr und fusionierte Kernel
 
 <!--en:d72194f6-->
-Die Recheneinheiten einer GPU führen Matrixoperationen um Größenordnungen schneller aus, als der Gerätespeicher außerhalb des Chips Daten übertragen kann (RTX 4090: $\sim 165$ TFLOP/s in float16 bei $\sim 1$ TB/s Speicherbandbreite, siehe :numref:`chap_performance`). Grafikkarten für Rechenzentren verwenden dafür High Bandwidth Memory (HBM), die RTX 4090 verwendet GDDR6X. Wie in der Arbeit zu FlashAttention bezeichnen wir beide Arten von Gerätespeicher als HBM. Die naive Attention ist *durch die Speicherbandbreite begrenzt*: Sie schreibt die $n \times n$-Score-Matrix in den HBM, liest sie für die Softmax-Funktion zurück, schreibt die $n \times n$ Gewichte in den HBM und liest sie für die Multiplikation mit $\mathbf{V}$ erneut. Damit überträgt sie $4n^2$ Gleitkommazahlen bei geringer arithmetischer Intensität (arithmetic intensity, siehe Übungen :exref:`ex_attention-at-scale-arithmetic-intensity` und :exref:`ex_attention-at-scale-tiled-traffic`). Eine Python-Schleife wie die in `chunked_attention` startet weiterhin separate GPU-Kernel. Diese schreiben jeden $n \times c$-Streifen in den HBM und lesen ihn wieder aus. Damit sinkt der maximale Speicherbedarf, der gesamte HBM-Verkehr bleibt jedoch gleich.
+Die Recheneinheiten einer GPU führen Matrixoperationen um Größenordnungen schneller aus, als der Gerätespeicher außerhalb des Chips Daten übertragen kann (RTX 4090: $\sim 165$ TFLOP/s in float16 bei $\sim 1$ TB/s Speicherbandbreite, siehe :numref:`chap_performance`). Grafikkarten für Rechenzentren verwenden dafür High Bandwidth Memory (HBM), die RTX 4090 verwendet GDDR6X. Wie in der Arbeit zu FlashAttention bezeichnen wir beide Arten von Gerätespeicher als HBM. Die naive Attention ist *durch die Speicherbandbreite begrenzt*: Sie schreibt die $n \times n$-Score-Matrix in den HBM, liest sie für die Softmax-Funktion zurück, schreibt die $n \times n$ Gewichte in den HBM und liest sie für die Multiplikation mit $\mathbf{V}$ erneut. Damit überträgt sie $4n^2$ Gleitkommazahlen bei geringer arithmetischer Intensität (siehe Übungen :exref:`ex_attention-at-scale-arithmetic-intensity` und :exref:`ex_attention-at-scale-tiled-traffic`). Eine Python-Schleife wie die in `chunked_attention` startet weiterhin separate GPU-Kernel. Diese schreiben jeden $n \times c$-Streifen in den HBM und lesen ihn wieder aus. Damit sinkt der maximale Speicherbedarf, der gesamte HBM-Verkehr bleibt jedoch gleich.
 
 <!--en:ed6b492c-->
 *FlashAttention* :cite:`Dao.Fu.Ermon.ea.2022` zerlegt sowohl die Abfragen als auch die Schlüssel in Kacheln. Jeder Score-Block und die zugehörigen laufenden Größen $(m, s, \mathbf{o})$ bleiben während der gesamten Schleife im schnellen SRAM auf dem Chip und gelangen nie in den HBM. Für den Rückwärtsdurchlauf speichert der Vorwärtsdurchlauf anstelle von $n \times n$ Attention-Gewichten nur den logarithmierten Normierungsfaktor $\ell = m + \log s$ pro Abfrage (Speicherbedarf $O(n)$). Bei der Backpropagation berechnet der Kernel die Score-Kacheln auf dem Chip erneut.
@@ -125,7 +125,7 @@ Dichte Self-Attention erfordert $8nd^2 + 4n^2d$ FLOPs pro Schicht. Der quadratis
 
 <!--en:e5f155a7-->
 1. **Teilzustände zusammenführen.** Betrachten Sie eine feste Abfrage mit Scores $a_j$ und Werten $\mathbf{v}_j$. Für eine Schlüsselmenge $B$ nennen wir das Tripel $(m_B, s_B,
-   \mathbf{o}_B)$, das :eqref:`eq_online-softmax` allein aus den Schlüsseln in $B$ berechnet, den Teilzustand von $B$. Damit ist $\mathbf{o}_B / s_B$ die auf $B$ beschränkte Attention-Ausgabe.
+   \mathbf{o}_B)$, das sich nach :eqref:`eq_online-softmax` allein aus den Schlüsseln in $B$ ergibt, den Teilzustand von $B$. Damit ist $\mathbf{o}_B / s_B$ die auf $B$ beschränkte Attention-Ausgabe.
     1. Leiten Sie den Teilzustand von $B \cup B'$ für disjunkte Mengen $B$ und $B'$ aus deren Teilzuständen her. Zeigen Sie, dass :eqref:`eq_online-softmax` dem Spezialfall entspricht, in dem $B'$ aus einem einzigen Block besteht.
     1. Zeigen Sie, dass diese Verknüpfung assoziativ und kommutativ ist. Folgern Sie, dass sich die Schlüsselblöcke in beliebiger Reihenfolge verarbeiten lassen. Alternativ lassen sich die Blöcke parallel verarbeiten und ihre Teilzustände in einem Baum der Tiefe $\lceil \log_2 (n/c) \rceil$ für Blöcke mit je $c$ Schlüsseln zusammenführen. Erklären Sie, warum das bei der Generierung wichtig ist, wenn eine einzelne Abfrage die Attention über einen langen Cache berechnet.
     1. Ersetzen Sie das Paar $(m_B, s_B)$ durch die einzelne Zahl $\ell_B = m_B +
@@ -161,10 +161,10 @@ Attention bei langen Sequenzen: Speicherbandbreite, Online-Softmax und FlashAtte
 - **Quadratischer temporärer Speicherbedarf ($8n^2$ Byte pro Kopf in FP32):** Die $n \times n$-Matrizen für Scores und Softmax-Gewichte belegen $8\text{ MiB}$ bei $n = 1{,}024$, $512\text{ MiB}$ bei $n = 8{,}192$ und **$128\text{ GiB}$ pro Kopf** bei $n = 131{,}072$.
 
 <!--en:c300a3a8-->
-- **Mehrbedarf beim Training:** Die Gewichte aller $144$ Köpfe von GPT-2 small belegen bei $n = 8{,}192$ insgesamt $36\text{ GiB}$ pro Sequenz.
+- **Mehrbedarf beim Training:** Die Gewichte aller $144$ Köpfe von GPT-2 Small belegen bei $n = 8{,}192$ insgesamt $36\text{ GiB}$ pro Sequenz.
 
 <!--en:f28faad3-->
-- **Der Durchbruch:** Der Online-Softmax-Algorithmus (Milakov & Gimelshein, 2018, Rabe & Staats, 2021) und **FlashAttention** (Dao et al., 2022) berechnen *exakte* Attention mit **Speicherbedarf $O(n)$**.
+- **Der Durchbruch:** Der Online-Softmax-Algorithmus (Milakov und Gimelshein, 2018; Rabe und Staats, 2021) und **FlashAttention** (Dao et al., 2022) berechnen *exakte* Attention mit **Speicherbedarf $O(n)$**.
 
 <!--en:b965d9fe-->
 ::: {.slide title="FLOPs zählen: Wann überwiegt die Score-Berechnung gegenüber den Projektionen?"}
@@ -177,7 +177,7 @@ Attention bei langen Sequenzen: Speicherbandbreite, Online-Softmax und FlashAtte
   $$\textrm{FLOPs} = 8 n d^2 + 4 n^2 d + O(H n^2)$$
 
 <!--en:117c16eb-->
-- **Verhältnis der Rechenkosten:** Teilen wir den quadratischen Aufwand für Scores und gewichtete Summen ($4n^2d$) durch den linearen Aufwand für die Projektionen ($8nd^2$), erhalten wir $n / (2d)$.
+- **Verhältnis der Rechenkosten:** Der Quotient aus quadratischem Aufwand für Scores und gewichtete Summen ($4n^2d$) und linearem Aufwand für die Projektionen ($8nd^2$) beträgt $n / (2d)$.
 
 <!--en:d13ad3d5-->
 - **Kurzer und langer Kontext:** Bei $d = 768, n = 1{,}024$ überwiegen die Projektionen ($n/2d = 0.67$). Bei $d = 4{,}096, n = 131{,}072$ erfordern Scores und gewichtete Summen der Attention **$16\times$** so viele FLOPs wie alle Projektionen zusammen.
@@ -198,13 +198,13 @@ Warum belegt die naive Attention $8n^2$ Byte temporären Speicher pro Kopf in `f
 - **Die Eingaben sind vergleichsweise klein:** Bei $n = 8{,}192, d_h = 64$ belegen die Eingabetensoren $\mathbf{Q}, \mathbf{K}, \mathbf{V}$ nur $3 \times 8{,}192 \times 64 \times 4\text{ B} = 6\text{ MiB}$. Die beiden $n \times n$-Puffer benötigen **$512\text{ MiB}$** ($85\times$ so viel).
 
 <!--en:fc378388-->
-::: {.slide title="Quadratischen Speicherbedarf und quadratische Laufzeit auf der GPU messen"}
+::: {.slide title="Quadratischer Speicherbedarf und quadratische Laufzeit auf der GPU"}
 
 <!--en:05c5a477-->
 [Empirische Messungen]{.kicker}
 
 <!--en:25e85e8e-->
-Wir messen den maximalen temporären Speicherbedarf (`d2l.peak_memory`) und die verstrichene Zeit (`d2l.Benchmark`) für einen einzelnen Kopf in `float32` ($d_h = 64$). Die Messung bestätigt den Bedarf von genau $8n^2$ Byte und den Anstieg der Laufzeit um den Faktor $4\times$ bei jeder Verdopplung von $n$, sobald $n \ge 8{,}192$ gilt:
+Die Messung des maximalen temporären Speicherbedarfs (`d2l.peak_memory`) und der verstrichenen Zeit (`d2l.Benchmark`) für einen einzelnen Kopf in `float32` ($d_h = 64$) bestätigt den Bedarf von genau $8n^2$ Byte und den Anstieg der Laufzeit um den Faktor $4\times$ bei jeder Verdopplung von $n$, sobald $n \ge 8{,}192$ gilt:
 
 <!--en:8f6533fb-->
 ::: {.slide title="Warum die naive Softmax-Berechnung zwei Durchläufe zu erfordern scheint"}
@@ -216,10 +216,10 @@ Wir messen den maximalen temporären Speicherbedarf (`d2l.peak_memory`) und die 
 - **Zwei globale Größen:** Die übliche numerisch stabile Softmax-Funktion benötigt das globale Zeilenmaximum $m = \max_j a_j$ und den Nenner $s = \sum_j \exp(a_j - m)$, bevor sie einen Wert $\mathbf{v}_j$ gewichten kann.
 
 <!--en:6042461a-->
-- **Wozu speichern wir $m$?** Ohne Subtraktion von $m$ läuft $\exp(a_j)$ in `float16` oberhalb von $a_j \approx 11.09$ über, in `float32` oberhalb von $a_j \approx 88.7$.
+- **Wozu wird $m$ mitgeführt?** Ohne Subtraktion von $m$ kommt es bei $\exp(a_j)$ in `float16` oberhalb von $a_j \approx 11.09$ zum Überlauf, in `float32` oberhalb von $a_j \approx 88.7$.
 
 <!--en:51bfce1e-->
-- **Die Idee des Online-Verfahrens:** Wir verarbeiten Schlüssel blockweise und *skalieren die laufenden Summen neu*, sobald ein Block ein größeres Maximum $m' > m$ enthält.
+- **Die Idee des Online-Verfahrens:** Schlüssel blockweise verarbeiten und *die laufenden Summen neu skalieren*, sobald ein Block ein größeres Maximum $m' > m$ enthält.
 
 <!--en:61aea113-->
 ::: {.slide title="Herleitung der blockweisen Online-Softmax-Berechnung"}
@@ -245,13 +245,13 @@ Wir messen den maximalen temporären Speicherbedarf (`d2l.peak_memory`) und die 
 [Rechnung Schritt für Schritt]{.kicker}
 
 <!--en:01f5d34b-->
-- **Block 1 (Scores $1, 3$):** Wir erhalten $m_1 = 3$ und $s_1 = e^{-2} + e^0 \approx 1.1353$.
+- **Block 1 (Scores $1, 3$):** Ergibt $m_1 = 3$ und $s_1 = e^{-2} + e^0 \approx 1.1353$.
 
 <!--en:e9ce6919-->
-- **Block 2 (Scores $5, 2$):** Wir setzen das Maximum auf $m_2 = \max(3, 5) = 5$, multiplizieren $s_1$ mit $e^{3-5} = e^{-2}$ und addieren $e^0 + e^{-3}$. Das ergibt $s_2 \approx 1.2034$.
+- **Block 2 (Scores $5, 2$):** Setzt das Maximum auf $m_2 = \max(3, 5) = 5$, multipliziert $s_1$ mit $e^{3-5} = e^{-2}$ und addiert $e^0 + e^{-3}$. Das ergibt $s_2 \approx 1.2034$.
 
 <!--en:cc2c9131-->
-- **Assoziativ und kommutativ:** Verarbeiten wir Block 2 vor Block 1, bleibt $m = 5$ erhalten ($e^{m-m'} = 1$). Wir erhalten genau dieselbe Summe $1.2034$.
+- **Assoziativ und kommutativ:** Wird Block 2 vor Block 1 verarbeitet, bleibt $m = 5$ erhalten ($e^{m-m'} = 1$), und es ergibt sich genau dieselbe Summe $1.2034$.
 
 <!--en:2e6d6ac2-->
 ::: {.slide title="Speicherbelegung bei streifenweiser Online-Softmax-Berechnung"}
@@ -260,10 +260,10 @@ Wir messen den maximalen temporären Speicherbedarf (`d2l.peak_memory`) und die 
 [Linearer Arbeitsspeicherbedarf]{.kicker}
 
 <!--en:484eb9dd-->
-- **Ein Streifen nach dem anderen:** Von der $n \times n$-Score-Matrix halten wir nur den $n \times c$-Streifen für den aktuellen Block von $c$ Schlüsseln im Speicher.
+- **Ein Streifen nach dem anderen:** Von der $n \times n$-Score-Matrix liegt jeweils nur der $n \times c$-Streifen für den aktuellen Block von $c$ Schlüsseln im Speicher.
 
 <!--en:928ee460-->
-- **Laufender Zustand der Abfragen:** Neben dem Streifen speichern wir $\mathbf{m} \in \mathbb{R}^{n \times 1}$, $\mathbf{s} \in \mathbb{R}^{n \times 1}$ und $\mathbf{O} \in \mathbb{R}^{n \times d_v}$ (insgesamt $O(n d_v)$ Gleitkommazahlen).
+- **Laufender Zustand der Abfragen:** Neben dem Streifen werden $\mathbf{m} \in \mathbb{R}^{n \times 1}$, $\mathbf{s} \in \mathbb{R}^{n \times 1}$ und $\mathbf{O} \in \mathbb{R}^{n \times d_v}$ gespeichert (insgesamt $O(n d_v)$ Gleitkommazahlen).
 
 <!--en:3b03e140-->
 - **Speicherersparnis:** Der maximale Speicherbedarf für Scores sinkt von $O(n^2)$ auf $O(nc)$. Er wächst **linear mit $n$**, wenn die Blockgröße $c$ fest bleibt.
@@ -308,10 +308,10 @@ Die Maskierung mit `finfo(dtype).min` anstelle von $-\infty$ verhindert bei voll
 [Speicherhierarchie der GPU]{.kicker}
 
 <!--en:f8d7fed5-->
-- **Tensor Cores und HBM:** Eine GPU erreicht $\sim 165$ bis $1{,}000\text{ TFLOP/s}$ bei 16-Bit-Matrixoperationen. Der Gerätespeicher außerhalb des Chips überträgt nur $\sim 1.0\text{ TB/s}$ (GDDR6X, RTX 4090) bis $3.35\text{ TB/s}$ (HBM, H100). Auf der RTX 4090 entspricht das $\sim 164$ FLOPs pro übertragenem Byte. Beide Speicherarten bezeichnen wir als HBM.
+- **Tensor Cores und HBM:** Eine GPU erreicht $\sim 165$ bis $1{,}000\text{ TFLOP/s}$ bei 16-Bit-Matrixoperationen. Der Gerätespeicher außerhalb des Chips überträgt nur $\sim 1.0\text{ TB/s}$ (GDDR6X, RTX 4090) bis $3.35\text{ TB/s}$ (HBM, H100). Auf der RTX 4090 entspricht das $\sim 164$ FLOPs pro übertragenem Byte. Beide Speicherarten heißen im Folgenden HBM.
 
 <!--en:c858d87b-->
-- **SRAM auf dem Chip (einige zehn $\text{TB/s}$):** Register und L1-Cache bzw. gemeinsam genutzter Speicher sind um eine Größenordnung schneller als der Gerätespeicher, fassen aber insgesamt nur $\sim 0.1\text{ GB}$.
+- **SRAM auf dem Chip (einige zehn $\text{TB/s}$):** Register und L1-Cache und gemeinsam genutzter Speicher sind um eine Größenordnung schneller als der Gerätespeicher, fassen aber insgesamt nur $\sim 0.1\text{ GB}$.
 
 <!--en:f69776af-->
 - **Warum die blockweise Berechnung in Python langsam bleibt:** Die separat gestarteten Kernel lesen und schreiben jeden $n \times c$-Streifen im langsamen HBM.
@@ -336,7 +336,7 @@ Die Maskierung mit `finfo(dtype).min` anstelle von $-\infty$ verhindert bei voll
 ::: {.slide title="FlashAttention: Kacheln aus Abfragen und Schlüsseln im SRAM"}
 
 <!--en:fbf0f657-->
-[Kernelfusion für effiziente Speicherzugriffe]{.kicker}
+[Kernel-Fusion für effiziente Speicherzugriffe]{.kicker}
 
 <!--en:fb37b88c-->
 - **Kein HBM-Verkehr für Scores:** FlashAttention lädt eine Abfragekachel $\mathbf{Q}_i$ und $(m_i, s_i, \mathbf{O}_i)$ in den SRAM auf dem Chip, liest nacheinander die $(\mathbf{K}_j, \mathbf{V}_j)$-Kacheln aus dem HBM und schreibt $\mathbf{O}_i / s_i$ nur einmal in den HBM.
@@ -354,7 +354,7 @@ Die Maskierung mit `finfo(dtype).min` anstelle von $-\infty$ verhindert bei voll
 [Code und gemessene Beschleunigung]{.kicker}
 
 <!--en:4bd9411a-->
-Wir vergleichen `causal_attention` mit dem fusionierten FlashAttention-Kernel des Frameworks für $B = 2$ Sequenzen, $H = 8$ Köpfe, $d_h = 64$ und $n = 8{,}192$ in `float16`:
+Vergleich von `causal_attention` mit dem fusionierten FlashAttention-Kernel des Frameworks für $B = 2$ Sequenzen, $H = 8$ Köpfe, $d_h = 64$ und $n = 8{,}192$ in `float16`:
 
 <!--en:28347c77-->
 ::: {.slide title="Fusionierte FlashAttention und naive Attention im Benchmark" only="jax"}
@@ -363,7 +363,7 @@ Wir vergleichen `causal_attention` mit dem fusionierten FlashAttention-Kernel de
 [Code und gemessene Beschleunigung]{.kicker}
 
 <!--en:5d907989-->
-Wir vergleichen `causal_attention` mit dem fusionierten FlashAttention-Kernel des Frameworks. Der fusionierte cuDNN-Kernel erwartet die Achsenfolge (Batch, Länge, Köpfe, Breite). Die aufrufende Funktion vertauscht daher die Achsen bei der Ein- und Ausgabe:
+Vergleich von `causal_attention` mit dem fusionierten FlashAttention-Kernel des Frameworks. Der fusionierte cuDNN-Kernel erwartet die Achsenfolge (Batch, Länge, Köpfe, Breite). Die aufrufende Funktion vertauscht daher die Achsen bei der Ein- und Ausgabe:
 
 <!--en:d293a506-->
 ::: {.slide title="Fusionierte FlashAttention und naive Attention im Benchmark (Fortsetzung)" only="jax"}
@@ -372,10 +372,10 @@ Wir vergleichen `causal_attention` mit dem fusionierten FlashAttention-Kernel de
 [Code und gemessene Beschleunigung]{.kicker}
 
 <!--en:3bba3560-->
-Wir messen die Laufzeit aller drei Varianten für $B = 2$ Sequenzen, $H = 8$ Köpfe, $d_h = 64$ und $n = 8{,}192$ in `float16`:
+Laufzeitmessung aller drei Varianten für $B = 2$ Sequenzen, $H = 8$ Köpfe, $d_h = 64$ und $n = 8{,}192$ in `float16`:
 
 <!--en:e2db3b81-->
-::: {.slide title="Beschleunigung durch Kernelfusion und Überspringen kausal maskierter Kacheln"}
+::: {.slide title="Beschleunigung durch Kernel-Fusion und Überspringen kausal maskierter Kacheln"}
 
 <!--en:68dd96c9-->
 [Auswertung des Benchmarks]{.kicker}
@@ -408,25 +408,25 @@ Der Vergleich von `naive`, `fused` (kausal) und `fused, no mask` trennt zwei Urs
 ::: {.slide title="Verständnisfragen zu Online-Softmax und Speicherverkehr"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:e0943ca8-->
-Bearbeiten Sie diese drei Fragen zu Hardware und Algorithmen:
+Drei Fragen zu Hardware und Algorithmen:
 
 <!--en:b7e59a4f-->
 1. **Rekonstruktion mit Log-Sum-Exp im Rückwärtsdurchlauf:** Der letzte Block des Online-Softmax-Algorithmus liefert $(m, s, \mathbf{o})$. Wie lässt sich im Rückwärtsdurchlauf das exakte Softmax-Gewicht $\alpha_j$ des Schlüssels $j$ allein aus seinem Score $a_j$ und dem einzigen gespeicherten Skalar $\ell = m + \log s$ rekonstruieren?
 
 <!--en:a32b4380-->
-2. **Überlauf in float16 ohne laufendes Maximum:** Sie rechnen in `float16` (größter endlicher Wert $65{,}504 \approx e^{11.09}$) und bilden direkt die Summe $\sum_j e^{a_j}$, ohne das laufende Maximum $m$ abzuziehen. Was geschieht, wenn ein skalierter Score $a_j = 12$ erreicht?
+2. **Überlauf in float16 ohne laufendes Maximum:** Bei Rechnung in `float16` (größter endlicher Wert $65{,}504 \approx e^{11.09}$) wird direkt die Summe $\sum_j e^{a_j}$ gebildet, ohne das laufende Maximum $m$ abzuziehen. Was geschieht, wenn ein skalierter Score $a_j = 12$ erreicht?
 
 <!--en:c41e15d9-->
 3. **Kachelgröße und Kopfbreite:** Für FlashAttention gilt die Schranke $\Theta(n^2 d_h^2 / M)$ für den HBM-Verkehr bei einer SRAM-Kapazität von $M$ auf dem Chip. Wie wirkt sich eine Verdopplung der Kopfbreite von $d_h = 64$ auf $d_h = 128$ (bei fester Gesamtbreite $d$) auf die maximale Kachelgröße $b$ und den HBM-Verkehr aus?
 
 <!--en:7d30ecd2-->
-::: {.slide title="Verständnisfragen zu Online-Softmax und Speicherverkehr (Antworten)"}
+::: {.slide title="Verständnisfragen zu Online-Softmax und Speicherverkehr (Lösungen)"}
 
 <!--en:929b7671-2-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -435,7 +435,7 @@ Bearbeiten Sie diese drei Fragen zu Hardware und Algorithmen:
 1. **$\alpha_j = \exp(a_j - \ell)$**, denn es gilt $\exp(a_j - m - \log s) = \exp(a_j - m) / s = \alpha_j$. Daher genügt $1$ Gleitkommazahl pro Abfrage anstelle des Paars $(m, s)$ oder aller $n$ Gewichte.
 
 <!--en:ac9cb8c1-->
-2. **Sofortiger Überlauf zu `inf`**, gefolgt von `inf / inf = NaN` bei der Normierung der Ausgabe. Führen wir $m$ mit, gilt stets $a_j - m' \le 0$. Damit liegt jeder Exponentialwert in $(0, 1]$.
+2. **Sofortiger Überlauf zu `inf`**, gefolgt von `inf / inf = NaN` bei der Normierung der Ausgabe. Das Mitführen von $m$ garantiert $a_j - m' \le 0$, sodass jeder Exponentialwert in $(0, 1]$ liegt.
 
 <!--en:d023f6f7-->
 3. **Die maximale Kachelgröße $b \le M / (4d_h)$ halbiert sich.** Daher sind doppelt so viele Durchläufe über $\mathbf{K}, \mathbf{V}$ nötig. Der quadratische HBM-Verkehr steigt pro Kopf um den Faktor $4\times$. Bei fester Gesamtbreite $d$ halbiert sich die Zahl der Köpfe, sodass sich der gesamte Verkehr verdoppelt.

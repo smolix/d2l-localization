@@ -268,7 +268,7 @@ Jede zufällige Entscheidung beim Training (Initialisierung, Mischen, Dropout un
     1. Sagen Sie vorher, ob zwei Läufe mit demselben Startwert in der Mischreihenfolge und im Rauschen übereinstimmen. Ziehen die vier Arbeitsprozesse dasselbe Rauschen? Begründen Sie jede Vorhersage anhand der jeweiligen Zufallsquelle und überprüfen Sie alle drei.
     1. Ergänzen Sie den Datenlader um `seed_worker` aus diesem Abschnitt und einen `generator` mit festem Startwert. Prüfen Sie, ob zwei Läufe nun übereinstimmen und die Arbeitsprozesse unterschiedliches Rauschen ziehen. Erhält ein Beispiel in der zweiten Epoche dasselbe Rauschen wie in der ersten? Begründen Sie Ihre Antwort damit, wann der Datenlader seinen Basisstartwert zieht und die Initialisierungsfunktion aufruft.
 
-    *Nach der PyTorch-Dokumentation zum [Laden von Daten mit mehreren Prozessen](https://docs.pytorch.org/docs/stable/data.html#randomness-in-multi-process-data-loading).*
+    *Nach der PyTorch-Dokumentation [Multi-process data loading](https://docs.pytorch.org/docs/stable/data.html#randomness-in-multi-process-data-loading).*
 
 <!--en:e3708223-2-->
 3. [code] **Divergenz beim Training erkennen.** ● Erweitern Sie die Prüfung auf endliche Werte aus :numref:`subsec_nan_finder` so, dass sie jeden Trainingsschritt überwacht. Erstellen Sie `net` neu und trainieren Sie das Modell mit SGD und Lernrate 1. Minimieren Sie den mittleren quadratischen Fehler zwischen der Ausgabe und standardnormalverteilten Zielwerten. Verwenden Sie einen festen Batch mit 256 standardnormalverteilten Eingaben. Geben Sie den ersten Schritt an, in dem eine Schicht einen nicht endlichen Wert ausgibt, und nennen Sie die erste solche Schicht in der Reihenfolge der Netztiefe. Prüfen Sie auch den Verlust in jedem Schritt. Geben Sie an, ob er bereits einen nicht endlichen Wert annimmt, während noch alle Schichtausgaben endlich sind.
@@ -337,7 +337,7 @@ Reproduzierbarkeit, Fehlersuche und Modellinspektion<br>**PRNG-Startwerte und Sc
 - **Ist ein Genauigkeitsgewinn von 0.3 Punkten real oder zufälliges Rauschen?** Fünf Läufe mit *genau demselben* Trainingsskript für Fashion-MNIST unterscheiden sich nur im Zufallsstartwert. Ihre Genauigkeiten liegen $1\text{--}4$ Prozentpunkte auseinander.
 
 <!--en:fdc66a5a-->
-- **Warum wurde der Verlust bei Schritt 40 000 zu `NaN`?** Bei späten Abstürzen müssen wir die Trajektorie exakt reproduzieren und Aktivierungen und Gradienten der Schichten mit Hooks untersuchen, ohne das Modell zu ändern.
+- **Warum wurde der Verlust bei Schritt 40 000 zu `NaN`?** Späte Abstürze erfordern eine exakt reproduzierbare Trajektorie und Hooks, die Aktivierungen und Gradienten der Schichten ohne Änderung am Modell untersuchen.
 
 <!--en:004f2dfe-->
 ::: {.slide title="Zufallsquellen in einer Deep-Learning-Pipeline"}
@@ -358,10 +358,10 @@ Reproduzierbarkeit, Fehlersuche und Modellinspektion<br>**PRNG-Startwerte und Sc
 [Globale Startwerte und explizite Schlüssel]{.kicker}
 
 <!--en:3fce1fb4-->
-Setzen wir den Startwert jedes PRNG, den die Schleife verwendet, liefern zwei Läufe mit `seed=0` bis auf das letzte Bit identische Verluste und Gewichte:
+Mit festem Startwert für jeden PRNG in der Schleife liefern zwei Läufe mit `seed=0` bis auf das letzte Bit identische Verluste und Gewichte:
 
 <!--en:466a80ed-->
-- **Geltungsbereich beachten:** Ein Framework-Startwert setzt die Startwerte von `random` aus Python und `np.random` aus NumPy **nicht** automatisch. Nutzt Ihr Datensatz NumPy, setzen Sie auch dort explizit den Startwert.
+- **Geltungsbereich beachten:** Ein Framework-Startwert setzt die Startwerte von `random` aus Python und `np.random` aus NumPy **nicht** automatisch. Nutzt der Datensatz NumPy, den Startwert auch dort explizit setzen.
 
 <!--en:18e48e18-->
 ::: {.slide title="Mit festen Startwerten eine Trainingstrajektorie bitgenau wiederholen" only="tensorflow"}
@@ -397,7 +397,7 @@ Erzeugt ein `DataLoader` mit `num_workers=2` Prozesse über den Betriebssystemau
 - **Identische Batches in beiden Arbeitsprozessen (Zeile 1):** Ohne neue Startwerte erzeugen Prozess 0 und Prozess 1 genau dieselben „Zufallszahlen“. Die beiden Batches in der ersten Zeile sind daher identisch.
 
 <!--en:6c6a6905-->
-- **Abhilfe (Zeile 2):** Setzen Sie den Startwert jedes Generators in `worker_init_fn` mit `get_worker_info().seed` neu. Alternativ setzen Sie ihn pro Beispiel anhand des Index `[base_seed, i]`.
+- **Abhilfe (Zeile 2):** Den Startwert jedes Generators in `worker_init_fn` mit `get_worker_info().seed` neu setzen oder pro Beispiel anhand des Index `[base_seed, i]` ableiten.
 
 <!--en:28be3484-->
 ::: {.slide title="Deterministisches Mischen in Datenpipelines mit mehreren Threads" only="tensorflow"}
@@ -418,7 +418,7 @@ Erzeugt ein `DataLoader` mit `num_workers=2` Prozesse über den Betriebssystemau
 - **Zustandslose Schlüssel in funktionalem Code:** In JAX ist `jax.random.normal(key, shape)` eine reine, deterministische Funktion von `key`.
 
 <!--en:e9d84f5c-->
-- **Unabhängige Zufallsfolgen pro Arbeitsprozess:** Leiten wir mit `jax.random.split(base_key, num_workers)` oder `jax.random.fold_in(base_key, idx)` Schlüssel aus einem Basisschlüssel ab, können keine unbeabsichtigten Kopien einer Zufallsfolge entstehen.
+- **Unabhängige Zufallsfolgen pro Arbeitsprozess:** Mit `jax.random.split(base_key, num_workers)` oder `jax.random.fold_in(base_key, idx)` aus einem Basisschlüssel abgeleitete Schlüssel schließen unbeabsichtigte Kopien einer Zufallsfolge aus.
 
 <!--en:a26ddd2f-->
 ::: {.slide title="Varianz bei fünf Läufen mit unterschiedlichen Startwerten"}
@@ -427,10 +427,10 @@ Erzeugt ein `DataLoader` mit `num_workers=2` Prozesse über den Betriebssystemau
 [Statistische Reproduzierbarkeit]{.kicker}
 
 <!--en:fa09763d-->
-Trainieren wir eine Softmax-Regression auf Fashion-MNIST für 3 Epochen mit fünf Startwerten (`0..4`), zeigt sich bei gleichem Code und gleichen Hyperparametern die natürliche Varianz der stochastischen Optimierung:
+Das Training einer Softmax-Regression auf Fashion-MNIST über 3 Epochen mit fünf Startwerten (`0..4`) zeigt bei gleichem Code und gleichen Hyperparametern die natürliche Varianz der stochastischen Optimierung:
 
 <!--en:ace2554f-->
-- **Eine Differenz bei nur einem Startwert ist wenig aussagekräftig:** Die endgültigen Validierungsgenauigkeiten streuen je nach Startwert um $1\text{--}4$ Prozentpunkte. Geben Sie für mehrere Startwerte stets **Mittelwert $\pm$ Standardabweichung** an.
+- **Eine Differenz bei nur einem Startwert ist wenig aussagekräftig:** Die endgültigen Validierungsgenauigkeiten streuen je nach Startwert um $1\text{--}4$ Prozentpunkte. Stets **Mittelwert $\pm$ Standardabweichung** über mehrere Startwerte angeben.
 
 <!--en:f97b51cf-->
 ::: {.slide title="Warum die Gleitkommaaddition nicht assoziativ ist"}
@@ -451,7 +451,7 @@ Trainieren wir eine Softmax-Regression auf Fashion-MNIST für 3 Epochen mit fün
 [Warum GPU-Läufe trotz festem Startwert auseinanderlaufen]{.kicker}
 
 <!--en:81fab9ba-->
-Auf einer GPU addieren Tausende Threads Teilsummen in gemeinsamen Speicherplätzen, etwa bei `scatter_add`, `index_add_`, Rückwärtsdurchläufen von Einbettungen und Faltungen. Diese **atomaren Additionen** erfolgen in der Reihenfolge, in der die Threads fertig werden:
+Auf einer GPU addieren Tausende Threads Teilsummen in gemeinsamen Speicherplätzen, etwa bei `scatter_add`, `index_add_`, Rückwärtsdurchläufen von Einbettungen und Faltungen. Diese **atomaren Additionen** treffen in der Reihenfolge ein, in der die Threads fertig werden:
 
 <!--en:e52aa650-->
 - **Bitgenauen GPU-Determinismus aktivieren:** Deterministische Kernel erzwingen einen festen Reduktionsbaum. Aufeinanderfolgende GPU-Läufe stimmen dann Bit für Bit überein.
@@ -463,7 +463,7 @@ Auf einer GPU addieren Tausende Threads Teilsummen in gemeinsamen Speicherplätz
 [Geltungsbereich bitgenauer Wiederholbarkeit]{.kicker}
 
 <!--en:51ff27ba-->
-- **Bitgenauer Determinismus dient der lokalen Fehlersuche:** Auf **derselben Maschine mit derselben GPU-Architektur und Bibliotheksversion** garantiert er identische Bits. Durch Halbieren des Suchbereichs finden wir genau den Schritt, in dem ein Fehler oder `NaN` auftritt.
+- **Bitgenauer Determinismus dient der lokalen Fehlersuche:** Auf **derselben Maschine mit derselben GPU-Architektur und Bibliotheksversion** garantiert er identische Bits. Durch Halbieren des Suchbereichs lässt sich genau der Schritt bestimmen, in dem ein Fehler oder `NaN` auftritt.
 
 <!--en:9e71e198-->
 - **Wissenschaftliche Reproduzierbarkeit ist statistisch:** Echte Modellverbesserungen müssen über mehrere Zufallsstartwerte ($N \ge 5$) Bestand haben, auch wenn andere Hardware Gleitkommaoperationen geringfügig anders klammert.
@@ -487,7 +487,7 @@ Bei der Fehlersuche in einem tiefen Netz oder einem unveränderlichen Modell aus
 [Residualblöcke mit Xavier-Initialisierung ohne Skalierung]{.kicker}
 
 <!--en:eb11f34b-->
-- Wir bauen ein MLP mit 8 Residualblöcken ($20 \to 64 \to 8\text{ blocks of width } 64 \to 10$). Die Gewichte initialisieren wir nach Xavier mit Gleichverteilung, die Bias-Terme mit null.
+- Ein MLP mit 8 Residualblöcken ($20 \to 64 \to 8\text{ blocks of width } 64 \to 10$), Xavier-Gleichverteilung für die Gewichte und Bias-Termen von null.
 
 <!--en:5fa35b14-->
 ::: {.slide title="Die 8 Residualblöcke im Code"}
@@ -508,7 +508,7 @@ Ein Vorwärts-Hook an jedem Modul der obersten Ebene erfasst das Wachstum der Ak
 - **Stetiges Wachstum über die Blöcke:** Die Standardabweichung der Ausgaben beträgt zunächst $\approx 0.7$ nach der $20 \to 64$-Eingabeschicht und steigt bis nach dem achten Residualblock stetig auf $\approx 3.2\text{--}4.5$.
 
 <!--en:02967725-->
-- **Keine Änderung am Modell:** Erfassen wir Zwischenausgaben von außen, können wir die Größenordnung der Ausgaben jedes Blocks protokollieren, ohne die Schichtdefinitionen zu ändern.
+- **Keine Änderung am Modell:** Das Erfassen von Zwischenausgaben von außen protokolliert die Größenordnung jedes Blocks, ohne die Schichtdefinitionen zu ändern.
 
 <!--en:6f6cf73d-->
 ::: {.slide title="Warum die Standardabweichung bei Xavier-Initialisierung pro Residualblock um den Faktor √1.5 ≈ 1.22 wächst"}
@@ -520,7 +520,7 @@ Ein Vorwärts-Hook an jedem Modul der obersten Ebene erfasst das Wachstum der Ak
 - **Warum der Residualzweig $\frac{1}{2}\text{Var}[\mathbf{x}_k]$ beiträgt:** Die erste $64 \to 64$-Schicht mit Xavier-Initialisierung erhält die Varianz ($1\times$), die ReLU halbiert den Mittelwert der Quadrate ($\frac{1}{2}\times$), und die zweite Xavier-initialisierte Schicht erhält diese Hälfte ($\frac{1}{2}\times$).
 
 <!--en:8f638193-->
-- **Genaue Übereinstimmung mit den Hook-Messwerten:** Bei einem Anfangswert von $\approx 0.69$ und einem Faktor von $\sqrt{1.5} \approx 1.225$ pro Block erwarten wir nach 8 Blöcken $0.69 \times 1.5^4 \approx 3.5$.
+- **Genaue Übereinstimmung mit den Hook-Messwerten:** Ausgehend von $\approx 0.69$ ergibt der Faktor $\sqrt{1.5} \approx 1.225$ pro Block nach 8 Blöcken den Vorhersagewert $0.69 \times 1.5^4 \approx 3.5$.
 
 <!--en:37f9a4f5-->
 ::: {.slide title="Zwei Regeln für Hooks ohne Speicherlecks" only="pytorch,mxnet"}
@@ -529,10 +529,10 @@ Ein Vorwärts-Hook an jedem Modul der obersten Ebene erfasst das Wachstum der Ak
 [Speicherlecks bei der automatischen Differentiation vermeiden]{.kicker}
 
 <!--en:7b218dd3-->
-1. **Gespeicherte Tensoren immer mit `.detach()` abtrennen (oder Skalare mit `.item()` extrahieren):** Hängen wir einen noch mit dem Graphen verbundenen Aktivierungstensor `output` direkt an eine Python-Liste an, bleibt der gesamte Rechengraph für den Rückwärtsdurchlauf über mehrere Schritte im GPU-Speicher.
+1. **Gespeicherte Tensoren immer mit `.detach()` abtrennen (oder Skalare mit `.item()` extrahieren):** Wird ein noch mit dem Graphen verbundener Aktivierungstensor `output` direkt an eine Python-Liste angehängt, bleibt der gesamte Rechengraph für den Rückwärtsdurchlauf über mehrere Schritte im GPU-Speicher.
 
 <!--en:1bc33552-->
-2. **Hooks nach Gebrauch stets über ihre Handles entfernen (`h.remove()` / `h.detach()`):** Melden Sie die Rückruffunktionen in einem `finally`-Block ab, damit sie bei späteren Vorwärtsdurchläufen nicht mehr ausgeführt werden.
+2. **Hooks nach Gebrauch stets über ihre Handles entfernen (`h.remove()` / `h.detach()`):** Rückruffunktionen in einem `finally`-Block abmelden, damit sie bei späteren Vorwärtsdurchläufen nicht aktiv bleiben.
 
 <!--en:050aae61-->
 ::: {.slide title="Die erste Schicht mit NaN in einem Vorwärtsdurchlauf finden"}
@@ -541,7 +541,7 @@ Ein Vorwärts-Hook an jedem Modul der obersten Ebene erfasst das Wachstum der Ak
 [NaN automatisch erkennen]{.kicker}
 
 <!--en:79a88a35-->
-Vorwärts-Hooks laufen genau in der Ausführungsreihenfolge der Schichten. Prüfen wir jede Blattschicht auf endliche Werte (`isfinite(output).all()`), hält die Ausführung sofort an und nennt die erste Schicht, die `inf` oder `NaN` ausgibt:
+Vorwärts-Hooks laufen genau in der Ausführungsreihenfolge der Schichten. Eine Prüfung auf endliche Werte (`isfinite(output).all()`) an jeder Blattschicht hält sofort an und nennt die erste Schicht, die `inf` oder `NaN` ausgibt:
 
 <!--en:b284d278-->
 ::: {.slide title="Gradientennormen im Rückwärtsdurchlauf in Abhängigkeit von der Tiefe"}
@@ -550,7 +550,7 @@ Vorwärts-Hooks laufen genau in der Ausführungsreihenfolge der Schichten. Prüf
 [Rückwärts-Hooks und Gradientenfluss]{.kicker}
 
 <!--en:1cf206ab-->
-Untersuchen wir während der Backpropagation die Gradientennorm an der Ausgabe jedes Residualblocks, sehen wir das Spiegelbild des Aktivierungswachstums im Vorwärtsdurchlauf:
+Die Gradientennormen an der Ausgabe jedes Residualblocks während der Backpropagation zeigen das genaue Spiegelbild des Aktivierungswachstums im Vorwärtsdurchlauf:
 
 <!--en:5e0d0375-->
 - **Verstärkung im Rückwärtsdurchlauf ($\times 1.2\text{--}1.4$ pro Block):** Jeder Residualblock addiert im Rückwärtsdurchlauf die Jacobi-Matrix des Residualzweigs zum Beitrag der Skip-Verbindung. Von Block 8 zurück bis Block 1 wachsen die Normen der Ausgabegradienten dadurch um den Faktor $5\text{--}6\times$.
@@ -568,7 +568,7 @@ Prüfen Sie Ihre Diagnosefähigkeiten anhand dieser drei Fragen:
 1. Ein Trainingsskript initialisiert den PRNG des Frameworks zu Beginn mit `0`. Der Datensatz addiert in `__getitem__` gaußsches Rauschen. Dafür verwendet er `self.rng = np.random.default_rng()` aus seinem Konstruktor `__init__`. Stimmen zwei Läufe mit je einem Prozess überein? Was geschieht bei 4 Arbeitsprozessen des Datenladers mit `fork`?
 
 <!--en:bcceb214-->
-2. In unseren Xavier-initialisierten Residualblöcken wächst die Standardabweichung der Aktivierungen pro Block um den Faktor $\sqrt{1.5} \approx 1.225$. Nach wie vielen Blöcken $k$ ist sie mehr als $100\times$ so groß wie direkt nach der Eingabeschicht?
+2. In den Xavier-initialisierten Residualblöcken wächst die Standardabweichung der Aktivierungen pro Block um den Faktor $\sqrt{1.5} \approx 1.225$. Nach wie vielen Blöcken $k$ ist sie mehr als $100\times$ so groß wie direkt nach der Eingabeschicht?
 
 <!--en:86d9f588-->
 3. Was geschieht beim Training mit dem GPU-Speicher, wenn ein Vorwärts-Hook in jedem Schritt `history.append(output)` ausführt, ohne `.detach()` aufzurufen?
@@ -592,10 +592,10 @@ Prüfen Sie Ihre Diagnosefähigkeiten anhand dieser drei Fragen:
 [Das Wichtigste in Kürze]{.kicker}
 
 <!--en:27af68a7-->
-- **PRNG-Startwerte und Statistik:** Setzen Sie die Startwerte für das Framework, NumPy, das Python-Modul `random` und die Arbeitsprozesse des Datenladers. Geben Sie Mittelwert $\pm$ Standardabweichung über $N \ge 5$ Startwerte an.
+- **PRNG-Startwerte und Statistik:** Startwerte für Framework, NumPy, das Python-Modul `random` und die Arbeitsprozesse des Datenladers setzen; Mittelwert $\pm$ Standardabweichung über $N \ge 5$ Startwerte angeben.
 
 <!--en:84835d37-->
-- **Bitgenauer Determinismus:** Aktivieren Sie zum Eingrenzen von Fehlern deterministische GPU-Kernel. Sie ersetzen nicht assoziative parallele atomare Additionen durch Reduktionen mit fester Reihenfolge.
+- **Bitgenauer Determinismus:** Zum Eingrenzen von Fehlern deterministische GPU-Kernel aktivieren; sie ersetzen nicht assoziative parallele atomare Additionen durch Reduktionen mit fester Reihenfolge.
 
 <!--en:3ea0da55-->
-- **Hooks während der Ausführung:** Erfassen Sie Aktivierungen im Vorwärtsdurchlauf und Gradienten im Rückwärtsdurchlauf von außen. So messen Sie deren Größenordnung und finden die erste Schicht mit `NaN`. Trennen Sie gespeicherte Tensoren vom Graphen und entfernen Sie die Hooks anschließend über ihre Handles.
+- **Hooks während der Ausführung:** Aktivierungen im Vorwärtsdurchlauf und Gradienten im Rückwärtsdurchlauf von außen erfassen (gespeicherte Tensoren vom Berechnungsgraphen abtrennen und Handles anschließend entfernen), um Größenordnungen zu messen und die erste `NaN`-Schicht zu finden.

@@ -44,7 +44,7 @@ Diese Abhängigkeit ist unproblematisch, weil sie der Lesereihenfolge folgt. Pro
 Der Befehl **Restart Kernel and Run All Cells** verwirft den angesammelten Zustand des Kernels und führt das Dokument in Lesereihenfolge von Grund auf neu aus. Dadurch fallen versteckter Zustand und Abhängigkeiten von der Ausführungsreihenfolge auf, bevor Sie das Notebook weitergeben. Führen Sie den Befehl aus, bevor Sie ein Notebook speichern, weitergeben oder in die Versionsverwaltung aufnehmen. Beim Erstellen des Buchs kommt dieselbe Prüfung zum Einsatz: Jedes Notebook läuft in einem frisch gestarteten Kernel von oben nach unten durch. Aus diesen Durchläufen stammen die Ausgaben auf der Website.
 
 <!--en:7f44237f-->
-## Die Notebooks zum Buch lokal ausführen
+## Lokale Ausführung der Notebooks
 
 <!--en:70591487-->
 ### Einrichtung
@@ -153,9 +153,9 @@ Notebooks verbinden Text, Code und Ergebnisse. Einmal aufwendig erzeugter Zustan
 
 <!--en:c9659f6a-->
 1. [code] **Zugriffe auf noch nicht definierte Namen erkennen.** ● Wenn Sie den Kernel neu starten und alle Zellen ausführen, zeigt sich eine Abhängigkeit von einer späteren Zelle erst bei der Ausführung des Notebooks. Eine statische Prüfung liest das Dokument, ohne es auszuführen.
-    1. Schreiben Sie eine Funktion, die eine `.ipynb`-Datei liest und jeden Namen mit folgenden Eigenschaften meldet: Eine Codezelle liest ihn, weder eine frühere Zelle noch Python selbst stellt eine Bindung dafür bereit, aber eine spätere Zelle bindet ihn. Wandeln Sie Magic-Befehle wie `%timeit` mit `IPython.core.inputtransformer2.TransformerManager` in Python-Code um, bevor Sie eine Zelle mit `ast` analysieren. Testen Sie die Funktion am Notebook aus Aufgabe :exref:`ex_interactive-development-out-of-order`.
+    1. Schreiben Sie eine Funktion, die eine `.ipynb`-Datei liest und jeden Namen mit folgenden Eigenschaften meldet: Eine Codezelle liest ihn, weder eine frühere Zelle noch Python selbst stellt eine Bindung dafür bereit, aber eine spätere Zelle bindet ihn. Wandeln Sie Magic-Befehle wie `%timeit` mit `IPython.core.inputtransformer2.TransformerManager` in Python-Code um, bevor Sie eine Zelle mit `ast` analysieren. Testen Sie die Funktion am Notebook aus Übung :exref:`ex_interactive-development-out-of-order`.
     1. Der Rumpf einer Funktion läuft erst beim Aufruf, nicht schon bei der Definition. Erstellen Sie ein Notebook, bei dem Ihr Prüfprogramm deshalb einen Fehlalarm auslöst, und eines, bei dem es einen tatsächlichen Fehler übersieht. Korrigieren Sie das Prüfprogramm so, dass der Fehlalarm ausbleibt.
-    1. Ergänzen Sie zwei Warnungen: Eine Zelle bindet einen Namen erneut, nachdem eine frühere Zelle ihn gelesen hat, oder eine Zelle liest und bindet denselben Namen (wie in `pixels = pixels / 255`). Welche Warnung zielt auf den Fehler aus Aufgabe :exref:`ex_interactive-development-out-of-order`a, welche auf den Fehler bei wiederholter Ausführung einer Zelle, die ihren eigenen Ausgangswert überschreibt? Kann eine der Warnungen harmlose von schädlichen Fällen unterscheiden?
+    1. Ergänzen Sie zwei Warnungen: Eine Zelle bindet einen Namen erneut, nachdem eine frühere Zelle ihn gelesen hat, oder eine Zelle liest und bindet denselben Namen (wie in `pixels = pixels / 255`). Welche Warnung zielt auf den Fehler aus Übung :exref:`ex_interactive-development-out-of-order`a, welche auf den Fehler bei wiederholter Ausführung einer Zelle, die ihren eigenen Ausgangswert überschreibt? Kann eine der Warnungen harmlose von schädlichen Fällen unterscheiden?
    :exlabel:`ex_interactive-development-use-before-define`
 
 <!--en:ca20f1a9-->
@@ -191,13 +191,13 @@ Notebooks: lokale interaktive Entwicklung, Kernel-Zustand und entfernte GPUs<br>
 [Motivation]{.kicker}
 
 <!--en:4793d92f-->
-- **Vorteil des interaktiven Zustands:** Ein mehrere Gigabyte großer Datensatz bleibt im RAM oder VRAM, während Sie Zelle für Zelle Modellschichten und Diagramme überarbeiten.
+- **Vorteil des interaktiven Zustands:** Ein mehrere Gigabyte großer Datensatz bleibt im RAM oder VRAM, während Modellschichten und Diagramme Zelle für Zelle überarbeitet werden.
 
 <!--en:410a8926-->
 - **Risiko des fortbestehenden Zustands:** Variablenbindungen überdauern die Zellen, die sie erzeugt haben. Wer eine Zelle bearbeitet oder löscht, beseitigt damit nicht ihre Nebenwirkungen im Speicher.
 
 <!--en:87a3e4df-->
-- **Grundregel:** Experimentieren Sie interaktiv Zelle für Zelle. Prüfen Sie das Ergebnis immer, indem Sie das gesamte Dokument in einem frisch gestarteten Kernel in Lesereihenfolge ausführen.
+- **Grundregel:** Interaktiv Zelle für Zelle experimentieren, das Ergebnis aber stets durch Ausführen des gesamten Dokuments in einem frisch gestarteten Kernel in Lesereihenfolge prüfen.
 
 <!--en:3382e274-->
 ::: {.slide title="Dokument und Kernel: zwei verschiedene Reihenfolgen"}
@@ -209,10 +209,10 @@ Notebooks: lokale interaktive Entwicklung, Kernel-Zustand und entfernte GPUs<br>
 Ein Notebook besteht aus zwei Teilen, deren Zustände beim Bearbeiten auseinanderlaufen können:
 
 <!--en:498e7af9-->
-- **Dokument (`.ipynb` / `.md`):** Es speichert Text, Codezellen und gesicherte Ausgaben in der Reihenfolge **von oben nach unten**. Dieses Dokument lesen Sie, geben es weiter und nehmen es in Git auf.
+- **Dokument (`.ipynb` / `.md`):** Speichert Text, Codezellen und gesicherte Ausgaben in der Reihenfolge **von oben nach unten** – diese Datei wird gelesen, weitergegeben und in Git versioniert.
 
 <!--en:5ad32b09-->
-- **Kernel (laufender Prozess):** Importierte Module, Tensoren, die Zustände der Pseudozufallszahlengeneratoren, offene Dateien und GPU-Speicherbelegungen ergeben sich aus der **bisherigen Ausführungsreihenfolge** (`In [1]`, `In [2]`, $\dots$).
+- **Kernel (laufender Prozess):** Importierte Module, Tensoren, die Zustände der Zufallszahlengeneratoren, offene Dateien und GPU-Speicherbelegungen ergeben sich aus der **bisherigen Ausführungsreihenfolge** (`In [1]`, `In [2]`, $\dots$).
 
 <!--en:0e3a5fcb-->
 - **Typischer Reihenfolgefehler:** Wer zuerst einen Datenlader ausführt und danach *darüber* eine Modellzelle einfügt, hat im laufenden Kernel Erfolg, weil `data` bereits existiert. Ein neuer Durchlauf von oben nach unten scheitert mit einem `NameError`.
@@ -233,7 +233,7 @@ Ein von mehreren Zellen genutzter Zustand ist unproblematisch, wenn jede Zelle n
 - **Ausführungszähler (`In [k]`):** Sie geben die laufende Nummer seit dem Start des Kernels an. Damit liefern sie Hinweise auf frühere Ausführungen, aber keinen Abhängigkeitsgraphen.
 
 <!--en:f0d46a29-->
-- **Fehler durch den Zellaufbau vermeiden:** Beschränken Sie jede Zelle auf eine Aufgabe. Trennen Sie Definitionen reiner Funktionen von Experimentaufrufen, die den Zustand verändern. Übergeben Sie Tensoren explizit, statt globale Variablen über mehrere Zellen hinweg zu verändern.
+- **Fehler durch den Zellaufbau vermeiden:** Jede Zelle auf eine Aufgabe beschränken, Definitionen reiner Funktionen von zustandsverändernden Experimentaufrufen trennen und Tensoren explizit übergeben, statt globale Variablen über mehrere Zellen hinweg zu verändern.
 
 <!--en:b49fb1bb-->
 ::: {.slide title="Drei Ursachen für versteckten Zustand im Kernel"}
@@ -275,7 +275,7 @@ Ein von mehreren Zellen genutzter Zustand ist unproblematisch, wenn jede Zelle n
 - **Start in der festgelegten Umgebung (`uv run --no-sync jupyter lab`):** Startet JupyterLab, ohne die Abhängigkeiten erneut aufzulösen oder die festgelegte Umgebung `.venv` zu verändern.
 
 <!--en:4c286fc6-->
-- **Server und Kernel:** Prüfen Sie immer, ob der ausgewählte Notebook-Kernel tatsächlich auf `.venv/bin/python` verweist.
+- **Server und Kernel:** Stets prüfen, ob der ausgewählte Notebook-Kernel tatsächlich auf `.venv/bin/python` verweist
 
 <!--en:03c5bcd3-->
 ::: {.slide title="Kernel und Arbeitsverzeichnis prüfen"}
@@ -284,7 +284,7 @@ Ein von mehreren Zellen genutzter Zustand ist unproblematisch, wenn jede Zelle n
 [Umgebung prüfen]{.kicker}
 
 <!--en:ae298ce4-->
-Prüfen Sie mit einer kurzen Abfrage am Anfang des Notebooks, in welcher Umgebung Sie arbeiten, bevor Sie Experimente ausführen oder Importfehler untersuchen:
+Vor dem Ausführen von Experimenten oder der Untersuchung von Importfehlern mit einer kurzen Abfrage am Anfang des Notebooks die aktive Umgebung prüfen:
 
 <!--en:f54e5487-->
 - **Prüfung von `sys.executable`:** Verweist der aktive Notebook-Kernel tatsächlich auf den Python-Interpreter der durch die Lockdatei festgelegten virtuellen Umgebung oder auf das systemweit installierte Python?
@@ -308,7 +308,7 @@ Prüfen Sie mit einer kurzen Abfrage am Anfang des Notebooks, in welcher Umgebun
 - **Vorsicht vor verwaisten GPU-Kerneln:** Das Schließen eines Browser-Tabs **beendet den zugehörigen Kernel-Prozess nicht**. Ein einziger vergessener Notebook-Tab kann auf unbestimmte Zeit 10–20 GB VRAM belegen.
 
 <!--en:f1559be7-->
-- **Laufende Prozesse prüfen:** Beenden Sie ungenutzte Kernel ausdrücklich in der Seitenleiste **Running Terminals and Kernels**.
+- **Laufende Prozesse prüfen:** Ungenutzte Kernel ausdrücklich in der Seitenleiste **Running Terminals and Kernels** beenden
 
 <!--en:004f82f3-->
 ::: {.slide title="Vom Notebook zu Modulen in VS Code"}
@@ -317,7 +317,7 @@ Prüfen Sie mit einer kurzen Abfrage am Anfang des Notebooks, in welcher Umgebun
 [Projektarchitektur]{.kicker}
 
 <!--en:9b035928-->
-- **Wiederverwendbare Logik von Erläuterungen trennen:** Verschieben Sie getestete Datenlader, Modellklassen und Verlustfunktionen in `.py`-Module. Nutzen Sie das Notebook für Erläuterungen, Diagramme und Ablationsstudien.
+- **Wiederverwendbare Logik von Erläuterungen trennen:** Getestete Datenlader, Modellklassen und Verlustfunktionen in `.py`-Module auslagern und das Notebook für Erläuterungen, Diagramme und Ablationsstudien nutzen.
 
 <!--en:475c1f1e-->
 - **Warum `.py`-Module bei `DataLoader(num_workers > 0)` helfen:** Unter `spawn` (macOS/Windows) und `forkserver` (Python 3.14+ unter Linux) importieren Arbeitsprozesse Funktionen anhand ihres Modulpfads. Das scheitert bei Funktionen, die das Notebook in `__main__` definiert.
@@ -332,7 +332,7 @@ Prüfen Sie mit einer kurzen Abfrage am Anfang des Notebooks, in welcher Umgebun
 - **Sofortige Untersuchung nach einem Fehler:** Löst eine Zelle eine Ausnahme aus, öffnet `%debug` in der nächsten Zelle den Debugger `ipdb` direkt im betroffenen Aufrufrahmen. Alle lokalen Tensoren sind noch im Speicher.
 
 <!--en:72f920ad-->
-- **Haltepunkte im Editor:** Setzen Sie in JupyterLab oder VS Code Haltepunkte direkt an einzelnen Zeilen einer Zelle. Prüfen Sie so Schritt für Schritt Tensorformen und `NaN`-Werte.
+- **Haltepunkte im Editor:** In JupyterLab oder VS Code Haltepunkte direkt an einzelnen Zeilen einer Zelle setzen, um Tensorformen und `NaN`-Werte Schritt für Schritt zu prüfen.
 
 <!--en:e839f228-->
 - **Pauschales `try / except` vermeiden:** Wer die Ausnahme abfängt und nur `"failed"` ausgibt, verliert den Aufrufrahmen, den `%debug` braucht.
@@ -347,7 +347,7 @@ Prüfen Sie mit einer kurzen Abfrage am Anfang des Notebooks, in welcher Umgebun
 - **Sofortige Untersuchung nach einem Fehler:** Löst eine Zelle eine Ausnahme aus, öffnet `%debug` in der nächsten Zelle den Debugger `ipdb` direkt im betroffenen Aufrufrahmen. Alle lokalen Tensoren sind noch im Speicher.
 
 <!--en:72f920ad-2-->
-- **Haltepunkte im Editor:** Setzen Sie in JupyterLab oder VS Code Haltepunkte direkt an einzelnen Zeilen einer Zelle. Prüfen Sie so Schritt für Schritt Tensorformen und `NaN`-Werte.
+- **Haltepunkte im Editor:** In JupyterLab oder VS Code Haltepunkte direkt an einzelnen Zeilen einer Zelle setzen, um Tensorformen und `NaN`-Werte Schritt für Schritt zu prüfen.
 
 <!--en:e839f228-2-->
 - **Pauschales `try / except` vermeiden:** Wer die Ausnahme abfängt und nur `"failed"` ausgibt, verliert den Aufrufrahmen, den `%debug` braucht.
@@ -362,7 +362,7 @@ Prüfen Sie mit einer kurzen Abfrage am Anfang des Notebooks, in welcher Umgebun
 - **Sofortige Untersuchung nach einem Fehler:** Löst eine Zelle eine Ausnahme aus, öffnet `%debug` in der nächsten Zelle den Debugger `ipdb` direkt im betroffenen Aufrufrahmen. Alle lokalen Tensoren sind noch im Speicher.
 
 <!--en:72f920ad-3-->
-- **Haltepunkte im Editor:** Setzen Sie in JupyterLab oder VS Code Haltepunkte direkt an einzelnen Zeilen einer Zelle. Prüfen Sie so Schritt für Schritt Tensorformen und `NaN`-Werte.
+- **Haltepunkte im Editor:** In JupyterLab oder VS Code Haltepunkte direkt an einzelnen Zeilen einer Zelle setzen, um Tensorformen und `NaN`-Werte Schritt für Schritt zu prüfen.
 
 <!--en:e839f228-3-->
 - **Pauschales `try / except` vermeiden:** Wer die Ausnahme abfängt und nur `"failed"` ausgibt, verliert den Aufrufrahmen, den `%debug` braucht.
@@ -377,7 +377,7 @@ Prüfen Sie mit einer kurzen Abfrage am Anfang des Notebooks, in welcher Umgebun
 - **Sofortige Untersuchung nach einem Fehler:** Löst eine Zelle eine Ausnahme aus, öffnet `%debug` in der nächsten Zelle den Debugger `ipdb` direkt im betroffenen Aufrufrahmen. Alle lokalen Tensoren sind noch im Speicher.
 
 <!--en:72f920ad-4-->
-- **Haltepunkte im Editor:** Setzen Sie in JupyterLab oder VS Code Haltepunkte direkt an einzelnen Zeilen einer Zelle. Prüfen Sie so Schritt für Schritt Tensorformen und `NaN`-Werte.
+- **Haltepunkte im Editor:** In JupyterLab oder VS Code Haltepunkte direkt an einzelnen Zeilen einer Zelle setzen, um Tensorformen und `NaN`-Werte Schritt für Schritt zu prüfen.
 
 <!--en:e839f228-4-->
 - **Pauschales `try / except` vermeiden:** Wer die Ausnahme abfängt und nur `"failed"` ausgibt, verliert den Aufrufrahmen, den `%debug` braucht.
@@ -399,9 +399,9 @@ Der IPython-Magic-Befehl `%timeit` führt automatisch Aufwärmdurchläufe und me
 
 <!--en:37669fd2-->
 - **Drei Regeln für Zeitmessungen auf der GPU:**
-  1. Führen Sie einen Aufwärmdurchlauf aus, um die JIT- oder CUDA-Kompilierung von der Messung auszuschließen.
-  2. Synchronisieren Sie explizit (`torch.cuda.synchronize()` oder `.block_until_ready()`), bevor Sie die Zeitmessung beenden.
-  3. Notieren Sie bei jedem Benchmark Tensorformen, Datentyp, Gerätenamen und Bibliotheksversionen.
+  1. Aufwärmdurchlauf voranstellen, um die JIT- oder CUDA-Kompilierung von der Messung auszuschließen.
+  2. Vor dem Stoppen der Zeitmessung explizit synchronisieren (`torch.cuda.synchronize()` oder `.block_until_ready()`).
+  3. Bei jedem Benchmark Tensorformen, Datentyp, Gerätenamen und Bibliotheksversionen festhalten.
 
 <!--en:db61259f-->
 ::: {.slide title="Interaktive Entwicklung auf einer entfernten GPU: die beteiligten Prozesse"}
@@ -410,13 +410,13 @@ Der IPython-Magic-Befehl `%timeit` führt automatisch Aufwärmdurchläufe und me
 [Architektur bei Fernzugriff]{.kicker}
 
 <!--en:083c8937-->
-Die Oberfläche Ihres Browsers oder Editors, der Jupyter-Server, der Python-Kernel und die GPU können sich auf verschiedenen physischen Rechnern befinden:
+Die Oberfläche des Browsers oder Editors, der Jupyter-Server, der Python-Kernel und die GPU können sich auf verschiedenen physischen Rechnern befinden:
 
 <!--en:e57bc481-->
 - **Entkoppelte Architektur:** Auf einem leichten Laptop läuft die Browseroberfläche oder der VS-Code-Client. Notebook-Server und Kernel laufen direkt auf einer entfernten Workstation oder einer virtuellen Maschine in der Cloud, an die die GPU angeschlossen ist.
 
 <!--en:b2f65c4c-->
-- **Wo der Code läuft:** Tensoren und GPU-Speicher gehören zum **entfernten Kernel-Prozess**. Prüfen Sie bei VS Code Remote SSH immer, ob in der Statusleiste **SSH** steht, bevor Sie den Python-Interpreter auswählen. Ein lokaler Kernel auf dem Laptop hat keinen Zugriff auf die entfernte GPU.
+- **Wo der Code läuft:** Tensoren und GPU-Speicher gehören zum **entfernten Kernel-Prozess**. Bei VS Code Remote SSH vor der Auswahl des Python-Interpreters stets prüfen, ob in der Statusleiste **SSH** steht – ein lokaler Kernel auf dem Laptop hat keinen Zugriff auf die entfernte GPU.
 
 <!--en:ae36ea61-->
 ::: {.slide title="Sicherer Fernzugriff über SSH-Portweiterleitung"}
@@ -425,10 +425,10 @@ Die Oberfläche Ihres Browsers oder Editors, der Jupyter-Server, der Python-Kern
 [Netzwerksicherheit im Mehrbenutzerbetrieb]{.kicker}
 
 <!--en:c90594e2-->
-- **Niemals mit `--ip 0.0.0.0` an alle Schnittstellen binden:** Wer einen offen zugänglichen Jupyter-Port erreicht, kann unter Ihrer Kennung beliebige Shell-Befehle ausführen. Binden Sie den Server immer mit `--ip 127.0.0.1` an die Loopback-Adresse und nutzen Sie einen SSH-Tunnel (`ssh -N -L`).
+- **Niemals mit `--ip 0.0.0.0` an alle Schnittstellen binden:** Wer einen offen zugänglichen Jupyter-Port erreicht, kann unter der Nutzerkennung beliebige Shell-Befehle ausführen. Den Server stets mit `--ip 127.0.0.1` an die Loopback-Adresse binden und über SSH tunneln (`ssh -N -L`).
 
 <!--en:019657af-->
-- **Portkonflikte auf Server und Laptop:** Auf einem gemeinsam genutzten Server ist Port `8888` möglicherweise schon von einem Kollegen belegt (das Token passt dann nicht). Auch auf Ihrem Laptop kann ein lokaler Server diesen Port belegen. Nutzen Sie einen eigenen Port und die Option `-o ExitOnForwardFailure=yes`.
+- **Portkonflikte auf Server und Laptop:** Auf einem gemeinsam genutzten Server ist Port `8888` möglicherweise schon durch eine andere Sitzung belegt (das Token passt dann nicht) oder lokal auf dem Laptop vergeben. Einen eigenen Port und die Option `-o ExitOnForwardFailure=yes` wählen.
 
 <!--en:4cec6655-->
 ::: {.slide title="Verständnisfragen zu Kernel-Zustand und Zeitmessung bei Fernzugriff"}
@@ -467,10 +467,10 @@ Beantworten Sie diese drei Fragen zur Diagnose:
 [Das Wichtigste in Kürze]{.kicker}
 
 <!--en:ef880b34-->
-- **Reproduzierbarkeit und Umgebung:** Führen Sie immer **Restart Kernel and Run All Cells** aus. Gleichen Sie die Abhängigkeiten mit `uv pip sync` mit der Lockdatei ab und prüfen Sie `sys.executable` in Zelle 1.
+- **Reproduzierbarkeit und Umgebung:** Stets **Restart Kernel and Run All Cells** ausführen, Abhängigkeiten per `uv pip sync` mit der Lockdatei abgleichen und `sys.executable` in Zelle 1 prüfen.
 
 <!--en:62e2bb23-->
-- **Ressourcen und Zeitmessung:** Beenden Sie verwaiste GPU-Kernel in der JupyterLab-Ansicht **Running** und synchronisieren Sie die GPU-Datenströme, bevor Sie eine Benchmark-Zeitmessung beenden.
+- **Ressourcen und Zeitmessung:** Verwaiste GPU-Kernel in der JupyterLab-Ansicht **Running** beenden und die GPU-Datenströme vor dem Stoppen einer Benchmark-Zeitmessung synchronisieren.
 
 <!--en:f90b0e06-->
-- **Sicherer Fernzugriff:** Binden Sie Jupyter an `127.0.0.1` und nutzen Sie einen SSH-Tunnel mit `ExitOnForwardFailure=yes` oder VS Code Remote SSH.
+- **Sicherer Fernzugriff:** Jupyter an `127.0.0.1` binden und über einen SSH-Tunnel mit `ExitOnForwardFailure=yes` oder VS Code Remote SSH zugreifen

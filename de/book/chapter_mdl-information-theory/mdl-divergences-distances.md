@@ -35,7 +35,7 @@ Betrachten wir die Tabelle genauer. In drei der fünf Zeilen ändert sich nichts
 Diese drei konstanten Zeilen gehören zu einer Familie. Die KL-Divergenz vergleicht $P$ und $Q$ über das Verhältnis $p/q$ ihrer Dichten. Behalten wir dieses Dichteverhältnis (density ratio) bei und variieren die darauf angewandte konvexe Funktion, so erhalten wir eine große Familie, die *f-Divergenzen*. Für alle Mitglieder gilt derselbe Beweis der Nichtnegativität. Wir können sie auf dieselbe Weise aus Stichproben schätzen, und sie alle erfassen den Abstand $d$ aus demselben strukturellen Grund nicht. Die beiden übrigen Zeilen ändern sich mit $d$ und kommen ganz ohne das Dichteverhältnis aus. Wir untersuchen sie in :numref:`sec_mdl-test-functions-transport`.
 
 <!--en:7462d368-->
-Sobald wir diese Familie kennen, gehen wir drei Fragen nach, die im Deep Learning immer wieder auftreten. Erstens, spielt es bei der KL-Divergenz eine Rolle, welche Verteilung zuerst steht – die Datenverteilung wie bei Maximum-Likelihood oder das Modell wie bei der Variationsinferenz (:numref:`sec_mdl-fwd-vs-rev-kl`)? Zweitens, was garantiert eine kleine Divergenz, wenn wir $P$ von $Q$ unterscheiden wollen (:numref:`sec_mdl-tv-pinsker`)? Drittens, was lässt sich noch berechnen, wenn wir beide Verteilungen nur aus Stichproben kennen (:numref:`sec_mdl-f-gan-dual`)? Mit dieser letzten Frage endete :numref:`sec_mdl-coding-compression`. Auf ihrer Antwort beruht das adversariale Training.
+Sobald wir diese Familie kennen, gehen wir drei Fragen nach, die im Deep Learning immer wieder auftreten. Erstens, spielt es bei der KL-Divergenz eine Rolle, welche Verteilung zuerst steht – die Datenverteilung wie bei Maximum-Likelihood oder das Modell wie bei der variationellen Inferenz (:numref:`sec_mdl-fwd-vs-rev-kl`)? Zweitens, was garantiert eine kleine Divergenz, wenn wir $P$ von $Q$ unterscheiden wollen (:numref:`sec_mdl-tv-pinsker`)? Drittens, was lässt sich noch berechnen, wenn wir beide Verteilungen nur aus Stichproben kennen (:numref:`sec_mdl-f-gan-dual`)? Mit dieser letzten Frage endete :numref:`sec_mdl-coding-compression`. Auf ihrer Antwort beruht das adversariale Training.
 
 <!--en:eb807b32-->
 In diesem Abschnitt verwenden wir ausschließlich natürliche Logarithmen. Wir messen die KL- und die Jensen-Shannon-Divergenz daher in Nat. Wir schreiben $P$ für die Daten- oder Zielverteilung und $Q$ für das Modell, $p$ und $q$ für ihre Wahrscheinlichkeitsfunktionen oder Dichten und $u = p/q$ für ihr *Dichteverhältnis*.
@@ -56,10 +56,10 @@ Bevor wir die KL-Divergenz verallgemeinern, halten wir fest, welche Eigenschafte
 Ein „Abstand zwischen Verteilungen“ sollte zumindest dann verschwinden, wenn beide Verteilungen übereinstimmen, und strikt positiv sein, wenn sie sich unterscheiden. Jede Funktion zweier Verteilungen mit dieser Eigenschaft heißt **Divergenz**:
 
 <!--en:9ecde5d7-->
-Weitere Anforderungen gibt es nicht. Eine **Metrik** wie der euklidische Abstand $\|\mathbf{x} - \mathbf{y}\|$ zwischen zwei Vektoren (:numref:`sec_linear-algebra`) muss zusätzlich symmetrisch sein, $D(P, Q) = D(Q, P)$, und die Dreiecksungleichung erfüllen, $D(P, R) \leq D(P, Q) + D(Q, R)$. Die KL-Divergenz ist eine Divergenz. Die Gibbs-Ungleichung (:numref:`sec_mdl-information_theory`) garantiert $D_{\textrm{KL}}(P\|Q) \geq 0$, wobei Gleichheit nur für $P = Q$ gilt. Sie verletzt jedoch beide zusätzlichen Metrikaxiome, wie schon eindimensionale Gaußverteilungen zeigen. Wie wir dort berechnet haben, beträgt die KL-Divergenz zwischen zwei Gaußverteilungen
+Weitere Anforderungen gibt es nicht. Eine **Metrik** wie der euklidische Abstand $\|\mathbf{x} - \mathbf{y}\|$ zwischen zwei Vektoren (:numref:`sec_linear-algebra`) muss zusätzlich symmetrisch sein, $D(P, Q) = D(Q, P)$, und die Dreiecksungleichung erfüllen, $D(P, R) \leq D(P, Q) + D(Q, R)$. Die KL-Divergenz ist eine Divergenz. Die Gibbs-Ungleichung (:numref:`sec_mdl-information_theory`) garantiert $D_{\textrm{KL}}(P\|Q) \geq 0$, wobei Gleichheit nur für $P = Q$ gilt. Sie verletzt jedoch beide zusätzlichen Metrikaxiome, wie schon eindimensionale Gauß-Verteilungen zeigen. Wie wir dort berechnet haben, beträgt die KL-Divergenz zwischen zwei Gauß-Verteilungen
 
 <!--en:f9bd0b20-->
-Für $P = \mathcal{N}(0, 1)$ und $Q = \mathcal{N}(0, 4)$ ergibt diese Formel $D_{\textrm{KL}}(P\|Q) \approx 0.318$ Nat in der einen Richtung und $D_{\textrm{KL}}(Q\|P) \approx 0.807$ Nat in der anderen. Die KL-Divergenz ist also asymmetrisch. Die Dreiecksungleichung scheitert aus einem anderen Grund. Betrachten wir drei Gaußverteilungen mit Varianz eins und den Mittelwerten $0$, $1$ und $2$. Die Formel ergibt $D_{\textrm{KL}} = \tfrac{1}{2}$ für jedes benachbarte Paar, aber $2$ für das äußere Paar, und es gilt $2 > \tfrac{1}{2} + \tfrac{1}{2}$. Da die KL-Divergenz mit dem *Quadrat* des Abstands der Mittelwerte wächst, verhält sie sich wie ein quadrierter euklidischer Abstand und nicht wie eine Länge.
+Für $P = \mathcal{N}(0, 1)$ und $Q = \mathcal{N}(0, 4)$ ergibt diese Formel $D_{\textrm{KL}}(P\|Q) \approx 0.318$ Nat in der einen Richtung und $D_{\textrm{KL}}(Q\|P) \approx 0.807$ Nat in der anderen. Die KL-Divergenz ist also asymmetrisch. Die Dreiecksungleichung scheitert aus einem anderen Grund. Betrachten wir drei Gauß-Verteilungen mit Varianz eins und den Mittelwerten $0$, $1$ und $2$. Die Formel ergibt $D_{\textrm{KL}} = \tfrac{1}{2}$ für jedes benachbarte Paar, aber $2$ für das äußere Paar, und es gilt $2 > \tfrac{1}{2} + \tfrac{1}{2}$. Da die KL-Divergenz mit dem *Quadrat* des Abstands der Mittelwerte wächst, verhält sie sich wie ein quadrierter euklidischer Abstand und nicht wie eine Länge.
 
 <!--en:bc19e042-->
 Keine dieser beiden Eigenschaften müssen wir korrigieren. Um eine Divergenz zu minimieren, brauchen wir weder Symmetrie noch die Dreiecksungleichung. Die Asymmetrie der KL-Divergenz eröffnet uns sogar eine Wahl bei der Modellierung (:numref:`sec_mdl-fwd-vs-rev-kl`). Sobald ein Beweis jedoch die Vergleiche von $P$ mit $Q$ und von $Q$ mit $R$ verknüpfen muss, ist die Dreiecksungleichung unverzichtbar. Die Familie, die wir nun konstruieren, enthält glücklicherweise auch echte Metriken.
@@ -89,7 +89,7 @@ Das Verhältnis $u = p/q$ misst an jedem Punkt, wie stark $P$ das Ergebnis $x$ i
 Um genau anzugeben, wann die Divergenz null ist, brauchen wir eine etwas stärkere Form der Konvexität. Wir nennen $f$ *streng konvex bei $1$*, wenn es eine Gerade durch $(1, 0)$ gibt, die überall sonst strikt unter $f$ liegt. Das heißt, es gilt $f(u) > c\,(u - 1)$ für alle $u \neq 1$ bei einer geeigneten Steigung $c$.
 
 <!--en:8e09e209-->
-**Satz (Nichtnegativität).** *Für jede konvexe Funktion $f$ mit $f(1) = 0$ und für $P \ll Q$ gilt*
+**Proposition (Nichtnegativität).** *Für jede konvexe Funktion $f$ mit $f(1) = 0$ und für $P \ll Q$ gilt*
 
 <!--en:1020c70b-->
 *Ist zudem $f$ bei $1$ streng konvex, so gilt $D_f(P\|Q) = 0$ genau dann, wenn $P = Q$.*
@@ -146,10 +146,10 @@ Jede Zeile in :numref:`tab_mdl-f-div-generators` entspricht einer Wahl von $f$. 
 | $\alpha$-Divergenz ($\alpha \neq 0, 1$) | $\dfrac{u^\alpha-\alpha u+\alpha-1}{\alpha(\alpha-1)}$ | $1$ | nur bei $\alpha = \tfrac{1}{2}$ | Quadratwurzel bei $\alpha = \tfrac{1}{2}$ |
 
 <!--en:a5fe3676-->
-![Sechs Divergenzfunktionen. Wir haben die glatten Kurven um den Term $f'(1)(u-1)$ verschoben, sodass jede bei $u=1$ die horizontale Achse berührt, ohne dass sich die zugehörige Divergenz ändert. In der Nähe von $u=1$ verlaufen die glatten Kurven parabelförmig mit den in der Tabelle angegebenen Krümmungen $1, 1, 2, \tfrac12, \tfrac14$. Der Totalvariationsabstand hat dort einen Knick. Fern von $u=1$ bestrafen die Funktionen Abweichungen sehr unterschiedlich. Die Rückwärts-KL wächst für $u \to 0$ ins Unendliche, die KL- und die $\chi^2$-Divergenz wachsen überlinear und der Totalvariationsabstand wächst linear.](../img/mdl-it-f-div-generators.svg)
+![Sechs Divergenzfunktionen. Die glatten Kurven sind um den Term $f'(1)(u-1)$ verschoben, sodass jede bei $u=1$ die horizontale Achse tangential berührt, ohne dass sich die zugehörige Divergenz ändert. In der Nähe von $u=1$ verlaufen die glatten Kurven parabelförmig mit den in der Tabelle angegebenen Krümmungen $1, 1, 2, \tfrac12, \tfrac14$. Der Totalvariationsabstand hat dort einen Knick. Fern von $u=1$ bestrafen die Funktionen Abweichungen sehr unterschiedlich. Die Rückwärts-KL wächst für $u \to 0$ ins Unendliche, die KL- und die $\chi^2$-Divergenz wachsen überlinear und der Totalvariationsabstand wächst linear.](../img/mdl-it-f-div-generators.svg)
 
 <!--en:46af4513-->
-Die **Rückwärts-KL** (reverse KL) verwendet $f(u) = -\log u$, denn $\mathbb{E}_Q[-\log(p/q)] = \mathbb{E}_Q[\log(q/p)] = D_{\textrm{KL}}(Q\|P)$. Die Argumente der KL-Divergenz zu vertauschen entspricht also einer anderen Wahl von $f$. Deshalb stehen beide Richtungen in derselben Tabelle. Aufgabe :exref:`ex_mdl-divergences-distances-recover-kl-reverse-kl`a zeigt allgemein, wie sich die Argumente einer beliebigen f-Divergenz vertauschen lassen.
+Die **Rückwärts-KL** (reverse KL) verwendet $f(u) = -\log u$, denn $\mathbb{E}_Q[-\log(p/q)] = \mathbb{E}_Q[\log(q/p)] = D_{\textrm{KL}}(Q\|P)$. Die Argumente der KL-Divergenz zu vertauschen entspricht also einer anderen Wahl von $f$. Deshalb stehen beide Richtungen in derselben Tabelle. Übung :exref:`ex_mdl-divergences-distances-recover-kl-reverse-kl`a zeigt allgemein, wie sich die Argumente einer beliebigen f-Divergenz vertauschen lassen.
 
 <!--en:9dedb414-->
 Der **Totalvariationsabstand** (total variation distance) verwendet $f(u) = \tfrac{1}{2}|u - 1|$. Damit vereinfacht sich die Divergenz zu $\sum_x q(x)\, \tfrac12 |p(x)/q(x) - 1| = \tfrac{1}{2}\sum_x |p(x) - q(x)|$. Wir schreiben dafür $\textrm{TV}(P, Q)$. Er ist der halbe $\ell_1$-Abstand der Wahrscheinlichkeitsvektoren. Für unser Beispielpaar ergibt sich $\textrm{TV} = \tfrac12(0.4 + 0.2 + 0.2) = 0.4$. Was diese Zahl für die Unterscheidung von $P$ und $Q$ bedeutet, untersuchen wir in :numref:`sec_mdl-tv-pinsker`. Für die Punktmassen liefert die Divergenzfunktion $f(0) + f'(\infty) = \tfrac12 + \tfrac12 = 1$. Das erklärt die dritte Zeile in :numref:`tab_mdl-point-mass-table`.
@@ -162,16 +162,16 @@ Die **Pearson-$\chi^2$-Divergenz** verwendet die Parabel $f(u) = (u - 1)^2$. Das
 Die **Jensen-Shannon-Divergenz** :cite:`Lin.1991` macht die KL-Divergenz symmetrisch, indem sie beide Verteilungen mit ihrer gleichgewichteten Mischung $M = \tfrac{1}{2}(P + Q)$ (mit Wahrscheinlichkeitsfunktion $m$) vergleicht:
 
 <!--en:29f6f94c-->
-Da $M$ überall dort Masse hat, wo $P$ oder $Q$ Masse hat, bleiben die Verhältnisse $p/m$ und $q/m$ beschränkt. Es gilt $p/m = 2p/(p + q) \leq 2$, also beträgt jeder KL-Term höchstens $\log 2$. Damit ist JS symmetrisch und beschränkt, $0 \leq \textrm{JS}(P, Q) \leq \log 2$. Den Höchstwert $\log 2$ erreicht JS nur dann, wenn $P$ und $Q$ disjunkte Träger haben (dort gilt $p/m = 2$ überall, wo $p > 0$). Bemerkenswerterweise ist ihre Quadratwurzel eine echte Metrik :cite:`Endres.Schindelin.2003`. Drücken wir :eqref:`eq_mdl-js-def` durch das Verhältnis $u$ aus, so erhalten wir die Divergenzfunktion aus der Tabelle (Aufgabe :exref:`ex_mdl-divergences-distances-recover-kl-reverse-kl`c). Für diese gilt $f(0) = f'(\infty) = \tfrac12 \log 2$. Die Summe beträgt $\log 2$, wie in der zweiten Zeile von :numref:`tab_mdl-point-mass-table`. Die eine Identität $D_f(\delta_0\|\delta_d) = f(0) + f'(\infty)$ erklärt damit alle drei konstanten Zeilen.
+Da $M$ überall dort Masse hat, wo $P$ oder $Q$ Masse hat, bleiben die Verhältnisse $p/m$ und $q/m$ beschränkt. Es gilt $p/m = 2p/(p + q) \leq 2$, also beträgt jeder KL-Term höchstens $\log 2$. Damit ist JS symmetrisch und beschränkt, $0 \leq \textrm{JS}(P, Q) \leq \log 2$. Den Höchstwert $\log 2$ erreicht JS nur dann, wenn $P$ und $Q$ disjunkte Träger haben (dort gilt $p/m = 2$ überall, wo $p > 0$). Bemerkenswerterweise ist ihre Quadratwurzel eine echte Metrik :cite:`Endres.Schindelin.2003`. Drücken wir :eqref:`eq_mdl-js-def` durch das Verhältnis $u$ aus, so erhalten wir die Divergenzfunktion aus der Tabelle (Übung :exref:`ex_mdl-divergences-distances-recover-kl-reverse-kl`c). Für diese gilt $f(0) = f'(\infty) = \tfrac12 \log 2$. Die Summe beträgt $\log 2$, wie in der zweiten Zeile von :numref:`tab_mdl-point-mass-table`. Die eine Identität $D_f(\delta_0\|\delta_d) = f(0) + f'(\infty)$ erklärt damit alle drei konstanten Zeilen.
 
 <!--en:c956e313-->
-Der **quadrierte Hellinger-Abstand** ist $d_{\mathrm{H}}^2(P, Q) = \sum_x \big(\sqrt{p(x)} - \sqrt{q(x)}\big)^2$. Seine Quadratwurzel $d_{\mathrm{H}}$ ist der euklidische Abstand zwischen den Vektoren $\sqrt{p}$ und $\sqrt{q}$. Damit ist $d_{\mathrm{H}}$ unmittelbar eine Metrik (Aufgabe :exref:`ex_mdl-divergences-distances-prove-that-total-variation`b).
+Der **quadrierte Hellinger-Abstand** ist $d_{\mathrm{H}}^2(P, Q) = \sum_x \big(\sqrt{p(x)} - \sqrt{q(x)}\big)^2$. Seine Quadratwurzel $d_{\mathrm{H}}$ ist der euklidische Abstand zwischen den Vektoren $\sqrt{p}$ und $\sqrt{q}$. Damit ist $d_{\mathrm{H}}$ unmittelbar eine Metrik (Übung :exref:`ex_mdl-divergences-distances-prove-that-total-variation`b).
 
 <!--en:b34e944d-->
 Die letzte Tabellenzeile enthält eine kontinuierliche Familie innerhalb der Familie, die **$\alpha$-Divergenzen** :cite:`Amari.2016` mit der Divergenzfunktion
 
 <!--en:f2e99370-->
-Für jedes $\alpha \neq 0, 1$ ist diese Funktion konvex mit $f_\alpha(1) = 0$ und der Krümmung $f_\alpha''(1) = 1$. Für $\alpha \to 1$ nähert sie sich $u\log u - u + 1$ und für $\alpha \to 0$ nähert sie sich $-\log u + u - 1$. Da sich bei Addition eines Vielfachen von $u - 1$ keine Divergenz ändert, ergeben die beiden Grenzwerte die Vorwärts-KL (forward KL) und die Rückwärts-KL. In der Mitte, bei $\alpha = \tfrac12$, erhalten wir $2(\sqrt{u} - 1)^2$ (das Doppelte des quadrierten Hellinger-Abstands), während $\alpha = 2$ die Hälfte von $\chi^2$ ergibt. Ein einziger Parameter $\alpha$ vermittelt also stetig zwischen der Rückwärts-KL, dem Hellinger-Abstand, der Vorwärts-KL und schließlich der $\chi^2$-Divergenz (Aufgabe :exref:`ex_mdl-divergences-distances-recover-kl-reverse-kl`d stellt den Zusammenhang mit der Rényi-Divergenz her).
+Für jedes $\alpha \neq 0, 1$ ist diese Funktion konvex mit $f_\alpha(1) = 0$ und der Krümmung $f_\alpha''(1) = 1$. Für $\alpha \to 1$ nähert sie sich $u\log u - u + 1$ und für $\alpha \to 0$ nähert sie sich $-\log u + u - 1$. Da sich bei Addition eines Vielfachen von $u - 1$ keine Divergenz ändert, ergeben die beiden Grenzwerte die Vorwärts-KL (forward KL) und die Rückwärts-KL. In der Mitte, bei $\alpha = \tfrac12$, erhalten wir $2(\sqrt{u} - 1)^2$ (das Doppelte des quadrierten Hellinger-Abstands), während $\alpha = 2$ die Hälfte von $\chi^2$ ergibt. Ein einziger Parameter $\alpha$ vermittelt also stetig zwischen der Rückwärts-KL, dem Hellinger-Abstand, der Vorwärts-KL und schließlich der $\chi^2$-Divergenz (Übung :exref:`ex_mdl-divergences-distances-recover-kl-reverse-kl`d stellt den Zusammenhang mit der Rényi-Divergenz her).
 
 <!--en:1a4a0959-->
 Werten wir die ersten sechs Zeilen für unser Beispielpaar in beiden Argumentreihenfolgen aus. Für die KL-Divergenz erwarten wir $0.396$ und $0.365$ Nat wie in :numref:`sec_mdl-information_theory`. Der TV- und der $\chi^2(P\|Q)$-Wert sollten mit unserer Rechnung von Hand übereinstimmen.
@@ -189,29 +189,29 @@ Die Kurven in :numref:`fig_mdl-f-div-generators` verhalten sich fern von $u = 1$
 Da ein zusätzlicher linearer Term $c\,(u - 1)$ keine Divergenz ändert, beeinflussen weder der Wert $f(1) = 0$ noch die Steigung $f'(1)$ die Divergenz $D_f$. Die erste Eigenschaft, in der sich glatte Divergenzfunktionen unterscheiden, ist ihre Krümmung $f''(1)$. In der Nähe von $u = 1$ gleicht jede glatte Funktion $f$ der Parabel $\tfrac12 f''(1)(u - 1)^2$. Der Erwartungswert von $(u - 1)^2$ unter $Q$ ist gerade die $\chi^2$-Divergenz, $\mathbb{E}_Q[(u - 1)^2] = \sum_x (p(x) - q(x))^2/q(x)$. Mit $r = \max_x |u(x) - 1|$ messen wir, wie weit das Dichteverhältnis von $1$ abweicht.
 
 <!--en:ac01e00d-->
-**Satz (lokale quadratische Näherung).** *Es gelte $P \ll Q$ und $0 < r < 1$. Die Funktion $f$ sei auf $[1 - r, 1 + r]$ dreimal differenzierbar und erfülle dort $|f'''| \leq B$. Ferner gelte $|u(x) - 1| \leq r$ für jedes $x$ mit $q(x) > 0$. Dann gilt*
+**Proposition (lokale quadratische Näherung).** *Es gelte $P \ll Q$ und $0 < r < 1$. Die Funktion $f$ sei auf $[1 - r, 1 + r]$ dreimal differenzierbar und erfülle dort $|f'''| \leq B$. Ferner gelte $|u(x) - 1| \leq r$ für jedes $x$ mit $q(x) > 0$. Dann gilt*
 
 <!--en:232b9793-->
 **Beweis.** Wegen $f(1) = 0$ liefert der Satz von Taylor mit Restglied die Entwicklung $f(u) = f'(1)(u - 1) + \tfrac12 f''(1)(u - 1)^2 + R(u)$ mit $|R(u)| \leq B |u - 1|^3 / 6$. Wir bilden gliedweise $\mathbb{E}_Q$. Der lineare Term verschwindet wegen $\mathbb{E}_Q[u - 1] = 0$. Damit entfällt der einzige Unterschied erster Ordnung zwischen zwei Funktionen $f$. Der quadratische Term ergibt $\tfrac12 f''(1)\, \chi^2(P\|Q)$, und für das Restglied gilt $\mathbb{E}_Q|R| \leq \tfrac{B}{6}\,\mathbb{E}_Q|u - 1|^3 \leq \tfrac{B r}{6}\, \mathbb{E}_Q(u - 1)^2 = \tfrac{B r}{6}\,\chi^2$. $\blacksquare$
 
 <!--en:a96be2ff-->
-Kurz gesagt gilt $D_f \approx \tfrac12 f''(1)\, \chi^2$ mit einem relativen Fehler proportional zu $r$. Liegt $P$ nahe bei $Q$, so sind alle glatten f-Divergenzen näherungsweise skalare Vielfache voneinander. Die Faktoren $2$, $4$ und $8$, mit denen wir die KL-Divergenz, den quadrierten Hellinger-Abstand und JS multipliziert haben, sind gerade $2/f''(1)$. Alle drei Produkte nähern denselben Wert $\chi^2(P\|Q) = 1.013$ an. Für unser Beispielpaar liegen sie noch etwa ein Viertel darunter. Das überrascht kaum, denn das größte Verhältnis ist $3$. Damit gilt $r = 2$, was die Voraussetzung $r < 1$ des Satzes verletzt. Um zu sehen, wie die quadratische Näherung genauer wird, verschieben wir $P$ in Richtung $Q$ entlang der Strecke $P_t = Q + t\,(P - Q)$. Dadurch skaliert jedes $u - 1$ mit $t$, sodass $r = 2t$ gilt. Für vier glatte Divergenzen geben wir das Verhältnis $D_f(P_t\|Q) / \big(\tfrac12 f''(1)\, \chi^2(P_t\|Q)\big)$ aus. Es sollte gegen $1$ konvergieren, und zwar mit einer zu $t$ proportionalen Rate.
+Kurz gesagt gilt $D_f \approx \tfrac12 f''(1)\, \chi^2$ mit einem relativen Fehler proportional zu $r$. Liegt $P$ nahe bei $Q$, so sind alle glatten f-Divergenzen näherungsweise skalare Vielfache voneinander. Die Faktoren $2$, $4$ und $8$, mit denen wir die KL-Divergenz, den quadrierten Hellinger-Abstand und JS multipliziert haben, sind gerade $2/f''(1)$. Alle drei Produkte nähern denselben Wert $\chi^2(P\|Q) = 1.013$ an. Für unser Beispielpaar liegen sie noch etwa ein Viertel darunter. Das überrascht kaum, denn das größte Verhältnis ist $3$. Damit gilt $r = 2$, was die Voraussetzung $r < 1$ der Proposition verletzt. Um zu sehen, wie die quadratische Näherung genauer wird, verschieben wir $P$ in Richtung $Q$ entlang der Strecke $P_t = Q + t\,(P - Q)$. Dadurch skaliert jedes $u - 1$ mit $t$, sodass $r = 2t$ gilt. Für vier glatte Divergenzen geben wir das Verhältnis $D_f(P_t\|Q) / \big(\tfrac12 f''(1)\, \chi^2(P_t\|Q)\big)$ aus. Es sollte gegen $1$ konvergieren, und zwar mit einer zu $t$ proportionalen Rate.
 
 <!--en:01412936-->
-Bei $t = 0.5$ erreichen die vier Divergenzen etwa $75\%$ bis $85\%$ ihrer quadratischen Näherungen. Bei $t = 0.1$ übersteigen sie $91\%$ und bei $t = 0.01$ sogar $99\%$. Zwischen den letzten beiden Zeilen sinkt $t$ um den Faktor zehn. Auch die Abweichungen sinken jeweils fast um diesen Faktor, passend zum linearen Faktor $r$ im Satz. Die Schranke selbst ist konservativ. Für die KL-Divergenz bei $t = 0.1$ gilt $r = 0.2$ und $|f'''(u)| = 1/u^2 \leq 1/0.8^2$. Das lässt einen relativen Fehler von etwa $10\%$ zu, tatsächlich beträgt die Abweichung nur $4\%$. Für die Optimierung bedeutet das, dass sich glatte f-Divergenzen nur bei weit auseinanderliegenden Verteilungen wesentlich unterscheiden. Das ist zu Beginn des Trainings der Fall, wenn das Modell noch weit von den Daten entfernt ist.
+Bei $t = 0.5$ erreichen die vier Divergenzen etwa $75\%$ bis $85\%$ ihrer quadratischen Näherungen. Bei $t = 0.1$ übersteigen sie $91\%$ und bei $t = 0.01$ sogar $99\%$. Zwischen den letzten beiden Zeilen sinkt $t$ um den Faktor zehn. Auch die Abweichungen sinken jeweils fast um diesen Faktor, passend zum linearen Faktor $r$ in der Proposition. Die Schranke selbst ist konservativ. Für die KL-Divergenz bei $t = 0.1$ gilt $r = 0.2$ und $|f'''(u)| = 1/u^2 \leq 1/0.8^2$. Das lässt einen relativen Fehler von etwa $10\%$ zu, tatsächlich beträgt die Abweichung nur $4\%$. Für die Optimierung bedeutet das, dass sich glatte f-Divergenzen nur bei weit auseinanderliegenden Verteilungen wesentlich unterscheiden. Das ist zu Beginn des Trainings der Fall, wenn das Modell noch weit von den Daten entfernt ist.
 
 <!--en:76c088bc-->
 Innerhalb einer parametrischen Familie bestimmt die Fisher-Informationsmatrix $\mathbf{I}(\boldsymbol{\theta}) = \mathbb{E}\big[\nabla_{\boldsymbol{\theta}}
 \log q_{\boldsymbol{\theta}}\, \nabla_{\boldsymbol{\theta}} \log
 q_{\boldsymbol{\theta}}^\top\big]$ aus :numref:`sec_mdl-maximum_likelihood` diese gemeinsame lokale quadratische Näherung. Für einen kleinen Parameterschritt $\mathbf{h}$ hat das Dichteverhältnis von $q_{\boldsymbol{\theta} + \mathbf{h}}$ zu $q_{\boldsymbol{\theta}}$ die Entwicklung $u \approx 1 + \mathbf{h}^\top \nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}$. Daher gilt $\chi^2(q_{\boldsymbol{\theta} + \mathbf{h}}\| q_{\boldsymbol{\theta}}) =
 \mathbb{E}[(u - 1)^2] \approx \mathbf{h}^\top \mathbf{I}(\boldsymbol{\theta})\,
-\mathbf{h}$. Jede glatte Divergenz $D_f$ hat also die Hesse-Matrix $f''(1)\, \mathbf{I}(\boldsymbol{\theta})$ bei $\mathbf{h} = \mathbf{0}$. Der natürliche Gradient aus :numref:`sec_mdl-adaptive-stochastic-methods` wird gewöhnlich über die KL-Divergenz begründet, würde aber mit jeder glatten f-Divergenz dasselbe Update liefern. Einzig der Totalvariationsabstand bildet in unserer Tabelle eine Ausnahme. Seine Divergenzfunktion hat bei $u = 1$ einen Knick und dort keine zweite Ableitung. In Aufgabe :exref:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`b untersuchen wir, wie sich das auswirkt, wenn sich $P$ an $Q$ annähert.
+\mathbf{h}$. Jede glatte Divergenz $D_f$ hat also die Hesse-Matrix $f''(1)\, \mathbf{I}(\boldsymbol{\theta})$ bei $\mathbf{h} = \mathbf{0}$. Der natürliche Gradient aus :numref:`sec_mdl-adaptive-stochastic-methods` wird gewöhnlich über die KL-Divergenz begründet, würde aber mit jeder glatten f-Divergenz dasselbe Update liefern. Einzig der Totalvariationsabstand bildet in unserer Tabelle eine Ausnahme. Seine Divergenzfunktion hat bei $u = 1$ einen Knick und dort keine zweite Ableitung. In Übung :exref:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`b untersuchen wir, wie sich das auswirkt, wenn sich $P$ an $Q$ annähert.
 
 <!--en:6e2603a2-->
 ## Vorwärts- und Rückwärts-KL
 
 <!--en:51e4536b-->
-Maximum-Likelihood ist das Trainingskriterium für die meisten Modelle in diesem Buch. Es minimiert die KL-Divergenz mit der Datenverteilung als erstem Argument. Die Variationsinferenz minimiert sie mit dem Modell als erstem Argument. Beide Reihenfolgen haben in :numref:`tab_mdl-f-div-generators` eine eigene Zeile. Passen wir ein Modell $Q_{\boldsymbol{\theta}}$ (mit Dichte $q_{\boldsymbol{\theta}}$) an eine Zielverteilung $P$ außerhalb der Modellfamilie an, so treiben sie das Modell in entgegengesetzte Richtungen:
+Maximum-Likelihood ist das Trainingskriterium für die meisten Modelle in diesem Buch. Es minimiert die KL-Divergenz mit der Datenverteilung als erstem Argument. Die variationelle Inferenz minimiert sie mit dem Modell als erstem Argument. Beide Reihenfolgen haben in :numref:`tab_mdl-f-div-generators` eine eigene Zeile. Passen wir ein Modell $Q_{\boldsymbol{\theta}}$ (mit Dichte $q_{\boldsymbol{\theta}}$) an eine Zielverteilung $P$ außerhalb der Modellfamilie an, so treiben sie das Modell in entgegengesetzte Richtungen:
 
 <!--en:08c69487-->
 * Die **Vorwärts-KL**, $D_{\textrm{KL}}(P \,\|\, Q_{\boldsymbol{\theta}}) = \mathbb{E}_P[\log(p/q_{\boldsymbol{\theta}})]$, bildet den Erwartungswert unter der *wahren Verteilung*. Gilt $q_{\boldsymbol{\theta}}(x) \to 0$ an einem Punkt mit $p(x) > 0$, so wird die Divergenz unendlich. Die Vorwärts-KL *vermeidet Nullstellen* (zero-avoiding) und *deckt Modi ab* (mode-covering). Das Modell muss sich über alle Modi der Daten erstrecken, also über alle Gebiete, in denen sich $p$ konzentriert. Dabei muss es unter Umständen auch leeren Gebieten Masse zuweisen, in denen $P$ nie Daten erzeugt.
@@ -220,14 +220,14 @@ Maximum-Likelihood ist das Trainingskriterium für die meisten Modelle in diesem
 * Die **Rückwärts-KL**, $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}} \,\|\, P) = \mathbb{E}_{Q_{\boldsymbol{\theta}}}[\log(q_{\boldsymbol{\theta}}/p)]$, bildet den Erwartungswert unter dem *Modell*. Weist das Modell einem Gebiet Masse zu, in dem die wahre Verteilung keine hat, fällt die Strafe hoch aus. Ein Modus, den das Modell auslässt, trägt dagegen nichts zur Zielfunktion bei. Die Rückwärts-KL *erzwingt Nullstellen* (zero-forcing) und *sucht einen Modus* (mode-seeking). Das Modell konzentriert sich auf den Teil der Zielverteilung, den es gut erklären kann.
 
 <!--en:32b740e5-->
-In der Praxis entscheidet oft die Berechenbarkeit über die Richtung. Die Vorwärts-KL benötigt Stichproben aus $P$ und die Dichte des Modells. Sie zu minimieren entspricht dem Maximum-Likelihood-Prinzip. Wie :numref:`subsec_mdl-nll-crossentropy` zeigt, ist die mittlere negative Log-Likelihood gleich der Kreuzentropie der empirischen Verteilung bezüglich des Modells. Diese unterscheidet sich von der Vorwärts-KL nur um eine von $\boldsymbol{\theta}$ unabhängige Konstante. Die Rückwärts-KL benötigt Samples des Modells und die Dichte der Zielverteilung. Sie funktioniert auch dann, wenn wir die Zieldichte nur bis auf eine Normierungskonstante kennen. Das ist bei der Variationsinferenz (:numref:`sec_mdl-latent-em-elbo`) der Fall. Ihre Zielverteilung $P$ ist eine A-posteriori-Verteilung, deren Normierungskonstante sich nicht praktikabel berechnen lässt. Daher minimiert sie $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}}\|P)$ über berechenbare Näherungen $Q_{\boldsymbol{\theta}}$.
+In der Praxis entscheidet oft die Berechenbarkeit über die Richtung. Die Vorwärts-KL benötigt Stichproben aus $P$ und die Dichte des Modells. Sie zu minimieren entspricht dem Maximum-Likelihood-Prinzip. Wie :numref:`subsec_mdl-nll-crossentropy` zeigt, ist die mittlere negative Log-Likelihood gleich der Kreuzentropie der empirischen Verteilung bezüglich des Modells. Diese unterscheidet sich von der Vorwärts-KL nur um eine von $\boldsymbol{\theta}$ unabhängige Konstante. Die Rückwärts-KL benötigt Samples des Modells und die Dichte der Zielverteilung. Sie funktioniert auch dann, wenn wir die Zieldichte nur bis auf eine Normierungskonstante kennen. Das ist bei der variationellen Inferenz (:numref:`sec_mdl-latent-em-elbo`) der Fall. Ihre Zielverteilung $P$ ist eine A-posteriori-Verteilung, deren Normierungskonstante sich nicht praktikabel berechnen lässt. Daher minimiert sie $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}}\|P)$ über berechenbare Näherungen $Q_{\boldsymbol{\theta}}$.
 
 <!--en:386d2ddd-->
 Kennen wir auf beiden Seiten Stichproben und Dichten, können wir die Richtung bei der Modellierung frei wählen. Bei der Destillation eines Schülernetzes aus einem Lehrernetz
 [(:numref:`sec_lm_distillation`)]{.content-visible when-profile="staging"} hängt das Ergebnis von der Reihenfolge ab. Steht der Lehrer zuerst, deckt der Schüler alle möglichen Antworten des Lehrers ab. Steht der Schüler zuerst, konzentriert er sich auf die wahrscheinlichsten Ausgaben des Lehrers. Ähnlich setzt der KL-Strafterm in :numref:`sec_regularized` die erlernte Strategie an die erste Stelle. Das hält sie von Aktionen ab, die die Referenzstrategie nie wählt.
 
 <!--en:96ffbb83-->
-Enthält die Modellfamilie $P$, so liefern beide Richtungen $P$. Sie unterscheiden sich, wenn das Modell *fehlspezifiziert* ist. Am deutlichsten zeigt das die Anpassung einer einzigen Gaußverteilung an eine bimodale Mischung. Für die Vorwärts-KL ist nicht einmal eine numerische Optimierung nötig. Sie ist gleich einer Konstanten minus $\mathbb{E}_P[\log q(X)]$. Ihr Minimum liegt daher bei der Maximum-Likelihood-Gaußverteilung, wobei $P$ die empirische Verteilung ersetzt. In einer Exponentialfamilie gleicht Maximum-Likelihood die Erwartungswerte der suffizienten Statistiken ab (:numref:`subsec_mdl-moment-matching`). Es gelten also $\mu^* = \mathbb{E}_P[X]$ und $(\sigma^*)^2 = \textrm{Var}_P(X)$, sofern die Varianz endlich ist. Für die Rückwärts-KL gibt es keine solche geschlossene Lösung. Nahe jedem Modus kann ein eigenes lokales Minimum liegen.
+Enthält die Modellfamilie $P$, so liefern beide Richtungen $P$. Sie unterscheiden sich, wenn das Modell *fehlspezifiziert* ist. Am deutlichsten zeigt das die Anpassung einer einzigen Gauß-Verteilung an eine bimodale Mischung. Für die Vorwärts-KL ist nicht einmal eine numerische Optimierung nötig. Sie ist gleich einer Konstanten minus $\mathbb{E}_P[\log q(X)]$. Ihr Minimum liegt daher bei der Maximum-Likelihood-Gauß-Verteilung, wobei $P$ die empirische Verteilung ersetzt. In einer Exponentialfamilie gleicht Maximum-Likelihood die Erwartungswerte der suffizienten Statistiken ab (:numref:`subsec_mdl-moment-matching`). Es gelten also $\mu^* = \mathbb{E}_P[X]$ und $(\sigma^*)^2 = \textrm{Var}_P(X)$, sofern die Varianz endlich ist. Für die Rückwärts-KL gibt es keine solche geschlossene Lösung. Nahe jedem Modus kann ein eigenes lokales Minimum liegen.
 
 <!--en:1fdc9c50-->
 Für die bimodale Mischung $P = 0.7\,\mathcal{N}(-2, 0.6^2) + 0.3\,\mathcal{N}(2, 0.6^2)$ können wir die Anpassung mit Vorwärts-KL vorhersagen. Ihr Mittelwert beträgt $0.7(-2) + 0.3(2) = -0.8$. Ihre Varianz ist die Summe aus der Varianz innerhalb der Komponenten und der Varianz zwischen ihnen. Bei den Gewichten $w_1$ und $w_2$ und dem Abstand $\Delta$ zwischen den Mittelwerten beträgt letztere $w_1 w_2 \Delta^2$. Insgesamt ergibt sich $0.36 + 0.7 \cdot 0.3 \cdot 4^2 = 3.72$. Für die Anpassung mit Rückwärts-KL verwenden wir einen ableitungsfreien Optimierer für $\boldsymbol{\theta} = (\mu, \log\sigma)$. Wir starten einmal im Ursprung und einmal nahe dem kleineren Modus. Jede KL-Divergenz berechnen wir durch numerische Quadratur auf einem Gitter. Die nächste Zelle gibt für jede Anpassung Mittelwert, Standardabweichung und beide Divergenzen aus.
@@ -236,10 +236,10 @@ Für die bimodale Mischung $P = 0.7\,\mathcal{N}(-2, 0.6^2) + 0.3\,\mathcal{N}(2
 Die Anpassung mit Vorwärts-KL bestätigt unsere Rechnung mit $\mu = -0.800$ und $\sigma = 1.929 \approx \sqrt{3.72}$. Die breite Glockenkurve überspannt beide Modi und legt beträchtliche Masse in das Tal dazwischen, wo $P$ fast keine hat. Die erste Anpassung mit Rückwärts-KL liefert $\mu = -1.998$ und $\sigma = 0.603$. Sie schmiegt sich an die dominante Komponente an und lässt der kleineren fast keine Masse. Ihre Rückwärts-KL von $0.356$ Nat liegt nahe bei $\log(1/0.7) \approx 0.357$. So viel kostet es, die Komponente mit Gewicht $70\%$ wie die gesamte Verteilung zu behandeln. Startet der Optimierer nahe dem kleineren Modus, findet er stattdessen $\mu = +1.995$. Die Rückwärts-KL beträgt dann $1.202$ Nat, nahe bei $\log(1/0.3) \approx 1.204$. Welchen Modus eine Variationsnäherung erfasst, hängt also von ihrer Initialisierung ab.
 
 <!--en:25fee1af-->
-Da die Rückwärts-KL unter dem Modell mittelt, geht ein Modus, den das Modell nie erreicht, nicht in die Rechnung ein. Die Zielfunktion erfasst nur, dass der gewählte Modus das Gewicht $0.7$ (oder $0.3$) statt $1$ hat. Daher unterschätzen durch Variationsinferenz gewonnene A-posteriori-Verteilungen bekanntermaßen die Unsicherheit. Hier hat die Anpassung mit Rückwärts-KL die Standardabweichung $0.60$, die Zielverteilung hingegen $1.93$.
+Da die Rückwärts-KL unter dem Modell mittelt, geht ein Modus, den das Modell nie erreicht, nicht in die Rechnung ein. Die Zielfunktion erfasst nur, dass der gewählte Modus das Gewicht $0.7$ (oder $0.3$) statt $1$ hat. Daher unterschätzen durch variationelle Inferenz gewonnene A-posteriori-Verteilungen bekanntermaßen die Unsicherheit. Hier hat die Anpassung mit Rückwärts-KL die Standardabweichung $0.60$, die Zielverteilung hingegen $1.93$.
 
 <!--en:9a119b4c-->
-Die letzten beiden Spalten zeigen, wie unterschiedlich die Kriterien dasselbe Modell bewerten. Die Vorwärts-KL, also das Maximum-Likelihood-Kriterium, bewertet die Anpassung an den dominanten Modus mit $5.98$ Nat (mehr als dem Zehnfachen der $0.558$ Nat für die breite Anpassung) und die an den kleineren Modus mit $14.5$ Nat. In beiden Fällen liegt der ausgelassene Modus mehr als sechs Standardabweichungen des Modells von dessen Mittelwert entfernt. Dort ist $\log q$ stark negativ (Aufgabe :exref:`ex_mdl-divergences-distances-mode-dropping`c). Die Rückwärts-KL ordnet die ersten beiden Anpassungen umgekehrt ein, mit $0.356$ Nat gegenüber $1.27$. Sie bestraft die Masse, die die breite Anpassung in das leere Tal zwischen den Modi legt.
+Die letzten beiden Spalten zeigen, wie unterschiedlich die Kriterien dasselbe Modell bewerten. Die Vorwärts-KL, also das Maximum-Likelihood-Kriterium, bewertet die Anpassung an den dominanten Modus mit $5.98$ Nat (mehr als dem Zehnfachen der $0.558$ Nat für die breite Anpassung) und die an den kleineren Modus mit $14.5$ Nat. In beiden Fällen liegt der ausgelassene Modus mehr als sechs Standardabweichungen des Modells von dessen Mittelwert entfernt. Dort ist $\log q$ stark negativ (Übung :exref:`ex_mdl-divergences-distances-mode-dropping`c). Die Rückwärts-KL ordnet die ersten beiden Anpassungen umgekehrt ein, mit $0.356$ Nat gegenüber $1.27$. Sie bestraft die Masse, die die breite Anpassung in das leere Tal zwischen den Modi legt.
 
 <!--en:c75a036a-->
 Unsere Regeln für verschwindende Dichten erfassen diesen Unterschied im Grenzfall. Für die Vorwärts-KL mit $f(u) = u \log u$ gilt $f'(\infty) = \infty$. Weist das Modell einem Gebiet keine Masse zu, obwohl $P$ dort positive Masse hat, sind die Kosten also unendlich. Wegen $f(0) = 0$ entsteht dagegen kein Randterm, wenn das Modell Masse dorthin legt, wo $P$ keine hat. Bei der Rückwärts-KL mit $f(u) = -\log u$ tauschen die beiden Werte ihre Rollen.
@@ -260,7 +260,7 @@ Die Divergenzfunktion $\tfrac12|u - 1|$ ist der einfachste Eintrag in :numref:`t
 Gilt $\textrm{TV}(P, Q) = 0.03$, so unterscheiden sich die Wahrscheinlichkeiten unter den beiden Verteilungen für kein Ereignis um mehr als drei Prozentpunkte. Das Supremum wird beim Ereignis $A^\star = \{x : p(x) > q(x)\}$ erreicht. Es umfasst alle Ergebnisse, die unter $P$ wahrscheinlicher sind als unter $Q$. Um das zu zeigen, wählen wir ein beliebiges Ereignis $A$. Dann gilt $P(A) - Q(A) = \sum_{x \in A} (p(x) - q(x)) \leq \sum_{x \in A^\star} (p(x) - q(x))$, denn beim Übergang von $A$ zu $A^\star$ kommen nur nichtnegative Terme hinzu und nur nichtpositive fallen weg. Wegen $\sum_x (p(x) - q(x)) = 0$ haben der positive und der negative Anteil von $p - q$ betragsmäßig dieselbe Summe. Die rechte Seite ist also gleich $\tfrac12 \sum_x |p(x) - q(x)|$. Dieselbe Schranke gilt für $Q(A) - P(A)$.
 
 <!--en:acf01501-->
-Bei unserem Beispielpaar enthält $A^\star$ nur das erste Ergebnis. Das ergibt wie zuvor $\textrm{TV} = 0.6 - 0.2 = 0.4$. Für zwei stetige Dichten zeigt :numref:`fig_mdl-tv-area` dieselben geometrischen Verhältnisse. Der Totalvariationsabstand ist zudem eine echte Metrik. Beide Darstellungen sind offensichtlich symmetrisch, und die Dreiecksungleichung folgt direkt aus der $\ell_1$-Formel (Aufgabe :exref:`ex_mdl-divergences-distances-prove-that-total-variation`a).
+Bei unserem Beispielpaar enthält $A^\star$ nur das erste Ergebnis. Das ergibt wie zuvor $\textrm{TV} = 0.6 - 0.2 = 0.4$. Für zwei stetige Dichten zeigt :numref:`fig_mdl-tv-area` dieselben geometrischen Verhältnisse. Der Totalvariationsabstand ist zudem eine echte Metrik. Beide Darstellungen sind offensichtlich symmetrisch, und die Dreiecksungleichung folgt direkt aus der $\ell_1$-Formel (Übung :exref:`ex_mdl-divergences-distances-prove-that-total-variation`a).
 
 <!--en:69f00d14-->
 ![Zwei Dichten mit gleicher Varianz und die Gebiete, in denen sie sich unterscheiden. Die Fläche zwischen den Kurven im Bereich $p > q$ ist genauso groß wie im Bereich $q > p$. Dieser gemeinsame Flächeninhalt ist der Totalvariationsabstand. Das Ereignis, bei dem das Supremum erreicht wird, ist $A^\star = \{p > q\}$, hier die Halbgerade links vom Schnittpunkt. Der optimale Test anhand einer einzelnen Beobachtung entscheidet dort für $P$ und sonst für $Q$.](../img/mdl-it-tv-area.svg)
@@ -278,7 +278,7 @@ wobei für $A = A^\star$ Gleichheit gilt. Jeder Test hat für ein geeignetes $A$
 Der Totalvariationsabstand begrenzt die Erfolgswahrscheinlichkeit jedes statistischen Tests. In der Praxis können wir meist die KL-Divergenz berechnen oder beschränken, weil die Verlustfunktionen neuronaler Netze auf logarithmierten Wahrscheinlichkeiten beruhen. Die Pinsker-Ungleichung verbindet beide Größen. Eine kleine KL-Divergenz garantiert, dass kein Test zuverlässig $P$ von $Q$ unterscheiden kann. Ein klassisches Beispiel sind die Trust-Regionen für Strategien in :numref:`sec_ppo`. Die Garantie einer monotonen Verbesserung wird mithilfe des Totalvariationsabstands bewiesen, aber durch eine Schranke für die KL-Divergenz durchgesetzt.
 
 <!--en:dd4919eb-->
-**Satz (Pinsker-Ungleichung).** :cite:`Pinsker.1964,Csiszar.1967` *Für Verteilungen $P$ und $Q$ auf einer endlichen oder abzählbaren Menge gilt*
+**Proposition (Pinsker-Ungleichung).** :cite:`Pinsker.1964,Csiszar.1967` *Für Verteilungen $P$ und $Q$ auf einer endlichen oder abzählbaren Menge gilt*
 
 <!--en:660dbf0f-->
 **Beweis.** *Schritt 1: zwei Ergebnisse.* Wir schreiben $\textrm{Ber}(a)$ für eine Münze, die mit Wahrscheinlichkeit $a$ Kopf zeigt. Für $a \in [0, 1]$ und $b \in (0, 1)$ gilt $D_{\textrm{KL}}(\textrm{Ber}(a)\|\textrm{Ber}(b)) = a \log\frac{a}{b} + (1-a) \log\frac{1-a}{1-b}$ und $\textrm{TV}(\textrm{Ber}(a), \textrm{Ber}(b)) = |a - b|$. Wir müssen also zeigen, dass $\rho(a) = D_{\textrm{KL}}(\textrm{Ber}(a)\|\textrm{Ber}(b)) - 2(a - b)^2$ nichtnegativ ist. Halten wir $b$ fest. Offenbar gilt $\rho(b) = 0$. Auch die erste Ableitung $\rho'(a) = \log\frac{a}{b} - \log\frac{1-a}{1-b} - 4(a - b)$ verschwindet bei $a = b$. Für $0 < a < 1$ ist die zweite Ableitung
@@ -299,13 +299,13 @@ und nach Umstellen :eqref:`eq_mdl-pinsker`. $\blacksquare$
 Für unser Beispielpaar lautet die Pinsker-Ungleichung $0.4 \leq \sqrt{0.396/2} = 0.445$. Schritt 2 lässt sich von Hand nachvollziehen. Fassen wir das zweite und dritte Ergebnis zusammen, bleiben zwei Münzen mit den Verteilungen $(0.6, 0.4)$ und $(0.2, 0.8)$. Ihr TV-Abstand bleibt bei $0.4$. Ihre KL-Divergenz sinkt von $0.396$ auf $0.6 \log 3 + 0.4 \log \tfrac12 = 0.382$ Nat, und Schritt 1 liefert dafür die untere Schranke $2\,(0.4)^2 = 0.32$.
 
 <!--en:9306d0fc-->
-Vergleichen wir eine Münze mit Kopfwahrscheinlichkeit $0.6$ mit einer fairen Münze, so beträgt die KL-Divergenz $0.6 \log 1.2 + 0.4 \log 0.8 = 0.0201$ Nat, und es gilt $2\,(0.1)^2 = 0.02$. Für nahezu gleiche Münzen ist die Pinsker-Ungleichung also fast scharf. Entscheidend ist jedoch, dass es keine brauchbare Umkehrung gibt. Setzt ein Modell auch nur für ein seltenes Ergebnis $q = 0$, so ist die KL-Divergenz unendlich, selbst bei winzigem TV-Abstand. Auch für weit auseinanderliegende Verteilungen verliert die Schranke ihre Aussagekraft, weil TV nie größer als $1$ ist. Für zwei Gaußverteilungen mit Varianz eins und Mittelwerten im Abstand $50$ gilt $\textrm{TV} \approx 1$, während :eqref:`eq_mdl-dd-gaussian-kl` eine KL-Divergenz von $= 50^2/2 = 1250$ Nat ergibt.
+Vergleichen wir eine Münze mit Kopfwahrscheinlichkeit $0.6$ mit einer fairen Münze, so beträgt die KL-Divergenz $0.6 \log 1.2 + 0.4 \log 0.8 = 0.0201$ Nat, und es gilt $2\,(0.1)^2 = 0.02$. Für nahezu gleiche Münzen ist die Pinsker-Ungleichung also fast scharf. Entscheidend ist jedoch, dass es keine brauchbare Umkehrung gibt. Setzt ein Modell auch nur für ein seltenes Ergebnis $q = 0$, so ist die KL-Divergenz unendlich, selbst bei winzigem TV-Abstand. Auch für weit auseinanderliegende Verteilungen verliert die Schranke ihre Aussagekraft, weil TV nie größer als $1$ ist. Für zwei Gauß-Verteilungen mit Varianz eins und Mittelwerten im Abstand $50$ gilt $\textrm{TV} \approx 1$, während sich aus :eqref:`eq_mdl-dd-gaussian-kl` der Wert KL $= 50^2/2 = 1250$ Nat ergibt.
 
 <!--en:01d859ab-->
 Wie scharf ist die Pinsker-Schranke bei typischen Verteilungen? Lässt sich die Konstante $\tfrac12$ verbessern? Für die erste Frage ziehen wir $10{,}000$ zufällige Paare von Verteilungen auf fünf Ergebnissen gleichverteilt aus dem Simplex. Für die zweite lassen wir die Kopfwahrscheinlichkeiten zweier Münzen bei $a = b = \tfrac12$ zusammenrücken. Dort ging in Schritt 1 bis zur zweiten Ordnung nichts verloren. Das Verhältnis $\textrm{TV}/\sqrt{\textrm{KL}/2}$ sollte daher bis auf $1$ steigen.
 
 <!--en:22062bea-->
-Alle Punkte im Streudiagramm liegen unter der Kurve $\sqrt{\textrm{KL}/2}$. Im Median erreichen die Paare etwa das $0.8$-Fache der Schranke. Unter den $10{,}000$ zufälligen Paaren kommt das mit dem größten Verhältnis bis auf wenige Hundertstel an $1$ heran. Sobald $\textrm{KL} > 2$ gilt, steigt die Kurve über $1$ und die Schranke verliert ihre Aussagekraft. Für nahezu faire Münzen steigt das Verhältnis über $0.9899$ und $0.9999$ auf $0.999999$. Das bestätigt, dass sich die Konstante $\tfrac{1}{2}$ nicht weiter verbessern lässt (Aufgabe :exref:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`c). Pinskers ursprünglicher Beweis lieferte eine schwächere Konstante. Der scharfe Faktor $\tfrac{1}{2}$ geht auf :citet:`Csiszar.1967` und unabhängig davon auf Kullback und Kemperman zurück.
+Alle Punkte im Streudiagramm liegen unter der Kurve $\sqrt{\textrm{KL}/2}$. Im Median erreichen die Paare etwa das $0.8$-Fache der Schranke. Unter den $10{,}000$ zufälligen Paaren kommt das mit dem größten Verhältnis bis auf wenige Hundertstel an $1$ heran. Sobald $\textrm{KL} > 2$ gilt, steigt die Kurve über $1$ und die Schranke verliert ihre Aussagekraft. Für nahezu faire Münzen steigt das Verhältnis über $0.9899$ und $0.9999$ auf $0.999999$. Das bestätigt, dass sich die Konstante $\tfrac{1}{2}$ nicht weiter verbessern lässt (Übung :exref:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`c). Pinskers ursprünglicher Beweis lieferte eine schwächere Konstante. Der scharfe Faktor $\tfrac{1}{2}$ geht auf :citet:`Csiszar.1967` und unabhängig davon auf Kullback und Kemperman zurück.
 
 <!--en:092dab87-->
 ### Datenverarbeitung
@@ -314,7 +314,7 @@ Alle Punkte im Streudiagramm liegen unter der Kurve $\sqrt{\textrm{KL}/2}$. Im M
 Können wir zwei Verteilungen leichter unterscheiden, wenn wir Merkmale extrahieren, Werte quantisieren oder die Daten anders nachverarbeiten? In Pinskers Beweis konnte das Zusammenfassen von Ergebnissen die KL-Divergenz nur verringern. Die Kettenregel aus :numref:`subsec_mdl-kl-chain-rule` zeigte dasselbe für das Weglassen einer Variablen eines Paares. Dieses Prinzip gilt für jede f-Divergenz und jede Art der Verarbeitung. Ein *Kanal* $\kappa(y \mid x)$ ist eine beliebige deterministische oder randomisierte Vorschrift, die eine Eingabe $x$ in eine Ausgabe $y$ umwandelt. Schicken wir $P$ durch den Kanal, so erhalten wir die Ausgabeverteilung $(P\kappa)(y) = \sum_x \kappa(y \mid x)\, p(x)$. Für $Q$ ergibt sich entsprechend $Q\kappa$.
 
 <!--en:34c174eb-->
-**Satz (Datenverarbeitung für f-Divergenzen).** *Für jeden Kanal $\kappa$, jede konvexe Funktion $f$ mit $f(1) = 0$ und $P \ll Q$ auf einer endlichen oder abzählbaren Menge gilt*
+**Proposition (Datenverarbeitung für f-Divergenzen).** *Für jeden Kanal $\kappa$, jede konvexe Funktion $f$ mit $f(1) = 0$ und $P \ll Q$ auf einer endlichen oder abzählbaren Menge gilt*
 
 <!--en:d748665a-->
 **Beweis.** Wegen $\sum_y \kappa(y \mid x) = 1$ können wir $D_f(P\|Q) = \sum_y \sum_x \kappa(y \mid x)\, q(x)\, f\big(p(x)/q(x)\big)$ schreiben. Wir halten eine Ausgabe $y$ mit $(Q\kappa)(y) > 0$ fest. Die normierten Gewichte $\kappa(y \mid x)\, q(x) / (Q\kappa)(y)$ summieren sich über $x$ zu eins. Mitteln wir die Dichteverhältnisse $p(x)/q(x)$ mit diesen Gewichten, erhalten wir $(P\kappa)(y)/(Q\kappa)(y)$. Die Jensen-Ungleichung liefert für die innere Summe daher die untere Schranke $(Q\kappa)(y)\, f\big((P\kappa)(y)/(Q\kappa)(y)\big)$. Das ist der $y$-te Term von $D_f(P\kappa\|Q\kappa)$. Für jede Ausgabe $y$ mit $(Q\kappa)(y) = 0$ muss $\kappa(y \mid x) = 0$ überall dort gelten, wo $q(x) > 0$ ist. Damit gilt auch $(P\kappa)(y) = 0$, und die Ausgabe trägt auf keiner Seite etwas bei. Summieren über $y$ schließt den Beweis ab. $\blacksquare$
@@ -344,13 +344,13 @@ Damit ist $-f^*(t)$ der vertikale Achsenabschnitt der Tangente an $f$ mit Steigu
 Gleichheit gilt, wenn $t$ mit der Steigung von $f$ bei $u$ übereinstimmt, also für $t = f'(u)$.
 
 <!--en:44641f2d-->
-![Eine konvexe Divergenzfunktion, hier $f(u)=u\log u$, ist die obere Einhüllende ihrer Tangenten. Die Tangente mit Steigung $t$ hat den vertikalen Achsenabschnitt $-f^*(t)$, hier $-e^{t-1}$. Eine einzelne Tangente liefert die untere Fenchel-Young-Schranke. Das Supremum über alle Steigungen ergibt wieder $f(u)$. Wenden wir diese Ungleichung punktweise auf das Dichteverhältnis an, so erhalten wir die Kritikerschranke.](../img/mdl-it-f-gan-tangent-bound.svg)
+![Eine konvexe Divergenzfunktion, hier $f(u)=u\log u$, ist die obere Einhüllende ihrer Tangenten. Die Tangente mit Steigung $t$ hat den vertikalen Achsenabschnitt $-f^*(t)$, hier $-e^{t-1}$. Eine einzelne Tangente liefert die untere Fenchel-Young-Schranke. Das Supremum über alle Steigungen ergibt wieder $f(u)$. Die punktweise Anwendung dieser Ungleichung auf das Dichteverhältnis liefert die Kritikerschranke.](../img/mdl-it-f-gan-tangent-bound.svg)
 
 <!--en:12dea593-->
 Wenden wir nun :eqref:`eq_mdl-fenchel-young` *punktweise innerhalb der Divergenz* an und lassen wir die Steigung von $x$ abhängen. Dazu wählen wir eine beliebige Funktion $T(x)$, den **Kritiker** (critic), und setzen $u = p(x)/q(x)$ und $t = T(x)$ ein.
 
 <!--en:432775c7-->
-**Satz (Kritikerschranke).** *Sei $f$ konvex und differenzierbar mit $f(1) = 0$. Es gelte $P \ll Q$, und $T$ sei ein beliebiger Kritiker mit $\mathbb{E}_P|T| < \infty$ und $\mathbb{E}_Q|f^*(T)| < \infty$. Dann gilt*
+**Proposition (Kritikerschranke).** *Sei $f$ konvex und differenzierbar mit $f(1) = 0$. Es gelte $P \ll Q$, und $T$ sei ein beliebiger Kritiker mit $\mathbb{E}_P|T| < \infty$ und $\mathbb{E}_Q|f^*(T)| < \infty$. Dann gilt*
 
 <!--en:f2057d1b-->
 *Außerdem ist das Supremum der rechten Seite über alle Kritiker gleich $D_f(P\|Q)$. Der Kritiker $T^\star(x) = f'\big(p(x)/q(x)\big)$ erreicht es, sofern $T^\star$ überall endlich ist* :cite:`Nguyen.Wainwright.Jordan.2010,Nowozin.Cseke.Tomioka.2016`.
@@ -362,7 +362,7 @@ Wenden wir nun :eqref:`eq_mdl-fenchel-young` *punktweise innerhalb der Divergenz
 Summieren (oder Integrieren) über $x$ ergibt :eqref:`eq_mdl-f-gan-bound`. In der Fenchel-Young-Ungleichung gilt bei $t = f'(u)$ Gleichheit. Wählen wir $T^\star(x) = f'(p(x)/q(x))$, so gilt die Gleichheit für jedes $x$ und damit auch für den Erwartungswert. $\blacksquare$
 
 <!--en:7684a090-->
-Die rechte Seite von :eqref:`eq_mdl-f-gan-bound` enthält zwei Erwartungswerte. Wir mitteln $T$ über echte Daten und $f^*(T)$ über erzeugte Samples. Explizite Dichten benötigen wir dafür nicht. Wir können $T$ daher als neuronales Netz parametrisieren und es mit Minibatches darauf trainieren, die Schranke zu maximieren. Für die KL-Divergenz lautet die Schranke $D_{\textrm{KL}}(P\|Q) \geq \mathbb{E}_P[T] - \mathbb{E}_Q[e^{T - 1}]$ für jeden Kritiker $T$. Das **f-GAN** von :citet:`Nowozin.Cseke.Tomioka.2016` (nach dem :eqref:`eq_mdl-f-gan-bound` auch f-GAN-Schranke heißt) macht aus dieser Variationsdarstellung ein Spiel mit zwei Spielern. Der Kritiker maximiert die Schranke, damit sie die Divergenz möglichst genau erfasst. Der Generator, der $Q$ erzeugt, minimiert sie. In :numref:`sec_gan_objectives` implementieren und trainieren wir solche Paare.
+Die rechte Seite von :eqref:`eq_mdl-f-gan-bound` enthält zwei Erwartungswerte. Wir mitteln $T$ über echte Daten und $f^*(T)$ über erzeugte Samples. Explizite Dichten benötigen wir dafür nicht. Wir können $T$ daher als neuronales Netz parametrisieren und es mit Minibatches darauf trainieren, die Schranke zu maximieren. Für die KL-Divergenz lautet die Schranke $D_{\textrm{KL}}(P\|Q) \geq \mathbb{E}_P[T] - \mathbb{E}_Q[e^{T - 1}]$ für jeden Kritiker $T$. Das **f-GAN** von :citet:`Nowozin.Cseke.Tomioka.2016` (wonach :eqref:`eq_mdl-f-gan-bound` auch f-GAN-Schranke heißt) macht aus dieser Variationsdarstellung ein Spiel mit zwei Spielern. Der Kritiker maximiert die Schranke, damit sie die Divergenz möglichst genau erfasst. Der Generator, der $Q$ erzeugt, minimiert sie. In :numref:`sec_gan_objectives` implementieren und trainieren wir solche Paare.
 
 <!--en:0bcb2e8f-->
 ### Das ursprüngliche GAN
@@ -380,13 +380,13 @@ Der optimale Kritiker $T^\star = f'(p/q) = \log\big(p/(p+q)\big)$ entspricht dem
 In der Praxis hat die Kritikerschranke zwei Einschränkungen. Die erste können wir direkt messen. Da die Schranke nur bei $T^\star$ scharf ist, liefert ein unzureichend trainierter Kritiker einen Wert unterhalb der wahren Divergenz. Beobachten wir, wie sich diese Lücke beim Training schließt.
 
 <!--en:5211c233-->
-Für unser diskretes Beispielpaar sind die Erwartungswerte einfache Summen. Der Kritiker ist ein Vektor aus drei Zahlen, einer für jedes Ergebnis. Betrachten wir die $\chi^2$-Divergenz mit $f(u) = (u-1)^2$, der Konjugierten $f^*(t) = t + t^2/4$ und dem optimalen Kritiker $T^\star = 2(p/q - 1)$. (Hier bilden wir für die Konjugierte das Supremum über alle reellen $u$. In Aufgabe :exref:`ex_mdl-divergences-distances-derive-convex-conjugate`a leiten Sie die Konjugierte her und prüfen, dass diese Wahl bei $T^\star$ nichts ändert.) Wir starten bei $T = 0$, wo die Schranke $0$ beträgt, und maximieren sie durch Gradientenaufstieg mit Schrittweite $1$. Ihre Ableitung nach $T(x)$ ist $p(x) - q(x)\,\big(1 + T(x)/2\big)$. Nach dem Satz muss sich die Schranke dabei von unten an $\chi^2(P\|Q) = 1.0133$ annähern. Zur Kontrolle wertet die letzte Zeile auch einen übermäßig selbstsicheren Kritiker $2T^\star$ aus, der in die richtige Richtung weist, aber um den Faktor zwei zu weit geht.
+Für unser diskretes Beispielpaar sind die Erwartungswerte einfache Summen. Der Kritiker ist ein Vektor aus drei Zahlen, einer für jedes Ergebnis. Betrachten wir die $\chi^2$-Divergenz mit $f(u) = (u-1)^2$, der Konjugierten $f^*(t) = t + t^2/4$ und dem optimalen Kritiker $T^\star = 2(p/q - 1)$. (Hier bilden wir für die Konjugierte das Supremum über alle reellen $u$. In Übung :exref:`ex_mdl-divergences-distances-derive-convex-conjugate`a leiten Sie die Konjugierte her und prüfen, dass diese Wahl bei $T^\star$ nichts ändert.) Wir starten bei $T = 0$, wo die Schranke $0$ beträgt, und maximieren sie durch Gradientenaufstieg mit Schrittweite $1$. Ihre Ableitung nach $T(x)$ ist $p(x) - q(x)\,\big(1 + T(x)/2\big)$. Nach der Proposition muss sich die Schranke dabei von unten an $\chi^2(P\|Q) = 1.0133$ annähern. Zur Kontrolle wertet die letzte Zeile auch einen übermäßig selbstsicheren Kritiker $2T^\star$ aus, der in die richtige Richtung weist, aber um den Faktor zwei zu weit geht.
 
 <!--en:c1300424-->
 Nach fünf Schritten weist der Kritiker $0.70$ von $1.01$ nach (etwa $70\%$ der wahren Divergenz). Nach zehn Schritten erreicht er $90\%$ und nach zwanzig Schritten $99\%$. Die Schranke überschreitet den wahren Wert nie. Selbst der übermäßig selbstsichere Kritiker $2T^\star$ liefert null und schneidet damit nicht besser ab als ein untrainierter Kritiker. Bei exakten Erwartungswerten liegt jede adversariale Schätzung der Divergenz höchstens beim wahren Wert. An der Zahl selbst erkennen wir nie, wie viel fehlt. Ersetzen wir Erwartungswerte durch Mittelwerte endlicher Stichproben, so gilt die untere Schranke im Erwartungswert nur für neue Stichproben, die nicht zum Training des Kritikers dienten.
 
 <!--en:1edf7ce9-->
-Der Gradientenschritt zeigt auch, woher der fehlende Teil der Divergenz kommt. Da sich $T(x)$ mit einer zu $q(x)$ proportionalen Rate ändert, lernt der Kritiker dort am langsamsten, wo das Modell am seltensten Samples erzeugt. Bei unserem Beispielpaar ist das das erste Ergebnis. Dort ist das Dichteverhältnis am größten, und von dort stammt der größte Teil der Divergenz (Aufgabe :exref:`ex_mdl-divergences-distances-derive-convex-conjugate`b).
+Der Gradientenschritt zeigt auch, woher der fehlende Teil der Divergenz kommt. Da sich $T(x)$ mit einer zu $q(x)$ proportionalen Rate ändert, lernt der Kritiker dort am langsamsten, wo das Modell am seltensten Samples erzeugt. Bei unserem Beispielpaar ist das das erste Ergebnis. Dort ist das Dichteverhältnis am größten, und von dort stammt der größte Teil der Divergenz (Übung :exref:`ex_mdl-divergences-distances-derive-convex-conjugate`b).
 
 <!--en:bf99148e-->
 Die zweite Einschränkung führt uns zurück zu disjunkten Trägern, diesmal aus Sicht des Kritikers. Erweitern wir $T^\star = f'(p/q)$ formal über die Voraussetzung $P \ll Q$ hinaus, so ist das Verhältnis auf dem Träger der Daten gleich $\infty$ und auf dem Träger des Modells gleich $0$. Damit nimmt $T^\star$ auf dem einen den konstanten Wert $f'(\infty)$ an und auf dem anderen $f'(0)$. Der Generator aktualisiert seine Parameter mit dem Gradienten des Kritikers an seinen eigenen Samples. Ist der Kritiker dort lokal konstant, so ist sein Gradient null. Der Generator erhält kein Signal, in welche Richtung er sich bewegen soll.
@@ -398,7 +398,7 @@ Beide Einschränkungen haben dieselbe Ursache, das Dichteverhältnis $p/q$. Endl
 ## Zusammenfassung
 
 <!--en:84115fb8-->
-Die KL-Divergenz gehört zu einer großen Familie. Eine f-Divergenz mittelt eine konvexe Funktion des Dichteverhältnisses $p/q$ unter $Q$. Die Jensen-Ungleichung garantiert die Nichtnegativität aller Familienmitglieder. Bis auf den Faktor ihrer Krümmung $f''(1)$ stimmen alle glatten Mitglieder näherungsweise überein, wenn $P$ und $Q$ nahe beieinanderliegen. Keine Nachverarbeitung der Daten kann eine f-Divergenz erhöhen. Die Richtung der KL-Divergenz wählen wir bei der Modellierung. Die Vorwärts-KL (Maximum-Likelihood) dehnt das Modell über alle Modi aus, während die Rückwärts-KL (Variationsinferenz) es auf einen einzigen Modus konzentrieren kann. Der beste Test, der anhand einer einzelnen Beobachtung $P$ von $Q$ unterscheiden soll, entscheidet mit Wahrscheinlichkeit $\tfrac12(1 + \textrm{TV})$ richtig. Die Pinsker-Ungleichung beschränkt TV nach oben durch $\sqrt{D_{\textrm{KL}}/2}$. Mithilfe der konvex Konjugierten liefert jeder Kritiker eine untere Schranke für $D_f$, die nur Erwartungswerte unter $P$ und $Q$ benötigt. So schätzt adversariales Training Divergenzen aus Stichproben. Alle Mitglieder der Familie haben jedoch dieselbe Schwäche, die auf das Dichteverhältnis zurückgeht. Auf disjunkten Trägern nimmt $D_f$ den konstanten Wert $f(0) + f'(\infty)$ an, unabhängig davon, wie nahe die Träger beieinanderliegen.
+Die KL-Divergenz gehört zu einer großen Familie. Eine f-Divergenz mittelt eine konvexe Funktion des Dichteverhältnisses $p/q$ unter $Q$. Die Jensen-Ungleichung garantiert die Nichtnegativität aller Familienmitglieder. Bis auf den Faktor ihrer Krümmung $f''(1)$ stimmen alle glatten Mitglieder näherungsweise überein, wenn $P$ und $Q$ nahe beieinanderliegen. Keine Nachverarbeitung der Daten kann eine f-Divergenz erhöhen. Die Richtung der KL-Divergenz wählen wir bei der Modellierung. Die Vorwärts-KL (Maximum-Likelihood) dehnt das Modell über alle Modi aus, während die Rückwärts-KL (variationelle Inferenz) es auf einen einzigen Modus konzentrieren kann. Der beste Test, der anhand einer einzelnen Beobachtung $P$ von $Q$ unterscheiden soll, entscheidet mit Wahrscheinlichkeit $\tfrac12(1 + \textrm{TV})$ richtig. Die Pinsker-Ungleichung beschränkt TV nach oben durch $\sqrt{D_{\textrm{KL}}/2}$. Mithilfe der konvex Konjugierten liefert jeder Kritiker eine untere Schranke für $D_f$, die nur Erwartungswerte unter $P$ und $Q$ benötigt. So schätzt adversariales Training Divergenzen aus Stichproben. Alle Mitglieder der Familie haben jedoch dieselbe Schwäche, die auf das Dichteverhältnis zurückgeht. Auf disjunkten Trägern nimmt $D_f$ den konstanten Wert $f(0) + f'(\infty)$ an, unabhängig davon, wie nahe die Träger beieinanderliegen.
 
 <!--en:2294243a-->
 ## Übungen
@@ -422,16 +422,16 @@ Die KL-Divergenz gehört zu einer großen Familie. Eine f-Divergenz mittelt eine
 <!--en:495d33d7-->
 1. **Kosten eines ausgelassenen Modus.** Ein Modell $Q$ erfasst einen Teil einer Datenverteilung $P$ nicht.
     1. Sei $P = (1 - w)\, Q + w R$ mit $0 < w < 1$. Dabei sei $R$ eine Verteilung auf einer Menge, der $Q$ die Wahrscheinlichkeit null zuweist. Berechnen Sie $D_{\textrm{KL}}(P\|Q)$, $D_{\textrm{KL}}(Q\|P)$, $\textrm{TV}(P, Q)$ und $d_{\mathrm{H}}^2(P, Q)$ als Funktionen von $w$. Welche Richtung der KL-Divergenz bestraft die fehlende Masse? Wie verhalten sich die endlichen Divergenzen für $w \to 0$?
-    1. Sei nun $P = w_1 \mathcal{N}(m_1, s^2) + w_2 \mathcal{N}(m_2, s^2)$ mit dem Abstand $\Delta = |m_2 - m_1|$ zwischen den Mittelwerten. Das Modell $Q = \mathcal{N}(m_1, s^2)$ behalte nur die erste Komponente bei. Zeigen Sie, dass $D_{\textrm{KL}}(Q\|P) \leq \log(1/w_1)$ für jedes $\Delta$ gilt, mit Gleichheit im Grenzfall $\Delta \to \infty$. Stellen Sie den Zusammenhang mit (a) her. Erklären Sie anhand der Schranke die beiden Werte der Rückwärts-KL von $0.356$ und $1.202$ Nat, die der Code bei der Anpassung einer Gaußverteilung an die Mischung ausgibt.
+    1. Sei nun $P = w_1 \mathcal{N}(m_1, s^2) + w_2 \mathcal{N}(m_2, s^2)$ mit dem Abstand $\Delta = |m_2 - m_1|$ zwischen den Mittelwerten. Das Modell $Q = \mathcal{N}(m_1, s^2)$ behalte nur die erste Komponente bei. Zeigen Sie, dass $D_{\textrm{KL}}(Q\|P) \leq \log(1/w_1)$ für jedes $\Delta$ gilt, mit Gleichheit im Grenzfall $\Delta \to \infty$. Stellen Sie den Zusammenhang mit (a) her. Erklären Sie anhand der Schranke die beiden Werte der Rückwärts-KL von $0.356$ und $1.202$ Nat, die der Code bei der Anpassung einer Gauß-Verteilung an die Mischung ausgibt.
     1. Nehmen Sie an, dass die Komponenten so weit auseinanderliegen, dass für fast jedes $x$ höchstens eine Komponente eine nicht vernachlässigbare Dichte hat. Zeigen Sie, dass $D_{\textrm{KL}}(P\|Q) \approx w_2 \Delta^2 / (2 s^2)
        + w_1 \log w_1 + w_2 \log w_2$ gilt. Werten Sie die Näherung für die Mischung aus dem Experiment aus und überprüfen Sie sie mit `kl(log_p(x), log_q(x, [-2.0, np.log(0.6)]), x)`. Zum Vergleich gibt das Experiment in der Spalte für die Vorwärts-KL zwei Werte aus. Bei der Anpassung mit Rückwärts-KL sind es $5.981$ Nat, da die Parameter $(-1.998, 0.603)$ leicht von $(-2, 0.6)$ abweichen. Bei der Anpassung mit Vorwärts-KL sind es $0.558$ Nat.
    :exlabel:`ex_mdl-divergences-distances-mode-dropping`
 
 <!--en:32ff2231-->
-1. **Lokale quadratische Näherung.** Der Satz :eqref:`eq_mdl-f-div-local` begrenzt die Abweichung zwischen $D_f$ und $\tfrac12 f''(1)\, \chi^2$.
-    1. In Aufgabe :exref:`ex_mdl-information-theory-gaussian-kl`b aus :numref:`sec_mdl-information_theory` bestimmen Sie die Ordnung, bei der sich die beiden Richtungen der KL-Divergenz für Gaußverteilungen erstmals unterscheiden. Welche Eigenschaft der Funktionen für KL und Rückwärts-KL erklärt diese Ordnung? Führen Sie die Taylor-Entwicklung aus dem Beweis um einen Term weiter. Zeigen Sie, dass das im Experiment zur lokalen quadratischen Näherung ausgegebene Verhältnis $1 + c\, t\, f'''(1)/f''(1) + O(t^2)$ beträgt, wobei $c = \mathbb{E}_Q[(u - 1)^3] / \big(3 \chi^2(P\|Q)\big)$ für unser Beispielpaar etwa $0.49$ ist. Berechnen Sie $f'''(1)/f''(1)$ für die vier Funktionen. Warum ist die Abweichung nach unten bei der Rückwärts-KL für $t = 0.01$ doppelt so groß wie bei der KL-Divergenz? Warum ergibt sich dort für den quadrierten Hellinger-Abstand und JS derselbe Wert?
+1. **Lokale quadratische Näherung.** Die Proposition zu :eqref:`eq_mdl-f-div-local` begrenzt die Abweichung zwischen $D_f$ und $\tfrac12 f''(1)\, \chi^2$.
+    1. In Übung :exref:`ex_mdl-information-theory-gaussian-kl`b aus :numref:`sec_mdl-information_theory` bestimmen Sie die Ordnung, bei der sich die beiden Richtungen der KL-Divergenz für Gauß-Verteilungen erstmals unterscheiden. Welche Eigenschaft der Funktionen für KL und Rückwärts-KL erklärt diese Ordnung? Führen Sie die Taylor-Entwicklung aus dem Beweis um einen Term weiter. Zeigen Sie, dass das im Experiment zur lokalen quadratischen Näherung ausgegebene Verhältnis $1 + c\, t\, f'''(1)/f''(1) + O(t^2)$ beträgt, wobei $c = \mathbb{E}_Q[(u - 1)^3] / \big(3 \chi^2(P\|Q)\big)$ für unser Beispielpaar etwa $0.49$ ist. Berechnen Sie $f'''(1)/f''(1)$ für die vier Funktionen. Warum ist die Abweichung nach unten bei der Rückwärts-KL für $t = 0.01$ doppelt so groß wie bei der KL-Divergenz? Warum ergibt sich dort für den quadrierten Hellinger-Abstand und JS derselbe Wert?
     1. Die Funktion $\tfrac{1}{2}|u - 1|$ des Totalvariationsabstands hat bei $1$ keine zweite Ableitung. Sei $P_t = Q + t\,(P - Q)$ für $t \in (0, 1]$. Wie skalieren $\textrm{TV}(P_t, Q)$ und $\chi^2(P_t\|Q)$ mit $t$? Erklären Sie damit, warum die Pinsker-Ungleichung :eqref:`eq_mdl-pinsker` den TV-Abstand durch die Quadratwurzel der KL-Divergenz beschränkt und nicht durch ein Vielfaches der KL-Divergenz.
-    1. Seien $P$ und $Q$ Münzen mit den Kopfwahrscheinlichkeiten $b$ und $b + \delta$. Zeigen Sie mit dem Satz, dass $D_{\textrm{KL}}(P\|Q) = \delta^2 / \big(2 b (1 - b)\big) + O(\delta^3)$ gilt. In Aufgabe :exref:`ex_mdl-information-theory-two-part-coin`a aus :numref:`sec_mdl-coding-compression` erhalten Sie dieselbe Entwicklung direkt aus der KL-Divergenz für Bernoulli-Verteilungen. Der Faktor $1/\big(b(1-b)\big)$ ist die Fisher-Information der Münze (:numref:`sec_mdl-maximum_likelihood`). Bestimmen Sie den Grenzwert von $\textrm{TV}/\sqrt{D_{\textrm{KL}}/2}$ für $\delta \to 0$ und die Werte von $b$, für die die Pinsker-Ungleichung in diesem Grenzfall scharf ist. Das Münzexperiment nach der Pinsker-Ungleichung verwendet $b = \tfrac{1}{2}$ und liefert ein Verhältnis von $0.999999$ bei $\delta = 10^{-3}$. Warum nähert sich das Verhältnis dem Wert $1$ mit der Rate $\delta^2$ und nicht mit $\delta$?
+    1. Seien $P$ und $Q$ Münzen mit den Kopfwahrscheinlichkeiten $b$ und $b + \delta$. Zeigen Sie mit dem Satz, dass $D_{\textrm{KL}}(P\|Q) = \delta^2 / \big(2 b (1 - b)\big) + O(\delta^3)$ gilt. In Übung :exref:`ex_mdl-information-theory-two-part-coin`a aus :numref:`sec_mdl-coding-compression` erhalten Sie dieselbe Entwicklung direkt aus der KL-Divergenz für Bernoulli-Verteilungen. Der Faktor $1/\big(b(1-b)\big)$ ist die Fisher-Information der Münze (:numref:`sec_mdl-maximum_likelihood`). Bestimmen Sie den Grenzwert von $\textrm{TV}/\sqrt{D_{\textrm{KL}}/2}$ für $\delta \to 0$ und die Werte von $b$, für die die Pinsker-Ungleichung in diesem Grenzfall scharf ist. Das Münzexperiment nach der Pinsker-Ungleichung verwendet $b = \tfrac{1}{2}$ und liefert ein Verhältnis von $0.999999$ bei $\delta = 10^{-3}$. Warum nähert sich das Verhältnis dem Wert $1$ mit der Rate $\delta^2$ und nicht mit $\delta$?
    :exlabel:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`
 
 <!--en:16f7f244-->
@@ -450,7 +450,7 @@ Die KL-Divergenz gehört zu einer großen Familie. Eine f-Divergenz mittelt eine
    :exlabel:`ex_mdl-divergences-distances-derive-convex-conjugate`
 
 <!--en:4d617747-->
-[Diskussionen](https://d2l.discourse.group/t/36835)
+[Diskussion](https://d2l.discourse.group/t/36835)
 
 <!--en:6ca3bb72-->
 f-Divergenzen und duale Variationsdarstellungen<br>**Dichteverhältnisse · Vorwärts- und Rückwärts-KL · Totalvariationsabstand · Pinsker-Ungleichung · Fenchel-Dualität · f-GAN**
@@ -462,7 +462,7 @@ f-Divergenzen und duale Variationsdarstellungen<br>**Dichteverhältnisse · Vorw
 [Motivation: Punktmassen als Testfall]{.kicker}
 
 <!--en:66714233-->
-Wir vergleichen zwei Punktmassen $P = \delta_0$ und $Q = \delta_d$ im Abstand $d > 0$:
+Vergleich zweier Punktmassen $P = \delta_0$ und $Q = \delta_d$ im Abstand $d > 0$:
 
 <!--en:1ff9c940-->
 - **Konstante $f$-Divergenzen ($u = p/q$):** Für jedes $d > 0$ gelten $D_{\textrm{KL}} = \infty$, $\textrm{JS} = \log 2 \approx 0.693$ und $\textrm{TV} = 1.000$. Der **Gradient ist null** und zieht $Q$ daher nicht zu $P$.
@@ -477,10 +477,10 @@ Wir vergleichen zwei Punktmassen $P = \delta_0$ und $Q = \delta_d$ im Abstand $d
 [Fünf Vergleiche auf disjunkten Atomen]{.kicker}
 
 <!--en:674cc3ca-->
-Stellen wir $\delta_0$ und $\delta_d$ als Wahrscheinlichkeitsvektoren $(1, 0)$ und $(0, 1)$ auf den Atomen $\{0, d\}$ dar, so erhalten wir direkt die Tabelle:
+Die Darstellung von $\delta_0$ und $\delta_d$ als Wahrscheinlichkeitsvektoren $(1, 0)$ und $(0, 1)$ auf den Atomen $\{0, d\}$ liefert direkt die Tabelle:
 
 <!--en:11386146-->
-- Anhand der **$f$-Divergenzen**, die auf dem Dichteverhältnis beruhen, beantworten wir drei Fragen. (1) Wie unterscheiden sich Vorwärts- und Rückwärts-KL bei fehlspezifizierten Modellen? (2) Was garantieren Totalvariationsabstand und Pinsker-Ungleichung für statistische Tests? (3) Wie lässt sich jede Divergenz $D_f$ mithilfe konvexer Dualität und eines Kritikernetzes aus Stichproben schätzen?
+- Dieser Abschnitt untersucht die auf dem Dichteverhältnis beruhenden **$f$-Divergenzen** anhand dreier Fragen: (1) Wie unterscheiden sich Vorwärts- und Rückwärts-KL bei fehlspezifizierten Modellen? (2) Was garantieren Totalvariationsabstand und Pinsker-Ungleichung für statistische Tests? (3) Wie lässt sich jede Divergenz $D_f$ mithilfe konvexer Dualität und eines Kritikernetzes aus Stichproben schätzen?
 
 <!--en:c537fa59-->
 ::: {.slide title="Divergenzen und echte Wahrscheinlichkeitsmetriken"}
@@ -504,7 +504,7 @@ Stellen wir $\delta_0$ und $\delta_d$ als Wahrscheinlichkeitsvektoren $(1, 0)$ u
 [Divergenzen aus Dichteverhältnissen]{.kicker}
 
 <!--en:de2eafc9-->
-Schreiben wir die KL-Divergenz als $\mathbb{E}_{x \sim Q}[u(x)\log u(x)]$ mit dem Dichteverhältnis $u(x) = p(x)/q(x)$, erkennen wir die allgemeine Form. Wir ersetzen $u \log u$ durch eine beliebige konvexe Funktion $f : (0, \infty) \to \mathbb{R}$ mit $f(1) = 0$ (unter der Annahme $P \ll Q$):
+Schreibt man die KL-Divergenz als $\mathbb{E}_{x \sim Q}[u(x)\log u(x)]$ mit dem Dichteverhältnis $u(x) = p(x)/q(x)$, zeigt sich die allgemeine Form: Man ersetzt $u \log u$ durch eine beliebige konvexe Funktion $f : (0, \infty) \to \mathbb{R}$ mit $f(1) = 0$ (unter der Annahme $P \ll Q$):
 
 <!--en:64cc3cae-->
 - **Nichtnegativität in einer Zeile (Jensen-Ungleichung):** Das Dichteverhältnis hat den Erwartungswert $1$ unter $Q$ ($\mathbb{E}_Q[u] = \sum_x q(x)\frac{p(x)}{q(x)} = \sum_x p(x) = 1$). Aus der Konvexität von $f$ folgt direkt
@@ -532,7 +532,7 @@ Schreiben wir die KL-Divergenz als $\mathbb{E}_{x \sim Q}[u(x)\log u(x)]$ mit de
 [Form der Straffunktionen im Vergleich]{.kicker}
 
 <!--en:a6633afd-->
-Verschieben wir jede glatte Divergenzfunktion um $f'(1)(u - 1)$, so berühren alle Kurven bei $u = 1$ die horizontale Achse. Lokal stimmen sie annähernd überein, an den Rändern unterscheiden sie sich:
+Nach Verschiebung jeder glatten Divergenzfunktion um $f'(1)(u - 1)$ berühren alle Kurven bei $u = 1$ tangential die horizontale Achse. Lokal stimmen sie annähernd überein, an den Rändern unterscheiden sie sich:
 
 <!--en:e991c21f-->
 - **Nahe $u = 1$ (lokale Übereinstimmung):** Jede glatte Kurve gleicht einer Parabel $\tfrac12 f''(1)(u - 1)^2$. Der Totalvariationsabstand hat einen V-förmigen Knick.
@@ -565,7 +565,7 @@ Was geschieht mit $D_f(P \| Q)$, wenn $P$ und $Q$ jeweils Gebieten Masse zuweise
   - **Totalvariationsabstand ($\tfrac12|u-1|$):** $f(0) = \tfrac12$, $f'(\infty) = \tfrac12$ $\implies$ $\textrm{TV}(\delta_0, \delta_d) = 1$.
 
 <!--en:8bc73778-->
-::: {.slide title="Sechs f-Divergenzen für unser Beispielpaar"}
+::: {.slide title="Sechs f-Divergenzen für das Beispielpaar"}
 
 <!--en:5dba7865-->
 [Numerischer Vergleich]{.kicker}
@@ -580,7 +580,7 @@ Für $P = (0.6, 0.3, 0.1)$ und $Q = (0.2, 0.5, 0.3)$ überspannen die sechs Dive
 [Taylor-Entwicklung zweiter Ordnung]{.kicker}
 
 <!--en:75673fae-->
-Entwickeln wir $f(u)$ um $u = 1$ und bilden $\mathbb{E}_Q$, so verschwindet der Term erster Ordnung $f'(1)\mathbb{E}_Q[u - 1] = 0$:
+Entwickelt man $f(u)$ um $u = 1$ und bildet $\mathbb{E}_Q$, verschwindet der Term erster Ordnung $f'(1)\mathbb{E}_Q[u - 1] = 0$:
 
 <!--en:6eab6dd2-->
 - **Universelle lokale Geometrie:** In der Nähe von $P = Q$ gilt $2\,\textrm{KL} \approx 4\,d_{\mathrm{H}}^2 \approx 8\,\textrm{JS} \approx \chi^2$.
@@ -595,7 +595,7 @@ Entwickeln wir $f(u)$ um $u = 1$ und bilden $\mathbb{E}_Q$, so verschwindet der 
 [Asymptotische Übereinstimmung]{.kicker}
 
 <!--en:ed728bed-->
-Verschieben wir $P_t = Q + t(P - Q)$ in Richtung $Q$, so skaliert $r = 2t$. Sinkt $t$ um den Faktor zehn von $0.1$ auf $0.01$, so sinkt auch die relative Abweichung zwischen $D_f(P_t \| Q)$ und $\tfrac12 f''(1)\chi^2(P_t \| Q)$ um den Faktor zehn auf $< 1\%$:
+Gleitet $P_t = Q + t(P - Q)$ in Richtung $Q$, so skaliert $r = 2t$. Sinkt $t$ um den Faktor zehn von $0.1$ auf $0.01$, so sinkt auch die relative Abweichung zwischen $D_f(P_t \| Q)$ und $\tfrac12 f''(1)\chi^2(P_t \| Q)$ um den Faktor zehn auf $< 1\%$:
 
 <!--en:bfded807-->
 ::: {.slide title="Vorwärts- und Rückwärts-KL: Modi abdecken oder einen Modus suchen"}
@@ -607,19 +607,19 @@ Verschieben wir $P_t = Q + t(P - Q)$ in Richtung $Q$, so skaliert $r = 2t$. Sink
 - **Vorwärts-KL $D_{\textrm{KL}}(P \| Q_{\boldsymbol{\theta}})$ (vermeidet Nullstellen, deckt Modi ab):** Wächst ins Unendliche, wenn $q_{\boldsymbol{\theta}}(x) \to 0$ an Datenpunkten gilt ($f'(\infty) = \infty$). Das Modell dehnt sich über alle Modi von $P$ aus (Maximum-Likelihood).
 
 <!--en:3e98d833-->
-- **Rückwärts-KL $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}} \| P)$ (erzwingt Nullstellen, sucht einen Modus):** Wächst ins Unendliche, wenn $p(x) \to 0$ für Samples des Modells gilt ($f(0) = \infty$). Das Modell konzentriert sich auf einen einzigen Modus von $P$ zu Kosten von $-\log w_k$ (Variationsinferenz, RLHF).
+- **Rückwärts-KL $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}} \| P)$ (erzwingt Nullstellen, sucht einen Modus):** Wächst ins Unendliche, wenn $p(x) \to 0$ für Samples des Modells gilt ($f(0) = \infty$). Das Modell konzentriert sich auf einen einzigen Modus von $P$ zu Kosten von $-\log w_k$ (variationelle Inferenz, RLHF).
 
 <!--en:09a0577a-->
-::: {.slide title="Anpassung einer Gaußverteilung an eine bimodale Mischung"}
+::: {.slide title="Anpassung einer Gauß-Verteilung an eine bimodale Mischung"}
 
 <!--en:c42c4b1c-->
 [Verhalten eines fehlspezifizierten Modells]{.kicker}
 
 <!--en:30d8b99c-->
-Wir passen $Q_{\boldsymbol{\theta}} = \mathcal{N}(\mu, \sigma^2)$ an die asymmetrische bimodale Mischung $P = 0.7\,\mathcal{N}(-2, 0.6^2) + 0.3\,\mathcal{N}(2, 0.6^2)$ an:
+Anpassung von $Q_{\boldsymbol{\theta}} = \mathcal{N}(\mu, \sigma^2)$ an die asymmetrische bimodale Mischung $P = 0.7\,\mathcal{N}(-2, 0.6^2) + 0.3\,\mathcal{N}(2, 0.6^2)$:
 
 <!--en:3132f1ec-->
-- **Exakte Anpassung mit Vorwärts-KL (Momentenabgleich):** Minimieren wir $D_{\textrm{KL}}(P \| \mathcal{N}(\mu, \sigma^2))$, stimmen Mittelwert und Varianz des Modells mit denen von $P$ überein:
+- **Exakte Anpassung mit Vorwärts-KL (Momentenabgleich):** Die Minimierung von $D_{\textrm{KL}}(P \| \mathcal{N}(\mu, \sigma^2))$ gleicht Mittelwert und Varianz des Modells an $P$ an:
   $$\mu^* = 0.7(-2) + 0.3(2) = -0.800, \qquad (\sigma^*)^2 = 0.6^2 + 0.7(0.3)(-2 - 2)^2 = 3.72 \implies \sigma^* = 1.929$$
 
 <!--en:dd8619d7-->
@@ -692,7 +692,7 @@ Können Merkmalsextraktion, Quantisierung oder eine randomisierte Transformation
 - **Transformation durch einen Markov-Kanal:** Ein beliebiger Übergangskern $\kappa(y \mid x)$ mit der Abbildung $x \mapsto y$ erzeugt die Ausgabeverteilungen $(P\kappa)(y) = \sum_x \kappa(y \mid x)p(x)$ und $(Q\kappa)(y) = \sum_x \kappa(y \mid x)q(x)$.
 
 <!--en:78178fc3-->
-- **Allgemeiner Kontraktionssatz:** Wenden wir die Jensen-Ungleichung mit den A-posteriori-Gewichten $\frac{\kappa(y \mid x)q(x)}{(Q\kappa)(y)}$ zur jeweiligen Ausgabe $y$ an, so folgt für *jede* $f$-Divergenz:
+- **Allgemeiner Kontraktionssatz:** Die Anwendung der Jensen-Ungleichung mit den A-posteriori-Gewichten $\frac{\kappa(y \mid x)q(x)}{(Q\kappa)(y)}$ für jede Ausgabe $y$ beweist für *jede* $f$-Divergenz:
   $$D_f(P\kappa \,\|\, Q\kappa) \le D_f(P \| Q)$$
 
 <!--en:17a147dd-->
@@ -707,7 +707,7 @@ Können Merkmalsextraktion, Quantisierung oder eine randomisierte Transformation
 [Grundlagen der konvexen Dualität]{.kicker}
 
 <!--en:9bb70ea3-->
-Wie schätzen wir $D_f(P \| Q)$, wenn wir nur Stichproben aus $P$ und $Q$ haben und $p(x)/q(x)$ nicht auswerten können?
+Wie lässt sich $D_f(P \| Q)$ schätzen, wenn nur Stichproben aus $P$ und $Q$ vorliegen und $p(x)/q(x)$ nicht ausgewertet werden kann?
 
 <!--en:6e12250f-->
 - **Konvex Konjugierte:** Jede konvexe Funktion $f(u)$ ist die obere Einhüllende ihrer Tangenten mit Steigung $t$ und Achsenabschnitt $-f^*(t)$:
@@ -728,7 +728,7 @@ Wie schätzen wir $D_f(P \| Q)$, wenn wir nur Stichproben aus $P$ und $Q$ haben 
 [Schätzung von Divergenzen aus Stichproben]{.kicker}
 
 <!--en:550d7b1b-->
-Wenden wir $f(p/q) \ge (p/q)T(x) - f^*(T(x))$ an und mitteln unter $Q$, so entfällt das unbekannte Dichteverhältnis:
+Mit $f(p/q) \ge (p/q)T(x) - f^*(T(x))$ und Mittelung unter $Q$ entfällt das unbekannte Dichteverhältnis:
 
 <!--en:0bec12ef-->
 - **Optimaler Kritiker:** Bei $T^\star(x) = f'(p(x)/q(x))$ gilt Gleichheit ($1 + \log(p/q)$ für KL, $2(p/q - 1)$ für $\chi^2$).
@@ -746,14 +746,14 @@ Wenden wir $f(p/q) \ge (p/q)T(x) - f^*(T(x))$ an und mitteln unter $Q$, so entf�
 Die ursprüngliche GAN-Zielfunktion von Goodfellow et al. (2014) ist ein Spezialfall der Kritikerschranke für das $f$-GAN:
 
 <!--en:5022494d-->
-- **1. Divergenzfunktion und Konjugierte wählen:** Wir wählen $f(u) = u\log u - (u+1)\log(u+1)$. Für $t < 0$ lautet die Konjugierte $f^*(t) = -\log(1 - e^t)$.
+- **1. Divergenzfunktion und Konjugierte wählen:** Wahl von $f(u) = u\log u - (u+1)\log(u+1)$. Für $t < 0$ lautet die Konjugierte $f^*(t) = -\log(1 - e^t)$.
 
 <!--en:5bcd9439-->
-- **2. Kritiker über einen sigmoidalen Diskriminator $D(x) \in (0, 1)$ parametrisieren:** Setzen wir $T(x) = \log D(x)$, so wird $-f^*(T(x))$ zu $\log(1 - D(x))$. Daraus ergibt sich das Spiel mit binärer Kreuzentropie:
+- **2. Kritiker über einen sigmoidalen Diskriminator $D(x) \in (0, 1)$ parametrisieren:** Mit $T(x) = \log D(x)$ wird $-f^*(T(x))$ zu $\log(1 - D(x))$. Daraus ergibt sich das Spiel mit binärer Kreuzentropie:
   $$\mathbb{E}_{x \sim P}[T(x)] - \mathbb{E}_{x \sim Q}[f^*(T(x))] = \mathbb{E}_{x \sim P}[\log D(x)] + \mathbb{E}_{x \sim Q}[\log(1 - D(x))]$$
 
 <!--en:f5f91702-->
-- **3. Optimaler Diskriminator und JS-Wert:** Setzen wir $T^\star(x) = f'(p/q) = \log\frac{p(x)}{p(x)+q(x)}$, so erhalten wir den Bayes-optimalen Diskriminator $D^\star(x) = \frac{p(x)}{p(x)+q(x)}$. Wegen $f(u) = 2f_{\textrm{JS}}(u) - (u-1)\log 2 - \log 4$ beträgt der Wert bei $D^\star$ genau $2\,\textrm{JS}(P, Q) - \log 4$.
+- **3. Optimaler Diskriminator und JS-Wert:** Die Wahl $T^\star(x) = f'(p/q) = \log\frac{p(x)}{p(x)+q(x)}$ liefert den Bayes-optimalen Diskriminator $D^\star(x) = \frac{p(x)}{p(x)+q(x)}$. Wegen $f(u) = 2f_{\textrm{JS}}(u) - (u-1)\log 2 - \log 4$ beträgt der Wert bei $D^\star$ genau $2\,\textrm{JS}(P, Q) - \log 4$.
 
 <!--en:7a208edc-->
 ::: {.slide title="Praktische Grenzen adversarialer Kritikerschranken"}
@@ -762,7 +762,7 @@ Die ursprüngliche GAN-Zielfunktion von Goodfellow et al. (2014) ist ein Spezial
 [Unterschätzung und verschwindende Gradienten]{.kicker}
 
 <!--en:451e39b2-->
-Trainieren wir einen $\chi^2$-Kritiker durch Gradientenaufstieg für $P = (0.6, 0.3, 0.1)$ und $Q = (0.2, 0.5, 0.3)$ ($\chi^2 = 1.0133$), so zeigen sich zwei strukturelle Grenzen der Variationsschranke:
+Das Training eines $\chi^2$-Kritikers durch Gradientenaufstieg für $P = (0.6, 0.3, 0.1)$ und $Q = (0.2, 0.5, 0.3)$ ($\chi^2 = 1.0133$) zeigt zwei strukturelle Grenzen der Variationsschranke:
 
 <!--en:56b2d661-->
 ::: {.slide title="Praktische Grenzen adversarialer Kritikerschranken (Fortsetzung)"}
@@ -777,13 +777,13 @@ Trainieren wir einen $\chi^2$-Kritiker durch Gradientenaufstieg für $P = (0.6, 
 ::: {.slide title="Verständnisfragen zu f-Divergenzen, Pinsker-Ungleichung und Kritikern"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:46195ee5-->
-Führen Sie die folgenden drei Rechnungen aus:
+Drei Rechenaufgaben zur Kontrolle:
 
 <!--en:8607d451-->
-1. **Rechnung von Hand:** Berechnen Sie für $P = (0.6, 0.3, 0.1)$ und $Q = (0.2, 0.5, 0.3)$ den Abstand $\textrm{TV}(P, Q)$ und die Pearson-Divergenz $\chi^2(P \| Q)$. Welches Ergebnis trägt am meisten zu $\chi^2(P \| Q)$ bei und warum?
+1. **Rechnung von Hand:** Für $P = (0.6, 0.3, 0.1)$ und $Q = (0.2, 0.5, 0.3)$ den Abstand $\textrm{TV}(P, Q)$ und die Pearson-Divergenz $\chi^2(P \| Q)$ berechnen. Welches Ergebnis trägt am meisten zu $\chi^2(P \| Q)$ bei und warum?
 
 <!--en:36c84f7d-->
 2. **Grenze für die Erkennung von KI-Texten:** Für menschliche Texte $P$ und Texte eines LLM $Q$ gelte $D_{\textrm{KL}}(P \| Q) = 0.02\text{ nats}$. Welche Genauigkeit kann ein Detektor anhand eines einzelnen Textes bei einer Mischung im Verhältnis $50/50$ höchstens erreichen? Hilft es, zunächst Merkmale aus dem Text zu extrahieren?
@@ -801,13 +801,13 @@ Führen Sie die folgenden drei Rechnungen aus:
 2. **Grenze für den Detektor:** Nach der Pinsker-Ungleichung gilt $\textrm{TV}(P, Q) \le \sqrt{0.02/2} = 0.10$. Die Genauigkeit beträgt also höchstens $\tfrac12(1 + \textrm{TV}) \le 55\%$. Wegen der Datenverarbeitungsungleichung kann keine Merkmalsextraktion $D_{\textrm{KL}}$ oder $\textrm{TV}$ erhöhen.
 
 <!--en:6b89d838-->
-3. **Kritikerschranke:** Auf neuen Stichproben gilt $\chi^2(P \| Q) \ge 0.70$ im Erwartungswert. Das liefert eine untere Schranke. Die Divergenz kann deutlich größer sein, wenn $T \neq T^\star$ gilt (wie nach Schritt 5 unseres Gradientenaufstiegs, wo der wahre Wert $1.0133$ betrug).
+3. **Kritikerschranke:** Auf neuen Stichproben gilt $\chi^2(P \| Q) \ge 0.70$ im Erwartungswert. Das liefert eine untere Schranke. Die Divergenz kann deutlich größer sein, wenn $T \neq T^\star$ gilt (wie nach Schritt 5 des Gradientenaufstiegs bei einem wahren Wert von $1.0133$).
 
 <!--en:9bc079c4-->
 ::: {.slide title="Zusammenfassung: f-Divergenzen und ihre dualen Darstellungen"}
 
 <!--en:c5a222f8-->
-[Die wichtigsten Ergebnisse]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:ed3ddf33-->
 | Begriff oder Verfahren | Mathematische Form | Eigenschaft oder Satz | Bedeutung für Deep Learning und Einschränkungen |

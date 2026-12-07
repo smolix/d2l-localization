@@ -2,7 +2,7 @@
 # Fallstudie: Optimierung eines Transformers
 
 <!--en:10bac504-->
-In den bisherigen Abschnitten haben wir jeweils eine Ursache für langsame Trainingsschritte untersucht und gezeigt, wie sie sich beheben lässt: Startkosten auf dem Host, Speicherverkehr durch kleine Kernel, breite Zahlenformate und die Grenzen einer einzelnen GPU. In der Praxis bremsen mehrere Ursachen denselben Schritt. Beseitigen wir eine davon, verlagert sich der Engpass. Wir gehen nun wie in der Praxis von einem einzelnen Modell aus. Wie stark lässt sich sein Trainingsschritt beschleunigen, und in welcher Reihenfolge sollten wir die Änderungen vornehmen?
+In den bisherigen Abschnitten haben wir jeweils eine Ursache für langsame Trainingsschritte untersucht und gezeigt, wie sie sich beheben lässt: Startkosten auf dem Host, Speicherverkehr durch kleine Kernel, breite Zahlenformate und die Grenzen einer einzelnen GPU. In der Praxis bremsen mehrere Ursachen denselben Schritt. Beseitigen wir eine davon, verlagert sich der Engpass. Wir gehen nun wie in der Praxis von einem einzelnen Modell aus. Wie stark lässt sich sein Trainingsschritt beschleunigen, und in welcher Reihenfolge sollten wir die Änderungen anwenden?
 
 <!--en:5f655c8f-->
 Wir verwenden das GPT-Modell aus :numref:`sec_gpt` und verdoppeln seine Breite auf 512 (19 Millionen Parameter). Ein Trainingsschritt mit 64 Fenstern zu je 128 Byte ($8{,}192$ Token) benötigt etwa $6 \times 1.9 \times 10^{7} \times 8{,}192 \approx 9 \times 10^{11}$ FLOPs: pro Parameter und Token zwei im Vorwärtsdurchlauf und vier im Rückwärtsdurchlauf. Auf einer RTX 4090 ($165\text{ TFLOP/s}$ in bf16) dauert die reine Rechnung weniger als $6\text{ ms}$. Ein einfacher fp32-Schritt mit AdamW dauert etwa $25\text{ ms}$. Allein das Zahlenformat erklärt rund $6\text{ ms}$ der Differenz von $19\text{ ms}$ (in tf32 erreichen die Tensor Cores den halben bf16-Durchsatz und benötigen $11\text{ ms}$). In den verbleibenden rund $13\text{ ms}$ arbeiten die Tensor Cores unterhalb ihrer Spitzenleistung oder liegen brach.
@@ -23,7 +23,7 @@ Wir beurteilen jede Änderung in diesem Abschnitt anhand derselben Messung. Mode
 Wir trainieren `d2l.GPT` (:numref:`sec_gpt`). Das Modell hat sechs Blöcke mit vorgeschalteter Normalisierung und je acht Attention-Köpfen. Es verwendet Rotary Position Embedding, RMSNorm, SwiGLU und eine Eingabeeinbettung, die ihre Gewichte mit der Ausgabeschicht teilt. Aus WikiText-103 ziehen wir an zufälligen Positionen Fenster von je 128 Byte. Das Vokabular umfasst alle 256 Bytewerte (`d2l.WikiText103`, :numref:`sec_test_models`).
 
 <!--en:b619a793-->
-Wir verdoppeln die Breite von 256 auf 512, damit die Matrixprodukte deutlich im rechenbegrenzten Bereich liegen (compute-bound, :numref:`sec_perf_model`). Die Multiplikation einer Aktivierungsmatrix der Größe $n \times d$ mit einer Gewichtsmatrix der Größe $d \times d'$ benötigt $2ndd'$ FLOPs und bewegt $b(nd + dd' + nd')$ Byte ($b$ Byte je Element). Bei $n = 8{,}192$ Token und einer Breite von $d = 512$ erreichen die Projektionen der Blöcke $125\text{--}185\text{ FLOP/byte}$ in tf32 ($b = 4$) und $250\text{--}370\text{ FLOP/byte}$ in bf16 ($b = 2$). Das liegt weit über den Knickpunkten der RTX 4090 ($82\text{ FLOP/byte}$ für tf32 und $164\text{ FLOP/byte}$ für bf16). Ein schnelleres Zahlenformat verkürzt daher unmittelbar die Rechenzeit für diese Produkte. Bei einer Breite von 256 liegen sie teils oberhalb, teils unterhalb des Knickpunkts (Aufgabe :exref:`ex_ft-width`).
+Wir verdoppeln die Breite von 256 auf 512, damit die Matrixprodukte deutlich im rechenbegrenzten Bereich liegen (:numref:`sec_perf_model`). Die Multiplikation einer Aktivierungsmatrix der Größe $n \times d$ mit einer Gewichtsmatrix der Größe $d \times d'$ benötigt $2ndd'$ FLOPs und bewegt $b(nd + dd' + nd')$ Byte ($b$ Byte je Element). Bei $n = 8{,}192$ Token und einer Breite von $d = 512$ erreichen die Projektionen der Blöcke $125\text{--}185\text{ FLOP/byte}$ in tf32 ($b = 4$) und $250\text{--}370\text{ FLOP/byte}$ in bf16 ($b = 2$). Das liegt weit über den Knickpunkten der RTX 4090 ($82\text{ FLOP/byte}$ für tf32 und $164\text{ FLOP/byte}$ für bf16). Ein schnelleres Zahlenformat verkürzt daher unmittelbar die Rechenzeit für diese Produkte. Bei einer Breite von 256 liegen sie teils oberhalb, teils unterhalb des Knickpunkts (Übung :exref:`ex_ft-width`).
 
 <!--en:88dd9141-->
 Das Trainingskorpus von 270 MB passt als eindimensionales Byte-Array in den GPU-Speicher. Die nächste Zelle kopiert es auf die GPU, definiert `windows` zum Ziehen von Minibatches direkt auf dem Gerät ohne Übertragung vom Host und erstellt das Modell.
@@ -35,7 +35,7 @@ Bei 16 Byte pro Parameter (Gewicht, Gradient und zwei Adam-Momente) belegt der T
 ### Durchsatzmessung
 
 <!--en:f2f7d6b5-->
-Wir messen den Trainingsdurchsatz (training throughput) in Token pro Sekunde über den gesamten Schritt hinweg. Die Messung umfasst das Ziehen des Minibatchs, den Vorwärts- und Rückwärtsdurchlauf sowie das Update des Optimierers:
+Wir messen den Trainingsdurchsatz in Token pro Sekunde über den gesamten Schritt hinweg. Die Messung umfasst das Ziehen des Minibatchs, den Vorwärts- und Rückwärtsdurchlauf sowie das Update des Optimierers:
 
 <!--en:dc883e31-->
 | Einstellung | Wert |
@@ -71,7 +71,7 @@ Schritte mit hohem Arbeitsaufwand auf dem Host reagieren empfindlich auf dessen 
 ## Eine einzelne GPU
 
 <!--en:ac4893f1-->
-Ausgehend von der Implementierung aus :numref:`sec_gpt` optimieren wir den Trainingsschritt zunächst auf einer einzelnen GPU. Dabei nehmen wir jeweils nur eine Änderung vor.
+Ausgehend von der Implementierung aus :numref:`sec_gpt` optimieren wir den Trainingsschritt zunächst auf einer einzelnen GPU, Schritt für Schritt mit jeweils einer Änderung.
 
 <!--en:004cc0c6-->
 ### Baseline
@@ -143,7 +143,7 @@ Die Kernel-Laufzeiten auf dem Gerät bleiben gleich, da `nnx.jit_partial` nur di
 Die GPU ist ausgelastet, und Matrixprodukte beanspruchen den größten Teil der Gerätezeit. Als Nächstes beschleunigen wir daher die Matrixprodukte. Der Wechsel von tf32 zu bf16 verdoppelt den Spitzendurchsatz der Tensor Cores auf der RTX 4090 auf $165\text{ TFLOP/s}$ und halbiert den Speicherbedarf der bf16-Aktivierungen (:numref:`sec_memory_precision`). Entfällt der Anteil $f \in [2/3, 0.7]$ der Schrittzeit auf die Matrixprodukte und verdoppelt sich nur deren Geschwindigkeit, so sinkt die Schrittzeit auf den Anteil $1 - f/2$. Das entspricht einem Beschleunigungsfaktor von etwa $1.5\times$. Er nähert sich $2\times$, wenn auch die übrigen Kernel nur halb so viele Byte bewegen.
 
 <!--en:42c8a73f-->
-Wir verwenden gemischte Genauigkeit (mixed precision) nach dem Verfahren aus :numref:`subsec_mp-mixed`. Matrixprodukte einschließlich Attention und die dazwischenliegenden elementweisen Operationen laufen in bf16. Hauptgewichte, Gradienten, Adam-Momente, Normalisierungen, Verlust und Residualstrom bleiben in fp32. So gehen kleine Änderungen eines Blocks im Residualstrom nicht durch Rundung auf die 8-Bit-Mantisse von bf16 verloren. Da bf16 denselben Exponentenbereich wie fp32 hat, ist kein Loss-Scaling nötig. Vor der Zeitmessung prüfen wir, ob der bf16-Vorwärtsdurchlauf innerhalb der bf16-Genauigkeit (etwa 1%) mit den fp32-Logits übereinstimmt.
+Wir verwenden gemischte Genauigkeit nach dem Verfahren aus :numref:`subsec_mp-mixed`. Matrixprodukte einschließlich Attention und die dazwischenliegenden elementweisen Operationen laufen in bf16. Hauptgewichte, Gradienten, Adam-Momente, Normalisierungen, Verlust und Residualstrom bleiben in fp32. So gehen kleine Änderungen eines Blocks im Residualstrom nicht durch Rundung auf die 8-Bit-Mantisse von bf16 verloren. Da bf16 denselben Exponentenbereich wie fp32 hat, ist kein Loss-Scaling nötig. Vor der Zeitmessung prüfen wir, ob der bf16-Vorwärtsdurchlauf innerhalb der bf16-Genauigkeit (etwa 1%) mit den fp32-Logits übereinstimmt.
 
 <!--en:257a48f7-->
 `torch.autocast` wählt die Rechengenauigkeit für jede Operation einzeln (:numref:`sec_numerics`). Matrixprodukte und Eingaben der Attention werden in bf16 umgewandelt. Einbettungen, Normalisierungen, Residualstrom und die Softmax-Funktion für den Verlust bleiben in fp32.
@@ -182,10 +182,10 @@ Ein größerer Minibatch verteilt die festen Kosten jedes Schritts auf mehr Toke
 Zusammen bewegen diese Operationen $40\text{ bytes/param}$, also $0.76\text{ GB/step}$. Bei einer Speicherbandbreite von $1.0\text{ TB/s}$ beansprucht diese feste Arbeit rund $0.75\text{ ms}$. Das entspricht etwa $1/16$ eines bf16-Schritts von $12\text{--}13\text{ ms}$ bei Batchgröße 64. Vergrößern wir den Minibatch um den Faktor $8\times$ von 64 auf 512 Fenster ($65{,}536$ Token), sparen wir pro Token $7/8$ dieser festen Kosten ein. Wir erwarten daher rund 5% mehr Durchsatz.
 
 <!--en:e03485ba-->
-Selbst ein kleiner Gewinn auf einer GPU lohnt sich, denn Datenparallelität skaliert nur dann gut, wenn die Schrittzeit pro GPU wesentlich länger ist als der Allreduce der Gradienten (:numref:`subsec_ft-dp`). Allerdings senken größere Batches die Dateneffizienz, sobald sie die kritische Batchgröße überschreiten (:numref:`sec_batch_size`, Aufgabe :exref:`ex_ft-target`). Da der Aktivierungsspeicher linear mit der Batchgröße wächst, messen wir zusätzlich zu den Gewichten und dem Optimiererzustand den maximalen weiteren Speicherbedarf (:numref:`subsec_mp-measuring`).
+Selbst ein kleiner Gewinn auf einer GPU lohnt sich, denn Datenparallelität skaliert nur dann gut, wenn die Schrittzeit pro GPU wesentlich länger ist als der Allreduce der Gradienten (:numref:`subsec_ft-dp`). Allerdings senken größere Batches die Dateneffizienz, sobald sie die kritische Batchgröße überschreiten (:numref:`sec_batch_size`, Übung :exref:`ex_ft-target`). Da der Aktivierungsspeicher linear mit der Batchgröße wächst, messen wir zusätzlich zu den Gewichten und dem Optimiererzustand den maximalen weiteren Speicherbedarf (:numref:`subsec_mp-measuring`).
 
 <!--en:a236c7f5-->
-Bei Batchgröße 512 beanspruchen die Aktivierungen etwa ein Drittel der $24\text{ GiB}$ GPU-Speicher. Der Durchsatz steigt um einige Prozent (in Aufgabe :exref:`ex_ft-fixed` trennen Sie anhand verschiedener Batchgrößen die festen Kosten pro Schritt von den Kosten pro Token). Ein drittes Laufzeitprofil zeigt die Aufteilung bei Batchgröße 512:
+Bei Batchgröße 512 beanspruchen die Aktivierungen etwa ein Drittel der $24\text{ GiB}$ GPU-Speicher. Der Durchsatz steigt um einige Prozent (in Übung :exref:`ex_ft-fixed` trennen Sie anhand verschiedener Batchgrößen die festen Kosten pro Schritt von den Kosten pro Token). Ein drittes Laufzeitprofil zeigt die Aufteilung bei Batchgröße 512:
 
 <!--en:08549914-->
 Das Gerät ist den ganzen Schritt über beschäftigt. Matrixprodukte einschließlich fusionierter Attention beanspruchen knapp 60% der Zeit. Der Rest entfällt auf fusionierte, bandbreitenbegrenzte Kernel für RMSNorm, SwiGLU, rotierende Positionseinbettungen und die Umwandlung zwischen fp32 und bf16.
@@ -221,7 +221,7 @@ Checkpointing senkt den Aktivierungsspeicher um rund zwei Drittel. Dabei bleibt 
 Der Durchsatz sinkt auf $0.85\times$ und liegt damit über der Schranke von $0.77\times$. Die Aufschlüsselung nach Kerneln zeigt: Die erneute Berechnung der Matrixprodukte in den Blöcken kostet zusätzlich $14\text{ ms}$, fast so viel wie die $17\text{ ms}$ für alle Produkte des Vorwärtsdurchlaufs einschließlich Ausgabeprojektion. Für die übrigen Kernel kommen hingegen nur $3\text{ ms}$ statt $13\text{ ms}$ hinzu. Inductor fusioniert die erneut berechneten elementweisen Operationen direkt mit den Kerneln, die ihre Ergebnisse im Rückwärtsdurchlauf verwenden. So entsteht bei der Neuberechnung fast kein zusätzlicher Speicherverkehr.
 
 <!--en:89a12121-->
-Der Durchsatz sinkt auf $0.79\times$ und liegt damit über der Schranke von $0.76\times$, weil auch XLA die neu berechneten elementweisen Operationen mit dem Rückwärtsdurchlauf fusioniert (Aufgabe :exref:`ex_ft-remat`).
+Der Durchsatz sinkt auf $0.79\times$ und liegt damit über der Schranke von $0.76\times$, weil auch XLA die neu berechneten elementweisen Operationen mit dem Rückwärtsdurchlauf fusioniert (Übung :exref:`ex_ft-remat`).
 
 <!--en:42d40006-->
 Checkpointing ist unverzichtbar, wenn das Modell oder die gewählte Batchgröße sonst den Gerätespeicher überfordern würde. Hier steht ausreichend Speicher zur Verfügung. Wir verzichten daher bei den folgenden Konfigurationen auf Checkpointing.
@@ -230,7 +230,7 @@ Checkpointing ist unverzichtbar, wenn das Modell oder die gewählte Batchgröße
 ## Datenparallelität
 
 <!--en:2a9c3ff4-->
-Bei unserem schnellsten Schritt auf einer GPU bleiben drei der vier RTX 4090 des Rechners ungenutzt. Bevor wir mehrere GPUs einsetzen, sagen wir mit dem Kostenmodell aus :numref:`subsec_mg-accounting` den Beschleunigungsfaktor durch Datenparallelität (data parallelism) vorher.
+Bei unserem schnellsten Schritt auf einer GPU bleiben drei der vier RTX 4090 des Rechners ungenutzt. Bevor wir mehrere GPUs einsetzen, sagen wir mit dem Kostenmodell aus :numref:`subsec_mg-accounting` den Beschleunigungsfaktor durch Datenparallelität vorher.
 
 <!--en:88d16aaa-->
 ### Vorhergesagter Beschleunigungsfaktor
@@ -284,13 +284,13 @@ Wir stellen nun alle Optimierungen für eine einzelne GPU gegenüber, prüfen, o
 ### Vergleich der aufeinanderfolgenden Optimierungen
 
 <!--en:3e1a2793-->
-Die folgende Tabelle zeigt die Konfigurationen für eine GPU in ihrer Reihenfolge. Jeder Faktor unter `step` bezieht sich auf die Zeile darüber. `total` gibt den kumulierten Beschleunigungsfaktor gegenüber der Baseline an. Unter dem Trennstrich steht Checkpointing als Variante, die wir nicht beibehalten haben. Für `TFLOP/s` rechnen wir den Durchsatz mit $6\text{ FLOPs}$ pro Parameter und Token in eine Rechenrate um. Für `MFU` teilen wir diese durch die bf16-Spitzenleistung der RTX 4090 von $165.2\text{ TFLOP/s}$ (*Auslastung durch Modell-FLOPs*; model FLOPs utilization, :citet:`chowdhery2022palm`). In Aufgabe :exref:`ex_ft-mfu` kommen die FLOPs für die Attention-Scores hinzu.
+Die folgende Tabelle zeigt die Konfigurationen für eine GPU in ihrer Reihenfolge. Jeder Faktor unter `step` bezieht sich auf die Zeile darüber. `total` gibt den kumulierten Beschleunigungsfaktor gegenüber der Baseline an. Unter dem Trennstrich steht Checkpointing als Variante, die wir nicht beibehalten haben. Für `TFLOP/s` rechnen wir den Durchsatz mit $6\text{ FLOPs}$ pro Parameter und Token in eine Rechenrate um. Für `MFU` teilen wir diese durch die bf16-Spitzenleistung der RTX 4090 von $165.2\text{ TFLOP/s}$ (*Auslastung durch Modell-FLOPs*; model FLOPs utilization, :citet:`chowdhery2022palm`). In Übung :exref:`ex_ft-mfu` kommen die FLOPs für die Attention-Scores hinzu.
 
 <!--en:45c016b6-->
 Zusammen verdoppeln die Optimierungen auf einer GPU den Trainingsdurchsatz. Wir erreichen rund 50% der bf16-Spitzenleistung der RTX 4090. Fast der gesamte Gewinn stammt aus schnelleren Matrixprodukten (bf16) und geringerem Speicherverkehr zwischen ihnen (Kernel-Fusion). Der Abbau der Startkosten auf dem Host und der größere Minibatch tragen jeweils einige Prozent bei, wie die Laufzeitprofile vorhersagten.
 
 <!--en:2913e8a1-->
-Jeder Beschleunigungsfaktor hängt von der Reihenfolge der Änderungen (Aufgabe :exref:`ex_ft-order`) und vom Verhältnis der Hardwareleistungen ab. Auf einer schnelleren GPU oder bei einem kleineren Modell ist die Gerätezeit kürzer. Dann wirkt sich der Wegfall der Startkosten auf dem Host viel stärker aus.
+Jeder Beschleunigungsfaktor hängt von der Reihenfolge der Änderungen (Übung :exref:`ex_ft-order`) und vom Verhältnis der Hardwareleistungen ab. Auf einer schnelleren GPU oder bei einem kleineren Modell ist die Gerätezeit kürzer. Dann wirkt sich der Wegfall der Startkosten auf dem Host viel stärker aus.
 
 <!--en:e4b7c04f-->
 ### Überprüfung des Trainings
@@ -302,7 +302,7 @@ Ein höherer Durchsatz ist wertlos, wenn eine Optimierung unbemerkt das Training
 Wir vergleichen den Trainingsverlust beider Modelle in den Schritten 1, 50, 100 und 200 sowie den Mittelwert der letzten 20 Schritte (`late`) und die logarithmierte Perplexität auf den Validierungsdaten (`validation`). Wir prüfen, ob beide Läufe unter der Bigramm-Schwelle von $2.45\text{ nats/byte}$ liegen und höchstens um $0.15\text{ nats/byte}$ voneinander abweichen:
 
 <!--en:93c33b05-->
-Beide Kurven beginnen bei $\log 256 \approx 5.55$, liegen über alle 200 Schritte dicht beieinander und erreichen nahezu identische Validierungsverluste deutlich unter der Bigramm-Schwelle. Nach 200 Schritten mit Batchgröße 512 ($13\text{M}$ Token) ist der Verlust allerdings höher als nach 1000 Schritten mit Batchgröße 64 und kosinusförmig abnehmender Lernrate ($8\text{M}$ Token) in :numref:`sec_gpt`. Der reine Tokendurchsatz und die Zeit bis zum Zielverlust sind also unterschiedliche Größen (Aufgabe :exref:`ex_ft-target`).
+Beide Kurven beginnen bei $\log 256 \approx 5.55$, liegen über alle 200 Schritte dicht beieinander und erreichen nahezu identische Validierungsverluste deutlich unter der Bigramm-Schwelle. Nach 200 Schritten mit Batchgröße 512 ($13\text{M}$ Token) ist der Verlust allerdings höher als nach 1000 Schritten mit Batchgröße 64 und kosinusförmig abnehmender Lernrate ($8\text{M}$ Token) in :numref:`sec_gpt`. Der reine Tokendurchsatz und die Zeit bis zum Zielverlust sind also unterschiedliche Größen (Übung :exref:`ex_ft-target`).
 
 <!--en:cc8329d4-->
 ### Zeitbilanz des endgültigen Schritts
@@ -695,7 +695,7 @@ In Millisekunden pro $8{,}192$ Token aufgeschlüsselt zeigen die Kernel-Laufzeit
 ::: {.slide title="Verständnisfragen: Amdahl-Schranken, Skalierung und weitere Optimierungen"}
 
 <!--en:929b7671-->
-[Verständnistest]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:fca6ba74-->
 Drei Fragen anhand der endgültigen Zeitbilanz beantworten: $7\text{ ms}$ für Matrixprodukte nahe der `bf16`-Spitzenleistung plus $5\text{ ms}$ für bandbreitenbegrenzte Kernel außerhalb der Matrixprodukte $= 12\text{ ms}$ pro $8{,}192$ Token.
@@ -722,7 +722,7 @@ Drei Fragen anhand der endgültigen Zeitbilanz beantworten: $7\text{ ms}$ für M
 3. **Beides ist zugleich erforderlich:** Von der Schrittzeit von $12\text{ ms}$ sind $58\%$ rechenbegrenzt ($7\text{ ms}$) und $42\%$ bandbreitenbegrenzt ($5\text{ ms}$). Für eine Halbierung auf $6\text{ ms}$ braucht es **sowohl** schnellere `fp8`-Matrixprodukte ($7 \to 3.5\text{ ms}$) **als auch** weniger Speicherverkehr für Aktivierungen durch schmalere Formate oder Fusion ($5 \to 2.5\text{ ms}$).
 
 <!--en:b533abd1-->
-::: {.slide title="Zusammenfassung: Schrittweise Optimierung eines Transformers" only="pytorch"}
+::: {.slide title="Zusammenfassung: schrittweise Optimierung eines Transformers" only="pytorch"}
 
 <!--en:c5a222f8-->
 [Die wichtigsten Ergebnisse]{.kicker}
@@ -749,7 +749,7 @@ Drei Fragen anhand der endgültigen Zeitbilanz beantworten: $7\text{ ms}$ für M
 | **4. Datenparallelität auf 4 GPUs** | Leistungsgrenze einer GPU (Allreduce: $48\text{ ms}$) | $\approx 2.7\times$ (Batchgröße 512) | **$\approx 2.9\times$** gegenüber 1 GPU | **$\approx 6\times$ gegenüber der Baseline auf 1 GPU** |
 
 <!--en:d26f54f7-->
-::: {.slide title="Zusammenfassung: Schrittweise Optimierung eines Transformers" only="jax"}
+::: {.slide title="Zusammenfassung: schrittweise Optimierung eines Transformers" only="jax"}
 
 <!--en:c5a222f8-2-->
 [Die wichtigsten Ergebnisse]{.kicker}

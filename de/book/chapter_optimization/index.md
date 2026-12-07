@@ -14,7 +14,7 @@ Der Gradientenabstieg ist älter als der moderne Computer. Augustin-Louis Cauchy
 2. **Gradientenrauschen:** Das Gradientenrauschen (gradient noise) entsteht, weil wir den Gradienten aus endlichen Minibatches schätzen, also nur aus einem Teil des Datensatzes. Daher unterliegt jeder Aktualisierungsschritt einer Stichprobenvarianz. Bei konstanter Schrittweite verhindert sie, dass die Iterierten in einem Minimum zur Ruhe kommen.
 
 <!--en:7f987165-->
-![Die beiden Hindernisse in einem Tal, dessen Krümmung quer zum Tal $20$-mal so groß ist wie in Längsrichtung ($\kappa = 20$). Links: Der Gradientenabstieg führt im Zickzack über die steilen Talflanken und kommt in der flachen Längsrichtung nur langsam voran. Rechts: Bei verrauschten Gradienten und konstanter Schrittweite erreichen die Iterierten das Minimum, kommen dort aber nie zur Ruhe. Sie bewegen sich innerhalb einer Rauschkugel (gestrichelte Ellipse: zwei Standardabweichungen).](../img/mdl-opt-two-obstacles.svg)
+![Die beiden Hindernisse in einem Tal, dessen Krümmung quer zum Tal $20$-mal so groß ist wie in Längsrichtung ($\kappa = 20$). Links: Der Gradientenabstieg führt im Zickzack über die steilen Talflanken und kommt in der flachen Längsrichtung nur langsam voran. Rechts: Bei verrauschten Gradienten und konstanter Schrittweite erreichen die Iterierten das Minimum, kommen dort aber nie zur Ruhe. Sie bewegen sich innerhalb einer Kugel um das Minimum (gestrichelte Ellipse: zwei Standardabweichungen).](../img/mdl-opt-two-obstacles.svg)
 
 <!--en:2eb95fef-->
 :numref:`fig_opt_two_obstacles` zeigt beide Hindernisse im selben zweidimensionalen Tal. Jede Entwurfsentscheidung bei einem modernen Optimierer zielt auf eines dieser Hindernisse. Dafür gibt es drei Ansatzpunkte:
@@ -49,7 +49,7 @@ Optimierungsalgorithmen: Geometrie, Stochastik und Skalierung<br>**schlechte Kon
 
 <!--en:550499f4-->
 - **Hindernis 2 – Gradientenrauschen bei Minibatches ($\operatorname{tr}(\boldsymbol{\Sigma})/b$):**
-  - Beim Sampling von $b$ Beispielen bleiben die Iterierten bei konstanter Lernrate in einer stationären **Rauschkugel** mit Varianz $\eta\sigma^2 / (2\lambda b)$.
+  - Beim Sampling von $b$ Beispielen bleiben die Iterierten bei konstanter Lernrate in einer stationären **Kugel um das Minimum** mit Varianz $\eta\sigma^2 / (2\lambda b)$.
 
 <!--en:26dd0777-->
 - **These des Kapitels:** Jede Stellgröße eines modernen Optimierers setzt bei einem dieser beiden Engpässe an.
@@ -95,7 +95,7 @@ Optimierungsalgorithmen: Geometrie, Stochastik und Skalierung<br>**schlechte Kon
 
 <!--en:6dc634f1-->
 - **Grundlagen und Vergleichstests (§§{sec_gd}–§{num:sec_test_models}):**
-  - Stabilität $\eta < 2/\lambda_{\max}$, Stabilitätsgrenze $\lambda_{\max} \approx 2/\eta$, Rauschkugel $\frac{\eta\sigma^2}{2\lambda b}$, Vergleichswerte aus Häufigkeiten und $3\times$-Schwellenwerte für Läufe mit verschiedenen Zufallsstartwerten
+  - Stabilität $\eta < 2/\lambda_{\max}$, Rand der Stabilität $\lambda_{\max} \approx 2/\eta$, Kugel um das Minimum $\frac{\eta\sigma^2}{2\lambda b}$, Vergleichswerte aus Häufigkeiten und $3\times$-Schwellenwerte für Läufe mit verschiedenen Zufallsstartwerten
 
 <!--en:46a6adb8-->
 - **Vorkonditionierte Richtungen (§§{sec_momentum}–§{num:sec_muon}):**
@@ -117,7 +117,7 @@ Optimierungsalgorithmen: Geometrie, Stochastik und Skalierung<br>**schlechte Kon
 
 <!--en:3da22afa-->
 - **Weiterführende Themen zur Skalierung und zu Matrixverfahren (§{sec_muon}, §{sec_scaling}):**
-  - **§{sec_muon} (Muon)** behandelt den steilsten Abstieg bezüglich der Spektralnorm mithilfe von Newton-Schulz-Polynomen. **§{sec_scaling} (Skalierung)** zeigt, wie sich Lernraten mittels $\mu\text{P}$ ohne erneute Abstimmung auf andere Netzbreiten übertragen lassen.
+  - **§{sec_muon} (Muon)** behandelt den steilsten Abstieg bezüglich der Spektralnorm mithilfe von Newton-Schulz-Polynomen. **§{sec_scaling} (Skalierung auf größere Modelle)** zeigt, wie sich Lernraten mittels $\mu\text{P}$ ohne erneute Abstimmung auf andere Netzbreiten übertragen lassen.
 
 <!--en:5b1bf5f3-->
 - **Ausblick und Beweise:**
@@ -125,4 +125,4 @@ Optimierungsalgorithmen: Geometrie, Stochastik und Skalierung<br>**schlechte Kon
   - Kurze Herleitungen, die bei der Wahl der Hyperparameter helfen, stehen direkt im Text. Vollständige Konvergenzbeweise und die konvexe Analysis finden sich in **Kapitel §{num:chap_mdl-optimization} (*Mathematik für Deep Learning: Optimierung*)**.
 
 <!--en:f508964c-->
-**Als Nächstes (§{sec_gd} Verlustlandschaften und Gradientenabstieg):** Wie die richtungsabhängige Krümmung und die Konditionszahl $\kappa = \lambda_{\max}/\lambda_{\min}$ die größte stabile Schrittweite und die Stabilitätsgrenze bestimmen.
+**Als Nächstes (§{sec_gd} Optimierungslandschaften und Gradientenabstieg):** Wie die richtungsabhängige Krümmung und die Konditionszahl $\kappa = \lambda_{\max}/\lambda_{\min}$ die größte stabile Schrittweite und den Rand der Stabilität bestimmen.

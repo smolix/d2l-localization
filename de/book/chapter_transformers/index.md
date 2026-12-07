@@ -14,7 +14,7 @@ Die Aufgaben reichen über die kausale Textgenerierung hinaus. In :numref:`sec_t
 Zum Schluss wenden wir uns der Skalierung und der bedingten Berechnung (conditional computation) zu. In :numref:`sec_scaling-laws` zählen wir die Parameter ($N \approx 12 L d^2$) und die FLOPs für das Training ($C \approx 6 N D$). Wir trainieren 15 Modelle in einem Versuchsraster. Mit den veröffentlichten Anpassungen der Chinchilla-Potenzgesetze :cite:`kaplan2020scaling,hoffmann2022training` zeichnen wir die IsoFLOP-Kurven und stellen die rechenoptimale Aufteilung des Budgets dar. Wir erklären, warum die Inferenzkosten über die gesamte Nutzungsdauer beim heutigen Pre-Training für kleinere Modelle sprechen, die mit weit mehr Token pro Parameter trainiert werden, als das Chinchilla-Verhältnis vorsieht. In :numref:`sec_moe` entkoppeln wir die Zahl der gespeicherten Parameter von den FLOPs pro Token. Dazu ersetzen wir das dichte Feedforward-Netz durch eine Gruppe von Experten, aus denen ein Router für jedes Token auswählt :cite:`Shazeer.Mirhoseini.Maziarz.ea.2017,fedus2022switch`. Für den Lastausgleich vergleichen wir einen Hilfsverlust mit einer Regelung des Router-Bias, die ohne Hilfsverlust auskommt :cite:`Wang.Gao.Zeng.ea.2024`. In :numref:`sec_transformers-further-reading` geben wir einen Überblick über Erweiterungen, von der Platzierung der Normalisierung über latente Attention bis zur spekulativen Dekodierung.
 
 <!--en:e6c857bf-->
-Transformer vom einzelnen Block bis zu heutigen Spitzenarchitekturen<br>**Residualstrom · Pre-Norm & SwiGLU · GPT · KV-Cache & Roofline · Encoder & ViT · Skalierungsgesetze · Mixture of Experts**
+Transformer vom einzelnen Block bis zu heutigen Spitzenarchitekturen<br>**Residualstrom · Pre-Norm und SwiGLU · GPT · KV-Cache und Roofline · Encoder und ViT · Skalierungsgesetze · Mixture of Experts**
 
 <!--en:296b0aa1-->
 ::: {.slide title="Warum Attention allein nicht ausreicht"}
@@ -35,7 +35,7 @@ Transformer vom einzelnen Block bis zu heutigen Spitzenarchitekturen<br>**Residu
 [Architekturen im Überblick]{.kicker}
 
 <!--en:253ff008-->
-- **1. Aufbauen und trainieren (§§{sec_transformer-block}–§{num:sec_gpt}):** Pre-Norm, `RMSNorm`, `QK-Norm`, Skalierung mit $1/\sqrt{2L}$, `SwiGLU` und Pre-Training eines GPT-Modells, das nur aus einem Decoder besteht.
+- **1. Aufbauen und trainieren (§§{sec_transformer-block}–§{num:sec_gpt}):** Pre-Norm, `RMSNorm`, `QK-Norm`, Skalierung mit $1/\sqrt{2L}$, `SwiGLU` und Pre-Training eines GPT-Modells mit reinem Decoder.
 
 <!--en:af465b30-->
 - **2. Für die Inferenz bereitstellen und komprimieren (§{sec_kv-cache}):** KV-Cache, Roofline-Analyse, GQA, MLA mit niedrigem Rang und Attention-Sinks.
@@ -50,19 +50,19 @@ Transformer vom einzelnen Block bis zu heutigen Spitzenarchitekturen<br>**Residu
 [Durchgehende Beispiele]{.kicker}
 
 <!--en:b30403f7-->
-- Jeden Architekturbaustein prüfen wir an reproduzierbaren Modellen. Auf einer einzelnen GPU dauert das Training oder die Leistungsmessung nur Minuten.
+- Jeder Architekturbaustein wird an reproduzierbaren Modellen überprüft. Auf einer einzelnen GPU dauert das Training oder die Leistungsmessung nur Minuten.
 
 <!--en:f8ebc089-->
 - **Validierung von Anfang bis Ende:** Von der Prüfung der Initialisierung bei 32 Schichten und dem Pre-Training auf Byteebene mit WikiText-103 bis zu Roofline-Messungen auf der RTX 4090, einem Versuchsraster mit 15 Modellen und MoE-Routing mit 8 Experten.
 
 <!--en:9913bfa1-->
-::: {.slide title="Vom Transformer aus dem Jahr 2017 zum heutigen Bauplan"}
+::: {.slide title="Vom Transformer aus dem Jahr 2017 zur modernen Architektur"}
 
 <!--en:688e3215-->
-[Der heutige Bauplan]{.kicker}
+[Die moderne Architektur]{.kicker}
 
 <!--en:aeced3fa-->
-- Alle Modelle dieses Kapitels erzeugen wir mit demselben parametrisierbaren Konstruktor. Seine Voreinstellungen entsprechen denen führender großer Sprachmodelle mit offenen Gewichten (`RMSNorm`, `RoPE`, `SwiGLU`, GQA/MLA, MoE).
+- Alle Modelle dieses Kapitels entstehen aus demselben parametrisierbaren Konstruktor. Seine Voreinstellungen entsprechen denen führender großer Sprachmodelle mit offenen Gewichten (`RMSNorm`, `RoPE`, `SwiGLU`, GQA/MLA, MoE).
 
 <!--en:b3f79a21-->
 - **Als Nächstes (§{sec_transformer-block} Der Transformer-Block):** Wie die Anordnung der Normalisierung bei Pre-Norm, `RMSNorm`, `QK-Norm` und `SwiGLU` den Kollaps der Tokenrepräsentationen verhindern und die Gradienten über die Schichten hinweg stabil halten.

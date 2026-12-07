@@ -104,13 +104,13 @@ Beide Rechnungen stimmen überein, und das Verhältnis aufeinanderfolgender Fehl
 Dasselbe Verfahren eignet sich für andere Funktionen einer diagonalisierbaren Matrix. Ist kein Eigenwert null, gilt $\mathbf A^{-1}=\mathbf V\boldsymbol\Lambda^{-1}\mathbf V^{-1}$. Wir bilden dazu den Kehrwert jedes Eigenwerts auf der Diagonale. Analog erhalten wir das Matrixexponential $e^{\mathbf A t}=\mathbf V e^{\boldsymbol\Lambda t}\mathbf V^{-1}$, indem wir die Exponentialfunktion auf jeden Eigenwert mit dem Zeitfaktor anwenden. Es liefert die Lösung der linearen Differentialgleichung $\dot{\mathbf x}=\mathbf A\mathbf x$. Einzelheiten behandelt :numref:`sec_mdl-odes-solvers`.
 
 <!--en:c69ce60d-->
-**Ähnlichkeit.** Die Eigenwertzerlegung zeigt, dass $\mathbf P$ und $\boldsymbol\Lambda$ dieselbe lineare Abbildung in zwei verschiedenen Basen darstellen. Allgemein heißen zwei Matrizen *ähnlich*, wenn $\mathbf A'=\mathbf B\mathbf A\mathbf B^{-1}$ für eine invertierbare Matrix $\mathbf B$ gilt. Der folgende Satz bestätigt, dass ein Basiswechsel die Eigenwerte einer Matrix erhält. Er beruht auf der Multiplikativität der Determinante aus :numref:`sec_mdl-linear-maps`,
+**Ähnlichkeit.** Die Eigenwertzerlegung zeigt, dass $\mathbf P$ und $\boldsymbol\Lambda$ dieselbe lineare Abbildung in zwei verschiedenen Basen darstellen. Allgemein heißen zwei Matrizen *ähnlich*, wenn $\mathbf A'=\mathbf B\mathbf A\mathbf B^{-1}$ für eine invertierbare Matrix $\mathbf B$ gilt. Die folgende Proposition bestätigt, dass ein Basiswechsel die Eigenwerte einer Matrix erhält. Er beruht auf der Multiplikativität der Determinante aus :numref:`sec_mdl-linear-maps`,
 
 <!--en:cb744fdd-->
 woraus insbesondere $\det(\mathbf B^{-1})=1/\det\mathbf B$ folgt, wenn wir $\mathbf B\mathbf B^{-1}=\mathbf I$ einsetzen.
 
 <!--en:1b5c7c3c-->
-**Satz (ähnliche Matrizen haben dasselbe charakteristische Polynom).** *Für jede quadratische Matrix $\mathbf A$ und jede invertierbare Matrix $\mathbf B$ gilt*
+**Proposition (ähnliche Matrizen haben dasselbe charakteristische Polynom).** *Für jede quadratische Matrix $\mathbf A$ und jede invertierbare Matrix $\mathbf B$ gilt*
 
 <!--en:8d49e44c-->
 **Beweis.** Wir schreiben $\lambda\mathbf I=\mathbf B(\lambda\mathbf I)\mathbf B^{-1}$ und klammern $\mathbf B$ und $\mathbf B^{-1}$ aus: $\det(\mathbf B\mathbf A\mathbf B^{-1}-\lambda\mathbf I)
@@ -146,7 +146,7 @@ Schließlich entspricht der Rang einer diagonalisierbaren Matrix der Anzahl ihre
 Die Matrix der Nutzerin hatte zwei verschiedene Eigenwerte und lieferte zwei linear unabhängige Eigenvektoren. Das ist kein Zufall: Eigenvektoren zu verschiedenen Eigenwerten sind stets linear unabhängig.
 
 <!--en:eee4e989-->
-**Satz (Eigenvektoren zu verschiedenen Eigenwerten sind linear unabhängig).** *Eigenvektoren zu paarweise verschiedenen Eigenwerten sind linear unabhängig. Insbesondere ist jede $n\times n$-Matrix mit $n$ verschiedenen Eigenwerten diagonalisierbar.*
+**Proposition (Eigenvektoren zu verschiedenen Eigenwerten sind linear unabhängig).** *Eigenvektoren zu paarweise verschiedenen Eigenwerten sind linear unabhängig. Insbesondere ist jede $n\times n$-Matrix mit $n$ verschiedenen Eigenwerten diagonalisierbar.*
 
 <!--en:9d7aed42-->
 **Beweis.** Nehmen wir zum Widerspruch an, einige Eigenvektoren $\mathbf{v}_1,\ldots,\mathbf{v}_m$ zu verschiedenen Eigenwerten $\lambda_1,\ldots,\lambda_m$ seien linear abhängig. Unter allen nichttrivialen Linearkombinationen, die null ergeben, wählen wir eine mit möglichst wenigen von null verschiedenen Koeffizienten, $\sum_{i=1}^{m} c_i\mathbf{v}_i = \mathbf 0$. Bei Bedarf nummerieren wir so um, dass $c_m\neq0$ gilt. Mindestens zwei Koeffizienten müssen von null verschieden sein, denn aus $c_m\mathbf{v}_m=\mathbf 0$ allein würde $\mathbf{v}_m=\mathbf 0$ folgen. Wir wenden nun $\mathbf{A}$ auf die Gleichung an und subtrahieren das $\lambda_m$-Fache der ursprünglichen Gleichung:
@@ -158,7 +158,7 @@ Der Term mit $\mathbf{v}_m$ fällt weg. Die verbleibende Gleichung enthält weni
 Bei mehrfachen Eigenwerten müssen wir zwei Vielfachheiten unterscheiden. Die *algebraische Vielfachheit* (algebraic multiplicity) eines Eigenwerts $\lambda$ gibt an, wie oft er als Nullstelle des charakteristischen Polynoms vorkommt. Wir bezeichnen sie mit $a(\lambda)$. Die Dimension seines Eigenraums, also die Anzahl der linear unabhängigen Eigenvektoren, die er beisteuert, heißt *geometrische Vielfachheit* (geometric multiplicity) $g(\lambda)$.
 
 <!--en:d92953d6-->
-**Satz.** *Für jeden Eigenwert $\lambda$ einer quadratischen Matrix gilt $1\le g(\lambda)\le a(\lambda)$.*
+**Proposition.** *Für jeden Eigenwert $\lambda$ einer quadratischen Matrix gilt $1\le g(\lambda)\le a(\lambda)$.*
 
 <!--en:39d7ac7d-->
 **Beweis.** Da $\mathbf A-\lambda\mathbf I$ singulär ist, besitzt diese Matrix einen nichttrivialen Nullraum. Daraus folgt $g\ge1$. Für die obere Schranke wählen wir eine Basis $\mathbf v_1,\ldots,\mathbf v_g$ des Eigenraums, ergänzen sie zu einer Basis von $\mathbb C^n$ und schreiben die Basisvektoren als Spalten von $\mathbf B$. Die ersten $g$ Spalten von $\mathbf A\mathbf B$ sind gerade $\lambda\mathbf v_1,\ldots,\lambda\mathbf v_g$. In der neuen Basis hat die Matrix daher obere Blockdreiecksform:
@@ -167,7 +167,7 @@ Bei mehrfachen Eigenwerten müssen wir zwei Vielfachheiten unterscheiden. Die *a
 Nach :eqref:`eq_mdl-similar-charpoly` besitzt diese Matrix dasselbe charakteristische Polynom $p$ wie $\mathbf A$. Wir bezeichnen die Polynomvariable mit $t$, da $\lambda$ nun den festen Eigenwert bezeichnet. Beim Subtrahieren von $t\mathbf I$ bleibt die obere Blockdreiecksform erhalten, mit den Diagonalblöcken $(\lambda-t)\mathbf I_g$ und $\mathbf Y-t\mathbf I$. Die Determinante einer oberen Blockdreiecksmatrix ist das Produkt der Determinanten ihrer Diagonalblöcke (:numref:`subsec_mdl-determinant-general`). Damit folgt $p(t)=(\lambda-t)^g\det(\mathbf Y-t\mathbf I)$. Also teilt $(\lambda-t)^g$ das charakteristische Polynom. Das bedeutet $a\ge g$. $\blacksquare$
 
 <!--en:3832abe5-->
-Ein Eigenwert kann weniger linear unabhängige Eigenvektoren liefern, als seine Vielfachheit als Nullstelle angibt, aber niemals mehr. Wählen wir für jeden Eigenraum eine Basis und fassen wir alle gewählten Vektoren zusammen. Gemeinsam sind sie linear unabhängig. Ergibt eine Linearkombination dieser Vektoren null, so gruppieren wir die Terme nach Eigenwert. Jede Gruppe ergibt entweder null oder einen Eigenvektor. Nach dem Satz über verschiedene Eigenwerte muss daher jede Gruppe null ergeben. Eine Matrix besitzt somit höchstens $\sum_\lambda g(\lambda)$ linear unabhängige Eigenvektoren. Über $\mathbb C$ summieren sich die algebraischen Vielfachheiten zu $n$, und es gilt $g(\lambda)\le a(\lambda)$ für jedes $\lambda$. Daraus folgt ein einfaches Kriterium: *Die Eigenvektoren von $\mathbf A$ spannen $\mathbb C^n$ genau dann auf, wenn $g(\lambda)=a(\lambda)$ für jeden komplexen Eigenwert $\lambda$ gilt.*
+Ein Eigenwert kann weniger linear unabhängige Eigenvektoren liefern, als seine Vielfachheit als Nullstelle angibt, aber niemals mehr. Wählen wir für jeden Eigenraum eine Basis und fassen wir alle gewählten Vektoren zusammen. Gemeinsam sind sie linear unabhängig. Ergibt eine Linearkombination dieser Vektoren null, so gruppieren wir die Terme nach Eigenwert. Jede Gruppe ergibt entweder null oder einen Eigenvektor. Nach der Proposition über verschiedene Eigenwerte muss daher jede Gruppe null ergeben. Eine Matrix besitzt somit höchstens $\sum_\lambda g(\lambda)$ linear unabhängige Eigenvektoren. Über $\mathbb C$ summieren sich die algebraischen Vielfachheiten zu $n$, und es gilt $g(\lambda)\le a(\lambda)$ für jedes $\lambda$. Daraus folgt ein einfaches Kriterium: *Die Eigenvektoren von $\mathbf A$ spannen $\mathbb C^n$ genau dann auf, wenn $g(\lambda)=a(\lambda)$ für jeden komplexen Eigenwert $\lambda$ gilt.*
 
 <!--en:510fa46a-->
 Damit eine reelle Matrix eine Basis aus *reellen* Eigenvektoren besitzt, müssen außerdem alle Eigenwerte reell sein. Die Drehung um $90^\circ$ mit der Matrix $\mathbf R_{90}=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ zeigt, warum diese zusätzliche Bedingung nötig ist. Ihre Eigenwerte $\pm i$ erfüllen jeweils $g=a=1$. Sie besitzt also eine vollständige komplexe Eigenbasis, aber keinen einzigen reellen Eigenvektor.
@@ -296,13 +296,13 @@ Kann die quadratische Form $\mathbf{x}^\top\mathbf{A}\mathbf{x}$ negative Werte 
 und *positiv definit* (positive definite, PD), geschrieben $\mathbf{A}\succ0$, wenn die Ungleichung für jeden von null verschiedenen Vektor $\mathbf{x}$ strikt gilt. Beispielsweise ist $\mathbf x^\top\mathbf S\mathbf x=2x_1^2+2x_1x_2+2x_2^2=x_1^2+x_2^2+(x_1+x_2)^2$ strikt positiv, sobald $\mathbf x\neq\mathbf 0$ gilt. Somit gilt $\mathbf S\succ0$. Dagegen ist $\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ weder PD noch PSD, denn $\mathbf e_2$ liefert den Wert $-1$. In höheren Dimensionen wird die quadratische Ergänzung von Hand schnell unpraktisch. Die Eigenwerte entscheiden die Frage für jede symmetrische Matrix.
 
 <!--en:159f020a-->
-**Satz (Definitheit anhand der Eigenwerte).** *Für eine symmetrische Matrix $\mathbf{A}$ gilt*
+**Proposition (Definitheit anhand der Eigenwerte).** *Für eine symmetrische Matrix $\mathbf{A}$ gilt*
 
 <!--en:0dbf8bc1-->
-**Beweis.** Nach dem Spektralsatz gilt $\mathbf{A}=\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$. Wir wechseln zu den Koordinaten $\mathbf{y}=\mathbf{V}^\top\mathbf{x}$ in der Eigenbasis. Dieser orthogonale Basiswechsel erhält die Längen. Damit folgt
+**Beweis.** Nach dem Spektralsatz gilt $\mathbf{A}=\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$. Wir wechseln zu den Koordinaten $\mathbf{y}=\mathbf{V}^\top\mathbf{x}$ bezüglich der Eigenvektoren. Dieser orthogonale Basiswechsel erhält die Längen. Damit folgt
 
 <!--en:fa60b274-->
-In der Eigenbasis ist die quadratische Form eine gewichtete Summe von Quadraten mit den Eigenwerten als Gewichten. Gilt für jeden Eigenwert $\lambda_i\ge0$, ist diese Summe nichtnegativ. Umgekehrt erhalten wir durch Einsetzen von $\mathbf{x}=\mathbf{v}_j$ die Beziehungen $\mathbf y=\mathbf e_j$ und $\mathbf{v}_j^\top\mathbf{A}\mathbf{v}_j=\lambda_j$. Daraus folgt $\lambda_j\ge0$. Für positive Definitheit gilt dasselbe Argument mit strikten Ungleichungen, da $\mathbf y\neq\mathbf 0$ gilt, sobald $\mathbf x\neq\mathbf 0$ ist. $\blacksquare$
+In den Koordinaten bezüglich der Eigenvektoren ist die quadratische Form eine gewichtete Summe von Quadraten mit den Eigenwerten als Gewichten. Gilt für jeden Eigenwert $\lambda_i\ge0$, ist diese Summe nichtnegativ. Umgekehrt erhalten wir durch Einsetzen von $\mathbf{x}=\mathbf{v}_j$ die Beziehungen $\mathbf y=\mathbf e_j$ und $\mathbf{v}_j^\top\mathbf{A}\mathbf{v}_j=\lambda_j$. Daraus folgt $\lambda_j\ge0$. Für positive Definitheit gilt dasselbe Argument mit strikten Ungleichungen, da $\mathbf y\neq\mathbf 0$ gilt, sobald $\mathbf x\neq\mathbf 0$ ist. $\blacksquare$
 
 <!--en:a8965fb8-->
 Prüfen wir :eqref:`eq_mdl-quadform` für $\mathbf S$ mit $\mathbf x=\mathbf e_1$. In der Eigenbasis lauten die Koordinaten $\mathbf y=\mathbf V^\top\mathbf e_1=(1/\sqrt2,1/\sqrt2)$. Die gewichtete Summe ergibt $3\cdot\tfrac12+1\cdot\tfrac12=2$, in Übereinstimmung mit $\mathbf e_1^\top\mathbf S\mathbf e_1=s_{11}$. Drei Folgerungen erklären, warum uns positive Definitheit im Deep Learning so häufig begegnet:
@@ -323,7 +323,7 @@ Positive Definitheit lässt sich auch mit einem schnellen Algorithmus prüfen, d
 Geometrisch bestimmen die Vorzeichen der Eigenwerte die Form der Fläche $z=\mathbf{x}^\top\mathbf{A}\mathbf{x}$ (:numref:`fig_mdl-la-psd`). Sind alle Eigenwerte positiv, entsteht eine Schüssel. Bei nichtnegativen Eigenwerten mit Nulleigenwerten entsteht eine Rinne, die in jeder Richtung zum Eigenwert null flach ist. Bei gemischten Vorzeichen entsteht ein Sattel.
 
 <!--en:0c0093ad-->
-![Die Fläche $z=\mathbf{x}^\top\mathbf{A}\mathbf{x}$ für drei Diagonalmatrizen. Die Vorzeichen der Eigenwerte bestimmen die Form: eine Schüssel, wenn alle $\lambda_i>0$ sind (positiv definit), eine Rinne, wenn ein Eigenwert $\lambda_i=0$ erfüllt (positiv semidefinit), und ein Sattel bei gemischten Vorzeichen (indefinit).](../img/mdl-la-psd.svg)
+![Die Fläche der quadratischen Form $z=\mathbf{x}^\top\mathbf{A}\mathbf{x}$ für drei Diagonalmatrizen. Die Vorzeichen der Eigenwerte bestimmen die Form: eine Schüssel, wenn alle $\lambda_i>0$ sind (positiv definit), eine Rinne, wenn ein Eigenwert $\lambda_i=0$ erfüllt (positiv semidefinit), und ein Sattel bei gemischten Vorzeichen (indefinit).](../img/mdl-la-psd.svg)
 
 <!--en:25f08722-->
 Die Rangbedingung für Gram-Matrizen können wir direkt an ihren Eigenwerten ablesen. Im Folgenden betrachten wir eine Matrix $\mathbf{X}$ mit mehr Zeilen als Spalten und linear unabhängigen Spalten. Für sie sollte $\mathbf X^\top\mathbf X$ positiv definit sein. Zum Vergleich betrachten wir eine Matrix, deren zweite Spalte das Doppelte der ersten ist. Sie sollte eine positiv semidefinite Gram-Matrix mit einem Eigenwert null liefern.
@@ -341,7 +341,7 @@ Mit der Identität :eqref:`eq_mdl-quadform` können wir mehr als Vorzeichen prü
 Er misst die quadratische Form bezogen auf das Quadrat der Länge. Ist $\mathbf{x}$ ein Eigenvektor, stimmt $R(\mathbf{x})$ mit seinem Eigenwert überein. In diesem Unterabschnitt ordnen wir die Eigenwerte nach ihrem vorzeichenbehafteten Wert, $\lambda_1\ge\cdots\ge\lambda_n$, und nicht nach ihrem Betrag.
 
 <!--en:b3fc5281-->
-**Satz (Rayleigh).** *Für eine symmetrische Matrix $\mathbf{A}$ mit Eigenwerten $\lambda_1\ge\cdots\ge\lambda_n$ gilt*
+**Proposition (Rayleigh).** *Für eine symmetrische Matrix $\mathbf{A}$ mit Eigenwerten $\lambda_1\ge\cdots\ge\lambda_n$ gilt*
 
 <!--en:5bc1af9b-->
 *wobei der Quotient an den zugehörigen Eigenvektoren sein Maximum beziehungsweise sein Minimum erreicht.*
@@ -413,7 +413,7 @@ In den Koordinaten ihrer Eigenbasis wirkt eine diagonalisierbare Matrix durch Mu
 1. [code] **Genauigkeit berechneter Eigenwerte.** ● Der Algorithmus hinter `np.linalg.eigvals` ist rückwärtsstabil. Er liefert die exakten Eigenwerte einer Matrix $\mathbf{A}+\mathbf{E}$, wobei $\|\mathbf{E}\|_2$ in der Größenordnung von $\epsilon_{\textrm{mach}}\|\mathbf{A}\|_2$ liegt. Bei doppelter Genauigkeit gilt $\epsilon_{\textrm{mach}}\approx2.2\times10^{-16}$ :cite:`Golub.Van-Loan.1996`. Eine kleine Störung kann einen defekten Eigenwert um eine gebrochene Potenz von $\varepsilon$ verschieben.
     1. Seien $\mathbf{e}_1,\ldots,\mathbf{e}_m$ die Standardbasisvektoren. Zeigen Sie, dass $\mathbf{J}_m(\lambda)+\varepsilon\,\mathbf{e}_m\mathbf{e}_1^\top$, also der Jordanblock mit dem Eintrag $\varepsilon$ links unten, die Eigenwerte $\lambda+\varepsilon^{1/m}\omega$ besitzt. Dabei durchläuft $\omega$ die $m$-ten Einheitswurzeln.
     1. Bilden Sie für $m=1,\ldots,4$ jeweils $\mathbf{Q}\mathbf{J}_m(2)\mathbf{Q}^\top$. Verwenden Sie dazu eine orthogonale Matrix $\mathbf{Q}$ aus der QR-Zerlegung einer gaußschen Zufallsmatrix. Bestimmen Sie für $20$ Ziehungen den Median von $\max_i|\hat\lambda_i-2|$ für die berechneten Eigenwerte $\hat\lambda_i$. Vergleichen Sie ihn mit $\epsilon_{\textrm{mach}}^{1/m}$. Wiederholen Sie den Versuch mit der symmetrischen Matrix $\mathbf{Q}(2\mathbf{I})\mathbf{Q}^\top$.
-    1. Seien $\mathbf{A}$ und $\mathbf{E}$ symmetrisch. Zeigen Sie mit dem Satz von Rayleigh aus :numref:`subsec_mdl-rayleigh`, dass $\lambda_{\max}(\mathbf{A}+\mathbf{E})\le\lambda_{\max}(\mathbf{A})+\|\mathbf{E}\|_2$ und $\lambda_{\min}(\mathbf{A}+\mathbf{E})\ge\lambda_{\min}(\mathbf{A})-\|\mathbf{E}\|_2$ gelten. Wie erklärt das das Ergebnis aus (b) im symmetrischen Fall?
+    1. Seien $\mathbf{A}$ und $\mathbf{E}$ symmetrisch. Zeigen Sie mit der Proposition zum Rayleigh-Quotienten aus :numref:`subsec_mdl-rayleigh`, dass $\lambda_{\max}(\mathbf{A}+\mathbf{E})\le\lambda_{\max}(\mathbf{A})+\|\mathbf{E}\|_2$ und $\lambda_{\min}(\mathbf{A}+\mathbf{E})\ge\lambda_{\min}(\mathbf{A})-\|\mathbf{E}\|_2$ gelten. Wie erklärt das das Ergebnis aus (b) im symmetrischen Fall?
     1. Beweisen Sie den Satz von Courant und Fischer, $\lambda_j=\max_{\dim U=j}\ \min_{\mathbf 0\neq\mathbf x\in U}R(\mathbf x)$, für symmetrisches $\mathbf A$ mit $\lambda_1\ge\cdots\ge\lambda_n$. Schneiden Sie für die obere Schranke den Unterraum $U$ mit $\operatorname{span}(\mathbf v_j,\ldots,\mathbf v_n)$. Letzterer hat die Dimension $n-j+1$, sodass der Schnitt mindestens eine Gerade enthält. Wählen Sie für die untere Schranke $U=\operatorname{span}(\mathbf v_1,\ldots,\mathbf v_j)$. Leiten Sie daraus die Weyl-Ungleichung $|\lambda_j(\mathbf A+\mathbf E)-\lambda_j(\mathbf A)|\le\|\mathbf E\|_2$ für jedes $j$ ab. Damit erweitern Sie (c) auf alle Eigenwerte.
    :exlabel:`ex_mdl-eigendecomposition-computed-eigenvalue-accuracy`
 
@@ -431,16 +431,16 @@ In den Koordinaten ihrer Eigenbasis wirkt eine diagonalisierbare Matrix durch Mu
    :exlabel:`ex_mdl-eigendecomposition-spiked-covariance`
 
 <!--en:74216e99-->
-[Diskussionen](https://d2l.discourse.group/t/411)
+[Diskussion](https://d2l.discourse.group/t/411)
 
 <!--en:91071da4-->
-[Diskussionen](https://d2l.discourse.group/t/1086)
+[Diskussion](https://d2l.discourse.group/t/1086)
 
 <!--en:d25e7816-->
-[Diskussionen](https://d2l.discourse.group/t/1087)
+[Diskussion](https://d2l.discourse.group/t/1087)
 
 <!--en:d25e7816-2-->
-[Diskussionen](https://d2l.discourse.group/t/1087)
+[Diskussion](https://d2l.discourse.group/t/1087)
 
 <!--en:0ad021f7-->
 Eigenwertzerlegungen<br>**Eigenvektoren · Diagonalisierung und Matrixpotenzen · defekte und komplexe Spektren · Spektralsatz · quadratische Formen**

@@ -2,7 +2,7 @@
 # Residualnetze
 
 <!--en:d871a8ba-->
-Bislang ging auf ImageNet größere Tiefe stets mit höherer Genauigkeit einher, von den 8 Schichten in AlexNet bis zu den 22 in GoogLeNet. Mit der Batchnormalisierung (:numref:`sec_batch_norm`) schien auch das letzte Hindernis für noch tiefere Netze überwunden. Man würde also erwarten, dass jede weitere Schicht den Trainingsfehler weiter senkt, zumindest bis eine Überanpassung (overfitting) einsetzt. Um diese Vermutung zu prüfen, trainierten :citet:`He.Zhang.Ren.ea.2016` immer tiefere *unverzweigte* Netze nach dem Vorbild von VGG, in denen auf jede Faltung (convolution) Batchnormalisierung und ReLU folgen. Sie beobachteten das genaue Gegenteil. Auf CIFAR-10 hatte ein unverzweigtes Netz mit 56 Schichten am Ende einen deutlich höheren *Trainingsfehler* als eines mit 20 Schichten. Da das tiefere Netz sogar den Trainingsdatensatz schlechter abbildet, liegt die Ursache dieses *Degradationsproblems* (degradation problem) bei der Optimierung. Überanpassung scheidet aus. Das ist erstaunlich: Das Netz mit 56 Schichten könnte die Lösung des Netzes mit 20 Schichten übernehmen und die übrigen 36 Schichten als Identitätsabbildung wählen. Damit wäre sein Trainingsverlust mindestens ebenso niedrig. Warum findet der stochastische Gradientenabstieg (stochastic gradient descent, SGD) eine solche Lösung nicht? Wie können wir den Baustein so umgestalten, dass dies gelingt?
+Bislang ging auf ImageNet größere Tiefe stets mit höherer Genauigkeit einher, von den 8 Schichten in AlexNet bis zu den 22 in GoogLeNet. Mit der Batchnormalisierung (:numref:`sec_batch_norm`) schien auch das letzte Hindernis für noch tiefere Netze überwunden. Man würde also erwarten, dass jede weitere Schicht den Trainingsfehler weiter senkt, zumindest bis eine Überanpassung einsetzt. Um diese Vermutung zu prüfen, trainierten :citet:`He.Zhang.Ren.ea.2016` immer tiefere *unverzweigte* Netze nach dem Vorbild von VGG, in denen auf jede Faltung Batchnormalisierung und ReLU folgen. Sie beobachteten das genaue Gegenteil. Auf CIFAR-10 hatte ein unverzweigtes Netz mit 56 Schichten am Ende einen deutlich höheren *Trainingsfehler* als eines mit 20 Schichten. Da das tiefere Netz sogar den Trainingsdatensatz schlechter abbildet, liegt die Ursache dieses *Degradationsproblems* (degradation problem) bei der Optimierung. Überanpassung scheidet aus. Das ist erstaunlich: Das Netz mit 56 Schichten könnte die Lösung des Netzes mit 20 Schichten übernehmen und die übrigen 36 Schichten als Identitätsabbildung wählen. Damit wäre sein Trainingsverlust mindestens ebenso niedrig. Warum findet der stochastische Gradientenabstieg (SGD) eine solche Lösung nicht? Wie können wir den Baustein so umgestalten, dass dies gelingt?
 
 <!--en:9a2a4300-->
 *Residualnetze* (residual networks, ResNets) lösen das Paradox durch eine überraschend einfache Umparametrisierung. Ein Residualblock muss die Transformation von der Eingabe zur Ausgabe nicht vollständig neu lernen. Er addiert eine gelernte Korrektur zur Eingabe. Sobald die Korrektur null ist, ergibt sich die Identitätsabbildung. Diese eine Sprungverbindung (shortcut) ermöglichte bislang unerreichte Tiefen. Auf ImageNet blieb ein unverzweigtes Netz mit 34 Schichten hinter einem mit 18 Schichten zurück. Ein ResNet mit 34 Schichten dagegen übertraf sein Gegenstück mit 18 Schichten um fast drei Prozentpunkte. ResNets mit 152 Schichten gewannen 2015 den ImageNet-Wettbewerb.
@@ -155,7 +155,7 @@ Was „breiter bei gleichem Aufwand“ in Zahlen bedeutet, zeigt der Vergleich e
 ![Im ResNeXt-Block liegt eine gruppierte $3 \times 3$-Faltung mit $\mathit{g}$ Gruppen zwischen zwei $1 \times 1$-Faltungen, die Informationen über die Gruppen hinweg mischen. Der gezeigte Block hat $\mathit{c} = 256$ Kanäle, $\mathit{b} = 128$ Kanäle im Flaschenhals und $\mathit{g} = 32$ Gruppen zu je vier Kanälen.](../img/arch-resnext-block.svg)
 
 <!--en:f08337d9-->
-Im folgenden Code erhält `ResNeXtBlock` als Argumente die Ausgabebreite `num_channels` ($c$), die Gruppenanzahl `groups` ($g$) und das Breitenverhältnis des Flaschenhalses `bot_mul` ($b/c$). Wie bei `Residual` halbiert `strides=2` sowohl Höhe als auch Breite und aktiviert automatisch die $1 \times 1$-Projektion in der Sprungverbindung.
+Im folgenden Code erhält `ResNeXtBlock` als Argumente die Ausgabebreite `num_channels` ($c$), die Gruppenanzahl `groups` ($g$) und das Flaschenhalsverhältnis `bot_mul` ($b/c$). Wie bei `Residual` halbiert `strides=2` sowohl Höhe als auch Breite und aktiviert automatisch die $1 \times 1$-Projektion in der Sprungverbindung.
 
 <!--en:ce969008-->
 Prüfen wir, ob ein Block mit 32 Kanälen, 16 Gruppen und `bot_mul=1` die Form seines Eingabetensors beibehält.
@@ -173,13 +173,13 @@ Dabei bezeichnet $[\cdot, \cdot]$ die Verkettung entlang der Kanalachse. Alle We
 ![Ein dichter Block mit zwei Schichten und Wachstumsrate 32. Jede Schicht hängt ihre 32 Ausgabekanäle an die Eingabe an. Aus 64 Eingabekanälen werden so zunächst 96 und dann 128 Kanäle. Jede Schicht erhält die Ausgaben aller vorangegangenen Schichten.](../img/arch-densenet-block.svg)
 
 <!--en:faec3e00-->
-Für jede Faltung im dichten Block gilt die Reihenfolge der Präaktivierung (Batchnormalisierung $\to$ ReLU $\to$ Faltung ohne Bias). In den Übungen unten untersuchen wir diese Reihenfolge für ResNet. Die Anzahl neuer Kanäle, die jede Schicht anhängt (32 in :numref:`fig_densenet_block`), heißt *Wachstumsrate* (growth rate). Da die Kanalzahl in jedem dichten Block linear wächst, fügt DenseNet zwischen aufeinanderfolgenden Blöcken eine *Übergangsschicht* (transition layer) ein. Eine $1 \times 1$-Faltung verringert darin die Kanalzahl, und Average-Pooling mit Stride 2 halbiert Höhe und Breite. Ein vollständiges DenseNet enthält entsprechend den vier Stufen von ResNet-18 vier dichte Blöcke mit Übergangsschichten dazwischen. In Aufgabe :exref:`ex_resnet-densenet` bauen und trainieren wir ein solches Netz.
+Für jede Faltung im dichten Block gilt die Reihenfolge der Präaktivierung (Batchnormalisierung $\to$ ReLU $\to$ Faltung ohne Bias). In den Übungen unten untersuchen wir diese Reihenfolge für ResNet. Die Anzahl neuer Kanäle, die jede Schicht anhängt (32 in :numref:`fig_densenet_block`), heißt *Wachstumsrate* (growth rate). Da die Kanalzahl in jedem dichten Block linear wächst, fügt DenseNet zwischen aufeinanderfolgenden Blöcken eine *Übergangsschicht* (transition layer) ein. Eine $1 \times 1$-Faltung verringert darin die Kanalzahl, und Average-Pooling mit Stride 2 halbiert Höhe und Breite. Ein vollständiges DenseNet enthält entsprechend den vier Stufen von ResNet-18 vier dichte Blöcke mit Übergangsschichten dazwischen. In Übung :exref:`ex_resnet-densenet` bauen und trainieren wir ein solches Netz.
 
 <!--en:4ef70d83-->
 DenseNet erreichte auf ImageNet mit weniger Parametern dieselbe Genauigkeit wie ResNet. Die Autoren führten diesen Erfolg darauf zurück, dass das Netz Merkmale vielfach wiederverwendet. Ein Nachteil in der Praxis ist jedoch der Aktivierungsspeicher. Zwar wächst die Zahl der *verschiedenen* Merkmalskarten linear mit der Blocktiefe, doch eine direkte Implementierung legt in jeder Schicht einen neuen, breiteren Tensor für die Verkettung und eine normalisierte Kopie an. Sie speichert beides für die Backpropagation. Dadurch steigt der Speicherbedarf *quadratisch* mit der Tiefe, sofern keine spezialisierte Implementierung die Zwischentensoren im Rückwärtsdurchlauf neu berechnet :cite:`pleiss2017memory`. Additive Residualverbindungen vermeiden diesen zusätzlichen Speicherbedarf vollständig. Das ist ein wesentlicher Grund dafür, dass additive Skip-Verbindungen im gesamten Deep Learning zum Standard wurden.
 
 <!--en:c29e608b-->
-Skip-Verbindungen mit Verkettung sind jedoch für eine bedeutende Architekturfamilie zentral: das *U-Net* :cite:`Ronneberger.Fischer.Brox.2015` zur Bildsegmentierung. Es verringert die Auflösung des Bildes stufenweise und erhöht sie anschließend wieder bis zur vollen Auflösung. Jede hochskalierte Merkmalskarte verkettet es mit der passenden hochaufgelösten Karte aus dem Encoder-Pfad. Die Verkettung findet nur einmal pro Auflösungsstufe statt. Dadurch bleibt der Speicherbedarf gering. Dieselbe U-Net-Grundarchitektur diente später als Basis für moderne Diffusionsmodelle für Bilder (:numref:`sec_diffusion-images`).
+Skip-Verbindungen mit Verkettung sind jedoch für eine bedeutende Architekturfamilie zentral: das *U-Net* :cite:`Ronneberger.Fischer.Brox.2015` zur Bildsegmentierung. Es verringert die Auflösung des Bildes stufenweise und erhöht sie anschließend wieder bis zur vollen Auflösung. Jede hochskalierte Merkmalskarte verkettet es mit der passenden hochaufgelösten Karte aus dem Encoder-Pfad. Verkettet wird nur einmal pro Auflösungsstufe. Dadurch bleibt der Speicherbedarf gering. Dieselbe U-Net-Grundarchitektur diente später als Basis für moderne Diffusionsmodelle für Bilder (:numref:`sec_diffusion-images`).
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -248,7 +248,7 @@ Residualnetze: ResNet, ResNeXt und DenseNet<br>**Degradationsparadox · geschach
 - **Tiefere unverzweigte Netze passen schlechter zu den Trainingsdaten:** Ein unverzweigtes CNN mit 56 Schichten erreicht einen höheren *Trainingsverlust* ($\approx 0.28$) als eines mit 20 Schichten ($0.20$). Überanpassung scheidet damit aus.
 
 <!--en:0abde548-->
-- **Konstruktiver Existenzbeweis:** Wir kopieren das Netz mit 20 Schichten und setzen die übrigen 36 Schichten auf die Identität $f(\mathbf{x}) = \mathbf{x}$. Damit existiert im tieferen Netz eine Lösung mit Verlust $\le 0.20$. SGD gelingt es jedoch nicht, $f(\mathbf{x}) = \mathbf{x}$ über unverzweigte nichtlineare Schichten hinweg anzunähern.
+- **Konstruktiver Existenzbeweis:** Kopiert man das Netz mit 20 Schichten und setzt die übrigen 36 Schichten auf die Identität $f(\mathbf{x}) = \mathbf{x}$, existiert im tieferen Netz eine Lösung mit Verlust $\le 0.20$. SGD gelingt es jedoch nicht, $f(\mathbf{x}) = \mathbf{x}$ über unverzweigte nichtlineare Schichten hinweg anzunähern.
 
 <!--en:312c253c-->
 ::: {.slide title="Geschachtelte Funktionenklassen garantieren monotone Verbesserung"}
@@ -257,10 +257,10 @@ Residualnetze: ResNet, ResNeXt und DenseNet<br>**Degradationsparadox · geschach
 [Theoretische Einordnung]{.kicker}
 
 <!--en:d926bdde-->
-Betrachten wir eine Folge von Modellfamilien $\mathcal{F}_1, \mathcal{F}_2, \ldots, \mathcal{F}_K$, mit denen wir eine Zielabbildung $f^*$ annähern wollen:
+Gegeben sei eine Folge von Modellfamilien $\mathcal{F}_1, \mathcal{F}_2, \ldots, \mathcal{F}_K$ zur Annäherung einer Zielabbildung $f^*$:
 
 <!--en:148e4bc2-->
-- **Nicht geschachtelte Klassen ($\mathcal{F} \not\subseteq \mathcal{F}'$):** Erweitern wir eine Schicht, ohne die bisherigen Abbildungen zu erhalten, kann sich die gesamte Klasse von $f^*$ entfernen.
+- **Nicht geschachtelte Klassen ($\mathcal{F} \not\subseteq \mathcal{F}'$):** Eine Erweiterung einer Schicht, die bisherige Abbildungen nicht bewahrt, kann die gesamte Klasse von $f^*$ entfernen.
 
 <!--en:e5cc70df-->
 - **Geschachtelte Klassen ($\mathcal{F} \subseteq \mathcal{F}'$):** Der kleinstmögliche Verlust kann mit zunehmender Tiefe nur sinken oder gleich bleiben:
@@ -322,7 +322,7 @@ Der grundlegende `Residual`-Block von ResNet enthält zwei $3\times 3$-Faltungen
 [Implementierung]{.kicker}
 
 <!--en:7238f9e5-->
-Mit `use_1x1conv` oder `strides != 1` aktivieren wir die $1\times 1$-Projektion der Sprungverbindung aus `conv3` und `bn3`:
+Mit `use_1x1conv` oder `strides != 1` wird die $1\times 1$-Projektion der Sprungverbindung aus `conv3` und `bn3` aktiviert:
 
 <!--en:cb5c1623-->
 ::: {.slide title="Implementierung des Residualblocks: Faltungen" only="jax"}
@@ -331,7 +331,7 @@ Mit `use_1x1conv` oder `strides != 1` aktivieren wir die $1\times 1$-Projektion 
 [Implementierung]{.kicker}
 
 <!--en:7238f9e5-2-->
-Mit `use_1x1conv` oder `strides != 1` aktivieren wir die $1\times 1$-Projektion der Sprungverbindung aus `conv3` und `bn3`:
+Mit `use_1x1conv` oder `strides != 1` wird die $1\times 1$-Projektion der Sprungverbindung aus `conv3` und `bn3` aktiviert:
 
 <!--en:376dc88d-->
 ::: {.slide title="Implementierung des Residualblocks: Sprungverbindung und Vorwärtsdurchlauf" only="jax"}
@@ -349,13 +349,13 @@ Mit `use_1x1conv` oder `strides != 1` aktivieren wir die $1\times 1$-Projektion 
 [Reproduktion der Degradation]{.kicker}
 
 <!--en:a6240732-->
-Für den kontrollierten Versuch auf $28\times 28$ großen Fashion-MNIST-Bildern bauen wir `DeepNet` mit $6n+2$ Schichten: eine $3\times 3$-Faltung mit 16 Kanälen im Eingangsteil, drei Stufen mit je $n$ Blöcken bei 16, 32 und 64 Kanälen sowie ein linearer Kopf mit Pooling. Wir vergleichen `plain_block` und `Residual` für $n=3$ (20 Schichten) und $n=9$ (56 Schichten):
+Für den kontrollierten Versuch auf $28\times 28$ großen Fashion-MNIST-Bildern dient `DeepNet` mit $6n+2$ Schichten: eine $3\times 3$-Faltung mit 16 Kanälen im Eingangsteil, drei Stufen mit je $n$ Blöcken bei 16, 32 und 64 Kanälen sowie ein linearer Kopf mit Pooling. Verglichen werden `plain_block` und `Residual` für $n=3$ (20 Schichten) und $n=9$ (56 Schichten):
 
 <!--en:9489ec14-->
 - **Degradation in unverzweigten Netzen (Verlust: $56 > 20$):** Die Kurve für 56 Schichten (rot gestrichelt) liegt in jeder Epoche strikt *über* der für 20 Schichten (blau gestrichelt). Der Trainingsverlust beträgt am Ende **$0.25\text{--}0.30$ gegenüber $0.20$**.
 
 <!--en:4b933554-->
-- **Sprungverbindungen kehren die Reihenfolge um (Verlust: $56 < 20$):** Ohne einen einzigen zusätzlichen Parameter im Hauptzweig sinkt der Verlust des ResNets mit 56 Schichten (rot durchgezogen) auf **$0.15\text{--}0.17$** und liegt damit unter dem Verlust beider Modelle mit 20 Schichten ($\approx 0.19$).
+- **Sprungverbindungen kehren die Reihenfolge um (Verlust: $56 < 20$):** Ohne einen einzigen zusätzlichen Parameter im Residualzweig sinkt der Verlust des ResNets mit 56 Schichten (rot durchgezogen) auf **$0.15\text{--}0.17$** und liegt damit unter dem Verlust beider Modelle mit 20 Schichten ($\approx 0.19$).
 
 <!--en:bd41cc28-->
 ::: {.slide title="ResNet-18: Eingangsteil, vier Stufen und Kopf mit Pooling"}
@@ -406,10 +406,10 @@ Dank der Batchnormalisierung nach jeder Faltung trainiert ResNet-18 zuverlässig
 [ResNeXt und Mächtigkeit]{.kicker}
 
 <!--en:fb7cd37a-->
-Verdoppeln wir die Kanalzahl, vervierfacht sich der Aufwand einer dichten Faltung ($c_{\textrm{i}} c_{\textrm{o}} k^2$). *ResNeXt* (Xie et al., 2017) verbreitert den internen Flaschenhals bei gleichem Aufwand. Dazu zerlegt es die $3\times 3$-Faltung in $g$ unabhängige Gruppen (*Mächtigkeit*):
+Eine Verdopplung der Kanalzahl vervierfacht den Aufwand einer dichten Faltung ($c_{\textrm{i}} c_{\textrm{o}} k^2$). *ResNeXt* (Xie et al., 2017) verbreitert den internen Flaschenhals bei gleichem Aufwand, indem es die $3\times 3$-Faltung in $g$ unabhängige Gruppen (*Mächtigkeit*) zerlegt:
 
 <!--en:63b8636d-->
-- **Ersparnis durch gruppierte $3\times 3$-Faltungen:** Teilen wir $b$ Kanäle im Flaschenhals in $g$ Gruppen zu je $b/g$ Kanälen auf, sinkt die Anzahl der $3\times 3$-Gewichte um den Faktor $g$ von $9b^2$ auf $9(b/g)^2 \cdot g = 9b^2/g$.
+- **Ersparnis durch gruppierte $3\times 3$-Faltungen:** Die Aufteilung von $b$ Kanälen im Flaschenhals auf $g$ Gruppen zu je $b/g$ Kanälen senkt die Anzahl der $3\times 3$-Gewichte um den Faktor $g$ von $9b^2$ auf $9(b/g)^2 \cdot g = 9b^2/g$.
 
 <!--en:dbeabe0f-->
 - **Alle Kanäle durch $1\times 1$-Faltungen mischen:** Die gruppierte $3\times 3$-Schicht liegt zwischen zwei dichten $1\times 1$-Faltungen ($c \to b$ und $b \to c$ mit insgesamt $2cb$ Gewichten). Dadurch tauschen die Gruppen in jedem Block Informationen aus.
@@ -468,7 +468,7 @@ Anstelle der Summe $\mathbf{x}_k = \mathbf{x}_{k-1} + g_k(\mathbf{x}_{k-1})$ ver
 - **Warum sich additive Sprungverbindungen durchgesetzt haben (Speicherbedarf):** Ein naiv implementiertes DenseNet reserviert einen neuen Puffer der Breite $c + (i-1)r$ für die Verkettung in jeder Schicht $i=1,\ldots,n$ und hält ihn für die Backpropagation vor. Das erfordert $\sum_{i=1}^n (c + (i-1)r) = nc + \frac{n(n-1)}{2}r = \Theta(n^2 r)$ Aktivierungsspeicher (z. B. $10{,}368$ Kanäle gegenüber $3{,}072$ bei ResNet für $n=24, c=64, r=32$).
 
 <!--en:939e954f-->
-::: {.slide title="ResNets mit Voraktivierung und Skip-Verbindungen im U-Net"}
+::: {.slide title="ResNets mit Präaktivierung und Skip-Verbindungen im U-Net"}
 
 <!--en:274d47c8-->
 [Varianten und Erweiterungen]{.kicker}
@@ -486,7 +486,7 @@ Anstelle der Summe $\mathbf{x}_k = \mathbf{x}_{k-1} + g_k(\mathbf{x}_{k-1})$ ver
 [Verständnisfragen]{.kicker}
 
 <!--en:475a3a2c-->
-Führen Sie die folgenden drei Berechnungen zum Netzentwurf durch:
+Berechnen Sie die folgenden drei Größen zum Netzentwurf:
 
 <!--en:2d7fb78f-->
 1. **Problem bei Sprungverbindungen mit Stride 2 (ResNet-D):** Ein `Residual`-Block mit Stride 2 verarbeitet eine $24\times 24$-Merkmalskarte. Darin ist `conv3` eine $1\times 1$-Faltung mit Stride 2. Welchen Anteil der $24\times 24$ Eingabepositionen liest `conv3` tatsächlich, und wie behebt ResNet-D das Problem?

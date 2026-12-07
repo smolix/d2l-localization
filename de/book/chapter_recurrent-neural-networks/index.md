@@ -23,7 +23,7 @@ Sequenzmodelle und rekurrente neuronale Netze<br>**Autoregression · Subwort-Tok
 [Motivation und Kernproblem]{.kicker}
 
 <!--en:25f13b36-->
-- **Unbegrenzter kausaler Kontext:** Um den 20 Wörter langen ersten Satz aus *The Time Machine* von H. G. Wells zu vervollständigen, müssen wir die neunzehn vorangehenden Wörter in ihrer genauen zeitlichen Reihenfolge berücksichtigen.
+- **Unbegrenzter kausaler Kontext:** Um den 20 Wörter langen ersten Satz aus *The Time Machine* von H. G. Wells zu vervollständigen, müssen die neunzehn vorangehenden Wörter in ihrer genauen zeitlichen Reihenfolge einfließen.
 
 <!--en:80079357-->
 - **Kombinatorische Explosion der Kontexte:** Für 20 aufeinanderfolgende Token aus einem Vokabular von 1024 Token gibt es $1024^{20} \approx 10^{60}$ mögliche Kontexte. Selbst bei Folgen aus nur 3 Wörtern ($n = 3$) kommen $87\%$ der Tripel aus den zurückgehaltenen Daten im Training nie vor.
@@ -38,13 +38,13 @@ Sequenzmodelle und rekurrente neuronale Netze<br>**Autoregression · Subwort-Tok
 [Aufbau der Architekturen]{.kicker}
 
 <!--en:4701a887-->
-- **Daten und Repräsentation (§§{sec_sequence}–§{num:sec_text-sequence}):** Wir formulieren die Autoregression mit der Kettenregel (Fenster von $m$ Schritten oder latenter Zustand $\mathbf{h}_t$). Wir zerlegen rohe UTF-8-Zeichenketten durch Vortokenisierung und Byte-Pair-Encoding (BPE) in Subwort-IDs.
+- **Daten und Repräsentation (§§{sec_sequence}–§{num:sec_text-sequence}):** Formulierung der Autoregression mit der Kettenregel (Fenster von $m$ Schritten oder latenter Zustand $\mathbf{h}_t$) sowie Zerlegung roher UTF-8-Zeichenketten durch Vortokenisierung und Byte-Pair-Encoding (BPE) in Subwort-IDs.
 
 <!--en:829fa6e4-->
-- **Probabilistische Bewertung und RNNs (§§{sec_language-model}–§{num:sec_rnn}):** Wir bewerten $n$-Gramme nach Kneser-Ney unabhängig vom Tokenizer in Bit pro Byte ($\textrm{bpb}$). Dann ersetzen wir die Häufigkeitstabellen durch eine rekurrente $\tanh$-Zelle mit geteilten Gewichten und stabilisieren sie durch globales Gradienten-Clipping.
+- **Probabilistische Bewertung und RNNs (§§{sec_language-model}–§{num:sec_rnn}):** Bewertung von $n$-Grammen nach Kneser-Ney unabhängig vom Tokenizer in Bit pro Byte ($\textrm{bpb}$), anschließend Übergang von Häufigkeitstabellen zu einer rekurrenten $\tanh$-Zelle mit geteilten Gewichten und globalem Gradienten-Clipping.
 
 <!--en:ce722e62-->
-- **Zuordnung von Fehlerbeiträgen und Dekodieren (§§{sec_bptt}–§{num:sec_decoding}):** Wir leiten die Backpropagation durch die Zeit (BPTT) her und erklären damit, warum Gradienten verschwinden oder explodieren. Wir vergleichen die Beam-Search mit Sampling aus abgeschnittenen Verteilungen ($\text{top-}k$, $\text{top-}p$, $\text{min-}p$).
+- **Zuordnung von Fehlerbeiträgen und Dekodierung (§§{sec_bptt}–§{num:sec_decoding}):** Herleitung der Backpropagation durch die Zeit (BPTT) zur Erklärung verschwindender und explodierender Gradienten sowie Vergleich der Beam-Search mit Sampling aus abgeschnittenen Verteilungen ($\text{top-}k$, $\text{top-}p$, $\text{min-}p$).
 
 <!--en:a94c4ee8-->
 ::: {.slide title="Quantitative Benchmarks für die gesamte Verarbeitungskette am Beispiel der Novelle von Wells"}
@@ -53,10 +53,10 @@ Sequenzmodelle und rekurrente neuronale Netze<br>**Autoregression · Subwort-Tok
 [Messergebnisse]{.kicker}
 
 <!--en:de6cf1d0-->
-- **Drift bei wiederholter Vorhersage und Subwort-Kompression (§§{sec_sequence}–§{num:sec_text-sequence}):** Ein lineares AR($4$)-Modell erzielt auf einer verrauschten Sinuskurve einen mittleren quadratischen Fehler von $0.05$ für 1 Schritt. Über 64 Schritte steigt er auf das Fünffache ($5\times$), also auf $0.25$. BPE-1024 komprimiert *The Time Machine* auf $2.72$ Byte pro Token, ohne ein einziges Token außerhalb des Vokabulars.
+- **Drift bei rekursiver Vorhersage und Subwort-Kompression (§§{sec_sequence}–§{num:sec_text-sequence}):** Ein lineares AR($4$)-Modell erzielt auf einer verrauschten Sinuskurve einen mittleren quadratischen Fehler von $0.05$ für 1 Schritt. Über 64 Schritte steigt er auf das Fünffache ($5\times$), also auf $0.25$. BPE-1024 komprimiert *The Time Machine* auf $2.72$ Byte pro Token, ohne ein einziges Token außerhalb des Vokabulars.
 
 <!--en:ae1ca8a4-->
-- **Häufigkeitsbasierte und neuronale Sprachmodelle (§§{sec_language-model}–§{num:sec_rnn}):** Kneser-Ney senkt die Perplexität von Worttrigrammen ($2{,}481 \to 300$) und erzielt mit BPE-1024 auf kleingeschriebenem Text $1.90$ bpb. Auf unverändertem Text erreicht `RNNLMScratch` (Zustand von $512$ Byte, $89\%$ der Parameter in den Vokabularschichten) mit Gradienten-Clipping $2.12$ bpb und liegt damit praktisch gleichauf mit einem Kneser-Ney-Trigrammmodell ($2.09$).
+- **Häufigkeitsbasierte und neuronale Sprachmodelle (§§{sec_language-model}–§{num:sec_rnn}):** Kneser-Ney senkt die Perplexität von Worttrigrammen ($2{,}481 \to 300$) und erzielt mit BPE-1024 auf kleingeschriebenem Text $1.90$ bpb. Auf unverändertem Text erreicht `RNNLMScratch` (Zustand von $512$ Byte, $89\%$ der Parameter in den Vokabularschichten) mit Gradienten-Clipping $2.12$ bpb und liegt damit praktisch gleichauf mit einem Trigrammmodell mit Kneser-Ney-Glättung ($2.09$).
 
 <!--en:fc45e067-->
 - **Reichweite des Gradienten und Texterzeugung (§§{sec_bptt}–§{num:sec_decoding}):** Trotz $\rho(\mathbf{W}_{\textrm{hh}}) \approx 1.80$ lässt die Kontraktion durch $\tanh'$ ($\approx 0.27$) die Gradienten auf unter $1\%$ sinken, und das innerhalb von $8$ Schritten. Mit Sampling aus abgeschnittenen Verteilungen erreicht `distinct-3` wieder $\approx 0.99$.
@@ -65,7 +65,7 @@ Sequenzmodelle und rekurrente neuronale Netze<br>**Autoregression · Subwort-Tok
 ::: {.slide title="Verständnisfragen zum Entwurf eines End-to-End-Sprachmodells"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:8c949491-->
 Prüfen Sie vor dem Einstieg in §{sec_sequence}, wie die Komponenten der Pipeline zur Sequenzmodellierung zusammenspielen:
@@ -89,7 +89,7 @@ Prüfen Sie vor dem Einstieg in §{sec_sequence}, wie die Komponenten der Pipeli
 2. **In beiden Fällen $512$ Byte:** Der Speicherbedarf beträgt $128 \times 4\text{ bytes} = 512\text{ bytes}$ pro Sequenz, unabhängig von ihrer Länge $T$. Bei jedem Schritt überschreibt $\mathbf{h}_t$ den Zustand $\mathbf{h}_{t-1}$ am selben Speicherort.
 
 <!--en:41617665-->
-3. **Exposure-Bias und Fehlerfortpflanzung bei wiederholter Vorhersage:** Beim Teacher-Forcing erhält das Modell stets die Präfixe $x_{<t}$ aus der Ground Truth. Bei der Texterzeugung gibt es die selbst gezogenen Token $\hat{x}_t$ als Eingabe zurück. Schon ein einzelnes sehr unwahrscheinliches Token am Rand der Verteilung oder ein deterministischer Zyklus führt den Zustand $\mathbf{h}_t$ aus der Trainingsverteilung heraus.
+3. **Exposure-Bias und Fehlerfortpflanzung bei rekursiver Vorhersage:** Beim Teacher-Forcing erhält das Modell stets die Präfixe $x_{<t}$ aus der Ground Truth. Bei der Texterzeugung gibt es die selbst gezogenen Token $\hat{x}_t$ als Eingabe zurück. Schon ein einzelnes sehr unwahrscheinliches Token am Rand der Verteilung oder ein deterministischer Zyklus führt den Zustand $\mathbf{h}_t$ aus der Trainingsverteilung heraus.
 
 <!--en:e6e88fe1-->
 ::: {.slide title="Die wichtigsten Schritte der Sequenzmodellierung"}
@@ -101,7 +101,7 @@ Prüfen Sie vor dem Einstieg in §{sec_sequence}, wie die Komponenten der Pipeli
 - **Universelle Subwörter und vergleichbare Bewertung (§§{sec_text-sequence}–§{num:sec_language-model}):** BPE auf Byteebene mit Vortokenisierung kommt ohne `<unk>`-Token aus und reserviert IDs oberhalb von $|\mathcal{V}_{\textrm{BPE}}|$ für spezielle Token. Bit pro Byte ($\textrm{bpb}$) liefern für jede Tokenisierung denselben Maßstab für die verlustfreie Kompression.
 
 <!--en:8f4729de-->
-- **Rekurrenz mit konstantem Speicherbedarf und BPTT (§§{sec_rnn}–§{num:sec_bptt}):** Mit denselben Gewichten aktualisieren wir den Zustand $\mathbf{H}_t \in \mathbb{R}^{b \times h}$ fester Größe in $O(1)$ pro Schritt. Verkürzte BPTT begrenzt den Speicherbedarf auf $O(T_0 bh)$. Das Begrenzen der globalen Norm verhindert, dass Gradientenschritte explodieren.
+- **Rekurrenz mit konstantem Speicherbedarf und BPTT (§§{sec_rnn}–§{num:sec_bptt}):** Geteilte Gewichte aktualisieren den Zustand $\mathbf{H}_t \in \mathbb{R}^{b \times h}$ fester Größe in $O(1)$ pro Schritt. Abgeschnittene BPTT begrenzt den Speicherbedarf auf $O(T_0 bh)$, und globales Gradienten-Clipping verhindert explodierende Aktualisierungsschritte.
 
 <!--en:c62b15e0-->
-- **Kontrolliertes autoregressives Dekodieren (§{sec_decoding}):** Bei Aufgaben mit Nebenbedingungen verwenden wir die längennormierte Beam-Search. Bei der freien Texterzeugung verhindert die Kombination aus Softmax-Temperatur und Abschneiden des Verteilungsrands mit $\text{top-}p / \text{min-}p$ Wiederholungsschleifen.
+- **Kontrollierte autoregressive Dekodierung (§{sec_decoding}):** Längennormalisierte Beam-Search eignet sich für eng umrissene Aufgaben, während bei der offenen Textgenerierung Temperaturskalierung und das Abschneiden des Randes mit $\text{top-}p / \text{min-}p$ Wiederholungsschleifen verhindern.

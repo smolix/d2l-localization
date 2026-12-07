@@ -62,7 +62,7 @@ Der Diskriminator maximiert $V(D)$. Der Generator beeinflusst nur den zweiten Te
 Bei fester Generatorverteilung $q$ lässt sich :eqref:`eq_gan_V` für jedes $x$ getrennt maximieren. An jedem Punkt $x$ lautet der Integrand $p(x) \log \sigma(D(x)) + q(x) \log \sigma(-D(x))$. Setzen wir $u = \sigma(D(x)) \in (0, 1)$, so können wir die streng konkave Funktion $p \log u + q \log(1-u)$ mithilfe der Bedingung erster Ordnung $p/u = q/(1-u)$ maximieren. Wir erhalten das eindeutige Optimum:
 
 <!--en:528a3953-->
-Der optimale Diskriminator liefert also die A-posteriori-Wahrscheinlichkeit nach Bayes $P(y = 1 \mid x)$. Sein Logit $D^\star(x)$ entspricht dem *logarithmierten Dichteverhältnis* (log density ratio) $\lambda(x) = \log \rho(x)$, wobei $\rho(x) = p(x)/q(x)$ gilt. Obwohl für $q(x)$ keine Dichte in geschlossener Form vorliegt, lässt sich $\log(p/q)$ durch binäre Klassifikation direkt aus Stichproben schätzen. Der logarithmische Verlust legt außerdem die additive Konstante von $D^\star$ eindeutig fest. Verschieben wir $D^\star$ um eine beliebige Konstante $b$ ungleich null, so sinkt $V$ strikt (Aufgabe :exref:`ex_gan-log-loss-game-identifies`). Somit gilt $D^\star(x) > 0$ genau dort, wo $p(x) > q(x)$ gilt.
+Der optimale Diskriminator liefert also die A-posteriori-Wahrscheinlichkeit nach Bayes $P(y = 1 \mid x)$. Sein Logit $D^\star(x)$ entspricht dem *logarithmierten Dichteverhältnis* (log density ratio) $\lambda(x) = \log \rho(x)$, wobei $\rho(x) = p(x)/q(x)$ gilt. Obwohl für $q(x)$ keine Dichte in geschlossener Form vorliegt, lässt sich $\log(p/q)$ durch binäre Klassifikation direkt aus Stichproben schätzen. Der logarithmische Verlust legt außerdem die additive Konstante von $D^\star$ eindeutig fest. Verschieben wir $D^\star$ um eine beliebige Konstante $b$ ungleich null, so sinkt $V$ strikt (Übung :exref:`ex_gan-log-loss-game-identifies`). Somit gilt $D^\star(x) > 0$ genau dort, wo $p(x) > q(x)$ gilt.
 
 <!--en:92e3c159-->
 Für zwei Gauß-Verteilungen $p = \mathcal{N}(0, 1)$ und $q = \mathcal{N}(\mu, 1)$ mit Einheitsvarianz ist das optimale Logit beispielsweise eine affine Funktion von $x$:
@@ -92,13 +92,13 @@ Demnach ist $\mathrm{JS}(p, q)$ gleich der gegenseitigen Information $I(x; y)$ z
 ### Disjunkte Träger und verschwindende Gradienten
 
 <!--en:ba7ee6ef-->
-Da $\mathrm{JS}(p, q)$ bei $\log 2$ in Sättigung geht, ist die Minimax-Zielfunktion konstant, sobald sich die Träger von $p$ und $q$ nicht überlappen. Sind etwa $p = \delta_0$ und $q_\theta = \delta_\theta$ Punktmassen auf $\mathbb{R}$, so gilt $\mathrm{JS}(p, q_\theta) = \log 2$ für jedes $\theta \neq 0$. Der Gradient bezüglich $\theta$ ist also null, unabhängig davon, wie nahe $\theta$ an $0$ liegt. Selbst wenn sich die Randbereiche der Verteilungen überlappen, wie bei $p = \mathcal{N}(0, 1)$ und $q = \mathcal{N}(\mu, 1)$, beträgt $\mathrm{JS}(p, q)$ bereits $0.11$, $0.34$ und $0.63$ Nat für $\mu = 1, 2, 4$. Bei $\mu = 8$ liegt der Wert weniger als $10^{-4}$ von $\log 2 \approx 0.6931$ entfernt. :numref:`fig_gan_js_saturation` zeigt den gesamten Verlauf. Die Kurve ist schon flach, lange bevor man die beiden Gauß-Verteilungen in einem formalen Sinne als überlappungsfrei bezeichnen könnte.
+Da $\mathrm{JS}(p, q)$ bei $\log 2$ in Sättigung geht, ist die Minimax-Zielfunktion konstant, sobald sich die Träger von $p$ und $q$ nicht überlappen. Sind etwa $p = \delta_0$ und $q_\theta = \delta_\theta$ Punktmassen auf $\mathbb{R}$, so gilt $\mathrm{JS}(p, q_\theta) = \log 2$ für jedes $\theta \neq 0$. Der Gradient nach $\theta$ ist also null, unabhängig davon, wie nahe $\theta$ an $0$ liegt. Selbst wenn sich die Randbereiche der Verteilungen überlappen, wie bei $p = \mathcal{N}(0, 1)$ und $q = \mathcal{N}(\mu, 1)$, beträgt $\mathrm{JS}(p, q)$ bereits $0.11$, $0.34$ und $0.63$ Nat für $\mu = 1, 2, 4$. Bei $\mu = 8$ liegt der Wert weniger als $10^{-4}$ von $\log 2 \approx 0.6931$ entfernt. :numref:`fig_gan_js_saturation` zeigt den gesamten Verlauf. Die Kurve ist schon flach, lange bevor man die beiden Gauß-Verteilungen in einem formalen Sinne als überlappungsfrei bezeichnen könnte.
 
 <!--en:c7f727a2-->
 ![Jensen-Shannon-Divergenz zwischen $p = \mathcal{N}(0, 1)$ und $q = \mathcal{N}(\mu, 1)$ als Funktion der Verschiebung $\mu$. Die Divergenz erreicht ihre Obergrenze $\log 2$ innerhalb weniger Standardabweichungen. Danach verläuft die Kurve flach und liefert dem Generator keinen Gradienten.](../img/mdl-gan-js-saturation.svg)
 
 <!--en:5a39a98c-->
-In hohen Dimensionen sind disjunkte Träger die Regel. Sowohl natürliche Bilder als auch die Ausgaben eines Generators $G: \mathbb{R}^{d_z} \to \mathbb{R}^{d_x}$ mit $d_z \ll d_x$ konzentrieren sich auf niedrigdimensionale Mannigfaltigkeiten, deren Schnittmenge typischerweise das Maß null hat :cite:`Arjovsky.Bottou.2017`. Trennt der Diskriminator sie perfekt, geht der Minimax-Wert in Sättigung.
+In hohen Dimensionen sind disjunkte Träger die Regel. Sowohl natürliche Bilder als auch die Ausgaben eines Generators $G: \mathbb{R}^{d_z} \to \mathbb{R}^{d_x}$ mit $d_z \ll d_x$ konzentrieren sich auf niedrigdimensionale Mannigfaltigkeiten, deren Schnittmenge in der Regel das Maß null hat :cite:`Arjovsky.Bottou.2017`. Trennt der Diskriminator sie perfekt, geht der Minimax-Wert in Sättigung.
 
 <!--en:b9cd5f81-->
 Die naheliegendste Abhilfe besteht darin, die Träger zur Überlappung zu bringen. Dazu addieren wir zu jedem echten und jedem generierten Beispiel unabhängiges gaußsches Rauschen mit Skalenparameter $s$, bevor der Diskriminator das Beispiel erhält. Er vergleicht dann zwei geglättete, überall positive Dichten. Für die obigen Punktmassen sind das $\mathcal{N}(0, s^2)$ und $\mathcal{N}(\theta, s^2)$. Ihre Divergenz lesen wir auf der Kurve in :numref:`fig_gan_js_saturation` bei $\mu = \theta/s$ ab. Der Generator erhält einen Gradienten, solange $\theta$ höchstens einige Vielfache von $s$ beträgt. Dieses Verfahren heißt *Instance Noise* :cite:`Sonderby.Caballero.Theis.ea.2017,Arjovsky.Bottou.2017`. Allerdings nähert sich der Generator nun den geglätteten Daten an. Deshalb müssen wir $s$ während des Trainings schrittweise gegen null senken. In :numref:`sec_gan_beyond` begegnet uns die Idee erneut. Dort fügt ein Diffusionsmodell den Beispielen Rauschen hinzu.
@@ -137,7 +137,7 @@ Wie :numref:`fig_gan_weights` zeigt, nähert sich das *nicht sättigende* Gewich
 Welche Divergenz verringert der nicht sättigende Generatorverlust, wenn wir den Diskriminator bei seiner optimalen Antwort $D = \lambda = \log(p/q)$ festhalten? Mit $\log \sigma(-D) - \log \sigma(D) = -D$ können wir die nicht sättigende Zielfunktion zerlegen:
 
 <!--en:559927d0-->
-Halten wir $D$ bei $\lambda$ fest, so hat der erste Term rechts bezüglich $q$ denselben Gradienten wie die umgekehrte KL-Divergenz $D_{\textrm{KL}}(q \,\|\, p) = \mathbb{E}_q[\log(q/p)]$. Der zweite Term ist der negative Minimax-Verlust. Nach dem Envelope-Theorem hat der Minimax-Verlust denselben Gradienten wie $2\,\mathrm{JS}(p, q) = D_{\textrm{KL}}(p \,\|\, m) + D_{\textrm{KL}}(q \,\|\, m)$ :cite:`Arjovsky.Bottou.2017` (Aufgabe :exref:`ex_gan-generator-weight-divergences`). Fassen wir die Integrale mithilfe von $\log(q/p) - \log(q/m) = \log(m/p)$ und $p + q = 2m$ zusammen, erhalten wir:
+Halten wir $D$ bei $\lambda$ fest, so hat der erste Term rechts in $q$ denselben Gradienten wie die umgekehrte KL-Divergenz $D_{\textrm{KL}}(q \,\|\, p) = \mathbb{E}_q[\log(q/p)]$. Der zweite Term ist der negative Minimax-Verlust. Nach dem Envelope-Theorem hat der Minimax-Verlust denselben Gradienten wie $2\,\mathrm{JS}(p, q) = D_{\textrm{KL}}(p \,\|\, m) + D_{\textrm{KL}}(q \,\|\, m)$ :cite:`Arjovsky.Bottou.2017` (Übung :exref:`ex_gan-generator-weight-divergences`). Fassen wir die Integrale mithilfe von $\log(q/p) - \log(q/m) = \log(m/p)$ und $p + q = 2m$ zusammen, erhalten wir:
 
 <!--en:ea30af27-->
 Bei optimalem Kritiker verringert der nicht sättigende Generator also $2\,D_{\textrm{KL}}(m \,\|\, p)$, die *abgeschwächte umgekehrte KL-Divergenz* (softened reverse KL divergence) :cite:`Shannon.Poole.Mariooryad.ea.2020`. Sie hat dasselbe eindeutige globale Minimum $q = p$.
@@ -185,7 +185,7 @@ Anschließend macht `update_G` einen Generatorschritt, um den nicht sättigenden
 Wir erzeugen 1000 Trainingspunkte nach $x = z A + b$ mit $z \sim \mathcal{N}(0, I_2)$. Die wahre Datenverteilung ist damit die schräg ausgerichtete elliptische Gauß-Verteilung $p = \mathcal{N}(b, A^\top A)$.
 
 <!--en:14dd4b78-->
-Der Generator besteht aus einer einzigen linearen Schicht $G(z) = z A_q + \mu_q$ und induziert die Gauß-Verteilung $q = \mathcal{N}(\mu_q, A_q^\top A_q)$. Das logarithmierte Dichteverhältnis zweier Gauß-Verteilungen mit unterschiedlichen Kovarianzen ist quadratisch. Der Diskriminator verwendet deshalb ein dreischichtiges MLP mit zwei versteckten Schichten aus je 16 Leaky-ReLU-Einheiten (Steigung $0.2$ für negative Eingaben). In Aufgabe :exref:`ex_gan-dead-critic` untersuchen wir, was passiert, wenn wir stattdessen sättigende $\tanh$-Aktivierungen verwenden.
+Der Generator besteht aus einer einzigen linearen Schicht $G(z) = z A_q + \mu_q$ und induziert die Gauß-Verteilung $q = \mathcal{N}(\mu_q, A_q^\top A_q)$. Das logarithmierte Dichteverhältnis zweier Gauß-Verteilungen mit unterschiedlichen Kovarianzen ist quadratisch. Der Diskriminator verwendet deshalb ein 3-schichtiges MLP mit zwei versteckten Schichten aus je 16 Leaky-ReLU-Einheiten (Steigung $0.2$ für negative Eingaben). In Übung :exref:`ex_gan-dead-critic` untersuchen wir, was passiert, wenn wir stattdessen sättigende $\tanh$-Aktivierungen verwenden.
 
 <!--en:fa01cc25-->
 Wir trainieren 20 Epochen lang mit Batchgröße 8. Dabei wählen wir `lr_D=0.05` und `lr_G=0.005` so, dass der Diskriminator seiner optimalen Antwort folgt, während sich der Generator verändert.
@@ -227,7 +227,7 @@ Die gelernten Logits folgen dem wahren logarithmierten Dichteverhältnis sehr ge
 Um die sättigenden und nicht sättigenden Gewichte (:eqref:`eq_gan_weights`) bei einem Start weit entfernt von den Daten zu vergleichen, verschieben wir den anfänglichen Bias des Generators um $(-6, 6)$ (Abstand vom Datenmittelwert $\sim 8$ Einheiten, $D_{\textrm{KL}}(q \,\|\, p) \approx 345$ Nat). Wir vergleichen `update_G` mit `update_G_saturating`, das $\mathbb{E}_z[\log \sigma(-D(G(z)))]$ direkt minimiert.
 
 <!--en:af2089e1-->
-Für jede Zielfunktion des Generators führen wir drei Läufe mit verschiedenen Zufallsstartwerten durch. Dabei verwenden wir für beide Zielfunktionen jeweils dieselbe Initialisierung und dieselben Minibatches (`lr_G=0.01`, `lr_D=0.05`).
+Wir starten für jede Zielfunktion des Generators drei Läufe mit verschiedenen Zufallsstartwerten. Dabei verwenden wir für beide Zielfunktionen jeweils dieselbe Initialisierung und dieselben Minibatches (`lr_G=0.01`, `lr_D=0.05`).
 
 <!--en:1a31487c-->
 Um die großen Unterschiede zwischen den abschließenden KL-Divergenzen zu verstehen, zeichnen wir für beide Zielfunktionen die generierten Punktwolken `snaps` aus den Epochen 5 und 20. Daneben zeigen wir den Verlauf des Kritikerverlusts:
@@ -254,7 +254,7 @@ Nach dem Training ziehen wir 30 latente Vektoren aus $\mathcal{N}(0, I_{100})$ u
 Außerdem tragen wir die in `history_img` erfassten Verluste von Kritiker und Generator pro Epoche zusammen mit den Referenzwerten $2\log 2$ und $\log 2$ auf:
 
 <!--en:0132f524-->
-Die Silhouetten von Hemden, Hosen, Schuhen und Taschen sind auf den generierten Bildern erkennbar. Die Pixel weisen allerdings körniges Rauschen auf, weil einem MLP der räumliche induktive Bias von Faltungen fehlt. Selbst nach 20 Epochen liegt der Diskriminatorverlust ($\sim 1.05$) unter seinem Gleichgewichtswert $2\log 2 \approx 1.39$ und der Generatorverlust ($\sim 1.4$) über $\log 2 \approx 0.69$. Anders als im zweidimensionalen Gauß-Beispiel zeigen die Verlustkurven bei Bildern allein nicht, ob der Generator die Daten unzureichend nachbildet oder beim Diskriminator Überanpassung (overfitting) vorliegt (Aufgabe :exref:`ex_gan-finite-sample-critic`). Auch lässt sich an ihnen nicht ablesen, ob alle Bekleidungskategorien gleich gut vertreten sind (Aufgabe :exref:`ex_gan-class-coverage`).
+Die Silhouetten von Hemden, Hosen, Schuhen und Taschen sind auf den generierten Bildern erkennbar. Die Pixel weisen allerdings körniges Rauschen auf, weil einem MLP der räumliche induktive Bias von Faltungen fehlt. Selbst nach 20 Epochen liegt der Diskriminatorverlust ($\sim 1.05$) unter seinem Gleichgewichtswert $2\log 2 \approx 1.39$ und der Generatorverlust ($\sim 1.4$) über $\log 2 \approx 0.69$. Anders als im zweidimensionalen Gauß-Beispiel zeigen die Verlustkurven bei Bildern allein nicht, ob der Generator die Daten unzureichend nachbildet oder beim Diskriminator Überanpassung (overfitting) vorliegt (Übung :exref:`ex_gan-finite-sample-critic`). Auch lässt sich an ihnen nicht ablesen, ob alle Bekleidungskategorien gleich gut vertreten sind (Übung :exref:`ex_gan-class-coverage`).
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -263,7 +263,7 @@ Die Silhouetten von Hemden, Hosen, Schuhen und Taschen sind auf den generierten 
 Ein generatives adversariales Netz trainiert einen impliziten Generator $x' = G(z)$ ohne explizite Likelihood. Dazu kombiniert es ihn mit einem Diskriminator (oder Kritiker) $D$, der echte Daten $x \sim p$ von generierten Samples $x' \sim q$ unterscheidet. Beim binären logarithmischen Verlust liefert das optimale Diskriminator-Logit das logarithmierte Dichteverhältnis $D^\star(x) = \lambda(x) = \log(p(x)/q(x))$, und die optimale Wertfunktion vereinfacht sich zu $\max_D V(D) = 2\,\mathrm{JS}(p, q) - 2\log 2$. Dabei ist $\mathrm{JS}(p, q) = I(x; y) \in [0, \log 2]$ die gegenseitige Information zwischen einem Beispiel aus $m = (p + q)/2$ und seinem Herkunftslabel. Erkennt der Diskriminator generierte Samples sicher als künstlich ($D(x') \ll 0$), fällt das Generatorgewicht $w_{\textrm{sat}}(x') = \sigma(D(x'))$ der ursprünglichen Minimax-Formulierung exponentiell gegen null. Beim nicht sättigenden Generatorverlust $-\mathbb{E}[\log \sigma(D(G(z)))]$ bleibt das Gewicht $w_{\textrm{ns}}(x') = \sigma(-D(x')) \approx 1$ dagegen nahe bei eins. Bei optimalem Diskriminator verringert der nicht sättigende Verlust $2\,D_{\textrm{KL}}(m \,\|\, p)$. Diese Divergenz bestraft Samples außerhalb des Datenträgers stark, weist fehlenden Modi aber nur eine beschränkte Strafe zu.
 
 <!--en:2294243a-->
-## Aufgaben
+## Übungen
 
 <!--en:a8f99211-->
 1. **Überschussverlust und additive Konstante.** Sei $\eta = p / (p + q)$ und sei $D_{\textrm{b}}(a \,\|\, u)$ die KL-Divergenz zwischen den Bernoulli-Verteilungen mit Parametern $a$ und $u$.
@@ -294,7 +294,7 @@ Ein generatives adversariales Netz trainiert einen impliziten Generator $x' = G(
 1. [code] **Klassenabdeckung des Fashion-MNIST-Generators.** ●
     1. Trainieren Sie LeNet (:numref:`sec_lenet`) auf Fashion-MNIST. Klassifizieren Sie 1000 Samples aus `net_G_img` und vergleichen Sie das Histogramm der vorhergesagten Klassen mit der Gleichverteilung der Klassen in den Daten.
     1. Wiederholen Sie den Versuch mit Generatoren, die Sie über 5 beziehungsweise 40 Epochen trainieren. Wird die Klassenverteilung durch längeres Training gleichmäßiger?
-    1. Wie verzerrt die erzwungene Klassifikation in 10 Klassen das Histogramm, wenn einige generierte Bilder unscharf oder mehrdeutig sind? Setzen Sie Ihre Ergebnisse in Beziehung zum Modusausfall (:numref:`subsec_gan_mode_dropping`).
+    1. Welche Verzerrung verursacht die erzwungene Klassifikation in 10 Klassen im Histogramm, wenn einige generierte Bilder unscharf oder mehrdeutig sind? Setzen Sie Ihre Ergebnisse in Beziehung zum Modusausfall (:numref:`subsec_gan_mode_dropping`).
    :exlabel:`ex_gan-class-coverage`
 
 <!--en:ebbd189e-->
@@ -309,12 +309,12 @@ Ein generatives adversariales Netz trainiert einen impliziten Generator $x' = G(
 
 <!--en:cf73283c-->
 1. [extended] **Endliche Stichproben und Kapazität des Kritikers.** ●● Übersteigt der Stichprobenumfang die Anzahl der Kritikerparameter um den Faktor $\tilde O(1/\epsilon^2)$, konzentriert sich der empirische Wert des Kritikers in einer $\epsilon$-Umgebung seines Werts auf der Grundgesamtheit :cite:`Arora.Ge.Liang.ea.2017`. Stellen Sie den Generator fest auf die wahre Datenverteilung ein ($G(z) = z A + \mu_p$, also $q = p$).
-    1. Trainieren Sie Kritiker mit je zwei versteckten Schichten der Breiten 4, 16, 128 und 1024 auf $n \in \{100, 1000, 10000\}$ festen Trainingspunkten aus $p$ (Adam mit Lernrate $10^{-3}$, 4000 Schritte mit Batchgröße 256). Tragen Sie die Generalisierungslücke zwischen dem Trainingsverlust und dem an frisch gezogenen Beispielen gemessenen Verlust auf der Grundgesamtheit gegen die Parameteranzahl auf.
+    1. Trainieren Sie Kritiker mit je 2 versteckten Schichten der Breiten 4, 16, 128 und 1024 auf $n \in \{100, 1000, 10000\}$ festen Trainingspunkten aus $p$ (Adam mit Lernrate $10^{-3}$, 4000 Schritte mit Batchgröße 256). Tragen Sie die Generalisierungslücke zwischen dem Trainingsverlust und dem an frisch gezogenen Beispielen gemessenen Verlust auf der Grundgesamtheit gegen die Parameteranzahl auf.
     1. Der Fashion-MNIST-Kritiker in :numref:`subsec_gan_fashion_mnist` hat $\sim 530{,}000$ Parameter und trainiert auf 60 000 Bildern. Entwerfen Sie mit dem Testdatensatz von Fashion-MNIST einen Test und führen Sie ihn durch. Prüfen Sie damit, ob der Verlust unter $2\log 2$ liegt, weil der Kritiker den Trainingsdatensatz auswendig gelernt hat oder weil sich $p$ und $q$ tatsächlich unterscheiden.
    :exlabel:`ex_gan-finite-sample-critic`
 
 <!--en:e52af3d9-->
-[Diskussionen](https://d2l.discourse.group/t/36808)
+[Diskussion](https://d2l.discourse.group/t/36808)
 
 <!--en:a05054a7-->
 Generative adversariale Netze als Minimax-Spiel mit zwei Spielern<br>**implizite Generatoren · Kritiker mit binärem logarithmischem Verlust · optimales logarithmiertes Dichteverhältnis · Sättigung der Jensen-Shannon-Divergenz · nicht sättigender Verlust und Modusausfall**
@@ -456,7 +456,7 @@ In der Praxis macht der Generator einen Gradientenschritt bei festem Kritiker $D
 [Analyse des Modusausfalls]{.kicker}
 
 <!--en:9fb666c0-->
-- **Ausfall eines von zwei gleich gewichteten Modi ($q = 2p$ auf Modus 1, $q = 0$ auf Modus 2):**
+- **Ausfall von 1 von 2 gleich gewichteten Modi ($q = 2p$ auf Modus 1, $q = 0$ auf Modus 2):**
   - Maximum-Likelihood $D_{\textrm{KL}}(p \,\|\, q) = \infty$ schließt den Ausfall eines Modus strikt aus.
   - Beim nicht sättigenden GAN kostet der Ausfall der halben Datenmenge nur $2\,D_{\textrm{KL}}(m \,\|\, p) \approx 0.262$ Nat (und $\mathrm{JS} \approx 0.216$ Nat).
 
@@ -473,7 +473,7 @@ In der Praxis macht der Generator einen Gradientenschritt bei festem Kritiker $D
 `update_D` trennt die generierten Samples vom Berechnungsgraphen, sodass kein Gradient in `net_G` fließt. `update_G` berechnet die Kritiker-Scores nach dem Teilschritt von `net_D` neu und minimiert die nicht sättigende Kreuzentropie mit Ziellabel $1$:
 
 <!--en:5b36c026-->
-::: {.slide title="Implementierung der abwechselnden Kritiker- und Generatorschritte (Forts.)" layout="tight"}
+::: {.slide title="Implementierung der abwechselnden Kritiker- und Generatorschritte (Fortsetzung)" layout="tight"}
 
 <!--en:873e9ee9-2-->
 [Implementierung im Framework]{.kicker}
@@ -488,7 +488,7 @@ In der Praxis macht der Generator einen Gradientenschritt bei festem Kritiker $D
 `train_gan` führt für jeden Minibatch abwechselnd `update_D` und `step_G` aus. Adam verwendet ein reduziertes Momentum $\beta_1 = 0.5$ (Radford et al., 2015), damit sich die Schätzungen des ersten Moments schnell an den wechselnden Gegner anpassen:
 
 <!--en:3d9ecd5c-->
-::: {.slide title="GAN-Trainingsschleife mit abwechselnden Updates (Forts.)" only="pytorch"}
+::: {.slide title="GAN-Trainingsschleife mit abwechselnden Updates (Fortsetzung)" only="pytorch"}
 
 <!--en:d7e2024d-2-->
 [Trainingsinfrastruktur]{.kicker}
@@ -506,7 +506,7 @@ Pro Minibatch neue latente Vektoren ziehen, je einen Kritiker- und einen Generat
 `train_gan` führt für jeden Minibatch abwechselnd `update_D` und `step_G` aus. Adam verwendet ein reduziertes Momentum $\beta_1 = 0.5$ (Radford et al., 2015), damit sich die Schätzungen des ersten Moments schnell an den wechselnden Gegner anpassen:
 
 <!--en:9a58562a-->
-::: {.slide title="GAN-Trainingsschleife mit abwechselnden Updates (Forts.)" only="jax"}
+::: {.slide title="GAN-Trainingsschleife mit abwechselnden Updates (Fortsetzung)" only="jax"}
 
 <!--en:d7e2024d-4-->
 [Trainingsinfrastruktur]{.kicker}
@@ -527,7 +527,7 @@ Quantitativer Test der theoretischen Vorhersagen: $1{,}000$ Punkte nach $x = zA 
 - **Gauß-Verteilung $q$ in geschlossener Form:** Da $G$ linear ist, sind Mittelwert und Kovarianz von $q = \mathcal{N}(\mu_q, A_q^\top A_q)$ in jedem Trainingsschritt exakt bekannt. Das Training selbst wertet $q(x)$ nie aus.
 
 <!--en:7761c022-->
-- **Nichtlinearer Kritiker erforderlich:** Wegen $\Sigma_p \neq \Sigma_q$ ist das wahre logarithmierte Dichteverhältnis $\lambda(x) = \log(p(x)/q(x))$ quadratisch in $x$. Erforderlich ist daher ein dreischichtiges Leaky-ReLU-MLP als Kritiker ($2 \to 16 \to 16 \to 1$, Steigung $0.2$).
+- **Nichtlinearer Kritiker erforderlich:** Wegen $\Sigma_p \neq \Sigma_q$ ist das wahre logarithmierte Dichteverhältnis $\lambda(x) = \log(p(x)/q(x))$ quadratisch in $x$. Erforderlich ist daher ein 3-schichtiges Leaky-ReLU-MLP als Kritiker ($2 \to 16 \to 16 \to 1$, Steigung $0.2$).
 
 <!--en:0627d10f-->
 ::: {.slide title="Konvergenz zum Gleichgewicht bei der 2D-Gauß-Verteilung"}

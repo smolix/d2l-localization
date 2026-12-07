@@ -5,7 +5,7 @@
 Self-Attention (:numref:`chap_attention`) mischt Informationen zwischen den Positionen einer Sequenz. Die Ausgabe für jedes Token ist ein gewichteter Mittelwert der Wertvektoren an den Positionen, auf die das Token zugreift. Vor und nach der gewichteten Summe nutzt eine Attention-Schicht für sich genommen jedoch nur lineare Projektionen ($W_Q, W_K, W_V, W_O$). Ohne positionsweise Nichtlinearität, Residualverbindungen (residual connections) und Normalisierung können gestapelte Attention-Schichten weder hierarchische Merkmale für einzelne Token bilden noch Signale zuverlässig über Dutzende von Schichten weitergeben.
 
 <!--en:dd0fd990-->
-Der **Transformer-Block** :cite:`Vaswani.Shazeer.Parmar.ea.2017` verbindet Multi-Head-Attention mit einem positionsweisen **Feedforward-Netz (FFN)** (feed-forward network). Er umgibt jede Teilschicht mit einer additiven **Residualverbindung** :cite:`He.Zhang.Ren.ea.2016` und stabilisiert die Aktivierungen durch **Schichtnormalisierung** (layer normalization, :numref:`fig_transformer-block`). Moderne Blöcke unterscheiden sich in drei Punkten vom ursprünglichen Transformer aus dem Jahr 2017:
+Der **Transformer-Block** :cite:`Vaswani.Shazeer.Parmar.ea.2017` verbindet Multi-Head-Attention mit einem positionsweisen **Feedforward-Netz** (feed-forward network, FFN). Er umgibt jede Teilschicht mit einer additiven **Residualverbindung** :cite:`He.Zhang.Ren.ea.2016` und stabilisiert die Aktivierungen durch **Schichtnormalisierung** (layer normalization, :numref:`fig_transformer-block`). Moderne Blöcke unterscheiden sich in drei Punkten vom ursprünglichen Transformer aus dem Jahr 2017:
 
 <!--en:b735c7dc-->
 1. **Position der Normalisierung:** Verlagert man die Normalisierung vom Residualstrom (residual stream) selbst (**Post-Norm**) an den Eingang jeder Teilschicht (**Pre-Norm**), bleibt über alle Schichten ein Identitätspfad ohne Abschwächung erhalten.
@@ -113,7 +113,7 @@ Pre-Norm normalisiert die Eingabe $\mathbf{X}$ der Attention-Teilschicht. Innerh
 **QK-Norm** wendet in jedem Kopf `RMSNorm` der Breite $d_h$ auf $\mathbf{Q}$ und $\mathbf{K}$ an, unmittelbar bevor die Attention-Scores berechnet werden. Nach der Cauchy-Schwarz-Ungleichung ist das Skalarprodukt zweier Vektoren mit quadratischem Mittel eins betragsmäßig durch $d_h$ beschränkt. Der Betrag des skalierten Logits $\mathbf{q}_i^\top \mathbf{k}_j / \sqrt{d_h}$ ist daher höchstens $\sqrt{d_h}$ (bei zufälligen Richtungen hat das Logit Varianz eins), unabhängig davon, wie groß $\|\mathbf{W}_q\|$ und $\|\mathbf{W}_k\|$ werden:
 
 <!--en:3cc4f5fd-->
-Skalieren wir $Q$ und $K$ ohne QK-Norm mit $\lambda = 4\times$ beziehungsweise $\lambda = 16\times$, wächst die Standardabweichung der Logits quadratisch (um den Faktor $\approx 16$ bzw. $\approx 256$), und die Entropie der Softmax-Verteilung fällt gegen null. Wenden wir `rms_norm` auf $Q$ und $K$ an, bleiben die Streuung der Logits und die Attention-Entropie von der Gewichtsskala vollkommen unabhängig.
+Skalieren wir $Q$ und $K$ ohne QK-Norm mit $\lambda = 4\times$ beziehungsweise $\lambda = 16\times$, wächst die Standardabweichung der Logits quadratisch (um den Faktor $\approx 16$ beziehungsweise $\approx 256$), und die Entropie der Softmax-Verteilung fällt gegen null. Wenden wir `rms_norm` auf $Q$ und $K$ an, bleiben die Streuung der Logits und die Attention-Entropie von der Gewichtsskala vollkommen unabhängig.
 
 <!--en:ca6d3eb0-->
 ## Das Feedforward-Netz: von GELU zu SwiGLU
@@ -176,10 +176,10 @@ Ein **Transformer-Block** trennt das **Mischen zwischen Token** (Multi-Head-Atte
    :exlabel:`ex_transformer-block-ffn-width-rounding`
 
 <!--en:3cce5cba-->
-[Diskussionen](https://d2l.discourse.group/t/36774)
+[Diskussion](https://d2l.discourse.group/t/36774)
 
 <!--en:26de144d-->
-Der Transformer-Block: Pre-Norm, SwiGLU und Signalausbreitung<br>**Residualstrom · Pre-Norm und Post-Norm · Kollaps der Tokenrepräsentationen · RMSNorm & QK-Norm · SwiGLU · Parameteranzahl 12d²**
+Der Transformer-Block: Pre-Norm, SwiGLU und Signalausbreitung<br>**Residualstrom · Pre-Norm und Post-Norm · Kollaps der Tokenrepräsentationen · RMSNorm und QK-Norm · SwiGLU · Parameteranzahl 12d²**
 
 <!--en:ddf34141-->
 ::: {.slide title="Warum Attention allein bei großer Tiefe versagt"}
@@ -350,13 +350,13 @@ Zhang und Sennrich (2019) zeigten, dass die Stabilität von `LayerNorm` auf der 
 Die Skalierung von $\mathbf{W}_q$ und $\mathbf{W}_k$ mit $\lambda \in \{1, 4, 16\}$ bei $n = 64$ zufälligen Token ($d_h = 64$, Entropie der Gleichverteilung $\ln 64 \approx 4.16$ Nat) zeigt, wie die Softmax-Verteilung kollabiert und wie `QK-Norm` dem entgegenwirkt:
 
 <!--en:1175030b-->
-::: {.slide title="Konstante Logitstreuung und Entropie durch QK-Norm"}
+::: {.slide title="Konstante Logit-Streuung und Entropie durch QK-Norm"}
 
 <!--en:7a0e5db5-2-->
 [Überprüfung von QK-Norm]{.kicker}
 
 <!--en:df5cff3c-->
-Ohne `QK-Norm` erhöht eine Skalierung der Gewichte um den Faktor $16\times$ die Standardabweichung der Logits um den Faktor $16^2 = 256\times$. Die Attention-Entropie fällt auf $\approx 0.01\text{--}0.03$ Nat (One-Hot-Verteilung). Mit `QK-Norm` bleiben Logitstreuung ($\approx 1.0$) und Entropie ($\approx 3.7$) völlig unabhängig von der Gewichtsskala.
+Ohne `QK-Norm` erhöht eine Skalierung der Gewichte um den Faktor $16\times$ die Standardabweichung der Logits um den Faktor $16^2 = 256\times$. Die Attention-Entropie fällt auf $\approx 0.01\text{--}0.03$ Nat (One-Hot-Verteilung). Mit `QK-Norm` bleiben Logit-Streuung ($\approx 1.0$) und Entropie ($\approx 3.7$) völlig unabhängig von der Gewichtsskala.
 
 <!--en:ef75e1ef-->
 ::: {.slide title="Das Feedforward-Netz als Schlüssel-Wert-Speicher"}
@@ -382,7 +382,7 @@ Ohne `QK-Norm` erhöht eine Skalierung der Gewichte um den Faktor $16\times$ die
   $$\mathrm{FFN}_{\mathrm{SwiGLU}}(\mathbf{x}) = \bigl(\mathrm{SiLU}(\mathbf{x}\mathbf{W}_g) \odot (\mathbf{x}\mathbf{W}_1)\bigr)\mathbf{W}_2$$
 
 <!--en:091bf24c-->
-- **Gleiches Budget von $8d^2$:** Sinkt die Breite der versteckten Schicht von $4d$ auf $d_{\text{ff}} = \operatorname{round}(\frac{8}{3}d)$, beträgt die Parameteranzahl der drei Matrizen weiterhin $3 \times d \times \frac{8}{3}d = 8d^2$.
+- **Gleiches Budget von $8d^2$:** Sinkt die Breite der versteckten Schicht von $4d$ auf $d_{\text{ff}} = \operatorname{round}(\frac{8}{3}d)$, beträgt die Parameteranzahl der 3 Matrizen weiterhin $3 \times d \times \frac{8}{3}d = 8d^2$.
 
 <!--en:37fb06bc-->
 ::: {.slide title="Beide FFN-Varianten mit gleichem Parameterbudget in einer Klasse"}
@@ -451,4 +451,4 @@ Drei Fragen zum Entwurf beantworten:
 - **Pre-Norm und Ausgabeskalierung mit $1/\sqrt{2L}$:** Der Identitätspfad für den Gradienten bleibt erhalten, und die aufsummierte Varianz des Stroms bleibt von der Ordnung $O(1)$ bei jeder Tiefe $L$.
 
 <!--en:19742837-->
-- **`RMSNorm` und `QK-Norm`:** Schnelle Skalennormalisierung und Cauchy-Schwarz-Schranke für die Logits ($\le \sqrt{d_h}$)
+- **`RMSNorm` und `QK-Norm`:** Schnelle Skalennormalisierung und Cauchy-Schwarz-Schranke für die Logits ($\le \sqrt{d_h}$).

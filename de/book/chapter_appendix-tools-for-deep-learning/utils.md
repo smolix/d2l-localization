@@ -32,7 +32,7 @@ Das `ProgressBoard` aus :numref:`sec_oo-design` zeichnet im aufrufenden Thread. 
 `run_seeds` führt einen Python-Generator für das Training einmal pro Zufallsstartwert aus. Die ausgegebenen Kurven fasst die Funktion zu einem Array der Form (Zufallsstartwert, Schritt, ...) zusammen, wie es `plot_curves` erwartet. Off-Policy-Agenten liefern einmal pro Episode Messwerte. Je nach Zufallsstartwert schließen sie unterschiedlich viele Episoden ab. `on_grid` überträgt diese Messwerte auf ein gemeinsames Raster von Umgebungsschritten, sodass sie sich ebenfalls in einem Array zusammenfassen und zeichnen lassen.
 
 <!--en:896c846c-->
-Die JAX-Implementierungen der Agenten für Reinforcement Learning wählen für jeweils einen Zustand eine Aktion. Für die Aktualisierungen verwenden sie Batches, deren Länge von Batch zu Batch variiert. Welche kompilierte Fassung zum Einsatz kommt, hängt von der Netzstruktur, den Formen der Eingaben und dem Optimierer ab. Drei Hilfsfunktionen halten die Zahl der Kompilierungen klein. `forward_np` kompiliert pro Netzstruktur einen Vorwärtsdurchlauf und liest bei jedem Aufruf die aktuellen Netzparameter. Ein Optimierungsschritt erfordert daher keine erneute Kompilierung. `_pad` und `_bucket` füllen einen Batch bis zur nächsten passenden Zweierpotenz auf (mindestens 64 Zeilen). So lässt sich eine kompilierte Aktualisierung für Batches unterschiedlicher Länge verwenden. `padded` füllt mehrere Arrays eines Batches gemeinsam auf und ergänzt eine Maske für die tatsächlichen Datenzeilen. Bei der Aktualisierung lässt sich das Padding so aus den Mittelwerten ausschließen. `shared_adam` hält pro Lernrate eine Instanz von `optax.adam` vor. Agenten mit derselben Lernrate nutzen daher dieselben kompilierten Aktualisierungen. `plain_sgd` leistet dasselbe für den einfachen stochastischen Gradientenabstieg (SGD), den einige Experimente anstelle von Adam verwenden.
+Die JAX-Implementierungen der Agenten für Reinforcement Learning wählen für jeweils einen Zustand eine Aktion. Für die Aktualisierungen verwenden sie Batches, deren Länge von Batch zu Batch variiert. Welche kompilierte Fassung zum Einsatz kommt, hängt von der Netzstruktur, den Formen der Eingaben und dem Optimierer ab. Drei Hilfsfunktionen halten die Zahl der Kompilierungen klein. `forward_np` kompiliert pro Netzstruktur einen Vorwärtsdurchlauf und liest bei jedem Aufruf die aktuellen Netzparameter. Ein Optimierungsschritt erfordert daher keine erneute Kompilierung. `_pad` und `_bucket` füllen einen Batch bis zur nächsten passenden Zweierpotenz auf (mindestens 64 Zeilen). So lässt sich eine kompilierte Aktualisierung für Batches unterschiedlicher Länge verwenden. `padded` füllt mehrere Arrays eines Batchs gemeinsam auf und ergänzt eine Maske für die tatsächlichen Datenzeilen. Bei der Aktualisierung lässt sich das Padding so aus den Mittelwerten ausschließen. `shared_adam` hält pro Lernrate eine Instanz von `optax.adam` vor. Agenten mit derselben Lernrate nutzen daher dieselben kompilierten Aktualisierungen. `plain_sgd` leistet dasselbe für den einfachen stochastischen Gradientenabstieg (SGD), den einige Experimente anstelle von Adam verwenden.
 
 <!--en:5c6c9a8f-->
 ## Merkmalsnetze für die Bildbewertung
@@ -62,7 +62,7 @@ Beim Berechnen des Gradienten eines Einbettungszugriffs wird der Gradient jeder 
 ## Verfügbarkeit in den einzelnen Frameworks
 
 <!--en:f2d42956-->
-Die älteren Hilfsfunktionen und -klassen in diesem Abschnitt (`train_ch6`, `train_seq2seq`, `predict_seq2seq`, `MaskedSoftmaxCELoss`) erhalten die Funktionalität der ursprünglichen D2L-Implementierung. Diese entstand vor der einheitlichen Klasse `d2l.Trainer`, die wir in dieser Ausgabe einführen. Für JAX stehen die älteren Hilfsfunktionen und -klassen nicht zur Verfügung. Im JAX-Reiter verwenden die betreffenden Kapitel durchgängig `d2l.Trainer.fit(model, data)`. Die Verarbeitung der einzelnen Batches übernehmen `Trainer.fit_epoch` und die zugehörigen Erweiterungen mit `@d2l.add_to_class`. Die Funktion `evaluate_accuracy` gibt es in allen vier Frameworks. PyTorch und JAX definieren `evaluate_accuracy(model, batches)` in :numref:`sec_test_models`. Die Reiter für MXNet und TensorFlow verwenden weiterhin die oben gezeigte ältere Funktion `evaluate_accuracy(net, data_iter)`.
+Die älteren Hilfsfunktionen und -klassen in diesem Abschnitt (`train_ch6`, `train_seq2seq`, `predict_seq2seq`, `MaskedSoftmaxCELoss`) erhalten die Funktionalität der ursprünglichen D2L-Implementierung. Diese entstand vor der einheitlichen Klasse `d2l.Trainer`, die wir in dieser Ausgabe einführen. Für JAX stehen die älteren Hilfsfunktionen und -klassen nicht zur Verfügung. Im JAX-Tab verwenden die betreffenden Kapitel durchgängig `d2l.Trainer.fit(model, data)`. Die Verarbeitung der einzelnen Batches übernehmen `Trainer.fit_epoch` und die zugehörigen Erweiterungen mit `@d2l.add_to_class`. Die Funktion `evaluate_accuracy` gibt es in allen vier Frameworks. PyTorch und JAX definieren `evaluate_accuracy(model, batches)` in :numref:`sec_test_models`. Die Tabs für MXNet und TensorFlow verwenden weiterhin die oben gezeigte ältere Funktion `evaluate_accuracy(net, data_iter)`.
 
 <!--en:756f8ff0-->
 [Diskussion](https://d2l.discourse.group/t/36849)
@@ -95,7 +95,7 @@ Hilfsfunktionen und Hilfsklassen im Paket `d2l`<br>**HyperParameters · plot und
 `d2l.Module`, `d2l.DataModule` und `d2l.Trainer` erben alle von `d2l.HyperParameters`. Dadurch können Unterklassen Konstruktorargumente als Attribute binden, ohne wiederholt Zuweisungen wie `self.x = x` zu schreiben:
 
 <!--en:82a4415a-->
-- **Inspektion des Stackframes (`inspect.currentframe().f_back`):**
+- **Inspektion des Aufrufrahmens (`inspect.currentframe().f_back`):**
   - Liest das Wörterbuch der lokalen Variablen der aufrufenden Methode `__init__` mit `inspect.getargvalues(frame)` aus.
   - Filtert `'self'`, private Namen mit dem Präfix `'_'` und alle in `ignore` aufgeführten Namen heraus.
   - Speichert das bereinigte Wörterbuch in `self.hparams` und bindet jeden Schlüssel mit `setattr(self, k, v)` als Instanzattribut.
@@ -110,7 +110,7 @@ Hilfsfunktionen und Hilfsklassen im Paket `d2l`<br>**HyperParameters · plot und
 - **Einheitliche Darstellung verschiedener Kurveneingaben (`d2l.plot`):** Verwendet ein gemeinsames `X` für mehrere `Y`-Kurven. Bei `Y is None` dienen die Indizes als x-Werte. Ab 5 Kurven kombiniert die Funktion die 4 vorgegebenen Linienformate automatisch mit den Farben `C0` bis `C9`.
 
 <!--en:8da75a69-->
-- **Logarithmische Achsen mit kleinem Wertebereich (`set_log_ticks`):** Setzt Hauptteilstriche bei **$1, 2, 5$ pro Dekade**, wenn $\text{hi} < 100 \cdot \text{lo}$. So bleibt auch bei kleinem Wertebereich mehr als eine Achsenbeschriftung sichtbar.
+- **Logarithmische Achsen mit kleinem Wertebereich (`set_log_ticks`):** Setzt Hauptteilstriche bei **$1, 2, 5$ je Zehnerpotenz**, wenn $\text{hi} < 100 \cdot \text{lo}$. So bleibt auch bei kleinem Wertebereich mehr als eine Achsenbeschriftung sichtbar.
 
 <!--en:5a8c1cba-->
 ::: {.slide title="Kurven während des Trainings mit ProgressBoard.show und _plot"}
@@ -206,13 +206,13 @@ Hilfsfunktionen und Hilfsklassen im Paket `d2l`<br>**HyperParameters · plot und
 - **Atomarer Datensatz-Cache mit SHA-1 (`download_extract`):** Schreibt den Download fortlaufend in eine mit `tempfile.mkstemp` angelegte Datei und prüft die in Blöcken von 1 MB berechnete SHA-1-Prüfsumme anhand von `DATA_HUB`. Ersetzt die Zieldatei atomar mit `os.replace` und schreibt eine Markierungsdatei mit der Endung `.extracted`.
 
 <!--en:9a0bc8f2-->
-- **Maskierung und ältere Trainingsschleifen:** `sequence_mask` und `MaskedSoftmaxCELoss` setzen die Beiträge der Padding-Token auf null. Ältere Hilfsfunktionen (`train_ch6`, `train_seq2seq`) sichern die Kompatibilität mit den älteren Reitern für MXNet und TF.
+- **Maskierung und ältere Trainingsschleifen:** `sequence_mask` und `MaskedSoftmaxCELoss` setzen die Beiträge der Padding-Token auf null. Ältere Hilfsfunktionen (`train_ch6`, `train_seq2seq`) sichern die Kompatibilität mit den älteren Tabs für MXNet und TF.
 
 <!--en:5e0c30b8-->
 ::: {.slide title="Verständnisfragen zur Funktionsweise der d2l-Hilfsfunktionen" only="jax"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:c15f1f46-->
 Prüfen Sie Ihr Verständnis der Implementierung und der numerischen Verfahren in `d2l`:
@@ -230,7 +230,7 @@ Prüfen Sie Ihr Verständnis der Implementierung und der numerischen Verfahren i
 ::: {.slide title="Verständnisfragen zur Funktionsweise der d2l-Hilfsfunktionen (Fortsetzung)" only="jax"}
 
 <!--en:929b7671-2-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -248,7 +248,7 @@ Prüfen Sie Ihr Verständnis der Implementierung und der numerischen Verfahren i
 ::: {.slide title="Verständnisfragen zur Funktionsweise der d2l-Hilfsfunktionen" except="jax"}
 
 <!--en:929b7671-3-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:c15f1f46-2-->
 Prüfen Sie Ihr Verständnis der Implementierung und der numerischen Verfahren in `d2l`:
@@ -257,10 +257,10 @@ Prüfen Sie Ihr Verständnis der Implementierung und der numerischen Verfahren i
 Warum prüft die Methode `d2l.ProgressBoard.show()` die Bedingung `os.environ.get('D2L_NB_CAPTURE') == '1'` und überspringt bei `final=False` die Darstellung?
 
 <!--en:b09bdd3e-->
-**Antwort:** Im interaktiven Notebook aktualisiert `show(final=False)` die angezeigte SVG-Abbildung nach jeweils wenigen Minibatches. Beim automatischen Erstellen des Buchs (`D2L_NB_CAPTURE=1`) entfallen die Zwischenansichten. Dadurch muss Matplotlib nicht Hunderte Male pro Epoche zeichnen, und die gespeicherte Notebook-Ausgabe enthält nur **eine fertige Abbildung pro Board**.
+**Lösung:** Im interaktiven Notebook aktualisiert `show(final=False)` die angezeigte SVG-Abbildung nach jeweils wenigen Minibatches. Beim automatischen Erstellen des Buchs (`D2L_NB_CAPTURE=1`) entfallen die Zwischenansichten. Dadurch muss Matplotlib nicht Hunderte Male pro Epoche zeichnen, und die gespeicherte Notebook-Ausgabe enthält nur **eine fertige Abbildung pro Board**.
 
 <!--en:9bf3fd5a-->
-::: {.slide title="Zusammenfassung der zentralen Hilfsfunktionen in §{num:sec_utils}"}
+::: {.slide title="Zusammenfassung der zentralen Hilfsfunktionen in Abschnitt §{num:sec_utils}"}
 
 <!--en:c5a222f8-->
 [Das Wichtigste in Kürze]{.kicker}
@@ -269,7 +269,7 @@ Warum prüft die Methode `d2l.ProgressBoard.show()` die Bedingung `os.environ.ge
 | Kategorie | Zentrale Bezeichner (`d2l.*`) | Funktionsweise |
 
 <!--en:292e2397-->
-| **Introspektion** | `HyperParameters.save_hyperparameters` | Untersucht den Stackframe `f_back` des Aufrufers und speichert die Argumente von `__init__` in `self.hparams` |
+| **Introspektion** | `HyperParameters.save_hyperparameters` | Untersucht den Aufrufrahmen `f_back` des Aufrufers und speichert die Argumente von `__init__` in `self.hparams` |
 
 <!--en:e830811c-->
 | **Diagramme und Achsen** | `plot`, `set_axes`, `set_log_ticks`, `ProgressBoard` | SVG-Ausgabe, logarithmische Teilstriche bei $1,2,5$ für kleine Wertebereiche, zwei Achsen für Verlust und Genauigkeit, nur die letzte Ansicht bei der Bucherstellung |

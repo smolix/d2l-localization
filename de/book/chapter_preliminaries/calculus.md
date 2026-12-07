@@ -128,7 +128,7 @@ Für einen Schritt $\mathbf{h} = t\mathbf{d}$ der Länge $t > 0$ entlang des Ein
 Daraus ergibt sich der *Gradientenabstieg* (gradient descent), $\mathbf{w} \leftarrow \mathbf{w} - \eta \nabla L(\mathbf{w})$. Ausgehend von $\mathbf{w} = (1, 0)$ führt ein Schritt mit der Lernrate $\eta = 0.1$ zum Punkt $(1, 0) - 0.1(2, 4) = (0.8, -0.4)$ und senkt den Verlust von $1.0$ auf $0.4$. Warum verläuft der steilste Abstieg im Zickzack durch das Tal in :numref:`fig_calc_gradient_field`, statt direkt zum globalen Minimum $\mathbf{w}^* = (7/6, -1/2)$ zu führen? „Steil“ bezieht sich hier auf die Änderung pro Einheit der euklidischen Schrittlänge $\|\mathbf{h}\|_2$. Diese hängt von den Maßeinheiten der Koordinaten ab. Eine Streckung entlang einer Merkmalsachse flacht die Niveaulinien ab und kippt $-\nabla L$ vom Minimum weg. Darum sind die Standardisierung der Merkmale (:numref:`sec_pandas`) und die Vorkonditionierung anhand der Krümmung (:numref:`chap_optimization`) in der Praxis so wichtig.
 
 <!--en:dba3e234-->
-### Rechenregeln der Matrixanalysis
+### Rechenregeln der Matrixdifferentialrechnung
 
 <!--en:48b96484-->
 Drei Regeln für Vektorgradienten (:numref:`sec_mdl-matrix-calculus`) ermöglichen es uns, Vektorausdrücke abzuleiten, ohne die Koordinaten auszuschreiben:
@@ -149,7 +149,7 @@ Tiefe Netze verketten viele ineinandergeschachtelte Schichten $y = f_L(f_{L-1}(\
 Für skalare Funktionen $z = f(u)$ und $u = g(x)$ multiplizieren sich die Änderungsraten: $\frac{dz}{dx} = \frac{dz}{du}\frac{du}{dx}$. Allgemeiner gelte $z = f(u_1, \ldots, u_m)$ mit $u_j = g_j(x_1, \ldots, x_n)$ für jedes Zwischenergebnis. Dann multiplizieren sich die Änderungsraten entlang jedes Pfades $x_i \to u_j \to z$, und die Beiträge aller parallelen Pfade addieren sich:
 
 <!--en:04b6fd58-->
-Dabei ist $\mathbf{J} \in \mathbb{R}^{m \times n}$ die *Jacobi-Matrix* (Jacobian matrix) von $\mathbf{u}$ nach $\mathbf{x}$ mit den Einträgen $J_{ji} = \frac{\partial u_j}{\partial x_i}$. Für eine affine Abbildung $\mathbf{u} = \mathbf{A}\mathbf{x} - \mathbf{y}$ ist die Jacobi-Matrix gleich $\mathbf{J} = \mathbf{A}$.
+Dabei ist $\mathbf{J} \in \mathbb{R}^{m \times n}$ die *Jacobi-Matrix* von $\mathbf{u}$ nach $\mathbf{x}$ mit den Einträgen $J_{ji} = \frac{\partial u_j}{\partial x_i}$. Für eine affine Abbildung $\mathbf{u} = \mathbf{A}\mathbf{x} - \mathbf{y}$ ist die Jacobi-Matrix gleich $\mathbf{J} = \mathbf{A}$.
 
 <!--en:c0949c8c-->
 Rechnen wir einen kleinen Fall von Hand durch. Es sei $z = u^2 + v$ mit $u = x_1 x_2$ und $v = x_2^2$, ausgewertet bei $(x_1, x_2) = (1, 2)$. Von der Eingabe $x_2$ führen zwei Pfade zu $z$, einer über $u$ und einer über $v$ (:numref:`fig_calc_chain_paths`). Jeder Pfad trägt das Produkt seiner lokalen Ableitungen bei. Beide Beiträge addieren sich zu $\partial z / \partial x_2 = 4 \cdot 1 + 1 \cdot 4 = 8$.
@@ -238,7 +238,7 @@ Differentialrechnung: Ableitungen, Gradienten, Jacobi-Matrizen und Kettenregel<b
 ::: {.slide title="Von der Sekantensteigung zur Ableitung"}
 
 <!--en:bd012d73-->
-[Analysis einer Variablen]{.kicker}
+[Differentialrechnung in einer Variablen]{.kicker}
 
 <!--en:fbf2101b-->
 - Die **Ableitung** $f'(x)$ ist die momentane Änderungsrate, der Grenzwert der **Sekantensteigung** zwischen $(x, f(x))$ und $(x+h, f(x+h))$ für $h \to 0$:
@@ -377,10 +377,10 @@ Für $z = u^2 + v$ mit $u = x_1 x_2$ und $v = x_2^2$ an der Stelle $(x_1, x_2) =
 - Die Wiederverwendung von $\frac{\partial z}{\partial u} = 4$ erspart das symbolische Ausmultiplizieren von $z(x_1, x_2)$.
 
 <!--en:710b680e-->
-::: {.slide title="Rechenregeln der Matrixanalysis und Jacobi-Matrizen vektorwertiger Funktionen"}
+::: {.slide title="Rechenregeln der Matrixdifferentialrechnung und Jacobi-Matrizen vektorwertiger Funktionen"}
 
 <!--en:08e5232d-->
-[Vektor- und Matrixanalysis]{.kicker}
+[Vektor- und Matrixdifferentialrechnung]{.kicker}
 
 <!--en:ed87852b-->
 | Ausdruck | Funktion $f(\mathbf{x})$ | Gradient / Jacobi-Matrix | Anwendung im Deep Learning |
@@ -436,13 +436,13 @@ Die Näherung $f'(x) \approx \frac{f(x+h) - f(x)}{h}$ hat im Deep Learning **zwe
 ::: {.slide title="Verständnisfragen zu Gradienten, Niveaulinien und Kettenregel"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:fc0740c9-->
 1. **Geometrie des Gradienten:** Bei $\mathbf{x} = (1, 2)$ gilt $\nabla f(\mathbf{x}) = [3, -4]^\top$. Wie lauten der Einheitsvektor $\mathbf{u}^*$ des **steilsten Abstiegs**, die Änderungsrate $D_{\mathbf{u}^*} f(\mathbf{x})$ und ein Tangentenvektor an die Niveaulinie?
 
 <!--en:db4a526f-->
-2. **Fallstrick der Matrixanalysis:** Für nicht symmetrisches $\mathbf{A} = [[1, 2], [0, 1]]$ und $\mathbf{x} = [1, 1]^\top$, wie lautet $\nabla_{\mathbf{x}}(\mathbf{x}^\top \mathbf{A} \mathbf{x})$? Warum ist $2\mathbf{A}\mathbf{x}$ falsch?
+2. **Fallstrick der Matrixdifferentialrechnung:** Für nicht symmetrisches $\mathbf{A} = [[1, 2], [0, 1]]$ und $\mathbf{x} = [1, 1]^\top$, wie lautet $\nabla_{\mathbf{x}}(\mathbf{x}^\top \mathbf{A} \mathbf{x})$? Warum ist $2\mathbf{A}\mathbf{x}$ falsch?
 
 <!--en:f068524e-->
 3. **Skalierung auf tiefe Netze:** Wie viele Vorwärtsdurchläufe benötigen zentrale Differenzen pro Schritt bei $d = 10^8$ Parametern, wie viele die Backpropagation?
@@ -463,7 +463,7 @@ Die Näherung $f'(x) \approx \frac{f(x+h) - f(x)}{h}$ hat im Deep Learning **zwe
 ::: {.slide title="Analysis im Überblick: Größen, Formen, Geometrie und Optimierung"}
 
 <!--en:c5a222f8-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:4db68606-->
 | Größe | Formel | Form | Geometrische Bedeutung | Rolle im Deep Learning |

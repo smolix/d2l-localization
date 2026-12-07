@@ -252,16 +252,16 @@ Damit wir uns in späteren Kapiteln auf die Modellierung konzentrieren können, 
     1. Entscheiden Sie, ob auch der Validierungsdatenlader bei jedem Durchlauf neue Beispiele ziehen soll, und setzen Sie Ihre Entscheidung um. Begründen Sie sie mit dem Zweck des Validierungsverlusts.
 
 <!--en:5dc98cd0-->
-[Diskussionen](https://d2l.discourse.group/t/6645)
+[Diskussion](https://d2l.discourse.group/t/6645)
 
 <!--en:739cd97c-->
-[Diskussionen](https://d2l.discourse.group/t/6646)
+[Diskussion](https://d2l.discourse.group/t/6646)
 
 <!--en:44c2b62f-->
-[Diskussionen](https://d2l.discourse.group/t/6647)
+[Diskussion](https://d2l.discourse.group/t/6647)
 
 <!--en:08edde1e-->
-[Diskussionen](https://d2l.discourse.group/t/17974)
+[Diskussion](https://d2l.discourse.group/t/17974)
 
 <!--en:e5b5c54b-->
 Objektorientierter Entwurf für Deep Learning<br>
@@ -484,7 +484,7 @@ Drei Fragen zum objektorientierten Trainingsgerüst:
 3. (a) `Module.validation_step` überschreiben und `{'loss': ..., 'acc': ...}` zurückgeben. (b) `Module.configure_optimizers` ändern. (c) In einer Unterklasse einmal `Trainer.fit` überschreiben und dort `self.history['val_loss']` prüfen. Dafür sind keine Änderungen an Modell- oder Datensatzklassen nötig.
 
 <!--en:ba43a2dd-->
-::: {.slide title="Zusammenfassung und zentrale Erkenntnisse"}
+::: {.slide title="Zusammenfassung und zentrale Ergebnisse"}
 
 <!--en:d018528e-->
 [Zusammenfassung]{.kicker}

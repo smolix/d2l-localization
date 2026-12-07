@@ -2,7 +2,7 @@
 # Backpropagation
 
 <!--en:93f840b7-->
-In :numref:`sec_mlp-implementation` haben wir alle $203{,}530$ Parameter unseres Fashion-MNIST-MLP trainiert, ohne eine einzige Ableitung von Hand zu bestimmen. Automatisches Differenzieren (automatic differentiation) hat uns sämtliche Gradienten geliefert. Das Prinzip kennen wir aus :numref:`sec_autograd`. Beim automatischen Differenzieren im Rückwärtsmodus (reverse mode) zeichnen wir den Vorwärtsdurchlauf (forward pass) als Berechnungsgraphen (computational graph) auf. Ausgehend vom skalaren Verlust wenden wir die Kettenregel rückwärts an.
+In :numref:`sec_mlp-implementation` haben wir alle $203{,}530$ Parameter unseres Fashion-MNIST-MLP trainiert, ohne eine einzige Ableitung von Hand zu bestimmen. Automatisches Differenzieren hat uns sämtliche Gradienten geliefert. Das Prinzip kennen wir aus :numref:`sec_autograd`. Beim automatischen Differenzieren im Rückwärtsmodus (reverse mode) zeichnen wir den Vorwärtsdurchlauf (forward pass) als Berechnungsgraphen (computational graph) auf. Ausgehend vom skalaren Verlust wenden wir die Kettenregel rückwärts an.
 
 <!--en:3c8bfbcf-->
 Sehen wir uns an, wie das bei einem mehrschichtigen Perzeptron (multilayer perceptron, MLP) funktioniert. Für das gesamte MLP genügen **drei lokale Ableitungsregeln für Matrizen**. Je eine Regel gilt für die Matrizenmultiplikation, die Addition eines Bias durch Broadcasting und die elementweise Aktivierung. Mit ihnen können wir drei für die Praxis zentrale Fragen beantworten.
@@ -173,7 +173,7 @@ Für die Backpropagation durch ein mehrschichtiges Perzeptron genügen drei loka
    :exlabel:`ex_backprop-autograd-engine`
 
 <!--en:d24f2249-->
-[Diskussionen](https://d2l.discourse.group/t/102)
+[Diskussion](https://d2l.discourse.group/t/102)
 
 <!--en:cefa09b6-->
 Backpropagation und Berechnungsgraphen in MLPs<br>**DAGs im Rückwärtsmodus · lokale Matrixregeln · MLP-Rückwärtsdurchlauf in 5 Zeilen · Aktivierungsspeicher und Rechenkosten in FLOPs**

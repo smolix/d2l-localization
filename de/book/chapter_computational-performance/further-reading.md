@@ -59,7 +59,7 @@ Die blockweisen Skalierungsfaktoren aus :numref:`subsec_hw-gpu` benötigen nur w
 ## Compiler und Kernel
 
 <!--en:4246a638-->
-### Fusionierte Kernel programmieren
+### Programmierung fusionierter Kernel
 
 <!--en:342bd9f6-->
 Die Compiler aus :numref:`sec_compilation` fusionieren Ketten elementweiser Operationen und Reduktionen (:cite:`Ansel.Yang.He.ea.2024` für PyTorch 2). Sie finden jedoch nicht von selbst Umformulierungen eines Algorithmus, die wie FlashAttention mit Kacheln arbeiten. Bei Triton :cite:`Tillet.Kung.Cox.2019` und bei Pallas in JAX ist die Tensorkachel die Programmiereinheit. Beim Programmieren legt man die Kachelung und die Pufferung auf dem Chip fest. Der Compiler verwaltet Threads, Vektorbefehle und gemeinsamen Speicher. FlashAttention-2 :cite:`Dao.2024` parallelisiert die Berechnung über die Kacheln der Abfragen. FlashAttention-3 :cite:`Shah.Bikshandi.Zhang.ea.2024` überlappt auf Hopper-GPUs die Datenübertragung mit den Produkten auf den Tensor Cores und der Berechnung von Exponentialfunktionen. Es unterstützt zudem fp8.
@@ -107,7 +107,7 @@ Nur die Eingaben der Blöcke zu speichern (:numref:`subsec_mp-checkpointing`, :c
 ### Fragmentierung und Vorabreservierung
 
 <!--en:ef607908-->
-Wenn sich die Tensorformen von Schritt zu Schritt ändern, kann die Speicherverwaltung von PyTorch durch das Zwischenspeichern freien Speicher in nicht zusammenhängende Fragmente zerlegen („reserviert, aber nicht belegt“). Mit `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` können Segmente an Ort und Stelle wachsen. Die Speicherverwaltung von JAX reserviert beim Start standardmäßig 75% des GPU-Speichers. Mit `XLA_PYTHON_CLIENT_PREALLOCATE=false` lässt sich die Vorabreservierung deaktivieren, mit `XLA_PYTHON_CLIENT_ALLOCATOR=vmm` die virtuelle Speicherverwaltung von CUDA nutzen.
+Wenn sich die Tensorformen von Schritt zu Schritt ändern, kann der Speicherallokator mit Cache von PyTorch freien Speicher in nicht zusammenhängende Fragmente zerlegen („reserviert, aber nicht belegt“). Mit `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` können Segmente an Ort und Stelle wachsen. Der Standardallokator von JAX reserviert beim Start 75% des GPU-Speichers. Mit `XLA_PYTHON_CLIENT_PREALLOCATE=false` lässt sich die Vorabreservierung deaktivieren, mit `XLA_PYTHON_CLIENT_ALLOCATOR=vmm` die virtuelle Speicherverwaltung von CUDA nutzen.
 
 <!--en:afbbe1cd-->
 ## Kommunikation und Skalierung
@@ -122,7 +122,7 @@ Der Ring-Allreduce (:numref:`subsec_mg-ring`) minimiert die Gesamtzahl übertrag
 ### Parameterserver und asynchrone Aktualisierungen
 
 <!--en:20c318c1-->
-Bevor Bibliotheken für kollektive Operationen zum Standard wurden, fasste man beim verteilten Training Gradienten auf Parameterservern zusammen :cite:`Dean.Corrado.Monga.ea.2012,Li.Andersen.Park.ea.2014`. Das ermöglichte asynchrone Aktualisierungen und lokalen stochastischen Gradientenabstieg (stochastic gradient descent, SGD) :cite:`Stich.2019`. Veraltete Gradienten verändern die Dynamik der Optimierung. Deshalb sind synchrone Verfahren wie Allreduce und ZeRO (:cite:`Li.Zhao.Varma.ea.2020,Rajbhandari.Rasley.Ruwase.ea.2020`) heute bei dicht besetzten Modellen Standard. Für sehr große, dünn besetzte Tabellen in Empfehlungssystemen sind Parameterserver weiterhin verbreitet (:numref:`chap_recsys`).
+Bevor Bibliotheken für kollektive Operationen zum Standard wurden, fasste man beim verteilten Training Gradienten auf Parameterservern zusammen :cite:`Dean.Corrado.Monga.ea.2012,Li.Andersen.Park.ea.2014`. Das ermöglichte asynchrone Aktualisierungen und lokalen SGD :cite:`Stich.2019`. Veraltete Gradienten verändern die Dynamik der Optimierung. Deshalb sind synchrone Verfahren wie Allreduce und ZeRO (:cite:`Li.Zhao.Varma.ea.2020,Rajbhandari.Rasley.Ruwase.ea.2020`) heute bei dicht besetzten Modellen Standard. Für sehr große, dünn besetzte Tabellen in Empfehlungssystemen sind Parameterserver weiterhin verbreitet (:numref:`chap_recsys`).
 
 <!--en:8defd137-->
 ### Schnittstellen für Parallelität und die Verteilung auf mehrere Rechner
@@ -132,7 +132,7 @@ In PyTorch steht für jede Parallelisierungsstrategie auf einem Gerätegitter ei
 [(:numref:`chap_lm_parallelism`)]{.content-visible when-profile="staging"} :cite:`shoeybi2019megatron,Narayanan.Shoeybi.Casper.ea.2021,Lepikhin.Lee.Xu.ea.2021`, das Training mit fp8
 [(:numref:`sec_lm_low_precision`)]{.content-visible when-profile="staging"} :cite:`Micikevicius.Stosic.Burgess.ea.2022,Liu.Feng.Xue.ea.2024`, kontinuierliches Batching und PagedAttention
 [(:numref:`chap_lm_serving`)]{.content-visible when-profile="staging"} :cite:`Yu.Jeong.Kim.ea.2022,Kwon.Li.Zhuang.ea.2023` sowie die Quantisierung der Gewichte
-[(:numref:`chap_lm_compression`)]{.content-visible when-profile="staging"} [sind Gegenstand des Teils über Sprachmodelle, der sich derzeit in Vorbereitung befindet]{.content-hidden when-profile="staging"}[behandeln wir im Teil über Sprachmodelle]{.content-visible when-profile="staging"}.
+[(:numref:`chap_lm_compression`)]{.content-visible when-profile="staging"} [sind Gegenstand des Teils „Sprachmodelle“, der sich derzeit in Vorbereitung befindet]{.content-hidden when-profile="staging"}[behandeln wir im Teil „Sprachmodelle“]{.content-visible when-profile="staging"}.
 
 <!--en:191246a0-->
 [Diskussion](https://d2l.discourse.group/t/36854)

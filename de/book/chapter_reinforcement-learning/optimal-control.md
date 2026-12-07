@@ -113,7 +113,7 @@ Innerhalb der statischen Haltegrenze ($\vartheta_0 = 0.20$ und $0.40\text{ rad}$
 ### Linearisierung entlang einer Trajektorie
 
 <!--en:7af0af04-->
-Eine einzige Linearisierung bei $(\mathbf{0}, 0)$ erfasst die nichtlineare Krümmung der Sinusfunktion sin$(\vartheta)$ beim Aufschwingen aus $\vartheta_0 = \pi$ nicht. Das *iterative linear-quadratische Regelungsverfahren* (iterative linear-quadratic regulation, iLQR) :cite:`Li.Todorov.2004` linearisiert dagegen entlang einer ganzen nominellen Trajektorie. Es ist eine Gauß-Newton-Variante der differentiellen dynamischen Programmierung :cite:`Mayne.1966`.
+Eine einzige Linearisierung bei $(\mathbf{0}, 0)$ erfasst die nichtlineare Krümmung der Sinusfunktion sin$(\vartheta)$ beim Aufschwingen aus $\vartheta_0 = \pi$ nicht. Das *iterative linear-quadratische Regelungsverfahren* (iLQR) :cite:`Li.Todorov.2004` linearisiert dagegen entlang einer ganzen nominellen Trajektorie. Es ist eine Gauß-Newton-Variante der differentiellen dynamischen Programmierung :cite:`Mayne.1966`.
 
 <!--en:38d13582-->
 Um die Drehmomentgrenze $u_t \in [-2, 2]$ ohne Knickstellen einzuhalten, parametrisieren wir $u_t = 2\tanh(v_t)$ über eine unbeschränkte Stellvariable $v_t \in \mathbb{R}$. Ausgangspunkt ist eine beliebige nominelle Stellfolge $\bar{v}_{0:H-1}$ und die zugehörige vorwärts simulierte Trajektorie $\bar{\mathbf{x}}_{0:H}$ der tatsächlichen nichtlinearen Dynamik $\mathbf{x}_{t+1} = f(\mathbf{x}_t, v_t)$. Die Begrenzung der Winkelgeschwindigkeit lassen wir weg, da das Pendel sie beim folgenden Aufschwung nie erreicht. Jede iLQR-Iteration umfasst zwei Durchläufe:
@@ -129,7 +129,7 @@ Um die Drehmomentgrenze $u_t \in [-2, 2]$ ohne Knickstellen einzuhalten, paramet
    \end{aligned}
    $$
 
-   Dabei ist $\mu > 0$ ein Levenberg-Marquardt-Dämpfungsterm. Die Minimierung über $\delta v_t$ liefert einen Vorsteuerschritt $k_t = -q_{v,t}/q_{vv,t}$ und eine lokale lineare Rückführverstärkung $\mathbf{K}_t = -\mathbf{q}_{v\mathbf{x},t}/q_{vv,t}$.
+   Dabei ist $\mu > 0$ ein Levenberg-Marquardt-Dämpfung. Die Minimierung über $\delta v_t$ liefert einen Vorsteuerschritt $k_t = -q_{v,t}/q_{vv,t}$ und eine lokale lineare Rückführverstärkung $\mathbf{K}_t = -\mathbf{q}_{v\mathbf{x},t}/q_{vv,t}$.
 
 <!--en:361fe6f1-->
 2. **Vorwärtssimulation mit Backtracking-Liniensuche:** Das lineare Modell ist nur in der Nähe von $(\bar{\mathbf{x}}_t, \bar{v}_t)$ genau. Deshalb simulieren wir die *tatsächliche nichtlineare Dynamik* mit der Schrittweite $\alpha \in \{1, 1/2, 1/4, \ldots\}$,
@@ -145,7 +145,7 @@ Um die Drehmomentgrenze $u_t \in [-2, 2]$ ohne Knickstellen einzuhalten, paramet
    und akzeptieren den ersten Wert von $\alpha$, der die tatsächlichen Kosten der nichtlinearen Trajektorie senkt.
 
 <!--en:d6d8b592-->
-Ein Detail bei der Wahl der Trajektorienkosten ist aufschlussreich. Um aus $\vartheta_0 = \pi$ Energie aufzubauen, muss das Pendel zunächst auf der Gegenseite bis $\vartheta > \pi$ ausschwingen, bevor es mit Schwung in Richtung $\vartheta = 0$ zurückkehrt. Gewichten wir den quadratischen Kostenterm $\vartheta_t^2$ in jedem frühen Schritt $t$ stark, vermeidet ein lokales Gradientenverfahren jede Bewegung weg von $0$, denn $\vartheta_t^2$ steigt beim Ausholen. Deshalb gewichten wir die Zustandskosten in der Schwungphase niedrig ($q_{\textrm{run}} = 0.02$ für $t < H - 20$) und in der abschließenden Fangphase hoch ($q_T = 100$ für $t \geq H - 20$). So kann iLQR dem Pendel in den frühen Schritten Energie zuführen und den Stab in den letzten Schritten bei $(\vartheta, \dot\vartheta) = (0, 0)$ fixieren:
+Ein Detail bei der Wahl der Trajektorienkosten ist aufschlussreich. Um aus $\vartheta_0 = \pi$ Energie aufzubauen, muss das Pendel zunächst auf der Gegenseite bis $\vartheta > \pi$ ausschwingen, bevor es mit Schwung in Richtung $\vartheta = 0$ zurückkehrt. Gewichten wir den quadratischen Kostenterm $\vartheta_t^2$ in jedem frühen Schritt $t$ stark, vermeidet ein lokales Gradientenverfahren jede Bewegung weg von $0$, denn $\vartheta_t^2$ steigt beim Ausholen. Deshalb gewichten wir die Zustandskosten in der Schwungphase niedrig ($q_{\textrm{run}} = 0.02$ für $t < H - 20$) und in der abschließenden Fangphase hoch ($q_T = 100$ für $t \geq H - 20$). So führt iLQR dem Pendel in den frühen Schritten Energie zu und fixiert es in den letzten Schritten bei $(\vartheta, \dot\vartheta) = (0, 0)$:
 
 <!--en:6c2fa944-->
 Betrachten wir die Trajektorie, die iLQR in 35 Iterationen aus der unteren Ruhelage $(\pi, 0)$ findet:
@@ -535,7 +535,7 @@ Die drei Teilbilder zeigen den Zusammenhang zwischen lokalem LQR, Trajektorienop
 ::: {.slide title="Verständnisfragen zu LQR, iLQR und MPC"}
 
 <!--en:929b7671-->
-[Verständniskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:b28f9f39-->
 Fragen zu Riccati-Backups, Drehmomentsättigung und Regelung mit gleitendem Horizont:
@@ -544,7 +544,7 @@ Fragen zu Riccati-Backups, Drehmomentsättigung und Regelung mit gleitendem Hori
 1. **Dimension des Riccati-Problems:** Ein humanoider Roboter hat $d = 36$ Zustandsdimensionen. Wie viele Einträge braucht ein grobes Gitter mit $10$ Intervallen pro Achse? Wie viele braucht die symmetrische Riccati-Matrix $\mathbf{P}_t$?
 
 <!--en:8b11b9a3-->
-2. **Sicherheitsäquivalenz:** Gaußverteilte Windböen $\mathbf{w}_t \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Sigma})$ mit Mittelwert null stören den linearen Doppelintegrator $\mathbf{x}_{t+1} = \mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t + \mathbf{w}_t$. Wie ändert sich die optimale Rückführverstärkung $\mathbf{K}_t$?
+2. **Sicherheitsäquivalenz:** Normalverteilte Windböen $\mathbf{w}_t \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Sigma})$ mit Mittelwert null stören den linearen Doppelintegrator $\mathbf{x}_{t+1} = \mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t + \mathbf{w}_t$. Wie ändert sich die optimale Rückführverstärkung $\mathbf{K}_t$?
 
 <!--en:7699d875-->
 3. **TV-LQR und MPC:** Warum konnte TV-LQR den Stoß von $+0.5\text{ rad/s}$ bei $t = 45$ ausgleichen, versagte aber beim Stoß von $+2.2\text{ rad/s}$ vollständig?
@@ -565,7 +565,7 @@ Fragen zu Riccati-Backups, Drehmomentsättigung und Regelung mit gleitendem Hori
 ::: {.slide title="Klassische Verfahren der optimalen Regelung im Überblick"}
 
 <!--en:c5a222f8-->
-[Kernaussagen]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:a026a255-->
 | Verfahren | Dynamik und Kostenmodell | Form und Leistungsfähigkeit der Strategie |

@@ -92,7 +92,7 @@ Die Identität $\nabla \log P = \nabla P / P$ heißt *Trick mit der logarithmisc
 Der Gradient enthält noch $\log P(\tau;\theta)$, und $P(\tau;\theta)$ enthält den Übergangskern, den der Agent nicht kennt. Der Logarithmus des Produkts aus :eqref:`eq_traj_prob` ist eine Summe. Beim Differenzieren bleiben nur die Terme der Strategie übrig:
 
 <!--en:44af7ec5-->
-:numref:`fig_rl_trajectory_chain` zeigt die Kette der Faktoren. Die Verteilung der Startzustände und der Übergangskern hängen nicht von $\theta$ ab. Ihre Logarithmen haben daher den Gradienten null. Der Übergangskern bestimmt weiterhin, welche Trajektorien wir ziehen, doch der Schätzer wertet ihn nie aus. In diesem Sinne ist das Verfahren *modellfrei*. Zugleich sehen wir, welche Annahme die Herleitung braucht. Die Dynamik darf nicht von den Parametern der Strategie abhängen (Aufgabe :exref:`ex_policy-gradient-parameter-dependent-dynamics` lässt diese Annahme fallen).
+:numref:`fig_rl_trajectory_chain` zeigt die Kette der Faktoren. Die Verteilung der Startzustände und der Übergangskern hängen nicht von $\theta$ ab. Ihre Logarithmen haben daher den Gradienten null. Der Übergangskern bestimmt weiterhin, welche Trajektorien wir ziehen, doch der Schätzer wertet ihn nie aus. In diesem Sinne ist das Verfahren *modellfrei*. Zugleich sehen wir, welche Annahme die Herleitung braucht. Die Dynamik darf nicht von den Parametern der Strategie abhängen (Übung :exref:`ex_policy-gradient-parameter-dependent-dynamics` lässt diese Annahme fallen).
 
 <!--en:4a3306a9-->
 ![Die Wahrscheinlichkeit einer Trajektorie als Kette von Faktoren, $P(\tau;\theta) = \mu_0(s_0)\prod_t \pi_\theta(a_t \mid s_t)\,P(s_{t+1} \mid s_t, a_t)$. Nur die Faktoren der Strategie (blau, oberhalb der Kette) hängen von $\theta$ ab. Die Verteilung der Startzustände und der Übergangskern (grau, unten) sind davon unabhängig. Ihre Logarithmen haben daher den Gradienten null. Der Score einer Trajektorie ist somit die Summe der Scores der Strategie und lässt sich ohne Kenntnis von $P$ berechnen.](../img/mdl-rl-trajectory-chain.svg)
@@ -140,10 +140,10 @@ Eine einzelne Schätzung weicht wie vorhergesagt um $0.66$ der Gradientenlänge 
 ### Der See
 
 <!--en:4e0afc88-->
-Auf dem See dauert eine Episode mehrere Schritte, und der Übergangskern kommt ins Spiel. Wir verwenden griffiges Eis, auf dem jeder Befehl den Agenten wie beabsichtigt bewegt. In den vorigen Abschnitten war das Eis rutschig. Der Grund für die Wahl ist, wie viel eine Episode über eine Aktion aussagt. Starten wir mit der Gleichverteilungsstrategie, ergeben beide Karten dieselbe Zufallsbewegung und dieselbe Erfolgswahrscheinlichkeit von etwa $1.4\%$. Auf rutschigem Eis bewegt ein Befehl den Agenten jedoch mit Wahrscheinlichkeit $1/3$ in jede der drei möglichen Richtungen, die befohlene oder eine der beiden dazu senkrechten. Der Befehl schließt also nur die entgegengesetzte Richtung aus. Bei der Gleichverteilungsstrategie ist der exakte Gradient auf rutschigem Eis dadurch nur ein Drittel so lang wie auf griffigem Eis. Das Rauschen einer Schätzung aus einer Episode bleibt etwa gleich. Für dieselbe Präzision muss ein Batch daher neunmal so groß sein (Aufgabe :exref:`ex_policy-gradient-theorem-table` leitet den Faktor her).
+Auf dem See dauert eine Episode mehrere Schritte, und der Übergangskern kommt ins Spiel. Wir verwenden griffiges Eis, auf dem jeder Befehl den Agenten wie beabsichtigt bewegt. In den vorigen Abschnitten war das Eis rutschig. Der Grund für die Wahl ist, wie viel eine Episode über eine Aktion aussagt. Starten wir mit der Gleichverteilungsstrategie, ergeben beide Karten dieselbe Zufallsbewegung und dieselbe Erfolgswahrscheinlichkeit von etwa $1.4\%$. Auf rutschigem Eis bewegt ein Befehl den Agenten jedoch mit Wahrscheinlichkeit $1/3$ in jede der drei möglichen Richtungen, die befohlene oder eine der beiden dazu senkrechten. Der Befehl schließt also nur die entgegengesetzte Richtung aus. Bei der Gleichverteilungsstrategie ist der exakte Gradient auf rutschigem Eis dadurch nur ein Drittel so lang wie auf griffigem Eis. Das Rauschen einer Schätzung aus einer Episode bleibt etwa gleich. Für dieselbe Präzision muss ein Batch daher neunmal so groß sein (Übung :exref:`ex_policy-gradient-theorem-table` leitet den Faktor her).
 
 <!--en:f8eaf0dd-->
-Mit besserer Strategie wächst der Abstand. Erfolgreiche Episoden dauern auf rutschigem Eis mehrere Dutzend Schritte statt sechs. Jeder Erfolg verteilt sich daher auf viel mehr Aktionen und wird mit $\gamma^{T-1}$ diskontiert. REINFORCE lernt auch auf rutschigem Eis, wenn auch langsam (Aufgabe :exref:`ex_policy-gradient-softmax-plateaus`).
+Mit besserer Strategie wächst der Abstand. Erfolgreiche Episoden dauern auf rutschigem Eis mehrere Dutzend Schritte statt sechs. Jeder Erfolg verteilt sich daher auf viel mehr Aktionen und wird mit $\gamma^{T-1}$ diskontiert. REINFORCE lernt auch auf rutschigem Eis, wenn auch langsam (Übung :exref:`ex_policy-gradient-softmax-plateaus`).
 
 <!--en:f45789b7-->
 Wir entfernen die von Gymnasium vorgegebene Grenze von 100 Schritten für diese Karte. Die Zielfunktion :eqref:`eq_pg_objective` ist für vollständige Episoden definiert. Die Summe der Belohnungen einer abgebrochenen Episode ist nicht ihr Ertrag (:numref:`sec_mdp`). Eine Softmax-Strategie weist jeder Aktion eine positive Wahrscheinlichkeit zu. Auf dieser Karte endet daher jede Episode mit Wahrscheinlichkeit eins. Die Grenze von 10 000 Schritten dient nur zur Absicherung und liegt weit über der Länge aller Episoden in diesen Läufen:
@@ -158,7 +158,7 @@ Wir entfernen die von Gymnasium vorgegebene Grenze von 100 Schritten für diese 
 Die Trainingsschleife verwendet wieder `policy_step` aus :numref:`sec_imitation`. Die Funktion macht einen Optimierungsschritt für $\frac{1}{N}\sum_t w_t \log \pi_\theta(a_t \mid s_t)$ über die $N$ Schritte eines Batchs. Beim Verhaltensklonen übergaben wir $w_t = 1$. REINFORCE übergibt den Ertrag der Episode, zu der Schritt $t$ gehört. Intern minimiert `policy_step` das Negative dieser Summe, einen *Ersatzverlust* (surrogate loss). Sein Wert sagt nichts über die Güte der Strategie aus. Nur sein Gradient am aktuellen $\theta$ zählt, denn er liefert die Schätzung.
 
 <!--en:7d7ef581-->
-Zwei Einzelheiten weichen von :eqref:`eq_reinforce` ab. Erstens dividiert `policy_step` durch die Schrittzahl $N$ statt durch die Episodenzahl $n$. Das teilt die Schätzung durch die mittlere Episodenlänge im Batch, einen Faktor, der von Batch zu Batch schwankt. Zweitens verwenden wir Adam mit der Lernrate $0.1$ von `Policy.tabular` anstelle des einfachen Schritts $\theta \leftarrow \theta + \eta\hat u$. Einfacher Gradientenaufstieg kommt bei Aktionen mit geringer Wahrscheinlichkeit nur langsam voran, denn nach :eqref:`eq_softmax_score` enthält der Gradient der jeweiligen Präferenz diese Wahrscheinlichkeit als Faktor. Adam dagegen verschiebt jede Koordinate ungefähr um seine Lernrate (Aufgabe :exref:`ex_policy-gradient-softmax-plateaus` vergleicht beide Verfahren). Die Schleife sammelt einen neuen Batch, gewichtet jeden Schritt mit dem Ertrag seiner Episode, macht einen Optimierungsschritt und liefert den mittleren Ertrag und die Schrittzahl des Batchs:
+Zwei Einzelheiten weichen von :eqref:`eq_reinforce` ab. Erstens dividiert `policy_step` durch die Schrittzahl $N$ statt durch die Episodenzahl $n$. Das teilt die Schätzung durch die mittlere Episodenlänge im Batch, einen Faktor, der von Batch zu Batch schwankt. Zweitens verwenden wir Adam mit der Lernrate $0.1$ von `Policy.tabular` anstelle des einfachen Schritts $\theta \leftarrow \theta + \eta\hat u$. Einfacher Gradientenaufstieg kommt bei Aktionen mit geringer Wahrscheinlichkeit nur langsam voran, denn nach :eqref:`eq_softmax_score` enthält der Gradient der jeweiligen Präferenz diese Wahrscheinlichkeit als Faktor. Adam dagegen verschiebt jede Koordinate ungefähr um seine Lernrate (Übung :exref:`ex_policy-gradient-softmax-plateaus` vergleicht beide Verfahren). Die Schleife sammelt einen neuen Batch, gewichtet jeden Schritt mit dem Ertrag seiner Episode, macht einen Optimierungsschritt und liefert den mittleren Ertrag und die Schrittzahl des Batchs:
 
 <!--en:41092905-->
 Wir trainieren zwölf Agenten ausgehend von der Gleichverteilungsstrategie, jeden mit eigenem Zufallsstartwert. Wir zeichnen den mittleren Ertrag jedes Trainingsbatchs als Schätzung von $J(\theta)$ und zum Vergleich die Obergrenze $\gamma^5 \approx 0.774$ eines Wegs mit sechs Schritten:
@@ -182,7 +182,7 @@ für ihren diskontierten Mittelwert über die Zeit, die *diskontierte Zustandsbe
 ### Aussage und Beweis
 
 <!--en:25143585-->
-**Satz (Policy-Gradient-Theorem).** *Für die Zielfunktion $J(\theta) = \mathbb{E}_{s_0 \sim \mu_0} [V^{\pi_\theta}(s_0)]$ gilt*
+**Proposition (Policy-Gradient-Theorem).** *Für die Zielfunktion $J(\theta) = \mathbb{E}_{s_0 \sim \mu_0} [V^{\pi_\theta}(s_0)]$ gilt*
 
 <!--en:8d37cafc-->
 **Beweis.** Aus :eqref:`eq_pg_gradient` und dem Wegfall des Übergangskerns folgt $\nabla_\theta J = \mathbb{E}\big[\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)\, R(\tau)\big]$. Für jedes $t$ zerlegen wir den Ertrag in die Belohnungen vor $t$ und jene ab $t$. Die Belohnungen vor $t$ stehen fest, sobald der Agent in $s_t$ ist, während die Ziehung von $a_t$ noch aussteht. Der Score von $a_t$ hat bedingt auf $s_t$ den Mittelwert null, denn $\sum_a \pi_\theta(a \mid s)\nabla_\theta \log\pi_\theta(a\mid s) = \sum_a \nabla_\theta \pi_\theta(a\mid s) = \nabla_\theta 1 = 0$. Die früheren Belohnungen tragen also im Mittel nichts bei. Für die Belohnungen ab $t$ bedingen wir auf $(s_t, a_t)$. Aufgrund der Markov-Eigenschaft beträgt ihre erwartete diskontierte Summe $\gamma^t Q^{\pi_\theta}(s_t, a_t)$. Damit erhalten wir die erste Form. Für die zweite gruppieren wir die Summe über $t$ nach dem besuchten Zustand. Für jede Funktion $f$ gilt $\mathbb{E}\big[\sum_t \gamma^t f(s_t, a_t)\big] = \sum_s \sum_t \gamma^t d^{\pi_\theta}_t(s)\ \mathbb{E}_{a \sim \pi_\theta(\cdot\mid s)} f(s, a)$. Nun setzen wir die Definition von $d^{\pi_\theta}_\gamma$ ein. In Endzuständen gilt $Q^{\pi_\theta} = 0$, sodass die Schritte nach Ende einer Episode nichts beitragen. $\blacksquare$
@@ -191,7 +191,7 @@ für ihren diskontierten Mittelwert über die Zeit, die *diskontierte Zustandsbe
 ### Folgerungen
 
 <!--en:ab46ed47-->
-Der Satz hat drei Konsequenzen. Erstens brauchen wir für den Score zum Zeitpunkt $t$ nur die Belohnungen ab $t$. Im Beweis entfielen die früheren Belohnungen als Rauschen mit Mittelwert null. Ein Schätzer, der sie weglässt, hat daher denselben Mittelwert und rauscht meist weniger. Zweitens ist der Gradient ein Mittelwert über die besuchten Zustände. Ihr Gewicht hängt davon ab, wie oft und wie früh die Strategie sie besucht. Ein selten erreichter Zustand erhält daher nur einen kleinen Gradienten. Besucht ihn ein Batch gar nicht, ist die Schätzung für seine Zeile exakt null. Deshalb ändern sich die Felder abseits des zuvor erlernten Wegs kaum. Drittens lassen viele Implementierungen in der ersten Form den Faktor $\gamma^t$ weg. Damit treten an die Stelle von $d^{\pi_\theta}_\gamma$ die undiskontierten Besuchshäufigkeiten der Zustände. Das ändert das relative Gewicht spät besuchter Zustände und liefert im Allgemeinen eine Aktualisierung, die kein Gradient einer Zielfunktion ist :cite:`Nota.Thomas.2020`. Aufgabe :exref:`ex_policy-gradient-discount-that-implementations-drop` untersucht den Unterschied.
+Der Satz hat drei Konsequenzen. Erstens brauchen wir für den Score zum Zeitpunkt $t$ nur die Belohnungen ab $t$. Im Beweis entfielen die früheren Belohnungen als Rauschen mit Mittelwert null. Ein Schätzer, der sie weglässt, hat daher denselben Mittelwert und rauscht meist weniger. Zweitens ist der Gradient ein Mittelwert über die besuchten Zustände. Ihr Gewicht hängt davon ab, wie oft und wie früh die Strategie sie besucht. Ein selten erreichter Zustand erhält daher nur einen kleinen Gradienten. Besucht ihn ein Batch gar nicht, ist die Schätzung für seine Zeile exakt null. Deshalb ändern sich die Felder abseits des zuvor erlernten Wegs kaum. Drittens lassen viele Implementierungen in der ersten Form den Faktor $\gamma^t$ weg. Damit treten an die Stelle von $d^{\pi_\theta}_\gamma$ die undiskontierten Besuchshäufigkeiten der Zustände. Das ändert das relative Gewicht spät besuchter Zustände und liefert im Allgemeinen eine Aktualisierung, die kein Gradient einer Zielfunktion ist :cite:`Nota.Thomas.2020`. Übung :exref:`ex_policy-gradient-discount-that-implementations-drop` untersucht den Unterschied.
 
 <!--en:7ccd180d-->
 ## Aufwand und Grenzen
@@ -203,7 +203,7 @@ Der Satz hat drei Konsequenzen. Erstens brauchen wir für den Score zum Zeitpunk
 Der Schätzer :eqref:`eq_reinforce` mittelt über Trajektorien aus der *aktuellen* Strategie. Nach einer Aktualisierung haben sich die Parameter geändert, und die bereits gesammelten Trajektorien folgen nicht länger der Verteilung $P(\tau;\theta)$. Verfahren mit dieser Anforderung heißen *On-Policy-Verfahren*. Sie sammeln für jede Aktualisierung einen neuen Batch. Q-Learning ist ein *Off-Policy-Verfahren*. Seine Aktualisierungsregel lernt über die gierige Strategie anhand von Übergängen, die eine beliebige Verhaltensstrategie erzeugt hat (:numref:`sec_qlearning`). Wir messen den Datenbedarf von REINFORCE in Umgebungsschritten:
 
 <!--en:c49c7657-->
-Der Mittelwert eines Batchs erreicht erstmals $0.7$, etwa $90\%$ der Obergrenze, nach 25 bis 50 Aktualisierungen. Das entspricht 3000 bis 7000 Umgebungsschritten. Der gesamte Lauf mit 256 Aktualisierungen braucht etwa 27 000 Schritte, denn noch lange nachdem sich die Strategie nicht mehr verbessert, sammelt jede Aktualisierung einen neuen Batch. Auf derselben Karte fand tabellarisches Q-Learning mit $\alpha = 0.9$ in fast jedem Lauf eine Tabelle, mit der die gierige Strategie das Ziel erreicht. Der gesamte Lauf dauerte etwa 3500 Schritte (:numref:`sec_qlearning`). Es liegt nahe, einen Batch für mehrere Aktualisierungen zu verwenden. Ohne Korrektur ist das jedoch nicht gerechtfertigt (Aufgabe :exref:`ex_policy-gradient-breaking-policy-rule-purpose`).
+Der Mittelwert eines Batchs erreicht erstmals $0.7$, etwa $90\%$ der Obergrenze, nach 25 bis 50 Aktualisierungen. Das entspricht 3000 bis 7000 Umgebungsschritten. Der gesamte Lauf mit 256 Aktualisierungen braucht etwa 27 000 Schritte, denn noch lange nachdem sich die Strategie nicht mehr verbessert, sammelt jede Aktualisierung einen neuen Batch. Auf derselben Karte fand tabellarisches Q-Learning mit $\alpha = 0.9$ in fast jedem Lauf eine Tabelle, mit der die gierige Strategie das Ziel erreicht. Der gesamte Lauf dauerte etwa 3500 Schritte (:numref:`sec_qlearning`). Es liegt nahe, einen Batch für mehrere Aktualisierungen zu verwenden. Ohne Korrektur ist das jedoch nicht gerechtfertigt (Übung :exref:`ex_policy-gradient-breaking-policy-rule-purpose`).
 
 <!--en:f19bfe1b-->
 ### Erwartungstreue und Varianz
@@ -221,7 +221,7 @@ Jeder Eintrag von $P_{\pi_\theta}$ und $r_{\pi_\theta}$ ist eine glatte Funktion
 Der Ertrag dieser Strategie liegt zwischen dem der Gleichverteilungsstrategie und der Obergrenze. Halten wir nun $\theta$ fest und ziehen wir viele Schätzungen. `tabular_score` summiert die gewichteten Scores $w_t\,(e_{a_t} - \pi_\theta(\cdot \mid s_t))$ eines Batchs nach :eqref:`eq_softmax_score` jeweils in der Zeile des zugehörigen Zustands. Damit berechnet `reinforce_estimate` eine Ziehung von :eqref:`eq_reinforce`, ähnlich wie `verifier_step`. Jeder Schritt erhält den Ertrag seiner Episode als Gewicht, die Summe teilen wir durch $n$. Für jede Batchgröße $n$ ziehen wir fünfzig Schätzungen und geben drei Zahlen relativ zu $\|\nabla_\theta J\|$ aus. Die erste ist die Wurzel aus dem mittleren quadratischen Fehler einer einzelnen Ziehung, die zweite der Fehler des Mittelwerts der fünfzig Ziehungen. Die dritte gibt an, welcher Fehler für diesen Mittelwert bei einem erwartungstreuen Schätzer zu erwarten wäre, also die erste Zahl geteilt durch $\sqrt{50}$:
 
 <!--en:df10ab1e-->
-Bei $n = 4$ weicht eine einzelne Ziehung um mehr als das Dreifache der Länge des zu schätzenden Gradienten ab. Manche Ziehungen können null ergeben, weil keine Episode des Batchs das Ziel erreicht hat. Der Fehler halbiert sich bei jeder Vervierfachung von $n$, wie es das $1/\sqrt n$-Gesetz aus dem einfachsten Fall vorhersagt. Bei jedem $n$ weicht der Mittelwert aus fünfzig Ziehungen etwa so stark ab wie bei einem erwartungstreuen Schätzer. Der Test findet also keine Verzerrung. Aufgabe :exref:`ex_policy-gradient-testing-unbiasedness` erweitert ihn auf wesentlich mehr Ziehungen, bei denen auch eine kleine Verzerrung sichtbar würde.
+Bei $n = 4$ weicht eine einzelne Ziehung um mehr als das Dreifache der Länge des zu schätzenden Gradienten ab. Manche Ziehungen können null ergeben, weil keine Episode des Batchs das Ziel erreicht hat. Der Fehler halbiert sich bei jeder Vervierfachung von $n$, wie es das $1/\sqrt n$-Gesetz aus dem einfachsten Fall vorhersagt. Bei jedem $n$ weicht der Mittelwert aus fünfzig Ziehungen etwa so stark ab wie bei einem erwartungstreuen Schätzer. Der Test findet also keine Verzerrung. Übung :exref:`ex_policy-gradient-testing-unbiasedness` erweitert ihn auf wesentlich mehr Ziehungen, bei denen auch eine kleine Verzerrung sichtbar würde.
 
 <!--en:f82d046d-->
 ### Plateaus und Konvergenz
@@ -230,7 +230,7 @@ Bei $n = 4$ weicht eine einzelne Ziehung um mehr als das Dreifache der Länge de
 Die Zielfunktion ist in $\theta$ nicht konkav. Schon im einfachsten Fall ist $J = p$ eine logistische Funktion von $\theta_1 - \theta_2$, die zu beiden Seiten abflacht. Bei einer nichtkonkaven Funktion kann der Gradientenaufstieg im Allgemeinen an einem ungünstigen stationären Punkt zum Stillstand kommen. Bei einer tabellarischen Softmax-Strategie ist das ausgeschlossen. Es gibt keinen suboptimalen stationären Punkt. Weist die Verteilung der Startzustände jedem Zustand eine positive Wahrscheinlichkeit zu, konvergiert der exakte Gradientenaufstieg mit hinreichend kleiner Schrittweite zu einer optimalen Strategie :cite:`Agarwal.Kakade.Lee.ea.2021,Mei.Xiao.Szepesvari.ea.2020`. Die Konvergenz kann dennoch langsam sein. Hat die bessere Aktion in einem Zustand eine geringe Wahrscheinlichkeit, enthält der Gradient ihrer Präferenz diese Wahrscheinlichkeit als Faktor. Der Aufstieg kommt auf einem solchen Plateau nur langsam voran. Es gibt Markov-Entscheidungsprozesse, bei denen die Zahl der Schritte für den exakten Softmax-Gradientenaufstieg exponentiell mit der Anzahl der Zustände wächst :cite:`Li.Wei.Chi.ea.2021`.
 
 <!--en:ad72a7f9-->
-Aktualisierungen aus Stichproben mit fester Schrittweite bergen ein zweites Risiko. Einige zufällig erfolgreiche Batches können die Strategie in einem Zustand nahezu deterministisch auf eine schlechtere Aktion festlegen. Danach ist der Gradient, der diese Wahl rückgängig machen würde, winzig. Die Strategie bleibt lange bei dieser Wahl :cite:`Mei.Dai.Xiao.ea.2021`. Auf griffigem Eis endeten alle zwölf Läufe nur wenige Hundertstel unter der Obergrenze. Auf rutschigem Eis pendelt sich dasselbe Verfahren je nach Zufallsstartwert auf unterschiedlichen Niveaus ein, teils weit unter dem Optimum. Aufgabe :exref:`ex_policy-gradient-softmax-plateaus` untersucht die Ursache.
+Aktualisierungen aus Stichproben mit fester Schrittweite bergen ein zweites Risiko. Einige zufällig erfolgreiche Batches können die Strategie in einem Zustand nahezu deterministisch auf eine schlechtere Aktion festlegen. Danach ist der Gradient, der diese Wahl rückgängig machen würde, winzig. Die Strategie bleibt lange bei dieser Wahl :cite:`Mei.Dai.Xiao.ea.2021`. Auf griffigem Eis endeten alle zwölf Läufe nur wenige Hundertstel unter der Obergrenze. Auf rutschigem Eis pendelt sich dasselbe Verfahren je nach Zufallsstartwert auf unterschiedlichen Niveaus ein, teils weit unter dem Optimum. Übung :exref:`ex_policy-gradient-softmax-plateaus` untersucht die Ursache.
 
 <!--en:d8e2142c-->
 Wir können eine Strategie nun allein anhand ihrer eigenen Episoden und deren Belohnungen verbessern, ohne Modell, Experten oder Wertetabelle. Bei der Aufgabe mit Prüfprogramm hat dieselbe Aktualisierung bereits die Form des Post-Trainings eines Sprachmodells. Eine Antwort ist eine Trajektorie und erhält am Ende ihre Belohnung. Die Schätzung stimmt im Mittel. Bei der festgehaltenen Strategie und vier Episoden pro Batch weicht eine einzelne Ziehung jedoch um mehr als das Dreifache der Gradientenlänge ab, und jede erfolglose Episode trägt nichts bei. In :numref:`sec_baselines` untersuchen wir, wie viel von diesem Rauschen sich entfernen lässt, ohne den Mittelwert zu verschieben.
@@ -260,7 +260,7 @@ Policy-Gradient-Verfahren verbessern eine parametrisierte Strategie $\pi_\theta$
 1. [code] **Das Theorem in einer Tabelle.** ● Bezeichnen Sie für die tabellarische Softmax-Strategie mit $\rho_\gamma(s) = \sum_{t \geq 0} \gamma^t d^{\pi_\theta}_t(s)$ die diskontierte Anzahl der Besuche in $s$, sodass $d^{\pi_\theta}_\gamma = (1 - \gamma)\rho_\gamma$ in :eqref:`eq_pg_theorem` gilt.
     1. Kombinieren Sie die Darstellung über die Zustandsbelegung aus :eqref:`eq_pg_theorem` mit :eqref:`eq_softmax_score` und zeigen Sie, dass
        $$\frac{\partial J}{\partial \theta_{s,a'}} = \rho_\gamma(s)\, \pi_\theta(a' \mid s) \big( Q^{\pi_\theta}(s,a') - V^{\pi_\theta}(s) \big).$$
-    1. Nach Aufgabe :exref:`ex_value-iter-linear-system`b aus :numref:`sec_valueiter` ist $\rho_\gamma^\top$ diejenige Zeile von $(I - \gamma P_{\pi_\theta})^{-1}$, die zu $s_0$ gehört. Berechnen Sie $\rho_\gamma$, $V^{\pi_\theta}$ und $Q^{\pi_\theta}$ an den Parametern von `probe`, indem Sie lineare Gleichungssysteme mit `mdp.P` und `mdp.r` lösen. Setzen Sie die Größen in die Formel ein und vergleichen Sie das Ergebnis mit `g_exact`.
+    1. Nach Übung :exref:`ex_value-iter-linear-system`b aus :numref:`sec_valueiter` ist $\rho_\gamma^\top$ diejenige Zeile von $(I - \gamma P_{\pi_\theta})^{-1}$, die zu $s_0$ gehört. Berechnen Sie $\rho_\gamma$, $V^{\pi_\theta}$ und $Q^{\pi_\theta}$ an den Parametern von `probe`, indem Sie lineare Gleichungssysteme mit `mdp.P` und `mdp.r` lösen. Setzen Sie die Größen in die Formel ein und vergleichen Sie das Ergebnis mit `g_exact`.
     1. Auf rutschigem Eis bewegt ein Befehl $a$ den Agenten in Richtung $a$ oder in eine der beiden dazu senkrechten Richtungen, jeweils mit Wahrscheinlichkeit $1/3$. Zeigen Sie, dass beide Karten bei der Gleichverteilungsstrategie dieselbe Kette induzieren und somit dasselbe $\rho_\gamma$ und dasselbe $V$ ergeben. Zeigen Sie außerdem, dass für den Aktionswert $Q(s, a)$ auf rutschigem Eis die Beziehung $Q_\textrm{slip}(s,a) - V(s) =
        -\tfrac{1}{3}\big(Q_\textrm{calm}(s, \bar a) - V(s)\big)$ gilt. Dabei ist $\bar a$ der zu $a$ entgegengesetzte Befehl. Folgern Sie, dass der exakte Gradient bei $\theta = 0$ auf rutschigem Eis nur ein Drittel so lang ist. Prüfen Sie das mit `policy_objective` für beide Übergangstabellen.
    :exlabel:`ex_policy-gradient-theorem-table`
@@ -292,7 +292,7 @@ Policy-Gradient-Verfahren verbessern eine parametrisierte Strategie $\pi_\theta$
    $$F(\theta) = \mathbb{E}_{\tau \sim P(\cdot;\, \theta)} \Big[ \sum_{t \geq 0} \nabla_\theta \log \pi_\theta(a_t \mid s_t)\ Q^{\pi_\theta}(s_t, a_t) \Big].$$
 
    :citet:`Nota.Thomas.2020` beweisen, dass $F$ nicht der Gradient einer Funktion sein muss. Sie konstruieren einen MDP, in dem exakte Aktualisierungen entlang von $F$ die Strategie in Richtung der schlechtestmöglichen Strategie treiben. Prüfen Sie in den folgenden Teilaufgaben die erste Aussage auf FrozenLake. Konstruieren Sie dann einen kleinen MDP, in dem ein Schritt entlang von $F$ den Wert von $J$ senkt. Ein solcher Schritt ist der Ausgangspunkt der zweiten Aussage.
-    1. Zeigen Sie analog zu Aufgabe :exref:`ex_policy-gradient-theorem-table`a, dass
+    1. Zeigen Sie analog zu Übung :exref:`ex_policy-gradient-theorem-table`a die Beziehung
 
        $$F_{s,a'}(\theta) = \rho_1(s)\, \pi_\theta(a' \mid s) \big( Q^{\pi_\theta}(s,a') - V^{\pi_\theta}(s) \big),$$
 
@@ -303,7 +303,7 @@ Policy-Gradient-Verfahren verbessern eine parametrisierte Strategie $\pi_\theta$
    :exlabel:`ex_policy-gradient-discount-that-implementations-drop`
 
 <!--en:d3d8dcd9-->
-[Diskussionen](https://d2l.discourse.group/t/36798)
+[Diskussion](https://d2l.discourse.group/t/36798)
 
 <!--en:64a6a941-->
 Policy-Gradient und REINFORCE<br>**Softmax-Präferenzen und Score-Funktion · Trick mit der logarithmischen Ableitung · Wegfall des Übergangskerns · REINFORCE · Policy-Gradient-Theorem · On-Policy-Varianz**
@@ -315,10 +315,10 @@ Policy-Gradient und REINFORCE<br>**Softmax-Präferenzen und Score-Funktion · Tr
 [Motivation und Grundidee]{.kicker}
 
 <!--en:423fc5cc-->
-- **Von Gewichten beim Klonen zu Ertragsgewichten:** Beim Verhaltensklonen erhöhten wir $\frac{1}{N}\sum_t w_t \log \pi_\theta(a_t \mid s_t)$ mit $w_t = 1$ anhand von Expertendaten. REINFORCE erzeugt selbst Episoden mit $\pi_\theta$ und setzt $w_t = R(\tau)$.
+- **Von Gewichten beim Klonen zu Ertragsgewichten:** Das Verhaltensklonen maximierte $\frac{1}{N}\sum_t w_t \log \pi_\theta(a_t \mid s_t)$ mit $w_t = 1$ anhand von Expertendaten. REINFORCE erzeugt selbst Episoden mit $\pi_\theta$ und setzt $w_t = R(\tau)$.
 
 <!--en:74d22bcc-->
-- **Die Einsicht von Williams (1992):** Gewichten wir den Score $\nabla_\theta \log \pi_\theta(a_t \mid s_t)$ jeder gezogenen Aktion mit $R(\tau)$, erhalten wir einen erwartungstreuen stochastischen Gradienten von $J(\theta) = \mathbb{E}[R(\tau)]$.
+- **Die Einsicht von Williams (1992):** Die Gewichtung des Scores $\nabla_\theta \log \pi_\theta(a_t \mid s_t)$ jeder gezogenen Aktion mit $R(\tau)$ liefert einen erwartungstreuen stochastischen Gradienten von $J(\theta) = \mathbb{E}[R(\tau)]$.
 
 <!--en:81b6237c-->
 ::: {.slide title="Softmax-Präferenzen und Score-Funktion"}
@@ -354,7 +354,7 @@ Eine deterministische $\mathrm{argmax}$-Strategie hat fast überall den Gradient
 [Differenzieren eines Erwartungswerts]{.kicker}
 
 <!--en:385fdd82-->
-- **Der Trick mit der logarithmischen Ableitung ($\nabla_\theta P = P\,\nabla_\theta \log P$):** Multiplizieren und Dividieren mit bzw. durch $P(\tau; \theta)$ macht aus $\nabla_\theta \sum_\tau P(\tau; \theta)R(\tau)$ wieder einen Erwartungswert $\mathbb{E}_{\tau \sim P}[R(\tau)\,\nabla_\theta \log P(\tau; \theta)]$, den wir durch Ziehungen schätzen können.
+- **Der Trick mit der logarithmischen Ableitung ($\nabla_\theta P = P\,\nabla_\theta \log P$):** Erweitern mit $P(\tau; \theta)$ überführt $\nabla_\theta \sum_\tau P(\tau; \theta)R(\tau)$ wieder in einen durch Ziehen schätzbaren Erwartungswert $\mathbb{E}_{\tau \sim P}[R(\tau)\,\nabla_\theta \log P(\tau; \theta)]$.
 
 <!--en:fe8778b4-->
 ::: {.slide title="Warum der unbekannte Übergangskern wegfällt"}
@@ -366,7 +366,7 @@ Eine deterministische $\mathrm{argmax}$-Strategie hat fast überall den Gradient
 Der Logarithmus verwandelt das Produkt $P(\tau; \theta)$ für die Trajektorie in eine Summe, in der nur die Terme der Strategie von $\theta$ abhängen:
 
 <!--en:de9d12e3-->
-- **Modellfreie Gradientenschätzung:** Die Dynamik der Umgebung $P(s_{t+1} \mid s_t, a_t)$ bestimmt, welche Trajektorien wir ziehen. Ihre Ableitungen nach $\theta$ sind jedoch identisch null.
+- **Modellfreie Gradientenschätzung:** Die Dynamik der Umgebung $P(s_{t+1} \mid s_t, a_t)$ bestimmt, welche Trajektorien gezogen werden. Ihre Ableitungen nach $\theta$ sind jedoch identisch null.
 
 <!--en:2024699c-->
 ::: {.slide title="Der REINFORCE-Schätzer und seine geometrische Deutung"}
@@ -375,10 +375,10 @@ Der Logarithmus verwandelt das Produkt $P(\tau; \theta)$ für die Trajektorie in
 [Monte-Carlo-Schätzung des Policy-Gradienten]{.kicker}
 
 <!--en:c44ab3eb-->
-Mitteln wir $R(\tau)\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ über $n$ gezogene Trajektorien $\tau_1, \ldots, \tau_n$, erhalten wir den **REINFORCE**-Schätzer von Williams:
+Das Mittel von $R(\tau)\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ über $n$ gezogene Trajektorien $\tau_1, \ldots, \tau_n$ liefert den **REINFORCE**-Schätzer von Williams:
 
 <!--en:f69a7b68-->
-- **Einstufiges Beispiel mit Gauß-Verteilung:** Für $\pi_\theta(a) = \mathcal{N}(a; \mu, 1)$ lautet der Score $\partial_\mu \log \pi_\theta(a) = a - \mu$.
+- **1-Schritt-Beispiel mit Gauß-Verteilung:** Für $\pi_\theta(a) = \mathcal{N}(a; \mu, 1)$ lautet der Score $\partial_\mu \log \pi_\theta(a) = a - \mu$.
 
 <!--en:088f8b7c-->
 - **Zugkraft proportional zur Belohnung:** Jede gezogene Aktion $a_i$ zieht $\mu$ in Richtung $a_i$, proportional zu $R(a_i)$. Mit 12 Ziehungen verschiebt sich $\mu$ von $0$ auf $0.32$ (exakter Gradient $0.52$).
@@ -393,7 +393,7 @@ Mitteln wir $R(\tau)\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ über $n
 Bei `VerifierTask` (4 Prompts, 9 Antworten) besteht eine Trajektorie aus einer einzigen Antwort $y \sim \pi_\theta(\cdot \mid x)$. Dabei mittelt `verifier_step` pro Prompt über $K$ mit der Belohnung gewichtete Scores $\mathbf{e}_y - \pi_\theta(\cdot \mid x)$:
 
 <!--en:5c9eac0b-->
-- **Austauschbare Gewichtung:** Mit `weighting = lambda r: r` erhalten wir gewöhnliches REINFORCE. In §{sec_baselines} machen innerhalb der Gruppe standardisierte Belohnungen aus genau derselben Funktion GRPO.
+- **Austauschbare Gewichtung:** Die Übergabe von `weighting = lambda r: r` führt gewöhnliches REINFORCE aus. In §{sec_baselines} machen innerhalb der Gruppe standardisierte Belohnungen aus genau derselben Funktion GRPO.
 
 <!--en:7c97a577-->
 ::: {.slide title="Prüfung der Erwartungstreue an der Aufgabe mit Prüfprogramm"}
@@ -402,7 +402,7 @@ Bei `VerifierTask` (4 Prompts, 9 Antworten) besteht eine Trajektorie aus einer e
 [Schätzungen aus Ziehungen und exakter Gradient aus neun Termen]{.kicker}
 
 <!--en:d781f7f7-->
-Der Vergleich von $10{,}000$ unabhängigen Gruppenschätzungen mit $K = 16$ und dem exakten Gradienten aus 9 Termen $\nabla_{\theta_x} J_x = \sum_y \pi_\theta(y \mid x)r(x, y)(\mathbf{e}_y - \pi_\theta(\cdot \mid x))$ bestätigt unsere theoretische Varianzformel:
+Der Vergleich von $10{,}000$ unabhängigen Gruppenschätzungen mit $K = 16$ und dem exakten Gradienten aus 9 Termen $\nabla_{\theta_x} J_x = \sum_y \pi_\theta(y \mid x)r(x, y)(\mathbf{e}_y - \pi_\theta(\cdot \mid x))$ bestätigt die theoretische Varianzformel:
 
 <!--en:a1a57a15-->
 - **Exakte Übereinstimmung mit $\sqrt{(1-p)/(Kp)}$:** Bei $p \approx 1/8$ und $K = 16$ hat eine Gruppenschätzung den relativen RMS-Fehler $\sqrt{7 / 16} = 0.66$. Bei Mittelung über $M$ Gruppen sinkt der Fehler ungefähr wie $0.66/\sqrt{M}$, ohne dass eine Verzerrung zurückbleibt. Der Fehler eines einzelnen Mittelwerts kann bis zu etwa doppelt so groß sein wie dieser Richtwert.
@@ -420,7 +420,7 @@ Der Vergleich von $10{,}000$ unabhängigen Gruppenschätzungen mit $K = 16$ und 
 `train_reinforce_tabular` sammelt $n = 16$ vollständige Episoden in einem flachen `Batch`, wiederholt den Ertrag $R(\tau_i)$ jeder Episode mit `batch.per_step(R)` für alle ihre Schritte und ruft `d2l.policy_step` auf:
 
 <!--en:4ba31ea3-->
-- **Warum zuerst griffiges Eis?** Bei der Gleichverteilungsstrategie verringert rutschiges Eis den Einfluss jeder Aktion auf die Richtung auf den Faktor $1/3$. Dadurch schrumpft $\|\nabla_\theta J\|$ auf ein Drittel. Für dasselbe Signal-Rausch-Verhältnis brauchen wir $9\times$ so große Batches.
+- **Warum zuerst griffiges Eis?** Bei der Gleichverteilungsstrategie verringert rutschiges Eis den Einfluss jeder Aktion auf die Richtung auf den Faktor $1/3$. Dadurch schrumpft $\|\nabla_\theta J\|$ auf ein Drittel. Dasselbe Signal-Rausch-Verhältnis erfordert $9\times$ so große Batches.
 
 <!--en:127fa4ff-->
 ::: {.slide title="Trainingsverläufe und die erlernte Strategie auf dem Gitter" layout="tight"}
@@ -429,7 +429,7 @@ Der Vergleich von $10{,}000$ unabhängigen Gruppenschätzungen mit $K = 16$ und 
 [Von gleichverteilter Exploration zum deterministischen kürzesten Weg]{.kicker}
 
 <!--en:4408ef86-->
-Trainieren wir `Policy.tabular(16, 4)` mit 12 Zufallsstartwerten über 256 Aktualisierungen auf griffigem Eis in FrozenLake, zeigt sich die typische S-Kurve des Lernens mit Policy-Gradienten:
+Das Training von `Policy.tabular(16, 4)` mit 12 Zufallsstartwerten über 256 Aktualisierungen auf griffigem Eis in FrozenLake zeigt die typische S-Kurve des Lernens mit Policy-Gradienten:
 
 <!--en:bab91dd8-->
 - **Das anfängliche Plateau verlassen:** Frühe Batches bleiben meist ohne Erfolg ($\hat{u} = \mathbf{0}$). Sobald ein Batch das Ziel erreicht, verstärkt Adam die 6 zugehörigen Aktionen und legt sich auf einen der kürzesten Wege mit 6 Zügen fest ($\gamma^5 \approx 0.774$).
@@ -456,7 +456,7 @@ Trainieren wir `Policy.tabular(16, 4)` mit 12 Zufallsstartwerten über 256 Aktua
 Der Erwartungswert $\mathbb{E}_{\tau \sim P(\cdot; \theta)}$ bezieht sich auf die *aktuellen* Parameter $\theta$. Bereits nach einer einzigen Aktualisierung sind frühere Trajektorien daher veraltet:
 
 <!--en:61eb1b37-->
-- **Mehrbedarf an On-Policy-Daten:** Bis zu einem mittleren Batchertrag von $0.70$ dauert es im Median $32$ Aktualisierungen ($4{,}313$ Schritte). Für 256 Aktualisierungen brauchen wir $\approx 27{,}000$ Schritte, gegenüber $\approx 3{,}500$ Schritten beim Off-Policy-Q-Learning auf demselben griffigen Eis.
+- **Mehrbedarf an On-Policy-Daten:** Bis zu einem mittleren Batchertrag von $0.70$ dauert es im Median $32$ Aktualisierungen ($4{,}313$ Schritte). 256 Aktualisierungen verbrauchen $\approx 27{,}000$ Schritte, gegenüber $\approx 3{,}500$ Schritten beim Off-Policy-Q-Learning auf demselben griffigen Eis.
 
 <!--en:6476c0b5-->
 ::: {.slide title="Exakter Policy-Gradient durch differenzierbares Lösen eines linearen Gleichungssystems"}
@@ -465,7 +465,7 @@ Der Erwartungswert $\mathbb{E}_{\tau \sim P(\cdot; \theta)}$ bezieht sich auf di
 [Exakter Referenzwert auf FrozenLake]{.kicker}
 
 <!--en:581a899e-->
-Da $J(\theta) = V^{\pi_\theta}(s_0) = [(I - \gamma P_{\pi_\theta})^{-1}r_{\pi_\theta}]_{s_0}$ eine glatte rationale Funktion von $\theta$ ist, können wir durch `linalg.solve` differenzieren und erhalten den exakten Gradienten $\nabla_\theta J(\theta)$:
+Da $J(\theta) = V^{\pi_\theta}(s_0) = [(I - \gamma P_{\pi_\theta})^{-1}r_{\pi_\theta}]_{s_0}$ eine glatte rationale Funktion von $\theta$ ist, liefert die Differentiation durch `linalg.solve` den exakten Gradienten $\nabla_\theta J(\theta)$:
 
 <!--en:0a770f6d-->
 - **Festgehaltene Strategie:** Nach 16 Aktualisierungen mit Zufallsstartwert 3 erreicht die Strategie $J(\theta) = 0.313$, etwa auf halbem Weg zwischen dem Ertrag $0.008$ der Gleichverteilungsstrategie und der Obergrenze $0.774$. Sie dient uns als Bezugspunkt für die Messung des Schätzrauschens.
@@ -477,10 +477,10 @@ Da $J(\theta) = V^{\pi_\theta}(s_0) = [(I - \gamma P_{\pi_\theta})^{-1}r_{\pi_\t
 [Das Skalierungsgesetz 1/sqrt(n)]{.kicker}
 
 <!--en:b436f8f8-->
-Für die festgehaltene Strategie ziehen wir bei jeder Batchgröße $n \in \{4, 16, 64\}$ jeweils 50 unabhängige REINFORCE-Schätzungen. So messen wir, wie stark die direkte Gewichtung mit Erträgen rauscht:
+Je 50 unabhängige REINFORCE-Schätzungen bei festgehaltener Strategie für die Batchgrößen $n \in \{4, 16, 64\}$ beziffern das starke Rauschen der direkten Gewichtung mit Erträgen:
 
 <!--en:da96fc11-->
-- **Fast vier Gradientenlängen Rauschen bei $n = 4$:** Eine Ziehung aus 4 Episoden verfehlt $\nabla_\theta J$ um **$3.85\times$ die Norm des Gradienten** (bei $3/50$ Batches ist die Schätzung identisch null). Vervierfachen wir $n$, halbiert sich der Fehler ungefähr ($3.85 \to 1.78 \to 0.96$). Der Fehler des Mittels aus 50 Ziehungen stimmt mit $\textrm{one}/\sqrt{50}$ überein, was das Fehlen einer Verzerrung bestätigt.
+- **Fast vier Gradientenlängen Rauschen bei $n = 4$:** Eine Ziehung aus 4 Episoden verfehlt $\nabla_\theta J$ um **$3.85\times$ die Norm des Gradienten** (bei $3/50$ Batches ist die Schätzung identisch null). Eine Vervierfachung von $n$ halbiert den Fehler ungefähr ($3.85 \to 1.78 \to 0.96$). Der Fehler des Mittels aus 50 Ziehungen stimmt mit $\textrm{one}/\sqrt{50}$ überein, was das Fehlen einer Verzerrung bestätigt.
 
 <!--en:98fdb748-->
 ::: {.slide title="Fehlende Konkavität, Softmax-Plateaus und vorzeitige Festlegung"}
@@ -504,7 +504,7 @@ Die Zielfunktion $J(\theta)$ ist in $\theta$ nicht konkav. Schon bei 1 Zustand u
 ::: {.slide title="Verständnisfragen: Policy-Gradienten und REINFORCE"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:bd583f31-->
 Prüfen Sie Ihr Verständnis der Score-Funktion, des Wegfalls der Übergangsterme in der logarithmischen Ableitung und der Skalierung der Varianz:
@@ -528,7 +528,7 @@ Prüfen Sie Ihr Verständnis der Score-Funktion, des Wegfalls der Übergangsterm
 2. $P(s_{t+1} \mid s_t, a_t)$ bestimmt die Verteilung $P(\tau; \theta)$ der gezogenen Trajektorien, auf die sich der Erwartungswert $\mathbb{E}_{\tau \sim P(\cdot; \theta)}[\cdots]$ bezieht. Der Simulator der Umgebung übernimmt die Ziehungen.
 
 <!--en:e3fd949f-->
-3. Da der RMS-Fehler wie $1/\sqrt{n}$ skaliert, brauchen wir $n \approx 4 \times (3.85 / 0.50)^2 \approx 4 \times 59.3 \approx 237$ Episoden pro Batch. Das motiviert die Varianzreduktion mit Baselines in §{sec_baselines}.
+3. Da der RMS-Fehler wie $1/\sqrt{n}$ skaliert, sind $n \approx 4 \times (3.85 / 0.50)^2 \approx 4 \times 59.3 \approx 237$ Episoden pro Batch erforderlich. Das motiviert die Varianzreduktion mit Baselines in §{sec_baselines}.
 
 <!--en:42735f67-->
 ::: {.slide title="Zusammenfassung: Grundlagen des Policy-Gradienten"}
@@ -549,7 +549,7 @@ Prüfen Sie Ihr Verständnis der Score-Funktion, des Wegfalls der Übergangsterm
 | **Wegfall des Übergangskerns** | $\nabla_\theta \log P(\tau; \theta) = \sum_{t=0}^{T-1} \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ | Die unbekannte Dynamik $P(s' \mid s, a)$ fällt aus dem Gradientenschätzer heraus |
 
 <!--en:c2aae91d-->
-| **REINFORCE-Schätzer** | $\hat{u} = \frac{1}{n}\sum_{i=1}^n R(\tau_i)\sum_{t=0}^{T_i-1} \nabla_\theta \log \pi_\theta(a_t^i \mid s_t^i)$ | Erwartungstreue On-Policy-Monte-Carlo-Schätzung des Gradienten mit hoher Varianz (Fehlerskalierung $O(1/\sqrt{n})$) |
+| **REINFORCE-Schätzer** | $\hat{u} = \frac{1}{n}\sum_{i=1}^n R(\tau_i)\sum_{t=0}^{T_i-1} \nabla_\theta \log \pi_\theta(a_t^i \mid s_t^i)$ | Erwartungstreue Monte-Carlo-Schätzung (On-Policy) des Gradienten mit hoher Varianz (Fehlerskalierung $O(1/\sqrt{n})$) |
 
 <!--en:1222f89c-->
 | **Policy-Gradient-Theorem** | $\nabla_\theta J = \mathbb{E}_\tau[\sum_{t \geq 0} \gamma^t \nabla_\theta \log \pi_\theta(a_t \mid s_t) Q^{\pi_\theta}(s_t, a_t)]$ | Das Produkt früherer Belohnungen $r_{<t}$ mit dem Score in Schritt $t$ hat den Erwartungswert null |

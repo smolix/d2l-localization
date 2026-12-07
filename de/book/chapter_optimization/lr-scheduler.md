@@ -35,7 +35,7 @@ Drei klassische Familien parametrischer Lernratenpläne verwenden einen stufenwe
 Dabei bezeichnet $\gamma \in (0, 1)$ den Abfallfaktor, $\tau > 0$ die Zeitskala und $\alpha > 0$ den Exponenten. Wir simulieren $1{,}000$ unabhängige SGD-Läufe im Tal $f(\mathbf{x}) = 0.1 x_1^2 + 2 x_2^2$ über $T = 3{,}000$ Schritte. Daran sehen wir, wie das kumulative Budget $B_T$ und die Endlernrate $\eta_T$ die Konvergenz bestimmen und warum ein zu schneller exponentieller Abfall das Rauschen einfriert:
 
 <!--en:4f317f74-->
-Bei konstanter Lernrate ($\eta = 0.1$) verharrt der mittlere quadratische Fehler auf dem Wert für die stationäre Kugel um das Minimum ($0.25 + 0.016 \approx 0.27$). Beim polynomialen Abfall mit $\alpha = 1/2$ ($\eta_T \approx 0.036$) und $\alpha = 1$ ($\eta_T \approx 0.0033$) folgt der Fehler der Vorhersage aus :eqref:`eq_scheduler-bias-noise` bis auf $0.09\text{--}0.10$ beziehungsweise $0.011\text{--}0.012$. Beim exponentiellen Abfall ($\gamma = 0.98$) beträgt die Endlernrate dagegen nur $10^{-27}$, dennoch verharrt der mittlere quadratische Fehler bei $0.12\text{--}0.13$. Nach Schritt $s$ verbleibt nur noch ein Budget von $R_s \approx \eta_s / (1-\gamma) = 50\eta_s$. Sobald $\eta_s \lesssim 0.1$ gilt ($R_s \lambda_1 \lesssim 1$), reicht es nicht mehr aus, um neu hinzukommendes Rauschen abzubauen. So bleibt eine Varianz von $(1-\gamma)\sigma^2 / (4\lambda_1^2) = 0.125$ bestehen (Aufgabe :exref:`ex_scheduler-frozen-noise`).
+Bei konstanter Lernrate ($\eta = 0.1$) verharrt der mittlere quadratische Fehler auf dem Wert für die stationäre Kugel um das Minimum ($0.25 + 0.016 \approx 0.27$). Beim polynomialen Abfall mit $\alpha = 1/2$ ($\eta_T \approx 0.036$) und $\alpha = 1$ ($\eta_T \approx 0.0033$) folgt der Fehler der Vorhersage aus :eqref:`eq_scheduler-bias-noise` bis auf $0.09\text{--}0.10$ beziehungsweise $0.011\text{--}0.012$. Beim exponentiellen Abfall ($\gamma = 0.98$) beträgt die Endlernrate dagegen nur $10^{-27}$, dennoch verharrt der mittlere quadratische Fehler bei $0.12\text{--}0.13$. Nach Schritt $s$ verbleibt nur noch ein Budget von $R_s \approx \eta_s / (1-\gamma) = 50\eta_s$. Sobald $\eta_s \lesssim 0.1$ gilt ($R_s \lambda_1 \lesssim 1$), reicht es nicht mehr aus, um neu hinzukommendes Rauschen abzubauen. So bleibt eine Varianz von $(1-\gamma)\sigma^2 / (4\lambda_1^2) = 0.125$ bestehen (Übung :exref:`ex_scheduler-frozen-noise`).
 
 <!--en:e3170ea4-->
 ## Verlaufsformen des Lernratenabfalls bei einem Sprachmodell
@@ -260,7 +260,7 @@ Bei einem festen Budget von $T = 2{,}000$ Schritten und einer maximalen Lernrate
 [Warum die Lernrate in der Aufwärmphase steigt]{.kicker}
 
 <!--en:8887e1df-->
-- **Sprung nach dem Vorzeichen ohne Mittelung in Schritt 1:** Bei $t = 1$ verschiebt Adam jedes Gewicht anhand eines einzigen Batches um $\pm\eta_0$. Bei `TinyLM` ($\text{RMS}(\mathbf{W}_0) \approx 0.045$) bewirkt ein Kaltstart mit $\eta_0 = 0.03$ im ersten Schritt einen Sprung um **$67\%$ des anfänglichen Gewichtsbetrags**.
+- **Sprung nach dem Vorzeichen ohne Mittelung in Schritt 1:** Bei $t = 1$ verschiebt Adam jedes Gewicht anhand eines einzigen Batchs um $\pm\eta_0$. Bei `TinyLM` ($\text{RMS}(\mathbf{W}_0) \approx 0.045$) bewirkt ein Kaltstart mit $\eta_0 = 0.03$ in Schritt 1 einen Sprung um **$67\%$ des anfänglichen Gewichtsbetrags**.
 
 <!--en:3952423e-->
 - **Linearer Anstieg über 20 Schritte ($\eta_t = \eta_0\min(1, \frac{t+1}{W})$):** Beginn bei $\eta_0/20 = 0.0015$ (relative Änderung $3.3\%$). So sammeln $\mathbf{m}_t, \mathbf{v}_t$ über $\tau_1 = 10$ Schritte Werte, während die Schärfe unter $2/\eta_t$ bleibt.
@@ -273,8 +273,8 @@ Bei einem festen Budget von $T = 2{,}000$ Schritten und einer maximalen Lernrate
 
 <!--en:9690755e-->
 - Vergleich eines Kaltstarts mit einer linearen Aufwärmphase über $20$ Schritte ($1\%$ von $2{,}000$ Schritten) bei $\eta_0 = 0.03$ und identischen Anfangsgewichten:
-  - **Kaltstart:** Die relative Gewichtsänderung $\|\Delta\mathbf{W}\|_{\text{RMS}}/\|\mathbf{W}\|_{\text{RMS}}$ beträgt im ersten Schritt **$0.67$ ($67\%$)**. Der Verlust stagniert bei etwa $2.8\text{--}2.9$ Nat.
-  - **Linearer Anstieg über 20 Schritte:** Die relative Gewichtsänderung beträgt höchstens **$0.03$** im ersten Schritt und $\le 0.10$ in den Schritten 5–20. Der Validierungsverlust am Ende sinkt um **mehr als ein ganzes Nat** auf $\approx 1.77$ Nat.
+  - **Kaltstart:** Die relative Gewichtsänderung $\|\Delta\mathbf{W}\|_{\text{RMS}}/\|\mathbf{W}\|_{\text{RMS}}$ beträgt in Schritt 1 **$0.67$ ($67\%$)**. Der Verlust stagniert bei etwa $2.8\text{--}2.9$ Nat.
+  - **Linearer Anstieg über 20 Schritte:** Die relative Gewichtsänderung beträgt höchstens **$0.03$** in Schritt 1 und $\le 0.10$ in den Schritten 5–20. Der Validierungsverlust am Ende sinkt um **mehr als ein ganzes Nat** auf $\approx 1.77$ Nat.
 
 <!--en:fa30c425-->
 ::: {.slide title="Faustregeln für Aufwärmdauer und Wahl der maximalen Lernrate"}
@@ -332,7 +332,7 @@ Die Aufwärmphase ermöglicht das Training bei der hohen maximalen Lernrate $\et
 Zweigt bei Schritt $s$ eine kurze Abkühlphase von einem Checkpoint auf dem Plateau ab, ist eine Kopie **sowohl der Modellparameter als auch des Optimiererzustands $(\mathbf{m}_s, \mathbf{v}_s, s)$** erforderlich:
 
 <!--en:855e2efc-->
-**Häufiger Fehler bei Checkpoints:** Startet ein Zweig die Abkühlphase mit einem frisch initialisierten `AdamW` ($\mathbf{m}_0 = \mathbf{v}_0 = \mathbf{0}$), bestimmt allein das Vorzeichen den ersten Schritt. Die Sprünge um $\pm\eta_s$ verfälschen die Gewichte vom Plateau.
+**Häufiger Fehler bei Checkpoints:** Startet ein Zweig die Abkühlphase mit einem frisch initialisierten `AdamW` ($\mathbf{m}_0 = \mathbf{v}_0 = \mathbf{0}$), bestimmt in Schritt 1 allein das Vorzeichen den Schritt. Die Sprünge um $\pm\eta_s$ verfälschen die Gewichte vom Plateau.
 
 <!--en:a48e070c-->
 ::: {.slide title="Modelle für mehrere Trainingsdauern aus einem einzigen Plateaulauf"}
@@ -397,7 +397,7 @@ Die folgenden Fragen zum Entwurf von Lernratenplänen rechnerisch beantworten:
 | **Risiko bei exponentiellem Abfall** | $\eta_t = \eta_0\gamma^t,\quad R_s \approx \frac{\eta_s}{1-\gamma}$ | Rauschen friert bei $\frac{(1-\gamma)\sigma^2}{4\lambda^2}$ ein, sobald $\eta_s \lesssim \frac{1-\gamma}{2\lambda}$ gilt | Schnellen geometrischen Abfall ohne Untergrenze oder polynomial auslaufende Endphase vermeiden |
 
 <!--en:6c3f84c5-->
-| **Lineare Aufwärmphase** | $\eta_t = \eta_0\min\!\left(1, \frac{t+1}{W}\right)$ | Verhindert bei AdamW den Gewichtssprung um $67\%$ im ersten Schritt | Lernrate über $W \sim 1\%\text{--}5\%$ der Schritte erhöhen (stets $\ge \frac{2}{1-\beta_1} = 20$ Schritte) |
+| **Lineare Aufwärmphase** | $\eta_t = \eta_0\min\!\left(1, \frac{t+1}{W}\right)$ | Verhindert bei AdamW den Gewichtssprung um $67\%$ in Schritt 1 | Lernrate über $W \sim 1\%\text{--}5\%$ der Schritte erhöhen (stets $\ge \frac{2}{1-\beta_1} = 20$ Schritte) |
 
 <!--en:03f95063-->
 | **Kosinus-Abfall** | $\eta_t = \eta_T + \frac{\eta_0-\eta_T}{2}\left(1 + \cos\frac{\pi t}{T}\right)$ | Budget $B_T = 0.5\,\eta_0 T$ (für $\eta_T = 0$) | Standard bei festem Trainingsende, wenn $T$ im Voraus bekannt ist |

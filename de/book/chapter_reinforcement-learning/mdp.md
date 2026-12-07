@@ -2,13 +2,13 @@
 # Markov-Entscheidungsprozesse
 
 <!--en:27dedb7f-->
-Stellen Sie sich einen Roboter vor, der einen zugefrorenen See überquert, ein Programm, das ein Brettspiel spielt, oder ein Sprachmodell, das Token für Token eine Antwort schreibt. Jede Entscheidung beeinflusst, was als Nächstes geschieht. Der Roboter rutscht in eine andere Zelle, auf dem Spielbrett entsteht eine andere Stellung, die Antwort nimmt eine andere Wendung. Die Belohnung (reward) kommt vielleicht erst am Ende, und derselbe Befehl kann Verschiedenes bewirken. Bevor wir fragen können, wie man gut handelt, müssen wir das Problem formulieren können. Was weiß der Entscheidungsträger in jedem Schritt, was kann er tun, was folgt daraus und was möchte er erreichen?
+Stellen Sie sich einen Roboter vor, der einen zugefrorenen See überquert, ein Programm, das ein Brettspiel spielt, oder ein Sprachmodell, das Token für Token eine Antwort schreibt. Jede Entscheidung beeinflusst, was als Nächstes geschieht. Der Roboter rutscht auf ein anderes Feld, auf dem Spielbrett entsteht eine andere Stellung, die Antwort nimmt eine andere Wendung. Die Belohnung (reward) kommt vielleicht erst am Ende, und derselbe Befehl kann Verschiedenes bewirken. Bevor wir fragen können, wie man gut handelt, müssen wir das Problem formulieren können. Was weiß der Entscheidungsträger in jedem Schritt, was kann er tun, was folgt daraus und was möchte er erreichen?
 
 <!--en:605bae1d-->
 Bellman formulierte diese Beschreibung 1957 in einer Arbeit über Markov-Entscheidungsprozesse :cite:`BellmanMDP`. Seine Idee war, alles Vergangene, was für die Zukunft zählt, in einem *Zustand* (state) zusammenzufassen. Dann hängen die Folgen einer Aktion nur von dem Zustand ab, in dem sie ausgeführt wird. Diese eine Annahme macht das Problem lösbar. Hängt die Zukunft allein vom gegenwärtigen Zustand ab, genügt für jeden Zustand eine Zahl, die angibt, wie gut es ist, dort zu sein. Das daraus entstandene Modell, der *Markov-Entscheidungsprozess* (Markov decision process, MDP), gehört heute zu den Standardwerkzeugen des Operations Research :cite:`Puterman.1994`. Alle Verfahren in diesem und im nächsten Kapitel arbeiten mit diesem Modell, von der dynamischen Programmierung bis zum Training von Sprachmodellen mit einer Belohnung.
 
 <!--en:14dcc2bc-->
-Wir betrachten einen zugefrorenen See mit sechzehn Zellen. Er ist klein genug, um jede Größe von Hand nachzurechnen. Dennoch zeigt sich hier, was Entscheidungen über mehrere Schritte hinweg schwierig macht. Auf glattem Eis rutscht der Agent oft an eine andere Stelle als beabsichtigt. Wir lesen die Übergangstabelle des Sees aus einem Simulator aus und benennen ihre Bestandteile. Dann definieren wir den Ertrag (return), den ein Agent maximiert, und die Diskontierung, die ihn endlich hält. Wir fragen, was ein Zustand enthalten muss, und untersuchen einen scheinbar hilfreichen Bonus, mit dem der Agent dafür belohnt wird, im Kreis zu laufen. Zum Abschluss betrachten wir ein zweites, noch kleineres Beispiel. Ein Sprachmodell löst Rechenaufgaben, und ein Prüfprogramm bewertet seine Antworten.
+Wir betrachten einen zugefrorenen See mit sechzehn Feldern. Er ist klein genug, um jede Größe von Hand nachzurechnen. Dennoch zeigt sich hier, was Entscheidungen über mehrere Schritte hinweg schwierig macht. Auf rutschigem Eis rutscht der Agent oft an eine andere Stelle als beabsichtigt. Wir lesen die Übergangstabelle des Sees aus einem Simulator aus und benennen ihre Bestandteile. Dann definieren wir den Ertrag (return), den ein Agent maximiert, und die Diskontierung, die ihn endlich hält. Wir fragen, was ein Zustand enthalten muss, und untersuchen einen scheinbar hilfreichen Bonus, mit dem der Agent dafür belohnt wird, im Kreis zu laufen. Zum Abschluss betrachten wir ein zweites, noch kleineres Beispiel. Ein Sprachmodell löst Rechenaufgaben, und ein Prüfprogramm bewertet seine Antworten.
 
 <!--en:5af97cd0-->
 In diesem Kapitel verwenden wir die Symbole aus :numref:`tab_rl_notation`. Die Symbole für diesen Abschnitt definieren wir im Folgenden. Die übrigen führen wir in späteren Abschnitten jeweils bei der ersten Verwendung ein.
@@ -50,7 +50,7 @@ In diesem Kapitel verwenden wir die Symbole aus :numref:`tab_rl_notation`. Die S
 | $\pi(a \mid s)$, $\pi(s)$ | Strategie: Wahrscheinlichkeit für Aktion $a$ im Zustand $s$ bzw. Aktion einer deterministischen Strategie | :numref:`sec_mdp`, :numref:`sec_valueiter` |
 
 <!--en:225a85fc-->
-| $\ell(s)$ | Manhattan-Distanz von Zelle $s$ zum Ziel | :numref:`sec_mdp` |
+| $\ell(s)$ | Manhattan-Distanz von Feld $s$ zum Ziel | :numref:`sec_mdp` |
 
 <!--en:e3d7dd82-->
 | $\Phi(s)$ | Potential eines Bonus zur Belohnungsgestaltung | :numref:`sec_mdp` |
@@ -155,25 +155,25 @@ In diesem Kapitel verwenden wir die Symbole aus :numref:`tab_rl_notation`. Die S
 ## Das Modell
 
 <!--en:64dba2ad-->
-:numref:`fig_rl_gridworld` zeigt den See. Wir verwenden FrozenLake aus der Gymnasium-Sammlung :cite:`Towers.Kwiatkowski.Terry.ea.2024` in allen Abschnitten dieses Kapitels, die mit Tabellen arbeiten. Der Agent startet in der Zelle oben links und versucht, das Ziel unten rechts zu erreichen. Dort erhält er eine Belohnung von eins. Vier Zellen sind Löcher. Sobald der Agent ein Loch oder das Ziel betritt, endet der Versuch. Auf *glattem* Eis bewegt sich der Agent bei einem Befehl mit Wahrscheinlichkeit $1/3$ in die gewählte Richtung und mit Wahrscheinlichkeit $1/3$ in jede der beiden Richtungen senkrecht dazu. Würde er den Rand des Gitters überschreiten, bleibt er an Ort und Stelle.
+:numref:`fig_rl_gridworld` zeigt den See. Wir verwenden FrozenLake aus der Gymnasium-Sammlung :cite:`Towers.Kwiatkowski.Terry.ea.2024` in allen Abschnitten dieses Kapitels, die mit Tabellen arbeiten. Der Agent startet auf dem Feld oben links und versucht, das Ziel unten rechts zu erreichen. Dort erhält er eine Belohnung von eins. Vier Felder sind Löcher. Sobald der Agent ein Loch oder das Ziel betritt, endet der Versuch. Auf *rutschigem* Eis bewegt sich der Agent bei einem Befehl mit Wahrscheinlichkeit $1/3$ in die gewählte Richtung und mit Wahrscheinlichkeit $1/3$ in jede der beiden Richtungen senkrecht dazu. Würde er den Rand des Gitters überschreiten, bleibt er an Ort und Stelle.
 
 <!--en:dddc666a-->
-![Der See. (a) S bezeichnet den Start, G das Ziel. Die grauen Zellen mit H sind Löcher. Jede Zelle trägt ihren Zustandsindex. Ohne Rutschen führt der kürzeste Weg in sechs Zügen zum Ziel. (b) Ein Befehl auf glattem Eis. Aus Zustand $s = 9$ führt die Aktion *unten* mit Wahrscheinlichkeit $1/3$ in jede der Zellen 13, 8 und 10. Der beabsichtigte Zug ist eines von drei gleich wahrscheinlichen Ergebnissen. Ihre Wahrscheinlichkeiten summieren sich zu eins.](../img/mdl-rl-gridworld.svg)
+![Der See. (a) S bezeichnet den Start, G das Ziel. Die grauen Felder mit H sind Löcher. Jedes Feld trägt seinen Zustandsindex. Ohne Rutschen führt der kürzeste Weg in sechs Zügen zum Ziel. (b) Ein Befehl auf rutschigem Eis. Aus Zustand $s = 9$ führt die Aktion *unten* mit Wahrscheinlichkeit $1/3$ auf jedes der Felder 13, 8 und 10. Der beabsichtigte Zug ist eines von drei gleich wahrscheinlichen Ergebnissen. Ihre Wahrscheinlichkeiten summieren sich zu eins.](../img/mdl-rl-gridworld.svg)
 
 <!--en:afd6c398-->
-Betrachten wir den Agenten in Zelle 9, drei Züge vom Ziel entfernt. Bei drei seiner vier Befehle rutscht er in je einem von drei Fällen in das Loch in Zelle 5. Nur bei *unten* ist das ausgeschlossen. Allerdings rutscht er bei *unten* in zwei von drei Fällen seitwärts, in Zelle 8 oder 10. Lohnt sich die Sicherheit von *unten* trotz der Schritte, die der Agent durch seitliches Rutschen verliert? Um die Befehle zu vergleichen, müssen wir wissen, wohin jeder führen kann, welche Möglichkeiten der Agent dort hat und was er am Ende erhält.
+Betrachten wir den Agenten auf Feld 9, drei Züge vom Ziel entfernt. Bei drei seiner vier Befehle rutscht er in je einem von drei Fällen in das Loch auf Feld 5. Nur bei *unten* ist das ausgeschlossen. Allerdings rutscht er bei *unten* in zwei von drei Fällen seitwärts, auf Feld 8 oder 10. Lohnt sich die Sicherheit von *unten* trotz der Schritte, die der Agent durch seitliches Rutschen verliert? Um die Befehle zu vergleichen, müssen wir wissen, wohin jeder führen kann, welche Möglichkeiten der Agent dort hat und was er am Ende erhält.
 
 <!--en:c86607c2-->
 ### Zustände, Aktionen und Übergangskern
 
 <!--en:de0edf06-->
-Der *Zustand* des Sees ist die Zelle, in der sich der Agent befindet. Die Zustandsmenge $\mathcal{S} = \{0, 1, \ldots, 15\}$ nummeriert die Zellen zeilenweise. Die *Aktionen* sind die vier Befehle *links*, *unten*, *rechts* und *oben*. Sie sind mit den Zahlen 0 bis 3 kodiert und bilden die Menge $\mathcal{A}$. Auf glattem Eis legt eine Aktion eine Verteilung über die Folgezustände fest. Gymnasium speichert diese Verteilung in einer Tabelle, die wir direkt auslesen können:
+Der *Zustand* des Sees ist das Feld, auf dem sich der Agent befindet. Die Zustandsmenge $\mathcal{S} = \{0, 1, \ldots, 15\}$ nummeriert die Felder zeilenweise. Die *Aktionen* sind die vier Befehle *links*, *unten*, *rechts* und *oben*. Sie sind mit den Zahlen 0 bis 3 kodiert und bilden die Menge $\mathcal{A}$. Auf rutschigem Eis legt eine Aktion eine Verteilung über die Folgezustände fest. Gymnasium speichert diese Verteilung in einer Tabelle, die wir direkt auslesen können:
 
 <!--en:be322be4-->
-Die Ausgabe enthält drei Ergebnisse der Form (Wahrscheinlichkeit, Folgezustand, Belohnung, terminiert). Beim Befehl *unten* in Zelle 9 erreicht der Agent mit Wahrscheinlichkeit $1/3$ jede der Zellen 8, 13 und 10, wie in :numref:`fig_rl_gridworld`. Mathematisch beschreibt diese Tabelle den *Übergangskern* (transition kernel) $P(s' \mid s, a)$. Er gibt an, mit welcher Wahrscheinlichkeit der Agent Zustand $s'$ erreicht, wenn er in Zustand $s$ die Aktion $a$ ausführt. Für jedes Paar $(s, a)$ bilden die Zahlen $P(\cdot \mid s, a)$ eine Verteilung, also gilt $\sum_{s' \in \mathcal{S}} P(s' \mid s, a) = 1$.
+Die Ausgabe enthält drei Ergebnisse der Form (Wahrscheinlichkeit, Folgezustand, Belohnung, terminiert). Beim Befehl *unten* auf Feld 9 erreicht der Agent mit Wahrscheinlichkeit $1/3$ jedes der Felder 8, 13 und 10, wie in :numref:`fig_rl_gridworld`. Mathematisch beschreibt diese Tabelle den *Übergangskern* (transition kernel) $P(s' \mid s, a)$. Er gibt an, mit welcher Wahrscheinlichkeit der Agent Zustand $s'$ erreicht, wenn er in Zustand $s$ die Aktion $a$ ausführt. Für jedes Paar $(s, a)$ bilden die Zahlen $P(\cdot \mid s, a)$ eine Verteilung, also gilt $\sum_{s' \in \mathcal{S}} P(s' \mid s, a) = 1$.
 
 <!--en:88ada88a-->
-Der vierte Bestandteil ist die *Belohnung*. Der Simulator vergibt eins für den Schritt ins Ziel und null für jeden anderen Schritt. Die Belohnung hängt also davon ab, wo der Schritt endet. Wir verwenden ihren Mittelwert über die möglichen Zielzellen, die *erwartete Belohnung* $r(s, a)$ der Aktion $a$ im Zustand $s$. Wie :exref:`ex_mdp-expected-rewards` zeigt, ändert die Mittelung keinen erwarteten Ertrag. Zusammen bilden diese vier Objekte den MDP:
+Der vierte Bestandteil ist die *Belohnung*. Der Simulator vergibt eins für den Schritt ins Ziel und null für jeden anderen Schritt. Die Belohnung hängt also davon ab, wo der Schritt endet. Wir verwenden ihren Mittelwert über die möglichen Zielfelder, die *erwartete Belohnung* $r(s, a)$ der Aktion $a$ im Zustand $s$. Wie Übung :exref:`ex_mdp-expected-rewards` zeigt, ändert die Mittelung keinen erwarteten Ertrag. Zusammen bilden diese vier Objekte den MDP:
 
 <!--en:dd4a73a5-->
 Die ersten drei beschreiben die Umgebung. Die Belohnung beschreibt die Aufgabe. Wer die Aufgabe stellt, legt auch die Belohnung fest. Auf diesem Unterschied beruht der Abschnitt zum Entwurf der Belohnung. Manche Darstellungen ergänzen das Tupel um den unten definierten Diskontierungsfaktor oder lassen eine zufällige Belohnung oder eine Abhängigkeit vom Folgezustand zu. Dann entspricht unsere Größe $r(s, a)$ der erwarteten Belohnung. Die einfachere Form schränkt die Allgemeinheit der Ergebnisse in diesem Kapitel nicht ein.
@@ -182,16 +182,16 @@ Die ersten drei beschreiben die Umgebung. Die Belohnung beschreibt die Aufgabe. 
 ## Ertrag, Diskontierung und Horizont
 
 <!--en:236a4f98-->
-Der Agent beginnt in einem Zustand $s_0$, den wir aus einer *Verteilung der Startzustände* (start-state distribution) $\mu_0$ ziehen. Beim See liegt deren gesamte Masse auf Zelle 0. In jedem Schritt $t$ befindet sich der Agent im Zustand $s_t$, führt Aktion $a_t$ aus, erhält die Belohnung $r_t$ und wechselt in einen Folgezustand $s_{t+1} \sim P(\cdot \mid s_t, a_t)$. Die Folge dieser Größen heißt *Trajektorie*,
+Der Agent beginnt in einem Zustand $s_0$, den wir aus einer *Verteilung der Startzustände* (start-state distribution) $\mu_0$ ziehen. Beim See liegt deren gesamte Masse auf Feld 0. In jedem Schritt $t$ befindet sich der Agent im Zustand $s_t$, führt Aktion $a_t$ aus, erhält die Belohnung $r_t$ und wechselt in einen Folgezustand $s_{t+1} \sim P(\cdot \mid s_t, a_t)$. Die Folge dieser Größen heißt *Trajektorie*,
 
 <!--en:82c4e386-->
 Die Belohnung $r_t$ einer Trajektorie ist die tatsächlich vom Simulator vergebene Belohnung. Die erwartete Belohnung $r(s_t, a_t)$ ist ihr Mittelwert bei gegebenem $s_t$ und $a_t$.
 
 <!--en:0ceb0d36-->
-Eine Regel für die Wahl der Aktionen heißt *Strategie* (policy). Mit $\pi(a \mid s)$ bezeichnen wir die Wahrscheinlichkeit, dass sie Aktion $a$ im Zustand $s$ wählt. Die einfachste Strategie wählt unabhängig vom Zustand jeden der vier Befehle mit Wahrscheinlichkeit $1/4$. Wir führen sie einmal von Zelle 0 aus und geben jeden Schritt aus:
+Eine Regel für die Wahl der Aktionen heißt *Strategie* (policy). Mit $\pi(a \mid s)$ bezeichnen wir die Wahrscheinlichkeit, dass sie Aktion $a$ im Zustand $s$ wählt. Die einfachste Strategie wählt unabhängig vom Zustand jeden der vier Befehle mit Wahrscheinlichkeit $1/4$. Wir führen sie einmal von Feld 0 aus und geben jeden Schritt aus:
 
 <!--en:13c36f33-->
-Das Protokoll zeigt, wie der Übergangskern wirkt. Bei $t=0$ gibt der Agent den Befehl *rechts* und bleibt in Zelle 0, weil er auf dem Eis gegen die obere Wand rutscht. Bei $t=2$ wählt er *links* und rutscht nach *unten* in Zelle 4. Bei $t=8$ wählt er in Zelle 10 *rechts* und gerät in das Loch in Zelle 11. Damit endet der Versuch mit `terminated=True`. Da kein Schritt ins Ziel geführt hat, sind alle Belohnungen null. Um eine Trajektorie zu bewerten, die das Ziel erreicht, müssen wir zunächst festlegen, wie viel eine späte Belohnung zählt.
+Das Protokoll zeigt, wie der Übergangskern wirkt. Bei $t=0$ gibt der Agent den Befehl *rechts* und bleibt auf Feld 0, weil er auf dem Eis gegen die obere Wand rutscht. Bei $t=2$ wählt er *links* und rutscht nach *unten* auf Feld 4. Bei $t=8$ wählt er auf Feld 10 *rechts* und gerät in das Loch auf Feld 11. Damit endet der Versuch mit `terminated=True`. Da kein Schritt ins Ziel geführt hat, sind alle Belohnungen null. Um eine Trajektorie zu bewerten, die das Ziel erreicht, müssen wir zunächst festlegen, wie viel eine späte Belohnung zählt.
 
 <!--en:89cd0f49-->
 ### Diskontierung und effektiver Horizont
@@ -200,7 +200,7 @@ Das Protokoll zeigt, wie der Übergangskern wirkt. Bei $t=0$ gibt der Agent den 
 Warum genügt es nicht, die Belohnungen zu addieren? Eine Trajektorie kann unendlich lang sein. Mit der Strategie, stets *oben* zu wählen, verlässt der Agent nie die oberste Zeile des Sees. Bei *oben* stößt er entweder gegen die Wand oder rutscht seitlich entlang der Zeile. Bei einer positiven Belohnung in jedem Schritt wächst die Summe entlang einer solchen Trajektorie unbegrenzt. Außerdem ist eine sofortige Belohnung meist mehr wert als die gleiche Belohnung zu einem späteren Zeitpunkt. Beide Überlegungen führen zu einem *Diskontierungsfaktor* $0 \leq \gamma < 1$, der die Belohnung in Schritt $t$ mit $\gamma^t$ gewichtet. Der *Ertrag* einer Trajektorie ist die diskontierte Summe
 
 <!--en:db6a06ea-->
-Bei $\gamma = 0.95$ hat eine Belohnung nach einem Schritt das Gewicht $0.95$, nach zwanzig Schritten nur noch etwa $0.36$. Der Agent soll so handeln, dass sein Ertrag im Mittel möglichst groß ist. Das Mittel umfasst die zufälligen Übergänge, den zufälligen Startzustand und die Entscheidungen des Agenten. Wir maximieren diesen *erwarteten Ertrag*, weil er dem mittleren Ertrag vieler unabhängiger Versuche entspricht. Für einen endlichen MDP mit $\gamma < 1$ lässt sich die Frage klar beantworten :cite:`Puterman.1994`. Es gibt eine Strategie, die für alle Startzustände zugleich optimal ist. Wir können sie deterministisch und zeitunabhängig wählen, mit einem Befehl pro Zelle. Die optimale Strategie hängt also nicht davon ab, wo der Agent startet. Daher verlieren wir nichts, wenn wir die Verteilung der Startzustände auf eine Zelle konzentrieren.
+Bei $\gamma = 0.95$ hat eine Belohnung nach einem Schritt das Gewicht $0.95$, nach zwanzig Schritten nur noch etwa $0.36$. Der Agent soll so handeln, dass sein Ertrag im Mittel möglichst groß ist. Das Mittel umfasst die zufälligen Übergänge, den zufälligen Startzustand und die Entscheidungen des Agenten. Wir maximieren diesen *erwarteten Ertrag*, weil er dem mittleren Ertrag vieler unabhängiger Versuche entspricht. Für einen endlichen MDP mit $\gamma < 1$ lässt sich die Frage klar beantworten :cite:`Puterman.1994`. Es gibt eine Strategie, die für alle Startzustände zugleich optimal ist. Wir können sie deterministisch und zeitunabhängig wählen, mit einem Befehl pro Feld. Die optimale Strategie hängt also nicht davon ab, wo der Agent startet. Daher verlieren wir nichts, wenn wir die Verteilung der Startzustände auf ein einziges Feld konzentrieren.
 
 <!--en:bbce0b99-->
 Die Diskontierung bestimmt auch, wie weit der Agent vorausschaut. Gilt für jede Belohnung $|r_t| \leq r_{\max}$, so bleibt der Ertrag durch die Diskontierung endlich. Auch der Anteil nach Schritt $k$ ist beschränkt:
@@ -209,7 +209,7 @@ Die Diskontierung bestimmt auch, wie weit der Agent vorausschaut. Gilt für jede
 Die erste Schranke hält die Zielgröße endlich. Nach der zweiten können die Belohnungen nach Schritt $k$ den Ertrag höchstens um den Bruchteil $\gamma^k$ seines maximal möglichen Betrags verändern. Das legt nahe, die Reichweite der Diskontierung in Schritten zu messen, und zwar durch den *effektiven Horizont* $1/(1-\gamma)$. Liegt $\gamma$ nahe bei eins, gilt $\gamma^{1/(1-\gamma)} \approx e^{-1}$. Pro Horizont fallen die Gewichte also etwa um den Faktor $e$. Bei einer konstanten Folge von Belohnungen entfallen dann 95 Prozent des diskontierten Gewichts auf die ersten $\log(0.05)/\log(\gamma)$ Schritte, also auf etwa drei Horizonte. Die folgende Tabelle nennt beide Schrittzahlen für vier Diskontierungsfaktoren. Sie zeigt außerdem das Gewicht $\gamma^5$ der Belohnung am Ziel, wenn der Agent ohne Rutschen den kürzesten Weg von sechs Zügen nimmt:
 
 <!--en:7846e600-->
-Bei $\gamma = 0.95$, dem Diskontierungsfaktor in diesem Kapitel, beträgt der Horizont 20 Schritte. Auf die ersten 59 Schritte entfallen 95 Prozent des Gewichts, und das in sechs Zügen erreichte Ziel ist $\gamma^5 \approx 0.774$ wert. Bei $\gamma = 0.5$ ist dasselbe Ziel nur etwa $0.03$ wert. :numref:`fig_rl_return_discount` zeigt diese Größen. Die Diskontierung gehört zur Aufgabe. Wer die Aufgabe entwirft, wählt auch den Faktor. Ein kleines $\gamma$ macht den Agenten kurzsichtig. Wie :exref:`ex_mdp-planning-discount` zeigt, kann es aber die Planung mit einem ungenauen Modell zuverlässiger machen.
+Bei $\gamma = 0.95$, dem Diskontierungsfaktor in diesem Kapitel, beträgt der Horizont 20 Schritte. Auf die ersten 59 Schritte entfallen 95 Prozent des Gewichts, und das in sechs Zügen erreichte Ziel ist $\gamma^5 \approx 0.774$ wert. Bei $\gamma = 0.5$ ist dasselbe Ziel nur etwa $0.03$ wert. :numref:`fig_rl_return_discount` zeigt diese Größen. Die Diskontierung gehört zur Aufgabe. Wer die Aufgabe entwirft, wählt auch den Faktor. Ein kleines $\gamma$ macht den Agenten kurzsichtig. Wie Übung :exref:`ex_mdp-planning-discount` zeigt, kann es aber die Planung mit einem ungenauen Modell zuverlässiger machen.
 
 <!--en:cf703a0f-->
 ![Die Diskontierung legt einen effektiven Horizont fest. (a) Das Gewicht $\gamma^t$ einer Belohnung nach $t$ Schritten fällt unter $0.05$: bei $t = 5$ für $\gamma = 0.5$, bei $t = 29$ für $\gamma = 0.9$, bei $t = 59$ für $\gamma = 0.95$ und erst bei $t = 299$ für $\gamma = 0.99$. (b) Der Horizont $1/(1-\gamma)$ auf einer logarithmischen Achse: zwei Schritte bei $\gamma = 0.5$, zwanzig bei $\gamma = 0.95$ und hundert bei $\gamma = 0.99$.](../img/mdl-rl-return-discount.svg)
@@ -227,7 +227,7 @@ Wir erstellen das Modell des Sees mit $\gamma = 0.95$ und geben die Zeile für d
 Aus der Liste von Tupeln ist eine dicht gespeicherte Zeile mit sechzehn Zahlen geworden. In den Spalten 8, 10 und 13 steht $1/3$, sonst null. Wir prüfen für jedes Array eine Eigenschaft. Jede Zeile von $P$ muss die Summe eins haben, und die Belohnung darf nur dort von null abweichen, wo ein Schritt ins Ziel möglich ist:
 
 <!--en:25a97a23-->
-Jede Zeile von $P$ hat die Summe eins. Das Array der Belohnungen enthält nur Nullen, außer in Zelle 14, der einzigen Eiszelle neben dem Ziel. Dort führen *unten*, *rechts* und *oben* jeweils mit Wahrscheinlichkeit $1/3$ ins Ziel und haben damit die erwartete Belohnung $1/3$. Bei *links* führt keines der drei möglichen Ergebnisse ins Ziel. Auf dem See erhält der Agent nur für den Schritt ins Ziel eine Belohnung.
+Jede Zeile von $P$ hat die Summe eins. Das Array der Belohnungen enthält nur Nullen, außer auf Feld 14, dem einzigen Eisfeld neben dem Ziel. Dort führen *unten*, *rechts* und *oben* jeweils mit Wahrscheinlichkeit $1/3$ ins Ziel und haben damit die erwartete Belohnung $1/3$. Bei *links* führt keines der drei möglichen Ergebnisse ins Ziel. Auf dem See erhält der Agent nur für den Schritt ins Ziel eine Belohnung.
 
 <!--en:cbbae1ed-->
 ### Episoden, Terminierung und Abbruch
@@ -242,13 +242,13 @@ Endet jede Episode nach endlich vielen Schritten, bleibt der Ertrag auch ohne Di
 Gymnasium unterscheidet zwei Fälle, in denen eine Episode endet. Bei `terminated=True` hat der Prozess einen Endzustand erreicht. Es kann nichts mehr geschehen, und der Wert einer Fortsetzung ist null. Bei `truncated=True` endet die Aufzeichnung, meist wegen eines Zeitlimits. Der Agent befindet sich aber in einem Zustand, von dem aus der Prozess weiterliefe. `gym.make` versieht FrozenLake mit einem solchen Limit. Nach 100 Schritten endet die Episode mit `truncated=True`, selbst wenn der Agent auf einer Eisfläche steht, von der aus das Ziel noch erreichbar ist. :numref:`fig_rl_termination` zeigt beide Fälle. Die Summe der Belohnungen einer abgebrochenen Episode ist daher nicht ihr Ertrag. Es fehlt alles, was nach dem Abbruch käme. Ein Verfahren, das den Wert einer Fortsetzung ab dem letzten Zustand schätzt, muss die beiden Fälle unterscheiden. Nach einer Terminierung ist dieser Wert null. Nach einem Abbruch zählt der *Wert* $V(s)$ des letzten Zustands, also der erwartete Ertrag ab $s$. Eine genaue Definition gibt :numref:`sec_valueiter`. Alle Verfahren in diesem Kapitel, die den Wert einer Fortsetzung schätzen, setzen ihn nur bei `terminated` auf null.
 
 <!--en:4f5a818d-->
-![Zwei Arten, wie eine Episode endet. (a) Terminierung: Der Agent gerät in das Loch $s_8$, einen Endzustand. Danach folgt nichts. Der Wert der Fortsetzung $V(s_8)$ ist also null. Der Zielwert für den letzten Schritt $y_7$, also der Ertrag ab diesem Schritt, besteht allein aus der letzten Belohnung $r_7$. (b) Abbruch: Nach 100 Schritten endet die Aufzeichnung, während der Agent auf einer Eiszelle steht, von der aus der Prozess weiterliefe. Die nicht aufgezeichnete Zukunft hat den Wert $V(s_{100})$. Dieser Wert einer Fortsetzung ab dem letzten aufgezeichneten Zustand ist von null verschieden. Eine Schätzung des Ertrags ab dem letzten Schritt, $y_{99} = r_{99} + \gamma V(s_{100})$, muss ihn daher berücksichtigen.](../img/mdl-rl-termination.svg)
+![Zwei Arten, wie eine Episode endet. (a) Terminierung: Der Agent gerät in das Loch $s_8$, einen Endzustand. Danach folgt nichts. Der Wert der Fortsetzung $V(s_8)$ ist also null. Der Zielwert für den letzten Schritt $y_7$, also der Ertrag ab diesem Schritt, besteht allein aus der letzten Belohnung $r_7$. (b) Abbruch: Nach 100 Schritten endet die Aufzeichnung, während der Agent auf einem Eisfeld steht, von dem aus der Prozess weiterliefe. Die nicht aufgezeichnete Zukunft hat den Wert $V(s_{100})$. Dieser Wert einer Fortsetzung ab dem letzten aufgezeichneten Zustand ist von null verschieden. Eine Schätzung des Ertrags ab dem letzten Schritt, $y_{99} = r_{99} + \gamma V(s_{100})$, muss ihn daher berücksichtigen.](../img/mdl-rl-termination.svg)
 
 <!--en:283218a4-->
 ## Wahl des Zustands
 
 <!--en:3c45858c-->
-Der Übergangskern $P(s' \mid s,a)$ ist allein durch den aktuellen Zustand und die Aktion bedingt. Das ist die *Markov-Eigenschaft*. Ist der gegenwärtige Zustand bekannt, liefert die Vorgeschichte keine weitere Information über den nächsten Zustand. Dadurch bleibt das Modell klein. Weil die Zukunft nur vom gegenwärtigen Zustand abhängt, genügt für jeden Zustand eine Zahl, die angibt, wie gut es ist, dort zu sein. Der Weg dorthin spielt keine Rolle. Beim See gilt die Eigenschaft aufgrund der Konstruktion. Der Simulator zieht die nächste Zelle aus der oben ausgelesenen Zeile `P[s][a]` und entscheidet bei jedem Schritt aufs Neue zufällig, wohin der Agent rutscht. Ob die Eigenschaft allgemein gilt, hängt davon ab, was wir als Zustand bezeichnen.
+Der Übergangskern $P(s' \mid s,a)$ ist allein durch den aktuellen Zustand und die Aktion bedingt. Das ist die *Markov-Eigenschaft*. Ist der gegenwärtige Zustand bekannt, liefert die Vorgeschichte keine weitere Information über den nächsten Zustand. Dadurch bleibt das Modell klein. Weil die Zukunft nur vom gegenwärtigen Zustand abhängt, genügt für jeden Zustand eine Zahl, die angibt, wie gut es ist, dort zu sein. Der Weg dorthin spielt keine Rolle. Beim See gilt die Eigenschaft aufgrund der Konstruktion. Der Simulator zieht das nächste Feld aus der oben ausgelesenen Zeile `P[s][a]` und entscheidet bei jedem Schritt aufs Neue zufällig, wohin der Agent rutscht. Ob die Eigenschaft allgemein gilt, hängt davon ab, was wir als Zustand bezeichnen.
 
 <!--en:94306244-->
 ### Zustandserweiterung
@@ -260,13 +260,13 @@ Nehmen wir an, der aufgezeichnete Zustand $s_t$ ist der Ort eines Fahrzeugs, und
 und der Ort allein erfüllt die Markov-Eigenschaft nicht. Definieren wir den Zustand als Paar aus Ort und Geschwindigkeit, ist das Problem gelöst. Nach der newtonschen Mechanik bestimmen das aktuelle Paar und die vorgegebene Beschleunigung den nächsten Ort und die nächste Geschwindigkeit. Die Markov-Eigenschaft hängt also sowohl vom physikalischen System als auch von unserer Zustandsdarstellung ab.
 
 <!--en:11e7e849-->
-Dieses Vorgehen heißt *Zustandserweiterung* (state augmentation). Wir erweitern den Zustand so weit, bis er alle für die Vorhersage der Zukunft nötigen Informationen enthält. Der erweiterte Zustand kann groß sein. Die benötigten Informationen können unbekannt, zu umfangreich zum Speichern oder gar nicht beobachtbar sein. Ein einfaches Beispiel ist ein Zeitlimit, das zur Aufgabe gehört. Sind 100 Schritte erlaubt, kann der beste Befehl in einer Zelle davon abhängen, wie viele Schritte noch übrig sind. Ergänzen wir den Zustand um diese Anzahl, gilt die Markov-Eigenschaft wieder (siehe :exref:`ex_mdp-time-limits`).
+Dieses Vorgehen heißt *Zustandserweiterung* (state augmentation). Wir erweitern den Zustand so weit, bis er alle für die Vorhersage der Zukunft nötigen Informationen enthält. Der erweiterte Zustand kann groß sein. Die benötigten Informationen können unbekannt, zu umfangreich zum Speichern oder gar nicht beobachtbar sein. Ein einfaches Beispiel ist ein Zeitlimit, das zur Aufgabe gehört. Sind 100 Schritte erlaubt, kann der beste Befehl auf einem Feld davon abhängen, wie viele Schritte noch übrig sind. Ergänzen wir den Zustand um diese Anzahl, gilt die Markov-Eigenschaft wieder (Übung :exref:`ex_mdp-time-limits`).
 
 <!--en:69345b9d-->
 ### Teilweise Beobachtbarkeit
 
 <!--en:999b9e52-->
-Die Zustandserweiterung setzt voraus, dass die zusätzlichen Variablen beobachtbar sind. Beim Poker sieht ein Spieler die Karten der anderen nicht. Erhält der Agent eine Beobachtung $o_t$, die nur einen Teil des Zustands erkennen lässt, liegt ein *teilweise beobachtbarer* (partially observable) MDP vor. Eine exakte Lösung führt den *Informationszustand* (belief) des Agenten mit. Das ist die A-posteriori-Verteilung des versteckten Zustands, bedingt auf alle bisherigen Beobachtungen (siehe :exref:`ex_mdp-belief-states`). In der Praxis nähern Agenten sie mithilfe eines Gedächtnisses an. Frühe Atari-Agenten stapelten die letzten Videobilder, weil ein einzelnes Bild zwar Orte zeigt, aber keine Geschwindigkeiten. Heutige Agenten führen einen rekurrenten Zustand mit oder nutzen Attention über ihre gesamte Vorgeschichte, so wie ein Sprachmodell über seinen Kontext. Im restlichen Kapitel setzen wir voraus, dass der Agent einen Markov-Zustand beobachtet.
+Die Zustandserweiterung setzt voraus, dass die zusätzlichen Variablen beobachtbar sind. Beim Poker sieht ein Spieler die Karten der anderen nicht. Erhält der Agent eine Beobachtung $o_t$, die nur einen Teil des Zustands erkennen lässt, liegt ein *teilweise beobachtbarer* (partially observable) MDP vor. Eine exakte Lösung führt den *Informationszustand* (belief) des Agenten mit. Das ist die A-posteriori-Verteilung des versteckten Zustands, bedingt auf alle bisherigen Beobachtungen (Übung :exref:`ex_mdp-belief-states`). In der Praxis nähern Agenten sie mithilfe eines Gedächtnisses an. Frühe Atari-Agenten stapelten die letzten Videobilder, weil ein einzelnes Bild zwar Orte zeigt, aber keine Geschwindigkeiten. Heutige Agenten führen einen rekurrenten Zustand mit oder nutzen Attention über ihre gesamte Vorgeschichte, so wie ein Sprachmodell über seinen Kontext. Im restlichen Kapitel setzen wir voraus, dass der Agent einen Markov-Zustand beobachtet.
 
 <!--en:31c60771-->
 ## Entwurf der Belohnung
@@ -275,22 +275,22 @@ Die Zustandserweiterung setzt voraus, dass die zusätzlichen Variablen beobachtb
 Die Zustände, die Aktionen und der Übergangskern beschreiben die Umgebung. Die Belohnung beschreibt die Aufgabe. Wer diese entwirft, wählt die Belohnung. Ein Optimierer maximiert genau die vorgegebene Belohnung und nutzt dabei auch Abweichungen von der eigentlichen Absicht aus :cite:`Krakovna.Uesato.Mikulik.ea.2020`. Am See lässt sich das mit wenigen Rechenschritten zeigen.
 
 <!--en:0cf57a43-->
-Bei FrozenLake sind die Belohnungen *spärlich*. Außer beim Schritt ins Ziel ist jede Belohnung null. Ein Agent, der das Ziel noch nie erreicht hat, hat bisher nur Nullen erhalten. Es liegt nahe, ihm auf dem Weg zu helfen. Sei $\ell(s)$ die Manhattan-Distanz von Zelle $s$ zum Ziel, also die Anzahl der nötigen Züge, wenn kein Loch im Weg liegt. Für jeden Zug, der die Distanz verkürzt, vergeben wir einen Bonus von $0.3$:
+Bei FrozenLake sind die Belohnungen *spärlich*. Außer beim Schritt ins Ziel ist jede Belohnung null. Ein Agent, der das Ziel noch nie erreicht hat, hat bisher nur Nullen erhalten. Es liegt nahe, ihm auf dem Weg zu helfen. Sei $\ell(s)$ die Manhattan-Distanz von Feld $s$ zum Ziel, also die Anzahl der nötigen Züge, wenn kein Loch im Weg liegt. Für jeden Zug, der die Distanz verkürzt, vergeben wir einen Bonus von $0.3$:
 
 <!--en:e45df25a-->
-Der Bonus scheint den Agenten zum Ziel zu führen, lässt sich aber auch kassieren, ohne je anzukommen. Betrachten wir die beiden Zellen 13 und 14 nahe dem Ziel in der untersten Zeile mit $\ell = 2$ und $\ell = 1$. Nehmen wir vorerst an, dass der Agent nicht rutscht. Der Zug von 14 nach 13 bringt nichts und kostet nichts. Der Rückweg bringt $0.3$. Geht der Agent von Zelle 14 ins Ziel, erhält er mit Belohnung und Bonus insgesamt $1.3$. Damit endet die Episode. Pendelt er stattdessen zwischen 14 und 13, erhält er auf Dauer bei jedem zweiten Schritt $0.3$. Bei $\gamma = 0.95$ ist das $0.3\gamma/(1 - \gamma^2) \approx 2.9$ wert. Der Fehler liegt darin, dass der Agent für die Annäherung einen Bonus erhält, für den Rückweg aber nichts bezahlt. So fällt auf jedem Rundweg insgesamt ein positiver Betrag an. :citet:`Randlov.Alstrom.1998` stießen bei einem simulierten Fahrrad auf dasselbe Problem. Es wurde für die Annäherung an ein Ziel belohnt und lernte, im Kreis zu fahren.
+Der Bonus scheint den Agenten zum Ziel zu führen, lässt sich aber auch kassieren, ohne je anzukommen. Betrachten wir die beiden Felder 13 und 14 nahe dem Ziel in der untersten Zeile mit $\ell = 2$ und $\ell = 1$. Nehmen wir vorerst an, dass der Agent nicht rutscht. Der Zug von 14 nach 13 bringt nichts und kostet nichts. Der Rückweg bringt $0.3$. Geht der Agent von Feld 14 ins Ziel, erhält er mit Belohnung und Bonus insgesamt $1.3$. Damit endet die Episode. Pendelt er stattdessen zwischen 14 und 13, erhält er auf Dauer bei jedem zweiten Schritt $0.3$. Bei $\gamma = 0.95$ ist das $0.3\gamma/(1 - \gamma^2) \approx 2.9$ wert. Der Fehler liegt darin, dass der Agent für die Annäherung einen Bonus erhält, für den Rückweg aber nichts bezahlt. So fällt auf jedem Rundweg insgesamt ein positiver Betrag an. :citet:`Randlov.Alstrom.1998` stießen bei einem simulierten Fahrrad auf dasselbe Problem. Es wurde für die Annäherung an ein Ziel belohnt und lernte, im Kreis zu fahren.
 
 <!--en:9987b983-->
 Damit der Agent auf einem Rundweg keinen Bonus ansammeln kann, muss jeder Schritt vom Ziel weg so viel kosten, wie der Rückweg einbringt. Boni der Form
 
 <!--en:63299a58-->
-mit einer Funktion $\Phi: \mathcal{S} \to \mathbb{R}$, dem *Potential*, haben diese Eigenschaft. Auf einem Rundweg zurück zum Ausgangspunkt heben sich die Differenzen $\Phi(s') - \Phi(s)$ auf. Bis auf den Effekt der Diskontierung bringt ein Rundweg also nichts ein. Diese Konstruktion heißt *potentialbasierte Belohnungsgestaltung* (potential-based shaping). Bei $\Phi(s) = -0.3\,\ell(s)$ bringt der Zug von 13 nach 14 einen Bonus von $0.315$, der Rückweg kostet $0.27$. Pendelt der Agent von Zelle 14 aus unbegrenzt hin und her, erhält er insgesamt $0.3$. Der Schritt ins Ziel bringt weiterhin $1.3$. Mit der angepassten Belohnung ist das Ziel demnach um genau jene Eins besser als das Pendeln, die schon die ursprüngliche Belohnung vergibt. :numref:`fig_rl_potential_shaping` stellt die beiden Boni für diesen Rundweg gegenüber. Auch der potentialbasierte Bonus hilft beim Lernen. Das Potential verteilt die Zielbelohnung entlang des Wegs, sodass der Agent schon lange vor seinem ersten Erfolg ein Lernsignal erhält.
+mit einer Funktion $\Phi: \mathcal{S} \to \mathbb{R}$, dem *Potential*, haben diese Eigenschaft. Auf einem Rundweg zurück zum Ausgangspunkt heben sich die Differenzen $\Phi(s') - \Phi(s)$ auf. Bis auf den Effekt der Diskontierung bringt ein Rundweg also nichts ein. Diese Konstruktion heißt *potentialbasierte Belohnungsgestaltung* (potential-based shaping). Bei $\Phi(s) = -0.3\,\ell(s)$ bringt der Zug von 13 nach 14 einen Bonus von $0.315$, der Rückweg kostet $0.27$. Pendelt der Agent von Feld 14 aus unbegrenzt hin und her, erhält er insgesamt $0.3$. Der Schritt ins Ziel bringt weiterhin $1.3$. Mit der angepassten Belohnung ist das Ziel demnach um genau jene Eins besser als das Pendeln, die schon die ursprüngliche Belohnung vergibt. :numref:`fig_rl_potential_shaping` stellt die beiden Boni für diesen Rundweg gegenüber. Auch der potentialbasierte Bonus hilft beim Lernen. Das Potential verteilt die Zielbelohnung entlang des Wegs, sodass der Agent schon lange vor seinem ersten Erfolg ein Lernsignal erhält.
 
 <!--en:3a841128-->
-![Zwei Boni in den Zellen 13 und 14 neben dem Ziel G, ohne Rutschen. Jeder Pfeil trägt die angepasste Belohnung des Zugs. (a) Der Annäherungsbonus bringt $0.3$ für den Zug zum Ziel hin und nichts für den Rückweg. Unbegrenztes Pendeln von Zelle 14 aus ist also $2.9$ wert, mehr als die $1.3$ für den Schritt ins Ziel. (b) Das Potential $\Phi = -0.3\,\ell$ vergütet den Zug zum Ziel hin mit $0.315$ und zieht für den Rückweg $0.27$ ab. Pendeln ist jetzt nur noch $0.3$ wert. Der Schritt ins Ziel ist die bessere Wahl.](../img/mdl-rl-potential-shaping.svg)
+![Zwei Boni auf den Feldern 13 und 14 neben dem Ziel G, ohne Rutschen. Jeder Pfeil trägt die angepasste Belohnung des Zugs. (a) Der Annäherungsbonus bringt $0.3$ für den Zug zum Ziel hin und nichts für den Rückweg. Unbegrenztes Pendeln von Feld 14 aus ist also $2.9$ wert, mehr als die $1.3$ für den Schritt ins Ziel. (b) Das Potential $\Phi = -0.3\,\ell$ vergütet den Zug zum Ziel hin mit $0.315$ und zieht für den Rückweg $0.27$ ab. Pendeln ist jetzt nur noch $0.3$ wert. Der Schritt ins Ziel ist die bessere Wahl.](../img/mdl-rl-potential-shaping.svg)
 
 <!--en:b00a378b-->
-Eine Bedingung bleibt. In den Endzuständen muss das Potential null sein. Der Simulator hält an, sobald er einen Endzustand erreicht. Ein von null verschiedenes Potential ließe dort einen letzten Term übrig, der vom Endzustand und vom Zeitpunkt des Eintreffens abhängt. Ein solcher Term kann ändern, welches Verhalten optimal ist. Unser Potential $\Phi = -0.3\,\ell$ ist am Ziel null, an den Löchern aber nicht. Dort müssen wir es also auf null setzen. In :numref:`sec_valueiter` berechnen wir, wie der Annäherungsbonus die optimale Strategie auf glattem Eis beeinflusst. Dort beweisen wir auch, dass der potentialbasierte Bonus die optimale Strategie erhält.
+Eine Bedingung bleibt. In den Endzuständen muss das Potential null sein. Der Simulator hält an, sobald er einen Endzustand erreicht. Ein von null verschiedenes Potential ließe dort einen letzten Term übrig, der vom Endzustand und vom Zeitpunkt des Eintreffens abhängt. Ein solcher Term kann ändern, welches Verhalten optimal ist. Unser Potential $\Phi = -0.3\,\ell$ ist am Ziel null, an den Löchern aber nicht. Dort müssen wir es also auf null setzen. In :numref:`sec_valueiter` berechnen wir, wie der Annäherungsbonus die optimale Strategie auf rutschigem Eis beeinflusst. Dort beweisen wir auch, dass der potentialbasierte Bonus die optimale Strategie erhält.
 
 <!--en:a5abee46-->
 ## Zwei Spezialfälle
@@ -320,7 +320,7 @@ Die Strategie steht hier für ein vortrainiertes Sprachmodell. Eine Tabelle $\th
 Eine aus der Referenzstrategie gezogene Antwort besteht die Prüfung mit Wahrscheinlichkeit $0.062$. Bei jedem der beiden lösbaren Prompts hat die richtige Antwort eine Wahrscheinlichkeit von etwa $1/8$. Die beiden übrigen Prompts tragen nichts bei. Damit liegt der Mittelwert bei etwa $1/16$. Das Training soll die Lücke zwischen $0.062$ und dem Höchstwert von $0.5$ schließen.
 
 <!--en:561478c3-->
-Wir können nun ein Entscheidungsproblem formulieren. Für den See genügen zwei Arrays und ein Diskontierungsfaktor, für die Aufgabe mit Prüfprogramm eine Tabelle von Scores. In beiden Fällen können wir den Ertrag einer Trajektorie angeben. Ein solches Modell lässt sich für jeden Zustand und jede Aktion abfragen. Das nutzen *modellbasierte* Verfahren. *Modellfreie* Verfahren sehen nur die Übergänge, die der Agent selbst erlebt. Die Frage aus Zelle 9 bleibt offen. Um *unten* mit *rechts* zu vergleichen, brauchen wir den Ertrag, zu dem jeder der beiden Befehle führen kann. Dieser hängt davon ab, was der Agent in jeder möglichen Folgezelle tut. In :numref:`sec_valueiter` berechnen wir diese Werte für alle Zellen zugleich.
+Wir können nun ein Entscheidungsproblem formulieren. Für den See genügen zwei Arrays und ein Diskontierungsfaktor, für die Aufgabe mit Prüfprogramm eine Tabelle von Scores. In beiden Fällen können wir den Ertrag einer Trajektorie angeben. Ein solches Modell lässt sich für jeden Zustand und jede Aktion abfragen. Das nutzen *modellbasierte* Verfahren. *Modellfreie* Verfahren sehen nur die Übergänge, die der Agent selbst erlebt. Die Frage zu Feld 9 bleibt offen. Um *unten* mit *rechts* zu vergleichen, brauchen wir den Ertrag, zu dem jeder der beiden Befehle führen kann. Dieser hängt davon ab, was der Agent auf jedem möglichen Folgefeld tut. In :numref:`sec_valueiter` berechnen wir diese Werte für alle Felder zugleich.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -359,11 +359,11 @@ Ein Markov-Entscheidungsprozess beschreibt Entscheidungen über mehrere Schritte
 
 <!--en:24d7d548-->
 1. **Diskontierung als Terminierung.** Der diskontierte Ertrag :eqref:`eq_mdp_discounted_return` gewichtet die Belohnung in Schritt $t$ mit $\gamma^t$.
-    1. Wie in diesem Abschnitt beschrieben, entfallen 95 Prozent des diskontierten Gewichts auf die ersten $\log(0.05) / \log(\gamma)$ Schritte. Das entspricht etwa drei effektiven Horizonten. Zeigen Sie, dass für jeden Anteil $p \in (0, 1)$ die Ungleichung
+    1. Wie in diesem Abschnitt beschrieben, entfallen 95 Prozent des diskontierten Gewichts auf die ersten $\log(0.05) / \log(\gamma)$ Schritte. Das entspricht etwa drei effektiven Horizonten. Zeigen Sie, dass für jeden Anteil $p \in (0, 1)$ folgende Ungleichung gilt
 
         $$\frac{\ln(1/p)}{\ln(1/\gamma)} \leq \frac{\ln(1/p)}{1 - \gamma},$$
 
-       gilt und dass der Quotient der beiden Seiten für $\gamma \to 1$ gegen eins geht. Erklären Sie mithilfe der Ungleichung die Schrittzahlen in :numref:`fig_rl_return_discount` bei $\gamma = 0.5$, $0.9$ und $0.99$.
+       und dass der Quotient der beiden Seiten für $\gamma \to 1$ gegen eins geht. Erklären Sie mithilfe der Ungleichung die Schrittzahlen in :numref:`fig_rl_return_discount` bei $\gamma = 0.5$, $0.9$ und $0.99$.
     1. Ändern Sie einen MDP so ab, dass der Prozess nach jeder Belohnung mit Wahrscheinlichkeit $1 - \gamma$ in einen absorbierenden Zustand mit Belohnung null übergeht und sonst gemäß $P$ fortfährt. Zeigen Sie, dass der erwartete undiskontierte Ertrag jeder Strategie im abgeänderten Prozess gleich ihrem erwarteten diskontierten Ertrag im ursprünglichen Prozess ist und dass die erwartete Anzahl der erhaltenen Belohnungen $1 / (1 - \gamma)$ beträgt. Deuten Sie die Arrays von `TabularMDP` in diesem Sinne. Was bedeuten die Zeilensummen von $\gamma P$?
    :exlabel:`ex_mdp-discount-as-termination`
 
@@ -383,43 +383,43 @@ Ein Markov-Entscheidungsprozess beschreibt Entscheidungen über mehrere Schritte
         $$\beta_{t+1}(s') \propto O(o_{t+1} \mid s') \sum_{s \in \mathcal{S}} P(s' \mid s, a_t)\, \beta_t(s).$$
 
     1. Zeigen Sie, dass der Informationszustand ein Markov-Zustand ist. Bei gegebenem $\beta_t$ und $a_t$ hängen die Verteilung von $\beta_{t+1}$ und die erwartete Belohnung nicht von früheren Beobachtungen ab. Welchen Zustandsraum und welchen Übergangskern hat der resultierende MDP auf den Informationszuständen?
-    1. In einem T-Labyrinth nach :citet:`Bakker.2001` sieht der Agent am Start einen Hinweis, *links* oder *rechts*, jeweils mit Wahrscheinlichkeit $1/2$. Dann durchquert er mit einer Zelle pro Schritt einen Gang aus $N$ Zellen, in denen er stets dieselbe Beobachtung macht, und erreicht eine Abzweigung. Biegt er dort in die angezeigte Richtung ab, erhält er die Belohnung eins, sonst null. Zeigen Sie, dass eine Strategie auf Grundlage der $k$ jüngsten Beobachtungen höchstens mit Wahrscheinlichkeit $1/2$ Erfolg hat, sofern nicht $k \geq N + 2$ gilt. Wie lautet der Informationszustand an der Abzweigung, und wie viel Speicher genügt, um optimal zu handeln? Warum reicht es bei Pong, einige Bilder zu stapeln, hier aber nicht?
+    1. In einem T-Labyrinth nach :citet:`Bakker.2001` sieht der Agent am Start einen Hinweis, *links* oder *rechts*, jeweils mit Wahrscheinlichkeit $1/2$. Dann durchquert er mit einem Feld pro Schritt einen Gang aus $N$ Feldern, in denen er stets dieselbe Beobachtung macht, und erreicht eine Abzweigung. Biegt er dort in die angezeigte Richtung ab, erhält er die Belohnung eins, sonst null. Zeigen Sie, dass eine Strategie auf Grundlage der $k$ jüngsten Beobachtungen höchstens mit Wahrscheinlichkeit $1/2$ Erfolg hat, sofern nicht $k \geq N + 2$ gilt. Wie lautet der Informationszustand an der Abzweigung, und wie viel Speicher genügt, um optimal zu handeln? Warum reicht es bei Pong, einige Bilder zu stapeln, hier aber nicht?
    :exlabel:`ex_mdp-belief-states`
 
 <!--en:cf6f3336-->
 1. [extended] **Planungshorizont und Modellfehler.** ●● Die Aufgabe legt den Diskontierungsfaktor $\gamma$ der Zielgröße fest. Ein Planungsverfahren kann seine Strategie jedoch mit einem kleineren *Diskontierungsfaktor für die Planung* $\gamma'$ berechnen. :citet:`Jiang.Kulesza.Singh.ea.2015` zeigten, dass bei einem aus Daten geschätzten Modell $\gamma' < \gamma$ eine bessere Strategie liefern kann als $\gamma' = \gamma$. Sei $V^\pi_\gamma(s)$ der erwartete diskontierte Ertrag ab $s$ unter der Strategie $\pi$ mit Diskontierungsfaktor $\gamma$. In Teil (b) verwenden Sie die Wertiteration und die exakte Strategiebewertung aus :numref:`sec_valueiter` (`d2l.value_iteration` und `TabularMDP.policy_value`).
-    1. Die Belohnungen mögen in $[0, r_{\max}]$ liegen, und es gelte $\gamma' \leq \gamma$. Zeigen Sie, dass für jede Strategie $\pi$ und jeden Zustand $s$ die Ungleichung
+    1. Die Belohnungen mögen in $[0, r_{\max}]$ liegen, und es gelte $\gamma' \leq \gamma$. Zeigen Sie, dass für jede Strategie $\pi$ und jeden Zustand $s$ folgende Ungleichung gilt
 
         $$0 \leq V^\pi_\gamma(s) - V^\pi_{\gamma'}(s) \leq \frac{(\gamma - \gamma')\, r_{\max}}{(1 - \gamma)(1 - \gamma')},$$
 
-       gilt. Folgern Sie daraus, dass die für $\gamma'$ optimale Strategie im wahren Modell unter $\gamma$ höchstens diesen Betrag einbüßt.
+       und folgern Sie daraus, dass die für $\gamma'$ optimale Strategie im wahren Modell unter $\gamma$ höchstens diesen Betrag einbüßt.
     1. Wiederholen Sie das Experiment in kleinerem Maßstab mit `TabularMDP`. Ziehen Sie 100 zufällige MDPs mit 10 Zuständen und 2 Aktionen. Wählen Sie für jedes Zustand-Aktion-Paar 5 Folgezustände gleichverteilt ohne Zurücklegen. Weisen Sie ihnen gleichverteilt aus $[0, 1]$ gezogene Gewichte zu und normieren Sie diese. Ziehen Sie jedes $r(s, a)$ gleichverteilt aus $[0, 1]$. Schätzen Sie für jeden MDP und jedes $n \in \{2, 5, 10, 20\}$ jeweils 20 Übergangskerne $\hat P$ aus je $n$ gezogenen Folgezuständen pro Paar. Behalten Sie das wahre $r$ bei. Berechnen Sie für jedes geschätzte Modell die optimale Strategie für $\gamma' \in \{0, 0.1, \ldots, 0.9, 0.99\}$. Bewerten Sie diese im wahren Modell bei $\gamma = 0.99$ und mitteln Sie den Verlust $V^*_\gamma(s) - V^\pi_\gamma(s)$ über Zustände, Übergangskerne und MDPs. Dabei ist $V^*_\gamma$ der Wert der optimalen Strategie im wahren Modell. Die Wertiteration benötigt etwa $\log(10^{-8})/\log\gamma'$ Durchläufe, bei $\gamma' = 0.99$ rund 2000 und bei kleineren Werten deutlich weniger. Mit dieser Anzahl dauert das Experiment einige Minuten CPU-Zeit. Zeichnen Sie den Verlust als Funktion von $\gamma'$ für jedes $n$.
-    1. Welches $\gamma'$ minimiert den Verlust für das jeweilige $n$, und wie ändert sich dieser Wert mit $n$? Erklären Sie den Kurvenverlauf anhand zweier Verlustquellen, der in dieser Aufgabe beschränkten Verzerrung durch den Horizont und des Fehlers von $\hat P$. Welche der beiden wächst mit $\gamma'$?
+    1. Welches $\gamma'$ minimiert den Verlust für das jeweilige $n$, und wie ändert sich dieser Wert mit $n$? Erklären Sie die Form der Kurven anhand zweier Verlustquellen, der in dieser Aufgabe beschränkten Verzerrung durch den Horizont und des Fehlers von $\hat P$. Welche der beiden wächst mit $\gamma'$?
    :exlabel:`ex_mdp-planning-discount`
 
 <!--en:4f43f6a4-->
-[Diskussionen](https://d2l.discourse.group/t/36794)
+[Diskussion](https://d2l.discourse.group/t/36794)
 
 <!--en:b6686ba3-->
 Markov-Entscheidungsprozesse<br>**Zustände, Aktionen, Übergangskern und Belohnung · diskontierter Ertrag und Horizont · Terminierung und Abbruch · Zustandserweiterung · potentialbasierte Belohnungsgestaltung · Aufgabe mit Prüfprogramm**
 
 <!--en:985603f0-->
-::: {.slide title="Handeln unter Unsicherheit: das Dilemma in Zelle 9"}
+::: {.slide title="Handeln unter Unsicherheit: das Dilemma auf Feld 9"}
 
 <!--en:b0445376-->
-[Motivation und Anschauung]{.kicker}
+[Motivation und Grundidee]{.kicker}
 
 <!--en:fc83efa1-->
-Um Entscheidungen über mehrere Schritte zu optimieren, müssen wir festlegen, was der Agent weiß, welche Befehle er geben kann und wie die zufälligen Übergänge ablaufen:
+Vor der Optimierung mehrstufiger Entscheidungen ist festzulegen, was der Agent weiß, welche Befehle er geben kann und wie die zufälligen Übergänge ablaufen:
 
 <!--en:d859fc2f-->
-- **Glattes 4×4-Gitter:** Von Zelle 0 (`S`) aus sucht der Agent das Ziel in Zelle 15 (`G`, Belohnung $+1$). Dabei muss er vier Löcher (`H`) meiden, die den Versuch beenden.
+- **Rutschiges 4×4-Gitter:** Von Feld 0 (`S`) aus sucht der Agent das Ziel auf Feld 15 (`G`, Belohnung $+1$). Dabei muss er vier Löcher (`H`) meiden, die den Versuch beenden.
 
 <!--en:153b42ea-->
 - **Zufällige Übergänge:** Bei jedem Befehl bewegt sich der Agent mit Wahrscheinlichkeit $1/3$ in die gewählte Richtung und mit Wahrscheinlichkeit $1/3$ in jede der beiden Richtungen senkrecht dazu.
 
 <!--en:8f760edd-->
-- **Abwägung in Zelle 9:** Bei *links*, *rechts* und *oben* rutscht der Agent jeweils mit Wahrscheinlichkeit $1/3$ in Loch 5. Nur bei *unten* meidet er das Loch sicher, rutscht dafür aber in zwei von drei Fällen seitwärts.
+- **Abwägung auf Feld 9:** Bei *links*, *rechts* und *oben* rutscht der Agent jeweils mit Wahrscheinlichkeit $1/3$ in Loch 5. Nur bei *unten* meidet er das Loch sicher, rutscht dafür aber in zwei von drei Fällen seitwärts.
 
 <!--en:8432c8b7-->
 ::: {.slide title="Der Markov-Entscheidungsprozess als Tupel"}
@@ -431,7 +431,7 @@ Um Entscheidungen über mehrere Schritte zu optimieren, müssen wir festlegen, w
 - **Zustände $\mathcal{S}$ und Aktionen $\mathcal{A}$:** FrozenLake hat $|\mathcal{S}| = 16$ Zellindizes und $|\mathcal{A}| = 4$ Richtungsbefehle.
 
 <!--en:068ab1d5-->
-- **Übergangskern $P(s' \mid s, a)$:** Die bedingten Wahrscheinlichkeiten für die Zielzellen erfüllen $\sum_{s'} P(s' \mid s, a) = 1$.
+- **Übergangskern $P(s' \mid s, a)$:** Die bedingten Wahrscheinlichkeiten für die Zielfelder erfüllen $\sum_{s'} P(s' \mid s, a) = 1$.
 
 <!--en:4c3b8539-->
 - **Erwartete Belohnung $r(s, a)$:** unmittelbare Belohnung, gemittelt über die Folgezustände, $r(s, a) = \sum_{s'} P(s' \mid s, a)\,\rho(s, a, s')$.
@@ -446,7 +446,7 @@ Um Entscheidungen über mehrere Schritte zu optimieren, müssen wir festlegen, w
 Gymnasium stellt den tabellarischen Übergangskern als verschachteltes Wörterbuch `env.unwrapped.P[s][a]` mit Tupeln der Form `(probability, next_state, reward, terminated)` bereit:
 
 <!--en:192b9736-->
-Der Befehl *unten* (`1`) in Zustand 9 hat drei gleich wahrscheinliche Ergebnisse (Zellen 8, 13 und 10), jedes mit Wahrscheinlichkeit $1/3$ und unmittelbarer Belohnung $0.0$.
+Der Befehl *unten* (`1`) in Zustand 9 hat drei gleich wahrscheinliche Ergebnisse (Felder 8, 13 und 10), jedes mit Wahrscheinlichkeit $1/3$ und unmittelbarer Belohnung $0.0$.
 
 <!--en:115e18ce-->
 ::: {.slide title="Der MDP in vektorisierter Form mit dichten Tensoren"}
@@ -458,7 +458,7 @@ Der Befehl *unten* (`1`) in Zustand 9 hat drei gleich wahrscheinliche Ergebnisse
 - **Dichte Tensoren:** Für Wertaktualisierungen mit Matrizen speichert `TabularMDP.from_gym` die Einträge `P[s, a, s']` in der Form `(16, 4, 16)` und `r[s, a]` in der Form `(16, 4)`.
 
 <!--en:5221e36d-->
-- **Übergänge am Rand aufsummieren:** Führen mehrere Rutschbewegungen in dieselbe Randzelle, addiert `P[s, a, s_next] += p` ihre Wahrscheinlichkeiten.
+- **Übergänge am Rand aufsummieren:** Führen mehrere Rutschbewegungen auf dasselbe Randfeld, addiert `P[s, a, s_next] += p` ihre Wahrscheinlichkeiten.
 
 <!--en:833efca6-->
 ::: {.slide title="Normierung des Übergangskerns und Verteilung der Belohnungen prüfen"}
@@ -467,13 +467,13 @@ Der Befehl *unten* (`1`) in Zustand 9 hat drei gleich wahrscheinliche Ergebnisse
 [Plausibilitätsprüfung des Modells]{.kicker}
 
 <!--en:aa23fb87-->
-Zwei Eigenschaften bestätigen die Konstruktion der Arrays. Für jedes $(s, a)$ summiert sich der zugehörige Ausschnitt von `P` zu $1$, und `r[s, a]` ist nur dort von null verschieden, wo ein Schritt in die Zielzelle 15 führen kann:
+Zwei Eigenschaften bestätigen die Konstruktion der Arrays. Für jedes $(s, a)$ summiert sich der zugehörige Ausschnitt von `P` zu $1$, und `r[s, a]` ist nur dort von null verschieden, wo ein Schritt auf das Zielfeld 15 führen kann:
 
 <!--en:c3056e1d-->
-- **Abprallen am Rand:** In einer Ecke können sowohl ein Befehl in Richtung einer Wand als auch eine der zugehörigen Rutschbewegungen den Agenten gegen eine Wand führen. Der Agent bleibt dann mit Wahrscheinlichkeit $2/3$ in der aktuellen Zelle.
+- **Abprallen am Rand:** In einer Ecke können sowohl ein Befehl in Richtung einer Wand als auch eine der zugehörigen Rutschbewegungen den Agenten gegen eine Wand führen. Der Agent bleibt dann mit Wahrscheinlichkeit $2/3$ auf dem aktuellen Feld.
 
 <!--en:d7d8225f-->
-- **Erwartete Belohnung in Zelle 14:** Bei *unten*, *rechts* oder *oben* erreicht der Agent von Zelle 14 aus die Zielzelle 15 mit Wahrscheinlichkeit $1/3$. Damit ist die erwartete Belohnung $r(14, a) = 1/3$. Bei *links* erreicht er das Ziel nie in einem Schritt.
+- **Erwartete Belohnung auf Feld 14:** Bei *unten*, *rechts* oder *oben* erreicht der Agent von Feld 14 aus das Zielfeld 15 mit Wahrscheinlichkeit $1/3$. Damit ist die erwartete Belohnung $r(14, a) = 1/3$. Bei *links* erreicht er das Ziel nie in einem Schritt.
 
 <!--en:b2f17616-->
 ::: {.slide title="Trajektorien, Strategien und zufällige Durchläufe"}
@@ -596,13 +596,13 @@ Eine einheitliche Darstellung der Endzustände sorgt dafür, dass Matrixgleichun
 [Fehlerquelle beim Entwurf der Belohnung]{.kicker}
 
 <!--en:6fb7e396-->
-Auf FrozenLake erhält der Agent nur selten eine terminale Belohnung. Nehmen wir an, er erhält zusätzlich $+0.3$ für jeden Schritt, der die Manhattan-Distanz $\ell(s)$ zum Ziel verkürzt:
+Auf FrozenLake erhält der Agent nur selten eine terminale Belohnung. Angenommen, er erhält zusätzlich $+0.3$ für jeden Schritt, der die Manhattan-Distanz $\ell(s)$ zum Ziel verkürzt:
 
 <!--en:364eb77b-->
 - **Einseitiger Anreiz:** Ein Schritt zum Ziel bringt $+0.3$ (Zellwechsel $13 \to 14$, bei dem $\ell$ von $2$ auf $1$ fällt). Ein Schritt zurück kostet $0$ ($14 \to 13$).
 
 <!--en:9d590409-->
-- **Pendeln lohnt sich mehr als Ankommen:** Ohne Rutschen bringt bei $\gamma = 0.95$ der Schritt von Zelle 14 ins Ziel einmalig $1 + 0.3 = 1.3$. Beim endlosen Pendeln $14 \leftrightarrow 13$ bringt jeder zweite Schritt $0.3$:
+- **Pendeln lohnt sich mehr als Ankommen:** Ohne Rutschen bringt bei $\gamma = 0.95$ der Schritt von Feld 14 ins Ziel einmalig $1 + 0.3 = 1.3$. Beim endlosen Pendeln $14 \leftrightarrow 13$ bringt jeder zweite Schritt $0.3$:
   $$R_{\textrm{loop}} = 0.3\big(\gamma + \gamma^3 + \gamma^5 + \cdots\big) = \frac{0.3\,\gamma}{1 - \gamma^2} \approx 2.92 > 1.30$$
 
 <!--en:56417ce4-->
@@ -654,7 +654,7 @@ Bei der autoregressiven Sprachgenerierung mit abschließender Antwortprüfung ve
 ::: {.slide title="Verständnisfragen zu MDP-Struktur und Belohnungsentwurf"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:9084a7af-->
 Prüfen Sie Ihr Verständnis von MDP-Modellierung, Abbruch und Belohnungsgestaltung:
@@ -663,10 +663,10 @@ Prüfen Sie Ihr Verständnis von MDP-Modellierung, Abbruch und Belohnungsgestalt
 1. **Wahl des Markov-Zustands:** Warum bildet ein einzelnes Videobild von Pong keinen Markov-Zustand? Welche minimale Zustandserweiterung stellt die Markov-Eigenschaft wieder her?
 
 <!--en:0df16030-->
-2. **Terminierung und Abbruch:** Nach 100 Schritten wird eine Episode abgebrochen, während der Agent auf Zelle 14 steht. Warum wäre es ein Fehler, den Wert der Fortsetzung auf null zu setzen (`done = terminated or truncated`)?
+2. **Terminierung und Abbruch:** Nach 100 Schritten wird eine Episode abgebrochen, während der Agent auf Feld 14 steht. Warum wäre es ein Fehler, den Wert der Fortsetzung auf null zu setzen (`done = terminated or truncated`)?
 
 <!--en:08c9ee49-->
-3. **Randbedingung für das Potential:** Bei $\Phi(s) = -0.3\,\ell(s)$ müssen wir für die vier Löcher ausdrücklich $\Phi(s) = 0$ setzen, bevor wir einzelne Episoden simulieren. Warum?
+3. **Randbedingung für das Potential:** Warum muss bei $\Phi(s) = -0.3\,\ell(s)$ für die vier Löcher vor der Simulation einzelner Episoden ausdrücklich $\Phi(s) = 0$ gesetzt werden?
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -675,7 +675,7 @@ Prüfen Sie Ihr Verständnis von MDP-Modellierung, Abbruch und Belohnungsgestalt
 1. Ein Bild zeigt den Ort des Balls. Für seine Geschwindigkeit fehlen Richtung und Tempo. Aus 2 aufeinanderfolgenden Bildern liefert die endliche Differenz die Geschwindigkeit, und die Markov-Eigenschaft gilt wieder.
 
 <!--en:020428df-->
-2. Zelle 14 grenzt ans Ziel. Die Fortsetzung hat den positiven Wert $V(14) > 0$. Setzt man ihn beim Abbruch auf null, lernt der Agent fälschlich, Zelle 14 sei bei Schritt 100 eine wertlose Sackgasse.
+2. Feld 14 grenzt ans Ziel. Die Fortsetzung hat den positiven Wert $V(14) > 0$. Setzt man ihn beim Abbruch auf null, lernt der Agent fälschlich, Feld 14 sei bei Schritt 100 eine wertlose Sackgasse.
 
 <!--en:f4fe98a4-->
 3. Ohne $\Phi(\textrm{hole}) = 0$ bleibt beim Ende der Episode in einem Loch der Term $\gamma^T\Phi(s_T) = -0.3\gamma^T\ell(s_T) < 0$ übrig. Er hängt davon ab, in welches Loch der Agent wann fällt, und verfälscht die optimale Strategie.

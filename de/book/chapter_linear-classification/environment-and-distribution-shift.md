@@ -77,7 +77,7 @@ Warum ist die *Überdeckung des Zielträgers* (support overlap) unverzichtbar, a
 ### Schätzung der Gewichte mit einem Domänenklassifikator
 
 <!--en:35625807-->
-Wie können wir $\beta(\mathbf{x}) = p_T(\mathbf{x}) / p_S(\mathbf{x})$ schätzen, ohne die hochdimensionalen Dichten $p_S$ und $p_T$ einzeln zu schätzen? Wir fassen die $n$ Quelleingaben (Domänenlabel $z = 0$) und $m$ Zieleingaben ohne Klassenlabel (Domänenlabel $z = 1$) zusammen. Mit binärer logistischer Regression trainieren wir einen *Domänenklassifikator* (domain classifier) $P(z = 1 \mid \mathbf{x}) = \sigma(h(\mathbf{x}))$ mit Logit $h(\mathbf{x})$. Nach dem Satz von Bayes gilt:
+Wie können wir $\beta(\mathbf{x}) = p_T(\mathbf{x}) / p_S(\mathbf{x})$ schätzen, ohne die hochdimensionalen Dichten $p_S$ und $p_T$ einzeln zu schätzen? Wir fassen die $n$ Quelleingaben (Domänenlabel $z = 0$) und $m$ Zieleingaben ohne Klassenlabel (Domänenlabel $z = 1$) zusammen. Mit binärer logistischer Regression trainieren wir einen *Domänenklassifikator* $P(z = 1 \mid \mathbf{x}) = \sigma(h(\mathbf{x}))$ mit Logit $h(\mathbf{x})$. Nach dem Satz von Bayes gilt:
 
 <!--en:c38897ee-->
 Der konstante Faktor $n/m$ skaliert die Zielfunktion, ohne ihren Minimierer zu verschieben. Wir lassen ihn weg und gewichten jedes Quellbeispiel mit $\beta_i = \exp(h(\mathbf{x}^{(i)}))$ (oder $\min(\exp(h(\mathbf{x}^{(i)})), c)$).
@@ -116,7 +116,7 @@ Daraus folgt keineswegs, dass wir bei einer Kovariatenverschiebung immer umgewic
 ## Korrektur der Labelverteilungsverschiebung
 
 <!--en:019d54c4-->
-Bei einer Labelverteilungsverschiebung gilt $p_T(\mathbf{x} \mid y) = p_S(\mathbf{x} \mid y)$, während sich die Klassenanteile unterscheiden ($p_T(y) \neq p_S(y)$). Aus derselben Identität für die Wichtigkeitsgewichtung folgt, dass jedes Quellbeispiel der Klasse $y$ das Verhältnis der A-priori-Wahrscheinlichkeiten $\beta(y) = p_T(y) / p_S(y)$ als Gewicht erhält. Aus den Trainingslabeln kennen wir $p_S(y)$. Wir müssen also nur noch die Zielklassenanteile $\mathbf{p}_T \in \mathbb{R}^q$ aus Zieldaten *ohne Label* schätzen.
+Bei einer Labelverteilungsverschiebung gilt $p_T(\mathbf{x} \mid y) = p_S(\mathbf{x} \mid y)$, während sich die Klassenanteile unterscheiden ($p_T(y) \neq p_S(y)$). Aus derselben Identität für die Wichtigkeitsgewichtung folgt, dass jedes Quellbeispiel der Klasse $y$ das Verhältnis der A-priori-Wahrscheinlichkeiten $\beta(y) = p_T(y) / p_S(y)$ als Gewicht erhält. Aus den Trainingslabels kennen wir $p_S(y)$. Wir müssen also nur noch die Zielklassenanteile $\mathbf{p}_T \in \mathbb{R}^q$ aus Zieldaten *ohne Label* schätzen.
 
 <!--en:b0619740-->
 ### Schätzung der Zielklassenanteile mit der Konfusionsmatrix
@@ -125,7 +125,7 @@ Bei einer Labelverteilungsverschiebung gilt $p_T(\mathbf{x} \mid y) = p_S(\mathb
 Sei $\mathbf{C} \in \mathbb{R}^{q \times q}$ die spaltenweise normierte Konfusionsmatrix unseres Quellklassifikators aus :numref:`sec_softmax_scratch`. Ihre Einträge $C_{ij} = P_S(\hat{c} = i \mid y = j)$ schätzen wir anhand von Validierungsdaten der Quelle mit Labels. Da $\hat{c}$ allein von $\mathbf{x}$ abhängt und $p(\mathbf{x} \mid y)$ bei einer Labelverteilungsverschiebung invariant bleibt, gilt $P_T(\hat{c} = i \mid y = j) = C_{ij}$ auch in der Zieldomäne. Nach dem Satz der totalen Wahrscheinlichkeit erfüllt der Vektor $\boldsymbol{\mu} \in \mathbb{R}^q$ der vorhergesagten Klassenhäufigkeiten auf den Zieleingaben ohne Label die folgende Gleichung :cite:`Saerens.Latinne.Decaestecker.2002,Lipton.Wang.Smola.2018`:
 
 <!--en:46921c63-->
-Ist $\mathbf{C}$ invertierbar, können wir die unbekannten Zielklassenanteile ohne ein einziges Ziellabel bestimmen. Die Invertierbarkeit ist garantiert, wenn der Klassifikator in jeder Klasse mehr als die Hälfte der Beispiele richtig zuordnet, also $C_{jj} > 1/2$ gilt (siehe :exref:`ex_environment-and-distribution-shift-label-shift-system`). Wir lösen dazu das lineare Gleichungssystem der Größe $q \times q$ und erhalten $\hat{\mathbf{p}}_T = \mathbf{C}^{-1}\boldsymbol{\mu}$. Angenommen, die Wahrscheinlichkeiten des Quellklassifikators nähern die A-posteriori-Verteilung $p_S(y \mid \mathbf{x})$ der Quelle an. Das ist eine stärkere Anforderung als die Kalibrierung für die jeweils wahrscheinlichste Klasse aus :numref:`sec_classification`. Nach dem Satz von Bayes können wir die Vorhersagen dann sofort und ohne erneutes Training an die Zieldomäne anpassen. Dazu addieren wir die Differenz der logarithmierten A-priori-Wahrscheinlichkeiten $\log(\hat{p}_T(y) / p_S(y))$ zum Logit jeder Klasse.
+Ist $\mathbf{C}$ invertierbar, können wir die unbekannten Zielklassenanteile ohne ein einziges Ziellabel bestimmen. Die Invertierbarkeit ist garantiert, wenn der Klassifikator in jeder Klasse mehr als die Hälfte der Beispiele richtig zuordnet, also $C_{jj} > 1/2$ gilt (siehe Übung :exref:`ex_environment-and-distribution-shift-label-shift-system`). Wir lösen dazu das lineare Gleichungssystem der Größe $q \times q$ und erhalten $\hat{\mathbf{p}}_T = \mathbf{C}^{-1}\boldsymbol{\mu}$. Angenommen, die Wahrscheinlichkeiten des Quellklassifikators nähern die A-posteriori-Verteilung $p_S(y \mid \mathbf{x})$ der Quelle an. Das ist eine stärkere Anforderung als die Kalibrierung für die jeweils wahrscheinlichste Klasse aus :numref:`sec_classification`. Nach dem Satz von Bayes können wir die Vorhersagen dann sofort und ohne erneutes Training an die Zieldomäne anpassen. Dazu addieren wir die Differenz der logarithmierten A-priori-Wahrscheinlichkeiten $\log(\hat{p}_T(y) / p_S(y))$ zum Logit jeder Klasse.
 
 <!--en:26d47f84-->
 Erproben wir die Inversion der Konfusionsmatrix und die Logit-Anpassung nach Bayes an Fashion-MNIST. Zuerst trainieren wir `d2l.SoftmaxRegression` auf dem ausgeglichenen Trainingsdatensatz. Für die Validierungsdaten erfassen wir die Logits `O`, die Labels `y` und die vorhergesagten Klassen `pred = O.argmax(axis=1)`:
@@ -143,7 +143,7 @@ Der ursprüngliche Klassifikator sagt nur für $\sim 20\%$–$40\%$ der Zielbild
 ## Konzeptverschiebung und Rückkopplung
 
 <!--en:d7ef2ea8-->
-Wenn eine *Konzeptverschiebung* $p(y \mid \mathbf{x})$ selbst verändert, sind frühere Labels veraltet. Auch mit Wichtigkeitsgewichten lässt sich die neue Zuordnungsregel aus alten Daten nicht lernen. Wir müssen das Modell laufend anhand einiger neuer Beispiele mit aktuellen Labels überprüfen und es regelmäßig feinabstimmen oder neu trainieren.
+Wenn eine *Konzeptverschiebung* $p(y \mid \mathbf{x})$ selbst verändert, sind frühere Labels veraltet. Auch mit Wichtigkeitsgewichten lässt sich die neue Zuordnungsregel aus alten Daten nicht lernen. Laufende Überprüfung anhand einiger neuer Beispiele mit aktuellen Labels sowie regelmäßiges Fine-Tuning oder erneutes Training sind daher unerlässlich.
 
 <!--en:a75b302b-->
 Noch mehr Sorgfalt ist geboten, wenn die Vorhersagen eines Modells *Handlungen auslösen, die künftige Trainingsdaten verändern* (*performative Vorhersage* (performative prediction) und *Rückkopplungsschleifen*). Bei der vorausschauenden Polizeiarbeit (:numref:`fig_mdl-clf-feedback-loop`) schickt die Polizei zusätzliche Streifen in Viertel mit hoher vorhergesagter Kriminalität. Allein dadurch werden dort mehr Vorfälle registriert. Fließen diese verzerrten Festnahmedaten in die nächste Trainingsrunde ein, verstärkt sich die ursprüngliche Prognose immer weiter. Um solche Schleifen zu durchbrechen oder zu untersuchen, brauchen wir randomisierte Exploration oder unabhängig erhobene Daten. Damit gehen wir vom passiven überwachten Lernen zum *Reinforcement Learning* über (:numref:`chap_reinforcement_learning`).
@@ -282,7 +282,7 @@ Gemeinsame Dichten $p(x, y)$ in Quelle (oben) und Ziel (unten). Die gepunktete L
 - **Bedeutungswandel der Labels:** Bei einer Konzeptverschiebung ändert sich die bedingte Verteilung $p(y \mid \mathbf{x})$ selbst. Identische Produktmerkmale oder Getränkebeschreibungen ergeben im Mittleren Westen der USA `"pop"`, im Nordosten `"soda"` und im Süden `"coke"`.
 
 <!--en:6453997c-->
-- **Warum Eingaben ohne Label nicht zur Korrektur reichen:** Ändert sich $p(y \mid \mathbf{x})$ bei unverändertem $p(\mathbf{x})$, sind frühere Labels veraltet. Zur Anpassung müssen laufend kleine Mengen neuer Ziellabels erhoben und das Modell kontinuierlich feinabgestimmt oder neu trainiert werden.
+- **Warum Eingaben ohne Label nicht zur Korrektur reichen:** Ändert sich $p(y \mid \mathbf{x})$ bei unverändertem $p(\mathbf{x})$, sind frühere Labels veraltet. Die Anpassung erfordert laufend erhobene neue Ziellabels in kleinen Mengen sowie kontinuierliches Fine-Tuning oder erneutes Training.
 
 <!--en:8a275c23-->
 ::: {.slide title="Wichtigkeitsgewichtung bei Kovariatenverschiebung"}

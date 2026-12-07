@@ -2,7 +2,7 @@
 # Sprachmodelle
 
 <!--en:ea0d00aa-->
-Eine Smartphone-Tastatur schlägt das nächste Wort vor. Ein Spracherkennungssystem entscheidet, ob jemand „to recognize speech“ oder „to wreck a nice beach“ gesagt hat. Beide müssen einer Textpassage einen numerischen Score zuweisen, der angibt, wie plausibel sie ist. Die beiden englischen Wendungen klingen fast gleich. Allein nach dem Klang lassen sie sich nicht unterscheiden. Die Mehrdeutigkeit löst sich auf, wenn wir wissen, dass die erste Wendung im Englischen geläufig ist und die zweite abwegig klingt. Diese Einschätzung liefert ein *Sprachmodell* (language model). Für eine Sequenz von Token $x_1, \ldots, x_T$ aus einem Vokabular $\mathcal{V}$, etwa den BPE-Token aus :numref:`sec_text-sequence`, schätzt es die gemeinsame Wahrscheinlichkeit $P(x_1, \ldots, x_T)$.
+Eine Smartphone-Tastatur schlägt das nächste Wort vor. Ein Spracherkennungssystem entscheidet, ob jemand „to recognize speech“ oder „to wreck a nice beach“ gesagt hat. Beide müssen einer Textpassage einen numerischen Score zuweisen, der angibt, wie plausibel sie ist. Die beiden englischen Wendungen klingen fast gleich. Allein nach dem Klang lassen sie sich nicht unterscheiden. Die Mehrdeutigkeit löst sich auf, wenn wir wissen, dass die erste Wendung im Englischen geläufig ist und die zweite abwegig klingt. Diese Einschätzung liefert ein *Sprachmodell*. Für eine Sequenz von Token $x_1, \ldots, x_T$ aus einem Vokabular $\mathcal{V}$, etwa den BPE-Token aus :numref:`sec_text-sequence`, schätzt es die gemeinsame Wahrscheinlichkeit $P(x_1, \ldots, x_T)$.
 
 <!--en:cf629f3b-->
 Auf den ersten Blick erscheint es aussichtslos, jeder möglichen Sequenz eine Wahrscheinlichkeit zuzuweisen. Schon mit unserem bescheidenen Vokabular von 1024 Token gibt es $1024^{10} \approx 10^{30}$ Sequenzen der Länge zehn. Glücklicherweise zerlegt die Kettenregel der Wahrscheinlichkeitsrechnung (:numref:`sec_sequence`) diese schwer handhabbare gemeinsame Verteilung exakt in ein Produkt bedingter Wahrscheinlichkeiten. Jeder Faktor gibt die Wahrscheinlichkeit des nächsten Tokens unter dem bisherigen Präfix $x_{<t} = x_1, \ldots, x_{t-1}$ an:
@@ -131,7 +131,7 @@ Ergänzen wir zunächst eine Methode `prob` mit Laplace-Glättung in `NGramLM`. 
 Mithilfe von `prob` summiert `eval_nll` die negative Log-Likelihood über eine Tokensequenz. So können wir die Perplexität auf den zurückgehaltenen Daten `words_val` für jede $n$-Gramm-Ordnung berechnen.
 
 <!--en:b397eda4-->
-Mit Laplace-Glättung erzielt ausgerechnet das Trigrammmodell, dessen Samples am überzeugendsten klangen, auf dem zurückgehaltenen Text die mit Abstand *schlechteste* Perplexität. Das Bigrammmodell schneidet kaum besser ab als das Unigrammmodell. Beides erklärt sich durch die Sparsität der Häufigkeitstabellen. Wenn 87% der zurückgehaltenen Trigramme im Training fehlen, laufen die allermeisten Trigrammvorhersagen nach der Glättung auf nahezu gleichverteiltes Raten hinaus. Auch eine Anpassung von $\alpha$ hilft kaum. Selbst mit dem optimalen $\alpha$ aus Aufgabe :exref:`ex_language-model-smoothing-constant` liegt die Trigrammperplexität noch über 2400. Flüssig klingende Samples haben uns also über die Generalisierung getäuscht.
+Mit Laplace-Glättung erzielt ausgerechnet das Trigrammmodell, dessen Samples am überzeugendsten klangen, auf dem zurückgehaltenen Text die mit Abstand *schlechteste* Perplexität. Das Bigrammmodell schneidet kaum besser ab als das Unigrammmodell. Beides erklärt sich durch die Sparsität der Häufigkeitstabellen. Wenn 87% der zurückgehaltenen Trigramme im Training fehlen, laufen die allermeisten Trigrammvorhersagen nach der Glättung auf nahezu gleichverteiltes Raten hinaus. Auch eine Anpassung von $\alpha$ hilft kaum. Selbst mit dem optimalen $\alpha$ aus Übung :exref:`ex_language-model-smoothing-constant` liegt die Trigrammperplexität noch über 2400. Flüssig klingende Samples haben uns also über die Generalisierung getäuscht.
 
 <!--en:a909f686-->
 Diese Zahlen zeigen zwei grundlegende Schwächen der Laplace-Glättung. Erstens verteilt sie die Wahrscheinlichkeitsmasse gleichmäßig auf alle unbeobachteten Nachfolger, unabhängig davon, wie plausibel das jeweilige Wort überhaupt ist. Zweitens greift sie nicht auf kürzere Kontexte zurück. Ein unbeobachtetes Trigramm erhält dieselbe pauschale Schätzung, ob seine letzten beiden Wörter nun ein häufiges Bigramm oder ein unplausibles Paar bilden.
@@ -200,7 +200,7 @@ Bit pro Byte ist daher das Standardmaß für den Vergleich moderner Sprachmodell
 Die neuronalen Sprachmodelle der nächsten Abschnitte verarbeiten Minibatches aus gleich langen Teilsequenzen von BPE-Token. Die Token liefert der Tokenizer aus :numref:`sec_text-sequence`. Bauen wir nun die zugehörige Datenpipeline auf.
 
 <!--en:004ac7b6-->
-Stellen wir uns das tokenisierte Korpus als einen durchgehenden Strom von Token-IDs $x_1, x_2, x_3, \ldots$ vor. Ein Eingabefenster der Länge $T$ mit Startindex $t$ enthält $x_t, \ldots, x_{t+T-1}$. Das zugehörige Ziel ist dasselbe Fenster, um ein Token nach rechts verschoben: $x_{t+1}, \ldots, x_{t+T}$. Das Modell durchläuft das Eingabefenster und sagt an jeder Position das nächste Token vorher. Jedes Fenster liefert also $T$ Zielwerte für die überwachte Vorhersage des nächsten Tokens. Bis auf die letzten $T$ Token ist jede Position im Korpus ein gültiger Fensteranfang. Benachbarte Fenster überlappen sich bis auf ein Token (:numref:`fig_lang_model_data`). Im Training ziehen wir Minibatches dieser Fenster nach dem Zufallsprinzip. So erhalten wir die Durchmischung, die der stochastische Gradientenabstieg (stochastic gradient descent, SGD) benötigt.
+Stellen wir uns das tokenisierte Korpus als einen durchgehenden Strom von Token-IDs $x_1, x_2, x_3, \ldots$ vor. Ein Eingabefenster der Länge $T$ mit Startindex $t$ enthält $x_t, \ldots, x_{t+T-1}$. Das zugehörige Ziel ist dasselbe Fenster, um ein Token nach rechts verschoben: $x_{t+1}, \ldots, x_{t+T}$. Das Modell durchläuft das Eingabefenster und sagt an jeder Position das nächste Token vorher. Jedes Fenster liefert also $T$ Zielwerte für die überwachte Vorhersage des nächsten Tokens. Bis auf die letzten $T$ Token ist jede Position im Korpus ein gültiger Fensteranfang. Benachbarte Fenster überlappen sich bis auf ein Token (:numref:`fig_lang_model_data`). Im Training ziehen wir Minibatches dieser Fenster nach dem Zufallsprinzip. So erhalten wir die Durchmischung, die der stochastische Gradientenabstieg (SGD) benötigt.
 
 <!--en:ba53549f-->
 ![Die ersten beiden Eingabefenster der Länge $T = 5$ über den BPE-Token am Anfang von *The Time Machine* (␣ kennzeichnet ein führendes Leerzeichen). Jedes Zielfenster beginnt ein Token später als sein Eingabefenster. Aufeinanderfolgende Fenster überlappen sich bis auf ein Token. Ein Minibatch fasst zufällig gezogene Fenster zusammen.](../img/mdl-rnn-partitioning.svg)
@@ -262,7 +262,7 @@ Ein Sprachmodell weist Tokensequenzen Wahrscheinlichkeiten zu. Die Kettenregel d
     *Nach Daniel Jurafsky und James H. Martin, [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/), Entwurf der 3. Auflage, Aufgabe 3.5.*
 
 <!--en:8242db42-->
-1. [code] **Beobachtete und unbeobachtete Trigramme.** ● Teilen Sie die Positionen im zurückgehaltenen Text ab dem dritten Wort in zwei Gruppen ein. Entscheidend ist, ob das an der jeweiligen Position endende Worttrigramm im Training vorkam. Verwenden Sie das Bigramm- und das Trigrammmodell auf Wortebene, jeweils mit dem besten $\alpha$ aus der Versuchsreihe in Aufgabe :exref:`ex_language-model-smoothing-constant`. Berechnen Sie die mittlere negative Log-Likelihood jedes Modells für jede Gruppe. In welcher Gruppe ist das Trigrammmodell besser? Wie nutzt die Kneser-Ney-Glättung :eqref:`eq_kneser_ney` dies aus?
+1. [code] **Beobachtete und unbeobachtete Trigramme.** ● Teilen Sie die Positionen im zurückgehaltenen Text ab dem dritten Wort in zwei Gruppen ein. Entscheidend ist, ob das an der jeweiligen Position endende Worttrigramm im Training vorkam. Verwenden Sie das Bigramm- und das Trigrammmodell auf Wortebene, jeweils mit dem besten $\alpha$ aus der Versuchsreihe in Übung :exref:`ex_language-model-smoothing-constant`. Berechnen Sie die mittlere negative Log-Likelihood jedes Modells für jede Gruppe. In welcher Gruppe ist das Trigrammmodell besser? Wie nutzt die Kneser-Ney-Glättung :eqref:`eq_kneser_ney` dies aus?
 
 <!--en:d7dcec1c-->
 [Diskussion](https://d2l.discourse.group/t/117)
@@ -310,7 +310,7 @@ Da das vollständige Präfix $x_{<t}$ unbegrenzt wächst, verwendet ein **$n$-Gr
 ::: {.slide title="Häufigkeitsbasierte n-Gramm-Modelle aufbauen und daraus ziehen"}
 
 <!--en:c8bf2621-->
-[Implementierung von Grund auf]{.kicker}
+[Eigene Implementierung]{.kicker}
 
 <!--en:f6ad2b70-->
 `NGramLM` ordnet jedem beobachteten Kontext aus $(n - 1)$ Token einen `Counter` mit den Häufigkeiten seiner Nachfolger zu:
@@ -319,7 +319,7 @@ Da das vollständige Präfix $x_{<t}$ unbegrenzt wächst, verwendet ein **$n$-Gr
 ::: {.slide title="Warum n-Gramme höherer Ordnung täuschen können"}
 
 <!--en:d03584e4-->
-[Samples beurteilen und Generalisierung prüfen]{.kicker}
+[Qualitatives Sampling und echte Generalisierung]{.kicker}
 
 <!--en:5a8f9715-->
 Zeugen flüssig klingende Samples von Generalisierung oder sind sie wörtliche Kopien? `longest_copy` misst die Länge der längsten zusammenhängenden Wortfolge, die direkt aus dem Trainingstext stammt:
@@ -424,7 +424,7 @@ Die **Laplace-Glättung (Add-$\alpha$)** beseitigt Nullwahrscheinlichkeiten. Sie
 ::: {.slide title="Implementierung der interpolierten Kneser-Ney-Glättung in Python"}
 
 <!--en:c8bf2621-2-->
-[Implementierung von Grund auf]{.kicker}
+[Eigene Implementierung]{.kicker}
 
 <!--en:08f97d4a-->
 `kneser_ney` leitet Fortsetzungshäufigkeiten ab, schätzt $D_k = c_1 / (c_1 + 2c_2)$ und wertet die Rekursion aus:
@@ -460,7 +460,7 @@ Der Vergleich von Kneser-Ney- und Laplace-Glättung ($\alpha = 0.01$) nach dem K
 ::: {.slide title="Zeichen, BPE und Wörter im Vergleich in Bit pro Byte"}
 
 <!--en:48f83f93-->
-[Vergleich verschiedener Tokenisierungsgranularitäten]{.kicker}
+[Vergleich verschiedener Granularitäten der Tokenisierung]{.kicker}
 
 <!--en:9c05b93b-->
 Derselbe zurückgehaltene Text liefert einen gemeinsamen Maßstab für die Trigrammmodelle für Zeichen, BPE-1024 und Wörter. Beim Wortmodell kommen $\log_2 27$ Bit pro Buchstabe hinzu, um jedes `<unk>`-Token auszuschreiben:
@@ -481,7 +481,7 @@ Derselbe zurückgehaltene Text liefert einen gemeinsamen Maßstab für die Trigr
 Für das Training der neuronalen Sprachmodelle aus §{sec_rnn}–§{sec_decoding} mit Minibatch-SGD wird das BPE-kodierte Korpus $x_1, x_2, \ldots$ in überlappende Fenster der Länge $T = \texttt{num\_steps}$ zerlegt:
 
 <!--en:db8bb7a7-->
-- **Eingabe und um einen Schritt verschobenes Ziel:** Ein Fenster ab Index $i$ ergibt die Eingabezeile $\mathbf{X}_{i,:} = (x_i, \ldots, x_{i+T-1})$ und die Zielzeile $\mathbf{Y}_{i,:} = (x_{i+1}, \ldots, x_{i+T})$.
+- **Eingabe und um 1 Schritt verschobenes Ziel:** Ein Fenster ab Index $i$ ergibt die Eingabezeile $\mathbf{X}_{i,:} = (x_i, \ldots, x_{i+T-1})$ und die Zielzeile $\mathbf{Y}_{i,:} = (x_{i+1}, \ldots, x_{i+T})$.
 
 <!--en:67ddad03-->
 - **Ein Ziel an jeder Position ($T$ Ziele pro Zeile):** In jedem Schritt $t \in \{1, \ldots, T\}$ im Fenster sagt das Modell das nächste Token $x_{i+t}$ aus dem Präfix $(x_i, \ldots, x_{i+t-1})$ vorher.
@@ -508,7 +508,7 @@ Für das Training der neuronalen Sprachmodelle aus §{sec_rnn}–§{sec_decoding
 ::: {.slide title="Minibatches aus dem TimeMachine-Datenlader untersuchen"}
 
 <!--en:80c2718c-->
-[Tensorformen und Ausrichtung prüfen]{.kicker}
+[Prüfung der Tensorformen und Ausrichtung]{.kicker}
 
 <!--en:e5e99b0c-->
 Jeder Minibatch aus `data.train_dataloader()` liefert zwei ganzzahlige ID-Tensoren `(X, Y)` der Form `(batch_size, num_steps)`. Jede Zeile von `Y` entspricht der um eine Spalte nach links verschobenen Zeile von `X` mit dem nächsten Token am Ende:
@@ -529,7 +529,7 @@ Drei Rechenfragen zur Glättung, zu Bit pro Byte und zur Aufteilung in Fenster:
 2. **Von Perplexität zu Bit pro Byte:** Ein neuronales BPE-Sprachmodell erreicht auf dem Validierungstext eine Perplexität von $\textrm{PPL} = 64.0$. Jedes BPE-Token umfasst dort im Mittel $2.80$ UTF-8-Bytes. Wie viele Bit pro Byte ($\textrm{bpb}$) ergibt das? Auf welchen Prozentsatz der ursprünglichen Größe in UTF-8-Bytes könnte ein arithmetischer Kodierer den Text komprimieren?
 
 <!--en:b4347abb-->
-3. **Fortsetzungshäufigkeiten bei der Kneser-Ney-Glättung:** Das Wort `"Francisco"` hat in Nachrichtenkorpora eine hohe absolute Häufigkeit, steht aber fast ausschließlich nach `"San"`. Seine Maximum-Likelihood-Wahrscheinlichkeit im Unigrammmodell mit seiner Kneser-Ney-Fortsetzungswahrscheinlichkeit auf Unigrammebene nach einem unbekannten Bigrammkontext wie `"ate ___"` vergleichen.
+3. **Fortsetzungshäufigkeiten bei der Kneser-Ney-Glättung:** Das Wort `"Francisco"` hat in Nachrichtenkorpora eine hohe absolute Häufigkeit, steht aber fast ausschließlich nach `"San"`. Vergleichen Sie seine Unigrammwahrscheinlichkeit unter Maximum-Likelihood mit seiner Fortsetzungswahrscheinlichkeit nach Kneser-Ney auf Unigrammebene nach einem unbekannten Bigrammkontext wie `"ate ___"`.
 
 <!--en:b845d8e2-->
 ::: {.slide title="Verständnisfragen zu Glättung, Perplexität und Datenleckage (Lösungen)"}

@@ -8,7 +8,7 @@ Unsere Experimente mit dem RNN-Sprachmodell in :numref:`sec_rnn-scratch` führte
 Schon an der skalaren Rekurrenz $h_t = w_\textrm{h} h_{t-1} + x_t$ sehen wir, warum. Rollen wir sie aus, erhalten wir $h_t = \sum_{s \leq t} w_\textrm{h}^{t-s} x_s$ und damit $\partial h_t / \partial h_{t-k} = w_\textrm{h}^k$. Über vierzig Schritte schrumpft ein Gradient für $w_\textrm{h} = 0.9$ auf $0.9^{40} \approx 0.015$, während er für $w_\textrm{h} = 1.1$ auf $1.1^{40} \approx 45$ anwächst. Explodierende Gradienten (exploding gradients) machen die Optimierung sofort instabil und zwingen uns, die Aktualisierungsschritte zu begrenzen. Verschwindende Gradienten (vanishing gradients) fallen weniger auf, sind aber tückischer. Sie schwächen die Fehlersignale weit zurückliegender Token so stark ab, dass das Modell keine weitreichenden Abhängigkeiten lernen kann.
 
 <!--en:0e1ad48c-->
-Um Gradienten in einem RNN zu berechnen, brauchen wir keinen neuen Algorithmus zur Differentiation. Wir rollen die Rekurrenz über die Zeit zu einem tiefen Feedforward-Netz mit gemeinsamen Gewichten aus und wenden die übliche Backpropagation an (:numref:`sec_backprop`). Dieses Verfahren heißt *Backpropagation durch die Zeit* (backpropagation through time, BPTT) :cite:`Werbos.1990`. Im Folgenden leiten wir die Rückwärtsrekursion direkt in Matrixform her. Wir messen, wie weit Gradienten in unserem trainierten RNN aus :numref:`sec_rnn-scratch` tatsächlich zurückreichen, und untersuchen die abgeschnittene Backpropagation durch die Zeit (truncated backpropagation through time).
+Um Gradienten in einem RNN zu berechnen, brauchen wir keinen neuen Algorithmus zur Differentiation. Wir rollen die Rekurrenz über die Zeit zu einem tiefen Feedforward-Netz mit gemeinsamen Gewichten aus und wenden die übliche Backpropagation an (:numref:`sec_backprop`). Dieses Verfahren heißt *Backpropagation durch die Zeit* (BPTT) :cite:`Werbos.1990`. Im Folgenden leiten wir die Rückwärtsrekursion direkt in Matrixform her. Wir messen, wie weit Gradienten in unserem trainierten RNN aus :numref:`sec_rnn-scratch` tatsächlich zurückreichen, und untersuchen die abgeschnittene Backpropagation durch die Zeit (truncated backpropagation through time).
 
 <!--en:599549e0-->
 ## Verschwindende und explodierende Gradienten
@@ -249,7 +249,7 @@ Die genaue Matrixstruktur des Rückwärtsdurchlaufs zeigt sich an einem linearen
 [Messung am trainierten RNN]{.kicker}
 
 <!--en:250e4d3a-->
-Wie weit reichen Gradienten in unserem trainierten Sprachmodell aus §{sec_rnn} ($d = 512, h = 128$, Dropout-Rate $0.5$, Clipping bei $\theta = 1$)? Zur Messung durchläuft das trainierte Netz in Vorwärtsrichtung 256 Validierungssegmente der Länge $L = 64$ Token:
+Wie weit reichen Gradienten im trainierten Sprachmodell aus §{sec_rnn} ($d = 512, h = 128$, Dropout-Rate $0.5$, Clipping bei $\theta = 1$)? Zur Messung durchläuft das trainierte Netz in Vorwärtsrichtung 256 Validierungssegmente der Länge $L = 64$ Token:
 
 <!--en:627e7c1f-->
 - **Isolierte Sensitivität beim Abstand $k$:** Vom Kreuzentropieverlust an der letzten Position $t = L$ ausgehen und $\mathbf{G}_t$ mit $\mathbf{G}_{t-1} = (\mathbf{G}_t \odot (1 - \mathbf{H}_t^2))\mathbf{W}_{\textrm{hh}}^\top$ über 64 Schritte zurückführen, ohne die Verluste dazwischenliegender Ausgaben zu addieren.
@@ -348,13 +348,13 @@ Backpropagation in Fenstern der Länge $T_0$ begrenzt den Speicherbedarf und erl
 - **Nullzustand oder Fortführung des abgetrennten Zustands:** In §{sec_rnn} zog `d2l.TimeMachine` gemischte Fenster von 32 Token mit Anfangszustand $\mathbf{H}_0 = \mathbf{0}$. Damit sind die Minibatches für SGD unabhängig und identisch verteilt. Bei fortlaufender Verarbeitung liefert $\mathbf{H}_{T_0}$ über Segmentgrenzen hinweg Kontext für die Inferenz. Der Gradient stoppt weiterhin bei $T_0$.
 
 <!--en:9a9cb213-->
-- **Welche Grenze greift zuerst?** In unserem einfachen $\tanh$-RNN fallen Gradienten bereits unter $1\%$, sobald der Abstand $k = 8 \ll T_0 = 32$ erreicht ist. Die Abschwächung durch die Jacobi-Matrizen der Zelle ist also schon innerhalb des Fensters von 32 Token der entscheidende Engpass.
+- **Welche Grenze greift zuerst?** Im einfachen $\tanh$-RNN fallen Gradienten bereits unter $1\%$, sobald der Abstand $k = 8 \ll T_0 = 32$ erreicht ist. Die Abschwächung durch die Jacobi-Matrizen der Zelle – nicht das Fenster von 32 Token – bildet den aktiven Engpass.
 
 <!--en:ed072157-->
 ::: {.slide title="Verständnisfragen zu BPTT, Jacobi-Matrizen, Clipping und Gradientenstopp"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:de28a550-->
 Fragen zu Matrixpotenzen, zum Abtrennen vom Berechnungsgraphen und zur Reichweite von Gradienten:
@@ -372,7 +372,7 @@ Fragen zu Matrixpotenzen, zum Abtrennen vom Berechnungsgraphen und zur Reichweit
 ::: {.slide title="Verständnisfragen zu BPTT, Jacobi-Matrizen, Clipping und Gradientenstopp (Lösungen)"}
 
 <!--en:929b7671-2-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**

@@ -187,7 +187,7 @@ Wie erwartet ist die Ausgabe des untrainierten Netzes exakt null. Der DiT hat 7.
 ### Skalierung mit dem Rechenaufwand
 
 <!--en:d952acb2-->
-Ist der Transformer besser als das U-Net? Für eine einzelne Modellgröße lässt sich das nicht allgemein beantworten, denn bei beiden Architekturen schlägt ein größeres Netz ein kleineres. Entscheidend ist, wie stark sich die jeweilige Architektur mit zunehmender Größe verbessert. :citet:`Peebles.Xie.2023` trainierten DiTs in vier Größen mit je drei Patch-Größen. Bei fester Anzahl an Trainingsschritten sank der FID stetig, wenn die Zahl der Rechenoperationen pro Vorwärtsdurchlauf stieg. Dabei spielte es keine Rolle, ob das Netz größer wurde oder die Patches kleiner. Ihr größtes Modell erreichte nach sieben Millionen Schritten einen neuen FID-Bestwert für die klassenbedingte Bilderzeugung auf ImageNet bei $256 \times 256$.
+Ist der Transformer besser als das U-Net? Für eine einzelne Modellgröße lässt sich das nicht allgemein beantworten, denn bei beiden Architekturen schlägt ein größeres Netz ein kleineres. Entscheidend ist, wie stark sich die jeweilige Architektur mit zunehmender Größe verbessert. :citet:`Peebles.Xie.2023` trainierten DiTs in vier Größen mit je drei Patch-Größen. Bei fester Anzahl an Trainingsschritten sank die FID stetig, wenn die Zahl der Rechenoperationen pro Vorwärtsdurchlauf stieg. Dabei spielte es keine Rolle, ob das Netz größer wurde oder die Patches kleiner. Ihr größtes Modell erreichte nach sieben Millionen Schritten einen neuen FID-Bestwert für die klassenbedingte Bilderzeugung auf ImageNet bei $256 \times 256$.
 
 <!--en:d503c5f7-->
 Wir wiederholen die Messung in unserem Größenbereich für beide Grundarchitekturen. Bei den beiden DiTs erhöhen wir Breite und Tiefe gemeinsam. Wie bei den meisten Modellen der Studie entfallen 64 Dimensionen auf jeden Kopf. DiT-S hat Breite 128, Tiefe 4 und zwei Köpfe. DiT-M ist das Modell von oben. Bei den beiden U-Nets verdoppeln wir die Kanalzahl von `ch=32` auf `ch=64` wie beim obigen Pixelmodell. Wir trainieren jedes Modell auf Pixeln mit demselben Verlust und demselben Verfahren über 20 000 Updates, jeweils zweimal mit unterschiedlichen Zufallsstartwerten. Als Maß für die Größe verwenden wir die FLOPs eines Trainingsschritts.
@@ -300,7 +300,7 @@ Latente Diffusion und Diffusion Transformer (DiT)<br>**Perzeptuelle Kompression 
 - **Kaum wahrnehmbare hochfrequente Bits:** Die meisten Pixeldimensionen beschreiben feine Körnung, die dem Auge kaum auffällt.
 
 <!--en:b407520e-->
-- **Zwei Durchbrüche:** Ein perzeptueller Autoencoder komprimiert Bilder zu latenten Darstellungen (Rombach et al., 2022). Diffusion Transformer mit Patch-Token ersetzen U-Nets (Peebles & Xie, 2023).
+- **Zwei Durchbrüche:** Ein perzeptueller Autoencoder komprimiert Bilder zu latenten Darstellungen (Rombach et al., 2022). Diffusion Transformer mit Patch-Token ersetzen U-Nets (Peebles und Xie, 2023).
 
 <!--en:ed6a8906-->
 ::: {.slide title="Perzeptuelle und semantische Kompression"}
@@ -542,7 +542,7 @@ Acht Samples aus demselben Anfangsrauschen zeigen, wie ähnlich die ODE-Trajekto
 ::: {.slide title="Verständnisfragen: Skalierung latenter Darstellungen, AdaLN-Zero und Token"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:560552b6-->
 Fragen zu Autoencodern für latente Diffusion und zu Diffusion Transformern:
@@ -566,7 +566,7 @@ Fragen zu Autoencodern für latente Diffusion und zu Diffusion Transformern:
 ::: {.slide title="Verständnisfragen: Skalierung latenter Darstellungen, AdaLN-Zero und Token (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:e5b470e9-->
 3. **Tokenzahl und Skalierung der Attention bei $1024 \times 1024$:** Ein Autoencoder reduziert die Auflösung um den Faktor $8\times$. Die latenten Patches haben die Größe $2 \times 2$ ($p = 2$). Wie viele Token $L$ verarbeitet ein DiT für ein Bild der Größe $1024 \times 1024$ im Vergleich zu $512 \times 512$? Um welchen Faktor steigen die Kosten der Self-Attention?

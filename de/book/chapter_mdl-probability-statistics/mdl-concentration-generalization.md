@@ -42,7 +42,7 @@ Bei $n=1{,}000$ lässt die Chebyshev-Schranke eine solche Abweichung in einem vo
 Bei $n=10$ beträgt die exakte Randwahrscheinlichkeit $0.75$. Die Schranke von $2.5$ sagt hier nichts aus. Bei $n=100$ sinkt die Schranke auf $0.25$ und beträgt damit etwa das Vierfache des exakten Werts von $0.057$. Danach gehen die beiden Kurven weit auseinander. Bei $n=1{,}000$ beträgt die exakte Randwahrscheinlichkeit $2.7\times10^{-10}$, während die Chebyshev-Schranke mit $0.025$ acht Größenordnungen darüber liegt. Bei $n=5{,}000$ sind es bereits zweiundvierzig Größenordnungen. Verzehnfachen wir $n$, so sinkt die Chebyshev-Schranke nur um den Faktor zehn. Der Logarithmus der exakten Randwahrscheinlichkeit hingegen fällt mit jeweils hundert weiteren Würfen um einen festen Betrag. Auf einer logarithmischen Skala ergibt sich eine abfallende Gerade.
 
 <!--en:6a2cf2c9-->
-Ohne weitere Annahmen über die Verteilung lässt sich die Chebyshev-Schranke leider nicht verschärfen. Wie wir in :numref:`sec_mdl-random_variables` gesehen haben, gilt für eine Verteilung auf drei Punkten Gleichheit. Eine Schranke, die allein den Erwartungswert und die Varianz nutzt, kann daher im Allgemeinen nicht schärfer sein. Von einem Münzwurf wissen wir aber weit mehr, als dass seine ersten beiden Momente endlich sind. Seine Werte sind beschränkt, und damit bleiben auch alle höheren Momente klein. Um alle Momente zugleich zu nutzen, betrachten wir die momenterzeugende Funktion (moment generating function, MGF).
+Ohne weitere Annahmen über die Verteilung lässt sich die Chebyshev-Schranke leider nicht verschärfen. Wie wir in :numref:`sec_mdl-random_variables` gesehen haben, gilt für eine Verteilung auf drei Punkten Gleichheit. Eine Schranke, die allein den Erwartungswert und die Varianz nutzt, kann daher im Allgemeinen nicht schärfer sein. Von einem Münzwurf wissen wir aber weit mehr, als dass seine ersten beiden Momente endlich sind. Seine Werte sind beschränkt, und damit bleiben auch alle höheren Momente klein. Um alle Momente zugleich zu nutzen, betrachten wir die momenterzeugende Funktion.
 
 <!--en:964149b6-->
 ### Die Chernoff-Methode
@@ -51,10 +51,10 @@ Ohne weitere Annahmen über die Verteilung lässt sich die Chebyshev-Schranke le
 Wie lassen sich höhere Momente nutzen? Betrachten wir dazu die Gemeinsamkeit der Markov- und der Chebyshev-Ungleichung. Ist eine Funktion $g$ überall mindestens so groß wie die Indikatorfunktion $\mathbf 1\{x\geq t\}$, so heißt sie *Majorante* der Indikatorfunktion. Bilden wir die Erwartungswerte, folgt unmittelbar $P(X\geq t)=\mathbb{E}[\mathbf 1\{X\geq t\}]\leq\mathbb{E}[g(X)]$. Die Markov-Ungleichung verwendet die lineare Majorante $g(x)=x/t$ für ein nichtnegatives $X$, die Chebyshev-Ungleichung die quadratische Majorante $g(x)=(x/t)^2$ für die zentrierte Abweichung $X-\mu$. Für jedes $\lambda>0$ liegt auch die Exponentialfunktion $e^{\lambda(x-t)}$ auf der gesamten reellen Achse mindestens auf Höhe der Indikatorfunktion. Teil (a) von :numref:`fig_mdl-conc-majorants` vergleicht alle drei Majoranten für ein nichtnegatives $X$. Die Schranke ist der Erwartungswert von $g(X)$. Wie scharf sie ist, hängt also davon ab, wie klein $g$ dort bleibt, wo die Wahrscheinlichkeitsmasse von $X$ liegt.
 
 <!--en:187c8f2f-->
-![Eine Schranke für die Randwahrscheinlichkeit ist der Erwartungswert einer Majorante der Indikatorfunktion. (a) Für die Schwelle $t=2$ zeigt die Abbildung die Indikatorfunktion $\mathbf{1}\{x\geq t\}$ (schwarz) und drei Majoranten, nämlich $x/t$ nach Markov, $(x/t)^2$ nach Chebyshev und $e^{\lambda(x-t)}$ nach Chernoff mit $\lambda=1.5$. Die schattierte Erhebung zeigt, wo die Wahrscheinlichkeitsmasse von $X$ liegt. Jede Schranke ist der Mittelwert der jeweiligen Funktion bezüglich dieser Verteilung. Erhöhen wir $\lambda$, wird die Exponentialfunktion dort klein. (b) Der Chernoff-Exponent $-\lambda nt+n\lambda^2/8$ für den Mittelwert von $n=100$ fairen Münzwürfen bei $t=0.1$. Jedes $\lambda>0$ liefert eine gültige Schranke. Am Minimum der Parabel bei $\lambda=4t$ ergibt sich die schärfste Schranke $e^{-2}$.](../img/mdl-prob-conc-majorants.svg)
+![Eine Schranke für die Randwahrscheinlichkeit ist der Erwartungswert einer Majorante der Indikatorfunktion. (a) Für die Schwelle $t=2$ zeigt die Abbildung die Indikatorfunktion $\mathbf{1}\{x\geq t\}$ (schwarz) und drei Majoranten, nämlich $x/t$ nach Markov, $(x/t)^2$ nach Chebyshev und $e^{\lambda(x-t)}$ nach Chernoff mit $\lambda=1.5$. Die schattierte Erhebung zeigt, wo die Wahrscheinlichkeitsmasse von $X$ liegt. Jede Schranke ist der Mittelwert der jeweiligen Funktion bezüglich dieser Verteilung. Für größeres $\lambda$ wird die Exponentialfunktion dort klein. (b) Der Chernoff-Exponent $-\lambda nt+n\lambda^2/8$ für den Mittelwert von $n=100$ fairen Münzwürfen bei $t=0.1$. Jedes $\lambda>0$ liefert eine gültige Schranke. Am Minimum der Parabel bei $\lambda=4t$ ergibt sich die schärfste Schranke $e^{-2}$.](../img/mdl-prob-conc-majorants.svg)
 
 <!--en:f86ac4d1-->
-Der Erwartungswert dieser Exponentialfunktion hat einen eigenen Namen. Die *momenterzeugende Funktion* (MGF) von $X$ ist der Erwartungswert $\mathbb{E}[e^{\lambda X}]$ als Funktion von $\lambda$, überall dort, wo dieser Erwartungswert endlich ist. Für einen um null zentrierten fairen Münzwurf $Z\in\{-\tfrac12,\tfrac12\}$ lautet sie $\tfrac12(e^{\lambda/2}+e^{-\lambda/2})=\cosh(\lambda/2)$. Die MGF ist für jedes $\lambda$ endlich, wenn $X$ beschränkt ist. Sie ist aber für jedes $\lambda>0$ unendlich, wenn die rechte Randwahrscheinlichkeit nur polynomiell fällt, etwa bei einer Student-$t$-verteilten Zufallsvariablen. Für solche Zufallsvariablen mit schweren Verteilungsrändern ist die nachfolgende Exponentialmethode nicht anwendbar.
+Der Erwartungswert dieser Exponentialfunktion hat einen eigenen Namen. Die *momenterzeugende Funktion* (moment generating function, MGF) von $X$ ist der Erwartungswert $\mathbb{E}[e^{\lambda X}]$ als Funktion von $\lambda$, überall dort, wo dieser Erwartungswert endlich ist. Für einen um null zentrierten fairen Münzwurf $Z\in\{-\tfrac12,\tfrac12\}$ lautet sie $\tfrac12(e^{\lambda/2}+e^{-\lambda/2})=\cosh(\lambda/2)$. Die MGF ist für jedes $\lambda$ endlich, wenn $X$ beschränkt ist. Sie ist aber für jedes $\lambda>0$ unendlich, wenn die rechte Randwahrscheinlichkeit nur polynomiell fällt, etwa bei einer Student-$t$-verteilten Zufallsvariablen. Für solche Zufallsvariablen mit schweren Verteilungsrändern ist die nachfolgende Exponentialmethode nicht anwendbar.
 
 <!--en:d407409d-->
 Wenden wir die Markov-Ungleichung auf die nichtnegative Zufallsvariable $e^{\lambda X}$ an, erhalten wir die Schranke in einer Zeile. Da $x\mapsto e^{\lambda x}$ für $\lambda>0$ streng monoton wächst, stimmt das Ereignis $\{X\geq t\}$ mit $\{e^{\lambda X}\geq e^{\lambda t}\}$ überein. Daher gilt
@@ -90,7 +90,7 @@ Die Wahrscheinlichkeit einer Abweichung um mindestens $t$ fällt nun exponentiel
 Warum funktioniert die exponentielle Majorante so gut? An der Schwelle $S=nt$ hat die Funktion $e^{\lambda(S-nt)}$ den Wert $1$. Am Erwartungswert $S=0$, in dessen Nähe fast die gesamte Wahrscheinlichkeitsmasse liegt, sinkt ihr Wert auf $e^{-\lambda nt}$ und ist damit exponentiell klein in $n$. Warum lassen wir $\lambda$ nicht gegen unendlich gehen? Für $S>0$ wächst die Funktion steil an, sodass Schwankungen nach oben ein unverhältnismäßig großes Gewicht erhalten. Das Produkt der MGFs misst diesen Effekt und ist durch $e^{n\lambda^2/8}$ beschränkt. Der optimale Wert $\lambda=4t$ gleicht die beiden Effekte genau aus.
 
 <!--en:e45ea395-->
-Die gesamte Herleitung stützt sich auf eine einzige Eigenschaft der Münze. Die MGF eines zentrierten Wurfs ist durch $e^{\lambda^2/8}$ beschränkt, die MGF einer normalverteilten Zufallsvariablen mit Standardabweichung $\tfrac12$. Diese entspricht der Hälfte der Spannweite der Wurfergebnisse. Das Hoeffding-Lemma verallgemeinert diesen einen Schritt. Für *jede* Zufallsvariable mit Werten im Intervall $[a,b]$ gilt nach dem Zentrieren dieselbe Schranke mit $(b-a)/2$ anstelle von $\tfrac12$.
+Die gesamte Herleitung stützt sich auf eine einzige Eigenschaft der Münze. Die MGF eines zentrierten Wurfs ist durch $e^{\lambda^2/8}$ beschränkt, die MGF einer normalverteilten Zufallsvariablen mit Standardabweichung $\tfrac12$. Diese entspricht der halben Spannweite der Wurfergebnisse. Das Hoeffding-Lemma verallgemeinert diesen einen Schritt. Für *jede* Zufallsvariable mit Werten im Intervall $[a,b]$ gilt nach dem Zentrieren dieselbe Schranke mit $(b-a)/2$ anstelle von $\tfrac12$.
 
 <!--en:a77781d1-->
 ### Hoeffding-Lemma und Hoeffding-Ungleichung
@@ -250,7 +250,7 @@ Das erklärt sich daraus, dass $\|\mathbf x\|^2=\sum_{i=1}^d x_i^2$ eine Summe v
 **Proposition (Konzentration der Norm).** *Sei $\mathbf x\sim\mathcal N(\mathbf 0,\mathbf I_d)$. Für jedes $0<\varepsilon\leq 1$ gilt*
 
 <!--en:18b98dc0-->
-**Beweis.** Wir gehen in drei kurzen Schritten vor. Erstens zeigt ein Vergleich der Potenzreihen (Übung :exref:`ex_mdl-concentration-generalization-chi-square-tail`), dass für die momenterzeugende Funktion (MGF) eines zentrierten Quadrats, also für $e^{-\lambda}/\sqrt{1-2\lambda}$, folgende Schranke gilt:
+**Beweis.** Wir gehen in drei kurzen Schritten vor. Erstens zeigt ein Vergleich der Potenzreihen (Übung :exref:`ex_mdl-concentration-generalization-chi-square-tail`), dass für die MGF eines zentrierten Quadrats, also für $e^{-\lambda}/\sqrt{1-2\lambda}$, folgende Schranke gilt:
 
 <!--en:99c1f53d-->
 Im Sinne von :eqref:`eq_mdl-subexponential` ist $x_i^2$ also subexponentiell mit $\nu=2$ und $\alpha=4$. Zweitens liefert die subexponentielle Schranke :eqref:`eq_mdl-subexponential-tail` mit $n=d$ und $t=\varepsilon$
@@ -492,7 +492,7 @@ Die Chernoff-Methode mit dem Hoeffding-Lemma liefert für unabhängige Zufallsva
   $$P\Biggl(\Biggl\lvert\sum_{i=1}^n Y_i\Biggr\rvert \ge s\Biggr) \le 2\exp\!\left(-\frac{2s^2}{\sum_{i=1}^n (b_i - a_i)^2}\right)$$
 
 <!--en:6a149c06-->
-::: {.slide title="Die Größe des Testdatensatzes mit Hoeffdings Konfidenzintervall bestimmen"}
+::: {.slide title="Bestimmung der Testdatensatzgröße mit Hoeffdings Konfidenzintervall"}
 
 <!--en:a4984420-->
 [Stichprobenkomplexität der Auswertung]{.kicker}
@@ -703,7 +703,7 @@ Alle Konzentrationsungleichungen in diesem Abschnitt (Hoeffding-, Bernstein- und
 ::: {.slide title="Verständnisfragen zur Konzentration in hohen Dimensionen"}
 
 <!--en:929b7671-->
-[Wissenskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:9fe435dd-->
 1. **Testdatensatzgröße für $99\%$ Konfidenz:** Wie viele zurückgehaltene Testbeispiele braucht die Hoeffding-Ungleichung bei einem $0/1$-Klassifikationsverlust, damit die empirische Genauigkeit höchstens um $\pm 1\%$ ($t = 0.01$) von der wahren Genauigkeit abweicht, mit $99\%$ Konfidenz ($\delta = 0.01$)?

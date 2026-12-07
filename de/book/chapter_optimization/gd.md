@@ -80,10 +80,10 @@ Anders als eine konvexe quadratische Schale ist die Verlustlandschaft eines neur
 ![Die Sattelfläche $z=x^2-y^2$ hat entlang $x$ ein Minimum und entlang $y$ ein Maximum (links). Das zeigen die beiden Schnitte durch den Ursprung (rechts).](../img/mdl-opt-saddle.svg)
 
 <!--en:a7df9d17-->
-In hohen Dimensionen gibt es weitaus mehr Sattelpunkte als lokale Minima. Für ein lokales Minimum müssen an einem nichtentarteten kritischen Punkt alle $d$ Hesse-Eigenwerte positiv sein. Nehmen wir heuristisch unabhängige, gleich wahrscheinliche Vorzeichen an, sind alle $d$ Eigenwerte mit Wahrscheinlichkeit $2^{-d}$ positiv. Die Theorie der Zufallsmatrizen bestätigt, dass sich die Eigenwerte symmetrischer Zufallsmatrizen gleichmäßig auf beide Seiten der Null verteilen, solange das Verlustniveau nicht sehr niedrig ist (siehe :exref:`ex_optimization-intro-eigenvalues-symmetric-random-matrices`). Messungen der Hesse-Matrix an neuronalen Netzen bestätigen, dass kritische Punkte bei hohem Verlust fast ausschließlich Sattelpunkte mit vielen negativen Eigenwerten sind. Erst bei niedrigen Verlustwerten sinkt der Anteil negativer Eigenwerte gegen null :cite:`Dauphin.Pascanu.Gulcehre.ea.2014`.
+In hohen Dimensionen gibt es weitaus mehr Sattelpunkte als lokale Minima. Für ein lokales Minimum müssen an einem nichtentarteten kritischen Punkt alle $d$ Hesse-Eigenwerte positiv sein. Nehmen wir heuristisch unabhängige, gleich wahrscheinliche Vorzeichen an, sind alle $d$ Eigenwerte mit Wahrscheinlichkeit $2^{-d}$ positiv. Die Theorie der Zufallsmatrizen bestätigt, dass sich die Eigenwerte symmetrischer Zufallsmatrizen gleichmäßig auf beide Seiten der Null verteilen, solange das Verlustniveau nicht sehr niedrig ist (siehe Übung :exref:`ex_optimization-intro-eigenvalues-symmetric-random-matrices`). Messungen der Hesse-Matrix an neuronalen Netzen bestätigen, dass kritische Punkte bei hohem Verlust fast ausschließlich Sattelpunkte mit vielen negativen Eigenwerten sind. Erst bei niedrigen Verlustwerten sinkt der Anteil negativer Eigenwerte gegen null :cite:`Dauphin.Pascanu.Gulcehre.ea.2014`.
 
 <!--en:7a9b13c5-->
-Entscheidend ist, dass der Gradientenabstieg an **strikten Sattelpunkten** nicht stecken bleibt. Das sind kritische Punkte mit mindestens einem negativen Eigenwert $\lambda < 0$. Entlang eines Eigenvektors mit negativer Krümmung $-\mu < 0$ vergrößert jeder Gradientenschritt die Auslenkung um den Faktor $(1 + \eta\mu) > 1$. Die stabile Mannigfaltigkeit aller Startpunkte, von denen aus das Verfahren zu einem strikten Sattelpunkt konvergiert, hat Maß null. Bei Zufallsinitialisierung entkommt der Gradientenabstieg daher mit Wahrscheinlichkeit eins :cite:`Lee.Simchowitz.Jordan.ea.2016`. Vom Anfangsabstand $\delta$ zum Grat bis zum Abstand $1$ in der instabilen Richtung dauert es $\log(1/\delta)/\log(1 + \eta\mu) \approx \log(1/\delta)/(\eta\mu)$ Schritte. Die Schrittzahl hängt also logarithmisch von $\delta$ ab und ist umgekehrt proportional zum Betrag der negativen Krümmung $\mu$. Das Rauschen des Minibatch-Gradienten stößt die Iterierten sogar dann vom Grat, wenn $\delta = 0$ gilt (siehe :exref:`ex_optimization-intro-saddle-escape-time`).
+Entscheidend ist, dass der Gradientenabstieg an **strikten Sattelpunkten** nicht stecken bleibt. Das sind kritische Punkte mit mindestens einem negativen Eigenwert $\lambda < 0$. Entlang eines Eigenvektors mit negativer Krümmung $-\mu < 0$ vergrößert jeder Gradientenschritt die Auslenkung um den Faktor $(1 + \eta\mu) > 1$. Die stabile Mannigfaltigkeit aller Startpunkte, von denen aus das Verfahren zu einem strikten Sattelpunkt konvergiert, hat Maß null. Bei Zufallsinitialisierung entkommt der Gradientenabstieg daher mit Wahrscheinlichkeit eins :cite:`Lee.Simchowitz.Jordan.ea.2016`. Vom Anfangsabstand $\delta$ zum Grat bis zum Abstand $1$ in der instabilen Richtung dauert es $\log(1/\delta)/\log(1 + \eta\mu) \approx \log(1/\delta)/(\eta\mu)$ Schritte. Die Schrittzahl hängt also logarithmisch von $\delta$ ab und ist umgekehrt proportional zum Betrag der negativen Krümmung $\mu$. Das Rauschen des Minibatch-Gradienten stößt die Iterierten sogar dann vom Grat, wenn $\delta = 0$ gilt (siehe Übung :exref:`ex_optimization-intro-saddle-escape-time`).
 
 <!--en:663c7e0f-->
 ![Bei der Minimierung von $f(x)=\tanh x$ ab $x=4$ kommt der Gradientenabstieg auf einem Aktivierungsplateau kaum voran. Dort gilt $f'(4) \approx 0.0013$, obwohl es keinen kritischen Punkt gibt.](../img/mdl-opt-tanh-flat.svg)
@@ -92,7 +92,7 @@ Entscheidend ist, dass der Gradientenabstieg an **strikten Sattelpunkten** nicht
 **Plateaus** können dagegen ganz ohne kritischen Punkt entstehen, wenn Aktivierungen sättigen und ihre Ableitungen klein werden. Ein Beispiel ist $f(x) = \tanh(x)$ bei $x = 4$ (:numref:`fig_mdl-opt-tanh-flat`). Dort gilt $f'(4) = 1 - \tanh^2(4) \approx 0.0013$, sodass der Gradientenabstieg mit $\eta = 1$ ganze $370$ Schritte für den Weg von $x = 4$ nach $x = 2$ braucht. In tiefen Netzen verhindert vor allem die Architektur solche verschwindenden Gradienten (:numref:`sec_numerical_stability`): Aktivierungen ohne Sättigung (:numref:`subsec_activation-functions`), Normalisierungsschichten (:numref:`sec_batch_norm`) und Residualverbindungen (:numref:`sec_resnet`). Damit bleibt die schlechte Konditionierung die zentrale Herausforderung für den Optimierer.
 
 <!--en:756fffb4-->
-Die Verlustfunktion eines neuronalen Netzes ist global nichtkonvex. Vertauschen wir etwa die $d$ versteckten Einheiten einer Schicht, erhalten wir $d!$ verschiedene Parametervektoren mit gleichem Verlust. Ihr Mittelwert entspricht einem Netz mit nur einer versteckten Einheit und höherem Verlust (siehe :exref:`ex_optimization-intro-permutation-symmetric-minima`). Die lokale Geometrie um jede Iterierte bestimmt hingegen das Spektrum der Hesse-Matrix. In empirisch gemessenen Spektren tiefer Netze liegen sehr viele Eigenwerte nahe null, daneben gibt es wenige große positive Ausreißer :cite:`Ghorbani.Krishnan.Xiao.2019`. Der größte Eigenwert, die **Schärfe** $\lambda_{\max}$, begrenzt die stabile Lernrate. In den vielen flachen Richtungen kommt der Gradientenabstieg nur mit der Rate $\eta\lambda_i \ll 1$ voran. Damit tritt der Engpass des schmalen Tals auch in hohen Dimensionen auf.
+Die Verlustfunktion eines neuronalen Netzes ist global nichtkonvex. Vertauschen wir etwa die $d$ versteckten Einheiten einer Schicht, erhalten wir $d!$ verschiedene Parametervektoren mit gleichem Verlust. Ihr Mittelwert entspricht einem Netz mit nur einer versteckten Einheit und höherem Verlust (siehe Übung :exref:`ex_optimization-intro-permutation-symmetric-minima`). Die lokale Geometrie um jede Iterierte bestimmt hingegen das Spektrum der Hesse-Matrix. In empirisch gemessenen Spektren tiefer Netze liegen sehr viele Eigenwerte nahe null, daneben gibt es wenige große positive Ausreißer :cite:`Ghorbani.Krishnan.Xiao.2019`. Der größte Eigenwert, die **Schärfe** $\lambda_{\max}$, begrenzt die stabile Lernrate. In den vielen flachen Richtungen kommt der Gradientenabstieg nur mit der Rate $\eta\lambda_i \ll 1$ voran. Damit tritt der Engpass des schmalen Tals auch in hohen Dimensionen auf.
 
 <!--en:9c9f1231-->
 ## Abstiegsgarantie und Stabilität von Minima
@@ -209,7 +209,7 @@ Die einfachste Wahl ist der **diagonale Vorkonditionierer** $\mathbf{P} = \opera
 In unserem achsenparallelen Tal gilt $\operatorname{diag}(\mathbf{H}) = (0.2, 4)$. Nach :eqref:`eq_gd-diag-precond` schrumpfen beide Koordinaten bei jedem Schritt um denselben Faktor $1 - \eta$. So sinkt die effektive Konditionszahl von $\kappa = 20$ auf $1$. Bei $\eta = 0.5$ fallen die Beträge beider Koordinaten unter $1\%$ ihres Anfangsbetrags, und zwar nach nur $7$ Schritten ($0.5^7 \approx 0.0078$) statt nach $47$:
 
 <!--en:1cc82bdf-->
-Bei tiefen Netzen kennen wir $\operatorname{diag}(\mathbf{H})$ nicht unmittelbar. Außerdem verlaufen die Hauptkrümmungsrichtungen im Allgemeinen schräg zu den Koordinatenachsen. Drehen wir etwa das Tal um $45^\circ$, so sind die Diagonaleinträge von $\mathbf{H}$ gleich, und die diagonale Vorkonditionierung wird wirkungslos (siehe :exref:`ex_gd-diagonal-preconditioning`). Spätere Abschnitte behandeln beide Einschränkungen. Adam (:numref:`sec_adam`) schätzt während des Trainings für jede Koordinate einen Skalenfaktor aus den quadrierten Gradienten. Momentum (:numref:`sec_momentum`) und Muon (:numref:`sec_muon`) beschleunigen den Abstieg auch in Richtungen, die schräg zu den Achsen verlaufen. Zunächst untersuchen wir jedoch, was geschieht, wenn wir exakte Gradienten durch verrauschte Schätzungen aus Minibatches ersetzen (:numref:`sec_sgd`).
+Bei tiefen Netzen kennen wir $\operatorname{diag}(\mathbf{H})$ nicht unmittelbar. Außerdem verlaufen die Hauptkrümmungsrichtungen im Allgemeinen schräg zu den Koordinatenachsen. Drehen wir etwa das Tal um $45^\circ$, so sind die Diagonaleinträge von $\mathbf{H}$ gleich, und die diagonale Vorkonditionierung wird wirkungslos (siehe Übung :exref:`ex_gd-diagonal-preconditioning`). Spätere Abschnitte behandeln beide Einschränkungen. Adam (:numref:`sec_adam`) schätzt während des Trainings für jede Koordinate einen Skalenfaktor aus den quadrierten Gradienten. Momentum (:numref:`sec_momentum`) und Muon (:numref:`sec_muon`) beschleunigen den Abstieg auch in Richtungen, die schräg zu den Achsen verlaufen. Zunächst untersuchen wir jedoch, was geschieht, wenn wir exakte Gradienten durch verrauschte Schätzungen aus Minibatches ersetzen (:numref:`sec_sgd`).
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -254,7 +254,7 @@ Für eine positiv definite quadratische Funktion mit Hesse-Eigenwerten $\lambda_
 1. [code] **Erreichbare Minima und Training unterhalb der Stabilitätsgrenze.**
     1. Bestimmen Sie die vier lokalen Minima von $f(x) = x\cos(0.15\pi x)$ auf $(-20, 30)$. Berechnen Sie für jedes Minimum $f''$ und die Stabilitätsschwelle $2/f''$. Starten Sie den Gradientenabstieg im Abstand $0.01$ vom jeweiligen Minimum und testen Sie die Schrittweiten $0.9\times$ und $1.1\times$ der zugehörigen Schwelle.
        :exlabel:`ex_gd-minima-within-reach`
-    1. Sagen Sie für das Netz mit 25 Parametern aus :numref:`subsec_gd-edge-of-stability` die endgültige Schärfe von `gd_sharpness(0.5, P0)` voraus, bevor Sie die Funktion ausführen. Testen Sie anschließend $\eta = 0.1$ für $50{,}000$ Schritte ($2/\eta = 20$). Erklären Sie, warum der Verlust monoton fällt, wenn das Netz die Daten bereits gut anpasst, bevor die Schärfe $2/\eta$ erreicht (`rising = 0%`).
+    1. Sagen Sie für das Netz mit 25 Parametern aus :numref:`subsec_gd-edge-of-stability` die endgültige Schärfe von `gd_sharpness(0.5, P0)` voraus, bevor Sie die Funktion ausführen. Testen Sie anschließend $\eta = 0.1$ über $50{,}000$ Schritte ($2/\eta = 20$). Erklären Sie, warum der Verlust monoton fällt, wenn das Netz die Daten bereits gut anpasst, bevor die Schärfe $2/\eta$ erreicht (`rising = 0%`).
        :exlabel:`ex_gd-below-the-edge`
 
 <!--en:aca2846c-->
@@ -399,7 +399,7 @@ An jedem kritischen Punkt ($\nabla f(\mathbf{x}) = \mathbf{0}$) lässt sich die 
 - **Abhilfe durch die Architektur:** Moderne Netze vermeiden Sättigungsplateaus durch ReLU- oder GELU-Aktivierungen, LayerNorm oder BatchNorm und Residualverbindungen.
 
 <!--en:b5f2df5e-->
-- **Empirisches Hesse-Spektrum:** Es bleibt eine besonders **schlechte Konditionierung**. Sehr vielen Eigenwerten nahe null stehen wenige große positive Ausreißer gegenüber. Der größte davon (die **Schärfe** $\lambda_{\max}$) begrenzt die Lernrate auf $\eta < 2/\lambda_{\max}$.
+- **Empirisches Spektrum der Hesse-Matrix:** Es bleibt eine besonders **schlechte Konditionierung**. Sehr vielen Eigenwerten nahe null stehen wenige große positive Ausreißer gegenüber. Der größte davon (die **Schärfe** $\lambda_{\max}$) begrenzt die Lernrate auf $\eta < 2/\lambda_{\max}$.
 
 <!--en:2567003f-->
 ::: {.slide title="L-Glattheit und Abstiegslemma"}
@@ -429,7 +429,7 @@ An jedem kritischen Punkt ($\nabla f(\mathbf{x}) = \mathbf{0}$) lässt sich die 
   - **Instabil ($\lambda > 2/\eta$):** Wegen $1 - \eta\lambda < -1$ verlassen die Iterierten das Einzugsgebiet.
 
 <!--en:b20f8be8-->
-- **Beispiel $f(x) = x\cos(0.15\pi x)$:** Bei $\eta = 0.5$ ($2/\eta = 4$) sind das tiefe, scharfe Minimum ($f'' = 1.81$) und das seichte, flache Minimum ($f'' = 0.98$) beide stabil. Steigt die Lernrate auf $\eta = 2.0$ ($2/\eta = 1$), wird das tiefe Minimum instabil (Faktor $-2.62$). Das Verfahren konvergiert dann gegen das flache Minimum.
+- **Beispiel $f(x) = x\cos(0.15\pi x)$:** Bei $\eta = 0.5$ ($2/\eta = 4$) sind das tiefe, scharfe Minimum ($f'' = 1.81$) und das seichte, flache Minimum ($f'' = 0.98$) beide stabil. Steigt die Lernrate auf $\eta = 2.0$ ($2/\eta = 1$), wird das tiefe Minimum instabil (Faktor $-2.62$). Das erzwingt die Konvergenz gegen das flache Minimum.
 
 <!--en:5230d79b-->
 ::: {.slide title="Auswahl nach Schärfe bei η = 0.5 und η = 2.0"}
@@ -468,7 +468,7 @@ An jedem kritischen Punkt ($\nabla f(\mathbf{x}) = \mathbf{0}$) lässt sich die 
 - **Alle $10$ Zufallsinitialisierungen:** Bei $\eta = 0.4$ pendelt sich die Schärfe bei $\lambda_{\max} \approx 5.0 = 2/0.4$ ein. Bei $\eta = 0.25$ steigt sie meist höher, bis auf $\lambda_{\max} \approx 8.0 = 2/0.25$. Einige Läufe passen die Daten schon vorher gut an und bleiben knapp darunter. Bei ihnen steigt der Verlust in $\approx 0\%$ der Schritte.
 
 <!--en:61634499-->
-- **Warum divergiert das Verfahren nicht?** Übersteigt $\lambda_{\max}$ kurzzeitig $2/\eta$, wächst die Schwingung in der Richtung größter Krümmung ($1 - \eta\lambda_{\max} \approx -1$, der Verlust steigt bei $\sim 50\%$ der Schritte). Zusammen mit den dritten Ableitungen des Verlusts treibt sie die Iterierte in flachere Bereiche (Damian et al., 2023).
+- **Warum divergiert das Verfahren nicht?** Übersteigt $\lambda_{\max}$ kurzzeitig $2/\eta$, wächst die Schwingung entlang des Eigenvektors größter Krümmung ($1 - \eta\lambda_{\max} \approx -1$, der Verlust steigt bei $\sim 50\%$ der Schritte). Zusammen mit den dritten Ableitungen des Verlusts treibt sie die Iterierte in flachere Bereiche (Damian et al., 2023).
 
 <!--en:f1709aa0-->
 ::: {.slide title="Das Newton-Verfahren und die Grenzen der exakten Inversion der Hesse-Matrix"}
@@ -505,7 +505,7 @@ An jedem kritischen Punkt ($\nabla f(\mathbf{x}) = \mathbf{0}$) lässt sich die 
 ::: {.slide title="Verständnisfragen zu Konditionierung, Stabilität und Schärfe"}
 
 <!--en:929b7671-->
-[Wissen prüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:14696181-->
 Für jeden Fall die numerische Lösung berechnen:
@@ -541,7 +541,7 @@ Für jeden Fall die numerische Lösung berechnen:
 | Begriff oder Phänomen | Mathematische Formel | Skalierung und Stabilität | Praktische Bedeutung |
 
 <!--en:ace98ed6-->
-| **Stabilitätsgrenze für quadratische Funktionen** | $\eta < \frac{2}{\lambda_{\max}}$ | Komponente in steilster Richtung wechselt bei $\eta\lambda_{\max} \ge 2$ das Vorzeichen und klingt an der Grenze nicht ab, oberhalb wächst ihr Betrag | Größter Hesse-Eigenwert begrenzt die globale Lernrate |
+| **Stabilitätsgrenze für quadratische Funktionen** | $\eta < \frac{2}{\lambda_{\max}}$ | Steilster Eigenvektor wechselt das Vorzeichen und divergiert für $\eta\lambda_{\max} \ge 2$ | Größter Ausreißer der Hesse-Matrix begrenzt die globale Lernrate |
 
 <!--en:74069387-->
 | **Konditionszahl $\kappa$** | $\kappa = \frac{\lambda_{\max}}{\lambda_{\min}} \ge 1$ | Schrittzahl für Genauigkeit $\epsilon$ wächst gemäß $t \approx \frac{\kappa}{2}\log\frac{1}{\epsilon}$ bei $\eta^\star = \frac{2}{\lambda_{\min}+\lambda_{\max}}$ | Kein skalares $\eta$ beschleunigt den Abstieg in schlecht konditionierten Tälern ($\kappa \gg 1$) über diese Grenze hinaus |

@@ -269,7 +269,7 @@ Das Alphabet ist endlich. Einige gebräuchliche Buchstaben haben daher je nach F
 * $\mathcal{D}$: ein Datensatz, etwa $\{(\mathbf{x}^{(i)}, y^{(i)})\}_{i=1}^n$
 
 <!--en:75138db0-->
-* $\mathbf{X} \in \mathbb{R}^{n \times d}$: eine Designmatrix oder Minibatchmatrix mit einem Beispiel pro Zeile
+* $\mathbf{X} \in \mathbb{R}^{n \times d}$: eine Entwurfsmatrix oder Minibatchmatrix mit einem Beispiel pro Zeile
 
 <!--en:7a656ac6-->
 * $\mathcal{B}$: ein Minibatch von Beispielen mit der Größe $|\mathcal{B}|$
@@ -398,7 +398,7 @@ Diese Symbole verwenden wir in :numref:`chap_reinforcement_learning` und :numref
 * $\epsilon$: die Explorationswahrscheinlichkeit bei der $\epsilon$-greedy Aktionswahl
 
 <!--en:f351aaeb-->
-## Generative Adversarial Networks
+## Generative adversariale Netze
 
 <!--en:f1166b6a-->
 Diese Symbole gehören zu :numref:`chap_gans`. In :numref:`tab_gan_notation` stehen zu jedem Symbol der Abschnitt mit seiner Definition und gebräuchliche alternative Schreibweisen aus der Literatur.
@@ -482,7 +482,7 @@ Diese Symbole gehören zu :numref:`chap_diffusion` und folgen den Konventionen a
 * $\tilde{\mathbf{u}}$: das durch Classifier-Free Guidance gesteuerte Geschwindigkeitsfeld (:numref:`subsec_diffusion-images-guided`)
 
 <!--en:853446e5-->
-* $\bar{\mathbf{u}}(\mathbf{x}_t, s, t)$, $\mathbf{u}_{\textrm{ref}}$: die Durchschnittsgeschwindigkeit zwischen den Zeitpunkten $t$ und $s$ und die Referenzgeschwindigkeit für die Verlustfunktionen der Destillation auf wenige Schritte (entweder die Vorhersage $\hat{\mathbf{u}}$ eines Lehrermodells oder die bedingte Geschwindigkeit $\boldsymbol{\epsilon} - \mathbf{x}_0$) (:numref:`sec_diffusion-few-step`)
+* $\bar{\mathbf{u}}(\mathbf{x}_t, s, t)$, $\mathbf{u}_{\textrm{ref}}$: die mittlere Geschwindigkeit zwischen den Zeitpunkten $t$ und $s$ und die Referenzgeschwindigkeit für die Verlustfunktionen der Destillation auf wenige Schritte (entweder die Vorhersage $\hat{\mathbf{u}}$ eines Lehrermodells oder die bedingte Geschwindigkeit $\boldsymbol{\epsilon} - \mathbf{x}_0$) (:numref:`sec_diffusion-few-step`)
 
 <!--en:0c6982e3-->
 * $c$, $\gamma$: ein Signal zur Konditionierung und die Guidance-Skala (:numref:`subsec_diffusion-images-guided`)

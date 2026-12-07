@@ -8,7 +8,7 @@ Dieser Abschnitt versammelt Monografien, Tutorials, Referenzimplementierungen un
 ## Monografien, Kurse und Code
 
 <!--en:08face5d-->
-- [*The Principles of Diffusion Models*](https://arxiv.org/abs/2510.21890) :cite:`Lai.Song.Kim.ea.2025` leitet Diffusionsmodelle auf drei Wegen her: mit variationellen, scorebasierten und flussbasierten Ansätzen. Das Buch zeigt, wo diese Ansätze zusammenlaufen.
+- [*The Principles of Diffusion Models*](https://arxiv.org/abs/2510.21890) :cite:`Lai.Song.Kim.ea.2025` leitet Diffusionsmodelle auf drei Wegen her: mit variationellen, Score-basierten und flussbasierten Ansätzen. Das Buch zeigt, wo diese Ansätze zusammenlaufen.
 
 <!--en:7dd3f191-->
 - Die [Skripte, Vorlesungen und praktischen Übungen](https://diffusion.csail.mit.edu/) des MIT-Kurses 6.S184 :cite:`Holderrieth.Erives.2025` behandeln Flow-Matching, Diffusion Transformer im latenten Raum und diskrete Diffusion.
@@ -23,22 +23,22 @@ Dieser Abschnitt versammelt Monografien, Tutorials, Referenzimplementierungen un
 - [*Step-by-Step Diffusion*](https://arxiv.org/abs/2406.08929) :cite:`Nakkiran.Bradley.Zhou.ea.2025` leitet deterministische und stochastische Sampler (:numref:`sec_diffusion-integration` und :numref:`sec_diffusion-samplers`) allein mit elementarer Wahrscheinlichkeitsrechnung her und kommt dabei ohne stochastische Analysis aus.
 
 <!--en:292b57c7-->
-- In seinem [Blog](https://sander.ai/) untersucht Sander Dieleman die Entrauschung (denoising) im Frequenzraum :cite:`Dieleman.2024`, latente Darstellungen (latent representations) :cite:`Dieleman.2025` und Flussabbildungen (flow maps) :cite:`Dieleman.2026`. Außerdem vergleicht er kontinuierliche und diskrete Diffusion für die Sprachmodellierung :cite:`Dieleman.2026b`.
+- In seinem [Blog](https://sander.ai/) untersucht Sander Dieleman die Entrauschung (denoising) im Frequenzraum :cite:`Dieleman.2024`, latente Darstellungen :cite:`Dieleman.2025` und Flussabbildungen (flow maps) :cite:`Dieleman.2026`. Außerdem vergleicht er kontinuierliche und diskrete Diffusion für die Sprachmodellierung :cite:`Dieleman.2026b`.
 
 <!--en:f4863c1d-->
 - Referenzimplementierungen finden sich etwa im [offiziellen DDPM-Repository](https://github.com/hojonathanho/diffusion) :cite:`ho2020denoising`, im [Repository zu Score SDE](https://github.com/yang-song/score_sde_pytorch) :cite:`song2021score` und im [MDLM-Repository](https://github.com/kuleshov-group/mdlm) :cite:`Sahoo.Arriola.Schiff.ea.2024`.
 
 <!--en:c50e15d7-->
-- Der [Kurs *Deep Generative Models*](https://kuleshov-group.github.io/dgm-website/) :cite:`Kuleshov.2023`, Yang Songs [Tutorial zu scorebasierten Modellen](https://yang-song.net/blog/2021/score/) :cite:`Song.2021`, Lilian Wengs [*What Are Diffusion Models?*](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/) :cite:`Weng.2021` und die Arbeit von :citet:`Luo.2022` geben einen leicht verständlichen Überblick über Score-Matching und variationelle Diffusion.
+- Der [Kurs *Deep Generative Models*](https://kuleshov-group.github.io/dgm-website/) :cite:`Kuleshov.2023`, Yang Songs [Tutorial zu Score-basierten Modellen](https://yang-song.net/blog/2021/score/) :cite:`Song.2021`, Lilian Wengs [*What Are Diffusion Models?*](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/) :cite:`Weng.2021` und die Arbeit von :citet:`Luo.2022` geben einen leicht verständlichen Überblick über Score-Matching und variationelle Diffusion.
 
 <!--en:bad89039-->
-Fünf Originalarbeiten sind besonders grundlegend. :citet:`Karras.Aittala.Aila.ea.2022` (EDM) arbeiten die getrennten Rollen von Sampler, Vorkonditionierung und Rauschplan heraus. :citet:`Esser.Kulal.Blattmann.ea.2024` (Stable Diffusion 3) kombinieren Rectified Flow mit multimodalen Diffusion Transformern. :citet:`Lu.Zhou.Bao.ea.2025` (DPM-Solver++) untersuchen Lösungsverfahren höherer Ordnung bei Einsatz von Guidance. :citet:`Lu.Song.2025` (sCM) stabilisieren große Konsistenzmodelle in kontinuierlicher Zeit. :citet:`Sahoo.Arriola.Schiff.ea.2024` (MDLM) geben eine übersichtliche Formulierung der maskierten diskreten Diffusion an. Verwandte Themen behandeln :numref:`sec_gan-further-reading` (adversarielle Destillation, Destillation durch Verteilungsabgleich und Bewertung mit FID) und :numref:`sec_mdl-dynamics-further-reading` (exponentielle Integratoren, Schranken für den Score-Fehler und Schrödinger-Brücken).
+Fünf Originalarbeiten sind besonders grundlegend. :citet:`Karras.Aittala.Aila.ea.2022` (EDM) arbeiten die getrennten Rollen von Sampler, Vorkonditionierung und Rauschplan heraus. :citet:`Esser.Kulal.Blattmann.ea.2024` (Stable Diffusion 3) kombinieren Rectified Flow mit multimodalen Diffusion Transformern. :citet:`Lu.Zhou.Bao.ea.2025` (DPM-Solver++) untersuchen Lösungsverfahren höherer Ordnung bei Einsatz von Guidance. :citet:`Lu.Song.2025` (sCM) stabilisieren große Konsistenzmodelle in kontinuierlicher Zeit. :citet:`Sahoo.Arriola.Schiff.ea.2024` (MDLM) geben eine übersichtliche Formulierung der maskierten diskreten Diffusion an. Verwandte Themen behandeln :numref:`sec_gan-further-reading` (adversariale Destillation, Destillation durch Verteilungsabgleich und Bewertung mit FID) und :numref:`sec_mdl-dynamics-further-reading` (exponentielle Integratoren, Schranken für den Score-Fehler und Schrödinger-Brücken).
 
 <!--en:0bde3a80-->
 ## Energiebasierte Modelle und Score-Matching
 
 <!--en:358d6d8c-->
-**Training energiebasierter Modelle.** :citet:`Song.Kingma.2021` geben einen Überblick über das Maximum-Likelihood-Training für unnormierte Dichten. Bei der kontrastiven Divergenz starten kurze MCMC-Ketten an den Datenpunkten :cite:`Hinton.2002`. Dadurch findet zwischen getrennten Modi keine Durchmischung statt (:numref:`sec_diffusion-denoising`). Bei der persistenten kontrastiven Divergenz bleiben die Zustände der Ketten über Parameterupdates hinweg erhalten :cite:`Tieleman.2008,Du.Mordatch.2019`.
+**Training energiebasierter Modelle.** :citet:`Song.Kingma.2021` geben einen Überblick über das Maximum-Likelihood-Training für unnormierte Dichten. Bei der kontrastiven Divergenz starten kurze MCMC-Ketten an den Datenpunkten :cite:`Hinton.2002`. Dadurch mischen die Ketten nicht zwischen getrennten Modi (:numref:`sec_diffusion-denoising`). Bei der persistenten kontrastiven Divergenz bleiben die Zustände der Ketten über Parameterupdates hinweg erhalten :cite:`Tieleman.2008,Du.Mordatch.2019`.
 
 <!--en:2edb1f15-->
 **Rauschkontrastive Schätzung.** :citet:`Gutmann.Hyvarinen.2012` behandeln die Normierungskonstante als lernbaren Parameter, statt sie durch Differenzieren zu eliminieren. Sie trainieren das Modell mittels logistischer Regression, die Daten von Samples aus einer bekannten Rauschverteilung unterscheidet.

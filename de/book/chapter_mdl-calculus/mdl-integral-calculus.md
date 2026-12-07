@@ -408,7 +408,7 @@ Integralrechnung<br>**Riemann-Summen · Hauptsatz · uneigentliche Integrale · 
 - **Das Paradoxon der Standardnormalverteilung:** Für $Z \sim \mathcal{N}(0, 1)$ erreicht die Dichte ihr Maximum bei einer Höhe von $p(0) \approx 0.40$. Dennoch beträgt die Wahrscheinlichkeit für den einzelnen Punkt null: $P(Z = 0) = 0$. Erst Intervalle liefern positive Fläche ($P(-1 \le Z \le 1) = \int_{-1}^1 p(z)\,dz \approx 0.683$).
 
 <!--en:75e695cd-->
-- **Zwei grundlegende Fragen:** Wie berechnen wir bestimmte Integrale mit Stammfunktionen und warum gilt $\int_{-\infty}^\infty e^{-z^2/2}\,dz = \sqrt{2\pi}$?
+- **Zwei grundlegende Fragen:** Wie lassen sich bestimmte Integrale über Stammfunktionen berechnen, und warum gilt $\int_{-\infty}^\infty e^{-z^2/2}\,dz = \sqrt{2\pi}$?
 
 <!--en:36944eab-->
 ::: {.slide title="Riemann-Summen aus schmalen Rechtecken"}
@@ -431,7 +431,7 @@ Integralrechnung<br>**Riemann-Summen · Hauptsatz · uneigentliche Integrale · 
 [Konvergenzrate]{.kicker}
 
 <!--en:fcb33cec-->
-Bei unserem Beispielintegral $\int_0^2 \frac{x}{1 + x^2}\,dx = \tfrac{1}{2}\log 5 \approx 0.804719$ sinkt der Fehler der linken Rechtecksumme auf ein Zehntel, wenn wir die Streifenbreite $\epsilon$ auf ein Zehntel reduzieren:
+Beim Beispielintegral $\int_0^2 \frac{x}{1 + x^2}\,dx = \tfrac{1}{2}\log 5 \approx 0.804719$ sinkt der Fehler der linken Rechtecksumme auf ein Zehntel, sobald sich die Streifenbreite $\epsilon$ auf ein Zehntel verkleinert:
 
 <!--en:f234c9c0-->
 **Warum der führende Fehlerterm $\tfrac{\epsilon}{2}(f(a) - f(b)) = -0.2\epsilon$ beträgt:** Die Summe der dreieckigen Flächenbeiträge $\tfrac{\epsilon^2}{2}f'(x_i)$ über den linken Rechtecken ergibt in führender Ordnung $\tfrac{\epsilon}{2}\int_a^b f'(x)\,dx = \tfrac{\epsilon}{2}(f(b) - f(a))$.
@@ -492,7 +492,7 @@ Bei unserem Beispielintegral $\int_0^2 \frac{x}{1 + x^2}\,dx = \tfrac{1}{2}\log 
 - **Auswertungsformel (Hauptsatz, Teil 2):** Ist $f$ auf $[a, b]$ stetig und gilt $G'(x) = f(x)$ für **alle** $x \in [a, b]$, so folgt $\int_a^b f(x)\,dx = G(b) - G(a)$.
 
 <!--en:da638df0-->
-- **Unser durchgehendes Beispiel:** $\int_0^2 \frac{x}{1+x^2}\,dx = [\tfrac{1}{2}\log(1+x^2)]_0^2 = \tfrac{1}{2}\log 5$.
+- **Durchgehendes Beispiel:** $\int_0^2 \frac{x}{1+x^2}\,dx = [\tfrac{1}{2}\log(1+x^2)]_0^2 = \tfrac{1}{2}\log 5$
 
 <!--en:8afaec73-->
 - **Fallstrick bei einer singulären Stammfunktion:** Die Rechnung $\int_{-1}^1 x^{-2}\,dx = [-1/x]_{-1}^1 = -2$ ist falsch, weil $-1/x$ bei $x = 0 \in [-1, 1]$ unbeschränkt ist.
@@ -647,7 +647,7 @@ Da $e^{-x^2}$ keine elementare Stammfunktion besitzt, lässt sich $I = \int_{-\i
 ::: {.slide title="Ausschöpfung der Ebene und Wahrscheinlichkeiten der Standardnormalverteilung"}
 
 <!--en:f989df99-->
-[Numerische Kontrolle]{.kicker}
+[Überprüfung mit Code]{.kicker}
 
 <!--en:29733ffb-->
 Die Substitution $z = \sqrt{2}\,x$ ($dz = \sqrt{2}\,dx$) in $\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt{\pi}$ liefert die Normierungskonstante der Standardnormalverteilung $\int_{-\infty}^\infty e^{-z^2/2}\,dz = \sqrt{2\pi} \approx 2.5066$. Außerdem gilt $P(-1 \le Z \le 1) = \operatorname{erf}(1/\sqrt{2}) \approx 0.6827$:

@@ -232,7 +232,7 @@ Das Training von `LinearRegression(lr=0.015)` mit `d2l.Trainer(max_epochs=10)` r
 ::: {.slide title="Verständnisfragen: Skalierung des Verlusts, fehlender Bias und mehrere Ausgaben"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:8a6cd163-->
 Drei Fragen zu den Konventionen der Frameworks für Schichten und Verlustfunktionen:
@@ -259,7 +259,7 @@ Drei Fragen zu den Konventionen der Frameworks für Schichten und Verlustfunktio
 3. Die Division durch $2|\mathcal{B}|$ statt durch $|\mathcal{B}|$ halbiert den Gradienten bezüglich der Parameter jeder Ausgabe. Eine Verdopplung der Lernrate auf $\eta = 0.03$ ergibt wieder die Schrittweite des Modells mit einer Ausgabe.
 
 <!--en:ba43a2dd-->
-::: {.slide title="Zusammenfassung und Kernaussagen"}
+::: {.slide title="Zusammenfassung und zentrale Ergebnisse"}
 
 <!--en:d018528e-->
 [Zusammenfassung]{.kicker}

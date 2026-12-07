@@ -2,16 +2,16 @@
 # Vision Transformer (ViT)
 
 <!--en:c6fa6769-->
-Konvolutionäre neuronale Netze (convolutional neural network, CNN) (:numref:`chap_cnn`, :numref:`chap_modern_cnn`) verankern zwei geometrische Annahmen über Bilder direkt in ihrer Architektur. Die erste ist **räumliche Lokalität** (spatial locality): Ein Faltungskern der Größe $k \times k$ verknüpft nur benachbarte Pixel. Die zweite ist **Translationsäquivarianz** (translation equivariance): An jeder Position $(r, c)$ kommen dieselben Kerngewichte zum Einsatz. Ein herkömmlicher bidirektionaler Transformer-Encoder (:numref:`sec_transformer`) hat *keinen* eingebauten Begriff von Nachbarschaft im 2D-Gitter oder von Translationsäquivarianz. Kann er Bilder ähnlich gut klassifizieren?
+Konvolutionäre neuronale Netze (:numref:`chap_cnn`, :numref:`chap_modern_cnn`) verankern zwei geometrische Annahmen über Bilder direkt in ihrer Architektur. Die erste ist **räumliche Lokalität**: Ein Faltungskern der Größe $k \times k$ verknüpft nur benachbarte Pixel. Die zweite ist **Translationsäquivarianz** (translation equivariance): An jeder Position $(r, c)$ kommen dieselben Kerngewichte zum Einsatz. Ein herkömmlicher bidirektionaler Transformer-Encoder (:numref:`sec_transformer`) hat *keinen* eingebauten Begriff von Nachbarschaft im 2D-Gitter oder von Translationsäquivarianz. Kann er Bilder ähnlich gut klassifizieren?
 
 <!--en:53060e18-->
-Wenden wir Self-Attention direkt auf einzelne Pixel an, wächst der Aufwand quadratisch mit der Pixelanzahl. Schon ein Bild der Größe $96 \times 96$ hat $9{,}216$ Pixel ($9216^2 \approx 8.5 \times 10^7$ Attention-Paare pro Kopf). :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021` führten den **Vision Transformer (ViT)** (:numref:`fig_vit`) ein. Er zerlegt das Bild in ein Gitter aus nicht überlappenden **Patches** der Größe $p \times p$. Aus einem Bild der Größe $96 \times 96$ wird bei einer Patch-Größe von $p = 16$ eine kurze Sequenz von $m = (96 / 16)^2 = 36$ Patch-Token. Das Modell projiziert jeden Patch auf die Breite $d$, stellt ein lernbares `<cls>`-Token voran und addiert gelernte eindimensionale Positionseinbettungen (position embedding). Die 37 Token durchlaufen $L$ bidirektionale Transformer-Blöcke mit vorgeschalteter Normalisierung.
+Wenden wir Self-Attention direkt auf einzelne Pixel an, wächst der Aufwand quadratisch mit der Pixelanzahl. Schon ein Bild der Größe $96 \times 96$ hat $9{,}216$ Pixel ($9216^2 \approx 8.5 \times 10^7$ Attention-Paare pro Kopf). :citet:`Dosovitskiy.Beyer.Kolesnikov.ea.2021` führten den **Vision Transformer (ViT)** (:numref:`fig_vit`) ein. Er zerlegt das Bild in ein Gitter aus nicht überlappenden **Patches** der Größe $p \times p$. Aus einem Bild der Größe $96 \times 96$ wird bei einer Patch-Größe von $p = 16$ eine kurze Sequenz von $m = (96 / 16)^2 = 36$ Patch-Token. Das Modell projiziert jeden Patch auf die Breite $d$, stellt ein lernbares `<cls>`-Token voran und addiert gelernte eindimensionale Positionseinbettungen. Die 37 Token durchlaufen $L$ bidirektionale Transformer-Blöcke mit vorgeschalteter Normalisierung.
 
 <!--en:87b0b119-->
 ## Patches als Token (`PatchEmbedding`)
 
 <!--en:a07ebd71-->
-Wir teilen einen Bildtensor der Form $(B, C, H, W)$ in nicht überlappende Patches der Größe $p \times p$ auf. Auf jeden Patch wenden wir dieselbe lineare Projektion $\mathbb{R}^{C p^2} \to \mathbb{R}^d$ an. Das entspricht einer **2D-Faltung mit Kerngröße $p \times p$, Stride $p$ und $d$ Ausgabekanälen** (convolution). Anschließend formen wir das räumliche Gitter der Höhe $H/p$ und Breite $W/p$ zu einer Sequenz von $m = (H/p)(W/p)$ Tokenvektoren um:
+Wir teilen einen Bildtensor der Form $(B, C, H, W)$ in nicht überlappende Patches der Größe $p \times p$ auf. Auf jeden Patch wenden wir dieselbe lineare Projektion $\mathbb{R}^{C p^2} \to \mathbb{R}^d$ an. Das entspricht einer **2D-Faltung mit Kerngröße $p \times p$, Stride $p$ und $d$ Ausgabekanälen**. Anschließend formen wir das räumliche Gitter der Höhe $H/p$ und Breite $W/p$ zu einer Sequenz von $m = (H/p)(W/p)$ Tokenvektoren um:
 
 <!--en:3ac60a92-->
 Für einen Minibatch aus vier einkanaligen Bildern der Größe $96 \times 96$ mit Patch-Größe $p = 16$ liefert `PatchEmbedding` pro Bild $(96 / 16)^2 = 36$ Patch-Token der Breite $d = 512$:
@@ -47,7 +47,7 @@ Wir trainieren einen `ViT` mit 2 Blöcken ($d = 512, d_{\textrm{mlp}} = 2048, H 
 Vor dem Training erzeugen wir mit `model = vit()` eine Modellinstanz und speichern eine Kopie der zufällig initialisierten Positionseinbettungen der Patches in `pos_init`. So können wir später messen, wie viel räumliche Struktur durch das Training hinzukommt:
 
 <!--en:c6cefe6e-->
-Trainieren wir `model` für 10 Epochen mit `d2l.Trainer`, erreichen wir rund $89\%$ Validierungsgenauigkeit auf den auf $96 \times 96$ hochskalierten Bildern aus Fashion-MNIST:
+Trainieren wir `model` 10 Epochen lang mit `d2l.Trainer`, erreichen wir rund $89\%$ Validierungsgenauigkeit auf den auf $96 \times 96$ hochskalierten Bildern aus Fashion-MNIST:
 
 <!--en:952c0308-->
 ### Die Rolle der räumlichen Position und die erlernte Topologie des 2D-Gitters
@@ -71,13 +71,13 @@ Nach zehn Epochen ist die Gitterstruktur kaum zu erkennen. Benachbarte Patches (
 ## Vergleich mit einem konvolutionären Netz gleicher Parameteranzahl
 
 <!--en:ce0809f3-->
-Wie schneidet unser `ViT` mit 6.5 Millionen Parametern auf diesem Datensatz aus 60 000 Bildern ab? Als Vergleich dient ein konvolutionäres Netz nach dem Vorbild von ResNet mit gleicher Parameteranzahl (`CompactResNet`, $\approx 6.5\textrm{M}$ Parameter). Wir trainieren es ebenfalls 10 Epochen mit AdamW und genau demselben Kosinusplan.
+Wie schneidet unser `ViT` mit 6.5 Millionen Parametern auf diesem Datensatz aus 60 000 Bildern ab? Als Vergleich dient ein konvolutionäres Netz nach dem Vorbild von ResNet mit gleicher Parameteranzahl (`CompactResNet`, $\approx 6.5\textrm{M}$ Parameter). Wir trainieren es ebenfalls 10 Epochen lang mit AdamW und genau demselben Kosinusplan.
 
 <!--en:dc9fe370-->
 Wir definieren die Fabrikfunktion `compact_cnn` und erzeugen damit eine Instanz `cnn` mit der maximalen Lernrate $10^{-3}$:
 
 <!--en:5a68eccd-->
-Wir trainieren `CompactResNet` für 10 Epochen. Um zu prüfen, wie stabil die Ergebnisse zwischen Läufen sind, trainieren wir sowohl `CompactResNet` als auch `ViT` mit einem zweiten Zufallsstartwert. So vergleichen wir beide Architekturen bei demselben Budget von $6.5\textrm{M}$ Parametern:
+Wir trainieren `CompactResNet` 10 Epochen lang. Um zu prüfen, wie stabil die Ergebnisse zwischen Läufen sind, trainieren wir sowohl `CompactResNet` als auch `ViT` mit einem zweiten Zufallsstartwert. So vergleichen wir beide Architekturen bei demselben Budget von $6.5\textrm{M}$ Parametern:
 
 <!--en:bbbe1ed4-->
 Tragen wir die Validierungsgenauigkeit von `ViT` und `CompactResNet` über alle 10 Epochen im selben Diagramm auf, sehen wir den Unterschied in der Dateneffizienz während des gesamten Trainings:
@@ -196,7 +196,7 @@ Transformer für die Bildverarbeitung (ViT)<br>**Patches als Token · Faltung mi
 [Encoder-Block]{.kicker}
 
 <!--en:afff07f5-->
-Nach Dosovitskiy et al. (2021) konfiguriert `ViTBlock` unseren `d2l.TransformerBlock` (§{sec_transformer-block}) mit vorgeschalteter `LayerNorm`, unmaskierter Multi-Head-Self-Attention und einem zweischichtigen MLP mit exakter `GELU`-Aktivierung:
+Nach Dosovitskiy et al. (2021) konfiguriert `ViTBlock` `d2l.TransformerBlock` (§{sec_transformer-block}) mit vorgeschalteter `LayerNorm`, unmaskierter Multi-Head-Self-Attention und einem zweischichtigen MLP mit exakter `GELU`-Aktivierung:
 
 <!--en:0ca42c37-->
 Warum verwendet ViT `LayerNorm` und `GELU` anstelle von `RMSNorm` und `SwiGLU`? Damit folgt das Modell der ViT-Originalarbeit von 2020. Moderne Grundnetze für die Bildverarbeitung übernehmen Komponenten aus LLMs. AIMv2 verwendet `RMSNorm` und `SwiGLU`, DINOv3 zweidimensionales `RoPE`.
@@ -253,7 +253,7 @@ Global-Average-Pooling über die $m$ Patch-Ausgaben (`X[:, 1:].mean(axis=1)`) fu
 - **Trainingsrezept für ViT:** AdamW ($\eta_{\max} = 3 \times 10^{-4}$), selektiver Gewichtszerfall ($\lambda = 0.05$ nur für 2D- und 4D-Gewichte), lineare Aufwärmphase über 1 Epoche und anschließend Kosinus-Abfall.
 
 <!--en:7086b512-->
-::: {.slide title="Training unseres ViT mit 6.5 Millionen Parametern auf Fashion-MNIST"}
+::: {.slide title="Training des ViT mit 6.5 Millionen Parametern auf Fashion-MNIST"}
 
 <!--en:14def771-->
 [Erster Trainingslauf]{.kicker}
@@ -346,7 +346,7 @@ Wie stark hängt der trainierte `ViT` von der räumlichen Anordnung im 2D-Gitter
 Drei quantitative Fragen beantworten:
 
 <!--en:88c71ef3-->
-1. **Halbierung der Patch-Größe:** Für Bilder der Größe $96 \times 96$ kommt unser `ViT` ($d = 512, L = 2$) zum Einsatz. Die Patch-Größe sinkt von $p = 16$ auf $p = 8$. Wie ändern sich (a) die Anzahl der Patch-Token $m$, (b) die Parameteranzahl der $L$ `ViTBlock`-Schichten und (c) die FLOPs pro Bild im Vorwärtsdurchlauf?
+1. **Halbierung der Patch-Größe:** Für Bilder der Größe $96 \times 96$ und ein `ViT`-Modell ($d = 512, L = 2$) wird die Patch-Größe von $p = 16$ auf $p = 8$ halbiert. Wie ändern sich (a) die Anzahl der Patch-Token $m$, (b) die Parameteranzahl der $L$ `ViTBlock`-Schichten und (c) die FLOPs pro Bild im Vorwärtsdurchlauf?
 
 <!--en:c5aee1f6-->
 2. **Tokenanzahl für ImageNet:** Wie viele Patch-Token $m$ und wie viele Attention-Scores $m^2$ pro Kopf ergeben sich für ein ImageNet-Bild der Größe $224 \times 224$ bei $p = 16$ und bei $p = 8$?

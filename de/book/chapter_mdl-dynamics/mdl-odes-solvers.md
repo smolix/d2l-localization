@@ -20,7 +20,7 @@ Wir beginnen mit zwei Bewegungen, die wir von Hand berechnen können, beweisen d
 ### Abklingen, Rotation und Spirale
 
 <!--en:8b01ff8c-->
-Die einfachste Bewegung ist das *Abklingen* (decay). Die Regel „Bewege dich mit einer zum Abstand proportionalen Geschwindigkeit auf null zu“ entspricht der Gleichung $\dot x=-x$. Der Punkt bezeichnet die Ableitung nach der Zeit. Mit der Anfangsbedingung $x(0)=x_0$ lautet die Lösung
+Die einfachste Bewegung ist das *Abklingen* (decay). Die Regel „Mit einer zum Abstand proportionalen Geschwindigkeit auf null zusteuern“ entspricht der Gleichung $\dot x=-x$. Der Punkt bezeichnet die Ableitung nach der Zeit. Mit der Anfangsbedingung $x(0)=x_0$ lautet die Lösung
 
 <!--en:a9000deb-->
 wie die Ableitung zeigt: $\dot x=-e^{-t}x_0=-x$. Mit jeder Zeiteinheit verringert sich der Abstand zum Ursprung um den Faktor $e^{-1}\approx0.37$.
@@ -168,7 +168,7 @@ suchen wir dieselbe Form mit einer Matrix im Exponenten. Für jede quadratische 
 Die Reihe konvergiert für jede Matrix. Strecken wir einen Vektor erst mit einer Matrix und dann mit einer zweiten, ist die gesamte Streckung höchstens das Produkt der beiden Streckfaktoren: $\|\mathbf C\mathbf D\|\le\|\mathbf C\|\,\|\mathbf D\|$. Daher gilt $\|\mathbf C^k\| \le \|\mathbf C\|^k$. Die konvergente skalare Reihe für $e^{\|\mathbf C\|}$ beschränkt die Matrixreihe gliedweise in der Norm.
 
 <!--en:43a6e932-->
-**Satz (das Matrixexponential löst lineare gewöhnliche Differentialgleichungen).** *$\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ ist die eindeutige Lösung von $\dot{\mathbf{x}} = \mathbf A\mathbf{x}$ mit $\mathbf{x}(0) = \mathbf{x}_0$.*
+**Proposition (das Matrixexponential löst lineare gewöhnliche Differentialgleichungen).** *$\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ ist die eindeutige Lösung von $\dot{\mathbf{x}} = \mathbf A\mathbf{x}$ mit $\mathbf{x}(0) = \mathbf{x}_0$.*
 
 <!--en:ee7a9e8c-->
 **Beweis.** Wir differenzieren die Reihe :eqref:`eq_mdl-ode-matrix-exp-series` mit $\mathbf C = \mathbf At$ gliedweise. Das ist zulässig, denn auf jedem beschränkten $t$-Intervall konvergiert auch die abgeleitete Reihe nach derselben Abschätzung gleichmäßig:
@@ -241,7 +241,7 @@ In zwei Dimensionen bleiben sechs Phasenporträts. Für jeden Typ zeigt :numref:
 Beim Training begegnet uns am häufigsten die obere Reihe. Für den quadratischen Verlust $\tfrac12\mathbf x^\top\mathbf H\mathbf x$ ist der Gradientenabstieg in kontinuierlicher Zeit das lineare Feld $\dot{\mathbf x}=-\mathbf H\mathbf x$. Eine symmetrische Matrix $\mathbf H$ hat reelle Eigenwerte, sodass ein solcher Verlust nur Knoten und Sattelpunkte erzeugt. Rotation setzt ein Feld voraus, das kein Gradientenfeld ist. Ein Beispiel liefern die beiden Spieler des kleinsten GANs: Sie kreisen um ihr Gleichgewicht, ein Zentrum (:numref:`sec_gan_convergence`).
 
 <!--en:cf9a38ab-->
-Hat $\mathbf A$ zu wenige Eigenvektoren für eine Diagonalisierung, kommen bei den Moden Polynomfaktoren hinzu, wie in $t^ke^{\lambda t}$. Sie ändern die Stabilitätsaussage nur für Eigenwerte auf der imaginären Achse. Den kleinsten Fall untersucht :exref:`ex_mdl-odes-solvers-repeated-eigenvalue`.
+Hat $\mathbf A$ zu wenige Eigenvektoren für eine Diagonalisierung, kommen bei den Moden Polynomfaktoren hinzu, wie in $t^ke^{\lambda t}$. Sie ändern die Stabilitätsaussage nur für Eigenwerte auf der imaginären Achse. Den kleinsten Fall untersucht Übung :exref:`ex_mdl-odes-solvers-repeated-eigenvalue`.
 
 <!--en:abbd8d90-->
 ### Lineare Systeme mit Eingabe
@@ -288,7 +288,7 @@ Die erste Koordinate beginnt bei $0$ und steigt, bis ihre Ableitung $10(2e^{-2t}
 ![Die Länge $\|\mathbf x(t)\|$ des Zustands im Dreieckssystem mit Anfangszustand $\mathbf x_0=(0,1)$ auf einer logarithmischen Achse. Sie steigt auf $2.51$ bei $t=\log 2$ und klingt danach wie $10e^{-t}$ ab. Gestrichelt ist $\|e^{\boldsymbol\Lambda t}\|_2=e^{-t}$ für $\boldsymbol\Lambda=\mathrm{diag}(-1,-2)$ eingezeichnet, die größte Länge, die ein Einheitsvektor als Anfangszustand zur Zeit $t$ unter der Diagonalmatrix mit denselben Eigenwerten erreichen kann. Am Ende haben beide Kurven dieselbe Steigung. Nur diese legen die Eigenwerte fest.](../img/mdl-dyn-nonnormal-transient.svg)
 
 <!--en:c485631a-->
-Der Grund ist derselbe wie in :numref:`subsec_mdl-transient-growth`, wo wir den zeitdiskreten Fall ausführlich behandeln. Die Eigenvektoren $\mathbf v_1=(1,0)$ und $\mathbf v_2=(0.995,\,-0.0995)$ spannen Geraden auf, die nur einen Winkel von $5.7^\circ$ einschließen. Der kurze Vektor $\mathbf x_0=10.0\,\mathbf v_1-10.05\,\mathbf v_2$ ist also die Differenz zweier langer Vektoren. Sie klingen mit unterschiedlichen Raten ab. Daher heben sie sich schon nicht mehr gegenseitig auf, bevor beide abgeklungen sind. Die Eigenwerte bestimmen die asymptotische Abklingrate, lassen aber die Stärke des transienten Wachstums offen. Das ist beim Lesen einer Trainingskurve wichtig: Auch bei einem konvergenten Lauf mit Momentum kann die Norm in den ersten Schritten wachsen (:exref:`ex_mdl-odes-solvers-transient-growth`).
+Der Grund ist derselbe wie in :numref:`subsec_mdl-transient-growth`, wo wir den zeitdiskreten Fall ausführlich behandeln. Die Eigenvektoren $\mathbf v_1=(1,0)$ und $\mathbf v_2=(0.995,\,-0.0995)$ spannen Geraden auf, die nur einen Winkel von $5.7^\circ$ einschließen. Der kurze Vektor $\mathbf x_0=10.0\,\mathbf v_1-10.05\,\mathbf v_2$ ist also die Differenz zweier langer Vektoren. Sie klingen mit unterschiedlichen Raten ab. Daher heben sie sich schon nicht mehr gegenseitig auf, bevor beide abgeklungen sind. Die Eigenwerte bestimmen die asymptotische Abklingrate, lassen aber die Stärke des transienten Wachstums offen. Das ist beim Lesen einer Trainingskurve wichtig: Auch bei einem konvergenten Lauf mit Momentum kann die Norm in den ersten Schritten wachsen (Übung :exref:`ex_mdl-odes-solvers-transient-growth`).
 
 <!--en:ae06ad0c-->
 ### Linearisierung an Fixpunkten
@@ -324,7 +324,7 @@ Bisher konnten wir die beiden Fälle nur unterscheiden, weil wir die Gleichungen
 Der mittlere Ausdruck folgt aus der Kettenregel. Wir brauchen dafür nur das Feld zu kennen, keine Trajektorie. Beginnt ein Zustand dort, wo $V$ klein ist, kann er nie einen Ort mit größerem $V$ erreichen. Er bleibt also nahe bei $\mathbf x^\star$, der Fixpunkt ist stabil. Gilt die Ungleichung außerhalb von $\mathbf x^\star$ strikt, so konvergieren die benachbarten Zustände gegen den Fixpunkt. Für die beiden kubischen Felder wählen wir $V(x)=x^2$ mit der Ableitung $2x\dot x$. Für $\dot x=-x^3$ ist diese gleich $-2x^4$, und der Ursprung ist stabil. Für $\dot x=x^3$ ergibt sich $+2x^4$. Nun wächst $x^2$ entlang jeder nichtstationären Trajektorie, und der Ursprung ist instabil.
 
 <!--en:6b03b1f3-->
-Tatsächlich haben wir diese Idee bereits genutzt. Bei der Spirale erfüllte das Quadrat der Länge $V=\|\mathbf x\|^2$ die Gleichung $\dot V=-V$. Beim Gradientenabstieg in kontinuierlicher Zeit ist der Verlust abzüglich seines Werts an einem isolierten Minimum in dessen Umgebung eine Lyapunov-Funktion, denn $\tfrac{d}{dt}\mathcal L=\nabla\mathcal L^\top\dot{\mathbf x}=-\|\nabla\mathcal L\|^2$ (:exref:`ex_mdl-odes-solvers-gradient-flow-orbits`). Beim Pendel haben wir die Energie $E=\tfrac12\omega^2+1-\cos\phi$, die Summe aus kinetischer und potenzieller Energie. Sie ist in der unteren Ruhelage null und ändert sich mit der Rate
+Tatsächlich haben wir diese Idee bereits genutzt. Bei der Spirale erfüllte das Quadrat der Länge $V=\|\mathbf x\|^2$ die Gleichung $\dot V=-V$. Beim Gradientenabstieg in kontinuierlicher Zeit ist der Verlust abzüglich seines Werts an einem isolierten Minimum in dessen Umgebung eine Lyapunov-Funktion, denn $\tfrac{d}{dt}\mathcal L=\nabla\mathcal L^\top\dot{\mathbf x}=-\|\nabla\mathcal L\|^2$ (Übung :exref:`ex_mdl-odes-solvers-gradient-flow-orbits`). Beim Pendel haben wir die Energie $E=\tfrac12\omega^2+1-\cos\phi$, die Summe aus kinetischer und potenzieller Energie. Sie ist in der unteren Ruhelage null und ändert sich mit der Rate
 
 <!--en:7ad57f3f-->
 Die Dämpfung kann dem Pendel nur Energie entziehen. Das gilt für beliebig große Ausschläge, auch weit von der unteren Ruhelage entfernt, wo die Jacobi-Matrix keine Aussage mehr erlaubt. Die Ungleichung ist nicht strikt, denn an jedem Umkehrpunkt gilt $\omega=0$, und die Energie ändert sich in diesem Moment nicht. Dass das gedämpfte Pendel trotzdem zur Ruhe kommt, erfordert ein weiteres Argument, das wir hier auslassen. Für die Jacobi-Matrix gibt es eine Rechenvorschrift. Eine Lyapunov-Funktion müssen wir erraten. Meist versuchen wir es zuerst mit einer Energie oder einer Verlustfunktion.
@@ -382,7 +382,7 @@ Eine gewöhnliche Differentialgleichung gibt an jedem Punkt eine Geschwindigkeit
     1. Zeigen Sie für $\mathbf A_\nu=\left(\begin{smallmatrix}-1&\nu\\0&-2\end{smallmatrix}\right)$ und $\mathbf x_0=(0,1)$, dass $x_1(t)=\nu(e^{-t}-e^{-2t})$ gilt. Bestimmen Sie das Maximum von $x_1$ und den Zeitpunkt, zu dem es auftritt. Bestimmen Sie numerisch die Schwelle für $\nu$, oberhalb derer $\|\mathbf x(t)\|$ den Anfangswert $\|\mathbf x_0\|$ irgendwann übersteigt.
     1. Berechnen Sie den Winkel zwischen den beiden Eigenvektoren von $\mathbf A_\nu$ als Funktion von $\nu$. Stellen Sie $\mathbf x_0$ in der Eigenbasis dar und erklären Sie das Wachstum anhand der beiden großen Komponenten, die sich anfangs weitgehend aufheben.
     1. Berechnen Sie $\max_t\|e^{\mathbf A_\nu t}\|_2$ für $\nu=1,5,10,20$ numerisch und vergleichen Sie das Ergebnis mit der maximalen Norm der Trajektorie, die in $(0,1)$ startet. Warum kann der erste Wert nie kleiner sein als der zweite?
-    1. Heavy-Ball-Momentum auf $\mathcal L(x)=\tfrac\lambda2x^2$ entspricht der Rekurrenz $x_{k+1}=(1+\beta-\eta\lambda)x_k-\beta x_{k-1}$, die Sie in :exref:`ex_mdl-odes-solvers-heavy-ball-ode` in :numref:`sec_mdl-euler-runge-kutta` aus einem gedämpften Oszillator herleiten. Sie ist die lineare Abbildung $(x_{k+1},x_k)=\mathbf M(x_k,x_{k-1})$ mit $\mathbf M=\left(\begin{smallmatrix}1+\beta-\eta\lambda&-\beta\\1&0\end{smallmatrix}\right)$. Zeigen Sie, dass $\mathbf M$ nicht normal ist, das heißt, dass $\mathbf M\mathbf M^\top\ne\mathbf M^\top\mathbf M$ gilt (normale Matrizen besitzen eine orthogonale Eigenbasis und zeigen bei abklingenden Moden kein transientes Wachstum, :numref:`subsec_mdl-transient-growth`). Berechnen Sie für $\beta=0.9$ die Eigenwerte bei $\eta\lambda=0.1$ und bei $\eta\lambda=3$. Prüfen Sie, dass ihr Betrag in beiden Fällen $\sqrt\beta\approx0.95$ ist. Starten Sie beide Läufe aus der Ruhe mit $x_0=x_{-1}=1$. In welchem Lauf wächst $\|(x_{k+1},x_k)\|$, bevor die Norm abnimmt? Über wie viele Schritte wächst sie, welches Maximum erreicht sie, und was geschieht im ersten Schritt mit dem Verlust? Was folgt daraus, wenn Sie die ersten Iterationen eines Laufs mit Momentum als Anzeichen für Divergenz deuten wollen?
+    1. Heavy-Ball-Momentum auf $\mathcal L(x)=\tfrac\lambda2x^2$ entspricht der Rekurrenz $x_{k+1}=(1+\beta-\eta\lambda)x_k-\beta x_{k-1}$, die Sie in Übung :exref:`ex_mdl-odes-solvers-heavy-ball-ode` in :numref:`sec_mdl-euler-runge-kutta` aus einem gedämpften Oszillator herleiten. Sie ist die lineare Abbildung $(x_{k+1},x_k)=\mathbf M(x_k,x_{k-1})$ mit $\mathbf M=\left(\begin{smallmatrix}1+\beta-\eta\lambda&-\beta\\1&0\end{smallmatrix}\right)$. Zeigen Sie, dass $\mathbf M$ nicht normal ist, das heißt, dass $\mathbf M\mathbf M^\top\ne\mathbf M^\top\mathbf M$ gilt (normale Matrizen besitzen eine orthogonale Eigenbasis und zeigen bei abklingenden Moden kein transientes Wachstum, :numref:`subsec_mdl-transient-growth`). Berechnen Sie für $\beta=0.9$ die Eigenwerte bei $\eta\lambda=0.1$ und bei $\eta\lambda=3$. Prüfen Sie, dass ihr Betrag in beiden Fällen $\sqrt\beta\approx0.95$ ist. Starten Sie beide Läufe aus der Ruhe mit $x_0=x_{-1}=1$. In welchem Lauf wächst $\|(x_{k+1},x_k)\|$, bevor die Norm abnimmt? Über wie viele Schritte wächst sie, welches Maximum erreicht sie, und was geschieht im ersten Schritt mit dem Verlust? Was folgt daraus, wenn Sie die ersten Iterationen eines Laufs mit Momentum als Anzeichen für Divergenz deuten wollen?
    :exlabel:`ex_mdl-odes-solvers-transient-growth`
 
 <!--en:8c220ea4-->
@@ -400,7 +400,7 @@ Eine gewöhnliche Differentialgleichung gibt an jedem Punkt eine Geschwindigkeit
    :exlabel:`ex_mdl-odes-solvers-linearization-limits`
 
 <!--en:da2ea984-->
-[Diskussionen](https://d2l.discourse.group/t/36837)
+[Diskussion](https://d2l.discourse.group/t/36837)
 
 <!--en:e7f22f91-->
 Gewöhnliche Differentialgleichungen, Phasenporträts und Flüsse<br>**Vektorfelder · Eindeutigkeit nach Picard-Lindelöf · bijektive Flussabbildungen · Matrixexponential · Phasenporträts**
@@ -436,13 +436,13 @@ Gewöhnliche Differentialgleichungen, Phasenporträts und Flüsse<br>**Vektorfel
 - **Spirale in der Ebene ($\mathbf{A} = -\tfrac12\mathbf{I} + \mathbf{K}$):** Die Eigenwerte $\lambda = -0.5 \pm \mathrm{i}$ beschreiben ein Abklingen gemäß $e^{-t/2}$ bei einer Winkelgeschwindigkeit von $1\text{ rad/s}$.
 
 <!--en:d33fce0d-->
-::: {.slide title="Unser Beispiel: Abklingen und Rotation ergeben eine Spirale"}
+::: {.slide title="Durchgehendes Beispiel: Abklingen und Rotation ergeben eine Spirale"}
 
 <!--en:884f9431-->
 [Vektorfelder]{.kicker}
 
 <!--en:49299a46-->
-Die halbe Abklingrate und eine Rotation mit Winkelgeschwindigkeit eins ergeben das ebene System $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$, das uns als Beispiel begleitet:
+Die halbe Abklingrate und eine Rotation mit Winkelgeschwindigkeit eins ergeben das ebene Beispielsystem $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$:
 
 <!--en:da3aab77-->
 - **Systemmatrix:** $\mathbf{A} = -\tfrac{1}{2}\mathbf{I} + \mathbf{K} = \left(\begin{smallmatrix}-0.5 & -1 \\ 1 & -0.5\end{smallmatrix}\right)$.
@@ -511,7 +511,7 @@ Der **Picard-Integraloperator** $P$ bildet jede stetige Bahn $\boldsymbol{\varph
 - **Kontraktion nach Banach:** Ist $\mathbf{f}$ global $L$-Lipschitz-stetig, so halbiert sich für $\delta = 1/(2L)$ der Abstand der Bahnen in jedem Schritt mindestens. Mit $\lceil 2LT \rceil$ gleich langen Teilintervallen lässt sich jedes Zeitintervall $[0, T]$ überdecken.
 
 <!--en:2cda6d9c-->
-::: {.slide title="Der Existenz- und Eindeutigkeitssatz von Picard–Lindelöf"}
+::: {.slide title="Der Existenz- und Eindeutigkeitssatz von Picard-Lindelöf"}
 
 <!--en:0fcbf466-->
 [Zentraler Satz]{.kicker}
@@ -541,7 +541,7 @@ so hat $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, t)$ mit $\mathbf{x}(0) = \math
 Ist $f(x) = x^2$ nur *lokal* Lipschitz-stetig ($L_\rho = 2\rho$ auf $|x| \le \rho$), so geht die hier betrachtete Lösung in endlicher Zeit gegen $+\infty$:
 
 <!--en:036df52c-->
-- **Grenze der Existenzaussage:** Mit wachsendem $x(t)$ schrumpft die zulässige Picard-Schrittweite $\delta_\rho = 1/(2L_\rho) = 1/(4\rho)$. Die Teilintervalle können sich zu einer endlichen Zeit summieren und garantieren eine Lösung nur für eine gewisse Dauer. Den Explosionszeitpunkt $t^\star = 1/x_0$ lesen wir aus der Formel ab.
+- **Grenze der Existenzaussage:** Mit wachsendem $x(t)$ schrumpft die zulässige Picard-Schrittweite $\delta_\rho = 1/(2L_\rho) = 1/(4\rho)$. Die Teilintervalle können sich zu einer endlichen Zeit summieren und garantieren eine Lösung nur für eine gewisse Dauer. Der Explosionszeitpunkt $t^\star = 1/x_0$ lässt sich direkt an der Formel ablesen.
 
 <!--en:f72b3a4b-->
 ::: {.slide title="Die Flussabbildung ist eine Bijektion des Raumes"}
@@ -620,7 +620,7 @@ Für einen Eigenwert $\lambda_j = a_j + \mathrm{i}\,b_j$ skaliert der Betrag der
 - **Asymptotische Stabilität ($\max_j a_j < 0$):** Jede Mode klingt gegen $\mathbf{0}$ ab. Der langsamste Eigenwert bestimmt die Abklingrate $-\max_j \operatorname{Re}\lambda_j$ des Systems.
 
 <!--en:57be10ce-->
-- **Instabilität ($\max_j a_j > 0$):** Jeder Anfangszustand mit einer Komponente entlang einer wachsenden Eigenrichtung $\mathbf{v}_j$ entfernt sich exponentiell vom Ursprung.
+- **Instabilität ($\max_j a_j > 0$):** Jeder Anfangszustand mit einer Komponente entlang eines wachsenden Eigenvektors $\mathbf{v}_j$ entfernt sich exponentiell vom Ursprung.
 
 <!--en:53ba49e5-->
 - **Gradientenflüsse und Spiele:** Beim Gradientenabstieg in kontinuierlicher Zeit $\dot{\mathbf{x}} = -\mathbf{H}\mathbf{x}$ hat die symmetrische Hesse-Matrix $\mathbf{H}$ nur reelle Eigenwerte (Knoten und Sattelpunkte, obere Reihe). Bei Minimax-Spielen wie GANs können komplexe Eigenwerte auftreten. Die Trajektorien bilden dann geschlossene Bahnen um ein Zentrum oder Spiralen (untere Reihe).

@@ -20,7 +20,7 @@ Der *Score* einer Dichte $p$ ist der Gradient ihres Logarithmus, $\nabla \log p(
 Jede Komponente zieht den Punkt zu ihrem eigenen Mittelwert. Beim Mitteln dieser Beiträge dienen die *Zugehörigkeitswahrscheinlichkeiten* (responsibilities) $r_k(\mathbf{x})$ als Gewichte. Sie geben a posteriori an, mit welcher Wahrscheinlichkeit $\mathbf{x}$ aus Komponente $k$ stammt (:numref:`fig_diffusion-score-field`). Die Mischgewichte $\pi_k$ gehen nur über diese Wahrscheinlichkeiten ein. In der Nähe eines Modus liegt eine Zugehörigkeitswahrscheinlichkeit unabhängig von den Gewichten nahe bei eins. Die Gewichte verändern den Score also nur in den Tälern, wo wenige Punkte liegen. Diese unscheinbare Beobachtung entscheidet darüber, was ein Score-Modell lernen kann.
 
 <!--en:5cf19119-->
-![Der Score ist der Gradient der Log-Dichte. Links eine eindimensionale bimodale Dichte (oben) und ihr Score (unten). An beiden Modi und im Tal dazwischen ist der Score null. Rechts unser durchgängiges Beispiel. Die Schattierung zwischen den Höhenlinien stellt die Dichte dar, die Pfeile das Score-Feld. Sie zeigen zu den Modi, ihre Länge ist begrenzt.](../img/mdl-diffusion-score-field.svg)
+![Der Score ist der Gradient der Log-Dichte. Links eine eindimensionale bimodale Dichte (oben) und ihr Score (unten). An beiden Modi und im Tal dazwischen ist der Score null. Rechts das durchgängige Beispiel. Die Schattierung zwischen den Höhenlinien stellt die Dichte dar, die Pfeile das Score-Feld. Die Pfeile zeigen zu den Modi, ihre Länge ist begrenzt.](../img/mdl-diffusion-score-field.svg)
 
 <!--en:2642f573-->
 Auch mit gaußschem Rauschen bleibt ein Gauß-Mischmodell ein Gauß-Mischmodell. Addieren wir zu einem gezogenen Punkt gaußsches Rauschen mit Standardabweichung $\sigma$, so wächst die Varianz jeder Komponente um $\sigma^2$. Aus $s^2$ wird also $s^2 + \sigma^2$. Damit gibt es für Dichte, Score und A-posteriori-Mittelwert bei jedem Rauschpegel geschlossene Formeln. Die folgende Klasse berechnet alle drei Größen. Ihr Argument `alpha` skaliert den unverrauschten Punkt und bleibt bis zum nächsten Abschnitt auf eins gesetzt.
@@ -164,7 +164,7 @@ Zwischen den unverrauschten Mischungen beträgt die Fisher-Divergenz etwa $10^{-
 Rauschen macht die Gewichte sichtbar. Mit wachsendem $\sigma$ breiten sich die Komponenten in die Täler aus (:numref:`fig_diffusion-noise-ladder`). Die Zugehörigkeitswahrscheinlichkeiten unterscheiden sich nun auch dort, wo $p_\sigma$ nennenswerte Masse hat. Die Fisher-Divergenz steigt auf etwa $10^{-3}$ bei $\sigma = 0.5$ und $10^{-2}$ bei $\sigma = 1$, während sich die KL-Divergenz kaum ändert. Selbst bei $\sigma = 1$ ist die Fisher-Divergenz noch um mehr als den Faktor zehn kleiner als jeder Fehler in unserer Versuchsreihe. Allein durch Rauschen lassen sich die Gewichte also noch nicht leicht lernen. Zunächst bewirkt es, dass die Ketten die Täler durchqueren können.
 
 <!--en:2e457a0d-->
-![Unser durchgängiges Beispiel nach Glättung mit gaußschem Rauschen bei wachsender Standardabweichung $\sigma$. Kreuze markieren die Mittelwerte der Komponenten. Mit wachsendem $\sigma$ füllen sich die Täler zwischen den Modi, bis bei $\sigma = 2$ nur noch eine breite Erhebung übrig ist.](../img/mdl-diffusion-noise-ladder.svg)
+![Das durchgängige Beispiel nach Glättung mit gaußschem Rauschen bei wachsender Standardabweichung $\sigma$. Kreuze markieren die Mittelwerte der Komponenten. Mit wachsendem $\sigma$ füllen sich die Täler zwischen den Modi, bis bei $\sigma = 2$ nur noch eine breite Erhebung übrig ist.](../img/mdl-diffusion-noise-ladder.svg)
 
 <!--en:55a61c67-->
 ### Sampling mit einem Score
@@ -194,10 +194,10 @@ Ein einzelner Rauschpegel erzwingt also einen grundlegenden Kompromiss. Bei klei
 ## Entrauschung von Bildern
 
 <!--en:204e861a-->
-Welche Ergebnisse gelten auch jenseits der Ebene? Der Entrauschungsverlust hängt nicht von der Dimension der Daten ab und lässt sich unverändert auf Bilder anwenden. Was uns fehlt, ist der Vergleichsmaßstab. Den A-posteriori-Mittelwert der Bilder können wir nicht berechnen. Daher vergleichen wir das Netz mit dem besten berechenbaren linearen Entrauscher. Wir verwenden Fashion-MNIST (:numref:`sec_fashion_mnist`) mit Pixelwerten im Intervall $[-1, 1]$. Zwei kleine Hilfsfunktionen laden die so skalierten Bilder und zeigen sie an. Das Rauschen hat die Standardabweichung $\sigma = 0.5$. Das Netz verwendet vier $3 \times 3$-Faltungen mit 32 Kanälen und SiLU-Aktivierungen. Wir trainieren es mit derselben Schleife wie das Score-Netz für 600 Schritte. Jeder Minibatch umfasst 128 Bilder mit jeweils neu gezogenem Rauschen. Wir trainieren das Netz mit zwei Zufallsstartwerten, sodass wir jedes Ergebnis mit einem zweiten Lauf vergleichen können. Es sagt das Rauschen $\boldsymbol\epsilon$ vorher. Nach :eqref:`eq_diffusion-three-predictions` ergibt seine Ausgabe geteilt durch $-\sigma$ einen Score der verrauschten Bilder in $784$ Dimensionen, ohne dass wir je eine Dichte angeben mussten. Das entrauschte Bild ist $\tilde{\mathbf{x}} - \sigma\hat{\boldsymbol\epsilon}$.
+Welche Ergebnisse gelten auch jenseits der Ebene? Der Entrauschungsverlust hängt nicht von der Dimension der Daten ab und lässt sich unverändert auf Bilder anwenden. Was uns fehlt, ist der Vergleichsmaßstab. Den A-posteriori-Mittelwert der Bilder können wir nicht berechnen. Daher vergleichen wir das Netz mit dem besten berechenbaren linearen Entrauscher. Wir verwenden Fashion-MNIST (:numref:`sec_fashion_mnist`) mit Pixelwerten im Intervall $[-1, 1]$. Zwei kleine Hilfsfunktionen laden die so skalierten Bilder und zeigen sie an. Das Rauschen hat die Standardabweichung $\sigma = 0.5$. Das Netz verwendet vier $3 \times 3$-Faltungen mit 32 Kanälen und SiLU-Aktivierungen. Wir trainieren es mit derselben Schleife wie das Score-Netz über 600 Schritte. Jeder Minibatch umfasst 128 Bilder mit jeweils neu gezogenem Rauschen. Wir trainieren das Netz mit zwei Zufallsstartwerten, sodass wir jedes Ergebnis mit einem zweiten Lauf vergleichen können. Es sagt das Rauschen $\boldsymbol\epsilon$ vorher. Nach :eqref:`eq_diffusion-three-predictions` ergibt seine Ausgabe geteilt durch $-\sigma$ einen Score der verrauschten Bilder in $784$ Dimensionen, ohne dass wir je eine Dichte angeben mussten. Das entrauschte Bild ist $\tilde{\mathbf{x}} - \sigma\hat{\boldsymbol\epsilon}$.
 
 <!--en:e276f188-->
-Mit diesen Hilfsfunktionen laden wir die auf $[-1, 1]$ skalierten Bilder aus Fashion-MNIST und definieren die Zielfunktion `noise_loss` für die Rauschvorhersage bei $\sigma = 0.5$. Mit `d2l.train_regression` trainieren wir den vierschichtigen konvolutionären Entrauscher für je 600 Schritte mit zwei Zufallsstartwerten.
+Mit diesen Hilfsfunktionen laden wir die auf $[-1, 1]$ skalierten Bilder aus Fashion-MNIST und definieren die Zielfunktion `noise_loss` für die Rauschvorhersage bei $\sigma = 0.5$. Mit `d2l.train_regression` trainieren wir den vierschichtigen konvolutionären Entrauscher über je 600 Schritte mit zwei Zufallsstartwerten.
 
 <!--en:54cf8736-->
 Der Verlust misst den quadratischen Fehler der Rauschvorhersage je Pixel und pendelt sich bei beiden Startwerten nahe $0.12$ ein, also weit über null. Multipliziert mit $\sigma^2 = 0.25$ ergibt er den quadratischen Fehler des entrauschten Bildes, etwa $0.03$ je Pixel. Der folgende Test bestätigt das an Bildern, die das Netz noch nicht gesehen hat.
@@ -291,16 +291,16 @@ Lernt ein Netz, gaußsches Rauschen $\tilde{\mathbf{x}} = \mathbf{x}_0 + \sigma\
 - **Entrauschung $\iff$ Score-Schätzung:** Nach Tweedies Formel ist der optimale Entrauscher im Sinne der kleinsten Quadrate $\mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}]$ gleich $\tilde{\mathbf{x}} + \sigma^2\nabla_{\tilde{\mathbf{x}}} \log p_\sigma(\tilde{\mathbf{x}})$. Die Korrektur gegenüber $\tilde{\mathbf{x}}$ beträgt also das $\sigma^2$-Fache des Scores.
 
 <!--en:351dd1ce-->
-- **Die Frage bei festem Pegel:** Ein Entrauscher lernt implizit das Score-Feld $\nabla \log p_\sigma$. Können wir neue Bilder erzeugen, indem wir beim Rauschen beginnen und diesem Feld bergauf folgen?
+- **Die Frage bei festem Pegel:** Ein Entrauscher lernt implizit das Score-Feld $\nabla \log p_\sigma$. Lassen sich neue Bilder erzeugen, wenn man beim Rauschen beginnt und diesem Feld bergauf folgt?
 
 <!--en:e6bc2db5-->
 ::: {.slide title="Das Score-Feld zeigt in Richtung steigender Log-Dichte"}
 
 <!--en:6f665dee-->
-[Unser Referenzbeispiel: ein zweidimensionales Gauß-Mischmodell]{.kicker}
+[Referenzbeispiel: ein zweidimensionales Gauß-Mischmodell]{.kicker}
 
 <!--en:e9f668a6-->
-Um gelernte Entrauscher und Sampler mit exakten Referenzwerten zu vergleichen, verwenden wir ein Gauß-Mischmodell mit drei Modi in $\mathbb{R}^2$. Die Mittelwerte sind $(-2.5, -1.5)$, $(2.5, -1.5)$ und $(0, 2.5)$, die Gewichte $\pi_k = (0.5, 0.3, 0.2)$ und die Breite $s = 0.5$:
+Zum Vergleich gelernter Entrauscher und Sampler mit exakten Referenzwerten dient ein Gauß-Mischmodell mit drei Modi in $\mathbb{R}^2$. Die Mittelwerte sind $(-2.5, -1.5)$, $(2.5, -1.5)$ und $(0, 2.5)$, die Gewichte $\pi_k = (0.5, 0.3, 0.2)$ und die Breite $s = 0.5$:
 
 <!--en:3dd2d4c6-->
 - **Exaktes Score-Feld:** Der Score $\nabla_{\mathbf{x}} \log p(\mathbf{x})$ gewichtet die rücktreibende Kraft jedes Modus mit seiner A-posteriori-Zugehörigkeitswahrscheinlichkeit $r_k(\mathbf{x}) = \pi_k \mathcal{N}(\mathbf{x}; \boldsymbol\mu_k, s^2\mathbf{I}) / p(\mathbf{x})$:
@@ -331,7 +331,7 @@ Um gelernte Entrauscher und Sampler mit exakten Referenzwerten zu vergleichen, v
 - **Negative Log-Likelihood (`NLL`):** Die wahre Entropie der Mischung beträgt $\approx 2.47$ Nat je Punkt. Das ist der Zielwert, denn eine Konzentration auf die Moduszentren senkt die NLL künstlich.
 
 <!--en:7c8fa86d-->
-In jedem zweidimensionalen Experiment dieses Kapitels vergleichen wir die erzeugten Punktmengen mit vier Referenzwerten aus $2{,}000$ Ziehungen:
+Jedes zweidimensionale Experiment dieses Kapitels vergleicht die erzeugten Punktmengen mit vier Referenzwerten aus $2{,}000$ Ziehungen:
 
 <!--en:728256bb-->
 ::: {.slide title="Entrauschung nach der Methode der kleinsten Quadrate liefert den A-posteriori-Mittelwert"}
@@ -355,7 +355,7 @@ In jedem zweidimensionalen Experiment dieses Kapitels vergleichen wir die erzeug
 - **Bekannter bedingter Score:** Für $p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}_0) = \mathcal{N}(\mathbf{x}_0, \sigma^2\mathbf{I})$ lautet der bedingte Score $\nabla_{\tilde{\mathbf{x}}}\log p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}_0) = (\mathbf{x}_0 - \tilde{\mathbf{x}})/\sigma^2 = -\boldsymbol\epsilon/\sigma$.
 
 <!--en:43f62f46-->
-- **Vincents Satz (2011):** Differenzieren von $p_\sigma(\tilde{\mathbf{x}}) = \int p(\mathbf{x}_0)p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}_0)\,d\mathbf{x}_0$ ergibt $\nabla_{\tilde{\mathbf{x}}}\log p_\sigma(\tilde{\mathbf{x}}) = \mathbb{E}[-\boldsymbol\epsilon/\sigma \mid \tilde{\mathbf{x}}]$. Durch Regression auf $-\boldsymbol\epsilon/\sigma$ erhalten wir also exakt $\nabla\log p_\sigma$.
+- **Vincents Satz (2011):** Differenzieren von $p_\sigma(\tilde{\mathbf{x}}) = \int p(\mathbf{x}_0)p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}_0)\,d\mathbf{x}_0$ ergibt $\nabla_{\tilde{\mathbf{x}}}\log p_\sigma(\tilde{\mathbf{x}}) = \mathbb{E}[-\boldsymbol\epsilon/\sigma \mid \tilde{\mathbf{x}}]$. Die Regression auf $-\boldsymbol\epsilon/\sigma$ liefert also exakt $\nabla\log p_\sigma$.
 
 <!--en:ea77baab-->
 ::: {.slide title="Tweedies Formel und die Umrechnung zwischen den Vorhersagen"}
@@ -364,7 +364,7 @@ In jedem zweidimensionalen Experiment dieses Kapitels vergleichen wir die erzeug
 [Äquivalenz von Entrauscher, Score und Rauschvorhersage]{.kicker}
 
 <!--en:2bbae4ac-->
-Der bedingte Score $(\mathbf{x}_0 - \tilde{\mathbf{x}})/\sigma^2$ ist eine affine Funktion von $\mathbf{x}_0$ bei festem $\tilde{\mathbf{x}}$. Bilden wir die bedingten Erwartungswerte, ergibt sich **Tweedies Formel**:
+Der bedingte Score $(\mathbf{x}_0 - \tilde{\mathbf{x}})/\sigma^2$ ist eine affine Funktion von $\mathbf{x}_0$ bei festem $\tilde{\mathbf{x}}$. Übergang zum bedingten Erwartungswert liefert **Tweedies Formel**:
 
 <!--en:6be1e3a0-->
 - **Geometrische Deutung:** Der optimale Entrauscher macht einen deterministischen Schritt der Schrittweite $\sigma^2$ in Richtung des Scores der geglätteten Dichte $p_\sigma$.
@@ -392,7 +392,7 @@ Der bedingte Score $(\mathbf{x}_0 - \tilde{\mathbf{x}})/\sigma^2$ ist eine affin
 [Empirische Überprüfung]{.kicker}
 
 <!--en:336b9541-->
-Wir trainieren ein MLP mit 2 versteckten Schichten (`TimeMLP(128, 2)`) auf $J_{\mathrm{DSM}}$ bei $\sigma = 0.3$ für $2{,}000$ Adam-Schritte und prüfen Tweedies Formel an $20{,}000$ neuen Testpunkten:
+Training eines MLPs mit 2 versteckten Schichten (`TimeMLP(128, 2)`) auf $J_{\mathrm{DSM}}$ bei $\sigma = 0.3$ über $2{,}000$ Adam-Schritte und Prüfung von Tweedies Formel an $20{,}000$ neuen Testpunkten:
 
 <!--en:ab343583-->
 **Verborgene Größe des Score-Fehlers:** Der mittlere quadratische Entrauschungsfehler übersteigt den des exakten A-posteriori-Mittelwerts um $\mathbb{E}\|\sigma^2(\hat{\mathbf{s}} - \nabla \log p_\sigma)\|^2 = \sigma^4\,\mathbb{E}\|\hat{\mathbf{s}} - \nabla \log p_\sigma\|^2$. Da $\sigma^4 = 0.0081$ gilt, verbirgt eine geringe Fehlerdifferenz von $0.001$ bei der Entrauschung einen **Score-Fehler von $0.06$ in der Fisher-Divergenz**.
@@ -407,14 +407,14 @@ Wir trainieren ein MLP mit 2 versteckten Schichten (`TimeMLP(128, 2)`) auf $J_{\
 Ein energiebasiertes Modell (EBM) definiert eine Dichte $p_{\boldsymbol\theta}(\mathbf{x}) = \exp(-E_{\boldsymbol\theta}(\mathbf{x})) / Z_{\boldsymbol\theta}$ über ein Netz mit skalarer Ausgabe $E_{\boldsymbol\theta}(\mathbf{x})$:
 
 <!--en:9488f6b3-->
-- **Schwer berechenbare Normierungskonstante $Z_{\boldsymbol\theta}$:** Damit die gesamte Wahrscheinlichkeitsmasse $1$ beträgt, müssen wir über ganz $\mathbb{R}^d$ integrieren:
+- **Schwer berechenbare Normierungskonstante $Z_{\boldsymbol\theta}$:** Damit die gesamte Wahrscheinlichkeitsmasse $1$ beträgt, ist eine Integration über ganz $\mathbb{R}^d$ erforderlich:
   $$Z_{\boldsymbol\theta} = \int \exp(-E_{\boldsymbol\theta}(\mathbf{x}))\,d\mathbf{x}$$
 
 <!--en:6e5b0f41-->
-- **Aufwendige Likelihood-Gradienten:** Zum Maximieren von $\log p_{\boldsymbol\theta}(\mathbf{x})$ brauchen wir $\nabla_{\boldsymbol\theta} \log Z_{\boldsymbol\theta} = -\mathbb{E}_{p_{\boldsymbol\theta}}[\nabla_{\boldsymbol\theta} E_{\boldsymbol\theta}]$. Das erfordert bei jedem Gradientenschritt aufwendiges MCMC-Sampling.
+- **Aufwendige Likelihood-Gradienten:** Das Maximieren von $\log p_{\boldsymbol\theta}(\mathbf{x})$ benötigt $\nabla_{\boldsymbol\theta} \log Z_{\boldsymbol\theta} = -\mathbb{E}_{p_{\boldsymbol\theta}}[\nabla_{\boldsymbol\theta} E_{\boldsymbol\theta}]$. Das erfordert bei jedem Gradientenschritt aufwendiges MCMC-Sampling.
 
 <!--en:0617697d-->
-- **Invarianz des Scores:** Differenzieren wir $\log p_{\boldsymbol\theta}(\mathbf{x})$ nach $\mathbf{x}$, fällt $\log Z_{\boldsymbol\theta}$ vollständig weg. Es gilt $\nabla_{\mathbf{x}} \log p_{\boldsymbol\theta}(\mathbf{x}) = -\nabla_{\mathbf{x}} E_{\boldsymbol\theta}(\mathbf{x})$.
+- **Invarianz des Scores:** Beim Differenzieren von $\log p_{\boldsymbol\theta}(\mathbf{x})$ nach $\mathbf{x}$ fällt $\log Z_{\boldsymbol\theta}$ vollständig weg. Es gilt $\nabla_{\mathbf{x}} \log p_{\boldsymbol\theta}(\mathbf{x}) = -\nabla_{\mathbf{x}} E_{\boldsymbol\theta}(\mathbf{x})$.
 
 <!--en:0eefbf5a-->
 ::: {.slide title="Drei Zielfunktionen für Score-Matching im Vergleich"}
@@ -462,7 +462,7 @@ Ein energiebasiertes Modell (EBM) definiert eine Dichte $p_{\boldsymbol\theta}(\
 [Empirischer Vergleich von Verzerrung und Varianz]{.kicker}
 
 <!--en:a7878d09-->
-Wir trainieren `TimeMLP`-Modelle bei sieben Rauschpegeln $\sigma \in [0.05, 1.0]$ und bestimmen ihre Fisher-Divergenz zum unverrauschten Score $\nabla \log p$. Es ergibt sich die typische U-Kurve:
+Das Training von `TimeMLP`-Modellen bei sieben Rauschpegeln $\sigma \in [0.05, 1.0]$ und die Auswertung ihrer Fisher-Divergenz zum unverrauschten Score $\nabla \log p$ zeigen die typische U-Kurve:
 
 <!--en:8d45cc92-->
 - **Verzerrung dominiert ($\sigma \ge 0.5$):** In beiden Trainingsläufen mit unterschiedlichen Zufallsstartwerten weicht der Fehler um höchstens etwa $0.1$ von der theoretischen Kurve für die Verzerrung durch Glättung ab. Das Netz lernt $\nabla \log p_\sigma$ genau, doch es gilt $p_\sigma \neq p$.
@@ -480,10 +480,10 @@ Wir trainieren `TimeMLP`-Modelle bei sieben Rauschpegeln $\sigma \in [0.05, 1.0]
 [Strukturelle Grenze lokaler Scores]{.kicker}
 
 <!--en:9e937740-->
-Wir vergleichen die wahre Mischung $\pi = (0.5, 0.3, 0.2)$ mit einer gleich gewichteten Mischung $\pi_{\textrm{eq}} = (1/3, 1/3, 1/3)$ durch zweidimensionale numerische Quadratur auf einem $721 \times 721$-Gitter:
+Vergleich der wahren Mischung $\pi = (0.5, 0.3, 0.2)$ mit einer gleich gewichteten Mischung $\pi_{\textrm{eq}} = (1/3, 1/3, 1/3)$ durch zweidimensionale numerische Quadratur auf einem $721 \times 721$-Gitter:
 
 <!--en:7cee7047-->
-- **Vier Größenordnungen unter dem Fehler des Netzes:** Bei $\sigma = 0$ beträgt die KL-Divergenz $0.069$ Nat, die Fisher-Divergenz jedoch nur **$1.5 \times 10^{-5}$** (gegenüber $\ge 0.15$ für unser bestes trainiertes MLP).
+- **Vier Größenordnungen unter dem Fehler des Netzes:** Bei $\sigma = 0$ beträgt die KL-Divergenz $0.069$ Nat, die Fisher-Divergenz jedoch nur **$1.5 \times 10^{-5}$** (gegenüber $\ge 0.15$ für das beste trainierte MLP).
 
 <!--en:d594db06-->
 - **Grund:** Nahe jedem Modus $k$ ist $\nabla \log p(\mathbf{x}) \approx (\boldsymbol\mu_k - \mathbf{x})/s^2$ unabhängig von $\pi_k$. Die Scores unterscheiden sich nur in den leeren Tälern, wo $p(\mathbf{x}) \approx 0$ gilt.
@@ -507,7 +507,7 @@ Wir vergleichen die wahre Mischung $\pi = (0.5, 0.3, 0.2)$ mit einer gleich gewi
 [Empirischer Test der Durchmischung]{.kicker}
 
 <!--en:d876b96e-->
-Wir starten $2{,}000$ Ketten aus $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$ ($\approx 1/3$ je Modus) und führen auf fünf Score-Feldern je $2{,}000$ Langevin-Schritte aus ($h = 0.05$):
+Für $2{,}000$ Ketten mit Start aus $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$ ($\approx 1/3$ je Modus) laufen auf fünf Score-Feldern je $2{,}000$ Langevin-Schritte ($h = 0.05$):
 
 <!--en:1e99b2d4-->
 ::: {.slide title="Warum Sampling bei festem Rauschpegel scheitert"}
@@ -531,7 +531,7 @@ Wir starten $2{,}000$ Ketten aus $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$ ($\appro
 [Anwendung auf Kleidungsbilder in 784 Dimensionen]{.kicker}
 
 <!--en:ebefc0d0-->
-- **Linearer Unterraum und gekrümmte Mannigfaltigkeit ($\sigma = 0.5$ auf Fashion-MNIST):** Das optimale $784 \times 784$-Wiener-Filter schrumpft jede PCA-Komponente um den Faktor $\lambda_i/(\lambda_i + \sigma^2)$ ($\textrm{MSE} = 0.045$). Unser konvolutionäres Netz mit 4 Schichten projiziert auf die nichtlineare Mannigfaltigkeit der Kleidungsbilder ($\textrm{MSE} \approx 0.031$, um mehr als 20 Standardfehler niedriger).
+- **Linearer Unterraum und gekrümmte Mannigfaltigkeit ($\sigma = 0.5$ auf Fashion-MNIST):** Das optimale $784 \times 784$-Wiener-Filter schrumpft jede PCA-Komponente um den Faktor $\lambda_i/(\lambda_i + \sigma^2)$ ($\textrm{MSE} = 0.045$). Das konvolutionäre Netz mit 4 Schichten projiziert auf die nichtlineare Mannigfaltigkeit der Kleidungsbilder ($\textrm{MSE} \approx 0.031$, um mehr als 20 Standardfehler niedriger).
 
 <!--en:eaa50c97-->
 - **Grenzen der Generierung durch einen Entrauschungsschritt:** Bei starkem Rauschen mittelt $\mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}]$ über alle passenden Kleidungsstücke. Das Ergebnis ist unscharf.
@@ -540,7 +540,7 @@ Wir starten $2{,}000$ Ketten aus $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$ ($\appro
 ::: {.slide title="Verständnisfragen zu Tweedies Formel und den Rauschpegeln"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:8e1c2299-->
 Überprüfen Sie Ihre Intuition anhand dreier grundlegender Aufgaben zum Score-Matching:
@@ -576,7 +576,7 @@ Wir starten $2{,}000$ Ketten aus $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$ ($\appro
 | Begriff oder Verfahren | Mathematische Form | Verhalten und Aufwand | Rolle in generativen Diffusionsmodellen |
 
 <!--en:70b09eb8-->
-| **Optimaler Entrauscher bei quadratischem Fehler** | $D^\star(\tilde{\mathbf{x}}) = \mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}]$ | A-posteriori-Mittel über unverrauschte Punkte | Ersetzt das adversarielle Spiel durch direkte Regression |
+| **Optimaler Entrauscher bei quadratischem Fehler** | $D^\star(\tilde{\mathbf{x}}) = \mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}]$ | A-posteriori-Mittel über unverrauschte Punkte | Ersetzt das adversariale Spiel durch direkte Regression |
 
 <!--en:d2f73785-->
 | **Denoising-Score-Matching** | $\frac{1}{2}\mathbb{E}\big[\|\mathbf{s}_{\boldsymbol\theta}(\mathbf{x}_0 + \sigma\boldsymbol\epsilon) + \boldsymbol\epsilon/\sigma\|^2\big]$ | Rückwärtsdurchlauf mit Aufwand $O(1)$, ohne $Z_{\boldsymbol\theta}$ oder Spur der Jacobi-Matrix | Lernt den marginalen Score der geglätteten Dichte $\nabla \log p_\sigma(\tilde{\mathbf{x}})$ |

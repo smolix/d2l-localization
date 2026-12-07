@@ -5,7 +5,7 @@
 Die Agenten aus :numref:`sec_deeprl` und :numref:`sec_actorcritic` sammeln acht Episoden, machen einen Gradientenschritt und verwerfen den Batch. Sobald der Agent den Stab gut im Gleichgewicht hält, liefern diese acht Episoden viertausend Schritte Erfahrung. All diese Erfahrung fließt in ein einziges Update ein. Zudem ist der Schritt unbeschränkt. Ein großes Update kann die Strategie (policy) beliebig stark verändern. Den nächsten Batch sammelt der Agent dann mit der so entstandenen Strategie. Können wir mit einem Batch mehrere Schritte machen, und wie weit dürfen sie gehen?
 
 <!--en:c14d7554-->
-Die Antwort beginnt mit einer Eigenschaft der Parameter. Je nach Ausgangspunkt lässt dieselbe Parameteränderung das Verhalten einer Strategie fast unverändert oder verändert es vollständig. Die Schrittweite im Parameterraum kontrolliert also die entscheidende Größe nicht, nämlich die Verhaltensänderung. John Schulman und seine Kollegen setzten 2015 direkt an dieser Änderung an. Trust Region Policy Optimization (TRPO) begrenzt die Divergenz zwischen der alten und der neuen Aktionsverteilung in den besuchten Zuständen. Grundlage ist ein Satz darüber, welche Verbesserung ein solcher Schritt garantiert :cite:`Schulman.Levine.Abbeel.ea.2015`. Zwei Jahre später ersetzte Proximal Policy Optimierung (PPO) die Nebenbedingung durch eine Zielfunktion mit Clipping, die sich mit jedem gradientenbasierten Optimierer optimieren lässt :cite:`Schulman.Wolski.Dhariwal.ea.2017`. PPO wurde zum Standardverfahren für Strategiegradienten, von simulierten Robotern bis zum Fine-Tuning von Sprachmodellen anhand menschlicher Rückmeldungen :cite:`ouyang2022training`.
+Die Antwort beginnt mit einer Eigenschaft der Parameter. Je nach Ausgangspunkt lässt dieselbe Parameteränderung das Verhalten einer Strategie fast unverändert oder verändert es vollständig. Die Schrittweite im Parameterraum steuert also die entscheidende Größe nicht, nämlich die Verhaltensänderung. John Schulman und seine Kollegen setzten 2015 direkt an dieser Änderung an. Trust Region Policy Optimization (TRPO) begrenzt die Divergenz zwischen der alten und der neuen Aktionsverteilung in den besuchten Zuständen. Grundlage ist eine Proposition darüber, welche Verbesserung ein solcher Schritt garantiert :cite:`Schulman.Levine.Abbeel.ea.2015`. Zwei Jahre später ersetzte Proximal Policy Optimierung (PPO) die Nebenbedingung durch eine Zielfunktion mit Clipping, die sich mit jedem gradientenbasierten Optimierer optimieren lässt :cite:`Schulman.Wolski.Dhariwal.ea.2017`. PPO wurde zum Standard unter den Policy-Gradient-Verfahren, von simulierten Robotern bis zum Fine-Tuning von Sprachmodellen anhand menschlicher Rückmeldungen :cite:`ouyang2022training`.
 
 <!--en:4bd21aa9-->
 In diesem Abschnitt leiten wir beide Verfahren her. Eine Strategie mit zwei Aktionen zeigt, weshalb der Abstand im Parameterraum die falsche Größe ist. Durch einen Maßwechsel können wir eine neue Strategie anhand eines Batchs der alten Strategie exakt bewerten. Allerdings wächst die Varianz mit der Episodenlänge. Behalten wir pro Schritt nur ein Verhältnis bei, wird die Wiederverwendung praktikabel. Ein kurzes Lemma zeigt, was diese Näherung auslässt. TRPO begrenzt den Fehler, PPO setzt dafür Clipping ein. An CartPole messen wir dann, wie viele Umgebungsschritte die Wiederverwendung spart, was ohne Clipping schiefgeht und welche Kennzahlen beim Training einer Strategie aufschlussreich sind.
@@ -80,10 +80,10 @@ Der Code mittelt über Schritte statt über Trajektorien. Dadurch bezieht sich d
 ### Das Lemma zur Ertragsdifferenz
 
 <!--en:34b34a38-->
-Die Ersatzzielfunktion bewertet die Aktionen der neuen Strategie in den Zuständen der alten Strategie. Um zu sehen, was sich dadurch ändert, vergleichen wir die beiden Erträge exakt. Mit $A^{\textrm{old}}(s,a)=Q^{\pi_{\theta_{\textrm{old}}}}(s,a)-V^{\pi_{\theta_{\textrm{old}}}}(s)$ bezeichnen wir den Vorteil unter der alten Strategie. Er gibt an, um wie viel die Aktion $a$ im Zustand $s$ besser ist als der Durchschnitt der alten Strategie, wenn der Agent anschließend der alten Strategie folgt. Das folgende Lemma gilt für Episoden, die in einem Endzustand enden, und für fortlaufende Aufgaben mit $\gamma < 1$. Wie in :numref:`sec_deeprl` verwenden unsere CartPole-Läufe an der Zeitgrenze von 500 Schritten den geschätzten Folgewert. Sie optimieren also die Zielfunktion für die fortlaufende Aufgabe.
+Die Ersatzzielfunktion bewertet die Aktionen der neuen Strategie in den Zuständen der alten Strategie. Um zu sehen, was sich dadurch ändert, vergleichen wir die beiden Erträge exakt. Mit $A^{\textrm{old}}(s,a)=Q^{\pi_{\theta_{\textrm{old}}}}(s,a)-V^{\pi_{\theta_{\textrm{old}}}}(s)$ bezeichnen wir den Vorteil unter der alten Strategie. Er gibt an, um wie viel die Aktion $a$ im Zustand $s$ besser ist als das Mittel unter der alten Strategie, wenn der Agent anschließend der alten Strategie folgt. Das folgende Lemma gilt für Episoden, die in einem Endzustand enden, und für fortlaufende Aufgaben mit $\gamma < 1$. Wie in :numref:`sec_deeprl` verwenden unsere CartPole-Läufe an der Zeitgrenze von 500 Schritten den geschätzten Folgewert. Sie optimieren also die Zielfunktion für die fortlaufende Aufgabe.
 
 <!--en:5b04c238-->
-**Satz** (Lemma zur Ertragsdifferenz, :citet:`Kakade.Langford.2002`).
+**Proposition** (Lemma zur Ertragsdifferenz, :citet:`Kakade.Langford.2002`).
 
 <!--en:bd822cb5-->
 **Beweis.** Schreiben wir $V$ für $V^{\pi_{\theta_{\textrm{old}}}}$. Entlang jeder Trajektorie ist $\sum_t \gamma^t \big( r_t + \gamma V(s_{t+1}) - V(s_t) \big)$ eine Teleskopsumme. Die inneren $V$-Terme heben sich paarweise auf. Der letzte ist in einem Endzustand null oder geht für $t \to \infty$ gegen null, sofern $\gamma < 1$ gilt. Es bleibt $R(\tau) - V(s_0)$. Bilden wir nun die Erwartungswerte unter $\tau \sim P(\cdot;\, \theta)$. Bei gegebenem $(s_t, a_t)$ ist der Erwartungswert von $r_t + \gamma V(s_{t+1})$ über den Folgezustand nach der Bellman-Gleichung der alten Strategie gleich $Q^{\pi_{\theta_{\textrm{old}}}}(s_t, a_t)$. Der Term für Schritt $t$ wird also zu $\gamma^t\, \mathbb{E}\big[ A^{\textrm{old}}(s_t, a_t) \big]$. Auf der anderen Seite gilt $\mathbb{E}[R(\tau)] = J(\theta)$. Außerdem gilt $\mathbb{E}[V(s_0)] = J(\theta_{\textrm{old}})$, weil beide Strategien $s_0$ aus derselben Anfangsverteilung ziehen. $\blacksquare$
@@ -104,16 +104,16 @@ Ersetzen wir die Zustandsbelegung im letzten Ausdruck, erhalten wir die Ersatzzi
 deren Schätzung anhand der Stichprobe $\hat{L}$ ist, wenn wir den Faktor $\gamma^t$ weglassen. Da der Vorteil unter der alten Strategie in jedem Zustand im Mittel null ist, gilt $\bar{L}(\theta_{\textrm{old}}) = 0$. Wie weit darf sich $\theta$ ändern, bevor $\bar{L}$ die Verbesserung nicht mehr zuverlässig vorhersagt? Die Antwort gibt eine Schranke, die von der größten Änderung der Aktionsverteilung über alle Zustände abhängt.
 
 <!--en:a20fa4d2-->
-**Satz** (:citet:`Kakade.Langford.2002,Schulman.Levine.Abbeel.ea.2015`). *Für $\gamma < 1$ und $A_{\max} = \max_{s, a} \lvert A^{\textrm{old}}(s, a) \rvert$ gilt*
+**Proposition** (:citet:`Kakade.Langford.2002,Schulman.Levine.Abbeel.ea.2015`). *Für $\gamma < 1$ und $A_{\max} = \max_{s, a} \lvert A^{\textrm{old}}(s, a) \rvert$ gilt*
 
 <!--en:0fc7cfe6-->
-Die Ersatzzielfunktion stimmt bis auf einen Strafterm, der proportional zur größten Kullback-Leibler-Divergenz zwischen alter und neuer Aktionsverteilung über alle Zustände ist. In :exref:`ex_ppo-monotonic-bound` leiten wir die Schranke her, indem wir beide Strategien mit gekoppelten Aktionen parallel ausführen. Beide Seiten der Ungleichung haben den Wert $J(\theta_{\textrm{old}})$ bei $\theta = \theta_{\textrm{old}}$. Jeder Schritt, der die rechte Seite erhöht, erhöht also auch den tatsächlichen Ertrag. Maximieren wir die untere Schranke, verbessert sich der Ertrag monoton. Für die direkte Anwendung ist die Konstante zu groß. Bei $\gamma = 0.99$ beträgt sie das $4 \cdot 0.99 / 0.01^2 \approx 40{,}000$-Fache von $A_{\max}$. Deshalb garantiert die Schranke nur für winzige Schritte eine Verbesserung.
+Die Ersatzzielfunktion stimmt bis auf einen Strafterm, der proportional zur größten Kullback-Leibler-Divergenz zwischen alter und neuer Aktionsverteilung über alle Zustände ist. In Übung :exref:`ex_ppo-monotonic-bound` leiten wir die Schranke her, indem wir beide Strategien mit gekoppelten Aktionen parallel ausführen. Beide Seiten der Ungleichung haben den Wert $J(\theta_{\textrm{old}})$ bei $\theta = \theta_{\textrm{old}}$. Jeder Schritt, der die rechte Seite erhöht, erhöht also auch den tatsächlichen Ertrag. Maximieren wir die untere Schranke, verbessert sich der Ertrag monoton. Für die direkte Anwendung ist die Konstante zu groß. Bei $\gamma = 0.99$ beträgt sie das $4 \cdot 0.99 / 0.01^2 \approx 40{,}000$-Fache von $A_{\max}$. Deshalb garantiert die Schranke nur für winzige Schritte eine Verbesserung.
 
 <!--en:0d569316-->
 TRPO behält die Form der Schranke bei und ersetzt ihre Bestandteile durch Größen, die sich aus einem Batch schätzen lassen. Es maximiert die geschätzte Ersatzzielfunktion unter einer Nebenbedingung, die ein Budget $\Delta_{\textrm{KL}}$ für die mittlere Divergenz über die Zustände des Batchs vorgibt:
 
 <!--en:eb80cf46-->
-Dabei tritt an die Stelle des Maximums über alle Zustände der Mittelwert und an die Stelle des konservativen Koeffizienten ein gewähltes Budget, meist $\Delta_{\textrm{KL}} = 0.01$. TRPO löst dieses Problem mit einem Verfahren zweiter Ordnung, das Sie in :exref:`ex_ppo-trpo` aus den Bausteinen dieses Abschnitts zusammensetzen. :numref:`fig_rl_trust_region` zeigt, warum die Nebenbedingung im Strategieraum formuliert ist.
+Dabei tritt an die Stelle des Maximums über alle Zustände der Mittelwert und an die Stelle des konservativen Koeffizienten ein gewähltes Budget, meist $\Delta_{\textrm{KL}} = 0.01$. TRPO löst dieses Problem mit einem Verfahren zweiter Ordnung, das Sie in Übung :exref:`ex_ppo-trpo` aus den Bausteinen dieses Abschnitts zusammensetzen. :numref:`fig_rl_trust_region` zeigt, warum die Nebenbedingung im Strategieraum formuliert ist.
 
 <!--en:31207e00-->
 ![Begrenzung eines Strategieupdates. Links berührt die Ersatzzielfunktion $L$ die tatsächliche Zielfunktion $J$ bei $\theta_{\textrm{old}}$ tangential, wird aber nach einer großen Strategieänderung ungenau. Der unbeschränkte Maximierer von $L$ senkt $J$ von $0.82$ auf $-0.38$. Der beste Punkt in der schattierten Trust-Region $D_{\textrm{KL}} \leq \Delta_{\textrm{KL}}$ (bei einem Parameter ein Intervall $\theta_{\textrm{old}} \pm \delta$) erhöht den Wert dagegen auf $1.52$. Rechts bildet die Näherung zweiter Ordnung $\frac{1}{2}\Delta\theta^\top F \Delta\theta \leq 0.02$ für die Divergenzbeschränkung einer Softmax-Strategie mit drei Aktionen eine Ellipse im Parameterraum. Dabei ist $F$ die Hesse-Matrix der Divergenz bei $\theta_{\textrm{old}}$. Zwei Parameterschritte mit gleicher euklidischer Länge ändern die Strategie mit Divergenzen von $0.009$ und $0.062$. Bei gleichem Parameterabstand ändert sich die Strategie in der einen Richtung also etwa siebenmal so stark wie in der anderen.](../img/mdl-rl-trust-region.svg)
@@ -164,10 +164,10 @@ Wir übergeben die Zielfunktion für eine einzelne Beobachtung als Funktion an d
 `ppo_epochs` füllt den Batch mit `d2l.padded` (:numref:`sec_utils`) auf die Länge seiner Gruppe auf. Die Hilfsfunktion liefert zugleich eine Maske für die echten Zeilen. `_ppo_step` lässt die aufgefüllten Zeilen bei jedem Mittelwert aus. So lässt sich derselbe kompilierte Schritt für Batches verschiedener Länge verwenden. Die Ersatzzielfunktion ist ein statisches Argument dieses Schritts. Daher wird er für jede der beiden Ersatzzielfunktionen einmal kompiliert. Die Kennzahlen bleiben bis zum Ende aller Durchläufe auf dem Gerät.
 
 <!--en:7545b5cc-->
-Wir verwenden die Akteur-Kritiker-Trainingsschleife aus :numref:`sec_actorcritic`. Den einzelnen Akteurschritt ersetzen wir durch `ppo_epochs` und berechnen die Vorteile vor den Durchläufen des Kritikers. Die Funktion `rollout` spielt acht Episoden und speichert sie in einem `Batch`. Dann berechnet die Schleife mit `Batch.gae` und dem aktuellen Kritiker die Vorteile und standardisiert sie mit `standardize` über den Batch. Außerdem ermittelt sie `logp_old` mit `log_prob_np`. Diese Funktion liefert $\log \pi(a \mid s)$ für die gegebenen Zustände und Aktionen als NumPy-Array. Als Nächstes macht der Kritiker seine Regressionsdurchläufe mit dem $\lambda$-Ertrag als Zielwert. Dazu verwendet er `Batch.lambda_return` aus :numref:`sec_actorcritic` und `fit_value` aus :numref:`sec_deeprl`. Zuletzt folgen die Durchläufe des Akteurs. Jedes Update liefert die Zahl der bisherigen Umgebungsschritte und den mittleren Ertrag des Batchs. Die Kennzahlen jedes Batchs kommen in eine vom Aufrufer übergebene Liste `diag`. Ihre drei Spalten heißen `CLIPPED`, `KL` und `ENTROPY`.
+Wir verwenden die Trainingsschleife für Akteur und Kritiker aus :numref:`sec_actorcritic`. Den einzelnen Akteurschritt ersetzen wir durch `ppo_epochs` und berechnen die Vorteile vor den Durchläufen des Kritikers. Die Funktion `rollout` spielt acht Episoden und speichert sie in einem `Batch`. Dann berechnet die Schleife mit `Batch.gae` und dem aktuellen Kritiker die Vorteile und standardisiert sie mit `standardize` über den Batch. Außerdem ermittelt sie `logp_old` mit `log_prob_np`. Diese Funktion liefert $\log \pi(a \mid s)$ für die gegebenen Zustände und Aktionen als NumPy-Array. Als Nächstes macht der Kritiker seine Regressionsdurchläufe mit dem $\lambda$-Ertrag als Zielwert. Dazu verwendet er `Batch.lambda_return` aus :numref:`sec_actorcritic` und `fit_value` aus :numref:`sec_deeprl`. Zuletzt folgen die Durchläufe des Akteurs. Jedes Update liefert die Zahl der bisherigen Umgebungsschritte und den mittleren Ertrag des Batchs. Die Kennzahlen jedes Batchs kommen in eine vom Aufrufer übergebene Liste `diag`. Ihre drei Spalten heißen `CLIPPED`, `KL` und `ENTROPY`.
 
 <!--en:41160d5f-->
-### Wie viele Umgebungsschritte spart die Wiederverwendung?
+### Wiederverwendung und Umgebungsschritte
 
 <!--en:6d439b61-->
 Wie viele Umgebungsschritte sparen wir durch die Wiederverwendung? Wir trainieren PPO mit Clipping mit einem, vier und zwanzig Durchläufen pro Batch und jeweils acht Zufallsstartwerten. Jeden Lauf beenden wir, sobald er 50 000 Umgebungsschritte verbraucht hat. Wir tragen den mittleren Ertrag jedes Batchs gegen die bisherige Schrittzahl auf. Bei einem einzigen Durchlauf ist jedes Verhältnis eins und das Clipping greift nie. Diese Variante ähnelt also der Versuchsreihe zu $\lambda$ aus :numref:`sec_actorcritic`. Hier verwenden wir einen Entropiebonus, begrenzen den Gradienten nicht und berechnen die Vorteile vor den Durchläufen des Kritikers. Wie dort bringt `d2l.on_grid` jeden Lauf auf ein gemeinsames Raster von Schrittzahlen. Für diese Läufe benötigen wir keine Kennzahlen und übergeben daher jeweils eine leere Liste.
@@ -200,16 +200,16 @@ Bei zwanzig Epochen und einer Lernrate von $10^{-2}$ erreicht jeder Lauf mit Cli
 Wie oft greift das Clipping? Bei jedem Update prüfen wir jede Beobachtung einmal pro Epoche. Die erste Epoche beginnt für jede Beobachtung mit $\rho_t=1$. Wir geben an, bei welchem Anteil aller Prüfungen über die Epochen das Verhältnis außerhalb des Bands liegt, und bestimmen denselben Anteil für die letzte Epoche jedes Batchs:
 
 <!--en:6abcccf9-->
-Bei Läufen mit Clipping liegt in beiden Fällen etwa eine von zwanzig Prüfungen außerhalb des Bands. Im Kontrollversuch ohne Clipping verlassen die Verhältnisse das Band mehrmals so häufig. In der letzten Epoche eines Batchs liegen sie häufiger außerhalb als im Durchschnitt, weil sie sich bei jedem Durchlauf ungehindert weiter entfernen können.
+Bei Läufen mit Clipping liegt in beiden Fällen etwa eine von zwanzig Prüfungen außerhalb des Bands. Im Kontrollversuch ohne Clipping verlassen die Verhältnisse das Band mehrmals so häufig. In der letzten Epoche eines Batchs liegen sie häufiger außerhalb als im Mittel, weil sie sich bei jedem Durchlauf ungehindert weiter entfernen können.
 
 <!--en:b26fa1a6-->
 ### Kennzahlen für das Training
 
 <!--en:3da49be1-->
-In :numref:`sec_deeprl` haben wir gesehen, dass der Wert des Strategiegradienten-Verlusts nichts über den Fortschritt aussagt. Er bleibt nahe null, während der Ertrag von 20 auf 500 steigt. Aufschlussreich sind Messgrößen für das Update selbst. In `diag` liegen sie bereits für jeden Versuch, jeden Zufallsstartwert, jedes Update und jede Epoche vor. Zunächst mitteln wir über die Updates und betrachten die zwanzig Epochen innerhalb eines Batchs:
+In :numref:`sec_deeprl` haben wir gesehen, dass der Wert des Policy-Gradient-Verlusts nichts über den Fortschritt aussagt. Er bleibt nahe null, während der Ertrag von 20 auf 500 steigt. Aufschlussreich sind Messgrößen für das Update selbst. In `diag` liegen sie bereits für jeden Versuch, jeden Zufallsstartwert, jedes Update und jede Epoche vor. Zunächst mitteln wir über die Updates und betrachten die zwanzig Epochen innerhalb eines Batchs:
 
 <!--en:dbdf75bd-->
-In der ersten Epoche eines Batchs ist jedes Verhältnis eins. Der Anteil außerhalb des Bands ist daher genau null. Er steigt bis etwa zur fünften oder sechsten Epoche auf seinen Höchstwert und sinkt bis zur zwanzigsten wieder auf etwa die Hälfte. Der Rückgang ergibt sich aus der einseitigen Wirkung des Minimums. Verlässt das Verhältnis einer Beobachtung das Band auf der ungünstigen Seite, bleibt der Gradient ihres unbegrenzten Terms erhalten und zieht das Verhältnis zurück. Jenseits der günstigen Grenze ist der Gradient der Beobachtung hingegen null, und ihr Verhältnis bleibt, wo es ist. Die geschätzte KL-Divergenz verläuft ähnlich und ist etwa zehnmal kleiner. Die Codezelle gibt ihren Höchstwert aus. Ohne Clipping wächst die Divergenz mit jedem Durchlauf weiter. In der letzten Epoche eines Batchs ist sie typischerweise mehrere Dutzend Mal so groß wie im Lauf mit Clipping.
+In der ersten Epoche eines Batchs ist jedes Verhältnis eins. Der Anteil außerhalb des Bands ist daher genau null. Er steigt bis etwa zur fünften oder sechsten Epoche auf seinen Höchstwert und sinkt bis zur zwanzigsten wieder auf etwa die Hälfte. Der Rückgang ergibt sich aus der einseitigen Wirkung des Minimums. Verlässt das Verhältnis einer Beobachtung das Band auf der ungünstigen Seite, bleibt der Gradient ihres unbegrenzten Terms erhalten und zieht das Verhältnis zurück. Jenseits der günstigen Grenze ist der Gradient der Beobachtung hingegen null, und ihr Verhältnis bleibt, wo es ist. Die Kurve der geschätzten KL-Divergenz hat dieselbe Form und ist etwa zehnmal kleiner. Die Codezelle gibt ihren Höchstwert aus. Ohne Clipping wächst die Divergenz mit jedem Durchlauf weiter. In der letzten Epoche eines Batchs ist sie meist mehrere Dutzend Mal so groß wie im Lauf mit Clipping.
 
 <!--en:262361be-->
 Über die Updates hinweg zeigt die Entropie der Strategien mit Clipping, wie entschieden sie ihre Aktionen wählen:
@@ -245,7 +245,7 @@ Wählt ein mit Clipping trainierter Agent schließlich stets die wahrscheinlichs
 Unsere Schleife spielt ganze Episoden in einer Umgebung und nutzt bei jedem Durchlauf den gesamten Batch. Produktivimplementierungen wie `cleanrl/ppo.py` :cite:`Huang.Dossa.Ye.ea.2022` führen $N$ Kopien der Umgebung parallel über einen festen Horizont $T$ aus. So entsteht ein Rechteck aus $N\times T$ Übergängen. Am Rand des Rechtecks schneiden sie jede noch laufende Episode ab. An dieser Schnittstelle liefert der Kritiker den Wert der nicht aufgezeichneten Zukunft, wie beim Bootstrap-Verfahren an der CartPole-Zeitgrenze in :numref:`sec_deeprl`. Wir sammeln mit dem trainierten Agenten ein solches Rechteck aus acht Umgebungen und 32 Schritten:
 
 <!--en:59b6352b-->
-Der trainierte Agent hält den Stab alle 32 Schritte im Gleichgewicht. Alle acht Trajektorien enden daher an der Schnittstelle. Ihre Werte liegen nahe $1/(1-\gamma)=100$, dem diskontierten Wert für unbegrenzt langes Balancieren. Ohne den geschätzten Folgewert würde GAE jede Schnittstelle wie einen Sturz behandeln und den letzten Aktionen davor große negative Vorteile zuweisen. Die Vektorumgebungen von Gymnasium starten nach einer abgeschlossenen Episode selbstständig neu. Der Schritt nach dem Ende einer Episode ignoriert die Aktion und liefert die erste Beobachtung einer neuen Episode mit Belohnung null. Implementierungen schließen diesen Schritt daher mit einer Maske aus der Berechnung der Vorteile und des Verlusts aus. Schließlich mischt der Produktivcode die Übergänge des Rechtecks und teilt sie in Minibatches auf, über die er einige Epochen durchläuft, typischerweise vier. Jedes Verhältnis wird dann viermal statt zwanzigmal geprüft. Die kleineren Schritte benötigen weniger Speicher und bringen zusätzliches Gradientenrauschen mit sich. In :exref:`ex_ppo-standard-recipe` bauen Sie diese Schleife auf.
+Der trainierte Agent hält den Stab alle 32 Schritte im Gleichgewicht. Alle acht Trajektorien enden daher an der Schnittstelle. Ihre Werte liegen nahe $1/(1-\gamma)=100$, dem diskontierten Wert für unbegrenzt langes Balancieren. Ohne den geschätzten Folgewert würde GAE jede Schnittstelle wie einen Sturz behandeln und den letzten Aktionen davor große negative Vorteile zuweisen. Die Vektorumgebungen von Gymnasium starten nach einer abgeschlossenen Episode selbstständig neu. Der Schritt nach dem Ende einer Episode ignoriert die Aktion und liefert die erste Beobachtung einer neuen Episode mit Belohnung null. Implementierungen schließen diesen Schritt daher mit einer Maske aus der Berechnung der Vorteile und des Verlusts aus. Schließlich mischt der Produktivcode die Übergänge des Rechtecks und teilt sie in Minibatches auf, über die er einige Epochen durchläuft, üblicherweise vier. Jedes Verhältnis wird dann viermal statt zwanzigmal geprüft. Die kleineren Schritte benötigen weniger Speicher und bringen zusätzliches Gradientenrauschen mit sich. In Übung :exref:`ex_ppo-standard-recipe` bauen Sie diese Schleife auf.
 
 <!--en:51d036ab-->
 Die vektorisierte Datenerhebung ändert auch die Kosten einer Beobachtung. In diesem Kapitel zählen wir Umgebungsschritte, denn bei einem Roboterarm ist jeder Schritt real. Ein Physiksimulator auf der GPU bewegt Tausende Kopien eines Roboters gleichzeitig um einen Schritt :cite:`Makoviychuk.Wawrzyniak.Guo.ea.2021`. Damit liegt ein Rechteck mit Tausenden Umgebungen in einem Sekundenbruchteil vor. Für die Kosten zählt dann die tatsächlich verstrichene Zeit. PPO eignet sich dafür, weil ein sehr großer Batch jedes der wenigen Updates genau macht. Um die Strategie auf die reale Maschine übertragen zu können, variieren wir die Parameter des Simulators nach dem Zufallsprinzip. Mit dieser *Domänenrandomisierung* (domain randomization) :cite:`Tobin.Fong.Ray.ea.2017` lernen Roboter mit Beinen in wenigen Minuten Training das Gehen :cite:`Rudin.Hoeller.Reist.ea.2022`. Deshalb ist PPO dort weiterhin das Standardverfahren, obwohl die Verfahren der folgenden Abschnitte weit weniger Schritte benötigen. Diese haben den Vorteil, wenn die Schritte real sind.
@@ -280,7 +280,7 @@ Ein On-Policy-Batch mit Tausenden von Umgebungsschritten sollte mehr als einen G
 <!--en:2acf163f-->
 1. **Was die Kennzahlen schätzen.** ● Wählen Sie einen festen Zustand $s$, ziehen Sie $a \sim \pi_{\theta_{\textrm{old}}}(\cdot \mid s)$ und setzen Sie $\rho = \pi_\theta(a \mid s) / \pi_{\theta_{\textrm{old}}}(a \mid s)$.
     1. Für die geschätzte KL-Divergenz mittelt `ppo_epochs` die Größe $k_1 = -\log \rho$ über den Batch. Zeigen Sie, dass $\mathbb{E}[k_1] = D_{\textrm{KL}}\big(\pi_{\theta_{\textrm{old}}}(\cdot \mid s) \Vert \pi_\theta(\cdot \mid s)\big)$ gilt. Zeigen Sie dann, dass $k_3 = (\rho - 1) - \log \rho$ denselben Erwartungswert hat und für jede Beobachtung nichtnegativ ist. Entwickeln Sie beide Schätzer bis zur zweiten Ordnung in $\rho - 1$. Warum hat $k_3$ eine wesentlich kleinere Varianz als $k_1$, wenn sich die Strategie nur wenig ändert? `cleanrl/ppo.py` protokolliert beide.
-    1. In :exref:`ex_ppo-exploding-product`b verwenden wir den Grenzwert $n / \mathbb{E}[w^2]$ der effektiven Stichprobengröße für $n$ unabhängige Gewichte $w$ mit $\mathbb{E}[w] = 1$. Leiten Sie diesen Grenzwert mit dem Gesetz der großen Zahlen her. Zeigen Sie dann, dass $\mathbb{E}[\rho^2] = 1 + \chi^2$ gilt. Damit nähert sich die effektive Stichprobengröße der Gewichte $\rho$ geteilt durch $n$ dem Wert $1 / (1 + \chi^2)$, wobei
+    1. In Übung :exref:`ex_ppo-exploding-product`b verwenden wir den Grenzwert $n / \mathbb{E}[w^2]$ der effektiven Stichprobengröße für $n$ unabhängige Gewichte $w$ mit $\mathbb{E}[w] = 1$. Leiten Sie diesen Grenzwert mit dem Gesetz der großen Zahlen her. Zeigen Sie dann, dass $\mathbb{E}[\rho^2] = 1 + \chi^2$ gilt. Damit nähert sich die effektive Stichprobengröße der Gewichte $\rho$ geteilt durch $n$ dem Wert $1 / (1 + \chi^2)$, wobei
 
        $$\chi^2 = \sum_a \frac{\big(\pi_\theta(a \mid s) - \pi_{\theta_{\textrm{old}}}(a \mid s)\big)^2}{\pi_{\theta_{\textrm{old}}}(a \mid s)}.$$
 
@@ -329,7 +329,7 @@ Ein On-Policy-Batch mit Tausenden von Umgebungsschritten sollte mehr als einen G
    :exlabel:`ex_ppo-trpo`
 
 <!--en:fe4caa17-->
-[Diskussionen](https://d2l.discourse.group/t/36802)
+[Diskussion](https://d2l.discourse.group/t/36802)
 
 <!--en:345d6ff1-->
 Trust-Regionen und Proximal Policy Optimierung<br>**Parameterabstand und Strategieabstand · Importance-Sampling · Lemma zur Ertragsdifferenz · TRPO · PPO-Clipping · Batchdiagnostik**
@@ -353,7 +353,7 @@ Trust-Regionen und Proximal Policy Optimierung<br>**Parameterabstand und Strateg
 [Geometrie des Strategieraums]{.kicker}
 
 <!--en:a48e41d5-->
-- Betrachten wir eine Bernoulli-Strategie $\pi_\theta(a{=}1) = \sigma(\theta) = (1 + e^{-\theta})^{-1}$ mit einem Parameter und zwei gleich großen Parameterschritten $\Delta \theta = 2$ (Achiam, 2017):
+- Bernoulli-Strategie $\pi_\theta(a{=}1) = \sigma(\theta) = (1 + e^{-\theta})^{-1}$ mit 1 Parameter unter zwei gleich großen Parameterschritten $\Delta \theta = 2$ (Achiam, 2017):
   - Bei $\theta = 0$ (Steigung $\sigma'(0) = 0.25$) macht $\pi(a{=}1)$ einen Sprung: **$0.50 \to 0.88$**.
   - Bei $\theta = 6$ (Steigung $\sigma'(6) \approx 0.0025$) ändert sich $\pi(a{=}1)$ kaum: **$0.9975 \to 0.9997$**.
 
@@ -388,10 +388,10 @@ Trust-Regionen und Proximal Policy Optimierung<br>**Parameterabstand und Strateg
 [Lokale Näherung]{.kicker}
 
 <!--en:303a02e5-->
-Um das exponentielle Wachstum mit dem Horizont zu vermeiden, lassen wir das Produkt $\rho_0 \cdots \rho_{t-1}$ der früheren Schritte weg (es korrigiert die Zustandsverteilung zum Zeitpunkt $t$). Wir behalten nur das **Wahrscheinlichkeitsverhältnis des einzelnen Schritts** $\rho_t(\theta)$ bei:
+Um das exponentielle Wachstum mit dem Horizont zu vermeiden, entfällt das Produkt $\rho_0 \cdots \rho_{t-1}$ der früheren Schritte (es korrigiert die Zustandsverteilung zum Zeitpunkt $t$). Es bleibt nur das **Wahrscheinlichkeitsverhältnis des einzelnen Schritts** $\rho_t(\theta)$:
 
 <!--en:c7c17a58-->
-- **Übereinstimmung erster Ordnung:** Bei $\theta = \theta_{\textrm{old}}$ gilt für jedes Verhältnis $\rho_t(\theta_{\textrm{old}}) = 1$ und außerdem $\nabla_\theta \rho_t(\theta_{\textrm{old}}) = \nabla_\theta \log \pi_\theta(a_t \mid s_t)$. Also ist $\nabla_\theta \hat{L}(\theta_{\textrm{old}})$ gleich dem üblichen Strategiegradienten.
+- **Übereinstimmung erster Ordnung:** Bei $\theta = \theta_{\textrm{old}}$ gilt für jedes Verhältnis $\rho_t(\theta_{\textrm{old}}) = 1$ und außerdem $\nabla_\theta \rho_t(\theta_{\textrm{old}}) = \nabla_\theta \log \pi_\theta(a_t \mid s_t)$. Also ist $\nabla_\theta \hat{L}(\theta_{\textrm{old}})$ gleich dem üblichen Policy-Gradienten.
 
 <!--en:fde2f17d-->
 - **Was entfällt:** Die Ersatzzielfunktion $\hat{L}(\theta)$ bewertet die Aktionswahrscheinlichkeiten der *neuen* Strategie anhand der Zustandsbelegung der *alten* Strategie.
@@ -453,10 +453,10 @@ Um das exponentielle Wachstum mit dem Horizont zu vermeiden, lassen wir das Prod
 [Codebausteine]{.kicker}
 
 <!--en:3c0edbb7-->
-Wir implementieren die PPO-Zielfunktion mit Clipping und die Zielfunktion mit Wichtigkeitsgewichtung ohne Clipping ($\rho_t \hat{A}_t$). So können wir beide in der Ablationsstudie unter identischen Bedingungen vergleichen:
+Implementierung der PPO-Zielfunktion mit Clipping und der Zielfunktion mit Wichtigkeitsgewichtung ohne Clipping ($\rho_t \hat{A}_t$) für den Vergleich unter identischen Bedingungen in der Ablationsstudie:
 
 <!--en:512336f8-->
-In unserem CartPole-Aufbau (`ActorCritic.mlp(4, 2)` mit `tanh`-Schichten aus je 64 Einheiten und Adam-Lernrate $10^{-2}$) verwenden wir GAE mit $\gamma = 0.99$, $\lambda = 0.95$, `critic_steps = 20` und `num_epochs = 20` Akteurdurchläufen pro Batch aus 8 Episoden.
+Der CartPole-Aufbau (`ActorCritic.mlp(4, 2)` mit `tanh`-Schichten aus je 64 Einheiten und Adam-Lernrate $10^{-2}$) nutzt GAE mit $\gamma = 0.99$, $\lambda = 0.95$, `critic_steps = 20` und `num_epochs = 20` Akteurdurchläufen pro Batch aus 8 Episoden.
 
 <!--en:9c4b97ae-->
 ::: {.slide title="Akteurupdates über mehrere Epochen und laufende Diagnose" layout="tight" only="pytorch"}
@@ -510,7 +510,7 @@ Jede äußere Iteration sammelt 8 Episoden und hält die standardisierten GAE-Vo
 [Äußere Schleife]{.kicker}
 
 <!--en:d03c6635-->
-In jeder Iteration sammeln wir Trajektorien, halten Vorteile und alte Log-Wahrscheinlichkeiten fest, passen den Kritiker neu an und führen dann die Epochen des Akteurs aus:
+Pro Iteration: Trajektorien sammeln, Vorteile und alte Log-Wahrscheinlichkeiten festhalten, den Kritiker neu anpassen und anschließend die Epochen des Akteurs ausführen:
 
 <!--en:d603e5e5-->
 ::: {.slide title="Die Wiederverwendung des Batchs halbiert die nötigen Umgebungsschritte"}
@@ -540,7 +540,7 @@ In jeder Iteration sammeln wir Trajektorien, halten Vorteile und alte Log-Wahrsc
 - **Ohne Clipping** treiben wiederholte unbeschränkte Durchläufe die Strategie in die Sättigung. Bei 64 Zufallsstartwerten hält nur $\sim 1$ von $20$ Läufen das Niveau, **die Hälfte scheitert** bei Ertrag $\sim 9$ (der Wagen fährt in dieselbe Richtung, bis der Stab fällt).
 
 <!--en:55b34704-->
-- Senken wir die Lernrate des Akteurs um den Faktor $10\times$ auf $10^{-3}$, bleibt der Einbruch ohne Clipping aus. Die Zahl der Schritte bis zur Konvergenz steigt jedoch von $24\text{k}$ auf $\sim 40\text{k}$.
+- Eine um den Faktor $10\times$ auf $10^{-3}$ gesenkte Lernrate des Akteurs verhindert den Einbruch ohne Clipping. Die Zahl der Schritte bis zur Konvergenz steigt jedoch von $24\text{k}$ auf $\sim 40\text{k}$.
 
 <!--en:8c2d6e88-->
 ::: {.slide title="PPO überwachen: Anteil außerhalb des Bands und geschätzte KL-Divergenz"}
@@ -549,10 +549,10 @@ In jeder Iteration sammeln wir Trajektorien, halten Vorteile und alte Log-Wahrsc
 [Kennzahlen für das Training]{.kicker}
 
 <!--en:0979ecb9-->
-- Da der Strategiegradienten-Verlust unabhängig vom Ertrag nahe null bleibt, verfolgen wir den **Anteil außerhalb des Bands** und die **geschätzte KL-Divergenz** über die 20 Epochen eines Batchs.
+- Da der Policy-Gradient-Verlust unabhängig vom Ertrag nahe null bleibt, geben der **Anteil außerhalb des Bands** und die **geschätzte KL-Divergenz** über die 20 Epochen eines Batchs Aufschluss.
 
 <!--en:8d528925-->
-- In Epoche 1 gilt $\rho_t = 1$, also sind beide Kennzahlen $0$. Mit Clipping erreicht der Anteil außerhalb des Bands um Epoche 5 bis 6 seinen Höchstwert ($\sim 8$–$10\%$) und **sinkt bis Epoche 20 wieder auf die Hälfte**.
+- In Epoche 1 gilt $\rho_t = 1$, also sind beide Kennzahlen $0$. Bei PPO mit Clipping erreicht der Anteil außerhalb des Bands um Epoche 5 bis 6 seinen Höchstwert ($\sim 8$–$10\%$) und **sinkt bis Epoche 20 wieder auf die Hälfte**.
 
 <!--en:d4b5f38f-->
 - **Warum sinkt er?** Bei Beobachtungen jenseits der *ungünstigen* Bandgrenze ($\rho < 0.8$ für $\hat{A} > 0$) bleibt der Gradient ohne Clipping erhalten und zieht die Verhältnisse zurück ins Band.
@@ -585,7 +585,7 @@ In jeder Iteration sammeln wir Trajektorien, halten Vorteile und alte Log-Wahrsc
 [Diagnose der Wichtigkeitsgewichte]{.kicker}
 
 <!--en:8470dad8-->
-- **Effektive Stichprobengröße ($N_{\textrm{eff}} = 1 / \sum_j \bar{w}_j^2$):** Mit Clipping bleiben in Epoche 20 effektiv **$N_{\textrm{eff}}/N \approx 96\%$–$97\%$** des Batchs erhalten. Ohne Clipping senkt die Sättigung $N_{\textrm{eff}}/N$ auf etwa die Hälfte ($\approx 47\%$–$55\%$, nahe dem harmonischen Mittel von $\pi_{\theta_{\textrm{old}}}(a^* \mid s)$).
+- **Effektive Stichprobengröße ($N_{\textrm{eff}} = 1 / \sum_j \bar{w}_j^2$):** PPO mit Clipping erhält in Epoche 20 **$N_{\textrm{eff}}/N \approx 96\%$–$97\%$** des Batchs. Ohne Clipping senkt die Sättigung $N_{\textrm{eff}}/N$ auf etwa die Hälfte ($\approx 47\%$–$55\%$, nahe dem harmonischen Mittel von $\pi_{\theta_{\textrm{old}}}(a^* \mid s)$).
 
 <!--en:134ff6d0-->
 ::: {.slide title="PPO im Produktiveinsatz: vektorisierte Trajektorien und Bootstrap an der Schnittstelle"}
@@ -603,7 +603,7 @@ Produktivimplementierungen (`cleanrl/ppo.py`) führen $N = 8$ parallele Umgebung
 ::: {.slide title="Verständnisfragen zu Clipping-Schwellen und abgeschnittenen Trajektorien"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:7c8d0c29-->
 Prüfen Sie Ihre Intuition anhand von drei Rechnungen:
@@ -621,7 +621,7 @@ Prüfen Sie Ihre Intuition anhand von drei Rechnungen:
 **Lösungen:**
 
 <!--en:e21ea8be-->
-1. Für jedes Verhältnis gilt $\rho_t = 1$, also $L^{\textrm{CLIP}}(\theta_{\textrm{old}}) = \frac{1}{N}\sum \hat{A}_t = 0$ und $\nabla_\theta L^{\textrm{CLIP}}(\theta_{\textrm{old}}) = \frac{1}{N}\sum \hat{A}_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ (der exakte Strategiegradient für einen Schritt).
+1. Für jedes Verhältnis gilt $\rho_t = 1$, also $L^{\textrm{CLIP}}(\theta_{\textrm{old}}) = \frac{1}{N}\sum \hat{A}_t = 0$ und $\nabla_\theta L^{\textrm{CLIP}}(\theta_{\textrm{old}}) = \frac{1}{N}\sum \hat{A}_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ (der exakte Policy-Gradient für einen Schritt).
 
 <!--en:f86e7d3e-->
 2. Bis $1.2 \times 0.01 = \mathbf{0.012}$ (absoluter Zuwachs $+0.002$) für die seltene Aktion, bis $1.2 \times 0.60 = \mathbf{0.72}$ (Zuwachs $+0.12$) für die häufige Aktion.

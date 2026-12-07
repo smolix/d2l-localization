@@ -20,7 +20,7 @@ Die Lösung besteht darin, die Laufzeitumgebung (runtime) als austauschbar zu be
 ## Start eines Notebooks zum Buch
 
 <!--en:d359e4ab-->
-Jede Buchseite mit Code bietet im Menü **Notebook ausführen** drei Aktionen an: **Colab**, **Kaggle** und **Herunterladen**. Das Menü richtet sich nach dem aktiven Framework-Reiter und bietet das zugehörige Notebook für PyTorch, TensorFlow oder JAX an. Gibt es für den Reiter kein gehostetes Notebook, etwa bei MXNet, erscheint *Notebook nicht verfügbar*. Seiten, deren Code ohne Framework auskommt, bieten ein einziges NumPy-Notebook an. Die Notebooks liegen unter festen Pfaden in einem öffentlichen GitHub-Branch. Jedes Notebook nennt den Quellstand, aus dem es erzeugt wurde. Importiert ein Notebook `d2l`, beginnt es mit einer automatisch erzeugten Einrichtungszelle. Diese behält die vorinstallierten Pakete des Anbieters bei, soweit sie kompatibel sind. Andernfalls installiert sie die Versionen, mit denen das Buch getestet wurde. Die `d2l`-Hilfsmodule lädt sie für genau diesen Quellstand von GitHub herunter.
+Jede Buchseite mit Code bietet im Menü **Notebook ausführen** drei Aktionen an: **Colab**, **Kaggle** und **Herunterladen**. Das Menü richtet sich nach dem aktiven Framework-Tab und bietet das zugehörige Notebook für PyTorch, TensorFlow oder JAX an. Gibt es für den Tab kein gehostetes Notebook, etwa bei MXNet, erscheint *Notebook nicht verfügbar*. Seiten, deren Code ohne Framework auskommt, bieten ein einziges NumPy-Notebook an. Die Notebooks liegen unter festen Pfaden in einem öffentlichen GitHub-Branch. Jedes Notebook nennt den Quellstand, aus dem es erzeugt wurde. Importiert ein Notebook `d2l`, beginnt es mit einer automatisch erzeugten Einrichtungszelle. Diese behält die vorinstallierten Pakete des Anbieters bei, soweit sie kompatibel sind. Andernfalls installiert sie die Versionen, mit denen das Buch getestet wurde. Die `d2l`-Hilfsmodule lädt sie für genau diesen Quellstand von GitHub herunter.
 
 <!--en:f4d0ecee-->
 ![Von der Quellseite über den automatisch erzeugten Notebook-Branch bis zum Start beim Anbieter gibt es getrennte Schritte. Die Zuordnung von Buchseite zu Notebook bleibt dabei fest.](../img/tools-notebook-pipeline.svg)
@@ -264,7 +264,7 @@ Bei einem portablen Arbeitsablauf auf einer gehosteten Maschine bleiben der vor�
 [Infrastruktur des Buchs]{.kicker}
 
 <!--en:490bbe0d-->
-Auf jeder D2L-Seite mit Code bietet das Menü **Notebook ausführen** die Optionen **Colab**, **Kaggle** und **Herunterladen** für den aktiven Framework-Reiter:
+Auf jeder D2L-Seite mit Code bietet das Menü **Notebook ausführen** die Optionen **Colab**, **Kaggle** und **Herunterladen** für den aktiven Framework-Tab:
 
 <!--en:39a158ef-->
 - **Automatisch erzeugter Branch `notebooks`:** Beim Erstellen des Buchs werden eigenständige `.ipynb`-Dateien veröffentlicht. Eine automatisch erzeugte Einrichtungszelle prüft die Framework-Versionen und lädt passende `d2l`-Hilfsmodule herunter.
@@ -329,7 +329,7 @@ Das Notebook-Menü zeigt den *angeforderten* Beschleuniger. Welchen der Schedule
 - **Datierte Laufzeitversionen:** Ein datiertes Container-Abbild unter **Laufzeit $\to$ Laufzeittyp ändern** hält die Versionen von Python, CUDA und Bibliotheken ein Jahr lang fest. Das eignet sich besonders für Kursaufgaben.
 
 <!--en:bb884fea-->
-- **Automatisierung im Terminal (Colab CLI):** Mit `colab new`, `colab exec` und `colab stop` steuern lokale Skripte und Programmieragenten gehostete GPUs, auch ohne geöffneten Browser-Reiter.
+- **Automatisierung im Terminal (Colab CLI):** Mit `colab new`, `colab exec` und `colab stop` steuern lokale Skripte und Programmieragenten gehostete GPUs, auch ohne geöffneten Browser-Tab.
 
 <!--en:0d2dda41-->
 ::: {.slide title="Kaggle-Notebooks: Verzeichnisse und Versionierung"}
@@ -424,7 +424,7 @@ Versagt ein Notebook in einer gehosteten Laufzeitumgebung, obwohl es letzte Woch
 Drei Situationen aus der Praxis mit gehosteten Notebooks:
 
 <!--en:348705b4-->
-1. Ein D2L-Notebook über die Startschaltfläche des Buchs in Colab öffnen, zwei Stunden lang die Übungen bearbeiten und den Browser-Reiter schließen. Wo sind die Änderungen?
+1. Ein D2L-Notebook über die Startschaltfläche des Buchs in Colab öffnen, zwei Stunden lang die Übungen bearbeiten und den Browser-Tab schließen. Wo sind die Änderungen?
 
 <!--en:652606f7-->
 2. Ein Colab-Notebook speichert alle 15 Minuten Modell-Checkpoints unter `/content/checkpoints/`, ohne Google Drive einzubinden. Die Sitzung erreicht ihre Grenze von 12 Stunden. Welche Checkpoints bleiben erhalten?

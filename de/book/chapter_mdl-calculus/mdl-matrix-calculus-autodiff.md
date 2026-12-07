@@ -116,7 +116,7 @@ Aus dieser Symmetrie folgt die grundlegende Kostenregel für das automatische Di
 ![Die Form der Jacobi-Matrix bestimmt den günstigeren Modus. Ein skalarer Verlust hat eine $1\times n$-Jacobi-Matrix: eine Zeile, ein VJP, ein Rückwärtsdurchlauf. Eine Abbildung mit einer Eingabe hat eine $m\times 1$-Jacobi-Matrix: eine Spalte, ein JVP, ein Vorwärtsdurchlauf. Die vollständige $m\times n$-Jacobi-Matrix kostet im günstigeren Modus $\min(m,n)$ Durchläufe.](../img/mdl-cal-jacobian-shapes.svg)
 
 <!--en:256bd843-->
-Beide Modi werten dasselbe Matrixprodukt von entgegengesetzten Enden her aus. Welches Ende günstiger ist, hängt allein von der Form von $\mathbf J$ ab. Wir wählen den Modus, dessen Anzahl an Startvektoren der kürzeren Matrixdimension entspricht. Beim Verlust eines neuronalen Netzes mit einer skalaren Ausgabe und Millionen oder Milliarden von Parametern unterscheiden sich die beiden Dimensionen besonders stark.
+Beide Modi werten dasselbe Matrixprodukt von entgegengesetzten Enden her aus. Welches Ende günstiger ist, hängt allein von der Form von $\mathbf J$ ab. Wir wählen den Modus, dessen Anzahl an Startvektoren der kürzeren Matrixdimension entspricht. Beim Verlust eines neuronalen Netzes mit einer skalaren Ausgabe und Millionen oder Milliarden von Parametern besitzt die Jacobi-Matrix besonders stark verschiedene Dimensionen.
 
 <!--en:4d903979-->
 ### Das Tape
@@ -275,7 +275,7 @@ Stehen beide Modi zur Verfügung, genügt eine Codezeile für den Vorwärts- üb
 MXNet bietet keinen Vorwärtsmodus, und Autograd unterstützt für `exp` keine Ableitung zweiter Ordnung. Deshalb werten wir hier :eqref:`eq_mdl-hvp` direkt über einen zentralen Differenzenquotienten des im Rückwärtsmodus berechneten Gradienten aus. Mit der Schrittweite $h=10^{-4}$ im Format float64 stimmt das Ergebnis auf etwa acht Stellen mit der analytischen Formel überein.
 
 <!--en:86cf1417-->
-Die berechneten Produkte stimmen in allen ausgegebenen Stellen mit :eqref:`eq_mdl-ad-lse-hessian` überein, ohne dass wir die $3\times3$-Hesse-Matrix aufbauen. In :exref:`ex_mdl-matrix-calculus-autodiff-hessian-vector-product` berechnen Sie dasselbe Produkt direkt mit unseren Klassen `Dual` und `Var` und vergleichen den Vorwärts- über Rückwärtsmodus mit dem Rückwärts- über Rückwärtsmodus.
+Die berechneten Produkte stimmen in allen ausgegebenen Stellen mit :eqref:`eq_mdl-ad-lse-hessian` überein, ohne dass wir die $3\times3$-Hesse-Matrix aufbauen. In Übung :exref:`ex_mdl-matrix-calculus-autodiff-hessian-vector-product` berechnen Sie dasselbe Produkt direkt mit unseren Klassen `Dual` und `Var` und vergleichen den Vorwärts- über Rückwärtsmodus mit dem Rückwärts- über Rückwärtsmodus.
 
 <!--en:7c3fde0d-->
 ### Implizites Differenzieren
@@ -294,7 +294,7 @@ Das allgemeine Ergebnis liefert der *Satz über implizite Funktionen* :cite:`Rud
 +\frac{\partial\mathbf g}{\partial\boldsymbol\theta}=\mathbf 0$. Daraus folgt
 
 <!--en:87c3eecb-->
-Beide Jacobi-Matrizen auf der rechten Seite werten wir ausschließlich an der Lösung $(\mathbf x^\star,\boldsymbol\theta)$ aus. Für die vollständige Ableitungsmatrix müssen wir pro Parameter ein lineares Gleichungssystem mit der Matrix $\partial\mathbf g/\partial\mathbf x$ lösen, unabhängig von der Zahl der Iterationen des Lösers. In VJP-Form genügt sogar ein einziges lineares Gleichungssystem für alle Parameter zusammen. Es gilt $\mathbf u^\top\partial\mathbf x^\star/\partial\boldsymbol\theta
+Beide Jacobi-Matrizen auf der rechten Seite werten wir ausschließlich an der Lösung $(\mathbf x^\star,\boldsymbol\theta)$ aus. Für die vollständige Ableitungsmatrix müssen wir pro Parameter ein lineares Gleichungssystem mit der Matrix $\partial\mathbf g/\partial\mathbf x$ lösen, unabhängig von der Iterationszahl des Lösers. In VJP-Form genügt sogar ein einziges lineares Gleichungssystem für alle Parameter zusammen. Es gilt $\mathbf u^\top\partial\mathbf x^\star/\partial\boldsymbol\theta
 =-\mathbf a^\top\partial\mathbf g/\partial\boldsymbol\theta$, wobei der adjungierte Vektor $\mathbf a$ die Gleichung $(\partial\mathbf g/\partial\mathbf x)^\top\mathbf a=\mathbf u$ löst.
 
 <!--en:5d2f2aea-->
@@ -521,7 +521,7 @@ Funktionswert $4.6622$ und Ableitung $3.360101$ stimmen in allen ausgegebenen St
 ::: {.slide title="Unser einfaches Tape und Autograd im Framework"}
 
 <!--en:f989df99-->
-[Überprüfung des Codes]{.kicker}
+[Überprüfung mit Code]{.kicker}
 
 <!--en:5d0bb75e-->
 Das Tape mit `Var` in 40 Zeilen und Autograd im Framework (das `Var` auf Tensor-VJPs überträgt) liefern beide $\partial y/\partial u = 16$ und $\partial y/\partial v = -16$:

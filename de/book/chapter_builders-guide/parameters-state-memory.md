@@ -17,7 +17,7 @@ Frameworks nutzen für all diese Vorgänge die *Registrierung* (:numref:`sec_mod
 ### Zugriff über den Pfad
 
 <!--en:02979e9b-->
-Als durchgängiges Beispiel dient uns ein kompaktes Residual-MLP. Seine Eingabeschicht projiziert 20 Merkmale auf 64 versteckte Einheiten. Darauf folgen zwei Residualblöcke der Breite 64 und eine Ausgabeschicht mit 10 Einheiten. Damit das Notebook eigenständig ausführbar ist, definieren wir `ResidualBlock` aus :numref:`sec_model_construction` hier erneut. Jeder Block addiert die Ausgabe seines zweischichtigen *Hauptzweigs* direkt zur Eingabe.
+Als durchgängiges Beispiel dient uns ein kompaktes Residual-MLP. Seine Eingabeschicht projiziert 20 Merkmale auf 64 versteckte Einheiten. Darauf folgen zwei Residualblöcke der Breite 64 und eine Ausgabeschicht mit 10 Einheiten. Damit das Notebook eigenständig ausführbar ist, definieren wir `ResidualBlock` aus :numref:`sec_model_construction` hier erneut. Jeder Block addiert die Ausgabe seines zweischichtigen *Residualzweigs* direkt zur Eingabe.
 
 <!--en:3564ac78-->
 Die Parameter bilden die Blätter des Modulbaums. Der durch Punkte gegliederte Pfad zu einem Blatt (:numref:`fig_blocks`) entspricht dem Zugriff in Python. So können wir bei der Fehlersuche gezielt eine Schicht untersuchen. Für die Optimierung und das Speichern von Checkpoints brauchen wir dagegen *alle* Blätter auf einmal. Deshalb bietet jedes Framework eine Möglichkeit, den gesamten Baum zu durchlaufen und jeden Parameter mit seinem Pfad abzurufen.
@@ -143,7 +143,7 @@ In Keras reserviert `Adam` den Speicher für die beiden Momente jedes Gewichts b
 `nnx.Optimizer` reserviert den Speicher für beide Momente bereits beim Erzeugen des Optimierers, noch vor der ersten Aktualisierung.
 
 <!--en:9d83423d-->
-Bei unserem kleinen MLP beträgt der Mindestbedarf lediglich 0.28 MiB. Deshalb spielte der Speicher in früheren Kapiteln kaum eine Rolle. Bei einem Modell mit 8 Milliarden Parametern ergibt dieselbe Rechnung jedoch sofort 128 GB, unabhängig von der Batchgröße. Man könnte erwarten, dass 16-Bit-Training mit *gemischter Genauigkeit* (mixed precision, :numref:`sec_numerics`) diesen statischen Mindestbedarf halbiert. Überraschenderweise bleibt er bestehen. Bei gemischter Genauigkeit liegen die Hauptgewichte und die Adam-Momente in fp32 vor, damit auch sehr kleine Aktualisierungen beim Runden erhalten bleiben :cite:`Micikevicius.Narang.Alben.ea.2018`. Die 16-Bit-Werte für den Vorwärtsdurchlauf entstehen durch Typumwandlung aus den Hauptgewichten.
+Bei unserem kleinen MLP beträgt der Mindestbedarf lediglich 0.28 MiB. Deshalb spielte der Speicher in früheren Kapiteln kaum eine Rolle. Bei einem Modell mit 8 Milliarden Parametern ergibt dieselbe Rechnung jedoch sofort 128 GB, unabhängig von der Batchgröße. Man könnte erwarten, dass 16-Bit-Training mit *gemischter Genauigkeit* (mixed precision) aus :numref:`sec_numerics` diesen statischen Mindestbedarf halbiert. Überraschenderweise bleibt er bestehen. Bei gemischter Genauigkeit liegen die Hauptgewichte und die Adam-Momente in fp32 vor, damit auch sehr kleine Aktualisierungen beim Runden erhalten bleiben :cite:`Micikevicius.Narang.Alben.ea.2018`. Die 16-Bit-Werte für den Vorwärtsdurchlauf entstehen durch Typumwandlung aus den Hauptgewichten.
 
 <!--en:fcc3daab-->
 ### Parameterzählung ohne Speicherreservierung
@@ -176,7 +176,7 @@ Untersuchen wir alle Schichten eines Modells mit 8 Milliarden Parametern auf die
 ### Gebundene Parameter
 
 <!--en:e080ed5f-->
-Derselbe Parametertensor kann in einem Netz mehrere Rollen übernehmen. Das klassische Beispiel stammt aus der Sprachmodellierung (:numref:`sec_language-model`). Ein Modell liest Token aus einem Vokabular $V$ und sagt das nächste Token vorher. Die *Einbettung* (embedding) der Eingabe ist eine Nachschlagetabelle der Größe $|V| \times d$. Die Zeile an Position $v^\textrm{th}$ enthält die $d$-dimensionale Darstellung des Tokens $v$. Der Ausgabekopf projiziert einen $d$-dimensionalen versteckten Zustand zurück auf $|V|$ Token-Logits. Dazu dient eine weitere Tabelle der Größe $|V| \times d$ mit genau derselben Geometrie und semantischen Bedeutung. Durch die *Bindung* beider Schichten an dieselbe Gewichtsmatrix entfallen $|V| \times d$ Parameter, und häufig verbessert sich die Generalisierung :cite:`Press.Wolf.2017,Inan.Khosravi.Socher.2017`. Token, die als Eingaben austauschbar sind, sollten auch als Ausgaben ähnliche Scores erhalten. Die Gewichtsbindung erzwingt eine einheitliche Geometrie für die Token. Das kann viel Speicher sparen. Bei GPT-2 small :cite:`Radford.Wu.Child.ea.2019` entfallen auf die gebundene Tabelle der Größe $50257 \times 768$ rund 38.6 Millionen der 124 Millionen Modellparameter, also fast ein Drittel des gesamten Netzes.
+Derselbe Parametertensor kann in einem Netz mehrere Rollen übernehmen. Das klassische Beispiel stammt aus der Sprachmodellierung (:numref:`sec_language-model`). Ein Modell liest Token aus einem Vokabular $V$ und sagt das nächste Token vorher. Die *Einbettung* (embedding) der Eingabe ist eine Nachschlagetabelle der Größe $|V| \times d$. Ihre $v^\textrm{th}$ Zeile enthält die $d$-dimensionale Darstellung des Tokens $v$. Der Ausgabekopf projiziert einen $d$-dimensionalen versteckten Zustand zurück auf $|V|$ Token-Logits. Dazu dient eine weitere Tabelle der Größe $|V| \times d$ mit genau derselben Geometrie und semantischen Bedeutung. Durch die *Bindung* beider Schichten an dieselbe Gewichtsmatrix entfallen $|V| \times d$ Parameter, und häufig verbessert sich die Generalisierung :cite:`Press.Wolf.2017,Inan.Khosravi.Socher.2017`. Token, die als Eingaben austauschbar sind, sollten auch als Ausgaben ähnliche Scores erhalten. Die Gewichtsbindung erzwingt eine einheitliche Geometrie für die Token. Das kann viel Speicher sparen. Bei GPT-2 small :cite:`Radford.Wu.Child.ea.2019` entfallen auf die gebundene Tabelle der Größe $50257 \times 768$ rund 38.6 Millionen der 124 Millionen Modellparameter, also fast ein Drittel des gesamten Netzes.
 
 <!--en:28cd6960-->
 ![Eine Gewichtsmatrix W an zwei Aufrufstellen: Die Einbettung liest anhand der Token-ID eine Zeile aus. Der Ausgabekopf multipliziert mit der transponierten Matrix und erhält so die Logits. Bei Gewichtsbindung verweisen beide auf denselben Tensor, sodass sich die Gradienten aus beiden Verwendungen an einer Stelle addieren.](../img/bg-weight-tying.svg)
@@ -218,13 +218,13 @@ Wir prüfen diese Identität numerisch. Dazu kopieren wir die gebundenen Gewicht
 ### Eingefrorene Parameter
 
 <!--en:98d5332c-->
-Beim Fine-Tuning eines vortrainierten Netzes für eine neue Aufgabe (:numref:`sec_fine_tuning`) halten wir häufig das vortrainierte Basisnetz fest und trainieren nur einen neuen Ausgabekopf. Das senkt sowohl den Datenbedarf als auch den Speicherbedarf des Optimierers erheblich. Schützen wir Parameter vor Aktualisierungen durch Gradienten, sprechen wir vom *Einfrieren*. Im Folgenden frieren wir alle Schichten eines neuen Residual-MLP bis auf den Ausgabekopf ein. Damit bleiben nur 650 seiner 18 634 Parameter trainierbar.
+Beim Fine-Tuning eines vortrainierten Netzes für eine neue Aufgabe (:numref:`sec_fine_tuning`) halten wir häufig die vortrainierte Grundarchitektur fest und trainieren nur einen neuen Ausgabekopf. Das senkt sowohl den Datenbedarf als auch den Speicherbedarf des Optimierers erheblich. Schützen wir Parameter vor Aktualisierungen durch Gradienten, sprechen wir vom *Einfrieren*. Im Folgenden frieren wir alle Schichten eines neuen Residual-MLP bis auf den Ausgabekopf ein. Damit bleiben nur 650 seiner 18 634 Parameter trainierbar.
 
 <!--en:e6889522-->
-`finetune[:-1].setattr('grad_req', 'null')` schaltet die Gradientenberechnung im gesamten Teilbaum des Basisnetzes aus:
+`finetune[:-1].setattr('grad_req', 'null')` schaltet die Gradientenberechnung im gesamten Teilbaum der Grundarchitektur aus:
 
 <!--en:9c44c289-->
-Mit `p.requires_grad = False` schließen wir die Parameter des Basisnetzes von der Gradientenakkumulation aus:
+Mit `p.requires_grad = False` schließen wir die Parameter der Grundarchitektur von der Gradientenakkumulation aus:
 
 <!--en:75c4e510-->
 Mit `layer.trainable = False` wechseln die Variablen der Schicht von `trainable_weights` zu `non_trainable_weights`:
@@ -266,7 +266,7 @@ Der persistente Zustand eines Modells bildet einen Baum aus benannten Tensoren. 
 ## Übungen
 
 <!--en:9935faae-->
-1. [code] **Gleitende Statistiken.** Für diese Aufgabe brauchen Sie nur die folgende Aktualisierungsregel der Batchnormalisierungsschicht aus :numref:`sec_batch_norm`. Im Trainingsmodus normalisiert die Schicht mit dem Mittelwert $\hat{\boldsymbol{\mu}}_\mathcal{B}$ und der Varianz des Minibatchs. Bei jedem Trainingsschritt ändert sich der gleitende Mittelwert $\bar{\boldsymbol{\mu}}$ gemäß
+1. [code] **Gleitende Statistiken.** Für diese Aufgabe brauchen Sie nur die folgende Aktualisierungsregel der Schicht zur Batchnormalisierung aus :numref:`sec_batch_norm`. Im Trainingsmodus normalisiert die Schicht mit dem Mittelwert $\hat{\boldsymbol{\mu}}_\mathcal{B}$ und der Varianz des Minibatchs. Bei jedem Trainingsschritt ändert sich der gleitende Mittelwert $\bar{\boldsymbol{\mu}}$ gemäß
 
    $$\bar{\boldsymbol{\mu}} \leftarrow \rho\, \bar{\boldsymbol{\mu}} + (1 - \rho)\, \hat{\boldsymbol{\mu}}_\mathcal{B}.$$
 
@@ -277,7 +277,7 @@ Der persistente Zustand eines Modells bildet einen Baum aus benannten Tensoren. 
 <!--en:525b1351-->
 2. [code] **Speicherbedarf.** Schreiben Sie eine Hilfsfunktion, die für jeden Block auf der obersten Ebene von `net` die Anzahl der Zustandseinträge und den Speicherbedarf in Byte ausgibt. Gehen Sie von einem Training mit Adam in fp32 aus, bei dem alle Parameter trainiert werden.
     1. Welcher Block benötigt den meisten Speicher? Ab welcher Ausgabebreite benötigt die Ausgabeschicht mehr Speicher als ein Residualblock?
-    1. Fügen Sie zwischen den beiden Residualblöcken eine Batchnormalisierungsschicht für die 64 versteckten Merkmale ein. Erweitern Sie die Hilfsfunktion so, dass sie den Speicherbedarf der gleitenden Statistiken korrekt berücksichtigt. Geben Sie für jeden Block die Byte pro Eintrag an. Bei welchen Blöcken ist der Anteil am Gesamtspeicher größer als der Anteil an allen Einträgen, bei welchen ist er kleiner? Erklären Sie beide Fälle.
+    1. Fügen Sie zwischen den beiden Residualblöcken eine Schicht zur Batchnormalisierung für die 64 versteckten Merkmale ein. Erweitern Sie die Hilfsfunktion so, dass sie den Speicherbedarf der gleitenden Statistiken korrekt berücksichtigt. Geben Sie für jeden Block die Byte pro Eintrag an. Bei welchen Blöcken ist der Anteil am Gesamtspeicher größer als der Anteil an allen Einträgen, bei welchen ist er kleiner? Erklären Sie beide Fälle.
 
 <!--en:31348f9f-->
 3. [code] **Gewichtsbindung und Einfrieren.** Betrachten Sie das Modell `ToyLM` mit Gewichtsbindung aus diesem Abschnitt.
@@ -498,7 +498,7 @@ Sprachmodelle bilden die IDs der Eingabetoken auf $d$-dimensionale Vektoren ab. 
 [Gezielte Optimierung]{.kicker}
 
 <!--en:b0151c57-->
-Beim Fine-Tuning eines vortrainierten Basisnetzes auf einem kleinen Datensatz die Gewichte des Basisnetzes **einfrieren** und nur den Ausgabekopf trainieren ($650$ von $18{,}634$ Parametern im Residual-MLP):
+Beim Fine-Tuning einer vortrainierten Grundarchitektur auf einem kleinen Datensatz die Gewichte der Grundarchitektur **einfrieren** und nur den Ausgabekopf trainieren ($650$ von $18{,}634$ Parametern im Residual-MLP):
 
 <!--en:7176889a-->
 ::: {.slide title="Nach dem Einfrieren lernt nur der Ausgabekopf" layout="tall-output"}
@@ -531,7 +531,7 @@ Die folgenden Fragen beziehen sich auf das Sprachmodell mit 8 Mrd. Parametern (`
 1. Angenommen, alle Gewichte des Modells mit 8 Mrd. Parametern sind bis auf den Ausgabekopf mit $525\text{M}$ Parametern eingefroren, und Adam umfasst nur den Ausgabekopf. Wie viel Speicher benötigt der persistente Zustand in `fp32`? Passt er auf eine einzelne GPU mit `80 GB`?
 
 <!--en:11313ecb-->
-2. Was ändert sich, wenn Adam anfangs alle 8 Mrd. Parameter umfasst, 1 Schritt in der Aufwärmphase ausführt und das Basisnetz *erst danach* eingefroren wird, ohne den Optimierer neu anzulegen?
+2. Was ändert sich, wenn Adam anfangs alle 8 Mrd. Parameter umfasst, 1 Schritt in der Aufwärmphase ausführt und die Grundarchitektur *erst danach* eingefroren wird, ohne den Optimierer neu anzulegen?
 
 <!--en:60d141fa-->
 3. Zwei Schichten nutzen dieselbe Gewichtsmatrix $\mathbf{W}$. Wenn $\mathbf{W}$ über die Einbettungsschicht eingefroren wird, kann sich `self.head` dann noch anpassen?

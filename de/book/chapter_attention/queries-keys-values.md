@@ -43,7 +43,7 @@ Zwei Eigenschaften lassen sich an :numref:`fig_qkv` ablesen. Erstens stimmt $\ma
 ![Weiches Nachschlagen für die Abfrage $\mathbf{q} = (1, 1)$ in drei Schlüssel-Wert-Paaren mit den Schlüsseln $(1, 1)$, $(2, 1)$, $(0, 0)$ und den Werten $(1, 3)$, $(0, 0)$, $(4, 1)$. Aus den Scores $s_i = -\|\mathbf{q} - \mathbf{k}_i\|^2$ entstehen Softmax-Gewichte $\alpha_i$ mit Summe eins (links). Die Ausgabe $\mathbf{o} \approx (1.0, 2.1)$ ist die gewichtete Summe der Werte. Sie liegt im Inneren des Dreiecks, dessen Ecken die Werte bilden (rechts).](../img/mdl-attention-soft-lookup.svg)
 
 <!--en:34483fb8-->
-Die Attention-Regel :eqref:`eq_attention_pooling` gilt unverändert für jede Anzahl $m$ von Datensätzen. So kann eine einzige Schicht beliebig lange Sequenzen verarbeiten, ohne sie zu einem Zustand fester Größe zu verdichten. Die Kosten verlagern sich auf den Speicher. Eine rekurrente Schicht der Breite 768 hält 768 Zahlen im Speicher. Eine Attention-Schicht von GPT-2 small mit 12 Köpfen ($d = 64$ pro Kopf) speichert bei 1024 Token pro Kopf $2 \times 1{,}024 \times 64 = 131{,}072$ Einträge für Schlüssel und Werte. Über alle 12 Köpfe sind das rund $1.6 \times 10^6$ Zahlen.
+Die Attention-Regel :eqref:`eq_attention_pooling` gilt unverändert für jede Anzahl $m$ von Datensätzen. So kann eine einzige Schicht beliebig lange Sequenzen verarbeiten, ohne sie zu einem Zustand fester Größe zu verdichten. Die Kosten verlagern sich auf den Speicher. Eine rekurrente Schicht der Breite 768 hält 768 Zahlen im Speicher. Eine Attention-Schicht von GPT-2 Small mit 12 Köpfen ($d = 64$ pro Kopf) speichert bei 1024 Token pro Kopf $2 \times 1{,}024 \times 64 = 131{,}072$ Einträge für Schlüssel und Werte. Über alle 12 Köpfe sind das rund $1.6 \times 10^6$ Zahlen.
 
 <!--en:f957e553-->
 ## Attention-Pooling mit festen Kerneln
@@ -76,7 +76,7 @@ Wie die Bandbreite $\sigma$ den Schätzer beeinflusst, untersuchen wir anhand vo
 Die Implementierung berechnet alle paarweisen Abstände zwischen Abfragen und Schlüsseln und wertet den Gauß-Kernel aus. Sie normalisiert die resultierende Matrix für jede Abfrage zeilenweise und multipliziert sie mit `y_train`.
 
 <!--en:a5e6c63a-->
-Für $\sigma \to 0$ konzentriert sich das gesamte Gewicht auf den nächstgelegenen Trainingspunkt (Interpolation mit dem nächsten Nachbarn). Für $\sigma \to \infty$ nähern sich alle Gewichte $1/n$, sodass die Ausgabe gegen den globalen Stichprobenmittelwert strebt. Im Folgenden zeigen wir die Kurven für $\sigma \in \{0.1, 0.5,
+Für $\sigma \to 0$ konzentriert sich das gesamte Gewicht auf den nächstgelegenen Trainingspunkt (1-NN-Interpolation mit dem nächsten Nachbarn). Für $\sigma \to \infty$ nähern sich alle Gewichte $1/n$, sodass die Ausgabe gegen den globalen Stichprobenmittelwert strebt. Im Folgenden zeigen wir die Kurven für $\sigma \in \{0.1, 0.5,
 2.0\}$.
 
 <!--en:7b82baf1-->
@@ -121,7 +121,7 @@ Attention-Pooling berechnet eine Konvexkombination von Wertvektoren $\sum_i \alp
     1. Die Schlüssel seien nun orthogonal mit $\|\mathbf{k}_b\| =
        2\,\|\mathbf{k}_a\|$. Finden Sie eine Abfrage, die wieder über $\mathbf{v}_a$ und $\mathbf{v}_b$ mittelt. Geben Sie an, was die Abfrage $\mathbf{q} = c\,(\mathbf{k}_a + \mathbf{k}_b)$ für $c \to \infty$ stattdessen liefert.
 
-    *Nach Stanford CS224N, [Aufgabenblatt 4](https://web.stanford.edu/class/cs224n/assignments_w25/a4.pdf), Aufgaben 1(b) und 1(c).*
+    *Nach Stanford CS224N, [Assignment 4](https://web.stanford.edu/class/cs224n/assignments_w25/a4.pdf), Aufgaben 1(b) und 1(c).*
    :exlabel:`ex_queries-keys-values-average-two-values`
 
 <!--en:60f4a429-->
@@ -174,7 +174,7 @@ Abfragen, Schlüssel und Werte: von der nichtparametrischen Glättung zur Attent
 [Motivation]{.kicker}
 
 <!--en:ba2c0c99-->
-- **Kapazitätsunterschied an einem Beispiel:** Liest ein Modell der Größe von GPT-2 small ($d = 768$) eine Folge von $n = 1{,}024$ Token, enthalten die Tokendarstellungen $1{,}024 \times 768 = 786{,}432$ Zahlen. Ein rekurrenter Zustand speichert nur $768$ Zahlen.
+- **Kapazitätsunterschied an einem Beispiel:** Liest ein Modell der Größe von GPT-2 Small ($d = 768$) eine Folge von $n = 1{,}024$ Token, enthalten die Tokendarstellungen $1{,}024 \times 768 = 786{,}432$ Zahlen. Ein rekurrenter Zustand speichert nur $768$ Zahlen.
 
 <!--en:e16a9f13-->
 - **Vorzeitige Zusammenfassung:** Ein RNN schreibt $\mathbf{h}_t$ in Schritt $t$, ohne zu wissen, ob es das Token $t$ noch $900$ Schritte später braucht.
@@ -288,10 +288,10 @@ Abfragen, Schlüssel und Werte: von der nichtparametrischen Glättung zur Attent
 - **Längenunabhängige Regel:** Kein Parameter des Attention-Pooling-Operators $\sum_{i=1}^m \alpha(\mathbf{q}, \mathbf{k}_i)\mathbf{v}_i$ hängt von der Kontextlänge $m$ ab.
 
 <!--en:eab48098-->
-- **Linearer Speicherbedarf für Schlüssel und Werte:** Bei $m = 1{,}024$ speichert in GPT-2 small ($d = 768, H = 12, d_h = 64$) jeder Kopf $2 \times 1{,}024 \times 64 = 131{,}072$ Gleitkommazahlen ($1.57\text{M}$ bei $12$ Köpfen gegenüber $768$ in einem RNN).
+- **Linearer Speicherbedarf für Schlüssel und Werte:** Bei $m = 1{,}024$ speichert in GPT-2 Small ($d = 768, H = 12, d_h = 64$) jeder Kopf $2 \times 1{,}024 \times 64 = 131{,}072$ Gleitkommazahlen ($1.57\text{M}$ bei $12$ Köpfen gegenüber $768$ in einem RNN).
 
 <!--en:37b42a74-->
-- **Direkter Zugriff in einem Schritt:** Token $m$ bewertet Token $1$ direkt über $\alpha(\mathbf{q}_m, \mathbf{k}_1)$, ohne rekurrente Verdichtung.
+- **Direkter 1-Schritt-Zugriff:** Token $m$ bewertet Token $1$ direkt über $\alpha(\mathbf{q}_m, \mathbf{k}_1)$, ohne rekurrente Verdichtung.
 
 <!--en:c1dcc233-->
 ::: {.slide title="Klassischer Vorläufer: Nadaraya-Watson-Regression"}
@@ -333,7 +333,7 @@ $n = 40$ verrauschte Beobachtungen gemäß $y = 2\sin(x) + x + \epsilon$ mit $\e
 [Der Schätzer im Diagramm]{.kicker}
 
 <!--en:9a99010a-->
-- **Kleine Bandbreite ($\sigma = 0.1$):** Geringe Verzerrung, hohe Varianz. Das Gewicht konzentriert sich auf den nächsten Trainingspunkt ($\to$ Interpolation mit dem nächsten Nachbarn für $\sigma \to 0$). Der Schätzer folgt einzelnen Rauschspitzen.
+- **Kleine Bandbreite ($\sigma = 0.1$):** Geringe Verzerrung, hohe Varianz. Das Gewicht konzentriert sich auf den nächsten Trainingspunkt ($\to$ 1-NN-Interpolation für $\sigma \to 0$). Der Schätzer folgt einzelnen Rauschspitzen.
 
 <!--en:b23941eb-->
 - **Mittlere Bandbreite ($\sigma = 0.5$):** Im Inneren folgt der Schätzer der wahren Kurve $2\sin(x) + x$ genau. Nur an den Rändern bleibt er zurück, weil dort alle Nachbarn auf einer Seite liegen.
@@ -427,7 +427,7 @@ Vor dem Aufbau tiefer Attention-Schichten sind zwei grundlegende Einschränkunge
 ::: {.slide title="Verständnisfragen: weiches Nachschlagen, Bandbreite und Skalierung"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:793a3cfa-->
 Die folgenden drei Fragen lassen sich mit den Gleichungen der Softmax-Attention beantworten:

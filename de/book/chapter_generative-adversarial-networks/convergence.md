@@ -20,7 +20,7 @@ Die Datenverteilung sei eine Punktmasse im Ursprung, $p = \delta_0$. Der Generat
 Wir wählen die logistische Auszahlungsfunktion $\ell(t) = \log \sigma(t)$. Für sie gelten $\ell'(t) = \sigma(-t) > 0$ und $\ell''(t) = -\sigma(t)\sigma(-t) < 0$, insbesondere $\ell'(0) = \tfrac12$ und $\ell''(0) = -\tfrac14$.
 
 <!--en:377554df-->
-Für jedes $\theta \neq 0$ sind die Träger von $p$ und $q_\theta$ disjunkt. Maximieren wir $V(\theta, \psi)$ über $\psi$, so gilt $\psi\theta \to -\infty$. Damit ergibt sich der konstante Wert $\sup_\psi V(\theta, \psi) = \ell(0)$ für alle $\theta \neq 0$. Sein Gradient bezüglich $\theta$ ist null.
+Für jedes $\theta \neq 0$ sind die Träger von $p$ und $q_\theta$ disjunkt. Maximieren wir $V(\theta, \psi)$ über $\psi$, so gilt $\psi\theta \to -\infty$. Damit ergibt sich der konstante Wert $\sup_\psi V(\theta, \psi) = \ell(0)$ für alle $\theta \neq 0$. Sein Gradient nach $\theta$ ist null.
 
 <!--en:c37801fd-->
 ### Ungedämpfte Schwingungen in kontinuierlicher Zeit
@@ -270,7 +270,7 @@ Beim Dirac-GAN mit zwei Parametern ($p = \delta_0, q_\theta = \delta_\theta, D_\
 <!--en:92f68bc6-->
 1. [code] **Dynamik des Dirac-GAN mit einem um eins zentrierten Strafterm.** ● Betrachten Sie die lineare WGAN-Auszahlungsfunktion $\ell(t) = t$ ($\ell'(0) = 1$). Ziehen Sie den um eins zentrierten Strafterm $\frac{\gamma}{2}(|\psi| - 1)^2$ von der Zielfunktion des Kritikers ab.
     1. Zeigen Sie, dass das simultane Gradientenfeld für $\psi \neq 0$ nie verschwindet. Bestimmen Sie die Positionen $\theta$ des Generators, an denen die einseitigen Grenzwerte des Feldes für $\psi \to 0^\pm$ verschwinden.
-    1. Ändern Sie `dirac_field` so, dass die Funktion den um eins zentrierten Strafterm verwendet. Führen Sie `trajectory` ab $(1, 1)$ mit $h = 0.01$ für jeweils 40 000 Schritte bei $\gamma = 1$ und $\gamma = 3$ aus. Überprüfen Sie, dass bei $\gamma = 3$ der Generator bei $\theta = 3$ stehen bleibt.
+    1. Ändern Sie `dirac_field` so, dass die Funktion den um eins zentrierten Strafterm verwendet. Führen Sie `trajectory` ab $(1, 1)$ mit $h = 0.01$ über jeweils 40 000 Schritte bei $\gamma = 1$ und $\gamma = 3$ aus. Überprüfen Sie, dass bei $\gamma = 3$ der Generator bei $\theta = 3$ stehen bleibt.
    :exlabel:`ex_convergence-one-centered-dynamics`
 
 <!--en:7602ff77-->
@@ -509,7 +509,7 @@ Der Vergleich des Anteils modusnaher Samples mit dem Kritikerverlust an allen $8
 ::: {.slide title="Verständnisfragen zu Minimax-Dynamik und Straftermen"}
 
 <!--en:929b7671-->
-[Verständnisprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:5cfed2a1-->
 Fragen zur Rotationsdynamik von Minimax-Spielen und zu um null zentrierten Gradientenstraftermen:
@@ -533,7 +533,7 @@ Fragen zur Rotationsdynamik von Minimax-Spielen und zu um null zentrierten Gradi
 ::: {.slide title="Verständnisfragen zu Minimax-Dynamik und Straftermen (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Verständnisprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:56978812-->
 3. **Paarbildung beim Dirac-GAN:** Ändert sich das Vektorfeld des Dirac-GAN ohne Strafterm, wenn der relativistische Paarverlust $\ell(D_\psi(0) - D_\psi(\theta))$ den logistischen Verlust für einzelne Samples ersetzt?

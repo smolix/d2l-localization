@@ -63,7 +63,7 @@ Bei $\epsilon = 0.17$ liegt die Überdeckung des Normalintervalls mit eingesetzt
 Was geschieht, wenn wir $k$ vorab festgelegte Klassifikatoren $f_1, \ldots, f_k$ auf *demselben* Testdatensatz $\mathcal{D}$ auswerten und nur das beste Ergebnis angeben? Selbst wenn alle $k$ Kandidaten feststehen, bevor wir $\mathcal{D}$ ziehen, wählen wir mit dem besten Score gerade den Kandidaten aus, der auf $\mathcal{D}$ am meisten Glück hatte. Wir verwenden die *boolesche Ungleichung* (union bound): Die Wahrscheinlichkeit, dass mindestens eines von $k$ unerwünschten Ereignissen eintritt, ist höchstens so groß wie die Summe ihrer Einzelwahrscheinlichkeiten. Auf :eqref:`eq_generalization-classification-hoeffding` angewandt ergibt das
 
 <!--en:16125953-->
-Setzen wir die rechte Seite gleich $\delta$, so erhalten wir ein simultanes Konfidenzniveau von $1 - \delta$ für alle $k$ Modelle. Dafür wächst der Konfidenzradius auf $\sqrt{\log(2k/\delta)/(2n)}$. Mit $\sqrt{\log k}$ wächst er nur langsam: Beim Vergleich von $k = 1{,}000$ vorab festgelegten Modellen nimmt der Radius nur um einen logarithmischen Faktor zu. Betrachten wir dennoch $n = 1{,}000$ per Münzwurf erzeugte Testlabel und $k = 10{,}000$ Klassifikatoren, die selbst nur Münzen werfen. Jeder einzelne hat eine wahre Genauigkeit von $0.50$. Die beste Testgenauigkeit steigt mit der Anzahl der Kandidaten stetig entlang der Kurve $0.5 + \sqrt{\log(k)/(2n)}$ bis auf $\sim 0.56$:
+Setzen wir die rechte Seite gleich $\delta$, so erhalten wir ein simultanes Konfidenzniveau von $1 - \delta$ für alle $k$ Modelle. Dafür wächst der Konfidenzradius auf $\sqrt{\log(2k/\delta)/(2n)}$. Mit $\sqrt{\log k}$ wächst er nur langsam: Beim Vergleich von $k = 1{,}000$ vorab festgelegten Modellen nimmt der Radius nur um einen logarithmischen Faktor zu. Betrachten wir dennoch $n = 1{,}000$ per Münzwurf erzeugte Testlabels und $k = 10{,}000$ Klassifikatoren, die selbst nur Münzen werfen. Jeder einzelne hat eine wahre Genauigkeit von $0.50$. Die beste Testgenauigkeit steigt mit der Anzahl der Kandidaten stetig entlang der Kurve $0.5 + \sqrt{\log(k)/(2n)}$ bis auf $\sim 0.56$:
 
 <!--en:80071a3e-->
 ### Adaptive Überanpassung
@@ -72,7 +72,7 @@ Setzen wir die rechte Seite gleich $\delta$, so erhalten wir ein simultanes Konf
 Der Selektionsbias wirkt sich viel stärker aus, wenn wir neue Kandidaten *adaptiv* anhand früherer Testergebnisse auswählen :cite:`Dwork.Feldman.Hardt.ea.2015`. Sobald die Testergebnisse den Modellentwurf beeinflussen, sind die Klassifikatoren nicht mehr unabhängig von $\mathcal{D}$. Die aus der booleschen Ungleichung abgeleitete Schranke :eqref:`eq_generalization-classification-union` gilt dann nicht mehr. Betrachten wir wie :citet:`Blum.Hardt.2015` nur die ersten $1{,}000$ Klassifikatoren aus unserem Münzexperiment. Wir wählen diejenigen aus, deren Genauigkeit auf dem Testdatensatz zufällig über $0.50$ lag. Für jedes Testbeispiel lassen wir die Mehrheit dieser Klassifikatoren entscheiden:
 
 <!--en:b29a84a8-->
-Ohne ein einziges Testlabel zu kennen, fragen wir nur $1{,}000$ skalare Genauigkeitswerte ab. Schon steigt die Testgenauigkeit der Münzwürfe per Mehrheitsentscheid auf $\sim 70\%$. Auf neuen Daten bleibt die Populationsgenauigkeit bei $50\%$. (Mit $O(n)$ Abfragen lassen sich sogar sämtliche Testlabel rekonstruieren, siehe Übung :exref:`ex_generalization-classification-leaking-test-set`.) Für die Hyperparameteroptimierung und das Erproben von Architekturen verwenden wir deshalb einen eigenen Validierungsdatensatz (Übung :exref:`ex_generalization-classification-validation-split`). Den Testdatensatz werten wir ein einziges Mal zum Abschluss aus.
+Ohne ein einziges Testlabel zu kennen, fragen wir nur $1{,}000$ skalare Genauigkeitswerte ab. Schon steigt die Testgenauigkeit der Münzwürfe per Mehrheitsentscheid auf $\sim 70\%$. Auf neuen Daten bleibt die Populationsgenauigkeit bei $50\%$. (Mit $O(n)$ Abfragen lassen sich sogar sämtliche Testlabels rekonstruieren, siehe Übung :exref:`ex_generalization-classification-leaking-test-set`.) Für die Hyperparameteroptimierung und das Erproben von Architekturen verwenden wir deshalb einen eigenen Validierungsdatensatz (Übung :exref:`ex_generalization-classification-validation-split`). Den Testdatensatz werten wir ein einziges Mal zum Abschluss aus.
 
 <!--en:a894358c-->
 Wie sehr hat ein Jahrzehnt wiederholter Nutzung den gängigen Benchmarks geschadet? Als :citet:`Recht.Roelofs.Schmidt.ea.2019` neue Testdatensätze für CIFAR-10 und ImageNet zusammenstellten, sank die Genauigkeit um $3$ bis $15$ Prozentpunkte. Das Ranking der Modelle änderte sich jedoch kaum. Der oben beschriebene Extremfall ist möglich, doch in der üblichen Modellentwicklung war die Überanpassung an diese Testdatensätze weit geringer, als es die Theorie zulässt. Der Rückgang selbst lässt sich besser durch eine kleine Änderung der Datenverteilung erklären. Damit befasst sich :numref:`sec_environment-and-distribution-shift`.
@@ -90,7 +90,7 @@ Wie lässt sich *a priori* garantieren, dass ein Klassifikator $f_{\mathcal{S}}$
 ### VC-Dimension und VC-Schranke
 
 <!--en:c98e15eb-->
-Bei Familien mit kontinuierlichen Parametern wie den linearen Halbräumen $f(\mathbf{x}) = \operatorname{sign}(\mathbf{w}^\top\mathbf{x} + b)$ auf $\mathbb{R}^d$ gilt $|\mathcal{F}| = \infty$. Damit verliert :eqref:`eq_generalization-classification-finite` ihre Aussagekraft. Doch wie :citet:`Vapnik.Chervonenkis.1971` beobachteten, gilt für jede endliche Menge von $n$ Punkten: Zwei Klassifikatoren, die genau dieselbe binäre Zuweisung der Label $\pm 1$ erzeugen, lassen sich auf $\mathcal{S}$ nicht unterscheiden. Wir sagen, $\mathcal{F}$ *zertrümmert* (shatters) eine Menge von $m$ Punkten, wenn Funktionen aus $\mathcal{F}$ alle $2^m$ möglichen binären Labelzuweisungen auf diesen $m$ Punkten realisieren können. Die *Vapnik-Chervonenkis-Dimension (VC-Dimension)* $v = \mathrm{VC}(\mathcal{F})$ ist die Größe der größten Punktmenge, die $\mathcal{F}$ zertrümmern kann:
+Bei Familien mit kontinuierlichen Parametern wie den linearen Halbräumen $f(\mathbf{x}) = \operatorname{sign}(\mathbf{w}^\top\mathbf{x} + b)$ auf $\mathbb{R}^d$ gilt $|\mathcal{F}| = \infty$. Damit verliert :eqref:`eq_generalization-classification-finite` ihre Aussagekraft. Doch wie :citet:`Vapnik.Chervonenkis.1971` beobachteten, gilt für jede endliche Menge von $n$ Punkten: Zwei Klassifikatoren, die genau dieselbe binäre Zuweisung der Labels $\pm 1$ erzeugen, lassen sich auf $\mathcal{S}$ nicht unterscheiden. Wir sagen, $\mathcal{F}$ *zertrümmert* (shatters) eine Menge von $m$ Punkten, wenn Funktionen aus $\mathcal{F}$ alle $2^m$ möglichen binären Labelzuweisungen auf diesen $m$ Punkten realisieren können. Die *Vapnik-Chervonenkis-Dimension (VC-Dimension)* $v = \mathrm{VC}(\mathcal{F})$ ist die Größe der größten Punktmenge, die $\mathcal{F}$ zertrümmern kann:
 
 <!--en:05281bbc-->
 - **Geraden in der Ebene ($\mathbb{R}^2$) haben VC-Dimension $3$ (:numref:`fig_mdl-clf-shattering`):** Beliebige drei nicht kollineare Punkte lassen sich durch Geraden auf alle $2^3 = 8$ Arten aufteilen. Keine vier Punkte in $\mathbb{R}^2$ lassen sich hingegen zertrümmern. In einem konvexen Viereck schneiden sich die Diagonalen, sodass keine Gerade die Paare gegenüberliegender Ecken trennen kann. Enthält eine Halbebene alle drei Ecken eines Dreiecks, so enthält sie auch jeden Punkt in seinem Inneren.
@@ -108,7 +108,7 @@ Bei Familien mit kontinuierlichen Parametern wie den linearen Halbräumen $f(\ma
 Nach dem *Lemma von Sauer* wächst für $n \geq v$ die Anzahl der verschiedenen Labelzuweisungen, die eine Klasse mit VC-Dimension $v$ auf $n$ Punkten realisieren kann, nur polynomiell. Sie beträgt höchstens $(en/v)^v$ statt $2^n$. Wenden wir eine symmetrisierte Form der booleschen Ungleichung auf diese Labelzuweisungen an (:numref:`sec_mdl-generalization-bounds`), erhalten wir die *VC-Schranke* (VC bound). Für eine absolute Konstante $c$ gilt mit Wahrscheinlichkeit mindestens $1 - \delta$ über die zufällige Wahl des Trainingsdatensatzes $\mathcal{S}$:
 
 <!--en:f34cb051-->
-Dieser Satz beantwortet unsere Ausgangsfrage. Lineare Klassifikatoren in $\mathbb{R}^d$ haben endliche VC-Dimension $v = d + 1$. Bei $n \gg d$ garantiert ein kleiner Trainingsfehler daher einen kleinen Populationsfehler für *jede* Verteilung $P$. Für ein auswendig lernendes Modell mit unendlicher VC-Dimension gibt es keine solche Schranke. Allerdings müssen Schranken für die gleichmäßige Konvergenz im ungünstigsten Fall selbst für gezielt ungünstig gewählte Verteilungen gelten. Daher fällt :eqref:`eq_generalization-classification-vc` für natürliche Bilder numerisch grob aus. Für einen einzelnen Halbraum, der eine Klasse vom Rest trennt, ergibt sich bereits $\sqrt{785 / 60{,}000} \approx 0.11$ vor Multiplikation mit der Konstanten $c$. Die Kapazität aller zehn Klassen zusammen ist noch größer. Bei Fashion-MNIST beobachten wir dagegen nur eine Differenz von $0.01$ zwischen Trainings- und Testfehler. Für überparametrisierte tiefe neuronale Netze, die zufällige Label auswendig lernen können, verliert die Schranke jede Aussagekraft ($v \geq n$) :cite:`zhang2021understanding`. Auf diese Frage kommen wir in :numref:`sec_generalization_deep` zurück. Für präzise empirische Messungen verwenden wir zurückgehaltene Testdatensätze.
+Dieser Satz beantwortet unsere Ausgangsfrage. Lineare Klassifikatoren in $\mathbb{R}^d$ haben endliche VC-Dimension $v = d + 1$. Bei $n \gg d$ garantiert ein kleiner Trainingsfehler daher einen kleinen Populationsfehler für *jede* Verteilung $P$. Für ein auswendig lernendes Modell mit unendlicher VC-Dimension gibt es keine solche Schranke. Allerdings müssen Schranken für die gleichmäßige Konvergenz im ungünstigsten Fall selbst für gezielt ungünstig gewählte Verteilungen gelten. Daher fällt :eqref:`eq_generalization-classification-vc` für natürliche Bilder numerisch grob aus. Für einen einzelnen Halbraum, der eine Klasse vom Rest trennt, ergibt sich bereits $\sqrt{785 / 60{,}000} \approx 0.11$ vor Multiplikation mit der Konstanten $c$. Die Kapazität aller zehn Klassen zusammen ist noch größer. Bei Fashion-MNIST beobachten wir dagegen nur eine Differenz von $0.01$ zwischen Trainings- und Testfehler. Für überparametrisierte tiefe neuronale Netze, die zufällige Labels auswendig lernen können, verliert die Schranke jede Aussagekraft ($v \geq n$) :cite:`zhang2021understanding`. Auf diese Frage kommen wir in :numref:`sec_generalization_deep` zurück. Für präzise empirische Messungen verwenden wir zurückgehaltene Testdatensätze.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -132,7 +132,7 @@ Auf einem unberührten Testdatensatz mit $n$ Beispielen hat der empirische Fehle
     1. Vergleichen Sie $3/n$ mit dem Hoeffding-Radius für $n = 100$ und $n = 10{,}000$. Erklären Sie den Unterschied.
 
 <!--en:004bc261-->
-1. **Preisgabe der Testlabel.** Eine andere Person verwaltet einen Testdatensatz $\mathcal{D}$ mit $n$ Beispielen und binären Labeln. Sie gibt nur die Eingaben frei. Sie dürfen ein beliebiges Modell $f$ ohne Einschränkung der Modellklasse einreichen und erfahren nur seinen Testfehler $\epsilon_\mathcal{D}(f)$.
+1. **Preisgabe der Testlabels.** Eine andere Person verwaltet einen Testdatensatz $\mathcal{D}$ mit $n$ Beispielen und binären Labels. Sie gibt nur die Eingaben frei. Sie dürfen ein beliebiges Modell $f$ ohne Einschränkung der Modellklasse einreichen und erfahren nur seinen Testfehler $\epsilon_\mathcal{D}(f)$.
     1. Geben Sie eine Strategie an, mit der Sie jedes Testlabel rekonstruieren. Damit erhalten Sie unabhängig vom Populationsfehler ein Modell mit Testfehler $0$. Wie viele Einreichungen braucht Ihre Strategie?
     1. Jede Antwort $\epsilon_\mathcal{D}(f)$ nimmt einen von $n+1$ Werten an. Leiten Sie daraus eine untere Schranke für die Zahl der Einreichungen ab, die eine beliebige Strategie benötigt, um alle $2^n$ Labelzuweisungen zu unterscheiden.
    :exlabel:`ex_generalization-classification-leaking-test-set`
@@ -146,7 +146,7 @@ Auf einem unberührten Testdatensatz mit $n$ Beispielen hat der empirische Fehle
 
 <!--en:e5b9e697-->
 1. **VC-Dimension linearer Klassifikatoren.** ● Betrachten Sie die linearen Klassifikatoren $f(\mathbf{x}) = \operatorname{sign}(\mathbf{w}^\top \mathbf{x} + b)$ auf $\mathbb{R}^d$.
-    1. Zeigen Sie, dass sie die $d+1$ Punkte $\mathbf{0}, \mathbf{e}_1, \ldots, \mathbf{e}_d$ zertrümmern. Konstruieren Sie zu beliebigen Labeln $y_0, y_1, \ldots, y_d \in \{\pm 1\}$ Parameter $b$ und $\mathbf{w}$, die diese Label erzeugen. Hinweis: $f(\mathbf{0})$ hängt allein von $b$ ab. Wählen Sie also zuerst $b$.
+    1. Zeigen Sie, dass sie die $d+1$ Punkte $\mathbf{0}, \mathbf{e}_1, \ldots, \mathbf{e}_d$ zertrümmern. Konstruieren Sie zu beliebigen Labels $y_0, y_1, \ldots, y_d \in \{\pm 1\}$ Parameter $b$ und $\mathbf{w}$, die diese Labels erzeugen. Hinweis: $f(\mathbf{0})$ hängt allein von $b$ ab. Wählen Sie also zuerst $b$.
     1. Seien $\mathbf{x}_1, \ldots, \mathbf{x}_{d+2} \in \mathbb{R}^d$ gegeben. Zeigen Sie, dass die $d + 2$ Vektoren $[\mathbf{x}_i, 1] \in \mathbb{R}^{d+1}$ linear abhängig sind. Sie entstehen, indem man an jedes $\mathbf{x}_i$ eine 1 anhängt. Daher gilt $\sum_i a_i [\mathbf{x}_i, 1] = \mathbf{0}$ für Koeffizienten $a_i$, die nicht alle null sind. Sei $I$ die Menge der Indizes mit $a_i > 0$ und $J$ die Menge der Indizes mit $a_i < 0$. Zeigen Sie, dass beide Mengen nicht leer sind und dass kein linearer Klassifikator den Punkten mit Indizes in $I$ das Label $+1$ und denen mit Indizes in $J$ das Label $-1$ zuweist. Hinweis: Werten Sie $\sum_i a_i (\mathbf{w}^\top \mathbf{x}_i + b)$ auf zwei Arten aus.
     1. Folgern Sie daraus, dass die VC-Dimension $d + 1$ beträgt. Zeigen Sie, dass sich die konvexen Hüllen von $\{\mathbf{x}_i : i \in I\}$ und $\{\mathbf{x}_j : j \in J\}$ schneiden.
    :exlabel:`ex_generalization-classification-linear-vc`
@@ -155,7 +155,7 @@ Auf einem unberührten Testdatensatz mit $n$ Beispielen hat der empirische Fehle
 1. **VC-Dimension von Polynomen.** Welche VC-Dimension hat die Klasse der Klassifikatoren $f(x) = \operatorname{sign}(p(x))$, wobei $p$ ein Polynom vom Grad höchstens fünf in $x \in \mathbb{R}$ ist? Wie groß ist sie für $\mathbf{x} \in \mathbb{R}^d$? Hinweis: Ein solcher Klassifikator ist ein linearer Klassifikator auf den Monomen von $\mathbf{x}$. Geben Sie anschließend an, welche Aussage die VC-Schranke anhand des Trainingsfehlers eines Polynomklassifikators fünften Grades auf Fashion-MNIST erlaubt und warum niemand einen solchen Klassifikator trainiert.
 
 <!--en:a5698e8c-->
-[Diskussionen](https://d2l.discourse.group/t/6829)
+[Diskussion](https://d2l.discourse.group/t/6829)
 
 <!--en:f9b96ebe-->
 Generalisierung bei der Klassifikation: Fehlerbalken, wiederholte Testnutzung und VC-Theorie<br>**empirischer Fehler und Populationsfehler · Intervalle nach dem zentralen Grenzwertsatz und nach Hoeffding · boolesche Ungleichung · adaptive Überanpassung · Zertrümmern und VC-Dimension**
@@ -265,7 +265,7 @@ Die rechte Seite gleich $\delta$ setzen. Daraus ergibt sich der simultane Konfid
 Selbst wenn alle $k$ Modelle vor der Auswertung auf $\mathcal{D}$ feststehen: Wer nur $\max_{1 \le j \le k} \text{acc}_{\mathcal{D}}(f_j)$ angibt, wählt das Modell mit dem meisten Glück aus.
 
 <!--en:00596e8b-->
-- **Experiment ($n = 1{,}000$ Label, $k = 10{,}000$ zufällig ratende Klassifikatoren):** Jeder Klassifikator wirft unabhängig eine faire Münze (wahre Populationsgenauigkeit $= 0.50$).
+- **Experiment ($n = 1{,}000$ Labels, $k = 10{,}000$ zufällig ratende Klassifikatoren):** Jeder Klassifikator wirft unabhängig eine faire Münze (wahre Populationsgenauigkeit $= 0.50$).
 
 <!--en:097e731a-->
 - **Logarithmischer Anstieg:** Der beste Testscore unter den ersten $k$ ratenden Klassifikatoren steigt stetig entlang $0.5 + \sqrt{\frac{\log k}{2n}}$ und erreicht **$\approx 0.56$** bei $k = 10{,}000$. Keiner hat ein Signal gelernt.
@@ -274,7 +274,7 @@ Selbst wenn alle $k$ Modelle vor der Auswertung auf $\mathcal{D}$ feststehen: We
 ::: {.slide title="Warum die Schranke bei adaptiver Überanpassung versagt"}
 
 <!--en:d3c98ad0-->
-[Wenn frühere Test-Scores den nächsten Modellentwurf bestimmen]{.kicker}
+[Wenn frühere Testergebnisse den nächsten Modellentwurf bestimmen]{.kicker}
 
 <!--en:288dfc5c-->
 Fließen Ergebnisse auf dem Testdatensatz in den Entwurf des nächsten Modells ein (*adaptive Wiederverwendung*), versagt die $\sqrt{\log k}$-Schranke durch Überanpassung:
@@ -308,7 +308,7 @@ Das trainierte Modell $f_{\mathcal{S}} \in \mathcal{F}$ hängt vom Trainingsdate
 Was geschieht bei $|\mathcal{F}| = \infty$, etwa für lineare Halbräume $f(\mathbf{x}) = \operatorname{sign}(\mathbf{w}^\top\mathbf{x} + b)$ mit kontinuierlichen Parametern auf $\mathbb{R}^d$?
 
 <!--en:e164f8eb-->
-- **Endlich viele Dichotomien auf $n$ Punkten:** Auf beliebigen $n$ Punkten $\mathbf{x}^{(1)}, \ldots, \mathbf{x}^{(n)}$ gibt es höchstens $2^n$ binäre Zuweisungen der Label $\pm 1$ (Vapnik und Chervonenkis, 1971).
+- **Endlich viele Dichotomien auf $n$ Punkten:** Auf beliebigen $n$ Punkten $\mathbf{x}^{(1)}, \ldots, \mathbf{x}^{(n)}$ gibt es höchstens $2^n$ binäre Zuweisungen der Labels $\pm 1$ (Vapnik und Chervonenkis, 1971).
 
 <!--en:769d64d2-->
 - **Zertrümmern und VC-Dimension:** $\mathcal{F}$ **zertrümmert** $m$ Punkte, wenn die Klasse darauf alle $2^m$ binären Labelzuweisungen realisiert. Die **VC-Dimension** $v = \mathrm{VC}(\mathcal{F})$ ist die größte Anzahl $m$ von Punkten, die $\mathcal{F}$ zertrümmern kann ($v = \infty$ für uneingeschränkt auswendig lernende Modelle).
@@ -338,7 +338,7 @@ Orientierte Halbebenen $f(\mathbf{x}) = \operatorname{sign}(w_1 x_1 + w_2 x_2 + 
 In $\mathbb{R}^d$ haben lineare Halbräume $f(\mathbf{x}) = \operatorname{sign}(\mathbf{w}^\top\mathbf{x} + b)$ genau die folgende VC-Dimension:
 
 <!--en:27298152-->
-- **Untere Schranke ($v \ge d + 1$):** Dem Ursprung $\mathbf{0}$ und den $d$ Standardbasisvektoren $\mathbf{e}_1, \ldots, \mathbf{e}_d$ lassen sich unabhängig voneinander beliebige Label zuweisen.
+- **Untere Schranke ($v \ge d + 1$):** Dem Ursprung $\mathbf{0}$ und den $d$ Standardbasisvektoren $\mathbf{e}_1, \ldots, \mathbf{e}_d$ lassen sich unabhängig voneinander beliebige Labels zuweisen.
 
 <!--en:f6458173-->
 - **Obere Schranke ($v \le d + 1$, Satz von Radon):** Beliebige $d + 2$ erweiterte Punkte $[\mathbf{x}_i, 1] \in \mathbb{R}^{d+1}$ sind linear abhängig. Sie zerfallen in zwei Teilmengen, deren konvexe Hüllen sich schneiden. Keine Hyperebene kann sie trennen.
@@ -375,7 +375,7 @@ Was besagt die VC-Schranke für Fashion-MNIST und für tiefe Netze?
 - **Warum lineare Modelle bei $n \gg d$ nicht auswendig lernen können:** Für einen Halbraum mit $d = 784, v = 785, n = 60{,}000$ ist $\sqrt{v/n} \approx 0.114$ eine Schranke für die Abweichung unter *jeder* Verteilung, bis auf die Konstante $c$ (beobachtete Abweichung sogar nur $\sim 0.01$).
 
 <!--en:f1d76ac9-->
-- **Keine aussagekräftige Schranke für tiefe Netze:** Überparametrisierte Netze können zufällige Label auf $n$ Punkten lernen ($v \ge n, \sqrt{v/n} \ge 1$). Scharfe Garantien im Deep Learning liefert **nach dem Training** ein bis dahin unberührter Testdatensatz ($\pm 0.7\%$ bei $n = 10{,}000$).
+- **Keine aussagekräftige Schranke für tiefe Netze:** Überparametrisierte Netze können zufällige Labels auf $n$ Punkten lernen ($v \ge n, \sqrt{v/n} \ge 1$). Scharfe Garantien im Deep Learning liefert **nach dem Training** ein bis dahin unberührter Testdatensatz ($\pm 0.7\%$ bei $n = 10{,}000$).
 
 <!--en:9b37182e-->
 ::: {.slide title="Verständnisfragen zu Stichprobengröße, null Fehlern und VC-Theorie"}

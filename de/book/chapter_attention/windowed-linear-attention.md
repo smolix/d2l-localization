@@ -2,7 +2,7 @@
 # Attention mit gleitendem Fenster und lineare Attention
 
 <!--en:41521434-->
-Fusionierte Kernel (fused kernels, :numref:`sec_attention-at-scale`) ersparen uns die Score-Matrix der Größe $O(n^2)$ als Zwischenergebnis. Die Zahl der Rechenoperationen beträgt jedoch $\Theta(n^2 d)$ FLOPs und wächst ebenso wie der KV-Cache mit der Sequenzlänge $n$. Bei einem Dokument mit 100 000 Token hängen die meisten Token vor allem vom lokalen Kontext ab. Nur gelegentlich müssen wir Informationen aus größerer Entfernung abrufen.
+Fusionierte Kernel (:numref:`sec_attention-at-scale`) ersparen uns die Score-Matrix der Größe $O(n^2)$ als Zwischenergebnis. Die Zahl der Rechenoperationen beträgt jedoch $\Theta(n^2 d)$ FLOPs und wächst ebenso wie der KV-Cache mit der Sequenzlänge $n$. Bei einem Dokument mit 100 000 Token hängen die meisten Token vor allem vom lokalen Kontext ab. Nur gelegentlich müssen wir Informationen aus größerer Entfernung abrufen.
 
 <!--en:db30ddfc-->
 Zwei grundlegende Ansätze beim Entwurf der Architektur senken die Rechenkosten der Attention auf $O(n)$:
@@ -103,7 +103,7 @@ Wie :citet:`Katharopoulos.Vyas.Pappas.ea.2020` wählen wir elementweise $\phi(x)
 \mathbf{z}_t)$ erfüllen die lineare Rekurrenz
 
 <!--en:715e1249-->
-und machen die kausale Attention damit zu einem RNN. Sein versteckter Zustand ist eine $d_h \times d_v$-Matrix, die als assoziativer Speicher dient und sich durch äußere Produkte aktualisiert (ein *Fast Weight Programmer*, :cite:`Schlag.Irie.Schmidhuber.2021`). Wir können :eqref:`eq_linear-attn` entweder parallel über kumulative Summen (`cumsum`) auswerten oder rekurrent Schritt für Schritt mit einem Speicherbedarf von $O(d_h d_v)$:
+und machen die kausale Attention damit zu einem RNN. Sein versteckter Zustand ist eine $d_h \times d_v$-Matrix, die als assoziativer Speicher dient und sich durch äußere Produkte aktualisiert (ein *Fast Weight Programmer* mit schnellen Gewichten, :cite:`Schlag.Irie.Schmidhuber.2021`). Wir können :eqref:`eq_linear-attn` entweder parallel über kumulative Summen (`cumsum`) auswerten oder rekurrent Schritt für Schritt mit einem Speicherbedarf von $O(d_h d_v)$:
 
 <!--en:5dbd7fcc-->
 ### Blockweise Berechnung
@@ -130,7 +130,7 @@ Eine beliebige Zahl von Schlüssel-Wert-Paaren in einer $d_h \times d_v$-Zustand
 
 <!--en:d4398c65-->
 2. **Keine Zuspitzung über die Temperatur:** Skalieren wir bei Softmax-Attention eine Abfrage mit $\beta > 1$, gehen die Score-Abstände exponentiell in das Gewichtsverhältnis ein ($e^{\beta \Delta}$). Für $\beta \to \infty$ konzentriert sich die Verteilung auf einen einzigen Eintrag. Bei linearer Attention mit $\phi(x) = \mathrm{elu}(x) + 1$ ergibt die Skalierung von $\mathbf{q}$ mit großem $\beta$ dagegen $\phi(\beta \mathbf{q}) \approx \beta\,
-   \mathrm{relu}(\mathbf{q})$. Der Skalenfaktor $\beta$ kürzt sich also in Zähler und Nenner heraus (Aufgabe :exref:`ex_attention-at-scale-feature-map`):
+   \mathrm{relu}(\mathbf{q})$. Der Skalenfaktor $\beta$ kürzt sich also in Zähler und Nenner heraus (Übung :exref:`ex_attention-at-scale-feature-map`):
 
 <!--en:29ab3538-->
 ### Trefferquoten der einzelnen Mechanismen
@@ -155,7 +155,7 @@ Der Zustand aus äußeren Produkten schneidet deutlich besser ab und zeigt die K
 * **Fensterschichten im Wechsel mit globalen Schichten** sind bei Transformern für lange Kontexte üblich (zum Beispiel bei Gemma 3). Die lokalen Schichten benötigen weniger KV-Cache und weniger FLOPs für die Kacheln. Die regelmäßig eingefügten globalen Schichten verbinden weiterhin beliebige Positionen in einem Schritt.
 
 <!--en:a42e3a7f-->
-* **Lineare Attention** benötigt datenabhängige Vergessensgates, damit sie alte Einträge vergessen kann (siehe Aufgabe :exref:`ex_attention-at-scale-decaying-state` und :numref:`chap_modern_rnn`). Für den exakten assoziativen Abruf muss sie außerdem im Wechsel mit vollen Softmax-Schichten eingesetzt werden (z. B. bei MiniMax-01, :cite:`MiniMax.2025`) :cite:`Arora.Eyuboglu.Zhang.ea.2024,Yang.Wang.Shen.ea.2024`.
+* **Lineare Attention** benötigt datenabhängige Vergessensgates, damit sie alte Einträge vergessen kann (siehe Übung :exref:`ex_attention-at-scale-decaying-state` und :numref:`chap_modern_rnn`). Für den exakten assoziativen Abruf muss sie außerdem im Wechsel mit vollen Softmax-Schichten eingesetzt werden (z. B. bei MiniMax-01, :cite:`MiniMax.2025`) :cite:`Arora.Eyuboglu.Zhang.ea.2024,Yang.Wang.Shen.ea.2024`.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -200,7 +200,7 @@ Attention mit gleitendem Fenster beschränkt jede Abfrage auf die $w$ jüngsten 
    :exlabel:`ex_attention-at-scale-decaying-state`
 
 <!--en:d968aeda-->
-[Diskussionen](https://d2l.discourse.group/t/36882)
+[Diskussion](https://d2l.discourse.group/t/36882)
 
 <!--en:5c10d5ce-->
 Attention mit gleitendem Fenster, dünn besetzte und lineare Attention<br>**Masken für gleitende Fenster · rezeptive Felder über mehrere Schritte · Sparsität auf Kachelebene · lineare Attention mit Kernel · rekurrente und blockweise Berechnung**
@@ -215,7 +215,7 @@ Attention mit gleitendem Fenster, dünn besetzte und lineare Attention<br>**Mask
 - FlashAttention spart die Score-Matrix der Größe $O(n^2)$ im HBM ein. Bei $n = 32{,}768$ ($T = 256$ Kachelzeilen, Kantenlänge je Kachel $b = 128$) verarbeitet der Kernel aber weiterhin $T(T+1)/2 = \mathbf{32{,}896}$ Kacheln und hält die Schlüssel und Werte aller $32{,}768$ Token im Cache.
 
 <!--en:2069a223-->
-- Um den Rechenaufwand unter $\Theta(n^2 d)$ zu senken und den Speicherbedarf bei der Generierung zu begrenzen, müssen wir **weniger Paare bewerten** (Fenster: $511$ Kacheln) oder **den Ähnlichkeitskernel faktorisieren** (lineare Attention: $d_h \times d_v$-Zustand).
+- Um den Rechenaufwand unter $\Theta(n^2 d)$ zu senken und den Speicherbedarf bei der Generierung zu begrenzen, gilt es **weniger Paare zu bewerten** (Fenster: $511$ Kacheln) oder **den Ähnlichkeitskernel zu faktorisieren** (lineare Attention: $d_h \times d_v$-Zustand).
 
 <!--en:c512d92b-->
 ::: {.slide title="Zwei Architekturen für Attention in O(n)"}
@@ -268,7 +268,7 @@ Bei einem kausalen gleitenden Fenster der Breite $w$ darf die Abfrage $i$ den Sc
   $$\frac{\textrm{Hybrid Cache}}{\textrm{All-Global Cache}} = \frac{r \min(n, w) + n}{(r + 1)\,n} \;\xrightarrow{\;n \gg w\;}\; \frac{1}{r + 1}$$
 
 <!--en:5f253d61-->
-- **Gemma 3 ($r = 5, w = 1{,}024$):** Der KV-Cache schrumpft auf **$17.3\%$** bei $n = 128\text{K}$. Jede sechste Schicht garantiert einen globalen Attention-Pfad mit nur einem Schritt.
+- **Gemma 3 ($r = 5, w = 1{,}024$):** Der KV-Cache schrumpft auf **$17.3\%$** bei $n = 128\text{K}$. Jede sechste Schicht garantiert einen globalen 1-Schritt-Attention-Pfad.
 
 <!--en:8bb505fb-->
 ::: {.slide title="Blockweise Auswertung des Bandes mit Aufwand O(nw)"}
@@ -300,7 +300,7 @@ Auch mit `window_mask(n, w)` berechnet ein dichtes $n \times n$-Matrizenprodukt 
 [Gemessene Laufzeit bis 32K]{.kicker}
 
 <!--en:2dc398dd-->
-- Wir messen die Laufzeiten der dichten kausalen Attention und der Attention mit gleitendem Fenster ($w = 128$) im selben kompilierten fusionierten `bfloat16`-Kernel ($H = 32, d_h = 64$) von $n = 512$ bis $n = 32{,}768$:
+- Laufzeitmessung der dichten kausalen Attention und der Attention mit gleitendem Fenster ($w = 128$) im selben kompilierten fusionierten `bfloat16`-Kernel ($H = 32, d_h = 64$) von $n = 512$ bis $n = 32{,}768$:
 
 <!--en:d7ba6423-->
 - **Lineares und quadratisches Wachstum:** Oberhalb von $n = 2{,}048$ vervierfacht sich die Laufzeit des dichten Kernels bei jeder Verdopplung von $n$. Die Laufzeit des Fensterkernels wächst linear ($2\times$ pro Verdopplung).
@@ -319,7 +319,7 @@ Auch mit `window_mask(n, w)` berechnet ein dichtes $n \times n$-Matrizenprodukt 
   $$\bigl(\phi(\mathbf{Q})\,\phi(\mathbf{K})^\top\bigr)\,\mathbf{V} \;=\; \phi(\mathbf{Q})\,\bigl(\phi(\mathbf{K})^\top \mathbf{V}\bigr)$$
 
 <!--en:2e7187ec-->
-- **Assoziativität nutzen:** Berechnen wir $\phi(\mathbf{K})^\top \mathbf{V} \in \mathbb{R}^{d_h \times d_v}$ zuerst, sinkt der Rechenaufwand von $\Theta(n^2 d_h)$ auf **$\Theta(n d_h d_v)$**, ohne dass wir eine $n \times n$-Matrix bilden.
+- **Assoziativität nutzen:** Wird $\phi(\mathbf{K})^\top \mathbf{V} \in \mathbb{R}^{d_h \times d_v}$ zuerst berechnet, sinkt der Rechenaufwand von $\Theta(n^2 d_h)$ auf **$\Theta(n d_h d_v)$**, ohne dass eine $n \times n$-Matrix gebildet wird.
 
 <!--en:632b15be-->
 ::: {.slide title="Kausale lineare Attention als RNN mit schnellen Gewichten"}
@@ -328,7 +328,7 @@ Auch mit `window_mask(n, w)` berechnet ein dichtes $n \times n$-Matrizenprodukt 
 [Rekurrenter Matrixzustand]{.kicker}
 
 <!--en:e39a46e9-->
-- Unter einer kausalen Maske ($s \le t$) können wir $\phi(\mathbf{q}_t)^\top$ aus den Summen ausklammern. So erhalten wir für die kausale lineare Attention eine exakte Rekurrenz:
+- Unter einer kausalen Maske ($s \le t$) lässt sich $\phi(\mathbf{q}_t)^\top$ aus den Summen ausklammern. Dadurch geht die kausale lineare Attention in eine exakte Rekurrenz über:
   $$\mathbf{o}_t^\top = \frac{\phi(\mathbf{q}_t)^\top \mathbf{S}_t}{\phi(\mathbf{q}_t)^\top \mathbf{z}_t + \epsilon}, \qquad \mathbf{S}_t = \mathbf{S}_{t-1} + \phi(\mathbf{k}_t)\,\mathbf{v}_t^\top$$
 
 <!--en:818751a9-->
@@ -341,7 +341,7 @@ Auch mit `window_mask(n, w)` berechnet ein dichtes $n \times n$-Matrizenprodukt 
 [Zwei gleichwertige Berechnungen]{.kicker}
 
 <!--en:70efb962-->
-Die Zustandsrekurrenz $\mathbf{S}_t = \sum_{s \le t} \phi(\mathbf{k}_s)\mathbf{v}_s^\top$ ist eine Präfixsumme. Wir können sie daher parallel mit `cumsum` oder sequenziell Schritt für Schritt auswerten. Die parallele Form für das Training lautet:
+Die Zustandsrekurrenz $\mathbf{S}_t = \sum_{s \le t} \phi(\mathbf{k}_s)\mathbf{v}_s^\top$ ist eine Präfixsumme und lässt sich daher parallel mit `cumsum` oder sequenziell Schritt für Schritt auswerten. Die parallele Form für das Training lautet:
 
 <!--en:f1f2d486-->
 ::: {.slide title="Parallele und rekurrente lineare Attention im Code (Fortsetzung)"}
@@ -359,7 +359,7 @@ Die rekurrente Form für die Generierung führt einen Zustand der Größe $(d_h,
 [Blockweise parallele Berechnung]{.kicker}
 
 <!--en:dc37a9db-->
-- **Blockweise Zerlegung (Yang et al., 2024):** Wir teilen die Sequenz in $n/c$ Blöcke der Länge $c$ ($c = 64$). Für einen Block mit Anfangsposition $t_0$ und Anfangszustand $(\mathbf{S}, \mathbf{z})$ gilt:
+- **Blockweise Zerlegung (Yang et al., 2024):** Die Sequenz wird in $n/c$ Blöcke der Länge $c$ ($c = 64$) geteilt. Für einen Block mit Anfangsposition $t_0$ und Anfangszustand $(\mathbf{S}, \mathbf{z})$ gilt:
   $$\mathbf{o}_t^\top = \frac{\phi(\mathbf{q}_t)^\top \mathbf{S} + \sum_{t_0 \le s \le t} \big(\phi(\mathbf{q}_t)^\top\phi(\mathbf{k}_s)\big)\,\mathbf{v}_s^\top}{\phi(\mathbf{q}_t)^\top \mathbf{z} + \sum_{t_0 \le s \le t} \phi(\mathbf{q}_t)^\top\phi(\mathbf{k}_s) + \epsilon}$$
 
 <!--en:11ae8593-->
@@ -396,13 +396,13 @@ Die rekurrente Form für die Generierung führt einen Zustand der Größe $(d_h,
 [Grundlegende Einschränkungen]{.kicker}
 
 <!--en:a260c2f9-->
-Verdichten wir eine unbegrenzt lange Folge von Schlüssel-Wert-Paaren in einer festen $d_h \times d_v$-Matrix mit endlichdimensionaler Merkmalsabbildung $\phi$, ergeben sich zwei grundlegende Einschränkungen für den Abruf:
+Die Verdichtung einer unbegrenzt langen Folge von Schlüssel-Wert-Paaren in einer festen $d_h \times d_v$-Matrix mit endlichdimensionaler Merkmalsabbildung $\phi$ bringt zwei grundlegende Einschränkungen für den Abruf mit sich:
 
 <!--en:a2443622-->
 - **1. Begrenzte Kapazität für orthogonale Schlüssel ($\le d_h$ Schlüssel):** Da $\mathbf{S}_t = \sum_{s \le t} \phi(\mathbf{k}_s)\mathbf{v}_s^\top$ äußere Produkte in $\mathbb{R}^{d_h \times d_v}$ summiert, gelingt der Abruf von $\mathbf{v}_s$ ohne Störbeiträge nur, wenn $\phi(\mathbf{q}_t)$ orthogonal zu $\phi(\mathbf{k}_{s'})$ für alle $s' \neq s$ ist. Das ist für höchstens $d_h$ Schlüssel möglich.
 
 <!--en:da78c2d3-->
-- **2. Keine Zuspitzung über die Temperatur:** Bei der Softmax-Funktion gehen die Score-Abstände nach der Skalierung $\mathbf{q} \mapsto \beta \mathbf{q}$ exponentiell in das Gewichtsverhältnis ein ($e^{\beta\Delta} \to \infty$). Im Grenzfall erhält ein einziger Eintrag das gesamte Gewicht. Für $\phi(x) = \mathrm{elu}(x) + 1$ und große $\beta$ gilt dagegen $\phi(\beta \mathbf{q}) \approx \beta\,\mathrm{relu}(\mathbf{q})$, und $\beta$ **kürzt sich in Zähler und Nenner heraus**.
+- **2. Keine Zuspitzung über die Temperatur:** Bei der Softmax-Funktion gehen die Score-Abstände nach der Skalierung $\mathbf{q} \mapsto \beta \mathbf{q}$ exponentiell in das Gewichtsverhältnis ein ($e^{\beta\Delta} \to \infty$). Im Grenzfall erhält ein einziger Eintrag das Gewicht 1. Für $\phi(x) = \mathrm{elu}(x) + 1$ und große $\beta$ gilt dagegen $\phi(\beta \mathbf{q}) \approx \beta\,\mathrm{relu}(\mathbf{q})$, und $\beta$ **kürzt sich in Zähler und Nenner heraus**.
 
 <!--en:aa1a6cf0-->
 ::: {.slide title="Wahl eines Attention-Mechanismus in der Praxis"}
@@ -411,7 +411,7 @@ Verdichten wir eine unbegrenzt lange Folge von Schlüssel-Wert-Paaren in einer f
 [Entscheidungshilfe für die Architektur]{.kicker}
 
 <!--en:611485e1-->
-- **Kurze und mittlere Kontexte ($n \le 32\text{K}$):** Exakte fusionierte FlashAttention (Zeitbedarf $\Theta(n^2 d)$, vollständiger Abruf in einem Schritt).
+- **Kurze und mittlere Kontexte ($n \le 32\text{K}$):** Exakte fusionierte FlashAttention (Zeitbedarf $\Theta(n^2 d)$, vollständiger Abruf in 1 Schritt).
 
 <!--en:9aa817bd-->
 - **Lange Kontexte ($n = 128\text{K}\text{--}1\text{M}$):** Fensterschichten im Wechsel mit regelmäßig eingefügten globalen Schichten (z. B. Gemma 3: Das Verhältnis $5{:}1$ senkt den KV-Cache auf $17\%$).
@@ -423,22 +423,22 @@ Verdichten wir eine unbegrenzt lange Folge von Schlüssel-Wert-Paaren in einer f
 ::: {.slide title="Verständnisfragen zu Kacheln, Caches und linearen Kerneln"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:e2f7e05b-->
-1. **Fenster schmaler als eine Kachel:** Ein fusionierter Kernel mit Kachelgröße $b = 128$ verarbeitet bei Sequenzlänge $n = 2{,}048$ ($T = 16$ Kachelzeilen) und einem kausalen Fenster der Breite $w = 128$ insgesamt $2T - 1 = 31$ Kacheln. Wie viele $128 \times 128$-Kacheln verarbeitet er, wenn Sie das Fenster auf $w = 32$ verkleinern?
+1. **Fenster schmaler als eine Kachel:** Ein fusionierter Kernel mit Kachelgröße $b = 128$ verarbeitet bei Sequenzlänge $n = 2{,}048$ ($T = 16$ Kachelzeilen) und einem kausalen Fenster der Breite $w = 128$ insgesamt $2T - 1 = 31$ Kacheln. Wie viele $128 \times 128$-Kacheln verarbeitet er, wenn das Fenster auf $w = 32$ verkleinert wird?
 
 <!--en:dacbd070-->
-2. **Skalierung der ReLU-Merkmalsabbildung:** Sie verwenden $\phi(x) = \mathrm{relu}(x)$ in der linearen Attention und multiplizieren einen Abfragevektor $\mathbf{q}_t$ mit $\beta = 16$. Um wie viel ändern sich die Attention-Gewichte unter der Annahme $\phi(\mathbf{q}_t)^\top \mathbf{z}_t > 0$?
+2. **Skalierung der ReLU-Merkmalsabbildung:** Bei Verwendung von $\phi(x) = \mathrm{relu}(x)$ in der linearen Attention wird ein Abfragevektor $\mathbf{q}_t$ mit $\beta = 16$ multipliziert. Um wie viel ändern sich die Attention-Gewichte unter der Annahme $\phi(\mathbf{q}_t)^\top \mathbf{z}_t > 0$?
 
 <!--en:d80f2efd-->
-3. **Taylor-Merkmalsabbildung zweiten Grades (Based):** Die Entwicklung $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h}) \approx 1 + \frac{\mathbf{q}^\top\mathbf{k}}{\sqrt{d_h}} + \frac{(\mathbf{q}^\top\mathbf{k})^2}{2d_h}$ lässt sich mit einer Merkmalsabbildung der Dimension $D = 1 + d_h + d_h^2$ faktorisieren. Wie groß ist bei $d_h = 64$ der Zustand $\mathbf{S}_t \in \mathbb{R}^{D \times d_v}$ ($d_v = 64$), und ab welcher Sequenzlänge $n$ ist ein Softmax-KV-Cache größer?
+3. **Taylor-Merkmalsabbildung vom Grad 2 (Based):** Die Entwicklung $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h}) \approx 1 + \frac{\mathbf{q}^\top\mathbf{k}}{\sqrt{d_h}} + \frac{(\mathbf{q}^\top\mathbf{k})^2}{2d_h}$ lässt sich mit einer Merkmalsabbildung der Dimension $D = 1 + d_h + d_h^2$ faktorisieren. Wie groß ist bei $d_h = 64$ der Zustand $\mathbf{S}_t \in \mathbb{R}^{D \times d_v}$ ($d_v = 64$), und ab welcher Sequenzlänge $n$ ist ein Softmax-KV-Cache größer?
 
 <!--en:07dcea37-->
-::: {.slide title="Verständnisfragen zu Kacheln, Caches und linearen Kerneln (Antworten)"}
+::: {.slide title="Verständnisfragen zu Kacheln, Caches und linearen Kerneln (Lösungen)"}
 
 <!--en:929b7671-2-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -465,7 +465,7 @@ Verdichten wir eine unbegrenzt lange Folge von Schlüssel-Wert-Paaren in einer f
 | **Kausales gleitendes Fenster** | $j \le i$ und $i - j < w$ | $\Theta(nwd)$ FLOPs, Cache der Größe $O(wd)$ | $L$ Schichten erreichen über mehrere Schritte $1 + L(w-1)$ Token |
 
 <!--en:bd018e26-->
-| **Fenster- und globale Schichten** | $r$ Fensterschichten je $1$ globale Schicht | Cache-Anteil $\to \dfrac{1}{r+1}$ für $n \gg w$ | Abruf über große Entfernungen in einem Schritt mit einem Bruchteil des KV-Caches |
+| **Fenster- und globale Schichten** | $r$ Fensterschichten je $1$ globale Schicht | Cache-Anteil $\to \dfrac{1}{r+1}$ für $n \gg w$ | Abruf über große Entfernungen in 1 Schritt mit einem Bruchteil des KV-Caches |
 
 <!--en:2a9e9fbf-->
 | **Blocksparsität auf Kachelebene** | $b \times b$-Kachel genau dann überspringen, wenn alle $b^2$ Einträge `False` sind | Fenster mit $w=b$ verarbeitet $2T-1$ statt $T(T+1)/2$ Kacheln | Beschleunigungsfaktor $> 30\times$ bei $n=32\text{K}$. Fensterbreite $w$ und Grenzen gepackter Dokumente an Kachelgröße $b$ ausrichten |

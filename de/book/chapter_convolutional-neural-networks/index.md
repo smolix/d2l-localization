@@ -2,19 +2,19 @@
 # Konvolutionäre Netze
 
 <!--en:029944cc-->
-Alle Bildklassifikatoren, die wir bisher gebaut haben, ignorieren die räumliche Anordnung der Pixel. Sie formen das zweidimensionale Pixelraster in einen eindimensionalen Vektor um. Das mehrschichtige Perzeptron (multilayer perceptron, MLP) aus :numref:`chap_perceptrons` behandelt ein Fashion-MNIST-Foto der Größe $28 \times 28$ wie eine ungeordnete Liste von 784 Zahlen. Würden wir die Pixel in jedem Bild nach derselben festen Zufallspermutation umordnen und das MLP neu trainieren, würde es genau dieselbe Genauigkeit erreichen. Für das menschliche Auge sähen die Bilder dagegen wie reines Rauschen aus. Wir Menschen erkennen einen Turnschuh an seinem Umriss und seinen Texturen. Diese Muster entstehen aus *benachbarten* Pixeln. Ein Umriss hat überall im Bild dieselbe Bedeutung.
+Alle Bildklassifikatoren, die wir bisher gebaut haben, ignorieren die räumliche Anordnung der Pixel. Sie flachen das zweidimensionale Pixelraster zu einem eindimensionalen Vektor ab. Das mehrschichtige Perzeptron (multilayer perceptron, MLP) aus :numref:`chap_perceptrons` behandelt ein Fashion-MNIST-Foto der Größe $28 \times 28$ wie eine ungeordnete Liste von 784 Zahlen. Würden wir die Pixel in jedem Bild nach derselben festen Zufallspermutation umordnen und das MLP neu trainieren, würde es genau dieselbe Genauigkeit erreichen. Für das menschliche Auge sähen die Bilder dagegen wie reines Rauschen aus. Wir Menschen erkennen einen Turnschuh an seinem Umriss und seinen Texturen. Diese Muster entstehen aus *benachbarten* Pixeln. Ein Umriss hat überall im Bild dieselbe Bedeutung.
 
 <!--en:9838d1c2-->
 Einen frühen Hinweis lieferten die Neurowissenschaften. In klassischen Versuchen mit Katzen und Affen entdeckten Hubel und Wiesel, dass Neuronen in frühen Arealen des visuellen Kortex auf Kanten und Balken bestimmter Orientierung reagieren. Jedes Neuron reagiert dabei auf Reize in einem begrenzten Ausschnitt des Gesichtsfelds, seinem *rezeptiven Feld* (receptive field) :cite:`Hubel.Wiesel.1959,Hubel.Wiesel.1962,Hubel.Wiesel.1968`. Später modellierte :citet:`Field.1987` diese Reaktionen auf natürliche Bilder mit einer kleinen Bank lokaler Filter, die er auf jede Bildposition anwandte (:numref:`field_visual`).
 
 <!--en:fb4f9a8d-->
-![Sechs Filter für rezeptive Felder und ihre Antworten auf ein natürliches Bild, nach :citet:`Field.1987`. Links sehen wir die Filter, in der Mitte das Eingabebild und rechts die Filterantworten. Die Abtastabstände sind proportional zur Größe des jeweiligen Filters. Verschiedene Filter reagieren auf unterschiedliche lokale Kantenmuster.](../img/field-visual.png)
+![Sechs Filter für rezeptive Felder und ihre Antworten auf ein natürliches Bild, nach :citet:`Field.1987`. Links stehen die Filter, in der Mitte das Eingabebild und rechts die Filterantworten. Die Abtastabstände sind proportional zur Größe des jeweiligen Filters. Verschiedene Filter reagieren auf unterschiedliche lokale Kantenmuster.](../img/field-visual.png)
 
 <!--en:b6ce82d4-->
 Angeregt durch diese Befunde ordnete Fukushima in seinem Neocognitron :cite:`Fukushima.1980` lokale Detektoren in hierarchischen Schichten an, in denen sich die Detektoren über den Raum hinweg wiederholen. LeCun und sein Team zeigten, wie sich solche Architekturen mit Backpropagation von der Eingabe bis zur Ausgabe darauf trainieren lassen, handgeschriebene Postleitzahlen zu erkennen :cite:`LeCun.Boser.Denker.ea.1989,LeCun.Jackel.Bottou.ea.1995`. Die Repräsentationen in tieferen Schichten trainierter Netze zur Bildverarbeitung ähneln sogar denen in höheren Stufen der Sehbahn von Primaten :cite:`Kuzovkin.Vicente.Petton.ea.2018`. Die Biologie lieferte allerdings nur die Anregung für die Architektur, keinen Bauplan für die Berechnung auf Siliziumchips.
 
 <!--en:65cf35a0-->
-Im Zentrum dieser Architekturen steht die *Faltungsschicht* (convolutional layer). Sie schiebt einen kleinen Faltungskern (kernel) mit denselben Gewichten über jede Nachbarschaft im Bild. Jede Ausgabeeinheit hängt nur von Pixeln in ihrer Nähe ab. Verschieben wir die Eingabe, verschiebt sich die Ausgabe entsprechend. So sind Lokalität und Translationsäquivarianz direkt im Netz verankert, und die Parameteranzahl sinkt um Größenordnungen. Diese *konvolutionären neuronalen Netze* (convolutional neural network, CNN) ermöglichten den entscheidenden Durchbruch auf ImageNet :cite:`Deng.Dong.Socher.ea.2009,Krizhevsky.Sutskever.Hinton.2012`. Neben Vision Transformern bilden sie bis heute eine Grundlage der Computer Vision (:numref:`chap_transformers`).
+Im Zentrum dieser Architekturen steht die *Faltungsschicht* (convolutional layer). Sie schiebt einen kleinen Faltungskern (kernel) mit denselben Gewichten über jede Nachbarschaft im Bild. Jede Ausgabeeinheit hängt nur von Pixeln in ihrer Nähe ab. Verschieben wir die Eingabe, verschiebt sich die Ausgabe entsprechend. So sind Lokalität und Translationsäquivarianz direkt im Netz verankert, und die Parameteranzahl sinkt um Größenordnungen. Diese *konvolutionären neuronalen Netze* (convolutional neural networks, CNNs) ermöglichten den entscheidenden Durchbruch auf ImageNet :cite:`Deng.Dong.Socher.ea.2009,Krizhevsky.Sutskever.Hinton.2012`. Neben Vision Transformern bilden sie bis heute eine Grundlage der Computer Vision (:numref:`chap_transformers`).
 
 <!--en:d976ee85-->
 In diesem Kapitel leiten wir CNNs in drei Schritten aus grundlegenden Prinzipien her und bauen sie auf. Zuerst zeigen wir, was aus einer vollständig verbundenen Schicht wird, wenn wir Lokalität und Translationsäquivarianz fordern. Als einzige lineare Operation bleibt die Faltung (convolution) übrig (:numref:`sec_why-conv`). Dann implementieren wir die zweidimensionale Kreuzkorrelation und lernen mit dem Gradientenabstieg einen Faltungskern zur Kantenerkennung. Wir formulieren die Faltung als Matrizenmultiplikation (*im2col*) und verfolgen, wie sich die rezeptiven Felder mit jeder weiteren Schicht vergrößern (:numref:`sec_conv_layer`). Im zweiten Schritt steuern wir die räumliche Auflösung, das Sichtfeld und die Anzahl der Merkmale, die das Netz darstellen kann. Dazu nutzen wir Padding, Stride und Dilatation (:numref:`sec_padding`), mehrkanalige Filterbänke und $1 \times 1$-Flaschenhälse (:numref:`sec_channels`) sowie lokales und globales Pooling (:numref:`sec_pooling`). Zum Schluss setzen wir diese Bausteine zu LeNet zusammen (:numref:`sec_lenet`). Wir vergleichen LeNet auf Fashion-MNIST mit unserem MLP und untersuchen die gelernten Filter der ersten Schicht. Um den Beitrag des räumlichen induktiven Bias (inductive bias) zu isolieren, trainieren wir LeNet erneut auf Bildern mit zufällig umgeordneten Pixeln. Beim MLP bleibt die Genauigkeit bei einem solchen Training aus Symmetriegründen unverändert. Moderne tiefe Faltungsarchitekturen behandeln wir in :numref:`chap_modern_cnn`.
@@ -86,19 +86,19 @@ Bei jedem der folgenden Materialien ist angegeben, welche Abschnitte dieses Kapi
 Konvolutionäre neuronale Netze: Schichten für die räumliche Struktur von Bildern<br>**Lokalität · Translationsäquivarianz · Kreuzkorrelation · Padding · Kanäle · Pooling · LeNet**
 
 <!--en:67402ace-->
-::: {.slide title="Beim Umformen zum Vektor geht die Bildgeometrie verloren"}
+::: {.slide title="Beim Abflachen von Bildern geht die räumliche Geometrie verloren"}
 
 <!--en:ae166c83-->
 [Motivation und induktiver Bias]{.kicker}
 
 <!--en:d1c67e2f-->
-- **Blind für Permutationen:** Ordnen wir alle 784 Pixel jedes Fashion-MNIST-Bildes nach derselben festen Permutation um, bleibt die Genauigkeit eines MLP gleich ($\approx 87\%$).
+- **Blind für Permutationen:** Eine feste Zufallspermutation aller 784 Pixel jedes Fashion-MNIST-Bildes lässt die Genauigkeit eines MLP unverändert ($\approx 87\%$).
 
 <!--en:874a0bc3-->
 - **Parameterexplosion bei großen Bildern:** Für ein RGB-Bild mit 1 Megapixel benötigt eine vollständig verbundene Schicht $(3 \times 10^6)^2 = 9 \times 10^{12}$ Gewichte (**36 TB** in `float32`).
 
 <!--en:bdbc2d1f-->
-- **Geometrische Vorannahme:** Fordern wir **Lokalität** und **Translationsäquivarianz**, genügen statt Billionen von Gewichten einige Hundert Parameter in einem gemeinsam genutzten Faltungskern.
+- **Geometrische Vorannahme:** Durch **Lokalität** und **Translationsäquivarianz** schrumpfen Billionen von Gewichten auf einige Hundert Parameter in einem gemeinsam genutzten Faltungskern.
 
 <!--en:c2ffd101-->
 ::: {.slide title="Rezeptive Felder beim biologischen und maschinellen Sehen"}
@@ -122,13 +122,13 @@ Hubel und Wiesel entdeckten, dass Neuronen in frühen Arealen des visuellen Kort
 [Aufbau des Kapitels]{.kicker}
 
 <!--en:6e6c72e3-->
-- **§§{sec_why-conv}–§{num:sec_conv_layer} (Symmetrie und Faltungsschicht):** Aus Translationsäquivarianz und Lokalität folgt die 2D-Kreuzkorrelation $\mathbf{Y} = \mathbf{X} \star \mathbf{K}$. Wir berechnen sie mit `im2col` und GEMM.
+- **§§{sec_why-conv}–§{num:sec_conv_layer} (Symmetrie und Faltungsschicht):** Aus Translationsäquivarianz und Lokalität folgt die 2D-Kreuzkorrelation $\mathbf{Y} = \mathbf{X} \star \mathbf{K}$, berechnet über `im2col` und GEMM.
 
 <!--en:e2d5e914-->
 - **§§{sec_padding}–§{num:sec_channels} (Geometrie und Kanäle):** Padding $p$, Stride $s$, Dilatation $d$, 4D-Filterbänke $(c_\textrm{o}, c_\textrm{i}, k_\textrm{h}, k_\textrm{w})$ und $1 \times 1$-Flaschenhälse.
 
 <!--en:67976edf-->
-- **§§{sec_pooling}–§{num:sec_lenet} (Pooling und LeNet):** Parameterfreies Pooling und Überprüfung des gesamten LeNet im Vergleich mit unserem MLP.
+- **§§{sec_pooling}–§{num:sec_lenet} (Pooling und LeNet):** Parameterfreies Pooling und durchgängige Überprüfung von LeNet im Vergleich zum MLP.
 
 <!--en:d8bc79ea-->
 ::: {.slide title="Kennzahlen aus Kapitel §{num:chap_cnn}"}
@@ -137,13 +137,13 @@ Hubel und Wiesel entdeckten, dass Neuronen in frühen Arealen des visuellen Kort
 [Quantitative Ergebnisse]{.kicker}
 
 <!--en:f9c20798-->
-- **Gewichte unabhängig von der Auflösung:** Eine $3 \times 3$-Eingangsschicht von RGB auf 64 Kanäle benötigt bei jeder Bildauflösung $1{,}792$ Parameter. $1 \times 1$-Flaschenhälse senken die Kosten tiefer $3 \times 3$-Schichten um den Faktor $8.5\times$.
+- **Gewichte unabhängig von der Auflösung:** Eine $3 \times 3$-Eingangsschicht von RGB auf 64 Kanäle benötigt bei jeder Bildauflösung $1{,}792$ Parameter. $1 \times 1$-Flaschenhälse senken den Aufwand tiefer $3 \times 3$-Schichten ($8.5\times$ günstiger).
 
 <!--en:f4667bb8-->
 - **Reichweite und Verschiebungstoleranz:** Strides $(2,2,1)$ oder Dilatationen $(1,2,4)$ vergrößern die Reichweite von 3 Schichten von $r=7$ auf $r=15$, also auf etwa das Doppelte. $2 \times 2$-Pooling fängt $50\%$ der Verschiebungen um 1 Pixel ab.
 
 <!--en:e3569e2a-->
-- **Ressourcenverteilung in LeNet:** Die Faltungsschichten enthalten $4.2\%$ der Gewichte, führen aber $85.9\%$ der Multiplikations-Akkumulations-Operationen (MACs) aus.
+- **Ressourcenverteilung in LeNet:** Die Faltungsschichten enthalten $4.2\%$ der Gewichte, führen aber $85.9\%$ der Multiplikationsadditionen (MACs) aus.
 
 <!--en:2caa5954-->
 ::: {.slide title="Verständnisfragen und Lernstrategie für das Kapitel"}

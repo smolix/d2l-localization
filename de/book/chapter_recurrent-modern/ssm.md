@@ -395,13 +395,13 @@ Warum kommen *identische leere Fülltoken* (`blank_fillers=True`) beim S4D-Test 
 - **Keine Anpassung an störende Fülltoken oder wechselnde Abstände:** Stehen wichtige Token an unvorhersehbaren Positionen zwischen wechselnden Fülltoken, mischt jedes feste Filter $K_k$ Zieltoken und Störsignale mit festen Gewichten.
 
 <!--en:45663d15-->
-**Ausblick (§{sec_mamba} Selektive Zustandsraummodelle):** Schrittweite $\boldsymbol{\Delta}_t$, Schreibvektor $\mathbf{B}_t$ und Lesevektor $\mathbf{C}_t$ als Funktionen des Eingabetokens $\mathbf{x}_t$ wählen. Das verbindet die verschiedenen Zeitskalen der S4D-Zustände mit der inhaltsabhängigen Gattersteuerung von `minGRU`.
+**Als Nächstes (§{sec_mamba} Selektive Zustandsraummodelle):** Schrittweite $\boldsymbol{\Delta}_t$, Schreibvektor $\mathbf{B}_t$ und Lesevektor $\mathbf{C}_t$ als Funktionen des Eingabetokens $\mathbf{x}_t$ wählen. Das verbindet die verschiedenen Zeitskalen der S4D-Zustände mit der inhaltsabhängigen Gattersteuerung von `minGRU`.
 
 <!--en:c0622270-->
 ::: {.slide title="Verständnisfragen zur ZOH-Diskretisierung und zum FFT-Padding"}
 
 <!--en:929b7671-->
-[Wissenskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:a3845fe0-->
 Drei Fragen zu zeitkontinuierlichen Zustandsraummodellen:

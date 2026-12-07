@@ -11,7 +11,7 @@ Bei einem synthetischen Datensatz legen wir die Merkmalsverteilung, die wahren G
 ## Erzeugen der Daten
 
 <!--en:ef4135b1-->
-Wir erzeugen $n = 1{,}000$ Trainingsbeispiele mit $d = 2$ Merkmalen. So bleiben die Daten leicht darstellbar, und wir können trotzdem mit mehreren Merkmalen in Matrixform rechnen. Für die Designmatrix $\mathbf{X} \in \mathbb{R}^{1000 \times 2}$ ziehen wir unabhängig standardnormalverteilte Einträge $X_{ij} \sim \mathcal{N}(0, 1)$. Die Labels erzeugen wir aus dem linearen Modell
+Wir erzeugen $n = 1{,}000$ Trainingsbeispiele mit $d = 2$ Merkmalen. So bleiben die Daten leicht darstellbar, und wir können trotzdem mit mehreren Merkmalen in Matrixform rechnen. Für die Entwurfsmatrix $\mathbf{X} \in \mathbb{R}^{1000 \times 2}$ ziehen wir unabhängig standardnormalverteilte Einträge $X_{ij} \sim \mathcal{N}(0, 1)$. Die Labels erzeugen wir aus dem linearen Modell
 
 <!--en:ceffe8eb-->
 mit den wahren Parametern
@@ -44,7 +44,7 @@ Jedes Streudiagramm zeigt einen klaren linearen Trend mit dem erwarteten Vorzeic
 ## Schätzung der Parameter
 
 <!--en:956882f2-->
-In :numref:`subsec_linear-regression-analytic-solution` haben wir die Normalgleichungen für die geschlossene Lösung hergeleitet. Berechnen wir nun die exakte Lösung der kleinsten Quadrate $(\hat{\mathbf{w}}, \hat{b})$ für unsere 1000 Beispiele, indem wir `lstsq` auf die erweiterte Designmatrix $[\mathbf{X}, \mathbf{1}]$ anwenden. Das ist die Referenzlösung für diese endliche Stichprobe. Minibatch-SGD soll sie in :numref:`sec_linear_scratch` möglichst genau erreichen:
+In :numref:`subsec_linear-regression-analytic-solution` haben wir die Normalgleichungen für die geschlossene Lösung hergeleitet. Berechnen wir nun die exakte Lösung der kleinsten Quadrate $(\hat{\mathbf{w}}, \hat{b})$ für unsere 1000 Beispiele, indem wir `lstsq` auf die erweiterte Entwurfsmatrix $[\mathbf{X}, \mathbf{1}]$ anwenden. Das ist die Referenzlösung für diese endliche Stichprobe. Minibatch-SGD soll sie in :numref:`sec_linear_scratch` möglichst genau erreichen:
 
 <!--en:7c381e18-->
 Nun geben wir die tatsächlichen Schätzfehler zusammen mit dem vorhergesagten Standardfehler $\sigma / \sqrt{n}$ aus.
@@ -108,7 +108,7 @@ Synthetische Regressionsdaten: Prüfung anhand der wahren Werte<br>
 - **Mehrdeutigkeit bei realen Daten:** Der Verlust sinkt nicht weiter. Ist das Modell falsch spezifiziert, sind die Labels fehlerhaft oder steckt ein unbemerkter Fehler im Code?
 
 <!--en:54e67ecc-->
-- **Bekannte wahre Werte:** Erzeugen wir $\mathbf{y} = \mathbf{X}\mathbf{w}^* + b^* + \boldsymbol{\epsilon}$ mit $\mathbf{w}^* = (2, -3.4)^\top$, $b^* = 4.2$ und $\sigma = 0.01$, sind das lineare Modell und der quadratische Verlust konstruktionsbedingt statistisch optimal.
+- **Bekannte wahre Werte:** Bei der Datenerzeugung gemäß $\mathbf{y} = \mathbf{X}\mathbf{w}^* + b^* + \boldsymbol{\epsilon}$ mit $\mathbf{w}^* = (2, -3.4)^\top$, $b^* = 4.2$ und $\sigma = 0.01$ sind das lineare Modell und der quadratische Verlust konstruktionsbedingt statistisch optimal.
 
 <!--en:4d99c362-->
 - **Quantitatives Prüfkriterium:** Verfehlt der Verlust die Untergrenze $\frac{1}{2}\sigma^2 = 5 \times 10^{-5}$ oder liegen die Schätzwerte nicht nahe genug an $(\mathbf{w}^*, b^*)$ (Toleranz $\sim 3\sigma/\sqrt{n} \approx 10^{-3}$), deutet dies auf einen Fehler im Code hin.
@@ -123,7 +123,7 @@ Synthetische Regressionsdaten: Prüfung anhand der wahren Werte<br>
 - **Wahre Parameter und hohes Signal-Rausch-Verhältnis:** Gewichte $\mathbf{w}^* = (2, -3.4)^\top$, Bias $b^* = 4.2$ und Standardabweichung des Signals $\sqrt{2^2 + (-3.4)^2} \approx 3.94$ (etwa $400\times$ so groß wie der Rauschpegel $\sigma = 0.01$).
 
 <!--en:e01df669-->
-- **Training und Validierung:** Wir ziehen $2{,}000$ unabhängige, identisch verteilte Beispiele: $1{,}000$ Trainingsbeispiele für die Anpassung und $1{,}000$ Validierungsbeispiele für die Auswertung auf neuen Daten.
+- **Training und Validierung:** $2{,}000$ unabhängige, identisch verteilte Beispiele liefern $1{,}000$ Trainingsbeispiele für die Anpassung und $1{,}000$ Validierungsbeispiele für die Auswertung auf neuen Daten.
 
 <!--en:820c5e2f-->
 ::: {.slide title="Implementierung des Datengenerators"}
@@ -132,7 +132,7 @@ Synthetische Regressionsdaten: Prüfung anhand der wahren Werte<br>
 [Vektorisierte Datenerzeugung]{.kicker}
 
 <!--en:b4b76810-->
-- **Explizite Spaltenform `(-1, 1)`:** Formen wir `w` zu `(d, 1)` um, liefert `matmul(X, w)` eine Spalte der Form `(n, 1)`. Sie passt zu `eps` der Form `(n, 1)`. So vermeiden wir eine unbeabsichtigte äußere Summe der Form `(n, n)` durch Broadcasting.
+- **Explizite Spaltenform `(-1, 1)`:** Durch Umformen von `w` zu `(d, 1)` liefert `matmul(X, w)` eine Spalte der Form `(n, 1)`, passend zu `eps` der Form `(n, 1)`. Das verhindert eine unbeabsichtigte äußere Summe der Form `(n, n)` durch Broadcasting.
 
 <!--en:20fb2ed6-->
 ::: {.slide title="Explizite Aufteilung der PRNG-Schlüssel in JAX" only="jax"}
@@ -150,10 +150,10 @@ Synthetische Regressionsdaten: Prüfung anhand der wahren Werte<br>
 [Plausibilitätsprüfung]{.kicker}
 
 <!--en:f25e1fa3-->
-Wir ziehen $2{,}000$ Beispiele und betrachten das erste Trainingspaar $(\mathbf{x}^{(1)}, y^{(1)})$ zusammen mit seinem gezogenen Rauschwert $\epsilon^{(1)} = y^{(1)} - (\mathbf{w}^{*\top}\mathbf{x}^{(1)} + b^*)$:
+Ziehung von $2{,}000$ Beispielen und Prüfung des ersten Trainingspaars $(\mathbf{x}^{(1)}, y^{(1)})$ zusammen mit seinem gezogenen Rauschwert $\epsilon^{(1)} = y^{(1)} - (\mathbf{w}^{*\top}\mathbf{x}^{(1)} + b^*)$:
 
 <!--en:4c44d0b0-->
-Prüfen Sie die Rechnung direkt: $2 x_1^{(1)} - 3.4 x_2^{(1)} + 4.2$ stimmt mit dem beobachteten Label $y^{(1)}$ bis auf die kleine gaußsche Störung $\epsilon^{(1)}$ der Größenordnung $\sigma = 0.01$ überein.
+Rechnung direkt nachprüfen: $2 x_1^{(1)} - 3.4 x_2^{(1)} + 4.2$ stimmt mit dem beobachteten Label $y^{(1)}$ bis auf die kleine gaußsche Störung $\epsilon^{(1)}$ der Größenordnung $\sigma = 0.01$ überein.
 
 <!--en:2fbb2298-->
 ::: {.slide title="Warum marginale 2D-Streudiagramme breite Bänder zeigen"}
@@ -192,7 +192,7 @@ In marginalen 2D-Streudiagrammen einer multivariaten Funktion geht die Variation
 [Statistische Analyse der Schätzung]{.kicker}
 
 <!--en:2eff2f8a-->
-- **Das Signal hebt sich auf:** Setzen wir $\mathbf{y} = \tilde{\mathbf{X}}\tilde{\mathbf{w}}^* + \boldsymbol{\epsilon}$ in die Normalgleichungen ein, fällt der wahre Parametervektor $\tilde{\mathbf{w}}^*$ heraus.
+- **Das Signal hebt sich auf:** Beim Einsetzen von $\mathbf{y} = \tilde{\mathbf{X}}\tilde{\mathbf{w}}^* + \boldsymbol{\epsilon}$ in die Normalgleichungen fällt der wahre Parametervektor $\tilde{\mathbf{w}}^*$ heraus.
 
 <!--en:1075f988-->
 - **Erwartungstreue und rauschfreier Grenzfall:** Wegen $\mathbb{E}[\boldsymbol{\epsilon}] = \mathbf{0}$ ist $\hat{\tilde{\mathbf{w}}}$ erwartungstreu ($\mathbb{E}[\hat{\tilde{\mathbf{w}}}] = \tilde{\mathbf{w}}^*$) und liefert $\tilde{\mathbf{w}}^*$ bei $\sigma = 0$ bis auf Maschinengenauigkeit.
@@ -216,7 +216,7 @@ In marginalen 2D-Streudiagrammen einer multivariaten Funktion geht die Variation
 [Die statistische Grenze]{.kicker}
 
 <!--en:0933f563-->
-- **Wurzelgesetz für den Stichprobenumfang:** Um den Schätzfehler um den Faktor $10\times$ zu senken, brauchen wir $100\times$ so viele Trainingsbeispiele ($n = 100{,}000$). Senken wir dagegen $\sigma$ um den Faktor $10\times$, sinkt der Fehler unmittelbar um den Faktor $10\times$.
+- **Wurzelgesetz für den Stichprobenumfang:** Ein um den Faktor $10\times$ kleinerer Schätzfehler erfordert $100\times$ so viele Trainingsbeispiele ($n = 100{,}000$). Sinkt dagegen $\sigma$ um den Faktor $10\times$, fällt der Fehler unmittelbar um den Faktor $10\times$.
 
 <!--en:ba157fba-->
 - **Exakte Kovarianz:** $\operatorname{Cov}(\hat{\tilde{\mathbf{w}}} \mid \tilde{\mathbf{X}}) = \sigma^2 (\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}})^{-1}$ wächst bei kollinearen Merkmalen an.
@@ -228,7 +228,7 @@ In marginalen 2D-Streudiagrammen einer multivariaten Funktion geht die Variation
 [Referenzlösung]{.kicker}
 
 <!--en:a6d08a77-->
-Wir lösen die Normalgleichungen für unsere $n = 1{,}000$ Trainingsbeispiele mit `lstsq` und vergleichen die tatsächlichen Parameterfehler mit $\sigma / \sqrt{n} \approx 3 \times 10^{-4}$:
+Lösen der Normalgleichungen für die $n = 1{,}000$ Trainingsbeispiele mit `lstsq` und Vergleich der tatsächlichen Parameterfehler mit $\sigma / \sqrt{n} \approx 3 \times 10^{-4}$:
 
 <!--en:a571df4e-->
 - **Prüftoleranz:** Jeder konvergierte iterative Optimierer in diesem Kapitel sollte bis auf $\sim 10^{-3}$ ($\approx 3\text{ SE}$) an $(\mathbf{w}^*, b^*)$ herankommen.
@@ -237,16 +237,16 @@ Wir lösen die Normalgleichungen für unsere $n = 1{,}000$ Trainingsbeispiele mi
 ::: {.slide title="Verständnisfragen: Verlustuntergrenze, Stichprobenumfang und Kollinearität"}
 
 <!--en:929b7671-->
-[Verständnisfrage]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:a53f3b8a-->
-Sagen Sie für jede Änderung am synthetischen Benchmark die quantitative Auswirkung voraus:
+Welche quantitative Auswirkung hat jede Änderung am synthetischen Benchmark?
 
 <!--en:bf23bb97-->
 1. **Stichprobenumfang und Rauschen:** Wie groß ist der Standardfehler von $\hat{w}_1$ für (a) $n = 100, \sigma = 0.01$ und (b) $n = 1{,}000, \sigma = 0.1$?
 
 <!--en:8c48b484-->
-2. **Nicht modellierter quadratischer Term:** Die wahren Labels entstehen gemäß $y = 2x_1 - 3.4x_2 + 4.2 + 0.5x_1^2 + \epsilon$ mit $x_1, x_2 \sim \mathcal{N}(0, 1)$. Wir passen das lineare Modell $\hat{y} = w_1 x_1 + w_2 x_2 + b$ an. Welcher Parameter nimmt den nicht modellierten Term $0.5x_1^2$ auf, wenn $n \to \infty$ gilt?
+2. **Nicht modellierter quadratischer Term:** Die wahren Labels entstehen gemäß $y = 2x_1 - 3.4x_2 + 4.2 + 0.5x_1^2 + \epsilon$ mit $x_1, x_2 \sim \mathcal{N}(0, 1)$. Angepasst wird das lineare Modell $\hat{y} = w_1 x_1 + w_2 x_2 + b$. Welcher Parameter nimmt den nicht modellierten Term $0.5x_1^2$ auf, wenn $n \to \infty$ gilt?
 
 <!--en:628ea3a3-->
 3. **Korrelierte Merkmale:** Wenn $x_2 = 0.99 x_1 + \sqrt{1 - 0.99^2}\,z$ gilt, warum wachsen die Fehler der einzelnen Gewichte $|\hat{w}_j - w_j^*|$ um den Faktor $\sim 7\times$, während die Vorhersagen $\hat{\mathbf{w}}^\top\mathbf{x}$ auf neuen Testpunkten aus derselben Verteilung genau bleiben?
@@ -264,7 +264,7 @@ Sagen Sie für jede Änderung am synthetischen Benchmark die quantitative Auswir
 3. Bei $x_1 \approx x_2$ ist die Varianz entlang der normierten Richtung der Differenz $x_1 - x_2$ klein ($1 - \rho = 0.01$). Dadurch wächst $\operatorname{Var}(\hat{w}_1 - \hat{w}_2)$. Für neue Testpunkte aus derselben Verteilung gilt aber ebenfalls $x_1 \approx x_2$. Sie hängen daher fast nur von der gut bestimmten Summe $\hat{w}_1 + \hat{w}_2$ ab.
 
 <!--en:ba43a2dd-->
-::: {.slide title="Zusammenfassung und wichtigste Ergebnisse"}
+::: {.slide title="Zusammenfassung und zentrale Ergebnisse"}
 
 <!--en:d018528e-->
 [Zusammenfassung]{.kicker}
@@ -276,7 +276,7 @@ Sagen Sie für jede Änderung am synthetischen Benchmark die quantitative Auswir
 | **Datengenerator** | $\mathbf{y} = \mathbf{X}\mathbf{w}^* + b^* + \boldsymbol{\epsilon}$ | $\mathbf{w}^* = (2, -3.4)^\top$, $b^* = 4.2$, $\sigma = 0.01$ | Lineares Testmodell mit bekannten Parametern ($n = 1{,}000$ Trainings-, $1{,}000$ Validierungsbeispiele) |
 
 <!--en:e3ccc6b9-->
-| **Unvermeidbare Verlustuntergrenze** | $\mathbb{E}[L(\mathbf{w}^*, b^*)] = \frac{1}{2}\sigma^2$ | $5 \times 10^{-5}$ (oder $\sigma^2 = 10^{-4}$ ohne $\frac{1}{2}$) | Erwartetes Plateau der Trainings- und Validierungsverlustkurven |
+| **Unvermeidbare Verlustuntergrenze** | $\mathbb{E}[L(\mathbf{w}^*, b^*)] = \frac{1}{2}\sigma^2$ | $5 \times 10^{-5}$ (oder $\sigma^2 = 10^{-4}$ ohne $\frac{1}{2}$) | Erwartetes Plateau für Trainings- und Validierungsverlust |
 
 <!--en:6b9d7afe-->
 | **Schätzfehler** | $\hat{\tilde{\mathbf{w}}} - \tilde{\mathbf{w}}^* = (\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}})^{-1}\tilde{\mathbf{X}}^\top\boldsymbol{\epsilon}$ | Genau null für $\sigma = 0$ | Trennt statistisch bedingten Fehler vom Optimierungsfehler |

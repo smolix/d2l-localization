@@ -31,6 +31,7 @@ compaction is in git history.
 - admission control → Zulassungssteuerung
 - Advanced → Fortgeschrittene Themen
 - advantage function → Vorteilsfunktion
+- adversarial (objective, critic, optimization) → adversarial — adversariale Zielfunktion, adversarialer Kritiker, adversariale Optimierung (nicht adversariell-)
 - affine-invariant → affininvariant
 - algebraic multiplicity → algebraische Vielfachheit
 - algorithmic stability → algorithmische Stabilität
@@ -51,6 +52,7 @@ compaction is in git history.
 - atom (probability) → Atom
 - attention head → Attention-Kopf
 - attention heatmap → Attention-Heatmap
+- attention sink → Attention-Sink — der Attention-Sink, Plural die Attention-Sinks (nicht Attention-Senke)
 - Attic → Archiv
 - attribution patching → das Attribution-Patching
 - audio frame → Audiozeitrahmen
@@ -62,7 +64,6 @@ compaction is in git history.
 - backward closure → Rückwärtsfunktion — bei der Einführung als Closure bezeichnet
 - backward error → Rückwärtsfehler
 - backward error analysis → Rückwärtsfehleranalyse
-- backward hook → Vorwärts-Hook
 - backward recurrence → Rückwärtsrekursion
 - backward stable → rückwärtsstabil
 - banded matrix → die Bandmatrix
@@ -130,11 +131,10 @@ compaction is in git history.
 - central difference → zentrale Differenz — the derivative approximation as a quotient: zentraler Differenzenquotient
 - central path → zentraler Pfad
 - certainty equivalence → Sicherheitsäquivalenz
-- channel mixing → Mischen zwischen Token
 - channel-first / channel-last (axis order) → Channel-First / Channel-Last
-- channel-last → Channel-First
 - characteristic polynomial → charakteristisches Polynom
 - chat template → Chatvorlage
+- Check Your Understanding (slide kicker) → Verständnis prüfen — einheitlicher Slide-Kicker [Verständnis prüfen]{.kicker}; für Verständnisfragen-Abschnitte [Verständnisfragen]{.kicker}
 - checkerboard artifact → Schachbrettartefakt — Plural Schachbrettartefakte
 - Chernoff method → Chernoff-Methode
 - child module → Kindmodul
@@ -163,6 +163,7 @@ compaction is in git history.
 - cluster bootstrap → Cluster-Bootstrap — erneutes Ziehen ganzer Gruppen
 - co-adaptation → Koadaptation
 - code (program text) → der Code
+- Code Verification (slide kicker) → Überprüfung mit Code
 - codebook → Codebuch
 - codeword → Codewort
 - coding agent → Programmieragent — der Programmieragent
@@ -314,7 +315,6 @@ compaction is in git history.
 - double integrator → Doppelintegrator
 - double-sampling problem → Problem des doppelten Samplings
 - doubling scan → Verdopplungsscan
-- down-projection → Aufwärtsprojektion
 - draft model → Entwurfsmodell
 - dry run → Probelauf
 - dtype promotion → automatische Typumwandlung — cast: umwandeln
@@ -365,11 +365,13 @@ compaction is in git history.
 - excess loss → Überschussverlust
 - exchangeability → Austauschbarkeit
 - execution counter → Ausführungszähler — der Ausführungszähler
+- Exercise (before :exref:) → Übung — Singular Übung :exref:`...`, Plural Übungen :exref:`...`
 - expansion layer → Erweiterungsschicht
 - expectile → Expektil
 - experimental arm → Versuchsvariante — im laufenden Vergleich kurz „Variante“
 - expert buffer → Expertenpuffer
 - explaining away → Wegerklären
+- exponent bias (floating-point) → Exponenten-Bias — IEEE-754-Gleitkommaformat
 - exponential integrator → exponentieller Integrator
 - exponential tilt → exponentielle Kippung — descriptive gloss: exponentielle Umgewichtung
 - exposed communication time → nicht überdeckte Kommunikationszeit
@@ -381,7 +383,6 @@ compaction is in git history.
 - false discovery rate → Falschentdeckungsrate
 - false-positive rate → Falsch-Positiv-Rate
 - fan-in / fan-out (number of inputs / outputs) → Fan-in / Fan-out
-- fan-out → Fan-in
 - Fano's inequality → Fano-Ungleichung
 - fast weight programmer → Fast Weight Programmer — der
 - fast weights → schnelle Gewichte
@@ -416,6 +417,7 @@ compaction is in git history.
 - forward error → Vorwärtsfehler
 - forward Euler / backward Euler → explizites Euler-Verfahren / implizites Euler-Verfahren — einzelne Schritte: expliziter / impliziter Euler-Schritt
 - forward gradient → Vorwärtsgradient
+- forward hook / backward hook → Vorwärts-Hook / Rückwärts-Hook
 - forward over reverse → Vorwärts- über Rückwärtsmodus — entsprechend „Rückwärts- über Rückwärtsmodus“
 - forward rollout → Vorwärtssimulation
 - foundation model → Basismodell
@@ -426,14 +428,17 @@ compaction is in git history.
 - freezing → Einfrieren
 - from-scratch implementation → eigene Implementierung
 - Fréchet distance → Fréchet-Abstand — Abkürzung FD
+- Fréchet Inception Distance (FID) → Fréchet Inception Distance (FID) — die FID (feminin, zu Distance), im Unterschied zu der Fréchet-Abstand (der FD)
 - full-batch gradient descent → Gradientenabstieg auf dem gesamten Trainingssatz
 - fused kernel → fusionierter Kernel
 - fused loss → kombinierte Verlustfunktion — combines softmax and logarithm in one operation
 - gain → Verstärkungsfaktor — per component; gain vector Verstärkungsvektor
 - gain vector → Verstärkungsvektor
+- Gamma distribution → Gamma-Verteilung — mit Bindestrich wie Beta-, Gauß-, Poisson-, Dirichlet-Verteilung (style.md §6.1)
 - gap ratio → Betragsverhältnis — der beiden betragsgrößten Eigenwerte
 - gate (recurrent cells) → Gatter
 - gated feed-forward network → Feedforward-Netz mit Gate
+- Gated Linear Attention (GLA) → Gated Linear Attention (GLA) — Eigenname englisch belassen
 - gating weight → Gate-Gewicht
 - Gaussian integral → Gauß-Integral
 - Gaussian naive Bayes → Gauß-Naive-Bayes
@@ -472,9 +477,11 @@ compaction is in git history.
 - group centering → Gruppenzentrierung
 - group normalization → Gruppennormalisierung
 - group width/count → Gruppenbreite/Gruppenzahl
+- grouped-query attention (GQA) / multi-query attention (MQA) → Grouped-Query-Attention (GQA) / Multi-Query-Attention (MQA) — feminin, durchgekoppelt nach style.md §3.4
 - growth rate → Wachstumsrate
 - guard (compiler guard) → Prüfbedingung
 - guard (training safeguard) → Schutz
+- guidance / guided (diffusion models) → Guidance / gesteuert — die Guidance; Partizip/Adjektiv gesteuert (gesteuerter Sampler, gesteuertes Feld)
 - Gumbel-max trick → Gumbel-Max-Trick
 - half-life → Halbwertszeit
 - hard assignment → harte Zuordnung
@@ -504,6 +511,7 @@ compaction is in git history.
 - imitation learning → Imitationslernen
 - immediate basin → unmittelbares Einzugsgebiet
 - implicit function theorem → Satz über implizite Funktionen
+- importance ratio → Wichtigkeitsgewicht — das Wichtigkeitsgewicht, Plural die Wichtigkeitsgewichte
 - importance weighting → Wichtigkeitsgewichtung
 - increment (SDE) → Zuwachs
 - independence error → Unabhängigkeitsfehler — Fehler durch unabhängige Ziehungen beim parallelen Demaskieren
@@ -533,6 +541,7 @@ compaction is in git history.
 - iterative refinement → iterative Nachbesserung
 - Itô isometry → Itô-Isometrie
 - Itô's lemma → Itô-Lemma
+- Jacobian factor (change of variables) → Betrag der Jacobi-Determinante — nicht Jacobi-Faktor
 - Jacobian term → Jacobi-Term — contribution of the Jacobian determinant to the log density
 - Jacobian-vector product → Jacobi-Vektor-Produkt — Abkürzung JVP
 - joint density → gemeinsame Dichte
@@ -544,23 +553,27 @@ compaction is in git history.
 - kernel (linear layer (Keras, NNX)) → Gewichtsmatrix
 - kernel (transition model of an MDP) → Übergangskern
 - kernel fusion → Kernel-Fusion
+- kernel launch → Kernel-Start — der Kernel-Start, Plural die Kernel-Starts (style.md §3.4)
 - kernel MMD → Kernel-MMD
 - kernel replay → Wiedergabe von Kernelstarts
 - kernel Stein discrepancy → Kernel-Stein-Diskrepanz
 - kernel tap → Abtastpunkt des Faltungskerns
 - key rebinding → Neubelegung eines Schlüssels
+- Key Takeaways / Section Takeaways (slide kicker) → Das Wichtigste in Kürze — einheitlicher Zusammenfassungs-Kicker [Das Wichtigste in Kürze]{.kicker}
 - key–value head → Schlüssel-Wert-Kopf — short KV-Kopf
 - knot → Knoten
 - Kraft budget → Kraft-Budget
 - Kraft's inequality → Kraft-Ungleichung
 - Kreiss constant → Kreiss-Konstante
 - Kreiss matrix theorem → Matrixsatz von Kreiss
+- KV cache → KV-Cache — der KV-Cache, Genitiv des KV-Caches
 - label dropout → Label-Dropout
 - label noise → Labelrauschen
 - label switching → Labeltausch
 - labeling → Labelzuweisung
 - lag (time offset) → zeitlicher Abstand
 - lag features → zeitversetzte Merkmale
+- lag-1 autocorrelation → Autokorrelation bei zeitlichem Abstand 1
 - Lagrange remainder → Lagrange-Restglied
 - Language Models → Sprachmodelle
 - language-modeling head → Ausgabekopf des Sprachmodells
@@ -619,6 +632,7 @@ compaction is in git history.
 - log-RMSE → Log-RMSE
 - log-SNR clock → Zeitskala der Log-SNR
 - log-sum-exp sandwich → beidseitige Schranke für Log-Sum-Exp
+- logit → das Logit — Neutrum (das Logit, des Logits, Plural die Logits)
 - look-ahead point → vorausberechneter Punkt
 - loss certificate → Informationsnachweis durch den Verlust
 - loss floor → Untergrenze des Verlusts
@@ -643,6 +657,7 @@ compaction is in git history.
 - marketplace → Marktplatz
 - Markov condition → Markov-Bedingung
 - Markov model → Markov-Modell
+- master parameters / master copy / master state → Hauptparameter / Hauptkopie / Hauptzustand — analog zu master weights → Hauptgewichte
 - master weights → Hauptgewichte
 - match-and-copy head → Kopf zum Abgleichen und Kopieren
 - Mathematics for Deep Learning → Mathematik für Deep Learning
@@ -706,12 +721,14 @@ compaction is in git history.
 - moment matching → Momentenabgleich
 - monkey saddle → Affensattel
 - monotone quantile coupling → monotone Quantilkopplung
+- Motivation & Mental Model (slide kicker) → Motivation und Grundidee
 - move rule → Verschiebungsregel — Übertragen eines Faktors auf die andere Seite des inneren Produkts
 - moving average → gleitender Mittelwert
 - multi-head latent attention → Multi-Head Latent Attention — die
 - multi-query associative recall → assoziativer Abruf mit mehreren Abfragen — Abrufgenauigkeit = share of correctly retrieved values
 - multi-step return → Mehrschrittertrag
 - multi-step target → Mehrschrittziel
+- multilayer perceptron → mehrschichtiges Perzeptron — Plural mehrschichtige Perzeptronen (Genitiv Singular des Perzeptrons)
 - multiply-add → Multiplikationsaddition
 - multistep method → Mehrschrittverfahren
 - multivariable calculus → Analysis mehrerer Variablen
@@ -847,6 +864,7 @@ compaction is in git history.
 - pinball loss → Pinball-Verlust
 - pinned memory → auslagerungsgesperrter Speicher
 - Pinsker's inequality → Pinsker-Ungleichung
+- pixel → das Pixel — durchgängig Neutrum (das Pixel, ein helles Pixel)
 - placeholder → Platzhalter
 - plain network/block → unverzweigtes Netz/unverzweigter Block
 - plant → Regelstrecke
@@ -905,9 +923,11 @@ compaction is in git history.
 - proper function → eigentliche Funktion
 - proper scoring rule → echte Bewertungsregel
 - proposal distribution → Vorschlagsverteilung
+- Proposition (statement header) → Proposition — **Proposition (...).** getrennt von **Satz (...).** (**Theorem**) nach style.md §6
 - prototype baseline → Prototypen-Baseline
 - provider tier → Anbietergruppe
 - proximal gradient descent → proximaler Gradientenabstieg
+- Proximal Policy Optimization (PPO) → Proximal Policy Optimierung (PPO) — nach Autorenfestlegung in ppo.md
 - proxy model → Stellvertretermodell
 - proxy run → Probelauf
 - pseudo-count (conjugate prior for count data) → Pseudohäufigkeiten — usually plural (pseudo-counts)
@@ -916,6 +936,7 @@ compaction is in git history.
 - pull (bandit) → Zug
 - pull an arm → an einem Arm ziehen
 - Q-network → Q-Netz
+- QK-Norm → QK-Norm — die QK-Norm
 - QR factorization → QR-Zerlegung
 - quadratic ceiling → quadratische obere Schranke
 - quadratic variation → quadratische Variation
@@ -969,6 +990,7 @@ compaction is in git history.
 - representation autoencoder → Repräsentationsautoencoder
 - residual branch → Residualzweig
 - residual MLP → Residual-MLP
+- residual stream → Residualstrom — der Residualstrom, Genitiv des Residualstroms
 - resolvent norm → Resolventennorm
 - response map → Antwortkarte
 - response weight → Antwortgewicht
@@ -1029,6 +1051,7 @@ compaction is in git history.
 - score gap → Score-Abstand — not Scoredifferenz (loan + German noun takes a hyphen)
 - score map → Score-Karte
 - score stripe → Streifen der Score-Matrix
+- score-based → Score-basiert — mit Bindestrich und großem S analog zu Score-Matching und Score-Funktion (style.md §3.4)
 - score-function estimator → Score-Funktionsschätzer
 - scoring rule → Bewertungsregel
 - scratch space → temporärer Speicher
@@ -1053,6 +1076,7 @@ compaction is in git history.
 - shard (file of a corpus) → Teildatei
 - shard (part of tensor/minibatch) → Partition — minibatch part, locally stored part of a tensor
 - sharding → Partitionierung — splitting training state across GPUs
+- shared expert → gemeinsamer Experte — stets aktiver Experte ohne Routing in MoE-Modellen
 - shatter → zertrümmern
 - shear → Scherung
 - shift invariance → Verschiebungsinvarianz
@@ -1089,11 +1113,12 @@ compaction is in git history.
 - sliding window → gleitendes Fenster
 - sliding-window attention → Attention mit gleitendem Fenster
 - slippery ice → rutschiges Eis
-- slow weights → schnelle Gewichte
+- slow weights → langsame Gewichte
 - SM contention → Konkurrenz um SMs
 - smoke test → Funktionstest
 - snapshot (SVRG) → Referenzpunkt
 - snapshot gradient (SVRG) → Referenzgradient
+- sneaker (Fashion-MNIST class) → Sneaker — einheitliches Klassenlabel statt Wechsel mit Turnschuh
 - soft assignment → weiche Zuordnung
 - soft backup → weiches Backup
 - soft lookup → weiches Nachschlagen
@@ -1178,6 +1203,7 @@ compaction is in git history.
 - stray fraction → Anteil modusferner Samples
 - stream code → Stromcode
 - strict saddle point → strikter Sattelpunkt
+- strictly convex / strict convexity → strikt konvex / strikte Konvexität
 - strictly proper → streng echt
 - stride (numerical integration) → Schritt
 - string reversal → Umkehrung von Zeichenketten — in the experiment short Umkehraufgabe
@@ -1187,11 +1213,13 @@ compaction is in git history.
 - strong scaling / weak scaling → starke Skalierung / schwache Skalierung
 - structural re-parameterization → strukturelle Reparametrisierung
 - studentized bootstrap → studentisiertes Bootstrap-Verfahren
+- Study Guide (slide kicker) → Lesehinweise
 - sub-exponential → subexponentiell
 - sub-Gaussian → subgaußsch
 - sublevel set → Subniveaumenge
 - subnormal number → subnormale Zahl
 - subword token → Subworttoken
+- Summary & Key Takeaways (slide title) → Zusammenfassung und zentrale Ergebnisse
 - sup norm → Supremumsnorm
 - support (counted pairs) → Besuchszahl
 - support overlap → Überdeckung des Zielträgers — source support must contain the whole target support
@@ -1245,6 +1273,7 @@ compaction is in git history.
 - time-marginal → Randverteilung zum jeweiligen Zeitpunkt — für die Dichte „Randdichte zum jeweiligen Zeitpunkt“
 - token advantage → Tokenvorteil
 - token collapse → Kollaps der Tokenrepräsentationen
+- token mixing / channel mixing → Mischen zwischen Token / Mischen zwischen Kanälen
 - token spread → Tokenstreuung
 - Tools for Deep Learning → Werkzeuge für Deep Learning
 - top Lyapunov exponent → größter Lyapunov-Exponent
@@ -1273,6 +1302,7 @@ compaction is in git history.
 - truncated SVD → abgeschnittene SVD — ausgeschrieben „abgeschnittene Singulärwertzerlegung“
 - truncation (recording cut short) → Abbruch
 - truncation trick → Truncation-Trick
+- trunk (shared feature network) → Stamm — der Stamm, gepaart mit Ausgabekopf (nicht Netzteil)
 - Tweedie's formula → Tweedies Formel
 - twin critics → zwei Kritiker
 - two-band benchmark → Benchmark mit zwei Datenbändern
@@ -1292,6 +1322,7 @@ compaction is in git history.
 - unmasking → Demaskierung
 - unreliable tail → unzuverlässiger Rand
 - up-projection / down-projection (SwiGLU-FFN) → Aufwärtsprojektion / Abwärtsprojektion
+- update (optimization step) → Aktualisierung — oder Aktualisierungsschritt, Aktualisierungsregel
 - update-to-data ratio → Verhältnis von Updates zu Daten — quantitatively Updates pro Umgebungsschritt
 - upper bulk edge → obere Intervallgrenze
 - upstream gradient → eingehender Gradient
@@ -1321,6 +1352,7 @@ compaction is in git history.
 - warm start → Initialisierung mit dem bisherigen Plan — in MPC: Initialisierung mit dem bisherigen Plan
 - warm-up (Markov chain) → Aufwärmphase
 - Wasserstein gradient flow → Wasserstein-Gradientenfluss
+- Wasserstein-1 distance → Wasserstein-1-Abstand — kurz $W_1$-Abstand (analog zu Wasserstein-2-Abstand, nicht -Distanz)
 - water-filling → Water-Filling
 - weak scaling → schwache Skalierung
 - weight EMA → EMA der Gewichte
@@ -1349,6 +1381,7 @@ compaction is in git history.
 - write vector → Schreibvektor
 - zero ablation → Nullablation
 - zero eigenvector → Eigenvektor zum Eigenwert null
+- zero padding → Zero-Padding — das Zero-Padding (konsistent mit de.jsonl)
 - zero-centered gradient penalty → um null zentrierter Gradientenstrafterm
 - zero-extension → Fortsetzung mit null
 - zero-one error → Null-Eins-Fehler

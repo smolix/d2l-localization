@@ -160,7 +160,7 @@ Mehrere Eingabe- und Ausgabekanäle<br>**Mehrkanal-Faltungskerne · Merkmalskart
 - **Skalierungsgrenze durch $c_\textrm{i} c_\textrm{o}$:** Jeder Ausgabekanal ist mit jedem Eingabekanal verbunden. Eine einzige Schicht von $256 \to 256$ Kanälen mit $3 \times 3$-Filtern benötigt daher **$590{,}080$ Parameter** und **$1.85 \times 10^9$ MACs** bei $56 \times 56$.
 
 <!--en:6263b39a-->
-- **Lösungsansatz:** $1 \times 1$-Flaschenhalsprojektionen senken beides um den Faktor $8.5\times$.
+- **Lösungsansatz:** $1 \times 1$-Flaschenhalsprojektionen senken beides ($8.5\times$ weniger Aufwand).
 
 <!--en:c449b1cb-->
 ::: {.slide title="Kreuzkorrelation mit mehreren Eingabekanälen"}
@@ -289,7 +289,7 @@ Bei $k_\textrm{h} = k_\textrm{w} = 1$ umfasst das räumliche Fenster nur ein Pix
 [Von (c_i, H, W) nach (c_i, H*W) umformen, ohne Werte wie bei im2col zu duplizieren]{.kicker}
 
 <!--en:7073f7c0-->
-::: {.slide title="1×1-Flaschenhälse senken Parameteranzahl und MACs um den Faktor 8.5"}
+::: {.slide title="1×1-Flaschenhälse: 8.5× weniger Parameter und MACs"}
 
 <!--en:8243e380-->
 [Den Aufwand breiter 3×3-Faltungen durch ein kleineres Produkt c_i * c_o senken]{.kicker}
@@ -298,7 +298,7 @@ Bei $k_\textrm{h} = k_\textrm{w} = 1$ umfasst das räumliche Fenster nur ein Pix
 - **Direkte $3 \times 3$-Faltung ($256 \to 256$):** $589{,}824$ Gewichte und $1.85 \times 10^9$ MACs bei $56 \times 56$
 
 <!--en:fa0351f2-->
-- **Flaschenhals ($256 \xrightarrow{1\times 1} 64 \xrightarrow{3\times 3} 64 \xrightarrow{1\times 1} 256$):** Nur $16{,}384 + 36{,}864 + 16{,}384 = 69{,}632$ Gewichte (**Reduktion um den Faktor $8.5\times$**)
+- **Flaschenhals ($256 \xrightarrow{1\times 1} 64 \xrightarrow{3\times 3} 64 \xrightarrow{1\times 1} 256$):** Nur $16{,}384 + 36{,}864 + 16{,}384 = 69{,}632$ Gewichte (**$8.5\times$ weniger**)
 
 <!--en:f6ba3d9c-->
 - **Notwendige Nichtlinearitäten:** ReLU zwischen den 3 linearen Schichten verhindert, dass sie zu einer einzigen Matrix vom Rang 64 zusammenfallen.
@@ -310,10 +310,10 @@ Bei $k_\textrm{h} = k_\textrm{w} = 1$ umfasst das räumliche Fenster nur ein Pix
 [Die vollständige Vernetzung der Kanäle in modernen CNNs faktorisieren]{.kicker}
 
 <!--en:73317876-->
-- **Gruppierte Faltung ($g$ Gruppen):** Die Aufteilung der Kanäle in $g$ unabhängige Gruppen senkt die Anzahl der Gewichte und MACs um den Faktor $g\times$ (ResNeXt, RegNet).
+- **Gruppierte Faltung ($g$ Gruppen):** Die Aufteilung der Kanäle in $g$ unabhängige Gruppen senkt die Anzahl der Gewichte und MACs ($g\times$ weniger; ResNeXt, RegNet).
 
 <!--en:7ff32900-->
-- **Tiefenweise separierbare Faltung ($g = c_\textrm{i}$ + $1 \times 1$):** Räumliche Filterung ($c_\textrm{i} k^2$) und Kanalmischung ($c_\textrm{o} c_\textrm{i}$) laufen getrennt ab. Der Aufwand sinkt um den Faktor $\approx 8\text{--}9\times$ bei $3 \times 3$-Schichten (MobileNet, ConvNeXt).
+- **Tiefenweise separierbare Faltung ($g = c_\textrm{i}$ + $1 \times 1$):** Räumliche Filterung ($c_\textrm{i} k^2$) und Kanalmischung ($c_\textrm{o} c_\textrm{i}$) laufen getrennt ab ($\approx 8\text{--}9\times$ geringerer Aufwand bei $3 \times 3$-Schichten; MobileNet, ConvNeXt).
 
 <!--en:fa526291-->
 ::: {.slide title="Verständnisfragen zu Mehrkanalfaltungen und ihrer Skalierung"}
@@ -358,7 +358,7 @@ Die folgenden drei Aufgaben lösen:
 | **Rechenaufwand und Speicher** | $\textrm{MACs} = h_\textrm{o} w_\textrm{o} c_\textrm{o} c_\textrm{i} k_\textrm{h} k_\textrm{w}$ | $\textrm{Activations} = h_\textrm{o} w_\textrm{o} c_\textrm{o}$ | Frühe Schichten benötigen den meisten Aktivierungsspeicher, tiefe und breite Schichten die meisten Parameter |
 
 <!--en:fab47780-->
-| **$1 \times 1$-Faltung** | $\mathbf{Y} = \textrm{reshape}(\mathbf{K}\,\textrm{reshape}(\mathsf{X}))$ | $c_\textrm{o} c_\textrm{i} + c_\textrm{o}$ Parameter | MLP über die Kanäle jedes Pixels. Flaschenhalsprojektionen senken den Aufwand um den Faktor $8.5\times$ |
+| **$1 \times 1$-Faltung** | $\mathbf{Y} = \textrm{reshape}(\mathbf{K}\,\textrm{reshape}(\mathsf{X}))$ | $c_\textrm{o} c_\textrm{i} + c_\textrm{o}$ Parameter | MLP über die Kanäle jedes Pixels. Flaschenhalsprojektionen senken den Aufwand ($8.5\times$ weniger) |
 
 <!--en:59564370-->
 **Ausblick (§{sec_pooling}):** Wie **Pooling-Schichten** lokale Nachbarschaften zusammenfassen, kleine räumliche Verschiebungen abfangen und räumliche Merkmalskarten zu translationsinvarianten Vektoren verdichten.

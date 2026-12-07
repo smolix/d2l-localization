@@ -126,7 +126,7 @@ Der Aufruf lautet `.detach()`.
 Der Aufruf lautet `jax.lax.stop_gradient`.
 
 <!--en:15b4f873-->
-Der Verlust lässt zwei Entscheidungen offen. Woher kommt $\mathbf{u}_{\textrm{ref}}$, und ist die Endzeit $s$ frei oder auf null festgelegt? Die wichtigsten Verfahren entsprechen den vier Kombinationen. Einige setzen die Identität auf anderem Weg als über diesen Verlust durch. Jedes Verfahren ergänzt eigene Details, die :numref:`sec_diffusion-further-reading` beschreibt.
+Der Verlust lässt zwei Entscheidungen offen. Woher kommt $\mathbf{u}_{\textrm{ref}}$, und ist die Endzeit $s$ frei oder auf null festgelegt? Die wichtigsten Verfahren entsprechen den vier Kombinationen. Einige setzen die Identität auf anderem Weg als über diesen Verlust durch. Jedes Verfahren ergänzt eigene Details, wie in :numref:`sec_diffusion-further-reading` beschrieben.
 
 <!--en:ea0749c3-->
 | Geschwindigkeit $\mathbf{u}_{\textrm{ref}}$ | ein Zeitpunkt, $s = 0$ | zwei Zeitpunkte, $s \leq t$ |
@@ -229,7 +229,7 @@ Der andere Ansatz trainiert einen Einschrittgenerator $g_{\boldsymbol\theta}(\ma
 g_{\boldsymbol\theta}(\mathbf{z}) + t\, \boldsymbol\epsilon$ und verringert die Kullback-Leibler-Divergenz ihrer Verteilung $q_{\boldsymbol\theta, t}$ von der Verteilung der verrauschten Daten $p_t$. Ihr Gradient lautet
 
 <!--en:75b29f79-->
-Der Gradient ergibt sich aus dem Score des Schülers abzüglich des Scores des Lehrers. Ein Abstiegsschritt verschiebt jedes verrauschte Sample dorthin, wo die Daten mehr Masse haben, als der Schüler ihnen zuweist. Der Lehrer liefert $\nabla \log p_t$, denn auf dem linearen Pfad ist der Score eine affine Funktion der Geschwindigkeit (:numref:`sec_diffusion-gaussian-paths`). Ein zweites Diffusionsmodell, das parallel mit den Samples des Schülers trainiert wird, liefert $\nabla \log q_{\boldsymbol\theta, t}$ (:numref:`fig_diffusion-dmd`). Wie gut dieser Schüler werden kann, hängt von der Verteilung des Lehrers ab und nicht mehr von dessen einzelnen Trajektorien. Nur wenn echte Bilder in den Verlust eingehen, kann der Schüler den Lehrer übertreffen, etwa durch einen Kritiker wie bei der adversariellen Destillation oder als Ergänzung zum Verteilungsabgleich :cite:`Yin.Gharbi.Park.ea.2024` (:numref:`sec_gan-further-reading`). Bei keiner Variante folgt das Training den Trajektorien der ODE. Für einen gegebenen Rauschvektor kann der Generator daher ein anderes Sample als der Lehrer liefern. Inversion und Bearbeitung über die ODE sind dann nicht mehr möglich.
+Der Gradient ergibt sich aus dem Score des Schülers abzüglich des Scores des Lehrers. Ein Abstiegsschritt verschiebt jedes verrauschte Sample dorthin, wo die Daten mehr Masse haben, als der Schüler ihnen zuweist. Der Lehrer liefert $\nabla \log p_t$, denn auf dem linearen Pfad ist der Score eine affine Funktion der Geschwindigkeit (:numref:`sec_diffusion-gaussian-paths`). Ein zweites Diffusionsmodell, das parallel mit den Samples des Schülers trainiert wird, liefert $\nabla \log q_{\boldsymbol\theta, t}$ (:numref:`fig_diffusion-dmd`). Wie gut dieser Schüler werden kann, hängt von der Verteilung des Lehrers ab und nicht mehr von dessen einzelnen Trajektorien. Nur wenn echte Bilder in den Verlust eingehen, kann der Schüler den Lehrer übertreffen, etwa durch einen Kritiker wie bei der adversarialen Destillation oder als Ergänzung zum Verteilungsabgleich :cite:`Yin.Gharbi.Park.ea.2024` (:numref:`sec_gan-further-reading`). Bei keiner Variante folgt das Training den Trajektorien der ODE. Für einen gegebenen Rauschvektor kann der Generator daher ein anderes Sample als der Lehrer liefern. Inversion und Bearbeitung über die ODE sind dann nicht mehr möglich.
 
 <!--en:7248aa96-->
 ![Destillation durch Verteilungsabgleich. Der Schüler bildet Rauschen $\mathbf{z}$ in einem Schritt auf ein Sample ab. Anschließend wird das Sample bis zum Zeitpunkt $t$ verrauscht. Der Lehrer mit festen Gewichten liefert den Score $\nabla \log p_t$ der verrauschten Daten bei $\mathbf{x}_t$. Ein zweites Diffusionsmodell lernt parallel aus den Samples des Schülers (orange) und liefert den Score $\nabla \log q_{\boldsymbol\theta, t}$ der verrauschten Samples. Die Differenz der beiden Scores ergibt den Gradienten, der den Schüler erreicht (rot).](../img/mdl-diffusion-dmd.svg)
@@ -575,13 +575,13 @@ Der Vergleich des Lehrers ($1$ bis $50$ Euler-Schritte) mit zwei destillierten S
 - **Destillation durch Verteilungsabgleich (DMD, Yin et al., 2024):** Verrauscht die in 1 Schritt erzeugten künstlichen Samples erneut, $\mathbf{x}_t = (1-t)g_{\boldsymbol\theta}(\mathbf{z}) + t\boldsymbol\epsilon$. Der Abstieg für die umgekehrte KL-Divergenz nutzt die Score-Differenz über die Rauschpegel $t$.
 
 <!--en:77e23247-->
-- **Abwägung gegenüber Flussabbildungen:** Ein zusätzlicher adversarieller Kritiker mit echten Bildern (ADD / DMD2) kann in 1 Schritt einen besseren FD als der Lehrer erzielen. Die deterministische Bijektion $\mathbf{z} \leftrightarrow \mathbf{x}_0$ entlang der ODE-Trajektorien geht dabei verloren.
+- **Abwägung gegenüber Flussabbildungen:** Ein zusätzlicher adversarialer Kritiker mit echten Bildern (ADD / DMD2) kann in 1 Schritt einen besseren FD als der Lehrer erzielen. Die deterministische Bijektion $\mathbf{z} \leftrightarrow \mathbf{x}_0$ entlang der ODE-Trajektorien geht dabei verloren.
 
 <!--en:a5c4b78c-->
 ::: {.slide title="Verständnisfragen zu Flussabbildungen, MeanFlow und Gradientenstopp"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:1a4350d9-->
 Fragen zu den Identitäten der Flussabbildung und zur Destillation auf wenige Schritte:
@@ -605,16 +605,16 @@ Fragen zu den Identitäten der Flussabbildung und zur Destillation auf wenige Sc
 ::: {.slide title="Verständnisfragen zu Flussabbildungen, MeanFlow und Gradientenstopp (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:96b8286c-->
-3. **Erhaltung der Zuordnung von Rauschen zu Bild bei 2 Netzauswertungen:** Zur Wahl stehen ein Konsistenzmodell ($s = 0$), eine Flussabbildung mit zwei Zeitpunkten ($s \le t$) und ein adversariell destillierter Einschrittgenerator. Bei welchem Modell hängt das Sample nach 2 Auswertungen weiterhin rein deterministisch vom anfänglichen Rauschen $\mathbf{z}$ ab?
+3. **Erhaltung der Zuordnung von Rauschen zu Bild bei 2 Netzauswertungen:** Zur Wahl stehen ein Konsistenzmodell ($s = 0$), eine Flussabbildung mit zwei Zeitpunkten ($s \le t$) und ein adversarial destillierter 1-Schritt-Generator. Bei welchem Modell hängt das Sample nach 2 Auswertungen weiterhin rein deterministisch vom anfänglichen Rauschen $\mathbf{z}$ ab?
 
 <!--en:23db34b8-->
 **Lösung:**
 
 <!--en:8f6ac6ae-->
-3. **Nur bei der Flussabbildung mit zwei Zeitpunkten ($\bar{\mathbf{u}}(\mathbf{x}_t, s, t)$):** Sie verkettet zwei deterministische Sprünge $\Phi_{0.5 \to 0}(\Phi_{1 \to 0.5}(\mathbf{z}))$ entlang derselben ODE-Trajektorie. Konsistenzmodelle und Einschrittgeneratoren müssen für die zweite Auswertung frisches Rauschen $\boldsymbol\epsilon'$ bei $t = 0.5$ hinzufügen.
+3. **Nur bei der Flussabbildung mit zwei Zeitpunkten ($\bar{\mathbf{u}}(\mathbf{x}_t, s, t)$):** Sie verkettet zwei deterministische Sprünge $\Phi_{0.5 \to 0}(\Phi_{1 \to 0.5}(\mathbf{z}))$ entlang derselben ODE-Trajektorie. Konsistenzmodelle und 1-Schritt-Generatoren müssen für die zweite Auswertung frisches Rauschen $\boldsymbol\epsilon'$ bei $t = 0.5$ hinzufügen.
 
 <!--en:2bd73df3-->
 ::: {.slide title="Zusammenfassung: Verfahren zur Generierung in wenigen Schritten"}
@@ -641,4 +641,4 @@ Fragen zu den Identitäten der Flussabbildung und zur Destillation auf wenige Sc
 | **MeanFlow** | Durchschnittsgeschwindigkeit $\bar{\mathbf{u}}(\mathbf{x}_t, s, t)$ | Ohne Lehrer ($\boldsymbol\epsilon - \mathbf{x}_0$) + 1 JVP | Deterministische Sprünge $t \to r \to s$ | Spart den Trainingslauf des Lehrers, doch die verrauschte Tangente verringert die Streuung |
 
 <!--en:c5c2f7a5-->
-| **DMD / adversarielle Destillation (ADD)** | Einschrittgenerator $g_{\boldsymbol\theta}(\mathbf{z})$ | Lehrer + Score künstlicher Samples / Kritiker | Erneutes Verrauschen bei $>1$ Schritten | Kann in 1 Schritt den FD des Lehrers erreichen oder unterbieten, verliert die Invertierbarkeit der ODE |
+| **DMD / adversariale Destillation (ADD)** | 1-Schritt-Generator $g_{\boldsymbol\theta}(\mathbf{z})$ | Lehrer + Score künstlicher Samples / Kritiker | Erneutes Verrauschen bei $>1$ Schritten | Kann in 1 Schritt den FD des Lehrers erreichen oder unterbieten, verliert die Invertierbarkeit der ODE |

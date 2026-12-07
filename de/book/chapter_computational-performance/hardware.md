@@ -2,19 +2,19 @@
 # Hardware
 
 <!--en:036ff085-->
-Im vorigen Abschnitt haben wir eine GPU durch zwei Konstanten beschrieben, ihre Spitzenrechenleistung $P$ und ihre Speicherbandbreite (memory bandwidth) $\beta$. Eine Operation mit $I$ FLOPs pro Byte erreicht höchstens $\min(P, I\beta)$. Auf der RTX 4090 gilt für bf16-Matrixprodukte $P = 165$ TFLOP/s, die Speicherbandbreite beträgt $\beta \approx 1$ TB/s. In der Zeit, in der die Karte ein Byte aus dem Speicher liest, kann sie 165 Gleitkommaoperationen ausführen. Woher kommen diese beiden Zahlen, und warum dauert die Übertragung eines Bytes so viel länger als ein FLOP?
+Im vorigen Abschnitt haben wir eine GPU durch zwei Konstanten beschrieben, ihre Spitzenrechenleistung $P$ und ihre Speicherbandbreite $\beta$. Eine Operation mit $I$ FLOPs pro Byte erreicht höchstens $\min(P, I\beta)$. Auf der RTX 4090 gilt für bf16-Matrixprodukte $P = 165$ TFLOP/s, die Speicherbandbreite beträgt $\beta \approx 1$ TB/s. In der Zeit, in der die Karte ein Byte aus dem Speicher liest, kann sie 165 Gleitkommaoperationen ausführen. Woher kommen diese beiden Zahlen, und warum dauert die Übertragung eines Bytes so viel länger als ein FLOP?
 
 <!--en:8c1d525f-->
 Betrachten wir ein GPT mit einer Milliarde Parametern, das Text Token für Token erzeugt (:numref:`sec_kv-cache`). Seine Gewichte belegen in bf16 insgesamt 2 GB. Für jedes neue Token muss das Modell alle Gewichte lesen. Für die Berechnung eines Tokens ($2 \times 10^9$ FLOPs) brauchen die Tensor Cores 12 µs. Das Lesen der 2 GB an Gewichten dauert bei den erreichten 0.9 TB/s dagegen 2.2 ms. Eine einzelne Sequenz lässt sich daher mit höchstens rund 450 Token/s dekodieren. Die Recheneinheiten bleiben über 99% der Zeit untätig.
 
 <!--en:e523b495-->
-Drei physikalische Gegebenheiten erklären diesen Unterschied. Daten müssen Chipgrenzen überwinden. Die Zahl der Leitungen zwischen Chips wächst langsamer als die Zahl der Transistoren auf dem Chip. Und ein Byte zu übertragen kostet um Größenordnungen mehr Energie, als mit ihm zu rechnen. Zusammengenommen erklärt das, warum der Knickpunkt (ridge point) $P/\beta$ im Bereich einiger Hundert liegt und über mehrere Hardwaregenerationen gestiegen ist. Als Beispiel dient uns die Workstation, auf der die Notebooks dieses Buchs laufen (vier GPUs vom Typ RTX 4090, Stand Ende 2026). :citet:`Hennessy.Patterson.2011` behandeln die Rechnerarchitektur ausführlich. Die Auswahl der Hardware besprechen wir in :numref:`sec_hardware_buyers`.
+Drei physikalische Gegebenheiten erklären diesen Unterschied. Daten müssen Chipgrenzen überwinden. Die Zahl der Leitungen zwischen Chips wächst langsamer als die Zahl der Transistoren auf dem Chip. Und ein Byte zu übertragen kostet um Größenordnungen mehr Energie, als mit ihm zu rechnen. Zusammengenommen erklärt das, warum der Knickpunkt $P/\beta$ im Bereich einiger Hundert liegt und über mehrere Hardwaregenerationen gestiegen ist. Als Beispiel dient uns die Workstation, auf der die Notebooks dieses Buchs laufen (vier GPUs vom Typ RTX 4090, Stand Ende 2026). :citet:`Hennessy.Patterson.2011` behandeln die Rechnerarchitektur ausführlich. Die Auswahl der Hardware besprechen wir in :numref:`sec_hardware_buyers`.
 
 <!--en:e4c07350-->
 ## Die Speicherhierarchie
 
 <!--en:27b5060f-->
-Jedes Byte, auf das ein Programm zugreift, liegt in einer Speicherhierarchie (memory hierarchy). Je schneller der Speicher, desto kleiner ist seine Kapazität (:numref:`fig_memory_hierarchy`). Register und SRAM-Caches auf dem Chip fassen rund 0.1 GB und liefern einige Dutzend TB/s. Das DRAM außerhalb des GPU-Chips fasst einige Dutzend bis einige Hundert GB bei 1–8 TB/s. Rechenzentrumskarten verwenden dafür *High Bandwidth Memory* (HBM), Karten für den Endkundenmarkt GDDR. Das DRAM des Hosts fasst Hunderte GB bei rund 0.5 TB/s pro CPU-Sockel. NVMe-Flashspeicher fasst Terabytes bei rund 14 GB/s. Noch weiter außen liegt der Netzwerkspeicher.
+Jedes Byte, auf das ein Programm zugreift, liegt in einer Speicherhierarchie. Je schneller der Speicher, desto kleiner ist seine Kapazität (:numref:`fig_memory_hierarchy`). Register und SRAM-Caches auf dem Chip fassen rund 0.1 GB und liefern einige Dutzend TB/s. Das DRAM außerhalb des GPU-Chips fasst einige Dutzend bis einige Hundert GB bei 1–8 TB/s. Rechenzentrumskarten verwenden dafür *High Bandwidth Memory* (HBM), Karten für den Endkundenmarkt GDDR. Das DRAM des Hosts fasst Hunderte GB bei rund 0.5 TB/s pro CPU-Sockel. NVMe-Flashspeicher fasst Terabytes bei rund 14 GB/s. Noch weiter außen liegt der Netzwerkspeicher.
 
 <!--en:c4043676-->
 ![Die Speicherhierarchie Ende 2026. Jede Stufe nach unten fasst um Größenordnungen mehr Bytes und liefert pro Sekunde um Größenordnungen weniger Bytes.](../img/mdl-perf-memory-hierarchy.svg)
@@ -29,7 +29,7 @@ Jedes Byte, auf das ein Programm zugreift, liegt in einer Speicherhierarchie (me
 Wie viele Leitungen Platz finden, hängt von der Entfernung ab. HBM-Stapel sitzen im GPU-Gehäuse wenige Millimeter vom Siliziumchip entfernt. Tausende kurze Leitungen verbinden sie mit dem Chip. Auf die Platine passen Hunderte von Leiterbahnen, in Steckplätze oder Kabel einige Dutzend Lanes. **Mit jedem Schritt weg vom Chip sinkt die Anzahl der Leitungen und damit die Bandbreite um etwa eine Größenordnung.** Eine B200 liest aus dem HBM mit 8 TB/s. Andere GPUs erreicht sie über NVLink 5 mit 0.9 TB/s (rund 36 Lanes mit je 200 Gb/s), den Host über PCIe 5.0 mit 64 GB/s.
 
 <!--en:3450b9d9-->
-![Bandbreite der Datenpfade eines Trainingslaufs Ende 2026. Die Angaben gelten jeweils für eine Richtung. Orange markiert sind die Verbindungen zum Speicher und zum Host auf unserer Workstation.](../img/mdl-perf-bandwidth-ladder.svg)
+![Bandbreite der Datenpfade eines Trainingslaufs Ende 2026. Die Angaben gelten jeweils für eine Richtung. Orange markiert sind die Verbindungen zum Speicher und zum Host der Referenz-Workstation.](../img/mdl-perf-bandwidth-ladder.svg)
 
 <!--en:48e46416-->
 Die Bandbreite bestimmt den Durchsatz bei kontinuierlicher Übertragung. Die *Latenz* ist die Zeit, bis das erste Byte ankommt (:numref:`fig_latency_ladder`, mit Mikrobenchmarks der RTX 4090 von :citet:`Luo.Fan.Li.ea.2024`). Der Start einer einzelnen Operation im Eager-Modus aus Python beansprucht 10–100 µs auf dem Host. Davon entfallen 1–5 µs auf den eigentlichen Kernelstart in der Hardware. In 10 µs kann die RTX 4090 schon 10 MB übertragen. Bei kleinen Operationen überwiegt daher der Aufwand für den Start gegenüber der Zeit für Speicherzugriffe oder Berechnungen.
@@ -185,7 +185,7 @@ Arrays mit dem Speichertyp `'pinned_host'` liegen in auslagerungsgesperrtem Spei
 GPUs in Rechenzentren kommunizieren über dedizierte NVLink-Verbindungsnetze (450 GB/s pro Richtung auf der H100, 900 GB/s auf der B200). Die RTX 4090 für den Endkundenmarkt unterstützt weder NVLink noch direkten Peer-to-Peer-Zugriff (P2P) über PCIe. Wie :numref:`fig_pcie_topology` zeigt, läuft auf unserer Workstation mit vier GPUs jedes Byte von einer GPU zur anderen über zwei PCIe-4.0-Verbindungen. Die erste führt zum DRAM des Hosts, die zweite von dort zur Ziel-GPU. Der Durchsatz ist damit auf die Kopierrate für auslagerungsgesperrten Speicher von rund 23 GB/s begrenzt ($40\times$ langsamer als NVLink 5).
 
 <!--en:6391251c-->
-![Unsere Workstation laut `nvidia-smi topo`. Die vier RTX 4090 sitzen paarweise hinter zwei PCIe-Host-Bridges und verfügen weder über Peer-to-Peer-Zugriff noch über NVLink. Der hervorgehobene Pfad zeigt den Weg jedes Bytes von einer GPU zur anderen.](../img/mdl-perf-pcie-topology.svg)
+![Die Referenz-Workstation laut `nvidia-smi topo`. Die vier RTX 4090 sitzen paarweise hinter zwei PCIe-Host-Bridges und verfügen weder über Peer-to-Peer-Zugriff noch über NVLink. Der hervorgehobene Pfad zeigt den Weg jedes Bytes von einer GPU zur anderen.](../img/mdl-perf-pcie-topology.svg)
 
 <!--en:878b1873-->
 Bei unserem GPT mit einer Milliarde Parametern ($S = 4$ GB an fp32-Gradienten) dauert eine einmalige Übertragung der Gradienten bei 23 GB/s auf unserer Workstation mindestens 0.17 s, über NVLink 5 dagegen < 5 ms. Die 0.17 s sind mehr als die Hälfte der 0.3 s Rechenzeit für einen Schritt mit 8192 Token bei maximalem bf16-Durchsatz.
@@ -215,7 +215,7 @@ Fassen wir $B$ gleichzeitig verarbeitete Sequenzen zu einem Batch zusammen, vert
 :numref:`tab_rules_of_thumb` fasst die wichtigsten Hardwarekonstanten zusammen, die wir im weiteren Verlauf dieses Kapitels verwenden.
 
 <!--en:a97066dd-->
-:Faustregeln für die weitverbreiteten GPUs aus :numref:`tab_gpu_specs`. Die Tabelle zeigt typische Größenordnungen, die Werte unserer Workstation (vier RTX 4090 ohne Peer-to-Peer-Zugriff) und ihre praktische Bedeutung. Die neuesten GPUs für Rechenzentren übertreffen die angegebenen Obergrenzen.
+:Faustregeln für die weitverbreiteten GPUs aus :numref:`tab_gpu_specs`. Die Tabelle zeigt typische Größenordnungen, die Werte der Referenz-Workstation (vier RTX 4090 ohne Peer-to-Peer-Zugriff) und ihre praktische Bedeutung. Die neuesten GPUs für Rechenzentren übertreffen die angegebenen Obergrenzen.
 
 <!--en:4c142f60-->
 | Größe | typische Größenordnung | unsere Workstation | praktische Bedeutung |
@@ -242,7 +242,7 @@ Fassen wir $B$ gleichzeitig verarbeitete Sequenzen zu einem Batch zusammen, vert
 | GPU zu GPU | 450–900 GB/s (NVLink) | $\le 23$ GB/s über den Host (:numref:`sec_multi_gpu`) | bestimmt die Dauer jedes Gradientenaustauschs |
 
 <!--en:f1c3dc0f-->
-| Bytes pro Parameter (Adam) | 16 (fp32), 18 (gemischte Präzision) | 16–18 | bestimmt, welche Modellgröße in den Speicher passt (:numref:`sec_memory_precision`) |
+| Bytes pro Parameter (Adam) | 16 (fp32), 18 (gemischte Genauigkeit) | 16–18 | bestimmt, welche Modellgröße in den Speicher passt (:numref:`sec_memory_precision`) |
 
 <!--en:a653e3ca-->
 | Bytes pro Token bei der Dekodierung | $2N$ + KV-Cache (bf16) | | Token/s $\lesssim \beta / \textrm{bytes per token}$ |
@@ -363,7 +363,7 @@ Aufbau der Hardware: CPUs, GPUs, Tensor Cores und Speicherhierarchie<br>**Speich
 [Zugriffsmuster]{.kicker}
 
 <!--en:5fbe5e09-->
-GPU-DRAM erreicht seine Nennbandbreite $\beta$ nur, wenn sich Zugriffe auf aufeinanderfolgende Adressen zusammenfassen lassen. Wir lesen ein $1\text{ GiB}$ großes `float32`-Array mit `x[idx]` aus, einmal mit der identischen Permutation und einmal mit einer Zufallspermutation:
+GPU-DRAM erreicht seine Nennbandbreite $\beta$ nur, wenn sich Zugriffe auf aufeinanderfolgende Adressen zusammenfassen lassen. Zum Vergleich wird ein $1\text{ GiB}$ großes `float32`-Array mit `x[idx]` einmal über die identische Permutation und einmal über eine Zufallspermutation ausgelesen:
 
 <!--en:12e94181-->
 **Warum zufällige Gather-Zugriffe $8\text{--}10\times$ so lange dauern:** Speichertransaktionen holen **32-Byte-Sektoren**. Bei jedem zufälligen 4-Byte-Zugriff bleiben $28$ von $32\text{ B}$ ungenutzt. Zufällige Adressen verfehlen immer wieder offene **DRAM-Zeilen von Kilobytegröße** und die Caches für die Adressübersetzung.
@@ -447,10 +447,10 @@ GPU-DRAM erreicht seine Nennbandbreite $\beta$ nur, wenn sich Zugriffe auf aufei
 - **Systolische Multiplikation von Matrixblöcken:** Ein einziger Befehl mit `fp32`-Akkumulation verarbeitet einen ganzen Matrixblock. So verteilen Tensor Cores den Aufwand für das Laden des Befehls und den Registerzugriff auf den ganzen Block.
 
 <!--en:3b6e2834-->
-- **Durchsatz je nach Präzision:** `tf32` erreicht $82.6\text{ TFLOP/s}$ ($1\times$), `bf16`/`fp16` verdoppelt den Durchsatz auf $165.2\text{ TFLOP/s}$ ($2\times$) und `fp8` vervierfacht ihn auf $330.4\text{ TFLOP/s}$ ($4\times$).
+- **Durchsatz je nach Genauigkeit:** `tf32` erreicht $82.6\text{ TFLOP/s}$ ($1\times$), `bf16`/`fp16` verdoppelt den Durchsatz auf $165.2\text{ TFLOP/s}$ ($2\times$) und `fp8` vervierfacht ihn auf $330.4\text{ TFLOP/s}$ ($4\times$).
 
 <!--en:cd2f677f-->
-::: {.slide title="Gleitkommaformate: Exponentenbereich und Präzision"}
+::: {.slide title="Gleitkommaformate: Exponentenbereich und Genauigkeit"}
 
 <!--en:024af3ca-->
 [Zahlenformate]{.kicker}
@@ -489,7 +489,7 @@ Der Vergleich zweier Spitzenmodelle für Rechenzentren mit zwei Endkundenkarten 
 | **Knickpunkt ($I^*$, `bf16`)** | $295\text{ FLOP/B}$ | $281\text{ FLOP/B}$ | $164\text{ FLOP/B}$ | $117\text{ FLOP/B}$ |
 
 <!--en:47d2578c-->
-| **GPU-Verbindung (eine Richtung)** | NVLink 4 ($450\text{ GB/s}$) | NVLink 5 ($900\text{ GB/s}$) | PCIe 4.0 ($\le 32\text{ GB/s}$) | PCIe 5.0 ($\le 64\text{ GB/s}$) |
+| **GPU-Verbindung (1 Richtung)** | NVLink 4 ($450\text{ GB/s}$) | NVLink 5 ($900\text{ GB/s}$) | PCIe 4.0 ($\le 32\text{ GB/s}$) | PCIe 5.0 ($\le 64\text{ GB/s}$) |
 
 <!--en:4b9de433-->
 ::: {.slide title="Vom Host zur GPU: auslagerbarer und auslagerungsgesperrter Speicher"}
@@ -513,10 +513,10 @@ Die DMA-Kopiereinheiten der GPU können Minibatches nur dann parallel zur Berech
 [Topologie mehrerer GPUs]{.kicker}
 
 <!--en:f0aa8e1a-->
-- **Weder NVLink noch Peer-to-Peer-Zugriff (P2P) über PCIe:** Wie `nvidia-smi topo` zeigt, läuft auf unserer Workstation jedes Byte von GPU zu GPU über eine PCIe-4.0-Verbindung mit $\times 16$ Lanes zum Host-DRAM und über eine zweite zur Ziel-GPU ($\le 23\text{ GB/s}$, fast **$40\times$ langsamer** als NVLink 5 mit $900\text{ GB/s}$).
+- **Weder NVLink noch Peer-to-Peer-Zugriff (P2P) über PCIe:** Wie `nvidia-smi topo` zeigt, läuft auf der Referenz-Workstation jedes Byte von GPU zu GPU über eine PCIe-4.0-Verbindung mit $\times 16$ Lanes zum Host-DRAM und über eine zweite zur Ziel-GPU ($\le 23\text{ GB/s}$, fast **$40\times$ langsamer** als NVLink 5 mit $900\text{ GB/s}$).
 
 <!--en:6c670de2-->
-- **Folge für unser GPT mit 1 Mrd. Parametern ($4\text{ GB}$ an `fp32`-Gradienten):** Die Übertragung der Gradienten dauert $\ge 0.17\text{ s}$ über PCIe mit Umweg über den Host, gegenüber $< 5\text{ ms}$ über NVLink 5.
+- **Folge für das GPT mit 1 Mrd. Parametern ($4\text{ GB}$ an `fp32`-Gradienten):** Die Übertragung der Gradienten dauert $\ge 0.17\text{ s}$ über PCIe mit Umweg über den Host, gegenüber $< 5\text{ ms}$ über NVLink 5.
 
 <!--en:c434f3fb-->
 ::: {.slide title="LLM-Inferenz im Roofline-Modell: Prefill und Dekodierung"}
@@ -525,7 +525,7 @@ Die DMA-Kopiereinheiten der GPU können Minibatches nur dann parallel zur Berech
 [Analyse der Arbeitslast]{.kicker}
 
 <!--en:4cb24938-->
-Bei der autoregressiven Inferenz eines Sprachmodells mit $N$ Parametern in `bfloat16` ($2N$ Bytes) unterscheiden wir zwei Bereiche der Roofline:
+Bei der autoregressiven Inferenz eines Sprachmodells mit $N$ Parametern in `bfloat16` ($2N$ Bytes) treten zwei Bereiche der Roofline auf:
 
 <!--en:b668aa7a-->
 - **Obergrenze bei einer einzelnen Sequenz:** Für jedes neue Token liest das Modell alle $2N$ Bytes der Gewichte sowie den KV-Cache. Bei der Intensität $I \approx 1 \ll I^*$ bestimmt allein die Speicherbandbreite $\beta$ die Tokenrate:
@@ -544,7 +544,7 @@ Bei der autoregressiven Inferenz eines Sprachmodells mit $N$ Parametern in `bflo
 - **Nahezu konstante $\sim 20\text{ ms}$ pro Speicherdurchlauf ($C/\beta$):** Das gesamte GPU-DRAM einmal zu lesen dauert auf RTX 4090, RTX 5090, H100 und B200 jeweils $18\text{--}24\text{ ms}$.
 
 <!--en:ce62d29d-->
-- **Obergrenze für eine Sequenz bei voller Karte:** Ein Modell, dessen Gewichte den Kartenspeicher füllen, dekodiert eine einzelne Sequenz mit $\beta/C \approx \mathbf{42\text{--}56\text{ tokens/s}}$.
+- **Obergrenze für 1 Sequenz bei voller Karte:** Ein Modell, dessen Gewichte den Kartenspeicher füllen, dekodiert 1 Sequenz mit $\beta/C \approx \mathbf{42\text{--}56\text{ tokens/s}}$.
 
 <!--en:04c98d60-->
 - **Dekodierung im Batch ($B$ Sequenzen):** Jeder Lesezugriff auf die Gewichte dient $B$ Token ($I \approx B$). Der Gesamtdurchsatz steigt linear, bis $B \approx I^*$ gilt.
@@ -553,13 +553,13 @@ Bei der autoregressiven Inferenz eines Sprachmodells mit $N$ Parametern in `bflo
 ::: {.slide title="Verständnisfragen zu Bandbreite, Zahlenformaten und Dekodierung"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:394a8301-->
 Schätzen Sie die folgenden Größen für die RTX 4090 ab ($\beta_{\textrm{achieved}} \approx 0.9\text{ TB/s}$, `bf16`-Spitzenleistung $P = 165\text{ TFLOP/s}$, `fp8`-Spitzenleistung $330\text{ TFLOP/s}$, Knickpunkt $I^* = 164\text{ FLOP/byte}$):
 
 <!--en:d82f2004-->
-1. Wir wechseln von `bfloat16` zu `fp8`, und zwar (a) für einen elementweisen Kernel mit $I = 0.25\text{ FLOP/B}$ und (b) für ein großes Matrixprodukt mit $I = 1{,}000\text{ FLOP/B}$. Um welchen Faktor beschleunigt sich die Rechnung jeweils, und warum erreicht keiner der beiden Fälle $4\times$?
+1. Wechsel von `bfloat16` zu `fp8`, und zwar (a) für einen elementweisen Kernel mit $I = 0.25\text{ FLOP/B}$ und (b) für ein großes Matrixprodukt mit $I = 1{,}000\text{ FLOP/B}$. Um welchen Faktor beschleunigt sich die Rechnung jeweils, und warum erreicht keiner der beiden Fälle $4\times$?
 
 <!--en:d62d1ae2-->
 2. Ein Modell mit 8 Mrd. Parametern in `bfloat16` ($16\text{ GB}$ an Gewichten, KV-Cache vernachlässigt) läuft auf der RTX 4090. Wie hoch ist der maximale Tokendurchsatz für **1 Sequenz** ($B = 1$) und insgesamt für **64 gleichzeitige Sequenzen** ($B = 64$)?
@@ -574,7 +574,7 @@ Schätzen Sie die folgenden Größen für die RTX 4090 ab ($\beta_{\textrm{achie
 2. **1 Sequenz ($B = 1$):** Das Lesen von $16\text{ GB}$ mit $0.9\text{ TB/s}$ dauert $17.8\text{ ms/step}$ $\to$ **$\approx 56\text{ tokens/s}$**. **Batch mit $B = 64$:** Die Dekodierung bleibt bandbreitenbegrenzt ($I \approx 64 < 164$). Jeder Schritt dauert weiterhin $\sim 17.8\text{ ms}$ $\to$ insgesamt **$64 \times 56 \approx 3{,}600\text{ tokens/s}$**.
 
 <!--en:a5e27904-->
-::: {.slide title="Zusammenfassung: Physikalische Gesetzmäßigkeiten und typische Größenordnungen"}
+::: {.slide title="Zusammenfassung: physikalische Gesetzmäßigkeiten und typische Größenordnungen"}
 
 <!--en:c5a222f8-->
 [Das Wichtigste in Kürze]{.kicker}
@@ -595,7 +595,7 @@ Schätzen Sie die folgenden Größen für die RTX 4090 ab ($\beta_{\textrm{achie
 | **Gesetz von Little (SMs)** | $\textrm{In-flight} = \beta \times \textrm{latency}$ | $\approx 250\text{ KB}$ ($128$ SMs) | Kernel brauchen genügend Warps, um $250\text{ ns}$ DRAM-Latenz zu verbergen |
 
 <!--en:ebf9d672-->
-| **Geringere Präzision** | $\textrm{Bytes} \div 2$, Spitzenleistung der Tensor Cores $P \times 2$ | `tf32` $83\text{ TF/s} \to$ `bf16` $165\text{ TF/s}$ | Beschleunigt bandbreitenbegrenzte und rechenbegrenzte Kernel |
+| **Geringere Genauigkeit** | $\textrm{Bytes} \div 2$, Spitzenleistung der Tensor Cores $P \times 2$ | `tf32` $83\text{ TF/s} \to$ `bf16` $165\text{ TF/s}$ | Beschleunigt bandbreitenbegrenzte und rechenbegrenzte Kernel |
 
 <!--en:33127d6d-->
 | **Dekodierung und Speicherdurchlauf** | $\textrm{tok/s} \lesssim \beta / (2N + \textrm{KV})$ | $C/\beta \approx 24\text{ ms}$ ($\sim 42\text{ tok/s}$ bei vollem Speicher) | Bei einer einzelnen Sequenz begrenzt der Speicher die Dekodierung. Batching erhöht die Intensität auf $I \approx B$ |

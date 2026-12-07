@@ -47,7 +47,7 @@ Neue Forschungsarbeiten erscheinen zuerst auf [arXiv](https://arxiv.org/list/cs.
 Eine Rangliste ordnet Modelle nach einer Messgröße. Für ein Projekt zählt eine andere: Wie gut löst das Modell die eigene Aufgabe? Auch ein statischer Benchmark verliert mit der Zeit an Aussagekraft. Modelle erreichen die höchsten möglichen Scores, oder Testfragen gelangen in die Trainingsdaten. Zwei eingestellte Benchmarks veranschaulichen diese Probleme. Das Open LLM Leaderboard prüfte mehr als zehntausend offene Modelle mit festen Benchmarks. 2024 ersetzte es die Benchmarks, weil die Modelle deren Obergrenze erreicht hatten. 2025 wurde die Rangliste eingestellt. Im Februar 2026 stellte OpenAI die Berichterstattung über SWE-bench Verified ein, eine Sammlung echter GitHub-Issues für Programmieragenten. Als Gründe nannte OpenAI die Kontamination der Trainingsdaten und Tests, die korrekte Fehlerbehebungen zurückweisen. OpenAI empfahl den schwierigeren [SWE-bench Pro](https://labs.scale.com/leaderboard/swe_bench_pro). Für die Modellauswahl ziehen wir daher unterschiedliche Arten von Messungen heran:
 
 <!--en:d3bacae0-->
-* [Arena](https://arena.ai/), früher LMArena und Chatbot Arena, ordnet Modelle nach den Präferenzen von Menschen in verdeckten Paarvergleichen. Was die Nutzer der Website im Durchschnitt bevorzugen, kann von den Anforderungen der Zielaufgabe abweichen.
+* [Arena](https://arena.ai/), früher LMArena und Chatbot Arena, ordnet Modelle nach den Präferenzen von Menschen in verdeckten Paarvergleichen. Was die Nutzer der Website im Mittel bevorzugen, kann von den Anforderungen der Zielaufgabe abweichen.
 
 <!--en:42dca9b9-->
 * [LiveBench](https://livebench.ai/) begrenzt die Kontamination, indem es regelmäßig neue Fragen veröffentlicht und die neuesten zunächst zurückhält.
@@ -134,7 +134,7 @@ So wird aus einem Modell, das Sie auf einem Hub finden, eine Softwareabhängigke
 Vortrainierte Modelle, Datensätze und Forschungsarbeiten findet man vor allem auf dem Hugging Face Hub, auf ergänzenden Plattformen und auf arXiv. Ranglisten nach menschlichen Präferenzen, kontaminationsresistente Benchmarks, Tests einzelner Fähigkeiten sowie Preis- und Latenzdaten messen jeweils etwas anderes. Benchmarks werden eingestellt, wenn Modelle die erreichbare Höchstleistung erzielen oder die Aufgaben auswendig lernen. Deshalb entscheidet keine Rangliste allein über die Modellauswahl. Grundlage der Auswahl ist eine kleine Evaluation mit Beispielen aus der eigenen Aufgabe und mit Fehlerbalken. Jedes externe Artefakt ist eine Abhängigkeit in der Softwarelieferkette. Schreiben Sie seine Revision fest, bevorzugen Sie safetensors, prüfen Sie Code aus fremden Repositories und dokumentieren Sie die Lizenz sowie das Ursprungsartefakt.
 
 <!--en:2294243a-->
-## Aufgaben
+## Übungen
 
 <!--en:e809b666-->
 1. **Punktabstände in Arena.** Arena (früher LMArena) passt das Bradley-Terry-Modell aus :numref:`sec_regularized` an die Stimmen aus Paarvergleichen an :cite:`Chiang.Zheng.Sheng.ea.2024` und gibt die Scores auf der Elo-Skala an. Lassen wir Unentschieden außer Betracht, so schlägt Modell A das Modell B mit der Wahrscheinlichkeit
@@ -172,10 +172,10 @@ Vortrainierte Modelle, Datensätze und Forschungsarbeiten findet man vor allem a
     1. Schreiben Sie `save_tensors(path, tensors, metadata)` und `load_tensors(path)` für Wörterbücher mit NumPy-Arrays. Verwenden Sie nur `json`, `struct` und `numpy`. Prüfen Sie, ob Speichern und anschließendes Laden dieselben Arrays ergibt. Falls das Paket `safetensors` installiert ist, prüfen Sie auch, ob `safetensors.numpy.load_file` Ihre Dateien liest.
     1. Ergänzen Sie `load_tensors` um ein Argument, mit dem die Funktion einen einzelnen Tensor anhand seines Namens über `np.memmap` lädt, ohne den übrigen Puffer zu lesen.
     1. Lesen Sie nur den Header von `model.safetensors` aus der Revision `607a30d783dfa663caf39e06633721c8d4cfcd7e` von `openai-community/gpt2`. Rufen Sie dazu mit zwei HTTP-Anfragen gezielt die benötigten Bytebereiche ab. Berechnen Sie aus den Tensorformen die Anzahl der gespeicherten Werte. Weshalb übersteigt sie die 124 Millionen Parameter von GPT-2 small?
-    1. Listen Sie die Prüfungen auf, die ein Ladeprogramm vornehmen muss, bevor es einem Header aus unbekannter Quelle vertraut. Erstellen Sie für jede Prüfung eine fehlerhafte Datei, die bei dieser Prüfung durchfällt. Vergewissern Sie sich, dass Ihr Ladeprogramm alle diese Dateien zurückweist.
+    1. Listen Sie die Prüfungen auf, die ein Ladeprogramm ausführen muss, bevor es einem Header aus unbekannter Quelle vertraut. Erstellen Sie für jede Prüfung eine fehlerhafte Datei, die bei dieser Prüfung durchfällt. Vergewissern Sie sich, dass Ihr Ladeprogramm alle diese Dateien zurückweist.
 
 <!--en:22e59a86-->
-[Diskussionen](https://d2l.discourse.group/t/36845)
+[Diskussion](https://d2l.discourse.group/t/36845)
 
 <!--en:76552394-->
 Ökosystem: vortrainierte Modelle, Datensätze, Ranglisten und Sicherheit der Softwarelieferkette<br>**Modell-Hubs · FineWeb und DataComp · Benchmark-Kontamination · Arena-Elo · Festschreiben von Commits · safetensors und pickle im Vergleich · Lizenzierung**
@@ -187,13 +187,13 @@ Vortrainierte Modelle, Datensätze und Forschungsarbeiten findet man vor allem a
 [Motivation]{.kicker}
 
 <!--en:14a8fba9-->
-- **1. Suche und Auswahl für den Einsatzbereich:** Treffen Sie unter mehr als 3 Mio. öffentlichen Checkpoints eine Vorauswahl. Prüfen Sie, ob die Modelle ihre Ranglisten-Scores auf Ihren Fachdaten erreichen.
+- **1. Suche und Auswahl für den Einsatzbereich:** Unter mehr als 3 Mio. öffentlichen Checkpoints eine Vorauswahl treffen und prüfen, ob die Modelle ihre Ranglisten-Scores auf den eigenen Fachdaten erreichen.
 
 <!--en:fccf1f95-->
-- **2. Bitweise Identität und Reproduzierbarkeit:** Schreiben Sie den exakten 40-stelligen SHA-Hash des Git-Commits für Gewichte, Konfiguration und Tokenizer fest. So bleiben die Läufe auch sechs Monate später identisch.
+- **2. Bitweise Identität und Reproduzierbarkeit:** Den exakten 40-stelligen SHA-Hash des Git-Commits für Gewichte, Konfiguration und Tokenizer festschreiben, damit Läufe auch sechs Monate später identisch bleiben.
 
 <!--en:e243832e-->
-- **3. Sicherheit und Einhaltung der Lizenz:** Verhindern Sie mit `safetensors` die Ausführung fremden Codes durch Pickle-Exploits. Prüfen Sie vor der Bereitstellung die Lizenzbedingungen des Commits.
+- **3. Sicherheit und Einhaltung der Lizenz:** Mit `safetensors` die Ausführung fremden Codes durch Pickle-Exploits verhindern und vor der Bereitstellung die Lizenzbedingungen des Commits prüfen.
 
 <!--en:4a283476-->
 ::: {.slide title="Wo die Community Modelle und Gewichte bereitstellt"}
@@ -256,7 +256,7 @@ Vortrainierte Modelle, Datensätze und Forschungsarbeiten findet man vor allem a
 - **Menschliche Präferenzen und dynamische Tests:** **Arena** (`arena.ai`) misst Präferenzen in verdeckten Paarvergleichen (Elo). **LiveBench** wechselt die zurückgehaltenen Fragen mit objektiven Antworten aus, um Kontamination zu verhindern.
 
 <!--en:1bd88520-->
-- **Fähigkeiten, Kosten und Nutzung:** Kombinieren Sie fachspezifische Testreihen (SWE-bench Pro), **Artificial Analysis** (Qualität im Verhältnis zu Token/s und $\$/\text{M}$ Token) und das Tokenvolumen im Produktivbetrieb bei **OpenRouter**.
+- **Fähigkeiten, Kosten und Nutzung:** Fachspezifische Testreihen (SWE-bench Pro), **Artificial Analysis** (Qualität im Verhältnis zu Token/s und $\$/\text{M}$ Token) und das Tokenvolumen im Produktivbetrieb bei **OpenRouter** kombinieren
 
 <!--en:7d746d8f-->
 ::: {.slide title="Statistische Auflösung der Paarvergleiche in Arena"}
@@ -268,7 +268,7 @@ Vortrainierte Modelle, Datensätze und Forschungsarbeiten findet man vor allem a
 - **Erforderliche Stichprobengröße:** Ein Vorsprung von $+20$ Elo-Punkten ($52.9\%$ Gewinnrate) erfordert **$v \ge (347/10)^2 \approx 1{,}204$ Stimmen im direkten Vergleich**, um überhaupt $2\,\text{SE}$ zu erreichen.
 
 <!--en:0d249d00-->
-- **Rangumkehr in Teilgebieten:** Ein Modell mit einem Gesamtvorsprung von $+20$ Elo-Punkten kann im Verhältnis **$40\%\text{--}60\%$** verlieren, wenn man nur die $10\%$ der Prompts betrachtet, die Ihrer Aufgabe entsprechen.
+- **Rangumkehr in Teilgebieten:** Ein Modell mit einem Gesamtvorsprung von $+20$ Elo-Punkten kann im Verhältnis **$40\%\text{--}60\%$** verlieren, wenn man nur die $10\%$ der Prompts aus dem jeweiligen Zielgebiet betrachtet.
 
 <!--en:5c9dca94-->
 ::: {.slide title="Evaluation für die Zielaufgabe"}
@@ -277,13 +277,13 @@ Vortrainierte Modelle, Datensätze und Forschungsarbeiten findet man vor allem a
 [Auswahl für den eigenen Einsatzbereich]{.kicker}
 
 <!--en:142e625a-->
-- **1. 3–4 Kandidaten auswählen:** Filtern Sie öffentliche Ranglisten nach Lizenz, Parameteranzahl und Obergrenzen für Grafikspeicher und Latenz.
+- **1. 3–4 Kandidaten auswählen:** Öffentliche Ranglisten nach Lizenz, Parameteranzahl und Obergrenzen für Grafikspeicher und Latenz filtern
 
 <!--en:9ec971e6-->
-- **2. Umfang des Evaluationsdatensatzes für Paarvergleiche bestimmen:** Ziehen Sie Eingaben aus realen Arbeitsabläufen. Bestimmen Sie $n$ über den gepaarten Standardfehler $\text{SE} = \sqrt{(p_{10} + p_{01})/n}$ und nehmen Sie triviale sowie schnelle heuristische Baselines auf.
+- **2. Umfang des Evaluationsdatensatzes für Paarvergleiche bestimmen:** Eingaben aus realen Arbeitsabläufen ziehen, $n$ über den gepaarten Standardfehler $\text{SE} = \sqrt{(p_{10} + p_{01})/n}$ bestimmen sowie triviale und schnelle heuristische Baselines aufnehmen.
 
 <!--en:5e6e3436-->
-- **3. Abweichende Paare prüfen:** Untersuchen Sie vor der Auslieferung Beispiele, für deren Ergebnisse gilt: Modell A $\neq$ Modell B.
+- **3. Abweichende Paare prüfen:** Vor der Auslieferung Beispiele untersuchen, für deren Ergebnisse gilt: Modell A $\neq$ Modell B
 
 <!--en:68c1aca9-->
 ::: {.slide title="Bestandteile eines reproduzierbaren Modellartefakts"}
@@ -349,13 +349,13 @@ Hub-Repositories sind Git-Repositories. Der Branch `main`, ein Versionstag (`v1.
 [Umgang mit der Softwarelieferkette]{.kicker}
 
 <!--en:226c3219-->
-- **1. `trust_remote_code=True` und `auto_map`:** Damit laufen die `.py`-Dateien des Repositorys. Verweist `config.json` auf Code in einem externen Repository, schreiben Sie **beide** Commit-Hashes fest.
+- **1. `trust_remote_code=True` und `auto_map`:** Führt `.py`-Dateien des Repositorys aus; verweist `config.json` auf Code in einem externen Repository, **beide** Commit-Hashes festschreiben.
 
 <!--en:61463762-->
-- **2. Lizenz des festgeschriebenen Commits:** Unterscheiden Sie Apache-2.0/MIT von eigenen Nutzungsbeschränkungen (Obergrenzen für monatlich aktive Nutzer) und von Gewichten unter CC-BY-NC, die nur nichtkommerziell genutzt werden dürfen.
+- **2. Lizenz des festgeschriebenen Commits:** Apache-2.0/MIT von eigenen Nutzungsbeschränkungen (Obergrenzen für monatlich aktive Nutzer) und nichtkommerziellen CC-BY-NC-Gewichten unterscheiden
 
 <!--en:bd5b8c10-->
-- **3. Cache bereinigen:** Prüfen und entfernen Sie veraltete Datenobjekte in `~/.cache/huggingface` mit `hf cache ls`, `hf cache rm` und `hf cache prune`.
+- **3. Cache bereinigen:** Veraltete Datenobjekte in `~/.cache/huggingface` mit `hf cache ls`, `hf cache rm` und `hf cache prune` prüfen und entfernen
 
 <!--en:d116609d-->
 ::: {.slide title="Auswahl aussagekräftiger Informationsquellen"}
@@ -364,7 +364,7 @@ Hub-Repositories sind Git-Repositories. Der Branch `main`, ein Versionstag (`v1.
 [Auf dem Laufenden bleiben]{.kicker}
 
 <!--en:17dcb972-->
-Täglich erscheinen Hunderte von Preprints und Modellen. Statt fortwährend soziale Medien zu durchforsten, nutzen Sie eine kleine Auswahl überprüfbarer Primärquellen:
+Täglich erscheinen Hunderte von Preprints und Modellen. Statt fortwährend soziale Medien zu durchforsten, genügt eine kleine Auswahl überprüfbarer Primärquellen:
 
 <!--en:8f84d772-->
 - **Tägliche und wöchentliche Forschungsauswahl:**
@@ -377,7 +377,7 @@ Täglich erscheinen Hunderte von Preprints und Modellen. Statt fortwährend sozi
   - **GPU MODE und EleutherAI:** Ausführliche Vorträge zu Kerneln, Rückblicke auf verteilte Trainingsläufe und offene Forschung zum Pre-Training.
 
 <!--en:43c8a806-->
-- **Zitierregel:** Ankündigungen weisen auf neue Ergebnisse hin. Prüfen und zitieren Sie stets die Originalarbeit, das Datenblatt oder die Modellkarte.
+- **Zitierregel:** Ankündigungen weisen auf neue Ergebnisse hin; stets die Originalarbeit, das Datenblatt oder die Modellkarte prüfen und zitieren.
 
 <!--en:c041d63c-->
 ::: {.slide title="Verständnisfragen zu Ranglisten, Revisionen und Sicherheit"}
@@ -404,7 +404,7 @@ Prüfen Sie anhand dieser drei Fragen, wie Sie die Softwarelieferkette und Evalu
 1. **Nein.** Bei $v = 400$ Stimmen beträgt der Standardfehler $\text{SE} \approx 347 / \sqrt{400} = 17.35$ Elo-Punkte. Ein Abstand von $15$ Punkten liegt weniger als $1\,\text{SE}$ von null entfernt, also innerhalb der üblichen Stichprobenschwankungen.
 
 <!--en:8e32f93a-->
-2. (i) **Versionen der Inferenzsoftware und der Kernel sowie hardwareabhängige Rundung bei Gleitkommaoperationen** (CUDA-/cuBLAS-/vLLM-Version, GPU-Architektur, geänderte Reduktionsreihenfolge durch die Batchgröße), (ii) **Systemprompt, Einbettung in eine Chatvorlage, Systemzeit zur Laufzeit oder Werkzeugausgaben**, (iii) **Sampling mit einem Pseudozufallszahlengenerator ohne festen Startwert oder mit hardwareabhängigem Verhalten** (`temperature > 0`).
+2. (i) **Versionen der Inferenzsoftware und der Kernel sowie hardwareabhängige Rundung bei Gleitkommaoperationen** (CUDA-/cuBLAS-/vLLM-Version, GPU-Architektur, geänderte Reduktionsreihenfolge durch die Batchgröße), (ii) **Systemprompt, Einbettung in eine Chatvorlage, Systemzeit zur Laufzeit oder Werkzeugausgaben**, (iii) **Sampling mit einem Zufallszahlengenerator ohne festen Startwert oder mit hardwareabhängigem Verhalten** (`temperature > 0`).
 
 <!--en:18602965-->
 3. Die Datei enthält auch Puffer, die keine Parameter sind: die Masken für die kausale Attention `attn.bias` mit der Form $1 \times 1 \times 1024 \times 1024$ in jeder der 12 Schichten ($12 \times 1024^2 \approx 12.6\text{M}$ Werte). Zusammen mit den 124.4 Mio. Parametern ergibt das genau die Summe aus dem Header.

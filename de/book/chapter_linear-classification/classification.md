@@ -59,7 +59,7 @@ Angenommen, eine Erkrankung zu übersehen kostet $\kappa_{\textrm{FN}} = 100$, e
 Schätzt ein Klassifikator für eine Person die Wahrscheinlichkeit $p = P(\textrm{sick} \mid \mathbf{x})$, so ergeben sich allgemein für die Vorhersage *gesund* erwartete Kosten von $p\,\kappa_{\textrm{FN}}$ und für die Vorhersage *krank* erwartete Kosten von $(1 - p)\,\kappa_{\textrm{FP}}$. Die Vorhersage *krank* minimiert die erwarteten Kosten, wenn folgende Bedingung gilt:
 
 <!--en:4be2540d-->
-Bei gleichen Kosten ($\kappa_{\textrm{FN}} = \kappa_{\textrm{FP}}$) ergibt sich die bekannte Schwelle $1/2$ (Klassifikation per Argmax). Bei $\kappa_{\textrm{FN}} = 100$ und $\kappa_{\textrm{FP}} = 1$ sinkt die optimale Schwelle hingegen auf $1/101 \approx 0.01$. Schon bei einem vorhergesagten Risiko von $2\%$ lohnt es sich also, den Fall abzuklären. Eine niedrigere Schwelle erhöht die Trefferquote auf Kosten der Präzision. Sind die Kosten nicht vorgegeben, fasst man diesen Zielkonflikt in der Praxis häufig durch das harmonische Mittel aus Präzision und Trefferquote zusammen, den *F1-Wert* $= 2\,\textrm{precision}\cdot\textrm{recall}/(\textrm{precision} + \textrm{recall})$. Alternativ betrachtet man mit ROC-Kurven und Präzisions-Trefferquoten-Kurven alle Schwellen (siehe :exref:`ex_classification-roc-curves` und :exref:`ex_classification-auc-ranking-probability`).
+Bei gleichen Kosten ($\kappa_{\textrm{FN}} = \kappa_{\textrm{FP}}$) ergibt sich die bekannte Schwelle $1/2$ (Klassifikation per Argmax). Bei $\kappa_{\textrm{FN}} = 100$ und $\kappa_{\textrm{FP}} = 1$ sinkt die optimale Schwelle hingegen auf $1/101 \approx 0.01$. Schon bei einem vorhergesagten Risiko von $2\%$ lohnt es sich also, den Fall abzuklären. Eine niedrigere Schwelle erhöht die Trefferquote auf Kosten der Präzision. Sind die Kosten nicht vorgegeben, fasst man diesen Zielkonflikt in der Praxis häufig durch das harmonische Mittel aus Präzision und Trefferquote zusammen, den *F1-Wert* $= 2\,\textrm{precision}\cdot\textrm{recall}/(\textrm{precision} + \textrm{recall})$. Alternativ betrachtet man mit ROC-Kurven und Präzisions-Trefferquoten-Kurven alle Schwellen (siehe Übungen :exref:`ex_classification-roc-curves` und :exref:`ex_classification-auc-ranking-probability`).
 
 <!--en:fc7e81a1-->
 ## Kalibrierung
@@ -68,7 +68,7 @@ Bei gleichen Kosten ($\kappa_{\textrm{FN}} = \kappa_{\textrm{FP}}$) ergibt sich 
 ### Zuverlässigkeitsdiagramme
 
 <!--en:9a6aa76c-->
-Kostensensitive Entscheidungsregeln wie :eqref:`eq_cost-threshold` verwenden unmittelbar den Zahlenwert von $p$. Sie setzen daher voraus, dass der Klassifikator *kalibriert* ist. Von allen Vorhersagen, denen er eine Konfidenz (confidence) von $\hat{p} \approx 0.80$ zuweist, sollten etwa $80\%$ tatsächlich richtig sein.
+Kostensensitive Entscheidungsregeln wie :eqref:`eq_cost-threshold` verwenden unmittelbar den Zahlenwert von $p$. Sie setzen daher voraus, dass der Klassifikator *kalibriert* ist. Von allen Vorhersagen, denen er eine Konfidenz von $\hat{p} \approx 0.80$ zuweist, sollten etwa $80\%$ tatsächlich richtig sein.
 
 <!--en:7637c572-->
 Bei einer Aufgabe mit $q$ Klassen prüfen wir die Kalibrierung der jeweils wahrscheinlichsten Klasse. Dazu erfassen wir für jede Vorhersage auf den Validierungsdaten die *Konfidenz* $\hat{p}^{(i)} = \max_j \hat{y}^{(i)}_j$ und mit dem Indikator $c^{(i)} = \mathbf{1}(\operatorname{argmax}_j \hat{y}^{(i)}_j = y^{(i)})$, ob die Vorhersage richtig ist. Wir gruppieren die Beispiele nach ihrer Konfidenz in die Intervalle $[0, 0.1), [0.1, 0.2), \ldots, [0.9, 1.0]$. Für jedes Intervall vergleichen wir die mittlere Konfidenz $\bar{p}_b$ mit der empirischen Genauigkeit $a_b$. Tragen wir $a_b$ gegen $\bar{p}_b$ auf, erhalten wir ein *Zuverlässigkeitsdiagramm*. Bei einem perfekt kalibrierten Modell liegen die Punkte auf der Diagonalen $a_b = \bar{p}_b$. Der *erwartete Kalibrierungsfehler* (ECE) ist der Mittelwert der absoluten Differenzen, gewichtet nach der Anzahl der Beispiele je Intervall:
@@ -92,7 +92,7 @@ In allen ausreichend besetzten Intervallen ($n_b \geq 100$) weicht die empirisch
 ### Temperaturskalierung
 
 <!--en:5d23e99b-->
-Zeigt ein Zuverlässigkeitsdiagramm eine Fehlkalibrierung, lässt sie sich nachträglich mit einem einzigen Parameter korrigieren. Dazu verwenden wir die *Temperaturskalierung* :cite:`Guo.Pleiss.Sun.Weinberger.2017`. Wir halten die trainierten Gewichte fest und teilen die Logits durch eine skalare Softmax-Temperatur $T > 0$ (:numref:`sec_softmax`). Dann passen wir $T$ so an, dass die Kreuzentropie auf einem zurückgehaltenen Teil der Validierungsdaten minimal wird. Da die Division durch $T > 0$ die Reihenfolge der Logits erhält, ändern sich weder die vorhergesagten Klassen noch die Genauigkeit. Nur die Konfidenz ändert sich. Mit $T > 1$ dämpfen wir zu hohe Konfidenzen, mit $T < 1$ heben wir zu niedrige an. Passen wir $T$ auf der ersten Hälfte unseres Validierungsdatensatzes für Fashion-MNIST an und prüfen wir den ECE auf der zweiten Hälfte:
+Zeigt ein Zuverlässigkeitsdiagramm eine Fehlkalibrierung, lässt sie sich nachträglich mit einem einzigen Parameter korrigieren. Dazu verwenden wir die *Temperaturskalierung* :cite:`Guo.Pleiss.Sun.Weinberger.2017`. Wir halten die trainierten Gewichte fest und teilen die Logits durch eine skalare Softmax-Temperatur $T > 0$ (:numref:`sec_softmax`). Dann passen wir $T$ so an, dass die Kreuzentropie auf einem zurückgehaltenen Teil der Validierungsdaten minimal wird. Da die Division durch $T > 0$ die Reihenfolge der Logits erhält, ändert sich weder eine Vorhersage der Klasse noch die Genauigkeit. Nur die Konfidenz ändert sich. Mit $T > 1$ dämpfen wir zu hohe Konfidenzen, mit $T < 1$ heben wir zu niedrige an. Passen wir $T$ auf der ersten Hälfte unseres Validierungsdatensatzes für Fashion-MNIST an und prüfen wir den ECE auf der zweiten Hälfte:
 
 <!--en:1fafa900-->
 Wie die leicht zu niedrigen Konfidenzen im Zuverlässigkeitsdiagramm erwarten lassen, liegt die angepasste Softmax-Temperatur knapp unter $1$ ($T \approx 0.9$). Der ohnehin sehr kleine ECE ändert sich dadurch kaum.
@@ -114,7 +114,7 @@ Die Genauigkeit allein ist nur dann ein geeignetes Gütemaß, wenn die Klassen g
 
     *Nach Kevin Murphy,
     [Probabilistic Machine Learning: An Introduction](https://probml.github.io/pml-book/book1.html),
-    Aufgabe 5.1.*
+    Übung 5.1.*
 
 <!--en:172e14ac-->
 1. **Klassengewichteter Verlust.** Im Screeningbeispiel aus :numref:`subsec_beyond-accuracy` kostet es wesentlich mehr, eine Erkrankung zu übersehen, als einen Fehlalarm auszulösen. Weisen Sie jeder Klasse $j$ ein Gewicht $w_j > 0$ zu und trainieren Sie $f$ mit dem klassengewichteten mittleren Verlust
@@ -135,7 +135,7 @@ Die Genauigkeit allein ist nur dann ein geeignetes Gütemaß, wenn die Klassen g
     1. Erklären Sie, warum Kalibrierung und Genauigkeit unterschiedliche Eigenschaften messen. Warum kann keine der beiden Größen die andere ersetzen, wenn die Entscheidung auf der Schwelle :eqref:`eq_cost-threshold` beruht?
 
 <!--en:c44b4167-->
-1. [code] **ROC-Kurven.** Ein binärer Klassifikator gibt einen Score $s \in (0, 1)$ für die positive Klasse aus. Als Schwelle eignet sich jedes $\tau \in [0, 1]$, nicht nur $\frac{1}{2}$. Der Klassifikator sagt die positive Klasse vorher, wenn $s > \tau$ gilt. Die *ROC-Kurve* (Receiver Operating Characteristic) stellt die Richtig-Positiv-Rate (Trefferquote) der Falsch-Positiv-Rate $\textrm{FP}/(\textrm{FP}+\textrm{TN})$ gegenüber, während $\tau$ von $1$ auf $0$ sinkt. Simulieren Sie $1000$ positive und $1000$ negative Beispiele mit Scores $s = \sigma(z)$. Dabei ist $\sigma(z) = 1/(1 + \exp(-z))$ die Sigmoidfunktion. Für positive Beispiele gilt $z \sim \mathcal{N}(\mu, 1)$ und für negative $z \sim \mathcal{N}(0, 1)$.
+1. [code] **ROC-Kurven.** Ein binärer Klassifikator gibt einen Score $s \in (0, 1)$ für die positive Klasse aus. Als Schwelle eignet sich jedes $\tau \in [0, 1]$, nicht nur $\frac{1}{2}$. Der Klassifikator sagt die positive Klasse vorher, wenn $s > \tau$ gilt. Die *ROC-Kurve* stellt die Richtig-Positiv-Rate (Trefferquote) der Falsch-Positiv-Rate $\textrm{FP}/(\textrm{FP}+\textrm{TN})$ gegenüber, während $\tau$ von $1$ auf $0$ sinkt. Simulieren Sie $1000$ positive und $1000$ negative Beispiele mit Scores $s = \sigma(z)$. Dabei ist $\sigma(z) = 1/(1 + \exp(-z))$ die Sigmoidfunktion. Für positive Beispiele gilt $z \sim \mathcal{N}(\mu, 1)$ und für negative $z \sim \mathcal{N}(0, 1)$.
     1. Berechnen und zeichnen Sie die ROC-Kurve für $\mu \in \{0, 1, 2\}$. Geben Sie an, welche Punkte im Diagramm den beiden Grenzfällen $\tau = 1$ und $\tau = 0$ entsprechen.
     1. Zeigen Sie, dass sich im Erwartungswert die Diagonale ergibt, wenn die Scores des Klassifikators unabhängig von den Labels sind.
     1. Zeichnen Sie für $\mu = 2$ die *Präzisions-Trefferquoten-Kurve*. Variieren Sie dazu $\tau$ und tragen Sie die Präzision gegen die Trefferquote auf. Verwenden Sie einmal gleich viele positive wie negative Beispiele und einmal nur 1% positive Beispiele (behalten Sie 1000 negative Beispiele bei und ziehen Sie 10 positive oder passen Sie die Gewichte an). Erklären Sie, warum die ROC-Kurve bei dieser Änderung der Prävalenz gleich bleibt, während die Präzisions-Trefferquoten-Kurve sinkt. Welche der beiden Kurven beschreibt den Screeningtest aus diesem Abschnitt besser?
@@ -145,7 +145,7 @@ Die Genauigkeit allein ist nur dann ein geeignetes Gütemaß, wenn die Klassen g
 1. [code] **AUC als Wahrscheinlichkeit eines korrekten Rankings.** ● Verwenden Sie für diese Aufgabe die ROC-Kurven und die simulierten Scores aus :exref:`ex_classification-roc-curves`.
     1. Zeigen Sie, dass die Fläche unter der ROC-Kurve bei paarweise verschiedenen Scores folgender Wahrscheinlichkeit entspricht: Ein zufällig gewähltes positives Beispiel erhält einen höheren Score als ein zufällig gewähltes negatives Beispiel. Damit beschreibt die Fläche die Güte des Rankings unabhängig von der Wahl einer Schwelle.
     1. Berechnen Sie diese Wahrscheinlichkeit für die simulierten Scores in geschlossener Form. Vergleichen Sie sie mit der Fläche, die Sie für jede Kurve mit der Trapezregel erhalten.
-    1. Bestimmen Sie die ROC-Kurve und die AUC der trainierten Softmax-Regression für die Validierungsbilder zweier Klassen $a$ und $b$. Verwenden Sie $a$ als positive Klasse und als Score $s = \sigma(o_a - o_b)$, also die Sigmoidfunktion der Differenz der beiden Logits. Betrachten Sie die Paare „Turnschuh“ und „Sandale“ sowie „Hemd“ und „T-Shirt“. Vergleichen Sie die Reihenfolge der beiden AUC-Werte mit den Einträgen der Konfusionsmatrix $\mathbf{C}$ aus :numref:`sec_softmax_scratch` für dieselben Paare. Erklären Sie, warum die beiden Verfahren zu unterschiedlichen Bewertungen kommen können.
+    1. Bestimmen Sie die ROC-Kurve und die AUC der trainierten Softmax-Regression für die Validierungsbilder zweier Klassen $a$ und $b$. Verwenden Sie $a$ als positive Klasse und als Score $s = \sigma(o_a - o_b)$, also die Sigmoidfunktion der Differenz der beiden Logits. Betrachten Sie die Paare „Sneaker“ und „Sandale“ sowie „Hemd“ und „T-Shirt“. Vergleichen Sie die Reihenfolge der beiden AUC-Werte mit den Einträgen der Konfusionsmatrix $\mathbf{C}$ aus :numref:`sec_softmax_scratch` für dieselben Paare. Erklären Sie, warum die beiden Verfahren zu unterschiedlichen Bewertungen kommen können.
    :exlabel:`ex_classification-auc-ranking-probability`
 
 <!--en:a409f106-->
@@ -155,16 +155,16 @@ Die Genauigkeit allein ist nur dann ein geeignetes Gütemaß, wenn die Klassen g
     1. Berechnen Sie den erwarteten Kalibrierungsfehler des unskalierten Modells mit 5, 10 und 20 Intervallen. Wie stark hängt der Wert von der Wahl der Intervalle ab?
 
 <!--en:9e600c28-->
-[Diskussionen](https://d2l.discourse.group/t/6808)
+[Diskussion](https://d2l.discourse.group/t/6808)
 
 <!--en:a3a9a641-->
-[Diskussionen](https://d2l.discourse.group/t/6809)
+[Diskussion](https://d2l.discourse.group/t/6809)
 
 <!--en:b6d8a399-->
-[Diskussionen](https://d2l.discourse.group/t/6810)
+[Diskussion](https://d2l.discourse.group/t/6810)
 
 <!--en:9edc49e3-->
-[Diskussionen](https://d2l.discourse.group/t/17981)
+[Diskussion](https://d2l.discourse.group/t/17981)
 
 <!--en:e439b3a5-->
 Bewertung von Klassifikatoren: Präzision, Trefferquote, Kosten und Kalibrierung<br>**Klassenungleichgewicht · Trefferquote und Präzision · Prävalenz im Satz von Bayes · kostensensitive Schwellen · Zuverlässigkeitsdiagramme · ECE · Temperaturskalierung**
@@ -176,7 +176,7 @@ Bewertung von Klassifikatoren: Präzision, Trefferquote, Kosten und Kalibrierung
 [Grenzen der Genauigkeit als alleiniger Kennzahl]{.kicker}
 
 <!--en:2dc8e637-->
-Unser Fashion-MNIST-Klassifikator erreichte eine Genauigkeit von $\sim 83\%$ bei $10$ gleich häufigen Klassen und gleichen Kosten für jeden Fehler. Drei Bedingungen heben diese Symmetrie auf:
+Der Fashion-MNIST-Klassifikator erreichte eine Genauigkeit von $\sim 83\%$ bei $10$ gleich häufigen Klassen und gleichen Kosten für jeden Fehler. Drei Bedingungen heben diese Symmetrie auf:
 
 <!--en:7f2be955-->
 - **Starkes Klassenungleichgewicht:** Bei einer Prävalenz von $1\%$ erreicht die Vorhersage *gesund* für alle eine Genauigkeit von $99\%$, erkennt aber **keinen einzigen** positiven Fall.
@@ -351,7 +351,7 @@ Auswertung mit `reliability(conf, correct)` für die $10{,}000$ Vorhersagen auf 
 - **Lage zur Diagonalen:** Punkte *oberhalb* der Diagonalen zeigen **zu niedrige Konfidenz** an ($a_b > \bar{p}_b$), Punkte *unterhalb* zeigen **zu hohe Konfidenz** an ($a_b < \bar{p}_b$).
 
 <!--en:817f3cb1-->
-- **Flache und tiefe Netze:** Unser lineares Modell liegt knapp oberhalb der Diagonalen (Konfidenz $\approx 81\%$, Genauigkeit $\approx 83\%$). Tiefe Netze liegen meist deutlich darunter und benötigen $T > 1$.
+- **Flache und tiefe Netze:** Das lineare Modell liegt knapp oberhalb der Diagonalen (Konfidenz $\approx 81\%$, Genauigkeit $\approx 83\%$). Tiefe Netze liegen meist deutlich darunter und benötigen $T > 1$.
 
 <!--en:ed540d09-->
 ::: {.slide title="Nachträgliche Kalibrierung durch Temperaturskalierung"}
@@ -363,7 +363,7 @@ Auswertung mit `reliability(conf, correct)` für die $10{,}000$ Vorhersagen auf 
 **Temperaturskalierung** (Guo et al., 2017): Trainierte Gewichte festhalten. Einen einzigen Skalar $T > 0$ so anpassen, dass die negative Log-Likelihood (NLL) von $\mathrm{softmax}(\mathbf{o} / T)$ auf zurückgehaltenen Validierungsdaten minimal wird.
 
 <!--en:98a62738-->
-- **Warum zurückgehaltene Daten und warum kein Verlust an Genauigkeit?** Die Anpassung von $T$ auf Validierungsdaten berücksichtigt die Margins bei der Generalisierung. Da $T > 0$ das Ranking der Logits erhält, bleiben alle vorhergesagten Klassen und die Gesamtgenauigkeit **zu 100% unverändert**.
+- **Warum zurückgehaltene Daten und warum kein Verlust an Genauigkeit?** Die Anpassung von $T$ auf Validierungsdaten berücksichtigt die Margins bei der Generalisierung. Da $T > 0$ das Ranking der Logits erhält, bleiben jede Vorhersage der Klasse und die Gesamtgenauigkeit **zu 100% unverändert**.
 
 <!--en:8c3d38a9-->
 ::: {.slide title="Anpassung der Temperatur auf zurückgehaltenen Daten"}
@@ -381,13 +381,13 @@ Auswertung mit `reliability(conf, correct)` für die $10{,}000$ Vorhersagen auf 
 Drei Aufgaben zu Diagnose und Entscheidung lösen:
 
 <!--en:d6457292-->
-1. **Weniger Fehlalarme beim Screening:** In unserem Beispiel mit $1\%$ Prävalenz ($1{,}000$ Erkrankte, $99{,}000$ Gesunde) erreicht ein verbesserter Test weiterhin $90\%$ Trefferquote ($\mathrm{TP} = 900$). Bei den Gesunden sinkt die Falsch-Positiv-Rate von $5\%$ auf $1\%$. Wie hoch sind jetzt Genauigkeit und Präzision? Übertrifft der Test bei der Genauigkeit die Regel *„immer gesund“* ($99.0\%$)?
+1. **Weniger Fehlalarme beim Screening:** Im Beispiel mit $1\%$ Prävalenz ($1{,}000$ Erkrankte, $99{,}000$ Gesunde) erreicht ein verbesserter Test weiterhin $90\%$ Trefferquote ($\mathrm{TP} = 900$). Bei den Gesunden sinkt die Falsch-Positiv-Rate von $5\%$ auf $1\%$. Wie hoch sind jetzt Genauigkeit und Präzision? Übertrifft der Test bei der Genauigkeit die Regel *„immer gesund“* ($99.0\%$)?
 
 <!--en:6d0eab8e-->
 2. **Enthaltung und fachärztliche Abklärung (Übung 1):** Eine richtige Diagnose koste $0$, eine Fehldiagnose $\lambda_s = 100$ und die Überweisung eines unklaren Falls zur fachärztlichen Abklärung $\lambda_r = 5$. Ab welcher Konfidenz $\hat{p}$ der wahrscheinlichsten Klasse sollte der automatische Klassifikator selbst eine Diagnose stellen?
 
 <!--en:917f4e5b-->
-3. **Änderung der Temperatur:** Unser Fashion-MNIST-Modell liefert leicht zu niedrige Konfidenzen. Was geschieht mit seiner Validierungsgenauigkeit und seinem ECE, bei Division aller Logits durch $T = 2$?
+3. **Änderung der Temperatur:** Das Fashion-MNIST-Modell liefert leicht zu niedrige Konfidenzen. Was geschieht mit seiner Validierungsgenauigkeit und seinem ECE bei Division aller Logits durch $T = 2$?
 
 <!--en:3ce78fc4-->
 **Lösungen:** **(1)** Aus $\mathrm{FP} = 0.01 \times 99{,}000 = 990$ und $\mathrm{TN} = 98{,}010$ ergibt sich eine Genauigkeit von $(900 + 98{,}010)/100{,}000 = 98.91\%$ (weiterhin unter $99.0\%$). Die Präzision steigt dagegen von $15.4\%$ auf $900 / (900 + 990) \approx 47.6\%$. **(2)** Bei einer eigenen Entscheidung betragen die erwarteten Fehlerkosten $(1 - \hat{p})\lambda_s$. Die Entscheidung ist günstiger als die Enthaltung, wenn $(1 - \hat{p})\lambda_s < \lambda_r$ $\iff$ $\hat{p} > 1 - \lambda_r/\lambda_s = 1 - 5/100 = 0.95$. **(3)** Die Genauigkeit bleibt gleich, da die Logits ihre Reihenfolge behalten. Mit $T = 2$ sinken die Konfidenzen weiter in Richtung $0.10$. Damit unterschätzt das Modell seine Treffsicherheit noch stärker und der ECE steigt.

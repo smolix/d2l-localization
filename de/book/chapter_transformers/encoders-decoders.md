@@ -2,7 +2,7 @@
 # Encoder, Decoder und Cross-Attention
 
 <!--en:f37e8b4d-->
-Bisher war jeder unserer Transformer-Stapel ein **kausaler Decoder** (:numref:`sec_gpt`). Eine Dreiecksmaske erlaubt Token $i$ nur den Zugriff auf die Präfixpositionen $j \le i$. So liefert ein einziger Vorwärtsdurchlauf (forward pass) parallel $T$ Vorhersagen des jeweils nächsten Tokens (next-token prediction). Wenn wir Token einzeln erzeugen, ist die kausale Maskierung unverzichtbar, denn bei der Inferenz existieren die künftigen Token noch nicht. Bei anderen Aufgaben liegt die *gesamte* Eingabesequenz bereits vor, etwa wenn wir ein Dokument für das Retrieval einbetten, Token klassifizieren, einen Ausgangssatz für die Übersetzung kodieren oder ein Raster aus Bild-Patches kodieren (:numref:`sec_vision-transformer`). Verwehren wir Position $i$ den Zugriff auf die Positionen $j > i$, geht die Hälfte des umgebenden Kontexts verloren.
+Bisher war jeder unserer Transformer-Stapel ein **kausaler Decoder** (:numref:`sec_gpt`). Eine Dreiecksmaske erlaubt Token $i$ nur den Zugriff auf die Präfixpositionen $j \le i$. So liefert ein einziger Vorwärtsdurchlauf parallel $T$ Vorhersagen des jeweils nächsten Tokens. Wenn wir Token einzeln erzeugen, ist die kausale Maskierung unverzichtbar, denn bei der Inferenz existieren die künftigen Token noch nicht. Bei anderen Aufgaben liegt die *gesamte* Eingabesequenz bereits vor, etwa bei der Einbettung eines Dokuments für das Retrieval, Token klassifizieren, einen Ausgangssatz für die Übersetzung kodieren oder ein Raster aus Bild-Patches kodieren (:numref:`sec_vision-transformer`). Verwehren wir Position $i$ den Zugriff auf die Positionen $j > i$, geht die Hälfte des umgebenden Kontexts verloren.
 
 <!--en:6c96e267-->
 Welche Token liegen zu Beginn der Berechnung vor? Gehören Eingabe und Ausgabe zur selben Sequenz? Je nach Antwort lässt sich derselbe `TransformerBlock` (:numref:`sec_transformer-block`) auf drei grundlegende Arten verschalten (:numref:`fig_three-wirings`):
@@ -41,7 +41,7 @@ Warum können wir einen bidirektionalen Stapel nicht wie in :numref:`sec_gpt` au
 ![Vorhersage des nächsten Tokens in einem Block. Ohne Maske greift Position 3 auf jede Eingabe zu, auch auf ihr eigenes Ziel $x_4$. Mit der kausalen Maske liest sie nur die Positionen 1 bis 3.](../img/mdl-transformers-leakage.svg)
 
 <!--en:4d28580d-->
-Die **maskierte Sprachmodellierung** (masked language modeling, MLM) wurde mit **BERT** eingeführt :cite:`Devlin.Chang.Lee.ea.2018`. Sie ersetzt die Vorhersage des nächsten Tokens durch eine Lückentextaufgabe. Wir wählen zufällig eine Teilmenge der Positionen $M \subset \{1, \dots, n\}$ aus (typischerweise $p = 15\%$ der Token). Jedes $x_i$ ($i \in M$) ersetzen wir durch die eigens vorgesehene Token-ID für `<mask>`. So entsteht die verfälschte Eingabe $\tilde{\mathbf{x}}$. Wir minimieren die Kreuzentropie bei der Rekonstruktion der ursprünglichen Token *nur an den maskierten Positionen* $i \in M$:
+Die **maskierte Sprachmodellierung** (masked language modeling, MLM) wurde mit **BERT** eingeführt :cite:`Devlin.Chang.Lee.ea.2018`. Sie ersetzt die Vorhersage des nächsten Tokens durch eine Lückentextaufgabe. Wir wählen zufällig eine Teilmenge der Positionen $M \subset \{1, \dots, n\}$ aus (in der Regel $p = 15\%$ der Token). Jedes $x_i$ ($i \in M$) ersetzen wir durch die eigens vorgesehene Token-ID für `<mask>`. So entsteht die verfälschte Eingabe $\tilde{\mathbf{x}}$. Wir minimieren die Kreuzentropie bei der Rekonstruktion der ursprünglichen Token *nur an den maskierten Positionen* $i \in M$:
 
 <!--en:d0503cbc-->
 Wir trainieren ein bytebasiertes `MaskedLM` mit 4 Blöcken ($d = 128, H = 4, L = 4$) auf genau demselben Bytestrom aus WikiText-103 wie in :numref:`sec_gpt`. Die Token-ID `MASK = len(data.vocab)` ($256$) reservieren wir für `<mask>`:
@@ -151,7 +151,7 @@ Derselbe `TransformerBlock` lässt sich als **bidirektionaler Encoder** (`is_cau
    :exlabel:`ex_encdec-perceiver-reversal`
 
 <!--en:34839f7f-->
-[Diskussionen](https://d2l.discourse.group/t/36777)
+[Diskussion](https://d2l.discourse.group/t/36777)
 
 <!--en:6048b93f-->
 Bidirektionale Encoder, Encoder-Decoder und Cross-Attention<br>**drei Blockverschaltungen · maskierte Sprachmodellierung · Cross-Attention für Sequenz-zu-Sequenz-Aufgaben · latente Flaschenhälse im Perceiver**
@@ -166,7 +166,7 @@ Bidirektionale Encoder, Encoder-Decoder und Cross-Attention<br>**drei Blockversc
 - **Eindeutige Ergänzung im Lückentext:** In `Homarus gammarus, known as _he European lobster` lässt das linke Präfix `known as ` Hunderte Ergänzungen zu. Mit dem rechten Kontext `he European` ist nur `t` für das fehlende Byte plausibel (Wahrscheinlichkeit $96\text{--}97\%$).
 
 <!--en:37481860-->
-- **Gewinn durch beidseitigen Kontext:** In Bytefenstern aus WikiText-103 sinkt der Verlust bei der Rekonstruktion eines maskierten Bytes von **$\sim 2.4\text{ nats}$** am Rand mit einseitigem Kontext auf **$\approx 1.55\text{ nats}$** im Inneren mit beidseitigem Kontext.
+- **Gewinn durch beidseitigen Kontext:** In Bytefenstern aus WikiText-103 sinkt der Verlust bei der Rekonstruktion eines maskierten Bytes von **$\sim 2.4\text{ nats}$** am Rand (nur 1 Kontextseite) auf **$\approx 1.55\text{ nats}$** im Inneren (2 Kontextseiten).
 
 <!--en:9dbc3829-->
 ::: {.slide title="Ein Transformer-Block, drei grundlegende Verschaltungen"}
@@ -280,7 +280,7 @@ Der Test maskiert jeweils ein Byte und gibt die drei wahrscheinlichsten Vorhersa
 [Benchmark für Encoder-Decoder]{.kicker}
 
 <!--en:943ce95e-->
-- **Decoder-Eingabe beim Teacher Forcing (`dec_in`):** `<bos>` (`id = 16`) voranstellen und die umgekehrte Zielsequenz um eine Position nach rechts verschieben. Mit `dec_in` $= (\texttt{<bos>}, x_T, \dots, x_2)$ sagt der Decoder `tgt` $= (x_T, \dots, x_1)$ vorher.
+- **Decoder-Eingabe beim Teacher-Forcing (`dec_in`):** `<bos>` (`id = 16`) voranstellen und die umgekehrte Zielsequenz um eine Position nach rechts verschieben. Mit `dec_in` $= (\texttt{<bos>}, x_T, \dots, x_2)$ sagt der Decoder `tgt` $= (x_T, \dots, x_1)$ vorher.
 
 <!--en:b08140a8-->
 - **Exaktes Ground-Truth-Alignment:** Für die Ausgabe an Zielposition $t$ muss der Decoder das Quelltoken an Position $T - 1 - t$ (also $x_{T - t}$) entlang der **Gegendiagonalen** $(t, T - 1 - t)$ abrufen.
@@ -292,7 +292,7 @@ Der Test maskiert jeweils ein Byte und gibt die drei wahrscheinlichsten Vorhersa
 [Benchmark für Encoder-Decoder]{.kicker}
 
 <!--en:954cf6d9-->
-Das Ziehen eines Batches liefert die Quellsequenz, ihre Umkehrung als Ziel und die verschobene Decoder-Eingabe:
+Das Ziehen eines Batchs liefert die Quellsequenz, ihre Umkehrung als Ziel und die verschobene Decoder-Eingabe:
 
 <!--en:7733238a-->
 ::: {.slide title="Der Decoder-Block mit zusätzlicher Cross-Attention-Teilschicht"}
@@ -316,7 +316,7 @@ Das Ziehen eines Batches liefert die Quellsequenz, ihre Umkehrung als Ziel und d
 `self_attention` wendet eine kausale Maske auf das Zielpräfix an. Dagegen greift `cross_attention` auf die gesamte kodierte Quelle `enc` zu (nur mit der optionalen Padding-Maske `cross_mask` für die Quelle):
 
 <!--en:801e2e2d-->
-Bei der autoregressiven Inferenz hängen `enc = self.encoder(src)` und die zugehörigen Schlüssel- und Wertprojektionen der Cross-Attention nur von der Quellsequenz ab. Daher lassen sie sich **einmal pro Prompt** berechnen und zwischenspeichern. In unserer Funktion `reverse` läuft nur der Encoder einmal. Die Projektionen werden der Einfachheit halber in jedem Schritt neu berechnet.
+Bei der autoregressiven Inferenz hängen `enc = self.encoder(src)` und die zugehörigen Schlüssel- und Wertprojektionen der Cross-Attention nur von der Quellsequenz ab. Daher lassen sie sich **einmal pro Prompt** berechnen und zwischenspeichern. In der Funktion `reverse` läuft nur der Encoder einmal. Die Projektionen werden der Einfachheit halber in jedem Schritt neu berechnet.
 
 <!--en:cbcbbb49-->
 ::: {.slide title="Implementierung von DecoderBlock" only="jax"}
@@ -328,7 +328,7 @@ Bei der autoregressiven Inferenz hängen `enc = self.encoder(src)` und die zugeh
 `self_attention` wendet eine kausale Maske auf das Zielpräfix an. Dagegen greift `cross_attention` auf die gesamte kodierte Quelle `enc` zu (nur mit der optionalen Padding-Maske `cross_mask` für die Quelle):
 
 <!--en:801e2e2d-2-->
-Bei der autoregressiven Inferenz hängen `enc = self.encoder(src)` und die zugehörigen Schlüssel- und Wertprojektionen der Cross-Attention nur von der Quellsequenz ab. Daher lassen sie sich **einmal pro Prompt** berechnen und zwischenspeichern. In unserer Funktion `reverse` läuft nur der Encoder einmal. Die Projektionen werden der Einfachheit halber in jedem Schritt neu berechnet.
+Bei der autoregressiven Inferenz hängen `enc = self.encoder(src)` und die zugehörigen Schlüssel- und Wertprojektionen der Cross-Attention nur von der Quellsequenz ab. Daher lassen sie sich **einmal pro Prompt** berechnen und zwischenspeichern. In der Funktion `reverse` läuft nur der Encoder einmal. Die Projektionen werden der Einfachheit halber in jedem Schritt neu berechnet.
 
 <!--en:c4cc0fbc-->
 ::: {.slide title="Training und Greedy-Dekodierung bei der Umkehrung von Zeichenketten"}
@@ -397,7 +397,7 @@ Beim Training eines `EncoderDecoder` mit 1 Block auf jeweils neu gezogenen Batch
 [Entscheidungshilfe zur Architektur]{.kicker}
 
 <!--en:1208c7fa-->
-- **Reiner Encoder:** Vollständiger beidseitiger Kontext in einem parallelen Durchlauf (Einbettungen, Reranker, ViT)
+- **Reiner Encoder:** Vollständiger Kontext nach 2 Seiten in einem parallelen Durchlauf (Einbettungen, Reranker, ViT).
 
 <!--en:57efd542-->
 - **Reiner Decoder:** Ein gemeinsamer Stapel mit KV-Cache bewertet pro Durchlauf $100\%$ der Token (universelle große Sprachmodelle, Code, Chat).
@@ -409,7 +409,7 @@ Beim Training eines `EncoderDecoder` mit 1 Block auf jeweils neu gezogenen Batch
 ::: {.slide title="Verständnisfragen zu Maskierung, Komplexität und Verschaltung"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:6d48d68f-->
 Drei Fragen zur Architektur beantworten:

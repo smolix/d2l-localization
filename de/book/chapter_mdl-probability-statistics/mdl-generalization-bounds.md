@@ -38,7 +38,7 @@ In einem typischen Experiment zeigt die beste Münze 66-mal Kopf, in neun von ze
 :numref:`fig_mdl-gen-best-of-many` veranschaulicht den Grund. Jede einzelne Münze überschreitet die Obergrenze des Bands mit Wahrscheinlichkeit $0.0033$. Für sich genommen ist das selten, doch unter 1000 Münzen erwarten wir etwa $3.3$ solche Fälle. Werfen wir tausend Münzen, finden sich also etliche in einem Randbereich der Verteilung, den eine einzelne Münze fast nie erreicht.
 
 <!--en:f40b6f2c-->
-![Erwartetes Histogramm des Kopfanteils für 1000 faire Münzen mit je 100 Würfen in logarithmischer Darstellung. Das 95%-Hoeffding-Band für eine Münze erfasst 99% der Münzen. Dennoch erwarten wir etwa 3.3 Münzen oberhalb des Bands, und die beste Münze erreicht typischerweise einen Kopfanteil nahe 0.66. Das breitere Band aus der booleschen Ungleichung für alle 1000 Münzen erfasst auch die beste Münze.](../img/mdl-prob-gen-best-of-many.svg)
+![Erwartetes Histogramm des Kopfanteils für 1000 faire Münzen mit je 100 Würfen in logarithmischer Darstellung. Das 95%-Hoeffding-Band für eine Münze erfasst 99% der Münzen. Dennoch liegen im Erwartungswert etwa 3.3 Münzen oberhalb des Bands, und die beste Münze erreicht typischerweise einen Kopfanteil nahe 0.66. Das breitere Band aus der booleschen Ungleichung für alle 1000 Münzen erfasst auch die beste Münze.](../img/mdl-prob-gen-best-of-many.svg)
 
 <!--en:d5b4d039-->
 Die Modellauswahl auf einem Validierungsdatensatz entspricht genau diesem Experiment mit anderen Bezeichnungen. Jede Konfiguration ist eine Münze, jedes Validierungsbeispiel ein Wurf. Anders als bei unseren unabhängigen fairen Münzen verwenden wir für alle Konfigurationen dieselben Beispiele, und die wahren Fehler unterscheiden sich. Die folgende Schranke setzt jedoch weder Unabhängigkeit zwischen den Kandidaten noch gleiche Erwartungswerte voraus.
@@ -122,7 +122,7 @@ Nun können wir zeigen, dass die Rademacher-Komplexität die größte Differenz 
 mit Funktionswerten in $[0,1]$. Schreiben wir $z=(\mathbf x,y)$ für ein Beispiel mit Label und setzen wir $R(g)=\mathbb{E}[g(z)]$ und $\hat R_S(g)=\frac1n\sum_ig(z_i)$ für $g\in\mathcal G$. Das Risiko eines Prädiktors ist das Risiko der zugehörigen Verlustfunktion.
 
 <!--en:6262cf92-->
-**Satz (gleichmäßige Konvergenz über die Rademacher-Komplexität)** :cite:`Bartlett.Mendelson.2002`. *Sei $S=(z_1,\ldots,z_n)$ eine unabhängig und identisch verteilte Stichprobe und $\mathcal G$ eine Klasse von Funktionen mit Werten in $[0,1]$. Dann gilt mit Wahrscheinlichkeit mindestens $1-\delta$:*
+**Proposition (gleichmäßige Konvergenz über die Rademacher-Komplexität)** :cite:`Bartlett.Mendelson.2002`. *Sei $S=(z_1,\ldots,z_n)$ eine unabhängig und identisch verteilte Stichprobe und $\mathcal G$ eine Klasse von Funktionen mit Werten in $[0,1]$. Dann gilt mit Wahrscheinlichkeit mindestens $1-\delta$:*
 
 <!--en:e1bcacc5-->
 Diese Schranke hat dieselben drei Bestandteile wie die Schranke für endliche Klassen: das empirische Risiko auf den Trainingsdaten, einen Komplexitätsterm für die Vielfalt der Klasse und einen Konfidenzterm, der selbst bei einer einzigen festen Funktion aufträte. Der Komplexitätsterm ist hier das Doppelte des Maßes dafür, wie gut die Klasse zufällige Vorzeichen nachbilden kann.
@@ -170,7 +170,7 @@ Kann eine binäre Prädiktorklasse jedes Vorzeichenmuster auf der Stichprobe nac
 Ein Generalisierungssatz hilft nur, wenn wir seinen Komplexitätsterm für die Klassen auswerten können, die uns interessieren. Bei linearen Prädiktoren mit beschränkter Gewichtsnorm genügen vier Zeilen. Überraschenderweise ist das Ergebnis unabhängig von der Eingabedimension.
 
 <!--en:6afe7784-->
-**Satz (Rademacher-Komplexität einer normbeschränkten linearen Klasse).** *Sei $\mathcal F=\{\mathbf x\mapsto\langle\mathbf w,\mathbf x\rangle :
+**Proposition (Rademacher-Komplexität einer normbeschränkten linearen Klasse).** *Sei $\mathcal F=\{\mathbf x\mapsto\langle\mathbf w,\mathbf x\rangle :
 \|\mathbf w\|_2\le B\}$, und für jede Eingabe der Stichprobe gelte $\|\mathbf x_i\|_2\le r$. Dann gilt*
 
 <!--en:80a2f5f6-->
@@ -285,7 +285,7 @@ Betrachten wir die Tabelle getrennt für drei Bereiche: unterhalb, an und oberha
 *Unterhalb der Schwelle* hat das Modell weniger Parameter als Trainingspunkte und verhält sich klassisch. Sein Testfehler fällt zunächst von rund $1$ bei $p=2$ auf etwa $0.65$ bis $0.85$ nahe $p=15$. Nähert sich $p$ dann dem Wert $40$, steigt er wieder. So ergibt sich die bekannte klassische U-Kurve. Für Vergleiche mit diesem Bereich sind zwei Einschränkungen wichtig. Erstens ist diese klassische Anpassung selbst im besten Fall schwach. Die Zielwerte haben Varianz $1$ (der Fehler bei konstanter Vorhersage null). Selbst am Minimum der U-Kurve erklärt das Modell also höchstens etwa ein Drittel der Varianz. Zweitens gibt es ein weitaus besseres klassisches Modell. Das wahre Lehrermodell ist linear in den 15 Roheingaben. Die gewöhnliche Methode der kleinsten Quadrate auf diesen Eingaben hat daher den erwarteten Testfehler $0.01\cdot15/(40-15-1)\approx0.006$ (Rauschvarianz mal $d/(n-d-1)$ für $d=15$), wie die letzte Ausgabezeile bestätigt. Das Modell mit zufälligen Merkmalen ist durch die Konstruktion im Nachteil. Es muss eine lineare Funktion aus ReLU-Kammfunktionen rekonstruieren, und dafür sind vierzig Punkte viel zu wenig.
 
 <!--en:2a9de28e-->
-*An der Schwelle* ändern sich drei Spalten gleichzeitig. Der Trainingsfehler stürzt von einigen Vielfachen von $10^{-3}$ bei $p=38$ auf rund $10^{-28}$. Bis auf Gleitkommagenauigkeit ist die Interpolation exakt. Zugleich sinkt der kleinste Singulärwert auf etwa $0.01$ bis $0.04$ und damit auf einen Bruchteil seines Werts bei $p=38$ oder $p=42$. Da in :eqref:`eq_mdl-svd-interpolant` durch $\sigma_{\min}$ geteilt wird, nimmt die Lösung extreme Werte an. Die Norm $\|\mathbf w\|$ springt auf Werte zwischen $10$ und $30$, der Test-MSE auf Werte zwischen $10$ und $70$, ein bis zwei Größenordnungen über dem Minimum der U-Kurve. Diese Bereiche sind breit, weil die Höhe der Spitze eine Verteilung mit schweren Rändern hat, wie bei einer quadratischen Gauß-Matrix mit $\mathbb{E}[1/\sigma_{\min}^2]=\infty$. Selbst der Median über 20 Versuche schwankt von Durchlauf zu Durchlauf merklich.
+*An der Schwelle* ändern sich drei Spalten gleichzeitig. Der Trainingsfehler stürzt von einigen Vielfachen von $10^{-3}$ bei $p=38$ auf rund $10^{-28}$. Bis auf Gleitkommagenauigkeit ist die Interpolation exakt. Zugleich sinkt der kleinste Singulärwert auf etwa $0.01$ bis $0.04$ und damit auf einen Bruchteil seines Werts bei $p=38$ oder $p=42$. Da in :eqref:`eq_mdl-svd-interpolant` durch $\sigma_{\min}$ geteilt wird, nimmt die Lösung extreme Werte an. Die Norm $\|\mathbf w\|$ springt auf Werte zwischen $10$ und $30$, der Test-MSE auf Werte zwischen $10$ und $70$, ein bis zwei Größenordnungen über dem Minimum der U-Kurve. Diese Bereiche sind breit, weil die Höhe der Spitze eine Verteilung mit schweren Verteilungsrändern hat, wie bei einer quadratischen Gauß-Matrix mit $\mathbb{E}[1/\sigma_{\min}^2]=\infty$. Selbst der Median über 20 Versuche schwankt von Durchlauf zu Durchlauf merklich.
 
 <!--en:4046b56c-->
 *Oberhalb der Schwelle* gehen alle Größen, die zuvor in die Höhe schossen, wieder zurück. Der kleinste Singulärwert erholt sich auf rund $2.8$ bei $p=400$. Wie das Argument der Nullergänzung garantiert, sinkt $\|\mathbf w\|$ in jedem einzelnen Versuch monoton (also auch in den Medianen) und erreicht rund $0.4$. Der Test-MSE sinkt ebenfalls, auf etwa $0.2$ bei $p=80$ und $0.04$ bis $0.07$ bei $p=400$. Eine Spalte liefert nun keine Information mehr: Der Trainingsfehler bleibt jenseits von $p=40$ überall bis auf Gleitkommagenauigkeit null. Kein Kriterium auf Basis des Trainingsverlusts kann daher $p=42$ von $p=400$ unterscheiden, obwohl ihre Testfehler mehr als eine Größenordnung auseinanderliegen. Die Lösungsnorm, $\sigma_{\min}$ und das Kapazitätsprodukt unterscheiden die beiden deutlich.
@@ -366,7 +366,7 @@ Eine Konzentrationsschranke für eine einzelne, vor der Datenerhebung festgelegt
 
 <!--en:dbecd714-->
 1. [code] **Angriff auf eine Rangliste.** ●● Eine Rangliste meldet für jeden eingereichten Labelvektor den 0-1-Verlust auf einem zurückgehaltenen Datensatz aus $n=4{,}000$ Beispielen mit Labels $\mathbf y\in\{0,1\}^n$. Der *Boosting-Angriff* von :citet:`Blum.Hardt.2015` erfordert keine Kenntnis der Aufgabe. Reichen Sie $k$ gleichverteilt zufällige Labelvektoren ein, behalten Sie diejenigen mit gemeldetem Verlust von höchstens $\tfrac12$ und reichen Sie ihr koordinatenweises Mehrheitsvotum ein. Auf neuen Daten hat das Mehrheitsvotum den Verlust $\tfrac12$.
-    1. Implementieren Sie den Angriff für gleichverteilte zufällige $\mathbf y$ und $k\in\{10,30,100,300,1000,3000\}$. Halten Sie den gemeldeten Verlust des Mehrheitsvotums fest. Vergleichen Sie seinen Abstand von $\tfrac12$ mit der Abweichung, die :eqref:`eq_mdl-finite-class` für eine vorab registrierte Menge von $k+1$ Modellen bei $\delta=0.05$ zulässt. Ab welchem $k$ überschreitet der Angriff diese Abweichung, und welche Voraussetzung des Satzes verletzt er?
+    1. Implementieren Sie den Angriff für gleichverteilte zufällige $\mathbf y$ und $k\in\{10,30,100,300,1000,3000\}$. Halten Sie den gemeldeten Verlust des Mehrheitsvotums fest. Vergleichen Sie seinen Abstand von $\tfrac12$ mit der Abweichung, die nach :eqref:`eq_mdl-finite-class` für eine vorab registrierte Menge von $k+1$ Modellen bei $\delta=0.05$ zulässig ist. Ab welchem $k$ überschreitet der Angriff diese Abweichung, und welche Voraussetzung des Satzes verletzt er?
     1. :citet:`Blum.Hardt.2015` beweisen, dass der gemeldete Verlust $\tfrac12-\Omega(\sqrt{k/n})$ beträgt, geben aber die Konstante nicht an. Leiten Sie diese heuristisch mit Normalapproximationen her. Schätzen Sie zunächst, um wie viel die erwartete Übereinstimmung eines behaltenen Vektors mit $\mathbf y$ über dem Zufallsniveau liegt. Schätzen Sie dann die Wahrscheinlichkeit, dass die Mehrheit von etwa $k/2$ solchen Vektoren bei einer Koordinate richtig liegt. Vergleichen Sie die Konstante mit den Messwerten aus (a).
     1. Der *Ladder*-Mechanismus von :citet:`Blum.Hardt.2015` veröffentlicht einen neuen Score nur, wenn eine Einreichung den besten veröffentlichten Score um mehr als die Schrittweite $\eta$ verbessert. Er rundet ihn auf ein Vielfaches von $\eta$ und wiederholt andernfalls den vorigen Score. Bei diesem Verfahren kann der Angreifer nur die Vektoren behalten, die den veröffentlichten Score gesenkt haben. Implementieren Sie den Mechanismus und den Angriff für $\eta\in\{0.005,0.01\}$ und $k\in\{100,1000,3000\}$. Wie weit unter $\tfrac12$ gelangt das Mehrheitsvotum jetzt? Vergleichen Sie dies mit der Abweichung aus (a).
    :exlabel:`ex_mdl-concentration-generalization-leaderboard-attack`
@@ -380,7 +380,7 @@ Eine Konzentrationsschranke für eine einzelne, vor der Datenerhebung festgelegt
    :exlabel:`ex_mdl-generalization-bounds-square-case`
 
 <!--en:149b7556-->
-1. [extended] **Gutartige Spektren.** ●● :citet:`Bartlett.Long.Lugosi.Tsigler.2020` charakterisieren, wann der Interpolant kleinster Norm bei der linearen Regression ein kleines Überschussrisiko hat. Das ist der Mechanismus, den :numref:`subsec_mdl-benign-overfitting` in Worten beschreibt. Sei $\mathbf x\sim\mathcal N(\mathbf 0,\boldsymbol\Sigma)$ mit $\boldsymbol\Sigma=\operatorname{diag}(\lambda_1,\ldots,\lambda_p)$ und $\lambda_1\ge\lambda_2\ge\cdots$. Ferner sei $y=\langle\boldsymbol\theta^*,\mathbf x\rangle+\xi$ mit $\xi\sim\mathcal N(0,\sigma^2)$. Fassen Sie $n<p$ Trainingseingaben in $\mathbf X\in\mathbb R^{n\times p}$ zusammen und setzen Sie $\hat{\boldsymbol\theta}=\mathbf X^+\mathbf y$. Das Überschussrisiko beträgt $(\hat{\boldsymbol\theta}-\boldsymbol\theta^*)^\top\boldsymbol\Sigma
+1. [extended] **Gutartige Spektren.** ●● :citet:`Bartlett.Long.Lugosi.Tsigler.2020` charakterisieren, wann der Interpolant kleinster Norm bei der linearen Regression ein kleines Überschussrisiko hat. Das ist der Mechanismus, den wir in :numref:`subsec_mdl-benign-overfitting` in Worten beschreiben. Sei $\mathbf x\sim\mathcal N(\mathbf 0,\boldsymbol\Sigma)$ mit $\boldsymbol\Sigma=\operatorname{diag}(\lambda_1,\ldots,\lambda_p)$ und $\lambda_1\ge\lambda_2\ge\cdots$. Ferner sei $y=\langle\boldsymbol\theta^*,\mathbf x\rangle+\xi$ mit $\xi\sim\mathcal N(0,\sigma^2)$. Fassen Sie $n<p$ Trainingseingaben in $\mathbf X\in\mathbb R^{n\times p}$ zusammen und setzen Sie $\hat{\boldsymbol\theta}=\mathbf X^+\mathbf y$. Das Überschussrisiko beträgt $(\hat{\boldsymbol\theta}-\boldsymbol\theta^*)^\top\boldsymbol\Sigma
    (\hat{\boldsymbol\theta}-\boldsymbol\theta^*)$.
     1. Zeigen Sie, dass der Erwartungswert bezüglich des Rauschens die Summe aus einem Verzerrungsterm $\boldsymbol\theta^{*\top}(\mathbf I-\mathbf P)\boldsymbol\Sigma
        (\mathbf I-\mathbf P)\boldsymbol\theta^*$ mit $\mathbf P=\mathbf X^+\mathbf X$ und einem Varianzterm $\sigma^2\operatorname{tr}\bigl((\mathbf X^+)^\top\boldsymbol\Sigma
@@ -413,7 +413,7 @@ Generalisierungsschranken, Symmetrisierung und Rademacher-Komplexität<br>**glei
 - **Vorab benannte Münze ($m = 100$ Würfe):** Nach der Hoeffding-Ungleichung zeigt eine faire Münze $50 \pm 13.6$-mal Kopf ($[37, 63]$), mit mindestens $95\%$ Wahrscheinlichkeit (exakt $99.3\%$).
 
 <!--en:67fec8a6-->
-- **Auswahl der besten von $k = 1{,}000$ fairen Münzen:** Mehr als $63$-mal Kopf zeigt eine einzelne Münze nur mit Wahrscheinlichkeit $0.0033$. Unter $1{,}000$ Münzen erwarten wir aber rund $3.3$ oberhalb dieser Schwelle.
+- **Auswahl der besten von $k = 1{,}000$ fairen Münzen:** Mehr als $63$-mal Kopf zeigt eine einzelne Münze nur mit Wahrscheinlichkeit $0.0033$. Unter $1{,}000$ Münzen liegen im Erwartungswert jedoch rund $3.3$ oberhalb dieser Schwelle.
 
 <!--en:464dbc26-->
 - **Zufällige Schwankung wirkt wie ein Signal:** Die beste Münze zeigt typischerweise **$66$-mal Kopf** ($[64, 69]$ in $90\%$ der Durchläufe), obwohl jede Münze fair ist.
@@ -425,13 +425,13 @@ Generalisierungsschranken, Symmetrisierung und Rademacher-Komplexität<br>**glei
 [Empirische Überprüfung]{.kicker}
 
 <!--en:3a274c7d-->
-Wiederholen wir das Experiment mit $1{,}000$ Münzen $2{,}000$-mal, so verfehlt das $95\%$-Konfidenzband für eine Münze die nachträglich ausgewählte Gewinnermünze fast immer ($96\%\text{--}97\%$):
+Die Wiederholung des Experiments mit $1{,}000$ Münzen über $2{,}000$ Durchläufe zeigt, dass das $95\%$-Konfidenzband für eine einzelne Münze die nachträglich ausgewählte Gewinnermünze fast immer verfehlt ($96\%\text{--}97\%$):
 
 <!--en:a07ccea9-->
 - **Validierung als Münzwettbewerb:** Jede Hyperparameterkonfiguration und jeder Checkpoint im Training entspricht einer Münze, jedes Validierungsbeispiel einem Wurf.
 
 <!--en:5a42a8cb-->
-- **Umgekehrte Reihenfolge von Auswahl und Stichprobenziehung:** Wählen wir $\hat{f} = \operatorname{argmin}_{f \in \mathcal{F}} \hat{R}_S(f)$ *nach* Beobachtung der Stichprobe $S$, greifen wir systematisch die günstigste Schwankung nach unten heraus.
+- **Umgekehrte Reihenfolge von Auswahl und Stichprobenziehung:** Die Wahl von $\hat{f} = \operatorname{argmin}_{f \in \mathcal{F}} \hat{R}_S(f)$ *nach* Beobachtung der Stichprobe $S$ greift systematisch die günstigste Schwankung nach unten heraus.
 
 <!--en:e6cfd0f2-->
 ::: {.slide title="Von punktweiser Konzentration zu gleichmäßiger Konvergenz"}
@@ -518,7 +518,7 @@ Die Rademacher-Komplexität reicht stufenlos von null für eine feste Funktion b
 [Generalisierungsschranke für unendliche Klassen]{.kicker}
 
 <!--en:84db3e25-->
-Um das Generalisierungsrisiko zu beschränken, betrachten wir die Rademacher-Komplexität der **Verlustklasse mit Werten in $[0, 1]$** $\mathcal{G} = \{z = (\mathbf{x}, y) \mapsto \ell(f(\mathbf{x}), y) : f \in \mathcal{F}\}$. Mit Wahrscheinlichkeit mindestens $1 - \delta$ bezüglich einer unabhängig und identisch verteilten Stichprobe $S$ vom Umfang $n$ gilt gleichzeitig für jedes $g \in \mathcal{G}$:
+Zur Beschränkung des Generalisierungsrisikos dient die Rademacher-Komplexität der **Verlustklasse mit Werten in $[0, 1]$**, $\mathcal{G} = \{z = (\mathbf{x}, y) \mapsto \ell(f(\mathbf{x}), y) : f \in \mathcal{F}\}$. Mit Wahrscheinlichkeit mindestens $1 - \delta$ bezüglich einer unabhängig und identisch verteilten Stichprobe $S$ vom Umfang $n$ gilt gleichzeitig für jedes $g \in \mathcal{G}$:
 
 <!--en:7940ea2f-->
 - **Datenabhängige empirische Form:** Eine zweite Anwendung der McDiarmid-Ungleichung ersetzt den Populationsmittelwert $\mathfrak{R}_n(\mathcal{G})$ durch die berechenbare Stichprobengröße $\widehat{\mathfrak{R}}_S(\mathcal{G})$. Dafür wächst der Konfidenzterm auf $3\sqrt{\frac{\log(2/\delta)}{2n}}$.
@@ -533,10 +533,10 @@ Um das Generalisierungsrisiko zu beschränken, betrachten wir die Rademacher-Kom
 [Symmetrisierung in drei Schritten]{.kicker}
 
 <!--en:ad28734e-->
-- **1. Geisterstichprobe $S'$:** Ziehen wir den Erwartungswert $R(g) = \mathbb{E}_{S'}[\hat{R}_{S'}(g)]$ mithilfe der Jensen-Ungleichung vor das Supremum.
+- **1. Geisterstichprobe $S'$:** Den Erwartungswert $R(g) = \mathbb{E}_{S'}[\hat{R}_{S'}(g)]$ mithilfe der Jensen-Ungleichung vor das Supremum ziehen.
 
 <!--en:4535b4c8-->
-- **2. Vertauschen der Paare ($z_i \leftrightarrow z'_i$):** Multiplizieren wir jede Differenz $g(z'_i) - g(z_i)$ mit einem unabhängigen Rademacher-Vorzeichen $\varepsilon_i \in \{\pm 1\}$ und zerlegen das Supremum. So ergibt sich $2\,\mathfrak{R}_n(\mathcal{G})$.
+- **2. Vertauschen der Paare ($z_i \leftrightarrow z'_i$):** Jede Differenz $g(z'_i) - g(z_i)$ mit einem unabhängigen Rademacher-Vorzeichen $\varepsilon_i \in \{\pm 1\}$ multiplizieren und das Supremum in $2\,\mathfrak{R}_n(\mathcal{G})$ aufteilen.
 
 <!--en:0909e3a4-->
 ::: {.slide title="Geometrie der Rademacher-Komplexität linearer Modelle"}
@@ -545,7 +545,7 @@ Um das Generalisierungsrisiko zu beschränken, betrachten wir die Rademacher-Kom
 [Normbeschränkte lineare Prädiktoren]{.kicker}
 
 <!--en:2977f42f-->
-- **Normbeschränkte lineare Klasse:** Betrachten wir $\mathcal{F} = \bigl\{\mathbf{x} \mapsto \langle\mathbf{w}, \mathbf{x}\rangle : \|\mathbf{w}\|_2 \le B\bigr\}$ für Stichprobeneingaben mit $\|\mathbf{x}_i\|_2 \le r$.
+- **Normbeschränkte lineare Klasse:** Gegeben sei $\mathcal{F} = \bigl\{\mathbf{x} \mapsto \langle\mathbf{w}, \mathbf{x}\rangle : \|\mathbf{w}\|_2 \le B\bigr\}$ für Stichprobeneingaben mit $\|\mathbf{x}_i\|_2 \le r$.
 
 <!--en:e25908f2-->
 - **Exaktes inneres Supremum mit Cauchy-Schwarz:** Aus der Linearität des inneren Produkts folgt $\frac{1}{n}\sum_{i=1}^n \varepsilon_i \langle\mathbf{w}, \mathbf{x}_i\rangle = \bigl\langle\mathbf{w},\, \frac{1}{n}\sum_{i=1}^n \varepsilon_i \mathbf{x}_i\bigr\rangle$. Das Maximum liegt dort, wo $\mathbf{w}^*$ in Richtung der vorzeichenbehafteten Vektorsumme $\mathbf{s} = \sum_{i=1}^n \varepsilon_i \mathbf{x}_i$ zeigt:
@@ -558,7 +558,7 @@ Um das Generalisierungsrisiko zu beschränken, betrachten wir die Rademacher-Kom
 [Beweis von R_S(F) <= B r / sqrt(n)]{.kicker}
 
 <!--en:8866d33b-->
-Den Erwartungswert der euklidischen Norm von $\mathbf{s} = \sum_{i=1}^n \varepsilon_i \mathbf{x}_i$ beschränken wir mithilfe der Jensen-Ungleichung ($\mathbb{E}\|\mathbf{s}\|_2 \le \sqrt{\mathbb{E}\|\mathbf{s}\|_2^2}$) durch das quadratische Mittel der Norm. Damit erhalten wir eine obere Schranke in geschlossener Form:
+Die Beschränkung des Erwartungswerts der euklidischen Norm von $\mathbf{s} = \sum_{i=1}^n \varepsilon_i \mathbf{x}_i$ durch ihr quadratisches Mittel über die Jensen-Ungleichung ($\mathbb{E}\|\mathbf{s}\|_2 \le \sqrt{\mathbb{E}\|\mathbf{s}\|_2^2}$) liefert eine obere Schranke in geschlossener Form:
 
 <!--en:73042baa-->
 - **Orthogonalität unabhängiger Vorzeichen:** Jeder gemischte Term $i \neq j$ verschwindet, weil $\mathbb{E}[\varepsilon_i \varepsilon_j] = \mathbb{E}[\varepsilon_i]\mathbb{E}[\varepsilon_j] = 0$ gilt. Dagegen ist $\varepsilon_i^2 = 1$.
@@ -588,7 +588,7 @@ Den Erwartungswert der euklidischen Norm von $\mathbf{s} = \sum_{i=1}^n \varepsi
 [Empirische Rademacher-Komplexität im Code]{.kicker}
 
 <!--en:53cf799e-->
-Mitteln wir das exakte Supremum $\frac{B}{n}\bigl\|\sum_{i=1}^n \varepsilon_i \mathbf{x}_i\bigr\|_2$ über $2{,}000$ zufällige Vorzeichenvektoren für $n = 50$ Einheitsvektoren ($B = r = 1$) in den Dimensionen $d \in \{2, 20, 1000\}$, bestätigt sich die Theorie:
+Die Mittelung des exakten Supremums $\frac{B}{n}\bigl\|\sum_{i=1}^n \varepsilon_i \mathbf{x}_i\bigr\|_2$ über $2{,}000$ zufällige Vorzeichenvektoren für $n = 50$ Einheitsvektoren ($B = r = 1$) in den Dimensionen $d \in \{2, 20, 1000\}$ bestätigt die Theorie:
 
 <!--en:6720488c-->
 - **Warum die Schranke in hohen Dimensionen schärfer wird:** Die einzige Ungleichung im Beweis war die Jensen-Ungleichung $\mathbb{E}\|\mathbf{s}\|_2 \le \sqrt{\mathbb{E}\|\mathbf{s}\|_2^2}$. Bei $d = 2$ beträgt die mittlere Länge eines zweidimensionalen Gauß-Vektors das $\frac{\sqrt{\pi}}{2} \approx 0.89$-Fache ihres quadratischen Mittels ($0.125$ gegenüber $0.141$). Bei $d \ge 20$ ist die Norm $\|\mathbf{s}\|_2$ wegen der Konzentration auf einer dünnen Schale (§{sec_mdl-concentration-generalization}) für alle Vorzeichenmuster fast gleich. Der Abstand sinkt auf $< 1\%$.
@@ -627,7 +627,7 @@ Was geschieht, wenn eine Modellfamilie überparametrisiert ist ($p = 2n = 100$ s
 [Die drei Bereiche im Code]{.kicker}
 
 <!--en:3010b370-->
-- **Versuchsaufbau ($n = 40, d_{\mathrm{in}} = 15, \sigma_\xi = 0.1$):** Wir variieren die Anzahl $p \in [2, 400]$ geschachtelter zufälliger ReLU-Merkmale in $20$ Durchläufen und erhalten die vollständige Kurve des doppelten Abstiegs.
+- **Versuchsaufbau ($n = 40, d_{\mathrm{in}} = 15, \sigma_\xi = 0.1$):** Die Variation von $p \in [2, 400]$ geschachtelten zufälligen ReLU-Merkmalen über $20$ Durchläufe liefert die vollständige Kurve des doppelten Abstiegs.
 
 <!--en:20253ebb-->
 - **Unterparametrisiert ($p < 40$):** Die klassische U-Kurve erreicht nahe $p = 15$ ihren Tiefpunkt ($\mathrm{MSE} \approx 0.7$) und steigt zur Schwelle hin wieder an, während $\|\mathbf{w}\|_2$ wächst.
@@ -684,7 +684,7 @@ Die neun Messgrößen über $p \in \{15, 38, 40, 42, 50, 80, 400\}$ zeigen drei 
 [Was die Theorie garantiert und was offenbleibt]{.kicker}
 
 <!--en:184dea20-->
-Wie passt unsere Rademacher-Margin-Schranke $\frac{Br}{\gamma\sqrt{n}}$ zum beobachteten doppelten Abstieg?
+Wie lässt sich die Rademacher-Margin-Schranke $\frac{Br}{\gamma\sqrt{n}}$ mit dem beobachteten doppelten Abstieg vereinbaren?
 
 <!--en:ac3e4c9f-->
 - **Warum sich $B$ nicht nachträglich einsetzen lässt:** Für die lineare Rademacher-Schranke muss der Normradius $B$ *vor* der Beobachtung von $S$ feststehen. Für eine datenabhängige Norm $\|\hat{\mathbf{w}}\|_2$ nutzt die **strukturelle Risikominimierung** die boolesche Ungleichung über eine geometrische Folge von Radien $B_j = 2^j$ mit Ausfallwahrscheinlichkeiten $\delta_j = \frac{\delta}{j(j+1)}$ ($\sum_{j=1}^\infty \delta_j = \delta$). Das kostet höchstens einen Faktor $2$ bei $\|\hat{\mathbf{w}}\|_2$ und einen Konfidenzterm der Ordnung $O\bigl(\sqrt{\frac{\log\log\|\hat{\mathbf{w}}\|_2}{n}}\bigr)$.
@@ -726,7 +726,7 @@ Wie passt unsere Rademacher-Margin-Schranke $\frac{Br}{\gamma\sqrt{n}}$ zum beob
 ::: {.slide title="Verständnisfragen: Gleichmäßige Konvergenz und doppelter Abstieg"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:6b1fc529-->
 1. **Datenbedarf bei Verdopplung eines Hyperparametergitters:** Wie viele zusätzliche Validierungsbeispiele erfordert nach der booleschen Ungleichung für endliche Klassen $n = \frac{\log(2/\delta) + \log\lvert\mathcal{F}\rvert}{2t^2}$ eine Toleranz von $t = 0.01$, wenn Sie die Anzahl $\lvert\mathcal{F}\rvert$ der Modellkandidaten verdoppeln?
@@ -741,7 +741,7 @@ Wie passt unsere Rademacher-Margin-Schranke $\frac{Br}{\gamma\sqrt{n}}$ zum beob
 **Lösungen:**
 
 <!--en:58e81bc1-->
-1. Verdoppeln wir $\lvert\mathcal{F}\rvert$, so kommt $\log 2 \approx 0.693$ zu $\log\lvert\mathcal{F}\rvert$ hinzu. Das erfordert unabhängig von der bisherigen Kandidatenzahl $\frac{\log 2}{2(0.01)^2} \approx 3{,}466$ zusätzliche Validierungsbeispiele.
+1. Eine Verdopplung von $\lvert\mathcal{F}\rvert$ fügt $\log 2 \approx 0.693$ zu $\log\lvert\mathcal{F}\rvert$ hinzu und erfordert damit unabhängig von der bisherigen Kandidatenzahl $\frac{\log 2}{2(0.01)^2} \approx 3{,}466$ zusätzliche Validierungsbeispiele.
 
 <!--en:89419820-->
 2. Da $\mathcal{F}$ jedes $\boldsymbol{\varepsilon}$ exakt nachbildet, gilt $\widehat{\mathfrak{R}}_S(\mathcal{F}) = 1$. Für die $0\text{--}1$-Verlustklasse $\mathcal{G}$ gilt $\widehat{\mathfrak{R}}_S(\mathcal{G}) = \frac{1}{2}\widehat{\mathfrak{R}}_S(\mathcal{F}) = \frac{1}{2}$. Der Komplexitätsterm $2\widehat{\mathfrak{R}}_S(\mathcal{G}) = 1.0$ ($100\%$) macht die Schranke daher aussagelos.

@@ -113,7 +113,7 @@ Der Anbieter kann eine gemietete Instanz unterbrechen, sie kann abstürzen oder 
 Der Ablauf in :numref:`fig_tools_cloud_lifecycle` trennt die Lebensdauer des Rechners von der Lebensdauer der Arbeit. Wir speichern den Code in Git und klonen das Repository auf die Instanz. Der Auftrag selbst steuert, wann er Daten und Checkpoints auf dauerhaften Speicher kopiert, etwa in einen Objektspeicher wie S3 oder GCS oder auf ein Volume des Anbieters. Beim Verlust der Instanz geht höchstens die Arbeit seit dem letzten Checkpoint verloren. Ein Ersatzrechner setzt den Lauf mit den gespeicherten Daten fort.
 
 <!--en:a4f4c885-->
-Löschen Sie nach dem Experiment alles, was Kosten verursacht: die Instanz, ihre Laufwerke und Snapshots, reservierte IP-Adressen und nicht mehr benötigte Buckets. Richten Sie am ersten Tag eine Kostenwarnung ein. Eine ungenutzte GPU kostet pro Stunde genauso viel wie eine ausgelastete. Warnungen treffen erst mit Verzögerung ein. Wenn Zugangsdaten in fremde Hände geraten, begrenzt daher das GPU-Kontingent des Kontos den finanziellen Schaden.
+Löschen Sie nach dem Experiment alles, was Kosten verursacht: die Instanz, ihre Laufwerke und Snapshots, reservierte IP-Adressen und nicht mehr benötigte Buckets. Richten Sie am ersten Tag eine Kostenwarnung ein. Eine ungenutzte GPU kostet pro Stunde genauso viel wie eine ausgelastete. Warnungen treffen erst mit Verzögerung ein. Wenn Zugangsdaten in fremde Hände geraten, begrenzt daher das GPU-Kontingent des Kontos den finanziellen Verlust.
 
 <!--en:ace9a186-->
 Wir können einen Mietrechner nun nach den Kosten pro fertigem Ergebnis auswählen und unsere Arbeit vor einem Ausfall des Rechners schützen. Ist eine GPU an den meisten Tagen des Jahres ausgelastet, übersteigen die Mietkosten irgendwann den Kaufpreis. Welche Hardware sich dann zum Kauf eignet, untersucht :numref:`sec_hardware_buyers`.
@@ -165,11 +165,11 @@ Die meisten Notebooks dieses Buchs benötigen weniger als 8 GB GPU-Speicher. Jed
 
    $$\mathbb{E}[T_{\textrm{wall}}] = \left(e^{T/M} - 1\right)(M + R).$$
 
-   Aufgabe :exref:`ex_hosted-notebooks-checkpoint-interval`b aus :numref:`sec_hosted_notebooks` leitet die entsprechende Formel für den Fall her, dass auch die Wiederherstellung unterbrochen werden kann. Dort wird aus dem Faktor $M + R$ der Faktor $M e^{R/M}$.
+   Übung :exref:`ex_hosted-notebooks-checkpoint-interval`b aus :numref:`sec_hosted_notebooks` leitet die entsprechende Formel für den Fall her, dass auch die Wiederherstellung unterbrochen werden kann. Dort wird aus dem Faktor $M + R$ der Faktor $M e^{R/M}$.
     1. Berechnen Sie für $T = 8$ h, $R = 0.25$ h und $q = 0.5$ die erwarteten Spot-Kosten als Anteil der On-Demand-Kosten für $M = 24$, $8$ und $4$ h.
     1. Es gelte $R \ll M$ und $q = 0.5$. Zeigen Sie, dass Spot-Kapazität im Erwartungswert genau dann günstiger ist, wenn $T$ unter einem festen Vielfachen von $M$ liegt. Berechnen Sie dieses Vielfache.
     1. Nun schreibt der Auftrag nach jeweils $\tau = \sqrt{2 \delta
-       M}$ Stunden Rechenzeit einen Checkpoint. Das entspricht dem Intervall von :citet:`Young.1974` aus Aufgabe :exref:`ex_hosted-notebooks-checkpoint-interval`a. Jeder Schreibvorgang dauert $\delta$ Stunden. Bei einer Unterbrechung geht nur die Arbeit seit dem letzten Checkpoint verloren. Wenden Sie die Formel für $\mathbb{E}[T_{\textrm{wall}}]$ auf ein Segment der Länge $\tau + \delta$ an. Bestimmen Sie das größte $q$, bei dem Spot-Kapazität im Erwartungswert günstiger ist, für $\delta = 2$ min, $R = 0.25$ h und $M = 24$, $8$, $4$, $2$ und $1$ h.
+       M}$ Stunden Rechenzeit einen Checkpoint. Das entspricht dem Intervall von :citet:`Young.1974` aus Übung :exref:`ex_hosted-notebooks-checkpoint-interval`a. Jeder Schreibvorgang dauert $\delta$ Stunden. Bei einer Unterbrechung geht nur die Arbeit seit dem letzten Checkpoint verloren. Wenden Sie die Formel für $\mathbb{E}[T_{\textrm{wall}}]$ auf ein Segment der Länge $\tau + \delta$ an. Bestimmen Sie das größte $q$, bei dem Spot-Kapazität im Erwartungswert günstiger ist, für $\delta = 2$ min, $R = 0.25$ h und $M = 24$, $8$, $4$, $2$ und $1$ h.
    :exlabel:`ex_cloud-instances-spot-restart`
 
 <!--en:6f2f5d3a-->
@@ -319,7 +319,7 @@ Benötigt ein Trainingsskript zum dauerhaften Speichern eines Checkpoints die Ze
 
 <!--en:ee9f3aaf-->
 - **Zahlenbeispiel ($T = 8\text{ h}$, $\delta = 2\text{ min}$, $R = 15\text{ min}$):**
-  - Selbst bei Unterbrechungen im Abstand von durchschnittlich $M = 4\text{ hours}$ bleibt der Mehraufwand mit einem Checkpoint alle $\tau^* \approx 31\text{ minutes}$ so gering, dass Spot-Instanzen bei jedem Preisverhältnis $q \lesssim 0.80$ günstiger sind als On-Demand-Instanzen.
+  - Selbst wenn Unterbrechungen im Mittel alle $M = 4\text{ hours}$ auftreten, bleibt der Mehraufwand mit einem Checkpoint alle $\tau^* \approx 31\text{ minutes}$ so gering, dass Spot-Instanzen bei jedem Preisverhältnis $q \lesssim 0.80$ günstiger sind als On-Demand-Instanzen.
 
 <!--en:3159c391-->
 ::: {.slide title="Versteckte Kosten durch ausgehenden Datenverkehr und ungenutzten Speicher"}

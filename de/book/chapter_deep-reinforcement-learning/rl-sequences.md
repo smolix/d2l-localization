@@ -2,7 +2,7 @@
 # Reinforcement Learning zur Sequenzgenerierung
 
 <!--en:de3f025a-->
-Jedes Sprachmodell in diesem Buch hat gelernt, Text nachzuahmen. Das ist Verhaltensklonen (behavior cloning, :numref:`sec_imitation`) am Beispiel der Menschen, die das Korpus verfasst haben. Die heute gebräuchlichen Modelle erhalten im weiteren Training ein Signal, das kein Korpus enthält. Ein Prüfprogramm beurteilt, ob das Endergebnis eines Lösungswegs stimmt, oder ein Leser entscheidet, welche von zwei Antworten besser ist. Der Score kommt nur einmal, nachdem das Modell die gesamte Antwort selbst geschrieben hat. Es gibt kein Zieltoken, das es kopieren könnte. In :numref:`sec_policygradient` und :numref:`sec_baselines` haben wir unter diesen Bedingungen eine Strategie (policy) mit vier Rechenaufgaben als Prompts und einem Prüfprogramm trainiert.
+Jedes Sprachmodell in diesem Buch hat gelernt, Text nachzuahmen. Das ist *Verhaltensklonen* (behavior cloning; siehe :numref:`sec_imitation`) am Beispiel der Menschen, die das Korpus verfasst haben. Die heute gebräuchlichen Modelle erhalten im weiteren Training ein Signal, das kein Korpus enthält. Ein Prüfprogramm beurteilt, ob das Endergebnis eines Lösungswegs stimmt, oder ein Leser entscheidet, welche von zwei Antworten besser ist. Der Score kommt nur einmal, nachdem das Modell die gesamte Antwort selbst geschrieben hat. Es gibt kein Zieltoken, das es kopieren könnte. In :numref:`sec_policygradient` und :numref:`sec_baselines` haben wir unter diesen Bedingungen eine Strategie (policy) trainiert: mit vier Rechenaufgaben als Prompts und einem Prüfprogramm.
 
 <!--en:4eda153a-->
 Die Idee ist älter als diese Modelle. :citet:`Christiano.Leike.Brown.ea.2017` passten eine Belohnungsfunktion an menschliche Vergleiche an und optimierten die erwartete Belohnung mit einem Policy-Gradienten. :citet:`ouyang2022training` nutzten dieses Verfahren für ein großes Sprachmodell und bestraften Abweichungen vom überwacht trainierten Modell. :citet:`Shao.Wang.Zhu.ea.2024` ersetzten das Wertnetz durch eine Gruppe von Samples und :citet:`DeepSeekAI.2025` die erlernte Belohnungsfunktion durch ein Prüfprogramm.
@@ -287,7 +287,7 @@ Vergleich des Antwortgewichts $r(x, y) - V(x)$ mit den vom Präfix abhängigen T
 [Vereinfachungen der Architektur]{.kicker}
 
 <!--en:a0a2e01f-->
-- **Was beim Reinforcement Learning mit nur einer LLM-Antwort entfällt:** Die Verkettung von Token ist exakt, daher brauchen wir kein erlerntes Weltmodell. Ein Q-Netz mit Erfahrungswiedergabe entfällt, weil bei $|\mathcal{A}| \sim 10^5$ Token eine starke $\max_a$-Verzerrung entsteht.
+- **Was beim Reinforcement Learning mit nur einer LLM-Antwort entfällt:** Die Verkettung von Token ist exakt, daher entfällt ein erlerntes Weltmodell. Auch ein Q-Netz mit Experience-Replay entfällt, weil bei $|\mathcal{A}| \sim 10^5$ Token eine starke $\max_a$-Verzerrung entsteht.
 
 <!--en:79154003-->
 - **Was wesentlich bleibt:** Gruppen-Baselines (GRPO/RLOO) oder Kritiker für Präfixe senken die Varianz. Clipping des Verhältnisses und KL-Strafterme sichern Updates über mehrere Epochen ab und verhindern Reward-Hacking.
@@ -407,7 +407,7 @@ Die Wiederverwendung derselben Gruppe von $K = 32$ Antworten pro Prompt über 4 
 ::: {.slide title="Verständnisfragen zu Tokenvorteilen, Clipping und Werkzeugen"}
 
 <!--en:929b7671-->
-[Verständniskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:c9c37df1-->
 Drei praktische Beispiele zum Post-Training großer Sprachmodelle:
@@ -431,7 +431,7 @@ Drei praktische Beispiele zum Post-Training großer Sprachmodelle:
 ::: {.slide title="Verständnisfragen zu Tokenvorteilen, Clipping und Werkzeugen (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Verständniskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:c4b54238-->
 3. **Ausgaben externer Werkzeuge maskieren:** Ein großes Sprachmodell agiert als Agent. Es erzeugt eine Anfrage $y^{(1)}$, empfängt die Ausgabe $o \sim P_{\textrm{tool}}(\cdot \mid x, y^{(1)})$ eines externen Python-Interpreters und erzeugt eine abschließende Antwort $y^{(2)}$. Warum müssen die Token von $o$ in $\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)$ ausmaskiert werden?
@@ -440,7 +440,7 @@ Drei praktische Beispiele zum Post-Training großer Sprachmodelle:
 **Lösung:**
 
 <!--en:1b6b6468-->
-3. Die Übergangswahrscheinlichkeit $P_{\textrm{tool}}(o \mid x, y^{(1)})$ des Werkzeugs hängt nicht von $\theta$ ab und kürzt sich im Verhältnis der Trajektorienwahrscheinlichkeiten heraus. Bei der Ableitung von $\log \pi_\theta(o \mid x, y^{(1)})$ gilt $\mathbb{E}[\nabla \log \pi] = 0$ für diesen Term nicht mehr. Das Modell lernt so, Werkzeugausgaben zu erfinden.
+3. Die Übergangswahrscheinlichkeit $P_{\textrm{tool}}(o \mid x, y^{(1)})$ des Werkzeugs hängt nicht von $\theta$ ab und kürzt sich im Verhältnis der Trajektorienwahrscheinlichkeiten heraus. Bei der Ableitung von $\log \pi_\theta(o \mid x, y^{(1)})$ gilt $\mathbb{E}[\nabla \log \pi] = 0$ für diesen Term nicht mehr. Durch diese Verzerrung lernt das Modell, Werkzeugausgaben zu erfinden.
 
 <!--en:bcc47f13-->
 ::: {.slide title="Verfahren für das Post-Training von Sprachmodellen im Überblick"}

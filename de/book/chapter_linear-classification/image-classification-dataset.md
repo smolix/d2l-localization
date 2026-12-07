@@ -93,17 +93,17 @@ Fashion-MNIST umfasst $60{,}000$ Trainingsbilder und $10{,}000$ Testbilder in Gr
 
 <!--en:b30b2618-->
 2. [code] **Durchsatz des Datenladers.** Die Dauer eines Durchlaufs durch den Trainingsdatensatz hängt von der Minibatchgröße ab und davon, wie viel Arbeit die Pipeline parallel erledigt.
-    1. Messen Sie die Dauer eines vollständigen Durchlaufs von `train_dataloader` für `FashionMNIST` mit den Werten 1, 16, 64, 256 und 1024 für `batch_size`. Tragen Sie den Durchsatz in Bildern pro Sekunde gegen `batch_size` auf. Erklären Sie den Kurvenverlauf anhand des Verwaltungsaufwands pro Batch und des Rechenaufwands pro Bild.
+    1. Messen Sie die Dauer eines vollständigen Durchlaufs von `train_dataloader` für `FashionMNIST` mit den Werten 1, 16, 64, 256 und 1024 für `batch_size`. Tragen Sie den Durchsatz in Bildern pro Sekunde gegen `batch_size` auf. Erklären Sie die Form der Kurve anhand des Verwaltungsaufwands pro Batch und des Rechenaufwands pro Bild.
     1. Die `tf.data`-Pipeline in `get_dataloader` verwendet das Attribut `num_workers` von `DataModule` nicht. Die Parallelität wird für jede Stufe einzeln festgelegt. Messen Sie zunächst die Dauer eines Durchlaufs mit dem vorliegenden Code. Wiederholen Sie die Messung mit `num_parallel_calls=tf.data.AUTOTUNE` im Aufruf von `map` und einem anschließenden `.prefetch(tf.data.AUTOTUNE)`. Geben Sie an, unter welchen Bedingungen zusätzliche Parallelität keinen Zeitgewinn mehr bringt.
 
 <!--en:b30b2618-2-->
 2. [code] **Durchsatz des Datenladers.** Die Dauer eines Durchlaufs durch den Trainingsdatensatz hängt von der Minibatchgröße ab und davon, wie viel Arbeit die Pipeline parallel erledigt.
-    1. Messen Sie die Dauer eines vollständigen Durchlaufs von `train_dataloader` für `FashionMNIST` mit den Werten 1, 16, 64, 256 und 1024 für `batch_size`. Tragen Sie den Durchsatz in Bildern pro Sekunde gegen `batch_size` auf. Erklären Sie den Kurvenverlauf anhand des Verwaltungsaufwands pro Batch und des Rechenaufwands pro Bild.
+    1. Messen Sie die Dauer eines vollständigen Durchlaufs von `train_dataloader` für `FashionMNIST` mit den Werten 1, 16, 64, 256 und 1024 für `batch_size`. Tragen Sie den Durchsatz in Bildern pro Sekunde gegen `batch_size` auf. Erklären Sie die Form der Kurve anhand des Verwaltungsaufwands pro Batch und des Rechenaufwands pro Bild.
     1. Die `tf.data`-Pipeline in `get_dataloader` verwendet das Attribut `num_workers` von `DataModule` nicht. Die Parallelität wird für jede Stufe einzeln festgelegt. Messen Sie zunächst die Dauer eines Durchlaufs mit dem vorliegenden Code. Wiederholen Sie die Messung mit `num_parallel_calls=tf.data.AUTOTUNE` im Aufruf von `map` und einem anschließenden `.prefetch(tf.data.AUTOTUNE)`. Geben Sie an, unter welchen Bedingungen zusätzliche Parallelität keinen Zeitgewinn mehr bringt.
 
 <!--en:2c202c24-->
 2. [code] **Durchsatz des Datenladers.** Die Dauer eines Durchlaufs durch den Trainingsdatensatz hängt von der Minibatchgröße und von der Größe der Bilder ab, die der Datenlader liefert.
-    1. Messen Sie die Dauer eines vollständigen Durchlaufs von `train_dataloader` für `FashionMNIST` mit den Werten 1, 16, 64, 256 und 1024 für `batch_size`. Tragen Sie den Durchsatz in Bildern pro Sekunde gegen `batch_size` auf. Erklären Sie den Kurvenverlauf anhand des Verwaltungsaufwands pro Batch und des Rechenaufwands pro Bild.
+    1. Messen Sie die Dauer eines vollständigen Durchlaufs von `train_dataloader` für `FashionMNIST` mit den Werten 1, 16, 64, 256 und 1024 für `batch_size`. Tragen Sie den Durchsatz in Bildern pro Sekunde gegen `batch_size` auf. Erklären Sie die Form der Kurve anhand des Verwaltungsaufwands pro Batch und des Rechenaufwands pro Bild.
     1. `batchify` passt beim Einlesen jedes Minibatchs die Bildgröße an. Messen Sie die Dauer eines Durchlaufs von `train_dataloader` für `FashionMNIST(resize=(s, s))` mit $s$ = 28, 56, 112 und 224. Tragen Sie die Zeit gegen die Anzahl der Pixel pro Bild auf. Welcher Anteil der Zeit wächst mit der Pixelzahl und welcher bleibt davon unabhängig?
 
 <!--en:834d5fa5-->

@@ -137,7 +137,7 @@ Wir nummerieren die Positionen in jedem Block von $1$ bis $m$. Der Algorithmus `
 3. **Auslesen des vorherigen Zustands (Blöcke unterhalb der Diagonalen):** Wir addieren $(a_1 \cdots a_t)\,\mathbf{S}^{(c-1)}\mathbf{q}_t$ an jeder Position $t$ in Block $c$.
 
 <!--en:f7c00f01-->
-Fast alle Gleitkommaoperationen entfallen nun auf Multiplikationen dicht besetzter Matrizen. Der maximale Arbeitsspeicherbedarf sinkt von $O(T^2)$ auf $O(Tm + (T/m) d_v d_k)$.
+Fast alle Gleitkommaoperationen entfallen nun auf Matrizenmultiplikationen mit dicht besetzten Matrizen. Der maximale Arbeitsspeicherbedarf sinkt von $O(T^2)$ auf $O(Tm + (T/m) d_v d_k)$.
 
 <!--en:be75fd21-->
 Prüfen wir an einer Sequenz, ob die sequenzielle Rekurrenz, die volle duale Form und der blockweise Algorithmus für die Blockgrößen $m \in \{16, 64, 256\}$ bis auf float32-Genauigkeit übereinstimmen. Die Sequenz hat die Länge $T = 512$.
@@ -488,7 +488,7 @@ Die Kurven für den Abruf mit mehreren Abfragen bestätigen das theoretische Ska
 ::: {.slide title="Verständnisfragen zu Kapazität, Speicherbedarf und Dualität"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:aa6b5a39-->
 Die folgenden drei Fragen bearbeiten:

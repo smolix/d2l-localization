@@ -23,7 +23,7 @@ Wahrscheinlichkeitstheorie und statistisches Lernen: Grundlagen des Schließens 
 [Motivation]{.kicker}
 
 <!--en:8d7c7f89-->
-- **Unser Münzbeispiel ($9$-mal Kopf bei $13$ Würfen):** $\hat{\theta} = 9/13 \approx 0.692$. Doch auch bei einer fairen Münze ($\theta = 0.5$) fällt in $\ge 9$ von 13 Würfen Kopf, und zwar in $13.3\%$ der Versuchsreihen. Ebenso schwankt die Genauigkeit auf einem endlichen, für den Test zurückgehaltenen Datensatz.
+- **Das fortlaufende Münzbeispiel ($9$-mal Kopf bei $13$ Würfen):** $\hat{\theta} = 9/13 \approx 0.692$, doch auch eine faire Münze ($\theta = 0.5$) zeigt $\ge 9$-mal Kopf in $13.3\%$ der Versuchsreihen. Ebenso schwankt die Genauigkeit auf einem endlichen, für den Test zurückgehaltenen Datensatz.
 
 <!--en:94bc2259-->
 - **Zwei Richtungen des Schließens:** Die *Wahrscheinlichkeitstheorie* (§{sec_mdl-random_variables}–§{num:sec_mdl-exponential-family}) leitet aus einem bekannten Modell Häufigkeiten für die möglichen Ergebnisse ab. Die *Statistik* (§{sec_mdl-statistics}–§{num:sec_mdl-bayesian-computation}) schließt umgekehrt aus endlich vielen Beobachtungen auf Schätzwerte, Fehlerbalken und A-posteriori-Verteilungen.
@@ -71,13 +71,13 @@ Wahrscheinlichkeitstheorie und statistisches Lernen: Grundlagen des Schließens 
 [Abschnittsübersicht (Teil II)]{.kicker}
 
 <!--en:f75f0a61-->
-- **§{sec_mdl-concentration-generalization} Konzentrationsungleichungen:** Mit den Verfahren von Chernoff und Hoeffding verbessern wir die Chebyshev-Schranke $1/(n\varepsilon^2)$ auf einen exponentiellen Abfall $\exp(-2n\varepsilon^2)$. Wir zeigen, warum sich die Masse einer Gauß-Verteilung bei großer Dimension $d$ auf einer dünnen Kugelschale mit Radius $\sqrt{d}$ konzentriert.
+- **§{sec_mdl-concentration-generalization} Konzentrationsungleichungen:** Die Verfahren von Chernoff und Hoeffding verschärfen die Chebyshev-Schranke $1/(n\varepsilon^2)$ auf exponentiellen Abfall $\exp(-2n\varepsilon^2)$. Zudem erklärt dieser Abschnitt, warum sich die Masse einer Gauß-Verteilung bei großer Dimension $d$ auf einer dünnen Kugelschale mit Radius $\sqrt{d}$ konzentriert.
 
 <!--en:0a4c09c1-->
-- **§{sec_mdl-generalization-bounds} Generalisierungsschranken:** Bei der Modellsuche untersuchen wir Schranken für den größtmöglichen Generalisierungsfehler $\sup_{h \in \mathcal{H}} |R(h) - \hat{R}_n(h)|$ mithilfe der booleschen Ungleichung, der Rademacher-Komplexität und der Theorie der gutartigen Überanpassung.
+- **§{sec_mdl-generalization-bounds} Gleichmäßige Konvergenz und Generalisierung:** Schranken für den größtmöglichen Generalisierungsfehler $\sup_{h \in \mathcal{H}} |R(h) - \hat{R}_n(h)|$ über eine Modellsuche hinweg mithilfe der booleschen Ungleichung, der Rademacher-Komplexität und der Theorie der gutartigen Überanpassung.
 
 <!--en:72e02ec4-->
-- **§{sec_mdl-naive_bayes} Naive-Bayes-Klassifikator:** Aus Likelihoods der kategorialen Verteilung oder der Bernoulli-Verteilung und der Laplace-Glättung durch Addition von eins entsteht ein vollständiger generativer Bildklassifikator.
+- **§{sec_mdl-naive_bayes} Naive Bayes:** Aus Likelihoods der kategorialen Verteilung oder der Bernoulli-Verteilung und der Laplace-Glättung durch Addition von eins entsteht ein vollständiger generativer Bildklassifikator.
 
 <!--en:c8eafc5f-->
 ::: {.slide title="Lesewege durch Kapitel §{num:chap_mdl-probability-statistics}"}
@@ -95,7 +95,7 @@ Wahrscheinlichkeitstheorie und statistisches Lernen: Grundlagen des Schließens 
 - **Weiterführende Themen:** **§{sec_mdl-bayesian-computation} (Bayessche Rechenverfahren)** und **§{sec_mdl-naive_bayes} (Naive Bayes)** sind in sich abgeschlossen. Sie können beide beim ersten Lesen überspringen, da spätere Abschnitte sie nicht voraussetzen.
 
 <!--en:d64cd66b-->
-- **Verbindungen zu anderen mathematischen Kapiteln:** Spektren und positive Definitheit kennen wir aus der linearen Algebra in **Kapitel §{num:chap_mdl-linear-algebra}**, Jacobi-Matrizen für mehrere Variablen und Konvexität aus **Kapitel §{num:chap_mdl-calculus}–§{num:chap_mdl-optimization}**. Die Theorie der Entropie und der KL-Divergenz vertiefen wir in **Kapitel §{num:chap_mdl-information-theory}**.
+- **Verbindungen zu anderen mathematischen Kapiteln:** Spektren und positive Definitheit stammen aus der linearen Algebra in **Kapitel §{num:chap_mdl-linear-algebra}**, Jacobi-Matrizen für mehrere Variablen und Konvexität aus **Kapitel §{num:chap_mdl-calculus}–§{num:chap_mdl-optimization}**. Die Theorie der Entropie und der KL-Divergenz wird in **Kapitel §{num:chap_mdl-information-theory}** vertieft.
 
 <!--en:c9e005f9-->
 **Als Nächstes (§{sec_mdl-random_variables} Zufallsvariablen):** Warum haben einzelne Werte bei stetigen Zufallsvariablen die Wahrscheinlichkeit null? Wie hängen Dichte und Verteilungsfunktion über $F'(x) = p(x)$ zusammen? Warum werden Stichprobenmittelwerte bei schweren Verteilungsrändern unzuverlässig?

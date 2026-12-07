@@ -125,7 +125,7 @@ Unter $\mu\text{P}$ liegt die Steigung von $\eta^\star(n)$ in doppelt logarithmi
 ### $\mu\text{P}$-Regeln für einen Transformer
 
 <!--en:268db817-->
-Für $\mu\text{P}$ in einem Transformer wie `TinyLM` (:numref:`subsec_tinylm`) mit Modelldimension $d$ und Breitenfaktor $m = d / d_{\text{base}}$ gilt dieselbe Einteilung nach Fan-in und Fan-out. Für die Attention-Logits kommt eine Regel hinzu (:numref:`tab_mup-transformer`). Da sich die erlernten Abfrage- und Schlüsselvektoren im Training aneinander ausrichten, wächst ihr Skalarprodukt $\mathbf{q}^\top\mathbf{k}$ über die Kopfdimension $d_k \propto d$ wie $O(d_k)$. Deshalb müssen wir die Attention-Scores mit $1/d_k$ skalieren. Das entspricht einem zusätzlichen Faktor $1/\sqrt{m}$ gegenüber der üblichen Skalierung mit $1/\sqrt{d_k}$ :cite:`Yang.Hu.Babuschkin.ea.2022`.
+Für $\mu\text{P}$ in einem Transformer wie `TinyLM` (:numref:`subsec_tinylm`) mit Modelldimension $d$ und Breitenfaktor $m = d / d_{\text{base}}$ gilt dieselbe Klassifikation nach Fan-in und Fan-out. Für die Attention-Logits kommt eine Regel hinzu (:numref:`tab_mup-transformer`). Da sich die erlernten Abfrage- und Schlüsselvektoren im Training aneinander ausrichten, wächst ihr Skalarprodukt $\mathbf{q}^\top\mathbf{k}$ über die Kopfdimension $d_k \propto d$ wie $O(d_k)$. Deshalb müssen wir die Attention-Scores mit $1/d_k$ skalieren. Das entspricht einem zusätzlichen Faktor $1/\sqrt{m}$ gegenüber der üblichen Skalierung mit $1/\sqrt{d_k}$ :cite:`Yang.Hu.Babuschkin.ea.2022`.
 
 <!--en:dce81039-->
 :Regeln der Maximal Update Parametrization ($\mu\text{P}$) für einen Transformer mit Adam ($m = d/d_{\textrm{base}}$).
@@ -155,7 +155,7 @@ Für $\mu\text{P}$ in einem Transformer wie `TinyLM` (:numref:`subsec_tinylm`) m
 Wie :citet:`Yang.Simon.Bernstein.2023` zeigen, folgen alle $\mu\text{P}$-Regeln aus einer einzigen Bedingung an die Operatornorm. Betrachten wir eine Schicht, die $\mathbf{h} \in \mathbb{R}^{d_{\text{in}}}$ mit $\|\mathbf{h}\|_2 = \Theta(\sqrt{d_{\text{in}}})$ auf $\mathbf{z} \in \mathbb{R}^{d_{\text{out}}}$ mit $\|\mathbf{z}\|_2 = \Theta(\sqrt{d_{\text{out}}})$ abbildet. Damit die Aktivierungen und ihre Änderungen eintragsweise von der Größenordnung $\Theta(1)$ bleiben, brauchen sowohl die Gewichtsmatrix $\mathbf{W}$ als auch ihr Update $\Delta\mathbf{W}$ die Spektralnorm
 
 <!--en:fa248568-->
-Für eine quadratische $n \times n$-Gewichtsmatrix einer versteckten Schicht verlangt :eqref:`eq_spectral_condition`, dass $\|\Delta\mathbf{W}\|_2 = \Theta(1)$ gilt. Bei Adam hat ein Vorzeichenupdate vom Rang $1$ die Spektralnorm $\|\Delta\mathbf{W}\|_2 = \Theta(\eta n)$. Das erfordert $\eta \propto 1/n$. Bei Muon (:numref:`sec_muon`) hat das orthogonalisierte Update $\mathrm{NS}_5(\cdot)$ konstruktionsbedingt die Spektralnorm eins. Skalieren wir es mit $\sqrt{d_{\text{out}}/d_{\text{in}}}$ :cite:`Bernstein.2025`, lässt sich die Lernrate ohne Korrekturfaktor $1/m$ direkt auf andere Breiten übertragen. Verwenden wir hingegen den auf AdamW abgestimmten Faktor $0.2\sqrt{\max(d_{\text{out}}, d_{\text{in}})}$ aus :numref:`sec_muon`, hat das Update die Spektralnorm $\Theta(\eta\sqrt{n})$. Die Lernrate muss daher gemäß $\eta \propto 1/\sqrt{n}$ skalieren (Aufgabe :exref:`ex_scaling-spectral`).
+Für eine quadratische $n \times n$-Gewichtsmatrix einer versteckten Schicht verlangt :eqref:`eq_spectral_condition`, dass $\|\Delta\mathbf{W}\|_2 = \Theta(1)$ gilt. Bei Adam hat ein Vorzeichenupdate vom Rang $1$ die Spektralnorm $\|\Delta\mathbf{W}\|_2 = \Theta(\eta n)$. Das erfordert $\eta \propto 1/n$. Bei Muon (:numref:`sec_muon`) hat das orthogonalisierte Update $\mathrm{NS}_5(\cdot)$ konstruktionsbedingt die Spektralnorm eins. Skalieren wir es mit $\sqrt{d_{\text{out}}/d_{\text{in}}}$ :cite:`Bernstein.2025`, lässt sich die Lernrate ohne Korrekturfaktor $1/m$ direkt auf andere Breiten übertragen. Verwenden wir hingegen den auf AdamW abgestimmten Faktor $0.2\sqrt{\max(d_{\text{out}}, d_{\text{in}})}$ aus :numref:`sec_muon`, hat das Update die Spektralnorm $\Theta(\eta\sqrt{n})$. Die Lernrate muss daher gemäß $\eta \propto 1/\sqrt{n}$ skalieren (Übung :exref:`ex_scaling-spectral`).
 
 <!--en:868a1b58-->
 ### Tiefe, Gewichtszerfall und endliche Modellgröße
@@ -222,7 +222,7 @@ Parametrisierung nach Breite und μP-Skalierung<br>**Drift bei Standardparametri
 [Schichttypen]{.kicker}
 
 <!--en:5fa92e00-->
-Unser ReLU-MLP mit 3 versteckten Schichten hat die Architektur $784 \to n \to n \to n \to 10$. Für die Breiten $n \in \{128, 512, 2048, 8192\}$ lassen sich seine vier linearen Schichten nach ihrem Skalierungsverhalten in drei Klassen einteilen:
+Beim ReLU-MLP mit 3 versteckten Schichten der Architektur $784 \to n \to n \to n \to 10$ und den Breiten $n \in \{128, 512, 2048, 8192\}$ gehören die vier linearen Schichten zu drei Skalierungsklassen:
 
 <!--en:06963a03-->
 - **1. Eingabeschicht (`fc_in`, $784 \to n$):** Der Fan-in ist fest ($784$). Nur der Fan-out wächst mit $n$.
@@ -243,13 +243,13 @@ Unser ReLU-MLP mit 3 versteckten Schichten hat die Architektur $784 \to n \to n 
 [Messung der Drift unter SP]{.kicker}
 
 <!--en:efdd57f4-->
-- Wir testen Adam für $10$ logarithmisch gleichmäßig verteilte Lernraten $\eta \in \{2^{-14}, \ldots, 2^{-5}\}$ über $400$ Schritte ($b = 512$, $2$ Zufallsstartwerte) bei den Breiten $n \in \{128, 512, 2048, 8192\}$:
+- Lernratensuche mit Adam über $10$ logarithmisch verteilte Lernraten $\eta \in \{2^{-14}, \ldots, 2^{-5}\}$ und $400$ Schritte ($b = 512$, $2$ Zufallsstartwerte) für die Breiten $n \in \{128, 512, 2048, 8192\}$:
   - Wächst die Breite $n$ um den Faktor $64\times$ ($128 \to 8{,}192$), verschieben sich die U-förmigen Verlustkurven stetig nach links.
   - Die optimale Lernrate sinkt um den Faktor **$16\text{--}32\times$**. Die Steigung in doppelt logarithmischer Darstellung beträgt **$-0.7$ bis $-0.8$**.
   - Bei Breite $8{,}192$ liegt das Optimum für Breite $128$ weit oben auf dem instabilen rechten Kurvenast.
 
 <!--en:78770f42-->
-::: {.slide title="Warum die Initialisierung Θ(1) ergibt und der erste Adam-Schritt Θ(ηn)"}
+::: {.slide title="Warum die Initialisierung Θ(1) ergibt und Adam-Schritt 1 Θ(ηn)"}
 
 <!--en:dee534f1-->
 [Kohärente und inkohärente Summen]{.kicker}
@@ -323,7 +323,7 @@ Alle $n$ Terme $|h_j| > 0$ gehen mit demselben Vorzeichen in die Summe ein. Ein 
 
 <!--en:33500d1b-->
 - Mit `base_width=8192` ($m = 1$ bei $n = 8{,}192$) stimmt `MuMLP` beim breitesten Netz mit `MLP` überein. Beide Lernratensuchen haben somit exakt denselben Bezugspunkt bei $n = 8{,}192$:
-  - **Regel 3 (`__init__`):** Die Gewichte von `fc_out` (Anfangsstandardabweichung $1/\sqrt{n}$) mit $\sqrt{m} = \sqrt{n / n_{\text{base}}}$ multiplizieren. Damit ergibt sich die Varianz $\frac{1}{n} \cdot \frac{n}{n_{\text{base}}} = \frac{1}{n_{\text{base}}}$.
+  - **Regel 3 (`__init__`):** Die Gewichte von `fc_out` (anfängliche Standardabweichung $1/\sqrt{n}$) mit $\sqrt{m} = \sqrt{n / n_{\text{base}}}$ multiplizieren. Damit ergibt sich die Varianz $\frac{1}{n} \cdot \frac{n}{n_{\text{base}}} = \frac{1}{n_{\text{base}}}$.
   - **Regel 3 (`forward`):** Die Eingabemerkmale von `fc_out` durch $m$ teilen.
   - **Regel 2 (`configure_adam`):** Die Lernrate der versteckten Gewichtsmatrizen auf `lr / self.m` setzen.
 
@@ -334,7 +334,7 @@ Alle $n$ Terme $|h_j| > 0$ gehen mit demselben Vorzeichen in die Summe ein. Ein 
 [Prüfung der Skalierung vor dem Training]{.kicker}
 
 <!--en:18cd5ae7-->
-- Beim **Koordinatentest** (Yang et al., 2022) machen wir **1 Adam-Schritt** mit einem einzigen Minibatch bei den Breiten $n \in \{128, 256, \ldots, 8192\}$. Für jede Schicht zeichnen wir den mittleren Betrag der Aktivierungen $\overline{|h_\ell|}$ auf.
+- Der **Koordinatentest** (Yang et al., 2022) führt **1 Adam-Schritt** auf einem einzigen Minibatch für die Breiten $n \in \{128, 256, \ldots, 8192\}$ aus und trägt für jede Schicht den mittleren Betrag der Aktivierungen $\overline{|h_\ell|}$ auf.
 
 <!--en:d06cb3c5-->
 - **Bei Standardparametrisierung (`MLP`):**
@@ -364,7 +364,7 @@ Alle $n$ Terme $|h_j| > 0$ gehen mit demselben Vorzeichen in die Summe ein. Ein 
 [Übereinstimmende Optima über einen Breitenfaktor von 64×]{.kicker}
 
 <!--en:64f9204f-->
-- Wir wiederholen die Lernratensuche mit $400$ Schritten für $n \in \{128, 512, 2048, 8192\}$ unter $\mu\text{P}$:
+- Wiederholung der Lernratensuche über $400$ Schritte für $n \in \{128, 512, 2048, 8192\}$ unter $\mu\text{P}$:
   - Die U-förmigen Kurven **liegen nun mit ihren Minima senkrecht übereinander**, und zwar über den gesamten Breitenbereich (Faktor $64\times$, 135 000 bis 141 Mio. Parameter).
   - Die Steigung von $\eta^\star(n)$ in doppelt logarithmischer Darstellung ändert sich von etwa $-0.7$ unter SP auf **nahezu null**, höchstens etwa $0.2$ (das Optimum liegt bei jeder Breite bei $2.4 \times 10^{-4}$ oder höchstens einen Gitterschritt davon entfernt).
   - Bei exakt derselben Lernrate erzielen breitere Netze einen strikt geringeren Trainingsverlust.
@@ -376,7 +376,7 @@ Alle $n$ Terme $|h_j| > 0$ gehen mit demselben Vorzeichen in die Summe ein. Ein 
 [Kosten der Übertragung vom Stellvertretermodell auf das Zielmodell]{.kicker}
 
 <!--en:0ac8c2e6-->
-- Wie viel höher ist der Verlust bei Breite $8{,}192$, wenn wir die Lernrate vom um den Faktor $1{,}000\times$ kleineren Stellvertretermodell der Breite $128$ übernehmen, statt sie bei Breite $8{,}192$ neu abzustimmen?
+- Wie viel Verlust kostet es bei Breite $8{,}192$, die am $1{,}000\times$ kleineren Stellvertretermodell der Breite $128$ abgestimmte Lernrate zu übernehmen, statt sie bei Breite $8{,}192$ neu abzustimmen?
   - **Unter SP:** **$0.09\text{--}0.15$ Nat** zusätzlicher Verlust ($\approx 0.34$ gegenüber $\approx 0.23$), kein Vorteil gegenüber dem schmalen Stellvertretermodell der Breite $128$.
   - **Unter $\mu\text{P}$:** **$\le 0.003$ Nat** zusätzlicher Verlust (in beiden Fällen $\approx 0.23$), von den Schwankungen zwischen Zufallsstartwerten nicht zu unterscheiden.
 
@@ -412,7 +412,7 @@ Alle $n$ Terme $|h_j| > 0$ gehen mit demselben Vorzeichen in die Summe ein. Ein 
   $$\|\mathbf{W}\|_2 = \Theta\!\left(\sqrt{\frac{d_{\text{out}}}{d_{\text{in}}}}\right), \quad \|\Delta\mathbf{W}\|_2 = \Theta\!\left(\sqrt{\frac{d_{\text{out}}}{d_{\text{in}}}}\right)$$
 
 <!--en:f5699c24-->
-- **Der erste Adam-Schritt ist ein äußeres Produkt zweier Vorzeichenvektoren und hat Rang 1:** $\|\Delta\mathbf{W}\|_2 = \eta\|\mathbf{s}\|_2\|\mathbf{t}\|_2 = \Theta(\eta\sqrt{d_{\text{out}}d_{\text{in}}})$. Dies entspricht genau dann $\Theta(\sqrt{d_{\text{out}}/d_{\text{in}}})$, wenn **$\eta \propto 1/d_{\text{in}}$** gilt.
+- **Adam-Schritt 1 ist ein äußeres Produkt zweier Vorzeichenvektoren vom Rang 1:** $\|\Delta\mathbf{W}\|_2 = \eta\|\mathbf{s}\|_2\|\mathbf{t}\|_2 = \Theta(\eta\sqrt{d_{\text{out}}d_{\text{in}}})$. Dies entspricht genau dann $\Theta(\sqrt{d_{\text{out}}/d_{\text{in}}})$, wenn **$\eta \propto 1/d_{\text{in}}$** gilt.
 
 <!--en:ee382d10-->
 ::: {.slide title="Skalierung mit der Breite bei spektralen Optimierern (Muon und AdamW)"}
@@ -430,13 +430,13 @@ Alle $n$ Terme $|h_j| > 0$ gehen mit demselben Vorzeichen in die Summe ein. Ein 
 ::: {.slide title="Verständnisfragen zu kohärenten Summen, Koordinatentests und μP"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:98667bb9-->
 Prüfen Sie Ihr Verständnis der Parametrisierung nach Breite anhand dreier konkreter Aufgaben:
 
 <!--en:c12733f2-->
-1. **Verdopplung der Breite unter SP:** Sie verdoppeln die Breite $n$ der versteckten Schichten unseres MLP bei fester Adam-Lernrate $\eta$. Um welchen Faktor wächst dadurch die Ausgabeänderung im ersten Adam-Schritt für (a) die Eingabematrix `fc_in` ($784 \to n$), (b) die versteckte Gewichtsmatrix `fc_h1` ($n \to n$) und (c) die Ausgabematrix `fc_out` ($n \to 10$)?
+1. **Verdopplung der Breite unter SP:** Sie verdoppeln die Breite $n$ der versteckten Schichten des MLP bei fester Adam-Lernrate $\eta$. Um welchen Faktor wächst dadurch die Ausgabeänderung im ersten Adam-Schritt für (a) die Eingabematrix `fc_in` ($784 \to n$), (b) die versteckte Gewichtsmatrix `fc_h1` ($n \to n$) und (c) die Ausgabematrix `fc_out` ($n \to 10$)?
 
 <!--en:a870f9d8-->
 2. **Fehler im Koordinatentest erkennen:** Sie implementieren $\mu\text{P}$ mit $m = n/n_{\text{base}} \ge 1$ und setzen die Lernrate der versteckten Gewichtsmatrizen korrekt auf $\eta/m$. Sie vergessen jedoch, die Ausgabelogits durch $m$ zu teilen. Wie sehen die 4 Kurven des Koordinatentests nach 1 Schritt aus?
@@ -454,13 +454,13 @@ Prüfen Sie Ihr Verständnis der Parametrisierung nach Breite anhand dreier konk
 ::: {.slide title="Verständnisfrage zur Skalierung der Lernraten versteckter Schichten mit der Breite"}
 
 <!--en:929b7671-2-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:11fd7a6d-->
 3. **Verkleinerung der Lernraten von $n = 128$ auf $n = 2{,}048$ ($m = 16$):** Durch welchen Faktor muss man die Lernrate der versteckten Gewichtsmatrizen bei einer Verbreiterung um den Faktor $16\times$ teilen? Betrachten Sie (a) Adam mit $\mu\text{P}$, (b) Muon mit dem Faktor $0.2\sqrt{\max(m,n)}$ und (c) Muon mit dem Faktor $\sqrt{d_{\text{out}}/d_{\text{in}}}$.
 
 <!--en:23db34b8-->
-**Antwort:**
+**Lösung:**
 
 <!--en:67a49071-->
 3. Bei einer Verbreiterung um den Faktor $16\times$ ($m = 16$) teilt man die Lernrate bei (a) Adam mit $\mu\text{P}$ durch **$m = 16\times$**, bei (b) Muon mit AdamW-Skalierung durch **$\sqrt{m} = 4\times$** und bei (c) Muon mit Skalierung nach der Operatornorm durch **$1\times$ (keine Änderung)**.
@@ -469,7 +469,7 @@ Prüfen Sie Ihr Verständnis der Parametrisierung nach Breite anhand dreier konk
 ::: {.slide title="Zusammenfassung: Parametrisierung nach Breite und μP-Skalierung"}
 
 <!--en:c5a222f8-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:eaf9cd77-->
 | Konzept oder Regel | Mathematischer Zusammenhang | Skalierung mit der Breite $n$ ($m = n/n_{\text{base}}$) | Praktische Bedeutung |

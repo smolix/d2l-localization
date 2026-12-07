@@ -41,7 +41,7 @@ Dieser Ausdruck erreicht sein globales Minimum $-2\log 2$ genau dann, wenn $q(\c
 ### Übereinstimmung der bedingten Verteilungen und der Randverteilungen
 
 <!--en:79313072-->
-Die Forderung, dass die bedingten Verteilungen für jede Bedingung übereinstimmen ($q(\cdot \mid c) = p(\cdot \mid c)$), ist strikt stärker als die Forderung nach Übereinstimmung der Randverteilungen der Bilder ($q(x) = p(x)$). Angenommen, ein CIFAR-10-Generator erzeugt realistische Bilder, verschiebt aber alle Klassenlabel zyklisch ($q(\cdot \mid c) = p(\cdot \mid c + 1)$). Da alle 10 Klassen dieselbe A-priori-Wahrscheinlichkeit $p(c) = 1/10$ haben, stimmt seine Randverteilung der Bilder $q(x)$ exakt mit $p(x)$ überein. Die unbedingte Divergenz erreicht also ihr Minimum $\mathrm{JS}(p(x), q(x)) = 0$. Die bedingte Zielfunktion :eqref:`eq_gan_cond_value` vergleicht dagegen jede bedingte Verteilung mit der einer falschen Klasse ($\mathrm{JS}(p(\cdot \mid c), p(\cdot \mid c+1)) \approx \log 2$). Die bedingte Divergenz ist deshalb fast maximal (Aufgabe :exref:`ex_conditional-verify-decomposition-eqref-eq`).
+Die Forderung, dass die bedingten Verteilungen für jede Bedingung übereinstimmen ($q(\cdot \mid c) = p(\cdot \mid c)$), ist strikt stärker als die Forderung nach Übereinstimmung der Randverteilungen der Bilder ($q(x) = p(x)$). Angenommen, ein CIFAR-10-Generator erzeugt realistische Bilder, verschiebt aber alle Klassenlabel zyklisch ($q(\cdot \mid c) = p(\cdot \mid c + 1)$). Da alle 10 Klassen dieselbe A-priori-Wahrscheinlichkeit $p(c) = 1/10$ haben, stimmt seine Randverteilung der Bilder $q(x)$ exakt mit $p(x)$ überein. Die unbedingte Divergenz erreicht also ihr Minimum $\mathrm{JS}(p(x), q(x)) = 0$. Die bedingte Zielfunktion :eqref:`eq_gan_cond_value` vergleicht dagegen jede bedingte Verteilung mit der einer falschen Klasse ($\mathrm{JS}(p(\cdot \mid c), p(\cdot \mid c+1)) \approx \log 2$). Die bedingte Divergenz ist deshalb fast maximal (Übung :exref:`ex_conditional-verify-decomposition-eqref-eq`).
 
 <!--en:8e6a9bfe-->
 Andererseits bestimmt für jede Bedingung $c$ ihre A-priori-Wahrscheinlichkeit $p(c)$ das Gewicht in :eqref:`eq_gan_cond_value`. Eine seltene Bedingung mit Wahrscheinlichkeit $p(c) = \epsilon$ trägt höchstens $2\epsilon \log 2$ zur Zielfunktion bei. Bei unausgewogenen Datensätzen müssen wir die Klassen beim Sampling daher oft gleich gewichten, damit der Generator seltene Klassen nicht ignoriert.
@@ -80,7 +80,7 @@ Bevor wir die Schicht ausführen, können wir zwei Vorhersagen treffen. Bei der 
 Wenden wir den Satz von Bayes $p(x \mid c) = p(c \mid x)p(x)/p(c)$ auf Zähler und Nenner von :eqref:`eq_gan_cond_dstar` an (mit gemeinsamer A-priori-Verteilung $p(c)$), so zerfällt der optimale bedingte Kritiker in zwei Terme:
 
 <!--en:aaed50b8-->
-Der erste Term misst die *Klassenübereinstimmung* (class alignment) anhand des logarithmierten Verhältnisses der A-posteriori-Wahrscheinlichkeiten der Klasse bei $x$ für echte und generierte Daten. Der zweite Term misst, *wie realistisch das Sample unabhängig von der Klasse ist*. Wir modellieren beide A-posteriori-Verteilungen als Softmax-Klassifikatoren mit gemeinsamer Merkmalsdarstellung $\phi(x)$, nämlich $p(c \mid x) \propto \exp(u_c^\top \phi(x))$ und $q(c \mid x) \propto \exp(w_c^\top \phi(x))$. Ihr logarithmiertes Verhältnis ist dann $(u_c - w_c)^\top \phi(x)$ zuzüglich der von $c$ unabhängigen Differenz der logarithmierten Zustandssummen. Wir fassen diese Differenz und $\log(p(x)/q(x))$ in einem einzigen skalaren Ausgabekopf $\psi_0(x)$ zusammen und setzen $e_c = u_c - w_c$. So erhalten wir den *Projektionsdiskriminator* von :citet:`Miyato.Koyama.2018` (Aufgabe :exref:`ex_conditional-projection-derivation-modeled-both`, zum Vergleich siehe das GAN mit Hilfsklassifikator in Aufgabe :exref:`ex_conditional-auxiliary-classifier-bias`):
+Der erste Term misst die *Klassenübereinstimmung* (class alignment) anhand des logarithmierten Verhältnisses der A-posteriori-Wahrscheinlichkeiten der Klasse bei $x$ für echte und generierte Daten. Der zweite Term misst, *wie realistisch das Sample unabhängig von der Klasse ist*. Wir modellieren beide A-posteriori-Verteilungen als Softmax-Klassifikatoren mit gemeinsamer Merkmalsdarstellung $\phi(x)$, nämlich $p(c \mid x) \propto \exp(u_c^\top \phi(x))$ und $q(c \mid x) \propto \exp(w_c^\top \phi(x))$. Ihr logarithmiertes Verhältnis ist dann $(u_c - w_c)^\top \phi(x)$ zuzüglich der von $c$ unabhängigen Differenz der logarithmierten Zustandssummen. Wir fassen diese Differenz und $\log(p(x)/q(x))$ in einem einzigen skalaren Ausgabekopf $\psi_0(x)$ zusammen und setzen $e_c = u_c - w_c$. So erhalten wir den *Projektionsdiskriminator* von :citet:`Miyato.Koyama.2018` (Übung :exref:`ex_conditional-projection-derivation-modeled-both`, zum Vergleich siehe das GAN mit Hilfsklassifikator in Übung :exref:`ex_conditional-auxiliary-classifier-bias`):
 
 <!--en:c8f97d50-->
 ## Klassenbedingte Generierung mit CIFAR-10
@@ -95,7 +95,7 @@ Wir trainieren nun einen klassenbedingten Generator mit den 50 000 mit Klassenla
 Wir erweitern `d2l.Generator` und `d2l.Discriminator` (siehe :numref:`sec_dcgan`) für die Auflösung $32 \times 32$:
 
 <!--en:f811f55b-->
-- `CondGenerator` erweitert eine 64-dimensionale Klasseneinbettung mit Varianz eins durch Broadcasting auf $4 \times 4 \times 64$ und übergibt sie dem Generator über die Eingabe `extra`. Aufgabe :exref:`ex_conditional-modulated-generator` vergleicht diese Verkettung an der Eingabe mit `Modulate`-Schichten in jedem Block.
+- `CondGenerator` erweitert eine 64-dimensionale Klasseneinbettung mit Varianz eins durch Broadcasting auf $4 \times 4 \times 64$ und übergibt sie dem Generator über die Eingabe `extra`. Übung :exref:`ex_conditional-modulated-generator` vergleicht diese Verkettung an der Eingabe mit `Modulate`-Schichten in jedem Block.
 
 <!--en:6221a3fa-->
 - `ProjectionCritic` summiert die $4 \times 4$-Merkmalskarte `self.phi(x)` über die räumlichen Positionen und erhält so $\phi(x)$. Anschließend berechnet der Kritiker $e_c^\top \phi(x) + \psi_0(\phi(x))$ (:eqref:`eq_gan_cond_projection`). Mit der Initialisierung $e_c = 0$ beginnt er als unbedingter Diskriminator.
@@ -110,7 +110,7 @@ Die Standardinitialisierung von `nnx.Embed` zieht Einträge, deren Standardabwei
 ### Training mit Paaren derselben Klasse
 
 <!--en:5d6ec6c9-->
-Wir trainieren mit `d2l.train_r3gan` (:numref:`sec_dcgan`) über 15 000 Schritte. Die Batchgröße beträgt 128, das Gewicht der Gradientenstrafe ist $\gamma = 0.5$. In jedem Minibatch geben wir für die generierten Bilder genau die Klassenlabel $y$ des Minibatchs mit den echten Bildern vor. Der Verlust der relativistischen Paarbildung $\log \sigma(D(x, c) - D(x', c))$ vergleicht daher stets ein echtes und ein generiertes Bild *derselben* Klasse $c$. Da alle Vergleiche innerhalb einer Klasse bleiben, ist $D(x, c)$ nur bis auf eine unabhängige additive Konstante $\zeta_c$ je Klasse bestimmt (Aufgabe :exref:`ex_conditional-critic-classifier`). Die protokollierte Genauigkeit des paarweisen Rankings $\hat P(D(x, c) > D(x', c))$ auf 512 zurückgehaltenen Testpaaren ist gegenüber diesen klassenweisen Verschiebungen invariant.
+Wir trainieren mit `d2l.train_r3gan` (:numref:`sec_dcgan`) über 15 000 Schritte. Die Batchgröße beträgt 128, das Gewicht der Gradientenstrafe ist $\gamma = 0.5$. In jedem Minibatch geben wir für die generierten Bilder genau die Klassenlabel $y$ des Minibatchs mit den echten Bildern vor. Der Verlust der relativistischen Paarbildung $\log \sigma(D(x, c) - D(x', c))$ vergleicht daher stets ein echtes und ein generiertes Bild *derselben* Klasse $c$. Da alle Vergleiche innerhalb einer Klasse bleiben, ist $D(x, c)$ nur bis auf eine unabhängige additive Konstante $\zeta_c$ je Klasse bestimmt (Übung :exref:`ex_conditional-critic-classifier`). Die protokollierte Genauigkeit des paarweisen Rankings $\hat P(D(x, c) > D(x', c))$ auf 512 zurückgehaltenen Testpaaren ist gegenüber diesen klassenweisen Verschiebungen invariant.
 
 <!--en:d32ff5a8-->
 Wir mitteln die protokollierten Werte über die letzten 5000 Schritte, die Genauigkeit des paarweisen Rankings zusätzlich über die ersten 2000.
@@ -152,7 +152,7 @@ Wie :numref:`tab_gan_cond_failures` zeigt, erfasst keine einzelne Metrik alle dr
 :Welche Metriken welche Fehler bei der bedingten Generierung erkennen.
 
 <!--en:d36f18a9-->
-| Fehlerart | Klassenübereinstimmung | marginale FD, $\mathrm{MMD}^2$ | klassenweise Präzision | klassenweise Trefferquote |
+| Fehlerart | Klassenübereinstimmung | marginaler FD, $\mathrm{MMD}^2$ | klassenweise Präzision | klassenweise Trefferquote |
 
 <!--en:230c9e5b-->
 | falsche Klasse | erkannt | unerkannt | erkannt | erkannt |
@@ -182,13 +182,13 @@ Die mittlere Klassenübereinstimmung über die 10 Klassen beträgt $0.72\text{--
 ### Bildtreue und Vielfalt innerhalb der Klassen
 
 <!--en:d855dd35-->
-Wir teilen die 1000 Testbilder je Klasse in zwei Gruppen: 500 Referenzbilder (`f_real`) und 500 weitere echte Bilder als Vergleichsgruppe (`f_real2`). Wir berechnen die marginale FD und $\mathrm{MMD}^2$ (`d2l.fid_score`, `d2l.kid_score`) sowie die klassenweise $K$-NN-Präzision und -Trefferquote (`d2l.precision_recall` mit $K = 3$).
+Wir teilen die 1000 Testbilder je Klasse in zwei Gruppen: 500 Referenzbilder (`f_real`) und 500 weitere echte Bilder als Vergleichsgruppe (`f_real2`). Wir berechnen den marginalen FD und $\mathrm{MMD}^2$ (`d2l.fid_score`, `d2l.kid_score`) sowie die klassenweise $K$-NN-Präzision und -Trefferquote (`d2l.precision_recall` mit $K = 3$).
 
 <!--en:985d3d63-->
 Wir berechnen nun den marginalen Merkmalsabstand (`d2l.fid_score`) und die quadrierte MMD (`d2l.kid_score`) jeweils zum Referenzdatensatz `f_real`. Dabei vergleichen wir die echte Vergleichsgruppe `f_real2` mit beiden generierten Stichproben (`f_gen`, `f_gen2`). Außerdem prüfen wir den Anteil der rohen Pixelwerte außerhalb des zulässigen Bereichs (im Code `out_of_range`):
 
 <!--en:08ac7b78-->
-Gemessen an der FD liegen die generierten Bilder zehn- bis zwölfmal so weit von der Referenz entfernt wie die echte Vergleichsgruppe. Eine zweite Ziehung verändert die FD um weniger als ein Zehntel. Der Abstand ist also eine Eigenschaft des Generators und kaum von der Ziehung abhängig. Bei $\mathrm{MMD}^2$ liegt der Vergleichswert für echte Bilder innerhalb der Zufallsschwankungen bei null, der Wert für generierte Bilder bei etwa 0.11. Vor der Begrenzung liegt etwa einer von hundert Rohwerten außerhalb von $[-1, 1]$. Die Begrenzung verändert also nur wenige Pixel und verdeckt entsprechend wenig.
+Gemessen am FD liegen die generierten Bilder zehn- bis zwölfmal so weit von der Referenz entfernt wie die echte Vergleichsgruppe. Eine zweite Ziehung verändert den FD um weniger als ein Zehntel. Der Abstand ist also eine Eigenschaft des Generators und kaum von der Ziehung abhängig. Bei $\mathrm{MMD}^2$ liegt der Vergleichswert für echte Bilder innerhalb der Zufallsschwankungen bei null, der Wert für generierte Bilder bei etwa 0.11. Vor der Begrenzung liegt etwa einer von hundert Rohwerten außerhalb von $[-1, 1]$. Die Begrenzung verändert also nur wenige Pixel und verdeckt entsprechend wenig.
 
 <!--en:fc910fb2-->
 Die Abstände fassen alle Unterschiede in einer Zahl zusammen. Klassenweise Präzision und Trefferquote unterscheiden zwei Fälle: generierte Bilder, die keinem echten Bild ihrer Klasse ähneln, und echte Bilder, die keinem generierten Bild ähneln. Um jeden Merkmalsvektor legen wir eine Kugel, die bis zu seinem drittnächsten Nachbarn in der eigenen Menge reicht (:numref:`subsec_gan_precision_recall`). Die *Präzision* ist der Anteil der generierten Bilder der Klasse $c$, deren Merkmalsvektor in mindestens einer Kugel eines echten Bildes der Klasse $c$ liegt. Die *Trefferquote* ist der Anteil der echten Bilder der Klasse $c$, deren Merkmalsvektor in mindestens einer Kugel eines generierten Bildes liegt. Die Codezelle berechnet beide Maße für jede Klasse im Vergleich zur Referenz und gibt die Mittelwerte über alle Klassen sowie die jeweils schlechteste Klasse aus. Zum Schluss berechnet sie die Merkmalsvarianz innerhalb der Klassen. Dazu mittelt sie die innerhalb jeder Klasse berechneten Varianzen über Merkmale und Klassen.
@@ -203,7 +203,7 @@ Die klassenweise Präzision ist für generierte Bilder ($0.90$) sogar *höher* a
 Warum können hohe Klassenübereinstimmung und hohe Präzision einen Mangel an Vielfalt verdecken? Für eine *Prototypen-Baseline* wählen wir aus der echten Vergleichsgruppe je Klasse die 100 Bilder aus, deren Merkmalsvektoren dem Klassenschwerpunkt am nächsten liegen. Wir vergleichen sie mit je 100 zufälligen Bildern aus der echten Vergleichsgruppe und 100 generierten Bildern pro Klasse.
 
 <!--en:230c5340-->
-Wie nach :numref:`tab_gan_cond_failures` zu erwarten, erreichen die Prototypen nahe dem Schwerpunkt eine fast perfekte Klassenübereinstimmung (etwa $0.9$, höher als bei zufälligen echten Bildern) und Präzision (etwa $0.97$). Ihre Trefferquote fällt jedoch erheblich geringer aus (unter $0.4$ gegenüber etwa $0.85$), und ihre FD ist schlechter (etwa $3$ gegenüber $0.43$), weil die Auswahl die Kovarianz ihrer Merkmale künstlich verringert. BigGAN nutzt diesen Zielkonflikt mit dem *Truncation-Trick* gezielt aus: Das Modell beschränkt die Verteilung der latenten Vektoren $z$ auf einen Bereich um null und erhöht so Präzision und Klassenübereinstimmung auf Kosten der Trefferquote (Aufgabe :exref:`ex_conditional-biggan-s-truncation-trick`).
+Wie nach :numref:`tab_gan_cond_failures` zu erwarten, erreichen die Prototypen nahe dem Schwerpunkt eine fast perfekte Klassenübereinstimmung (etwa $0.9$, höher als bei zufälligen echten Bildern) und Präzision (etwa $0.97$). Ihre Trefferquote fällt jedoch erheblich geringer aus (unter $0.4$ gegenüber etwa $0.85$), und ihr FD ist schlechter (etwa $3$ gegenüber $0.43$), weil die Auswahl die Kovarianz ihrer Merkmale künstlich verringert. BigGAN nutzt diesen Zielkonflikt mit dem *Truncation-Trick* gezielt aus: Das Modell beschränkt die Verteilung der latenten Vektoren $z$ auf einen Bereich um null und erhöht so Präzision und Klassenübereinstimmung auf Kosten der Trefferquote (Übung :exref:`ex_conditional-biggan-s-truncation-trick`).
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -236,14 +236,14 @@ Konditionieren wir sowohl den Generator $G(z, c)$ als auch den Kritiker $D(x, c)
 
 <!--en:26eefb5b-->
 1. [code] **Modulierter Generator und Verkettung an der Eingabe im Vergleich.** ● Bauen Sie einen bedingten Generator, der die Klasseninformation nach jedem Faltungsblock über eine `Modulate`-Schicht erhält statt durch Verkettung an der Eingabe.
-    1. Bei der Initialisierung ($a(c) = 1, b(c) = 0$) ist die Ausgabe des modulierten Generators unabhängig von $c$. Verfolgen Sie, wie beim ersten Generatorschritt ausgehend vom Projektionskritiker von null verschiedene Gradienten bezüglich $a(c)$ und $b(c)$ entstehen.
-    1. Trainieren Sie den modulierten Generator und `CondGenerator` mit jeweils zwei Zufallsstartwerten für je 4000 Schritte. Vergleichen Sie die mittlere Klassenübereinstimmung und die klassenweise Trefferquote.
+    1. Bei der Initialisierung ($a(c) = 1, b(c) = 0$) ist die Ausgabe des modulierten Generators unabhängig von $c$. Verfolgen Sie, wie beim ersten Generatorschritt ausgehend vom Projektionskritiker von null verschiedene Gradienten nach $a(c)$ und $b(c)$ entstehen.
+    1. Trainieren Sie den modulierten Generator und `CondGenerator` mit jeweils zwei Zufallsstartwerten über je 4000 Schritte. Vergleichen Sie die mittlere Klassenübereinstimmung und die klassenweise Trefferquote.
    :exlabel:`ex_conditional-modulated-generator`
 
 <!--en:a6b90c4f-->
 1. [code] **Der Truncation-Trick und der Zielkonflikt zwischen Präzision und Trefferquote.** Beim Truncation-Trick :cite:`Brock.Donahue.Simonyan.2019` ziehen wir jede latente Koordinate aus einer auf $[-\tau, \tau]$ gestutzten Standardnormalverteilung.
     1. Berechnen Sie für einen 100-dimensionalen latenten Vektor und $\tau \in \{0.5, 1, 2\}$ den Erwartungswert der quadrierten Norm $\mathbb{E}[\|z\|^2]$ beim Ziehen aus der gestutzten Verteilung. Vergleichen Sie ihn mit dem Wert $\mathbb{E}[\|z\|^2] = 100$ beim Training.
-    1. Werten Sie `ema_G` mit der gestutzten Verteilung für $\tau \in \{0.5, 1, 2, \infty\}$ aus. Geben Sie die Klassenübereinstimmung, die klassenweise Präzision und Trefferquote sowie die FD gegenüber `f_real` an. Prüfen Sie, ob bei abnehmendem $\tau$ die Trefferquote zugunsten höherer Klassenübereinstimmung und Präzision sinkt und sich der Generator so den Prototypen nahe dem Klassenschwerpunkt annähert.
+    1. Werten Sie `ema_G` mit der gestutzten Verteilung für $\tau \in \{0.5, 1, 2, \infty\}$ aus. Geben Sie die Klassenübereinstimmung, die klassenweise Präzision und Trefferquote sowie den FD gegenüber `f_real` an. Prüfen Sie, ob bei abnehmendem $\tau$ die Trefferquote zugunsten höherer Klassenübereinstimmung und Präzision sinkt und sich der Generator so den Prototypen nahe dem Klassenschwerpunkt annähert.
 
    *Nach Simon Prince, [Understanding Deep Learning](https://udlbook.github.io/udlbook/), Aufgabe 15.6.*
    :exlabel:`ex_conditional-biggan-s-truncation-trick`
@@ -279,7 +279,7 @@ Unbedingte Generatoren ziehen zufällige Samples aus der Randverteilung der Bild
 - Da alle $10$ Klassen dieselbe A-priori-Wahrscheinlichkeit $p(c) = \frac{1}{10}$ haben, stimmt seine Randverteilung $q(x) = \sum_c p(c)q(x \mid c) = p(x)$ **exakt** mit der Datenverteilung überein ($\mathrm{JS}(p(x), q(x)) = 0$), obwohl er bei jeder Klassenvorgabe das falsche Objekt liefert.
 
 <!--en:2cd9bbb1-->
-- **Lösung (Mirza & Osindero, 2014):** Die Bedingung $c$ erhalten **beide**, der Generator $G(z, c)$ und der Diskriminator $D(x, c)$.
+- **Lösung (Mirza und Osindero, 2014):** Die Bedingung $c$ erhalten **beide**, der Generator $G(z, c)$ und der Diskriminator $D(x, c)$.
 
 <!--en:bd9fbf4b-->
 ::: {.slide title="Das bedingte Minimax-Spiel für Paare (x, c)"}
@@ -312,13 +312,13 @@ Unbedingte Generatoren ziehen zufällige Samples aus der Randverteilung der Bild
 [Konditionierung von Generator und Kritiker]{.kicker}
 
 <!--en:7a360cf7-->
-1. **Verkettung (Mirza & Osindero, 2014):** Die Einbettung $c \mapsto e_c$ mit dem latenten Vektor $z$ verketten oder durch Broadcasting über die räumlichen Merkmalskarten erweitern (z. B. $4 \times 4 \times d_e$).
+1. **Verkettung (Mirza und Osindero, 2014):** Die Einbettung $c \mapsto e_c$ mit dem latenten Vektor $z$ verketten oder durch Broadcasting über die räumlichen Merkmalskarten erweitern (z. B. $4 \times 4 \times d_e$).
 
 <!--en:102e4b8e-->
 2. **Merkmalsmodulation (bedingte Batchnormalisierung / AdaIN / FiLM):** Nach Faltungen im gesamten Generator jeden Kanal abhängig von der Bedingung gemäß $a(c) \odot h + b(c)$ skalieren und verschieben.
 
 <!--en:d6aed7b0-->
-3. **Projektionskopf des Diskriminators (Miyato & Koyama, 2018):** Der Score $e_c^\top \phi(x) + \psi_0(x)$ enthält das innere Produkt aus der Klasseneinbettung $e_c$ und dem durch Pooling gewonnenen Merkmalsvektor $\phi(x)$ des Kritikers.
+3. **Projektionskopf des Diskriminators (Miyato und Koyama, 2018):** Der Score $e_c^\top \phi(x) + \psi_0(x)$ enthält das innere Produkt aus der Klasseneinbettung $e_c$ und dem durch Pooling gewonnenen Merkmalsvektor $\phi(x)$ des Kritikers.
 
 <!--en:f3f7d2da-->
 ::: {.slide title="Schicht zur kanalweisen Merkmalsmodulation"}
@@ -339,7 +339,7 @@ Unbedingte Generatoren ziehen zufällige Samples aus der Randverteilung der Bild
 - **Additive Zerlegung:** Nach dem Satz von Bayes ist das bedingte logarithmierte Dichteverhältnis die Summe zweier Terme: **Klassenübereinstimmung** $\log(p(c \mid x)/q(c \mid x))$ und **klassenunabhängiger Realismus** $\log(p(x)/q(x))$.
 
 <!--en:4ea7dc66-->
-- **Ausgabekopf mit innerem Produkt (Miyato & Koyama, 2018):** Bei einer Modellierung von $p(c \mid x)$ und $q(c \mid x)$ durch Softmax-Klassifikatoren auf den Merkmalen $\phi(x)$ des Kritikers ist der klassenabhängige Teil ihres logarithmierten Verhältnisses linear in $\phi(x)$ mit Klasseneinbettung $e_c = u_c - w_c$.
+- **Ausgabekopf mit innerem Produkt (Miyato und Koyama, 2018):** Bei einer Modellierung von $p(c \mid x)$ und $q(c \mid x)$ durch Softmax-Klassifikatoren auf den Merkmalen $\phi(x)$ des Kritikers ist der klassenabhängige Teil ihres logarithmierten Verhältnisses linear in $\phi(x)$ mit Klasseneinbettung $e_c = u_c - w_c$.
 
 <!--en:0d6fb44b-->
 ::: {.slide title="Projektionsdiskriminator und Hilfsklassifikator im Vergleich"}
@@ -381,7 +381,7 @@ Kontrolle der Formen: Der Generator bildet 100-dimensionale latente Vektoren und
 - **Verlust bei Paarbildung innerhalb einer Klasse:** $-\mathbb{E}_{c}[\log \sigma(D(x, c) - D(x', c))]$ stabilisiert sich nahe $0.52$ (unter $\log 2 \approx 0.69$). Die Ranking-Genauigkeit auf zurückgehaltenen Paaren derselben Klasse pendelt sich bei etwa $0.80$ ein.
 
 <!--en:a8e9e47a-->
-- **Verschiebungsinvarianz je Klasse:** Da Vergleiche nur innerhalb jeder Klasse $c$ stattfinden, ändert die Verschiebung $D(x, c) \mapsto D(x, c) + \zeta_c$ um eine beliebige klassenabhängige Konstante $\zeta_c$ den Verlust der Paarbildung nicht.
+- **Verschiebungsinvarianz je Klasse:** Da nur innerhalb derselben Klasse $c$ verglichen wird, ändert die Verschiebung $D(x, c) \mapsto D(x, c) + \zeta_c$ um eine beliebige klassenabhängige Konstante $\zeta_c$ den Verlust der Paarbildung nicht.
 
 <!--en:8ac61b3d-->
 ::: {.slide title="CIFAR-10-Samples für vorgegebene Klassen"}
@@ -399,10 +399,10 @@ $9$ zufällige latente Vektoren für jede der $10$ vorgegebenen CIFAR-10-Klassen
 [Einteilung der Bewertungskriterien]{.kicker}
 
 <!--en:fa42de42-->
-- **Kriterium 1: falsche Klasse ($q(\cdot \mid c) = p(\cdot \mid c')$):** Ein unabhängiger **Prüfklassifikator** erkennt den Fehler sofort. Die marginale FD und $\mathrm{MMD}^2$ erkennen ihn überhaupt nicht, wenn die Randverteilungen der Mischungen übereinstimmen.
+- **Kriterium 1: falsche Klasse ($q(\cdot \mid c) = p(\cdot \mid c')$):** Ein unabhängiger **Prüfklassifikator** erkennt den Fehler sofort. Der marginale FD und $\mathrm{MMD}^2$ erkennen ihn überhaupt nicht, wenn die Randverteilungen der Mischungen übereinstimmen.
 
 <!--en:b32225f8-->
-- **Kriterium 2: geringe Bildtreue (Unschärfe/Artefakte):** Das zeigen die **marginale FD** und die **klassenweise $K$-NN-Präzision**.
+- **Kriterium 2: geringe Bildtreue (Unschärfe/Artefakte):** Das zeigen der **marginale FD** und die **klassenweise $K$-NN-Präzision**.
 
 <!--en:8e3ffc59-->
 - **Kriterium 3: geringe Vielfalt innerhalb der Klasse (Kollaps auf Prototypen):** Die Genauigkeit des Prüfklassifikators und die Präzision *belohnen* besonders typische Prototypen sogar. Erst die **klassenweise $K$-NN-Trefferquote** deckt einen Modusausfall innerhalb der Klasse $c$ auf.
@@ -432,7 +432,7 @@ Der CIFAR-10-Klassifikator `FeatureCNN` mit 3 Blöcken dient nach einem Training
 Die $10{,}000$ CIFAR-10-Testbilder liefern $5{,}000$ Referenzbilder (`f_real`, $500$ je Klasse) und $5{,}000$ echte Bilder als Vergleichsgruppe (`f_real2`, $500$ je Klasse). Damit lassen sich die $5{,}000$ generierten Bilder im 128-dimensionalen Merkmalsraum des Prüfklassifikators bewerten:
 
 <!--en:1742ec37-->
-- Die generierten Bilder erreichen $\mathrm{FD} \approx 1.6\text{--}2.0$ ($10\text{--}12\times$ so viel wie der Vergleichswert von $\approx 0.15$ für eine endliche Stichprobe echter Bilder) und $\mathrm{MMD}^2 \approx 0.11$. Eine zweite Ziehung latenter Vektoren verändert die FD um $< 0.1$. Vor der Begrenzung liegen weniger als $1\%$ der rohen Ausgabewerte des Generators außerhalb von $[-1, 1]$.
+- Die generierten Bilder erreichen $\mathrm{FD} \approx 1.6\text{--}2.0$ ($10\text{--}12\times$ so viel wie der Vergleichswert von $\approx 0.15$ für eine endliche Stichprobe echter Bilder) und $\mathrm{MMD}^2 \approx 0.11$. Eine zweite Ziehung latenter Vektoren verändert den FD um $< 0.1$. Vor der Begrenzung liegen weniger als $1\%$ der rohen Ausgabewerte des Generators außerhalb von $[-1, 1]$.
 
 <!--en:4d55e56d-->
 ::: {.slide title="Klassenweise Präzision und Trefferquote auf CIFAR-10"}
@@ -459,13 +459,13 @@ Die 3-NN-Präzision und -Trefferquote **getrennt für jede Klasse $c$** anhand d
 Hohe Klassenübereinstimmung und hohe Präzision können einen Zusammenbruch der Vielfalt verdecken. Zum Nachweis dient eine **Prototypen-Baseline** aus den $100$ Bildern je Klasse aus der echten Vergleichsgruppe, deren Merkmalsvektoren dem Klassenschwerpunkt am nächsten liegen:
 
 <!--en:11111af9-->
-**Das Prototypenparadox:** Die Auswahl der $100$ typischsten echten Bilder je Klasse erhöht die **Klassenübereinstimmung** auf $\approx 0.9$ (gegenüber $\approx 0.8$ bei zufälligen echten Bildern) und die **Präzision** auf $\approx 0.97$. Zugleich bricht die **Trefferquote** ein ($\approx 0.85 \to \approx 0.37$), und die **FD** verschlechtert sich um das Siebenfache ($0.43 \to \approx 3$). Der *Truncation-Trick* von BigGAN nutzt diesen Zielkonflikt gezielt durch die Beschränkung $z \in [-\tau, \tau]$.
+**Das Prototypenparadox:** Die Auswahl der $100$ typischsten echten Bilder je Klasse erhöht die **Klassenübereinstimmung** auf $\approx 0.9$ (gegenüber $\approx 0.8$ bei zufälligen echten Bildern) und die **Präzision** auf $\approx 0.97$. Zugleich bricht die **Trefferquote** ein ($\approx 0.85 \to \approx 0.37$), und der **FD** verschlechtert sich um das Siebenfache ($0.43 \to \approx 3$). Der *Truncation-Trick* von BigGAN nutzt diesen Zielkonflikt gezielt durch die Beschränkung $z \in [-\tau, \tau]$.
 
 <!--en:ad79f5b3-->
 ::: {.slide title="Verständnisfragen: bedingte Kritiker und Metriken"}
 
 <!--en:929b7671-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:3d0bf752-->
 Fragen zu Architekturen und Auswertung bedingter GANs:
@@ -483,13 +483,13 @@ Fragen zu Architekturen und Auswertung bedingter GANs:
 1. **Nein.** Die Paarbildung innerhalb jeder Klasse wertet nur Differenzen $D(x, c) - D(x', c)$ innerhalb derselben Klasse $c$ aus. Eine beliebige additive Konstante $\zeta_c$ je Klasse ändert daher die Zielfunktion nicht. Den Scores verschiedener Klassen fehlt ein gemeinsamer Maßstab.
 
 <!--en:60d05002-->
-2. Die Stutzung von $z$ rückt die generierten Samples näher an den dicht besetzten Schwerpunkt jeder Klasse. Das entspricht der **Prototypen-Baseline mit den Bildern nahe dem Schwerpunkt**: **Klassenübereinstimmung und Präzision steigen**, die **klassenweise Trefferquote sinkt**, und die **FD verschlechtert sich (steigt)**.
+2. Die Stutzung von $z$ rückt die generierten Samples näher an den dicht besetzten Schwerpunkt jeder Klasse. Das entspricht der **Prototypen-Baseline mit den Bildern nahe dem Schwerpunkt**: **Klassenübereinstimmung und Präzision steigen**, die **klassenweise Trefferquote sinkt**, und der **FD verschlechtert sich (steigt)**.
 
 <!--en:11d1870d-->
 ::: {.slide title="Verständnisfragen: bedingte Kritiker und Metriken (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Wissen überprüfen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:48824d90-->
 3. **Nachträglicher Einsatz des Kritikers als Klassifikator:** Warum muss die Klassifikationsgenauigkeit eines um die Verschiebung korrigierten optimalen bedingten Kritikers $D^\star(x, c) = \log(p(x \mid c)/q(x \mid c))$ auf das Niveau zufälligen Ratens ($1/10$) sinken, wenn der Generator konvergiert ($q(\cdot \mid c) \to p(\cdot \mid c)$)?

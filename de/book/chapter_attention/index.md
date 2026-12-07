@@ -35,13 +35,13 @@ Attention-Mechanismen: differenzierbares inhaltsbasiertes Retrieval<br>**Abfrage
 [Motivation]{.kicker}
 
 <!--en:451a4c71-->
-- **Der rekurrente Flaschenhals:** Ein Modell der Breite $d = 768$ (GPT-2 small) liest $n = 1{,}024$ Token. Es verdichtet $1{,}024 \times 768 \approx 786{,}000$ Zahlen aus der Vorgeschichte zu $768$ Gleitkommazahlen. Der Gradient durchläuft dabei eine Kette von $O(n)$ Schritten.
+- **Der rekurrente Flaschenhals:** Ein Modell der Breite $d = 768$ (GPT-2 Small) liest $n = 1{,}024$ Token. Es verdichtet $1{,}024 \times 768 \approx 786{,}000$ Zahlen aus der Vorgeschichte zu $768$ Gleitkommazahlen. Der Gradient durchläuft dabei eine Kette von $O(n)$ Schritten.
 
 <!--en:4aaa32a2-->
 - **Inhaltsbasiertes Retrieval:** An jeder Position eine Repräsentation speichern und bei Bedarf den relevanten Kontext abrufen.
 
 <!--en:68e80f47-->
-- **Differenzierbarer weicher Zugriff:** An die Stelle des unstetigen Abgleichs in einer Datenbank tritt ein mit der Softmax-Funktion gewichteter Mittelwert der gespeicherten Werte. So lässt sich der Zugriff mit Backpropagation durchgängig trainieren.
+- **Differenzierbares weiches Nachschlagen:** An die Stelle des unstetigen Abgleichs in einer Datenbank tritt ein mit der Softmax-Funktion gewichteter Mittelwert der gespeicherten Werte. So lässt sich das Nachschlagen mit Backpropagation durchgängig trainieren.
 
 <!--en:91807bca-->
 ::: {.slide title="Die Grundoperation mit Abfragen, Schlüsseln und Werten"}
@@ -50,7 +50,7 @@ Attention-Mechanismen: differenzierbares inhaltsbasiertes Retrieval<br>**Abfrage
 [Grundprinzip]{.kicker}
 
 <!--en:8abcaa58-->
-- **Drei verschiedene Rollen:** Bei jedem Zugriff vergleichen wir eine **Abfrage** $\mathbf{q} \in \mathbb{R}^d$ (was die aktuelle Position sucht) mit $m$ **Schlüsseln** $\mathbf{k}_i \in \mathbb{R}^d$ (was die jeweilige Position anbietet).
+- **Drei verschiedene Rollen:** Jedes Nachschlagen vergleicht eine **Abfrage** $\mathbf{q} \in \mathbb{R}^d$ (was die aktuelle Position sucht) mit $m$ **Schlüsseln** $\mathbf{k}_i \in \mathbb{R}^d$ (was die jeweilige Position anbietet).
 
 <!--en:79df554e-->
 - **Konvexkombination der Werte:** Die Softmax-Funktion wandelt die Scores $a(\mathbf{q}, \mathbf{k}_i)$ für die Übereinstimmung in nichtnegative Gewichte $\alpha_i$ mit Summe $1$ um:
@@ -60,7 +60,7 @@ Attention-Mechanismen: differenzierbares inhaltsbasiertes Retrieval<br>**Abfrage
 - **Parallele Köpfe:** Ein Zugriff bildet einen **Kopf** der Attention-Schicht. Mit $H$ parallelen Köpfen kann ein Token mehrere Argumente gleichzeitig abrufen.
 
 <!--en:058f7782-->
-![Beim weichen Zugriff vergleichen wir eine Abfrage mit den Schlüsseln und erhalten eine Konvexkombination der Werte.](../img/mdl-attention-soft-lookup.svg){.nostretch width=100%}
+![Weiches Nachschlagen bewertet eine Abfrage anhand der Schlüssel und liefert eine Konvexkombination der Werte.](../img/mdl-attention-soft-lookup.svg){.nostretch width=100%}
 
 <!--en:04721d10-->
 ::: {.slide title="Drei Herausforderungen beim Zugriff über alle Positionspaare"}
@@ -69,7 +69,7 @@ Attention-Mechanismen: differenzierbares inhaltsbasiertes Retrieval<br>**Abfrage
 [Zielkonflikte beim Entwurf]{.kicker}
 
 <!--en:1763c6c1-->
-- **1. Unempfindlichkeit gegenüber der Reihenfolge:** Eine gewichtete Summe $\sum_i \alpha_i \mathbf{v}_i$ ist permutationsinvariant und erfasst die Wortreihenfolge nicht. Deshalb brauchen wir Tabellen für absolute Positionen, **RoPE** oder **ALiBi** (**§{sec_positional-information}**).
+- **1. Unempfindlichkeit gegenüber der Reihenfolge:** Eine gewichtete Summe $\sum_i \alpha_i \mathbf{v}_i$ ist permutationsinvariant und erfasst die Wortreihenfolge nicht. Deshalb sind Tabellen für absolute Positionen, **RoPE** oder **ALiBi** nötig (**§{sec_positional-information}**).
 
 <!--en:d74f2d0e-->
 - **2. Quadratische Kosten:** Die Scores für alle Paare von $n$ Token erfordern $\Theta(n^2 d)$ FLOPs und bei naiver Implementierung $O(n^2)$ Speicher ($64\text{ GiB}$ bei $n=128\text{K}$). Das motiviert **FlashAttention** (**§{sec_attention-at-scale}**), gleitende Fenster und **lineare Attention** (**§{sec_windowed-linear-attention}**).
@@ -84,7 +84,7 @@ Attention-Mechanismen: differenzierbares inhaltsbasiertes Retrieval<br>**Abfrage
 [Kapitelübersicht]{.kicker}
 
 <!--en:c19c3523-->
-- **Teil 1: Aufbau der Schicht (§§{sec_queries-keys-values}–§{num:sec_multihead-attention}):** Weicher Zugriff auf Werte über ihre Schlüssel, Kernel-Pooling nach Nadaraya und Watson, mit $1/\sqrt{d}$ skalierte Skalarprodukte als Scores, boolesche Algebra für Masken sowie Multi-Head-Attention und Grouped-Query-Attention.
+- **Teil 1: Aufbau der Schicht (§§{sec_queries-keys-values}–§{num:sec_multihead-attention}):** Weiches Nachschlagen von Werten über ihre Schlüssel, Kernel-Pooling nach Nadaraya und Watson, mit $1/\sqrt{d}$ skalierte Skalarprodukte als Scores, boolesche Algebra für Masken sowie Multi-Head-Attention und Grouped-Query-Attention.
 
 <!--en:6adc4d8f-->
 - **Teil 2: Reihenfolge in der Sequenz (§{sec_positional-information}):** Permutationsäquivarianz, sinusförmige Rotationen, **RoPE**, **ALiBi** und Erweiterung des Kontexts ohne zusätzliches Training.
@@ -99,7 +99,7 @@ Attention-Mechanismen: differenzierbares inhaltsbasiertes Retrieval<br>**Abfrage
 [Roter Faden]{.kicker}
 
 <!--en:5bb5449d-->
-In jedem Abschnitt prüfen wir die Aussagen mit einem ausführbaren Benchmark. Als Referenz dient ein Kopf von GPT-2 small ($d = 768, H = 12, d_h = 64$), für den wir FLOPs und Bytes exakt zählen:
+Jeder Abschnitt überprüft die Aussagen anhand eines ausführbaren Benchmarks. Als Referenz dient ein Kopf von GPT-2 Small ($d = 768, H = 12, d_h = 64$), für den FLOPs und Bytes exakt gezählt werden:
 
 <!--en:d79273b6-->
 | Abschnitt | Ausführbarer Benchmark oder Modell | Wichtigstes quantitatives Ergebnis |
@@ -120,4 +120,4 @@ In jedem Abschnitt prüfen wir die Aussagen mit einem ausführbaren Benchmark. A
 | **§{sec_what-attention-computes}** | `TinyCharLM` auf sich wiederholenden Zufallsmustern mit variabler Periodenlänge | Zwei Blöcke lernen die Induktion im Kontext ($\sim 90\%$ Genauigkeit). Ein Block bleibt bei $\sim 10\%$. |
 
 <!--en:fd9600fe-->
-**Kurzer Weg zu Kapitel §{num:chap_transformers} (Transformer):** Lesen Sie **§{sec_queries-keys-values}–§{num:sec_positional-information}** und die Einführung in den Residualstrom zu Beginn von **§{sec_what-attention-computes}**. Lesen Sie **§{sec_attention-at-scale}–§{num:sec_windowed-linear-attention}** zusammen mit den Abschnitten zum Zwischenspeichern im KV-Cache und zu modernen RNNs.
+**Kurzer Weg zu Kapitel §{num:chap_transformers} (Transformer):** Zuerst **§{sec_queries-keys-values}–§{num:sec_positional-information}** und die Einführung in den Residualstrom zu Beginn von **§{sec_what-attention-computes}**, danach **§{sec_attention-at-scale}–§{num:sec_windowed-linear-attention}** zusammen mit den Abschnitten zum KV-Cache und zu modernen RNNs.

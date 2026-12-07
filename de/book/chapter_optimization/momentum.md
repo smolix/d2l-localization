@@ -114,7 +114,7 @@ Beide Vorhersagen bestätigen sich auch zahlenmäßig:
 * Bei der **Softmax-Regression** auf dem gesamten Trainingssatz erhöht Momentum mit $\beta = 0.9$ die optimale Lernrate von $\eta = 0.125$ auf $\eta = 0.4$. Damit beträgt die effektive Schrittweite $\eta_{\text{eff}} = 4.0$ und ist $32\times$ so groß wie zuvor. Bis zu einem Verlust von $0.5$ sinkt die Schrittzahl um einen Faktor von mehr als $6\times$ ($625 \to 100$ Schritte). Der Endverlust sinkt von $0.472$ auf $0.365$.
 
 <!--en:25d3708d-->
-* Bei **`FashionCNN`** mit kleinen Minibatches ($b = 32$) begrenzt das Rauschen den Trainingsfortschritt. Die optimale Lernrate liegt im Bereich $\eta \approx 0.1$–$0.2$ bei $\beta = 0$ und sinkt auf $\eta \approx 0.02$–$0.04$ bei $\beta = 0.9$. Das entspricht einem Faktor von $5$ bis $10$. Im Raster mit jeweils verdoppelter Lernrate weicht die effektive Schrittweite $\eta_{\text{eff}}$ damit höchstens um eine Rasterstufe von ihrem Wert bei $\beta = 0$ ab. Beide Konfigurationen erreichen einen Verlust von $0.3$ und Endverluste von $0.26$–$0.30$. Die Unterschiede liegen innerhalb der in :numref:`sec_test_models` beschriebenen Schwankungsbreite für einen einzelnen Startwert des Zufallsgenerators.
+* Bei **`FashionCNN`** mit kleinen Minibatches ($b = 32$) begrenzt das Rauschen den Trainingsfortschritt. Die optimale Lernrate liegt im Bereich $\eta \approx 0.1$–$0.2$ bei $\beta = 0$ und sinkt auf $\eta \approx 0.02$–$0.04$ bei $\beta = 0.9$. Das entspricht einem Faktor von $5$ bis $10$. Im Raster mit jeweils verdoppelter Lernrate weicht die effektive Schrittweite $\eta_{\text{eff}}$ damit höchstens um eine Rasterstufe von ihrem Wert bei $\beta = 0$ ab. Beide Konfigurationen erreichen einen Verlust von $0.3$ und Endverluste von $0.26$ bis $0.30$. Die Unterschiede liegen innerhalb der in :numref:`sec_test_models` beschriebenen Schwankungsbreite für einen einzelnen Startwert des Zufallsgenerators.
 
 <!--en:b493bcd5-->
 ## Nesterov-Momentum
@@ -135,7 +135,7 @@ In der Praxis ist $\beta = 0.9$ für die meisten Architekturen ein robuster Stan
 ## Zusammenfassung
 
 <!--en:c05f895f-->
-Das Heavy-Ball-Momentum aktualisiert die Parameter anhand der Geschwindigkeit $\mathbf{v}_t = \beta\mathbf{v}_{t-1} + \mathbf{g}_t$. Darin klingen frühere Gradienten exponentiell ab, mit einem Gedächtnisfenster von $1/(1-\beta)$ Schritten. Bei gleichgerichteten Gradienten steigt die effektive Schrittweite auf $\eta_{\text{eff}} = \eta/(1-\beta)$. Bei wechselndem Vorzeichen sinkt sie auf $\eta/(1+\beta)$. Damit steigt die Stabilitätsgrenze auf $\eta\lambda < 2(1+\beta)$. Bei einer schüsselförmigen quadratischen Funktion mit Konditionszahl $\kappa$ dämpft die Wahl von $(\eta^\star, \beta^\star)$ die beiden extremen Eigenmoden kritisch. Die Zahl der benötigten Iterationen sinkt von $O(\kappa)$ auf $O(\sqrt{\kappa})$. Das Nesterov-Momentum wertet den Gradienten am vorausberechneten Punkt $\mathbf{x}_t - \eta\beta\mathbf{v}_{t-1}$ aus. Diese vorausschauende Dämpfung unterdrückt das Nachschwingen bei Unterdämpfung und erweitert die Beschleunigung auf allgemeine glatte konvexe Funktionen. Bei Minibatch-Rauschen bleibt die stationäre Kugel um das Minimum mit Momentum gleich groß, sofern die effektive Schrittweite $\eta_{\text{eff}} = \eta/(1-\beta)$ gleich bleibt. Bei krümmungsbegrenztem Training ermöglicht Momentum eine starke Beschleunigung. Bei rauschbegrenztem Training muss $\eta \propto 1 - \beta$ gelten.
+Das Heavy-Ball-Momentum aktualisiert die Parameter anhand der Geschwindigkeit $\mathbf{v}_t = \beta\mathbf{v}_{t-1} + \mathbf{g}_t$. Darin klingen frühere Gradienten exponentiell ab, mit einem Gedächtnisfenster von $1/(1-\beta)$ Schritten. Bei gleichgerichteten Gradienten steigt die effektive Schrittweite auf $\eta_{\text{eff}} = \eta/(1-\beta)$. Bei wechselndem Vorzeichen sinkt sie auf $\eta/(1+\beta)$. Damit steigt die Stabilitätsgrenze auf $\eta\lambda < 2(1+\beta)$. Bei einer schüsselförmigen quadratischen Funktion mit Konditionszahl $\kappa$ dämpft die Wahl von $(\eta^\star, \beta^\star)$ die beiden extremen Eigenwerte kritisch. Die Zahl der benötigten Iterationen sinkt von $O(\kappa)$ auf $O(\sqrt{\kappa})$. Das Nesterov-Momentum wertet den Gradienten am vorausberechneten Punkt $\mathbf{x}_t - \eta\beta\mathbf{v}_{t-1}$ aus. Diese vorausschauende Dämpfung unterdrückt das Nachschwingen bei Unterdämpfung und erweitert die Beschleunigung auf allgemeine glatte konvexe Funktionen. Bei Minibatch-Rauschen bleibt die stationäre Kugel um das Minimum mit Momentum gleich groß, sofern die effektive Schrittweite $\eta_{\text{eff}} = \eta/(1-\beta)$ gleich bleibt. Bei krümmungsbegrenztem Training ermöglicht Momentum eine starke Beschleunigung. Bei rauschbegrenztem Training muss $\eta \propto 1 - \beta$ gelten.
 
 <!--en:2294243a-->
 ## Übungen
@@ -156,13 +156,13 @@ Das Heavy-Ball-Momentum aktualisiert die Parameter anhand der Geschwindigkeit $\
        :exlabel:`ex_momentum-stability`
 
 <!--en:9dc3878e-->
-1. **Momentum mit exponentieller Mittelung.** Vergleichen Sie :eqref:`eq_momentum` mit der normierten Form des exponentiell gleitenden Mittelwerts (EMA) $\mathbf{m}_t = \beta\mathbf{m}_{t-1} + (1-\beta)\mathbf{g}_t$, $\mathbf{x}_{t+1} = \mathbf{x}_t - \alpha\mathbf{m}_t$, die Adam verwendet (:numref:`sec_adam`). Zeigen Sie, dass $\mathbf{m}_t = (1-\beta)\mathbf{v}_t$ gilt und die beiden Trajektorien daher für $\alpha = \eta/(1-\beta) = \eta_{\text{eff}}$ übereinstimmen.
+1. **Momentum mit exponentieller Mittelung.** Vergleichen Sie :eqref:`eq_momentum` mit der normierten Form des exponentiell gleitenden Mittelwerts $\mathbf{m}_t = \beta\mathbf{m}_{t-1} + (1-\beta)\mathbf{g}_t$, $\mathbf{x}_{t+1} = \mathbf{x}_t - \alpha\mathbf{m}_t$, die Adam verwendet (:numref:`sec_adam`). Zeigen Sie, dass $\mathbf{m}_t = (1-\beta)\mathbf{v}_t$ gilt und die beiden Trajektorien daher für $\alpha = \eta/(1-\beta) = \eta_{\text{eff}}$ übereinstimmen.
    :exlabel:`ex_momentum-averaged-form`
 
 <!--en:7487ec2a-->
 1. [code] **Momentum bei Minibatch-Rauschen und verschiedenen Batchgrößen.** ●
     1. Betrachten Sie $f(x) = \frac{\lambda}{2}x^2$ mit dem verrauschten Gradienten $g_t = \lambda x_t + \xi_t$. Vergleichen Sie die stationäre Varianz der Iterierten beim einfachen SGD mit Schrittweite $\alpha$ und beim SGD mit Momentum ($\beta = 0.9$) und Schrittweite $\eta = (1-\beta)\alpha$ für $\alpha\lambda \in \{0.05, 0.2\}$.
-    1. Trainieren Sie `d2l.FashionCNN` für $1{,}000$ Schritte mit den Batchgrößen $b \in \{32, 500, 6000\}$ und den Momentum-Koeffizienten $\beta \in \{0, 0.9\}$ bei gleicher effektiver Schrittweite $\eta/(1-\beta) = 0.2$. Variieren Sie anschließend $\eta$ bei $b = 6000$. Überprüfen Sie so, dass Momentum das Training beschleunigt, sobald der Batch groß genug für das krümmungsbegrenzte Regime ist.
+    1. Trainieren Sie `d2l.FashionCNN` über $1{,}000$ Schritte mit den Batchgrößen $b \in \{32, 500, 6000\}$ und den Momentum-Koeffizienten $\beta \in \{0, 0.9\}$ bei gleicher effektiver Schrittweite $\eta/(1-\beta) = 0.2$. Variieren Sie anschließend $\eta$ bei $b = 6000$. Überprüfen Sie so, dass Momentum das Training beschleunigt, sobald der Batch groß genug für das krümmungsbegrenzte Regime ist.
    :exlabel:`ex_momentum-momentum-under-minibatch-noise`
 
 <!--en:e6b11b68-->
@@ -415,7 +415,7 @@ Die Theorie sagt für den Vergleich von $\beta = 0$ und $\beta = 0.9$ auf Fashio
 ::: {.slide title="Verständnisfragen: effektive Schrittweite, Zeitskalen und √κ"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:5cce3512-->
 Für jedes Beispiel mit Momentum die Antwort zahlenmäßig bestimmen:
@@ -433,7 +433,7 @@ Für jedes Beispiel mit Momentum die Antwort zahlenmäßig bestimmen:
 ::: {.slide title="Verständnisfragen: effektive Schrittweite, Zeitskalen und √κ (Lösungen)"}
 
 <!--en:929b7671-2-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -451,7 +451,7 @@ Für jedes Beispiel mit Momentum die Antwort zahlenmäßig bestimmen:
 ::: {.slide title="Zusammenfassung: Heavy-Ball- und Nesterov-Momentum"}
 
 <!--en:c5a222f8-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:0382e49d-->
 | Begriff oder Regel | Mathematischer Ausdruck | Wesentliche Eigenschaft | Faustregel |

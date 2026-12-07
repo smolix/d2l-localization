@@ -17,7 +17,7 @@ Die Wahl der richtigen Verteilung hat praktische Folgen. Ist etwa die Varianz ei
 :numref:`fig_mdl-prob-family-tree` zeigt, wie die Verteilungen dieses Abschnitts auseinander hervorgehen.
 
 <!--en:3f030837-->
-![Alle Verteilungen in diesem Abschnitt gehen auf einen einzigen Münzwurf zurück. Durchgezogene Pfeile stehen für die Konstruktion einer neuen Verteilung über eine Summe, eine Wartezeit, ein zufälliges Vorzeichen, einen Vektor von Koordinaten oder gleiche Wahrscheinlichkeiten. Gestrichelte Pfeile bezeichnen einen Grenzübergang bei wachsender Zahl von Versuchen oder Punkten. Poisson- und Exponentialverteilung beschreiben dieselbe Ereignisfolge: Wir zählen die Ereignisse in Zeitfenstern oder messen die Zeit zwischen ihnen.](../img/mdl-prob-family-tree.svg)
+![Alle Verteilungen in diesem Abschnitt gehen auf einen einzigen Münzwurf zurück. Durchgezogene Pfeile stehen für die Konstruktion einer neuen Verteilung über eine Summe, eine Wartezeit, ein zufälliges Vorzeichen, einen Vektor von Koordinaten oder gleiche Wahrscheinlichkeiten. Gestrichelte Pfeile bezeichnen einen Grenzübergang bei wachsender Zahl von Versuchen oder Punkten. Poisson- und Exponentialverteilung beschreiben dieselbe Ereignisfolge, entweder über die Anzahl der Ereignisse in Zeitfenstern oder über die Wartezeiten zwischen ihnen.](../img/mdl-prob-family-tree.svg)
 
 <!--en:3ff3f687-->
 ## Diskrete Verteilungen
@@ -26,7 +26,7 @@ Die Wahl der richtigen Verteilung hat praktische Folgen. Ist etwa die Varianz ei
 Eine diskrete Zufallsvariable nimmt Werte in einer abzählbaren Menge wie $\{0,1\}$ oder $\{0,1,2,\dots\}$ an. Ihre Wahrscheinlichkeitsfunktion $P(X=k)\ge0$ mit $\sum_k P(X=k)=1$ legt die Verteilung fest. Ihr Mittelwert beträgt $\mathbb{E}[X]=\sum_k k\,P(X=k)$, ihre Varianz $\textrm{Var}(X)=\mathbb{E}[X^2]-\mathbb{E}[X]^2$. :numref:`fig_mdl-prob-discrete-pmfs` zeigt die diskreten Verteilungen dieses Teils anhand der Beispiele, die uns im Folgenden begleiten.
 
 <!--en:9b48a888-->
-![Vier Wahrscheinlichkeitsfunktionen zu unseren Beispielen. Bernoulli$(9/13)$: ein einzelner Münzwurf mit der beobachteten relativen Häufigkeit von Kopf als Erfolgswahrscheinlichkeit. Binomial$(13,\frac{1}{2})$: Anzahl der Kopfwürfe bei 13 fairen Würfen. Der orangefarbene Stab markiert $P(X=9)=715/8192\approx0.087$. Poisson$(4)$: Serveranfragen pro Minute bei einer mittleren Rate von vier. Die Logits $(2, 1, 0.1, -1)$ ergeben eine Kategorialverteilung über vier Klassen, zum Vergleich dient die Gleichverteilung mit Wahrscheinlichkeit $1/4$. Binomial- und Poisson-Verteilung erreichen ihr Maximum nahe ihrem Mittelwert ($6.5$ bzw. $4$) und verwenden dieselbe vertikale Skala. Die beiden Diagramme mit weniger möglichen Ergebnissen teilen sich eine andere Skala.](../img/mdl-prob-discrete-pmfs.svg)
+![Vier Wahrscheinlichkeitsfunktionen zu den fortlaufenden Beispielen. Bernoulli$(9/13)$: ein einzelner Münzwurf mit der beobachteten relativen Häufigkeit von Kopf als Erfolgswahrscheinlichkeit. Binomial$(13,\frac{1}{2})$: Anzahl der Kopfwürfe bei 13 fairen Würfen. Der orangefarbene Stab markiert $P(X=9)=715/8192\approx0.087$. Poisson$(4)$: Serveranfragen pro Minute bei einer mittleren Rate von vier. Die Logits $(2, 1, 0.1, -1)$ ergeben eine Kategorialverteilung über vier Klassen, zum Vergleich dient die Gleichverteilung mit Wahrscheinlichkeit $1/4$. Binomial- und Poisson-Verteilung erreichen ihr Maximum nahe ihrem Mittelwert ($6.5$ bzw. $4$) und verwenden dieselbe vertikale Skala. Die beiden Diagramme mit weniger möglichen Ergebnissen teilen sich eine andere Skala.](../img/mdl-prob-discrete-pmfs.svg)
 
 <!--en:0c1a3cab-->
 ### Bernoulli-Verteilung
@@ -101,7 +101,7 @@ Wie erwartet liefert die Rekursion über die Quotienten wieder $715/8192\approx0
 ### Poisson-Verteilung
 
 <!--en:86ed125c-->
-Viele Zählgrößen in der Praxis haben keine natürliche Obergrenze $n$. Angenommen, bei einem Webserver gehen durchschnittlich $\lambda=4$ Anfragen pro Minute ein, ohne feste Obergrenze. Wie wahrscheinlich ist eine Minute ganz ohne Anfrage oder ein plötzlicher Ansturm mit 10 oder mehr Anfragen?
+Viele Zählgrößen in der Praxis haben keine natürliche Obergrenze $n$. Angenommen, bei einem Webserver gehen im Mittel $\lambda=4$ Anfragen pro Minute ein, ohne feste Obergrenze. Wie wahrscheinlich ist eine Minute ganz ohne Anfrage oder ein plötzlicher Ansturm mit 10 oder mehr Anfragen?
 
 <!--en:aea28694-->
 Um den Zusammenhang mit den Münzwürfen zu sehen, teilen wir die Minute gedanklich in $n$ kurze Intervalle. Unser Modell trifft zwei vereinfachende Annahmen. Jedes Intervall ist so kurz, dass nie zwei Anfragen hineinfallen. Außerdem bilden die Intervalle unabhängige Versuche mit derselben Ankunftswahrscheinlichkeit $4/n$. Dann folgt die Gesamtzahl pro Minute der Verteilung $\mathrm{Binomial}(n,4/n)$. Ihr Mittelwert beträgt $n\cdot\tfrac4n=4$ für jedes $n$, und ihre Varianz $4(1-\tfrac4n)$ nähert sich stetig dem Wert $4$. Die Wahrscheinlichkeit für eine Minute ohne Anfrage ist $(1-\tfrac4n)^n$. Sie beträgt $0.0115$ bei $n=20$, $0.0169$ bei $n=100$ und $0.0182$ bei $n=1000$ und konvergiert gegen $e^{-4}\approx0.0183$. Je feiner die Unterteilung, desto weniger ändern sich die Wahrscheinlichkeiten. Das deutet auf eine einfache Grenzverteilung hin.
@@ -122,7 +122,7 @@ Wir schreiben $X\sim\mathrm{Poisson}(\lambda)$. Die Poisson-Verteilung ergibt si
 Dasselbe Vorgehen für $k(k-1)$ ergibt $\mathbb{E}[X(X-1)]=\lambda^2$. Daraus folgt die Varianz:
 
 <!--en:fb21a712-->
-Ein Kennzeichen der Poisson-Verteilung ist die Gleichheit von Mittelwert und Varianz. Für unseren Webserver gilt $P(X=0)=e^{-4}\approx0.018$, $P(X=4)=\tfrac{4^4}{4!}e^{-4}\approx0.195$ und $P(X\ge10)\approx0.008$. Etwa einmal pro Stunde bleibt eine Minute ohne Anfrage, und etwa alle zwei Stunden treffen zehn oder mehr Anfragen in einer Minute ein. An der Gleichheit von Mittelwert und Varianz lässt sich das Modell auch prüfen. Übersteigt die Varianz der über viele Minuten beobachteten Anzahlen deren Mittelwert um ein Mehrfaches, ist mindestens eine Modellannahme verletzt. Vielleicht schwankt das Anfrageaufkommen im Laufe der Stunde, oder Anfragen lösen Kaskaden weiterer Anfragen aus. Die Fehlerbalken des Poisson-Modells fallen dann gefährlich schmal aus. In Aufgabe :exref:`ex_mdl-distributions-gamma-poisson-mixture` untersuchen wir die übliche Abhilfe: Wir modellieren die Poisson-Rate selbst als Zufallsvariable.
+Ein Kennzeichen der Poisson-Verteilung ist die Gleichheit von Mittelwert und Varianz. Für unseren Webserver gilt $P(X=0)=e^{-4}\approx0.018$, $P(X=4)=\tfrac{4^4}{4!}e^{-4}\approx0.195$ und $P(X\ge10)\approx0.008$. Etwa einmal pro Stunde bleibt eine Minute ohne Anfrage, und etwa alle zwei Stunden treffen zehn oder mehr Anfragen in einer Minute ein. An der Gleichheit von Mittelwert und Varianz lässt sich das Modell auch prüfen. Übersteigt die Varianz der über viele Minuten beobachteten Anzahlen deren Mittelwert um ein Mehrfaches, ist mindestens eine Modellannahme verletzt. Vielleicht schwankt das Anfrageaufkommen im Laufe der Stunde, oder Anfragen lösen Kaskaden weiterer Anfragen aus. Die Fehlerbalken des Poisson-Modells fallen dann gefährlich schmal aus. In Übung :exref:`ex_mdl-distributions-gamma-poisson-mixture` untersuchen wir die übliche Abhilfe: Wir modellieren die Poisson-Rate selbst als Zufallsvariable.
 
 <!--en:4798a581-->
 **Der Poisson-Prozess.** Übertragen wir die Unterteilung mit Rate $\lambda$ pro Zeiteinheit auf die gesamte Zeitachse, erhalten wir ein Modell für Ereignisse in kontinuierlicher Zeit. Jedes Fenster der Länge $t$ umfasst $nt$ Teilintervalle. Seine Ereignisanzahl folgt also der Verteilung $\mathrm{Binomial}(nt,\lambda/n)$, die gegen $\mathrm{Poisson}(\lambda t)$ konvergiert. Zeitfenster ohne Überlappung bestehen aus disjunkten Teilintervallen. Ihre Ereignisanzahlen sind deshalb unabhängig. Diese Ereignisfolge in kontinuierlicher Zeit heißt *Poisson-Prozess* mit Rate $\lambda$. Im nächsten Teil sehen wir, dass die Wartezeiten zwischen seinen Ereignissen der Exponentialverteilung folgen.
@@ -164,7 +164,7 @@ Der Mittelwert liegt genau in der Mitte. Die Varianz wächst wie $n^2$, weil die
 **Die Multinomialverteilung.** Wiederholen wir einen Bernoulli-Versuch $n$-mal unabhängig, erhalten wir die Binomialverteilung. Ziehen wir entsprechend $n$-mal unabhängig aus einer Kategorialverteilung und zählen, wie oft jede Klasse auftritt, erhalten wir die *Multinomialverteilung*. Für den Vektor der Anzahlen $\mathbf x=(x_1,\dots,x_K)$ mit der Nebenbedingung $\sum_k x_k=n$ gilt die Wahrscheinlichkeitsfunktion
 
 <!--en:c66d664d-->
-Wie bei der Binomialverteilung zählt der vorangestellte Multinomialkoeffizient die Reihenfolgen von $n$ Ziehungen, die zu den Anzahlen $\mathbf x$ führen. Das Produkt gibt die Wahrscheinlichkeit einer einzelnen Reihenfolge an. Für $K=2$ vereinfacht sich der Koeffizient zu $\binom{n}{x_1}$ und wir erhalten wieder die Binomialverteilung ($13!/(9!\,4!)=715$). Betrachten wir eine Klasse $k$ für sich. Jede Ziehung fällt entweder in die Klasse $k$ oder außerhalb. Daher gilt $x_k\sim\mathrm{Binomial}(n,p_k)$ mit $\mathbb{E}[x_k]=np_k$ und $\textrm{Var}(x_k)=np_k(1-p_k)$. Über alle Klassen hinweg hat der Vektor der Anzahlen den Mittelwert $n\mathbf p$ und die Kovarianzmatrix $n\bigl(\operatorname{diag}(\mathbf p)-\mathbf p\mathbf p^\top\bigr)$, wie wir in Aufgabe :exref:`ex_mdl-distributions-multinomial-covariance` herleiten. Alle Einträge außerhalb der Diagonalen sind negativ. Da die Gesamtzahl der Ziehungen $n$ feststeht, gehen zusätzliche Treffer in einer Klasse zulasten der anderen. Für $n=1$ ist der Vektor der Anzahlen die One-Hot-Kodierung einer einzelnen kategorialen Ziehung.
+Wie bei der Binomialverteilung zählt der vorangestellte Multinomialkoeffizient die Reihenfolgen von $n$ Ziehungen, die zu den Anzahlen $\mathbf x$ führen. Das Produkt gibt die Wahrscheinlichkeit einer einzelnen Reihenfolge an. Für $K=2$ vereinfacht sich der Koeffizient zu $\binom{n}{x_1}$ und wir erhalten wieder die Binomialverteilung ($13!/(9!\,4!)=715$). Betrachten wir eine Klasse $k$ für sich. Jede Ziehung fällt entweder in die Klasse $k$ oder außerhalb. Daher gilt $x_k\sim\mathrm{Binomial}(n,p_k)$ mit $\mathbb{E}[x_k]=np_k$ und $\textrm{Var}(x_k)=np_k(1-p_k)$. Über alle Klassen hinweg hat der Vektor der Anzahlen den Mittelwert $n\mathbf p$ und die Kovarianzmatrix $n\bigl(\operatorname{diag}(\mathbf p)-\mathbf p\mathbf p^\top\bigr)$, wie wir in Übung :exref:`ex_mdl-distributions-multinomial-covariance` herleiten. Alle Einträge außerhalb der Diagonalen sind negativ. Da die Gesamtzahl der Ziehungen $n$ feststeht, gehen zusätzliche Treffer in einer Klasse zulasten der anderen. Für $n=1$ ist der Vektor der Anzahlen die One-Hot-Kodierung einer einzelnen kategorialen Ziehung.
 
 <!--en:f155a755-->
 Berechnen wir die Softmax-Wahrscheinlichkeiten für unsere Beispiel-Logits. Ziehen wir dann $10{,}000$-mal aus der resultierenden Kategorialverteilung, um die relativen Häufigkeiten zu überprüfen.
@@ -188,7 +188,7 @@ Kehren wir zu unserem Webserver zurück. Die Poisson-Verteilung gibt an, wie vie
 Erstaunlicherweise haben beide Fragen dieselbe Antwort. Länger als eine Minute auf die nächste Anfrage zu warten, ist genau dasselbe Ereignis wie eine Minute ohne Anfrage. Also gilt $P(\text{wait}>1)=P(N=0)=e^{-4}\approx0.018$, die bereits berechnete Poisson-Wahrscheinlichkeit. :numref:`fig_mdl-prob-poisson-timeline` zeigt, wie beide Verteilungen dieselbe Ereignisfolge beschreiben.
 
 <!--en:d04011d2-->
-![Zwei Sichtweisen auf dieselbe Folge von durchschnittlich vier Anfragen pro Minute. (a) Ankunftszeiten über drei Minuten: Die Minutenfenster enthalten $N = 4$, $2$ und $5$ Anfragen. Die ersten drei Wartezeiten sind $T_1$, $T_2$ und $T_3$. (b) Die Anzahl der Anfragen pro Minute folgt der Verteilung Poisson$(4)$. Eine Minute ohne Anfrage hat also die Wahrscheinlichkeit $e^{-4}\approx0.018$. (c) Die Wahrscheinlichkeit für eine Wartezeit von mehr als $t$ Minuten beträgt $e^{-4t}$. Auf einer logarithmischen Skala ergibt sich eine Gerade. Länger als eine Minute zu warten und eine Minute ohne Anfrage zu beobachten ist dasselbe Ereignis.](../img/mdl-prob-poisson-timeline.svg)
+![Zwei Sichtweisen auf dieselbe Folge von im Mittel vier Anfragen pro Minute. (a) Ankunftszeiten über drei Minuten: Die Minutenfenster enthalten $N = 4$, $2$ und $5$ Anfragen. Die ersten drei Wartezeiten sind $T_1$, $T_2$ und $T_3$. (b) Die Anzahl der Anfragen pro Minute folgt der Verteilung Poisson$(4)$. Eine Minute ohne Anfrage hat also die Wahrscheinlichkeit $e^{-4}\approx0.018$. (c) Die Wahrscheinlichkeit für eine Wartezeit von mehr als $t$ Minuten beträgt $e^{-4t}$. Auf einer logarithmischen Skala ergibt sich eine Gerade. Länger als eine Minute zu warten und eine Minute ohne Anfrage zu beobachten ist dasselbe Ereignis.](../img/mdl-prob-poisson-timeline.svg)
 
 <!--en:7944805a-->
 Dasselbe Argument gilt für jede Zeitspanne $t\ge0$. In einem Poisson-Prozess mit Rate $\lambda$ übersteigt die Wartezeit $T$ vom Zeitpunkt $0$ bis zum ersten Ereignis genau dann die Dauer $t$, wenn das Intervall $[0,t]$ kein Ereignis enthält. Da die Anzahl in $[0,t]$ der Verteilung $\mathrm{Poisson}(\lambda t)$ folgt, erhalten wir
@@ -209,19 +209,19 @@ Wie zu erwarten, bedeutet eine höhere Ankunftsrate kürzere Wartezeiten. Bei vi
 **Gedächtnislosigkeit** (memorylessness). Angenommen, Sie warten bereits $s$ Minuten auf eine Anfrage. Mit welcher Wahrscheinlichkeit müssen Sie mindestens $t$ weitere Minuten warten?
 
 <!--en:aa7da7dc-->
-Die bisherige Wartezeit sagt nichts über die verbleibende Wartezeit aus. Unter allen stetigen Verteilungen auf $(0,\infty)$ ist nur die Exponentialverteilung *gedächtnislos*. Das beweisen wir in Aufgabe :exref:`ex_mdl-distributions-memoryless-converse`. An dieser Eigenschaft erkennt man auch die Grenzen des Modells. Verschleißt der Glühfaden einer Lampe im Betrieb, steigt mit ihrem Alter die Wahrscheinlichkeit eines Ausfalls in der nächsten Stunde. Ihre Lebensdauer ist also nicht exponentialverteilt.
+Die bisherige Wartezeit sagt nichts über die verbleibende Wartezeit aus. Unter allen stetigen Verteilungen auf $(0,\infty)$ ist nur die Exponentialverteilung *gedächtnislos*. Das beweisen wir in Übung :exref:`ex_mdl-distributions-memoryless-converse`. An dieser Eigenschaft erkennt man auch die Grenzen des Modells. Verschleißt der Glühfaden einer Lampe im Betrieb, steigt mit ihrem Alter die Wahrscheinlichkeit eines Ausfalls in der nächsten Stunde. Ihre Lebensdauer ist also nicht exponentialverteilt.
 
 <!--en:fe468cfb-->
-**Die Gammaverteilung.** Betrachten wir nun die Zeit $T_k$ bis zur Ankunft der $k$-ten Anfrage. Da $T_k$ die Summe von $k$ unabhängigen exponentialverteilten Wartezeiten ist, folgen aus der Linearität des Erwartungswerts und der Unabhängigkeit unmittelbar der Mittelwert $k/\lambda$ und die Varianz $k/\lambda^2$. Auch die Dichte ergibt sich direkt aus dem Poisson-Prozess. Die $k$-te Anfrage trifft genau dann nach dem Zeitpunkt $t$ ein, wenn höchstens $k-1$ Ereignisse in $[0,t]$ fallen. Somit gilt
+**Die Gamma-Verteilung.** Betrachten wir nun die Zeit $T_k$ bis zur Ankunft der $k$-ten Anfrage. Da $T_k$ die Summe von $k$ unabhängigen exponentialverteilten Wartezeiten ist, folgen aus der Linearität des Erwartungswerts und der Unabhängigkeit unmittelbar der Mittelwert $k/\lambda$ und die Varianz $k/\lambda^2$. Auch die Dichte ergibt sich direkt aus dem Poisson-Prozess. Die $k$-te Anfrage trifft genau dann nach dem Zeitpunkt $t$ ein, wenn höchstens $k-1$ Ereignisse in $[0,t]$ fallen. Somit gilt
 
 <!--en:f9766818-->
 Leiten wir den $j$-ten Summanden nach $t$ ab, ergibt die Produktregel $-\lambda e^{-\lambda t}\frac{(\lambda t)^j}{j!}+\lambda e^{-\lambda t}\frac{(\lambda t)^{j-1}}{(j-1)!}$. Der zweite Teil hebt den ersten Teil des vorhergehenden Summanden auf. In dieser Teleskopsumme bleibt nur der erste Teil des letzten Summanden ($j=k-1$) übrig:
 
 <!--en:0826f835-->
-Für $k=1$ erhalten wir wieder die Exponentialdichte. Um diese Familie auf nicht ganzzahlige $k$ zu erweitern, ersetzen wir $(k-1)!$ durch die *Gammafunktion* $\Gamma(z)=\int_0^\infty u^{z-1}e^{-u}\,du$ für $z>0$. Partielle Integration liefert $\Gamma(z+1)=z\,\Gamma(z)$. Wegen $\Gamma(1)=1$ gilt daher $\Gamma(n+1)=n!$ für jede nichtnegative ganze Zahl $n$. So erhalten wir die *Gammaverteilung* mit Formparameter $\alpha>0$ und Rate $\beta>0$:
+Für $k=1$ erhalten wir wieder die Exponentialdichte. Um diese Familie auf nicht ganzzahlige $k$ zu erweitern, ersetzen wir $(k-1)!$ durch die *Gammafunktion* $\Gamma(z)=\int_0^\infty u^{z-1}e^{-u}\,du$ für $z>0$. Partielle Integration liefert $\Gamma(z+1)=z\,\Gamma(z)$. Wegen $\Gamma(1)=1$ gilt daher $\Gamma(n+1)=n!$ für jede nichtnegative ganze Zahl $n$. So erhalten wir die *Gamma-Verteilung* mit Formparameter $\alpha>0$ und Rate $\beta>0$:
 
 <!--en:e67e4696-->
-Die Substitution $u=\beta t$ führt das Integral von $p(t)$ auf $\Gamma(\alpha)/\Gamma(\alpha)=1$ zurück. Dieselbe Substitution ergibt $\mathbb{E}[T]=\Gamma(\alpha+1)/(\beta\,\Gamma(\alpha))=\alpha/\beta$ und $\textrm{Var}(T)=\alpha/\beta^2$. Für $\alpha=k$ und $\beta=\lambda$ sind dies die Momente der Wartezeit bis zum $k$-ten Ereignis. Bei unserem Webserver trifft die vierte Anfrage nach durchschnittlich $1$ Minute ein. Die Standardabweichung beträgt $0.5$ Minuten und es gilt $P(T_4>1)=P(N(1)\le3)\approx0.43$. In 43% der Minuten treffen also weniger als vier Anfragen ein, obwohl der Durchschnitt bei vier liegt.
+Die Substitution $u=\beta t$ führt das Integral von $p(t)$ auf $\Gamma(\alpha)/\Gamma(\alpha)=1$ zurück. Dieselbe Substitution ergibt $\mathbb{E}[T]=\Gamma(\alpha+1)/(\beta\,\Gamma(\alpha))=\alpha/\beta$ und $\textrm{Var}(T)=\alpha/\beta^2$. Für $\alpha=k$ und $\beta=\lambda$ sind dies die Momente der Wartezeit bis zum $k$-ten Ereignis. Bei unserem Webserver trifft die vierte Anfrage im Mittel nach $1$ Minute ein. Die Standardabweichung beträgt $0.5$ Minuten und es gilt $P(T_4>1)=P(N(1)\le3)\approx0.43$. In 43% der Minuten treffen also weniger als vier Anfragen ein, obwohl der Mittelwert bei vier liegt.
 
 <!--en:03edf881-->
 **Sampling.** Wie wir aus :numref:`sec_mdl-random_variables` wissen, verwandelt die Inversionsmethode (inverse-transform method) eine gleichverteilte Zufallszahl $U$ in eine Ziehung aus einer beliebigen stetigen Verteilung mit invertierbarer Verteilungsfunktion $F$. Dazu berechnen wir $X=F^{-1}(U)$. Für die Exponentialverteilung gilt $F^{-1}(q)=-\log(1-q)/\lambda$ und damit $T=-\log(1-U)/\lambda$. Obwohl $1-U$ und $U$ dieselbe Verteilung haben, ist die Schreibweise $1-U$ in der Praxis wichtig. Zufallszahlengeneratoren liefern Werte in $[0,1)$. Dort kann $U=0$ auftreten, und $-\log U$ würde einen Überlauf ins Unendliche verursachen.
@@ -230,7 +230,7 @@ Die Substitution $u=\beta t$ führt das Integral von $p(t)$ auf $\Gamma(\alpha)/
 Wenn der Zusammenhang zwischen Poisson-Prozess und Exponentialverteilung stimmt, muss die Konstruktion auch rückwärts funktionieren. Wir erzeugen unabhängige exponentialverteilte Zeitabstände, summieren sie zu Ankunftszeiten auf und sollten wieder poissonverteilte Anzahlen pro Minute erhalten. Prüfen wir das mit $60{,}000$ Zeitabständen bei Rate $4$ und betrachten wir die ersten $10{,}000$ Minuten.
 
 <!--en:996cf679-->
-Mittelwert und Varianz der simulierten Anzahlen liegen tatsächlich nahe bei $4$. Sowohl der Anteil der Minuten ohne Anfrage als auch der Anteil der Wartezeiten über einer Minute liegen nahe bei $e^{-4}$. Der Anteil der Minuten mit höchstens drei Anfragen stimmt mit der Vorhersage der Gammaverteilung $P(T_4>1)\approx0.43$ überein. Aus exponentialverteilten Zeitabständen entstehen also poissonverteilte Anzahlen.
+Mittelwert und Varianz der simulierten Anzahlen liegen tatsächlich nahe bei $4$. Sowohl der Anteil der Minuten ohne Anfrage als auch der Anteil der Wartezeiten über einer Minute liegen nahe bei $e^{-4}$. Der Anteil der Minuten mit höchstens drei Anfragen stimmt mit der Vorhersage der Gamma-Verteilung $P(T_4>1)\approx0.43$ überein. Aus exponentialverteilten Zeitabständen entstehen also poissonverteilte Anzahlen.
 
 <!--en:e561bed1-->
 ### Gleichverteilung
@@ -368,7 +368,7 @@ In den gedrehten Koordinaten ist die Kovarianzmatrix diagonal. Die neuen Achsen 
 Die Niveaumenge, auf der diese Summe gleich $r^2$ ist, bildet ein Ellipsoid. Seine Achsen verlaufen in Richtung der Eigenvektoren $\mathbf v_i$ und seine Halbachsen haben die Längen $r\sqrt{\gamma_i}$. Die Niveaumengen jeder multivariaten Gauß-Dichte sind somit Ellipsoide. Ihre Hauptachsen folgen den Eigenvektoren von $\boldsymbol\Sigma$, ihre Längen sind proportional zu den Standardabweichungen $\sqrt{\gamma_i}$. In unserem Beispiel ergeben sich um $45^\circ$ geneigte Ellipsen mit Achsenverhältnis $\sqrt3:1$ (:numref:`fig_mdl-prob-mvn-contours`, links). Wegen $|\boldsymbol\Sigma|=\prod_i\gamma_i$ zerfällt die Dichte in den Koordinaten $\mathbf u$ zudem in ein Produkt von $d$ eindimensionalen Gauß-Dichten. Entlang der Eigenvektoren sind die Koordinaten also unabhängig und haben die Varianzen $\gamma_i$. Im Spezialfall $\boldsymbol\Sigma=\sigma^2\mathbf I$ sind die Niveaumengen Kugeloberflächen und schon die ursprünglichen Koordinaten sind unabhängig.
 
 <!--en:a32775dc-->
-![Unsere bivariate Gauß-Verteilung mit Kovarianzmatrix $\boldsymbol{\Sigma}$ und den Zeilen $(2, 1)$ und $(1, 2)$. (a) 400 Ziehungen und drei Niveaulinien der Dichte, auf denen die quadratische Form im Exponenten die Werte $1$, $4$ und $9$ annimmt. Die Ellipsenachsen folgen den Eigenvektoren von $\boldsymbol{\Sigma}$. Ihre Halbachsenlängen sind proportional zu $\sqrt{\gamma_1} = \sqrt{3}$ und $\sqrt{\gamma_2} = 1$. Die Pfeile in Richtung $\mathbf{v}_1$ und $\mathbf{v}_2$ reichen bis zur mittleren Niveaulinie. (b) Die Beobachtung $x_2 = 2$ liefert einen Schnitt durch die Dichte entlang der gestrichelten Linie. Daraus ergibt sich die bedingte Dichte von $\mathcal{N}(1, \frac{3}{2})$ für $x_1$. Die bedingten Mittelwerte aller Schnitte liegen auf der Geraden $x_1 = x_2/2$, die bedingte Varianz bleibt konstant bei $3/2$.](../img/mdl-prob-mvn-contours.svg)
+![Die betrachtete bivariate Gauß-Verteilung mit Kovarianzmatrix $\boldsymbol{\Sigma}$ und den Zeilen $(2, 1)$ und $(1, 2)$. (a) 400 Ziehungen und drei Niveaulinien der Dichte, auf denen die quadratische Form im Exponenten die Werte $1$, $4$ und $9$ annimmt. Die Ellipsenachsen folgen den Eigenvektoren von $\boldsymbol{\Sigma}$. Ihre Halbachsenlängen sind proportional zu $\sqrt{\gamma_1} = \sqrt{3}$ und $\sqrt{\gamma_2} = 1$. Die Pfeile in Richtung $\mathbf{v}_1$ und $\mathbf{v}_2$ reichen bis zur mittleren Niveaulinie. (b) Die Beobachtung $x_2 = 2$ liefert einen Schnitt durch die Dichte entlang der gestrichelten Linie. Daraus ergibt sich die bedingte Dichte von $\mathcal{N}(1, \frac{3}{2})$ für $x_1$. Die bedingten Mittelwerte aller Schnitte liegen auf der Geraden $x_1 = x_2/2$, die bedingte Varianz bleibt konstant bei $3/2$.](../img/mdl-prob-mvn-contours.svg)
 
 <!--en:42d5e5ab-->
 In hohen Dimensionen kann die aus wenigen Dimensionen vertraute Vorstellung einer Glocke, die sich um den Mittelwert konzentriert, täuschen. Ein standardnormalverteilter Zufallsvektor in $\mathbb R^d$ hat fast immer eine Norm nahe $\sqrt d$, und zwei unabhängige Ziehungen stehen nahezu senkrecht aufeinander. Beide Aussagen beweisen wir in :numref:`sec_mdl-concentration-generalization`.
@@ -397,7 +397,7 @@ Invertierbarkeit ist hier notwendig. Für $\mathbf A=\left(\begin{smallmatrix}1&
 Die Multiplikation mit einem Matrixfaktor verwandelt also unabhängiges in korreliertes Rauschen. Bei einer festen Ziehung ist $\mathbf x$ eine glatte, differenzierbare Funktion von $\boldsymbol\mu$ und $\mathbf L$. Halten wir die Ziehung $\mathbf z$ fest, erhalten wir mit derselben Konstruktion den *Reparametrisierungstrick*, mit dem Variationsautoencoder Gradienten durch stochastische Schichten zurückpropagieren (:numref:`subsec_mdl-stochastic-gradient-estimators`). Am schnellsten lässt sich der *Cholesky-Faktor* berechnen. Jede symmetrische, positiv definite Matrix hat eine eindeutige Zerlegung $\boldsymbol\Sigma=\mathbf L\mathbf L^\top$, wobei $\mathbf L$ eine untere Dreiecksmatrix mit positiven Diagonaleinträgen ist. Gleichen wir in unserem Beispiel die Einträge von $\mathbf L\mathbf L^\top$ nacheinander mit denen von $\boldsymbol\Sigma$ ab, erhalten wir $L_{11}=\sqrt2$, dann $L_{21}=\Sigma_{21}/L_{11}=1/\sqrt2$ und schließlich $L_{22}=\sqrt{\Sigma_{22}-L_{21}^2}=\sqrt{3/2}$. Tatsächlich gilt $L_{21}^2+L_{22}^2=\tfrac12+\tfrac32=2$.
 
 <!--en:dd2f97a5-->
-Jeder andere quadratische Faktor mit demselben Produkt aus Faktor und Transponierter eignet sich ebenso gut, etwa der Faktor $\mathbf V\operatorname{diag}(\sqrt{\gamma_1},\dots,\sqrt{\gamma_d})$ aus der Eigenwertzerlegung. Wie Aufgabe :exref:`ex_mdl-distributions-two-factors` zeigt, unterscheiden sich zwei solche Faktoren derselben Kovarianzmatrix $\boldsymbol\Sigma$ nur um eine orthogonale Matrix. Bibliotheken verwenden unterschiedliche Verfahren zum Sampling. Viele nutzen den Cholesky-Faktor. Die NumPy-Funktion `multivariate_normal` verwendet standardmäßig einen Faktor aus der Singulärwertzerlegung.
+Jeder andere quadratische Faktor mit demselben Produkt aus Faktor und Transponierter eignet sich ebenso gut, etwa der Faktor $\mathbf V\operatorname{diag}(\sqrt{\gamma_1},\dots,\sqrt{\gamma_d})$ aus der Eigenwertzerlegung. Wie Übung :exref:`ex_mdl-distributions-two-factors` zeigt, unterscheiden sich zwei solche Faktoren derselben Kovarianzmatrix $\boldsymbol\Sigma$ nur um eine orthogonale Matrix. Bibliotheken verwenden unterschiedliche Verfahren zum Sampling. Viele nutzen den Cholesky-Faktor. Die NumPy-Funktion `multivariate_normal` verwendet standardmäßig einen Faktor aus der Singulärwertzerlegung.
 
 <!--en:a358c28c-->
 Implementieren wir das Cholesky-Verfahren selbst, um zu sehen, wie es die Ziehungen erzeugt. Überprüfen wir sowohl die Stichprobenkovarianzmatrix als auch ihre Eigenwerte.
@@ -493,7 +493,7 @@ Die folgende Tabelle fasst die Verteilungen dieses Abschnitts in der Reihenfolge
 | $\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ | :eqref:`eq_mdl-mvn_pdf` | $\boldsymbol\mu$ | $\boldsymbol\Sigma$ | gemeinsam gaußverteilte Koordinaten |
 
 <!--en:02c88fab-->
-Weitere wichtige Verteilungen begegnen uns an anderen Stellen dieses Kapitels: die Cauchy-Verteilung in :numref:`sec_mdl-random_variables`, die Lognormalverteilung in :numref:`sec_mdl-joint-distributions`, die Beta- und die Dirichlet-Verteilung in :numref:`sec_mdl-exponential-family` sowie die negative Binomialverteilung, die geometrische Verteilung und die Student-$t$-Verteilung in den Aufgaben :exref:`ex_mdl-distributions-gamma-poisson-mixture`, :exref:`ex_mdl-distributions-memoryless-converse` und :exref:`ex_mdl-distributions-student-t`.
+Weitere wichtige Verteilungen begegnen uns an anderen Stellen dieses Kapitels: die Cauchy-Verteilung in :numref:`sec_mdl-random_variables`, die Lognormalverteilung in :numref:`sec_mdl-joint-distributions`, die Beta- und die Dirichlet-Verteilung in :numref:`sec_mdl-exponential-family` sowie die negative Binomialverteilung, die geometrische Verteilung und die Student-$t$-Verteilung in den Übungen :exref:`ex_mdl-distributions-gamma-poisson-mixture`, :exref:`ex_mdl-distributions-memoryless-converse` und :exref:`ex_mdl-distributions-student-t`.
 
 <!--en:a38d50f7-->
 Eine kleine Familie von Verteilungen genügt, um die Labels und das Rauschen der meisten Systeme des maschinellen Lernens zu modellieren. Die negative Log-Wahrscheinlichkeit jeder dieser Verteilungen liefert einen gängigen Trainingsverlust. Alle gehen aus einem einzigen Münzwurf hervor, über Summen, Grenzwerte, Wartezeiten, Zufallsvorzeichen oder korrelierte Vektoren. Aus jeder Konstruktion ergeben sich in wenigen Zeilen der Mittelwert, die Varianz und ein Verfahren zum Sampling. Der zentrale Grenzwertsatz erklärt, warum die Gauß-Verteilung auftritt, wenn sich viele kleine, unabhängige Einflüsse mit endlicher Varianz addieren. Multivariate Gauß-Verteilungen bleiben zudem unter linearen Transformationen und Konditionierung gaußverteilt. Die Konditionierung eines Blocks auf einen anderen führt direkt zur linearen Regression.
@@ -514,7 +514,7 @@ Eine kleine Familie von Verteilungen genügt, um die Labels und das Rauschen der
 
        $$P(X=k)=\frac{\Gamma(k+\alpha)}{k!\,\Gamma(\alpha)}\Bigl(\frac{\beta}{1+\beta}\Bigr)^{\alpha}\Bigl(\frac{1}{1+\beta}\Bigr)^{k},\qquad k=0,1,2,\dots,$$
 
-       indem Sie $\lambda$ mithilfe der Normierungskonstante der Gammaverteilung ausintegrieren.
+       indem Sie $\lambda$ mithilfe der Normierungskonstante der Gamma-Verteilung ausintegrieren.
     1. Ein Datensatz mit Zähldaten hat den Stichprobenmittelwert $2$ und die Stichprobenvarianz $6$. Wählen Sie $\alpha$ und $\beta$ so, dass das Modell beide Werte wiedergibt. Welche bekannte Verteilung ergibt sich?
    :exlabel:`ex_mdl-distributions-gamma-poisson-mixture`
 
@@ -527,13 +527,13 @@ Eine kleine Familie von Verteilungen genügt, um die Labels und das Rauschen der
 <!--en:df3f37e2-->
 1. [extended] **Gehäuftes Auftreten von Wörtern.** ●● :citet:`Church.Gale.1995` stellten fest, dass die Anzahl der Vorkommen eines Wortes zwischen Dokumenten stärker schwankt, als ein Poisson-Modell zulässt. Poisson-Mischungen wie die negative Binomialverteilung passen besser zu den Daten. Vollziehen Sie diesen Befund im Kleinen anhand von *The Time Machine* (:numref:`sec_text-sequence`) nach. Laden Sie den Text mit `d2l.download(d2l.DATA_URL + 'timemachine.txt')` herunter und behalten Sie wie in `d2l.TimeMachine._preprocess` nur Buchstaben bei. Zerlegen Sie den Text in Wörter und unterteilen Sie die Wortfolge in aufeinanderfolgende Abschnitte von je $L=500$ Wörtern, die als Dokumente dienen.
     1. Zählen Sie für jedes der Wörter „the“, „and“, „of“, „time“, „traveller“, „weena“ und „morlocks“ die Vorkommen in jedem Abschnitt. Berechnen Sie für diese Anzahlen das Verhältnis der Stichprobenvarianz zum Stichprobenmittelwert. Welches Verhältnis sagt ein Poisson-Modell vorher? Welche Wörter weichen am stärksten davon ab?
-    1. Passen Sie mit der Maximum-Likelihood-Methode für jedes Wort ein Poisson-Modell und ein negatives Binomialmodell (Aufgabe :exref:`ex_mdl-distributions-gamma-poisson-mixture`b) an die Anzahlen an. Vergleichen Sie die maximierten Log-Likelihoods. Parametrisieren Sie die negative Binomialverteilung durch ihren Mittelwert $m$ und ihren Formparameter $\alpha$. Der Maximum-Likelihood-Schätzwert für $m$ ist der Stichprobenmittelwert. Daher benötigt nur $\alpha$ eine eindimensionale Suche, beispielsweise auf einem logarithmischen Gitter.
+    1. Passen Sie mit der Maximum-Likelihood-Methode für jedes Wort ein Poisson-Modell und ein negatives Binomialmodell (Übung :exref:`ex_mdl-distributions-gamma-poisson-mixture`b) an die Anzahlen an. Vergleichen Sie die maximierten Log-Likelihoods. Parametrisieren Sie die negative Binomialverteilung durch ihren Mittelwert $m$ und ihren Formparameter $\alpha$. Der Maximum-Likelihood-Schätzwert für $m$ ist der Stichprobenmittelwert. Daher benötigt nur $\alpha$ eine eindimensionale Suche, beispielsweise auf einem logarithmischen Gitter.
     1. Bestimmen Sie für jedes Wort den empirischen Anteil der Abschnitte, in denen es fehlt, sowie die empirische *Adaptation* $P(X\ge2\mid X\ge1)$. Vergleichen Sie beide Werte mit den Vorhersagen beider angepassten Modelle. Was misst die Adaptation und warum unterschätzt ein Poisson-Modell sie bei einer Bezeichnung wie „traveller“?
-    1. Wiederholen Sie (a) für Abschnittslängen $L\in\{100,250,500,2000\}$. Nehmen Sie an, dass die Rate eines Wortes in einem Abschnitt das $L$-Fache einer Rate pro Wort ist, die aus einer Gammaverteilung mit festem Formparameter gezogen wird. Sagen Sie mithilfe von Aufgabe :exref:`ex_mdl-distributions-gamma-poisson-mixture`a vorher, wie das Verhältnis von Varianz zu Mittelwert mit $L$ wächst. Vergleichen Sie die Vorhersage mit Ihren Messungen.
+    1. Wiederholen Sie (a) für Abschnittslängen $L\in\{100,250,500,2000\}$. Nehmen Sie an, dass die Rate eines Wortes in einem Abschnitt das $L$-Fache einer Rate pro Wort ist, die aus einer Gamma-Verteilung mit festem Formparameter gezogen wird. Sagen Sie mithilfe von Übung :exref:`ex_mdl-distributions-gamma-poisson-mixture`a vorher, wie das Verhältnis von Varianz zu Mittelwert mit $L$ wächst. Vergleichen Sie die Vorhersage mit Ihren Messungen.
    :exlabel:`ex_mdl-distributions-word-burstiness`
 
 <!--en:b7d74877-->
-1. **Die Student-$t$-Verteilung als Skalenmischung mit Gammaverteilung.** ● Mischen wir Gauß-Verteilungen mit gammaverteilter Präzision (inverser Varianz), fällt die Dichte nach außen langsamer ab als bei jeder Gauß-Verteilung. Es ergibt sich die Student-$t$-Verteilung, die :numref:`sec_mdl-statistics` für den Mittelwert einer kleinen Stichprobe verwendet. Sei $\tau\sim\mathrm{Gamma}(\nu/2,\nu/2)$ mit der Dichte :eqref:`eq_mdl-gamma_pdf` (Formparameter und Rate jeweils $\nu/2$ für ein $\nu>0$), und sei $X\mid\tau\sim\mathcal N(\mu,1/\tau)$.
+1. **Die Student-$t$-Verteilung als Skalenmischung mit Gamma-Verteilung.** ● Mischen wir Gauß-Verteilungen mit gammaverteilter Präzision (inverser Varianz), fällt die Dichte nach außen langsamer ab als bei jeder Gauß-Verteilung. Es ergibt sich die Student-$t$-Verteilung, die in :numref:`sec_mdl-statistics` für den Mittelwert einer kleinen Stichprobe verwendet wird. Sei $\tau\sim\mathrm{Gamma}(\nu/2,\nu/2)$ mit der Dichte :eqref:`eq_mdl-gamma_pdf` (Formparameter und Rate jeweils $\nu/2$ für ein $\nu>0$), und sei $X\mid\tau\sim\mathcal N(\mu,1/\tau)$.
     1. Integrieren Sie $\tau$ aus und zeigen Sie damit, dass $X$ die folgende Dichte hat:
 
        $$p(x)=\frac{\Gamma\bigl(\frac{\nu+1}{2}\bigr)}{\sqrt{\pi\nu}\,\Gamma\bigl(\frac{\nu}{2}\bigr)}\Bigl(1+\frac{(x-\mu)^2}{\nu}\Bigr)^{-(\nu+1)/2},$$
@@ -655,7 +655,7 @@ Häufige Wahrscheinlichkeitsverteilungen: vom Münzwurf zur multivariaten Gauß-
 - **Momente aus $X = \sum_{i=1}^n X_i$:** $\mathbb{E}[X] = np$ und wegen der Unabhängigkeit $\mathrm{Var}(X) = np(1 - p)$. Wären alle $13$ Würfe Kopien eines einzigen fairen Wurfs, stiege die Varianz um den Faktor $13\times$ von $3.25$ auf $42.25$.
 
 <!--en:ea1cb172-->
-::: {.slide title="Binomialwahrscheinlichkeiten über Quotienten ohne Fakultäten berechnen"}
+::: {.slide title="Berechnung von Binomialwahrscheinlichkeiten über Quotienten ohne Fakultäten"}
 
 <!--en:bca767b1-->
 [Numerische Stabilität und Unimodalität]{.kicker}
@@ -667,7 +667,7 @@ Die Berechnung von $n!$ führt bei 64-Bit-Gleitkommazahlen für $n > 170$ zum Ü
 - **Kombinatorik und Maximum:** Bei $k$ Kopfwürfen kann jeder der $n - k$ Zahlwürfe zu Kopf werden. Jedes Ergebnis entsteht auf $k + 1$ Arten. Der Quotient übersteigt $1$ genau dann, wenn $k + 1 < (n + 1)p$ gilt. Die Binomialverteilung steigt also bis zu einem Maximum nahe $np$ an.
 
 <!--en:5b7de97d-->
-::: {.slide title="Binomialwahrscheinlichkeiten über Quotienten ohne Fakultäten berechnen (Fortsetzung)"}
+::: {.slide title="Berechnung von Binomialwahrscheinlichkeiten über Quotienten ohne Fakultäten (Fortsetzung)"}
 
 <!--en:bca767b1-2-->
 [Numerische Stabilität und Unimodalität]{.kicker}
@@ -679,7 +679,7 @@ Die Berechnung von $n!$ führt bei 64-Bit-Gleitkommazahlen für $n > 170$ zum Ü
 [Unbeschränkte Ereignisanzahl in kontinuierlicher Zeit]{.kicker}
 
 <!--en:695c476e-->
-- **Unterteilung der Zeit:** Wir teilen eine Minute in $n$ kurze Intervalle mit Ankunftswahrscheinlichkeit $p_n = \lambda/n$. Für $n \to \infty$ gilt $(1 - \lambda/n)^n \to e^{-\lambda}$ und $\binom{n}{k}n^{-k} \to 1/k!$.
+- **Unterteilung der kontinuierlichen Zeit:** Eine Minute wird in $n$ kurze Intervalle mit Ankunftswahrscheinlichkeit $p_n = \lambda/n$ unterteilt. Für $n \to \infty$ gilt $(1 - \lambda/n)^n \to e^{-\lambda}$ und $\binom{n}{k}n^{-k} \to 1/k!$.
 
 <!--en:8b94319b-->
 - **Mittelwert gleich Varianz:** Für $X \sim \mathrm{Poisson}(\lambda)$ gilt $\mathbb{E}[X] = \mathrm{Var}(X) = \lambda$.
@@ -722,7 +722,7 @@ Ein Klassifikator mit $K$ Klassen oder ein Sprachmodell verallgemeinert die Bern
 - **Multinomialverteilung ($n$ unabhängige Ziehungen):** Der Vektor der Anzahlen $\mathbf{x} = (x_1, \dots, x_K)$ mit $\sum_k x_k = n$ hat die Wahrscheinlichkeitsfunktion $\frac{n!}{x_1!\cdots x_K!}\prod_{k=1}^K p_k^{x_k}$, den Mittelwert $n\mathbf{p}$ und die Kovarianzmatrix $n(\mathrm{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top)$ (Einträge außerhalb der Diagonalen: $-np_j p_k < 0$).
 
 <!--en:b6cea9aa-->
-Wir werten die Softmax-Funktion für die Logits $\mathbf{z} = (2, 1, 0.1, -1)$ aus und überprüfen die relativen Häufigkeiten anhand von $10{,}000$ Ziehungen:
+Auswertung der Softmax-Funktion für die Logits $\mathbf{z} = (2, 1, 0.1, -1)$ und Überprüfung der relativen Häufigkeiten anhand von $10{,}000$ Ziehungen:
 
 <!--en:fa812af6-->
 ::: {.slide title="Der Poisson-Prozess und exponentialverteilte Wartezeiten"}
@@ -758,7 +758,7 @@ Wir werten die Softmax-Funktion für die Logits $\mathbf{z} = (2, 1, 0.1, -1)$ a
 - **Zeitpunkt der $k$-ten Ankunft ($T_k \sim \mathrm{Gamma}(k, \lambda)$):** Wegen $T_k > t \iff N(t) \le k - 1$ ergibt die Ableitung von $\sum_{j=0}^{k-1} e^{-\lambda t}\frac{(\lambda t)^j}{j!}$ eine Teleskopsumme. Übrig bleibt die **Gammadichte** $p(t) = \frac{\beta^\alpha t^{\alpha-1}e^{-\beta t}}{\Gamma(\alpha)}$ mit Mittelwert $\frac{\alpha}{\beta}$ und Varianz $\frac{\alpha}{\beta^2}$.
 
 <!--en:b7421a70-->
-- **Sampling mit der Inversionsmethode ($T = -\log(1 - U)/\lambda$):** Mit $1 - U$ anstelle von $U \in [0, 1)$ vermeiden wir $-\log(0) = \infty$:
+- **Sampling mit der Inversionsmethode ($T = -\log(1 - U)/\lambda$):** Die Schreibweise $1 - U$ anstelle von $U \in [0, 1)$ verhindert $-\log(0) = \infty$:
 
 <!--en:19f004aa-->
 ::: {.slide title="Die stetige Gleichverteilung"}
@@ -767,7 +767,7 @@ Wir werten die Softmax-Funktion für die Logits $\mathbf{z} = (2, 1, 0.1, -1)$ a
 [Konstante Dichte und Momente]{.kicker}
 
 <!--en:25a1fdc5-->
-- **Varianz durch Zentrieren:** Verschieben wir $[a, b]$ auf $[-c, c]$ mit $c = (b-a)/2$, ergibt sich $\mathrm{Var}(X) = \int_{-c}^c \frac{y^2}{2c}\,dy = \frac{c^2}{3} = \frac{(b-a)^2}{12}$.
+- **Varianz durch Zentrieren:** Eine Verschiebung von $[a, b]$ auf $[-c, c]$ mit $c = (b-a)/2$ liefert $\mathrm{Var}(X) = \int_{-c}^c \frac{y^2}{2c}\,dy = \frac{c^2}{3} = \frac{(b-a)^2}{12}$.
 
 <!--en:45814418-->
 - **Referenzwerte:** $U(0, 1)$ hat die Varianz $1/12$. Für $U(-\sqrt{3}, \sqrt{3})$ gelten der Mittelwert $0$ und die Einheitsvarianz $1$.
@@ -779,10 +779,10 @@ Wir werten die Softmax-Funktion für die Logits $\mathbf{z} = (2, 1, 0.1, -1)$ a
 [Herleitung nach de Moivre und Laplace]{.kicker}
 
 <!--en:74154de4-->
-Welche Form hat $\mathrm{Binomial}(n, p)$ nahe dem Mittelwert $np$? Setzen wir $q = 1 - p$ und beschreiben wir die Anzahl $k = np + x$ durch ihre Abweichung $x$ vom Mittelwert. Logarithmieren wir nun den Quotienten aufeinanderfolgender Wahrscheinlichkeiten mit der Näherung $\log(1 + \epsilon) \approx \epsilon$:
+Welche Form hat $\mathrm{Binomial}(n, p)$ nahe dem Mittelwert $np$? Mit $q = 1 - p$ und der Darstellung der Anzahl $k = np + x$ über ihre Abweichung $x$ vom Mittelwert liefert das Logarithmieren des Quotienten aufeinanderfolgender Wahrscheinlichkeiten mit $\log(1 + \epsilon) \approx \epsilon$:
 
 <!--en:35623e71-->
-- **Linear veränderliche Steigung $\implies$ parabelförmige Log-Wahrscheinlichkeit:** Bei jedem Einheitsschritt in $x$ ändert sich $\log P$ um etwa $-\frac{x}{npq}$. Summieren wir die Schritte, erhalten wir näherungsweise die Parabel $\log P(X = np + x) \approx C - \frac{x^2}{2npq}$ oder $P(X = np + x) \approx \frac{1}{\sqrt{2\pi npq}}e^{-x^2/(2npq)}$:
+- **Lineare Steigung $\implies$ parabelförmige Log-Wahrscheinlichkeit:** Da jeder Einheitsschritt in $x$ den Wert $\log P$ um etwa $-\frac{x}{npq}$ ändert, liefert die Summation der Schritte näherungsweise die Parabel $\log P(X = np + x) \approx C - \frac{x^2}{2npq}$ bzw. $P(X = np + x) \approx \frac{1}{\sqrt{2\pi npq}}e^{-x^2/(2npq)}$:
 
 <!--en:a23c295f-->
 ::: {.slide title="Normierung, Momente und quadratischer Verlust bei der Gauß-Verteilung"}
@@ -791,7 +791,7 @@ Welche Form hat $\mathrm{Binomial}(n, p)$ nahe dem Mittelwert $np$? Setzen wir $
 [Integration in Polarkoordinaten]{.kicker}
 
 <!--en:8e47c401-->
-Zur Normierung der Standardnormaldichte $\phi(y) = \frac{1}{\sqrt{2\pi}}e^{-y^2/2}$ berechnen wir $I = \int_{-\infty}^\infty e^{-x^2/2}\,dx$. Sein Quadrat ist ein Doppelintegral. Darin wechseln wir zu Polarkoordinaten $(x, y) = (r\cos\theta, r\sin\theta)$ mit $dx\,dy = r\,dr\,d\theta$:
+Zur Normierung der Standardnormaldichte $\phi(y) = \frac{1}{\sqrt{2\pi}}e^{-y^2/2}$ bestimmt man $I = \int_{-\infty}^\infty e^{-x^2/2}\,dx$ über sein Quadrat als Doppelintegral in Polarkoordinaten $(x, y) = (r\cos\theta, r\sin\theta)$ mit $dx\,dy = r\,dr\,d\theta$:
 
 <!--en:44758ccc-->
 - **Einheitsvarianz durch partielle Integration ($u = x, dv = xe^{-x^2/2}dx$):**
@@ -823,8 +823,8 @@ Zur Normierung der Standardnormaldichte $\phi(y) = \frac{1}{\sqrt{2\pi}}e^{-y^2/
 [Zufälliges Vorzeichen mal exponentialverteilte Größe]{.kicker}
 
 <!--en:4cce817e-->
-- **Konstruktion:** Multiplizieren wir ein unabhängiges, gleich wahrscheinliches Vorzeichen $S \in \{\pm 1\}$ mit einer exponentialverteilten Größe $E \sim \mathrm{Exp}(1/b)$ und verschieben das Ergebnis um $\mu$, erhalten wir $X = \mu + SE \sim \mathrm{Laplace}(\mu, b)$:
-  $$p(x) = \frac{1}{2b}\exp\!\left(-\frac{|x - \mu|}{b}\right)$$
+- **Konstruktion:** Das Produkt eines unabhängigen, gleichverteilten Vorzeichens $S \in \{\pm 1\}$ mit einer exponentialverteilten Größe $E \sim \mathrm{Exp}(1/b)$ ergibt nach Verschiebung um $\mu$ die Zufallsvariable $X = \mu + SE \sim \mathrm{Laplace}(\mu, b)$:
+$$p(x) = \frac{1}{2b}\exp\!\left(-\frac{|x - \mu|}{b}\right)$$
 
 <!--en:ec09f75f-->
 - **Momente aus $X = \mu + SE$:** Wegen $S^2 = 1$ und $\mathbb{E}[S] = 0$ gilt $\mathbb{E}[X] = \mu$ und $\mathrm{Var}(X) = \mathbb{E}[E^2] = 2b^2$.
@@ -857,11 +857,11 @@ Bei gleicher Varianz $\sigma^2 = 2b^2$ fällt die Laplace-Dichte wie $e^{-|x|/\s
   $$p(\mathbf{x}) = \frac{1}{(2\pi)^{d/2}|\boldsymbol{\Sigma}|^{1/2}}\exp\!\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)$$
 
 <!--en:b106d2f5-->
-- **Spektralzerlegung:** Schreiben wir $\boldsymbol{\Sigma} = \mathbf{V}\mathrm{diag}(\gamma_1, \dots, \gamma_d)\mathbf{V}^\top$ und drehen das Koordinatensystem auf $\mathbf{u} = \mathbf{V}^\top(\mathbf{x} - \boldsymbol{\mu})$, zerfällt die quadratische Form im Exponenten in Beiträge unabhängiger eindimensionaler Gauß-Verteilungen:
-  $$(\mathbf{x}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu}) = \sum_{i=1}^d \frac{u_i^2}{\gamma_i}$$
+- **Spektralzerlegung:** Mit $\boldsymbol{\Sigma} = \mathbf{V}\mathrm{diag}(\gamma_1, \dots, \gamma_d)\mathbf{V}^\top$ und der Drehung $\mathbf{u} = \mathbf{V}^\top(\mathbf{x} - \boldsymbol{\mu})$ zerfällt die quadratische Form im Exponenten in unabhängige eindimensionale Gauß-Verteilungen:
+$$(\mathbf{x}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu}) = \sum_{i=1}^d \frac{u_i^2}{\gamma_i}$$
 
 <!--en:32141a56-->
-- **Unser Beispiel $\boldsymbol{\Sigma} = \begin{pmatrix}2&1\\1&2\end{pmatrix}$:** Die Eigenvektoren $\mathbf{v}_{1,2} = \frac{1}{\sqrt{2}}(1, \pm 1)^\top$ haben die Eigenwerte $\gamma_1 = 3, \gamma_2 = 1$ (um $45^\circ$ gedrehte Ellipse mit Halbachsen $\propto \sqrt{3} : 1$).
+- **Fortlaufendes Beispiel $\boldsymbol{\Sigma} = \begin{pmatrix}2&1\\1&2\end{pmatrix}$:** Die Eigenvektoren $\mathbf{v}_{1,2} = \frac{1}{\sqrt{2}}(1, \pm 1)^\top$ haben die Eigenwerte $\gamma_1 = 3, \gamma_2 = 1$ (um $45^\circ$ gedrehte Ellipse mit Halbachsen $\propto \sqrt{3} : 1$).
 
 <!--en:a6967033-->
 ::: {.slide title="Lineare Abbildungen und Cholesky-Reparametrisierung"}
@@ -873,7 +873,7 @@ Bei gleicher Varianz $\sigma^2 = 2b^2$ fällt die Laplace-Dichte wie $e^{-|x|/\s
 **Proposition (Abgeschlossenheit unter affinen Abbildungen):** Ist $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ in $\mathbb{R}^d$ und hat $\mathbf{A} \in \mathbb{R}^{m \times d}$ vollen Zeilenrang $m \le d$, dann gilt
 
 <!--en:b9c84239-->
-- **Sampling mit der Cholesky-Zerlegung ($\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}^\top$):** Wir ziehen standardnormalverteiltes Rauschen $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_d)$ und setzen $\mathbf{x} = \boldsymbol{\mu} + \mathbf{L}\mathbf{z}$. Dabei ist $\mathbf{L}$ eine untere Dreiecksmatrix ($\mathbf{L}\mathbf{I}\mathbf{L}^\top = \boldsymbol{\Sigma}$). Für $\boldsymbol{\Sigma} = \begin{pmatrix}2&1\\1&2\end{pmatrix}$ gilt $\mathbf{L} = \begin{pmatrix}\sqrt{2} & 0 \\ 1/\sqrt{2} & \sqrt{3/2}\end{pmatrix}$.
+- **Sampling mit der Cholesky-Zerlegung ($\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}^\top$):** Standardnormalverteiltes Rauschen $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_d)$ ziehen und $\mathbf{x} = \boldsymbol{\mu} + \mathbf{L}\mathbf{z}$ setzen, wobei $\mathbf{L}$ eine untere Dreiecksmatrix ist ($\mathbf{L}\mathbf{I}\mathbf{L}^\top = \boldsymbol{\Sigma}$). Für $\boldsymbol{\Sigma} = \begin{pmatrix}2&1\\1&2\end{pmatrix}$ gilt $\mathbf{L} = \begin{pmatrix}\sqrt{2} & 0 \\ 1/\sqrt{2} & \sqrt{3/2}\end{pmatrix}$.
 
 <!--en:b91e9ff2-->
 - **Der Reparametrisierungstrick für Variationsautoencoder:** Da $\mathbf{x} = \boldsymbol{\mu} + \mathbf{L}\mathbf{z}$ nach $\boldsymbol{\mu}$ und $\mathbf{L}$ bei festem $\mathbf{z}$ differenzierbar ist, lassen sich Gradienten durch stochastische gaußsche Schichten zurückpropagieren.
@@ -885,26 +885,26 @@ Bei gleicher Varianz $\sigma^2 = 2b^2$ fällt die Laplace-Dichte wie $e^{-|x|/\s
 [Orthogonales Residuum und Schur-Komplement]{.kicker}
 
 <!--en:c90005d8-->
-Wir zerlegen $\mathbf{x} = (\mathbf{x}_1, \mathbf{x}_2)$ mit Mittelwert $(\boldsymbol{\mu}_1, \boldsymbol{\mu}_2)$ und Kovarianzmatrix in Blockform $\boldsymbol{\Sigma} = \begin{pmatrix}\boldsymbol{\Sigma}_{11} & \boldsymbol{\Sigma}_{12} \\ \boldsymbol{\Sigma}_{21} & \boldsymbol{\Sigma}_{22}\end{pmatrix}$. Die Regressionsmatrix $\mathbf{B} = \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}$ wählen wir so, dass das Residuum $\mathbf{r} = \mathbf{x}_1 - \mathbf{B}\mathbf{x}_2$ unkorreliert mit $\mathbf{x}_2$ ist:
+Zerlegung von $\mathbf{x} = (\mathbf{x}_1, \mathbf{x}_2)$ mit Mittelwert $(\boldsymbol{\mu}_1, \boldsymbol{\mu}_2)$ und Kovarianzmatrix in Blockform $\boldsymbol{\Sigma} = \begin{pmatrix}\boldsymbol{\Sigma}_{11} & \boldsymbol{\Sigma}_{12} \\ \boldsymbol{\Sigma}_{21} & \boldsymbol{\Sigma}_{22}\end{pmatrix}$. Mit der Regressionsmatrix $\mathbf{B} = \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}$ ist das Residuum $\mathbf{r} = \mathbf{x}_1 - \mathbf{B}\mathbf{x}_2$ unkorreliert mit $\mathbf{x}_2$:
 
 <!--en:c7847108-->
-- Wegen $\mathbf{x}_1 = \mathbf{r} + \mathbf{B}\mathbf{x}_2$ und $\mathbf{r} \perp \mathbf{x}_2$ verschiebt die Konditionierung auf $\mathbf{x}_2$ das Residuum $\mathbf{r}$ lediglich um $\mathbf{B}\mathbf{x}_2$. Wir erhalten $\mathbf{x}_1 \mid \mathbf{x}_2 \sim \mathcal{N}(\boldsymbol{\mu}_{1\mid 2}, \boldsymbol{\Sigma}_{1\mid 2})$ mit
-  $$\boldsymbol{\mu}_{1\mid 2} = \boldsymbol{\mu}_1 + \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}(\mathbf{x}_2 - \boldsymbol{\mu}_2), \qquad \boldsymbol{\Sigma}_{1\mid 2} = \boldsymbol{\Sigma}_{11} - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\boldsymbol{\Sigma}_{21}$$
+- Wegen $\mathbf{x}_1 = \mathbf{r} + \mathbf{B}\mathbf{x}_2$ und $\mathbf{r} \perp \mathbf{x}_2$ verschiebt die Konditionierung auf $\mathbf{x}_2$ das Residuum $\mathbf{r}$ lediglich um $\mathbf{B}\mathbf{x}_2$, sodass $\mathbf{x}_1 \mid \mathbf{x}_2 \sim \mathcal{N}(\boldsymbol{\mu}_{1\mid 2}, \boldsymbol{\Sigma}_{1\mid 2})$ gilt:
+$$\boldsymbol{\mu}_{1\mid 2} = \boldsymbol{\mu}_1 + \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}(\mathbf{x}_2 - \boldsymbol{\mu}_2), \qquad \boldsymbol{\Sigma}_{1\mid 2} = \boldsymbol{\Sigma}_{11} - \boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\boldsymbol{\Sigma}_{21}$$
 
 <!--en:672eaee2-->
-- **Unser Beispiel ($x_2 = 2$, $B = 1/2$):** $x_1 \mid x_2 = 2 \sim \mathcal{N}\!\left(0 + \frac{1}{2}(2),\ 2 - \frac{1^2}{2}\right) = \mathcal{N}\!\left(1,\ \frac{3}{2}\right)$:
+- **Fortlaufendes Beispiel ($x_2 = 2$, $B = 1/2$):** $x_1 \mid x_2 = 2 \sim \mathcal{N}\!\left(0 + \frac{1}{2}(2),\ 2 - \frac{1^2}{2}\right) = \mathcal{N}\!\left(1,\ \frac{3}{2}\right)$:
 
 <!--en:2af70ca3-->
 ::: {.slide title="Verständnisfragen zu Poisson-Wartezeiten, zentralem Grenzwertsatz und Konditionierung"}
 
 <!--en:929b7671-->
-[Überprüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:10d327ba-->
 Überprüfen Sie Ihre Intuition anhand dreier Rechnungen zu den behandelten Verteilungen:
 
 <!--en:7d8a7109-->
-1. **Poisson-verteilte Anzahlen und exponentialverteilte Wartezeiten:** Anfragen treffen nach einem Poisson-Prozess mit Rate $\lambda = 4$ pro Minute ein. Wie wahrscheinlich ist eine Minute ohne Anfrage ($0$ Anfragen)? Wie wahrscheinlich ist eine Wartezeit von mehr als $30$ Sekunden ($t = 0.5\text{ min}$) bis zur nächsten Anfrage?
+1. **Poisson-verteilte Anzahlen und exponentialverteilte Wartezeiten:** Anfragen treffen nach einem Poisson-Prozess mit Rate $\lambda = 4$ pro Minute ein. Wie groß ist die Wahrscheinlichkeit für eine Minute ohne Anfrage ($0$ Anfragen), und mit welcher Wahrscheinlichkeit beträgt die Wartezeit bis zur nächsten Anfrage mehr als $30$ Sekunden ($t = 0.5\text{ min}$)?
 
 <!--en:77c42351-->
 2. **Konditionierung einer bivariaten Gauß-Verteilung:** Sei $(X_1, X_2)$ gemeinsam gaußverteilt mit Mittelwert $\mathbf{0}$, Einheitsvarianzen $\Sigma_{11} = \Sigma_{22} = 1$ und Korrelation $\rho \in (-1, 1)$. Wie lautet die bedingte Verteilung $X_1 \mid X_2 = x_2$?

@@ -2,7 +2,7 @@
 # Matrixdifferentialrechnung
 
 <!--en:73790c9f-->
-In den letzten beiden Abschnitten haben wir den Verlust (loss) als Funktion skalarer Variablen betrachtet. In :numref:`sec_mdl-multivariable_calculus` haben wir seine partiellen Ableitungen zu einer Spalte zusammengefasst, dem Gradienten. In :numref:`sec_mdl-chain-rule-graphs` haben wir diese Spalte durch einen Rückwärtsdurchlauf (backward pass) im Graphen berechnet, mit einer Zahl pro Knoten. Ein neuronales Netz schreiben wir jedoch in anderer Form. Jede Schicht bildet einen Vektor auf einen Vektor ab, und ihre Gewichte bilden eine Matrix. Was ist die Ableitung eines Verlusts nach einem Vektor oder einer Matrix? Wie berechnen wir sie für eine ganze Schicht auf einmal?
+In den letzten beiden Abschnitten haben wir den Verlust als Funktion skalarer Variablen betrachtet. In :numref:`sec_mdl-multivariable_calculus` haben wir seine partiellen Ableitungen zu einer Spalte zusammengefasst, dem Gradienten. In :numref:`sec_mdl-chain-rule-graphs` haben wir diese Spalte durch einen Rückwärtsdurchlauf (backward pass) im Graphen berechnet, mit einer Zahl pro Knoten. Ein neuronales Netz schreiben wir jedoch in anderer Form. Jede Schicht bildet einen Vektor auf einen Vektor ab, und ihre Gewichte bilden eine Matrix. Was ist die Ableitung eines Verlusts nach einem Vektor oder einer Matrix? Wie berechnen wir sie für eine ganze Schicht auf einmal?
 
 <!--en:a9950bb3-->
 An einem Netz, das wir von Hand durchrechnen können, sehen wir, was wir brauchen. Betrachten wir ein Netz mit zwei Eingaben, zwei versteckten ReLU-Einheiten und einer Ausgabe:
@@ -92,7 +92,7 @@ Ein neuronales Netz ist eine Verkettung von Schichten. In einem Graphen mit skal
 ### Verkettung als Matrixprodukt
 
 <!--en:58801f19-->
-**Satz (Kettenregel).** *Ist $\mathbf f:\mathbb R^n\to\mathbb R^p$ an der Stelle $\mathbf x$ differenzierbar und ist $\mathbf g:\mathbb R^p\to\mathbb R^m$ an der Stelle $\mathbf f(\mathbf x)$ differenzierbar, so ist $\mathbf g\circ\mathbf f$ an der Stelle $\mathbf x$ differenzierbar, und es gilt*
+**Proposition (Kettenregel).** *Ist $\mathbf f:\mathbb R^n\to\mathbb R^p$ an der Stelle $\mathbf x$ differenzierbar und ist $\mathbf g:\mathbb R^p\to\mathbb R^m$ an der Stelle $\mathbf f(\mathbf x)$ differenzierbar, so ist $\mathbf g\circ\mathbf f$ an der Stelle $\mathbf x$ differenzierbar, und es gilt*
 
 <!--en:70d285b2-->
 **Beweis.** Schreiben wir $\mathbf y=\mathbf f(\mathbf x)$, $\mathbf A=\mathbf
@@ -100,7 +100,7 @@ J_{\mathbf f}(\mathbf x)$ und $\mathbf B=\mathbf J_{\mathbf g}(\mathbf y)$. Wir 
 +o(\|\boldsymbol\delta\|)$. Bezeichnen wir diese Verschiebung mit $\boldsymbol\eta=\mathbf A\boldsymbol\delta+o(\|\boldsymbol\delta\|)$ und setzen sie in $\mathbf g$ ein, so ergibt sich
 
 <!--en:f9e388d4-->
-Die zweite Gleichheit beruht auf zwei Tatsachen. Erstens bleibt ein Restglied der Ordnung $o(\|\boldsymbol\delta\|)$ nach Multiplikation mit der festen Matrix $\mathbf B$ von der Ordnung $o(\|\boldsymbol\delta\|)$. Zweitens zeigt $\|\boldsymbol\eta\|\le\|\mathbf A\|\,\|\boldsymbol\delta\|+o(\|\boldsymbol\delta\|)$, dass die Länge der Verschiebung durch ein konstantes Vielfaches von $\|\boldsymbol\delta\|$ beschränkt ist. Daher ist das Restglied $o(\|\boldsymbol\eta\|)$ aus $\mathbf g$ auch von der Ordnung $o(\|\boldsymbol\delta\|)$. Nur dieser Schritt geht über algebraische Umformungen hinaus. Der Koeffizient von $\boldsymbol\delta$ ist somit eine Matrix, die :eqref:`eq_mdl-jacobian-linearization` erfüllt. Wegen der Eindeutigkeit ist sie die Jacobi-Matrix der Verkettung: $\mathbf J_{\mathbf g\circ\mathbf f}=\mathbf B\mathbf A$. $\blacksquare$
+Die zweite Gleichheit beruht auf zwei Tatsachen. Erstens bleibt ein Restglied der Ordnung $o(\|\boldsymbol\delta\|)$ nach Multiplikation mit der festen Matrix $\mathbf B$ von der Ordnung $o(\|\boldsymbol\delta\|)$. Zweitens zeigt $\|\boldsymbol\eta\|\le\|\mathbf A\|\,\|\boldsymbol\delta\|+o(\|\boldsymbol\delta\|)$, dass die Länge der Verschiebung durch ein konstantes Vielfaches von $\|\boldsymbol\delta\|$ beschränkt ist. Daher ist das Restglied $o(\|\boldsymbol\eta\|)$ aus $\mathbf g$ auch von der Ordnung $o(\|\boldsymbol\delta\|)$. Nur dieser Schritt geht über algebraische Umformungen hinaus. Der Koeffizient von $\boldsymbol\delta$ erfüllt als Matrix folglich :eqref:`eq_mdl-jacobian-linearization`. Wegen der Eindeutigkeit ist sie die Jacobi-Matrix der Verkettung: $\mathbf J_{\mathbf g\circ\mathbf f}=\mathbf B\mathbf A$. $\blacksquare$
 
 <!--en:45fafdb2-->
 An einem einzelnen Eintrag des Produkts erkennen wir die skalare Pfadsumme wieder. Der Ausdruck $[\mathbf B\mathbf A]_{ik}=\sum_j (\partial g_i/\partial y_j)(\partial f_j/\partial x_k)$ summiert über alle Zwischenvariablen $y_j$ das Produkt der Ableitungen entlang des jeweiligen Pfads von $x_k$ nach $g_i$.
@@ -112,7 +112,7 @@ An einem einzelnen Eintrag des Produkts erkennen wir die skalare Pfadsumme wiede
 Kehren wir zu unserem Eingangsbeispiel zurück. Das Netz verkettet drei Abbildungen: die affine Transformation $\mathbf a=\mathbf W_1\mathbf x+\mathbf b$, die ReLU-Aktivierung $\mathbf h=\boldsymbol\varphi(\mathbf a)$ und die lineare Ausgabe $g=\mathbf w_2^\top\mathbf h$. Die erste Abbildung ist bereits affin, ihre Jacobi-Matrix ist daher $\mathbf W_1$. Der Bias verschiebt den Wert, ohne die Steigung zu ändern. Die ReLU-Funktion wirkt auf jeden Eintrag einzeln, mit Steigung $1$ für $a_i>0$ und $0$ für $a_i<0$. Ihre Jacobi-Matrix ist daher die Diagonalmatrix $\operatorname{diag}(\mathbf m)$, gebildet aus der *Maske* $\mathbf m$ dieser Steigungen. Die Ausgabeabbildung hat schließlich die Jacobi-Matrix $\mathbf w_2^\top$. An der Stelle $\mathbf x=(1,1)$ gilt $\mathbf a=(3,-2)$ und $\mathbf m=(1,0)$. Die Kettenregel multipliziert die drei Faktoren:
 
 <!--en:1ead6a0f-->
-Die Maske setzt den zweiten Eintrag von $\mathbf w_2^\top$ auf null, sodass die zweite Zeile von $\mathbf W_1$ die Ausgabe nie erreicht. Die Gewichte einer inaktiven Einheit tragen nichts zur Ableitung bei (:numref:`fig_mdl-cal-relu-net-jacobian`). Die resultierende Zeile $(2,4)$ entspricht der Änderung $2\delta_1+4\delta_2$ aus dem Eingangsbeispiel. Bei einer anderen Eingabe kann sich die Maske und damit die Jacobi-Matrix ändern. An der Stelle $\mathbf x=(2,-3)$ sind die Präaktivierungen beispielsweise $(-4,5)$, die Maske wechselt zu $(0,1)$ und es gilt $\mathbf J_g=(0,\ -1)\,\mathbf W_1=(-3,\ 1)$. Da die ReLU-Funktion stückweise linear ist, liefert ein Differenzenquotient entlang jeder Achse diese Einträge exakt, solange die Schrittweite klein genug ist, dass die Maske gleich bleibt (Aufgabe :exref:`ex_mdl-matrix-calculus-relu-jacobian`).
+Die Maske setzt den zweiten Eintrag von $\mathbf w_2^\top$ auf null, sodass die zweite Zeile von $\mathbf W_1$ die Ausgabe nie erreicht. Die Gewichte einer inaktiven Einheit tragen nichts zur Ableitung bei (:numref:`fig_mdl-cal-relu-net-jacobian`). Die resultierende Zeile $(2,4)$ entspricht der Änderung $2\delta_1+4\delta_2$ aus dem Eingangsbeispiel. Bei einer anderen Eingabe kann sich die Maske und damit die Jacobi-Matrix ändern. An der Stelle $\mathbf x=(2,-3)$ sind die Präaktivierungen beispielsweise $(-4,5)$, die Maske wechselt zu $(0,1)$ und es gilt $\mathbf J_g=(0,\ -1)\,\mathbf W_1=(-3,\ 1)$. Da die ReLU-Funktion stückweise linear ist, liefert ein Differenzenquotient entlang jeder Achse diese Einträge exakt, solange die Schrittweite klein genug ist, dass die Maske gleich bleibt (Übung :exref:`ex_mdl-matrix-calculus-relu-jacobian`).
 
 <!--en:e51639d5-->
 ![Die Jacobi-Matrix des 2-2-1-ReLU-Netzes an der Stelle $\mathbf x=(1,1)$ ist das Produkt dreier Matrizen. Die zweite Einheit hat die Präaktivierung $-2$ und damit den Maskeneintrag $0$. Die zweite Zeile von $\mathbf W_1$ erreicht die Ausgabe daher nie: $\mathbf J_g=\mathbf w_2^\top\operatorname{diag}(1,0)\,\mathbf W_1=(2,\ 4)$.](../img/mdl-cal-relu-net-jacobian.svg)
@@ -152,7 +152,7 @@ Zählen wir die Operationen, wird der Unterschied greifbar. Betrachten wir $\mat
 Diese beiden Reihenfolgen entsprechen zwei Richtungen durch das Netz. Die Multiplikation von links propagiert die Empfindlichkeit der Ausgabe rückwärts durch die Schichten und kostet pro Schicht ein Matrix-Vektor-Produkt. Steht am rechten Ende der Kette ein Spaltenvektor $\mathbf v$, ist die Multiplikation von rechts günstig. Sie propagiert eine einzelne Eingaberichtung vorwärts und liefert $\mathbf J\mathbf v$. Die Algorithmen, die diese beiden Reihenfolgen automatisieren, heißen automatisches Differenzieren im Rückwärtsmodus beziehungsweise im Vorwärtsmodus (:numref:`sec_mdl-matrix-calculus-autodiff`).
 
 <!--en:38e2c0b9-->
-Bei der Zählung haben wir Schichten gleicher Breite angenommen. Haben die Faktoren unterschiedliche Formen, kann eine andere Reihenfolge günstiger sein als beide durchgängigen Richtungen. Für eine Kette lässt sich die günstigste Klammerung durch dynamische Programmierung bestimmen (Aufgabe :exref:`ex_mdl-matrix-calculus-chain-order`). Für einen allgemeinen Berechnungsgraphen ist das Problem NP-vollständig :cite:`Naumann.2008`.
+Bei der Zählung haben wir Schichten gleicher Breite angenommen. Haben die Faktoren unterschiedliche Formen, kann eine andere Reihenfolge günstiger sein als beide durchgängigen Richtungen. Für eine Kette lässt sich die günstigste Klammerung durch dynamische Programmierung bestimmen (Übung :exref:`ex_mdl-matrix-calculus-chain-order`). Für einen allgemeinen Berechnungsgraphen ist das Problem NP-vollständig :cite:`Naumann.2008`.
 
 <!--en:0029658b-->
 ## Ableitungen nach Vektoren und Matrizen
@@ -205,7 +205,7 @@ Dies ist ein äußeres Produkt aus Residuum und Eingabe vom Rang eins, das autom
 In einem Netz ist eine Schicht $\mathbf Y=\mathbf F(\mathbf X)$ ein Schritt in einer langen Berechnung, die in einem skalaren Verlust $\ell$ endet. Ihre vollständige Jacobi-Matrix zu bilden kommt kaum infrage. Wenden wir eine $1000\times1000$-Gewichtsmatrix auf einen Minibatch mit $1000$ Beispielen an, so entstehen $10^6$ Ausgaben aus $10^6$ Gewichten. Die Jacobi-Matrix der Ausgaben bezüglich der Gewichte hätte also $10^{12}$ Einträge. Die Backpropagation benötigt zum Glück weit weniger. Eine Schicht muss lediglich aus dem Gradienten des Verlusts nach ihrer Ausgabe die Gradienten nach ihren Eingaben und Gewichten berechnen. Wie in :numref:`subsec_mdl-backpropagation` schreiben wir $\bar{\mathbf Y}=\nabla_{\mathbf Y}\ell$ für die adjungierte Variable zu $\mathbf Y$. Sie ist nun eine Matrix derselben Form wie $\mathbf Y$ und enthält die totale Ableitung des Verlusts nach jedem Eintrag von $\mathbf Y$.
 
 <!--en:04dfef0b-->
-**Satz (Rückwärtsregel einer Schicht).** *Sei $\mathbf Y=\mathbf F(\mathbf X)$ an der Stelle $\mathbf X$ differenzierbar und sei $\ell$ eine differenzierbare skalare Funktion von $\mathbf Y$. Dann ist die adjungierte Variable $\bar{\mathbf X}$ der Verkettung $\ell(\mathbf F(\mathbf X))$ die eindeutig bestimmte Matrix, für die gilt:*
+**Proposition (Rückwärtsregel einer Schicht).** *Sei $\mathbf Y=\mathbf F(\mathbf X)$ an der Stelle $\mathbf X$ differenzierbar und sei $\ell$ eine differenzierbare skalare Funktion von $\mathbf Y$. Dann ist die adjungierte Variable $\bar{\mathbf X}$ der Verkettung $\ell(\mathbf F(\mathbf X))$ die eindeutig bestimmte Matrix, für die gilt:*
 
 <!--en:601c1b10-->
 *Dabei ist $d\mathbf Y$ die Änderung erster Ordnung von $\mathbf F$, die durch $d\mathbf X$ entsteht.*
@@ -214,7 +214,7 @@ In einem Netz ist eine Schicht $\mathbf Y=\mathbf F(\mathbf X)$ ein Schritt in e
 **Beweis.** Nach der Kettenregel :eqref:`eq_mdl-jacobian-chain` können wir die Matrizen als Vektoren auffassen und den linearen Anteil der Verkettung berechnen, indem wir den linearen Anteil von $\ell$ auf den von $\mathbf F$ anwenden: $d\ell=\langle\bar{\mathbf Y},d\mathbf Y\rangle$. Da $d\mathbf Y$ linear in $d\mathbf X$ ist, gilt dies auch für $d\ell$. Wir können dieses Differential daher als $\langle\mathbf M,d\mathbf X\rangle$ mit einer eindeutig bestimmten Matrix $\mathbf M$ schreiben. Nach :eqref:`eq_mdl-differential-rule` gilt $\mathbf M=\bar{\mathbf X}$. $\blacksquare$
 
 <!--en:cafb61c0-->
-In der Praxis genügt zur Anwendung des Satzes die Verschiebungsregel. Für eine vektorwertige Schicht mit $d\mathbf y=\mathbf J\,d\mathbf x$ liefert sie $\langle\bar{\mathbf y},\mathbf J\,d\mathbf x\rangle=\langle\mathbf J^\top\bar{\mathbf y},d\mathbf x\rangle$, also $\bar{\mathbf x}=\mathbf J^\top\bar{\mathbf y}$. Die Rückwärtsregel einer Schicht ist somit die Transponierte ihrer Linearisierung. Die Transponierte einer linearen Abbildung heißt auch ihre Adjungierte. Daher stammt die Bezeichnung. Schreiben wir die Regel als $\bar{\mathbf x}^\top=\bar{\mathbf y}^\top\mathbf J$, erkennen wir einen Schritt der Multiplikation von links nach rechts aus :eqref:`eq_mdl-jacobian-product`. Das Produkt eines Zeilenvektors mit einer Jacobi-Matrix heißt *Vektor-Jacobi-Produkt* (vector–Jacobian product, VJP). Der Satz erlaubt uns, es für Matrixvariablen zu berechnen, ohne die Jacobi-Matrix aufzustellen.
+In der Praxis genügt zur Anwendung dieser Proposition die Verschiebungsregel. Für eine vektorwertige Schicht mit $d\mathbf y=\mathbf J\,d\mathbf x$ liefert sie $\langle\bar{\mathbf y},\mathbf J\,d\mathbf x\rangle=\langle\mathbf J^\top\bar{\mathbf y},d\mathbf x\rangle$, also $\bar{\mathbf x}=\mathbf J^\top\bar{\mathbf y}$. Die Rückwärtsregel einer Schicht ist somit die Transponierte ihrer Linearisierung. Die Transponierte einer linearen Abbildung heißt auch ihre Adjungierte. Daher stammt die Bezeichnung. Schreiben wir die Regel als $\bar{\mathbf x}^\top=\bar{\mathbf y}^\top\mathbf J$, erkennen wir einen Schritt der Multiplikation von links nach rechts aus :eqref:`eq_mdl-jacobian-product`. Das Produkt eines Zeilenvektors mit einer Jacobi-Matrix heißt *Vektor-Jacobi-Produkt* (vector–Jacobian product, VJP). Mit der Proposition berechnen wir es auch für Matrixvariablen, ohne die Jacobi-Matrix aufzustellen.
 
 <!--en:0eaf380a-->
 Die häufigste Ableitung im Deep Learning ist die eines Matrixprodukts. Je nachdem, ob wir einen Minibatch oder einen einzelnen Vektor verarbeiten, stehen die Gewichte rechts oder links von den Daten. Leiten wir beide Anordnungen zusammen her. Ein Minibatch $\mathbf X\in\mathbb R^{n\times d}$ enthält nach der Konvention des Haupttexts ein Beispiel pro Zeile. Multiplizieren wir ihn mit der Gewichtsmatrix $\mathbf W\in\mathbb R^{d\times q}$, erhalten wir $\mathbf Y=\mathbf X\mathbf W$. Die Produktregel liefert $d\mathbf Y=d\mathbf X\,\mathbf W+\mathbf X\,d\mathbf W$. Mit der Verschiebungsregel zerlegen wir das innere Produkt in einen Term pro Variable: $\langle\bar{\mathbf Y},d\mathbf X\,\mathbf W\rangle+\langle\bar{\mathbf Y},\mathbf X\,d\mathbf W\rangle
@@ -251,13 +251,13 @@ Dabei ist $\bar{\mathbf x}$ die Transponierte der zuvor gefundenen Zeile $(2,4)$
 Sehen wir uns an, wo Nullen auftreten. Die inaktive versteckte Einheit hinterlässt an drei Stellen Nullen: eine Nullzeile in $\bar{\mathbf W}_1$, eine Null in $\bar{\mathbf b}$ und eine Null in $\bar{\mathbf w}_2$ (denn mit ihrer Ausgabe $h_2=0$ wird $w_{2,2}$ multipliziert). Ein Trainingsschritt mit dieser Eingabe lässt alle vier Parameter der Einheit unverändert.
 
 <!--en:ab481cff-->
-Es fehlt noch der numerische Test, der eine falsch gesetzte Transposition bei einem quadratischen Faktor erkennt. Ein Test, der nicht fehlschlagen kann, beweist nichts. Wir wählen deshalb für jeden Faktor eine zufällige quadratische und damit fast sicher nicht symmetrische Matrix. Neben dem Ergebnis jeder korrekten Regel geben wir das eines plausiblen, aber falschen Ansatzes gleicher Form aus. Wir prüfen sowohl die quadratische Form als auch das Matrixprodukt. Für das Produkt differenzieren wir den Skalar $\langle\bar{\mathbf Y},\mathbf X\mathbf W\rangle$ für ein zufälliges $\bar{\mathbf Y}$. Nach unserem Satz über die Rückwärtsregel sind seine Gradienten nach $\mathbf X$ und $\mathbf W$ genau $\bar{\mathbf X}$ und $\bar{\mathbf W}$.
+Es fehlt noch der numerische Test, der eine falsch gesetzte Transposition bei einem quadratischen Faktor erkennt. Ein Test, der nicht fehlschlagen kann, beweist nichts. Wir wählen deshalb für jeden Faktor eine zufällige quadratische und damit fast sicher nicht symmetrische Matrix. Neben dem Ergebnis jeder korrekten Regel geben wir das eines plausiblen, aber falschen Ansatzes gleicher Form aus. Wir prüfen sowohl die quadratische Form als auch das Matrixprodukt. Für das Produkt differenzieren wir den Skalar $\langle\bar{\mathbf Y},\mathbf X\mathbf W\rangle$ für ein zufälliges $\bar{\mathbf Y}$. Nach unserer Proposition über die Rückwärtsregel sind seine Gradienten nach $\mathbf X$ und $\mathbf W$ genau $\bar{\mathbf X}$ und $\bar{\mathbf W}$.
 
 <!--en:74ac018c-->
 Die hergeleiteten Regeln liefern in der Ausgabe `True`, die falschen Ansätze `False`. Hier ist der Aufbau des Tests noch wichtiger als sein Ergebnis. Bei rechteckigen Faktoren, etwa $\mathbf X$ der Form $3\times4$ und $\mathbf W$ der Form $4\times2$, ließen sich die beiden falschen Ansätze für das Produkt gar nicht ausführen. Eine falsch gesetzte Transposition würde bereits vor dem ersten Zahlenvergleich einen Dimensionsfehler auslösen. Genau das leistet die Prüfung der Form. Bei symmetrischem $\mathbf A$ wiederum hätte der falsche Ansatz $2\mathbf A\mathbf x$ mit dem tatsächlichen Gradienten übereingestimmt und den Test bestanden. Tückisch ist der Fall eines quadratischen, nicht symmetrischen Faktors. Solche Matrizen muss ein numerischer Test daher ziehen.
 
 <!--en:d0ceddc4-->
-Die Regel für das Matrixprodukt gilt ebenso für Verluste, bei denen beide Faktoren eines Produkts unbekannt sind, etwa für den Verlust der Matrixfaktorisierung $\|\mathbf X-\mathbf U\mathbf V\|_F^2$ in Aufgabe :exref:`ex_mdl-matrix-calculus-matmul-rules`. In jedem Fall multipliziert die Rückwärtsregel die eingehende adjungierte Variable mit den Transponierten der Faktoren, mit denen die Variable im Vorwärtsdurchlauf multipliziert wurde. Beachten wir auch, welche Werte aus dem Vorwärtsdurchlauf jede Regel braucht: $\mathbf X$ und $\mathbf W$ für das Matrixprodukt, $\varphi'(\mathbf X)$ für die Aktivierung und keinen Zwischenwert für den Bias. Diese Zwischenwerte müssen für den Rückwärtsdurchlauf gespeichert bleiben. Den Speicherbedarf dafür messen wir in :numref:`sec_mdl-matrix-calculus-autodiff` direkt.
+Die Regel für das Matrixprodukt gilt ebenso für Verluste, bei denen beide Faktoren eines Produkts unbekannt sind, etwa für den Verlust der Matrixfaktorisierung $\|\mathbf X-\mathbf U\mathbf V\|_F^2$ in Übung :exref:`ex_mdl-matrix-calculus-matmul-rules`. In jedem Fall multipliziert die Rückwärtsregel die eingehende adjungierte Variable mit den Transponierten der Faktoren, mit denen die Variable im Vorwärtsdurchlauf multipliziert wurde. Beachten wir auch, welche Werte aus dem Vorwärtsdurchlauf jede Regel braucht: $\mathbf X$ und $\mathbf W$ für das Matrixprodukt, $\varphi'(\mathbf X)$ für die Aktivierung und keinen Zwischenwert für den Bias. Diese Zwischenwerte müssen für den Rückwärtsdurchlauf gespeichert bleiben. Den Speicherbedarf dafür messen wir in :numref:`sec_mdl-matrix-calculus-autodiff` direkt.
 
 <!--en:5acc5c1a-->
 ### Softmax-Funktion und Kreuzentropie
@@ -363,7 +363,7 @@ Die Jacobi-Matrix einer Abbildung $\mathbf f:\mathbb R^n\to\mathbb R^m$ ist die 
     *Nach Alan Edelman und Steven G. Johnson, [Matrixdifferentialrechnung für maschinelles Lernen und darüber hinaus, Aufgabenblatt 2](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_pset2.pdf), MIT 18.S096, IAP 2023, Aufgabe 3.*
 
 <!--en:37006531-->
-[Diskussionen](https://d2l.discourse.group/t/36857)
+[Diskussion](https://d2l.discourse.group/t/36857)
 
 <!--en:e1f80a3e-->
 Matrixdifferentialrechnung<br>**Jacobi-Matrix · Kettenregel und Multiplikationsreihenfolge · Rechnen mit Differentialen · Rückwärtsregeln für Schichten (VJPs) · Softmax-Funktion und Kreuzentropie**
@@ -420,7 +420,7 @@ Matrixdifferentialrechnung<br>**Jacobi-Matrix · Kettenregel und Multiplikations
 [Numerische Prüfung]{.kicker}
 
 <!--en:3f8fcdd9-->
-Verkleinern wir den Schritt $\boldsymbol{\delta}$ wiederholt um den Faktor zehn, so sehen wir, dass der relative Fehler der linearen Approximation $\|\mathbf{f}(\mathbf{x}_0 + \boldsymbol{\delta}) - \mathbf{f}(\mathbf{x}_0) - \mathbf{J}(\mathbf{x}_0)\boldsymbol{\delta}\| / \|\boldsymbol{\delta}\|$ linear mit $\|\boldsymbol{\delta}\|$ gegen null geht:
+Eine schrittweise Verkleinerung von $\boldsymbol{\delta}$ um jeweils den Faktor zehn bestätigt, dass der relative Fehler der linearen Approximation $\|\mathbf{f}(\mathbf{x}_0 + \boldsymbol{\delta}) - \mathbf{f}(\mathbf{x}_0) - \mathbf{J}(\mathbf{x}_0)\boldsymbol{\delta}\| / \|\boldsymbol{\delta}\|$ linear mit $\|\boldsymbol{\delta}\|$ gegen null geht:
 
 <!--en:5c404f30-->
 **Hinreichende Bedingung für eine Jacobi-Matrix:** Wie in §{sec_mdl-multivariable_calculus} genügt die Existenz partieller Ableitungen allein nicht ($2xy/(x^2+y^2)$ hat bei $\mathbf{0}$ keine Jacobi-Matrix). Sind alle partiellen Ableitungen $\partial f_i / \partial x_j$ in der Nähe von $\mathbf{x}$ **stetig**, so ist $\mathbf{f}$ an der Stelle $\mathbf{x}$ differenzierbar. Für glatte ($C^2$) Abbildungen hat der Fehler die Ordnung $O(\|\boldsymbol{\delta}\|^2)$.
@@ -462,7 +462,7 @@ Verkleinern wir den Schritt $\boldsymbol{\delta}$ wiederholt um den Faktor zehn,
 [Ein Faktor pro Schicht]{.kicker}
 
 <!--en:f631a960-->
-- **Drei verkettete Schichten in unserem 2-2-1-Netz mit $\mathrm{ReLU}$:**
+- **Drei verkettete Schichten im betrachteten 2-2-1-Netz mit $\mathrm{ReLU}$:**
   1. Die affine Schicht $\mathbf{a} = \mathbf{W}_1\mathbf{x} + \mathbf{b}$ hat die Jacobi-Matrix $\mathbf{J}_1 = \mathbf{W}_1$.
   2. Die elementweise $\mathrm{ReLU}$-Funktion $\mathbf{h} = \boldsymbol{\varphi}(\mathbf{a})$ entkoppelt die Koordinaten. Ihre Jacobi-Matrix ist daher diagonal: $\mathbf{J}_2 = \operatorname{diag}(\mathbf{m})$ mit der Indikatormaske $m_i = \mathbf{1}(a_i > 0)$.
   3. Die Ausgabeschicht $g = \mathbf{w}_2^\top \mathbf{h}$ hat die $1 \times 2$-Jacobi-Matrix $\mathbf{J}_3 = \mathbf{w}_2^\top$ in Zeilenform.
@@ -502,13 +502,13 @@ Für ein Netz mit $K$ Schichten $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \m
 [Multiplikationsreihenfolge]{.kicker}
 
 <!--en:db9d17e9-->
-- **Gleiches Produkt, verschiedene Klammerungen:** Für die Ableitung eines skalaren Verlusts $\ell$ multiplizieren wir den $1 \times h$-Zeilenvektor $\mathbf{u}^\top = \partial\ell/\partial\mathbf{h}_3$ mit $\mathbf{J}_3\mathbf{J}_2\mathbf{J}_1$ (mit $h = n = 1000$).
+- **Gleiches Produkt, verschiedene Klammerungen:** Die Ableitung eines skalaren Verlusts $\ell$ erfordert das Produkt des $1 \times h$-Zeilenvektors $\mathbf{u}^\top = \partial\ell/\partial\mathbf{h}_3$ mit $\mathbf{J}_3\mathbf{J}_2\mathbf{J}_1$ (mit $h = n = 1000$).
 
 <!--en:d649d55e-->
 - **Von links nach rechts (Rückwärtsmodus / VJP):** Bei $(((\mathbf{u}^\top \mathbf{J}_3)\mathbf{J}_2)\mathbf{J}_1)$ ist jedes Zwischenergebnis ein $1 \times h$-Zeilenvektor. Drei Matrix-Vektor-Produkte kosten $h^2 + h^2 + hn = 3 \times 10^6$ Multiplikationen.
 
 <!--en:a6cb1ef8-->
-- **Von rechts nach links (teure Matrix-Matrix-Produkte):** Berechnen wir zuerst $\mathbf{J}_2\mathbf{J}_1$ und $\mathbf{J}_3(\mathbf{J}_2\mathbf{J}_1)$, kostet das gesamte Produkt $2h^2n + hn = 2.001 \times 10^9$ Multiplikationen. Der **Mehraufwand beträgt den Faktor $667\times$ ($2h/3$)**.
+- **Von rechts nach links (teure Matrix-Matrix-Produkte):** Die Berechnung von $\mathbf{J}_2\mathbf{J}_1$ und anschließend $\mathbf{J}_3(\mathbf{J}_2\mathbf{J}_1)$ erfordert insgesamt $2h^2n + hn = 2.001 \times 10^9$ Multiplikationen. Der **Mehraufwand beträgt den Faktor $667\times$ ($2h/3$)**.
 
 <!--en:764cda10-->
 ::: {.slide title="Rechnen mit Differentialen: Eine Regel ersetzt Formeltabellen"}
@@ -517,10 +517,10 @@ Für ein Netz mit $K$ Schichten $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \m
 [Differentiale erster Ordnung]{.kicker}
 
 <!--en:324d75e8-->
-- **Schritt 1: $df$ entwickeln.** Wir nutzen die Linearität, die Produktregel für Matrizen $d(\mathbf{A}\mathbf{B}) = (d\mathbf{A})\mathbf{B} + \mathbf{A}(d\mathbf{B})$, die Transposition $d(\mathbf{A}^\top) = (d\mathbf{A})^\top$ und die elementweise Regel $d\varphi(\mathbf{X}) = \varphi'(\mathbf{X})\odot d\mathbf{X}$.
+- **Schritt 1: $df$ entwickeln:** Linearität, Produktregel für Matrizen $d(\mathbf{A}\mathbf{B}) = (d\mathbf{A})\mathbf{B} + \mathbf{A}(d\mathbf{B})$, Transposition $d(\mathbf{A}^\top) = (d\mathbf{A})^\top$ und elementweise Ableitung $d\varphi(\mathbf{X}) = \varphi'(\mathbf{X})\odot d\mathbf{X}$ anwenden.
 
 <!--en:4a59db87-->
-- **Schritt 2: In die Standardform des inneren Produkts bringen.** Wir formen zu $df = \langle \mathbf{M}, d\mathbf{X}\rangle = \operatorname{tr}(\mathbf{M}^\top d\mathbf{X})$ um und lesen $\nabla_{\mathbf{X}} f = \mathbf{M}$ ab.
+- **Schritt 2: In die Standardform des inneren Produkts bringen:** Zu $df = \langle \mathbf{M}, d\mathbf{X}\rangle = \operatorname{tr}(\mathbf{M}^\top d\mathbf{X})$ umformen und $\nabla_{\mathbf{X}} f = \mathbf{M}$ ablesen.
 
 <!--en:47121926-->
 ::: {.slide title="Die Spurregel zum Freistellen von dX"}
@@ -595,13 +595,13 @@ Für ein Netz mit $K$ Schichten $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \m
 ::: {.slide title="Transpositionsfehler bei quadratischen Matrizen im Code erkennen"}
 
 <!--en:1b718c47-->
-[Numerische Prüfung]{.kicker}
+[Numerische Überprüfung]{.kicker}
 
 <!--en:53ac6452-->
-Wir prüfen die Rückwärtsregeln für das Matrixprodukt direkt. Dazu differenzieren wir die skalare Testfunktion $s = \langle \bar{\mathbf{Y}}, \mathbf{X}\mathbf{W}\rangle$ an zufälligen **quadratischen, nicht symmetrischen** $3 \times 3$-Matrizen und vergleichen mit plausiblen Transpositionsfehlern gleicher Form:
+Direkter Test der Rückwärtsregeln für das Matrixprodukt durch Differenzieren der skalaren Testfunktion $s = \langle \bar{\mathbf{Y}}, \mathbf{X}\mathbf{W}\rangle$ an zufälligen **quadratischen, nicht symmetrischen** $3 \times 3$-Matrizen im Vergleich zu plausiblen Transpositionsfehlern gleicher Form:
 
 <!--en:16ad2ee2-->
-Für jede hergeleitete Regel erscheint `True`, für jeden plausiblen, aber falschen Ansatz (`2 A x`, `Ybar W` und `(X^T Ybar)^T`) erscheint `False`. Prüfen Sie eigene Rückwärtsregeln immer an nicht symmetrischen Matrizen.
+Für jede hergeleitete Regel erscheint `True`, für jeden plausiblen, aber falschen Ansatz (`2 A x`, `Ybar W` und `(X^T Ybar)^T`) erscheint `False`. Eigene Rückwärtsregeln stets an nicht symmetrischen Matrizen prüfen.
 
 <!--en:9df08b40-->
 ::: {.slide title="Alle Gewichtsgradienten des 2-2-1-Netzes von Hand berechnen"}
@@ -610,7 +610,7 @@ Für jede hergeleitete Regel erscheint `True`, für jeden plausiblen, aber falsc
 [Rückwärts durch alle Schichten]{.kicker}
 
 <!--en:fab30781-->
-Wenden wir die drei lokalen VJP-Regeln ausgehend von $\bar{g} = 1$ an der Stelle $\mathbf{x} = (1, 1)^\top$ rückwärts an (mit $\mathbf{a} = (3, -2)^\top$, der Maske $\mathbf{m} = (1, 0)^\top$ und $\mathbf{h} = (3, 0)^\top$), erhalten wir alle Parametergradienten des 2-2-1-Netzes:
+Die rückwärtige Anwendung der drei lokalen VJP-Regeln ab $\bar{g} = 1$ an der Stelle $\mathbf{x} = (1, 1)^\top$ (mit $\mathbf{a} = (3, -2)^\top$, Maske $\mathbf{m} = (1, 0)^\top$ und $\mathbf{h} = (3, 0)^\top$) liefert sämtliche Parametergradienten des 2-2-1-Netzes:
 
 <!--en:e6d335c1-->
 1. **Ausgabeschicht $g = \mathbf{w}_2^\top\mathbf{h}$:** $\bar{\mathbf{h}} = \bar{g}\mathbf{w}_2 = (2, -1)^\top$ und $\bar{\mathbf{w}}_2 = \bar{g}\mathbf{h} = (3, 0)^\top$.
@@ -640,7 +640,7 @@ Wenden wir die drei lokalen VJP-Regeln ausgehend von $\bar{g} = 1$ an der Stelle
 [Gradient nach den Logits]{.kicker}
 
 <!--en:4d9220bf-->
-- **Kürzen von $1/p_i$:** Multiplizieren wir $\frac{\partial\ell}{\partial p_i} = -\frac{y_i}{p_i}$ mit $\mathbf{J}_{\operatorname{softmax}} = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$, kürzt sich $p_i$ im Nenner heraus.
+- **Kürzen von $1/p_i$:** Bei der Multiplikation von $\frac{\partial\ell}{\partial p_i} = -\frac{y_i}{p_i}$ mit $\mathbf{J}_{\operatorname{softmax}} = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$ kürzt sich $p_i$ im Nenner heraus.
 
 <!--en:6eaf1fbd-->
 - **Gradient nach den Logits:** $\nabla_{\mathbf{z}}\ell = \bigl(\sum_{i=1}^C y_i\bigr)\mathbf{p} - \mathbf{y}$ vereinfacht sich zu $\mathbf{p} - \mathbf{y}$, wenn $\sum_{i=1}^C y_i = 1$.
@@ -649,7 +649,7 @@ Wenden wir die drei lokalen VJP-Regeln ausgehend von $\bar{g} = 1$ an der Stelle
 ::: {.slide title="Softmax-Spektrum prüfen und Fehler bei Two-Hot-Zielvektoren erkennen"}
 
 <!--en:f989df99-->
-[Prüfung im Code]{.kicker}
+[Überprüfung mit Code]{.kicker}
 
 <!--en:513c7091-->
 Bei den Logits $\mathbf{z} = (1, -0.5, 2)^\top$ hat die Jacobi-Matrix der Softmax-Funktion einen Eigenwert null (in Richtung $\mathbf{1}$) und zwei positive Eigenwerte. Für den unnormierten Two-Hot-Zielvektor $\mathbf{y} = (1, 1, 0)^\top$ ($\sum_i y_i = 2$) ergibt sich der Gradient $2\mathbf{p} - \mathbf{y}$ statt $\mathbf{p} - \mathbf{y}$:
@@ -670,7 +670,7 @@ Beantworten Sie die drei Fragen durch Rechnen mit Differentialen, mithilfe der V
 2. **Aufwand des VJP der Softmax-Funktion:** Bei Self-Attention über $C$ Klassen oder Token erfordert das Bilden von $\mathbf{J}_{\operatorname{softmax}} \in \mathbb{R}^{C \times C}$ und die Multiplikation mit $\mathbf{u}$ insgesamt $O(C^2)$ Operationen. Wie schnell lässt sich $\mathbf{J}_{\operatorname{softmax}}^\top\mathbf{u} = (\operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top)\mathbf{u}$ auswerten, ohne $\mathbf{J}$ zu bilden?
 
 <!--en:043b5c49-->
-3. **Parameter einer toten ReLU-Einheit:** In unserem 2-2-1-Netz mit $\mathrm{ReLU}$ hatte die versteckte Einheit 2 an der Stelle $\mathbf{x} = (1, 1)^\top$ die Präaktivierung $a_2 = -2 < 0$. Für welche Parameter der Einheit 2 war der Gradient an diesem Beispiel von null verschieden?
+3. **Parameter einer toten ReLU-Einheit:** Im 2-2-1-Netz mit $\mathrm{ReLU}$ hatte die versteckte Einheit 2 an der Stelle $\mathbf{x} = (1, 1)^\top$ die Präaktivierung $a_2 = -2 < 0$. Für welche Parameter der Einheit 2 war der Gradient an diesem Beispiel von null verschieden?
 
 <!--en:557b98b6-->
 **Lösungen:**

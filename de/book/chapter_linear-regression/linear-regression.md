@@ -14,7 +14,7 @@ Heute reicht die Regression von der klinischen Risikobewertung und der Nachfrage
 ### Merkmale und Labels
 
 <!--en:aa614115-->
-Um den Verkaufspreis eines Hauses anhand seiner Wohnfläche (in Quadratmetern) und seines Alters (in Jahren) zu schätzen, erstellen wir einen *Trainingsdatensatz* (training dataset) aus früheren Verkäufen. Jedes erfasste Haus ist ein *Beispiel* (auch *Datenpunkt*, *Stichprobenwert* oder *Instanz*). Die Größe, die wir vorhersagen möchten, hier der Preis, heißt *Label* (oder *Zielwert*). Die messbaren Eigenschaften, auf die wir die Vorhersage stützen (Wohnfläche und Alter), heißen *Merkmale* (features, auch *Kovariaten*).
+Um den Verkaufspreis eines Hauses anhand seiner Wohnfläche (in Quadratmetern) und seines Alters (in Jahren) zu schätzen, erstellen wir einen *Trainingsdatensatz* (training dataset) aus früheren Verkäufen. Jedes erfasste Haus ist ein *Beispiel* (auch *Datenpunkt*, *Stichprobenwert* oder *Instanz*). Die Größe, die wir vorhersagen möchten, hier der Preis, heißt *Label* (oder *Zielwert*). Die messbaren Eigenschaften, auf die wir die Vorhersage stützen (Wohnfläche und Alter), heißen *Merkmale* (features; auch *Kovariaten*).
 
 <!--en:09a4dd4d-->
 Unser Datensatz enthalte $n$ Beispiele. Wir nummerieren sie mit $i \in \{1, \ldots, n\}$. Dabei bezeichnet $\mathbf{x}^{(i)} = (x_1^{(i)}, x_2^{(i)})^\top \in \mathbb{R}^2$ den Merkmalsvektor des $i^{\textrm{th}}$ Hauses und $y^{(i)} \in \mathbb{R}$ seinen beobachteten Verkaufspreis. Beschreiben allgemeiner $d$ Merkmale jedes Beispiel, so gilt $\mathbf{x}^{(i)} \in \mathbb{R}^d$, und der vollständige Datensatz besteht aus den Paaren $\{(\mathbf{x}^{(1)}, y^{(1)}), \ldots, (\mathbf{x}^{(n)}, y^{(n)})\}$.
@@ -74,7 +74,7 @@ Wie finden wir $(\mathbf{w}^*, b^*)$ bei $d$ Merkmalen und $n$ Beispielen? Die l
 ### Die Normalgleichungen
 
 <!--en:336a4300-->
-Zuerst können wir den skalaren Bias $b$ in den Gewichtsvektor einbeziehen. Wir ergänzen die Entwurfsmatrix um eine Spalte, deren Einträge alle $1$ sind. Jede Eingabe wird damit zu $(\mathbf{x}^{(i)}, 1)^\top \in \mathbb{R}^{d+1}$ und der Parametervektor zu $(\mathbf{w}, b)^\top \in \mathbb{R}^{d+1}$. Gleichwertig können wir $\mathbf{X}$ und $\mathbf{y}$ um ihre Stichprobenmittelwerte zentrieren (siehe Aufgabe :exref:`ex_linear-regression-centering`). Schreiben wir $\mathbf{X}$ und $\mathbf{w}$ in dieser erweiterten Darstellung, lautet der Verlust
+Zuerst können wir den skalaren Bias $b$ in den Gewichtsvektor einbeziehen. Wir ergänzen die Entwurfsmatrix um eine Spalte, deren Einträge alle $1$ sind. Jede Eingabe wird damit zu $(\mathbf{x}^{(i)}, 1)^\top \in \mathbb{R}^{d+1}$ und der Parametervektor zu $(\mathbf{w}, b)^\top \in \mathbb{R}^{d+1}$. Gleichwertig können wir $\mathbf{X}$ und $\mathbf{y}$ um ihre Stichprobenmittelwerte zentrieren (siehe Übung :exref:`ex_linear-regression-centering`). Schreiben wir $\mathbf{X}$ und $\mathbf{w}$ in dieser erweiterten Darstellung, lautet der Verlust
 
 <!--en:767b83e5-->
 Das globale Minimum lässt sich durch quadratische Ergänzung rein algebraisch bestimmen, ganz ohne Ableitung, sofern $\mathbf{X}^\top\mathbf{X}$ invertierbar ist. Das ist genau dann der Fall, wenn die Spalten von $\mathbf{X}$ linear unabhängig sind, wofür $n \geq d$ gelten muss. Wir definieren $\hat{\mathbf{w}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$, sodass $\mathbf{X}^\top\mathbf{X}\hat{\mathbf{w}} = \mathbf{X}^\top\mathbf{y}$ gilt. Addieren und subtrahieren wir $\mathbf{X}\hat{\mathbf{w}}$ innerhalb der Norm und multiplizieren das Quadrat aus, ergibt sich
@@ -86,7 +86,7 @@ Betrachten wir den gemischten Term am Ende:
 Er verschwindet identisch für *jedes* $\mathbf{w}$. Übrig bleibt eine Summe aus zwei nichtnegativen quadrierten Normen. Der erste Term $\|\mathbf{y} - \mathbf{X}\hat{\mathbf{w}}\|_2^2$ hängt überhaupt nicht von $\mathbf{w}$ ab. Der zweite Term $\|\mathbf{X}(\hat{\mathbf{w}} - \mathbf{w})\|_2^2$ ist genau dann null, wenn $\mathbf{w} = \hat{\mathbf{w}}$ gilt, denn $\mathbf{X}$ hat vollen Spaltenrang. Somit ist $\hat{\mathbf{w}}$ der eindeutige globale Minimierer. Dieselbe Gleichung erhalten wir mit Differentialrechnung, indem wir den Gradienten $\nabla_{\mathbf{w}} L(\mathbf{w}) = -\frac{1}{n}\mathbf{X}^\top(\mathbf{y} - \mathbf{X}\mathbf{w})$ gleich null setzen. Das liefert die klassischen *Normalgleichungen* (normal equations):
 
 <!--en:c69aa201-->
-Sind die Spalten von $\mathbf{X}$ linear abhängig (etwa bei zwei redundanten Merkmalen oder wenn $d > n$), ist $\mathbf{X}^\top\mathbf{X}$ singulär. Ein Minimierer im Sinne der kleinsten Quadrate existiert weiterhin, doch unendlich viele Gewichtsvektoren erzielen denselben minimalen Verlust (Aufgabe :exref:`ex_linear-regression-singular-design-matrix`).
+Sind die Spalten von $\mathbf{X}$ linear abhängig (etwa bei zwei redundanten Merkmalen oder wenn $d > n$), ist $\mathbf{X}^\top\mathbf{X}$ singulär. Ein Minimierer im Sinne der kleinsten Quadrate existiert weiterhin, doch unendlich viele Gewichtsvektoren erzielen denselben minimalen Verlust (Übung :exref:`ex_linear-regression-singular-design-matrix`).
 
 <!--en:9b7f0e80-->
 Im Code sollten Sie $(\mathbf{X}^\top\mathbf{X})^{-1}$ fast nie explizit bilden. Spezialisierte Löser für kleinste Quadrate (`lstsq`) verwenden QR- oder Singulärwertzerlegungen, die bei ähnlichem Aufwand numerisch deutlich stabiler sind. Prüfen wir die Normalgleichungen am Geradenmodell mit drei Punkten aus :numref:`sec_calculus`. Die Eingaben sind $0, 1, 2$, die Labels $1, 1, 0$ und die erweiterten Zeilen $(1, \textrm{input})$. In $\hat{\mathbf{w}} = (w_1, w_2)^\top = (7/6, -1/2)^\top$ steht also zuerst der Achsenabschnitt, dann die Steigung. Wir prüfen außerdem, ob für den Residuenvektor $\mathbf{r} = \mathbf{X}\hat{\mathbf{w}} - \mathbf{y} = (1/6, -1/3, 1/6)^\top$ die Gleichung $\mathbf{X}^\top\mathbf{r} = \mathbf{0}$ im Rahmen der Genauigkeit von `float32` gilt:
@@ -119,7 +119,7 @@ Wenn die analytische Lösung der linearen Regression in eine Zeile passt, warum 
 Stattdessen trainieren wir fast alle Deep-Learning-Modelle iterativ mit *Gradientenabstieg* (gradient descent) und seinen stochastischen Varianten. Wie wir aus :numref:`sec_calculus` wissen, zeigt der Gradient $\nabla L(\mathbf{w}, b)$ in die Richtung des steilsten Anstiegs des Verlusts. Ein Schritt in die *entgegengesetzte* Richtung verringert ihn. Die Berechnung des vollständigen Gradienten $\nabla L(\mathbf{w}, b) = \frac{1}{n}\sum_{i=1}^n \nabla l^{(i)}(\mathbf{w}, b)$ erfordert jedoch für einen einzigen Parameterschritt einen Durchlauf über alle $n$ Trainingsbeispiele. Bei $n = 10^7$ ist der Gradientenabstieg mit dem gesamten Datensatz extrem langsam und statistisch verschwenderisch. Der mittlere Gradient von 100 zufällig ausgewählten Beispielen liefert bereits eine brauchbare Schätzung des Mittelwerts über 10 Millionen. Die Genauigkeit der Schätzung hängt vom Umfang der Stichprobe ab und nicht von der Größe des Datensatzes, aus dem sie stammt.
 
 <!--en:78262fff-->
-Der *stochastische Gradientenabstieg mit Minibatches* (minibatch stochastic gradient descent, kurz Minibatch-SGD) nutzt diese statistische Redundanz. In jedem Schritt $t$ ziehen wir einen kleinen zufälligen *Minibatch* $\mathcal{B}_t \subset \{1, \ldots, n\}$ mit $|\mathcal{B}|$ Beispielen, mitteln die Verlustgradienten nur über $\mathcal{B}_t$ und aktualisieren die Parameter mit einer positiven *Lernrate* (learning rate, auch Schrittweite) $\eta > 0$:
+Der *stochastische Gradientenabstieg mit Minibatches* (minibatch stochastic gradient descent), kurz Minibatch-SGD, nutzt diese statistische Redundanz. In jedem Schritt $t$ ziehen wir einen kleinen zufälligen *Minibatch* $\mathcal{B}_t \subset \{1, \ldots, n\}$ mit $|\mathcal{B}|$ Beispielen, mitteln die Verlustgradienten nur über $\mathcal{B}_t$ und aktualisieren die Parameter mit einer positiven *Lernrate* (learning rate; auch *Schrittweite*) $\eta > 0$:
 
 <!--en:b6a9571e-->
 Da wir $\mathcal{B}_t$ gleichverteilt aus dem Trainingsdatensatz ziehen, ist der Minibatch-Gradient ein *erwartungstreuer Schätzer* (unbiased estimator) des wahren Gradienten über den gesamten Datensatz. Sein Standardfehler nimmt wie $1/\sqrt{|\mathcal{B}|}$ ab. Für die lineare Regression mit dem quadratischen Verlust :eqref:`eq_mse` erhalten wir durch explizites Ableiten von $l^{(i)} = \frac{1}{2}(\mathbf{w}^\top\mathbf{x}^{(i)} + b - y^{(i)})^2$ die Aktualisierungsregel
@@ -209,22 +209,22 @@ Der Zusammenhang mit der Maximum-Likelihood-Schätzung liefert ein systematische
 | reellwertig, gewöhnliches Rauschen | Gauß-Verteilung | quadratischer Fehler (dieser Abschnitt) | Mittelwert von $y$ |
 
 <!--en:bb73e177-->
-| reellwertig, Ausreißer oder schwere Verteilungsränder | Laplace-Verteilung | absoluter Fehler (Aufgabe :exref:`ex_linear-regression-laplace-noise`) | Median von $y$ |
+| reellwertig, Ausreißer oder schwere Verteilungsränder | Laplace-Verteilung | absoluter Fehler (Übung :exref:`ex_linear-regression-laplace-noise`) | Median von $y$ |
 
 <!--en:58dcb058-->
-| positiv, multiplikative Schwankungen (Preise) | Gauß-Verteilung für $\log y$ | quadratischer Fehler für $\log y$ (Aufgabe :exref:`ex_linear-regression-beyond-gaussian-noise`) | Mittelwert von $\log y$ |
+| positiv, multiplikative Schwankungen (Preise) | Gauß-Verteilung für $\log y$ | quadratischer Fehler für $\log y$ (Übung :exref:`ex_linear-regression-beyond-gaussian-noise`) | Mittelwert von $\log y$ |
 
 <!--en:8dde0231-->
-| Zähldaten (Verkäufe, Ankünfte) | Poisson-Verteilung | $\nu(\mathbf{x}) - y \log \nu(\mathbf{x})$ (Aufgabe :exref:`ex_linear-regression-counting-apples`) | Mittelwert von $y$ |
+| Zähldaten (Verkäufe, Ankünfte) | Poisson-Verteilung | $\nu(\mathbf{x}) - y \log \nu(\mathbf{x})$ (Übung :exref:`ex_linear-regression-counting-apples`) | Mittelwert von $y$ |
 
 <!--en:0c768553-->
-- **Ausreißer bei schweren Verteilungsrändern (Laplace-Rauschen $\rightarrow$ $\ell_1$-Verlust):** Führen vereinzelte fehlerhafte Messungen zu extremen Ausreißern, kann ein einziger falscher Datenpunkt die angepasste Gerade zu sich ziehen, weil $(\hat{y} - y)^2$ quadratisch wächst. Modellieren wir das Rauschen stattdessen mit den schwereren, exponentiell abfallenden Rändern der Laplace-Verteilung $p(\epsilon) = \frac{1}{2\tau}\exp(-|\epsilon|/\tau)$, so ergibt sich aus der negativen Log-Likelihood der *absolute Fehler* ($\ell_1$) als Verlust $|\hat{y} - y|$ (Aufgabe :exref:`ex_linear-regression-laplace-noise`). Sein Gradient hat unabhängig vom Abstand des Ausreißers den konstanten Betrag $\pm 1$.
+- **Ausreißer bei schweren Verteilungsrändern (Laplace-Rauschen $\rightarrow$ $\ell_1$-Verlust):** Führen vereinzelte fehlerhafte Messungen zu extremen Ausreißern, kann ein einziger falscher Datenpunkt die angepasste Gerade zu sich ziehen, weil $(\hat{y} - y)^2$ quadratisch wächst. Modellieren wir das Rauschen stattdessen mit den schwereren, exponentiell abfallenden Rändern der Laplace-Verteilung $p(\epsilon) = \frac{1}{2\tau}\exp(-|\epsilon|/\tau)$, so ergibt sich aus der negativen Log-Likelihood der *absolute Fehler* ($\ell_1$) als Verlust $|\hat{y} - y|$ (Übung :exref:`ex_linear-regression-laplace-noise`). Sein Gradient hat unabhängig vom Abstand des Ausreißers den konstanten Betrag $\pm 1$.
 
 <!--en:e2e5578b-->
 - **Glattes Optimum und Robustheit gegenüber Ausreißern (Huber-Verlust):** Bei null hat $|\hat{y} - y|$ einen scharfen Knick. Die Ableitung springt dort zwischen $-1$ und $+1$. In der Praxis verwendet man daher häufig den *Huber-Verlust*. Er verbindet eine quadratische Schale für kleine Residuen ($|\hat{y} - y| \leq \delta$) mit linear ansteigenden Ästen für große Residuen ($|\hat{y} - y| > \delta$).
 
 <!--en:dc8379fd-->
-- **Zähldaten (Poisson-Rauschen):** Ist der Zielwert $y \in \{0, 1, 2, \ldots\}$ eine diskrete Anzahl, etwa die Zahl der täglich eintreffenden Kunden, führt eine Poisson-Likelihood auf eine eigene konvexe negative Log-Likelihood (Aufgabe :exref:`ex_linear-regression-counting-apples`).
+- **Zähldaten (Poisson-Rauschen):** Ist der Zielwert $y \in \{0, 1, 2, \ldots\}$ eine diskrete Anzahl, etwa die Zahl der täglich eintreffenden Kunden, führt eine Poisson-Likelihood auf eine eigene konvexe negative Log-Likelihood (Übung :exref:`ex_linear-regression-counting-apples`).
 
 <!--en:76fe0f6d-->
 ![Drei Verlustfunktionen für die Regression (rechts) und die Rauschdichten $p(\epsilon) \propto \exp(-l(\epsilon))$, denen die ersten beiden bei der Maximum-Likelihood-Schätzung entsprechen (links): quadratischer Fehler (Gauß-Verteilung) und absoluter Fehler (Laplace-Verteilung). Dazwischen liegt der Huber-Verlust. Der Ausschnitt in logarithmischer Skalierung zeigt die schwereren Ränder der Laplace-Verteilung.](../img/mdl-linreg-loss-menu.svg)
@@ -561,7 +561,7 @@ In der Sprache neuronaler Netze ist die lineare Regression ein einzelnes künstl
 ::: {.slide title="Verständnisfragen zu Orthogonalität, Schwankungen und Likelihood"}
 
 <!--en:929b7671-->
-[Wissensprüfung]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:bc0b0d8f-->
 Diese drei Fragen vor dem Aufdecken der Lösungen aus den Grundprinzipien beantworten:

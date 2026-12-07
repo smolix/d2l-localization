@@ -11,7 +11,7 @@ Bisher haben wir jedes Modell in diesem Buch mit einem festen Datensatz trainier
 Das wirft zwei Fragen auf. Welchen Entscheidungen lässt sich eine späte Belohnung zuschreiben? Und wie kann ein Agent gute Entscheidungen finden, wenn ihm niemand zeigt, welche das sind? Richard Bellman beantwortete die erste Frage in den 1950er-Jahren für den Fall, dass die Regeln bekannt sind. Er bewertete jeden Zustand anhand der noch zu erwartenden Belohnung. So zerlegte er einen langen Planungshorizont in eine Folge von Rechnungen, die jeweils nur einen Schritt vorausblicken :cite:`BellmanDPBook`. In den 1980er-Jahren lernten Andrew Barto, Richard Sutton und Chris Watkins diese Zustandswerte durch Versuch und Irrtum :cite:`Barto.Sutton.Anderson.1983,Sutton.1988,Watkins.1989`. Ronald Williams zeigte, wie sich die Entscheidungsregel, die *Strategie* (policy), direkt anhand der Belohnungen verbessern lässt, die der Agent bei seinen Versuchen erhält :cite:`Williams.1992`. Da der Agent seine Daten selbst sammelt, verändern seine Fehler auch die Daten, aus denen er als Nächstes lernt. Das erklärt, warum Nachahmung allein zu kurz greift, wenn ein Modell nie übt, eigene Fehler zu korrigieren.
 
 <!--en:18e46521-->
-Wir gehen in drei Etappen vor. Zunächst beschreiben wir Markov-Entscheidungsprozesse (Markov decision processes, MDP) formal (:numref:`sec_mdp`). Bei bekannten Regeln berechnen wir optimale Strategien exakt (:numref:`sec_valueiter`). Wir lernen Aktionswerte (action values) aus zufällig gezogenen Übergängen (:numref:`sec_qlearning`) und bestimmen den Regret der Exploration (:numref:`sec_exploration`). In der zweiten Etappe untersuchen wir, was selbst Fachleute über lange Zeithorizonte mit ihren Demonstrationen nicht zeigen (:numref:`sec_imitation`). Wir betrachten, welche Regelverfahren die kontinuierliche dynamische Programmierung bei bekannter Physik liefert. Dazu gehören der linear-quadratische Regler (linear-quadratic regulator, LQR), der iterative LQR (iLQR) und die modellprädiktive Regelung (model predictive control, MPC) mit gleitendem Horizont (:numref:`sec_optimal_control`). Zum Schluss optimieren wir Strategien direkt mit Score-Funktions-Gradienten (:numref:`sec_policygradient`) und senken deren Varianz mit Baselines und gruppenrelativen Gewichten (:numref:`sec_baselines`). Wir ersetzen Nachschlagetabellen durch neuronale Netze und geben dann einen Überblick über die Verfahren dieses und des nächsten Kapitels (:numref:`sec_deeprl`).
+Wir gehen in drei Etappen vor. Zunächst beschreiben wir Markov-Entscheidungsprozesse (Markov decision processes, MDP) formal (:numref:`sec_mdp`). Bei bekannten Regeln berechnen wir optimale Strategien exakt (:numref:`sec_valueiter`). Wir lernen Aktionswerte (action values) aus zufällig gezogenen Übergängen (:numref:`sec_qlearning`) und bestimmen den Regret der Exploration (:numref:`sec_exploration`). In der zweiten Etappe untersuchen wir, was selbst Fachleute über lange Zeithorizonte mit ihren Demonstrationen nicht zeigen (:numref:`sec_imitation`). Wir betrachten, welche Regelverfahren die kontinuierliche dynamische Programmierung bei bekannter Physik liefert. Dazu gehören der linear-quadratische Regler (linear-quadratic regulator, LQR), der iterative LQR (iLQR) und die modellprädiktive Regelung (model predictive control, MPC) mit gleitendem Horizont (:numref:`sec_optimal_control`). Zum Schluss optimieren wir Strategien direkt mit Gradienten der Score-Funktion (:numref:`sec_policygradient`) und senken deren Varianz mit Baselines und gruppenrelativen Gewichten (:numref:`sec_baselines`). Wir ersetzen Nachschlagetabellen durch neuronale Netze und geben dann einen Überblick über die Verfahren dieses und des nächsten Kapitels (:numref:`sec_deeprl`).
 
 <!--en:a2aa64c4-->
 Alle Beispiele laufen in PyTorch und JAX. Die meisten sind klein genug, um jede Schätzung mit einer exakten Lösung zu vergleichen. :numref:`chap_deep_rl` schließt daran mit Kritikern an, die durch Bootstrapping lernen, sowie mit Experience-Replay, erlernten Dynamikmodellen und festen Offline-Datensätzen. Der Teil über Sprachmodelle behandelt das präferenzbasierte Post-Training ausführlicher.
@@ -38,7 +38,7 @@ Die folgenden frei zugänglichen Materialien bieten theoretische Darstellungen, 
 - Agarwal, Jiang, Kakade und Sun geben in *Reinforcement Learning: Theory and Algorithms* :cite:`Agarwal.Jiang.Kakade.ea.2019` die Wachstumsraten der Stichprobenkomplexität an, die wir in diesem Kapitel qualitativ beschreiben.
 
 <!--en:e1e65e47-->
-- Lattimore und Szepesvári behandeln in *Bandit Algorithms* :cite:`Lattimore.Szepesvari.2020` die gesamte Theorie, die :numref:`sec_exploration` zugrunde liegt.
+- Lattimore und Szepesvári behandeln in *Bandit Algorithms* :cite:`Lattimore.Szepesvari.2020` die gesamte Theorie hinter :numref:`sec_exploration`.
 
 <!--en:e53a40b7-->
 - Zu :numref:`sec_optimal_control` finden sich Herleitungen des linear-quadratischen Reglers (LQR) bei :citet:`Kalman.1960` und :citet:`Anderson.Moore.2007`. Die differentielle dynamische Programmierung :cite:`Mayne.1966` und der iterative LQR :cite:`Li.Todorov.2004` erweitern die Riccati-Rückwärtsrekursion auf die nichtlineare Trajektorienoptimierung. :citet:`Rawlings.Mayne.Diehl.2017` behandeln die modellprädiktive Regelung mit gleitendem Horizont und Nebenbedingungen. :citet:`Tedrake.2023` behandelt unteraktuierte Roboter und Trajektorienoptimierung.
@@ -113,25 +113,25 @@ Beim überwachten Lernen steht der Datensatz fest. Bei sequenziellen Entscheidun
 - **Zeitliche Zuordnung des Erfolgs:** Welche früheren Entscheidungen waren gut, welche schlecht, wenn die Belohnung erst am Ende einer langen Aktionsfolge eintrifft?
 
 <!--en:26aa3d27-->
-- **Bellman-Prinzip (1957):** Bewerten wir jeden Zustand nach seinem erwarteten diskontierten künftigen Ertrag, so genügt für ein Problem mit Horizont $1/(1-\gamma)$ eine Folge von Vorausschaurechnungen über jeweils einen Schritt.
+- **Bellman-Prinzip (1957):** Die Bewertung jedes Zustands anhand seines erwarteten diskontierten künftigen Ertrags zerlegt ein Problem mit Horizont $1/(1-\gamma)$ in Vorausschaurechnungen über jeweils einen Schritt.
 
 <!--en:1019ab95-->
 - **Exploration ohne Lehrer:** Aktionen mit hohem Wert nutzen und zugleich Aktionen erproben, deren Wert noch unsicher ist.
 
 <!--en:84417a2a-->
-::: {.slide title="Benchmark 1: Auf glattem Eis ist der kürzeste Weg nicht mehr der beste"}
+::: {.slide title="Benchmark 1: Auf rutschigem Eis ist der kürzeste Weg nicht mehr der beste"}
 
 <!--en:4a73abd6-->
 [Benchmark für einen tabellarischen MDP]{.kicker}
 
 <!--en:a18fa7ed-->
-Unser erster durchgängiger Benchmark ist die $4 \times 4$ Felder große Umgebung `FrozenLake-v1`. Sie ist klein genug für eine Lösung bis auf Maschinengenauigkeit, doch die zufälligen Übergänge lassen einfache gierige Heuristiken scheitern:
+Als erster durchgängiger Benchmark dient die $4 \times 4$ Felder große Umgebung `FrozenLake-v1`. Sie ist klein genug für eine Lösung bis auf Maschinengenauigkeit, doch die zufälligen Übergänge lassen einfache gierige Heuristiken scheitern:
 
 <!--en:3396d493-->
-- **Übergangskern auf glattem Eis:** Bei jedem Befehl bewegt sich der Agent mit Wahrscheinlichkeit $1/3$ in die beabsichtigte Richtung. Mit Wahrscheinlichkeit $1/3$ je Seite rutscht er seitlich im rechten Winkel dazu.
+- **Übergangskern auf rutschigem Eis:** Bei jedem Befehl bewegt sich der Agent mit Wahrscheinlichkeit $1/3$ in die beabsichtigte Richtung. Mit Wahrscheinlichkeit $1/3$ je Seite rutscht er seitlich im rechten Winkel dazu.
 
 <!--en:e58ddad8-->
-- **Kürzester Weg und Optimum bei Rutschgefahr:** Ohne Rutschen ist der Weg mit 6 Zügen der kürzeste. Auf glattem Eis führt er nur in **$4.5\%$** der Episoden zum Ziel, weil der Agent in benachbarte Löcher rutscht.
+- **Kürzester Weg und Optimum bei Rutschgefahr:** Ohne Rutschen ist der Weg mit 6 Zügen der kürzeste. Auf rutschigem Eis führt er nur in **$4.5\%$** der Episoden zum Ziel, weil der Agent in benachbarte Löcher rutscht.
 
 <!--en:9e23e6ba-->
 - **Risikominimierende Regelung:** Mit der optimalen Strategie $\pi^*$ erreicht der Agent in **$73.0\%$** der Episoden das Ziel. In vier Feldern weist sie vom Ziel *weg*, um das Risiko eines Sturzes in ein Loch zu minimieren.
@@ -170,7 +170,7 @@ Unser erster durchgängiger Benchmark ist die $4 \times 4$ Felder große Umgebun
 ::: {.slide title="Verständnisfragen zur Formulierung sequenzieller Entscheidungsprobleme"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:ceb8c25b-->
 Beantworten Sie diese drei grundlegenden Fragen, bevor Sie mit §{sec_mdp} beginnen:
@@ -179,7 +179,7 @@ Beantworten Sie diese drei grundlegenden Fragen, bevor Sie mit §{sec_mdp} begin
 1. **Zuordnung des Erfolgs und Diskontierung:** Welcher Diskontierungsfaktor $\gamma$ ergibt einen effektiven Planungshorizont $1/(1-\gamma)$ von $50$ Schritten, und welches Gewicht erhält eine Belohnung, die erst nach $50$ Schritten eintrifft?
 
 <!--en:e757b251-->
-2. **Stochastische Regelung:** In FrozenLake mit glattem Eis liegt Loch 5 direkt über Feld 9. Warum wählt die optimale Strategie auf Feld 9 *unten*, obwohl der Agent bei *unten* in zwei von drei Fällen zur Seite rutscht?
+2. **Stochastische Regelung:** In FrozenLake mit rutschigem Eis liegt Loch 5 direkt über Feld 9. Warum wählt die optimale Strategie auf Feld 9 *unten*, obwohl der Agent bei *unten* in zwei von drei Fällen zur Seite rutscht?
 
 <!--en:096f282a-->
 3. **Festlegung der Belohnung:** Warum versagt bei der Rechenaufgabe mit 4 Prompts ein großzügiges Prüfprogramm, das die richtige Antwort schon als Teilzeichenkette akzeptiert?

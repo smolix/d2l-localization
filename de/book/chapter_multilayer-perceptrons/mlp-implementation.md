@@ -50,7 +50,7 @@ Bevor wir ein langes Training starten, schicken wir einen Slice mit nur 8 Bilder
 ### Training
 
 <!--en:b7ccf386-->
-Nun trainieren wir `MLPScratch` für $30$ Epochen auf Fashion-MNIST mit der Minibatchgröße $256$ und der Lernrate $\eta = 0.1$. Wir übergeben `num_gpus=1`, damit `Trainer` eine GPU nutzt, sofern eine verfügbar ist:
+Nun trainieren wir `MLPScratch` über $30$ Epochen auf Fashion-MNIST mit der Minibatchgröße $256$ und der Lernrate $\eta = 0.1$. Wir übergeben `num_gpus=1`, damit `Trainer` eine GPU nutzt, sofern eine verfügbar ist:
 
 <!--en:d52bb9d8-->
 ## Kompakte Implementierung
@@ -65,7 +65,7 @@ Mit dem `Sequential`-Container und den eingebauten linearen Schichten und ReLU-S
 ### Genauigkeit
 
 <!--en:607f56cb-->
-Trainieren wir die kompakte Implementierung `MLP` und `d2l.SoftmaxRegression` für $30$ Epochen mit denselben Einstellungen. Für jedes Modell speichern wir die mittlere Laufzeit pro Epoche in `seconds` und den Verlauf der Validierungsgenauigkeit (validation accuracy) in `curves`:
+Trainieren wir die kompakte Implementierung `MLP` und `d2l.SoftmaxRegression` über $30$ Epochen mit denselben Einstellungen. Für jedes Modell speichern wir die mittlere Laufzeit pro Epoche in `seconds` und den Verlauf der Validierungsgenauigkeit (validation accuracy) in `curves`:
 
 <!--en:b53d9f1c-->
 Wir zeichnen alle drei Verläufe der Validierungsgenauigkeit aus `curves` für die Epochen 1 bis 30. So können wir unsere eigene und die kompakte MLP-Implementierung direkt mit der Softmax-Regression als linearer Baseline vergleichen:
@@ -116,7 +116,7 @@ Diese Bilder sehen anders aus als Schablonen für ganze Kleidungsstücke. Jede v
 Unser MLP führt pro Bild 26-mal so viele Multiplikationsadditionen (multiply-adds) aus wie die Softmax-Regression. Vergleichen wir nun die tatsächlichen Laufzeiten pro Epoche:
 
 <!--en:143eead1-->
-Auf moderner Hardware, insbesondere auf einer GPU, brauchen beide Modelle pro Epoche fast gleich lange. Bei einer Breite von $h = 256$ entfällt der größte Teil der Laufzeit auf das Laden der Daten und den Zusatzaufwand durch Python oder Kernelstarts. Obwohl der Rechenaufwand für die dichten Matrizen auf das 26-Fache steigt, kostet das kaum zusätzliche Zeit. In Übung :exref:`ex_mlp-implementation-width` untersuchen Sie, ab welcher Breite die Matrixoperationen mehr Zeit beanspruchen als das Laden der Daten.
+Auf moderner Hardware, insbesondere auf einer GPU, brauchen beide Modelle pro Epoche fast gleich lange. Bei einer Breite von $h = 256$ entfällt der größte Teil der Laufzeit auf das Laden der Daten und den Zusatzaufwand durch Python oder Kernel-Starts. Obwohl der Rechenaufwand für die dichten Matrizen auf das 26-Fache steigt, kostet das kaum zusätzliche Zeit. In Übung :exref:`ex_mlp-implementation-width` untersuchen Sie, ab welcher Breite die Matrixoperationen mehr Zeit beanspruchen als das Laden der Daten.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -140,7 +140,7 @@ Vor dem Training genügt ein Vorwärtsdurchlauf mit einem kleinen Batch, um die 
     1. Trainieren Sie das Modell fünfmal. Geben Sie für jeden Lauf die Validierungsgenauigkeit und den Anteil der Validierungsbeispiele mit $t > 0$ an. Den Wert des Skalars liefert `model.hidden`. Vergleichen Sie jeden Lauf, bei dem dieser Anteil null ist, mit Ihrer Antwort auf (b).
 
 <!--en:1d66cb42-->
-1. [code] **Breite.** Trainieren Sie `MLP` wie in diesem Abschnitt für 30 Epochen mit der Lernrate 0.1. Verwenden Sie für die versteckte Schicht die Breiten $h \in \{16, 64, 256, 1024, 4096\}$ und erfassen Sie jeweils die abschließende Validierungsgenauigkeit und die Laufzeit pro Epoche.
+1. [code] **Breite.** Trainieren Sie `MLP` wie in diesem Abschnitt über 30 Epochen mit der Lernrate 0.1. Verwenden Sie für die versteckte Schicht die Breiten $h \in \{16, 64, 256, 1024, 4096\}$ und erfassen Sie jeweils die abschließende Validierungsgenauigkeit und die Laufzeit pro Epoche.
     1. Tragen Sie beide Größen gegen $h$ auf und skalieren Sie die Breitenachse logarithmisch. Ab welcher Breite ist der Zuwachs an Genauigkeit höchstens noch so groß wie die Schwankungen von Epoche zu Epoche?
     1. Die Anzahl der Multiplikationsadditionen wächst proportional zu $h$. Messen Sie die Dauer eines Durchlaufs durch die Trainingsdaten, bei dem Sie ohne Modell nur die Minibatches einlesen. Erklären Sie damit den Teil der Laufzeitkurve, der mit $h$ nicht ansteigt. Ab welcher Breite entfällt auf Ihrer Hardware der größte Teil der Laufzeit auf die Rechenoperationen?
     1. Wiederholen Sie das Training für die Breiten 64 und 1024 mit den Lernraten $\{0.03, 0.1, 0.3\}$. Hängt die beste Lernrate von der Breite ab?
@@ -159,7 +159,7 @@ Vor dem Training genügt ein Vorwärtsdurchlauf mit einem kleinen Batch, um die 
 [Diskussion](https://d2l.discourse.group/t/17985)
 
 <!--en:2f0e5344-->
-Implementierung mehrschichtiger Perzeptrons für Fashion-MNIST<br>**Parameterregistrierung · Prüfungen vor dem Training · Sequential im Framework · Genauigkeit und erlernte Merkmale**
+Implementierung mehrschichtiger Perzeptronen für Fashion-MNIST<br>**Parameterregistrierung · Prüfungen vor dem Training · Sequential im Framework · Genauigkeit und erlernte Merkmale**
 
 <!--en:7a7ea72c-->
 ::: {.slide title="Von der XOR-Lösung von Hand zu erlernten Bildmerkmalen"}
@@ -276,7 +276,7 @@ Mit dem `Sequential`-Container und den eingebauten linearen Schichten und ReLU-S
 [Standardwerte und explizite Initialisierung]{.kicker}
 
 <!--en:e393d77f-->
-- **Standardwerte:** Die vollvernetzte Schicht des Frameworks zieht die Gewichte aus einer Gleich- oder Normalverteilung. Die Anzahl der Eingänge bestimmt die Skalierung, hier mit $\sigma \approx 0.02$–$0.04$.
+- **Standardwerte:** Die vollständig verbundene Schicht des Frameworks zieht die Gewichte aus einer Gleich- oder Normalverteilung. Die Anzahl der Eingänge bestimmt die Skalierung, hier mit $\sigma \approx 0.02$–$0.04$.
 
 <!--en:753ad2cb-->
 - **Kontrollierter Vergleich:** Mit Gewichten aus $\mathcal{N}(0, 0.01^2)$ und Bias-Termen von null ergibt sich für `MLP` der gleiche Trainingsverlauf wie für `MLPScratch`.
@@ -330,7 +330,7 @@ Der Vergleich von Parameteranzahl, Multiplikationsadditionen pro Bild und gemess
 | MLP ($784 \to 256 \to 10$) | $203{,}530$ | $203{,}264$ | $\sim 87\%$ |
 
 <!--en:9487d631-->
-Warum kostet der $26\times$ so hohe Aufwand für Matrixoperationen auf einer GPU kaum zusätzliche Zeit? Bei einer Breite von $h = 256$ bestimmen das Laden der Minibatches, die Python-Schleife und die Latenz beim CUDA-Kernelstart die Laufzeit. Die Tensor Cores der GPU berechnen das Matrixprodukt $(256 \times 784) \times (784 \times 256)$ in Mikrosekunden.
+Warum kostet der $26\times$ so hohe Aufwand für Matrixoperationen auf einer GPU kaum zusätzliche Zeit? Bei einer Breite von $h = 256$ bestimmen das Laden der Minibatches, die Python-Schleife und die Latenz beim CUDA-Kernel-Start die Laufzeit. Die Tensor Cores der GPU berechnen das Matrixprodukt $(256 \times 784) \times (784 \times 256)$ in Mikrosekunden.
 
 <!--en:34a3772b-->
 ::: {.slide title="Erlernte Merkmale: Kontrastmuster"}
@@ -378,7 +378,7 @@ Fragen zur Implementierung und Diagnose eines MLP:
 3. **Skalierung um den Faktor 4:** $785 \times 1024 + 1025 \times 10 = 814{,}090$ Parameter und $784 \times 1024 + 1024 \times 10 = 813{,}056$ Multiplikationsadditionen ($4\times$ so viele wie beim MLP mit 256 Einheiten, $\sim 104\times$ so viele wie bei der Softmax-Regression)
 
 <!--en:ab75e325-->
-::: {.slide title="Zusammenfassung: Implementierung mehrschichtiger Perzeptrons"}
+::: {.slide title="Zusammenfassung: Implementierung mehrschichtiger Perzeptronen"}
 
 <!--en:c5a222f8-->
 [Das Wichtigste]{.kicker}

@@ -71,7 +71,7 @@ mit $z \sim \mathcal{N}(0, I)$ und Zuständen aus dem Replay-Puffer $\mathcal{D}
 Bei exakter Maximierung in jedem Zustand würde der Verbesserungsschritt den entropieregularisierten Wert überall erhöhen oder beibehalten.
 
 <!--en:d1c07b76-->
-**Satz.** Belohnungen und Entropien seien beschränkt. Die Familie $\Pi$ enthalte $\pi_{\textrm{old}}$ und erlaube es wie eine Tabelle, die Strategie in jedem Zustand unabhängig zu wählen. Maximiert $\pi_{\textrm{new}}(\cdot \mid s)$ den Ausdruck $\mathbb{E}_{a \sim \pi}\big[ Q^{\pi_{\textrm{old}}}(s, a) \big] + \beta H(\pi(\cdot \mid s))$ über $\Pi$ in jedem Zustand $s$, dann gilt überall $V^{\pi_{\textrm{new}}} \geq V^{\pi_{\textrm{old}}}$.
+**Proposition.** Belohnungen und Entropien seien beschränkt. Die Familie $\Pi$ enthalte $\pi_{\textrm{old}}$ und erlaube es wie eine Tabelle, die Strategie in jedem Zustand unabhängig zu wählen. Maximiert $\pi_{\textrm{new}}(\cdot \mid s)$ den Ausdruck $\mathbb{E}_{a \sim \pi}\big[ Q^{\pi_{\textrm{old}}}(s, a) \big] + \beta H(\pi(\cdot \mid s))$ über $\Pi$ in jedem Zustand $s$, dann gilt überall $V^{\pi_{\textrm{new}}} \geq V^{\pi_{\textrm{old}}}$.
 
 <!--en:df01ce48-->
 **Beweis.** Sei $H_t$ die Entropie von $\pi_{\textrm{new}}$ bei $s_t$. Wegen $\pi_{\textrm{old}} \in \Pi$ folgt aus der Optimalität bei $s_0 = s$ und anschließend aus $Q^{\pi_{\textrm{old}}}(s, a) = r(s, a) + \gamma\, \mathbb{E}[V^{\pi_{\textrm{old}}}(s_1)]$ die Ungleichung
@@ -80,7 +80,7 @@ Bei exakter Maximierung in jedem Zustand würde der Verbesserungsschritt den ent
 Wenden wir dieselbe Ungleichung auf $V^{\pi_{\textrm{old}}}(s_1)$ an, dann auf $V^{\pi_{\textrm{old}}}(s_2)$ und so weiter, insgesamt $n$-mal, so erhalten wir $V^{\pi_{\textrm{old}}}(s) \leq \mathbb{E}_{\pi_{\textrm{new}}}\big[ \sum_{t < n} \gamma^t (r_t + \beta H_t) \big] + \gamma^n\, \mathbb{E}\big[V^{\pi_{\textrm{old}}}(s_n)\big]$. Die Werte sind beschränkt. Daher verschwindet der letzte Term für $n \to \infty$ und die Summe konvergiert gegen $V^{\pi_{\textrm{new}}}(s)$. $\blacksquare$
 
 <!--en:700227f8-->
-SAC macht für jeden Verlust einen Gradientenschritt, während der Kritiker noch lernt. Der Satz beschreibt somit den exakten Algorithmus. Die Trainingsschleife führt nur eine Näherung aus. Den vollständigen Beweis geben :citet:`Haarnoja.Zhou.Abbeel.ea.2018` in Anhang B.
+SAC macht für jeden Verlust einen Gradientenschritt, während der Kritiker noch lernt. Die Proposition beschreibt somit den exakten Algorithmus. Die Trainingsschleife führt nur eine Näherung aus. Den vollständigen Beweis geben :citet:`Haarnoja.Zhou.Abbeel.ea.2018` in Anhang B.
 
 <!--en:757e46a5-->
 ## Die gestauchte Gauß-Strategie
@@ -104,13 +104,13 @@ Wir ziehen $u \sim \mathcal{N}\big(\mu_\theta(s), \sigma_\theta(s)^2\big)$ und s
 Jeder Summand korrigiert die Gauß-Log-Dichte um die Stauchung einer Koordinate. :numref:`fig_rl_squashed_density` zeigt den Effekt für einen bestimmten Mittelwert und eine bestimmte Streuung. Nahe $a = 2$ drängt die Stauchung den gesamten oberen Rand der Verteilung von $u$ in ein kurzes Aktionsintervall. Daher steigt die Dichte dort an. Ohne Korrektur fehlt diese Verdichtung und das Integral des Ausdrucks beträgt $1.13$ statt $1$.
 
 <!--en:155bcc5f-->
-![Die gestauchte Gauß-Verteilung. (a) Dichte von $u \sim \mathcal{N}(0.7, 0.8^2)$. (b) Dichte der Aktion $a = 2\tanh u$. Mit dem Jacobi-Term aus :eqref:`eq_tanh_logdet` hat die Dichte das Integral 1 und steigt nahe $a = 2$ an. Dort staucht die Transformation den oberen Rand der Verteilung von $u$ auf ein kurzes Intervall. Ohne den Term entspricht der Ausdruck der an der Stelle $\operatorname{arctanh}(a/2)$ ausgewerteten Gauß-Dichte. Ihr Integral über die Aktionen beträgt 1.13 und die Häufung fehlt.](../img/mdl-rl-squashed-density.svg)
+![Die gestauchte Gauß-Verteilung. (a) Dichte von $u \sim \mathcal{N}(0.7, 0.8^2)$. (b) Dichte der Aktion $a = 2\tanh u$. Mit dem Term der Jacobi-Determinante aus :eqref:`eq_tanh_logdet` hat die Dichte das Integral 1 und steigt nahe $a = 2$ an. Dort staucht die Transformation den oberen Rand der Verteilung von $u$ auf ein kurzes Intervall. Ohne den Term entspricht der Ausdruck der an der Stelle $\operatorname{arctanh}(a/2)$ ausgewerteten Gauß-Dichte. Ihr Integral über die Aktionen beträgt 1.13 und die Häufung fehlt.](../img/mdl-rl-squashed-density.svg)
 
 <!--en:2ace714b-->
 Der Term $\log c$ ändert den Gradienten des Akteurs nicht. Er verschiebt aber jede Log-Dichte und damit auch die ausgewiesene Entropie und den Term $\beta \log \pi$ im Ziel um $\log 2 \approx 0.69$ Nat. Wir behalten ihn bei, damit die angegebenen Entropien zur tatsächlichen Drehmomentverteilung gehören.
 
 <!--en:be13197f-->
-Als Strategienetz dient der `GaussianHead` aus :numref:`sec_deeprl`. Ein gemeinsamer *Stamm* (trunk) berechnet Merkmale. Eine lineare Schicht bildet sie auf den Mittelwert $\mu_\theta(s)$ ab. Mit `state_std=True` liefert eine zweite lineare Schicht $\log \sigma_\theta(s)$, begrenzt auf $[-5, 2]$. SAC braucht eine zustandsabhängige Streuung, weil der Entropiebonus in jedem Zustand anfällt. Beim Balancieren in aufrechter Lage braucht das Pendel eine schmale Strategie. Beim Aufschwingen kann es eine breite nutzen. Ein gemeinsames $\sigma$ kann nicht beides leisten. Für den Stamm verwenden wir zwei ReLU-Schichten mit je 64 Einheiten, genau wie bei den Kritikern weiter unten. Sie ersetzen die einzelne tanh-Schicht aus :numref:`sec_deeprl`. Veröffentlichte SAC-Implementierungen verwenden denselben Aufbau mit 256 Einheiten. In unseren Läufen greift die Begrenzung nie, denn $\log \sigma$ bleibt über etwa $-3.5$. Ohne sie bleiben die Ergebnisse gleich. Wir behalten sie zur Absicherung bei. Sie hält $\sigma$ von null fern, damit $\log\pi$ im Ziel bei schrumpfender Streuung nicht divergiert. Die Entropie der gestauchten Aktion beschränkt sie allerdings nicht. Ein Mittelwert weit im Sättigungsbereich drückt diese Entropie weiter nach unten. Gängige Implementierungen begrenzen auf $[-20, 2]$.
+Als Strategienetz dient der `GaussianHead` aus :numref:`sec_deeprl`. Ein gemeinsamer *Stamm* (trunk) berechnet Merkmale. Eine lineare Schicht bildet sie auf den Mittelwert $\mu_\theta(s)$ ab. Mit `state_std=True` liefert eine zweite lineare Schicht $\log \sigma_\theta(s)$, begrenzt auf $[-5, 2]$. SAC braucht eine zustandsabhängige Streuung, weil der Entropiebonus in jedem Zustand anfällt. Beim Balancieren in aufrechter Lage braucht das Pendel eine schmale Strategie. Beim Aufschwingen kann es eine breite nutzen. Ein gemeinsames $\sigma$ kann nicht beides leisten. Für den Stamm verwenden wir zwei ReLU-Schichten mit je 64 Einheiten, genau wie bei den Kritikern weiter unten. Sie ersetzen die einzelne tanh-Schicht aus :numref:`sec_deeprl`. Veröffentlichte SAC-Implementierungen verwenden dieselbe Form mit 256 Einheiten. In unseren Läufen greift die Begrenzung nie, denn $\log \sigma$ bleibt über etwa $-3.5$. Ohne sie bleiben die Ergebnisse gleich. Wir behalten sie zur Absicherung bei. Sie hält $\sigma$ von null fern, damit $\log\pi$ im Ziel bei schrumpfender Streuung nicht divergiert. Die Entropie der gestauchten Aktion beschränkt sie allerdings nicht. Ein Mittelwert weit im Sättigungsbereich drückt diese Entropie weiter nach unten. Gängige Implementierungen begrenzen auf $[-20, 2]$.
 
 <!--en:2f3ebfc4-->
 `SquashedGaussianPolicy` kapselt den Ausgabekopf. Für die Verlustberechnung zieht `sample` den Wert $u = \mu + \sigma z$ und gibt die gestauchte Aktion mit ihrer Log-Wahrscheinlichkeit zurück. Beide sind differenzierbar. Die Methode `log_prob_u` berechnet :eqref:`eq_tanh_logdet` aus dem vor der Stauchung gespeicherten Wert $u$. Daher kommt der Arkustangens hyperbolicus auf dem differenzierbaren Pfad nicht vor. Für die Umgebung zieht `act` eine Aktion als NumPy-Array. Für die Messungen am Ende dieses Abschnitts liefert `act_logp` eine solche Aktion zusammen mit ihrer Log-Wahrscheinlichkeit. Beide beziehen den gezogenen Wert $u$ von `_draw`. Die Methode `act_greedy` liefert den gestauchten Mittelwert $c \tanh \mu_\theta(s)$. Wir speichern die Klasse in der Bibliothek, weil wir sie im nächsten Abschnitt erneut verwenden.
@@ -119,7 +119,7 @@ Als Strategienetz dient der `GaussianHead` aus :numref:`sec_deeprl`. Ein gemeins
 `_draw`, das sich `act` und `act_logp` teilen, sowie `act_greedy` werten den Ausgabekopf über `d2l.forward_np` aus. Diese Funktion kompiliert pro Netz einen Vorwärtsdurchlauf und liest bei jedem Aufruf die aktuellen Parameter (:numref:`sec_utils`). So kann der Akteur einzelne Zustände verarbeiten, ohne den Durchlauf nach jedem Update neu zu kompilieren.
 
 <!--en:908645f6-->
-In `log_prob_u` summieren wir sowohl die Gauß-Terme als auch die Jacobi-Terme über die Aktionskoordinaten, bevor wir über den Batch mitteln. Summieren wir die einen und mitteln die anderen, stimmt das Ergebnis für die einzige Koordinate von Pendulum, ist aber für jeden höherdimensionalen Aktionsraum falsch.
+In `log_prob_u` summieren wir sowohl die Gauß-Terme als auch die Terme der Jacobi-Determinante über die Aktionskoordinaten, bevor wir über den Batch mitteln. Summieren wir die einen und mitteln die anderen, stimmt das Ergebnis für die einzige Koordinate von Pendulum, ist aber für jeden höherdimensionalen Aktionsraum falsch.
 
 <!--en:95dc4a84-->
 ### Eine numerisch stabile logarithmierte Determinante
@@ -134,7 +134,7 @@ Diese Identität gilt für jedes $u$ und kommt ohne die Subtraktion nahezu gleic
 Schon bei $u = 8$ weicht die direkte Formel leicht ab, weil float32 nur noch wenige gültige Stellen für $1 - \tanh^2 u$ hat. Sie liefert $-\infty$ ab $u = 10$. Die Absicherung vermeidet den unendlichen Wert, liegt aber bei $u = 8$ um mehr als ein Nat zu hoch. Sie bleibt bei $\log 10^{-6} = -13.8155$, sobald $u = 10$ erreicht ist, und erfasst die weitere Sättigung nicht mehr. Die ausgewiesene Entropie und der Entropieterm aus :eqref:`eq_sac_actor` sind dann falsch, während die Ertragskurve unauffällig aussieht.
 
 <!--en:6d8cd9de-->
-Die Normierung liefert eine zweite, unabhängige Prüfung der Variablentransformation. Wir werten die Dichte auf einem feinen Gitter von Aktionen aus. Dazu kehren wir die Stauchung an den Gitterpunkten um und integrieren :eqref:`eq_tanh_logdet` mit der Trapezregel, einmal mit und einmal ohne Jacobi-Term:
+Die Normierung liefert eine zweite, unabhängige Prüfung der Variablentransformation. Wir werten die Dichte auf einem feinen Gitter von Aktionen aus. Dazu kehren wir die Stauchung an den Gitterpunkten um und integrieren :eqref:`eq_tanh_logdet` mit der Trapezregel, einmal mit und einmal ohne den Term der Jacobi-Determinante:
 
 <!--en:1354c8cb-->
 Mit Korrektur ergibt das Integral der Dichte bei beiden Einstellungen $1.000000$. Ohne sie sind die Integrale $1.65$ und $1.13$. Dieser Fehler würde den Ertrag auf Pendulum kaum verändern, aber jede ausgewiesene Entropie verfälschen. Die Prüfung deckt ihn ohne Training auf. Das Gitter endet im Abstand $10^{-6}$ von den Grenzen $\pm c$, an denen $\operatorname{arctanh}$ unendlich wird. Darum verwenden wir für die Prüfung mäßig große Werte von $\sigma$.
@@ -158,13 +158,13 @@ Jeder Kritiker hat wie bei DQN eine Zielkopie $w_j^-$. Anders als in :numref:`se
 Diese *Polyak-Mittelung* (Polyak averaging) ist ein exponentiell gleitender Mittelwert mit einer Halbwertszeit von $\ln 2/\nu \approx 139$ Updates. Das Regressionsziel ändert sich also langsam, statt erst stillzustehen und dann zu springen. Nur die Kritiker haben Zielkopien. Die Aktion $\tilde{a}'$ im Ziel stammt aus der aktuellen Strategie. Das Ziel braucht keine zusätzliche Glättung dieser Aktion, weil eine stochastische Strategie durch ihre Streuung selbst über die Zielwerte mittelt. :numref:`fig_rl_sac_update` zeigt, wie die Teile eines Updates zusammenwirken.
 
 <!--en:81184639-->
-![Ein SAC-Update. Obere Zeile: Für das entropieregularisierte Ziel $y$ ziehen wir bei der aktuellen Strategie eine neue Aktion $\tilde a'$ im Zustand $s'$. Vom Minimum der beiden Zielkritiker an dieser Stelle ziehen wir $\beta \log \pi_\theta(\tilde a' \mid s')$ ab. Mittlere Zeile: Die Kritiker passen $Q_{w_j}(s, a)$ durch Regression an $y$ an. Untere Zeile: Der Akteurverlust wirkt über die Kritiker und die neu gezogene Aktion $\tilde a$ auf den Akteur (rot, pfadweiser Gradient). Die Temperatur hat einen eigenen Verlust mit derselben Log-Wahrscheinlichkeit. Der gestrichelte orangefarbene Pfeil zeigt das Polyak-Update. Nur diese Verbindung ändert die Zielkritiker.](../img/mdl-rl-sac-update.svg)
+![Ein SAC-Update. Obere Zeile: Für das entropieregularisierte Ziel $y$ werten die Zielkritiker eine neue Aktion $\tilde a'$ aus, die der aktuelle Akteur im Zustand $s'$ zieht; vom Minimum der beiden Werte wird $\beta \log \pi_\theta(\tilde a' \mid s')$ abgezogen. Mittlere Zeile: Die Kritiker passen $Q_{w_j}(s, a)$ durch Regression an $y$ an. Untere Zeile: Der Akteurverlust wirkt über die Kritiker und die neu gezogene Aktion $\tilde a$ auf den Akteur (rot, pfadweiser Gradient). Die Temperatur hat einen eigenen Verlust mit derselben Log-Wahrscheinlichkeit. Der gestrichelte orangefarbene Pfeil zeigt das Polyak-Update. Nur diese Verbindung ändert die Zielkritiker.](../img/mdl-rl-sac-update.svg)
 
 <!--en:85cdf46e-->
 ### Automatische Temperaturwahl
 
 <!--en:ab4f4804-->
-Ein festes $\beta$ legt den Umrechnungskurs zwischen Belohnung und Entropie fest. Welcher Kurs passt, hängt von der Einheit der Belohnung ab. Multiplizieren wir jede Belohnung mit $10$, hat das auf die optimale Strategie dieselbe Wirkung wie die Division von $\beta$ durch $10$ (Aufgabe :exref:`ex_sac-quadratic-critic`). Eine für eine Aufgabe abgestimmte Temperatur passt also schon dann nicht mehr, wenn wir dieselbe Aufgabe in anderen Einheiten messen. Die zweite Arbeit zu SAC :cite:`Haarnoja.Zhou.Hartikainen.ea.2018` gibt stattdessen die Entropie vor. Gesucht ist die beste Strategie, deren Entropie in den besuchten Zuständen im Mittel mindestens den Zielwert $\bar H$ erreicht,
+Ein festes $\beta$ legt den Umrechnungskurs zwischen Belohnung und Entropie fest. Welcher Kurs passt, hängt von der Einheit der Belohnung ab. Multiplizieren wir jede Belohnung mit $10$, hat das auf die optimale Strategie dieselbe Wirkung wie die Division von $\beta$ durch $10$ (Übung :exref:`ex_sac-quadratic-critic`). Eine für eine Aufgabe abgestimmte Temperatur passt also schon dann nicht mehr, wenn wir dieselbe Aufgabe in anderen Einheiten messen. Die zweite Arbeit zu SAC :cite:`Haarnoja.Zhou.Hartikainen.ea.2018` gibt stattdessen die Entropie vor. Gesucht ist die beste Strategie, deren Entropie in den besuchten Zuständen im Mittel mindestens den Zielwert $\bar H$ erreicht,
 
 <!--en:32564c77-->
 wobei $\beta$ als Lagrange-Multiplikator der Nebenbedingung dient. Üblicherweise wählt man $\bar H = -\dim \mathcal{A}$, hier also $-1$ Nat. Wir lernen den Multiplikator durch Gradientenabstieg auf
@@ -182,7 +182,7 @@ Schon die erste Arbeit zu SAC trainierte zwei Kritiker, zusammen mit einem separ
 Der Replay-Puffer aus :numref:`sec_dqn`, `d2l.ReplayBuffer`, speichert Übergänge $(s, a, r, s', \textrm{term})$ in vorab reservierten Arrays. Die Methode `add` speichert einen Übergang und überschreibt den ältesten, sobald der Puffer voll ist. Die Methode `sample` zieht gleichverteilt einen Batch und gibt ihn als `d2l.Batch` zurück. Die Aktionsspalte enthält ganze Zahlen. `ReplayBufferC` erweitert nur diese Spalte auf Vektoren von Gleitkommazahlen. Wie die Strategie speichern wir auch diese Klasse, weil wir sie im nächsten Abschnitt erneut verwenden.
 
 <!--en:a3f33be1-->
-SAC lernt Off-Policy ohne Wichtigkeitsquotienten. Das Kritikerziel :eqref:`eq_sac_target_twin` hängt nicht von der Strategie ab, die den Übergang erzeugt hat, denn wir ziehen die nächste Aktion neu. Auch für den Akteurverlust ziehen wir eigene Aktionen. Replay verändert dennoch die Zustandsverteilung, über die wir die Verluste mitteln. Die Zustände im Puffer stammen aus Besuchen früherer Strategien. Kein Quotient von Aktionswahrscheinlichkeiten korrigiert diesen Unterschied.
+SAC lernt Off-Policy ohne Wichtigkeitsgewichte. Das Kritikerziel :eqref:`eq_sac_target_twin` hängt nicht von der Strategie ab, die den Übergang erzeugt hat, denn wir ziehen die nächste Aktion neu. Auch für den Akteurverlust ziehen wir eigene Aktionen. Replay verändert dennoch die Zustandsverteilung, über die wir die Verluste mitteln. Die Zustände im Puffer stammen aus Besuchen früherer Strategien. Kein Quotient von Aktionswahrscheinlichkeiten korrigiert diesen Unterschied.
 
 <!--en:deb748b4-->
 Der Container `ActorCritic` aus :numref:`sec_deeprl` enthält eine Strategie mit einem Zustandswertnetz und dessen Optimierer. Für SAC passt er nicht, denn SAC braucht Aktionswertkritiker, deren Zielkopien und eine Temperatur. `SoftActorCritic` enthält den Akteur, je eine Liste der Kritiker und ihrer Zielkopien, $\log\beta$ sowie je einen Adam-Optimierer für den Akteur, die Kritiker und $\log\beta$. Mit `beta=None` lernen wir die Temperatur ausgehend von $\beta = 1$. Eine Zahl legt sie fest. Die Methode `beta` liefert die Temperatur als skalares Array. Die Methode `min_q` berechnet das Minimum über eine Liste von Kritikern, standardmäßig über die aktuell trainierten Kritiker. Für die abschließenden Messungen erledigt `q_np` dasselbe für NumPy-Eingaben.
@@ -245,7 +245,7 @@ Um die Wirkung der gelernten Temperatur zu untersuchen, vergleichen wir sie mit 
 Mit fester Temperatur erreicht der Ertrag die Schwelle $-200$ im selben Schrittbereich wie mit gelernter Temperatur. Keine Variante ist durchgehend früher. Die folgende Grafik zeigt die Entropieschätzungen beider Varianten im Vergleich zum Zielwert von $-1$ Nat:
 
 <!--en:abf9f08e-->
-Bei gelernter Temperatur sinkt die Entropie stetig von mehr als einem Nat auf den Zielwert. Ab etwa 15 000 Schritten bleibt sie in seiner Nähe. Bei festem $\beta = 0.2$ sinkt sie beim Erlernen des Aufschwingens auf einige Zehntel Nat unter null und steigt dann wieder. Sobald das Pendel balanciert, ist der Kritiker in der Nähe des besten Drehmoments fast flach. Streuung kostet dann wenig Wert. Bei einem in der Aktion quadratischen Kritiker mit Krümmung $h$ hat die optimale Gauß-Verteilung die Varianz $\beta/h$ (Aufgabe :exref:`ex_sac-quadratic-critic`). Ein flacherer Kritiker erlaubt also eine breitere Strategie. Nach 20 000 Schritten steigt die Entropie noch. Bei fester Temperatur hängt ihr Endwert deshalb davon ab, wann der Lauf endet. Die folgende Grafik zeigt die Temperatur beider Konfigurationen auf einer logarithmischen Skala:
+Bei gelernter Temperatur sinkt die Entropie stetig von mehr als einem Nat auf den Zielwert. Ab etwa 15 000 Schritten bleibt sie in seiner Nähe. Bei festem $\beta = 0.2$ sinkt sie beim Erlernen des Aufschwingens auf einige Zehntel Nat unter null und steigt dann wieder. Sobald das Pendel balanciert, ist der Kritiker in der Nähe des besten Drehmoments fast flach. Streuung kostet dann wenig Wert. Bei einem in der Aktion quadratischen Kritiker mit Krümmung $h$ hat die optimale Gauß-Verteilung die Varianz $\beta/h$ (Übung :exref:`ex_sac-quadratic-critic`). Ein flacherer Kritiker erlaubt also eine breitere Strategie. Nach 20 000 Schritten steigt die Entropie noch. Bei fester Temperatur hängt ihr Endwert deshalb davon ab, wann der Lauf endet. Die folgende Grafik zeigt die Temperatur beider Konfigurationen auf einer logarithmischen Skala:
 
 <!--en:a9884e84-->
 Bis etwa Schritt 10 000 fällt die gelernte Temperatur $\beta$ ausgehend von $1$ auf der logarithmischen Skala entlang einer Geraden. Solange die Entropie ihren Zielwert übersteigt, macht Adam mit jedem Update einen Schritt von etwa einer Lernrate. Die Temperatur liegt nahe $0.2$, wenn die Läufe die Schwelle $-200$ überschreiten. Das passt zur Vorhersage von $0.17$ nach 6 000 Updates. Sobald die Entropie ihren Zielwert erreicht, verlangsamt sich der Rückgang. Am Ende beträgt $\beta$ einige Hundertstel. Indem die automatische Anpassung $\beta$ bei flacher werdendem Kritiker senkt, verhindert sie das vorübergehende Absinken und den Wiederanstieg der Entropie. Wie schnell der Agent das Pendel zu regeln lernt, ändert sich dadurch nicht.
@@ -269,7 +269,7 @@ Zum Vergleich trainieren wir Agenten mit nur einem Kritiker, also ohne Minimum. 
 Mit diesem Verhältnis erreicht der einzelne Kritiker $-200$ im selben Schrittbereich wie die beiden Kritiker. Am Ertrag lassen sich die Varianten also nicht unterscheiden. Die Kalibrierung zeigt dagegen einen Unterschied:
 
 <!--en:c817f4b7-->
-In fast allen Läufen liegt das Minimum der beiden Kritiker unter dem erzielten Ertrag, in den übrigen höchstens einige Punkte darüber. Der einzelne Kritiker sagt in jedem Lauf mehr als das Minimum und in den meisten Läufen mehr als den erzielten Ertrag vorher. Über die zwanzig Läufe je Konfiguration bestätigten sich diese Richtungen. Die Größe der Abweichungen schwankte von Lauf zu Lauf um mehrere zehn Punkte. Das Minimum verhindert also die Überschätzung, die ein einzelner Kritiker hier zeigt. Es unterschätzt den Ertrag allerdings selbst. Auf Pendulum ändert sich der Ertrag in beiden Fällen nicht. Ob ein einzelner Kritiker bei mehr Updates pro Umgebungsschritt stärker überschätzt, untersuchen wir in Aufgabe :exref:`ex_sac-update-ratio`.
+In fast allen Läufen liegt das Minimum der beiden Kritiker unter dem erzielten Ertrag, in den übrigen höchstens einige Punkte darüber. Der einzelne Kritiker sagt in jedem Lauf mehr als das Minimum und in den meisten Läufen mehr als den erzielten Ertrag vorher. Über die zwanzig Läufe je Konfiguration bestätigten sich diese Richtungen. Die Größe der Abweichungen schwankte von Lauf zu Lauf um mehrere zehn Punkte. Das Minimum verhindert also die Überschätzung, die ein einzelner Kritiker hier zeigt. Es unterschätzt den Ertrag allerdings selbst. Auf Pendulum ändert sich der Ertrag in beiden Fällen nicht. Ob ein einzelner Kritiker bei mehr Updates pro Umgebungsschritt stärker überschätzt, untersuchen wir in Übung :exref:`ex_sac-update-ratio`.
 
 <!--en:229aaa71-->
 Der Agent lernt die Pendelregelung nun aus wenigen Tausend Umgebungsschritten. Mehr Updates sparen auf Kosten von Rechenaufwand weitere Umgebungsschritte. Jeder Übergang liefert dem Kritiker aber nur eine Zahl, das Ziel einer Regression. Selbst mit zehn Updates pro Schritt erforderte das Aufschwingen einige Tausend Übergänge. Wer eine Schaukel ein paarmal angeschoben hat, kann vorhersagen, wohin sie sich als Nächstes bewegt. In :numref:`sec_model_based` fragen wir, ob ein Agent die Physik des Pendels aus wenigen Hundert Übergängen lernen und damit das Aufschwingen planen kann.
@@ -278,10 +278,10 @@ Der Agent lernt die Pendelregelung nun aus wenigen Tausend Umgebungsschritten. M
 ## Zusammenfassung
 
 <!--en:3d809c0c-->
-SAC maximiert mit einem Off-Policy-Akteur-Kritiker-Verfahren die Summe aus Belohnung und gewichteter Entropie. Die entropieregularisierte Strategiebewertung addiert $-\beta \log \pi$ zum Bootstrapping-Ziel des Kritikers. Die entropieregularisierte Strategieverbesserung nähert den Akteur der Projektion von $e^{Q/\beta}$ bezüglich der umgekehrten KL-Divergenz an. Dazu verwendet sie einen pfadweisen Gradienten durch den Kritiker. Eine tanh-Stauchung hält die Aktionen im zulässigen Bereich. Für die Log-Dichte brauchen wir den Term der Variablentransformation, den wir in numerisch stabiler Form berechnen. Zwei Kritiker mit Polyak-gemittelten Kopien verhindern eine Überschätzung durch den Kritiker. Eine gelernte Temperatur hält die Entropie auf einem Zielwert, statt einen festen Umrechnungskurs zwischen Belohnung und Entropie vorzugeben. Auf Pendulum lernt SAC das Aufschwingen bei einem Update pro Schritt nach etwa fünf- bis elftausend Umgebungsschritten. Bei zehn Updates genügen etwa dreitausend. Das sind ein bis zwei Größenordnungen weniger als bei REINFORCE.
+SAC maximiert mit einem Akteur-Kritiker-Verfahren im Off-Policy-Betrieb die Summe aus Belohnung und gewichteter Entropie. Die entropieregularisierte Strategiebewertung addiert $-\beta \log \pi$ zum Bootstrapping-Ziel des Kritikers. Die entropieregularisierte Strategieverbesserung nähert den Akteur der Projektion von $e^{Q/\beta}$ bezüglich der umgekehrten KL-Divergenz an. Dazu verwendet sie einen pfadweisen Gradienten durch den Kritiker. Eine tanh-Stauchung hält die Aktionen im zulässigen Bereich. Für die Log-Dichte brauchen wir den Term der Variablentransformation, den wir in numerisch stabiler Form berechnen. Zwei Kritiker mit Polyak-gemittelten Kopien verhindern eine Überschätzung durch den Kritiker. Eine gelernte Temperatur hält die Entropie auf einem Zielwert, statt einen festen Umrechnungskurs zwischen Belohnung und Entropie vorzugeben. Auf Pendulum lernt SAC das Aufschwingen bei einem Update pro Schritt nach etwa fünf- bis elftausend Umgebungsschritten. Bei zehn Updates genügen etwa dreitausend. Das sind ein bis zwei Größenordnungen weniger als bei REINFORCE.
 
 <!--en:2294243a-->
-## Aufgaben
+## Übungen
 
 <!--en:06619925-->
 1. **Entropie im Ziel.** Durch den Term $-\beta \log \pi_\theta$ in :eqref:`eq_sac_target` berücksichtigt der Kritiker die Entropie späterer Zustände. Der Entropiebonus aus :numref:`sec_ppo` wirkt dagegen nur im Akteurverlust. Betrachten Sie einen Anfangszustand $s_0$ mit zwei Aktionen L und R, die beide die Belohnung $0$ haben. Aktion L führt in einen Zustand $s_L$ mit einer einzigen verfügbaren Aktion. Aktion R führt in einen Zustand $s_R$ mit $n$ verfügbaren Aktionen. Jede Aktion in $s_L$ und in $s_R$ liefert die Belohnung $0$ und beendet die Episode.
@@ -294,8 +294,8 @@ SAC maximiert mit einem Off-Policy-Akteur-Kritiker-Verfahren die Summe aus Beloh
 1. [code] **Quadratischer Kritiker.** Nahe seiner besten Aktion $a^\star$ sei der Kritiker quadratisch in der eindimensionalen Aktion. Es gelte $Q(s, a) = Q(s, a^\star) - \frac{h}{2} (a - a^\star)^2$ mit der Krümmung $h > 0$. Die Strategie sei die ungestauchte Gauß-Verteilung $\mathcal{N}(\mu, \sigma^2)$.
     1. Maximieren Sie $\mathbb{E}_{a \sim \pi}[Q(s, a)] + \beta H(\pi)$ bezüglich $\mu$ und $\sigma$. Zeigen Sie, dass die exponentiell umgewichtete Verteilung $e^{Q(s, \cdot)/\beta}/Z$ das Maximum annimmt. Damit ist die Projektion bezüglich der umgekehrten KL-Divergenz aus :numref:`subsec_sac-soft-improvement` für diese Familie exakt.
     1. Zeigen Sie, dass die optimale Strategie für jede Krümmung einen Wertverlust von $Q(s, a^\star) - \mathbb{E}_{a \sim \pi}[Q(s, a)] = \beta/2$ erleidet, unabhängig von $h$.
-    1. In Aufgabe :exref:`ex_regularized-identifiability`c aus :numref:`sec_regularized` haben Sie für eine einzelne Entscheidung gezeigt, dass die Skalierung der Belohnung genauso wirkt wie die Division des KL-Koeffizienten durch denselben Faktor. Zeigen Sie für einen beliebigen MDP, dass die Multiplikation jeder Belohnung mit $k > 0$ unter :eqref:`eq_maxent_objective` dieselbe optimale Strategie ergibt wie die Division von $\beta$ durch $k$. Warum muss ein festes $\beta$ neu abgestimmt werden, wenn sich die Einheit der Belohnung ändert?
-    1. Betrachten Sie den Grenzfall $\beta \to 0$. Was geschieht mit $\sigma$? Für $\beta = 0$ und $\sigma_\theta = 0$ wird der Verlust :eqref:`eq_sac_actor` zu $-Q_w\big(s, c \tanh \mu_\theta(s)\big)$, dem Verlust des deterministischen Akteurs von DDPG :cite:`Lillicrap.Hunt.Pritzel.ea.2016`. Woher muss bei einem solchen Agenten die Exploration kommen? Wie hängt dieser Grenzfall mit Aufgabe :exref:`ex_deep-rl-gaussian-score`b aus :numref:`sec_deeprl` zusammen?
+    1. In Übung :exref:`ex_regularized-identifiability`c aus :numref:`sec_regularized` haben Sie für eine einzelne Entscheidung gezeigt, dass die Skalierung der Belohnung genauso wirkt wie die Division des KL-Koeffizienten durch denselben Faktor. Zeigen Sie für einen beliebigen MDP, dass die Multiplikation jeder Belohnung mit $k > 0$ unter :eqref:`eq_maxent_objective` dieselbe optimale Strategie ergibt wie die Division von $\beta$ durch $k$. Warum muss ein festes $\beta$ neu abgestimmt werden, wenn sich die Einheit der Belohnung ändert?
+    1. Betrachten Sie den Grenzfall $\beta \to 0$. Was geschieht mit $\sigma$? Für $\beta = 0$ und $\sigma_\theta = 0$ wird der Verlust :eqref:`eq_sac_actor` zu $-Q_w\big(s, c \tanh \mu_\theta(s)\big)$, dem Verlust des deterministischen Akteurs von DDPG :cite:`Lillicrap.Hunt.Pritzel.ea.2016`. Woher muss bei einem solchen Agenten die Exploration kommen? Wie hängt dieser Grenzfall mit Übung :exref:`ex_deep-rl-gaussian-score`b aus :numref:`sec_deeprl` zusammen?
     1. Multiplizieren Sie jede Belohnung mit $10$, bevor sie in den Puffer gelangt. Geben Sie den Episodenertrag weiterhin unskaliert an. Trainieren Sie einen Lauf mit festem $\beta = 0.2$ und einen mit gelernter Temperatur. Sagen Sie anhand von Teil c vorher, wie sich die Entropie des ersten Laufs und der Endwert von $\beta$ im zweiten von den Läufen in :numref:`subsec_sac-entropy` unterscheiden. Prüfen Sie Ihre Vorhersage. :citet:`Haarnoja.Zhou.Abbeel.ea.2018` zeigen in ihrer Abbildung 3(b), wie empfindlich SAC bei fester Temperatur auf die Belohnungsskala reagiert.
    :exlabel:`ex_sac-quadratic-critic`
 
@@ -313,16 +313,16 @@ SAC maximiert mit einem Off-Policy-Akteur-Kritiker-Verfahren die Summe aus Beloh
    :exlabel:`ex_sac-squashed-entropy`
 
 <!--en:59171369-->
-1. **Off-Policy-Lernen ohne Quotienten.** Der Puffer von `train_sac` speichert jeden Übergang eines Laufs einschließlich der $1{,}000$ gleichverteilten zufälligen Aktionen der Aufwärmphase. Dagegen ziehen :eqref:`eq_sac_target` und :eqref:`eq_sac_actor` neue Aktionen aus der aktuellen Strategie.
-    1. Eine Variante von `sac_step` ersetzt $\tilde{a}'$ durch die Aktion, die die datenerhebende Strategie als Nächstes im Zustand $s'$ gewählt hat. Den Wert welcher Strategie schätzt der Kritiker dann? Was misst der Term $-\beta \log \pi_\theta(a' \mid s')$ bei einer solchen Aktion? Welcher Quotient würde das Ziel korrigieren und warum lässt er sich aus diesem Puffer nicht berechnen?
-    1. Beide Verluste mitteln über Zustände aus dem Puffer statt über Zustände aus der aktuellen Strategie. Der Satz in :numref:`subsec_sac-soft-improvement` verbessert die Strategie in jedem Zustand. Warum spielt die Gewichtung der Zustände bei exakter Maximierung für jeden einzelnen Zustand keine Rolle? Warum spielt sie für ein Akteurnetz mit beschränkter Kapazität eine Rolle?
+1. **Off-Policy-Lernen ohne Wichtigkeitsgewichte.** Der Puffer von `train_sac` speichert jeden Übergang eines Laufs einschließlich der $1{,}000$ gleichverteilten zufälligen Aktionen der Aufwärmphase. Dagegen ziehen :eqref:`eq_sac_target` und :eqref:`eq_sac_actor` neue Aktionen aus der aktuellen Strategie.
+    1. Eine Variante von `sac_step` ersetzt $\tilde{a}'$ durch die Aktion, die die datenerhebende Strategie als Nächstes im Zustand $s'$ gewählt hat. Den Wert welcher Strategie schätzt der Kritiker dann? Was misst der Term $-\beta \log \pi_\theta(a' \mid s')$ bei einer solchen Aktion? Welches Wichtigkeitsgewicht würde das Ziel korrigieren und warum lässt er sich aus diesem Puffer nicht berechnen?
+    1. Beide Verluste mitteln über Zustände aus dem Puffer statt über Zustände aus der aktuellen Strategie. Die Proposition in :numref:`subsec_sac-soft-improvement` verbessert die Strategie in jedem Zustand. Warum spielt die Gewichtung der Zustände bei exakter Maximierung für jeden einzelnen Zustand keine Rolle? Warum spielt sie für ein Akteurnetz mit beschränkter Kapazität eine Rolle?
    :exlabel:`ex_sac-off-policy-without-ratios`
 
 <!--en:e771d181-->
-1. [code] **Rückstellkraft des Jacobi-Terms.** ● Im Akteurverlust :eqref:`eq_sac_actor` enthält der Term $\beta \log \pi_\theta$ für jede Aktionskoordinate den Ausdruck $-\beta \log(1 - \tanh^2 u)$ mit $u = \mu_\theta(s) + \sigma_\theta(s) z$.
+1. [code] **Rückstellkraft der Jacobi-Determinante.** ● Im Akteurverlust :eqref:`eq_sac_actor` enthält der Term $\beta \log \pi_\theta$ für jede Aktionskoordinate den Ausdruck $-\beta \log(1 - \tanh^2 u)$ mit $u = \mu_\theta(s) + \sigma_\theta(s) z$.
     1. Zeigen Sie mit :eqref:`eq_tanh_logdet_stable`, dass dieser Term zum Gradienten des Verlusts den Ausdruck $2 \beta \tanh(u)\, \partial u / \partial \theta$ beiträgt. In welche Richtung verschiebt er $u$ und wie stark kann diese Wirkung werden?
     1. Berechnen Sie durch automatisches Differenzieren in float32 die Ableitungen nach $u$ für die stabile Formel und den abgesicherten Ausdruck `log(1 - tanh(u)**2 + 1e-6)` an den Stellen $u \in \{3, 5, 7, 10, 20\}$. Vergleichen Sie beide mit $-2 \tanh u$. Ab welchem Betrag $|u|$ verliert ein mit dem abgesicherten Ausdruck trainierter Akteur die Rückstellkraft aus Teil a?
-    1. Entfernen Sie `logdet` aus `log_prob_u`. Zeigen Sie, dass der verbleibende Entropieterm den Verlust um $-\beta/\sigma$ pro Einheit von $\sigma$ ändert und nicht von $\mu$ abhängt. Warum kann der Kritikerterm im Verlust das Wachstum von $\sigma$ nicht bremsen, sobald $u$ in Sättigung geht? Welche Entropie zeigt die Messkurve, wenn $\sigma$ die Grenze $e^2$ erreicht? Wie verhält sich dieser Wert zur Schranke aus Aufgabe :exref:`ex_sac-squashed-entropy`b?
+    1. Entfernen Sie `logdet` aus `log_prob_u`. Zeigen Sie, dass der verbleibende Entropieterm den Verlust um $-\beta/\sigma$ pro Einheit von $\sigma$ ändert und nicht von $\mu$ abhängt. Warum kann der Kritikerterm im Verlust das Wachstum von $\sigma$ nicht bremsen, sobald $u$ in Sättigung geht? Welche Entropie zeigt die Messkurve, wenn $\sigma$ die Grenze $e^2$ erreicht? Wie verhält sich dieser Wert zur Schranke aus Übung :exref:`ex_sac-squashed-entropy`b?
     1. Trainieren Sie nach dem Entfernen des Terms erneut mit einem Zufallsstartwert. Zeichnen Sie die Ertragskurve und den Entropieverlauf auf. Prüfen Sie die geänderte Dichte durch Quadratur mit `squashed_logp`. Welche der drei Messungen decken den Fehler auf?
    :exlabel:`ex_sac-jacobian-force`
 
@@ -356,7 +356,7 @@ Kontinuierliche Regelung mit DDPG, TD3 und Soft Actor-Critic<br>**Reinforcement 
 - **Warum DQN nicht direkt anwendbar ist:** Bei kontinuierlichen Drehmomenten $u \in [-2, 2]$ erfordert die Auswertung von $\max_{u'} Q_w(s', u')$ in jedem Bellman-Ziel bei jedem Schritt eine innere Optimierung.
 
 <!--en:6169a044-->
-- **Pfadweiser Akteur und Replay:** Wir übernehmen Replay-Puffer und Zielnetze von DQN und trainieren einen Akteur $\tilde{a}_\theta(s, z)$ direkt anhand der Steigung $\partial Q_w(s, a)/\partial a$. Damit sinkt der Datenbedarf auf Pendulum von $\sim 300{,}000$ auf $\sim 3{,}000$ Schritte.
+- **Pfadweiser Akteur und Replay:** Replay-Puffer und Zielnetze von DQN bleiben erhalten; ein Akteur $\tilde{a}_\theta(s, z)$ folgt direkt der Steigung $\partial Q_w(s, a)/\partial a$. Damit sinkt der Datenbedarf auf Pendulum von $\sim 300{,}000$ auf $\sim 3{,}000$ Schritte.
 
 <!--en:df56e321-->
 ::: {.slide title="Von DDPG und TD3 zu Soft Actor-Critic (SAC)"}
@@ -392,7 +392,7 @@ Kontinuierliche Regelung mit DDPG, TD3 und Soft Actor-Critic<br>**Reinforcement 
 [Rechenbeispiel]{.kicker}
 
 <!--en:2ce78d51-->
-Betrachten wir einen Zustand mit zwei Aktionen, den Werten $Q = (1, 0)$ und der Temperatur $\beta = 0.5$. Nach §{sec_regularized} ist das exponentiell umgewichtete Optimum $\pi^\star \propto e^{Q/\beta} = (e^2, 1)/(e^2 + 1) = (0.88, 0.12)$ mit dem entropieregularisierten Wert $\beta \log(e^2 + 1) = 1.063$:
+Gegeben sei ein Zustand mit zwei Aktionen, den Werten $Q = (1, 0)$ und der Temperatur $\beta = 0.5$. Nach §{sec_regularized} ist das exponentiell umgewichtete Optimum $\pi^\star \propto e^{Q/\beta} = (e^2, 1)/(e^2 + 1) = (0.88, 0.12)$ mit dem entropieregularisierten Wert $\beta \log(e^2 + 1) = 1.063$:
 
 <!--en:ddd39126-->
 **Varianz null bei $\pi^\star$:** Im exponentiell umgewichteten Optimum $\pi^\star(a) = e^{Q(a)/\beta}/Z$ hat der Klammerausdruck $Q(a) - \beta \log \pi^\star(a) = \beta \log Z = 1.063$ **für jede Aktion $a$ exakt denselben Wert**.
@@ -404,7 +404,7 @@ Betrachten wir einen Zustand mit zwei Aktionen, den Werten $Q = (1, 0)$ und der 
 [Entropieregularisierte Strategiebewertung]{.kicker}
 
 <!--en:b94e2eb0-->
-- **Keine Wichtigkeitsquotienten nötig:** Der Übergang $(s, a, r, s')$ stammt aus dem Replay-Puffer. Für die Fortsetzung ziehen wir $\tilde{a}' \sim \pi_\theta(\cdot \mid s')$ *neu* aus der aktuellen Strategie.
+- **Keine Wichtigkeitsgewichte nötig:** Der Übergang $(s, a, r, s')$ stammt aus dem Replay-Puffer, während die Fortsetzung $\tilde{a}' \sim \pi_\theta(\cdot \mid s')$ *neu* aus der aktuellen Strategie gezogen wird.
 
 <!--en:5cce934f-->
 - **Garantierte Kontraktion:** Die exakte entropieregularisierte Strategiebewertung ist bei beschränkten Belohnungen und Entropien eine $\gamma$-Kontraktion.
@@ -422,7 +422,7 @@ In jedem Zustand $s$ entspricht die Maximierung von $\mathbb{E}_{a \sim \pi}[Q_w
 - **Konzentration auf einen Modus:** Hat $Q_w(s, \cdot)$ zwei getrennte Gipfel, bestraft die Minimierung der umgekehrten KL-Divergenz $D_{\textrm{KL}}(\pi_\theta \Vert e^{Q/\beta}/Z)$ Wahrscheinlichkeitsmasse im Tal dazwischen. Eine unimodale Strategie konzentriert sich daher auf einen Gipfel.
 
 <!--en:52946d31-->
-- **Reparametrisierung (pfadweiser Gradient):** Schreiben wir $\tilde{a}_\theta(s, z) = c \tanh\big(\mu_\theta(s) + \sigma_\theta(s) z\big)$, so fließt $\nabla_\theta L_\pi(\theta)$ über die Kettenregel direkt durch $\partial Q_w(s, a) / \partial a$.
+- **Reparametrisierung (pfadweiser Gradient):** Mit $\tilde{a}_\theta(s, z) = c \tanh\big(\mu_\theta(s) + \sigma_\theta(s) z\big)$ fließt $\nabla_\theta L_\pi(\theta)$ über die Kettenregel direkt durch $\partial Q_w(s, a) / \partial a$.
 
 <!--en:a9e3f451-->
 - **Satz zur entropieregularisierten Strategieverbesserung:** Verbessert die Projektion bezüglich der umgekehrten KL-Divergenz in jedem Zustand die Strategie $\pi_{\textrm{old}}$, dann gilt $V^{\pi_{\textrm{new}}}(s) \ge V^{\pi_{\textrm{old}}}(s)$ für alle Zustände $s$.
@@ -437,7 +437,7 @@ In jedem Zustand $s$ entspricht die Maximierung von $\mathbb{E}_{a \sim \pi}[Q_w
 - **Warum hartes Clipping versagt:** Für $|u| > c$ verschwindet wegen $\frac{d}{du}\textrm{clip}(u, -c, c) = 0$ der pfadweise Akteurgradient. Die bei $\pm c$ angehäufte Masse aus den Verteilungsrändern lässt dort keine kontinuierliche Log-Dichte $\log \pi(a \mid s)$ zu.
 
 <!--en:35b3cbdc-->
-- **Glatt gestauchte Gauß-Verteilung:** Ziehen wir $u \sim \mathcal{N}(\mu_\theta(s), \sigma_\theta(s)^2)$ und setzen $a = c\tanh(u) \in (-c, c)$, so gilt überall $da/du = c(1 - \tanh^2 u) > 0$.
+- **Glatt gestauchte Gauß-Verteilung:** Mit $u \sim \mathcal{N}(\mu_\theta(s), \sigma_\theta(s)^2)$ und $a = c\tanh(u) \in (-c, c)$ gilt überall $da/du = c(1 - \tanh^2 u) > 0$.
 
 <!--en:f26f37a7-->
 ::: {.slide title="Die Jacobi-Determinante der tanh-Transformation"}
@@ -446,11 +446,11 @@ In jedem Zustand $s$ entspricht die Maximierung von $\mathbb{E}_{a \sim \pi}[Q_w
 [Herleitung der Dichte]{.kicker}
 
 <!--en:f135fbf4-->
-- Die Abbildung $a_i = c \tanh(u_i)$ staucht Intervalle nahe den Grenzen $\pm c$ um den Jacobi-Faktor $da_i / du_i = c(1 - \tanh^2 u_i)$. Aus der Erhaltung der Wahrscheinlichkeit $\pi(a)\,da = \mathcal{N}(u; \mu, \sigma)\,du$ folgt:
+- Die Abbildung $a_i = c \tanh(u_i)$ staucht Intervalle nahe den Grenzen $\pm c$ um den Faktor $da_i / du_i = c(1 - \tanh^2 u_i)$ der Jacobi-Determinante. Aus der Erhaltung der Wahrscheinlichkeit $\pi(a)\,da = \mathcal{N}(u; \mu, \sigma)\,du$ folgt:
   $$\log \pi(a \mid s) = \sum_{i=1}^d \Big[\log \mathcal{N}(u_i; \mu_i, \sigma_i) - \log(1 - \tanh^2 u_i) - \log c\Big]$$
 
 <!--en:699f940c-->
-- Nahe $a = \pm 2$ staucht die Transformation den oberen Rand von $u$. Dadurch entsteht an der Grenze eine Dichtespitze. Ohne den Jacobi-Faktor fehlt diese Häufung und das Integral beträgt $1.13 \neq 1$.
+- Nahe $a = \pm 2$ staucht die Transformation den oberen Rand von $u$. Dadurch entsteht an der Grenze eine Dichtespitze. Ohne die Jacobi-Determinante fehlt diese Häufung und das Integral beträgt $1.13 \neq 1$.
 
 <!--en:0e9ec8e3-->
 ::: {.slide title="Implementierung der gestauchten Gauß-Strategie"}
@@ -459,7 +459,7 @@ In jedem Zustand $s$ entspricht die Maximierung von $\mathbb{E}_{a \sim \pi}[Q_w
 [Implementierung der Strategie]{.kicker}
 
 <!--en:99758412-->
-`SquashedGaussianPolicy` kapselt einen Stamm mit zwei ReLU-Schichten und zustandsabhängige Ausgabeköpfe für Mittelwert und logarithmierte Standardabweichung (`state_std=True`). Die Klasse berechnet $\log \pi(a \mid s)$ direkt aus dem vor der Stauchung gezogenen Wert $u$ und benötigt keinen Aufruf von `arctanh`:
+`SquashedGaussianPolicy` kapselt einen Stamm mit 2 ReLU-Schichten und zustandsabhängige Ausgabeköpfe für Mittelwert und logarithmierte Standardabweichung (`state_std=True`). Die Klasse berechnet $\log \pi(a \mid s)$ direkt aus dem vor der Stauchung gezogenen Wert $u$ und benötigt keinen Aufruf von `arctanh`:
 
 <!--en:cbfb6e63-->
 ::: {.slide title="Implementierung der gestauchten Gauß-Strategie (Fortsetzung)"}
@@ -574,7 +574,7 @@ Der Temperaturschritt passt $\log \beta$ an, damit sich die Entropie ihrem Zielw
 [Trainingsschleife]{.kicker}
 
 <!--en:c1aad572-->
-Nach `warmup = 1000` Schritten mit gleichverteilten zufälligen Aktionen macht `train_sac` pro Umgebungsschritt `utd` Gradientenschritte (**Verhältnis von Updates zu Daten**). So können wir Interaktionen in der realen Welt durch Rechenaufwand einsparen:
+Nach `warmup = 1000` Schritten mit gleichverteilten zufälligen Aktionen macht `train_sac` pro Umgebungsschritt `utd` Gradientenschritte (**Verhältnis von Updates zu Daten**). So lässt sich Interaktion mit der realen Umgebung gegen Rechenaufwand eintauschen:
 
 <!--en:db5e9a83-->
 ::: {.slide title="Die Off-Policy-Trainingsschleife für kontinuierliche Aktionen (Fortsetzung)"}
@@ -583,7 +583,7 @@ Nach `warmup = 1000` Schritten mit gleichverteilten zufälligen Aktionen macht `
 [Trainingsschleife]{.kicker}
 
 <!--en:d6de6c4d-->
-Bei jedem Umgebungsschritt wählen wir eine Aktion (in der Aufwärmphase gleichverteilt), speichern den Übergang und machen `utd` Updates. Am Episodenende geben wir Ertrag, Entropie und $\beta$ aus:
+Jeder Umgebungsschritt wählt eine Aktion (in der Aufwärmphase gleichverteilt), speichert den Übergang und führt `utd` Updates aus; am Episodenende folgen Ertrag, Entropie und $\beta$:
 
 <!--en:87ff1839-->
 ::: {.slide title="Dateneffizienz auf Pendulum bei einem und bei zehn Updates pro Schritt (UTD 1 und UTD 10)"}
@@ -655,7 +655,7 @@ Beide Varianten erreichen auf Pendulum $-200$. Bei fast jedem Zufallsstartwert *
 ::: {.slide title="Verständnisfragen zu Grenzfällen, Krümmung und Rückstellkraft des Jacobi-Terms"}
 
 <!--en:929b7671-->
-[Verständnisfragen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:29bcd7d9-->
 Prüfen Sie Ihr Verständnis der mathematischen Grundlagen von SAC:
@@ -667,13 +667,13 @@ Prüfen Sie Ihr Verständnis der mathematischen Grundlagen von SAC:
 2. **Skalierung der Belohnung:** Sie multiplizieren alle Belohnungen auf Pendulum mit $10$. Wie muss sich $\beta$ ändern, damit die exakt optimale Strategie $\pi^\star$ gleich bleibt? Wie reagiert die automatische Temperaturwahl?
 
 <!--en:f67053a0-->
-3. **Rückstellkraft des Jacobi-Terms:** Welchen Wert liefert $\log(1 - \tanh^2 u) = 2(\log 2 - u - \operatorname{softplus}(-2u))$ für die Ableitung $\frac{\partial}{\partial u}\big[-\beta \log(1 - \tanh^2 u)\big]$ im Akteurverlust? Was geschieht, wenn Sie die abgesicherte Formel $\log(1 - \tanh^2 u + 10^{-6})$ bei $u = 12$ in `float32` verwenden?
+3. **Rückstellkraft der Jacobi-Determinante:** Welchen Wert liefert $\log(1 - \tanh^2 u) = 2(\log 2 - u - \operatorname{softplus}(-2u))$ für die Ableitung $\frac{\partial}{\partial u}\big[-\beta \log(1 - \tanh^2 u)\big]$ im Akteurverlust? Was geschieht, wenn Sie die abgesicherte Formel $\log(1 - \tanh^2 u + 10^{-6})$ bei $u = 12$ in `float32` verwenden?
 
 <!--en:557b98b6-->
 **Lösungen:**
 
 <!--en:7ecb603d-->
-1. Der Akteurverlust wird zu $-\min_{j=1,2} Q_{w_j}(s, c\tanh\mu_\theta(s))$. Wir erhalten **DDPG mit den beiden Kritikern von TD3**. Weil die Strategie deterministisch ist, braucht sie bei der Datenerhebung zusätzliches Rauschen auf den Aktionen.
+1. Der Akteurverlust wird zu $-\min_{j=1,2} Q_{w_j}(s, c\tanh\mu_\theta(s))$: **DDPG mit den beiden Kritikern von TD3**. Weil die Strategie deterministisch ist, braucht sie bei der Datenerhebung zusätzliches Rauschen auf den Aktionen.
 
 <!--en:aad6789f-->
 2. Die Skalierung $r \to 10r$ erfordert **$\beta \to 10\beta$**, damit $r/\beta$ konstant bleibt. Die automatische Temperaturwahl stellt einen um den Faktor $10\times$ größeren Wert von $\beta$ ein, denn $\partial J(\beta)/\partial \log\beta = \hat{H} - \bar{H}$ hängt nur von der Entropie ab.
@@ -685,13 +685,13 @@ Prüfen Sie Ihr Verständnis der mathematischen Grundlagen von SAC:
 ::: {.slide title="Überblick über die Bestandteile von Soft Actor-Critic und ihre Aufgaben"}
 
 <!--en:c5a222f8-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:a0b98ceb-->
 | Bestandteil von SAC | Mathematischer Ausdruck | Gelöstes Problem | Gemessene Wirkung auf Pendulum |
 
 <!--en:1fe5cca1-->
-| **Entropieregularisiertes Kritikerziel** | $r + \gamma(1-\textrm{term})\big(\min_j Q_{w_j^-}(s', \tilde{a}') - \beta \log \pi_\theta(\tilde{a}' \mid s')\big)$ | Off-Policy-Wertschätzung ohne Wichtigkeitsquotienten | Bewertet Belohnung und zukünftige Entropie anhand einer neu gezogenen Aktion $\tilde{a}'$ |
+| **Entropieregularisiertes Kritikerziel** | $r + \gamma(1-\textrm{term})\big(\min_j Q_{w_j^-}(s', \tilde{a}') - \beta \log \pi_\theta(\tilde{a}' \mid s')\big)$ | Off-Policy-Wertschätzung ohne Wichtigkeitsgewichte | Bewertet Belohnung und zukünftige Entropie aus 1 neu gezogenen Aktion $\tilde{a}'$ |
 
 <!--en:946fa5b5-->
 | **Pfadweiser Akteurverlust** | $\mathbb{E}_{s, z}\big[\beta \log \pi_\theta(\tilde{a}_\theta \mid s) - \min_j Q_{w_j}(s, \tilde{a}_\theta)\big]$ | Hohe Varianz der Score-Funktionsgradienten | Nutzt direkt die Steigung $\partial Q / \partial a$ und braucht um den Faktor $\sim 50\times$ weniger Schritte als REINFORCE |

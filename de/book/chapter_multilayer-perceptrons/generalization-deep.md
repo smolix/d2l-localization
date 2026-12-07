@@ -53,7 +53,7 @@ Was zeigen die beiden Trainingsläufe?
 Bei zufälligen Labels erreicht unser MLP einen Trainingsfehler von null ($\epsilon_{\mathcal{S}}(f) = 0$), während der wahre Populationsfehler $\epsilon(f) = 0.90$ beträgt. Für *jede* verteilungsfreie Schranke der Form $\epsilon(f) \leq \epsilon_{\mathcal{S}}(f) + B(\mathcal{F}, n, \delta)$, die bei gegebener Stichprobengröße und Konfidenz nur von der Hypothesenklasse $\mathcal{F}$ abhängt, muss daher $B(\mathcal{F}, n, \delta) \geq 0.90$ gelten. Damit liefert die Schranke auch für echte Labels keine aussagekräftige Garantie (Übung :exref:`ex_generalization-deep-complexity`).
 
 <!--en:f8ea95b9-->
-Nach dem *No-Free-Lunch-Theorem* :cite:`Wolpert.1996` kann kein Lernverfahren über alle Verteilungen hinweg generalisieren. Ob es generalisiert, hängt davon ab, ob sein *induktiver Bias* zur Struktur der realen Daten passt, also davon, welche der unendlich vielen interpolierenden Funktionen es bevorzugt. So interpoliert ein 1-Nächster-Nachbar-Klassifikator $100\%$ seiner Trainingsdaten und generalisiert dennoch gut, wenn benachbarte Eingaben dasselbe Label tragen :cite:`Cover.Hart.1967`.
+Nach dem *No-Free-Lunch-Theorem* :cite:`Wolpert.1996` kann kein Lernverfahren über alle Verteilungen hinweg generalisieren. Die Generalisierung hängt davon ab, ob sein *induktiver Bias* zur Struktur der realen Daten passt, also davon, welche der unendlich vielen interpolierenden Funktionen es bevorzugt. So interpoliert ein 1-Nächster-Nachbar-Klassifikator $100\%$ seiner Trainingsdaten und generalisiert dennoch gut, wenn benachbarte Eingaben dasselbe Label tragen :cite:`Cover.Hart.1967`.
 
 <!--en:60598fcf-->
 ## Doppelter Abstieg
@@ -95,7 +95,7 @@ Der zweite Abstieg kam oben dadurch zustande, dass `lstsq` unter unendlich viele
 Für ein überparametrisiertes lineares Gleichungssystem $\mathbf{H}\mathbf{w} = \mathbf{y}$ ($h > n$, voller Zeilenrang) ist $\mathbf{w}^\star = \mathbf{H}^\top(\mathbf{H}\mathbf{H}^\top)^{-1}\mathbf{y}$ der eindeutige Interpolant kleinster Norm.
 
 <!--en:6f79f12a-->
-**Satz.** Der Gradientenabstieg für $L(\mathbf{w}) = \frac{1}{2}\|\mathbf{H}\mathbf{w} - \mathbf{y}\|_2^2$ mit Startwert $\mathbf{w}_0 = \mathbf{0}$ und einer Schrittweite, die Konvergenz gewährleistet, konvergiert gegen den Interpolanten kleinster Norm $\mathbf{w}^\star$.
+**Proposition.** Der Gradientenabstieg für $L(\mathbf{w}) = \frac{1}{2}\|\mathbf{H}\mathbf{w} - \mathbf{y}\|_2^2$ mit Startwert $\mathbf{w}_0 = \mathbf{0}$ und einer Schrittweite, die Konvergenz gewährleistet, konvergiert gegen den Interpolanten kleinster Norm $\mathbf{w}^\star$.
 
 <!--en:62e29c84-->
 **Beweis.** Jeder Gradient $\nabla L(\mathbf{w}) = \mathbf{H}^\top(\mathbf{H}\mathbf{w} - \mathbf{y})$ liegt im Zeilenraum von $\mathbf{H}$. Starten wir bei $\mathbf{w}_0 = \mathbf{0}$, bleibt jede Iterierte $\mathbf{w}_t$ und damit auch der Grenzwert $\mathbf{w}_{\infty} = \mathbf{H}^\top\mathbf{a}$ im Zeilenraum von $\mathbf{H}$ (:numref:`fig_mdl-mlp-min-norm`). Aus $\mathbf{H}\mathbf{w}_{\infty} = \mathbf{H}\mathbf{H}^\top\mathbf{a} = \mathbf{y}$ folgen $\mathbf{a} = (\mathbf{H}\mathbf{H}^\top)^{-1}\mathbf{y}$ und $\mathbf{w}_{\infty} = \mathbf{w}^\star$. Für jeden anderen Interpolanten $\mathbf{w}^\star + \mathbf{v}$ gilt $\mathbf{H}\mathbf{v} = \mathbf{0}$ und damit $\mathbf{v} \perp \mathbf{w}^\star$. Seine Norm ist also strikt größer, denn ihr Quadrat beträgt $\|\mathbf{w}^\star\|_2^2 + \|\mathbf{v}\|_2^2$. $\blacksquare$
@@ -128,7 +128,7 @@ Bis zur 20. Epoche klassifiziert das MLP über $80\%$ der unverfälschten Traini
 Eine bekannte Ausnahme vom Nutzen des Early Stopping ist das *Grokking* :cite:`Power.Burda.Edwards.ea.2022` (:numref:`fig_grokking`, Übung :exref:`ex_generalization-deep-grokking`). Trainieren wir ein Netz mit Gewichtszerfall auf kleinen algorithmischen Aufgaben wie der modularen Addition, lernt es die Trainingstabelle rasch auswendig. Die Validierungsgenauigkeit bleibt $100\times$ so lange nahe dem Zufallsniveau und springt dann unvermittelt auf $100\%$.
 
 <!--en:e316326b-->
-![Grokking (:citet:`Power.Burda.Edwards.ea.2022`): Bei modularer Arithmetik erreicht die Trainingsgenauigkeit innerhalb von $\sim 10^3$ Schritten ihren Höchstwert. Erst nach $\sim 10^5$ Schritten steigt die Validierungsgenauigkeit sprunghaft an: Das Netz generalisiert.](../img/mdl-mlp-grokking.svg)
+![Grokking (:citet:`Power.Burda.Edwards.ea.2022`): Bei modularer Arithmetik erreicht die Trainingsgenauigkeit innerhalb von $\sim 10^3$ Schritten ihren Höchstwert. Erst nach $\sim 10^5$ Schritten springt die Validierungsgenauigkeit auf das Niveau erfolgreicher Generalisierung.](../img/mdl-mlp-grokking.svg)
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -150,7 +150,7 @@ Eine bekannte Ausnahme vom Nutzen des Early Stopping ist das *Grokking* :cite:`P
    :exlabel:`ex_generalization-deep-complexity`
 
 <!--en:6c2fa552-->
-1. [code] **Abbruch nach einer Wartezeit.** `FashionMNIST` verwendet den Testdatensatz von Fashion-MNIST zur Validierung. Legen Sie stattdessen 10 000 Trainingsbilder als Validierungsdatensatz beiseite. Trainieren Sie wie in :numref:`sec_mlp-implementation` ein MLP mit einer versteckten Schicht aus 256 Einheiten auf den übrigen Bildern. Wählen Sie eine feste Anzahl von Epochen, die groß genug ist, dass Überanpassung eintritt. Zeichnen Sie nach jeder Epoche den Validierungsverlust und die Testgenauigkeit auf. Die Abbruchregel hat eine Toleranz $\theta$ und eine Wartezeit $k$. Sie beendet das Training, wenn eine Verbesserung des bisherigen Bestwerts um mehr als $\theta$ für $k$ aufeinanderfolgende Epochen ausbleibt. Sie behält die Parameter aus der Epoche mit dem bisher niedrigsten Validierungsverlust bei.
+1. [code] **Abbruch nach einer Wartezeit.** `FashionMNIST` verwendet den Testdatensatz von Fashion-MNIST zur Validierung. Legen Sie stattdessen 10 000 Trainingsbilder als Validierungsdatensatz beiseite. Trainieren Sie wie in :numref:`sec_mlp-implementation` ein MLP mit einer versteckten Schicht aus 256 Einheiten auf den übrigen Bildern. Wählen Sie eine feste Anzahl von Epochen, die groß genug ist, dass Überanpassung eintritt. Zeichnen Sie nach jeder Epoche den Validierungsverlust und die Testgenauigkeit auf. Die Abbruchregel hat eine Toleranz $\theta$ und eine Wartezeit $k$. Sie beendet das Training, wenn eine Verbesserung des bisherigen Bestwerts um mehr als $\theta$ über $k$ aufeinanderfolgende Epochen ausbleibt. Sie behält die Parameter aus der Epoche mit dem bisher niedrigsten Validierungsverlust bei.
     1. Halten Sie $\theta$ fest und wenden Sie die Regel für $k \in \{1, 5, 20\}$ auf die aufgezeichneten Kurven an. Geben Sie für jedes $k$ die Abbruchepoche, die beibehaltene Epoche und die Testgenauigkeit in beiden Epochen an.
     1. Wie hängt die Testgenauigkeit in der beibehaltenen Epoche von $k$ ab? Setzen Sie diese Abhängigkeit in Beziehung zu den Schwankungen des Validierungsverlusts von Epoche zu Epoche.
 
@@ -182,11 +182,11 @@ Eine bekannte Ausnahme vom Nutzen des Early Stopping ist das *Grokking* :cite:`P
    :exlabel:`ex_generalization-deep-implicit-bias`
 
 <!--en:17eab2c6-->
-1. [extended] **Grokking.** ●● Stellen Sie das Experiment von :citet:`Power.Burda.Edwards.ea.2022` nach. Trainieren Sie ein kleines Netz darauf, $c = (a + b) \bmod 97$ aus dem Paar $(a, b)$ vorherzusagen. Die Autoren verwenden einen zweischichtigen Transformer, aber auch ein breites MLP mit One-Hot-kodierten Paaren eignet sich. Wählen Sie zufällig 50% aller Paare zum Training aus und trainieren Sie mit Gewichtszerfall für mindestens $10^5$ Schritte. Tragen Sie die Trainings- und Validierungsgenauigkeit gegen den Logarithmus der Schrittzahl auf und vergleichen Sie mit :numref:`fig_grokking`. Wie hängt die Zeit bis zur Generalisierung vom Anteil der Trainingsdaten und von der Stärke des Gewichtszerfalls ab?
+1. [extended] **Grokking.** ●● Stellen Sie das Experiment von :citet:`Power.Burda.Edwards.ea.2022` nach. Trainieren Sie ein kleines Netz darauf, $c = (a + b) \bmod 97$ aus dem Paar $(a, b)$ vorherzusagen. Die Autoren verwenden einen zweischichtigen Transformer, aber auch ein breites MLP mit One-Hot-kodierten Paaren eignet sich. Wählen Sie zufällig 50% aller Paare zum Training aus und trainieren Sie mit Gewichtszerfall über mindestens $10^5$ Schritte. Tragen Sie die Trainings- und Validierungsgenauigkeit gegen den Logarithmus der Schrittzahl auf und vergleichen Sie mit :numref:`fig_grokking`. Wie hängt die Zeit bis zur Generalisierung vom Anteil der Trainingsdaten und von der Stärke des Gewichtszerfalls ab?
    :exlabel:`ex_generalization-deep-grokking`
 
 <!--en:d3ba6d68-->
-[Diskussionen](https://d2l.discourse.group/t/7473)
+[Diskussion](https://d2l.discourse.group/t/7473)
 
 <!--en:9329a875-->
 Generalisierung im Deep Learning<br>**Auswendiglernen zufälliger Labels · doppelter Abstieg · impliziter Bias zugunsten kleinster Norm und maximaler Margin · Early Stopping und Grokking**
@@ -213,7 +213,7 @@ Generalisierung im Deep Learning<br>**Auswendiglernen zufälliger Labels · dopp
 [Auswendiglernen und Kapazität]{.kicker}
 
 <!--en:38a596cb-->
-Wie bei Zhang et al. (2017) wird das MLP mit He-Initialisierung und 256 Einheiten ($203{,}530$ Parameter) für $200$ Epochen auf $n = 1{,}000$ Fashion-MNIST-Bildern trainiert, einmal mit wahren und einmal mit gleichverteilt gezogenen Labels:
+Wie bei Zhang et al. (2017) wird das MLP mit He-Initialisierung und 256 Einheiten ($203{,}530$ Parameter) über $200$ Epochen auf $n = 1{,}000$ Fashion-MNIST-Bildern trainiert, einmal mit wahren und einmal mit gleichverteilt gezogenen Labels:
 
 <!--en:45396116-->
 - **Wahre Labels (`fraction = 0`):** Die Trainingsgenauigkeit erreicht innerhalb von 60 bis 90 Epochen $100\%$. Die Testgenauigkeit pendelt sich oberhalb von $80\%$ ein.

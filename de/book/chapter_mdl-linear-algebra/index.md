@@ -5,7 +5,7 @@
 Jedes neuronale Netz in diesem Buch beruht auf Matrixprodukten. Eine lineare Schicht multipliziert ihre Eingabe mit einer Gewichtsmatrix. Bei der Attention werden Abfragen mit Schlüsseln multipliziert. Ein rekurrentes Netz multipliziert seinen versteckten Zustand in jedem Schritt mit derselben Matrix. In :numref:`sec_linear-algebra` haben wir diese Produkte berechnet, ohne zu fragen, was eine Matrix mit den Vektoren *macht*, auf die sie wirkt. In diesem optionalen Kapitel gehen wir dieser geometrischen Frage nach und führen auch die Beweise. Der Haupttext setzt das Kapitel an keiner Stelle voraus. Wer die Geometrie hinter den Matrixprodukten erkennt, sieht jedoch fast jedes Modell im Buch mit anderen Augen.
 
 <!--en:11da4ad8-->
-Betrachten wir ein Fashion-MNIST-Bild mit 784 Pixeln, das eine Schicht auf 256 Merkmale abbildet. Wie ähnlich sind sich zwei Bilder? Wie viel Information verwirft die Schicht? Was geschieht, wenn wir dieselbe lineare Transformation fünfzigmal hintereinander anwenden? In 784 Dimensionen können wir nicht zeichnen. Die Antworten liefert daher die Algebra, mit der wir die Geometrie der Ebene auf beliebig viele Dimensionen übertragen.
+Betrachten wir ein Fashion-MNIST-Bild mit 784 Pixeln, das eine Schicht auf 256 Merkmale abbildet. Wie ähnlich sind sich zwei Bilder? Wie viel Information verwirft die Schicht? Was geschieht, wenn wir dieselbe lineare Abbildung fünfzigmal hintereinander anwenden? In 784 Dimensionen können wir nicht zeichnen. Die Antworten liefert daher die Algebra, mit der wir die Geometrie der Ebene auf beliebig viele Dimensionen übertragen.
 
 <!--en:cde83739-->
 Selbst eine komplizierte Matrix wird verständlich, wenn wir sie entlang geeigneter Richtungen betrachten. Um 1810 passte Gauß die Bahn des Asteroiden Pallas mit der Methode der kleinsten Quadrate an Beobachtungsdaten an. Dabei hatte er mehr Beobachtungen als Unbekannte. Ein solches Problem lösen wir im ersten Abschnitt und greifen es im letzten wieder auf. In einem orthonormalen Koordinatensystem lassen sich Längen und Winkel auf Skalarprodukte zurückführen. In Richtung jedes Eigenvektors skaliert eine quadratische Matrix mit einem einzigen Skalar. Wählen wir für Ausgangs- und Zielraum jeweils eine Basis aus Singulärvektoren, so zerfällt *jede* Matrix in unabhängige Streckungen. Damit lässt sich erklären, warum die Attention ihre Scores durch $\sqrt{d}$ teilt (:numref:`sec_attention-scoring-functions`), wann die Gradienten in rekurrenten Netzen explodieren (:numref:`sec_bptt`) und was ein Adapter mit niedrigem Rang darstellen kann.
@@ -17,7 +17,7 @@ Wir gehen in zwei Schritten vor. Zuerst wenden wir eine Matrix ein einziges Mal 
 Bei der ersten Lektüre können Sie die Ausführungen zu $n$-dimensionalen Determinanten sowie die Erörterung von Gerschgorin-Kreisen, PageRank und Pseudospektren in :numref:`sec_mdl-spectra-in-practice` überfliegen. Einen Überblick über numerische Verfahren für Eigenwertprobleme und lineare Gleichungssysteme bietet :numref:`sec_mdl-linear-algebra-further-reading`.
 
 <!--en:21595c10-->
-Lineare Algebra: Geometrie, Spektren und Strukturen mit niedrigem Rang<br>**Projektionen · lineare Transformationen · Eigenwertzerlegungen · spektrale Stabilität · Singulärwertzerlegung**
+Lineare Algebra: Geometrie, Spektren und Strukturen mit niedrigem Rang<br>**Projektionen · lineare Abbildungen · Eigenwertzerlegungen · spektrale Stabilität · Singulärwertzerlegung**
 
 <!--en:8e674e67-->
 ::: {.slide title="Warum Deep Learning die Geometrie der linearen Algebra braucht"}
@@ -80,7 +80,7 @@ Lineare Algebra: Geometrie, Spektren und Strukturen mit niedrigem Rang<br>**Proj
 [Lesehinweise]{.kicker}
 
 <!--en:8bad973b-->
-- **Schwerpunkte bei der ersten Lektüre:** Orthogonale Projektionen und Skalierung der Attention-Scores mit $1/\sqrt{d}$ (§{sec_mdl-geometry-linear-algebraic-ops}), Spaltenraum, Nullraum und Rangsatz (§{sec_mdl-linear-maps}), Spektralsatz und positive Definitheit (§{sec_mdl-eigendecompositions}), Potenziteration und transientes Wachstum (§{sec_mdl-spectra-in-practice}) sowie das gesamte Vorgehen bei SVD, LoRA und der Untersuchung der Konditionierung (§{sec_mdl-svd-low-rank})
+- **Schwerpunkte bei der ersten Lektüre:** Orthogonale Projektionen und Skalierung der Attention-Scores mit $1/\sqrt{d}$ (§{sec_mdl-geometry-linear-algebraic-ops}), Spaltenraum, Nullraum und Dimensionssatz (§{sec_mdl-linear-maps}), Spektralsatz und positive Definitheit (§{sec_mdl-eigendecompositions}), Potenziteration und transientes Wachstum (§{sec_mdl-spectra-in-practice}) sowie das gesamte Vorgehen bei SVD, LoRA und der Untersuchung der Konditionierung (§{sec_mdl-svd-low-rank})
 
 <!--en:17f74952-->
 - **Zum Überfliegen bei der ersten Lektüre:** Die axiomatische Herleitung der $n$-dimensionalen Determinante über Permutationen (§{sec_mdl-linear-maps}), Gerschgorin-Kreise, PageRank und $\varepsilon$-Pseudospektren (§{sec_mdl-spectra-in-practice}) lassen sich überspringen, ohne den roten Faden zu verlieren.

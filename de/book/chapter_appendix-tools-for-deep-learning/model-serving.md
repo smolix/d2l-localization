@@ -47,7 +47,7 @@ Ein Service Level Objective (SLO) gibt ein Latenzziel vor, etwa eine TTFT unter 
 ## Lokale Bereitstellung
 
 <!--en:8aed1fd9-->
-Nutzt eine einzelne Person einen Laptop oder eine Workstation, stellen sich zwei Fragen: Passt das Modell in den Speicher und wie schnell antwortet es? Viele lokale Inferenzwerkzeuge verwenden **llama.cpp** und dessen Dateiformat **GGUF**. In den Repositorys der Community finden sich häufig GGUF-Versionen von Modellen mit öffentlich zugänglichen Gewichten. Der Zugang zu llama.cpp erfolgt oft über eines der folgenden Werkzeuge:
+Nutzt eine einzelne Person einen Laptop oder eine Workstation, stellen sich zwei Fragen: Passt das Modell in den Speicher und wie schnell antwortet es? Viele lokale Inferenzwerkzeuge verwenden **llama.cpp** und dessen Dateiformat **GGUF**. In den Repositorys der Community finden sich häufig GGUF-Versionen von Modellen mit öffentlich zugänglichen Gewichten. Oft greift man über eines der folgenden Werkzeuge auf llama.cpp zu:
 
 <!--en:aff32ff0-->
 * **Ollama** baut auf llama.cpp auf, auf Apple Silicon auch auf MLX. Der Befehl `ollama run qwen3:8b` lädt ein Modell herunter, speichert es lokal zwischen und stellt es über eine OpenAI-kompatible API unter `http://localhost:11434/v1` bereit.
@@ -99,7 +99,7 @@ Vier miteinander kombinierbare Verfahren erklären einen großen Teil des Geschw
 ![Zwei Plätze im Batch bedienen Anfragen mit 5, 2, 7 und 3 Ausgabetoken wie im nachfolgenden einfachen Scheduler. Statisches Batching füllt jeden Batch auf die Länge der längsten Anfrage auf. Kontinuierliches Batching besetzt einen frei gewordenen Platz im nächsten Schritt neu und benötigt 9 statt 12 Schritte.](../img/tools-continuous-batching.svg)
 
 <!--en:08e1a195-->
-Der folgende einfache Scheduler zeigt das Prinzip in wenigen Zeilen. In Aufgabe :exref:`ex_model-serving-arrivals` kommen Ankunftszeiten und ein Speicherbudget hinzu:
+Der folgende einfache Scheduler zeigt das Prinzip in wenigen Zeilen. In Übung :exref:`ex_model-serving-arrivals` kommen Ankunftszeiten und ein Speicherbudget hinzu:
 
 <!--en:142f2586-->
 **Seitenweise verwalteter KV-Cache.** Der KV-Cache jeder aktiven Sequenz wächst mit ihrer Länge. PagedAttention :cite:`Kwon.Li.Zhuang.ea.2023` in vLLM teilt dem Cache wie bei virtuellem Speicher Blöcke fester Größe zu. Damit verschwindet die Fragmentierung, die früher die Batchgröße begrenzte, fast vollständig. Für die Kapazitätsplanung heißt das: In den GPU-Speicher müssen die Gewichte *und zusätzlich* die Caches aller gleichzeitig aktiven Sequenzen passen. Reicht der Speicher für eine einzelne Anfrage, kann er bei vielen gleichzeitigen Anfragen dennoch zu klein sein.
@@ -175,10 +175,10 @@ Die Latenz eines Inferenzdienstes hat zwei Komponenten. Der rechenbegrenzte Pref
 
     1. Zeigen Sie, dass das ausgegebene Token gemäß $p$ verteilt ist und die Annahmewahrscheinlichkeit $\beta = \sum_x \min(p(x), q(x))$ beträgt.
     1. In jeder Runde schlägt das Entwurfsmodell nacheinander $\gamma$ Token vor. Das Zielmodell bewertet sie alle in einem Durchlauf. Es gibt die angenommenen Token bis zur ersten Ablehnung aus, danach ein eigenes Token. Dieses zieht es nach einer Ablehnung aus $p'$ oder aus $p$, wenn es alle $\gamma$ Token angenommen hat. Sei $\alpha$ der Mittelwert der Annahmewahrscheinlichkeit $\beta$ aus der ersten Teilaufgabe über die Positionen einer Sequenz. Nehmen Sie an, dass jedes vorgeschlagene Token unabhängig mit Wahrscheinlichkeit $\alpha$ angenommen wird. Zeigen Sie, dass der Erwartungswert der Zahl der pro Runde ausgegebenen Token $(1 - \alpha^{\gamma + 1}) / (1 - \alpha)$ beträgt. Ein Schritt des Entwurfsmodells benötigt den Bruchteil $c$ der Zeit eines Zielmodellschritts. Der Bewertungsdurchlauf dauert einen Zielmodellschritt. Leiten Sie die erwartete Beschleunigung gegenüber der gewöhnlichen Dekodierung her. Bestimmen Sie das beste $\gamma$ für $c = 0.05$ und $\alpha \in \{0.6, 0.8, 0.9\}$.
-    1. Nur wenn der Datentransfer den Bewertungsdurchlauf begrenzt, dauert dieser lediglich einen Zielmodellschritt. Ein Server dekodiert $b$ Sequenzen gemeinsam. Für jede Sequenz bewertet er $\gamma + 1$ Positionen pro Runde. Vernachlässigen Sie den Cache, speichern Sie die Gewichte in bf16 und rechnen Sie mit 2 FLOPs pro Parameter und Token. Ab welcher Batchgröße $b$ wird der Durchlauf auf der H100 aus Aufgabe :exref:`ex_model-serving-batch-limits` bei $\gamma = 4$ rechenbegrenzt? Was folgt daraus für die spekulative Dekodierung auf einem ausgelasteten Server im Vergleich zur Nutzung durch eine einzelne Person?
+    1. Nur wenn der Datentransfer den Bewertungsdurchlauf begrenzt, dauert dieser lediglich einen Zielmodellschritt. Ein Server dekodiert $b$ Sequenzen gemeinsam. Für jede Sequenz bewertet er $\gamma + 1$ Positionen pro Runde. Vernachlässigen Sie den Cache, speichern Sie die Gewichte in bf16 und rechnen Sie mit 2 FLOPs pro Parameter und Token. Ab welcher Batchgröße $b$ wird der Durchlauf auf der H100 aus Übung :exref:`ex_model-serving-batch-limits` bei $\gamma = 4$ rechenbegrenzt? Was folgt daraus für die spekulative Dekodierung auf einem ausgelasteten Server im Vergleich zur Nutzung durch eine einzelne Person?
 
 <!--en:5335d342-->
-1. [extended] **Goodput unter Last.** ●● Bauen Sie Ihren Simulator aus Aufgabe :exref:`ex_model-serving-arrivals` so um, dass seine Uhr in Sekunden statt in Dekodierschritten läuft. Betrachten Sie Qwen3-8B auf der H100 aus Aufgabe :exref:`ex_model-serving-batch-limits` mit 72 GB für Gewichte und einen seitenweise verwalteten Cache. Ein Schritt verarbeitet $p$ Prompttoken sowie je ein Token für jede der $b$ zu dekodierenden Sequenzen, die zusammen $K$ Token im Cache halten. Bei $N$ Parametern und einer Rechenleistung $F$ für dichte bf16-Operationen ergibt sich mit der Notation aus Aufgabe :exref:`ex_model-serving-batch-limits` die Schrittdauer
+1. [extended] **Goodput unter Last.** ●● Bauen Sie Ihren Simulator aus Übung :exref:`ex_model-serving-arrivals` so um, dass seine Uhr in Sekunden statt in Dekodierschritten läuft. Betrachten Sie Qwen3-8B auf der H100 aus Übung :exref:`ex_model-serving-batch-limits` mit 72 GB für Gewichte und einen seitenweise verwalteten Cache. Ein Schritt verarbeitet $p$ Prompttoken sowie je ein Token für jede der $b$ zu dekodierenden Sequenzen, die zusammen $K$ Token im Cache halten. Bei $N$ Parametern und einer Rechenleistung $F$ für dichte bf16-Operationen ergibt sich mit der Notation aus Übung :exref:`ex_model-serving-batch-limits` die Schrittdauer
 
    $$t_\textrm{step} = \max\left(\frac{2N(p + b)}{F}, \frac{B_w + K B_\textrm{kv}}{\beta}\right),$$
 
@@ -330,7 +330,7 @@ Zehn Zeilen Python bilden die wesentlichen Zustandsübergänge einer Schleife f�
 <!--en:24d8be3d-->
 - **Neubelegung der Plätze Schritt für Schritt:**
   - Schritt 1 beginnt mit `(5, 2)`. Nach 2 Schritten ist die Anfrage mit 2 Token fertig (übrig bleibt `(3,)`). Die Anfrage mit 7 Token übernimmt sofort Platz 2 (`(3, 7)`).
-  - In Schritt 5 endet die erste Anfrage. Die letzte Anfrage mit 3 Token kommt zur Anfrage mit ursprünglich 7 Token hinzu, von denen noch 4 fehlen (`(4, 3)`). Nur im letzten Schritt ist ein einziger Platz belegt.
+  - In Schritt 5 endet die erste Anfrage. Die letzte Anfrage mit 3 Token kommt zur Anfrage mit ursprünglich 7 Token hinzu, von denen noch 4 fehlen (`(4, 3)`). Ganz am Ende verbleibt nur 1 Schritt mit Einzelbelegung.
 
 <!--en:0a78e147-->
 ::: {.slide title="PagedAttention und Kapazitätsplanung für den KV-Cache"}
@@ -362,7 +362,7 @@ Beginnen Anfragen mit derselben Tokenfolge (Systemanweisungen, Few-Shot-Beispiel
   - Mit Präfix-Caching sind es nur $20\text{K} + 29 \times 1\text{K} = \mathbf{49{,}000\text{ tokens}}$ (**um den Faktor $21\times$ geringerer Prefill-Aufwand**).
 
 <!--en:ec27b42a-->
-- **Regel für die Promptgestaltung:** Setzen Sie keinen sekundengenauen Zeitstempel in Zeile 1 eines Systemprompts. Er macht die Hashkette ab Block 0 ungültig. Veränderliche Metadaten gehören ans *Ende* des Prompts.
+- **Regel für die Promptgestaltung:** Keinen sekundengenauen Zeitstempel in Zeile 1 eines Systemprompts setzen, da er die Hashkette ab Block 0 ungültig macht. Veränderliche Metadaten gehören ans *Ende* des Prompts.
 
 <!--en:a89d9df7-->
 ::: {.slide title="Spekulative Dekodierung und Quantisierung auf dem Server"}
@@ -386,13 +386,13 @@ Beginnen Anfragen mit derselben Tokenfolge (Systemanweisungen, Few-Shot-Beispiel
 - **Blockweiser Prefill:** Verteilt lange 16K-Prompts auf Schritte mit festem Tokenbudget (z. B. $2{,}048$ Token/Schritt). Im selben Schritt werden auch die Token der aktiven Dekodierung verarbeitet. So verursachen Prefill-Lastspitzen keine TPOT-Spitzen.
 
 <!--en:b4716b67-->
-- **Zulassung, Abbruch und gemeinsame Versionsbindung:** Weisen Sie Anfragen frühzeitig ab, wenn die Warteschlange für das TTFT-Ziel zu lang ist. Brechen Sie unterbrochene HTTP-Streams ab. Schalten Sie einen Proxy für TLS, Authentifizierung und Ratenbegrenzung vor und schreiben Sie `(model_sha, tokenizer, quant, engine)` gemeinsam fest.
+- **Zulassung, Abbruch und gemeinsame Versionsbindung:** Anfragen frühzeitig abweisen, wenn die Warteschlange für das TTFT-Ziel zu lang ist, und unterbrochene HTTP-Streams abbrechen. Einen Proxy für TLS, Authentifizierung und Ratenbegrenzung vorschalten und `(model_sha, tokenizer, quant, engine)` gemeinsam festschreiben.
 
 <!--en:d16e92a8-->
 ::: {.slide title="Verständnisfragen zu KV-Cache, Batching und Präfixwiederverwendung"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:a2fc0fd0-->
 Prüfen Sie anhand der drei Szenarien, wie gut Sie Inferenzsysteme durchrechnen können:
@@ -401,13 +401,13 @@ Prüfen Sie anhand der drei Szenarien, wie gut Sie Inferenzsysteme durchrechnen 
 1. Bei einem Dienst für retrievalgestützte Generierung (RAG) folgen auf einen gemeinsamen Systemprompt mit 2000 Token je 3 abgerufene Dokumente aus einem Korpus von 50 Dokumenten. Anfrage 1 ruft `[Doc A, Doc B, Doc C]` ab, Anfrage 2 dagegen `[Doc B, Doc A, Doc C]`. Welche KV-Blöcke verwendet Anfrage 2 beim Präfix-Caching mit Block-Hashes wieder? Wie lässt sich die Zahl der Cachetreffer erhöhen?
 
 <!--en:040a11d1-->
-2. Unsere H100 stellt Qwen3-8B bereit ($n = 2{,}048$ Token mittlere Kontextlänge, $72\text{ GB}$ Speicherbudget). Der Dienst verlangt $\text{TPOT} \le 20\text{ ms}$ ($b_{\max,\text{SLO}} = 167$). Welche Grenze bestimmt die Batchgröße bei zusammenhängender Reservierung für `max_model_len=32768` ($b_{\max,\text{mem}} = 11$), welche bei PagedAttention ($b_{\max,\text{mem}} = 184$)?
+2. Eine H100 stellt Qwen3-8B bereit ($n = 2{,}048$ Token mittlere Kontextlänge, $72\text{ GB}$ Speicherbudget). Der Dienst verlangt $\text{TPOT} \le 20\text{ ms}$ ($b_{\max,\text{SLO}} = 167$). Welche Grenze bestimmt die Batchgröße bei zusammenhängender Reservierung für `max_model_len=32768` ($b_{\max,\text{mem}} = 11$), welche bei PagedAttention ($b_{\max,\text{mem}} = 184$)?
 
 <!--en:557b98b6-->
 **Lösungen:**
 
 <!--en:e857af46-->
-1. Anfrage 2 verwendet **nur den Systemprompt mit 2000 Token** wieder. Da an Position 2001 `Doc B` anstelle von `Doc A` beginnt, ändern sich ab Token 2001 alle Block-Hashes. Eine **kanonische Reihenfolge nach Dokument-ID** (`[Doc A, Doc B, Doc C]`) ermöglicht die vollständige Wiederverwendung des gemeinsamen Präfixes, wenn die Teilmengen mit denselben Dokumenten beginnen. Dafür stehen die relevantesten Dokumente nicht mehr bevorzugt am Anfang.
+1. Anfrage 2 verwendet **nur den Systemprompt mit 2000 Token** wieder. Da an Position 2001 `Doc B` anstelle von `Doc A` beginnt, ändern sich ab Token 2001 alle Block-Hashes. Eine **kanonische Reihenfolge nach Dokument-ID** (`[Doc A, Doc B, Doc C]`) ermöglicht die vollständige Wiederverwendung des gemeinsamen Präfixes, wenn die Teilmengen mit denselben Dokumenten beginnen. Dafür entfällt der Positions-Bias einer Sortierung nach Relevanz.
 
 <!--en:609faaad-->
 2. Bei **zusammenhängender Reservierung** begrenzt zuerst **die Speicherkapazität** die Batchgröße ($11 \ll 167$, die GPU bleibt unterausgelastet). Bei **PagedAttention** fasst der Speicher $184$ Sequenzen. Somit greift zuerst das **Latenzziel für die TPOT von $20\text{ ms}$**, und zwar bei $b = 167$.
@@ -416,13 +416,13 @@ Prüfen Sie anhand der drei Szenarien, wie gut Sie Inferenzsysteme durchrechnen 
 ::: {.slide title="Verständnisfragen zu KV-Cache, Batching und Präfixwiederverwendung (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:4b0228ef-->
 3. Welche Beschleunigung gegenüber gewöhnlicher Dekodierung mit Batchgröße 1 ist bei spekulativer Dekodierung mit Entwurfskosten $c = 0.05$, Annahmerate $\alpha = 0.8$ und $\gamma = 4$ Entwurfstoken zu erwarten?
 
 <!--en:23db34b8-->
-**Antwort:**
+**Lösung:**
 
 <!--en:19f1302a-->
 3. Erwartete Anzahl an Token pro Runde $= (1 - 0.8^5) / (1 - 0.8)$ $= 0.67232 / 0.2 = \mathbf{3.362\text{ tokens}}$ bei einem Zeitbedarf von $1 + 4(0.05) = \mathbf{1.20\text{ target steps}}$. Das ergibt eine **Beschleunigung um den Faktor $\mathbf{2.80\times}$**.

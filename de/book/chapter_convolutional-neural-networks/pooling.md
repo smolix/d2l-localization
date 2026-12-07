@@ -59,7 +59,7 @@ Ursprünglich war die Toleranz gegenüber Verschiebungen das Hauptmotiv für Poo
 Wie erreichen wir die vollständige Translationsinvarianz (translation invariance), die wir in :numref:`sec_why-conv` für die Frage brauchten, ob Walter *irgendwo* in einem Bild zu sehen ist? Wie wir gerade gesehen haben, kann ein kleines Fenster fester Größe diese Invarianz nicht garantieren. Das gelingt, wenn das Pooling-Fenster die *gesamte* Fläche jeder Merkmalskarte abdeckt. Maximum oder Mittelwert über alle räumlichen Positionen ergeben unabhängig vom Ort der Antwort exakt denselben Skalar (untere Zeile in :numref:`fig_pooling_shift`). Diese Operation heißt *globales Pooling* und reduziert jeden Kanal auf eine einzige Zahl.
 
 <!--en:b33d7dbc-->
-In einem vollständigen CNN folgt globales Pooling jedoch auf Faltungsschichten mit Null-Padding. Diese sind nur in ausreichendem Abstand zum Bildrand streng translationsäquivariant (:numref:`sec_why-conv`). Wie wir in :numref:`subsec_padding_values` gesehen haben, geht ein Pixel im Inneren in alle neun Fenster eines $3 \times 3$-Faltungskerns ein, ein Pixel am Rand dagegen nur in sechs und ein Eckpixel nur in vier. Das globale Maximum einer isolierten Antwort bleibt daher über die Spalten hinweg konstant, während der globale Mittelwert sinkt, wenn ein Merkmal an den mit Padding versehenen Rand rückt. Eine Folge von Faltungsschichten mit Stride 1 und abschließendem globalem Pooling ist also streng invariant gegenüber Verschiebungen, bei denen markante Bildinhalte vom Rand entfernt bleiben. Andernfalls ist sie näherungsweise invariant. Schichten mit größerem Stride schwächen diese Garantie ab. Wegen des zuvor beschriebenen Aliasings gilt die Invarianz dann exakt nur für Verschiebungen um ein Vielfaches des Produkts aller Strides.
+In einem vollständigen CNN folgt globales Pooling jedoch auf Faltungsschichten mit Zero-Padding. Diese sind nur in ausreichendem Abstand zum Bildrand streng translationsäquivariant (:numref:`sec_why-conv`). Wie wir in :numref:`subsec_padding_values` gesehen haben, geht ein Pixel im Inneren in alle neun Fenster eines $3 \times 3$-Faltungskerns ein, ein Pixel am Rand dagegen nur in sechs und ein Eckpixel nur in vier. Das globale Maximum einer isolierten Antwort bleibt daher über die Spalten hinweg konstant, während der globale Mittelwert sinkt, wenn ein Merkmal an den mit Padding versehenen Rand rückt. Eine Folge von Faltungsschichten mit Stride 1 und abschließendem globalem Pooling ist also streng invariant gegenüber Verschiebungen, bei denen markante Bildinhalte vom Rand entfernt bleiben. Andernfalls ist sie näherungsweise invariant. Schichten mit größerem Stride schwächen diese Garantie ab. Wegen des zuvor beschriebenen Aliasings gilt die Invarianz dann exakt nur für Verschiebungen um ein Vielfaches des Produkts aller Strides.
 
 <!--en:89e11729-->
 In den modernen Architekturen aus :numref:`chap_modern_cnn` sind die beiden Aufgaben des Poolings häufig getrennt. Das räumliche Downsampling zwischen den Stufen übernehmen oft Faltungen mit Stride 2. Sie lernen, wie die Einträge jedes Fensters zu gewichten sind, statt Maximum oder Mittelwert fest vorzugeben. Am Ende des Netzes steht vor dem linearen Klassifikator ein *Global-Average-Pooling* :cite:`Lin.Chen.Yan.2013`. LeNet, die klassische Architektur, die wir im nächsten Abschnitt aufbauen, entstand vor beiden Konventionen.
@@ -86,7 +86,7 @@ Mit welchem Wert sollte eine Pooling-Schicht den zusätzlichen Rand füllen? Bei
 Wie erwartet sinkt jeder Ausgabewert um genau 16. Hätte die Schicht den Rand mit Nullen gefüllt, hätten die drei Fenster am Rand den Wert 0 geliefert. Das Ergebnis wäre allein deshalb verfälscht, weil 0 größer ist als alle negativen Eingabewerte.
 
 <!--en:c490c62c-->
-Für Average-Pooling gibt es keine entsprechende neutrale Konstante. Zählen die zusätzlichen Nullen im Nenner mit, verzerrt das die Mittelwerte am Rand in Richtung 0. Sauberer ist es, nur durch die Anzahl der ursprünglichen Eingabeeinträge im jeweiligen Fenster zu teilen.
+Für Average-Pooling gibt es keine entsprechende neutrale Konstante. Zählen die zusätzlichen Nullen im Nenner mit, entsteht am Rand eine Verzerrung der Mittelwerte in Richtung 0. Sauberer ist es, nur durch die Anzahl der ursprünglichen Eingabeeinträge im jeweiligen Fenster zu teilen.
 
 <!--en:4a3217eb-->
 Hier zählt Average-Pooling die zusätzlichen Nullen standardmäßig mit (`count_include_pad=True`). Mit `count_include_pad=False` gehen nur die ursprünglichen Einträge in den Mittelwert ein.
@@ -134,7 +134,7 @@ Pooling-Schichten fassen jedes räumliche Fenster einer Eingabemerkmalskarte dur
 <!--en:786ccf6e-->
 3. [code] **Rückwärtsdurchlauf des Max-Poolings.** Leiten Sie den Gradienten des zweidimensionalen Max-Poolings bezüglich seiner Eingabe für ein $k_\textrm{h} \times k_\textrm{w}$-Fenster her. Der Stride entspricht der Fenstergröße. Implementieren Sie den Gradienten ohne automatisches Differenzieren. Berechnen Sie zum Vergleich auf einem kleinen Zufallstensor den Gradienten durch automatisches Differenzieren der eingebauten Max-Pooling-Operation aus diesem Abschnitt. Prüfen Sie, ob der relative Fehler unter $10^{-4}$ liegt.
 
-    *Nach Stanford CS231n, [Aufgabe 2](https://cs231n.github.io/assignments2024/assignment2/), ConvolutionalNetworks, einfacher Rückwärtsdurchlauf des Max-Poolings.*
+    *Nach Stanford CS231n, [Assignment 2](https://cs231n.github.io/assignments2024/assignment2/), ConvolutionalNetworks, einfacher Rückwärtsdurchlauf des Max-Poolings.*
 
 <!--en:aa5dc1e5-->
 4. **Max-Pooling mit ReLU.** ● Eine Faltung ist linear und kann daher allein kein Maximum berechnen.
@@ -255,7 +255,7 @@ Ein Impuls durchläuft alle vier Spalten des $4 \times 4$-Gitters. Die Mitte zei
 - **Exakte Invarianz im Inneren:** Das globale Maximum beträgt unabhängig von der Position des Impulses $1$.
 
 <!--en:94f337bf-->
-- **Randeffekt bei Null-Padding:** In den vorhergehenden Faltungen geht ein Pixel im Inneren in 9 Fenster ein, ein Randpixel in 6 (Mittelwert $9/16$ bzw. $6/16$).
+- **Randeffekt bei Zero-Padding:** In den vorhergehenden Faltungen geht ein Pixel im Inneren in 9 Fenster ein, ein Randpixel in 6 (Mittelwert $9/16$ bzw. $6/16$).
 
 <!--en:27c279ca-->
 ::: {.slide title="Eingebaute Pooling-Schichten mit überlappungsfreien Fenstern als Standard"}

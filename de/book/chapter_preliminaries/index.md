@@ -80,4 +80,4 @@ Mathematische Grundlagen und Softwarebausteine des Deep Learning<br>**Tensoren �
 - **Besonders wichtige Abschnitte:** Auch mit Vorkenntnissen in NumPy und Analysis lohnt sich **der Autograd-Abschnitt** zur Semantik von Ausführungsgraphen (`detach`, Risiken bei Änderungen am selben Speicherort) und **der Abschnitt zur Wahrscheinlichkeit** zu Standardfehlern endlicher Stichproben.
 
 <!--en:168f56e1-->
-- **Vertiefende Beweise:** **Kapitel §{num:chap_mdl-linear-algebra}, §{num:chap_mdl-calculus} und §{num:chap_mdl-probability-statistics} (mathematischer Anhang)** behandeln die Singulärwertzerlegung, Rechenregeln der Matrixanalysis und die Asymptotik von Maximum-Likelihood-Schätzern.
+- **Vertiefende Beweise:** **Kapitel §{num:chap_mdl-linear-algebra}, §{num:chap_mdl-calculus} und §{num:chap_mdl-probability-statistics} (mathematischer Anhang)** behandeln die Singulärwertzerlegung, Rechenregeln der Matrixdifferentialrechnung und die Asymptotik von Maximum-Likelihood-Schätzern.

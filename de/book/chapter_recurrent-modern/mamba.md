@@ -8,13 +8,13 @@ Die S4D-Schicht aus :numref:`sec_ssm` behandelt alle Token mit demselben zeitlic
 Zwei Modelle aus früheren Abschnitten liefern je eine Hälfte der Antwort:
 
 <!--en:d6694381-->
-- `MinGRU` (:numref:`sec_linear-recurrence`) berechnet sein Vergessensgate aus dem aktuellen Eingabetoken. So kann es ein Token behalten und das nächste überschreiben. Allerdings beträgt die anfängliche Halbwertszeit der Gates nur einen Schritt, und jeder Kanal speichert nur einen skalaren Zustand.
+- `MinGRU` (:numref:`sec_linear-recurrence`) berechnet sein Vergessensgatter aus dem aktuellen Eingabetoken. So kann es ein Token behalten und das nächste überschreiben. Allerdings beträgt die anfängliche Halbwertszeit der Gatter nur einen Schritt, und jeder Kanal speichert nur einen skalaren Zustand.
 
 <!--en:f8e4f3e1-->
 - Bei `S4D` (:numref:`sec_ssm`) reichen die anfänglichen Halbwertszeiten von $1$ bis $\sim 700$ Schritten, verteilt auf $N$ Zustände pro Kanal. Die Dynamik ist jedoch zeitinvariant.
 
 <!--en:c765368b-->
-*Selektive* Zustandsraummodelle (selective state space models), die :citet:`Gu.Dao.2023` mit der Mamba-Architektur eingeführt haben, verbinden beide Ansätze. Die Schrittweite $\Delta_t$ des diskretisierten Zustandsraummodells (SSM), der Schreibvektor $\mathbf{B}_t$ und der Lesevektor $\mathbf{C}_t$ hängen nun von der aktuellen Eingabe $\mathbf{x}_t$ ab. Für $\Delta_t \to 0$ bleibt der Zustand eingefroren, und ein informationsarmes Fülltoken hat keinen Einfluss. Bei großem $\Delta_t$ schreibt das Modell ein wichtiges Token in den Zustand und schwächt den bisherigen Inhalt ab. Da sich die Dynamik von Schritt zu Schritt ändert, entfällt die FFT-Faltung. Mit dem parallelen assoziativen Scan aus :numref:`sec_linear-recurrence` lässt sich die Schicht weiterhin in $O(\log_2 T)$ Runden trainieren. Im Folgenden vergleichen wir `S4D` und `MinGRU` beim selektiven Kopieren. Wir zeigen, dass ein selektives SSM mit 1 Zustand mathematisch einem Gate von `MinGRU` entspricht. Dann implementieren wir `SelectiveSSM` und `Mamba` mit einem eigenen speichereffizienten Rückwärtsscan (`adjoint_scan`). Wir untersuchen, was eine trainierte Mamba-Schicht in ihrem Zustand speichert, und bewerten sie auf WikiText-103 auf Byteebene.
+*Selektive* Zustandsraummodelle (selective state space models), die :citet:`Gu.Dao.2023` mit der Mamba-Architektur eingeführt haben, verbinden beide Ansätze. Die Schrittweite $\Delta_t$ des diskretisierten Zustandsraummodells (SSM), der Schreibvektor $\mathbf{B}_t$ und der Lesevektor $\mathbf{C}_t$ hängen nun von der aktuellen Eingabe $\mathbf{x}_t$ ab. Für $\Delta_t \to 0$ bleibt der Zustand eingefroren, und ein informationsarmes Fülltoken hat keinen Einfluss. Bei großem $\Delta_t$ schreibt das Modell ein wichtiges Token in den Zustand und schwächt den bisherigen Inhalt ab. Da sich die Dynamik von Schritt zu Schritt ändert, entfällt die FFT-Faltung. Mit dem parallelen assoziativen Scan aus :numref:`sec_linear-recurrence` lässt sich die Schicht weiterhin in $O(\log_2 T)$ Runden trainieren. Im Folgenden vergleichen wir `S4D` und `MinGRU` beim selektiven Kopieren. Wir zeigen, dass ein selektives SSM mit 1 Zustand mathematisch einem Gatter von `MinGRU` entspricht. Dann implementieren wir `SelectiveSSM` und `Mamba` mit einem eigenen speichereffizienten Rückwärtsscan (`adjoint_scan`). Wir untersuchen, was eine trainierte Mamba-Schicht in ihrem Zustand speichert, und bewerten sie auf WikiText-103 auf Byte-Ebene.
 
 <!--en:f8143667-->
 ## Selektives Kopieren
@@ -35,7 +35,7 @@ Die Hilfsfunktion `copy_runs` trainiert eine Architektur in `num_runs=2` Läufen
 Zunächst vergleichen wir `d2l.SeqLM`-Modelle mit zwei Blöcken der Breite $d = 48$. Als Sequenzmischer verwenden wir das zeitinvariante `d2l.S4D` oder das eingabeselektive `d2l.MinGRU`:
 
 <!--en:ecb89d7b-->
-Wie erwartet liegt das zeitinvariante `S4D` nahe am Zufallsniveau ($\le 0.20$). Das eingabeselektive `minGRU` erreicht je nach Lauf etwa $0.75$ bis $0.95$. Warum ist `minGRU` trotz der anfänglichen Halbwertszeit seiner Gates von nur einem Schritt erfolgreich? Beim Abruf mit einer festen Verzögerung von 1000 Schritten in :numref:`sec_ssm` reichte das nicht aus. Beim selektiven Kopieren liegen markierte Symbole gelegentlich nahe an den Abfragen. Die Gradienten über diese kurzen Abstände lehren die Gates nach und nach, Symbole über längere Folgen von Fülltoken zu behalten (Aufgabe :exref:`ex_mamba-short-memories`).
+Wie erwartet liegt das zeitinvariante `S4D` nahe am Zufallsniveau ($\le 0.20$). Das eingabeselektive `minGRU` erreicht je nach Lauf etwa $0.75$ bis $0.95$. Warum ist `minGRU` trotz der anfänglichen Halbwertszeit seiner Gatter von nur einem Schritt erfolgreich? Beim Abruf mit einer festen Verzögerung von 1000 Schritten in :numref:`sec_ssm` reichte das nicht aus. Beim selektiven Kopieren liegen markierte Symbole gelegentlich nahe an den Abfragen. Die Gradienten über diese kurzen Abstände lehren die Gatter nach und nach, Symbole über längere Folgen von Fülltoken zu behalten (Übung :exref:`ex_mamba-short-memories`).
 
 <!--en:c7b30ca8-->
 ## Selektive Dynamik
@@ -47,7 +47,7 @@ Wie erwartet liegt das zeitinvariante `S4D` nahe am Zufallsniveau ($\le 0.20$). 
 Wir bauen das selektive SSM in zwei Schritten auf. Betrachten wir zunächst einen Kanal mit einem einzigen Zustand ($N = 1$) und der Rate $\lambda = -1$. Mit einem Halteglied nullter Ordnung (zero-order hold, ZOH, siehe :numref:`subsec_zoh`) gilt $h_t = e^{-\Delta} h_{t-1} + (1 - e^{-\Delta}) x_t$. Statt $\Delta$ als festen Parameter zu behandeln, berechnen wir $\Delta_t = \textrm{softplus}(s_t) = \log(1 + e^{s_t}) > 0$ aus einer linearen Projektion $s_t = \mathbf{w}^\top \mathbf{x}_t + b$ des aktuellen Tokens. Wenden wir die Exponentialfunktion auf $-\Delta_t$ an, erhalten wir die algebraische Identität:
 
 <!--en:1e1018f9-->
-Mit $z_t = \sigma(-s_t)$ wird die ZOH-Aktualisierung zu $h_t = z_t h_{t-1} + (1 - z_t) x_t$. Das ist genau die Konvexkombination von `MinGRU` (:numref:`subsec_mingru`, Satz 1 aus :citet:`Gu.Dao.2023`). Liefert ein Fülltoken $s_t = -4.6$, so gilt $\Delta_t \approx 0.01$ und $z_t = 0.99$. Damit bleiben $99\%$ des Zustands erhalten, die Halbwertszeit beträgt 69 Schritte. Liefert ein markiertes Symbol $s_t = 2$, so gilt $\Delta_t \approx 2.1$ und $z_t \approx 0.12$. Das neue Symbol überschreibt also den Zustand weitgehend. Mit der Parametrisierung des Gates durch $\Delta_t = \textrm{softplus}(s_t)$ lässt sich auch die Initialisierung von S4D auf mehreren Zeitskalen direkt übernehmen. Wählen wir den Bias $b$ so, dass $\textrm{softplus}(b) \in [0.001, 0.1]$ gilt, beginnt das Gate mit Halbwertszeiten von $7$ bis $693$ Schritten. Entscheidend ist, dass eine einzige Schrittweite $\Delta_{t,c}$ pro Kanal gleichzeitig $N$ Zustände mit unterschiedlichen Raten $\lambda_1, \ldots, \lambda_N$ steuern kann.
+Mit $z_t = \sigma(-s_t)$ wird die ZOH-Aktualisierung zu $h_t = z_t h_{t-1} + (1 - z_t) x_t$. Das ist genau die Konvexkombination von `MinGRU` (:numref:`subsec_mingru`, Satz 1 aus :citet:`Gu.Dao.2023`). Liefert ein Fülltoken $s_t = -4.6$, so gilt $\Delta_t \approx 0.01$ und $z_t = 0.99$. Damit bleiben $99\%$ des Zustands erhalten, die Halbwertszeit beträgt 69 Schritte. Liefert ein markiertes Symbol $s_t = 2$, so gilt $\Delta_t \approx 2.1$ und $z_t \approx 0.12$. Das neue Symbol überschreibt also den Zustand weitgehend. Mit der Parametrisierung des Gatters durch $\Delta_t = \textrm{softplus}(s_t)$ lässt sich auch die Initialisierung von S4D auf mehreren Zeitskalen direkt übernehmen. Wählen wir den Bias $b$ so, dass $\textrm{softplus}(b) \in [0.001, 0.1]$ gilt, beginnt das Gatter mit Halbwertszeiten von $7$ bis $693$ Schritten. Entscheidend ist, dass eine einzige Schrittweite $\Delta_{t,c}$ pro Kanal gleichzeitig $N$ Zustände mit unterschiedlichen Raten $\lambda_1, \ldots, \lambda_N$ steuern kann.
 
 <!--en:b5f04c69-->
 ### Schreib- und Lesevektoren
@@ -59,10 +59,10 @@ Wir geben nun jedem der $H$ Kanäle der Schicht (bei Mamba $H = 2d$) einen $N$-d
 Jeder Kanal $c \in \{1, \ldots, H\}$ aktualisiert dann seine $N$ Zustände und liest daraus seine Ausgabe ab:
 
 <!--en:e9179c3d-->
-![Ein Schritt des selektiven SSM. Aus der Eingabe $\mathbf{x}_t$ mit $H$ Kanälen berechnen drei Projektionen die Schrittweiten $\boldsymbol{\Delta}_t$ (eine pro Kanal), den Schreibvektor $\mathbf{B}_t$ und den Lesevektor $\mathbf{C}_t$ (beide der Länge $N$). Zeile $c$ des Zustands der Form $H \times N$ klingt mit dem Faktor $e^{\Delta_{t,c}\boldsymbol{\lambda}}$ ab und erhält den Beitrag $\Delta_{t,c}\, x_{t,c}\, \mathbf{B}_t$. Für die Ausgabe $y_{t,c}$ lesen wir diese Zeile mit $\mathbf{C}_t$ aus und addieren den direkten Beitrag $D_c\, x_{t,c}$.](../img/mdl-modernrnn-selective-ssm.svg)
+![Ein Schritt des selektiven SSM. Aus der Eingabe $\mathbf{x}_t$ mit $H$ Kanälen berechnen drei Projektionen die Schrittweiten $\boldsymbol{\Delta}_t$ (eine pro Kanal), den Schreibvektor $\mathbf{B}_t$ und den Lesevektor $\mathbf{C}_t$ (beide der Länge $N$). Zeile $c$ des Zustands der Form $H \times N$ klingt mit dem Faktor $e^{\Delta_{t,c}\boldsymbol{\lambda}}$ ab und erhält den Beitrag $\Delta_{t,c}\, x_{t,c}\, \mathbf{B}_t$. Die Ausgabe $y_{t,c}$ ergibt sich durch Auslesen dieser Zeile mit $\mathbf{C}_t$ und Addition des direkten Beitrags $D_c\, x_{t,c}$.](../img/mdl-modernrnn-selective-ssm.svg)
 
 <!--en:5947f02d-->
-:numref:`fig_selective_ssm` zeigt, wo die drei Projektionen wirken. $\boldsymbol{\Delta}_t$ skaliert die Zeilen des Zustands, eine pro Kanal. Dagegen wirken $\mathbf{B}_t$ und $\mathbf{C}_t$ entlang der Spalten und gelten für alle Kanäle gemeinsam. Wie bei :citet:`Gu.Dao.2023` verwendet :eqref:`eq_selective_ssm` den exakten ZOH-Abklingfaktor $e^{\Delta_{t,c}\boldsymbol{\lambda}}$. Das ZOH-Eingabegewicht $(e^{\Delta\lambda} - 1)/\lambda$ nähern wir durch das Euler-Gewicht erster Ordnung $\Delta_{t,c}$ an. Für $\Delta|\lambda| \ll 1$ stimmen die Gewichte näherungsweise überein. Große Schritte $\Delta_{t,c}$ erlauben Schreibgewichte über $1/|\lambda|$ (siehe Aufgabe :exref:`ex_mamba-approximate-write`). Die Tabelle zeigt die Formen aller Größen in :eqref:`eq_selective_ssm`:
+:numref:`fig_selective_ssm` zeigt, wo die drei Projektionen wirken. $\boldsymbol{\Delta}_t$ skaliert die Zeilen des Zustands, eine pro Kanal. Dagegen wirken $\mathbf{B}_t$ und $\mathbf{C}_t$ entlang der Spalten und gelten für alle Kanäle gemeinsam. Wie bei :citet:`Gu.Dao.2023` verwendet :eqref:`eq_selective_ssm` den exakten ZOH-Abklingfaktor $e^{\Delta_{t,c}\boldsymbol{\lambda}}$. Das ZOH-Eingabegewicht $(e^{\Delta\lambda} - 1)/\lambda$ nähern wir durch das Euler-Gewicht erster Ordnung $\Delta_{t,c}$ an. Für $\Delta|\lambda| \ll 1$ stimmen die Gewichte näherungsweise überein. Große Schritte $\Delta_{t,c}$ erlauben Schreibgewichte über $1/|\lambda|$ (siehe Übung :exref:`ex_mamba-approximate-write`). Die Tabelle zeigt die Formen aller Größen in :eqref:`eq_selective_ssm`:
 
 <!--en:46679d73-->
 | Größe | Form | Berechnet aus |
@@ -89,7 +89,7 @@ Jeder Kanal $c \in \{1, \ldots, H\}$ aktualisiert dann seine $N$ Zustände und l
 ## Die Mamba-Schicht
 
 <!--en:7838f754-->
-### Projektionen, Faltung und Gate
+### Projektionen, Faltung und Gatter
 
 <!--en:dd8885ff-->
 Der `Mamba`-Block :cite:`Gu.Dao.2023` bettet das selektive SSM in eine Architektur mit drei Bausteinen ein: Projektionen, die Kanäle mischen, eine kanalweise kausale Faltung der Breite 4 und ein multiplikatives Ausgabegatter nach dem Vorbild von SwiGLU (:numref:`fig_mamba_block`):
@@ -146,10 +146,10 @@ Das Modul `Mamba` bettet `SelectiveSSM` in die zweigeteilte Architektur aus :num
 ### Selektives Kopieren mit Mamba
 
 <!--en:9d5b5988-->
-Wir trainieren nun `Mamba` ($N = 4$ Zustände pro Kanal) und seine nichtselektive Variante `Mamba, not selective` auf selektives Kopieren. Bei dieser Ablation (`selective=False`) bleiben die Projektionen, die Faltung der Breite 4 und das SiLU-Gate identisch:
+Wir trainieren nun `Mamba` ($N = 4$ Zustände pro Kanal) und seine nichtselektive Variante `Mamba, not selective` auf selektives Kopieren. Bei dieser Ablation (`selective=False`) bleiben die Projektionen, die Faltung der Breite 4 und das SiLU-Gatter identisch:
 
 <!--en:2a4d0b44-->
-`Mamba` kopiert fast jedes Symbol. Die Genauigkeit beträgt mindestens $95\%$ und liegt meist nahe bei $100\%$, also höher als bei `minGRU`. Die nichtselektive Kontrollvariante verliert mehr als $30$ Prozentpunkte, und ihre Ergebnisse schwanken stark von Lauf zu Lauf. Das entspricht dem Ergebnis der Ablation in :citet:`Gu.Dao.2023`. Beide Modelle haben dieselben Projektionen, dieselbe Faltung und dasselbe Gate. Der Unterschied geht also allein auf die Auswahl zurück. In Aufgabe :exref:`ex_mamba-longer-sequences` untersuchen Sie, ob das Modell ohne weiteres Training auf Sequenzen mit $4{,}096$ Fülltoken extrapoliert.
+`Mamba` kopiert fast jedes Symbol. Die Genauigkeit beträgt mindestens $95\%$ und liegt meist nahe bei $100\%$, also höher als bei `minGRU`. Die nichtselektive Kontrollvariante verliert mehr als $30$ Prozentpunkte, und ihre Ergebnisse schwanken stark von Lauf zu Lauf. Das entspricht dem Ergebnis der Ablation in :citet:`Gu.Dao.2023`. Beide Modelle haben dieselben Projektionen, dieselbe Faltung und dasselbe Gatter. Der Unterschied geht also allein auf die Auswahl zurück. Übung :exref:`ex_mamba-longer-sequences` prüft, ob das Modell ohne weiteres Training auf Sequenzen mit $4{,}096$ Fülltoken extrapoliert.
 
 <!--en:d256100e-->
 ### Beiträge zum Zustand
@@ -164,7 +164,7 @@ Wir ergänzen `log_coefficients` in `d2l.S4D`. Damit erhalten wir die logarithmi
 Welche der beiden Schichten sollen wir untersuchen? Das Training gibt dem Modell nicht vor, welche Schicht die Auswahl treffen soll. Deshalb untersuchen wir beide. Die Funktion `layer_contributions` führt die Blöcke unterhalb der untersuchten Schicht aus. Für eine Testsequenz `X`, die mit dem ersten Abfragetoken endet (`X[:, :-3]`), entnimmt sie der Schicht die logarithmierten Abklingfaktoren und die Schreibbeiträge und wertet `state_contributions` aus. Wir wenden sie auf beide Schichten von `S4D` und auf beide Schichten der zwei trainierten `Mamba`-Modelle an:
 
 <!--en:6a43e6bd-->
-Die kausale Faltung der Breite 4 verteilt jedes markierte Symbol auf bis zu 4 aufeinanderfolgende Positionen. Daher erfasst `symbol_windows` für jedes Symbol das an seiner Position beginnende Fenster der Länge 4 (insgesamt $\le 1.6\%$ der Sequenz). Für jede Schicht geben wir aus, welcher Anteil des Endzustands aus diesen Fenstern stammt. Dann plotten wir für jedes Modell die Beiträge aller $1{,}025$ Positionen in der Schicht mit dem größeren Anteil:
+Die kausale Faltung der Breite 4 verteilt jedes markierte Symbol auf bis zu 4 aufeinanderfolgende Positionen. Daher erfasst `symbol_windows` für jedes Symbol das an seiner Position beginnende Fenster der Länge 4 (insgesamt $\le 1.6\%$ der Sequenz). Für jede Schicht geben wir aus, welcher Anteil des Endzustands aus diesen Fenstern stammt. Dann tragen wir für jedes Modell die Beiträge aller $1{,}025$ Positionen auf in der Schicht mit dem größeren Anteil:
 
 <!--en:dd011d86-->
 Dieser Anteil hängt davon ab, wo die Symbole in einer einzelnen Sequenz zufällig liegen. Ein lokales Maß ist das *Spitzenverhältnis* (spike ratio). Dazu teilen wir den größten Beitrag im Fenster eines Symbols von 4 Schritten durch den Beitrag des unmittelbar vorhergehenden Fülltokens. Wieder berechnen wir den Wert für beide Schichten und bilden jeweils den Median über die Symbole aus 64 neuen Testsequenzen:
@@ -179,7 +179,7 @@ Wie erzeugt eine Schicht eine solche Spitze? Es liegt nahe, dass sie bei jedem S
 ### Sprachmodellierung
 
 <!--en:986607fd-->
-Abschließend vergleichen wir `Mamba`, `minGRU` und `attention` auf WikiText-103 auf Byteebene (`d2l.SeqLM`, 4 Blöcke der Breite $d = 256$, Fenster von 128 Byte, 1000 Schritte). Zunächst laden wir den Datenstrom von `WikiText103` in Fenstern zu 128 Byte:
+Abschließend vergleichen wir `Mamba`, `minGRU` und `attention` auf WikiText-103 auf Byte-Ebene (`d2l.SeqLM`, 4 Blöcke der Breite $d = 256$, Fenster von 128 Byte, 1000 Schritte). Zunächst laden wir den Datenstrom von `WikiText103` in Fenstern zu 128 Byte:
 
 <!--en:ac9e82df-->
 Dann definieren wir `text_model(mixer, d)` und konfigurieren die vier Versuchsvarianten in `arms`. Dazu gehört `minGRU, d=309` mit $3.99\textrm{M}$ Parametern. Diese Variante hat ebenso viele Parameter wie `Mamba` mit seinen zusätzlichen Kanälen:
@@ -188,13 +188,13 @@ Dann definieren wir `text_model(mixer, d)` und konfigurieren die vier Versuchsva
 Mit `d2l.text_table` trainieren wir jede Architektur mit zwei Zufallsstartwerten über je $1{,}000$ Schritte. Die Tabelle zeigt den Validierungsverlust nach Positionsbereichen im Fenster sowie die Latenz pro Schritt:
 
 <!--en:72084a19-->
-`Mamba` erreicht $1.30$ Nats/Byte und damit denselben Wert wie die vollständigen Modelle `LSTM` und `GRU` aus :numref:`subsec_deep-rnn`, obwohl das Training einen parallelen Scan nutzt. Gegenüber `minGRU` gleicher Breite sinkt der Verlust um $0.05$ Nats/Byte, gegenüber `minGRU, d=309` mit gleicher Parameteranzahl um $0.03$ Nats/Byte. Der Scan von `Mamba` verarbeitet pro Token einen Zustand mit $H \times N = 512 \times 16 = 8{,}192$ Zahlen. Das ist $32\times$ so viel wie bei `minGRU` mit 256 Zahlen. Ohne fusionierten Kernel dauert ein Trainingsschritt daher $2\times$ bis $4\times$ so lange wie bei `minGRU`. Bei der Inferenz entsprechen die $32d$ Zahlen des Zustands und die $6d$ Zahlen im Puffer der Faltung der Breite 4 aber nur dem KV-Cache von 19 Token bei Multi-Head-Attention. Den Mamba-Zustand der Form $H \times N$ können wir auch als Matrixspeicher $\mathbf{S}_t$ auffassen. Das äußere Produkt $(\boldsymbol{\Delta}_t \odot \mathbf{x}_t)\mathbf{B}_t^\top$ aktualisiert ihn, und $\mathbf{C}_t$ fragt ihn ab. Diese Sicht führt direkt zu den Rekurrenzen mit Matrixzustand und zum Training mit blockweiser Matrizenmultiplikation in :numref:`sec_matrix-state`.
+`Mamba` erreicht $1.30$ Nat/Byte und damit denselben Wert wie die vollständigen Modelle `LSTM` und `GRU` aus :numref:`subsec_deep-rnn`, obwohl das Training einen parallelen Scan nutzt. Gegenüber `minGRU` gleicher Breite sinkt der Verlust um $0.05$ Nat/Byte, gegenüber `minGRU, d=309` mit gleicher Parameteranzahl um $0.03$ Nat/Byte. Der Scan von `Mamba` verarbeitet pro Token einen Zustand mit $H \times N = 512 \times 16 = 8{,}192$ Zahlen. Das ist $32\times$ so viel wie bei `minGRU` mit 256 Zahlen. Ohne fusionierten Kernel dauert ein Trainingsschritt daher $2\times$ bis $4\times$ so lange wie bei `minGRU`. Bei der Inferenz entsprechen die $32d$ Zahlen des Zustands und die $6d$ Zahlen im Puffer der Faltung der Breite 4 aber nur dem KV-Cache von 19 Token bei Multi-Head-Attention. Den Mamba-Zustand der Form $H \times N$ können wir auch als Matrixspeicher $\mathbf{S}_t$ auffassen. Das äußere Produkt $(\boldsymbol{\Delta}_t \odot \mathbf{x}_t)\mathbf{B}_t^\top$ aktualisiert ihn, und $\mathbf{C}_t$ fragt ihn ab. Diese Sicht führt direkt zu den Rekurrenzen mit Matrixzustand und zum Training mit blockweiser Matrizenmultiplikation in :numref:`sec_matrix-state`.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
 
 <!--en:f723656f-->
-Zeitinvariante Zustandsraummodelle gewichten frühere Eingaben allein nach ihrem zeitlichen Abstand. Daher scheitern sie an Aufgaben wie dem selektiven Kopieren, die eine inhaltsabhängige Auswahl erfordern. Selektive Zustandsraummodelle berechnen aus jedem Eingabetoken die Schrittweiten $\boldsymbol{\Delta}_t = \textrm{softplus}(\mathbf{W}_\Delta \mathbf{x}_t + \mathbf{b}_\Delta)$ pro Kanal sowie die gemeinsamen Schreib- und Lesevektoren $\mathbf{B}_t, \mathbf{C}_t$. Bei einem einzigen Zustand ($N = 1$) ergibt $e^{-\textrm{softplus}(s_t)} = \sigma(-s_t)$ wieder das Update-Gatter von `MinGRU`. Initialisieren wir $N$ Zustände mit den Raten $-1, \ldots, -N$ und wählen die Bias-Werte so, dass $\Delta$ logarithmisch gleichverteilt ist, verbindet `Mamba` die inhaltsabhängige Auswahl mit einem Gedächtnis über mehrere Zeitskalen. Differenzieren wir den parallelen Scan mit einem Rückwärtsscan (`adjoint_scan`), müssen wir die Zwischenergebnisse der $O(\log_2 T)$ Verdopplungsrunden nicht speichern. Beim selektiven Kopieren erreicht `Mamba` eine Genauigkeit von mindestens $95\%$. Ohne Selektivität sinkt sie um $>30$ Prozentpunkte. Für diese Genauigkeit genügen wenige Kanäle, die bei Fülltoken eingefroren bleiben und jedes Symbol mit einem großen Schritt schreiben. Auf WikiText-103 auf Byteebene erreicht das Modell denselben Verlust wie die vollständigen LSTM- und GRU-Modelle und unterbietet `MinGRU` mit gleicher Parameteranzahl um $0.03$ Nats/Byte.
+Zeitinvariante Zustandsraummodelle gewichten frühere Eingaben allein nach ihrem zeitlichen Abstand. Daher scheitern sie an Aufgaben wie dem selektiven Kopieren, die eine inhaltsabhängige Auswahl erfordern. Selektive Zustandsraummodelle berechnen aus jedem Eingabetoken die Schrittweiten $\boldsymbol{\Delta}_t = \textrm{softplus}(\mathbf{W}_\Delta \mathbf{x}_t + \mathbf{b}_\Delta)$ pro Kanal sowie die gemeinsamen Schreib- und Lesevektoren $\mathbf{B}_t, \mathbf{C}_t$. Bei einem einzigen Zustand ($N = 1$) ergibt $e^{-\textrm{softplus}(s_t)} = \sigma(-s_t)$ wieder das Update-Gatter von `MinGRU`. Initialisieren wir $N$ Zustände mit den Raten $-1, \ldots, -N$ und wählen die Bias-Werte so, dass $\Delta$ logarithmisch gleichverteilt ist, verbindet `Mamba` die inhaltsabhängige Auswahl mit einem Gedächtnis über mehrere Zeitskalen. Differenzieren wir den parallelen Scan mit einem Rückwärtsscan (`adjoint_scan`), müssen wir die Zwischenergebnisse der $O(\log_2 T)$ Verdopplungsrunden nicht speichern. Beim selektiven Kopieren erreicht `Mamba` eine Genauigkeit von mindestens $95\%$. Ohne Selektivität sinkt sie um $>30$ Prozentpunkte. Für diese Genauigkeit genügen wenige Kanäle, die bei Fülltoken eingefroren bleiben und jedes Symbol mit einem großen Schritt schreiben. Auf WikiText-103 auf Byte-Ebene erreicht das Modell denselben Verlust wie die vollständigen LSTM- und GRU-Modelle und unterbietet `MinGRU` mit gleicher Parameteranzahl um $0.03$ Nat/Byte.
 
 <!--en:2294243a-->
 ## Übungen
@@ -225,10 +225,10 @@ Zeitinvariante Zustandsraummodelle gewichten frühere Eingaben allein nach ihrem
 1. [code] **Generierung.** Ergänzen Sie eine Methode `step` in `SelectiveSSM` und in `Mamba`. Sie soll ausgehend vom SSM-Zustand und den letzten drei Eingaben der Faltung ein einzelnes Token verarbeiten und die Ausgabe sowie den neuen Zustand zurückgeben. Prüfen Sie, ob die schrittweise Verarbeitung einer Sequenz die Ausgaben des Vorwärtsdurchlaufs reproduziert. Wie viele Zahlen gibt die Schicht von Token zu Token weiter?
 
 <!--en:c8772a6f-->
-1. [code] **Kurzes Gedächtnis zu Trainingsbeginn.** Die minGRU hat das Kopieren gelernt, obwohl ihre Gates anfangs nur ein Gedächtnis von etwa einem Schritt haben. Prüfen Sie die Erklärung, dass die Gates von den Symbolen lernen, die den Abfragen am nächsten liegen.
+1. [code] **Kurzes Gedächtnis zu Trainingsbeginn.** Die minGRU hat das Kopieren gelernt, obwohl ihre Gatter anfangs nur ein Gedächtnis von etwa einem Schritt haben. Prüfen Sie die Erklärung, dass die Gatter von den Symbolen lernen, die den Abfragen am nächsten liegen.
    :exlabel:`ex_mamba-short-memories`
-    1. Zeichnen Sie vor und nach dem Training die Gate-Werte der minGRU bei Fülltoken auf. Bestimmen Sie für das trainierte Modell die Genauigkeit für jede Abfrage getrennt, aufgeschlüsselt nach dem Abstand des Symbols zu seiner Abfrage. Welche Symbole kopiert es am besten?
-    1. Trainieren Sie das Mamba-Modell mit anfänglichen Schrittweiten zwischen 0.5 und 1 (`dt_min=0.5, dt_max=1.0`). Damit hat jeder Zustand anfangs ein Gedächtnis von höchstens zwei Schritten. Lernt das Modell innerhalb des Trainingsbudgets, die Symbole zu kopieren? Falls ja, plotten Sie die Schrittweiten der ersten Schicht bei Fülltoken vor und nach dem Training.
+    1. Zeichnen Sie vor und nach dem Training die Gatterwerte der minGRU bei Fülltoken auf. Bestimmen Sie für das trainierte Modell die Genauigkeit für jede Abfrage getrennt, aufgeschlüsselt nach dem Abstand des Symbols zu seiner Abfrage. Welche Symbole kopiert es am besten?
+    1. Trainieren Sie das Mamba-Modell mit anfänglichen Schrittweiten zwischen 0.5 und 1 (`dt_min=0.5, dt_max=1.0`). Damit hat jeder Zustand anfangs ein Gedächtnis von höchstens zwei Schritten. Lernt das Modell innerhalb des Trainingsbudgets, die Symbole zu kopieren? Falls ja, tragen Sie die Schrittweiten der ersten Schicht bei Fülltoken vor und nach dem Training auf.
     1. Wiederholen Sie beide Versuche mit 4096 Positionen vor den Abfragen, sodass ein Symbol seltener nahe an einer Abfrage liegt. Initialisieren Sie die minGRU dabei wie im Experiment zum Abruf über lange Zeitabstände in :numref:`sec_ssm`.
 
 <!--en:5b6bf7a0-->
@@ -247,7 +247,7 @@ Selektive Zustandsraummodelle (Mamba)<br>**Selektives Kopieren · eingabeabhäng
 - **Grenze fester Faltungskerne:** In §{sec_ssm} gewichtet `S4D` jedes Token, das $k$ Schritte zurückliegt, mit demselben Faltungskoeffizienten $K_k$. Dabei kann das Token eine zentrale Entität bezeichnen oder nur als Fülltoken dienen.
 
 <!--en:73347de6-->
-- **Natürliche Sprache erfordert inhaltsabhängige Auswahl:** Beim Lesen müssen wir wichtige Substantive fest im Gedächtnis verankern und über unterschiedlich lange Teilsätze hinweg behalten. Fülltoken dazwischen können wir übergehen.
+- **Natürliche Sprache erfordert inhaltsabhängige Auswahl:** Wichtige Substantive müssen fest im Gedächtnis verankert und über unterschiedlich lange Teilsätze hinweg behalten werden, während Fülltoken dazwischen übergangen werden.
 
 <!--en:8308fd11-->
 - **Warum keine LTI-Faltung selektiv kopieren kann:** Stehen die Zielsymbole in jeder Sequenz an anderen, zufälligen Positionen, kann kein festes, nur vom Abstand abhängiges Gewicht $K_k$ die Zielsymbole erfassen.
@@ -259,7 +259,7 @@ Selektive Zustandsraummodelle (Mamba)<br>**Selektives Kopieren · eingabeabhäng
 [Zwei Ansätze in einem Modell]{.kicker}
 
 <!--en:3653a55f-->
-- **Was `MinGRU` (§{sec_linear-recurrence}) bietet:** ein eingabeabhängiges Gate $\mathbf{z}_t(\mathbf{x}_t)$, aber nur $N = 1$ Skalar pro Kanal mit anfänglich $\tau_{1/2} = 1$.
+- **Was `MinGRU` (§{sec_linear-recurrence}) bietet:** ein eingabeabhängiges Gatter $\mathbf{z}_t(\mathbf{x}_t)$, aber nur $N = 1$ Skalar pro Kanal mit anfänglich $\tau_{1/2} = 1$.
 
 <!--en:6dc38fc1-->
 - **Was `S4D` (§{sec_ssm}) bietet:** $N = 16$ Abklingraten $-1, \ldots, -16$ pro Kanal mit logarithmisch gleichverteilten Schrittweiten (Halbwertszeiten über alle Kanäle von $0.4$ bis $693$), aber eine feste LTI-Schrittweite $\Delta_c$.
@@ -289,13 +289,13 @@ Selektive Zustandsraummodelle (Mamba)<br>**Selektives Kopieren · eingabeabhäng
 [Ergebnisse der Baselines]{.kicker}
 
 <!--en:c6827c56-->
-Wir trainieren `SeqLM` mit 2 Blöcken ($d = 48$) über $1{,}500$ Adam-Schritte ($\text{lr} = 3 \times 10^{-3}$, Batchgröße $64$, je zwei Läufe):
+Training eines `SeqLM` mit 2 Blöcken ($d = 48$) über $1{,}500$ Adam-Schritte ($\text{lr} = 3 \times 10^{-3}$, Batchgröße $64$, je zwei Läufe):
 
 <!--en:498aa7b0-->
 - **`S4D` bleibt nahe am Zufallsniveau ($\le 0.20$):** Feste, nur vom Abstand abhängige Gewichte können Symbolen nicht folgen, wenn deren Positionen zufällig wechseln.
 
 <!--en:d747e48e-->
-- **Warum `minGRU` trotz anfänglicher Gate-Halbwertszeiten von 1 Schritt erfolgreich ist ($\approx 0.75$ bis $0.95$):** Beim Abruf mit fester Verzögerung von $1{,}000$ Schritten (§{sec_ssm}) ist der Abstand immer gleich. Hier liegen markierte Symbole gelegentlich nur wenige Schritte vor den Abfragen. Gradienten über kurze Abstände lehren die Gates nach und nach, bei Fülltoken `0` geschlossen zu bleiben.
+- **Warum `minGRU` trotz anfänglicher Halbwertszeiten der Gatter von 1 Schritt erfolgreich ist ($\approx 0.75$ bis $0.95$):** Beim Abruf mit fester Verzögerung von $1{,}000$ Schritten (§{sec_ssm}) ist der Abstand immer gleich. Hier liegen markierte Symbole gelegentlich nur wenige Schritte vor den Abfragen. Gradienten über kurze Abstände lehren die Gatter nach und nach, bei Fülltoken `0` geschlossen zu bleiben.
 
 <!--en:8aaa421c-->
 ::: {.slide title="Exakte Dualität zwischen Softplus-Schrittweiten und Sigmoid-Gates"}
@@ -304,7 +304,7 @@ Wir trainieren `SeqLM` mit 2 Blöcken ($d = 48$) über $1{,}500$ Adam-Schritte (
 [Satz 1 (Gu & Dao, 2023)]{.kicker}
 
 <!--en:1c97577e-->
-- **Exakte Äquivalenz in einer Dimension ($N = 1, \lambda = -1$):** Diskretisieren wir $h'(t) = -h(t) + x(t)$ mit der Schrittweite $\Delta_t = \textrm{softplus}(s_t)$, erhalten wir $h_t = z_t h_{t-1} + (1 - z_t)x_t$ (`MinGRU`).
+- **Exakte Äquivalenz in einer Dimension ($N = 1, \lambda = -1$):** Die Diskretisierung von $h'(t) = -h(t) + x(t)$ mit der Schrittweite $\Delta_t = \textrm{softplus}(s_t)$ ergibt $h_t = z_t h_{t-1} + (1 - z_t)x_t$ (`MinGRU`).
 
 <!--en:ee45d29d-->
 - **Variabler Takt:** Fülltoken ($s_t = -4.6 \implies \Delta_t \approx 0.01, z_t \approx 0.99$) frieren den Zustand ein, markierte Symbole ($s_t = +2.0 \implies \Delta_t \approx 2.13, z_t \approx 0.12$) überschreiben ihn.
@@ -364,7 +364,7 @@ Jeder Tensor in `SelectiveSSM` hat eine bestimmte Funktion für die $H = 2d$ Kan
 2. **Kurze kausale Faltung:** Eine kanalweise kausale `Conv1d` der Breite $4$ mit anschließendem $\textrm{SiLU}$ mischt $4$ aufeinanderfolgende Token vor der Berechnung von $\boldsymbol{\Delta}_t, \mathbf{B}_t, \mathbf{C}_t$. So berücksichtigt die Auswahl den lokalen Kontext.
 
 <!--en:490d7a79-->
-3. **Selektives SSM und Gate nach dem Vorbild von SwiGLU:** Das elementweise Produkt $\textrm{SSM}(\mathbf{U}) \odot \textrm{SiLU}(\mathbf{Z})$ wird auf die Breite $d$ zurückprojiziert. Dazu dient $\mathbf{W}_\textrm{out}$.
+3. **Selektives SSM und Gatter nach dem Vorbild von SwiGLU:** Das elementweise Produkt $\textrm{SSM}(\mathbf{U}) \odot \textrm{SiLU}(\mathbf{Z})$ wird auf die Breite $d$ zurückprojiziert. Dazu dient $\mathbf{W}_\textrm{out}$.
 
 <!--en:a776225f-->
 ::: {.slide title="Hoher Aktivierungsspeicherbedarf bei vierdimensionalen Scans"}
@@ -373,7 +373,7 @@ Jeder Tensor in `SelectiveSSM` hat eine bestimmte Funktion für die $H = 2d$ Kan
 [Speicher als Flaschenhals]{.kicker}
 
 <!--en:97b78b22-->
-- **Keine Abkürzung per FFT:** Zeitlich veränderliches $\boldsymbol{\Delta}_t$ schließt eine LTI-Faltung aus. Wir brauchen einen vierdimensionalen parallelen Scan über $(B, T, H, N)$.
+- **Keine Abkürzung per FFT:** Zeitlich veränderliches $\boldsymbol{\Delta}_t$ schließt eine LTI-Faltung aus und erfordert einen vierdimensionalen parallelen Scan über $(B, T, H, N)$.
 
 <!--en:7681259a-->
 - **32× so großer Zustand ($H = 2d, N = 16$):** Bei direkter automatischer Differentiation bleiben $\sim 20$ Zwischentensoren aus den Verdopplungsrunden gespeichert. Das kostet $\sim 2\text{ GB}$ pro Schicht in kleinen Versuchen und $\sim 190\text{ GB}$ pro Schicht bei großen Sprachmodellen.
@@ -397,7 +397,7 @@ Jeder Tensor in `SelectiveSSM` hat eine bestimmte Funktion für die $H = 2d$ Kan
 [Vergleich der Gradienten]{.kicker}
 
 <!--en:859ae12c-->
-Wir vergleichen die Gradienten $\partial \ell / \partial \mathbf{a}$ und $\partial \ell / \partial \mathbf{b}$ aus `adjoint_scan` mit der automatischen Differentiation durch `linear_scan` für einen Batch mit Sequenzlänge $T = 100$:
+Vergleich der Gradienten $\partial \ell / \partial \mathbf{a}$ und $\partial \ell / \partial \mathbf{b}$ aus `adjoint_scan` mit der automatischen Differentiation durch `linear_scan` für einen Batch mit Sequenzlänge $T = 100$:
 
 <!--en:785bef0c-->
 Der zeitlich rückwärts laufende adjungierte Scan liefert bis auf `float32`-Genauigkeit ($\sim 10^{-6}$) dieselben Gradienten und benötigt nur einen Bruchteil des Aktivierungsspeichers.
@@ -409,7 +409,7 @@ Der zeitlich rückwärts laufende adjungierte Scan liefert bis auf `float32`-Gen
 [Kontrollierte Ablation]{.kicker}
 
 <!--en:86e36aea-->
-Wir trainieren `Mamba` mit 2 Blöcken ($N = 4$) sowie `Mamba, not selective` (`selective=False`). Die Eingabe- und Ausgabeprojektionen, die kausale Faltung der Breite 4 und das SiLU-Ausgabegatter sind identisch. In der zweiten Variante sind $\boldsymbol{\Delta}, \mathbf{B}, \mathbf{C}$ gelernte Konstanten pro Kanal:
+Training von `Mamba` mit 2 Blöcken ($N = 4$) im Vergleich zu `Mamba, not selective` (`selective=False`, identische Eingabe- und Ausgabeprojektionen, kausale Faltung der Breite 4 und SiLU-Ausgabegatter, aber feste gelernte Kanalkonstanten $\boldsymbol{\Delta}, \mathbf{B}, \mathbf{C}$):
 
 <!--en:569bfac3-->
 **Die Selektivität entscheidet:** `Mamba` erreicht **eine Genauigkeit von mindestens $0.95$**, meist nahe $1.00$. Bleiben $\boldsymbol{\Delta}, \mathbf{B}, \mathbf{C}$ im ansonsten identischen Block über alle Token konstant, sinkt die Genauigkeit um **$>30$ Prozentpunkte**. Die Ergebnisse streuen stark mit dem Zufallsstartwert.
@@ -433,7 +433,7 @@ Wir trainieren `Mamba` mit 2 Blöcken ($N = 4$) sowie `Mamba, not selective` (`s
 [Profil der Zustandsbeiträge]{.kicker}
 
 <!--en:350b591a-->
-Für jede Schicht zeigen wir den Anteil des Endzustands aus den Symbolfenstern ($1.6\%$ der Positionen). Für die selektivere Schicht jedes Modells zeigen wir zudem die Beiträge aller $1{,}025$ Positionen:
+Anteil des Endzustands aus den Symbolfenstern ($1.6\%$ der Positionen) pro Schicht sowie Beitrag aller $1{,}025$ Positionen in der jeweils selektiveren Schicht jedes Modells:
 
 <!--en:a315ceb3-->
 ::: {.slide title="Auswahl messen mit dem Spitzenverhältnis zwischen Symbol und Fülltoken"}
@@ -442,7 +442,7 @@ Für jede Schicht zeigen wir den Anteil des Endzustands aus den Symbolfenstern (
 [Große Schritte in wenigen Kanälen]{.kicker}
 
 <!--en:094e1515-->
-Für das **Spitzenverhältnis** teilen wir den höchsten Beitrag im Fenster von 4 Token ab einem Symbol durch den Beitrag des unmittelbar vorhergehenden Fülltokens. Für beide Schichten bilden wir den Median über die Symbole aus $64$ Testsequenzen:
+Das **Spitzenverhältnis** teilt den höchsten Beitrag im Fenster von 4 Token ab einem Symbol durch den Beitrag des unmittelbar vorhergehenden Fülltokens (Median über die Symbole aus $64$ Testsequenzen in beiden Schichten):
 
 <!--en:e7522159-->
 - **Verstärkung um Größenordnungen:** In einer selektiven Schicht von `Mamba` tragen die Symbole **Hunderte bis Zehntausende Male** so viel bei wie benachbarte Fülltoken. Bei `S4D` beträgt der Faktor höchstens einige Zehn. Ein fester Filter kann auf ein Token stärker reagieren als auf ein anderes, es aber nicht länger behalten. Beide Schichten können eine Auswahl treffen oder nur eine. Welche es ist, variiert von Lauf zu Lauf.
@@ -451,7 +451,7 @@ Für das **Spitzenverhältnis** teilen wir den höchsten Beitrag im Fenster von 
 - **Wenige Kanäle steuern die Auswahl:** Jedes Symbol wird von **zwei oder drei der $H = 96$ Kanäle** getragen. Bei Fülltoken gilt $\Delta_{t,c} \approx 10^{-5}$. Ihr Zustand bleibt eingefroren, und der Schreibbeitrag ist verschwindend klein. Beim Symbol wählen sie Schrittweiten von $\Delta_{t,c} \approx 0.1$ bis $1.5$ und **schreiben es mit hohem Gewicht** ($\Delta_{t,c} x_{t,c}\mathbf{B}_t$). Der frühere Zustand klingt dabei nur wenig ab. Die Spitze entsteht durch starkes Schreiben in sonst eingefrorene Kanäle und nicht durch Leeren des Zustands.
 
 <!--en:403564a1-->
-::: {.slide title="Mamba, minGRU und Attention auf WikiText-103 auf Byteebene"}
+::: {.slide title="Mamba, minGRU und Attention auf WikiText-103 auf Byte-Ebene"}
 
 <!--en:a94e4287-->
 [Benchmark zur Sprachmodellierung]{.kicker}
@@ -460,13 +460,13 @@ Für das **Spitzenverhältnis** teilen wir den höchsten Beitrag im Fenster von 
 Vergleich von `Mamba`, `minGRU` und kausaler `attention` ($d = 256$) mit je 4 Blöcken sowie `minGRU, d=309` mit angeglichener Parameteranzahl ($3.99\text{M}$ Parameter) auf Fenstern von 128 Byte aus WikiText-103:
 
 <!--en:323f8488-->
-`Mamba` erreicht **$1.30$ Nats/Byte** und liegt damit gleichauf mit dem vollständigen sequenziellen LSTM und der GRU aus §{sec_lstm}, obwohl das Training einen parallelen Scan nutzt. Gegenüber `minGRU, d=309` mit gleicher Parameteranzahl sinkt der Verlust um **$0.03$ Nats/Byte**.
+`Mamba` erreicht **$1.30$ Nat/Byte** und liegt damit gleichauf mit dem vollständigen sequenziellen LSTM und der GRU aus §{sec_lstm}, obwohl das Training einen parallelen Scan nutzt. Gegenüber `minGRU, d=309` mit gleicher Parameteranzahl sinkt der Verlust um **$0.03$ Nat/Byte**.
 
 <!--en:dfd1fd50-->
-::: {.slide title="Verständnisfragen zu Softplus-Gates, Zustandsgröße und adjungiertem Scan"}
+::: {.slide title="Verständnisfragen zu Softplus-Gattern, Zustandsgröße und adjungiertem Scan"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:aa6b5a39-->
 Beantworten Sie die folgenden drei Fragen:
@@ -478,13 +478,13 @@ Beantworten Sie die folgenden drei Fragen:
 2. Betrachten Sie eine `Mamba`-Schicht der Modellbreite $d = 256$ ($H = 2d = 512$, $N = 16$, kausale Faltung der Breite 4). Wie viele Zahlen speichert sie bei der autoregressiven Generierung insgesamt pro Sequenz? Wie vielen Token im KV-Cache einer Attention-Schicht ($2d$ Zahlen/Token) entspricht das?
 
 <!--en:10174a7c-->
-3. Warum senkt `adjoint_scan` den Aktivierungsspeicherbedarf des Scans von $O(B T H N \log_2 T)$ auf $O(B T H N)$?
+3. Warum senkt `adjoint_scan` den Speicherbedarf des Scans für Aktivierungen von $O(B T H N \log_2 T)$ auf $O(B T H N)$?
 
 <!--en:557b98b6-->
 **Lösungen:**
 
 <!--en:eff4cdaf-->
-1. Da $e^{-\textrm{softplus}(s_t)} = \sigma(-s_t) = 0.999$ gilt, brauchen wir $-s_t = \log(0.999 / 0.001) = \log 999 \approx 6.91 \implies \mathbf{s_t \approx -6.91}$ ($\Delta_t \approx 0.001$).
+1. Aus $e^{-\textrm{softplus}(s_t)} = \sigma(-s_t) = 0.999$ folgt $-s_t = \log(0.999 / 0.001) = \log 999 \approx 6.91 \implies \mathbf{s_t \approx -6.91}$ ($\Delta_t \approx 0.001$).
 
 <!--en:e716cf2a-->
 2. Der SSM-Zustand umfasst $H \times N = 512 \times 16 = 8{,}192 = 32d$ Zahlen ($16$ Token im KV-Cache). Hinzu kommen die letzten $3$ Faltungseingaben der Breite $H = 2d$ ($3 \times 2d = 6d$ Zahlen oder $3$ Token im KV-Cache). Zusammen sind das **$38d = 9{,}728$ Zahlen, entsprechend nur $19$ Token im KV-Cache der Attention** bei jeder Sequenzlänge.
@@ -502,7 +502,7 @@ Beantworten Sie die folgenden drei Fragen:
 | Komponente oder Modell | Mathematischer Mechanismus | Fähigkeit und empirisches Ergebnis |
 
 <!--en:2e27813e-->
-| **Identität für Softplus und Gate** | $e^{-\textrm{softplus}(s_t)} = \sigma(-s_t)$ | verbindet die kontinuierliche Schrittweite $\Delta_t$ mit dem `MinGRU`-Update-Gatter $z_t$ |
+| **Identität für Softplus und Gatter** | $e^{-\textrm{softplus}(s_t)} = \sigma(-s_t)$ | verbindet die kontinuierliche Schrittweite $\Delta_t$ mit dem `MinGRU`-Update-Gatter $z_t$ |
 
 <!--en:43566dd1-->
 | **Selektives SSM (`Mamba`)** | $\mathbf{h}_t^{(c)} = e^{\Delta_{t,c}\boldsymbol{\lambda}} \odot \mathbf{h}_{t-1}^{(c)} + \Delta_{t,c} x_{t,c}\mathbf{B}_t$ | tokenabhängige $\boldsymbol{\Delta}_t, \mathbf{B}_t, \mathbf{C}_t$ und Raten $\lambda_n = -n$ für mehrere Zeitskalen |
@@ -514,4 +514,4 @@ Beantworten Sie die folgenden drei Fragen:
 | **Selektives Kopieren** | $4$ Symbole an zufälligen Positionen unter $1{,}024$ Fülltoken | `Mamba` erreicht **mindestens $0.95$** (`S4D`: $\le 0.20$, Mamba ohne Auswahl verliert $>30$ Prozentpunkte) |
 
 <!--en:f2045d14-->
-| **WikiText-103 auf Byteebene** | `SeqLM` mit 4 Blöcken ($d = 256$, $128$ Byte) | `Mamba` erreicht **$1.30$ Nats/Byte** (gleichauf mit LSTM und GRU, gegenüber `minGRU, d=309` um $0.03$ besser) |
+| **WikiText-103 auf Byte-Ebene** | `SeqLM` mit 4 Blöcken ($d = 256$, $128$ Byte) | `Mamba` erreicht **$1.30$ Nat/Byte** (gleichauf mit LSTM und GRU, gegenüber `minGRU, d=309` um $0.03$ besser) |

@@ -47,7 +47,7 @@ Vergleichen wir dies mit der Näherung $f(x+\epsilon) \approx f(x) + \epsilon f'
 In unserem Beispiel gilt am Punkt $(0, \log 2)$ die Beziehung $\nabla f = [\tfrac13, \tfrac23]^\top$. Setzen wir $\boldsymbol{\epsilon} = (0.01, -0.03)$ in :eqref:`eq_mdl-nabla_use` ein, erhalten wir die Vorhersage $f(0.01, \log 2 - 0.03) \approx \log 3 + \tfrac13 \cdot 0.01 - \tfrac23 \cdot 0.03 \approx 1.081946$. An *jedem* Punkt $(x, y)$ sind die beiden Einträge von $\nabla f$ positiv und ergeben in der Summe eins. Der Gradient von Log-Sum-Exp ist die Softmax-Funktion $\mathbf{p} = \operatorname{softmax}(x, y)$ mit den Einträgen $e^x/(e^x+e^y)$ und $e^y/(e^x+e^y)$.
 
 <!--en:95cb5786-->
-Warum verlangt Differenzierbarkeit mehr als die bloße Existenz partieller Ableitungen? Betrachten wir $f(x, y) = 2xy/(x^2+y^2)$ mit $f(0, 0) = 0$. Auf beiden Koordinatenachsen ist $f$ überall null. Daher haben beide partiellen Ableitungen im Ursprung den Wert $0$, und als lineares Modell kommt nur die konstante Funktion $0$ infrage. Auf der Diagonalen $x = y \neq 0$ gilt jedoch $f(x, x) = 1$, wie nahe wir dem Ursprung auch kommen. Dort kann es also keine lineare Näherung geben. In diesem Beispiel ist $f$ im Ursprung nicht einmal stetig. Aufgabe :exref:`ex_mdl-multivariable-calculus-no-gradient` zeigt, dass sogar eine stetige Funktion alle partiellen Ableitungen besitzen kann, ohne differenzierbar zu sein.
+Warum verlangt Differenzierbarkeit mehr als die bloße Existenz partieller Ableitungen? Betrachten wir $f(x, y) = 2xy/(x^2+y^2)$ mit $f(0, 0) = 0$. Auf beiden Koordinatenachsen ist $f$ überall null. Daher haben beide partiellen Ableitungen im Ursprung den Wert $0$, und als lineares Modell kommt nur die konstante Funktion $0$ infrage. Auf der Diagonalen $x = y \neq 0$ gilt jedoch $f(x, x) = 1$, wie nahe wir dem Ursprung auch kommen. Dort kann es also keine lineare Näherung geben. In diesem Beispiel ist $f$ im Ursprung nicht einmal stetig. Übung :exref:`ex_mdl-multivariable-calculus-no-gradient` zeigt, dass sogar eine stetige Funktion alle partiellen Ableitungen besitzen kann, ohne differenzierbar zu sein.
 
 <!--en:4bb642c6-->
 Zum Glück müssen wir :eqref:`eq_mdl-differentiable` selten direkt prüfen. Es gibt eine praktische hinreichende Bedingung: Alle partiellen Ableitungen existieren in einer Umgebung von $\mathbf{w}$ und sind an der Stelle $\mathbf{w}$ stetig :cite:`Rudin.1976`. Da die partiellen Ableitungen von Log-Sum-Exp überall stetig sind, ist die Funktion überall differenzierbar.
@@ -95,7 +95,7 @@ In unserem Beispiel ist am Punkt $(0, \log 2)$ die Richtung des steilsten Abstie
 Bei dieser Aktualisierung normieren wir den Gradienten nicht. Die Schrittlänge beträgt $\eta\|\nabla\ell\|$ und nimmt damit von selbst ab, wenn der Gradient in der Nähe eines Minimums kleiner wird.
 
 <!--en:5472a183-->
-Leicht übersieht man, dass „Einheitsvektor“ im Satz einen Vektor der *euklidischen* Länge eins bezeichnet. Das ist eine Modellierungsentscheidung und kein Naturgesetz. Beschränken wir stattdessen jede Koordinate des Schritts auf einen Betrag von höchstens eins, ergibt sich der Schritt des steilsten Abstiegs durch komponentenweise Anwendung von $-\operatorname{sign}(\nabla \ell)$. Am Punkt $(0, \log 2)$ lautet dieser Schritt $(-1, -1)$ mit der Steigung $-(\tfrac13 + \tfrac23) = -1$. Adaptive Optimierer wie Adam teilen jede Koordinate der Aktualisierung durch eine laufende Schätzung ihrer Größenordnung (:numref:`chap_optimization`). Ihr Verhalten ähnelt diesem vorzeichenbasierten Schritt viel stärker als dem euklidischen steilsten Abstieg. Aufgabe :exref:`ex_mdl-gradient-based-optimization-steepest-other-norms` untersucht den steilsten Abstieg für andere Normen.
+Leicht übersieht man, dass „Einheitsvektor“ in der Proposition einen Vektor der *euklidischen* Länge eins bezeichnet. Das ist eine Modellierungsentscheidung und kein Naturgesetz. Beschränken wir stattdessen jede Koordinate des Schritts auf einen Betrag von höchstens eins, ergibt sich der Schritt des steilsten Abstiegs durch komponentenweise Anwendung von $-\operatorname{sign}(\nabla \ell)$. Am Punkt $(0, \log 2)$ lautet dieser Schritt $(-1, -1)$ mit der Steigung $-(\tfrac13 + \tfrac23) = -1$. Adaptive Optimierer wie Adam teilen jede Koordinate der Aktualisierung durch eine laufende Schätzung ihrer Größenordnung (:numref:`chap_optimization`). Ihr Verhalten ähnelt diesem vorzeichenbasierten Schritt viel stärker als dem euklidischen steilsten Abstieg. Übung :exref:`ex_mdl-gradient-based-optimization-steepest-other-norms` untersucht den steilsten Abstieg für andere Normen.
 
 <!--en:73afaf3f-->
 ### Gradienten und Niveaumengen
@@ -206,7 +206,7 @@ Setzen wir diese Größen zusammen, erhalten wir genau das Ausgangspolynom: $f(\
 Für eine allgemeine Funktion $f$ ist das quadratische Modell nicht mehr exakt. Wie genau es ist, sehen wir, wenn wir $f$ auf eine Strecke einschränken. Sei $f$ in einer Umgebung der Strecke von $\mathbf{x}_0$ nach $\mathbf{x}$ zweimal stetig differenzierbar. Bezeichnen wir die Verschiebung mit $\boldsymbol{\delta} = \mathbf{x} - \mathbf{x}_0$ und betrachten wir den eindimensionalen Schnitt $\varphi(t) = f(\mathbf{x}_0 + t\boldsymbol{\delta})$. Nach dem linearen Modell :eqref:`eq_mdl-nabla_use` ist seine erste Ableitung $\varphi'(t) = \sum_i \frac{\partial f}{\partial x_i}(\mathbf{x}_0 + t\boldsymbol{\delta})\,\delta_i$. Da jede partielle Ableitung in dieser Summe selbst differenzierbar ist, liefert derselbe Schritt die zweite Ableitung: $\varphi''(t) = \sum_{i,j} \delta_j\frac{\partial^2 f}{\partial x_j\partial x_i}(\mathbf{x}_0 + t\boldsymbol{\delta})\,\delta_i = \boldsymbol{\delta}^\top \mathbf{H}_f(\mathbf{x}_0 + t\boldsymbol{\delta})\,\boldsymbol{\delta}$.
 
 <!--en:ef94d952-->
-Wenden wir nun den eindimensionalen Satz von Taylor mit Lagrange-Restglied (:numref:`subsec_mdl-taylor-series`) auf das Taylorpolynom ersten Grades von $\varphi$ zwischen $0$ und $1$ an. Es gibt ein $\tau \in (0, 1)$ mit $\varphi(1) = \varphi(0) + \varphi'(0) + \tfrac12\varphi''(\tau)$. Für die ursprüngliche Funktion $f$ ergibt das
+Wenden wir nun den eindimensionalen Satz von Taylor mit Lagrange-Restglied (:numref:`subsec_mdl-taylor-series`) auf das Taylor-Polynom ersten Grades von $\varphi$ zwischen $0$ und $1$ an. Es gibt ein $\tau \in (0, 1)$ mit $\varphi(1) = \varphi(0) + \varphi'(0) + \tfrac12\varphi''(\tau)$. Für die ursprüngliche Funktion $f$ ergibt das
 
 <!--en:a0630ce3-->
 Diese Gleichung ist exakt, doch müssen wir dafür die Hesse-Matrix an einem unbekannten Zwischenpunkt $\boldsymbol{\xi}$ auf der Strecke auswerten statt am Ausgangspunkt $\mathbf{x}_0$. Da die zweiten partiellen Ableitungen stetig sind, ändert sich der quadratische Term höchstens um den folgenden Betrag, wenn wir $\mathbf{H}_f(\boldsymbol{\xi})$ durch $\mathbf{H}_f(\mathbf{x}_0)$ ersetzen: $\tfrac12\|\mathbf{H}_f(\boldsymbol{\xi}) - \mathbf{H}_f(\mathbf{x}_0)\|\,\|\boldsymbol{\delta}\|^2 = o(\|\boldsymbol{\delta}\|^2)$. So erhalten wir die *Taylor-Näherung zweiter Ordnung* (second-order Taylor approximation):
@@ -227,7 +227,7 @@ Sowohl die Matrix als auch ihre Eigenwerte $0$ und $\tfrac49$ stimmen mit :eqref
 In unserem Log-Sum-Exp-Beispiel war eine Richtung völlig flach. Betrachten wir nun eine Funktion, die sich in beiden Richtungen krümmt: $\psi(x, y) = xe^{-x^2-y^2}$ am Entwicklungspunkt $\mathbf{x}_0 = (-1, 0)$. Aus den zuvor berechneten partiellen Ableitungen und dem Funktionswert erhalten wir $\psi(-1, 0) = -e^{-1}$ und $\nabla \psi(-1, 0) = (-e^{-1}, 0)$. Noch einmal ableiten ergibt $\mathbf{H}_\psi(-1, 0) = 2e^{-1}\mathbf{I}$. Setzen wir diese Größen in :eqref:`eq_mdl-second_taylor` ein, erhalten wir das quadratische Modell $q(x, y) = e^{-1}\bigl(-1 - (x+1) + (x+1)^2 + y^2\bigr)$. Wie :numref:`fig_mdl-taylor-quadratic` zeigt, sind die Fläche und ihre quadratische Näherung in der Nähe von $(-1, 0)$ kaum zu unterscheiden. Erst weiter entfernt treten die Unterschiede hervor.
 
 <!--en:6b6b4742-->
-![Die Fläche $z = xe^{-x^2-y^2}$ (blau) und ihr Taylorpolynom zweiter Ordnung am Entwicklungspunkt $(-1, 0)$ (orange). Dort stimmen Funktionswert, Steigung und Krümmung überein. In der Nähe des Entwicklungspunkts sind die Flächen daher kaum zu unterscheiden, weiter außen entfernen sie sich voneinander.](../img/mdl-cal-taylor-quadratic.svg)
+![Die Fläche $z = xe^{-x^2-y^2}$ (blau) und ihr Taylor-Polynom zweiter Ordnung am Entwicklungspunkt $(-1, 0)$ (orange). Dort stimmen Funktionswert, Steigung und Krümmung überein. In der Nähe des Entwicklungspunkts sind die Flächen daher kaum zu unterscheiden, weiter außen entfernen sie sich voneinander.](../img/mdl-cal-taylor-quadratic.svg)
 
 <!--en:c8a7b475-->
 Ist der Fehler dieses quadratischen Modells tatsächlich von dritter Ordnung, sollte er bei doppelter Schrittweite etwa achtmal so groß sein. Zur Prüfung wertet die nächste Zelle $\psi$ und $q$ für Schritte der Weite $d$ in jeder Koordinate vom Punkt $(-1, 0)$ aus.
@@ -260,7 +260,7 @@ An dieser Formel können wir die lokale Geometrie direkt ablesen. Gilt für jede
 3. *Hat $\mathbf{H}$ Eigenwerte beider Vorzeichen, so ist $\mathbf{x}_0$ weder eine lokale Minimalstelle noch eine lokale Maximalstelle, sondern ein Sattelpunkt. Das gilt auch dann, wenn zusätzlich der Eigenwert null auftritt.*
 
 <!--en:c7980fe2-->
-*Die entsprechenden Aussagen für Maxima erhalten wir, indem wir den Satz auf $-f$ anwenden. Ist $\mathbf{H}$ singulär und semidefinit, so trifft weder Fall 2 noch Fall 3 zu. Das Kriterium der zweiten Ableitung erlaubt dann keine Entscheidung.*
+*Die entsprechenden Aussagen für Maxima erhalten wir, indem wir die Proposition auf $-f$ anwenden. Ist $\mathbf{H}$ singulär und semidefinit, so trifft weder Fall 2 noch Fall 3 zu. Das Kriterium der zweiten Ableitung erlaubt dann keine Entscheidung.*
 
 <!--en:e74fe08c-->
 **Beweis.** (1) Nehmen wir im Gegenteil an, dass $\mathbf{v}^\top\mathbf{H}\mathbf{v} < 0$ für eine Richtung $\mathbf{v}$ gilt. Für den eindimensionalen Schnitt $\varphi(t) = f(\mathbf{x}_0 + t\mathbf{v})$ gilt $\varphi'(0) = \nabla f(\mathbf{x}_0)\cdot\mathbf{v} = 0$ und $\varphi''(0) = \mathbf{v}^\top\mathbf{H}\mathbf{v} < 0$. Nach dem Kriterium der zweiten Ableitung für eine Variable hat $\varphi$ bei $t = 0$ ein striktes lokales Maximum. Also nimmt $f$ Werte strikt unter $f(\mathbf{x}_0)$ beliebig nahe bei $\mathbf{x}_0$ an. Das widerspricht der Annahme, dass $\mathbf{x}_0$ eine lokale Minimalstelle ist.
@@ -272,7 +272,7 @@ An dieser Formel können wir die lokale Geometrie direkt ablesen. Gilt für jede
 (3) Entlang eines normierten Eigenvektors zum Eigenwert $\lambda > 0$ erfüllt der Schnitt $\varphi$ die Bedingungen $\varphi'(0) = 0$ und $\varphi''(0) = \lambda > 0$. Daher nimmt $f$ Werte strikt über $f(\mathbf{x}_0)$ beliebig nahe bei $\mathbf{x}_0$ an. Entlang eines Eigenvektors zum Eigenwert $\lambda < 0$ nimmt die Funktion strikt kleinere Werte an. $\blacksquare$
 
 <!--en:38887e85-->
-Von diesen drei Aussagen sollten Sie sich vor allem die zweite merken. Nur ihr Beweis erfordert etwas mehr Arbeit. Auch der Fall, in dem das Kriterium keine Entscheidung erlaubt, ist praktisch bedeutsam: Entlang eines Eigenvektors zum Eigenwert null ist das quadratische Modell völlig flach. Dort entscheiden die Terme höherer Ordnung. So haben $x^2 + y^4$ und $x^2 - y^4$ im Ursprung dieselbe Hesse-Matrix $\operatorname{diag}(2, 0)$. Die erste Funktion hat dort dennoch ein striktes Minimum, die zweite einen Sattelpunkt (Aufgabe :exref:`ex_mdl-multivariable-calculus-flat` führt dieses Phänomen noch weiter). :numref:`fig_mdl-cal-second-derivative-test` veranschaulicht alle vier Fälle anhand der quadratischen Modelle unserer Beispiele.
+Von diesen drei Aussagen sollten Sie sich vor allem die zweite merken. Nur ihr Beweis erfordert etwas mehr Arbeit. Auch der Fall, in dem das Kriterium keine Entscheidung erlaubt, ist praktisch bedeutsam: Entlang eines Eigenvektors zum Eigenwert null ist das quadratische Modell völlig flach. Dort entscheiden die Terme höherer Ordnung. So haben $x^2 + y^4$ und $x^2 - y^4$ im Ursprung dieselbe Hesse-Matrix $\operatorname{diag}(2, 0)$. Die erste Funktion hat dort dennoch ein striktes Minimum, die zweite einen Sattelpunkt (Übung :exref:`ex_mdl-multivariable-calculus-flat` führt dieses Phänomen noch weiter). :numref:`fig_mdl-cal-second-derivative-test` veranschaulicht alle vier Fälle anhand der quadratischen Modelle unserer Beispiele.
 
 <!--en:c2d40d5c-->
 ![Niveaulinien des quadratischen Modells $\tfrac12\mathbf{v}^\top\mathbf{H}\mathbf{v}$ (grau), Richtungen seiner Eigenvektoren mit den zugehörigen Eigenwerten (gestrichelt) und Abstiegspfeile $-\mathbf{H}\mathbf{v}$ (rot). (a) $\mathbf{H}\succ 0$: ein Minimum, alle Abstiegspfeile zeigen nach innen. (b) $\mathbf{H}\prec 0$: ein Maximum. (c) Indefinit: ein Sattelpunkt. Der Abstieg verläuft entlang eines Eigenvektors nach innen, entlang des anderen nach außen. (d) Singulär und semidefinit: Entlang des Eigenvektors zum Eigenwert null ist das quadratische Modell flach. Die zweite Ordnung erlaubt keine Entscheidung.](../img/mdl-cal-second-derivative-test.svg)
@@ -293,7 +293,7 @@ Am Punkt $(-1/\sqrt{2}, 0)$ erhalten wir die Eigenwerte $0.858$ und $1.716$ (ent
 In $n$ Dimensionen müssen an einer lokalen Minimalstelle alle $n$ Eigenwerte der Hesse-Matrix nichtnegativ sein. An einer nicht entarteten Minimalstelle müssen alle $n$ strikt positiv sein. Verhielten sich die Vorzeichen der Eigenwerte an einem zufälligen kritischen Punkt wie unabhängige Münzwürfe, so wären alle $n$ mit Wahrscheinlichkeit $2^{-n}$ positiv. Schon das ist für große $n$ verschwindend wenig.
 
 <!--en:f6774257-->
-Überraschenderweise *überschätzt* diese Münzwurfheuristik die Wahrscheinlichkeit, ein Minimum zu finden. Betrachten wir zufällige symmetrische Matrizen aus dem gaußschen orthogonalen Ensemble. Ihre Diagonaleinträge haben die doppelte Varianz der Einträge außerhalb der Diagonalen. Bereits für $n = 2$ beträgt die exakte Wahrscheinlichkeit, dass beide Eigenwerte positiv sind, nur $(1 - 1/\sqrt{2})/2 \approx 0.146$ statt $0.25$ (Aufgabe :exref:`ex_mdl-multivariable-calculus-random-hessians`). Für große $n$ sinkt die Wahrscheinlichkeit wesentlich schneller als exponentiell, nämlich wie $\exp\bigl(-\tfrac{\ln 3}{4}n^2\bigr)$ :cite:`Dean.Majumdar.2006`. Die Eigenwerte einer zufälligen symmetrischen Matrix stoßen einander ab und liegen fast nie alle auf derselben Seite von null.
+Überraschenderweise *überschätzt* diese Münzwurfheuristik die Wahrscheinlichkeit, ein Minimum zu finden. Betrachten wir zufällige symmetrische Matrizen aus dem gaußschen orthogonalen Ensemble. Ihre Diagonaleinträge haben die doppelte Varianz der Einträge außerhalb der Diagonalen. Bereits für $n = 2$ beträgt die exakte Wahrscheinlichkeit, dass beide Eigenwerte positiv sind, nur $(1 - 1/\sqrt{2})/2 \approx 0.146$ statt $0.25$ (Übung :exref:`ex_mdl-multivariable-calculus-random-hessians`). Für große $n$ sinkt die Wahrscheinlichkeit wesentlich schneller als exponentiell, nämlich wie $\exp\bigl(-\tfrac{\ln 3}{4}n^2\bigr)$ :cite:`Dean.Majumdar.2006`. Die Eigenwerte einer zufälligen symmetrischen Matrix stoßen einander ab und liegen fast nie alle auf derselben Seite von null.
 
 <!--en:f3f27090-->
 In zufälligen hochdimensionalen Landschaften sind kritische Punkte bei typischen (hohen) Funktionswerten also fast ausschließlich Sattelpunkte. Erst bei niedrigen Funktionswerten verschiebt sich das Spektrum der Hesse-Matrix zu positiven Eigenwerten hin, sodass Minima überwiegen :cite:`Bray.Dean.2007`. Neuronale Netze zeigen dasselbe Verhalten: Bestimmt man mit dem Newton-Verfahren kritische Punkte auf den Verlustflächen kleiner Netze, so sind die kritischen Punkte mit hohem Verlust Sattelpunkte :cite:`Dauphin.Pascanu.Gulcehre.ea.2014`. Kommt ein Optimierer bei hohem Verlust kaum voran, ist ein ungünstiges lokales Minimum in der Praxis die unwahrscheinlichste Erklärung. Möglicherweise verweilt der Optimierer in der Nähe eines Sattelpunkts. Noch häufiger durchquert er ein schlecht konditioniertes Gebiet, in dem der Gradient keineswegs klein ist.
@@ -305,7 +305,7 @@ In zufälligen hochdimensionalen Landschaften sind kritische Punkte bei typische
 Bisher konnten sich unsere Variablen in jede beliebige Richtung bewegen. Viele Probleme des maschinellen Lernens beschränken die Parameter dagegen auf eine Fläche. Beispiele sind Gewichtsvektoren der Länge eins, Wahrscheinlichkeiten mit Summe eins oder die Suche nach dem Punkt einer Kurve mit dem kürzesten Abstand zum Ursprung. In allen diesen Fällen wollen wir $f(\mathbf{x})$ unter einer Nebenbedingung $g(\mathbf{x}) = c$ minimieren. Die Bedingung $\nabla f = \mathbf{0}$ für das Problem ohne Nebenbedingung gilt dann nicht mehr. Am besten zulässigen Punkt muss $\nabla f$ nicht verschwinden. Es genügt, dass kein Schritt auf der zulässigen Fläche eine Abnahme in erster Ordnung bewirkt. Was an die Stelle von $\nabla f = \mathbf{0}$ tritt, folgt unmittelbar aus der Geometrie der Niveaumengen, ganz ohne zweite Ableitungen.
 
 <!--en:20b5305b-->
-Seien $f$ und $g$ differenzierbar. An einem zulässigen Punkt entsprechen die zulässigen infinitesimalen Schritte den Richtungen $\mathbf{v}$, die tangential zur Fläche $\{g = c\}$ verlaufen. An einer lokalen Minimalstelle $\mathbf{x}^\star$ unter der Nebenbedingung kann kein zulässiger Schritt $f$ in erster Ordnung verringern. Es gilt also $\mathbf{v}\cdot\nabla f(\mathbf{x}^\star) \ge 0$ für jede Tangentialrichtung $\mathbf{v}$. Da auch $-\mathbf{v}$ eine Tangentialrichtung ist, muss Gleichheit gelten: $\nabla f(\mathbf{x}^\star)$ steht senkrecht auf jeder Tangentialrichtung. Nach unserem Satz über Niveaumengen steht auch $\nabla g(\mathbf{x}^\star)$ senkrecht auf jeder Tangentialrichtung. Die beiden Gradienten müssen also unter der folgenden Regularitätsvoraussetzung parallel sein.
+Seien $f$ und $g$ differenzierbar. An einem zulässigen Punkt entsprechen die zulässigen infinitesimalen Schritte den Richtungen $\mathbf{v}$, die tangential zur Fläche $\{g = c\}$ verlaufen. An einer lokalen Minimalstelle $\mathbf{x}^\star$ unter der Nebenbedingung kann kein zulässiger Schritt $f$ in erster Ordnung verringern. Es gilt also $\mathbf{v}\cdot\nabla f(\mathbf{x}^\star) \ge 0$ für jede Tangentialrichtung $\mathbf{v}$. Da auch $-\mathbf{v}$ eine Tangentialrichtung ist, muss Gleichheit gelten: $\nabla f(\mathbf{x}^\star)$ steht senkrecht auf jeder Tangentialrichtung. Nach unserer Proposition über Niveaumengen steht auch $\nabla g(\mathbf{x}^\star)$ senkrecht auf jeder Tangentialrichtung. Die beiden Gradienten müssen also unter der folgenden Regularitätsvoraussetzung parallel sein.
 
 <!--en:af1fec9d-->
 **Proposition (Lagrange-Bedingung).** *Sei $\mathbf{x}^\star$ eine lokale Minimalstelle von $f$ auf $\{\mathbf{x} : g(\mathbf{x}) = c\}$. Die Funktion $f$ sei an der Stelle $\mathbf{x}^\star$ differenzierbar, $g$ sei in einer Umgebung von $\mathbf{x}^\star$ stetig differenzierbar und es gelte $\nabla g(\mathbf{x}^\star) \neq \mathbf{0}$. Dann gibt es einen Skalar $\mu$, den sogenannten Lagrange-Multiplikator, für den gilt:*
@@ -326,7 +326,7 @@ Bestimmen wir als Beispiel die Punkte der Hyperbel $xy = 1$ mit dem kürzesten A
 An der Hyperbel lässt sich die Geometrie leicht zeichnen. Dasselbe Verfahren führt uns auch direkt zu unserem durchgehenden Beispiel zurück. Maximieren wir $\mathbf{z}\cdot\mathbf{p} - \sum_i p_i\log p_i$ über alle Wahrscheinlichkeitsvektoren $\mathbf{p}$ unter der Nebenbedingung $\sum_i p_i = 1$. Ausgeschrieben ergibt die Lagrange-Bedingung $z_i - \log p_i - 1 = \mu$ für jede Koordinate $i$, woraus $p_i \propto e^{z_i}$ folgt. Die optimale Verteilung ergibt sich also aus der Softmax-Funktion, und der erreichte Maximalwert ist Log-Sum-Exp (:numref:`sec_mdl-lagrangian-duality`).
 
 <!--en:d64b21bc-->
-Auf die Regularitätsvoraussetzung $\nabla g(\mathbf{x}^\star) \neq \mathbf{0}$ können wir nicht verzichten. Ohne sie existiert möglicherweise überhaupt kein Lagrange-Multiplikator (Aufgabe :exref:`ex_mdl-multivariable-calculus-rayleigh` liefert ein einfaches Gegenbeispiel). Später erweitert :numref:`sec_mdl-constrained-optimization-duality` diese Bedingung mit den KKT-Bedingungen auf Ungleichungsnebenbedingungen, und :numref:`sec_mdl-lagrangian-duality` leitet das duale Problem her.
+Auf die Regularitätsvoraussetzung $\nabla g(\mathbf{x}^\star) \neq \mathbf{0}$ können wir nicht verzichten. Ohne sie existiert möglicherweise überhaupt kein Lagrange-Multiplikator (Übung :exref:`ex_mdl-multivariable-calculus-rayleigh` liefert ein einfaches Gegenbeispiel). Später erweitert :numref:`sec_mdl-constrained-optimization-duality` diese Bedingung mit den KKT-Bedingungen auf Ungleichungsnebenbedingungen, und :numref:`sec_mdl-lagrangian-duality` leitet das duale Problem her.
 
 <!--en:f272a6fc-->
 Bei allen Ergebnissen in diesem Abschnitt haben wir den Gradienten als bekannt vorausgesetzt. Für eine Formel mit zwei Variablen an der Tafel lässt er sich mühelos von Hand berechnen. Bei einem neuronalen Netz mit einer Million Gewichten liegt die Schwierigkeit gerade darin, den Gradienten effizient zu berechnen.
@@ -384,7 +384,7 @@ Die Änderung einer differenzierbaren Funktion ist in erster Ordnung gleich dem 
     1. Schreiben Sie die Lagrange-Bedingung auf und zeigen Sie, dass sie $\mathbf{A}\mathbf{x} = \mu\mathbf{x}$ lautet: Jeder kritische Punkt unter der Nebenbedingung ist ein normierter Eigenvektor, und sein Multiplikator ist der Eigenwert.
     1. Zeigen Sie, dass an jedem kritischen Punkt unter der Nebenbedingung $f(\mathbf{x}) = \mu$ gilt. Warum existiert unter der Nebenbedingung ein Maximum? Folgern Sie, dass das Maximum $\lambda_{\max}(\mathbf{A})$ und das Minimum $\lambda_{\min}(\mathbf{A})$ ist.
     1. Bestimmen Sie für $\mathbf{A} = \left(\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right)$ die Maximal- und Minimalstellen sowie die zugehörigen Funktionswerte. Prüfen Sie an einer Maximalstelle, dass die Niveaumenge von $f$ durch diesen Punkt den Einheitskreis tangential berührt.
-    1. Welche Voraussetzung des Satzes über die Lagrange-Bedingung erfüllt $g(\mathbf{x}) = \|\mathbf{x}\|^2$ an jedem Punkt der Einheitssphäre? Minimieren Sie nun die lineare Funktion $\mathbf{c}^\top\mathbf{x}$ mit $\mathbf{c} \neq \mathbf{0}$ unter der Nebenbedingung $\|\mathbf{x}\|^2 = 0$. Wo liegt die Minimalstelle, und warum gibt es keinen Multiplikator $\mu$, der dort $\nabla f = \mu\nabla g$ erfüllt?
+    1. Welche Voraussetzung der Proposition über die Lagrange-Bedingung erfüllt $g(\mathbf{x}) = \|\mathbf{x}\|^2$ an jedem Punkt der Einheitssphäre? Minimieren Sie nun die lineare Funktion $\mathbf{c}^\top\mathbf{x}$ mit $\mathbf{c} \neq \mathbf{0}$ unter der Nebenbedingung $\|\mathbf{x}\|^2 = 0$. Wo liegt die Minimalstelle, und warum gibt es keinen Multiplikator $\mu$, der dort $\nabla f = \mu\nabla g$ erfüllt?
    :exlabel:`ex_mdl-multivariable-calculus-rayleigh`
 
 <!--en:a8c7d176-->
@@ -576,7 +576,7 @@ Bei $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ beträgt die Abweichung des
 - **Folgerung aus dem Spektralsatz:** Bei jeder $C^2$-Funktion hat die Hesse-Matrix reelle Eigenwerte und eine Orthonormalbasis aus Eigenvektoren.
 
 <!--en:eb0abae3-->
-::: {.slide title="Taylorentwicklung zweiter Ordnung für mehrere Variablen"}
+::: {.slide title="Taylor-Entwicklung zweiter Ordnung für mehrere Variablen"}
 
 <!--en:88aa9790-->
 [Quadratische Näherung]{.kicker}
@@ -609,7 +609,7 @@ Die kleine Restdifferenz ($\approx 8 \times 10^{-7}$) zwischen der tatsächliche
 [Quadratische Näherung in 3D]{.kicker}
 
 <!--en:208711af-->
-- **Quadratisches Modell von $\psi(x, y) = x e^{-x^2 - y^2}$ am Punkt $(-1, 0)$:** Mit $\psi(-1, 0) = -e^{-1}$, $\nabla \psi(-1, 0) = (-e^{-1}, 0)^\top$ und $\mathbf{H}_\psi(-1, 0) = 2e^{-1}\mathbf{I}$ lautet das Taylorpolynom zweiter Ordnung
+- **Quadratisches Modell von $\psi(x, y) = x e^{-x^2 - y^2}$ am Punkt $(-1, 0)$:** Mit $\psi(-1, 0) = -e^{-1}$, $\nabla \psi(-1, 0) = (-e^{-1}, 0)^\top$ und $\mathbf{H}_\psi(-1, 0) = 2e^{-1}\mathbf{I}$ lautet das Taylor-Polynom zweiter Ordnung
   $$q(x, y) = e^{-1}\bigl(-1 - (x + 1) + (x + 1)^2 + y^2\bigr)$$
 
 <!--en:e4142b94-->
@@ -710,7 +710,7 @@ In der Talsohle von $x^2 + y^4$ am Punkt $(0, 0)$ hat die zweite partielle Ablei
 ::: {.slide title="Verständnisfragen zur Analysis mehrerer Variablen"}
 
 <!--en:b6d9a92f-->
-[Wiederholung und Übungen]{.kicker}
+[Wiederholung und Übung]{.kicker}
 
 <!--en:2102d872-->
 Verständnis von Richtungsableitungen, Eigenwerten der Hesse-Matrix und Lagrange-Multiplikatoren prüfen:
@@ -740,7 +740,7 @@ Verständnis von Richtungsableitungen, Eigenwerten der Hesse-Matrix und Lagrange
 ::: {.slide title="Zusammenfassung: Werkzeuge der Analysis mehrerer Variablen"}
 
 <!--en:c5a222f8-->
-[Das Wichtigste]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:3eff081a-->
 | Mathematischer Begriff oder Regel | Formel und Bedingung | Geometrische Bedeutung und Bezug zum Deep Learning |

@@ -334,9 +334,9 @@ Minibatch-SGD mittelt die Gradienten der $b$ Beispiele im Minibatch $\mathcal{B}
 [Theorie und Experiment]{.kicker}
 
 <!--en:42cb59b7-->
-- Für die Batchgröße $b = 10$ und $\operatorname{tr}\boldsymbol{\Sigma}(\mathbf{w}^\star) = 3.24$ liefert unsere Formel folgende Vorhersagen:
-  - Bei $\eta = 0.05$ liegt der Verlust um $\frac{0.05 \times 3.24}{4 \times 10} \approx 0.0041$ über $f(\mathbf{w}^\star) \approx 0.242$.
-  - Bei $\eta = 0.025$ beträgt der Überschuss $\frac{0.025 \times 3.24}{4 \times 10} \approx 0.0020$.
+- Für die Batchgröße $b = 10$ und $\operatorname{tr}\boldsymbol{\Sigma}(\mathbf{w}^\star) = 3.24$ ergibt die Formel:
+  - Bei $\eta = 0.05$: Verlust um $\frac{0.05 \times 3.24}{4 \times 10} \approx 0.0041$ über $f(\mathbf{w}^\star) \approx 0.242$.
+  - Bei $\eta = 0.025$: Überschuss von $\frac{0.025 \times 3.24}{4 \times 10} \approx 0.0020$.
 
 <!--en:6ae7b80d-->
 - Das Mittel über $400$ unabhängige Minibatch-SGD-Läufe in der dritten Epoche stimmt bis auf $2 \times 10^{-4}$ mit der Vorhersage überein.
@@ -409,7 +409,7 @@ Datenlader ziehen Minibatches in der Praxis ohne Zurücklegen. In jeder Epoche m
 ::: {.slide title="Verständnisfragen: Kugel um das Minimum, Überschussverlust und Batchgröße"}
 
 <!--en:929b7671-->
-[Verständniskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:fdbfa154-->
 Für jedes Minibatch-SGD-Szenario das Ergebnis berechnen:
@@ -427,7 +427,7 @@ Für jedes Minibatch-SGD-Szenario das Ergebnis berechnen:
 ::: {.slide title="Verständnisfragen: Kugel um das Minimum, Überschussverlust und Batchgröße (Antworten)"}
 
 <!--en:929b7671-2-->
-[Verständniskontrolle]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**

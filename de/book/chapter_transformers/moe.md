@@ -2,7 +2,7 @@
 # Mixture of Experts (MoE)
 
 <!--en:24e56bf8-->
-In einem dichten Transformer (:numref:`sec_scaling-laws`) nutzt jedes Token jeden Parameter. Verdoppeln wir die Modellkapazität $N \approx 12 L d^2$, verdoppeln sich sowohl die Trainingskosten ($6 N$ FLOPs pro Token) als auch der Rechenaufwand bei der Inferenz ($2 N$ FLOPs pro Token). Können wir die Anzahl der gespeicherten Parameter $N_{\textrm{total}}$ eines Modells erhöhen, ohne zugleich die Anzahl der pro Token genutzten aktiven Parameter (active parameters) $N_{\textrm{active}}$ zu erhöhen?
+In einem dichten Transformer (:numref:`sec_scaling-laws`) nutzt jedes Token jeden Parameter. Verdoppeln wir die Modellkapazität $N \approx 12 L d^2$, verdoppeln sich sowohl die Trainingskosten ($6 N$ FLOPs pro Token) als auch der Rechenaufwand bei der Inferenz ($2 N$ FLOPs pro Token). Können wir die Anzahl der gespeicherten Parameter $N_{\textrm{total}}$ eines Modells erhöhen, ohne zugleich die Anzahl der pro Token genutzten aktiven Parameter $N_{\textrm{active}}$ zu erhöhen?
 
 <!--en:bd9da652-->
 Aus :numref:`sec_transformer-block` wissen wir, dass das Feedforward-Netz zwei Drittel der Parameter eines dichten Blocks enthält ($8 d^2$ von $12 d^2$). Es verarbeitet **positionsweise** jeden Tokenvektor $\mathbf{x} \in \mathbb{R}^d$ unabhängig von den anderen. Eine **dünn besetzte Mixture of Experts (MoE)** nutzt diese Unabhängigkeit :cite:`Jacobs.Jordan.Nowlan.ea.1991,Shazeer.Mirhoseini.Maziarz.ea.2017,Lepikhin.Lee.Xu.ea.2021,fedus2022switch` (:numref:`fig_moe-layer`). In dieser Schicht treten an die Stelle des einzelnen FFN eines Blocks $E$ parallele FFN als **Experten** $\{\textrm{FFN}_1, \dots, \textrm{FFN}_E\}$. Ein kleiner linearer **Router** $\mathbf{W}_r \in \mathbb{R}^{d \times E}$ leitet jedes Token $\mathbf{x}$ nur an seine Top-$k$-Experten weiter ($1 \le k \ll E$).
@@ -422,7 +422,7 @@ Ist ein Modell mit bedingt aktiven Experten einem dichten Transformer überlegen
 ::: {.slide title="Verständnisfragen zu MoE-Kapazität, Verlust und Datenbudget"}
 
 <!--en:929b7671-->
-[Verständnisfragen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:7c4e6378-->
 Drei Rechenaufgaben zum Aufbau von MoE-Modellen:
@@ -434,7 +434,7 @@ Drei Rechenaufgaben zum Aufbau von MoE-Modellen:
 2. **Berechnung des Switch-Hilfsverlusts:** In einer Schicht mit $4$ Experten ($E = 4$) entfallen in einem Minibatch $50\%$ der Plätze auf Experte 1 ($f_1 = \bar{p}_1 = 1/2$) und je $1/6$ auf die Experten 2, 3 und 4 ($f_e = \bar{p}_e = 1/6$). Welchen Wert hat $\mathcal{L}_{\text{aux}} = E \sum_{e=1}^4 f_e \bar{p}_e$?
 
 <!--en:76c26a90-->
-3. **Token pro Experte:** Wie viele Trainingsbytes durchlaufen in unserem Lauf über $6{,}000$ Schritte auf WikiText-103 ($64 \times 128 = 8{,}192$ Byte pro Schritt) das dichte FFN? Wie viele durchlaufen bei gleichmäßiger Verteilung jeden einzelnen Experten einer Top-1-MoE-Schicht mit 8 Experten?
+3. **Token pro Experte:** Wie viele Trainingsbytes durchlaufen im Lauf über $6{,}000$ Schritte auf WikiText-103 ($64 \times 128 = 8{,}192$ Byte pro Schritt) das dichte FFN? Wie viele durchlaufen bei gleichmäßiger Verteilung jeden einzelnen Experten einer Top-1-MoE-Schicht mit 8 Experten?
 
 <!--en:557b98b6-->
 **Lösungen:**

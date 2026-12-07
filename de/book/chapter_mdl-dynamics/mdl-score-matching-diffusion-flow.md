@@ -32,7 +32,7 @@ Wir vergleichen deshalb Felder statt Dichten. Bezeichnet $\nabla\log p$ den Scor
 Sie ist genau dann null, wenn das Modellfeld überall dort mit dem Score der Daten übereinstimmt, wo die Daten Masse haben. Ist $\mathbf{s}_{\boldsymbol{\theta}}$ der Score einer Dichte $q$, so ist dies die Fisher-Divergenz aus :numref:`sec_mdl-fisher-divergence`. Dort besprechen wir auch, welche Unterschiede eine solche Divergenz erfasst und welche ihr entgehen. Hier kann $\mathbf{s}_{\boldsymbol{\theta}}$ ein beliebiges Vektorfeld sein, denn ein Netz mit $d$ Ausgaben muss keinen Gradienten darstellen. Die Zielfunktion kommt nun ohne Normierungskonstante aus, enthält aber noch $\nabla \log p$, also gerade das Feld, das wir nicht kennen. Hyvärinens partielle Integration beseitigt es.
 
 <!--en:8cf629a0-->
-**Satz (Identität von Hyvärinen).** *Seien $p$ eine glatte positive Dichte und $\mathbf{s}_{\boldsymbol{\theta}}$ ein glattes Vektorfeld. Es gelte $p(\mathbf{x})\, \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) \to \mathbf{0}$ für $\|\mathbf{x}\| \to \infty$, und alle folgenden Erwartungswerte seien endlich. Dann gilt*
+**Proposition (Identität von Hyvärinen).** *Seien $p$ eine glatte positive Dichte und $\mathbf{s}_{\boldsymbol{\theta}}$ ein glattes Vektorfeld. Es gelte $p(\mathbf{x})\, \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) \to \mathbf{0}$ für $\|\mathbf{x}\| \to \infty$, und alle folgenden Erwartungswerte seien endlich. Dann gilt*
 
 <!--en:65751b4b-->
 *wobei $\nabla \cdot \mathbf{s}_{\boldsymbol{\theta}} = \sum_i \partial s_i / \partial x_i$ die Divergenz bezeichnet und $C = \tfrac12\mathbb{E}_p\|\nabla\log p\|^2$ nicht von $\boldsymbol{\theta}$ abhängt.*
@@ -77,13 +77,13 @@ Um den Verlust zu minimieren, muss das Netz allein aus dem verrauschten Punkt di
 **Lemma (Regression auf den bedingten Mittelwert).** *Das Paar $(X, Y)$ habe eine gemeinsame Verteilung mit $\mathbb{E}\|Y\|^2 < \infty$, und es sei $\mathbf{m}(X) = \mathbb{E}[Y \mid X]$. Dann gilt für jede messbare Funktion $\mathbf{v}$ mit $\mathbb{E}\|\mathbf{v}(X)\|^2 < \infty$:*
 
 <!--en:ce9cbddd-->
-*Der zweite Term hängt nicht von $\mathbf{v}$ ab: Bis auf eine additive Konstante ist die Minimierung des quadratischen Verlusts bezüglich des verrauschten Zielwerts $Y$ dieselbe Aufgabe wie seine Minimierung bezüglich des bedingten Mittelwerts $\mathbf{m}(X)$.*
+*Der zweite Term hängt nicht von $\mathbf{v}$ ab: Bis auf eine additive Konstante ist die Minimierung eines Kleinste-Quadrate-Verlusts bezüglich des verrauschten Zielwerts $Y$ dieselbe Aufgabe wie seine Minimierung bezüglich des bedingten Mittelwerts $\mathbf{m}(X)$.*
 
 <!--en:5886cf1f-->
 **Beweis.** Wir fügen $\pm\mathbf{m}(X)$ ein und multiplizieren aus. Der gemischte Term ist $2\, \mathbb{E}\left[ (\mathbf{v}(X) - \mathbf{m}(X))^\top (\mathbf{m}(X) - Y) \right]$. Nach der Turmeigenschaft $\mathbb{E}[Z] = \mathbb{E}[\mathbb{E}[Z \mid X]]$ (:numref:`sec_mdl-joint-distributions`) dürfen wir zunächst über $Y$ bei festem $X$ mitteln. Wegen $\mathbb{E}[\mathbf{m}(X) - Y \mid X] = \mathbf{0}$ verschwindet der gemischte Term. $\blacksquare$
 
 <!--en:78250d33-->
-**Satz (Vincent).** *Der Übergangskern für die Verrauschung $p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})$ sei in $\tilde{\mathbf{x}}$ differenzierbar, und Gradient und Integral über $\mathbf{x}$ seien vertauschbar. Für den Gauß-Kern gilt beides. Das DSM-Ziel und $\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}})$ mögen endliche zweite Momente haben. Dann gilt*
+**Proposition (Satz von Vincent).** *Der Übergangskern für die Verrauschung $p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})$ sei in $\tilde{\mathbf{x}}$ differenzierbar, und Gradient und Integral über $\mathbf{x}$ seien vertauschbar. Für den Gauß-Kern gilt beides. Das DSM-Ziel und $\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}})$ mögen endliche zweite Momente haben. Dann gilt*
 
 <!--en:b4fc0540-->
 *wobei $C$ unabhängig von $\boldsymbol{\theta}$ ist. Die rechte Seite ist die explizite Zielfunktion :eqref:`eq_mdl-esm-objective` für $p_\sigma$. Denoising-Score-Matching und explizites Score-Matching auf den verrauschten Daten haben also dieselben Minimierer und dieselben Gradienten.*
@@ -92,7 +92,7 @@ Um den Verlust zu minimieren, muss das Netz allein aus dem verrauschten Punkt di
 **Beweis.** Wir wenden das Lemma mit $X = \tilde{\mathbf{x}}$ und $Y = \nabla_{\tilde{\mathbf{x}}} \log p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})$ an. Es bleibt der bedingte Mittelwert von $Y$ zu bestimmen. Darin liegt die Aussage des Satzes: *Der Score der Randdichte ist der A-posteriori-Mittelwert der bedingten Scores.* Schreiben wir die A-posteriori-Verteilung $p(\mathbf{x} \mid \tilde{\mathbf{x}})$ mit dem Satz von Bayes und vertauschen dann Gradient und Integral, so erhalten wir
 
 <!--en:54573144-->
-Der Beweis nutzt von der Gauß-Verteilung nur die Differenzierbarkeit und setzt keine Eigenschaft der Datenverteilung voraus. Für einen endlichen Trainingsdatensatz wird das Integral zur Summe. Der Satz liefert dann den Score des geglätteten Trainingsdatensatzes. Das hat eine ernüchternde Konsequenz. Erreichte ein Netz bei jedem Rauschpegel das Minimum und folgte ein Sampler seinem Score fehlerfrei, so lieferte er ausschließlich Trainingspunkte (Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-bayes-risk-floor` untersucht den Grenzfall $\sigma\to0$). Erzeugt ein Modell neue Samples, verdankt es diese also einer Regression, die ihr Minimum nicht ganz erreicht, und nicht der Zielfunktion. :numref:`sec_diffusion-further-reading` fasst zusammen, was über die Bedingungen dafür bekannt ist. Wir wählen gaußsches Rauschen, weil sein bedingter Score :eqref:`eq_mdl-dsm-target` das Rauschen selbst ist, skaliert mit $-1/\sigma$. Den Score oder das Rauschen $\boldsymbol{\epsilon}$ vorherzusagen ist daher dieselbe Aufgabe. Ein Netz $\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ zur Rauschvorhersage definiert das Score-Modell $\mathbf{s}_{\boldsymbol{\theta}} = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}/\sigma$. Diese Form der *Rauschvorhersage* verwenden Diffusionsmodelle.
+Der Beweis nutzt von der Gauß-Verteilung nur die Differenzierbarkeit und setzt keine Eigenschaft der Datenverteilung voraus. Für einen endlichen Trainingsdatensatz wird das Integral zur Summe. Der Satz liefert dann den Score des geglätteten Trainingsdatensatzes. Das hat eine ernüchternde Konsequenz. Erreichte ein Netz bei jedem Rauschpegel das Minimum und folgte ein Sampler seinem Score fehlerfrei, so lieferte er ausschließlich Trainingspunkte (Übung :exref:`ex_mdl-score-matching-diffusion-flow-bayes-risk-floor` untersucht den Grenzfall $\sigma\to0$). Erzeugt ein Modell neue Samples, verdankt es diese also einer Regression, die ihr Minimum nicht ganz erreicht, und nicht der Zielfunktion. :numref:`sec_diffusion-further-reading` fasst zusammen, was über die Bedingungen dafür bekannt ist. Wir wählen gaußsches Rauschen, weil sein bedingter Score :eqref:`eq_mdl-dsm-target` das Rauschen selbst ist, skaliert mit $-1/\sigma$. Den Score oder das Rauschen $\boldsymbol{\epsilon}$ vorherzusagen ist daher dieselbe Aufgabe. Ein Netz $\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ zur Rauschvorhersage definiert das Score-Modell $\mathbf{s}_{\boldsymbol{\theta}} = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}/\sigma$. Diese Form der *Rauschvorhersage* verwenden Diffusionsmodelle.
 
 <!--en:ada92ade-->
 **Beispiel: die Gauß-Verteilung.** Die Daten seien wieder $x \sim \mathcal{N}(0, v)$, diesmal mit Rauschpegel $\sigma$. Die verrauschte Randverteilung ist $p_\sigma = \mathcal{N}(0, v + \sigma^2)$ mit Score $-\tilde x/(v + \sigma^2)$. Der Satz von Bayes für zwei Gauß-Verteilungen liefert die A-posteriori-Verteilung des unverrauschten Punkts,
@@ -125,7 +125,7 @@ Die Untergrenze zeigt auch, was bei sehr kleinem Rauschpegel schiefgeht. Für Da
 Tweedies Formel gibt an, wohin der beste Entrauscher einen verrauschten Punkt verschiebt. Eine weitere Ableitung zeigt, wie schnell sich das Ergebnis mit dem verrauschten Punkt ändert. Daraus ergibt sich eine Schranke für die Krümmung einer verrauschten Dichte. Wir brauchen sie nur einmal, im letzten Unterabschnitt, wenn wir einen Sampler auf eine Klasse zusteuern. Solange uns die A-posteriori-Verteilung noch vorliegt, genügen für den Beweis wenige Zeilen.
 
 <!--en:42709db5-->
-**Satz (Krümmung einer verrauschten Dichte).** *Für jede Datenverteilung und jedes $\sigma > 0$ gilt*
+**Proposition (Krümmung einer verrauschten Dichte).** *Für jede Datenverteilung und jedes $\sigma > 0$ gilt*
 
 <!--en:586cf582-->
 *also übersteigt kein Eigenwert von $-\nabla^2 \log p_\sigma$ die Schranke $1/\sigma^2$.*
@@ -158,7 +158,7 @@ Die Grafik zeigt alles, was der Regression zur Verfügung steht: eine Wolke von 
 Die letzte Zahl zeigt die Grenze der Methode. Kein verrauschtes Paar liegt jenseits von $|\tilde x| \approx 5$. Bei $x = 8$ liefert die Anpassung also den Wert, den die Basisfunktionen durch Extrapolation ergeben. Die Ausgabe kann nahe am exakten Wert $-12$ liegen oder weit davon entfernt. Eine einzelne Anpassung verrät uns nicht, womit wir rechnen sollten. Wiederholen wir den Versuch deshalb zwanzigmal, jedes Mal mit neuen Daten und neuem Rauschen. Wir erfassen den mittleren quadratischen Fehler des exakten Scores, um zu sehen, wie weit eine Stichprobe ihn verschiebt. Außerdem erfassen wir die Anpassung an zwei Punkten: bei $x = 1$ an der Flanke des rechten Modus, wo es viele Paare gibt, und bei $x = 8$, wo es keine gibt.
 
 <!--en:b3dc2877-->
-Über die zwanzig Ziehungen hat der mittlere quadratische Fehler des exakten Scores eine Standardabweichung von $0.03$ bis $0.05$. Mit einer Stichprobe von Paaren lässt sich die Untergrenze also nur bis auf einige Hundertstel bestimmen (Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-bayes-risk-floor` erhält dieselbe Zahl aus einer einzigen Stichprobe). Bei $x = 1$ bleiben die zwanzig Anpassungen bis auf etwa zwei Zehntel beim exakten Score $+2.0$. Bei $x = 8$ streuen sie über mehrere Dutzend Einheiten und nehmen beide Vorzeichen an. Bei manchen Ziehungen ist der angepasste Score positiv und zeigt von den Daten weg. Wo die Regression keine Paare gesehen hat, gibt sie trotzdem eine Zahl aus, obwohl dort nichts ihren Wert festlegt. Die Methode der kleinsten Quadrate schränkt die Anpassung nur dort ein, wo Paare liegen. Ein Sampler, der weit von den Daten startet, trifft dort also auf ein beliebiges Feld.
+Über die zwanzig Ziehungen hat der mittlere quadratische Fehler des exakten Scores eine Standardabweichung von $0.03$ bis $0.05$. Mit einer Stichprobe von Paaren lässt sich die Untergrenze also nur bis auf einige Hundertstel bestimmen (Übung :exref:`ex_mdl-score-matching-diffusion-flow-bayes-risk-floor` erhält dieselbe Zahl aus einer einzigen Stichprobe). Bei $x = 1$ bleiben die zwanzig Anpassungen bis auf etwa zwei Zehntel beim exakten Score $+2.0$. Bei $x = 8$ streuen sie über mehrere Dutzend Einheiten und nehmen beide Vorzeichen an. Bei manchen Ziehungen ist der angepasste Score positiv und zeigt von den Daten weg. Wo die Regression keine Paare gesehen hat, gibt sie trotzdem eine Zahl aus, obwohl dort nichts ihren Wert festlegt. Die Methode der kleinsten Quadrate schränkt die Anpassung nur dort ein, wo Paare liegen. Ein Sampler, der weit von den Daten startet, trifft dort also auf ein beliebiges Feld.
 
 <!--en:942f660d-->
 ## Sampling mit einem Score
@@ -176,10 +176,10 @@ Stellen wir uns ein Teilchen vor, das auf der Log-Dichte bergauf driftet und dur
 mit dem halben Score als Drift und einer standardmäßigen brownschen Bewegung $\mathbf{W}$ als Rauschen. Wir behaupten, dass $p$ ihre stationäre Verteilung ist.
 
 <!--en:057214b1-->
-Für die Gauß-Verteilung $p = \mathcal{N}(0, v)$ mit Score $-x/v$ wissen wir das schon. Dann lautet :eqref:`eq_mdl-langevin` nämlich $dX = -\tfrac{X}{2v}\, dt + dW$, ein Ornstein-Uhlenbeck-Prozess. Ein OU-Prozess $dX = -\theta X\, dt + g\, dW$ hat die stationäre Verteilung $\mathcal{N}(0, g^2/(2\theta))$ (:numref:`sec_mdl-ornstein-uhlenbeck`). Hier ergeben $\theta = 1/(2v)$ und $g = 1$ die Varianz $v$. Der folgende Satz erweitert das Ergebnis auf glatte Zieldichten, deren Score höchstens linear wächst.
+Für die Gauß-Verteilung $p = \mathcal{N}(0, v)$ mit Score $-x/v$ wissen wir das schon. Dann lautet :eqref:`eq_mdl-langevin` nämlich $dX = -\tfrac{X}{2v}\, dt + dW$, ein Ornstein-Uhlenbeck-Prozess. Ein OU-Prozess $dX = -\theta X\, dt + g\, dW$ hat die stationäre Verteilung $\mathcal{N}(0, g^2/(2\theta))$ (:numref:`sec_mdl-ornstein-uhlenbeck`). Hier ergeben $\theta = 1/(2v)$ und $g = 1$ die Varianz $v$. Die folgende Proposition erweitert das Ergebnis auf glatte Zieldichten, deren Score höchstens linear wächst.
 
 <!--en:fb9bc8e8-->
-**Satz (Stationarität).** *$p$ sei eine glatte positive Dichte, deren Score $\nabla \log p$ lokal Lipschitz-stetig ist und höchstens linear wächst. Damit besitzt :eqref:`eq_mdl-langevin` eine eindeutige Lösung, die nicht explodiert, und die zugehörige Fokker-Planck-Gleichung hat für jede Anfangsdichte eine eindeutige Lösung. Gilt $\mathbf{X}_0 \sim p$, so gilt $\mathbf{X}_t \sim p$ für alle $t \ge 0$.*
+**Proposition (Stationarität).** *$p$ sei eine glatte positive Dichte, deren Score $\nabla \log p$ lokal Lipschitz-stetig ist und höchstens linear wächst. Damit besitzt :eqref:`eq_mdl-langevin` eine eindeutige Lösung, die nicht explodiert, und die zugehörige Fokker-Planck-Gleichung hat für jede Anfangsdichte eine eindeutige Lösung. Gilt $\mathbf{X}_0 \sim p$, so gilt $\mathbf{X}_t \sim p$ für alle $t \ge 0$.*
 
 <!--en:ecb486c2-->
 **Beweis.** Für eine SDE $d\mathbf{X} = \mathbf{b}\, dt + d\mathbf{W}$ mit Einheitsdiffusion löst die Dichte $q_t$ von $\mathbf{X}_t$ die Fokker-Planck-Gleichung $\partial_t q = -\nabla \cdot (q\, \mathbf{b}) + \tfrac12 \Delta q$ (:numref:`sec_mdl-fokker-planck`). Wir setzen $\mathbf{b} = \tfrac12 \nabla \log p$ und $q = p$ ein und verwenden $p\, \nabla \log p = \nabla p$:
@@ -188,13 +188,13 @@ Für die Gauß-Verteilung $p = \mathcal{N}(0, v)$ mit Score $-x/v$ wissen wir da
 Damit löst $q_t \equiv p$ die Gleichung zur Anfangsdichte $p$. Aus der Eindeutigkeit folgt der Schluss von „$p$ löst die Gleichung“ auf „die Verteilung von $\mathbf{X}_t$ ist $p$“. $\blacksquare$
 
 <!--en:d1c0df54-->
-Die Drift transportiert Masse auf der Log-Dichte genau so schnell bergauf, wie das Rauschen sie verteilt. Die Stationarität allein sagt noch nichts über eine Kette mit einem anderen Start aus. Ein Sampler hat aber immer einen anderen Start. Für Zieldichten wie im Satz, die glatt und positiv sind und deren Score höchstens linear wächst, konvergiert die Verteilung von $\mathbf{X}_t$ tatsächlich von jedem Startpunkt :cite:`Roberts.Tweedie.1996` aus gegen $p$. Wir verzichten auf den Beweis. Wie lange die Konvergenz dauert, ist eine andere Frage. Das messen wir im folgenden Versuch.
+Die Drift transportiert Masse auf der Log-Dichte genau so schnell bergauf, wie das Rauschen sie verteilt. Die Stationarität allein sagt noch nichts über eine Kette mit einem anderen Start aus. Ein Sampler hat aber immer einen anderen Start. Für Zieldichten wie in der Proposition, die glatt und positiv sind und deren Score höchstens linear wächst, konvergiert die Verteilung von $\mathbf{X}_t$ tatsächlich von jedem Startpunkt :cite:`Roberts.Tweedie.1996` aus gegen $p$. Wir verzichten auf den Beweis. Wie lange die Konvergenz dauert, ist eine andere Frage. Das messen wir im folgenden Versuch.
 
 <!--en:0a7df5c6-->
 Um Samples zu ziehen, diskretisieren wir. Der Euler-Maruyama-Schritt für :eqref:`eq_mdl-langevin` mit Schrittweite $h$ ergibt den **Langevin-Sampler**
 
 <!--en:4f35355f-->
-der nur einen Score $\mathbf{s}$ benötigt, ob exakt oder gelernt. Die diskretisierte Kette erbt die Stationarität der SDE nicht. Für die Gauß-Verteilung ergibt der Schritt die lineare Rekursion $x \leftarrow (1 - \tfrac{h}{2v})\, x + \sqrt{h}\, \xi$, deren stationäre Varianz $V$ die Gleichung $V = (1 - \tfrac{h}{2v})^2 V + h$ löst. Also gilt $V = v/(1 - h/(4v))$, und der Sampler überschätzt die Varianz um etwa $h/4$ (Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-langevin-stationarity` misst diese Verzerrung).
+der nur einen Score $\mathbf{s}$ benötigt, ob exakt oder gelernt. Die diskretisierte Kette erbt die Stationarität der SDE nicht. Für die Gauß-Verteilung ergibt der Schritt die lineare Rekursion $x \leftarrow (1 - \tfrac{h}{2v})\, x + \sqrt{h}\, \xi$, deren stationäre Varianz $V$ die Gleichung $V = (1 - \tfrac{h}{2v})^2 V + h$ löst. Also gilt $V = v/(1 - h/(4v))$, und der Sampler überschätzt die Varianz um etwa $h/4$ (Übung :exref:`ex_mdl-score-matching-diffusion-flow-langevin-stationarity` misst diese Verzerrung).
 
 <!--en:eeefe5b4-->
 Die Gauß-Verteilung hat nur einen Modus, und damit bleibt die Schwierigkeit verborgen. Geben wir dem Sampler die ungleich gewichtete Mischung aus :numref:`sec_mdl-time-reversal`, also $p = 0.8\, \mathcal{N}(-2, 0.5^2) + 0.2\, \mathcal{N}(2, 0.5^2)$, und den exakten Score von $p$. Ohne Anpassungsfehler können wir jeden Fehler dem Sampler zuschreiben. Ein Fünftel der Masse von $p$ liegt rechts von null. Unabhängig von den Gewichten gilt $\mathbb{E}X^2 = 4 + 0.25 = 4.25$. Wir lassen 10 000 Ketten je 2000 Schritte der Weite $h = 0.01$ laufen und verwenden drei Initialisierungen: die breite Anfangsverteilung $\mathcal{N}(0, 3^2)$, den linken Mittelwert und den rechten Mittelwert. Schätzen Sie vor dem Lesen der Ausgabe, welcher Anteil bei breiter Anfangsverteilung rechts von null endet und wie viele der in einem Modus gestarteten Ketten im anderen enden.
@@ -221,10 +221,10 @@ Ein Score bei nur einem Rauschpegel hat sich in dreierlei Hinsicht als unzureich
 Der Rückwärtssampler aus :numref:`sec_mdl-time-reversal` traf bei ebenso symmetrischer Anfangsverteilung auf dieselbe ungleich gewichtete Mischung und brachte vier Fünftel der Masse nach links zurück. Er verfügte über etwas, das der Langevin-Dynamik fehlt: den Score bei jedem Rauschpegel. Die Anteile ergaben sich schon bei mittlerem Rauschen. Dort überlappen die Komponenten noch, ziehen die Teilchen aber bereits unterschiedlich stark an. Daher entscheiden die Gewichte, wohin ein Teilchen wandert.
 
 <!--en:f91203c6-->
-Eine absteigende Folge von Rauschpegeln begegnet allen drei Problemen. Bei großem $\sigma$ hat die verrauschte Dichte kein Tal, und die verrauschten Paare decken den gesamten Bereich ab, den ein Sampler besucht. Für die symmetrische Mischung hat $p_\sigma$ die Komponentenvarianz $0.25 + \sigma^2$. Die Mischung ist unimodal, sobald die Standardabweichung der Komponenten den Abstand $2$ vom Zentrum zum jeweiligen Mittelwert erreicht (Aufgabe :exref:`ex_mdl-fokker-planck-probability-flow-mode-merging` im vorigen Abschnitt), also für $\sigma \ge 1.94$. Bei ungleichen Gewichten schließt sich das Tal früher. Mit abnehmendem $\sigma$ treten die Details wieder hervor. Ein Sampler, der seine Masse bereits auf beide Modi verteilt hat, muss die Verteilung nur noch verfeinern.
+Eine absteigende Folge von Rauschpegeln begegnet allen drei Problemen. Bei großem $\sigma$ hat die verrauschte Dichte kein Tal, und die verrauschten Paare decken den gesamten Bereich ab, den ein Sampler besucht. Für die symmetrische Mischung hat $p_\sigma$ die Komponentenvarianz $0.25 + \sigma^2$. Die Mischung ist unimodal, sobald die Standardabweichung der Komponenten den Abstand $2$ vom Zentrum zum jeweiligen Mittelwert erreicht (Übung :exref:`ex_mdl-fokker-planck-probability-flow-mode-merging` im vorigen Abschnitt), also für $\sigma \ge 1.94$. Bei ungleichen Gewichten schließt sich das Tal früher. Mit abnehmendem $\sigma$ treten die Details wieder hervor. Ein Sampler, der seine Masse bereits auf beide Modi verteilt hat, muss die Verteilung nur noch verfeinern.
 
 <!--en:ab960d69-->
-Die *Annealed Langevin Dynamics* :cite:`song2019generative` durchlaufen eine solche absteigende Folge und verwenden für jeden Pegel dessen eigenen Score. In Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-annealing` lösen sich Ketten auf diese Weise aus einem einzelnen Modus. :numref:`sec_diffusion-gaussian-paths` zeigt, dass eine solche Folge ungleiche Gewichte reproduziert. Wählen wir die Pegel einzeln, bleiben zwei Fragen offen: Welchen Abstand sollen sie haben, und wie gelangen wir von einem zum nächsten? Ein Vorwärtsprozess beantwortet beide. Er liefert ein Kontinuum von Rauschpegeln, und seine Zeitumkehr ergibt den Sampler.
+Die *Annealed Langevin Dynamics* :cite:`song2019generative` durchlaufen eine solche absteigende Folge und verwenden für jeden Pegel dessen eigenen Score. In Übung :exref:`ex_mdl-score-matching-diffusion-flow-annealing` lösen sich Ketten auf diese Weise aus einem einzelnen Modus. :numref:`sec_diffusion-gaussian-paths` zeigt, dass eine solche Folge ungleiche Gewichte reproduziert. Wählen wir die Pegel einzeln, bleiben zwei Fragen offen: Welchen Abstand sollen sie haben, und wie gelangen wir von einem zum nächsten? Ein Vorwärtsprozess beantwortet beide. Er liefert ein Kontinuum von Rauschpegeln, und seine Zeitumkehr ergibt den Sampler.
 
 <!--en:56a53d9a-->
 ## Scores über mehrere Rauschpegel
@@ -269,7 +269,7 @@ Das Gewicht entscheidet, welche Pegel das Netz am besten bedient. Was es lernen 
 Zwei Gewichtungen sind üblich. Das zeitdiskrete Modell des nächsten Unterabschnitts verwendet $w(t) = \sigma_t^2$. Das hebt dieses Wachstum auf, sodass jeder Pegel einen Verlust derselben Größenordnung beiträgt.
 
 <!--en:c84501fa-->
-Bei der *Likelihood-Gewichtung* $w = g^2$ dient das Quadrat des Diffusionskoeffizienten der Vorwärts-SDE als Gewicht. Mit dieser Gewichtung liefert der Score-Fehler eine Schranke für eine Likelihood. Integrieren wir den so gewichteten quadratischen Score-Fehler über die Pegel, erhalten wir eine obere Schranke für die KL-Divergenz von der Datenverteilung zur Modellverteilung der zeitumgekehrten SDE. Hinzu kommt ein Term für die Abweichung zwischen $p_T$ und der Gauß-Verteilung, von der der Sampler startet (Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-likelihood-bound`). Der berechenbare Verlust enthält neben dem Fehler noch die Untergrenze, und diese bereitet bei der Likelihood-Gewichtung Schwierigkeiten. Für den VP-Prozess gilt $g^2 = \beta$. Die gewichtete Untergrenze wächst wie $d/t$ für $t \to 0$, sodass ihr Integral bis hinunter zu $t = 0$ unendlich ist. Das Training beginnt deshalb bei einer kleinen Zeit $\varepsilon > 0$ (Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-weightings`).
+Bei der *Likelihood-Gewichtung* $w = g^2$ dient das Quadrat des Diffusionskoeffizienten der Vorwärts-SDE als Gewicht. Mit dieser Gewichtung liefert der Score-Fehler eine Schranke für eine Likelihood. Integrieren wir den so gewichteten quadratischen Score-Fehler über die Pegel, erhalten wir eine obere Schranke für die KL-Divergenz von der Datenverteilung zur Modellverteilung der zeitumgekehrten SDE. Hinzu kommt ein Term für die Abweichung zwischen $p_T$ und der Gauß-Verteilung, von der der Sampler startet (Übung :exref:`ex_mdl-score-matching-diffusion-flow-likelihood-bound`). Der berechenbare Verlust enthält neben dem Fehler noch die Untergrenze, und diese bereitet bei der Likelihood-Gewichtung Schwierigkeiten. Für den VP-Prozess gilt $g^2 = \beta$. Die gewichtete Untergrenze wächst wie $d/t$ für $t \to 0$, sodass ihr Integral bis hinunter zu $t = 0$ unendlich ist. Das Training beginnt deshalb bei einer kleinen Zeit $\varepsilon > 0$ (Übung :exref:`ex_mdl-score-matching-diffusion-flow-weightings`).
 
 <!--en:561f34bf-->
 Für die Erzeugung von Samples brauchen wir nichts Neues. Die beiden Sampler verwenden das gelernte Feld anstelle des exakten Scores. Für eine Vorwärts-SDE $d\mathbf{X} = \mathbf{f}(\mathbf{X}, t)\, dt + g(t)\, d\mathbf{W}$ auf $[0, T]$ starten wir mit der Gauß-Verteilung, die $p_T$ annähert. Dann integrieren wir entweder die zeitumgekehrte SDE (:numref:`sec_mdl-time-reversal`) oder die Wahrscheinlichkeitsfluss-ODE (:numref:`sec_mdl-probability-flow-ode`) von $t = T$ zurück bis $0$:
@@ -296,7 +296,7 @@ die in jedem Schritt den Zustand etwas schrumpft und ein wenig Rauschen addiert.
 Wie hängt die Kette mit der VP-SDE zusammen? Für $\beta_t = \beta((t-1)\Delta)\, \Delta$ stimmt ihr Schritt bis zur ersten Ordnung in $\beta_t$ mit dem Euler-Maruyama-Schritt $(1 - \tfrac12 \beta_t)\, \mathbf{x}_{t-1} + \sqrt{\beta_t}\, \boldsymbol{\epsilon}_t$ der VP-SDE überein. Es gilt sogar mehr, wie :numref:`sec_mdl-euler-maruyama` für eine konstante Rate gezeigt hat: Der Schritt ist ein *exakter* Übergang des VP-Prozesses über ein Intervall fast derselben Länge. Zwischen zwei beliebigen Zeitpunkten hat der VP-Übergangskern dieselbe Form wie für den Anfangszeitpunkt $0$, nur integrieren wir $\beta$ zwischen diesen beiden Zeitpunkten. Wählen wir ein Intervall mit $\int \beta(r)\, dr = -\log(1 - \beta_t)$. Der Mittelwertkoeffizient seines Übergangskerns ist $e^{-\frac12 \int \beta} = \sqrt{1 - \beta_t}$ und die Varianz ist $1 - (1 - \beta_t) = \beta_t$. Genau das ist die Verteilung aus :eqref:`eq_mdl-ddpm-forward` bei gegebenem $\mathbf{x}_{t-1}$. Für den größten Schritt des Standardplans, $\beta_t = 0.02$, ergibt sich auf einem solchen Intervall $\int \beta = 0.0202$ statt $0.02$. Die DDPM-Kette ist also der zu diskreten Zeitpunkten beobachtete VP-Prozess. Die Verteilung von $\mathbf{x}_t$ bei gegebenem $\mathbf{x}_0$ ist ein VP-Übergangskern ab der Zeit $0$. Dies ist das zentrale Ergebnis dieses Unterabschnitts. Daraus folgt in zwei Zeilen der DDPM-Trainingsverlust. In der DDPM-Notation können wir die Randverteilung auch direkt an der Kette ohne die SDE überprüfen.
 
 <!--en:e18c61b2-->
-**Satz ($\bar{\alpha}$-Randverteilung).** *Es sei $\bar{\alpha}_t = \prod_{s=1}^{t} (1 - \beta_s)$. Dann gilt bedingt auf $\mathbf{x}_0$:*
+**Proposition ($\bar{\alpha}$-Randverteilung).** *Es sei $\bar{\alpha}_t = \prod_{s=1}^{t} (1 - \beta_s)$. Dann gilt bedingt auf $\mathbf{x}_0$:*
 
 <!--en:1d6a08de-->
 **Beweis.** Wir verwenden Induktion über $t$. Der Fall $t = 0$ gilt mit $\bar\alpha_0 = 1$. Nehmen wir :eqref:`eq_mdl-ddpm-marginal` für $t - 1$ an und setzen dies in :eqref:`eq_mdl-ddpm-forward` ein:
@@ -323,7 +323,7 @@ Die folgenden Sampler verwenden den Standardrauschplan, bei dem $\beta_t$ über 
 Das Signal klingt zunächst langsam ab und verschwindet am Ende fast vollständig. Bei $t = 100$ gilt $\bar{\alpha} = 0.897$, und die verrauschte Verteilung ist immer noch bimodal, mit Modi bei $\pm\sqrt{0.897} \cdot 0.970 = \pm 0.92$ und Komponentenstandardabweichung $\sqrt{0.897 \cdot 0.243^2 + 0.103} = 0.39$. Bei $t = N$ gilt $\bar\alpha_N \approx 4 \times 10^{-5}$, und unabhängig von den ursprünglichen Daten ist das Sample praktisch standardnormalverteilt. Vom ersten bis zum letzten Pegel wächst das Rausch-Signal-Verhältnis von $0.01$ auf $157$, also um vier Größenordnungen.
 
 <!--en:178a0882-->
-## Deterministisches Sampling und Steuerung
+## Deterministisches Sampling und Guidance
 
 <!--en:de3cc786-->
 Ancestral Sampling ruft das Netz einmal je Pegel auf, also $N = 1000$ Mal pro Sample. Kann dasselbe Netz Samples mit weit weniger Aufrufen erzeugen? DDIM gelingt das dank einer Eigenschaft numerischer ODE-Löser. Wir beweisen dies für exakte Scores und führen DDIM dann einmal mit angepassten Scores aus. Zum Schluss fragen wir, welcher Verteilung ein Sampler folgt, wenn wir ihn auf eine Klasse zusteuern.
@@ -344,7 +344,7 @@ Der Schritt ist deterministisch, denn es kommt kein neues Rauschen hinzu. Wörtl
 Ein Koordinatenwechsel beantwortet beide Fragen. Wir teilen durch $\sqrt{\bar\alpha_t}$. Der umskalierte Punkt $\bar{\mathbf{x}}_t = \mathbf{x}_t/\sqrt{\bar{\alpha}_t}$ ist gleich $\mathbf{x}_0 + \bar\sigma_t \boldsymbol{\epsilon}$ mit $\bar\sigma_t = \sqrt{(1 - \bar{\alpha}_t)/\bar{\alpha}_t}$, dem Rausch-Signal-Verhältnis aus der Ausgabe zum Rauschplan. In diesen Koordinaten ist der VP-Prozess ein VE-Prozess: Zu den unverrauschten Daten kommt Rauschen der Stärke $\bar\sigma$ hinzu. Sie steigt von $0.01$ auf dem ersten Pegel bis $157$ auf dem letzten. Der Rauschplan legt nur fest, welche Werte von $\bar\sigma$ das Gitter enthält. Bei $\bar{\mathbf{x}}_t$ und $\bar\sigma_t$ kennzeichnet der Überstrich den umskalierten Punkt und seinen Rauschpegel. Der Überstrich bei $\bar\alpha_t$ stammt aus der DDPM-Notation und hat eine andere Bedeutung.
 
 <!--en:897a729c-->
-**Satz (DDIM ist das Euler-Verfahren).** *In den Koordinaten $(\bar\sigma, \bar{\mathbf{x}})$ lautet der DDIM-Schritt :eqref:`eq_mdl-ddim-update`*
+**Proposition (DDIM ist das Euler-Verfahren).** *In den Koordinaten $(\bar\sigma, \bar{\mathbf{x}})$ lautet der DDIM-Schritt :eqref:`eq_mdl-ddim-update`*
 
 <!--en:2544ed25-->
 *also ein Euler-Schritt für die ODE $d\bar{\mathbf{x}}/d\bar\sigma = \boldsymbol{\epsilon}_{\boldsymbol{\theta}}$. Ist $\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ die exakte Rauschvorhersage $\hat{\boldsymbol{\epsilon}}(\mathbf{x}_t, t) = \mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{x}_t]$, dann ist diese ODE die Wahrscheinlichkeitsfluss-ODE des VP-Prozesses in den Koordinaten $(\bar\sigma, \bar{\mathbf{x}})$.*
@@ -401,13 +401,13 @@ Das bestätigen die Ergebnisse. In beiden Zeilen liegt bis auf ein oder zwei Hun
 Beide Zeilen gehen vom selben Rauschen aus. Die gemeinsamen Fehler stammen daher vom Sampler, die Unterschiede von der Anpassung. In beiden liegt der Mittelwert im schwächer gewichteten Modus einige Hundertstel unter $0.97$. Der stärker gewichtete Modus ist etwas zu schmal, etwa $0.23$ gegenüber $0.243$. Bei exakter Rauschvorhersage bleibt nur der Euler-Fehler der fünfzig Schritte. Seine Größe entspricht der Erwartung aus dem Korollar für gaußverteilte Daten: eine Schrumpfung um wenige Prozent, wie bei den gaußverteilten Daten, die fünfzig Schritte mit $0.964$ multiplizierten. Bei der Anpassung kommt ein sichtbarer Fehler hinzu: Der schwächer gewichtete Modus hat eine Breite von $0.25$ bis $0.28$ gegenüber etwa $0.24$ in der Zeile mit exakter Vorhersage. Die beiden Modi unterscheiden sich nur im Anteil der Daten. Der Unterschied in der Breite geht daher auf den geringeren Datenanteil zurück. Die Methode der kleinsten Quadrate passt ihre 17 Gewichte dort an, wo die Paare liegen. Nur ein Fünftel der Paare fällt in den schwächer gewichteten Modus. Die KS-Statistiken bestätigen das Bild. Beide Zeilen haben von neuen Ziehungen aus der Datenverteilung einen Abstand von einigen Hundertsteln. Auch der Abstand zwischen den Zeilen ist nicht größer.
 
 <!--en:6a1ccf6a-->
-Ein Diffusionsmodell passt nicht jeden Pegel separat an. Sein Netz erhält den Pegel als Eingabe und verwendet auf allen Pegeln dieselben Gewichte (Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-learned-noise`). Die Regression, der Sampler und die beiden Fehlerarten bleiben dieselben.
+Ein Diffusionsmodell passt nicht jeden Pegel separat an. Sein Netz erhält den Pegel als Eingabe und verwendet auf allen Pegeln dieselben Gewichte (Übung :exref:`ex_mdl-score-matching-diffusion-flow-learned-noise`). Die Regression, der Sampler und die beiden Fehlerarten bleiben dieselben.
 
 <!--en:52a214ed-->
-### Steuerung mit dem Satz von Bayes
+### Guidance mit dem Satz von Bayes
 
 <!--en:bf738c32-->
-Ein Sampler für $p$ liefert Samples aller Arten, die in $p$ vorkommen. Oft wünschen wir nur eine Art: Bilder einer Klasse oder Bilder, die zu einer Bildbeschreibung passen. Bei der *Steuerung* (guidance) lenken wir den Sampler auf eine Klasse $y$, indem wir den Score ändern, dem er folgt. In :numref:`sec_diffusion-images` bauen wir gesteuerte Sampler und bewerten sie an Bildern. Hier beschränken wir uns auf zwei Aussagen, die wir an der Mischung von Hand überprüfen können: Steuerung entspricht dem Satz von Bayes für Scores, und mit einem Skalenfaktor größer als eins folgt der Sampler Dichten, die keine verrauschten Daten haben können.
+Ein Sampler für $p$ liefert Samples aller Arten, die in $p$ vorkommen. Oft wünschen wir nur eine Art: Bilder einer Klasse oder Bilder, die zu einer Bildbeschreibung passen. *Guidance* lenkt einen Sampler auf eine Klasse $y$, indem sie den Score ändert, dem er folgt. In :numref:`sec_diffusion-images` bauen wir gesteuerte Sampler und bewerten sie an Bildern. Hier beschränken wir uns auf zwei Aussagen, die wir an der Mischung von Hand überprüfen können: Guidance entspricht dem Satz von Bayes für Scores, und mit einem Skalenfaktor größer als eins folgt der Sampler Dichten, die keine verrauschten Daten haben können.
 
 <!--en:bc1aded3-->
 In der standardisierten Mischung mit gleichen Gewichten stehe $y$ für den rechten Modus. Wir wünschen also ausschließlich Samples aus der Klasse $\mathcal{N}(m, v_0)$ mit $m = 0.970$ und $v_0 = 0.243^2$. Der Satz von Bayes bei Rauschpegel $t$ lautet $p_t(\mathbf{x} \mid y) \propto p_t(\mathbf{x})\, p_t(y \mid \mathbf{x})$. Für Scores ergibt sich daraus eine Summe, denn die Evidenz $p(y)$ hängt nicht von $\mathbf{x}$ ab:
@@ -422,25 +422,25 @@ Für $\gamma = 1$ ist das der Satz von Bayes. Für $\gamma > 1$ ist das gesteuer
 gleichwertig dazu $(1 - \gamma)\, \mathbf{s}_\varnothing + \gamma\, \mathbf{s}_y$. Für $\gamma > 1$ extrapoliert diese Kombination über den bedingten Score hinaus.
 
 <!--en:f38285fc-->
-Bei der Interpretation von $\gamma > 1$ gibt es eine Einschränkung. Im Allgemeinen gibt es *keine* unverrauschte Verteilung, deren verrauschte Randdichte die umgewichtete Dichte $\tilde p_t$ ist. Die Randdichte $p_t$ beschreibt die Verteilung von $\sqrt{\bar\alpha_t}\, \mathbf{x}_0$ nach Verrauschung mit Stärke $\sigma_t$. Nach der Krümmungsschranke :eqref:`eq_mdl-noised-curvature` übersteigt deshalb kein Eigenwert von $-\nabla^2 \log p_t$ die Schranke $1/\sigma_t^2$, unabhängig von den Daten. Potenzieren wir die Klassifikatorwahrscheinlichkeit mit $\gamma$, erhöht sich die Krümmung, vor allem auf halbem Weg zwischen den Klassen. Bei der Mischung ist die Schranke dort verletzt, sobald $\gamma > 1 + v_0 v_t/(\sigma_t^2 m^2)$ gilt. Dabei ist $v_t = \bar\alpha_t v_0 + \sigma_t^2$ die Varianz einer verrauschten Klasse (Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-guided-marginals`). Diese Schwelle liegt auf den rauschstärksten Pegeln bei $1.0625$ und bei $t = 100$ bei $1.09$. Für $\gamma = 3$ hält die Dichte die Schranke nur auf etwa zehn der tausend Pegel ein, nämlich auf den rauschärmsten. Für $\gamma = 10$ sind es noch weniger.
+Bei der Interpretation von $\gamma > 1$ gibt es eine Einschränkung. Im Allgemeinen gibt es *keine* unverrauschte Verteilung, deren verrauschte Randdichte die umgewichtete Dichte $\tilde p_t$ ist. Die Randdichte $p_t$ beschreibt die Verteilung von $\sqrt{\bar\alpha_t}\, \mathbf{x}_0$ nach Verrauschung mit Stärke $\sigma_t$. Nach der Krümmungsschranke :eqref:`eq_mdl-noised-curvature` übersteigt deshalb kein Eigenwert von $-\nabla^2 \log p_t$ die Schranke $1/\sigma_t^2$, unabhängig von den Daten. Potenzieren wir die Klassifikatorwahrscheinlichkeit mit $\gamma$, erhöht sich die Krümmung, vor allem auf halbem Weg zwischen den Klassen. Bei der Mischung ist die Schranke dort verletzt, sobald $\gamma > 1 + v_0 v_t/(\sigma_t^2 m^2)$ gilt. Dabei ist $v_t = \bar\alpha_t v_0 + \sigma_t^2$ die Varianz einer verrauschten Klasse (Übung :exref:`ex_mdl-score-matching-diffusion-flow-guided-marginals`). Diese Schwelle liegt auf den rauschstärksten Pegeln bei $1.0625$ und bei $t = 100$ bei $1.09$. Für $\gamma = 3$ hält die Dichte die Schranke nur auf etwa zehn der tausend Pegel ein, nämlich auf den rauschärmsten. Für $\gamma = 10$ sind es noch weniger.
 
 <!--en:084b533d-->
 Warum spielt das eine Rolle? Wären die umgewichteten Dichten die verrauschten Randdichten derselben unverrauschten Verteilung, dann würde eine Rückwärtskette mit ihren Scores bei dieser Verteilung enden, wie zuvor bei $p$. Das ist hier nicht der Fall. Wir wissen also nicht im Voraus, wo eine gesteuerte Kette endet. Probieren wir es aus. Wir führen das Ancestral Sampling aus :numref:`sec_mdl-ddpm-discretized-sde` mit exakten Scores aus: dem unbedingten Score der Mischung und dem klassenbedingten Score der einzelnen Gauß-Verteilung $\mathcal{N}(\sqrt{\bar\alpha_t}\, m,\ v_t)$, kombiniert nach :eqref:`eq_mdl-cfg` mit $\gamma \in \{1, 3, 10\}$.
 
 <!--en:5350a944-->
-Bei $\gamma = 1$ reproduziert die Kette die Klasse: Die gesamte Masse liegt rechts von null, wo die unbedingte Mischung nur die Hälfte ihrer Masse hat. Mittelwert und Standardabweichung liegen bis auf etwa $0.01$ bei den exakten Werten $0.970$ und $0.243$. Bei $\gamma = 3$ und $10$ bleibt keine Masse übrig, die zwischen den Modi wechseln könnte. Die Steuerung verschiebt daher den Modus selbst von der Klassengrenze weg, zunächst auf etwa $1.03$, dann auf einen Wert zwischen $1.07$ und $1.08$. Die Breite ändert sich kaum und weicht um höchstens etwa $5\%$ von $0.24$ ab.
+Bei $\gamma = 1$ reproduziert die Kette die Klasse: Die gesamte Masse liegt rechts von null, wo die unbedingte Mischung nur die Hälfte ihrer Masse hat. Mittelwert und Standardabweichung liegen bis auf etwa $0.01$ bei den exakten Werten $0.970$ und $0.243$. Bei $\gamma = 3$ und $10$ bleibt keine Masse übrig, die zwischen den Modi wechseln könnte. Die Guidance verschiebt daher den Modus selbst von der Klassengrenze weg, zunächst auf etwa $1.03$, dann auf einen Wert zwischen $1.07$ und $1.08$. Die Breite ändert sich kaum und weicht um höchstens etwa $5\%$ von $0.24$ ab.
 
 <!--en:911bafa3-->
-Hier zeigt sich, was die Verletzung der Schranke bedeutet. Ohne Rauschen liegen die Klassen acht Standardabweichungen auseinander, und der Klassifikator entscheidet praktisch sicher. Die umgewichtete Dichte entspricht dort also der Klasse selbst, mit Mittelwert $0.970$ für jedes $\gamma$. Eine Kette, die den Randdichten eines einzigen Vorwärtsprozesses folgte, würde auf dieser Verteilung enden. Bei $\gamma = 3$ und $10$ endet unsere etwa $0.06$ beziehungsweise $0.1$ weiter rechts, weil die Dichten, deren Scores sie folgt, nicht zu einem einzigen Prozess gehören. Die Verschiebung entsteht auf mittleren Pegeln, wo die verrauschten Klassen überlappen (Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-guidance-levels`). Die Steuerung mit $\gamma > 1$ verschiebt Samples also von der anderen Klasse weg und über die Lage der eigenen Klasse hinaus. Eine Klasse mit einem einzigen gaußschen Modus kann wenig Vielfalt verlieren. Bei Bildern lässt sich dieser Verlust messen (:numref:`subsec_diffusion-images-guided`).
+Hier zeigt sich, was die Verletzung der Schranke bedeutet. Ohne Rauschen liegen die Klassen acht Standardabweichungen auseinander, und der Klassifikator entscheidet praktisch sicher. Die umgewichtete Dichte entspricht dort also der Klasse selbst, mit Mittelwert $0.970$ für jedes $\gamma$. Eine Kette, die den Randdichten eines einzigen Vorwärtsprozesses folgte, würde auf dieser Verteilung enden. Bei $\gamma = 3$ und $10$ endet unsere etwa $0.06$ beziehungsweise $0.1$ weiter rechts, weil die Dichten, deren Scores sie folgt, nicht zu einem einzigen Prozess gehören. Die Verschiebung entsteht auf mittleren Pegeln, wo die verrauschten Klassen überlappen (Übung :exref:`ex_mdl-score-matching-diffusion-flow-guidance-levels`). Guidance mit $\gamma > 1$ verschiebt Samples also von der anderen Klasse weg und über die Lage der eigenen Klasse hinaus. Eine Klasse mit einem einzigen gaußschen Modus kann wenig Vielfalt verlieren. Bei Bildern lässt sich dieser Verlust messen (:numref:`subsec_diffusion-images-guided`).
 
 <!--en:4baa454f-->
-Mit oder ohne Steuerung wertet jeder Sampler dieses Abschnitts den Score oft aus, weil seine Pfade gekrümmt sind. Das Korollar für gaußverteilte Daten hat gezeigt, dass selbst die einfachsten Daten in der Zeitvariablen von DDIM gekrümmte Pfade haben. Wir haben den Vorwärtsprozess wegen seiner gaußschen Übergangskerne gewählt, ohne zu fragen, ob seinen Pfaden leicht zu folgen ist. Welche Pfade vom Rauschen zu den Daten verlaufen gerade?
+Mit oder ohne Guidance wertet jeder Sampler dieses Abschnitts den Score oft aus, weil seine Pfade gekrümmt sind. Das Korollar für gaußverteilte Daten hat gezeigt, dass selbst die einfachsten Daten in der Zeitvariablen von DDIM gekrümmte Pfade haben. Wir haben den Vorwärtsprozess wegen seiner gaußschen Übergangskerne gewählt, ohne zu fragen, ob seinen Pfaden leicht zu folgen ist. Welche Pfade vom Rauschen zu den Daten verlaufen gerade?
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
 
 <!--en:de6ef577-->
-Der Score benötigt keine Normierungskonstante. Für verrauschte Daten ist er der bedingte Mittelwert eines Ziels, das wir für jedes Trainingspaar kennen: $-\boldsymbol{\epsilon}/\sigma$. Die Methode der kleinsten Quadrate lernt ihn daher allein aus verrauschten Sample-Paaren. Der Verlust erreicht als Untergrenze die A-posteriori-Varianz und fällt nicht auf null. Ein Rauschpegel genügt nicht: Fern von den Daten ist die Anpassung beliebig. Die Langevin-Dynamik behält die Anteile ihrer Anfangsverteilung bei, sodass fast die Hälfte ihrer Samples in einem Modus liegt, der nur ein Fünftel der Masse enthält. Mit Scores auf jedem Pegel eines Vorwärtsprozesses diskretisieren die beiden bekanntesten Sampler Gleichungen, die wir bereits kennen. DDPM ist die zu diskreten Zeiten beobachtete varianzerhaltende SDE und verwendet als Verlust Denoising-Score-Matching mit Gewicht $\sigma_t^2$. DDIM ist das Euler-Verfahren für die Wahrscheinlichkeitsfluss-ODE in den Koordinaten $(\bar\sigma, \bar{\mathbf{x}})$. Für eine Punktmasse ist es exakt, gaußverteilte Daten zieht es zu stark zusammen. Mit Scores, die wir auf jedem Pegel durch kleinste Quadrate angepasst haben, reproduzierte DDIM die Gewichte $0.8$ und $0.2$, die ein einzelner Pegel nicht erfassen konnte. Die Steuerung entspricht dem Satz von Bayes für Scores. Für $\gamma > 1$ folgt sie Dichten, die sich stärker krümmen, als es bei einer verrauschten Dichte möglich ist.
+Der Score benötigt keine Normierungskonstante. Für verrauschte Daten ist er der bedingte Mittelwert eines Ziels, das wir für jedes Trainingspaar kennen: $-\boldsymbol{\epsilon}/\sigma$. Die Methode der kleinsten Quadrate lernt ihn daher allein aus verrauschten Sample-Paaren. Der Verlust erreicht als Untergrenze die A-posteriori-Varianz und fällt nicht auf null. Ein Rauschpegel genügt nicht: Fern von den Daten ist die Anpassung beliebig. Die Langevin-Dynamik behält die Anteile ihrer Anfangsverteilung bei, sodass fast die Hälfte ihrer Samples in einem Modus liegt, der nur ein Fünftel der Masse enthält. Mit Scores auf jedem Pegel eines Vorwärtsprozesses diskretisieren die beiden bekanntesten Sampler Gleichungen, die wir bereits kennen. DDPM ist die zu diskreten Zeiten beobachtete varianzerhaltende SDE und verwendet als Verlust Denoising-Score-Matching mit Gewicht $\sigma_t^2$. DDIM ist das Euler-Verfahren für die Wahrscheinlichkeitsfluss-ODE in den Koordinaten $(\bar\sigma, \bar{\mathbf{x}})$. Für eine Punktmasse ist es exakt, gaußverteilte Daten zieht es zu stark zusammen. Mit Scores, die wir auf jedem Pegel durch kleinste Quadrate angepasst haben, reproduzierte DDIM die Gewichte $0.8$ und $0.2$, die ein einzelner Pegel nicht erfassen konnte. Guidance entspricht dem Satz von Bayes für Scores. Für $\gamma > 1$ folgt sie Dichten, die sich stärker krümmen, als es bei einer verrauschten Dichte möglich ist.
 
 <!--en:2294243a-->
 ## Übungen
@@ -456,7 +456,7 @@ Der Score benötigt keine Normierungskonstante. Für verrauschte Daten ist er de
 1. [code] **Durch Abkühlung aus einem Modus entkommen.** In der Zelle, die `langevin` definiert, bleiben Ketten, die in einem Modus von $0.8\, \mathcal{N}(-2, 0.5^2) + 0.2\, \mathcal{N}(2, 0.5^2)$ starten, dort. Bei breiter Anfangsverteilung bleibt fast die Hälfte der Masse rechts. Die Annealed Langevin Dynamics führen den Sampler zunächst auf geglätteten Dichten $p_\sigma$ aus, hier auf der Mischung mit Komponentenvarianz $0.25 + \sigma^2$, und durchlaufen die absteigende Folge von Rauschpegeln $\sigma = 2, 1, 0.5, 0.25, 0.1, 0$.
     1. Bei gleichen Gewichten hat $p_\sigma$ für $\sigma \ge 1.94$ kein Tal, wie im Text gezeigt. Bei den Gewichten $0.8$ und $0.2$ schließt sich das Tal früher. Zählen Sie die Vorzeichenwechsel von `mixture_score` mit `ws=(0.8, 0.2)` auf einem feinen Gitter, um das kleinste $\sigma$ ohne Tal zu finden. Auf welchen Pegeln der Folge gibt es kein Tal?
     1. Führen Sie auf jedem Pegel der Folge $300$ Schritte von `langevin` aus und übergeben Sie die Komponentenvarianz $0.25 + \sigma^2$ als `var`. Starten Sie 10 000 Ketten bei $-2$ und weitere 10 000 Ketten bei $+2$. Verwenden Sie einmal die feste Schrittweite $h = 0.01$ und einmal $h = 0.04\, (0.25 + \sigma^2)$, also $0.01$ bei $\sigma = 0$. Geben Sie für jeden der vier Läufe den Anteil der Ketten mit $X > 0$ am Ende an. Bei welcher Schrittweitenregel verliert der Start seinen Einfluss? Der zugehörige Anteil kommt dem Ziel $0.2$ nahe, ohne es zu erreichen. Berechnen Sie die Masse von $p_\sigma$ rechts von null auf jedem Pegel und geben Sie an, auf welchem Pegel sich die Anteile festgelegt haben.
-    1. :citet:`song2019generative` skalieren die Schrittweite jedes Pegels mit $\sigma^2$. Erklären Sie anhand des Kontraktionsfaktors der linearen Rekursion aus Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-langevin-stationarity`, warum die feste Schrittweite bei hohen Rauschpegeln versagt.
+    1. :citet:`song2019generative` skalieren die Schrittweite jedes Pegels mit $\sigma^2$. Erklären Sie anhand des Kontraktionsfaktors der linearen Rekursion aus Übung :exref:`ex_mdl-score-matching-diffusion-flow-langevin-stationarity`, warum die feste Schrittweite bei hohen Rauschpegeln versagt.
    :exlabel:`ex_mdl-score-matching-diffusion-flow-annealing`
 
 <!--en:73e4404d-->
@@ -473,10 +473,10 @@ Der Score benötigt keine Normierungskonstante. Für verrauschte Daten ist er de
    :exlabel:`ex_mdl-score-matching-diffusion-flow-weightings`
 
 <!--en:5a8efb9c-->
-1. [code] **Steuerung nach Rauschpegel.** ● Erhöhen wir in der Zelle, die `cfg_sample` definiert, $\gamma$ von $1$ auf $10$, so verschiebt sich der Mittelwert der gesteuerten Samples von etwa $0.97$ auf einen Wert zwischen $1.07$ und $1.08$.
+1. [code] **Guidance nach Rauschpegel.** ● Erhöhen wir in der Zelle, die `cfg_sample` definiert, $\gamma$ von $1$ auf $10$, so verschiebt sich der Mittelwert der gesteuerten Samples von etwa $0.97$ auf einen Wert zwischen $1.07$ und $1.08$.
     1. Im Text heißt es, dass auf dem unverrauschten Pegel die umgewichtete Dichte mit der Klasse selbst übereinstimmt. Überprüfen Sie das. Auf dem letzten Pegel der Kette, $t = 0$ in `cfg_sample`, ist die A-posteriori-Wahrscheinlichkeit der rechten Klasse eine logistische Funktion von $x$. Geben Sie die Funktion an und berechnen Sie durch Quadratur den Mittelwert der zu $p_t(x)\, p_t(y \mid x)^{\gamma}$ proportionalen umgewichteten Dichte auf diesem Pegel für $\gamma \in \{1, 3, 10\}$. Wie weit liegt jeder Mittelwert von $m$ entfernt, und wie weit liegen die ausgegebenen Mittelwerte davon entfernt?
     1. Ändern Sie `cfg_sample` so, dass $\gamma = 10$ nur für die Schritte $t \ge 500$, nur für $200 \le t < 500$ oder nur für $t < 200$ gilt und $\gamma = 1$ für alle übrigen Schritte. In welchem Rauschpegelbereich entsteht die Verschiebung? Setzen Sie Ihre Antwort in Beziehung zum Abstand $\sqrt{\bar{\alpha}_t}\, m / \sqrt{v_t}$ der beiden verrauschten Klassen. Dabei entsprechen $m$ und $v_0$ den Variablen `m` und `v0`. Die verrauschte Komponentenvarianz $v_t = \bar{\alpha}_t\, v_0 + 1 - \bar{\alpha}_t$ ist die Variable `v` in `cfg_sample`.
-    1. :citet:`Kynkaanniemi.Aittala.Karras.ea.2024` zeigen an Bildmodellen, dass die Steuerung bei hohen Rauschpegeln schadet, bei niedrigen weitgehend entbehrlich ist und dazwischen nützt. Welche Teile dieses Musters reproduziert das eindimensionale Beispiel, und welche kann es nicht zeigen?
+    1. :citet:`Kynkaanniemi.Aittala.Karras.ea.2024` zeigen an Bildmodellen, dass Guidance bei hohen Rauschpegeln schadet, bei niedrigen weitgehend entbehrlich ist und dazwischen nützt. Welche Teile dieses Musters reproduziert das eindimensionale Beispiel, und welche kann es nicht zeigen?
    :exlabel:`ex_mdl-score-matching-diffusion-flow-guidance-levels`
 
 <!--en:ca7f414d-->
@@ -491,7 +491,7 @@ Der Score benötigt keine Normierungskonstante. Für verrauschte Daten ist er de
    :exlabel:`ex_mdl-score-matching-diffusion-flow-guided-marginals`
 
 <!--en:3eeb069e-->
-1. **Score-Fehler und Likelihood.** ●● Nach Satz 1 von :citet:`Song.Durkan.Murray.ea.2021` liefert der Score-Verlust für die Grundgesamtheit mit der Likelihood-Gewichtung $w = g^2$ eine obere Schranke für die Kullback-Leibler-Divergenz von der Datenverteilung zur Modellverteilung. Die Arbeit beweist die Schranke mit Pfadmaßen. In dieser Aufgabe leiten Sie sie aus der Fokker-Planck-Gleichung aus :numref:`sec_mdl-fokker-planck` her. Dabei folgen Sie :citet:`Lu.Zheng.Bao.ea.2022`, die diesen Weg für die SDE (dort Satz C.1) und für die Wahrscheinlichkeitsfluss-ODE (dort Satz 3.1) einschlagen. Die Vorwärts-SDE $d\mathbf{x} = \mathbf{f}(\mathbf{x}, t)\, dt + g(t)\, d\mathbf{W}$ habe auf $[0, T]$ die Randdichten $p_t$. In umgekehrter Zeit $\bar t = T - t$ lauten die exakte Zeitumkehr und das Modell
+1. **Score-Fehler und Likelihood.** ●● Nach Satz 1 von :citet:`Song.Durkan.Murray.ea.2021` liefert der Score-Verlust für die Grundgesamtheit mit der Likelihood-Gewichtung $w = g^2$ eine obere Schranke für die Kullback-Leibler-Divergenz von der Datenverteilung zur Modellverteilung. Die Arbeit beweist die Schranke mit Pfadmaßen. In dieser Aufgabe leiten Sie sie aus der Fokker-Planck-Gleichung aus :numref:`sec_mdl-fokker-planck` her. Dabei folgen Sie :citet:`Lu.Zheng.Bao.ea.2022`, die diesen Weg für die SDE (dort Proposition C.1) und für die Wahrscheinlichkeitsfluss-ODE (dort Satz 3.1) einschlagen. Die Vorwärts-SDE $d\mathbf{x} = \mathbf{f}(\mathbf{x}, t)\, dt + g(t)\, d\mathbf{W}$ habe auf $[0, T]$ die Randdichten $p_t$. In umgekehrter Zeit $\bar t = T - t$ lauten die exakte Zeitumkehr und das Modell
 
    $$\begin{aligned}d\mathbf{x} &= \left[ -\mathbf{f} + g^2\, \nabla \log p_t \right] d\bar t + g\, d\mathbf{B}_{\bar t}, \\ d\mathbf{x} &= \left[ -\mathbf{f} + g^2\, \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}, t) \right] d\bar t + g\, d\mathbf{B}_{\bar t},\end{aligned}$$
 
@@ -510,19 +510,19 @@ Der Score benötigt keine Normierungskonstante. Für verrauschte Daten ist er de
 1. [extended] **Gelernte Rauschvorhersage.** ●● Die Zelle, die `fit_eps` definiert, lernt die Rauschvorhersage mit 17 festen Merkmalen durch separate Anpassung auf jedem der $50$ Pegel. Ein Diffusionsmodell hat ein einziges Netz für alle Pegel. Bauen Sie es für dieselben Daten, die Ziehungen `draw(size)` aus der ungleich gewichteten standardisierten Mischung, mit dem DDPM-Rauschplan aus `beta` und `alpha_bar`.
     1. Trainieren Sie im Framework Ihres Tabs ein Netz zur Rauschvorhersage $\epsilon_{\boldsymbol{\theta}}(x_t, t)$ mit Eingabe $(x_t, t/1000)$ und zwei versteckten Schichten aus je $64$ tanh-Einheiten. Verwenden Sie Adam mit Lernrate $3\times10^{-3}$ für 4000 Schritte auf Batches aus je $256$ neuen Ziehungen. Minimieren Sie den einfachen Verlust mit $t$ gleichverteilt über die 1000 Pegel. Berechnen Sie die Wurzel des mittleren quadratischen Fehlers gegenüber der exakten Rauschvorhersage `eps_hat(xt, a, ws)` auf Samples aus $p_t$ für mehrere Pegel $t$. Wiederholen Sie die Berechnung für das Modell mit den angepassten Merkmalen aus dem Text auf den Pegeln, auf denen es trainiert wurde. Wo ist der jeweilige Fehler am größten?
     1. Erzeugen Sie mit `ddim` aus dem Rauschen `z` Samples bei $K = 10$ und $K = 50$ und außerdem mit dem Schritt des Ancestral Samplings aus :numref:`sec_mdl-ddpm-discretized-sde`. Verwenden Sie dafür die Schleife von `cfg_sample` mit dem Score des Netzes anstelle des gesteuerten Scores. Vergleichen Sie jede Stichprobe mit `x_exact`, `x_fit` und `x_true` anhand der Masse im schwächer gewichteten Modus, der Breiten beider Modi und der Statistik `ks`. Welcher Sampler reagiert am empfindlichsten auf den Fehler aus (a), und in welchem Schritt dieses Samplers geht der Fehler ein?
-    1. Trainieren Sie erneut mit den Gewichten je Pegel, die $w = 1$ und der Likelihood-Gewichtung $w = \beta$ entsprechen. Multiplizieren Sie dazu den Verlust der Rauschvorhersage auf Pegel $t$ mit $w(t) / (1 - \bar{\alpha}_t)$ und wiederholen Sie (a) und (b). Aufgabe :exref:`ex_mdl-score-matching-diffusion-flow-weightings` sagt vorher, welche Pegel jede Gewichtung bevorzugt. Stimmen die Fehler damit überein?
+    1. Trainieren Sie erneut mit den Gewichten je Pegel, die $w = 1$ und der Likelihood-Gewichtung $w = \beta$ entsprechen. Multiplizieren Sie dazu den Verlust der Rauschvorhersage auf Pegel $t$ mit $w(t) / (1 - \bar{\alpha}_t)$ und wiederholen Sie (a) und (b). Übung :exref:`ex_mdl-score-matching-diffusion-flow-weightings` sagt vorher, welche Pegel jede Gewichtung bevorzugt. Stimmen die Fehler damit überein?
 
    Geben Sie die Statistiken aus (b) für jede Kombination aus Gewichtung und Sampler in einer Tabelle an und stellen Sie den Fehler aus (a) als Funktion von $t$ grafisch dar.
    :exlabel:`ex_mdl-score-matching-diffusion-flow-learned-noise`
 
 <!--en:796c9793-->
-[Diskussionen](https://d2l.discourse.group/t/36840)
+[Diskussion](https://d2l.discourse.group/t/36840)
 
 <!--en:4c36f03c-->
-Denoising-Score-Matching und scorebasierte Diffusionsmodelle<br>**Sätze von Hyvärinen und Vincent · Tweedies Formel · Durchmischung bei der Langevin-Dynamik · DDPM und DDIM · Classifier-Free Guidance**
+Denoising-Score-Matching und scorebasierte Diffusionsmodelle<br>**Identität von Hyvärinen und Satz von Vincent · Tweedies Formel · Durchmischung bei der Langevin-Dynamik · DDPM und DDIM · Classifier-Free Guidance**
 
 <!--en:85a36436-->
-::: {.slide title="Wie lernen wir ein Score-Feld, das wir nicht auswerten können?"}
+::: {.slide title="Wie lässt sich ein nicht direkt auswertbares Score-Feld lernen?"}
 
 <!--en:e02fdbdc-->
 [Motivation]{.kicker}
@@ -538,7 +538,7 @@ Beide generativen Rückwärtsprozesse, Andersons zeitumgekehrte SDE und die Wahr
   $$\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) = \nabla_{\mathbf{x}}\log p_{\boldsymbol{\theta}}(\mathbf{x}) = -\nabla_{\mathbf{x}}E_{\boldsymbol{\theta}}(\mathbf{x})$$
 
 <!--en:7bcc9184-->
-- **Das Trainingsparadox:** Wir wollen die Zielfunktion $J_{\text{ESM}}(\boldsymbol{\theta}) = \frac{1}{2}\mathbb{E}_{\mathbf{x}\sim p}\big[\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) - \nabla\log p(\mathbf{x})\|^2\big]$ des **expliziten Score-Matchings (ESM)** minimieren, haben aber nur $n = 4{,}096$ Datensamples $\mathbf{x}_i \sim p$ und können $\nabla\log p(\mathbf{x}_i)$ an keinem einzigen Punkt auswerten.
+- **Das Trainingsparadox:** Gesucht ist das Minimum der Zielfunktion $J_{\text{ESM}}(\boldsymbol{\theta}) = \frac{1}{2}\mathbb{E}_{\mathbf{x}\sim p}\big[\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) - \nabla\log p(\mathbf{x})\|^2\big]$ des **expliziten Score-Matchings (ESM)**, doch es liegen nur $n = 4{,}096$ Datensamples $\mathbf{x}_i \sim p$ vor und $\nabla\log p(\mathbf{x}_i)$ ist an keinem einzigen Punkt bekannt.
 
 <!--en:704030a0-->
 ::: {.slide title="Implizites Score-Matching durch partielle Integration"}
@@ -547,7 +547,7 @@ Beide generativen Rückwärtsprozesse, Andersons zeitumgekehrte SDE und die Wahr
 [Identität von Hyvärinen (2005)]{.kicker}
 
 <!--en:c7792de2-->
-Multiplizieren wir das Quadrat in $J_{\text{ESM}}(\boldsymbol{\theta})$ aus und integrieren den gemischten Term $-\int \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) \cdot (\nabla\log p(\mathbf{x}))\,p(\mathbf{x})\,d\mathbf{x} = -\int \mathbf{s}_{\boldsymbol{\theta}} \cdot \nabla p\,d\mathbf{x}$ partiell, so geht die Ableitung von der unbekannten Datendichte $p$ auf das Netz $\mathbf{s}_{\boldsymbol{\theta}}$ über:
+Ausmultiplizieren des Quadrats in $J_{\text{ESM}}(\boldsymbol{\theta})$ und partielle Integration des gemischten Terms $-\int \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) \cdot (\nabla\log p(\mathbf{x}))\,p(\mathbf{x})\,d\mathbf{x} = -\int \mathbf{s}_{\boldsymbol{\theta}} \cdot \nabla p\,d\mathbf{x}$ verlagern die Ableitung von der unbekannten Datendichte $p$ auf das Netz $\mathbf{s}_{\boldsymbol{\theta}}$:
 
 <!--en:9d533eba-->
 - **Geometrische Wirkung:** Die Minimierung von $\nabla \cdot \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) < 0$ erzeugt an den beobachteten Samples eine nach innen gerichtete **Senke** ($\nabla\cdot\mathbf{s}_{\boldsymbol{\theta}}$ negativ). Der quadratische Strafterm $\frac{1}{2}\|\mathbf{s}_{\boldsymbol{\theta}}\|^2$ verhindert, dass die Senke unendlich steil wird.
@@ -583,14 +583,14 @@ Für jedes Paar $(X, Y)$ mit bedingtem Erwartungswert $\mathbf{m}(X) = \mathbb{E
 [Score-Schätzung ohne Spurberechnung]{.kicker}
 
 <!--en:757be9c9-->
-Wir stören jedes unverrauschte Sample $\mathbf{x} \sim p$ mit gaußschem Rauschen der Stärke $\sigma$: $\tilde{\mathbf{x}} = \mathbf{x} + \sigma\boldsymbol{\epsilon}$ ($\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$), also $p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}) = \mathcal{N}(\tilde{\mathbf{x}}; \mathbf{x}, \sigma^2\mathbf{I})$. Der Score der Randdichte $\nabla\log p_\sigma(\tilde{\mathbf{x}})$ ist unbekannt, doch den **bedingten Score** kennen wir für jedes Trainingspaar in geschlossener Form:
+Jedes unverrauschte Sample $\mathbf{x} \sim p$ wird mit gaußschem Rauschen der Stärke $\sigma$ gestört: $\tilde{\mathbf{x}} = \mathbf{x} + \sigma\boldsymbol{\epsilon}$ ($\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$), also $p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}) = \mathcal{N}(\tilde{\mathbf{x}}; \mathbf{x}, \sigma^2\mathbf{I})$. Der Score der Randdichte $\nabla\log p_\sigma(\tilde{\mathbf{x}})$ ist unbekannt, der **bedingte Score** liegt jedoch für jedes Trainingspaar in geschlossener Form vor:
 
 <!--en:48df4255-->
 - **Identität von Vincent (Score der Randdichte = A-posteriori-Mittelwert der bedingten Scores):** Nach dem Satz von Bayes gilt
   $$\mathbb{E}\!\left[\nabla_{\tilde{\mathbf{x}}}\log p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}) \,\middle|\, \tilde{\mathbf{x}}\right] = \int \frac{\nabla_{\tilde{\mathbf{x}}}p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})}{p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})}\frac{p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})p(\mathbf{x})}{p_\sigma(\tilde{\mathbf{x}})}\,d\mathbf{x} = \frac{\nabla_{\tilde{\mathbf{x}}}\int p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})p(\mathbf{x})\,d\mathbf{x}}{p_\sigma(\tilde{\mathbf{x}})} = \nabla_{\tilde{\mathbf{x}}}\log p_\sigma(\tilde{\mathbf{x}})$$
 
 <!--en:cfabf417-->
-- **Satz (Vincent, 2011):** Nach dem Regressionslemma lernen wir durch Minimierung des Verlusts beim **Denoising-Score-Matching (DSM)**
+- **Satz von Vincent (2011):** Nach dem Regressionslemma liefert der Verlust beim **Denoising-Score-Matching (DSM)**
   $$J_{\text{DSM}}(\boldsymbol{\theta}) = \frac{1}{2}\mathbb{E}_{\mathbf{x}, \boldsymbol{\epsilon}}\!\left[\left\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x} + \sigma\boldsymbol{\epsilon}) + \frac{\boldsymbol{\epsilon}}{\sigma}\right\|^2\right] = \frac{1}{2}\mathbb{E}_{\tilde{\mathbf{x}} \sim p_\sigma}\!\left[\left\|\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}}) - \nabla\log p_\sigma(\tilde{\mathbf{x}})\right\|^2\right] + C$$
   den Score $\nabla\log p_\sigma$ mit der gewöhnlichen Methode der kleinsten Quadrate, **ohne die Spur einer Jacobi-Matrix zu berechnen**.
 
@@ -611,7 +611,7 @@ Umstellen der Identität von Vincent $\nabla\log p_\sigma(\tilde{\mathbf{x}}) = 
 - **Rauschvorhersage ($\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$):** Mit der Parametrisierung $\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}}) = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}})/\sigma$ ist Score-Matching gleichbedeutend mit der Vorhersage des hinzugefügten Rauschens $\boldsymbol{\epsilon}$.
 
 <!--en:868b1f4c-->
-- **Irreduzible Untergrenze des DSM-Verlusts ($2J_{\text{DSM}}^\star$):** Setzen wir $\mathbf{v} = \mathbf{0}$ im Regressionslemma, so erhalten wir
+- **Irreduzible Untergrenze des DSM-Verlusts ($2J_{\text{DSM}}^\star$):** Mit $\mathbf{v} = \mathbf{0}$ liefert das Regressionslemma:
   $$\mathbb{E}\!\left[\left\|-\frac{\boldsymbol{\epsilon}}{\sigma} - \nabla\log p_\sigma(\tilde{\mathbf{x}})\right\|^2\right] = \frac{d}{\sigma^2} - \mathbb{E}_{p_\sigma}\|\nabla\log p_\sigma\|^2$$
 
 <!--en:5b022c88-->
@@ -635,7 +635,7 @@ Kein Gipfel einer mit $\sigma$ geglätteten Dichte kann stärker gekrümmt sein 
 [Versuch mit eindimensionaler Mischung]{.kicker}
 
 <!--en:52594469-->
-Wir verrauschen $4{,}096$ Ziehungen aus $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ je viermal bei $\sigma = 0.5$ ($16{,}384$ Paare). Die Anpassung von 17 festen Basisfunktionen mit `np.linalg.lstsq` an $y = -\epsilon/\sigma$ rekonstruiert den exakten Score $4\tanh(4\tilde{x}) - 2\tilde{x}$:
+Auf $4{,}096$ Ziehungen aus $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$, jeweils viermal verrauscht bei $\sigma = 0.5$ ($16{,}384$ Paare), rekonstruiert die Anpassung von 17 festen Basisfunktionen mit `np.linalg.lstsq` an $y = -\epsilon/\sigma$ den exakten Score $4\tanh(4\tilde{x}) - 2\tilde{x}$:
 
 <!--en:9eb9eec6-->
 ::: {.slide title="Gekrümmten Score einer bimodalen Verteilung mit kleinsten Quadraten anpassen (Fortsetzung)"}
@@ -653,7 +653,7 @@ Die Wolke der Zielwerte $-\epsilon/\sigma$ streut vertikal mit Varianz $\approx 
 [Varianz außerhalb des Trägers]{.kicker}
 
 <!--en:45131209-->
-Wiederholen wir die Kleinste-Quadrate-Anpassung für 20 unabhängige Ziehungen von Daten und Rauschen, zeigt sich eine grundlegende Grenze des Score-Matchings bei nur einem Rauschpegel:
+20 unabhängige Wiederholungen der Kleinste-Quadrate-Anpassung mit neuen Daten und neuem Rauschen zeigen eine grundlegende Grenze des Score-Matchings bei nur einem Rauschpegel:
 
 <!--en:90684651-->
 - **Genau innerhalb des Trägers ($x = 1$):** Wo viele verrauschte Paare liegen, liegen alle 20 Anpassungen im Bereich $\pm 0.2$ um den wahren Score $+2.0$.
@@ -671,7 +671,7 @@ Wiederholen wir die Kleinste-Quadrate-Anpassung für 20 unabhängige Ziehungen v
 Bei gegebenem Score-Feld $\nabla\log p(\mathbf{x})$ für einen einzigen Rauschpegel steigt die **Langevin-Dynamik** entlang der Log-Dichte auf. Brownsches Rauschen mit Einheitsstärke verhindert, dass alle Punkte in einem Modus zusammenfallen:
 
 <!--en:343e4161-->
-- **Satz ($p$ ist die stationäre Verteilung):** Setzen wir die Drift $\mathbf{b} = \frac{1}{2}\nabla\log p$, die Einheitsdiffusion $g = 1$ und $q_t = p$ in die Fokker-Planck-Gleichung ein, erhalten wir
+- **Proposition ($p$ ist die stationäre Verteilung):** Einsetzen der Drift $\mathbf{b} = \frac{1}{2}\nabla\log p$, der Einheitsdiffusion $g = 1$ und von $q_t = p$ in die Fokker-Planck-Gleichung ergibt:
   $$\partial_t q_t = -\nabla \cdot \left(\frac{1}{2}p\,\nabla\log p\right) + \frac{1}{2}\Delta p = -\frac{1}{2}\nabla\cdot(\nabla p) + \frac{1}{2}\Delta p = 0$$
 
 <!--en:9989a89b-->
@@ -684,7 +684,7 @@ Bei gegebenem Score-Feld $\nabla\log p(\mathbf{x})$ für einen einzigen Rauschpe
 [Langsame Durchmischung zwischen Modi]{.kicker}
 
 <!--en:60f90a36-->
-Was geschieht, wenn wir $10{,}000$ Langevin-Ketten für $2{,}000$ Schritte ($h = 0.01$) mit dem **exakten Score** der ungleich gewichteten Mischung $p = 0.8\,\mathcal{N}(-2, 0.5^2) + 0.2\,\mathcal{N}(2, 0.5^2)$ laufen lassen?
+Was geschieht bei $10{,}000$ Langevin-Ketten über $2{,}000$ Schritte ($h = 0.01$) mit dem **exakten Score** der ungleich gewichteten Mischung $p = 0.8\,\mathcal{N}(-2, 0.5^2) + 0.2\,\mathcal{N}(2, 0.5^2)$?
 
 <!--en:095426d4-->
 - **Exponentiell seltene Talquerung:** Um das Tal niedriger Dichte um $x = 0$ gegen die rücktreibende Kraft zu durchqueren, braucht es eine exponentiell seltene Folge zufälliger Stöße (Übergangsrate $0.5\%$ aus dem stärkeren Modus, $2$–$2.5\%$ aus dem schwächeren. Die Durchmischung braucht $\sim 67{,}000$ Schritte).
@@ -699,7 +699,7 @@ Was geschieht, wenn wir $10{,}000$ Langevin-Ketten für $2{,}000$ Schritte ($h =
 [Score-Matching bedingt auf den Rauschpegel]{.kicker}
 
 <!--en:7248639d-->
-Trainieren wir ein einziges zeitabhängiges Score-Netz $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)$ auf einem Kontinuum von Pegeln $\mathbf{x}_t = \alpha_t\mathbf{x}_0 + \sigma_t\boldsymbol{\epsilon}$ gaußschen Rauschens, beheben wir alle drei Probleme des Score-Matchings bei nur einem Pegel:
+Das Training eines einzigen zeitabhängigen Score-Netzes $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)$ auf einem Kontinuum gaußscher Rauschpegel $\mathbf{x}_t = \alpha_t\mathbf{x}_0 + \sigma_t\boldsymbol{\epsilon}$ behebt alle drei Probleme des Score-Matchings bei nur einem Pegel:
 
 <!--en:5b61374d-->
 1. **Keine leeren Bereiche bei starkem Rauschen:** Bei großem $\sigma_t$ füllt die verrauschte Dichte den gesamten Raum aus, in dem der Sampler startet.
@@ -717,7 +717,7 @@ Trainieren wir ein einziges zeitabhängiges Score-Netz $\mathbf{s}_{\boldsymbol{
 [Training über alle Pegel]{.kicker}
 
 <!--en:d6533f4c-->
-Wir mitteln den DSM-Verlust über die Rauschpegel $t \sim \mathcal{U}[\varepsilon, T]$ mit Gewichtungsfunktion $w(t) > 0$:
+Mittelung des DSM-Verlusts über die Rauschpegel $t \sim \mathcal{U}[\varepsilon, T]$ mit Gewichtungsfunktion $w(t) > 0$:
 
 <!--en:9c6ed8c2-->
 - **Drei Gewichtungen:** Ohne Gewichtung ($w(t) = 1$) wächst der Verlust wie $d/\sigma_t^2$. **Einfacher DDPM-Verlust:** $w(t) = \sigma_t^2$ gleicht die Untergrenze über alle Pegel auf $d = O(1)$ an ($\tfrac12\|\boldsymbol{\epsilon} - \boldsymbol{\epsilon}_{\boldsymbol{\theta}}\|^2$). **Likelihood:** $w(t) = g(t)^2$ liefert eine Schranke für die KL-Divergenz der Rückwärts-SDE.
@@ -747,7 +747,7 @@ Das **Denoising Diffusion Probabilistic Model (DDPM)** durchläuft eine Markov-K
 Die Parametrisierung des Score-Modells durch ein Netz zur Rauschvorhersage $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t) = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}(\mathbf{x}_t, t) / \sigma_t$ ($\sigma_t = \sqrt{1 - \bar{\alpha}_t}$) verbindet Training und Sampling bei DDPM mit scorebasierten SDEs:
 
 <!--en:49ce4262-->
-- **DDPM-Verlust zur Rauschvorhersage:** Setzen wir $\mathbf{s}_{\boldsymbol{\theta}} = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}/\sigma_t$ in den rauschpegelabhängigen DSM-Verlust mit Gewicht $w(t) = \sigma_t^2 = 1 - \bar{\alpha}_t$ ein, kürzt sich der Faktor $1/\sigma_t^2$ heraus:
+- **DDPM-Verlust zur Rauschvorhersage:** Einsetzen von $\mathbf{s}_{\boldsymbol{\theta}} = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}/\sigma_t$ in den rauschpegelabhängigen DSM-Verlust mit Gewicht $w(t) = \sigma_t^2 = 1 - \bar{\alpha}_t$ kürzt den Faktor $1/\sigma_t^2$ heraus:
   $$\frac{1}{2}\sigma_t^2\left\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t) + \frac{\boldsymbol{\epsilon}}{\sigma_t}\right\|^2 = \frac{1}{2}\left\|\boldsymbol{\epsilon} - \boldsymbol{\epsilon}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)\right\|^2$$
 
 <!--en:4b3d0aff-->
@@ -780,7 +780,7 @@ DDIM verwendet das Euler-Verfahren erster Ordnung mit $\bar{\sigma}$ als Zeitvar
 - **Exakt für eine einzelne Punktmasse:** Gilt $p_0 = \delta_{\mathbf{x}_0}$, so ist $\hat{\boldsymbol{\epsilon}} = (\bar{\mathbf{x}} - \mathbf{x}_0)/\bar{\sigma}$ entlang des exakten Strahls konstant. Daher ist **ein DDIM-Schritt beliebiger Länge exakt**.
 
 <!--en:3f9af5c2-->
-- **Kontraktion bei Daten aus $\mathcal{N}(\mathbf{0}, \mathbf{I})$:** Der exakte Fluss ist die Identität. Halten wir aber $\hat{\boldsymbol{\epsilon}} = \sqrt{1-\bar{\alpha}_t}\mathbf{x}_t$ während eines ganzen Schritts fest, schrumpft jedes Sample um den Faktor
+- **Kontraktion bei Daten aus $\mathcal{N}(\mathbf{0}, \mathbf{I})$:** Der exakte Fluss ist die Identität, doch ein während des gesamten Schritts festgehaltenes $\hat{\boldsymbol{\epsilon}} = \sqrt{1-\bar{\alpha}_t}\mathbf{x}_t$ schrumpft jedes Sample um den Faktor
   $$\sqrt{\bar{\alpha}_t\bar{\alpha}_{t'}} + \sqrt{(1-\bar{\alpha}_t)(1-\bar{\alpha}_{t'})} = \cos(\phi_t - \phi_{t'}) < 1$$
   mit $\bar{\alpha}_t = \cos^2\phi_t$ ($0.832\times$ bei 10 Schritten, $0.964\times$ bei 50 Schritten).
 
@@ -791,10 +791,10 @@ DDIM verwendet das Euler-Verfahren erster Ordnung mit $\bar{\sigma}$ als Zeitvar
 [10, 50 und 999 Schritte im Vergleich]{.kicker}
 
 <!--en:18501b5f-->
-Wir vergleichen 10, 50 und 999 gleich lange DDIM-Schritte (bei 999 einer je Pegel) mit exakter Rauschvorhersage $\hat{\epsilon} = -\sqrt{1-\bar{\alpha}_t}\nabla\log p_t$ auf Daten aus $\mathcal{N}(0, 1)$ und auf der standardisierten bimodalen Mischung:
+Vergleich von 10, 50 und 999 gleich langen DDIM-Schritten (bei 999 einer je Pegel) mit exakter Rauschvorhersage $\hat{\epsilon} = -\sqrt{1-\bar{\alpha}_t}\nabla\log p_t$ auf Daten aus $\mathcal{N}(0, 1)$ und auf der standardisierten bimodalen Mischung:
 
 <!--en:0a53831d-->
-- **Euler-Konvergenz erster Ordnung:** Erhöhen wir die Schrittzahl von $10$ auf $50$ (um den Faktor $5\times$ feinere Schritte), sinkt der Schrumpfungsfehler der Gauß-Verteilung um den Faktor $4.7\times$ ($1 - 0.832 = 0.168 \to 1 - 0.964 = 0.036$). Bei der Mischung sinkt der Endpunktabstand von etwa $0.08$ auf etwa $0.015$.
+- **Euler-Konvergenz erster Ordnung:** Ein Anstieg von $10$ auf $50$ Schritte (um den Faktor $5\times$ feinere Schritte) senkt den Schrumpfungsfehler der Gauß-Verteilung um den Faktor $4.7\times$ ($1 - 0.832 = 0.168 \to 1 - 0.964 = 0.036$). Bei der Mischung sinkt der Endpunktabstand von etwa $0.08$ auf etwa $0.015$.
 
 <!--en:a6df0def-->
 ::: {.slide title="DDIM mit Kleinste-Quadrate-Scores rekonstruiert die Mischungsgewichte"}
@@ -803,7 +803,7 @@ Wir vergleichen 10, 50 und 999 gleich lange DDIM-Schritte (bei 999 einer je Pege
 [Durchgängiges Lernen über mehrere Pegel]{.kicker}
 
 <!--en:f2e9fb3a-->
-Wir passen unser lineares Modell mit 17 Merkmalen durch Ridge-Regression auf jedem der $50$ Rauschpegel an, die ein DDIM-Sampler mit 50 Schritten auf der ungleich gewichteten $0.8 / 0.2$-Mischung besucht:
+Anpassung des linearen Modells mit 17 Merkmalen nach der Methode der kleinsten Quadrate mit Ridge-Regularisierung auf jedem der $50$ Rauschpegel, die ein DDIM-Sampler mit 50 Schritten auf der ungleich gewichteten $0.8 / 0.2$-Mischung besucht:
 
 <!--en:d7086db5-->
 **Regression über mehrere Pegel erfasst die Mischungsgewichte:** Die Langevin-Dynamik mit dem *exakten* Score eines einzelnen Pegels ließ $48\%$ der Samples im schwächer gewichteten Modus. DDIM mit 50 Schritten und *durch kleinste Quadrate angepassten* Scores reproduziert seine wahre Masse $20\%$ bis auf ein oder zwei Hundertstel. Der KS-Abstand zum DDIM-Ergebnis mit exakten Scores beträgt nur wenige Hundertstel.
@@ -821,19 +821,19 @@ Nach dem Satz von Bayes gilt $\nabla\log p_t(y \mid \mathbf{x}) = \mathbf{s}_y -
 - **Verletzte Krümmungsschranke ($\gamma > 1$):** Bei großem $\gamma$ überschreitet $-\nabla^2\log\tilde{p}_t$ die universelle Schranke $1/\sigma_t^2$ für jede tatsächlich verrauschte Dichte. Der Modus am Ende wird schärfer und verschiebt sich nach außen.
 
 <!--en:3d9a63eb-->
-::: {.slide title="Verschiebung des Modus bei starker Steuerung messen"}
+::: {.slide title="Verschiebung des Modus bei hoher Guidance-Skala messen"}
 
 <!--en:dd02b6e1-->
-[Versuch zur Steuerung]{.kicker}
+[Experiment zur Guidance]{.kicker}
 
 <!--en:29f62c69-->
-Wir steuern die Rückwärtskette beim Ancestral Sampling in 1000 Schritten zum rechten Modus ($y = \mathcal{N}(+0.970, 0.243^2)$) und variieren die Guidance-Skala $\gamma \in \{1, 3, 10\}$:
+Ausführung der ancestralen Rückwärtskette in 1000 Schritten hin zum rechten Modus ($y = \mathcal{N}(+0.970, 0.243^2)$) für die Guidance-Skalen $\gamma \in \{1, 3, 10\}$:
 
 <!--en:dc29e42e-->
 Bei $\gamma = 1$ (exakter Satz von Bayes) reproduziert die Kette den exakten Klassenmittelwert $0.970$ und die Standardabweichung $0.243$. Bei $\gamma = 3$ und $\gamma = 10$ treibt die lineare Extrapolation die Samples vom gegenüberliegenden linken Modus *weg*. Der Mittelwert am Ende verschiebt sich nach außen auf $1.03$ beziehungsweise $1.08$.
 
 <!--en:54fd97ba-->
-::: {.slide title="Verständnisfragen zu Score-Matching, DDIM und Steuerung"}
+::: {.slide title="Verständnisfragen zu Score-Matching, DDIM und Guidance"}
 
 <!--en:26a317d8-->
 [Verständnisfragen]{.kicker}

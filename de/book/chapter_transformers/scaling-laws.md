@@ -5,7 +5,7 @@
 Beim Pre-Training eines Transformer-Sprachmodells (:numref:`sec_gpt`) bestimmen zwei Größen den Rechenaufwand. Die erste ist die **Anzahl $N$ der Parameter ohne Einbettungen** in den $L$ Transformer-Blöcken, die zweite die **Anzahl $D$ der Trainingstoken**, die der Optimierer verarbeitet. Jedes Token erfordert pro Parameter eine vorhersagbare Anzahl von Gleitkommaoperationen (floating-point operations, FLOPs). Bei festem Rechenbudget $C$ (in FLOPs) müssen wir daher zwischen Modellgröße $N$ und Datenbudget $D$ abwägen. Trainieren wir ein größeres Modell über weniger Schritte oder ein kleineres Modell mit mehr Token?
 
 <!--en:71ccda42-->
-Empirische **Skalierungsgesetze für neuronale Netze** (neural scaling laws) :cite:`kaplan2020scaling` zeigen, dass der Kreuzentropieverlust auf den Validierungsdaten einer glatten, durch Potenzgesetze beschriebenen Fläche $\mathcal{L}(N, D)$ folgt. Das gilt über mehrere Größenordnungen von $N$ und $D$ hinweg. :citet:`hoffmann2022training` zeigten anschließend, wie man den Verlust bei festem Rechenbudget $C \approx 6 N D$ für das Pre-Training minimiert. Dazu müssen die Anzahl der Modellparameter $N^*(C)$ und die Anzahl der Trainingstoken $D^*(C)$ **im gleichen Verhältnis** wachsen ($N^* \propto C^{1/2}, D^* \propto C^{1/2}$, mit rund $D^* / N^* \approx 20$ Token pro Parameter, siehe :numref:`fig_mdl-transformers-chinchilla`). In diesem Abschnitt leiten wir die Parameteranzahl $N \approx 12 L d^2$ und die FLOP-Regel $C \approx 6 N D$ her und prüfen beide anhand exakter Zählungen auf Operatorebene. Auf WikiText-103 trainieren wir 15 Modelle in einem Versuchsraster mit 5 Modellgrößen und 3 Tokenbudgets. Schließlich erklären wir, warum man unter Berücksichtigung der **Inferenzkosten** (inference cost) bei modernen offenen Modellen kleinere Modelle wählt und sie weit über das Chinchilla-Verhältnis hinaus trainiert.
+Empirische **Skalierungsgesetze für neuronale Netze** (neural scaling laws) :cite:`kaplan2020scaling` zeigen, dass der Kreuzentropieverlust auf den Validierungsdaten einer glatten, durch Potenzgesetze beschriebenen Fläche $\mathcal{L}(N, D)$ folgt. Das gilt über mehrere Größenordnungen von $N$ und $D$ hinweg. :citet:`hoffmann2022training` zeigten anschließend, wie man den Verlust bei festem Rechenbudget $C \approx 6 N D$ für das Pre-Training minimiert. Dazu müssen die Anzahl der Modellparameter $N^*(C)$ und die Anzahl der Trainingstoken $D^*(C)$ **im gleichen Verhältnis** wachsen ($N^* \propto C^{1/2}, D^* \propto C^{1/2}$, mit rund $D^* / N^* \approx 20$ Token pro Parameter, siehe :numref:`fig_mdl-transformers-chinchilla`). In diesem Abschnitt leiten wir die Parameteranzahl $N \approx 12 L d^2$ und die FLOP-Regel $C \approx 6 N D$ her und prüfen beide anhand exakter Zählungen auf Operatorebene. Auf WikiText-103 trainieren wir 15 Modelle in einem Versuchsraster mit 5 Modellgrößen und 3 Tokenbudgets. Schließlich erklären wir, warum man unter Berücksichtigung der **Inferenzkosten** bei modernen offenen Modellen kleinere Modelle wählt und sie weit über das Chinchilla-Verhältnis hinaus trainiert.
 
 <!--en:b9a7e99d-->
 ## Anzahl der Parameter ($N \approx 12 L d^2$) und der FLOPs ($C \approx 6 N D$)
@@ -120,7 +120,7 @@ Dabei gilt
 Wegen $\alpha \approx \beta \approx 0.34\text{--}0.37$ gilt für die Exponenten $a \approx b \approx 0.5$. Wächst der Trainingsrechenaufwand $C$ um den Faktor $100\times$, wachsen sowohl die Modellgröße $N^*$ als auch die Anzahl der Trainingstoken $D^*$ um den Faktor $\sim 10\times$. Das rechenoptimale Verhältnis von $D^* / N^* \approx 20$ Token pro Parameter bleibt also annähernd konstant.
 
 <!--en:c3d85ec4-->
-Dies war nicht die erste Antwort auf die Frage. Zwei Jahre zuvor hatten :citet:`kaplan2020scaling` Potenzgesetze derselben Art angepasst. Sie folgerten, dass der größte Teil des zusätzlichen Rechenbudgets in das Modell fließen sollte. Für die Modellgröße fanden sie $N^* \propto C^{0.73}$, für die Daten blieb nur $D^* \propto C^{0.27}$ (:numref:`fig_mdl-transformers-kaplan-chinchilla`). Der Unterschied zwischen den Studien liegt vor allem am Lernratenplan. Kaplan et al. verwendeten für alle Läufe denselben Plan. Für kleinere Tokenbudgets lasen sie den Verlust an früheren Checkpoints ab, an denen die Lernrate noch nicht abgeklungen war. Dadurch erscheint das Training mit weniger Token schlechter, als es ist, und der Nutzen zusätzlicher Daten wird unterschätzt. Zudem waren ihre Modelle mit höchstens $1.5\textrm{B}$ Parametern klein. Hoffmann et al. trainierten Modelle mit bis zu $16\textrm{B}$ Parametern und passten den Kosinusplan an die Länge jedes Laufs an. So sind auch wir im Versuchsraster oben vorgegangen. Deshalb hat jeder der 15 Läufe einen eigenen Zeithorizont für den Kosinusplan (in Aufgabe :exref:`ex_scaling-laws-frozen-learning-rate` messen Sie, was andernfalls geschieht).
+Dies war nicht die erste Antwort auf die Frage. Zwei Jahre zuvor hatten :citet:`kaplan2020scaling` Potenzgesetze derselben Art angepasst. Sie folgerten, dass der größte Teil des zusätzlichen Rechenbudgets in das Modell fließen sollte. Für die Modellgröße fanden sie $N^* \propto C^{0.73}$, für die Daten blieb nur $D^* \propto C^{0.27}$ (:numref:`fig_mdl-transformers-kaplan-chinchilla`). Der Unterschied zwischen den Studien liegt vor allem am Lernratenplan. Kaplan et al. verwendeten für alle Läufe denselben Plan. Für kleinere Tokenbudgets lasen sie den Verlust an früheren Checkpoints ab, an denen die Lernrate noch nicht abgeklungen war. Dadurch erscheint das Training mit weniger Token schlechter, als es ist, und der Nutzen zusätzlicher Daten wird unterschätzt. Zudem waren ihre Modelle mit höchstens $1.5\textrm{B}$ Parametern klein. Hoffmann et al. trainierten Modelle mit bis zu $16\textrm{B}$ Parametern und passten den Kosinusplan an die Länge jedes Laufs an. So sind auch wir im Versuchsraster oben vorgegangen. Deshalb hat jeder der 15 Läufe einen eigenen Zeithorizont für den Kosinusplan (in Übung :exref:`ex_scaling-laws-frozen-learning-rate` messen Sie, was andernfalls geschieht).
 
 <!--en:6bd3bd5e-->
 ![Rechenoptimale Modellgröße in Abhängigkeit vom Trainingsrechenaufwand für die beiden veröffentlichten Exponenten $0.73$ (Kaplan et al.) und $0.5$ (Hoffmann et al.). Beide Geraden verlaufen bei $10^{18}$ FLOPs durch dasselbe Modell. Nur die Steigungen stammen aus den Veröffentlichungen. Ein um den Faktor $100\times$ größeres Budget erfordert beim ersten Exponenten ein um den Faktor $29\times$ größeres Modell, beim zweiten ein um den Faktor $10\times$ größeres. Das Quadrat markiert Chinchilla.](../img/mdl-transformers-kaplan-chinchilla.svg)
@@ -176,7 +176,7 @@ Ein dichter Transformer mit $L$ Schichten der Breite $d$ und SwiGLU ($d_{\textrm
 6. **Aktivierungs-Checkpointing und die Regel für $8 N D$.** Vollständiges Aktivierungs-Checkpointing auf Blockebene speichert im Vorwärtsdurchlauf nur die Eingabe $\mathbf{X}^{(\ell-1)}$ jedes Blocks ($2 N D$ FLOPs für den Vorwärtsdurchlauf). Bei der Backpropagation wird der Vorwärtsdurchlauf jedes Blocks einmal wiederholt, bevor die Matrixprodukte des Rückwärtsdurchlaufs berechnet werden ($4 N D$ FLOPs). Zeigen Sie, dass sich die Formel für den Rechenaufwand des Pre-Trainings durch Aktivierungs-Checkpointing von $C \approx 6 N D$ auf $C \approx 8 N D$ ändert. Bestimmen Sie, wie sich der Ersatz von $6$ durch $8$ in :eqref:`eq_chinchilla_optimum` bei der Skalierung von $N^*(C)$ und $D^*(C)$ für ein festes FLOP-Budget $C$ auswirkt.
 
 <!--en:128c43b6-->
-[Diskussionen](https://d2l.discourse.group/t/36780)
+[Diskussion](https://d2l.discourse.group/t/36780)
 
 <!--en:e771fb7a-->
 Skalierungsgesetze für neuronale Netze und rechenoptimales Training (Chinchilla)<br>**N ≈ 12Ld² und C ≈ 6ND · Versuchsraster mit 15 Modellen · IsoFLOP-Linien · Chinchilla-Optimum · längeres Training für die Inferenz**
@@ -191,7 +191,7 @@ Skalierungsgesetze für neuronale Netze und rechenoptimales Training (Chinchilla
 - Das Pre-Training eines Sprachmodells an der Spitze der Entwicklung ist eine einmalige Investition, die sich nicht wiederholen lässt. Sie bindet Tausende GPUs über Monate ($3.8 \times 10^{25}\text{ FLOPs}$ für Llama 3 405B).
 
 <!--en:c7f196dd-->
-- **Wie teilen wir das Budget auf?** Bei festem Rechenbudget $C \approx 6 N D$ für das Training stellt sich die Frage, wie wir $C$ auf Modellparameter $N$ und Trainingstoken $D$ verteilen, um den Validierungsverlust $\mathcal{L}(N, D)$ zu minimieren.
+- **Aufteilung des Budgets:** Bei festem Rechenbudget $C \approx 6 N D$ für das Training stellt sich die Frage, wie $C$ auf Modellparameter $N$ und Trainingstoken $D$ verteilt werden sollte, um den Validierungsverlust $\mathcal{L}(N, D)$ zu minimieren.
 
 <!--en:6e893d87-->
 ::: {.slide title="Parameteranzahl in den Blöcken (12Ld²) und Einbettungen (Vd)"}
@@ -203,7 +203,7 @@ Skalierungsgesetze für neuronale Netze und rechenoptimales Training (Chinchilla
 In einem dichten Transformer mit $L$ Blöcken der Breite $d$, $H_{\text{kv}} = H$ und `SwiGLU` ($d_{\text{ff}} \approx \frac{8}{3}d$) enthält jeder Block $4d^2$ Attention-Gewichte und $8d^2$ FFN-Gewichte.
 
 <!--en:c85e2d1a-->
-- **Kleines Vokabular ($V = 256$ Byte):** Die Einbettungstabelle enthält nur $1.4\%$ der insgesamt $4.79\text{M}$ Parameter unseres Modells ($N_{\text{blocks}} = 12.01\,L d^2$).
+- **Kleines Vokabular ($V = 256$ Byte):** Die Einbettungstabelle enthält nur $1.4\%$ der insgesamt $4.79\text{M}$ Parameter des Modells ($N_{\text{blocks}} = 12.01\,L d^2$).
 
 <!--en:d5514c9c-->
 - **Großes BPE-Vokabular ($V = 50{,}257$ bei GPT-2 Small):** Einbettungs- und Positionstabelle enthalten zusammen $39.4\text{M}$ ($31.6\%$) der $124.4\text{M}$ Parameter. Auf die 12 Blöcke entfallen $85.0\text{M}$ ($12.02\,L d^2$).
@@ -240,7 +240,7 @@ In einem dichten Transformer mit $L$ Blöcken der Breite $d$, $H_{\text{kv}} = H
 - In jedem Block berechnet die Attention zusätzlich $\mathbf{Q}\mathbf{K}^\top$ und $\mathbf{A}\mathbf{V}$ ($4Td$ FLOPs/Token im Vorwärtsdurchlauf gegenüber $24d^2$ FLOPs/Token für lineare Projektionen). Die relative Korrektur beträgt $T / (6d)$ (oder $T / (12d)$, wenn die kausale Maske das Überspringen ganzer Kacheln erlaubt).
 
 <!--en:8416a8ec-->
-- **Kurzer Kontext ($T \ll 6d$):** Nur $\approx +8\%$ bei unserem bytebasierten GPT ($T = 128, d = 256$).
+- **Kurzer Kontext ($T \ll 6d$):** Nur $\approx +8\%$ beim bytebasierten GPT ($T = 128, d = 256$).
 
 <!--en:5e7f7910-->
 - **Schwelle bei langem Kontext ($T \ge 6d$):** Bei $T = 6d = 24{,}576$ Token benötigt die Attention in Llama 3 8B ($d = 4{,}096$) so viele FLOPs wie die Projektionen.
@@ -252,7 +252,7 @@ In einem dichten Transformer mit $L$ Blöcken der Breite $d$, $H_{\text{kv}} = H
 [Empirische FLOP-Zählung]{.kicker}
 
 <!--en:6eebfcbf-->
-Wir messen einen vollständigen Vorwärts- und Rückwärtsdurchlauf von `gpt(256, act='gelu')` für einen Batch der Form $(64, 128)$ ($D_{\text{step}} = 8{,}192$ Token). Die Messung mit `FlopCounterMode` bestätigt die Herleitung.
+Messung eines vollständigen Vorwärts- und Rückwärtsdurchlaufs von `gpt(256, act='gelu')` für einen Batch der Form $(64, 128)$ ($D_{\text{step}} = 8{,}192$ Token) mit `FlopCounterMode` zur Überprüfung der Herleitung:
 
 <!--en:447e8b6d-->
 Die exakte FLOP-Anzahl für die Matrizenmultiplikationen beträgt **$1.082 \times 6 N D$**. Das stimmt auf drei Nachkommastellen mit $1 + \frac{4 L T d}{2 N} = 1.082$ überein. Das Verhältnis von Rückwärts- zu Vorwärtsdurchlauf beträgt **$\mathbf{2.00}$** ($4 N D$ gegenüber $2 N D$).
@@ -264,7 +264,7 @@ Die exakte FLOP-Anzahl für die Matrizenmultiplikationen beträgt **$1.082 \time
 [Empirische FLOP-Zählung]{.kicker}
 
 <!--en:83d14f1a-->
-Wir messen einen vollständigen Vorwärts- und Rückwärtsdurchlauf von `gpt(256, act='gelu')` für einen Batch der Form $(64, 128)$ ($D_{\text{step}} = 8{,}192$ Token). Die Messung mit der HLO-Methode `cost_analysis()` für den kompilierten Schritt bestätigt die Herleitung.
+Messung eines vollständigen Vorwärts- und Rückwärtsdurchlaufs von `gpt(256, act='gelu')` für einen Batch der Form $(64, 128)$ ($D_{\text{step}} = 8{,}192$ Token) über die HLO-Methode `cost_analysis()` des kompilierten Schritts zur Überprüfung der Herleitung:
 
 <!--en:518ebe35-->
 Die HLO-Kostenanalyse ergibt **$1.116 \times 6 N D$** FLOPs und ein Verhältnis von Rückwärts- zu Vorwärtsdurchlauf von **$2.06$**. Beides liegt wenige Prozent über der Vorhersage für die Matrizenmultiplikationen $1 + \frac{4 L T d}{2 N} = 1.082$ und dem Verhältnis $2$ ($4 N D$ gegenüber $2 N D$).
@@ -276,7 +276,7 @@ Die HLO-Kostenanalyse ergibt **$1.116 \times 6 N D$** FLOPs und ein Verhältnis 
 [Aufbau des Versuchsrasters]{.kicker}
 
 <!--en:43d4b08f-->
-Um die Skalierungsgesetze für neuronale Netze selbst zu beobachten, trainieren wir in einem $5 \times 3$-Raster **15 bytebasierte GPT-Modelle**. Zwischen kleinster und größter Parameteranzahl ohne Einbettungen liegt der Faktor $43\times$. Jede Parameteranzahl $N$ kombinieren wir mit drei Datenbudgets $D$.
+Um die Skalierungsgesetze für neuronale Netze direkt zu beobachten, werden in einem $5 \times 3$-Raster **15 bytebasierte GPT-Modelle** trainiert. Zwischen kleinster und größter Parameteranzahl ohne Einbettungen liegt der Faktor $43\times$; jede Parameteranzahl $N$ wird mit drei Datenbudgets $D$ kombiniert:
 
 <!--en:7e8a068b-->
 | Versuchsgröße | Werte im Raster mit 15 Läufen | Umfang und Zweck |
@@ -291,7 +291,7 @@ Um die Skalierungsgesetze für neuronale Netze selbst zu beobachten, trainieren 
 | **Breitenabhängige maximale Lernrate** | $\eta_{\max}(d) = 2 \times 10^{-3} \cdot (256 / d)$ | Die optimale Lernrate für AdamW ist umgekehrt proportional zur Breite $d$ |
 
 <!--en:d94ec85a-->
-| **Angepasster Zeithorizont des Kosinusplans** | Aufwärmphase über $\max(100, s/10)$ Schritte, dann Kosinus-Abfall auf $0$ bei Schritt $s$ | Wir werten jeden Lauf am Ende seines eigenen Lernratenplans aus, wenn die Lernrate abgeklungen ist |
+| **Angepasster Zeithorizont des Kosinusplans** | Aufwärmphase über $\max(100, s/10)$ Schritte, dann Kosinus-Abfall auf $0$ bei Schritt $s$ | Auswertung jedes Laufs am Ende seines eigenen, vollständig abgeklungenen Lernratenplans |
 
 <!--en:c95a1b47-->
 ::: {.slide title="Feste Zeithorizonte verfälschen die Skalierungsexponenten"}
@@ -303,7 +303,7 @@ Um die Skalierungsgesetze für neuronale Netze selbst zu beobachten, trainieren 
 - **Korrektur von Kaplan et al. (2020) durch Hoffmann et al. (2022):** Bei einem einheitlichen Kosinusplan über $2{,}000$ Schritte liegt die Lernrate in Schritt $500$ noch nahe am Maximum ($\eta_{500} \approx 0.9\,\eta_{\max}$).
 
 <!--en:46964393-->
-- **Systematische Verzerrung bei kleinen Budgets:** Lesen wir den Verlust an Checkpoints ab, bevor die Lernrate abgeklungen ist, überschätzen wir den Verlust kurzer Läufe. Zusätzliche Token $D$ erscheinen so weniger wertvoll als zusätzliche Parameter $N$.
+- **Systematische Verzerrung bei kleinen Budgets:** Wird der Verlust an Checkpoints abgelesen, bevor die Lernrate abgeklungen ist, fällt der gemessene Verlust kurzer Läufe künstlich hoch aus. Zusätzliche Token $D$ erscheinen so weniger wertvoll als zusätzliche Parameter $N$.
 
 <!--en:9b405c36-->
 ::: {.slide title="Abnehmender Nutzen, wenn nur N wächst"}
@@ -315,7 +315,7 @@ Um die Skalierungsgesetze für neuronale Netze selbst zu beobachten, trainieren 
 - **Größeres $N$ bei fester Tokenanzahl $D$:** Eine Verdreifachung der Modellgröße ($0.59\text{M} \to 1.77\text{M}$) senkt den Verlust um $0.05\text{--}0.09\text{ nats}$. Eine weitere Verdreifachung ($4.72\text{M} \to 14.16\text{M}$) bringt nur $0.02\text{--}0.04\text{ nats}$, weil $500\text{--}2{,}000$ Schritte für das Modell mit $14.16\text{M}$ Parametern zu wenig Daten liefern.
 
 <!--en:c6ff6572-->
-- **Größeres $D$ bei fester Modellgröße $N$:** Vervierfachen wir die Tokenanzahl ($4.1\text{M} \to 16.4\text{M}$), sinkt der Validierungsverlust bei jeder Modellgröße um **$0.20\text{--}0.27\text{ nats}$**.
+- **Größeres $D$ bei fester Modellgröße $N$:** Eine Vervierfachung der Tokenanzahl ($4.1\text{M} \to 16.4\text{M}$) senkt den Validierungsverlust bei jeder Modellgröße um **$0.20\text{--}0.27\text{ nats}$**.
 
 <!--en:dc0bfcc0-->
 ::: {.slide title="IsoFLOP-Vergleich: Länger trainierte kleinere Modelle schneiden besser ab"}
@@ -355,7 +355,7 @@ Um die Skalierungsgesetze für neuronale Netze selbst zu beobachten, trainieren 
 [Beschränkte Optimierung]{.kicker}
 
 <!--en:6a370cef-->
-Um $\mathcal{L}(N, D)$ bei festem Rechenbudget $C = 6 N D$ zu minimieren, setzen wir $D = C / (6N)$ ein. In $\mathcal{L}(N, C/(6N))$ setzen wir dann die Ableitung nach $N$ gleich null.
+Um $\mathcal{L}(N, D)$ bei festem Rechenbudget $C = 6 N D$ zu minimieren, setzt man $D = C / (6N)$ in $\mathcal{L}(N, C/(6N))$ ein und setzt die Ableitung nach $N$ gleich null:
 
 <!--en:73fcc85d-->
 - **Gleicher Grenznutzen ($\alpha A (N^*)^{-\alpha} = \beta B (D^*)^{-\beta}$):** Am Rechenoptimum schrumpfen die Zusatzterme für begrenzte Modellgröße und begrenzte Datenmenge mit zueinander proportionalen Raten. Es gilt
@@ -387,7 +387,7 @@ Um $\mathcal{L}(N, D)$ bei festem Rechenbudget $C = 6 N D$ zu minimieren, setzen
 [Geometrische Deutung]{.kicker}
 
 <!--en:6c12c439-->
-Wir berechnen das Optimum $N^*(C), D^*(C)$ in geschlossener Form für zwei veröffentlichte Parameterschätzungen beim Budget von Chinchilla von $C = 5.76 \times 10^{23}$ FLOPs.
+Auswertung des geschlossenen Optimums $N^*(C), D^*(C)$ für zwei veröffentlichte Parameterschätzungen beim Budget von Chinchilla ($C = 5.76 \times 10^{23}$ FLOPs):
 
 <!--en:9569ad11-->
 ::: {.slide title="Wie die Ergebnisse von Kaplan (2020) und Chinchilla (2022) zusammenpassen"}
@@ -408,7 +408,7 @@ Wir berechnen das Optimum $N^*(C), D^*(C)$ in geschlossener Form für zwei verö
 [Skalierung unter Berücksichtigung der Inferenz]{.kicker}
 
 <!--en:b34a3f48-->
-Betrachten wir, wo neuere Modelle mit offenen Gewichten im Verhältnis zu ihrem Chinchilla-Optimum für das Pre-Training liegen.
+Einordnung neuerer Modelle mit offenen Gewichten im Verhältnis zu ihrem Chinchilla-Optimum für das Pre-Training:
 
 <!--en:4f730c05-->
 - **Chinchilla optimiert allein die Kosten des Pre-Trainings ($6 N D$):** Für die Inferenz-FLOPs ($2 N$ pro erzeugtem Token) und den VRAM-Bedarf im Betrieb nach der Veröffentlichung setzt Chinchilla **Kosten von null** an.
@@ -433,13 +433,13 @@ Betrachten wir, wo neuere Modelle mit offenen Gewichten im Verhältnis zu ihrem 
 ::: {.slide title="Verständnisfragen zu FLOP-Bilanz und Budgetaufteilung"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:025f4585-->
-Prüfen Sie Ihr Verständnis der Skalierungsgesetze anhand von drei Rechnungen.
+Drei Rechnungen zu den Skalierungsgesetzen:
 
 <!--en:684dcdda-->
-1. **Rechenaufwand und Attention-Korrektur für GPT-2 Small:** GPT-2 Small hat insgesamt $N = 124\text{M}$ Parameter ($d = 768$) und wurde auf rund $D = 10\text{B}$ Token bei einer Kontextlänge von $T = 1{,}024$ trainiert. Schätzen Sie die $6ND$ FLOPs des Trainings und die relative Korrektur $T / (6d)$ für die Attention-Scores.
+1. **Rechenaufwand und Attention-Korrektur für GPT-2 Small:** GPT-2 Small hat insgesamt $N = 124\text{M}$ Parameter ($d = 768$) und wurde auf rund $D = 10\text{B}$ Token bei einer Kontextlänge von $T = 1{,}024$ trainiert. Wie hoch sind näherungsweise die $6ND$ Trainings-FLOPs und die relative Korrektur $T / (6d)$ für die Attention-Scores?
 
 <!--en:26099519-->
 2. **100-faches Rechenbudget:** Ein Labor erhöht sein Rechenbudget $C$ für das Pre-Training um den Faktor $100\times$ (von $10^{23}$ auf $10^{25}\text{ FLOPs}$). Um welche Faktoren sollte es die Anzahl der Modellparameter $N^*$ und der Trainingstoken $D^*$ erhöhen, um auf dem rechenoptimalen Chinchilla-Pfad zu bleiben ($a \approx b \approx 0.5$)?
@@ -481,4 +481,4 @@ Prüfen Sie Ihr Verständnis der Skalierungsgesetze anhand von drei Rechnungen.
 | **Rechenoptimale Aufteilung** | $N^*(C) \propto C^{\frac{\beta}{\alpha+\beta}} \approx C^{0.5},\; D^*(C) \propto C^{0.5}$ | $N$ und $D$ wachsen gleichermaßen mit $\sqrt{C}$. Das Verhältnis $D^* / N^* \approx 20\text{ tokens/param}$ bleibt erhalten |
 
 <!--en:93494dbf-->
-| **Verschiebung des Optimums durch die Inferenz** | Minimiere $6 N D + 2 N D_{\text{inf}}$ entlang von $\mathcal{L}(N,D)=\mathcal{L}_0$ | Kleinere Modelle mit $200\text{--}2{,}000\text{ tokens/param}$ trainieren, um die Betriebskosten stark zu senken |
+| **Verschiebung des Optimums durch die Inferenz** | Minimierung von $6 N D + 2 N D_{\text{inf}}$ entlang $\mathcal{L}(N,D)=\mathcal{L}_0$ | Kleinere Modelle mit $200\text{--}2{,}000\text{ tokens/param}$ trainieren, um die Betriebskosten stark zu senken |

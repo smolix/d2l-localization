@@ -23,7 +23,7 @@ Ein Jahr bevor :citet:`Bahdanau.Cho.Bengio.2014` ein inhaltsbasiertes Alignment 
 ### Gewichte, deren Summe von eins abweichen darf
 
 <!--en:2a2284eb-->
-Da die Gewichte jeder Softmax-Zeile in der Summe eins ergeben müssen, legt eine Abfrage ohne relevante Schlüssel ihre Wahrscheinlichkeitsmasse oft auf das erste Token. Es ist der *Attention-Sink* aus :numref:`subsec_cross-attention-alignment` und :numref:`sec_what-attention-computes` (siehe auch :numref:`subsec_kv-cache-sinks`). :citet:`Sun.Chen.Kolter.ea.2024` bringen Attention-Sinks mit extremen Ausreißern unter den Aktivierungen im Residualstrom (residual stream) in Verbindung. Diese Ausreißer wirken als implizite Bias-Terme. :citet:`Barbero.Arroyo.Gu.ea.2025` argumentieren, dass Attention-Sinks in tiefen Transformern mit langem Kontext den Kollaps der Repräsentationen verhindern, weil sie ein Ziel ohne Wirkung bieten.
+Da die Gewichte jeder Softmax-Zeile in der Summe eins ergeben müssen, legt eine Abfrage ohne relevante Schlüssel ihre Wahrscheinlichkeitsmasse oft auf das erste Token. Es ist der *Attention-Sink* aus :numref:`subsec_cross-attention-alignment` und :numref:`sec_what-attention-computes` (siehe auch :numref:`subsec_kv-cache-sinks`). :citet:`Sun.Chen.Kolter.ea.2024` bringen Attention-Sinks mit extremen Ausreißern unter den Aktivierungen im Residualstrom in Verbindung. Diese Ausreißer wirken als implizite Bias-Terme. :citet:`Barbero.Arroyo.Gu.ea.2025` begründen, warum Attention-Sinks in tiefen Transformern mit langem Kontext den Kollaps der Repräsentationen verhindern, weil sie ein Ziel ohne Wirkung bieten.
 
 <!--en:ce9a76df-->
 Mehrere neuere Ansätze lockern die Nebenbedingung, dass die Summe eins ergeben muss. So können Köpfe inaktiv bleiben, ohne ein Eingabetoken als Attention-Sink zu benötigen.
@@ -99,10 +99,10 @@ Aufbauend auf FlashAttention :cite:`Dao.Fu.Ermon.ea.2022` parallelisiert *FlashA
 [(:numref:`sec_lm_decode_kernels`)]{.content-visible when-profile="staging"} teilen die Schlüsselachse auf und führen die Teilzustände $(m_B, s_B, \mathbf{o}_B)$ mithilfe des Online-Softmax-Algorithmus zusammen.
 
 <!--en:9352878e-->
-### Rekurrenzen mit Gattern und hybride Architekturen
+### Rekurrenzen mit Gatter und hybride Architekturen
 
 <!--en:aa39988b-->
-Moderne Weiterentwicklungen der linearen Attention nutzen zwei Verfahren aus :numref:`chap_modern_rnn`, um die Speicherkapazität zu verbessern. Das sind (1) datenabhängige Vergessensgatter (forget gates) wie bei *Gated Linear Attention* (:cite:`Yang.Wang.Shen.ea.2024`, :numref:`sec_matrix-state`) und (2) fehlerkorrigierende Delta-Updates wie bei *DeltaNet* (:cite:`Schlag.Irie.Schmidhuber.2021,Yang.Wang.Zhang.ea.2024`) und *Gated DeltaNet* (:cite:`Yang.Kautz.Hatamizadeh.2024`, :numref:`sec_deltanet`). In der Praxis kombinieren Architekturen diese rekurrenten Schichten in regelmäßigen Abständen mit Schichten, die volle Softmax-Attention verwenden (typischerweise 1 von 4 bis 1 von 8 Schichten). Dadurch bleibt der exakte assoziative Abruf erhalten :cite:`Qwen.Team.2025,Kimi.Team.2025b,MiniMax.2025` (:numref:`sec_hybrids`).
+Moderne Weiterentwicklungen der linearen Attention nutzen zwei Verfahren aus :numref:`chap_modern_rnn`, um die Speicherkapazität zu verbessern. Das sind (1) datenabhängige Vergessensgatter (forget gates) wie bei *Gated Linear Attention* (:cite:`Yang.Wang.Shen.ea.2024`, :numref:`sec_matrix-state`) und (2) fehlerkorrigierende Delta-Updates wie bei *DeltaNet* (:cite:`Schlag.Irie.Schmidhuber.2021,Yang.Wang.Zhang.ea.2024`) und *Gated DeltaNet* (:cite:`Yang.Kautz.Hatamizadeh.2024`, :numref:`sec_deltanet`). In der Praxis kombinieren Architekturen diese rekurrenten Schichten in regelmäßigen Abständen mit Schichten, die volle Softmax-Attention verwenden (in der Regel 1 von 4 bis 1 von 8 Schichten). Dadurch bleibt der exakte assoziative Abruf erhalten :cite:`Qwen.Team.2025,Kimi.Team.2025b,MiniMax.2025` (:numref:`sec_hybrids`).
 
 <!--en:8aefd574-->
 ## Schaltkreise in großen Modellen
@@ -118,16 +118,16 @@ Bei der Ablation ersetzt man Aktivierungen durch null oder durch ihren Mittelwer
 ### In-Context-Lernen als Algorithmus
 
 <!--en:6777c59d-->
-Neben dem Kopieren durch Induktionsköpfe (induction heads) :cite:`Olsson.Elhage.Nanda.ea.2022` können Transformer auch Rechenverfahren direkt im Vorwärtsdurchlauf umsetzen. Trainiert man sie auf Familien von Regressionsaufgaben mit Beispielen im Kontext, können sie Gradientenabstieg (gradient descent) und Ridge-Regression ausführen sowie Probleme der kleinsten Quadrate lösen :cite:`Garg.Tsipras.Liang.ea.2022,Oswald.Niklasson.Randazzo.ea.2023,Akyurek.Schuurmans.Andreas.ea.2023`. Inwieweit ein allgemeines Pre-Training auf Texten einen impliziten Gradientenabstieg hervorbringt, ist jedoch umstritten :cite:`Shen.Mishra.Khashabi.2024`.
+Neben dem Kopieren durch Induktionsköpfe :cite:`Olsson.Elhage.Nanda.ea.2022` können Transformer auch Rechenverfahren direkt im Vorwärtsdurchlauf umsetzen. Trainiert man sie auf Familien von Regressionsaufgaben mit Beispielen im Kontext, können sie Gradientenabstieg und Ridge-Regression ausführen sowie Probleme der kleinsten Quadrate lösen :cite:`Garg.Tsipras.Liang.ea.2022,Oswald.Niklasson.Randazzo.ea.2023,Akyurek.Schuurmans.Andreas.ea.2023`. Inwieweit ein allgemeines Pre-Training auf Texten einen impliziten Gradientenabstieg hervorbringt, ist jedoch umstritten :cite:`Shen.Mishra.Khashabi.2024`.
 
 <!--en:60b0333c-->
 ## Empfohlene Quellen
 
 <!--en:e8dd6d7a-->
-* **Visuelle Einführungen:** 3Blue1Brown, [*Attention in Transformern Schritt für Schritt*](https://www.3blue1brown.com/lessons/attention) (2024), Jay Alammar, [*Der Transformer in Bildern*](https://jalammar.github.io/illustrated-transformer/) (2018), Peter Bloem, [*Transformer von Grund auf*](https://peterbloem.nl/blog/transformers) (2019), und Lilian Weng, [*Die Transformer-Familie, Version 2.0*](https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/) (2023).
+* **Visuelle Einführungen:** 3Blue1Brown, [*Attention in Transformers, Step-by-Step*](https://www.3blue1brown.com/lessons/attention) (2024), Jay Alammar, [*The Illustrated Transformer*](https://jalammar.github.io/illustrated-transformer/) (2018), Peter Bloem, [*Transformers from Scratch*](https://peterbloem.nl/blog/transformers) (2019), und Lilian Weng, [*The Transformer Family Version 2.0*](https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/) (2023).
 
 <!--en:429e8694-->
-* **Monografien zu Grundlagen und Schaltkreisen:** Elhage et al., [*Ein mathematischer Rahmen für Transformer-Schaltkreise*](https://transformer-circuits.pub/2021/framework/index.html) (2021), Olsson et al., [*In-Context-Lernen und Induktionsköpfe*](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html) (2022), Weiss, Goldberg und Yahav, [*Denken wie ein Transformer*](https://arxiv.org/abs/2106.06981) (2021), sowie die begleitenden [*Transformer-Rätsel*](https://github.com/srush/Transformer-Puzzles) von Sasha Rush.
+* **Monografien zu Grundlagen und Schaltkreisen:** Elhage et al., [*A Mathematical Framework for Transformer Circuits*](https://transformer-circuits.pub/2021/framework/index.html) (2021), Olsson et al., [*In-Context Learning and Induction Heads*](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html) (2022), Weiss, Goldberg und Yahav, [*Thinking Like Transformers*](https://arxiv.org/abs/2106.06981) (2021), sowie die begleitenden [*Transformer Puzzles*](https://github.com/srush/Transformer-Puzzles) von Sasha Rush.
 
 <!--en:8beae255-->
 [Diskussion](https://d2l.discourse.group/t/36852)

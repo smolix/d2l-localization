@@ -86,7 +86,7 @@ Selbst der fusionierte Kernel führt in fp32 nur etwa 12 FLOPs pro 8 Byte aus ($
 ![Speicherverkehr von `gelu_ish`. Bei sofortiger Ausführung lesen acht Kernel insgesamt zehn Arrays und schreiben acht. Der fusionierte Kernel liest die Eingabe einmal, hält die sieben Zwischenergebnisse in Registern und schreibt das Ergebnis einmal.](../img/mdl-perf-fusion.svg)
 
 <!--en:d7d6149b-->
-Beide Varianten übertragen 0.6–0.9 TB/s. Die kompilierte Variante ist um den Faktor $8\times$ bis $11\times$ schneller, nahe am aus der Bytezahl vorhergesagten Faktor $9\times$. Der gesamte Gewinn entsteht dadurch, dass 16 der 18 DRAM-Transfers entfallen.
+Beide Varianten übertragen 0.6–0.9 TB/s. Die kompilierte Variante ist um den Faktor $8\times$ bis $11\times$ schneller, nahe an der Vorhersage von $9\times$ aus der Bytezahl. Der gesamte Gewinn entsteht dadurch, dass 16 der 18 DRAM-Transfers entfallen.
 
 <!--en:f853597c-->
 Wie viel bringt die Fusion der Aktivierung in einem Transformer-Block? Betrachten wir ein GPT mit einer Milliarde Parametern, der Breite $d = 2048$ und einer versteckten FFN-Schicht der Breite $4d = 8192$ in bf16. Für $M$ Token überträgt die unfusionierte Aktivierung aus 8 Operationen $18 \cdot 4dM \cdot 2 = 144\,dM$ Byte. Die beiden FFN-Matrixprodukte vor und nach der Aktivierung benötigen $2 \cdot 2 \cdot M \cdot d \cdot 4d = 16\,d^2M$ FLOPs. Das Verhältnis der Laufzeiten ist unabhängig von der Tokenzahl $M$:
@@ -194,7 +194,7 @@ Bei sofortiger Ausführung läuft jede Operation einzeln. Für jeden Kernel fäl
 1. [code] **Wertabhängige Verzweigungen.** Beim Tracing ersetzen symbolische Platzhalter die Argumentwerte (:numref:`subsec_comp-capture`).
     1. Schreiben Sie die Verzweigung in `f` einmal mit `jnp.where` und einmal mit `jax.lax.cond` um. Untersuchen Sie beide jaxprs mit `jax.make_jaxpr`. Welche Operationen führt jede Variante zur Laufzeit aus?
     1. Wenden Sie `jax.vmap` auf die `jax.lax.cond`-Variante für einen Batch von Vektoren an und untersuchen Sie ihr jaxpr. Was ist aus der bedingten Operation geworden und warum?
-    1. Kompilieren Sie eine Funktion mit JIT, die anhand von `x.shape[0] > 4` verzweigt, und rufen Sie sie für Vektoren der Längen 3, 5 und 6 auf. Warum gelingt das, und wie oft findet Tracing statt?
+    1. Kompilieren Sie eine Funktion mit JIT, die anhand von `x.shape[0] > 4` verzweigt, und rufen Sie sie für Vektoren der Längen 3, 5 und 6 auf. Warum gelingt das, und wie oft zeichnet der Tracer die Funktion auf?
 
 <!--en:7fb6b456-->
 2. [code] **Formänderungen.** Eine mit JIT kompilierte Funktion ist auf die Formen ihrer Argumente spezialisiert (:numref:`subsec_comp-capture`).
@@ -485,7 +485,7 @@ Mit `torch.compile(train_step)` in der Standardeinstellung beschleunigt sich der
 Grapherfassung, Optimierung und Codeerzeugung für die Kernel kosten beim ersten Schritt vorab die Zeit $t_{\textrm{compile}}$. Deshalb lohnt sich die Kompilierung erst nach $n^*$ Schritten:
 
 <!--en:38972ab9-->
-- **Rechenbeispiel:** Dauert die Kompilierung $t_{\textrm{compile}} = 30\text{ s}$ und spart sie $t_{\textrm{eager}} - t_{\textrm{compiled}} = 10\text{ ms/step}$, amortisiert sie sich bei $n^* = 3{,}000\text{ steps}$. Bei einem Training mit $100{,}000$ Schritten fällt das kaum ins Gewicht. Eine kurze Auswertung mit $200$ Schritten dauert insgesamt länger.
+- **Rechenbeispiel:** Dauert die Kompilierung $t_{\textrm{compile}} = 30\text{ s}$ und spart sie $t_{\textrm{eager}} - t_{\textrm{compiled}} = 10\text{ ms/step}$, amortisiert sie sich bei $n^* = 3{,}000\text{ steps}$. Bei einem Training mit $100{,}000$ Schritten fällt das kaum ins Gewicht; bei einer kurzen Auswertung mit $200$ Schritten entsteht dagegen unter dem Strich ein Verlust an Laufzeit.
 
 <!--en:8f28f083-->
 - **Dauerhafter Kompilierungscache:** Compiler können kompilierte Binärprogramme auf der Festplatte zwischenspeichern. Bei späteren Prozessstarts sinkt $t_{\textrm{compile}}$ dadurch von mehreren zehn Sekunden auf einen Sekundenbruchteil.
@@ -572,7 +572,7 @@ Vor dem Kompilieren eines Modells oder Trainingsschritts vier mögliche Probleme
 - **Wechselnde Formen bei jedem Schritt:** Wächst eine Sequenz pro Schritt um $1$ Token, muss die kompilierte Funktion bei jedem Aufruf neu kompiliert werden, sofern die Eingabe nicht durch Padding auf feste Klassenlängen gebracht wird.
 
 <!--en:f94069f3-->
-- **Lesezugriffe des Hosts und Protokollierung im Graphen:** `print(loss)` oder `if loss.item() < 0.1:` im kompilierten Schritt erzwingen Graphunterbrechungen oder Tracing-Fehler. Die Protokollierung außerhalb der kompilierten Schrittfunktion vornehmen.
+- **Lesezugriffe des Hosts und Protokollierung im Graphen:** `print(loss)` oder `if loss.item() < 0.1:` im kompilierten Schritt erzwingen Graphunterbrechungen oder Tracing-Fehler. Werte außerhalb der kompilierten Schrittfunktion protokollieren.
 
 <!--en:1f035f14-->
 - **Zeilenweise Fehlersuche:** Aufruflisten und Haltepunkte in fusionierten Kerneln lassen sich Python-Zeilen nicht einzeln zuordnen. Die numerische Korrektheit immer zuerst bei sofortiger Ausführung prüfen.

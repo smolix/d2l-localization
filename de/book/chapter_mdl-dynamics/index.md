@@ -8,7 +8,7 @@ Ein Residualnetz addiert in jeder Schicht ein kleines Update zur Eingabe. Beim G
 Die zweite Frage lässt sich vom anderen Ende her beantworten: Wir fügen den Trainingsbildern nach und nach Rauschen hinzu. Jedes einzelne Teilchen bewegt sich unter dem Einfluss des Rauschens unvorhersehbar, doch die Dichte der gesamten Teilchenwolke entwickelt sich deterministisch. Kehren wir diese Entwicklung um, gewinnen wir aus gaußschem Rauschen wieder Daten. Die Methoden der bisherigen Kapitel reichen dafür nicht aus. Die Backpropagation differenziert einen festen Berechnungsgraphen statt der Lösung einer gewöhnlichen Differentialgleichung (ordinary differential equation, ODE). Die bisherige statische Betrachtung von Wahrscheinlichkeiten erfasst keine zeitliche Entwicklung von Dichten. Für brownsche Inkremente der Größenordnung $\sqrt{\Delta t}$ versagt zudem die gewöhnliche Kettenregel.
 
 <!--en:67dc6f1b-->
-Das Kapitel gliedert sich in drei Teile. Zunächst bestimmen wir exakt und numerisch, wie sich einzelne Zustände unter deterministischen ODEs entwickeln. Die am schnellsten abklingende Eigenkomponente begrenzt die Schrittweite beim Gradientenabstieg und bei jedem expliziten Runge-Kutta-Verfahren (:numref:`sec_mdl-euler-runge-kutta`). Geradere Transportpfade ermöglichen die Generierung in wenigen Schritten (:numref:`sec_mdl-rectified-flow`). Aus linearen ODEs mit externer Anregung ergibt sich dabei die Rekursionsgleichung von Zustandsraummodellen (:numref:`subsec_mdl-ode-driven-linear`, :numref:`sec_ssm`). Von tiefen Residualnetzen (:numref:`sec_resnet`) gelangen wir zu Neural ODEs und kontinuierlichen normalisierenden Flüssen (continuous normalizing flows, :numref:`sec_mdl-neural-odes-cnf`). Im zweiten Teil erhalten wir mit der stochastischen Analysis (stochastic calculus) eine angepasste Kettenregel (:numref:`sec_mdl-sdes`). Mit der Fokker-Planck-Gleichung verfolgen wir die Dichte der Teilchenwolke und sehen, dass wir zur Zeitumkehr nur den *Score* $\nabla \log p_t$ benötigen (:numref:`sec_mdl-fokker-planck-probability-flow`). Im dritten Teil lernen wir den Score oder die marginale Geschwindigkeit direkt durch Kleinste-Quadrate-Regression an verrauschten oder interpolierten Paaren. Dazu benötigen wir keine Feldwerte als Ground Truth (:numref:`sec_mdl-score-matching-diffusion-flow`, :numref:`sec_mdl-flow-matching-transport`).
+Das Kapitel gliedert sich in drei Teile. Zunächst bestimmen wir exakt und numerisch, wie sich einzelne Zustände unter deterministischen ODEs entwickeln. Die am schnellsten abklingende Eigenkomponente begrenzt die Schrittweite beim Gradientenabstieg und bei jedem expliziten Runge-Kutta-Verfahren (:numref:`sec_mdl-euler-runge-kutta`). Geradere Transportpfade ermöglichen die Generierung in wenigen Schritten (:numref:`sec_mdl-rectified-flow`). Aus linearen ODEs mit externer Anregung ergibt sich dabei die Rekursionsgleichung von Zustandsraummodellen (:numref:`subsec_mdl-ode-driven-linear`, :numref:`sec_ssm`). Von tiefen Residualnetzen (:numref:`sec_resnet`) gelangen wir zu Neural ODEs und kontinuierlichen normalisierenden Flüssen (continuous normalizing flows; :numref:`sec_mdl-neural-odes-cnf`). Im zweiten Teil erhalten wir mit der stochastischen Analysis eine angepasste Kettenregel (:numref:`sec_mdl-sdes`). Mit der Fokker-Planck-Gleichung verfolgen wir die Dichte der Teilchenwolke und sehen, dass wir zur Zeitumkehr nur den *Score* $\nabla \log p_t$ benötigen (:numref:`sec_mdl-fokker-planck-probability-flow`). Im dritten Teil lernen wir den Score oder die marginale Geschwindigkeit direkt durch Kleinste-Quadrate-Regression an verrauschten oder interpolierten Paaren. Dazu benötigen wir keine Feldwerte als Ground Truth (:numref:`sec_mdl-score-matching-diffusion-flow`, :numref:`sec_mdl-flow-matching-transport`).
 
 <!--en:518ab661-->
 Wenn Sie direkt zu :numref:`chap_diffusion` gelangen möchten, können Sie die kontinuierliche adjungierte Methode (:numref:`sec_mdl-adjoint-method`) und den optimalen Transport (:numref:`sec_mdl-ot-connection`) beim ersten Lesen überspringen. In den meisten Experimenten testen wir Sampler an Vektorfeldern, die sich in geschlossener Form angeben lassen. So lassen sich Diskretisierungsfehler isoliert untersuchen. Wir setzen Kenntnisse über Eigenwertzerlegungen (:numref:`sec_mdl-eigendecompositions`), Jacobi-Matrizen (:numref:`subsec_mdl-jacobian`) und bedingte gaußsche Verteilungen voraus. Maßtheorie benötigen wir nicht.
@@ -122,7 +122,7 @@ Wenn Sie direkt zu :numref:`chap_diffusion` gelangen möchten, können Sie die k
 | $\mathbf j$ | Wahrscheinlichkeitsstrom | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:fff21276-->
-| $\bar t=T-t$ | Rückwärts laufende Zeit | :numref:`sec_mdl-fokker-planck-probability-flow` |
+| $\bar t=T-t$ | Umgekehrte Zeit | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:2518d8d3-->
 | $w_k$, $r_k(\mathbf x)$, $v_k$ | Mischungsgewichte, Zugehörigkeitswahrscheinlichkeiten, Varianzen der Komponenten | :numref:`sec_mdl-fokker-planck-probability-flow` |
@@ -167,7 +167,7 @@ Dynamik: Differentialgleichungen, stochastische Flüsse und Transport<br>**ODEs 
 - **1. Deterministische ODEs und Flüsse (§§{sec_mdl-odes-solvers}–§{num:sec_mdl-neural-odes-cnf}):** Eindeutigkeit nach Picard-Lindelöf, Matrixexponential $e^{\mathbf{A}t}$, Stabilität von Runge-Kutta-Verfahren $R(h\lambda)$, kontinuierliche adjungierte ODE und die Spurformel von Liouville $\frac{d}{dt}\log p_t = -\operatorname{tr}\mathbf{J}$.
 
 <!--en:fd6d1ff6-->
-- **2. Stochastische Analysis und Dichteentwicklung (§§{sec_mdl-sdes}–§{num:sec_mdl-fokker-planck-probability-flow}):** Quadratische Variation $(dW)^2 = dt$, Lemma von Itô, gaußsche Übergangskerne des OU-Prozesses, Fokker-Planck-Gleichung, zeitumgekehrte SDE nach Anderson und Wahrscheinlichkeitsfluss-ODE.
+- **2. Stochastische Analysis und Dichteentwicklung (§§{sec_mdl-sdes}–§{num:sec_mdl-fokker-planck-probability-flow}):** Quadratische Variation $(dW)^2 = dt$, Itô-Lemma, gaußsche Übergangskerne des OU-Prozesses, Fokker-Planck-Gleichung, zeitumgekehrte SDE nach Anderson und Wahrscheinlichkeitsfluss-ODE.
 
 <!--en:6aa66c40-->
 - **3. Generative Felder lernen (§§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}):** Denoising-Score-Matching nach Vincent, Tweedies Formel, DDPM/DDIM, bedingtes Flow-Matching und Reflow.
@@ -179,13 +179,13 @@ Dynamik: Differentialgleichungen, stochastische Flüsse und Transport<br>**ODEs 
 [Roter Faden]{.kicker}
 
 <!--en:eee4fa07-->
-- **Lineare und steife ODEs:** An einem stabilen Strudel in der Ebene ($\lambda = -0.5 \pm \mathrm{i}$) und einem steifen System mit zwei abklingenden Eigenkomponenten ($\mathrm{diag}(-50, -1)$) prüfen wir $e^{\mathbf{A}t}$, die Ordnung von RK4, adjungierte Variablen und Schrittweitengrenzen expliziter Verfahren.
+- **Lineare und steife ODEs:** Ein stabiler Spiralpunkt in der Ebene ($\lambda = -0.5 \pm \mathrm{i}$) und ein steifes System mit zwei abklingenden Eigenmoden ($\mathrm{diag}(-50, -1)$) dienen als Testfälle für $e^{\mathbf{A}t}$, die Ordnung von RK4, adjungierte Variablen und Schrittweitengrenzen expliziter Verfahren.
 
 <!--en:0f0792e5-->
-- **Stochastische und multimodale Testfälle:** An der Ornstein-Uhlenbeck-SDE ($dX = -\theta X\,dt + g\,dW$) und einer bimodalen Gauß-Mischung prüfen wir exakte Übergangskerne, Scores, zeitumgekehrte SDEs und Schrittweiten beim DDIM-Sampling.
+- **Stochastische und multimodale Testfälle:** Die Ornstein-Uhlenbeck-SDE ($dX = -\theta X\,dt + g\,dW$) und eine bimodale Gauß-Mischung dienen als Testfälle für exakte Übergangskerne, Scores, zeitumgekehrte SDEs und Schrittweiten beim DDIM-Sampling.
 
 <!--en:83aba0c8-->
-- **Transport in zwei Dimensionen:** Wir paaren die Two-Moons-Daten mit Stichproben aus $\mathcal{N}(\mathbf{0}, \mathbf{I})$. Daran untersuchen wir, wo sich Strecken kreuzen, welche Untergrenze $C$ beim bedingten Flow-Matching gilt und wie Reflow die Pfade begradigt.
+- **Transport in zwei Dimensionen:** Die Paarung der Two-Moons-Daten mit Stichproben aus $\mathcal{N}(\mathbf{0}, \mathbf{I})$ veranschaulicht kreuzende Verbindungsstrecken, die Verlustuntergrenze $C$ beim bedingten Flow-Matching und die Pfadbegradigung durch Reflow.
 
 <!--en:3cbdd1b1-->
 ::: {.slide title="Gemeinsame Gleichungen für Teilchen, Dichten und Zeitumkehr"}
@@ -215,7 +215,7 @@ Dynamik: Differentialgleichungen, stochastische Flüsse und Transport<br>**ODEs 
 - **Optimierung und Zustandsraummodelle (§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}):** Exakte Diskretisierungen mit einem Halteglied nullter Ordnung für Zustandsraummodelle (Mamba/S4), transientes Wachstum durch Nichtnormalität beim Momentum-Verfahren und numerische Steifheit beim Gradientenabstieg.
 
 <!--en:07b6eb34-->
-- **Direkter Weg zu Diffusions- und Flussmodellen:** Lesen Sie **§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}** zu Flüssen und Runge-Kutta-Verfahren, **§{sec_mdl-sdes}** zum Lemma von Itô und zum Übergangskern des Ornstein-Uhlenbeck-Prozesses, **§{sec_mdl-fokker-planck-probability-flow}** zu zeitumgekehrten SDEs und zur Wahrscheinlichkeitsfluss-ODE sowie **§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}** zu Score-Matching und Flow-Matching.
+- **Direkter Weg zu Diffusions- und Flussmodellen:** **§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}** zu Flüssen und Runge-Kutta-Verfahren lesen, **§{sec_mdl-sdes}** zum Itô-Lemma und zum Übergangskern des Ornstein-Uhlenbeck-Prozesses, **§{sec_mdl-fokker-planck-probability-flow}** zu zeitumgekehrten SDEs und zur Wahrscheinlichkeitsfluss-ODE sowie **§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}** zu Score-Matching und Flow-Matching.
 
 <!--en:6fc2ec71-->
-- **Zur Vertiefung:** Wenn Ihr Ziel die Bilderzeugung ist, können Sie die kontinuierliche adjungierte Methode (**§{sec_mdl-neural-odes-cnf}**) und die Theorie des optimalen Transports nach Wasserstein (**§{sec_mdl-flow-matching-transport}**) beim ersten Lesen überspringen.
+- **Zur Vertiefung:** Wer direkt zur Bilderzeugung möchte, kann die kontinuierliche adjungierte Methode (**§{sec_mdl-neural-odes-cnf}**) und die Theorie des optimalen Transports nach Wasserstein (**§{sec_mdl-flow-matching-transport}**) beim ersten Durchgang überspringen.

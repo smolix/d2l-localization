@@ -48,7 +48,7 @@ Wir zählen die Werte pro Token in Einheiten der Breite $d = 2048$:
 
 <!--en:618cc827-->
 * **SwiGLU-FFN-Teilschicht:** Die RMSNorm vor dem FFN speichert ihre Eingabe ($d$). Gate- und Aufwärtsprojektion nutzen dieselbe normalisierte Ausgabe ($d$). Für $\textrm{SiLU}(\mathbf{g})
-  \odot \mathbf{u}$ und die Abwärtsprojektion werden das Gate $\mathbf{g}$, das aktivierte Gate $\textrm{SiLU}(\mathbf{g})$, das Ergebnis der Aufwärtsprojektion $\mathbf{u}$ und das Produkt der beiden letzten Vektoren gespeichert. Zusammen enthalten diese vier Vektoren 4 × $\tfrac{8}{3}d \approx 10.7d$ Werte. Insgesamt ergibt das rund $12.7d$.
+  \odot \mathbf{u}$ und die Abwärtsprojektion werden das Gate $\mathbf{g}$, das aktivierte Gate $\textrm{SiLU}(\mathbf{g})$, das Ergebnis der Aufwärtsprojektion $\mathbf{u}$ und das Produkt der beiden letzten Vektoren gespeichert . Zusammen ergeben diese vier Vektoren der Breite $\tfrac{8}{3}d \approx 10.7d$ Werte. Insgesamt ergibt das rund $12.7d$.
 
 <!--en:0a944e88-->
 Insgesamt speichert ein fusionierter Block $18.7d\text{--}19.7d \approx \mathbf{20d}$ Werte pro Token (**160 KiB** in fp32 bei $d = 2048$, gegenüber $16d$ bei GPT-3-Blöcken ohne Gate in :citet:`Korthikanti.Casper.Lym.ea.2022`). Die fusionierte Attention berechnet ihre $T \times T$-Gewichte im Rückwärtsdurchlauf direkt auf dem Chip neu. Daher wächst keine der hier gezählten Größen mit der Sequenzlänge $T$. Schließlich speichert der Kreuzentropieverlust $V = 50{,}257$ logarithmierte Wahrscheinlichkeiten in fp32 pro Token (**196 KiB**), mehr als ein ganzer Transformer-Block.
@@ -138,13 +138,13 @@ Damit ein Vielfaches der bisherigen Tokenanzahl auf die Karte passt, muss der Sc
 Dabei bezeichnet $a$ den Aktivierungsspeicher des einen Blocks, den wir gerade neu berechnen. $\Delta$ gibt an, um wie viel der gemessene Spitzenbedarf den errechneten Wert übersteigt (:numref:`subsec_mp-measuring`).
 
 <!--en:02e06fd9-->
-Beim blockweisen Checkpointing speichern die 18 Blöcke zusammen nur $18 \times 8 = 144$ KiB/Token, weniger als Ausgabeschicht und Verlust allein. Damit steigt das Tokenbudget auf mehr als das Dreifache (10 000–15 000 Token). Mit Checkpointing passen in bf16 sogar *weniger* Token in den Speicher als in fp32. Die zusätzlichen $2N$ Byte für bf16-Gewichtskopien überwiegen zusammen mit dem in PyTorch höheren Speicherbedarf für die bf16-Ausgabeschicht und den Verlust die Einsparung bei den Aktivierungen des einzigen neu berechneten Blocks. Nun beanspruchen die Ausgabe-Logits und der Kreuzentropieverlust den größten Teil des Speichers pro Token. Berechnen wir die Ausgabeprojektion und den Verlust abschnittsweise für Gruppen von Token in einem eigenen Checkpoint, entfällt dieser Engpass bei nur $2dV / (6N) \approx 3\%$ zusätzlichen FLOPs (Aufgabe :exref:`ex_mp-chunked-loss`).
+Beim blockweisen Checkpointing speichern die 18 Blöcke zusammen nur $18 \times 8 = 144$ KiB/Token, weniger als Ausgabeschicht und Verlust allein. Damit steigt das Tokenbudget auf mehr als das Dreifache (10 000–15 000 Token). Mit Checkpointing passen in bf16 sogar *weniger* Token in den Speicher als in fp32. Die zusätzlichen $2N$ Byte für bf16-Gewichtskopien überwiegen zusammen mit dem in PyTorch höheren Speicherbedarf für die bf16-Ausgabeschicht und den Verlust die Einsparung bei den Aktivierungen des einzigen neu berechneten Blocks. Nun beanspruchen die Ausgabe-Logits und der Kreuzentropieverlust den größten Teil des Speichers pro Token. Berechnen wir die Ausgabeprojektion und den Verlust abschnittsweise für Gruppen von Token in einem eigenen Checkpoint, entfällt dieser Engpass bei nur $2dV / (6N) \approx 3\%$ zusätzlichen FLOPs (Übung :exref:`ex_mp-chunked-loss`).
 
 <!--en:3c1a4739-->
 Vermessen wir das blockweise Checkpointing für 4 aufeinanderfolgende Blöcke mit zwei Sequenzen zu je 1024 Token. Für die vier Blockeingaben und die abschließende Ausgabe erwarten wir zusammen $5 \times 4d = 40$ KiB/Token:
 
 <!--en:05212c61-->
-Mit Checkpointing belegen die gespeicherten Tensoren genau die vorhergesagten 40 KiB/Token. Der Spitzenbedarf für Aktivierungen sinkt deutlich, und die Schrittzeit steigt um rund 25% (unter der Obergrenze von 33% für einen zusätzlichen Vorwärtsdurchlauf). Bei der *selektiven Neuberechnung* (selective recomputation) :cite:`Korthikanti.Casper.Lym.ea.2022` speichern wir die Ergebnisse der kostspieligen Matrizenmultiplikationen. Statt eines ganzen Blocks berechnen wir nur die günstigen elementweisen Aktivierungen wie das Gate-Produkt von SwiGLU neu (Aufgabe :exref:`ex_mp-selective`).
+Mit Checkpointing belegen die gespeicherten Tensoren genau die vorhergesagten 40 KiB/Token. Der Spitzenbedarf für Aktivierungen sinkt deutlich, und die Schrittzeit steigt um rund 25% (unter der Obergrenze von 33% für einen zusätzlichen Vorwärtsdurchlauf). Bei der *selektiven Neuberechnung* (selective recomputation) :cite:`Korthikanti.Casper.Lym.ea.2022` speichern wir die Ergebnisse der kostspieligen Matrizenmultiplikationen. Statt eines ganzen Blocks berechnen wir nur die günstigen elementweisen Aktivierungen wie das Gate-Produkt von SwiGLU neu (Übung :exref:`ex_mp-selective`).
 
 <!--en:5e8834c9-->
 ## Gradientenakkumulation
@@ -221,7 +221,7 @@ Der Speicherbedarf eines Trainingsschritts setzt sich aus einem festen Parameter
     1. Kompilieren Sie den Schritt erneut. Erfassen Sie dabei mit `donate_argnums` die Parameter und den Optimiererzustand. Geben Sie `alias_size_in_bytes` an und erklären Sie, wie sich die Freigabe der Eingabepuffer zur Wiederverwendung auf den Spitzenbedarf auswirkt.
 
 <!--en:c12d2ed9-->
-3. **Gradientenbegrenzung bei der Akkumulation.** Die Begrenzung der Gradientennorm auf $\tau$ ersetzt $\mathbf{g}$ durch $\mathbf{g} \min(1, \tau / \|\mathbf{g}\|)$. Die Mikrobatchgradienten $\mathbf{g}_1, \ldots, \mathbf{g}_m$ seien mit $1/m$ skaliert, sodass ihre Summe $\mathbf{g}$ den Gradienten des globalen Batches ergibt.
+3. **Gradientenbegrenzung bei der Akkumulation.** Die Begrenzung der Gradientennorm auf $\tau$ ersetzt $\mathbf{g}$ durch $\mathbf{g} \min(1, \tau / \|\mathbf{g}\|)$. Die Mikrobatchgradienten $\mathbf{g}_1, \ldots, \mathbf{g}_m$ seien mit $1/m$ skaliert, sodass ihre Summe $\mathbf{g}$ den Gradienten des globalen Batchs ergibt.
     1. Angenommen, eine Schleife begrenzt jeden Gradienten $\mathbf{g}_i$, bevor sie ihn zum Akkumulator addiert. Welche Norm kann der akkumulierte Gradient höchstens erreichen? Wann liefert die Begrenzung pro Mikrobatch dasselbe Ergebnis wie die globale Begrenzung?
     1. Beim Loss-Scaling in fp16 mit dem Faktor $S$ enthält der Akkumulator nach dem letzten Mikrobatch $S \mathbf{g}$. In welcher Reihenfolge muss die Schleife die Skalierung durch Division durch $S$ rückgängig machen, den Gradienten begrenzen und den Optimiererschritt ausführen? Was geht schief, wenn sich $S$ zwischen den Mikrobatches ändert?
 
@@ -415,13 +415,13 @@ In JAX plant XLA die Zuweisung statischer Puffer im Voraus. Mit `compile().memor
 [Aufzeichnung der Speicherbelegung]{.kicker}
 
 <!--en:2a61ecbb-->
-Alle Ereignisse des CUDA-Caching-Allocators während eines Adam-Schritts mit $4{,}096$ Token aufzeichnen. So wird das Sägezahnmuster sichtbar, das durch Aktivierungen und Gradienten entsteht:
+Alle Ereignisse des CUDA-Speicherallokators mit Cache während eines Adam-Schritts mit $4{,}096$ Token aufzeichnen. So wird das Sägezahnmuster sichtbar, das durch Aktivierungen und Gradienten entsteht:
 
 <!--en:b969d80e-->
 - **Drei Phasen:** Die Belegung beginnt bei $12N$ (Gewichte und zwei Adam-Momente) und steigt im **Vorwärtsdurchlauf** stufenweise von Block zu Block. Spitzen entstehen bei den Logits und bei den ersten Verlustgradienten im **Rückwärtsdurchlauf**. Wenn Aktivierungen frei werden, sinkt die Belegung stufenweise. Im **Optimiererschritt** kommen kurzzeitig temporäre Tensoren hinzu.
 
 <!--en:ea73696e-->
-::: {.slide title="Gemischte Genauigkeit: Referenzzustand in fp32, Berechnung in bf16"}
+::: {.slide title="Gemischte Genauigkeit: Hauptzustand in fp32, Berechnung in bf16"}
 
 <!--en:ecb40386-->
 [Gemischte Genauigkeit]{.kicker}
@@ -430,7 +430,7 @@ Alle Ereignisse des CUDA-Caching-Allocators während eines Adam-Schritts mit $4{
 - **Matrixprodukte linearer Schichten und der Attention in `bfloat16` ($2\text{ B}$):** Der Durchsatz der Tensor Cores verdoppelt sich auf $165\text{ TFLOP/s}$. Der Aktivierungsspeicher pro Block sinkt um $\sim 40\%$.
 
 <!--en:abc82dc4-->
-- **Referenzzustand und Reduktionen in `float32` ($4\text{ B}$):** Kleine Aktualisierungen ($\eta g \sim 10^{-5}w$) bleiben beim Runden erhalten. RMSNorm, Residualberechnung und Kreuzentropie behalten ihre Genauigkeit.
+- **Hauptzustand und Reduktionen in `float32` ($4\text{ B}$):** Kleine Aktualisierungen ($\eta g \sim 10^{-5}w$) bleiben beim Runden erhalten. RMSNorm, Residualberechnung und Kreuzentropie behalten ihre Genauigkeit.
 
 <!--en:cbb7eb5b-->
 - **Kein Loss-Scaling nötig:** `bfloat16` hat denselben 8-Bit-Exponenten wie `float32` (Wertebereich $\sim 10^{\pm 38}$).
@@ -472,7 +472,7 @@ Gemischte Genauigkeit verbessert vor allem die **Geschwindigkeit**. Ein Benchmar
 - **Vorwärtsdurchlauf:** Er speichert nur die `fp32`-Eingabe an jeder der $L = 18$ Blockgrenzen ($18 \times 8\text{ KiB} = \mathbf{144\text{ KiB/tok}}$ statt $2.7\text{ MiB/tok}$).
 
 <!--en:014cd40b-->
-- **Rückwärtsdurchlauf:** Der Vorwärtsdurchlauf von Block $\ell$ wird unmittelbar vor der Backpropagation durch Block $\ell$ wiederholt. So bleiben jeweils nur die internen Aktivierungen **eines einzigen Blocks** ($a$) im Speicher, bei $\le 33\%$ zusätzlichen FLOPs.
+- **Rückwärtsdurchlauf:** Der Vorwärtsdurchlauf von Block $\ell$ wird unmittelbar vor der Backpropagation durch Block $\ell$ wiederholt. So bleiben jeweils nur die internen Aktivierungen **von 1 Block** ($a$) im Speicher, bei $\le 33\%$ zusätzlichen FLOPs.
 
 <!--en:2fbd2f14-->
 ::: {.slide title="Tokenkapazität je nach Genauigkeit und Checkpointing"}
@@ -481,7 +481,7 @@ Gemischte Genauigkeit verbessert vor allem die **Geschwindigkeit**. Ein Benchmar
 [Kapazitätsvergleich]{.kicker}
 
 <!--en:d94f017b-->
-Für unser GPT mit 18 Blöcken und 1 Mrd. Parametern zeigt die Auswertung von $M(n) \le 24\text{ GiB}$, wie viel Platz Checkpointing für Aktivierungen schafft:
+Für das GPT mit 18 Blöcken und 1 Mrd. Parametern zeigt die Auswertung von $M(n) \le 24\text{ GiB}$, wie viel Platz Checkpointing für Aktivierungen schafft:
 
 <!--en:fc2624b9-->
 - **Mehr als $3\times$ so große Mikrobatches:** Blockweises Checkpointing erhöht die Kapazität von $\sim 2{,}800$ Token auf **$\sim 10{,}000\text{--}15{,}000$ Token**.
@@ -535,7 +535,7 @@ Sobald blockweises Checkpointing den Speicherbedarf aller 18 Blöcke auf $144\te
 [Gradientenakkumulation im Benchmark]{.kicker}
 
 <!--en:e15ef5d1-->
-$4{,}096$ Token beim GPT mit 2 Blöcken in $m = 4$ Mikrobatches mit je $1{,}024$ Token aufteilen. Das ergibt genau den Gradienten des gesamten Batches und senkt den Aktivierungsspeicher auf ein Viertel:
+$4{,}096$ Token beim GPT mit 2 Blöcken in $m = 4$ Mikrobatches mit je $1{,}024$ Token aufteilen. Das ergibt genau den Gradienten des gesamten Batchs und senkt den Aktivierungsspeicher auf ein Viertel:
 
 <!--en:b4997332-->
 - **Spitzenbedarf und Schrittzeit:** Der Spitzenbedarf oberhalb des Gewichtsspeichers sinkt etwa auf die Hälfte (auf $4N = 0.77\text{ GiB}$ für den dauerhaften Gradientenpuffer plus die Aktivierungen für $1{,}024$ Token). Die Schrittzeit steigt um $\sim 10\text{--}18\%$, wie $2I^*/n$ vorhersagt.
@@ -544,10 +544,10 @@ $4{,}096$ Token beim GPT mit 2 Blöcken in $m = 4$ Mikrobatches mit je $1{,}024$
 ::: {.slide title="Verständnisfragen zu Speicherbudget, Neuberechnung und Akkumulation"}
 
 <!--en:929b7671-->
-[Verständnisfragen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:8ad5e826-->
-Die Formeln für Speicherbedarf und Laufzeit auf zwei Fragen zu unserem GPT mit 18 Blöcken und 1 Mrd. Parametern anwenden ($d = 2048$, Knickpunkt für `bf16` bei $I^* = 164\text{ FLOP/byte}$):
+Wenden Sie die Formeln für Speicherbedarf und Laufzeit auf zwei Fragen zum GPT mit 18 Blöcken und 1 Mrd. Parametern an ($d = 2048$, Knickpunkt für `bf16` bei $I^* = 164\text{ FLOP/byte}$):
 
 <!--en:65729c2b-->
 1. Ziel ist ein globaler Batch von $524{,}288$ Token auf einer RTX 4090 mit $24\text{ GiB}$ in `bfloat16`. Mikrobatches mit **2 Sequenzen** ($n = 2{,}048$ Token, $m = 256$) passen *ohne* Checkpointing in den Speicher. Für **4 Sequenzen** ($n = 4{,}096$ Token, $m = 128$) ist blockweises Checkpointing nötig ($\sim 25\%$ Mehraufwand für die Neuberechnung). Mit welcher Variante ist der globale Schritt schneller fertig?

@@ -17,7 +17,7 @@ Auf CartPole vergleichen wir die Verfahren für diskrete Aktionen anhand der Anz
 Deep Reinforcement Learning: Dateneffizienz und Funktionsapproximation<br>**Kritiker mit Bootstrapping · Trust-Regionen · KL-Strafterme · Replay-Puffer · Weltmodelle · Offline-Protokolle · Post-Training von LLMs**
 
 <!--en:2a2457a4-->
-::: {.slide title="Warum naive Strategiegradienten Interaktionen verschwenden"}
+::: {.slide title="Warum naive Policy-Gradienten Interaktionen verschwenden"}
 
 <!--en:e02fdbdc-->
 [Motivation]{.kicker}
@@ -26,7 +26,7 @@ Deep Reinforcement Learning: Dateneffizienz und Funktionsapproximation<br>**Krit
 - **Warten auf das Episodenende:** Mit Monte-Carlo-Erträgen $\hat{G}_t$ kann das Lernen erst beginnen, wenn die Episode endet oder das Zeitlimit erreicht ist.
 
 <!--en:d2c602f2-->
-- **Erfahrung nur einmal nutzen:** Nach einem einzigen Gradientenschritt verwerfen wir den gesamten Batch von $1{,}600$ Übergängen.
+- **Erfahrung nur einmal nutzen:** Jeder Batch von $1{,}600$ Übergängen dient einem einzigen Gradientenschritt und wird danach sofort verworfen.
 
 <!--en:4b61e0fb-->
 - **Unbegrenzte Parameterschritte:** Ein einziger verrauschter Schritt kann die Aktionswahrscheinlichkeiten beliebig stark verschieben. Die Strategie kann dadurch unwiderruflich kollabieren.
@@ -41,7 +41,7 @@ Deep Reinforcement Learning: Dateneffizienz und Funktionsapproximation<br>**Krit
 - **1. Bootstrapping mit einem Kritiker (§{sec_actorcritic}, §{sec_dqn}–§{num:sec_sac}):** Der Kritiker ersetzt den verbleibenden Ertrag $\hat{G}_{t+1}$ durch eine Schätzung. Anfangs hat sie eine Verzerrung $e(s')$.
 
 <!--en:4b7976f8-->
-- **2. Frühere Übergänge erneut nutzen (§{sec_ppo}, §{sec_dqn}–§{num:sec_offline}):** Wir sparen neue Trajektorien, müssen aber mit einer Verteilungsverschiebung und veränderlichen Zielwerten rechnen.
+- **2. Frühere Übergänge erneut nutzen (§{sec_ppo}, §{sec_dqn}–§{num:sec_offline}):** Spart neue Trajektorien auf Kosten einer Verteilungsverschiebung und veränderlicher Zielwerte.
 
 <!--en:309b5e65-->
 - **3. Strategieänderungen begrenzen (§{sec_ppo}–§{num:sec_regularized}, §{sec_rl_sequences}):** Die Schrittweite lässt sich über das Wahrscheinlichkeitsverhältnis oder die KL-Divergenz zur Referenzstrategie $\pi_{\textrm{ref}}$ beschränken.
@@ -101,7 +101,7 @@ Deep Reinforcement Learning: Dateneffizienz und Funktionsapproximation<br>**Krit
 | Abschnitt | Leitfrage | Mathematischer Kern |
 
 <!--en:c46cf16b-->
-| **§{sec_actorcritic} Actor-Critic und GAE** | Muss eine Strategie bis zum Episodenende warten? | TD-Fehler $\delta_t = r_t + \gamma \hat{V}(s_{t+1}) - \hat{V}(s_t)$ und rückwärts berechnete Summe $\sum_l (\gamma\lambda)^l \delta_{t+l}$ |
+| **§{sec_actorcritic} Akteur-Kritiker-Verfahren und GAE** | Muss eine Strategie bis zum Episodenende warten? | TD-Fehler $\delta_t = r_t + \gamma \hat{V}(s_{t+1}) - \hat{V}(s_t)$ und rückwärts berechnete Summe $\sum_l (\gamma\lambda)^l \delta_{t+l}$ |
 
 <!--en:258a6ca9-->
 | **§{sec_ppo} Trust-Regionen und PPO** | Wie viele Aktualisierungen erlaubt ein Batch, ohne die Strategie zu gefährden? | Wichtigkeitsgewicht $\rho_t(\theta)$ pro Schritt und begrenzte Ersatzzielgröße $\min(\rho_t \hat{A}_t, \textrm{clip}(\rho_t)\hat{A}_t)$ |
@@ -113,7 +113,7 @@ Deep Reinforcement Learning: Dateneffizienz und Funktionsapproximation<br>**Krit
 | **§{sec_dqn} Deep Q-Networks** | Kann ein Netz aus jedem beliebigen Übergang Werte lernen? | Experience-Replay mit gleichverteilter Ziehung, eingefrorenes Zielnetz $Q_{w^-}$ und Entkopplung von Auswahl und Bewertung durch Double DQN |
 
 <!--en:7ea30964-->
-| **§{sec_sac} Soft Actor-Critic** | Wie lernen wir eine kontinuierliche Regelung in $3{,}000$ Schritten? | Zielterm für maximale Entropie $-\beta \log \pi$, Jacobi-Matrix der Stauchung einer Gaußverteilung, zwei Kritiker $\min_j Q_j$ |
+| **§{sec_sac} Soft Actor-Critic** | Wie lernen wir eine kontinuierliche Regelung in $3{,}000$ Schritten? | Zielterm für maximale Entropie $-\beta \log \pi$, Jacobi-Determinante der gestauchten Gauß-Verteilung, zwei Kritiker $\min_j Q_j$ |
 
 <!--en:47c64869-->
 | **§{sec_model_based} Weltmodelle und MPC** | Kann ein erlerntes physikalisches Modell das Aufschwingen planen? | Regression der Zustandsänderung $\hat{f}_\phi(s,a)$, Random Shooting mit Initialisierung aus dem bisherigen Plan, Strategiedestillation |

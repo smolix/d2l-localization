@@ -26,7 +26,7 @@ Analysis und automatisches Differenzieren – von lokalen Modellen zur Backpropa
 [Motivation]{.kicker}
 
 <!--en:138c191a-->
-- **1. Wie weit können wir der lokalen Steigung vertrauen?** Der Gradient $\nabla\ell(\mathbf{w})$ bestimmt das lineare Modell erster Ordnung. Wie schnell der Verlust aufgrund der Krümmung davon abweicht, bestimmt, welche Lernraten $\eta$ sicher sind.
+- **1. Wie weit trägt die lokale Steigung?** Der Gradient $\nabla\ell(\mathbf{w})$ bestimmt das lineare Modell erster Ordnung. Wie schnell der Verlust aufgrund der Krümmung davon abweicht, bestimmt, welche Lernraten $\eta$ sicher sind.
 
 <!--en:5a2f8c69-->
 - **2. Warum lässt sich der Gradient für $10^8$ Gewichte so schnell berechnen?** Alle $10^8$ Gewichte einzeln zu verändern, würde rund 12 Tage dauern. Ein Rückwärtsdurchlauf liefert alle $10^8$ exakten partiellen Ableitungen in rund 30 ms.
@@ -38,13 +38,13 @@ Analysis und automatisches Differenzieren – von lokalen Modellen zur Backpropa
 [Gemeinsame Grundlagen]{.kicker}
 
 <!--en:0896dab4-->
-- **1. Abstiegslemma (§§{sec_mdl-single_variable_calculus}–§{num:sec_mdl-multivariable_calculus}):** Mit dem Lagrange-Restglied der Taylor-Näherung erhalten wir aus der Krümmungsschranke $|f''| \le L$ sichere Schrittweiten $0 < \eta < 2/L$ ($\eta^\star = 1/L$).
+- **1. Abstiegslemma (§§{sec_mdl-single_variable_calculus}–§{num:sec_mdl-multivariable_calculus}):** Das Lagrange-Restglied der Taylor-Näherung liefert aus der Krümmungsschranke $|f''| \le L$ sichere Schrittweiten $0 < \eta < 2/L$ ($\eta^\star = 1/L$).
 
 <!--en:809fe1e1-->
-- **2. Produkte von Jacobi-Matrizen im Rückwärtsmodus (§§{sec_mdl-chain-rule-graphs}–§{num:sec_mdl-matrix-calculus-autodiff}):** Werten wir das Produkt $((\mathbf{u}^\top\mathbf{J}_K)\mathbf{J}_{K-1})\cdots\mathbf{J}_1$ von der Ausgabe aus rückwärts aus, erhalten wir alle Gradienten in $O(1)$ Durchläufen.
+- **2. Produkte von Jacobi-Matrizen im Rückwärtsmodus (§§{sec_mdl-chain-rule-graphs}–§{num:sec_mdl-matrix-calculus-autodiff}):** Die Auswertung des Produkts $((\mathbf{u}^\top\mathbf{J}_K)\mathbf{J}_{K-1})\cdots\mathbf{J}_1$ rückwärts von der Ausgabe her liefert alle Gradienten in $O(1)$ Durchläufen.
 
 <!--en:3893726c-->
-- **3. Erwartungswerte differenzieren (§§{sec_mdl-integral_calculus}–§{num:sec_mdl-expectation-gradients}):** Bei der Wahl zwischen Score-Funktionsschätzer (REINFORCE) und pfadweiser Reparametrisierung wägen wir allgemeine Anwendbarkeit gegen geringe Monte-Carlo-Varianz ab.
+- **3. Erwartungswerte differenzieren (§§{sec_mdl-integral_calculus}–§{num:sec_mdl-expectation-gradients}):** Score-Funktionsschätzer (REINFORCE) und pfadweise Reparametrisierung stehen für den Zielkonflikt zwischen allgemeiner Anwendbarkeit und geringer Monte-Carlo-Varianz.
 
 <!--en:45784cea-->
 ::: {.slide title="Kapitel §{num:chap_mdl-calculus} im Überblick – von eindimensionalen Schnitten zum Sampling"}
@@ -77,16 +77,16 @@ Analysis und automatisches Differenzieren – von lokalen Modellen zur Backpropa
 ::: {.slide title="Lesehinweise zu Kapitel §{num:chap_mdl-calculus}"}
 
 <!--en:123f19cf-->
-[Lernleitfaden]{.kicker}
+[Lesehinweise]{.kicker}
 
 <!--en:8c69f975-->
-- **Wenn Sie die Grundlagen der Analysis kennen:** Überfliegen Sie die Ableitungstabelle in §{sec_mdl-single_variable_calculus} und die Wiederholung zu Riemann-Summen und Stammfunktionen in §{sec_mdl-integral_calculus}. Gehen Sie direkt zu **Mittelwertsatz, Lagrange-Restglied und Abstiegslemma** (§{sec_mdl-single_variable_calculus}) sowie zur **Variablentransformation im $\mathbb{R}^n$** (§{sec_mdl-integral_calculus}).
+- **Mit Vorkenntnissen in der Analysis:** Ableitungstabelle in §{sec_mdl-single_variable_calculus} sowie Wiederholung zu Riemann-Summen und Stammfunktionen in §{sec_mdl-integral_calculus} überfliegen und direkt mit **Mittelwertsatz, Lagrange-Restglied und Abstiegslemma** (§{sec_mdl-single_variable_calculus}) sowie der **Variablentransformation im $\mathbb{R}^n$** (§{sec_mdl-integral_calculus}) einsteigen.
 
 <!--en:deb5217b-->
-- **Für Theorie und Herleitungen im Deep Learning:** Machen Sie sich mit dem **Rechnen mit Differentialen** $df = \langle \nabla f, d\mathbf{X}\rangle$ und dem zyklischen Vertauschen von Faktoren unter der Spur in §{sec_mdl-matrix-calculus} vertraut. Damit erübrigen sich Tabellen mit hundert Matrixableitungen, und Sie vermeiden bei quadratischen Matrizen unbemerkte Fehler beim Transponieren.
+- **Für Theorie und Herleitungen im Deep Learning:** **Rechnen mit Differentialen** $df = \langle \nabla f, d\mathbf{X}\rangle$ und die Verschiebungsregel unter der Spur in §{sec_mdl-matrix-calculus} ersetzen umfangreiche Ableitungstabellen und verhindern bei quadratischen Matrizen unbemerkte Transpositionsfehler.
 
 <!--en:8f5ffabd-->
-- **Für Systeme und modernes maschinelles Lernen:** In **§{sec_mdl-matrix-calculus-autodiff} (Automatisches Differenzieren)** erfahren Sie, warum der Rückwärtsmodus etwa so viel kostet wie 3 Vorwärtsdurchläufe. Sie sehen, wie Aktivierungs-Checkpointing den Speicherbedarf von $O(T)$ auf $2\sqrt{T}$ senkt und wie der Vorwärtsmodus über dem Rückwärtsmodus $\mathbf{H}\mathbf{v}$ ohne eine 4 TB große Hesse-Matrix berechnet. **§{sec_mdl-expectation-gradients}** behandelt die Gradientenvarianz bei Monte-Carlo-Schätzungen.
+- **Für Systeme und modernes maschinelles Lernen:** **§{sec_mdl-matrix-calculus-autodiff} (Automatisches Differenzieren)** erklärt, warum der Rückwärtsmodus etwa so viel kostet wie 3 Vorwärtsdurchläufe, wie Aktivierungs-Checkpointing den Speicherbedarf von $O(T)$ auf $2\sqrt{T}$ senkt und wie der Vorwärts- über Rückwärtsmodus $\mathbf{H}\mathbf{v}$ ohne eine 4 TB große Hesse-Matrix berechnet. **§{sec_mdl-expectation-gradients}** behandelt die Gradientenvarianz bei Monte-Carlo-Schätzungen.
 
 <!--en:e680ad79-->
-**Als Nächstes (§{sec_mdl-single_variable_calculus} Analysis in einer Variablen):** Wie wir mit ersten und zweiten Ableitungen lokale lineare und quadratische Modelle aufstellen, den Näherungsfehler begrenzen und sichere Schrittweiten für den Gradientenabstieg nachweisen.
+**Als Nächstes (§{sec_mdl-single_variable_calculus} Differentialrechnung in einer Variablen):** Wie erste und zweite Ableitungen lokale lineare und quadratische Modelle liefern, den Näherungsfehler begrenzen und sichere Schrittweiten für den Gradientenabstieg garantieren.

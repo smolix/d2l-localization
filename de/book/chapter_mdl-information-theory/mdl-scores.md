@@ -53,7 +53,7 @@ Offensichtlich gilt $D_{\textrm{F}}(P\|Q) \geq 0$. Es handelt sich um eine echte
 Der Vergleich zweier Normalverteilungen zeigt einen wichtigen Unterschied zwischen Fisher-Divergenz und KL-Divergenz. Haben beide Verteilungen die Varianz $\sigma^2$ und liegen ihre Mittelwerte im Abstand $\Delta$ voneinander, so unterscheiden sich ihre Scores um die Konstante $\Delta/\sigma^2$ an jeder Stelle $x$. Somit gilt
 
 <!--en:66024ad3-->
-wobei wir die KL-Formel für Normalverteilungen aus :numref:`sec_mdl-information_theory` verwendet haben. Für $\sigma = 1$ stimmen beide Werte überein. Skalieren wir nun die Koordinate $x$ mit dem Faktor $2$. Damit verdoppeln sich sowohl $\Delta$ als auch $\sigma$. Die KL-Divergenz bleibt gleich, die Fisher-Divergenz sinkt auf ein Viertel ihres bisherigen Werts. Die KL-Divergenz ist dimensionslos (gemessen in Nat). Die Fisher-Divergenz hat dagegen wie jede quadrierte Steigung hier die Einheit $1/x^2$. Ihr Zahlenwert hängt also von der Skalierung der Daten ab. Daher lässt sich der Verlust beim Score-Matching weder direkt über verschiedene Datensätze hinweg vergleichen noch als Kodierbudget in Nat deuten. In :exref:`ex_mdl-divergences-distances-fisher-stein`a untersuchen Sie den Fall ungleicher Varianzen.
+wobei wir die KL-Formel für Normalverteilungen aus :numref:`sec_mdl-information_theory` verwendet haben. Für $\sigma = 1$ stimmen beide Werte überein. Skalieren wir nun die Koordinate $x$ mit dem Faktor $2$. Damit verdoppeln sich sowohl $\Delta$ als auch $\sigma$. Die KL-Divergenz bleibt gleich, die Fisher-Divergenz sinkt auf ein Viertel ihres bisherigen Werts. Die KL-Divergenz ist dimensionslos (gemessen in Nat). Die Fisher-Divergenz hat dagegen wie jede quadrierte Steigung hier die Einheit $1/x^2$. Ihr Zahlenwert hängt also von der Skalierung der Daten ab. Daher lässt sich der Verlust beim Score-Matching weder direkt über verschiedene Datensätze hinweg vergleichen noch als Kodierbudget in Nat deuten. In Übung :exref:`ex_mdl-divergences-distances-fisher-stein`a untersuchen Sie den Fall ungleicher Varianzen.
 
 <!--en:2ed2c400-->
 ### Mischungsgewichte weit auseinanderliegender Modi
@@ -65,7 +65,7 @@ Der Erwartungswert in :eqref:`eq_mdl-fisher-div-def` mittelt eine Differenz von 
 Als Verteilungen liegen die beiden Mischungen weit auseinander. Sobald die Modi deutlich getrennt sind, nähert sich ihre KL-Divergenz derjenigen der diskreten Gewichtsvektoren $(0.7, 0.3)$ und $(0.3, 0.7)$. Diese beträgt $0.7 \log\tfrac{7}{3} + 0.3 \log\tfrac{3}{7} = 0.339$ Nat, unabhängig davon, wie groß $m$ wird.
 
 <!--en:d273abe4-->
-Ihre Scores unterscheiden sich dagegen kaum. In der Nähe jedes Modus liegt dessen Zugehörigkeitswahrscheinlichkeit nahe bei $1$, und zwar in *beiden* Mischungen. Beide Score-Felder reduzieren sich dort auf die Feder dieses Modus. Wie Sie in :exref:`ex_mdl-divergences-distances-score-blindness`b herleiten, lautet der Score von $P_w$ explizit
+Ihre Scores unterscheiden sich dagegen kaum. In der Nähe jedes Modus liegt dessen Zugehörigkeitswahrscheinlichkeit nahe bei $1$, und zwar in *beiden* Mischungen. Beide Score-Felder reduzieren sich dort auf die Feder dieses Modus. Wie Sie in Übung :exref:`ex_mdl-divergences-distances-score-blindness`b herleiten, lautet der Score von $P_w$ explizit
 
 <!--en:a8f5547d-->
 Weit links verhält sich dieser Ausdruck wie die Feder $-(x + m)$, weit rechts wie die Feder $-(x - m)$. Der Übergang liegt in der Nähe von $x = c_w/m$. Das Mischungsgewicht $w$ geht *nur* über die Lage dieses Übergangs ein. Bei $m = 5$ liegt er an der Stelle $x = 0.085$ für $w = 0.7$ und an der Stelle $x = -0.085$ für $w = 0.3$. Das ist mitten im leeren Tal zwischen den Modi, wo die Dichte $e^{-m^2/2}/\sqrt{2\pi} \approx 1.5 \times 10^{-6}$ beträgt. Genau dort, wo die beiden Scores voneinander abweichen, liegen fast nie Datenpunkte. Berechnen wir beide Divergenzen durch numerische Quadratur für wachsendes $m$. Wir erwarten, dass die KL-Divergenz nahe bei $0.339$ Nat bleibt, während die Fisher-Divergenz ungefähr wie $e^{-m^2/2}$ abfällt.
@@ -74,7 +74,7 @@ Weit links verhält sich dieser Ausdruck wie die Feder $-(x + m)$, weit rechts w
 Wie erwartet pendelt sich die KL-Divergenz bei $0.339$ Nat ein. Die Fisher-Divergenz fällt um mehr als vier Größenordnungen, von etwa $0.1$ auf rund $4 \times 10^{-6}$. Bei $m = 5$ liegt sie in der Größenordnung von $e^{-m^2/2} = e^{-12.5} \approx 4 \times 10^{-6}$, wie das fast leere Tal erwarten ließ. Ein Verlust, der nur auf Scores beruht, erfasst nicht, wie sich die Wahrscheinlichkeitsmasse auf weit auseinanderliegende Modi verteilt. Deshalb haben wir zuvor ein *zusammenhängendes* Gebiet vorausgesetzt. Auf zwei getrennten Gebieten kann $\log p - \log q$ trotz identischer Scores jeweils eine andere Konstante annehmen. Minimieren wir beim Training die Fisher-Divergenz, kann das Modell Lage und Form jedes Modus richtig erfassen und dennoch $30\%$ seiner Masse dort platzieren, wo bei den Daten $70\%$ liegen :cite:`Wenliang.Kanagawa.2020`.
 
 <!--en:49f4f657-->
-Rauschen füllt das Tal wieder auf. Addieren wir zu beiden Mischungen unabhängiges gaußsches Rauschen mit Standardabweichung $2$, steigt die Varianz jeder Komponente von $1$ auf $5$. Modi, die zuvor zehn Standardabweichungen auseinanderlagen, trennen nun nur noch $4.5$ Standardabweichungen. Dadurch steigt die Dichte im Tal von $1.5 \times 10^{-6}$ auf etwa $0.015$. Nun liegen auch dort Datenpunkte, wo die beiden Scores voneinander abweichen (in :exref:`ex_mdl-divergences-distances-score-blindness`c berechnen Sie, wie viel das ausmacht). Das ist ein wesentlicher Grund dafür, dass Diffusionsmodelle die Daten vor dem Score-Matching auf vielen Skalen verrauschen. In :numref:`sec_diffusion-denoising` messen wir genau diesen blinden Fleck an trainierten neuronalen Netzen.
+Rauschen füllt das Tal wieder auf. Addieren wir zu beiden Mischungen unabhängiges gaußsches Rauschen mit Standardabweichung $2$, steigt die Varianz jeder Komponente von $1$ auf $5$. Modi, die zuvor zehn Standardabweichungen auseinanderlagen, trennen nun nur noch $4.5$ Standardabweichungen. Dadurch steigt die Dichte im Tal von $1.5 \times 10^{-6}$ auf etwa $0.015$. Nun liegen auch dort Datenpunkte, wo die beiden Scores voneinander abweichen (in Übung :exref:`ex_mdl-divergences-distances-score-blindness`c berechnen Sie, wie viel das ausmacht). Das ist ein wesentlicher Grund dafür, dass Diffusionsmodelle die Daten vor dem Score-Matching auf vielen Skalen verrauschen. In :numref:`sec_diffusion-denoising` messen wir genau diesen blinden Fleck an trainierten neuronalen Netzen.
 
 <!--en:bff47777-->
 ## Die Stein-Identität
@@ -86,7 +86,7 @@ Bei der Fisher-Divergenz stoßen wir auf ein zweites, noch unmittelbareres Hinde
 Der dritte Term ist der Erwartungswert einer vom Modell gegebenen Funktion unter der Datenverteilung. Wir können ihn daher direkt aus Stichproben schätzen. Der erste Term hängt überhaupt nicht von $Q$ ab. Beim Anpassen oder Vergleichen von Modellen spielt diese Konstante also keine Rolle. Die Schwierigkeit liegt allein im mittleren Kreuzterm, dem Produkt aus unbekanntem Daten-Score und Modell-Score. Erstaunlicherweise genügt eine einzige Identität für glatte Dichten, um diesen Kreuzterm vollständig zu eliminieren. Wir formulieren und beweisen sie für eine eindimensionale Dichte. Dann wenden wir sie zweimal an: zunächst auf die Datenverteilung, um den Kreuzterm zu beseitigen, und dann auf die Modellverteilung, um zu prüfen, ob eine Stichprobe aus $Q$ stammt.
 
 <!--en:a09f87b1-->
-**Satz (Stein-Identität).** *Sei $p > 0$ eine differenzierbare Dichte auf $\mathbb{R}$ mit Score $s = (\log p)'$. Die Funktion $g$ sei differenzierbar, und es gelte $g(x)\, p(x) \to 0$ für $x \to \pm\infty$ sowie $\mathbb{E}_p|g'| < \infty$ und $\mathbb{E}_p|g\, s| < \infty$. Dann gilt*
+**Proposition (Stein-Identität).** *Sei $p > 0$ eine differenzierbare Dichte auf $\mathbb{R}$ mit Score $s = (\log p)'$. Die Funktion $g$ sei differenzierbar, und es gelte $g(x)\, p(x) \to 0$ für $x \to \pm\infty$ sowie $\mathbb{E}_p|g'| < \infty$ und $\mathbb{E}_p|g\, s| < \infty$. Dann gilt*
 
 <!--en:6c7530d9-->
 **Beweis.** Nach Definition gilt $s = p'/p$, also $p' = s\, p$. Partielle Integration (:numref:`subsec_mdl-integration-by-parts`) ergibt
@@ -110,7 +110,7 @@ Die partielle Integration hat die Ableitung von den Daten, die selbst keine Able
 Das unnormierte quartische Modell aus :numref:`sec_mdl-fisher-divergence` zeigt, wie einfach das in der Praxis geht. Wir führen einen Skalenparameter $\theta > 0$ ein und setzen $\tilde{q}_\theta(x) = e^{-\theta x^4/4}$. Damit erhalten wir $s_Q(x) = -\theta x^3$ und $s_Q'(x) = -3\theta x^2$. Ein Überstrich bezeichne den Stichprobenmittelwert über die Daten. Den modellabhängigen Teil von :eqref:`eq_mdl-score-matching-line` schätzen wir dann durch eine quadratische Funktion von $\theta$:
 
 <!--en:43290b1d-->
-Zwei Stichprobenmomente genügen also, um den Parameter zu schätzen, ohne $e^{-\theta x^4/4}$ zu integrieren. Maximum-Likelihood benötigt $Z(\theta)$ und führt zu einem anderen Schätzer (:exref:`ex_mdl-scores-unnormalized-quartic`). Bei einem gaußschen Modell stimmen die beiden Schätzer hingegen überein (:exref:`ex_mdl-scores-gaussian-score-matching`).
+Zwei Stichprobenmomente genügen also, um den Parameter zu schätzen, ohne $e^{-\theta x^4/4}$ zu integrieren. Maximum-Likelihood benötigt $Z(\theta)$ und führt zu einem anderen Schätzer (Übung :exref:`ex_mdl-scores-unnormalized-quartic`). Bei einem gaußschen Modell stimmen die beiden Schätzer hingegen überein (Übung :exref:`ex_mdl-scores-gaussian-score-matching`).
 
 <!--en:bbe7e83e-->
 In einer Dimension erfordert $s_Q'$ nur eine zusätzliche Ableitung. In $\mathbb{R}^n$ geht dieser Term jedoch in die Spur der Jacobi-Matrix über, eine Summe von $n$ zweiten Ableitungen, eine je Koordinate. Für den Score genügte ein Rückwärtsdurchlauf. Nun sind $n$ Rückwärtsdurchläufe nötig, was für Bilder viel zu teuer ist. In :numref:`sec_mdl-score-matching` erweitern wir das Score-Matching auf $\mathbb{R}^n$. Wir zeigen, wie sich diese zweiten Ableitungen durch Verrauschen der Daten vermeiden lassen, und leiten daraus den Trainingsverlust von Diffusionsmodellen ab.
@@ -161,7 +161,7 @@ bei dem wir wie bei der MMD über die Paare außerhalb der Diagonale mitteln. In
 Um zu verstehen, was die KSD misst, wenden wir :eqref:`eq_mdl-stein-score-diff` auf jede Koordinate von $\boldsymbol{\varphi}$ an. Das ergibt $\mathbb{E}_P[\boldsymbol{\psi}] = \mathbb{E}_P[(s_Q - s_P)\, \boldsymbol{\varphi}]$. Quadrieren wir die Norm, so erhalten wir
 
 <!--en:3d84ef59-->
-Die KSD ist also mit der Fisher-Divergenz $D_{\textrm{F}}(P\|Q)$ verwandt, glättet die Score-Differenzen aber mit einem Kernel. Statt die Score-Differenz an jedem Punkt einzeln zu quadrieren, multipliziert sie die Score-Differenzen je zweier Datenpunkte und gewichtet das Produkt mit $k(x, x')$. Leider hat die KSD damit denselben blinden Fleck bei den Modusgewichten, und dieser ist sogar noch ausgeprägter. Bei den Mischungen mit weit auseinanderliegenden Modi aus :numref:`sec_mdl-fisher-divergence` müssen nun *beide* Punkte eines Paars im leeren Tal liegen, wo die Scores voneinander abweichen. Daher fällt $\mathrm{KSD}^2$ etwa wie $e^{-m^2}$ ab, also mit dem Quadrat der Abklingrate der Fisher-Divergenz (:exref:`ex_mdl-divergences-distances-score-blindness`e).
+Die KSD ist also mit der Fisher-Divergenz $D_{\textrm{F}}(P\|Q)$ verwandt, glättet die Score-Differenzen aber mit einem Kernel. Statt die Score-Differenz an jedem Punkt einzeln zu quadrieren, multipliziert sie die Score-Differenzen je zweier Datenpunkte und gewichtet das Produkt mit $k(x, x')$. Leider hat die KSD damit denselben blinden Fleck bei den Modusgewichten, und dieser ist sogar noch ausgeprägter. Bei den Mischungen mit weit auseinanderliegenden Modi aus :numref:`sec_mdl-fisher-divergence` müssen nun *beide* Punkte eines Paars im leeren Tal liegen, wo die Scores voneinander abweichen. Daher fällt $\mathrm{KSD}^2$ etwa wie $e^{-m^2}$ ab, also mit dem Quadrat der Abklingrate der Fisher-Divergenz (Übung :exref:`ex_mdl-divergences-distances-score-blindness`e).
 
 <!--en:34dee076-->
 Kennen wir beide Scores, können wir mit :eqref:`eq_mdl-ksd-score-diff` den exakten Wert für die Grundgesamtheit vorhersagen. Die Daten seien $P = \mathcal{N}(0, 1)$. Wir testen drei mögliche Modelle. Beim wahren Modell $\mathcal{N}(0, 1)$ verschwindet die Score-Differenz, und es gilt $\mathrm{KSD}^2 = 0$. Beim verschobenen Modell $\mathcal{N}(1, 1)$ beträgt die Score-Differenz überall $-(x - 1) - (-x) = 1$. Somit gilt $\mathrm{KSD}^2 = \mathbb{E}[k(X, X')]$. Für den RBF-Kernel $k(x, x') = e^{-(x - x')^2/(2\ell^2)}$ mit Längenskala $\ell$ ergibt sich dasselbe Gauß-Integral wie in :numref:`sec_mdl-ipm-mmd`. Wegen $X - X' \sim \mathcal{N}(0, 2)$ beträgt der Erwartungswert $(1 + 2/\ell^2)^{-1/2}$. Für $\ell = 1$ ergibt das $\mathrm{KSD}^2 = 1/\sqrt{3} \approx 0.577$.
@@ -182,7 +182,7 @@ Bei diesen drei Tests hat sich nur die Score-Funktion geändert. Die Datenstichp
 Beim RBF-Kernel ist ein Wert von null für die Grundgesamtheit aussagekräftig. Für glatte Datendichten und unter milden Regularitätsbedingungen an die Scores gilt $\mathrm{KSD}^2(P, Q) = 0$ genau dann, wenn $P = Q$ gilt :cite:`Liu.Lee.Jordan.2016,Chwialkowski.Strathmann.Gretton.2016`. Unser Beispiel mit den beiden Mischungen mahnt dennoch zur Vorsicht. Selbst wenn die Verteilungen weit auseinanderliegen, kann ein theoretisch von null verschiedener Wert verschwindend klein sein.
 
 <!--en:b6703a37-->
-Bei der Erweiterung der KSD auf $\mathbb{R}^n$ ändert sich nur die Schreibweise. Die Testfunktion $g$ wird zum Vektorfeld und der Stein-Operator zu $s_Q^\top g + \nabla \cdot g$. Die Produkte von Skalaren in :eqref:`eq_mdl-stein-kernel` werden zu Skalarprodukten von Vektoren und der letzte Term zu $\sum_i \partial_{x_i} \partial_{x'_i} k$. In der Praxis dient die KSD als Anpassungstest für unnormierte Modelle und zur Diagnose von MCMC-Samplern. Wenden wir den Stein-Operator auf den Kernel selbst an, erhalten wir außerdem eine deterministische Aktualisierungsrichtung, die Partikel in Richtung der Verteilung $Q$ bewegt. Dieser Algorithmus heißt Stein Variational Gradient Descent :cite:`Liu.Wang.2016`. Keines der Trainingsziele in diesem Buch verwendet die KSD direkt.
+Bei der Erweiterung der KSD auf $\mathbb{R}^n$ ändert sich nur die Schreibweise. Die Testfunktion $g$ wird zum Vektorfeld und der Stein-Operator zu $s_Q^\top g + \nabla \cdot g$. Die Produkte von Skalaren in :eqref:`eq_mdl-stein-kernel` werden zu Skalarprodukten von Vektoren und der letzte Term zu $\sum_i \partial_{x_i} \partial_{x'_i} k$. In der Praxis dient die KSD als Anpassungstest für unnormierte Modelle und zur Diagnose von MCMC-Samplern. Wenden wir den Stein-Operator auf den Kernel selbst an, erhalten wir außerdem eine deterministische Aktualisierungsrichtung, die Partikel in Richtung der Verteilung $Q$ bewegt. Dieser Algorithmus heißt variationeller Gradientenabstieg nach Stein (Stein variational gradient descent) :cite:`Liu.Wang.2016`. Keines der Trainingsziele in diesem Buch verwendet die KSD direkt.
 
 <!--en:5598e5d6-->
 ## Trainingsziele und ihre Divergenzen
@@ -194,10 +194,10 @@ In den beiden vorigen Abschnitten haben wir drei große Familien von Verteilungs
 ![Familien von Verteilungsvergleichen anhand von Dichteverhältnissen, Testfunktionen und Transport sowie ihre gemeinsamen Mitglieder. f-Divergenzen mitteln eine konvexe Funktion des Dichteverhältnisses. Integrale Wahrscheinlichkeitsmetriken maximieren die Differenz der Erwartungswerte über eine Klasse von Testfunktionen. Abstände des optimalen Transports messen die minimalen Kosten der Verlagerung von Masse. Die Totalvariation gehört zu den ersten beiden Familien, der Wasserstein-1-Abstand zu den letzten beiden. (Die Totalvariation entspricht auch Transportkosten von 1 für jede Bewegung über einen von null verschiedenen Abstand. Der Übersicht halber fehlt diese Zuordnung im Diagramm.) Eingerahmte Namen bezeichnen Metriken. JS und die quadrierte Hellinger-Divergenz $d_{\mathrm{H}}^2$ sind Quadrate von Metriken.](../img/mdl-it-divergence-taxonomy.svg)
 
 <!--en:e829a530-->
-:numref:`tab_mdl-divergence-objectives` ordnet die Trainingsziele, die auf diesen Vergleichen beruhen. Für jedes Ziel gibt die Tabelle an, was es vom Modell und von den Daten benötigt und welche Divergenz es im Idealfall minimiert. Dieser Idealfall setzt exakte Erwartungswerte voraus und bei adversariellen Zielen einen optimalen Kritiker. Das ist das Hilfsnetz, das in :numref:`sec_mdl-f-gan-dual` lernt, echte von generierten Samples zu unterscheiden. Die vierte Spalte greift den Testfall vom Beginn von :numref:`sec_mdl-divergences-distances` auf. Die Daten liegen konzentriert in einem einzigen Punkt ($P = \delta_0$), die Modell-Samples in einem anderen ($Q = \delta_d$) im Abstand $d$. Bleibt ein Vergleich bei variablem $d$ konstant, liefert er dem Modell keinen Gradienten, der zu den Daten weist.
+:numref:`tab_mdl-divergence-objectives` ordnet die Trainingsziele, die auf diesen Vergleichen beruhen. Für jedes Ziel gibt die Tabelle an, was es vom Modell und von den Daten benötigt und welche Divergenz es im Idealfall minimiert. Dieser Idealfall setzt exakte Erwartungswerte voraus und bei adversarialen Zielen einen optimalen Kritiker. Das ist das Hilfsnetz, das in :numref:`sec_mdl-f-gan-dual` lernt, echte von generierten Samples zu unterscheiden. Die vierte Spalte greift den Testfall vom Beginn von :numref:`sec_mdl-divergences-distances` auf. Die Daten liegen konzentriert in einem einzigen Punkt ($P = \delta_0$), die Modell-Samples in einem anderen ($Q = \delta_d$) im Abstand $d$. Bleibt ein Vergleich bei variablem $d$ konstant, liefert er dem Modell keinen Gradienten, der zu den Daten weist.
 
 <!--en:bd444773-->
-:Trainingsziele nach ihren Voraussetzungen und die Divergenzen, die sie bei exakten Mittelwerten und optimalem Kritiker minimieren. Die Spalte für Punktmassen gibt den Wert für $\delta_0$ gegenüber $\delta_d$ bei $d \neq 0$ an. Dabei bezeichnen $f(0)$ und $f'(\infty)$ die Grenzwerte von $f(u)$ bei $0$ beziehungsweise von $f(u)/u$ im Unendlichen. Für die MMD verwenden wir den RBF-Kernel mit Längenskala $\ell$.
+:Trainingsziele nach ihren Voraussetzungen und die Divergenzen, die sie bei exakten Mittelwerten und optimalem Kritiker minimieren. Die Spalte für Punktmassen gibt den Wert für $\delta_0$ gegenüber $\delta_d$ bei $d \neq 0$ an. Dabei bezeichnen $f(0)$ und $f'(\infty)$ die Grenzwerte von $f(u)$ bei $0$ beziehungsweise von $f(u)/u$ im Unendlichen. Der Eintrag zur MMD verwendet den RBF-Kernel mit Längenskala $\ell$.
 
 <!--en:c72b02d4-->
 | Voraussetzung | Trainingsziel | Divergenz | Zwei Punktmassen im Abstand $d$ | Behandelt in |
@@ -255,7 +255,7 @@ Selbst wenn sich die Normierungskonstante eines Modells praktisch nicht berechne
 1. [code] **Der blinde Fleck des Scores bei Mischungsgewichten.** ● Sei $P_w = w\, \mathcal{N}(-m, 1) + (1 - w)\, \mathcal{N}(m, 1)$.
     1. Im Text berechnen wir $D_{\textrm{F}}(P_{0.7}\|P_{0.3})$ und $D_{\textrm{KL}}(P_{0.7}\|P_{0.3})$ für $m \in \{1, 3, 5\}$. Erweitern Sie die Berechnung auf $m \in \{1, \ldots, 6\}$. Zeigen Sie, dass die KL-Divergenz gegen $0.4 \log\tfrac{7}{3} \approx 0.339$ strebt. Bestimmen Sie die Abklingrate der Fisher-Divergenz, indem Sie eine Gerade an $\log D_{\textrm{F}}$ als Funktion von $m^2$ anpassen.
     1. Leiten Sie die Score-Formel $s_w(x) = -x + m \tanh(m x - c_w)$ aus den Zugehörigkeitswahrscheinlichkeiten der Komponenten her. Zeigen Sie, dass sich $s_{0.7}$ und $s_{0.3}$ an der Stelle $x = 0$ am stärksten unterscheiden, und zwar um $0.8\,m$. Substituieren Sie $u = m x$ im Integral für die Fisher-Divergenz. Zeigen Sie damit, dass sie wie $C\, m\, e^{-m^2/2}$ für große $m$ skaliert, wobei $C$ nur von den Gewichten abhängt. Vergleichen Sie dies mit der in (a) geschätzten Rate. Was folgt daraus für die Mischungsgewichte, die das Score-Matching lernt :cite:`Wenliang.Kanagawa.2020`?
-    1. Addieren Sie unabhängiges Rauschen mit Verteilung $\mathcal{N}(0, \sigma^2)$ zu Samples beider Mischungen. Damit geht jede Komponente in $\mathcal{N}(\pm m, 1 + \sigma^2)$ über. Wiederholen Sie (a) bei $m = 5$ für $\sigma \in \{0, 0.5, 1, 2\}$. Wie wirkt sich das Rauschen auf die beiden Divergenzen aus? Starkes Rauschen macht die Mischungsgewichte sichtbar, verwischt aber die Form der einzelnen Modi. Bei schwachem Rauschen verhält es sich umgekehrt. Warum kann ein Modell beides rekonstruieren, wenn es die Scores bei mehreren Rauschstärken abgleicht :cite:`song2019generative`?
+    1. Addieren Sie unabhängiges Rauschen mit Verteilung $\mathcal{N}(0, \sigma^2)$ zu Ziehungen aus beiden Mischungen. Damit geht jede Komponente in $\mathcal{N}(\pm m, 1 + \sigma^2)$ über. Wiederholen Sie (a) bei $m = 5$ für $\sigma \in \{0, 0.5, 1, 2\}$. Wie wirkt sich das Rauschen auf die beiden Divergenzen aus? Starkes Rauschen macht die Mischungsgewichte sichtbar, verwischt aber die Form der einzelnen Modi. Bei schwachem Rauschen verhält es sich umgekehrt. Warum kann ein Modell beides rekonstruieren, wenn es die Scores bei mehreren Rauschstärken abgleicht :cite:`song2019generative`?
     1. Mit $P_t$ und $Q_t$ bezeichnen wir zwei Verteilungen, nachdem wir zu beiden unabhängiges Rauschen mit Verteilung $\mathcal{N}(0, t)$ addiert haben. Betrachten Sie zwei Normalverteilungen mit gleicher Varianz $\sigma^2$, die durch das Rauschen auf $\sigma^2 + t$ steigt. Prüfen Sie anhand der geschlossenen Formeln im Text, dass $\frac{d}{dt} D_{\textrm{KL}}(P_t\|Q_t) = -D_{\textrm{F}}(P_t\|Q_t)$ gilt. Diese Identität gilt für jedes Paar glatter Dichten. Bestätigen Sie sie mit einer finiten Differenz für die beiden Mischungen bei $m = 5$ und $t \in \{1, 4, 9\}$. Folgern Sie daraus $D_{\textrm{KL}}(P\|Q) = \int_0^\infty D_{\textrm{F}}(P_t\|Q_t)\, dt$. Bei welcher Rauschstärke ist die Fisher-Divergenz am größten? Was sagt das Integral über den Abgleich von Scores bei einer einzelnen Rauschstärke im Vergleich zum Abgleich über alle Rauschstärken aus :cite:`Song.Durkan.Murray.ea.2021`?
     1. Die Kernel-Stein-Diskrepanz hat denselben blinden Fleck. Werten Sie :eqref:`eq_mdl-ksd-score-diff` für beide Mischungen durch numerische Quadratur auf einem Gitter aus. Verwenden Sie den RBF-Kernel mit $\ell = 1$ und $m \in \{1, 3, 5\}$. Vergleichen Sie die Ergebnisse mit den Fisher-Divergenzen im Text (bei $m = 5$ sollten Sie etwa $10^{-11}$ erhalten). Passen Sie `ksd2_population` aus dem Text an und ersetzen Sie die Datenverteilung $\mathcal{N}(0, 1)$ durch $P_{0.7}$. Wo müssen beide Punkte eines Paars liegen, um einen Beitrag zu leisten? Wie breit ist dieses Gebiet im Verhältnis zu $\ell$? Folgern Sie, dass $\mathrm{KSD}^2$ wie $e^{-m^2}$ abfällt. Würde eine kleinere Längenskala helfen?
    :exlabel:`ex_mdl-divergences-distances-score-blindness`
@@ -283,7 +283,7 @@ Selbst wenn sich die Normierungskonstante eines Modells praktisch nicht berechne
    :exlabel:`ex_mdl-scores-ksd-length-scale`
 
 <!--en:4932cba9-->
-[Diskussionen](https://d2l.discourse.group/t/36896)
+[Diskussion](https://d2l.discourse.group/t/36896)
 
 <!--en:7f904fd4-->
 Score-basierte Vergleiche<br>**Stein-Score-Funktion · Fisher-Divergenz · blinder Fleck bei Modusgewichten · Stein-Identität · Score-Matching · KSD**
@@ -330,7 +330,7 @@ An jedem Punkt $\mathbf{x} \in \mathbb{R}^n$ zeigt der **(Stein-)Score** in die 
 [Gewichtung mit Zugehörigkeitswahrscheinlichkeiten im logarithmischen Raum]{.kicker}
 
 <!--en:1a7ce87f-->
-Subtrahieren wir den größten logarithmierten Komponentenbeitrag $c_{\max}(x)$, vermeiden wir bei Log-Dichte und Score der Mischung einen Unterlauf in den Randbereichen:
+Das Subtrahieren des größten logarithmierten Komponentenbeitrags $c_{\max}(x)$ verhindert bei Log-Dichte und Score der Mischung einen Unterlauf in den Randbereichen:
 
 <!--en:c996815c-->
 ::: {.slide title="Die Fisher-Divergenz vergleicht Score-Felder"}
@@ -348,7 +348,7 @@ Die **Fisher-Divergenz** ist der erwartete quadrierte euklidische Abstand zwisch
 - **Abhängigkeit von der Koordinatenskala (Einheit $1/x^2$ gegenüber dimensionslosen Nat):**
   Für zwei Normalverteilungen $\mathcal{N}(\mu_1, \sigma^2)$ und $\mathcal{N}(\mu_2, \sigma^2)$ mit Mittelwertabstand $\Delta = |\mu_1 - \mu_2|$ beträgt die Score-Differenz überall $\Delta/\sigma^2$. Daraus folgt:
   $$D_{\textrm{F}}(P \| Q) = \frac{\Delta^2}{2\sigma^4} \qquad \text{whereas} \qquad D_{\textrm{KL}}(P \| Q) = \frac{\Delta^2}{2\sigma^2}$$
-  Verdoppeln wir die Koordinatenskala ($x \mapsto 2x$), bleibt $D_{\textrm{KL}}$ invariant, während $D_{\textrm{F}}$ durch $4$ geteilt wird.
+  Verdoppelt man die Koordinatenskala ($x \mapsto 2x$), bleibt $D_{\textrm{KL}}$ invariant, während $D_{\textrm{F}}$ durch $4$ geteilt wird.
 
 <!--en:5f8a096b-->
 ::: {.slide title="Der blinde Fleck von Score-Vergleichen bei Modusgewichten"}
@@ -357,7 +357,7 @@ Die **Fisher-Divergenz** ist der erwartete quadrierte euklidische Abstand zwisch
 [Warum der Träger zusammenhängen muss]{.kicker}
 
 <!--en:64837436-->
-Vergleichen wir $P_{0.7}$ und $P_{0.3}$ für die Mischung $P_w = w\,\mathcal{N}(-m, 1) + (1 - w)\,\mathcal{N}(m, 1)$ mit dem Abstandsparameter $m = 5$:
+Vergleich von $P_{0.7}$ und $P_{0.3}$ für die Mischung $P_w = w\,\mathcal{N}(-m, 1) + (1 - w)\,\mathcal{N}(m, 1)$ beim Abstandsparameter $m = 5$:
 
 <!--en:0fc406f6-->
 - **Übereinstimmung an beiden Modi:** In der Nähe von $x \approx \pm m$ gilt $\tanh(\pm m^2 - c_w) \approx \pm 1$ sowohl für $w = 0.7$ als auch für $w = 0.3$. Daher gilt $s_{0.7}(x) \approx s_{0.3}(x) \approx -(x \mp m)$.
@@ -396,7 +396,7 @@ Wächst der Abstandsparameter $m$ von $1$ auf $5$, konvergiert $D_{\textrm{KL}}(
 [Schätzen aus einer Stichprobe]{.kicker}
 
 <!--en:1a5cf760-->
-Schon bei einem einzigen zusammenhängenden Modus stellt sich die Frage: Wie minimieren wir $D_{\textrm{F}}(P \| Q)$, wenn wir von der Datenverteilung $P$ nur eine endliche Stichprobe $\{x_i\}_{i=1}^N$ beobachten und keine Formel für den Daten-Score $s_P(x)$ haben?
+Schon bei einem einzigen zusammenhängenden Modus stellt sich die Frage: Wie lässt sich $D_{\textrm{F}}(P \| Q)$ minimieren, wenn von der Datenverteilung $P$ nur eine endliche Stichprobe $\{x_i\}_{i=1}^N$ vorliegt und keine Formel für den Daten-Score $s_P(x)$ bekannt ist?
 
 <!--en:82924265-->
 - **Quadrierte Score-Differenz in einer Dimension ausmultiplizieren:**
@@ -430,10 +430,10 @@ Für jede glatte Dichte $p(x) > 0$ und jede Testfunktion $g(x)$ mit $g(x)p(x) \t
 [Unnormierte Modelle trainieren]{.kicker}
 
 <!--en:eb6f7edd-->
-Setzen wir $g(x) = s_Q(x)$ in die Stein-Identität ein, können wir den unbekannten Kreuzterm $-\mathbb{E}_P[s_P s_Q]$ durch $+\mathbb{E}_P[s_Q'(x)]$ ersetzen:
+Einsetzen von $g(x) = s_Q(x)$ in die Stein-Identität ersetzt den unbekannten Kreuzterm $-\mathbb{E}_P[s_P s_Q]$ durch $+\mathbb{E}_P[s_Q'(x)]$:
 
 <!--en:c559df1f-->
-- **Weder $Z$ noch $s_P$ nötig:** Durch Minimieren von $J(Q) = D_{\textrm{F}}(P \| Q) - \tfrac12\mathbb{E}_P\|s_P\|^2$ trainieren wir unnormierte Modelle direkt an Datenstichproben.
+- **Weder $Z$ noch $s_P$ nötig:** Die Minimierung von $J(Q) = D_{\textrm{F}}(P \| Q) - \tfrac12\mathbb{E}_P\|s_P\|^2$ trainiert unnormierte Modelle direkt an Datenstichproben.
 
 <!--en:e80e6cab-->
 - **Geometrie der beiden Terme:** $\tfrac12\|s_Q\|^2$ zieht die Steigung an den Datenpunkten gegen $\mathbf{0}$, während $\textrm{tr}(\nabla s_Q) < 0$ die Log-Dichte nach unten zu einem Gipfel krümmt.
@@ -445,7 +445,7 @@ Setzen wir $g(x) = s_Q(x)$ in die Stein-Identität ein, können wir den unbekann
 [Score-Matching in geschlossener Form]{.kicker}
 
 <!--en:c8c3ab2e-->
-Wir passen die unnormierte Dichte mit quartischem Energieterm $\tilde{q}_\theta(x) = e^{-\theta x^4/4}$ ($\theta > 0$) an die Daten $x_1, \ldots, x_N$ an, ohne $Z(\theta) = \int_{-\infty}^\infty e^{-\theta x^4/4}\,dx$ zu berechnen:
+Anpassung der unnormierten quartischen Dichte $\tilde{q}_\theta(x) = e^{-\theta x^4/4}$ ($\theta > 0$) an die Daten $x_1, \ldots, x_N$, ohne $Z(\theta) = \int_{-\infty}^\infty e^{-\theta x^4/4}\,dx$ zu berechnen:
 
 <!--en:5e4bb706-->
 - **Schritt 1 (Modell-Score und Ableitung berechnen):**
@@ -456,7 +456,7 @@ Wir passen die unnormierte Dichte mit quartischem Energieterm $\tilde{q}_\theta(
   $$\hat{J}(\theta) = \overline{\frac{1}{2}s_Q(x)^2 + s_Q'(x)} = \frac{1}{2}\theta^2\,\overline{x^6} - 3\theta\,\overline{x^2}$$
 
 <!--en:abdc70bd-->
-- **Schritt 3 (quadratische Zielfunktion in $\theta$ minimieren):** Aus $\hat{J}'(\theta) = \theta\,\overline{x^6} - 3\overline{x^2} = 0$ erhalten wir den Schätzer $\hat{\theta}_{\textrm{SM}} = \frac{3\overline{x^2}}{\overline{x^6}}$ in geschlossener Form aus zwei empirischen Momenten.
+- **Schritt 3 (quadratische Zielfunktion in $\theta$ minimieren):** Aus $\hat{J}'(\theta) = \theta\,\overline{x^6} - 3\overline{x^2} = 0$ ergibt sich der Schätzer $\hat{\theta}_{\textrm{SM}} = \frac{3\overline{x^2}}{\overline{x^6}}$ in geschlossener Form aus zwei empirischen Momenten.
   *(Hinweis: In $\mathbb{R}^n$ erfordert die Berechnung von $\textrm{tr}(\nabla_{\mathbf{x}} s_Q(\mathbf{x})) = \sum_{i=1}^n \partial_{x_i} s_{Q,i}(\mathbf{x})$ insgesamt $n$ Rückwärtsdurchläufe. Das motiviert Sliced-Score-Matching und Denoising-Score-Matching in Kapitel §{num:chap_diffusion} und §{sec_mdl-score-matching-diffusion-flow}.)*
 
 <!--en:9ff97ebe-->
@@ -466,10 +466,10 @@ Wir passen die unnormierte Dichte mit quartischem Energieterm $\tilde{q}_\theta(
 [Stichproben anhand eines Scores prüfen]{.kicker}
 
 <!--en:5aa9da10-->
-Was geschieht, wenn wir die Rollen vertauschen und die Stein-Identität auf das *Modell* $Q$ statt auf die Daten $P$ anwenden? Wir definieren den linearen **Stein-Operator** $\mathcal{A}_Q$ des Modells $Q$:
+Was geschieht, wenn man die Rollen vertauscht und die Stein-Identität auf das *Modell* $Q$ statt auf die Daten $P$ anwendet? Dazu dient der lineare **Stein-Operator** $\mathcal{A}_Q$ des Modells $Q$:
 
 <!--en:a7e7c2ac-->
-- **Anpassungstest ohne $Z$ oder Modell-Samples:** Gegeben sei eine Datenstichprobe $x_1, \ldots, x_N \sim P$. Weicht der empirische Mittelwert $\frac{1}{N}\sum_{i=1}^N (\mathcal{A}_Q g)(x_i)$ signifikant von $0$ ab, können wir $P = Q$ allein anhand von $s_Q(x_i)$ verwerfen.
+- **Anpassungstest ohne $Z$ oder Modell-Samples:** Gegeben sei eine Datenstichprobe $x_1, \ldots, x_N \sim P$. Weicht der empirische Mittelwert $\frac{1}{N}\sum_{i=1}^N (\mathcal{A}_Q g)(x_i)$ signifikant von $0$ ab, lässt sich $P = Q$ allein anhand von $s_Q(x_i)$ verwerfen.
 
 <!--en:88cc5aac-->
 - **Was misst $\mathbb{E}_P[\mathcal{A}_Q g]$?** Die Datenverteilung $P$ erfüllt ihre eigene Stein-Identität $\mathbb{E}_P[g'(x)] = -\mathbb{E}_P[s_P(x)g(x)]$. Einsetzen in $\mathbb{E}_P[g' + s_Q g]$ ergibt:
@@ -483,7 +483,7 @@ Was geschieht, wenn wir die Rollen vertauschen und die Stein-Identität auf das 
 [Blinde Flecken einzelner Testfunktionen]{.kicker}
 
 <!--en:7cfa90f2-->
-Wir testen $Q = \mathcal{N}(0, 1)$ ($s_Q(x) = -x$, also $(\mathcal{A}_Q g)(x) = g'(x) - x g(x)$) anhand von je $200{,}000$ Ziehungen aus $\mathcal{N}(0, 1)$, $\mathcal{N}(0.5, 1)$ und $\mathcal{N}(0, 4)$. Das Beispiel zeigt, warum keine einzelne Testfunktion $g$ genügt:
+Ein Test von $Q = \mathcal{N}(0, 1)$ ($s_Q(x) = -x$, also $(\mathcal{A}_Q g)(x) = g'(x) - x g(x)$) an je $200{,}000$ Ziehungen aus $\mathcal{N}(0, 1)$, $\mathcal{N}(0.5, 1)$ und $\mathcal{N}(0, 4)$ zeigt, warum keine einzelne Testfunktion $g$ genügt:
 
 <!--en:e13f39a5-->
 - Für $P = \mathcal{N}(0, 4)$ ist die Score-Differenz $s_Q(x) - s_P(x) = -x - (-x/4) = -\tfrac34 x$ ungerade. Mit der geraden Testfunktion $g(x) = 1$ ergibt das Integral $0$. Eine Abweichung der Varianz um den Faktor $4\times$ bleibt unentdeckt.
@@ -495,7 +495,7 @@ Wir testen $Q = \mathcal{N}(0, 1)$ ($s_Q(x) = -x$, also $(\mathcal{A}_Q g)(x) = 
 [Supremum über eine RKHS-Kugel]{.kicker}
 
 <!--en:a525b465-->
-Maximieren wir $\mathbb{E}_P[(\mathcal{A}_Q g)(x)]$ über die Einheitskugel im RKHS ($\|\mathbf{w}\|_2 \le 1$), erhalten wir die **Kernel-Stein-Diskrepanz**:
+Die Maximierung von $\mathbb{E}_P[(\mathcal{A}_Q g)(x)]$ über die Einheitskugel im RKHS ($\|\mathbf{w}\|_2 \le 1$) liefert die **Kernel-Stein-Diskrepanz**:
 
 <!--en:33c1e85d-->
 - **Stein-Kernel $k_Q(x, x')$:** Er benötigt nur den Modell-Score $s_Q(x)$ und Ableitungen von $k(x, x')$. Für den Anpassungstest genügt also eine Datenstichprobe, ganz ohne $Z$ oder Samples aus $Q$.
@@ -516,7 +516,7 @@ Eine einzige Stichprobe mit $N = 2{,}000$ Datenpunkten aus $P = \mathcal{N}(0, 1
 [Dichteverhältnis, Testfunktion, Transport, Score]{.kicker}
 
 <!--en:600f94af-->
-In §§{sec_mdl-divergences-distances}–§{num:sec_mdl-scores} haben wir vier Familien von Verteilungsvergleichen entwickelt:
+Über §§{sec_mdl-divergences-distances}–§{num:sec_mdl-scores} hinweg ergeben sich vier Familien von Verteilungsvergleichen:
 
 <!--en:d02e6750-->
 - **$f$-Divergenzen ($\mathbb{E}_Q[f(p/q)]$):** KL, Rückwärts-KL, $\chi^2$, Hellinger, JS, TV. Skaleninvariant, bei disjunkten Trägern jedoch konstant.
@@ -549,25 +549,25 @@ In §§{sec_mdl-divergences-distances}–§{num:sec_mdl-scores} haben wir vier F
 ::: {.slide title="Verständnisfragen: Skalierung der Fisher-Divergenz, KSD und Normierung"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:02ff1e8c-->
-Prüfen Sie Ihr Verständnis Score-basierter Vergleiche:
+Fragen zu Score-basierten Vergleichen:
 
 <!--en:5ce00f2a-->
-1. **Skalierung der Koordinaten ($D_{\textrm{F}}$ gegenüber $D_{\textrm{KL}}$):** Berechnen Sie $D_{\textrm{F}}(P \| Q) = \frac{\Delta^2}{2\sigma^4}$ und $D_{\textrm{KL}}(P \| Q) = \frac{\Delta^2}{2\sigma^2}$ zunächst für $P = \mathcal{N}(0, 1)$ gegenüber $Q = \mathcal{N}(1, 1)$, dann bei verdoppelten Koordinaten für $P = \mathcal{N}(0, 4)$ gegenüber $Q = \mathcal{N}(2, 4)$. Warum ändert sich nur eine der beiden Divergenzen?
+1. **Skalierung der Koordinaten ($D_{\textrm{F}}$ gegenüber $D_{\textrm{KL}}$):** $D_{\textrm{F}}(P \| Q) = \frac{\Delta^2}{2\sigma^4}$ und $D_{\textrm{KL}}(P \| Q) = \frac{\Delta^2}{2\sigma^2}$ zunächst für $P = \mathcal{N}(0, 1)$ gegenüber $Q = \mathcal{N}(1, 1)$ und dann bei verdoppelten Koordinaten für $P = \mathcal{N}(0, 4)$ gegenüber $Q = \mathcal{N}(2, 4)$ berechnen. Warum ändert sich nur eine der beiden Divergenzen?
 
 <!--en:b2084bd1-->
-2. **KSD-Vorhersage in geschlossener Form:** Berechnen Sie mit $\mathrm{KSD}^2(P, Q) = \mathbb{E}_{x, x' \sim P}[(s_Q - s_P)(x)k(x, x')(s_Q - s_P)(x')]$ den exakten Wert von $\mathrm{KSD}^2$ für die Grundgesamtheit, wenn die Daten der Verteilung $P = \mathcal{N}(0, 1)$ folgen und das Modell $Q = \mathcal{N}(1, 1)$ verschoben ist. Verwenden Sie den RBF-Kernel $k(x, x') = e^{-(x-x')^2/2}$ ($\ell = 1$).
+2. **KSD-Vorhersage in geschlossener Form:** Mit $\mathrm{KSD}^2(P, Q) = \mathbb{E}_{x, x' \sim P}[(s_Q - s_P)(x)k(x, x')(s_Q - s_P)(x')]$ und dem RBF-Kernel $k(x, x') = e^{-(x-x')^2/2}$ ($\ell = 1$) den exakten Wert von $\mathrm{KSD}^2$ in der Grundgesamtheit für Daten $P = \mathcal{N}(0, 1)$ und das verschobene Modell $Q = \mathcal{N}(1, 1)$ berechnen.
 
 <!--en:3cf6ba6f-->
-3. **Prüfung eines energiebasierten Modells:** Gegeben seien ein EBM $\tilde{q}(\mathbf{x}) = e^{-E(\mathbf{x})}$ mit praktisch unberechenbarem $Z$ ohne MCMC-Sampler und ein Datensatz $\{\mathbf{x}_i\}_{i=1}^N \sim P$. Welche der Größen $D_{\textrm{KL}}(P \| Q)$, $\textrm{JS}$, $\textrm{MMD}$, $W_1$, $D_{\textrm{F}}$ und $\mathrm{KSD}$ können Sie berechnen oder optimieren?
+3. **Prüfung eines energiebasierten Modells:** Gegeben seien ein EBM $\tilde{q}(\mathbf{x}) = e^{-E(\mathbf{x})}$ mit praktisch unberechenbarem $Z$ ohne MCMC-Sampler und ein Datensatz $\{\mathbf{x}_i\}_{i=1}^N \sim P$. Welche der Größen $D_{\textrm{KL}}(P \| Q)$, $\textrm{JS}$, $\textrm{MMD}$, $W_1$, $D_{\textrm{F}}$ und $\mathrm{KSD}$ lassen sich berechnen oder optimieren?
 
 <!--en:d36b3183-->
 ::: {.slide title="Verständnisfragen: Skalierung der Fisher-Divergenz, KSD und Normierung (Fortsetzung)"}
 
 <!--en:929b7671-2-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:557b98b6-->
 **Lösungen:**
@@ -585,7 +585,7 @@ Prüfen Sie Ihr Verständnis Score-basierter Vergleiche:
 ::: {.slide title="Zusammenfassung: Score-basierte Vergleiche und Trainingsziele"}
 
 <!--en:c5a222f8-->
-[Die wichtigsten Ergebnisse]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:5ced5987-->
 | Begriff oder Verfahren | Formel | Eigenschaft oder Voraussetzung | Bedeutung und Grenzen im Deep Learning |

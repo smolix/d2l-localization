@@ -32,10 +32,10 @@ pagetitle: "Dive into Deep Learning"
       <p class="range">Kapitel @@chapters:chapter_basics@@ &middot; PyTorch, JAX, TensorFlow, MXNet</p>
 
 <!--en:be1684eb-->
-      <p>Beginnen Sie hier, wenn Deep Learning für Sie neu ist. Ausgehend von Tensoren und automatischem Differenzieren entwickeln Sie lineare Modelle, mehrschichtige Perzeptrons, konvolutionäre Netze (convolutional networks) und Sequenzmodelle von Grund auf.</p>
+      <p>Beginnen Sie hier, wenn Deep Learning für Sie neu ist. Ausgehend von Tensoren und automatischem Differenzieren entwickeln Sie lineare Modelle, mehrschichtige Perzeptronen, konvolutionäre Netze und Sequenzmodelle von Grund auf.</p>
 
 <!--en:bd66f817-->
-      <p class="after">Danach können Sie neuronale Netze (neural networks) mit Bildern und Texten trainieren, Fehler darin finden und die Netze auswerten. Sie beherrschen grundlegende Verfahren wie Dropout und Batchnormalisierung.</p>
+      <p class="after">Danach können Sie neuronale Netze mit Bildern und Texten trainieren, Fehler darin finden und die Netze auswerten. Sie beherrschen grundlegende Verfahren wie Dropout und Batchnormalisierung.</p>
 
 <!--en:726d1c2d-->
       <p class="links"><a href="chapter_basics/index.html">Online lesen</a> &middot; <a href="pdf/parts/Dive-into-Deep-Learning-basics-pytorch.pdf">PDF herunterladen</a></p>
@@ -47,7 +47,7 @@ pagetitle: "Dive into Deep Learning"
       <p class="range">Kapitel @@chapters:chapter_advanced@@ &middot; PyTorch, JAX</p>
 
 <!--en:4c83f596-->
-      <p>Machen Sie hier weiter, wenn Sie mit dem Training neuronaler Netze vertraut sind. Sie lernen moderne Optimierungsverfahren bis hin zu Muon kennen, außerdem Attention und Transformer, Zustandsraummodelle (state space models) von Mamba bis zu hybriden Architekturen, GPU-Leistung und verteiltes Training, Reinforcement Learning, GANs und Diffusionsmodelle.</p>
+      <p>Machen Sie hier weiter, wenn Sie mit dem Training neuronaler Netze vertraut sind. Sie lernen moderne Optimierungsverfahren bis hin zu Muon kennen, außerdem Attention und Transformer, Zustandsraummodelle von Mamba bis zu hybriden Architekturen, GPU-Leistung und verteiltes Training, Reinforcement Learning, GANs und Diffusionsmodelle.</p>
 
 <!--en:933fb882-->
       <p class="after">Danach können Sie einen Transformer bauen und trainieren, Engpässe auf einer oder mehreren GPUs erkennen und sowohl RL-Agenten als auch moderne generative Modelle trainieren.</p>
@@ -62,7 +62,7 @@ pagetitle: "Dive into Deep Learning"
       <p class="range">Kapitel @@chapters:chapter_language-models@@ &middot; PyTorch</p>
 
 <!--en:e5d9b522-->
-      <p>Verfolgen Sie die Entwicklung eines modernen großen Sprachmodells (large language model) von Anfang bis Ende: von der Auswahl und Aufbereitung der Daten über Pre-Training und Post-Training bis zur Systemtechnik und zum Betrieb des Modells.</p>
+      <p>Verfolgen Sie die Entwicklung eines modernen großen Sprachmodells von Anfang bis Ende: von der Auswahl und Aufbereitung der Daten über Pre-Training und Post-Training bis zur Systemtechnik und zum Betrieb des Modells.</p>
 
 <!--en:3db405fc-->
       <p class="after">Derzeit sind die Kapitelübersichten verfügbar. Die vollständigen Kapitel folgen in Kürze.</p>

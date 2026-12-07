@@ -95,7 +95,7 @@ In den Schritten 2 und 3 gibt es Gleichstände. Das Paar (`ug`, `' '`) kommt in 
 An diesem Ablauf erkennen wir zwei wichtige Eigenschaften. Erstens bauen die Verschmelzungen hierarchisch aufeinander auf. So entsteht `hug` aus `h` und `ug`. Das gelernte Vokabular definiert damit einen *Verschmelzungsbaum* (merge tree) über dem Bytealphabet (:numref:`fig_merge_tree`). Wenden wir die gelernten Verschmelzungen erneut an, können wir beliebigen neuen Text zerlegen. „hugs“ zerfällt zum Beispiel in `hug` und `s`, während das seltene Wort „bun“ aus drei einzelnen Bytes bestehen bleibt. Für jede Teilzeichenkette, auf die keine gelernte Verschmelzung zutrifft, bleiben die einzelnen Bytes erhalten. Zweitens hat Schritt 3 ein Wort mit seinem *nachgestellten Leerzeichen* verschmolzen. Für sich genommen stört das Leerzeichen kaum. Die nächste Verschmelzung kann aber auch den Anfang des folgenden Wortes anhängen. Ohne Einschränkungen erzeugt BPE in einem echten Korpus leicht Token aus mehreren Wörtern. Dieses Problem beheben wir in Kürze.
 
 <!--en:45609f10-->
-![Die ersten drei am Beispielkorpus gelernten Verschmelzungen bilden einen Baum über dem Bytealphabet. Für neuen Text nutzen wir denselben Baum: Aus „hugs“ werden zwei Token, unbekannte Fragmente bleiben als einzelne Bytes erhalten.](../img/mdl-rnn-merge-tree.svg)
+![Die ersten drei am Beispielkorpus gelernten Verschmelzungen bilden einen Baum über dem Bytealphabet. Neuer Text nutzt denselben Baum: Aus „hugs“ werden zwei Token, unbekannte Fragmente bleiben als einzelne Bytes erhalten.](../img/mdl-rnn-merge-tree.svg)
 
 <!--en:869d223f-->
 ### Implementierung
@@ -134,7 +134,7 @@ Wir lernen nun ein Vokabular mit 1024 Token direkt aus dem unnormalisierten Roht
 Wie viel kürzer wird eine Sequenz, wenn wir das Vokabular vergrößern? Die Nummerierung entspricht genau der Reihenfolge, in der die Verschmelzungen gelernt wurden. Deshalb ist jedes kleinere BPE-Vokabular ein *Präfix* eines größeren, das auf demselben Korpus trainiert wurde. Behalten wir nur Verschmelzungen mit IDs strikt unter $|\mathcal{V}|$, erhalten wir exakt denselben Tokenizer wie bei einem Trainingsabbruch bei Vokabulargröße $|\mathcal{V}|$. Mit einem einzigen Trainingslauf können wir also Vokabulargrößen von 256 bis 4096 untersuchen. Im Folgenden messen wir die Kompression in Bytes pro Token an den ersten 10 000 Zeichen der Novelle (in der Übung :exref:`ex_text-sequence-pretok-ablation` untersuchen wir Text, der beim Training unberücksichtigt blieb).
 
 <!--en:6b224def-->
-Jede Verdopplung des Vokabulars verbessert die Kompression um nahezu denselben Betrag. Die Zahl der Bytes pro Token wächst also annähernd logarithmisch mit der Vokabulargröße. Das folgt direkt aus der gierigen Verschmelzungsregel. Frühe Verschmelzungen wie `"e "`, `"th"` und `"d "` ersetzen jeweils Tausende von Paaren, die 4000. Verschmelzung nur noch eine Handvoll. Diese Kurve sollten wir allerdings nicht blind auf produktiv eingesetzte Vokabulare mit 50 000 bis 200 000 Token extrapolieren. Das obere Ende der Kurve fällt zu günstig aus, weil wir auf demselben Text messen, mit dem wir den Tokenizer trainiert haben. Ein Vokabular mit 4096 Token hat sich bereits Wörter und Wendungen eingeprägt, die für *The Time Machine* charakteristisch sind. Bei allgemeiner englischer Prosa erreichen produktiv eingesetzte Vokabulare typischerweise vier bis fünf Bytes pro Token, also rund ein Token pro Wort. Das prüfen wir weiter unten nach. Die zusätzliche Kapazität dieser Vokabulare kommt selteneren Wörtern, Quellcode und bei mehrsprachigen Vokabularen wie `o200k_base` auch anderen Sprachen zugute.
+Jede Verdopplung des Vokabulars verbessert die Kompression um nahezu denselben Betrag. Die Zahl der Bytes pro Token wächst also annähernd logarithmisch mit der Vokabulargröße. Das folgt direkt aus der gierigen Verschmelzungsregel. Frühe Verschmelzungen wie `"e "`, `"th"` und `"d "` ersetzen jeweils Tausende von Paaren, die 4000. Verschmelzung nur noch eine Handvoll. Diese Kurve sollten wir allerdings nicht blind auf produktiv eingesetzte Vokabulare mit 50 000 bis 200 000 Token extrapolieren. Das obere Ende der Kurve fällt zu günstig aus, weil wir auf demselben Text messen, mit dem wir den Tokenizer trainiert haben. Ein Vokabular mit 4096 Token hat sich bereits Wörter und Wendungen eingeprägt, die für *The Time Machine* charakteristisch sind. Bei allgemeiner englischer Prosa erreichen produktiv eingesetzte Vokabulare in der Regel vier bis fünf Bytes pro Token, also rund ein Token pro Wort. Das prüfen wir weiter unten nach. Die zusätzliche Kapazität dieser Vokabulare kommt selteneren Wörtern, Quellcode und bei mehrsprachigen Vokabularen wie `o200k_base` auch anderen Sprachen zugute.
 
 <!--en:9a635a30-->
 ### Vortokenisierung
@@ -266,7 +266,7 @@ Vom Text zu Token<br>**Zeichen und Wörter · UTF-8-Bytes · Byte-Pair-Encoding 
 [Motivation und Grundidee]{.kicker}
 
 <!--en:6c0bcf33-->
-- **Parameter für Einbettung und Ausgabe:** Jedes Token in $\mathcal{V}$ belegt eine Zeile in $\mathbf{E} \in \mathbb{R}^{|\mathcal{V}| \times d}$ und eine Spalte in $\mathbf{W}_{\textrm{hq}} \in \mathbb{R}^{h \times |\mathcal{V}|}$ ($89\%$ der Parameter unseres RNN aus §{sec_rnn}).
+- **Parameter für Einbettung und Ausgabe:** Jedes Token in $\mathcal{V}$ belegt eine Zeile in $\mathbf{E} \in \mathbb{R}^{|\mathcal{V}| \times d}$ und eine Spalte in $\mathbf{W}_{\textrm{hq}} \in \mathbb{R}^{h \times |\mathcal{V}|}$ ($89\%$ der Parameter des RNN aus §{sec_rnn}).
 
 <!--en:765544b8-->
 - **Effektiver Kontexthorizont ($T$):** Zerlegt man *The Time Machine* in Zeichen, ergeben sich $173{,}428$ Zeitschritte. Die Übereinstimmung zwischen Subjekt und Verb muss Dutzende rekurrenter Aktualisierungen überbrücken.
@@ -281,7 +281,7 @@ Vom Text zu Token<br>**Zeichen und Wörter · UTF-8-Bytes · Byte-Pair-Encoding 
 [Verarbeitung des Korpus]{.kicker}
 
 <!--en:f0ecf98e-->
-Als Korpus dient uns *The Time Machine* von H. G. Wells (rund 30 000 Wörter, 178 979 UTF-8-Bytes). Klassische Verfahren auf Zeichen- oder Wortebene normalisieren den Text stark. Unser BPE-Tokenizer auf Byteebene verarbeitet `raw_text` verlustfrei:
+Als durchgängiges Korpus dient *The Time Machine* von H. G. Wells (rund 30 000 Wörter, 178 979 UTF-8-Bytes). Klassische Verfahren auf Zeichen- oder Wortebene normalisieren den Text stark, während der BPE-Tokenizer auf Byteebene `raw_text` verlustfrei verarbeitet:
 
 <!--en:87e5f770-->
 ::: {.slide title="The Time Machine einlesen und normalisieren (Fortsetzung)"}
@@ -335,13 +335,13 @@ Die Tokenisierung auf Zeichen- und auf Wortebene markiert die beiden Extreme des
 [Der BPE-Algorithmus]{.kicker}
 
 <!--en:015fa25a-->
-- **Schrittweise gierige Kompression (Sennrich et al., 2016):** Wir beginnen mit den 256 Token für einzelne Bytes (`0..255`). In jedem Schritt zählen wir alle benachbarten Tokenpaare und verschmelzen das häufigste Paar zu einem Token mit neuer ID (`256, 257, ...`), bis das Vokabular die Größe $|\mathcal{V}|$ erreicht.
+- **Schrittweise gierige Kompression (Sennrich et al., 2016):** Ausgangspunkt sind die 256 Token für einzelne Bytes (`0..255`). In jedem Schritt werden alle benachbarten Tokenpaare gezählt und das häufigste Paar zu einem Token mit neuer ID (`256, 257, ...`) verschmolzen, bis das Vokabular die Größe $|\mathcal{V}|$ erreicht.
 
 <!--en:bb1a1b0b-->
-- **Kürzeres Korpus:** Ersetzen wir ein Paar mit der Häufigkeit $c$ überall, verkürzt sich die Trainingssequenz um $c$ Token (abzüglich Selbstüberlappungen in Folgen wie `'aaa'`).
+- **Kürzeres Korpus:** Das Ersetzen eines Paars mit der Häufigkeit $c$ an allen Positionen verkürzt die Trainingssequenz um $c$ Token (abzüglich Selbstüberlappungen in Folgen wie `'aaa'`).
 
 <!--en:6c684c8a-->
-- **Token-IDs als Verschmelzungsränge:** Da wir die IDs fortlaufend vergeben (`256, 257, ...`), hält die ganzzahlige ID eines Tokens genau fest, an welcher Stelle seine Verschmelzung gelernt wurde.
+- **Token-IDs als Verschmelzungsränge:** Durch die fortlaufende Vergabe (`256, 257, ...`) hält die ganzzahlige ID eines Tokens genau den Rang fest, an dem seine Verschmelzung gelernt wurde.
 
 <!--en:9ec3102d-->
 ::: {.slide title="Hierarchische Verschmelzungsbäume und Rückgriff auf Bytes"}
@@ -368,7 +368,7 @@ Spätere Verschmelzungen verbinden Token aus früheren Verschmelzungen (`'h'` + 
 Training und Kodierung mit BPE verwenden dieselbe Grundoperation `_merge(ids, pair, new_id)`:
 
 <!--en:42fa0a88-->
-- **Von links nach rechts ohne Überlappung:** Gilt `(ids[i], ids[i + 1]) == pair`, hängen wir `new_id` an und rücken mit `i += 2` weiter. In `[a, a, a]` ergibt die Verschmelzung von `(a, a)` somit `[aa, a]`. Die Paare überlappen sich nicht.
+- **Von links nach rechts ohne Überlappung:** Gilt `(ids[i], ids[i + 1]) == pair`, wird `new_id` angehängt und der Index mit `i += 2` weitergerückt. In `[a, a, a]` ergibt die Verschmelzung von `(a, a)` somit `[aa, a]` ohne Überlappung.
 
 <!--en:1b4a0f4f-->
 - **Zustand in `BPETokenizer`:** `self.vocab` ordnet jeder ID im Bereich `0..vocab_size-1` die ursprüngliche Folge vom Typ `bytes` zu (`vocab[new_id] = vocab[pair[0]] + vocab[pair[1]]`). Das Wörterbuch `self.merges` speichert die Zuordnung `(id_a, id_b) -> new_id`.
@@ -380,10 +380,10 @@ Training und Kodierung mit BPE verwenden dieselbe Grundoperation `_merge(ids, pa
 [Eigene Implementierung]{.kicker}
 
 <!--en:fb8b38f2-->
-Um `vocab_size - 256` Verschmelzungen zu lernen, zählen wir die verschiedenen Textstücke nach der Vortokenisierung einmal mit `collections.Counter`. Jedes benachbarte Paar in einem Textstück gewichten wir mit der Häufigkeit `w` dieses Textstücks im Korpus:
+Um `vocab_size - 256` Verschmelzungen zu lernen, zählt `collections.Counter` die verschiedenen Textstücke nach der Vortokenisierung einmal. Jedes benachbarte Paar in einem Textstück wird mit der Korpushäufigkeit `w` dieses Textstücks gewichtet:
 
 <!--en:f9185cbd-->
-**Warum identische Textstücke nur einmal speichern?** Nach der Vortokenisierung mit einem regulären Ausdruck kommt ein häufiges Wort wie `" the"` Tausende Male als eigenes Textstück vor. Gewichten wir die Paarhäufigkeiten mit der Häufigkeit `w` des Textstücks, verarbeiten wir `" the"` pro Iteration nur einmal statt Tausende Male.
+**Warum identische Textstücke nur einmal speichern?** Nach der Vortokenisierung mit einem regulären Ausdruck kommt ein häufiges Wort wie `" the"` Tausende Male als eigenes Textstück vor. Durch die Gewichtung der Paarhäufigkeiten mit `w` wird `" the"` pro Iteration nur einmal statt Tausende Male verarbeitet.
 
 <!--en:be5e8c60-->
 ::: {.slide title="Neuen Text in der Rangfolge der Verschmelzungen kodieren"}
@@ -431,10 +431,10 @@ Ein BPE-Vokabular mit 1024 Token ($1024 - 256 = 768$ Verschmelzungen), direkt au
 [Kompression und Vokabulargröße]{.kicker}
 
 <!--en:e577d933-->
-BPE vergibt die IDs fortlaufend in der Reihenfolge des Trainings. Behalten wir aus einem Lauf mit 4096 Token nur die Verschmelzungen mit ID $< |\mathcal{V}|$, erhalten wir exakt den Tokenizer der Größe $|\mathcal{V}|$:
+BPE vergibt die IDs fortlaufend in der Reihenfolge des Trainings. Behält man aus einem Lauf mit 4096 Token nur die Verschmelzungen mit ID $< |\mathcal{V}|$, entsteht exakt der Tokenizer der Größe $|\mathcal{V}|$:
 
 <!--en:b73e8d96-->
-- **Kompressionsgewinn bei Verdopplung:** Tragen wir die Zahl der UTF-8-Bytes pro Token gegen $\log |\mathcal{V}|$ für den Bereich $256 \to 4{,}096$ auf, ergibt sich fast eine Gerade. Jede Verdopplung von $|\mathcal{V}|$ bringt etwa $0.7$–$1$ Byte mehr pro Token.
+- **Logarithmischer Gewinn pro Verdopplung:** Trägt man die Zahl der UTF-8-Bytes pro Token gegen $\log |\mathcal{V}|$ im Bereich $256 \to 4{,}096$ auf, ergibt sich fast eine Gerade: Jede Verdopplung von $|\mathcal{V}|$ bringt etwa $0.7$–$1$ Byte mehr pro Token.
 
 <!--en:afddaa28-->
 - **Sinkende Häufigkeiten:** Verschmelzung 256 fasst Tausende Vorkommen von `b'e '` zusammen, Verschmelzung 4095 nur noch eine Handvoll.
@@ -446,10 +446,10 @@ BPE vergibt die IDs fortlaufend in der Reihenfolge des Trainings. Behalten wir a
 ::: {.slide title="Warum unbeschränktes BPE Wortgrenzen überschreitet"}
 
 <!--en:46fc583e-->
-[Warum wir vortokenisieren]{.kicker}
+[Motivation der Vortokenisierung]{.kicker}
 
 <!--en:17deb797-->
-Ohne Beschränkung auf Wortgrenzen reichen 78 der 768 gelernten Verschmelzungen in unserem Vokabular mit 1024 Token über ein Leerzeichen zwischen Wörtern hinweg:
+Ohne Beschränkung auf Wortgrenzen reichen 78 der 768 gelernten Verschmelzungen im Vokabular mit 1024 Token über ein Leerzeichen zwischen Wörtern hinweg:
 
 <!--en:d8434300-->
 - **Warum Token aus mehreren Wörtern die Generalisierung erschweren:** Die Einträge für `'of the '`, `'in the '` und `'to the '` stehen nicht für Inhaltswörter zur Verfügung. Je nach Folgewort verteilt sich `"of"` auf Dutzende verschiedener Token-IDs.
@@ -458,7 +458,7 @@ Ohne Beschränkung auf Wortgrenzen reichen 78 der 768 gelernten Verschmelzungen 
 ::: {.slide title="Warum unbeschränktes BPE Wortgrenzen überschreitet (Fortsetzung)"}
 
 <!--en:46fc583e-2-->
-[Warum wir vortokenisieren]{.kicker}
+[Motivation der Vortokenisierung]{.kicker}
 
 <!--en:ab94b41d-->
 - **Der reguläre Ausdruck von GPT-2 mit 5 Zweigen (`GPT2_PATTERN`):** Er trennt Kontraktionsendungen ab (`'s`, `'ve`, `'ll`), bindet jedes **vorangestellte Leerzeichen** an die folgende Buchstabenfolge (` ?\p{L}+`) oder Ziffernfolge (` ?\p{N}+`) und isoliert Satzzeichen (` ?[^\s\p{L}\p{N}]+`). BPE darf nur *innerhalb* jedes Textstücks verschmelzen.
@@ -470,7 +470,7 @@ Ohne Beschränkung auf Wortgrenzen reichen 78 der 768 gelernten Verschmelzungen 
 [Ergebnisse mit Vortokenisierung]{.kicker}
 
 <!--en:6abd8e1e-->
-Übergeben wir `pattern=BPETokenizer.GPT2_PATTERN`, verschwinden alle Verbindungen über Wortgrenzen hinweg. Die frei gewordenen Vokabulareinträge stehen für ganze Wörter mit vorangestelltem Leerzeichen zur Verfügung:
+Mit `pattern=BPETokenizer.GPT2_PATTERN` entfallen alle Verbindungen über Wortgrenzen hinweg. Die frei gewordenen Vokabulareinträge stehen für vollständige Wörter mit vorangestelltem Leerzeichen bereit:
 
 <!--en:d6fbb701-->
 - **Keine Token über Wortgrenzen hinweg:** Die Zahl der grenzüberschreitenden Token sinkt (`len(crossers)`: $78 \to 0$). An die Stelle dieser Token treten ganze Wörter wie `' Traveller'`, `' Machine'` und `' Morlocks'`.
@@ -500,10 +500,10 @@ Ohne Beschränkung auf Wortgrenzen reichen 78 der 768 gelernten Verschmelzungen 
 Produktiv eingesetzte BPE-Tokenizer auf Byteebene (GPT-2/3/4, Llama 3) speichern keine neuronalen Gewichte. Es genügen ein Wörterbuch mit der Zuordnung Bytefolge $\to$ Rang, der reguläre Ausdruck für die Vortokenisierung und die Zuordnung der Sondertoken:
 
 <!--en:f9b081ab-->
-- **Stabile Häufigkeiten im Englischen:** Die ersten vier Verschmelzungen von GPT-2 aus 40 GB WebText (`b' t'`, `b' a'`, `b'he'`, `b'in'` mit den Rängen `256..259`) sind **identisch** mit den ersten vier, die unser Tokenizer aus einer einzigen Novelle von 1895 gelernt hat.
+- **Stabile Häufigkeiten im Englischen:** Die ersten vier Verschmelzungen von GPT-2 aus 40 GB WebText (`b' t'`, `b' a'`, `b'he'`, `b'in'` mit den Rängen `256..259`) sind **identisch** mit den ersten vier gelernten Verschmelzungen aus einer einzigen Novelle von 1895.
 
 <!--en:c10788fa-->
-- **Exakte Übereinstimmung:** Laden wir die 50 257 Vokabulareinträge von GPT-2 mit `BPETokenizer.from_tiktoken('gpt2')`, erhalten wir für Prosa, Dezimalzahlen, diakritische Zeichen, Währungssymbole und Emojis Token für Token dasselbe Ergebnis wie `tiktoken`.
+- **Exakte Übereinstimmung:** Das Laden der 50 257 Ränge von GPT-2 mit `BPETokenizer.from_tiktoken('gpt2')` liefert für Prosa, Dezimalzahlen, diakritische Zeichen, Währungssymbole und Emojis Token für Token dasselbe Ergebnis wie `tiktoken`.
 
 <!--en:4de4ee11-->
 ::: {.slide title="Kompressionsraten von spezialisierten und allgemeinen Tokenizern"}
@@ -512,10 +512,10 @@ Produktiv eingesetzte BPE-Tokenizer auf Byteebene (GPT-2/3/4, Llama 3) speichern
 [Fertilität im Vergleich zwischen Tokenizern und Sprachen]{.kicker}
 
 <!--en:5769150b-->
-Wir vergleichen unseren Novellen-Tokenizer mit 1024 Token mit den Vokabularen von OpenAI, `gpt2` mit rund 50 000 und `o200k_base` (GPT-4o) mit rund 200 000 Token. So sehen wir, wie gut die Kompression im eigenen Anwendungsgebiet ausfällt und wie sich die **Fertilität** (Token pro Wort) je nach Sprache unterscheidet:
+Der Vergleich des Novellen-Tokenizers (1024 Token) mit den OpenAI-Vokabularen `gpt2` (rund 50 000 Token) und `o200k_base` (GPT-4o, rund 200 000 Token) zeigt die Kompression im Zielgebiet und die sprachabhängige **Fertilität** (Token pro Wort):
 
 <!--en:c1a4e08a-->
-- **Domänenanpassung:** Unser spezialisiertes BPE mit rund 1000 Token erreicht $2.72$ Bytes pro Token. Das sind rund zwei Drittel der Kompressionsrate der um die Faktoren $50\times$ und $200\times$ größeren Vokabulare ($4.06$ bzw. $4.20$ Bytes pro Token).
+- **Domänenanpassung:** Das auf die Novelle trainierte BPE mit 1024 Token erreicht $2.72$ Bytes pro Token – rund zwei Drittel der Kompressionsrate der um die Faktoren $50\times$ und $200\times$ größeren Vokabulare ($4.06$ bzw. $4.20$ Bytes pro Token).
 
 <!--en:69eb5960-->
 - **Preis hoher Fertilität:** Mit dem auf Englisch ausgerichteten Tokenizer `gpt2` benötigt Griechisch **$7.33$ Token pro Wort**, Englisch nur $1.14$. In ein festes Kontextfenster passt damit um den Faktor $6.4\times$ weniger Text, und die Inferenzkosten steigen um den Faktor $6.4\times$. Das mehrsprachige Vokabular `o200k_base` senkt die griechische Fertilität auf $1.89$.
@@ -539,7 +539,7 @@ Zwei bekannte Eigenheiten moderner großer Sprachmodelle lassen sich direkt auf 
 ::: {.slide title="Verständnisfragen zu BPE-Rängen, regulären Ausdrücken und Fertilität"}
 
 <!--en:929b7671-->
-[Prüfen Sie Ihr Verständnis]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:1d1aa995-->
 Wie funktionieren die BPE-Kodierung und die Vortokenisierung in der Praxis?
@@ -569,7 +569,7 @@ Wie funktionieren die BPE-Kodierung und die Vortokenisierung in der Praxis?
 ::: {.slide title="Tokenisierungsverfahren im Vergleich"}
 
 <!--en:408fcbdb-->
-[Ergebnisse des Abschnitts]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:6eb2bee8-->
 | Tokenisierung | Grundalphabet | Vokabulargröße $|\mathcal{V}|$ (*Time Machine*) | Sequenzlänge $T$ | Verhalten außerhalb des Vokabulars (OOV) | Zielkonflikt beim Modellentwurf |
@@ -587,7 +587,7 @@ Wie funktionieren die BPE-Kodierung und die Vortokenisierung in der Praxis?
 ::: {.slide title="Tokenisierungsverfahren im Vergleich (Fortsetzung)"}
 
 <!--en:408fcbdb-2-->
-[Ergebnisse des Abschnitts]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:6eb2bee8-2-->
 | Tokenisierung | Grundalphabet | Vokabulargröße $|\mathcal{V}|$ (*Time Machine*) | Sequenzlänge $T$ | Verhalten außerhalb des Vokabulars (OOV) | Zielkonflikt beim Modellentwurf |

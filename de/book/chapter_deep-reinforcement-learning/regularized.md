@@ -56,7 +56,7 @@ Die Codezelle bestimmt mit der Methode der kleinsten Quadrate das Potential, des
 Ziehen wir den Potentialterm ab, bleibt ein RMS-Fehler von $0.03$. Bis auf die Belohnungsgestaltung ist die Schätzung also dort gut, wo Daten vorliegen. Das Potential steigt von etwa $0.8$ am Start auf etwa $0.9$ neben dem Ziel. An den Gefahrenfeldern, die kein Paar aus `core` berührt, bleibt es unbestimmt. Ein solches Potential zieht etwa $0.9$ von der Belohnung für den Zug ins Ziel ab und etwa $(1 - \gamma) \times 0.8 = 0.04$ von der Belohnung für jeden anderen Zug. Genau das zeigen die ausgegebenen Belohnungen: Der letzte Zug bringt $0.09$ statt $1$, und ein gewöhnlicher Zug kostet $0.08$ statt $0.04$. Beide Belohnungsfunktionen ordnen jedes Paar von Trajektorien aus Zustand $0$ gleich ein. Die geschätzte Funktion hat die kleineren Gewichte. Nach dieser Schätzung mit Belohnungen nahe null sind Züge in den Gefahrenstreifen günstiger als ein gewöhnlicher Zug.
 
 <!--en:c2b6e132-->
-Bei Sprachmodellen gilt dieselbe Invarianz. Dort vergleichen wir zwei Antworten $y$ und $y'$ auf denselben Prompt $x$. Die Belohnung $r(x, y) + f(x)$ sagt für jede beliebige Funktion $f$ des Prompts sämtliche Vergleiche genauso vorher wie $r(x, y)$. Eine gelernte Belohnung ist also nur relativ zum jeweiligen Prompt bestimmt (Übung :exref:`ex_regularized-identifiability`). Auf Strategiegradientenverfahren hat das keinen Einfluss. Ziehen wir eine Funktion des Prompts von der Belohnung ab, verwenden wir damit eine Baseline, die den erwarteten Gradienten unverändert lässt (:numref:`sec_baselines`). Der Gruppenmittelwert bei GRPO ist eine solche Baseline, enthält allerdings auch die Belohnung der jeweiligen Antwort selbst. Wie der genannte Abschnitt zeigt, skaliert das den erwarteten Aktualisierungsschritt um den Faktor $(K-1)/K$ bei Gruppen von $K$ Antworten.
+Bei Sprachmodellen gilt dieselbe Invarianz. Dort vergleichen wir zwei Antworten $y$ und $y'$ auf denselben Prompt $x$. Die Belohnung $r(x, y) + f(x)$ sagt für jede beliebige Funktion $f$ des Prompts sämtliche Vergleiche genauso vorher wie $r(x, y)$. Eine gelernte Belohnung ist also nur relativ zum jeweiligen Prompt bestimmt (Übung :exref:`ex_regularized-identifiability`). Auf Policy-Gradient-Verfahren hat das keinen Einfluss. Ziehen wir eine Funktion des Prompts von der Belohnung ab, verwenden wir damit eine Baseline, die den erwarteten Gradienten unverändert lässt (:numref:`sec_baselines`). Der Gruppenmittelwert bei GRPO ist eine solche Baseline, enthält allerdings auch die Belohnung der jeweiligen Antwort selbst. Wie der genannte Abschnitt zeigt, skaliert das den erwarteten Aktualisierungsschritt um den Faktor $(K-1)/K$ bei Gruppen von $K$ Antworten.
 
 <!--en:ab13107e-->
 ## Optimierung einer geschätzten Belohnung
@@ -209,7 +209,7 @@ Jeder Punkt im Diagramm ist ein exaktes Optimum der Zielfunktion mit Strafterm. 
 Der wahre Ertrag verhält sich anders. Vom Referenzwert $-0.12$ steigt er auf $+0.53$ bei $3.7$ Nat, nahe am wahren Optimum von $+0.59$. Dann fällt er auf $-1.83$, während sich die Strategie auf den Gefahrenstreifen konzentriert. Eine mäßige Optimierung der geschätzten Belohnung verbessert den wahren Ertrag. Eine stärkere Optimierung nutzt die Züge aus, die in den Daten nie erfasst wurden. Bei $24$ Präferenzdatensätzen liegt der Höchstwert zwischen etwa $+0.5$ und dem Optimum $+0.59$ und wird bei wenigen Nat erreicht. In $21$ Fällen fällt der wahre Ertrag danach. Bei den übrigen drei Datensätzen fällt er im untersuchten Bereich nicht. In einem Fall ist das geschätzte Optimum das wahre. In zwei Fällen sind die geschätzten Werte des sicheren und des gefährlichen Wegs fast gleich. Daher behält die optimale Strategie mit Strafterm bis hinunter zu $\beta = 10^{-2.5}$ den sicheren Weg bei. Wie weit der Höchstwert von der Referenz entfernt liegt und wie tief der Ertrag danach fällt, hängt von den Kosten der Gefahr ab und davon, wie gut die Vergleiche sie erfassen. :citet:`Gao.Schulman.Hilton.2023` beobachteten denselben Anstieg und Abfall bei Sprachmodellen. Sie optimierten die Modelle anhand eines gelernten Belohnungsmodells und bewerteten sie mit einem dafür zurückgehaltenen Belohnungsmodell.
 
 <!--en:3436b4dd-->
-Der Optimierer kann den Höchstwert des wahren Ertrags nicht erkennen. Er sieht nur die geschätzte Kurve, und diese steigt monoton. In der Praxis wählen wir $\beta$ daher anhand einer Bewertung, die vom Belohnungsmodell für das Training unabhängig ist. Dazu eignen sich zurückgehaltene Vergleiche, menschliche Urteile oder ein Prüfprogramm. Bei gleichverteilter Referenz wird derselbe Strafterm zum Entropiebonus. In :numref:`sec_sac` entwickeln wir dafür ein Off-Policy-Akteur-Kritiker-Verfahren, das die Belohnung mit Entropiebonus für kontinuierliche Aktionen maximiert. Sein Kritiker bewertet die eigene Strategie anhand der Belohnung mit Entropiebonus, anstatt das Log-Sum-Exp-Backup zu iterieren. Nach der Identität im Beweis der Proposition stimmen beide Werte überein, wenn die Strategie die umgewichtete Referenz ist. In :numref:`sec_rl_sequences` wenden wir die geschlossene Form :eqref:`eq_kl_optimum` auf die Aufgabe mit Prüfprogramm aus :numref:`chap_reinforcement_learning` an. Sie sagt voraus, ab welchem $\beta$ sich eine Ausweichantwort nicht mehr lohnt. Alle bisherigen Verfahren haben aus neuen Samples der aktuellen Strategie oder anhand eines bekannten Modells gelernt. In :numref:`sec_dqn` untersuchen wir, ob ein Netz Aktionswerte aus gespeicherten Übergängen beliebiger Strategien lernen kann, wie es die Q-Tabelle in :numref:`sec_qlearning` tat.
+Der Optimierer kann den Höchstwert des wahren Ertrags nicht erkennen. Er sieht nur die geschätzte Kurve, und diese steigt monoton. In der Praxis wählen wir $\beta$ daher anhand einer Bewertung, die vom Belohnungsmodell für das Training unabhängig ist. Dazu eignen sich zurückgehaltene Vergleiche, menschliche Urteile oder ein Prüfprogramm. Bei gleichverteilter Referenz wird derselbe Strafterm zum Entropiebonus. In :numref:`sec_sac` entwickeln wir dafür ein Off-Policy-Verfahren mit Akteur und Kritiker, das die Belohnung mit Entropiebonus für kontinuierliche Aktionen maximiert. Sein Kritiker bewertet die eigene Strategie anhand der Belohnung mit Entropiebonus, anstatt das Log-Sum-Exp-Backup zu iterieren. Nach der Identität im Beweis der Proposition stimmen beide Werte überein, wenn die Strategie die umgewichtete Referenz ist. In :numref:`sec_rl_sequences` wenden wir die geschlossene Form :eqref:`eq_kl_optimum` auf die Aufgabe mit Prüfprogramm aus :numref:`chap_reinforcement_learning` an. Sie sagt voraus, ab welchem $\beta$ sich eine Ausweichantwort nicht mehr lohnt. Alle bisherigen Verfahren haben aus neuen Samples der aktuellen Strategie oder anhand eines bekannten Modells gelernt. In :numref:`sec_dqn` untersuchen wir, ob ein Netz Aktionswerte aus gespeicherten Übergängen beliebiger Strategien lernen kann, wie es die Q-Tabelle in :numref:`sec_qlearning` tat.
 
 <!--en:30ac03ff-->
 ## Zusammenfassung
@@ -489,7 +489,7 @@ Da $m_\beta(Q) = \beta \log \sum_a \pi_{\textrm{ref}}(a) e^{Q(a)/\beta}$ monoton
 ::: {.slide title="Verständnisfragen zu Belohnungsgestaltung, Schwellenwerten und Best-of-N"}
 
 <!--en:929b7671-->
-[Verständnisfragen]{.kicker}
+[Verständnis prüfen]{.kicker}
 
 <!--en:d1855d6f-->
 Drei Fragen mithilfe der Theorie aus diesem Abschnitt beantworten:
@@ -513,13 +513,13 @@ Drei Fragen mithilfe der Theorie aus diesem Abschnitt beantworten:
 2. Für das umgewichtete Chancenverhältnis gilt $e^{-4} e^{1/\beta} < 1 \iff 1/\beta < 4 \iff \mathbf{\beta > 0.25}$.
 
 <!--en:4c3f9ad7-->
-3. Der geschätzte Ertrag $\hat{J}(\pi_\beta)$ steigt nachweislich monoton, wenn $\beta$ sinkt. Um den wahren Höchstwert zu erkennen, brauchen wir eine unabhängige, vom Training getrennte Bewertung oder ein Prüfprogramm.
+3. Der geschätzte Ertrag $\hat{J}(\pi_\beta)$ steigt nachweislich monoton, wenn $\beta$ sinkt. Das Erkennen des wahren Höchstwerts erfordert eine unabhängige, vom Training getrennte Bewertung oder ein Prüfprogramm.
 
 <!--en:a33515aa-->
 ::: {.slide title="Zusammenfassung: KL-Regularisierung und Optimierung anhand von Präferenzen"}
 
 <!--en:c5a222f8-->
-[Wesentliche Ergebnisse]{.kicker}
+[Das Wichtigste in Kürze]{.kicker}
 
 <!--en:262c078a-->
 | Konzept / Bestandteil | Mathematische Form | Aufgabe und Verhalten in der Praxis |

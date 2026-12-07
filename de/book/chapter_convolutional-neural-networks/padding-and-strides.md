@@ -207,7 +207,7 @@ Padding, Stride und Dilatation<br>**Randbehandlung · räumliches Downsampling �
 - **Randverlust $\to$ Padding ($p$):** Zehn $5 \times 5$-Schichten ohne Padding verkleinern ein Bild von $240 \times 240$ auf $200 \times 200$ Pixel (30% Flächenverlust). Padding mit $p = (k-1)/2$ erhält die Auflösung.
 
 <!--en:70fb56da-->
-- **Langsames lineares Wachstum des rezeptiven Feldes $\to$ Stride ($s$):** Bei Stride 1 brauchen wir für $3 \times 3$-Faltungen $>110$ Schichten, um $224 \times 224$ Pixel zu erfassen. Mit Stride $s > 1$ wächst die Reichweite geometrisch.
+- **Langsames lineares Wachstum des rezeptiven Feldes $\to$ Stride ($s$):** Bei Stride 1 benötigen $3 \times 3$-Faltungen $>110$ Schichten, um $224 \times 224$ Pixel zu erfassen. Mit Stride $s > 1$ wächst die Reichweite geometrisch.
 
 <!--en:bc39ba1f-->
 - **Kontext bei voller Auflösung $\to$ Dilatation ($d$):** Die Abtastpunkte des Faltungskerns liegen $d$ Pixel auseinander. Die Parameteranzahl bleibt gleich.
@@ -225,7 +225,7 @@ Schon in einer einzigen $k \times k$-Schicht ohne Padding liegen Pixel nahe am B
 - **Inneres und Ecken:** Jedes innere Pixel im Abstand $\ge k-1$ vom Rand liegt in $k^2$ Fenstern ($25$ Fenster bei einem $5 \times 5$-Faltungskern), ein Randpixel in höchstens $k$ Fenstern und ein Eckpixel in **nur 1 Fenster**.
 
 <!--en:6d4d3d27-->
-- **Zunehmendes Übergewicht der Bildmitte:** Über mehrere Schichten hinweg nimmt das Gewicht der Information nahe dem Bildrand bei Faltungen ohne Padding exponentiell ab.
+- **Zunehmende Verzerrung zugunsten der Bildmitte:** Über mehrere Schichten hinweg nimmt das Gewicht der Information nahe dem Bildrand bei Faltungen ohne Padding exponentiell ab.
 
 <!--en:f3365d64-->
 ::: {.slide title="Zero-Padding erhält Bildränder und Ausgabegröße"}
@@ -234,10 +234,10 @@ Schon in einer einzigen $k \times k$-Schicht ohne Padding liegen Pixel nahe am B
 [Symmetrisches Padding pro Seite]{.kicker}
 
 <!--en:117a0d0a-->
-Ergänzen wir oben und unten je $p_\textrm{h}$ Zeilen aus Nullen und links und rechts je $p_\textrm{w}$ Spalten aus Nullen, wächst das effektive Eingabegitter auf $(n_\textrm{h} + 2p_\textrm{h}) \times (n_\textrm{w} + 2p_\textrm{w})$.
+Je $p_\textrm{h}$ zusätzliche Zeilen aus Nullen oben und unten sowie je $p_\textrm{w}$ Spalten aus Nullen links und rechts vergrößern das effektive Eingabegitter auf $(n_\textrm{h} + 2p_\textrm{h}) \times (n_\textrm{w} + 2p_\textrm{w})$:
 
 <!--en:977dd02e-->
-- **Formerhaltendes Padding („same“):** Mit $p_\textrm{h} = (k_\textrm{h}-1)/2$ und $p_\textrm{w} = (k_\textrm{w}-1)/2$ gleichen wir die Verkleinerung um $k - 1$ aus. Die Ausgabe hat dann die Form $n_\textrm{h} \times n_\textrm{w}$.
+- **Formerhaltendes Padding („same“):** $p_\textrm{h} = (k_\textrm{h}-1)/2$ und $p_\textrm{w} = (k_\textrm{w}-1)/2$ gleichen die Verkleinerung um $k - 1$ aus, sodass die Ausgabe die Form $n_\textrm{h} \times n_\textrm{w}$ behält.
 
 <!--en:5646658d-->
 - **Beispiel ($3 \times 3$-Eingabe, $p=1$, $2 \times 2$-Faltungskern):** Durch Padding wächst die Eingabe ($3 \times 3 \to 5 \times 5$). Die Ausgabe hat dann die Form $4 \times 4$ statt $2 \times 2$.
@@ -249,7 +249,7 @@ Ergänzen wir oben und unten je $p_\textrm{h}$ Zeilen aus Nullen und links und r
 [Ausrichtung der Gitter bei symmetrischem Padding]{.kicker}
 
 <!--en:7b285dec-->
-- **Ungerades $k \in \{1, 3, 5, 7\}$:** $k - 1$ ist gerade. Mit $p = (k-1)/2$ ergänzen wir beide Seiten gleichmäßig und zentrieren jedes Fenster auf dem zugehörigen Eingabepixel $(i, j)$.
+- **Ungerades $k \in \{1, 3, 5, 7\}$:** $k - 1$ ist gerade. Mit $p = (k-1)/2$ erhalten beide Seiten gleich viel Padding, und jedes Fenster ist auf dem zugehörigen Eingabepixel $(i, j)$ zentriert.
 
 <!--en:6e568516-->
 - **Schwierigkeit bei geradem $k$:** $k - 1$ ist ungerade. Das erzwingt asymmetrisches Padding ($p_{\textrm{left}} \ne p_{\textrm{right}}$) und verschiebt die Koordinaten zwischen den Schichten um ein halbes Pixel.
@@ -261,7 +261,7 @@ Ergänzen wir oben und unten je $p_\textrm{h}$ Zeilen aus Nullen und links und r
 [Hilfsfunktion für Batch- und Kanalachse]{.kicker}
 
 <!--en:62ed7b52-->
-Die eingebauten 2D-Faltungsschichten erwarten 4D-Tensoren mit Batch- und Kanalachse. Unsere Hilfsfunktion `comp_conv2d` ergänzt eine 2D-Matrix der Form $(H, W)$ um eine Batch- und eine Kanalachse der Länge eins und gibt die räumliche Ausgabe als 2D-Matrix zurück.
+Die eingebauten 2D-Faltungsschichten erwarten 4D-Tensoren mit Batch- und Kanalachse. Die Hilfsfunktion `comp_conv2d` ergänzt eine 2D-Matrix der Form $(H, W)$ um eine Batch- und eine Kanalachse der Länge eins und gibt die räumliche Ausgabe als 2D-Matrix zurück:
 
 <!--en:ced56228-->
 ::: {.slide title="Wie Zero-Padding einen dunklen Rahmen erzeugt"}
@@ -282,7 +282,7 @@ Die eingebauten 2D-Faltungsschichten erwarten 4D-Tensoren mit Batch- und Kanalac
 [Verschiebung des Fensters um s > 1 Pixel pro Schritt]{.kicker}
 
 <!--en:b707d505-->
-Bei $s = 1$ werten wir den Faltungskern an jedem Pixel aus. Mit vertikalem Stride $s_\textrm{h}$ und horizontalem Stride $s_\textrm{w}$ verschieben wir das Fenster pro Schritt um $s_\textrm{h}$ Zeilen und $s_\textrm{w}$ Spalten.
+Statt den Faltungskern an jedem Pixel auszuwerten ($s = 1$), verschieben ein vertikaler Stride $s_\textrm{h}$ und ein horizontaler Stride $s_\textrm{w}$ das Fenster pro Schritt um $s_\textrm{h}$ Zeilen und $s_\textrm{w}$ Spalten:
 
 <!--en:1a429866-->
 - **Beispiel ($s_\textrm{h} = 3$, $s_\textrm{w} = 2$ bei einer $3 \times 3$-Eingabe mit Padding):**
@@ -291,7 +291,7 @@ Bei $s = 1$ werten wir den Faltungskern an jedem Pixel aus. Mit vertikalem Strid
   - Um 3 Zeilen nach unten verschoben (orange): $0\cdot 0 + 6\cdot 1 + 0\cdot 2 + 0\cdot 3 = 6$.
 
 <!--en:e66b8254-->
-- **Rechenersparnis:** Werten wir nur jede $s$-te Zeile und Spalte aus, sinkt die Zahl der Ausgabeaktivierungen und Multiplikationsadditionen um den Faktor $s_\textrm{h} s_\textrm{w}$.
+- **Rechenersparnis:** Die Auswertung nur jeder $s$-ten Zeile und Spalte senkt die Zahl der Ausgabeaktivierungen und Multiplikationsadditionen um den Faktor $s_\textrm{h} s_\textrm{w}$.
 
 <!--en:9dd2c78f-->
 ::: {.slide title="Ausgabeform bei Faltungen mit Stride herleiten"}
@@ -349,7 +349,7 @@ Manche Aufgaben erfordern ein großes rezeptives Feld *ohne* Verlust an räumlic
 [Einsetzen der effektiven Kerngröße k' = d(k - 1) + 1]{.kicker}
 
 <!--en:e0579832-->
-Ersetzen wir $k$ durch $k' = d(k - 1) + 1$ in der Formel für die Ausgabeform bei einer Faltung mit Stride, erhalten wir eine allgemeine Gleichung für jede Faltungsschicht entlang einer Achse:
+Wird $k$ durch $k' = d(k - 1) + 1$ in der Formel für die Ausgabeform bei Faltungen mit Stride ersetzt, ergibt sich eine allgemeine Gleichung für jede Faltungsschicht entlang einer Achse:
 
 <!--en:fc33cfa0-->
 - **Plausibilitätsprüfung:** Bei einer $8 \times 8$-Eingabe ohne Padding ($p=0, s=1$) hat ein $3 \times 3$-Faltungskern mit Dilatation $d=2$ die effektive Größe $k' = 5$. Er liefert genau dieselbe $4 \times 4$-Ausgabeform wie ein dichter $5 \times 5$-Faltungskern.
@@ -361,7 +361,7 @@ Ersetzen wir $k$ durch $k' = d(k - 1) + 1$ in der Formel für die Ausgabeform be
 [Reichweite und Dichte bei Strides (2, 2, 1) und Dilatationsraten (1, 2, 4)]{.kicker}
 
 <!--en:d81317fb-->
-Ersetzen wir $k_i - 1$ durch $k'_i - 1 = d_i(k_i - 1)$ in der Formel für das rezeptive Feld, sehen wir, wie sich eine Verdopplung der Dilatationsraten gemäß $d_i = 2^{i-1}$ bei Stride 1 auswirkt. Das rezeptive Feld wächst **exponentiell** ($r = 2^{L+1} - 1$ für $3 \times 3$-Faltungskerne).
+Wird $k_i - 1$ durch $k'_i - 1 = d_i(k_i - 1)$ in der Formel für das rezeptive Feld ersetzt, führt eine Verdopplung der Dilatationsraten gemäß $d_i = 2^{i-1}$ bei Stride 1 zu einem **exponentiellen** Wachstum des rezeptiven Feldes ($r = 2^{L+1} - 1$ für $3 \times 3$-Faltungskerne):
 
 <!--en:3e852a96-->
 - **(a) Stapel mit Stride ($s = 2, 2, 1$, $d = 1, 1, 1$):** Erfasst $r = 1 + 2 + 4 + 8 = 15$ Eingabepixel. Die Unterabtastung behält pro Achse nur jede vierte Position bei (in 2D $16\times$ weniger Rechenaufwand).
@@ -382,7 +382,7 @@ Ersetzen wir $k_i - 1$ durch $k'_i - 1 = d_i(k_i - 1)$ in der Formel für das re
 - **Blind für feine Strukturen:** Kleine Objekte zwischen den Gitterlinien im Abstand von $4$ Pixeln erfasst keines der Gewichte.
 
 <!--en:b7405c20-->
-- **Abhilfe durch exponentielles Wachstum:** Verdoppeln wir die Rate nach dem Schema $d = (1, 2, 4, 8)$, schließen sich alle Lücken. Die Abdeckung beträgt $100\%$ ($r = 31$).
+- **Abhilfe durch exponentielles Wachstum:** Eine Verdopplung der Rate nach dem Schema $d = (1, 2, 4, 8)$ schließt alle Lücken und erreicht $100\%$ dichte Abdeckung ($r = 31$).
 
 <!--en:8c9c2da1-->
 ::: {.slide title="Verständnisfragen zu Ausgabeformen und rezeptiven Feldern"}
@@ -430,4 +430,4 @@ Ersetzen wir $k_i - 1$ durch $k'_i - 1 = d_i(k_i - 1)$ in der Formel für das re
 | **Allgemeine Formel** | $\lfloor (n + 2p - d(k-1) - 1)/s \rfloor + 1$ | $1 + \sum_{i=1}^L d_i(k_i - 1)\prod_{j<i} s_j$ | Gilt für alle Faltungs- und Pooling-Schichten in 1D, 2D und 3D |
 
 <!--en:5ec9d0bc-->
-**Ausblick (§{sec_channels}):** Wir erweitern Faltungen von einkanaligen 2D-Gittern auf 3D-Stapel mit Eingabe- und Ausgabekanälen, berücksichtigen den mit $c_\textrm{i} c_\textrm{o}$ skalierenden Rechen- und Speicheraufwand und bauen $1 \times 1$-Flaschenhalsschichten.
+**Ausblick (§{sec_channels}):** Erweiterung der Faltung von einkanaligen 2D-Gittern auf 3D-Stapel mit Eingabe- und Ausgabekanälen, Analyse des mit $c_\textrm{i} c_\textrm{o}$ wachsenden Rechen- und Speicheraufwands und Aufbau von $1 \times 1$-Flaschenhalsschichten.
