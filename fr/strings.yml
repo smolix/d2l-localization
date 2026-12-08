@@ -233,6 +233,7 @@ notebooks.cpu_note_pytorch: |2+
 
 
 
+
 notebooks.cpu_note_mxnet: |2+
   Sur Mac avec puce Apple Silicon, utilisez `pylock.cpu-macos.toml` au lieu de `pylock.cpu.toml`.
 

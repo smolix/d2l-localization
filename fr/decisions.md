@@ -6,38 +6,68 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 
 <!-- l10n:lexicon -->
 - accuracy → exactitude — l'exactitude (f.), distinct from précision
+- activation checkpointing / gradient checkpointing → sauvegarde sélective des activations — compromis mémoire-calcul lors de la rétropropagation
+- additive attention → attention additive — mécanisme d'attention de Bahdanau
 - adversarial → antagoniste — apprentissage antagoniste, réseau antagoniste génératif, exemple antagoniste (JORF CTNR2423171K)
 - array → tableau — le tableau (les tableaux)
+- attention head → tête d'attention — la tête d'attention (attention multi-têtes)
+- attention score → score d'attention — le score d'attention avant normalisation softmax
+- autoregressive → autorégressif — modèle autorégressif, génération autorégressive
+- backward pass / forward pass → passe arrière / passe avant — la passe arrière, la passe avant
 - banded matrix → matrice bande — la matrice bande
+- baseline (control variate in policy gradients) → ligne de base — la ligne de base de réduction de variance
 - batch → lot — le lot (taille du lot)
+- beam search → recherche en faisceau — la recherche en faisceau (largeur de faisceau)
 - benchmark → banc d'essai — ou le benchmark (les benchmarks)
 - bias (layer parameter or estimator) → biais — le biais (invariable); unbiased → sans biais
+- buffer (non-trainable module state) → tampon — le tampon enregistré (les tampons)
 - built-in → intégré — couche intégrée, fonction intégrée (non natif)
 - cache → mémoire cache — ou le cache (le cache KV, mettre en cache)
+- catastrophic cancellation → annulation catastrophique — perte de chiffres significatifs par soustraction de nombres proches
 - Chebyshev → Tchebychev — inégalité de Bienaymé-Tchebychev, inégalité de Tchebychev, polynômes de Tchebychev, distance de Tchebychev (programmes CPGE MESR)
+- checkpoint (saved training state) → point de contrôle — sauvegarde de points de contrôle
+- chunked computation → calcul par blocs — découpage de séquences ou tenseurs en blocs bornés
 - code (program text) → code — le code
 - Concept Check → Vérification des acquis
+- condition number → nombre de conditionnement — le nombre de conditionnement κ
+- continuous batching (LLM serving) → mise en lots continue — ordonnancement dynamique à chaque pas de décodage
+- covariate shift → décalage des covariables — changement de la loi des entrées entre entraînement et déploiement
+- cross-attention / self-attention → attention croisée / auto-attention — l'attention croisée, l'auto-attention
+- decoupled weight decay → décroissance découplée des poids — régularisation d'AdamW découplée du préconditionneur
 - deep learning → apprentissage profond — l'apprentissage profond (m.)
+- denoising score matching → score matching par débruitage — estimation de la fonction de score sur données bruitées
 - dense layer (fully connected) → couche dense — ou couche entièrement connectée
 - derive (a formula or result) → établir — ou obtenir, déduire (dériver = differentiate)
+- distribution shift → décalage de distribution — changement conjoint entre lois d'entraînement et de test
 - dropout → dropout — le dropout (un taux de dropout de 0,5)
 - edge (graph) → arête — l'arête (f.)
 - edge (image border) → bord — le bord
 - edge (image feature) → contour — le contour (détection de contours)
 - edge map → carte de contours — la carte de contours
+- edge of stability → bord de stabilité — régime où la netteté oscille autour de 2/η
 - elementwise → élément par élément
 - embedding → plongement — le plongement (les plongements); word embedding → plongement lexical
 - entry / element (of a matrix, vector, or tensor) → élément — l'élément (m.)
+- evidence lower bound (ELBO) → borne inférieure de l'évidence — l'ELBO (f.)
 - expectation → espérance — l'espérance (f.); in expectation → en espérance
+- expected calibration error (ECE) → erreur de calibration attendue — l'ECE (f.)
+- exponential moving average (EMA) → moyenne mobile exponentielle — l'EMA (f.) des poids ou moments
 - feature → caractéristique — la caractéristique (de données); la fonctionnalité (d'une bibliothèque)
 - feature map → carte de caractéristiques — la carte de caractéristiques
 - fine-tuning → réglage fin — le réglage fin; verb fine-tune → affiner (un modèle affiné)
 - flatten → aplatir
+- flow matching → flow matching — apprentissage direct d'un champ de vitesses transportant le bruit vers les données
 - framework → framework — le framework (les frameworks)
 - gated recurrent unit (GRU) → GRU — le GRU (m., par ellipse de réseau; unité récurrente à portes à la première occurrence)
+- goodput (SLO-compliant throughput) → débit utile — débit des requêtes respectant les contraintes de latence
+- grouped-query attention (GQA) → attention à requêtes groupées — abréviation GQA conservée
+- heavy-ball method → méthode de la boule lourde — momentum classique de Polyak
 - image (2D pixel array) → image — l'image (f.)
+- induction head → tête d'induction — circuit d'appariement et de copie en contexte
 - input → entrée — l'entrée (f.)
 - kernel (convolution, kernel methods, null space, GPU) → noyau — le noyau (les noyaux); préciser le complément si plusieurs sens coexistent
+- label shift → décalage des étiquettes — changement de la distribution marginale des classes
+- label smoothing → lissage des étiquettes — régularisation des cibles catégorielles
 - large language model (LLM) → grand modèle de langage — abréviation LLM conservée quand l'anglais emploie le sigle (JORF CTNR2423171K : GML)
 - locality → localité — la localité
 - long short-term memory (LSTM) → LSTM — le LSTM (m., par ellipse de réseau; longue mémoire à court terme à la première occurrence)
@@ -51,24 +81,36 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - on-policy → sous la politique courante — ou l'adjectif invariable on-policy (jamais sur politique)
 - optimizer → optimiseur — l'optimiseur (m. : l'optimiseur Adam; la SGD au féminin pour descente)
 - ordinary differential equation (ODE) → équation différentielle ordinaire (EDO) — l'EDO (f.)
+- outer product (uv^T) → produit dyadique — distinct du produit extérieur (algèbre extérieure)
 - output → sortie — la sortie
 - overfitting → surapprentissage — le surapprentissage; verb overfit → surapprendre
+- overflow / underflow (floating-point) → dépassement de capacité / soupassement — arithmétique en virgule flottante
 - padding → remplissage — le remplissage; zero-padding → remplissage par des zéros
 - parameter / hyperparameter → paramètre / hyperparamètre — le paramètre / l'hyperparamètre (m.)
 - patch (image region) → patch — le patch (les patchs, jamais les patches)
+- pathwise gradient → gradient par reparamétrisation — ou gradient trajectoriel
 - pooling → pooling — le pooling (max-pooling, pooling par moyenne)
 - post-training → post-entraînement — le post-entraînement
+- power iteration → méthode de la puissance itérée — estimation du vecteur propre dominant
 - precision → précision — la précision (classification et virgule flottante)
+- prefill / decode (LLM inference) → pré-remplissage / décodage — phase parallèle sur l'instruction contre génération jeton par jeton
 - pretrained model → modèle préentraîné — sans trait d'union (JORF CTNR2423171K)
 - pretraining → préentraînement — le préentraînement; verb pretrain → préentraîner
+- probability-flow ODE → EDO de flot de probabilité — équation différentielle ordinaire déterministe associée à une EDS de diffusion
 - prompt → instruction générative — forme courte instruction (n.f.), glosée (prompt) à la première occurrence par section; « invite » est déconseillé (JORF CTNR2423171K)
 - recall (metric) → rappel — le rappel
+- replay buffer → tampon de rejeu — mémoire des transitions hors politique
 - reshape → redimensionner
+- reward-to-go → récompense restant à recevoir — cumul actualisé des récompenses futures à partir du pas t
+- roofline model → modèle roofline — borne de performance entre débit arithmétique de crête et bande passante mémoire
+- score function (∇_x log p(x)) → fonction de score — gradient du log de la densité
 - softmax → softmax — le softmax, la fonction softmax
 - sparse (matrix or array) → creux — matrice creuse, structure creuse (sparsity pattern)
 - sparsity (model, solution, or attention) → parcimonie — la parcimonie, représentation parcimonieuse
+- speculative decoding → décodage spéculatif — vérification parallèle des propositions d'un modèle brouillon
 - stack (layers or tensors) → empiler — nom : la pile
 - standard normal distribution → loi normale centrée réduite — la loi normale centrée réduite
+- state space model (SSM) → modèle à espace d'états — le modèle à espace d'états (les SSM)
 - stochastic differential equation (SDE) → équation différentielle stochastique (EDS) — l'EDS (f.)
 - stride → pas — le pas (de la convolution)
 - token / text token → jeton — ou jeton textuel pour les modèles de langage (JORF CTNR2423171K)
@@ -77,6 +119,8 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 - transfer learning → apprentissage par transfert — JORF CTNR2423171K
 - transformer (architecture common noun) → transformeur — le transformeur, en minuscule (JORF CTNR2423171K); la bibliothèque Transformers garde sa majuscule
 - underfitting → sous-apprentissage — le sous-apprentissage
+- vanishing / exploding gradients → disparition / explosion du gradient — instabilités spectrales lors de la rétropropagation
 - vertical → vertical
+- weight decay → décroissance des poids — pénalisation quadratique des paramètres
 - window → fenêtre — la fenêtre (fenêtre glissante, fenêtre de contexte)
 <!-- l10n:lexicon-end -->
