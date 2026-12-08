@@ -6,3 +6,8 @@
 - 3b9c2559, d5fef681: The ten-word list includes the verb form “was” and the conjunction “and.” The translation avoids treating the categories in the body as exhaustive.
 - d5fef681: The ratio of 2,261 to 440 is approximately five.
 - 2abafb50, 1370743d: The MLE ratio is zero for an unseen continuation of an observed context. The ratio is undefined after an unseen context. The joint probability already vanishes at the first unseen continuation.
+- `ea0d00aa`: §6 plural number agreement in 1st-mention gloss
+- `cf629f3b`: §5 ungrouped 4-digit integer 1024
+- `7713d3dc`: §5 ungrouped 4-digit integer 1000
+- `3a388259`: §6 remove added English gloss on slide
+- `97c865eb`: §6 remove added English gloss on slide

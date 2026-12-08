@@ -5,3 +5,10 @@
 - d5d63c30 — Паралельне опрацювання еталонних префіксів залежить від архітектури. Для GRU рекурентний стан кожного кроку залежить від попереднього.
 - 8df5a05b — Хибне попередження про 1. «Уніграма» означає 1-граму.
 - 80e94f5f, 90b7eff0 — Незалежність стосується еталонних літер. Уточнено, що йдеться про попередні еталонні значення.
+- `4f6adba9`: §2 localize surname in running Ukrainian prose alongside :citet:
+- `8dca99f6`: §5 ungroup 4-digit integer per ДСТУ ISO 80000-1
+- `a4ba1544`: §5 ungroup 4-digit integer per ДСТУ ISO 80000-1
+- `3663512c`: §7 remove conversational pronoun ми and 1pl imperative on slide
+- `4d4d8d7b`: §9 unify parallel prefix scan terminology; §7 nominal slide style
+- `eaae61c9`: §7 omit redundant pronoun ми on slide
+- `0786d398`: §7 replace conversational ми оцінюємо with impersonal оцінюють on slide

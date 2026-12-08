@@ -10,3 +10,11 @@
 - b41ed89e — Формулу наведено для гладкої бієкції з ненульовим якобіаном, узгоджено з поясненням в u04.
 - b5e7b760 — Приблизну сталість масштабу градієнта уточнено для високих температур відповідно до виведення.
 - 7577611f — Різниця між виходом softmax і цільовим значенням виникає в похідній зваженої суми log-softmax у доданку перехресної ентропії, а не в похідній окремого виходу log-softmax.
+- `fce7da77`: §6 remove duplicate intra-file English gloss
+- `9ca9621d`: §6 remove duplicate intra-file English gloss
+- `a1ecbdd8`: §5 closed percent sign without space ('10%')
+- `55195f9c`: §7 nominal slide register
+- `aeb207dd`: §6 remove English gloss '(dark knowledge)' and §7 impersonal slide register
+- `87af9b7f`: §6 remove English gloss from slide_text
+- `61995073`: §7 impersonal slide register
+- `3442f48a`: §7 impersonal slide register

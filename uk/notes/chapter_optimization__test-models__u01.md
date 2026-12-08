@@ -6,3 +6,7 @@
 - 30e270a5, c6f0da15 — В основному тексті пороги задано строго («exceeds»), а на слайді вжито $\ge$. Обидві нерівності збережено за джерелом.
 - 162a45a9 — Уточнено, що Muon ортогоналізує оновлення внутрішніх матриць. У джерелі сказано «internal matrices orthogonalized».
 - 00643857 — Допуск у натах застосовано до втрат за $\eta^\star$. У джерелі «within … nats of $\eta^\star$» скорочено позначає саме ці втрати.
+- `d89bfaad`: §7 concise nominal slide_text without 1st-person hortatives
+- `c28894b8`: §7 impersonalize slide_text
+- `557db4b6`: §7 impersonalize slide_text
+- `055c1cea`: §7 impersonalize slide_text

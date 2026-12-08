@@ -4,3 +4,28 @@
 - b33d7dbc: твердження про сталий максимум і зменшення середнього на краю стосується наведеного прикладу. Для довільних ваг ядра кількість вікон сама по собі цього не гарантує.
 - 39119cd4: частота сигналу дорівнює межі Найквіста для початкової частоти дискретизації й перевищує межу після проріджування. У заголовку не уточнено, про яку з цих меж ідеться.
 - 083ee9ea: в оригіналі одновимірний фільтр ототожнено з двовимірним агрегуванням. У перекладі останнє названо двовимірним відповідником.
+- `70a2ce9e`: Harmonize canonical §9 pooling terms and clear glossary advisory
+- `96f50ea3`: Harmonize canonical §9 pooling terms and bare roman English gloss (§6)
+- `aacb14ad`: Harmonize canonical §9 pooling term
+- `e1debe05`: Disambiguate pooling stride per §9
+- `0b6c9c44`: Harmonize canonical §9 pooling term
+- `a0a332c0`: Use canonical 2D spatial downsampling term (§9 & decisions.md)
+- `1969ade8`: Harmonize canonical §9 pooling term
+- `37f39316`: Harmonize canonical §9 pooling term
+- `f35d56eb`: Harmonize canonical §9 pooling terms
+- `09dd1ba4`: Harmonize shift invariance and §9 pooling term
+- `2d8be369`: Harmonize canonical §9 pooling term
+- `42aa14cd`: Harmonize canonical §9 pooling term
+- `81a09bc1`: Harmonize translation invariance phrasing (§9)
+- `89e11729`: Harmonize 2D spatial downsampling and §9 pooling terms
+- `a8baa677`: Harmonize canonical §9 pooling terms and clear glossary advisory
+- `b71ac0b2`: Use canonical 2D spatial downsampling term (§9)
+- `471a5a3b`: Harmonize canonical §9 pooling terms
+- `97bd32d4`: Harmonize canonical §9 pooling term
+- `cc6074fe`: Harmonize canonical §9 pooling terms
+- `ef77fef7`: Harmonize canonical §9 pooling terms
+- `97844879`: Compact noun-phrase kicker (§7)
+- `8531bc94`: Compact noun-phrase kicker (§7)
+- `f5e5c8dc`: Impersonal slide register (§7)
+- `2aaeb04a`: Harmonize canonical §9 pooling terms
+- `59b20ed5`: Compact noun-phrase kicker (§7)

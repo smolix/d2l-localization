@@ -5,3 +5,5 @@
 - 1a5fba5c: Аргумент наведеного мінімуму стосується GELU. У SiLU мінімум досягається за іншого аргументу.
 - 841d5af1: Степеневий множник задає верхню межу частки градієнта, що зберігається під час множення на похідні сигмоїди.
 - 901c964b: Композиція афінних перетворень лишається афінною. Для GELU похідна наближається до одиниці за великих додатних аргументів.
+- `14d854db`: Keep original book title and Latin author credit line without parenthetical gloss in exercise (§2/§6)
+- `796303ed`: Use impersonal form in exercise and keep original credit line (§2/§3/§6)

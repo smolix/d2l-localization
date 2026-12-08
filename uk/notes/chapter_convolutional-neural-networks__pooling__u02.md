@@ -2,3 +2,25 @@
 
 - fd1bd384: в оригіналі значення формули для однієї осі (2) прирівняно до двовимірної форми 2×2. Формулу збережено дослівно, а в тексті уточнено, що вона дає по 2 позиції вздовж кожної осі.
 - 942b6cee: якщо найбільше значення трапляється кілька разів, за температури, що прямує до нуля, ваги зосереджуються на всіх елементах із цим значенням. У перекладі враховано й цей випадок.
+- `033a3b60`: Remove duplicate intra-file English gloss (§6)
+- `0bb2fdd0`: Harmonize canonical §9 pooling term
+- `c490c62c`: Harmonize canonical §9 pooling term
+- `4a3217eb`: Harmonize canonical §9 pooling term
+- `dd1d2041`: Harmonize §9 pooling and translation invariance terms
+- `2a8148cd`: Remove English glosses from exercise (§6) and harmonize §9 pooling terms
+- `786ccf6e`: Remove English gloss from exercise (§6) and harmonize §9 pooling term
+- `aa5dc1e5`: Harmonize canonical §9 pooling term
+- `643e4e39`: Compact noun-phrase kicker (§7)
+- `c1c9ad15`: Harmonize canonical §9 pooling term
+- `61d8fd10`: Harmonize canonical §9 pooling term and remove extraneous number
+- `603d9a1a`: Compact noun-phrase kicker and 2D spatial downsampling term (§7/§9)
+- `29ac716d`: Use canonical 2D spatial downsampling term (§9)
+- `e4d95220`: Harmonize canonical §9 pooling term
+- `ec87df8e`: Concise slide register (§7)
+- `a593fc8c`: Harmonize canonical §9 pooling term
+- `e74475df`: Harmonize canonical §9 pooling term
+- `62ca5ac3`: Harmonize canonical §9 pooling terms and impersonal slide register (§7)
+- `284410c6`: Harmonize canonical §9 pooling term
+- `8aaeb1a1`: Harmonize canonical §9 pooling term
+- `090b3f84`: Harmonize shift invariance phrasing (§9)
+- `fd8eb11c`: Remove conversational pronoun and use nominal slide register (§7)

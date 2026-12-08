@@ -9,3 +9,8 @@
 - 9a18c861: “Lipschitz slope” denotes the Lipschitz constant for the linear predictor under the Euclidean norm.
 - 68a148ea: The ratio in the formula compares the noise variance with the prior variance of the weights.
 - 46a15796, 90d19965, 2d516e0f, 024a5fac, 142c3a5e, 790c804a, 0f14076e, 2b37fcbb, 9a18c861: False-positive glossary warnings for “bias”. These anchors refer to the linear regression intercept, so the style guide’s «вільний член» applies.
+- `f004ea9f`: Removed forbidden English gloss in exercise (§6)
+- `357f75db`: Unified bullet lead-in period inside bold and concise telegraphic slide register (§7)
+- `cc7c8950`: Unified bullet lead-in period placement inside bold
+- `d05c6f63`: Removed conversational pronoun 'нашому' on slide (§7) and unified bold lead-in period
+- `545920f3`: Unified bullet lead-in period placement inside bold

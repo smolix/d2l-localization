@@ -12,3 +12,12 @@
 - 43fbbe6b: Нерівність Гіббса діє за кожного заданого префікса, а записана формула вже усереднена за префіксами.
 - 4276a7d9: Числовий приклад передбачає оцінювання за справжньою моделлю джерела, як уточнено в основному тексті.
 - c24a41ca: Рівномірність розподілу є умовою задачі. Самої лише ініціалізації LLM для цього загалом недостатньо.
+- `26d85e27`: §3 replace active adjectival participle calque 'незростаючої' with 'незростальної'
+- `4828e5e6`: §6 remove English gloss from slide_text
+- `9f63982f`: §7 impersonal slide register
+- `72cc6028`: §7 impersonal slide register
+- `0f533f6e`: §6 remove English gloss from slide_text
+- `2c6482d1`: §7 remove pronoun 'ви' from slide_text
+- `2ab0d8b7`: §7 impersonal slide register
+- `1859996f`: §7 impersonal slide register
+- `d05d501a`: §6 remove forbidden English gloss '(bpc)' from table_row

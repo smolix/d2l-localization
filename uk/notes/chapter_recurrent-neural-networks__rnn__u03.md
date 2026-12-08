@@ -7,3 +7,7 @@
 - afee1e6d: Хибне попередження «numbers not found: 0.003». Швидкість навчання в прозі записано з десятковою комою, 0,003.
 - 03c85530: Хибне попередження «numbers not found: 1,024 2,048». Тисячі розділено пробілом згідно з українським стилем, 1 024 і 2 048. Так само записано 4 096.
 - 89b1cd36: Хибне попередження «numbers not found: 3». Позначення 3-gram передано терміном «триграмна модель», а діапазон 2–3 збережено.
+- `f74cda98`: §3/§6 remove exercise English glosses and 1st-person plural 'при цьому втрачаємо'
+- `39513a7a`: §6 remove added English gloss in exercise
+- `4c864519`: §7 remove slide pronoun 'ви'
+- `197be394`: §6 remove added English gloss on slide

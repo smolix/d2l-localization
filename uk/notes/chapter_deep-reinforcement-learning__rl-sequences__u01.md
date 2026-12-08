@@ -7,3 +7,10 @@
 - 8fb7e482: На порозі $\beta \approx 0.16$ ухильна відповідь має половину всієї ймовірнісної маси. Нижче цього порога її частка перевищує половину.
 - 2dedb715: Порівняння з експоненційно перезваженим оптимумом стосується додатних температур. У коді рядок для нульової температури не має показників оптимуму.
 - 1688c393: У джерелі множник $11\times$ приписано дисперсії градієнта. Код і абзац 3ae87441 показують, що це відношення дисперсії ваги відповіді до дисперсії переваги першого токена ($0.0099/0.0009$). У перекладі множник стосується ваги.
+- `4eda153a`: Added missing closing comma after participial phrase 'зроблених людьми,'.
+- `fa5adcef`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `1cc56631`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `ad39b937`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `bfd12af4`: Rewrote conversational imperative 'Порівняймо' on slide (§7).
+- `fb598265`: Rewrote conversational imperative 'Порівняймо' into noun phrase on slide (§7).
+- `a0a2e01f`: Resolved l10n glossary warning ('навчання з підкріпленням') and harmonized replay buffer terminology.

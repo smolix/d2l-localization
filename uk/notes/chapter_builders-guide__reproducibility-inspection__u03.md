@@ -1,0 +1,8 @@
+- `3d307450`: Cross-section harmonization: складники across all 4 framework tabs
+- `e3708223`: §6: remove English glosses across all 4 framework tabs of Exercise 3
+- `495717cf`: Cross-section harmonization: складники across all 4 framework tabs
+- `e3708223-2`: §6: remove English glosses across all 4 framework tabs of Exercise 3
+- `1ef20436`: Cross-section harmonization: складники across all 4 framework tabs
+- `8f0cfda3`: §6: remove English glosses across all 4 framework tabs of Exercise 3
+- `5da3ef2e`: Cross-section harmonization: складники across all 4 framework tabs
+- `e3708223-3`: §6: remove English glosses across all 4 framework tabs of Exercise 3

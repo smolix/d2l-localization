@@ -10,3 +10,15 @@
 - 9149ad5e: Критерій зупинки в коді порівнює з допуском суму модулів відхилень сум стовпців.
 - 94d64b0f: Активні маршрути підраховано за порогом маси з коду. За додатної сили регуляризації інші маршрути теж мають додатну масу.
 - aa94fd64, 8360916c: U-статистика оцінює квадрат MMD. Формула в таблиці для самої MMD містить квадратний корінь.
+- `e63a891a`: §6 remove duplicate intra-file English gloss while preserving prose order digit 1
+- `48bd65fc`: §6/§7 keep formal theorem headers clean without English gloss
+- `f28246a0`: §6 merge back-to-back parenthetical gloss and cross-reference
+- `63f816d6`: §7 nominal slide register
+- `61f99f2c`: §7 impersonal slide register
+- `e2711366`: §7 nominal slide register
+- `f571ab7c`: §7 impersonal slide register
+- `4e8d1f1f`: §7 impersonal slide register
+- `143d94c2`: §7 remove pronoun 'ви' from slide_text
+- `3c981388`: §7 impersonal slide setup
+- `3b021fee`: §7 impersonal slide register
+- `5f61d7a1`: §7 impersonal slide register

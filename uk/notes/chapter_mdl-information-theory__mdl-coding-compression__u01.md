@@ -8,3 +8,8 @@
 - b174d907: В англійському тексті довжину подано як точне значення. У перекладі відтворено строгу верхню межу з виведення для арифметичного кодування.
 - 9f056d36: Заголовок уточнено відповідно до формули на слайді. Перехресна ентропія задає межі очікуваної довжини коду Шеннона, а рівність залежить від округлення.
 - 5b3e0420: $2/n$ — верхня межа надлишку на символ за наведеною на слайді нерівністю.
+- `c86975af`: §6/§7 keep formal theorem headers clean without English gloss
+- `ce01114c`: §7 nominal slide register without 1pl imperatives
+- `b0b1fca3`: §7 nominal slide register without 1pl imperatives
+- `90fe86e4`: §6 remove English gloss from slide_text
+- `be3a9948`: §7 impersonal slide register

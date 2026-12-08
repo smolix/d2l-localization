@@ -15,3 +15,13 @@
 - 179659b0, a007591a: Для неперервних розподілів порівнюються густини. Шум Лапласа обмежує вплив викиду, але загалом не усуває його повністю.
 - f3d0a309: Формула масштабування в останній клітинці стосується квадрата радіуса, як у 3dcf5ae0 та bb83bc42. Це уточнено в перекладі.
 - 8d329c26: В оригіналі спільний висновок об’єднує дві функції. Модель Лапласа дає абсолютну похибку, а межа ±1 стосується субградієнта окремого доданка за передбаченням. Функція втрат Губера має іншу межу, яку задає її поріг.
+- `9d1e0b82`: Restored missing colon before display equation
+- `1e14db6d`: Removed forbidden English gloss on slide (§6)
+- `2e76abe9`: Tightened slide register to telegraphic third-person (§7)
+- `74092151`: Removed forbidden English gloss on slide (§6)
+- `4d9e2c78`: Removed forbidden English gloss on slide (§6)
+- `73e52668`: Removed forbidden lowercase English glosses on slide while preserving acronym (NLL) (§6)
+- `efe7a1c2`: Tightened slide register (§7)
+- `33325d51`: Removed forbidden English gloss on slide (§6)
+- `993159c2`: Removed mixed-script English gloss on slide (§6)
+- `b263a641`: Removed forbidden English glosses and 1st-person plural verbs on slide while retaining acronym (MLP) (§6, §7)

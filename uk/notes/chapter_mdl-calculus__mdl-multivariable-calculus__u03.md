@@ -13,3 +13,10 @@
 - 4684577f: Строга додатність власних значень стосується невиродженого локального мінімуму. Формула з джерела збережена, але асимптотика стосується провідного члена логарифма ймовірності.
 - 68cf66de: Формула нормованого напряму найшвидшого спуску потребує ненульового градієнта. Умова додана згідно з твердженням з попереднього підрозділу.
 - 5a5a07b6: Геометричний висновок про дотик двох регулярних поверхонь рівня потребує також ненульового градієнта цільової функції. Це уточнено в перекладі.
+- `75497027`: §6 remove duplicate intra-file English gloss
+- `103ee04b`: §7 harmonize proposition header across chapter
+- `d90e5c7f`: §7 harmonize proposition header across chapter
+- `e2a9cbcb`: §6 remove duplicate intra-file English gloss
+- `6bd2b7a4`: §6 remove duplicate intra-file English gloss
+- `b6fb7f74`: §7 harmonize proposition header with period on slide
+- `2102d872`: §6/§7 remove added English gloss and harmonize Review & Practice slide intro

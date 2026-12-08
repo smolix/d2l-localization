@@ -6,3 +6,6 @@
 - 8dbb8527, 44e25374: п’ять вузлів — це $p$, $q$, $r$, $s$ і $f$ без урахування двох вхідних вузлів.
 - 9d185778, c869085c: шлях через обхідне ребро має два ребра. Саме обхідне ребро сполучає $p$ з $f$.
 - e7cd3689: «Fixing» означає вибір змінної диференціювання. Під час обчислення похідної за нею фіксують інші входи.
+- `77989587`: §6/§7 remove added English gloss from caption
+- `5cfd0b5d`: §6/§7 remove added English gloss from slide_text
+- `a9cf7fbd`: §6/§7 remove added English gloss from slide_text

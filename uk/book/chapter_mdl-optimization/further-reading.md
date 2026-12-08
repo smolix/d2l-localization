@@ -101,7 +101,7 @@
 **Книжки**
 
 <!--en:416818bc-->
-- [Опукла оптимізація — Boyd і Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) охоплює опуклі множини й функції, двоїстість і методи внутрішньої точки. Книжка доступна безкоштовно у форматі [PDF](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf). Це основне джерело для підрозділів про опуклість, оптимізацію з обмеженнями й двоїстість та двоїстість Лагранжа (:numref:`sec_mdl-convexity`, :numref:`sec_mdl-constrained-optimization-duality` і :numref:`sec_mdl-lagrangian-duality`).
+- [Опукла оптимізація — Boyd і Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) охоплює опуклі множини й функції, двоїстість і методи внутрішньої точки. Книжка доступна безкоштовно у форматі [PDF](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf). Це основне джерело для підрозділів про опуклість, оптимізацію з обмеженнями та двоїстість (:numref:`sec_mdl-convexity`, :numref:`sec_mdl-constrained-optimization-duality` і :numref:`sec_mdl-lagrangian-duality`).
 
 <!--en:3bf8eea1-->
 - [Числова оптимізація — Nocedal і Wright (2-ге вид., Springer)](https://doi.org/10.1007/978-0-387-40065-5) докладніше висвітлює пошук уздовж прямої, довірчі області, квазіньютонівські методи й методи спряжених градієнтів, а також оптимізацію з обмеженнями, ніж відповідні підрозділи цієї книжки (:numref:`sec_mdl-gradient-based-optimization`, :numref:`sec_mdl-curvature-methods` і :numref:`sec_mdl-constrained-optimization-duality`).
@@ -110,7 +110,7 @@
 - [Лекції з опуклої оптимізації — Nesterov (2-ге вид., Springer)](https://doi.org/10.1007/978-3-319-91578-4) охоплюють оцінки складності й прискорені методи першого порядку. Тут наведено загальні доведення, на які ми посилаємося в підрозділах про градієнтні методи й опуклість (:numref:`sec_mdl-gradient-based-optimization` і :numref:`sec_mdl-convexity`).
 
 <!--en:27dd5000-->
-- [Оптимізація для аналізу даних — Wright і Recht (Cambridge, 2022)](https://www.cambridge.org/core/books/optimization-for-data-analysis/C02C3708905D236AA354D1CE1739A6A2) охоплює градієнтні, прискорені, стохастичні й покоординатні методи аналізу даних і доповнює матеріал підрозділів цієї книжки, починаючи з підрозділу «Градієнтний спуск і кривина» (:numref:`sec_mdl-gradient-based-optimization`) й закінчуючи підрозділом про адаптивні стохастичні методи (:numref:`sec_mdl-adaptive-stochastic-methods`).
+- [Оптимізація для аналізу даних — Wright і Recht (Cambridge, 2022)](https://www.cambridge.org/core/books/optimization-for-data-analysis/C02C3708905D236AA354D1CE1739A6A2) охоплює градієнтні, прискорені, стохастичні й покоординатні методи аналізу даних і доповнює матеріал підрозділів цієї книжки, починаючи з підрозділу «Градієнтний спуск і кривина» (:numref:`sec_mdl-gradient-based-optimization`) й закінчуючи підрозділом «Адаптивні методи» (:numref:`sec_mdl-adaptive-stochastic-methods`).
 
 <!--en:59b32a2b-->
 - [Точність і стійкість чисельних алгоритмів — Higham (2-ге вид., SIAM)](https://doi.org/10.1137/1.9780898718027) охоплює аналіз похибок округлення, підсумовування й обумовленість систем лінійних рівнянь і задач методу найменших квадратів (:numref:`sec_mdl-numerical-stability-conditioning`).

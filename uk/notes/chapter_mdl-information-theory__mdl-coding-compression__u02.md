@@ -7,3 +7,10 @@
 - da818ec5: Вираз на слайді є верхньою межею середньої довжини на символ, як випливає з виведення в основному тексті.
 - e5ccdfce: «Binary entropy» тут означає ентропію довільного розподілу в бітах. «Двійкова ентропія» в журналі рішень означає ентропію розподілу Бернуллі.
 - 76f57354: Для цілого числа бітів індекс має довжину щонайбільше $\lceil n(H+\delta)\rceil$, як зазначено у виведенні на сторінці.
+- `a0cf9fba`: §5 Ukrainian byte unit 'ГБ' in prose outside math
+- `024a6e2e`: Use canonical glossary term 'логарифм правдоподібності'
+- `b6ea2d63`: §7 replace period inside slide_title with spaced em dash
+- `0002b5ce`: §6 keep only acronym (LLM) in slide_text
+- `1e616775`: §7 nominal slide register
+- `780a8e39`: §7 impersonal slide register
+- `2858e40b`: §6 remove English gloss from slide_text

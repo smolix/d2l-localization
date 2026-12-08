@@ -1,0 +1,3 @@
+- `055c6be0`: §3 impersonal formulation in exercise prompt
+- `3f0c9434`: §6 remove added English gloss in exercise
+- `8a0696c5`: §5/§6 remove exercise English gloss, ungrouped 4096, and euphony '90 % і'

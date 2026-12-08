@@ -14,3 +14,10 @@
 - 50400f0f: Твердження про доведення з оптимізації стосується результатів у цьому підрозділі.
 - 5eaf58c5: Оцінка стосується кроків у проміжку, на якому обмежено кривину.
 - ad81c0e9: Подвоєння кількості правильних цифр є наближеним. Вихід за межі області притягання можливий, як у наступному прикладі.
+- `ac0ef235`: §6 remove duplicate intra-file English gloss
+- `43706672`: §6 remove duplicate intra-file English gloss
+- `d8f641d1`: §6 remove duplicate intra-file English gloss
+- `129d3cee`: §6/§7 remove added English gloss from caption
+- `8ed9abca`: §6 remove duplicate intra-file English gloss
+- `b30ad441`: §7 concise noun-phrase slide bullet header
+- `2ae52d58`: §6/§7 remove added English gloss from slide_text

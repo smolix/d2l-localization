@@ -8,3 +8,12 @@
 - 92908a68: На першому кроці `beam_search` оцінює один початковий префікс, а на наступних може викликати модель рідше, якщо частина гіпотез уже завершилася.
 - de4e8616: За різкого піка серед решти токенів можуть бути доречні варіанти, тому кількість небажаних токенів подано як верхню межу.
 - 34b4d761: За плаского розподілу min-$p$ може залишати багато токенів, а за рівномірного залишає всі. У перекладі ефект відносного порога подано як тенденцію, а не гарантію.
+- `9abb864c`: §6/§9 remove duplicate '(perplexity)' gloss and use canonical 'правдоподібність' for likelihood
+- `7dceee42`: §9 canonical 'правдоподібність' for likelihood
+- `4b9d2b19`: Fix neuter adjective agreement '*послідовне*' with 'генерування' and avoid 'при цьому'
+- `b8e3a8a0`: §10 Ukrainian euphony 'підслів і алгоритми'
+- `4978ff99`: §9 align slide title on canonical 'Правдоподібність за моделлю' (Likelihood)
+- `81167cad`: §9 canonical 'правдоподібність' for likelihood
+- `9f904d20`: §9 canonical 'логарифм правдоподібності' for log-likelihood
+- `1e1e25d2`: §6/§7 remove slide English gloss (keep uppercase SSM) and use noun-phrase slide style
+- `b0675967`: §5 ungrouped 4-digit integer 1025

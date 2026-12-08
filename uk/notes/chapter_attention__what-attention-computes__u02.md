@@ -7,3 +7,8 @@
 - a5c9ca9c: на слайді механізм подано як встановлене пояснення. У ba2e09f9 його названо неперевіреною гіпотезою, і цю кваліфікацію збережено.
 - e0c67418: «zero/mean» стосується внеску голови. В обох випадках зануляють зріз вихідної проєкції, а за заміни на середнє ще додають середній внесок через зміщення.
 - b721adcb, 56a41d84, 198df1a6, d67fa1b7: перевірка чисел не розпізнає кількості блоків у слові «одноблокова».
+- `1bf71c52`: §7: impersonal slide prose
+- `799acb9d`: §6: remove added English gloss on slide
+- `1beea685`: §7: concise declarative slide prose
+- `46d623a0`: §7: eliminate pronoun 'ви' on Concept Check slide
+- `be054e6e`: §6: remove English gloss on slide; keep canonical Latin acronym LLM

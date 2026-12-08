@@ -1,3 +1,18 @@
 # Notes on chapter_linear-regression/linear-regression-concise.md#u01 (codex gpt-6.2-sol (medium), 2026-11-29 03:48 UTC)
 
 - 1ec8b0dd: «exact» передано як збіг темпу збіжності в обох реалізаціях. У підрозділі про реалізацію з нуля коефіцієнт $7\times$ є наближеним і стосується надлишкових втрат, частка яких після епохи становить $0.97^{64} \approx 1/7$.
+- `762c1537`: Removed forbidden English gloss in exercise (§6)
+- `7929096a`: Removed parenthetical English gloss in exercise (§6)
+- `532140ec`: Removed forbidden English gloss in exercise (§6)
+- `63979fb0`: Parallel infinitive slide register (§7)
+- `58ce7236`: Parallel infinitive slide register (§7)
+- `ec52a503`: Parallel infinitive slide register (§7)
+- `ea7a10ee`: Impersonal slide register (§7)
+- `ba3aa3e2`: Impersonal slide register (§7)
+- `003ab0e4`: Impersonal slide register (§7)
+- `f11542b9`: Impersonal slide register (§7)
+- `131b0402`: Removed conversational pronoun 'нашого' on slide (§7)
+- `34d4069e`: Parallel nominal slide register matching sibling bullet #431354f0 (§7)
+- `8e0b237b`: Parallel nominal slide register matching sibling bullets (§7)
+- `3086bcab`: Removed conversational pronoun 'наш' on slide (§7)
+- `468759fe`: Removed conversational pronoun 'нашого' on slide (§7)

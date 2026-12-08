@@ -6,3 +6,4 @@
 - a0ba2b60: The weight fraction is in the stated range for the illustrated coefficients. The half-life estimate is asymptotic as the coefficient tends to one. The translation preserves both protected formulas.
 - 02b8cece, bd79a7bc: The slide says “same” variance. The translation follows the “nearly identical” qualification at 756f357f. The variances generally differ at matched effective step size in the one-dimensional quadratic exercise.
 - c97db829, 6a7365e2, 28a82da9, 17ef1ef4: At the critical threshold the roots coincide in a real root. Its sign can be negative, as in the steep direction under optimal tuning. The slide’s positive-root formula and decay without sign oscillation apply to the nonnegative-root branch. The roots are fixed by the parameters and their contributions decay.
+- `64d83061`: §7 remove pronoun "нашої" in slide_text

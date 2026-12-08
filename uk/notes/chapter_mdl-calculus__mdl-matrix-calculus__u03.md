@@ -9,3 +9,9 @@
 - 74ac018c: Для наведених прямокутних множників перша хибна формула порушує сумісність розмірів під час множення, а друга обчислюється, проте має транспоновану форму й не проходить зіставлення.
 - 043b5c49, 208a945b: У запитанні йдеться про неактивність на одному прикладі. У відповіді «мертвим» названо нейрон, у якого значення на вході функції активації від’ємне на всій навчальній вибірці.
 - 3c8a69e8: Умова симетричності еквівалентна рівності для всіх векторів. Для окремого вектора рівність можлива і за несиметричної матриці.
+- `3de79ba0`: §6 remove duplicate intra-file English gloss
+- `0fef6d9f`: §6 remove duplicate intra-file English gloss
+- `cafb61c0`: Resolve l10n glossary warning ('linear map' -> лінійне перетворення)
+- `14f97036`: §6 remove duplicate intra-file English gloss
+- `fab30781`: §7 concise noun-phrase slide style without 1st-person plural verbs
+- `1e08faa9`: §6/§7 remove added English gloss from slide_text

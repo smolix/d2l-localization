@@ -11,3 +11,14 @@
 - e2809f9b: Для теореми Тонеллі невід’ємна функція має бути вимірною.
 - a3a7cdc0: Наведені умови задають дифеоморфізм на образ.
 - 7015dbbc: Рівність імовірнісних мас має виконуватися для всіх допустимих областей. Звідси рівність густин випливає майже скрізь.
+- `28ae0544`: §3 anti-calque: при переході -> під час переходу
+- `235afbdb`: §3 anti-calque: при переході -> під час переходу
+- `5dc23f38`: §3 domain integration preposition: на всій дійсній прямій
+- `32554d86`: §3 anti-calque: при -> за / коли
+- `702f2a49`: §3 anti-calque: при -> за
+- `b26a8fb9`: §3 anti-calque: при -> за
+- `7d820ae9`: §3 anti-calque: при -> коли
+- `103ddd8a`: §3 anti-calque: при -> за
+- `8a433bfe`: §7 concise noun-phrase slide style & §3 при -> за
+- `9c46888b`: §6/§7 remove added English gloss from slide_text
+- `b29c4bfb`: §7 concise impersonal slide phrasing without 1st-person plural verbs

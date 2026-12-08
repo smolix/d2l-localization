@@ -8,3 +8,15 @@
 - 35b439d3: Uniform sampling gives an unbiased gradient estimate, but individual updates need not move the intercept monotonically. The translation describes the upward movement as typical near initialization.
 - 84b2d4bf: The prose says “weights” while the displayed pair also contains the intercept. The translation names both.
 - 0e672b88, 0154e750: The factor of 100 is approximate for this finite dataset. Scaling one feature does not in general multiply the largest eigenvalue by exactly 100.
+- `5ace2010`: Impersonal slide register (§7)
+- `7754519d`: Telegraphic slide register (§7)
+- `e2ea1656`: Telegraphic slide register (§7)
+- `29e819e3`: Removed conversational pronoun 'ви' on slide (§7)
+- `5e4cecdf`: Impersonal slide register (§7)
+- `eed58c33`: Concise slide register (§7)
+- `9f78f5fc`: Impersonal slide register (§7)
+- `7e0d5430`: Concise slide register (§7)
+- `96ed735b`: Removed conversational pronoun 'ви' on slide (§7)
+- `7dea0389`: Concise slide register (§7)
+- `d54fb870`: Concise slide register (§7)
+- `c7efc539`: Telegraphic slide register (§7)

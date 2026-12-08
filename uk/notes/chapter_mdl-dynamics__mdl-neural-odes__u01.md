@@ -7,3 +7,4 @@
 - 9ae4bb02: The English heading says “Backward Adjoint Decay,” but the formula and description show growth from the final time toward the initial time in this example.
 - 64fb8d88: The stated VJP cost is per evaluation of the adjoint right-hand side. A multistage solver can perform several evaluations per step.
 - 3ab86c91: The numerical approximation assumes a unit integration horizon, as in the memory and drift subsection.
+- `280e6a9e`: Fix Ukrainian numeral–noun agreement after 3072 and 32×32 (§5).

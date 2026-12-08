@@ -1,0 +1,3 @@
+- `7eaba032`: §6 remove English glosses from exercise while preserving :numref: cross-reference
+- `37702c16`: §2 inflect localized surname Сутскевера naturally in Ukrainian prose
+- `220d0aa1`: §2 localize surname in running Ukrainian prose

@@ -9,3 +9,12 @@
 - 2e2b0097: наведено прямий шлях через стан комірки LSTM за фіксованих вентилів. Формула не описує загальний якобіан переходу GRU.
 - 8fb22010: перемішування вікон не гарантує незалежності мініпакетів, зокрема коли вікна перекриваються. Незалежність подано як припущення для SGD.
 - c0b51654: лінійне зростання графа можливе, якщо графи попередніх сегментів збережено. Якщо зворотний прохід звільняє проміжні дані попереднього сегмента, наступний прохід може завершитися помилкою раніше.
+- `3e74c16d`: §6 remove added English gloss on slide
+- `a795fbbb`: §7 remove slide pronoun 'ми'
+- `27d22530`: §6 remove added English gloss on slide
+- `6de34a91`: §9 explicit canonical term 'власне значення' (eigenvalue) in kicker
+- `250e4d3a`: §7 remove slide pronoun 'нашій' and impersonalize slide lead
+- `9a9cb213`: §7 remove slide pronoun 'нашій'
+- `de28a550`: §7 remove slide pronoun 'ви'
+- `6e08b242`: §5/§7 ungrouped 1000 and remove slide pronoun 'ви'
+- `41775312`: §7 remove slide pronouns 'ви' and 'нашу'

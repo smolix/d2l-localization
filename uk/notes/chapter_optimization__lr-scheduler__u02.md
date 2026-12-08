@@ -5,3 +5,4 @@
 - e52cc944: the stated budget equality with η₀T/2 uses the continuous approximation. The two schedules still have equal discrete budgets when summed from 0 through T−1, with an additional η₀/2 each.
 - 94c739e9, c4cfe229: the question’s linear cooldown applies to the WSD branches. The comparison and the answer use three separate cosine runs.
 - 6c3f84c5: the missing-number warning is a false positive. The source ordinal "step-1" is rendered with the Ukrainian ordinal word for "first".
+- `d22546de`: §6 remove duplicate intra-file English gloss; preserve acronym WSD

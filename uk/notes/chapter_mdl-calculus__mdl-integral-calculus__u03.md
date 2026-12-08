@@ -10,3 +10,14 @@
 - d7287dae: Заголовок згадує обидві функції активації, а запитання стосується GELU.
 - 082cdf91: У клітинці наведено член зміщення першого порядку. Для симетричної кривої він зникає на симетричному відрізку.
 - 5083570e: Логарифм модуля визначника коригує логарифм густини. У джерелі сказано про коригування самої густини.
+- `30e9bdcd`: §3 anti-calque: при переході -> під час переходу
+- `2242680f`: §3 domain integration preposition: на будь-якому прямокутнику
+- `df3cacee`: §3 domain integration preposition: на множині / на образі відрізка
+- `33d9b2c8`: §3 anti-calque: при -> коли
+- `6f513685`: §3 anti-calque: При переході -> Під час переходу
+- `678379d4`: §3 domain integration preposition & anti-calque
+- `f6e8e65f`: §3 domain integration preposition: на квадратах
+- `a54b9382`: §3 anti-calque: при -> за
+- `963c915f`: §3 domain integration preposition: Інтеграл на всій площині
+- `f1702164`: §7 remove conversational ви on slide and harmonize Review & Practice intro
+- `6cc9f463`: §3 domain integration preposition: інтегрування на трикутнику

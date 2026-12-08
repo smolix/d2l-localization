@@ -7,3 +7,12 @@
 - 97d83595: опис через цілі токени передбачає, що $n$ кратне $H$. Інакше межа між хибно сформованими головами може проходити всередині вектора токена.
 - 205a0e31: формула відповідає постановці вправи, у якій лінійне зчитування бачить усі повні суміші значень. Самої умови на загальну розмірність виходу може бути замало, коли проєкції окремих голів стискають суміші.
 - b08a16e8: у джерелі скорочено написано MSE. Межа $1/2$ стосується відносної похибки, нормованої на дисперсію цільового значення, як у доведенні.
+- `2d09fb9b`: §6: remove duplicate intra-file English gloss
+- `498d5312`: §7: 3rd-person descriptive prose in caption
+- `c0a58c1c`: §7: 3rd-person descriptive prose in caption
+- `464dc5de`: §6: remove duplicate intra-file English gloss while preserving source acronym (GQA)
+- `03e5b86b`: §7: 3rd-person slide prose
+- `34c1f832`: §7: noun-phrase lead-in on slide
+- `6067d522`: §6/§7: remove English gloss on slide and use 3rd-person prose
+- `805ea78e`: §7: eliminate pronoun 'ви' on Concept Check slide
+- `abe3e9d3`: §6/§7: remove added English gloss and 1p verb on slide

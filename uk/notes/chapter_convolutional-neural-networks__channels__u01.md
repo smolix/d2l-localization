@@ -12,3 +12,17 @@
 - 46657185: Хибне попередження про 0,0. Координати (0,0) збережено дослівно. Перевірка помилково трактує кому між координатами як десятковий роздільник.
 - eca5f817, 93b55dbe: У двох виділених значеннях в оригіналі бракує кінцевого знака долара. 12,8 MB на зображення й 2,36 MB передано виділеним текстом із десятковою комою.
 - 7073f7c0: Хибне попередження про 8. Перевірка зчитує лише цілу частину числа в англійському записі 8.5×, тоді як український запис 8,5 раза зберігає весь коефіцієнт.
+- `8d9a71a1`: Write 4-digit integer ungrouped (§5)
+- `0f618e37`: Consistent Motivation kicker (§7)
+- `a3b9493c`: Remove added lowercase English gloss from slide_text, keeping uppercase acronym MAC (§6)
+- `cafb904b`: Impersonal slide register (§7)
+- `aba6d6f4`: Compact noun-phrase kicker (§7)
+- `b4e99e35`: Impersonal slide register (§7)
+- `f63ff0cd`: Impersonal slide register (§7)
+- `505e0f46`: Concise nominal slide style (§7)
+- `8243e380`: Compact noun-phrase kicker (§7)
+- `fa0351f2`: Numeral–noun agreement for 69,632 (§5)
+- `7f00cbed`: Compact noun-phrase kicker (§7)
+- `911e1641`: Remove conversational pronoun on slide (§7)
+- `b55b74ef`: Remove English gloss from slide_text (§6)
+- `59564370`: Concise nominal slide style (§7) and shift invariance phrasing (§9)

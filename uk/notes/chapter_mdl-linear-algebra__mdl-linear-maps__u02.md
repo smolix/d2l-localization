@@ -9,3 +9,6 @@
 - 5e7fd4a8: The example in panel (c) collapses to a segment. In general a zero determinant gives zero area, which includes collapse to a point.
 - b22da505: All three axioms together determine the permutation sum.
 - 21a305e5: For a triangular matrix the diagonal permutation can give a nonzero term, but even that term vanishes if a diagonal entry is zero.
+- `4a94a451`: Усунено прийменникову кальку 'при множенні' (§3)
+- `41328772`: Усунено прийменникову кальку 'при транспонуванні' на слайді (§3)
+- `70de0145`: Прибрано англійську глосу на слайді (§6)

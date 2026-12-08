@@ -16,3 +16,9 @@
 - cb0a793c: оцінка відносної ширини околу передбачає рівномірний розподіл точок (cbeebe65).
 - 57adffc5: збережено наведений в оригіналі орієнтир у два логарифми обсягу вибірки. Як уточнено в u01 (689079ad), множник 2 належить аргументу для інваріантних оцінок, а загальна теорема дає порядок зростання.
 - 13837ea8: температурна межа стосується критика на основі косинусної подібності, а наближення гладким мінімумом виведено для точного критика.
+- `83445408`: Avoid consecutive sentences starting with 'Отже,'
+- `f5dd1714`: Ukrainian euphony: 'корелює з тим' after vowel
+- `e33d50bc`: §6 remove English gloss '(linear probe)' and harmonize '(Tschannen та ін., 2020)'
+- `75b69e39`: §7 remove pronoun 'ви' from slide_text
+- `27ccffbc`: §7 impersonal slide setup
+- `929db1fa`: §7 remove pronoun 'ваш' from slide_text

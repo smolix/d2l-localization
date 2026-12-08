@@ -5,3 +5,29 @@
 - cd1cdd19, 6d936477: Формули підраховують ваги матриць. Параметри зміщення дають доданки нижчого порядку, опущені в джерелі.
 - 09683d25, 52dd5563: Поріг у 7 байтів округлено. За g = 0,9 формула дає приблизно 6,58 байта.
 - 3e5f4fff: У доданку для уваги враховано також змішування значень, як пояснено в 65d996a9.
+- `075ae896`: §9 unify heading on паралельне префіксне сканування across chapter
+- `4ac014eb`: §9 align with glossary term множення матриць ('matrix multiplications')
+- `87427059`: §3 replace filler при цьому with водночас
+- `4f6d73de`: §3 eliminate filler При цьому and redundant ми
+- `ab53b684`: §9 unify subsection heading with body prose (#9b2f721a) and chapter roadmap
+- `c677c2e4`: §2 localize multi-person eponym with spaced em dash (Гілліса — Стіла)
+- `1ecba678`: §9 unify parallel prefix scan terminology across chapter
+- `c39b4c56`: §5 ungroup 4-digit integer per ДСТУ ISO 80000-1
+- `78a5f29d`: §3 replace При цьому with Водночас; §9 unify parallel scan terminology
+- `db3a8eda`: §9 unify parallel prefix scan terminology across chapter
+- `a33813a5`: §9 unify parallel prefix scan terminology across chapter
+- `62fe75bb`: §2 localize multi-person eponym Гілліса — Стіла; §9 unify scan terminology
+- `20cd62bf`: §9 unify parallel prefix scan terminology across chapter
+- `d4230553`: §2 localize multi-person eponym Гілліса — Стіла
+- `48bd9be4`: §9 unify parallel prefix scan terminology across chapter
+- `4dcbf897`: §9 unify parallel prefix scan terminology across chapter
+- `48bd9be4-2`: §9 unify parallel prefix scan terminology across chapter
+- `4dcbf897-2`: §9 unify parallel prefix scan terminology across chapter
+- `cb638701`: §9 unify parallel prefix scan terminology across chapter
+- `eb538359`: §9 unify parallel prefix scan terminology across chapter
+- `acd7ca6f`: §9 unify parallel prefix scan terminology across chapter
+- `794a17d9`: §7 concise nominal slide lead-in
+- `161af61f`: §6 remove slide English gloss; §7 nominal slide lead-in
+- `7744a306`: §7 nominal slide lead-in
+- `2eadb055`: §9 unify parallel prefix scan terminology across chapter
+- `3a2801f0`: §9 unify parallel prefix scan terminology across chapter

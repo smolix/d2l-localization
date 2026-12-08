@@ -9,3 +9,8 @@
 - 9713c9b2: The protected zero-sum example attains the bound. More generally, equality holds when the sum is almost surely constant.
 - bf9dc3dc: The marginal curve is a semicircle after vertical rescaling.
 - 67f30abd: The variance formula applies to the mean of independent draws with common variance, as established in the preceding unit.
+- `9f747979`: §6 Вилучено повторну англомовну глосу в межах файла.
+- `70961cd6`: §3 Замінено активний дієприкметник «зростаючу» на «зростальну».
+- `bdb7ea7b`: §6 Вилучено повторну англомовну глосу в межах файла.
+- `38bbf485`: §3 Усунено прийменникову кальку «інтеграл по» -> «інтеграл за».
+- `6486c975`: §7 Усунено займенник «ви» та розмовне звертання на слайді самоперевірки.

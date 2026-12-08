@@ -1,0 +1,1 @@
+- `30f50e8f`: Include canonical acronym DDIM for Denoising Diffusion Implicit Models.

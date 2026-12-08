@@ -7,3 +7,4 @@
 - d08779fa: The minibatch comparison describes an empirical trend. The prose now makes that scope explicit.
 - 61634499: The percentage describes the observed near-threshold regime. The translation keeps it separate from the mechanism above the threshold.
 - e2201d53: The reversal toward higher loss applies in directions of negative curvature. A Newton step near a saddle can have components in directions of both signs, so its overall change in loss need not be positive.
+- `6f3a90a7`: §6 remove duplicate intra-file English gloss

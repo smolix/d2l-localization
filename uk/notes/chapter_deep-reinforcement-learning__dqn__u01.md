@@ -1,0 +1,13 @@
+- `c4c3377b`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `e39f7031`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `b7a799b3`: Harmonized Deep RL terminology and/or §5 4-digit number formatting. Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `9265af0e`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `7be64a52`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `486893f4`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `6458e095`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `1092ca7e`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `1334c912`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `9bd23766`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `dcc216fe`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `6f93c5df`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `db513a2b`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.

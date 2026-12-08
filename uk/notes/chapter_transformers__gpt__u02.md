@@ -6,3 +6,20 @@
 - eafdc1b3: Хибне спрацювання перевірки чисел. «4,8 млн» передає «4.8M» з українською десятковою комою.
 - 99cc9585: «Catches the transposed matrix» уточнено за контекстом. Перевірка виявляє неправильну орієнтацію матриці, коли потрібне транспонування пропущено.
 - 7901b569: До переліку додано GeGLU, щоб узгодити слайд із рядком d498fb36 про Gemma 3 та підсумком db030636.
+- `7b9fd19b`: §6 remove English gloss in caption
+- `eb6ceffb`: §5 ungrouped 4-digit integer in prose cell
+- `313df5ab`: §6 omit lowercase English gloss in table_row
+- `1a5e47de`: §6 remove duplicate intra-file gloss
+- `db5a8885`: §6 remove duplicate intra-file gloss
+- `13a78e81`: §6 remove duplicate intra-file gloss; lowercase canonical gloss
+- `bd862735`: §5 ungrouped 4-digit integer in prose cell
+- `b5734b4e`: §5 ungrouped 4-digit integer in prose cell
+- `57d0fb9f`: §5 ungrouped 4-digit integer
+- `96082955`: §7 impersonal slide register
+- `bc0819c5`: §7 impersonal slide register
+- `ed3b2023`: §7 noun-phrase slide register
+- `3ec0f888`: Layer 2 harmonize [Frontier Comparison] kicker with moe.md
+- `2320b78c`: Harmonize 'frontier' with kicker #3ec0f888
+- `63d671b9`: §3 euphony after final '-й'
+- `eaf8bb5f`: §7 remove 'нашої' on slide
+- `6f4822f9`: §7 remove 'нашої' on slide

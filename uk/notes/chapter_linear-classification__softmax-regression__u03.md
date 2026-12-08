@@ -7,3 +7,8 @@
 - 6f00544a: єдиний мінімум очікуваних втрат відповідає строго належному правилу оцінювання. Джерело вживає ширший термін proper scoring rule.
 - 950c63bb, 19bc6c25: за нульового відступу класифікатор може вгадати клас залежно від правила розв’язання нічиєї. Нижня межа втрат діє для всіх прикладів із недодатним відступом і, зокрема, для всіх помилок.
 - f8c9cf28, 19bc6c25: наведені компоненти softmax у сумі дають 1,01 через незалежне округлення. Верхню цілу межу 8 656 у блоці 19bc6c25 отримуємо діленням на точне $\log 2$ і взяттям цілої частини. Ділення на округлене 0,693 дає інше число.
+- `82caaca3`: §6 keep original book title in link and harmonize exercise attribution format with classification.md#54de36c7
+- `9bc244ce`: §6 remove added English gloss in exercise
+- `d05ef142`: §6 remove added English gloss in exercise
+- `d907fa48`: §6 remove English gloss in slide_text
+- `2ab1d826`: §3/§7 concise slide phrasing without 1st-person plural 'Поділимо' or 'При цьому'

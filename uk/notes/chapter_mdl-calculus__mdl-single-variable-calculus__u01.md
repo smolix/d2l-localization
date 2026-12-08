@@ -14,3 +14,7 @@
 - 3997496a: Для леми Ферма потрібні нестрогі нерівності для однобічних різницевих відношень, як у доведенні в основному тексті.
 - dfc583bd: Додано умову неперервності в точці зміни знака, наявну у формулюванні в основному тексті.
 - 1ce7d571: Уточнено, що строга нерівність у передбаченні лінійної моделі стосується ненульової похідної.
+- `61f07584`: §6/§7 remove added English gloss from slide_text
+- `09901f36`: §6/§7 remove added English gloss from slide_text
+- `59f447b2`: §7 concise noun-phrase slide style without 1st-person plural verbs
+- `6efd2909`: §6/§7 remove added English gloss from slide_text

@@ -8,3 +8,16 @@
 - 68c49a63, 220b0d08: Критерій за кодом допускає значення 250. Винагорода близько 9 характерна для більшості невдалих запусків, як зазначено в основному тексті.
 - e21ea8be: Формула дає точний градієнт покрокової сурогатної функції на зібраному пакеті.
 - fd3944ad: Монотонне поліпшення стосується теоретичної межі TRPO. Практичний варіант із середньою дивергенцією в таблиці замінює нею максимальну дивергенцію в цій межі.
+- `ccf059a6`: Removed duplicate noun before :eqref: (§8), replaced 'При' with 'За' (§3), and harmonized actor-critic.
+- `0502771f`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `7d59fd5a`: Removed duplicate noun 'формулу' before :eqref: (§8).
+- `2f629dc2`: Explicitly specified that clip fraction counts every ratio outside the band on either side regardless of advantage sign (§10).
+- `7545b5cc`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `6d439b61`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `51d036ab`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `106c4043`: Harmonized Deep RL terminology and/or §5 4-digit number formatting. Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `d4b5f38f`: Replaced 'при' with 'за' (§3).
+- `134ff6d0`: Replaced 'при усіченні' with 'під час усічення' (§3).
+- `9c0f1fc1`: Replaced 'при' with 'за' (§3).
+- `be83de85`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `c3da831d`: Replaced 'при' with 'за' (§3).

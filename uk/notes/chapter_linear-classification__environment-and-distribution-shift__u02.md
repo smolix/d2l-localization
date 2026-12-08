@@ -7,3 +7,10 @@
 - a471d16c: The glossary warning for “bias” is a false positive. Here the feedback loop reinforces an initial policing bias («упередженість»). The listed glossary senses cover a model offset and estimator bias.
 - 1189f46d, 667fad3d: The question gives the relative effective sample size, while the answer reports the effective count for n = 1000. The count corresponds to a fraction of about 0.0183.
 - f2083461: “Neither” means neither conditional is assumed invariant. Concept shift requires a change in the label conditional and does not impose a separate condition on the reverse conditional.
+- `019d54c4`: §6 remove duplicate intra-file English gloss (1st mention at #de79d1b2)
+- `46921c63`: §6 remove duplicate intra-file English gloss (1st mention at #35625807)
+- `d7ef2ea8`: §6 remove duplicate intra-file English gloss (1st mention at #ef31390f)
+- `a75b302b`: §6 remove duplicate intra-file English gloss (1st mention at #ef31390f)
+- `1b4b48e6`: §9 & decisions.md canonical 'ефективний обсяг вибірки' for effective sample size
+- `bd9216d9`: §7 remove pronoun 'ви' in slide_text
+- `f09d1907`: Harmonize canonical plural 'сандалії' (from 'сандалія') across Ch 3

@@ -8,3 +8,9 @@
 - 9ae46741: The reported distances imply an approximate doubling.
 - f22b439f: For nonzero generator parameter the supremum is approached in the limit. There is no finite best response.
 - 354c6a88: The log-density ratio is defined where the common density is positive. Outside that region it is not defined by the displayed formula.
+- `a0dadcc0`: Use concise canonical 'критик' for EN 'critic' (decisions.md)
+- `95e99743`: Write 4-digit integers without thousands space (style.md §5)
+- `99917632`: Noun-phrase slide style matching EN 'Integrating ... confirms ...:' (style.md §7)
+- `954617e6`: Noun-phrase slide style matching EN 'Maximizing ... subtracts ...' (style.md §7)
+- `8103b8de`: Avoid 'маємо' on slide_text (style.md §7)
+- `11c219c6`: Noun-phrase slide style matching EN 'Expanding ... gives:' (style.md §7)

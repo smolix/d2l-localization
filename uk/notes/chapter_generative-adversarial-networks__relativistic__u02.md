@@ -9,3 +9,6 @@
 - fcb90de7, b401ae0b: За неперетинних носіїв обидві дивергенції вже дорівнюють log 2, тож відношення дорівнює 1.
 - 2b05de8b, 5e65481b: Гауссівські розподіли зі скінченним зсувом перекриваються, тому різке розділення оцінок стосується типових зразків.
 - 2288bd7b: Хибне попередження перевірки чисел. Англійське 2,600 записано як 2 600 із пробілом між групами цифр.
+- `a97188e2`: Noun-phrase slide intro matching EN 'Counting, over all assignments ..., the collisions ...:' (style.md §7)
+- `b4df2e32`: Remove conversational 'ви' on slide_text (style.md §7)
+- `aa55925c`: Remove conversational 'ви' on slide_text using impersonal '-но' form (style.md §7)

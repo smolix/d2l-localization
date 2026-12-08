@@ -10,3 +10,10 @@
 - 0c156638: За фіксованого стандартного відхилення 0,02 із шириною зростає коефіцієнт підсилення дисперсії, як і показано формулою на слайді.
 - f7c75717: Квадратичний закон стосується масштабування обох матриць одним коефіцієнтом. Саме по собі зростання спектральних норм цього не гарантує.
 - 3cc4f5fd, 10844088, 0d385a2e, df5cff3c: Доданок для числової стабільності в знаменнику робить рівність норм та інваріантність до масштабування наближеними. Для QK-Norm із прикладу, без додаткових коефіцієнтів підсилення, верхня межа логітів зберігається.
+- `76a8fffb`: §1/decisions.md harmonize positionwise feed-forward network
+- `8351bfcd`: §3 replace 'при цьому' calque
+- `87e27c8f`: §1/decisions.md harmonize positionwise FFN on slide
+- `6d16f412`: §7 concise noun-phrase slide register
+- `42e34be6`: §7 impersonal slide register & 'передових' consistency
+- `88fa45c7`: §7 impersonal slide register
+- `30ec0071`: §6/§7 remove English gloss and 1st-person verb on slide

@@ -15,3 +15,9 @@
 - 591d6529, a8bfa667: Restored the density and inverse-function hypotheses from the body where the summary table states the identities.
 - 511f91d9: Read the source’s shorthand as empirical risk and SGD gradients being unbiased estimators under the appropriate sampling assumptions.
 - 2a4eacc5: The summary formulas inherit the earlier hypotheses, including nonnegativity and a positive threshold for Markov’s inequality and finite, nonzero variance for the displayed Chebyshev form.
+- `16abd423`: §6 Вилучено повторну англомовну глосу в межах файла.
+- `ef9bf0db`: §6 Вилучено повторну англомовну глосу в межах файла.
+- `b340c2ab`: §6–§7 Очищено заголовок математичного твердження від повторної англомовної глоси.
+- `522deabc`: §8 Усунено зайві зовнішні дужки навколо :eqref:.
+- `91842d93`: §7 Безособовий стиль підпису до рисунка.
+- `294413a6`: §7 Телеграфний стиль слайда самоперевірки без розмовного звертання.

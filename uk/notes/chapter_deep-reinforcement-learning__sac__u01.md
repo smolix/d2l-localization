@@ -11,3 +11,12 @@
 - a9e3f451: Поліпшення м’якої цінності на слайді спирається на умови твердження.
 - 4f72deb8: Вираз у формулі є логарифмом густини, а маса в граничних точках виключає існування неперервної густини для всього розподілу.
 - 699f940c: Біля кожної межі стискається відповідний хвіст. Пік, про який ідеться в описі рисунка, виникає біля верхньої межі.
+- `6e4c07ac`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `36dcbe6a`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `bb369864`: Harmonized Deep RL terminology and/or §5 4-digit number formatting. Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `50a48faf`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `b9a64894`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `1f6db362`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `6169a044`: Harmonized Deep RL terminology and/or §5 4-digit number formatting. Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `df56e321`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `b94e2eb0`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.

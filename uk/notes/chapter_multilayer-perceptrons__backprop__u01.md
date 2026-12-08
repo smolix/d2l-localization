@@ -7,3 +7,22 @@
 - 8f36b97e — Твердження про єдине узгодження форм стосується загального випадку. За випадкового збігу розмірів можливі й інші формально допустимі добутки.
 - 63815ea4 — Висновок про припинення оновлень стосується прикладу без згасання ваг і без інших внесків оптимізатора. Згасання ваг або стан оптимізатора можуть спричинити оновлення за нульового градієнта втрат.
 - d32644ad — Добуток $\mathbf{H}^\top\mathbf{G}_{\mathbf{O}}$ є результатом згортання вектора з матрицею Якобі. У джерелі цей добуток названо об’єктом згортання.
+- `cefa09b6`: Ukrainian euphony: 'у' after consonant cluster 'нь' before 'б' (§3)
+- `1c1dfb36`: Nominal slide phrasing (§7)
+- `eadc9beb`: Remove conversational 'нашому' on slide (§7)
+- `5a589966`: Nominal slide phrasing (§7)
+- `e634be2f`: Nominal slide phrasing (§7)
+- `93d29a19`: Concise 3rd-person slide phrasing (§7)
+- `f545a8c8`: Concise 3rd-person slide phrasing (§7)
+- `08e384b5`: Nominal slide phrasing (§7)
+- `ae9382f3`: Nominal slide phrasing (§7)
+- `25b33e0d`: Nominal slide phrasing (§7)
+- `b197aa82`: Impersonal slide phrasing (§7)
+- `58a4b519`: Remove English expansion in slide_text and use telegraphic phrasing (§6/§7)
+- `799c3afa`: Remove conversational 'нашому' and 1st-person verb on slide (§7)
+- `54396114`: Remove forbidden English gloss in slide_text (§6)
+- `4281f3c3`: Remove conversational 'ви' and harmonize Concept Check lead-in (§7)
+- `3b454001`: Remove conversational 'нашому' on slide (§7)
+- `e6a84cac`: Remove English gloss in slide_text (§6)
+- `05c831e6`: Parallel nominal phrasing in table_row (§7)
+- `382af61b`: Parallel nominal phrasing in table_row (§7)

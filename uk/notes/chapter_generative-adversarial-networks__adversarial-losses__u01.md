@@ -21,3 +21,13 @@
 - d4917dfe: у стовпці обмежень «spectral norm» означає спектральну нормалізацію, описану в підрозділі про змагальні цільові функції.
 - 0f68cdd7: ширина ядра задає масштаб помітного градієнта. Для гауссівського ядра градієнт може бути ненульовим і на більших відстанях.
 - 23bd1023: втрати за модулями DFT лишають фази невизначеними. Незалежність фаз і клацання є можливими наслідками.
+- `72917b8c`: Write 4-digit integers without thousands space (style.md §5)
+- `0b297d0a`: Use concise 'змагальний критик' for EN 'adversarial critic'
+- `bf221b7d`: Use concise 'змагальні критики' for EN 'adversarial critics'
+- `d2dd9303`: Noun-phrase slide style matching EN 'Adding and subtracting ... eliminates ...' (style.md §7)
+- `c4dcf445`: Use concise 'змагальний критик' for EN 'Adversarial critic'
+- `2456dca4`: Remove conversational 'ви' on slide_text (style.md §7)
+- `dcc5edb1`: Remove forbidden English gloss in slide_text while keeping acronym DFT (style.md §6)
+- `23db34b8`: Match singular EN '**Answer:**' for Question 3 consistently across chapter slides
+- `e49cd810`: Use concise 'змагальний критик' for EN 'adversarial critic' with із/зі euphony
+- `1c43dba2`: Use concise 'змагальний критик' for EN 'Adversarial Critic'

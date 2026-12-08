@@ -10,3 +10,14 @@
 - 3d7fc488: Хибне попередження про 0.1. У прозі десятковий дріб записано як 0,1.
 - ce0809f3, 7086b512: Хибні попередження про 6. Англійське 6.5M передано як 6,5 млн.
 - 724be03b: Хибне попередження про 1. Кількість векторів передано словом «один».
+- `72ac6143`: §3 euphony after closing paren
+- `64cf8649`: §3 euphony after '0' (нуль)
+- `afff07f5`: §7 remove 'наш' on slide
+- `49827e40`: §9 'усереднювальне агрегування'
+- `29290362`: §9 'усереднювальне агрегування'
+- `8e1f839b`: §6 keep only Latin acronym on slide
+- `c6a60229`: §6 remove English gloss on slide; §3 euphony
+- `45fd7828`: §7 impersonal slide register
+- `8fe65723`: §7 noun-phrase slide register
+- `88c71ef3`: §6/§7 remove 'нашій/ми' and English gloss on slide
+- `135cbdc3`: §7 telegraphic slide register

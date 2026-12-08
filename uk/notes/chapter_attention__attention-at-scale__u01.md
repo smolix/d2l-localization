@@ -7,3 +7,22 @@
 - 6d83682e: $2.7 \times 10^{11}\text{ FLOPs}$ — кількість операцій, тож її поставлено поруч з обчисленнями, а не з пропускною здатністю.
 - b50ce8b4: каузальну маску застосовують до оцінок перед обчисленням функції softmax. У результаті замасковані позиції мають нульові ваги.
 - ac9cb8c1: інтервал $(0, 1]$ стосується точної арифметики. У форматі зі скінченною точністю мала експонента може округлитися до нуля, як зазначено у вправі про поточний максимум.
+- `0bf51322`: §7: 3rd-person descriptive prose in caption without 1p verbs
+- `117c16eb`: §7: concise declarative slide prose
+- `25e85e8e`: §7: concise noun-phrase lead-in on slide
+- `28225dbf`: §7: impersonal declarative slide prose
+- `51bfce1e`: §7: parallel infinitives on slide
+- `01f5d34b`: §7: 3rd-person slide prose
+- `e9ce6919`: §7: 3rd-person parallel verbs on slide
+- `2e6d6ac2`: §7: compact noun-phrase slide title without 1p verb
+- `484eb9dd`: §7: impersonal slide prose
+- `928ee460`: §7: impersonal slide prose
+- `f976b9ab`: §7: concise declarative slide prose
+- `f8d7fed5`: §7: impersonal -но form on slide
+- `4bd9411a`: §7: concise noun phrase on slide
+- `5d907989`: §7: concise noun phrase on slide
+- `3bba3560`: §7: concise noun phrase on slide
+- `19d334b2`: §7: concise declarative slide prose
+- `7eb39658`: §6: remove added English gloss on slide
+- `e0943ca8`: §7: concise noun phrase on Concept Check slide
+- `2d71fd16`: §7: concise noun phrase on Summary slide

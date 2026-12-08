@@ -11,3 +11,12 @@
 - 9b1a240e, d5ad3b48: The ratio of singular values describes relative proximity to singularity.
 - 2e0f8046: The classification as a rotation or a reflection applies in the plane. Preservation of dot products, norms, and angles holds in all dimensions.
 - 291b4b39: The linear operation count applies to computing the sign and log-magnitude directly from the diagonal. NumPy’s general slogdet routine uses LU factorization.
+- `1922899e`: Прибрано повтор англійської глоси в межах файла (§6)
+- `17e36f2d`: Прибрано повтор англійської глоси в межах файла (§6)
+- `01dbaee4`: Усунено прийменникову кальку 'При множенні' (§3)
+- `b934f937`: Збережено 'ненульовий визначник' відповідно до оригіналу й глосарія
+- `2e9891f6`: Прибрано повтор англійської глоси в межах файла (§6)
+- `4503e8cf`: Узгоджено термін 'вироджена матриця' із глосарієм
+- `099cff9e`: Прибрано англійську глосу на слайді (§6)
+- `8bfd1242`: Стислий безособовий виклад у підсумковій таблиці
+- `43c9ccb4`: Безособове формулювання в підсумковій таблиці

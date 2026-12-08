@@ -5,3 +5,5 @@
 - 537f55d7: The converse inherits the almost-sure qualification from the proposition. The translation states it explicitly.
 - b629c7a5: The cross terms vanish in expectation. The products of centered draws need not vanish individually.
 - 36a0bb8b, 3eb12e1b: The vector need not have unit length. The translation describes the dot product, which gives a scaled projection for a nonunit vector.
+- `2a06d896`: §6 Вилучено повторні англомовні глоси в межах файла.
+- `b0501049`: §6 Вилучено повторну англомовну глосу в межах файла.

@@ -5,3 +5,10 @@
 - c55c2199: «Eliminates overestimation» суперечить bb964254, де передбачення ще перевищує оптимум на 4 вузьких журналах. У перекладі йдеться про медіанне передбачення.
 - 58ae8850: У джерелі «subtracts» стоїть перед від’ємною поправкою. У перекладі від’ємна поправка додається, як у формулі оновлення за Беллманом.
 - 0c6e0ed9: У першому розрахунку точніші наближення дають 0,429 і 0,271. Вихідний запис у захищеній формулі збережено, і висновок про поріг лишається чинним.
+- `508d448f`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `e31b8e4f`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `820058ca`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `0ff26c1e`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `23915724`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `9e55f275`: Removed conversational pronoun 'ви' on slide (§7).
+- `a4167b05`: Removed conversational pronoun 'нашого' on slide (§7).

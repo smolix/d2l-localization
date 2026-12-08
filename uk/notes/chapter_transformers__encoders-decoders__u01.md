@@ -5,3 +5,21 @@
 - 0b203097: частка точно відновлених байтів (близько 53 %) охоплює всі замасковані позиції вікна. Середні втрати в цьому пункті стосуються внутрішніх позицій.
 - 1208c7fa: хибне числове попередження. «2-sided» передано як «двобічний».
 - 64f43024: хибне числове попередження. «6-layer» передано як «шестишаровий».
+- `222e20ca`: §9 use binding glossary term 'кодувальник-декодувальник' matching index.md
+- `97508c8c`: §7 impersonal slide register
+- `97508c8c-2`: §7 impersonal slide register
+- `89fea7c4`: §7 impersonal slide register
+- `0eebc105`: §7 noun-phrase slide register
+- `c0941cc5`: §7 impersonal slide register
+- `e74d86d3`: §7 3rd-person slide register
+- `943ce95e`: §6/§7 remove English gloss and 1st-person verb on slide
+- `954cf6d9`: §7 impersonal slide register
+- `89cbcf40`: §7 impersonal slide register
+- `801e2e2d`: §7 remove 'наша' on slide
+- `89cbcf40-2`: §7 impersonal slide register
+- `801e2e2d-2`: §7 remove 'наша' on slide
+- `01bb59df`: §7 noun-phrase slide register
+- `88ab4966`: §7 impersonal slide register
+- `57efd542`: §6 remove English gloss on slide
+- `8ef5f784`: §7 remove 'ви' on slide
+- `8dadebd0`: §7 remove 'нашій' on slide

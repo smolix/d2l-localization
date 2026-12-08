@@ -10,3 +10,10 @@
 - d0f98d52: Перелічено засоби, які допомагають утримувати сингулярні значення поблизу одиниці. Оригінал надто категорично називає їх необхідними.
 - 93e98a4f: Додаткову пам’ять оцінюють відносно довжини обчислення, за фіксованого розміру поточних даних.
 - 7d67e925: Приблизно потрійна кількість операцій у попередньому підрозділі враховує прямий і зворотний проходи разом.
+- `c3a4f568`: §6 remove duplicate intra-file English glosses, retain JVP and VJP acronyms
+- `0e4d455a`: §6 remove duplicate intra-file English gloss
+- `0b19e3fd`: §6 remove duplicate English gloss in tab_note
+- `77f637f8`: §7 concise impersonal slide phrasing without Візьмімо
+- `176a8091`: §7 concise impersonal slide phrasing without Візьмімо
+- `2fa9c400`: §7 remove conversational ви on slide and harmonize Review & Practice intro
+- `247cb8b0`: §5 ungrouped 4-digit integer 1000 & §7 remove conversational Нам on slide

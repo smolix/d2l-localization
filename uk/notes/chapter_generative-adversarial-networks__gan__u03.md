@@ -12,3 +12,21 @@
 - a5240a60: Функція виграшу максимізується, тому перехресна ентропія входить зі знаком мінус.
 - 3a3e1670: Хибне спрацювання термінологічної перевірки. Дієслово bias тут означає «систематично спотворювати гістограму».
 - cb51a299: У досліді обчислено коефіцієнт детермінації R². Джерело називає його explained variance, як і в описі експерименту.
+- `7979783e`: Remove duplicate English glosses in body prose while keeping acronym MLP (style.md §6); Remove duplicate English gloss in body prose (style.md §6)
+- `cf73283c`: Ungroup 4-digit integers and remove forbidden English gloss in exercise (style.md §5, §6)
+- `f8be1a3c`: Use parallel infinitives on slide_text (style.md §7)
+- `79a7bbe8`: Concise telegraphic slide style without 1st-person plural verb (style.md §7); Lowercase continuation after 'За позначення ...'
+- `4108d7a4`: Concise noun-phrase slide style (style.md §7)
+- `35cfc4ae`: Avoid 'маємо' on slide_text (style.md §7)
+- `76ab0b59`: Concise telegraphic slide clause without 'отримуємо' (style.md §7)
+- `f84e15b8`: 3rd-person slide description and Ukrainian 'та ін.' for 'et al.' (style.md §7)
+- `c0087243`: Impersonal slide description without 1st-person plural verbs (style.md §7)
+- `f84e15b8-2`: 3rd-person slide description and Ukrainian 'та ін.' for 'et al.' (style.md §7)
+- `c0087243-2`: Impersonal slide description without 1st-person plural verbs (style.md §7)
+- `1baf7ead`: Impersonal slide style matching trailing colon (style.md §7)
+- `4ab4f9f3`: Impersonal slide style preserving 'never evaluates' (style.md §7)
+- `0246a421`: Noun-phrase slide style matching EN structure and trailing colon (style.md §7)
+- `e9aef6fa`: Noun-phrase slide style without 1st-person plural verbs (style.md §7)
+- `4cf9c11d`: Concise noun-phrase slide style without 1st-person plural verbs (style.md §7)
+- `1ba5b30c`: Impersonal slide style without 1st-person plural verb (style.md §7)
+- `c0662d79`: Remove conversational 'ви' on slide_text and match EN trailing colon (style.md §7)

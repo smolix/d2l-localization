@@ -1,0 +1,2 @@
+- `e17a120d`: §3 avoid 1st-person plural verb in exercise prompt
+- `c233aa95`: §6 omit added English gloss in exercise

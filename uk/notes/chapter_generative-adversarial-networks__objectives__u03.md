@@ -4,3 +4,5 @@
 - c3d48236: False-positive number warning. «Першого порядку» preserves the 1 in Wasserstein-1.
 - d0822db7: The supplied `train_toy` records JS every 200 steps and uses one critic update and a common batch size by default. The two controls require adapting the training loop.
 - 84b3b57e: Part three uses the two-dimensional mixtures from the critic-link experiment, as indicated by the supplied critic and grid. The first two parts use a different Gaussian setup.
+- `f64d284f`: Remove forbidden English gloss in exercise (style.md §6)
+- `fe1858c5`: Remove forbidden English gloss in exercise (style.md §6)

@@ -9,3 +9,12 @@
 - 7d15b2bb: У заголовку слайда йдеться про нульові втрати, але далі зазначено втрати приблизно до десяти балів. У перекладі заголовок узгоджено з цією межею.
 - aad6789f: Десятикратне масштабування оптимальної температури стосується точної задачі з обмеженням на ентропію. Незмінна форма градієнта сама по собі не гарантує збіжності процедури навчання до масштабованого оптимуму.
 - a69fac6c: Вираз дорівнює нулю через округлення гіперболічного тангенса до одиниці у float32. Це не вихід за нижню межу діапазону під час віднімання.
+- `cd024928`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `f5188bbd`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `a9884e84`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `6d78db23`: Rewrote conversational imperative 'Порівняймо' into concise slide prose (§7).
+- `29bcd7d9`: Removed conversational pronoun 'ви' on slide (§7).
+- `a43955d3`: Rewrote 2nd-person verbs into impersonal mathematical phrasing on slide (§7).
+- `a1fcfdf0`: Rewrote 2nd-person verb into infinitive on slide (§7).
+- `f67053a0`: Streamlined slide phrasing with impersonal infinitive (§7).
+- `b0e32c95`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.

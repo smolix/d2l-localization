@@ -1,0 +1,4 @@
+- `ef7763ae`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `03f34a7b`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `6727e182`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `d4c9ebf6`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.

@@ -184,6 +184,7 @@ slides_index.part_fallback: "У цій частині немає презент�
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "Видання для {fw}"
 pdf.blurb: "Інтерактивна книжка про глибоке навчання з кодом, математикою й обговореннями."
+# The bibliography's title in the PDFs and the HTML book (references.qmd).
 pdf.references: "Список літератури"
 pdf.chapter: "Розділ"
 pdf.section: "Підрозділ"
@@ -231,10 +232,6 @@ notebooks.cpu_note_pytorch: |2+
   Використайте `pylock.lm-cpu.toml` (або `pylock.lm-gpu.toml`) в окремому
   віртуальному середовищі. Наприклад, спочатку виконайте `uv venv --python 3.12 .venv-lm`, а потім
   `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
-
-
-
-
 
 notebooks.cpu_note_mxnet: |2+
   На комп’ютерах з Apple Silicon використайте `pylock.cpu-macos.toml` замість `pylock.cpu.toml`.

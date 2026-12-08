@@ -1,0 +1,5 @@
+- `75cbaf74`: Remove forbidden English glosses in exercise (§6)
+- `d9ad732f`: Remove forbidden English glosses in exercise (§6)
+- `6f5aa4d6`: Remove forbidden English glosses in exercise (§6)
+- `db8d98d7`: Remove forbidden English gloss in exercise (§6)
+- `3505f5e8`: Remove forbidden English glosses in exercise (§6)

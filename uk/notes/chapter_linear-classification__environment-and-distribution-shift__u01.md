@@ -6,3 +6,7 @@
 - 28d2d95a: “Everywhere” means on the source support. With target coverage it extends to the target, as explained in the importance-weighting derivation.
 - 3471f16d: The slide rounds the weight to 55, as the more precise value in 667fad3d confirms.
 - d0321a42: The slide numbers its positive class 2, while exercise 0c928452 uses 1. Both indices are preserved.
+- `6c77d41e`: §9 & decisions.md canonical 'ефективний обсяг вибірки' for effective sample size
+- `0bc3bb7a`: §9 & decisions.md canonical 'ефективний обсяг вибірки' for effective sample size
+- `f868944a`: §9 & decisions.md canonical 'ефективний обсяг вибірки' in kicker
+- `748d079d`: §9 & decisions.md canonical 'ефективний обсяг вибірки' in slide_text

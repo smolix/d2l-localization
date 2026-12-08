@@ -6,3 +6,13 @@
 - 6e12250f: «Tangent lines» перекладено як «опорні прямі», оскільки опис через спряжену функцію охоплює також випадки, де звичайна дотична не визначена.
 - 3a60eb48: Значення JS зі зсувом отримуємо за оптимального дискримінатора, як уточнено на наступному слайді.
 - 9306d0fc: Попередження глосарія стосується іншого значення «bias». Тут ужито лексиконний термін «несиметричність монети». Нескінченна пряма KL-дивергенція в прикладі потребує додатної ймовірності рідкісного результату за розподілом даних.
+- `51e4536b`: §6 remove duplicate intra-file English gloss
+- `0dfac395`: §6 keep only acronym (TV) on subsequent mention
+- `64ad1ff1`: §6 keep only acronym (GAN) on subsequent mention
+- `b5378fe9`: §7 replace colon inside slide_title with spaced em dash
+- `78178fc3`: §7 impersonal slide register
+- `9bb70ea3`: §7 concise impersonal slide question
+- `0c78ae36`: §7 concise slide register
+- `550d7b1b`: §7 impersonal slide register
+- `5022494d`: §7 nominal slide register
+- `5bcd9439`: §7 nominal slide register

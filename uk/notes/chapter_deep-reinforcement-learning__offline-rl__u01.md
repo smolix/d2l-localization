@@ -5,3 +5,7 @@
 - 709237c1: $0.4375$ — математичне сподівання за можливими результатами єдиної спроби другого важеля; якщо ця спроба вже дала одиницю, вибір другого важеля дає в середньому $0.25$.
 - 119ffd2d: Таблиці різняться щонайбільше на 0,006, а цінності жадібних стратегій збігаються з наведеною точністю. У перекладі йдеться про близькі результати.
 - 28aef53f: У джерелі «subtracts» стоїть перед уже від’ємним доданком. Переклад зберігає формулу й передає доданок як від’ємну поправку відповідно до оновлення на слайді.
+- `3954d209`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `f5c0a2be`: Added missing comma before subordinate clause 'якщо'.
+- `87400ca6`: Fixed instrumental plural case agreement 'за всіма 40 вузькими наборами даних' and streamlined slide lead-in.
+- `bea038e5`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.

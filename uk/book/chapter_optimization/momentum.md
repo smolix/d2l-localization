@@ -156,7 +156,7 @@
        :exlabel:`ex_momentum-stability`
 
 <!--en:9dc3878e-->
-1. **Метод інерції у формі експоненційного усереднення.** Порівняйте :eqref:`eq_momentum` з нормованою формою інерції на основі експоненційного ковзного середнього (exponential moving average, EMA), $\mathbf{m}_t = \beta\mathbf{m}_{t-1} + (1-\beta)\mathbf{g}_t$, $\mathbf{x}_{t+1} = \mathbf{x}_t - \alpha\mathbf{m}_t$, яку використовує Adam (:numref:`sec_adam`). Покажіть, що $\mathbf{m}_t = (1-\beta)\mathbf{v}_t$, тож обидві траєкторії збігаються за $\alpha = \eta/(1-\beta) = \eta_{\text{eff}}$.
+1. **Метод інерції у формі експоненційного усереднення.** Порівняйте :eqref:`eq_momentum` з нормованою формою інерції на основі експоненційного ковзного середнього (EMA), $\mathbf{m}_t = \beta\mathbf{m}_{t-1} + (1-\beta)\mathbf{g}_t$, $\mathbf{x}_{t+1} = \mathbf{x}_t - \alpha\mathbf{m}_t$, яку використовує Adam (:numref:`sec_adam`). Покажіть, що $\mathbf{m}_t = (1-\beta)\mathbf{v}_t$, тож обидві траєкторії збігаються за $\alpha = \eta/(1-\beta) = \eta_{\text{eff}}$.
    :exlabel:`ex_momentum-averaged-form`
 
 <!--en:7487ec2a-->
@@ -346,7 +346,7 @@
 [40 кроків проти 139]{.kicker}
 
 <!--en:64d83061-->
-- Для нашої долини ($\lambda_1 = 0.2, \lambda_2 = 4.0, \kappa = 20$)
+- Для розглянутої долини ($\lambda_1 = 0.2, \lambda_2 = 4.0, \kappa = 20$):
   - Оптимальні параметри становлять $\eta^\star \approx 0.668$ і $\beta^\star \approx 0.403$.
   - Множник стягування за крок падає з $0.905$ у звичайному градієнтному спуску до $\sqrt{\beta^\star} \approx 0.635$.
   - Кількість кроків до відносної похибки $10^{-6}$ зменшується (**$3.5\times$**) **зі $139$ до $40$ кроків**.

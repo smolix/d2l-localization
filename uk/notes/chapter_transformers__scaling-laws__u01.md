@@ -5,3 +5,20 @@
 - 4998f802: формула підсумовує витрати за всіма N параметрами, хоча вступний рядок описує окрему проєкцію з P параметрами.
 - 8416a8ec, 5e7f7910: поправка близько 8 % і поріг у 24 576 токенів відповідають підрахунку без пропуску замаскованих плиток. Це уточнено в перекладі згідно з формулами на тому самому слайді.
 - 57bce442: хибне попередження про пропущене число 3. Під час перевірки чисел послідовність «3 405B» розпізнається як число з розділеними розрядами. Назву Llama 3 405B збережено дослівно.
+- `1a4381eb`: Layer 2 harmonize 'закони масштабування' across chapter
+- `e67a1825`: §8 case framing before :eqref:
+- `3c95af28`: §6 remove English gloss in caption
+- `d1633d65`: §8 case framing before :eqref:
+- `c7f196dd`: §3 euphony after 'N'
+- `c85e2d1a`: §7 remove 'нашої' on slide
+- `d5514c9c`: §6 remove English gloss on slide and avoid back-to-back parentheses
+- `6eebfcbf`: §7 impersonal slide register
+- `83d14f1a`: §7 impersonal slide register
+- `43d4b08f`: §7 impersonal slide register
+- `6a370cef`: §7 infinitive slide register
+- `73fcc85d`: §7 noun-phrase slide bullet header
+- `a3700fa1`: §7 telegraphic slide register
+- `6c12c439`: §7 noun-phrase slide register
+- `b34a3f48`: §7 noun-phrase slide register
+- `025f4585`: §7 remove 'ви' on slide
+- `26099519`: §7 slide register; §3 euphony

@@ -7,3 +7,9 @@
 - 700c48d8: Rendered “squares the variance” according to the formula. The variance is multiplied by the square of the scale factor.
 - 9b9cf5a2: Stated the condition for the proposed probabilities to be nonnegative. At the endpoint, the central point has zero mass, leaving two atoms.
 - 91d272de: Made the independence and common distribution of the observations explicit, as required by the stated variance of the sample mean.
+- `80bd6322`: §8 Усунено зайві зовнішні дужки навколо :eqref:.
+- `079a7c09`: §6 Вилучено повторну англомовну глосу в межах файла.
+- `75343d2a`: §7 Безособовий стиль підпису до рисунка.
+- `e4382b80`: §7 Узгоджено крапку всередині жирного заголовка пункту слайда.
+- `93729bed`: §6 Вилучено англомовну глосу на слайді, збережено абревіатуру LOTUS з оригіналу.
+- `c1415628`: §7 Узгоджено крапку всередині жирного заголовка пункту слайда.

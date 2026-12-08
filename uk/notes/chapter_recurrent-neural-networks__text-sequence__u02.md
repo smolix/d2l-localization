@@ -6,3 +6,10 @@
 - d2f34409, ab94b41d: П’ять — це кількість груп у поясненні виразу GPT-2. Деякі групи об’єднують кілька альтернатив, розділених вертикальною рискою.
 - 29e155ff: Уточнено, що в деревах злиття байти є листками. Корінь відповідає результату злиттів.
 - 136b7699: У джерелі помилково сказано про 4 096 злиттів. Код навчає словник із 4 096 токенів, у якому 256 позицій відведено під окремі байти.
+- `bc4f8f56`: §6 remove duplicate English gloss in file (kept at #0cf745c7)
+- `ad3d29b1`: §5 ungrouped 4-digit integer 1024
+- `892969d4`: §5 ungrouped 4-digit integer 4096
+- `e3ed9e4d`: §5/§6 ungrouped 1024 and remove slide English gloss
+- `e577d933`: §5 ungrouped 4-digit integer 4096
+- `afddaa28`: §5 ungrouped 4-digit integer 4095
+- `17deb797`: §5/§7 ungrouped 1024 and remove slide pronoun 'нашому'

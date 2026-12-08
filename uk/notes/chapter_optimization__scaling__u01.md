@@ -6,3 +6,13 @@
 - c317d270: В англійському тексті «the $1/m$ divisor». За правилом вище $1/m$ — множник, а дільником є $m$. У перекладі вжито «без множника $1/m$».
 - 91432ff5: В останній клітинці наведено добутки без явного множника $1/m$. Висновок про їхній порядок застосовується до ефективних ваг і оновлень після масштабування.
 - 27fd3c74, 0ac8c2e6: Джерело наводить різні нижні межі штрафу за перенесення за SP. В основному тексті це $0.10$ ната, а на слайді $0.09$ ната. Обидва значення збережено.
+- `cb5655ed`: §6 separate inline math token from citation parentheses in slide_text
+- `5fa92e00`: §7 remove pronoun "нашому" in slide_text
+- `efdd57f4`: §7 nominalize slide_text lead-in
+- `18cd5ae7`: §7 impersonalize slide_text
+- `64f9204f`: §7 nominalize slide_text lead-in
+- `98667bb9`: §7 remove pronoun "ви" in slide_text
+- `c12733f2`: §7 remove pronoun "нашого" in slide_text
+- `a870f9d8`: §7 remove pronoun "ви" in slide_text
+- `23db34b8`: Singular "**Відповідь**" matching EN "**Answer:**" for single Question 3
+- `67a49071`: §7 impersonalize slide_text

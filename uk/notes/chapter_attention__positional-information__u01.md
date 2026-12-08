@@ -11,3 +11,8 @@
 - a2f437e0: Код обчислює кути у форматі float32, а до типу вхідного тензора приводить значення синусів і косинусів.
 - aebe575f: Оцінювання охоплює й навчальну довжину 128, хоча в заголовку джерела згадано лише довгі вікна.
 - 2fe4c0bc: Вагу віддалених ключів показано після округлення до трьох знаків після коми, як у коді експерименту.
+- `0a82d622`: §7: impersonal slide prose
+- `02e9aeb1`: §7: concise noun phrase on slide
+- `0f2a51f8`: §6: remove added English gloss on slide
+- `fbc3c5d2`: §7: eliminate pronoun 'ви' on Concept Check slide
+- `463de279`: §7: direct question instead of 2p imperative on Concept Check slide

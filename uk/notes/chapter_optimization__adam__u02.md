@@ -10,3 +10,8 @@
 - 6ca9574e: джерело задає сітку швидкостей навчання, але не перелічує значень коефіцієнта згасання для першого досліду.
 - bf140907, 977d5435: наведене відношення перших кроків відповідає режиму, у якому можна знехтувати стабілізаційним доданком. Це застереження додано до відповіді на слайді, як і в попередній частині підрозділу.
 - 38b6f7c4: згасання лише двовимірних матриць визначає описаний розподіл груп параметрів, а не сам алгоритм AdamW.
+- `6529a6bf`: Fix grammatical case (accusative after "додати") and add subordinate-clause comma
+- `009ce442`: §5 4-digit integer ungrouped
+- `57162f92`: Include glossary term "гіперпараметр" for EN "Hyperparameter decoupling"
+- `a1eb5ac6`: §7 parallel nominal bullet headings in slide_text
+- `14df45e0`: §7 remove pronoun "Ви" in slide_text

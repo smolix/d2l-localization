@@ -10,3 +10,8 @@
 - 8e74b271, 80584480, b66c8e38 — Множники, обчислені за похідною в нулі, дають необхідні нижні оцінки для початкових значень. Точні пороги залежать від нелінійних членів многочлена.
 - bd9a3371 — Код згладжує лише криві навчання. Валідаційні значення нанесено без згладжування.
 - 5cd76a59, 9496eb5e — Хибне спрацювання перевірки чисел. 0.1B і 1.2B передано як 0,1 та 1,2 млрд за українськими правилами запису.
+- `2a0774f7`: Restore missing colon before displayed equation
+- `8abffa1c`: §7 concise nominal slide_text
+- `6b52c6b0`: §7 nominalize slide_text lead-in
+- `3b5d9f15`: Include canonical glossary term "ортогональна матриця"
+- `c5cbd933`: §6 remove added lowercase English gloss in slide_text; keep acronym EMA

@@ -4,3 +4,18 @@
 - ea57fc3f, 95ba93f3: False-positive glossary warnings for “bias”. The regression intercept is «вільний член», as specified by uk/style.md.
 - 3cd5388f: the inequality defines a solid ball in higher dimensions, including its interior, so “sphere” is rendered as «куля».
 - 3f744e10: interpreted “by +1,000” as the additive change in the prediction from a two-degree change in the sensors’ difference, consistent with the factor of 500 in the main text.
+- `aabc9f3c`: Restored colon before display equation
+- `1876425b`: Restored colon introducing numbered properties list
+- `4eb7520a`: Unified bullet lead-in period placement inside bold across all 8 chapter files
+- `73450303`: Unified bullet lead-in period placement inside bold
+- `6d47223b`: Restored colon before display equation
+- `8a07b62f`: Restored colon before display equation
+- `c0d49fbb`: Unified deck subtitle tag capitalization with all 7 other decks in Chapter 2
+- `a66da479`: Unified bullet lead-in period placement inside bold
+- `a2293c59`: Unified bullet lead-in period inside bold and concise telegraphic slide register (§7)
+- `6503debe`: Unified bullet lead-in period placement inside bold
+- `8ea25100`: Unified bullet lead-in period placement inside bold
+- `e83f8235`: Unified bullet lead-in period placement inside bold
+- `2a112d62`: Unified bullet lead-in period placement inside bold
+- `93ba63e2`: Unified sentence-initial 'Імовірнісне' euphony with linear-regression.md#66f50582 (§3)
+- `47ad64fc`: Unified bullet lead-in period placement inside bold

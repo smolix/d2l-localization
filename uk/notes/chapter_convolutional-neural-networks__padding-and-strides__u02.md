@@ -9,3 +9,15 @@
 - b8219f6e: Уточнено приблизний характер зменшення кількості активацій і операцій через округлення просторових розмірів, а також умову геометричного зростання рецептивного поля.
 - 53776224: Експоненційне зростання рецептивного поля в наведеній схемі забезпечує подвоєння коефіцієнта розрідження. Для збереження точних розмірів потрібне відповідне доповнення.
 - 5c6bc7dd: Формули стосуються звичайних згорток і шарів агрегування з фіксованим вікном та округленням униз. Для транспонованих згорток, адаптивного агрегування й режиму округлення вгору діють інші формули.
+- `e072585d`: Remove duplicate intra-file English gloss (§6)
+- `c84b7c96`: Use canonical 2D spatial downsampling term (§9 & decisions.md)
+- `a1f9471a`: Use canonical 2D spatial downsampling term (§9 & decisions.md)
+- `f861b4b8`: Use canonical 2D spatial downsampling term (§9 & decisions.md)
+- `648e90dc`: Compact noun-phrase kicker (§7)
+- `bb3c4876`: Compact noun-phrase kicker (§7)
+- `e0579832`: Impersonal slide register (§7)
+- `d81317fb`: Impersonal slide register (§7)
+- `9567807f`: Compact noun-phrase kicker (§7)
+- `c8829717`: Remove English gloss from slide_text (§6)
+- `a52334f7`: Remove conversational pronoun on slide (§7)
+- `5ec9d0bc`: Concise nominal slide style (§7)

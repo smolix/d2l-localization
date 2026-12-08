@@ -6,3 +6,9 @@
 - 0d92956e, f2045d14: Хибні попередження про число 4. «4-block» передано як «чотириблоковий» і «із чотирма блоками».
 - f22b1e91: «Final forward states» — вихід прямого сканування для всіх позицій. `adjoint_scan` зберігає повний тензор станів, а не лише стан останньої позиції.
 - a6c53d9c: Хибне попередження про число 1. «1-state» передано як «з одним станом».
+- `b56096ab`: §9 unify parallel prefix scan / doubling scan terminology
+- `986607fd`: §5 ungroup 4-digit integer per ДСТУ ISO 80000-1
+- `72084a19`: §9 unify parallel prefix scan terminology across chapter
+- `859ae12c`: §6 remove added English gloss on slide, keeping VJP; §7 nominal slide lead-in
+- `86e36aea`: §7 concise nominal slide lead-in
+- `323f8488`: §9 unify parallel prefix scan terminology across chapter

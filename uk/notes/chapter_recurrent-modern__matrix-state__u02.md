@@ -7,3 +7,9 @@
 - 18be78bc: Пропорційність стосується кількості відновлюваних пар за заданої повноти, а не самої повноти. Зростання повноти від 0,50 до 0,75 наведено за фіксованих 64 пар.
 - 3b09942a: Обчислені обсяги відповідають 64 і 2 MiB. Позначення MB у формулах збережено й пояснено в тексті.
 - de2f4c6a: Оцінка лінійної пам’яті передбачає сталі розмір сегмента й розмірності стану. $(T/m)$ — кількість кроків рекурентного співвідношення за сегментами. Паралельне сканування виконує їх за логарифмічну кількість раундів.
+- `5922a188`: §6 remove duplicate English gloss (state space duality, SSD) already introduced in #7f17cf58
+- `3520e417`: §6 remove duplicate English gloss already introduced in #7f17cf58
+- `1110dfe7`: §5 ungroup 4-digit integer per ДСТУ ISO 80000-1
+- `6b4b4ab2`: §7 concise nominal slide lead-in
+- `9f5fb2eb`: §7 remove conversational pronoun ми on slide
+- `1102ea04`: §7 nominal slide phrasing without 1pl verb навчимо

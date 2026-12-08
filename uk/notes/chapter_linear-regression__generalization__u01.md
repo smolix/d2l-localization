@@ -6,3 +6,6 @@
 - 763db1e2: Межа $\sigma^2$ стосується очікуваної похибки, яку показує ідеалізована крива. Емпірична похибка на скінченній тестовій вибірці може бути нижчою.
 - 3fa20c0f: Уточнено, що вкладені саме сімейства многочленів степеня не вище вказаного. Це відповідає зануленню старшого коефіцієнта у джерелі.
 - 624a6044: «Small coefficients» передано як малу норму коефіцієнтів відповідно до наведеної формули.
+- `9313bc46`: Ungrouped 4-digit integer (§5) and refined instrumental plural agreement
+- `a3151f50`: Aligned recurring kicker '[The Central Problem ...]{.kicker}' -> '[Основна проблема ...]{.kicker}' per style.md §7 table
+- `6990fe85`: Impersonal slide register (§7)

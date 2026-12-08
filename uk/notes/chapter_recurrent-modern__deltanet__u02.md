@@ -6,3 +6,9 @@
 - 82ede4ce: Після сканування реалізація виконує кілька пакетних матричних добутків.
 - c98a55d1: Реалізація базового класу рівномірно розносить у логарифмічній шкалі характерні часи згасання й обчислює з них початкові коефіцієнти.
 - 7941f9e5: Формула задає порядок обчислювальної складності. Точна кількість FLOPs залежить від підрахунку множень і додавань.
+- `c17b2812`: §7 nominal/3rd-person slide lead-in preserving explicit digit 1
+- `20632a06`: §6 remove slide English gloss (residual stream)
+- `0881a85e`: §6 remove English gloss from table cell, keeping acronym SGD
+- `e3054842`: §2 spaced em dash in multi-person eponym
+- `b1fef131`: §7 remove conversational ви on slide
+- `a5193fad`: §6 remove slide English gloss (causality)

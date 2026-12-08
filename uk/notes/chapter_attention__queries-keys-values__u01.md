@@ -9,3 +9,17 @@
 - 6654a09a: остання рівність у формулі справджується саме для гауссівської ядрової функції.
 - 0de8192f: формула визначає $\beta$ як обернену температуру, хоча в англійському заголовку її названо температурою.
 - b5341294: до нескінченності прямують додатні різниці оцінок. Уся вага переходить до одного ключа за єдиної найбільшої оцінки.
+- `c52a8f04`: §5: ungrouped 4-digit integer in prose
+- `00de58de`: §2: spaced em dash in multi-person eponym
+- `34483fb8`: §5: ungrouped 4-digit integer in prose
+- `265b8c11`: §2: spaced em dash in multi-person eponym
+- `d880db0d`: §2: spaced em dash in multi-person eponym
+- `1797c97f`: §2: spaced em dash in multi-person eponym
+- `8f9a1575`: §2: spaced em dash in multi-person eponym
+- `0c1cf627`: §7: parallel infinitives on slide
+- `6e412a61`: §7: parallel infinitives on slide
+- `18b31f9b`: §7: impersonal slide phrasing
+- `c1dcc233`: §2: spaced em dash in multi-person eponym
+- `4a322a49`: §6/§7: remove English gloss on slide and use concise noun phrase
+- `e66a440c`: §7: impersonal slide phrasing
+- `2bcca72a`: §7: impersonal slide phrasing

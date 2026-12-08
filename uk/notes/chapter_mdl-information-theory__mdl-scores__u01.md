@@ -7,3 +7,24 @@
 - a8f5547d: наведена густина відповідає центру долини, а центри переходів лежать поблизу нього.
 - a8f5547d, affe2025, 49dbf667: експонента задає провідну швидкість спаду. Пункт b вправи виводить також множник, пропорційний параметру віддаленості мод. У тексті й чисельному прикладі спад перевищує чотири порядки.
 - e80e6cab: від’ємний слід матриці Гессе сам по собі не гарантує локального максимуму в багатьох вимірах.
+- `cd2e061c`: §6 merge back-to-back parenthetical gloss and cross-reference
+- `7f904fd4`: §7 harmonize lowercase lead term after '<br>**' across all chapter title slides
+- `e6efab76`: §6 remove English gloss from slide_text
+- `a8626570`: §7 concise slide register
+- `7a8125e4`: §7 impersonal slide register
+- `64837436`: §7 nominal slide register and euphony
+- `0fc406f6`: §7 impersonal slide register
+- `13b3a340`: Harmonize Ukrainian conjunction in parenthetical slide citation
+- `1a5cf760`: §7 impersonal slide register
+- `82924265`: §7 nominal slide register
+- `07b9091b`: §6 remove English gloss from slide_text
+- `7d133490`: §7 concise slide register
+- `394d3a32`: §7 impersonal slide register
+- `eb6f7edd`: §7 nominal slide register
+- `c559df1f`: §7 impersonal slide register
+- `c8c3ab2e`: §7 nominal slide register
+- `5e4bb706`: §7 nominal slide register
+- `abdc70bd`: §7 nominal slide register
+- `5aa9da10`: §6 remove English gloss from slide_text
+- `a7e7c2ac`: §7 impersonal slide register
+- `88cc5aac`: §7 impersonal slide register

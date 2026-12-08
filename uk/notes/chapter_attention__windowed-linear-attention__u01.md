@@ -10,3 +10,12 @@
 - 31cbd9c5: хибне попередження про пропущене число 1. Степінь однорідності передано словом «першого». Уточнено, що йдеться про формулу ваг без доданка $\epsilon$ у знаменнику, як у вправі 371f2083.
 - 356a13ac: за 2 081 токена кеш уперше перевищує розмір стану, як і запитано в d80f2efd. Він містить 266 368 чисел, а стан — 266 304. Англійське «matching» уточнено.
 - bd018e26: хибне попередження про пропущене число 1. Вираз «1-hop» передано як «за один перехід».
+- `c4f28ad4`: §7: 3rd-person parallel clause on slide
+- `9d141887`: §7: 3rd-person parallel clause on slide
+- `2dc398dd`: §7: concise noun phrase on slide
+- `d9e27076`: §7: 3rd-person slide prose
+- `dc37a9db`: §7: impersonal slide prose
+- `11ae8593`: §7: 3rd-person slide prose
+- `ad504271`: §6: remove added English gloss on slide
+- `9aa817bd`: §7: parallel noun phrase matching neighboring bullets on slide
+- `dacbd070`: §7: conditional question instead of 2p imperative on Concept Check slide

@@ -6,3 +6,20 @@
 - 07c7fb3a: У заголовку останньої колонки оригінал називає всі 16 байтів станом Adam. Сам стан оптимізатора займає 8 байтів. У перекладі заголовок охоплює також ваги й градієнти.
 - 40c60b82: Уточнено, що йдеться про вже виділені моменти та про налаштування оптимізатора для уникнення таких витрат.
 - 52a1af7b: Переведення BatchNorm у режим оцінювання потрібне залежно від фреймворку. Додано «за потреби» відповідно до винятку для Keras у b8eb9763.
+- `1d1d7bd4`: §5: write 4-digit prose integer ungrouped
+- `e7b27be3`: §9: harmonize operation heading with зв’язування ваг / спільні ваги
+- `e080ed5f`: §6: remove duplicate English gloss in file
+- `52edd459`: §9: tied weights -> спільні ваги
+- `fdb45b9a`: §5/§9: unspace 4-digit integer and unify спільні ваги
+- `e69cbd33`: §9: tied weights -> спільні ваги
+- `98d5332c`: §6: remove duplicate English gloss in file
+- `3635bd34`: §6: remove duplicate English gloss in file
+- `e9f18f51`: §6: remove duplicate English gloss in file
+- `45cd7ff3`: §9: tied parameters -> спільні
+- `ee8c291c`: §7: non-conversational slide lead-in
+- `905abeda`: §7/§9: remove repetitive clause and harmonize спільний тензор
+- `8c5021cd`: §9: harmonize slide title with #888bb8e1 and #52a1af7b (спільний тензор)
+- `b0151c57`: §7: remove pronoun нашого and 1PL verbs on slide
+- `788c7409`: §9: parameter sharing -> спільне використання параметрів per uk/decisions.md
+- `b616b0f0`: §7: remove pronoun ви on slide
+- `60d141fa`: §7: remove pronoun ви on slide

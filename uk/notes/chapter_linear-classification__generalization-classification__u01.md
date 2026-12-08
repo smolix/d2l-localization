@@ -7,3 +7,11 @@
 - f6458173: The displayed vectors with appended coordinates are linearly dependent. The Radon partition and the intersecting convex hulls in the exercise refer to the original points.
 - dedf2694: “Feature map” denotes the mapping into a feature space. The proposed «карта ознак» denotes an array of activations.
 - f1d76ac9: “Post-training” denotes the timing of evaluation here. The technical lexicon entry for «післянавчання» describes a separate training stage.
+- `14cadb7c`: §7 remove conversational pronoun 'ми' in slide_text
+- `769d64d2`: §6 remove 2 English glosses in slide_text while keeping acronym (VC)
+- `b86a3cbe`: §7 remove pronoun 'ви' in slide_text
+- `6139ddee`: §6 omit trailing periods in table_row cells without touching pipes inside $...$ math
+- `0df281e3`: §6 omit trailing periods in table_row cells without touching pipes inside $...$ math
+- `a82b325a`: §6 omit trailing periods in table_row cells without touching pipes inside $...$ math
+- `45886bd1`: §6 omit trailing periods in table_row cells without touching pipes inside $...$ math
+- `9308bae3`: §6 omit trailing periods in table_row cells without touching pipes inside $...$ math

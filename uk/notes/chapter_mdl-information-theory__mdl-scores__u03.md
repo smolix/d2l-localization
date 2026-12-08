@@ -5,3 +5,9 @@
 - d8ebabde: вибіркове середнє оцінює залежну від моделі перехресну ентропію. Для повного значення прямої KL-дивергенції потрібна також ентропія даних. Твердження про сталий нахил стосується прикладу з точковими розподілами.
 - fa74d0b8: FID відповідає квадрату відстані Вассерштейна другого порядку між гауссівськими наближеннями розподілів ознак.
 - bb3065ee: за скінченною вибіркою можна обчислити оцінку KSD, а не точне значення для розподілів.
+- `a463be8a`: §6 remove duplicate intra-file English gloss
+- `4a9da3c7`: §6 remove English gloss from caption and harmonize impersonal third-person verbs
+- `e753139e`: §6 remove duplicate intra-file English gloss
+- `600f94af`: §7 remove pronoun 'ми' from slide_text
+- `2c1f2751`: §7 nominal slide register
+- `02ff1e8c`: §7 remove pronoun 'ви' from slide_text

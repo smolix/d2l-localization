@@ -4,3 +4,20 @@
 - 40694422: Межа обчислювальної продуктивності й арифметична інтенсивність мають різні одиниці. Тут інтенсивність порівнюємо з порогом арифметичної інтенсивності, як на слайді 09c131c4. Для наведеного графіка різниця понад 100 разів стосується FP32.
 - 8f1123af: В оригіналі вказано 3 840 опрацювань токенів. У наведеній реалізації PyTorch останній згенерований токен не проходить через модель, тож код виконує 3 839 опрацювань. У перекладі збережено наведений на слайді підрахунок.
 - cba7b250: Фізична місткість відеопам’яті стала. Обернена залежність стосується верхньої межі кількості послідовностей, кеші яких уміщуються у відеопам’яті.
+- `1062e509`: §3 euphony after closing paren
+- `f6881c86`: §8 case framing before :eqref:
+- `a6320d44`: §5 ungrouped 4-digit integer
+- `4c39b888`: §5 ungrouped 4-digit integer
+- `003eaccb`: Layer 2 harmonize lowercase cover-slide subtitle items across all 8 sections
+- `8f8de9a3`: §6 remove English gloss on slide
+- `af8f48dd`: §3 euphony after RoPE
+- `5675e9a5`: §7 parallel infinitive slide register matching #845101a4/#5dce16dd
+- `6a6ecab7`: §7 parallel infinitive slide register
+- `d1dc40ac`: §6 remove English gloss on slide; §3 euphony
+- `f630b905`: §7 impersonal slide register
+- `bd7b7215`: §5 ungrouped 4-digit integer in slide_title
+- `a1ad9234`: §5 ungrouped 4-digit integer
+- `0939a94e`: §6 keep only Latin acronyms on slide
+- `7c95c119`: §6 keep only Latin acronym on slide
+- `c768d884`: §6 remove English gloss on slide while preserving citation
+- `0cfd992d`: §6 remove English gloss on slide while preserving Ukrainian citation style

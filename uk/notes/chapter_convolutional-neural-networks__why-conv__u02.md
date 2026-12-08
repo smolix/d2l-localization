@@ -6,3 +6,21 @@
 - 773ee4fb: Двовимірна згортка застосовна і до спектрограми з лінійною шкалою. У перекладі пояснено, для чого потрібна логарифмічна шкала й у якому сенсі її наближує шкала мелів.
 - f859eddc, 271fa928, 33d2f4b2: У таблиці математичні вирази подано для одного вхідного й одного вихідного каналу, а кількість параметрів — для багатоканального шару.
 - 271fa928: Для наведеної еквівалентності також потрібне стале зміщення, як у твердженні основного тексту. Формулу джерела збережено.
+- `2685cbd7`: Remove duplicate intra-file English gloss (§6)
+- `65beb6c1`: Numeral–noun agreement for 1792 (§5)
+- `e36b09e5`: Replace calqued filler 'при цьому' (§3)
+- `7773c061`: Remove English gloss from exercise (§6)
+- `68319090`: Remove English gloss from exercise (§6) and harmonize shift invariance (§9)
+- `531bb03c`: Compact noun-phrase kicker (§7)
+- `962baced`: Impersonal slide register (§7)
+- `096cde0b`: Compact noun-phrase kicker (§7)
+- `3060526f`: Remove English gloss from slide_text (§6)
+- `e31fd85a`: Compact noun-phrase kicker (§7)
+- `1e766698`: Align with verified glossary term 'згортковий шар' (§9)
+- `a13814a6`: Impersonal slide register (§7)
+- `0a4cbd46`: Compact noun-phrase kicker (§7)
+- `b7d8816e`: Numeral–noun agreement for 1792 (§5)
+- `ee05fe7a`: Impersonal slide register (§7)
+- `80e529a3`: Remove conversational pronoun on slide (§7)
+- `382d96cc`: Remove English gloss from slide_text (§6) and fix numeral agreement (§5)
+- `1d647a79`: Concise nominal slide style (§7)

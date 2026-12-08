@@ -5,3 +5,17 @@
 - 0bb787ad: «2-layer MLP» передано як перцептрон із двома прихованими шарами. Це випливає з архітектури моделі та 512 маскованих нейронів.
 - 69ef322e: $p/n$ у цьому слайді не визначено, а $p$ у сусідній формулі позначає ймовірність вимкнення. Позначення відношення в джерелі збережено.
 - 31170022: заголовок «Pairwise» суперечить запитанню та відповіді про одночасну активацію трьох нейронів. Заголовок узгоджено із запитанням.
+- `feb83ec5`: Nominal slide phrasing (§7)
+- `c8f9ea6a`: Impersonal slide phrasing (§7)
+- `ec10d4d7`: Avoid 1st-person plural on slide (§7)
+- `e6075348`: Remove forbidden English gloss in slide_text (§6)
+- `75453b18`: Impersonal slide phrasing (§7)
+- `3d66c908`: Remove forbidden English gloss in slide_text (§6)
+- `9676c0e6`: Impersonal slide phrasing (§7)
+- `0523388a`: Impersonal slide phrasing (§7)
+- `a6022661`: Impersonal slide phrasing (§7)
+- `b5b23e5d`: Concise 3rd-person slide phrasing (§7)
+- `e85e86fe`: Keep canonical acronym LLM without English expansion on slide (§6)
+- `79ad73f0`: Remove conversational 'ви' and harmonize Concept Check lead-in (§7)
+- `847acf37`: Impersonal slide phrasing (§7)
+- `f60f0533`: Remove conversational 'ви' on Concept Check slide (§7)

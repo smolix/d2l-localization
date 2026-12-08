@@ -6,3 +6,6 @@
 - b4347abb: The example shows the one-word context “ate” followed by a slot. The translation treats the unseen bigram as the completed pair, in line with the slide answer.
 - 34b62cec: The factor of 50 is rounded from 4,316 divided by 87.
 - e19b430c: The method discounts all nonzero counts, not just singletons. The formula, implementation, and absolute-discounting paragraph make that distinction.
+- `ab398937`: §3 impersonal style in exercise without 1st-person plural 'ми'
+- `79f73761`: §6 remove added English gloss in exercise
+- `8242db42`: §6 remove added English gloss in exercise

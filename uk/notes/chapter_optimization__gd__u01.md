@@ -13,3 +13,4 @@
 - f6b484df: Strict decrease requires a nonzero gradient, as in the full derivation in the packet context.
 - 7cc06f81: The multiplier describes the linearized step near the minimum. Local repulsion implies leaving a sufficiently small neighborhood, without deciding what happens farther away.
 - b20f8be8: Scoped convergence to the example trajectory. Destabilizing one minimum does not imply convergence to another from every start.
+- `756fffb4`: §6 remove duplicate intra-file English gloss

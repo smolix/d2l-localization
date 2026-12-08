@@ -12,3 +12,8 @@
 - ecd409c2: множник порядку $10^{19}$ сам по собі не означає переповнення `float32` у 10-шаровій мережі. Слайд про 10-шаровий MLP пов’язує переповнення з більшою глибиною.
 - 9e2c6d60: для сталої ваги дисперсія дорівнює нулю. Формула в стовпці дисперсії задає середній квадрат, що позначено в клітинці. Матриця рангу один не зберігає норму довільного вхідного вектора. У перекладі зазначено, що ваги мають масштаб Хе.
 - 5864a9b8: для шару зі зміщенням його потрібно масштабувати разом із вхідними вагами, як у вправі про інші симетрії. Цю умову додано.
+- `48c5c491`: Remove forbidden English gloss and 1st-person plural verbs in exercise (§3/§6/§7)
+- `6086de9e`: Use impersonal verb in exercise (§3/§7)
+- `603c9650`: Harmonize Concept Check lead-in across all chapter sections (§7)
+- `8f97d295`: Remove conversational 'нашого' on slide (§7)
+- `0979bfea`: Remove forbidden English gloss in slide_text while preserving glossary term (§6)

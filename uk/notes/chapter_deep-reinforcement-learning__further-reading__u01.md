@@ -1,0 +1,11 @@
+- `d331c4dc`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `b34efdf3`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `d2749ec0`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `2b7af87a`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `eadfa0d7`: Removed forbidden English gloss in table_row and restored glossary term 'епоха'.
+- `a0168576`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `eeb56867`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `a747ee68`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `8ed574de`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `6a0c1161`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `dbd6958e`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.

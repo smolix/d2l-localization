@@ -20,3 +20,13 @@
 - 9e3085d6: Хибне попередження про число 2. Кількість нейронів передано словами «двох» і «два».
 - 04c2e87e: Хибне попередження про число 1. Кількість шарів передано словом «одним».
 - bc7e9144: Хибне попередження про число 2. Кількість нейронів передано словом «двох».
+- `016af59b`: Remove forbidden English gloss in caption (§6)
+- `f3394ccd`: Telegraphic nominal phrasing on slide (§7)
+- `0c635cba`: Avoid 1st-person plural verbs on slide (§7)
+- `32fd6f9a`: Concise 3rd-person slide phrasing (§7)
+- `6ba146f7`: Remove forbidden English gloss in slide_text (§6)
+- `ef37f232`: Keep canonical acronym SGD without English expansion on slide (§6)
+- `4dbd856f`: Avoid 1st-person plural verbs on slide (§7)
+- `a3affb0c`: Remove forbidden English glosses in slide_text while preserving glossary term (§6)
+- `c1458931`: Remove forbidden English glosses while retaining canonical acronyms LSTM/GRU (§6)
+- `cb0b984a`: Harmonize Concept Check lead-in across all chapter sections (§7)

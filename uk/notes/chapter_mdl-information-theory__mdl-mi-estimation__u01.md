@@ -15,3 +15,27 @@
 - 50c3fec2: формула з довільною адитивною сталою стосується межі DV. Для NWJ стала має дорівнювати 1, як зазначено в a920a910 і 94f2410a.
 - 87f96f56: рівність густин розуміємо майже всюди за базовою мірою для майже всіх значень умови.
 - 32e320ee: строга нерівність Єнсена потребує несталого вибіркового середнього експонент. Умову додано в переклад.
+- `77ddf4be`: §6 merge back-to-back parenthetical gloss and cross-reference
+- `ef3cbfa1`: §6 merge back-to-back parenthetical gloss and cross-reference and hyphenate 'data-processing'
+- `5b2eec4f`: §3 replace active adjectival participle calque 'зростаюче' with 'зростальне'
+- `8408982f`: §8 book hierarchy: 'subsection' -> 'підрозділ' rather than 'підпункт'
+- `9b42ab25`: §6 remove English gloss '(self-supervised contrastive learning)' and tighten syntax
+- `585bff34`: §7 nominal slide register
+- `978dc099`: §7 replace colon inside slide_title with spaced em dash
+- `4f724dbc`: §7 impersonal slide register
+- `2b0aa803`: §7 impersonal slide register
+- `47280868`: §7 replace colon inside slide_title with spaced em dash
+- `437422dc`: §7 nominal slide register
+- `290afaf8`: §7 impersonal slide register
+- `3f2ed7be`: §7 impersonal slide register
+- `937cfdc7`: §7 impersonal slide register
+- `01a363c9`: §7 replace colon inside slide_title with spaced em dash
+- `1285afb2`: §7 impersonal slide register
+- `6d44a99d`: §7 impersonal slide register
+- `8019bfb7`: §7 replace colon inside slide_title with spaced em dash
+- `9098c598`: §7 impersonal slide register
+- `b9391a22`: §7 replace colon inside slide_title with spaced em dash
+- `d678f137`: Harmonize 'та ін.' in parenthetical slide citation
+- `9fc3e11d`: §7 nominal slide register
+- `143db7f7`: §7 impersonal slide register
+- `2d9cb14c`: §7 impersonal slide register

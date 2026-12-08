@@ -7,3 +7,13 @@
 - f59e697a: The plot at $x = 0.5$ marks the epoch mean, as shown in the code.
 - 4b7f4aae: “Subclass `Trainer.fit`” means subclass the class and override the method.
 - 40fdfbb0: The English groups both utilities under inheritance. The inheritance statement applies to `HyperParameters`.
+- `31b6a56c`: Removed duplicate English gloss in file (§6)
+- `05d75079`: Removed duplicate English gloss in file (§6)
+- `624bce41`: Removed forbidden English gloss in exercise (§6)
+- `2d23c93c`: Fixed semantic mistranslation of 'not only a linear one' -> 'а не лише лінійну'
+- `5d2b6e53`: Ungrouped 4-digit integer in prose (§5)
+- `33781f8f`: Ungrouped 4-digit integer in prose (§5)
+- `cce5d52f`: Ungrouped 4-digit integer in prose (§5)
+- `4b4306cb`: Ungrouped 4-digit integer in prose (§5)
+- `02706483`: Telegraphic slide register (§7)
+- `9e3959c9`: Concise slide register without 1st-person plural (§7)

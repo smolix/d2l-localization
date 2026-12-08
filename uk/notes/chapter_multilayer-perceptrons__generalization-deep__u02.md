@@ -7,3 +7,8 @@
 - 65b03958, f73ebc79, b350eb56: Збіжність напряму вектора ваг до роздільної гіперплощини в джерелі означає збіжність до напряму її нормалі.
 - 0a9321f8, 6ef97a64: Матричний доданок у формулі гребеневого розв’язку відповідає штрафу у функції втрат. Штраф обмежує підсилення через обернення малих сингулярних значень.
 - 7244ade2, 343e5323: За випадкової заміни 82 % — це математичне сподівання частки правильних відповідей за справжніми мітками. В окремому запуску частка може відрізнятися.
+- `6e0d4f0a`: Write 4-digit integer ungrouped ('1000') and remove 1st-person plural in exercise (§3/§5/§7)
+- `31c4eb74`: Remove forbidden English gloss, unspace 4-digit integer '1000', and replace 'при' calque (§3/§5/§6)
+- `12d0dddf`: Replace calque 'при' with 'із' (§3)
+- `aad3af10`: Remove conversational 'ви' and harmonize Concept Check lead-in (§7)
+- `a9db3c5f`: Replace calque 'при' with 'за' (§3)

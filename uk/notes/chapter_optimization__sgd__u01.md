@@ -8,3 +8,14 @@
 - fc1a40a4, fb727913: Швидкість спадання квадрата похибки, указана на слайдах, потребує обмеження на коефіцієнт у чисельнику. Це обмеження наведено в 8f847d8f.
 - c779ed4a: При відборі без повернення закони масштабування й наведені множники є наближеними для малих пакетів, оскільки точна формула містить поправку для скінченної генеральної сукупності.
 - ff97bc25, c6d27dc6: Хибні попередження про bias. За uk/style.md у лінійній регресії це «вільний член».
+- `b0d9b1a2`: §2 multi-person eponym with spaced em dash
+- `d2043201`: §7 impersonalize slide_text
+- `8dfc6501`: §7 nominal/impersonal slide_text
+- `d0335cd1`: §7 nominal/impersonal slide_text
+- `2c6eef42`: §7 nominal slide_text lead-in
+- `b85b14de`: §2 multi-person eponym with spaced em dash
+- `ca14110b`: §2 multi-person eponym with spaced em dash
+- `df5be1be`: §7 nominal slide_text
+- `af3a9895`: §7 nominal slide_text
+- `9fba46c1`: §7 remove conversational pronoun "ви" in slide_text
+- `4cecfc85`: §7 impersonalize slide_text

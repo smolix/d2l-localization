@@ -32,10 +32,10 @@
 | $\mathbf x_0$ | стан у момент $t=0$, тобто початок траєкторії, а в процесі зашумлення — точка даних | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:ad7aa4f0-->
-| $\mathbf f(\mathbf x,t)$ | векторне поле ODE або дрейф стохастичного диференціального рівняння (stochastic differential equation, SDE) | :numref:`sec_mdl-odes-solvers`, :numref:`sec_mdl-sdes` |
+| $\mathbf f(\mathbf x,t)$ | векторне поле ODE або дрейф стохастичного диференціального рівняння (SDE) | :numref:`sec_mdl-odes-solvers`, :numref:`sec_mdl-sdes` |
 
 <!--en:ffce713d-->
-| $\Phi_t$ і $\Phi_{s\to t}$ | відображення потоку (flow map), $\Phi_t(\mathbf x_0)=\mathbf x(t)$, та відображення, що переводить стан у момент $s$ у стан у момент $t$ | :numref:`sec_mdl-odes-solvers` |
+| $\Phi_t$ і $\Phi_{s\to t}$ | відображення потоку, $\Phi_t(\mathbf x_0)=\mathbf x(t)$, та відображення, що переводить стан у момент $s$ у стан у момент $t$ | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:5ba1410a-->
 | $L$ | стала Ліпшиця для $\mathbf f$ | :numref:`sec_mdl-odes-solvers` |
@@ -56,7 +56,7 @@
 | $\mathbf J$ | матриця Якобі поля $\mathbf f$ | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:010cff50-->
-| $\mathbf x^\star$ | нерухома точка поля, $\mathbf f(\mathbf x^\star)=\mathbf 0$. Для градієнтного потоку (gradient flow) — критична точка функції втрат | :numref:`sec_mdl-odes-solvers` |
+| $\mathbf x^\star$ | нерухома точка поля, $\mathbf f(\mathbf x^\star)=\mathbf 0$. Для градієнтного потоку — критична точка функції втрат | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:f0264de4-->
 | $\mathbf u(t)$, $\mathbf B$ | вхід і його матриця в рівнянні $\dot{\mathbf x}=\mathbf A\mathbf x+\mathbf B\mathbf u(t)$ | :numref:`sec_mdl-odes-solvers` |
@@ -68,7 +68,7 @@
 | $\bar{\mathbf A}$, $\bar{\mathbf B}$ | матриці точного кроку зі сталим входом упродовж інтервалу довжини $h$, $\mathbf x_{n+1}=\bar{\mathbf A}\mathbf x_n+\bar{\mathbf B}\mathbf u_n$ | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:13ffa0e2-->
-| $R(z)$, $z=h\lambda$ | функція стійкості (stability function) чисельного методу та її аргумент | :numref:`sec_mdl-euler-runge-kutta` |
+| $R(z)$, $z=h\lambda$ | функція стійкості чисельного методу та її аргумент | :numref:`sec_mdl-euler-runge-kutta` |
 
 <!--en:faee3d21-->
 | $\varepsilon_n$ | глобальна похибка $\lVert\mathbf x_n-\mathbf x(t_n)\rVert$ | :numref:`sec_mdl-euler-runge-kutta` |
@@ -77,37 +77,37 @@
 | $\mathcal L$, $\eta$, $\mathbf H$ | функція втрат, швидкість навчання, матриця Гессе | :numref:`sec_mdl-odes-solvers`, :numref:`sec_mdl-euler-runge-kutta` |
 
 <!--en:303f859c-->
-| $N$ | кількість кроків до кінцевого моменту часу. Кроки чисельного методу нумеруємо $n=1,\ldots,N$, де $Nh=T$ (у перших двох підрозділах кількість кроків також позначаємо $n$). У підрозділі про дифузійні моделі (:numref:`sec_mdl-score-matching-diffusion-flow`) це також кількість рівнів шуму $t=1,\ldots,N$ в імовірнісній моделі дифузії з усуненням шуму (denoising diffusion probabilistic model, DDPM) | :numref:`sec_mdl-neural-odes-cnf` |
+| $N$ | кількість кроків до кінцевого моменту часу. Кроки чисельного методу нумеруємо $n=1,\ldots,N$, де $Nh=T$ (у перших двох підрозділах кількість кроків також позначаємо $n$). У підрозділі про дифузійні моделі (:numref:`sec_mdl-score-matching-diffusion-flow`) це також кількість рівнів шуму $t=1,\ldots,N$ в імовірнісній моделі дифузії з усуненням шуму (DDPM) | :numref:`sec_mdl-neural-odes-cnf` |
 
 <!--en:cd91af6e-->
 | $\boldsymbol\theta$ | параметри мережі | :numref:`sec_mdl-neural-odes-cnf` |
 
 <!--en:80068c08-->
-| $\mathbf a(t)$ | спряжена змінна (adjoint state) | :numref:`sec_mdl-neural-odes-cnf` |
+| $\mathbf a(t)$ | спряжена змінна | :numref:`sec_mdl-neural-odes-cnf` |
 
 <!--en:7240586f-->
 | $p_t$ | густина розподілу стану в момент $t$ | :numref:`sec_mdl-neural-odes-cnf` |
 
 <!--en:4bc87d8f-->
-| $\boldsymbol\epsilon$ | у підрозділі про неперервні нормалізувальні потоки (:numref:`sec_mdl-neural-odes-cnf`) — випадковий пробний вектор для оцінки сліду матриці. Починаючи з підрозділу про SDE (:numref:`sec_mdl-sdes`), позначає стандартний гауссівський шум, як у формулі $\mathbf x_t=\alpha_t\mathbf x_0+\sigma_t\boldsymbol\epsilon$. У підрозділі про узгодження потоків (flow matching) (:numref:`sec_mdl-flow-matching-transport`) цей шум також позначаємо як $\mathbf x_1$, кінцеву точку траєкторії з боку шуму | :numref:`sec_mdl-neural-odes-cnf`, :numref:`sec_mdl-sdes` |
+| $\boldsymbol\epsilon$ | у підрозділі про неперервні нормалізувальні потоки (:numref:`sec_mdl-neural-odes-cnf`) — випадковий пробний вектор для оцінки сліду матриці. Починаючи з підрозділу про SDE (:numref:`sec_mdl-sdes`), позначає стандартний гауссівський шум, як у формулі $\mathbf x_t=\alpha_t\mathbf x_0+\sigma_t\boldsymbol\epsilon$. У підрозділі про узгодження потоків (:numref:`sec_mdl-flow-matching-transport`) цей шум також позначаємо як $\mathbf x_1$, кінцеву точку траєкторії з боку шуму | :numref:`sec_mdl-neural-odes-cnf`, :numref:`sec_mdl-sdes` |
 
 <!--en:5d65b758-->
 | $\mathbf X_t$ ($X_t$ в одновимірному випадку) | стан стохастичного процесу в момент $t$, тобто випадкова величина. $\mathbf x$ — одне з її можливих значень | :numref:`sec_mdl-sdes` |
 
 <!--en:67e1a8a6-->
-| $\mathbf W_t$ | броунівський рух (Brownian motion) | :numref:`sec_mdl-sdes` |
+| $\mathbf W_t$ | броунівський рух | :numref:`sec_mdl-sdes` |
 
 <!--en:38783c60-->
 | $g$, $g(t)$ і $\mathbf G$ | амплітуда шуму SDE (коефіцієнт дифузії), стала або змінна в часі, та матриця шуму | :numref:`sec_mdl-sdes` |
 
 <!--en:7745aba9-->
-| $\theta$ | швидкість згасання в процесі Орнштейна — Уленбека (Ornstein–Uhlenbeck process, OU) $dX=-\theta X\,dt+g\,dW$. У скалярному прикладі з підрозділу про нейронні ODE (:numref:`sec_mdl-neural-odes-cnf`) — параметр рівняння $\dot x=\theta x$ | :numref:`sec_mdl-neural-odes-cnf`, :numref:`sec_mdl-sdes` |
+| $\theta$ | швидкість згасання в процесі Орнштейна — Уленбека (OU) $dX=-\theta X\,dt+g\,dW$. У скалярному прикладі з підрозділу про нейронні ODE (:numref:`sec_mdl-neural-odes-cnf`) — параметр рівняння $\dot x=\theta x$ | :numref:`sec_mdl-neural-odes-cnf`, :numref:`sec_mdl-sdes` |
 
 <!--en:b708859e-->
 | $\alpha_t$, $\sigma_t$ | множник у виразі для середнього та стандартне відхилення величини $\mathbf X_t$ за заданого значення $\mathbf X_0$. Величина $\sigma_t$ задає рівень шуму | :numref:`sec_mdl-sdes` |
 
 <!--en:9116a1ed-->
-| $\phi$ | гладка функція стану в лемі Іто (Itô’s lemma) й пробна функція (test function) у виведенні рівняння Фоккера — Планка. В інших місцях позначає кут | :numref:`sec_mdl-sdes` |
+| $\phi$ | гладка функція стану в лемі Іто й пробна функція у виведенні рівняння Фоккера — Планка. В інших місцях позначає кут | :numref:`sec_mdl-sdes` |
 
 <!--en:fcaf06cd-->
 | $\psi$ | гладке скалярне поле в підготовчих відомостях із векторного аналізу | :numref:`sec_mdl-fokker-planck-probability-flow` |
@@ -119,25 +119,25 @@
 | $\mathbf u_t$ і $\mathbf u_{\boldsymbol\theta}$ | швидкість перенесення густини $p_t$ (швидкість потоку ймовірності), яка не пов’язана із входом $\mathbf u(t)$, та її оцінка, отримана внаслідок навчання | :numref:`sec_mdl-fokker-planck-probability-flow`, :numref:`sec_mdl-flow-matching-transport` |
 
 <!--en:89139d0b-->
-| $\mathbf j$ | струм імовірності (probability current) | :numref:`sec_mdl-fokker-planck-probability-flow` |
+| $\mathbf j$ | струм імовірності | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:fff21276-->
-| $\bar t=T-t$ | обернена шкала часу | :numref:`sec_mdl-fokker-planck-probability-flow` |
+| $\bar t=T-t$ | зворотна шкала часу | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:2518d8d3-->
 | $w_k$, $r_k(\mathbf x)$, $v_k$ | ваги компонент суміші, апостеріорні ймовірності належності до них та їхні дисперсії | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:d7526930-->
-| $\beta(t)$, $\beta_t$ і $\bar\alpha_t$ | інтенсивність у SDE зі збереженням дисперсії (variance-preserving SDE), коефіцієнт із графіка зашумлення (noise schedule) DDPM і накопичений добуток. Коефіцієнт приблизно дорівнює добутку $\beta(t)$ на довжину кроку, а в підрозділі про SDE його позначаємо $\beta_k$ (:numref:`sec_mdl-sdes`). Накопичений добуток $\bar\alpha_t=\prod_{s\le t}(1-\beta_s)$ дорівнює $\alpha_t^2$ | :numref:`sec_mdl-sdes`, :numref:`sec_mdl-score-matching-diffusion-flow` |
+| $\beta(t)$, $\beta_t$ і $\bar\alpha_t$ | інтенсивність у SDE зі збереженням дисперсії, коефіцієнт із графіка зашумлення DDPM і накопичений добуток. Коефіцієнт приблизно дорівнює добутку $\beta(t)$ на довжину кроку, а в підрозділі про SDE його позначаємо $\beta_k$ (:numref:`sec_mdl-sdes`). Накопичений добуток $\bar\alpha_t=\prod_{s\le t}(1-\beta_s)$ дорівнює $\alpha_t^2$ | :numref:`sec_mdl-sdes`, :numref:`sec_mdl-score-matching-diffusion-flow` |
 
 <!--en:c6687a99-->
-| $\bar{\mathbf x}_t$, $\bar\sigma_t$ | координати неявної моделі дифузії з усуненням шуму (denoising diffusion implicit model, DDIM), а саме точка після зміни масштабу $\mathbf x_t/\sqrt{\bar\alpha_t}$ і відповідне відношення амплітуди шуму до амплітуди сигналу $\sqrt{(1-\bar\alpha_t)/\bar\alpha_t}$ | :numref:`sec_mdl-score-matching-diffusion-flow` |
+| $\bar{\mathbf x}_t$, $\bar\sigma_t$ | координати неявної моделі дифузії з усуненням шуму (DDIM), а саме точка після зміни масштабу $\mathbf x_t/\sqrt{\bar\alpha_t}$ і відповідне відношення амплітуди шуму до амплітуди сигналу $\sqrt{(1-\bar\alpha_t)/\bar\alpha_t}$ | :numref:`sec_mdl-score-matching-diffusion-flow` |
 
 <!--en:0175a508-->
-| $w(t)$ і $\gamma$ | вага рівня шуму $t$ у функції втрат і коефіцієнт керування (guidance scale) | :numref:`sec_mdl-score-matching-diffusion-flow` |
+| $w(t)$ і $\gamma$ | вага рівня шуму $t$ у функції втрат і коефіцієнт керування | :numref:`sec_mdl-score-matching-diffusion-flow` |
 
 <!--en:32b140c1-->
-| $\pi$ | спільний розподіл (coupling) пар «точка даних — зразок шуму», який також називають спарюванням (pairing) | :numref:`sec_mdl-flow-matching-transport` |
+| $\pi$ | спільний розподіл пар «точка даних — зразок шуму», який також називають спарюванням | :numref:`sec_mdl-flow-matching-transport` |
 
 <!--en:cc94fe75-->
 | $\mathrm i$, $\mathbf I$ | уявна одиниця (прямим шрифтом), одинична матриця | у всьому розділі |
@@ -164,13 +164,13 @@
 [Структура розділу]{.kicker}
 
 <!--en:6cc56c3f-->
-- **Етап 1. Детерміновані ODE і потоки (§§{sec_mdl-odes-solvers}–§{num:sec_mdl-neural-odes-cnf}).** Єдиність розв’язку за теоремою Пікара — Ліндельофа, матрична експонента $e^{\mathbf{A}t}$, стійкість методів Рунге — Кутти за функцією $R(h\lambda)$, неперервне спряжене ODE і формула Ліувілля зі слідом матриці Якобі $\frac{d}{dt}\log p_t = -\operatorname{tr}\mathbf{J}$.
+- **Етап 1. Детерміновані ODE і потоки (§§{sec_mdl-odes-solvers}–§{num:sec_mdl-neural-odes-cnf}).** Єдиність розв’язку за теоремою Пікара — Лінделефа, матрична експонента $e^{\mathbf{A}t}$, стійкість методів Рунге — Кутти за функцією $R(h\lambda)$, неперервне спряжене ODE і формула Ліувілля зі слідом матриці Якобі $\frac{d}{dt}\log p_t = -\operatorname{tr}\mathbf{J}$.
 
 <!--en:fd6d1ff6-->
 - **Етап 2. Стохастичний аналіз і перенесення густини (§§{sec_mdl-sdes}–§{num:sec_mdl-fokker-planck-probability-flow}).** Квадратична варіація $(dW)^2 = dt$, лема Іто, гауссівські ядра переходу процесу Орнштейна — Уленбека, рівняння Фоккера — Планка в частинних похідних, SDE Андерсона зі зворотним часом і ODE потоку ймовірності.
 
 <!--en:6aa66c40-->
-- **Етап 3. Навчання полів для генерування (§§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}).** Узгодження градієнтів логарифмів густин через усунення шуму за методом Венсана, формула Твіді, DDPM і DDIM, умовне узгодження потоків (conditional flow matching, CFM) і Reflow.
+- **Етап 3. Навчання полів для генерування (§§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}).** Узгодження градієнтів логарифмів густин через усунення шуму за методом Венсана, формула Твіді, DDPM і DDIM, умовне узгодження потоків (CFM) і Reflow.
 
 <!--en:23ef19e0-->
 ::: {.slide title="Наскрізні контрольні приклади розділу"}
@@ -179,13 +179,13 @@
 [Наскрізна лінія викладу]{.kicker}
 
 <!--en:eee4fa07-->
-- **Лінійні й жорсткі ODE.** На прикладах стійкого фокуса на площині ($\lambda = -0.5 \pm \mathrm{i}$) та жорсткої системи з двома згасними модами ($\mathrm{diag}(-50, -1)$) перевіряємо $e^{\mathbf{A}t}$, порядок методу RK4, спряжені змінні й граничні довжини кроку явних методів.
+- **Лінійні й жорсткі ODE.** Стійкий фокус на площині ($\lambda = -0.5 \pm \mathrm{i}$) та жорстка система з двома згасними модами ($\mathrm{diag}(-50, -1)$) слугують для перевірки $e^{\mathbf{A}t}$, порядку методу RK4, спряжених змінних і граничної довжини кроку явних методів.
 
 <!--en:0f0792e5-->
-- **Стохастичні й мультимодальні приклади.** На процесі Орнштейна — Уленбека ($dX = -\theta X\,dt + g\,dW$) і двомодальній гауссівській суміші перевіряємо точні ядра переходу, градієнти логарифмів густин, SDE зі зворотним часом і кроки DDIM між рівнями шуму.
+- **Стохастичні й мультимодальні приклади.** Процес Орнштейна — Уленбека ($dX = -\theta X\,dt + g\,dW$) і двомодальна гауссівська суміш слугують для перевірки точних ядер переходу, градієнтів логарифмів густин, SDE зі зворотним часом і кроків DDIM між рівнями шуму.
 
 <!--en:83aba0c8-->
-- **Двовимірний контрольний приклад перенесення.** Спарюємо точки набору «Два півмісяці» (Two Moons) зі зразками з $\mathcal{N}(\mathbf{0}, \mathbf{I})$. Вивчаємо перетини відрізків, теоретичний мінімум $C$ функції втрат CFM і випрямлення траєкторій методом Reflow.
+- **Двовимірний контрольний приклад перенесення.** Спарювання точок набору «Два півмісяці» зі зразками з $\mathcal{N}(\mathbf{0}, \mathbf{I})$ ілюструє перетини відрізків, нижню межу $C$ функції втрат CFM і випрямлення траєкторій методом Reflow.
 
 <!--en:3cbdd1b1-->
 ::: {.slide title="Спільні рівняння для частинок, густин і обернення часу"}
@@ -206,7 +206,7 @@
 ::: {.slide title="Підготовка й варіанти читання розділу §{num:chap_mdl-dynamics}"}
 
 <!--en:123f19cf-->
-[Поради до читання]{.kicker}
+[Путівник розділом]{.kicker}
 
 <!--en:dcabe51c-->
 - **Математична підготовка.** Розклади за власними значеннями й спектральні норми (§{chap_mdl-linear-algebra}), матриці Якобі для функцій кількох змінних, дивергенція й інтегрування частинами (§{chap_mdl-calculus}), а також умовні математичні сподівання для гауссівських розподілів (§{chap_mdl-probability-statistics}). Теорія міри не потрібна.
@@ -215,7 +215,7 @@
 - **Оптимізація й моделі простору станів (§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}).** Точна дискретизація з утриманням нульового порядку для моделей простору станів (Mamba/S4), перехідне зростання в методі інерції через ненормальність матриці оновлення та чисельна жорсткість у градієнтному спуску.
 
 <!--en:07b6eb34-->
-- **Короткий шлях до дифузійних і потокових моделей.** Прочитайте **§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}** про потоки й методи Рунге — Кутти, **§{sec_mdl-sdes}** про лему Іто та ядро переходу процесу Орнштейна — Уленбека, **§{sec_mdl-fokker-planck-probability-flow}** про SDE зі зворотним часом і ODE потоку ймовірності та **§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}** про узгодження градієнтів логарифмів густин (score matching) і узгодження потоків.
+- **Короткий шлях до дифузійних і потокових моделей.** Підрозділи **§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}** про потоки й методи Рунге — Кутти, **§{sec_mdl-sdes}** про лему Іто та ядро переходу процесу Орнштейна — Уленбека, **§{sec_mdl-fokker-planck-probability-flow}** про SDE зі зворотним часом і ODE потоку ймовірності та **§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}** про узгодження градієнтів логарифмів густин та узгодження потоків.
 
 <!--en:6fc2ec71-->
-- **Додаткові теми.** Якщо вас цікавить насамперед генерування зображень, під час першого читання можете пропустити неперервний метод спряжених рівнянь (**§{sec_mdl-neural-odes-cnf}**) і теорію оптимального транспортування за Вассерштейном (**§{sec_mdl-flow-matching-transport}**).
+- **Додаткові теми.** Для швидкого переходу до генерування зображень під час першого читання можна пропустити неперервний метод спряжених рівнянь (**§{sec_mdl-neural-odes-cnf}**) і теорію оптимального транспортування за Вассерштейном (**§{sec_mdl-flow-matching-transport}**).

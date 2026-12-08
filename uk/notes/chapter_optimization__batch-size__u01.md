@@ -11,3 +11,10 @@
 - 5814ab3c: Для втрат TinyLM уточнено одиницю вимірювання «ната на байт» за основним текстом підрозділу.
 - 353e1abf: «Both asymptotes» передано як «обидві величини». Вільний член є асимптотичним мінімумом кількості кроків, а відношення кутового коефіцієнта до вільного члена — оцінкою критичного розміру пакета.
 - 0802a335: У формулі стоїть математичне сподівання квадрата норми. Множник 1/b застосовується до потужності шуму для одного прикладу. Обидві деталі уточнено за формулою.
+- `f2fe8d67`: Include canonical glossary term "швидкість навчання" in heading
+- `253ba539`: §7 impersonalize slide_text
+- `2a3e27f0`: §7 nominalize slide_text
+- `242f807a`: §7 impersonalize slide_text
+- `dd7a785c`: §7 nominalize slide_text lead-in
+- `362b9bed`: §7 nominalize slide_text lead-in
+- `557b98b6`: §7 harmonize "**Відповіді**" across all Concept Check answer slides (no trailing colon)

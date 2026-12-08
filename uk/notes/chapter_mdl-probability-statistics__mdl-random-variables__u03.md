@@ -4,3 +4,4 @@
 - fed4817c: Restored the nonvanishing derivative condition from the cited proposition. ReLU also fails strict monotonicity and continuous differentiability.
 - a640d4b3: The comparison at a positive multiple of the standard deviation and the two-point equality construction require positive variance. The translation states that condition in parts (b) and (c).
 - 31eae73b: Compared the log-log slopes with the rate exponents and stated that the Gaussian coverage with an estimated standard deviation is a large-sample approximation.
+- `b9f4c76a`: §3, §6, §8 Замінено активний дієприкметник «зростаючу» на «зростальну», вилучено глоси у вправі та зайві дужки навколо :cite:.

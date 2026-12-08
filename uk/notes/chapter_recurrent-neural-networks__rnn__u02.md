@@ -7,3 +7,8 @@
 - 0a3bc933: Хибне попередження «numbers not found: 1,027». За українським стилем число записано як 1 027.
 - e5c35f8b: Хибне попередження «numbers not found: 3». Назву 3-gram передано усталеним терміном «триграмна модель».
 - 583234c1: Хибне попередження «numbers not found: 3». Третю позицію передано словами «третій токен».
+- `5dff0e62`: §6 remove duplicate English gloss in file (kept at #7d5acca7)
+- `4bf033dd`: §6 remove duplicate English glosses in file (kept at #7d5acca7)
+- `576dfbc0`: §5 ungrouped 4-digit integer 1024
+- `03bb7cbf`: §5 ungrouped 4-digit integer 1027
+- `869ade2a`: Layer 2 citation style consistency with 'та ін.' across chapter slides

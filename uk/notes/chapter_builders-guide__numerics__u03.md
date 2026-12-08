@@ -7,3 +7,8 @@
 - a2e07a05: однаковий діапазон bf16 і fp32 у джерелі уточнено як однаковий діапазон порядків. Найбільші скінченні та найменші субнормальні значення цих форматів різняться.
 - cbb4411b: переповнення експоненти дає нескінченність. NaN може виникнути в подальшій операції з нескінченністю.
 - bcd05c66: слайд каже про однакову збіжність, хоча в a0e135f0 зазначено, що жоден запуск не доведено до збіжності. У перекладі описано близький хід навчання, який показують криві втрат.
+- `53cc5294`: §6: remove duplicate English gloss in file
+- `4e5bdd13`: §6/§4: remove duplicate English gloss and add comma in compound sentence
+- `4a20d599`: §5: write 4-digit prose integer ungrouped
+- `1306b986`: §9: use canonical glossary term множення матриць
+- `cbbfb276`: §6: remove English gloss from exercise prompt

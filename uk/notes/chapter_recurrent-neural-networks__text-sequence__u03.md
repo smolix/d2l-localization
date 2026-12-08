@@ -6,3 +6,11 @@
 - 69eb5960: Уточнено припущення для множника вартості. Кількість токенів на слово дає таку оцінку для однакового обсягу тексту в словах за однакової вартості обробки токена.
 - 373db615: Формулювання про випадкове початкове значення узгоджено з f40d0a75, де сказано, що векторне подання майже не оновлювалося.
 - 01233e9d: Відсутність входів поза словником у варіанті з 27 символами стосується нормалізованого ASCII, як у u01.
+- `46a264d8`: §5 ungrouped 4-digit integer 1024
+- `643966f8`: §5 ungrouped 4-digit integer 1024
+- `f9b081ab`: §7 remove slide pronoun 'наш'
+- `5769150b`: §5/§7 ungrouped 1024 and impersonal noun-phrase slide lead without 'Порівняймо наш'
+- `c1a4e08a`: §5/§7 ungrouped 1000 and remove slide pronoun 'Наш'
+- `474a4782`: §6 remove added lowercase English glosses on slide
+- `1d1aa995`: §7 remove slide pronoun 'ви'
+- `f1ba4425`: §5 ungrouped 4-digit integer 1024

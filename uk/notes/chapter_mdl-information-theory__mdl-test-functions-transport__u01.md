@@ -13,3 +13,12 @@
 - e9f8e003: Для розподілів, що добре перекриваються, середні подібності можуть лише наближено збігатися.
 - fc941298: Обмеженість класу дає верхню межу для різниці середніх. Нульовий градієнт випливає з насичення, якщо різниця далі лишається сталою.
 - ada6153d: Для точкових розподілів похідна існує за ненульового зсуву. Рівність вартості з величиною зсуву в гауссівському прикладі записано для додатного зсуву.
+- `2ac64249`: §6 merge back-to-back parenthetical gloss and cross-reference
+- `1e24d024`: §7 nominal slide register
+- `06acf4a4`: §7 impersonal slide register
+- `a6da5bbc`: §7 impersonal slide register
+- `95ddc565`: §6 remove English glosses from slide_text and §7 impersonal slide register
+- `80e7dc69`: §7 impersonal slide register
+- `dec3ead4`: §6 remove English gloss from slide_text
+- `eaabee37`: §7 impersonal slide register
+- `82c6ada4`: §7 impersonal slide register

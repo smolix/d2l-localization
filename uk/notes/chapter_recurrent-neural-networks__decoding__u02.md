@@ -5,3 +5,11 @@
 - 45022ec3, 09de5c76: За кількох однакових максимальних логітів граничний розподіл за додатної температури розподіляє ймовірність між ними. Жадібний вибір у коді повертає один токен.
 - 9d242715: Формула описує випадок, коли ймовірність першого вибору з хвоста на кожному кроці за умови відсутності попередніх таких виборів дорівнює 10 %.
 - 18aaf663, 16aa8159: Випадковий відбір може повторити продовження або зациклитися. Висновок про різноманітність і відсутність зациклення обмежено наведеним порівнянням.
+- `fefe0f47`: §6 remove duplicate '(beam search)' gloss and fix instrumental case '*шириною променя*'
+- `c38b9477`: Layer 2 gloss consistency with plural 'великих мовних моделях'
+- `69a3e2c4`: §6 remove duplicate English gloss in file (kept at #020919dc)
+- `02e37da8`: §5 ungrouped 4-digit integer 1000
+- `68b42c71`: §9 canonical 'правдоподібність' for model likelihood
+- `2d78347d`: §7 impersonal noun-phrase slide lead instead of 'Побудуймо'
+- `03b551d9`: §7 impersonal noun-phrase slide lead instead of 'Порівняймо'
+- `ad606adc`: §3/§7 impersonal slide lead without 'Згенеруймо' and without 'в якості' substring

@@ -14,3 +14,9 @@
 - 46779968: Хибне попередження про числа. «Із двома блоками», «вісьмох» та «одного найкращого» передають 2-block, 8-expert і Top-1.
 - 76c26a90: Хибне попередження про числа. «Вісьмох» і «одного найкращого» передають 8-expert і Top-1.
 - 8e804441: Хибне попередження про число. «З вибором одного найкращого експерта на токен» передає Top-1.
+- `cfcab959`: §5 ungrouped 4-digit integer
+- `173fe92a`: §6 remove duplicate intra-file gloss
+- `e431bc08`: §6 omit English gloss in Summary
+- `41fd2669`: §5 ungrouped 4-digit integer
+- `9777922c`: §7 noun-phrase slide register
+- `8f149bd5`: §7 impersonal slide register

@@ -11,3 +11,10 @@
 - 1293cab6: Continuity guarantees a connected image. It does not in general guarantee a surface.
 - c1fb0c56, dc114740, 3a4d613b: The displayed eigenvalues use the damping coefficient for one penalty in the earlier Dirac-GAN derivation. The positive step-size bound is strict, so it is an upper bound rather than an attained maximum. The exponential-convergence claim for all positive weights concerns continuous time.
 - 96136fd7: The unit-circle condition includes equality, but at equality the linearized update has a nontrivial Jordan block. The bounded-band claim uses the strict inequality.
+- `e66879ba`: Write 4-digit integers without thousands space (style.md §5)
+- `0056605a`: Write 4-digit integers without thousands space (style.md §5)
+- `725e9360`: Use canonical 'граф обчислень' (style.md §9) and noun-phrase slide style (style.md §7)
+- `72c9740d`: Telegraphic noun-phrase slide style (style.md §7)
+- `e5d93ca4`: 3rd-person slide verb matching EN 'Crosses ... plus ...' (style.md §7)
+- `b3c4d662`: Noun-phrase slide style matching EN 'Evaluating ... isolates ...:' (style.md §7)
+- `5cfed2a1`: Remove conversational 'ви' on slide_text (style.md §7)

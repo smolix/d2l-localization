@@ -12,3 +12,6 @@
 - f64231bc, 03562ec1: The prediction assumes a run that reaches the edge of stability, as described in the preceding unit.
 - ace98ed6: At equality the steepest gradient-descent multiplier is −1. The corresponding component oscillates at constant magnitude and diverges only above the threshold.
 - 7fa69be4: The decrease is strict away from critical points, as specified in the preceding unit.
+- `66808e51`: §6 no added English gloss in exercise
+- `8248b32e`: §7 remove pronoun "нашій", 1st-person verbs, and stray comma in slide_text
+- `4e0e3516`: Remove stray comma between homogeneous predicates

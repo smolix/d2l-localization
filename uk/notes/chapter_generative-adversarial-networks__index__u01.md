@@ -4,3 +4,18 @@
 - f8aad7b5: The formula shown after “non-saturating weights” is the effective divergence of the non-saturating generator loss. See “Effective Divergence of the Non-Saturating Loss” in gan.md.
 - d36a1bfa: The English lead-in counts three scenarios, but the slide has two numbered questions. The second presents three failure cases, so the lead-in gives no count.
 - 11e01bae: The non-saturating gradient weight approaches one for very negative logits. Smoothing or penalizing the critic is a separate way to address weak gradients and does not by itself imply a unit weight.
+- `9cc971e5`: Use concise canonical 'критик' for EN 'critic' (decisions.md)
+- `97299268`: Unify FID on canonical 'відстань Фреше за ознаками Inception' (style.md §9, decisions.md); Use concise 'змагальні критики' for EN 'adversarial critics'
+- `a1a1f280`: Remove forbidden English gloss in table_row (style.md §6)
+- `86e68ef5`: Use canonical kicker 'Основна проблема' for '[Central Problem]{.kicker}' (style.md §7)
+- `42ff4ccf`: Remove forbidden English gloss in slide_text (style.md §6)
+- `885abde9`: Tighten slide register without 1st-person plural verbs (style.md §7)
+- `c68320d4`: Use concise infinitive construction on slide_text (style.md §7)
+- `f1fa3993`: Avoid 1st-person plural verb on slide_text (style.md §7)
+- `798e5da2`: Use noun-phrase telegraphic slide style (style.md §7)
+- `2d86ef20`: Use parallel infinitives on roadmap slide (style.md §7)
+- `ea8a9616`: Use parallel infinitive on roadmap slide (style.md §7)
+- `9c0b1285`: Concise noun phrase without 1st-person plural verb on slide_text (style.md §7)
+- `97370dc0`: Remove conversational 'ви' on slide_text (style.md §7)
+- `0ece88d0`: Avoid 'маємо' on slide_text (style.md §7)
+- `6a8cae73`: Match EN 'Per-sample generator weights: Rescale ...' without 2nd-person imperative on Summary slide

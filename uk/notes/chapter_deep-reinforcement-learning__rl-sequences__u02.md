@@ -9,3 +9,9 @@
 - e55862f8: У спільному рядку DAPO і Dr. GRPO уточнено, якому методу належить кожна зміна, відповідно до dd7307fc.
 - fd565608: Для $k_2$ твердження про градієнт зворотної KL-дивергенції стосується однотокенних відповідей. Для довших відповідей сума локальних втрат $k_2$ пропускає члени з пізнішими токенами (вправа :exref:`ex_rl-sequences-kl-loss`c).
 - 61c82ba7: Геометричне середнє GSPO не є точною вагою важливості, як показано у вправі 01c81796. У таблиці уточнено, що йдеться про наближення.
+- `b67a553d`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `935f1f14`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `9a272665`: Harmonized Deep RL terminology and/or §5 4-digit number formatting. Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `ba8778c7`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `0322729a`: Harmonized 'уподобаннями' spelling across chapter.
+- `827418f5`: Harmonized 'уподобаннями' spelling across chapter.

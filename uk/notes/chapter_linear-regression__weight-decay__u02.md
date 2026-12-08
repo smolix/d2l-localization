@@ -8,3 +8,17 @@
 - 75036030: the interval includes losses below the constant-model benchmark. The translation uses «часто», consistent with 15941bf7.
 - 3c7644a3: the formula halves the coefficient itself. The translation describes the coefficient threshold.
 - 4ac8d736: the positive eigenvalue in the difference direction gives a small nonzero factor. The translation describes near-zero shrinkage.
+- `43535bbc`: Restored colon before display equation
+- `e4a9ef3a`: Restored colon before code block
+- `568dc56d`: Restored colon before code block
+- `bdbbe0c5`: Restored colon before display equation
+- `35373209`: Restored colon before display equation
+- `fe31a261`: Added missing closing comma after participial relative clause
+- `b5c33d76`: Active voice heading matching caption #393d6b6f ('напряму, який дані добре визначають') (§3)
+- `867f67b7`: Restored colon before code block
+- `c46e546c`: Unified bullet lead-in period placement inside bold
+- `0c756b35`: Unified bullet lead-in period placement inside bold
+- `ec37b8fe`: Unified bullet lead-in period inside bold and added closing comma on participial modifier
+- `e3497bb9`: Unified bullet lead-in period placement inside bold
+- `6a2c0ce3`: Unified bullet lead-in period inside bold and concise telegraphic slide register (§7)
+- `96c00333`: Unified bullet lead-in period placement inside bold

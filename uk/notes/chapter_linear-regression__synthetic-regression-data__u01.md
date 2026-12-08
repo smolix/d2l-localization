@@ -13,3 +13,13 @@
 - 628ea3a3: The factor of about seven applies to the typical scale of weight errors.
 - b068f1be: Orthogonality to the second feature uses the independence specified by the data generator.
 - b38b5dce: The variance stated is for the normalized difference direction. The predictions depend mainly on the well-estimated sum.
+- `80072e72`: Removed redundant late English gloss from Summary paragraph (§6)
+- `b667324b`: Removed forbidden English glosses in exercise (§6), ungrouped 4-digit integer (§5), and fixed locative plural 'на 1000 валідаційних прикладах'
+- `54e67ecc`: Impersonal slide register (§7)
+- `e01df669`: Concise telegraphic slide register without conversational 1st-person plural (§7)
+- `b4b76810`: Removed forbidden English gloss and 1st-person plural verb on slide (§6, §7)
+- `f25e1fa3`: Telegraphic slide register (§7)
+- `2fbb2298`: Removed trailing question mark on indirect 'Чому...' slide title to match chapter convention (§7)
+- `a6d08a77`: Concise nominal slide lead-in (§7)
+- `a53f3b8a`: Removed conversational pronoun 'нашому' on slide (§7)
+- `8c48b484`: Removed pronoun 'ми' and 1st-person plural verbs on slide (§7)

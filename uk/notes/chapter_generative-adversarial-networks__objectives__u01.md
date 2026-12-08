@@ -14,3 +14,6 @@
 - 891a5aec, 5c767302: The monotone link is shown for the listed losses. Symmetry of the Bayes risk by itself does not ensure a monotone score for an arbitrary margin payoff.
 - 78b24c83: The later training loop evaluates JS every 200 steps.
 - 28a91d63: The equality pairs the raw critic score with its negative at a common input. The preceding sentence uses the same letter for the signed score passed to the payoff.
+- `e56c1697`: Remove forbidden English gloss in table_row while keeping acronym RKHS (style.md §6)
+- `6b488470`: 3rd-person slide register matching EN 'Every classification loss scores ...' (style.md §7); Complete grammar with 'оцінює ... порівняно з ...'
+- `f0b922d8`: Concise telegraphic slide style without 'маємо' (style.md §7)

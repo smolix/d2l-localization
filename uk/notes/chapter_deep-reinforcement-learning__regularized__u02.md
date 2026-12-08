@@ -6,3 +6,8 @@
 - 413ca2b2: The reference and greedy policy are limits. Finite positive coefficients generally yield approximations to those endpoints.
 - 5fd7646b: The exponential factor scales the ratio to the best action in the reference distribution, as follows from the closed form.
 - abb9a2c7: The slide’s displayed update omits renormalization. The translation includes renormalization and gives the objective check to six decimal places. The cell reports the objective check only for beta = 2, while it compares the policies at all four temperatures.
+- `9b48f23f`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `6b6b1e4a`: Refined glosses, cross-references, and Ukrainian grammar per style.md §§1–10.
+- `0b136b8a`: Fixed dative case agreement 'точковому розподілу, зосередженому на найкращій дії'.
+- `4117a45c`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.
+- `469539a3`: Harmonized Deep RL terminology and/or §5 4-digit number formatting.

@@ -11,3 +11,11 @@
 - 07949ab4, f2c956ec: False-positive number warning. «Трьох» preserves the three-component count.
 - 985bbdcf: The scaling argument uses a test function whose expectation under p exceeds its expectation under q.
 - a555fb01, c705792e, 0484d819: The positive slope figures describe magnitudes. In the initial configuration, higher critic scores point toward the data at the smaller coordinate. The saturating run ends near 5.76 with little movement during the experiment.
+- `ebe34999`: Remove duplicate English gloss in body prose and apply й/і euphony after consonant (style.md §4, §6)
+- `9ee89f9c`: Remove duplicate English gloss in body prose while keeping acronym MMD (style.md §6)
+- `8ca876e0`: 3rd-person slide register matching EN 'IPMs use linear payoffs' (style.md §7)
+- `bb9ab86c`: Avoid 1st-person plural verb on slide_text (style.md §7)
+- `539fbcd8`: Unify 'witness' as 'функція-свідок' (decisions.md) and use noun-phrase slide style (style.md §7)
+- `a9f4b9f0`: Noun-phrase slide style matching EN 'Comparing ... shows ...:' (style.md §7)
+- `8c29a79f`: Remove conversational 'ви' on slide_text, apply та/і euphony, and match EN trailing colon (style.md §4, §7)
+- `88c853ef`: Omit filler 'маємо' on slide_text (style.md §7)

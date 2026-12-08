@@ -8,3 +8,8 @@
 - 55652c32: формула містить квадрат евклідової відстані. Це уточнено в перекладі.
 - 6324fae3: за скінченних оцінок вага ключа з найбільшою оцінкою лише наближається до одиниці. Згасання градієнта описано як границю.
 - 3ab4e260: границя $n_{\textrm{eff}} \to 1$ передбачає єдиного найближчого сусіда.
+- `1878df0a`: §6: remove added English gloss in exercise
+- `c06772d1`: §6: remove added English gloss in exercise
+- `c68ac9ce`: §6: remove added English gloss in exercise
+- `dc5c02ee`: §7: infinitive instruction on slide
+- `793a3cfa`: §7: concise noun-phrase prompt on Concept Check slide

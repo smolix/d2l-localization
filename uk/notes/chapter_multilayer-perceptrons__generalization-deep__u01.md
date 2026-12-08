@@ -12,3 +12,21 @@
 - bee31f7e: Хибне числове попередження. Цифру «1» передано порядковим числівником «першої» у фразі «з першої епохи».
 - f8ea95b9: Хибне числове попередження. Цифру «1» у «1-nearest-neighbor» передано числівником «одним» у фразі «класифікатор за одним найближчим сусідом».
 - 3fc66d3e: Хибне числове попередження. Цифру «1» у «1-Nearest Neighbor» передано числівником «одного» у фразі «метод одного найближчого сусіда».
+- `2960a683`: Replace calque 'при $h = n$' with 'за $h = n$' (§3)
+- `693834c8`: Replace calque 'при $h = 50$' with 'за $h = 50$' (§3)
+- `806231fe`: Replace calque 'при $...$' with 'за $...$' (§3)
+- `3127daa2`: Remove forbidden English gloss in caption (§6)
+- `9329a875`: Remove forbidden English gloss in slide_text (§6)
+- `ee76a4d4`: Keep canonical acronym MSE without English expansion on slide (§6)
+- `a290b741`: Remove conversational 'Наш' and calque 'при навчанні' on slide (§3/§7)
+- `4194577f`: Remove English gloss expansion, 1st-person verb, and 'при' calques on slide (§3/§6/§7)
+- `38a596cb`: Remove conversational 'наш' and 1st-person plural verbs on slide (§7)
+- `551d9ac6`: Replace calque 'при' and 1st-person verb on slide (§3/§7)
+- `3a5469f7`: Remove conversational 'ми' on slide (§7)
+- `c567aad3`: Impersonal/3rd-person slide phrasing (§7)
+- `ca5a9411`: Replace calque 'при $h = 200$' with 'за $h = 200$' (§3)
+- `2bd65166`: Replace calque 'при' with 'за' (§3)
+- `b8facbfc`: Replace calque 'при h = n' with 'за h = n' in slide_title (§3)
+- `0f3bdc78`: Replace calque 'при' with 'за' (§3)
+- `aa3f1bc5`: Replace calque 'при' with 'за' (§3)
+- `159f438f`: Nominal slide phrasing (§7)

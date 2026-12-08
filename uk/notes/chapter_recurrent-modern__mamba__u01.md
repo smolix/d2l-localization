@@ -5,3 +5,8 @@
 - c765368b: Хибне попередження про число `1`. «1-state» передано як «з одним станом».
 - c6827c56: Хибне попередження про число `2`. «2-block» передано як «двоблокову».
 - d747e48e: Хибне попередження про число `1`. «1-step» передано як «в один крок».
+- `6f064d9f`: §5 ungroup 4-digit integer per ДСТУ ISO 80000-1
+- `ecb89d7b`: §5 ungroup 4-digit integer per ДСТУ ISO 80000-1
+- `8308fd11`: §6 remove added lowercase English gloss on slide, keeping acronym LTI
+- `3eed9347`: §9 unify parallel prefix scan terminology across chapter
+- `97b78b22`: §9 unify parallel prefix scan terminology across chapter

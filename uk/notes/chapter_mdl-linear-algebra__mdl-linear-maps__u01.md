@@ -6,3 +6,5 @@
 - 6ab0e659: The source says that all four formulas multiply entries, but the trace formula only sums diagonal entries. The translation limits the multiplication claim to the three products.
 - f7483625: The slide’s line and parallelogram claims omit degenerate images. The translation includes the cases established in 9027c71d and the gallery.
 - a865184c: The slide’s “ops” are multiply-adds, as in 33c60a7f, where the cubic count is approximate.
+- `7ed4149e`: Збережено англійську глосу на формальному означенні #de3a2cca (§6)
+- `f88f65a6`: Прибрано займенник 'нашого' на слайді (§7)

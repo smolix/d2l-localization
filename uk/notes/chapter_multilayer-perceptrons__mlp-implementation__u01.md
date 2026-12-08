@@ -6,3 +6,18 @@
 - 5b7ca693: Майже рівномірні ймовірності, помилково подані як логіти, також можуть дати втрати поблизу $\log 10$. Ця перевірка сама по собі не підтверджує формат входу функції втрат.
 - 753ad2cb: Реалізації мають однаковий розподіл початкових ваг. Код не синхронізує початкові ваги та послідовність мініпакетів, тому точний збіг траєкторій не гарантований.
 - d58a836d: $60{,}000$ — кількість навчальних зображень. Показник валідації обчислюють на окремій вибірці.
+- `9900729a`: Impersonal/3rd-person slide phrasing (§7)
+- `48d04bd7`: Avoid 1st-person plural on slide (§7)
+- `161ca92f`: Nominal slide phrasing (§7)
+- `7deedf5f`: Concise 3rd-person slide phrasing (§7)
+- `d848e9ca`: Concise 3rd-person slide phrasing (§7)
+- `94f91575`: Concise 3rd-person slide phrasing (§7)
+- `f7604670`: Nominal slide lead-in (§7)
+- `e393d77f`: Remove forbidden English gloss in slide_text (§6)
+- `f23912b5`: Impersonal slide phrasing (§7)
+- `d4082825`: Nominal slide lead-in (§7)
+- `3c680729`: Nominal slide phrasing (§7)
+- `d13d104a`: Remove conversational 'ви' and harmonize Concept Check lead-in (§7)
+- `51a93b64`: Avoid 1st-person plural on Concept Check slide (§7)
+- `e69a50c4`: Nominal slide phrasing (§7)
+- `dbf6d464`: Nominal slide phrasing (§7)
