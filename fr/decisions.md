@@ -5,47 +5,78 @@ Binding like a verified glossary entry (TRANSLATING.md §7). The lexicon below h
 ## Lexicon
 
 <!-- l10n:lexicon -->
-- accuracy / precision / recall → l'exactitude / la précision / le rappel
-- array → le tableau
-- banded matrix → la matrice bande
-- batch / minibatch → le lot / le mini-lot
-- bias (layer parameter or statistical) → le biais; unbiased → sans biais
-- built-in → intégré (couche intégrée)
-- code (program text) → le code
-- deep learning → l'apprentissage profond
-- dense layer (fully connected) → la couche dense; la couche entièrement connectée
-- derive (a formula) → établir, obtenir, déduire — dériver = differentiate
-- dropout / pooling / momentum / softmax → le dropout / le pooling / le momentum / le softmax
-- edge (in an image) → le contour — image border = le bord; graph edge = l'arête
-- edge map → la carte de contours
-- embedding → le plongement (les plongements)
-- entry / element (of a matrix, vector, or tensor) → l'élément; elementwise → élément par élément
-- expectation / mean → l'espérance / la moyenne
-- feature / feature map → la caractéristique / la carte de caractéristiques
-- fine-tuning → le réglage fin; verb → affiner
+- accuracy → exactitude — l'exactitude (f.), distinct from précision
+- adversarial → antagoniste — apprentissage antagoniste, réseau antagoniste génératif, exemple antagoniste (JORF CTNR2423171K)
+- array → tableau — le tableau (les tableaux)
+- banded matrix → matrice bande — la matrice bande
+- batch → lot — le lot (taille du lot)
+- benchmark → banc d'essai — ou le benchmark (les benchmarks)
+- bias (layer parameter or estimator) → biais — le biais (invariable); unbiased → sans biais
+- built-in → intégré — couche intégrée, fonction intégrée (non natif)
+- cache → mémoire cache — ou le cache (le cache KV, mettre en cache)
+- Chebyshev → Tchebychev — inégalité de Bienaymé-Tchebychev, inégalité de Tchebychev, polynômes de Tchebychev, distance de Tchebychev (programmes CPGE MESR)
+- code (program text) → code — le code
+- Concept Check → Vérification des acquis
+- deep learning → apprentissage profond — l'apprentissage profond (m.)
+- dense layer (fully connected) → couche dense — ou couche entièrement connectée
+- derive (a formula or result) → établir — ou obtenir, déduire (dériver = differentiate)
+- dropout → dropout — le dropout (un taux de dropout de 0,5)
+- edge (graph) → arête — l'arête (f.)
+- edge (image border) → bord — le bord
+- edge (image feature) → contour — le contour (détection de contours)
+- edge map → carte de contours — la carte de contours
+- elementwise → élément par élément
+- embedding → plongement — le plongement (les plongements); word embedding → plongement lexical
+- entry / element (of a matrix, vector, or tensor) → élément — l'élément (m.)
+- expectation → espérance — l'espérance (f.); in expectation → en espérance
+- feature → caractéristique — la caractéristique (de données); la fonctionnalité (d'une bibliothèque)
+- feature map → carte de caractéristiques — la carte de caractéristiques
+- fine-tuning → réglage fin — le réglage fin; verb fine-tune → affiner (un modèle affiné)
 - flatten → aplatir
-- framework → le framework (les frameworks)
-- image (2D pixel array) → l'image
-- input / output → l'entrée / la sortie
-- kernel (convolution, kernel methods, null space, GPU) → le noyau (les noyaux)
-- locality → la localité
-- machine learning → l'apprentissage automatique
-- notebook (Jupyter) → le notebook (les notebooks)
-- ODE / SDE → l'équation différentielle ordinaire (EDO) / stochastique (EDS)
-- on-policy / off-policy → on-policy (sous la politique courante) / hors politique
-- optimizer → l'optimiseur (la SGD, l'optimiseur Adam)
-- overfitting / underfitting → le surapprentissage / le sous-apprentissage
-- padding / stride → le remplissage / le pas
-- parameter / hyperparameter → le paramètre / l'hyperparamètre
-- patch (image region) → le patch (les patchs)
-- post-training → le post-entraînement
-- pretraining → le préentraînement; verb → préentraîner
+- framework → framework — le framework (les frameworks)
+- gated recurrent unit (GRU) → GRU — le GRU (m., par ellipse de réseau; unité récurrente à portes à la première occurrence)
+- image (2D pixel array) → image — l'image (f.)
+- input → entrée — l'entrée (f.)
+- kernel (convolution, kernel methods, null space, GPU) → noyau — le noyau (les noyaux); préciser le complément si plusieurs sens coexistent
+- large language model (LLM) → grand modèle de langage — abréviation LLM conservée quand l'anglais emploie le sigle (JORF CTNR2423171K : GML)
+- locality → localité — la localité
+- long short-term memory (LSTM) → LSTM — le LSTM (m., par ellipse de réseau; longue mémoire à court terme à la première occurrence)
+- machine learning → apprentissage automatique — l'apprentissage automatique (m.)
+- mean → moyenne — la moyenne; on average → en moyenne
+- minibatch → mini-lot — le mini-lot (les mini-lots)
+- model card → notice de modèle préentraîné — forme courte notice de modèle (JORF CTNR2423171K)
+- momentum → momentum — le momentum
+- notebook (Jupyter) → notebook — le notebook (les notebooks)
+- off-policy → hors politique
+- on-policy → sous la politique courante — ou l'adjectif invariable on-policy (jamais sur politique)
+- optimizer → optimiseur — l'optimiseur (m. : l'optimiseur Adam; la SGD au féminin pour descente)
+- ordinary differential equation (ODE) → équation différentielle ordinaire (EDO) — l'EDO (f.)
+- output → sortie — la sortie
+- overfitting → surapprentissage — le surapprentissage; verb overfit → surapprendre
+- padding → remplissage — le remplissage; zero-padding → remplissage par des zéros
+- parameter / hyperparameter → paramètre / hyperparamètre — le paramètre / l'hyperparamètre (m.)
+- patch (image region) → patch — le patch (les patchs, jamais les patches)
+- pooling → pooling — le pooling (max-pooling, pooling par moyenne)
+- post-training → post-entraînement — le post-entraînement
+- precision → précision — la précision (classification et virgule flottante)
+- pretrained model → modèle préentraîné — sans trait d'union (JORF CTNR2423171K)
+- pretraining → préentraînement — le préentraînement; verb pretrain → préentraîner
+- prompt → instruction générative — forme courte instruction (n.f.), glosée (prompt) à la première occurrence par section; « invite » est déconseillé (JORF CTNR2423171K)
+- recall (metric) → rappel — le rappel
 - reshape → redimensionner
-- sparse (matrix/array) vs. sparsity (model/solution) → creux, creuse (matrice creuse) vs. la parcimonie
-- stack (layers or data structure) → la pile; empiler
-- standard normal distribution → la loi normale centrée réduite
-- token / tokenization → le jeton / la segmentation en jetons (verb: segmenter en jetons)
-- transformer (architecture common noun) → le transformeur
+- softmax → softmax — le softmax, la fonction softmax
+- sparse (matrix or array) → creux — matrice creuse, structure creuse (sparsity pattern)
+- sparsity (model, solution, or attention) → parcimonie — la parcimonie, représentation parcimonieuse
+- stack (layers or tensors) → empiler — nom : la pile
+- standard normal distribution → loi normale centrée réduite — la loi normale centrée réduite
+- stochastic differential equation (SDE) → équation différentielle stochastique (EDS) — l'EDS (f.)
+- stride → pas — le pas (de la convolution)
+- token / text token → jeton — ou jeton textuel pour les modèles de langage (JORF CTNR2423171K)
+- tokenization / tokenize → segmentation en jetons / segmenter en jetons — JORF CTNR2423171K
+- tokenizer → segmenteur — le segmenteur, glosé (tokenizer) à la première occurrence par section
+- transfer learning → apprentissage par transfert — JORF CTNR2423171K
+- transformer (architecture common noun) → transformeur — le transformeur, en minuscule (JORF CTNR2423171K); la bibliothèque Transformers garde sa majuscule
+- underfitting → sous-apprentissage — le sous-apprentissage
 - vertical → vertical
-- window → la fenêtre (fenêtre glissante, fenêtre de contexte)
+- window → fenêtre — la fenêtre (fenêtre glissante, fenêtre de contexte)
 <!-- l10n:lexicon-end -->

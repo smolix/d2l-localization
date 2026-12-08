@@ -59,8 +59,9 @@ def translated_pages(lang, rev: str, stale: str = 'english', scope=None) -> dict
         if unknown:
             raise config.L10nError(f'{rel}: anchors not in the English file at {rev}: '
                                    + ' '.join(unknown[:5]) + ' (run l10n check)')
-        if (lang.raw.get('typography') or {}).get('nbsp'):
-            tr = {a: nbsp(t) for a, t in tr.items()}
+        typo = lang.raw.get('typography') or {}
+        if typo.get('nbsp'):
+            tr = {a: nbsp(t, punctuation=typo.get('punctuation')) for a, t in tr.items()}
         out[rel] = reconstruct(blocks, tr)
         if rel == 'index.md':
             out[rel] = landing.localize(out[rel], scopes.ui_strings(lang))

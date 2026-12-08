@@ -197,6 +197,42 @@ class GlossaryPresenceTest(unittest.TestCase):
                                  'Phép đệm (tiếng Anh: padding) thêm số không.')
         self.assertTrue(any('language label' in w for w in warn_gl))
 
+    def test_french_apostrophe_and_hyphen_inflection(self):
+        from l10n.glossary import _present, load
+        self.assertTrue(_present("jeu d'entraînement", "les jeux d'entraînement"))
+        self.assertTrue(_present("fonction d'activation", "des fonctions d'activation"))
+        self.assertTrue(_present("classe d'hypothèses", "plusieurs classes d’hypothèses"))
+        self.assertTrue(_present("porte d'oubli", "les portes d'oubli et d'entrée"))
+        self.assertTrue(_present("écart-type", "les écarts-types empiriques"))
+        self.assertTrue(_present("mini-lot", "par mini-lots de 256 exemples"))
+        self.assertTrue(_present("taux d'apprentissage", "le taux d’apprentissage"))
+        gfr = load('fr')
+        self.assertEqual(
+            gfr.violations('The hypothesis class, forget gate, and standard deviation.',
+                           "Les classes d’hypothèses, les portes d'oubli et les écarts-types."),
+            [])
+
+    def test_french_punctuation_nbsp(self):
+        from l10n.protect import nbsp
+        src = ('Deux principes : « convolution » ; pourquoi `corr2d` ? '
+               'Gain de 45 % sur 10 000 images (p. ex. $f : X \\to Y$) !')
+        out = nbsp(src, punctuation='french')
+        self.assertEqual(
+            out,
+            'Deux principes\u00a0: «\u00a0convolution\u00a0»\u202f; pourquoi `corr2d`\u202f? '
+            'Gain de 45\u00a0% sur 10\u00a0000 images (p.\u00a0ex. $f : X \\to Y$)\u202f!')
+        self.assertEqual(
+            nbsp('**Convergence :** voir « $x$ ».', punctuation='french'),
+            '**Convergence\u00a0:** voir «\u00a0$x$\u00a0».')
+        self.assertEqual(
+            nbsp('::: {.slide title="Que veut dire « profond » ?"}', punctuation='french'),
+            '::: {.slide title="Que veut dire «\u00a0profond\u00a0»\u202f?"}')
+        table = '| Nom | Valeur |\n| :--- | :---: |\n| a | `x : y ? z : w` |'
+        self.assertEqual(nbsp(table, punctuation='french'), table)
+        self.assertEqual(nbsp('::: {.cols .vc}', punctuation='french'), '::: {.cols .vc}')
+        self.assertEqual(nbsp(': Légende : détail.', punctuation='french'),
+                         ': Légende\u00a0: détail.')
+
 
 if __name__ == '__main__':
     unittest.main()

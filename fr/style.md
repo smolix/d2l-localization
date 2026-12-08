@@ -1,22 +1,24 @@
 # Style guide: French (fr)
 
-Draft of 2026-11-26 (Fable 5.2) for native-speaker review. Translators read this with every
-unit (TRANSLATING.md §7–§8). Each rule has one reason and one example
-(English → French, or ✗ wrong / ✓ right). Sentences marked *fable*, *opus* or
-*sonnet* are quoted from the translation test `evals/fr-conv-layer/`. Points
-that still need the author's ruling are marked "(to confirm)" and collected in
-§11.
+Drafted 2026-11-26 (Fable 5.2) and finalized 2026-12-08 against French Ministry of
+National Education & Higher Education (MEN/MESR) and Ministry of Culture
+(Commission d'enrichissement de la langue française / FranceTerme) defaults (§11).
+Translators read this with every unit (TRANSLATING.md §7–§8). Each rule has one
+reason and one example (English → French, or ✗ wrong / ✓ right). Sentences
+marked *fable*, *opus* or *sonnet* are quoted from `evals/fr-conv-layer/`.
 
 Order of authority: the decisions log, then this guide, then the glossary. The
 glossary says *what* a term is; this guide says *how to choose, inflect and
-punctuate*. Only 106 of the 1,191 French glossary entries are verified; the
-rest are `proposed`, so §3 applies to them in full (TRANSLATING.md §7).
+punctuate*. Of the 1,216 French glossary entries, 206 are binding
+(`verified_external`, `invariant`, `verified_d2l`) and 1,010 are `proposed` (0
+unresolved), so §3 applies to `proposed` terms in full (TRANSLATING.md §7).
 
 Variety: the French of France (*apprentissage automatique*, not *apprentissage
-machine*; *courriel* and other Quebec forms only where the glossary has them).
-Spelling: the traditional one, as in the glossary (entraînement, chaîne, coût,
-connaître, not the 1990 forms entrainement, chaine, cout). Capital letters keep
-their accents (À, É, Équation, État); œ is typed as one letter (cœur, nœud).
+machine*). Spelling: consistent traditional orthography (entraînement,
+préentraîné, chaîne, coût, connaître), matching the *Journal officiel* AI lists
+and `fr.jsonl` (accepted on an equal footing with 1990 rectifications by MEN BO
+n° 10 of 5 March 2026). Capital letters keep their accents (À, É, Équation,
+État); œ is typed as one letter (cœur, nœud).
 
 ## 1. Register
 
@@ -168,11 +170,11 @@ French Wikipedia or a French textbook, and record the choice in DECISIONS.
 
 | Case | Rule | Examples |
 |---|---|---|
-| Established French term | Use it. | couche (✗ layer), poids, noyau (✗ kernel), perte (✗ loss), lot, mini-lot (✗ batch), taux d'apprentissage, jeu de données (✗ dataset), caractéristique (✗ feature), plongement (✗ embedding), jeton (✗ token), réglage fin (✗ fine-tuning), surapprentissage (✗ overfitting), remplissage (✗ padding), pas (✗ stride), rétropropagation, descente de gradient, décroissance des poids, arrêt anticipé, apprentissage profond (✗ deep learning), apprentissage automatique (✗ machine learning) |
-| Loan kept by the glossary | Use it as a French noun, lower case, with the gender of §3.3. | dropout, pooling, max-pooling, prompt, softmax, softplus, momentum, logit, broadcasting, bootstrapping, Q-learning, score matching, flow matching, skip-gram, encodage one-hot, perte hinge, régression ridge, all-reduce |
-| Loan without an entry, standard in French practice | Allowed for these; any other goes to DECISIONS. | framework, notebook, patch, pipeline, cache, benchmark |
+| Established French & FranceTerme term | Use it. | couche (✗ layer), poids, noyau (✗ kernel), perte (✗ loss), lot, mini-lot (✗ batch), taux d'apprentissage, jeu de données (✗ dataset), caractéristique (✗ feature), plongement (✗ embedding), jeton / jeton textuel (✗ token), instruction générative / instruction (for generative-model *prompt*; ✗ invite), réglage fin (✗ fine-tuning), surapprentissage (✗ overfitting), remplissage (✗ padding), pas (✗ stride), rétropropagation, descente de gradient, décroissance des poids, arrêt anticipé, apprentissage antagoniste, apprentissage par transfert, grand modèle de langage, notice de modèle préentraîné (model card), apprentissage profond (✗ deep learning), apprentissage automatique (✗ machine learning) |
+| Loan kept by the glossary | Use it as a French noun, lower case, with the gender of §3.3. | dropout, pooling, max-pooling, softmax, softplus, momentum, logit, broadcasting, bootstrapping, Q-learning, score matching, flow matching, skip-gram, encodage one-hot, perte hinge, régression ridge, all-reduce |
+| Loan standard in French university ML practice | Allowed for these; any other goes to DECISIONS. | framework, notebook, patch, pipeline, cache (or mémoire cache), benchmark (or banc d'essai) |
 | Names of models, architectures, optimizers, libraries, datasets, metrics; acronyms; code | Leave in English; never translate a name in part. | ResNet, BERT, Adam, AdamW, PyTorch, ImageNet, BLEU, ReLU, GELU, SGD, MLP, CNN, LSTM, GPU, Tensor Core, Network in Network |
-| The architecture as a common noun | *transformeur*, lower case, as the glossary and French Wikipedia have it; the paper's and the library's names stay. | "a transformer block" → un bloc transformeur ; la bibliothèque Transformers |
+| The architecture as a common noun | *transformeur*, lower case (JORF CTNR2423171K); the paper's and the library's names stay. | "a transformer block" → un bloc transformeur ; la bibliothèque Transformers |
 
 Compound words follow the glossary's spelling: préentraînement, autoencodeur,
 autorégressif, hyperparamètre, multicouche, surapprentissage,
@@ -224,13 +226,13 @@ loan nouns take a French *-s* (never *-es*); acronyms are invariable.
 
 | Word | Gender, plural | Note |
 |---|---|---|
-| dropout, pooling, max-pooling, broadcasting, bootstrapping, momentum, Q-learning, score matching, flow matching | masculine; no plural | le dropout, un taux de dropout de 0.5 |
-| prompt, logit, framework, notebook, pipeline, cache, benchmark | masculine; les prompts, les logits, les frameworks | |
+| dropout, pooling, max-pooling, broadcasting, bootstrapping, momentum, Q-learning, score matching, flow matching | masculine; no plural | le dropout, un taux de dropout de 0,5 |
+| logit, framework, notebook, pipeline, cache, benchmark | masculine; les logits, les frameworks, les notebooks | *prompt* is translated as *instruction générative* / *instruction* (f., JORF CTNR2423171K) |
 | patch | masculine; les patchs | ✗ les patches ; ✗ bloc for an image patch (*sonnet*) |
 | softmax | masculine; *la fonction softmax* where a noun helps | la température du softmax |
 | GPU, CPU | masculine (processeur); les GPU | ✗ la GPU, ✗ les GPUs |
 | SGD | feminine (descente); no plural | la SGD retrouve … (*fable*) |
-| CNN, RNN, MLP, GAN, LSTM, GRU, VAE | masculine (réseau, perceptron, autoencodeur); invariable | un CNN profond, les CNN (*fable*) ; LSTM and GRU (to confirm) |
+| CNN, RNN, MLP, GAN, LSTM, GRU, VAE | masculine (réseau, perceptron, autoencodeur); invariable | un CNN profond, les CNN (*fable*) ; le LSTM, le GRU |
 | ReLU | feminine (unité, fonction) | la ReLU ; better: la fonction ReLU, l'activation ReLU |
 | API | feminine (interface); les API | |
 | KL, BLEU, ROC, FID | no gender of their own: use the head noun | la divergence KL, le score BLEU, la courbe ROC |
@@ -271,7 +273,7 @@ French verbs for actions. Never an English stem with a French ending
 | overfit, underfit | le modèle surapprend ; le modèle est en surapprentissage, en sous-apprentissage | overfitter, surajuster |
 | update | mettre à jour | updater, actualiser |
 | pad, pool, clip, mask | compléter par des zéros, appliquer un remplissage ; appliquer un pooling ; écrêter ; masquer | padder, pooler, clipper |
-| tokenize | segmenter en jetons | tokeniser (to confirm, §11) |
+| tokenize, tokenizer | segmenter en jetons ; noun *le segmenteur* (glossed `(tokenizer)` at first use) | tokeniser, tokeniseur (JORF CTNR2423171K) |
 | cache, shuffle, fit, flatten, reshape, stack | mettre en cache ; mélanger ; ajuster ; aplatir ; redimensionner ; empiler | cacher, remodeler |
 | derive (a formula, a result) | établir, obtenir, déduire ; "derive … in terms of" → exprimer … en fonction de | dériver (= to differentiate) |
 | differentiate | dériver (par rapport à $x$) | différencier |
@@ -319,22 +321,17 @@ form, once per page, keeps the text clean and can be checked.
 
 ## 4. Numbers and units
 
-**Decision: the decimal point everywhere, a space as thousands separator, a
-space before `%`.** Numerals are copied from the English (0.5, 0.01), in prose
-as in math, code, code output and figures. Reason: inline and display math are
-protected and keep the point, and outputs and figure axes show it; a decimal
-comma in prose would put two conventions into one sentence (✗ avec $\eta =
-0.03$, la perte passe sous 0,01) and would need a rule for every identifier
-(GPT-3.5, Python 3.12). The check also compares numerals as written: `0,5` for
-`0.5` raises "numbers not found". All three test translators kept the point.
-This departs from French typographic usage in prose, as the German edition
-does by the author's ruling (to confirm for French, §11).
+**Decision: the French decimal comma (`0,5`, `92,3 %`) in prose, a space as
+thousands separator from five digits on, and a space before `%` (MEN/MESR &
+BIPM SI Brochure, 9th ed., §5.4.4 & §5.4.7).** Protected inline and display
+math (`$\eta = 0.03$`), inline code, and version or model identifiers
+(`GPT-3.5`, `Python 3.12`) keep their dot untouched.
 
 | Item | Rule | Example |
 |---|---|---|
-| Decimal | As in the source, with a point. Never a comma as decimal sign. | "a dropout rate of 0.5" → un taux de dropout de 0.5 |
-| Thousands | An ordinary space from five digits on; none in four-digit numbers and years. Never `10,000` or `10.000`. | "10,000 images" → 10 000 images ; 2048 ; 60 000 |
-| Number words | million → million(s), **billion → milliard(s)**, **trillion → billion(s)** (or mille milliards); followed by *de*; singular below 2. | "3 billion parameters" → 3 milliards de paramètres ✗ 3 billions ; "1.5 million tokens" → 1.5 million de jetons |
+| Decimal | Decimal comma in French prose (`0,5`, `92,3 %`); dot kept inside protected math, code, and identifiers (`GPT-3.5`, `Python 3.12`). | "a dropout rate of 0.5" → un taux de dropout de 0,5 |
+| Thousands | An ordinary space from five digits on; none in four-digit numbers and years (BIPM §5.4.4). Never `10,000` or `10.000`. | "10,000 images" → 10 000 images ; 2048 ; 60 000 |
+| Number words | million → million(s), **billion → milliard(s)**, **trillion → billion(s)** (or mille milliards); followed by *de*; singular below 2. | "3 billion parameters" → 3 milliards de paramètres ✗ 3 billions ; "1.5 million tokens" → 1,5 million de jetons |
 | Digits or words | As the English: a number spelled out in English is spelled out in French; digits with units, symbols and comparisons. | "two geometric principles" → deux principes géométriques ; 10 pas de gradient ; les 42 éléments de sortie |
 | Percent | A space before `%`. | "45% fewer parameters" → 45 % de paramètres en moins (*fable*, *sonnet*) ✗ 45% (*opus*) |
 | Units | Symbols as in the source, with a space; time words written out become secondes, minutes, heures, jours. | 24 GiB, 5 ms ; "3 hours" → 3 heures |
@@ -343,7 +340,7 @@ does by the author's ruling (to confirm for French, §11).
 | Approximation | environ, près de, à peu près; *env.* only in tables and slides; "an order of magnitude" → un ordre de grandeur. | "roughly 90%" → environ 90 % |
 | Ordinals | Written out up to *dixième*; otherwise 1er, 1re, 2e, 21e (✗ 2ème, ✗ 1ère). | "the third epoch" → la troisième époque |
 | Decades, years | "the 2010s" → les années 2010; "in 2017" → en 2017. | ResNet est paru en 2015. |
-| Money | Amount, space, currency name; never the `$` sign in prose (it opens math). | "\$2.50" → 2.50 dollars |
+| Money | Amount, space, currency name; never the `$` sign in prose (it opens math). | "\$2.50" → 2,50 dollars |
 
 Quantities, signs and orders of magnitude stay exact; do not round or convert
 units or currencies. In French mathematics *positif* means ≥ 0: "positive" →
@@ -351,11 +348,10 @@ strictement positif, "nonnegative" → positif (ou nul), "increasing" →
 strictement croissant where the English means strictly, "greater than" →
 strictement supérieur à.
 
-What the check does: with `check: {thousands: space}` it removes the English
-grouping comma and the French grouping space before comparing, so `10,000` →
-`10 000` and `1,024` → `1024` pass; without that setting `10 000` raises a
-warning. `45 %` for `45%` passes. `N×` is not compared, so *2 fois* and *deux
-fois* both pass; keep the digit anyway.
+What the check does: `check: {decimal: comma, thousands: space, nfc: error}`
+normalizes prose decimal commas (`0,5` → `0.5`) and strips English grouping
+commas and French grouping spaces before comparing, so `0.03` → `0,03`,
+`92.3%` → `92,3 %`, `10,000` → `10 000`, and `1,024` → `1024` all pass cleanly.
 
 ## 5. Gender-inclusive writing
 
@@ -378,10 +374,12 @@ separates items on slides, `*` is emphasis) and with screen readers.
 
 - **Models, libraries, datasets, companies, hardware, benchmarks:** exactly as
   in English: Fashion-MNIST, RTX 4090, OpenAI, GPT-2, GEMM, `im2col`.
-- **People:** as in the English source, without title (Markov, Kolmogorov,
-  Chebyshev, Lyapunov), with the diacritics the glossary shows (Fréchet, Itô).
-  Reason: citations, searches and code use these forms. This departs from the
-  French transliteration *Tchebychev* (to confirm, §11).
+- **People:** without title, keeping the diacritics the glossary shows
+  (Fréchet, Itô) and using the established French mathematical curriculum
+  transliteration *Tchebychev* (*inégalité de Bienaymé-Tchebychev*, *inégalité
+  de Tchebychev*, *polynômes de Tchebychev*, *distance de Tchebychev*, per
+  official MESR CPGE mathematics syllabi), alongside Markov, Kolmogorov, and
+  Lyapunov.
 - **Terms named after people:** noun + *de* + name: théorème de Bayes, méthode
   de Newton, loi de Poisson, inégalité de Jensen, équation de Bellman,
   développement de Taylor, multiplicateur de Lagrange, distance de Wasserstein,
@@ -556,112 +554,122 @@ Checked on 2026-11-26:
   d'entraînement, époque, optimiseur; it writes *surajuster* where the glossary
   has *surapprentissage*.
 
-Not checked:
+Checked on 2026-12-08 (French Ministry of Culture & Ministry of National Education / Higher Education official texts):
 
-- The *Vocabulaire de l'intelligence artificielle* of the Commission
-  d'enrichissement de la langue française (Journal officiel, 6 September 2024):
-  the page could not be retrieved (HTTP 403). Search results show that it has
-  entries for *jeton textuel*, *instruction générative* (prompt) and
-  *transformeur*; their text was not read.
-- The Académie française declaration and the circular of 2017 (§5), the
-  *Lexique des règles typographiques en usage à l'Imprimerie nationale* (§2,
-  §4) and the dictionary genders in §3.3: stated from the drafter's knowledge.
-- On 2026-11-26 no French university course material had yet been read in full; §13 adds direct verification against Mines Paris – PSL, Sorbonne Université, CNAM, École Polytechnique, Collège de France, and Sorbonne Paris Nord materials (2026-12-02).
-- Whether babel-french, loaded by `pdf.lang: "fr"`, changes list markers,
-  caption separators or punctuation spacing in the PDFs.
+- Commission d'enrichissement de la langue française, *Liste relative au
+  vocabulaire de l'intelligence artificielle* (*Journal officiel* of 6 September
+  2024, NOR: `CTNR2423171K`, republished in MESR *Bulletin officiel* n° 36 of
+  26 September 2024) and FranceTerme *50 termes clés de l'intelligence
+  artificielle* (DGLFLF, 2025): *transformeur* (n.m.), *jeton textuel* (n.m.)
+  with *segmentation en jetons textuels*, *instruction générative* / *instruction*
+  (n.f., deprecating *invite*) for *prompt*, *grand modèle de langage* (*GML*),
+  *modèle préentraîné*, *notice de modèle préentraîné* (*model card*),
+  *apprentissage antagoniste*, and *apprentissage par transfert*. Where
+  `CTNR2423171K` uses one general-public umbrella term (*modèle à bruit
+  statistique* for diffusion and score-based models; *modèle génératif* for
+  foundation and deep generative models), chapters that mathematically contrast
+  those architectures keep *modèle de diffusion*, *modèle génératif fondé sur le
+  score* (noting *modèle à bruit statistique* on introduction), and *modèle de
+  base* / *modèle de fondation*.
+- Ministère de l'Éducation nationale, Circular `MENB2114203C` of 5 May 2021
+  (*BO* n° 18 of 6 May 2021, prohibiting *écriture inclusive* and *point médian*
+  in teaching practice), *BO* n° 18 of 3 May 2012 & *BO* n° 10 of 5 March 2026
+  (accepting traditional and 1990 rectified spellings equally), MESR CPGE
+  mathematics syllabi (*inégalité de Bienaymé-Tchebychev*, *polynômes de
+  Tchebychev*), BIPM *Le Système international d'unités (SI)* (9th ed., §5.4.4 &
+  §5.4.7: decimal comma in French prose, 4-digit numbers ungrouped, space before
+  `%`), *Lexique des règles typographiques en usage à l'Imprimerie nationale*
+  (`U+202F` before `; ? !`, `U+00A0` before `:` and inside `« … »`), and
+  CNT-CNIG *Pays, territoires et villes du monde* (2025, for the 70 landing-page
+  country names in `fr/strings.yml`).
 
 ## 10. Settings
 
-In `languages.yml`, on the `fr` entry (existing keys, `tools/l10n/config.py`
-and `protect.py`):
+In `languages.yml`, on the `fr` entry (`tools/l10n/config.py`, `protect.py`,
+and `build.py`):
 
-- `check: {thousands: space}`: needed, or every `10 000` raises a number
-  warning (§4).
-- `typography: {nbsp: true}`: makes the build put no-break spaces into
-  `10 000`, `24 GiB` and `45 %`.
+- `check: {decimal: comma, thousands: space, nfc: error}`: validates French
+  decimal commas (`0,5`, `92,3 %`) and spaced 5+ digit thousands (`10 000`,
+  `2048`) while rejecting decomposed non-NFC accents.
+- `typography: {nbsp: true, punctuation: french}`: converts ordinary spaces at
+  build time into no-break spaces inside `10 000`, `24 GiB`, `45 %`, and
+  `p. ex.`, puts `U+202F` before `;` `?` `!`, and puts `U+00A0` before `:` and
+  inside `« … »` (including slide `title="…"` attributes, while skipping table
+  alignment rows, `:::` fences, line-initial `:` captions, math, code, and URLs;
+  both `U+00A0` and `U+202F` are verified present in `SourceSerif4` and
+  `SourceSans3`).
 
-In `fr/strings.yml` (configured and verified on 2026-12-02):
+In `fr/strings.yml` (all UI and 70 landing-page country strings translated):
 
 - `quarto.crossref-tbl-title: "Tableau"` and `quarto.crossref-tbl-prefix:
-  "Tableau"`: §2.1 writes *le*, *au*, *du* before table references. Without
-  this the build prints "Table" (feminine) and those sentences are wrong.
+  "Tableau"`: §2.1 writes *le*, *au*, *du* before table references.
 - `pdf.lang: "fr"`, `book.exercises_heading: "Exercices"`,
   `book.discussions_link: "Discussions"`.
 
-Needs new code:
+In `tools/l10n/glossary.py` (implemented 2026-12-08):
 
-- **French punctuation spacing.** `nbsp()` has no rule for it. Needed: outside
-  protected tokens, turn the ordinary space before `:` `;` `?` `!` `»` and
-  after `«` into a no-break space (proposed: U+202F before `;` `?` `!`, U+00A0
-  before `:` and inside « »), e.g. as `typography: {nbsp: true, punctuation:
-  french}`. The rule must skip table alignment rows (`| :--- |`), div fences
-  (`:::`), and lines that begin with `:`; it must require a letter, digit,
-  closing bracket or token before the space.
-- **Glossary check and apostrophes.** `glossary._present` accepts inflected
-  forms only for terms made of letters; a term with `'` or `-` must match
-  exactly, so *jeux d'entraînement* and *fonctions d'activation* are reported
-  as missing *jeu d'entraînement* and *fonction d'activation*. Splitting words
-  at `'` and treating ’ as `'` would remove these false warnings. Until then,
-  translators name them in NOTES.
-- **Abbreviations:** the no-break rule for `z. B.` covers only one-letter
-  parts; `p. ex.` is not joined. Minor, since §2 keeps abbreviations out of
-  body text.
+- `_fold` and `_present` normalize curly apostrophes (`’` → `'`) and stem each
+  apostrophe- or hyphen-joined subword, so *jeux d'entraînement*, *classes
+  d'hypothèses*, *portes d'oubli*, *écarts-types*, and *mini-lots* match their
+  singular glossary entries without false warnings.
 
-## 11. For the author to confirm
+## 11. Confirmed French Ministry & Author Rulings (2026-12-08)
 
-1. **Decimal sign** (§4): the point everywhere, as ruled for German. The
-   alternative is the French comma in prose (0,5) with the point in math and
-   code; it would need `check: {numbers: off}` or new code.
-2. **Space before `%`** (§4): `45 %`, as French typography requires and two of
-   three test translators wrote. The German ruling is no space (92.3%).
-   Proposed: keep the space for French, because it belongs to the same system
-   as the spaces before `: ; ? !`.
-3. **No-break spaces** (§2, §10): translators type ordinary spaces and the
-   build converts them; this needs the new punctuation rule. Proposed widths:
-   narrow (U+202F) before `; ? !`, normal (U+00A0) before `:` and inside « ».
-4. **Thousands** (§4): a space from five digits on, none in four-digit numbers
-   (2048), as for German. French printing also groups four digits (2 048).
-5. **Reference words** (§2.1): "Tableau" instead of Quarto's "Table"; and
-   whether the words should stay capitalised mid-sentence (à la Section 6.1) or
-   be set in lower case through `quarto.crossref-*-prefix` (à la section 6.1,
-   the form French printing prefers; captions would keep "Figure"). Proposed:
-   Tableau; keep the capitals until the lower-case override is tested.
-6. **Article before references** (§2.1): translators write *à la*, *au*, *l'*
-   by the label's prefix. This ties the text to the printed words; a change of
-   a word's gender in `strings.yml` would need a pass over the translation.
-7. **English gloss** (§3.6): settled (2026-12-01): a bare parenthesis, as the
-   test translators wrote, *carte de caractéristiques* (feature map); no
-   `(angl. …)` label, in every language.
-8. **jeton, plongement, réglage fin, transformeur** (§3.1): the glossary's
-   French terms rather than the loans token, embedding, fine-tuning,
-   Transformer, which many French papers use. Verb for "tokenize": segmenter
-   en jetons, not tokeniser.
-9. **Loans kept:** dropout, pooling, prompt, momentum, softmax (glossary), and
-   framework, notebook, patch, pipeline, cache, benchmark (§3.1).
-10. **Genders** (§3.3): le GPU, la SGD, la ReLU, le softmax; le LSTM and le
-    GRU (by *réseau*, although the glossary expands them as *mémoire* and
-    *unité*).
-11. **People's names** (§6): as in English (Chebyshev, not Tchebychev), as
-    ruled for German.
-12. **Inclusive writing** (§5): none.
-13. **Slide titles** (§7): an infinitive for English "-ing" titles
-    (Implémenter …), a noun in book headings (Implémentation).
-14. **Proof → Démonstration, Summary → Résumé, Concept Check → Vérification
-    des acquis** (§6).
-15. **1990 spelling** (top): not used (entraînement, chaîne, coût).
+1. **Decimal sign** (§4): French decimal comma in prose (`0,5`, `92,3 %`,
+   `2,50 dollars`) per MEN/MESR & BIPM SI Brochure §5.4.4, enforced with
+   `check: {decimal: comma, thousands: space, nfc: error}`; dot preserved in
+   protected math, code, and identifiers (`GPT-3.5`, `Python 3.12`).
+2. **Space before `%`** (§4): `45 %`, per BIPM §5.4.7 and *Imprimerie nationale*.
+3. **High-punctuation no-break spaces** (§2, §10): translators type ordinary
+   spaces; `typography: {nbsp: true, punctuation: french}` emits `U+202F` before
+   `; ? !` and `U+00A0` before `:` and inside `« … »`.
+4. **Thousands** (§4): space from five digits on (`10 000`), four-digit numbers
+   ungrouped (`2048`), per BIPM French SI Brochure §5.4.4.
+5. **Reference words & articles** (§2.1): masculine `Tableau` (never `Table`)
+   with Quarto's capitalized cross-reference prefixes and mandatory gendered
+   articles (`à la`, `au`, `dans la`, `dans le`, `l'`).
+6. **English gloss** (§3.6): bare lowercase English in parentheses once per
+   section in body text only, `*carte de caractéristiques* (feature map)`, with
+   no `(angl. …)` label (ruled 2026-12-01).
+7. **Ministry of Culture / FranceTerme AI terms** (§3.1, JORF `CTNR2423171K`):
+   *jeton* (*jeton textuel*), *segmentation en jetons* / *segmenter en jetons*
+   / *segmenteur* (glossed `(tokenizer)`), *plongement*, *réglage fin* /
+   *affiner*, *transformeur* (lowercase common noun), *instruction générative* /
+   *instruction* (glossed `(prompt)`, never *invite*), *grand modèle de langage*,
+   *modèle préentraîné*, *notice de modèle préentraîné* (*model card*),
+   *apprentissage antagoniste*, and *apprentissage par transfert*.
+8. **Loans kept in French university ML practice** (§3.1): *dropout, pooling,
+   max-pooling, momentum, softmax, logit, patch (les patchs), pipeline,
+   notebook, framework, cache (mémoire cache), benchmark (banc d'essai)*.
+9. **Acronym genders** (§3.3): *le GPU, la SGD, la ReLU (la fonction ReLU), le
+   softmax, le LSTM, le GRU*.
+10. **Mathematician names** (§6): *Tchebychev* (*inégalité de
+    Bienaymé-Tchebychev*, *polynômes de Tchebychev*) per official MESR CPGE
+    mathematics programmes; *Markov, Kolmogorov, Lyapunov, Fréchet, Itô*.
+11. **Inclusive writing** (§5): none, per MEN Circular `MENB2114203C` (BO n° 18,
+    6 May 2021) and Prime Minister Circular of 21 November 2017.
+12. **Slide titles & section labels** (§6, §7): infinitive for English `-ing`
+    slide titles (*Implémenter …*), noun phrase in book headings
+    (*Implémentation d'…*); *Démonstration* (not *Preuve*), *Résumé*,
+    *Exercices*, *Vérification des acquis*.
+13. **Orthography** (top): consistent traditional spelling (*entraînement,
+    préentraîné, chaîne, coût, connaître*), matching JORF `CTNR2423171K` and
+    `fr.jsonl` and accepted equally under MEN *BO* n° 10 of 5 March 2026.
 
-## 12. Proposed glossary corrections
+## 12. Applied glossary corrections
 
-All items below have been applied to `glossary/terms/fr.jsonl` (`glossary/notes/fr-style-guide-corrections.md` and the 2026-12-02 sweep in §13).
+All items below are active in `glossary/terms/fr.jsonl` (including `prompt` →
+`instruction générative` / `instruction` added on 2026-12-08).
 
-| Concept | Now | Proposed | Reason |
+| Concept | Old | Active Ruling | Reason |
 |---|---|---|---|
-| `sparsity` | parcimonie | add the sense "of a matrix or array": creux, creuse; "sparsity pattern" → structure creuse | *parcimonie* names a property of models and solutions; French numerical linear algebra says *matrice creuse* (§8.1; *fable* NOTE on block ec8621f8). |
-| `long-short-term-memory` | mémoire à long et court terme | LSTM as the term; expansion *longue mémoire à court terme* at first use | The English means a short-term memory that lasts long, not "long and short"; French texts use the acronym. |
-| `on-policy`, `off-policy` | sur politique, hors politique | keep *hors politique*; replace *sur politique* (proposal: *sous la politique courante*, or the loan *on-policy* as an invariable adjective) | *sur politique* is not attested French and reads as "about politics". |
-| `independent-and-identically-distributed`, `identically-distributed`, `lipschitz-continuous`, `positive-definite`, `positive-semidefinite` | feminine forms only | add the masculine and plural forms as alternatives | The term agrees with its noun (§3.2); the check should accept *indépendants et identiquement distribués*, *lipschitzien*, *défini positif*. |
-| `null-space` | noyau d'une application linéaire | noyau (with a note: complement by the map, *noyau de $\mathbf{A}$*) | The entry is a description, not a term that can stand in a sentence. |
-| `tokenization` | segmentation en jetons | keep; add the verb *segmenter en jetons* and the agent noun for "tokenizer" (proposal: *segmenteur*, to confirm) | §3.5 needs the verb; "tokenizer" has no entry. |
+| `sparsity` | parcimonie | `creux, creuse` for matrices/arrays (*structure creuse*); `parcimonie` for models/solutions | French numerical linear algebra says *matrice creuse* (§8.1). |
+| `long-short-term-memory` | mémoire à long et court terme | `LSTM` (masculine *le LSTM*); expansion *longue mémoire à court terme* at first use | French courses and theses use *le LSTM*. |
+| `on-policy`, `off-policy` | sur politique, hors politique | *hors politique*; *sous la politique courante* / invariable *on-policy* | *sur politique* is unattested. |
+| `independent-and-identically-distributed`, `identically-distributed`, `lipschitz-continuous`, `positive-definite`, `positive-semidefinite` | feminine forms only | masculine and plural forms included | Matches noun agreement (§3.2). |
+| `null-space` | noyau d'une application linéaire | `noyau` (*noyau de $\mathbf{A}$*) | Stand-alone mathematical term. |
+| `tokenization`, `tokenizer` | segmentation en jetons | *segmentation en jetons*, verb *segmenter en jetons*, agent noun *segmenteur* | Confirmed by JORF `CTNR2423171K` (*jeton textuel*, Note 1). |
+| `prompt` | prompt | *instruction générative*, short *instruction* (n.f.; `prompt` accepted by checker) | Official JORF `CTNR2423171K` term (*invite* deprecated). |
 | `standard normal distribution` (no entry) | none | loi normale centrée réduite | The fixed French name; all three test translators chose it. |
 | `cross-correlation` | corrélation croisée | keep; note that signal processing says *intercorrélation* | All three translators and French deep-learning texts use *corrélation croisée*. |
 

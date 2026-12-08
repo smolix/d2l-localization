@@ -114,8 +114,8 @@ class Glossary:
 
 
 def _fold(s: str, locale: str | None = None) -> str:
-    """NFC-normalized, whitespace-collapsed lower-case text (Turkish İ/I-aware)."""
-    s = unicodedata.normalize('NFC', s)
+    """NFC-normalized, whitespace-collapsed lower-case text (Turkish İ/I-aware, curly apostrophes unified)."""
+    s = unicodedata.normalize('NFC', s).replace('\u2019', "'").replace('\u02bc', "'")
     if locale == 'tr':
         s = s.replace('İ', 'i').replace('I', 'ı')
     return ' '.join(s.lower().split()).replace('i\u0307', 'i')
@@ -144,18 +144,33 @@ def _strip_greek_tonos(s: str) -> str:
     return unicodedata.normalize('NFC', ''.join(out))
 
 
+def _stem_subword(w: str, before_apos: bool = False) -> str:
+    """Regex pattern for one alphabetic word or subword (with inflection tail)."""
+    if before_apos:
+        return re.escape(w)
+    if re.match(r'[\u0600-\u06ff]', w):
+        # Arabic attaches the article and short particles: و ف ب ل ك + ال
+        w = re.sub(r'^(?:ال|لل)', '', w)
+        prefix = r'(?:[وفبلك]{0,2}(?:ال|لل)?)'
+        w = re.sub(r'ة$', '', w)          # feminine ending: طبقة -> طبقات
+        return prefix + re.escape(w[:-1] if len(w) > 4 else w) + r'[^\W\d_]*'
+    return re.escape(w[:-2] if len(w) > 4 else w) + r'[^\W\d_]*'
+
+
 def _present(form: str, low: str, locale: str | None = None) -> bool:
     """Is the target term in the (lower-cased, whitespace-normalised) translation?
 
     A line break inside the term does not hide it. In scripts with spaces, an
-    inflected form also counts: each word of the term may change its last
-    letters (the last two, for words over four letters) and take an ending ("champ récepteur" in "champs récepteurs",
+    inflected form also counts: each word (and apostrophe- or hyphen-joined
+    subword, such as "jeux d'entraînement", "classes d'hypothèses",
+    "écarts-types") may change its last letters (the last two, for words over
+    four letters) and take an ending ("champ récepteur" in "champs récepteurs",
     "matriz" in "matrices", "convolução" in "convoluções", "şekil" in "şekli",
     Arabic with its article and prefixes, "الالتفاف" in "وبالالتفاف", "katman" in "katmanları",
     Greek with stress shifts, "πίνακας" in "πινάκων").
     """
     f = _fold(form, locale)
-    low = unicodedata.normalize('NFC', low)
+    low = unicodedata.normalize('NFC', low).replace('\u2019', "'").replace('\u02bc', "'")
     if f in low:
         return True
     if re.search(r'[\u0370-\u03ff\u1f00-\u1fff]', f):
@@ -164,19 +179,19 @@ def _present(form: str, low: str, locale: str | None = None) -> bool:
         if f in low:
             return True
     words = f.split()
-    if not all(re.fullmatch(r'[^\W\d_]+', w) for w in words):
+    if not all(re.fullmatch(r"[^\W\d_]+(?:['-][^\W\d_]+)*", w) for w in words):
         return False
     stems = []
     for w in words:
-        prefix = ''
-        if re.match(r'[\u0600-\u06ff]', w):
-            # Arabic attaches the article and short particles: و ف ب ل ك + ال
-            w = re.sub(r'^(?:ال|لل)', '', w)
-            prefix = r'(?:[وفبلك]{0,2}(?:ال|لل)?)'
-            w = re.sub(r'ة$', '', w)          # feminine ending: طبقة -> طبقات
-            stems.append(prefix + re.escape(w[:-1] if len(w) > 4 else w) + r'[^\W\d_]*')
-            continue
-        stems.append(re.escape(w[:-2] if len(w) > 4 else w) + r'[^\W\d_]*')
+        parts = re.split(r"(['-])", w)
+        w_pat = []
+        for idx, part in enumerate(parts):
+            if part in ("'", "-"):
+                w_pat.append(re.escape(part))
+            else:
+                before_apos = (idx + 1 < len(parts) and parts[idx + 1] == "'")
+                w_pat.append(_stem_subword(part, before_apos=before_apos))
+        stems.append(''.join(w_pat))
     return re.search(r'(?<![^\W\d_])' + r'\s+'.join(stems), low) is not None
 
 

@@ -349,30 +349,94 @@ def check_block(kind: str, english: str, tr: str, opts: CheckOptions | None = No
 
 
 _NBSP_RULES = [
-    # z. B., d. h., u. a., i. d. R.: no break inside the abbreviation
-    (re.compile(r'(?<![\w.])([A-Za-zÄÖÜäöü]\.) (?=[A-Za-zÄÖÜäöü]\.)'), '\\1\u00a0'),
+    # z. B., d. h., u. a., i. d. R., p. ex.: no break inside the abbreviation
+    (re.compile(r'(?<![\w.])([A-Za-zÄÖÜäöü]\.|[Pp]\.) (?=[A-Za-zÄÖÜäöü]{1,2}\.)'), '\\1\u00a0'),
     # 10 000: no break inside a grouped number
     (re.compile(r'(\d) (?=\d{3}(?!\d))'), '\\1\u00a0'),
-    # 24 GiB, 92.3 %, 5 ms: no break between a number and its unit
+    # 24 GiB, 92.3 %, 92,3 %, 5 ms: no break between a number and its unit
     (re.compile(r'(\d) (?=(?:[kMGTP]i?B|[kMGTP]?FLOPS?|[kMG]?Hz|[mµn]?s|[kM]?W|°C|%|Mio\.|Mrd\.)(?![\w]))'), '\\1\u00a0'),
 ]
 
+_TABLE_ALIGN_LINE_RE = re.compile(r'^\s*\|?(?:\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?\s*$')
+_FR_GUILLEMET_OPEN_RE = re.compile(r'« +')
+_FR_GUILLEMET_CLOSE_RE = re.compile(r'(?<=\S) +(?=»)')
+_FR_HIGH_NARROW_RE = re.compile(r'(?<=[^\s«(]) +(?=[;?!])')
+_FR_COLON_RE = re.compile(r'(?<=[^\s«(]) +(?=:(?!:|-))')
 
-def nbsp(text: str) -> str:
-    """Typography for languages with `typography: {nbsp: true}` (de): no-break
-    spaces inside abbreviations (z. B.), grouped numbers (10 000) and between a
-    number and its unit (24 GiB). Protected tokens (code, math, links, tags)
-    are left alone. Applied by the build; translators type ordinary spaces."""
+
+def _french_punct_line(line: str, at_line_start: bool) -> str:
+    """Apply Imprimerie nationale no-break spaces to one plain-text line chunk."""
+    if at_line_start and (_TABLE_ALIGN_LINE_RE.match(line)
+                          or line.lstrip().startswith(':::')):
+        return line
+    line = _FR_GUILLEMET_OPEN_RE.sub('«\u00a0', line)
+    line = _FR_GUILLEMET_CLOSE_RE.sub('\u00a0', line)
+    line = _FR_HIGH_NARROW_RE.sub('\u202f', line)
+    if at_line_start and re.match(r'^\s*:\s', line):
+        # Quarto caption line `: Caption text : suite` — keep leading `: ` intact
+        m = re.match(r'^(\s*:\s+)(.*)$', line)
+        if m:
+            return m.group(1) + _FR_COLON_RE.sub('\u00a0', m.group(2))
+        return line
+    return _FR_COLON_RE.sub('\u00a0', line)
+
+
+def _french_punct_seg(seg: str, after_token: bool, line_start: bool) -> str:
+    """Apply French high-punctuation spacing to an unprotected segment."""
+    if not seg:
+        return seg
+    if after_token and seg.startswith(' '):
+        rest = seg.lstrip(' ')
+        if rest.startswith((';', '?', '!')):
+            seg = '\u202f' + rest
+        elif rest.startswith('»') or (rest.startswith(':') and not rest.startswith(('::', ':-'))):
+            seg = '\u00a0' + rest
+    lines = seg.split('\n')
+    out = []
+    for idx, ln in enumerate(lines):
+        out.append(_french_punct_line(ln, line_start if idx == 0 else True))
+    return '\n'.join(out)
+
+
+def nbsp(text: str, punctuation: str | None = None) -> str:
+    """Typography for languages with `typography: {nbsp: true}`: no-break
+    spaces inside abbreviations (z. B., p. ex.), grouped numbers (10 000) and
+    between a number and its unit (24 GiB, 45 %). With `punctuation='french'`,
+    also puts U+202F before `;` `?` `!` and U+00A0 before `:` and inside
+    `« … »` (Imprimerie nationale), skipping table alignment rows, `:::` div
+    fences, and line-initial `:` markers. Protected tokens (code, math, links,
+    tags) are left alone, except translatable `title`/`alt`/`aria-label`
+    attributes on slide fences and HTML tags. Applied by the build; translators
+    type ordinary spaces."""
     parts, last = [], 0
-    def fix(seg):
+    after_tok = False
+    line_start = True
+
+    def fix(seg: str, is_after_tok: bool, is_line_start: bool) -> str:
         for rx, rep in _NBSP_RULES:
             seg = rx.sub(rep, seg)
+        if punctuation == 'french':
+            seg = _french_punct_seg(seg, is_after_tok, is_line_start)
         return seg
+
+    def fix_attr_tok(tok_text: str) -> str:
+        def _repl(m):
+            attr_name = m.group(1)
+            inner = m.group(0)[len(attr_name) + 2:-1]
+            return f'{attr_name}="{fix(inner, False, False)}"'
+        return _TRANSLATABLE_ATTR_RE.sub(_repl, tok_text)
+
     for m in _TOKEN_RE.finditer(text):
-        parts.append(fix(text[last:m.start()]))
-        parts.append(m.group(0))
+        seg = text[last:m.start()]
+        parts.append(fix(seg, after_tok, line_start))
+        tok = m.group(0)
+        if m.lastgroup in ('attr', 'tag') and _TRANSLATABLE_ATTR_RE.search(tok):
+            tok = fix_attr_tok(tok)
+        parts.append(tok)
         last = m.end()
-    parts.append(fix(text[last:]))
+        after_tok = m.lastgroup not in ('comment',)
+        line_start = tok.endswith('\n')
+    parts.append(fix(text[last:], after_tok, line_start))
     return ''.join(parts)
 
 
