@@ -12,3 +12,4 @@
 - 3e1deb21: reordered $Y$ before $X$ per Korean conditional probability phrasing ('Y가 주어졌을 때 X의 조건부 확률 분포').
 - ea850fe5: reordered $x$, $P$, $f(x)$ per Korean expectation phrasing.
 - a55dcb48: reordered $Z$ before $X, Y$ per Korean conditional independence phrasing.
+- `734d3617`: Korean SOV word order

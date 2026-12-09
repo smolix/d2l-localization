@@ -20,7 +20,7 @@
 :numref:`tab_mdl-dyn-notation` 에서는 여러 절에 걸쳐 반복 등장하는 기호들을 정리했습니다. 각 절은 필요한 기호를 다시 명시하며, 한 절 안에서만 쓰이는 문자는 그 자리에서 정의합니다. 표의 한 문자가 두 가지 뜻을 지닐 때는 해당 행에 각각 어느 절에서 쓰이는지 함께 적었습니다.
 
 <!--en:78248bb3-->
-:동역학 장의 표기법.
+:동역학 장의 표기법
 
 <!--en:969fc472-->
 | 기호 | 의미 | 처음 등장하는 절 |
@@ -119,7 +119,7 @@
 | $\mathbf u_t$; $\mathbf u_{\boldsymbol\theta}$ | $p_t$ 를 수송하는 속도(확률 흐름 속도로, 입력 $\mathbf u(t)$ 와는 무관); 학습된 속도 | :numref:`sec_mdl-fokker-planck-probability-flow`; :numref:`sec_mdl-flow-matching-transport` |
 
 <!--en:89139d0b-->
-| $\mathbf j$ | 확률류(probability current) | :numref:`sec_mdl-fokker-planck-probability-flow` |
+| $\mathbf j$ | 확률류 | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:fff21276-->
 | $\bar t=T-t$ | 역전 시계 | :numref:`sec_mdl-fokker-planck-probability-flow` |
@@ -137,7 +137,7 @@
 | $w(t)$; $\gamma$ | 손실에서 잡음 수준 $t$ 의 가중치; 가이던스 스케일 | :numref:`sec_mdl-score-matching-diffusion-flow` |
 
 <!--en:32b140c1-->
-| $\pi$ | 결합(coupling): 데이터와 잡음 쌍의 결합 분포(짝짓기라고도 부름) | :numref:`sec_mdl-flow-matching-transport` |
+| $\pi$ | 결합: 데이터와 잡음 쌍의 결합 분포(짝짓기라고도 부름) | :numref:`sec_mdl-flow-matching-transport` |
 
 <!--en:cc94fe75-->
 | $\mathrm i$, $\mathbf I$ | 허수 단위(직립체), 항등 행렬 | 장 전체 |
@@ -152,10 +152,10 @@
 [동기]{.kicker}
 
 <!--en:739b4546-->
-- **오일러 스텝으로서의 아키텍처와 옵티마이저:** ResNet 블록 $\mathbf{x}_{l+1} = \mathbf{x}_l + \mathbf{f}(\mathbf{x}_l)$($h=1$)과 경사 하강법 $\mathbf{w}_{k+1} = \mathbf{w}_k - \eta\nabla\mathcal{L}$($h=\eta$)은 ODE의 전진 오일러 스텝이며 $\eta < 2/\lambda_{\max}(\mathbf{H})$ 상한에 묶입니다.
+- **오일러 스텝으로서의 아키텍처와 옵티마이저**: ResNet 블록 $\mathbf{x}_{l+1} = \mathbf{x}_l + \mathbf{f}(\mathbf{x}_l)$($h=1$)과 경사 하강법 $\mathbf{w}_{k+1} = \mathbf{w}_k - \eta\nabla\mathcal{L}$($h=\eta$)은 ODE의 전진 오일러 스텝이며 $\eta < 2/\lambda_{\max}(\mathbf{H})$ 상한에 묶인다.
 
 <!--en:d38a9c2d-->
-- **잡음 역전을 통한 생성 샘플링:** 브라운 충격($\sim \sqrt{dt}$)을 더하면 포커–플랑크 PDE를 따라 $p_t(\mathbf{x})$ 가 결정론적으로 매끄러워지며, 이를 역전시켜 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 에서 $p_{\text{data}}$ 로 되돌릴 수 있습니다.
+- **잡음 역전을 통한 생성 샘플링**: 브라운 충격($\sim \sqrt{dt}$)을 더하면 포커–플랑크 PDE를 따라 $p_t(\mathbf{x})$ 가 결정론적으로 매끄러워지며, 이를 역전시켜 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 에서 $p_{\text{data}}$ 로 되돌릴 수 있다.
 
 <!--en:52e627fa-->
 ::: {.slide title="§{num:chap_mdl-dynamics}장의 3단계 수학 로드맵"}
@@ -170,22 +170,22 @@
 - **2단계: 확률 미적분학과 밀도 흐름 ( §§{sec_mdl-sdes}–§{num:sec_mdl-fokker-planck-probability-flow}):** 이차 변분 $(dW)^2 = dt$, 이토 보조정리, OU 가우스 커널, 포커–플랑크 PDE, Anderson 역시간 SDE 및 확률 흐름 ODE.
 
 <!--en:6aa66c40-->
-- **3단계: 생성 벡터장 학습 ( §§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}):** Vincent 디노이징 스코어 매칭, Tweedie 공식, DDPM/DDIM, 조건부 플로 매칭 및 리플로(Reflow).
+- **3단계: 생성 벡터장 학습 ( §§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport})**: Vincent 디노이징 스코어 매칭, Tweedie 공식, DDPM/DDIM, 조건부 플로 매칭 및 리플로.
 
 <!--en:23ef19e0-->
 ::: {.slide title="장 전체를 관통하는 핵심 진행 벤치마크"}
 
 <!--en:05adf916-->
-[교육적 흐름]{.kicker}
+[학습 흐름]{.kicker}
 
 <!--en:eee4fa07-->
-- **선형 및 강성 ODE:** 평면 나선 흡수점($\lambda = -0.5 \pm \mathrm{i}$)과 강성 2모드 감쇠($\mathrm{diag}(-50, -1)$)로 $e^{\mathbf{A}t}$, RK4 차수, 수반 방정식, 양해법 스텝 천장을 검증합니다.
+- **선형 및 강성 ODE**: 평면 나선 흡수점($\lambda = -0.5 \pm \mathrm{i}$)과 강성 2모드 감쇠($\mathrm{diag}(-50, -1)$)로 $e^{\mathbf{A}t}$, RK4 차수, 수반 방정식, 양해법 스텝 천장을 검증한다.
 
 <!--en:0f0792e5-->
-- **확률 및 다봉 벤치마크:** Ornstein–Uhlenbeck SDE($dX = -\theta X\,dt + g\,dW$)와 이봉 가우스 혼합으로 정확한 전이 커널, 스코어, 역시간 SDE, DDIM 스트라이드를 검증합니다.
+- **확률 및 다봉 벤치마크**: Ornstein–Uhlenbeck SDE($dX = -\theta X\,dt + g\,dW$)와 이봉 가우스 혼합으로 정확한 전이 커널, 스코어, 역시간 SDE, DDIM 스트라이드를 검증한다.
 
 <!--en:83aba0c8-->
-- **2차원 수송 벤치마크:** $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 과 짝지은 두 초승달(two-moons) 분포로 교차 선분, CFM 바닥선 $C$, 리플로 직선화를 검증합니다.
+- **2차원 수송 벤치마크**: $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 과 짝지은 두 초승달 분포로 교차 선분, CFM 바닥선 $C$, 리플로 직선화를 검증한다.
 
 <!--en:3cbdd1b1-->
 ::: {.slide title="통합 방정식: 입자, 밀도, 시간 역전"}
@@ -194,13 +194,13 @@
 [핵심 사전]{.kicker}
 
 <!--en:9e3e68f4-->
-- **순방향 및 역방향 SDE:** $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$ 는 $d\mathbf{X} = [\mathbf{f} - g^2\nabla\log p_t]\,dt + g\,d\bar{\mathbf{W}}$ 를 통해 시간 역전됩니다.
+- **순방향 및 역방향 SDE**: $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$ 는 $d\mathbf{X} = [\mathbf{f} - g^2\nabla\log p_t]\,dt + g\,d\bar{\mathbf{W}}$ 를 통해 시간 역전된다.
 
 <!--en:30d78ab6-->
-- **결정론적 확률 흐름 ODE:** $\dot{\mathbf{x}} = \mathbf{u}_t(\mathbf{x}) = \mathbf{f}(\mathbf{x}, t) - \tfrac12 g(t)^2\nabla\log p_t(\mathbf{x})$ 는 모든 주변 분포 $p_t(\mathbf{x})$ 를 공유합니다.
+- **결정론적 확률 흐름 ODE**: $\dot{\mathbf{x}} = \mathbf{u}_t(\mathbf{x}) = \mathbf{f}(\mathbf{x}, t) - \tfrac12 g(t)^2\nabla\log p_t(\mathbf{x})$ 는 모든 주변 분포 $p_t(\mathbf{x})$ 를 공유한다.
 
 <!--en:ea5f1305-->
-- **핵심 항등식:** $\tfrac12 g^2\Delta p_t = \nabla\cdot(p_t \cdot \tfrac12 g^2\nabla\log p_t)$ 로 다시 쓰면 라플라시안 확산이 스코어 벡터장을 따르는 결정론적 수송으로 바뀝니다.
+- **핵심 항등식**: $\tfrac12 g^2\Delta p_t = \nabla\cdot(p_t \cdot \tfrac12 g^2\nabla\log p_t)$ 로 다시 쓰면 라플라시안 확산이 스코어 벡터장을 따르는 결정론적 수송으로 바뀐다.
 
 <!--en:09587a8c-->
 ::: {.slide title="선수 지식 및 §{num:chap_mdl-dynamics}장 읽기 경로"}
@@ -209,13 +209,13 @@
 [학습 가이드]{.kicker}
 
 <!--en:dcabe51c-->
-- **수학적 선수 지식:** 고윳값 분해와 스펙트럼 노름(§{chap_mdl-linear-algebra}), 다변수 야코비 행렬·발산·부분적분(§{chap_mdl-calculus}), 가우스 조건부 기댓값(§{chap_mdl-probability-statistics}). 측도론은 필요하지 않습니다.
+- **수학적 선수 지식**: 고윳값 분해와 스펙트럼 노름(§{chap_mdl-linear-algebra}), 다변수 야코비 행렬·발산·부분적분(§{chap_mdl-calculus}), 가우스 조건부 기댓값(§{chap_mdl-probability-statistics}). 측도론은 필요하지 않다.
 
 <!--en:f4de0fea-->
-- **최적화 및 SSM 경로 (§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}):** 상태 공간 모델(Mamba/S4)의 정확한 영차 유지 이산화, 모멘텀의 비정규 과도 성장, 경사 하강법의 수치 강성을 다룹니다.
+- **최적화 및 SSM 경로 (§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta})**: 상태 공간 모델(Mamba/S4)의 정확한 영차 유지 이산화, 모멘텀의 비정규 과도 성장, 경사 하강법의 수치 강성을 다룬다.
 
 <!--en:07b6eb34-->
-- **확산 및 플로 모델 속성 경로:** 흐름과 룽게–쿠타 솔버는 **§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}**, 이토 보조정리와 Ornstein–Uhlenbeck 커널은 **§{sec_mdl-sdes}**, 역시간 SDE와 확률 흐름 ODE는 **§{sec_mdl-fokker-planck-probability-flow}**, 스코어 및 플로 매칭은 **§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}**을 읽으십시오.
+- **확산 및 플로 모델 속성 경로**: 흐름과 룽게–쿠타 솔버는 **§{sec_mdl-odes-solvers}–§{num:sec_mdl-euler-runge-kutta}**, 이토 보조정리와 Ornstein–Uhlenbeck 커널은 **§{sec_mdl-sdes}**, 역시간 SDE와 확률 흐름 ODE는 **§{sec_mdl-fokker-planck-probability-flow}**, 스코어 및 플로 매칭은 **§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}** **구간**을 읽는다.
 
 <!--en:6fc2ec71-->
-- **선택 심화 주제:** 이미지 생성으로 곧장 향하는 첫 독해에서는 연속 수반 기법(**§{sec_mdl-neural-odes-cnf}**)과 Wasserstein 최적 수송 이론(**§{sec_mdl-flow-matching-transport}**)을 건너뛰어도 됩니다.
+- **선택 심화 주제**: 이미지 생성으로 곧장 향하는 첫 독해에서는 연속 수반 기법(**§{sec_mdl-neural-odes-cnf}**)과 Wasserstein 최적 수송 이론(**§{sec_mdl-flow-matching-transport}**)을 건너뛰어도 된다.

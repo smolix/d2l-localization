@@ -12,3 +12,7 @@ e90c85b3: Korean SOV word order reorders inline tokens.
 0950e4cd: Korean SOV word order reorders inline tokens.
 2e2cb1d0: Korean SOV word order reorders inline tokens.
 125ac519: Korean SOV word order reorders inline tokens.
+- `685cfc63`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `75f1be44`: remove space before parenthetical (§2.2)
+- `0c83a622`: remove space before parenthetical (§2.2)
+- `ed7d43e8`: remove space before parenthetical (§2.2)

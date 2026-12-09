@@ -24,3 +24,16 @@ e409ef6b: Korean SOV word order reorders inline tokens.
 e5afd9ac: Korean SOV word order reorders inline tokens.
 13ffae0c: Korean SOV word order reorders inline tokens.
 0a75a11d: Korean SOV word order reorders inline tokens.
+- `7cd31abb`: Nominalize proposition title and convert prose to 합니다체 (§1.1)
+- `646b3c13`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `0284c14c`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `73030be0`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `b8f12646`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `7c59f2d0`: Tighten slide title to <= 20 Hangul syllables (§6.1)
+- `e775cb25`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `58698df9`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `fc29bf0b`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `d55cb483`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `8d130fd2`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `6dfdf5d9`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `1fafee8b`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

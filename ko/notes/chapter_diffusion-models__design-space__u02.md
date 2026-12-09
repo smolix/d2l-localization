@@ -11,3 +11,5 @@ d596c229: Korean SOV word order reorders inline tokens.
 f4a1e89d: Korean SOV word order reorders inline tokens.
 5db3897b: Korean SOV word order reorders inline tokens.
 b8dce2d1: Korean SOV word order reorders inline tokens.
+- `c3891fb2`: §2.2 표 셀 내 괄호 약어 앞 공백 제거
+- `b4980c9a`: §2.2 원문('noise, DDPM') 구두점 정합화 및 불필요 괄호 공백 제거

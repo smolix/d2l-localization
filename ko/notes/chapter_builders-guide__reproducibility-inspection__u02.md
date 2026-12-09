@@ -15,3 +15,10 @@ db1b7ed0: Korean SOV word order reorders inline tokens.
 1daec1f8: Korean SOV word order reorders inline tokens.
 86d9f588: Korean SOV word order reorders inline tokens.
 27af68a7: Korean SOV word order reorders inline tokens.
+- `110a38bd`: strip forbidden English glosses from caption (§3.3)
+- `6f6cf73d`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `7b218dd3`: replace -하라 imperative lead-in on slide_text with compact noun phrase (§1.1)
+- `1bc33552`: replace -하라 imperative lead-in on slide_text with compact noun phrase (§1.1)
+- `0ee8c46f`: canonical slide_title §6.2: Concept Check -> 개념 점검
+- `26a317d8`: canonical kicker §6.2: Concept Check -> 개념 점검
+- `c5a222f8`: canonical kicker §6.2: Key Takeaways -> 핵심 요약

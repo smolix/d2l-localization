@@ -32,3 +32,15 @@ adc36530: Korean SOV word order reorders inline tokens.
 a02997fc: Korean SOV word order reorders inline tokens.
 8cc4f300: Korean SOV word order reorders inline tokens.
 a0a2d9b2: Korean SOV word order reorders inline tokens.
+- `f0f4b148`: 용어집 ‘도함수’(derivative) 정렬
+- `0d3907fc`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `740bd074`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `b1166d15`: §4 ‘3.2배 좁아진다’ 축소 배율 표현 개선
+- `29e86e25`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `dea29a37`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `5fa48a4b`: §3.3 동일 파일 내 중복 영문 병기 제거
+- `484090d7`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `4efaa4d9`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `083e7f88`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `422904c8`: decisions.md L64 ‘야코비 행렬식’ 용어 통일
+- `21953d12`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)

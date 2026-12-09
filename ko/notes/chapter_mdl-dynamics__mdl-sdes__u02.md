@@ -18,3 +18,6 @@ f140fa45: Korean SOV word order reorders inline tokens.
 af10d78e: Korean SOV word order reorders inline tokens.
 02564ffd: Korean SOV word order reorders inline tokens.
 c8cc6353: Korean SOV word order reorders inline tokens.
+- `7d4392d9`: replace body-prose 참고하십시오 with academic 합니다체 (§1.1)
+- `a9432953`: remove unwhitelisted capitalized gloss (Stratonovich integral) (§3.3)
+- `7e9636b5`: enforce 합니다체 in theorem statement (§1.1)

@@ -7,3 +7,4 @@ b7661909: Korean SOV word order reorders inline tokens.
 0bdb69b2: Korean SOV word order reorders inline tokens.
 08408049: Korean SOV word order reorders inline tokens.
 a3c66b42: Korean SOV word order reorders inline tokens.
+- `6df49ae2`: 연습 문제 볼드 제목 마침표 위치 교정(§6.1)

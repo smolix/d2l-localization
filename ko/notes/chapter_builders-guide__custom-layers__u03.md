@@ -6,3 +6,5 @@ b0c1b606: Korean SOV word order reorders inline tokens.
 3d848a36: Korean SOV word order reorders inline tokens.
 1c134af0: Korean SOV word order reorders inline tokens.
 a3f294e2: Korean SOV word order reorders inline tokens.
+- `732f25fb`: enforce 합니다체 in body summary paragraph (§1.1)
+- `5f38661c`: strip English gloss from exercise tab_note (§3.3) to match sibling tabs

@@ -16,3 +16,9 @@ aca4ddae: Korean SOV word order reorders inline tokens.
 c4bc3293: Korean SOV word order reorders inline tokens.
 3b6989ab: Korean SOV word order reorders inline tokens.
 6fe15f13: Korean SOV word order reorders inline tokens.
+- `3bb1f9b7`: Unify '뉴턴 방법' -> canonical '뉴턴법' (§5, §6.2.A)
+- `27c59ab3`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `79e6fe78`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `14ca6977`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `399b9ffa`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `b5b66ecb`: Use '스무딩' instead of '평활화' per ko/style.md §7.1

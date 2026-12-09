@@ -8,3 +8,5 @@ b09ee08c: Converted 'three epochs' to Korean '3에포크' per ko/style.md §4.
 40c42393: Korean SOV word order reorders inline tokens.
 7301e811: Korean SOV word order reorders inline tokens.
 a3ebe9f9: Korean SOV word order reorders inline tokens.
+- `0127875f`: harmonize color jitter -> 색상 지터 (decisions.md)
+- `ace2554f`: replace -마라 imperative lead-in on slide_text with compact noun phrase (§1.1)

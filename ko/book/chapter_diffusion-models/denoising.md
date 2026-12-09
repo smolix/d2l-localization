@@ -221,8 +221,8 @@ $\tilde{\mathbf{x}} = \mathbf{x}_0 + \sigma\boldsymbol\epsilon$ 에 대해 제�
 ## 연습 문제
 
 <!--en:1ad13b34-->
-1. **정규화 없는 학습**. 적어도 두 개 이상의 서로 다른 값을 취하는 데이터 $x_1, \ldots, x_n$ 에 적합되는 1차원 모델 $\tilde{p}(x) = \exp(-E(x))$, $E(x) = (x - \mu)^2 / (2 \tau^2)$ 을 생각해 봅시다.
-    1. 정규화 없이 $\mu$ 와 $\tau$ 에 대해 $\sum_i \log \tilde{p}(x_i)$ 를 최대화하십시오. 목적 함수가 상한(supremum)에 접근할 때 데이터에서 떨어진 곳에서 $\tilde{p}$ 는 어떤 모양이 됩니까?
+1. **정규화 없는 학습**. 적어도 두 개 이상의 서로 다른 값을 취하는 데이터 $x_1, \ldots, x_n$ 에 적합되는 1차원 모델 $\tilde{p}(x) = \exp(-E(x))$, $E(x) = (x - \mu)^2 / (2 \tau^2)$ 을 고려하십시오.
+    1. 정규화 없이 $\mu$ 와 $\tau$ 에 대해 $\sum_i \log \tilde{p}(x_i)$ 를 최대화하십시오. 목적 함수가 상한에 접근할 때 데이터에서 떨어진 곳에서 $\tilde{p}$ 는 어떤 모양이 됩니까?
     1. 정규화된 모델 $\tilde{p} / Z$ 에 대해 같은 과정을 반복하십시오. 목적 함수의 어느 항이 첫 번째 문항의 실패를 막아 주며, 이때 최대화점은 무엇입니까?
     1. 신경망 에너지는 보통 출력 편향 $c$ 를 가진 선형 층으로 끝납니다. 정규화된 밀도(:eqref:`eq_diffusion-ebm`)가 $c$ 에 의존하지 않음을 보이십시오. $-\sum_i E_{\boldsymbol{\theta}}(\mathbf{x}_i)$ 만으로 그레이디언트 상승법(경사 상승법)을 수행하면 $c$ 에 어떤 일이 일어납니까?
    :exlabel:`ex_denoising-learning-without-normalization`
@@ -230,7 +230,7 @@ $\tilde{\mathbf{x}} = \mathbf{x}_0 + \sigma\boldsymbol\epsilon$ 에 대해 제�
 <!--en:6e8f9333-->
 1. [code] **정규화 상수 추정하기**. 에너지의 정규화 상수 $Z = \int e^{-E(\mathbf{x})}\, d\mathbf{x}$ 를 계산하는 직접적인 방법은 중요도 샘플링(:numref:`sec_mdl-bayes-importance`)입니다. 제안 분포 $q$ 에서 $\mathbf{x}_1, \ldots, \mathbf{x}_n$ 을 추출하고 평균이 $Z$ 인 가중치 $w_i = e^{-E(\mathbf{x}_i)} / q(\mathbf{x}_i)$ 들의 표본 평균을 구합니다. 정규화 상수를 제외한 목표 분포가 $\mathcal{N}(\mathbf{m}, \mathbf{I})$ 가 되도록 $E(\mathbf{x}) = \|\mathbf{x} - \mathbf{m}\|^2 / 2$ 로 두고, 제안 분포를 $q = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 로 택하십시오.
     1. $w / Z = \exp(\mathbf{m}^\top \mathbf{x} - \|\mathbf{m}\|^2 / 2)$ 임을 유도하고, 가우스 분포의 적률생성함수를 이용해 $\mathbb{E}_q[w / Z] = 1$ 과 $\mathbb{E}_q[(w / Z)^2] = \exp(\|\mathbf{m}\|^2)$ 임을 보이십시오. 이로부터 $n$-표본 추정량의 상대 표준 오차가 $\sqrt{(e^{\|\mathbf{m}\|^2} - 1) / n}$ 임을 결론짓고, $\|\mathbf{m}\|^2 = 20$ 일 때 상대 오차 $0.1$ 을 얻으려면 몇 개의 표본이 필요한지 구하십시오.
-    1. 제안 분포가 각 좌표에서 단 1 표준 편차만 어긋나도록 $\mathbf{m}$ 을 $d$ 차원의 모든 원소가 1인 벡터로 두십시오. $n = 10^5$ 으로 $d \in \{2, 4, 8, 16, 32\}$ 에 대해 $Z$ 를 추정하고, 참값 $Z = (2\pi)^{d/2}$ 에 대한 추정치의 비율과 *유효 표본 크기*(effective sample size) $(\sum_i w_i)^2 / \sum_i w_i^2$ 을 구해 첫 번째 문항의 예측치(유효 표본 크기는 $n\, e^{-\|\mathbf{m}\|^2}$ 에 가까워야 함)와 비교하십시오. $d$ 가 커지면 왜 유효 표본 크기가 예측치를 초과하며, 이는 진단 지표로서 어떤 함의를 갖습니까?
+    1. 제안 분포가 각 좌표에서 단 1 표준 편차만 어긋나도록 $\mathbf{m}$ 을 $d$ 차원의 모든 원소가 1인 벡터로 두십시오. $n = 10^5$ 으로 $d \in \{2, 4, 8, 16, 32\}$ 에 대해 $Z$ 를 추정하고, 참값 $Z = (2\pi)^{d/2}$ 에 대한 추정치의 비율과 *유효 표본 크기* $(\sum_i w_i)^2 / \sum_i w_i^2$ 을 구해 첫 번째 문항의 예측치(유효 표본 크기는 $n\, e^{-\|\mathbf{m}\|^2}$ 에 가까워야 함)와 비교하십시오. $d$ 가 커지면 왜 유효 표본 크기가 예측치를 초과하며, 이는 진단 지표로서 어떤 함의를 갖습니까?
     1. 이미지 한 장에는 수십만 개의 좌표가 있습니다. 위 결과는 이미지 에너지 기반 모델의 정규화 상수를 추정하고 최대 가능도로 모델을 훈련하는 것에 대해 무엇을 시사합니까?
    :exlabel:`ex_denoising-log-normal-weight`
 
@@ -243,7 +243,7 @@ $\tilde{\mathbf{x}} = \mathbf{x}_0 + \sigma\boldsymbol\epsilon$ 에 대해 제�
    :exlabel:`ex_denoising-data-on-a-line`
 
 <!--en:4a6fae78-->
-1. **2점 데이터와 손실 하한선**. 1차원에서 수준 $\sigma$ 의 잡음이 더해진 $p = \tfrac12 \delta_{-1} + \tfrac12 \delta_{+1}$ 을 생각해 봅시다.
+1. **2점 데이터와 손실 하한선**. 1차원에서 수준 $\sigma$ 의 잡음이 더해진 $p = \tfrac12 \delta_{-1} + \tfrac12 \delta_{+1}$ 을 고려하십시오.
     1. 베이즈 정리로 사후 평균 $\mathbb{E}[x_0 \mid \tilde{x}]$ 를 계산하고, Tweedie 공식(:eqref:`eq_diffusion-tweedie`)이 요구하는 대로 이 값이 $\tilde{x} + \sigma^2 \frac{d}{d\tilde{x}} \log p_\sigma(\tilde{x})$ 와 같음을 보이십시오.
     1. $\tilde{x} = 0$ 일 때 최적 디노이저는 어떤 값을 반환합니까? 그 값이 가능한 깨끗한 데이터 값이 아님에도 제곱 오차 기준에서 최선의 답이 되는 이유는 무엇입니까?
     1. :eqref:`eq_diffusion-dsm` 의 최솟값을 $\frac{1}{2 \sigma^4}\, \mathbb{E}\big[\operatorname{tr} \textrm{Cov}(\mathbf{x}_0 \mid \tilde{\mathbf{x}})\big]$ 로 나타내고, 한 점에 집중되지 않은 모든 데이터 분포에 대해 이 값이 양수임을 보이십시오.
@@ -258,7 +258,7 @@ $\tilde{\mathbf{x}} = \mathbf{x}_0 + \sigma\boldsymbol\epsilon$ 에 대해 제�
    :exlabel:`ex_denoising-linear-denoiser`
 
 <!--en:10b2f440-->
-1. [code] **모드 탈출하기**. ● 관통 예제의 아래쪽 두 모드 사이의 골짜기를 퍼텐셜이 $U = -\log p$ 이고 우물이 $a = \pm 2.5$, 장벽이 $b = 0$ 에 위치한 $\mathcal{N}(-2.5, 0.25)$ 와 $\mathcal{N}(2.5, 0.25)$ 의 동일 가중치 1차원 혼합 분포로 모델링해 봅시다. 장벽 높이 $\Delta U = U(b) - U(a)$ 가 1에 비해 충분히 클 때, Kramers 공식 :cite:`Kramers.1940` 은 :eqref:`eq_diffusion-langevin` 의 연속 시간 극한인 확산 과정 $dX = -\tfrac12 U'(X)\, dt + dW$ 가 한 우물에서 다른 우물로 넘어가는 기대 시간을 다음과 같이 제시합니다:
+1. [code] **모드 탈출하기**. ● 관통 예제의 아래쪽 두 모드 사이의 골짜기를 퍼텐셜이 $U = -\log p$ 이고 우물이 $a = \pm 2.5$, 장벽이 $b = 0$ 에 위치한 $\mathcal{N}(-2.5, 0.25)$ 와 $\mathcal{N}(2.5, 0.25)$ 의 동일 가중치 1차원 혼합 분포로 모델링하십시오. 장벽 높이 $\Delta U = U(b) - U(a)$ 가 1에 비해 충분히 클 때, Kramers 공식 :cite:`Kramers.1940` 은 :eqref:`eq_diffusion-langevin` 의 연속 시간 극한인 확산 과정 $dX = -\tfrac12 U'(X)\, dt + dW$ 가 한 우물에서 다른 우물로 넘어가는 기대 시간을 다음과 같이 제시합니다:
 
    $$
    \tau \approx \frac{4 \pi}{\sqrt{U''(a)\, |U''(b)|}}\, e^{\Delta U}.
@@ -266,7 +266,7 @@ $\tilde{\mathbf{x}} = \mathbf{x}_0 + \sigma\boldsymbol\epsilon$ 에 대해 제�
 
     1. $\Delta U$, $U''(a)$, $U''(b)$ 를 계산하고 $\tau$ 를 $h = 0.05$ 에서의 랑주뱅 스텝 수로 환산하십시오.
     1. 관통 예제의 모드 3은 모드 1(및 모드 2)로부터 약 $4.7$ 떨어져 있어 아래쪽 두 모드 사이의 거리 $5$ 보다 가깝습니다. 두 평균을 잇는 선분을 따라 관통 예제의 $U = -\log p$ 를 계산해 장벽 높이를 읽고 같은 방식으로 횡단 시간을 추정하십시오. 2,000개의 연쇄 중 2,000스텝 안에 모드 1에서 모드 3으로 넘어가는 연쇄는 몇 개로 예상됩니까?
-    1. $\Delta U$ 가 작은 영역에서는 자릿수(order of magnitude) 근사로 취급하여 $\sigma = 0.3$ 및 $\sigma = 1$ 의 $p_\sigma$ 에 대해 첫 번째 문항을 반복하고, 이를 이용해 $\sigma = 1$ 연쇄들의 가중치를 설명하십시오. $\sigma = 0.3$ 에서는 2,000개의 연쇄 중 몇 개가 2,000스텝 안에 장벽을 넘어야 하며, 출력된 `p_0.3` 행과 일치합니까? $\sigma = 0.3$ 에서 훈련된 신경망들은 적어도 두 배 이상의 질량을 이동시킵니다. 이는 모드 사이에서 학습된 벡터장에 대해 무엇을 시사합니까?
+    1. $\Delta U$ 가 작은 영역에서는 자릿수 근사로 취급하여 $\sigma = 0.3$ 및 $\sigma = 1$ 의 $p_\sigma$ 에 대해 첫 번째 문항을 반복하고, 이를 이용해 $\sigma = 1$ 연쇄들의 가중치를 설명하십시오. $\sigma = 0.3$ 에서는 2,000개의 연쇄 중 몇 개가 2,000스텝 안에 장벽을 넘어야 하며, 출력된 `p_0.3` 행과 일치합니까? $\sigma = 0.3$ 에서 훈련된 신경망들은 적어도 두 배 이상의 질량을 이동시킵니다. 이는 모드 사이에서 학습된 벡터장에 대해 무엇을 시사합니까?
    :exlabel:`ex_denoising-escaping-mode`
 
 <!--en:772a15d3-->
@@ -537,7 +537,7 @@ $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$(모드당 $\approx 1/3$)에서 $2{,}000$ 
 - **단일 스텝 디노이징이 곧 생성이 아닌 이유**: 높은 잡음에서 $\mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}]$ 는 양립 가능한 여러 의류를 평균 내어 흐릿한 상을 만든다.
 
 <!--en:44a7f100-->
-::: {.slide title="개념 확인: Tweedie 공식과 잡음 스케일"}
+::: {.slide title="개념 점검: Tweedie 공식과 잡음 스케일"}
 
 <!--en:929b7671-->
 [이해도 점검]{.kicker}
@@ -570,7 +570,7 @@ $\mathcal{N}(\mathbf{0}, 9\mathbf{I})$(모드당 $\approx 1/3$)에서 $2{,}000$ 
 ::: {.slide title="요약: 디노이징, 스코어 및 단일 수준의 한계"}
 
 <!--en:c5a222f8-->
-[핵심 정리]{.kicker}
+[핵심 요약]{.kicker}
 
 <!--en:09fa3c65-->
 | 개념 / 도구 | 수학적 형태 | 거동 / 복잡도 | 생성 확산에서의 역할 |

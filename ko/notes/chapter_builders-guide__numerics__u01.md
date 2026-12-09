@@ -7,3 +7,5 @@ ccc19a83: Converted '8-billion-parameter' to Korean '매개변수 80억 개' per
 8f3901aa: Korean SOV word order reorders inline tokens.
 89914b9b: Korean SOV word order reorders inline tokens.
 f2f6d721: Korean SOV word order reorders inline tokens.
+- `0fac2724`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `da9caba3`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)

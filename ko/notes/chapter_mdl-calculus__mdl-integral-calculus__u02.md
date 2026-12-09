@@ -33,3 +33,20 @@ b1b7e542: Korean SOV word order reorders inline tokens.
 b9a1eaee: Korean SOV word order reorders inline tokens.
 a3a7cdc0: Korean SOV word order reorders inline tokens.
 9c46888b: Korean SOV word order reorders inline tokens.
+- `168c283b`: §1.1 prose 합니다체
+- `7a88cc9f`: §3.1 align 'every derivative formula' -> 도함수 공식; §2.3 phonological particle ('티 [ti]', Class V)
+- `5b390940`: §2.4 place colon outside bold lead-in
+- `103ddd8a`: §2.4 place colon outside bold lead-in
+- `34809084`: §2.4 place colon outside bold lead-in
+- `93faff63`: §2.4 place colon outside bold lead-in
+- `d3a0c459`: §2.4 place colon outside bold lead-in
+- `0f081fb1`: §2.4 place colon outside bold lead-in
+- `e2809f9b`: §2.4 place colon outside bold lead-in
+- `c53c604c`: §2.4 place colon outside bold lead-in
+- `d4ebffcd`: §2.4 place colon outside bold lead-in
+- `b8bcabae`: §2.4 place colon outside bold lead-in
+- `7015dbbc`: §2.4 place colon outside bold lead-in
+- `9f20ada0`: §2.4 place colon outside bold lead-in
+- `4676b943`: §2.4 place colon outside bold lead-in
+- `d53f6f0f`: §2.4 place colon outside bold lead-in
+- `42689474`: §2.4 place colon outside bold lead-in

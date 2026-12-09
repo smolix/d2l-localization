@@ -44,7 +44,7 @@ $\mathcal{T}$ 에 제약을 두지 않은 채 $\ell_p(t) = \log \sigma(t)$, $\el
 동일한 사전 확률 $\tfrac12$ 로 샘플링되는 데이터 분포 $p = (\tfrac34, \tfrac14)$ 와 생성자 분포 $q = (\tfrac14, \tfrac34)$ 를 가진 이진 결과 공간(앞면과 뒷면)을 생각해 봅시다. 결과를 관측했을 때 그것이 $p$ 에서 나왔을 베이즈 사후 확률은 $\eta = p/(p + q)$ 로 앞면에서는 $\tfrac34$, 뒷면에서는 $\tfrac14$ 입니다. 결과를 보지 않는 맹목적 예측($D = 0$)은 결과와 무관하게 $\tfrac12$ 을 예측합니다. 결과를 관측함으로써 얻는 기대 손실 감소량은 분류 손실에 따라 달라집니다:
 
 <!--en:0ff1989c-->
-- *로그 손실*: 최적 예측 $\eta$ 는 맹목적 추측의 $\log 2 = 0.693$ nat 대비 이진 엔트로피 $H_b(\tfrac34) = 0.562$ nat을 달성하여 $0.131\text{ nats} = \mathrm{JS}(p, q)$ 만큼 절감합니다.
+- *로그 손실*: 최적 예측 $\eta$ 는 맹목적 추측의 $\log 2 = 0.693$ nat 대비 이진 엔트로피 $H_b(\tfrac34) = 0.562$ nat를 달성하여 $0.131\text{ nats} = \mathrm{JS}(p, q)$ 만큼 절감합니다.
 
 <!--en:edfdd385-->
 - 확률 위의 *제곱 오차*: $\eta$ 를 예측하면 $\tfrac12$ 예측의 $\tfrac14$ 대비 기대 손실 $\tfrac34 \cdot \tfrac14 = \tfrac{3}{16}$ 을 달성하여 $\tfrac{1}{16}$ 을 절감합니다.
@@ -77,16 +77,16 @@ $\eta$ 에 대한 아핀 함수들의 하한(infimum)이므로 $L(\eta)$ 는 $[0
 :numref:`sec_mdl-f-divergences` 에서 배웠듯 $f$-발산은 $q$ 아래에서 밀도비 $\rho(x) = p(x)/q(x)$ 의 볼록 함수 $f$($f(1) = 0$) 평균을 냅니다: $D_f(p \,\|\, q) = \mathbb{E}_{x \sim q}[f(\rho(x))]$.
 
 <!--en:8f70fb36-->
-**명제.** *조건부 베이즈 위험 $L$ 이 $[0, 1]$ 위에서 유한하면 다음이 성립한다:*
+**명제.** *조건부 베이즈 위험 $L$ 이 $[0, 1]$ 위에서 유한하면 다음이 성립합니다:*
 
 <!--en:23e6a157-->
-*여기서 $f$ 는 $[0, \infty)$ 위의 볼록 함수이고 $f(1) = 0$ 이다.*
+*여기서 $f$ 는 $[0, \infty)$ 위의 볼록 함수이고 $f(1) = 0$ 입니다.*
 
 <!--en:d3aa66ae-->
 **증명.** $u = \rho = p/q$ 를 대입하면 $m = q\,(u+1)/2$ 및 $\eta = u/(u+1)$ 이므로
 
 <!--en:c8ed785d-->
-을 얻고 $L(\tfrac12) = \int q\, L(\tfrac12)$ 을 적분 안으로 옮기면 $\Delta_\ell(p, q) = \mathbb{E}_q[f(\rho)]$ 가 나온다. 오목 함수 $L(v) = \inf_j \{\alpha_j v + \beta_j\}$ 를 접선들의 하포락선으로 쓰면 $(u+1)L(u/(u+1)) = \inf_j \{\alpha_j u + \beta_j(u+1)\}$ 이 $u$ 에 대해 오목 함수임을 알 수 있으므로 $f(u)$ 는 볼록 함수이고 $f(1) = L(\tfrac12) - L(\tfrac12) = 0$ 이다. $\blacksquare$
+을 얻고 $L(\tfrac12) = \int q\, L(\tfrac12)$ 을 적분 안으로 옮기면 $\Delta_\ell(p, q) = \mathbb{E}_q[f(\rho)]$ 가 나옵니다. 오목 함수 $L(v) = \inf_j \{\alpha_j v + \beta_j\}$ 를 접선들의 하포락선으로 쓰면 $(u+1)L(u/(u+1)) = \inf_j \{\alpha_j u + \beta_j(u+1)\}$ 이 $u$ 에 대해 오목 함수임을 알 수 있으므로 $f(u)$ 는 볼록 함수이고 $f(1) = L(\tfrac12) - L(\tfrac12) = 0$ 입니다. $\blacksquare$
 
 <!--en:891a5aec-->
 따라서 비제약 크리틱과 결합한 모든 대칭 분류 손실은 $f$-발산을 평가하며, 최적 크리틱 $D^\star(x)$ 는 로그 밀도비 $\lambda(x) = \log(p(x)/q(x))$ 의 단조 *연결 함수*(link function)가 됩니다.
@@ -143,7 +143,7 @@ LSGAN :cite:`Mao.Li.Xie.ea.2017` 에서는 크리틱이 타깃 $1$(실제)과 $0
 수동으로 설정한 $q$ 는 데이터로부터 백분의 몇 nat 떨어져 있어 훈련 후반부 생성자가 마주하는 수준의 불일치를 나타냅니다. 크리틱은 64유닛 은닉층 두 개를 가진 작은 Leaky ReLU 신경망입니다.
 
 <!--en:48ec9dd4-->
-각 손실은 실제 배치 점수 `r`와 생성 배치 점수 `f` 위에 적은 :numref:`tab_gan_loss_divergences` 의 크리틱 손실과 생성자 손실 쌍으로 저장됩니다.
+각 손실은 실제 배치 점수 `r`과 생성 배치 점수 `f` 위에 적은 :numref:`tab_gan_loss_divergences` 의 크리틱 손실과 생성자 손실 쌍으로 저장됩니다.
 
 <!--en:b921cfd1-->
 연결 함수는 고정된 $q$ 에 대한 최적 반응을 기술하므로 수동 설정한 $q$ 에 맞서 세 손실 아래 각각 새 크리틱을 훈련하고, 네 번째 크리틱은 순방향 KL 하한 $\mathbb{E}_p[T] - \mathbb{E}_q[e^{T-1}]$ 을 최대화하도록 훈련합니다.
@@ -158,16 +158,16 @@ $p$ 에서 뽑은 점 300개와 $q$ 에서 뽑은 점 300개에서 훈련된 각
 ## 적분 확률 거리
 
 <!--en:ebe34999-->
-$f$-발산이 비제약 크리틱을 비선형 보수와 짝짓는 반면, *적분 확률 거리*(integral probability metric, IPM)는 선형 보수 $\ell_p(t) = t$ 와 $\ell_q(t) = -t$ 를 쓰면서 크리틱을 대칭 함수족 $\mathcal{F}$ 로 제한합니다(:numref:`sec_mdl-ipm-mmd`):
+$f$-발산이 비제약 크리틱을 비선형 보수와 짝짓는 반면, *적분 확률 거리*(IPM)는 선형 보수 $\ell_p(t) = t$ 와 $\ell_q(t) = -t$ 를 쓰면서 크리틱을 대칭 함수족 $\mathcal{F}$ 로 제한합니다(:numref:`sec_mdl-ipm-mmd`):
 
 <!--en:985bbdcf-->
 $\mathcal{F}$ 에 제약이 없다면 임의의 양의 상수로 $T$ 를 스케일링할 때 $p \neq q$ 인 모든 경우 기댓값 차이가 $+\infty$ 로 발산할 것입니다. $\mathcal{F}$ 가 매끄러운 함수들로 이루어져 있을 때 $d_{\mathcal{F}}(p, q)$ 는 단순한 점별 비율 $p(x)/q(x)$ 가 아니라 공간 $\mathcal{X}$ 의 기하학적 구조에 의존합니다.
 
 <!--en:237826fe-->
-### 최대 평균 불일치 (MMD)
+### 최대 평균 불일치(MMD)
 
 <!--en:9ee89f9c-->
-대역폭 $s$ 인 가우스 RBF 커널 $k(x, x') = \exp(-\|x - x'\|^2/(2s^2))$ 같은 양의 정부호 커널 $k(x, x')$ 가 주어졌을 때 $\mathcal{F}$ 를 $k$ 에 대응하는 재생 커널 힐베르트 공간(RKHS)의 단위 공으로 택하면 *최대 평균 불일치*(Maximum Mean Discrepancy, MMD) :cite:`Gretton.Borgwardt.Rasch.ea.2012` (:numref:`sec_mdl-ipm-mmd`)를 얻으며, 그 제곱값은 쌍별 커널 기댓값들로 이루어진 닫힌 형태를 갖습니다:
+대역폭 $s$ 인 가우스 RBF 커널 $k(x, x') = \exp(-\|x - x'\|^2/(2s^2))$ 같은 양의 정부호 커널 $k(x, x')$ 가 주어졌을 때 $\mathcal{F}$ 를 $k$ 에 대응하는 재생 커널 힐베르트 공간(RKHS)의 단위 공으로 택하면 *최대 평균 불일치*(maximum mean discrepancy, MMD) :cite:`Gretton.Borgwardt.Rasch.ea.2012` (:numref:`sec_mdl-ipm-mmd`)를 얻으며, 그 제곱값은 쌍별 커널 기댓값들로 이루어진 닫힌 형태를 갖습니다:
 
 <!--en:77f3fd92-->
 스케일링 차이를 제외한 최적 검정 함수는 한 점과 $p$ 의 평균 유사도 및 $q$ 의 평균 유사도 차이를 재는 *증인 함수*(witness function) $w(x) = \mathbb{E}_{\tilde x \sim p}[k(x, \tilde x)] - \mathbb{E}_{\tilde x' \sim q}[k(x, \tilde x')]$ 입니다. :eqref:`eq_gan_mmd2` 에는 크리틱 신경망이 전혀 필요 없으므로 생성자가 불편 유한 표본 추정량 `mmd2_unbiased`(:numref:`sec_dcgan` 에서 KID 계산에도 사용됨)를 직접 최소화할 수 있습니다.
@@ -406,7 +406,7 @@ $\mu$ 에 대한 이 식의 도함수는 $\mu = \sqrt{s^2 + 2}$($s = 4$ 일 때 
 | **힌지** | $\max(0, 1 - t)$ | $2\min(\eta, 1 - \eta)$ | $\mathrm{TV}(p, q)$ | $\operatorname{sign}(\lambda)$ | $-D$ |
 
 <!--en:ea3091a9-->
-::: {.slide title="Fenchel–Young 변분 하한 (f-GAN)"}
+::: {.slide title="Fenchel–Young 변분 하한(f-GAN)"}
 
 <!--en:12f3df2b-->
 [비대칭·무계 발산]{.kicker}
@@ -434,13 +434,13 @@ $\lambda(x) = \log(p(x)/q(x))$ 가 닫힌 형태로 알려진 고정 3성분 2�
   - **순방향 KL**: 이동된 직선 $T^\star(\lambda) = 1 + \lambda$
 
 <!--en:29061718-->
-::: {.slide title="적분 확률 거리(IPM)와 MMD"}
+::: {.slide title="적분 확률 거리와 MMD"}
 
 <!--en:a857ad5d-->
 [크리틱 함수족 제약하기]{.kicker}
 
 <!--en:8ca876e0-->
-$f$-발산이 비제약 크리틱을 비선형 보수와 짝짓는 반면, **적분 확률 거리**(IPM)는 제약된 대칭 함수족 $\mathcal{F}$ 위에서 선형 보수 $\ell_p(t) = t$, $\ell_q(t) = -t$ 를 사용한다:
+$f$-발산이 비제약 크리틱을 비선형 보수와 짝짓는 반면, **적분 확률 거리**는 제약된 대칭 함수족 $\mathcal{F}$ 위에서 선형 보수 $\ell_p(t) = t$, $\ell_q(t) = -t$ 를 사용한다:
 
 <!--en:4b68dbdf-->
 - **IPM 정의**:

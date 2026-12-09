@@ -11,3 +11,4 @@ b91d9d37: Korean SOV word order reorders inline tokens.
 4ce8897c: Korean SOV word order reorders inline tokens.
 98d9a40f: Korean SOV word order reorders inline tokens.
 e147bd47: Korean SOV word order reorders inline tokens.
+- `373870c1`: §3.3 슬라이드 제목 내 추가 영문 병기 제거

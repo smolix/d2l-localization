@@ -53,16 +53,13 @@ $\mathcal{G}$ 를 공간의 각 점에 점수를 매기는 감사관 위원회�
 가장 단순한 선택인 $|w| \leq 1$ 을 만족하는 선형 검정 함수 $g(x) = w\, x$ 부터 시작합시다. 여기서 $\mathbb{E}_P g - \mathbb{E}_Q g = w\,(\mathbb{E}_P X - \mathbb{E}_Q X)$ 이므로 $|w| \leq 1$ 에 대해 상한을 취하면 두 평균 사이의 거리인 $|\mathbb{E}_P X - \mathbb{E}_Q X|$ 를 얻습니다. 이 위원회는 분산을 전혀 보지 못하므로 테스트 쌍에서 $0$ 을 보고합니다.
 
 <!--en:611c687f-->
-위치뿐 아니라 퍼짐까지 보려면 두 번째 특성을 추가하면 됩니다. 특성 사상 $\boldsymbol{\varphi}(x) = (x, x^2)$ 을 정의하고 $\|\mathbf{w}\| \leq 1$ 인 선형 결합 $g(x) = \mathbf{w}^\top \boldsymbol{\varphi}(x)$ 을 택합시다. $P$ 의 *평균 특성*(mean feature)을 $\mathbf{m}_P = \mathbb{E}_P[\boldsymbol{\varphi}(x)]$($Q$ 에 대해서도 마찬가지로 $\mathbf{m}_Q$)라 쓰면 평균의 차이는 $\mathbb{E}_P g - \mathbb{E}_Q g = \mathbf{w}^\top(\mathbf{m}_P - \mathbf{m}_Q)$ 입니다. 코시–슈바르츠 부등식에 의해 단위 공 위에서 선형 함수의 최댓값은 단순히 그 계수 벡터의 유클리드 노름입니다:
+위치뿐 아니라 퍼짐까지 보려면 두 번째 특성을 추가하면 됩니다. 특성 맵 $\boldsymbol{\varphi}(x) = (x, x^2)$ 을 정의하고 $\|\mathbf{w}\| \leq 1$ 인 선형 결합 $g(x) = \mathbf{w}^\top \boldsymbol{\varphi}(x)$ 을 택합시다. $P$ 의 *평균 특성*(mean feature)을 $\mathbf{m}_P = \mathbb{E}_P[\boldsymbol{\varphi}(x)]$($Q$ 에 대해서도 마찬가지로 $\mathbf{m}_Q$)라 쓰면 평균의 차이는 $\mathbb{E}_P g - \mathbb{E}_Q g = \mathbf{w}^\top(\mathbf{m}_P - \mathbf{m}_Q)$ 입니다. 코시–슈바르츠 부등식에 의해 단위 공 위에서 선형 함수의 최댓값은 단순히 그 계수 벡터의 유클리드 노름입니다:
 
 <!--en:d370aecb-->
-따라서 MMD는 $P$ 와 $Q$ 의 평균 특성 벡터 사이의 거리이며 상한(supremum) 기호는 완전히 사라졌습니다. 테스트 쌍에서 평균 특성은 $\mathbf{m}_P = (0, 1)$ 과 $\mathbf{m}_Q = (0, 4)$ 이므로 $\textrm{MMD}^2 = 0^2 + 3^2 = 9$ 가 되어 평균과 이차 적률의 차이를 모두 감지해 냅니다.
+따라서 MMD는 $P$ 와 $Q$ 의 평균 특성 벡터 사이의 거리이며 상한 기호는 완전히 사라졌습니다. 테스트 쌍에서 평균 특성은 $\mathbf{m}_P = (0, 1)$ 과 $\mathbf{m}_Q = (0, 4)$ 이므로 $\textrm{MMD}^2 = 0^2 + 3^2 = 9$ 가 되어 평균과 이차 적률의 차이를 모두 감지해 냅니다.
 
 <!--en:f7bcd665-->
-다음으로 제곱 노름을 전개해 봅시다. 두 기댓값의 곱은 독립 추출에 대한 곱의 기댓값과 같으므로 독립인 $x, x' \sim P$ 에 대해 $\|\mathbf{m}_P\|^2 = \mathbb{E}\langle\boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x')\rangle$ 로 쓸 수 있습니다. 독립인 $y, y' \sim Q$ 와 교차항에도 똑같이 적용하면 $\|\mathbf{m}_P - \mathbf{m}_Q\|^2 =
-\mathbb{E}\langle\boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x')\rangle +
-\mathbb{E}\langle\boldsymbol{\varphi}(y), \boldsymbol{\varphi}(y')\rangle -
-2\,\mathbb{E}\langle\boldsymbol{\varphi}(x), \boldsymbol{\varphi}(y)\rangle$ 를 얻습니다. 특성 $\boldsymbol{\varphi}(x)$ 가 단독으로는 한 번도 등장하지 않고 오직 내적을 통해서만 등장한다는 점에 주목하십시오. **커널**(kernel) $k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x')\rangle$ 를 정의하면 다음을 얻습니다:
+다음으로 제곱 노름을 전개해 봅시다. 두 기댓값의 곱은 독립 추출에 대한 곱의 기댓값과 같으므로 독립인 $x, x' \sim P$ 에 대해 $\|\mathbf{m}_P\|^2 = \mathbb{E}\langle\boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x')\rangle$ 로 쓸 수 있습니다. 독립인 $y, y' \sim Q$ 와 교차항에도 똑같이 적용하면 $\|\mathbf{m}_P - \mathbf{m}_Q\|^2 = \mathbb{E}\langle\boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x')\rangle + \mathbb{E}\langle\boldsymbol{\varphi}(y), \boldsymbol{\varphi}(y')\rangle - 2\,\mathbb{E}\langle\boldsymbol{\varphi}(x), \boldsymbol{\varphi}(y)\rangle$ 를 얻습니다. 특성 $\boldsymbol{\varphi}(x)$ 가 단독으로는 한 번도 등장하지 않고 오직 내적을 통해서만 등장한다는 점에 주목하십시오. **커널**(kernel) $k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x')\rangle$ 를 정의하면 다음을 얻습니다:
 
 <!--en:e9f8e003-->
 이 식은 즉각적인 기하학적 해석을 지닙니다. 앞의 두 항은 각각 $P$ *내부*와 $Q$ *내부*의 평균 유사도를 재고, 셋째 항은 두 분포 *사이*의 유사도를 잽니다. $P$ 와 $Q$ 에서 뽑은 표본들이 뒤섞여 있으면 집단 내 유사도와 집단 간 유사도가 일치하여 세 항이 상쇄되고, 서로 별개의 군집으로 갈라지면 집단 내 항들이 우세해집니다. 첫 단계는 *선형 커널* $k(x, x') = x x'$, 둘째 단계는 *이차 커널* $k(x, x') = x x' + x^2 x'^2$ 에 해당합니다.
@@ -110,7 +107,7 @@ IPM은 상한으로 정의되므로 실제로 어떤 검정 함수가 최대 격
 ## 최적 수송과 Wasserstein 거리
 
 <!--en:df8d0bff-->
-도입부 표에서 단 한 열만은 끝내 평평해지지 않았습니다. f-발산이 무시하고 고정 커널은 국소적으로만 볼 수 있는 기저 공간의 기하학을 반영하기 때문에 $W_1$ 은 줄곧 일정한 기울기 $1$ 을 지켰습니다. $W_1$ 아래에서 점질량 $\delta_{0.01}$ 이 $\delta_0$ 에 가까운 이유는 단순히 질량이 거리 $0.01$ 만 이동하면 되기 때문입니다. 이 발상은 1781년 가스파르 몽주(Gaspard Monge)가 같은 부피의 구덩이를 메우기 위해 흙더미를 최소한의 총 일(work)로 옮기는 방법을 물었던 데까지 거슬러 올라갑니다. 그 최소 일의 양은 두 분포가 얼마나 떨어져 있는지를 재는 자연스러운 척도가 됩니다.
+도입부 표에서 단 한 열만은 끝내 평평해지지 않았습니다. f-발산이 무시하고 고정 커널은 국소적으로만 볼 수 있는 기저 공간의 기하학을 반영하기 때문에 $W_1$ 은 줄곧 일정한 기울기 $1$ 을 지켰습니다. $W_1$ 아래에서 점질량 $\delta_{0.01}$ 이 $\delta_0$ 에 가까운 이유는 단순히 질량이 거리 $0.01$ 만 이동하면 되기 때문입니다. 이 발상은 1781년 Gaspard Monge가 같은 부피의 구덩이를 메우기 위해 흙더미를 최소한의 총 일로 옮기는 방법을 물었던 데까지 거슬러 올라갑니다. 그 최소 일의 양은 두 분포가 얼마나 떨어져 있는지를 재는 자연스러운 척도가 됩니다.
 
 <!--en:62e979c0-->
 ### 수송 계획
@@ -134,10 +131,10 @@ IPM은 상한으로 정의되므로 실제로 어떤 검정 함수가 최대 격
 **명제 (Kantorovich–Rubinstein 쌍대성).** *유한한 일차 적률을 갖는 $\mathbb{R}^n$ 위의 분포 $P$ 와 $Q$ 에 대해,*
 
 <!--en:fdaf3b32-->
-*여기서 상한은 모든 $x, y$ 에 대해 $|g(x) - g(y)| \leq \|x - y\|$ 를 만족하는 모든 1-립시츠 함수 $g$ 에 걸쳐 취한다.*
+*여기서 상한은 모든 $x, y$ 에 대해 $|g(x) - g(y)| \leq \|x - y\|$ 를 만족하는 모든 1-립시츠 함수 $g$ 에 걸쳐 취합니다.*
 
 <!--en:55b965d2-->
-결합들에 대한 하한(infimum)이 단일 검정 함수 하나에 대한 상한(supremum)으로 바뀌었습니다. 즉 $W_1$ 은 앞서 예고했던 세 번째 함수족인 기울기 최대 $1$ 인 함수들 위의 IPM(:eqref:`eq_mdl-ipm-def` 참조)과 정확히 일치합니다. 1-립시츠 감사관은 갑작스럽게 값이 뛸 수 없으므로 지시 함수처럼 개별 표본 점을 외울 수 없습니다. 그러면서도 유계 함수나 RBF 커널과 달리 한없이 자랄 수 있어 둘째 요구 조건도 만족합니다. 예컨대 도입부 표의 두 평행이동 가우스 분포에서 $g(x) = -x$ 는 1-립시츠 함수이며 $P$ 아래에서 기댓값이 $0$, $Q$ 아래에서 기댓값이 $-d$ 가 되어 격차 $d = W_1(P, Q)$ 를 달성합니다. 더 좋은 점은 모델 표본이 데이터에서 아무리 멀리 떨어져 있더라도 모든 곳에서 그레이디언트가 크기 $1$ 로 데이터 쪽을 가리킨다는 것입니다.
+결합들에 대한 하한(infimum)이 단일 검정 함수 하나에 대한 상한으로 바뀌었습니다. 즉 $W_1$ 은 앞서 예고했던 세 번째 함수족인 기울기 최대 $1$ 인 함수들 위의 IPM(:eqref:`eq_mdl-ipm-def` 참조)과 정확히 일치합니다. 1-립시츠 감사관은 갑작스럽게 값이 뛸 수 없으므로 지시 함수처럼 개별 표본 점을 외울 수 없습니다. 그러면서도 유계 함수나 RBF 커널과 달리 한없이 자랄 수 있어 둘째 요구 조건도 만족합니다. 예컨대 도입부 표의 두 평행이동 가우스 분포에서 $g(x) = -x$ 는 1-립시츠 함수이며 $P$ 아래에서 기댓값이 $0$, $Q$ 아래에서 기댓값이 $-d$ 가 되어 격차 $d = W_1(P, Q)$ 를 달성합니다. 더 좋은 점은 모델 표본이 데이터에서 아무리 멀리 떨어져 있더라도 모든 곳에서 그레이디언트가 크기 $1$ 로 데이터 쪽을 가리킨다는 것입니다.
 
 <!--en:b4d4c1bf-->
 신경망으로 이러한 검정 함수를 근사할 수 있으므로 **WGAN** :cite:`Arjovsky.Chintala.Bottou.2017` 은 근사적으로 1-립시츠가 되도록 제약된 신경망 크리틱을 $g$ 자리에 두어 쌍대 목적 함수(:eqref:`eq_mdl-kr-dual` 참조)를 직접 학습합니다. :numref:`sec_gan_objectives` 에서는 이 목적 함수를 다른 적대적 손실들과 비교하고 그레이디언트 페널티로 기울기를 1 근처로 끌어당기는 크리틱을 학습합니다. 이어서 :numref:`sec_gan_convergence` 에서는 왜 후속 레시피들이 페널티의 중심을 1 대신 0에 두는지 보여 줍니다. 단위 기울기를 선호하는 페널티는 이미 데이터와 일치한 생성자까지 계속 밀어붙이는 반면, 0 중심 페널티는 표본 위치에서 크리틱의 그레이디언트만 작게 유지할 뿐 립시츠 제약을 강제하지 않습니다. 크리틱이 근사적으로만 립시츠이고 신경망 아키텍처로 제한될 때는 크리틱이 보고하는 점수가 더 이상 정확한 $W_1$ 이 아니라는 점을 유념하십시오.
@@ -152,22 +149,22 @@ IPM은 상한으로 정의되므로 실제로 어떤 검정 함수가 최대 격
 **명제 (직선 위의 $W_1$).** *누적 분포 함수가 $F_P$, $F_Q$ 이고 유한한 일차 적률을 갖는 $\mathbb{R}$ 위의 분포 $P$ 와 $Q$ 에 대해,*
 
 <!--en:fbeadf87-->
-*가 성립하며, 따라서 실수 직선 위에서 Kantorovich–Rubinstein 쌍대성이 성립한다.*
+*가 성립하며, 따라서 실수 직선 위에서 Kantorovich–Rubinstein 쌍대성이 성립합니다.*
 
 <!--en:e6036242-->
-**증명.** *1단계: 모든 계획의 비용은 최소 두 CDF 사이의 넓이 이상이다.* $(X, Y) \sim \gamma$ 에 대해 $|X - Y| = \int \mathbf{1}(t \textrm{ lies between } X \textrm{ and } Y)\, dt$ 로 씁시다. 피적분 함수가 음이 아니므로 기댓값과 적분 순서를 바꿀 수 있습니다:
+**증명.** *1단계: 모든 계획의 비용은 최소 두 CDF 사이의 넓이 이상입니다.* $(X, Y) \sim \gamma$ 에 대해 $|X - Y| = \int \mathbf{1}(t \textrm{ lies between } X \textrm{ and } Y)\, dt$ 로 씁시다. 피적분 함수가 음이 아니므로 기댓값과 적분 순서를 바꿀 수 있습니다:
 
 <!--en:7addd8a0-->
 핵심 단계는 마지막 적분 안의 차이를 정리하는 것입니다. $\gamma$ 의 주변 분포가 $P$ 와 $Q$ 이므로 $\gamma(X \leq t, Y \leq t)$ 를 더하고 빼면 $\gamma(X \leq t < Y) - \gamma(Y \leq t < X) = \gamma(X \leq t) - \gamma(Y \leq t) = F_P(t) - F_Q(t)$ 가 됩니다. 따라서 모든 수송 계획의 비용은 최소 $\int |F_P - F_Q|$ 이상입니다.
 
 <!--en:7ed0c138-->
-*2단계: 한 계획이 이 하한을 달성한다.* 분위수를 직접 짝지으면 됩니다. $P$ 의 하위 10%를 $Q$ 의 하위 10%로 보내는 식으로 직선 끝까지 차례대로 대응시킵니다. 엄밀하게는 $U$ 를 $(0, 1)$ 위의 균등 확률변수라 두고 $X = F_P^{-1}(U)$, $Y = F_Q^{-1}(U)$ 로 놓는데, 여기서 $\lambda \in (0, 1)$ 에 대한 분위수 함수 $F^{-1}(\lambda) = \inf\{x : F(x) \geq \lambda\}$ 는 $\lambda \leq F(t)$ 일 때 그리고 그때만 $F^{-1}(\lambda) \leq t$ 를 만족합니다. $\Pr(X \leq t) = \Pr(U \leq F_P(t)) = F_P(t)$ 이고 $Y$ 도 마찬가지이므로 이는 유효한 결합을 정의합니다. $X$ 와 $Y$ 가 함께 증가하므로 이를 *단조 계획*(monotone plan)이라 부릅니다. 이 결합 아래에서 $\gamma(X \leq t < Y) = \Pr\big(F_Q(t) < U \leq F_P(t)\big)$ 이고 $\gamma(Y \leq t < X) = \Pr\big(F_P(t) < U \leq F_Q(t)\big)$ 입니다. 모든 $t$ 에서 이 두 확률 중 적어도 하나는 0이므로 단조 계획은 같은 점을 가로질러 양방향으로 질량을 동시에 보내는 법이 없습니다. 따라서 1단계의 부등식에서 등호가 성립하여 최소 수송 비용은 두 CDF 사이의 넓이와 같습니다.
+*2단계: 한 계획이 이 하한을 달성합니다.* 분위수를 직접 짝지으면 됩니다. $P$ 의 하위 10%를 $Q$ 의 하위 10%로 보내는 식으로 직선 끝까지 차례대로 대응시킵니다. 엄밀하게는 $U$ 를 $(0, 1)$ 위의 균등 확률변수라 두고 $X = F_P^{-1}(U)$, $Y = F_Q^{-1}(U)$ 로 놓는데, 여기서 $\lambda \in (0, 1)$ 에 대한 분위수 함수 $F^{-1}(\lambda) = \inf\{x : F(x) \geq \lambda\}$ 는 $\lambda \leq F(t)$ 일 때 그리고 그때만 $F^{-1}(\lambda) \leq t$ 를 만족합니다. $\Pr(X \leq t) = \Pr(U \leq F_P(t)) = F_P(t)$ 이고 $Y$ 도 마찬가지이므로 이는 유효한 결합을 정의합니다. $X$ 와 $Y$ 가 함께 증가하므로 이를 *단조 계획*(monotone plan)이라 부릅니다. 이 결합 아래에서 $\gamma(X \leq t < Y) = \Pr\big(F_Q(t) < U \leq F_P(t)\big)$ 이고 $\gamma(Y \leq t < X) = \Pr\big(F_P(t) < U \leq F_Q(t)\big)$ 입니다. 모든 $t$ 에서 이 두 확률 중 적어도 하나는 0이므로 단조 계획은 같은 점을 가로질러 양방향으로 질량을 동시에 보내는 법이 없습니다. 따라서 1단계의 부등식에서 등호가 성립하여 최소 수송 비용은 두 CDF 사이의 넓이와 같습니다.
 
 <!--en:3f1db409-->
-*3단계: 어떤 1-립시츠 검정 함수도 수송 계획을 넘지 못한다.* 이 *약쌍대성*(weak duality) 논증은 모든 차원에서 성립합니다. 임의의 1-립시츠 함수 $g$ 와 결합 $\gamma$ 에 대해 점별로 $g(x) - g(y) \leq \|x - y\|$ 이므로 $\gamma$ 아래에서 기댓값을 취하면 즉시 $\mathbb{E}_P[g] - \mathbb{E}_Q[g] \leq \mathbb{E}_\gamma\|x - y\|$ 를 얻습니다(:numref:`subsec_mdl-dual-problem` 의 약쌍대성과 비교하십시오).
+*3단계: 어떤 1-립시츠 검정 함수도 수송 계획을 넘지 못합니다.* 이 *약쌍대성*(weak duality) 논증은 모든 차원에서 성립합니다. 임의의 1-립시츠 함수 $g$ 와 결합 $\gamma$ 에 대해 점별로 $g(x) - g(y) \leq \|x - y\|$ 이므로 $\gamma$ 아래에서 기댓값을 취하면 즉시 $\mathbb{E}_P[g] - \mathbb{E}_Q[g] \leq \mathbb{E}_\gamma\|x - y\|$ 를 얻습니다(:numref:`subsec_mdl-dual-problem` 의 약쌍대성과 비교하십시오).
 
 <!--en:6d8fa4e2-->
-*4단계: 한 1-립시츠 검정 함수가 그 넓이를 달성한다.* $|g'| \leq 1$ 인 $g(x) = g(0) + \int_0^x g'(t)\, dt$ 꼴의 함수들만 살펴보면 충분합니다. 그러한 모든 $g$ 는 1-립시츠이며 다른 모든 함수는 이미 3단계가 상한을 잡아 주기 때문입니다. 상수 $g(0)$ 는 $\mathbb{E}_P[g] - \mathbb{E}_Q[g]$ 에서 상쇄됩니다. $\int_0^X g'(t)\,dt = \int_0^{\infty} g'(t)\, \mathbf{1}(X > t)\, dt - \int_{-\infty}^0 g'(t)\, \mathbf{1}(X \leq t)\, dt$ 로 다시 쓰고 (유한한 일차 적률 덕분에 :numref:`sec_mdl-integral_calculus` 의 푸비니 정리로 정당화되는) 기댓값과 적분 순서 교환을 수행하면 다음을 얻습니다:
+*4단계: 한 1-립시츠 검정 함수가 그 넓이를 달성합니다.* $|g'| \leq 1$ 인 $g(x) = g(0) + \int_0^x g'(t)\, dt$ 꼴의 함수들만 살펴보면 충분합니다. 그러한 모든 $g$ 는 1-립시츠이며 다른 모든 함수는 이미 3단계가 상한을 잡아 주기 때문입니다. 상수 $g(0)$ 는 $\mathbb{E}_P[g] - \mathbb{E}_Q[g]$ 에서 상쇄됩니다. $\int_0^X g'(t)\,dt = \int_0^{\infty} g'(t)\, \mathbf{1}(X > t)\, dt - \int_{-\infty}^0 g'(t)\, \mathbf{1}(X \leq t)\, dt$ 로 다시 쓰고 (유한한 일차 적률 덕분에 :numref:`sec_mdl-integral_calculus` 의 푸비니 정리로 정당화되는) 기댓값과 적분 순서 교환을 수행하면 다음을 얻습니다:
 
 <!--en:f843a4f9-->
 $g'(t) = \textrm{sign}\big(F_Q(t) - F_P(t)\big)$ 로 택하면 우변이 $\int |F_P(t) - F_Q(t)|\, dt$ 가 됩니다. 네 단계를 모두 합치면 1-립시츠 함수들의 상한은 넓이 이상(4단계)이면서 최소 계획 비용 이하(3단계)인데, 그 최소 계획 비용이 바로 넓이와 같습니다(1단계 및 2단계). $\blacksquare$
@@ -191,7 +188,7 @@ $g'(t) = \textrm{sign}\big(F_Q(t) - F_P(t)\big)$ 로 택하면 우변이 $\int |
 처음 읽을 때는 이 소절을 건너뛰어도 좋습니다. 1차원을 넘어가면 일반적으로 닫힌 형태 CDF 공식이 없으며 양쪽에 점이 $N$ 개씩 있을 때 선형 계획은 $N^2$ 개의 변수를 갖습니다. 최적 수송을 빠르고 미분 가능하게 만드는 표준 기법은 **엔트로피 정칙화**(entropic regularization) :cite:`Cuturi.2013` 입니다. 비용 행렬 $\mathbf{C}$ 와 정칙화 강도 $\varepsilon > 0$ 이 주어졌을 때 수송 비용 $\sum_{ij} \gamma_{ij} C_{ij}$ 에 $\varepsilon \sum_{ij} \gamma_{ij} (\log \gamma_{ij} - 1)$ 을 더합니다. 유효한 모든 계획은 $\sum_{ij}\gamma_{ij} = 1$ 을 만족하므로 이 추가 항은 $\gamma$ 의 엔트로피에 $-\varepsilon$ 을 곱하고 상수를 더한 값과 같으며, 소수의 날카로운 경로에만 모든 질량을 몰아넣는 계획을 억제합니다. 엔트로피 정칙화 덕분에 최적 수송이 딥러닝의 실용적인 손실 함수로 거듭나 정칙화된 수송 비용으로 생성 모델을 직접 학습할 수 있게 되었습니다 :cite:`Genevay.Peyre.Cuturi.2018`.
 
 <!--en:f28246a0-->
-놀랍게도 정칙화된 문제는 거의 닫힌 형태로 풀립니다. 각 행합 제약 $\sum_j \gamma_{ij} = p_i$ 에 승수 $\xi_i$, 각 열합 제약 $\sum_i \gamma_{ij} = q_j$ 에 승수 $\zeta_j$ 를 붙여 라그랑주 함수(:numref:`subsec_mdl-dual-problem`)를 세우고 $\gamma_{ij}$ 에 대한 편미분을 0으로 놓으면 $C_{ij} + \varepsilon \log \gamma_{ij} - \xi_i - \zeta_j = 0$, 즉 $\gamma_{ij} = e^{-(C_{ij} - \xi_i - \zeta_j)/\varepsilon}$ 을 얻습니다. 각 경로가 나르는 질량은 비용 $C_{ij}$ 가 $\xi_i + \zeta_j$ 를 초과하는 양($\varepsilon$ 단위)에 따라 지수적으로 감소합니다. 행렬 형태로 쓰면 다음과 같습니다:
+놀랍게도 정칙화된 문제는 거의 닫힌 형태로 풀립니다. 각 행합 제약 $\sum_j \gamma_{ij} = p_i$ 에 승수 $\xi_i$, 각 열합 제약 $\sum_i \gamma_{ij} = q_j$ 에 승수 $\zeta_j$ 를 붙여 라그랑주 함수(:numref:`subsec_mdl-dual-problem`)를 세우고 $\gamma_{ij}$ 에 대한 도함수를 0으로 놓으면 $C_{ij} + \varepsilon \log \gamma_{ij} - \xi_i - \zeta_j = 0$, 즉 $\gamma_{ij} = e^{-(C_{ij} - \xi_i - \zeta_j)/\varepsilon}$ 을 얻습니다. 각 경로가 나르는 질량은 비용 $C_{ij}$ 가 $\xi_i + \zeta_j$ 를 초과하는 양($\varepsilon$ 단위)에 따라 지수적으로 감소합니다. 행렬 형태로 쓰면 다음과 같습니다:
 
 <!--en:4fe4f3a8-->
 여기서 $\mathbf{a} = e^{\boldsymbol{\xi}/\varepsilon}$ 와 $\mathbf{b} = e^{\boldsymbol{\zeta}/\varepsilon}$ 는 양수 스케일링 벡터입니다. 정칙화된 계획은 단순히 양수 가중치 행렬인 *깁스 커널*(Gibbs kernel) $\mathbf{K}$(MMD의 커널과는 무관함)의 각 행과 열을 재스케일링한 것입니다. 이제 $\mathbf{a}$ 와 $\mathbf{b}$ 만 찾으면 되는데, 각 주변 분포 제약이 둘 중 하나를 즉시 결정합니다. $\mathbf{b}$ 를 고정하면 원소별로 $\mathbf{a} = \mathbf{p} / (\mathbf{K}\mathbf{b})$ 로 둘 때 행합 $\mathbf{p}$ 가 맞춰지고, $\mathbf{a}$ 를 고정하면 $\mathbf{b} = \mathbf{q} / (\mathbf{K}^\top \mathbf{a})$ 로 둘 때 열합 $\mathbf{q}$ 가 맞춰집니다.
@@ -227,38 +224,38 @@ MMD와 $W_1$ 은 앞서 세운 두 요구 조건을 정확히 반씩 나누어 �
 ## 연습 문제
 
 <!--en:f1169e0a-->
-1. [code] **닫힌 형태 MMD.** $P = \mathcal{N}(0, 1)$, $Q = \mathcal{N}(d, 1)$ 과 길이 스케일 $\ell$ 인 RBF 커널에 대해 가우스 적분(:eqref:`eq_mdl-rbf-gaussian-integral` 참조)을 사용합시다.
+1. [code] **닫힌 형태 MMD**. $P = \mathcal{N}(0, 1)$, $Q = \mathcal{N}(d, 1)$ 과 길이 스케일 $\ell$ 인 RBF 커널에 대해 가우스 적분(:eqref:`eq_mdl-rbf-gaussian-integral` 참조)을 사용하십시오.
     1. $\textrm{MMD}^2 = \frac{2\ell}{\sqrt{\ell^2 + 2}}
        \big(1 - e^{-d^2/(2(\ell^2 + 2))}\big)$ 임을 보이고 $\ell = 1$ 일 때 도입부 표의 $\textrm{MMD}^2$ 열이 나오는지 확인하십시오. 작은 이동 $d$ 에 대해 어떤 길이 스케일이 $\textrm{MMD}^2$ 을 최대화합니까? $\ell \to 0$ 일 때와 $\ell \to \infty$ 일 때 각각 어떤 일이 일어납니까?
     1. $\ell = 1$, $4$, $16$ 에 대해 $d = 8$ 에서의 $d$ 에 대한 기울기를 계산하십시오. 데이터에서 멀리 떨어진 채 출발하는 모델의 길이 스케일 선택에 대해 이 세 값이 무엇을 시사합니까?
    :exlabel:`ex_mdl-divergences-distances-q-mathcaln-delta`
 
 <!--en:4ee24eea-->
-1. [code] **1차원 수송.** ● 실수 직선 위에서 $W_1$ 은 두 CDF 사이의 넓이(:eqref:`eq_mdl-w1-cdf` 참조)입니다.
-    1. 크기가 같은 두 표본 $x_1, \ldots, x_N$ 과 $y_1, \ldots, y_N$ 위의 경험적 분포에 대해 본문 증명의 단조 계획을 써서 정렬된 값들의 평균 절대 차이 $W_1 = \tfrac{1}{N} \sum_i |x_{(i)} - y_{(i)}|$ 가 성립함을 보이십시오. 크기 $7$ 인 두 무작위 표본 위에서 여섯 점 예제의 선형 계획과 비교해 확인하십시오.
+1. [code] **1차원 수송**. ● 실수 직선 위에서 $W_1$ 은 두 CDF 사이의 넓이(:eqref:`eq_mdl-w1-cdf` 참조)입니다.
+    1. 크기가 같은 두 표본 $x_1, \ldots, x_N$ 과 $y_1, \ldots, y_N$ 위의 경험적 분포에 대해 본문 증명의 단조 계획을 써서 정렬된 값들의 평균 절대 차이 $W_1 = \tfrac{1}{N} \sum_i |x_{(i)} - y_{(i)}|$ 가 성립함을 보이십시오. 크기 $7$ 인 두 확률 표본 위에서 여섯 점 예제의 선형 계획과 비교해 확인하십시오.
     1. MMD 실험의 `x_p`와 `y_shift` 사이, 그리고 `x_p`와 `y_same` 사이의 정렬 표본 $W_1$ 을 계산하십시오. 이어서 $N \in \{10^2, 10^3, 10^4\}$ 에 대해 $\mathcal{N}(0, 1)$ 에서 뽑은 크기 $N$ 인 독립 표본 쌍 $20$ 개에 걸쳐 평균을 내고 감소 속도를 구하십시오. 이 추정치는 절대 음수가 되지 않습니다. 왜 이 사실로부터 $P = Q$ 일 때 불편 추정량이 될 수 없음이 즉시 따릅니까?
     1. 두 CDF가 서로 교차하도록 `q_w`를 $(0.40, 0.05, 0.05, 0.10, 0.10, 0.30)$ 으로 바꾸고 $W_1$ 계산 셀을 다시 실행하십시오. 증명 4단계처럼 $g(0) = 0$ 이고 인접한 원자들 사이에서 기울기가 $\textrm{sign}\big(F_Q(t) - F_P(t)\big)$ 인 검정 함수 $g$ 를 만들어 $\mathbb{E}_P[g] - \mathbb{E}_Q[g]$ 가 선형 계획 해와 일치하는지 확인하십시오. 선형 계획 해 `plan_lp`에서 양의 질량을 나르는 모든 경로 $(i, j)$ 에 대해 $g(x_i) - g(x_j)$ 를 $|x_i - x_j|$ 와 비교하십시오. 임의의 최적 계획과 최적 검정 함수에서 왜 양의 질량이 흐르는 모든 경로마다 두 값이 반드시 일치해야 합니까?
-    1. *제곱 비용 아래에서의 유일성.* 어떤 계획이 $x < x'$, $y < y'$ 인 점들에 대해 $x$ 에서 $y'$ 로, $x'$ 에서 $y$ 로 질량을 옮겨 두 리본이 서로 교차한다고 합시다. 제곱 비용 아래에서 같은 질량을 $x$ 에서 $y$ 로, $x'$ 에서 $y'$ 로 보내면 단위 질량당 $2(x' - x)(y' - y)$ 만큼 비용이 절약됨을 보이고, 이로부터 단조 계획이 유일한 최적해임을 연역하십시오. 네 이동이 모두 오른쪽으로 향할 때 절대 비용 $|x - y|$ 아래에서는 같은 교환이 얼마나 절약합니까? 여섯 점 예제에서 선형 계획이 반환한 `plan_lp` 안에서 서로 교차하는 두 리본을 찾아 답을 확인하십시오.
+    1. *제곱 비용 아래에서의 유일성*. 어떤 계획이 $x < x'$, $y < y'$ 인 점들에 대해 $x$ 에서 $y'$ 로, $x'$ 에서 $y$ 로 질량을 옮겨 두 리본이 서로 교차한다고 가정하십시오. 제곱 비용 아래에서 같은 질량을 $x$ 에서 $y$ 로, $x'$ 에서 $y'$ 로 보내면 단위 질량당 $2(x' - x)(y' - y)$ 만큼 비용이 절약됨을 보이고, 이로부터 단조 계획이 유일한 최적해임을 연역하십시오. 네 이동이 모두 오른쪽으로 향할 때 절대 비용 $|x - y|$ 아래에서는 같은 교환이 얼마나 절약합니까? 여섯 점 예제에서 선형 계획이 반환한 `plan_lp` 안에서 서로 교차하는 두 리본을 찾아 답을 확인하십시오.
    :exlabel:`ex_mdl-divergences-distances-eqref-eq-mdl-w1`
 
 <!--en:fbd0a3ed-->
-1. **직선 위의 최적 크리틱.** :eqref:`eq_mdl-w1-cdf` 증명의 4단계는 기울기 $g'(t) = \textrm{sign}\big(F_Q(t) - F_P(t)\big)$ 를 갖는 검정 함수가 $W_1$ 을 달성함을 보여 줍니다.
+1. **직선 위의 최적 크리틱**. :eqref:`eq_mdl-w1-cdf` 증명의 4단계는 기울기 $g'(t) = \textrm{sign}\big(F_Q(t) - F_P(t)\big)$ 를 갖는 검정 함수가 $W_1$ 을 달성함을 보여 줍니다.
     1. $d > 0$ 인 $P = \mathcal{N}(0, 1)$, $Q = \mathcal{N}(d, 1)$ 에서 모든 곳에서 $F_P > F_Q$ 임을 보여 4단계가 본문에서 직관으로 찾았던 크리틱 $g(x) = -x$ 를 돌려줌을 확인하십시오.
     1. $P = \mathcal{N}(0, 1)$, $Q = \mathcal{N}(0, 4)$ 에서는 두 CDF가 오직 $0$ 에서만 교차하며 $g(x) = -|x|$ 가 최적이고 $W_1 = \sqrt{2/\pi} \approx 0.80$ 임을 보이십시오($X \sim \mathcal{N}(0, \sigma^2)$ 일 때 $\mathbb{E}|X| = \sigma\sqrt{2/\pi}$). 선형 커널은 이 쌍에서 $0$ 을 보고했습니다. 이 크리틱은 $Q$ 의 표본들을 어느 방향으로 움직입니까?
-    1. $P = \tfrac12 \delta_0 + \tfrac12 \delta_3$, $Q = \tfrac12 \delta_1 + \tfrac12 \delta_3$ 이라 합시다. $W_1(P, Q)$ 를 구하고 4단계 형태의 모든 최적 크리틱을 기술하십시오. 이어서 일반적으로 그러한 크리틱이 최적일 필요충분조건은 질량이 반드시 가로질러야 하는 점들인 $F_P(t) \neq F_Q(t)$ 인 거의 모든 $t$ 에서 $g'(t) = \textrm{sign}\big(F_Q(t) - F_P(t)\big)$ 이고 그 밖의 구간에서는 기울기가 자유로운 것임을 보이십시오.
+    1. $P = \tfrac12 \delta_0 + \tfrac12 \delta_3$, $Q = \tfrac12 \delta_1 + \tfrac12 \delta_3$ 이라 가정하십시오. $W_1(P, Q)$ 를 구하고 4단계 형태의 모든 최적 크리틱을 기술하십시오. 이어서 일반적으로 그러한 크리틱이 최적일 필요충분조건은 질량이 반드시 가로질러야 하는 점들인 $F_P(t) \neq F_Q(t)$ 인 거의 모든 $t$ 에서 $g'(t) = \textrm{sign}\big(F_Q(t) - F_P(t)\big)$ 이고 그 밖의 구간에서는 기울기가 자유로운 것임을 보이십시오.
     1. WGAN 크리틱은 흔히 데이터와 생성 표본을 잇는 선분 위의 점 $x$ 에서 $(|g'(x)| - 1)^2$ 에 페널티를 주어 학습합니다 :cite:`Gulrajani.Ahmed.Arjovsky.ea.2017`. (c)를 이용해 이 선택을 설명하십시오. $P = Q$ 일 때는 어떤 크리틱들이 최적이며, 이 페널티는 그중 어떤 크리틱을 선호합니까? 그로 인해 학습에 어떤 결과가 뒤따르는지는 :numref:`sec_gan_convergence` 에서 보여 줍니다.
    :exlabel:`ex_mdl-test-functions-transport-optimal-critics`
 
 <!--en:c17f05cf-->
-1. [code] **가우스 분포 사이의 $W_2$ 와 Fréchet 거리.** 직선 위에서 단조 계획 $X = F_P^{-1}(U)$, $Y = F_Q^{-1}(U)$ 는 제곱 비용에 대해 최적입니다.
+1. [code] **가우스 분포 사이의 $W_2$ 와 Fréchet 거리**. 직선 위에서 단조 계획 $X = F_P^{-1}(U)$, $Y = F_Q^{-1}(U)$ 는 제곱 비용에 대해 최적입니다.
     1. $P = \mathcal{N}(\mu_1, \sigma_1^2)$, $Q = \mathcal{N}(\mu_2, \sigma_2^2)$ 에서 단조 계획이 $Y = \mu_2 + (\sigma_2/\sigma_1)(X - \mu_1)$ 임을 보이고, 이로부터 $W_2^2(P, Q) = (\mu_1 - \mu_2)^2 + (\sigma_1 - \sigma_2)^2$ 임을 연역하십시오. 같은 계획으로 등분산일 때 도입부 표의 $W_1$ 열인 $W_1 = |\mu_1 - \mu_2|$ 도 복원하십시오.
-    1. 두 표준 편차가 모두 $\sigma$ 이고 평균 간격이 $d$ 라 합시다. 모든 $\sigma$ 에서 $W_2^2 = d^2$ 인 반면 두 가우스 분포 사이의 KL 발산은 $d^2/(2\sigma^2)$ 입니다. 가우스 분포가 :numref:`tab_mdl-point-mass-table` 의 점질량으로 수축하는 $\sigma \to 0$ 극한에서 두 척도는 각각 무엇을 보고합니까?
+    1. 두 표준 편차가 모두 $\sigma$ 이고 평균 간격이 $d$ 라 가정하십시오. 모든 $\sigma$ 에서 $W_2^2 = d^2$ 인 반면 두 가우스 분포 사이의 KL 발산은 $d^2/(2\sigma^2)$ 입니다. 가우스 분포가 :numref:`tab_mdl-point-mass-table` 의 점질량으로 수축하는 $\sigma \to 0$ 극한에서 두 척도는 각각 무엇을 보고합니까?
     1. $\mathbb{R}^n$ 에서 $\mathcal{N}(\boldsymbol{\mu}_1, \boldsymbol{\Sigma}_1)$ 과 $\mathcal{N}(\boldsymbol{\mu}_2, \boldsymbol{\Sigma}_2)$ 사이의 제곱 $W_2$ 는 제곱 *Fréchet 거리* $\|\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2\|^2 + \textrm{tr}\big(\boldsymbol{\Sigma}_1 + \boldsymbol{\Sigma}_2 - 2\,(\boldsymbol{\Sigma}_1^{1/2} \boldsymbol{\Sigma}_2 \boldsymbol{\Sigma}_1^{1/2})^{1/2}\big)$ 입니다 :cite:`Dowson.Landau.1982`. $n = 1$ 일 때 (a)로 환원되고 대각 공분산 행렬일 때는 좌표별 (a)의 합으로 환원됨을 확인하십시오. 대각 사례를 직접 증명하십시오(제곱 비용이 좌표별 합이므로 어떤 계획도 좌표별 최적치의 합보다 작을 수 없고 좌표별 단조 계획들을 묶으면 이를 달성합니다).
-    1. Fréchet Inception 거리는 두 특성 분포 각각에 가우스 분포를 적합한 뒤 두 적합 사이의 제곱 Fréchet 거리를 보고합니다. $P$ 를 혼합 분포 $0.7\,\mathcal{N}(-2, 0.6^2) + 0.3\,\mathcal{N}(2, 0.6^2)$ 라 하고 평균과 분산이 같은 $Q = \mathcal{N}(-0.8, 3.72)$ 를 택합시다. 두 가우스 적합 사이의 Fréchet 거리는 얼마입니까? 각각에서 뽑아 정렬한 $10^5$ 개의 표본으로부터 $W_2^2(P, Q)$ 를 추정하십시오(약 $0.63$ 이 나와야 합니다). Fréchet 거리가 0이라는 사실은 무엇을 보증하며 무엇은 보증하지 못합니까?
+    1. Fréchet Inception 거리는 두 특성 분포 각각에 가우스 분포를 적합한 뒤 두 적합 사이의 제곱 Fréchet 거리를 보고합니다. $P$ 를 혼합 분포 $0.7\,\mathcal{N}(-2, 0.6^2) + 0.3\,\mathcal{N}(2, 0.6^2)$ 라 하고 평균과 분산이 같은 $Q = \mathcal{N}(-0.8, 3.72)$ 를 택하십시오. 두 가우스 적합 사이의 Fréchet 거리는 얼마입니까? 각각에서 뽑아 정렬한 $10^5$ 개의 표본으로부터 $W_2^2(P, Q)$ 를 추정하십시오(약 $0.63$ 이 나와야 합니다). Fréchet 거리가 0이라는 사실은 무엇을 보증하며 무엇은 보증하지 못합니까?
    :exlabel:`ex_mdl-test-functions-transport-w2-gaussians`
 
 <!--en:f58c2eb6-->
-1. [code] **엔트로피 수송과 Sinkhorn 발산.** ●● 여섯 점 예제의 수송 선형 계획을 독립 계획으로부터의 발산으로 정칙화합시다:
+1. [code] **엔트로피 수송과 Sinkhorn 발산**. ●● 여섯 점 예제의 수송 선형 계획을 독립 계획으로부터의 발산으로 정칙화하십시오:
 
    $$
    \textrm{OT}_\varepsilon(P, Q) = \min_{\gamma}\, \sum_{i, j} \gamma_{ij} C_{ij}
@@ -269,14 +266,14 @@ MMD와 $W_1$ 은 앞서 세운 두 요구 조건을 정확히 반씩 나누어 �
     1. 그러한 모든 계획에 대해($H$ 는 엔트로피) $D_{\textrm{KL}}(\gamma \,\|\, p\, q^\top) = -H(\gamma) + H(P) + H(Q)$ 여서 `sinkhorn`이 최소화점을 반환함을 보이십시오. $\varepsilon \to \infty$ 일 때 $\textrm{OT}_\varepsilon(P, Q) \to \sum_{i, j} p_i q_j C_{ij}$ 이고, $P$ 가 점질량이 아닌 한 모든 $\varepsilon > 0$ 에서 $\textrm{OT}_\varepsilon(P, P) > 0$ 임을 보이십시오. $C_{ij} = |x_i - x_j|$ 일 때 극한 $\sum_{i, j} p_i q_j C_{ij}$ 를 최소화하는 원자 위의 분포 $P$ 들이 모든 질량을 $Q$ 의 중앙값(`q_w`에서는 원자 $3$ 과 $4$)에 몰아넣음을 보이십시오. 큰 $\varepsilon$ 으로 $\textrm{OT}_\varepsilon$ 위에서 학습한 모델은 무엇을 배우게 됩니까?
     1. Sinkhorn 발산 $S_\varepsilon(P, Q) = \textrm{OT}_\varepsilon(P, Q)
        - \tfrac{1}{2} \textrm{OT}_\varepsilon(P, P)
-       - \tfrac{1}{2} \textrm{OT}_\varepsilon(Q, Q)$ 는 이 편향을 제거합니다 :cite:`Genevay.Peyre.Cuturi.2018,Feydy.Sejourne.Vialard.ea.2019`. 절대 비용 `C`와 $\varepsilon \in \{10^{-3}, 10^{-2}, \ldots, 10^3\}$ 에서 `p_w`와 `q_w`에 대해 $S_\varepsilon(P, Q)$ 를 계산하십시오. $\varepsilon = 10^{-3}$ 에서는 $\mathbf{K}$ 의 성분이 언더플로되므로 `scipy.special.logsumexp`를 써서 $\log \mathbf{a}$ 와 $\log \mathbf{b}$ 위에서 Sinkhorn 갱신을 수행하십시오. $\varepsilon \to 0$ 일 때 $S_\varepsilon$ 이 $W_1$ 에 다가가고, $\varepsilon \to \infty$ 일 때는 커널 자리에 $-|x - y|$ 를 넣은 :eqref:`eq_mdl-mmd2` 식인 에너지 거리(energy distance) :cite:`Szekely.Rizzo.2013` $\mathcal{E}(P, Q) = 2\mathbb{E}|X - Y| - \mathbb{E}|X - X'| - \mathbb{E}|Y - Y'|$ 의 절반인 $\tfrac{1}{2} \mathcal{E}(P, Q)$ 에 다가감을 확인하고, (a)로부터 두 번째 극한을 유도하십시오.
+       - \tfrac{1}{2} \textrm{OT}_\varepsilon(Q, Q)$ 는 이 편향을 제거합니다 :cite:`Genevay.Peyre.Cuturi.2018,Feydy.Sejourne.Vialard.ea.2019`. 절대 비용 `C`와 $\varepsilon \in \{10^{-3}, 10^{-2}, \ldots, 10^3\}$ 에서 `p_w`와 `q_w`에 대해 $S_\varepsilon(P, Q)$ 를 계산하십시오. $\varepsilon = 10^{-3}$ 에서는 $\mathbf{K}$ 의 성분이 언더플로되므로 `scipy.special.logsumexp`를 써서 $\log \mathbf{a}$ 와 $\log \mathbf{b}$ 위에서 Sinkhorn 갱신을 수행하십시오. $\varepsilon \to 0$ 일 때 $S_\varepsilon$ 이 $W_1$ 에 다가가고, $\varepsilon \to \infty$ 일 때는 커널 자리에 $-|x - y|$ 를 넣은 :eqref:`eq_mdl-mmd2` 식인 에너지 거리 :cite:`Szekely.Rizzo.2013` $\mathcal{E}(P, Q) = 2\mathbb{E}|X - Y| - \mathbb{E}|X - X'| - \mathbb{E}|Y - Y'|$ 의 절반인 $\tfrac{1}{2} \mathcal{E}(P, Q)$ 에 다가감을 확인하고, (a)로부터 두 번째 극한을 유도하십시오.
    :exlabel:`ex_mdl-divergences-distances-sinkhorn-divergences`
 
 <!--en:5c27582e-->
-1. [code] **작은 $\varepsilon$ 에서의 Sinkhorn 반복.** ● 여섯 점 예제의 `sinkhorn`, `p_w`, `q_w`를 사용합시다.
-    1. *조기 종료.* 열합이 수렴하기 전에 루프가 끝나도록 제곱 비용 `C2`, $\varepsilon = 0.1$, `max_iters=5000`으로 `sinkhorn`을 호출하십시오. 반환된 비용이 최적치 $3.5$ 보다 낮게 나옵니다. 반환된 행렬의 열합에서 `q_w`를 뺀 값을 출력하십시오. 어느 도착지가 질량을 덜 받았으며 왜 그것이 비용을 낮춥니까? 행합이 `p_w`이고 열합이 `q_w`인 어떤 행렬도 왜 비용이 $3.5$ 보다 작을 수 없습니까?
-    1. *반복 횟수.* `C2`와 $\varepsilon \in \{2, 1, 0.5, 0.3, 0.2, 0.15, 0.1\}$ 에서 `sinkhorn`에 필요한 반복 횟수를 세어 $1/\varepsilon$ 에 대해 반복 횟수의 로그를 그리십시오. 작은 $\varepsilon$ 구간에서 점들은 어떤 형태의 성장을 보이며 $\varepsilon = 0.05$ 에서는 몇 회를 예측합니까?
-    1. *동률 해.* 절대 비용 `C` 아래에서는 질량을 오른쪽으로만 옮기는 모든 계획이 `p_w`와 `q_w`에 대해 최적입니다. `C`와 $\varepsilon = 0.1$ 및 $0.02$ 에서 `sinkhorn`을 실행하십시오. 몇 개의 경로가 질량을 나릅니까? 극한 계획이 $j \geq i$ 에서 $\gamma_{ij} = a_i b_j$ 이고 그 밖에는 $0$ 인 형태를 띰을 보이십시오. 계획들 위에서 정칙화 항은 엔트로피의 $-\varepsilon$ 배 더하기 상수입니다. 이 사실을 이용해 왜 극한 계획이 최적 계획들 가운데 엔트로피가 가장 큰 계획이 되는지 설명하십시오.
+1. [code] **작은 $\varepsilon$ 에서의 Sinkhorn 반복**. ● 여섯 점 예제의 `sinkhorn`, `p_w`, `q_w`를 사용하십시오.
+    1. *조기 종료*. 열합이 수렴하기 전에 루프가 끝나도록 제곱 비용 `C2`, $\varepsilon = 0.1$, `max_iters=5000`으로 `sinkhorn`을 호출하십시오. 반환된 비용이 최적치 $3.5$ 보다 낮게 나옵니다. 반환된 행렬의 열합에서 `q_w`를 뺀 값을 출력하십시오. 어느 도착지가 질량을 덜 받았으며 왜 그것이 비용을 낮춥니까? 행합이 `p_w`이고 열합이 `q_w`인 어떤 행렬도 왜 비용이 $3.5$ 보다 작을 수 없습니까?
+    1. *반복 횟수*. `C2`와 $\varepsilon \in \{2, 1, 0.5, 0.3, 0.2, 0.15, 0.1\}$ 에서 `sinkhorn`에 필요한 반복 횟수를 세어 $1/\varepsilon$ 에 대해 반복 횟수의 로그를 그리십시오. 작은 $\varepsilon$ 구간에서 점들은 어떤 형태의 성장을 보이며 $\varepsilon = 0.05$ 에서는 몇 회를 예측합니까?
+    1. *동률 해*. 절대 비용 `C` 아래에서는 질량을 오른쪽으로만 옮기는 모든 계획이 `p_w`와 `q_w`에 대해 최적입니다. `C`와 $\varepsilon = 0.1$ 및 $0.02$ 에서 `sinkhorn`을 실행하십시오. 몇 개의 경로가 질량을 나릅니까? 극한 계획이 $j \geq i$ 에서 $\gamma_{ij} = a_i b_j$ 이고 그 밖에는 $0$ 인 형태를 띰을 보이십시오. 계획들 위에서 정칙화 항은 엔트로피의 $-\varepsilon$ 배 더하기 상수입니다. 이 사실을 이용해 왜 극한 계획이 최적 계획들 가운데 엔트로피가 가장 큰 계획이 되는지 설명하십시오.
    :exlabel:`ex_mdl-test-functions-transport-sinkhorn-iterations`
 
 <!--en:2270e891-->
@@ -292,13 +289,13 @@ MMD와 $W_1$ 은 앞서 세운 두 요구 조건을 정확히 반씩 나누어 �
 [동기: 평행이동 가우스 진단]{.kicker}
 
 <!--en:1e24d024-->
-표준 편차 $d = 8$ 배만큼 떨어진 겹치는 두 평행이동 가우스 분포 $P = \mathcal{N}(0, 1)$ 과 $Q = \mathcal{N}(d, 1)$ 을 비교해 봅시다:
+표준 편차 $d = 8$ 배만큼 떨어진 겹치는 두 평행이동 가우스 분포 $P = \mathcal{N}(0, 1)$ 과 $Q = \mathcal{N}(d, 1)$ 을 비교해 보자:
 
 <!--en:15d54190-->
-- **매끄러운 꼬리도 JS, TV, 국소 MMD를 구하지 못함:** $d = 8$ 에 이르면 $\textrm{JS} \approx \log 2$ 와 $\textrm{TV} \approx 1$ 이 포화되어 $\partial\textrm{JS}/\partial d$, $\partial\textrm{TV}/\partial d$, $\partial\textrm{MMD}^2/\partial d$ ($\ell = 1$) 모두 $\sim 10^{-4}$ 으로 무너집니다.
+- **매끄러운 꼬리도 JS, TV, 국소 MMD를 구하지 못함**: $d = 8$ 에 이르면 $\textrm{JS} \approx \log 2$ 와 $\textrm{TV} \approx 1$ 이 포화되어 $\partial\textrm{JS}/\partial d$, $\partial\textrm{TV}/\partial d$, $\partial\textrm{MMD}^2/\partial d$ ($\ell = 1$) 모두 $\sim 10^{-4}$ 으로 무너진다.
 
 <!--en:f37a2010-->
-- **일정한 기울기를 유지하는 Wasserstein-1 ($W_1$):** 명시적 모델 밀도 $q(x)$ 없이도 모든 거리 $d$ 에서 단위 기울기 $\partial W_1/\partial d = 1.00$ 을 유지합니다.
+- **일정한 기울기를 유지하는 Wasserstein-1 ($W_1$)**: 명시적 모델 밀도 $q(x)$ 없이도 모든 거리 $d$ 에서 단위 기울기 $\partial W_1/\partial d = 1.00$ 을 유지한다.
 
 <!--en:7cc6d33f-->
 ::: {.slide title="간격 d에서의 함숫값과 그레이디언트 평가"}
@@ -307,7 +304,7 @@ MMD와 $W_1$ 은 앞서 세운 두 요구 조건을 정확히 반씩 나누어 �
 [평행이동 가우스 위의 다섯 가지 비교]{.kicker}
 
 <!--en:d095fa0e-->
-다섯 비교 척도와 $d$ 에 대한 중심 차분 도함수를 계산하면 유계 비율과 국소 커널이 멀리 있는 데이터를 얼마나 빨리 놓치는지 드러납니다:
+다섯 비교 척도와 $d$ 에 대한 중심 차분 도함수를 계산하면 유계 비율과 국소 커널이 멀리 있는 데이터를 얼마나 빨리 놓치는지 드러난다:
 
 <!--en:3fd810ca-->
 ::: {.slide title="적분 확률 거리: 감사관 위원회"}
@@ -316,10 +313,10 @@ MMD와 $W_1$ 은 앞서 세운 두 요구 조건을 정확히 반씩 나누어 �
 [검정 함수 비교의 통합]{.kicker}
 
 <!--en:54c2f5b1-->
-**적분 확률 거리**(IPM)는 대칭 검정 함수('감사관') 모임 $\mathcal{G}$ 에 속한 $g$ 들을 통해 $P$ 와 $Q$ 를 비교합니다:
+**적분 확률 거리**(IPM)는 대칭 검정 함수('감사관') 모임 $\mathcal{G}$ 에 속한 $g$ 들을 통해 $P$ 와 $Q$ 를 비교한다:
 
 <!--en:8aa71ed8-->
-- **세 가지 $\mathcal{G}$ 선택:** 유계 $|g| \le \tfrac12$ 은 **TV**, RKHS 단위 공 $\|\mathbf{w}\|_2 \le 1$ 은 **MMD**(닫힌 형태), 1-립시츠 $\textrm{Lip}_1$ 은 **Wasserstein $W_1$**(WGAN)을 줍니다.
+- **세 가지 $\mathcal{G}$ 선택**: 유계 $|g| \le \tfrac12$ 은 **TV**, RKHS 단위 공 $\|\mathbf{w}\|_2 \le 1$ 은 **MMD**(닫힌 형태), 1-립시츠 $\textrm{Lip}_1$ 은 **Wasserstein $W_1$**(WGAN)을 준다.
 
 <!--en:fea7bb8d-->
 ::: {.slide title="검정 함수족 G에 걸리는 두 가지 상충 조건"}
@@ -328,25 +325,25 @@ MMD와 $W_1$ 은 앞서 세운 두 요구 조건을 정확히 반씩 나누어 �
 [표본 효율성 대 원거리 그레이디언트]{.kicker}
 
 <!--en:4800670c-->
-- **실패 1 (지나치게 풍부하고 뾰족한 $\mathcal{G}$):** $|g(x)| \le \tfrac12$ 에서는 $\mathcal{N}(0, 1)$ 에서 뽑은 두 독립 $N$-표본이 거의 확실히 겹치지 않으므로 $g(x) = \mathbf{1}_{x \in \{X_i\}} - \tfrac12$ 을 택하면 $P = Q$ 일 때도 경험적 $\textrm{TV}(\hat{P}_N, \hat{Q}_N) = 1.00$ 이 됩니다.
+- **실패 1 (지나치게 풍부하고 뾰족한 $\mathcal{G}$)**: $|g(x)| \le \tfrac12$ 에서는 $\mathcal{N}(0, 1)$ 에서 뽑은 두 독립 $N$-표본이 거의 확실히 겹치지 않으므로 $g(x) = \mathbf{1}_{x \in \{X_i\}} - \tfrac12$ 을 택하면 $P = Q$ 일 때도 경험적 $\textrm{TV}(\hat{P}_N, \hat{Q}_N) = 1.00$ 이 된다.
 
 <!--en:fc941298-->
-- **실패 2 (높이가 유계인 $\mathcal{G}$):** $|g(x)| \le M$ 인 모든 함수족은 격차가 $2M$ 으로 제한되어 먼 모드에서 그레이디언트 0으로 포화됩니다.
+- **실패 2 (높이가 유계인 $\mathcal{G}$)**: $|g(x)| \le M$ 인 모든 함수족은 격차가 $2M$ 으로 제한되어 먼 모드에서 그레이디언트 0으로 포화된다.
 
 <!--en:e2ae02c7-->
-- **1-립시츠 해법:** 기울기 제약 $|\nabla g| \le 1$ 은 개별 표본 암기를 막으면서도 거리 $d$ 에 따라 선형으로 자랍니다.
+- **1-립시츠 해법**: 기울기 제약 $|\nabla g| \le 1$ 은 개별 표본 암기를 막으면서도 거리 $d$ 에 따라 선형으로 자란다.
 
 <!--en:201f6d01-->
-::: {.slide title="선형 및 이차 특성에서 평균 사상으로"}
+::: {.slide title="선형 및 이차 특성에서 평균 맵으로"}
 
 <!--en:311653e3-->
 [최대 평균 불일치 구축]{.kicker}
 
 <!--en:688c35cf-->
-특성 사상 $\boldsymbol{\varphi}(x)$ 와 평균 임베딩 $\mathbf{m}_P = \mathbb{E}_{x \sim P}[\boldsymbol{\varphi}(x)]$ 를 쓰면 코시–슈바르츠 부등식이 $\|\mathbf{w}\|_2 \le 1$ 위의 상한을 해석적으로 풀어 줍니다:
+특성 맵 $\boldsymbol{\varphi}(x)$ 와 평균 임베딩 $\mathbf{m}_P = \mathbb{E}_{x \sim P}[\boldsymbol{\varphi}(x)]$ 를 쓰면 코시–슈바르츠 부등식이 $\|\mathbf{w}\|_2 \le 1$ 위의 상한을 해석적으로 풀어 준다:
 
 <!--en:ad70793a-->
-- **특성의 풍부함:** 선형 $\varphi(x) = x$ 는 $\mathcal{N}(0,1)$ 대 $\mathcal{N}(0,4)$ 의 분산 차이에 눈이 멀지만 $\boldsymbol{\varphi}(x) = (x, x^2)$ 은 이를 분리하며($\|\mathbf{m}_P - \mathbf{m}_Q\|_2 = 3$), 특성적 RBF 커널은 모든 차수의 적률 $j = 0, \ldots, \infty$ 를 임베딩합니다.
+- **특성의 풍부함**: 선형 $\varphi(x) = x$ 는 $\mathcal{N}(0,1)$ 대 $\mathcal{N}(0,4)$ 의 분산 차이에 눈이 멀지만 $\boldsymbol{\varphi}(x) = (x, x^2)$ 은 이를 분리하며($\|\mathbf{m}_P - \mathbf{m}_Q\|_2 = 3$), 특성적 RBF 커널은 모든 차수의 적률 $j = 0, \ldots, \infty$ 를 임베딩한다.
 
 <!--en:8764f183-->
 ::: {.slide title="상한 기호를 제거하는 커널 트릭"}
@@ -355,10 +352,10 @@ MMD와 $W_1$ 은 앞서 세운 두 요구 조건을 정확히 반씩 나누어 �
 [닫힌 형태 쌍별 기댓값]{.kicker}
 
 <!--en:06acf4a4-->
-$k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x') \rangle$ 을 이용해 $\|\mathbf{m}_P - \mathbf{m}_Q\|_2^2$ 을 전개하면 세 개의 쌍별 커널 기댓값을 얻습니다:
+$k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x') \rangle$ 을 이용해 $\|\mathbf{m}_P - \mathbf{m}_Q\|_2^2$ 을 전개하면 세 개의 쌍별 커널 기댓값을 얻는다:
 
 <!--en:51730f41-->
-- **크리틱 학습 불필요:** 집단 내 유사도의 합에서 교차 유사도의 두 배를 빼면(특성적 커널에 대해) $P = Q$ 일 때 그리고 그때만 $0$ 으로 상쇄됩니다.
+- **크리틱 학습 불필요**: 집단 내 유사도의 합에서 교차 유사도의 두 배를 빼면(특성적 커널에 대해) $P = Q$ 일 때 그리고 그때만 $0$ 으로 상쇄된다.
 
 <!--en:f9e0cfdc-->
 ::: {.slide title="특성적 커널과 닫힌 형태 RBF MMD"}
@@ -367,18 +364,18 @@ $k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x') \rangle$ �
 [무한 차원 특성 공간]{.kicker}
 
 <!--en:7fe823e5-->
-유한 차수 다항 커널($k(x, x') = xx' + x^2 x'^2$ 등)은 고차 적률을 보지 못합니다. 길이 스케일 $\ell > 0$ 인 **RBF(가우스) 커널** $k(x, x') = \exp\!\big(-\frac{\|x - x'\|^2}{2\ell^2}\big)$ 을 택하면 모든 적률을 동시에 비교합니다:
+유한 차수 다항 커널($k(x, x') = xx' + x^2 x'^2$ 등)은 고차 적률을 보지 못한다. 길이 스케일 $\ell > 0$ 인 **RBF(가우스) 커널** $k(x, x') = \exp\!\big(-\frac{\|x - x'\|^2}{2\ell^2}\big)$ 을 택하면 모든 적률을 동시에 비교한다:
 
 <!--en:4e145042-->
-- **무한 특성 전개:** $e^{-(x-x')^2/(2\ell^2)} = e^{-x^2/(2\ell^2)}e^{-x'^2/(2\ell^2)}\sum_{j=0}^\infty \frac{(xx'/\ell^2)^j}{j!}$ 로 인수분해하면 무한히 많은 감쇠 단항식 특성 $\varphi_j(x) = \frac{x^j}{\ell^j\sqrt{j!}}e^{-x^2/(2\ell^2)}$ 에 걸친 내적이 됩니다.
+- **무한 특성 전개**: $e^{-(x-x')^2/(2\ell^2)} = e^{-x^2/(2\ell^2)}e^{-x'^2/(2\ell^2)}\sum_{j=0}^\infty \frac{(xx'/\ell^2)^j}{j!}$ 로 인수분해하면 무한히 많은 감쇠 단항식 특성 $\varphi_j(x) = \frac{x^j}{\ell^j\sqrt{j!}}e^{-x^2/(2\ell^2)}$ 에 걸친 내적이 된다.
 
 <!--en:8a11cc3e-->
-- **특성적 성질:** 이 특성들이 모든 분포를 분리하므로 $\textrm{MMD}(P, Q) = 0 \iff P = Q$ 가 성립하여 RBF-MMD는 확률 분포 위의 진정한 거리가 됩니다(Gretton et al., 2012).
+- **특성적 성질**: 이 특성들이 모든 분포를 분리하므로 $\textrm{MMD}(P, Q) = 0 \iff P = Q$ 가 성립하여 RBF-MMD는 확률 분포 위의 진정한 거리가 된다(Gretton et al., 2012).
 
 <!--en:a6da5bbc-->
-- **가우스 분포 위의 닫힌 형태 ($\ell = 1$):** $Z \sim \mathcal{N}(\mu, s^2)$ 에 대한 $\mathbb{E}[e^{-Z^2/(2\ell^2)}] = (1 + s^2/\ell^2)^{-1/2}e^{-\mu^2/(2(\ell^2+s^2))}$ 을 쓰면:
-  - $\mathcal{N}(0, 1)$ 대 $\mathcal{N}(0, 4)$ 에서는 $x - x' \sim \mathcal{N}(0, 2)$, $y - y' \sim \mathcal{N}(0, 8)$, $x - y \sim \mathcal{N}(0, 5)$ 이므로 $\textrm{MMD}^2 = \frac{1}{\sqrt{3}} + \frac{1}{\sqrt{9}} - \frac{2}{\sqrt{6}} \approx 0.0942$ 입니다.
-  - 평행이동 가우스 $\mathcal{N}(0, 1)$ 대 $\mathcal{N}(d, 1)$ 에서는 $\textrm{MMD}^2 = \frac{2}{\sqrt{3}}(1 - e^{-d^2/6})$ 이 되어 $d \gg \ell$ 에서 포화됩니다.
+- **가우스 분포 위의 닫힌 형태 ($\ell = 1$)**: $Z \sim \mathcal{N}(\mu, s^2)$ 에 대한 $\mathbb{E}[e^{-Z^2/(2\ell^2)}] = (1 + s^2/\ell^2)^{-1/2}e^{-\mu^2/(2(\ell^2+s^2))}$ 을 쓰면:
+  - $\mathcal{N}(0, 1)$ 대 $\mathcal{N}(0, 4)$ 에서는 $x - x' \sim \mathcal{N}(0, 2)$, $y - y' \sim \mathcal{N}(0, 8)$, $x - y \sim \mathcal{N}(0, 5)$ 이므로 $\textrm{MMD}^2 = \frac{1}{\sqrt{3}} + \frac{1}{\sqrt{9}} - \frac{2}{\sqrt{6}} \approx 0.0942$ 이다.
+  - 평행이동 가우스 $\mathcal{N}(0, 1)$ 대 $\mathcal{N}(d, 1)$ 에서는 $\textrm{MMD}^2 = \frac{2}{\sqrt{3}}(1 - e^{-d^2/6})$ 이 되어 $d \gg \ell$ 에서 포화된다.
 
 <!--en:82330c4f-->
 ::: {.slide title="표본으로부터의 불편 U-통계량 추정"}
@@ -387,7 +384,7 @@ $k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x') \rangle$ �
 [크리틱 없는 이표본 검정]{.kicker}
 
 <!--en:55ce74ed-->
-유한 표본 $\{x_i\}_{i=1}^n \sim P$ 와 $\{y_j\}_{j=1}^m \sim Q$ 가 주어졌을 때 대각선 자기 쌍($i = j$, 집단 내 유사도를 $k(x_i, x_i)/n = 1/n$ 만큼 위쪽으로 편향시킴)을 제외하면 불편 U-통계량 추정량을 얻습니다:
+유한 표본 $\{x_i\}_{i=1}^n \sim P$ 와 $\{y_j\}_{j=1}^m \sim Q$ 가 주어졌을 때 대각선 자기 쌍($i = j$, 집단 내 유사도를 $k(x_i, x_i)/n = 1/n$ 만큼 위쪽으로 편향시킴)을 제외하면 불편 U-통계량 추정량을 얻는다:
 
 <!--en:4bf38f5e-->
 ::: {.slide title="증인 함수와 꼬리 그레이디언트 소실"}
@@ -396,17 +393,17 @@ $k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x') \rangle$ �
 [고정 대역폭 MMD가 근시안적인 이유]{.kicker}
 
 <!--en:6ce68d3e-->
-$\textrm{MMD}(P, Q)$ 에서 어떤 검정 함수 $g^\star \in \mathcal{G}$ 가 최대 격차를 달성할까요?
+$\textrm{MMD}(P, Q)$ 에서 어떤 검정 함수 $g^\star \in \mathcal{G}$ 가 최대 격차를 달성할까?
 
 <!--en:575e5de5-->
-- **닫힌 형태 증인 함수:** 코시–슈바르츠 부등식에 의해 $\mathbf{w}^\star \propto \mathbf{m}_P - \mathbf{m}_Q$ 이므로 최적 감사관(**증인 함수**)은 다음과 같습니다:
+- **닫힌 형태 증인 함수**: 코시–슈바르츠 부등식에 의해 $\mathbf{w}^\star \propto \mathbf{m}_P - \mathbf{m}_Q$ 이므로 최적 감사관(**증인 함수**)은 다음과 같다:
   $$g^\star(x) \propto \mathbb{E}_{X \sim P}[k(x, X)] - \mathbb{E}_{Y \sim Q}[k(x, Y)]$$
 
 <!--en:2d769f81-->
-- **부호 교차:** $P$ 가 우세한 곳에서 양수, $Q$ 가 우세한 곳에서 음수입니다($\mathcal{N}(0, 1)$ 대 $\mathcal{N}(0.5, 1)$ 에서는 $x = 0.25$ 에서 $0$ 을 교차).
+- **부호 교차**: $P$ 가 우세한 곳에서 양수, $Q$ 가 우세한 곳에서 음수이다($\mathcal{N}(0, 1)$ 대 $\mathcal{N}(0.5, 1)$ 에서는 $x = 0.25$ 에서 $0$ 을 교차).
 
 <!--en:8f0d9442-->
-- **꼬리 그레이디언트 소실:** 생성자는 표본을 $\nabla g^\star(y)$ 오르막으로 밀어 올리지만, 길이 스케일 $\ell$ 몇 배 바깥 꼬리에서는 $g^\star(x)$ 가 $0$ 으로 평평해집니다.
+- **꼬리 그레이디언트 소실**: 생성자는 표본을 $\nabla g^\star(y)$ 오르막으로 밀어 올리지만, 길이 스케일 $\ell$ 몇 배 바깥 꼬리에서는 $g^\star(x)$ 가 $0$ 으로 평평해진다.
 
 <!--en:7edcacb1-->
 ::: {.slide title="최적 수송과 Wasserstein-1 거리"}
@@ -415,15 +412,15 @@ $\textrm{MMD}(P, Q)$ 에서 어떤 검정 함수 $g^\star \in \mathcal{G}$ 가 �
 [확률 질량의 이동]{.kicker}
 
 <!--en:95ddc565-->
-*모든* 거리 $d$ 에서 꾸준한 그레이디언트를 유지하려면 기저 공간의 바닥 거리 $\|x - y\|$ 를 반영해야 합니다. **수송 계획**(또는 *결합*) $\gamma \in \Pi(P, Q)$ 은 주변 분포가 $P$ 와 $Q$ 인 $(x, y)$ 위의 결합 분포입니다:
+*모든* 거리 $d$ 에서 꾸준한 그레이디언트를 유지하려면 기저 공간의 바닥 거리 $\|x - y\|$ 를 반영해야 한다. **수송 계획**(또는 *결합*) $\gamma \in \Pi(P, Q)$ 은 주변 분포가 $P$ 와 $Q$ 인 $(x, y)$ 위의 결합 분포이다:
 
 <!--en:87de636d-->
-- **물리적 의미 (Monge, 1781):** $\gamma(x, y)$ 는 출발지 $x$ 에서 구덩이 $y$ 로 옮기는 흙의 양을 지정하며, $W_1(P, Q)$ 는 $P$ 를 $Q$ 로 빚는 데 필요한 최소 총 **질량 $\times$ 거리** 일(work)입니다.
+- **물리적 의미(Monge, 1781)**: $\gamma(x, y)$ 는 출발지 $x$ 에서 구덩이 $y$ 로 옮기는 흙의 양을 지정하며, $W_1(P, Q)$ 는 $P$ 를 $Q$ 로 빚는 데 필요한 최소 총 **질량 $\times$ 거리** 일이다.
 
 <!--en:ada6153d-->
-- **모든 간격 $d$ 에서의 정확한 거리 복원:**
-  - **서로소 점질량 ($\delta_0$ 대 $\delta_d$):** 유일한 결합이 $(0, d)$ 에 모든 질량을 두므로 $W_1(\delta_0, \delta_d) = |d|$, 그레이디언트는 $\pm 1$ 입니다.
-  - **평행이동 가우스 ($\mathcal{N}(0, 1)$ 대 $\mathcal{N}(d, 1)$):** 평행이동 $y = x + d$ 의 비용이 $d$ 이고 젠센 부등식에 의해 $\mathbb{E}_\gamma|x - y| \ge |\mathbb{E}_P[X] - \mathbb{E}_Q[Y]| = |d|$ 이므로, 모든 $d > 0$ 에서 일정한 기울기 $1$ 을 갖는 $W_1 = |d|$ 가 됩니다.
+- **모든 간격 $d$ 에서의 정확한 거리 복원**:
+  - **서로소 점질량 ($\delta_0$ 대 $\delta_d$)**: 유일한 결합이 $(0, d)$ 에 모든 질량을 두므로 $W_1(\delta_0, \delta_d) = |d|$, 그레이디언트는 $\pm 1$ 이다.
+  - **평행이동 가우스 ($\mathcal{N}(0, 1)$ 대 $\mathcal{N}(d, 1)$)**: 평행이동 $y = x + d$ 의 비용이 $d$ 이고 젠센 부등식에 의해 $\mathbb{E}_\gamma|x - y| \ge |\mathbb{E}_P[X] - \mathbb{E}_Q[Y]| = |d|$ 이므로, 모든 $d > 0$ 에서 일정한 기울기 $1$ 을 갖는 $W_1 = |d|$ 가 된다.
 
 <!--en:f7f276e8-->
 ::: {.slide title="수송 계획과 1차원 CDF 넓이 시각화"}
@@ -432,7 +429,7 @@ $\textrm{MMD}(P, Q)$ 에서 어떤 검정 함수 $g^\star \in \mathcal{G}$ 가 �
 [몽주–칸토로비치 기하학]{.kicker}
 
 <!--en:80e7dc69-->
-실수 직선 위에서 원자 $\{0, 1, 2, 3, 4, 5\}$ 위의 왼쪽 편중 분포 $P$ 를 오른쪽 편중 분포 $Q$ 로 빚으려면 세로 격차 $|F_P(t) - F_Q(t)|$ 들의 합이 $W_1 = 1.7$ 이 되도록 구간들을 가로질러 질량을 옮겨야 합니다:
+실수 직선 위에서 원자 $\{0, 1, 2, 3, 4, 5\}$ 위의 왼쪽 편중 분포 $P$ 를 오른쪽 편중 분포 $Q$ 로 빚으려면 세로 격차 $|F_P(t) - F_Q(t)|$ 들의 합이 $W_1 = 1.7$ 이 되도록 구간들을 가로질러 질량을 옮겨야 한다:
 
 <!--en:b1d55e7c-->
 ::: {.slide title="Kantorovich–Rubinstein 쌍대성: 1-립시츠 크리틱"}
@@ -441,10 +438,10 @@ $\textrm{MMD}(P, Q)$ 에서 어떤 검정 함수 $g^\star \in \mathcal{G}$ 가 �
 [원문제 선형 계획에서 쌍대 IPM으로]{.kicker}
 
 <!--en:dec3ead4-->
-선형 계획 강쌍대성은 결합 $\gamma \in \Pi(P, Q)$ 에 대한 원문제 최적 수송 하한(infimum)을 **1-립시츠 크리틱**에 대한 쌍대 IPM 상한(supremum)으로 바꾸어 줍니다:
+선형 계획 강쌍대성은 결합 $\gamma \in \Pi(P, Q)$ 에 대한 원문제 최적 수송 하한을 **1-립시츠 크리틱**에 대한 쌍대 IPM 상한으로 바꾸어 준다:
 
 <!--en:eaabee37-->
-- **한 줄 약쌍대성:** $\|g\|_{\textrm{Lip}} \le 1$ 이면 점별로 $g(x) - g(y) \le \|x - y\|$ 이므로 $\mathbb{E}_\gamma$ 를 취하면 $\mathbb{E}_P[g] - \mathbb{E}_Q[g] \le \mathbb{E}_\gamma[\|x - y\|]$ 입니다.
+- **한 줄 약쌍대성**: $\|g\|_{\textrm{Lip}} \le 1$ 이면 점별로 $g(x) - g(y) \le \|x - y\|$ 이므로 $\mathbb{E}_\gamma$ 를 취하면 $\mathbb{E}_P[g] - \mathbb{E}_Q[g] \le \mathbb{E}_\gamma[\|x - y\|]$ 이다.
 
 <!--en:1b677f5b-->
 ::: {.slide title="1차원 최적 수송의 정확 해: 두 CDF 사이의 넓이"}
@@ -453,16 +450,16 @@ $\textrm{MMD}(P, Q)$ 에서 어떤 검정 함수 $g^\star \in \mathcal{G}$ 가 �
 [실수 직선 위의 4단계 증명]{.kicker}
 
 <!--en:905d3628-->
-1차원에서는 Kantorovich–Rubinstein 쌍대성과 원문제 최적 수송이 모두 누적 분포 함수 $F_P(t) = \Pr(X \le t)$ 와 $F_Q(t) = \Pr(Y \le t)$ 사이의 넓이로 귀결됩니다:
+1차원에서는 Kantorovich–Rubinstein 쌍대성과 원문제 최적 수송이 모두 누적 분포 함수 $F_P(t) = \Pr(X \le t)$ 와 $F_Q(t) = \Pr(Y \le t)$ 사이의 넓이로 귀결된다:
 
 <!--en:097ceeb6-->
-- **1단계 (모든 계획에 대한 하한):** $|X - Y| = \int \mathbf{1}(t \text{ between } X \text{ and } Y)\,dt$ 로 쓰고 $\mathbb{E}_\gamma$ 를 취하면 $t$ 를 가로지르는 순 질량이 최소 $|\gamma(X \le t < Y) - \gamma(Y \le t < X)| = |F_P(t) - F_Q(t)|$ 임을 알 수 있습니다.
+- **1단계 (모든 계획에 대한 하한)**: $|X - Y| = \int \mathbf{1}(t \text{ between } X \text{ and } Y)\,dt$ 로 쓰고 $\mathbb{E}_\gamma$ 를 취하면 $t$ 를 가로지르는 순 질량이 최소 $|\gamma(X \le t < Y) - \gamma(Y \le t < X)| = |F_P(t) - F_Q(t)|$ 임을 알 수 있다.
 
 <!--en:82c6ada4-->
-- **2단계 (단조 분위수 결합이 넓이를 달성):** $U \sim \mathrm{Unif}(0, 1)$ 에 대해 분위수 $X = F_P^{-1}(U)$, $Y = F_Q^{-1}(U)$ 를 짝지으면 $X$ 와 $Y$ 가 어떤 $t$ 에서도 반대 방향으로 질량을 동시에 보내지 않으므로 비용이 정확히 $\int |F_P(t) - F_Q(t)|\,dt$ 가 됩니다.
+- **2단계 (단조 분위수 결합이 넓이를 달성)**: $U \sim \mathrm{Unif}(0, 1)$ 에 대해 분위수 $X = F_P^{-1}(U)$, $Y = F_Q^{-1}(U)$ 를 짝지으면 $X$ 와 $Y$ 가 어떤 $t$ 에서도 반대 방향으로 질량을 동시에 보내지 않으므로 비용이 정확히 $\int |F_P(t) - F_Q(t)|\,dt$ 가 된다.
 
 <!--en:472e7d9a-->
-- **3 & 4단계 (최적 1-립시츠 쌍대 크리틱):** 푸비니 정리에 의해 $\mathbb{E}_P[g] - \mathbb{E}_Q[g] = \int_{-\infty}^\infty g'(t)(F_Q(t) - F_P(t))\,dt$ 이며, 기울기 $g'(t) = \textrm{sign}(F_Q(t) - F_P(t)) \in \{\pm 1\}$ 에서 $\int |F_P(t) - F_Q(t)|\,dt$ 를 달성합니다. $\blacksquare$
+- **3 & 4단계 (최적 1-립시츠 쌍대 크리틱)**: 푸비니 정리에 의해 $\mathbb{E}_P[g] - \mathbb{E}_Q[g] = \int_{-\infty}^\infty g'(t)(F_Q(t) - F_P(t))\,dt$ 이며, 기울기 $g'(t) = \textrm{sign}(F_Q(t) - F_P(t)) \in \{\pm 1\}$ 에서 $\int |F_P(t) - F_Q(t)|\,dt$ 를 달성한다. $\blacksquare$
 
 <!--en:fd129a4b-->
 ::: {.slide title="1차원 수송 검증: CDF 넓이 대 36변수 선형 계획"}
@@ -471,7 +468,7 @@ $\textrm{MMD}(P, Q)$ 에서 어떤 검정 함수 $g^\star \in \mathcal{G}$ 가 �
 [여섯 점 풀이 예제]{.kicker}
 
 <!--en:63f816d6-->
-6점 벤치마크에서 다섯 CDF 격차의 합($0.25 + 0.35 + 0.50 + 0.35 + 0.25 = 1.7$), 36변수 선형 계획 해, 단조 분위수 결합 평가 모두 똑같이 $W_1 = 1.7000$ 을 반환합니다:
+6점 벤치마크에서 다섯 CDF 격차의 합($0.25 + 0.35 + 0.50 + 0.35 + 0.25 = 1.7$), 36변수 선형 계획 해, 단조 분위수 결합 평가 모두 똑같이 $W_1 = 1.7000$ 을 반환한다:
 
 <!--en:3d182dad-->
 ::: {.slide title="제곱 비용 W₂와 Fréchet Inception 거리"}
@@ -480,13 +477,13 @@ $\textrm{MMD}(P, Q)$ 에서 어떤 검정 함수 $g^\star \in \mathcal{G}$ 가 �
 [강볼록성과 가우스 닫힌 형태]{.kicker}
 
 <!--en:3d3fb126-->
-$|x - y|$ 를 제곱 거리 $\|x - y\|^2$ 으로 바꾸면 **Wasserstein-2**($W_2$)가 정의됩니다:
+$|x - y|$ 를 제곱 거리 $\|x - y\|^2$ 으로 바꾸면 **Wasserstein-2**($W_2$)가 정의된다:
 
 <!--en:f60054eb-->
-- **엄밀한 1차원 교차 해소:** $x < x'$ 이고 $y < y'$ 일 때 교차를 풀면 $2(x' - x)(y' - y) > 0$ 만큼 절약되므로 단조 분위수 결합이 유일한 최적해가 됩니다.
+- **엄밀한 1차원 교차 해소**: $x < x'$ 이고 $y < y'$ 일 때 교차를 풀면 $2(x' - x)(y' - y) > 0$ 만큼 절약되므로 단조 분위수 결합이 유일한 최적해가 된다.
 
 <!--en:61f99f2c-->
-- **Fréchet Inception 거리 (FID):** 다변량 가우스 $W_2^2$ 으로 특성 공간에서 이미지 생성기를 평가합니다.
+- **Fréchet Inception 거리(FID)**: 다변량 가우스 $W_2^2$ 으로 특성 공간에서 이미지 생성기를 평가한다.
 
 <!--en:d85e368b-->
 ::: {.slide title="엔트로피 정칙화와 깁스 커널"}
@@ -495,14 +492,14 @@ $|x - y|$ 를 제곱 거리 $\|x - y\|^2$ 으로 바꾸면 **Wasserstein-2**($W_
 [빠르고 미분 가능한 수송]{.kicker}
 
 <!--en:e49297bd-->
-차원 $n \ge 2$ 에서는 1차원 CDF 공식이 없고 $N^2$ 변수 선형 계획 풀이에 $\mathcal{O}(N^3 \log N)$ 이 듭니다. **엔트로피 최적 수송**(Cuturi, 2013)은 매끄러운 계획을 유도하기 위해 강도 $\varepsilon > 0$ 의 엔트로피 페널티를 더합니다:
+차원 $n \ge 2$ 에서는 1차원 CDF 공식이 없고 $N^2$ 변수 선형 계획 풀이에 $\mathcal{O}(N^3 \log N)$ 이 든다. **엔트로피 최적 수송**(Cuturi, 2013)은 매끄러운 계획을 유도하기 위해 강도 $\varepsilon > 0$ 의 엔트로피 페널티를 더한다:
 
 <!--en:e2711366-->
-- **라그랑주 대각 스케일링 해:** 행합 $\sum_j \gamma_{ij} = p_i$ 에 승수 $\xi_i$, 열합 $\sum_i \gamma_{ij} = q_j$ 에 승수 $\zeta_j$ 를 도입해 $\frac{\partial \mathcal{L}}{\partial \gamma_{ij}} = C_{ij} + \varepsilon \log \gamma_{ij} - \xi_i - \zeta_j = 0$ 으로 놓으면:
+- **라그랑주 대각 스케일링 해**: 행합 $\sum_j \gamma_{ij} = p_i$ 에 승수 $\xi_i$, 열합 $\sum_i \gamma_{ij} = q_j$ 에 승수 $\zeta_j$ 를 도입해 $\frac{\partial \mathcal{L}}{\partial \gamma_{ij}} = C_{ij} + \varepsilon \log \gamma_{ij} - \xi_i - \zeta_j = 0$ 으로 놓으면:
   $$\gamma_{ij} = e^{\xi_i/\varepsilon} e^{-C_{ij}/\varepsilon} e^{\zeta_j/\varepsilon} \iff \boldsymbol{\gamma}_\varepsilon = \textrm{diag}(\mathbf{a})\,\mathbf{K}\,\textrm{diag}(\mathbf{b}), \qquad K_{ij} = e^{-C_{ij}/\varepsilon}$$
 
 <!--en:f571ab7c-->
-- 최적 정칙화 결합은 단순히 원소별 **깁스 커널** $\mathbf{K} = e^{-\mathbf{C}/\varepsilon}$ 에 양수 행·열 벡터 $\mathbf{a}, \mathbf{b} > \mathbf{0}$ 를 곱해 스케일링한 행렬입니다.
+- 최적 정칙화 결합은 단순히 원소별 **깁스 커널** $\mathbf{K} = e^{-\mathbf{C}/\varepsilon}$ 에 양수 행·열 벡터 $\mathbf{a}, \mathbf{b} > \mathbf{0}$ 를 곱해 스케일링한 행렬이다.
 
 <!--en:6c6b1d37-->
 ::: {.slide title="Sinkhorn 행렬 스케일링과 ε 트레이드오프"}
@@ -511,13 +508,13 @@ $|x - y|$ 를 제곱 거리 $\|x - y\|^2$ 으로 바꾸면 **Wasserstein-2**($W_
 [교대 주변 분포 사영]{.kicker}
 
 <!--en:4e8d1f1f-->
-$\boldsymbol{\gamma}_\varepsilon = \textrm{diag}(\mathbf{a})\mathbf{K}\textrm{diag}(\mathbf{b})$ 에 $\boldsymbol{\gamma}_\varepsilon^\top\mathbf{1} = \mathbf{q}$ 와 $\boldsymbol{\gamma}_\varepsilon\mathbf{1} = \mathbf{p}$ 를 강제하기 위해 **Sinkhorn–Knopp**은 두 번의 $\mathcal{O}(N^2)$ 행렬-벡터 나눗셈을 번갈아 수행합니다:
+$\boldsymbol{\gamma}_\varepsilon = \textrm{diag}(\mathbf{a})\mathbf{K}\textrm{diag}(\mathbf{b})$ 에 $\boldsymbol{\gamma}_\varepsilon^\top\mathbf{1} = \mathbf{q}$ 와 $\boldsymbol{\gamma}_\varepsilon\mathbf{1} = \mathbf{p}$ 를 강제하기 위해 **Sinkhorn–Knopp**은 두 번의 $\mathcal{O}(N^2)$ 행렬-벡터 나눗셈을 번갈아 수행한다:
 
 <!--en:f6de1946-->
-- **GPU에서의 미분 가능성:** 펼쳐진 Sinkhorn 스텝들을 통과해 그레이디언트가 직접 역전파됩니다.
+- **GPU에서의 미분 가능성**: 펼쳐진 Sinkhorn 스텝들을 통과해 그레이디언트가 직접 역전파된다.
 
 <!--en:069fc4fc-->
-- **$\varepsilon$ 트레이드오프:** 큰 $\varepsilon$ 은 빠르게 수렴하지만 $\boldsymbol{\gamma}_\varepsilon$ 를 흐릿하게 만들고, 작은 $\varepsilon \to 0$ 은 정확한 선형 계획 해를 복원하지만 반복 횟수가 급증합니다($\varepsilon = 0.5$ 에서 $0.1$ 로 줄 때 $800\times$ 초과 증가).
+- **$\varepsilon$ 트레이드오프**: 큰 $\varepsilon$ 은 빠르게 수렴하지만 $\boldsymbol{\gamma}_\varepsilon$ 를 흐릿하게 만들고, 작은 $\varepsilon \to 0$ 은 정확한 선형 계획 해를 복원하지만 반복 횟수가 급증한다($\varepsilon = 0.5$ 에서 $0.1$ 로 줄 때 $800\times$ 초과 증가).
 
 <!--en:a74f6faa-->
 ::: {.slide title="6점 격자에서 ε에 따른 Sinkhorn 수렴"}
@@ -526,7 +523,7 @@ $\boldsymbol{\gamma}_\varepsilon = \textrm{diag}(\mathbf{a})\mathbf{K}\textrm{di
 [선명도 대 반복 예산]{.kicker}
 
 <!--en:944cae14-->
-제곱 비용 $C_{ij} = (x_i - x_j)^2$($10$ 개 단조 경로에 걸쳐 $W_2^2 = 3.50000$)에서 $\varepsilon$ 을 $2.0$ 에서 $0.1$ 로 낮추면 히트맵이 정확한 계단 모양으로 선명해지는 대신 반복 횟수가 $50$ 회에서 $\sim 150{,}000$ 회로 늘어납니다:
+제곱 비용 $C_{ij} = (x_i - x_j)^2$($10$ 개 단조 경로에 걸쳐 $W_2^2 = 3.50000$)에서 $\varepsilon$ 을 $2.0$ 에서 $0.1$ 로 낮추면 히트맵이 정확한 계단 모양으로 선명해지는 대신 반복 횟수가 $50$ 회에서 $\sim 150{,}000$ 회로 늘어난다:
 
 <!--en:71d18e80-->
 ::: {.slide title="고정 커널 대 학습 크리틱: 차원의 저주"}
@@ -535,10 +532,10 @@ $\boldsymbol{\gamma}_\varepsilon = \textrm{diag}(\mathbf{a})\mathbf{K}\textrm{di
 [통계적 및 계산적 트레이드오프]{.kicker}
 
 <!--en:aa94fd64-->
-- **고정 커널 MMD:** 임의의 차원 $n$ 에서 **차원과 무관한 표본 오차 $\mathcal{O}(N^{-1/2})$**을 갖는 닫힌 형태 $\mathcal{O}(N^2)$ U-통계량이지만, $d \gg \ell$ 에서 꼬리 그레이디언트가 소실됩니다.
+- **고정 커널 MMD**: 임의의 차원 $n$ 에서 **$\mathcal{O}(N^{-1/2})$ 의 차원 무관 표본 오차**를 갖는 닫힌 형태 $\mathcal{O}(N^2)$ U-통계량이지만, $d \gg \ell$ 에서 꼬리 그레이디언트가 소실된다.
 
 <!--en:c345af60-->
-- **Wasserstein-1 ($W_1$):** 모든 거리 $d$ 에서 단위 그레이디언트를 유지하지만, 경험적 표본 간 $W_1$ 은 $n > 2$ 에서 **차원의 저주 $\mathcal{O}(N^{-1/n})$**을 겪습니다(WGAN에서 신경망 크리틱 제한이 필요한 이유).
+- **Wasserstein-1($W_1$)**: 모든 거리 $d$ 에서 단위 그레이디언트를 유지하지만, 경험적 표본 간 $W_1$ 은 $n > 2$ 에서 **$\mathcal{O}(N^{-1/n})$ 의 차원의 저주**를 겪는다(WGAN에서 신경망 크리틱 제한이 필요한 이유).
 
 <!--en:4d28ff36-->
 ::: {.slide title="개념 점검: 경험적 TV, 1차원 W₁ 및 크리틱"}
@@ -547,16 +544,16 @@ $\boldsymbol{\gamma}_\varepsilon = \textrm{diag}(\mathbf{a})\mathbf{K}\textrm{di
 [이해도 점검]{.kicker}
 
 <!--en:143d94c2-->
-IPM과 최적 수송에 대한 이해를 점검해 보십시오:
+IPM과 최적 수송에 대한 이해를 점검해 보자:
 
 <!--en:3c981388-->
-1. **경험적 전변동의 실패:** $\mathcal{N}(0, 1)$ 에서 각각 크기 $N = 1{,}000$ 인 두 독립 표본을 뽑았습니다. 두 경험적 분포 $\hat{P}_N$ 과 $\hat{Q}_N$ 사이의 정확한 전변동 거리는 얼마이며, 불편 RBF-$\textrm{MMD}^2$ 추정량은 대신 무엇을 보고합니까?
+1. **경험적 전변동의 실패**: $\mathcal{N}(0, 1)$ 에서 각각 크기 $N = 1{,}000$ 인 두 독립 표본을 뽑았다. 두 경험적 분포 $\hat{P}_N$ 과 $\hat{Q}_N$ 사이의 정확한 전변동 거리는 얼마이며, 불편 RBF-$\textrm{MMD}^2$ 추정량은 대신 무엇을 보고하는가?
 
 <!--en:e65f8acc-->
-2. **스케일 변환 아래 1차원 Wasserstein 대 TV:** 원자 $\{0, 1, 2\}$ 위에 지지된 $P = (0.6, 0.3, 0.1)$ 과 $Q = (0.2, 0.5, 0.3)$ 에 대해 $\textrm{TV}(P, Q)$ 와 $W_1(P, Q)$ 를 구하십시오. 원자들을 $\{0, 2, 4\}$ 로 두 배 늘리면 두 양은 어떻게 바뀝니까?
+2. **스케일 변환 아래 1차원 Wasserstein 대 TV**: 원자 $\{0, 1, 2\}$ 위에 지지된 $P = (0.6, 0.3, 0.1)$ 과 $Q = (0.2, 0.5, 0.3)$ 에 대해 $\textrm{TV}(P, Q)$ 와 $W_1(P, Q)$ 를 구하라. 원자들을 $\{0, 2, 4\}$ 로 두 배 늘리면 두 양은 어떻게 바뀌는가?
 
 <!--en:e0d01c7c-->
-3. **분산 이동에 대한 최적 크리틱:** $P = \mathcal{N}(0, 1)$ 과 $Q = \mathcal{N}(0, 4)$ 에서 1차원 단조 결합은 $X \mapsto Y = 2X$ 로 사상합니다. 이 결합을 이용해 $W_1(P, Q)$ 를 구하고 최적 1-립시츠 크리틱 $g^\star(x)$ 를 찾으십시오.
+3. **분산 이동에 대한 최적 크리틱**: $P = \mathcal{N}(0, 1)$ 과 $Q = \mathcal{N}(0, 4)$ 에서 1차원 단조 결합은 $X \mapsto Y = 2X$ 로 사상한다. 이 결합을 이용해 $W_1(P, Q)$ 를 구하고 최적 1-립시츠 크리틱 $g^\star(x)$ 를 찾아라.
 
 <!--en:7d39c680-->
 ::: {.slide title="개념 점검: 경험적 TV, 1차원 W₁ 및 크리틱 (계속)"}
@@ -565,16 +562,16 @@ IPM과 최적 수송에 대한 이해를 점검해 보십시오:
 [이해도 점검]{.kicker}
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:a4ccc99b-->
-1. **경험적 TV:** 연속 분포 추출은 거의 확실히 겹치는 점이 0개이므로 첫 표본의 지시 함수에 의해 $\textrm{TV}(\hat{P}_N, \hat{Q}_N) = 1.0$ 이 되는 반면, 불편 RBF-$\textrm{MMD}^2$ 은 일차 잡음을 상쇄해 $\approx 0.000 \pm 0.002$ 를 보고합니다.
+1. **경험적 TV**: 연속 분포 추출은 거의 확실히 겹치는 점이 0개이므로 첫 표본의 지시 함수에 의해 $\textrm{TV}(\hat{P}_N, \hat{Q}_N) = 1.0$ 이 되는 반면, 불편 RBF-$\textrm{MMD}^2$ 은 일차 잡음을 상쇄해 $\approx 0.000 \pm 0.002$ 를 보고한다.
 
 <!--en:3b021fee-->
-2. **세 원자 위의 1차원 $W_1$:** $\textrm{TV} = 0.4$ 입니다. CDF는 $F_P = (0.6, 0.9, 1.0)$, $F_Q = (0.2, 0.7, 1.0)$ 으로 단위 구간에 걸친 격차 $|F_P - F_Q| = (0.4, 0.2)$ 로부터 $W_1 = 0.4(1) + 0.2(1) = 0.6$ 이 됩니다. 원자를 $\{0, 2, 4\}$ 로 늘리면 구간 폭($\Delta x = 2$)이 두 배가 되어 $W_1 \to 1.2$ 로 두 배 커지는 반면 $\textrm{TV} = 0.4$ 는 불변입니다.
+2. **세 원자 위의 1차원 $W_1$**: $\textrm{TV} = 0.4$ 이다. CDF는 $F_P = (0.6, 0.9, 1.0)$, $F_Q = (0.2, 0.7, 1.0)$ 으로 단위 구간에 걸친 격차 $|F_P - F_Q| = (0.4, 0.2)$ 로부터 $W_1 = 0.4(1) + 0.2(1) = 0.6$ 이 된다. 원자를 $\{0, 2, 4\}$ 로 늘리면 구간 폭($\Delta x = 2$)이 두 배가 되어 $W_1 \to 1.2$ 로 두 배 커지는 반면 $\textrm{TV} = 0.4$ 는 불변이다.
 
 <!--en:5f61d7a1-->
-3. **가우스 분산 이동:** $Y = 2X$ 아래에서 $|X - Y| = |X|$ 이므로 $W_1 = \mathbb{E}_{X \sim \mathcal{N}(0,1)}[|X|] = \sqrt{2/\pi} \approx 0.798$ 입니다. $t < 0$ 에서는 $F_P(t) < F_Q(t)$ 이고 $t > 0$ 에서는 $F_P(t) > F_Q(t)$ 이므로 최적 크리틱은 기울기 $g'(t) = -\textrm{sign}(t)$, 즉 넓은 표본을 안쪽으로 끌어당기는 $g^\star(x) = -|x|$ 가 됩니다.
+3. **가우스 분산 이동**: $Y = 2X$ 아래에서 $|X - Y| = |X|$ 이므로 $W_1 = \mathbb{E}_{X \sim \mathcal{N}(0,1)}[|X|] = \sqrt{2/\pi} \approx 0.798$ 이다. $t < 0$ 에서는 $F_P(t) < F_Q(t)$ 이고 $t > 0$ 에서는 $F_P(t) > F_Q(t)$ 이므로 최적 크리틱은 기울기 $g'(t) = -\textrm{sign}(t)$, 즉 넓은 표본을 안쪽으로 끌어당기는 $g^\star(x) = -|x|$ 가 된다.
 
 <!--en:156441ab-->
 ::: {.slide title="요약: 적분 확률 거리와 최적 수송"}

@@ -18,3 +18,4 @@ b3a95bd7: '7.39M' and '1.20M' converted to '739만' and '120만'.
 92d2889c: Korean SOV word order reorders inline tokens.
 9c1ed749: Korean SOV word order reorders inline tokens.
 b69861f9: Korean SOV word order reorders inline tokens.
+- `f15aef4a`: §6.2 Architectural Decision Matrix 키커 표준화

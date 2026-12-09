@@ -8,3 +8,5 @@ d5142451: Korean SOV word order reorders inline tokens.
 8e29cb4f: Korean SOV word order reorders inline tokens.
 94c9ee22: Korean SOV word order reorders inline tokens.
 e811a738: Korean SOV word order reorders inline tokens.
+- `665fce96`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `e23d34d0`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)

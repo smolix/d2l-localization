@@ -2,16 +2,16 @@
 # 자동 미분
 
 <!--en:0648fb11-->
-이 책의 기초(Basics) 부 전반에서 모든 그레이디언트는 프레임워크 자동 미분 엔진에 대한 단 한 번의 호출에서 나왔습니다. 앞 절에서는 그 호출이 수학적으로 무엇을 계산하는지 보았습니다. 신경망의 도함수는 층마다 하나씩 놓인 야코비 행렬들의 곱이며, 행렬들을 어떤 순서로 곱하는지가 비용을 결정합니다. 그러나 실제 프로그램은 깔끔하게 정리된 행렬 목록이 아니라 덧셈, 곱셈, 함수 호출들의 나열입니다. 프레임워크는 평범한 코드로부터 어떻게 그 인자들을 추출해 저렴한 순서로 곱할까요?
+이 책의 기초편 전반에서 모든 그레이디언트는 프레임워크 자동 미분 엔진에 대한 단 한 번의 호출에서 나왔습니다. 앞 절에서는 그 호출이 수학적으로 무엇을 계산하는지 보았습니다. 신경망의 도함수는 층마다 하나씩 놓인 야코비 행렬들의 곱이며, 행렬들을 어떤 순서로 곱하는지가 비용을 결정합니다. 그러나 실제 프로그램은 깔끔하게 정리된 행렬 목록이 아니라 덧셈, 곱셈, 함수 호출들의 나열입니다. 프레임워크는 평범한 코드로부터 어떻게 그 인자들을 추출해 저렴한 순서로 곱할까요?
 
 <!--en:1631e647-->
-현대의 신경망에서는 저렴한 순서가 얼마나 큰 비용을 아껴 주는지 단박에 드러납니다. 단일 스칼라 손실 $\ell$ 을 출력하는 매개변수 $10^8$ 개짜리 모델을 생각해 봅시다. 매 훈련 스텝마다 $10^8$ 개 매개변수 전부에 대한 $\ell$ 의 도함수가 필요합니다. 직접적인 유한 차분 방식은 한 번에 매개변수 하나씩 살짝 건드리고 신경망을 다시 실행한 뒤 $\ell$ 의 변화량을 섭동 크기로 나눕니다. 그러면 스텝당 $10^8$ 회의 실행이 필요합니다. 실행 한 번에 10 ms가 걸린다면 그레이디언트 한 번 계산하는 데 거의 열이틀에 달하는 $10^6$ s가 걸릴 뿐 아니라 스텝 크기 선택에 따른 절단 오차와 반올림 오차까지 끼어듭니다. 반면 역전파는 부동 소수점 반올림 범위 내에서 정확한 $10^8$ 개 도함수 모두를 순전파 약 세 번 비용인 30 ms 정도 만에 돌려줍니다. 이 절에서는 그 $10^8$ 배의 격차가 어디서 사라지는지 설명합니다.
+현대의 신경망에서는 저렴한 순서가 얼마나 큰 비용을 아껴 주는지 단박에 드러납니다. 단일 스칼라 손실 $\ell$ 을 출력하는 매개변수 $10^8$ 개짜리 모델을 생각해 봅시다. 매 훈련 스텝마다 $10^8$ 개 매개변수 전부에 대한 $\ell$ 의 도함수가 필요합니다. 직접적인 유한 차분 방식은 한 번에 매개변수 하나씩 살짝 건드리고 신경망을 다시 실행한 뒤 $\ell$ 의 변화량을 섭동 크기로 나눕니다. 그러면 스텝당 $10^8$ 회의 실행이 필요합니다. 실행 한 번에 10 ms가 걸린다면 그레이디언트 한 번 계산하는 데 거의 열이틀에 달하는 $10^6$ s가 걸릴 뿐 아니라 스텝 크기 선택에 따른 절단 오차와 반올림 오차까지 끼어듭니다. 반면 역전파는 부동소수점 반올림 범위 내에서 정확한 $10^8$ 개 도함수 모두를 순전파 약 세 번 비용인 30 ms 정도 만에 돌려줍니다. 이 절에서는 그 $10^8$ 배의 격차가 어디서 사라지는지 설명합니다.
 
 <!--en:ed16a9dd-->
 핵심 아이디어는 놀라울 만큼 단순합니다. 야코비 행렬의 곱은 양쪽 끝 어느 쪽에서든 계산할 수 있습니다. 입력 쪽 끝에서 시작하면 패스마다 입력 방향 하나를 앞으로 전파하므로 $10^8$ 개의 입력에는 $10^8$ 번의 패스가 필요합니다. 손실 쪽 끝에서 시작하면 패스마다 출력 방향 하나를 뒤로 전파하는데, 스칼라 손실은 출력이 단 하나뿐입니다.
 
 <!--en:625eb165-->
-:numref:`sec_autograd` 에서는 딥러닝 프레임워크에서 두 모드를 호출하는 방법을 보았습니다. 여기서는 엔진 덮개를 열어 내부를 들여다봅니다. 파이썬 수십 줄만으로 순방향 모드와 역방향 모드를 밑바닥부터 직접 구현하고, 두 모드가 실제 도함수를 반환함을 증명하며, 손으로 역전파를 추적하고 각 모드의 비용을 측정합니다. 이어서 두 모드를 합성하여 특정 방향의 이차 곡률을 계산하고, 솔버 자체를 미분하지 않고도 방정식의 해를 미분해 봅니다. 두 가지 핵심 교훈이 가장 중요합니다. 프로그램을 *이원수*(dual number) 위에서 평가하면 도함수가 자동으로 얻어진다는 점(이 절의 유일한 명제), 그리고 매 스윕은 프로그램 1회 평가의 작은 상수배 비용만 들며 순방향 모드는 입력 방향당 1회, 역방향 모드는 출력 방향당 1회 스윕이 필요하다는 점입니다. 1회독 중인 독자는 :numref:`subsec_mdl-composing-products` 의 내용을 2회독 때 읽어도 좋습니다.
+:numref:`sec_autograd` 에서는 딥러닝 프레임워크에서 두 모드를 호출하는 방법을 보았습니다. 여기서는 엔진 덮개를 열어 내부를 들여다봅니다. 파이썬 수십 줄만으로 순방향 모드와 역방향 모드를 처음부터 직접 구현하고, 두 모드가 실제 도함수를 반환함을 증명하며, 손으로 역전파를 추적하고 각 모드의 비용을 측정합니다. 이어서 두 모드를 합성하여 특정 방향의 이차 곡률을 계산하고, 솔버 자체를 미분하지 않고도 방정식의 해를 미분해 봅니다. 두 가지 핵심 교훈이 가장 중요합니다. 프로그램을 *이원수*(dual number) 위에서 평가하면 도함수가 자동으로 얻어진다는 점(이 절의 유일한 명제), 그리고 매 스윕은 프로그램 1회 평가의 작은 상수배 비용만 들며 순방향 모드는 입력 방향당 1회, 역방향 모드는 출력 방향당 1회 스윕이 필요하다는 점입니다. 1회독 중인 독자는 :numref:`subsec_mdl-composing-products` 의 내용을 2회독 때 읽어도 좋습니다.
 
 <!--en:1f40d413-->
 세 개의 작은 관통 예제가 논의의 중심을 잡아 줍니다. 그레이디언트가 소프트맥스인 본 장의 log-sum-exp $\ell(\mathbf x)=\log\sum_j e^{x_j}$, 앞 절에서 다룬 평면 사상 $\mathbf f(x,y)=(x+\sin y,\ y+x^2/2)$, 그리고 손으로 끝까지 추적할 수 있을 만큼 작은 다항식 $y=(uv+u)^2$ 입니다.
@@ -29,7 +29,7 @@
 조절해야 할 스텝 크기도 없고 미리 적어 둔 $f'$ 의 기호 수식도 없이, 단 한 번의 실행으로 프로그램의 함숫값과 도함수를 함께 얻고자 합니다. 비결은 실수를 아주 조금 확장하는 데 있습니다. 0은 아니지만 제곱하면 0이 되는 새로운 기호 $\varepsilon$ 을 덧붙입니다.
 
 <!--en:227df8ba-->
-이 단 하나의 규칙만 세워 두고 통상적인 대수 법칙에 따라 *이원수*(dual number)라 불리는 $a+b\varepsilon$ 형태의 식을 계산합니다. :numref:`sec_mdl-single_variable_calculus` 의 모든 미분 규칙은 이차 이상의 항을 버리는 방식으로 작동했는데, $\varepsilon^2=0$ 설정은 그 버림 연산을 사칙연산 자체에 직접 내장합니다.
+이 단 하나의 규칙만 세워 두고 통상적인 대수 법칙에 따라 *이원수*라 불리는 $a+b\varepsilon$ 형태의 식을 계산합니다. :numref:`sec_mdl-single_variable_calculus` 의 모든 미분 규칙은 이차 이상의 항을 버리는 방식으로 작동했는데, $\varepsilon^2=0$ 설정은 그 버림 연산을 사칙연산 자체에 직접 내장합니다.
 
 <!--en:0b154256-->
 $3+\varepsilon$ 에 이 규칙을 적용하면 어떤 일이 일어나는지 봅시다. 제곱하고 세제곱하면 다음을 얻습니다.
@@ -50,13 +50,13 @@ $b$ 와 $d$ 가 함숫값 $a$, $c$ 를 갖는 두 양의 도함수라면 $ad+bc$
 따라서 $e^{a+b\varepsilon}=e^a+e^a b\,\varepsilon$ 과 $\sin(a+b\varepsilon)=\sin a+(\cos a)\,b\,\varepsilon$ 은 대수 구조 자체에 의해 강제됩니다. 해석적이지 않고 $a$ 에서 단지 미분 가능하기만 한 기본 연산에 대해서는 위 공식을 이원수에 대한 작용의 정의로 채택합니다. 어느 경우든 $\varepsilon$-부분은 연쇄 법칙을 따릅니다. 즉 들어오는 인자의 도함수 $b$ 에 국소 도함수 $\varphi'(a)$ 가 곱해집니다.
 
 <!--en:6b5f4848-->
-**명제 (이원수는 도함수를 계산한다).** *$f$ 를 상수, 항등식, 합, 곱, 기본 함수 $\varphi$($\sin$, $\exp$, $\log$ 등)로 조립된 식이라 하자. $x$ 에서 $f$ 를 평가할 때 각 기본 함수가 전달받는 인자에서 미분 가능하다고 가정하자($\log$ 의 경우 양수 인자). 그러면 동일한 식을 이원수 $x+\varepsilon$ 위에서 평가한 결과는 다음과 같다.*
+**명제 (이원수는 도함수를 계산한다).** *$f$ 를 상수, 항등식, 합, 곱, 기본 함수 $\varphi$($\sin$, $\exp$, $\log$ 등)로 조립된 식이라 합시다. $x$ 에서 $f$ 를 평가할 때 각 기본 함수가 전달받는 인자에서 미분 가능하다고 가정합시다($\log$ 의 경우 양수 인자). 그러면 동일한 식을 이원수 $x+\varepsilon$ 위에서 평가한 결과는 다음과 같습니다.*
 
 <!--en:e49bb84e-->
 **증명.** 식의 구조에 대한 수학적 귀납법으로 증명합니다. 상수 $c$ 는 $c+0\varepsilon$, 항등식은 $x+1\varepsilon$ 으로 표현되므로 각각의 $\varepsilon$-부분은 도함수인 $0$ 과 $1$ 입니다. 이제 두 부분식이 $g(x+\varepsilon)=g(x)+g'(x)\varepsilon$ 과 $h(x+\varepsilon)=h(x)+h'(x)\varepsilon$ 을 만족한다고 가정합시다. 두 식의 합의 $\varepsilon$-부분은 $g'+h'=(g+h)'$ 입니다. :eqref:`eq_mdl-dual-mul` 에 의해 곱의 $\varepsilon$-부분은 $g'h+gh'=(gh)'$ 입니다. 마지막으로 $g$ 에 기본 함수 $\varphi$ 를 적용하면 $a=g(x)$, $b=g'(x)$ 인 위 규칙에 의해 $\varepsilon$-부분이 $\varphi'(g(x))\,g'(x)=(\varphi\circ g)'(x)$ 가 됩니다. 부분식들을 결합하는 모든 방식이 이 성질을 보존하므로 전체 식도 :eqref:`eq_mdl-dual-eval` 의 결과를 만족합니다. $\blacksquare$
 
 <!--en:6948668f-->
-그러므로 프로그램을 미분하려면 $x+\varepsilon$ 위에서 프로그램을 실행하고 출력의 $\varepsilon$-부분을 읽어 내기만 하면 됩니다. 반복문과 조건 분기가 있는 프로그램도 자동으로 처리됩니다. 임의의 고정된 입력에 대해 프로그램은 기본 연산들의 구체적인 단일 시퀀스를 실행하는데, 이는 정확히 위 형태의 수식이며 이원수 실행은 바로 그 실행 경로를 미분합니다(:numref:`subsec_autograd_control_flow` 에서 프레임워크 동작을 시연합니다). 단, 결과는 실행된 경로의 도함수이므로 주변의 모든 입력이 동일한 분기를 탈 때만 $f'(x)$ 와 같아진다는 점에 유의하십시오. `x != 0`이면 `x`를, 아니면 `0.0`을 반환하는 프로그램은 항등함수를 계산하지만 $x=0$ 에서는 상수 분기를 실행하므로 이원수 실행이 기울기 $0$ 을 보고합니다. 이는 :numref:`subsec_mdl-nonsmooth-training` 에서 $\mathrm{ReLU}(x)-\mathrm{ReLU}(-x)$ 를 통해 만났던 바로 그 현상입니다. 입력의 $\varepsilon$-부분(여기서는 $1$)을 *시드*(seed)라 부릅니다. $f'$ 의 기호 수식을 따로 만들지도 않고 스텝 크기를 고르지도 않으며, 오차는 부동 소수점 반올림뿐입니다.
+그러므로 프로그램을 미분하려면 $x+\varepsilon$ 위에서 프로그램을 실행하고 출력의 $\varepsilon$-부분을 읽어 내기만 하면 됩니다. 반복문과 조건 분기가 있는 프로그램도 자동으로 처리됩니다. 임의의 고정된 입력에 대해 프로그램은 기본 연산들의 구체적인 단일 시퀀스를 실행하는데, 이는 정확히 위 형태의 수식이며 이원수 실행은 바로 그 실행 경로를 미분합니다(:numref:`subsec_autograd_control_flow` 에서 프레임워크 동작을 시연합니다). 단, 결과는 실행된 경로의 도함수이므로 주변의 모든 입력이 동일한 분기를 탈 때만 $f'(x)$ 와 같아진다는 점에 유의하십시오. `x != 0`이면 `x`를, 아니면 `0.0`을 반환하는 프로그램은 항등함수를 계산하지만 $x=0$ 에서는 상수 분기를 실행하므로 이원수 실행이 기울기 $0$ 을 보고합니다. 이는 :numref:`subsec_mdl-nonsmooth-training` 에서 $\mathrm{ReLU}(x)-\mathrm{ReLU}(-x)$ 를 통해 만났던 바로 그 현상입니다. 입력의 $\varepsilon$-부분(여기서는 $1$)을 *시드*(seed)라 부릅니다. $f'$ 의 기호 수식을 따로 만들지도 않고 스텝 크기를 고르지도 않으며, 오차는 부동소수점 반올림뿐입니다.
 
 <!--en:eacd806e-->
 ### 순방향 모드 엔진
@@ -86,7 +86,7 @@ $x=1.3$ 에서 $1.3+\varepsilon$ 을 전달해 $f(x)=\sin(x^2)+e^x$ 에 `Dual`�
 $(0.5,0.5)$ 에서 평면 사상 $\mathbf f(x,y)=(x+\sin y,\ y+x^2/2)$ 로 이를 확인해 봅시다. $i$ 번째 행이 출력 $i$ 의 편도함수들을 담는 야코비 행렬은 다음과 같습니다.
 
 <!--en:7c90f53d-->
-먼저 $\mathbf e_1$ 으로, 이어서 $\mathbf e_2$ 로 시드를 준 두 번의 순전파가 두 열을 복원합니다.
+먼저 $\mathbf e_1$ 로, 이어서 $\mathbf e_2$ 로 시드를 준 두 번의 순전파가 두 열을 복원합니다.
 
 <!--en:df092509-->
 `Dual`의 어디에도 접선값이 스칼라여야 한다는 제약은 없습니다. $x$ 에 벡터 접선값 $(1,0)$ 을 주고 $y$ 에 벡터 접선값 $(0,1)$ 을 주면 모든 연산이 두 입력 방향을 동시에 전파하여 출력 $i$ 의 접선값이 곧 $\mathbf J$ 의 $i$ 번째 행이 됩니다. 그렇다면 단일 패스 한 번으로 행렬 전체를 공짜로 얻을 수 있을까요?
@@ -110,7 +110,7 @@ $(0.5,0.5)$ 에서 평면 사상 $\mathbf f(x,y)=(x+\sin y,\ y+x^2/2)$ 로 이�
 처음부터 시드 벡터가 자리 잡고 있으므로 모든 단계는 행렬-행렬 곱이 아니라 행렬-벡터 곱이 됩니다. 왼쪽 식에서는 입력 방향이 앞으로 이동해 JVP $\mathbf J\mathbf v$ 를 만듭니다. 오른쪽 식에서는 출력 방향이 뒤로 이동해 $\mathbf u$ 를 가중치로 한 $\mathbf J$ 행들의 선형 결합인 *벡터–야코비 곱*(VJP) $\mathbf u^\top\mathbf J$ 를 만듭니다. $\mathbf u=\mathbf e_i$ 로 설정하면 $\mathbf J$ 의 $i$ 번째 행이 추출됩니다.
 
 <!--en:5f2e9d3f-->
-이 대칭성에서 자동 미분의 근본 비용 법칙이 나옵니다. 순방향 모드는 입력 방향당 1회 스윕이 필요하고 역방향 모드는 출력 방향당 1회 스윕이 필요하며, 각 스윕은 프로그램을 한 번 평가하는 비용의 작은 상수배만 듭니다. $+,-,\times,\div$ 로 구성된 프로그램에 대해 바우어(Baur)와 슈트라센(Strassen)은 모든 편도함수를 한꺼번에 계산하는 비용이 어떤 연산을 세느냐에 따라 원래 프로그램 연산 횟수의 기껏해야 3배에서 5배라는 고정 상수배 이하임을 증명했습니다 :cite:`Baur.Strassen.1983`. 스칼라 손실은 야코비 행렬이 $1\times n$ 단일 행이므로 시드 $1$ 을 준 단 한 번의 역방향 스윕이 전체 그레이디언트를 한꺼번에 돌려줍니다. :numref:`fig_mdl-cal-jacobian-shapes` 에서는 행렬 형상 관점에서 이 법칙을 보여 줍니다.
+이 대칭성에서 자동 미분의 근본 비용 법칙이 나옵니다. 순방향 모드는 입력 방향당 1회 스윕이 필요하고 역방향 모드는 출력 방향당 1회 스윕이 필요하며, 각 스윕은 프로그램을 한 번 평가하는 비용의 작은 상수배만 듭니다. $+,-,\times,\div$ 로 구성된 프로그램에 대해 Baur와 Strassen은 모든 편도함수를 한꺼번에 계산하는 비용이 어떤 연산을 세느냐에 따라 원래 프로그램 연산 횟수의 기껏해야 3배에서 5배라는 고정 상수배 이하임을 증명했습니다 :cite:`Baur.Strassen.1983`. 스칼라 손실은 야코비 행렬이 $1\times n$ 단일 행이므로 시드 $1$ 을 준 단 한 번의 역방향 스윕이 전체 그레이디언트를 한꺼번에 돌려줍니다. :numref:`fig_mdl-cal-jacobian-shapes` 에서는 행렬 형상 관점에서 이 법칙을 보여 줍니다.
 
 <!--en:2081d8d7-->
 ![야코비 행렬의 형상이 더 저렴한 모드를 결정합니다. 스칼라 손실은 $1\times n$ 야코비 행렬을 가지므로 행 하나, VJP 한 번, 역전파 한 번이면 됩니다. 입력이 하나인 사상은 $m\times 1$ 야코비 행렬을 가지므로 열 하나, JVP 한 번, 순전파 한 번이면 됩니다. 전체 $m\times n$ 야코비 행렬은 더 저렴한 모드로 $\min(m,n)$ 번의 패스가 듭니다.](../img/mdl-cal-jacobian-shapes.svg)
@@ -176,7 +176,7 @@ TensorFlow는 `GradientTape` 컨텍스트 내부에서 즉시 실행 방식으�
 JAX는 추적기입니다. `jax.grad`가 함수를 추적하여 전치된 역방향 스윕을 실행하는 새로운 파이썬 함수를 반환합니다.
 
 <!--en:3e2fc1b5-->
-프레임워크들은 이원수 명제의 가정도 그대로 물려받습니다. 각 기본 연산은 자신이 전달받는 인자에서 미분 가능해야 합니다. 실무에서 이 가정이 가장 자주 깨지는 곳이 마스킹입니다. 패딩된 벡터의 실제 원소들에 대해서만 $\log x_i$ 를 합산하면서 패딩 위치는 `where`로 0으로 만든다고 가정해 봅시다. `where`는 이미 둘 다 계산된 두 값 중 하나를 고를 뿐이므로 패딩 원소(여기서는 $x_2=0$) 위에서도 $\log$ 가 여전히 실행됩니다. 순전파는 무사합니다. $-\infty$ 는 버려지고 손실은 $\log 2\approx0.6931$ 이 됩니다. 그러나 역방향 스윕에서는 `where`가 버려진 분기로 수반값 $0$ 을 보내고, $\log$ 의 VJP가 이에 국소 도함수 $1/0=\infty$ 를 곱합니다. 부동 소수점 산술에서 $0\cdot\infty$ 는 $0$ 이 아니라 NaN입니다.
+프레임워크들은 이원수 명제의 가정도 그대로 물려받습니다. 각 기본 연산은 자신이 전달받는 인자에서 미분 가능해야 합니다. 실무에서 이 가정이 가장 자주 깨지는 곳이 마스킹입니다. 패딩된 벡터의 실제 원소들에 대해서만 $\log x_i$ 를 합산하면서 패딩 위치는 `where`로 0으로 만든다고 가정해 봅시다. `where`는 이미 둘 다 계산된 두 값 중 하나를 고를 뿐이므로 패딩 원소(여기서는 $x_2=0$) 위에서도 $\log$ 가 여전히 실행됩니다. 순전파는 무사합니다. $-\infty$ 는 버려지고 손실은 $\log 2\approx0.6931$ 이 됩니다. 그러나 역방향 스윕에서는 `where`가 버려진 분기로 수반값 $0$ 을 보내고, $\log$ 의 VJP가 이에 국소 도함수 $1/0=\infty$ 를 곱합니다. 부동소수점 산술에서 $0\cdot\infty$ 는 $0$ 이 아니라 NaN입니다.
 
 <!--en:8de4e867-->
 손실은 패딩 원소에 전혀 의존하지 않아 실제 도함수가 $0$ 인데도 첫 번째 줄은 그레이디언트 $(0.5, \textrm{NaN})$ 을 보고합니다. NaN 하나는 국소적인 흠집에 그치지 않고 $x_2$ 상류의 모든 매개변수로 번져 나갑니다. 두 번째 줄은 표준 해법인 *이중 where*(double where)를 보여 줍니다. 안쪽 `where`가 기본 연산에 들어가기 전에 마스킹된 원소들을 무해한 값(여기서는 $1$)으로 바꾸어 놓아 무한대 국소 도함수가 애초에 만들어지지 않게 함으로써 그레이디언트 $(0.5, 0)$ 을 얻습니다. 인자를 정의역 경계에서 살짝 떼어 놓는 클램핑(clamping)도 같은 역할을 합니다. $0$ 에서의 $\sqrt{x}$ 와, 그로 인해 $\mathbf x=\mathbf 0$ 에서 $\sqrt{\sum_i x_i^2}$ 으로 계산한 노름에서도 똑같은 함정이 도사리고 있습니다.
@@ -227,10 +227,10 @@ JAX는 추적기입니다. `jax.grad`가 함수를 추적하여 전치된 역방
 중요한 점은 재계산이 결정론적이기만 하면 체크포인팅은 그레이디언트를 전혀 바꾸지 않은 채 시간과 메모리만 맞바꾼다는 사실입니다. 재계산된 중간값들이 완전히 동일하므로 결과 도함수가 기본 역방향 모드와 비트 단위까지 일치합니다. 딥러닝 프레임워크들은 신경망 블록 단위에서 이 트레이드오프를 제공하여 체크포인트 지정 블록의 입력만 저장하고 역전파 도중 블록을 다시 실행합니다. 실무에서는 결정론 단서에 주의해야 합니다. 다시 실행되는 블록은 난수 생성기 상태를 복원하지 않으면 새로운 드롭아웃 마스크를 뽑고, 배치 정규화는 이동 통계량을 두 번 갱신하며, 비결정론적 GPU 커널은 첫 실행의 비트를 그대로 재현하지 않을 수 있습니다. 같은 아이디어를 각 구간 내부에 재귀적으로 적용하면 $O(T\log T)$ 재계산 비용으로 메모리를 $O(\log T)$ 까지 낮출 수 있습니다.
 
 <!--en:86307fa2-->
-## 야코비 곱의 합성
+## 야코비 행렬 곱의 합성
 
 <!--en:c3a4f568-->
-자동 미분은 우리 장난감 엔진이 방금 구현한 두 선형 연산자인 순방향 모드 JVP $\mathbf J\mathbf v$ 와 역방향 모드 VJP $\mathbf u^\top\mathbf J$ 를 모두 제공합니다. 두 연산자를 합성 가능한 기본 블록으로 쓸 수 있게 되면 방향 곡률을 계산하거나, 수치 솔버를 통과해 미분하거나, 필요할 때 전체 야코비 행렬을 조립할 수 있습니다.
+자동 미분은 앞서 만든 장난감 엔진이 방금 구현한 두 선형 연산자인 순방향 모드 JVP $\mathbf J\mathbf v$ 와 역방향 모드 VJP $\mathbf u^\top\mathbf J$ 를 모두 제공합니다. 두 연산자를 합성 가능한 기본 블록으로 쓸 수 있게 되면 방향 곡률을 계산하거나, 수치 솔버를 통과해 미분하거나, 필요할 때 전체 야코비 행렬을 조립할 수 있습니다.
 
 <!--en:2b19da33-->
 MXNet의 autograd는 역방향 모드 VJP만 제공하므로 아래 MXNet 코드는 없는 JVP를 우회해 처리합니다.
@@ -313,7 +313,7 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 1, 2, 3 스텝 후 뉴턴법은 $2.5$, $2.05$, $2.00061$ 에 도달합니다. 실제 도함수 $0.25$ 대비 음함수 공식은 $0.2000$, $0.2439$, $0.2499$ 를 반환하고, 전개 솔버 도함수는 $0.5000$, $0.2900$, $0.2509$ 를 내놓습니다. 수렴 전에는 둘 다 부정확합니다. 음함수 공식은 솔버의 잔차 오차를 물려받고, 절단된 반복 경로를 미분하는 전개 도함수는 여기서 오히려 더 크게 빗나갑니다. 해결책은 간단합니다. 먼저 솔버를 충분히 수렴시키는 것입니다.
 
 <!--en:88dbf7c8-->
-근본적인 문제 하나는 여전히 열려 있습니다. 자동 미분은 곱 $\mathbf J_K\cdots\mathbf J_1$ 을 부동 소수점 반올림 범위 내에서 정확히 계산해 주지만, 그 곱의 값 자체를 바꾸지는 못합니다. 수많은 층을 거치면 긴 야코비 행렬 곱은 여전히 기하급수적으로 작아지거나 폭발할 수 있으며(:numref:`sec_mdl-matrix-calculus`), $10^{-20}$ 이라는 정확한 그레이디언트는 훈련에서 0과 다를 바 없이 무용지물입니다. 그레이디언트 소실과 폭주를 제어하려면 세심한 초기화와 아키텍처 선택이 필요하며, 이는 :numref:`sec_numerical_stability` 부터 본격적으로 다룹니다.
+근본적인 문제 하나는 여전히 열려 있습니다. 자동 미분은 곱 $\mathbf J_K\cdots\mathbf J_1$ 을 부동소수점 반올림 범위 내에서 정확히 계산해 주지만, 그 곱의 값 자체를 바꾸지는 못합니다. 수많은 층을 거치면 긴 야코비 행렬 곱은 여전히 기하급수적으로 작아지거나 폭발할 수 있으며(:numref:`sec_mdl-matrix-calculus`), $10^{-20}$ 이라는 정확한 그레이디언트는 훈련에서 0과 다를 바 없이 무용지물입니다. 그레이디언트 소실과 그레이디언트 폭주를 제어하려면 세심한 초기화와 아키텍처 선택이 필요하며, 이는 :numref:`sec_numerical_stability` 부터 본격적으로 다룹니다.
 
 <!--en:30ac03ff-->
 ## 요약
@@ -325,14 +325,14 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 ## 연습 문제
 
 <!--en:a52fb2b6-->
-1. [code] **이원수 스텝과 복소수 스텝.** $\mathbf x_0=(0.5,0.5)$ 에서 $\mathbf f(x,y)=(x+\sin y,\ y+x^2/2)$ 와 야코비 행렬의 두 번째 열 $\mathbf J\mathbf e_2=(\cos0.5,\ 1)$ 을 택합시다. 중심 차분 $(\mathbf f(\mathbf x_0+t\mathbf e_2)-\mathbf f(\mathbf x_0-t\mathbf e_2))/(2t)$ 는 절단에서 오는 $t^2$ 차수 오차와 반올림에서 오는 $u/t$ 차수 오차를 가지며, 여기서 $u\approx10^{-16}$ 은 float64 단위 반올림 오차입니다.
+1. [code] **이원수 스텝과 복소수 스텝**. $\mathbf x_0=(0.5,0.5)$ 에서 $\mathbf f(x,y)=(x+\sin y,\ y+x^2/2)$ 와 야코비 행렬의 두 번째 열 $\mathbf J\mathbf e_2=(\cos0.5,\ 1)$ 을 택합시다. 중심 차분 $(\mathbf f(\mathbf x_0+t\mathbf e_2)-\mathbf f(\mathbf x_0-t\mathbf e_2))/(2t)$ 는 절단에서 오는 $t^2$ 차수 오차와 반올림에서 오는 $u/t$ 차수 오차를 가지며, 여기서 $u\approx10^{-16}$ 은 float64 단위 반올림 오차입니다.
     1. 최적 스텝과 최소 오차를 예측한 뒤 $t=10^{-1},10^{-2},\ldots,10^{-12}$ 에서 예측을 확인하십시오($t=10^{-5}$ 부근에서 약 $2\times10^{-11}$ 을 얻게 됩니다). $\mathbf e_2$ 시드를 준 `Dual` 패스 1회 결과와 비교하십시오. 이원수 계산에는 왜 스텝 크기가 개입하지 않습니까?
     1. 첫 번째 열 $\mathbf J\mathbf e_1$ 에 대해 (a)를 반복하고, 왜 그곳에서는 반올림 오차를 제외하면 모든 $t$ 에 대해 중심 차분이 정확한지 설명하십시오(힌트: $\mathbf f$ 는 $x$ 에 대한 2차 다항식입니다).
-    1. $\varepsilon$ 을 허수 단위 $i$ 로 바꾸면 이 함수처럼 복소수 인자로 해석적 확장이 가능한 $\mathbf f$ 에 대해 유효한 복소수 스텝 추정치(complex-step estimate) $\operatorname{Im}\mathbf f(\mathbf x_0+it\mathbf e_2)/t$ 를 얻습니다 :cite:`Squire.Trapp.1998`. $\mathbf f(\mathbf x_0+it\mathbf e_2)$ 를 $t$ 에 대해 삼차까지 전개하여 추정치의 오차가 $O(t^2)$ 임을 보이십시오. 이 추정치는 왜 거의 같은 두 수를 빼는 연산을 하지 않습니까?
+    1. $\varepsilon$ 을 허수 단위 $i$ 로 바꾸면 이 함수처럼 복소수 인자로 해석적 확장이 가능한 $\mathbf f$ 에 대해 유효한 복소수 스텝 추정치 $\operatorname{Im}\mathbf f(\mathbf x_0+it\mathbf e_2)/t$ 를 얻습니다 :cite:`Squire.Trapp.1998`. $\mathbf f(\mathbf x_0+it\mathbf e_2)$ 를 $t$ 에 대해 삼차까지 전개하여 추정치의 오차가 $O(t^2)$ 임을 보이십시오. 이 추정치는 왜 거의 같은 두 수를 빼는 연산을 하지 않습니까?
     1. NumPy의 복소수 산술로 $t=10^{-1},10^{-2},\ldots,10^{-20}$ 에 대해 복소수 스텝 추정치를 계산하고 그 오차를 (a)와 비교하십시오. $\varepsilon^2=0$ 과 $i^2=-1$ 의 어떤 차이가 복소수 스텝의 $O(t^2)$ 오차를 유발합니까?
 
 <!--en:170a9bf5-->
-1. [code] **하이퍼파라미터 그레이디언트.** 특성마다 벌점 $\lambda_j>0$ 을 하나씩 둔 리지 회귀는 훈련 데이터 $(\mathbf X,\mathbf y)$ 위에서 다음을 적합합니다.
+1. [code] **하이퍼파라미터 그레이디언트**. 특성마다 벌점 $\lambda_j>0$ 을 하나씩 둔 리지 회귀는 훈련 데이터 $(\mathbf X,\mathbf y)$ 위에서 다음을 적합합니다.
 
    $$\mathbf w^\star(\boldsymbol\lambda)=\operatorname*{argmin}_{\mathbf w}\ \|\mathbf X\mathbf w-\mathbf y\|^2+\sum_{j=1}^d\lambda_jw_j^2$$
 
@@ -341,38 +341,38 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
     1. 행렬 $\mathbf X^\top\mathbf X+\operatorname{diag}(\boldsymbol\lambda)$ 를 계수로 하는 선형 연립방정식 하나를 푸는 $\mathbf a$ 에 대해 $\nabla_{\boldsymbol\lambda}V=-\mathbf a\odot\mathbf w^\star$ 임을 보이고 그 우변을 제시하십시오. $d$ 개의 벌점에 대해 $\partial\mathbf w^\star/\partial\boldsymbol\lambda$ 를 거치는 순방향 경로와 이 수반 경로는 각각 몇 번의 선형 풀이가 필요합니까?
     1. 훈련 예제 $50$ 개, 검증 예제 $50$ 개, 특성 $d=10$ 개인 무작위 데이터에 대해 NumPy로 $V$ 와 수반 그레이디언트를 구현하십시오. $V$ 의 중심 차분과 그레이디언트를 대조하십시오.
 
-    *Alan Edelman과 Steven G. Johnson의 [Matrix Calculus for Machine Learning and Beyond, 문제 세트 2](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_pset2.pdf), MIT 18.S096, IAP 2023, 문제 1에서 각색.*
+    *Alan Edelman과 Steven G. Johnson의 [Matrix Calculus for Machine Learning and Beyond, 문제 세트 2](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_pset2.pdf), MIT 18.S096, IAP 2023, 문제 1에서 발췌·수정.*
 
 <!--en:00f5d7af-->
-1. [code] **헤세–벡터 곱.** ● $n=200$ 인 입력 `xs0`에서 평가한 :numref:`subsec_mdl-cost-asymmetry` 의 함수 $f(\mathbf x)=\bigl(\sum_j x_j^2\bigr)^2$ 은 덧셈과 곱셈만으로 이루어져 있어 `Dual`과 `Var` 모두 평가할 수 있습니다.
+1. [code] **헤세–벡터 곱**. ● $n=200$ 인 입력 `xs0`에서 평가한 :numref:`subsec_mdl-cost-asymmetry` 의 함수 $f(\mathbf x)=\bigl(\sum_j x_j^2\bigr)^2$ 은 덧셈과 곱셈만으로 이루어져 있어 `Dual`과 `Var` 모두 평가할 수 있습니다.
     1. $f$ 의 $\nabla f$ 와 헤세 행렬 $\mathbf H$ 를 유도하고 $\mathbf H$ 를 직접 만들지 않는 형태로 $\mathbf H\mathbf v$ 를 적으십시오.
     1. 무작위 방향 $\mathbf v$ 를 뽑고 각 입력 $x_j$ 를 `Var(Dual(x_j, v_j))`로 감싼 뒤 `backprop`을 실행하십시오. 얻어진 수반값들의 함숫값 부분이 $\nabla f$ 를 이루고 $\varepsilon$-부분이 $\mathbf H\mathbf v$ 를 이룸을 보인 뒤, 둘 다 (a) 및 동일한 $f$ 에 적용한 :numref:`subsec_mdl-hvp` 의 헤세–벡터 곱과 비교하십시오. 역방향 클로저의 어떤 연산들이 이원수 산술로 실행되며, 왜 이것이 :eqref:`eq_mdl-hvp` 의 의미에서 역방향 위 순방향 계산이 됩니까?
     1. 이번에는 테이프 안에 테이프를 중첩하십시오. 각 입력을 `Var(Var(x_j))`로 감싸고 `backprop`을 실행하면 수반값들이 `Var` 객체가 됩니다. 그로부터 $\sum_j(\nabla f)_jv_j$ 를 만들고 다시 `backprop`을 실행하여 역방향 위 역방향으로 $\mathbf H\mathbf v$ 를 구하십시오. 예컨대 `Var.__init__`에 카운터를 두어 각 방식이 생성하는 `Var` 객체 개수를 세고 단일 일반 그레이디언트 계산과 비교하십시오. 어느 방식이 역전파 패스 자체를 테이프에 기록하며 그 메모리 비용은 얼마입니까?
    :exlabel:`ex_mdl-matrix-calculus-autodiff-hessian-vector-product`
 
 <!--en:f3e2a5f3-->
-1. [code] **테이프 위의 체크포인팅.** ● $T=400$, $x_0=1$ 에 대해 $k=1,\ldots,T$ 동안 $x_k=x_{k-1}-0.01\,x_{k-1}^2$ 이라 하고 $x_T$ 를 $x_0$ 에 대해 미분합시다. `Var`에는 뺄셈이 없으므로 각 스텝을 `x + (-0.01) * x * x`로 기록하십시오.
+1. [code] **테이프 위의 체크포인팅**. ● $T=400$, $x_0=1$ 에 대해 $k=1,\ldots,T$ 동안 $x_k=x_{k-1}-0.01\,x_{k-1}^2$ 이라 하고 $x_T$ 를 $x_0$ 에 대해 미분합시다. `Var`에는 뺄셈이 없으므로 각 스텝을 `x + (-0.01) * x * x`로 기록하십시오.
     1. 기본 `backprop`으로 사슬을 테이프에 기록하고 역방향 스윕이 시작될 때 테이프가 보유한 노드 개수를 세십시오.
     1. `backprop`은 출력 수반값에 시드 $1$ 을 줍니다. 임의의 시드를 받도록 일반화하십시오. $x_i$ 에 대한 새 리프 노드로부터 구간 $x_i\mapsto x_j$ 를 기록하고 시드 $\partial x_T/\partial x_j$ 로 $x_j$ 에서 일반화된 `backprop`을 실행하면 리프 노드의 수반값에 $\partial x_T/\partial x_i$ 가 반환됨을 보이십시오.
-    1. $s$ 스텝짜리 구간들로 :numref:`fig_mdl-cal-checkpointing` 의 스케줄을 구현하십시오. 즉 일반 부동 소수점으로 $x_0,x_s,x_{2s},\ldots$ 를 저장하는 순전파를 돌린 뒤, 마지막 구간부터 첫 구간까지 한 번에 한 구간씩 다시 기록하며 (b)를 적용하는 역전파를 수행하십시오. 결과가 (a)의 그레이디언트와 일치하는지 확인하십시오.
+    1. $s$ 스텝짜리 구간들로 :numref:`fig_mdl-cal-checkpointing` 의 스케줄을 구현하십시오. 즉 일반 부동소수점으로 $x_0,x_s,x_{2s},\ldots$ 를 저장하는 순전파를 돌린 뒤, 마지막 구간부터 첫 구간까지 한 번에 한 구간씩 다시 기록하며 (b)를 적용하는 역전파를 수행하십시오. 결과가 (a)의 그레이디언트와 일치하는지 확인하십시오.
     1. $s\in\{1,5,10,20,100,400\}$ 에 대해 저장된 체크포인트 수, 스텝 단위로 잰 최대 테이프 크기, 그리고 첫 순전파를 포함한 스텝 $x\mapsto x-0.01x^2$ 의 총 실행 횟수를 보고하십시오. :eqref:`eq_mdl-ad-checkpoint-memory` 의 메모리 $T/s+s$, 즉 $401,85,50,40,104,401$ 과 최소화점 $s=\sqrt T=20$ 을 확인하십시오. $T=100$ 및 $T=1600$ 에 대해서도 $T$ 의 약수 $s\le800$ 에 걸쳐 스윕을 반복하십시오($1600$ 스텝짜리 단일 구간은 `backprop`에서 파이썬 기본 재귀 한도를 초과합니다). 최소화하는 $s$ 는 $T$ 에 따라 어떻게 스케일링되며 최적 스케줄에는 몇 회의 스텝 평가가 필요합니까?
 
 <!--en:6fe9c6e5-->
-1. [extended] **평형 층.** ●● 심층 평형 층(deep equilibrium layer) :cite:`Bai.Kolter.Koltun.2019` 은 고정점을 출력합니다.
+1. [extended] **평형 층**. ●● 심층 평형 층 :cite:`Bai.Kolter.Koltun.2019` 은 고정점을 출력합니다.
 
    $$\mathbf z^\star=\tanh(\mathbf W\mathbf z^\star+\mathbf c),$$
 
    여기서 $\mathbf c$ 는 층의 입력에 의존합니다. 손실을 $\ell=\tfrac12\|\mathbf z^\star-\mathbf y\|^2$ 이라 하고 고정점에서의 $\tanh$ 도함수를 $\mathbf D=\operatorname{diag}\bigl(1-(z^\star_1)^2,\ldots,1-(z^\star_d)^2\bigr)$ 로 적읍시다.
-    1. $\|\mathbf W\|_2<1$ 일 때 사상 $\mathbf z\mapsto\tanh(\mathbf W\mathbf z+\mathbf c)$ 가 축약 사상(contraction)이 되어 고정점이 유일하게 존재하고 $\mathbf I-\mathbf D\mathbf W$ 가 가역임을 보이십시오. :eqref:`eq_mdl-implicit-grad` 의 공식을 사용해 $\nabla_{\mathbf W}\ell$ 을 유도하고, 그것이 $(\mathbf I-\mathbf D\mathbf W)^\top\mathbf a=\mathbf z^\star-\mathbf y$ 를 푸는 수반 벡터 $\mathbf a$ 에 대해 $(\mathbf D\mathbf a)(\mathbf z^\star)^\top$ 과 같음을 보이십시오.
+    1. $\|\mathbf W\|_2<1$ 일 때 사상 $\mathbf z\mapsto\tanh(\mathbf W\mathbf z+\mathbf c)$ 가 축약 사상이 되어 고정점이 유일하게 존재하고 $\mathbf I-\mathbf D\mathbf W$ 가 가역임을 보이십시오. :eqref:`eq_mdl-implicit-grad` 의 공식을 사용해 $\nabla_{\mathbf W}\ell$ 을 유도하고, 그것이 $(\mathbf I-\mathbf D\mathbf W)^\top\mathbf a=\mathbf z^\star-\mathbf y$ 를 푸는 수반 벡터 $\mathbf a$ 에 대해 $(\mathbf D\mathbf a)(\mathbf z^\star)^\top$ 과 같음을 보이십시오.
     1. $d=20$, 표준 정규 분포 행렬 $\mathbf G\in\mathbb R^{d\times d}$, $\mathbf S=\mathbf G+\mathbf G^\top$, 그리고 $\rho\in\{0.5,0.9,0.99\}$ 에 대한 $\mathbf W=\rho\,\mathbf S/\|\mathbf S\|_2$ 를 택하고 $\mathbf c$ 와 $\mathbf y$ 의 원소들을 $\mathcal N(0,0.1^2)$ 에서 독립 추출하십시오. NumPy에서 고정점 반복으로 $\mathbf z^\star$ 를 구하고 선형 풀이 한 번으로 (a)의 그레이디언트를 계산하십시오. 몇 개 원소를 $\ell$ 의 중심 차분과 대조하십시오.
-    1. 전개 미분(unrolled differentiation)은 $\mathbf z_0=\mathbf 0$ 에서 $K$ 번 반복을 실행하고 그 전체를 역전파합니다. 반복당 VJP 한 번씩 손으로 이 역방향 스윕을 구현하십시오. (b)의 그레이디언트 대비 전개 그레이디언트의 상대 오차를 순전파 오차 $\|\mathbf z_K-\mathbf z^\star\|$ 와 함께 $K$ 에 대해 플롯하십시오. 두 오차의 감쇠율을 $\mathbf D\mathbf W$ 의 스펙트럼 반지름과 비교하십시오. $K$ 가 커질 때 두 오차의 비율은 어떻게 거동하며 그 이유는 무엇입니까? 각 그레이디언트의 메모리는 $K$ 에 따라 어떻게 스케일링됩니까?
-    1. 선형 풀이를 $\mathbf a=\mathbf 0$ 에서 시작하는 반복 $\mathbf a\leftarrow(\mathbf z^\star-\mathbf y)+(\mathbf D\mathbf W)^\top\mathbf a$ 의 $m$ 스텝으로 대체하십시오. 이는 :citet:`Geng.Zhang.Bai.ea.2021` 에서 *팬텀 그레이디언트*(phantom gradient)로 사용하는 절단된 노이만 급수(Neumann series)입니다. 이 절단 수반값이 $\mathbf z^\star$ 에서 출발한 $m$ 번의 반복을 역전파한 것과 동일한 그레이디언트를 줌을 보이십시오. 각 $\rho$ 에 대해 절단 그레이디언트와 정확한 그레이디언트 사이의 코사인을 $m$ 에 대해 플롯하십시오. $m=1$ 인 그레이디언트는 선형 풀이가 전혀 필요 없으며 :citet:`Fung.Heaton.Li.ea.2022` 의 야코비 없는 역전파(Jacobian-free backpropagation)입니다. 이 벡터도 여전히 $\ell$ 의 하강 방향입니까?
+    1. 전개 미분은 $\mathbf z_0=\mathbf 0$ 에서 $K$ 번 반복을 실행하고 그 전체를 역전파합니다. 반복당 VJP 한 번씩 손으로 이 역방향 스윕을 구현하십시오. (b)의 그레이디언트 대비 전개 그레이디언트의 상대 오차를 순전파 오차 $\|\mathbf z_K-\mathbf z^\star\|$ 와 함께 $K$ 에 대해 플롯하십시오. 두 오차의 감쇠율을 $\mathbf D\mathbf W$ 의 스펙트럼 반지름과 비교하십시오. $K$ 가 커질 때 두 오차의 비율은 어떻게 거동하며 그 이유는 무엇입니까? 각 그레이디언트의 메모리는 $K$ 에 따라 어떻게 스케일링됩니까?
+    1. 선형 풀이를 $\mathbf a=\mathbf 0$ 에서 시작하는 반복 $\mathbf a\leftarrow(\mathbf z^\star-\mathbf y)+(\mathbf D\mathbf W)^\top\mathbf a$ 의 $m$ 스텝으로 대체하십시오. 이는 :citet:`Geng.Zhang.Bai.ea.2021` 에서 *팬텀 그레이디언트*로 사용하는 절단된 노이만 급수입니다. 이 절단 수반값이 $\mathbf z^\star$ 에서 출발한 $m$ 번의 반복을 역전파한 것과 동일한 그레이디언트를 줌을 보이십시오. 각 $\rho$ 에 대해 절단 그레이디언트와 정확한 그레이디언트 사이의 코사인을 $m$ 에 대해 플롯하십시오. $m=1$ 인 그레이디언트는 선형 풀이가 전혀 필요 없으며 :citet:`Fung.Heaton.Li.ea.2022` 의 야코비 행렬 없는 역전파입니다. 이 벡터도 여전히 $\ell$ 의 하강 방향입니까?
 
 <!--en:0fb82e53-->
-1. [code] **순전파 한 번으로 이계 도함수 구하기.** ($\varepsilon^2\neq0$ 이지만) $\varepsilon^3=0$ 인 $\varepsilon$ 을 덧붙이고 $a+b\varepsilon+c\varepsilon^2$ 을 삼중쌍 $(a,b,c)$ 로 적읍시다.
+1. [code] **순전파 한 번으로 이계 도함수 구하기**. ($\varepsilon^2\neq0$ 이지만) $\varepsilon^3=0$ 인 $\varepsilon$ 을 덧붙이고 $a+b\varepsilon+c\varepsilon^2$ 을 삼중쌍 $(a,b,c)$ 로 적읍시다.
     1. 곱셈 공식 $(a,b,c)(a',b',c')=(aa',\ ab'+ba',\ ac'+bb'+ca')$ 을 유도하고, 해석함수 $\varphi$ 에 대해 $\varphi(a+b\varepsilon+c\varepsilon^2)=\varphi(a)+\varphi'(a)\,b\,\varepsilon+\bigl(\varphi'(a)\,c+\tfrac12\varphi''(a)\,b^2\bigr)\varepsilon^2$ 임을 보이십시오.
     1. `__add__`, `__mul__`, `sin`, `exp`를 갖춘 `Dual2`를 구현하고 $(1.3,1,0)$ 위에서 $f(x)=\sin(x^2)+e^x$ 를 평가하십시오. 결과가 $(f(1.3),\ f'(1.3),\ \tfrac12f''(1.3))$ 임을 보이고 손 계산 공식 $f''(x)=2\cos x^2-4x^2\sin x^2+e^x$ 와 대조해 $f''(1.3)\approx-3.2806$ 을 확인하십시오.
-    1. 방향 $\mathbf v$ 로 입력 시드를 준 $\ell:\mathbb R^n\to\mathbb R$ 에서 $\varepsilon^2$-부분은 무엇을 반환합니까?(정답: 스칼라 숫자 $\tfrac12\mathbf v^\top\mathbf H\mathbf v$.) 역방향 위 순방향 패스 1회와 비교할 때 극화 항등식(polarization)으로 벡터 $\mathbf H\mathbf v$ 를 구하려면 이러한 패스가 몇 번 필요합니까?
+    1. 방향 $\mathbf v$ 로 입력 시드를 준 $\ell:\mathbb R^n\to\mathbb R$ 에서 $\varepsilon^2$-부분은 무엇을 반환합니까?(정답: 스칼라 숫자 $\tfrac12\mathbf v^\top\mathbf H\mathbf v$.) 역방향 위 순방향 패스 1회와 비교할 때 극화 항등식으로 벡터 $\mathbf H\mathbf v$ 를 구하려면 이러한 패스가 몇 번 필요합니까?
     1. $\varepsilon^3=\mathbf 0$ 을 만족하는 $3\times3$ 행렬로 $\varepsilon$ 을 적고 행렬 곱셈으로 (a)의 곱 공식을 검증하십시오.
 
 <!--en:d09b7bf1-->
@@ -388,13 +388,13 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [동기]{.kicker}
 
 <!--en:651d8fa2-->
-- **유한 차분 ($10^8$ 회 패스):** 패스당 10 ms로 $10^8$ 개 매개변수를 하나씩 건드리면 스텝당 약 11.6일이 걸린다.
+- **유한 차분 ($10^8$ 회 패스)**: 패스당 10 ms로 $10^8$ 개 매개변수를 하나씩 건드리면 스텝당 약 11.6일이 걸린다.
 
 <!--en:c0a65159-->
-- **역방향 모드 자동 미분 (1회 스윕):** 순전파 약 3회 시간(~30 ms) 안에 $10^8$ 개의 정확한 편미분값 모두를 반환한다.
+- **역방향 모드 자동 미분 (1회 스윕)**: 순전파 약 3회 시간(~30 ms) 안에 $10^8$ 개의 정확한 편도함수 모두를 반환한다.
 
 <!--en:ae40f438-->
-- **$\mathbf{J} = \mathbf{J}_K \cdots \mathbf{J}_1$ 의 열 대 행:** 순방향 모드는 패스당 입력 열 1개를 전파하고, 역방향 모드는 출력 행 1개를 전파한다.
+- **$\mathbf{J} = \mathbf{J}_K \cdots \mathbf{J}_1$ 의 열 대 행**: 순방향 모드는 패스당 입력 열 1개를 전파하고, 역방향 모드는 출력 행 1개를 전파한다.
 
 <!--en:2610faa3-->
 ::: {.slide title="이원수: 테일러 급수를 대수적으로 절단하기"}
@@ -403,13 +403,13 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [순방향 모드 대수]{.kicker}
 
 <!--en:4f28132f-->
-- **이원수 산술 ($\varepsilon^2 = 0$ 인 $a + b\varepsilon$):** $(a + b\varepsilon)(c + d\varepsilon) = ac + (ad + bc)\varepsilon$ 이 곱 법칙을 자동으로 부호화한다.
+- **이원수 산술 ($\varepsilon^2 = 0$ 인 $a + b\varepsilon$)**: $(a + b\varepsilon)(c + d\varepsilon) = ac + (ad + bc)\varepsilon$ 이 곱 법칙을 자동으로 부호화한다.
 
 <!--en:6b04d306-->
-- **$x = 3$ 에서의 정확한 거듭제곱:** 스텝 크기 오차 없이 $(3 + \varepsilon)^2 = 9 + 6\varepsilon$ 및 $(3 + \varepsilon)^3 = 27 + 27\varepsilon$ 을 얻는다.
+- **$x = 3$ 에서의 정확한 거듭제곱**: 스텝 크기 오차 없이 $(3 + \varepsilon)^2 = 9 + 6\varepsilon$ 및 $(3 + \varepsilon)^3 = 27 + 27\varepsilon$ 을 얻는다.
 
 <!--en:f06cbc23-->
-- **$2 \times 2$ 행렬 동형사상:** $a + b\varepsilon \leftrightarrow \left(\begin{smallmatrix}a & b \\ 0 & a\end{smallmatrix}\right)$.
+- **$2 \times 2$ 행렬 동형사상**: $a + b\varepsilon \leftrightarrow \left(\begin{smallmatrix}a & b \\ 0 & a\end{smallmatrix}\right)$.
 
 <!--en:8c27ac44-->
 ::: {.slide title="이원수 평가가 정확한 도함수를 반환함의 증명"}
@@ -418,10 +418,10 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [구조적 귀납법]{.kicker}
 
 <!--en:095e02f6-->
-- **오버로딩된 기본 연산:** $\varphi(a + b\varepsilon) = \varphi(a) + \varphi'(a)b\varepsilon$ 으로 정의하면 임의의 합성 프로그램에 대해 $f(x + 1\varepsilon) = f(x) + f'(x)\varepsilon$ 이 보장된다.
+- **오버로딩된 기본 연산**: $\varphi(a + b\varepsilon) = \varphi(a) + \varphi'(a)b\varepsilon$ 으로 정의하면 임의의 합성 프로그램에 대해 $f(x + 1\varepsilon) = f(x) + f'(x)\varepsilon$ 이 보장된다.
 
 <!--en:41439316-->
-- **구조적 귀납법 증명:** 기저 사례($c + 0\varepsilon$, $x + 1\varepsilon$)와 귀납 단계($+$, $\times$, $\varphi \circ g$)가 반복문과 분기를 거치며 실행된 경로의 정확한 도함수를 보존한다.
+- **구조적 귀납법 증명**: 기저 사례($c + 0\varepsilon$, $x + 1\varepsilon$)와 귀납 단계($+$, $\times$, $\varphi \circ g$)가 반복문과 분기를 거치며 실행된 경로의 정확한 도함수를 보존한다.
 
 <!--en:ef769299-->
 ::: {.slide title="연산자 오버로딩을 통한 이원수 구현"}
@@ -442,19 +442,19 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [O(n) 병목]{.kicker}
 
 <!--en:4786f646-->
-- **실행당 편도함수 1개:** 입력 $j$ 에 `Dual(x_j, 1.0)` 시드를 주면 $\partial\ell/\partial x_j = p_j$ 하나만 추출되므로 $n$ 개 입력에 $n$ 번의 패스가 필요하다.
+- **실행당 편도함수 1개**: 입력 $j$ 에 `Dual(x_j, 1.0)` 시드를 주면 $\partial\ell/\partial x_j = p_j$ 하나만 추출되므로 $n$ 개 입력에 $n$ 번의 패스가 필요하다.
 
 <!--en:0e36160e-->
-::: {.slide title="야코비–벡터 곱(JVP)과 벡터 접선값"}
+::: {.slide title="야코비–벡터 곱과 벡터 접선값"}
 
 <!--en:a9290b1c-->
 [열 대 산술량]{.kicker}
 
 <!--en:40fe3780-->
-- **방향 JVP:** 입력에 $\mathbf{x} + \mathbf{v}\varepsilon$ 시드를 주면 한 번의 패스로 $\mathbf{f}(\mathbf{x}) + (\mathbf{J}\mathbf{v})\varepsilon$ 을 평가한다.
+- **방향 JVP**: 입력에 $\mathbf{x} + \mathbf{v}\varepsilon$ 시드를 주면 한 번의 패스로 $\mathbf{f}(\mathbf{x}) + (\mathbf{J}\mathbf{v})\varepsilon$ 을 평가한다.
 
 <!--en:549b80fc-->
-- **벡터 접선값 착시:** 길이 $n$ 배열 접선값 $\mathbf{I}_n$ 을 넘기면 파이썬 호출은 한 번이지만 모든 기본 연산에서 동일한 $O(n)$ 벡터 산술을 수행한다.
+- **벡터 접선값 착시**: 길이 $n$ 배열 접선값 $\mathbf{I}_n$ 을 넘기면 파이썬 호출은 한 번이지만 모든 기본 연산에서 동일한 $O(n)$ 벡터 산술을 수행한다.
 
 <!--en:a7b8faee-->
 ::: {.slide title="두 결합 순서: JVP(오른쪽) 대 VJP(왼쪽)"}
@@ -463,13 +463,13 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [복잡도 규칙]{.kicker}
 
 <!--en:2a8139a2-->
-- **중간 야코비 행렬을 절대 실체화하지 않는다:** 자동 미분 엔진은 시드 벡터를 $\mathbf{J} = \mathbf{J}_K \mathbf{J}_{K-1} \cdots \mathbf{J}_1$ 에 한 단계씩 순방향($\mathbf{J}\mathbf{v} = \mathbf{J}_K(\cdots(\mathbf{J}_1\mathbf{v}))$) 또는 역방향으로 곱한다.
+- **중간 야코비 행렬을 절대 실체화하지 않는다**: 자동 미분 엔진은 시드 벡터를 $\mathbf{J} = \mathbf{J}_K \mathbf{J}_{K-1} \cdots \mathbf{J}_1$ 에 한 단계씩 순방향($\mathbf{J}\mathbf{v} = \mathbf{J}_K(\cdots(\mathbf{J}_1\mathbf{v}))$) 또는 역방향으로 곱한다.
   $$\mathbf{u}^\top\mathbf{J} = \bigl((\mathbf{u}^\top\mathbf{J}_K)\mathbf{J}_{K-1}\cdots\bigr)\mathbf{J}_1$$
 
 <!--en:6452ac3f-->
-- **$\mathbf{J} \in \mathbb{R}^{m \times n}$ 의 더 짧은 차원에 맞추기:**
-  - **순방향 모드:** 입력 방향당 $1$ 회 스윕(전체 $\mathbf{J}$ 에 $n$ 회; $n \ll m$ 일 때 이상적).
-  - **역방향 모드:** 출력 방향당 $1$ 회 스윕(전체 $\mathbf{J}$ 에 $m$ 회; 스칼라 손실 $m = 1$ 은 **단 한 번의 스윕**으로 전체 그레이디언트 획득).
+- **$\mathbf{J} \in \mathbb{R}^{m \times n}$ 의 더 짧은 차원에 맞추기**:
+  - **순방향 모드**: 입력 방향당 $1$ 회 스윕(전체 $\mathbf{J}$ 에 $n$ 회; $n \ll m$ 일 때 이상적).
+  - **역방향 모드**: 출력 방향당 $1$ 회 스윕(전체 $\mathbf{J}$ 에 $m$ 회; 스칼라 손실 $m = 1$ 은 **단 한 번의 스윕**으로 전체 그레이디언트 획득).
 
 <!--en:1d7d183c-->
 ::: {.slide title="역방향 모드에 테이프(Wengert 리스트)가 필요한 이유"}
@@ -478,12 +478,12 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [실행 비대칭성]{.kicker}
 
 <!--en:2ee9baee-->
-- **접선값($\dot{v}$) 대 수반값($\bar{v}$):**
+- **접선값($\dot{v}$) 대 수반값($\bar{v}$)**:
   - 접선값 $\dot{v} = \frac{\mathrm{d}v}{\mathrm{d}x}$ 는 $v$ **이전** 연산에만 의존하므로 이력을 저장하지 않고 값과 함께 앞으로 흐른다.
   - 수반값 $\bar{v} = \frac{\mathrm{d}\ell}{\mathrm{d}v}$ 는 $v$ **이후**의 모든 소비자($\bar{v} = \sum_c \bar{c}\frac{\partial c}{\partial v}$)에 의존하므로 실행 흐름을 거슬러 흐른다.
 
 <!--en:71f2c2b4-->
-- **2단계 실행 (Wengert, 1964; Linnainmaa, 1970):** 역방향 모드는 먼저 프로그램을 순방향 실행하며 모든 연산과 중간값을 **테이프**에 기록한 뒤, $\bar{\ell} = 1$ 로부터 역위상 순서로 테이프를 재생해야 한다.
+- **2단계 실행 (Wengert, 1964; Linnainmaa, 1970)**: 역방향 모드는 먼저 프로그램을 순방향 실행하며 모든 연산과 중간값을 **테이프**에 기록한 뒤, $\bar{\ell} = 1$ 로부터 역위상 순서로 테이프를 재생해야 한다.
 
 <!--en:147356e1-->
 ::: {.slide title="40줄짜리 역방향 모드 테이프 엔진의 구조"}
@@ -492,13 +492,13 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [역방향 모드 엔진]{.kicker}
 
 <!--en:cc945a28-->
-- **1. DAG 노드 (`Var`):** `.value`, (`0.0`으로 초기화된) `.grad`, `._parents`, `._backward(g)` 를 저장한다.
+- **1. DAG 노드 (`Var`)**: `.value`, (`0.0`으로 초기화된) `.grad`, `._parents`, `._backward(g)`를 저장한다.
 
 <!--en:56ae4a61-->
-- **2. 국소 VJP 클로저:** 덧셈은 두 부모에 `g`를 더하고, 곱셈은 *상대편* 부모의 순전파 `.value`에 `g`를 곱해 더한다.
+- **2. 국소 VJP 클로저**: 덧셈은 두 부모에 `g`를 더하고, 곱셈은 *상대편* 부모의 순전파 `.value`에 `g`를 곱해 더한다.
 
 <!--en:46eb9ca7-->
-- **3. 후위 위상 정렬:** `node.grad = 1.0` 에서 출발해 `reversed(order)`를 재생하면 `v._backward(v.grad)` 실행 전에 모든 자식 수반값이 누적되어 있다.
+- **3. 후위 위상 정렬**: `node.grad = 1.0`에서 출발해 `reversed(order)`를 재생하면 `v._backward(v.grad)` 실행 전에 모든 자식 수반값이 누적되어 있다.
 
 <!--en:6ad7674e-->
 ::: {.slide title="다이아몬드 테이프 손 계산 추적: +=가 필수인 이유"}
@@ -507,15 +507,15 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [다중 소비자 노드]{.kicker}
 
 <!--en:dff78b7e-->
-- **$(2, -3)$ 에서의 $y = (uv + u)^2$ 순전파 테이프:** $t = uv = -6$, $r = t + u = -4$, $y = r \cdot r = 16$ 을 기록한다.
+- **$(2, -3)$ 에서의 $y = (uv + u)^2$ 순전파 테이프**: $t = uv = -6$, $r = t + u = -4$, $y = r \cdot r = 16$ 을 기록한다.
 
 <!--en:373f8058-->
-- **$\bar{y} = 1$ 에서의 역방향 스윕:**
+- **$\bar{y} = 1$ 에서의 역방향 스윕**:
   - 노드 $r$ 은 $y = r \cdot r$ 의 **양쪽** 인자에 들어가므로 $\bar{r} = \bar{y}r + \bar{y}r = -4 + (-4) = -8$ 이고 $\bar{t} = \bar{r}(1) = -8$ 이다.
   - 입력 $u$ 는 $r = t+u$ 와 $t = uv$ **양쪽**에 들어가므로 $\bar{u} = \bar{r}(1) + \bar{t}(v) = -8 + (-8)(-3) = 16$ 이고 $\bar{v} = \bar{t}(u) = -16$ 이다.
 
 <!--en:0da59514-->
-- **`+=` 가 필수인 이유:** 분기 노드 $r$ 과 $u$ 에서 `=`로 덮어쓰면 병렬 경로가 누락된다.
+- **`+=`가 필수인 이유**: 분기 노드 $r$ 과 $u$ 에서 `=`로 덮어쓰면 병렬 경로가 누락된다.
 
 <!--en:74423e35-->
 ::: {.slide title="장난감 테이프 대 상용 프레임워크 자동 미분"}
@@ -533,22 +533,22 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [산술 예산]{.kicker}
 
 <!--en:525f526d-->
-- **층당 세 번의 행렬 곱 ($\mathbf{h}_k = \mathbf{W}_k\mathbf{h}_{k-1}$):**
+- **층당 세 번의 행렬 곱 ($\mathbf{h}_k = \mathbf{W}_k\mathbf{h}_{k-1}$)**:
   1. 순전파: $\mathbf{h}_k = \mathbf{W}_k\mathbf{h}_{k-1}$ ($d_k d_{k-1}$ 회 곱셈, $\mathbf{h}_{k-1}$ 저장).
   2. 가중치 그레이디언트: $\nabla_{\mathbf{W}_k}\ell = \bar{\mathbf{h}}_k\mathbf{h}_{k-1}^\top$ ($d_k d_{k-1}$ 회 곱셈).
   3. 수반값 하향 전달: $\bar{\mathbf{h}}_{k-1} = \mathbf{W}_k^\top\bar{\mathbf{h}}_k$ ($d_k d_{k-1}$ 회 곱셈).
 
 <!--en:b99048fe-->
-- **총 비용:** 순전파 1회의 $3\times$ (바우어–슈트라센 $3\text{--}5\times$ 상한 이내).
+- **총 비용**: 순전파 1회의 $3\times$ (바우어–슈트라센 $3\text{--}5\times$ 상한 이내).
 
 <!--en:6c3ac6bf-->
 ::: {.slide title="연산 횟수 격차 측정: 80,200 대 802"}
 
 <!--en:a55ebaca-->
-[실증 벤치마크]{.kicker}
+[실험 벤치마크]{.kicker}
 
 <!--en:80cf68d6-->
-- **벤치마크 $f(\mathbf{x}) = (\sum_{j=1}^{200} x_j^2)^2$ ($2n+1 = 401$ 회 연산):** 순방향 모드는 $200 \times 401 = 80{,}200$ 회, 역방향 모드는 $2 \times 401 = 802$ 회 연산을 수행한다($100\times$ 가속).
+- **벤치마크 $f(\mathbf{x}) = (\sum_{j=1}^{200} x_j^2)^2$ ($2n+1 = 401$ 회 연산)**: 순방향 모드는 $200 \times 401 = 80{,}200$ 회, 역방향 모드는 $2 \times 401 = 802$ 회 연산을 수행한다($100\times$ 가속).
 
 <!--en:4f0b3537-->
 ::: {.slide title="메모리 병목과 활성화 체크포인팅"}
@@ -557,13 +557,13 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [메모리-연산 트레이드오프]{.kicker}
 
 <!--en:8d42df11-->
-- **역방향 모드가 메모리 병목인 이유:** $T$ 단계 계산은 역방향 스윕이 소비할 때까지 테이프 위에 $T$ 개 중간 활성화값을 모두 저장한다.
+- **역방향 모드가 메모리 병목인 이유**: $T$ 단계 계산은 역방향 스윕이 소비할 때까지 테이프 위에 $T$ 개 중간 활성화값을 모두 저장한다.
 
 <!--en:dd199fef-->
-- **매 $s$ 번째 단계 체크포인팅 (Chen et al., 2016):** 순전파 중 $T/s$ 개 체크포인트만 저장하고, 역방향 스윕 중 체크포인트에서 길이 $s$ 구간을 크기 $s$ 의 국소 테이프에 재계산한다.
+- **매 $s$ 번째 단계 체크포인팅 (Chen et al., 2016)**: 순전파 중 $T/s$ 개 체크포인트만 저장하고, 역방향 스윕 중 체크포인트에서 길이 $s$ 구간을 크기 $s$ 의 국소 테이프에 재계산한다.
 
 <!--en:ce0e78af-->
-- **최적 구간 길이 $s^\star = \sqrt{T}$:** 피크 메모리는 다음과 같다.
+- **최적 구간 길이 $s^\star = \sqrt{T}$**: 피크 메모리는 다음과 같다.
   $$M(s) = \frac{T}{s} + s \ge 2\sqrt{T}$$
   $T = 400$($s^\star = 20$)에서 **순전파 단 1회 추가**만으로 피크 메모리가 $10\times$($401 \to 40$) 줄어든다.
 
@@ -577,7 +577,7 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 현대 프레임워크는 순방향 모드 `jvp`($\mathbf{J}\mathbf{v}$)와 역방향 모드 `vjp`($\mathbf{u}^\top\mathbf{J}$) 두 선형 연산자를 합성 가능한 고차 변환으로 제공한다. $\mathbf{v} = \mathbf{u} = (1, 2)^\top$ 인 $(0.5, 0.5)^\top$ 에서의 $\mathbf{f}(x, y) = (x + \sin y,\ y + x^2/2)^\top$ 위에서 평가해 본다.
 
 <!--en:4be003e2-->
-$\mathbf{J}\mathbf{v} = (2.7552, 2.5)^\top$ 과 $\mathbf{u}^\top\mathbf{J} = (2.0, 2.8776)$ 모두 스윕 한 번만 필요하며 $m \times n$ 행렬을 할당하지 않는다. 조밀한 야코비 행렬 $\mathbf{J}$ 는 $\min(m, n)$ 이 작거나 $\det \mathbf{J}$ 가 필요할 때(예: 정규화 흐름)만 실체화하라.
+$\mathbf{J}\mathbf{v} = (2.7552, 2.5)^\top$ 과 $\mathbf{u}^\top\mathbf{J} = (2.0, 2.8776)$ 모두 스윕 한 번만 필요하며 $m \times n$ 행렬을 할당하지 않는다. 조밀한 야코비 행렬 $\mathbf{J}$ 는 $\min(m, n)$ 이 작거나 $\det \mathbf{J}$ 가 필요할 때(예: 정규화 흐름)만 실체화한다.
 
 <!--en:f154ddaf-->
 ::: {.slide title="합성 가능한 기본 연산: 프레임워크의 JVP와 VJP" only="mxnet"}
@@ -589,19 +589,19 @@ $\mathbf{J}\mathbf{v} = (2.7552, 2.5)^\top$ 과 $\mathbf{u}^\top\mathbf{J} = (2.
 순방향 모드는 $\mathbf{J}\mathbf{v}$ 를, 역방향 모드는 $\mathbf{u}^\top\mathbf{J}$ 를 제공한다. $\mathbf{v} = \mathbf{u} = (1, 2)^\top$ 인 $(0.5, 0.5)^\top$ 에서의 $\mathbf{f}(x, y) = (x + \sin y,\ y + x^2/2)^\top$ 위에서 평가해 본다.
 
 <!--en:2da4ced5-->
-MXNet의 autograd는 역방향 모드만 지원한다. 이 탭은 행마다 하나씩 두 번의 VJP로 $\mathbf{J}$ 를 만든 뒤 $\mathbf{v}$ 를 곱하며, $2\times2$ 사상에서는 JVP 두 번 이하의 비용이 든다. 조밀한 야코비 행렬 $\mathbf{J}$ 는 $\min(m, n)$ 이 작거나 $\det \mathbf{J}$ 가 필요할 때(예: 정규화 흐름)만 실체화하라.
+MXNet의 autograd는 역방향 모드만 지원한다. 이 탭은 행마다 하나씩 두 번의 VJP로 $\mathbf{J}$ 를 만든 뒤 $\mathbf{v}$ 를 곱하며, $2\times2$ 사상에서는 JVP 두 번 이하의 비용이 든다. 조밀한 야코비 행렬 $\mathbf{J}$ 는 $\min(m, n)$ 이 작거나 $\det \mathbf{J}$ 가 필요할 때(예: 정규화 흐름)만 실체화한다.
 
 <!--en:7e9d2325-->
-::: {.slide title="H를 만들지 않고 계산하는 헤세–벡터 곱(HVP)"}
+::: {.slide title="H를 만들지 않고 계산하는 헤세–벡터 곱"}
 
 <!--en:5591a93f-->
 [이차 자동 미분]{.kicker}
 
 <!--en:2ef33b9a-->
-- **4 TB 헤세 행렬 피하기 ($n = 10^6$):** 이차 최적화 기법에는 $\mathbf{H}\mathbf{v} = \mathbf{J}_{\nabla\ell}(\mathbf{x})\mathbf{v} = \left.\frac{d}{dt}\nabla\ell(\mathbf{x} + t\mathbf{v})\right|_{t=0}$ 만 있으면 된다.
+- **4 TB 헤세 행렬 피하기 ($n = 10^6$)**: 이차 최적화 기법에는 $\mathbf{H}\mathbf{v} = \mathbf{J}_{\nabla\ell}(\mathbf{x})\mathbf{v} = \left.\frac{d}{dt}\nabla\ell(\mathbf{x} + t\mathbf{v})\right|_{t=0}$ 만 있으면 된다.
 
 <!--en:2a7f9002-->
-- **Pearlmutter의 역방향 위 순방향 트릭:** 역방향 모드 그레이디언트 계산에 (접선 시드 $\mathbf{v}$ 를 준) 순방향 모드 JVP 한 번을 통과시키면 두 번째 테이프 기록 없이 $O(n)$ 시간과 메모리로 $\mathbf{H}\mathbf{v}$ 를 구한다.
+- **Pearlmutter의 역방향 위 순방향 트릭**: 역방향 모드 그레이디언트 계산에 (접선 시드 $\mathbf{v}$ 를 준) 순방향 모드 JVP 한 번을 통과시키면 두 번째 테이프 기록 없이 $O(n)$ 시간과 메모리로 $\mathbf{H}\mathbf{v}$ 를 구한다.
 
 <!--en:85b08e80-->
 ::: {.slide title="Log-Sum-Exp 위에서 역방향 위 순방향 HVP 검증하기" only="pytorch,tensorflow,jax"}
@@ -634,10 +634,10 @@ MXNet에는 순방향 모드가 없고 이계 autograd도 `exp`를 지원하지 
 [음함수 정리]{.kicker}
 
 <!--en:fc9c9162-->
-- **평형 층 ($\mathbf{g}(\mathbf{x}^\star, \boldsymbol{\theta}) = \mathbf{0}$):** 근에서 미분하면 솔버 테이프 전개 없이 $O(1)$ 메모리로 $\frac{\partial\mathbf{x}^\star}{\partial\boldsymbol{\theta}} = -\bigl(\frac{\partial\mathbf{g}}{\partial\mathbf{x}}\bigr)^{-1}\frac{\partial\mathbf{g}}{\partial\boldsymbol{\theta}}$ 를 얻는다.
+- **평형 층 ($\mathbf{g}(\mathbf{x}^\star, \boldsymbol{\theta}) = \mathbf{0}$)**: 근에서 미분하면 솔버 테이프 전개 없이 $O(1)$ 메모리로 $\frac{\partial\mathbf{x}^\star}{\partial\boldsymbol{\theta}} = -\bigl(\frac{\partial\mathbf{g}}{\partial\mathbf{x}}\bigr)^{-1}\frac{\partial\mathbf{g}}{\partial\boldsymbol{\theta}}$ 를 얻는다.
 
 <!--en:9cd03012-->
-- **단 한 번의 수반 선형 풀이:** $\mathbf{a} \in \mathbb{R}^d$ 에 대해 $\bigl(\frac{\partial\mathbf{g}}{\partial\mathbf{x}}\bigr)^\top\mathbf{a} = \mathbf{u}$ 를 한 번 푼 뒤 $\mathbf{u}^\top\frac{\partial\mathbf{x}^\star}{\partial\boldsymbol{\theta}} = -\mathbf{a}^\top\frac{\partial\mathbf{g}}{\partial\boldsymbol{\theta}}$ 를 계산한다.
+- **단 한 번의 수반 선형 풀이**: $\mathbf{a} \in \mathbb{R}^d$ 에 대해 $\bigl(\frac{\partial\mathbf{g}}{\partial\mathbf{x}}\bigr)^\top\mathbf{a} = \mathbf{u}$ 를 한 번 푼 뒤 $\mathbf{u}^\top\frac{\partial\mathbf{x}^\star}{\partial\boldsymbol{\theta}} = -\mathbf{a}^\top\frac{\partial\mathbf{g}}{\partial\boldsymbol{\theta}}$ 를 계산한다.
 
 <!--en:0a39f007-->
 ::: {.slide title="음함수 그레이디언트 대 20스텝 뉴턴 반복 전개"}
@@ -658,10 +658,10 @@ $\theta = 0.3$ 에서의 비선형 $2 \times 2$ 연립방정식 $g_1(x, \theta) 
 [경계 조건]{.kicker}
 
 <!--en:b8430f07-->
-- **1. 특이 야코비 행렬 ($\partial g/\partial x = 0$):** $x^2 - \theta = 0$ 의 $\theta = 0$ 에서 $1/(2x^\star)$ 이 0으로 나누게 된다.
+- **1. 특이 야코비 행렬 ($\partial g/\partial x = 0$)**: $x^2 - \theta = 0$ 의 $\theta = 0$ 에서 $1/(2x^\star)$ 이 0으로 나누게 된다.
 
 <!--en:b573b9d4-->
-- **2. 미수렴 솔버 ($\tilde{x}_k \not\to x^\star$):** $\theta = 4$ 의 $k = 1$ 에서는 음함수($0.20$)와 전개($0.50$) 모두 $k \ge 3$ 이 되기 전까지 $0.25$ 를 빗나간다.
+- **2. 미수렴 솔버 ($\tilde{x}_k \not\to x^\star$)**: $\theta = 4$ 의 $k = 1$ 에서는 음함수($0.20$)와 전개($0.50$) 모두 $k \ge 3$ 이 되기 전까지 $0.25$ 를 빗나간다.
 
 <!--en:7ad5fa4d-->
 ::: {.slide title="자동 미분이 고치지 못하는 문제: 조건수가 나쁜 곱"}
@@ -670,10 +670,10 @@ $\theta = 0.3$ 에서의 비선형 $2 \times 2$ 연립방정식 $g_1(x, \theta) 
 [아키텍처 전망]{.kicker}
 
 <!--en:eedf1d6a-->
-- **소실된 숫자의 정확한 계산:** 50개 층이 각각 활성화값을 $0.5\times$ 축소하면 역방향 모드 자동 미분은 $0.5^{50} \approx 8.9 \times 10^{-16}$ 을 빠르고 정확하게 계산하지만 훈련은 멈춰 버린다.
+- **소실된 숫자의 정확한 계산**: 50개 층이 각각 활성화값을 $0.5\times$ 축소하면 역방향 모드 자동 미분은 $0.5^{50} \approx 8.9 \times 10^{-16}$ 을 빠르고 정확하게 계산하지만 훈련은 멈춰 버린다.
 
 <!--en:d0f98d52-->
-- **아키텍처 해법:** $\mathbf{J}_K \cdots \mathbf{J}_1$ 의 특잇값을 $1$ 근처로 유지하려면 Xavier/He 초기화, LayerNorm/BatchNorm, 잔차 스킵 연결이 필요하다.
+- **아키텍처 해법**: $\mathbf{J}_K \cdots \mathbf{J}_1$ 의 특잇값을 $1$ 근처로 유지하려면 Xavier/He 초기화, LayerNorm/BatchNorm, 잔차 스킵 연결이 필요하다.
 
 <!--en:6ba822ce-->
 ::: {.slide title="개념 점검: 자동 미분"}
@@ -685,13 +685,13 @@ $\theta = 0.3$ 에서의 비선형 $2 \times 2$ 연립방정식 $g_1(x, \theta) 
 순방향 대 역방향 모드, 체크포인팅, 음함수 미분에 대한 이해를 점검해 보라.
 
 <!--en:247cb8b0-->
-1. **더 저렴한 모드 고르기:** 인코더 $\mathbf{f} : \mathbb{R}^{3} \to \mathbb{R}^{1000}$ 이 카메라 자세 매개변수 3개를 1000픽셀 렌더링 열로 보내며 전체 $1000 \times 3$ 야코비 행렬 $\mathbf{J}$ 가 필요하다고 하자. 순방향 모드와 역방향 모드는 각각 몇 회의 스윕이 필요한가?
+1. **더 저렴한 모드 고르기**: 인코더 $\mathbf{f} : \mathbb{R}^{3} \to \mathbb{R}^{1000}$ 이 카메라 자세 매개변수 3개를 1000픽셀 렌더링 열로 보내며 전체 $1000 \times 3$ 야코비 행렬 $\mathbf{J}$ 가 필요하다고 하자. 순방향 모드와 역방향 모드는 각각 몇 회의 스윕이 필요한가?
 
 <!--en:b1d28632-->
-2. **활성화 체크포인팅 예산:** 심층 순환 신경망을 $T = 10{,}000$ 시간 스텝 동안 펼친다. 기본 역방향 모드가 저장해야 하는 중간 상태 개수와 최적 1단계 체크포인팅이 달성하는 최소 피크 메모리 $2\sqrt{T}$ 는 얼마인가?
+2. **활성화 체크포인팅 예산**: 심층 순환 신경망을 $T = 10{,}000$ 시간 스텝 동안 펼친다. 기본 역방향 모드가 저장해야 하는 중간 상태 개수와 최적 1단계 체크포인팅이 달성하는 최소 피크 메모리 $2\sqrt{T}$ 는 얼마인가?
 
 <!--en:d1992386-->
-3. **수반 음함수 풀이:** 정칙화 벌점 $\lambda_j$ 가 $d = 5000$ 개인 리지 회귀 $\mathbf{w}^\star(\boldsymbol{\lambda})$ 에서 $\partial\mathbf{w}^\star/\partial\boldsymbol{\lambda}$ 를 직접 구하려면 선형 연립방정식을 $5000$ 번 풀어야 한다. VJP 수반 경로로 $5000$ 개 벌점 전체에 대한 스칼라 검증 손실 $V(\mathbf{w}^\star(\boldsymbol{\lambda}))$ 의 그레이디언트를 구하려면 선형 풀이가 몇 번 필요한가?
+3. **수반 음함수 풀이**: 정칙화 벌점 $\lambda_j$ 가 $d = 5000$ 개인 리지 회귀 $\mathbf{w}^\star(\boldsymbol{\lambda})$ 에서 $\partial\mathbf{w}^\star/\partial\boldsymbol{\lambda}$ 를 직접 구하려면 선형 연립방정식을 $5000$ 번 풀어야 한다. VJP 수반 경로로 $5000$ 개 벌점 전체에 대한 스칼라 검증 손실 $V(\mathbf{w}^\star(\boldsymbol{\lambda}))$ 의 그레이디언트를 구하려면 선형 풀이가 몇 번 필요한가?
 
 <!--en:27050d7c-->
 ::: {.slide title="개념 점검: 자동 미분 (계속)"}
@@ -700,7 +700,7 @@ $\theta = 0.3$ 에서의 비선형 $2 \times 2$ 연립방정식 $g_1(x, \theta) 
 [복습 및 연습]{.kicker}
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:98a9757b-->
 1. 여기서는 $n = 3 \ll m = 1000$ 이므로 **순방향 모드는 테이프 메모리 없이 JVP 스윕 $3$ 회**(입력 열 $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ 당 1회)면 끝나는 반면, 역방향 모드는 VJP 스윕 $1000$ 회가 필요하다.
@@ -709,7 +709,7 @@ $\theta = 0.3$ 에서의 비선형 $2 \times 2$ 연립방정식 $g_1(x, \theta) 
 2. 기본 역방향 모드는 $10{,}000$ 개 상태를 전부 저장하지만, 매 $s^\star = \sqrt{10{,}000} = 100$ 스텝마다 체크포인팅하면 메모리에 최대 $T/s + s = 100 + 100 = 200$ 개 상태만 유지한다(순전파 1회 추가에 **메모리 $50\times$ 절감**).
 
 <!--en:0bf63e8e-->
-3. **단 $1$ 회의 선형 풀이:** 수반 벡터 $\mathbf{a} \in \mathbb{R}^{5000}$ 에 대해 $(\partial\mathbf{g}/\partial\mathbf{w})^\top \mathbf{a} = \nabla_{\mathbf{w}} V$ 를 한 번만 풀면 $-\mathbf{a}^\top(\partial\mathbf{g}/\partial\boldsymbol{\lambda})$ 를 통해 $5000$ 개 하이퍼파라미터 도함수가 모두 얻어진다.
+3. **단 $1$ 회의 선형 풀이**: 수반 벡터 $\mathbf{a} \in \mathbb{R}^{5000}$ 에 대해 $(\partial\mathbf{g}/\partial\mathbf{w})^\top \mathbf{a} = \nabla_{\mathbf{w}} V$ 를 한 번만 풀면 $-\mathbf{a}^\top(\partial\mathbf{g}/\partial\boldsymbol{\lambda})$ 를 통해 $5000$ 개 하이퍼파라미터 도함수가 모두 얻어진다.
 
 <!--en:f38cfc42-->
 ::: {.slide title="요약: 자동 미분 모드와 비용"}
@@ -721,10 +721,10 @@ $\theta = 0.3$ 에서의 비선형 $2 \times 2$ 연립방정식 $g_1(x, \theta) 
 | 기법 / 기술 | 수학적 메커니즘 | 복잡도 및 메모리 특성 |
 
 <!--en:93e98a4f-->
-| **순방향 모드 (JVP)** | 이원수 $f(\mathbf{x}+\mathbf{v}\varepsilon) = f(\mathbf{x}) + (\mathbf{J}\mathbf{v})\varepsilon$ ($\varepsilon^2=0$) | 입력 시드당 $1$ 회 패스 ($\mathbb{R}^n \to \mathbb{R}^m$ 에 $n$ 회); 추가 메모리 $O(1)$ |
+| **순방향 모드(JVP)** | 이원수 $f(\mathbf{x}+\mathbf{v}\varepsilon) = f(\mathbf{x}) + (\mathbf{J}\mathbf{v})\varepsilon$ ($\varepsilon^2=0$) | 입력 시드당 $1$ 회 패스 ($\mathbb{R}^n \to \mathbb{R}^m$ 에 $n$ 회); 추가 메모리 $O(1)$ |
 
 <!--en:7d67e925-->
-| **역방향 모드 (VJP)** | 순전파 테이프 + 역방향 스윕 $\bar{n} = \sum_c \bar{c}\frac{\partial c}{\partial n}$ | 출력 시드당 $1$ 회 스윕 (스칼라 손실은 $1$ 회, 순전파 FLOPs의 $\sim 3\times$); 테이프 메모리 $O(T)$ |
+| **역방향 모드(VJP)** | 순전파 테이프 + 역방향 스윕 $\bar{n} = \sum_c \bar{c}\frac{\partial c}{\partial n}$ | 출력 시드당 $1$ 회 스윕 (스칼라 손실은 $1$ 회, 순전파 FLOPs의 $\sim 3\times$); 테이프 메모리 $O(T)$ |
 
 <!--en:8ee8d5ac-->
 | **층 가중치 그레이디언트** | $\nabla_{\mathbf{W}_k}\ell = \bar{\mathbf{h}}_k \mathbf{h}_{k-1}^\top$, $\bar{\mathbf{h}}_{k-1} = \mathbf{W}_k^\top \bar{\mathbf{h}}_k$ | 순전파 곱셈 $1 d_k d_{k-1}$ 회 대 역전파 곱셈 $2 d_k d_{k-1}$ 회 |

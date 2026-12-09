@@ -240,13 +240,13 @@ R3GAN :cite:`Huang.Gokaslan.Kuleshov.ea.2024` 은 상대론적 페어링 손실(
    :exlabel:`ex_convergence-discrete-simultaneous-update-dirac`
 
 <!--en:1e4201a7-->
-1. **Dirac-GAN에서의 페널티 최적 반응**. $\ell = \log \sigma$ 인 Dirac-GAN 위에서 $V_\gamma(\theta) = \sup_\psi \{V(\theta, \psi) - \gamma\psi^2\}$ 를 고려합시다.
+1. **Dirac-GAN에서의 페널티 최적 반응**. $\ell = \log \sigma$ 인 Dirac-GAN 위에서 $V_\gamma(\theta) = \sup_\psi \{V(\theta, \psi) - \gamma\psi^2\}$ 를 고려하십시오.
     1. 작은 $\theta$ 에 대해 최대화 기울기가 $\psi^\star \approx -\ell'(0)\theta / (2\gamma)$ 이고 $V_\gamma(\theta) = 2\ell(0) + \frac{\ell'(0)^2}{4\gamma}\theta^2 + O(\theta^4)$ 이어서 $W_2(\delta_0, \delta_\theta) = |\theta|$ 인 :eqref:`eq_gan_sobolev` 의 결과와 일치함을 보이십시오.
     1. 이제 $D$ 가 $\gamma\int m\,\|\nabla_x D\|^2$ 페널티를 받는 모든 미분 가능 함수 위에서 움직인다고 합시다. 점질량 $p = \delta_0$ 과 $q_\theta = \delta_\theta$($\theta \neq 0$)에 대해 $\sup_D \{V_\ell(D) - R_1 - R_2\} = 2\sup_t \ell(t)$ 가 $\theta$ 와 무관함을 보이십시오. 그런데도 유한 신경망 크리틱은 왜 간격 너머로 0이 아닌 그레이디언트를 제공합니까?
    :exlabel:`ex_convergence-penalized-best-response`
 
 <!--en:38d187f2-->
-1. **$R_1$ 단독 페널티 대 $R_1 + R_2$ 페널티**. $p = \delta_0$, $q = \delta_1$, $\ell = \log \sigma$ 라 두고 이차 크리틱 $D_c(x) = -cx^2$($c \geq 0$)을 고려합시다.
+1. **$R_1$ 단독 페널티 대 $R_1 + R_2$ 페널티**. $p = \delta_0$, $q = \delta_1$, $\ell = \log \sigma$ 라 두고 이차 크리틱 $D_c(x) = -cx^2$($c \geq 0$)을 고려하십시오.
     1. $D_c$ 에 대해 $R_1$ 과 $R_2$ 를 계산하고 $V_\ell(D_c) - R_1$ 이 $c$ 에 대해 순증가하므로 유한한 최대화점이 존재하지 않음을 보이십시오.
     1. 비포화 생성자 손실 $-\log \sigma(D_c(x'))$ 아래에서 $x' = 1$ 에서의 생성자 그레이디언트 크기가 $c$ 에 따라 한없이 커지는 반면, $R_1 + R_2$ 를 빼 주면 유한한 최대화점 $c^\star < 1/(8\gamma)$ 를 얻음을 보이십시오.
    :exlabel:`ex_convergence-one-sided-penalty`
@@ -268,7 +268,7 @@ R3GAN :cite:`Huang.Gokaslan.Kuleshov.ea.2024` 은 상대론적 페어링 손실(
    :exlabel:`ex_convergence-prove-eqref-eq-gan`
 
 <!--en:92f68bc6-->
-1. [code] **Dirac-GAN에서의 1중심 페널티 동역학**. ● 크리틱 목적 함수에서 1중심 페널티 $\frac{\gamma}{2}(|\psi| - 1)^2$ 을 뺀 WGAN 선형 보수 $\ell(t) = t$($\ell'(0) = 1$)를 고려합시다.
+1. [code] **Dirac-GAN에서의 1중심 페널티 동역학**. ● 크리틱 목적 함수에서 1중심 페널티 $\frac{\gamma}{2}(|\psi| - 1)^2$ 을 뺀 WGAN 선형 보수 $\ell(t) = t$($\ell'(0) = 1$)를 고려하십시오.
     1. $\psi \neq 0$ 에서 동시 그레이디언트 장이 결코 0이 되지 않음을 보이고 $\psi \to 0^\pm$ 일 때 단측 극한이 0이 되는 생성자 위치 $\theta$ 들을 구하십시오.
     1. 1중심 페널티를 쓰도록 `dirac_field`를 수정하고 $\gamma = 1$ 및 $\gamma = 3$ 에서 $h = 0.01$ 로 $(1, 1)$ 부터 40,000스텝 동안 `trajectory`를 실행해 $\gamma = 3$ 일 때 생성자가 $\theta = 3$ 에서 멈춤을 확인하십시오.
    :exlabel:`ex_convergence-one-centered-dynamics`

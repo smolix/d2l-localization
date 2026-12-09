@@ -4,3 +4,7 @@
 7a50909d: Korean SOV word order reorders inline tokens.
 4c633ee7: Korean SOV word order reorders inline tokens.
 74ddeed9: Korean SOV word order reorders inline tokens.
+- `2d2f0dd9`: academic 합니다체 textbook tone (§1.1)
+- `4a8e21c3`: academic 합니다체 textbook tone (§1.1)
+- `15461d5b`: replace body-prose 하십시오 with academic 합니다체 (§1.1)
+- `c20bddd4`: strip forbidden slide_text gloss (wheel) & move colon outside bold (§2.4, §3.3)

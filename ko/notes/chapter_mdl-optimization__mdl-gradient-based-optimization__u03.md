@@ -14,3 +14,8 @@ e88f2e82: Korean SOV word order reorders inline tokens.
 500bb39c: Korean SOV word order reorders inline tokens.
 af29671f: Korean SOV word order reorders inline tokens.
 f12bf86d: Korean SOV word order reorders inline tokens.
+- `551c4325`: Convert full-sentence figure caption from 한다체 to 합니다체 (§1.1)
+- `85b2d681`: Convert proof sentence to 합니다체 (§1.1)
+- `60006109`: Convert full-sentence figure caption from 한다체 to 합니다체 (§1.1)
+- `87987171`: Convert proposition statement uniformly to 합니다체 (§1.1)
+- `fa08144f`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

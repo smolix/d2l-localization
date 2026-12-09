@@ -2,7 +2,7 @@
 # 볼록성
 
 <!--en:ff8ee6bf-->
-훈련 실행이 끝나고 나면 멈춘 지점에 대해 대개 단 한 가지만 알 수 있습니다. 그곳에서는 손실이 더 이상 줄어들지 않는다는 사실입니다. 안전한 스텝 크기의 경사 하강법은 그레이디언트가 거의 0인 그러한 지점에 어김없이 도달하며(:numref:`sec_mdl-gradient-based-optimization`), 뉴턴 방법은 설령 그 정류점이 나중에 안장점으로 밝혀질지라도 더 빨리 도달합니다(:numref:`sec_mdl-curvature-methods`). 그러나 두 보장 모두 다른 어딘가에 훨씬 더 좋은 지점이 숨어 있는지 여부는 알려 주지 못합니다. 이 절에서는 언제 정류점이 실제로 가능한 최선의 지점이 되는지, 그리고 경사 하강법이 얼마나 빠르게 그곳으로 수렴하는지 묻습니다.
+훈련 실행이 끝나고 나면 멈춘 지점에 대해 대개 단 한 가지만 알 수 있습니다. 그곳에서는 손실이 더 이상 줄어들지 않는다는 사실입니다. 안전한 스텝 크기의 경사 하강법은 그레이디언트가 거의 0인 그러한 지점에 어김없이 도달하며(:numref:`sec_mdl-gradient-based-optimization`), 뉴턴법은 설령 그 정류점이 나중에 안장점으로 밝혀질지라도 더 빨리 도달합니다(:numref:`sec_mdl-curvature-methods`). 그러나 두 보장 모두 다른 어딘가에 훨씬 더 좋은 지점이 숨어 있는지 여부는 알려 주지 못합니다. 이 절에서는 언제 정류점이 실제로 가능한 최선의 지점이 되는지, 그리고 경사 하강법이 얼마나 빠르게 그곳으로 수렴하는지 묻습니다.
 
 <!--en:3c25e1d1-->
 간단한 1차원 실험 하나만 봐도 이것이 결코 한가로운 질문이 아님을 알 수 있습니다. 무작위 시작점 $500$ 개에서 먼저 그릇 함수 $f(x) = (x - \tfrac12)^2$ 위에, 이어서 기울어진 이중 우물(double well) 함수 $\phi(x) = (x^2 - 1)^2 + x/2$ 위에 정확히 동일한 경사 하강법 루프를 실행한다고 합시다. 그릇에서는 단 한 번의 예외도 없이 모든 실행이 동일한 최소화점에 안착합니다. 반면 이중 우물에서는 실행의 거의 절반이 전역 최솟값보다 손실이 거의 1만큼이나 높은 더 얕은 골짜기에 갇혀 버립니다. 그곳에 갇힌 실행들 역시 그레이디언트는 0이며—정류성 보장이 약속하는 바는 그것이 전부입니다—그레이디언트만 들여다보아서는 근처에 더 깊은 골짜기가 있다는 단서를 전혀 얻을 수 없습니다.
@@ -23,13 +23,13 @@
 ### 정의와 예제
 
 <!--en:89f8bc2d-->
-기하학적으로 집합 안의 임의의 두 점을 잇는 곧은 선분이 집합 내부에 온전히 머물 때 그 집합은 볼록합니다. 엄밀히 말해 $d$ 차원 점들의 집합 $C \subseteq \mathbb{R}^d$ 가 다음을 만족할 때 **볼록**(convex) 집합이라 부릅니다:
+기하학적으로 집합 안의 임의의 두 점을 잇는 곧은 선분이 집합 내부에 온전히 머물 때 그 집합은 볼록합니다. 엄밀히 말해 $d$ 차원 점들의 집합 $C \subseteq \mathbb{R}^d$ 가 다음을 만족할 때 **볼록** 집합이라 부릅니다:
 
 <!--en:274230d2-->
 $\theta$ 가 $1$ 에서 $0$ 으로 움직임에 따라 결합 $\theta\mathbf{x} + (1-\theta)\mathbf{y}$ 는 $\mathbf{x}$ 에서 $\mathbf{y}$ 까지의 선분을 쓸고 지나갑니다. :numref:`fig_mdl-opt-convex-vs-nonconvex-set` 에서는 볼록 집합을 비볼록 초승달 모양과 대조하고 딥러닝에 가장 자주 등장하는 두 볼록 집합인 확률 심플렉스와 반공간을 함께 보여 줍니다.
 
 <!--en:eb0bdfd1-->
-![볼록 집합 대 비볼록 집합. 왼쪽: 임의의 두 점을 잇는 선분이 내부에 머무는 볼록 집합. 가운데: 두 점을 잇는 현이 집합 밖으로 빠져나가는 비볼록 초승달 영역. 오른쪽: 확률 심플렉스 $\{\mathbf{p}\succeq0,\ \mathbf{1}^\top\mathbf{p}=1\}$ 와 반공간 $\{\mathbf{x}:\mathbf{a}^\top\mathbf{x}\leq b\}$ 는 둘 다 볼록 집합이다.](../img/mdl-opt-convex-vs-nonconvex-set.svg)
+![볼록 집합 대 비볼록 집합. 왼쪽: 임의의 두 점을 잇는 선분이 내부에 머무는 볼록 집합. 가운데: 두 점을 잇는 현이 집합 밖으로 빠져나가는 비볼록 초승달 영역. 오른쪽: 확률 심플렉스 $\{\mathbf{p}\succeq0,\ \mathbf{1}^\top\mathbf{p}=1\}$ 와 반공간 $\{\mathbf{x}:\mathbf{a}^\top\mathbf{x}\leq b\}$ 는 둘 다 볼록 집합입니다.](../img/mdl-opt-convex-vs-nonconvex-set.svg)
 
 <!--en:f2f3f9c0-->
 이 정의가 무엇을 배제하는지 보려면 고리 모양 영역(환형 영역) $\{\mathbf{x} : 1 \le \|\mathbf{x}\| \le 2\}$ 를 생각해 보십시오. 이 집합은 $(\tfrac32, 0)$ 과 $(-\tfrac32, 0)$ 을 둘 다 포함하지만 두 점의 중점은 가운데 구멍에 놓인 원점입니다. 빠진 중점 단 하나만으로도 :eqref:`eq_mdl-opt-convex-set` 의 조건이 깨집니다.
@@ -59,7 +59,7 @@ $\theta$ 가 $1$ 에서 $0$ 으로 움직임에 따라 결합 $\theta\mathbf{x} 
 ### 현 조건
 
 <!--en:e91f5187-->
-첫째 판정법은 도함수가 전혀 필요 없으므로 매끄러운 목적 함수뿐 아니라 절댓값 함수나 힌지 손실에도 똑같이 손쉽게 적용됩니다. 볼록 정의역 $C$ 위의 함수 $f : C \to \mathbb{R}$ 는 그래프가 두 점을 잇는 모든 현 위나 그 아래쪽에 놓일 때 **볼록**(convex) 함수라 부릅니다:
+첫째 판정법은 도함수가 전혀 필요 없으므로 매끄러운 목적 함수뿐 아니라 절댓값 함수나 힌지 손실에도 똑같이 손쉽게 적용됩니다. 볼록 정의역 $C$ 위의 함수 $f : C \to \mathbb{R}$ 는 그래프가 두 점을 잇는 모든 현 위나 그 아래쪽에 놓일 때 **볼록** 함수라 부릅니다:
 
 <!--en:9857a3e8-->
 여기서 좌변은 $\mathbf{x}$ 와 $\mathbf{y}$ 사이의 선분 위 한 점에서 $f$ 를 평가한 값이고, 우변은 그 점 바로 위에서 $(\mathbf{x}, f(\mathbf{x}))$ 와 $(\mathbf{y}, f(\mathbf{y}))$ 를 잇는 곧은 현의 높이입니다. 구체적인 사례를 확인해 봅시다. $f(x) = x^2$ 에서 $x = 0$, $y = 2$, $\theta = \tfrac12$ 로 놓으면 그래프는 $f(1) = 1$ 에 놓이는 반면 현은 $\tfrac12 \cdot 0 + \tfrac12 \cdot 4 = 2$ 에 놓여 실제로 $1 \le 2$ 가 성립합니다. 임의의 $x$, $y$, $\theta$ 에 대해 제곱을 전개해 보면 현과 그래프 사이의 높이 차이는 다음과 같습니다:
@@ -74,28 +74,28 @@ $\theta$ 가 $1$ 에서 $0$ 으로 움직임에 따라 결합 $\theta\mathbf{x} 
 볼록 함수와 볼록 집합은 같은 기하학적 동전의 양면입니다. $f$ 의 **에피그래프**(epigraph)는 그래프 위와 그 위쪽 영역 전체인 $\{(\mathbf{x}, t) : t \ge f(\mathbf{x})\}$ 입니다. 에피그래프 안의 두 점을 잇는 현이 그래프 위에 머무는 조건이 정확히 :eqref:`eq_mdl-opt-chord` 의 성립 조건이므로, 함수 $f$ 가 볼록일 필요충분조건은 에피그래프가 볼록 집합인 것입니다. 또한 볼록성은 **하위 등위집합**(sublevel set) $\{\mathbf{x} \in C : f(\mathbf{x}) \le c\}$ 를 통해 함수에서 집합으로 전달됩니다. $f(\mathbf{x}) \le c$ 이고 $f(\mathbf{y}) \le c$ 이면 현 부등식으로부터 즉시 $f(\theta\mathbf{x} + (1-\theta)\mathbf{y}) \le \theta c + (1-\theta) c = c$ 를 얻기 때문입니다. 볼록한 $g$ 로 쓴 모든 부등식 제약 조건 $g(\mathbf{x}) \le 0$ 이 자동으로 볼록 실행 가능 영역을 깎아 내는 이유가 바로 여기에 있습니다. :numref:`fig_mdl-opt-epigraph-sublevel`(a)는 포물선에 대해 두 집합을 함께 보여 줍니다.
 
 <!--en:51ced664-->
-![에피그래프와 하위 등위집합. (a) 볼록 함수 $f(x) = \tfrac12 x^2 + \tfrac14$ 의 에피그래프(음영 영역, 위로 끝없이 이어짐)는 볼록 집합이므로 임의의 두 점을 잇는 현이 내부에 머문다. 높이 $c$ 에서 에피그래프를 잘라 $x$ 축으로 사영하면 하위 등위집합 $\{f \le c\}$ 가 된다. (b) $f(x) = \sqrt{|x|}$ 의 모든 하위 등위집합은 구간이지만 에피그래프는 볼록하지 않다. 현의 중점이 그래프 아래로 내려가기 때문이다.](../img/mdl-opt-epigraph-sublevel.svg)
+![에피그래프와 하위 등위집합. (a) 볼록 함수 $f(x) = \tfrac12 x^2 + \tfrac14$ 의 에피그래프(음영 영역, 위로 끝없이 이어짐)는 볼록 집합이므로 임의의 두 점을 잇는 현이 내부에 머뭅니다. 높이 $c$ 에서 에피그래프를 잘라 $x$ 축으로 사영하면 하위 등위집합 $\{f \le c\}$ 가 됩니다. (b) $f(x) = \sqrt{|x|}$ 의 모든 하위 등위집합은 구간이지만 에피그래프는 볼록하지 않습니다. 현의 중점이 그래프 아래로 내려가기 때문입니다.](../img/mdl-opt-epigraph-sublevel.svg)
 
 <!--en:cfa27d6b-->
 하지만 역은 성립하지 않으니 주의하십시오. $f(x) = \sqrt{|x|}$ 의 모든 하위 등위집합은 볼록 구간 $\{|x| \le c^2\}$ 이지만 $f$ 자체는 볼록하지 않습니다. $x = 0$, $y = 1$, $\theta = \tfrac12$ 에서 그래프는 $\sqrt{1/2} \approx 0.71$ 에 놓이는 반면 현은 그 아래인 $0.5$ 에 놓입니다(:numref:`fig_mdl-opt-epigraph-sublevel`(b)).
 
 <!--en:2a5e20d5-->
-### 국소 최소점은 전역 최소점이다
+### 국소 최소점의 전역 최적성
 
 <!--en:11cd2ece-->
 놀랍게도 현 조건 하나만으로 도입부에서 던진 질문에 이미 답할 수 있습니다. :numref:`fig_mdl-opt-local-equals-global` 에서는 볼록 목적 함수의 단일 분지와 이중 우물의 경쟁하는 두 분지를 대조해 보여 줍니다.
 
 <!--en:4d0516ac-->
-![(a) 볼록 목적 함수에서는 작은 고정 스텝의 경사 하강법이 어느 시작점에서든 전역 최소화점에 도달한다. (b) 이중 우물에서는 동일한 업데이트가 시작점에 따라 서로 다른 최소점에 도달하며 두 분지는 국소 최대점에서 만난다.](../img/mdl-opt-local-equals-global.svg)
+![(a) 볼록 목적 함수에서는 작은 고정 스텝의 경사 하강법이 어느 시작점에서든 전역 최소화점에 도달합니다. (b) 이중 우물에서는 동일한 업데이트가 시작점에 따라 서로 다른 최소점에 도달하며 두 분지는 국소 최대점에서 만납니다.](../img/mdl-opt-local-equals-global.svg)
 
 <!--en:14171149-->
-**명제 (국소 최소점은 전역 최소점이다).** *볼록 집합 $C$ 위에서 $f$ 가 볼록이면 $C$ 위에서 $f$ 의 모든 국소 최소화점은 전역 최소화점이다.*
+**명제 (국소 최소점의 전역 최적성).** *볼록 집합 $C$ 위에서 $f$ 가 볼록이면 $C$ 위에서 $f$ 의 모든 국소 최소화점은 전역 최소화점입니다.*
 
 <!--en:14a5c097-->
-**증명.** $\mathbf{x}^\star$ 를 국소 최소화점이라 하고 $\mathbf{y} \in C$ 를 임의의 다른 점이라 하자. 충분히 작은 $\theta > 0$ 에 대해 $\mathbf{y}$ 를 향한 선분 위의 점 $\mathbf{z}_\theta = (1-\theta)\mathbf{x}^\star + \theta\mathbf{y}$ 는 $\mathbf{x}^\star$ 가 최소인 근방 안에 들어온다. 국소 최소성과 현 부등식을 결합하면 다음을 얻는다:
+**증명.** $\mathbf{x}^\star$ 를 국소 최소화점이라 하고 $\mathbf{y} \in C$ 를 임의의 다른 점이라 합시다. 충분히 작은 $\theta > 0$ 에 대해 $\mathbf{y}$ 를 향한 선분 위의 점 $\mathbf{z}_\theta = (1-\theta)\mathbf{x}^\star + \theta\mathbf{y}$ 는 $\mathbf{x}^\star$ 가 최소인 근방 안에 들어옵니다. 국소 최소성과 현 부등식을 결합하면 다음을 얻습니다:
 
 <!--en:b27b891b-->
-양변에서 $(1-\theta)f(\mathbf{x}^\star)$ 를 빼고 $\theta > 0$ 으로 나누면 $f(\mathbf{x}^\star) \le f(\mathbf{y})$ 가 된다. $\blacksquare$
+양변에서 $(1-\theta)f(\mathbf{x}^\star)$ 를 빼고 $\theta > 0$ 으로 나누면 $f(\mathbf{x}^\star) \le f(\mathbf{y})$ 가 됩니다. $\blacksquare$
 
 <!--en:6c1143fe-->
 기하학적 그림도 그만큼 명쾌합니다. 만약 $C$ 어딘가에 엄격히 더 나은 점 $\mathbf{y}$ 가 존재한다면 $\mathbf{x}^\star$ 에서 $\mathbf{y}$ 를 향하는 현이 즉시 내리막으로 기울어져 $\mathbf{x}^\star$ 에 아무리 가까운 곳에서도 그래프를 $f(\mathbf{x}^\star)$ 아래로 끌어내릴 것이며, 이는 국소 최소성에 모순됩니다.
@@ -119,7 +119,7 @@ $\theta$ 가 $1$ 에서 $0$ 으로 움직임에 따라 결합 $\theta\mathbf{x} 
 $x = 1$ 에서의 $f(x) = x^2$ 으로 이를 확인해 보십시오. 접선은 $1 + 2(y - 1) = 2y - 1$ 이고 그래프와 접선 사이의 수직 간격은 모든 $y$ 에 대해 $y^2 - (2y - 1) = (y - 1)^2 \ge 0$ 입니다. :eqref:`eq_mdl-opt-first-order` 의 진술이 얼마나 강력한지 잠시 음미해 보십시오. 단 한 점 $\mathbf{x}$ 에서 계산한 단 하나의 그레이디언트가 정의역의 다른 모든 점에서 $f$ 를 아래로부터 제어합니다. 이 절 나머지 부분에 나오는 거의 모든 증명이 이 부등식 하나에 기대고 있습니다. :numref:`fig_mdl-opt-chord-above-graph` 에서는 처음 두 판정법을 나란히 보여 줍니다. 현은 그래프 위에 놓이고 접선은 그래프 아래에 놓입니다.
 
 <!--en:992465aa-->
-![서로 동치인 두 조건. (a) 그래프의 두 점을 잇는 현은 그래프 위에 놓인다: $f(\theta\mathbf{x}+(1-\theta)\mathbf{y})\le\theta f(\mathbf{x})+(1-\theta)f(\mathbf{y})$. (b) 임의의 점에서의 접선은 그래프 아래에 놓인다: $f(\mathbf{y})\ge f(\mathbf{x})+\nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x})$.](../img/mdl-opt-chord-above-graph.svg)
+![서로 동치인 두 조건. (a) 그래프의 두 점을 잇는 현은 그래프 위에 놓입니다: $f(\theta\mathbf{x}+(1-\theta)\mathbf{y})\le\theta f(\mathbf{x})+(1-\theta)f(\mathbf{y})$. (b) 임의의 점에서의 접선은 그래프 아래에 놓입니다: $f(\mathbf{y})\ge f(\mathbf{x})+\nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x})$.](../img/mdl-opt-chord-above-graph.svg)
 
 <!--en:995af2b5-->
 ### 2계 조건
@@ -140,28 +140,28 @@ $x = 1$ 에서의 $f(x) = x^2$ 으로 이를 확인해 보십시오. 접선은 $
 이제 세 판정법이 정확히 똑같은 함수 부류를 가려냄을 확인합시다. 증명은 짧은 네 부분으로 이루어지며, 그중 둘째 부분은 꼭 기억해 둘 만합니다. 현의 *중간점*에서 접선 하한을 적용하면 그레이디언트 항들이 서로 상쇄되는데, 바로 이 기법을 옌센 부등식 증명에서도 그대로 쓸 것입니다.
 
 <!--en:986a4d51-->
-**명제 (세 특성화의 동치성).** *열린 볼록 정의역 $C$ 위에서 $f$ 가 미분 가능하다고 하자. 그러면 :eqref:`eq_mdl-opt-chord` 의 현 조건과 :eqref:`eq_mdl-opt-first-order` 의 1계 조건은 서로 동치이다. $f$ 가 두 번 미분 가능하면 두 조건 모두 $C$ 위에서 $\nabla^2 f(\mathbf{x}) \succeq 0$ 인 것과 동치이다.*
+**명제 (세 특성화의 동치성).** *열린 볼록 정의역 $C$ 위에서 $f$ 가 미분 가능하다고 합시다. 그러면 :eqref:`eq_mdl-opt-chord` 의 현 조건과 :eqref:`eq_mdl-opt-first-order` 의 1계 조건은 서로 동치입니다. $f$ 가 두 번 미분 가능하면 두 조건 모두 $C$ 위에서 $\nabla^2 f(\mathbf{x}) \succeq 0$ 인 것과 동치입니다.*
 
 <!--en:e4bcfe29-->
-**증명.** *(현 $\Rightarrow$ 1계.)* $\mathbf{x}, \mathbf{y} \in C$ 와 $\theta \in (0, 1]$ 을 고정하자. 중간점 $\mathbf{x} + \theta(\mathbf{y} - \mathbf{x})$ 에서 현 부등식을 적용하고 양변에서 $f(\mathbf{x})$ 를 뺀 뒤 $\theta$ 로 나누면 다음을 얻는다:
+**증명.** *(현 $\Rightarrow$ 1계.)* $\mathbf{x}, \mathbf{y} \in C$ 와 $\theta \in (0, 1]$ 을 고정합시다. 중간점 $\mathbf{x} + \theta(\mathbf{y} - \mathbf{x})$ 에서 현 부등식을 적용하고 양변에서 $f(\mathbf{x})$ 를 뺀 뒤 $\theta$ 로 나누면 다음을 얻습니다:
 
 <!--en:d53a5641-->
-$\theta \downarrow 0$ 극한을 취하면 좌변이 방향 도함수 $\nabla f(\mathbf{x})^\top(\mathbf{y} - \mathbf{x})$ 로 수렴하여 :eqref:`eq_mdl-opt-first-order` 의 식을 얻는다.
+$\theta \downarrow 0$ 극한을 취하면 좌변이 방향 도함수 $\nabla f(\mathbf{x})^\top(\mathbf{y} - \mathbf{x})$ 로 수렴하여 :eqref:`eq_mdl-opt-first-order` 의 식을 얻습니다.
 
 <!--en:e0c7e4fb-->
-*(1계 $\Rightarrow$ 현.)* $\mathbf{z} = \theta\mathbf{x} + (1-\theta)\mathbf{y}$ 라 놓고 $\mathbf{z}$ 에서 각 끝점을 향해 접선 하한을 한 번씩, 총 두 번 적용하자:
+*(1계 $\Rightarrow$ 현.)* $\mathbf{z} = \theta\mathbf{x} + (1-\theta)\mathbf{y}$ 라 놓고 $\mathbf{z}$ 에서 각 끝점을 향해 접선 하한을 한 번씩, 총 두 번 적용합시다:
 
 <!--en:82d30ac3-->
-첫째 부등식에 $\theta$ 를, 둘째 부등식에 $1 - \theta$ 를 곱해 더하자. 선형 항들은 합쳐져 $\nabla f(\mathbf{z})^\top(\theta\mathbf{x} + (1-\theta)\mathbf{y} - \mathbf{z}) = 0$ 이 되므로 :eqref:`eq_mdl-opt-chord` 만 남는다.
+첫째 부등식에 $\theta$ 를, 둘째 부등식에 $1 - \theta$ 를 곱해 더합시다. 선형 항들은 합쳐져 $\nabla f(\mathbf{z})^\top(\theta\mathbf{x} + (1-\theta)\mathbf{y} - \mathbf{z}) = 0$ 이 되므로 :eqref:`eq_mdl-opt-chord` 만 남습니다.
 
 <!--en:477e3ca3-->
-*(2계 $\Rightarrow$ 1계.)* $g(t) = f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))$ 를 정의해 $f$ 를 $\mathbf{x}$ 와 $\mathbf{y}$ 사이의 선분으로 제한하자. 그 이계도함수는 $g''(t) = (\mathbf{y} - \mathbf{x})^\top \nabla^2 f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))\,(\mathbf{y} - \mathbf{x}) \ge 0$ 이다. 라그랑주 나머지항을 갖는 테일러 정리(:numref:`sec_mdl-single_variable_calculus`)에 의해 어떤 $\tau \in (0, 1)$ 에 대해 $g(1) = g(0) + g'(0) + \tfrac12 g''(\tau)$ 가 성립한다. 음이 아닌 나머지항을 버리면 :eqref:`eq_mdl-opt-first-order` 의 부등식을 얻는다.
+*(2계 $\Rightarrow$ 1계.)* $g(t) = f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))$ 를 정의해 $f$ 를 $\mathbf{x}$ 와 $\mathbf{y}$ 사이의 선분으로 제한합시다. 그 이계도함수는 $g''(t) = (\mathbf{y} - \mathbf{x})^\top \nabla^2 f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))\,(\mathbf{y} - \mathbf{x}) \ge 0$ 입니다. 라그랑주 나머지항을 갖는 테일러 정리(:numref:`sec_mdl-single_variable_calculus`)에 의해 어떤 $\tau \in (0, 1)$ 에 대해 $g(1) = g(0) + g'(0) + \tfrac12 g''(\tau)$ 가 성립합니다. 음이 아닌 나머지항을 버리면 :eqref:`eq_mdl-opt-first-order` 의 부등식을 얻습니다.
 
 <!--en:9e1372f8-->
-*(1계 $\Rightarrow$ 2계.)* 귀류법을 쓰기 위해 어떤 $\mathbf{x} \in C$ 와 방향 $\mathbf{v}$ 에서 $\mathbf{v}^\top \nabla^2 f(\mathbf{x})\, \mathbf{v} < 0$ 이라 가정하자. $\mathbf{v}$ 를 따라 $f$ 를 전개하면 다음과 같다:
+*(1계 $\Rightarrow$ 2계.)* 귀류법을 쓰기 위해 어떤 $\mathbf{x} \in C$ 와 방향 $\mathbf{v}$ 에서 $\mathbf{v}^\top \nabla^2 f(\mathbf{x})\, \mathbf{v} < 0$ 이라 가정합시다. $\mathbf{v}$ 를 따라 $f$ 를 전개하면 다음과 같습니다:
 
 <!--en:27160f2f-->
-충분히 작은 $t > 0$ 에서는 음의 이차항이 $o(t^2)$ 나머지항을 지배하므로 $f(\mathbf{x} + t\mathbf{v})$ 가 접선 값 $f(\mathbf{x}) + t \nabla f(\mathbf{x})^\top\mathbf{v}$ 보다 엄격하게 아래로 내려가 :eqref:`eq_mdl-opt-first-order` 에 모순된다. $\blacksquare$
+충분히 작은 $t > 0$ 에서는 음의 이차항이 $o(t^2)$ 나머지항을 지배하므로 $f(\mathbf{x} + t\mathbf{v})$ 가 접선 값 $f(\mathbf{x}) + t \nabla f(\mathbf{x})^\top\mathbf{v}$ 보다 엄격하게 아래로 내려가 :eqref:`eq_mdl-opt-first-order` 에 모순됩니다. $\blacksquare$
 
 <!--en:ef309e68-->
 ### 세 판정법의 수치 점검
@@ -185,7 +185,7 @@ $\theta \downarrow 0$ 극한을 취하면 좌변이 방향 도함수 $\nabla f(\
 기하학적으로 $f$ 의 그래프는 $\mathbf{x}$ 에서의 접선 위뿐만 아니라 그 점에서 접하는 곡률 $\mu$ 인 포물선 위쪽에 놓여야 합니다. $h$ 에 2계 조건을 적용하면 행렬 판정법을 얻습니다. 두 번 미분 가능한 $f$ 가 $\mu$-강볼록일 필요충분조건은 모든 곳에서 $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$ 인 것입니다(단, $\mathbf{I}$ 는 항등 행렬). 따라서 $x^2$ 은 $2$-강볼록인 반면, $x^4$ 는 모든 $\mu > 0$ 에 대해 $f''(0) = 0 < \mu$ 이므로 $0$ 의 어떤 근방 위에서도 강볼록이 되지 못합니다. 실무적으로 반가운 덤도 있습니다. 임의의 볼록 손실에 리지 페널티 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 을 더하면 거기서 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 을 뺐을 때 원래의 볼록 손실이 복원되므로 합이 즉시 $\lambda$-강볼록이 됩니다. 즉 가중치 감쇠는 매개변수를 줄일 뿐만 아니라 강볼록성을 보장해 줍니다.
 
 <!--en:93c9238c-->
-![(a) 볼록, 엄격 볼록, 강볼록: $x$ 는 현이 그래프 위에 겹치고, $x^4$ 는 원점에서 평평하며, $x^2$ 은 모든 곳에서 휜다. (b) $\mu$-강볼록이면서 $L$-매끄러운 함수(여기서는 $f(x)=\tfrac12x^2+3\log\cosh x$)는 $x_0=1$ 에서 접하는 곡률 $\mu=1$ 과 $L=4$ 인 두 포물선 사이에 끼이며, 두 곡률의 비율이 $\kappa$ 이다.](../img/mdl-opt-convexity-hierarchy.svg)
+![(a) 볼록, 엄격 볼록, 강볼록: $x$ 는 현이 그래프 위에 겹치고, $x^4$ 는 원점에서 평평하며, $x^2$ 은 모든 곳에서 휩니다. (b) $\mu$-강볼록이면서 $L$-매끄러운 함수(여기서는 $f(x)=\tfrac12x^2+3\log\cosh x$)는 $x_0=1$ 에서 접하는 곡률 $\mu=1$ 과 $L=4$ 인 두 포물선 사이에 끼이며, 두 곡률의 비율이 $\kappa$ 입니다.](../img/mdl-opt-convexity-hierarchy.svg)
 
 <!--en:d5ffa2c7-->
 강볼록성은 매끄러움과 자연스러운 짝을 이룹니다. :numref:`subsec_mdl-gd-smoothness` 에서 그레이디언트가 $L$-립시츠($\|\nabla f(\mathbf{x}) - \nabla f(\mathbf{y})\| \le L\|\mathbf{x} - \mathbf{y}\|$)일 때 $f$ 를 **$L$-매끄러운** 함수라 불렀고, 두 번 미분 가능한 볼록 함수에서는 이것이 $\nabla^2 f \preceq L\mathbf{I}$ 를 뜻함을 상기합시다. 매끄러움은 그래프 위에 이차 상한 $f(\mathbf{y}) \le f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y} - \mathbf{x}) + \tfrac{L}{2}\|\mathbf{y} - \mathbf{x}\|^2$ 을 씌우고, 강볼록성은 그래프 아래에 :eqref:`eq_mdl-opt-strong-convexity` 의 이차 하한을 받쳐 줍니다. 이계도함수 $f''(x) = 1 + 3/\cosh^2 x$ 가 $\mu = 1$ 과 $L = 4$ 사이를 오가는 $f(x) = \tfrac12 x^2 + 3\log\cosh x$ 에 대해 :numref:`fig_mdl-opt-convexity-hierarchy`(b)가 보여 주듯, 두 성질이 합쳐지면 $f$ 는 곡률이 $\mu$ 와 $L$ 인 두 접포물선 사이에 끼이게 됩니다.
@@ -203,7 +203,7 @@ $\ell_1$ 노름 $\|\mathbf{x}\|_1$ 이나 힌지 손실 $\max(0, 1 - z)$ 처럼 
 $\mathbf{x}$ 에서의 모든 부분 그레이디언트들의 집합을 **부분 미분**(subdifferential)이라 부르고 $\partial f(\mathbf{x})$ 로 표기합니다. 볼록 함수 $f$ 가 미분 가능한 곳에서는 부분 미분이 단일 벡터 집합 $\{\nabla f(\mathbf{x})\}$ 로 축소됩니다. 그러나 모서리에서는 지지 기울기들의 부채꼴 집합 전체로 펼쳐집니다(:numref:`fig_mdl-opt-subgradient-fan`). $x = 0$ 에서의 $f(x) = |x|$ 는 모든 기울기 $g \in [-1, 1]$ 이 모든 $y$ 에 대해 $|y| \ge g y$ 를 만족하므로 $\partial f(0) = [-1, 1]$ 이고, 마찬가지로 꺾임점 $z = 1$ 에서의 힌지 손실 $\max(0, 1 - z)$ 는 $\partial f(1) = [-1, 0]$ 을 줍니다.
 
 <!--en:1c09a385-->
-![$f(x) = |x|$ 의 꺾임점에서는 그레이디언트가 존재하지 않지만 부분 미분은 집합을 이룬다. 모든 기울기 $g \in \left(-1, 1\right)$ 은 V자 아래에 놓이는 지지 직선을 정의하고 양 끝 기울기 $\pm 1$ 은 두 가지 자체를 따라 놓이므로 $\partial f(0)$ 은 $-1$ 부터 $1$ 까지의 구간 전체가 된다. 기울기가 0인 원소(주황색)는 미분 가능성 없이도 모서리가 최소점임을 보증하는 최적성 인증서 $0 \in \partial f(0)$ 이다.](../img/mdl-opt-subgradient-fan.svg)
+![$f(x) = |x|$ 의 꺾임점에서는 그레이디언트가 존재하지 않지만 부분 미분은 집합을 이룹니다. 모든 기울기 $g \in \left(-1, 1\right)$ 은 V자 아래에 놓이는 지지 직선을 정의하고 양 끝 기울기 $\pm 1$ 은 두 가지 자체를 따라 놓이므로 $\partial f(0)$ 은 $-1$ 부터 $1$ 까지의 구간 전체가 됩니다. 기울기가 0인 원소(주황색)는 미분 가능성 없이도 모서리가 최소점임을 보증하는 최적성 인증서 $0 \in \partial f(0)$ 입니다.](../img/mdl-opt-subgradient-fan.svg)
 
 <!--en:656c7b8d-->
 이로부터 도함수 없는 최적성 판정법이 즉시 얻어집니다. $\mathbf{x}^\star$ 가 $f$ 를 최소화할 필요충분조건은 $\mathbf{0} \in \partial f(\mathbf{x}^\star)$ 인 것입니다. 증명은 한 줄짜리 동어반복입니다. :eqref:`eq_mdl-opt-subgradient` 에 $\mathbf{g} = \mathbf{0}$ 을 대입하면 모든 $\mathbf{y}$ 에 대해 $f(\mathbf{y}) \ge f(\mathbf{x}^\star)$ 가 되는데, 이는 문자 그대로 전역 최소화점의 정의입니다.
@@ -236,16 +236,16 @@ $\mathbf{x}$ 에서의 모든 부분 그레이디언트들의 집합을 **부분
 합이 1인 음이 아닌 가중치들은 점 $\mathbf{x}_i$ 들 위의 이산 확률 분포를 정의하므로, 자연스러운 일반화는 유한 평균을 임의의 기댓값으로 대체하는 것입니다.
 
 <!--en:ec16afbb-->
-**명제 (옌센 부등식).** *볼록 집합 $C \subseteq \mathbb{R}^d$ 위에서 $f$ 가 볼록이고, $\mathbf{Z}$ 는 $\mathbb{E}\|\mathbf{Z}\| < \infty$ 이며 평균 $\mathbf{m} = \mathbb{E}[\mathbf{Z}]$ 가 $C$ 의 내부에 놓이는 $C$-값 확률 벡터라 하자. 그러면 다음이 성립한다:*
+**명제 (옌센 부등식).** *볼록 집합 $C \subseteq \mathbb{R}^d$ 위에서 $f$ 가 볼록이고, $\mathbf{Z}$ 는 $\mathbb{E}\|\mathbf{Z}\| < \infty$ 이며 평균 $\mathbf{m} = \mathbb{E}[\mathbf{Z}]$ 가 $C$ 의 내부에 놓이는 $C$-값 확률 벡터라 합시다. 그러면 다음이 성립합니다:*
 
 <!--en:3485b54c-->
-*$f$ 가 엄격 볼록이면 등호가 성립할 필요충분조건은 확률 1로 $\mathbf{Z} = \mathbf{m}$ 인 것이다.*
+*$f$ 가 엄격 볼록이면 등호가 성립할 필요충분조건은 확률 1로 $\mathbf{Z} = \mathbf{m}$ 인 것입니다.*
 
 <!--en:4cb30ec0-->
-**증명.** $\mathbf{m}$ 이 $C$ 의 내부에 놓이므로 $f$ 는 적어도 하나의 부분 그레이디언트 $\mathbf{g} \in \partial f(\mathbf{m})$ 을 갖는다. $\mathbf{m}$ 에서의 지지 초평면은 모든 실현값에 대해 동시에 $f$ 를 아래로부터 제어한다. 즉 :eqref:`eq_mdl-opt-subgradient` 에 의해 다음과 같다:
+**증명.** $\mathbf{m}$ 이 $C$ 의 내부에 놓이므로 $f$ 는 적어도 하나의 부분 그레이디언트 $\mathbf{g} \in \partial f(\mathbf{m})$ 을 갖습니다. $\mathbf{m}$ 에서의 지지 초평면은 모든 실현값에 대해 동시에 $f$ 를 아래로부터 제어합니다. 즉 :eqref:`eq_mdl-opt-subgradient` 에 의해 다음과 같습니다:
 
 <!--en:7ff0f251-->
-이제 양변에 기댓값을 취하자. $\mathbb{E}[\mathbf{Z} - \mathbf{m}] = \mathbf{0}$ 이므로 선형 항이 사라져 $\mathbb{E}[f(\mathbf{Z})] \ge f(\mathbf{m})$ 만 남는다. $f$ 가 엄격 볼록일 때 이 지지 초평면은 *오직* $\mathbf{m}$ 에서만 그래프와 닿는다. 만약 어떤 $\mathbf{x} \neq \mathbf{m}$ 에서도 닿는다면 엄격 볼록성에 의해 $f\bigl(\tfrac{\mathbf{x} + \mathbf{m}}{2}\bigr) < \tfrac12 f(\mathbf{x}) + \tfrac12 f(\mathbf{m})$ 이 강제되어 중점에서 그래프가 지지 초평면보다 엄격하게 아래로 내려가므로 모순이다. 따라서 $\mathbf{Z} \neq \mathbf{m}$ 일 때마다 점별 부등식이 엄격 부등호로 성립하며, 기댓값에서 등호가 성립하려면 확률 1로 $\mathbf{Z} = \mathbf{m}$ 일 수밖에 없다. $\blacksquare$
+이제 양변에 기댓값을 취합시다. $\mathbb{E}[\mathbf{Z} - \mathbf{m}] = \mathbf{0}$ 이므로 선형 항이 사라져 $\mathbb{E}[f(\mathbf{Z})] \ge f(\mathbf{m})$ 만 남습니다. $f$ 가 엄격 볼록일 때 이 지지 초평면은 *오직* $\mathbf{m}$ 에서만 그래프와 닿습니다. 만약 어떤 $\mathbf{x} \neq \mathbf{m}$ 에서도 닿는다면 엄격 볼록성에 의해 $f\bigl(\tfrac{\mathbf{x} + \mathbf{m}}{2}\bigr) < \tfrac12 f(\mathbf{x}) + \tfrac12 f(\mathbf{m})$ 이 강제되어 중점에서 그래프가 지지 초평면보다 엄격하게 아래로 내려가므로 모순입니다. 따라서 $\mathbf{Z} \neq \mathbf{m}$ 일 때마다 점별 부등식이 엄격 부등호로 성립하며, 기댓값에서 등호가 성립하려면 확률 1로 $\mathbf{Z} = \mathbf{m}$ 일 수밖에 없습니다. $\blacksquare$
 
 <!--en:8ec1afc7-->
 덤으로 똑같은 점별 하한은 $f(\mathbf{Z})$ 가 적분 가능한 확률 변수에 의해 아래로 유계임을 보여 주므로 $\mathbb{E}[f(\mathbf{Z})]$ 는 언제나 잘 정의됩니다($+\infty$ 일 수도 있으며 그 경우 부등식은 자명하게 성립합니다). 쉬운 말로 풀면 평균을 고정한 채 확률 변수를 옆으로 퍼뜨리는 일은 볼록 함수의 기댓값을 오직 키울 수만 있습니다. 오목 함수 $f$ 에서는 부등호 방향이 뒤집혀 $\mathbb{E}[f(\mathbf{Z})] \le f(\mathbb{E}[\mathbf{Z}])$ 가 됩니다.
@@ -254,16 +254,16 @@ $\mathbf{x}$ 에서의 모든 부분 그레이디언트들의 집합을 **부분
 기계 학습에서 옌센 부등식이 가장 자주 쓰이는 곳은 KL 발산이 결코 음수가 아님을 증명하는 일이며, :numref:`sec_mdl-information_theory` 에서는 똑같은 결과를 깁스 부등식(Gibbs' inequality)으로 만납니다.
 
 <!--en:9f86bada-->
-**따름정리 (KL 발산의 비음수성).** *공통 유한 알파벳 위의 두 확률 분포 $p$ 와 $q$ 에 대해 $p(x) > 0$ 인 모든 곳에서 $q(x) > 0$ 이라 하자. 그러면 다음이 성립하며,*
+**따름정리 (KL 발산의 비음수성).** *공통 유한 알파벳 위의 두 확률 분포 $p$ 와 $q$ 에 대해 $p(x) > 0$ 인 모든 곳에서 $q(x) > 0$ 이라 합시다. 그러면 다음이 성립하며,*
 
 <!--en:3dbf6202-->
-*등호가 성립할 필요충분조건은 $p = q$ 인 것이다.*
+*등호가 성립할 필요충분조건은 $p = q$ 인 것입니다.*
 
 <!--en:5e9dad9b-->
-**증명.** $Z \sim p$ 를 추출하여 엄격 볼록 함수 $-\log$ 와 양의 확률 변수 $R = q(Z)/p(Z)$ 에 옌센 부등식을 적용하자:
+**증명.** $Z \sim p$ 를 추출하여 엄격 볼록 함수 $-\log$ 와 양의 확률 변수 $R = q(Z)/p(Z)$ 에 옌센 부등식을 적용합시다:
 
 <!--en:3c3d5ca9-->
-마지막 단계에서는 $\sum_{x : p(x) > 0} q(x) \le 1$ 을 사용했다. 옌센 부등식의 등호 조건에 의해 등호가 성립할 필요충분조건은 확률 1로 $R$ 이 상수이고 $q$ 가 $p$ 의 지지집합 바깥에 확률 질량을 두지 않는 것, 즉 $c = 1$ 인 $q = c\,p$ 이다. $\blacksquare$
+마지막 단계에서는 $\sum_{x : p(x) > 0} q(x) \le 1$ 을 사용했습니다. 옌센 부등식의 등호 조건에 의해 등호가 성립할 필요충분조건은 확률 1로 $R$ 이 상수이고 $q$ 가 $p$ 의 지지집합 바깥에 확률 질량을 두지 않는 것, 즉 $c = 1$ 인 $q = c\,p$ 입니다. $\blacksquare$
 
 <!--en:b001c2ef-->
 오목 함수 $\log$ 에 똑같은 아이디어를 적용하면 고전적인 **산술–기하 평균 부등식**을 얻습니다. 임의의 양수 $x_1, \ldots, x_N$ 에 대해 오목성으로부터 $\log\bigl(\tfrac1N \sum_i x_i\bigr) \ge \tfrac1N \sum_i \log x_i$ 를 얻고 양변에 지수함수를 취하면 다음이 나옵니다:
@@ -287,10 +287,10 @@ $\log$ 는 엄격 오목이므로 등호가 성립할 필요충분조건은 모�
 다만 일반 볼록성이 보장하지 *않는* 두 가지 사실을 염두에 두십시오. 최소화점이 유일할 필요가 없으며(볼록 함수는 선분 전체를 따라 평평할 수 있습니다), 아예 존재하지 않을 수도 있습니다($e^x$ 는 $x \to -\infty$ 일 때 $0$ 에 한없이 다가가지만 결코 그 값에 도달하지 않습니다). 엄격 볼록성은 복수의 최소화점을 배제하며, 강볼록성은 존재성과 유일성을 둘 다 보장합니다.
 
 <!--en:f07bf119-->
-**명제 (유일성).** *엄격 볼록 함수 $f$ 는 많아야 하나의 최소화점을 갖는다. 내부가 공집합이 아닌 닫힌 볼록 집합 $C$ 위의 연속 $\mu$-강볼록 함수 $f$ 는 정확히 하나의 최소화점을 갖는다.*
+**명제 (유일성).** *엄격 볼록 함수 $f$ 는 많아야 하나의 최소화점을 갖습니다. 내부가 공집합이 아닌 닫힌 볼록 집합 $C$ 위의 연속 $\mu$-강볼록 함수 $f$ 는 정확히 하나의 최소화점을 갖습니다.*
 
 <!--en:10ba11d5-->
-**증명.** $\mathbf{x} \neq \mathbf{y}$ 가 둘 다 값 $f^\star$ 를 갖는 전역 최소화점이라 가정하자. $\theta = \tfrac12$ 에서의 엄격 현 부등식에 의해 중점은 $f\bigl(\tfrac{\mathbf{x} + \mathbf{y}}{2}\bigr) < f^\star$ 를 만족하게 되어 모순이다. 강볼록성은 엄격 볼록성을 함의하므로 이제 존재성만 증명하면 된다. 이 책의 비제약 손실들을 모두 포괄하는 $C = \mathbb{R}^d$ 위의 미분 가능한 $f$ 에 대해 증명하자(일반적인 경우도 $C$ 의 내부점에서 $f - \tfrac{\mu}{2}\|\cdot\|^2$ 의 부분 그레이디언트를 써서 똑같은 단계를 밟는다). 임의의 시작점 $\mathbf{x}_0$ 을 고정하자. :eqref:`eq_mdl-opt-strong-convexity` 에서 선형 항은 최소 $-\|\nabla f(\mathbf{x}_0)\|\,\|\mathbf{y} - \mathbf{x}_0\|$ 이상이므로 $\|\mathbf{y} - \mathbf{x}_0\| > 2\|\nabla f(\mathbf{x}_0)\|/\mu$ 일 때마다 $f(\mathbf{y}) > f(\mathbf{x}_0)$ 이다. 따라서 하위 등위집합 $\{\mathbf{y} : f(\mathbf{y}) \le f(\mathbf{x}_0)\}$ 는 유계이고 $f$ 의 연속성에 의해 닫힌집합이다. 공집합이 아닌 유계 닫힌집합 위의 모든 연속 함수는 최솟값을 달성하며, 이 하위 등위집합 위에서의 최솟값은 자동으로 $\mathbb{R}^d$ 전체에서의 전역 최솟값이 된다. $\blacksquare$
+**증명.** $\mathbf{x} \neq \mathbf{y}$ 가 둘 다 값 $f^\star$ 를 갖는 전역 최소화점이라 가정합시다. $\theta = \tfrac12$ 에서의 엄격 현 부등식에 의해 중점은 $f\bigl(\tfrac{\mathbf{x} + \mathbf{y}}{2}\bigr) < f^\star$ 를 만족하게 되어 모순입니다. 강볼록성은 엄격 볼록성을 함의하므로 이제 존재성만 증명하면 됩니다. 이 책의 비제약 손실들을 모두 포괄하는 $C = \mathbb{R}^d$ 위의 미분 가능한 $f$ 에 대해 증명합시다(일반적인 경우도 $C$ 의 내부점에서 $f - \tfrac{\mu}{2}\|\cdot\|^2$ 의 부분 그레이디언트를 써서 똑같은 단계를 밟습니다). 임의의 시작점 $\mathbf{x}_0$ 을 고정합시다. :eqref:`eq_mdl-opt-strong-convexity` 에서 선형 항은 최소 $-\|\nabla f(\mathbf{x}_0)\|\,\|\mathbf{y} - \mathbf{x}_0\|$ 이상이므로 $\|\mathbf{y} - \mathbf{x}_0\| > 2\|\nabla f(\mathbf{x}_0)\|/\mu$ 일 때마다 $f(\mathbf{y}) > f(\mathbf{x}_0)$ 입니다. 따라서 하위 등위집합 $\{\mathbf{y} : f(\mathbf{y}) \le f(\mathbf{x}_0)\}$ 는 유계이고 $f$ 의 연속성에 의해 닫힌집합입니다. 공집합이 아닌 유계 닫힌집합 위의 모든 연속 함수는 최솟값을 달성하며, 이 하위 등위집합 위에서의 최솟값은 자동으로 $\mathbb{R}^d$ 전체에서의 전역 최솟값이 됩니다. $\blacksquare$
 
 <!--en:53e948e4-->
 $C$ 와 연속성에 부과한 기술적 가정들은 정의역 경계에서 위로 불연속하게 뛰어오르는 병리적 함수들을 배제할 뿐이며 이 책의 손실들에서는 결코 일어나지 않습니다. 반면 $e^x$ 처럼 최소화점이 존재하지 않는 현상은 실제 기계 학습에 그대로 등장합니다. :exref:`ex_mdl-convexity-minimizer-existence` 에서 이를 선형 분리 가능 데이터 위의 로지스틱 회귀로 직접 연결합니다.
@@ -311,22 +311,22 @@ $C$ 와 연속성에 부과한 기술적 가정들은 정의역 경계에서 위
 매 스텝 목적 함수는 최소 $\|\nabla f(\mathbf{x}_k)\|^2/(2L)$ 만큼 감소합니다. 일반적인 비볼록 함수에서는 이것이 그저 그레이디언트가 0으로 줄어듦을 증명할 뿐입니다. 볼록성이 그레이디언트와 차최적성 격차 사이의 빠진 연결 고리를 채워 줍니다. $f(\mathbf{x}_k) - f^\star$ 가 아직 클 때마다 그레이디언트 역시 계속 전진할 수 있을 만큼 충분히 커야 하므로 반복해가 최적점 멀리서 멈춰 설 수 없습니다.
 
 <!--en:acabd28d-->
-**명제 (매끄러운 볼록 함수 위의 경사 하강법).** *$f$ 가 최소화점 $\mathbf{x}^\star$ 를 갖는 볼록하고 $L$-매끄러운 함수라 하자. $\eta = 1/L$ 인 경사 하강법은 모든 $k \ge 1$ 에 대해 다음을 만족한다:*
+**명제 (매끄러운 볼록 함수 위의 경사 하강법).** *$f$ 가 최소화점 $\mathbf{x}^\star$ 를 갖는 볼록하고 $L$-매끄러운 함수라 합시다. $\eta = 1/L$ 인 경사 하강법은 모든 $k \ge 1$ 에 대해 다음을 만족합니다:*
 
 <!--en:c746bd44-->
 따라서 손실 격차는 매끄러움 상수와 최소화점까지의 초기 제곱 거리에 비례하여 최소 $1/k$ 이상의 속도로 감쇠합니다. 구체적인 숫자를 대입해 보면 $L = 1$ 이고 $\|\mathbf{x}_0 - \mathbf{x}^\star\| = 10$ 일 때 상한은 $50/k$ 이므로 $5{,}000$ 스텝 이내에 $10^{-2}$ 아래의 격차가 보장됩니다.
 
 <!--en:ede5f310-->
-**증명.** 하강 보조정리를 $\mathbf{x}_k$ 에서 최적점을 향해 평가한 1계 조건 :eqref:`eq_mdl-opt-first-order`, 즉 $f(\mathbf{x}_k) - f(\mathbf{x}^\star) \le \nabla f(\mathbf{x}_k)^\top(\mathbf{x}_k - \mathbf{x}^\star)$ 와 결합하자:
+**증명.** 하강 보조정리를 $\mathbf{x}_k$ 에서 최적점을 향해 평가한 1계 조건 :eqref:`eq_mdl-opt-first-order`, 즉 $f(\mathbf{x}_k) - f(\mathbf{x}^\star) \le \nabla f(\mathbf{x}_k)^\top(\mathbf{x}_k - \mathbf{x}^\star)$ 와 결합합시다:
 
 <!--en:1bda333e-->
-이제 핵심 단계로 우변이 $\mathbf{x}^\star$ 까지의 두 제곱 거리의 차이로 바뀌도록 완전제곱식을 만들자:
+이제 핵심 단계로 우변이 $\mathbf{x}^\star$ 까지의 두 제곱 거리의 차이로 바뀌도록 완전제곱식을 만듭시다:
 
 <!--en:357c2142-->
-두 번째 노름이 바로 $\|\mathbf{x}_{k+1} - \mathbf{x}^\star\|^2$ 임에 주목하자. $j = 0, \ldots, k - 1$ 에 대해 합산하면 우변이 깔끔하게 망원 소거된다:
+두 번째 노름이 바로 $\|\mathbf{x}_{k+1} - \mathbf{x}^\star\|^2$ 임에 주목합시다. $j = 0, \ldots, k - 1$ 에 대해 합산하면 우변이 깔끔하게 망원 소거됩니다:
 
 <!--en:7528e2f5-->
-하강 보조정리에 의해 $f(\mathbf{x}_j)$ 는 결코 증가하지 않으므로 마지막 항 $f(\mathbf{x}_k) - f(\mathbf{x}^\star)$ 가 합에서 가장 작은 항이며, 따라서 $k\left(f(\mathbf{x}_k) - f(\mathbf{x}^\star)\right)$ 는 전체 합 이하로 유계된다. 양변을 $k$ 로 나누면 :eqref:`eq_mdl-opt-rate-convex` 의 상한을 얻는다. $\blacksquare$
+하강 보조정리에 의해 $f(\mathbf{x}_j)$ 는 결코 증가하지 않으므로 마지막 항 $f(\mathbf{x}_k) - f(\mathbf{x}^\star)$ 가 합에서 가장 작은 항이며, 따라서 $k\left(f(\mathbf{x}_k) - f(\mathbf{x}^\star)\right)$ 는 전체 합 이하로 유계됩니다. 양변을 $k$ 로 나누면 :eqref:`eq_mdl-opt-rate-convex` 의 상한을 얻습니다. $\blacksquare$
 
 <!--en:c6a596ad-->
 이 증명에서 두 가지 특징을 짚고 넘어갈 만합니다. 첫째, 차원 $d$ 가 아예 등장하지 않습니다. 가중치가 십억 개인 모델이라도 동일한 $L$ 과 초기 거리를 가지면 정확히 똑같은 최악 보장을 누립니다. 둘째, 합산하기 전 단일 스텝 부등식의 좌변 $f(\mathbf{x}_{k+1}) - f^\star \ge 0$ 이 음이 아니므로 $\|\mathbf{x}_{k+1} - \mathbf{x}^\star\| \le \|\mathbf{x}_k - \mathbf{x}^\star\|$ 가 강제됩니다. 즉 매 단일 스텝이 모든 최소화점에 단조롭게 더 가까워집니다.
@@ -335,19 +335,19 @@ $C$ 와 연속성에 부과한 기술적 가정들은 정의역 경계에서 위
 강볼록성을 추가하면 이 $1/k$ 감쇠가 기하 급수적 속도로 탈바꿈합니다.
 
 <!--en:0dbd6b5d-->
-**명제 (강볼록성 아래에서의 선형 수렴 속도).** *$f$ 가 최소화점 $\mathbf{x}^\star$ 를 갖는 $\mu$-강볼록이고 $L$-매끄러운 함수라 하자. $\eta = 1/L$ 인 경사 하강법은 다음을 만족한다:*
+**명제 (강볼록성 아래에서의 선형 수렴 속도).** *$f$ 가 최소화점 $\mathbf{x}^\star$ 를 갖는 $\mu$-강볼록이고 $L$-매끄러운 함수라 합시다. $\eta = 1/L$ 인 경사 하강법은 다음을 만족합니다:*
 
 <!--en:01106eb8-->
 말로 풀면 매 반복이 남은 손실 격차에서 최소 $\mu/L = 1/\kappa$ 비율만큼을 깎아 냅니다.
 
 <!--en:3e2f2a65-->
-**증명.** 증명은 짧은 두 단계로 나뉜다. 첫째, 강볼록성이 제곱 그레이디언트 노름을 차최적성 격차로 아래로부터 제어한다. :eqref:`eq_mdl-opt-strong-convexity` 의 양변을 $\mathbf{y}$ 에 대해 최소화하자. 좌변은 최솟값 $f(\mathbf{x}^\star)$ 를 달성하고, 우변은 $\mathbf{y}$ 에 대한 단순한 이차함수로서 $\mathbf{y} = \mathbf{x} - \tfrac{1}{\mu}\nabla f(\mathbf{x})$ 에서 최솟값 $f(\mathbf{x}) - \tfrac{1}{2\mu}\|\nabla f(\mathbf{x})\|^2$ 을 달성한다. 이를 정리하면 다음을 얻는다:
+**증명.** 증명은 짧은 두 단계로 나뉩니다. 첫째, 강볼록성이 제곱 그레이디언트 노름을 차최적성 격차로 아래로부터 제어합니다. :eqref:`eq_mdl-opt-strong-convexity` 의 양변을 $\mathbf{y}$ 에 대해 최소화합시다. 좌변은 최솟값 $f(\mathbf{x}^\star)$ 를 달성하고, 우변은 $\mathbf{y}$ 에 대한 단순한 이차함수로서 $\mathbf{y} = \mathbf{x} - \tfrac{1}{\mu}\nabla f(\mathbf{x})$ 에서 최솟값 $f(\mathbf{x}) - \tfrac{1}{2\mu}\|\nabla f(\mathbf{x})\|^2$ 을 달성합니다. 이를 정리하면 다음을 얻습니다:
 
 <!--en:98fe0429-->
-둘째, :eqref:`eq_mdl-opt-pl` 의 부등식을 하강 보조정리에 곧바로 대입하자:
+둘째, :eqref:`eq_mdl-opt-pl` 의 부등식을 하강 보조정리에 곧바로 대입합시다:
 
 <!--en:99bbb3a5-->
-이 수축 부등식을 $k$ 번 반복 적용하면 증명이 끝난다. $\blacksquare$
+이 수축 부등식을 $k$ 번 반복 적용하면 증명이 끝납니다. $\blacksquare$
 
 <!--en:d5ce0f53-->
 방금 본 증명의 후반부를 유심히 들여다보십시오. 볼록성을 전혀 부르지 않고 오직 :eqref:`eq_mdl-opt-pl` 의 부등식만 사용했습니다. 이 놀라운 사실은 :numref:`subsec_mdl-beyond-convexity` 에서 다시 다룰 것입니다. 또한 비강볼록 경우와 비교할 때 얼마나 엄청난 가속이 일어났는지도 주목하십시오. 상대 정확도 $\epsilon$ 도달에 이제 $O(1/\epsilon)$ 대신 대략 $\kappa \log(1/\epsilon)$ 스텝이면 충분합니다. $\kappa = 10^3$ 인 관통 이차함수에서 여섯 자리 정확도 $(1 - 10^{-3})^k \le 10^{-6}$ 을 얻는 데 이 상한 기준으로는 약 $13{,}800$ 스텝이 걸립니다.
@@ -397,7 +397,7 @@ $C$ 와 연속성에 부과한 기술적 가정들은 정의역 경계에서 위
 이 네 규칙은 표준 볼록 손실 거의 전부를 단숨에 보증해 줍니다. 힌지 손실 $\max(0, 1 - y\,\mathbf{w}^\top\mathbf{x})$ 는 $\mathbf{w}$ 에 대한 두 아핀 함수의 최댓값입니다(규칙 3과 2). $\ell_1$ 노름 $\|\mathbf{w}\|_1 = \sum_i \max(w_i, -w_i)$ 는 아핀 함수 최댓값들의 합입니다(규칙 1, 3, 2). 로지스틱 손실 $\log(1 + e^{-y\,\mathbf{w}^\top\mathbf{x}})$ 은 이계도함수 $e^t/(1 + e^t)^2$ 이 엄격하게 양수여서 볼록인 스칼라 함수 $t \mapsto \log(1 + e^t)$ 에 아핀 사상을 사전 합성하고(규칙 2) 훈련 예제들에 대해 합산한 것입니다(규칙 1). 이들 중 어느 것에나 리지 페널티 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 을 더하면 강볼록 목적 함수가 됩니다. 다만 규칙 3 아래에서 볼록성이 강볼록성으로 자동 격상되지는 않는다는 점에 유의하십시오. $\max(x^2, 1 - x)$ 는 볼록이지만 $x^2 = 1 - x$ 의 두 근 사이 구간 $(-1.618, 0.618)$ 전체에서 평평한 직선 $1 - x$ 과 일치하므로 강볼록이 아닙니다.
 
 <!--en:08fc6ea5-->
-우리 목록에 눈에 띄게 빠져 있는 연산에 주목하십시오. 아핀도 아니고 볼록도 아닌 내부 사상과의 합성입니다. 2층 신경망 $\mathbf{W}_2\,\mathrm{relu}(\mathbf{W}_1\mathbf{x})$ 는 가중치에 대해 정확히 그러한 합성이며, 바로 이 지점에서 볼록성이 무너집니다(:numref:`subsec_mdl-beyond-convexity`).
+앞선 목록에서 눈에 띄게 빠져 있는 연산에 주목하십시오. 아핀도 아니고 볼록도 아닌 내부 사상과의 합성입니다. 2층 신경망 $\mathbf{W}_2\,\mathrm{relu}(\mathbf{W}_1\mathbf{x})$ 는 가중치에 대해 정확히 그러한 합성이며, 바로 이 지점에서 볼록성이 무너집니다(:numref:`subsec_mdl-beyond-convexity`).
 
 <!--en:1c77ea07-->
 ### Log-Sum-Exp와 소프트맥스 공분산
@@ -406,16 +406,16 @@ $C$ 와 연속성에 부과한 기술적 가정들은 정의역 경계에서 위
 핵심 손실 함수 하나가 앞선 네 규칙 바로 바깥에 자리하고 있습니다. 모든 소프트맥스 교차 엔트로피 손실의 심장부에 놓인 log-sum-exp 함수 $\mathrm{lse}(\mathbf{x}) = \log \sum_{i=1}^d e^{x_i}$ 입니다. 기하학적으로 $\mathrm{lse}(\mathbf{x})$ 는 $\max_i x_i$ 위로 결코 $\log d$ 보다 높게 솟지 않는 매끄러운 상한 근사입니다. 이를 억지로 합성 규칙에 끼워 맞추는 대신 헤세 행렬을 통해 볼록성을 직접 보증할 수 있는데, 그 헤세 행렬은 놀라울 만큼 깔끔한 확률적 해석을 지닙니다.
 
 <!--en:433510e8-->
-**명제 (log-sum-exp는 볼록이다).** *$\mathbf{x}$ 에서 $\mathrm{lse}$ 의 헤세 행렬은 다음과 같으며,*
+**명제 (log-sum-exp의 볼록성).** *$\mathbf{x}$ 에서 $\mathrm{lse}$ 의 헤세 행렬은 다음과 같으며,*
 
 <!--en:b75a86fd-->
-*이는 $\mathbf{s}$ 에서 추출한 클래스 원-핫 인코딩의 공분산 행렬이다. 모든 공분산 행렬은 양의 준정부호이므로 $\mathrm{lse}$ 는 볼록이다.*
+*이는 $\mathbf{s}$ 에서 추출한 클래스 원-핫 인코딩의 공분산 행렬입니다. 모든 공분산 행렬은 양의 준정부호이므로 $\mathrm{lse}$ 는 볼록입니다.*
 
 <!--en:b7f541a3-->
-**증명.** 한 번 미분하면 $\partial\, \mathrm{lse} / \partial x_i = e^{x_i} / \sum_k e^{x_k} = s_i$ 이므로 $\mathrm{lse}$ 의 그레이디언트는 단순히 소프트맥스 벡터 $\mathbf{s}$ 이다. 몫의 미분법으로 $s_i = e^{x_i}/\sum_k e^{x_k}$ 를 한 번 더 미분하면 다음을 얻는다:
+**증명.** 한 번 미분하면 $\partial\, \mathrm{lse} / \partial x_i = e^{x_i} / \sum_k e^{x_k} = s_i$ 이므로 $\mathrm{lse}$ 의 그레이디언트는 단순히 소프트맥스 벡터 $\mathbf{s}$ 입니다. 몫의 미분법으로 $s_i = e^{x_i}/\sum_k e^{x_k}$ 를 한 번 더 미분하면 다음을 얻습니다:
 
 <!--en:ec5af53f-->
-이는 $\mathrm{diag}(\mathbf{s}) - \mathbf{s}\mathbf{s}^\top$ 의 $(i, j)$ 원소이다(:numref:`sec_mdl-matrix-calculus` 에서 유도한 소프트맥스 야코비 행렬과 동일). 이제 확률 $P(Y = i) = s_i$ 로 뽑은 무작위 클래스 인덱스를 $Y$ 라 하고 그 원-핫 벡터를 $\mathbf{e}_Y$ 라 하자. 그러면 $\mathbb{E}[\mathbf{e}_Y] = \mathbf{s}$ 이고 $\mathbb{E}[\mathbf{e}_Y \mathbf{e}_Y^\top] = \mathrm{diag}(\mathbf{s})$ 이므로 헤세 행렬은 문자 그대로 $\textrm{Cov}(\mathbf{e}_Y) = \mathrm{diag}(\mathbf{s}) - \mathbf{s}\mathbf{s}^\top$ 이 된다. 모든 공분산 행렬은 양의 준정부호이며, 명시적으로 임의의 방향 $\mathbf{v}$ 에 대해 다음과 같다:
+이는 $\mathrm{diag}(\mathbf{s}) - \mathbf{s}\mathbf{s}^\top$ 의 $(i, j)$ 원소입니다(:numref:`sec_mdl-matrix-calculus` 에서 유도한 소프트맥스 야코비 행렬과 동일). 이제 확률 $P(Y = i) = s_i$ 로 뽑은 무작위 클래스 인덱스를 $Y$ 라 하고 그 원-핫 벡터를 $\mathbf{e}_Y$ 라 합시다. 그러면 $\mathbb{E}[\mathbf{e}_Y] = \mathbf{s}$ 이고 $\mathbb{E}[\mathbf{e}_Y \mathbf{e}_Y^\top] = \mathrm{diag}(\mathbf{s})$ 이므로 헤세 행렬은 문자 그대로 $\textrm{Cov}(\mathbf{e}_Y) = \mathrm{diag}(\mathbf{s}) - \mathbf{s}\mathbf{s}^\top$ 이 됩니다. 모든 공분산 행렬은 양의 준정부호이며, 명시적으로 임의의 방향 $\mathbf{v}$ 에 대해 다음과 같습니다:
 
 <!--en:ec06593b-->
 다시 말해 방향 $\mathbf{v}$ 를 따른 log-sum-exp의 곡률은 소프트맥스 분포 아래에서 좌표 $v_Y$ 의 분산에 불과합니다.
@@ -442,7 +442,7 @@ log-sum-exp의 곡률은 최대 얼마나 커질 수 있을까요? :exref:`ex_md
 제곱 손실 아래 스칼라 가중치 두 개를 연달아 쌓은 선형 모델, 곧 상상할 수 있는 가장 단순한 '심층' 신경망인 $f(a, b) = (ab - 1)^2$ 을 생각해 봅시다. :numref:`fig_mdl-opt-factored-model` 에서 보듯 전역 최소화점들은 쌍곡선 $\{ab = 1\}$ 을 이룹니다. :numref:`subsec_mdl-why-convexity-matters` 에서 임의의 볼록 함수의 최소화점 집합은 반드시 볼록해야 함을 증명했지만, 쌍곡선은 명백히 볼록하지 않습니다. 두 최소화점 $(1, 1)$ 과 $(-1, -1)$ 의 중점은 원점 $(0, 0)$ 인데 이곳에서는 $f(0, 0) = 1$ 로 최솟값 $0$ 보다 한참 높습니다. 원점은 최소점이 아니라 정류점이며, 헤세 행렬 $\nabla^2 f(0, 0)$ 이 고윳값 $\pm 2$ 를 갖는 안장점입니다.
 
 <!--en:e46f10de-->
-![2-가중치 모델 $(ab-1)^2$. 최소화점들은 쌍곡선 $ab=1$ 을 이루며 이는 볼록하지 않다. $(1,1)$ 과 $(-1,-1)$ 의 중점은 원점이며, 이곳에서 $f=1$ 이고 헤세 행렬은 고윳값 $\pm2$ 를 갖는다.](../img/mdl-opt-factored-model.svg)
+![2-가중치 모델 $(ab-1)^2$. 최소화점들은 쌍곡선 $ab=1$ 을 이루며 이는 볼록하지 않습니다. $(1,1)$ 과 $(-1,-1)$ 의 중점은 원점이며, 이곳에서 $f=1$ 이고 헤세 행렬은 고윳값 $\pm2$ 를 갖습니다.](../img/mdl-opt-factored-model.svg)
 
 <!--en:90b1a8e7-->
 실제 신경망도 이와 밀접히 맞닿은 구조적 이유로 볼록성을 잃습니다. 임의의 층에서 은닉 유닛들의 순서를—들어오고 나가는 가중치들과 함께—맞바꾸어도 신경망의 입출력 함수는 전혀 변하지 않으므로, 모든 최소화점은 매개변수 공간 곳곳에 흩어진 엄청난 수의 대칭 복사본들을 자동으로 거느립니다. 일반적으로 이 복사본들은 서로 다른 점들이며, $(1, 1)$ 과 $(-1, -1)$ 을 평균했을 때 원점의 안장점에 떨어졌던 것처럼 두 복사본을 평균하면 함수가 달라지고 손실이 올라갑니다. 서로 다른 점들을 포함하면서 그 중점들을 포함하지 않는 최소화점 집합은 결코 볼록 목적 함수에서 나올 수 없습니다.
@@ -457,10 +457,10 @@ ReLU 유닛 단 두 개짜리 아주 작은 신경망만으로도 이 실패가 
 강볼록성 아래에서 선형 수렴 속도를 증명했던 과정을 떠올려 보십시오. 그 증명은 오직 첫 단계에서 :eqref:`eq_mdl-opt-pl` 의 부등식을 유도할 때만 볼록성을 썼고 둘째 단계에서는 볼록성에 손도 대지 않았습니다. 그 중간 부등식에는 고유한 이름이 있습니다. 하한(infimum)이 $f^\star$ 인 함수 $f$ 가 모든 $\mathbf{x}$ 에 대해 상수 $\mu > 0$ 과 함께 $\tfrac12\|\nabla f(\mathbf{x})\|^2 \ge \mu\,(f(\mathbf{x}) - f^\star)$ 를 만족할 때 **Polyak–Łojasiewicz(PL) 부등식**을 만족한다고 하며, 1963년 Polyak과 Łojasiewicz가 각각 독립적으로 도입했습니다 :cite:`Polyak.1963,Lojasiewicz.1963`. 직관적으로 이 조건은 손실이 이미 최적값에 가까운 곳에서만 그레이디언트가 작아질 수 있음을 뜻합니다.
 
 <!--en:de626095-->
-**명제 (PL 조건 아래에서의 선형 수렴 속도).** *$f$ 가 $L$-매끄럽고 $f^\star = \inf f$ 로 아래로 유계이며 상수 $\mu$ 로 PL 부등식을 만족한다고 하자. 그러면 $\eta = 1/L$ 인 경사 하강법은 $f(\mathbf{x}_k) - f^\star \le (1 - \mu/L)^k\,(f(\mathbf{x}_0) - f^\star)$ 를 만족한다.*
+**명제 (PL 조건 아래에서의 선형 수렴 속도).** *$f$ 가 $L$-매끄럽고 $f^\star = \inf f$ 로 아래로 유계이며 상수 $\mu$ 로 PL 부등식을 만족한다고 합시다. 그러면 $\eta = 1/L$ 인 경사 하강법은 $f(\mathbf{x}_k) - f^\star \le (1 - \mu/L)^k\,(f(\mathbf{x}_0) - f^\star)$ 를 만족합니다.*
 
 <!--en:a470dc02-->
-**증명.** 강볼록성 증명의 후반부를 글자 그대로 되풀이하면 된다. 하강 보조정리와 PL 부등식을 결합하면 $f(\mathbf{x}_{k+1}) - f^\star \le (1 - \mu/L)(f(\mathbf{x}_k) - f^\star)$ 를 얻고 :cite:`Karimi.Nutini.Schmidt.2016`, 이를 $k$ 번 반복 적용하면 증명이 끝난다. $\blacksquare$
+**증명.** 강볼록성 증명의 후반부를 글자 그대로 되풀이하면 됩니다. 하강 보조정리와 PL 부등식을 결합하면 $f(\mathbf{x}_{k+1}) - f^\star \le (1 - \mu/L)(f(\mathbf{x}_k) - f^\star)$ 를 얻고 :cite:`Karimi.Nutini.Schmidt.2016`, 이를 $k$ 번 반복 적용하면 증명이 끝납니다. $\blacksquare$
 
 <!--en:48619841-->
 PL 조건이 그토록 매력적인 이유는 상당한 수준의 비볼록성을 포용하기 때문입니다. PL 함수는 복수의 최소화점, 평평한 최소화점 다양체, 음의 곡률 영역을 모두 가질 수 있습니다. 다만 두 가지는 타협할 수 없습니다. 모든 정류점이 전역 최소화점이어야 하고($\nabla f(\mathbf{x}) = \mathbf{0}$ 이면 $f(\mathbf{x}) = f^\star$ 가 강제되므로), 최소화점 집합에서 멀어질 때 $f - f^\star$ 가 최소 이차 이상으로 자라나야 합니다. 사차함수 $x^4$ 는 왜 둘째 요건이 중요한지 보여 줍니다. 유일한 정류점이 곧 전역 최소점이지만, $x \to 0$ 일 때 어떤 $\mu > 0$ 에 대해서도 $\tfrac12 f'(x)^2 = 8x^6$ 이 $\mu x^4$ 위에 머물 수 없으므로 PL 조건을 만족하지 못합니다. :numref:`subsec_mdl-convergence-rates` 에서 경사 하강법이 $x^4$ 위에서 기어갔던 정확한 이유가 바로 이 실패입니다. 요컨대 앞서 증명했듯 강볼록성은 PL을 함의하지만 역은 성립하지 않습니다.
@@ -510,8 +510,8 @@ PL 조건은 공간의 일부 영역 위에서만 성립할 수도 있습니다.
    :exlabel:`ex_mdl-convexity-prove-jensen-s-finite`
 
 <!--en:79416eb2-->
-1. **최소화점의 존재성.** 레이블 $y_i \in \{\pm 1\}$ 의 로지스틱 손실을 $\ell(\mathbf{w}) = \sum_i \log\bigl(1 + e^{-y_i \mathbf{w}^\top \mathbf{x}_i}\bigr)$ 라 하고 $\mathbf{x}_i^\top$ 을 행으로 갖는 행렬을 $\mathbf{X}$ 라 합시다. :numref:`subsec_mdl-why-convexity-matters` 의 유일성 명제는 엄격 볼록 함수가 많아야 하나의 최소화점을 가지며, 내부가 공집합이 아닌 닫힌 볼록 집합 위의 연속 강볼록 함수는 정확히 하나의 최소화점을 갖는다고 말합니다.
-    1. 어떤 $\mathbf{w}$ 가 모든 $i$ 에 대해 $y_i \mathbf{w}^\top \mathbf{x}_i > 0$ 을 만족한다고, 즉 데이터가 원점을 지나는 초평면에 의해 선형 분리 가능하다고 가정합시다. $\inf_{\mathbf{w}} \ell(\mathbf{w}) = 0$ 이며 $\ell$ 이 최소화점을 갖지 않음을 보이십시오.
+1. **최소화점의 존재성.** 레이블 $y_i \in \{\pm 1\}$ 의 로지스틱 손실을 $\ell(\mathbf{w}) = \sum_i \log\bigl(1 + e^{-y_i \mathbf{w}^\top \mathbf{x}_i}\bigr)$ 라 하고 $\mathbf{x}_i^\top$ 을 행으로 갖는 행렬을 $\mathbf{X}$ 라 놓으십시오. :numref:`subsec_mdl-why-convexity-matters` 의 유일성 명제는 엄격 볼록 함수가 많아야 하나의 최소화점을 가지며, 내부가 공집합이 아닌 닫힌 볼록 집합 위의 연속 강볼록 함수는 정확히 하나의 최소화점을 갖는다고 말합니다.
+    1. 어떤 $\mathbf{w}$ 가 모든 $i$ 에 대해 $y_i \mathbf{w}^\top \mathbf{x}_i > 0$ 을 만족한다고, 즉 데이터가 원점을 지나는 초평면에 의해 선형 분리 가능하다고 가정하십시오. $\inf_{\mathbf{w}} \ell(\mathbf{w}) = 0$ 이며 $\ell$ 이 최소화점을 갖지 않음을 보이십시오.
     1. $\mathbf{X}$ 가 최대 열 랭크를 가질 때마다 $\ell$ 이 엄격 볼록임을 보이십시오. 왜 이것이 (a)와 모순되지 않습니까?
     1. 모든 $\lambda > 0$ 과 모든 데이터셋에 대해 $\ell(\mathbf{w}) + \tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 이 정확히 하나의 최소화점을 가짐을 보이십시오. 이 페널티는 유일성 명제의 어떤 가정을 공급해 줍니까?
    :exlabel:`ex_mdl-convexity-minimizer-existence`
@@ -533,10 +533,10 @@ PL 조건은 공간의 일부 영역 위에서만 성립할 수도 있습니다.
    :exlabel:`ex_mdl-convexity-distance-contraction`
 
 <!--en:dd06d228-->
-1. **최댓값 함수 매끄럽게 만들기.** ● 힌지형 및 최악 목적 함수의 형태인 아핀 함수들의 최댓값은 두 조각이 동점을 이루는 곳마다 꺾임점을 가집니다. 온도 $\tau > 0$ 에 대해 $\mathbf{z} \in \mathbb{R}^m$ 위에서 $\mathrm{lse}_\tau(\mathbf{z}) = \tau\, \mathrm{lse}(\mathbf{z}/\tau)$ 라 정의합시다. 이 스무딩 기법은 :citet:`Nesterov.2005` 에서 제안되었습니다.
+1. **최댓값 함수 매끄럽게 만들기.** ● 힌지형 및 최악 목적 함수의 형태인 아핀 함수들의 최댓값은 두 조각이 동점을 이루는 곳마다 꺾임점을 가집니다. 온도 $\tau > 0$ 에 대해 $\mathbf{z} \in \mathbb{R}^m$ 위에서 $\mathrm{lse}_\tau(\mathbf{z}) = \tau\, \mathrm{lse}(\mathbf{z}/\tau)$ 라 정의하십시오. 이 스무딩 기법은 :citet:`Nesterov.2005` 에서 제안되었습니다.
     1. $\max_j z_j \le \mathrm{lse}(\mathbf{z}) \le \max_j z_j + \log m$ 임을 보이고, 이로부터 $\max_j z_j \le \mathrm{lse}_\tau(\mathbf{z}) \le \max_j z_j + \tau\log m$ 임을 도출하십시오.
     1. 잘 고른 상수 $c$ 에 대해 $\textrm{Var}(v_Y)$ 를 $\mathbb{E}[(v_Y - c)^2]$ 으로 상한 지어 :eqref:`eq_mdl-opt-lse-hessian` 에 의해 $\nabla^2 \mathrm{lse}_\tau(\mathbf{z})$ 의 최대 고윳값이 $1/(2\tau)$ 이하임을 보이십시오. 이 상한은 실제로 달성됩니까?
-    1. $F(\mathbf{w}) = \max_j (\mathbf{A}\mathbf{w} + \mathbf{r})_j$, $F_\tau(\mathbf{w}) = \mathrm{lse}_\tau(\mathbf{A}\mathbf{w} + \mathbf{r})$ 이라 하고 $F_\tau$ 가 $\mathbf{w}_0$ 으로부터 거리 $R$ 이내에 최소화점을 갖는다고 가정합시다. (b)를 사용해 $L = \|\mathbf{A}\|_2^2/(2\tau)$ 에 대해 $F_\tau$ 가 $L$-매끄러우며 $\eta = 1/L$ 인 $F_\tau$ 위의 경사 하강법 $k$ 스텝이 다음을 줌을 보이십시오:
+    1. $F(\mathbf{w}) = \max_j (\mathbf{A}\mathbf{w} + \mathbf{r})_j$, $F_\tau(\mathbf{w}) = \mathrm{lse}_\tau(\mathbf{A}\mathbf{w} + \mathbf{r})$ 이라 하고 $F_\tau$ 가 $\mathbf{w}_0$ 으로부터 거리 $R$ 이내에 최소화점을 갖는다고 가정하십시오. (b)를 사용해 $L = \|\mathbf{A}\|_2^2/(2\tau)$ 에 대해 $F_\tau$ 가 $L$-매끄러우며 $\eta = 1/L$ 인 $F_\tau$ 위의 경사 하강법 $k$ 스텝이 다음을 줌을 보이십시오:
 
        $$F(\mathbf{w}_k) - \min F \le \tau \log m + \frac{\|\mathbf{A}\|_2^2 R^2}{4\tau k}.$$
 
@@ -564,7 +564,7 @@ PL 조건은 공간의 일부 영역 위에서만 성립할 수도 있습니다.
    :exlabel:`ex_mdl-convexity-max-margin-bias`
 
 <!--en:aee20456-->
-1. **로그 분배 함수의 볼록성.** 이 연습 문제는 log-sum-exp 명제를 :numref:`sec_mdl-exponential-family` 에서 토대로 삼는 로그 분배 함수로 일반화합니다. 유한 집합 $\mathcal{X}$, 가중치 $h(x) > 0$, 통계량 $\mathbf{T}(x) \in \mathbb{R}^p$, 자연 매개변수 $\boldsymbol{\eta} \in \mathbb{R}^p$(여기서는 스텝 크기가 아님)에 대해 $A(\boldsymbol{\eta}) = \log\sum_{x \in \mathcal{X}} h(x)\exp(\boldsymbol{\eta}^\top\mathbf{T}(x))$ 및 $p_{\boldsymbol{\eta}}(x) = h(x)\exp(\boldsymbol{\eta}^\top\mathbf{T}(x) - A(\boldsymbol{\eta}))$ 라 정의합시다.
+1. **로그 분배 함수의 볼록성.** 이 연습 문제는 log-sum-exp 명제를 :numref:`sec_mdl-exponential-family` 에서 토대로 삼는 로그 분배 함수로 일반화합니다. 유한 집합 $\mathcal{X}$, 가중치 $h(x) > 0$, 통계량 $\mathbf{T}(x) \in \mathbb{R}^p$, 자연 매개변수 $\boldsymbol{\eta} \in \mathbb{R}^p$(여기서는 스텝 크기가 아님)에 대해 $A(\boldsymbol{\eta}) = \log\sum_{x \in \mathcal{X}} h(x)\exp(\boldsymbol{\eta}^\top\mathbf{T}(x))$ 및 $p_{\boldsymbol{\eta}}(x) = h(x)\exp(\boldsymbol{\eta}^\top\mathbf{T}(x) - A(\boldsymbol{\eta}))$ 라 정의하십시오.
     1. $p_{\boldsymbol{\eta}}$ 아래에서의 기댓값과 공분산에 대해 $\nabla A(\boldsymbol{\eta}) = \mathbb{E}_{\boldsymbol{\eta}}[\mathbf{T}]$ 및 $\nabla^2 A(\boldsymbol{\eta}) = \textrm{Cov}_{\boldsymbol{\eta}}[\mathbf{T}]$ 임을 보이십시오.
     1. 이로부터 $A$ 가 볼록이며, 엄격 볼록일 필요충분조건은 영벡터가 아닌 어떤 $\mathbf{v}$ 도 $\mathcal{X}$ 위에서 $\mathbf{v}^\top\mathbf{T}(x)$ 를 상수로 만들지 못하는 것임을 도출하십시오.
     1. $\mathcal{X} = \{1, \ldots, d\}$, $\mathbf{T}(x) = \mathbf{e}_x$, $h \equiv 1$ 로 놓아 :eqref:`eq_mdl-opt-lse-hessian` 의 공식을 복원하고 $A$ 가 평평해지는 방향을 지목하십시오.
@@ -584,18 +584,18 @@ PL 조건은 공간의 일부 영역 위에서만 성립할 수도 있습니다.
 [동기]{.kicker}
 
 <!--en:fff4d3fb-->
-$\eta = 1/L$ 인 경사 하강법은 $\nabla f(\mathbf{x}) \approx \mathbf{0}$ 인 지점에 어김없이 도달하며 뉴턴 방법은 그보다 더 빨리 도달한다. 그러나 국소 정류성만으로는 다른 곳에 훨씬 더 깊은 골짜기가 숨어 있는지 알 수 없다:
+$\eta = 1/L$ 인 경사 하강법은 $\nabla f(\mathbf{x}) \approx \mathbf{0}$ 인 지점에 어김없이 도달하며 뉴턴법은 그보다 더 빨리 도달한다. 그러나 국소 정류성만으로는 다른 곳에 훨씬 더 깊은 골짜기가 숨어 있는지 알 수 없다:
 
 <!--en:b07e8d6b-->
-- **실험($[-1.5, 1.5]$ 위의 무작위 시작점 $500$ 개):** 두 1차원 함수 위에서 동일한 경사 하강법($600$ 스텝, $\eta = 0.05$)을 실행한다:
+- **실험($[-1.5, 1.5]$ 위의 무작위 시작점 $500$ 개)**: 두 1차원 함수 위에서 동일한 경사 하강법($600$ 스텝, $\eta = 0.05$)을 실행한다:
   - **이차 그릇** $f(x) = (x - \tfrac12)^2$: 모든 실행이 유일한 전역 최소점 $x^\star = 0.5$ 로 수렴한다.
   - **기울어진 이중 우물** $\phi(x) = (x^2 - 1)^2 + \tfrac12 x$: 실행의 약 $46\%$ 가 전역 최소점 $x \approx -1.06$($\phi \approx -0.52$)보다 거의 1만큼 나쁜 $x \approx 0.93$($\phi \approx 0.48$)에 갇힌다.
 
 <!--en:3f48f90c-->
-- **기하학적 분기점:** 그릇 위의 두 점을 잇는 모든 현은 그래프 위에 놓이지만, 이중 우물의 가운데 언덕을 가로지르는 현들은 곡선 아래를 파고든다.
+- **기하학적 분기점**: 그릇 위의 두 점을 잇는 모든 현은 그래프 위에 놓이지만, 이중 우물의 가운데 언덕을 가로지르는 현들은 곡선 아래를 파고든다.
 
 <!--en:ad64379f-->
-- **볼록성이 주는 보장:** 볼록 함수에서는 모든 접초평면이 목적 함수를 전역적으로 아래에서 받쳐 주므로 $\nabla f(\mathbf{x}^\star) = \mathbf{0}$ 이 곧 전역 최적성의 철통같은 인증서가 된다.
+- **볼록성이 주는 보장**: 볼록 함수에서는 모든 접초평면이 목적 함수를 전역적으로 아래에서 받쳐 주므로 $\nabla f(\mathbf{x}^\star) = \mathbf{0}$ 이 곧 전역 최적성의 철통같은 인증서가 된다.
 
 <!--en:b195e95c-->
 ::: {.slide title="볼록 집합: 선분이 집합 내부에 머문다"}
@@ -607,13 +607,13 @@ $\eta = 1/L$ 인 경사 하강법은 $\nabla f(\mathbf{x}) \approx \mathbf{0}$ �
 집합 $C \subseteq \mathbb{R}^d$ 는 임의의 두 점 $\mathbf{x}, \mathbf{y} \in C$ 를 잇는 선분이 모든 $\theta \in [0, 1]$ 에 대해 $C$ 내부에 온전히 머물 때 **볼록** 집합이라 한다:
 
 <!--en:ddf9d996-->
-- **비볼록 반례:** 고리 영역 $\{1 \le \|\mathbf{x}\|_2 \le 2\}$ 는 $(\pm\tfrac32, 0)$ 을 포함하지만 그 중점 $\mathbf{0}$ 은 가운데 구멍에 빠진다.
+- **비볼록 반례**: 고리 영역 $\{1 \le \|\mathbf{x}\|_2 \le 2\}$ 는 $(\pm\tfrac32, 0)$ 을 포함하지만 그 중점 $\mathbf{0}$ 은 가운데 구멍에 빠진다.
 
 <!--en:33ed726c-->
-- **세 가지 핵심 계열:**
-  1. **초평면과 반공간:** $\{\mathbf{x} : \mathbf{a}^\top\mathbf{x} = b\}$ 및 $\{\mathbf{x} : \mathbf{a}^\top\mathbf{x} \le b\}$ (선형성에 의해).
-  2. **노름 공:** 임의의 노름에 대한 $\{\mathbf{x} : \|\mathbf{x}\| \le r\}$ (삼각 부등식과 동차성에 의해).
-  3. **확률 심플렉스:** $\Delta = \{\mathbf{p} \succeq \mathbf{0} : \mathbf{1}^\top\mathbf{p} = 1\}$.
+- **세 가지 핵심 계열**:
+  1. **초평면과 반공간**: $\{\mathbf{x} : \mathbf{a}^\top\mathbf{x} = b\}$ 및 $\{\mathbf{x} : \mathbf{a}^\top\mathbf{x} \le b\}$ (선형성에 의해).
+  2. **노름 공**: 임의의 노름에 대한 $\{\mathbf{x} : \|\mathbf{x}\| \le r\}$ (삼각 부등식과 동차성에 의해).
+  3. **확률 심플렉스**: $\Delta = \{\mathbf{p} \succeq \mathbf{0} : \mathbf{1}^\top\mathbf{p} = 1\}$.
 
 <!--en:916d6604-->
 ::: {.slide title="교집합과 볼록 껍질로 새 집합 만들기"}
@@ -622,10 +622,10 @@ $\eta = 1/L$ 인 경사 하강법은 $\nabla f(\mathbf{x}) \approx \mathbf{0}$ �
 [볼록 집합]{.kicker}
 
 <!--en:b13e7b3f-->
-- **임의의 교집합은 볼록성을 보존한다:** 모든 $C_i$ 가 볼록하면 $\bigcap_{i \in \mathcal{I}} C_i$ 도 볼록하다(예: 심플렉스 $\Delta$ 와 양의 준정부호 원뿔 $\mathbb{S}_+^d$).
+- **임의의 교집합은 볼록성을 보존한다**: 모든 $C_i$ 가 볼록하면 $\bigcap_{i \in \mathcal{I}} C_i$ 도 볼록하다(예: 심플렉스 $\Delta$ 와 양의 준정부호 원뿔 $\mathbb{S}_+^d$).
 
 <!--en:e99a2684-->
-- **볼록 껍질(안쪽에서 바깥쪽으로):** $S$ 를 포함하는 가장 작은 볼록 집합은 모든 볼록 결합들의 집합이다:
+- **볼록 껍질(안쪽에서 바깥쪽으로)**: $S$ 를 포함하는 가장 작은 볼록 집합은 모든 볼록 결합들의 집합이다:
   $$\mathrm{conv}(S) = \left\{\sum_{i=1}^m \theta_i \mathbf{x}_i : \mathbf{x}_i \in S,\; \theta_i \ge 0,\; \sum_{i=1}^m \theta_i = 1\right\}$$
 
 <!--en:e2ff44f4-->
@@ -638,10 +638,10 @@ $\eta = 1/L$ 인 경사 하강법은 $\nabla f(\mathbf{x}) \approx \mathbf{0}$ �
 볼록 집합 $C$ 위의 함수 $f : C \to \mathbb{R}$ 는 모든 현이 그래프 위나 그 위쪽에 놓일 때($\theta \in [0, 1]$) **볼록** 함수라 한다:
 
 <!--en:d8437643-->
-- **에피그래프:** $f$ 가 볼록일 필요충분조건은 $\mathrm{epi}(f) = \{(\mathbf{x}, t) : t \ge f(\mathbf{x})\}$ 가 볼록 집합인 것이다.
+- **에피그래프**: $f$ 가 볼록일 필요충분조건은 $\mathrm{epi}(f) = \{(\mathbf{x}, t) : t \ge f(\mathbf{x})\}$ 가 볼록 집합인 것이다.
 
 <!--en:02ecbaff-->
-- **하위 등위집합:** 볼록 함수의 모든 하위 등위집합 $\{\mathbf{x} : f(\mathbf{x}) \le c\}$ 는 볼록하다(단, $\sqrt{|x|}$ 에서 보듯 역은 성립하지 않는다).
+- **하위 등위집합**: 볼록 함수의 모든 하위 등위집합 $\{\mathbf{x} : f(\mathbf{x}) \le c\}$ 는 볼록하다(단, $\sqrt{|x|}$ 에서 보듯 역은 성립하지 않는다).
 
 <!--en:3fa07f14-->
 ::: {.slide title="볼록 함수의 모든 국소 최소점은 전역 최소점이다"}
@@ -653,10 +653,10 @@ $\eta = 1/L$ 인 경사 하강법은 $\nabla f(\mathbf{x}) \approx \mathbf{0}$ �
 0계 현 부등식 하나만으로 가짜 국소 최소점이 즉시 배제된다:
 
 <!--en:b06df74f-->
-- **정리:** 볼록 집합 $C$ 위에서 $f$ 가 볼록이면 $C$ 위에서 $f$ 의 모든 국소 최소화점 $\mathbf{x}^\star$ 는 전역 최소화점이다.
+- **정리**: 볼록 집합 $C$ 위에서 $f$ 가 볼록이면 $C$ 위에서 $f$ 의 모든 국소 최소화점 $\mathbf{x}^\star$ 는 전역 최소화점이다.
 
 <!--en:d36cceac-->
-- **세 줄 증명:** 임의의 $\mathbf{y} \in C$ 와 작은 $\theta > 0$ 에 대해 점 $\mathbf{z}_\theta = (1 - \theta)\mathbf{x}^\star + \theta\mathbf{y}$ 는 $\mathbf{x}^\star$ 가 최소인 국소 근방 안에 들어온다:
+- **세 줄 증명**: 임의의 $\mathbf{y} \in C$ 와 작은 $\theta > 0$ 에 대해 점 $\mathbf{z}_\theta = (1 - \theta)\mathbf{x}^\star + \theta\mathbf{y}$ 는 $\mathbf{x}^\star$ 가 최소인 국소 근방 안에 들어온다:
   $$f(\mathbf{x}^\star) \le f(\mathbf{z}_\theta) \le (1 - \theta)f(\mathbf{x}^\star) + \theta f(\mathbf{y})$$
 
 <!--en:84c3b383-->
@@ -684,10 +684,10 @@ $[-1.5, 1.5]$ 위의 균일 무작위 초기화 $500$ 개에서 경사 하강법
 볼록 집합 $C$ 위에서 $f$ 가 미분 가능할 때 볼록성은 임의의 점 $\mathbf{x} \in C$ 에서의 접초평면이 모든 $\mathbf{y} \in C$ 에 대해 $f$ 의 **전역 과소추정기**가 된다는 조건과 동치이다:
 
 <!--en:9744116a-->
-- **최적화 증명의 원동력:** $\mathbf{x}$ 에서 평가한 *단 하나의* 그레이디언트가 정의역 전체에서 $f(\mathbf{y})$ 를 아래로부터 제어한다.
+- **최적화 증명의 원동력**: $\mathbf{x}$ 에서 평가한 *단 하나의* 그레이디언트가 정의역 전체에서 $f(\mathbf{y})$ 를 아래로부터 제어한다.
 
 <!--en:53dacb90-->
-- **즉각적인 최적성 인증서:** $\nabla f(\mathbf{x}^\star) = \mathbf{0}$ 이면 모든 $\mathbf{y} \in C$ 에 대해 $f(\mathbf{y}) \ge f(\mathbf{x}^\star) + \mathbf{0}^\top(\mathbf{y} - \mathbf{x}^\star) = f(\mathbf{x}^\star)$ 이다.
+- **즉각적인 최적성 인증서**: $\nabla f(\mathbf{x}^\star) = \mathbf{0}$ 이면 모든 $\mathbf{y} \in C$ 에 대해 $f(\mathbf{y}) \ge f(\mathbf{x}^\star) + \mathbf{0}^\top(\mathbf{y} - \mathbf{x}^\star) = f(\mathbf{x}^\star)$ 이다.
 
 <!--en:20ee7bd0-->
 ::: {.slide title="2계 판정법: 양의 준정부호 헤세 행렬"}
@@ -699,10 +699,10 @@ $[-1.5, 1.5]$ 위의 균일 무작위 초기화 $500$ 개에서 경사 하강법
 *열린* 볼록 집합 $C$ 위에서 $f$ 가 두 번 미분 가능할 때 $f$ 가 볼록일 필요충분조건은 모든 곳에서 헤세 행렬이 양의 준정부호인 것이다:
 
 <!--en:0f766e7c-->
-- **기하학적 해석:** 모든 1차원 단면 $g(t) = f(\mathbf{x} + t\mathbf{v})$ 가 음이 아닌 이계도함수 $g''(0) = \mathbf{v}^\top \nabla^2 f(\mathbf{x})\mathbf{v} \ge 0$ 을 가지므로 모든 방향을 따라 곡면이 위로 휜다.
+- **기하학적 해석**: 모든 1차원 단면 $g(t) = f(\mathbf{x} + t\mathbf{v})$ 가 음이 아닌 이계도함수 $g''(0) = \mathbf{v}^\top \nabla^2 f(\mathbf{x})\mathbf{v} \ge 0$ 을 가지므로 모든 방향을 따라 곡면이 위로 휜다.
 
 <!--en:01ffc71f-->
-- **한 줄로 검증되는 주력 예제들:**
+- **한 줄로 검증되는 주력 예제들**:
   - *이차함수:* $f(\mathbf{x}) = \tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x} + \mathbf{b}^\top\mathbf{x}$ 는 $\nabla^2 f(\mathbf{x}) = \mathbf{A}$ 이므로 볼록 $\iff \mathbf{A} \succeq \mathbf{0}$.
   - *선형 최소제곱법:* $f(\mathbf{w}) = \tfrac12\|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2$ 은 $\nabla^2 f(\mathbf{w}) = \mathbf{X}^\top\mathbf{X}$ 이며 모든 $\mathbf{v}$ 에 대해 $\mathbf{v}^\top\mathbf{X}^\top\mathbf{X}\mathbf{v} = \|\mathbf{X}\mathbf{v}\|^2 \ge 0$.
   - *스칼라 기본 함수:* $e^x$ ($f'' = e^x > 0$), $x > 0$ 위의 $-\log x$ ($f'' = 1/x^2 > 0$), $x > 0$ 위의 $x\log x$ ($f'' = 1/x > 0$).
@@ -717,13 +717,13 @@ $[-1.5, 1.5]$ 위의 균일 무작위 초기화 $500$ 개에서 경사 하강법
 세 판정법은 매끄러운 함수들에 대해 정확히 동일한 부류를 정의한다:
 
 <!--en:23c30b95-->
-- **0계 $\Rightarrow$ 1계:** $\mathbf{x} + \theta(\mathbf{y} - \mathbf{x})$ 에서의 현 부등식을 $\theta$ 로 나누고 $\theta \downarrow 0$ 극한을 취한다.
+- **0계 $\Rightarrow$ 1계**: $\mathbf{x} + \theta(\mathbf{y} - \mathbf{x})$ 에서의 현 부등식을 $\theta$ 로 나누고 $\theta \downarrow 0$ 극한을 취한다.
 
 <!--en:26d83a91-->
-- **1계 $\Rightarrow$ 0계:** $\mathbf{z} = \theta\mathbf{x} + (1-\theta)\mathbf{y}$ 에서 $\mathbf{x}$ 와 $\mathbf{y}$ 를 향해 각각 접선 하한을 적용한 뒤 가중합을 취한다.
+- **1계 $\Rightarrow$ 0계**: $\mathbf{z} = \theta\mathbf{x} + (1-\theta)\mathbf{y}$ 에서 $\mathbf{x}$ 와 $\mathbf{y}$ 를 향해 각각 접선 하한을 적용한 뒤 가중합을 취한다.
 
 <!--en:c5b90c0c-->
-- **1계 $\iff$ 2계:** $\mathbf{x} + t(\mathbf{y}-\mathbf{x})$ 를 따른 1차원 테일러 전개에 의해 접선 위의 간격은 $\tfrac12(\mathbf{y}-\mathbf{x})^\top\nabla^2 f(\mathbf{z}_\tau)(\mathbf{y}-\mathbf{x}) \ge 0$ 이다.
+- **1계 $\iff$ 2계**: $\mathbf{x} + t(\mathbf{y}-\mathbf{x})$ 를 따른 1차원 테일러 전개에 의해 접선 위의 간격은 $\tfrac12(\mathbf{y}-\mathbf{x})^\top\nabla^2 f(\mathbf{z}_\tau)(\mathbf{y}-\mathbf{x}) \ge 0$ 이다.
 
 <!--en:559519a0-->
 ::: {.slide title="코드로 현, 접선 및 헤세 행렬 점검하기"}
@@ -735,7 +735,7 @@ $[-1.5, 1.5]$ 위의 균일 무작위 초기화 $500$ 개에서 경사 하강법
 $[-1.5, 1.5]^d$ 위에서 무작위 점 쌍 $1{,}000$ 개를 표집해 최소제곱법 $\tfrac12\|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2$ 과 이중 우물 $\phi(x)$ 에서 세 조건을 모두 시험한다:
 
 <!--en:ea5f41fe-->
-**수치 시험의 비대칭성:** 양의 현 간격이나 접선 간격 단 하나만 나와도 이중 우물의 볼록성을 *반박*하는 완전한 반례가 되지만($\phi''(0) = -4 < 0$), 최소제곱법의 볼록성을 증명하려면 해석적 증명 $\mathbf{X}^\top\mathbf{X} \succeq \mathbf{0}$ 이 필요하다.
+**수치 시험의 비대칭성**: 양의 현 간격이나 접선 간격 단 하나만 나와도 이중 우물의 볼록성을 *반박*하는 완전한 반례가 되지만($\phi''(0) = -4 < 0$), 최소제곱법의 볼록성을 증명하려면 해석적 증명 $\mathbf{X}^\top\mathbf{X} \succeq \mathbf{0}$ 이 필요하다.
 
 <!--en:f4e8803e-->
 ::: {.slide title="엄격 볼록성 대 강볼록성과 이차 하한"}
@@ -747,13 +747,13 @@ $[-1.5, 1.5]^d$ 위에서 무작위 점 쌍 $1{,}000$ 개를 표집해 최소제
 일반 볼록성과 심지어 엄격 볼록성조차 ($f''(0) = 0$ 인 $x = 0$ 근처의 $f(x) = x^4$ 처럼) 경사 하강법이 기어가는 평탄 영역을 허용한다. **$\mu$-강볼록성**($\mu > 0$)은 $f(\mathbf{x}) - \tfrac{\mu}{2}\|\mathbf{x}\|^2$ 이 볼록할 것을 요구한다:
 
 <!--en:cd37f07f-->
-- **행렬 특성화:** 두 번 미분 가능한 $f$ 가 $\mu$-강볼록일 필요충분조건은 모든 곳에서 $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$ 인 것이다(모든 헤세 고윳값이 $\mu$ 이상).
+- **행렬 특성화**: 두 번 미분 가능한 $f$ 가 $\mu$-강볼록일 필요충분조건은 모든 곳에서 $\nabla^2 f(\mathbf{x}) \succeq \mu\mathbf{I}$ 인 것이다(모든 헤세 고윳값이 $\mu$ 이상).
 
 <!--en:ec5e6b50-->
-- **존재성과 유일성:** 닫힌 볼록 집합 위의 모든 연속 $\mu$-강볼록 함수는 유계인 하위 등위집합을 가지므로 *유일한* 전역 최소화점 $\mathbf{x}^\star$ 를 갖는다.
+- **존재성과 유일성**: 닫힌 볼록 집합 위의 모든 연속 $\mu$-강볼록 함수는 유계인 하위 등위집합을 가지므로 *유일한* 전역 최소화점 $\mathbf{x}^\star$ 를 갖는다.
 
 <!--en:f78a8d75-->
-- **가중치 감쇠가 최적화를 돕는 이유:** 임의의 볼록 손실에 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 을 더하면 목적 함수가 즉시 $\lambda$-강볼록이 된다.
+- **가중치 감쇠가 최적화를 돕는 이유**: 임의의 볼록 손실에 $\tfrac{\lambda}{2}\|\mathbf{w}\|^2$ 을 더하면 목적 함수가 즉시 $\lambda$-강볼록이 된다.
 
 <!--en:16d3105b-->
 ::: {.slide title="곡률 샌드위치와 조건수"}
@@ -765,15 +765,15 @@ $[-1.5, 1.5]^d$ 위에서 무작위 점 쌍 $1{,}000$ 개를 표집해 최소제
 $\mu$-강볼록성과 $L$-매끄러움($\mu\mathbf{I} \preceq \nabla^2 f(\mathbf{x}) \preceq L\mathbf{I}$)을 결합하면 모든 점 $\mathbf{x}$ 에서 $f(\mathbf{y})$ 가 두 접포물선 사이에 끼인다:
 
 <!--en:92cbef3c-->
-- **이차 하한($\mu$):**
+- **이차 하한($\mu$)**:
   $$f(\mathbf{y}) \ge f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x}) + \tfrac{\mu}{2}\|\mathbf{y}-\mathbf{x}\|^2$$
 
 <!--en:8dd0cb9b-->
-- **이차 상한($L$):**
+- **이차 상한($L$)**:
   $$f(\mathbf{y}) \le f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x}) + \tfrac{L}{2}\|\mathbf{y}-\mathbf{x}\|^2$$
 
 <!--en:16168754-->
-- **일반 조건수:** $\kappa = L/\mu \ge 1$ (오른쪽 $\tfrac12 x^2 + 3\log\cosh x$ 에서는 $\mu = 1, L = 4 \implies \kappa = 4$).
+- **일반 조건수**: $\kappa = L/\mu \ge 1$ (오른쪽 $\tfrac12 x^2 + 3\log\cosh x$ 에서는 $\mu = 1, L = 4 \implies \kappa = 4$).
 
 <!--en:0f324e80-->
 ::: {.slide title="부분 그레이디언트: 모서리에서의 지지 초평면"}
@@ -785,10 +785,10 @@ $\mu$-강볼록성과 $L$-매끄러움($\mu\mathbf{I} \preceq \nabla^2 f(\mathbf
 $\|\mathbf{x}\|_1$ 이나 힌지 손실 $\max(0, 1 - z)$ 같은 비매끄러운 볼록 손실에는 그레이디언트가 존재하지 않는 꺾임점이 있다. 벡터 $\mathbf{g} \in \mathbb{R}^d$ 가 모든 $\mathbf{y}$ 에 대해 전역 지지 초평면을 정의할 때 $\mathbf{x}$ 에서의 $f$ 의 **부분 그레이디언트**라 한다:
 
 <!--en:a940a468-->
-- **부분 미분 $\partial f(\mathbf{x})$:** $\mathbf{x}$ 에서의 모든 부분 그레이디언트들의 집합(예: $\partial|x|(0) = [-1, 1]$).
+- **부분 미분 $\partial f(\mathbf{x})$**: $\mathbf{x}$ 에서의 모든 부분 그레이디언트들의 집합(예: $\partial|x|(0) = [-1, 1]$).
 
 <!--en:509d0cb4-->
-- **보편 최적성 규칙:** $\mathbf{x}^\star$ 가 $f$ 의 전역 최소화점일 필요충분조건은 $\mathbf{0} \in \partial f(\mathbf{x}^\star)$ 인 것이다.
+- **보편 최적성 규칙**: $\mathbf{x}^\star$ 가 $f$ 의 전역 최소화점일 필요충분조건은 $\mathbf{0} \in \partial f(\mathbf{x}^\star)$ 인 것이다.
 
 <!--en:d7b945fa-->
 ::: {.slide title="옌센 부등식: 볼록 함수의 기댓값"}
@@ -800,10 +800,10 @@ $\|\mathbf{x}\|_1$ 이나 힌지 손실 $\max(0, 1 - z)$ 같은 비매끄러운 
 임의의 볼록 함수 $f : C \to \mathbb{R}$ 와 평균 $\mathbf{m} = \mathbb{E}[\mathbf{Z}]$ 를 갖는 확률 벡터 $\mathbf{Z} \in C$ 에 대해:
 
 <!--en:0e181874-->
-- **세 줄 증명:** 부분 그레이디언트 $\mathbf{g} \in \partial f(\mathbf{m})$ 을 하나 골라 $f(\mathbf{Z}) \ge f(\mathbf{m}) + \mathbf{g}^\top(\mathbf{Z} - \mathbf{m})$ 을 얻고 기댓값을 취하면 선형 항 $\mathbf{g}^\top\mathbb{E}[\mathbf{Z} - \mathbf{m}] = 0$ 이 사라진다.
+- **세 줄 증명**: 부분 그레이디언트 $\mathbf{g} \in \partial f(\mathbf{m})$ 을 하나 골라 $f(\mathbf{Z}) \ge f(\mathbf{m}) + \mathbf{g}^\top(\mathbf{Z} - \mathbf{m})$ 을 얻고 기댓값을 취하면 선형 항 $\mathbf{g}^\top\mathbb{E}[\mathbf{Z} - \mathbf{m}] = 0$ 이 사라진다.
 
 <!--en:239bfef5-->
-- **엄격 등호 조건:** 엄격 볼록 $f$ 에서 등호가 성립할 필요충분조건은 확률 1로 $\mathbf{Z} = \mathbf{m}$ 인 것이다.
+- **엄격 등호 조건**: 엄격 볼록 $f$ 에서 등호가 성립할 필요충분조건은 확률 1로 $\mathbf{Z} = \mathbf{m}$ 인 것이다.
 
 <!--en:a7b455d2-->
 ::: {.slide title="KL 발산 ≥ 0을 증명하는 옌센 부등식"}
@@ -815,15 +815,15 @@ $\|\mathbf{x}\|_1$ 이나 힌지 손실 $\max(0, 1 - z)$ 같은 비매끄러운 
 옌센 부등식은 확률론, 통계학, 변분 추론 전반의 기본 부등식들을 뒷받침하는 주력 도구이다:
 
 <!--en:284e65a3-->
-- **KL 발산의 비음수성(깁스 부등식):** 분포 $p, q$ 에 대해 $Z \sim p$ 일 때 $R = q(Z)/p(Z)$ 로 두고 엄격 볼록 함수 $-\log$ 에 옌센 부등식을 적용한다:
+- **KL 발산의 비음수성(깁스 부등식)**: 분포 $p, q$ 에 대해 $Z \sim p$ 일 때 $R = q(Z)/p(Z)$ 로 두고 엄격 볼록 함수 $-\log$ 에 옌센 부등식을 적용한다:
   $$D_{\mathrm{KL}}(p \,\|\, q) = \mathbb{E}_p\big[-\log R\big] \ge -\log\big(\mathbb{E}_p[R]\big) = -\log\sum_x p(x)\frac{q(x)}{p(x)} = -\log 1 = 0$$
   $-\log$ 의 엄격 볼록성에 의해 $D_{\mathrm{KL}}(p \,\|\, q) = 0 \iff R = 1$(확률 1로) $\iff p = q$ 가 보장된다.
 
 <!--en:3bf2bb19-->
-- **산술–기하 평균(AM–GM) 부등식:** 오목 함수 $\log$ 에 옌센 부등식을 적용하면 $x_i > 0$ 에 대해 $\frac{1}{N}\sum_{i=1}^N x_i \ge \big(\prod_{i=1}^N x_i\big)^{1/N}$ 을 얻는다.
+- **산술–기하 평균(AM–GM) 부등식**: 오목 함수 $\log$ 에 옌센 부등식을 적용하면 $x_i > 0$ 에 대해 $\frac{1}{N}\sum_{i=1}^N x_i \ge \big(\prod_{i=1}^N x_i\big)^{1/N}$ 을 얻는다.
 
 <!--en:582a684b-->
-- **증거 하한(ELBO):** 하한 $\log \mathbb{E}_{q(z)}[p(x, z)/q(z)] \ge \mathbb{E}_{q(z)}[\log(p(x, z)/q(z))]$ 이 변분 오토인코더와 EM 알고리즘을 뒷받침한다.
+- **증거 하한(ELBO)**: 하한 $\log \mathbb{E}_{q(z)}[p(x, z)/q(z)] \ge \mathbb{E}_{q(z)}[\log(p(x, z)/q(z))]$ 이 변분 오토인코더와 EM 알고리즘을 뒷받침한다.
 
 <!--en:96f818c0-->
 ::: {.slide title="옌센 간격과 KL 스케일링의 몬테카를로 검증"}
@@ -862,15 +862,15 @@ $f(x) = x^2$ 과 $f(x) = x^4$ 은 둘 다 유일한 전역 최소화점 $x^\star
 최소화점 $\mathbf{x}^\star$ 를 갖는 임의의 볼록하고 $L$-매끄러운 함수 $f$ 에서 $\eta = 1/L$ 인 경사 하강법은 다음을 만족한다:
 
 <!--en:d162cd14-->
-- **1단계: 하강 보조정리와 접선 하한 결합:** $f(\mathbf{x}_k) - f^\star \le \nabla f(\mathbf{x}_k)^\top(\mathbf{x}_k - \mathbf{x}^\star)$ 이므로,
+- **1단계: 하강 보조정리와 접선 하한 결합**: $f(\mathbf{x}_k) - f^\star \le \nabla f(\mathbf{x}_k)^\top(\mathbf{x}_k - \mathbf{x}^\star)$ 이므로,
   $$f(\mathbf{x}_{j+1}) - f^\star \le \nabla f(\mathbf{x}_j)^\top(\mathbf{x}_j - \mathbf{x}^\star) - \frac{1}{2L}\|\nabla f(\mathbf{x}_j)\|^2$$
 
 <!--en:34ed45c4-->
-- **2단계: 완전제곱식을 통한 거리 감소량 변환:**
+- **2단계: 완전제곱식을 통한 거리 감소량 변환**:
   $$f(\mathbf{x}_{j+1}) - f^\star \le \frac{L}{2}\Big(\|\mathbf{x}_j - \mathbf{x}^\star\|^2 - \big\|\mathbf{x}_j - \tfrac{1}{L}\nabla f(\mathbf{x}_j) - \mathbf{x}^\star\big\|^2\Big) = \frac{L}{2}\Big(\|\mathbf{x}_j - \mathbf{x}^\star\|^2 - \|\mathbf{x}_{j+1} - \mathbf{x}^\star\|^2\Big)$$
 
 <!--en:bb5f595e-->
-- **3단계: $j = 0, \ldots, k-1$ 망원합:** $f(\mathbf{x}_j)$ 가 비증가이므로 차원 $d$ 와 무관하게 $k(f(\mathbf{x}_k) - f^\star) \le \sum_{j=0}^{k-1}(f(\mathbf{x}_{j+1}) - f^\star) \le \frac{L}{2}\|\mathbf{x}_0 - \mathbf{x}^\star\|^2$ 을 얻는다.
+- **3단계: $j = 0, \ldots, k-1$ 망원합**: $f(\mathbf{x}_j)$ 가 비증가이므로 차원 $d$ 와 무관하게 $k(f(\mathbf{x}_k) - f^\star) \le \sum_{j=0}^{k-1}(f(\mathbf{x}_{j+1}) - f^\star) \le \frac{L}{2}\|\mathbf{x}_0 - \mathbf{x}^\star\|^2$ 을 얻는다.
 
 <!--en:52dd19f1-->
 ::: {.slide title="강볼록성 아래에서의 선형 속도 증명"}
@@ -882,15 +882,15 @@ $f(x) = x^2$ 과 $f(x) = x^4$ 은 둘 다 유일한 전역 최소화점 $x^\star
 $\mu$-강볼록성을 추가하면 준선형 $O(1/k)$ 속도가 기하 급수적(선형) 수렴으로 격상된다:
 
 <!--en:ea749ebe-->
-- **1단계: 차최적성 격차로 그레이디언트 노름 하한 잡기:** 이차 하한 $f(\mathbf{y}) \ge f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x}) + \tfrac{\mu}{2}\|\mathbf{y}-\mathbf{x}\|^2$ 의 양변을 $\mathbf{y}$ 에 대해 최소화한다(우변은 $\mathbf{y} = \mathbf{x} - \tfrac{1}{\mu}\nabla f(\mathbf{x})$ 에서 최소):
+- **1단계: 차최적성 격차로 그레이디언트 노름 하한 잡기**: 이차 하한 $f(\mathbf{y}) \ge f(\mathbf{x}) + \nabla f(\mathbf{x})^\top(\mathbf{y}-\mathbf{x}) + \tfrac{\mu}{2}\|\mathbf{y}-\mathbf{x}\|^2$ 의 양변을 $\mathbf{y}$ 에 대해 최소화한다(우변은 $\mathbf{y} = \mathbf{x} - \tfrac{1}{\mu}\nabla f(\mathbf{x})$ 에서 최소):
   $$f^\star \ge f(\mathbf{x}) - \frac{1}{2\mu}\|\nabla f(\mathbf{x})\|^2 \implies \frac12\|\nabla f(\mathbf{x})\|^2 \ge \mu\big(f(\mathbf{x}) - f^\star\big)$$
 
 <!--en:2526f1eb-->
-- **2단계: $\eta = 1/L$ 에서의 하강 보조정리에 대입:**
+- **2단계: $\eta = 1/L$ 에서의 하강 보조정리에 대입**:
   $$f(\mathbf{x}_{k+1}) - f^\star \le \big(f(\mathbf{x}_k) - f^\star\big) - \frac{1}{2L}\|\nabla f(\mathbf{x}_k)\|^2 \le \left(1 - \frac{\mu}{L}\right)\big(f(\mathbf{x}_k) - f^\star\big)$$
 
 <!--en:582851f3-->
-- **기하 수축:** $k$ 스텝을 풀어 전개하면 $f(\mathbf{x}_k) - f^\star \le (1 - 1/\kappa)^k(f(\mathbf{x}_0) - f^\star)$ 을 얻어 $O(\kappa \log(1/\epsilon))$ 번의 반복 만에 상대 정확도 $\epsilon$ 에 도달한다.
+- **기하 수축**: $k$ 스텝을 풀어 전개하면 $f(\mathbf{x}_k) - f^\star \le (1 - 1/\kappa)^k(f(\mathbf{x}_0) - f^\star)$ 을 얻어 $O(\kappa \log(1/\epsilon))$ 번의 반복 만에 상대 정확도 $\epsilon$ 에 도달한다.
 
 <!--en:4d93f125-->
 ::: {.slide title="이차함수에서 실제 수축 계수 측정하기"}
@@ -902,7 +902,7 @@ $\mu$-강볼록성을 추가하면 준선형 $O(1/k)$ 속도가 기하 급수적
 고윳값이 $\mu = 1$, $L = 10$($\kappa = 10$)인 최소제곱 문제에서 $\eta = 1/L$ 인 경사 하강법을 시험하면 실제 손실 격차는 $1 - \mu/L = 0.90$ 이 아니라 $(1 - \mu/L)^2 = 0.81$ 로 수축한다:
 
 <!--en:3928dd22-->
-- **계수가 제곱되는 이유:** $\eta = 1/L$ 에서 첫 스텝이 가파른 고유벡터 오차에 $1 - L/L = 0$ 을 곱해 지우고 나면, 남은 느린 거리가 스텝당 $1 - \mu/L = 0.9$ 배씩 줄어 이차 손실 격차가 $(1 - \mu/L)^2 = 0.81$ 배씩 줄어든다.
+- **계수가 제곱되는 이유**: $\eta = 1/L$ 에서 첫 스텝이 가파른 고유벡터 오차에 $1 - L/L = 0$ 을 곱해 지우고 나면, 남은 느린 거리가 스텝당 $1 - \mu/L = 0.9$ 배씩 줄어 이차 손실 격차가 $(1 - \mu/L)^2 = 0.81$ 배씩 줄어든다.
 
 <!--en:0c6ba39e-->
 ::: {.slide title="볼록 손실을 알아보는 네 가지 닫힘 규칙"}
@@ -911,13 +911,13 @@ $\mu$-강볼록성을 추가하면 준선형 $O(1/k)$ 속도가 기하 급수적
 [볼록 미적분]{.kicker}
 
 <!--en:8afceaec-->
-- **음이 아닌 가중합과 아핀 입력:** $\sum_{i=1}^m w_i f_i(\mathbf{x})$($w_i \ge 0$) 및 $\mathbf{w} \mapsto f(\mathbf{X}\mathbf{w} + \mathbf{b})$ 는 볼록성을 보존한다.
+- **음이 아닌 가중합과 아핀 입력**: $\sum_{i=1}^m w_i f_i(\mathbf{x})$($w_i \ge 0$) 및 $\mathbf{w} \mapsto f(\mathbf{X}\mathbf{w} + \mathbf{b})$ 는 볼록성을 보존한다.
 
 <!--en:18639ae6-->
-- **점별 최댓값:** $\mathrm{epi}(\max_i f_i) = \bigcap_i \mathrm{epi}(f_i)$ 이므로 $\max_i f_i(\mathbf{x})$ 는 볼록하다(힌지 손실과 $\|\mathbf{w}\|_1$ 보증).
+- **점별 최댓값**: $\mathrm{epi}(\max_i f_i) = \bigcap_i \mathrm{epi}(f_i)$ 이므로 $\max_i f_i(\mathbf{x})$ 는 볼록하다(힌지 손실과 $\|\mathbf{w}\|_1$ 보증).
 
 <!--en:b03d5ac7-->
-- **단조 합성:** $g$ 가 볼록이고 $h$ 가 볼록이면서 *비감소*일 때 $h(g(\mathbf{x}))$ 는 볼록이다(단조성을 빼면 비볼록 이중 우물 $(x^2 - 1)^2$ 이 된다).
+- **단조 합성**: $g$ 가 볼록이고 $h$ 가 볼록이면서 *비감소*일 때 $h(g(\mathbf{x}))$ 는 볼록이다(단조성을 빼면 비볼록 이중 우물 $(x^2 - 1)^2$ 이 된다).
 
 <!--en:8d7280ca-->
 ::: {.slide title="Log-Sum-Exp와 소프트맥스 공분산 헤세 행렬"}
@@ -941,10 +941,10 @@ $\mu$-강볼록성을 추가하면 준선형 $O(1/k)$ 속도가 기하 급수적
 스칼라 가중치 두 개짜리 신경망 $f(a, b) = (ab - 1)^2$ 조차 비아핀 내부 층과의 합성이 닫힘 규칙을 위반하기 때문에 볼록성이 깨진다:
 
 <!--en:5befc1c4-->
-- **비볼록 최소화점 집합:** 전역 최소화점들은 쌍곡선 $\{ab = 1\}$ 을 이룬다. $(1, 1)$ 과 $(-1, -1)$ 의 중점은 원점 $(0, 0)$ 이며, 이곳은 $f(0, 0) = 1$ 이고 헤세 고윳값이 $\pm 2$ 인 안장점이다.
+- **비볼록 최소화점 집합**: 전역 최소화점들은 쌍곡선 $\{ab = 1\}$ 을 이룬다. $(1, 1)$ 과 $(-1, -1)$ 의 중점은 원점 $(0, 0)$ 이며, 이곳은 $f(0, 0) = 1$ 이고 헤세 고윳값이 $\pm 2$ 인 안장점이다.
 
 <!--en:4dfbf226-->
-- **심층 신경망의 순열 대칭:** 한 층의 은닉 유닛 $m$ 개의 순서를 바꾸면 손실은 똑같지만 서로 다른 $m!$ 개의 매개변수 벡터가 생기며, 그 중점들은 은닉 특성을 붕괴시켜 손실을 높인다.
+- **심층 신경망의 순열 대칭**: 한 층의 은닉 유닛 $m$ 개의 순서를 바꾸면 손실은 똑같지만 서로 다른 $m!$ 개의 매개변수 벡터가 생기며, 그 중점들은 은닉 특성을 붕괴시켜 손실을 높인다.
 
 <!--en:7339282e-->
 ::: {.slide title="Polyak–Łojasiewicz 조건과 암묵적 편향"}
@@ -956,7 +956,7 @@ $\mu$-강볼록성을 추가하면 준선형 $O(1/k)$ 속도가 기하 급수적
 강볼록성 증명을 되돌아보면 볼록성은 *오직* **Polyak–Łojasiewicz(PL) 부등식**을 세우는 데만 쓰였다:
 
 <!--en:48dedfb4-->
-- **비볼록 PL 지형:** $f(x) = x^2 + 3\sin^2 x$ 는 $f''(x) \in [-4, 8]$(비볼록)이지만 $\mu \approx 0.1755$ 로 PL 조건을 만족하며 선형 수렴한다. 폭이 넓은 과매개변수화 신경망은 보간 최소화점 다양체 주위에서 국소 PL 조건을 만족하며, 그 위에서 옵티마이저의 **암묵적 편향**이 특정 해(예: 최소 $\ell_2$ 노름 또는 최대 마진)를 선택한다.
+- **비볼록 PL 지형**: $f(x) = x^2 + 3\sin^2 x$ 는 $f''(x) \in [-4, 8]$(비볼록)이지만 $\mu \approx 0.1755$ 로 PL 조건을 만족하며 선형 수렴한다. 폭이 넓은 과매개변수화 신경망은 보간 최소화점 다양체 주위에서 국소 PL 조건을 만족하며, 그 위에서 옵티마이저의 **암묵적 편향**이 특정 해(예: 최소 $\ell_2$ 노름 또는 최대 마진)를 선택한다.
 
 <!--en:c812d48e-->
 ::: {.slide title="개념 점검: 볼록성, 수렴 속도 및 부분 그레이디언트"}
@@ -977,7 +977,7 @@ $\mu$-강볼록성을 추가하면 준선형 $O(1/k)$ 속도가 기하 급수적
 3. $\eta = 1/L = 10^{-3}$ 인 $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ 위에서 일반 상한 $(1 - \mu/L)^k$ 과 정확한 이차함수 속도 $(1 - \mu/L)^{2k}$ 는 각각 $f(\mathbf{x}_k) - f^\star$ 를 $10^{-6}$ 배로 줄이는 데 몇 스텝을 예측하는가?
 
 <!--en:ca5ab381-->
-**정답:** **(1)** $f''(x) = 1/x > 0$ 이므로 $f$ 는 $(0, \infty)$ 에서 엄격 볼록이다. $(0, 1]$ 에서는 $f''(x) \ge 1$ 이므로 $1$-강볼록이다. 반면 $(0, \infty)$ 에서는 $x \to \infty$ 일 때 $f''(x) = 1/x \to 0$ 이므로 어떤 양수 $\mu > 0$ 도 $f''(x)$ 의 전역 하한이 될 수 없다. **(2)** 좌미분계수는 $f'_-(1) = -1$ 이고 우미분계수는 $f'_+(1) = 0$ 이므로 $\partial f(1) = [-1, 0]$ 이다. **(3)** 일반 부류 상한 $(1 - 10^{-3})^k \le 10^{-6}$ 은 $k \approx 13{,}815$ 스텝을 주며, 정확한 이차함수 수축 $(1 - 10^{-3})^{2k}$ 은 이를 절반인 $\approx 6{,}908$ 스텝으로 줄인다(최적 $\eta^\star = 2/(\mu+L)$ 에서는 다시 절반인 $3{,}454$ 스텝이 된다).
+**정답**: **(1)** $f''(x) = 1/x > 0$ 이므로 $f$ 는 $(0, \infty)$ 에서 엄격 볼록이다. $(0, 1]$ 에서는 $f''(x) \ge 1$ 이므로 $1$-강볼록이다. 반면 $(0, \infty)$ 에서는 $x \to \infty$ 일 때 $f''(x) = 1/x \to 0$ 이므로 어떤 양수 $\mu > 0$ 도 $f''(x)$ 의 전역 하한이 될 수 없다. **(2)** 좌미분계수는 $f'_-(1) = -1$ 이고 우미분계수는 $f'_+(1) = 0$ 이므로 $\partial f(1) = [-1, 0]$ 이다. **(3)** 일반 부류 상한 $(1 - 10^{-3})^k \le 10^{-6}$ 은 $k \approx 13{,}815$ 스텝을 주며, 정확한 이차함수 수축 $(1 - 10^{-3})^{2k}$ 은 이를 절반인 $\approx 6{,}908$ 스텝으로 줄인다(최적 $\eta^\star = 2/(\mu+L)$ 에서는 다시 절반인 $3{,}454$ 스텝이 된다).
 
 <!--en:cb6f66c4-->
 ::: {.slide title="요약: 볼록성과 최적화 보장"}

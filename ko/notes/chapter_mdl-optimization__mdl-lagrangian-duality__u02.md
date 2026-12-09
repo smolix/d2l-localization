@@ -10,3 +10,6 @@ c053643c: Korean SOV word order reorders inline tokens.
 6b69060b: Korean SOV word order reorders inline tokens.
 a84c9e43: Korean SOV word order reorders inline tokens.
 a4c21721: Korean SOV word order reorders inline tokens.
+- `165d5173`: Nominalize proposition title and convert prose to 합니다체 (§1.1)
+- `c316cfea`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `8b6455d8`: Convert proof sentences uniformly to 합니다체 (§1.1)

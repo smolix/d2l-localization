@@ -10,3 +10,8 @@ c2827b2c: Korean SOV word order reorders inline tokens.
 04d9d062: Korean SOV word order reorders inline tokens.
 73f55b09: Korean SOV word order reorders inline tokens.
 a026d2e7: Korean SOV word order reorders inline tokens.
+- `da142d4a`: use 합니다체 in body prose (§1.1)
+- `24a21b14`: solid 부동소수점 (§2.1.C)
+- `b82b7da8-2`: strip forbidden slide_text gloss (stale) & move colon outside bold (§2.4, §3.3)
+- `b82b7da8-3`: strip forbidden slide_text gloss (stale) & move colon outside bold (§2.4, §3.3)
+- `b82b7da8-4`: strip forbidden slide_text gloss (stale) & move colon outside bold (§2.4, §3.3)

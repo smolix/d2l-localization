@@ -42,3 +42,5 @@ bfbc0379: Korean SOV word order reorders inline tokens.
 9164cba8: Korean SOV word order reorders inline tokens.
 be38eb99: Korean SOV word order reorders inline tokens.
 32141a56: Korean SOV word order reorders inline tokens.
+- `1d98deb6`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `44c3b3bf`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)

@@ -41,7 +41,7 @@
 요컨대 샘플러는 $p_1 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 에서 $\mathbf{x}$ 를 추출하고 다음 상미분방정식(ODE)을 풉니다.
 
 <!--en:62728969-->
-모든 시각에서 그 해는 $p_t$ 로부터의 표본이며 $t = 0$ 에서는 데이터로부터의 표본이 됩니다. :citet:`song2021score` 의 연구에서는 이를 *확률 흐름 상미분방정식*(probability-flow ODE)이라 불렀습니다 (:numref:`sec_mdl-probability-flow-ode`). 출발 이후에는 무작위성이 전혀 개입하지 않으며 표본의 모든 무작위성은 오직 출발점에 담겨 있습니다.
+모든 시각에서 그 해는 $p_t$ 로부터의 표본이며 $t = 0$ 에서는 데이터로부터의 표본이 됩니다. :citet:`song2021score` 의 연구에서는 이를 *확률 흐름 상미분방정식*이라 불렀습니다 (:numref:`sec_mdl-probability-flow-ode`). 출발 이후에는 무작위성이 전혀 개입하지 않으며 표본의 모든 무작위성은 오직 출발점에 담겨 있습니다.
 
 <!--en:8090c07d-->
 ## 확률 흐름 ODE 위의 오일러 방법
@@ -155,7 +155,7 @@ DDPM은 다른 방식으로 샘플링합니다. :numref:`fig_diffusion-forward-r
 | 디노이징 스코어 모델 | 단일 수준에서의 스코어 $-\boldsymbol\epsilon/\sigma$ | 랑주뱅 동역학 | :numref:`sec_diffusion-denoising` |
 
 <!--en:10c9ea6d-->
-| 잡음 조건부 스코어 신경망 (NCSN) | VE 경로 사다리의 각 수준 스코어($\tilde\sigma^2$ 가중) | 어닐링된 랑주뱅 동역학 | :numref:`sec_diffusion-gaussian-paths` |
+| 잡음 조건부 스코어 신경망 | VE 경로 사다리의 각 수준 스코어($\tilde\sigma^2$ 가중) | 어닐링된 랑주뱅 동역학 | :numref:`sec_diffusion-gaussian-paths` |
 
 <!--en:722fa829-->
 | DDPM | VP 경로 위의 $\boldsymbol\epsilon$ | 조상 연쇄 또는 확률 흐름 ODE | :numref:`sec_diffusion-gaussian-paths`, 본 절 |
@@ -198,14 +198,14 @@ DDPM은 다른 방식으로 샘플링합니다. :numref:`fig_diffusion-forward-r
 <!--en:62048611-->
 1. **스텝 크기와 가우스 역전 근사**. ● 조상 연쇄는 작은 스텝에서 정당화되는 가우스 전이를 사용하며, 이 문제에서는 스텝이 얼마나 작아야 하는지 측정합니다. $s$ 에서 $t > s$ 로 가는 순방향 스텝의 분산을 $\sigma_{t|s}^2 = \sigma_t^2 - (\alpha_t/\alpha_s)^2 \sigma_s^2$ 으로 표기합시다.
     1. 정확한 역방향 전이가 혼합 분포 $q(\mathbf{x}_s \mid \mathbf{x}_t) = \mathbb{E}_{\mathbf{x}_0 \mid \mathbf{x}_t}\big[q(\mathbf{x}_s \mid \mathbf{x}_t, \mathbf{x}_0)\big]$ 이고, $q(\mathbf{x}_s \mid \mathbf{x}_t, \mathbf{x}_0)$ 의 분산 $\tau^2 = \sigma_{t|s}^2 \sigma_s^2/\sigma_t^2$ 과 평균 속 $\mathbf{x}_0$ 계수 $c = \alpha_s \sigma_{t|s}^2/\sigma_t^2$ 에 대해 그 공분산이 $\tau^2 \mathbf{I} + c^2\, \textrm{Cov}[\mathbf{x}_0 \mid \mathbf{x}_t]$ 임을 보이십시오.
-    1. 1차원에서 데이터가 동일 확률로 $\pm 1$ 을 취하고 $x_t = 0$ 이라고 합시다. 정확한 역전이 $\mathcal{N}(\pm c, \tau^2)$ 의 동일 가중치 혼합이며 이 분포가 이봉성(bimodal)을 띨 필요충분조건이 $\zeta^2 = c^2/\tau^2$ 이 1을 초과할 때임을 보이고, $\zeta^2 = \alpha_s^2 \sigma_{t|s}^2 / (\sigma_t^2 \sigma_s^2)$ 임을 유도하십시오. 스텝 폭 $t - s$ 를 잘게 쪼갤 때 $\zeta$ 는 어떻게 줄어듭니까?
+    1. 1차원에서 데이터가 동일 확률로 $\pm 1$ 을 취하고 $x_t = 0$ 이라고 합시다. 정확한 역전이 $\mathcal{N}(\pm c, \tau^2)$ 의 동일 가중치 혼합이며 이 분포가 이봉성을 띨 필요충분조건이 $\zeta^2 = c^2/\tau^2$ 이 1을 초과할 때임을 보이고, $\zeta^2 = \alpha_s^2 \sigma_{t|s}^2 / (\sigma_t^2 \sigma_s^2)$ 임을 유도하십시오. 스텝 폭 $t - s$ 를 잘게 쪼갤 때 $\zeta$ 는 어떻게 줄어듭니까?
     1. VP 경로에서 $t = 0.5$ 로부터 $s = 0.495$, $0.45$, $0.3$ 으로 가는 스텝들과 $t = 0.3$ 에서 $s = 0$ 으로 한 번에 가는 스텝에 대해 $\zeta$ 를 계산하십시오. 어느 역전이 이봉 분포입니까? 마지막 경우 $x_t = 0$ 에서 최적 평균을 가진 단일 가우스 전이는 어떤 분포를 만들며, 원래는 무엇을 만들어야 합니까?
    :exlabel:`ex_gaussian-paths-gaussian-reversal`
 
 <!--en:b637d11e-->
-1. [code] **모드 확정 시각(commitment time)**. ● 표본은 경로의 어느 지점에서 자신의 모드를 결정할까요? :citet:`Biroli.Bonnaire.deBortoli.ea.2024` 의 연구에서는 복제(cloning) 실험으로 이를 측정합니다. $p_t$ 의 한 점에서 시작해 독립적인 잡음으로 역방향 연쇄의 복사본 두 개를 실행한 뒤 둘이 같은 모드에서 끝나는지 기록하는 방식입니다.
+1. [code] **모드 확정 시각**. ● 표본은 경로의 어느 지점에서 자신의 모드를 결정합니까? :citet:`Biroli.Bonnaire.deBortoli.ea.2024` 의 연구에서는 복제 실험으로 이를 측정합니다. $p_t$ 의 한 점에서 시작해 독립적인 잡음으로 역방향 연쇄의 복사본 두 개를 실행한 뒤 둘이 같은 모드에서 끝나는지 기록하는 방식입니다.
     1. 깨끗한 점 $2{,}000$ 개를 추출해 $t = 0.9, 0.7, 0.5, 0.4, 0.3, 0.2, 0.1$ 의 VP 경로 위 $\mathbf{x}_t$ 로 잡음을 더한 뒤, 각 점에서 약 $200\, t$ 스텝으로 `ancestral_sample(pred_eps, x_t, vp, steps, t_start=t)` 복사본 두 개를 실행하십시오. 두 종착점이 동일한 최근접 평균을 갖는 쌍의 비율 $\varphi(t)$ 를 플롯으로 그리십시오. $t \to 1$ 일 때 $\varphi$ 는 어떤 값에 수렴하며 그 이유는 무엇입니까?
-    1. 데이터 공분산의 최대 고윳값을 $\Lambda$ 라 합시다. Biroli 외는 주성분 방향의 신호가 더 이상 잡음을 압도하지 못하게 되는 시각 $\alpha_t^2 \Lambda = 1$ 을 분화 시각(speciation time)으로 정의합니다. 혼합 분포에 대해 이 값을 계산하고 위에서 그린 곡선 및 거친 수준이 모드 가중치를 결정했던 :numref:`sec_diffusion-gaussian-paths` 의 어닐링 사다리와 비교하십시오. :numref:`sec_mdl-flow-matching-transport` 의 :exref:`ex_mdl-flow-matching-transport-late-decisions` 및 :numref:`sec_mdl-fokker-planck-probability-flow` 의 :exref:`ex_mdl-fokker-planck-probability-flow-mode-merging` 에서는 1차원 두 모드에 대해 같은 질문을 다룹니다.
+    1. 데이터 공분산의 최대 고윳값을 $\Lambda$ 라 합시다. Biroli 외는 주성분 방향의 신호가 더 이상 잡음을 압도하지 못하게 되는 시각 $\alpha_t^2 \Lambda = 1$ 을 분화 시각으로 정의합니다. 혼합 분포에 대해 이 값을 계산하고 위에서 그린 곡선 및 거친 수준이 모드 가중치를 결정했던 :numref:`sec_diffusion-gaussian-paths` 의 어닐링 사다리와 비교하십시오. :numref:`sec_mdl-flow-matching-transport` 의 :exref:`ex_mdl-flow-matching-transport-late-decisions` 및 :numref:`sec_mdl-fokker-planck-probability-flow` 의 :exref:`ex_mdl-fokker-planck-probability-flow-mode-merging` 에서는 1차원 두 모드에 대해 같은 질문을 다룹니다.
    :exlabel:`ex_gaussian-paths-commitment-time`
 
 <!--en:f35e681c-->
@@ -457,7 +457,7 @@ $N = 20{,}000$ 개 표본에서 모드 가중치의 이항 표준 오차는 $\sq
 | **EDM** (Karras 외, 2022) | VE 좌표 $\bar{\mathbf{x}} = \mathbf{x}_0 + \bar\sigma\boldsymbol\epsilon$ | 선조건화된 깨끗한 점 $\hat{\mathbf{x}}_0$ | $\bar\sigma^{1/\rho}$ 격자 위의 2차 Heun | §{sec_diffusion-samplers}–§{num:sec_diffusion-design-space} |
 
 <!--en:c2d81b72-->
-::: {.slide title="개념 확인: 수송, 오일러 스텝 및 SDE 분해"}
+::: {.slide title="개념 점검: 수송, 오일러 스텝 및 SDE 분해"}
 
 <!--en:929b7671-->
 [이해도 점검]{.kicker}
@@ -490,7 +490,7 @@ $N = 20{,}000$ 개 표본에서 모드 가중치의 이항 표준 오차는 $\sq
 ::: {.slide title="요약: 역시간 적분의 메커니즘"}
 
 <!--en:c5a222f8-->
-[핵심 정리]{.kicker}
+[핵심 요약]{.kicker}
 
 <!--en:90706fd0-->
 | 개념 / 샘플러 | 수학적 방정식 | 구조적 보장 | 실용적 거동 |

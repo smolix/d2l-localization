@@ -11,3 +11,4 @@ d2dd39ce: 'one half' rendered as '1/2'.
 578bde99: Korean SOV word order reorders inline tokens.
 8cd80059: Korean SOV word order reorders inline tokens.
 183fe896: Korean SOV word order reorders inline tokens.
+- `62728969`: §3.3 동일 파일 내 중복 영문 병기 제거(#a7f344f8에서 이미 병기)

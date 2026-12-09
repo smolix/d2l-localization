@@ -32,3 +32,19 @@ bc1fe4fc: Korean SOV word order reorders inline tokens.
 9936dd28: Korean SOV word order reorders inline tokens.
 4d0972e1: Korean SOV word order reorders inline tokens.
 c1574285: Korean SOV word order reorders inline tokens.
+- `43a6e932`: enforce 합니다체 in proposition statement (§1.1)
+- `a98974d9`: remove unwhitelisted capitalized gloss (Hartman–Grobman theorem) (§3.3)
+- `57be10ce`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `53ba49e5`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `9477a65c`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `98b5fe48`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `7e4e36fb`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `fa2e9b03`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `8e2928ec`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `2dec53fc`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `26a317d8`: canonical kicker 개념 점검 for Concept Check (§6.2)
+- `807395a5`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `812de3bd`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `6e02cb6f`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `484476c9`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `3bf046c9`: remove space before (ZOH) (§2.2, §3.3)

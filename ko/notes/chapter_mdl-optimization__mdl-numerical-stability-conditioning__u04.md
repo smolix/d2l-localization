@@ -29,3 +29,7 @@ b0662800: Korean SOV word order reorders inline tokens.
 334b7de8: Korean SOV word order reorders inline tokens.
 8a100c9b: Korean SOV word order reorders inline tokens.
 099e2547: Korean SOV word order reorders inline tokens.
+- `74d7a271`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `4f47b596`: Write '부동소수점' solid per NIKL/style.md §2.1.C & §6.2.B
+- `7782d3d5`: Convert full-sentence figure caption and parenthetical uniformly to 합니다체 (§1.1)
+- `0a026afb`: Write '부동소수점' solid per NIKL/style.md §2.1.C & §6.2.B

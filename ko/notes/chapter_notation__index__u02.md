@@ -10,3 +10,5 @@
 - 83b101f7: reordered $t$ before $\mathbf{x}_t$ per Korean syntax.
 - 1a3753de: reordered $\alpha_t$ after $\bar\alpha_t = \alpha_t^2$ per Korean comparison syntax.
 - 853446e5: placed :numref:`sec_diffusion-few-step` on distillation loss noun phrase per Korean syntax.
+- `20f2df45`: Korean SOV word order
+- `1806198a`: Korean SOV word order

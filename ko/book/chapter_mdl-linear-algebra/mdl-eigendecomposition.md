@@ -41,7 +41,7 @@
 가역 $2\times2$ 행렬이 단위 원에 작용해 만드는 타원의 축을 고유벡터와 혼동하기 쉽습니다. :numref:`fig_mdl-la-eig-ellipse` 에서 두 개념이 왜 다른지를 보여 줍니다. 대칭 행렬 $\mathbf S$ 에서는 실제로 고유벡터들이 타원의 축을 따라 놓입니다. 그러나 상삼각 행렬 $\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)$ 에서는 그렇지 않습니다. 고유벡터는 $\lambda=1$ 인 $(1,0)$ 과 $\lambda=2$ 인 $(1,1)$ 인 반면, 타원의 축은 $58^\circ$ 와 $-32^\circ$ 를 가리킵니다(:numref:`sec_mdl-svd-low-rank` 에서 계산법을 보입니다). 타원의 축은 가장 크게 늘어나고 가장 작게 늘어나는 방향을 표시하는 반면, 고유벡터는 전혀 회전하지 않는 방향을 표시합니다. :numref:`subsec_mdl-spectral-theorem` 의 스펙트럼 정리가 증명하듯 대칭 행렬에서는 이 두 방향 집합이 언제나 일치하지만 일반 행렬에서는 일치할 필요가 없습니다.
 
 <!--en:a18eae54-->
-![단위 원(점선)과 그 상(파란색). 왼쪽: 대칭 행렬 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 에서는 단위 고유벡터(초록색)들이 타원의 축을 따라 놓이며 그 상(빨간색)들은 3배와 1배로 스케일링된다($\lambda=1$ 에서는 두 화살표가 겹친다). 오른쪽: 상삼각 행렬 $\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)$ 에서는 고유벡터 $(1,0)$ 과 $(1,1)$ 이 타원의 축(회색)과 정렬되지 않는다.](../img/mdl-la-eig-ellipse.svg)
+![단위 원(점선)과 그 상(파란색). 왼쪽: 대칭 행렬 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 에서는 단위 고유벡터(초록색)들이 타원의 축을 따라 놓이며 그 상(빨간색)들은 3배와 1배로 스케일링됩니다($\lambda=1$ 에서는 두 화살표가 겹칩니다). 오른쪽: 상삼각 행렬 $\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)$ 에서는 고유벡터 $(1,0)$ 과 $(1,1)$ 이 타원의 축(회색)과 정렬되지 않습니다.](../img/mdl-la-eig-ellipse.svg)
 
 <!--en:be5929af-->
 ### 특성다항식
@@ -92,7 +92,7 @@ $\mathbf P$ 의 고유벡터는 눈대중으로 찾아냈지만, 행렬이 커�
 이로써 도입부 질문이 완벽히 해결되었습니다. $k$ 가 커짐에 따라 둘째 항이 사라지고 분포는 $\boldsymbol\pi=(1/3,2/3)$ 에 수렴합니다. 즉 장기적으로 서퍼는 페이지 1보다 페이지 2에서 두 배 많은 시간을 보냅니다. 남은 오차는 각 원소에서 $\tfrac23\,4^{-k}$ 이며 언제나 고유벡터 $(1,-1)$ 방향을 가리킵니다. 클릭할 때마다 오차가 $4$ 로 나뉘므로 10번 클릭 후에는 $6\times10^{-7}$ 로 떨어지고 50번 클릭 후에는 $10^{-30}$ 미만이 됩니다. 검산 삼아 $k=3$ 을 대입하면 $(\tfrac13+\tfrac1{96},\ \tfrac23-\tfrac1{96})=(0.34375,0.65625)$ 가 나와 처음에 구했던 세 번째 반복값과 일치합니다. :numref:`fig_mdl-la-markov-iterates` 에서 이 기하학을 보여 줍니다. 모든 $\mathbf p_k$ 의 원소 합이 1이므로 반복점들은 직선 $x+y=1$ 을 따라 미끄러져 $\lambda=1$ 의 고유벡터가 그 직선과 만나는 점으로 다가갑니다.
 
 <!--en:2bf48901-->
-![서퍼의 분포 $\mathbf p_k$ 들은 직선 $x+y=1$ 을 따라 $\lambda=1$ 의 고유벡터 $(1,2)$ 가 직선과 만나는 $\boldsymbol\pi=(1/3,2/3)$ 을 향해 이동한다. 오차는 $\lambda=1/4$ 의 고유벡터 $(1,-1)$ 방향을 가리키며 클릭마다 4분의 1로 줄어든다.](../img/mdl-la-markov-iterates.svg)
+![서퍼의 분포 $\mathbf p_k$ 들은 직선 $x+y=1$ 을 따라 $\lambda=1$ 의 고유벡터 $(1,2)$ 가 직선과 만나는 $\boldsymbol\pi=(1/3,2/3)$ 을 향해 이동합니다. 오차는 $\lambda=1/4$ 의 고유벡터 $(1,-1)$ 방향을 가리키며 클릭마다 4분의 1로 줄어듭니다.](../img/mdl-la-markov-iterates.svg)
 
 <!--en:85118567-->
 행렬 곱셈을 50번 수행한 결과와 두 항짜리 고유 전개식이 동일한 $\mathbf p_{50}$ 을 내놓는지 검증하고, 연속된 오차들의 비율을 확인해 봅시다.
@@ -104,13 +104,13 @@ $\mathbf P$ 의 고유벡터는 눈대중으로 찾아냈지만, 행렬이 커�
 대각화 가능 행렬의 다른 함수들에도 똑같은 레시피가 적용됩니다. 0인 고윳값이 없을 때 $\mathbf A^{-1}=\mathbf V\boldsymbol\Lambda^{-1}\mathbf V^{-1}$ 이며, 대각선 위의 각 고윳값에 역수를 취하기만 하면 됩니다. 마찬가지로 선형 미분방정식 $\dot{\mathbf x}=\mathbf A\mathbf x$ 를 푸는 행렬 지수 $e^{\mathbf A t}=\mathbf V e^{\boldsymbol\Lambda t}\mathbf V^{-1}$ 은 각 고윳값에 지수함수를 취해 만들며, :numref:`sec_mdl-odes-solvers` 에서 자세히 전개합니다.
 
 <!--en:c69ce60d-->
-**닮음(Similarity).** 고윳값 분해는 $\mathbf P$ 와 $\boldsymbol\Lambda$ 가 서로 다른 두 기저에서 적은 똑같은 선형 변환임을 말해 줍니다. 일반적으로 어떤 가역 행렬 $\mathbf B$ 에 의해 $\mathbf A'=\mathbf B\mathbf A\mathbf B^{-1}$ 관계를 맺는 두 행렬을 서로 *닮았다*(similar)고 합니다. 다음 명제는 기저를 바꾸어도 행렬의 고윳값은 변하지 않음을 확인해 주며, :numref:`sec_mdl-linear-maps` 에서 배운 행렬식의 승법성에 의존합니다.
+**닮음.** 고윳값 분해는 $\mathbf P$ 와 $\boldsymbol\Lambda$ 가 서로 다른 두 기저에서 적은 똑같은 선형 변환임을 말해 줍니다. 일반적으로 어떤 가역 행렬 $\mathbf B$ 에 의해 $\mathbf A'=\mathbf B\mathbf A\mathbf B^{-1}$ 관계를 맺는 두 행렬을 서로 *닮았다*(similar)고 합니다. 다음 명제는 기저를 바꾸어도 행렬의 고윳값은 변하지 않음을 확인해 주며, :numref:`sec_mdl-linear-maps` 에서 배운 행렬식의 승법성에 의존합니다.
 
 <!--en:cb744fdd-->
 특히 $\mathbf B\mathbf B^{-1}=\mathbf I$ 로부터 $\det(\mathbf B^{-1})=1/\det\mathbf B$ 를 얻습니다.
 
 <!--en:1b5c7c3c-->
-**명제 (닮은 행렬은 특성다항식을 공유한다).** *모든 정사각 행렬 $\mathbf A$ 와 모든 가역 행렬 $\mathbf B$ 에 대해 다음이 성립한다.*
+**명제 (닮은 행렬의 특성다항식 일치).** *모든 정사각 행렬 $\mathbf A$ 와 모든 가역 행렬 $\mathbf B$ 에 대해 다음이 성립합니다.*
 
 <!--en:8d49e44c-->
 **증명.** $\lambda\mathbf I=\mathbf B(\lambda\mathbf I)\mathbf B^{-1}$ 로 다시 쓰고 $\mathbf B$ 와 $\mathbf B^{-1}$ 을 묶어 냅니다: $\det(\mathbf B\mathbf A\mathbf B^{-1}-\lambda\mathbf I) =\det\bigl(\mathbf B(\mathbf A-\lambda\mathbf I)\mathbf B^{-1}\bigr) =\det\mathbf B\,\det(\mathbf A-\lambda\mathbf I)\,\det\mathbf B^{-1} =\det(\mathbf A-\lambda\mathbf I)$. $\blacksquare$
@@ -143,7 +143,7 @@ $\lambda=0$ 을 대입하면 즉시 $\det\mathbf A=\prod_i\lambda_i$ 를 얻습�
 서퍼 행렬은 서로 다른 두 고윳값을 가졌고 선형 독립인 두 고유벡터를 내놓았습니다. 이는 우연이 아닙니다. 서로 다른 고윳값들은 언제나 선형 독립인 고유벡터들을 만듭니다.
 
 <!--en:eee4e989-->
-**명제 (서로 다른 고윳값은 독립 고유벡터를 준다).** *서로 다른 고윳값에 속하는 고유벡터들은 선형 독립이다. 특히 서로 다른 $n$ 개의 고윳값을 갖는 임의의 $n\times n$ 행렬은 대각화 가능하다.*
+**명제 (서로 다른 고윳값과 고유벡터의 선형 독립성).** *서로 다른 고윳값에 속하는 고유벡터들은 선형 독립입니다. 특히 서로 다른 $n$ 개의 고윳값을 갖는 임의의 $n\times n$ 행렬은 대각화 가능합니다.*
 
 <!--en:9d7aed42-->
 **증명.** 귀류법을 쓰기 위해 서로 다른 고윳값 $\lambda_1,\ldots,\lambda_m$ 을 갖는 어떤 고유벡터 $\mathbf{v}_1,\ldots,\mathbf{v}_m$ 들이 선형 종속이라 가정합시다. 모든 비자명 종속 관계식 가운데 0이 아닌 계수의 개수가 가장 적은 식 $\sum_{i=1}^{m} c_i\mathbf{v}_i = \mathbf 0$ 을 택하고, 필요하면 번호를 다시 매겨 $c_m\neq0$ 이라 합시다. $c_m\mathbf{v}_m=\mathbf 0$ 만으로는 $\mathbf{v}_m=\mathbf 0$ 이 강제되므로 이 관계식에는 0이 아닌 계수가 적어도 두 개 있어야 합니다. 이제 이 관계식에 $\mathbf{A}$ 를 적용한 식에서 원래 관계식의 $\lambda_m$ 배를 뺍시다.
@@ -155,7 +155,7 @@ $\mathbf{v}_m$ 항이 소거되면서 더 짧은 관계식이 남습니다. 그�
 고윳값이 중복될 때는 서로 다른 두 가지 개수를 구분해 세어야 합니다. 특성다항식의 근으로서 $\lambda$ 가 등장하는 횟수를 *대수적 중복도*(algebraic multiplicity) $a(\lambda)$ 라 하고, 그 고유공간의 차원, 즉 기여하는 선형 독립 고유벡터의 개수를 *기하적 중복도*(geometric multiplicity) $g(\lambda)$ 라 합니다.
 
 <!--en:d92953d6-->
-**명제.** *정사각 행렬의 모든 고윳값 $\lambda$ 에 대해 $1\le g(\lambda)\le a(\lambda)$ 이다.*
+**명제.** *정사각 행렬의 모든 고윳값 $\lambda$ 에 대해 $1\le g(\lambda)\le a(\lambda)$ 입니다.*
 
 <!--en:39d7ac7d-->
 **증명.** $\mathbf A-\lambda\mathbf I$ 가 특이 행렬이므로 영공간이 비자명하여 $g\ge1$ 입니다. 상한을 보이기 위해 고유공간의 기저 $\mathbf v_1,\ldots,\mathbf v_g$ 를 택해 $\mathbb C^n$ 의 기저로 확장한 뒤 이 기저 벡터들을 $\mathbf B$ 의 열로 놓읍시다. $\mathbf A\mathbf B$ 의 처음 $g$ 개 열은 단순히 $\lambda\mathbf v_1,\ldots,\lambda\mathbf v_g$ 이므로, 새 기저에서 행렬은 블록 상삼각 형태를 띱니다.
@@ -164,7 +164,7 @@ $\mathbf{v}_m$ 항이 소거되면서 더 짧은 관계식이 남습니다. 그�
 :eqref:`eq_mdl-similar-charpoly` 에 의해 이 행렬은 $\mathbf A$ 와 동일한 특성다항식 $p$ 를 가집니다. $\lambda$ 는 고정된 고윳값을 나타내므로 다항식 변수를 $t$ 라 씁시다. $t\mathbf I$ 를 빼도 대각 블록이 $(\lambda-t)\mathbf I_g$ 와 $\mathbf Y-t\mathbf I$ 인 블록 상삼각 구조가 유지됩니다. 블록 상삼각 행렬의 행렬식은 대각 블록 행렬식들의 곱이므로(:numref:`subsec_mdl-determinant-general`) $p(t)=(\lambda-t)^g\det(\mathbf Y-t\mathbf I)$ 를 얻습니다. 즉 $(\lambda-t)^g$ 이 특성다항식을 나누므로 $a\ge g$ 입니다. $\blacksquare$
 
 <!--en:3832abe5-->
-고윳값은 근으로서의 중복도보다 더 많은 독립 고유벡터를 결코 공급할 수 없지만, 더 적게 공급할 수는 있습니다. 이제 각 고유공간마다 기저를 하나씩 골라 모든 벡터를 한데 모아 봅시다. 이들은 전체로서 선형 독립입니다. 선형 결합이 0이면 고윳값별로 항을 묶었을 때 각 묶음이 영벡터이거나 고유벡터인데, 서로 다른 고윳값에 관한 명제에 의해 모든 묶음이 0이어야 하기 때문입니다. 따라서 행렬은 기껏해야 $\sum_\lambda g(\lambda)$ 개의 선형 독립 고유벡터를 가집니다. $\mathbb C$ 위에서는 대수적 중복도의 합이 $n$ 이고 모든 $\lambda$ 에서 $g(\lambda)\le a(\lambda)$ 이므로 명쾌한 판정법이 나옵니다. *$\mathbf A$ 의 고유벡터들이 $\mathbb C^n$ 을 생성할 필요충분조건은 모든 복소 고윳값 $\lambda$ 에 대해 $g(\lambda)=a(\lambda)$ 인 것이다.*
+고윳값은 근으로서의 중복도보다 더 많은 독립 고유벡터를 결코 공급할 수 없지만, 더 적게 공급할 수는 있습니다. 이제 각 고유공간마다 기저를 하나씩 골라 모든 벡터를 한데 모아 봅시다. 이들은 전체로서 선형 독립입니다. 선형 결합이 0이면 고윳값별로 항을 묶었을 때 각 묶음이 영벡터이거나 고유벡터인데, 서로 다른 고윳값에 관한 명제에 의해 모든 묶음이 0이어야 하기 때문입니다. 따라서 행렬은 기껏해야 $\sum_\lambda g(\lambda)$ 개의 선형 독립 고유벡터를 가집니다. $\mathbb C$ 위에서는 대수적 중복도의 합이 $n$ 이고 모든 $\lambda$ 에서 $g(\lambda)\le a(\lambda)$ 이므로 명쾌한 판정법이 나옵니다. *$\mathbf A$ 의 고유벡터들이 $\mathbb C^n$ 을 생성할 필요충분조건은 모든 복소 고윳값 $\lambda$ 에 대해 $g(\lambda)=a(\lambda)$ 인 것입니다.*
 
 <!--en:510fa46a-->
 실수 행렬이 *실수* 고유벡터들로 이루어진 기저를 가지려면 모든 고윳값 또한 실수여야 합니다. $90^\circ$ 회전 $\mathbf R_{90}=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 은 왜 이 추가 조건이 필수적인지 보여 줍니다. 고윳값 $\pm i$ 가 각각 $g=a=1$ 을 만족하므로 완전한 복소 고유기저를 갖지만, 실수 고유벡터는 단 하나도 없습니다.
@@ -176,7 +176,7 @@ $\mathbf{v}_m$ 항이 소거되면서 더 짧은 관계식이 남습니다. 그�
 특성다항식이 $(1-\lambda)^2$ 이므로 $\lambda=1$ 은 대수적 중복도 $2$ 를 가집니다. 그러나 $(\mathbf{T}-\mathbf{I})\mathbf{v}=\mathbf 0$ 은 $\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\mathbf v=\mathbf 0$ 이 되어 $v_2=0$ 을 강제합니다. 고유공간은 $(1,0)$ 이 생성하는 직선 하나뿐이므로 기하적 중복도는 $1$ 입니다. 고유기저는 존재하지 않으며 전단 행렬은 대각화 불가능합니다. 어떤 고윳값에서 $g(\lambda)<a(\lambda)$ 인 행렬을 *결함 행렬*(defective matrix)이라 부릅니다. :numref:`fig_mdl-la-defective-shear` 에서 고유벡터의 부족을 시각적으로 보여 줍니다. 전단은 모든 수평선을 높이에 비례해 옆으로 밀어내어 원점을 지나는 직선 중 오직 수평축만 원래 방향을 유지하게 합니다. (대조적으로 중복 고윳값 $\lambda$ 를 갖는 대각화 가능 $2\times2$ 행렬은 모든 방향을 보존하는 $\lambda\mathbf I$ 일 수밖에 없습니다.)
 
 <!--en:abf8defe-->
-![평면에 작용하는 결함 전단 행렬. 모든 수평선이 높이에 비례해 오른쪽으로 밀리며 격자가 기울어지지만 $x$ 축(초록색)은 자기 자신으로 사상된다. 즉 $\mathbf{T}\mathbf{e}_1=\mathbf{e}_1$ 이 $\lambda=1$ 을 갖는 유일한 고유방향이다. 다른 기저 벡터는 수평 성분을 얻어 $\mathbf{T}\mathbf{e}_2=(1,1)$ 이 되므로 보존되는 두 번째 방향은 없다(대수적 중복도 2 대비 기하적 중복도 1).](../img/mdl-la-defective-shear.svg)
+![평면에 작용하는 결함 전단 행렬. 모든 수평선이 높이에 비례해 오른쪽으로 밀리며 격자가 기울어지지만 $x$ 축(초록색)은 자기 자신으로 사상됩니다. 즉 $\mathbf{T}\mathbf{e}_1=\mathbf{e}_1$ 이 $\lambda=1$ 을 갖는 유일한 고유방향입니다. 다른 기저 벡터는 수평 성분을 얻어 $\mathbf{T}\mathbf{e}_2=(1,1)$ 이 되므로 보존되는 두 번째 방향은 없습니다(대수적 중복도 2 대비 기하적 중복도 1).](../img/mdl-la-defective-shear.svg)
 
 <!--en:70272054-->
 전단 행렬을 반복 적용해 보면 결함성이 행렬 거듭제곱의 거동을 어떻게 바꾸는지 드러납니다. $\mathbf T^k=\left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$ 이므로 유일한 고윳값이 $1$ 임에도 $\mathbf T^k\mathbf e_2=(k,1)$ 이 한없이 커집니다. 순수한 고유 전개만으로는 저 선형 인자 $k$ 가 결코 만들어질 수 없는데, 다음 소절에서 그 출처를 설명합니다.
@@ -251,22 +251,22 @@ $\theta$ 가 $\pi$ 의 배수가 아닌 한 $\mathbf{R}_\theta$ 는 영벡터 �
 고유벡터 행렬 $\mathbf V$ 가 직교 행렬($\mathbf V^\top\mathbf V=\mathbf I$)이므로 역행렬이 곧 전치 행렬입니다. 스펙트럼 정리는 이 성질이 *모든* 실대칭 행렬에서 성립함을 보장합니다. 양의 정부호성, 레일리 몫(Rayleigh quotient), 그리고 :numref:`sec_mdl-svd-low-rank` 전체가 이 정리에 기반을 둔 만큼 이 장의 가장 중심이 되는 정리입니다.
 
 <!--en:87c242cf-->
-**정리 (스펙트럼 정리).** *모든 실대칭 행렬 $\mathbf{A}$ 는 실수 고윳값들과 실수 고유벡터들로 이루어진 정규직교 기저를 가진다. 같은 말로,*
+**정리 (스펙트럼 정리).** *모든 실대칭 행렬 $\mathbf{A}$ 는 실수 고윳값들과 실수 고유벡터들로 이루어진 정규직교 기저를 가집니다. 같은 말로,*
 
 <!--en:aa852b09-->
-*여기서 $\boldsymbol{\Lambda}=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$ 은 실수 대각 행렬이고 $\mathbf{V}$ 는 직교 행렬이다.*
+*여기서 $\boldsymbol{\Lambda}=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$ 은 실수 대각 행렬이고 $\mathbf{V}$ 는 직교 행렬입니다.*
 
 <!--en:29312ef2-->
-세 단계로 증명합니다. 첫째, 모든 고윳값은 실수이다. 둘째, 서로 다른 고윳값에 속하는 고유벡터들은 직교한다. 셋째, 완전한 정규직교 고유기저가 언제나 존재한다. 복소 벡터에 대해서는 켤레 전치 $\mathbf x^*$ 를 이용한 에르미트 내적 $\langle\mathbf x,\mathbf y\rangle=\mathbf x^*\mathbf y$ 를 사용합니다(실수 벡터에서는 통상적인 점곱으로 환원됩니다). 외부에서 빌려오는 유일한 사실은 특성다항식이 적어도 하나의 복소수 근을 갖는다는 대수학의 기본 정리뿐이며, 이로부터 $\mathbb{C}$ 위에 최소 하나의 고유쌍이 존재함이 보장됩니다. (i)과 (ii)는 각각 두 줄이면 충분하며 핵심 작업은 (iii)에 있습니다.
+세 단계로 증명합니다. 첫째, 모든 고윳값은 실수입니다. 둘째, 서로 다른 고윳값에 속하는 고유벡터들은 직교합니다. 셋째, 완전한 정규직교 고유기저가 언제나 존재합니다. 복소 벡터에 대해서는 켤레 전치 $\mathbf x^*$ 를 이용한 에르미트 내적 $\langle\mathbf x,\mathbf y\rangle=\mathbf x^*\mathbf y$ 를 사용합니다(실수 벡터에서는 통상적인 점곱으로 환원됩니다). 외부에서 빌려오는 유일한 사실은 특성다항식이 적어도 하나의 복소수 근을 갖는다는 대수학의 기본 정리뿐이며, 이로부터 $\mathbb{C}$ 위에 최소 하나의 고유쌍이 존재함이 보장됩니다. (i)과 (ii)는 각각 두 줄이면 충분하며 핵심 작업은 (iii)에 있습니다.
 
 <!--en:2231843f-->
-**증명 (i): 고윳값은 실수이다.** 잠시 복소수 원소를 허용하여 $\mathbf{v}\neq\mathbf 0$ 에 대해 $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ 라 합시다. $\mathbf{A}$ 가 실대칭 행렬이므로 $\mathbf A^*=\mathbf A^\top=\mathbf A$ 이고, 따라서 다음이 성립합니다.
+**증명 (i): 고윳값의 실수성.** 잠시 복소수 원소를 허용하여 $\mathbf{v}\neq\mathbf 0$ 에 대해 $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ 라 합시다. $\mathbf{A}$ 가 실대칭 행렬이므로 $\mathbf A^*=\mathbf A^\top=\mathbf A$ 이고, 따라서 다음이 성립합니다.
 
 <!--en:55fb82c3-->
 $\mathbf{v}^*\mathbf{v}=\|\mathbf v\|^2>0$ 이므로 양변을 이로 나누면 $\lambda=\bar\lambda$, 즉 고윳값은 실수여야 합니다. 그러면 고유벡터 역시 실수 동차 연립방정식 $(\mathbf A-\lambda\mathbf I)\mathbf v=\mathbf 0$ 의 해이므로 실수 벡터로 선택할 수 있습니다. $\blacksquare$
 
 <!--en:7a35d955-->
-**증명 (ii): 서로 다른 고윳값의 고유벡터는 직교한다.** $\lambda\neq\mu$ 에 대해 $\mathbf{A}\mathbf{u}=\lambda\mathbf{u}$ 이고 $\mathbf{A}\mathbf{v}=\mu\mathbf{v}$ 라 합시다. (i)에 의해 두 고윳값과 두 고유벡터는 모두 실수입니다. $\mathbf{A}=\mathbf{A}^\top$ 를 이용해 내적 안에서 $\mathbf{A}$ 를 반대쪽으로 넘기면 다음을 얻습니다.
+**증명 (ii): 서로 다른 고윳값에 속하는 고유벡터의 직교성.** $\lambda\neq\mu$ 에 대해 $\mathbf{A}\mathbf{u}=\lambda\mathbf{u}$ 이고 $\mathbf{A}\mathbf{v}=\mu\mathbf{v}$ 라 합시다. (i)에 의해 두 고윳값과 두 고유벡터는 모두 실수입니다. $\mathbf{A}=\mathbf{A}^\top$ 를 이용해 내적 안에서 $\mathbf{A}$ 를 반대쪽으로 넘기면 다음을 얻습니다.
 
 <!--en:ef744ba9-->
 따라서 $(\lambda-\mu)\langle\mathbf{u},\mathbf{v}\rangle=0$ 이며, $\lambda\neq\mu$ 이므로 $\langle\mathbf{u},\mathbf{v}\rangle=0$ 이어야 합니다. $\blacksquare$
@@ -293,7 +293,7 @@ $U$ 의 정규직교 기저를 하나 택해 그 벡터들을 $\mathbf Q\in\math
 영벡터가 아닌 모든 $\mathbf{x}$ 에 대해 등호 없는 엄격한 부등호가 성립할 때 *양의 정부호*(positive definite, PD)라 부르고 $\mathbf{A}\succ0$ 으로 표기합니다. 예를 들어 $\mathbf x^\top\mathbf S\mathbf x=2x_1^2+2x_1x_2+2x_2^2=x_1^2+x_2^2+(x_1+x_2)^2$ 은 $\mathbf x\neq\mathbf 0$ 일 때마다 양수이므로 $\mathbf S\succ0$ 인 반면, $\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ 은 $\mathbf e_2$ 에서 $-1$ 이 나와 양의 정부호도 양의 준정부호도 아닙니다. 고차원에서는 손으로 완전제곱식을 묶기가 금세 불가능해지지만, 고윳값을 사용하면 임의의 대칭 행렬에서 이 질문이 명쾌하게 해결됩니다.
 
 <!--en:159f020a-->
-**명제 (고윳값을 통한 정부호성 판정).** *대칭 행렬 $\mathbf{A}$ 에 대해 다음이 성립한다.*
+**명제 (고윳값을 통한 정부호성 판정).** *대칭 행렬 $\mathbf{A}$ 에 대해 다음이 성립합니다.*
 
 <!--en:0dbf8bc1-->
 **증명.** 스펙트럼 정리를 적용해 $\mathbf{A}=\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$ 로 쓰고, 길이를 보존하는 직교 기저 변환 $\mathbf{y}=\mathbf{V}^\top\mathbf{x}$ 를 통해 고유벡터 좌표계로 옮깁시다. 그러면 다음이 성립합니다.
@@ -305,13 +305,13 @@ $U$ 의 정규직교 기저를 하나 택해 그 벡터들을 $\mathbf Q\in\math
 $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 성립을 확인해 봅시다. 고유좌표는 $\mathbf y=\mathbf V^\top\mathbf e_1=(1/\sqrt2,1/\sqrt2)$ 이고 가중합은 $3\cdot\tfrac12+1\cdot\tfrac12=2$ 가 되어 $\mathbf e_1^\top\mathbf S\mathbf e_1=s_{11}$ 과 일치합니다. 딥러닝에서 양의 정부호성이 등장하는 사례 대부분은 다음 세 가지 귀결로 설명됩니다.
 
 <!--en:bfdc9812-->
-* **양의 정부호이면 가역이다.** $\mathbf{A}\succ0$ 이고 $\mathbf{A}\mathbf{x}=\mathbf 0$ 이면 $\mathbf{x}^\top\mathbf{A}\mathbf{x}=0$ 이므로 $\mathbf{x}=\mathbf 0$ 이 강제됩니다.
+* **양의 정부호이면 가역입니다.** $\mathbf{A}\succ0$ 이고 $\mathbf{A}\mathbf{x}=\mathbf 0$ 이면 $\mathbf{x}^\top\mathbf{A}\mathbf{x}=0$ 이므로 $\mathbf{x}=\mathbf 0$ 이 강제됩니다.
 
 <!--en:68167778-->
-* **그람 행렬과 공분산 행렬은 양의 준정부호이다.** 임의의 행렬 $\mathbf{X}$ 에 대해 $\mathbf{x}^\top\mathbf{X}^\top\mathbf{X}\mathbf{x}=\|\mathbf{X}\mathbf{x}\|^2\ge0$ 이므로 $\mathbf X^\top\mathbf X\succeq0$ 입니다. 엄격한 양의 정부호가 될 필요충분조건은 $\mathbf{X}$ 가 최대 열 랭크를 갖는 것($\mathbf{X}\mathbf{x}=\mathbf 0$ 이면 $\mathbf{x}=\mathbf 0$)입니다. 중심화된 데이터의 표본 공분산 행렬은 그람 행렬을 샘플 수로 나눈 것이므로 언제나 양의 준정부호입니다.
+* **그람 행렬과 공분산 행렬은 양의 준정부호입니다.** 임의의 행렬 $\mathbf{X}$ 에 대해 $\mathbf{x}^\top\mathbf{X}^\top\mathbf{X}\mathbf{x}=\|\mathbf{X}\mathbf{x}\|^2\ge0$ 이므로 $\mathbf X^\top\mathbf X\succeq0$ 입니다. 엄격한 양의 정부호가 될 필요충분조건은 $\mathbf{X}$ 가 최대 열 랭크를 갖는 것($\mathbf{X}\mathbf{x}=\mathbf 0$ 이면 $\mathbf{x}=\mathbf 0$)입니다. 중심화된 데이터의 표본 공분산 행렬은 그람 행렬을 샘플 수로 나눈 것이므로 언제나 양의 준정부호입니다.
 
 <!--en:0919117f-->
-* **양의 정부호 헤세 행렬은 엄격한 국소 최솟값을 보장한다.** $f$ 가 두 번 연속 미분가능하고 $\nabla f(\mathbf x^*)=\mathbf 0$ 이며, 이계 편미분들의 대칭 행렬인 헤세 행렬 $\nabla^2 f(\mathbf x^*)$ 가 양의 정부호라 합시다. 임의의 작은 변위 $\boldsymbol\delta$ 에 대해 2차 테일러 전개(:numref:`subsec_mdl-second-order-taylor`)는 $f(\mathbf x^*+\boldsymbol\delta)=f(\mathbf x^*)+\tfrac12\boldsymbol\delta^\top\nabla^2 f(\mathbf x^*)\boldsymbol\delta+o(\|\boldsymbol\delta\|^2)$ 입니다. :eqref:`eq_mdl-quadform` 에 의해 이차항이 최소 $\tfrac12\lambda_{\min}\|\boldsymbol\delta\|^2>0$ 이므로 $\mathbf x^*$ 는 엄격한 국소 최솟값입니다. 단, 이 조건은 필요조건이 아니라 충분조건임에 유의하십시오. $f(x)=x^4$ 은 그 지점에서의 이계 도함수가 $0$ 이지만 $0$ 에서 엄격한 최솟값을 가집니다.
+* **양의 정부호 헤세 행렬은 엄격한 국소 최솟값을 보장합니다.** $f$ 가 두 번 연속 미분가능하고 $\nabla f(\mathbf x^*)=\mathbf 0$ 이며, 이계 편미분들의 대칭 행렬인 헤세 행렬 $\nabla^2 f(\mathbf x^*)$ 가 양의 정부호라 합시다. 임의의 작은 변위 $\boldsymbol\delta$ 에 대해 2차 테일러 전개(:numref:`subsec_mdl-second-order-taylor`)는 $f(\mathbf x^*+\boldsymbol\delta)=f(\mathbf x^*)+\tfrac12\boldsymbol\delta^\top\nabla^2 f(\mathbf x^*)\boldsymbol\delta+o(\|\boldsymbol\delta\|^2)$ 입니다. :eqref:`eq_mdl-quadform` 에 의해 이차항이 최소 $\tfrac12\lambda_{\min}\|\boldsymbol\delta\|^2>0$ 이므로 $\mathbf x^*$ 는 엄격한 국소 최솟값입니다. 단, 이 조건은 필요조건이 아니라 충분조건임에 유의합시다. $f(x)=x^4$ 은 그 지점에서의 이계 도함수가 $0$ 이지만 $0$ 에서 엄격한 최솟값을 가집니다.
 
 <!--en:c565d01d-->
 양의 정부호성에는 빠른 알고리즘 판정법인 *촐레스키 분해*(Cholesky factorization)도 있습니다. $\mathbf{A}\succ0$ 일 필요충분조건은 양의 대각 원소를 갖는 하삼각 행렬 $\mathbf{L}$ 에 대해 $\mathbf{A}=\mathbf{L}\mathbf{L}^\top$ 로 분해되는 것입니다. 한쪽 방향은 즉각적입니다. 그러한 $\mathbf{L}$ 은 가역이므로 영벡터 아닌 모든 $\mathbf{x}$ 에 대해 $\mathbf{x}^\top\mathbf{A}\mathbf{x}=\|\mathbf{L}^\top\mathbf{x}\|^2>0$ 입니다. 촐레스키 분해가 성공하는지 시도해 보는 것이 양의 정부호성을 판정하는 표준 수치 기법이며 모든 고윳값을 구하는 것보다 훨씬 저렴합니다. 덤으로, 같은 촐레스키 인자 $\mathbf{L}$ 은 독립 표준 가우시안 샘플 $\mathbf z$ 를 공분산이 $\mathbf L\mathbf L^\top=\mathbf A$ 인 샘플 $\mathbf L\mathbf z$ 로 변환해 줍니다.
@@ -320,7 +320,7 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 기하학적으로 고윳값들의 부호는 곡면 $z=\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 의 형상을 결정합니다(:numref:`fig_mdl-la-psd`). 모든 고윳값이 양수이면 그릇(bowl) 모양, 고윳값 0인 방향을 따라 평평하면 구유(trough) 모양, 부호가 섞여 있으면 안장(saddle) 모양이 됩니다.
 
 <!--en:0c0093ad-->
-![세 대각 행렬에 대한 이차 형식 곡면 $z=\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 는 고윳값 부호에 따라 형상이 정해진다: 모든 $\lambda_i>0$ 일 때 그릇 모양(양의 정부호), 하나의 $\lambda_i=0$ 일 때 구유 모양(양의 준정부호), 부호가 섞여 있을 때 안장 모양(부정부호).](../img/mdl-la-psd.svg)
+![세 대각 행렬에 대한 이차 형식 곡면 $z=\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 는 고윳값 부호에 따라 형상이 정해집니다: 모든 $\lambda_i>0$ 일 때 그릇 모양(양의 정부호), 하나의 $\lambda_i=0$ 일 때 구유 모양(양의 준정부호), 부호가 섞여 있을 때 안장 모양(부정부호).](../img/mdl-la-psd.svg)
 
 <!--en:25f08722-->
 그람 행렬의 랭크 조건을 고윳값에서 직접 확인할 수 있습니다. 아래에서는 열들이 독립이어서 $\mathbf X^\top\mathbf X$ 가 양의 정부호가 되어야 하는 세로로 긴 행렬 $\mathbf{X}$ 와, 둘째 열이 첫째 열의 두 배여서 고윳값 0을 갖는 양의 준정부호 행렬이 나와야 하는 경우를 비교합니다.
@@ -332,7 +332,7 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 ### 레일리 몫
 
 <!--en:9880eb1d-->
-항등식(:eqref:`eq_mdl-quadform`)은 부호 판정에 그치지 않고 최대 고윳값과 최소 고윳값을 최적화 문제의 해로 바꾸어 놓습니다. 대칭 행렬 $\mathbf{A}$ 에 대해 *레일리 몫*(Rayleigh quotient)을 다음과 같이 정의합니다.
+항등식(:eqref:`eq_mdl-quadform`)은 부호 판정에 그치지 않고 최대 고윳값과 최소 고윳값을 최적화 문제의 해로 바꾸어 놓습니다. 대칭 행렬 $\mathbf{A}$ 에 대해 *레일리 몫*을 다음과 같이 정의합니다.
 
 <!--en:e0393cc2-->
 이는 단위 제곱 길이당 이차 형식을 측정하며, $\mathbf{x}$ 가 고유벡터일 때마다 $R(\mathbf{x})$ 는 그 고윳값과 같아집니다. 이 소절 전체에서는 고윳값들을 절댓값이 아닌 부호 있는 값 순서 $\lambda_1\ge\cdots\ge\lambda_n$ 으로 정렬합니다.
@@ -341,7 +341,7 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 **명제 (레일리).** *고윳값이 $\lambda_1\ge\cdots\ge\lambda_n$ 인 대칭 행렬 $\mathbf{A}$ 에 대해 다음이 성립하며,*
 
 <!--en:5bc1af9b-->
-*최댓값과 최솟값은 각각 대응하는 고유벡터에서 달성된다.*
+*최댓값과 최솟값은 각각 대응하는 고유벡터에서 달성됩니다.*
 
 <!--en:0b420877-->
 **증명.** $\mathbf{x}$ 를 스케일링해도 $R(\mathbf{x})$ 는 변하지 않으므로 단위 벡터로만 관심을 제한해도 됩니다. $\mathbf{y}=\mathbf{V}^\top\mathbf{x}$ 로 놓으면 노름이 보존되고($\|\mathbf y\|=\|\mathbf x\|=1$) :eqref:`eq_mdl-quadform` 의 우변이 $R(\mathbf x)=\sum_i\lambda_i y_i^2$ 으로 바뀝니다. 이는 합이 $1$ 인 음이 아닌 가중치 $y_i^2$ 들로 낸 고윳값들의 가중평균입니다. 모든 가중평균은 최솟값과 최댓값 사이에 놓이므로 $\lambda_n\le R(\mathbf x)\le\lambda_1$ 이며, $\mathbf x=\mathbf v_1$ 또는 $\mathbf x=\mathbf v_n$ 에서 단일 좌표에 모든 가중치를 실으면 두 경계에 도달합니다. $\blacksquare$
@@ -411,7 +411,7 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
     1. $\mathbf{e}_1,\ldots,\mathbf{e}_m$ 을 표준 기저 벡터라 합시다. 조르당 블록의 왼쪽 아래 모서리에 $\varepsilon$ 을 놓은 행렬 $\mathbf{J}_m(\lambda)+\varepsilon\,\mathbf{e}_m\mathbf{e}_1^\top$ 의 고윳값들이 단위원 위의 $m$ 제곱근 $\omega$ 들에 대해 $\lambda+\varepsilon^{1/m}\omega$ 임을 보이십시오.
     1. $m=1,\ldots,4$ 에 대해 가우시안 행렬의 QR 분해에서 얻은 직교 행렬 $\mathbf{Q}$ 로 $\mathbf{Q}\mathbf{J}_m(2)\mathbf{Q}^\top$ 를 구성하고, 계산된 고윳값 $\hat\lambda_i$ 에 대한 $\max_i|\hat\lambda_i-2|$ 의 $20$ 회 추출 중앙값을 기록하십시오. 이를 $\epsilon_{\textrm{mach}}^{1/m}$ 과 비교하고, 대칭 행렬 $\mathbf{Q}(2\mathbf{I})\mathbf{Q}^\top$ 에 대해서도 반복하십시오.
     1. $\mathbf{A}$ 와 $\mathbf{E}$ 가 대칭 행렬이라 합시다. :numref:`subsec_mdl-rayleigh` 의 레일리 명제를 이용해 $\lambda_{\max}(\mathbf{A}+\mathbf{E})\le\lambda_{\max}(\mathbf{A})+\|\mathbf{E}\|_2$ 와 $\lambda_{\min}(\mathbf{A}+\mathbf{E})\ge\lambda_{\min}(\mathbf{A})-\|\mathbf{E}\|_2$ 를 보이십시오. 이것이 (b)의 대칭 행렬 결과를 어떻게 설명합니까?
-    1. $\lambda_1\ge\cdots\ge\lambda_n$ 인 대칭 행렬 $\mathbf A$ 에 대해 쿠란트–피셔 정리 $\lambda_j=\max_{\dim U=j}\ \min_{\mathbf 0\neq\mathbf x\in U}R(\mathbf x)$ 를 증명하십시오. 상한을 보일 때는 $U$ 를 차원이 $n-j+1$ 인 $\operatorname{span}(\mathbf v_j,\ldots,\mathbf v_n)$ 과 교집합하여 교집합이 최소 직선 하나를 포함함을 이용하고, 하한을 보일 때는 $U=\operatorname{span}(\mathbf v_1,\ldots,\mathbf v_j)$ 를 택하십시오. 이로부터 (c)를 모든 고윳값으로 확장하는 바일 부등식(Weyl's inequality) $|\lambda_j(\mathbf A+\mathbf E)-\lambda_j(\mathbf A)|\le\|\mathbf E\|_2$ 를 모든 $j$ 에 대해 유도하십시오.
+    1. $\lambda_1\ge\cdots\ge\lambda_n$ 인 대칭 행렬 $\mathbf A$ 에 대해 쿠란트–피셔 정리 $\lambda_j=\max_{\dim U=j}\ \min_{\mathbf 0\neq\mathbf x\in U}R(\mathbf x)$ 를 증명하십시오. 상한을 보일 때는 $U$ 를 차원이 $n-j+1$ 인 $\operatorname{span}(\mathbf v_j,\ldots,\mathbf v_n)$ 과 교집합하여 교집합이 최소 직선 하나를 포함함을 이용하고, 하한을 보일 때는 $U=\operatorname{span}(\mathbf v_1,\ldots,\mathbf v_j)$ 를 택하십시오. 이로부터 (c)를 모든 고윳값으로 확장하는 바일 부등식 $|\lambda_j(\mathbf A+\mathbf E)-\lambda_j(\mathbf A)|\le\|\mathbf E\|_2$ 를 모든 $j$ 에 대해 유도하십시오.
    :exlabel:`ex_mdl-eigendecomposition-computed-eigenvalue-accuracy`
 
 <!--en:cb98fd12-->
@@ -449,14 +449,14 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [동기]{.kicker}
 
 <!--en:51515f10-->
-- **머신러닝의 반복 선형 변환:** 심층 선형 신경망은 $\mathbf{W}^{50}\mathbf{x}$ 를 적용하고, 이차 함수 위 경사 하강법은 오차를 $(\mathbf{I} - \eta\mathbf{H})^k$ 로 갱신하며, 마르코프 연쇄는 전이 행렬 $\mathbf{p}_{k+1} = \mathbf{P}\mathbf{p}_k$ 를 반복한다.
+- **머신러닝의 반복 선형 변환**: 심층 선형 신경망은 $\mathbf{W}^{50}\mathbf{x}$ 를 적용하고, 이차 함수 위 경사 하강법은 오차를 $(\mathbf{I} - \eta\mathbf{H})^k$ 로 갱신하며, 마르코프 연쇄는 전이 행렬 $\mathbf{p}_{k+1} = \mathbf{P}\mathbf{p}_k$ 를 반복한다.
 
 <!--en:b931c8b8-->
-- **2페이지 무작위 서퍼:** 페이지 1에서는 각각 $1/2$ 확률로 1이나 2로 이동하고, 페이지 2에서는 $1/4$ 확률로 1로 돌아가거나 $3/4$ 확률로 머문다:
+- **2페이지 무작위 서퍼**: 페이지 1에서는 각각 $1/2$ 확률로 1이나 2로 이동하고, 페이지 2에서는 $1/4$ 확률로 1로 돌아가거나 $3/4$ 확률로 머문다:
   $$\mathbf{P} = \begin{bmatrix}1/2 & 1/4 \\ 1/2 & 3/4\end{bmatrix}$$
 
 <!--en:a5bc4ceb-->
-- **빠른 수렴:** $\mathbf{p}_0 = (1, 0)$ 에서 출발하면 $(0.5, 0.5)$ $\to$ $(0.375, 0.625)$ $\to$ $(0.344, 0.656)$ 으로 이동한다. 고유벡터는 극한 분포와 정확한 수렴률을 동시에 설명한다.
+- **빠른 수렴**: $\mathbf{p}_0 = (1, 0)$ 에서 출발하면 $(0.5, 0.5)$ $\to$ $(0.375, 0.625)$ $\to$ $(0.344, 0.656)$ 으로 이동한다. 고유벡터는 극한 분포와 정확한 수렴률을 동시에 설명한다.
 
 <!--en:d1b9821f-->
 ::: {.slide title="고유벡터: 행렬이 오직 늘리거나 줄이기만 하는 방향"}
@@ -465,14 +465,14 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [핵심 정의]{.kicker}
 
 <!--en:16d1c86a-->
-- **고유쌍 방정식 ($\mathbf{v} \neq \mathbf{0}$):** $\mathbf{A}$ 가 영벡터 아닌 $\mathbf{v}$ 에 순수 스칼라배로 작용할 때 $\mathbf{v}$ 를 $\mathbf{A}$ 의 *고유벡터*, $\lambda$ 를 *고윳값*이라 한다:
+- **고유쌍 방정식 ($\mathbf{v} \neq \mathbf{0}$)**: $\mathbf{A}$ 가 영벡터 아닌 $\mathbf{v}$ 에 순수 스칼라배로 작용할 때 $\mathbf{v}$ 를 $\mathbf{A}$ 의 *고유벡터*, $\lambda$ 를 *고윳값*이라 한다:
   $$\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$$
 
 <!--en:5700a82a-->
-- **서퍼 행렬의 고유쌍:** $\mathbf{P}(1, 2) = 1\cdot(1, 2)$(정상 방향, $\lambda_1 = 1$) 및 $\mathbf{P}(1, -1) = \tfrac{1}{4}(1, -1)$(감쇠 오차 방향, $\lambda_2 = 1/4$).
+- **서퍼 행렬의 고유쌍**: $\mathbf{P}(1, 2) = 1\cdot(1, 2)$(정상 방향, $\lambda_1 = 1$) 및 $\mathbf{P}(1, -1) = \tfrac{1}{4}(1, -1)$(감쇠 오차 방향, $\lambda_2 = 1/4$).
 
 <!--en:66b1f7ef-->
-- **비회전 축 대 최대 신축 축:** 고유벡터는 *회전하지 않는* 방향을 가리키며, 대칭 행렬에서는 변환된 단위 원의 타원 축과 일치하지만 일반 행렬에서는 그렇지 않다.
+- **비회전 축 대 최대 신축 축**: 고유벡터는 *회전하지 않는* 방향을 가리키며, 대칭 행렬에서는 변환된 단위 원의 타원 축과 일치하지만 일반 행렬에서는 그렇지 않다.
 
 <!--en:fc67d781-->
 ::: {.slide title="det(A − λI) = 0으로 고윳값 찾기"}
@@ -481,14 +481,14 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [특성다항식]{.kicker}
 
 <!--en:9220199f-->
-- **특이 조건:** $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$ 를 $(\mathbf{A} - \lambda\mathbf{I})\mathbf{v} = \mathbf{0}$ 으로 다시 쓰면 영벡터 아닌 고유벡터 $\mathbf{v}$ 가 존재할 필요충분조건은 $\mathbf{A} - \lambda\mathbf{I}$ 가 특이 행렬인 것이다:
+- **특이 조건**: $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$ 를 $(\mathbf{A} - \lambda\mathbf{I})\mathbf{v} = \mathbf{0}$ 으로 다시 쓰면 영벡터 아닌 고유벡터 $\mathbf{v}$ 가 존재할 필요충분조건은 $\mathbf{A} - \lambda\mathbf{I}$ 가 특이 행렬인 것이다:
   $$p(\lambda) = \det(\mathbf{A} - \lambda\mathbf{I}) = 0$$
 
 <!--en:9ed3f91b-->
-- **$2 \times 2$ 서퍼 행렬 계산:** $\det(\mathbf{P} - \lambda\mathbf{I}) = (\tfrac{1}{2}-\lambda)(\tfrac{3}{4}-\lambda) - \tfrac{1}{8} = \lambda^2 - \tfrac{5}{4}\lambda + \tfrac{1}{4} = (\lambda - 1)(\lambda - \tfrac{1}{4})$ 에서 근 $\lambda_1 = 1$ 과 $\lambda_2 = 1/4$ 을 얻는다.
+- **$2 \times 2$ 서퍼 행렬 계산**: $\det(\mathbf{P} - \lambda\mathbf{I}) = (\tfrac{1}{2}-\lambda)(\tfrac{3}{4}-\lambda) - \tfrac{1}{8} = \lambda^2 - \tfrac{5}{4}\lambda + \tfrac{1}{4} = (\lambda - 1)(\lambda - \tfrac{1}{4})$ 에서 근 $\lambda_1 = 1$ 과 $\lambda_2 = 1/4$ 을 얻는다.
 
 <!--en:7a873051-->
-- **고유공간 구하기:** $(\mathbf{P} - \mathbf{I})\mathbf{v} = \mathbf{0}$ 에 $\lambda_1 = 1$ 을 대입하면 $-\tfrac{1}{2}v_1 + \tfrac{1}{4}v_2 = 0 \implies \mathbf{v}_1 = (1, 2)$ 이고, $\lambda_2 = 1/4$ 을 대입하면 $\tfrac{1}{4}v_1 + \tfrac{1}{4}v_2 = 0 \implies \mathbf{v}_2 = (1, -1)$ 이다.
+- **고유공간 구하기**: $(\mathbf{P} - \mathbf{I})\mathbf{v} = \mathbf{0}$ 에 $\lambda_1 = 1$ 을 대입하면 $-\tfrac{1}{2}v_1 + \tfrac{1}{4}v_2 = 0 \implies \mathbf{v}_1 = (1, 2)$ 이고, $\lambda_2 = 1/4$ 을 대입하면 $\tfrac{1}{4}v_1 + \tfrac{1}{4}v_2 = 0 \implies \mathbf{v}_2 = (1, -1)$ 이다.
 
 <!--en:5c8470bc-->
 ::: {.slide title="실제 라이브러리의 고윳값 계산법"}
@@ -497,13 +497,13 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [수치 고윳값 솔버]{.kicker}
 
 <!--en:dc9d14ac-->
-- **$p(\lambda) = 0$ 을 직접 풀지 말라:** $n \ge 5$ 에서는 거듭제곱근 공식이 없으며 다항식의 근은 계수 반올림 오차에 극도로 민감하다.
+- **$p(\lambda) = 0$ 을 직접 풀지 말라**: $n \ge 5$ 에서는 거듭제곱근 공식이 없으며 다항식의 근은 계수 반올림 오차에 극도로 민감하다.
 
 <!--en:827cdce7-->
-- **반복 직교 닮음 변환 (QR / 슈어):** 솔버는 $\mathbf{A}_{k+1} = \mathbf{Q}_k^\top\mathbf{A}_k\mathbf{Q}_k$ 를 반복 적용해 고윳값을 보존하면서 비대각 원소를 0으로 몬다.
+- **반복 직교 닮음 변환 (QR / 슈어)**: 솔버는 $\mathbf{A}_{k+1} = \mathbf{Q}_k^\top\mathbf{A}_k\mathbf{Q}_k$ 를 반복 적용해 고윳값을 보존하면서 비대각 원소를 0으로 몬다.
 
 <!--en:b023b24c-->
-- **삼각 행렬 판독:** 상삼각 형태가 되면 $\det(\mathbf{U} - \lambda\mathbf{I}) = \prod_i (u_{ii} - \lambda)$ 에 의해 대각선 위에 모든 고윳값이 드러난다.
+- **삼각 행렬 판독**: 상삼각 형태가 되면 $\det(\mathbf{U} - \lambda\mathbf{I}) = \prod_i (u_{ii} - \lambda)$ 에 의해 대각선 위에 모든 고윳값이 드러난다.
 
 <!--en:91f67ff8-->
 ::: {.slide title="대각화는 행렬 거듭제곱을 스칼라 거듭제곱으로 바꾼다"}
@@ -512,13 +512,13 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [대각화]{.kicker}
 
 <!--en:75bae96a-->
-- **고유기저 분해 ($\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$):** 선형 독립 고유벡터 $n$ 개를 $\mathbf{V}$ 에 쌓으면 $\mathbf{A}\mathbf{V} = \mathbf{V}\boldsymbol{\Lambda}$ 가 된다.
+- **고유기저 분해 ($\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$)**: 선형 독립 고유벡터 $n$ 개를 $\mathbf{V}$ 에 쌓으면 $\mathbf{A}\mathbf{V} = \mathbf{V}\boldsymbol{\Lambda}$ 가 된다.
 
 <!--en:b4aabba2-->
-- **망원 소거 거듭제곱:** $\mathbf{A}^k = \mathbf{V}\boldsymbol{\Lambda}^k\mathbf{V}^{-1}$ 에서 내부의 $\mathbf{V}^{-1}\mathbf{V} = \mathbf{I}$ 가 상쇄되어 $\mathbf{A}^k\mathbf{x} = \sum_{i=1}^n c_i\lambda_i^k\mathbf{v}_i$ ($\mathbf{c} = \mathbf{V}^{-1}\mathbf{x}$)가 된다.
+- **망원 소거 거듭제곱**: $\mathbf{A}^k = \mathbf{V}\boldsymbol{\Lambda}^k\mathbf{V}^{-1}$ 에서 내부의 $\mathbf{V}^{-1}\mathbf{V} = \mathbf{I}$ 가 상쇄되어 $\mathbf{A}^k\mathbf{x} = \sum_{i=1}^n c_i\lambda_i^k\mathbf{v}_i$ ($\mathbf{c} = \mathbf{V}^{-1}\mathbf{x}$)가 된다.
 
 <!--en:c67927b8-->
-- **서퍼 닫힌 공식:** 클릭마다 오차가 $4$ 로 나뉘며 $\mathbf{p}_k = \tfrac{1}{3}(1, 2) + \tfrac{2}{3}(\tfrac{1}{4})^k(1, -1) \to (1/3, 2/3)$ 으로 수렴한다.
+- **서퍼 닫힌 공식**: 클릭마다 오차가 $4$ 로 나뉘며 $\mathbf{p}_k = \tfrac{1}{3}(1, 2) + \tfrac{2}{3}(\tfrac{1}{4})^k(1, -1) \to (1/3, 2/3)$ 으로 수렴한다.
 
 <!--en:dd43fd2c-->
 ::: {.slide title="닫힌 형태 고유 전개식의 검증"}
@@ -527,10 +527,10 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [코드로 보는 대각화]{.kicker}
 
 <!--en:4b09123a-->
-행렬 곱셈 50회 $\mathbf{P}^{50}\mathbf{p}_0$ 와 스칼라 거듭제곱 공식 $\sum_i c_i \lambda_i^{50}\mathbf{v}_i$ 는 기계 정밀도까지 일치하며, 연속 오차는 매 스텝 $4$ 로 나뉜다:
+행렬 곱셈 50회 $\mathbf{P}^{50}\mathbf{p}_0$ 과 스칼라 거듭제곱 공식 $\sum_i c_i \lambda_i^{50}\mathbf{v}_i$ 는 기계 정밀도까지 일치하며, 연속 오차는 매 스텝 $4$ 로 나뉜다:
 
 <!--en:e940118e-->
-**일반 행렬 함수:** 동일한 고유기저 레시피로 역행렬 $\mathbf{A}^{-1} = \mathbf{V}\boldsymbol{\Lambda}^{-1}\mathbf{V}^{-1}$(모든 $\lambda_i \neq 0$ 일 때)과 연속 시간 미분방정식 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 를 위한 행렬 지수 $e^{\mathbf{A}t} = \mathbf{V}e^{\boldsymbol{\Lambda}t}\mathbf{V}^{-1}$ 을 정의한다.
+**일반 행렬 함수**: 동일한 고유기저 레시피로 역행렬 $\mathbf{A}^{-1} = \mathbf{V}\boldsymbol{\Lambda}^{-1}\mathbf{V}^{-1}$(모든 $\lambda_i \neq 0$ 일 때)과 연속 시간 미분방정식 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 를 위한 행렬 지수 $e^{\mathbf{A}t} = \mathbf{V}e^{\boldsymbol{\Lambda}t}\mathbf{V}^{-1}$ 을 정의한다.
 
 <!--en:e9430aeb-->
 ::: {.slide title="닮음 불변량: 대각합과 행렬식"}
@@ -539,13 +539,13 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [닮음과 불변량]{.kicker}
 
 <!--en:df7b6c5b-->
-- **기저 불변성:** 닮은 행렬 $\mathbf{A}' = \mathbf{B}\mathbf{A}\mathbf{B}^{-1}$ 은 특성다항식 $\det(\mathbf{A} - \lambda\mathbf{I}) = \prod_{i=1}^n (\lambda_i - \lambda)$ 를 공유한다.
+- **기저 독립성**: 닮은 행렬 $\mathbf{A}' = \mathbf{B}\mathbf{A}\mathbf{B}^{-1}$ 은 특성다항식 $\det(\mathbf{A} - \lambda\mathbf{I}) = \prod_{i=1}^n (\lambda_i - \lambda)$ 를 공유한다.
 
 <!--en:a9366444-->
-- **대각합 및 행렬식 항등식:** 모든 정사각 행렬에서 $\operatorname{tr}\mathbf{A} = \sum_{i=1}^n \lambda_i$ 와 $\det\mathbf{A} = \prod_{i=1}^n \lambda_i$ 가 성립한다.
+- **대각합 및 행렬식 항등식**: 모든 정사각 행렬에서 $\operatorname{tr}\mathbf{A} = \sum_{i=1}^n \lambda_i$ 와 $\det\mathbf{A} = \prod_{i=1}^n \lambda_i$ 가 성립한다.
 
 <!--en:4ec40e25-->
-- **$2 \times 2$ 지름길:** $p(\lambda) = \lambda^2 - (\operatorname{tr}\mathbf{A})\lambda + \det\mathbf{A} = 0$.
+- **$2 \times 2$ 지름길**: $p(\lambda) = \lambda^2 - (\operatorname{tr}\mathbf{A})\lambda + \det\mathbf{A} = 0$.
 
 <!--en:57c0eb7c-->
 ::: {.slide title="서로 다른 고윳값은 선형 독립을 보장한다"}
@@ -554,13 +554,13 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [중복도와 대각화 가능성]{.kicker}
 
 <!--en:7aac4cfe-->
-- **서로 다른 고윳값 $\implies$ 독립 고유벡터:** 최소 종속 관계식에 $\mathbf{A} - \lambda_m\mathbf{I}$ 를 적용하는 증명으로 서로 다른 $n$ 개의 고윳값이 항상 $\mathbf{A}$ 를 대각화함을 보인다.
+- **서로 다른 고윳값 $\implies$ 독립 고유벡터**: 최소 종속 관계식에 $\mathbf{A} - \lambda_m\mathbf{I}$ 를 적용하는 증명으로 서로 다른 $n$ 개의 고윳값이 항상 $\mathbf{A}$ 를 대각화함을 보인다.
 
 <!--en:76573358-->
-- **중복도 부등식 ($1 \le g(\lambda) \le a(\lambda)$):** 기하적 중복도 $g(\lambda) = \dim\ker(\mathbf{A} - \lambda\mathbf{I})$ 는 근의 중복도 $a(\lambda)$ 를 결코 넘지 않는다.
+- **중복도 부등식 ($1 \le g(\lambda) \le a(\lambda)$)**: 기하적 중복도 $g(\lambda) = \dim\ker(\mathbf{A} - \lambda\mathbf{I})$ 는 근의 중복도 $a(\lambda)$ 를 결코 넘지 않는다.
 
 <!--en:989bd8ce-->
-- **대각화 판정법:** $\mathbf{A}$ 가 $\mathbb{C}$ 위에서 대각화 가능할 필요충분조건은 모든 고윳값 $\lambda$ 에서 $g(\lambda) = a(\lambda)$ 인 것이다.
+- **대각화 판정법**: $\mathbf{A}$ 가 $\mathbb{C}$ 위에서 대각화 가능할 필요충분조건은 모든 고윳값 $\lambda$ 에서 $g(\lambda) = a(\lambda)$ 인 것이다.
 
 <!--en:6da75ed7-->
 ::: {.slide title="결함 행렬: 고유기저가 없는 전단 변환"}
@@ -569,13 +569,13 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [대각화가 실패할 때]{.kicker}
 
 <!--en:4f08bac6-->
-- **중근 ($\lambda = 1$ 이 두 번):** 수평 전단 $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ 은 $\det(\mathbf{T} - \lambda\mathbf{I}) = (1 - \lambda)^2 = 0$ 이므로 대수적 중복도가 $a(1) = 2$ 이다.
+- **중근 ($\lambda = 1$ 이 두 번)**: 수평 전단 $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ 은 $\det(\mathbf{T} - \lambda\mathbf{I}) = (1 - \lambda)^2 = 0$ 이므로 대수적 중복도가 $a(1) = 2$ 이다.
 
 <!--en:78bf7c71-->
-- **단일 고유방향 ($g(1) = 1$):** $(\mathbf{T} - \mathbf{I})\mathbf{v} = \left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\mathbf{v} = \mathbf{0}$ 을 풀면 $v_2 = 0$ 이 강제되어 수평축 $\operatorname{span}\{(1, 0)\}$ 만 남는다.
+- **단일 고유방향 ($g(1) = 1$)**: $(\mathbf{T} - \mathbf{I})\mathbf{v} = \left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\mathbf{v} = \mathbf{0}$ 을 풀면 $v_2 = 0$ 이 강제되어 수평축 $\operatorname{span}\{(1, 0)\}$ 만 남는다.
 
 <!--en:d8a2e493-->
-- **거듭제곱 아래 선형 드리프트:** $g(1) < a(1)$ 이므로 $\mathbf{T}$ 는 *결함 행렬*이며, $\lambda = 1$ 임에도 거듭제곱 $\mathbf{T}^k = \left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$ 이 $k$ 에 따라 선형으로 커진다.
+- **거듭제곱 아래 선형 드리프트**: $g(1) < a(1)$ 이므로 $\mathbf{T}$ 는 *결함 행렬*이며, $\lambda = 1$ 임에도 거듭제곱 $\mathbf{T}^k = \left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$ 이 $k$ 에 따라 선형으로 커진다.
 
 <!--en:227feb56-->
 ::: {.slide title="조르당 블록은 λᵏ에 k의 다항식을 곱한다"}
@@ -584,10 +584,10 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [조르당 표준형]{.kicker}
 
 <!--en:abd93422-->
-- **조르당 블록 ($\mathbf{J}_m(\lambda) = \lambda\mathbf{I} + \mathbf{N}$):** 멱영 이동 $\mathbf{N}^m = \mathbf{0}$ 에 의해 $\mathbf{J}_2(\lambda)^k = \lambda^k\mathbf{I} + k\lambda^{k-1}\mathbf{N}$ 이 된다.
+- **조르당 블록 ($\mathbf{J}_m(\lambda) = \lambda\mathbf{I} + \mathbf{N}$)**: 멱영 이동 $\mathbf{N}^m = \mathbf{0}$ 에 의해 $\mathbf{J}_2(\lambda)^k = \lambda^k\mathbf{I} + k\lambda^{k-1}\mathbf{N}$ 이 된다.
 
 <!--en:cd5fe572-->
-- **과도 증폭:** $\lambda = 0.99$ 일 때 $k(0.99)^{k-1}$ 은 $k = 100$ 에서 $37.0$ 까지 치솟은 뒤에야 감쇠한다.
+- **과도 증폭**: $\lambda = 0.99$ 일 때 $k(0.99)^{k-1}$ 은 $k = 100$ 에서 $37.0$ 까지 치솟은 뒤에야 감쇠한다.
 
 <!--en:123cc1fe-->
 ::: {.slide title="조르당 블록은 λᵏ에 k의 다항식을 곱한다 (계속)"}
@@ -602,13 +602,13 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [실수 행렬의 복소 스펙트럼]{.kicker}
 
 <!--en:98e9804b-->
-- **실수 불변 평면:** $\mathbf{A}(\mathbf{u} + i\mathbf{v}) = (a + ib)(\mathbf{u} + i\mathbf{v})$ 를 실수부와 허수부로 분리하면 기저 $\mathbf{B} = [\mathbf{v}\;\;\mathbf{u}]$ 에서 $\mathbf{B}^{-1}\mathbf{A}\mathbf{B} = r\mathbf{R}_\theta$ 가 된다.
+- **실수 불변 평면**: $\mathbf{A}(\mathbf{u} + i\mathbf{v}) = (a + ib)(\mathbf{u} + i\mathbf{v})$ 를 실수부와 허수부로 분리하면 기저 $\mathbf{B} = [\mathbf{v}\;\;\mathbf{u}]$ 에서 $\mathbf{B}^{-1}\mathbf{A}\mathbf{B} = r\mathbf{R}_\theta$ 가 된다.
 
 <!--en:7ad9bf2b-->
-- **절댓값과 편각:** 크기 $r = \sqrt{a^2 + b^2}$ 만큼 스케일링하고 각도 $\theta = \arg(a + ib)$ 만큼 회전한다.
+- **절댓값과 편각**: 크기 $r = \sqrt{a^2 + b^2}$ 만큼 스케일링하고 각도 $\theta = \arg(a + ib)$ 만큼 회전한다.
 
 <!--en:c1f34002-->
-- **관통 예제 행렬 $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$:** $\lambda = 2 \pm i = \sqrt{5}\,e^{\pm i\,26.6^\circ}$.
+- **관통 예제 행렬 $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$**: $\lambda = 2 \pm i = \sqrt{5}\,e^{\pm i\,26.6^\circ}$.
 
 <!--en:1da9503e-->
 ::: {.slide title="관통 예제 행렬 A의 타원 나선"}
@@ -626,7 +626,7 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [코드로 보는 복소 스펙트럼]{.kicker}
 
 <!--en:23094045-->
-**스텝별 비율이 $1.4$ 와 $3.5$ 사이를 오가는 이유:** 회전–스케일링은 직교하지 않는 기저 $(\mathbf{v}, \mathbf{u})$ 에서만 균일하며, 표준 좌표계에서는 기울어진 타원을 따라 나선을 그리면서 기하평균 성장률이 $\sqrt{5} \approx 2.236$ 으로 수렴한다.
+**스텝별 비율이 $1.4$ 와 $3.5$ 사이를 오가는 이유**: 회전–스케일링은 직교하지 않는 기저 $(\mathbf{v}, \mathbf{u})$ 에서만 균일하며, 표준 좌표계에서는 기울어진 타원을 따라 나선을 그리면서 기하평균 성장률이 $\sqrt{5} \approx 2.236$ 으로 수렴한다.
 
 <!--en:ae095b18-->
 ::: {.slide title="실수 정사각 행렬의 세 가지 기본 거동"}
@@ -635,13 +635,13 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [실수 조르당 표준형 종합]{.kicker}
 
 <!--en:a5f7d86b-->
-- **1. 서로 다른 실수 고윳값:** 실수 축을 따른 순수 지수 스케일링 $\lambda_i^k$ (서퍼 $\mathbf{P}$, 대칭 $\mathbf{S}$).
+- **1. 서로 다른 실수 고윳값**: 실수 축을 따른 순수 지수 스케일링 $\lambda_i^k$ (서퍼 $\mathbf{P}$, 대칭 $\mathbf{S}$).
 
 <!--en:8d9b3577-->
-- **2. 결함 조르당 블록:** 다항식 곱하기 지수 형태 $k\lambda^{k-1}$ 의 드리프트 또는 과도 성장 (전단 $\mathbf{T}$, $\mathbf{J}_2(0.99)$).
+- **2. 결함 조르당 블록**: 다항식 곱하기 지수 형태 $k\lambda^{k-1}$ 의 드리프트 또는 과도 성장 (전단 $\mathbf{T}$, $\mathbf{J}_2(0.99)$).
 
 <!--en:366a9ee5-->
-- **3. 복소 켤레쌍:** 불변 2차원 평면에서의 회전–스케일링 $r^k\mathbf{R}_{k\theta}$ (관통 예제 행렬 $\mathbf{A}$).
+- **3. 복소 켤레쌍**: 불변 2차원 평면에서의 회전–스케일링 $r^k\mathbf{R}_{k\theta}$ (관통 예제 행렬 $\mathbf{A}$).
 
 <!--en:31c29a8e-->
 ::: {.slide title="실대칭 행렬의 스펙트럼 정리"}
@@ -650,13 +650,13 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [대칭 행렬]{.kicker}
 
 <!--en:934f22cc-->
-- **스펙트럼 정리 ($\mathbf{A} = \mathbf{A}^\top \implies \mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$):** 실수 고윳값 $\boldsymbol{\Lambda}$ 와 정규직교 고유벡터 $\mathbf{V}^\top\mathbf{V} = \mathbf{I}$ 를 가진다.
+- **스펙트럼 정리 ($\mathbf{A} = \mathbf{A}^\top \implies \mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$)**: 실수 고윳값 $\boldsymbol{\Lambda}$ 와 정규직교 고유벡터 $\mathbf{V}^\top\mathbf{V} = \mathbf{I}$ 를 가진다.
 
 <!--en:2831ea0a-->
-- **(i) 실수 $\lambda$:** $\lambda\|\mathbf{v}\|^2 = \mathbf{v}^*\mathbf{A}\mathbf{v} = \bar{\lambda}\|\mathbf{v}\|^2 \implies \lambda \in \mathbb{R}$.
+- **(i) 실수 $\lambda$**: $\lambda\|\mathbf{v}\|^2 = \mathbf{v}^*\mathbf{A}\mathbf{v} = \bar{\lambda}\|\mathbf{v}\|^2 \implies \lambda \in \mathbb{R}$.
 
 <!--en:c65b9c45-->
-- **(ii) 직교 $\mathbf{v}_i$:** $\lambda \neq \mu$ 일 때 $(\lambda - \mu)\mathbf{u}^\top\mathbf{v} = 0 \implies \mathbf{u} \perp \mathbf{v}$.
+- **(ii) 직교 $\mathbf{v}_i$**: $\lambda \neq \mu$ 일 때 $(\lambda - \mu)\mathbf{u}^\top\mathbf{v} = 0 \implies \mathbf{u} \perp \mathbf{v}$.
 
 <!--en:15632d1d-->
 ::: {.slide title="스펙트럼 정리의 귀납 증명과 기하학"}
@@ -665,16 +665,16 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [대칭 행렬]{.kicker}
 
 <!--en:061efea5-->
-- **증명 (iii) — 직교 여공간에 대한 귀납법:** $\mathbf{A}$ 의 단위 고유벡터 $\mathbf{v}_1$ 이 주어지면 $\mathbf{x} \perp \mathbf{v}_1 \implies (\mathbf{A}\mathbf{x})^\top\mathbf{v}_1 = \mathbf{x}^\top(\mathbf{A}\mathbf{v}_1) = \lambda_1(\mathbf{x}^\top\mathbf{v}_1) = 0$ 이므로 대칭성이 $(n-1)$ 차원 부분 공간 $U = \mathbf{v}_1^\perp$ 를 불변으로 유지한다.
+- **증명 (iii) — 직교 여공간에 대한 귀납법**: $\mathbf{A}$ 의 단위 고유벡터 $\mathbf{v}_1$ 이 주어지면 $\mathbf{x} \perp \mathbf{v}_1 \implies (\mathbf{A}\mathbf{x})^\top\mathbf{v}_1 = \mathbf{x}^\top(\mathbf{A}\mathbf{v}_1) = \lambda_1(\mathbf{x}^\top\mathbf{v}_1) = 0$ 이므로 대칭성이 $(n-1)$ 차원 부분 공간 $U = \mathbf{v}_1^\perp$ 를 불변으로 유지한다.
 
 <!--en:dc98e144-->
-- **$U$ 로의 제한:** $U$ 의 정규직교 기저 $\mathbf{Q} \in \mathbb{R}^{n \times (n-1)}$ 을 택하면 더 작은 $(n-1) \times (n-1)$ 대칭 행렬 $\mathbf{C} = \mathbf{Q}^\top\mathbf{A}\mathbf{Q}$ 가 만들어지며, 그 정규직교 고유기저가 $\mathbf{V} = [\mathbf{v}_1\;\;\mathbf{Q}\mathbf{V}']$ 을 완성한다.
+- **$U$ 로의 제한**: $U$ 의 정규직교 기저 $\mathbf{Q} \in \mathbb{R}^{n \times (n-1)}$ 을 택하면 더 작은 $(n-1) \times (n-1)$ 대칭 행렬 $\mathbf{C} = \mathbf{Q}^\top\mathbf{A}\mathbf{Q}$ 가 만들어지며, 그 정규직교 고유기저가 $\mathbf{V} = [\mathbf{v}_1\;\;\mathbf{Q}\mathbf{V}']$ 을 완성한다.
 
 <!--en:3a880094-->
-- **회전–스케일–역회전 기하학:** $\mathbf{V}^{-1} = \mathbf{V}^\top$ 이므로 대칭 행렬 $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$ 는 정규직교 고유축들을 표준 축으로 회전시키고($\mathbf{V}^\top$), 각 축을 $\lambda_i$ 배 늘린 뒤($\boldsymbol{\Lambda}$), 다시 원래대로 회전시킨다($\mathbf{V}$).
+- **회전–스케일–역회전 기하학**: $\mathbf{V}^{-1} = \mathbf{V}^\top$ 이므로 대칭 행렬 $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$ 는 정규직교 고유축들을 표준 축으로 회전시키고($\mathbf{V}^\top$), 각 축을 $\lambda_i$ 배 늘린 뒤($\boldsymbol{\Lambda}$), 다시 원래대로 회전시킨다($\mathbf{V}$).
 
 <!--en:de6b2b71-->
-- **대칭 행렬 예제 $\mathbf{S} = \left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$:** 단위 고유벡터 $(1, 1)/\sqrt{2}$($\lambda_1 = 3$)와 $(1, -1)/\sqrt{2}$($\lambda_2 = 1$)는 서로 직교하며 출력 타원의 반축과 정확히 일치한다.
+- **대칭 행렬 예제 $\mathbf{S} = \left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$**: 단위 고유벡터 $(1, 1)/\sqrt{2}$($\lambda_1 = 3$)와 $(1, -1)/\sqrt{2}$($\lambda_2 = 1$)는 서로 직교하며 출력 타원의 반축과 정확히 일치한다.
 
 <!--en:328c3b8e-->
 ::: {.slide title="이차 형식과 양의 정부호성"}
@@ -683,11 +683,11 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [이차 형식]{.kicker}
 
 <!--en:38094e0a-->
-- **고유좌표에서의 제곱합:** $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$ 와 $\mathbf{y} = \mathbf{V}^\top\mathbf{x}$ 를 대입하면 임의의 대칭 이차 형식이 분리된다:
+- **고유좌표에서의 제곱합**: $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$ 와 $\mathbf{y} = \mathbf{V}^\top\mathbf{x}$ 를 대입하면 임의의 대칭 이차 형식이 분리된다:
   $$\mathbf{x}^\top\mathbf{A}\mathbf{x} = \mathbf{y}^\top\boldsymbol{\Lambda}\mathbf{y} = \sum_{i=1}^n \lambda_i\,y_i^2 = \sum_{i=1}^n \lambda_i (\mathbf{v}_i^\top\mathbf{x})^2$$
 
 <!--en:472b6319-->
-- **고윳값 부호에 따른 정부호성 판정:**
+- **고윳값 부호에 따른 정부호성 판정**:
   - *양의 정부호* ($\mathbf{A} \succ 0$, 그릇 모양): $\mathbf{x}^\top\mathbf{A}\mathbf{x} > 0$ (모든 $\mathbf{x} \neq \mathbf{0} \iff$ 모든 $\lambda_i > 0$).
   - *양의 준정부호* ($\mathbf{A} \succeq 0$, 구유 모양): $\mathbf{x}^\top\mathbf{A}\mathbf{x} \ge 0$ (모든 $\mathbf{x} \iff$ 모든 $\lambda_i \ge 0$).
   - *부정부호* (안장 모양): 부호가 섞인 고윳값 $\lambda_i$.
@@ -699,7 +699,7 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [머신러닝에서의 양의 정부호성]{.kicker}
 
 <!--en:1337be84-->
-- **딥러닝에서 양의 정부호(PD) 및 양의 준정부호(PSD) 행렬이 등장하는 곳:**
+- **딥러닝에서 양의 정부호(PD) 및 양의 준정부호(PSD) 행렬이 등장하는 곳**:
   - *그람 행렬과 공분산 행렬:* 임의의 $\mathbf{X}$ 에 대해 $\mathbf{x}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{x} = \|\mathbf{X}\mathbf{x}\|^2 \ge 0$ 이므로 $\mathbf{X}^\top\mathbf{X} \succeq 0$ 이며, $\mathbf{X}^\top\mathbf{X} \succ 0 \iff \mathbf{X}$ 가 최대 열 랭크를 가질 때이다.
   - *엄격한 국소 최솟값:* 임계점 $\nabla f(\mathbf{x}^\star) = \mathbf{0}$ 에서 양의 정부호 헤세 행렬 $\nabla^2 f(\mathbf{x}^\star) \succ 0$ 은 2차 테일러 항을 $\tfrac{1}{2}\lambda_{\min}\|\boldsymbol{\delta}\|^2 > 0$ 이상으로 하한 짓는다.
   - *촐레스키 분해 ($\mathbf{A} = \mathbf{L}\mathbf{L}^\top$):* 양의 대각 원소를 갖는 하삼각 촐레스키 인자 $\mathbf{L}$ 의 존재 여부를 검사하는 것이 $\mathbf{A} \succ 0$ 을 가장 빠르게 확인하는 수치 기법이며 상관 가우시안 $\mathbf{L}\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{A})$ 도 생성한다.
@@ -711,13 +711,13 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [변분 특성화]{.kicker}
 
 <!--en:89916bcc-->
-- **고윳값들의 볼록 가중평균:** 단위 벡터 $\mathbf{x}$($\mathbf{y} = \mathbf{V}^\top\mathbf{x}$)에 대해 $R(\mathbf{x}) = \frac{\mathbf{x}^\top\mathbf{A}\mathbf{x}}{\mathbf{x}^\top\mathbf{x}} = \sum_{i=1}^n \lambda_i y_i^2 \in [\lambda_{\min}, \lambda_{\max}]$ 이다.
+- **고윳값들의 볼록 가중평균**: 단위 벡터 $\mathbf{x}$($\mathbf{y} = \mathbf{V}^\top\mathbf{x}$)에 대해 $R(\mathbf{x}) = \frac{\mathbf{x}^\top\mathbf{A}\mathbf{x}}{\mathbf{x}^\top\mathbf{x}} = \sum_{i=1}^n \lambda_i y_i^2 \in [\lambda_{\min}, \lambda_{\max}]$ 이다.
 
 <!--en:16caa032-->
-- **최대 신축률:** $\mathbf{A}^\top\mathbf{A}$ 에서 $\max_{\|\mathbf{x}\|=1}\|\mathbf{A}\mathbf{x}\|^2 = \lambda_{\max}(\mathbf{A}^\top\mathbf{A}) = \|\mathbf{A}\|_2^2$ 이다.
+- **최대 신축률**: $\mathbf{A}^\top\mathbf{A}$ 에서 $\max_{\|\mathbf{x}\|=1}\|\mathbf{A}\mathbf{x}\|^2 = \lambda_{\max}(\mathbf{A}^\top\mathbf{A}) = \|\mathbf{A}\|_2^2$ 이다.
 
 <!--en:5a86c1fe-->
-- **경사 하강법 한계:** $\tfrac{1}{2}\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 에서 $|1 - \eta\lambda_i| < 1$ 이 되려면 $0 < \eta < 2/\lambda_{\max}$ 여야 한다.
+- **경사 하강법 한계**: $\tfrac{1}{2}\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 에서 $|1 - \eta\lambda_i| < 1$ 이 되려면 $0 < \eta < 2/\lambda_{\max}$ 여야 한다.
 
 <!--en:8604b65e-->
 ::: {.slide title="표본 공분산 잡음: 마르첸코–파스투르 법칙"}
@@ -726,10 +726,10 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [고차원 통계]{.kicker}
 
 <!--en:23b0ae88-->
-- **마르첸코–파스투르 벌크:** $\mathbb{R}^d$ 의 순수 잡음 샘플 $n$ 개($c = d/n$)에 대해 $\mathbf{C} = \tfrac{1}{n}\mathbf{X}^\top\mathbf{X}$ 의 고윳값은 $[(1 - \sqrt{c})^2, (1 + \sqrt{c})^2]$($c = 1/4$ 일 때 $[0.25, 2.25]$)에 걸쳐 퍼진다.
+- **마르첸코–파스투르 벌크**: $\mathbb{R}^d$ 의 순수 잡음 샘플 $n$ 개($c = d/n$)에 대해 $\mathbf{C} = \tfrac{1}{n}\mathbf{X}^\top\mathbf{X}$ 의 고윳값은 $[(1 - \sqrt{c})^2, (1 + \sqrt{c})^2]$($c = 1/4$ 일 때 $[0.25, 2.25]$)에 걸쳐 퍼진다.
 
 <!--en:96172acd-->
-- **신호 검출:** $(1 + \sqrt{c})^2$ 위로 빠져나온 고윳값만이 진정한 데이터 구조를 반영한다.
+- **신호 검출**: $(1 + \sqrt{c})^2$ 위로 빠져나온 고윳값만이 진정한 데이터 구조를 반영한다.
 
 <!--en:ccc614e8-->
 ::: {.slide title="개념 점검: 고윳값, 거듭제곱, 정부호성"}
@@ -738,19 +738,19 @@ $\mathbf x=\mathbf e_1$ 일 때 $\mathbf S$ 에서 :eqref:`eq_mdl-quadform` 의 
 [개념 점검]{.kicker}
 
 <!--en:097cb772-->
-1. **대각합과 행렬식으로 구하는 고윳값:** 어떤 $2 \times 2$ 행렬이 $\operatorname{tr}\mathbf{A} = 8$ 과 $\det\mathbf{A} = 15$ 를 가질 때 고윳값들은 무엇인가?
+1. **대각합과 행렬식으로 구하는 고윳값**: 어떤 $2 \times 2$ 행렬이 $\operatorname{tr}\mathbf{A} = 8$ 과 $\det\mathbf{A} = 15$ 를 가질 때 고윳값들은 무엇인가?
 
 <!--en:2ec0b02b-->
-2. **양의 정부호성을 판정하는 두 가지 방법:** $p(\lambda)$ 의 근을 구하지 않고 $\mathbf{S} = \left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 가 엄격한 양의 정부호임을 보이는 독립적인 증명 두 가지를 제시하라.
+2. **양의 정부호성을 판정하는 두 가지 방법**: $p(\lambda)$ 의 근을 구하지 않고 $\mathbf{S} = \left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 가 엄격한 양의 정부호임을 보이는 독립적인 증명 두 가지를 제시하라.
 
 <!--en:0e8baef2-->
-3. **$d > n$ 일 때의 랭크 부족:** 중심화된 임베딩 $n = 256$ 개짜리 미니배치로 $512 \times 512$ 표본 공분산 행렬 $\mathbf{C}$ 를 계산할 때 $\mathbf{C}$ 는 최소 몇 개의 0 고윳값을 가져야 하는가?
+3. **$d > n$ 일 때의 랭크 부족**: 중심화된 임베딩 $n = 256$ 개짜리 미니배치로 $512 \times 512$ 표본 공분산 행렬 $\mathbf{C}$ 를 계산할 때 $\mathbf{C}$ 는 최소 몇 개의 0 고윳값을 가져야 하는가?
 
 <!--en:349c6fac-->
-**정답:**
-**1.** $\lambda^2 - 8\lambda + 15 = (\lambda - 3)(\lambda - 5) = 0$ 의 두 근이므로 $\lambda_1 = 5$, $\lambda_2 = 3$ 이다.
-**2.** (i) $\operatorname{tr}\mathbf{S} = 4 > 0$ 이고 $\det\mathbf{S} = 3 > 0$ 이므로 두 실수 고윳값이 모두 양수이다; (ii) 완전제곱식으로 묶으면 모든 $\mathbf{x} \neq \mathbf{0}$ 에서 $\mathbf{x}^\top\mathbf{S}\mathbf{x} = x_1^2 + x_2^2 + (x_1 + x_2)^2 > 0$ 이다.
-**3.** $256$ 개 행을 중심화하면 랭크가 최대 $n - 1 = 255$ 가 되므로 $\mathbf{C}$ 는 최소 $512 - 255 = 257$ 개의 0 고윳값을 가지며 정칙화 없이는 역행렬을 구할 수 없다.
+**정답**:
+**1**. $\lambda^2 - 8\lambda + 15 = (\lambda - 3)(\lambda - 5) = 0$ 의 두 근이므로 $\lambda_1 = 5$, $\lambda_2 = 3$ 이다.
+**2**. (i) $\operatorname{tr}\mathbf{S} = 4 > 0$ 이고 $\det\mathbf{S} = 3 > 0$ 이므로 두 실수 고윳값이 모두 양수이다; (ii) 완전제곱식으로 묶으면 모든 $\mathbf{x} \neq \mathbf{0}$ 에서 $\mathbf{x}^\top\mathbf{S}\mathbf{x} = x_1^2 + x_2^2 + (x_1 + x_2)^2 > 0$ 이다.
+**3**. $256$ 개 행을 중심화하면 랭크가 최대 $n - 1 = 255$ 가 되므로 $\mathbf{C}$ 는 최소 $512 - 255 = 257$ 개의 0 고윳값을 가지며 정칙화 없이는 역행렬을 구할 수 없다.
 
 <!--en:b878817b-->
 ::: {.slide title="요약: 고윳값 분해"}

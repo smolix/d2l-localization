@@ -18,3 +18,4 @@ d7661e01: Korean SOV word order reorders inline tokens.
 64c370cc: Korean SOV word order reorders inline tokens.
 7e2c3354: Korean SOV word order reorders inline tokens.
 1f62d369: Korean SOV word order reorders inline tokens.
+- `63532489`: §2.3.B 단위 'nat'(내트, 모음 종결) 뒤 조사 '를' 통일

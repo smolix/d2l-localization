@@ -5,7 +5,7 @@
 소프트맥스 층은 열 개의 로짓에 지수 함수를 씌우고 그 합으로 나누어 확률로 바꾸며, 그 합산에 대해 누구도 깊게 고민하지 않습니다. 이제 신경망이 열 개 클래스가 아니라 가능한 모든 입력에 점수를 매긴다고 상상해 봅시다. 관례상 부호는 반대로 뒤집힙니다. 신경망은 그럴듯한 입력(로짓이 높을 곳)에는 낮고 그럴듯하지 않은 입력에는 높은 에너지 $E(\mathbf{x})$ 를 출력하여 $\tilde{q}(\mathbf{x}) = e^{-E(\mathbf{x})}$ 에 비례하는 밀도를 정의합니다. 열 개 클래스에 대한 합은 가능한 모든 입력에 대한 적분 $Z = \int \tilde{q}(\mathbf{x})\, d\mathbf{x}$ 으로 바뀌는데, 고차원에서는 이를 도저히 계산할 수 없습니다. 이러한 *에너지 기반 모델*(energy-based model)은 한 입력이 다른 입력보다 상대적으로 얼마나 더 그럴듯한지는 알려 주지만 실제 확률값은 알려 주지 못합니다.
 
 <!--en:8b06a213-->
-지금까지 개발한 분포 비교 방법 중 어느 것도 이 상황을 감당하지 못합니다. 최대 가능도는 정규화된 밀도 $q = \tilde{q}/Z$ 를 요구합니다. 크리틱(:numref:`sec_mdl-f-gan-dual`), 커널, 수송 계획(:numref:`sec_mdl-test-functions-transport`)을 쓰는 표본 기반 기법들은 $Z$ 를 피하지만 모델에서 표본을 뽑아야 하는데, 에너지 함수는 표본을 거저 내어주지 않습니다. 표본 하나를 만들려면 더 낮은 에너지를 향해 잡음 섞인 작은 걸음을 수없이 내딛는 긴 무작위 보행을 실행해야 하며 매 걸음마다 신경망 역전파가 필요합니다(:numref:`sec_mdl-langevin-sampling`).
+지금까지 개발한 분포 비교 방법 중 어느 것도 이 상황을 감당하지 못합니다. 최대 가능도는 정규화된 밀도 $q = \tilde{q}/Z$ 를 요구합니다. 크리틱(:numref:`sec_mdl-f-gan-dual`), 커널, 수송 계획(:numref:`sec_mdl-test-functions-transport`)을 쓰는 표본 기반 기법들은 $Z$ 를 피하지만 모델에서 표본을 뽑아야 하는데, 에너지 함수는 표본을 거저 내어주지 않습니다. 표본 하나를 만들려면 더 낮은 에너지를 향해 잡음 섞인 작은 걸음을 수없이 내딛는 긴 무작위 보행을 실행해야 하며 매 걸음마다 신경망을 통한 그레이디언트 계산이 필요합니다(:numref:`sec_mdl-langevin-sampling`).
 
 <!--en:cd2e061c-->
 반면 단일 그레이디언트 하나를 구하는 일은 저렴합니다. 역전파 한 번이면 충분하며, 놀랍게도 그것만으로 필요한 모든 것이 해결됩니다. 입력 $\mathbf{x}$ 에 대한 $\log \tilde{q}$ 의 그레이디언트는 로그 밀도의 기울기를 재며, 상수의 기울기는 0이므로 $Z$ 를 완전히 지워 버립니다. 이 그레이디언트를 *스코어*(score)라 부르며, 이 절에서는 오직 스코어만을 사용해 분포를 비교합니다. 두 스코어 사이의 평균 제곱 차이는 확산 모델(:numref:`chap_diffusion`)의 근간을 이루는 스코어 매칭의 목적 함수가 됩니다. 다만 기울기 비교에는 스코어 기반 모델을 학습하는 사람이라면 반드시 이해해야 할 중요한 맹점이 따릅니다. 기울기는 순전히 국소적인 정보이므로 서로 멀리 떨어진 모드들 사이에 확률 질량이 어떻게 나뉘어 있는지를 알 수 없습니다. 얼마나 눈이 멀어 있는지 직접 재어 보겠습니다.
@@ -23,10 +23,10 @@
 ### 스코어
 
 <!--en:c7d0ebac-->
-공간의 모든 점에서 스코어는 단순한 기하학적 질문에 답합니다. 밀도가 어느 방향으로, 얼마나 가파르게 올라가는가? 엄밀하게 미분 가능한 밀도 $p$ 를 갖는 분포 $P$ 에 대해 **스코어**(score)는 *데이터 점에 대한* 로그 밀도의 그레이디언트입니다:
+공간의 모든 점에서 스코어는 단순한 기하학적 질문에 답합니다. 밀도가 어느 방향으로, 얼마나 가파르게 올라가는가? 엄밀하게 미분 가능한 밀도 $p$ 를 갖는 분포 $P$ 에 대해 **스코어**(밀도 스코어 함수)는 *데이터 점에 대한* 로그 밀도의 그레이디언트입니다:
 
 <!--en:1d394a27-->
-고전 통계학에서 '스코어'가 *매개변수*에 대한 로그 가능도의 그레이디언트를 가리키는 것(:numref:`sec_mdl-maximum_likelihood`)과 혼동하지 마십시오. 여기서는 $\mathbf{x}$ 에 대해 미분합니다. 1차원 가우스 분포 $\mathcal{N}(\mu, \sigma^2)$ 에서 스코어는 단순히 다음과 같습니다:
+고전 통계학에서 '스코어'(가능도 스코어 함수)가 *매개변수*에 대한 로그 가능도의 그레이디언트를 가리키는 것(:numref:`sec_mdl-maximum_likelihood`)과 혼동하지 마십시오. 여기서는 데이터 $\mathbf{x}$ 에 대해 미분하는 밀도 스코어 함수를 다룹니다. 1차원 가우스 분포 $\mathcal{N}(\mu, \sigma^2)$ 에서 스코어는 단순히 다음과 같습니다:
 
 <!--en:1573d98d-->
 이는 강성(stiffness) $1/\sigma^2$ 으로 $x$ 를 평균 $\mu$ 쪽으로 끌어당기는 용수철처럼 작용합니다. 혼합 분포 $p = \sum_k w_k\, p_k$ 에 연쇄 법칙을 적용하면 $s(x) = \sum_k r_k(x)\, s_k(x)$ 가 되는데, 여기서 $r_k(x) = w_k p_k(x) / p(x)$ 는 $x$ 가 성분 $k$ 에서 나왔을 사후 확률, 즉 *책임도*(responsibility)입니다. 따라서 각 점은 성분 용수철들의 가중 결합을 느낍니다. 어느 모드 근처에서든 그 모드의 책임도가 $1$ 에 가까우므로 그 모드의 용수철만 느끼게 되고, 모드들 사이의 골짜기를 따라서는 :numref:`fig_mdl-score-field` 에서 보듯 책임도가 한 끌개(attractor)에서 다음 끌개로 제어권을 매끄럽게 넘겨줍니다. 수치 안정성을 위해 로그 공간에서 책임도를 계산하여 아래에 이 공식을 직접 구현합니다.
@@ -53,7 +53,7 @@ $Z$ 가 $\mathbf{x}$ 에 의존하지 않기 때문입니다. 예를 들어 비�
 두 가우스 분포를 비교해 보면 피셔 발산과 KL 발산 사이의 중요한 차이가 드러납니다. 두 분포 모두 분산이 $\sigma^2$ 이고 평균이 거리 $\Delta$ 만큼 떨어져 있을 때 모든 $x$ 에서 스코어 차이는 상수 $\Delta/\sigma^2$ 이므로 다음을 얻습니다:
 
 <!--en:66024ad3-->
-우변은 :numref:`sec_mdl-information_theory` 의 가우스 KL 공식을 쓴 것입니다. $\sigma = 1$ 일 때는 두 값이 같습니다. 이제 좌표 $x$ 를 $2$ 배로 늘려 $\Delta$ 와 $\sigma$ 를 모두 두 배로 만들어 봅시다. KL 발산은 변하지 않는 반면 피셔 발산은 이전 값의 4분의 1로 줄어듭니다. 무차원량(내트 단위)인 KL 발산과 달리 피셔 발산은 제곱 기울기답게 $1/x^2$ 의 단위를 지닙니다. 따라서 수치값이 데이터 스케일링 방식에 의존하므로 한 데이터셋의 스코어 매칭 손실을 다른 데이터셋의 손실과 직접 비교할 수 없으며 내트 단위의 부호화 예산으로 해석할 수도 없습니다. :exref:`ex_mdl-divergences-distances-fisher-stein` 의 (a)에서는 분산이 서로 다른 경우를 계산합니다.
+우변은 :numref:`sec_mdl-information_theory` 의 가우스 KL 공식을 쓴 것입니다. $\sigma = 1$ 일 때는 두 값이 같습니다. 이제 좌표 $x$ 를 $2$ 배로 늘려 $\Delta$ 와 $\sigma$ 를 모두 두 배로 만들어 봅시다. KL 발산은 변하지 않는 반면 피셔 발산은 이전 값의 4분의 1로 줄어듭니다. 무차원량(내트 단위)인 KL 발산과 달리 피셔 발산은 제곱 기울기답게 $1/x^2$ 의 단위를 지닙니다. 따라서 수치 값이 데이터 스케일링 방식에 의존하므로 한 데이터셋의 스코어 매칭 손실을 다른 데이터셋의 손실과 직접 비교할 수 없으며 내트 단위의 부호화 예산으로 해석할 수도 없습니다. :exref:`ex_mdl-divergences-distances-fisher-stein` 의 (a)에서는 분산이 서로 다른 경우를 계산합니다.
 
 <!--en:2ed2c400-->
 ### 멀리 떨어진 모드의 혼합 가중치
@@ -86,7 +86,7 @@ $Z$ 가 $\mathbf{x}$ 에 의존하지 않기 때문입니다. 예를 들어 비�
 셋째 항은 모델이 제공하는 함수의 데이터 기댓값이므로 표본으로부터 직접 추정할 수 있습니다. 첫째 항은 $Q$ 에 전혀 의존하지 않으므로 모델을 적합하거나 순위를 매길 때 무관한 상수입니다. 모든 골칫거리는 미지의 데이터 스코어와 모델 스코어가 곱해지는 가운데 교차항에 몰려 있습니다. 놀랍게도 매끄러운 모든 밀도가 만족하는 단 하나의 항등식이 이 교차항을 통째로 지워 줍니다. 1차원 밀도에 대해 이 항등식을 진술하고 증명한 뒤 두 번 활용하겠습니다. 먼저 데이터 분포에 적용해 교차항을 제거하고, 이어서 모델 분포에 적용해 주어진 표본이 $Q$ 에서 나왔는지 검정합니다.
 
 <!--en:a09f87b1-->
-**명제 (Stein 항등식).** *$p > 0$ 이 스코어 $s = (\log p)'$ 를 갖는 $\mathbb{R}$ 위의 미분 가능 밀도이고, $g$ 가 미분 가능하며 $x \to \pm\infty$ 일 때 $g(x)\, p(x) \to 0$ 이고 $\mathbb{E}_p|g'| < \infty$, $\mathbb{E}_p|g\, s| < \infty$ 를 만족한다고 하자. 그러면 다음이 성립한다:*
+**명제 (Stein 항등식).** *$p > 0$ 이 스코어 $s = (\log p)'$ 를 갖는 $\mathbb{R}$ 위의 미분 가능 밀도이고, $g$ 가 미분 가능하며 $x \to \pm\infty$ 일 때 $g(x)\, p(x) \to 0$ 이고 $\mathbb{E}_p|g'| < \infty$, $\mathbb{E}_p|g\, s| < \infty$ 를 만족한다고 합시다. 그러면 다음이 성립합니다:*
 
 <!--en:6c7530d9-->
 **증명.** 정의에 의해 $s = p'/p$ 이므로 $p' = s\, p$ 입니다. 부분적분(:numref:`subsec_mdl-integration-by-parts`)을 적용하면 다음을 얻습니다:
@@ -143,7 +143,7 @@ Stein 항등식은 반대 방향으로도 작동하여 주어진 표본이 모�
 $(\mathcal{A}_Q g)(x) = g'(x) + s_Q(x)\, g(x)$ 로 정의되는 $Q$ 의 Stein 연산자를 $\mathcal{A}_Q$ 라 표기합시다. Stein 항등식은 $\mathbb{E}_Q[\mathcal{A}_Q g] = 0$ 을 말하므로 $P$ 가 모델의 항등식을 얼마나 심하게 어기는지를 $\sup_g \mathbb{E}_P[\mathcal{A}_Q g]$ 로 측정합니다.
 
 <!--en:6511f9b5-->
-특성 사상 $\boldsymbol{\varphi}$ 와 $\|\mathbf{w}\| \leq 1$ 에 대해 $g(x) = \langle \mathbf{w}, \boldsymbol{\varphi}(x) \rangle$ 꼴의 검정 함수들을 생각해 봅시다. 선형성에 의해 Stein 연산자는 특성들에 직접 작용하여 $\boldsymbol{\psi} = \boldsymbol{\varphi}' + s_Q\, \boldsymbol{\varphi}$ 에 대해 $(\mathcal{A}_Q g)(x) = \langle \mathbf{w}, \boldsymbol{\psi}(x) \rangle$ 가 됩니다. 코시–슈바르츠 부등식에 의해 단위 공 위에서 $\langle \mathbf{w}, \mathbb{E}_P[\boldsymbol{\psi}] \rangle$ 의 상한은 단순히 $\big\| \mathbb{E}_P[\boldsymbol{\psi}] \big\|$ 입니다. 이 노름을 제곱하면 두 독립 추출 $x, x' \sim P$ 에 대해 $\mathbb{E}\langle \boldsymbol{\psi}(x), \boldsymbol{\psi}(x') \rangle$ 가 됩니다. 내적을 전개하면 네 개의 항이 나오며, 각 항은 커널 $k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x') \rangle$ 과 그 편도함수들로 표현됩니다:
+특성 맵 $\boldsymbol{\varphi}$ 와 $\|\mathbf{w}\| \leq 1$ 에 대해 $g(x) = \langle \mathbf{w}, \boldsymbol{\varphi}(x) \rangle$ 꼴의 검정 함수들을 생각해 봅시다. 선형성에 의해 Stein 연산자는 특성들에 직접 작용하여 $\boldsymbol{\psi} = \boldsymbol{\varphi}' + s_Q\, \boldsymbol{\varphi}$ 에 대해 $(\mathcal{A}_Q g)(x) = \langle \mathbf{w}, \boldsymbol{\psi}(x) \rangle$ 가 됩니다. 코시–슈바르츠 부등식에 의해 단위 공 위에서 $\langle \mathbf{w}, \mathbb{E}_P[\boldsymbol{\psi}] \rangle$ 의 상한은 단순히 $\big\| \mathbb{E}_P[\boldsymbol{\psi}] \big\|$ 입니다. 이 노름을 제곱하면 두 독립 추출 $x, x' \sim P$ 에 대해 $\mathbb{E}\langle \boldsymbol{\psi}(x), \boldsymbol{\psi}(x') \rangle$ 가 됩니다. 내적을 전개하면 네 개의 항이 나오며, 각 항은 커널 $k(x, x') = \langle \boldsymbol{\varphi}(x), \boldsymbol{\varphi}(x') \rangle$ 과 그 편도함수들로 표현됩니다:
 
 <!--en:ce6796b7-->
 이 네 항에 스코어 가중치를 붙여 모으면 $Q$ 의 **Stein 커널**(Stein kernel)이 정의됩니다:
@@ -197,7 +197,7 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 :numref:`tab_mdl-divergence-objectives` 에서는 이 비교 척도들 위에 세워진 훈련 목적 함수들을 정리했습니다. 표는 각 목적 함수가 모델과 데이터에 무엇을 요구하는지, 그리고 기댓값이 정확하고(적대적 목적 함수의 경우 :numref:`sec_mdl-f-gan-dual` 에서 실제 표본과 생성 표본을 가려내도록 학습한 보조 신경망인) 크리틱이 최적이라는 이상적 극한에서 어떤 발산을 최소화하는지를 나열합니다. 넷째 열은 :numref:`sec_mdl-divergences-distances` 첫머리에 등장했던 진단 테스트, 즉 데이터는 단일 점 $P = \delta_0$ 에 집중되고 모델 표본은 거리 $d$ 만큼 떨어진 $Q = \delta_d$ 에 놓인 사례를 다시 점검합니다. $d$ 가 변해도 상수로 머무는 비교 척도는 그러한 모델에 데이터 쪽을 가리키는 그레이디언트를 전혀 주지 못합니다.
 
 <!--en:bd444773-->
-:필요한 정보 순으로 정렬한 훈련 목적 함수와 정확한 평균 및 최적 크리틱 아래에서 최소화되는 발산. 점질량 열은 $d \neq 0$ 인 $\delta_0$ 대 $\delta_d$ 에서의 값이며, $f(0)$ 과 $f'(\infty)$ 는 $0$ 에서의 $f(u)$ 극한과 무한대에서의 $f(u)/u$ 극한이고, MMD 항목은 길이 스케일 $\ell$ 인 RBF 커널을 사용합니다.
+: 필요한 정보 순으로 정렬한 훈련 목적 함수와 정확한 평균 및 최적 크리틱 아래에서 최소화되는 발산. 점질량 열은 $d \neq 0$ 인 $\delta_0$ 대 $\delta_d$ 에서의 값이며, $f(0)$ 과 $f'(\infty)$ 는 $0$ 에서의 $f(u)$ 극한과 무한대에서의 $f(u)/u$ 극한이고, MMD 항목은 길이 스케일 $\ell$ 인 RBF 커널을 사용합니다.
 
 <!--en:c72b02d4-->
 | 목적 함수가 요구하는 정보 | 목적 함수 | 대응 발산 | $d$ 만큼 떨어진 두 점질량 | 다루는 절 |
@@ -245,38 +245,38 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 ## 연습 문제
 
 <!--en:78cbd4ce-->
-1. **피셔 발산과 Stein 적률.** $\mathcal{N}(\mu, \sigma^2)$ 의 스코어가 $-(x - \mu)/\sigma^2$ 임을 떠올립시다.
+1. **피셔 발산과 Stein 적률**. $\mathcal{N}(\mu, \sigma^2)$ 의 스코어가 $-(x - \mu)/\sigma^2$ 임을 상기하십시오.
     1. $\mathcal{N}(\mu_1, \sigma_1^2)$ 과 $\mathcal{N}(\mu_2, \sigma_2^2)$ 사이의 피셔 발산(:eqref:`eq_mdl-fisher-div-def` 참조)을 닫힌 형태로 구하고, 분산이 같을 때 $(\mu_1 - \mu_2)^2 / (2\sigma^4)$ 으로 환원됨을 확인하십시오. 피셔 발산은 대칭입니까?
     1. $\mathcal{N}(0, 1)$ 에 대한 Stein 항등식(:eqref:`eq_mdl-stein-identity` 참조)을 $g(x) = x^k$ 에 적용해 점화식 $\mathbb{E}[X^{k+1}] = k\, \mathbb{E}[X^{k-1}]$ 을 유도하고 이를 써서 $\mathbb{E}[X^4]$ 와 $\mathbb{E}[X^6]$ 을 구하십시오. 항등식의 조건을 만족하는 임의의 밀도에서 $g(x) = 1$ 은 어떤 결과를 줍니까?
-    1. $\mathbb{R}$ 위의 분포 $P$ 가 모든 차수의 유한한 적률을 갖고 모든 다항식 $g$ 에 대해 $\mathbb{E}_P[g'(X) - X g(X)] = 0$ 을 만족한다고 합시다. 정규 분포가 적률들에 의해 유일하게 결정된다는 사실을 이용해 왜 $P = \mathcal{N}(0, 1)$ 이어야 하는지 설명하십시오. 이제 $P(X = 1) = P(X = -1) = \tfrac{1}{2}$ 이라 두고 차수가 최대 $2$ 인 모든 다항식 $g$ 에서는 항등식을 만족하지만 $g(x) = x^3$ 에서는 실패함을 보이십시오. 고정된 차수 이하의 다항식들 위에서만 Stein 항등식을 점검하는 적합도 검정에 대해 이 사실이 무엇을 시사합니까?
+    1. $\mathbb{R}$ 위의 분포 $P$ 가 모든 차수의 유한한 적률을 갖고 모든 다항식 $g$ 에 대해 $\mathbb{E}_P[g'(X) - X g(X)] = 0$ 을 만족한다고 가정하십시오. 정규 분포가 적률들에 의해 유일하게 결정된다는 사실을 이용해 왜 $P = \mathcal{N}(0, 1)$ 이어야 하는지 설명하십시오. 이제 $P(X = 1) = P(X = -1) = \tfrac{1}{2}$ 이라 두고 차수가 최대 $2$ 인 모든 다항식 $g$ 에서는 항등식을 만족하지만 $g(x) = x^3$ 에서는 실패함을 보이십시오. 고정된 차수 이하의 다항식들 위에서만 Stein 항등식을 점검하는 적합도 검정에 대해 이 사실이 무엇을 시사합니까?
    :exlabel:`ex_mdl-divergences-distances-fisher-stein`
 
 <!--en:e45da74f-->
-1. [code] **혼합 가중치에 대한 스코어 맹점.** ● $P_w = w\, \mathcal{N}(-m, 1) + (1 - w)\, \mathcal{N}(m, 1)$ 이라 합시다.
+1. [code] **혼합 가중치에 대한 스코어 맹점**. ● $P_w = w\, \mathcal{N}(-m, 1) + (1 - w)\, \mathcal{N}(m, 1)$ 이라 가정하십시오.
     1. 본문은 $m \in \{1, 3, 5\}$ 에 대해 $D_{\textrm{F}}(P_{0.7}\|P_{0.3})$ 과 $D_{\textrm{KL}}(P_{0.7}\|P_{0.3})$ 을 구했습니다. 이 계산을 $m \in \{1, \ldots, 6\}$ 으로 확장하십시오. KL 발산이 $0.4 \log\tfrac{7}{3} \approx 0.339$ 에 다가감을 보이고 $m^2$ 에 대해 $\log D_{\textrm{F}}$ 를 적합하여 피셔 발산의 감쇠율을 구하십시오.
     1. 성분 책임도로부터 스코어 공식 $s_w(x) = -x + m \tanh(m x - c_w)$ 를 유도하십시오. $s_{0.7}$ 과 $s_{0.3}$ 이 $x = 0$ 에서 $0.8\,m$ 만큼 가장 크게 다름을 보이고, 피셔 발산 적분에 $u = m x$ 를 치환해 큰 $m$ 에서 적분값이 가중치에만 의존하는 상수 $C$ 에 대해 $C\, m\, e^{-m^2/2}$ 처럼 스케일링됨을 보이십시오. 이를 (a)에서 적합한 감쇠율과 비교하고, 스코어 매칭이 학습하는 혼합 가중치에 대해 무엇을 시사하는지 설명하십시오 :cite:`Wenliang.Kanagawa.2020`.
     1. 두 혼합 분포의 표본에 독립적인 $\mathcal{N}(0, \sigma^2)$ 잡음을 더해 각 성분을 $\mathcal{N}(\pm m, 1 + \sigma^2)$ 으로 바꾸십시오. $m = 5$ 와 $\sigma \in \{0, 0.5, 1, 2\}$ 에서 (a)를 반복하십시오. 잡음 추가가 각 발산에 어떤 영향을 미칩니까? 큰 잡음은 혼합 가중치를 드러내지만 각 모드의 모양을 흐리게 만들고 작은 잡음은 그 반대입니다. 여러 잡음 수준에 걸쳐 스코어를 동시에 맞추는 모델은 왜 두 가지를 모두 복원할 수 있습니까 :cite:`song2019generative`?
-    1. 두 분포 모두에 독립적인 $\mathcal{N}(0, t)$ 잡음을 더한 뒤의 분포를 $P_t$ 와 $Q_t$ 라 합시다. 분산이 $\sigma^2$ 으로 같은(잡음에 의해 $\sigma^2 + t$ 로 커진) 두 가우스 분포에 대해 본문의 닫힌 형태 공식으로부터 $\frac{d}{dt} D_{\textrm{KL}}(P_t\|Q_t) = -D_{\textrm{F}}(P_t\|Q_t)$ 임을 확인하십시오. 이 항등식은 매끄러운 모든 밀도 쌍에 대해 성립합니다. $m = 5$ 와 $t \in \{1, 4, 9\}$ 에서 두 혼합 분포에 대해 유한 차분으로 이를 확인하고, $D_{\textrm{KL}}(P\|Q) = \int_0^\infty D_{\textrm{F}}(P_t\|Q_t)\, dt$ 를 연역하십시오. 어느 잡음 수준에서 피셔 발산이 가장 큽니까? 단일 잡음 수준에서의 스코어 매칭 대 모든 잡음 수준에 걸친 스코어 매칭에 대해 이 적분식이 무엇을 말해 줍니까 :cite:`Song.Durkan.Murray.ea.2021`?
+    1. 두 분포 모두에 독립적인 $\mathcal{N}(0, t)$ 잡음을 더한 뒤의 분포를 $P_t$ 와 $Q_t$ 라 가정하십시오. 분산이 $\sigma^2$ 으로 같은(잡음에 의해 $\sigma^2 + t$ 로 커진) 두 가우스 분포에 대해 본문의 닫힌 형태 공식으로부터 $\frac{d}{dt} D_{\textrm{KL}}(P_t\|Q_t) = -D_{\textrm{F}}(P_t\|Q_t)$ 임을 확인하십시오. 이 항등식은 매끄러운 모든 밀도 쌍에 대해 성립합니다. $m = 5$ 와 $t \in \{1, 4, 9\}$ 에서 두 혼합 분포에 대해 유한 차분으로 이를 확인하고, $D_{\textrm{KL}}(P\|Q) = \int_0^\infty D_{\textrm{F}}(P_t\|Q_t)\, dt$ 를 연역하십시오. 어느 잡음 수준에서 피셔 발산이 가장 큽니까? 단일 잡음 수준에서의 스코어 매칭 대 모든 잡음 수준에 걸친 스코어 매칭에 대해 이 적분식이 무엇을 말해 줍니까 :cite:`Song.Durkan.Murray.ea.2021`?
     1. 커널 Stein 불일치도 똑같은 맹점을 공유합니다. $\ell = 1$ 인 RBF 커널과 $m \in \{1, 3, 5\}$ 을 써서 격자 구적법으로 두 혼합 분포에 대한 :eqref:`eq_mdl-ksd-score-diff` 의 값을 계산하고 본문의 피셔 발산과 비교하십시오($m = 5$ 에서 대략 $10^{-11}$ 이 나와야 합니다). 본문의 `ksd2_population`에서 데이터 분포 $\mathcal{N}(0, 1)$ 을 $P_{0.7}$ 로 바꾸어 활용하십시오. 기여분을 내려면 쌍의 두 점이 모두 어디에 떨어져야 하며 그 영역의 폭은 $\ell$ 에 비해 얼마나 넓습니까? 이로부터 $\mathrm{KSD}^2$ 이 $e^{-m^2}$ 처럼 감쇠함을 연역하십시오. 더 작은 길이 스케일을 고르면 도움이 되겠습니까?
    :exlabel:`ex_mdl-divergences-distances-score-blindness`
 
 <!--en:55369b69-->
-1. **가우스 모델을 위한 스코어 매칭.** 데이터 분포 $P$ 가 평균 $a$ 와 분산 $v$ 를 갖고 모델로 $Q = \mathcal{N}(\mu, \sigma^2)$ 을 택하며, :eqref:`eq_mdl-score-matching-line` 에서 모델에 의존하는 부분을 $J = \mathbb{E}_P\big[\tfrac{1}{2} s_Q^2 + s_Q'\big]$ 이라 씁시다.
+1. **가우스 모델을 위한 스코어 매칭**. 데이터 분포 $P$ 가 평균 $a$ 와 분산 $v$ 를 갖고 모델로 $Q = \mathcal{N}(\mu, \sigma^2)$ 을 택하며, :eqref:`eq_mdl-score-matching-line` 에서 모델에 의존하는 부분을 $J = \mathbb{E}_P\big[\tfrac{1}{2} s_Q^2 + s_Q'\big]$ 이라 씁시다.
     1. $J = \big(v + (a - \mu)^2\big)/(2\sigma^4) - 1/\sigma^2$ 임을 보이고, $P$ 의 나머지 세부 모양과 무관하게 $\mu = a$, $\sigma^2 = v$ 에서 최소화됨을 확인하십시오. 이를 순방향 KL 발산을 최소화하는 가우스 분포(:numref:`sec_mdl-fwd-vs-rev-kl`)와 비교하십시오.
     1. 최소점에서 $J = -1/(2v)$ 이므로 $P$ 에서 최선의 가우스 근사로의 피셔 발산은 $\tfrac{1}{2}\big(\mathbb{E}_P[s_P^2] - 1/v\big)$ 입니다. $P$ 에 대한 Stein 항등식을 $g(x) = x - a$ 에 적용한 뒤 코시–슈바르츠 부등식을 써서 $\mathbb{E}_P[s_P^2] \geq 1/v$ 이며 등호는 $P$ 가 가우스 분포일 때 그리고 그때만 성립함을 증명하십시오. 주어진 분산을 갖는 밀도들 가운데 평균 제곱 스코어가 가장 작은 밀도는 무엇입니까?
-    1. 모델을 $\tilde{q}_{\boldsymbol{\theta}}(x) = \exp(\theta_1 x + \theta_2 x^2)$ 으로 재매개변수화합시다. $J$ 가 $\boldsymbol{\theta}$ 의 이차 함수여서 스코어 매칭이 데이터 적률들을 계수로 갖는 두 개의 선형 방정식을 푸는 일로 환원됨을 보이십시오. 임의의 지수족 모델 $\tilde{q}_{\boldsymbol{\theta}}(x) = \exp\big(\boldsymbol{\theta}^\top \boldsymbol{\phi}(x)\big)$ 에 대해서도 마찬가지임을 보이고, 최대 가능도라면 대신 무엇을 계산해야 하는지 답하십시오.
+    1. 모델을 $\tilde{q}_{\boldsymbol{\theta}}(x) = \exp(\theta_1 x + \theta_2 x^2)$ 으로 재매개변수화하십시오. $J$ 가 $\boldsymbol{\theta}$ 의 이차 함수여서 스코어 매칭이 데이터 적률들을 계수로 갖는 두 개의 선형 방정식을 푸는 일로 환원됨을 보이십시오. 임의의 지수족 모델 $\tilde{q}_{\boldsymbol{\theta}}(x) = \exp\big(\boldsymbol{\theta}^\top \boldsymbol{\phi}(x)\big)$ 에 대해서도 마찬가지임을 보이고, 최대 가능도라면 대신 무엇을 계산해야 하는지 답하십시오.
    :exlabel:`ex_mdl-scores-gaussian-score-matching`
 
 <!--en:cee36df1-->
-1. [code] **비정규화 사차 밀도.** $\theta > 0$ 에 대해 $\tilde{q}_\theta(x) = e^{-\theta x^4/4}$ 이라 합시다.
+1. [code] **비정규화 사차 밀도**. $\theta > 0$ 에 대해 $\tilde{q}_\theta(x) = e^{-\theta x^4/4}$ 이라 가정하십시오.
     1. 스코어를 구하십시오. 정규화 상수를 계산하지 않고 $g(x) = x$ 와 $g(x) = x^3$ 에 Stein 항등식을 적용하여 모델 아래에서 $\mathbb{E}[X^4] = 1/\theta$ 이고 $\mathbb{E}[X^6] = (3/\theta)\, \mathbb{E}[X^2]$ 임을 보이십시오. 다항식 $g$ 를 쓴 Stein 항등식만으로 $\mathbb{E}[X^2]$ 까지 결정할 수 있습니까?
     1. 본문에서는(윗줄이 표본 평균을 뜻할 때) 스코어 매칭 추정량 $\hat\theta = 3\, \overline{x^2} / \overline{x^6}$ 를 유도했습니다. 정규화 상수가 $Z(\theta) = \theta^{-1/4} Z(1)$ 처럼 스케일링됨을 보이고 최대 가능도가 $\hat\theta = 1 / \overline{x^4}$ 을 내놓음을 유도하십시오. (a)를 이용해 두 추정량이 데이터의 서로 다른 함수인데도 모델에서 뽑은 큰 표본 위에서는 둘 다 참 $\theta$ 로 수렴함을 논하십시오.
     1. $U$ 가 형상 모수 $\tfrac{1}{4}$, 스케일 모수 $1$ 인 감마 분포를 따르면 무작위 부호를 붙인 $(4U/\theta)^{1/4}$ 는 밀도 $\tilde{q}_\theta / Z(\theta)$ 를 갖습니다. $\theta = 1$ 에서 $1{,}000$ 개의 점을 뽑아 두 추정치를 모두 구하는 실험을 $2{,}000$ 번 반복하십시오. 어느 추정량의 표준 편차가 몇 배 더 작습니까? 스코어 매칭은 $Z$ 계산을 피하는 대가로 무엇을 내어주었습니까?
-    1. 이제(KSD 실험에서처럼) 데이터가 표준 정규 분포여서 어떤 사차 모델도 정확히 들어맞지 않는다고 합시다. 큰 표본 위에서 (b)의 두 추정량은 $3\, \mathbb{E}[X^2]/\mathbb{E}[X^6] = \tfrac{1}{5}$ 과 $1/\mathbb{E}[X^4] = \tfrac{1}{3}$ 으로 수렴합니다. 두 적합의 스코어에서 `ksd2_population`을 평가하고 이를 최소화하는 $\theta$ 도 찾으십시오. 세 기준이 서로 다른 세 사차 밀도를 골랐습니다. 왜 이것이 모순이 아니며, 어떤 조건 아래에서 세 기준이 모두 일치합니까?
+    1. 이제(KSD 실험에서처럼) 데이터가 표준 정규 분포여서 어떤 사차 모델도 정확히 들어맞지 않는다고 가정하십시오. 큰 표본 위에서 (b)의 두 추정량은 $3\, \mathbb{E}[X^2]/\mathbb{E}[X^6] = \tfrac{1}{5}$ 과 $1/\mathbb{E}[X^4] = \tfrac{1}{3}$ 으로 수렴합니다. 두 적합의 스코어에서 `ksd2_population`을 평가하고 이를 최소화하는 $\theta$ 도 찾으십시오. 세 기준이 서로 다른 세 사차 밀도를 골랐습니다. 왜 이것이 모순이 아니며, 어떤 조건 아래에서 세 기준이 모두 일치합니까?
    :exlabel:`ex_mdl-scores-unnormalized-quartic`
 
 <!--en:d2666521-->
-1. [code] **Stein 커널의 길이 스케일.** KSD 실험에서처럼 데이터를 $P = \mathcal{N}(0, 1)$ 이라 두고 길이 스케일 $\ell$ 인 RBF 커널을 사용합시다.
+1. [code] **Stein 커널의 길이 스케일**. KSD 실험에서처럼 데이터를 $P = \mathcal{N}(0, 1)$ 이라 두고 길이 스케일 $\ell$ 인 RBF 커널을 사용하십시오.
     1. 모델 $\mathcal{N}(\mu, 1)$ 에 대해 :eqref:`eq_mdl-ksd-score-diff` 에 따라 $\mathrm{KSD}^2 = \mu^2\, (1 + 2/\ell^2)^{-1/2}$ 임을 보이십시오. $\ell \to \infty$ 일 때 그 극한은 무엇입니까? 어떤 단일 검정 함수 $g$ 가 $\mathbb{E}_P[g' + g\, s_Q]$ 의 제곱으로 그와 똑같은 극한을 만들어 냅니까?
     1. 스코어가 $-x/4$ 인 모델 $\mathcal{N}(0, 4)$ 에 대해 $\mathrm{KSD}^2 = \tfrac{9}{16}\, \ell\, (\ell^2 + 2)^{-3/2}$ 임을 보이십시오(힌트: 독립 변수 $X + X'$ 와 $X - X'$ 로 $X X'$ 를 다시 쓰십시오). 이 값이 데이터의 표준 편차인 $\ell = 1$ 에서 최대가 되고 $\ell \to \infty$ 일 때 0으로 수렴함을 보인 뒤, (a)의 답을 이용해 이 극한을 설명하십시오.
     1. $\ell \in \{0.25, 1, 4, 16\}$ 에서 `ksd2_population`으로 두 공식을 확인하고, 스코어가 $-x^3$ 인 사차 모델에 대해서도 대응하는 네 값을 구하십시오. 왜 단일 길이 스케일 하나가 모든 잘못된 모델에 대해 동시에 최적일 수 없습니까?
@@ -295,13 +295,13 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 [동기: 비정규화 밀도]{.kicker}
 
 <!--en:a701fe7c-->
-**에너지 기반 모델**(EBM)은 정규화 적분 $Z(\boldsymbol{\theta}) = \int_{\mathbb{R}^n} e^{-E_{\boldsymbol{\theta}}(\mathbf{x})}\,d\mathbf{x}$ 를 써서 $q_{\boldsymbol{\theta}}(\mathbf{x}) = e^{-E_{\boldsymbol{\theta}}(\mathbf{x})} / Z(\boldsymbol{\theta})$ 를 정의합니다:
+**에너지 기반 모델**(EBM)은 정규화 적분 $Z(\boldsymbol{\theta}) = \int_{\mathbb{R}^n} e^{-E_{\boldsymbol{\theta}}(\mathbf{x})}\,d\mathbf{x}$ 를 써서 $q_{\boldsymbol{\theta}}(\mathbf{x}) = e^{-E_{\boldsymbol{\theta}}(\mathbf{x})} / Z(\boldsymbol{\theta})$ 를 정의한다:
 
 <!--en:f35d9090-->
-- **MLE와 GAN이 고전하는 이유:** MLE는 계산 불가능한 $\nabla_{\boldsymbol{\theta}}\log Z(\boldsymbol{\theta})$ 가 필요하고, GAN/MMD/$W_1$ 은 $Q_{\boldsymbol{\theta}}$ 에서 뽑는 값비싼 랑주뱅 MCMC 표본이 필요합니다.
+- **MLE와 GAN이 고전하는 이유**: MLE는 계산 불가능한 $\nabla_{\boldsymbol{\theta}}\log Z(\boldsymbol{\theta})$ 가 필요하고, GAN/MMD/$W_1$ 은 $Q_{\boldsymbol{\theta}}$ 에서 뽑는 값비싼 랑주뱅 MCMC 표본이 필요하다.
 
 <!--en:dbba3c92-->
-- **스코어 탈출구:** 입력 $\mathbf{x}$ 에 대해 미분하면 역전파 한 번으로 $\log Z(\boldsymbol{\theta})$ 가 사라집니다.
+- **스코어 탈출구**: 입력 $\mathbf{x}$ 에 대해 미분하면 역전파 한 번으로 $\log Z(\boldsymbol{\theta})$ 가 사라진다.
 
 <!--en:23e30755-->
 ::: {.slide title="정규화 상수 Z를 제거하는 스코어 함수"}
@@ -310,17 +310,17 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 [로그 밀도 그레이디언트]{.kicker}
 
 <!--en:e6efab76-->
-모든 점 $\mathbf{x} \in \mathbb{R}^n$ 에서 **(Stein) 스코어**는 로그 밀도가 가장 가파르게 증가하는 방향을 가리킵니다:
+모든 점 $\mathbf{x} \in \mathbb{R}^n$ 에서 **(Stein) 스코어**는 로그 밀도가 가장 가파르게 증가하는 방향을 가리킨다:
 
 <!--en:a8626570-->
-- **정의 및 $Z$-불변성:** $\nabla_{\mathbf{x}} \log Z = \mathbf{0}$ 이므로:
+- **정의 및 $Z$-불변성**: $\nabla_{\mathbf{x}} \log Z = \mathbf{0}$ 이므로:
   $$s_Q(\mathbf{x}) = \nabla_{\mathbf{x}} \log q(\mathbf{x}) = -\nabla_{\mathbf{x}} E(\mathbf{x})$$
 
 <!--en:7c9c5adf-->
-- **가우스 복원 용수철:** $\mathcal{N}(\mu, \sigma^2)$ 에서 $s(x) = -\frac{x - \mu}{\sigma^2}$ 은 강성 $1/\sigma^2$ 으로 $x$ 를 $\mu$ 쪽으로 당깁니다.
+- **가우스 복원 용수철**: $\mathcal{N}(\mu, \sigma^2)$ 에서 $s(x) = -\frac{x - \mu}{\sigma^2}$ 은 강성 $1/\sigma^2$ 으로 $x$ 를 $\mu$ 쪽으로 당긴다.
 
 <!--en:7a8125e4-->
-- **혼합 분포 제어권 교대:** $p(x) = \sum_k w_k p_k(x)$ 에서 연쇄 법칙은 사후 책임도 $r_k(x) = \frac{w_k p_k(x)}{p(x)}$ 로 각 성분의 스코어를 가중합니다:
+- **혼합 분포 제어권 교대**: $p(x) = \sum_k w_k p_k(x)$ 에서 연쇄 법칙은 사후 책임도 $r_k(x) = \frac{w_k p_k(x)}{p(x)}$ 를 가중치로 삼아 각 성분의 스코어를 결합한다:
   $$s(x) = \sum_k r_k(x)\,s_k(x)$$
 
 <!--en:bbcc9bcd-->
@@ -330,7 +330,7 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 [로그 공간 책임도 가중]{.kicker}
 
 <!--en:1a7ce87f-->
-최대 로그 성분 $c_{\max}(x)$ 를 빼 주면 꼬리 구간에서 혼합 로그 밀도와 스코어가 언더플로되는 현상을 막을 수 있습니다:
+최대 로그 성분 $c_{\max}(x)$ 를 빼 주면 꼬리 구간에서 혼합 로그 밀도와 스코어가 언더플로되는 현상을 막을 수 있다:
 
 <!--en:c996815c-->
 ::: {.slide title="스코어 벡터장을 비교하는 피셔 발산"}
@@ -339,16 +339,16 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 [평균 제곱 스코어 불일치]{.kicker}
 
 <!--en:cf26f38e-->
-**피셔 발산**은 데이터 분포 $P$ 아래에서 데이터 스코어 $s_P(\mathbf{x})$ 와 모델 스코어 $s_Q(\mathbf{x})$ 사이의 기대 제곱 유클리드 거리를 측정합니다:
+**피셔 발산**은 데이터 분포 $P$ 아래에서 데이터 스코어 $s_P(\mathbf{x})$ 와 모델 스코어 $s_Q(\mathbf{x})$ 사이의 기대 제곱 유클리드 거리를 측정한다:
 
 <!--en:a7ebf69b-->
-- **연결 지지집합 위의 식별성:** 자명하게 $D_{\textrm{F}}(P \| Q) \ge 0$ 입니다. **연결** 영역 위에서 $p$ 와 $q$ 가 엄격히 양수이고 매끄러우면 $s_P = s_Q$ $\implies$ $\nabla(\log p - \log q) = \mathbf{0}$ $\implies$ $p(\mathbf{x}) = c\,q(\mathbf{x})$ 이고 $\int p = \int q = 1$ 로부터 $c = 1$ ($P = Q$)이 강제됩니다.
+- **연결 지지집합 위의 식별성**: 자명하게 $D_{\textrm{F}}(P \| Q) \ge 0$ 이다. **연결** 영역 위에서 $p$ 와 $q$ 가 엄격히 양수이고 매끄러우면 $s_P = s_Q$ $\implies$ $\nabla(\log p - \log q) = \mathbf{0}$ $\implies$ $p(\mathbf{x}) = c\,q(\mathbf{x})$ 이고 $\int p = \int q = 1$ 로부터 $c = 1$ ($P = Q$)이 강제된다.
 
 <!--en:bcc4d779-->
-- **좌표 스케일 의존성 ($1/x^2$ 단위 대 무차원 내트):**
+- **좌표 스케일 의존성 ($1/x^2$ 단위 대 무차원 내트)**:
   $\Delta = |\mu_1 - \mu_2|$ 만큼 떨어진 두 가우스 분포 $\mathcal{N}(\mu_1, \sigma^2)$ 과 $\mathcal{N}(\mu_2, \sigma^2)$ 에서 스코어 차이는 항등적으로 $\Delta/\sigma^2$ 이므로:
   $$D_{\textrm{F}}(P \| Q) = \frac{\Delta^2}{2\sigma^4} \qquad \text{whereas} \qquad D_{\textrm{KL}}(P \| Q) = \frac{\Delta^2}{2\sigma^2}$$
-  좌표 스케일을 두 배로 늘리면($x \mapsto 2x$) $D_{\textrm{KL}}$ 은 불변이지만 $D_{\textrm{F}}$ 는 $4$ 로 나누어집니다.
+  좌표 스케일을 두 배로 늘리면($x \mapsto 2x$) $D_{\textrm{KL}}$ 은 불변이지만 $D_{\textrm{F}}$ 는 $4$ 로 나누어진다.
 
 <!--en:5f8a096b-->
 ::: {.slide title="스코어 비교의 모드 가중치 맹점"}
@@ -357,13 +357,13 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 [연결 지지집합이 중요한 이유]{.kicker}
 
 <!--en:64837436-->
-간격 $m = 5$ 인 $P_w = w\,\mathcal{N}(-m, 1) + (1 - w)\,\mathcal{N}(m, 1)$ 에서 $P_{0.7}$ 과 $P_{0.3}$ 을 비교해 봅시다:
+간격 $m = 5$ 인 $P_w = w\,\mathcal{N}(-m, 1) + (1 - w)\,\mathcal{N}(m, 1)$ 에서 $P_{0.7}$ 과 $P_{0.3}$ 을 비교해 보자:
 
 <!--en:0fc406f6-->
-- **두 모드 내부에서는 동일:** $x \approx \pm m$ 근처에서는 $w = 0.7$ 과 $w = 0.3$ 모두 $\tanh(\pm m^2 - c_w) \approx \pm 1$ 이어서 $s_{0.7}(x) \approx s_{0.3}(x) \approx -(x \mp m)$ 입니다.
+- **두 모드 내부에서는 동일**: $x \approx \pm m$ 근처에서는 $w = 0.7$ 과 $w = 0.3$ 모두 $\tanh(\pm m^2 - c_w) \approx \pm 1$ 이어서 $s_{0.7}(x) \approx s_{0.3}(x) \approx -(x \mp m)$ 이다.
 
 <!--en:b42f2d68-->
-- **텅 빈 골짜기에 숨은 불일치:** $x \approx 0$ 에서 $p(0) \approx 1.5 \times 10^{-6}$ 이므로 $D_{\textrm{F}}(P_{0.7} \| P_{0.3}) \approx 4 \times 10^{-6} \approx 0$ 으로 붕괴합니다.
+- **텅 빈 골짜기에 숨은 불일치**: $x \approx 0$ 에서 $p(0) \approx 1.5 \times 10^{-6}$ 이므로 $D_{\textrm{F}}(P_{0.7} \| P_{0.3}) \approx 4 \times 10^{-6} \approx 0$ 으로 붕괴한다.
 
 <!--en:d18390ab-->
 ::: {.slide title="피셔 발산의 지수적 붕괴 측정"}
@@ -372,7 +372,7 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 [수치 구적법 시연]{.kicker}
 
 <!--en:49dbf667-->
-모드 간격 $m$ 이 $1$ 에서 $5$ 로 커질 때 $D_{\textrm{KL}}(P_{0.7} \| P_{0.3})$ 은 이산 가중치 발산 $0.7\ln\frac{7}{3} + 0.3\ln\frac{3}{7} = 0.339\text{ nats}$ 로 수렴하는 반면 $D_{\textrm{F}}(P_{0.7} \| P_{0.3})$ 은 네 자릿수 이상($\sim e^{-m^2/2}$) 무너집니다:
+모드 간격 $m$ 이 $1$ 에서 $5$ 로 커질 때 $D_{\textrm{KL}}(P_{0.7} \| P_{0.3})$ 은 이산 가중치 발산 $0.7\ln\frac{7}{3} + 0.3\ln\frac{3}{7} = 0.339\text{ nats}$ 로 수렴하는 반면 $D_{\textrm{F}}(P_{0.7} \| P_{0.3})$ 은 네 자릿수 이상($\sim e^{-m^2/2}$) 무너진다:
 
 <!--en:22456f9d-->
 ::: {.slide title="다중 스케일 잡음이 모드 가중치 맹점을 고치는 원리"}
@@ -381,13 +381,13 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 [확산 모델이 데이터를 교란하는 이유]{.kicker}
 
 <!--en:f3525c67-->
-- **깨끗한 혼합 ($\sigma_{\textrm{noise}} = 0$):** $\pm 5$ 에 놓인 모드들이 $10\sigma$ 떨어져 있고 골짜기 밀도가 $p(0) = 1.5 \times 10^{-6}$ 이어서 $D_{\textrm{F}}$ 가 혼합 가중치 $w$ 를 보지 못합니다.
+- **깨끗한 혼합 ($\sigma_{\textrm{noise}} = 0$)**: $\pm 5$ 에 놓인 모드들이 $10\sigma$ 떨어져 있고 골짜기 밀도가 $p(0) = 1.5 \times 10^{-6}$ 이어서 $D_{\textrm{F}}$ 가 혼합 가중치 $w$ 를 보지 못한다.
 
 <!--en:18bb4b1b-->
-- **잡음 섞인 혼합 ($\sigma_{\textrm{noise}} = 2$):** $\mathcal{N}(0, 2^2)$ 과 합성곱하면 분산이 $\sigma_{\textrm{tot}}^2 = 5$($4.47\sigma$ 간격)로 넓어지고 골짜기 밀도가 $10{,}000\times$ 커진 $1.5 \times 10^{-2}$ 이 됩니다.
+- **잡음 섞인 혼합 ($\sigma_{\textrm{noise}} = 2$)**: $\mathcal{N}(0, 2^2)$ 과 합성곱하면 분산이 $\sigma_{\textrm{tot}}^2 = 5$($4.47\sigma$ 간격)로 넓어지고 골짜기 밀도가 $10{,}000\times$ 커진 $1.5 \times 10^{-2}$ 이 된다.
 
 <!--en:13b3a340-->
-- **다중 스케일 확산 레시피 (Song & Ermon, 2019):** 큰 잡음은 골짜기를 이어 전역 모드 가중치를 학습하고, 작은 잡음은 국소 형상을 정밀하게 복원합니다.
+- **다중 스케일 확산 레시피(Song & Ermon, 2019)**: 큰 잡음은 골짜기를 이어 전역 모드 가중치를 학습하고, 작은 잡음은 국소 형상을 정밀하게 복원한다.
 
 <!--en:d6c0ce53-->
 ::: {.slide title="피셔 발산 전개: 미지의 데이터 스코어"}
@@ -396,17 +396,17 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 [표본 추정의 장애물]{.kicker}
 
 <!--en:1a5cf760-->
-단일 연결 모드 위에서조차 데이터 $P$ 를 유한 표본 $\{x_i\}_{i=1}^N$ 으로만 관측하고 데이터 스코어 $s_P(x)$ 의 공식을 모를 때 어떻게 $D_{\textrm{F}}(P \| Q)$ 를 최소화할 수 있을까요?
+단일 연결 모드 위에서조차 데이터 $P$ 를 유한 표본 $\{x_i\}_{i=1}^N$ 으로만 관측하고 데이터 스코어 $s_P(x)$ 의 공식을 모를 때 어떻게 $D_{\textrm{F}}(P \| Q)$ 를 최소화할 수 있을까?
 
 <!--en:82924265-->
-- **1차원에서 제곱 스코어 차이 전개:**
+- **1차원에서 제곱 스코어 차이 전개**:
   $$D_{\textrm{F}}(P \| Q) = \underbrace{\frac{1}{2}\mathbb{E}_{x \sim P}\big[s_P(x)^2\big]}_{\text{constant independent of } Q} - \underbrace{\mathbb{E}_{x \sim P}\big[s_P(x)\,s_Q(x)\big]}_{\text{cross term containing unknown } s_P} + \underbrace{\frac{1}{2}\mathbb{E}_{x \sim P}\big[s_Q(x)^2\big]}_{\text{direct data average of model score}}$$
 
 <!--en:5ee889cd-->
-- **장애물 분리:** 오직 가운데 교차항 $-\mathbb{E}_P[s_P(x)s_Q(x)]$ 만이 미지의 데이터 기울기 $s_P(x) = p'(x)/p(x)$ 와 모델 $Q$ 를 동시에 포함합니다.
+- **장애물 분리**: 오직 가운데 교차항 $-\mathbb{E}_P[s_P(x)s_Q(x)]$ 만이 미지의 데이터 기울기 $s_P(x) = p'(x)/p(x)$ 와 모델 $Q$ 를 동시에 포함한다.
 
 <!--en:551a115c-->
-- **핵심 통찰:** $p(x) s_P(x) = p'(x)$ 이므로 교차항은 적분 $-\int p'(x) s_Q(x)\,dx$ 가 되어 부분적분을 부릅니다.
+- **핵심 통찰**: $p(x) s_P(x) = p'(x)$ 이므로 교차항은 적분 $-\int p'(x) s_Q(x)\,dx$ 가 되어 부분적분을 부른다.
 
 <!--en:f9825b70-->
 ::: {.slide title="Stein 항등식: 밀도 위의 부분적분"}
@@ -418,10 +418,10 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 임의의 매끄러운 밀도 $p(x) > 0$ 과 $\pm\infty$ 에서 $g(x)p(x) \to 0$ 인 검정 함수 $g(x)$ 에 대해:
 
 <!--en:7d133490-->
-- **한 줄 부분적분 증명:** $p'(x) = p(x)s_p(x)$ 이므로 $\int g'(x)p(x)\,dx = [gp]_{-\infty}^\infty - \int g(x)p'(x)\,dx = -\mathbb{E}_p[g(x)s_p(x)]$ 입니다.
+- **한 줄 부분적분 증명**: $p'(x) = p(x)s_p(x)$ 이므로 $\int g'(x)p(x)\,dx = [gp]_{-\infty}^\infty - \int g(x)p'(x)\,dx = -\mathbb{E}_p[g(x)s_p(x)]$ 이다.
 
 <!--en:394d3a32-->
-- **가우스 Stein 보조정리 ($s_p(x) = -x$):** $X \sim \mathcal{N}(0, 1)$ 일 때 $\mathbb{E}[g'(X)] = \mathbb{E}[Xg(X)]$.
+- **가우스 Stein 보조정리 ($s_p(x) = -x$)**: $X \sim \mathcal{N}(0, 1)$ 일 때 $\mathbb{E}[g'(X)] = \mathbb{E}[Xg(X)]$.
 
 <!--en:61707000-->
 ::: {.slide title="Stein 항등식을 통한 Hyvärinen 스코어 매칭"}
@@ -430,13 +430,13 @@ KSD를 $\mathbb{R}^n$ 으로 확장할 때는 표기만 바뀝니다. $g$ 는 �
 [비정규화 모델 학습]{.kicker}
 
 <!--en:eb6f7edd-->
-Stein 항등식에 $g(x) = s_Q(x)$ 를 대입하면 미지의 교차항 $-\mathbb{E}_P[s_P s_Q]$ 가 $+\mathbb{E}_P[s_Q'(x)]$ 로 치환됩니다:
+Stein 항등식에 $g(x) = s_Q(x)$ 를 대입하면 미지의 교차항 $-\mathbb{E}_P[s_P s_Q]$ 가 $+\mathbb{E}_P[s_Q'(x)]$ 로 치환된다:
 
 <!--en:c559df1f-->
-- **$Z$ 도 $s_P$ 도 불필요:** $J(Q) = D_{\textrm{F}}(P \| Q) - \tfrac12\mathbb{E}_P\|s_P\|^2$ 을 최소화하면 데이터 표본 위에서 직접 비정규화 모델을 학습할 수 있습니다.
+- **$Z$ 도 $s_P$ 도 불필요**: $J(Q) = D_{\textrm{F}}(P \| Q) - \tfrac12\mathbb{E}_P\|s_P\|^2$ 을 최소화하면 데이터 표본 위에서 직접 비정규화 모델을 학습할 수 있다.
 
 <!--en:e80e6cab-->
-- **두 항의 기하학:** $\tfrac12\|s_Q\|^2$ 은 데이터 점에서 기울기를 $\mathbf{0}$ 으로 끌어당기고, $\textrm{tr}(\nabla s_Q) < 0$ 은 로그 밀도를 아래로 구부려 봉우리를 만듭니다.
+- **두 항의 기하학**: $\tfrac12\|s_Q\|^2$ 은 데이터 점에서 기울기를 $\mathbf{0}$ 으로 끌어당기고, $\textrm{tr}(\nabla s_Q) < 0$ 은 로그 밀도를 아래로 구부려 봉우리를 만든다.
 
 <!--en:9b5709f3-->
 ::: {.slide title="풀이 예제: 비정규화 사차 밀도 적합"}
@@ -445,19 +445,19 @@ Stein 항등식에 $g(x) = s_Q(x)$ 를 대입하면 미지의 교차항 $-\mathb
 [닫힌 형태 스코어 매칭]{.kicker}
 
 <!--en:c8c3ab2e-->
-$Z(\theta) = \int_{-\infty}^\infty e^{-\theta x^4/4}\,dx$ 를 단 한 번도 계산하지 않고 데이터 $x_1, \ldots, x_N$ 에 비정규화 사차 밀도 $\tilde{q}_\theta(x) = e^{-\theta x^4/4}$ ($\theta > 0$)를 적합해 봅시다:
+$Z(\theta) = \int_{-\infty}^\infty e^{-\theta x^4/4}\,dx$ 를 단 한 번도 계산하지 않고 데이터 $x_1, \ldots, x_N$ 에 비정규화 사차 밀도 $\tilde{q}_\theta(x) = e^{-\theta x^4/4}$ ($\theta > 0$)를 적합해 보자:
 
 <!--en:5e4bb706-->
-- **1단계 (모델 스코어와 도함수 계산):**
+- **1단계 (모델 스코어와 도함수 계산)**:
   $$s_Q(x) = \frac{d}{dx}\!\left(-\frac{\theta x^4}{4}\right) = -\theta x^3, \qquad s_Q'(x) = -3\theta x^2$$
 
 <!--en:3e5a4f59-->
-- **2단계 (경험적 스코어 매칭 목적 함수 구성):** $\overline{f(x)} = \frac{1}{N}\sum_{i=1}^N f(x_i)$ 라 쓰면:
+- **2단계 (경험적 스코어 매칭 목적 함수 구성)**: $\overline{f(x)} = \frac{1}{N}\sum_{i=1}^N f(x_i)$ 라 쓰면:
   $$\hat{J}(\theta) = \overline{\frac{1}{2}s_Q(x)^2 + s_Q'(x)} = \frac{1}{2}\theta^2\,\overline{x^6} - 3\theta\,\overline{x^2}$$
 
 <!--en:abdc70bd-->
-- **3단계 ($\theta$ 에 대한 이차식 풀이):** $\hat{J}'(\theta) = \theta\,\overline{x^6} - 3\overline{x^2} = 0$ 으로 놓으면 두 경험적 적률만으로 닫힌 형태 추정량 $\hat{\theta}_{\textrm{SM}} = \frac{3\overline{x^2}}{\overline{x^6}}$ 를 얻습니다.
-  *(주의: $\mathbb{R}^n$ 에서 $\textrm{tr}(\nabla_{\mathbf{x}} s_Q(\mathbf{x})) = \sum_{i=1}^n \partial_{x_i} s_{Q,i}(\mathbf{x})$ 를 구하려면 역전파가 $n$ 번 필요하며, 이는 §{num:chap_diffusion}장과 §{sec_mdl-score-matching-diffusion-flow}의 슬라이스 및 디노이징 스코어 매칭으로 이어집니다.)*
+- **3단계 ($\theta$ 에 대한 이차식 풀이)**: $\hat{J}'(\theta) = \theta\,\overline{x^6} - 3\overline{x^2} = 0$ 으로 놓으면 두 경험적 적률만으로 닫힌 형태 추정량 $\hat{\theta}_{\textrm{SM}} = \frac{3\overline{x^2}}{\overline{x^6}}$ 를 얻는다.
+  *(주의: $\mathbb{R}^n$ 에서 $\textrm{tr}(\nabla_{\mathbf{x}} s_Q(\mathbf{x})) = \sum_{i=1}^n \partial_{x_i} s_{Q,i}(\mathbf{x})$ 를 구하려면 역전파가 $n$ 번 필요하며, 이는 §{num:chap_diffusion}장과 §{sec_mdl-score-matching-diffusion-flow}의 슬라이스 및 디노이징 스코어 매칭으로 이어진다.)*
 
 <!--en:9ff97ebe-->
 ::: {.slide title="적합도 진단 도구로서의 Stein 연산자"}
@@ -466,15 +466,15 @@ $Z(\theta) = \int_{-\infty}^\infty e^{-\theta x^4/4}\,dx$ 를 단 한 번도 계
 [스코어에 맞서 표본 검정하기]{.kicker}
 
 <!--en:5aa9da10-->
-역할을 바꾸어 데이터 $P$ 대신 *모델* $Q$ 에 Stein 항등식을 적용하면 어떨까요? 모델 $Q$ 의 선형 **Stein 연산자** $\mathcal{A}_Q$ 를 정의합시다:
+역할을 바꾸어 데이터 $P$ 대신 *모델* $Q$ 에 Stein 항등식을 적용하면 어떨까? 모델 $Q$ 의 선형 **Stein 연산자** $\mathcal{A}_Q$ 를 정의하자:
 
 <!--en:a7e7c2ac-->
-- **$Z$ 나 모델 표본 없는 적합도 검정:** 데이터 표본 $x_1, \ldots, x_N \sim P$ 가 주어졌을 때 경험적 평균 $\frac{1}{N}\sum_{i=1}^N (\mathcal{A}_Q g)(x_i)$ 가 $0$ 에서 유의미하게 벗어나면 $s_Q(x_i)$ 만으로 $P = Q$ 를 기각할 수 있습니다.
+- **$Z$ 나 모델 표본 없는 적합도 검정**: 데이터 표본 $x_1, \ldots, x_N \sim P$ 가 주어졌을 때 경험적 평균 $\frac{1}{N}\sum_{i=1}^N (\mathcal{A}_Q g)(x_i)$ 가 $0$ 에서 유의미하게 벗어나면 $s_Q(x_i)$ 만으로 $P = Q$ 를 기각할 수 있다.
 
 <!--en:88cc5aac-->
-- **$\mathbb{E}_P[\mathcal{A}_Q g]$ 가 실제로 재는 양:** $P$ 역시 자신의 Stein 항등식 $\mathbb{E}_P[g'(x)] = -\mathbb{E}_P[s_P(x)g(x)]$ 를 만족하므로 $\mathbb{E}_P[g' + s_Q g]$ 에 대입하면:
+- **$\mathbb{E}_P[\mathcal{A}_Q g]$ 가 실제로 재는 양**: $P$ 역시 자신의 Stein 항등식 $\mathbb{E}_P[g'(x)] = -\mathbb{E}_P[s_P(x)g(x)]$ 를 만족하므로 $\mathbb{E}_P[g' + s_Q g]$ 에 대입하면:
   $$\mathbb{E}_{x \sim P}\big[(\mathcal{A}_Q g)(x)\big] = \mathbb{E}_{x \sim P}\Big[\big(s_Q(x) - s_P(x)\big)\,g(x)\Big]$$
-  각 검정 함수 $g(x)$ 는 스코어 차이 $s_Q - s_P$ 의 $g$ 방향 사영을 탐색합니다.
+  각 검정 함수 $g(x)$ 는 스코어 차이 $s_Q - s_P$ 의 $g$ 방향 사영을 탐색한다.
 
 <!--en:19ba9dc6-->
 ::: {.slide title="코드로 확인하는 평행이동 및 분산 확장 표본 검정"}
@@ -483,10 +483,10 @@ $Z(\theta) = \int_{-\infty}^\infty e^{-\theta x^4/4}\,dx$ 를 단 한 번도 계
 [단일 검정 함수의 맹점]{.kicker}
 
 <!--en:7cfa90f2-->
-$\mathcal{N}(0, 1)$, $\mathcal{N}(0.5, 1)$, $\mathcal{N}(0, 4)$ 에서 뽑은 $200{,}000$ 개 추출에 대해 $Q = \mathcal{N}(0, 1)$($s_Q(x) = -x$, 따라서 $(\mathcal{A}_Q g)(x) = g'(x) - x g(x)$)을 검정하면 왜 단일 검정 함수 $g$ 하나로는 부족한지 드러납니다:
+$\mathcal{N}(0, 1)$, $\mathcal{N}(0.5, 1)$, $\mathcal{N}(0, 4)$ 에서 뽑은 $200{,}000$ 개 추출에 대해 $Q = \mathcal{N}(0, 1)$($s_Q(x) = -x$, 따라서 $(\mathcal{A}_Q g)(x) = g'(x) - x g(x)$)을 검정하면 왜 단일 검정 함수 $g$ 하나로는 부족한지 드러난다:
 
 <!--en:e13f39a5-->
-- $P = \mathcal{N}(0, 4)$ 는 기함수 스코어 차이 $s_Q(x) - s_P(x) = -x - (-x/4) = -\tfrac34 x$ 를 가지므로 우함수 $g(x) = 1$ 은 적분이 $0$ 이 되어 $4\times$ 분산 오차를 통째로 놓칩니다.
+- $P = \mathcal{N}(0, 4)$ 는 기함수 스코어 차이 $s_Q(x) - s_P(x) = -x - (-x/4) = -\tfrac34 x$ 를 가지므로 우함수 $g(x) = 1$ 은 적분이 $0$ 이 되어 $4\times$ 분산 오차를 통째로 놓친다.
 
 <!--en:ecb8b7ed-->
 ::: {.slide title="커널 Stein 불일치(KSD)와 Stein 커널"}
@@ -495,10 +495,10 @@ $\mathcal{N}(0, 1)$, $\mathcal{N}(0.5, 1)$, $\mathcal{N}(0, 4)$ 에서 뽑은 $2
 [RKHS 공 위에서의 상한]{.kicker}
 
 <!--en:a525b465-->
-RKHS 단위 공 $\|\mathbf{w}\|_2 \le 1$ 위에서 $\mathbb{E}_P[(\mathcal{A}_Q g)(x)]$ 를 최대화하면 **커널 Stein 불일치**를 얻습니다:
+RKHS 단위 공 $\|\mathbf{w}\|_2 \le 1$ 위에서 $\mathbb{E}_P[(\mathcal{A}_Q g)(x)]$ 를 최대화하면 **커널 Stein 불일치**를 얻는다:
 
 <!--en:33c1e85d-->
-- **Stein 커널 $k_Q(x, x')$:** 모델 스코어 $s_Q(x)$ 와 $k(x, x')$ 의 도함수들만 사용하여 $Z$ 나 $Q$ 표본 추출 없이 데이터 표본만으로 적합도를 검정합니다.
+- **Stein 커널 $k_Q(x, x')$**: 모델 스코어 $s_Q(x)$ 와 $k(x, x')$ 의 도함수들만 사용하여 $Z$ 나 $Q$ 표본 추출 없이 데이터 표본만으로 적합도를 검정한다.
 
 <!--en:db4ef684-->
 ::: {.slide title="코드로 평가하는 불편 KSD U-통계량"}
@@ -507,7 +507,7 @@ RKHS 단위 공 $\|\mathbf{w}\|_2 \le 1$ 위에서 $\mathbb{E}_P[(\mathcal{A}_Q 
 [Q 표본 추출 없는 적합도 검정]{.kicker}
 
 <!--en:445d24dd-->
-$P = \mathcal{N}(0, 1)$ 에서 뽑은 $N = 2{,}000$ 개 데이터 점의 단일 표본만으로 비대각 U-통계량 $\widehat{\mathrm{KSD}}^2 = \frac{1}{N(N-1)}\sum_{i \neq j} k_Q(x_i, x_j)$ 는 오직 스코어 $s_Q$ 만 써서 참 모델을 평행이동 모델 및 사차 모델과 깔끔하게 분리합니다:
+$P = \mathcal{N}(0, 1)$ 에서 뽑은 $N = 2{,}000$ 개 데이터 점의 단일 표본만으로 비대각 U-통계량 $\widehat{\mathrm{KSD}}^2 = \frac{1}{N(N-1)}\sum_{i \neq j} k_Q(x_i, x_j)$ 는 오직 스코어 $s_Q$ 만 써서 참 모델을 평행이동 모델 및 사차 모델과 깔끔하게 분리한다:
 
 <!--en:ecd99da2-->
 ::: {.slide title="분포 비교 가족의 분류 체계"}
@@ -516,19 +516,19 @@ $P = \mathcal{N}(0, 1)$ 에서 뽑은 $N = 2{,}000$ 개 데이터 점의 단일 
 [밀도비, 검정 함수, 수송, 스코어]{.kicker}
 
 <!--en:600f94af-->
-§§{sec_mdl-divergences-distances}–§{num:sec_mdl-scores}에 걸쳐 네 가지 분포 비교 가족을 구축했습니다:
+§§{sec_mdl-divergences-distances}–§{num:sec_mdl-scores}에 걸쳐 네 가지 분포 비교 가족을 구축했다:
 
 <!--en:d02e6750-->
-- **$f$-발산 ($\mathbb{E}_Q[f(p/q)]$):** KL, 역방향 KL, $\chi^2$, 헬링거, JS, TV. 스케일 불변이지만 서로소 지지집합에서 얼어붙습니다.
+- **$f$-발산 ($\mathbb{E}_Q[f(p/q)]$)**: KL, 역방향 KL, $\chi^2$, 헬링거, JS, TV. 스케일 불변이지만 서로소 지지집합에서 얼어붙는다.
 
 <!--en:d78fcfd3-->
-- **적분 확률 거리 ($\sup_{g \in \mathcal{G}}(\mathbb{E}_P g - \mathbb{E}_Q g)$):** TV($|g| \le 1/2$), MMD(RKHS 공), $W_1$($\textrm{Lip}_1$). 표본으로부터 직접 추정 가능합니다.
+- **적분 확률 거리 ($\sup_{g \in \mathcal{G}}(\mathbb{E}_P g - \mathbb{E}_Q g)$)**: TV($|g| \le 1/2$), MMD(RKHS 공), $W_1$($\textrm{Lip}_1$). 표본으로부터 직접 추정 가능하다.
 
 <!--en:fa74d0b8-->
-- **최적 수송 ($\inf_\gamma \mathbb{E}_\gamma[c(x, y)]$):** $W_1$, $W_2$(FID), Sinkhorn. 모든 거리에서 공간 기하학을 반영합니다.
+- **최적 수송 ($\inf_\gamma \mathbb{E}_\gamma[c(x, y)]$)**: $W_1$, $W_2$(FID), Sinkhorn. 모든 거리에서 공간 기하학을 반영한다.
 
 <!--en:d214fa49-->
-- **스코어 기반 ($D_{\textrm{F}}, \mathrm{KSD}$):** 정규화 상수 $Z$ 없이 $\nabla_{\mathbf{x}} \log q$ 를 비교하지만 먼 모드 가중치에 눈이 멉니다.
+- **스코어 기반 ($D_{\textrm{F}}, \mathrm{KSD}$)**: 정규화 상수 $Z$ 없이 $\nabla_{\mathbf{x}} \log q$ 를 비교하지만 먼 모드 가중치에 눈이 먼다.
 
 <!--en:6b738290-->
 ::: {.slide title="종합 의사결정 가이드: 훈련 손실 고르기"}
@@ -537,13 +537,13 @@ $P = \mathcal{N}(0, 1)$ 에서 뽑은 $N = 2{,}000$ 개 데이터 점의 단일 
 [모델 역량에 맞는 목적 함수 매칭]{.kicker}
 
 <!--en:458d902f-->
-- **명시적 정규화 밀도 $q_{\boldsymbol{\theta}} > 0$:** 최대 가능도가 **순방향 KL**을 최소화합니다(모드 포괄).
+- **명시적 정규화 밀도 $q_{\boldsymbol{\theta}} > 0$**: 최대 가능도가 **순방향 KL**을 최소화한다(모드 포괄).
 
 <!--en:059e8369-->
-- **계산 가능한 $q_{\boldsymbol{\theta}}$ + 비정규화 타깃 $\tilde{p}$:** 변분 추론(ELBO)이 **역방향 KL**을 최소화합니다(모드 탐색).
+- **계산 가능한 $q_{\boldsymbol{\theta}}$ + 비정규화 타깃 $\tilde{p}$**: 변분 추론(ELBO)이 **역방향 KL**을 최소화한다(모드 탐색).
 
 <!--en:2c1f2751-->
-- **암묵적 표본 생성기 또는 EBM:** **MMD**(닫힌 형태 이표본 검정), **WGAN / Sinkhorn $W_1$**(사라지지 않는 꼬리 그레이디언트), 또는 **스코어 매칭 / KSD**(정규화 상수 $Z$ 불필요)를 사용합니다.
+- **암묵적 표본 생성기 또는 EBM**: **MMD**(닫힌 형태 이표본 검정), **WGAN / Sinkhorn $W_1$**(사라지지 않는 꼬리 그레이디언트), 또는 **스코어 매칭 / KSD**(정규화 상수 $Z$ 불필요)를 사용한다.
 
 <!--en:01cfc43f-->
 ::: {.slide title="개념 점검: 피셔 스케일링, KSD 및 정규화 상수"}
@@ -552,16 +552,16 @@ $P = \mathcal{N}(0, 1)$ 에서 뽑은 $N = 2{,}000$ 개 데이터 점의 단일 
 [이해도 점검]{.kicker}
 
 <!--en:02ff1e8c-->
-스코어 기반 비교에 대한 이해를 점검해 보십시오:
+스코어 기반 비교에 대한 이해를 점검해 보자:
 
 <!--en:5ce00f2a-->
-1. **좌표 스케일 변환 ($D_{\textrm{F}}$ 대 $D_{\textrm{KL}}$):** $P = \mathcal{N}(0, 1)$ 대 $Q = \mathcal{N}(1, 1)$ 과 좌표를 두 배로 늘린 쌍 $P = \mathcal{N}(0, 4)$ 대 $Q = \mathcal{N}(2, 4)$ 에서 $D_{\textrm{F}}(P \| Q) = \frac{\Delta^2}{2\sigma^4}$ 과 $D_{\textrm{KL}}(P \| Q) = \frac{\Delta^2}{2\sigma^2}$ 을 구하십시오. 왜 한쪽만 변하고 다른 쪽은 변하지 않습니까?
+1. **좌표 스케일 변환 ($D_{\textrm{F}}$ 대 $D_{\textrm{KL}}$)**: $P = \mathcal{N}(0, 1)$ 대 $Q = \mathcal{N}(1, 1)$ 과 좌표를 두 배로 늘린 쌍 $P = \mathcal{N}(0, 4)$ 대 $Q = \mathcal{N}(2, 4)$ 에서 $D_{\textrm{F}}(P \| Q) = \frac{\Delta^2}{2\sigma^4}$ 과 $D_{\textrm{KL}}(P \| Q) = \frac{\Delta^2}{2\sigma^2}$ 을 구하라. 왜 한쪽만 변하고 다른 쪽은 변하지 않는가?
 
 <!--en:b2084bd1-->
-2. **닫힌 형태 KSD 예측:** $\mathrm{KSD}^2(P, Q) = \mathbb{E}_{x, x' \sim P}[(s_Q - s_P)(x)k(x, x')(s_Q - s_P)(x')]$ 를 이용해 RBF 커널 $k(x, x') = e^{-(x-x')^2/2}$ ($\ell = 1$) 아래에서 데이터 $P = \mathcal{N}(0, 1)$ 과 평행이동 모델 $Q = \mathcal{N}(1, 1)$ 사이의 정확한 모집단 $\mathrm{KSD}^2$ 을 구하십시오.
+2. **닫힌 형태 KSD 예측**: $\mathrm{KSD}^2(P, Q) = \mathbb{E}_{x, x' \sim P}[(s_Q - s_P)(x)k(x, x')(s_Q - s_P)(x')]$ 를 이용해 RBF 커널 $k(x, x') = e^{-(x-x')^2/2}$ ($\ell = 1$) 아래에서 데이터 $P = \mathcal{N}(0, 1)$ 과 평행이동 모델 $Q = \mathcal{N}(1, 1)$ 사이의 정확한 모집단 $\mathrm{KSD}^2$ 을 구하라.
 
 <!--en:3cf6ba6f-->
-3. **에너지 기반 모델 점검:** $Z$ 를 계산할 수 없고 MCMC 샘플러도 없는 EBM $\tilde{q}(\mathbf{x}) = e^{-E(\mathbf{x})}$ 와 데이터셋 $\{\mathbf{x}_i\}_{i=1}^N \sim P$ 가 주어졌을 때, $D_{\textrm{KL}}(P \| Q)$, $\textrm{JS}$, $\textrm{MMD}$, $W_1$, $D_{\textrm{F}}$, $\mathrm{KSD}$ 중 어떤 것을 계산하거나 최적화할 수 있습니까?
+3. **에너지 기반 모델 점검**: $Z$ 를 계산할 수 없고 MCMC 샘플러도 없는 EBM $\tilde{q}(\mathbf{x}) = e^{-E(\mathbf{x})}$ 와 데이터셋 $\{\mathbf{x}_i\}_{i=1}^N \sim P$ 가 주어졌을 때, $D_{\textrm{KL}}(P \| Q)$, $\textrm{JS}$, $\textrm{MMD}$, $W_1$, $D_{\textrm{F}}$, $\mathrm{KSD}$ 중 어떤 것을 계산하거나 최적화할 수 있는가?
 
 <!--en:d36b3183-->
 ::: {.slide title="개념 점검: 피셔 스케일링, KSD 및 정규화 상수 (계속)"}
@@ -570,16 +570,16 @@ $P = \mathcal{N}(0, 1)$ 에서 뽑은 $N = 2{,}000$ 개 데이터 점의 단일 
 [이해도 점검]{.kicker}
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:b44fc459-->
-1. **스케일 변환:** $\mathcal{N}(0,1)\|\mathcal{N}(1,1)$ ($\Delta=1, \sigma^2=1$)에서는 둘 다 $1/2$ 입니다. $\mathcal{N}(0,4)\|\mathcal{N}(2,4)$ ($\Delta=2, \sigma^2=4$)에서는 $D_{\textrm{KL}} = \frac{4}{2(4)} = 1/2$ 로 불변인 반면, 스코어가 $1/x$ 단위를 갖기 때문에 $D_{\textrm{F}} = \frac{4}{2(16)} = 1/8$ 로 $4\times$ 줄어듭니다.
+1. **스케일 변환**: $\mathcal{N}(0,1)\|\mathcal{N}(1,1)$ ($\Delta=1, \sigma^2=1$)에서는 둘 다 $1/2$ 이다. $\mathcal{N}(0,4)\|\mathcal{N}(2,4)$ ($\Delta=2, \sigma^2=4$)에서는 $D_{\textrm{KL}} = \frac{4}{2(4)} = 1/2$ 로 불변인 반면, 스코어가 $1/x$ 단위를 갖기 때문에 $D_{\textrm{F}} = \frac{4}{2(16)} = 1/8$ 로 $4\times$ 줄어든다.
 
 <!--en:260a7b6c-->
-2. **평행이동 KSD:** $s_P(x) = -x$, $s_Q(x) = -(x-1)$ 이므로 모든 곳에서 스코어 차이가 $s_Q(x) - s_P(x) = 1$ 입니다. 따라서 $X - X' \sim \mathcal{N}(0, 2)$ 로부터 $\mathrm{KSD}^2 = \mathbb{E}_{X, X' \sim \mathcal{N}(0,1)}[e^{-(X-X')^2/2}] = (1 + 2/1)^{-1/2} = 1/\sqrt{3} \approx 0.577$ 입니다.
+2. **평행이동 KSD**: $s_P(x) = -x$, $s_Q(x) = -(x-1)$ 이므로 모든 곳에서 스코어 차이가 $s_Q(x) - s_P(x) = 1$ 이다. 따라서 $X - X' \sim \mathcal{N}(0, 2)$ 로부터 $\mathrm{KSD}^2 = \mathbb{E}_{X, X' \sim \mathcal{N}(0,1)}[e^{-(X-X')^2/2}] = (1 + 2/1)^{-1/2} = 1/\sqrt{3} \approx 0.577$ 이다.
 
 <!--en:bb3065ee-->
-3. **EBM 점검:** $\mathrm{KSD}^2(P, Q)$ 는 직접 계산할 수 있고, $D_{\textrm{F}}(P \| Q)$ 는 Hyvärinen 스코어 매칭으로 데이터 상수 $\tfrac12\mathbb{E}_P[s_P^2]$ 차이를 제외하고 최적화할 수 있습니다. 순방향 KL은 $Z$ 가 필요하고 JS, MMD, $W_1$ 은 $Q$ 의 표본이 필요합니다.
+3. **EBM 점검**: $\mathrm{KSD}^2(P, Q)$ 는 직접 계산할 수 있고, $D_{\textrm{F}}(P \| Q)$ 는 Hyvärinen 스코어 매칭으로 데이터 상수 $\tfrac12\mathbb{E}_P[s_P^2]$ 차이를 제외하고 최적화할 수 있다. 순방향 KL은 $Z$ 가 필요하고 JS, MMD, $W_1$ 은 $Q$ 의 표본이 필요하다.
 
 <!--en:00ef99f1-->
 ::: {.slide title="요약: 스코어 기반 비교와 목적 함수"}

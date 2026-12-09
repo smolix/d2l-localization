@@ -32,7 +32,7 @@
 - [*Deep Generative Models* 강의](https://kuleshov-group.github.io/dgm-website/) :cite:`Kuleshov.2023`, Yang Song의 [스코어 기반 생성 모델 튜토리얼](https://yang-song.net/blog/2021/score/) :cite:`Song.2021`, Lilian Weng의 [*What Are Diffusion Models?*](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/) :cite:`Weng.2021`, 그리고 :citet:`Luo.2022` 의 해설 논문은 스코어 매칭과 변분 확산에 대한 친절한 입문을 제공합니다.
 
 <!--en:bad89039-->
-특히 다섯 편의 원전 논문이 현대 확산 모델의 주춧돌을 놓았습니다. :citet:`Karras.Aittala.Aila.ea.2022`(EDM)는 샘플러, 선조건화, 잡음 스케줄을 독립된 축으로 분리했고, :citet:`Esser.Kulal.Blattmann.ea.2024`(Stable Diffusion 3)는 정류 흐름을 멀티모달 확산 트랜스포머와 결합했으며, :citet:`Lu.Zhou.Bao.ea.2025`(DPM-Solver++)는 가이던스 아래에서의 고차 솔버를 분석했고, :citet:`Lu.Song.2025`(sCM)는 연속 시간 일관성 모델을 대규모로 안정화했으며, :citet:`Sahoo.Arriola.Schiff.ea.2024`(MDLM)는 마스크 이산 확산의 깔끔한 정식화를 확립했습니다. 인접한 주제는 :numref:`sec_gan-further-reading`(적대적 및 분포 매칭 증류, FID 평가) 및 :numref:`sec_mdl-dynamics-further-reading`(지수 적분기, 스코어 오차 한계, 슈뢰딩거 브리지)에서 함께 다룹니다.
+특히 다섯 편의 원전 논문이 현대 확산 모델의 주춧돌을 놓았습니다. :citet:`Karras.Aittala.Aila.ea.2022` 의 EDM은 샘플러, 선조건화, 잡음 스케줄을 독립된 축으로 분리했고, :citet:`Esser.Kulal.Blattmann.ea.2024` 의 Stable Diffusion 3는 정류 흐름을 멀티모달 확산 트랜스포머와 결합했으며, :citet:`Lu.Zhou.Bao.ea.2025` 의 DPM-Solver++는 가이던스 아래에서의 고차 솔버를 분석했고, :citet:`Lu.Song.2025` 의 sCM은 연속 시간 일관성 모델을 대규모로 안정화했으며, :citet:`Sahoo.Arriola.Schiff.ea.2024` 의 MDLM은 마스크 이산 확산의 깔끔한 정식화를 확립했습니다. 인접한 주제는 :numref:`sec_gan-further-reading`(적대적 및 분포 매칭 증류, FID 평가) 및 :numref:`sec_mdl-dynamics-further-reading`(지수 적분기, 스코어 오차 한계, 슈뢰딩거 다리)에서 함께 다룹니다.
 
 <!--en:0bde3a80-->
 ## 에너지 기반 모델과 스코어 매칭
@@ -50,7 +50,7 @@
 **잡음 사다리 설계 휴리스틱.** :citet:`Song.Ermon.2020` 의 연구는 기하 잡음 사다리(:numref:`sec_diffusion-gaussian-paths`)를 설계하는 네 가지 실전 규칙, 즉 최대 잡음 스케일을 훈련 표본 간 최대 쌍별 거리로 맞추고, 높은 확률 껍질들이 서로 겹치도록 인접 수준 간격을 촘촘히 잡으며(:numref:`sec_diffusion-gaussian-paths` 의 :exref:`ex_gaussian-paths-ladder-spacing` 참조), 랑주뱅 스텝 크기를 조율하고 가중치에 지수 이동 평균을 적용하는 처방을 제시했습니다.
 
 <!--en:43c71512-->
-**경험적 베이즈(Empirical Bayes).** Tweedie 공식은 원래 경험적 베이즈 추정 :cite:`Robbins.1956` 에서 유래했으며, :citet:`Efron.2011` 의 연구가 고차원 추정의 선택 편향을 보정하는 도구로 이를 널리 알렸습니다.
+**경험적 베이즈(empirical Bayes).** Tweedie 공식은 원래 경험적 베이즈 추정 :cite:`Robbins.1956` 에서 유래했으며, :citet:`Efron.2011` 의 연구가 고차원 추정의 선택 편향을 보정하는 도구로 이를 널리 알렸습니다.
 
 <!--en:6b534ab1-->
 ## 이미지 신경망과 가이던스

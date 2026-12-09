@@ -16,3 +16,7 @@ c3acfe97: Korean SOV word order reorders inline tokens.
 5ccbe724: Korean SOV word order reorders inline tokens.
 b2f79ceb: Korean SOV word order reorders inline tokens.
 8689de0c: Korean SOV word order reorders inline tokens.
+- `53c32f85`: §3.3 슬라이드 제목 내 추가 영문 병기 제거
+- `567c26bf`: §6.2 Concept Check 슬라이드 제목 표준화('개념 점검: ')
+- `c5a222f8`: §6.2 Key Takeaways 키커 표준화('핵심 요약')
+- `ab614edd`: §2.2 표 셀 내 괄호 약어 앞 공백 제거

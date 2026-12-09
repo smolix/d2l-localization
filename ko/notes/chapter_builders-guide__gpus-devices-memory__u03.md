@@ -11,3 +11,6 @@ f3e5932f: Rendered 'one extra forward pass' as '추가 순전파 약 1회'.
 98883d91: Rendered '$3\times$ reduction' in prose note outside math cleanly per ko/style.md §4 (never write '3배 감소'; kept $3\times$? Wait: check if $3\times$ is a math token in English!).
 f90988b2: Korean SOV word order reorders inline tokens.
 99902994: Korean SOV word order reorders inline tokens.
+- `9e5865e3`: canonical slide_title §6.2: Concept Check -> 개념 점검
+- `26a317d8`: canonical kicker §6.2: Concept Check -> 개념 점검
+- `c5a222f8`: canonical kicker §6.2: Key Takeaways -> 핵심 요약

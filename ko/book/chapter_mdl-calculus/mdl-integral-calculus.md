@@ -95,10 +95,10 @@ $x$ 를 오른쪽으로 살짝 밀면 $F$ 는 어떻게 변할까요? :numref:`f
 ![$a=0$ 에서 $x=1.2$ 까지 $f(y)=y/(1+y^2)$ 아래의 누적 넓이 $F(x)$(연한 색)와 $x+\epsilon$ 으로 이동하며 더해진 띠(진한 색). 띠가 높이 $f(x)$ 인 점선 직사각형에 가까우므로 $F(x+\epsilon)-F(x)\approx\epsilon f(x)$ 입니다.](../img/mdl-cal-ftc-sliver.svg)
 
 <!--en:e11e10e8-->
-**정리 (미적분학의 기본 정리).** *$f$ 가 $[a,b]$ 에서 리만 적분 가능하고 $F(x)=\int_a^x f(y)\,dy$ 이며 점 $x\in(a,b)$ 에서 $f$ 가 연속이라 하자. 그러면 $F$ 는 $x$ 에서 미분 가능하며 다음이 성립한다.*
+**정리 (미적분학의 기본 정리).** *$f$ 가 $[a,b]$ 에서 리만 적분 가능하고 $F(x)=\int_a^x f(y)\,dy$ 이며 점 $x\in(a,b)$ 에서 $f$ 가 연속이라 합시다. 그러면 $F$ 는 $x$ 에서 미분 가능하며 다음이 성립합니다.*
 
 <!--en:168c283b-->
-*말로 풀면 넓이가 누적되는 속도는 곡선의 현재 높이와 같다.*
+*말로 풀면 넓이가 누적되는 속도는 곡선의 현재 높이와 같습니다.*
 
 <!--en:e2549c0c-->
 **증명.** $\epsilon>0$ 만큼 $x$ 를 밀어 추가된 넓이를 살펴봅시다. :eqref:`eq_mdl-area-fn` 및 가법성에 의해 변화량은 얇은 조각 하나입니다.
@@ -110,7 +110,7 @@ $x$ 를 오른쪽으로 살짝 밀면 $F$ 는 어떻게 변할까요? :numref:`f
 이제 각 변을 $\epsilon$ 으로 나눕니다. $f$ 가 $x$ 에서 연속이므로 임의의 $\delta>0$ 에 대해 구간 $[x,x+\epsilon]$ 전체가 결국 $|f(y)-f(x)|<\delta$ 인 영역 안에 들어갑니다. 따라서 $\epsilon \to 0$ 일 때 $m_\epsilon$ 과 $M_\epsilon$ 모두 $f(x)$ 로 수렴하며, 조임 정리에 의해 $\lim_{\epsilon\to 0}\frac{F(x+\epsilon)-F(x)}{\epsilon}=f(x)$ 가 강제됩니다. $\epsilon<0$ 일 때는 조각이 $x$ 왼쪽에 놓이며 차분 몫에서 두 번의 부호 반전이 서로 상쇄되어 동일한 상하한이 성립합니다. 그 극한이 바로 $F'(x)$ 입니다. $\blacksquare$
 
 <!--en:c0757783-->
-증명에서 정의로부터 읽어 낸 두 성질인 단조성과 가법성만 사용했다는 점에 주목하십시오. 이 정리는 넓이를 구하는 문제를 $G'=f$ 를 만족하는 함수 $G$, 즉 **역도함수**(antiderivative, 부정적분)를 찾는 문제로 바꾸어 놓으며, 역도함수는 :numref:`sec_mdl-derivative_table` 의 도함수 표를 거꾸로 읽어 손쉽게 찾을 수 있는 경우가 많습니다. 임의의 역도함수는 **평가 공식**(evaluation rule)을 통해 정적분을 내어 줍니다. *$f$ 가 $[a,b]$ 에서 연속이고 $[a,b]$ 전체에서 $G'=f$ 이면 다음이 성립한다.*
+증명에서 정의로부터 읽어 낸 두 성질인 단조성과 가법성만 사용했다는 점에 주목하십시오. 이 정리는 넓이를 구하는 문제를 $G'=f$ 를 만족하는 함수 $G$, 즉 **역도함수**(antiderivative, 부정적분)를 찾는 문제로 바꾸어 놓으며, 역도함수는 :numref:`sec_mdl-derivative_table` 의 도함수 표를 거꾸로 읽어 손쉽게 찾을 수 있는 경우가 많습니다. 임의의 역도함수는 **평가 공식**(evaluation rule)을 통해 정적분을 내어 줍니다. *$f$ 가 $[a,b]$ 에서 연속이고 $[a,b]$ 전체에서 $G'=f$ 이면 다음이 성립합니다.*
 
 <!--en:b85506ac-->
 왜 $F$ 뿐 아니라 임의의 역도함수가 다 작동할까요? $(a,b)$ 에서 $F$ 와 $G$ 가 동일한 도함수 $f$ 를 공유하므로 차이 $G-F$ 의 도함수가 0이 되어 평균값 정리(:numref:`sec_mdl-mvt`)에 의해 상수여야 하기 때문입니다. 그 덧셈 상수는 $G(b)-G(a)=F(b)-F(a)=\int_a^b f\,dx$ 에서 상쇄됩니다.
@@ -119,7 +119,7 @@ $x$ 를 오른쪽으로 살짝 밀면 $F$ 는 어떻게 변할까요? :numref:`f
 '$[a,b]$ 전체에서'라는 조건은 절대 빼놓을 수 없습니다. $(-1/x)'=x^{-2}$ 이라고 해서 공식을 맹목적으로 적용하면 양수 피적분함수에 대해 음수 답인 $\int_{-1}^1x^{-2}\,dx=[-1/x]_{-1}^1=-2$ 가 튀어나옵니다. 두 함수 모두 정의되지 않는 $x=0$ 에서 $G'=f$ 가 무너지므로 여기서는 공식을 쓸 수 없으며, 실제로 이 적분은 발산합니다(:numref:`subsec_mdl-improper-integrals`).
 
 <!--en:7a88cc9f-->
-거꾸로 읽으면 모든 미분 공식이 적분 공식이 됩니다. $(y^3)'=3y^2$ 은 조각을 하나도 자르지 않고 $\int_0^1y^2\,dy=\tfrac13$ 을 주고, $(e^t)'=e^t$ 은 $\int_0^xe^t\,dt=e^x-1$ 을 줍니다. 관통 예제에서는 $G(x)=\tfrac12\log(1+x^2)$ 을 시도해 봅시다. 연쇄 법칙에 의해 $G'(x)=\tfrac12\cdot\frac{2x}{1+x^2}=\frac{x}{1+x^2}$ 이므로 다음을 얻습니다.
+거꾸로 읽으면 모든 도함수 공식이 적분 공식이 됩니다. $(y^3)'=3y^2$ 은 조각을 하나도 자르지 않고 $\int_0^1y^2\,dy=\tfrac13$ 을 주고, $(e^t)'=e^t$ 는 $\int_0^xe^t\,dt=e^x-1$ 을 줍니다. 관통 예제에서는 $G(x)=\tfrac12\log(1+x^2)$ 을 시도해 봅시다. 연쇄 법칙에 의해 $G'(x)=\tfrac12\cdot\frac{2x}{1+x^2}=\frac{x}{1+x^2}$ 이므로 다음을 얻습니다.
 
 <!--en:dda8efd9-->
 리만 합들이 다가가고 있던 바로 그 극한값이 확인됩니다.
@@ -131,7 +131,7 @@ $x$ 를 오른쪽으로 살짝 밀면 $F$ 는 어떻게 변할까요? :numref:`f
 $[0,1]$ 위의 $x^2$ 에서는 $-\tfrac\epsilon2=-\tfrac1{2N}$ 이 되어 손으로 찾았던 주오차항과 일치합니다. 관통 예제에서는 $f(0)=0$, $f(2)=0.4$ 이므로 $-0.2\,\epsilon$ 이 나옵니다. 이 추정은 순수 미적분학이라기보다 수치해석학에 속하지만, 이 절의 이후 세 실험에서 남는 잔여 오차를 깔끔히 설명해 주며 :numref:`subsec_mdl-monte-carlo` 에서 무작위 샘플링을 평가하는 기준선 역할도 합니다.
 
 <!--en:d1600935-->
-사실 기본 정리는 $\int_0^2f=G(2)-G(0)$ 이상의 사실을 말해 줍니다. 모든 $x$ 에서 누적 넓이 함수 $F(x)$ 가 $G(x)-G(0)$ 과 같아야 합니다. $[0,2]$ 전역에 걸친 누적 좌측 합으로 $F$ 를 계산해 모든 격자점에서 $G(x)-G(0)$ 과 비교해 봅시다. $[0,x]$ 위의 좌측 합은 편향 $\tfrac\epsilon2\bigl(f(0)-f(x)\bigr)$ 를 품고 있으므로 기계 정밀도까지 일치하지는 않습니다. 이 편향은 $f$ 가 정점을 찍는 $x=1$($f(1)=\tfrac12$)에서 가장 크므로 구간 전체에서의 최대 불일치는 $\tfrac\epsilon4$ 가 되어야 합니다.
+사실 기본 정리는 $\int_0^2f=G(2)-G(0)$ 이상의 사실을 말해 줍니다. 모든 $x$ 에서 누적 넓이 함수 $F(x)$ 가 $G(x)-G(0)$ 과 같아야 합니다. $[0,2]$ 전역에 걸친 누적 좌측 합으로 $F$ 를 계산해 모든 격자점에서 $G(x)-G(0)$ 과 비교해 봅시다. $[0,x]$ 위의 좌측 합은 편향 $\tfrac\epsilon2\bigl(f(0)-f(x)\bigr)$ 를 품고 있으므로 기계 정밀도까지 일치하지는 않습니다. 이 편향은 $f$ 가 정점을 찍는 $x=1$($f(1)=\tfrac12$)에서 가장 크므로 구간 전체에서의 최대 불일치는 $\tfrac\epsilon4$ 이 되어야 합니다.
 
 <!--en:771398f4-->
 모든 조각 폭에서 최대 불일치는 예측대로 정확히 $\tfrac\epsilon4$ 입니다. 누적 합은 오른쪽 끝점 $x=2$ 에서뿐 아니라 구간 전역에서 역도함수를 충실히 추적합니다.
@@ -240,7 +240,7 @@ $\int e^{-x^2}\,dx$ 로 가는 경로가 2차원을 지나가므로 먼저 적�
 ![모서리가 $(a,c)$ 이고 $x$ 방향 $i$, $y$ 방향 $j$ 로 색인된 $\epsilon\times\epsilon$ 격자 칸들의 합산. (1) 고정된 $i$ 에서 각 열을 $j$ 에 대해 먼저 더합니다. (2) 열 합계들을 왼쪽에서 오른쪽으로 더합니다. 유한 합의 순서를 바꾸어도 아무것도 변하지 않으며 이 이산적 사실이 반복 적분의 바탕을 이룹니다.](../img/mdl-cal-sum-order.svg)
 
 <!--en:30e9bdcd-->
-유한 격자 합의 순서를 바꾸는 일은 초등적이지만 극한 $\epsilon\to0$ 뒤에도 등호가 살아남음을 보장하려면 정리와 조건이 필요합니다. **푸비니 정리**(Fubini's theorem)는 $f$ 가 $R$ 위에서 **절대 적분 가능**(absolutely integrable)하면, 즉 $\iint_R|f(x,y)|\,dx\,dy<\infty$ 이면 이중적분이 어느 순서의 반복 적분과도 같다고 말해 줍니다.
+유한 격자 합의 순서를 바꾸는 일은 초등적이지만 극한 $\epsilon\to0$ 뒤에도 등호가 살아남음을 보장하려면 정리와 조건이 필요합니다. **푸비니 정리**는 $f$ 가 $R$ 위에서 **절대 적분 가능**(absolutely integrable)하면, 즉 $\iint_R|f(x,y)|\,dx\,dy<\infty$ 이면 이중적분이 어느 순서의 반복 적분과도 같다고 말해 줍니다.
 
 <!--en:efd8535c-->
 기하학적으로 말하면 부피는 어느 방향으로 단면을 썰어 계산하든 같습니다. $f\ge0$ 일 때는 세 변이 모두 $+\infty$ 가 되는 경우를 허용하면서 적분 가능성 점검 없이도 같은 등호가 성립합니다(*토넬리 정리*, Tonelli's theorem). 따라서 확률 밀도, 제곱 손실 및 기타 음이 아닌 피적분함수들은 별도 검증이 필요 없지만, 부호가 바뀌는 피적분함수에서는 반드시 $\iint|f|<\infty$ 를 먼저 확인해야 합니다. 결합 밀도에서 변수를 주변화하거나 기댓값과 다른 적분의 순서를 맞바꿀 때마다 푸비니 정리가 작동하고 있습니다.
@@ -343,21 +343,21 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 ## 연습 문제
 
 <!--en:70d37b4c-->
-1. **누적 넓이로서의 활성화 함수.** $t>0$ 일 때 $H(t)=1$, $t\le 0$ 일 때 $H(t)=0$ 인 단위 계단 함수를 $H$ 라 합시다. $\phi(t)=e^{-t^2/2}/\sqrt{2\pi}$ 을 표준 가우스 밀도, $\Phi(x)=\int_{-\infty}^x \phi(t)\,dt$ 를 그 분포 함수라 합시다.
+1. **누적 넓이로서의 활성화 함수**. $t>0$ 일 때 $H(t)=1$, $t\le 0$ 일 때 $H(t)=0$ 인 단위 계단 함수를 $H$ 라 합시다. $\phi(t)=e^{-t^2/2}/\sqrt{2\pi}$ 을 표준 가우스 밀도, $\Phi(x)=\int_{-\infty}^x \phi(t)\,dt$ 를 그 분포 함수라 합시다.
     1. $\int_{-\infty}^{x} H(t)\,dt=\mathrm{ReLU}(x)$ 임을 보이십시오. $x=0$ 에서는 기본 정리(:eqref:`eq_mdl-ftc`)의 어느 가정이 깨집니까? 그곳에서 적분의 단측 도함수들은 무엇입니까?
     1. $\Phi(x)=\Phi(0)+\int_0^x \phi(t)\,dt$ 로 적어 $\Phi'=\phi$ 임을 도출하십시오. 그런 다음 $t=\sqrt2\,s$ 를 치환하여 $\Phi(x)=\tfrac12\bigl(1+\operatorname{erf}(x/\sqrt2)\bigr)$ 임을 보이십시오.
     1. :numref:`sec_mlp` 의 GELU 활성화는 $x\Phi(x)$ 입니다. 그 도함수를 유도하고 도함수가 최대 및 최소가 되는 점들을 찾은 뒤 `math.erf`로 그곳에서의 값을 계산하십시오. GELU의 기울기는 어떤 구간에 놓이며, 이는 ReLU의 기울기 $0$ 및 $1$ 과 어떻게 비교됩니까?
    :exlabel:`ex_mdl-integral-calculus-activation-areas`
 
 <!--en:06b2d838-->
-1. **두꺼운 꼬리.** 꼬리 지수 $\alpha>0$ 인 *파레토 밀도*(Pareto density)는 $x\ge 1$ 에서 $p(x)=\alpha x^{-\alpha-1}$ 이고 그 외에서는 $p(x)=0$ 입니다. *코시 밀도*(Cauchy density)는 $\mathbb R$ 위에서 $p(x)=\tfrac{1}{\pi(1+x^2)}$ 입니다.
+1. **두꺼운 꼬리**. 꼬리 지수 $\alpha>0$ 인 *파레토 밀도*는 $x\ge 1$ 에서 $p(x)=\alpha x^{-\alpha-1}$ 이고 그 외에서는 $p(x)=0$ 입니다. *코시 밀도*는 $\mathbb R$ 위에서 $p(x)=\tfrac{1}{\pi(1+x^2)}$ 입니다.
     1. 모든 $\alpha>0$ 에 대해 파레토 밀도가 정규화되어 있음을 보이십시오. 어떤 $\alpha$ 에 대해 $\mathbb{E}[X]$ 와 $\mathbb{E}[X^2]$ 이 유한합니까? 유한한 범위에서 $\mathbb{E}[X]$ 를 계산하십시오.
     1. $\tfrac{1}{1+x^2}$ 의 역도함수 $\arctan x$ 를 사용해 코시 밀도가 정규화되어 있음을 보이십시오.
     1. 코시 밀도와 모든 $b>0$ 에 대해 $\int_{-b}^{b} x\,p(x)\,dx=0$ 임을 보이십시오. 그럼에도 :eqref:`eq_mdl-improper` 에 이어지는 $\int_{-\infty}^{\infty}$ 의 정의 아래에서 코시 밀도가 왜 평균을 갖지 못합니까? $\int_0^b x\,p(x)\,dx$ 는 $b$ 에 따라 얼마나 빠르게 자랍니까?
    :exlabel:`ex_mdl-integral-calculus-heavy-tails`
 
 <!--en:2abfc861-->
-1. **부분적분으로 다루는 감마 함수.** *감마 함수*(Gamma function)는 $\Gamma(t)=\int_0^\infty u^{t-1}e^{-u}\,du$ 입니다. $t<1$ 에서는 피적분함수가 $u=0$ 에서 비유계이며, $0$ 근방의 적분은 :numref:`subsec_mdl-improper-integrals` 에서처럼 극한 $\int_0^1=\lim_{a\to 0^+}\int_a^1$ 로 정의합니다.
+1. **부분적분으로 다루는 감마 함수**. *감마 함수*는 $\Gamma(t)=\int_0^\infty u^{t-1}e^{-u}\,du$ 입니다. $t<1$ 에서는 피적분함수가 $u=0$ 에서 비유계이며, $0$ 근방의 적분은 :numref:`subsec_mdl-improper-integrals` 에서처럼 극한 $\int_0^1=\lim_{a\to 0^+}\int_a^1$ 로 정의합니다.
     1. 어떤 $t$ 에 대해 $u=0$ 에서 적분이 수렴합니까? 이 조건을 :numref:`subsec_mdl-improper-integrals` 의 $\int_0^1x^{-s}\,dx$ 판정법과 비교하십시오.
     1. 일반적인 $t>0$ 에서 부분적분(:eqref:`eq_mdl-parts`)을 적용해 $\Gamma(t+1)=t\,\Gamma(t)$ 임을 보이고, 모든 정수 $n\ge 0$ 에 대해 $\Gamma(n+1)=n!$ 임을 도출하십시오. 논증의 어디에서 $t>0$ 이 쓰입니까? 이 결과를 이용해 :numref:`subsec_mdl-integration-by-parts` 에서 평균을 구했던 $u\ge 0$ 위 지수 밀도 $e^{-u}$ 의 분산을 계산하십시오.
     1. $u=x^2$ 을 치환하고 가우스 적분(:eqref:`eq_mdl-gaussian-integral`)을 사용하여 $\Gamma(\tfrac12)$ 을 구하십시오.
@@ -365,13 +365,13 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
    :exlabel:`ex_mdl-integral-calculus-gamma-function`
 
 <!--en:f960e2d3-->
-1. **적분 순서 바꾸기.** 직사각형이 아닌 영역에 대한 영 확장과 푸비니 정리(:eqref:`eq_mdl-fubini`)를 함께 쓰면 적분 순서를 자유롭게 고를 수 있습니다.
+1. **적분 순서 바꾸기**. 직사각형이 아닌 영역에 대한 영 확장과 푸비니 정리(:eqref:`eq_mdl-fubini`)를 함께 쓰면 적분 순서를 자유롭게 고를 수 있습니다.
     1. $\int_0^1\bigl(\int_y^1 e^{-x^2}\,dx\bigr)\,dy$ 의 안쪽 적분은 초등 역도함수가 없습니다. 삼각형 적분 영역을 스케치하고 순서를 뒤집어 닫힌 형태로 적분을 계산하십시오.
     1. $X\ge 0$ 이 밀도 $p$ 를 가진다고 합시다. $\mathbb{E}[X]=\int_0^\infty x\,p(x)\,dx$ 안에서 $x=\int_0^x dt$ 로 적고 두 적분의 순서를 맞바꾸어 $\mathbb{E}[X]=\int_0^\infty P(X>t)\,dt$ 임을 보이십시오. $\mathbb{E}[X]=\infty$ 일 때도 순서 교환이 왜 여전히 정당합니까? $x\ge 0$ 위 밀도 $\lambda e^{-\lambda x}$ 에서 공식을 확인하십시오.
    :exlabel:`ex_mdl-integral-calculus-order-of-integration`
 
 <!--en:b46b3b27-->
-1. **가우스 정규화 상수와 적률.** 본문에서는 표준 정규 분포를 정규화하고 종 가중치에 대한 스타인 항등식(:eqref:`eq_mdl-stein-1d`)으로 적률을 계산했습니다. $\sigma>0$ 에 대해 $p(x)=\tfrac{1}{\sqrt{2\pi\sigma^2}}\exp\bigl(-\tfrac{(x-\mu)^2}{2\sigma^2}\bigr)$ 이라 합시다.
+1. **가우스 정규화 상수와 적률**. 본문에서는 표준 정규 분포를 정규화하고 종 가중치에 대한 스타인 항등식(:eqref:`eq_mdl-stein-1d`)으로 적률을 계산했습니다. $\sigma>0$ 에 대해 $p(x)=\tfrac{1}{\sqrt{2\pi\sigma^2}}\exp\bigl(-\tfrac{(x-\mu)^2}{2\sigma^2}\bigr)$ 이라 합시다.
     1. $x=\mu+\sigma z$ 를 치환하고 :eqref:`eq_mdl-normal-normalizer` 의 결과를 사용하여 $p$ 가 정규화되어 있음을 보이십시오. 밀도 $\tfrac{1}{\sqrt\pi}e^{-x^2}$ 은 어떤 $\mu$ 와 $\sigma^2$ 을 가집니까?
     1. $X$ 가 밀도 $p$ 를 따르고 $g$ 가 연속 미분 가능하며 $x\to\pm\infty$ 일 때 $g(x)\,p(x)\to 0$ 이라 합시다. $p'(x)=-\tfrac{x-\mu}{\sigma^2}\,p(x)$ 와 부분적분을 사용해 다음 항등식을 보이십시오.
 
@@ -405,10 +405,10 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [동기]{.kicker}
 
 <!--en:48151c5e-->
-- **표준 정규 분포의 역설:** $Z \sim \mathcal{N}(0, 1)$ 에서 밀도 높이는 $p(0) \approx 0.40$ 에서 정점을 찍지만 단일 점 확률은 $P(Z = 0) = 0$ 이며, 오직 구간만이 양의 넓이를 가진다($P(-1 \le Z \le 1) = \int_{-1}^1 p(z)\,dz \approx 0.683$).
+- **표준 정규 분포의 역설**: $Z \sim \mathcal{N}(0, 1)$ 에서 밀도 높이는 $p(0) \approx 0.40$ 에서 정점을 찍지만 단일 점 확률은 $P(Z = 0) = 0$ 이며, 오직 구간만이 양의 넓이를 가진다($P(-1 \le Z \le 1) = \int_{-1}^1 p(z)\,dz \approx 0.683$).
 
 <!--en:75e695cd-->
-- **두 가지 기초 질문:** 역도함수로 정적분을 어떻게 계산하며, 왜 $\int_{-\infty}^\infty e^{-z^2/2}\,dz = \sqrt{2\pi}$ 인가?
+- **두 가지 기초 질문**: 역도함수로 정적분을 어떻게 계산하며, 왜 $\int_{-\infty}^\infty e^{-z^2/2}\,dz = \sqrt{2\pi}$ 인가?
 
 <!--en:36944eab-->
 ::: {.slide title="리만 합: 넓이를 얇은 직사각형들로 자르기"}
@@ -417,12 +417,12 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [정적분]{.kicker}
 
 <!--en:8ff882e6-->
-- **$[0, 1]$ 위 $f(x) = x^2$ 의 좌측 끝점 직사각형:** $[0, 1]$ 을 폭 $\epsilon = 1/N$ 인 $N$ 개 조각으로 나누면 정확한 닫힌 형태 합이 나온다.
+- **$[0, 1]$ 위 $f(x) = x^2$ 의 좌측 끝점 직사각형**: $[0, 1]$ 을 폭 $\epsilon = 1/N$ 인 $N$ 개 조각으로 나누면 정확한 닫힌 형태 합이 나온다.
   $$\sum_{i=0}^{N-1} \frac{1}{N}\left(\frac{i}{N}\right)^2 = \frac{1}{3} - \frac{1}{2N} + \frac{1}{6N^2}$$
   이는 일차 오차 $\approx \tfrac{1}{2N} = \tfrac{\epsilon}{2}$ 과 함께 $\tfrac{1}{3}$ 로 수렴한다.
 
 <!--en:caa36b8e-->
-- **일반 리만 적분:** 최대 조각 폭 $\|P\| \to 0$ 일 때 모든 표본 분할 합 $\sum_{i=1}^N f(\xi_i)(x_i - x_{i-1})$ 이 동일한 극한 $\int_a^b f(x)\,dx$ 로 수렴하면 유계 함수 $f$ 는 $[a, b]$ 에서 **리만 적분 가능**하다.
+- **일반 리만 적분**: 최대 조각 폭 $\|P\| \to 0$ 일 때 모든 표본 분할 합 $\sum_{i=1}^N f(\xi_i)(x_i - x_{i-1})$ 이 동일한 극한 $\int_a^b f(x)\,dx$ 로 수렴하면 유계 함수 $f$ 는 $[a, b]$ 에서 **리만 적분 가능**하다.
 
 <!--en:dfb5bd3a-->
 ::: {.slide title="좌측 합의 일차 이산화 오차"}
@@ -434,7 +434,7 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 관통 예제 적분 $\int_0^2 \frac{x}{1 + x^2}\,dx = \tfrac{1}{2}\log 5 \approx 0.804719$ 에서 조각 폭 $\epsilon$ 을 10배 줄이면 좌측 합 오차도 10배 줄어든다.
 
 <!--en:f234c9c0-->
-**오차가 $\tfrac{\epsilon}{2}(f(a) - f(b)) = -0.2\epsilon$ 인 이유:** 각 좌측 직사각형 위쪽의 삼각형 초과분 $\tfrac{\epsilon^2}{2}f'(x_i)$ 를 모두 더하면 $\tfrac{\epsilon}{2}\int_a^b f'(x)\,dx = \tfrac{\epsilon}{2}(f(b) - f(a))$ 가 된다.
+**오차가 $\tfrac{\epsilon}{2}(f(a) - f(b)) = -0.2\epsilon$ 인 이유**: 각 좌측 직사각형 위쪽의 삼각형 초과분 $\tfrac{\epsilon^2}{2}f'(x_i)$ 를 모두 더하면 $\tfrac{\epsilon}{2}\int_a^b f'(x)\,dx = \tfrac{\epsilon}{2}(f(b) - f(a))$ 가 된다.
 
 <!--en:3780589b-->
 ::: {.slide title="부호 있는 넓이와 적분의 단조성"}
@@ -443,13 +443,13 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [적분의 성질]{.kicker}
 
 <!--en:ee3352e6-->
-- **축 위아래의 부호 있는 넓이:** 수평축 아래쪽 돌출부($f(\xi_i) < 0$)는 음의 높이로 리만 합에 들어가 전체 넓이에서 차감된다.
+- **축 위아래의 부호 있는 넓이**: 수평축 아래쪽 돌출부($f(\xi_i) < 0$)는 음의 높이로 리만 합에 들어가 전체 넓이에서 차감된다.
 
 <!--en:e11b39e4-->
-- **방향 있는 적분 구간:** 오른쪽에서 왼쪽으로 적분하면 조각 폭의 부호가 반전되어 $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$ 가 된다.
+- **방향 있는 적분 구간**: 오른쪽에서 왼쪽으로 적분하면 조각 폭의 부호가 반전되어 $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$ 가 된다.
 
 <!--en:ec2341a2-->
-- **단조성:** $[a, b]$ 전체에서 $f(x) \le g(x)$ 이면 $f$ 의 모든 표본 합이 $g$ 의 표본 합 이하이므로 $\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx$ 이다.
+- **단조성**: $[a, b]$ 전체에서 $f(x) \le g(x)$ 이면 $f$ 의 모든 표본 합이 $g$ 의 표본 합 이하이므로 $\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx$ 이다.
 
 <!--en:c52ad75a-->
 ::: {.slide title="구간 가법성과 누적 넓이 함수"}
@@ -458,27 +458,27 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [누적 넓이]{.kicker}
 
 <!--en:af432810-->
-- **부분구간 가법성:** $b \in [a, c]$ 를 포함하는 임의의 분할은 $[a, b]$ 와 $[b, c]$ 의 분할로 쪼개지므로 $\int_a^c f\,dx = \int_a^b f\,dx + \int_b^c f\,dx$ 이다.
+- **부분구간 가법성**: $b \in [a, c]$ 를 포함하는 임의의 분할은 $[a, b]$ 와 $[b, c]$ 의 분할로 쪼개지므로 $\int_a^c f\,dx = \int_a^b f\,dx + \int_b^c f\,dx$ 이다.
 
 <!--en:d359362d-->
-- **누적 넓이 함수 $F(x)$:** 기준점 $a$ 를 고정하고 위끝 $x$ 를 변수로 취급한다.
+- **누적 넓이 함수 $F(x)$**: 기준점 $a$ 를 고정하고 위끝 $x$ 를 변수로 취급한다.
   $$F(x) = \int_a^x f(y)\,dy$$
 
 <!--en:64049371-->
-- **모든 적분은 $F$ 의 차이:** 가법성에 의해 $[x_1, x_2]$ 위의 넓이는 단순히 $\int_{x_1}^{x_2} f(x)\,dx = F(x_2) - F(x_1)$ 이다.
+- **모든 적분은 $F$ 의 차이**: 가법성에 의해 $[x_1, x_2]$ 위의 넓이는 단순히 $\int_{x_1}^{x_2} f(x)\,dx = F(x_2) - F(x_1)$ 이다.
 
 <!--en:43974c66-->
-::: {.slide title="미적분학의 기본 정리 (FTC)"}
+::: {.slide title="미적분학의 기본 정리(FTC)"}
 
 <!--en:9cf82324-->
 [넓이 누적 속도]{.kicker}
 
 <!--en:c5b466c7-->
-- **정리 (FTC 제1정리):** $f$ 가 $[a, b]$ 에서 리만 적분 가능하고 $F(x) = \int_a^x f(y)\,dy$ 라 하자. $f$ 가 연속인 임의의 내부점 $x \in (a, b)$ 에서 $F$ 는 미분 가능하며
+- **정리 (FTC 제1정리)**: $f$ 가 $[a, b]$ 에서 리만 적분 가능하고 $F(x) = \int_a^x f(y)\,dy$ 라 하자. $f$ 가 연속인 임의의 내부점 $x \in (a, b)$ 에서 $F$ 는 미분 가능하며
   $$\frac{dF}{dx}(x) = f(x)$$
 
 <!--en:cce2750c-->
-- **단조성과 가법성을 이용한 조임 정리 증명:** $x \mapsto x+\epsilon$($\epsilon > 0$)으로 살짝 밀면 얇은 조각 하나 $F(x+\epsilon) - F(x) = \int_x^{x+\epsilon} f(y)\,dy$ 가 더해진다. $m_\epsilon = \inf_{[x, x+\epsilon]} f$, $M_\epsilon = \sup_{[x, x+\epsilon]} f$ 라 두면 단조성이 조각 넓이를 두 직사각형 사이에 가둔다.
+- **단조성과 가법성을 이용한 조임 정리 증명**: $x \mapsto x+\epsilon$($\epsilon > 0$)으로 살짝 밀면 얇은 조각 하나 $F(x+\epsilon) - F(x) = \int_x^{x+\epsilon} f(y)\,dy$ 가 더해진다. $m_\epsilon = \inf_{[x, x+\epsilon]} f$, $M_\epsilon = \sup_{[x, x+\epsilon]} f$ 라 두면 단조성이 조각 넓이를 두 직사각형 사이에 가둔다.
   $$m_\epsilon \le \frac{F(x+\epsilon) - F(x)}{\epsilon} \le M_\epsilon$$
   $x$ 에서의 $f$ 연속성에 의해 $\epsilon \to 0$ 일 때 $m_\epsilon, M_\epsilon \to f(x)$ 이다.
 
@@ -489,13 +489,13 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [적분 계산]{.kicker}
 
 <!--en:a4e99498-->
-- **평가 공식 (FTC 제2정리):** $f$ 가 $[a, b]$ 에서 연속이고 **모든** $x \in [a, b]$ 에서 $G'(x) = f(x)$ 이면 $\int_a^b f(x)\,dx = G(b) - G(a)$ 이다.
+- **평가 공식 (FTC 제2정리)**: $f$ 가 $[a, b]$ 에서 연속이고 **모든** $x \in [a, b]$ 에서 $G'(x) = f(x)$ 이면 $\int_a^b f(x)\,dx = G(b) - G(a)$ 이다.
 
 <!--en:da638df0-->
-- **관통 예제:** $\int_0^2 \frac{x}{1+x^2}\,dx = [\tfrac{1}{2}\log(1+x^2)]_0^2 = \tfrac{1}{2}\log 5$.
+- **관통 예제**: $\int_0^2 \frac{x}{1+x^2}\,dx = [\tfrac{1}{2}\log(1+x^2)]_0^2 = \tfrac{1}{2}\log 5$.
 
 <!--en:8afaec73-->
-- **특이 역도함수 함정:** $-1/x$ 이 $x = 0 \in [-1, 1]$ 에서 폭발하므로 $\int_{-1}^1 x^{-2}\,dx = [-1/x]_{-1}^1 = -2$ 로 쓰는 것은 틀린 계산이다.
+- **특이 역도함수 함정**: $-1/x$ 이 $x = 0 \in [-1, 1]$ 에서 폭발하므로 $\int_{-1}^1 x^{-2}\,dx = [-1/x]_{-1}^1 = -2$ 로 쓰는 것은 틀린 계산이다.
 
 <!--en:fbd21dda-->
 ::: {.slide title="[0, 2] 전역에서 누적 넓이 함수 검증하기"}
@@ -513,12 +513,12 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [비유계 정의역과 폭발]{.kicker}
 
 <!--en:5b390940-->
-- **거듭제곱 법칙 수렴 임곗값:**
+- **거듭제곱 법칙 수렴 임곗값**:
   - 무한 꼬리 $\int_1^\infty x^{-s}\,dx = \frac{1}{s-1}$ 은 $s > 1$ 일 때만 수렴한다.
   - 끝점 폭발 $\int_0^1 x^{-s}\,dx = \frac{1}{1-s}$ 은 $s < 1$ 일 때만 수렴한다.
 
 <!--en:103ddd8a-->
-- **두꺼운 꼬리 적률 존재 조건 ($p(x) \propto x^{-s}$):** $s > 1$ 에서 정규화 가능하고, $s > 2$ 에서 유한 평균을, $s > 3$ 에서 유한 분산을 가진다.
+- **두꺼운 꼬리 적률 존재 조건 ($p(x) \propto x^{-s}$)**: $s > 1$ 에서 정규화 가능하고, $s > 2$ 에서 유한 평균을, $s > 3$ 에서 유한 분산을 가진다.
 
 <!--en:b3cacb68-->
 ::: {.slide title="절단 오차 대 이산화 오차"}
@@ -539,10 +539,10 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [곱 법칙 거꾸로 읽기]{.kicker}
 
 <!--en:34809084-->
-- **부분적분:** $\int_a^b u(x)v'(x)\,dx = [u(x)v(x)]_a^b - \int_a^b u'(x)v(x)\,dx$.
+- **부분적분**: $\int_a^b u(x)v'(x)\,dx = [u(x)v(x)]_a^b - \int_a^b u'(x)v(x)\,dx$.
 
 <!--en:35b43f13-->
-- **$w(z) = e^{-z^2/2}$($w' = -zw$)에 대한 스타인 항등식:** $g'(z)w(z)$ 를 부분적분하면 $Z \sim \mathcal{N}(0, 1)$ 에 대해 $\mathbb{E}[Z\,g(Z)] = \mathbb{E}[g'(Z)]$ 를 얻으며, 역도함수 없이 $\mathbb{E}[Z^2] = 1$, $\mathbb{E}[Z^4] = 3$ 이 도출된다.
+- **$w(z) = e^{-z^2/2}$($w' = -zw$)에 대한 스타인 항등식**: $g'(z)w(z)$ 를 부분적분하면 $Z \sim \mathcal{N}(0, 1)$ 에 대해 $\mathbb{E}[Z\,g(Z)] = \mathbb{E}[g'(Z)]$ 를 얻으며, 역도함수 없이 $\mathbb{E}[Z^2] = 1$, $\mathbb{E}[Z^4] = 3$ 이 도출된다.
 
 <!--en:404c679e-->
 ::: {.slide title="1차원 변수 변환 (치환적분)"}
@@ -551,14 +551,14 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [연쇄 법칙 거꾸로 읽기]{.kicker}
 
 <!--en:93faff63-->
-- **거꾸로 읽은 연쇄 법칙:** $G' = f$ 이면 $(G \circ u)'(x) = f(u(x))\,u'(x)$ 이므로 평가 공식으로부터 **1차원 변수 변환 공식**이 나온다.
+- **거꾸로 읽은 연쇄 법칙**: $G' = f$ 이면 $(G \circ u)'(x) = f(u(x))\,u'(x)$ 이므로 평가 공식으로부터 **1차원 변수 변환 공식**이 나온다.
   $$\int_{u(a)}^{u(b)} f(y)\,dy = \int_a^b f(u(x))\,\frac{du}{dx}\,dx$$
 
 <!--en:e4d8fa37-->
-- **기하학적 신축 인자 $du/dx$:** $x$ 위치의 폭 $\epsilon$ 조각은 $y = u(x)$ 위치에서 폭 $\Delta y \approx u'(x)\epsilon$, 높이 $f(u(x))$ 인 상 조각으로 옮겨진다.
+- **기하학적 신축 인자 $du/dx$**: $x$ 위치의 폭 $\epsilon$ 조각은 $y = u(x)$ 위치에서 폭 $\Delta y \approx u'(x)\epsilon$, 높이 $f(u(x))$ 인 상 조각으로 옮겨진다.
 
 <!--en:d3a0c459-->
-- **풀이 예제:** $\int_0^1 x e^{-x^2}\,dx$ 에서 $y = u(x) = x^2$($dy = 2x\,dx$)으로 두면 도함수 인자 $u'(x)$ 가 공급되어 $\tfrac{1}{2}\int_0^1 e^{-y}\,dy = \tfrac{1 - e^{-1}}{2} \approx 0.316$ 을 얻는다.
+- **풀이 예제**: $\int_0^1 x e^{-x^2}\,dx$ 에서 $y = u(x) = x^2$($dy = 2x\,dx$)으로 두면 도함수 인자 $u'(x)$ 가 공급되어 $\tfrac{1}{2}\int_0^1 e^{-y}\,dy = \tfrac{1 - e^{-1}}{2} \approx 0.316$ 을 얻는다.
 
 <!--en:727073f3-->
 ::: {.slide title="이중적분과 곡면 아래의 부피"}
@@ -567,14 +567,14 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [다중적분]{.kicker}
 
 <!--en:8a433bfe-->
-- **구간에서 직사각형 $R = [a, b] \times [c, d]$ 로:** 밑평면을 넓이 $\epsilon^2$ 인 $\epsilon \times \epsilon$ 정사각형들로 덮고 각 칸 위에 높이 $f(x_i, y_j)$ 인 수직 기둥을 세운 뒤 $\epsilon \to 0$ 극한을 취한다.
+- **구간에서 직사각형 $R = [a, b] \times [c, d]$ 로**: 밑평면을 넓이 $\epsilon^2$ 인 $\epsilon \times \epsilon$ 정사각형들로 덮고 각 칸 위에 높이 $f(x_i, y_j)$ 인 수직 기둥을 세운 뒤 $\epsilon \to 0$ 극한을 취한다.
   $$\iint_R f(x, y)\,dx\,dy = \lim_{\epsilon \to 0} \sum_{i, j} \epsilon^2 f(x_i, y_j)$$
 
 <!--en:0f081fb1-->
-- **부호 있는 부피:** 1차원에서와 마찬가지로 $f(x, y) > 0$ 인 영역은 양의 부피를, $f(x, y) < 0$ 인 영역은 음의 부피를 기여한다.
+- **부호 있는 부피**: 1차원에서와 마찬가지로 $f(x, y) > 0$ 인 영역은 양의 부피를, $f(x, y) < 0$ 인 영역은 음의 부피를 기여한다.
 
 <!--en:b1b7e542-->
-- **2차원 가우스 종 곡면:** $[-2, 2]^2$ 위의 곡면 $z = e^{-x^2 - y^2}$ 은 회전 대칭이며 $e^{-x^2}e^{-y^2}$ 으로 인수분해된다.
+- **2차원 가우스 종 곡면**: $[-2, 2]^2$ 위의 곡면 $z = e^{-x^2 - y^2}$ 은 회전 대칭이며 $e^{-x^2}e^{-y^2}$ 으로 인수분해된다.
 
 <!--en:08014634-->
 ::: {.slide title="푸비니 정리와 곱 적분의 인수분해"}
@@ -583,14 +583,14 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [반복 적분]{.kicker}
 
 <!--en:e2809f9b-->
-- **푸비니 정리:** $f$ 가 $R$ 위에서 **절대 적분 가능**하거나($\iint_R |f| < \infty$) 모든 곳에서 $f \ge 0$ 이면(**토넬리 정리**), 어느 순서로 단면을 잘라 적분해도 이중적분과 같다.
+- **푸비니 정리**: $f$ 가 $R$ 위에서 **절대 적분 가능**하거나($\iint_R |f| < \infty$) 모든 곳에서 $f \ge 0$ 이면(**토넬리 정리**), 어느 순서로 단면을 잘라 적분해도 이중적분과 같다.
   $$\iint_R f(x,y)\,dx\,dy = \int_a^b\!\left(\int_c^d f(x,y)\,dy\right)dx$$
 
 <!--en:c53c604c-->
-- **완전히 분리되는 곱 피적분함수:** $f(x, y) = g(x)h(y)$ 이면 안쪽 인자가 밖으로 빠져나와 $\iint_R g(x)h(y)\,dx\,dy = \bigl(\int_a^b g\,dx\bigr)\bigl(\int_c^d h\,dy\bigr)$ 가 된다.
+- **완전히 분리되는 곱 피적분함수**: $f(x, y) = g(x)h(y)$ 이면 안쪽 인자가 밖으로 빠져나와 $\iint_R g(x)h(y)\,dx\,dy = \bigl(\int_a^b g\,dx\bigr)\bigl(\int_c^d h\,dy\bigr)$ 가 된다.
 
 <!--en:b9a1eaee-->
-- **$\iint |f| < \infty$ 가 중요한 이유:** $[0,1]^2$ 위의 $f(x,y) = \frac{x^2-y^2}{(x^2+y^2)^2}$ 은 $\iint |f| = \infty$ 이며 두 적분 순서가 서로 다른 값($+\frac{\pi}{4}$ 대 $-\frac{\pi}{4}$)을 낸다.
+- **$\iint |f| < \infty$ 가 중요한 이유**: $[0,1]^2$ 위의 $f(x,y) = \frac{x^2-y^2}{(x^2+y^2)^2}$ 은 $\iint |f| = \infty$ 이며 두 적분 순서가 서로 다른 값($+\frac{\pi}{4}$ 대 $-\frac{\pi}{4}$)을 낸다.
 
 <!--en:26d649a0-->
 ::: {.slide title="다변수 변수 변환과 야코비 행렬식"}
@@ -599,14 +599,14 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [R^n의 부피 왜곡]{.kicker}
 
 <!--en:a3a7cdc0-->
-- **1차원 신축률 $|u'(x)|$ 에서 $n$ 차원 부피 인자 $|\det \mathbf{J}_{\boldsymbol{\phi}}|$ 로:** $\boldsymbol{\phi} : \Omega \to \mathbb{R}^n$ 을 $C^1$-미분동형사상(열린집합 $\Omega$ 전체에서 연속 미분 가능, 단사, $\det \mathbf{J}_{\boldsymbol{\phi}}(\mathbf{x}) \ne 0$)이라 하자.
+- **1차원 신축률 $|u'(x)|$ 에서 $n$ 차원 부피 인자 $|\det \mathbf{J}_{\boldsymbol{\phi}}|$ 로**: $\boldsymbol{\phi} : \Omega \to \mathbb{R}^n$ 을 $C^1$-미분동형사상(열린집합 $\Omega$ 전체에서 연속 미분 가능, 단사, $\det \mathbf{J}_{\boldsymbol{\phi}}(\mathbf{x}) \ne 0$)이라 하자.
 
 <!--en:d4ebffcd-->
-- **변수 변환 정리:** 임의의 절대 적분 가능 함수 $f$ 에 대해
+- **변수 변환 정리**: 임의의 절대 적분 가능 함수 $f$ 에 대해
   $$\int_{\boldsymbol{\phi}(\Omega)} f(\mathbf{y})\,d\mathbf{y} = \int_{\Omega} f(\boldsymbol{\phi}(\mathbf{x}))\,\bigl|\det \mathbf{J}_{\boldsymbol{\phi}}\bigr|\,d\mathbf{x}$$
 
 <!--en:b8bcabae-->
-- **기하학적 의미:** 국소적으로 $\boldsymbol{\phi}$ 는 야코비 행렬 $\mathbf{J}_{\boldsymbol{\phi}}(\mathbf{x})$ 처럼 작용하여 부피 $d\mathbf{x}$ 인 무한소 정육면체를 부피 $|\det \mathbf{J}_{\boldsymbol{\phi}}(\mathbf{x})|\,d\mathbf{x}$ 인 평행육면체로 보낸다.
+- **기하학적 의미**: 국소적으로 $\boldsymbol{\phi}$ 는 야코비 행렬 $\mathbf{J}_{\boldsymbol{\phi}}(\mathbf{x})$ 처럼 작용하여 부피 $d\mathbf{x}$ 인 무한소 정육면체를 부피 $|\det \mathbf{J}_{\boldsymbol{\phi}}(\mathbf{x})|\,d\mathbf{x}$ 인 평행육면체로 보낸다.
 
 <!--en:47376c4d-->
 ::: {.slide title="정규화 흐름에서의 밀도 변환"}
@@ -615,13 +615,13 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 [심층 생성 모델]{.kicker}
 
 <!--en:7015dbbc-->
-- **확률 질량 보존 ($\mathbf{Y} = \boldsymbol{\phi}(\mathbf{X})$):** $P(\mathbf{Y} \in \boldsymbol{\phi}(\Omega)) = P(\mathbf{X} \in \Omega)$ 는 $p_{\mathbf{Y}}(\boldsymbol{\phi}(\mathbf{x}))\,|\det\mathbf{J}_{\boldsymbol{\phi}}(\mathbf{x})| = p_{\mathbf{X}}(\mathbf{x})$ 를 강제한다.
+- **확률 질량 보존 ($\mathbf{Y} = \boldsymbol{\phi}(\mathbf{X})$)**: $P(\mathbf{Y} \in \boldsymbol{\phi}(\Omega)) = P(\mathbf{X} \in \Omega)$ 는 $p_{\mathbf{Y}}(\boldsymbol{\phi}(\mathbf{x}))\,|\det\mathbf{J}_{\boldsymbol{\phi}}(\mathbf{x})| = p_{\mathbf{X}}(\mathbf{x})$ 를 강제한다.
 
 <!--en:9f20ada0-->
-- **정확한 로그 가능도 공식:** $\log p_{\mathbf{Y}}(\boldsymbol{\phi}(\mathbf{x})) = \log p_{\mathbf{X}}(\mathbf{x}) - \log|\det\mathbf{J}_{\boldsymbol{\phi}}(\mathbf{x})|$.
+- **정확한 로그 가능도 공식**: $\log p_{\mathbf{Y}}(\boldsymbol{\phi}(\mathbf{x})) = \log p_{\mathbf{X}}(\mathbf{x}) - \log|\det\mathbf{J}_{\boldsymbol{\phi}}(\mathbf{x})|$.
 
 <!--en:9c46888b-->
-- **아키텍처 영향:** 삼각/결합(coupling) 흐름 층은 $O(n^3)$ 대신 $O(n)$ 에 $\log|\det\mathbf{J}_{\boldsymbol{\phi}}|$ 를 계산한다.
+- **아키텍처 영향**: 삼각/결합 흐름 층은 $O(n^3)$ 대신 $O(n)$ 에 $\log|\det\mathbf{J}_{\boldsymbol{\phi}}|$ 를 계산한다.
 
 <!--en:513e765a-->
 ::: {.slide title="극좌표를 통한 가우스 적분 계산"}
@@ -633,13 +633,13 @@ e^{-t^2}\,dt$ 로, 곧 증명할 결과에 의해 $x\to\infty$ 일 때 $1$ 로 �
 $e^{-x^2}$ 은 초등 역도함수가 없으므로 $I = \int_{-\infty}^\infty e^{-x^2}\,dx$ 를 제곱해 2차원 적분으로 만든 뒤 극좌표 $\boldsymbol{\phi}(r, \theta) = (r\cos\theta, r\sin\theta)$ 로 바꾸어 계산한다.
 
 <!--en:4676b943-->
-- **1. 제곱 후 인수분해 (푸비니):** $I^2 = \iint_{\mathbb{R}^2} e^{-x^2-y^2}\,dx\,dy$.
+- **1. 제곱 후 인수분해 (푸비니)**: $I^2 = \iint_{\mathbb{R}^2} e^{-x^2-y^2}\,dx\,dy$.
 
 <!--en:d53f6f0f-->
-- **2. 극좌표 야코비 행렬식:** 변의 길이가 $dr$ 과 $r\,d\theta$ 인 극좌표 칸의 부피 인자는 $|\det \mathbf{J}_{\boldsymbol{\phi}}(r, \theta)| = r(\cos^2\theta + \sin^2\theta) = r$ 이다.
+- **2. 극좌표 야코비 행렬식**: 변의 길이가 $dr$ 과 $r\,d\theta$ 인 극좌표 칸의 부피 인자는 $|\det \mathbf{J}_{\boldsymbol{\phi}}(r, \theta)| = r(\cos^2\theta + \sin^2\theta) = r$ 이다.
 
 <!--en:42689474-->
-- **3. 공급된 인자 $r$ 로 적분:**
+- **3. 공급된 인자 $r$ 로 적분**:
   $$I^2 = \int_0^{2\pi}\!\!\int_0^\infty r e^{-r^2}\,dr\,d\theta = 2\pi \cdot \frac{1}{2} = \pi$$
   제곱근을 취하면 $I = \sqrt{\pi} \approx 1.7725$ 를 얻는다.
 
@@ -665,16 +665,16 @@ $\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt{\pi}$ 에 $z = \sqrt{2}\,x$($dz = \s
 미적분학의 기본 정리, 변수 변환, 가우스 적률에 대한 이해를 점검해 보라.
 
 <!--en:d7287dae-->
-1. **적분으로서의 GELU와 ReLU:** $\phi(t) = \frac{1}{\sqrt{2\pi}}e^{-t^2/2}$ 을 표준 정규 밀도, $\Phi(x) = \int_{-\infty}^x \phi(t)\,dt$ 를 그 누적 분포 함수라 하자. 기본 정리와 곱 법칙을 쓰면 $\mathrm{GELU}$ 활성화 $\mathrm{GELU}(x) = x\Phi(x)$ 의 도함수는 무엇인가?
+1. **적분으로서의 GELU와 ReLU**: $\phi(t) = \frac{1}{\sqrt{2\pi}}e^{-t^2/2}$ 을 표준 정규 밀도, $\Phi(x) = \int_{-\infty}^x \phi(t)\,dt$ 를 그 누적 분포 함수라 하자. 기본 정리와 곱 법칙을 쓰면 $\mathrm{GELU}$ 활성화 $\mathrm{GELU}(x) = x\Phi(x)$ 의 도함수는 무엇인가?
 
 <!--en:6cc9f463-->
-2. **적분 순서 바꾸기 (푸비니):** $\int_0^1 \bigl(\int_y^1 e^{-x^2}\,dx\bigr)\,dy$ 의 안쪽 적분은 초등 역도함수가 없다. 삼각형 $0 \le y \le x \le 1$ 위에서 적분 순서를 뒤집어 닫힌 형태로 계산하라.
+2. **적분 순서 바꾸기 (푸비니)**: $\int_0^1 \bigl(\int_y^1 e^{-x^2}\,dx\bigr)\,dy$ 의 안쪽 적분은 초등 역도함수가 없다. 삼각형 $0 \le y \le x \le 1$ 위에서 적분 순서를 뒤집어 닫힌 형태로 계산하면 얼마인가?
 
 <!--en:bec54e73-->
-3. **다변량 가우스 정규화 상수:** $d$ 차원 공분산 행렬 $\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}^\top$($\det \mathbf{L} > 0$)에 대해 $\mathbf{x} = \mathbf{L}\mathbf{z}$ 변환을 이용해 $\int_{\mathbb{R}^d} \exp(-\tfrac{1}{2}\mathbf{x}^\top\boldsymbol{\Sigma}^{-1}\mathbf{x})\,d\mathbf{x}$ 를 계산하라.
+3. **다변량 가우스 정규화 상수**: $d$ 차원 공분산 행렬 $\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}^\top$($\det \mathbf{L} > 0$)에 대해 $\mathbf{x} = \mathbf{L}\mathbf{z}$ 변환을 이용해 $\int_{\mathbb{R}^d} \exp(-\tfrac{1}{2}\mathbf{x}^\top\boldsymbol{\Sigma}^{-1}\mathbf{x})\,d\mathbf{x}$ 를 계산하면 무엇인가?
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:8f1e644c-->
 1. 기본 정리에 의해 $\Phi'(x) = \phi(x)$ 이므로 곱 법칙을 적용하면 $\mathrm{GELU}'(x) = \Phi(x) + x\phi(x)$ 를 얻는다.
@@ -698,7 +698,7 @@ $\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt{\pi}$ 에 $z = \sqrt{2}\,x$($dz = \s
 | **정적분과 편향** | $\int_a^b f(x)\,dx = \lim_{\|P\|\to 0}\sum_i f(\xi_i)\Delta x_i$ | 좌측 합 편향은 $\tfrac{\epsilon}{2}(f(a)-f(b))$; 대칭 종 곡선에서는 소멸 |
 
 <!--en:7954d658-->
-| **미적분학의 기본 정리 (FTC)** | $\frac{d}{dx}\int_a^x f(y)\,dy = f(x)$; $\int_a^b f(x)\,dx = G(b)-G(a)$ | 조각 합산을 역미분으로 대체 ($[a,b]$ 에서 $G'=f$) |
+| **미적분학의 기본 정리(FTC)** | $\frac{d}{dx}\int_a^x f(y)\,dy = f(x)$; $\int_a^b f(x)\,dx = G(b)-G(a)$ | 조각 합산을 역미분으로 대체 ($[a,b]$ 에서 $G'=f$) |
 
 <!--en:ba75b645-->
 | **거듭제곱 이상적분 판정** | $\int_1^\infty x^{-s}dx = \frac{1}{s-1}$ ($s>1$); $\int_0^1 x^{-s}dx = \frac{1}{1-s}$ ($s<1$) | 두꺼운 꼬리 분포의 유한 평균·분산 조건 결정 |

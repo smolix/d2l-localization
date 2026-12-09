@@ -12,3 +12,5 @@ b2003c72: Korean SOV word order reorders inline tokens.
 2f14ccf6: Korean SOV word order reorders inline tokens.
 6dab85d5: Korean SOV word order reorders inline tokens.
 2b8f960b: Korean SOV word order reorders inline tokens.
+- `699fc9ea`: attach parenthetical shape(seed, step, ...) without leading space (§2.2, §3.3)
+- `f17039da`: use wave dash ~ for percentage range 25~75% & move colon outside bold (§2.2, §2.4)

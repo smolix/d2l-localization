@@ -19,3 +19,14 @@ d0aa2913: Korean SOV word order reorders inline tokens.
 951dbff6: Korean SOV word order reorders inline tokens.
 e7632779: Korean SOV word order reorders inline tokens.
 16ebe4d9: Korean SOV word order reorders inline tokens.
+- `b8a0c51e`: ko/style.md §1.1: full-sentence caption must use 합니다체
+- `81e3b766`: ko/style.md §1.1: proposition statement in 합니다체
+- `1622e42d`: ko/style.md §1.1: proposition statement in 합니다체
+- `4ca3db05`: ko/style.md §1.1: full-sentence caption must use 합니다체
+- `8952f9ff`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `334a9eb7`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `1a3f826c`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `66c5e62b`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `d88c4699`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `bb7116ae`: ko/decisions.md & ko/style.md §5.3: harmonize Tier-2 Newton–Schulz across slides
+- `848c8ee2`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides

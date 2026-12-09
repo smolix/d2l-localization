@@ -19,3 +19,16 @@ ea213e18: Korean SOV word order reorders inline tokens.
 9c649b53: Korean SOV word order reorders inline tokens.
 ba347460: Korean SOV word order reorders inline tokens.
 aadb6a96: Korean SOV word order reorders inline tokens.
+- `426e7ac3`: Convert full-sentence figure caption from 한다체 to 합니다체 (§1.1)
+- `e34b34f1`: Convert proposition statement uniformly to 합니다체 (§1.1)
+- `9c7ce807`: Convert proof sentence to 합니다체 (§1.1)
+- `b2d6f59f`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `de7c92a7`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `0f8b3ad5`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `5ab442db`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `f497f485`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `48925e4e`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `5a320c57`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `8502c261`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `4e5e3f43`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `52b8d0d8`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

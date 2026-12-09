@@ -12,3 +12,7 @@ df0273ff: Korean SOV word order reorders inline tokens.
 ee1df048: Korean SOV word order reorders inline tokens.
 5a73af4e: Korean SOV word order reorders inline tokens.
 ca5ab381: Korean SOV word order reorders inline tokens.
+- `e46f10de`: Convert full-sentence figure caption from 한다체 to 합니다체 (§1.1)
+- `de626095`: Convert proposition statement uniformly to 합니다체 (§1.1)
+- `a470dc02`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `48dedfb4`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

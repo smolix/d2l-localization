@@ -10,3 +10,14 @@ e5e99b0c: Korean SOV word order reorders inline tokens.
 507a57ec: Korean SOV word order reorders inline tokens.
 1cbdf2ab: Korean SOV word order reorders inline tokens.
 37da18ea: Korean SOV word order reorders inline tokens.
+- `ab398937`: §1.1 formal 하십시오체 in exercises
+- `2e8c089b`: §1.1 slide_text concise 한다체/개조식 register
+- `929b7671`: §6.2B canonical kicker: 이해도 점검
+- `b5401de3`: §1.1 slide_text concise 한다체/개조식 register
+- `b4347abb`: §1.1 slide_text concise 한다체/개조식 register
+- `929b7671-2`: §6.2B canonical kicker: 이해도 점검
+- `557b98b6`: §6.1 move colon outside bold in **정답**:
+- `34b62cec`: §1.1 slide_text concise 한다체/개조식 register
+- `35caf3b6`: §1.1 slide_text concise 한다체/개조식 register
+- `6b05e7e2`: §1.1 slide_text concise 한다체/개조식 register
+- `408fcbdb`: §6.2B canonical kicker: 절 핵심 요약

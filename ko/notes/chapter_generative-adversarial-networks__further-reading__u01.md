@@ -6,3 +6,4 @@
 83ff3113: Korean SOV word order reorders inline tokens.
 900beb96: Korean SOV word order reorders inline tokens.
 d598dcf4: Korean SOV word order reorders inline tokens.
+- `cef17807`: §3.3 영문 병기 내 보통명사 소문자화

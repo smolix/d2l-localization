@@ -15,3 +15,12 @@ e9dbe493: Korean SOV word order reorders inline tokens.
 4fc00667: Korean SOV word order reorders inline tokens.
 7552b150: Korean SOV word order reorders inline tokens.
 0a22239d: Korean SOV word order reorders inline tokens.
+- `eb25d4cd`: Convert proposition statement to 합니다체 (§1.1)
+- `d5458c98`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `9145b8b2`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `8ce85456`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `05131c66`: Nominalize proposition title and convert prose to 합니다체 (§1.1)
+- `1835e6e4`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `29cba9ab`: Avoid '10배 줄어들다' reduction calque while preserving protected '$10$' (§4)
+- `5b2143c3`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `f30c382d`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

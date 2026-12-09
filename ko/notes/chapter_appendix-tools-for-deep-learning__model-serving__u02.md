@@ -5,3 +5,5 @@
 269bd065: a tenth -> 1/10, three -> 3.
 da8f655b: Korean SOV word order reorders inline tokens.
 5335d342: Korean SOV word order reorders inline tokens.
+- `f5398fb9`: replace body-prose 하십시오 with academic 합니다체 (§1.1)
+- `59bb69c7`: strip forbidden English glosses from exercise (§3.3 Rule 1)

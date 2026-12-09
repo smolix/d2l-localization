@@ -29,10 +29,10 @@
 :numref:`fig_mdl-opt-lagrange-tangency` 에서는 최적점의 기하학적 징표를 보여 줍니다. $f$ 의 등위집합이 원을 *가로질러* 지나가는 실행 가능 점 위에 서 있다고 합시다. 그러면 $\nabla f$ 는 원의 접선 방향을 따라 0이 아닌 성분을 가지므로 실행 가능 집합을 벗어나지 않은 채 그 성분 반대쪽으로 원을 따라 미끄러지면 $f$ 가 줄어듭니다. 따라서 그러한 점은 최적일 수 없습니다. 최적점은 오직 등위집합이 원에 *접하여* 원을 따른 모든 이동이 1차 근사에서 $f$ 를 변화시키지 않는 곳에서만 나타날 수 있습니다. 접하는 곡선들은 평행한 법선 벡터를 공유하므로 최적점에서 $\nabla f$ 는 반드시 $\nabla h$ 의 스칼라 배여야 합니다.
 
 <!--en:c119099e-->
-![단위 원 $h(\mathbf{x})=0$ 위에서 $\mathbf{y}=(3,4)$ 에 대한 $f=\tfrac12\|\mathbf{x}-\mathbf{y}\|^2$ 최소화. 등위집합이 원을 가로지르는 곳에서는 $\nabla f$ 가 제약을 따른 성분을 가져 실행 가능한 하강 방향이 생긴다. $\mathbf{x}^\star=(0.6,0.8)$ 에서는 등위집합이 원에 접하며 $\nabla f=-4\,\nabla h$ 이다. 대척점 $(-0.6,-0.8)$ 역시 $\nu=-6$ 으로 접함 조건을 만족하며 최대점이 된다.](../img/mdl-opt-lagrange-tangency.svg)
+![단위 원 $h(\mathbf{x})=0$ 위에서 $\mathbf{y}=(3,4)$ 에 대한 $f=\tfrac12\|\mathbf{x}-\mathbf{y}\|^2$ 최소화. 등위집합이 원을 가로지르는 곳에서는 $\nabla f$ 가 제약을 따른 성분을 가져 실행 가능한 하강 방향이 생깁니다. $\mathbf{x}^\star=(0.6,0.8)$ 에서는 등위집합이 원에 접하며 $\nabla f=-4\,\nabla h$ 입니다. 대척점 $(-0.6,-0.8)$ 역시 $\nu=-6$ 으로 접함 조건을 만족하며 최대점이 됩니다.](../img/mdl-opt-lagrange-tangency.svg)
 
 <!--en:00542f2e-->
-**명제 (라그랑주 조건).** *$\mathbf{x}^\star$ 가 $\{\mathbf{x} : h(\mathbf{x}) = 0\}$ 위에서 $f$ 의 국소 최소점이라 하자. $f$ 는 $\mathbf{x}^\star$ 에서 미분 가능하고, $h$ 는 $\mathbf{x}^\star$ 근방에서 연속 미분 가능하며, $\nabla h(\mathbf{x}^\star) \neq \mathbf{0}$ 이라 가정하자. 그러면 다음을 만족하는 유일한 스칼라 $\nu^\star$, 곧 **라그랑주 승수**(Lagrange multiplier)가 존재한다:*
+**명제 (라그랑주 조건).** *$\mathbf{x}^\star$ 가 $\{\mathbf{x} : h(\mathbf{x}) = 0\}$ 위에서 $f$ 의 국소 최소점이라 합시다. $f$ 는 $\mathbf{x}^\star$ 에서 미분 가능하고, $h$ 는 $\mathbf{x}^\star$ 근방에서 연속 미분 가능하며, $\nabla h(\mathbf{x}^\star) \neq \mathbf{0}$ 이라 가정합시다. 그러면 다음을 만족하는 유일한 스칼라 $\nu^\star$, 곧 **라그랑주 승수**(Lagrange multiplier)가 존재합니다:*
 
 <!--en:a8e53cd0-->
 말로 풀면 목적 함수의 그레이디언트가 제약 조건 법선 벡터의 상수 배와 균형을 이룹니다. 이는 제약 조건을 $g(\mathbf{x}) = c$ 로, 조건을 $\nabla f = \mu\,\nabla g$ 로 적었던 :numref:`subsec_mdl-lagrange` 의 라그랑주 조건과 똑같은 결과입니다. $h = g - c$, $\nu = -\mu$ 로 놓으면 두 형태가 일치하며 여기서는 곧이어 도입할 라그랑주 함수의 부호와 맞추기 위해 덧셈 부호를 씁니다.
@@ -134,7 +134,7 @@ $\nabla f$ 가 0과 한참 멀리 떨어져 있음에도 정류성이 성립합�
 :numref:`fig_mdl-opt-kkt-active-set` 에서는 정류성과 쌍대 실행 가능성이 함께 만드는 기하학을 보여 줍니다. 최적점에서 하강 방향 $-\nabla f$ 는 활성 제약들의 바깥쪽 법선들이 만드는 음이 아닌 선형 결합이어야 합니다. 동치로 말하면 $-\nabla f$ 는 바깥쪽 법선들이 생성하는 원뿔(*법선 원뿔*, normal cone) 안에 놓이며 비활성 제약들은 아무것도 기여하지 않습니다.
 
 <!--en:426e7ac3-->
-![두 부등식 제약으로 정의된 실행 가능 영역 위 KKT 조건의 기하학. (a)에서는 $\mathbf{x}^\star$ 에서 한 제약만 활성이고 다른 제약은 비활성이다. $-\nabla f$ 는 $\lambda_1 > 0$ 과 함께 활성 바깥쪽 법선과 정렬되고 $\lambda_2 = 0$ 이다. (b)에서는 모서리에서 두 제약이 모두 활성이므로 $-\nabla f$ 는 두 바깥쪽 법선이 생성하는 음영 법선 원뿔 안에 놓여야 한다. 주황색 호는 비제약 최소화점(+) 주위의 $f$ 등위집합을 나타낸다.](../img/mdl-opt-kkt-active-set.svg)
+![두 부등식 제약으로 정의된 실행 가능 영역 위 KKT 조건의 기하학. (a)에서는 $\mathbf{x}^\star$ 에서 한 제약만 활성이고 다른 제약은 비활성입니다. $-\nabla f$ 는 $\lambda_1 > 0$ 과 함께 활성 바깥쪽 법선과 정렬되고 $\lambda_2 = 0$ 입니다. (b)에서는 모서리에서 두 제약이 모두 활성이므로 $-\nabla f$ 는 두 바깥쪽 법선이 생성하는 음영 법선 원뿔 안에 놓여야 합니다. 주황색 호는 비제약 최소화점(+) 주위의 $f$ 등위집합을 나타냅니다.](../img/mdl-opt-kkt-active-set.svg)
 
 <!--en:98f28c69-->
 라그랑주 조건과 마찬가지로 KKT 조건도 1계 조건이어서 그 자체만으로는 충분조건이 되지 못합니다. $x - 1 \le 0$ 과 $-1 - x \le 0$ 으로 적은 $[-1, 1]$ 위에서 $f(x) = -x^2$ 을 최소화하는 문제를 생각해 보십시오. $x = 0$ 에서는 그레이디언트가 0이고 두 제약 모두 비활성이며 두 승수를 모두 0으로 놓으면 네 가지 KKT 조건이 전부 만족되지만, $x = 0$ 은 *최대점*입니다. 실제 최소점 $x = \pm 1$ 역시 각각의 활성 경계 제약에 승수 $2$ 를 갖는 KKT 점입니다.
@@ -158,13 +158,13 @@ $\nabla f$ 가 0과 한참 멀리 떨어져 있음에도 정류성이 성립합�
 볼록성은 둘째 질문도 명쾌히 해결해 주어 이 절에서 가장 유용한 단일 결과를 내놓습니다.
 
 <!--en:e34b34f1-->
-**명제 (볼록성 아래에서의 KKT 충분성).** *:eqref:`eq_mdl-opt-standard-problem` 의 문제에서 $f$ 와 모든 $g_i$ 가 볼록이고 미분 가능하며 모든 $h_j$ 가 아핀이라 하자. $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 :eqref:`eq_mdl-opt-kkt` 의 KKT 조건을 만족하면 $\mathbf{x}^\star$ 는 전역 최소점이다.*
+**명제 (볼록성 아래에서의 KKT 충분성).** *:eqref:`eq_mdl-opt-standard-problem` 의 문제에서 $f$ 와 모든 $g_i$ 가 볼록이고 미분 가능하며 모든 $h_j$ 가 아핀이라 합시다. $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 :eqref:`eq_mdl-opt-kkt` 의 KKT 조건을 만족하면 $\mathbf{x}^\star$ 는 전역 최소점입니다.*
 
 <!--en:5342166d-->
-**증명.** $\varphi(\mathbf{x}) = \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 라 정의하자. $\lambda_i^\star \ge 0$ 이므로 $\varphi$ 는 볼록 함수들의 음이 아닌 결합에 아핀 항들을 더한 것이어서 $\varphi$ 는 볼록 함수이다. 정류성은 $\nabla\varphi(\mathbf{x}^\star) = \mathbf{0}$ 이라 말하므로 $\mathbf{x}^\star$ 는 $\mathbb{R}^n$ 전체에서 $\varphi$ 의 *전역* 최소화점이다. 이제 임의의 실행 가능한 점 $\mathbf{x}$ 를 택하자. $\lambda_i^\star \ge 0$, $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 이므로 다음이 성립한다:
+**증명.** $\varphi(\mathbf{x}) = \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 라 정의합시다. $\lambda_i^\star \ge 0$ 이므로 $\varphi$ 는 볼록 함수들의 음이 아닌 결합에 아핀 항들을 더한 것이어서 $\varphi$ 는 볼록 함수입니다. 정류성은 $\nabla\varphi(\mathbf{x}^\star) = \mathbf{0}$ 이라 말하므로 $\mathbf{x}^\star$ 는 $\mathbb{R}^n$ 전체에서 $\varphi$ 의 *전역* 최소화점입니다. 이제 임의의 실행 가능한 점 $\mathbf{x}$ 를 택합시다. $\lambda_i^\star \ge 0$, $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 이므로 다음이 성립합니다:
 
 <!--en:9c7ce807-->
-여기서 마지막 등호는 상보적 여유성($\sum_i \lambda_i^\star g_i(\mathbf{x}^\star) = 0$)과 주 실행 가능성($h_j(\mathbf{x}^\star) = 0$)에서 따른다. $\blacksquare$
+여기서 마지막 등호는 상보적 여유성($\sum_i \lambda_i^\star g_i(\mathbf{x}^\star) = 0$)과 주 실행 가능성($h_j(\mathbf{x}^\star) = 0$)에서 따릅니다. $\blacksquare$
 
 <!--en:5fe45b2c-->
 이 짧은 증명 속에 숨어 있는 더 넓은 원리에 주목하십시오. $\boldsymbol{\lambda} \ge 0$ 인 *임의의* 고정 승수에 대해 첫째 부등식은 모든 실행 가능 $\mathbf{x}$ 에서 성립하므로 $\mathbf{x}$ 에 대해 라그랑주 함수를 최소화하면 언제나 제약 최적값의 하한이 나오며, KKT 승수에서는 그 하한이 정확히 일치합니다. :numref:`sec_mdl-lagrangian-duality` 에서는 이 관찰 하나로부터 쌍대성 이론 전체를 구축합니다. 정리하면 볼록 문제에서 KKT 조건은 언제나 충분조건이며, Slater 조건 아래에서는 필요조건이기도 하여 전역 최소점들을 완전히 특성화합니다.
@@ -179,7 +179,7 @@ KKT 조건은 최적점을 어떻게 *알아보는지* 알려 주며 단순한 �
 ### 볼록 집합 위로의 사영
 
 <!--en:8c34800f-->
-공집합이 아닌 닫힌 볼록 집합 $C \subseteq \mathbb{R}^n$ 에 대해 점 $\mathbf{y}$ 의 $C$ 위로의 **사영**(projection)은 $\mathbf{y}$ 에 가장 가까운 $C$ 의 유일한 점입니다:
+공집합이 아닌 닫힌 볼록 집합 $C \subseteq \mathbb{R}^n$ 에 대해 점 $\mathbf{y}$ 의 $C$ 위로의 **사영**은 $\mathbf{y}$ 에 가장 가까운 $C$ 의 유일한 점입니다:
 
 <!--en:a4eeda9a-->
 왜 유일한 최소화점이 항상 존재할까요? 최적점을 배제하지 않으면서 $\mathbf{y}$ 를 중심으로 한 큰 닫힌 공과 $C$ 를 교집합할 수 있고, 그 교집합은 유계 닫힌집합(따라서 컴팩트)이어서 연속 목적 함수가 그 위에서 최솟값을 달성하기 때문입니다. 이어서 제곱 거리의 엄격 볼록성이 동점을 배제하여 $\Pi_C$ 를 잘 정의된 사상으로 만듭니다.
@@ -194,7 +194,7 @@ KKT 조건은 최적점을 어떻게 *알아보는지* 알려 주며 단순한 �
 기하학적으로 *잔차* 벡터 $\mathbf{y} - \Pi_C(\mathbf{y})$ 는 $\Pi_C(\mathbf{y})$ 에서 임의의 점 $\mathbf{x} \in C$ 로 향하는 벡터와 최소 $90^\circ$ 이상의 각을 이룹니다(:numref:`fig_mdl-opt-projection-inequality` 패널 (a)). 달리 말하면 $\Pi_C(\mathbf{y})$ 를 지나고 법선이 $\mathbf{y} - \Pi_C(\mathbf{y})$ 인 초평면은 집합 $C$ 전체를 건너편에 두는 $C$ 의 *지지 초평면*(supporting hyperplane)입니다.
 
 <!--en:d2333d33-->
-![(a) 잔차 $\mathbf{y}-\Pi_C(\mathbf{y})$ 는 $C$ 안으로 향하는 모든 방향과 최소 $90^\circ$ 이상의 각을 이루므로 $C$ 전체가 $\Pi_C(\mathbf{y})$ 를 지나는 지지 직선 건너편에 놓인다. (b) 닫힌 볼록 집합 위로의 사영은 결코 거리를 늘리지 않는다: $\|\mathbf{u}-\mathbf{v}\|\le\|\mathbf{x}-\mathbf{x}'\|$.](../img/mdl-opt-projection-inequality.svg)
+![(a) 잔차 $\mathbf{y}-\Pi_C(\mathbf{y})$ 는 $C$ 안으로 향하는 모든 방향과 최소 $90^\circ$ 이상의 각을 이루므로 $C$ 전체가 $\Pi_C(\mathbf{y})$ 를 지나는 지지 직선 건너편에 놓입니다. (b) 닫힌 볼록 집합 위로의 사영은 결코 거리를 늘리지 않습니다: $\|\mathbf{u}-\mathbf{v}\|\le\|\mathbf{x}-\mathbf{x}'\|$.](../img/mdl-opt-projection-inequality.svg)
 
 <!--en:b44cc86a-->
 관통 예제에서 이 부등식을 확인해 봅시다. 단위 원판 위로 사영한 $\mathbf{y} = (3, 4)$ 에서 잔차는 $(2.4, 3.2) = 4\,(0.6, 0.8)$—역시 승수 곱하기 바깥쪽 법선—입니다. $\|\mathbf{x}\| \le 1$ 인 임의의 $\mathbf{x}$ 에 대해
@@ -206,16 +206,16 @@ KKT 조건은 최적점을 어떻게 *알아보는지* 알려 주며 단순한 �
 그 못지않게 중요한 점으로 둔각 부등식은 *충분조건*이기도 합니다. 어떤 점 $\hat{\mathbf{x}} \in C$ 가 :eqref:`eq_mdl-opt-proj-variational` 의 부등식을 만족한다고 가정하고 $\hat{\mathbf{x}}$ 에서의 그레이디언트가 $\hat{\mathbf{x}} - \mathbf{y}$ 인 $\varphi(\mathbf{x}) = \tfrac12\|\mathbf{x} - \mathbf{y}\|^2$ 을 적어 봅시다. 미분 가능한 볼록 함수는 언제나 자신의 접평면들 위쪽에 놓이므로(:numref:`sec_mdl-convexity`), $\varphi(\mathbf{x}) \ge \varphi(\hat{\mathbf{x}}) + (\hat{\mathbf{x}} - \mathbf{y})^\top(\mathbf{x} - \hat{\mathbf{x}})$ 가 성립합니다. 가정에 의해 마지막 항은 모든 $\mathbf{x} \in C$ 에 대해 음이 아니므로 $C$ 전체에서 $\varphi(\mathbf{x}) \ge \varphi(\hat{\mathbf{x}})$ 가 되어 $\hat{\mathbf{x}} = \Pi_C(\mathbf{y})$ 임이 증명됩니다. 즉 :eqref:`eq_mdl-opt-proj-variational` 의 조건은 사영을 *완전히 특성화*합니다. 사영이 결코 거리를 늘리지 않는다는 사실을 필두로 사영 알고리즘에 필요한 모든 성질이 여기서 곧장 흘러나옵니다.
 
 <!--en:642a6c04-->
-**명제 (사영은 비팽창적이다).** *공집합이 아닌 닫힌 볼록 집합 $C$ 와 모든 $\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$ 에 대해 다음이 성립한다:*
+**명제 (사영의 비팽창성).** *공집합이 아닌 닫힌 볼록 집합 $C$ 와 모든 $\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$ 에 대해 다음이 성립합니다:*
 
 <!--en:2d947fd4-->
-**증명.** $\mathbf{u} = \Pi_C(\mathbf{x})$, $\mathbf{v} = \Pi_C(\mathbf{y})$ 라 놓자. 먼저 $\mathbf{v} \in C$ 와 함께 $\mathbf{x}$ 에서, 이어서 $\mathbf{u} \in C$ 와 함께 $\mathbf{y}$ 에서 :eqref:`eq_mdl-opt-proj-variational` 의 부등식을 두 번 적용하면 다음을 얻는다:
+**증명.** $\mathbf{u} = \Pi_C(\mathbf{x})$, $\mathbf{v} = \Pi_C(\mathbf{y})$ 라 놓읍시다. 먼저 $\mathbf{v} \in C$ 와 함께 $\mathbf{x}$ 에서, 이어서 $\mathbf{u} \in C$ 와 함께 $\mathbf{y}$ 에서 :eqref:`eq_mdl-opt-proj-variational` 의 부등식을 두 번 적용하면 다음을 얻습니다:
 
 <!--en:f0a903c8-->
-두 부등식을 더하면 $(\mathbf{x} - \mathbf{y} - (\mathbf{u} - \mathbf{v}))^\top(\mathbf{v} - \mathbf{u}) \le 0$ 이 되며 코시–슈바르츠 부등식을 써서 정리하면 다음과 같다:
+두 부등식을 더하면 $(\mathbf{x} - \mathbf{y} - (\mathbf{u} - \mathbf{v}))^\top(\mathbf{v} - \mathbf{u}) \le 0$ 이 되며 코시–슈바르츠 부등식을 써서 정리하면 다음과 같습니다:
 
 <!--en:13a2457c-->
-양변을 $\|\mathbf{u} - \mathbf{v}\|$ 로 나누면 증명이 끝난다($\|\mathbf{u} - \mathbf{v}\| = 0$ 일 때는 자명하다). $\blacksquare$
+양변을 $\|\mathbf{u} - \mathbf{v}\|$ 로 나누면 증명이 끝납니다($\|\mathbf{u} - \mathbf{v}\| = 0$ 일 때는 자명합니다). $\blacksquare$
 
 <!--en:002a81d0-->
 :numref:`fig_mdl-opt-projection-inequality` 의 패널 (b)가 이를 시각적으로 보여 줍니다. 원판 바깥의 두 점은 언제나 그 사영들 이상으로 멀리 떨어져 있습니다. 여기서 $C$ 의 볼록성은 필수적입니다. 비볼록 2점 집합 $C = \{-1, 1\}$ 을 택하면 $y = 0.01$ 은 $1$ 로 사영되고 $y = -0.01$ 은 $-1$ 로 사영되어 입력 차이 $0.02$ 가 출력 차이 $2$ 로 백 배 벌어지며 $y = 0$ 에서는 사영이 유일하지조차 않습니다. 비볼록 집합 위로의 사영은 불연속이면서 다가(multivalued) 사상이 될 수 있습니다.
@@ -236,13 +236,13 @@ KKT 조건은 최적점을 어떻게 *알아보는지* 알려 주며 단순한 �
 추가된 사영 스텝이 경사 하강법을 늦출까요? 놀랍게도 그렇지 않으며 비팽창성이 세 줄짜리 증명을 내놓습니다.
 
 <!--en:7a541b5f-->
-**명제 (PGD는 최소한 GD만큼 빠르게 수축한다).** *$C$ 가 공집합이 아닌 닫힌 볼록 집합이고, $f$ 는 어떤 $0 < \mu \le L$ 에 대해 $\mu\mathbf{I} \preceq \nabla^2 f \preceq L\mathbf{I}$ 를 만족하는 두 번 연속 미분 가능한 함수이며, $\mathbf{x}^\star$ 는 $C$ 위에서 $f$ 의 최소화점이고 $\eta > 0$ 이라 하자. 그러면 :eqref:`eq_mdl-opt-pgd` 의 반복해들은 다음을 만족한다:*
+**명제 (PGD의 수축 속도 보존).** *$C$ 가 공집합이 아닌 닫힌 볼록 집합이고, $f$ 는 어떤 $0 < \mu \le L$ 에 대해 $\mu\mathbf{I} \preceq \nabla^2 f \preceq L\mathbf{I}$ 를 만족하는 두 번 연속 미분 가능한 함수이며, $\mathbf{x}^\star$ 는 $C$ 위에서 $f$ 의 최소화점이고 $\eta > 0$ 이라 합시다. 그러면 :eqref:`eq_mdl-opt-pgd` 의 반복해들은 다음을 만족합니다:*
 
 <!--en:203438c2-->
-**증명.** (i) $\mathbf{x}^\star$ 는 PGD의 고정점이므로 $\mathbf{b} = \mathbf{x}^\star - \eta\nabla f(\mathbf{x}^\star)$ 로 놓아 $\mathbf{x}^\star = \Pi_C(\mathbf{b})$ 라 쓸 수 있다. (ii) 바로 이 $\mathbf{b}$ 선택이 핵심 단계이다. $\mathbf{x}_k - \eta\nabla f(\mathbf{x}_k)$ 와 $\mathbf{b}$ 에 비팽창성을 적용하면 사영이 통째로 벗겨진다:
+**증명.** (i) $\mathbf{x}^\star$ 는 PGD의 고정점이므로 $\mathbf{b} = \mathbf{x}^\star - \eta\nabla f(\mathbf{x}^\star)$ 로 놓아 $\mathbf{x}^\star = \Pi_C(\mathbf{b})$ 라 쓸 수 있습니다. (ii) 바로 이 $\mathbf{b}$ 선택이 핵심 단계입니다. $\mathbf{x}_k - \eta\nabla f(\mathbf{x}_k)$ 와 $\mathbf{b}$ 에 비팽창성을 적용하면 사영이 통째로 벗겨집니다:
 
 <!--en:ad13a624-->
-(iii) $\mathbf{x}^\star$ 와 $\mathbf{x}_k$ 를 잇는 선분을 따라 미적분학의 기본 정리를 적용하면 $\bar{\mathbf{H}} = \int_0^1 \nabla^2 f(\mathbf{x}^\star + t(\mathbf{x}_k - \mathbf{x}^\star))\,dt$ 에 대해 $\nabla f(\mathbf{x}_k) - \nabla f(\mathbf{x}^\star) = \bar{\mathbf{H}}(\mathbf{x}_k - \mathbf{x}^\star)$ 이다. 이 평균 헤세 행렬은 모든 고윳값이 $[\mu, L]$ 에 놓이는 대칭 행렬이므로 $\mathbf{I} - \eta\bar{\mathbf{H}}$ 의 모든 고윳값은 $h \in [\mu, L]$ 인 $1 - \eta h$ 형태를 띠며 절댓값이 최대 $\rho$ 이하이다. 따라서 우변은 최대 $\rho\,\|\mathbf{x}_k - \mathbf{x}^\star\|$ 이하이다. $\blacksquare$
+(iii) $\mathbf{x}^\star$ 와 $\mathbf{x}_k$ 를 잇는 선분을 따라 미적분학의 기본 정리를 적용하면 $\bar{\mathbf{H}} = \int_0^1 \nabla^2 f(\mathbf{x}^\star + t(\mathbf{x}_k - \mathbf{x}^\star))\,dt$ 에 대해 $\nabla f(\mathbf{x}_k) - \nabla f(\mathbf{x}^\star) = \bar{\mathbf{H}}(\mathbf{x}_k - \mathbf{x}^\star)$ 입니다. 이 평균 헤세 행렬은 모든 고윳값이 $[\mu, L]$ 에 놓이는 대칭 행렬이므로 $\mathbf{I} - \eta\bar{\mathbf{H}}$ 의 모든 고윳값은 $h \in [\mu, L]$ 인 $1 - \eta h$ 형태를 띠며 절댓값이 최대 $\rho$ 이하입니다. 따라서 우변은 최대 $\rho\,\|\mathbf{x}_k - \mathbf{x}^\star\|$ 이하입니다. $\blacksquare$
 
 <!--en:79b0690d-->
 (ii) 단계가 사영을 제거하고 나면 남는 것은 비제약 경사 하강법의 수축뿐입니다. 이차함수 $f = \tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 에서는 $\bar{\mathbf{H}} = \mathbf{A}$ 가 되어 (iii) 단계가 :numref:`sec_mdl-gradient-based-optimization` 의 정확한 모드별 계수 $|1 - \eta\lambda_i(\mathbf{A})|$($0 < \eta < 2/L$ 일 때마다 엄격히 $1$ 미만)를 복원합니다. 강볼록하지 않은 볼록 $L$-매끄러운 $f$ 에서도 $\eta = 1/L$ 인 PGD는 마찬가지로 경사 하강법의 목적 함숫값 속도 $O(1/k)$ 을 그대로 보존합니다 :cite:`Nesterov.2018`.
@@ -287,7 +287,7 @@ $\Pi_C$ 를 저렴하게 계산할 수 있는 곳이라면 어디서든 PGD는 �
 유효한 가장 큰 선택은 $k = 2$ 이며 이로부터 $\tau = 0.2$ 와 $\mathbf{x}^\star = (0.7, 0.3, 0)$ 을 얻습니다(:numref:`fig_mdl-opt-simplex-threshold`). 비교를 위해 같은 점수에 소프트맥스를 적용하면 모든 원소가 엄격하게 양수로 남는 $(0.50, 0.33, 0.17)$ 이 나옵니다.
 
 <!--en:88237bd5-->
-![(a) 확률 심플렉스 위로 $\mathbf{y}=(0.9,0.5,-0.2)$ 를 사영한 결과: 모든 점수를 임곗값 $\tau=0.2$ 만큼 내린 뒤 0에서 클리핑하며 $\tau$ 는 $\sum_i x_i=1$ 로 유일하게 결정된다. (b) 같은 점수에 적용한 소프트맥스는 모든 좌표를 엄격한 양수로 유지한다.](../img/mdl-opt-simplex-threshold.svg)
+![(a) 확률 심플렉스 위로 $\mathbf{y}=(0.9,0.5,-0.2)$ 를 사영한 결과: 모든 점수를 임곗값 $\tau=0.2$ 만큼 내린 뒤 0에서 클리핑하며 $\tau$ 는 $\sum_i x_i=1$ 로 유일하게 결정됩니다. (b) 같은 점수에 적용한 소프트맥스는 모든 좌표를 엄격한 양수로 유지합니다.](../img/mdl-opt-simplex-threshold.svg)
 
 <!--en:4054936f-->
 두 가지 간단한 관찰이 이 손 계산을 일반 알고리즘으로 바꾸어 줍니다. 첫째, *지지집합* $\{i : x_i^\star > 0\}$ 은 언제나 가장 큰 점수들로 이루어집니다. $y_i > y_j$ 이고 $x_j^\star > 0$ 이면 $x_i^\star \ge y_i - \tau > y_j - \tau = x_j^\star > 0$ 이기 때문입니다(*활성* 부호 제약들은 나머지 0인 좌표들입니다). 둘째, 점수를 $u_1 \ge \cdots \ge u_n$ 으로 정렬해 두면 검사 조건 $u_k > \tau_k$ 는 참 지지집합 크기 이하의 모든 $k$ 에서는 성립하고 그 너머에서는 깨집니다. 실제로 $u_k > \tau_k$ 를 정리하면 $\sum_{j < k}(u_j - u_k) < 1$, 곧 $\varphi(u_k) < 1 = \varphi(\tau)$ 이며 $\varphi$ 가 엄격 감소하므로 이는 $u_k > \tau$ 와 동치입니다. 따라서 $\mathbf{y}$ 를 정렬하고 $u_k > \tau_k$ 를 만족하는 가장 큰 $k$ 를 골라 $\tau = \tau_k$ 로 놓으면 되며 $O(n \log n)$ 시간이 걸립니다 :cite:`Held.Wolfe.Crowder.1974,Duchi.Shalev-Shwartz.Singer.ea.2008`.
@@ -308,7 +308,7 @@ $\Pi_C$ 를 저렴하게 계산할 수 있는 곳이라면 어디서든 PGD는 �
 ### 소프트 임곗값 처리와 근접 연산자
 
 <!--en:c18103f7-->
-단단한 경계만이 가중치를 통제하는 유일한 방법은 아닙니다. **라쏘**(lasso) :cite:`Tibshirani.1996` 는 단단한 벽 대신 최소제곱 손실에 꺾인 $\ell_1$ 페널티를 더하며,
+단단한 경계만이 가중치를 통제하는 유일한 방법은 아닙니다. **라쏘** :cite:`Tibshirani.1996` 는 단단한 벽 대신 최소제곱 손실에 꺾인 $\ell_1$ 페널티를 더하며,
 
 <!--en:3f97adc0-->
 그 최소화점은 보통 수많은 좌표를 정확한 0으로 놓습니다. 페널티 가중치를 일부러 $\lambda$ 라 적었는데 노름 제약 $\|\mathbf{w}\|_1 \le c$ 에 대한 라그랑주 승수처럼 작용하기 때문입니다. $F$ 의 모든 최소화점은 자신이 사용하는 $\ell_1$ 예산 $c$ 아래에서 최소제곱 손실을 최소화하며, 역으로 모든 예산 $c > 0$ 은 어떤 페널티 $\lambda$ 에 대응합니다. :numref:`subsec_mdl-weight-decay-duality` 에서 라쏘와 $\ell_2$ 가중치 감쇠 모두에 대해 양방향을 증명합니다.
@@ -341,7 +341,7 @@ $\Pi_C$ 를 저렴하게 계산할 수 있는 곳이라면 어디서든 PGD는 �
 크기가 $\lambda$ 이하인 모든 입력은 정확한 0으로 달라붙고, 더 큰 입력들은 0을 향해 $\lambda$ 만큼 줄어듭니다. 예컨대 $\lambda = 0.7$ 일 때 $z = 0.5$ 는 $0$ 으로, $z = 2$ 는 $1.3$ 으로, $z = -2$ 는 $-1.3$ 으로 사상됩니다(:numref:`fig_mdl-opt-soft-threshold`). 불감대(dead zone) $[-\lambda, \lambda]$ 가 바로 $\ell_1$ 정칙화가 정확한 희소성을 만들어 내는 원리인 반면, $\ell_2$ 정칙화는 가중치를 0 쪽으로 수축시킬 뿐 결코 0으로 잘라 내지 않습니다.
 
 <!--en:124f61ce-->
-![$\lambda = 0.7$ 에서의 소프트 임곗값 처리 $\mathrm{prox}_{\lambda|\cdot|}(z)$(실선). $z = 0.5$ 처럼 불감대 $[-\lambda, \lambda]$ 에 들어오는 입력들은 $0$ 으로 사상되고, $z = 2$ 처럼 그 밖의 모든 입력은 $0$ 쪽으로 $\lambda$ 만큼 이동한다. 파선은 항등 함수이다. 점선은 제곱 페널티 $\tfrac12 x^2$ 에 대응하는 사상으로, 모든 입력을 절반으로 줄일 뿐 $z = 0$ 외에는 어떤 값도 0으로 보내지 않는다.](../img/mdl-opt-soft-threshold.svg)
+![$\lambda = 0.7$ 에서의 소프트 임곗값 처리 $\mathrm{prox}_{\lambda|\cdot|}(z)$(실선). $z = 0.5$ 처럼 불감대 $[-\lambda, \lambda]$ 에 들어오는 입력들은 $0$ 으로 사상되고, $z = 2$ 처럼 그 밖의 모든 입력은 $0$ 쪽으로 $\lambda$ 만큼 이동합니다. 파선은 항등 함수입니다. 점선은 제곱 페널티 $\tfrac12 x^2$ 에 대응하는 사상으로, 모든 입력을 절반으로 줄일 뿐 $z = 0$ 외에는 어떤 값도 0으로 보내지 않습니다.](../img/mdl-opt-soft-threshold.svg)
 
 <!--en:ba42acd8-->
 소프트 임곗값 처리는 훨씬 더 일반적인 연산의 한 사례입니다. 함수 $\psi$ 의 **근접 연산자**(proximal operator)는 $\psi(\mathbf{x})$ 를 낮추는 일과 기준점 $\mathbf{z}$ 근처에 머무는 일 사이의 균형을 맞춥니다:
@@ -407,7 +407,7 @@ $F$ 가 미분 불가능함에도 $\eta = 1/L$ 인 근접 경사 하강법은 �
 $L_j$ 는 단일 축 하나를 따른 곡률만 재므로 전역 매끄러움 상수 $L$ 보다 훨씬 작을 수 있어 더 큰 스텝을 허용합니다. 앞선 라쏘 문제에서도 $L \in [130, 190]$ 인 반면 $L_j = \|\mathbf{a}_j\|^2 \approx 100$ 입니다. 양의 정부호 이차함수 $f(\mathbf x)=\tfrac12\mathbf x^\top\mathbf{A}\mathbf x-\mathbf b^\top\mathbf x$ 에서는 $L_j = A_{jj}$ 로 상한이 정확해지며 업데이트
 
 <!--en:af85d9c1-->
-는 좌표 $j$ 를 따라 $f$ 를 정확히 최소화합니다. 모든 좌표를 순환하며 스윕하면 $\mathbf{A}\mathbf x = \mathbf b$ 에 대한 고전 가우스–자이델(Gauss–Seidel) 반복을 복원합니다.
+는 좌표 $j$ 를 따라 $f$ 를 정확히 최소화합니다. 모든 좌표를 순환하며 스윕하면 $\mathbf{A}\mathbf x = \mathbf b$ 에 대한 고전 가우스–자이델 반복을 복원합니다.
 
 <!--en:3ac6ec87-->
 동일 비용의 ISTA 스텝 한 번에 비해 좌표 스윕 한 바퀴는 얼마나 더 빠를까요? 앞선 라쏘 문제에서 목적 함수 격차 $F(\mathbf{w}) - F^\star$ 를 $10^{-8}$ 아래로 밀어 내리기까지 각 기법이 데이터를 몇 패스 훑어야 하는지 세어 봅시다.
@@ -450,8 +450,8 @@ $L_j$ 는 단일 축 하나를 따른 곡률만 재므로 전역 매끄러움 �
 
 <!--en:96f784cf-->
 1. [code] **스파스맥스와 $\ell_1$ 공.** 함수 `project_simplex`는 곧 스파스맥스인 :eqref:`eq_mdl-opt-simplex` 의 심플렉스 사영을 계산하며 첫 번째 반환값이 사영된 벡터입니다.
-    1. 모든 점수에 같은 상수를 더해도 사영이 변하지 않음을 보이십시오. 점수를 온도 $T > 0$ 으로 나누고 $\mathbf{y}$ 의 가장 큰 두 원소를 $u_1 > u_2$ 라 합시다. $\mathbf{y} / T$ 의 사영이 원-핫이 되는 정확한 조건이 $T \le u_1 - u_2$ 임을 보이고 $T \to \infty$ 극한을 구하십시오. 표준 정규 점수 열 개에 대해 $T$ 에 따른 $\mathbf{y} / T$ 사영의 비영(nonzero) 원소 개수를 플롯하십시오.
-    1. $\mathbf{x}^\star$ 의 지지집합을 $S$ 라 하고 어떤 $y_i$ 도 임곗값 $\tau$ 와 같지 않다고 가정합시다. :eqref:`eq_mdl-opt-simplex` 에 따라 야코비 행렬 $\partial \mathbf{x}^\star / \partial \mathbf{y}$ 를 유도하고 :cite:`Martins.Astudillo.2016` 중심 유한 차분과 대조해 검산하십시오. 길이 $n$ 인 입력에 대해 스파스맥스 역전파에는 산술 연산이 몇 번 필요합니까?
+    1. 모든 점수에 같은 상수를 더해도 사영이 변하지 않음을 보이십시오. 점수를 온도 $T > 0$ 으로 나누고 $\mathbf{y}$ 의 가장 큰 두 원소를 $u_1 > u_2$ 라 놓으십시오. $\mathbf{y} / T$ 의 사영이 원-핫이 되는 정확한 조건이 $T \le u_1 - u_2$ 임을 보이고 $T \to \infty$ 극한을 구하십시오. 표준 정규 점수 열 개에 대해 $T$ 에 따른 $\mathbf{y} / T$ 사영의 영 아닌 원소 개수를 플롯하십시오.
+    1. $\mathbf{x}^\star$ 의 지지집합을 $S$ 라 하고 어떤 $y_i$ 도 임곗값 $\tau$ 와 같지 않다고 가정하십시오. :eqref:`eq_mdl-opt-simplex` 에 따라 야코비 행렬 $\partial \mathbf{x}^\star / \partial \mathbf{y}$ 를 유도하고 :cite:`Martins.Astudillo.2016` 중심 유한 차분과 대조해 검산하십시오. 길이 $n$ 인 입력에 대해 스파스맥스 역전파에는 산술 연산이 몇 번 필요합니까?
     1. $\ell_1$ 공 $\{\mathbf{x} : \|\mathbf{x}\|_1 \le z\}$ 위로의 사영이 $\mathbf{y}$ 의 부호들을 보존하며 $\|\mathbf{y}\|_1 > z$ 일 때 $\mathrm{sign}(\mathbf{y}) \odot z\,\Pi_\Delta(|\mathbf{y}| / z)$ 와 같음을 보이십시오 :cite:`Duchi.Shalev-Shwartz.Singer.ea.2008`. `project_simplex`를 사용해 이를 구현하고 $2n$ 개의 점 $\pm z\,\mathbf{e}_i$ 에서 변분 부등식 $(\mathbf{y} - \hat{\mathbf{x}})^\top(\mathbf{x} - \hat{\mathbf{x}}) \le 0$ 을 점검하여 결과를 보증하십시오. 왜 이 점들만 점검해도 충분합니까?
 
 <!--en:4f2ce876-->
@@ -473,7 +473,7 @@ $L_j$ 는 단일 축 하나를 따른 곡률만 재므로 전역 매끄러움 �
    :exlabel:`ex_mdl-constrained-group-lasso-prox`
 
 <!--en:48a48c5d-->
-1. **Moreau 분해.** ● $\psi$ 의 *볼록 켤레*(convex conjugate)는 $\psi^*(\mathbf{y}) = \sup_{\mathbf{x}}\left(\mathbf{y}^\top\mathbf{x} - \psi(\mathbf{x})\right)$ 입니다. 고유 닫힌 볼록 $\psi$ 에서는 두 가지 사실이 이를 :eqref:`eq_mdl-opt-prox` 의 근접 연산자와 연결합니다. $\mathbf{x} = \mathrm{prox}_\psi(\mathbf{z})$ 일 정확한 조건은 $\mathbf{z} - \mathbf{x} \in \partial \psi(\mathbf{x})$(부분 그레이디언트 집합)이고, $\mathbf{y} \in \partial \psi(\mathbf{x})$ 일 정확한 조건은 $\mathbf{x} \in \partial \psi^*(\mathbf{y})$ 입니다 :cite:`Parikh.Boyd.2014`.
+1. **Moreau 분해.** ● $\psi$ 의 *볼록 켤레*는 $\psi^*(\mathbf{y}) = \sup_{\mathbf{x}}\left(\mathbf{y}^\top\mathbf{x} - \psi(\mathbf{x})\right)$ 입니다. 고유 닫힌 볼록 $\psi$ 에서는 두 가지 사실이 이를 :eqref:`eq_mdl-opt-prox` 의 근접 연산자와 연결합니다. $\mathbf{x} = \mathrm{prox}_\psi(\mathbf{z})$ 일 정확한 조건은 $\mathbf{z} - \mathbf{x} \in \partial \psi(\mathbf{x})$(부분 그레이디언트 집합)이고, $\mathbf{y} \in \partial \psi(\mathbf{x})$ 일 정확한 조건은 $\mathbf{x} \in \partial \psi^*(\mathbf{y})$ 입니다 :cite:`Parikh.Boyd.2014`.
     1. Moreau 분해 $\mathbf{z} = \mathrm{prox}_\psi(\mathbf{z}) + \mathrm{prox}_{\psi^*}(\mathbf{z})$ 를 유도하십시오.
     1. $\psi = \lambda\|\cdot\|_1$ 의 켤레는 상자 $\{\mathbf{y} : \|\mathbf{y}\|_\infty \le \lambda\}$ 의 지시 함수입니다. Moreau 분해가 :eqref:`eq_mdl-opt-soft-threshold` 의 소프트 임곗값 처리를 $\mathbf{z}$ 에서 $\mathbf{z}$ 의 클리핑된 복사본을 뺀 값으로 표현함을 보이십시오.
     1. $\psi = \lambda\|\cdot\|_2$ 의 켤레는 반지름 $\lambda$ 인 $\ell_2$ 공의 지시 함수이며 그 근접 연산자는 그레이디언트 클리핑의 노름 클리핑 사상인 공 사영입니다. Moreau 분해를 사용해 클리핑 공식으로부터 그룹 라쏘 연습 문제의 블록 소프트 임곗값 공식을 복원하십시오. $\mathbf{z} = (3, 4)$, $\lambda = 1$ 일 때 이 절에 등장했던 어느 두 벡터가 합쳐져 $\mathbf{z}$ 가 됩니까?
@@ -507,10 +507,10 @@ $L_j$ 는 단일 축 하나를 따른 곡률만 재므로 전역 매끄러움 �
 단위 원판 $g(\mathbf{x}) = \tfrac12(\|\mathbf{x}\|_2^2 - 1) \le 0$ 위로 $\mathbf{y} = (3, 4)$ 를 사영하는 문제는 $f(\mathbf{x}) = \tfrac12\|\mathbf{x} - \mathbf{y}\|_2^2$ 을 최소화한다:
 
 <!--en:a15989bd-->
-- **$\mathbf{x}^\star = (0.6, 0.8)$ 에서 0이 아닌 그레이디언트:** $\nabla f(\mathbf{x}^\star) = (-2.4, -3.2) \neq \mathbf{0}$.
+- **$\mathbf{x}^\star = (0.6, 0.8)$ 에서 0이 아닌 그레이디언트**: $\nabla f(\mathbf{x}^\star) = (-2.4, -3.2) \neq \mathbf{0}$.
 
 <!--en:672eed55-->
-- **힘의 평형:** 바깥쪽 경계 법선 $\nabla g(\mathbf{x}^\star)$ 가 승수 $\lambda^\star = 4$ 로 되밀어 주기 때문에 어떤 실행 가능 이동도 $f$ 를 낮추지 못한다.
+- **힘의 평형**: 바깥쪽 경계 법선 $\nabla g(\mathbf{x}^\star)$ 가 승수 $\lambda^\star = 4$ 로 되밀어 주기 때문에 어떤 실행 가능 이동도 $f$ 를 낮추지 못한다.
 
 <!--en:e9075685-->
 ::: {.slide title="등식 제약 조건과 등위집합의 접함"}
@@ -522,10 +522,10 @@ $L_j$ 는 단일 축 하나를 따른 곡률만 재므로 전역 매끄러움 �
 등식 곡면 $h(\mathbf{x}) = 0$(예: 단위 원 $h(\mathbf{x}) = \tfrac12(\|\mathbf{x}\|^2 - 1) = 0$) 위에서 미분 가능한 목적 함수 $f(\mathbf{x})$ 를 최소화하자:
 
 <!--en:63c21f14-->
-- **가로지르는 등위집합은 최적일 수 없다:** $f$ 의 등위집합이 $\{h = 0\}$ 을 가로지르면 $\nabla f$ 가 곡면에 접하는 0 아닌 성분을 가져 실행 가능한 하강 방향이 생긴다.
+- **가로지르는 등위집합은 최적일 수 없다**: $f$ 의 등위집합이 $\{h = 0\}$ 을 가로지르면 $\nabla f$ 가 곡면에 접하는 0 아닌 성분을 가져 실행 가능한 하강 방향이 생긴다.
 
 <!--en:76fdca57-->
-- **접함 조건:** $\nabla h(\mathbf{x}^\star) \neq \mathbf{0}$ 인 임의의 국소 극점 $\mathbf{x}^\star$ 에서 $f$ 의 등위집합은 $\{h = 0\}$ 에 접하므로 두 법선 벡터가 서로 평행하다:
+- **접함 조건**: $\nabla h(\mathbf{x}^\star) \neq \mathbf{0}$ 인 임의의 국소 극점 $\mathbf{x}^\star$ 에서 $f$ 의 등위집합은 $\{h = 0\}$ 에 접하므로 두 법선 벡터가 서로 평행하다:
   $$\nabla f(\mathbf{x}^\star) + \nu^\star\,\nabla h(\mathbf{x}^\star) = \mathbf{0}$$
 
 <!--en:75a136d9-->
@@ -538,14 +538,14 @@ $L_j$ 는 단일 축 하나를 따른 곡률만 재므로 전역 매끄러움 �
 평행 법선과 실행 가능성 $h(\mathbf{x}) = 0$ 두 요구 조건을 $(\mathbf{x}, \nu)$ 의 단일 함수인 **라그랑주 함수**에 함께 담는다:
 
 <!--en:942b48ff-->
-- **단위 원 문제 풀이($\mathbf{y} = (3, 4)$):**
+- **단위 원 문제 풀이($\mathbf{y} = (3, 4)$)**:
   1. 정류성 $\nabla_{\mathbf{x}}\mathcal{L} = (\mathbf{x} - \mathbf{y}) + \nu\mathbf{x} = \mathbf{0}$ 이 $\mathbf{x} = \frac{\mathbf{y}}{1 + \nu}$ 를 $\mathbf{y}$ 를 지나는 반직선 위에 놓는다.
   2. 실행 가능성 $\|\mathbf{x}\|_2 = 1$ 은 $|1 + \nu| = \|\mathbf{y}\|_2 = 5$ 를 요구하여 두 해를 낸다:
-     - **$\nu^\star = +4$:** $\mathbf{y}$ 로부터 거리 $4$ 인 $\mathbf{x}^\star = (0.6, 0.8)$ ($f = 8$, **전역 최소점**).
-     - **$\nu = -6$:** $\mathbf{y}$ 로부터 거리 $6$ 인 $\mathbf{x} = (-0.6, -0.8)$ ($f = 18$, **전역 최대점**).
+     - **$\nu^\star = +4$**: $\mathbf{y}$ 로부터 거리 $4$ 인 $\mathbf{x}^\star = (0.6, 0.8)$ ($f = 8$, **전역 최소점**).
+     - **$\nu = -6$**: $\mathbf{y}$ 로부터 거리 $6$ 인 $\mathbf{x} = (-0.6, -0.8)$ ($f = 18$, **전역 최대점**).
 
 <!--en:5c616901-->
-- **$\nabla h(\mathbf{x}^\star) \neq \mathbf{0}$ 이 중요한 이유:** $h(x_1, x_2) = x_1^2 + x_2^2 = 0$ 아래 $\min x_1$ 에서는 유일한 실행 가능 점 $\mathbf{0}$ 이 $\nabla f(\mathbf{0}) = (1, 0)$ 이지만 $\nabla h(\mathbf{0}) = \mathbf{0}$ 이어서 승수 $\nu$ 가 존재하지 않는다.
+- **$\nabla h(\mathbf{x}^\star) \neq \mathbf{0}$ 이 중요한 이유**: $h(x_1, x_2) = x_1^2 + x_2^2 = 0$ 아래 $\min x_1$ 에서는 유일한 실행 가능 점 $\mathbf{0}$ 이 $\nabla f(\mathbf{0}) = (1, 0)$ 이지만 $\nabla h(\mathbf{0}) = \mathbf{0}$ 이어서 승수 $\nu$ 가 존재하지 않는다.
 
 <!--en:71a31778-->
 ::: {.slide title="초평면 위의 최근접점과 그림자 가격"}
@@ -557,7 +557,7 @@ $L_j$ 는 단일 축 하나를 따른 곡률만 재므로 전역 매끄러움 �
 초평면 $h(\mathbf{x}) = \mathbf{a}^\top\mathbf{x} - b = 0$ 위에서 $f(\mathbf{x}) = \tfrac12\|\mathbf{x}\|_2^2$ 을 최소화하면 $\mathbf{x} = -\nu\mathbf{a}$ 와 다음을 얻는다:
 
 <!--en:235ccc85-->
-- **그림자 가격:** 임곗값 $b$ 에 대해 $p^\star(b)$ 를 미분하면 $\frac{\partial p^\star(b)}{\partial b} = -\nu^\star$ 가 드러난다.
+- **그림자 가격**: 임곗값 $b$ 에 대해 $p^\star(b)$ 를 미분하면 $\frac{\partial p^\star(b)}{\partial b} = -\nu^\star$ 가 드러난다.
 
 <!--en:0b83bc9f-->
 ::: {.slide title="부등식 제약 조건: 활성 벽 대 비활성 벽"}
@@ -569,10 +569,10 @@ $L_j$ 는 단일 축 하나를 따른 곡률만 재므로 전역 매끄러움 �
 속이 찬 공 $g(\mathbf{x}) = \tfrac12(\|\mathbf{x}\|_2^2 - r^2) \le 0$ 위에서 $\tfrac12\|\mathbf{x} - \mathbf{y}\|_2^2$ 을 최소화하는 문제는 두 영역으로 나뉜다:
 
 <!--en:2b5a606c-->
-- **비활성($g(\mathbf{x}^\star) < 0$, $\|\mathbf{y}\| < r$):** $\mathbf{x}^\star = \mathbf{y}$ 가 공 내부에 놓이며 $\lambda^\star = 0$ 이다.
+- **비활성($g(\mathbf{x}^\star) < 0$, $\|\mathbf{y}\| < r$)**: $\mathbf{x}^\star = \mathbf{y}$ 가 공 내부에 놓이며 $\lambda^\star = 0$ 이다.
 
 <!--en:46fd58d2-->
-- **활성($g(\mathbf{x}^\star) = 0$, $\|\mathbf{y}\| \ge r$):** $\mathbf{x}^\star = r\mathbf{y}/\|\mathbf{y}\|$ 가 경계 구면 위에 놓이며 $\lambda^\star \ge 0$ 이다.
+- **활성($g(\mathbf{x}^\star) = 0$, $\|\mathbf{y}\| \ge r$)**: $\mathbf{x}^\star = r\mathbf{y}/\|\mathbf{y}\|$ 가 경계 구면 위에 놓이며 $\lambda^\star \ge 0$ 이다.
 
 <!--en:2ba6b73b-->
 ::: {.slide title="그레이디언트 클리핑에서의 힘 평형 확인"}
@@ -584,7 +584,7 @@ $L_j$ 는 단일 축 하나를 따른 곡률만 재므로 전역 매끄러움 �
 $\mathbf{y} = (3, 4)$ 와 반지름 $r = 1$ 에서 활성 제약 공식은 $\lambda^\star = 5/1 - 1 = 4$ 및 $\mathbf{x}^\star = (0.6, 0.8)$ 을 준다:
 
 <!--en:a3f667c5-->
-**부등식 승수가 음이 아니어야 하는 이유($\lambda^\star \ge 0$):** $\nabla g(\mathbf{x}^\star)$ 가 실행 가능 집합 $\{g \le 0\}$ 의 *바깥쪽*을 가리키므로 $\lambda^\star \ge 0$ 과 함께 쓴 정류성 $-\nabla f(\mathbf{x}^\star) = \lambda^\star \nabla g(\mathbf{x}^\star)$ 는 내리막 방향 $-\nabla f$ 가 벽 바깥쪽으로 당김을 보장한다. 만약 $\lambda^\star < 0$ 이면 $-\nabla f$ 가 *안쪽*을 가리켜 내부로 걸어 들어가면 $f$ 가 더 낮아진다.
+**부등식 승수가 음이 아니어야 하는 이유($\lambda^\star \ge 0$)**: $\nabla g(\mathbf{x}^\star)$ 가 실행 가능 집합 $\{g \le 0\}$ 의 *바깥쪽*을 가리키므로 $\lambda^\star \ge 0$ 과 함께 쓴 정류성 $-\nabla f(\mathbf{x}^\star) = \lambda^\star \nabla g(\mathbf{x}^\star)$ 는 내리막 방향 $-\nabla f$ 가 벽 바깥쪽으로 당김을 보장한다. 만약 $\lambda^\star < 0$ 이면 $-\nabla f$ 가 *안쪽*을 가리켜 내부로 걸어 들어가면 $f$ 가 더 낮아진다.
 
 <!--en:e2295582-->
 ::: {.slide title="네 가지 Karush–Kuhn–Tucker(KKT) 조건"}
@@ -596,10 +596,10 @@ $\mathbf{y} = (3, 4)$ 와 반지름 $r = 1$ 에서 활성 제약 공식은 $\lam
 $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 아래 $\min_{\mathbf{x}} f(\mathbf{x})$ 에 대해 $\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu}) = f(\mathbf{x}) + \sum_i \lambda_i g_i(\mathbf{x}) + \sum_j \nu_j h_j(\mathbf{x})$ 를 세운다:
 
 <!--en:b2d6f59f-->
-- **실행 가능성:** 주 실행 가능성($g_i(\mathbf{x}^\star) \le 0, h_j(\mathbf{x}^\star) = 0$)과 쌍대 실행 가능성($\lambda_i^\star \ge 0$).
+- **실행 가능성**: 주 실행 가능성($g_i(\mathbf{x}^\star) \le 0, h_j(\mathbf{x}^\star) = 0$)과 쌍대 실행 가능성($\lambda_i^\star \ge 0$).
 
 <!--en:93edc294-->
-- **상보적 여유성:** 모든 $i$ 에 대해 $\lambda_i^\star g_i(\mathbf{x}^\star) = 0$ (비활성 벽은 아무 힘도 가하지 않는다).
+- **상보적 여유성**: 모든 $i$ 에 대해 $\lambda_i^\star g_i(\mathbf{x}^\star) = 0$ (비활성 벽은 아무 힘도 가하지 않는다).
 
 <!--en:88c8e0a1-->
 ::: {.slide title="활성 제약들의 법선 원뿔 기하학"}
@@ -611,10 +611,10 @@ $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 아래 $\min_{\mathbf{x}} f(\math
 상보적 여유성에 의해 비활성 제약($g_i(\mathbf{x}^\star) < 0$)은 $\lambda_i^\star = 0$ 이 되어 정류성 합에서 빠진다. 활성 집합을 $\mathcal{A}(\mathbf{x}^\star) = \{i : g_i(\mathbf{x}^\star) = 0\}$($\lambda_i^\star \ge 0$)이라 하자:
 
 <!--en:de7c92a7-->
-- **법선 원뿔:** 최적점에서 최급강하 방향 $-\nabla f(\mathbf{x}^\star)$ 는 활성 벽들의 바깥쪽 법선 $\nabla g_i(\mathbf{x}^\star)$ 들이 생성하는 볼록 원뿔 안에 놓여야 한다.
+- **법선 원뿔**: 최적점에서 최급강하 방향 $-\nabla f(\mathbf{x}^\star)$ 는 활성 벽들의 바깥쪽 법선 $\nabla g_i(\mathbf{x}^\star)$ 들이 생성하는 볼록 원뿔 안에 놓여야 한다.
 
 <!--en:0f8b3ad5-->
-- **비볼록 주의점:** $\min_{x \in [-1, 1]} -x^2$ 에서 내부점 $x = 0$ 은 $\lambda_1 = \lambda_2 = 0$ 으로 네 가지 KKT 조건을 모두 만족하지만 $x = 0$ 은 전역 *최대점*이다.
+- **비볼록 주의점**: $\min_{x \in [-1, 1]} -x^2$ 에서 내부점 $x = 0$ 은 $\lambda_1 = \lambda_2 = 0$ 으로 네 가지 KKT 조건을 모두 만족하지만 $x = 0$ 은 전역 *최대점*이다.
 
 <!--en:00a52566-->
 ::: {.slide title="제약 조건 자격: LICQ와 Slater 조건"}
@@ -626,12 +626,12 @@ $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 아래 $\min_{\mathbf{x}} f(\math
 두 가지 정칙성 조건이 모든 국소 최소점이 KKT 점이 됨을 보장한다(제약 그레이디언트가 붕괴하는 퇴화 경계 첨점을 배제):
 
 <!--en:5ab442db-->
-- **1. 선형 독립 제약 조건 자격(LICQ — 일반 매끄러운 문제):**
+- **1. 선형 독립 제약 조건 자격(LICQ — 일반 매끄러운 문제)**:
   $\mathbf{x}^\star$ 에서의 모든 활성 부등식과 모든 등식 그레이디언트들의 모임이 선형 독립이다:
   $$\big\{\nabla g_i(\mathbf{x}^\star) : i \in \mathcal{A}(\mathbf{x}^\star)\big\} \cup \big\{\nabla h_j(\mathbf{x}^\star) : j = 1, \ldots, p\big\},$$
 
 <!--en:3174f87d-->
-- **2. Slater 조건(볼록 문제 — $f, g_i$ 볼록, $h_j$ 아핀):**
+- **2. Slater 조건(볼록 문제 — $f, g_i$ 볼록, $h_j$ 아핀)**:
   다음을 만족하는 엄격 실행 가능 점 $\bar{\mathbf{x}}$ 가 단 하나라도 존재한다:
   $$g_i(\bar{\mathbf{x}}) < 0 \;\text{ (for all non-affine } g_i\text{)}, \qquad g_i(\bar{\mathbf{x}}) \le 0 \;\text{ (for affine } g_i\text{)}, \qquad h_j(\bar{\mathbf{x}}) = 0 \;\forall\,j$$
   Slater 조건 확인은 $\mathbf{x}^\star$ 를 미리 알 필요 없이 내부점 하나만 찾으면 된다(예: 반지름 $r > 0$ 인 임의의 노름 공에서 $\bar{\mathbf{x}} = \mathbf{0}$).
@@ -646,10 +646,10 @@ $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 아래 $\min_{\mathbf{x}} f(\math
 볼록 문제($f$ 와 $g_i$ 가 볼록이고 미분 가능하며 $h_j$ 가 아핀)에서 KKT 조건은 아무런 제약 조건 자격 없이도 전역 최적성에 대해 **항상 충분조건**이다:
 
 <!--en:048fea72-->
-- **명제:** 볼록 문제에서 $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 KKT 조건을 만족하면 모든 실행 가능한 $\mathbf{x}$ 에 대해 $f(\mathbf{x}^\star) \le f(\mathbf{x})$ 이다.
+- **명제**: 볼록 문제에서 $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 KKT 조건을 만족하면 모든 실행 가능한 $\mathbf{x}$ 에 대해 $f(\mathbf{x}^\star) \le f(\mathbf{x})$ 이다.
 
 <!--en:ea213e18-->
-- **세 줄 증명:**
+- **세 줄 증명**:
   1. KKT 승수를 고정하고 $\varphi(\mathbf{x}) = \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star) = f(\mathbf{x}) + \sum_i \lambda_i^\star g_i(\mathbf{x}) + \sum_j \nu_j^\star h_j(\mathbf{x})$ 를 생각하자. $\lambda_i^\star \ge 0$ 이므로 $\varphi(\mathbf{x})$ 는 볼록 함수들의 음이 아닌 가중합에 아핀 함수를 더한 것이어서 $\varphi$ 는 $\mathbb{R}^n$ 위에서 볼록이다.
   2. KKT 정류성에 의해 $\nabla\varphi(\mathbf{x}^\star) = \mathbf{0}$ 이므로 $\mathbf{x}^\star$ 는 $\varphi$ 의 비제약 전역 최소화점이다: 모든 $\mathbf{x} \in \mathbb{R}^n$ 에 대해 $\varphi(\mathbf{x}) \ge \varphi(\mathbf{x}^\star)$.
   3. 임의의 실행 가능한 $\mathbf{x}$($g_i(\mathbf{x}) \le 0, h_j(\mathbf{x}) = 0$)에 대해 상보적 여유성($\lambda_i^\star g_i(\mathbf{x}^\star) = 0$)으로부터 다음을 얻는다:
@@ -665,10 +665,10 @@ $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 아래 $\min_{\mathbf{x}} f(\math
 공집합이 아닌 임의의 닫힌 볼록 집합 $C \subseteq \mathbb{R}^n$ 에 대해 **유클리드 사영** $\Pi_C(\mathbf{y})$ 는 $\mathbf{y} \in \mathbb{R}^n$ 을 $C$ 안의 유일한 최근접점으로 보낸다:
 
 <!--en:874ec675-->
-- **존재성과 유일성:** $\mathbf{y}$ 주위의 닫힌 공과 $C$ 를 교집합하면 컴팩트 집합이 만들어지고(연속성에 의해 존재성 보장), $\tfrac12\|\mathbf{x} - \mathbf{y}\|^2$ 의 $1$-강볼록성이 유일성을 보장한다.
+- **존재성과 유일성**: $\mathbf{y}$ 주위의 닫힌 공과 $C$ 를 교집합하면 컴팩트 집합이 만들어지고(연속성에 의해 존재성 보장), $\tfrac12\|\mathbf{x} - \mathbf{y}\|^2$ 의 $1$-강볼록성이 유일성을 보장한다.
 
 <!--en:f497f485-->
-- **기본 사영들의 닫힌 형태 사전:**
+- **기본 사영들의 닫힌 형태 사전**:
   - *유클리드 공 $\{ \|\mathbf{x}\|_2 \le r \}$:* $\Pi_C(\mathbf{y}) = \frac{\mathbf{y}}{\max(1,\, \|\mathbf{y}\|_2 / r)}$.
   - *축 정렬 상자 $[a_i, b_i]$:* $\Pi_C(\mathbf{y})_i = \min\big(b_i, \max(a_i, y_i)\big)$ (좌표별 클리핑).
   - *반공간 $\{ \mathbf{a}^\top\mathbf{x} \ge b \}$:* $\Pi_C(\mathbf{y}) = \mathbf{y} + \frac{\max(0,\, b - \mathbf{a}^\top\mathbf{y})}{\|\mathbf{a}\|_2^2}\,\mathbf{a}$.
@@ -683,10 +683,10 @@ $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 아래 $\min_{\mathbf{x}} f(\math
 점 $\hat{\mathbf{x}} \in C$ 가 사영 $\Pi_C(\mathbf{y})$ 일 필요충분조건은 잔차 벡터 $\mathbf{y} - \hat{\mathbf{x}}$ 가 $C$ 안으로 향하는 모든 실행 가능 현 $\mathbf{x} - \hat{\mathbf{x}}$ 과 둔각(또는 직각) $\ge 90^\circ$ 을 이루는 것이다($\forall\,\mathbf{x} \in C$):
 
 <!--en:48925e4e-->
-- **필요성:** $(1-\theta)\hat{\mathbf{x}} + \theta\mathbf{x} \in C$ 를 따른 이동은 $\varphi(\mathbf{x}) = \tfrac12\|\mathbf{x} - \mathbf{y}\|^2$ 을 낮출 수 없으므로 $\nabla\varphi(\hat{\mathbf{x}})^\top(\mathbf{x} - \hat{\mathbf{x}}) = (\hat{\mathbf{x}} - \mathbf{y})^\top(\mathbf{x} - \hat{\mathbf{x}}) \ge 0$ 이다.
+- **필요성**: $(1-\theta)\hat{\mathbf{x}} + \theta\mathbf{x} \in C$ 를 따른 이동은 $\varphi(\mathbf{x}) = \tfrac12\|\mathbf{x} - \mathbf{y}\|^2$ 을 낮출 수 없으므로 $\nabla\varphi(\hat{\mathbf{x}})^\top(\mathbf{x} - \hat{\mathbf{x}}) = (\hat{\mathbf{x}} - \mathbf{y})^\top(\mathbf{x} - \hat{\mathbf{x}}) \ge 0$ 이다.
 
 <!--en:5a320c57-->
-- **충분성:** 볼록 $\varphi$ 의 접선 하한에 의해 $\varphi(\mathbf{x}) \ge \varphi(\hat{\mathbf{x}}) + (\hat{\mathbf{x}} - \mathbf{y})^\top(\mathbf{x} - \hat{\mathbf{x}}) \ge \varphi(\hat{\mathbf{x}})$ 이다.
+- **충분성**: 볼록 $\varphi$ 의 접선 하한에 의해 $\varphi(\mathbf{x}) \ge \varphi(\hat{\mathbf{x}}) + (\hat{\mathbf{x}} - \mathbf{y})^\top(\mathbf{x} - \hat{\mathbf{x}}) \ge \varphi(\hat{\mathbf{x}})$ 이다.
 
 <!--en:19d25f80-->
 ::: {.slide title="사영의 비팽창성 증명"}
@@ -698,7 +698,7 @@ $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 아래 $\min_{\mathbf{x}} f(\math
 두 점을 닫힌 볼록 집합 $C$ 위로 사영하면 두 점 사이의 유클리드 거리는 결코 늘어나지 않는다:
 
 <!--en:ba347460-->
-- **세 줄 증명:** ($\mathbf{u} = \Pi_C(\mathbf{x}), \mathbf{v} = \Pi_C(\mathbf{y})$ 일 때) 두 둔각 부등식 $(\mathbf{x} - \mathbf{u})^\top(\mathbf{v} - \mathbf{u}) \le 0$ 과 $(\mathbf{y} - \mathbf{v})^\top(\mathbf{u} - \mathbf{v}) \le 0$ 을 더해 $\|\mathbf{u} - \mathbf{v}\|_2^2 \le (\mathbf{x} - \mathbf{y})^\top(\mathbf{u} - \mathbf{v})$ 를 얻고 코시–슈바르츠 부등식을 적용한다.
+- **세 줄 증명**: ($\mathbf{u} = \Pi_C(\mathbf{x}), \mathbf{v} = \Pi_C(\mathbf{y})$ 일 때) 두 둔각 부등식 $(\mathbf{x} - \mathbf{u})^\top(\mathbf{v} - \mathbf{u}) \le 0$ 과 $(\mathbf{y} - \mathbf{v})^\top(\mathbf{u} - \mathbf{v}) \le 0$ 을 더해 $\|\mathbf{u} - \mathbf{v}\|_2^2 \le (\mathbf{x} - \mathbf{y})^\top(\mathbf{u} - \mathbf{v})$ 를 얻고 코시–슈바르츠 부등식을 적용한다.
 
 <!--en:f7328b02-->
 ::: {.slide title="사영 경사 하강법과 고정점"}
@@ -710,7 +710,7 @@ $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 아래 $\min_{\mathbf{x}} f(\math
 **사영 경사 하강법**(PGD)은 경사 스텝과 $C$ 위로의 유클리드 사영을 번갈아 수행한다:
 
 <!--en:aadb6a96-->
-- **고정점 인증서:** $\mathbf{x}^\star = \Pi_C(\mathbf{x}^\star - \eta\nabla f(\mathbf{x}^\star))$ 일 필요충분조건은 모든 $\mathbf{x} \in C$ 에 대해 $\nabla f(\mathbf{x}^\star)^\top(\mathbf{x} - \mathbf{x}^\star) \ge 0$ 인 것이다(실행 가능 하강 방향 없음; $f$ 가 볼록이면 전역 최적점).
+- **고정점 인증서**: $\mathbf{x}^\star = \Pi_C(\mathbf{x}^\star - \eta\nabla f(\mathbf{x}^\star))$ 일 필요충분조건은 모든 $\mathbf{x} \in C$ 에 대해 $\nabla f(\mathbf{x}^\star)^\top(\mathbf{x} - \mathbf{x}^\star) \ge 0$ 인 것이다(실행 가능 하강 방향 없음; $f$ 가 볼록이면 전역 최적점).
 
 <!--en:618d29f5-->
 ::: {.slide title="PGD가 비제약 GD만큼 빠르게 수축하는 이유"}
@@ -722,14 +722,14 @@ $g_i(\mathbf{x}) \le 0$, $h_j(\mathbf{x}) = 0$ 아래 $\min_{\mathbf{x}} f(\math
 매 경사 업데이트 뒤에 사영 스텝을 덧붙이면 수렴이 느려질까? $\mu$-강볼록 $L$-매끄러운 함수($\mu\mathbf{I} \preceq \nabla^2 f(\mathbf{x}) \preceq L\mathbf{I}$)에서는 비팽창성이 비제약 경사 하강법과 *정확히 동일한* 최악 수축 계수 $\rho = \max(|1 - \eta\mu|, |1 - \eta L|)$ 을 보장한다:
 
 <!--en:8502c261-->
-- **1단계: $\mathbf{x}^\star$ 를 고정점으로 표현:** $\mathbf{x}^\star = \Pi_C\big(\mathbf{x}^\star - \eta\nabla f(\mathbf{x}^\star)\big)$.
+- **1단계: $\mathbf{x}^\star$ 를 고정점으로 표현**: $\mathbf{x}^\star = \Pi_C\big(\mathbf{x}^\star - \eta\nabla f(\mathbf{x}^\star)\big)$.
 
 <!--en:4e5e3f43-->
-- **2단계: 비팽창성으로 $\Pi_C$ 제거:**
+- **2단계: 비팽창성으로 $\Pi_C$ 제거**:
   $$\|\mathbf{x}_{k+1} - \mathbf{x}^\star\| = \big\|\Pi_C(\mathbf{x}_k - \eta\nabla f(\mathbf{x}_k)) - \Pi_C(\mathbf{x}^\star - \eta\nabla f(\mathbf{x}^\star))\big\| \le \big\|(\mathbf{x}_k - \mathbf{x}^\star) - \eta\big(\nabla f(\mathbf{x}_k) - \nabla f(\mathbf{x}^\star)\big)\big\|$$
 
 <!--en:52b8d0d8-->
-- **3단계: 미적분학의 기본 정리 적용:** $\bar{\mathbf{H}} = \int_0^1 \nabla^2 f(\mathbf{x}^\star + t(\mathbf{x}_k - \mathbf{x}^\star))\,dt$($\mu\mathbf{I} \preceq \bar{\mathbf{H}} \preceq L\mathbf{I}$)에 대해,
+- **3단계: 미적분학의 기본 정리 적용**: $\bar{\mathbf{H}} = \int_0^1 \nabla^2 f(\mathbf{x}^\star + t(\mathbf{x}_k - \mathbf{x}^\star))\,dt$($\mu\mathbf{I} \preceq \bar{\mathbf{H}} \preceq L\mathbf{I}$)에 대해,
   $$\|\mathbf{x}_{k+1} - \mathbf{x}^\star\| \le \big\|(\mathbf{I} - \eta\bar{\mathbf{H}})(\mathbf{x}_k - \mathbf{x}^\star)\big\| \le \max\big(|1 - \eta\mu|,\, |1 - \eta L|\big)\,\|\mathbf{x}_k - \mathbf{x}^\star\|$$
 
 <!--en:09fb2a26-->
@@ -754,11 +754,11 @@ $(3, 4)$ 에서 출발해 $\eta = 1.5 \times 10^{-3}$ 인 PGD로 반공간 $x_1 
 점수 벡터 $\mathbf{y} \in \mathbb{R}^n$ 을 확률 심플렉스 $\Delta = \{\mathbf{x} \succeq \mathbf{0} : \mathbf{1}^\top\mathbf{x} = 1\}$ 위로 사영하기 위해 $\min_{\mathbf{x} \in \Delta}\tfrac12\|\mathbf{x} - \mathbf{y}\|^2$ 을 푼다:
 
 <!--en:538d112d-->
-- **KKT 정류성과 상보적 여유성:** $\sum_i x_i = 1$ 에 승수 $\tau$ 를, $-x_i \le 0$ 에 $\lambda_i \ge 0$ 을 두면 정류성 $x_i - y_i + \tau - \lambda_i = 0$ 과 $\lambda_i x_i = 0$ 이 $x_i^\star = \max(y_i - \tau,\, 0)$ 으로 합쳐지며 $\tau$ 는 단위 합 예산으로 유일하게 결정된다:
+- **KKT 정류성과 상보적 여유성**: $\sum_i x_i = 1$ 에 승수 $\tau$ 를, $-x_i \le 0$ 에 $\lambda_i \ge 0$ 을 두면 정류성 $x_i - y_i + \tau - \lambda_i = 0$ 과 $\lambda_i x_i = 0$ 이 $x_i^\star = \max(y_i - \tau,\, 0)$ 으로 합쳐지며 $\tau$ 는 단위 합 예산으로 유일하게 결정된다:
   $$\sum_{i=1}^n \max(y_i - \tau,\, 0) = 1$$
 
 <!--en:b39abe67-->
-- **정확한 $O(n\log n)$ 정렬 및 임곗값 처리:** $u_1 \ge \cdots \ge u_n$ 으로 정렬하고 $\tau_k = \frac{1}{k}\big(\sum_{j=1}^k u_j - 1\big)$ 을 만든 뒤 $u_k > \tau_k$ 인 가장 큰 $k$ 를 고른다.
+- **정확한 $O(n\log n)$ 정렬 및 임곗값 처리**: $u_1 \ge \cdots \ge u_n$ 으로 정렬하고 $\tau_k = \frac{1}{k}\big(\sum_{j=1}^k u_j - 1\big)$ 을 만든 뒤 $u_k > \tau_k$ 인 가장 큰 $k$ 를 고른다.
 
 <!--en:b3b793df-->
 ::: {.slide title="꼭짓점 검사를 통한 심플렉스 사영 보증"}
@@ -773,7 +773,7 @@ $x_i(\tau) = \max(y_i - \tau, 0)$ 과 $\lambda_i(\tau) = \max(0, \tau - y_i)$ �
 - 단위 합 예산 $\sum_i x_i = 1$ 과 $n$ 개의 심플렉스 꼭짓점 $\mathbf{e}_i$ 에서 시험한 둔각 인증서 $\max_{1 \le i \le n}(\mathbf{y} - \mathbf{x}^\star)^\top(\mathbf{e}_i - \mathbf{x}^\star) \le 0$ 만이 $\mathbf{x}^\star = \Pi_\Delta(\mathbf{y})$ 임을 보증한다.
 
 <!--en:a7174e79-->
-::: {.slide title="부분 그레이디언트 하강법이 희소성을 만들지 못하는 이유"}
+::: {.slide title="부분 그레이디언트 기법과 희소성의 실패"}
 
 <!--en:f48e9910-->
 [근접 연산자]{.kicker}
@@ -782,7 +782,7 @@ $x_i(\tau) = \max(y_i - \tau, 0)$ 과 $\lambda_i(\tau) = \max(0, \tau - y_i)$ �
 **라쏘**는 $F(\mathbf{w}) = \tfrac12\|\mathbf{A}\mathbf{w} - \mathbf{b}\|_2^2 + \lambda\|\mathbf{w}\|_1$($\mathbf{A} \in \mathbb{R}^{100 \times 8}$, 심어 둔 영 가중치 $5$ 개, $\lambda = 3$)을 최소화한다. $\eta = 1/L$ 에서 부분 그레이디언트 하강법 $\mathbf{w}_{k+1} = \mathbf{w}_k - \eta\big(\mathbf{A}^\top(\mathbf{A}\mathbf{w}_k - \mathbf{b}) + \lambda\,\mathrm{sign}(\mathbf{w}_k)\big)$ 을 실행하면 어떻게 될까?
 
 <!--en:a33a045c-->
-**부분 그레이디언트 스텝이 0을 가로질러 떨리는 이유:** 심어 둔 영 좌표에서 매끄러운 그레이디언트의 크기는 $< \lambda$ 이므로 부분 그레이디언트 충격 $\pm\eta\lambda$ 가 이를 압도해 거의 매 스텝 부호를 뒤집으며 정확한 0을 $0$ 개 남긴다.
+**부분 그레이디언트 스텝이 0을 가로질러 떨리는 이유**: 심어 둔 영 좌표에서 매끄러운 그레이디언트의 크기는 $< \lambda$ 이므로 부분 그레이디언트 충격 $\pm\eta\lambda$ 가 이를 압도해 거의 매 스텝 부호를 뒤집으며 정확한 0을 $0$ 개 남긴다.
 
 <!--en:f53f0da1-->
 ::: {.slide title="소프트 임곗값 처리와 근접 연산자"}
@@ -794,7 +794,7 @@ $x_i(\tau) = \max(y_i - \tau, 0)$ 과 $\lambda_i(\tau) = \max(0, \tau - y_i)$ �
 **근접 연산자**는 $\mathbf{z}$ 에 묶어 두는 이차 끈과 비매끄러운 볼록 페널티 $\psi(\mathbf{x})$ 의 합을 최소화한다:
 
 <!--en:ea1bbf69-->
-- **1차원 소프트 임곗값 처리($\psi(x) = \lambda|x|$):** 페르마 규칙 $0 \in \lambda\partial|x| + (x - z)$ 에 의해 $\mathrm{prox}_{\lambda|\cdot|}(z) = \mathrm{sign}(z)\max(|z| - \lambda, 0)$ 이며 $|z| \le \lambda$ 에서 정확한 0을 내는 **불감대**를 갖는다.
+- **1차원 소프트 임곗값 처리($\psi(x) = \lambda|x|$)**: 페르마 규칙 $0 \in \lambda\partial|x| + (x - z)$ 에 의해 $\mathrm{prox}_{\lambda|\cdot|}(z) = \mathrm{sign}(z)\max(|z| - \lambda, 0)$ 이며 $|z| \le \lambda$ 에서 정확한 0을 내는 **불감대**를 갖는다.
 
 <!--en:e65d17ab-->
 ::: {.slide title="정확한 0을 복원하는 근접 경사 하강법(ISTA)"}
@@ -818,7 +818,7 @@ $s$ 가 볼록 $L$-매끄러운 함수이고 $\psi$ 가 고유 닫힌 볼록 함
 $\|\mathbf{w}\|_1 = \sum_{j=1}^d |w_j|$ 가 좌표별로 분리되므로(부분 잔차 $\mathbf{r}_{-j} = \mathbf{b} - \sum_{i \neq j}\mathbf{a}_i w_i$ 및 상관관계 $c_j = \mathbf{a}_j^\top\mathbf{r}_{-j}$ 에 대해) 단일 가중치 $w_j$ 를 따라 라쏘를 최소화하는 문제는 정확한 닫힌 형태 해를 갖는다:
 
 <!--en:a4b62c49-->
-- **좌표 스윕이 ISTA를 앞서는 이유:** 각 좌표 스텝은 전역 고윳값 상한 $L = \lambda_{\max}(\mathbf{A}^\top\mathbf{A}) \approx 160$ 대신 자기 열 하나의 곡률 $L_j = \|\mathbf{a}_j\|_2^2 \approx 100$ 을 쓰므로 ISTA의 $12$–$25$ 패스 대비 $4$–$6$ 패스 만에 $10^{-8}$ 에 도달한다.
+- **좌표 스윕이 ISTA를 앞서는 이유**: 각 좌표 스텝은 전역 고윳값 상한 $L = \lambda_{\max}(\mathbf{A}^\top\mathbf{A}) \approx 160$ 대신 자기 열 하나의 곡률 $L_j = \|\mathbf{a}_j\|_2^2 \approx 100$ 을 쓰므로 ISTA의 $12$–$25$ 패스 대비 $4$–$6$ 패스 만에 $10^{-8}$ 에 도달한다.
 
 <!--en:6e44ef82-->
 ::: {.slide title="개념 점검: KKT, 심플렉스 사영 및 근접 연산자"}
@@ -839,7 +839,7 @@ KKT 및 근접 규칙을 사용해 다음 세 계산을 풀어 보자:
 3. $\lambda = 0.7$ 인 소프트 임곗값 연산자 $\mathrm{prox}_{\lambda|\cdot|}(z)$ 를 $z = 0.5$ 와 $z = -2.0$ 에서 평가하라.
 
 <!--en:59d4060d-->
-**정답:** **(1)** $\|\mathbf{y}_1\|_2 = 2.5 > 1$(활성): $\lambda^\star = 2.5 - 1 = \mathbf{1.5}$ 및 $\mathbf{x}^\star = \mathbf{y}_1 / 2.5 = \mathbf{(0.6, 0.8)}$. $\|\mathbf{y}_2\|_2 = 0.5 < 1$(비활성): $\lambda^\star = \mathbf{0}$ 및 $\mathbf{x}^\star = \mathbf{(0.3, 0.4)}$. **(2)** 후보 임곗값 $\tau_k = (\sum_{j \le k} y_j - 1)/k$: $\tau_1 = -0.1 < 0.9$(유효), $\tau_2 = (1.4 - 1)/2 = 0.2 < 0.5$(유효), $\tau_3 = 0.2/3 \approx 0.067 \not< -0.2$(무효). 따라서 $k = 2$, $\tau = \mathbf{0.2}$, $\Pi_\Delta(\mathbf{y}) = \mathbf{(0.7, 0.3, 0.0)}$ 이다. **(3)** $z = 0.5$ 에서는 $|0.5| \le 0.7$ 로 불감대에 들어오므로 $\mathrm{prox}_{0.7|\cdot|}(0.5) = \mathbf{0}$ 이고, $z = -2.0$ 에서는 $\mathrm{prox}_{0.7|\cdot|}(-2.0) = -(2.0 - 0.7) = \mathbf{-1.3}$ 이다.
+**정답**: **(1)** $\|\mathbf{y}_1\|_2 = 2.5 > 1$(활성): $\lambda^\star = 2.5 - 1 = \mathbf{1.5}$ 및 $\mathbf{x}^\star = \mathbf{y}_1 / 2.5 = \mathbf{(0.6, 0.8)}$. $\|\mathbf{y}_2\|_2 = 0.5 < 1$(비활성): $\lambda^\star = \mathbf{0}$ 및 $\mathbf{x}^\star = \mathbf{(0.3, 0.4)}$. **(2)** 후보 임곗값 $\tau_k = (\sum_{j \le k} y_j - 1)/k$: $\tau_1 = -0.1 < 0.9$(유효), $\tau_2 = (1.4 - 1)/2 = 0.2 < 0.5$(유효), $\tau_3 = 0.2/3 \approx 0.067 \not< -0.2$(무효). 따라서 $k = 2$, $\tau = \mathbf{0.2}$, $\Pi_\Delta(\mathbf{y}) = \mathbf{(0.7, 0.3, 0.0)}$ 이다. **(3)** $z = 0.5$ 에서는 $|0.5| \le 0.7$ 로 불감대에 들어오므로 $\mathrm{prox}_{0.7|\cdot|}(0.5) = \mathbf{0}$ 이고, $z = -2.0$ 에서는 $\mathrm{prox}_{0.7|\cdot|}(-2.0) = -(2.0 - 0.7) = \mathbf{-1.3}$ 이다.
 
 <!--en:c6788622-->
 ::: {.slide title="요약: 제약 최적화와 연산자"}

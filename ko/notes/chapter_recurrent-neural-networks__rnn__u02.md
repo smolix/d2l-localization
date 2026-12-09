@@ -22,3 +22,19 @@ dedd5c8c: Korean SOV word order reorders inline tokens.
 f86eaf3c: Korean SOV word order reorders inline tokens.
 8b74c607: Korean SOV word order reorders inline tokens.
 f6962e48: Korean SOV word order reorders inline tokens.
+- `4e7ea808`: §7.1 canonical dense translation: 밀집
+- `d7067204`: Align verified glossary term and numeric precision; §1.1 slide_text concise 한다체/개조식 register
+- `c9f625f4`: §1.1 slide_text concise 한다체/개조식 register
+- `2d773ca4`: §1.1 slide_text concise 한다체/개조식 register
+- `0f733eff`: §1.1 slide_text concise 한다체/개조식 register
+- `16056a85`: §1.1 slide_text concise 한다체/개조식 register
+- `fcd810ea`: §1.1 slide_text concise 한다체/개조식 register
+- `7da81cf4`: Align verified glossary term and numeric precision; §1.1 slide_text concise 한다체/개조식 register
+- `da3e44c7`: §1.1 slide_text concise 한다체/개조식 register
+- `988550c2`: §7.1 canonical dense translation: 밀집; §1.1 slide_text concise 한다체/개조식 register
+- `2d97b70a`: §1.1 slide_text concise 한다체/개조식 register
+- `6a0ce83a`: §1.1 slide_text concise 한다체/개조식 register
+- `7cd6c4d9`: §1.1 slide_text concise 한다체/개조식 register
+- `869ade2a`: §3.3 place parenthetical gloss/acronym outside bold delimiters; §1.1 slide_text concise 한다체/개조식 register
+- `e5c35f8b`: §1.1 slide_text concise 한다체/개조식 register
+- `583234c1`: §1.1 slide_text concise 한다체/개조식 register

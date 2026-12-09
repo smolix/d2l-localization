@@ -2,3 +2,4 @@
 
 9fee2929: Korean SOV word order reorders inline tokens.
 e720c305: Korean SOV word order reorders inline tokens.
+- `1d66cb42`: §2.3.A.2: attach Korean particle directly to inline code span

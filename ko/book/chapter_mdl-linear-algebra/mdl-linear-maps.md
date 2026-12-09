@@ -26,7 +26,7 @@
 행렬은 무수히 많은 입력 벡터에 작용하지만 유한한 숫자 표로 저장됩니다. 어떻게 단 네 개의 숫자만으로 평면 위 모든 벡터의 출력을 고정할 수 있을까요? 원소가 $p, q, r, s$ 인 $2 \times 2$ 행렬 $\mathbf{A}$ 를 택해 $\mathbf{x} = (x, y)$ 에 적용해 봅시다. $x$ 가 곱해지는 항들과 $y$ 가 곱해지는 항들을 각각 묶으면 다음을 얻습니다.
 
 <!--en:4c9c261d-->
-즉 $\mathbf{A}\mathbf{x}$ 는 $\mathbf{x}$ 의 좌표를 가중치로 삼아 $\mathbf{A}$ 의 두 열을 가중합한 것에 불과합니다. $\mathbf{A}\mathbf{e}_1 = (p, r)$ 이고 $\mathbf{A}\mathbf{e}_2 = (q, s)$ 이므로, 행렬의 열들은 표준 기저 벡터 $\mathbf{e}_1 = (1, 0)$ 과 $\mathbf{e}_2 = (0, 1)$ 의 상(image)입니다. 이 두 좌표축이 어디에 안착하는지만 알면 평면 위 다른 모든 벡터의 상이 완전히 결정됩니다.
+즉 $\mathbf{A}\mathbf{x}$ 는 $\mathbf{x}$ 의 좌표를 가중치로 삼아 $\mathbf{A}$ 의 두 열을 가중합한 것에 불과합니다. $\mathbf{A}\mathbf{e}_1 = (p, r)$ 이고 $\mathbf{A}\mathbf{e}_2 = (q, s)$ 이므로, 행렬의 열들은 표준 기저 벡터 $\mathbf{e}_1 = (1, 0)$ 과 $\mathbf{e}_2 = (0, 1)$ 의 상입니다. 이 두 좌표축이 어디에 안착하는지만 알면 평면 위 다른 모든 벡터의 상이 완전히 결정됩니다.
 
 <!--en:9a5dd830-->
 관통 예제 행렬($p = 1$, $q = 2$, $r = -1$, $s = 3$)의 경우 두 좌표축은 $\mathbf{A}\mathbf{e}_1 = (1, -1)$ 과 $\mathbf{A}\mathbf{e}_2 = (2, 3)$ 으로 이동합니다. 입력 $\mathbf{v} = (2, -1)$ 은 $2\mathbf{e}_1 - \mathbf{e}_2$ 이므로, 그 상은 두 열에 정확히 같은 선형 결합을 취한 결과입니다.
@@ -35,13 +35,13 @@
 행 단위로 검산해도 $(1, 2)\cdot(2, -1) = 0$ 과 $(-1, 3)\cdot(2, -1) = -5$ 로 같은 결과가 확인됩니다. 두 관점 모두 동일한 곱을 계산하지만, 열 관점을 취하면 $\mathbf{A}$ 가 평면 전체를 한꺼번에 어떻게 변형하는지 한눈에 볼 수 있습니다. :numref:`fig_mdl-la-linear-map` 에서 이 기하학을 보여 줍니다. $\mathbf{e}_1$ 과 $\mathbf{e}_2$ 가 생성하는 단위 정사각형은 두 열이 생성하는 평행사변형으로 옮겨지고, 격자점 $\mathbf{v}$ 는 변환된 격자의 대응점 $\mathbf{A}\mathbf{v}$ 에 안착합니다.
 
 <!--en:b98fd90b-->
-![평면에 작용하는 관통 예제 행렬 $\mathbf{A} = \left(\begin{smallmatrix}1 & 2\\ -1 & 3\end{smallmatrix}\right)$. (a) 입력 격자, 색칠된 단위 정사각형, 기저 벡터들, 그리고 입력 $\mathbf{v} = (2, -1)$. (b) 변환 후의 상: $\mathbf{e}_1$ 은 $(1, -1)$ 로, $\mathbf{e}_2$ 는 $(2, 3)$ 으로, $\mathbf{v}$ 는 $(0, -5)$ 로 이동한다. 직선은 직선으로 남고 원점은 고정되며 등간격 점들은 등간격을 유지한다. 색칠된 정사각형은 색칠된 평행사변형으로 사상되며, 이 넓이가 행렬식으로 이어진다. 패널 (b)는 (a)의 3분의 1 축척으로 그려졌다.](../img/mdl-la-linear-map.svg)
+![평면에 작용하는 관통 예제 행렬 $\mathbf{A} = \left(\begin{smallmatrix}1 & 2\\ -1 & 3\end{smallmatrix}\right)$. (a) 입력 격자, 색칠된 단위 정사각형, 기저 벡터들, 그리고 입력 $\mathbf{v} = (2, -1)$. (b) 변환 후의 상: $\mathbf{e}_1$ 은 $(1, -1)$ 로, $\mathbf{e}_2$ 는 $(2, 3)$ 으로, $\mathbf{v}$ 는 $(0, -5)$ 로 이동합니다. 직선은 직선으로 남고 원점은 고정되며 등간격 점들은 등간격을 유지합니다. 색칠된 정사각형은 색칠된 평행사변형으로 사상되며, 이 넓이가 행렬식으로 이어집니다. 패널 (b)는 (a)의 3분의 1 축척으로 그렸습니다.](../img/mdl-la-linear-map.svg)
 
 <!--en:77bad75b-->
 똑같은 열 그림이 임의의 차원에서도 성립합니다. $m \times n$ 행렬은 $\mathbb{R}^n$ 의 벡터를 $\mathbb{R}^m$ 의 벡터로 사상하며 *선형*(linear)입니다.
 
 <!--en:9256b810-->
-말로 풀면 가중합의 상은 상들의 동일한 가중합과 같습니다. 임의의 입력을 $\mathbf{x} = \sum_j x_j \mathbf{e}_j$ 로 쓰면 $\mathbf{A}\mathbf{x} = \sum_j x_j\,\mathbf{A}\mathbf{e}_j$ 가 되며, 여기서 $\mathbf{e}_j$ 를 곱하는 연산이 $j$ 번째 열을 뽑아냅니다. 역으로 이 선형성 규칙을 만족하는 모든 사상 $f : \mathbb{R}^n \to \mathbb{R}^m$ 는 $f(\mathbf{x}) = f(\sum_j x_j\mathbf{e}_j) = \sum_j x_j f(\mathbf{e}_j)$ 이므로 $j$ 번째 열이 $f(\mathbf{e}_j)$ 인 행렬로 쓸 수 있습니다. 따라서 $\mathbb{R}^n$ 에서 $\mathbb{R}^m$ 으로 가는 선형 변환과 $m \times n$ 행렬은 동일한 대상을 기술하는 두 가지 방식입니다.
+말로 풀면 가중합의 상은 상들의 동일한 가중합과 같습니다. 임의의 입력을 $\mathbf{x} = \sum_j x_j \mathbf{e}_j$ 로 쓰면 $\mathbf{A}\mathbf{x} = \sum_j x_j\,\mathbf{A}\mathbf{e}_j$ 가 되며, 여기서 $\mathbf{e}_j$ 를 곱하는 연산이 $j$ 번째 열을 뽑아냅니다. 역으로 이 선형성 규칙을 만족하는 모든 사상 $f : \mathbb{R}^n \to \mathbb{R}^m$ 은 $f(\mathbf{x}) = f(\sum_j x_j\mathbf{e}_j) = \sum_j x_j f(\mathbf{e}_j)$ 이므로 $j$ 번째 열이 $f(\mathbf{e}_j)$ 인 행렬로 쓸 수 있습니다. 따라서 $\mathbb{R}^n$ 에서 $\mathbb{R}^m$ 으로 가는 선형 변환과 $m \times n$ 행렬은 동일한 대상을 기술하는 두 가지 방식입니다.
 
 <!--en:9027c71d-->
 :numref:`fig_mdl-la-linear-map` 의 격자가 변환 후에도 격자 모양을 유지하는 이유 역시 선형성에 있습니다. 모든 직선 $\mathbf{p} + t\mathbf{u}$ 는 $\mathbf{A}\mathbf{p} + t\,\mathbf{A}\mathbf{u}$ 로 사상되어 다시 직선이 되고($\mathbf{A}\mathbf{u} = \mathbf{0}$ 이면 한 점으로 수축), 원점은 결코 움직이지 않습니다($\mathbf{A}\mathbf{0} = \mathbf{0}$).
@@ -53,7 +53,7 @@
 시각적 직관을 기르기 위해 :numref:`fig_mdl-la-map-gallery` 에서는 여섯 개의 $2 \times 2$ 행렬이 단위 정사각형에 미치는 효과를 보여 줍니다. 반시계 방향 $90^\circ$ 회전은 $\mathbf{e}_1$ 을 $\mathbf{e}_2$ 로, $\mathbf{e}_2$ 를 $-\mathbf{e}_1$ 로 보내므로 두 열이 $(0, 1)$ 과 $(-1, 0)$ 입니다. 수평 전단(shear)은 $\mathbf{e}_1$ 을 그대로 두고 $\mathbf{e}_2$ 를 $(1, 1)$ 로 기울여, 모든 수평선을 높이에 비례해 옆으로 밀어냅니다. 마지막 두 패널은 질적으로 다릅니다. 차원을 하나 잃어버려 정사각형 전체, 나아가 평면 전체를 단일 직선 위로 납작하게 평탄화합니다.
 
 <!--en:670bef09-->
-![$2 \times 2$ 행렬이 단위 정사각형(점선)을 변환하는 여섯 가지 방식. 각 패널에서 화살표는 $\mathbf{e}_1$(파란색)과 $\mathbf{e}_2$(주황색)의 상인 열벡터들을 나타내며, 색칠된 영역은 정사각형의 상이다. 패널 (e)와 (f)는 평면을 직선 위로 붕괴시키며, (f)에서는 두 열이 모두 $(1, 1)$ 이다.](../img/mdl-la-map-gallery.svg)
+![$2 \times 2$ 행렬이 단위 정사각형(점선)을 변환하는 여섯 가지 방식. 각 패널에서 화살표는 $\mathbf{e}_1$(파란색)과 $\mathbf{e}_2$(주황색)의 상인 열벡터들을 나타내며, 색칠된 영역은 정사각형의 상입니다. 패널 (e)와 (f)는 평면을 직선 위로 붕괴시키며, (f)에서는 두 열이 모두 $(1, 1)$ 입니다.](../img/mdl-la-map-gallery.svg)
 
 <!--en:66696db6-->
 이 갤러리에는 친숙한 연산 하나가 눈에 띄게 빠져 있습니다. 바로 $\mathbf{c} \neq \mathbf{0}$ 인 평행이동 $\mathbf{x} \mapsto \mathbf{x} + \mathbf{c}$ 입니다. 원점을 이동시키므로 선형 변환이 아니기 때문입니다. 따라서 신경망의 아핀 층(affine layer) $\mathbf{W}\mathbf{x} + \mathbf{b}$ 는 선형 변환 뒤에 평행이동이 결합된 연산입니다.
@@ -71,7 +71,7 @@
 :numref:`fig_mdl-la-composition` 에서 뚜렷이 확인되듯 두 결과는 서로 다른 변환입니다.
 
 <!--en:f255d43c-->
-![합성 순서가 결과를 바꾼다. (a) 전단 $\mathbf{T}$(점선 윤곽)를 먼저 적용한 뒤 회전 $\mathbf{R}_{90}$ 을 적용하면 $\mathbf{R}_{90}\mathbf{T}$ 가 된다. (b) 회전(점선 윤곽)을 먼저 적용한 뒤 전단을 적용하면 $\mathbf{T}\mathbf{R}_{90}$ 이 된다. 레이블은 $\mathbf{e}_1$(파란색)과 $\mathbf{e}_2$(주황색)의 최종 상을 보여 준다. 행렬 곱은 항상 오른쪽에서 왼쪽으로 읽는다.](../img/mdl-la-composition.svg)
+![합성 순서가 결과를 바꿉니다. (a) 전단 $\mathbf{T}$(점선 윤곽)를 먼저 적용한 뒤 회전 $\mathbf{R}_{90}$ 을 적용하면 $\mathbf{R}_{90}\mathbf{T}$ 가 됩니다. (b) 회전(점선 윤곽)을 먼저 적용한 뒤 전단을 적용하면 $\mathbf{T}\mathbf{R}_{90}$ 이 됩니다. 레이블은 $\mathbf{e}_1$(파란색)과 $\mathbf{e}_2$(주황색)의 최종 상을 보여 줍니다. 행렬 곱은 항상 오른쪽에서 왼쪽으로 읽습니다.](../img/mdl-la-composition.svg)
 
 <!--en:55b4de63-->
 행렬 곱셈은 바로 이러한 합성을 계산하는 대수적 규칙입니다. 차원이 맞물리는 임의의 두 행렬 $\mathbf{A}$ 와 $\mathbf{B}$ 에 대해, $\mathbf{v}$ 에 $\mathbf{B}$ 를 적용한 다음 그 결과에 $\mathbf{A}$ 를 적용하고 $i$ 번째 원소를 살펴봅시다.
@@ -125,7 +125,7 @@ $\mathbf{y} = \mathbf{x}$ 를 대입하면 $\|\mathbf{Q}\mathbf{x}\| = \|\mathbf
 한 걸음 물러서서 보면 지금까지 만난 모든 곱 연산이 정확히 똑같은 패턴을 따른다는 사실을 알 수 있습니다. 점곱, 행렬-벡터 곱, 행렬 곱셈, 그리고 (정사각 행렬의 대각 원소들의 합인) *대각합*(trace) $\operatorname{tr}(\mathbf{A})$ 은 모두 다음과 같이 적힙니다.
 
 <!--en:6ab0e659-->
-대각합은 여기서 처음 등장하며 :numref:`sec_mdl-eigendecompositions` 에서 행렬 고윳값들의 합으로 다시 돌아옵니다. 이 네 공식은 모두 원소들을 곱한 뒤 두 번 등장하는 인덱스에 대해 합산합니다. *아인슈타인 표기법*(Einstein notation)은 이 패턴을 하나의 규약으로 만듭니다. 합 기호를 생략하고 반복되는 모든 인덱스에 대해 자동으로 합산하는 것입니다. 이 규칙 아래에서 $\mathbf{v}\cdot\mathbf{w} = v_i w_i$ 이고 $(\mathbf{A}\mathbf{B})_{ik} = a_{ij}b_{jk}$ 가 됩니다.
+대각합은 여기서 처음 등장하며 :numref:`sec_mdl-eigendecompositions` 에서 행렬 고윳값들의 합으로 다시 돌아옵니다. 이 네 공식은 모두 원소들을 곱한 뒤 두 번 등장하는 인덱스에 대해 합산합니다. *아인슈타인 표기법*은 이 패턴을 하나의 규약으로 만듭니다. 합 기호를 생략하고 반복되는 모든 인덱스에 대해 자동으로 합산하는 것입니다. 이 규칙 아래에서 $\mathbf{v}\cdot\mathbf{w} = v_i w_i$ 이고 $(\mathbf{A}\mathbf{B})_{ik} = a_{ij}b_{jk}$ 가 됩니다.
 
 <!--en:35c936fa-->
 어텐션 점수는 고전적인 규약이 어디서 한계에 부딪히는지를 보여 줍니다. 배치와 헤드 인덱스 $b$ 와 $h$ 는 두 인자에 모두 등장하지만 합산해 없애는 대신 출력에 그대로 남겨야 합니다. 수치 라이브러리의 `einsum`은 유지할 인덱스를 명시적으로 적게 함으로써 이를 해결합니다. 입력 인덱스 목록, 화살표 `->`, 출력 인덱스를 문자열로 전달하면 화살표 오른쪽에서 생략된 모든 인덱스에 대해 합산이 이루어집니다. 네 가지 기본 곱을 이 방식으로 표현하고 관통 예제 행렬들로 확인해 봅시다.
@@ -161,7 +161,7 @@ $\operatorname{tr}\mathbf{A} = 1 + 3 = 4$ 를 포함해 모든 출력이 앞선 
 따라서 $\mathbf{B}$ 는 2차원 평면 전체를 $(1, 2)$ 를 지나는 단일 직선 $y = 2x$ 위로 보냅니다. 불가피하게 서로 다른 입력들이 그 직선 위에서 충돌하여 $(1, 1)$ 과 $(0, 3)$ 이 모두 $(3, 6)$ 에 안착합니다. 선형성에 의해 두 입력의 차이인 $(1, -2)$ 는 두 출력의 차이로 사상되어야 하므로 $\mathbf{B}(1, -2) = \mathbf{0}$ 입니다. 행 관점은 그 이유를 또 다른 각도에서 보여 줍니다. $\mathbf{B}$ 의 두 행 $(2, 1)$ 과 $(4, 2)$ 가 모두 $(1, -2)$ 에 수직이므로 두 초평면 검사 모두 0을 반환하는 것입니다. :numref:`fig_mdl-la-null-collapse` 에서 두 직선을 나란히 보여 줍니다.
 
 <!--en:cffb5146-->
-![평면을 붕괴시키는 행렬 $\mathbf{B} = \left(\begin{smallmatrix}2 & 1\\ 4 & 2\end{smallmatrix}\right)$. (a) 입력 평면에서 $(1, -2)$ 를 지나는 점선 영공간 직선은 행 방향 $(2, 1)$ 에 수직이며, 세 입력 $\mathbf{x}_1 = (1, 1)$, $\mathbf{x}_2 = (0, 3)$, 그리고 영공간 직선 위의 $\mathbf{x}_3 = (1, -2)$ 가 표시되어 있다. (b) 출력 평면(동일 축척)에서 모든 출력은 $\mathbf{b}_1$ 과 $\mathbf{b}_2$ 가 생성하는 직선 $y = 2x$, 즉 열공간 위에 안착한다. $\mathbf{x}_1$ 과 $\mathbf{x}_2$ 는 모두 $(3, 6)$ 으로 사상되고 $\mathbf{x}_3$ 은 원점으로 붕괴한다. 서로 다른 입력이 같은 상을 공유하므로 역행렬은 존재할 수 없다.](../img/mdl-la-null-collapse.svg)
+![평면을 붕괴시키는 행렬 $\mathbf{B} = \left(\begin{smallmatrix}2 & 1\\ 4 & 2\end{smallmatrix}\right)$. (a) 입력 평면에서 $(1, -2)$ 를 지나는 점선 영공간 직선은 행 방향 $(2, 1)$ 에 수직이며, 세 입력 $\mathbf{x}_1 = (1, 1)$, $\mathbf{x}_2 = (0, 3)$, 그리고 영공간 직선 위의 $\mathbf{x}_3 = (1, -2)$ 가 표시되어 있습니다. (b) 출력 평면(동일 축척)에서 모든 출력은 $\mathbf{b}_1$ 과 $\mathbf{b}_2$ 가 생성하는 직선 $y = 2x$, 즉 열공간 위에 안착합니다. $\mathbf{x}_1$ 과 $\mathbf{x}_2$ 는 모두 $(3, 6)$ 으로 사상되고 $\mathbf{x}_3$ 은 원점으로 붕괴합니다. 서로 다른 입력이 같은 상을 공유하므로 역행렬은 존재할 수 없습니다.](../img/mdl-la-null-collapse.svg)
 
 <!--en:b18cd841-->
 이 예제는 모든 $m \times n$ 행렬 $\mathbf{A}$ 에 결부된 두 기본 부분 공간을 잘 보여 줍니다. $\operatorname{col}\mathbf{A}$ 로 표기하는 *열공간*(column space)은 $\mathbf{A}$ 의 열들의 생성 공간입니다. $\mathbf{A}\mathbf{x}$ 가 가중치 $x_1, \ldots, x_n$ 을 사용한 열들의 선형 결합이므로 열공간은 도달 가능한 모든 출력의 정확한 집합입니다. *핵*(kernel)이라고도 부르며 $\ker\mathbf{A}$ 로 표기하는 *영공간*(null space)은 $\mathbf{A}$ 가 영벡터로 보내는 모든 입력의 집합입니다.
@@ -173,13 +173,13 @@ $\operatorname{tr}\mathbf{A} = 1 + 3 = 4$ 를 포함해 모든 출력이 앞선 
 이 예제로부터 세 가지 일반적인 사실이 그대로 이어집니다.
 
 <!--en:66a70d10-->
-1. *영공간은 모든 행에 수직인 입력들로 이루어진다.* 행 관점에서 $(\mathbf{A}\mathbf{x})_i$ 는 $i$ 번째 행과 $\mathbf{x}$ 의 점곱이므로, $\mathbf{A}\mathbf{x}$ 의 모든 원소가 0이 되기 위한 필요충분조건은 $\mathbf{x}$ 가 모든 행과 직교하는 것입니다.
+1. *영공간은 모든 행에 수직인 입력들로 이루어집니다.* 행 관점에서 $(\mathbf{A}\mathbf{x})_i$ 는 $i$ 번째 행과 $\mathbf{x}$ 의 점곱이므로, $\mathbf{A}\mathbf{x}$ 의 모든 원소가 0이 되기 위한 필요충분조건은 $\mathbf{x}$ 가 모든 행과 직교하는 것입니다.
 
 <!--en:1dd63d5f-->
-2. *열들이 선형 종속일 필요충분조건은 영공간이 영벡터가 아닌 벡터를 포함하는 것이다.* 열 $\mathbf{a}_j$ 들 사이의 비자명 종속 관계 $\sum_j x_j\mathbf{a}_j = \mathbf{0}$ 은 곧 영벡터가 아닌 $\mathbf{x}$ 에 대해 $\mathbf{A}\mathbf{x} = \mathbf{0}$ 이라는 뜻이며, 등식을 거꾸로 읽으면 역이 성립합니다. $\mathbf{B}$ 에서는 관계식 $\mathbf{b}_1 - 2\mathbf{b}_2 = \mathbf{0}$ 이 영공간 벡터 $(1, -2)$ 를 줍니다.
+2. *열들이 선형 종속일 필요충분조건은 영공간이 영벡터가 아닌 벡터를 포함하는 것입니다.* 열 $\mathbf{a}_j$ 들 사이의 비자명 종속 관계 $\sum_j x_j\mathbf{a}_j = \mathbf{0}$ 은 곧 영벡터가 아닌 $\mathbf{x}$ 에 대해 $\mathbf{A}\mathbf{x} = \mathbf{0}$ 이라는 뜻이며, 등식을 거꾸로 읽으면 역이 성립합니다. $\mathbf{B}$ 에서는 관계식 $\mathbf{b}_1 - 2\mathbf{b}_2 = \mathbf{0}$ 이 영공간 벡터 $(1, -2)$ 를 줍니다.
 
 <!--en:26344982-->
-3. *두 입력이 같은 출력을 낼 필요충분조건은 두 입력의 차이가 영공간 벡터인 것이다.* 실제로 $\mathbf{A}\mathbf{x} = \mathbf{A}\mathbf{y}$ 는 $\mathbf{A}(\mathbf{x} - \mathbf{y}) = \mathbf{0}$ 과 동치입니다. $\mathbf{B}$ 가 $(3, 6)$ 으로 사상하는 모든 입력의 집합은 평행이동된 직선 $(1, 1) + t(1, -2)$ 이며, $t = -1$ 에서 $(0, 3)$ 을 지납니다. $\ker\mathbf{A}$ 가 영벡터 아닌 원소를 포함하는 순간 서로 다른 입력들이 충돌하므로 역행렬이 존재할 수 없습니다.
+3. *두 입력이 같은 출력을 낼 필요충분조건은 두 입력의 차이가 영공간 벡터인 것입니다.* 실제로 $\mathbf{A}\mathbf{x} = \mathbf{A}\mathbf{y}$ 는 $\mathbf{A}(\mathbf{x} - \mathbf{y}) = \mathbf{0}$ 과 동치입니다. $\mathbf{B}$ 가 $(3, 6)$ 으로 사상하는 모든 입력의 집합은 평행이동된 직선 $(1, 1) + t(1, -2)$ 이며, $t = -1$ 에서 $(0, 3)$ 을 지납니다. $\ker\mathbf{A}$ 가 영벡터 아닌 원소를 포함하는 순간 서로 다른 입력들이 충돌하므로 역행렬이 존재할 수 없습니다.
 
 <!--en:95d5b50a-->
 ### 랭크
@@ -197,7 +197,7 @@ $\operatorname{tr}\mathbf{A} = 1 + 3 = 4$ 를 포함해 모든 출력이 앞선 
 놀랍게도 변환에서 살아남는 차원의 수와 0으로 눌려 사라지는 차원의 수를 더하면 언제나 입력 공간의 차원과 정확히 일치합니다.
 
 <!--en:dba456de-->
-**명제 (랭크–영공간 차원 정리).** *$m \times n$ 행렬 $\mathbf{A}$ 에 대해 다음이 성립한다.*
+**명제 (랭크–영공간 차원 정리).** *$m \times n$ 행렬 $\mathbf{A}$ 에 대해 다음이 성립합니다.*
 
 <!--en:8a3871ca-->
 **증명.** $\ker\mathbf{A}$ 의 기저 $\mathbf{w}_1, \ldots, \mathbf{w}_k$ 를 택해 이를 $\mathbb{R}^n$ 의 기저 $\mathbf{w}_1, \ldots, \mathbf{w}_k, \mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$ 로 확장합시다. (임의의 선형 독립 목록을 기저로 확장할 수 있다는 사실과 부분 공간의 모든 기저가 같은 크기를 갖는다는 사실은 증명 없이 사용하는 표준 정리입니다.) 상 $\mathbf{A}\mathbf{u}_1, \ldots, \mathbf{A}\mathbf{u}_{n-k}$ 들은 $\operatorname{col}\mathbf{A}$ 를 생성합니다. 임의의 입력 $\mathbf{x} \in \mathbb{R}^n$ 은 전체 기저의 선형 결합인데 $\mathbf{w}_j$ 들은 $\mathbf{A}$ 아래에서 0으로 사라지기 때문입니다. 또한 이들은 선형 독립입니다. 만일 $\sum_i c_i \mathbf{A}\mathbf{u}_i = \mathbf{0}$ 이면 $\sum_i c_i \mathbf{u}_i$ 가 $\ker\mathbf{A}$ 에 속하므로 $\mathbf{w}_1, \ldots, \mathbf{w}_k$ 의 선형 결합으로 쓸 수 있는데, 하나의 기저 안에서는 모든 $c_i = 0$ 이 아니고서야 불가능합니다. 따라서 $\operatorname{col}\mathbf{A}$ 의 차원은 $n - k$ 입니다. $\blacksquare$
@@ -206,7 +206,7 @@ $\operatorname{tr}\mathbf{A} = 1 + 3 = 4$ 를 포함해 모든 출력이 앞선 
 :numref:`fig_mdl-la-rank-nullity` 에서 증명이 구성한 기저를 보여 줍니다. $n$ 개의 기저 벡터 각각은 $\mathbf{A}$ 아래에서 0이 되거나 열공간에 차원을 하나 보태며, 둘 다에 해당하는 벡터는 없습니다.
 
 <!--en:b3dd1291-->
-![랭크–영공간 차원 정리 증명에 쓰인 기저. $k$ 개의 벡터 $\mathbf{w}_1, \ldots, \mathbf{w}_k$ 는 $\ker\mathbf{A}$ 를 생성하며 $\mathbf{0}$ 으로 보내진다. 나머지 $n-k$ 개의 벡터 $\mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$ 는 이들과 합쳐 $\mathbb{R}^n$ 의 기저를 완성하며, 그 상들은 $\operatorname{col}\mathbf{A}$ 의 기저를 이룬다.](../img/mdl-la-rank-nullity.svg)
+![랭크–영공간 차원 정리 증명에 쓰인 기저. $k$ 개의 벡터 $\mathbf{w}_1, \ldots, \mathbf{w}_k$ 는 $\ker\mathbf{A}$ 를 생성하며 $\mathbf{0}$ 으로 보내집니다. 나머지 $n-k$ 개의 벡터 $\mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$ 는 이들과 합쳐 $\mathbb{R}^n$ 의 기저를 완성하며, 그 상들은 $\operatorname{col}\mathbf{A}$ 의 기저를 이룹니다.](../img/mdl-la-rank-nullity.svg)
 
 <!--en:dbe21616-->
 예제들을 통해 이 차원 보존 법칙을 확인해 봅시다. $\mathbf{B}$ 에서는 $1 + 1 = 2$ 가 됩니다. 도입부에서 든 $256 \times 784$ Fashion-MNIST 층에서는 랭크가 출력 좌표 수 $256$ 을 넘을 수 없으므로 영공간의 차원은 적어도 $784 - 256 = 528$ 이어야 합니다. $\mathbf{C}$ 의 영공간 차원은 $5 - 2 = 3$ 이어야 하므로 선형 독립인 영공간 벡터 세 개면 $\ker\mathbf{C}$ 의 기저를 이룹니다. 아래 코드에서는 $(3, -1, 3, 0, 0)$, $(1, 0, 0, 1, 0)$, $(0, 0, 1, 0, 1)$ 이 모두 $\mathbf{C}$ 아래에서 0으로 사상됨을 검증하고, 이들을 열로 담는 행렬 `Z`의 랭크를 확인합니다.
@@ -218,7 +218,7 @@ $\mathbf{B}$ 와 $\mathbf{C}$ 의 랭크는 각각 $1$ 과 $2$ 로 나오고 $|\
 열 대신 행 단위로 행렬을 읽으면 어떨까요? 선형 독립인 행의 최대 개수인 *행 랭크*(row rank)는 행렬이 수행하는 독립적인 초평면 검사의 개수를 셉니다. $\mathbf{C}$ 에서 3행은 1행 더하기 2행이고 4행은 1행 빼기 2행이므로 행 랭크는 $2$ 가 되어 열 랭크와 일치합니다. 이 일치는 보편적으로 성립합니다.
 
 <!--en:4459dcaf-->
-**명제 (행 랭크와 열 랭크의 일치).** *모든 행렬 $\mathbf{A}$ 에 대해 선형 독립인 행의 최대 개수는 선형 독립인 열의 최대 개수와 같다.*
+**명제 (행 랭크와 열 랭크의 일치).** *모든 행렬 $\mathbf{A}$ 에 대해 선형 독립인 행의 최대 개수는 선형 독립인 열의 최대 개수와 같습니다.*
 
 <!--en:bb6e9dc3-->
 **증명.** $r = \operatorname{rank}\mathbf{A}$ 라 하고 $\operatorname{col}\mathbf{A}$ 의 기저를 $m \times r$ 행렬 $\mathbf{G}$ 의 열로 배치합시다. $\mathbf{A}$ 의 모든 열은 $\mathbf{G}$ 의 열들의 선형 결합이므로, $\mathbf{A}$ 의 $j$ 번째 열을 만드는 계수들을 $r \times n$ 행렬 $\mathbf{H}$ 의 $j$ 번째 열에 저장하면 다음 분해식을 얻습니다.
@@ -254,7 +254,7 @@ $\mathbf{B}$ 와 $\mathbf{C}$ 의 랭크는 각각 $1$ 과 $2$ 로 나오고 $|\
 일반적으로 역행렬은 언제 존재할까요? 정사각 행렬의 경우 영공간과 랭크–영공간 차원 정리만 있으면 답할 수 있으며, 이 장의 나머지 부분은 이 절의 어떤 결과보다도 이 정리에 가장 많이 의존합니다.
 
 <!--en:4dbfadfc-->
-**명제 (가역 행렬).** *$n \times n$ 행렬 $\mathbf{A}$ 에 대해 다음 조건들은 서로 동치이다:* (i) *$\mathbf{A}$ 는 가역이다;* (ii) *$\mathbf{A}$ 의 열들은 선형 독립이다;* (iii) *$\ker\mathbf{A} = \{\mathbf{0}\}$ 이다;* (iv) *$\operatorname{rank}\mathbf{A} = n$ 이다.*
+**명제 (가역 행렬).** *$n \times n$ 행렬 $\mathbf{A}$ 에 대해 다음 조건들은 서로 동치입니다:* (i) *$\mathbf{A}$ 는 가역입니다;* (ii) *$\mathbf{A}$ 의 열들은 선형 독립입니다;* (iii) *$\ker\mathbf{A} = \{\mathbf{0}\}$ 입니다;* (iv) *$\operatorname{rank}\mathbf{A} = n$ 입니다.*
 
 <!--en:080621ee-->
 **증명.** 명제 (ii)와 (iii)은 :numref:`subsec_mdl-column-null-space` 의 성질 2에 의해 동치이고, (iii)과 (iv)는 랭크–영공간 차원 정리에 의해 동치입니다. $\mathbf{A}$ 가 가역이고 $\mathbf{A}\mathbf{x} = \mathbf{0}$ 이면 왼쪽에 $\mathbf{A}^{-1}$ 을 곱해 $\mathbf{x} = \mathbf{A}^{-1}\mathbf{A}\mathbf{x} = \mathbf{0}$ 을 얻으므로 (i)은 (iii)을 함의합니다.
@@ -275,7 +275,7 @@ $\mathbf{B}$ 와 $\mathbf{C}$ 의 랭크는 각각 $1$ 과 $2$ 로 나오고 $|\
 역행렬은 대수적 전개와 증명에 없어서는 안 될 도구이지만, 수치 계산에서는 역행렬을 명시적으로 구하는 일이 거의 없습니다. $\mathbf{A}\mathbf{x} = \mathbf{b}$ 를 풀어야 할 때는 `np.linalg.inv(A) @ b` 대신 `np.linalg.solve(A, b)`를 사용하십시오.
 
 <!--en:afc834f5-->
-주된 이유는 속도와 정확도 두 가지입니다. 첫째, `solve`는 $\mathbf{A}$ 를 삼각 행렬들의 곱으로 한 번 분해한 뒤(*LU 분해*, 약 $n^3/3$ 회 곱셈-덧셈 소요) 빠른 삼각 연립방정식 두 개를 풉니다. 반면 $\mathbf{A}^{-1}$ 을 명시적으로 구하는 데는 $\mathbf{b}$ 를 곱하기도 전에 이미 세 배에 달하는 약 $n^3$ 회의 곱셈-덧셈이 듭니다. 둘째, `solve`는 *후방 안정적*(backward stable)입니다. 즉 계산된 해는 부동 소수점 반올림 수준만큼만 $\mathbf{A}$ 와 $\mathbf{b}$ 에서 미세하게 섭동된 연립방정식의 정확한 해입니다. 그 결과 잔차 $\|\mathbf{A}\mathbf{x} - \mathbf{b}\|$ 는 (:numref:`subsec_lin-algebra-norms` 의 스펙트럼 노름 기준) 기계 정밀도에 $\|\mathbf{A}\|\,\|\mathbf{x}\|$ 를 곱한 크기 수준에 머뭅니다. `inv(A) @ b` 계산에는 그러한 보장이 없으며, $\mathbf{A}$ 가 특이 행렬에 얼마나 가까운지를 재는 *조건수* $\kappa(\mathbf{A})$(:numref:`subsec_mdl-condition-number`)배만큼 잔차가 커질 수 있습니다.
+주된 이유는 속도와 정확도 두 가지입니다. 첫째, `solve`는 $\mathbf{A}$ 를 삼각 행렬들의 곱으로 한 번 분해한 뒤(*LU 분해*, 약 $n^3/3$ 회 곱셈-덧셈 소요) 빠른 삼각 연립방정식 두 개를 풉니다. 반면 $\mathbf{A}^{-1}$ 을 명시적으로 구하는 데는 $\mathbf{b}$ 를 곱하기도 전에 이미 세 배에 달하는 약 $n^3$ 회의 곱셈-덧셈이 듭니다. 둘째, `solve`는 *후방 안정적*(backward stable)입니다. 즉 계산된 해는 부동소수점 반올림 수준만큼만 $\mathbf{A}$ 와 $\mathbf{b}$ 에서 미세하게 섭동된 연립방정식의 정확한 해입니다. 그 결과 잔차 $\|\mathbf{A}\mathbf{x} - \mathbf{b}\|$ 는 (:numref:`subsec_lin-algebra-norms` 의 스펙트럼 노름 기준) 기계 정밀도에 $\|\mathbf{A}\|\,\|\mathbf{x}\|$ 를 곱한 크기 수준에 머뭅니다. `inv(A) @ b` 계산에는 그러한 보장이 없으며, $\mathbf{A}$ 가 특이 행렬에 얼마나 가까운지를 재는 *조건수* $\kappa(\mathbf{A})$(:numref:`subsec_mdl-condition-number`)배만큼 잔차가 커질 수 있습니다.
 
 <!--en:e22b1ab1-->
 행렬이 특이 상태에 얼마나 가까이 놓여 있는지는 알고리즘이 아니라 문제 자체의 성질입니다. 배정밀도(약 16자리의 십진 유효 숫자)에서는 두 방법 모두 해 $\mathbf{x}$ 에서 최대 약 $\log_{10}\kappa(\mathbf{A})$ 자리의 정확도를 잃을 수 있습니다. 이는 개별 우변에 대한 정확한 예측이 아니라 최악의 경우에 대한 상한이므로 악명 높은 예제에서 실제로 얼마나 가까워지는지 직접 확인해 봅시다. 원소가 $h_{ij} = 1/(i + j - 1)$ 인 *힐베르트 행렬*(Hilbert matrix)은 거의 특이에 가까운 행렬의 고전적인 시험 사례입니다. $10 \times 10$ 힐베르트 행렬 $\mathbf{H}$ 에 대해 $\mathbf{x}_{\textrm{true}} = \mathbf{1}$ 로 두고 $\mathbf{b} = \mathbf{H}\mathbf{1}$ 을 만든 뒤 두 방법으로 $\mathbf{x}$ 복원을 시도합니다.
@@ -296,7 +296,7 @@ $\mathbf{B}$ 와 $\mathbf{C}$ 의 랭크는 각각 $1$ 과 $2$ 로 나오고 $|\
 행렬은 넓이를 몇 배로 스케일링할까요? :numref:`fig_mdl-la-linear-map` 의 그림을 다시 떠올려 봅시다. 관통 예제 행렬 $\mathbf{A}$ 는 단위 정사각형(모서리 $\mathbf{e}_1$ 과 $\mathbf{e}_2$, 넓이 $1$)을 모서리가 $\mathbf{a}_1 = (1, -1)$, $\mathbf{a}_2 = (2, 3)$ 이고 꼭짓점이 $(0, 0)$, $(1, -1)$, $(3, 2)$, $(2, 3)$ 인 평행사변형으로 보냅니다. 이 평행사변형은 넓이가 $12$ 인 경계 상자 $[0, 3] \times [-1, 3]$ 안에 꼭 맞게 들어갑니다. 상자에서 남는 부분은 밑변과 높이가 각각 $1$ 과 $1$, $2$ 와 $3$, $1$ 과 $1$, $2$ 와 $3$ 인 직각삼각형 네 개로 이루어지며, 넓이의 합은 $\tfrac12 + 3 + \tfrac12 + 3 = 7$ 입니다. 이를 빼면 넓이 $12 - 7 = 5$ 가 남습니다(:numref:`fig_mdl-la-parallelogram-area` 의 패널 (a)). 즉 행렬 $\mathbf{A}$ 는 단위 정사각형의 넓이를 $5$ 배로 늘립니다.
 
 <!--en:129271ae-->
-![$\mathbf{A}$ 아래에서 단위 정사각형의 상은 넓이 $5$ 를 가진다. (a) 경계 상자 방법: 넓이 $12$ 인 상자 $[0, 3] \times [-1, 3]$ 에서 총 넓이 $7$ 인 직각삼각형 네 개를 뺀다. (b) 밑변 곱하기 높이: 밑변 $\mathbf{a}_1 = (1, -1)$ 의 길이는 $\sqrt{2}$ 이고 단위 법선 $\mathbf{n} = (1, 1)/\sqrt{2}$ 은 이에 수직이며, 밑변 직선 위로 $\mathbf{a}_2 = (2, 3)$ 의 높이는 $\mathbf{a}_2\cdot\mathbf{n} = 5/\sqrt{2}$ 이다.](../img/mdl-la-parallelogram-area.svg)
+![$\mathbf{A}$ 아래에서 단위 정사각형의 상은 넓이 $5$ 를 가집니다. (a) 경계 상자 방법: 넓이 $12$ 인 상자 $[0, 3] \times [-1, 3]$ 에서 총 넓이 $7$ 인 직각삼각형 네 개를 뺍니다. (b) 밑변 곱하기 높이: 밑변 $\mathbf{a}_1 = (1, -1)$ 의 길이는 $\sqrt{2}$ 이고 단위 법선 $\mathbf{n} = (1, 1)/\sqrt{2}$ 은 이에 수직이며, 밑변 직선 위로 $\mathbf{a}_2 = (2, 3)$ 의 높이는 $\mathbf{a}_2\cdot\mathbf{n} = 5/\sqrt{2}$ 입니다.](../img/mdl-la-parallelogram-area.svg)
 
 <!--en:c6b28fb4-->
 삼각형을 잘라 내는 방법은 그림 하나에는 잘 통하지만 꼭짓점 배치가 바뀔 때마다 새 그림을 그려야 합니다. 반면 밑변 곱하기 높이는 모든 경우를 단번에 처리합니다. 일반적인 $2 \times 2$ 행렬의 두 열인 $\mathbf{u} = (p, r)$ 과 $\mathbf{w} = (q, s)$ 를 평행사변형의 두 모서리라 합시다. 밑변의 길이는 $\|\mathbf{u}\|$ 입니다. $\mathbf{u}$ 를 반시계 방향으로 $90^\circ$ 회전하면 $\mathbf{R}_{90}\mathbf{u} = (-r, p)$ 이므로, 다음 벡터는
@@ -317,7 +317,7 @@ $2 \times 2$ 행렬의 *행렬식*(determinant)을 단위 정사각형의 상이
 :numref:`fig_mdl-la-determinant` 에서 세 가지 영역을 대조합니다. 양의 행렬식은 방향을 보존하고, 음의 행렬식은 방향을 뒤집으며, 0인 행렬식은 정사각형을 붕괴시킵니다.
 
 <!--en:4a9f4d35-->
-![세 가지 $2 \times 2$ 예제에서 부호 있는 넓이로서의 행렬식. 단위 정사각형(점선)은 열들이 생성하는 영역으로 사상된다. (a) 행렬식이 $5$ 인 $\mathbf{A}$: 열들이 반시계 방향 순서를 유지한다(곡선 화살표). (b) 두 열을 맞바꾼 $\mathbf{A}$, 행렬식 $-5$: 방향만 뒤집힌 같은 평행사변형. (c) 행렬식이 $0$ 인 $\mathbf{B}$: 정사각형이 직선 $y = 2x$ 의 선분 위로 붕괴한다. 패널 (c)는 (a), (b)의 절반 축척으로 그려졌다.](../img/mdl-la-determinant.svg)
+![세 가지 $2 \times 2$ 예제에서 부호 있는 넓이로서의 행렬식. 단위 정사각형(점선)은 열들이 생성하는 영역으로 사상됩니다. (a) 행렬식이 $5$ 인 $\mathbf{A}$: 열들이 반시계 방향 순서를 유지합니다(곡선 화살표). (b) 두 열을 맞바꾼 $\mathbf{A}$, 행렬식 $-5$: 방향만 뒤집힌 같은 평행사변형. (c) 행렬식이 $0$ 인 $\mathbf{B}$: 정사각형이 직선 $y = 2x$ 의 선분 위로 붕괴합니다. 패널 (c)는 (a), (b)의 절반 축척으로 그렸습니다.](../img/mdl-la-determinant.svg)
 
 <!--en:17e36f2d-->
 밑변 곱하기 높이가 평면을 해결해 주었습니다. $n$ 차원으로 나아가려면 $n$ 차원 상자의 부호 있는 부피가 필요합니다.
@@ -329,16 +329,16 @@ $2 \times 2$ 행렬의 *행렬식*(determinant)을 단위 정사각형의 상이
 $\mathbb{R}^n$ 에서 $n$ 개의 열이 생성하는 상자의 부호 있는 부피를 어떻게 정의할까요? 고차원 도형을 잘게 쪼개 부피를 계산하려 애쓰는 대신 더 깔끔한 길을 택합니다. 부호 있는 부피라면 마땅히 만족해야 할 세 가지 기하학적 성질을 적고, 그 성질들이 공식을 유일하게 결정하도록 하는 것입니다. $n \times n$ 행렬의 열 $\mathbf{a}_1, \ldots, \mathbf{a}_n$ 들의 함수로 볼 때 행렬식은 다음 세 공리를 만족합니다.
 
 <!--en:01dbaee4-->
-1. **다중선형성(Multilinear)**: 나머지 열들을 고정했을 때 각 열에 대해 개별적으로 선형입니다. (상자의 한 모서리를 스케일링하면 부피도 같은 배율로 스케일링되고, 한 모서리를 합으로 쓰면 부피도 그에 맞춰 나뉩니다.)
+1. **다중선형성**(multilinear): 나머지 열들을 고정했을 때 각 열에 대해 개별적으로 선형입니다. (상자의 한 모서리를 스케일링하면 부피도 같은 배율로 스케일링되고, 한 모서리를 합으로 쓰면 부피도 그에 맞춰 나뉩니다.)
 
 <!--en:e03a4d28-->
-2. **교대성(Alternating)**: 두 열이 일치할 때마다 값이 0입니다. (두 모서리가 겹치면 상자가 부피 0인 저차원 판으로 붕괴합니다.)
+2. **교대성**(alternating): 두 열이 일치할 때마다 값이 0입니다. (두 모서리가 겹치면 상자가 부피 0인 저차원 판으로 붕괴합니다.)
 
 <!--en:956b805b-->
-3. **정규화(Normalized)**: $\det \mathbf{I} = 1$ 입니다. (단위 초입방체의 부피는 $1$ 입니다.)
+3. **정규화**(normalized): $\det \mathbf{I} = 1$ 입니다. (단위 초입방체의 부피는 $1$ 입니다.)
 
 <!--en:b6e0b864-->
-$2 \times 2$ 공식 $ps - qr$ 가 세 성질을 모두 만족하는지 확인해 봅시다. $(p, r)$ 과 $(q, s)$ 각각에 대해 선형이고, $(p, r) = (q, s)$ 일 때 0이 되며, $\mathbf{I}$ 에서 $1$ 이 됩니다. 오직 이 세 공리만으로부터 두 가지 강력한 결과가 즉각 도출됩니다. 열 교환 규칙과, 세 공리를 모두 만족하는 함수는 기껏해야 하나뿐임을 입증하는 명시적 공식입니다.
+$2 \times 2$ 공식 $ps - qr$ 이 세 성질을 모두 만족하는지 확인해 봅시다. $(p, r)$ 과 $(q, s)$ 각각에 대해 선형이고, $(p, r) = (q, s)$ 일 때 0이 되며, $\mathbf{I}$ 에서 $1$ 이 됩니다. 오직 이 세 공리만으로부터 두 가지 강력한 결과가 즉각 도출됩니다. 열 교환 규칙과, 세 공리를 모두 만족하는 함수는 기껏해야 하나뿐임을 입증하는 명시적 공식입니다.
 
 <!--en:e81896dc-->
 첫째, **임의의 두 열을 맞바꾸면 행렬식의 부호가 반전됩니다**. 이유를 확인하기 위해 두 열 자리에 $\mathbf{u} + \mathbf{w}$ 를 넣고 다중선형성을 이용해 전개해 봅시다.
@@ -380,16 +380,16 @@ $2 \times 2$ 의 경우 두 열 $\mathbf{a}_1 = p\,\mathbf{e}_1 + r\,\mathbf{e}_
 따라서 $\mathbf{M}$ 은 $\mathbb{R}^3$ 의 단위 정육면체를 부피가 $8$ 인 상자로 사상합니다.
 
 <!--en:438e7575-->
-삼각 행렬의 경우 행렬식은 대각 원소들의 곱으로 극적으로 단순해집니다. 행렬식을 계산하는 모든 규칙 가운데 반드시 기억해야 할 규칙이 바로 이것입니다. $\mathbf{U}$ 가 $i > j$ 일 때마다 $u_{ij} = 0$ 인 상삼각 행렬이라 합시다. 치환 공식에서 0이 아닌 항이 되려면 모든 열에서 서로 다른 행의 원소를 하나씩 골라야 합니다. $1$ 열에서 0이 아닌 유일한 원소는 $1$ 행에 있습니다. $2$ 열에서는 $1$ 행이 이미 선택되었고 $3, \ldots, n$ 행은 모두 0이므로 어쩔 수 없이 $2$ 행을 골라야 합니다. 열들을 따라 계속 진행하면 오직 대각 치환만 살아남으며 교환 횟수는 0번이므로 다음이 성립합니다.
+삼각 행렬의 경우 행렬식은 대각 원소들의 곱으로 극적으로 단순해집니다. 행렬식을 계산하는 모든 규칙 가운데 반드시 기억해야 할 규칙이 바로 이것입니다. $\mathbf{U}$ 가 $i > j$ 일 때마다 $u_{ij} = 0$ 인 상삼각 행렬이라 합시다. 치환 공식에서 0이 아닌 항이 되려면 모든 열에서 서로 다른 행의 원소를 하나씩 골라야 합니다. $1$ 열에서 0이 아닌 유일한 원소는 $1$ 행에 있습니다. $2$ 열에서는 $1$ 행이 이미 선택되었고 $3, \ldots, n$ 행은 모두 0이므로 어쩔 수 없이 $2$ 행을 골라야 합니다. 열들을 따라 계속 나아가면 오직 대각 치환만 살아남으며 교환 횟수는 0번이므로 다음이 성립합니다.
 
 <!--en:bffb2d81-->
-$n$ 열부터 거꾸로 같은 논증을 진행하면 하삼각 행렬도 똑같이 증명됩니다. 더 나아가 블록 행렬로도 확장됩니다. 정사각 대각 블록 $\mathbf{D}_1$ 과 $\mathbf{D}_2$(그 자체는 삼각 행렬일 필요 없음)를 갖는 *블록 상삼각*(block upper triangular) 행렬 $\left(\begin{smallmatrix}\mathbf{D}_1 & *\\ \mathbf{0} & \mathbf{D}_2\end{smallmatrix}\right)$ 을 생각해 봅시다. 살아남는 모든 치환 항은 아래쪽이 전부 0이기 때문에 $\mathbf{D}_1$ 의 열들에서는 반드시 $\mathbf{D}_1$ 의 행들을 골라야 합니다. 이로써 $\mathbf{D}_1$ 의 모든 행이 소진되므로 나머지 열들은 $\mathbf{D}_2$ 의 행들에서 골라야 하며, 비대각 블록 $*$ 는 전혀 기여하지 못합니다. 살아남는 모든 치환은 두 블록 위의 독립적인 치환 쌍으로 쪼개지고 부호도 곱해지므로 전체 합이 깔끔하게 인수분해됩니다.
+$n$ 열부터 거꾸로 같은 논증을 적용하면 하삼각 행렬도 똑같이 증명됩니다. 더 나아가 블록 행렬로도 확장됩니다. 정사각 대각 블록 $\mathbf{D}_1$ 과 $\mathbf{D}_2$(그 자체는 삼각 행렬일 필요 없음)를 갖는 *블록 상삼각*(block upper triangular) 행렬 $\left(\begin{smallmatrix}\mathbf{D}_1 & *\\ \mathbf{0} & \mathbf{D}_2\end{smallmatrix}\right)$ 을 생각해 봅시다. 살아남는 모든 치환 항은 아래쪽이 전부 0이기 때문에 $\mathbf{D}_1$ 의 열들에서는 반드시 $\mathbf{D}_1$ 의 행들을 골라야 합니다. 이로써 $\mathbf{D}_1$ 의 모든 행이 소진되므로 나머지 열들은 $\mathbf{D}_2$ 의 행들에서 골라야 하며, 비대각 블록 $*$ 는 전혀 기여하지 못합니다. 살아남는 모든 치환은 두 블록 위의 독립적인 치환 쌍으로 쪼개지고 부호도 곱해지므로 전체 합이 깔끔하게 인수분해됩니다.
 
 <!--en:3f8d92cb-->
 :numref:`fig_mdl-la-triangular-det` 에서 각 경우마다 살아남는 원소들을 표시해 보여 줍니다.
 
 <!--en:b0f5f31c-->
-![행렬식에 기여하는 원소들. (a) 상삼각 행렬에서는 대각선 아래의 0들이 대각 치환을 제외한 모든 치환을 배제하므로 행렬식이 대각 원소들의 곱이 된다. (b) 블록 상삼각 행렬에서는 영행렬 블록이 살아남는 모든 치환을 대각 블록 $\mathbf{D}_1$ 과 $\mathbf{D}_2$ 안에 가두며, $*$ 로 표시된 원소들은 전혀 들어가지 않는다.](../img/mdl-la-triangular-det.svg)
+![행렬식에 기여하는 원소들. (a) 상삼각 행렬에서는 대각선 아래의 0들이 대각 치환을 제외한 모든 치환을 배제하므로 행렬식이 대각 원소들의 곱이 됩니다. (b) 블록 상삼각 행렬에서는 영행렬 블록이 살아남는 모든 치환을 대각 블록 $\mathbf{D}_1$ 과 $\mathbf{D}_2$ 안에 가두며, $*$ 로 표시된 원소들은 전혀 들어가지 않습니다.](../img/mdl-la-triangular-det.svg)
 
 <!--en:fb686b2e-->
 이 두 규칙은 단순한 수계산 요령을 넘어 현대 머신러닝에서 필수적인 역할을 합니다. 정규화 흐름(normalizing flow)은 가역 신경망에 단순한 확률 변수를 통과시켜 변환하며, 변수 변환 공식이 국소 부피 배율로 확률 밀도를 나누기 때문에(:numref:`subsec_mdl-change-of-variables`) 매 스텝마다 신경망 야코비 행렬의 로그 행렬식을 평가해야 합니다. 따라서 정규화 흐름은 각 층이 삼각 또는 블록 삼각 야코비 행렬을 갖도록 설계되며, 덕분에 로그 행렬식이 일반 행렬에 필요한 약 $n^3/3$ 회의 곱셈-덧셈 대신 $n$ 개 스칼라 로그의 합으로 단축됩니다.
@@ -410,7 +410,7 @@ $\mathbf{B}$ 가 넓이를 $\det\mathbf{B}$ 배로 스케일링하고 $\mathbf{A
 간단한 타일 덮기 그림을 떠올리면 왜 이 성질이 일반적으로 성립하는지 이해할 수 있습니다. 임의의 평면 영역을 아주 작은 정사각형들로 이루어진 촘촘한 격자로 덮어 봅시다. 선형 변환은 공간 전체에 균일하게 작용하므로 모든 작은 정사각형을 원래 넓이의 $|\det\mathbf{A}|$ 배인 평행사변형으로 옮깁니다. 결과적으로 선형 변환은 *모든* 도형의 넓이를 $|\det\mathbf{A}|$ 배로 스케일링합니다. 넓이 $V$ 인 영역에 $\mathbf{B}$ 를 적용하면 넓이가 $|\det\mathbf{B}|\,V$ 가 되고, 이어서 $\mathbf{A}$ 를 적용하면 $|\det\mathbf{A}|\,|\det\mathbf{B}|\,V$ 로 스케일링됩니다. 합성 $\mathbf{A}\mathbf{B}$ 역시 하나의 선형 변환이므로 그 배율은 반드시 이 곱과 같아야 합니다. :numref:`subsec_mdl-determinant-general` 의 특성화를 이용하면 부호까지 완벽히 처리하는 세 줄짜리 증명을 얻을 수 있습니다.
 
 <!--en:d7840a6a-->
-**명제 (행렬식의 승법성).** *같은 크기의 정사각 행렬 $\mathbf{A}$ 와 $\mathbf{B}$ 에 대해 다음이 성립한다.*
+**명제 (행렬식의 승법성).** *같은 크기의 정사각 행렬 $\mathbf{A}$ 와 $\mathbf{B}$ 에 대해 다음이 성립합니다.*
 
 <!--en:4f47ae0f-->
 **증명.** $\mathbf{A}$ 를 고정하고 $D(\mathbf{B}) = \det(\mathbf{A}\mathbf{B})$ 를 $\mathbf{B}$ 의 열들의 함수로 봅시다. :numref:`subsec_mdl-composition` 에 의해 $\mathbf{A}\mathbf{B}$ 의 $j$ 번째 열은 $\mathbf{A}\mathbf{b}_j$ 입니다. $\mathbf{A}$ 가 선형이고 $\det$ 가 다중선형이므로 $D$ 는 $\mathbf{B}$ 의 열들에 대해 다중선형입니다. $\mathbf{B}$ 의 두 열이 일치하면 $\mathbf{A}\mathbf{B}$ 의 대응하는 두 열도 일치하므로 $D(\mathbf{B}) = 0$ 이 되어 $D$ 는 교대 함수입니다. 열들에 대한 모든 다중선형 교대 함수는 행렬식의 스칼라배이므로(:numref:`subsec_mdl-determinant-general`) 다음을 얻습니다.
@@ -419,7 +419,7 @@ $\mathbf{B}$ 가 넓이를 $\det\mathbf{B}$ 배로 스케일링하고 $\mathbf{A
 :eqref:`eq_mdl-det-multiplicative` 에서 도출되는 네 가지 귀결은 이 장의 나머지 부분에서 반복해서 등장합니다.
 
 <!--en:7f4c4709-->
-1. *행렬이 교환되지 않아도 행렬식은 교환된다.* 행렬식은 평범한 스칼라이므로 $\det(\mathbf{A}\mathbf{B}) = \det\mathbf{A}\,\det\mathbf{B} = \det\mathbf{B}\,\det\mathbf{A} = \det(\mathbf{B}\mathbf{A})$ 가 성립합니다. 앞선 회전과 전단에서는 $\mathbf{R}_{90}\mathbf{T} \neq \mathbf{T}\mathbf{R}_{90}$ 이지만 두 곱의 행렬식은 모두 $1$ 입니다.
+1. *행렬이 교환되지 않아도 행렬식은 교환됩니다.* 행렬식은 평범한 스칼라이므로 $\det(\mathbf{A}\mathbf{B}) = \det\mathbf{A}\,\det\mathbf{B} = \det\mathbf{B}\,\det\mathbf{A} = \det(\mathbf{B}\mathbf{A})$ 가 성립합니다. 앞선 회전과 전단에서는 $\mathbf{R}_{90}\mathbf{T} \neq \mathbf{T}\mathbf{R}_{90}$ 이지만 두 곱의 행렬식은 모두 $1$ 입니다.
 
 <!--en:9a085680-->
 2. *닮음 불변성.* 임의의 가역 행렬 $\mathbf{V}$ 에 대해 귀결 1을 인자 $\mathbf{V}\mathbf{A}$ 와 $\mathbf{V}^{-1}$ 에 적용하면 $\det(\mathbf{V}\mathbf{A}\mathbf{V}^{-1}) = \det(\mathbf{V}^{-1}\mathbf{V}\mathbf{A}) = \det\mathbf{A}$ 를 얻습니다. 행렬 $\mathbf{V}\mathbf{A}\mathbf{V}^{-1}$ 은 $\mathbf{V}^{-1}$ 의 열들을 좌표축으로 삼는 좌표계에서 변환 $\mathbf{A}$ 를 표현한 것에 불과하며, 좌표를 바꾼다고 부피 배율이 달라질 수는 없습니다.
@@ -441,10 +441,10 @@ $\mathbf{B}$ 가 넓이를 $\det\mathbf{B}$ 배로 스케일링하고 $\mathbf{A
 ### 가역성과 행렬식
 
 <!--en:d5dc1dea-->
-행렬식은 :numref:`subsec_mdl-inverses` 의 가역성 정리에 다섯 번째 동치 조건을 추가하며, 다섯 조건 중 유일하게 단 하나의 숫자로 표현됩니다. 2차원에서는 동치 관계가 즉각적입니다. 부호 있는 넓이 $ps - qr$ 가 0이 될 필요충분조건은 두 열이 원점을 지나는 같은 직선 위에 놓이는 것(또는 둘 중 하나가 $\mathbf{0}$ 인 것), 다시 말해 두 열이 선형 종속인 것입니다. 이 사실은 모든 차원에서 성립합니다.
+행렬식은 :numref:`subsec_mdl-inverses` 의 가역성 정리에 다섯 번째 동치 조건을 추가하며, 다섯 조건 중 유일하게 단 하나의 숫자로 표현됩니다. 2차원에서는 동치 관계가 즉각적입니다. 부호 있는 넓이 $ps - qr$ 이 0이 될 필요충분조건은 두 열이 원점을 지나는 같은 직선 위에 놓이는 것(또는 둘 중 하나가 $\mathbf{0}$ 인 것), 다시 말해 두 열이 선형 종속인 것입니다. 이 사실은 모든 차원에서 성립합니다.
 
 <!--en:e980c79b-->
-**명제 (가역성과 행렬식).** *$n \times n$ 행렬 $\mathbf{A}$ 가 가역일 필요충분조건은 $\det\mathbf{A} \neq 0$ 이다. 같은 말로, $\det\mathbf{A} = 0$ 일 필요충분조건은 $\mathbf{A}$ 의 열들이 선형 종속인 것이다.*
+**명제 (가역성과 행렬식).** *$n \times n$ 행렬 $\mathbf{A}$ 가 가역일 필요충분조건은 $\det\mathbf{A} \neq 0$ 입니다. 같은 말로, $\det\mathbf{A} = 0$ 일 필요충분조건은 $\mathbf{A}$ 의 열들이 선형 종속인 것입니다.*
 
 <!--en:b77b5779-->
 **증명.** $\mathbf{A}$ 가 가역이면 승법성의 귀결 3에 의해 $\det\mathbf{A}\,\det\mathbf{A}^{-1} = 1$ 이므로 $\det\mathbf{A} \neq 0$ 입니다. 역으로 $\mathbf{A}$ 가 비가역이라 가정합시다. :numref:`subsec_mdl-inverses` 의 명제에 의해 열들이 선형 종속이므로 어느 한 열이 나머지 열들의 선형 결합 $\mathbf{a}_j = \sum_{i \neq j} c_i\mathbf{a}_i$ 로 표현됩니다. $j$ 번째 열을 다중선형성으로 전개하면 $\det\mathbf{A} = \sum_{i \neq j} c_i\det(\ldots, \mathbf{a}_i, \ldots)$ 가 되는데, 각 항에서 $\mathbf{a}_i$ 가 $i$ 번째 자리와 $j$ 번째 자리 두 곳에 동시에 나타납니다. 따라서 모든 항이 동일한 두 열을 가지므로 교대성에 의해 0이 됩니다. $\blacksquare$
@@ -468,10 +468,10 @@ $\mathbf{B}$ 가 넓이를 $\det\mathbf{B}$ 배로 스케일링하고 $\mathbf{A
 $\mathbf{M}^{-1}$ 의 오른쪽 아래 블록은 단순히 $\mathbf{S}^{-1}$ 이고, 왼쪽 위 블록은 $\mathbf{M}_{11}^{-1} + \mathbf{M}_{11}^{-1}\mathbf{M}_{12}\mathbf{S}^{-1}\mathbf{M}_{21}\mathbf{M}_{11}^{-1}$ 입니다. 그러나 꼭 왼쪽 위 모서리부터 시작해야 할 이유는 없습니다. $\mathbf{M}_{22}$ 를 먼저 소거하면 블록들의 역할이 맞바뀌어 $\mathbf{M}^{-1}$ 의 왼쪽 위 블록이 반대쪽 슈어 여인자 $\mathbf{M}_{11} - \mathbf{M}_{12}\mathbf{M}_{22}^{-1}\mathbf{M}_{21}$ 의 역행렬로 나타납니다. 이 행렬은 :numref:`subsec_mdl-mvn-conditioning` 에서 가우시안 분포의 조건부 공분산으로 다시 등장합니다.
 
 <!--en:6a979864-->
-왼쪽 위 블록에 대한 이 두 표현은 반드시 일치해야 하는데, 이 사실이 놀라울 만큼 유용합니다. $n \times n$ 행렬 $\mathbf{A}$ 에 대해 $\mathbf{A}^{-1}$ 을 이미 알고 있는 상태에서 $\mathbf{A}$ 가 $\mathbf{U}, \mathbf{W} \in \mathbb{R}^{n \times k}$ 로 쓴 랭크-$k$ 행렬 $\mathbf{U}\mathbf{W}^\top$ 만큼 변했다고 가정합시다. 블록들을 $\mathbf{M}_{11} = \mathbf{A}$, $\mathbf{M}_{12} = -\mathbf{U}$, $\mathbf{M}_{21} = \mathbf{W}^\top$, $\mathbf{M}_{22} = \mathbf{I}_k$ 로 택하면 한쪽 슈어 여인자는 $\mathbf{A} + \mathbf{U}\mathbf{W}^\top$ 이 되고 다른 쪽 슈어 여인자는 $k \times k$ 행렬 $\mathbf{I}_k + \mathbf{W}^\top\mathbf{A}^{-1}\mathbf{U}$ 가 됩니다. 두 왼쪽 위 블록을 같다고 놓으면 *우드버리 항등식*(Woodbury identity)을 얻습니다.
+왼쪽 위 블록에 대한 이 두 표현은 반드시 일치해야 하는데, 이 사실이 놀라울 만큼 유용합니다. $n \times n$ 행렬 $\mathbf{A}$ 에 대해 $\mathbf{A}^{-1}$ 을 이미 알고 있는 상태에서 $\mathbf{A}$ 가 $\mathbf{U}, \mathbf{W} \in \mathbb{R}^{n \times k}$ 로 쓴 랭크-$k$ 행렬 $\mathbf{U}\mathbf{W}^\top$ 만큼 변했다고 가정합시다. 블록들을 $\mathbf{M}_{11} = \mathbf{A}$, $\mathbf{M}_{12} = -\mathbf{U}$, $\mathbf{M}_{21} = \mathbf{W}^\top$, $\mathbf{M}_{22} = \mathbf{I}_k$ 로 택하면 한쪽 슈어 여인자는 $\mathbf{A} + \mathbf{U}\mathbf{W}^\top$ 이 되고 다른 쪽 슈어 여인자는 $k \times k$ 행렬 $\mathbf{I}_k + \mathbf{W}^\top\mathbf{A}^{-1}\mathbf{U}$ 가 됩니다. 두 왼쪽 위 블록을 같다고 놓으면 *우드버리 항등식*을 얻습니다.
 
 <!--en:adcadb91-->
-행렬에 랭크 $k$ 만큼의 변화가 생기면 역행렬도 최대 랭크 $k$ 인 행렬만큼만 변하며, 그 변화량을 찾는 데는 $k \times k$ 역행렬 하나만 있으면 충분합니다. $\mathbf{A}^{-1}$ 이 준비되어 있다면 새로 역행렬을 구하는 $n^3$ 대신 $n^2k$ 차수의 곱셈-덧셈만으로 갱신할 수 있으며, $\mathbf{A}$ 가 대각 행렬일 때 $\mathbf{A} + \mathbf{U}\mathbf{W}^\top$ 연립방정식을 푸는 비용은 $nk^2$ 차수에 불과합니다. 또한 두 소거 방식은 $\det\mathbf{M}$ 에 대한 두 표현을 주어 $\det(\mathbf{A} + \mathbf{U}\mathbf{W}^\top) = \det\mathbf{A}\,\det(\mathbf{I}_k + \mathbf{W}^\top\mathbf{A}^{-1}\mathbf{U})$ 를 이끌어 냅니다. $k = 1$ 이면 안쪽 역행렬이 단순 나눗셈이 되며, 이 항등식을 *셔먼–모리슨 공식*(Sherman–Morrison formula)이라 부릅니다.
+행렬에 랭크 $k$ 만큼의 변화가 생기면 역행렬도 최대 랭크 $k$ 인 행렬만큼만 변하며, 그 변화량을 찾는 데는 $k \times k$ 역행렬 하나만 있으면 충분합니다. $\mathbf{A}^{-1}$ 이 준비되어 있다면 새로 역행렬을 구하는 $n^3$ 대신 $n^2k$ 차수의 곱셈-덧셈만으로 갱신할 수 있으며, $\mathbf{A}$ 가 대각 행렬일 때 $\mathbf{A} + \mathbf{U}\mathbf{W}^\top$ 연립방정식을 푸는 비용은 $nk^2$ 차수에 불과합니다. 또한 두 소거 방식은 $\det\mathbf{M}$ 에 대한 두 표현을 주어 $\det(\mathbf{A} + \mathbf{U}\mathbf{W}^\top) = \det\mathbf{A}\,\det(\mathbf{I}_k + \mathbf{W}^\top\mathbf{A}^{-1}\mathbf{U})$ 를 이끌어 냅니다. $k = 1$ 이면 안쪽 역행렬이 단순 나눗셈이 되며, 이 항등식을 *셔먼–모리슨 공식*이라 부릅니다.
 
 <!--en:303f7d9e-->
 최소제곱 적합이 데이터를 한 번에 하나씩 추가하거나 제거할 수 있는 이유가 바로 이 공식에 있습니다. 예제 하나가 바뀔 때마다 $\mathbf{X}^\top\mathbf{X}$ 가 랭크-1 항만큼 변하기 때문입니다. :exref:`ex_mdl-geometry-linear-algebraic-ops-det-rank-one-update` 에서는 행렬식과 역행렬 공식을 모두 정규화 흐름에 적용합니다.
@@ -480,13 +480,13 @@ $\mathbf{M}^{-1}$ 의 오른쪽 아래 블록은 단순히 $\mathbf{S}^{-1}$ 이
 ### 행렬식의 한계
 
 <!--en:2e9891f6-->
-$\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지만, 공간을 붕괴시키는 상태에 얼마나 *가까운지*, 혹은 어느 방향을 따라 그런지는 전혀 알려 주지 않습니다. 정반대 극단에 놓인 두 가지 극명한 예제가 이를 잘 보여 줍니다. 첫째, 스케일링된 항등 행렬 $0.1\,\mathbf{I}_{400}$ 은 역행렬이 $10\,\mathbf{I}_{400}$ 으로 더할 나위 없이 조건이 좋은 행렬이지만, 행렬식 $10^{-400}$ 은 배정밀도 부동 소수점이 표현할 수 있는 최소 양수보다 작아 0으로 언더플로(underflow)됩니다. 둘째, 극단적인 전단 행렬 $\left(\begin{smallmatrix}1 & 10^8\\ 0 & 1\end{smallmatrix}\right)$ 은 행렬식이 $1$ 이지만 왼쪽 아래 원소를 단 $10^{-8}$ 만큼만 바꾸어도 특이 행렬이 되어 버립니다(:exref:`ex_mdl-geometry-linear-algebraic-ops-det-near-singular`).
+$\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지만, 공간을 붕괴시키는 상태에 얼마나 *가까운지*, 혹은 어느 방향을 따라 그런지는 전혀 알려 주지 않습니다. 정반대 극단에 놓인 두 가지 극명한 예제가 이를 잘 보여 줍니다. 첫째, 스케일링된 항등 행렬 $0.1\,\mathbf{I}_{400}$ 은 역행렬이 $10\,\mathbf{I}_{400}$ 으로 더할 나위 없이 조건이 좋은 행렬이지만, 행렬식 $10^{-400}$ 은 배정밀도 부동소수점이 표현할 수 있는 최소 양수보다 작아 0으로 언더플로(underflow)됩니다. 둘째, 극단적인 전단 행렬 $\left(\begin{smallmatrix}1 & 10^8\\ 0 & 1\end{smallmatrix}\right)$ 은 행렬식이 $1$ 이지만 왼쪽 아래 원소를 단 $10^{-8}$ 만큼만 바꾸어도 특이 행렬이 되어 버립니다(:exref:`ex_mdl-geometry-linear-algebraic-ops-det-near-singular`).
 
 <!--en:ee7d19fe-->
 아래에서 두 행렬식(첫 번째는 부호와 로그 크기를 안전하게 구하기 위해 `slogdet` 사용)과 전단 행렬의 특잇값들을 계산해 봅시다. 셀을 실행하기 전에, *변경하지 않은* 원래 전단 행렬에 대해 NumPy가 랭크를 얼마로 보고할지 추측해 보십시오.
 
 <!--en:7f5e9e4c-->
-예상대로 $0.1\,\mathbf{I}_{400}$ 에 대한 `det`는 `0.0`으로 언더플로되지만 `slogdet`는 $400 \ln 0.1 \approx -921.03$ 을 거뜬히 계산합니다. 변경하지 않은 전단 행렬의 행렬식은 $1$ 이고 섭동된 전단 행렬의 행렬식은 반올림 오차 범위 내에서 $0$ 이지만, `matrix_rank`는 *둘 다* 랭크를 $1$ 로 보고합니다. 정확한 산술에서 원래 전단 행렬의 랭크는 $2$ 이지만 두 특잇값이 약 $10^8$ 과 $10^{-8}$ 이기 때문입니다. NumPy는 특잇값이 최대 특잇값 곱하기 행렬 크기 곱하기 기계 정밀도, 즉 여기서는 $10^8 \cdot 2 \cdot 2.2 \cdot 10^{-16} \approx 4 \cdot 10^{-8}$ 아래로 떨어지면 0으로 취급합니다. 전단 행렬의 원소들이 정확히 저장되어 있더라도 $10^8$ 크기의 숫자로 수행하는 부동 소수점 산술은 $10^{-8}$ 수준의 반올림 오차를 유발하므로, 수치적으로 이 전단 행렬은 특이 행렬과 구별할 수 없습니다.
+예상대로 $0.1\,\mathbf{I}_{400}$ 에 대한 `det`는 `0.0`으로 언더플로되지만 `slogdet`는 $400 \ln 0.1 \approx -921.03$ 을 거뜬히 계산합니다. 변경하지 않은 전단 행렬의 행렬식은 $1$ 이고 섭동된 전단 행렬의 행렬식은 반올림 오차 범위 내에서 $0$ 이지만, `matrix_rank`는 *둘 다* 랭크를 $1$ 로 보고합니다. 정확한 산술에서 원래 전단 행렬의 랭크는 $2$ 이지만 두 특잇값이 약 $10^8$ 과 $10^{-8}$ 이기 때문입니다. NumPy는 특잇값이 최대 특잇값 곱하기 행렬 크기 곱하기 기계 정밀도, 즉 여기서는 $10^8 \cdot 2 \cdot 2.2 \cdot 10^{-16} \approx 4 \cdot 10^{-8}$ 아래로 떨어지면 0으로 취급합니다. 전단 행렬의 원소들이 정확히 저장되어 있더라도 $10^8$ 크기의 숫자로 수행하는 부동소수점 산술은 $10^{-8}$ 수준의 반올림 오차를 유발하므로, 수치적으로 이 전단 행렬은 특이 행렬과 구별할 수 없습니다.
 
 <!--en:9b1a240e-->
 단 하나의 숫자만으로는 행렬이 서로 다른 방향을 따라 공간을 어떻게 늘리고 압축하는지 결코 담아낼 수 없습니다. 그 방향들을 보려면 고윳값과 특잇값이 필요합니다. 관통 예제 행렬 $\mathbf{A}$ 의 경우 고윳값은 $2 \pm i$ 로 그 곱이 $5 = \det\mathbf{A}$ 이고(:numref:`sec_mdl-eigendecompositions`), 특잇값은 약 $3.618$ 과 $1.382$ 로 그 곱이 $5 = |\det\mathbf{A}|$ 입니다(:numref:`sec_mdl-svd-low-rank`). 실제로 모든 정사각 행렬에서 행렬식은 (복소 켤레쌍을 포함해 중복도를 감안한) 고윳값들의 곱이며, $|\det\mathbf{A}|$ 는 특잇값들의 곱입니다. 행렬이 공간 붕괴에 얼마나 가까운지를 재는 척도는 행렬식이 아니라 최대 특잇값 대 최소 특잇값의 *비율*이며, 이러한 방향별 인자들을 찾는 것이 다음 과제입니다.
@@ -534,19 +534,19 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
    :exlabel:`ex_mdl-linear-maps-householder`
 
 <!--en:c1a671fe-->
-1. [code] **행렬식과 준특이성.** 정사각 행렬이 가역일 필요충분조건은 행렬식이 0이 아닌 것입니다. 그렇다면 행렬식의 크기는 행렬이 특이 상태에 얼마나 가까운지를 얼마나 잘 측정할까요?
+1. [code] **행렬식과 준특이성.** 정사각 행렬이 가역일 필요충분조건은 행렬식이 0이 아닌 것입니다. 그렇다면 행렬식의 크기는 행렬이 특이 상태에 얼마나 가까운지를 얼마나 잘 측정합니까?
     1. 다중선형성을 이용해 $n \times n$ 행렬 $\mathbf{A}$ 와 스칼라 $c$ 에 대해 $\det(c\mathbf{A}) = c^n\det\mathbf{A}$ 임을 증명하고, $c = 2$ 일 때 :eqref:`eq_mdl-det-3x3` 의 행렬 $\mathbf{M}$ 으로 이 항등식을 프로그램 코드에서 확인하십시오.
     1. $n = 20$, $100$, $1000$ 에 대해 대각선과 그 아래 원소들을 독립 표준 정규 분포에서 추출한 $n \times n$ 하삼각 행렬을 생성하십시오. `np.linalg.slogdet`가 반환하는 로그값과 삼각 행렬 규칙에 의해 반올림 오차 범위 내에서 정확한 대각 원소 절댓값 로그들의 합을 비교하십시오. 어느 $n$ 부터 두 값이 어긋나기 시작하며, $n = 1000$ 에서는 얼마나 차이가 납니까? $n = 20$ 과 $n = 100$ 에서 `np.linalg.cond`를 계산하고 실패 원인을 설명하십시오. (이 루틴은 행렬이 삼각 행렬이라는 사실을 알지 못하므로 일반 행렬과 마찬가지로 행 교환을 동반해 분해합니다.)
     1. 본문에서는 왼쪽 아래 원소를 $10^{-8}$ 만큼 바꾸면 전단 행렬 $\left(\begin{smallmatrix}1 & 10^8\\ 0 & 1\end{smallmatrix}\right)$ 이 특이 행렬이 된다고 설명했습니다. 이를 확인하고, 단일 원소에 대한 그보다 작은 변화로는 특이 행렬이 되지 않음을 보이십시오.
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-det-near-singular`
 
 <!--en:054f5081-->
-1. **랭크-1 업데이트의 행렬식.** ● *평면 흐름*(planar flow) :cite:`rezende2015variational` 은 벡터 $\mathbf{u}, \mathbf{w}$, 스칼라 $b$, 스칼라 비선형 함수 $h$ 에 대해 $\mathbf{z} \in \mathbb{R}^d$ 를 $f(\mathbf{z}) = \mathbf{z} + \mathbf{u}\,h(\mathbf{w}\cdot\mathbf{z} + b)$ 로 변환합니다. $f(\mathbf{z})$ 의 밀도를 계산하려면 야코비 행렬 $\mathbf{I} + h'(\mathbf{w}\cdot\mathbf{z} + b)\,\mathbf{u}\mathbf{w}^\top$ 의 행렬식이 필요합니다.
+1. **랭크-1 업데이트의 행렬식.** ● *평면 흐름* :cite:`rezende2015variational` 은 벡터 $\mathbf{u}, \mathbf{w}$, 스칼라 $b$, 스칼라 비선형 함수 $h$ 에 대해 $\mathbf{z} \in \mathbb{R}^d$ 를 $f(\mathbf{z}) = \mathbf{z} + \mathbf{u}\,h(\mathbf{w}\cdot\mathbf{z} + b)$ 로 변환합니다. $f(\mathbf{z})$ 의 밀도를 계산하려면 야코비 행렬 $\mathbf{I} + h'(\mathbf{w}\cdot\mathbf{z} + b)\,\mathbf{u}\mathbf{w}^\top$ 의 행렬식이 필요합니다.
     1. 다중선형성과 교대성을 이용해 $n \ge 2$ 인 $n \times n$ 행렬에 대해 $\det(\mathbf{u}\mathbf{w}^\top) = 0$ 임을 보이십시오.
     1. 다음 두 분해식을 검증하십시오.
        $$\begin{aligned}\begin{bmatrix}\mathbf{I} & -\mathbf{u}\\ \mathbf{w}^\top & 1\end{bmatrix} &= \begin{bmatrix}\mathbf{I} & \mathbf{0}\\ \mathbf{w}^\top & 1\end{bmatrix}\begin{bmatrix}\mathbf{I} & -\mathbf{u}\\ \mathbf{0}^\top & 1 + \mathbf{w}\cdot\mathbf{u}\end{bmatrix} \\ &= \begin{bmatrix}\mathbf{I} & -\mathbf{u}\\ \mathbf{0}^\top & 1\end{bmatrix}\begin{bmatrix}\mathbf{I} + \mathbf{u}\mathbf{w}^\top & \mathbf{0}\\ \mathbf{w}^\top & 1\end{bmatrix}.\end{aligned}$$
        치환 공식(:eqref:`eq_mdl-det-permutation`)을 이용해 마지막 열이 $\mathbf{e}_{n+1}$ 인 행렬의 행렬식은 왼쪽 위 $n \times n$ 블록의 행렬식과 같음을 보이십시오. 이어서 :eqref:`eq_mdl-det-multiplicative` 및 삼각 행렬 규칙으로부터 $\det(\mathbf{I} + \mathbf{u}\mathbf{w}^\top) = 1 + \mathbf{w}\cdot\mathbf{u}$ 를 연역하십시오.
-    1. 평면 흐름의 야코비안 행렬식 절댓값의 로그를 적고, 이를 평가하는 비용을 일반 $d \times d$ 행렬식 계산 비용과 비교하십시오. $h = \tanh$ 일 때 모든 $\mathbf{z}$ 에서 야코비 행렬이 가역으로 유지되려면 $\mathbf{u}\cdot\mathbf{w}$ 가 어떤 값을 가져야 합니까?
+    1. 평면 흐름의 야코비 행렬식 절댓값의 로그를 적고, 이를 평가하는 비용을 일반 $d \times d$ 행렬식 계산 비용과 비교하십시오. $h = \tanh$ 일 때 모든 $\mathbf{z}$ 에서 야코비 행렬이 가역으로 유지되려면 $\mathbf{u}\cdot\mathbf{w}$ 가 어떤 값을 가져야 합니까?
     1. 셔먼–모리슨 공식(:eqref:`eq_mdl-sherman-morrison`)을 사용해 야코비 행렬 $\mathbf{I} + c\,\mathbf{u}\mathbf{w}^\top$(단, $c = h'(\mathbf{w}\cdot\mathbf{z} + b)$)의 역행렬을 적으십시오. 행렬식이 0이 되는 바로 그 $c$ 값에서 공식이 성립하지 않음을 확인하고, 이 역행렬을 벡터 하나에 적용하는 데 필요한 곱셈-덧셈 횟수를 세십시오. 역 야코비 행렬이 곧바로 $f$ 자체의 역함수를 주지는 않지만, $f(\mathbf{z})$ 로부터 $\mathbf{z}$ 를 복원하는 문제가 $\mathbf{w}\cdot\mathbf{z}$ 에 대한 스칼라 방정식 하나를 푸는 문제로 환원됨을 보이십시오.
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-det-rank-one-update`
 
@@ -570,13 +570,13 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [동기]{.kicker}
 
 <!--en:a4515305-->
-- **행에서 열로:** $\mathbf{A}\mathbf{x}$ 를 행으로 읽으면 $m$ 개의 초평면 검사가 보이지만, 열로 읽으면 입력 좌표축들이 도착하는 위치가 보인다.
+- **행에서 열로**: $\mathbf{A}\mathbf{x}$ 를 행으로 읽으면 $m$ 개의 초평면 검사가 보이지만, 열로 읽으면 입력 좌표축들이 도착하는 위치가 보인다.
 
 <!--en:7dd06f83-->
-- **차원 병목:** $256 \times 784$ Fashion-MNIST 층은 입력보다 적은 수의 숫자를 출력하므로 적어도 $784 - 256 = 528$ 개의 방향을 0으로 붕괴시킨다.
+- **차원 병목**: $256 \times 784$ Fashion-MNIST 층은 입력보다 적은 수의 숫자를 출력하므로 적어도 $784 - 256 = 528$ 개의 방향을 0으로 붕괴시킨다.
 
 <!--en:f88f65a6-->
-- **가역 대 특이:** 관통 예제 행렬 $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ 은 역변환이 가능하지만, $\mathbf{B} = \left(\begin{smallmatrix}2&1\\4&2\end{smallmatrix}\right)$ 는 $(1, 1)$ 과 $(0, 3)$ 을 모두 $(3, 6)$ 으로 합쳐 버린다.
+- **가역 대 특이**: 관통 예제 행렬 $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ 은 역변환이 가능하지만, $\mathbf{B} = \left(\begin{smallmatrix}2&1\\4&2\end{smallmatrix}\right)$ 는 $(1, 1)$ 과 $(0, 3)$ 을 모두 $(3, 6)$ 으로 합쳐 버린다.
 
 <!--en:7a50eed7-->
 ::: {.slide title="열은 좌표축들의 상이다"}
@@ -585,14 +585,14 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [열 기하학]{.kicker}
 
 <!--en:c95d81c5-->
-- **기저 벡터에 대한 작용:** $\mathbf{x} = x\mathbf{e}_1 + y\mathbf{e}_2$ 로 쓰면 $\mathbf{A}\mathbf{x}$ 가 $\mathbf{A}$ 의 열들의 가중 결합임을 알 수 있다:
+- **기저 벡터에 대한 작용**: $\mathbf{x} = x\mathbf{e}_1 + y\mathbf{e}_2$ 로 쓰면 $\mathbf{A}\mathbf{x}$ 가 $\mathbf{A}$ 의 열들의 가중 결합임을 알 수 있다:
   $$\mathbf{A}\mathbf{x} = x\,\mathbf{A}\mathbf{e}_1 + y\,\mathbf{A}\mathbf{e}_2$$
 
 <!--en:5c606fcd-->
-- **관통 예제 행렬 $\mathbf{A}$:** 1열은 $\mathbf{A}\mathbf{e}_1 = (1, -1)$, 2열은 $\mathbf{A}\mathbf{e}_2 = (2, 3)$ 이므로 $\mathbf{v} = (2, -1)$ 은 $2(1, -1) - (2, 3) = (0, -5)$ 로 사상된다.
+- **관통 예제 행렬 $\mathbf{A}$**: 1열은 $\mathbf{A}\mathbf{e}_1 = (1, -1)$, 2열은 $\mathbf{A}\mathbf{e}_2 = (2, 3)$ 이므로 $\mathbf{v} = (2, -1)$ 은 $2(1, -1) - (2, 3) = (0, -5)$ 로 사상된다.
 
 <!--en:f7483625-->
-- **격자 보존:** $\mathbf{A}(\alpha\mathbf{x} + \beta\mathbf{y}) = \alpha\mathbf{A}\mathbf{x} + \beta\mathbf{A}\mathbf{y}$ 이므로 직선은 직선으로 남고 원점은 고정되며($\mathbf{A}\mathbf{0} = \mathbf{0}$), 단위 정사각형은 평행사변형으로 사상된다.
+- **격자 보존**: $\mathbf{A}(\alpha\mathbf{x} + \beta\mathbf{y}) = \alpha\mathbf{A}\mathbf{x} + \beta\mathbf{A}\mathbf{y}$ 이므로 직선은 직선으로 남고 원점은 고정되며($\mathbf{A}\mathbf{0} = \mathbf{0}$), 단위 정사각형은 평행사변형으로 사상된다.
 
 <!--en:6856f3c0-->
 ::: {.slide title="단위 정사각형에 대한 여섯 가지 기하학적 작용"}
@@ -601,10 +601,10 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [선형 변환 갤러리]{.kicker}
 
 <!--en:0e50d297-->
-- **최대 랭크 대 랭크 부족 변환:** 스케일링, 회전 $\mathbf{R}_{90} = \left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, 전단 $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, 반사는 단위 정사각형을 2차원 평행사변형으로 옮기지만, 사영 (e)와 종속 열 (f)는 평면 전체를 1차원 직선으로 납작하게 누른다.
+- **최대 랭크 대 랭크 부족 변환**: 스케일링, 회전 $\mathbf{R}_{90} = \left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, 전단 $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, 반사는 단위 정사각형을 2차원 평행사변형으로 옮기지만, 사영 (e)와 종속 열 (f)는 평면 전체를 1차원 직선으로 납작하게 누른다.
 
 <!--en:cde0f5df-->
-- **아핀 층 ($\mathbf{W}\mathbf{x} + \mathbf{b}$):** 영벡터가 아닌 편향 이동은 원점을 옮기므로($\mathbf{0} \mapsto \mathbf{b}$), 아핀 층은 선형 변환 뒤에 평행이동이 결합된 구조이다.
+- **아핀 층 ($\mathbf{W}\mathbf{x} + \mathbf{b}$)**: 영벡터가 아닌 편향 이동은 원점을 옮기므로($\mathbf{0} \mapsto \mathbf{b}$), 아핀 층은 선형 변환 뒤에 평행이동이 결합된 구조이다.
 
 <!--en:92d5d6a9-->
 ::: {.slide title="행렬 곱셈은 선형 변환의 합성이다"}
@@ -613,14 +613,14 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [합성]{.kicker}
 
 <!--en:997c5c2b-->
-- **오른쪽에서 왼쪽으로 읽는 합성:** $\mathbf{v}$ 에 $\mathbf{B}$ 를 먼저 적용하고 $\mathbf{A}$ 를 나중에 적용하는 것은 $j$ 번째 열이 $\mathbf{A}\mathbf{b}_j$ 인 곱 $\mathbf{A}\mathbf{B}$ 를 적용하는 것과 같다:
+- **오른쪽에서 왼쪽으로 읽는 합성**: $\mathbf{v}$ 에 $\mathbf{B}$ 를 먼저 적용하고 $\mathbf{A}$ 를 나중에 적용하는 것은 $j$ 번째 열이 $\mathbf{A}\mathbf{b}_j$ 인 곱 $\mathbf{A}\mathbf{B}$ 를 적용하는 것과 같다:
   $$\bigl(\mathbf{A}(\mathbf{B}\mathbf{v})\bigr)_i = \sum_k \Bigl(\sum_j a_{ij} b_{jk}\Bigr) v_k = \bigl((\mathbf{A}\mathbf{B})\mathbf{v}\bigr)_i$$
 
 <!--en:1c505a47-->
-- **순서의 중요성 ($\mathbf{R}_{90}\mathbf{T} \neq \mathbf{T}\mathbf{R}_{90}$):** 전단 후 회전은 $\mathbf{e}_1 \mapsto (0, 1)$ 로 보내지만, 회전 후 전단은 $\mathbf{e}_1 \mapsto (1, 1)$ 로 보낸다.
+- **순서의 중요성 ($\mathbf{R}_{90}\mathbf{T} \neq \mathbf{T}\mathbf{R}_{90}$)**: 전단 후 회전은 $\mathbf{e}_1 \mapsto (0, 1)$ 로 보내지만, 회전 후 전단은 $\mathbf{e}_1 \mapsto (1, 1)$ 로 보낸다.
 
 <!--en:3dc4cd27-->
-- **결합법칙:** 함수 합성이 결합법칙을 만족하므로 $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$ 가 자동으로 성립한다.
+- **결합법칙**: 함수 합성이 결합법칙을 만족하므로 $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$ 가 자동으로 성립한다.
 
 <!--en:de1a609b-->
 ::: {.slide title="직교 행렬은 길이와 각도를 보존한다"}
@@ -629,13 +629,13 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [강체 운동]{.kicker}
 
 <!--en:a4cbebd2-->
-- **정규직교 열 ($\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$):** 정사각 행렬 $\mathbf{Q}$ 는 점곱 $(\mathbf{Q}\mathbf{x})\cdot(\mathbf{Q}\mathbf{y}) = \mathbf{x}^\top\mathbf{Q}^\top\mathbf{Q}\mathbf{y} = \mathbf{x}\cdot\mathbf{y}$, 길이, 각도를 모두 보존한다.
+- **정규직교 열 ($\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$)**: 정사각 행렬 $\mathbf{Q}$ 는 점곱 $(\mathbf{Q}\mathbf{x})\cdot(\mathbf{Q}\mathbf{y}) = \mathbf{x}^\top\mathbf{Q}^\top\mathbf{Q}\mathbf{y} = \mathbf{x}\cdot\mathbf{y}$, 길이, 각도를 모두 보존한다.
 
 <!--en:a02cd1ee-->
-- **양측 역행렬 ($\mathbf{Q}^{-1} = \mathbf{Q}^\top$):** $\mathbb{R}^2$ 에서 직교 행렬은 회전 $\mathbf{R}_\phi$ 와 반사뿐이다.
+- **양측 역행렬 ($\mathbf{Q}^{-1} = \mathbf{Q}^\top$)**: $\mathbb{R}^2$ 에서 직교 행렬은 회전 $\mathbf{R}_\phi$ 와 반사뿐이다.
 
 <!--en:d8d9bdc3-->
-- **단위 길이 조건의 필수성:** $\operatorname{diag}(1, 10)$ 은 수직인 열들을 갖지만 $90^\circ$ 를 $169^\circ$ 로 왜곡한다.
+- **단위 길이 조건의 필수성**: $\operatorname{diag}(1, 10)$ 은 수직인 열들을 갖지만 $90^\circ$ 를 $169^\circ$ 로 왜곡한다.
 
 <!--en:ce3a1bc9-->
 ::: {.slide title="텐서 축약을 하나로 묶는 아인슈타인 합 규약"}
@@ -644,10 +644,10 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [인덱스 표기법]{.kicker}
 
 <!--en:c58ab825-->
-- **모든 곱을 아우르는 단일 규칙:** 원소들을 곱하고 `->` 뒤에 생략된 인덱스들에 대해 합산한다.
+- **모든 곱을 아우르는 단일 규칙**: 원소들을 곱하고 `->` 뒤에 생략된 인덱스들에 대해 합산한다.
 
 <!--en:ceabed54-->
-- **대각합의 순환 불변성:** $\operatorname{tr}(\mathbf{A}\mathbf{B}) = \sum_{i,j} a_{ij}b_{ji} = \operatorname{tr}(\mathbf{B}\mathbf{A})$ 이므로 $\operatorname{tr}(\mathbf{V}\mathbf{A}\mathbf{V}^{-1}) = \operatorname{tr}(\mathbf{A})$ 이다.
+- **대각합의 순환 불변성**: $\operatorname{tr}(\mathbf{A}\mathbf{B}) = \sum_{i,j} a_{ij}b_{ji} = \operatorname{tr}(\mathbf{B}\mathbf{A})$ 이므로 $\operatorname{tr}(\mathbf{V}\mathbf{A}\mathbf{V}^{-1}) = \operatorname{tr}(\mathbf{A})$ 이다.
 
 <!--en:303d5503-->
 ::: {.slide title="einsum을 이용한 멀티헤드 어텐션 축약"}
@@ -656,10 +656,10 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [실전 인덱스 표기법]{.kicker}
 
 <!--en:5bfc4938-->
-- **유지 축 대 합산 축 명시:** `'bhij,bhtj->bhit'`는 배치 $b$, 헤드 $h$, 쿼리 $i$, 키 $t$ 를 유지하고 특성 폭 $j$ 에 대해 합산한다.
+- **유지 축 대 합산 축 명시**: `'bhij,bhtj->bhit'`는 배치 $b$, 헤드 $h$, 쿼리 $i$, 키 $t$ 를 유지하고 특성 폭 $j$ 에 대해 합산한다.
 
 <!--en:a865184c-->
-- **축약 순서 함정:** $\mathbf{A}(\mathbf{B}\mathbf{v})$ 는 $2n^2$ 연산이 드는 반면 $(\mathbf{A}\mathbf{B})\mathbf{v}$ 는 $n^3$ 연산이 든다.
+- **축약 순서 함정**: $\mathbf{A}(\mathbf{B}\mathbf{v})$ 는 $2n^2$ 연산이 드는 반면 $(\mathbf{A}\mathbf{B})\mathbf{v}$ 는 $n^3$ 연산이 든다.
 
 <!--en:9fa0b371-->
 ::: {.slide title="행렬의 열공간과 영공간"}
@@ -668,13 +668,13 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [기본 부분 공간]{.kicker}
 
 <!--en:5dac562f-->
-- **열공간 ($\operatorname{col}\mathbf{A} \subseteq \mathbb{R}^m$):** $\mathbf{A}$ 의 열들의 생성 공간으로, 도달 가능한 출력들의 정확한 집합 $\{\mathbf{A}\mathbf{x} : \mathbf{x} \in \mathbb{R}^n\}$ 이다.
+- **열공간 ($\operatorname{col}\mathbf{A} \subseteq \mathbb{R}^m$)**: $\mathbf{A}$ 의 열들의 생성 공간으로, 도달 가능한 출력들의 정확한 집합 $\{\mathbf{A}\mathbf{x} : \mathbf{x} \in \mathbb{R}^n\}$ 이다.
 
 <!--en:fffa38c6-->
-- **영공간 / 핵 ($\ker\mathbf{A} \subseteq \mathbb{R}^n$):** 0으로 붕괴되는 입력들의 부분 공간 $\{\mathbf{x} \in \mathbb{R}^n : \mathbf{A}\mathbf{x} = \mathbf{0}\}$ 으로, $\mathbf{A}$ 의 모든 행에 직교하는 벡터들로 이루어진다.
+- **영공간 / 핵 ($\ker\mathbf{A} \subseteq \mathbb{R}^n$)**: 0으로 붕괴되는 입력들의 부분 공간 $\{\mathbf{x} \in \mathbb{R}^n : \mathbf{A}\mathbf{x} = \mathbf{0}\}$ 으로, $\mathbf{A}$ 의 모든 행에 직교하는 벡터들로 이루어진다.
 
 <!--en:9562901d-->
-- **특이 행렬 예제 $\mathbf{B} = \left(\begin{smallmatrix}2&1\\4&2\end{smallmatrix}\right)$:** $\mathbf{b}_1 = 2\mathbf{b}_2$ 이므로 $\operatorname{col}\mathbf{B}$ 는 직선 $y = 2x$ 이고 $\ker\mathbf{B}$ 는 $(1, -2)$ 를 지나는 직선이다. 입력 $(1, 1)$ 과 $(0, 3)$ 은 차이가 $(1, -2)$ 여서 $(3, 6)$ 에서 충돌한다.
+- **특이 행렬 예제 $\mathbf{B} = \left(\begin{smallmatrix}2&1\\4&2\end{smallmatrix}\right)$**: $\mathbf{b}_1 = 2\mathbf{b}_2$ 이므로 $\operatorname{col}\mathbf{B}$ 는 직선 $y = 2x$ 이고 $\ker\mathbf{B}$ 는 $(1, -2)$ 를 지나는 직선이다. 입력 $(1, 1)$ 과 $(0, 3)$ 은 차이가 $(1, -2)$ 여서 $(3, 6)$ 에서 충돌한다.
 
 <!--en:4f686ff0-->
 ::: {.slide title="랭크–영공간 차원 정리: 차원 보존 법칙"}
@@ -683,13 +683,13 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [랭크와 차원]{.kicker}
 
 <!--en:510fc8af-->
-- **차원 보존:** 모든 $\mathbf{A} \in \mathbb{R}^{m \times n}$ 에 대해 $\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$ 이 성립한다.
+- **차원 보존**: 모든 $\mathbf{A} \in \mathbb{R}^{m \times n}$ 에 대해 $\operatorname{rank}\mathbf{A} + \dim\ker\mathbf{A} = n$ 이 성립한다.
 
 <!--en:0daece81-->
-- **기저 확장을 통한 증명:** $\ker\mathbf{A}$ 의 기저 $\mathbf{w}_1, \ldots, \mathbf{w}_k$ 를 $\mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$ 로 확장하면 선형 독립인 상 $\mathbf{A}\mathbf{u}_i$ 들이 $\operatorname{col}\mathbf{A}$ 를 생성한다.
+- **기저 확장을 통한 증명**: $\ker\mathbf{A}$ 의 기저 $\mathbf{w}_1, \ldots, \mathbf{w}_k$ 를 $\mathbf{u}_1, \ldots, \mathbf{u}_{n-k}$ 로 확장하면 선형 독립인 상 $\mathbf{A}\mathbf{u}_i$ 들이 $\operatorname{col}\mathbf{A}$ 를 생성한다.
 
 <!--en:0fe5068b-->
-- **병목 층:** $256 \times 784$ 층은 $\operatorname{rank}\mathbf{A} \le 256$ 이므로 $\dim\ker\mathbf{A} \ge 528$ 이 강제된다.
+- **병목 층**: $256 \times 784$ 층은 $\operatorname{rank}\mathbf{A} \le 256$ 이므로 $\dim\ker\mathbf{A} \ge 528$ 이 강제된다.
 
 <!--en:feed87e7-->
 ::: {.slide title="행 랭크와 열 랭크의 일치 및 병목 인자"}
@@ -698,10 +698,10 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [랭크와 병목]{.kicker}
 
 <!--en:666c3ae6-->
-- **랭크-$r$ 분해 ($\mathbf{A} = \mathbf{G}\mathbf{H}$):** $\mathbf{G} \in \mathbb{R}^{m \times r}$ 는 열공간 기저를, $\mathbf{H} \in \mathbb{R}^{r \times n}$ 는 행공간 기저 계수를 담으며 행 랭크와 열 랭크가 같음을 증명한다.
+- **랭크-$r$ 분해 ($\mathbf{A} = \mathbf{G}\mathbf{H}$)**: $\mathbf{G} \in \mathbb{R}^{m \times r}$ 는 열공간 기저를, $\mathbf{H} \in \mathbb{R}^{r \times n}$ 는 행공간 기저 계수를 담으며 행 랭크와 열 랭크가 같음을 증명한다.
 
 <!--en:da617ab1-->
-- **저랭크 저장 용량:** $\mathbf{G}\mathbf{H}$ 는 $mn$ 개 대신 $r(m+n)$ 개의 숫자만 저장한다.
+- **저랭크 저장 용량**: $\mathbf{G}\mathbf{H}$ 는 $mn$ 개 대신 $r(m+n)$ 개의 숫자만 저장한다.
 
 <!--en:a677fb01-->
 ::: {.slide title="역행렬과 2×2 명시적 공식"}
@@ -710,13 +710,13 @@ $\det\mathbf{A} \neq 0$ 이라는 사실은 행렬이 가역임을 알려 주지
 [가역성]{.kicker}
 
 <!--en:2a2425ac-->
-- **양측 역행렬 ($\mathbf{A}^{-1}\mathbf{A} = \mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$):** $\mathbf{x} = \mathbf{A}^{-1}(\mathbf{A}\mathbf{x})$ 를 통해 입력을 유일하게 복원한다.
+- **양측 역행렬 ($\mathbf{A}^{-1}\mathbf{A} = \mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$)**: $\mathbf{x} = \mathbf{A}^{-1}(\mathbf{A}\mathbf{x})$ 를 통해 입력을 유일하게 복원한다.
 
 <!--en:3803a2fc-->
-- **$2 \times 2$ 명시적 공식:** $ps - qr \neq 0$ 일 때 $\mathbf{A}^{-1} = \frac{1}{ps - qr}\left(\begin{smallmatrix}s & -q \\ -r & p\end{smallmatrix}\right)$ 이다.
+- **$2 \times 2$ 명시적 공식**: $ps - qr \neq 0$ 일 때 $\mathbf{A}^{-1} = \frac{1}{ps - qr}\left(\begin{smallmatrix}s & -q \\ -r & p\end{smallmatrix}\right)$ 이다.
 
 <!--en:2273acbd-->
-- **관통 예제 행렬 $\mathbf{A}$:** $ps - qr = 5$ 에서 $\mathbf{A}^{-1} = \frac{1}{5}\left(\begin{smallmatrix}3&-2\\1&1\end{smallmatrix}\right)$ 을 얻으며 $(0, -5) \mapsto (2, -1)$ 로 되돌린다.
+- **관통 예제 행렬 $\mathbf{A}$**: $ps - qr = 5$ 에서 $\mathbf{A}^{-1} = \frac{1}{5}\left(\begin{smallmatrix}3&-2\\1&1\end{smallmatrix}\right)$ 을 얻으며 $(0, -5) \mapsto (2, -1)$ 로 되돌린다.
 
 <!--en:c0c943b4-->
 ::: {.slide title="정사각 선형 변환에 대한 가역 행렬 정리"}
@@ -732,10 +732,10 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 (i) $\mathbf{A}$ 는 가역이다; (ii) $\mathbf{A}$ 의 열들은 선형 독립이다; (iii) $\ker\mathbf{A} = \{\mathbf{0}\}$ 이다; (iv) $\operatorname{rank}\mathbf{A} = n$ 이다.
 
 <!--en:b4af9dcc-->
-- **열 단위로 $\mathbf{A}^{-1}$ 구성하기:** $\operatorname{rank}\mathbf{A} = n$ 이면 $\operatorname{col}\mathbf{A} = \mathbb{R}^n$ 이고 $\ker\mathbf{A} = \{\mathbf{0}\}$ 이므로 각 축에 대해 $\mathbf{A}\mathbf{x} = \mathbf{e}_j$ 가 유일한 해 $\mathbf{x}_j$ 를 가진다. $\mathbf{X} = [\mathbf{x}_1 \cdots \mathbf{x}_n]$ 으로 모으면 $\mathbf{A}\mathbf{X} = \mathbf{I}$ 와 $\mathbf{X}\mathbf{A} = \mathbf{I}$ 가 성립한다.
+- **열 단위로 $\mathbf{A}^{-1}$ 구성하기**: $\operatorname{rank}\mathbf{A} = n$ 이면 $\operatorname{col}\mathbf{A} = \mathbb{R}^n$ 이고 $\ker\mathbf{A} = \{\mathbf{0}\}$ 이므로 각 축에 대해 $\mathbf{A}\mathbf{x} = \mathbf{e}_j$ 가 유일한 해 $\mathbf{x}_j$ 를 가진다. $\mathbf{X} = [\mathbf{x}_1 \cdots \mathbf{x}_n]$ 으로 모으면 $\mathbf{A}\mathbf{X} = \mathbf{I}$ 와 $\mathbf{X}\mathbf{A} = \mathbf{I}$ 가 성립한다.
 
 <!--en:75e16ae6-->
-- **직사각 행렬에 양측 역행렬이 없는 이유:** $m > n$(세로형)이면 $\operatorname{rank}\mathbf{A} \le n < m$ 이어서 전사가 아니고, $n > m$(가로형)이면 $\dim\ker\mathbf{A} \ge n - m > 0$ 이어서 서로 다른 입력들이 반드시 충돌한다.
+- **직사각 행렬에 양측 역행렬이 없는 이유**: $m > n$(세로형)이면 $\operatorname{rank}\mathbf{A} \le n < m$ 이어서 전사가 아니고, $n > m$(가로형)이면 $\dim\ker\mathbf{A} \ge n - m > 0$ 이어서 서로 다른 입력들이 반드시 충돌한다.
 
 <!--en:f6ba87ed-->
 ::: {.slide title="수치 계산 원칙: 역행렬을 구하지 말고 연립방정식을 풀어라"}
@@ -744,10 +744,10 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 [수치 선형대수]{.kicker}
 
 <!--en:6014bc63-->
-- **속도와 후방 안정성:** `np.linalg.solve(A, b)`는 $\sim n^3/3$ 연산으로 $\mathbf{A}$ 를 LU 분해하고 기계 정밀도 수준의 잔차 $\|\mathbf{A}\hat{\mathbf{x}} - \mathbf{b}\|$ 를 보장하는 반면, `np.linalg.inv(A) @ b`는 $\sim n^3$ 연산이 들고 잔차를 최대 $\kappa(\mathbf{A})$ 배 키운다:
+- **속도와 후방 안정성**: `np.linalg.solve(A, b)`는 $\sim n^3/3$ 연산으로 $\mathbf{A}$ 를 LU 분해하고 기계 정밀도 수준의 잔차 $\|\mathbf{A}\hat{\mathbf{x}} - \mathbf{b}\|$ 를 보장하는 반면, `np.linalg.inv(A) @ b`는 $\sim n^3$ 연산이 들고 잔차를 최대 $\kappa(\mathbf{A})$ 배 키운다:
 
 <!--en:bf2bbb4a-->
-**조건수 대 안정성:** 악조건 $10 \times 10$ 힐베르트 행렬($\kappa \approx 1.6 \times 10^{13}$)에서 `solve`는 $10^{-16}$ 잔차를 달성하는 반면 `inv`는 $10^{-5}$ 잔차를 남기며, 희소 행렬에서는 `inv`가 희소성을 파괴해 메모리를 조밀한 원소로 가득 채운다.
+**조건수 대 안정성**: 악조건 $10 \times 10$ 힐베르트 행렬($\kappa \approx 1.6 \times 10^{13}$)에서 `solve`는 $10^{-16}$ 잔차를 달성하는 반면 `inv`는 $10^{-5}$ 잔차를 남기며, 희소 행렬에서는 `inv`가 희소성을 파괴해 메모리를 조밀한 원소로 가득 채운다.
 
 <!--en:ba3adce1-->
 ::: {.slide title="부호 있는 평행사변형 넓이로서의 2×2 행렬식"}
@@ -756,14 +756,14 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 [행렬식]{.kicker}
 
 <!--en:f86ef4d2-->
-- **밑변 곱하기 부호 있는 높이:** 두 열 $\mathbf{u} = (p, r)$ 과 $\mathbf{w} = (q, s)$ 에 대해 $\mathbf{u}$ 를 $+90^\circ$ 회전하면 단위 법선 $\mathbf{n} = (-r, p)/\|\mathbf{u}\|$ 를 얻는다.
+- **밑변 곱하기 부호 있는 높이**: 두 열 $\mathbf{u} = (p, r)$ 과 $\mathbf{w} = (q, s)$ 에 대해 $\mathbf{u}$ 를 $+90^\circ$ 회전하면 단위 법선 $\mathbf{n} = (-r, p)/\|\mathbf{u}\|$ 를 얻는다.
 
 <!--en:4928f5e1-->
-- **길이의 깔끔한 약분:** $\mathbf{w}$ 를 $\mathbf{n}$ 에 사영하면 부호 있는 높이가 나와 넓이는 다음과 같다:
+- **길이의 깔끔한 약분**: $\mathbf{w}$ 를 $\mathbf{n}$ 에 사영하면 부호 있는 높이가 나와 넓이는 다음과 같다:
   $$\det\begin{bmatrix}p & q \\ r & s\end{bmatrix} = \|\mathbf{u}\|(\mathbf{w}\cdot\mathbf{n}) = ps - qr$$
 
 <!--en:1410ea70-->
-- **관통 예제 행렬 ($\det\mathbf{A} = 5$):** 경계 상자 넓이 $12$ 에서 바깥 직각삼각형 넓이 합 $7$ 을 빼면 $5$ 가 되어 $1(3) - 2(-1) = 5$ 와 일치한다.
+- **관통 예제 행렬 ($\det\mathbf{A} = 5$)**: 경계 상자 넓이 $12$ 에서 바깥 직각삼각형 넓이 합 $7$ 을 빼면 $5$ 가 되어 $1(3) - 2(-1) = 5$ 와 일치한다.
 
 <!--en:d63303c8-->
 ::: {.slide title="방향 부호와 부피 붕괴"}
@@ -772,7 +772,7 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 [기하학적 영역]{.kicker}
 
 <!--en:5e7fd4a8-->
-- **세 가지 기하학적 영역:** $|\det\mathbf{A}|$ 는 넓이 배율이며, $\det > 0$ 은 반시계 방향을 보존하고(a), $\det < 0$ 은 열을 맞바꿀 때 방향을 뒤집으며(b), $\det = 0$ 은 정사각형을 넓이가 0인 선분 위로 붕괴시킨다(c).
+- **세 가지 기하학적 영역**: $|\det\mathbf{A}|$ 는 넓이 배율이며, $\det > 0$ 은 반시계 방향을 보존하고(a), $\det < 0$ 은 열을 맞바꿀 때 방향을 뒤집으며(b), $\det = 0$ 은 정사각형을 넓이가 0인 선분 위로 붕괴시킨다(c).
 
 <!--en:fd5eae36-->
 ::: {.slide title="n차원 행렬식을 정의하는 세 가지 공리"}
@@ -781,13 +781,13 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 [일반 행렬식]{.kicker}
 
 <!--en:db49ba99-->
-- **1. 각 열에 대한 다중선형성:** $j$ 번째 열을 스케일링하거나 더하면 부호 있는 부피도 똑같이 스케일링되거나 더해진다.
+- **1. 각 열에 대한 다중선형성**: $j$ 번째 열을 스케일링하거나 더하면 부호 있는 부피도 똑같이 스케일링되거나 더해진다.
 
 <!--en:8598049d-->
-- **2. 교대성 (같은 열이 있으면 $\det = 0$):** 두 모서리가 겹치면 상자가 납작해지며, 두 열을 맞바꾸면 부호가 반전된다.
+- **2. 교대성 (같은 열이 있으면 $\det = 0$)**: 두 모서리가 겹치면 상자가 납작해지며, 두 열을 맞바꾸면 부호가 반전된다.
 
 <!--en:b22da505-->
-- **3. 정규화 ($\det\mathbf{I} = 1$):** $n!$ 치환 합 공식 $\det\mathbf{A} = \sum_\sigma \operatorname{sgn}(\sigma)\prod_j a_{\sigma(j)j}$ 을 유일하게 결정한다.
+- **3. 정규화 ($\det\mathbf{I} = 1$)**: $n!$ 치환 합 공식 $\det\mathbf{A} = \sum_\sigma \operatorname{sgn}(\sigma)\prod_j a_{\sigma(j)j}$ 을 유일하게 결정한다.
 
 <!--en:da3abd08-->
 ::: {.slide title="삼각 행렬, 블록 규칙, 여인수 전개"}
@@ -796,13 +796,13 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 [행렬식 계산]{.kicker}
 
 <!--en:21a305e5-->
-- **삼각 행렬 지름길:** $\sigma(j) = j$ 만 0을 피하므로 $\det\mathbf{U} = \prod_i u_{ii}$ 이고 $\det\left(\begin{smallmatrix}\mathbf{D}_1 & * \\ \mathbf{0} & \mathbf{D}_2\end{smallmatrix}\right) = \det\mathbf{D}_1\det\mathbf{D}_2$ 이다.
+- **삼각 행렬 지름길**: $\sigma(j) = j$ 만 0을 피하므로 $\det\mathbf{U} = \prod_i u_{ii}$ 이고 $\det\left(\begin{smallmatrix}\mathbf{D}_1 & * \\ \mathbf{0} & \mathbf{D}_2\end{smallmatrix}\right) = \det\mathbf{D}_1\det\mathbf{D}_2$ 이다.
 
 <!--en:41328772-->
-- **전치 대칭성:** $\det\mathbf{A}^\top = \det\mathbf{A}$.
+- **전치 대칭성**: $\det\mathbf{A}^\top = \det\mathbf{A}$.
 
 <!--en:70de0145-->
-- **정규화 흐름:** 삼각 야코비 행렬을 설계하면 $\log|\det\mathbf{J}| = \sum_i \log|J_{ii}|$ 가 $O(d^3)$ 대신 $O(d)$ 합으로 줄어든다.
+- **정규화 흐름**: 삼각 야코비 행렬을 설계하면 $\log|\det\mathbf{J}| = \sum_i \log|J_{ii}|$ 가 $O(d^3)$ 대신 $O(d)$ 합으로 줄어든다.
 
 <!--en:3f46eb86-->
 ::: {.slide title="승법성: 합성 아래에서의 부피 배율"}
@@ -811,10 +811,10 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 [승법성]{.kicker}
 
 <!--en:b86c4527-->
-- **승법성 ($\det(\mathbf{A}\mathbf{B}) = \det\mathbf{A}\det\mathbf{B}$):** $D(\mathbf{B}) = \det(\mathbf{A}\mathbf{B})$ 는 $\mathbf{B}$ 의 열들에 대해 다중선형·교대 함수이므로 $D(\mathbf{B}) = D(\mathbf{I})\det\mathbf{B}$ 이다.
+- **승법성 ($\det(\mathbf{A}\mathbf{B}) = \det\mathbf{A}\det\mathbf{B}$)**: $D(\mathbf{B}) = \det(\mathbf{A}\mathbf{B})$ 는 $\mathbf{B}$ 의 열들에 대해 다중선형·교대 함수이므로 $D(\mathbf{B}) = D(\mathbf{I})\det\mathbf{B}$ 이다.
 
 <!--en:453372a8-->
-- **주요 따름정리:** 스칼라 가환성 $\det(\mathbf{A}\mathbf{B}) = \det(\mathbf{B}\mathbf{A})$, 닮음 불변성 $\det(\mathbf{V}\mathbf{A}\mathbf{V}^{-1}) = \det\mathbf{A}$, $\det(\mathbf{A}^{-1}) = 1/\det\mathbf{A}$, 그리고 직교 행렬의 $\det\mathbf{Q} = \pm 1$.
+- **주요 따름정리**: 스칼라 가환성 $\det(\mathbf{A}\mathbf{B}) = \det(\mathbf{B}\mathbf{A})$, 닮음 불변성 $\det(\mathbf{V}\mathbf{A}\mathbf{V}^{-1}) = \det\mathbf{A}$, $\det(\mathbf{A}^{-1}) = 1/\det\mathbf{A}$, 그리고 직교 행렬의 $\det\mathbf{Q} = \pm 1$.
 
 <!--en:c27bee65-->
 ::: {.slide title="가역성 판정법: det A ≠ 0"}
@@ -826,12 +826,12 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 **명제 (행렬식을 통한 가역성).** $n \times n$ 행렬 $\mathbf{A}$ 가 가역일 필요충분조건은 $\det\mathbf{A} \neq 0$ 이다. 같은 말로, $\det\mathbf{A} = 0$ 일 필요충분조건은 $\mathbf{A}$ 의 열들이 선형 종속인 것이다.
 
 <!--en:70050730-->
-- **증명 (양방향):**
+- **증명 (양방향)**:
   - $\mathbf{A}$ 가 가역이면 $\det(\mathbf{A})\det(\mathbf{A}^{-1}) = \det\mathbf{I} = 1$ 이므로 $\det\mathbf{A} = 0$ 일 수 없다.
   - $\mathbf{A}$ 가 비가역이면 어느 한 열이 다른 열들의 선형 결합 $\mathbf{a}_j = \sum_{i \neq j} c_i \mathbf{a}_i$ 이고, $j$ 번째 열을 다중선형성으로 전개하면 각각 동일한 두 열 $\mathbf{a}_i$ 를 갖는 행렬식들의 합이 되어 모두 0이 된다.
 
 <!--en:74baa303-->
-- **$n \times n$ 행렬의 5가지 통합 동치 조건:** 가역 $\iff$ 선형 독립인 열 $\iff$ $\ker\mathbf{A} = \{\mathbf{0}\}$ $\iff$ $\operatorname{rank}\mathbf{A} = n$ $\iff$ $\det\mathbf{A} \neq 0$.
+- **$n \times n$ 행렬의 5가지 통합 동치 조건**: 가역 $\iff$ 선형 독립인 열 $\iff$ $\ker\mathbf{A} = \{\mathbf{0}\}$ $\iff$ $\operatorname{rank}\mathbf{A} = n$ $\iff$ $\det\mathbf{A} \neq 0$.
 
 <!--en:3db4b4b5-->
 ::: {.slide title="행렬식의 크기가 조건수를 측정하지 못하는 이유"}
@@ -840,10 +840,10 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 [수치적 함정]{.kicker}
 
 <!--en:4503e8cf-->
-- **정반대의 두 실패 양상:** 행렬식이 아주 작다고 거의 특이한 행렬인 것은 아니며, $\det = 1$ 이라고 조건이 좋은 행렬인 것도 아니다:
+- **정반대의 두 실패 양상**: 행렬식이 아주 작다고 거의 특이한 행렬인 것은 아니며, $\det = 1$ 이라고 조건이 좋은 행렬인 것도 아니다:
 
 <!--en:53e7fd3c-->
-- **언더플로 대 악조건성:** $0.1\,\mathbf{I}_{400}$ 은 조건이 완벽하지만($\kappa = 1$, 역행렬 $10\,\mathbf{I}_{400}$) `det`가 `0.0`으로 언더플로되고($10^{-400}$, `slogdet` 필요), 극단적 전단 $\left(\begin{smallmatrix}1&10^8\\0&1\end{smallmatrix}\right)$ 은 $\det = 1$ 이지만 특잇값이 $10^8$ 과 $10^{-8}$ 이어서 특이 행렬로부터 불과 $10^{-8}$ 떨어져 있다.
+- **언더플로 대 악조건성**: $0.1\,\mathbf{I}_{400}$ 은 조건이 완벽하지만($\kappa = 1$, 역행렬 $10\,\mathbf{I}_{400}$) `det`가 `0.0`으로 언더플로되고($10^{-400}$, `slogdet` 필요), 극단적 전단 $\left(\begin{smallmatrix}1&10^8\\0&1\end{smallmatrix}\right)$ 은 $\det = 1$ 이지만 특잇값이 $10^8$ 과 $10^{-8}$ 이어서 특이 행렬로부터 불과 $10^{-8}$ 떨어져 있다.
 
 <!--en:281d13cb-->
 ::: {.slide title="미리 보기: 고윳값 대 특잇값"}
@@ -852,15 +852,15 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 [다음 단계 전망]{.kicker}
 
 <!--en:bd5b86d1-->
-- **스칼라 하나로 부족한 이유:** 행렬식은 $n$ 개 차원의 방향별 신축률을 단일 곱으로 뭉뚱그리므로, 모든 축을 고르게 늘리는지 아니면 한 축을 찌그러뜨리면서 다른 축을 폭증시키는지 가려 버린다.
+- **스칼라 하나로 부족한 이유**: 행렬식은 $n$ 개 차원의 방향별 신축률을 단일 곱으로 뭉뚱그리므로, 모든 축을 고르게 늘리는지 아니면 한 축을 찌그러뜨리면서 다른 축을 폭증시키는지 가려 버린다.
 
 <!--en:6919740e-->
-- **관통 예제 행렬 $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$:**
+- **관통 예제 행렬 $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$**:
   - 고윳값은 $\lambda_{1,2} = 2 \pm i$ 이며 그 곱은 $(2+i)(2-i) = 5 = \det\mathbf{A}$ 이다(§{sec_mdl-eigendecompositions}).
   - 특잇값은 $\sigma_1 \approx 3.618$ 과 $\sigma_2 \approx 1.382$ 이며 그 곱은 $3.618 \times 1.382 = 5 = |\det\mathbf{A}|$ 이다(§{sec_mdl-svd-low-rank}).
 
 <!--en:d5ad3b48-->
-- **특이성에 대한 진정한 근접도:** 행렬이 공간 붕괴에 얼마나 가까운지는 $\det\mathbf{A}$ 가 아니라 비율 $\kappa(\mathbf{A}) = \sigma_1/\sigma_n$ 이 측정한다.
+- **특이성에 대한 진정한 근접도**: 행렬이 공간 붕괴에 얼마나 가까운지는 $\det\mathbf{A}$ 가 아니라 비율 $\kappa(\mathbf{A}) = \sigma_1/\sigma_n$ 이 측정한다.
 
 <!--en:bb2516b3-->
 ::: {.slide title="개념 점검: 선형 변환, 랭크, 행렬식"}
@@ -869,19 +869,19 @@ $n \times n$ 정사각 행렬 $\mathbf{A}$ 에서는 단사임과 $\mathbb{R}^n$
 [개념 점검]{.kicker}
 
 <!--en:104562fe-->
-1. **교환법칙 확인:** $\mathbf{D} = \operatorname{diag}(2, 1)$ 과 $90^\circ$ 회전 $\mathbf{R}_{90} = \left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 은 서로 교환되는가? 두 곱을 $\mathbf{e}_1 = (1, 0)$ 에 적용해 시험하라.
+1. **교환법칙 확인**: $\mathbf{D} = \operatorname{diag}(2, 1)$ 과 $90^\circ$ 회전 $\mathbf{R}_{90} = \left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 은 서로 교환되는가? 두 곱을 $\mathbf{e}_1 = (1, 0)$ 에 적용해 시험하라.
 
 <!--en:1dff751f-->
-2. **랭크–영공간 차원 정리 적용:** $\mathbf{M} = \left(\begin{smallmatrix}1&1\\2&2\end{smallmatrix}\right)$ 의 열공간, 영공간의 기저 벡터 하나, 랭크, 행렬식을 각각 구하라.
+2. **랭크–영공간 차원 정리 적용**: $\mathbf{M} = \left(\begin{smallmatrix}1&1\\2&2\end{smallmatrix}\right)$ 의 열공간, 영공간의 기저 벡터 하나, 랭크, 행렬식을 각각 구하라.
 
 <!--en:099cff9e-->
-3. **오토인코더 병목:** 선형 오토인코더 $\mathbf{W}_2\mathbf{W}_1$ 이 $\mathbb{R}^{100} \to \mathbb{R}^{16} \to \mathbb{R}^{100}$ 으로 사상할 때 $\ker(\mathbf{W}_2\mathbf{W}_1)$ 의 최소 가능 차원은 얼마인가?
+3. **오토인코더 병목**: 선형 오토인코더 $\mathbf{W}_2\mathbf{W}_1$ 이 $\mathbb{R}^{100} \to \mathbb{R}^{16} \to \mathbb{R}^{100}$ 으로 사상할 때 $\ker(\mathbf{W}_2\mathbf{W}_1)$ 의 최소 가능 차원은 얼마인가?
 
 <!--en:7cbf5152-->
-**정답:**
-**1.** 아니요: $\mathbf{R}_{90}\mathbf{D}\mathbf{e}_1 = \mathbf{R}_{90}(2, 0) = (0, 2)$ 인 반면 $\mathbf{D}\mathbf{R}_{90}\mathbf{e}_1 = \mathbf{D}(0, 1) = (0, 1)$ 이다.
-**2.** 두 열 모두 $(1, 2)$ 이므로 $\operatorname{col}\mathbf{M}$ 은 직선 $y = 2x$, $\ker\mathbf{M} = \operatorname{span}\{(1, -1)\}$, $\operatorname{rank}\mathbf{M} = 1$, $\det\mathbf{M} = 2 - 2 = 0$ 이다.
-**3.** 중간 공간의 차원이 $16$ 이므로 $\operatorname{rank}(\mathbf{W}_2\mathbf{W}_1) \le 16$ 이고 $\dim\ker(\mathbf{W}_2\mathbf{W}_1) \ge 100 - 16 = 84$ 이다.
+**정답**:
+**1**. 아니다: $\mathbf{R}_{90}\mathbf{D}\mathbf{e}_1 = \mathbf{R}_{90}(2, 0) = (0, 2)$ 인 반면 $\mathbf{D}\mathbf{R}_{90}\mathbf{e}_1 = \mathbf{D}(0, 1) = (0, 1)$ 이다.
+**2**. 두 열 모두 $(1, 2)$ 이므로 $\operatorname{col}\mathbf{M}$ 은 직선 $y = 2x$, $\ker\mathbf{M} = \operatorname{span}\{(1, -1)\}$, $\operatorname{rank}\mathbf{M} = 1$, $\det\mathbf{M} = 2 - 2 = 0$ 이다.
+**3**. 중간 공간의 차원이 $16$ 이므로 $\operatorname{rank}(\mathbf{W}_2\mathbf{W}_1) \le 16$ 이고 $\dim\ker(\mathbf{W}_2\mathbf{W}_1) \ge 100 - 16 = 84$ 이다.
 
 <!--en:1d9ec1c6-->
 ::: {.slide title="요약: 선형 변환으로서의 행렬"}

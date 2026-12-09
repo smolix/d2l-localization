@@ -10,3 +10,8 @@ d67c819b: Rendered 'zero' in 'division by zero' as '0'.
 31be5ef7: Korean SOV word order reorders inline tokens.
 4bd3b3b7: Korean SOV word order reorders inline tokens.
 0d7345e7: Korean SOV word order reorders inline tokens.
+- `41290a51`: strip forbidden English gloss from exercise (§3.3)
+- `3b585cd8`: strip forbidden English gloss from exercise (§3.3)
+- `07c815e9`: canonical slide_title §6.2: Concept Check -> 개념 점검
+- `26a317d8`: canonical kicker §6.2: Concept Check -> 개념 점검
+- `c5a222f8`: canonical kicker §6.2: Key Takeaways -> 핵심 요약

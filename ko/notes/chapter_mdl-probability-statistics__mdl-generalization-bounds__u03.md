@@ -27,3 +27,4 @@ a8f3986d: Korean SOV word order reorders inline tokens.
 58e81bc1: Korean SOV word order reorders inline tokens.
 574ed392: Korean SOV word order reorders inline tokens.
 53b2afa5: Korean SOV word order reorders inline tokens.
+- `89419820`: §2.3.B ‘\varepsilon[엡실론]’ 뒤 조사 ‘을’ 교정

@@ -8,7 +8,7 @@
 생성 모델링이 한 가지 답을 줍니다. 최대가능도 학습에는 모델이 만들어 내는 출력의 밀도가 필요합니다. 정규화 흐름(normalizing flow)은 역변환이 가능한 신경망이어서 변수 변환 공식으로부터 이 밀도가 도출됩니다. 그러나 이 공식은 표본마다 신경망 야코비 행렬의 행렬식을 요구하는데, $32\times32$ 픽셀 컬러 이미지에서는 행이 $3072$ 개인 행렬입니다. 연속 시간에서는 행렬식이 대각합(trace)으로 바뀌며 대각합은 역전파 한 번으로 추정할 수 있습니다.
 
 <!--en:e28a9e26-->
-*신경망 상미분방정식*(Neural ODE) :cite:`Chen.Rubanova.Bettencourt.ea.2018` 은 방정식 자체를 모델로 삼습니다. 벡터장이 신경망이고 최종 시각에서의 해가 출력이 되는 미분방정식 $\dot{\mathbf{x}}=\mathbf{f}_{\boldsymbol\theta}(\mathbf{x},t)$ 입니다. 모델을 훈련하는 일과 밀도를 계산하는 일 모두 상태 옆에 방정식 하나씩을 더 붙여 적분하는 일로 귀결됩니다. 훈련에서 그 방정식은 1950년대 최적 제어 이론이 제어 입력에 따라 궤적 비용이 어떻게 바뀌는지 묻기 위해 발전시킨 *수반*(adjoint) 방정식이고 :cite:`Pontryagin.Boltyanskii.Gamkrelidze.ea.1962`, 밀도 계산에서는 야코비 행렬 대각합의 적분입니다.
+*신경망 상미분방정식*(neural ODE) :cite:`Chen.Rubanova.Bettencourt.ea.2018` 은 방정식 자체를 모델로 삼습니다. 벡터장이 신경망이고 최종 시각에서의 해가 출력이 되는 미분방정식 $\dot{\mathbf{x}}=\mathbf{f}_{\boldsymbol\theta}(\mathbf{x},t)$ 입니다. 모델을 훈련하는 일과 밀도를 계산하는 일 모두 상태 옆에 방정식 하나씩을 더 붙여 적분하는 일로 귀결됩니다. 훈련에서 그 방정식은 1950년대 최적 제어 이론이 제어 입력에 따라 궤적 비용이 어떻게 바뀌는지 묻기 위해 발전시킨 *수반*(adjoint) 방정식이고 :cite:`Pontryagin.Boltyanskii.Gamkrelidze.ea.1962`, 밀도 계산에서는 야코비 행렬 대각합의 적분입니다.
 
 <!--en:7323cb06-->
 잔차 블록 적층과 비교해 이 모델은 가역 사상, 더 이상 모델 정의에 묶이지 않는 스텝 수, 은닉 활성화를 저장할 필요 없는 그레이디언트, 그리고 계산 가능한 밀도를 얻습니다. 하지만 네 가지 이점마다 함정이 하나씩 따르며 이 절에서는 네 가지를 모두 직접 측정합니다. 직선 위의 흐름은 두 점의 자리를 맞바꾸지 못하고, 훈련된 벡터장은 훈련에 쓴 솔버에 묶이며, 상태를 저장하지 않고 계산한 그레이디언트는 표류(drift)하고, 값싼 대각합 추정량에는 잡음이 섞입니다.
@@ -41,7 +41,7 @@ $h=1$ 이고 $\mathbf{f}(\cdot,t_l)=\mathbf{f}_{\boldsymbol\theta_l}$ 이면 두
 극한을 취하기 위해 최종 시각 $T$ 를 고정하고 모든 시각에 단일 매개변수 벡터 $\boldsymbol\theta$ 를 유지한 채 스텝 크기를 줄입시다. 층의 언어로 말하면 각 층의 보정량은 작아지면서 신경망은 점점 깊어집니다. (벡터장은 여전히 $t$ 에 의존할 수 있습니다. 신경망이 $t$ 를 입력으로 받으며, 그 덕분에 단일 매개변수 벡터로도 서로 다른 블록 역할을 해냅니다.) 시각 $t_n=nh$ 에서 크기 $h=T/N$ 인 스텝 $N$ 개를 밟으면 다음과 같습니다:
 
 <!--en:8f3c7b5b-->
-수렴성은 :numref:`sec_mdl-euler-runge-kutta` 의 오일러 오차 상한에서 따릅니다. $\mathbf{x}$ 에 대해 립시츠인 매끄러운 벡터장에서 $N$ 스텝 뒤 오일러 반복점은 정확한 해로부터 $O(h)$ 이내에 놓입니다. **신경망 상미분방정식**(Neural ODE)은 바로 이 극한 대상, 즉 $\mathbf{x}(0)=\mathbf{x}_0$ 인 $\dot{\mathbf{x}}=\mathbf{f}_{\boldsymbol\theta}(\mathbf{x},t)$ 의 해 $\mathbf{x}(T)$ 를 출력으로 삼는 모델입니다. 매개변수는 벡터장을 정의합니다. 솔버(오일러, RK4, 적응형 기법 등)는 그 뒤에 내리는 선택으로 계산되는 사상과 비용, 오차를 바꿀 뿐 모델 자체를 바꾸지는 않습니다.
+수렴성은 :numref:`sec_mdl-euler-runge-kutta` 의 오일러 오차 상한에서 따릅니다. $\mathbf{x}$ 에 대해 립시츠인 매끄러운 벡터장에서 $N$ 스텝 뒤 오일러 반복점은 정확한 해로부터 $O(h)$ 이내에 놓입니다. **신경망 상미분방정식**은 바로 이 극한 대상, 즉 $\mathbf{x}(0)=\mathbf{x}_0$ 인 $\dot{\mathbf{x}}=\mathbf{f}_{\boldsymbol\theta}(\mathbf{x},t)$ 의 해 $\mathbf{x}(T)$ 를 출력으로 삼는 모델입니다. 매개변수는 벡터장을 정의합니다. 솔버(오일러, RK4, 적응형 기법 등)는 그 뒤에 내리는 선택으로 계산되는 사상과 비용, 오차를 바꿀 뿐 모델 자체를 바꾸지는 않습니다.
 
 <!--en:78e1b1f8-->
 정확한 사상과 수치적으로 계산된 사상은 정확도뿐 아니라 정성적인 성질 자체가 다를 수 있습니다. 벡터장 $\dot{x}=-x$ 의 정확한 흐름 $\Phi_t(x)=e^{-t}x$ 는 모든 $t$ 에서 $\mathbb{R}$ 의 전단사 함수입니다. 그러나 $h=1$ 인 오일러 한 스텝은 $x+1\cdot(-x)=0$ 을 계산해 모든 입력을 0으로 무너뜨립니다. 대조적으로 정확한 사상은 벡터장이 $t$ 에 대해 연속이고 $\mathbf{x}$ 에 대해 전역 립시츠이기만 하면 언제나 전단사 함수입니다. $\mathbf{x}(T)$ 에서 벡터장을 역방향으로 실행하는 문제 역시 정확히 하나의 해를 가지며 그 해가 시작점으로 되돌아가기 때문입니다(:numref:`sec_mdl-ode-existence-uniqueness`).
@@ -56,7 +56,7 @@ $h=1$ 이고 $\mathbf{f}(\cdot,t_l)=\mathbf{f}_{\boldsymbol\theta_l}$ 이면 두
 ![(a) 직선 위에서 립시츠 벡터장의 궤적들은 절대 교차하지 않으므로(여기서는 $\dot x=-x$) 시간-$T$ 사상은 순서를 보존합니다. $-1$ 과 $1$ 을 맞바꾸는 점선 쌍은 한 점을 지나는 두 해를 필요로 합니다. (b) $f(x)=-2x$ 인 잔차 스텝 $x+f(x)$ 는 한 스텝 만에 두 점을 맞바꿉니다. 이는 흐름이 아니라 $hL=2$ 인 오일러 스텝입니다. (c) 차원을 하나 늘리면 장애물이 사라집니다. $\pi$ 만큼 회전시키면 $(x,0)$ 이 반원을 따라 서로 만나지 않고 $(-x,0)$ 으로 옮겨집니다(색상은 (b)와 동일).](../img/mdl-dyn-flow-order.svg)
 
 <!--en:44369b70-->
-**명제 ($\mathbb{R}$ 위의 흐름은 순서를 보존한다).** *$f(x,t)$ 가 $t$ 에 대해 연속이고 $x$ 에 대해 전역 립시츠라 하고, 시각 $0$ 에 $x$ 에서 출발한 해의 시각 $t$ 에서의 값을 $\Phi_t(x)$ 라 쓰자. 그러면 모든 $T>0$ 에 대해 사상 $\Phi_T$ 는 순증가 함수이다.*
+**명제 ($\mathbb{R}$ 위 흐름의 순서 보존).** *$f(x,t)$ 가 $t$ 에 대해 연속이고 $x$ 에 대해 전역 립시츠라 하고, 시각 $0$ 에 $x$ 에서 출발한 해의 시각 $t$ 에서의 값을 $\Phi_t(x)$ 라 씁시다. 그러면 모든 $T>0$ 에 대해 사상 $\Phi_T$ 는 순증가 함수입니다.*
 
 <!--en:5f08ee53-->
 **증명.** $x<y$ 라 하고 $\Phi_T(x)\ge\Phi_T(y)$ 라고 가정합시다. 함수 $g(t)=\Phi_t(y)-\Phi_t(x)$ 는 연속이고 $g(0)>0$, $g(T)\le0$ 이므로 사잇값 정리에 의해 어떤 $s\in(0,T]$ 에서 $g(s)=0$ 입니다. 즉 두 궤적이 시각 $s$ 에 한 점 $z$ 에서 만납니다. 이제 $s$ 부터 시간을 거꾸로 돌립시다. 역전된 두 궤적 $\tau\mapsto\Phi_{s-\tau}(x)$ 와 $\tau\mapsto\Phi_{s-\tau}(y)$ 는 둘 다 벡터장이 여전히 립시츠인 똑같은 초깃값 문제 $\dot{w}=-f(w,s-\tau)$, $w(0)=z$ 를 풉니다. 피카르–린델뢰프 정리에 의해 이 문제는 오직 하나의 해만 가지므로 역전된 두 궤적이 일치하며, $\tau=s$ 에서 이는 $x=y$ 를 뜻하므로 모순입니다. $\blacksquare$
@@ -116,7 +116,7 @@ $h=1$ 이고 $\mathbf{f}(\cdot,t_l)=\mathbf{f}_{\boldsymbol\theta_l}$ 이면 두
 앞선 훈련은 열 스텝 프로그램의 그레이디언트를 구해 주었고 프로그램과 흐름은 서로 다른 사상임이 밝혀졌습니다. 그렇다면 두 사상의 그레이디언트도 다를까요? 그리고 어떤 유한 프로그램도 흐름을 정확히 계산하지 못하는데 흐름의 그레이디언트를 계산할 수 있기는 할까요?
 
 <!--en:b0560b32-->
-계산할 수 있으며, 그 아이디어는 이미 역모드 자동 미분 속에 들어 있습니다. 역모드는 층 활성화에 대한 손실의 도함수를 층에서 층으로 거꾸로 실어 나르며, :numref:`subsec_mdl-backpropagation` 에서는 이를 노드의 수반(adjoint)이라 불렀습니다. 수반 기법은 매 순간마다 노드 $\mathbf{x}(t)$ 가 하나씩 있는 연속 시간을 거슬러 똑같은 물리량을 실어 나릅니다. 중심 대상은 시각 $t$ 의 상태에 대한 손실의 그레이디언트인 *수반 상태*(adjoint state) $\mathbf{a}(t)=\partial\mathcal{L}/\partial\mathbf{x}(t)$ 이며, 그 자체로 하나의 선형 미분방정식을 따릅니다.
+계산할 수 있으며, 그 아이디어는 이미 역모드 자동 미분 속에 들어 있습니다. 역모드는 층 활성화에 대한 손실의 도함수를 층에서 층으로 거꾸로 실어 나르며, :numref:`subsec_mdl-backpropagation` 에서는 이를 노드의 수반이라 불렀습니다. 수반 기법은 매 순간마다 노드 $\mathbf{x}(t)$ 가 하나씩 있는 연속 시간을 거슬러 똑같은 물리량을 실어 나릅니다. 중심 대상은 시각 $t$ 의 상태에 대한 손실의 그레이디언트인 *수반 상태*(adjoint state) $\mathbf{a}(t)=\partial\mathcal{L}/\partial\mathbf{x}(t)$ 이며, 그 자체로 하나의 선형 미분방정식을 따릅니다.
 
 <!--en:ca9aa749-->
 ### 스칼라 사례
@@ -143,7 +143,7 @@ $\theta=T=x_0=1$ 이면 이 값은 $e^2=7.389$ 입니다.
 일반적인 경우도 스칼라 사례의 꼴을 그대로 유지합니다. 손실 그레이디언트에서 역방향으로 달리는 수반 상태와, $\partial\mathbf{f}/\partial\boldsymbol\theta$ 에 수반 상태를 곱해 적분하는 매개변수 그레이디언트입니다.
 
 <!--en:baa5bc0e-->
-**명제 (수반 방정식).** *$\mathbf{f}$ 가 $\mathbf{x}$ 와 $\boldsymbol\theta$ 에 대해 연속 미분 가능하고, $\mathbf{x}(t)$ 가 고정된 $\mathbf{x}(0)$ 에서 출발해 $[0,T]$ 위에서 $\dot{\mathbf{x}}=\mathbf{f}(\mathbf{x},\boldsymbol\theta,t)$(매개변수를 인자로 명시한 벡터장 $\mathbf{f}_{\boldsymbol\theta}$)를 풀며, 미분 가능한 $\ell$ 에 대해 $\mathcal{L}=\ell(\mathbf{x}(T))$ 라 하자. 그러면 수반 상태는 선형 ODE*
+**명제 (수반 방정식).** *$\mathbf{f}$ 가 $\mathbf{x}$ 와 $\boldsymbol\theta$ 에 대해 연속 미분 가능하고, $\mathbf{x}(t)$ 가 고정된 $\mathbf{x}(0)$ 에서 출발해 $[0,T]$ 위에서 $\dot{\mathbf{x}}=\mathbf{f}(\mathbf{x},\boldsymbol\theta,t)$(매개변수를 인자로 명시한 벡터장 $\mathbf{f}_{\boldsymbol\theta}$)를 풀며, 미분 가능한 $\ell$ 에 대해 $\mathcal{L}=\ell(\mathbf{x}(T))$ 라 합시다. 그러면 수반 상태는 선형 ODE*
 
 <!--en:edd4527b-->
 *를 만족하고($T$ 로부터 역방향으로 적분), 매개변수 그레이디언트는 적분*
@@ -152,7 +152,7 @@ $\theta=T=x_0=1$ 이면 이 값은 $e^2=7.389$ 입니다.
 *으로 주어지며 두 편도함수는 모두 궤적 $(\mathbf{x}(t),\boldsymbol\theta,t)$ 를 따라 평가된다* :cite:`Chen.Rubanova.Bettencourt.ea.2018`.
 
 <!--en:a7705efa-->
-**증명 (변분법).** 매개변수를 무한소 $\delta\boldsymbol\theta$ 만큼 섭동시킵시다. $\mathbf{f}$ 가 $C^1$ 이므로 해는 $\boldsymbol\theta$ 에 대해 미분 가능하며, 궤적의 일차 섭동 $\delta\mathbf{x}(t)$ 는 동역학의 *선형화*를 따릅니다(ODE를 $\boldsymbol\theta$ 로 미분하고 연쇄 법칙을 적용하십시오):
+**증명 (변분법).** 매개변수를 무한소 $\delta\boldsymbol\theta$ 만큼 섭동시킵시다. $\mathbf{f}$ 가 $C^1$ 이므로 해는 $\boldsymbol\theta$ 에 대해 미분 가능하며, 궤적의 일차 섭동 $\delta\mathbf{x}(t)$ 는 동역학의 *선형화*를 따릅니다(ODE를 $\boldsymbol\theta$ 로 미분하고 연쇄 법칙을 적용합니다):
 
 <!--en:f85d4ed7-->
 :eqref:`eq_mdl-ode-adjoint` 의 역방향 ODE로 $\mathbf{a}(t)$ 를 정의하고 내적 $\mathbf{a}^\top\delta\mathbf{x}$ 를 미분합시다:
@@ -221,7 +221,7 @@ $\delta$ 는 얼마나 클까요? 두 모드를 가진 상태를 떠올려 봅�
 ### 흐름을 따르는 밀도
 
 <!--en:d9b3f234-->
-표본들을 흐름에 밀어 넣으면 생성기가 됩니다. 단순한 밀도 $p_0$ 에서 $\mathbf{x}(0)$ 을 뽑아 적분하는 것입니다. 그러한 생성기를 최대가능도로 훈련하려면 출력의 밀도가 필요합니다. *정규화 흐름*(normalizing flow)은 이런 방식으로 훈련되는 가역 신경망이며, 그 밀도는 :numref:`sec_mdl-joint-distributions` 의 변수 변환 공식에서 나옵니다. 야코비 행렬이 $\mathbf J_{\mathbf{g}}$ 인 미분 가능 가역 사상 $\mathbf{g}$ 에 대해 다음과 같습니다:
+표본들을 흐름에 밀어 넣으면 생성기가 됩니다. 단순한 밀도 $p_0$ 에서 $\mathbf{x}(0)$ 을 뽑아 적분하는 것입니다. 그러한 생성기를 최대가능도로 훈련하려면 출력의 밀도가 필요합니다. *정규화 흐름*은 이런 방식으로 훈련되는 가역 신경망이며, 그 밀도는 :numref:`sec_mdl-joint-distributions` 의 변수 변환 공식에서 나옵니다. 야코비 행렬이 $\mathbf J_{\mathbf{g}}$ 인 미분 가능 가역 사상 $\mathbf{g}$ 에 대해 다음과 같습니다:
 
 <!--en:781ca0e0-->
 로그 밀도는 $\mathbf{g}$ 가 $\mathbf{x}$ 근방의 부피를 늘리는 배율의 로그만큼 낮아집니다. 여러 층으로 쌓은 정규화 흐름은 층마다 또 표본마다 로그 행렬식 하나씩을 요구합니다. 일반 행렬식은 $O(d^3)$ 연산이 들어 $32\times32$ 컬러 이미지의 $d=3072$ 에서는 약 $2\times10^{10}$ 회에 달합니다. 그래서 이산 흐름들은 행렬식이 대각 성분의 곱이 되는 삼각 야코비 행렬이나, $\det(\mathbf{I}+\mathbf{u}\mathbf{v}^\top)=1+\mathbf{v}^\top\mathbf{u}$ 같은 항등 행렬 더하기 저계수(low-rank) 야코비 행렬로 층 구조를 제한하여 행렬식 비용을 $O(d)$ 로 낮춥니다.
@@ -242,13 +242,13 @@ $\delta$ 는 얼마나 클까요? 두 모드를 가진 상태를 떠올려 봅�
 두 예제 모두 선형이었고 둘 다 로그 밀도가 음의 대각합 비율로 변했습니다. 일반적인 경우를 보이는 데는 행렬식에 관한 사실 하나면 충분합니다. 짧은 스텝 동안 흐름 사상은 항등 사상에 가까우며, 항등 행렬에 가까운 행렬의 행렬식은 대각합이 지배한다는 사실입니다.
 
 <!--en:ecf0cd39-->
-**보조정리.** *임의의 정사각 행렬 $\mathbf J$ 에 대해 $\det(\mathbf{I}+h\mathbf J)=1+h\operatorname{tr}\mathbf J+O(h^2)$ 이다.*
+**보조정리.** *임의의 정사각 행렬 $\mathbf J$ 에 대해 $\det(\mathbf{I}+h\mathbf J)=1+h\operatorname{tr}\mathbf J+O(h^2)$ 입니다.*
 
 <!--en:53f0f366-->
 **증명.** 순열 공식(:numref:`subsec_mdl-determinant-general`)은 행렬식을 모든 순열에 걸쳐 각 행과 각 열에서 성분을 하나씩 뽑은 곱들의 부호 있는 합으로 적습니다. 항등 순열이 아닌 모든 순열은 비대각 성분을 적어도 두 개 이상 고르는데 각 비대각 성분의 크기가 $O(h)$ 이므로 $O(h^2)$ 을 기여합니다. 항등 순열은 $\prod_i(1+hJ_{ii})=1+h\sum_iJ_{ii}+O(h^2)$ 을 기여합니다. $\blacksquare$
 
 <!--en:3e83488d-->
-**명제 (순간 변수 변환).** *$\dot{\mathbf{x}}=\mathbf{f}(\mathbf{x},t)$ 에서 $\mathbf{f}$ 가 $(\mathbf{x},t)$ 에 대해 연속 미분 가능하고 $\mathbf{x}$ 에 대해 전역 립시츠여서 각 흐름 사상 $\Phi_t$ 가 $C^1$ 역함수를 갖는 $C^1$ 전단사 함수라 하자($C^1$ 벡터장의 해는 초깃값에 대해 $C^1$ 이고 :cite:`Hairer.Norsett.Wanner.1993`, 역함수는 벡터장을 역방향으로 실행한다). 미분 가능한 양의 밀도 $p_0$ 에 대해 $\mathbf{x}(0)\sim p_0$ 이라 하자. 그러면 $\mathbf{x}(t)$ 의 밀도 $p_t$ 가 존재하여 양수이고 각 궤적을 따라 다음이 성립한다* :cite:`Chen.Rubanova.Bettencourt.ea.2018`:
+**명제 (순간 변수 변환).** *$\dot{\mathbf{x}}=\mathbf{f}(\mathbf{x},t)$ 에서 $\mathbf{f}$ 가 $(\mathbf{x},t)$ 에 대해 연속 미분 가능하고 $\mathbf{x}$ 에 대해 전역 립시츠여서 각 흐름 사상 $\Phi_t$ 가 $C^1$ 역함수를 갖는 $C^1$ 전단사 함수라 합시다($C^1$ 벡터장의 해는 초깃값에 대해 $C^1$ 이고 :cite:`Hairer.Norsett.Wanner.1993`, 역함수는 벡터장을 역방향으로 실행합니다). 미분 가능한 양의 밀도 $p_0$ 에 대해 $\mathbf{x}(0)\sim p_0$ 이라 합시다. 그러면 $\mathbf{x}(t)$ 의 밀도 $p_t$ 가 존재하여 양수이고 각 궤적을 따라 다음이 성립합니다* :cite:`Chen.Rubanova.Bettencourt.ea.2018`:
 
 <!--en:9f2ca7b2-->
 **증명.** 전단사 함수 $\Phi_t$ 에 :eqref:`eq_mdl-ode-discrete-cov` 의 공식을 적용하면 밀도가 존재하며, $p_0$ 이 양수이고 미분 가능 역함수를 갖는 사상의 야코비 행렬은 가역이므로 밀도 역시 양수입니다. 짧은 구간 동안 흐름은 사상 $\Phi_{t\to t+h}(\mathbf{x})=\mathbf{x}+\int_t^{t+h}\mathbf{f}(\mathbf{x}(s),s)\,ds$ 만큼 전진합니다. $\mathbf{x}$ 로 미분하고 $\mathbf J$ 의 연속성을 쓰면 그 야코비 행렬은 $\mathbf{I}+h\mathbf J+o(h)$ 가 됩니다. 여기서 $\mathbf J=\partial\mathbf{f}/\partial\mathbf{x}$ 는 $(\mathbf{x}(t),t)$ 에서 평가되고 $o(h)$ 는 $h$ 보다 빠르게 사라지는 항을 뜻합니다. 이 사상 하나에 :eqref:`eq_mdl-ode-discrete-cov` 의 공식을 적용하고 작은 섭동을 허용하는 위 보조정리로 전개합시다($h\mathbf J$ 를 $h\mathbf J+o(h)$ 로 바꾸어도 행렬식은 $o(h)$ 만큼만 변합니다). 작은 $h$ 에서 행렬식은 $1$ 에 가까워 양수이므로 절댓값 기호를 뗄 수 있습니다:
@@ -329,7 +329,7 @@ $\delta$ 는 얼마나 클까요? 두 모드를 가진 상태를 떠올려 봅�
 정확한 적분은 다시 $-50$ 근처이며 두 정책의 표본 평균 모두 표본 오차 범위 안에서 이와 일치합니다. 어느 쪽이든 추정량은 불편 추정량입니다. 산포 역시 예측 그대로입니다. 고정 프로브의 표준 편차는 모든 $N$ 에서 약 $5$ 에서 $6$ 사이입니다. 새 프로브는 $N=10$ 에서 $1.5$~$1.8$, $N=100$ 에서 약 $0.5$~$0.6$, $N=1000$ 에서 $0.2$ 바로 아래로, 매 행마다 고정 프로브 값을 $\sqrt N$ 으로 나눈 값입니다.
 
 <!--en:d6fa6158-->
-$N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조용합니다. 그렇다면 도대체 왜 프로브를 고정해 쓸까요? 프로브를 고정해야 솔버가 푸는 문제가 상미분방정식으로 남기 때문입니다. $\boldsymbol\epsilon$ 을 고정하면 추정치 $\boldsymbol\epsilon^\top\mathbf J(\mathbf{x})\boldsymbol\epsilon$ 이 상태의 결정론적 함수가 되므로 어떤 솔버든 적용할 수 있고, 적응형 솔버가 오차를 제어할 수 있으며, 수반 방정식이 그레이디언트를 줍니다. 반면 평가할 때마다 새 프로브를 뽑으면 우변이 잡음이 되어 버리므로 두 평가값을 비교해 스텝 크기를 조절하는 적응형 솔버는 그저 두 무작위 추출을 비교하는 꼴이 됩니다. 앞선 셀에서 새 프로브를 쓸 수 있었던 까닭은 오일러 스텝들을 미리 고정해 두었기 때문입니다. FFJORD는 프로브를 고정하고 그 잡음을 감수합니다.
+$N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조용합니다. 그렇다면 도대체 왜 프로브를 고정해 쓸까요? 프로브를 고정해야 솔버가 푸는 문제가 상미분방정식으로 남기 때문입니다. $\boldsymbol\epsilon$ 을 고정하면 추정치 $\boldsymbol\epsilon^\top\mathbf J(\mathbf{x})\boldsymbol\epsilon$ 이 상태의 결정론적 함수가 되므로 어떤 솔버든 적용할 수 있고, 적응형 솔버가 오차를 제어할 수 있으며, 수반 방정식이 그레이디언트를 줍니다. 반면 평가할 때마다 새 프로브를 뽑으면 우변이 잡음이 되어 버리므로 두 평가 값을 비교해 스텝 크기를 조절하는 적응형 솔버는 그저 두 무작위 추출을 비교하는 꼴이 됩니다. 앞선 셀에서 새 프로브를 쓸 수 있었던 까닭은 오일러 스텝들을 미리 고정해 두었기 때문입니다. FFJORD는 프로브를 고정하고 그 잡음을 감수합니다.
 
 <!--en:9e9bfc2e-->
 훈련은 그 잡음을 충분히 감당할 수 있습니다. 훈련에는 정확한 가능도가 아니라 불편 추정 가능도만 있으면 되기 때문입니다. 추정치가 로그 가능도에 선형으로 들어가므로 추정된 로그 가능도와 그 그레이디언트도 모두 불편 추정량이며 확률적 경사 하강법에는 그 이상이 필요하지 않습니다(:numref:`sec_mdl-stochastic-gradient-methods`). 미니배치 자체의 잡음이 그러하듯 프로브의 잡음도 미니배치와 훈련 반복에 걸쳐 평균화됩니다. 다만 고정 프로브 하나로는 개별 점 하나의 정확한 가능도를 구할 수 없습니다. 로그 가능도에서 $5$ 만큼의 오차는 밀도에서 $e^5\approx150$ 배 차이이므로, 평가 시에는 여러 프로브를 평균 내거나 고정 스텝 격자를 따라 새 프로브들을 뽑거나 정확한 대각합을 직접 계산합니다.
@@ -425,13 +425,13 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
 [동기]{.kicker}
 
 <!--en:c0c27b4b-->
-가역 이산 층 $\mathbf{g} : \mathbb{R}^d \to \mathbb{R}^d$ 를 최대가능도로 훈련하려면 야코비 행렬식이 필요합니다:
+가역 이산 층 $\mathbf{g} : \mathbb{R}^d \to \mathbb{R}^d$ 를 최대가능도로 훈련하려면 야코비 행렬식이 필요하다:
 
 <!--en:adfa5c5d-->
-- **$O(d^3)$ 행렬식 장벽:** $32 \times 32$ RGB 이미지($d = 3072$)에서 $\det\mathbf{J}_{\mathbf{g}}$ 는 층당 $\approx 2 \times 10^{10}$ FLOPs가 들어 삼각/결합 층 제약을 강제합니다.
+- **$O(d^3)$ 행렬식 장벽**: $32 \times 32$ RGB 이미지($d = 3072$)에서 $\det\mathbf{J}_{\mathbf{g}}$ 는 층당 $\approx 2 \times 10^{10}$ FLOPs가 들어 삼각/결합 층 제약을 강제한다.
 
 <!--en:110c1108-->
-- **연속 시간 탈출구:** 이산 층을 $\dot{\mathbf{x}} = \mathbf{f}_{\boldsymbol{\theta}}(\mathbf{x}, t)$ 로 바꾸면 $\log|\det\mathbf{J}|$ 가 1회 VJP로 불편 추정되는 **대각합** 적분 $-\int_0^T \operatorname{tr}(\mathbf{J})\,dt$ 로 바뀝니다.
+- **연속 시간 탈출구**: 이산 층을 $\dot{\mathbf{x}} = \mathbf{f}_{\boldsymbol{\theta}}(\mathbf{x}, t)$ 로 바꾸면 $\log|\det\mathbf{J}|$ 가 1회 VJP로 불편 추정되는 **대각합** 적분 $-\int_0^T \operatorname{tr}(\mathbf{J})\,dt$ 로 바뀐다.
 
 <!--en:8aae0207-->
 ::: {.slide title="전진 오일러 이산화로서의 잔차 신경망"}
@@ -440,7 +440,7 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
 [ResNet에서 ODE로]{.kicker}
 
 <!--en:e1dec338-->
-잔차 블록을 ODE의 전진 오일러 스텝 옆에 나란히 놓으면 ResNet이 단위 스텝 크기 $h = 1$ 인 이산 동역학계임이 드러납니다:
+잔차 블록을 ODE의 전진 오일러 스텝 옆에 나란히 놓으면 ResNet이 단위 스텝 크기 $h = 1$ 인 이산 동역학계임이 드러난다:
 
 <!--en:5ab5a57a-->
 - **이산 잔차 블록 ($l = 0, \ldots, L-1$):**
@@ -451,7 +451,7 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
   $$\mathbf{x}_{n+1} = \mathbf{x}_n + h\,\mathbf{f}(\mathbf{x}_n, t_n)$$
 
 <!--en:d697a073-->
-- **스텝과 흐름의 정성적 간극:** $\dot{x} = -x$ 에서 정확한 흐름 $\Phi_t(x) = e^{-t}x$ 는 모든 $t \in \mathbb{R}$ 에서 매끄러운 전단사 함수인 반면, $h = 1$ 인 오일러 한 스텝은 $x \mapsto x - x = 0$ 으로 $\mathbb{R}$ 전체를 원점으로 붕괴시킵니다.
+- **스텝과 흐름의 정성적 간극**: $\dot{x} = -x$ 에서 정확한 흐름 $\Phi_t(x) = e^{-t}x$ 는 모든 $t \in \mathbb{R}$ 에서 매끄러운 전단사 함수인 반면, $h = 1$ 인 오일러 한 스텝은 $x \mapsto x - x = 0$ 으로 $\mathbb{R}$ 전체를 원점으로 붕괴시킨다.
 
 <!--en:a6b72098-->
 ::: {.slide title="신경망 ODE 극한: 네 가지 이점과 네 가지 함정"}
@@ -460,7 +460,7 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
 [연속 모델]{.kicker}
 
 <!--en:14312d2d-->
-연속 극한 $\mathbf{x}(T) = \mathbf{x}_0 + \int_0^T \mathbf{f}_{\boldsymbol{\theta}}(\mathbf{x}(t), t)\,dt$ 를 취하면 네 가지 이론적 이점과 네 가지 실용적 함정이 맞바뀌게 됩니다:
+연속 극한 $\mathbf{x}(T) = \mathbf{x}_0 + \int_0^T \mathbf{f}_{\boldsymbol{\theta}}(\mathbf{x}(t), t)\,dt$ 를 취하면 네 가지 이론적 이점과 네 가지 실용적 함정이 맞바뀌게 된다:
 
 <!--en:a30a93f2-->
 - **1. 전단사 흐름 $\Phi_T$** $\leftrightarrow$ 교차하지 않는 경로가 1차원 순서를 보존함.
@@ -481,16 +481,16 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
 [위상적 표현력]{.kicker}
 
 <!--en:795a5d87-->
-립시츠 ODE의 궤적들은 시공간에서 교차할 수 없으므로 1차원 신경망 ODE는 1스텝 잔차 블록보다 표현력이 엄밀히 떨어집니다:
+립시츠 ODE의 궤적들은 시공간에서 교차할 수 없으므로 1차원 신경망 ODE는 1스텝 잔차 블록보다 표현력이 엄밀히 떨어진다:
 
 <!--en:c6a0cba0-->
-- **$\mathbb{R}$ 위의 순단조성:** $x < y$ 이면 $\dot{z} = f(z, t)$ 아래 두 궤적이 절대 만날 수 없으므로(교차점에서 역방향 피카르–린델뢰프 유일성 적용) 모든 $T > 0$ 에서 $\Phi_T(x) < \Phi_T(y)$ 입니다.
+- **$\mathbb{R}$ 위의 순단조성**: $x < y$ 이면 $\dot{z} = f(z, t)$ 아래 두 궤적이 절대 만날 수 없으므로(교차점에서 역방향 피카르–린델뢰프 유일성 적용) 모든 $T > 0$ 에서 $\Phi_T(x) < \Phi_T(y)$ 이다.
 
 <!--en:9ddf84aa-->
-- **반사 $x \mapsto -x$ 가 1차원에서 실패하는 이유:** $-1$ 과 $+1$ 을 맞바꾸면 순서가 뒤집힙니다. $f(x) = -2x$ 인 이산 잔차 스텝 $x + f(x)$ 는 $hL = 2 > 1$ 이 교차점을 훌쩍 뛰어넘기 때문에 $x \mapsto -x$ 를 달성합니다.
+- **반사 $x \mapsto -x$ 가 1차원에서 실패하는 이유**: $-1$ 과 $+1$ 을 맞바꾸면 순서가 뒤집힌다. $f(x) = -2x$ 인 이산 잔차 스텝 $x + f(x)$ 는 $hL = 2 > 1$ 이 교차점을 훌쩍 뛰어넘기 때문에 $x \mapsto -x$ 를 달성한다.
 
 <!--en:48e010a7-->
-- **2차원 증강 해법:** $x \mapsto (x, 0) \in \mathbb{R}^2$ 로 매장한 뒤 $\dot{\mathbf{x}} = \pi\mathbf{K}\mathbf{x}$ 로 회전시키면 $\Phi_1 = e^{\pi\mathbf{K}} = -\mathbf{I}$ 가 되어 반원을 따라 교차 없이 $(x, 0) \to (-x, 0)$ 으로 옮깁니다.
+- **2차원 증강 해법**: $x \mapsto (x, 0) \in \mathbb{R}^2$ 로 매장한 뒤 $\dot{\mathbf{x}} = \pi\mathbf{K}\mathbf{x}$ 로 회전시키면 $\Phi_1 = e^{\pi\mathbf{K}} = -\mathbf{I}$ 가 되어 반원을 따라 교차 없이 $(x, 0) \to (-x, 0)$ 으로 옮긴다.
 
 <!--en:4505c23d-->
 ::: {.slide title="이산화 후 최적화: 솔버를 통한 훈련"}
@@ -499,10 +499,10 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
 [훈련 설정]{.kicker}
 
 <!--en:31dc0fee-->
-단위원 위의 점 $64$ 개를 중심 $(1.5, 0)$, 반축 $(1.2, 0.4)$ 인 타원으로 사상하기 위해 **오일러** 또는 **RK4**의 펼쳐진 $N = 10$ 스텝($h = 0.1$)을 직접 거슬러 역전파하여 32유닛 `tanh` 신경망을 훈련합니다:
+단위원 위의 점 $64$ 개를 중심 $(1.5, 0)$, 반축 $(1.2, 0.4)$ 인 타원으로 사상하기 위해 **오일러** 또는 **RK4**의 펼쳐진 $N = 10$ 스텝($h = 0.1$)을 직접 거슬러 역전파하여 32유닛 `tanh` 신경망을 훈련한다:
 
 <!--en:87472d31-->
-훈련에 사용한 10스텝 목적 함수 기준으로 보면 두 실행 모두 끝점 MSE를 $O(1)$ 에서 $10^{-5}$ 아래로 줄입니다.
+훈련에 사용한 10스텝 목적 함수 기준으로 보면 두 실행 모두 끝점 MSE를 $O(1)$ 에서 $10^{-5}$ 아래로 줄인다.
 
 <!--en:365e1832-->
 ::: {.slide title="함정 2: 연속 흐름을 배웠는가, 프로그램을 배웠는가?"}
@@ -511,16 +511,16 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
 [테스트 시점 세분화]{.kicker}
 
 <!--en:6069aa9b-->
-참 연속 시간-1 흐름에 다가가도록 더 촘촘한 스텝 수($Nh = 1$ 을 유지한 채 $N = 100$ 및 $N = 1000$)에서 훈련된 벡터장을 평가하거나 순방향–역방향 왕복 가역성을 시험하면 어떻게 될까요?
+참 연속 시간-1 흐름에 다가가도록 더 촘촘한 스텝 수($Nh = 1$ 을 유지한 채 $N = 100$ 및 $N = 1000$)에서 훈련된 벡터장을 평가하거나 순방향–역방향 왕복 가역성을 시험하면 어떻게 될까?
 
 <!--en:8f14f44b-->
-- **오일러는 10스텝 프로그램을 학습함:** 스텝 크기를 줄이면 오일러로 훈련한 신경망은 오히려 *나빠집니다*(오차가 $9 \times 10^{-4}$ 에서 $2 \times 10^{-2}$ 로 급증). 가중치가 거친 $h = 0.1$ 절단 오차를 보상하도록 맞추어졌기 때문입니다.
+- **오일러는 10스텝 프로그램을 학습함**: 스텝 크기를 줄이면 오일러로 훈련한 신경망은 오히려 *나빠진다*(오차가 $9 \times 10^{-4}$ 에서 $2 \times 10^{-2}$ 로 급증). 가중치가 거친 $h = 0.1$ 절단 오차를 보상하도록 맞추어졌기 때문이다.
 
 <!--en:801b1b5b-->
-- **RK4는 참 흐름을 학습함:** RK4 10스텝은 이미 작업 정밀도까지 정확했으므로 모든 스텝 수 $N \in \{10, 100, 1000\}$ 에서 끝점 오차가 같은 값(약 $10^{-3}$)에 머뭅니다.
+- **RK4는 참 흐름을 학습함**: RK4 10스텝은 이미 작업 정밀도까지 정확했으므로 모든 스텝 수 $N \in \{10, 100, 1000\}$ 에서 끝점 오차가 같은 값(약 $10^{-3}$)에 머문다.
 
 <!--en:58243b4e-->
-- **이산 왕복 오차:** 전진 오일러 $N$ 스텝 뒤 역방향 오일러 $N$ 스텝을 실행하면 $\mathbf{x}_0$ 에서 $O(h) = O(1/N)$($5.5 \times 10^{-2} \to 5.5 \times 10^{-4}$)만큼 벗어납니다.
+- **이산 왕복 오차**: 전진 오일러 $N$ 스텝 뒤 역방향 오일러 $N$ 스텝을 실행하면 $\mathbf{x}_0$ 에서 $O(h) = O(1/N)$($5.5 \times 10^{-2} \to 5.5 \times 10^{-4}$)만큼 벗어난다.
 
 <!--en:0d3a0d4e-->
 ::: {.slide title="연속 벡터장을 훈련하는 세 가지 패러다임"}
@@ -529,13 +529,13 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
 [계산 트레이드오프]{.kicker}
 
 <!--en:b9133b2a-->
-- **펼쳐진 전진 오일러 ($N = 10$):** 순전파 $10$ 회 $+ 10$ 회 역전파 평가와 $O(N)$ 메모리가 들지만 거친 10스텝 이산화에 적합됩니다(테스트 시 $N$ 을 늘리면 오차 증가).
+- **펼쳐진 전진 오일러 ($N = 10$)**: 순전파 $10$ 회 $+ 10$ 회 역전파 평가와 $O(N)$ 메모리가 들지만 거친 10스텝 이산화에 적합된다(테스트 시 $N$ 을 늘리면 오차 증가).
 
 <!--en:fbecd518-->
-- **펼쳐진 고전적 RK4 ($N = 10$):** 순전파 $40$ 회 $+ 40$ 회 역전파 평가가 들며 모든 테스트 솔버에 걸쳐 참 연속 흐름을 $O(h^4)$ 까지 맞춥니다.
+- **펼쳐진 고전적 RK4 ($N = 10$)**: 순전파 $40$ 회 $+ 40$ 회 역전파 평가가 들며 모든 테스트 솔버에 걸쳐 참 연속 흐름을 $O(h^4)$ 까지 맞춘다.
 
 <!--en:3732bd81-->
-- **스코어 및 플로 매칭 ( §§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport}):** 훈련 루프에 ODE 솔버를 두지 않고 **순전파 1회 + 역전파 1회 평가**와 $O(1)$ 메모리로 닫힌 형태 타깃에 직접 회귀합니다.
+- **스코어 및 플로 매칭 ( §§{sec_mdl-score-matching-diffusion-flow}–§{num:sec_mdl-flow-matching-transport})**: 훈련 루프에 ODE 솔버를 두지 않고 **순전파 1회 + 역전파 1회 평가**와 $O(1)$ 메모리로 닫힌 형태 타깃에 직접 회귀한다.
 
 <!--en:1240b7f9-->
 ::: {.slide title="연속 역전파: 수반 상태 a(t)"}
@@ -544,12 +544,12 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
 [수반 기법]{.kicker}
 
 <!--en:5ef57e8d-->
-이산 신경망에서 역모드 자동 미분은 민감도 $\mathbf{a}_l = \frac{\partial\mathcal{L}}{\partial\mathbf{x}_l}$ 를 층 $l+1$ 에서 층 $l$ 로 역전파합니다. 연속 시간에서는 모든 순간 $t \in [0, T]$ 에서 **수반 상태**를 추적합니다:
+이산 신경망에서 역모드 자동 미분은 민감도 $\mathbf{a}_l = \frac{\partial\mathcal{L}}{\partial\mathbf{x}_l}$ 를 층 $l+1$ 에서 층 $l$ 로 역전파한다. 연속 시간에서는 모든 순간 $t \in [0, T]$ 에서 **수반 상태**를 추적한다:
 
 <!--en:4c731ce5-->
-- **스칼라 예제 ($\dot{x} = \theta x$, $x(0) = x_0$, $\mathcal{L} = \frac{1}{2}x(T)^2$):**
-  - **직접 미분:** $x(T) = e^{\theta T}x_0$ 이므로 $\frac{\partial\mathcal{L}}{\partial\theta} = x(T)\frac{\partial x(T)}{\partial\theta} = T\,x(T)^2$($\theta = T = x_0 = 1$ 에서 $= e^2 \approx 7.389$)입니다.
-  - **수반 관점:** 시각 $t$ 의 상태 섭동 $\delta x(t)$ 는 시각 $T$ 까지 남은 흐름 $e^{\theta(T-t)}$ 배로 증폭되므로 $a(t) = e^{\theta(T-t)}x(T)$ 이며 역방향 ODE $\dot{a}(t) = -\theta a(t)$ 를 만족합니다.
+- **스칼라 예제 ($\dot{x} = \theta x$, $x(0) = x_0$, $\mathcal{L} = \frac{1}{2}x(T)^2$)**:
+  - **직접 미분**: $x(T) = e^{\theta T}x_0$ 이므로 $\frac{\partial\mathcal{L}}{\partial\theta} = x(T)\frac{\partial x(T)}{\partial\theta} = T\,x(T)^2$($\theta = T = x_0 = 1$ 에서 $= e^2 \approx 7.389$)이다.
+  - **수반 관점**: 시각 $t$ 의 상태 섭동 $\delta x(t)$ 는 시각 $T$ 까지 남은 흐름 $e^{\theta(T-t)}$ 배로 증폭되므로 $a(t) = e^{\theta(T-t)}x(T)$ 이며 역방향 ODE $\dot{a}(t) = -\theta a(t)$ 를 만족한다.
 
 <!--en:23fef549-->
 ::: {.slide title="스칼라 수반 기하학: 일정한 곱 a(t)x(t)"}
@@ -558,13 +558,13 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
 [수반 기하학]{.kicker}
 
 <!--en:f47ab2d5-->
-매개변수 섭동 $\delta\theta$ 가 순간 $t$ 의 속도를 $\frac{\partial f}{\partial\theta}\delta\theta = x(t)\delta\theta$ 만큼 밀어 주면 수반 상태 $a(t)$ 가 이를 $\mathcal{L}$ 에 미치는 최종 영향으로 변환합니다:
+매개변수 섭동 $\delta\theta$ 가 순간 $t$ 의 속도를 $\frac{\partial f}{\partial\theta}\delta\theta = x(t)\delta\theta$ 만큼 밀어 주면 수반 상태 $a(t)$ 가 이를 $\mathcal{L}$ 에 미치는 최종 영향으로 변환한다:
 
 <!--en:e18ecb4d-->
-- **순방향 상태 성장:** $x(t) = e^{\theta t}x_0$ 는 $t = 0$ 에서 $T$ 까지 지수적으로 커집니다.
+- **순방향 상태 성장**: $x(t) = e^{\theta t}x_0$ 는 $t = 0$ 에서 $T$ 까지 지수적으로 커진다.
 
 <!--en:9ae4bb02-->
-- **역방향 수반 감쇠:** $a(t) = e^{\theta(T-t)}x(T)$ 는 $T$ 에서 $0$ 으로 갈 때 커집니다(왼쪽에서 오른쪽으로 읽으면 같은 비율로 줄어듦).
+- **역방향 수반 감쇠**: $a(t) = e^{\theta(T-t)}x(T)$ 는 $T$ 에서 $0$ 으로 갈 때 커진다(왼쪽에서 오른쪽으로 읽으면 같은 비율로 줄어듦).
 
 <!--en:58c0ff51-->
 - **곱에서의 정확한 상쇄:**
@@ -577,10 +577,10 @@ $N=1000$ 에서 새 프로브는 비용은 똑같은데도 약 서른 배나 조
 [일반 정리]{.kicker}
 
 <!--en:0ba99427-->
-$\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ 와 끝점 손실 $\mathcal{L} = \ell(\mathbf{x}(T))$ 에 대해 수반 상태 $\mathbf{a}(t) = \frac{\partial\mathcal{L}}{\partial\mathbf{x}(t)}$ 와 매개변수 그레이디언트는 $\mathbf{a}(T) = \nabla\ell(\mathbf{x}(T))$ 로부터 시간을 거슬러 풀립니다:
+$\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ 와 끝점 손실 $\mathcal{L} = \ell(\mathbf{x}(T))$ 에 대해 수반 상태 $\mathbf{a}(t) = \frac{\partial\mathcal{L}}{\partial\mathbf{x}(t)}$ 와 매개변수 그레이디언트는 $\mathbf{a}(T) = \nabla\ell(\mathbf{x}(T))$ 로부터 시간을 거슬러 풀린다:
 
 <!--en:64fb8d88-->
-- **스텝당 VJP 1회:** 두 곱 모두 $d \times d$ 야코비 행렬을 직접 만들지 않고 $\mathbf{a}(t)$ 를 시드로 넣은 표준 역모드 벡터–야코비 곱으로 계산됩니다.
+- **스텝당 VJP 1회**: 두 곱 모두 $d \times d$ 야코비 행렬을 직접 만들지 않고 $\mathbf{a}(t)$ 를 시드로 넣은 표준 역모드 벡터–야코비 곱으로 계산된다.
 
 <!--en:120cf72e-->
 ::: {.slide title="연속 수반 방정식의 변분 증명"}
@@ -589,18 +589,18 @@ $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ 와 끝점 �
 [유도]{.kicker}
 
 <!--en:ae603824-->
-역방향 수반 ODE에는 왜 음의 부호와 전치 야코비 행렬 $-(\frac{\partial\mathbf{f}}{\partial\mathbf{x}})^\top$ 이 등장할까요?
+역방향 수반 ODE에는 왜 음의 부호와 전치 야코비 행렬 $-(\frac{\partial\mathbf{f}}{\partial\mathbf{x}})^\top$ 이 등장할까?
 
 <!--en:ab6a3122-->
-1. **매개변수 섭동 ($\delta\boldsymbol{\theta}$) 선형화:** $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ 를 미분하면 $\delta\mathbf{x}(0) = \mathbf{0}$ 에서 출발한 궤적 섭동 $\delta\mathbf{x}(t)$ 의 진화가 나옵니다:
+1. **매개변수 섭동 ($\delta\boldsymbol{\theta}$) 선형화**: $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ 를 미분하면 $\delta\mathbf{x}(0) = \mathbf{0}$ 에서 출발한 궤적 섭동 $\delta\mathbf{x}(t)$ 의 진화가 나온다:
    $$\delta\dot{\mathbf{x}}(t) = \frac{\partial\mathbf{f}}{\partial\mathbf{x}}\,\delta\mathbf{x}(t) + \frac{\partial\mathbf{f}}{\partial\boldsymbol{\theta}}\,\delta\boldsymbol{\theta}$$
 
 <!--en:001f8da6-->
-2. **쌍 $\mathbf{a}(t)^\top\delta\mathbf{x}(t)$ 미분:** 곱 규칙에 의해 $\dot{\mathbf{a}} = -(\frac{\partial\mathbf{f}}{\partial\mathbf{x}})^\top\mathbf{a}$ 로 택하면 상태 결합 항들이 항등적으로 소거됩니다:
+2. **쌍 $\mathbf{a}(t)^\top\delta\mathbf{x}(t)$ 미분**: 곱 규칙에 의해 $\dot{\mathbf{a}} = -(\frac{\partial\mathbf{f}}{\partial\mathbf{x}})^\top\mathbf{a}$ 로 택하면 상태 결합 항들이 항등적으로 소거된다:
    $$\frac{d}{dt}\left(\mathbf{a}^\top\delta\mathbf{x}\right) = \dot{\mathbf{a}}^\top\delta\mathbf{x} + \mathbf{a}^\top\delta\dot{\mathbf{x}} = -\mathbf{a}^\top\frac{\partial\mathbf{f}}{\partial\mathbf{x}}\delta\mathbf{x} + \mathbf{a}^\top\frac{\partial\mathbf{f}}{\partial\mathbf{x}}\delta\mathbf{x} + \mathbf{a}^\top\frac{\partial\mathbf{f}}{\partial\boldsymbol{\theta}}\delta\boldsymbol{\theta} = \mathbf{a}^\top\frac{\partial\mathbf{f}}{\partial\boldsymbol{\theta}}\delta\boldsymbol{\theta}$$
 
 <!--en:642205c9-->
-3. **$0$ 부터 $T$ 까지 적분:** $\delta\mathbf{x}(0) = \mathbf{0}$ 과 $\mathbf{a}(T)^\top\delta\mathbf{x}(T) = \delta\mathcal{L}$ 을 쓰면 $\delta\mathcal{L} = \left(\int_0^T \mathbf{a}(t)^\top\frac{\partial\mathbf{f}}{\partial\boldsymbol{\theta}}\,dt\right)\delta\boldsymbol{\theta}$ 를 얻습니다.
+3. **$0$ 부터 $T$ 까지 적분**: $\delta\mathbf{x}(0) = \mathbf{0}$ 과 $\mathbf{a}(T)^\top\delta\mathbf{x}(T) = \delta\mathcal{L}$ 을 쓰면 $\delta\mathcal{L} = \left(\int_0^T \mathbf{a}(t)^\top\frac{\partial\mathbf{f}}{\partial\boldsymbol{\theta}}\,dt\right)\delta\boldsymbol{\theta}$ 를 얻는다.
 
 <!--en:dd12bc7a-->
 ::: {.slide title="이산화 후 최적화 대 최적화 후 이산화"}
@@ -609,10 +609,10 @@ $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ 와 끝점 �
 [이산 대 연속 수반]{.kicker}
 
 <!--en:d4585228-->
-- **이산화 후 최적화 (역전파):** $\mathbf{a}_n = (\mathbf{I} + h\mathbf{J}(\mathbf{x}_n))^\top\mathbf{a}_{n+1}$ 을 통해 $N$ 스텝 오일러 프로그램을 정확히 미분합니다($\sqrt{N}$ 스텝마다 체크포인트를 두면 약 $2\sqrt{N}$ 개 상태만 유지).
+- **이산화 후 최적화 (역전파)**: $\mathbf{a}_n = (\mathbf{I} + h\mathbf{J}(\mathbf{x}_n))^\top\mathbf{a}_{n+1}$ 을 통해 $N$ 스텝 오일러 프로그램을 정확히 미분한다($\sqrt{N}$ 스텝마다 체크포인트를 두면 약 $2\sqrt{N}$ 개 상태만 유지).
 
 <!--en:3ab86c91-->
-- **최적화 후 이산화 (연속 수반):** $\dot{\mathbf{a}} = -\mathbf{J}^\top\mathbf{a}$ 를 역방향 적분합니다. 체크포인트 없이 $\mathbf{x}(t)$ 를 역방향 재적분하면 수축 모드 $\lambda = 50$ 이 `fp64` 반올림 오차를 $e^{50T} \approx 5 \times 10^{21}$ 배 증폭시킵니다.
+- **최적화 후 이산화 (연속 수반)**: $\dot{\mathbf{a}} = -\mathbf{J}^\top\mathbf{a}$ 를 역방향 적분한다. 체크포인트 없이 $\mathbf{x}(t)$ 를 역방향 재적분하면 수축 모드 $\lambda = 50$ 이 `fp64` 반올림 오차를 $e^{50T} \approx 5 \times 10^{21}$ 배 증폭시킨다.
 
 <!--en:42592fb6-->
 ::: {.slide title="2차원에서 이산 대 연속 수반 측정하기"}
@@ -621,7 +621,7 @@ $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)$ 와 끝점 �
 [수치 검증]{.kicker}
 
 <!--en:07cedd21-->
-$T = 2$ 에서 손실 $\mathcal{L} = \frac{1}{2}\|\mathbf{x}(T)\|^2$ 을 갖는 평면 나선 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 위에서 연속 수반 적분은 $\frac{\partial\mathcal{L}}{\partial\mathbf{A}} = \int_0^T \mathbf{a}(t)\mathbf{x}(t)^\top\,dt$ 입니다:
+$T = 2$ 에서 손실 $\mathcal{L} = \frac{1}{2}\|\mathbf{x}(T)\|^2$ 을 갖는 평면 나선 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 위에서 연속 수반 적분은 $\frac{\partial\mathcal{L}}{\partial\mathbf{A}} = \int_0^T \mathbf{a}(t)\mathbf{x}(t)^\top\,dt$ 이다:
 
 <!--en:d7204d29-->
 ::: {.slide title="함정 3: 역방향 적분은 표류를 e^(λT)배 증폭한다"}
@@ -630,18 +630,18 @@ $T = 2$ 에서 손실 $\mathcal{L} = \frac{1}{2}\|\mathbf{x}(T)\|^2$ 을 갖는 
 [메모리 대 수치 표류]{.kicker}
 
 <!--en:29a0a0e2-->
-역방향 수반 패스에서 야코비 행렬 $\mathbf{J}(\mathbf{x}(t))$ 를 평가하려면 순방향 상태 $\mathbf{x}(t)$ 가 필요합니다. 순방향 테이프를 버리고 $O(1)$ 메모리로 $\mathbf{x}(T)$ 에서 $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, t)$ 를 역방향 재적분하면 무슨 문제가 생길까요?
+역방향 수반 패스에서 야코비 행렬 $\mathbf{J}(\mathbf{x}(t))$ 를 평가하려면 순방향 상태 $\mathbf{x}(t)$ 가 필요하다. 순방향 테이프를 버리고 $O(1)$ 메모리로 $\mathbf{x}(T)$ 에서 $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, t)$ 를 역방향 재적분하면 무슨 문제가 생길까?
 
 <!--en:cd8dfc72-->
-- **순방향 수축 = 역방향 폭발:** 안정한 순방향 모드 $\dot{x} = -\lambda x$($\lambda > 0$)는 $T$ 에서 $0$ 으로 거슬러 적분할 때 불안정한 역방향 모드 $\dot{x} = +\lambda x$ 로 돌변합니다.
+- **순방향 수축 = 역방향 폭발**: 안정한 순방향 모드 $\dot{x} = -\lambda x$($\lambda > 0$)는 $T$ 에서 $0$ 으로 거슬러 적분할 때 불안정한 역방향 모드 $\dot{x} = +\lambda x$ 로 돌변한다.
 
 <!--en:91ce63f4-->
-- **Float64 반올림 오차의 파국적 증폭:** 강성 모드 $\lambda = 50$ 에서 저장된 끝 상태 $\mathbf{x}(T)$ 에 섞인 크기 $\delta \approx 10^{-16}$ 의 `float64` 반올림 오차는 $e^{50T}\delta$ 로 불어납니다:
+- **Float64 반올림 오차의 파국적 증폭**: 강성 모드 $\lambda = 50$ 에서 저장된 끝 상태 $\mathbf{x}(T)$ 에 섞인 크기 $\delta \approx 10^{-16}$ 의 `float64` 반올림 오차는 $e^{50T}\delta$ 로 불어난다:
   - $T = 0.25$: 표류 $e^{12.5} \cdot 10^{-16} \approx 2.7 \times 10^{-11}$.
   - $T = 1.00$: 표류 $e^{50} \cdot 10^{-16} \approx 5 \times 10^{5}$(궤적과 그레이디언트가 완전히 파괴됨).
 
 <!--en:97aa55fa-->
-**시스템 모범 사례:** $\sqrt{N}$ 스텝마다 **활성화 체크포인팅**을 곁들인 **이산화 후 최적화**(솔버 역전파)를 쓰십시오. $N = 1000$ 에서 $2\sqrt{N} \approx 63$ 개의 상태만 저장하고 구간들을 시간 *순방향*으로 재계산하므로 어떤 모드도 안정 방향을 거슬러 적분되지 않습니다.
+**시스템 모범 사례**: $\sqrt{N}$ 스텝마다 **활성화 체크포인팅**을 곁들인 **이산화 후 최적화**(솔버 역전파)를 사용한다. $N = 1000$ 에서 $2\sqrt{N} \approx 63$ 개의 상태만 저장하고 구간들을 시간 *순방향*으로 재계산하므로 어떤 모드도 안정 방향을 거슬러 적분되지 않는다.
 
 <!--en:59a580f8-->
 ::: {.slide title="리우빌 방정식: 순간 변수 변환"}
@@ -650,10 +650,10 @@ $T = 2$ 에서 손실 $\mathcal{L} = \frac{1}{2}\|\mathbf{x}(T)\|^2$ 을 갖는 
 [연속 정규화 흐름]{.kicker}
 
 <!--en:f51b625b-->
-짧은 스텝 $h$ 동안 흐름 야코비 행렬 $\mathbf{I} + h\mathbf{J} + o(h)$ 는 $\det(\mathbf{I} + h\mathbf{J}) = 1 + h\operatorname{tr}(\mathbf{J}) + O(h^2)$ 을 만족합니다. $h \to 0$ 을 취하면 **리우빌 대각합 규칙**을 얻습니다:
+짧은 스텝 $h$ 동안 흐름 야코비 행렬 $\mathbf{I} + h\mathbf{J} + o(h)$ 는 $\det(\mathbf{I} + h\mathbf{J}) = 1 + h\operatorname{tr}(\mathbf{J}) + O(h^2)$ 을 만족한다. $h \to 0$ 을 취하면 **리우빌 대각합 규칙**을 얻는다:
 
 <!--en:a28eef25-->
-- **$O(d^3)$ 행렬식 제거:** 일차 대각합만으로 궤적을 따라 로그 밀도를 적분합니다.
+- **$O(d^3)$ 행렬식 제거**: 일차 대각합만으로 궤적을 따라 로그 밀도를 적분한다.
 
 <!--en:e530ae49-->
 ::: {.slide title="부피 수축과 밀도 변화로서의 발산"}
@@ -662,10 +662,10 @@ $T = 2$ 에서 손실 $\mathcal{L} = \frac{1}{2}\|\mathbf{x}(T)\|^2$ 을 갖는 
 [기하학적 직관]{.kicker}
 
 <!--en:fffe81dd-->
-$0$ 부터 $T$ 까지 $-\operatorname{tr}(\mathbf{J})$ 를 적분하면 $O(d^3)$ 층별 로그 행렬식들의 합이 단일 경로 적분으로 대체됩니다:
+$0$ 부터 $T$ 까지 $-\operatorname{tr}(\mathbf{J})$ 를 적분하면 $O(d^3)$ 층별 로그 행렬식들의 합이 단일 경로 적분으로 대체된다:
 
 <!--en:277c5376-->
-- **선형 특수 사례 (야코비 공식):** $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 에서 $\det(e^{\mathbf{A}t}) = e^{t\operatorname{tr}\mathbf{A}}$ 입니다. 수축 나선($\operatorname{tr}\mathbf{A} = -0.5 - 0.5 = -1$)에서는 $t = 1.2$ 일 때 원판 넓이가 $e^{-1.2} \approx 0.30$ 배로 줄어드는 동안 각 궤적을 따르는 밀도는 $e^{+1.2} \approx 3.32$ 배로 높아집니다.
+- **선형 특수 사례(야코비 공식)**: $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 에서 $\det(e^{\mathbf{A}t}) = e^{t\operatorname{tr}\mathbf{A}}$ 이다. 수축 나선($\operatorname{tr}\mathbf{A} = -0.5 - 0.5 = -1$)에서는 $t = 1.2$ 일 때 원판 넓이가 $e^{-1.2} \approx 0.30$ 배가 되는 동안 각 궤적을 따르는 밀도는 $e^{+1.2} \approx 3.32$ 배로 높아진다.
 
 <!--en:c98c53ce-->
 ::: {.slide title="비선형 흐름을 따르는 대각합 적분 검증"}
@@ -674,7 +674,7 @@ $0$ 부터 $T$ 까지 $-\operatorname{tr}(\mathbf{J})$ 를 적분하면 $O(d^3)$
 [수치 검증]{.kicker}
 
 <!--en:3915a277-->
-비선형 8유닛 `tanh` 벡터장 $\mathbf{f}(\mathbf{x}) = \mathbf{W}_2\tanh(\mathbf{W}_1\mathbf{x} + \mathbf{b}_1)$ 에서 발산 $\operatorname{tr}\mathbf{J}(\mathbf{x})$ 는 궤적을 따라 연속적으로 변하지만, RK4 시간 적분은 유한 차분 로그 행렬식 $\log|\det D\Phi_1(\mathbf{x}_0)|$ 과 8자리까지 일치합니다:
+비선형 8유닛 `tanh` 벡터장 $\mathbf{f}(\mathbf{x}) = \mathbf{W}_2\tanh(\mathbf{W}_1\mathbf{x} + \mathbf{b}_1)$ 에서 발산 $\operatorname{tr}\mathbf{J}(\mathbf{x})$ 는 궤적을 따라 연속적으로 변하지만, RK4 시간 적분은 유한 차분 로그 행렬식 $\log|\det D\Phi_1(\mathbf{x}_0)|$ 과 8자리까지 일치한다:
 
 <!--en:178fed37-->
 ::: {.slide title="Hutchinson 대각합 추정량과 FFJORD"}
@@ -683,10 +683,10 @@ $0$ 부터 $T$ 까지 $-\operatorname{tr}(\mathbf{J})$ 를 적분하면 $O(d^3)$
 [확률적 대각합 추정]{.kicker}
 
 <!--en:b3110c1f-->
-$\mathbb{E}[\boldsymbol{\epsilon}\boldsymbol{\epsilon}^\top] = \mathbf{I}$ 인 임의의 등방성 프로브 $\boldsymbol{\epsilon}$ 에 대해 **Hutchinson 추정량**은 역모드 VJP **단 한 번**으로 $\operatorname{tr}(\mathbf{J})$ 를 추정합니다:
+$\mathbb{E}[\boldsymbol{\epsilon}\boldsymbol{\epsilon}^\top] = \mathbf{I}$ 인 임의의 등방성 프로브 $\boldsymbol{\epsilon}$ 에 대해 **Hutchinson 추정량**은 역모드 VJP **단 한 번**으로 $\operatorname{tr}(\mathbf{J})$ 를 추정한다:
 
 <!--en:29a8ec71-->
-- **라데마허($\epsilon_i \in \{\pm 1\}$)가 가우스보다 우월함:** 결정론적으로 $\epsilon_i^2 \equiv 1$ 이므로 라데마허 프로브는 **대각 분산이 0**입니다($2\sum_{i \neq j} S_{ij}^2$ 대 가우스 $2\sum_{i,j} S_{ij}^2$).
+- **라데마허($\epsilon_i \in \{\pm 1\}$)가 가우스보다 우월함**: 결정론적으로 $\epsilon_i^2 \equiv 1$ 이므로 라데마허 프로브는 **대각 분산이 0**이다($2\sum_{i \neq j} S_{ij}^2$ 대 가우스 $2\sum_{i,j} S_{ij}^2$).
 
 <!--en:e45d9dfc-->
 ::: {.slide title="d = 50에서 라데마허 대 가우스 프로브 벤치마킹"}
@@ -695,7 +695,7 @@ $\mathbb{E}[\boldsymbol{\epsilon}\boldsymbol{\epsilon}^\top] = \mathbf{I}$ 인 �
 [추정량 분산]{.kicker}
 
 <!--en:65c12617-->
-$d = 50$ 차원 $\mathbf{f}(\mathbf{x}) = \mathbf{W}_2\tanh(\mathbf{W}_1\mathbf{x} + \mathbf{b}_1) - \mathbf{x}$ 에서 $-\mathbf{x}$ 인력 항은 모든 대각 성분 $J_{ii}$ 에 $-1$ 을 기여합니다($\operatorname{tr}\mathbf{J} \approx -50$). 라데마허 프로브는 결정론적으로 $\boldsymbol{\epsilon}^\top\boldsymbol{\epsilon} = d = 50$ 이므로 가우스 프로브가 겪는 $2\sum_i J_{ii}^2 \approx 100$ 만큼의 대각 분산 손해를 피합니다:
+$d = 50$ 차원 $\mathbf{f}(\mathbf{x}) = \mathbf{W}_2\tanh(\mathbf{W}_1\mathbf{x} + \mathbf{b}_1) - \mathbf{x}$ 에서 $-\mathbf{x}$ 인력 항은 모든 대각 성분 $J_{ii}$ 에 $-1$ 을 기여한다($\operatorname{tr}\mathbf{J} \approx -50$). 라데마허 프로브는 결정론적으로 $\boldsymbol{\epsilon}^\top\boldsymbol{\epsilon} = d = 50$ 이므로 가우스 프로브가 겪는 $2\sum_i J_{ii}^2 \approx 100$ 만큼의 대각 분산 손해를 피한다:
 
 <!--en:ff1dd51c-->
 ::: {.slide title="함정 4: 경로 위의 고정 프로브 대 새 프로브"}
@@ -704,13 +704,13 @@ $d = 50$ 차원 $\mathbf{f}(\mathbf{x}) = \mathbf{W}_2\tanh(\mathbf{W}_1\mathbf{
 [FFJORD 설계 트레이드오프]{.kicker}
 
 <!--en:126e6c22-->
-$N$ 번의 솔버 스텝에 걸쳐 $\int_0^T \boldsymbol{\epsilon}^\top\mathbf{J}(\mathbf{x}(t))\boldsymbol{\epsilon}\,dt$ 를 적분할 때 궤적 전체에서 프로브 $\boldsymbol{\epsilon}$ 하나를 고정해야 할까요, 아니면 매 스텝 새 $\boldsymbol{\epsilon}_n$ 을 뽑아야 할까요?
+$N$ 번의 솔버 스텝에 걸쳐 $\int_0^T \boldsymbol{\epsilon}^\top\mathbf{J}(\mathbf{x}(t))\boldsymbol{\epsilon}\,dt$ 를 적분할 때 궤적 전체에서 프로브 $\boldsymbol{\epsilon}$ 하나를 고정해야 할까, 아니면 매 스텝 새 $\boldsymbol{\epsilon}_n$ 을 뽑아야 할까?
 
 <!--en:94dfc910-->
-- **새 프로브 ($\text{SD} \propto 1/\sqrt{N}$):** 독립적인 스텝 오차들이 평균화되어 줄어들지만($N=10$ 에서 $1.7$ 이던 값이 $N=1000$ 에서 $0.17$ 로), ODE 우변에 백색 잡음을 주입해 적응형 스텝 크기 제어기를 망가뜨립니다.
+- **새 프로브 ($\text{SD} \propto 1/\sqrt{N}$)**: 독립적인 스텝 오차들이 평균화되어 줄어들지만($N=10$ 에서 $1.7$ 이던 값이 $N=1000$ 에서 $0.17$ 로), ODE 우변에 백색 잡음을 주입해 적응형 스텝 크기 제어기를 망가뜨린다.
 
 <!--en:70f3774d-->
-- **고정 프로브 (FFJORD 표준):** $\boldsymbol{\epsilon}$ 을 고정하면 증강 ODE가 결정론적이고 매끄럽게 유지되어 RK45와 수반 역전파를 그대로 쓸 수 있으며, 미니배치 SGD가 표본들과 훈련 반복에 걸쳐 $O(1)$ 프로브 분산을 평균화해 줍니다.
+- **고정 프로브 (FFJORD 표준)**: $\boldsymbol{\epsilon}$ 을 고정하면 증강 ODE가 결정론적이고 매끄럽게 유지되어 RK45와 수반 역전파를 그대로 쓸 수 있으며, 미니배치 SGD가 표본들과 훈련 반복에 걸쳐 $O(1)$ 프로브 분산을 평균화해 준다.
 
 <!--en:30c238e5-->
 ::: {.slide title="가역 잔차 블록 대 연속 흐름"}
@@ -719,17 +719,17 @@ $N$ 번의 솔버 스텝에 걸쳐 $\int_0^T \boldsymbol{\epsilon}^\top\mathbf{J
 [이산 수축 급수]{.kicker}
 
 <!--en:c32ff1ee-->
-$h \to 0$ 연속 극한을 취하는 대신 이산 잔차 스텝 $F(\mathbf{x}) = \mathbf{x} + \mathbf{g}(\mathbf{x})$ 를 유지하면 어떻게 될까요?
+$h \to 0$ 연속 극한을 취하는 대신 이산 잔차 스텝 $F(\mathbf{x}) = \mathbf{x} + \mathbf{g}(\mathbf{x})$ 를 유지하면 어떻게 될까?
 
 <!--en:8a783be6-->
-- **바나흐 수축 가역성 ($c < 1$):** $\mathbf{g}$ 가 립시츠 상수 $c = \|\mathbf{J}_{\mathbf{g}}\|_2 < 1$(스펙트럼 정규화)을 가지면 $\mathbf{x} = \mathbf{y} - \mathbf{g}(\mathbf{x})$ 가 수축 사상이 되어 $F$ 가 전역 전단사 함수가 되며 기하 속도 $c^k$ 의 고정점 반복으로 역함수가 계산됩니다.
+- **바나흐 수축 가역성 ($c < 1$)**: $\mathbf{g}$ 가 립시츠 상수 $c = \|\mathbf{J}_{\mathbf{g}}\|_2 < 1$(스펙트럼 정규화)을 가지면 $\mathbf{x} = \mathbf{y} - \mathbf{g}(\mathbf{x})$ 가 수축 사상이 되어 $F$ 가 전역 전단사 함수가 되며 기하 속도 $c^k$ 의 고정점 반복으로 역함수가 계산된다.
 
 <!--en:f9e34fbb-->
-- **거듭제곱급수 로그 행렬식 (i-ResNet):** $\|\mathbf{J}_{\mathbf{g}}\|_2 \le c < 1$ 일 때 $\mathbf{J}_{\mathbf{g}}$ 의 고윳값들에서 $\log(1 + \lambda_i)$ 를 전개하면 이산 로그 행렬식이 무한 대각합 급수로 표현됩니다:
+- **거듭제곱급수 로그 행렬식(i-ResNet)**: $\|\mathbf{J}_{\mathbf{g}}\|_2 \le c < 1$ 일 때 $\mathbf{J}_{\mathbf{g}}$ 의 고윳값들에서 $\log(1 + \lambda_i)$ 를 전개하면 이산 로그 행렬식이 무한 대각합 급수로 표현된다:
   $$\log\det(\mathbf{I} + \mathbf{J}_{\mathbf{g}}) = \sum_{k=1}^\infty \frac{(-1)^{k+1}}{k}\operatorname{tr}\!\left(\mathbf{J}_{\mathbf{g}}^k\right)$$
 
 <!--en:87249839-->
-- **연속 흐름이 이기는 이유:** 이산 가역 ResNet은 $\|\mathbf{J}_{\mathbf{g}}\|_2 < 1$ 제약을 걸고 급수 절단을 위해 층마다 $K$ 번의 순차적 VJP를 치러야 하지만, 연속 정규화 흐름은 립시츠 상한 없이 **오직 $k = 1$ 선형 대각합 항** $h\operatorname{tr}(\mathbf{J})$ 만 있으면 됩니다.
+- **연속 흐름이 이기는 이유**: 이산 가역 ResNet은 $\|\mathbf{J}_{\mathbf{g}}\|_2 < 1$ 제약을 걸고 급수 절단을 위해 층마다 $K$ 번의 순차적 VJP를 치러야 하지만, 연속 정규화 흐름은 립시츠 상한 없이 **오직 $k = 1$ 선형 대각합 항** $h\operatorname{tr}(\mathbf{J})$ 만 있으면 된다.
 
 <!--en:a0363035-->
 ::: {.slide title="누적 비용 수반 방정식과 운동 에너지 정칙화"}
@@ -738,44 +738,44 @@ $h \to 0$ 연속 극한을 취하는 대신 이산 잔차 스텝 $F(\mathbf{x}) 
 [수반 ODE 확장]{.kicker}
 
 <!--en:54cd0d73-->
-실전에서 연속 정규화 흐름은 곧고 비강성인 궤적을 유도하기 위해 끝점 손실 $\ell_T(\mathbf{x}(T))$ 에 누적 적분 페널티를 더한 $\mathcal{L} = \ell_T(\mathbf{x}(T)) + \int_0^T \ell(\mathbf{x}(t), \boldsymbol{\theta}, t)\,dt$ 를 자주 사용합니다:
+실전에서 연속 정규화 흐름은 곧고 비강성인 궤적을 유도하기 위해 끝점 손실 $\ell_T(\mathbf{x}(T))$ 에 누적 적분 페널티를 더한 $\mathcal{L} = \ell_T(\mathbf{x}(T)) + \int_0^T \ell(\mathbf{x}(t), \boldsymbol{\theta}, t)\,dt$ 를 자주 사용한다:
 
 <!--en:e453a38a-->
-- **연속 소스 항이 추가된 수반 ODE:** 변분 증명을 확장하면 역방향 패스 내내 민감도를 주입하는 연속 소스 항 $-\nabla_{\mathbf{x}}\ell(\mathbf{x}(t), \boldsymbol{\theta}, t)$ 가 붙습니다:
+- **연속 소스 항이 추가된 수반 ODE**: 변분 증명을 확장하면 역방향 패스 내내 민감도를 주입하는 연속 소스 항 $-\nabla_{\mathbf{x}}\ell(\mathbf{x}(t), \boldsymbol{\theta}, t)$ 가 붙는다:
   $$\dot{\mathbf{a}}(t) = -\left(\frac{\partial\mathbf{f}}{\partial\mathbf{x}}\right)^{\!\top}\mathbf{a}(t) - \nabla_{\mathbf{x}}\ell(\mathbf{x}(t), \boldsymbol{\theta}, t), \qquad \mathbf{a}(T) = \nabla\ell_T(\mathbf{x}(T))$$
 
 <!--en:c16d833e-->
-- **운동 에너지 및 야코비 프로베니우스 정칙화 (RNODE):** $\ell(\mathbf{x}, \boldsymbol{\theta}, t) = \|\mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)\|^2 + \lambda\|\mathbf{J}(\mathbf{x}, t)\|_F^2$ 에 페널티를 주면 굽고 강성인 궤적을 막아 적응형 솔버 평가 횟수를 몇 자릿수나 줄여 줍니다.
+- **운동 에너지 및 야코비 프로베니우스 정칙화(RNODE)**: $\ell(\mathbf{x}, \boldsymbol{\theta}, t) = \|\mathbf{f}(\mathbf{x}, \boldsymbol{\theta}, t)\|^2 + \lambda\|\mathbf{J}(\mathbf{x}, t)\|_F^2$ 에 페널티를 주면 굽고 강성인 궤적을 막아 적응형 솔버 평가 횟수를 몇 자릿수나 줄여 준다.
 
 <!--en:2bf2e644-->
 ::: {.slide title="개념 점검: 표현력, 수반 방정식 및 밀도"}
 
 <!--en:26a317d8-->
-[이해도 점검]{.kicker}
+[개념 점검]{.kicker}
 
 <!--en:5301bcce-->
-신경망 ODE와 연속 정규화 흐름에 대한 이해를 점검해 보십시오:
+신경망 ODE와 연속 정규화 흐름에 대한 이해를 점검해 보자:
 
 <!--en:acdd2a93-->
-1. **1차원 흐름 장애물:** 1층 잔차 블록 $x \mapsto x - 3x = -2x$ 는 실수 직선의 방향을 뒤집을 수 있는데, 왜 $\mathbb{R}$ 위의 어떤 립시츠 신경망 ODE $\dot{x} = f(x, t)$ 도 $(-1, 1) \mapsto (2, -2)$ 로 사상할 수 없습니까?
+1. **1차원 흐름 장애물**: 1층 잔차 블록 $x \mapsto x - 3x = -2x$ 는 실수 직선의 방향을 뒤집을 수 있는데, 왜 $\mathbb{R}$ 위의 어떤 립시츠 신경망 ODE $\dot{x} = f(x, t)$ 도 $(-1, 1) \mapsto (2, -2)$ 로 사상할 수 없는가?
 
 <!--en:179fb183-->
-2. **체크포인팅 대 역방향 적분:** $T = 1$ 동안 빠른 감쇠 모드 $\lambda = 50$ 을 가진 계에서 활성화 체크포인팅은 안정하게 유지되는 반면 역방향 상태 재적분은 `float64` 유효숫자 16자리를 모두 잃는 이유는 무엇입니까?
+2. **체크포인팅 대 역방향 적분**: $T = 1$ 동안 빠른 감쇠 모드 $\lambda = 50$ 을 가진 계에서 활성화 체크포인팅은 안정하게 유지되는 반면 역방향 상태 재적분은 `float64` 유효숫자 16자리를 모두 잃는 이유는 무엇인가?
 
 <!--en:dbfb637a-->
-3. **대각합 추정량 선택:** 대각 야코비 행렬 $\mathbf{J} = \mathrm{diag}(c_1, \ldots, c_d)$ 에 대해 단일 **라데마허** Hutchinson 프로브 $\boldsymbol{\epsilon}^\top\mathbf{J}\boldsymbol{\epsilon}$ 의 분산은 얼마입니까?
+3. **대각합 추정량 선택**: 대각 야코비 행렬 $\mathbf{J} = \mathrm{diag}(c_1, \ldots, c_d)$ 에 대해 단일 **라데마허** Hutchinson 프로브 $\boldsymbol{\epsilon}^\top\mathbf{J}\boldsymbol{\epsilon}$ 의 분산은 얼마인가?
 
 <!--en:557b98b6-->
 **정답:**
 
 <!--en:45690742-->
-1. 1차원에서 순서를 뒤집으려면 $-1$ 과 $+1$ 의 연속 궤적이 중간 시각 $s \in (0, T)$ 에서 교차해야 하므로 피카르–린델뢰프 유일성에 위배됩니다. 반면 $hL = 3 > 1$ 인 이산 스텝은 단 한 번의 도약으로 원점을 건너뜁니다.
+1. 1차원에서 순서를 뒤집으려면 $-1$ 과 $+1$ 의 연속 궤적이 중간 시각 $s \in (0, T)$ 에서 교차해야 하므로 피카르–린델뢰프 유일성에 위배된다. 반면 $hL = 3 > 1$ 인 이산 스텝은 단 한 번의 도약으로 원점을 건너뛴다.
 
 <!--en:f71290ac-->
-2. 체크포인팅은 순전파를 따라 상태를 저장하고 짧은 구간들을 시간 **순방향**으로만 재계산하는 반면($e^{-50\Delta t}$ 이 오차를 수축시킴), 역방향 적분에서는 $e^{+50T} \approx 5 \times 10^{21}$ 이 반올림 오차를 폭발시키기 때문입니다.
+2. 체크포인팅은 순전파를 따라 상태를 저장하고 짧은 구간들을 시간 **순방향**으로만 재계산하는 반면($e^{-50\Delta t}$ 이 오차를 수축시킴), 역방향 적분에서는 $e^{+50T} \approx 5 \times 10^{21}$ 이 반올림 오차를 폭발시키기 때문이다.
 
 <!--en:18858dd5-->
-3. **0입니다.** 대각 행렬에서는 모든 $i \ne j$ 에 대해 $S_{ij} = 0$ 이고 $\sum_i \epsilon_i^2 c_i = \sum_i (\pm 1)^2 c_i = \sum_i c_i = \operatorname{tr}(\mathbf{J})$ 이므로 라데마허 프로브 단 하나로도 정확합니다.
+3. **0이다.** 대각 행렬에서는 모든 $i \ne j$ 에 대해 $S_{ij} = 0$ 이고 $\sum_i \epsilon_i^2 c_i = \sum_i (\pm 1)^2 c_i = \sum_i c_i = \operatorname{tr}(\mathbf{J})$ 이므로 라데마허 프로브 단 하나로도 정확하다.
 
 <!--en:e58b2a6d-->
 ::: {.slide title="요약: 신경망 ODE, 수반 기법 및 연속 흐름"}
@@ -799,4 +799,4 @@ $h \to 0$ 연속 극한을 취하는 대신 이산 잔차 스텝 $F(\mathbf{x}) 
 | **순간 로그 밀도** | $\frac{d}{dt}\log p_t(\mathbf{x}(t)) = -\operatorname{tr}\!\left(\frac{\partial\mathbf{f}}{\partial\mathbf{x}}\right) = -\nabla\cdot\mathbf{f}$ | $O(d^3)$ 이산 야코비 행렬식을 대각합의 1차원 경로 적분으로 대체 |
 
 <!--en:f671b1a5-->
-| **Hutchinson 대각합 (FFJORD)** | $\operatorname{tr}(\mathbf{J}) = \mathbb{E}\!\left[\boldsymbol{\epsilon}^\top\mathbf{J}\boldsymbol{\epsilon}\right]$ ($\epsilon_i \in \{\pm 1\}$) | 스텝당 VJP 1회로 불편 추정; 라데마허 프로브는 대각 분산 제거 |
+| **Hutchinson 대각합(FFJORD)** | $\operatorname{tr}(\mathbf{J}) = \mathbb{E}\!\left[\boldsymbol{\epsilon}^\top\mathbf{J}\boldsymbol{\epsilon}\right]$ ($\epsilon_i \in \{\pm 1\}$) | 스텝당 VJP 1회로 불편 추정; 라데마허 프로브는 대각 분산 제거 |

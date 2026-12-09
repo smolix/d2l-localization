@@ -5,3 +5,4 @@ a435fbad: Korean SOV word order reorders inline tokens.
 00d905e4: Korean SOV word order reorders inline tokens.
 5f715f8d: Korean SOV word order reorders inline tokens.
 2c2e8660: Korean SOV word order reorders inline tokens.
+- `1b22bd61`: Strip forbidden non-prose gloss (MAC) from exercise (§3.3 Rule 1).

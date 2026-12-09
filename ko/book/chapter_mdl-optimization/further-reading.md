@@ -14,10 +14,10 @@
 전체 배치 경사 하강법으로 신경망을 훈련하면 놀라운 현상이 벌어집니다. 손실의 첨예도(최대 헤세 고윳값)가 안정성 한계 $2/\eta$ 까지 올라간 뒤 발산하는 대신 그 바로 주위를 맴돕니다 :cite:`Cohen.Kaur.Li.ea.2021`. :numref:`subsec_mdl-edge-of-stability` 의 이차 모델은 첨예도가 $2/\eta$ 를 넘는 순간 왜 최상위 고유모드가 자라나는지 보여 줌으로써 이 거동의 전반부를 설명하지만, 순수 이차 모델은 끝없는 발산을 예측할 뿐 무엇이 첨예도를 다시 끌어내리는지는 설명하지 못합니다. :citet:`Damian.Nichani.Lee.2023` 에서는 테일러 전개에서 최상위 고유벡터 방향의 삼차 항 단 하나만 더 남김으로써 이 수수께끼를 풉니다. 그 방향을 따라 진동이 커지면 이 삼차 결합이 반복해를 첨예도 자체의 그레이디언트 반대 방향으로 밀어냅니다. 그 결과 첨예도가 다시 $2/\eta$ 아래로 내려가 진동이 잦아들고, 이어서 같은 주기가 되풀이됩니다. 삼차 항이 없다면 진동은 그저 제어되지 않은 채 커지기만 할 것입니다.
 
 <!--en:949ee687-->
-### 최적 다항식과 켤레 기울기법
+### 최적 다항식과 켤레 경사법
 
 <!--en:17086891-->
-고윳값이 $[\mu, L]$ 에 놓이고 최소화점이 $\mathbf{0}$ 인 이차함수 $f = \tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 를 최소화한다고 합시다. $k$ 번째 스텝이 그때까지 본 그레이디언트들의 생성 공간 안에 머무는 모든 1차 기법은 $p_k(0) = 1$ 을 만족하는 최대 $k$ 차 다항식 $p_k$ 에 대해 $\mathbf{x}_k = p_k(\mathbf{A})\mathbf{x}_0$ 형태의 반복해를 만듭니다. 이 관점에서 이차함수 위의 빠른 경사 기법을 설계하는 일은 구간 $[\mu, L]$ 전체에서 가능한 한 작아지는 다항식을 고르는 일과 동치입니다. 구간 전체에서 최댓값을 가장 작게 만드는 다항식은 스케일링된 체비쇼프 다항식이며, 그 정점 값은 헤비볼 모멘텀(:numref:`subsec_mdl-momentum-acceleration`)에서 등장했던 바로 그 수축 계수 $\rho = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ 에 대해 $2\rho^k/(1 + \rho^{2k}) \approx 2\rho^k$ 입니다. 차원 $d$ 가 $k$ 에 비해 클 때는 고윳값들이 구간 전체에 퍼질 수 있으므로 이 계열의 어떤 기법도 이 최악 속도를 앞설 수 없습니다. 켤레 기울기법(conjugate gradient method)은 실전에서 그보다도 더 뛰어난 성능을 발휘합니다. $\mu$ 나 $L$ 을 전혀 알 필요 없이 매 스텝 *실제* 행렬 $\mathbf{A}$ 와 시작점 $\mathbf{x}_0$ 에 대해 $f$ 를 최소화하는 다항식을 자동으로 찾아내며, 정확한 산술에서는 최대 $d$ 스텝 안에 종료됩니다. :citet:`Nocedal.Wright.2006`(5장)에서 표준 기법과 선조건화 변형을 모두 유도합니다.
+고윳값이 $[\mu, L]$ 에 놓이고 최소화점이 $\mathbf{0}$ 인 이차함수 $f = \tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 를 최소화한다고 합시다. $k$ 번째 스텝이 그때까지 본 그레이디언트들의 생성 공간 안에 머무는 모든 1차 기법은 $p_k(0) = 1$ 을 만족하는 최대 $k$ 차 다항식 $p_k$ 에 대해 $\mathbf{x}_k = p_k(\mathbf{A})\mathbf{x}_0$ 형태의 반복해를 만듭니다. 이 관점에서 이차함수 위의 빠른 경사 기법을 설계하는 일은 구간 $[\mu, L]$ 전체에서 가능한 한 작아지는 다항식을 고르는 일과 동치입니다. 구간 전체에서 최댓값을 가장 작게 만드는 다항식은 스케일링된 체비쇼프 다항식이며, 그 정점 값은 헤비볼 모멘텀(:numref:`subsec_mdl-momentum-acceleration`)에서 등장했던 바로 그 수축 계수 $\rho = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ 에 대해 $2\rho^k/(1 + \rho^{2k}) \approx 2\rho^k$ 입니다. 차원 $d$ 가 $k$ 에 비해 클 때는 고윳값들이 구간 전체에 퍼질 수 있으므로 이 계열의 어떤 기법도 이 최악 속도를 앞설 수 없습니다. 켤레 경사법(conjugate gradient method)은 실전에서 그보다도 더 뛰어난 성능을 발휘합니다. $\mu$ 나 $L$ 을 전혀 알 필요 없이 매 스텝 *실제* 행렬 $\mathbf{A}$ 와 시작점 $\mathbf{x}_0$ 에 대해 $f$ 를 최소화하는 다항식을 자동으로 찾아내며, 정확한 산술에서는 최대 $d$ 스텝 안에 종료됩니다. :citet:`Nocedal.Wright.2006`(5장)에서 표준 기법과 선조건화 변형을 모두 유도합니다.
 
 <!--en:35b51398-->
 ### 준정부호 계획법으로 검증하는 수렴 속도
@@ -80,7 +80,7 @@ AdaGrad의 계량 관점(:numref:`subsec_mdl-per-coordinate`)에서는 스텝 �
 사영 경사 하강법은 매 반복마다 제약 집합 위로 사영해야 합니다. 상자나 $\ell_2$ 공에서는 사영이 아주 쉽지만, 핵 노름 공(특잇값 합이 주어진 상한 이하인 행렬들의 집합) 위에서는 사영 한 번에 전체 SVD 비용이 듭니다. Frank–Wolfe 기법 :cite:`Frank.Wolfe.1956` 은 그 대신 제약 집합 위에서 목적 함수의 선형 근사를 최소화함으로써 사영을 아예 피합니다. 즉 $\mathbf{s}_k = \operatorname{argmin}_{\mathbf{s} \in C} \nabla f(\mathbf{x}_k)^\top\mathbf{s}$ 를 찾고 스텝 크기 $\gamma_k = 2/(k + 2)$ 로 볼록 결합 $\mathbf{x}_{k+1} = (1 - \gamma_k)\mathbf{x}_k + \gamma_k\mathbf{s}_k$ 을 취합니다. 핵 노름 공 위에서 이 선형 부분문제는 그레이디언트의 최상위 특이 벡터 쌍만 있으면 풀리고, 확률 심플렉스 위에서는 가장 작은 단일 좌표를 찾는 일로 축약됩니다. 지름이 $D$ 인 집합 위에서 이 기법은 $O(LD^2/k)$ 속도로 수렴하며, 덤으로 매 스텝 추가 연산 없이도 양 $\nabla f(\mathbf{x}_k)^\top(\mathbf{x}_k - \mathbf{s}_k)$ 이 $f(\mathbf{x}_k) - f^\star$ 의 상한을 제공해 줍니다 :cite:`Jaggi.2013`.
 
 <!--en:a567f2b2-->
-## 부동 소수점
+## 부동소수점
 
 <!--en:ae19a077-->
 ### 확률적 반올림 오차 분석
@@ -104,7 +104,7 @@ AdaGrad의 계량 관점(:numref:`subsec_mdl-per-coordinate`)에서는 스텝 �
 - [Convex Optimization — Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/): 볼록 집합과 볼록 함수, 쌍대성, 내부점 기법을 다루며 무료 [PDF](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)를 제공합니다(:numref:`sec_mdl-convexity`, :numref:`sec_mdl-constrained-optimization-duality`, :numref:`sec_mdl-lagrangian-duality` 의 표준 참고서).
 
 <!--en:3bf8eea1-->
-- [Numerical Optimization — Nocedal & Wright (2nd ed., Springer)](https://doi.org/10.1007/978-0-387-40065-5): 직선 탐색, 신뢰 영역, 준뉴턴 및 켤레 기울기법, 제약 최적화를 :numref:`sec_mdl-gradient-based-optimization`, :numref:`sec_mdl-curvature-methods`, :numref:`sec_mdl-constrained-optimization-duality` 보다 깊이 있게 다룹니다.
+- [Numerical Optimization — Nocedal & Wright (2nd ed., Springer)](https://doi.org/10.1007/978-0-387-40065-5): 직선 탐색, 신뢰 영역, 준뉴턴법과 켤레 경사법, 제약 최적화를 :numref:`sec_mdl-gradient-based-optimization`, :numref:`sec_mdl-curvature-methods`, :numref:`sec_mdl-constrained-optimization-duality` 보다 깊이 있게 다룹니다.
 
 <!--en:520d06d2-->
 - [Lectures on Convex Optimization — Nesterov (2nd ed., Springer)](https://doi.org/10.1007/978-3-319-91578-4): 복잡도 하한과 가속 1차 기법을 다루며 :numref:`sec_mdl-gradient-based-optimization` 및 :numref:`sec_mdl-convexity` 에서 인용한 일반 증명을 수록하고 있습니다.
@@ -140,7 +140,7 @@ AdaGrad의 계량 관점(:numref:`subsec_mdl-per-coordinate`)에서는 스텝 �
 - [An overview of gradient descent optimization algorithms — Ruder](https://www.ruder.io/optimizing-gradient-descent/): 모멘텀, 네스테로프 가속, AdaGrad, RMSProp, Adam을 나란히 비교합니다(:numref:`sec_mdl-adaptive-stochastic-methods`).
 
 <!--en:8f9c5162-->
-- [What Every Computer Scientist Should Know About Floating-Point Arithmetic — Goldberg](https://doi.org/10.1145/103162.103163): IEEE 부동 소수점 형식, 반올림, 상쇄 오차를 다룹니다(:numref:`sec_mdl-numerical-stability-conditioning`).
+- [What Every Computer Scientist Should Know About Floating-Point Arithmetic — Goldberg](https://doi.org/10.1145/103162.103163): IEEE 부동소수점 형식, 반올림, 상쇄 오차를 다룹니다(:numref:`sec_mdl-numerical-stability-conditioning`).
 
 <!--en:1370a5e9-->
 - [Optimization (Chapter 5), Patterns, Predictions, and Actions — Hardt & Recht](https://mlstory.org/optimization.html): 지도 학습에서의 최적화를 간결하게 설명합니다(:numref:`sec_mdl-gradient-based-optimization`, :numref:`sec_mdl-stochastic-gradient-methods`).

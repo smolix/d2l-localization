@@ -11,3 +11,7 @@ d909aaf0: Korean SOV word order reorders inline tokens.
 5cf54973: Korean SOV word order reorders inline tokens.
 9cf4ce3b: Korean SOV word order reorders inline tokens.
 f3292fb3: Korean SOV word order reorders inline tokens.
+- `f3656b79`: match source parenthetical (2–8 GPUs) & move colon outside bold (§2.4, §3.3)
+- `fe21b2ca`: use wave dash ~ for numeric range 64~512+ & move colon outside bold (§2.2, §2.4)
+- `79d99a8b`: fix CommonMark **`code`**로 right-flanking failure & move colon outside bold (§2.4)
+- `a5c1c392`: strip forbidden slide_text gloss (elastic resumption) & move colon outside bold (§2.4, §3.3)

@@ -16,3 +16,5 @@ b866529e: Korean SOV word order reorders inline tokens.
 7d317e6c: Korean SOV word order reorders inline tokens.
 5729466a: Korean SOV word order reorders inline tokens.
 423d4fee: Korean SOV word order reorders inline tokens.
+- `91ed84dd`: §3.3 동일 파일 내 중복 영문 병기 제거(#147e8a54에서 이미 병기)
+- `41441b5d`: §3.3 슬라이드 본문 내 추가 영문 병기 제거

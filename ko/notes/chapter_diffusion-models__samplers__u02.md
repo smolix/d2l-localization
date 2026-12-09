@@ -31,3 +31,6 @@ fa9977c7: Korean SOV word order reorders inline tokens.
 0f6bc60d: Korean SOV word order reorders inline tokens.
 f9e1a285: Korean SOV word order reorders inline tokens.
 66920238: Korean SOV word order reorders inline tokens.
+- `4c0fab78`: §6 슬라이드 병렬 항목 표기 통일
+- `07fdb450`: §3.3·§6 슬라이드 병렬 항목 표기 통일 및 비산문 병기 오탐 해소
+- `1e410eda`: §3.3 슬라이드 본문 내 추가 영문 병기 제거

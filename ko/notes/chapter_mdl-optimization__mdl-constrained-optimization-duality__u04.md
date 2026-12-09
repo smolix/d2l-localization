@@ -19,3 +19,8 @@ a4b62c49: Korean SOV word order reorders inline tokens.
 1b806048: Korean SOV word order reorders inline tokens.
 66611403: Korean SOV word order reorders inline tokens.
 950ef665: Korean SOV word order reorders inline tokens.
+- `c18103f7`: Deduplicate intra-file English gloss '(lasso)' (§3.3 Rule 2)
+- `a7174e79`: Tighten slide title to <= 20 Hangul syllables (§6.1)
+- `a33a045c`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `ea1bbf69`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `59d4060d`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

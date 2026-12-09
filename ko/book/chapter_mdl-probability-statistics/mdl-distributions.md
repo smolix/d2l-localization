@@ -32,7 +32,7 @@
 ### 베르누이 분포
 
 <!--en:ed5d7b19-->
-가장 단순한 무작위 양은 결과가 두 개뿐입니다. 동전이 앞면이나 뒷면으로 떨어지고, 사용자가 광고를 클릭하거나 무시하며, 분류기가 예제를 맞히거나 틀립니다. $1$ 로 표시하는 결과의 확률 $p$ 라는 숫자 하나면 이 실험을 남김없이 기술할 수 있습니다.
+가장 단순한 무작위 양은 결과가 두 개뿐입니다. 동전이 앞면이나 뒷면으로 떨어지고, 사용자가 광고를 클릭하거나 무시하며, 분류기가 예제를 맞히거나 틀립니다. 레이블 $1$ 로 표시하는 결과의 확률 $p$ 라는 숫자 하나면 이 실험을 남김없이 기술할 수 있습니다.
 
 <!--en:c658080b-->
 *베르누이*(Bernoulli) 확률 변수 $X\sim\mathrm{Bernoulli}(p)$ 는 확률 $p$ 로 값 $1$ 을, 확률 $1-p$ 로 값 $0$ 을 취합니다($0\le p\le1$). 두 경우는 하나의 공식으로 깔끔하게 묶입니다.
@@ -266,7 +266,7 @@ $x$ 가 표준 편차 $\sqrt{npq}$ 정도의 크기이고 $n$ 이 크면 $x/(nq)
 이는 $x$ 가 $1$ 만큼 커질 때의 변화량으로, 아주 작은 상수 $(p-q)/(2npq)$ 차이를 제외하면 $\log P$ 의 스텝과 일치합니다. 이 상수는 공정한 동전에서는 아예 0이 되고, 일반적인 동전에서도 정점 주위 $\sqrt{npq}$ 개 스텝에 걸쳐 기껏해야 $O(1/\sqrt n)$ 만큼만 누적됩니다. 따라서 다음 결론을 얻습니다.
 
 <!--en:5c45b19f-->
-이는 어떤 상수 $C$ 에 대해, $np$ 가 정수인지 여부와 관계없이(13번 던지기에서는 $np=6.5$ 입니다) 평균에서 몇 표준 편차 이내에 놓인 모든 빈도 $k=np+x$ 에서 성립합니다. 양변에 지수를 취하면 정점 근처에서 이항 분포가 평균을 중심으로 하고 표준 편차 $\sqrt{npq}$ 로 폭이 정해지는 종 모양 곡선 $e^{C}e^{-x^2/(2npq)}$ 의 형태를 띤다는 사실을 알 수 있습니다. 고차 나머지항을 비형식적으로 버렸으므로 이는 엄밀한 증명이 아니라 유도 스케치이며, 엄밀한 버전이 중심 극한 정리의 최초 형태인 *드무아브르–라플라스 정리*(de Moivre–Laplace theorem)입니다.
+이는 어떤 상수 $C$ 에 대해, $np$ 가 정수인지 여부와 관계없이(13번 던지기에서는 $np=6.5$ 입니다) 평균에서 몇 표준 편차 이내에 놓인 모든 빈도 $k=np+x$ 에서 성립합니다. 양변에 지수를 취하면 정점 근처에서 이항 분포가 평균을 중심으로 하고 표준 편차 $\sqrt{npq}$ 로 폭이 정해지는 종 모양 곡선 $e^{C}e^{-x^2/(2npq)}$ 의 형태를 띤다는 사실을 알 수 있습니다. 고차 나머지항을 비형식적으로 버렸으므로 이는 엄밀한 증명이 아니라 유도 스케치이며, 엄밀한 버전이 중심 극한 정리의 최초 형태인 *de Moivre–Laplace 정리*입니다.
 
 <!--en:9ec62950-->
 **정규화 상수.** 상수 $C$ 를 정하기 위해 모든 확률의 합이 1이어야 한다는 사실을 이용합니다. 정수 빈도들의 간격이 $1$ 이므로 모든 $k$ 에 대한 종 곡선의 합은 적분 $e^C\int_{-\infty}^\infty e^{-x^2/(2npq)}\,dx$ 로 정밀하게 근사됩니다. 따라서 모든 문제는 $I=\int_{-\infty}^\infty e^{-x^2/2}\,dx$ 를 구하는 일로 귀착됩니다. 언뜻 보기에 $e^{-x^2/2}$ 은 초등 역도함수가 없어서 막막해 보입니다. 고전적인 묘수는 대신 $I^2$ 을 계산하는 것입니다. 평면 위의 이중 적분으로 쓴 뒤 넓이 원소 $dx\,dy=r\,dr\,d\theta$ 와 함께 극좌표 $x=r\cos\theta$, $y=r\sin\theta$ 로 바꾸면 피적분 함수가 초등 함수로 풀립니다.
@@ -308,7 +308,7 @@ $n=1$ 에서는 균등 분포의 평평한 고원이 보이고, $n=2$ 에서는 
 하지만 유한 분산 가정은 결코 뺄 수 없습니다. :numref:`sec_mdl-random_variables` 에서 보았듯 코시 추출들의 평균은 샘플을 아무리 많이 모아도 결코 안정되지 않는 반면, 표준 가우스 변수 $n$ 개의 평균은 $\mathcal N(0,1/n)$ 을 따르며 0 주위로 촘촘히 집중됩니다.
 
 <!--en:1d98deb6-->
-**가우시안 잡음과 제곱 오차.** 회귀 신경망이 $\hat y$ 를 예측하고 관측 레이블을 $y\sim\mathcal N(\hat y,\sigma^2)$ 으로 모델링하면, $y$ 에 부여하는 음의 로그 확률은 $-\log p(y)=(y-\hat y)^2/(2\sigma^2)+\tfrac12\log(2\pi\sigma^2)$ 입니다. 양의 스케일 인자와 덧셈 상수를 제외하면 이는 곧 제곱 손실(제곱 오차 손실)입니다(:numref:`subsec_normal_distribution_and_squared_loss`).
+**가우스 잡음과 제곱 오차.** 회귀 신경망이 $\hat y$ 를 예측하고 관측 레이블을 $y\sim\mathcal N(\hat y,\sigma^2)$ 으로 모델링하면, $y$ 에 부여하는 음의 로그 확률은 $-\log p(y)=(y-\hat y)^2/(2\sigma^2)+\tfrac12\log(2\pi\sigma^2)$ 입니다. 양의 스케일 인자와 덧셈 상수를 제외하면 이는 곧 제곱 손실(제곱 오차 손실)입니다(:numref:`subsec_normal_distribution_and_squared_loss`).
 
 <!--en:6c4a1f43-->
 ### 라플라스 분포
@@ -341,16 +341,16 @@ $n=1$ 에서는 균등 분포의 평평한 고원이 보이고, $n=2$ 에서는 
 두 표본 분산 모두 $2$ 근처에 안착하며, 3 표준 편차 너머의 꼬리 비율은 각각 $0.014$ 와 $0.003$ 부근으로 나옵니다.
 
 <!--en:bfa39425-->
-## 다변량 가우시안 분포
+## 다변량 가우스 분포
 
 <!--en:33e12480-->
-딥러닝에서 무작위 양이 스칼라인 경우는 드뭅니다. 이미지 잡음, 생성 모델의 잠재 표현, 입력 배치 전체에 걸친 예측은 모두 좌표들이 서로 상호작용하는 벡터입니다. 다변량 가우시안 분포는 상관된 벡터 위의 분포 가운데 실무에서 다루는 거의 모든 연산 아래에서 해석적 계산 가능성을 유지하는 유일한 분포입니다. 핵심 예제로 각 분산이 $2$ 이고 공분산이 $1$ 인 좌표 쌍을 살펴봅시다.
+딥러닝에서 무작위 양이 스칼라인 경우는 드뭅니다. 이미지 잡음, 생성 모델의 잠재 표현, 입력 배치 전체에 걸친 예측은 모두 좌표들이 서로 상호작용하는 벡터입니다. 다변량 가우스 분포는 상관된 벡터 위의 분포 가운데 실무에서 다루는 거의 모든 연산 아래에서 해석적 계산 가능성을 유지하는 유일한 분포입니다. 핵심 예제로 각 분산이 $2$ 이고 공분산이 $1$ 인 좌표 쌍을 살펴봅시다.
 
 <!--en:b03c987a-->
 ### 등고선과 고유벡터
 
 <!--en:8bfba234-->
-$\mathbb R^d$ 위의 *다변량 가우시안 분포*(multivariate Gaussian) $\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ 는 평균 벡터 $\boldsymbol\mu$ 와 대칭 양의 정부호 공분산 행렬 $\boldsymbol\Sigma$ 로 매개변수화됩니다. 그 밀도는 다음과 같습니다.
+$\mathbb R^d$ 위의 *다변량 가우스 분포*(multivariate Gaussian) $\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ 는 평균 벡터 $\boldsymbol\mu$ 와 대칭 양의 정부호 공분산 행렬 $\boldsymbol\Sigma$ 로 매개변수화됩니다. 그 밀도는 다음과 같습니다.
 
 <!--en:407dc20e-->
 여기서 $|\boldsymbol\Sigma|$ 는 $\boldsymbol\Sigma$ 의 행렬식을 뜻합니다. $d=1$ 일 때 이 식은 :eqref:`eq_mdl-gaussian_pdf` 의 형태로 줄어듭니다. $\mathbf x$ 가 오직 지수 안의 이차 형식을 통해서만 밀도에 들어가므로, 그 이차 형식이 일정한 등위집합 위에서 밀도는 상수가 됩니다. 이 등고선들은 어떤 기하학적 모양을 가질까요?
@@ -365,10 +365,10 @@ $\mathbb R^d$ 위의 *다변량 가우시안 분포*(multivariate Gaussian) $\ma
 **일반적인 경우.** 스펙트럼 정리에 의해 모든 대칭 행렬은 고유벡터로 이루어진 정규직교 기저를 허용하여 $\mathbf V^\top\mathbf V=\mathbf I$ 인 $\boldsymbol\Sigma=\mathbf V\operatorname{diag}(\gamma_1,\dots,\gamma_d)\mathbf V^\top$ 로 분해되며, 양의 정부호성에 의해 모든 고윳값은 $\gamma_i>0$ 을 만족합니다. 고유좌표 $\mathbf u=\mathbf V^\top(\mathbf x-\boldsymbol\mu)$ 로 넘어가면 이차 형식은 단순한 가중 제곱합으로 바뀝니다.
 
 <!--en:1b62ed1d-->
-이 합이 $r^2$ 과 같아지는 등위집합은 고유벡터 $\mathbf v_i$ 에 정렬되고 반축 길이가 $r\sqrt{\gamma_i}$ 인 타원체입니다. 따라서 임의의 다변량 가우시안 분포의 등고선은 주축이 $\boldsymbol\Sigma$ 의 고유벡터이고 표준 편차 $\sqrt{\gamma_i}$ 에 비례해 늘어난 타원체입니다. 핵심 예제에서는 $45^\circ$ 기울어지고 축 비율이 $\sqrt3:1$ 인 타원이 됩니다(:numref:`fig_mdl-prob-mvn-contours` 왼쪽). $|\boldsymbol\Sigma|=\prod_i\gamma_i$ 이므로 $\mathbf u$ 좌표계에서는 밀도 역시 1차원 가우스 밀도 $d$ 개의 곱으로 쪼개집니다. 즉 고유벡터 방향을 따라 좌표들은 분산 $\gamma_i$ 를 갖는 독립 변수가 됩니다. 특수한 경우인 $\boldsymbol\Sigma=\sigma^2\mathbf I$ 에서는 등고선이 구면이 되고 원래 좌표들이 이미 서로 독립입니다.
+이 합이 $r^2$ 과 같아지는 등위집합은 고유벡터 $\mathbf v_i$ 에 정렬되고 반축 길이가 $r\sqrt{\gamma_i}$ 인 타원체입니다. 따라서 임의의 다변량 가우스 분포의 등고선은 주축이 $\boldsymbol\Sigma$ 의 고유벡터이고 표준 편차 $\sqrt{\gamma_i}$ 에 비례해 늘어난 타원체입니다. 핵심 예제에서는 $45^\circ$ 기울어지고 축 비율이 $\sqrt3:1$ 인 타원이 됩니다(:numref:`fig_mdl-prob-mvn-contours` 왼쪽). $|\boldsymbol\Sigma|=\prod_i\gamma_i$ 이므로 $\mathbf u$ 좌표계에서는 밀도 역시 1차원 가우스 밀도 $d$ 개의 곱으로 쪼개집니다. 즉 고유벡터 방향을 따라 좌표들은 분산 $\gamma_i$ 를 갖는 독립 변수가 됩니다. 특수한 경우인 $\boldsymbol\Sigma=\sigma^2\mathbf I$ 에서는 등고선이 구면이 되고 원래 좌표들이 이미 서로 독립입니다.
 
 <!--en:a32775dc-->
-![행이 $(2, 1)$ 과 $(1, 2)$ 인 공분산 행렬 $\boldsymbol{\Sigma}$ 를 갖는 핵심 이변량 가우시안 예제. (a) 샘플 400개와 지수 안 이차 형식이 각각 $1$, $4$, $9$ 가 되는 세 밀도 등고선. 타원의 축은 $\boldsymbol{\Sigma}$ 의 고유벡터를 따라 놓이고 반축 길이는 $\sqrt{\gamma_1} = \sqrt{3}$, $\sqrt{\gamma_2} = 1$ 에 비례하며, 화살표 $\mathbf{v}_1$ 과 $\mathbf{v}_2$ 는 가운데 등고선에 닿습니다. (b) $x_2 = 2$ 를 관측하면 점선을 따라 밀도가 잘리며 $x_1$ 에 대한 조건부 밀도 $\mathcal{N}(1, \frac{3}{2})$ 이 나옵니다. 모든 단면에 걸쳐 조건부 평균은 직선 $x_1 = x_2/2$ 위에 놓이고 조건부 분산은 $3/2$ 로 일정하게 유지됩니다.](../img/mdl-prob-mvn-contours.svg)
+![행이 $(2, 1)$ 과 $(1, 2)$ 인 공분산 행렬 $\boldsymbol{\Sigma}$ 를 갖는 핵심 이변량 가우스 예제. (a) 샘플 400개와 지수 안 이차 형식이 각각 $1$, $4$, $9$ 가 되는 세 밀도 등고선. 타원의 축은 $\boldsymbol{\Sigma}$ 의 고유벡터를 따라 놓이고 반축 길이는 $\sqrt{\gamma_1} = \sqrt{3}$, $\sqrt{\gamma_2} = 1$ 에 비례하며, 화살표 $\mathbf{v}_1$ 과 $\mathbf{v}_2$ 는 가운데 등고선에 닿습니다. (b) $x_2 = 2$ 를 관측하면 점선을 따라 밀도가 잘리며 $x_1$ 에 대한 조건부 밀도 $\mathcal{N}(1, \frac{3}{2})$ 이 나옵니다. 모든 단면에 걸쳐 조건부 평균은 직선 $x_1 = x_2/2$ 위에 놓이고 조건부 분산은 $3/2$ 로 일정하게 유지됩니다.](../img/mdl-prob-mvn-contours.svg)
 
 <!--en:42d5e5ab-->
 한 가지 주의점은 일찍 짚어 둘 만합니다. 고차원에서는 평균 근처에 종 모양으로 모여 있다는 저차원 직관이 오해를 부를 수 있습니다. $\mathbb R^d$ 의 표준 가우스 벡터는 거의 언제나 $\sqrt d$ 에 가까운 노름을 가지며, 독립인 두 추출은 거의 직교합니다. 두 사실 모두 :numref:`sec_mdl-concentration-generalization` 에서 증명합니다.
@@ -380,7 +380,7 @@ $\mathbb R^d$ 위의 *다변량 가우시안 분포*(multivariate Gaussian) $\ma
 실전에서는 좌표들을 섞거나 부분 공간 위로 사영해 기존 가우스 벡터로부터 새 가우스 벡터를 수시로 만듭니다. 두 연산 모두 선형 변환이며, 가우스 분포가 그토록 편리한 핵심 이유 중 하나가 바로 선형 변환이 가우스성을 보존한다는 점입니다. 샘플링에는 가역 정사각 행렬이면 충분하므로 먼저 그 경우를 증명하고, 직사각 사영 행렬은 다음 소절에서 가우스 벡터의 임의 부분 벡터가 다시 가우스 벡터임을 보인 뒤 바로 도출하겠습니다.
 
 <!--en:6e87cd8e-->
-**명제 (가역 선형 변환).** $\mathbb R^d$ 에서 $\mathbf x\sim\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ 이고, $\mathbf A$ 가 가역 $d\times d$ 행렬이며 $\mathbf b\in\mathbb R^d$ 라고 하자. 그러면 다음이 성립한다.
+**명제 (가역 선형 변환).** $\mathbb R^d$ 에서 $\mathbf x\sim\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ 이고, $\mathbf A$ 가 가역 $d\times d$ 행렬이며 $\mathbf b\in\mathbb R^d$ 라고 합시다. 그러면 다음이 성립합니다.
 
 <!--en:b647e172-->
 **증명.** 기댓값의 선형성에 의해 유한한 이차 모멘트를 갖는 모든 분포에서 제시된 평균과 공분산이 성립합니다. 즉 $\mathbb{E}[(\mathbf A\mathbf x-\mathbf A\boldsymbol\mu)(\mathbf A\mathbf x-\mathbf A\boldsymbol\mu)^\top]$ 은 $\mathbf A\,\mathbb{E}[(\mathbf x-\boldsymbol\mu)(\mathbf x-\boldsymbol\mu)^\top]\,\mathbf A^\top
@@ -415,7 +415,7 @@ $\mathbb R^d$ 위의 *다변량 가우시안 분포*(multivariate Gaussian) $\ma
 가우스 조건화의 핵심 묘수는 기하학적이고도 깔끔합니다. $\mathbf x_1$ 에서 $\mathbf x_2$ 에 기반한 $\mathbf x_1$ 의 선형 예측을 빼는 것입니다. 그러면 남는 잔차는 $\mathbf x_2$ 에 대한 정보를 전혀 담지 않게 됩니다.
 
 <!--en:3d445012-->
-**명제 (잔차와 주변 분포).** $\mathbf B=\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}$ 라 두자. 그러면 잔차 $\mathbf r=\mathbf x_1-\mathbf B\mathbf x_2$ 는 $\mathbf x_2$ 와 독립이며, 두 번째 블록의 주변 분포는 $\mathbf x_2\sim\mathcal N(\boldsymbol\mu_2,\boldsymbol\Sigma_{22})$ 이다.
+**명제 (잔차와 주변 분포).** $\mathbf B=\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}$ 라 둡시다. 그러면 잔차 $\mathbf r=\mathbf x_1-\mathbf B\mathbf x_2$ 는 $\mathbf x_2$ 와 독립이며, 두 번째 블록의 주변 분포는 $\mathbf x_2\sim\mathcal N(\boldsymbol\mu_2,\boldsymbol\Sigma_{22})$ 입니다.
 
 <!--en:ff0701ca-->
 **증명.** $\boldsymbol\Sigma_{22}$ 는 양의 정부호 행렬의 주대각 블록이므로 양의 정부호이고 따라서 가역 행렬입니다. 구성 방식에 의해 잔차는 $\mathbf x_2$ 와 비상관입니다. 즉 $\textrm{Cov}(\mathbf r,\mathbf x_2)=\boldsymbol\Sigma_{12}-\mathbf B\boldsymbol\Sigma_{22}=\mathbf 0$ 입니다. 선형 변환 $\mathbf x\mapsto(\mathbf r,\mathbf x_2)$ 는 행렬식이 $1$ 인 정사각 블록 행렬 $\left(\begin{smallmatrix}\mathbf I&-\mathbf B\\\mathbf 0&\mathbf I\end{smallmatrix}\right)$ 에 대응하므로, 가역 선형 변환 명제에 의해 $(\mathbf r,\mathbf x_2)$ 는 결합 가우스 분포를 따릅니다. 비대각 공분산 블록이 0이므로($\textrm{Cov}(\mathbf r,\mathbf x_2)=\mathbf 0$) 공분산 행렬은 블록 대각 행렬입니다. 따라서 역공분산 행렬 역시 블록 대각 행렬이 되고, 지수 안의 이차 형식은 $\mathbf r$ 만의 함수와 $\mathbf x_2$ 만의 함수의 합으로 깔끔하게 분리되며, 행렬식도 두 블록 행렬식의 곱으로 인수분해됩니다. 결국 결합 밀도가 $\mathbf r$ 의 가우스 밀도와 $\mathbf x_2$ 의 가우스 밀도의 곱으로 인수분해되므로 두 블록은 서로 독립이고, $\mathbf x_2$ 는 평균 $\boldsymbol\mu_2$ 와 공분산 $\boldsymbol\Sigma_{22}$ 를 갖습니다. $\blacksquare$
@@ -424,7 +424,7 @@ $\mathbb R^d$ 위의 *다변량 가우시안 분포*(multivariate Gaussian) $\ma
 증명 전체는 잔차가 $\mathbf x_2$ 와 비상관이 되도록 $\mathbf B$ 를 고른 데서 결정됩니다. 덤으로 둘째 주장은 가우스 벡터의 임의의 주변 부분 벡터 역시 가우스 벡터임을 증명해 줍니다(첫째 블록의 경우 가역 선형 변환인 블록 순서 맞바꾸기를 적용하면 됩니다). 이로써 앞서 미루어 두었던 직사각 선형 변환도 즉시 해결됩니다.
 
 <!--en:03dcaa03-->
-**따름정리 (가로로 넓은 행렬).** $\mathbf A$ 가 완전 행 랭크 $m\le d$ 를 갖는 $m\times d$ 행렬이고 $\mathbf b\in\mathbb R^m$ 이면 $\mathbf A\mathbf x+\mathbf b\sim\mathcal N(\mathbf A\boldsymbol\mu+\mathbf b,\mathbf A\boldsymbol\Sigma\mathbf A^\top)$ 이다. 실제로 $\mathbf A$ 에 $d-m$ 개의 행을 추가해 가역 $d\times d$ 행렬을 만들 수 있는데, 그 행렬에 의한 $\mathbf x$ 의 상은 가우스 벡터이고 $\mathbf A\mathbf x+\mathbf b$ 는 단순히 그 상의 첫 번째 블록이기 때문이다.
+**따름정리 (가로로 넓은 행렬).** $\mathbf A$ 가 완전 행 랭크 $m\le d$ 를 갖는 $m\times d$ 행렬이고 $\mathbf b\in\mathbb R^m$ 이면 $\mathbf A\mathbf x+\mathbf b\sim\mathcal N(\mathbf A\boldsymbol\mu+\mathbf b,\mathbf A\boldsymbol\Sigma\mathbf A^\top)$ 입니다. 실제로 $\mathbf A$ 에 $d-m$ 개의 행을 추가해 가역 $d\times d$ 행렬을 만들 수 있는데, 그 행렬에 의한 $\mathbf x$ 의 상은 가우스 벡터이고 $\mathbf A\mathbf x+\mathbf b$ 는 단순히 그 상의 첫 번째 블록이기 때문입니다.
 
 <!--en:3707674d-->
 이제 $\mathbf x_2$ 에 조건을 거는 일은 식은 죽 먹기입니다. $\mathbf x_1=\mathbf r+\mathbf B\mathbf x_2$ 이고 $\mathbf r$ 이 $\mathbf x_2$ 와 독립이므로, $\mathbf x_2$ 를 고정하는 일은 가우스 변수 $\mathbf r$ 을 알려진 벡터 $\mathbf B\mathbf x_2$ 만큼 평행이동시키는 것에 불과합니다. 잔차의 평균은 $\boldsymbol\mu_1-\mathbf B\boldsymbol\mu_2$ 이고 공분산은 $\boldsymbol\Sigma_{11}-\mathbf B\boldsymbol\Sigma_{21}-\boldsymbol\Sigma_{12}\mathbf B^\top+\mathbf B\boldsymbol\Sigma_{22}\mathbf B^\top$, 즉 $\boldsymbol\Sigma_{11}-\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}\boldsymbol\Sigma_{21}$ 이므로, $\mathbf x_1\mid\mathbf x_2$ 는 다음 매개변수를 갖는 가우스 분포를 따릅니다.
@@ -433,7 +433,7 @@ $\mathbb R^d$ 위의 *다변량 가우시안 분포*(multivariate Gaussian) $\ma
 :eqref:`eq_mdl-mvn_conditional` 에서는 두 가지 특징이 두드러집니다. 조건부 평균은 관측 블록 $\mathbf x_2$ 의 아핀 함수이고, 조건부 공분산은 관측된 값에 전혀 의존하지 않습니다. 핵심 예제에서는 $\mathbf B=\tfrac12$ 이므로 $x_2=2$ 를 관측하면 조건부 평균은 $\tfrac12\cdot2=1$, 조건부 분산은 $2-1\cdot\tfrac12\cdot1=\tfrac32$ 이 됩니다. 따라서 $x_1\mid x_2=2\sim\mathcal N(1,\tfrac32)$ 이며, 이는 :numref:`fig_mdl-prob-mvn-contours` (오른쪽)의 $x_2=2$ 수평 단면과 정확히 일치합니다.
 
 <!--en:9e0349ad-->
-$\mathbf B$ 가 $\mathbf x_2$ 로부터 $\mathbf x_1$ 을 예측하는 선형 회귀 행렬, 즉 빼고 나면 상관관계가 0이 되게 하는 $\mathbf x_2$ 의 배수 행렬이라는 점에 주목합시다. 다변량 가우시안 분포에서 조건부 기댓값은 공분산 행렬에서 곧바로 읽어 낸 선형 회귀 *그 자체*입니다. 한편 선형대수에서 $\boldsymbol\Sigma_{22}$ 의 *슈어 여인자*(Schur complement, :numref:`subsec_mdl-block-matrices`)라 부르는 조건부 공분산은 빼는 항 $\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}\boldsymbol\Sigma_{21}$ 이 양의 준정부호이므로 결코 $\boldsymbol\Sigma_{11}$ 을 넘지 않습니다. $x_2$ 를 관측하면 $x_1$ 에 대한 불확실성이 분산 $2$ 에서 $\tfrac32$ 으로 줄어듭니다. $\mathbf x_2$ 가 미지 함수의 관측값들을 나타내고 $\mathbf x_1$ 이 새로운 테스트 입력에서의 함숫값들을 나타낼 때, 이 공식이 곧 가우스 과정 회귀(:numref:`chap_gp`)가 됩니다.
+$\mathbf B$ 가 $\mathbf x_2$ 로부터 $\mathbf x_1$ 을 예측하는 선형 회귀 행렬, 즉 빼고 나면 상관관계가 0이 되게 하는 $\mathbf x_2$ 의 배수 행렬이라는 점에 주목합시다. 다변량 가우스 분포에서 조건부 기댓값은 공분산 행렬에서 곧바로 읽어 낸 선형 회귀 *그 자체*입니다. 한편 선형대수에서 $\boldsymbol\Sigma_{22}$ 의 *슈어 여인자*(Schur complement, :numref:`subsec_mdl-block-matrices`)라 부르는 조건부 공분산은 빼는 항 $\boldsymbol\Sigma_{12}\boldsymbol\Sigma_{22}^{-1}\boldsymbol\Sigma_{21}$ 이 양의 준정부호이므로 결코 $\boldsymbol\Sigma_{11}$ 을 넘지 않습니다. $x_2$ 를 관측하면 $x_1$ 에 대한 불확실성이 분산 $2$ 에서 $\tfrac32$ 으로 줄어듭니다. $\mathbf x_2$ 가 미지 함수의 관측값들을 나타내고 $\mathbf x_1$ 이 새로운 테스트 입력에서의 함숫값들을 나타낼 때, 이 공식이 곧 가우스 과정 회귀(:numref:`chap_gp`)가 됩니다.
 
 <!--en:84a0008c-->
 꼼꼼한 독자라면 일반적으로 공분산이 0이라고 해서 독립이 되지는 않는다고 반문할지도 모릅니다. 맞는 지적이며, 위 증명은 그보다 더 강한 사실, 즉 $(\mathbf r,\mathbf x_2)$ 가 *결합* 가우스 분포를 따른다는 사실에 기댔습니다. 결합 가우스성이 없으면 결론은 깨집니다. 예를 들어 $Z\sim\mathcal N(0,1)$ 이고 $S$ 가 독립인 공정 무작위 부호라고 합시다. 그러면 $SZ$ 역시 주변 분포는 $\mathcal N(0,1)$ 이고 $\textrm{Cov}(SZ,Z)=\mathbb{E}[S]\,\mathbb{E}[Z^2]=0$ 을 만족하지만, $|SZ|=|Z|$ 이므로 두 변수는 강하게 종속되어 있습니다.
@@ -496,13 +496,13 @@ $\mathbf B$ 가 $\mathbf x_2$ 로부터 $\mathbf x_1$ 을 예측하는 선형 �
 그 밖의 중요한 분포 몇 가지는 이 장의 다른 절과 연습 문제에서 등장합니다. 코시 분포는 :numref:`sec_mdl-random_variables` 에서, 로그 정규 분포는 :numref:`sec_mdl-joint-distributions` 에서, 베타 분포와 디리클레 분포는 :numref:`sec_mdl-exponential-family` 에서 다루며, 음이항 분포, 기하 분포, 스튜던트 $t$ 분포는 :exref:`ex_mdl-distributions-gamma-poisson-mixture`, :exref:`ex_mdl-distributions-memoryless-converse`, :exref:`ex_mdl-distributions-student-t` 에서 다룹니다.
 
 <!--en:a38d50f7-->
-압축된 소수의 분포족만으로도 대부분의 머신러닝 시스템에서 레이블과 잡음을 모델링할 수 있으며, 각 분포의 음의 로그 확률이 곧 표준 훈련 손실이 됩니다. 이 모든 분포는 합, 극한, 대기 시간, 무작위 부호, 상관 벡터를 통해 동전 던지기 하나에서 자라납니다. 바로 그 구성 과정 덕분에 단 몇 줄만으로 각 분포의 평균, 분산, 샘플링 알고리즘을 얻을 수 있습니다. 중심 극한 정리는 유한 분산을 갖는 작고 독립적인 효과들이 더해질 때마다 왜 가우스 분포가 나타나는지를 설명해 줍니다. 마지막으로 다변량 가우시안 분포는 선형 변환과 조건화 아래에서 닫혀 있으며, 한 블록에 대해 다른 블록을 조건화하는 일은 곧바로 선형 회귀로 귀착됩니다.
+압축된 소수의 분포족만으로도 대부분의 머신러닝 시스템에서 레이블과 잡음을 모델링할 수 있으며, 각 분포의 음의 로그 확률이 곧 표준 훈련 손실이 됩니다. 이 모든 분포는 합, 극한, 대기 시간, 무작위 부호, 상관 벡터를 통해 동전 던지기 하나에서 자라납니다. 바로 그 구성 과정 덕분에 단 몇 줄만으로 각 분포의 평균, 분산, 샘플링 알고리즘을 얻을 수 있습니다. 중심 극한 정리는 유한 분산을 갖는 작고 독립적인 효과들이 더해질 때마다 왜 가우스 분포가 나타나는지를 설명해 줍니다. 마지막으로 다변량 가우스 분포는 선형 변환과 조건화 아래에서 닫혀 있으며, 한 블록에 대해 다른 블록을 조건화하는 일은 곧바로 선형 회귀로 귀착됩니다.
 
 <!--en:2294243a-->
 ## 연습 문제
 
 <!--en:8c32e9de-->
-1. **감마–푸아송 혼합.** 푸아송 속도 자체가 확률 변수여서 :eqref:`eq_mdl-gamma_pdf` 의 밀도를 갖는 $\lambda\sim\mathrm{Gamma}(\alpha,\beta)$ 를 따르고, $X\mid\lambda\sim\mathrm{Poisson}(\lambda)$ 라고 합시다.
+1. **감마–푸아송 혼합**. 푸아송 속도 자체가 확률 변수여서 :eqref:`eq_mdl-gamma_pdf` 의 밀도를 갖는 $\lambda\sim\mathrm{Gamma}(\alpha,\beta)$ 를 따르고, $X\mid\lambda\sim\mathrm{Poisson}(\lambda)$ 라고 합시다.
     1. 전체 기댓값의 법칙 $\mathbb{E}[X]=\mathbb{E}\bigl[\mathbb{E}[X\mid\lambda]\bigr]$ 과 전체 분산의 법칙
 
        $$
@@ -510,7 +510,7 @@ $\mathbf B$ 가 $\mathbf x_2$ 로부터 $\mathbf x_1$ 을 예측하는 선형 �
        $$
 
        을 이용해 $\mathbb{E}[X]$ 와 $\textrm{Var}(X)$ 를 구하십시오. 분산을 평균 $m=\alpha/\beta$ 와 형상 $\alpha$ 로 나타내십시오. $\alpha$ 와 $\beta$ 의 어떤 극한에서 푸아송 분포가 다시 나타납니까?
-    1. 감마 정규화 상수를 이용해 $\lambda$ 를 적분해 소거함으로써 $X$ 가 다음 *음이항*(negative binomial) 확률 질량 함수를 가짐을 보이십시오.
+    1. 감마 정규화 상수를 이용해 $\lambda$ 를 적분해 소거함으로써 $X$ 가 다음 *음이항* 확률 질량 함수를 가짐을 보이십시오.
 
        $$P(X=k)=\frac{\Gamma(k+\alpha)}{k!\,\Gamma(\alpha)}\Bigl(\frac{\beta}{1+\beta}\Bigr)^{\alpha}\Bigl(\frac{1}{1+\beta}\Bigr)^{k},\qquad k=0,1,2,\dots,$$
 
@@ -518,21 +518,21 @@ $\mathbf B$ 가 $\mathbf x_2$ 로부터 $\mathbf x_1$ 을 예측하는 선형 �
    :exlabel:`ex_mdl-distributions-gamma-poisson-mixture`
 
 <!--en:d754c2e4-->
-1. **무기억성의 역.** ● 지수 분포는 무기억성을 갖습니다. 이 문제는 그 역을 증명합니다.
+1. **무기억성의 역**. ● 지수 분포는 무기억성을 갖습니다. 이 문제는 그 역을 증명합니다.
     1. $X>0$ 이 연속 확률 변수이고 생존 함수 $G(t)=P(X>t)$ 가 모든 $s,t\ge0$ 에 대해 $G(s+t)=G(s)\,G(t)$ 를 만족한다고 합시다. 어떤 $\lambda>0$ 에 대해 $G(t)=e^{-\lambda t}$ 임을 보이십시오. $G(1)$ 에서 출발해 유리수 $t$ 로 공식을 확장한 뒤 $G$ 가 비증가 함수라는 성질을 이용하십시오. 왜 $G(1)$ 은 $0$ 도 $1$ 도 될 수 없습니까?
     1. $X$ 가 $\{1,2,\dots\}$ 에서 값을 취하고 모든 정수 $s,t\ge0$ 에 대해 $P(X>s+t\mid X>s)=P(X>t)$ 를 만족한다고 합시다. 어떤 $p\in(0,1]$ 에 대해 $X$ 가 $P(X>t)=(1-p)^t$ 인 기하 분포를 따름을 보이십시오.
    :exlabel:`ex_mdl-distributions-memoryless-converse`
 
 <!--en:df3f37e2-->
-1. [extended] **단어 빈도의 몰림 현상.** ●● :citet:`Church.Gale.1995` 에서는 텍스트 내 단어 빈도가 문서들 사이에서 푸아송 모델이 허용하는 것보다 훨씬 크게 변동하며, 음이항 분포 같은 푸아송 혼합 모델이 이를 더 잘 적합한다는 사실을 발견했습니다. *타임머신*(:numref:`sec_text-sequence`) 데이터셋에서 소규모로 이 결과를 재현해 보십시오. `d2l.download(d2l.DATA_URL + 'timemachine.txt')`로 텍스트를 내려받고, `d2l.TimeMachine._preprocess`처럼 영문자만 남긴 뒤 단어 단위로 분리하여, 문서 역할을 할 길이 $L=500$ 단어짜리 연속 청크들로 자르십시오.
+1. [extended] **단어 빈도의 몰림 현상**. ●● :citet:`Church.Gale.1995` 에서는 텍스트 내 단어 빈도가 문서들 사이에서 푸아송 모델이 허용하는 것보다 훨씬 크게 변동하며, 음이항 분포 같은 푸아송 혼합 모델이 이를 더 잘 적합한다는 사실을 발견했습니다. *타임머신*(:numref:`sec_text-sequence`) 데이터셋에서 소규모로 이 결과를 재현해 보십시오. `d2l.download(d2l.DATA_URL + 'timemachine.txt')`로 텍스트를 내려받고, `d2l.TimeMachine._preprocess`처럼 영문자만 남긴 뒤 단어 단위로 분리하여, 문서 역할을 할 길이 $L=500$ 단어짜리 연속 청크들로 자르십시오.
     1. 단어 "the", "and", "of", "time", "traveller", "weena", "morlocks" 각각에 대해 모든 청크에서의 등장 횟수를 세고, 빈도의 표본 평균에 대한 표본 분산의 비를 계산하십시오. 푸아송 모델은 어떤 비율을 예측합니까? 그 예측에서 가장 크게 벗어나는 단어들은 무엇입니까?
     1. 각 단어의 빈도에 푸아송 모델과 음이항 모델(:exref:`ex_mdl-distributions-gamma-poisson-mixture` (b))을 최대 가능도로 적합하고, 최대화된 로그 가능도를 비교하십시오. 음이항 분포는 평균 $m$ 과 형상 $\alpha$ 로 매개변수화하십시오. 최대 가능도 추정값 $m$ 은 표본 평균이므로 $\alpha$ 만 예를 들어 로그 격자 위에서 1차원 탐색하면 됩니다.
-    1. 각 단어에 대해 그 단어를 포함하지 않는 청크의 경험적 비율과 경험적 *적응도*(adaptation) $P(X\ge2\mid X\ge1)$ 을 적합된 두 모델의 예측값과 비교하십시오. 적응도는 무엇을 측정하며, 왜 푸아송 모델은 "traveller" 같은 고유명사에서 이를 과소평가합니까?
+    1. 각 단어에 대해 그 단어를 포함하지 않는 청크의 경험적 비율과 경험적 *적응도* $P(X\ge2\mid X\ge1)$ 을 적합된 두 모델의 예측값과 비교하십시오. 적응도는 무엇을 측정하며, 왜 푸아송 모델은 "traveller" 같은 고유명사에서 이를 과소평가합니까?
     1. 청크 길이 $L\in\{100,250,500,2000\}$ 에 대해 (a)를 반복하십시오. 한 청크 안에서의 단어 발생률이 고정된 형상을 갖는 감마 분포에서 뽑힌 단어당 발생률에 $L$ 을 곱한 값이라고 가정합시다. :exref:`ex_mdl-distributions-gamma-poisson-mixture` (a)를 이용해 평균 대비 분산 비율이 $L$ 에 따라 어떻게 커지는지 예측하고, 측정값과 비교하십시오.
    :exlabel:`ex_mdl-distributions-word-burstiness`
 
 <!--en:b7d74877-->
-1. **감마 스케일 혼합으로서의 스튜던트-$t$ 분포.** ● 정밀도(분산의 역수) 자체가 확률 변수인 가우스 분포는 어떤 가우스 분포보다도 두꺼운 꼬리를 갖습니다. 그 결과가 소표본 평균을 다룰 때 :numref:`sec_mdl-statistics` 에서 사용하는 스튜던트 $t$ 분포입니다. 어떤 $\nu>0$ 에 대해 형상과 속도가 모두 $\nu/2$ 인 :eqref:`eq_mdl-gamma_pdf` 의 밀도를 따르는 $\tau\sim\mathrm{Gamma}(\nu/2,\nu/2)$ 를 두고, $X\mid\tau\sim\mathcal N(\mu,1/\tau)$ 라 합시다.
+1. **감마 스케일 혼합으로서의 스튜던트-$t$ 분포**. ● 정밀도(분산의 역수) 자체가 확률 변수인 가우스 분포는 어떤 가우스 분포보다도 두꺼운 꼬리를 갖습니다. 그 결과가 소표본 평균을 다룰 때 :numref:`sec_mdl-statistics` 에서 사용하는 스튜던트 $t$ 분포입니다. 어떤 $\nu>0$ 에 대해 형상과 속도가 모두 $\nu/2$ 인 :eqref:`eq_mdl-gamma_pdf` 의 밀도를 따르는 $\tau\sim\mathrm{Gamma}(\nu/2,\nu/2)$ 를 두고, $X\mid\tau\sim\mathcal N(\mu,1/\tau)$ 라 합시다.
     1. $\tau$ 를 적분해 소거하여 $X$ 가 자유도 $\nu$ 인 *스튜던트 $t$ 분포* 밀도
 
        $$p(x)=\frac{\Gamma\bigl(\frac{\nu+1}{2}\bigr)}{\sqrt{\pi\nu}\,\Gamma\bigl(\frac{\nu}{2}\bigr)}\Bigl(1+\frac{(x-\mu)^2}{\nu}\Bigr)^{-(\nu+1)/2},$$
@@ -550,7 +550,7 @@ $\mathbf B$ 가 $\mathbf x_2$ 로부터 $\mathbf x_1$ 을 예측하는 선형 �
    :exlabel:`ex_mdl-distributions-student-t`
 
 <!--en:7be2d800-->
-1. **한 공분산 행렬의 두 인자.** ● $\boldsymbol\Sigma=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 이라 합시다.
+1. **한 공분산 행렬의 두 인자**. ● $\boldsymbol\Sigma=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 이라 합시다.
     1. 촐레스키 인자 $\mathbf L$ 을 손으로 계산하고, 본문에서 구한 고유벡터와 고윳값으로부터 고유 인자 $\mathbf M=\mathbf V\operatorname{diag}(\sqrt{\gamma_1},\sqrt{\gamma_2})$ 를 구하십시오. $\mathbf L\mathbf L^\top=\mathbf M\mathbf M^\top=\boldsymbol\Sigma$ 임을 확인하십시오.
     1. $\mathbf M_1\mathbf M_1^\top=\mathbf M_2\mathbf M_2^\top$ 를 만족하는 임의의 두 가역 인자는 직교 행렬 $\mathbf Q$ 에 대해 $\mathbf M_2=\mathbf M_1\mathbf Q$ 를 만족함을 보이십시오(*힌트:* $\mathbf Q=\mathbf M_1^{-1}\mathbf M_2$ 로 두십시오). $\mathbf z\sim\mathcal N(\mathbf 0,\mathbf I)$ 일 때 $\mathbf Q\mathbf z$ 의 분포는 무엇입니까? 이로부터 $\boldsymbol\mu+\mathbf M_1\mathbf z$ 와 $\boldsymbol\mu+\mathbf M_2\mathbf z$ 가 동일한 분포를 가짐을 결론지으십시오.
     1. *백색화.* $\mathbf x\sim\mathcal N(\boldsymbol\mu,\boldsymbol\Sigma)$ 일 때 $\mathbf z=\mathbf L^{-1}(\mathbf x-\boldsymbol\mu)$ 의 공분산이 $\mathbf I$ 임을 보이십시오. $\mathbf L$ 을 구하는 데 약 $d^3/3$ 번의 연산이 드는 반면, $\mathbf L$ 을 알고 나면 단일 $\mathbf x$ 에 대해 $\mathbf z$ 를 구하는 데 왜 약 $d^2$ 번의 연산만 드는지 설명하십시오.
@@ -558,7 +558,7 @@ $\mathbf B$ 가 $\mathbf x_2$ 로부터 $\mathbf x_1$ 을 예측하는 선형 �
    :exlabel:`ex_mdl-distributions-two-factors`
 
 <!--en:a7502904-->
-1. **중첩, 솎아내기, 도착 시각의 순서.** ● 속도가 각각 $\lambda_1$ 과 $\lambda_2$ 인 푸아송 과정을 따르는 두 독립 출처로부터 서버에 요청이 도달합니다.
+1. **중첩, 솎아내기, 도착 시각의 순서**. ● 속도가 각각 $\lambda_1$ 과 $\lambda_2$ 인 푸아송 과정을 따르는 두 독립 출처로부터 서버에 요청이 도달합니다.
     1. 합쳐진 흐름이 속도 $\lambda_1+\lambda_2$ 인 푸아송 과정임을 보이십시오. 슬라이스 분할 그림을 이용하거나, 이항 정리를 이용해 독립인 $\mathrm{Poisson}(\lambda_1)$ 빈도와 $\mathrm{Poisson}(\lambda_2)$ 빈도의 합이 $\mathrm{Poisson}(\lambda_1+\lambda_2)$ 임을 보이십시오.
     1. 속도 $\lambda$ 인 과정의 각 요청이 확률 $q$ 로 독립적으로 로그에 기록됩니다. 요청 건수에 조건을 걸고 푸아송 분포 위에서 이항 분포의 합을 계산하여, 기록된 요청들이 속도 $q\lambda$ 인 푸아송 과정을 이룸을 보이십시오. 분당 $\lambda=4$ 이고 $q=\tfrac14$ 일 때 1분 동안 아무것도 기록되지 않을 확률은 얼마입니까?
     1. 구간 $[0,t]$ 안에 정확히 $n$ 건의 사건이 일어났다는 조건 아래에서, 사건 시각들의 분포가 독립인 $U(0,t)$ 추출 $n$ 개를 크기순으로 정렬한 분포와 같음을 보이십시오. 모든 슬라이스가 사건을 담을 가능성이 똑같다는 슬라이스 분할 그림을 이용하십시오.
@@ -566,7 +566,7 @@ $\mathbf B$ 가 $\mathbf x_2$ 로부터 $\mathbf x_1$ 을 예측하는 선형 �
    :exlabel:`ex_mdl-distributions-poisson-process`
 
 <!--en:d9980e62-->
-1. **다항 분포의 공분산.** ● 다항 분포의 빈도 벡터를 $P(Y_i=k)=p_k$ 인 독립 원-핫 벡터 $n$ 개의 합 $\mathbf x=\sum_{i=1}^n\mathbf e_{Y_i}$ 로 씁시다.
+1. **다항 분포의 공분산**. ● 다항 분포의 빈도 벡터를 $P(Y_i=k)=p_k$ 인 독립 원-핫 벡터 $n$ 개의 합 $\mathbf x=\sum_{i=1}^n\mathbf e_{Y_i}$ 로 씁시다.
     1. $\mathbb{E}[\mathbf e_Y]=\mathbf p$ 이고 $\textrm{Cov}(\mathbf e_Y)=\operatorname{diag}(\mathbf p)-\mathbf p\mathbf p^\top$ 임을 보인 뒤, 이로부터 $\mathbb{E}[\mathbf x]=n\mathbf p$ 와 $\textrm{Cov}(\mathbf x)=n\bigl(\operatorname{diag}(\mathbf p)-\mathbf p\mathbf p^\top\bigr)$ 을 유도하십시오. $j\ne k$ 에 대해 $\textrm{Var}(x_k)=np_k(1-p_k)$ 와 $\textrm{Cov}(x_j,x_k)=-np_jp_k$ 를 읽어 내십시오. 왜 모든 공분산이 음수입니까?
     1. $\textrm{Cov}(\mathbf x)\mathbf 1=\mathbf 0$ 임을 보이고, 이를 제약 조건 $\sum_kx_k=n$ 으로 설명하십시오.
     1. 공정한 주사위를 12번 굴릴 때 $\textrm{Var}(x_k)$, $\textrm{Cov}(x_j,x_k)$, 그리고 두 빈도 사이의 상관계수를 구하십시오.
@@ -586,7 +586,7 @@ $\mathbf B$ 가 $\mathbf x_2$ 로부터 $\mathbf x_1$ 을 예측하는 선형 �
 [토론](https://d2l.discourse.group/t/1099)
 
 <!--en:2f695721-->
-주요 확률 분포: 동전 던지기 하나에서 다변량 가우시안 분포까지<br>**베르누이·이항 · 푸아송·지수 · 범주형·소프트맥스 · 가우스와 중심 극한 정리 · 라플라스 · 다변량 가우시안과 조건화**
+주요 확률 분포: 동전 던지기 하나에서 다변량 가우스 분포까지<br>**베르누이·이항 · 푸아송·지수 · 범주형·소프트맥스 · 가우스와 중심 극한 정리 · 라플라스 · 다변량 가우시안과 조건화**
 
 <!--en:9b8b90e5-->
 ::: {.slide title="모든 훈련 손실은 하나의 확률 분포다"}
@@ -640,7 +640,7 @@ $\mathbf B$ 가 $\mathbf x_2$ 로부터 $\mathbf x_1$ 을 예측하는 선형 �
 - **$X^2 = X$ 를 통한 모멘트**: $\mathbb{E}[X] = p$ 이고 $\mathrm{Var}(X) = \mathbb{E}[X^2] - p^2 = p(1 - p)$ 이다.
 
 <!--en:a3f3d9ce-->
-- **분산 포물선**: $\mathrm{Var}(X) = p(1-p)$ 는 $p \in \{0, 1\}$ 에서 0이 되고 공정한 동전($p = 1/2$)에서 **$1/4 = 0.25$**로 정점을 찍는다($p = 9/13$ 에서는 $0.213$).
+- **분산 포물선**: $\mathrm{Var}(X) = p(1-p)$ 는 $p \in \{0, 1\}$ 에서 0이 되고 공정한 동전($p = 1/2$)에서 **$1/4 = 0.25$ 정점**을 찍는다($p = 9/13$ 에서는 $0.213$).
 
 <!--en:2abed7fc-->
 ::: {.slide title="이항 분포: n번 던지기에서 앞면 세기"}
@@ -847,7 +847,7 @@ $K$ 클래스 분류기나 언어 모델은 베르누이 동전을 $K$ 개 결�
 **제곱 손실이 이상치에 민감한 이유**: $10\sigma$ 이상치에서 가우스 음의 로그 가능도는 벌점 $\frac{1}{2}(10)^2 = 50$ 을 부과하는 반면, 라플라스 음의 로그 가능도는 유계 상수 그레이디언트 $\pm 1/b$ 와 함께 $10\sqrt{2} \approx 14.1$ 만 부과한다.
 
 <!--en:44c3b3bf-->
-::: {.slide title="다변량 가우시안 분포와 고유 타원체"}
+::: {.slide title="다변량 가우스 분포와 고유 타원체"}
 
 <!--en:ecbd6f93-->
 [상관된 확률 벡터의 기하학]{.kicker}
@@ -895,7 +895,7 @@ $K$ 클래스 분류기나 언어 모델은 베르누이 동전을 $K$ 개 결�
 - **핵심 예제 ($x_2 = 2$, $B = 1/2$)**: $x_1 \mid x_2 = 2 \sim \mathcal{N}\!\left(0 + \frac{1}{2}(2),\ 2 - \frac{1^2}{2}\right) = \mathcal{N}\!\left(1,\ \frac{3}{2}\right)$:
 
 <!--en:2af70ca3-->
-::: {.slide title="개념 점검: 푸아송 대기 시간, 중심 극한 정리, 조건화"}
+::: {.slide title="개념 점검: 푸아송 대기 시간, CLT, 조건화"}
 
 <!--en:929b7671-->
 [이해도 점검]{.kicker}
@@ -907,7 +907,7 @@ $K$ 클래스 분류기나 언어 모델은 베르누이 동전을 $K$ 개 결�
 1. **푸아송 빈도 대 지수 대기 시간**: 요청이 분당 $\lambda = 4$ 의 푸아송 속도로 도착한다. 고요한 1분($0$ 건 요청)이 될 확률과, 다음 요청까지 $30$ 초($t = 0.5\text{ min}$) 넘게 기다릴 확률은 각각 얼마인가?
 
 <!--en:77c42351-->
-2. **이변량 가우시안 조건화**: $(X_1, X_2)$ 가 평균 $\mathbf{0}$, 단위 분산 $\Sigma_{11} = \Sigma_{22} = 1$, 상관계수 $\rho \in (-1, 1)$ 인 결합 가우스 분포를 따른다고 하자. 조건부 분포 $X_1 \mid X_2 = x_2$ 는 무엇인가?
+2. **이변량 가우스 조건화**: $(X_1, X_2)$ 가 평균 $\mathbf{0}$, 단위 분산 $\Sigma_{11} = \Sigma_{22} = 1$, 상관계수 $\rho \in (-1, 1)$ 인 결합 가우스 분포를 따른다고 하자. 조건부 분포 $X_1 \mid X_2 = x_2$ 는 무엇인가?
 
 <!--en:cb72c487-->
 3. **결합 가우스성이 중요한 이유**: $Z \sim \mathcal{N}(0, 1)$ 이고 $S \in \{\pm 1\}$ 이 공정한 무작위 부호이면 $Z$ 와 $Y = SZ$ 는 둘 다 주변 분포가 $\mathcal{N}(0, 1)$ 이고 $\mathrm{Cov}(Y, Z) = 0$ 이다. 왜 $Y \mid Z = 2$ 의 분포는 $\mathcal{N}(0, 1)$ 이 아닐까?
@@ -919,7 +919,7 @@ $K$ 클래스 분류기나 언어 모델은 베르누이 동전을 $K$ 개 결�
 1. $P(N(1) = 0) = \mathbf{e^{-4} \approx 0.0183}$ 이다. $t = 0.5\text{ min}$ 넘게 기다리는 사건은 $N(0.5) = 0$ 이므로 확률은 $e^{-4(0.5)} = \mathbf{e^{-2} \approx 0.1353}$ 이다.
 
 <!--en:396a46e8-->
-2. $B = \Sigma_{12}\Sigma_{22}^{-1} = \rho$ 이므로 **$X_1 \mid X_2 = x_2 \sim \mathcal{N}(\rho x_2,\ 1 - \rho^2)$**이다. 조건부 분산 $1 - \rho^2$ 은 관측값 $x_2$ 에 전혀 의존하지 않는다.
+2. $B = \Sigma_{12}\Sigma_{22}^{-1} = \rho$ 이므로 조건부 분포는 **$X_1 \mid X_2 = x_2 \sim \mathcal{N}(\rho x_2,\ 1 - \rho^2)$**. 조건부 분산 $1 - \rho^2$ 은 관측값 $x_2$ 에 전혀 의존하지 않는다.
 
 <!--en:2ab5d2ab-->
 3. $(Y, Z)$ 는 **결합 가우스 분포가 아니다**(모든 질량이 두 직선 $y = \pm z$ 위에 놓인다). $Z = 2$ 가 주어지면 $Y$ 는 각각 확률 $1/2$ 로 $+2$ 또는 $-2$ 만 취할 수 있다.
@@ -937,7 +937,7 @@ $K$ 클래스 분류기나 언어 모델은 베르누이 동전을 $K$ 개 결�
 | **$\mathrm{Bernoulli}(p)$** | $p^x(1-p)^{1-x}$, $x \in \{0,1\}$ | $p$ | $p(1-p)$ | 이진 분류 및 이진 교차 엔트로피 |
 
 <!--en:48830141-->
-| **$\mathrm{Binomial}(n, p)$** | $\binom{n}{k}p^k(1-p)^{n-k}$ | $np$ | $np(1-p)$ | 크기 $n$ 인 테스트 세트의 정답 개수 |
+| **$\mathrm{Binomial}(n, p)$** | $\binom{n}{k}p^k(1-p)^{n-k}$ | $np$ | $np(1-p)$ | 크기 $n$ 인 테스트 세트의 올바른 예측 개수 |
 
 <!--en:336d67b6-->
 | **$\mathrm{Poisson}(\lambda)$** | $\lambda^k e^{-\lambda}/k!$, $k \ge 0$ | $\lambda$ | $\lambda$ | 희귀 사건 도착 빈도 및 빈도 회귀 |

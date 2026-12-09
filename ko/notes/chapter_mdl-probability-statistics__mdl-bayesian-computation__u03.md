@@ -20,3 +20,8 @@ e1137f85: Korean SOV word order reorders inline tokens.
 ff6de8bc: Korean SOV word order reorders inline tokens.
 6652d74c: Korean SOV word order reorders inline tokens.
 e3ada351: Korean SOV word order reorders inline tokens.
+- `7acaadf4`: §1.1 본문 명제 진술을 합니다체로 통일
+- `d23f8352`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `6caf92ff`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `e8f26ee2`: §2.3.B ‘\widehat R[알]’ 뒤 조사 교정
+- `29da28e0`: §2.3.B ‘\widehat R[알]’ 뒤 조사 교정

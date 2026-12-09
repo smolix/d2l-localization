@@ -19,3 +19,12 @@ b6177ede: Korean SOV word order reorders inline tokens.
 d60f9f9b: Korean SOV word order reorders inline tokens.
 b00f11f1: Korean SOV word order reorders inline tokens.
 39568240: Korean SOV word order reorders inline tokens.
+- `2014a401`: §1.1 본문 명제 진술문 합니다체 통일
+- `76b6ed17`: §1.1 본문 보조정리 진술문 합니다체 통일
+- `a0795b87`: §1.1 본문 보조정리 항목 합니다체 통일
+- `e04eeeb6`: §1.1 본문 보조정리 항목 합니다체 통일
+- `35739379`: §1.1 본문 보조정리 항목 합니다체 통일
+- `5f8c4f23`: §1.1 본문 증명 단락 합니다체 통일
+- `37effc34`: §1.1 본문 정리 진술문 합니다체 통일
+- `e32df4d0`: §1.1 본문 증명 단락 합니다체 통일
+- `5720a4f4`: §2.2 슬라이드 제목 내 괄호 약어 앞 공백 제거

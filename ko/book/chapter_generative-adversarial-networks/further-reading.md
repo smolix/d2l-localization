@@ -41,7 +41,7 @@
 ## 고정 불일치 척도 대 학습된 불일치 척도
 
 <!--en:cef17807-->
-크리틱 신경망 없이 고정된 이표본 거리에 맞서 생성자를 직접 훈련할 수 있을까요? 생성 모멘트 매칭 신경망(Generative Moment Matching Networks) :cite:`Li.Swersky.Zemel.2015` 은 고정 커널 MMD(:numref:`sec_gan_objectives`)를 최소화하고, 암묵적 최대 가능도 추정(IMLE) :cite:`Li.Malik.2018` 은 모드 누락을 막기 위해 각 실제 표본을 최근접 생성 샘플에 매칭하며, 슬라이스 Wasserstein 생성자 :cite:`Deshpande.Zhang.Schwing.2018` 는 무작위 사영들에 걸쳐 1차원 최적 수송 거리를 평균 냅니다. 그러나 자연 이미지에서는 고정된 픽셀 공간 커널과 무작위 사영이 지각적 차이를 포착하기 어려워 MMD-GAN :cite:`Li.Chang.Cheng.ea.2017,Binkowski.Sutherland.Arbel.ea.2018` 의 적대적 커널 학습으로 이어졌습니다.
+크리틱 신경망 없이 고정된 이표본 거리에 맞서 생성자를 직접 훈련할 수 있을까요? 생성 모멘트 매칭 신경망(generative moment matching networks) :cite:`Li.Swersky.Zemel.2015` 은 고정 커널 MMD(:numref:`sec_gan_objectives`)를 최소화하고, 암묵적 최대 가능도 추정(IMLE) :cite:`Li.Malik.2018` 은 모드 누락을 막기 위해 각 실제 표본을 최근접 생성 샘플에 매칭하며, 슬라이스 Wasserstein 생성자 :cite:`Deshpande.Zhang.Schwing.2018` 는 무작위 사영들에 걸쳐 1차원 최적 수송 거리를 평균 냅니다. 그러나 자연 이미지에서는 고정된 픽셀 공간 커널과 무작위 사영이 지각적 차이를 포착하기 어려워 MMD-GAN :cite:`Li.Chang.Cheng.ea.2017,Binkowski.Sutherland.Arbel.ea.2018` 의 적대적 커널 학습으로 이어졌습니다.
 
 <!--en:acd8039a-->
 ## 아키텍처, 특성 공간 및 데이터 효율
@@ -74,7 +74,7 @@
 - **토크나이저, 소수 스텝 증류 및 보코더**: 시각 토크나이저(VQGAN, ViTok)에서 적대적 디코더 손실은 픽셀별 PSNR을 내주고 지각적 복원 품질을 높입니다 :cite:`Esser.Rombach.Ommer.2021,Hansen-Estruch.Yan.Chung.ea.2025,Hansen-Estruch.Chen.Ramanujan.ea.2026`. 확산 증류에서는 LADD :cite:`Sauer.Boesel.Dockhorn.ea.2024`(FLUX.1-schnell에서 사용됨, :citet:`BlackForestLabs.2024` 참조)와 SDXL-Lightning :cite:`Lin.Wang.Yang.2024` 이 잠재 공간이나 패치 공간에 직접 판별자를 적용하는 한편, MeanFlow :cite:`Geng.Deng.Bai.ea.2025` 와 연속 시간 일관성 모델 :cite:`Lu.Song.2025` 은 크리틱 없는 소수 스텝 회귀 목적 함수를 탐구합니다. 음성 합성에서는 RAF :cite:`Lee.Choi.2026` 가 :numref:`sec_gan_relativistic` 의 상대론적 페어링 목적 함수로 BigVGAN :cite:`Lee.Ping.Ginsburg.ea.2023` 을 개선합니다.
 
 <!--en:d598dcf4-->
-- **암묵적 크리틱으로서의 가능도 모델(DDO)**: 직접 판별 최적화(Direct Discriminative Optimization) :cite:`Zheng.Chen.Chen.ea.2025` 는 크리틱 자체를 로그 가능도비 $D_\theta(x) = \beta \log(q_\theta(x) / q_{\textrm{ref}}(x))$ 로 매개변수화하여 별도의 판별자 신경망 없이 동결 기준 복사본 $q_{\textrm{ref}}$ 대비 가능도 모델이나 확산 모델 $q_\theta$ 를 미세 조정합니다(:exref:`ex_adversarial-losses-ddo-plays-log-loss` 참조).
+- **암묵적 크리틱으로서의 가능도 모델(DDO)**: 직접 판별 최적화(direct discriminative optimization) :cite:`Zheng.Chen.Chen.ea.2025` 는 크리틱 자체를 로그 가능도비 $D_\theta(x) = \beta \log(q_\theta(x) / q_{\textrm{ref}}(x))$ 로 매개변수화하여 별도의 판별자 신경망 없이 동결 기준 복사본 $q_{\textrm{ref}}$ 대비 가능도 모델이나 확산 모델 $q_\theta$ 를 미세 조정합니다(:exref:`ex_adversarial-losses-ddo-plays-log-loss` 참조).
 
 <!--en:78ea4de4-->
 [토론](https://d2l.discourse.group/t/36874)

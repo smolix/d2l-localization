@@ -2,7 +2,7 @@
 # 벡터, 각도, 사영
 
 <!--en:5bc50d68-->
-기초 편의 장들에서는 모든 입력을 벡터로 표현했습니다. 이미지는 픽셀 값들의 목록이 되었고, 단어는 임베딩이 되었습니다. 본질적으로 머신러닝 모델은 이러한 벡터들에 세 가지 기하학적 연산을 수행합니다. 두 임베딩이 유사한지 측정할 때처럼 벡터들을 *비교*하고, 목표값 집합에 가장 잘 들어맞는 특성들의 조합을 찾을 때처럼 *적합*(fit)하며, 분류기가 입력이 경계의 어느 쪽에 놓이는지 판단할 때처럼 *분리*합니다. 2차원 평면에서 이 세 연산은 각각 길이, 각도, 그림자라는 친숙한 그림으로 나타납니다. 하지만 실제 입력은 아무도 그림으로 그릴 수 없는 수백, 수천 차원의 공간에 놓여 있습니다. 과연 그러한 기하학적 직관이 고차원에서도 여전히 의미를 가질까요?
+기초편의 장들에서는 모든 입력을 벡터로 표현했습니다. 이미지는 픽셀 값들의 목록이 되었고, 단어는 임베딩이 되었습니다. 본질적으로 머신러닝 모델은 이러한 벡터들에 세 가지 기하학적 연산을 수행합니다. 두 임베딩이 유사한지 측정할 때처럼 벡터들을 *비교*하고, 타깃값 집합에 가장 잘 들어맞는 특성들의 조합을 찾을 때처럼 *적합*(fit)하며, 분류기가 입력이 경계의 어느 쪽에 놓이는지 판단할 때처럼 *분리*합니다. 2차원 평면에서 이 세 연산은 각각 길이, 각도, 그림자라는 친숙한 그림으로 나타납니다. 하지만 실제 입력은 아무도 그림으로 그릴 수 없는 수백, 수천 차원의 공간에 놓여 있습니다. 과연 그러한 기하학적 직관이 고차원에서도 여전히 의미를 가질까요?
 
 <!--en:7ee4d288-->
 티셔츠와 바지를 구분하는 문제가 구체적인 시험대가 됩니다. $28 \times 28$ 크기의 각 Fashion-MNIST 이미지(:numref:`sec_fashion_mnist`)는 $784$ 개의 픽셀 밝기 목록이므로 $\mathbb{R}^{784}$ 공간의 한 점입니다. 상상할 수 있는 가장 단순한 규칙을 생각해 봅시다. 평균 티셔츠 이미지와 평균 바지 이미지를 계산한 뒤, 새로운 이미지가 들어오면 두 평균 중 더 가까운 쪽으로 분류하는 것입니다. 평면에서는 '더 가깝다'는 것을 눈으로 확인할 수 있지만, $\mathbb{R}^{784}$ 에서는 이미지당 단 한 번의 점곱으로 판별하는 계산이 됩니다. 이 두 클래스의 테스트 이미지 $2{,}000$ 장에 대해 이 규칙은 약 $92\%$ 의 정확도를 달성합니다. 이토록 단순한 규칙이 잘 작동한다는 사실은 두 점 구름이 서로 멀찍이 떨어져 있으며, 눈으로 볼 수 없는 공간에서도 거리 같은 기하학적 개념이 여전히 유효함을 보여 줍니다.
@@ -29,7 +29,7 @@
 방향 관점을 취하면 벡터 덧셈이 즉각적으로 이해됩니다. :numref:`fig_mdl-la-vector-add` 에서 보듯 첫 번째 화살표를 따라간 뒤, 그 끝점에서 두 번째 화살표를 이어 따라가면 됩니다.
 
 <!--en:32984767-->
-![꼬리에서 머리로 이어 그린 벡터 덧셈: 첫 번째 화살표를 따라간 다음, 그 화살표가 끝나는 지점에서 두 번째 화살표를 따라간다.](../img/mdl-la-vector-add.svg)
+![꼬리에서 머리로 이어 그린 벡터 덧셈: 첫 번째 화살표를 따라간 다음, 그 화살표가 끝나는 지점에서 두 번째 화살표를 따라갑니다.](../img/mdl-la-vector-add.svg)
 
 <!--en:5e069ed1-->
 뺄셈도 같은 원리로 작동합니다. $\mathbf{u} = \mathbf{v} + (\mathbf{u}-\mathbf{v})$ 이므로, 차벡터 $\mathbf{u}-\mathbf{v}$ 는 점 $\mathbf{v}$ 에서 점 $\mathbf{u}$ 로 이동시키는 변위 화살표에 해당합니다.
@@ -53,10 +53,10 @@
 이 패턴은 모든 차원에서 그대로 성립합니다.
 
 <!--en:f11f6e46-->
-**명제 (정사영).** *$\mathbf{w} \neq \mathbf{0}$ 이라 하자. $\mathbf{v}$ 에 가장 가까운 $\mathbf{w}$ 의 스칼라배는 다음과 같으며,*
+**명제 (정사영).** *$\mathbf{w} \neq \mathbf{0}$ 이라 합시다. $\mathbf{v}$ 에 가장 가까운 $\mathbf{w}$ 의 스칼라배는 다음과 같으며,*
 
 <!--en:b4cb8a0e-->
-*이때 잔차 $\mathbf{r} = \mathbf{v} - \operatorname{proj}_{\mathbf{w}}\mathbf{v}$ 는 $\mathbf{r}\cdot\mathbf{w} = 0$ 을 만족한다.*
+*이때 잔차 $\mathbf{r} = \mathbf{v} - \operatorname{proj}_{\mathbf{w}}\mathbf{v}$ 는 $\mathbf{r}\cdot\mathbf{w} = 0$ 을 만족합니다.*
 
 <!--en:7392742b-->
 **증명.** 제곱 오차를 $t$ 의 함수로 놓고 최소화합니다. $\mathbf{v} - t\mathbf{w}$ 와 자기 자신의 점곱을 전개하면 $t$ 에 대한 이차식이 얻어집니다.
@@ -80,7 +80,7 @@
 예제에서는 $5/\sqrt{5} = \sqrt{5}$ 가 되어 $(2, 1)$ 의 길이와 일치합니다. 이 부호 있는 길이는 이 절 마지막에서 점에서 초평면까지의 부호 있는 거리로 다시 등장합니다. :numref:`fig_mdl-la-projection` 에서 이 전체 기하학을 한눈에 보여 줍니다.
 
 <!--en:68c6ab69-->
-![(a) $\mathbf{w}=(2, 1)$ 위로의 $\mathbf{v}=(1, 3)$ 의 사영(그림자)은 $(2, 1)$ 이며, 잔차 $(-1, 2)$ 는 $\mathbf{w}$ 와 직각으로 만나므로 $\|\mathbf{v}\|^2 = 10 = 5 + 5$ 가 성립한다. (b) 코시–슈바르츠 등호 성립 조건: $\mathbf{v}$ 가 $\mathbf{w}$ 와 공선(collinear) 관계에 있어 잔차가 0이 된다.](../img/mdl-la-projection.svg)
+![(a) $\mathbf{w}=(2, 1)$ 위로의 $\mathbf{v}=(1, 3)$ 의 사영(그림자)은 $(2, 1)$ 이며, 잔차 $(-1, 2)$ 는 $\mathbf{w}$ 와 직각으로 만나므로 $\|\mathbf{v}\|^2 = 10 = 5 + 5$ 가 성립합니다. (b) 코시–슈바르츠 등호 성립 조건: $\mathbf{v}$ 가 $\mathbf{w}$ 와 공선 관계에 있어 잔차가 0이 됩니다.](../img/mdl-la-projection.svg)
 
 <!--en:5157fe18-->
 ### 코시–슈바르츠 부등식과 각도
@@ -92,7 +92,7 @@ $784$ 차원 공간에는 각도기가 없습니다. 그렇다면 '두 이미지
 **명제 (코시–슈바르츠 부등식).** *모든 벡터 $\mathbf{v}, \mathbf{w}$ 에 대해 다음이 성립하며,*
 
 <!--en:c2873e0f-->
-*등호는 $\mathbf{v}$ 와 $\mathbf{w}$ 가 공선 관계(한 벡터가 다른 벡터의 스칼라배)일 때, 그리고 그때에만 성립한다.*
+*등호는 $\mathbf{v}$ 와 $\mathbf{w}$ 가 공선 관계(한 벡터가 다른 벡터의 스칼라배)일 때, 그리고 그때에만 성립합니다.*
 
 <!--en:9c1f295e-->
 **증명.** $\mathbf{w} = \mathbf{0}$ 이면 양변이 모두 0이 되고 두 벡터는 공선 관계입니다. 그렇지 않다면 $\mathbf{v}$ 를 $\mathbf{w}$ 위로의 사영과 그에 직교하는 잔차 $\mathbf{r}$ 로 분해합시다. 피타고라스 정리(:eqref:`eq_mdl-pythagoras`)에 의해 다음이 성립합니다.
@@ -122,7 +122,7 @@ $\arccos$ 는 $[-1, 1]$ 구간에서만 정의되므로 이 공식이 의미를 
 :eqref:`eq_mdl-angle_formula` 의 공식을 프로그램 코드로 옮기는 데는 단 두 줄이면 충분하지만, 눈여겨볼 만한 실용적 안전장치가 하나 있습니다. 예제 쌍과 더불어 의도적으로 까다롭게 만든 공선 벡터 쌍 $\mathbf{v} = (10^8 + 1, 3, 7)$ 및 $3\mathbf{v}$(참 코사인 값은 $1$, 참 각도는 $0$)에 적용해 봅시다. 공선 쌍에 대해서는 원래 코사인 값에서 $1$ 을 뺀 값과 클리핑하지 않은 `arccos` 결과도 함께 출력합니다.
 
 <!--en:3f9251d9-->
-첫 번째 숫자는 $0.785 = \pi/4$ 로 예제 쌍의 $45^\circ$ 각도와 일치합니다. 나머지 세 값은 왜 `np.clip`이 필수적인지 보여 줍니다. 정확한 산술에서는 코시–슈바르츠 부등식이 비율을 $[-1, 1]$ 안에 가두어 둡니다. 그러나 부동 소수점 산술에서는 반올림 오차로 인해 마지막 유효 숫자 한 단위만큼 경계를 살짝 넘어설 수 있습니다. 여기서 공선 쌍은 $1 + 2.2 \times 10^{-16}$ 을 만들어 `np.arccos`가 `nan`을 반환하게 만듭니다. $[-1, 1]$ 로 클리핑하면 올바른 답인 $0$ 이 복원됩니다.
+첫 번째 숫자는 $0.785 = \pi/4$ 로 예제 쌍의 $45^\circ$ 각도와 일치합니다. 나머지 세 값은 왜 `np.clip`이 필수적인지 보여 줍니다. 정확한 산술에서는 코시–슈바르츠 부등식이 비율을 $[-1, 1]$ 안에 가두어 둡니다. 그러나 부동소수점 산술에서는 반올림 오차로 인해 마지막 유효 숫자 한 단위만큼 경계를 살짝 넘어설 수 있습니다. 여기서 공선 쌍은 $1 + 2.2 \times 10^{-16}$ 을 만들어 `np.arccos`가 `nan`을 반환하게 만듭니다. $[-1, 1]$ 로 클리핑하면 올바른 답인 $0$ 이 복원됩니다.
 
 <!--en:7e89e81d-->
 코시–슈바르츠 부등식은 또한 합의 길이가 길이들의 합을 결코 넘지 않음을 보여 줍니다. $\|\mathbf{v} + \mathbf{w}\|^2$ 을 전개하고 교차항 $2\,\mathbf{v}\cdot\mathbf{w}$ 를 :eqref:`eq_mdl-cauchy-schwarz` 에 의해 $2\,\|\mathbf{v}\|\|\mathbf{w}\|$ 로 상한 지으면, :numref:`sec_linear-algebra` 에서와 마찬가지로 *삼각 부등식* $\|\mathbf{v} + \mathbf{w}\| \le \|\mathbf{v}\| + \|\mathbf{w}\|$ 를 얻습니다.
@@ -143,7 +143,7 @@ $\arccos$ 는 $[-1, 1]$ 구간에서만 정의되므로 이 공식이 의미를 
 $\mathbb{R}^2$ 에서(:numref:`fig_mdl-la-span`) 영벡터가 아닌 단일 벡터의 생성 공간은 원점을 지나 그 방향을 따르는 직선이며, 원점을 지나는 한 직선 위에 함께 놓이지 않는 두 벡터의 생성 공간은 평면 전체입니다. 직선 적합 문제에서 모든 후보 적합 벡터의 집합은 $\operatorname{span}(\mathbf{1}, \mathbf{t})$ 입니다.
 
 <!--en:e12cb16d-->
-![왼쪽: 영벡터가 아닌 단일 벡터 $\mathbf{v}$ 의 생성 공간은 모든 스칼라배의 집합으로, 원점을 지나는 직선이자 1차원 부분 공간을 이룬다. 오른쪽: 원점을 지나는 같은 직선 위에 있지 않은 두 벡터는 평면 전체를 생성하며, 점선 평행사변형은 $\mathbf{x}$ 를 $2\mathbf{u} + \mathbf{w}$ 로 분해한다. $\mathbf{u}$ 와 $\mathbf{w}$ 가 선형 독립이므로 좌표는 유일하다.](../img/mdl-la-span.svg)
+![왼쪽: 영벡터가 아닌 단일 벡터 $\mathbf{v}$ 의 생성 공간은 모든 스칼라배의 집합으로, 원점을 지나는 직선이자 1차원 부분 공간을 이룹니다. 오른쪽: 원점을 지나는 같은 직선 위에 있지 않은 두 벡터는 평면 전체를 생성하며, 점선 평행사변형은 $\mathbf{x}$ 를 $2\mathbf{u} + \mathbf{w}$ 로 분해합니다. $\mathbf{u}$ 와 $\mathbf{w}$ 가 선형 독립이므로 좌표는 유일합니다.](../img/mdl-la-span.svg)
 
 <!--en:b5eefee7-->
 생성 공간은 언제나 덧셈과 스칼라 곱셈에 대해 닫혀 있습니다. 두 선형 결합을 더하거나 실수를 곱해도 여전히 또 다른 선형 결합이 되기 때문입니다. 이 두 닫힘 성질을 만족하는 공집합이 아닌 벡터 집합을 *부분 공간*(subspace)이라 부릅니다. 모든 부분 공간은 반드시 영벡터 $\mathbf{0}$ 을 포함해야 하므로(임의의 원소에 $0$ 을 곱하면 됨), 원점을 비껴가는 직선이나 평면은 부분 공간이 아닙니다. $\mathbb{R}^2$ 의 부분 공간은 원점 하나뿐인 집합, 원점을 지나는 직선들, 그리고 $\mathbb{R}^2$ 자신뿐이며, $\mathbb{R}^3$ 에서는 원점을 지나는 평면들이 목록에 추가됩니다.
@@ -170,13 +170,13 @@ $\mathbb{R}^2$ 에서(:numref:`fig_mdl-la-span`) 영벡터가 아닌 단일 벡�
 두 번째 식에서 첫 번째 식을 빼면 $2D = -6$ 이 되어 $D = -3$, $C = 5$ 를 얻습니다. 최적 적합 직선은 $5 - 3t$ 입니다. $t = 0, 1, 2$ 에서의 예측값은 $(5, 2, -1)$ 이고 잔차는 $\mathbf{r} = \mathbf{y} - (5, 2, -1) = (1, -2, 1)$ 입니다. 두 직교성 조건 $\mathbf{r}\cdot\mathbf{1} = 1 - 2 + 1 = 0$ 과 $\mathbf{r}\cdot\mathbf{t} = 0 - 2 + 2 = 0$ 이 모두 성립하며, 피타고라스 정리 역시 $\mathbf{y}$ 의 제곱 길이를 $36 = 30 + 6$ 으로 깔끔하게 분해합니다. 비교를 위해 $\mathbf{y}$ 를 $\mathbf{1}$ 하나에만 사영하면 상수 적합 $\mathbf{y}\cdot\mathbf{1}/\mathbf{1}\cdot\mathbf{1} = 2$(표본 평균)를 얻는데, 그 잔차 $(4, -2, -2)$ 의 제곱 길이는 $24$ 입니다. $\mathbf{t}$ 방향의 기울기를 허용함으로써 제곱 오차가 $24$ 에서 $6$ 으로 줄어든 것입니다. :numref:`fig_mdl-la-least-squares` 에서 $\mathbb{R}^3$ 안의 이 사영을 보여 줍니다.
 
 <!--en:5881c1fd-->
-![사영으로서의 최소제곱법: 측정값 $\mathbf{y}=(6, 0, 0)$ 은 후보 직선들의 평면 $C\mathbf{1}+D\mathbf{t}$ 밖에 놓여 있으며, 평면에서 가장 가까운 점은 $(5, 2, -1)$(직선 $5-3t$)이고 잔차 $(1, -2, 1)$ 은 $\mathbf{1}$ 과 $\mathbf{t}$ 모두에 수직이다.](../img/mdl-la-least-squares.svg)
+![사영으로서의 최소제곱법: 측정값 $\mathbf{y}=(6, 0, 0)$ 은 후보 직선들의 평면 $C\mathbf{1}+D\mathbf{t}$ 밖에 놓여 있으며, 평면에서 가장 가까운 점은 $(5, 2, -1)$(직선 $5-3t$)이고 잔차 $(1, -2, 1)$ 은 $\mathbf{1}$ 과 $\mathbf{t}$ 모두에 수직입니다.](../img/mdl-la-least-squares.svg)
 
 <!--en:806b6db2-->
 일반적인 결과를 깔끔하게 서술하고 증명하려면 벡터들이 서로 직교하고 단위 길이를 갖는 기저를 택하는 것이 유리합니다. 부분 공간 $S \subseteq \mathbb{R}^n$ 의 기저 $\mathbf{q}_1, \ldots, \mathbf{q}_k$ 가 모든 벡터에 대해 $\|\mathbf{q}_i\| = 1$ 이고 서로 다른 벡터끼리 $\mathbf{q}_i\cdot\mathbf{q}_j = 0$ 을 만족할 때 *정규직교*(orthonormal) 기저라고 합니다. 유한한 생성 벡터 목록이라면 언제나 이러한 기저를 가지며, :numref:`subsec_mdl-gram-schmidt` 에서 직선 위로의 사영만을 이용해 직접 구성해 보일 것입니다. 이 기저 벡터들을 $n \times k$ 행렬 $\mathbf{Q}$ 의 열로 배치하면 $\mathbf{Q}^\top\mathbf{Q}$ 의 $(i, j)$ 원소가 $\mathbf{q}_i\cdot\mathbf{q}_j$ 이므로 정규직교성은 $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_k$ 라는 간결한 식으로 표현됩니다. 이 장 전체에서 문자 $\mathbf{Q}$ 는 정규직교 열을 갖는 행렬을 나타내는 데 사용합니다. 다음 명제는 이 장의 나머지 부분에서 가장 자주 활용하는 핵심 정리입니다.
 
 <!--en:1065ae07-->
-**명제 (부분 공간 위로의 사영).** *행렬 $\mathbf{Q}$ 가 $S$ 를 생성하는 정규직교 열들을 갖고 $\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$ 이라 하자. 그러면 모든 $\mathbf{x} \in \mathbb{R}^n$ 에 대해 다음이 성립한다:* (i) *$\mathbf{P}\mathbf{x} \in S$ 이며, 잔차 $\mathbf{x} - \mathbf{P}\mathbf{x}$ 는 $S$ 의 모든 벡터와 직교한다;* (ii) *$\mathbf{P}\mathbf{x}$ 는 $S$ 에서 $\mathbf{x}$ 에 가장 가까운 유일한 점이다;* (iii) *$\mathbf{P}^2 = \mathbf{P}$ 이고 $\mathbf{P}^\top = \mathbf{P}$ 이다.*
+**명제 (부분 공간 위로의 사영).** *행렬 $\mathbf{Q}$ 가 $S$ 를 생성하는 정규직교 열들을 갖고 $\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$ 이라 합시다. 그러면 모든 $\mathbf{x} \in \mathbb{R}^n$ 에 대해 다음이 성립합니다:* (i) *$\mathbf{P}\mathbf{x} \in S$ 이며, 잔차 $\mathbf{x} - \mathbf{P}\mathbf{x}$ 는 $S$ 의 모든 벡터와 직교합니다;* (ii) *$\mathbf{P}\mathbf{x}$ 는 $S$ 에서 $\mathbf{x}$ 에 가장 가까운 유일한 점입니다;* (iii) *$\mathbf{P}^2 = \mathbf{P}$ 이고 $\mathbf{P}^\top = \mathbf{P}$ 입니다.*
 
 <!--en:ac543032-->
 **증명.** (i)의 경우 $\mathbf{P}\mathbf{x} = \mathbf{Q}(\mathbf{Q}^\top\mathbf{x})$ 는 $\mathbf{Q}$ 의 열들의 선형 결합이므로 $S$ 에 속합니다. 잔차의 왼쪽에 $\mathbf{Q}^\top$ 를 곱하면 다음을 얻습니다.
@@ -194,7 +194,7 @@ $\mathbb{R}^2$ 에서(:numref:`fig_mdl-la-span`) 영벡터가 아닌 단일 벡�
 성질 (iii)의 두 등식은 각각 분명한 기하학적 의미를 지닙니다. 항등식 $\mathbf{P}^2 = \mathbf{P}$ 는 첫 번째 사영이 이미 $S$ 안에 안착했으므로 두 번 사영해도 아무것도 달라지지 않음을 뜻합니다. 대칭성 $\mathbf{P}^\top = \mathbf{P}$ 는 사영을 *직교* 사영(정사영)으로 만들어 주는 조건입니다. 대칭성 없이 $\mathbf{P}^2 = \mathbf{P}$ 만 만족하는 행렬은 *사선 사영 행렬*(oblique projector)이라 부르며, 비스듬한 방향을 따라 열공간으로 사영하므로 일반적으로 가장 가까운 점을 비껴갑니다(:exref:`ex_mdl-geometry-linear-algebraic-ops-projectors`). 1차원($k = 1$)의 경우 단일 단위 열벡터 $\mathbf{q} = \mathbf{w}/\|\mathbf{w}\|$ 를 택하면 $\mathbf{P} = \mathbf{q}\mathbf{q}^\top$ 는 앞서 구한 직선 사영 공식(:eqref:`eq_mdl-projection`)으로 곧바로 환원됩니다.
 
 <!--en:b116e9c4-->
-직선 적합은 선형 회귀의 핵심 최적화 문제인 *최소제곱법*(least squares)의 한 예입니다. 행이 데이터 예제이고 열이 특성인 데이터 행렬을 $\mathbf{A}$, 목표값 벡터를 $\mathbf{y}$ 라 합시다. 최소제곱법은 제곱 오차를 최소화하는 계수 벡터 $\mathbf{x}$ 를 찾습니다.
+직선 적합은 선형 회귀의 핵심 최적화 문제인 *최소제곱법*(least squares)의 한 예입니다. 행이 데이터 예제이고 열이 특성인 데이터 행렬을 $\mathbf{A}$, 타깃값 벡터를 $\mathbf{y}$ 라 합시다. 최소제곱법은 제곱 오차를 최소화하는 계수 벡터 $\mathbf{x}$ 를 찾습니다.
 
 <!--en:2ea316d1-->
 $\mathbf{x}$ 가 모든 계수 벡터를 움직일 때 $\mathbf{A}\mathbf{x}$ 는 $\mathbf{A}$ 의 열들의 생성 공간, 즉 *열공간*(column space) $\operatorname{col}(\mathbf{A})$ 전체를 그립니다. 따라서 최소제곱법은 $\operatorname{col}(\mathbf{A})$ 안에서 $\mathbf{y}$ 에 가장 가까운 점을 찾는 문제입니다. 앞선 사영 명제에 의해 그 점은 잔차 $\mathbf{y} - \mathbf{A}\hat{\mathbf{x}}$ 가 $\mathbf{A}$ 의 모든 열과 직교하는 점입니다. 이 직교성 조건을 $\mathbf{A}^\top(\mathbf{y} - \mathbf{A}\hat{\mathbf{x}}) = \mathbf{0}$ 으로 쓰면 *정규 방정식*(normal equations)을 얻습니다.
@@ -206,7 +206,7 @@ $\mathbf{x}$ 가 모든 계수 벡터를 움직일 때 $\mathbf{A}\mathbf{x}$ �
 따라서 프로그램 코드에서는 적합 직선 $5 - 3t$ 를 계산하는 두 가지 방법이 있습니다. 정규 방정식을 직접 풀거나, $\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$ 를 이용해 사영하는 것입니다. $\mathbf{Q}$ 를 얻기 위해 독립인 열들을 갖는 행렬의 열공간에 대한 정규직교 기저를 구해 주는 `np.linalg.qr`을 호출합니다(다음 소절에서는 이를 직접 손으로 구성합니다).
 
 <!--en:9b7ccddf-->
-두 경로 모두 계수 $C = 5$ 와 $D = -3$, 사영된 예측값 $(5, 2, -1)$, 잔차 $(1, -2, 1)$ 이라는 손 계산 결과를 그대로 복원합니다. 둘째 줄의 두 검증 노름은 부동 소수점 반올림 오차 범위 내에서 0이 되어 $\mathbf{P}^2 = \mathbf{P}$ 와 $\mathbf{Q}^\top\mathbf{r} = \mathbf{0}$ 을 확인해 줍니다.
+두 경로 모두 계수 $C = 5$ 와 $D = -3$, 사영된 예측값 $(5, 2, -1)$, 잔차 $(1, -2, 1)$ 이라는 손 계산 결과를 그대로 복원합니다. 둘째 줄의 두 검증 노름은 부동소수점 반올림 오차 범위 내에서 0이 되어 $\mathbf{P}^2 = \mathbf{P}$ 와 $\mathbf{Q}^\top\mathbf{r} = \mathbf{0}$ 을 확인해 줍니다.
 
 <!--en:f30c7218-->
 이처럼 작고 조건이 좋은 문제에서는 두 방법이 완전히 일치합니다. 하지만 $\mathbf{A}$ 의 열들이 거의 선형 종속에 가까울 때는 $\mathbf{A}^\top\mathbf{A}$ 를 직접 만드는 순간 반올림 오차에 대한 민감도를 나타내는 문제의 조건수가 제곱으로 커집니다(:numref:`subsec_mdl-condition-number` 에서 증명합니다). 이러한 이유로 실무용 최소제곱 해법들은 정규 방정식을 피하고 열공간의 정규직교 기저를 이용해 계산합니다.
@@ -224,13 +224,13 @@ $\mathbf{x}$ 가 모든 계수 벡터를 움직일 때 $\mathbf{A}\mathbf{x}$ �
 행렬 표기법으로 쓰면 이는 $\mathbf{A} = \mathbf{Q}\mathbf{R}$ 이 되며, 여기서 $\mathbf{A} = [\mathbf{a}_1\ \mathbf{a}_2]$, $\mathbf{Q} = [\mathbf{q}_1\ \mathbf{q}_2]$ 이고 $\mathbf{R} = \left(\begin{smallmatrix}5&0.6\\0&0.8\end{smallmatrix}\right)$ 은 점곱 $\mathbf{q}_i\cdot\mathbf{a}_j$ 들을 모아 놓은 행렬입니다. 왜 $\mathbf{R}$ 이 상삼각 행렬인지 주목합시다. 구성 방식상 각 $\mathbf{a}_j$ 는 오직 $\mathbf{q}_1, \ldots, \mathbf{q}_j$ 에만 의존하기 때문입니다.
 
 <!--en:bf691021-->
-이 아이디어를 임의의 선형 독립 목록 $\mathbf{a}_1, \ldots, \mathbf{a}_k$ 로 확장하면 *그람–슈미트 과정*(Gram–Schmidt process)이 됩니다. 벡터들을 순서대로 처리하면서 각 $\mathbf{a}_j$ 에서 이미 구성된 단위 벡터 $\mathbf{q}_1, \ldots, \mathbf{q}_{j-1}$ 위로의 사영(:eqref:`eq_mdl-projection`)들을 빼고, 남은 벡터를 정규화하여 $\mathbf{q}_j$ 를 얻습니다. 그 결과 $\operatorname{span}(\mathbf{a}_1, \ldots, \mathbf{a}_k)$ 의 정규직교 기저와 더불어, $\mathbf{Q}$ 가 정규직교 열들을 갖고 $\mathbf{R}$ 이 양의 대각 원소를 갖는 상삼각 행렬인 *QR 분해*(QR factorization) $\mathbf{A} = \mathbf{Q}\mathbf{R}$ 이 동시에 얻어집니다. 이 분해에서는 선형 독립성이 필수적인데, 앞선 벡터들의 생성 공간 안에 이미 놓여 있는 벡터는 나머지 벡터가 0이 되어 정규화할 수 없기 때문입니다. 생성 공간의 정규직교 기저만 필요하다면 나머지가 0이 되는 벡터를 단순히 건너뛰고 계속 진행하면 됩니다. 따라서 모든 유한 생성 목록은 정규직교 기저를 가지며, 앞서 사용한 존재성 주장이 정당화됩니다.
+이 아이디어를 임의의 선형 독립 목록 $\mathbf{a}_1, \ldots, \mathbf{a}_k$ 로 확장하면 *그람–슈미트 과정*(Gram–Schmidt process)이 됩니다. 벡터들을 순서대로 처리하면서 각 $\mathbf{a}_j$ 에서 이미 구성된 단위 벡터 $\mathbf{q}_1, \ldots, \mathbf{q}_{j-1}$ 위로의 사영(:eqref:`eq_mdl-projection`)들을 빼고, 남은 벡터를 정규화하여 $\mathbf{q}_j$ 를 얻습니다. 그 결과 $\operatorname{span}(\mathbf{a}_1, \ldots, \mathbf{a}_k)$ 의 정규직교 기저와 더불어, $\mathbf{Q}$ 가 정규직교 열들을 갖고 $\mathbf{R}$ 이 양의 대각 원소를 갖는 상삼각 행렬인 *QR 분해*(QR factorization) $\mathbf{A} = \mathbf{Q}\mathbf{R}$ 이 동시에 얻어집니다. 이 분해에서는 선형 독립성이 필수적인데, 앞선 벡터들의 생성 공간 안에 이미 놓여 있는 벡터는 나머지 벡터가 0이 되어 정규화할 수 없기 때문입니다. 생성 공간의 정규직교 기저만 필요하다면 나머지가 0이 되는 벡터를 단순히 건너뛰고 계속하면 됩니다. 따라서 모든 유한 생성 목록은 정규직교 기저를 가지며, 앞서 사용한 존재성 주장이 정당화됩니다.
 
 <!--en:9979f561-->
-수치 라이브러리는 부동 소수점 산술에서 훨씬 안정적으로 작동하는 반사(reflection) 기반의 다른 알고리즘으로 QR 분해를 계산합니다. 그 출력은 부호 차이 범위 내에서만 그람–슈미트 결과와 일치합니다. $\mathbf{Q}$ 의 한 열과 그에 대응하는 $\mathbf{R}$ 의 행의 부호를 동시에 바꾸어도 곱 $\mathbf{Q}\mathbf{R}$ 은 변하지 않기 때문입니다. $\mathbf{A}$ 의 열들이 선형 독립일 때 모호성은 오직 이러한 부호 반전뿐입니다. 앞서 손으로 수행한 2단계 그람–슈미트 계산을 `np.linalg.qr`과 비교하여 부호를 제외하면 동일한 열들이 나오는지 확인해 봅시다.
+수치 라이브러리는 부동소수점 산술에서 훨씬 안정적으로 작동하는 반사(reflection) 기반의 다른 알고리즘으로 QR 분해를 계산합니다. 그 출력은 부호 차이 범위 내에서만 그람–슈미트 결과와 일치합니다. $\mathbf{Q}$ 의 한 열과 그에 대응하는 $\mathbf{R}$ 의 행의 부호를 동시에 바꾸어도 곱 $\mathbf{Q}\mathbf{R}$ 은 변하지 않기 때문입니다. $\mathbf{A}$ 의 열들이 선형 독립일 때 모호성은 오직 이러한 부호 반전뿐입니다. 앞서 손으로 수행한 2단계 그람–슈미트 계산을 `np.linalg.qr`과 비교하여 부호를 제외하면 동일한 열들이 나오는지 확인해 봅시다.
 
 <!--en:78f737a8-->
-그람–슈미트는 $(0.6, 0.8)$ 과 $(0.8, -0.6)$ 을 생성하는 반면, `np.linalg.qr`은 두 열 모두 부호가 반전된 벡터와 함께 $\mathbf{R}$ 의 대각 원소로 $-5$ 와 $-0.8$ 을 반환합니다. 즉 동일한 기저이며, 부호를 제외하면 손으로 구한 점곱 $5$, $0.6$, $0.8$ 과 정확히 일치합니다. 부동 소수점에서는 뺄셈을 수행하는 순서 또한 중요합니다. 거의 종속에 가까운 열들에 대해 위에서 설명한 *고전적*(classical) 그람–슈미트 공식은 직교성을 서서히 잃어버립니다(:exref:`ex_mdl-geometry-linear-algebraic-ops-gram-schmidt`).
+그람–슈미트는 $(0.6, 0.8)$ 과 $(0.8, -0.6)$ 을 생성하는 반면, `np.linalg.qr`은 두 열 모두 부호가 반전된 벡터와 함께 $\mathbf{R}$ 의 대각 원소로 $-5$ 와 $-0.8$ 을 반환합니다. 즉 동일한 기저이며, 부호를 제외하면 손으로 구한 점곱 $5$, $0.6$, $0.8$ 과 정확히 일치합니다. 부동소수점에서는 뺄셈을 수행하는 순서 또한 중요합니다. 거의 종속에 가까운 열들에 대해 위에서 설명한 *고전적*(classical) 그람–슈미트 공식은 직교성을 서서히 잃어버립니다(:exref:`ex_mdl-geometry-linear-algebraic-ops-gram-schmidt`).
 
 <!--en:fb799edf-->
 ## 고차원에서의 유사도
@@ -260,7 +260,7 @@ $\mathbf{x}$ 가 모든 계수 벡터를 움직일 때 $\mathbf{A}\mathbf{x}$ �
 서로 무관한 두 이미지나 두 임베딩을 골랐다고 합시다. 순전히 우연에 의해 두 벡터 사이에서 어느 정도의 코사인 유사도를 기대해야 할까요? 기준선이 없다면 관측된 코사인 값이 의미 있게 큰지 판단할 수 없습니다. 가장 깔끔한 기준선은 공간의 특정 영역을 선호하지 않고 단위 구면 위에서 균등하게 무작위로 뽑은 방향입니다.
 
 <!--en:3b1a9ff9-->
-**명제 (준직교성).** *단위 벡터 $\mathbf{u} \in \mathbb{R}^d$ 를 고정하고 $\mathbf{v}$ 를 $\mathbb{R}^d$ 의 단위 구면 위에서 균등 분포로 추출하자. 그러면 $\cos\theta = \mathbf{u}\cdot\mathbf{v}$ 는 다음을 만족한다.*
+**명제 (준직교성).** *단위 벡터 $\mathbf{u} \in \mathbb{R}^d$ 를 고정하고 $\mathbf{v}$ 를 $\mathbb{R}^d$ 의 단위 구면 위에서 균등 분포로 추출합시다. 그러면 $\cos\theta = \mathbf{u}\cdot\mathbf{v}$ 는 다음을 만족합니다.*
 
 <!--en:fe1ec783-->
 **증명.** 구면 위의 균등 분포는 회전에 불변이므로 $\mathbf{u} = \mathbf{e}_1$ 이 되도록 좌표계를 회전할 수 있으며, 이때 $\cos\theta = v_1$ 입니다. 또한 부호 반전 $\mathbf{v} \mapsto -\mathbf{v}$ 에 대해서도 분포가 변하지 않으므로 $\mathbb{E}[v_1] = 0$ 입니다. 대칭성에 의해 모든 좌표는 동일한 이차 모멘트 $\mathbb{E}[v_i^2]$ 를 가집니다. $\sum_{i=1}^d v_i^2 = \|\mathbf{v}\|^2 = 1$ 이므로 기댓값을 취하면 $d\,\mathbb{E}[v_1^2] = \mathbb{E}\bigl[\sum_{i=1}^d v_i^2\bigr] = 1$ 이 되어 $\textrm{Var}(\cos\theta) = \mathbb{E}[v_1^2] = 1/d$ 를 얻습니다. 꼬리 확률 상한은 체비쇼프 부등식 $\Pr(|X - \mathbb{E}[X]| \ge \varepsilon) \le \textrm{Var}(X)/\varepsilon^2$(:numref:`sec_prob`)에서 곧바로 따릅니다. $\blacksquare$
@@ -269,10 +269,10 @@ $\mathbf{x}$ 가 모든 계수 벡터를 움직일 때 $\mathbf{A}\mathbf{x}$ �
 따라서 두 무작위 방향 사이의 전형적인 코사인 크기는 $1/\sqrt{d}$ 차수입니다. $d = 784$ 에서 표준 편차는 $1/28 \approx 0.036$ 으로, 이미지 공간의 두 무작위 방향은 거의 항상 직교 상태에서 몇 도 이내에 놓입니다. 체비쇼프 부등식은 $|\cos\theta| \ge 0.1$ 을 관측할 확률을 $1/(784 \cdot 0.01) \approx 0.13$ 이하로 제한하지만, 실제 확률은 $0.01$ 미만입니다. 체비쇼프 부등식은 분산만을 사용하므로 느슨하며, 더 날카로운 지수적 상한은 :numref:`sec_mdl-concentration-generalization` 에 등장합니다.
 
 <!--en:9f0ccbbb-->
-저차원의 모습은 이와 완전히 다릅니다(:numref:`fig_mdl-la-cosine-highd`). 평면($d = 2$)에서는 고정된 방향과 무작위 방향 사이의 각도가 $[0, \pi]$ 에서 균등하므로, 직교로부터 $0.1$ 라디안 이내에 놓일 확률과 공선으로부터 $0.1$ 라디안 이내에 놓일 확률이 똑같습니다(각각 약 $6\%$). 그럼에도 $\cos\theta$ 가 $\theta = 0$ 과 $\theta = \pi$ 근처에서 평탄해지기 때문에 *코사인* 값은 $\pm 1$ 근처에 몰립니다. $|\cos\theta| > 0.9$ 일 확률은 약 $0.29$ 인 반면 $|\cos\theta| < 0.1$ 일 확률은 $0.06$ 에 불과합니다. $d = 3$ 에서는 코사인이 $[-1, 1]$ 위에서 균등 분포를 이루는데, 이는 아르키메데스에게도 알려졌던 고전적 결과입니다. $d = 4$ 부터 밀도가 $0$ 에서 정점을 찍기 시작하여, $d = 10$ 이면 폭이 $1/\sqrt{10} \approx 0.32$ 인 종 모양을 이루고, $d = 1000$ 에 이르면 폭이 약 $0.03$ 인 뾰족한 스파이크로 좁아집니다.
+저차원의 모습은 이와 완전히 다릅니다(:numref:`fig_mdl-la-cosine-highd`). 평면($d = 2$)에서는 고정된 방향과 무작위 방향 사이의 각도가 $[0, \pi]$ 에서 균등하므로, 직교로부터 $0.1$ 라디안 이내에 놓일 확률과 공선으로부터 $0.1$ 라디안 이내에 놓일 확률이 똑같습니다(각각 약 $6\%$). 그럼에도 $\cos\theta$ 가 $\theta = 0$ 과 $\theta = \pi$ 근처에서 평탄해지기 때문에 *코사인* 값은 $\pm 1$ 근처에 몰립니다. $|\cos\theta| > 0.9$ 일 확률은 약 $0.29$ 인 반면 $|\cos\theta| < 0.1$ 일 확률은 $0.06$ 에 불과합니다. $d = 3$ 에서는 코사인이 $[-1, 1]$ 위에서 균등 분포를 이루는데, 이는 Archimedes에게도 알려졌던 고전적 결과입니다. $d = 4$ 부터 밀도가 $0$ 에서 정점을 찍기 시작하여, $d = 10$ 이면 폭이 $1/\sqrt{10} \approx 0.32$ 인 종 모양을 이루고, $d = 1000$ 에 이르면 폭이 약 $0.03$ 인 뾰족한 스파이크로 좁아집니다.
 
 <!--en:bacff0e4-->
-![차원 $d = 2$, $10$, $1000$ 에서 독립적인 무작위 단위 벡터 쌍 사이의 코사인 히스토그램. $d = 2$ 에서는 각도가 균등함에도 코사인이 $\pm 1$ 근처에 몰린다. $d = 10$ 이면 $0$ 주위의 종 모양을 형성하고, $d = 1000$ 에서는 명제의 예측대로 폭이 $\approx 1/\sqrt{d}$ 인 좁은 스파이크로 집중된다.](../img/mdl-la-cosine-highd.svg)
+![차원 $d = 2$, $10$, $1000$ 에서 독립적인 무작위 단위 벡터 쌍 사이의 코사인 히스토그램. $d = 2$ 에서는 각도가 균등함에도 코사인이 $\pm 1$ 근처에 몰립니다. $d = 10$ 이면 $0$ 주위의 종 모양을 형성하고, $d = 1000$ 에서는 명제의 예측대로 폭이 $\approx 1/\sqrt{d}$ 인 좁은 스파이크로 집중됩니다.](../img/mdl-la-cosine-highd.svg)
 
 <!--en:3d0eff3b-->
 $d = 784$ 에서 이 등방적(isotropic) 기준선을 시뮬레이션으로 확인해 봅시다. 표준 정규 분포 벡터는 회전 불변 분포를 따르므로 이를 정규화하면 균등 무작위 단위 벡터가 생성됩니다. 같은 코드 셀에서 잠시 후 어텐션 분석에 필요한 분산, 즉 $64$ 차원 독립 표준 정규 벡터들에 대한 $\mathbf{q}\cdot\mathbf{k}$ 의 분산도 함께 추정합니다.
@@ -317,13 +317,13 @@ $d = 784$ 에서 이 등방적(isotropic) 기준선을 시뮬레이션으로 확
 고차원에서도 달라지는 것은 없습니다. $\mathbb{R}^d$ 의 *초평면*(hyperplane)은 $\mathbf{w} \neq \mathbf{0}$ 에 대해 $\{\mathbf{x} : \mathbf{w}\cdot\mathbf{x} + b = 0\}$ 으로 정의되는 집합이며, $\mathbf{w}$ 를 *법선 벡터*(normal vector), $b$ 를 *오프셋*(offset, 또는 편향)이라 부릅니다. 초평면은 차원이 $d - 1$ 인 부분 공간 $\mathbf{w}\cdot\mathbf{x} = 0$ 을 평행이동한 복사본일 뿐입니다(:numref:`subsec_mdl-rank`). 즉 $\mathbb{R}^2$ 에서는 직선, $\mathbb{R}^3$ 에서는 평면, 이미지 공간에서는 $783$ 차원 평평한 시트입니다. 초평면은 $\mathbb{R}^d$ 를 두 *반공간*(half-space) $\mathbf{w}\cdot\mathbf{x} + b > 0$ 과 $\mathbf{w}\cdot\mathbf{x} + b < 0$ 으로 분할합니다. $b$ 를 조절하면 초평면이 기울어지지 않고 $\mathbf{w}$ 를 따라 나란히 평행이동합니다.
 
 <!--en:b183d8d7-->
-임의의 점 $\mathbf{x}$ 는 초평면으로부터 얼마나 떨어져 있을까요? 초평면 위의 임의의 한 점 $\mathbf{x}_0$ 을 고르면 $\mathbf{w}\cdot\mathbf{x}_0 = -b$ 입니다. $\mathbf{x}$ 에서 초평면까지의 거리는 변위 $\mathbf{x} - \mathbf{x}_0$ 가 법선 벡터 $\mathbf{w}$ 위에 드리우는 그림자의 부호 있는 길이이며, 이로부터 다음 *부호 있는 거리*(signed distance) 공식을 얻습니다.
+임의의 점 $\mathbf{x}$ 는 초평면으로부터 얼마나 떨어져 있을까요? 초평면 위의 임의의 한 점 $\mathbf{x}_0$ 을 고르면 $\mathbf{w}\cdot\mathbf{x}_0 = -b$ 입니다. $\mathbf{x}$ 에서 초평면까지의 거리는 변위 $\mathbf{x} - \mathbf{x}_0$ 이 법선 벡터 $\mathbf{w}$ 위에 드리우는 그림자의 부호 있는 길이이며, 이로부터 다음 *부호 있는 거리*(signed distance) 공식을 얻습니다.
 
 <!--en:6df46c96-->
 $\mathbf{x}_0$ 이 완전히 소거된다는 점에 주목합시다. 부호 있는 거리는 오직 $\mathbf{x}$, $\mathbf{w}$, $b$ 에만 의존합니다. 그 값은 $\mathbf{w}$ 가 가리키는 쪽에서는 양수, 반대쪽에서는 음수, 초평면 위에서는 0입니다. 평면 예제에서 원점은 부호 있는 거리 $-1/\sqrt{5}$ 에 위치하고, 점 $(1, 1)$ 은 점수 $\mathbf{w}\cdot\mathbf{x} + b = 2$ 를 가져 양의 반공간 쪽으로 부호 있는 거리 $+2/\sqrt{5} \approx 0.89$ 에 놓이며 직선 위에서 가장 가까운 점은 $(1, 1) - (2/5)(2, 1) = (0.2, 0.6)$ 입니다. 점 $(0, 1)$ 은 점수가 $0$ 으로 직선 바로 위에 놓입니다(:numref:`fig_mdl-la-hyperplane`).
 
 <!--en:9318899b-->
-![법선 벡터 $\mathbf{w}$ 를 갖는 초평면 $\mathbf{w}\cdot\mathbf{x}+b=0$. 왼쪽: $\mathbf{w}=(2, 1)$, $b=-1$ 일 때 초평면은 원점으로부터 거리 $1/\sqrt{5}$ 에 놓인 직선 $2x+y=1$ 이며, 점 $(1, 1)$ 은 $\mathbf{w}$ 가 가리키는 쪽으로 부호 있는 거리 $2/\sqrt{5}$ 에 놓이고 색칠된 반평면은 $\mathbf{w}\cdot\mathbf{x}+b>0$ 이다. 오른쪽: 3차원에서 같은 방정식은 평면을 정의한다.](../img/mdl-la-hyperplane.svg)
+![법선 벡터 $\mathbf{w}$ 를 갖는 초평면 $\mathbf{w}\cdot\mathbf{x}+b=0$. 왼쪽: $\mathbf{w}=(2, 1)$, $b=-1$ 일 때 초평면은 원점으로부터 거리 $1/\sqrt{5}$ 에 놓인 직선 $2x+y=1$ 이며, 점 $(1, 1)$ 은 $\mathbf{w}$ 가 가리키는 쪽으로 부호 있는 거리 $2/\sqrt{5}$ 에 놓이고 색칠된 반평면은 $\mathbf{w}\cdot\mathbf{x}+b>0$ 입니다. 오른쪽: 3차원에서 같은 방정식은 평면을 정의합니다.](../img/mdl-la-hyperplane.svg)
 
 <!--en:07751cce-->
 $y \in \{-1, +1\}$ 인 레이블된 예제 $(\mathbf{x}, y)$ 에 대해서는 그 점이 *올바른* 쪽에 놓이는지도 알고 싶습니다. 부호 있는 거리에 레이블을 곱하면 *마진*(margin) $y\,(\mathbf{w}\cdot\mathbf{x} + b)/\|\mathbf{w}\|$ 이 정의되는데, 분류가 맞으면 양수가 되고 해당 반공간 깊숙이 들어갈수록 값이 커집니다. 임의의 $c > 0$ 에 대해 $(\mathbf{w}, b) \to (c\mathbf{w}, cb)$ 로 스케일을 바꾸면 원시 점수 $\mathbf{w}\cdot\mathbf{x} + b$ 는 $c$ 배가 되지만 초평면 자체와 마진은 전혀 변하지 않습니다. 따라서 원시 점수를 최대화하려는 학습 목적 함수는 반드시 $\mathbf{w}$ 의 스케일을 제약해야 합니다.
@@ -416,15 +416,15 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-fisher-direction`
 
 <!--en:a770551a-->
-1. [code] **부동 소수점에서의 그람–슈미트.** ● 그람–슈미트 과정은 대수적으로 동치인 두 가지 순서로 실행할 수 있습니다. 고전적 그람–슈미트(CGS)는 본문의 두 벡터 예제처럼 $\mathbf{a}_j - \sum_{i<j}(\mathbf{q}_i\cdot\mathbf{a}_j)\,\mathbf{q}_i$ 를 정규화하여 $\mathbf{q}_j$ 를 계산합니다. 수정된 그람–슈미트(MGS)는 $\mathbf{v} = \mathbf{a}_j$ 로 초기화한 뒤 $i = 1, \ldots, j-1$ 에 대해 순차적으로 $\mathbf{v} \leftarrow \mathbf{v} - (\mathbf{q}_i\cdot\mathbf{v})\,\mathbf{q}_i$ 를 갱신하고 마지막에 $\mathbf{v}$ 를 정규화합니다.
+1. [code] **부동소수점에서의 그람–슈미트.** ● 그람–슈미트 과정은 대수적으로 동치인 두 가지 순서로 실행할 수 있습니다. 고전적 그람–슈미트(CGS)는 본문의 두 벡터 예제처럼 $\mathbf{a}_j - \sum_{i<j}(\mathbf{q}_i\cdot\mathbf{a}_j)\,\mathbf{q}_i$ 를 정규화하여 $\mathbf{q}_j$ 를 계산합니다. 수정된 그람–슈미트(MGS)는 $\mathbf{v} = \mathbf{a}_j$ 로 초기화한 뒤 $i = 1, \ldots, j-1$ 에 대해 순차적으로 $\mathbf{v} \leftarrow \mathbf{v} - (\mathbf{q}_i\cdot\mathbf{v})\,\mathbf{q}_i$ 를 갱신하고 마지막에 $\mathbf{v}$ 를 정규화합니다.
     1. 정확한 산술에서는 CGS와 MGS가 완전히 동일한 벡터들을 생성함을 보이십시오.
     1. 두 알고리즘을 구현하여 열들이 거의 선형 종속인 힐베르트 행렬 $\mathbf{H}_n$(원소 $1/(i + j - 1)$, $n = 4, 6, 8, 10, 12$)에 실행하십시오. CGS, MGS, `np.linalg.qr`에 대해 프로베니우스 노름 $\|\mathbf{Q}^\top\mathbf{Q} - \mathbf{I}\|_F$ 를 $n$ 에 따라 플롯하십시오. $\|\mathbf{P}^2 - \mathbf{P}\|_F$ 로 측정할 때 각 방법에서 $\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$ 가 사영 행렬로서의 성질을 잃는 시점은 어느 $n$ 입니까?
     1. 각 열에 CGS 뺄셈 단계를 두 번 적용하되, 첫 번째 패스에서 남은 벡터에 두 번째 패스를 실행하십시오. 한 번만 실행한 CGS 및 MGS와 비교할 때 결과 열들은 정규직교에 얼마나 가깝습니까? 첫 번째 패스에 들어가는 $\mathbf{q}_1, \ldots, \mathbf{q}_{j-1}$ 방향 성분의 크기와 두 번째 패스에 들어가는 성분의 크기를 비교하여 이 개선 효과를 설명하십시오.
    :exlabel:`ex_mdl-geometry-linear-algebraic-ops-gram-schmidt`
 
 <!--en:582ab067-->
-1. [extended] **거의 직교하는 방향들 채워 넣기.** ●● $\mathbb{R}^d$ 에는 상호 직교하는 방향이 최대 $d$ 개까지만 들어갈 수 있지만, 쌍별 코사인이 작게 유지되는 방향들은 그보다 훨씬 많이 채워 넣을 수 있습니다. :citet:`Elhage.Hume.Olsson.ea.2022` 에서는 이 기하학을 이용해 폭이 $d$ 인 층이 어떻게 $d$ 개보다 많은 특성을 거의 직교하는 방향들의 *중첩*(superposition) 상태로 표현할 수 있는지 설명합니다. 여기서 특성들은 *희소*(sparse)하여 각 특성이 일부 입력에서만 활성화되므로 한 번에 소수의 특성만 읽어 내면 됩니다. $\mathbb{R}^d$ 의 단위 벡터 $\mathbf{u}_1, \ldots, \mathbf{u}_n$ 을 행으로 쌓은 행렬을 $\mathbf{U} \in \mathbb{R}^{n \times d}$ 라 하고, 최악의 쌍별 간섭을 $\mu = \max_{i \neq j}|\mathbf{u}_i\cdot\mathbf{u}_j|$ 라 합시다.
-    1. $\sum_{i,j}(\mathbf{u}_i\cdot\mathbf{u}_j)^2$ 을 좌표로 전개하여 $d \times d$ 행렬 $\mathbf{U}^\top\mathbf{U}$ 의 원소 제곱합인 $\sum_{k,l}\bigl(\sum_i u_{ik}u_{il}\bigr)^2$ 과 같음을 보이십시오. $\sum_k (\mathbf{U}^\top\mathbf{U})_{kk} = n$ 임에 유의하여 $d$ 개의 대각 항과 $\sum_{k=1}^d a_k^2 \ge \bigl(\sum_k a_k\bigr)^2/d$ 형태의 코시–슈바르츠 부등식으로 이 합의 하한을 구하십시오. 또한 원래 합을 $n + n(n-1)\mu^2$ 으로 상한 지어 *웰치 하한*(Welch bound) :cite:`Welch.1974` 을 유도하십시오:
+1. [extended] **거의 직교하는 방향들 채워 넣기.** ●● $\mathbb{R}^d$ 에는 상호 직교하는 방향이 최대 $d$ 개까지만 들어갈 수 있지만, 쌍별 코사인이 작게 유지되는 방향들은 그보다 훨씬 많이 채워 넣을 수 있습니다. :citet:`Elhage.Hume.Olsson.ea.2022` 에서는 이 기하학을 이용해 폭이 $d$ 인 층이 어떻게 $d$ 개보다 많은 특성을 거의 직교하는 방향들의 *중첩* 상태로 표현할 수 있는지 설명합니다. 여기서 특성들은 *희소*하여 각 특성이 일부 입력에서만 활성화되므로 한 번에 소수의 특성만 읽어 내면 됩니다. $\mathbb{R}^d$ 의 단위 벡터 $\mathbf{u}_1, \ldots, \mathbf{u}_n$ 을 행으로 쌓은 행렬을 $\mathbf{U} \in \mathbb{R}^{n \times d}$ 라 하고, 최악의 쌍별 간섭을 $\mu = \max_{i \neq j}|\mathbf{u}_i\cdot\mathbf{u}_j|$ 라 합시다.
+    1. $\sum_{i,j}(\mathbf{u}_i\cdot\mathbf{u}_j)^2$ 을 좌표로 전개하여 $d \times d$ 행렬 $\mathbf{U}^\top\mathbf{U}$ 의 원소 제곱합인 $\sum_{k,l}\bigl(\sum_i u_{ik}u_{il}\bigr)^2$ 과 같음을 보이십시오. $\sum_k (\mathbf{U}^\top\mathbf{U})_{kk} = n$ 임에 유의하여 $d$ 개의 대각 항과 $\sum_{k=1}^d a_k^2 \ge \bigl(\sum_k a_k\bigr)^2/d$ 형태의 코시–슈바르츠 부등식으로 이 합의 하한을 구하십시오. 또한 원래 합을 $n + n(n-1)\mu^2$ 으로 상한 지어 *웰치 하한* :cite:`Welch.1974` 을 유도하십시오:
 
        $$
        \mu^2 \ge \frac{n - d}{d\,(n - 1)}.
@@ -458,13 +458,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [동기]{.kicker}
 
 <!--en:47056570-->
-- **머신러닝의 세 가지 기하학적 연산:** 모델은 표현을 *비교*하고(유사도), 목표값에 *적합*하며(최소제곱 사영), 클래스를 *분리*한다(초평면 경계).
+- **머신러닝의 세 가지 기하학적 연산**: 모델은 표현을 *비교*하고(유사도), 타깃값에 *적합*하며(최소제곱 사영), 클래스를 *분리*한다(초평면 경계).
 
 <!--en:fa0bc20e-->
-- **$\mathbb{R}^{784}$ 에서의 구체적 시험:** $28 \times 28$ Fashion-MNIST 이미지 한 장은 그림으로 그릴 수 없는 $784$ 차원 공간의 한 점이다.
+- **$\mathbb{R}^{784}$ 에서의 구체적 시험**: $28 \times 28$ Fashion-MNIST 이미지 한 장은 그림으로 그릴 수 없는 $784$ 차원 공간의 한 점이다.
 
 <!--en:415ac22a-->
-- **가장 단순한 분류기:** 훈련 세트의 모든 티셔츠와 바지를 각각 평균 낸 뒤, 각 테스트 이미지를 더 가까운 클래스 평균에 할당하면 단일 점곱으로 환원되며 **테스트 정확도 $92\%$**에 도달한다.
+- **가장 단순한 분류기**: 훈련 세트의 모든 티셔츠와 바지를 각각 평균 낸 뒤, 각 테스트 이미지를 더 가까운 클래스 평균에 할당하면 단일 점곱으로 환원되며 **$92\%$ 테스트 정확도**에 도달한다.
 
 <!--en:cd796efe-->
 ::: {.slide title="점으로서의 벡터와 변위로서의 벡터"}
@@ -473,13 +473,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [벡터 기하학]{.kicker}
 
 <!--en:4b544592-->
-- **점 관점:** 벡터 $\mathbf{v} = (3, 2)$ 는 원점 $\mathbf{0}$ 을 기준으로 고정된 좌표 위치를 가리키며, $n$ 개 예제로 이루어진 데이터셋을 $\mathbb{R}^d$ 의 점 $n$ 개짜리 구름으로 바꾼다.
+- **점 관점**: 벡터 $\mathbf{v} = (3, 2)$ 는 원점 $\mathbf{0}$ 을 기준으로 고정된 좌표 위치를 가리키며, $n$ 개 예제로 이루어진 데이터셋을 $\mathbb{R}^d$ 의 점 $n$ 개짜리 구름으로 바꾼다.
 
 <!--en:c0b51f40-->
-- **방향 관점:** 같은 벡터가 어디서나 시작할 수 있는 변위(오른쪽 $3$ 칸, 위쪽 $2$ 칸)를 나타내며, 길이가 같고 평행한 모든 화살표는 동일한 벡터를 뜻한다.
+- **방향 관점**: 같은 벡터가 어디서나 시작할 수 있는 변위(오른쪽 $3$ 칸, 위쪽 $2$ 칸)를 나타내며, 길이가 같고 평행한 모든 화살표는 동일한 벡터를 뜻한다.
 
 <!--en:ec195854-->
-- **점곱 엔진:** $\mathbb{R}^d$ 의 모든 기하학적 양은 대칭 연산 하나($|\mathbf{u}| = \sqrt{\mathbf{u}\cdot\mathbf{u}}$)에서 출발한다:
+- **점곱 엔진**: $\mathbb{R}^d$ 의 모든 기하학적 양은 대칭 연산 하나($|\mathbf{u}| = \sqrt{\mathbf{u}\cdot\mathbf{u}}$)에서 출발한다:
   $$\mathbf{u}^\top\mathbf{v} = \mathbf{u}\cdot\mathbf{v} = \sum_{i=1}^d u_i v_i$$
 
 <!--en:6a5e329f-->
@@ -489,13 +489,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [벡터 기하학]{.kicker}
 
 <!--en:721efa3d-->
-- **벡터 덧셈 ($\mathbf{u} + \mathbf{v}$):** 변위 관점에서 두 벡터를 더하는 것은 화살표 $\mathbf{u}$ 를 따라간 뒤 그 끝점에서 화살표 $\mathbf{v}$ 를 이어 따라가는 것이다.
+- **벡터 덧셈 ($\mathbf{u} + \mathbf{v}$)**: 변위 관점에서 두 벡터를 더하는 것은 화살표 $\mathbf{u}$ 를 따라간 뒤 그 끝점에서 화살표 $\mathbf{v}$ 를 이어 따라가는 것이다.
 
 <!--en:8ee882f2-->
-- **벡터 뺄셈 ($\mathbf{u} - \mathbf{v}$):** $\mathbf{u} = \mathbf{v} + (\mathbf{u} - \mathbf{v})$ 이므로 차벡터 $\mathbf{u} - \mathbf{v}$ 는 점 $\mathbf{v}$ 를 점 $\mathbf{u}$ 로 옮기는 정확한 변위 화살표이다.
+- **벡터 뺄셈 ($\mathbf{u} - \mathbf{v}$)**: $\mathbf{u} = \mathbf{v} + (\mathbf{u} - \mathbf{v})$ 이므로 차벡터 $\mathbf{u} - \mathbf{v}$ 는 점 $\mathbf{v}$ 를 점 $\mathbf{u}$ 로 옮기는 정확한 변위 화살표이다.
 
 <!--en:be628cf2-->
-- **유클리드 거리:** 두 데이터 점 $\mathbf{u}, \mathbf{v} \in \mathbb{R}^d$ 사이의 거리는 차벡터 화살표의 길이 $\|\mathbf{u} - \mathbf{v}\| = \sqrt{(\mathbf{u} - \mathbf{v})\cdot(\mathbf{u} - \mathbf{v})}$ 이다.
+- **유클리드 거리**: 두 데이터 점 $\mathbf{u}, \mathbf{v} \in \mathbb{R}^d$ 사이의 거리는 차벡터 화살표의 길이 $\|\mathbf{u} - \mathbf{v}\| = \sqrt{(\mathbf{u} - \mathbf{v})\cdot(\mathbf{u} - \mathbf{v})}$ 이다.
 
 <!--en:99d89c25-->
 ::: {.slide title="직선 위로의 사영: 가장 가까운 스칼라배"}
@@ -504,14 +504,14 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [정사영]{.kicker}
 
 <!--en:51eb74eb-->
-- **1차원 적합 문제:** $\mathbf{v} = (1, 3)$ 과 방향 $\mathbf{w} = (2, 1)$ 이 주어졌을 때, 어떤 스칼라배 $t\mathbf{w}$ 가 $\mathbf{v}$ 에 가장 가까운가?
+- **1차원 적합 문제**: $\mathbf{v} = (1, 3)$ 과 방향 $\mathbf{w} = (2, 1)$ 이 주어졌을 때, 어떤 스칼라배 $t\mathbf{w}$ 가 $\mathbf{v}$ 에 가장 가까운가?
 
 <!--en:7481d346-->
-- **이차 오차 곡선:** 제곱 오차를 전개하면 $t$ 에 대한 볼록 포물선이 된다:
+- **이차 오차 곡선**: 제곱 오차를 전개하면 $t$ 에 대한 볼록 포물선이 된다:
   $$q(t) = \|\mathbf{v} - t\mathbf{w}\|^2 = \|\mathbf{w}\|^2 t^2 - 2(\mathbf{v}\cdot\mathbf{w})t + \|\mathbf{v}\|^2$$
 
 <!--en:eb149cb2-->
-- **유일한 최솟값 ($q'(t^\star) = 0$):** $2\|\mathbf{w}\|^2 t - 2(\mathbf{v}\cdot\mathbf{w}) = 0$ 으로 놓으면 $t^\star = (\mathbf{v}\cdot\mathbf{w})/(\mathbf{w}\cdot\mathbf{w})$ 를 얻는다. 예제 쌍에서는 $t^\star = 5/5 = 1$ 이어서 그림자 $(2, 1)$ 과 잔차 $\mathbf{r} = (-1, 2)$ 가 나온다.
+- **유일한 최솟값 ($q'(t^\star) = 0$)**: $2\|\mathbf{w}\|^2 t - 2(\mathbf{v}\cdot\mathbf{w}) = 0$ 으로 놓으면 $t^\star = (\mathbf{v}\cdot\mathbf{w})/(\mathbf{w}\cdot\mathbf{w})$ 를 얻는다. 예제 쌍에서는 $t^\star = 5/5 = 1$ 이어서 그림자 $(2, 1)$ 과 잔차 $\mathbf{r} = (-1, 2)$ 가 나온다.
 
 <!--en:aa1da602-->
 ::: {.slide title="임의의 차원에서의 직교성과 피타고라스 정리"}
@@ -520,40 +520,40 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [정사영]{.kicker}
 
 <!--en:32adf452-->
-- **정사영 공식:** $\mathbf{w} \neq \mathbf{0}$ 의 스칼라배 중 $\mathbf{v}$ 에 가장 가까운 점은 $\operatorname{proj}_{\mathbf{w}}\mathbf{v} = \frac{\mathbf{v}\cdot\mathbf{w}}{\mathbf{w}\cdot\mathbf{w}}\mathbf{w}$ 이며, 잔차 $\mathbf{r} = \mathbf{v} - \operatorname{proj}_{\mathbf{w}}\mathbf{v} \perp \mathbf{w}$ 를 남긴다.
+- **정사영 공식**: $\mathbf{w} \neq \mathbf{0}$ 의 스칼라배 중 $\mathbf{v}$ 에 가장 가까운 점은 $\operatorname{proj}_{\mathbf{w}}\mathbf{v} = \frac{\mathbf{v}\cdot\mathbf{w}}{\mathbf{w}\cdot\mathbf{w}}\mathbf{w}$ 이며, 잔차 $\mathbf{r} = \mathbf{v} - \operatorname{proj}_{\mathbf{w}}\mathbf{v} \perp \mathbf{w}$ 를 남긴다.
 
 <!--en:75c44c55-->
-- **피타고라스 정리 ($\mathbf{a}\cdot\mathbf{b} = 0$):** 교차항이 사라지므로 $\|\mathbf{v}\|^2 = \|\operatorname{proj}_{\mathbf{w}}\mathbf{v}\|^2 + \|\mathbf{r}\|^2$ ($10 = 5 + 5$)이 성립한다.
+- **피타고라스 정리 ($\mathbf{a}\cdot\mathbf{b} = 0$)**: 교차항이 사라지므로 $\|\mathbf{v}\|^2 = \|\operatorname{proj}_{\mathbf{w}}\mathbf{v}\|^2 + \|\mathbf{r}\|^2$ ($10 = 5 + 5$)이 성립한다.
 
 <!--en:dd179828-->
-- **부호 있는 그림자 길이:** $t^\star$ 에 $\|\mathbf{w}\|$ 를 곱하면 $(\mathbf{v}\cdot\mathbf{w})/\|\mathbf{w}\|$ 를 얻는다.
+- **부호 있는 그림자 길이**: $t^\star$ 에 $\|\mathbf{w}\|$ 를 곱하면 $(\mathbf{v}\cdot\mathbf{w})/\|\mathbf{w}\|$ 를 얻는다.
 
 <!--en:e74383dd-->
 ::: {.slide title="직각삼각형에서 도출하는 코시–슈바르츠 부등식"}
 
 <!--en:3dda3eba-->
-[고차원에서의 각도]{.kicker}
+[고차원 각도]{.kicker}
 
 <!--en:735768a9-->
-- **코시–슈바르츠 부등식:** 모든 $\mathbf{v}, \mathbf{w} \in \mathbb{R}^d$ 에 대해 $|\mathbf{v}\cdot\mathbf{w}| \le \|\mathbf{v}\|\,\|\mathbf{w}\|$ 이며, 등호는 $\mathbf{v}$ 와 $\mathbf{w}$ 가 공선 관계일 때만 성립한다.
+- **코시–슈바르츠 부등식**: 모든 $\mathbf{v}, \mathbf{w} \in \mathbb{R}^d$ 에 대해 $|\mathbf{v}\cdot\mathbf{w}| \le \|\mathbf{v}\|\,\|\mathbf{w}\|$ 이며, 등호는 $\mathbf{v}$ 와 $\mathbf{w}$ 가 공선 관계일 때만 성립한다.
 
 <!--en:c9875454-->
-- **한 줄 증명:** 피타고라스 식에서 $\|\mathbf{r}\|^2 \ge 0$ 을 버리면 $\|\mathbf{v}\|^2 \ge \|\operatorname{proj}_{\mathbf{w}}\mathbf{v}\|^2 = (\mathbf{v}\cdot\mathbf{w})^2/\|\mathbf{w}\|^2$ 을 얻는다.
+- **한 줄 증명**: 피타고라스 식에서 $\|\mathbf{r}\|^2 \ge 0$ 을 버리면 $\|\mathbf{v}\|^2 \ge \|\operatorname{proj}_{\mathbf{w}}\mathbf{v}\|^2 = (\mathbf{v}\cdot\mathbf{w})^2/\|\mathbf{w}\|^2$ 을 얻는다.
 
 <!--en:56b84b5e-->
-- **삼각 부등식:** $2\mathbf{v}\cdot\mathbf{w} \le 2\|\mathbf{v}\|\|\mathbf{w}\|$ 로 상한을 잡으면 $\|\mathbf{v} + \mathbf{w}\| \le \|\mathbf{v}\| + \|\mathbf{w}\|$ 가 증명된다.
+- **삼각 부등식**: $2\mathbf{v}\cdot\mathbf{w} \le 2\|\mathbf{v}\|\|\mathbf{w}\|$ 로 상한을 잡으면 $\|\mathbf{v} + \mathbf{w}\| \le \|\mathbf{v}\| + \|\mathbf{w}\|$ 가 증명된다.
 
 <!--en:0ad26fec-->
 ::: {.slide title="각도의 정의와 반올림 오차 방어"}
 
 <!--en:3dda3eba-2-->
-[고차원에서의 각도]{.kicker}
+[고차원 각도]{.kicker}
 
 <!--en:b9cf4381-->
-- **고차원 각도:** 코시–슈바르츠 부등식이 코사인 비율을 $[-1, 1]$ 안에 유지하므로 $\theta = \arccos\!\left(\frac{\mathbf{v}\cdot\mathbf{w}}{\|\mathbf{v}\|\|\mathbf{w}\|}\right) \in [0, \pi]$ 가 잘 정의된다.
+- **고차원 각도**: 코시–슈바르츠 부등식이 코사인 비율을 $[-1, 1]$ 안에 유지하므로 $\theta = \arccos\!\left(\frac{\mathbf{v}\cdot\mathbf{w}}{\|\mathbf{v}\|\|\mathbf{w}\|}\right) \in [0, \pi]$ 가 잘 정의된다.
 
 <!--en:468639e4-->
-- **부동 소수점 안전장치:** 공선 벡터는 반올림 오차로 $1 + 2.2\times 10^{-16}$ 이 될 수 있으므로 항상 `np.clip(cos, -1, 1)`로 감싼다.
+- **부동소수점 안전장치**: 공선 벡터는 반올림 오차로 $1 + 2.2\times 10^{-16}$ 이 될 수 있으므로 항상 `np.clip(cos, -1, 1)`로 감싼다.
 
 <!--en:964e9d13-->
 ::: {.slide title="생성 공간, 선형 독립, 기저, 차원"}
@@ -562,13 +562,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [부분 공간]{.kicker}
 
 <!--en:9fdf5347-->
-- **생성 공간과 부분 공간:** 모든 선형 결합의 집합 $\operatorname{span}(\mathbf{v}_1, \ldots, \mathbf{v}_k) = \{\sum_{i=1}^k a_i \mathbf{v}_i\}$ 는 덧셈과 스칼라배에 닫혀 있어 원점 $\mathbf{0}$ 을 지나는 *부분 공간*을 이룬다.
+- **생성 공간과 부분 공간**: 모든 선형 결합의 집합 $\operatorname{span}(\mathbf{v}_1, \ldots, \mathbf{v}_k) = \{\sum_{i=1}^k a_i \mathbf{v}_i\}$ 는 덧셈과 스칼라배에 닫혀 있어 원점 $\mathbf{0}$ 을 지나는 *부분 공간*을 이룬다.
 
 <!--en:0d82d0cf-->
-- **선형 독립:** 중복되는 벡터가 전혀 없어 $\sum_i a_i \mathbf{v}_i = \mathbf{0}$ 을 만족하는 결합이 $a_1 = \cdots = a_k = 0$ 뿐일 때 $\mathbf{v}_1, \ldots, \mathbf{v}_k$ 는 선형 독립이다.
+- **선형 독립**: 중복되는 벡터가 전혀 없어 $\sum_i a_i \mathbf{v}_i = \mathbf{0}$ 을 만족하는 결합이 $a_1 = \cdots = a_k = 0$ 뿐일 때 $\mathbf{v}_1, \ldots, \mathbf{v}_k$ 는 선형 독립이다.
 
 <!--en:72814f4c-->
-- **기저와 유일한 좌표:** 부분 공간 $S$ 의 기저는 선형 독립인 생성 집합이며, 그 벡터 개수가 *차원* $\dim S$ 이고 모든 $\mathbf{x} \in S$ 는 유일한 좌표 $(a_1, \ldots, a_k)$ 를 가진다.
+- **기저와 유일한 좌표**: 부분 공간 $S$ 의 기저는 선형 독립인 생성 집합이며, 그 벡터 개수가 *차원* $\dim S$ 이고 모든 $\mathbf{x} \in S$ 는 유일한 좌표 $(a_1, \ldots, a_k)$ 를 가진다.
 
 <!--en:6a09de9d-->
 ::: {.slide title="직선 적합은 평면 위로의 사영이다"}
@@ -577,14 +577,14 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [최소제곱법]{.kicker}
 
 <!--en:acc27e82-->
-- **$\mathbb{R}^3$ 의 후보 부분 공간:** 시점 $\mathbf{t} = (0, 1, 2)$ 에서 $\mathbf{y} = (6, 0, 0)$ 에 직선 $C + Dt$ 를 적합하는 것은 2차원 평면 $S = \operatorname{span}(\mathbf{1}, \mathbf{t})$ 에서 가장 가까운 벡터 $C\mathbf{1} + D\mathbf{t}$ 를 찾는 것이다.
+- **$\mathbb{R}^3$ 의 후보 부분 공간**: 시점 $\mathbf{t} = (0, 1, 2)$ 에서 $\mathbf{y} = (6, 0, 0)$ 에 직선 $C + Dt$ 를 적합하는 것은 2차원 평면 $S = \operatorname{span}(\mathbf{1}, \mathbf{t})$ 에서 가장 가까운 벡터 $C\mathbf{1} + D\mathbf{t}$ 를 찾는 것이다.
 
 <!--en:a3266051-->
-- **직교성 방정식:** 잔차 $\mathbf{r} = \mathbf{y} - C\mathbf{1} - D\mathbf{t}$ 는 평면 $S$ 전체에 수직이어야 하므로 두 기저 벡터 모두에 수직이다($\mathbf{1}\cdot\mathbf{r} = 6 - 3C - 3D = 0$, $\mathbf{t}\cdot\mathbf{r} = -3C - 5D = 0$):
+- **직교성 방정식**: 잔차 $\mathbf{r} = \mathbf{y} - C\mathbf{1} - D\mathbf{t}$ 는 평면 $S$ 전체에 수직이어야 하므로 두 기저 벡터 모두에 수직이다($\mathbf{1}\cdot\mathbf{r} = 6 - 3C - 3D = 0$, $\mathbf{t}\cdot\mathbf{r} = -3C - 5D = 0$):
   $$3C + 3D = 6 \implies C = 5, \; D = -3$$
 
 <!--en:331334c2-->
-- **해와 오차 분해:** 최적 직선 $5 - 3t$ 는 예측 벡터 $(5, 2, -1)$ 과 잔차 $\mathbf{r} = (1, -2, 1)$ 을 주며 $\|\mathbf{y}\|^2 = 36 = 30 + 6$ 을 만족한다.
+- **해와 오차 분해**: 최적 직선 $5 - 3t$ 는 예측 벡터 $(5, 2, -1)$ 과 잔차 $\mathbf{r} = (1, -2, 1)$ 을 주며 $\|\mathbf{y}\|^2 = 36 = 30 + 6$ 을 만족한다.
 
 <!--en:a60abbaa-->
 ::: {.slide title="부분 공간 사영 행렬 P = QQᵀ"}
@@ -593,13 +593,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [최소제곱법]{.kicker}
 
 <!--en:37ced6b3-->
-- **정규직교 기저 행렬 $\mathbf{Q} \in \mathbb{R}^{n \times k}$:** 열벡터 $\mathbf{q}_1, \ldots, \mathbf{q}_k$ 가 $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_k$ 를 만족하며 $S$ 를 생성한다.
+- **정규직교 기저 행렬 $\mathbf{Q} \in \mathbb{R}^{n \times k}$**: 열벡터 $\mathbf{q}_1, \ldots, \mathbf{q}_k$ 가 $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_k$ 를 만족하며 $S$ 를 생성한다.
 
 <!--en:642e838f-->
-- **유일한 최근접 점:** $\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$ 는 $\mathbf{x} - \mathbf{P}\mathbf{x} \perp S$ 가 되도록 $S$ 에 사영하며 $\|\mathbf{x} - \mathbf{s}\|^2 = \|\mathbf{x} - \mathbf{P}\mathbf{x}\|^2 + \|\mathbf{P}\mathbf{x} - \mathbf{s}\|^2$ 을 최소화한다.
+- **유일한 최근접 점**: $\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$ 는 $\mathbf{x} - \mathbf{P}\mathbf{x} \perp S$ 가 되도록 $S$ 에 사영하며 $\|\mathbf{x} - \mathbf{s}\|^2 = \|\mathbf{x} - \mathbf{P}\mathbf{x}\|^2 + \|\mathbf{P}\mathbf{x} - \mathbf{s}\|^2$ 을 최소화한다.
 
 <!--en:cac1d6b3-->
-- **사영 행렬 대수:** 멱등성($\mathbf{P}^2 = \mathbf{P}$)과 대칭성($\mathbf{P}^\top = \mathbf{P}$)을 만족한다.
+- **사영 행렬 대수**: 멱등성($\mathbf{P}^2 = \mathbf{P}$)과 대칭성($\mathbf{P}^\top = \mathbf{P}$)을 만족한다.
 
 <!--en:e0ac8e4d-->
 ::: {.slide title="정규 방정식 대 정규직교 사영"}
@@ -608,10 +608,10 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [최소제곱법]{.kicker}
 
 <!--en:7568ce8f-->
-- **정규 방정식:** $\mathbf{A}^\top(\mathbf{y} - \mathbf{A}\hat{\mathbf{x}}) = \mathbf{0} \implies \mathbf{A}^\top\mathbf{A}\hat{\mathbf{x}} = \mathbf{A}^\top\mathbf{y}$.
+- **정규 방정식**: $\mathbf{A}^\top(\mathbf{y} - \mathbf{A}\hat{\mathbf{x}}) = \mathbf{0} \implies \mathbf{A}^\top\mathbf{A}\hat{\mathbf{x}} = \mathbf{A}^\top\mathbf{y}$.
 
 <!--en:8bc4ca03-->
-- **솔버가 QR을 선호하는 이유:** $\mathbf{A}^\top\mathbf{A}$ 를 직접 만들면 $\kappa(\mathbf{A})$ 가 제곱되지만, $\mathbf{A} = \mathbf{Q}\mathbf{R}$ 은 조건수를 보존한다.
+- **솔버가 QR을 선호하는 이유**: $\mathbf{A}^\top\mathbf{A}$ 를 직접 만들면 $\kappa(\mathbf{A})$ 가 제곱되지만, $\mathbf{A} = \mathbf{Q}\mathbf{R}$ 은 조건수를 보존한다.
 
 <!--en:ff4ca9b1-->
 ::: {.slide title="그람–슈미트 과정과 QR 분해"}
@@ -620,13 +620,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [정규직교화]{.kicker}
 
 <!--en:7a6282f0-->
-- **순차적 사영 제거:** $\mathbf{q}_1, \ldots, \mathbf{q}_{j-1}$ 위로의 사영을 빼고 정규화한다: $\mathbf{v}_j = \mathbf{a}_j - \sum_{i<j}(\mathbf{q}_i\cdot\mathbf{a}_j)\mathbf{q}_i$, $\mathbf{q}_j = \mathbf{v}_j/\|\mathbf{v}_j\|$.
+- **순차적 사영 제거**: $\mathbf{q}_1, \ldots, \mathbf{q}_{j-1}$ 위로의 사영을 빼고 정규화한다: $\mathbf{v}_j = \mathbf{a}_j - \sum_{i<j}(\mathbf{q}_i\cdot\mathbf{a}_j)\mathbf{q}_i$, $\mathbf{q}_j = \mathbf{v}_j/\|\mathbf{v}_j\|$.
 
 <!--en:daa4d4fb-->
-- **$2 \times 2$ 계산 예제:** $\mathbf{a}_1 = (3, 4) \implies \mathbf{q}_1 = (0.6, 0.8)$; $\mathbf{a}_2 = (1, 0) \implies \mathbf{v}_2 = (0.64, -0.48) \implies \mathbf{q}_2 = (0.8, -0.6)$.
+- **$2 \times 2$ 계산 예제**: $\mathbf{a}_1 = (3, 4) \implies \mathbf{q}_1 = (0.6, 0.8)$; $\mathbf{a}_2 = (1, 0) \implies \mathbf{v}_2 = (0.64, -0.48) \implies \mathbf{q}_2 = (0.8, -0.6)$.
 
 <!--en:6da00f6f-->
-- **상삼각 분해 $\mathbf{A} = \mathbf{Q}\mathbf{R}$:** 단계를 역순으로 정리하면 $r_{ij} = \mathbf{q}_i\cdot\mathbf{a}_j$ ($i \le j$)가 된다.
+- **상삼각 분해 $\mathbf{A} = \mathbf{Q}\mathbf{R}$**: 단계를 역순으로 정리하면 $r_{ij} = \mathbf{q}_i\cdot\mathbf{a}_j$ ($i \le j$)가 된다.
 
 <!--en:286e457d-->
 ::: {.slide title="수계산 그람–슈미트 대 하우스홀더 QR"}
@@ -638,7 +638,7 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 2단계 그람–슈미트 직교화를 `np.linalg.qr`과 비교하면 열 부호 반전을 제외하고 동일한 정규직교 기저가 만들어짐을 확인할 수 있다:
 
 <!--en:b997392c-->
-**부동 소수점에서의 반사 변환:** 수치 라이브러리는 고전적 그람–슈미트 뺄셈 대신 하우스홀더 반사(Householder reflection)를 이용해 $\mathbf{A} = \mathbf{Q}\mathbf{R}$ 을 계산하므로, 열들이 거의 공선에 가까울 때도 기계 정밀도 수준의 직교성을 유지한다.
+**부동소수점에서의 반사 변환**: 수치 라이브러리는 고전적 그람–슈미트 뺄셈 대신 하우스홀더 반사를 이용해 $\mathbf{A} = \mathbf{Q}\mathbf{R}$ 을 계산하므로, 열들이 거의 공선에 가까울 때도 기계 정밀도 수준의 직교성을 유지한다.
 
 <!--en:dad93edf-->
 ::: {.slide title="고차원 공간에서의 코사인 유사도"}
@@ -647,13 +647,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [고차원 기하학]{.kicker}
 
 <!--en:fcad341a-->
-- **스케일 불변 방향 척도:** 코사인 유사도 $\cos\theta = (\mathbf{v}\cdot\mathbf{w})/(\|\mathbf{v}\|\|\mathbf{w}\|) \in [-1, 1]$ 은 순수한 방향 정렬만을 측정한다.
+- **스케일 불변 방향 척도**: 코사인 유사도 $\cos\theta = (\mathbf{v}\cdot\mathbf{w})/(\|\mathbf{v}\|\|\mathbf{w}\|) \in [-1, 1]$ 은 순수한 방향 정렬만을 측정한다.
 
 <!--en:58e0fc94-->
-- **밝기 불변성:** 이미지 밝기를 $10\%$ 로 줄이면 유클리드 거리는 변하지만 $\cos\theta = 1$ 은 그대로 유지된다.
+- **밝기 불변성**: 이미지 밝기를 $10\%$ 로 줄이면 유클리드 거리는 변하지만 $\cos\theta = 1$ 은 그대로 유지된다.
 
 <!--en:bbc6f58c-->
-- **검색 대 어텐션:** 대조 학습(SimCLR, CLIP)은 벡터를 정규화하는 반면, 어텐션은 $\mathbf{q}\cdot\mathbf{k}/\sqrt{d}$ 를 사용한다.
+- **검색 대 어텐션**: 대조 학습(SimCLR, CLIP)은 벡터를 정규화하는 반면, 어텐션은 $\mathbf{q}\cdot\mathbf{k}/\sqrt{d}$ 를 사용한다.
 
 <!--en:f448c7b3-->
 ::: {.slide title="ℝᵈ의 무작위 방향들은 거의 직교한다"}
@@ -662,14 +662,14 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [측도 집중]{.kicker}
 
 <!--en:4ad33aaa-->
-- **등방적 기준선:** 단위 벡터 $\mathbf{u} \in \mathbb{R}^d$ 를 고정하고 단위 구면에서 $\mathbf{v}$ 를 균등 추출하자. 회전 불변성에 의해 $\mathbf{u} = \mathbf{e}_1$ 로 두면 $\cos\theta = v_1$ 이다.
+- **등방적 기준선**: 단위 벡터 $\mathbf{u} \in \mathbb{R}^d$ 를 고정하고 단위 구면에서 $\mathbf{v}$ 를 균등 추출하자. 회전 불변성에 의해 $\mathbf{u} = \mathbf{e}_1$ 로 두면 $\cos\theta = v_1$ 이다.
 
 <!--en:6c0b2989-->
-- **평균과 분산:** 부호 대칭성에 의해 $\mathbb{E}[\cos\theta] = \mathbb{E}[v_1] = 0$ 이고, $\sum_{i=1}^d v_i^2 = 1$ 에 대한 좌표 대칭성에서 $d\,\mathbb{E}[v_1^2] = 1$ 이 따른다:
+- **평균과 분산**: 부호 대칭성에 의해 $\mathbb{E}[\cos\theta] = \mathbb{E}[v_1] = 0$ 이고, $\sum_{i=1}^d v_i^2 = 1$ 에 대한 좌표 대칭성에서 $d\,\mathbb{E}[v_1^2] = 1$ 이 따른다:
   $$\operatorname{Var}(\cos\theta) = \mathbb{E}[v_1^2] = \frac{1}{d}$$
 
 <!--en:f6f01709-->
-- **집중 스파이크:** 전형적인 무작위 코사인은 $1/\sqrt{d}$ 스케일($\mathbb{R}^{784}$ 에서 $\approx 0.036$)을 가지며 $0$($90^\circ$) 주위의 좁은 스파이크로 수축한다.
+- **집중 스파이크**: 전형적인 무작위 코사인은 $1/\sqrt{d}$ 스케일($\mathbb{R}^{784}$ 에서 $\approx 0.036$)을 가지며 $0$($90^\circ$) 주위의 좁은 스파이크로 수축한다.
 
 <!--en:da8845d5-->
 ::: {.slide title="무작위 벡터 대 실제 이미지의 코사인 시뮬레이션"}
@@ -693,13 +693,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [데이터 기하학]{.kicker}
 
 <!--en:e90f7b36-->
-- **양의 상한 이동 ($\approx 0.60 \pm 0.18$):** $[0, 1]^{784}$ 의 원본 픽셀들은 점곱이 결코 음수가 되지 않는 음이 아닌 영역에 놓인다.
+- **양의 상한 이동 ($\approx 0.60 \pm 0.18$)**: $[0, 1]^{784}$ 의 원본 픽셀들은 점곱이 결코 음수가 되지 않는 음이 아닌 영역에 놓인다.
 
 <!--en:ec842e69-->
-- **중심화 후 낮은 유효 차원 ($\approx 0.00 \pm 0.34$):** 평균 이미지를 빼면 코사인 중심은 $0$ 이 되지만 퍼짐 $0.34$ 는 유효 차원 $d_{\text{eff}} = 1/0.34^2 \approx 8.6$ 에 해당한다.
+- **중심화 후 낮은 유효 차원 ($\approx 0.00 \pm 0.34$)**: 평균 이미지를 빼면 코사인 중심은 $0$ 이 되지만 퍼짐 $0.34$ 는 유효 차원 $d_{\text{eff}} = 1/0.34^2 \approx 8.6$ 에 해당한다.
 
 <!--en:d4d1d8aa-->
-- **검색 벤치마크 원칙:** 코사인 유사도는 항상 *같은* 데이터 분포의 무작위 쌍과 비교해야 한다.
+- **검색 벤치마크 원칙**: 코사인 유사도는 항상 *같은* 데이터 분포의 무작위 쌍과 비교해야 한다.
 
 <!--en:7afc305b-->
 ::: {.slide title="내적 어텐션이 √d로 나누는 이유"}
@@ -708,13 +708,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [트랜스포머 기하학]{.kicker}
 
 <!--en:eab1533c-->
-- **분산 증가 ($\operatorname{Var}(\mathbf{q}\cdot\mathbf{k}) = d$):** 단위 분산을 갖는 독립 원소들에 대해 비상관 곱 $q_i k_i$ $d$ 개가 더해져 표준 편차 $\sqrt{d}$ 를 만든다.
+- **분산 증가 ($\operatorname{Var}(\mathbf{q}\cdot\mathbf{k}) = d$)**: 단위 분산을 갖는 독립 원소들에 대해 비상관 곱 $q_i k_i$ $d$ 개가 더해져 표준 편차 $\sqrt{d}$ 를 만든다.
 
 <!--en:1120da0b-->
-- **소프트맥스 포화 방지:** $d = 64$ 에서 원시 점수는 $\sigma = 8$ 을 가져 $1\sigma$ 차이가 $(0.9997, 0.0003)$ 으로 치닫지만, $\sqrt{d} = 8$ 로 나누면 $(0.73, 0.27)$ 로 안정된다.
+- **소프트맥스 포화 방지**: $d = 64$ 에서 원시 점수는 $\sigma = 8$ 을 가져 $1\sigma$ 차이가 $(0.9997, 0.0003)$ 으로 치닫지만, $\sqrt{d} = 8$ 로 나누면 $(0.73, 0.27)$ 로 안정된다.
 
 <!--en:6e319573-->
-- **$n$ 개 키에 대한 검색 임곗값:** 무작위 키 $n$ 개 중 최대 배경 코사인은 $\sqrt{2\ln n / d}$ 에 비례해 커진다.
+- **$n$ 개 키에 대한 검색 임곗값**: 무작위 키 $n$ 개 중 최대 배경 코사인은 $\sqrt{2\ln n / d}$ 에 비례해 커진다.
 
 <!--en:eb0e7757-->
 ::: {.slide title="초평면과 경계까지의 부호 있는 거리"}
@@ -723,14 +723,14 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [선형 결정 경계]{.kicker}
 
 <!--en:2e7febb2-->
-- **초평면 방정식:** $\mathbb{R}^d$ 에서 법선 $\mathbf{w} \neq \mathbf{0}$ 과 오프셋 $b$ 를 갖는 $\{\mathbf{x} : \mathbf{w}\cdot\mathbf{x} + b = 0\}$ 은 공간을 두 반공간($\gtrless 0$)으로 나누는 $(d-1)$ 차원 평평한 초평면이다.
+- **초평면 방정식**: $\mathbb{R}^d$ 에서 법선 $\mathbf{w} \neq \mathbf{0}$ 과 오프셋 $b$ 를 갖는 $\{\mathbf{x} : \mathbf{w}\cdot\mathbf{x} + b = 0\}$ 은 공간을 두 반공간($\gtrless 0$)으로 나누는 $(d-1)$ 차원 평평한 초평면이다.
 
 <!--en:c2267dda-->
-- **부호 있는 거리 공식:** 초평면 위의 임의의 점 $\mathbf{x}_0$($\mathbf{w}\cdot\mathbf{x}_0 = -b$)을 골라 $\mathbf{x} - \mathbf{x}_0$ 을 $\mathbf{w}$ 에 사영하면 다음을 얻는다:
+- **부호 있는 거리 공식**: 초평면 위의 임의의 점 $\mathbf{x}_0$($\mathbf{w}\cdot\mathbf{x}_0 = -b$)을 골라 $\mathbf{x} - \mathbf{x}_0$ 을 $\mathbf{w}$ 에 사영하면 다음을 얻는다:
   $$\text{dist}(\mathbf{x}) = \frac{\mathbf{w}\cdot(\mathbf{x} - \mathbf{x}_0)}{\|\mathbf{w}\|} = \frac{\mathbf{w}\cdot\mathbf{x} + b}{\|\mathbf{w}\|}$$
 
 <!--en:09a59ef3-->
-- **기하학적 마진:** 레이블 $y \in \{-1, +1\}$ 에 대해 마진 $y(\mathbf{w}\cdot\mathbf{x} + b)/\|\mathbf{w}\|$ 은 올바르게 분류될 때 양수이며 $(\mathbf{w}, b) \mapsto (c\mathbf{w}, cb)$ 에 대해 스케일 불변이다.
+- **기하학적 마진**: 레이블 $y \in \{-1, +1\}$ 에 대해 마진 $y(\mathbf{w}\cdot\mathbf{x} + b)/\|\mathbf{w}\|$ 은 올바르게 분류될 때 양수이며 $(\mathbf{w}, b) \mapsto (c\mathbf{w}, cb)$ 에 대해 스케일 불변이다.
 
 <!--en:82739b85-->
 ::: {.slide title="최근접 평균 분류는 단 하나의 초평면이다"}
@@ -739,10 +739,10 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [선형 분류기]{.kicker}
 
 <!--en:8dbf045f-->
-- **이차항 상쇄:** $\|\mathbf{x} - \bar{\mathbf{x}}_1\|^2 < \|\mathbf{x} - \bar{\mathbf{x}}_0\|^2$ 을 전개하면 양변에서 $\|\mathbf{x}\|^2$ 이 사라진다.
+- **이차항 상쇄**: $\|\mathbf{x} - \bar{\mathbf{x}}_1\|^2 < \|\mathbf{x} - \bar{\mathbf{x}}_0\|^2$ 을 전개하면 양변에서 $\|\mathbf{x}\|^2$ 이 사라진다.
 
 <!--en:5eb1a43a-->
-- **수직이등분 초평면:** 법선 $\mathbf{w} = \bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_0$ 과 중점 오프셋 $b = -\mathbf{w}\cdot\tfrac{1}{2}(\bar{\mathbf{x}}_0 + \bar{\mathbf{x}}_1)$ 만으로 티셔츠 대 바지에서 정확도 $92\%$ 에 도달한다.
+- **수직이등분 초평면**: 법선 $\mathbf{w} = \bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_0$ 과 중점 오프셋 $b = -\mathbf{w}\cdot\tfrac{1}{2}(\bar{\mathbf{x}}_0 + \bar{\mathbf{x}}_1)$ 만으로 티셔츠 대 바지에서 정확도 $92\%$ 에 도달한다.
 
 <!--en:5470f574-->
 ::: {.slide title="부호 있는 거리 히스토그램과 클래스 중첩"}
@@ -751,13 +751,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [오류 분석]{.kicker}
 
 <!--en:c26972f0-->
-- **$\mathbf{w}$ 방향 1차원 사영:** 테스트 이미지 $2{,}000$ 장을 모두 법선 $\mathbf{w} = \bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_0$ 에 사영하면 각 $784$ 픽셀 이미지가 경계로부터의 부호 있는 거리 $(\mathbf{w}\cdot\mathbf{x} + b)/\|\mathbf{w}\|$ 로 압축된다.
+- **$\mathbf{w}$ 방향 1차원 사영**: 테스트 이미지 $2{,}000$ 장을 모두 법선 $\mathbf{w} = \bar{\mathbf{x}}_1 - \bar{\mathbf{x}}_0$ 에 사영하면 각 $784$ 픽셀 이미지가 경계로부터의 부호 있는 거리 $(\mathbf{w}\cdot\mathbf{x} + b)/\|\mathbf{w}\|$ 로 압축된다.
 
 <!--en:981006e8-->
-- **$\mp\|\mathbf{w}\|/2 \approx \mp 3.2$ 의 클래스 평균 ($\mp 4$ 부근 정점):** 티셔츠는 음수 쪽에 넓은 분포($\sigma \approx 2.4$)를, 바지는 양수 쪽에 뾰족한 정점($\sigma \approx 1.7$)을 형성한다.
+- **$\mp\|\mathbf{w}\|/2 \approx \mp 3.2$ 의 클래스 평균 ($\mp 4$ 부근 정점)**: 티셔츠는 음수 쪽에 넓은 분포($\sigma \approx 2.4$)를, 바지는 양수 쪽에 뾰족한 정점($\sigma \approx 1.7$)을 형성한다.
 
 <!--en:5ac9a725-->
-- **꼬리 중첩 ($169$ 개 오류):** 경계가 각 클래스 중심에서 $1.4\sigma$ 에서 $1.9\sigma$ 거리에 놓이므로 꼬리가 0을 가로질러 겹친다(티셔츠 $101$ 장, 바지 $68$ 장 오분류).
+- **꼬리 중첩 ($169$ 개 오류)**: 경계가 각 클래스 중심에서 $1.4\sigma$ 에서 $1.9\sigma$ 거리에 놓이므로 꼬리가 0을 가로질러 겹친다(티셔츠 $101$ 장, 바지 $68$ 장 오분류).
 
 <!--en:2e2673f0-->
 ::: {.slide title="분산이 큰 클래스 쌍에서 최근접 평균이 실패하는 이유"}
@@ -766,13 +766,13 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [분류기의 한계]{.kicker}
 
 <!--en:6621ae01-->
-- **신호 대 퍼짐 비율:** 중점 규칙은 오직 클래스 중심 $\bar{\mathbf{x}}_0, \bar{\mathbf{x}}_1$ 만 볼 뿐 각 점 구름이 $\mathbf{w}$ 를 따라 얼마나 넓게 퍼지는지 무시한다:
+- **신호 대 퍼짐 비율**: 중점 규칙은 오직 클래스 중심 $\bar{\mathbf{x}}_0, \bar{\mathbf{x}}_1$ 만 볼 뿐 각 점 구름이 $\mathbf{w}$ 를 따라 얼마나 넓게 퍼지는지 무시한다:
 
 <!--en:36b1ca05-->
-- **$92\%$ 에서 $72\%$ 로의 하락:** 시각적으로 비슷한 의류(티셔츠 대 셔츠, 풀오버 대 코트)에서는 절반 거리 $\|\mathbf{w}\|/2$ 이 $0.6\sigma$–$1.0\sigma$ 로 줄어들어 경계가 두 점 구름을 관통한다.
+- **$92\%$ 에서 $72\%$ 로의 하락**: 시각적으로 비슷한 의류(티셔츠 대 셔츠, 풀오버 대 코트)에서는 절반 거리 $\|\mathbf{w}\|/2$ 이 $0.6\sigma$–$1.0\sigma$ 로 줄어들어 경계가 두 점 구름을 관통한다.
 
 <!--en:f189fd46-->
-- **적층된 초평면으로서의 층:** 선형 층 $\mathbf{A}\mathbf{x} + \mathbf{b}$ 는 $m$ 개의 초평면 점수를 병렬로 평가하며(행당 하나), 피셔 판별식·소프트맥스 회귀·심층 표현 학습은 분산이 큰 방향을 피해 법선을 기울인다.
+- **적층된 초평면으로서의 층**: 선형 층 $\mathbf{A}\mathbf{x} + \mathbf{b}$ 는 $m$ 개의 초평면 점수를 병렬로 평가하며(행당 하나), 피셔 판별식·소프트맥스 회귀·심층 표현 학습은 분산이 큰 방향을 피해 법선을 기울인다.
 
 <!--en:7ed1e7fb-->
 ::: {.slide title="개념 점검: 사영, 코사인, 초평면"}
@@ -781,19 +781,19 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 [개념 점검]{.kicker}
 
 <!--en:6bb59b70-->
-1. **사영과 피타고라스 정리:** $\mathbf{v} = (3, 2)$ 를 $\mathbf{w} = (2, 1)$ 위로 사영하고 잔차 $\mathbf{r}$ 를 구한 뒤 $\|\mathbf{v}\|^2 = \|\operatorname{proj}_{\mathbf{w}}\mathbf{v}\|^2 + \|\mathbf{r}\|^2$ 을 확인하라.
+1. **사영과 피타고라스 정리**: $\mathbf{v} = (3, 2)$ 를 $\mathbf{w} = (2, 1)$ 위로 사영하고 잔차 $\mathbf{r}$ 을 구한 뒤 $\|\mathbf{v}\|^2 = \|\operatorname{proj}_{\mathbf{w}}\mathbf{v}\|^2 + \|\mathbf{r}\|^2$ 을 확인하라.
 
 <!--en:327acaa2-->
-2. **어텐션 스케일링:** 차원 $d = 100$ 이고 쿼리/키 원소가 단위 분산을 갖는 트랜스포머 헤드에서 스케일링 전 원시 점곱 $\mathbf{q}\cdot\mathbf{k}$ 의 표준 편차는 얼마인가?
+2. **어텐션 스케일링**: 차원 $d = 100$ 이고 쿼리/키 원소가 단위 분산을 갖는 트랜스포머 헤드에서 스케일링 전 원시 점곱 $\mathbf{q}\cdot\mathbf{k}$ 의 표준 편차는 얼마인가?
 
 <!--en:fc0cdb87-->
-3. **초평면 행 관점:** $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ 과 $\mathbf{x} = (2, -1)$ 에 대해, $\mathbf{A}$ 의 두 행이 정의하는 원점 초평면들까지 $\mathbf{x}$ 의 부호 있는 거리는 각각 얼마인가?
+3. **초평면 행 관점**: $\mathbf{A} = \left(\begin{smallmatrix}1&2\\-1&3\end{smallmatrix}\right)$ 과 $\mathbf{x} = (2, -1)$ 에 대해, $\mathbf{A}$ 의 두 행이 정의하는 원점 초평면들까지 $\mathbf{x}$ 의 부호 있는 거리는 각각 얼마인가?
 
 <!--en:c334d885-->
-**정답:**
-**1.** $t^\star = \frac{8}{5} = 1.6$ 이므로 $\operatorname{proj}_{\mathbf{w}}\mathbf{v} = (3.2, 1.6)$ 이고 $\mathbf{r} = (-0.2, 0.4)$ 이며, $\mathbf{r}\cdot\mathbf{w} = 0$ 과 $13 = 12.8 + 0.2$ 를 만족한다.
-**2.** $\operatorname{Std}(\mathbf{q}\cdot\mathbf{k}) = \sqrt{d} = 10$ 이며, 이 때문에 어텐션은 점수를 $\sqrt{100} = 10$ 으로 나눈다.
-**3.** 1행은 $\mathbf{a}_1\cdot\mathbf{x} = 0$(초평면 1 바로 위에 놓임), 2행은 $\mathbf{a}_2\cdot\mathbf{x} = -5$ 이므로 부호 있는 거리는 $-5/\sqrt{10} \approx -1.58$ 이다.
+**정답**:
+**1**. $t^\star = \frac{8}{5} = 1.6$ 이므로 $\operatorname{proj}_{\mathbf{w}}\mathbf{v} = (3.2, 1.6)$ 이고 $\mathbf{r} = (-0.2, 0.4)$ 이며, $\mathbf{r}\cdot\mathbf{w} = 0$ 과 $13 = 12.8 + 0.2$ 를 만족한다.
+**2**. $\operatorname{Std}(\mathbf{q}\cdot\mathbf{k}) = \sqrt{d} = 10$ 이며, 이 때문에 어텐션은 점수를 $\sqrt{100} = 10$ 으로 나눈다.
+**3**. 1행은 $\mathbf{a}_1\cdot\mathbf{x} = 0$(초평면 1 바로 위에 놓임), 2행은 $\mathbf{a}_2\cdot\mathbf{x} = -5$ 이므로 부호 있는 거리는 $-5/\sqrt{10} \approx -1.58$ 이다.
 
 <!--en:a1a0ae70-->
 ::: {.slide title="요약: 벡터, 각도, 사영"}
@@ -808,7 +808,7 @@ $\mathbf{A}\mathbf{x}$ 를 행 단위로 읽으면 선형 층이 초평면 검�
 | **직선 사영** | $\operatorname{proj}_{\mathbf{w}}\mathbf{v} = \frac{\mathbf{v}\cdot\mathbf{w}}{\mathbf{w}\cdot\mathbf{w}}\mathbf{w}$ | 잔차 $\mathbf{r} = \mathbf{v} - \operatorname{proj}_{\mathbf{w}}\mathbf{v} \perp \mathbf{w}$; 피타고라스 정리 $\|\mathbf{v}\|^2 = \|\operatorname{proj}\|^2 + \|\mathbf{r}\|^2$ |
 
 <!--en:f162a735-->
-| **코시–슈바르츠와 각도** | $|\mathbf{v}\cdot\mathbf{w}| \le \|\mathbf{v}\|\|\mathbf{w}\|$, $\cos\theta = \frac{\mathbf{v}\cdot\mathbf{w}}{\|\mathbf{v}\|\|\mathbf{w}\|}$ | 임의의 차원에서 코사인을 $[-1, 1]$ 에 유지; 부동 소수점에서는 $[-1, 1]$ 로 클리핑 |
+| **코시–슈바르츠와 각도** | $|\mathbf{v}\cdot\mathbf{w}| \le \|\mathbf{v}\|\|\mathbf{w}\|$, $\cos\theta = \frac{\mathbf{v}\cdot\mathbf{w}}{\|\mathbf{v}\|\|\mathbf{w}\|}$ | 임의의 차원에서 코사인을 $[-1, 1]$ 에 유지; 부동소수점에서는 $[-1, 1]$ 로 클리핑 |
 
 <!--en:8937a78b-->
 | **부분 공간 사영 행렬** | $\mathbf{P} = \mathbf{Q}\mathbf{Q}^\top$ ($\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_k$) | $S$ 내 유일한 최근접 점; 멱등성($\mathbf{P}^2 = \mathbf{P}$) 및 대칭성($\mathbf{P}^\top = \mathbf{P}$) |

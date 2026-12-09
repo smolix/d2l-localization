@@ -5,7 +5,7 @@
 :numref:`sec_deeprl` 말미에서 정책 신경망은 진자를 흔들어 올려 균형을 잡는 법을 배웠지만 수십만 환경 스텝을 치른 뒤에야 가능했습니다. 1,600스텝짜리 배치는 업데이트 한 번을 수행한 뒤 곧바로 버려졌습니다. 시뮬레이터에서는 그러한 스텝이 저렴합니다. 그러나 로봇 팔에서는 그렇지 않습니다. 매 스텝이 실제 시간을 소모하고 하드웨어를 마모시키며 무언가를 망가뜨릴 위험을 안고 있습니다. 이 절에서는 에이전트가 단 몇천 스텝만으로 똑같은 제어기를 학습할 수 있는 방법을 묻습니다.
 
 <!--en:bb369864-->
-이미 만나 본 두 가지 아이디어가 이득의 대부분을 이끌어 냅니다. :numref:`sec_dqn` 에서 훈련에 사용했던 과거 전이 버퍼인 리플레이는 이전 정책이 고른 행동들로부터 크리틱이 배울 수 있기만 하다면 모든 전이가 한 번 대신 여러 번의 업데이트를 구동하게 해 줍니다. 그러면 :numref:`sec_deeprl` 의 경로별 그레이디언트가 행동 자체를 통해 그 크리틱을 미분함으로써 액터를 움직입니다. DDPG :cite:`Lillicrap.Hunt.Pritzel.ea.2016` 는 결정론적 액터로 이 두 아이디어를 결합했으나 크리틱을 타고 오르는 액터가 크리틱의 오차까지 함께 타고 오르는 탓에 불안정했습니다. TD3 :cite:`Fujimoto.vanHoof.Meger.2018` 는 이 문제의 상당 부분을 :numref:`subsec_dqn-max-bias` 의 최대화 편향에서 찾고 두 개의 크리틱을 훈련해 더 낮은 쪽을 신뢰했습니다. 소프트 액터-크리틱(Soft Actor-Critic, SAC) :cite:`Haarnoja.Zhou.Abbeel.ea.2018,Haarnoja.Zhou.Hartikainen.ea.2018` 은 이 두 가지 보완책을 모두 유지하면서 세 번째 아이디어인 :numref:`sec_regularized` 의 엔트로피 보상을 추가합니다. 정책이 무작위성을 유지한 대가로 보상을 받으므로, 자신의 크리틱에 맞서 훈련되는 액터가 현재 크리틱이 선호하는 단일 행동으로 붕괴하는 대신 계속해서 탐험을 이어갑니다.
+이미 만나 본 두 가지 아이디어가 이득의 대부분을 이끌어 냅니다. :numref:`sec_dqn` 에서 훈련에 사용했던 과거 전이 버퍼인 리플레이는 이전 정책이 고른 행동들로부터 크리틱이 배울 수 있기만 하다면 모든 전이가 한 번 대신 여러 번의 업데이트를 구동하게 해 줍니다. 그러면 :numref:`sec_deeprl` 의 경로별 그레이디언트가 행동 자체를 통해 그 크리틱을 미분함으로써 액터를 움직입니다. DDPG :cite:`Lillicrap.Hunt.Pritzel.ea.2016` 는 결정론적 액터로 이 두 아이디어를 결합했으나 크리틱을 타고 오르는 액터가 크리틱의 오차까지 함께 타고 오르는 탓에 불안정했습니다. TD3 :cite:`Fujimoto.vanHoof.Meger.2018` 는 이 문제의 상당 부분을 :numref:`subsec_dqn-max-bias` 의 최대화 편향에서 찾고 두 개의 크리틱을 훈련해 더 낮은 쪽을 신뢰했습니다. 소프트 액터-크리틱(soft actor-critic, SAC) :cite:`Haarnoja.Zhou.Abbeel.ea.2018,Haarnoja.Zhou.Hartikainen.ea.2018` 은 이 두 가지 보완책을 모두 유지하면서 세 번째 아이디어인 :numref:`sec_regularized` 의 엔트로피 보상을 추가합니다. 정책이 무작위성을 유지한 대가로 보상을 받으므로, 자신의 크리틱에 맞서 훈련되는 액터가 현재 크리틱이 선호하는 단일 행동으로 붕괴하는 대신 계속해서 탐험을 이어갑니다.
 
 <!--en:7d62f33b-->
 한 문장으로 요약하면, SAC는 정책의 엔트로피를 보상에 더하고 리플레이된 전이들로부터 그 결과 가치를 비활성 정책 방식으로 학습하며 자신이 샘플링한 행동을 통해 크리틱을 미분하여 액터를 움직입니다. 이때 두 가지 세부 사항에 주의가 필요합니다. $[-2, 2]$ 에 갇힌 토크는 이제 그레이디언트가 행동을 통과해 흐르므로 올바른 밀도를 갖춘 유계 정책이 필요합니다. 또한 엔트로피 가중치는 보상 스케일에 맞아야 하므로 SAC는 이를 고정하는 대신 학습합니다. 엔트로피 정칙화 목적 함수의 평가 스텝과 개선 스텝을 유도하고, 유계 정책을 구축해 점검하며, 업데이트를 조립한 뒤 진자에 몇 스텝이 필요한지와 크리틱의 예측을 어디까지 신뢰할 수 있는지 측정해 보겠습니다.
@@ -71,13 +71,13 @@
 만약 각 상태에서의 최대화가 정확하다면 개선 스텝은 모든 곳에서 소프트 가치를 끌어올릴 것입니다.
 
 <!--en:d1c07b76-->
-**명제.** 보상과 엔트로피가 유계이고 정책족 $\Pi$ 가 $\pi_{\textrm{old}}$ 를 포함하며 테이블처럼 각 상태에서의 정책을 독립적으로 고를 수 있다고 하자. 만약 모든 $s$ 에서 $\pi_{\textrm{new}}(\cdot \mid s)$ 가 $\Pi$ 위에서 $\mathbb{E}_{a \sim \pi}\big[ Q^{\pi_{\textrm{old}}}(s, a) \big] + \beta H(\pi(\cdot \mid s))$ 를 최대화한다면 모든 곳에서 $V^{\pi_{\textrm{new}}} \geq V^{\pi_{\textrm{old}}}$ 가 성립한다.
+**명제.** 보상과 엔트로피가 유계이고 정책족 $\Pi$ 가 $\pi_{\textrm{old}}$ 를 포함하며 테이블처럼 각 상태에서의 정책을 독립적으로 고를 수 있다고 합시다. 만약 모든 $s$ 에서 $\pi_{\textrm{new}}(\cdot \mid s)$ 가 $\Pi$ 위에서 $\mathbb{E}_{a \sim \pi}\big[ Q^{\pi_{\textrm{old}}}(s, a) \big] + \beta H(\pi(\cdot \mid s))$ 를 최대화한다면 모든 곳에서 $V^{\pi_{\textrm{new}}} \geq V^{\pi_{\textrm{old}}}$ 가 성립합니다.
 
 <!--en:df01ce48-->
-**증명.** $s_t$ 에서 $\pi_{\textrm{new}}$ 의 엔트로피를 $H_t$ 라 쓰자. $\pi_{\textrm{old}} \in \Pi$ 이므로 $s_0 = s$ 에서의 최적성과 $Q^{\pi_{\textrm{old}}}(s, a) = r(s, a) + \gamma\, \mathbb{E}[V^{\pi_{\textrm{old}}}(s_1)]$ 을 차례로 적용하면 다음을 얻는다:
+**증명.** $s_t$ 에서 $\pi_{\textrm{new}}$ 의 엔트로피를 $H_t$ 라 씁시다. $\pi_{\textrm{old}} \in \Pi$ 이므로 $s_0 = s$ 에서의 최적성과 $Q^{\pi_{\textrm{old}}}(s, a) = r(s, a) + \gamma\, \mathbb{E}[V^{\pi_{\textrm{old}}}(s_1)]$ 을 차례로 적용하면 다음을 얻습니다:
 
 <!--en:481a4431-->
-같은 부등식을 $V^{\pi_{\textrm{old}}}(s_1)$ 에, 이어서 $V^{\pi_{\textrm{old}}}(s_2)$ 에 차례로 $n$ 번 반복 적용하면 $V^{\pi_{\textrm{old}}}(s) \leq \mathbb{E}_{\pi_{\textrm{new}}}\big[ \sum_{t < n} \gamma^t (r_t + \beta H_t) \big] + \gamma^n\, \mathbb{E}\big[V^{\pi_{\textrm{old}}}(s_n)\big]$ 을 얻는다. 가치가 유계이므로 $n \to \infty$ 일 때 마지막 항은 0으로 사라지고 합은 $V^{\pi_{\textrm{new}}}(s)$ 로 수렴한다. $\blacksquare$
+같은 부등식을 $V^{\pi_{\textrm{old}}}(s_1)$ 에, 이어서 $V^{\pi_{\textrm{old}}}(s_2)$ 에 차례로 $n$ 번 반복 적용하면 $V^{\pi_{\textrm{old}}}(s) \leq \mathbb{E}_{\pi_{\textrm{new}}}\big[ \sum_{t < n} \gamma^t (r_t + \beta H_t) \big] + \gamma^n\, \mathbb{E}\big[V^{\pi_{\textrm{old}}}(s_n)\big]$ 을 얻습니다. 가치가 유계이므로 $n \to \infty$ 일 때 마지막 항은 0으로 사라지고 합은 $V^{\pi_{\textrm{new}}}(s)$ 로 수렴합니다. $\blacksquare$
 
 <!--en:700227f8-->
 SAC는 크리틱이 아직 학습 중인 상태에서 각 손실에 대해 그레이디언트 스텝을 한 번만 밟으므로 이 명제는 실제 실행 루프가 아니라 이상적인 정확 알고리즘을 설명합니다(:citet:`Haarnoja.Zhou.Abbeel.ea.2018` 의 부록 B에 전체 논증이 실려 있습니다).
@@ -437,7 +437,7 @@ SAC는 비활성 정책 액터-크리틱으로 보상 더하기 엔트로피를 
 - **하드 클리핑이 실패하는 이유**: $|u| > c$ 에서 $\frac{d}{du}\textrm{clip}(u, -c, c) = 0$ 이 되어 경로별 액터 그레이디언트가 사라지고, 꼬리 질량이 $\pm c$ 에 쌓여 연속 밀도 $\log \pi(a \mid s)$ 가 정의되지 않는다.
 
 <!--en:35b3cbdc-->
-- **매끄러운 압축 가우스 분포**: $u \sim \mathcal{N}(\mu_\theta(s), \sigma_\theta(s)^2)$ 를 뽑아 $a = c\tanh(u) \in (-c, c)$ 로 두면 모든 곳에서 $da/du = c(1 - \tanh^2 u) > 0$ 이 유지된다.
+- **매끄러운 압축 가우스 분포**: $u \sim \mathcal{N}(\mu_\theta(s), \sigma_\theta(s)^2)$ 를 샘플링해 $a = c\tanh(u) \in (-c, c)$ 로 두면 모든 곳에서 $da/du = c(1 - \tanh^2 u) > 0$ 이 유지된다.
 
 <!--en:f26f37a7-->
 ::: {.slide title="tanh 변수 변환 야코비 행렬"}
@@ -691,7 +691,7 @@ SAC의 수학적 작동 원리를 점검해 보자:
 | SAC 구성 요소 | 수학적 표현 | 해결하는 문제 | Pendulum 실측 효과 |
 
 <!--en:1fe5cca1-->
-| **소프트 크리틱 타깃** | $r + \gamma(1-\textrm{term})\big(\min_j Q_{w_j^-}(s', \tilde{a}') - \beta \log \pi_\theta(\tilde{a}' \mid s')\big)$ | 중요도 비율 없는 비활성 정책 가치 추정 | 새로 뽑은 단일 표본 $\tilde{a}'$ 로 보상 + 미래 엔트로피 평가 |
+| **소프트 크리틱 타깃** | $r + \gamma(1-\textrm{term})\big(\min_j Q_{w_j^-}(s', \tilde{a}') - \beta \log \pi_\theta(\tilde{a}' \mid s')\big)$ | 중요도 비율 없는 비활성 정책 가치 추정 | 새로 뽑은 표본 1개($\tilde{a}'$)로 보상 + 미래 엔트로피 평가 |
 
 <!--en:946fa5b5-->
 | **경로별 액터 손실** | $\mathbb{E}_{s, z}\big[\beta \log \pi_\theta(\tilde{a}_\theta \mid s) - \min_j Q_{w_j}(s, \tilde{a}_\theta)\big]$ | 스코어 함수 그레이디언트의 높은 분산 | 직접적인 $\partial Q / \partial a$ 기울기; REINFORCE 대비 $\sim 50\times$ 스텝 절감 |

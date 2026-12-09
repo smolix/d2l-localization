@@ -38,3 +38,18 @@ e9803d8e: Korean SOV word order reorders inline tokens.
 48fabfc6: Korean SOV word order reorders inline tokens.
 eb3b5d8a: Korean SOV word order reorders inline tokens.
 2ae52d58: Korean SOV word order reorders inline tokens.
+- `f6955fbe`: §1.1 theorem statement 합니다체
+- `c8c93c52`: §1.1 theorem remark 합니다체
+- `990c587d`: §2.3 phonological particle ('이 분의 엘 에타 [eta]' / '이 [i]', Class V); §2.3 phonological particle (Class V)
+- `8ed9abca`: §3.3 deduplicate intra-file gloss
+- `ba7a84bb`: §2.4 place colon outside bold lead-in
+- `8067869d`: §2.4 place colon outside bold lead-in
+- `5eaf58c5`: §2.4 place colon outside bold lead-in
+- `b30ad441`: §2.4 place colon outside bold lead-in
+- `e691d3e9`: §2.4 place colon outside bold lead-in
+- `2380a225`: §2.4 place colon outside bold lead-in
+- `f20fdef3`: §6.2 canonical kicker
+- `ad81c0e9`: §3.3 strip forbidden slide_text gloss
+- `850c7493`: §2.4 place colon outside bold lead-in
+- `b82f3a28`: §2.4 place colon outside bold lead-in
+- `090f45e8`: §2.4 place colon outside bold lead-in

@@ -6,3 +6,6 @@
 737ab418: Korean SOV word order reorders inline tokens.
 2cc63625: Korean SOV word order reorders inline tokens.
 c5a46a49: Korean SOV word order reorders inline tokens.
+- `7d26260e`: replace customer-service -하시기 바랍니다 with academic 합니다체 in body prose (§1.1)
+- `0778c93d`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `5c9d74f5`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)

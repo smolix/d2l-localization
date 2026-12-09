@@ -17,3 +17,8 @@ d4c5362d: Korean SOV word order reorders inline tokens.
 a75ecaf2: Korean SOV word order reorders inline tokens.
 57a5cb31: Korean SOV word order reorders inline tokens.
 0fa73d66: Korean SOV word order reorders inline tokens.
+- `7ab5b8c6`: Nominalize proposition title to remove 한다체 parenthetical (§1.1)
+- `e5f02348`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `2264e929`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `8073ff85`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `c0526a26`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

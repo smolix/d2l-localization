@@ -9,3 +9,4 @@ a0d57b26: Korean SOV word order reorders inline tokens.
 7b102511: Korean SOV word order reorders inline tokens.
 4cb400c9: Korean SOV word order reorders inline tokens.
 905d616c: Korean SOV word order reorders inline tokens.
+- `7da238f9`: §2.3.B ‘XOR[엑스오알]’ 뒤 조사 ‘과’ 교정

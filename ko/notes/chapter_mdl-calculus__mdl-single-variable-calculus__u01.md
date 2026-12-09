@@ -31,3 +31,26 @@ db1414f0: Korean SOV word order reorders inline tokens.
 f96fca0b: Korean SOV word order reorders inline tokens.
 dfc583bd: Korean SOV word order reorders inline tokens.
 6efd2909: Korean SOV word order reorders inline tokens.
+- `0e6811d7`: §8.1 canonical Part I title 기초편
+- `388165f1`: §3.3 Rule 3 lowercase common-noun gloss
+- `f5a905ad`: §2.4 place colon outside bold lead-in
+- `64689552`: §2.4 place colon outside bold lead-in
+- `bd04062e`: §2.4 place colon outside bold lead-in
+- `3f749b9b`: §2.4 place colon outside bold lead-in
+- `5ae918a8`: §2.4 place colon outside bold lead-in
+- `b598fc10`: §2.4 place colon outside bold lead-in
+- `84bed6ed`: §2.4 place colon outside bold lead-in
+- `dfbcc6ff`: §2.4 place colon outside bold lead-in
+- `ca911025`: §2.4 place colon outside bold lead-in
+- `fe3a86b1`: §2.4 place colon outside bold lead-in
+- `9afb68f7`: §2.4 place colon outside bold lead-in
+- `38416a1c`: §2.4 place colon outside bold lead-in
+- `5e9e1d6c`: §2.4 place colon outside bold lead-in
+- `e3076e2b`: §2.4 place colon outside bold lead-in
+- `c203bec8`: §2.4 place colon outside bold lead-in
+- `d0be923e`: §2.4 place colon outside bold lead-in
+- `7484a6ca`: §6.2 canonical kicker
+- `3997496a`: §2.4 place colon outside bold lead-in
+- `59f447b2`: §2.4 place colon outside bold lead-in
+- `bcea6079`: §2.4 place colon outside bold lead-in
+- `1ce7d571`: §2.4 place colon outside bold lead-in

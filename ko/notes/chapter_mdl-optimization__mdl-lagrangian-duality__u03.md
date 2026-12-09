@@ -17,3 +17,13 @@ b2f67a97: Korean SOV word order reorders inline tokens.
 f2f8fe4e: Korean SOV word order reorders inline tokens.
 3d50d0bf: Korean SOV word order reorders inline tokens.
 f780dc02: Korean SOV word order reorders inline tokens.
+- `c38c6829`: Nominalize proposition title and convert prose to 합니다체 (§1.1)
+- `84e66b9f`: Convert proposition statement to 합니다체 (§1.1)
+- `278a6978`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `1ef9ea18`: Deduplicate intra-file English gloss '(shadow price)' (§3.3 Rule 2)
+- `28214bb8`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `dd0b2ccc`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `1847b3ff`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `149fc90c`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `fd0dbf9d`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `57672f7c`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

@@ -22,3 +22,6 @@ ef44c4c5: Korean SOV word order reorders inline tokens.
 052be68a: Korean SOV word order reorders inline tokens.
 2d53b279: Korean SOV word order reorders inline tokens.
 77c44d3d: Korean SOV word order reorders inline tokens.
+- `6cb6e02d`: §6.2 Concept Check 슬라이드 제목 표준화('개념 점검: ')
+- `bddada72`: §6.2 Concept Check 슬라이드 제목 표준화('개념 점검: ')
+- `c5a222f8`: §6.2 Key Takeaways 키커 표준화('핵심 요약')

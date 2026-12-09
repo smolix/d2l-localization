@@ -68,31 +68,31 @@
 $f$, $g_i$, $h_j$ 에 볼록성이나 미분 가능성조차 포함해 그 어떤 가정도 두지 않은 채 $q$ 의 두 가지 근본 성질이 성립합니다.
 
 <!--en:f61675fa-->
-**명제 (쌍대 함수는 오목하다).** *임의의 주 문제(primal problem)에 대해 :eqref:`eq_mdl-opt-dual-function` 의 $q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 는 오목하다.*
+**명제 (쌍대 함수의 오목성).** *임의의 주 문제(primal problem)에 대해 :eqref:`eq_mdl-opt-dual-function` 의 $q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 는 오목합니다.*
 
 <!--en:a6b2ddff-->
-**증명.** 임의의 $\mathbf{x} \in \mathcal{D}$ 를 고정하자. 승수들이 $\mathcal{L}$ 에 선형으로 들어가므로 사상 $(\boldsymbol{\lambda}, \boldsymbol{\nu}) \mapsto \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu})$ 는 아핀이다. 쌍대 함수 $q$ 는 이 아핀 함수족의 점별 하한이다. 따라서 그래프 위 또는 아래에 놓이는 점들의 집합인 **하이포그래프**(hypograph)는 이 아핀 함수들 아래쪽 반공간들의 교집합이다. 볼록 집합들의 임의의 교집합은 볼록하므로 $q$ 는 오목하다. $\blacksquare$
+**증명.** 임의의 $\mathbf{x} \in \mathcal{D}$ 를 고정합시다. 승수들이 $\mathcal{L}$ 에 선형으로 들어가므로 사상 $(\boldsymbol{\lambda}, \boldsymbol{\nu}) \mapsto \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu})$ 는 아핀입니다. 쌍대 함수 $q$ 는 이 아핀 함수족의 점별 하한입니다. 따라서 그래프 위 또는 아래에 놓이는 점들의 집합인 **하이포그래프**(hypograph)는 이 아핀 함수들 아래쪽 반공간들의 교집합입니다. 볼록 집합들의 임의의 교집합은 볼록하므로 $q$ 는 오목합니다. $\blacksquare$
 
 <!--en:b449d6fc-->
 :numref:`fig_mdl-opt-dual-envelope` 에서는 클리핑 문제에 대해 이 구성을 그려 보여 줍니다. 각 파선은 고정된 한 $\mathbf{x}$ 의 라그랑주 함수를 $\lambda$ 의 함수로 그린 직선이며 $q$ 는 그 모든 직선 아래에 머무는 곡선입니다. 클리핑 문제의 목적 함수는 마침 볼록하지만 논증에서는 그 사실을 한 번도 쓰지 않았습니다. 직선들의 하방 포락선(lower envelope)은 $f$ 와 $g$ 가 어떤 모양을 띠든 오목합니다.
 
 <!--en:8dd7c903-->
-![하방 포락선으로서의 클리핑 문제 쌍대 함수. 고정된 각 $\mathbf{x}$ 가 직선 $\lambda \mapsto \mathcal{L}(\mathbf{x}, \lambda)$(파선) 하나씩을 기여하며 $q(\lambda)$ 는 이 직선들이 $\lambda$ 에서 취하는 가장 낮은 값이다. 그려진 직선들은 여러 $\lambda$ 값에서의 최소화점 $\mathbf{x}(\lambda) = \mathbf{x}_0/(1+\lambda)$ 에 속하며 각각 자기 자신의 $\lambda$ 에서 $q$ 에 접한다(점). $\mathbf{x}^\star = \mathbf{x}(4)$ 의 직선은 $g(\mathbf{x}^\star) = 0$ 이므로 수평이며 최대점 $d^\star = q(4) = p^\star = 8$ 에서 $q$ 에 접한다.](../img/mdl-opt-dual-envelope.svg)
+![하방 포락선으로서의 클리핑 문제 쌍대 함수. 고정된 각 $\mathbf{x}$ 가 직선 $\lambda \mapsto \mathcal{L}(\mathbf{x}, \lambda)$(파선) 하나씩을 기여하며 $q(\lambda)$ 는 이 직선들이 $\lambda$ 에서 취하는 가장 낮은 값입니다. 그려진 직선들은 여러 $\lambda$ 값에서의 최소화점 $\mathbf{x}(\lambda) = \mathbf{x}_0/(1+\lambda)$ 에 속하며 각각 자기 자신의 $\lambda$ 에서 $q$ 에 접합니다(점). $\mathbf{x}^\star = \mathbf{x}(4)$ 의 직선은 $g(\mathbf{x}^\star) = 0$ 이므로 수평이며 최대점 $d^\star = q(4) = p^\star = 8$ 에서 $q$ 에 접합니다.](../img/mdl-opt-dual-envelope.svg)
 
 <!--en:4cc68c5a-->
-**명제 (약쌍대성).** *$\mathbf{x}$ 가 실행 가능하고 $\boldsymbol{\lambda} \succeq 0$ 이면 $q(\boldsymbol{\lambda}, \boldsymbol{\nu}) \le f(\mathbf{x})$ 이다. 결과적으로 다음이 성립한다:*
+**명제 (약쌍대성).** *$\mathbf{x}$ 가 실행 가능하고 $\boldsymbol{\lambda} \succeq 0$ 이면 $q(\boldsymbol{\lambda}, \boldsymbol{\nu}) \le f(\mathbf{x})$ 입니다. 결과적으로 다음이 성립합니다:*
 
 <!--en:480fe1c0-->
-**증명.** 임의의 실행 가능 $\mathbf{x}$ 와 임의의 $\boldsymbol{\lambda} \succeq 0$ 에 대해 ($\lambda_i \ge 0$ 및 $g_i(\mathbf{x}) \le 0$ 이므로) $\lambda_i g_i(\mathbf{x}) \le 0$ 이고 $\nu_j h_j(\mathbf{x}) = 0$ 이다. 따라서 다음을 얻는다:
+**증명.** 임의의 실행 가능 $\mathbf{x}$ 와 임의의 $\boldsymbol{\lambda} \succeq 0$ 에 대해 ($\lambda_i \ge 0$ 및 $g_i(\mathbf{x}) \le 0$ 이므로) $\lambda_i g_i(\mathbf{x}) \le 0$ 이고 $\nu_j h_j(\mathbf{x}) = 0$ 입니다. 따라서 다음을 얻습니다:
 
 <!--en:1bcd02d2-->
-좌변에서 $\boldsymbol{\lambda} \succeq 0$ 인 $(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 위로 상한(supremum)을 취하고 우변에서 실행 가능 $\mathbf{x}$ 위로 하한을 취하면 :eqref:`eq_mdl-opt-weak-duality` 의 부등식을 얻는다. $\blacksquare$
+좌변에서 $\boldsymbol{\lambda} \succeq 0$ 인 $(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 위로 상한(supremum)을 취하고 우변에서 실행 가능 $\mathbf{x}$ 위로 하한을 취하면 :eqref:`eq_mdl-opt-weak-duality` 의 부등식을 얻습니다. $\blacksquare$
 
 <!--en:21660043-->
 약쌍대성은 클리핑 문제의 모든 $q(\lambda)$ 를 보증된 하한으로 만들어 주었던 바로 그 두 줄짜리 부등식입니다. 또한 KKT 승수에서 똑같은 부등식 사슬을 평가해 상보적 여유성으로 두 부등호를 모두 등호로 조였던 :numref:`subsec_mdl-kkt-conditions` 의 KKT 충분성 증명 이면의 정확한 동력이기도 합니다.
 
 <!--en:569722bc-->
-$\boldsymbol{\lambda} \succeq 0$ 과 $\boldsymbol{\nu}$ 위에서 $q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 를 최대화하는 문제를 **쌍대 문제**(dual problem)라 부릅니다. 볼록 집합 위에서 오목 함수를 최대화하므로 주 문제가 심하게 비볼록일 때조차 쌍대 문제는 *언제나* 볼록 최적화 문제입니다. 그 최적값 $d^\star$ 는 이 구성이 제공할 수 있는 가장 촘촘한 하한이며 쌍대 실행 가능한 모든 $(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 가 유효한 하한을 줍니다. 음이 아닌 차이 $p^\star - d^\star \ge 0$ 이 **쌍대성 간격**(duality gap)입니다. 클리핑 문제에서는 간격이 0이었던 반면 마지막 풀이 예제에서는 엄격한 양의 간격이 나타날 것입니다. 자연스러운 다음 질문은 간격이 사라짐을 언제 미리 보장할 수 있는가입니다.
+$\boldsymbol{\lambda} \succeq 0$ 과 $\boldsymbol{\nu}$ 위에서 $q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 를 최대화하는 문제를 **쌍대 문제**라 부릅니다. 볼록 집합 위에서 오목 함수를 최대화하므로 주 문제가 심하게 비볼록일 때조차 쌍대 문제는 *언제나* 볼록 최적화 문제입니다. 그 최적값 $d^\star$ 는 이 구성이 제공할 수 있는 가장 촘촘한 하한이며 쌍대 실행 가능한 모든 $(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 가 유효한 하한을 줍니다. 음이 아닌 차이 $p^\star - d^\star \ge 0$ 이 **쌍대성 간격**(duality gap)입니다. 클리핑 문제에서는 간격이 0이었던 반면 마지막 풀이 예제에서는 엄격한 양의 간격이 나타날 것입니다. 자연스러운 다음 질문은 간격이 사라짐을 언제 미리 보장할 수 있는가입니다.
 
 <!--en:8d7df980-->
 ## 강쌍대성
@@ -104,7 +104,7 @@ $\boldsymbol{\lambda} \succeq 0$ 과 $\boldsymbol{\nu}$ 위에서 $q(\boldsymbol
 ### Slater 조건
 
 <!--en:ca1f9704-->
-**명제 (Slater 조건은 강쌍대성을 함의한다).** *문제가 볼록($f$ 와 모든 $g_i$ 가 볼록이고 모든 $h_j$ 가 아핀)이며 Slater 조건(:numref:`subsec_mdl-constraint-qualifications`)을 만족한다고 하자. 즉 아핀이 아닌 모든 부등식 제약 $g_i$ 에 대해 $g_i(\bar{\mathbf{x}}) < 0$ 을 만족하는 실행 가능 점 $\bar{\mathbf{x}}$ 가 $\mathcal{D}$ 의 상대적 내부에 존재한다고 하자. 그러면 $d^\star = p^\star$ 이며, $p^\star$ 가 유한할 때마다 쌍대 최적점이 달성된다.*
+**명제 (Slater 조건과 강쌍대성).** *문제가 볼록($f$ 와 모든 $g_i$ 가 볼록이고 모든 $h_j$ 가 아핀)이며 Slater 조건(:numref:`subsec_mdl-constraint-qualifications`)을 만족한다고 합시다. 즉 아핀이 아닌 모든 부등식 제약 $g_i$ 에 대해 $g_i(\bar{\mathbf{x}}) < 0$ 을 만족하는 실행 가능 점 $\bar{\mathbf{x}}$ 가 $\mathcal{D}$ 의 상대적 내부에 존재한다고 합시다. 그러면 $d^\star = p^\star$ 이며, $p^\star$ 가 유한할 때마다 쌍대 최적점이 달성됩니다.*
 
 <!--en:82193ac2-->
 이는 :numref:`subsec_mdl-kkt-conditions` 에서 볼록 문제를 위해 도입했던 바로 그 제약 조건 자격입니다. 적어도 한 점이 모든 휘어진 부등식 제약의 엄격한 내부에 놓여야 합니다(다차원에서의 전체 증명은 :citet:`Boyd.Vandenberghe.2004` 의 5.3.2절을 참조하십시오). 클리핑 문제는 Slater 조건을 손쉽게 만족합니다. $f$ 와 $g$ 가 모두 볼록이고 원점 $\mathbf{0}$ 이 $g(\mathbf{0}) = -\tfrac12 < 0$ 을 만족하기 때문입니다. 따라서 도함수를 단 한 번 계산해 보기도 전에 $q(4) = p^\star$ 는 이미 보장되어 있었습니다.
@@ -116,19 +116,19 @@ $\boldsymbol{\lambda} \succeq 0$ 과 $\boldsymbol{\nu}$ 위에서 $q(\boldsymbol
 이 $(u, t)$-평면에서 실행 가능한 점들은 $u \le 0$ 에 대응하므로 주 최적값 $p^\star$ 는 단순히 세로축 $u = 0$ 위에서 $\mathcal{A}$ 가 도달하는 가장 낮은 높이 $t$ 입니다. 이제 $\lambda \ge 0$ 을 고정합시다. 주어진 $\mathbf{x}$ 가 기여하는 모든 $(u, t)$ 위에서 선형 함수 $t + \lambda u$ 는 $(g(\mathbf{x}), f(\mathbf{x}))$ 에서 최소화되므로 $q(\lambda) = \inf_{(u, t) \in \mathcal{A}} (t + \lambda u)$ 입니다. 기하학적으로는 기울기 $-\lambda$ 인 직선 $t + \lambda u = c$ 를 아래에서 위로 밀어 올려 $\mathcal{A}$ 를 막 지지하게 만들 때 세로축 $u = 0$ 위에서의 절편이 곧 $q(\lambda)$ 입니다. 집합 $\mathcal{A}$ 전체가 이 지지 직선 위 또는 위쪽에 놓이므로 절편 $q(\lambda)$ 는 결코 $p^\star$ 를 넘을 수 없습니다. 이것이 눈으로 본 약쌍대성입니다(:numref:`fig_mdl-opt-primal-dual-gap`).
 
 <!--en:63c7230c-->
-![쌍대성의 지지 직선 기하학. 모든 $\mathbf{x}$ 가 $(g(\mathbf{x}),f(\mathbf{x}))$ 로 사상되며 음영 집합 $\mathcal{A}$ 는 이 쌍들과 그 위쪽 및 오른쪽의 모든 점을 담는다. $\lambda$ 에서 쌍대 함수를 평가하는 일은 기울기 $-\lambda$ 인 직선을 밀어 올려 아래에서 $\mathcal{A}$ 를 지지하게 만드는 것이며 $u=0$ 에서의 절편이 $q(\lambda)$ 이다. (a) 클리핑 문제: $\mathcal{A}$ 가 볼록하고 $\mathbf{0}$ 이 엄격 실행 가능하므로 최적 지지 직선이 기울기 $-4$ 로 $(0,p^\star)$ 에 접해 $d^\star=p^\star=8$ 을 준다. (b) $x\le\tfrac12$ 아래 $[0,1]$ 위에서 $-x^2$ 최소화: $\mathcal{A}$ 가 비볼록이어서 가장 높은 지지 직선이 $(0,p^\star)$ 보다 엄격히 아래로 지나가며 $d^\star=-\tfrac12<-\tfrac14=p^\star$ 를 남긴다.](../img/mdl-opt-primal-dual-gap.svg)
+![쌍대성의 지지 직선 기하학. 모든 $\mathbf{x}$ 가 $(g(\mathbf{x}),f(\mathbf{x}))$ 로 사상되며 음영 집합 $\mathcal{A}$ 는 이 쌍들과 그 위쪽 및 오른쪽의 모든 점을 담습니다. $\lambda$ 에서 쌍대 함수를 평가하는 일은 기울기 $-\lambda$ 인 직선을 밀어 올려 아래에서 $\mathcal{A}$ 를 지지하게 만드는 것이며 $u=0$ 에서의 절편이 $q(\lambda)$ 입니다. (a) 클리핑 문제: $\mathcal{A}$ 가 볼록하고 $\mathbf{0}$ 이 엄격 실행 가능하므로 최적 지지 직선이 기울기 $-4$ 로 $(0,p^\star)$ 에 접해 $d^\star=p^\star=8$ 을 줍니다. (b) $x\le\tfrac12$ 아래 $[0,1]$ 위에서 $-x^2$ 최소화: $\mathcal{A}$ 가 비볼록이어서 가장 높은 지지 직선이 $(0,p^\star)$ 보다 엄격히 아래로 지나가며 $d^\star=-\tfrac12<-\tfrac14=p^\star$ 를 남깁니다.](../img/mdl-opt-primal-dual-gap.svg)
 
 <!--en:fd143e5f-->
 이 기하학을 갖추고 나면 단일 부등식 제약에 대한 강쌍대성 증명이 투명해집니다.
 
 <!--en:84ceb212-->
-**증명 ($g(\bar{\mathbf{x}}) < 0$ 이고 $p^\star$ 가 유한한 단일 부등식 제약).** 첫째, $\mathcal{A}$ 는 볼록이다. $\mathbf{x}_1$ 과 $\mathbf{x}_2$ 가 기여한 $\mathcal{A}$ 의 임의의 두 점 $(u_1, t_1)$, $(u_2, t_2)$ 와 임의의 $\theta \in [0, 1]$ 을 택하자. $g$ 의 볼록성에 의해 내분점 $\mathbf{x}_\theta = \theta\mathbf{x}_1 + (1 - \theta)\mathbf{x}_2$ 는 $g(\mathbf{x}_\theta) \le \theta g(\mathbf{x}_1) + (1 - \theta) g(\mathbf{x}_2) \le \theta u_1 + (1 - \theta) u_2$ 를 만족하며 $f$ 에 대해서도 같은 부등식이 성립한다. 따라서 $(u_1, t_1)$ 과 $(u_2, t_2)$ 의 볼록 결합은 $\mathcal{A}$ 에 속한다.
+**증명 ($g(\bar{\mathbf{x}}) < 0$ 이고 $p^\star$ 가 유한한 단일 부등식 제약).** 첫째, $\mathcal{A}$ 는 볼록입니다. $\mathbf{x}_1$ 과 $\mathbf{x}_2$ 가 기여한 $\mathcal{A}$ 의 임의의 두 점 $(u_1, t_1)$, $(u_2, t_2)$ 와 임의의 $\theta \in [0, 1]$ 을 택합시다. $g$ 의 볼록성에 의해 내분점 $\mathbf{x}_\theta = \theta\mathbf{x}_1 + (1 - \theta)\mathbf{x}_2$ 는 $g(\mathbf{x}_\theta) \le \theta g(\mathbf{x}_1) + (1 - \theta) g(\mathbf{x}_2) \le \theta u_1 + (1 - \theta) u_2$ 를 만족하며 $f$ 에 대해서도 같은 부등식이 성립합니다. 따라서 $(u_1, t_1)$ 과 $(u_2, t_2)$ 의 볼록 결합은 $\mathcal{A}$ 에 속합니다.
 
 <!--en:1b9651b0-->
-둘째, $(0, p^\star)$ 는 $\mathcal{A}$ 의 경계 위에 놓인다. $\mathcal{A}$ 의 점들의 극한인 반면 모든 $\varepsilon > 0$ 에 대해 $(0, p^\star - \varepsilon) \notin \mathcal{A}$ 이기 때문이다. 볼록 집합의 모든 경계점은 지지 직선을 허용한다. 즉 모든 $(u, t) \in \mathcal{A}$ 에 대해 $\gamma t + \lambda u \ge \gamma p^\star$ 를 만족하는 영 아닌 벡터 $(\lambda, \gamma) \neq (0, 0)$ 이 존재한다(:citet:`Boyd.Vandenberghe.2004` 의 2.5.2절; :numref:`sec_mdl-convexity` 에서 부분 그레이디언트를 만들어 낸 것과 똑같은 기하학적 사실이다). $\mathcal{A}$ 가 위쪽과 오른쪽으로 한없이 뻗어 있으므로 반드시 $\gamma \ge 0$ 및 $\lambda \ge 0$ 이어야 한다.
+둘째, $(0, p^\star)$ 는 $\mathcal{A}$ 의 경계 위에 놓입니다. $\mathcal{A}$ 의 점들의 극한인 반면 모든 $\varepsilon > 0$ 에 대해 $(0, p^\star - \varepsilon) \notin \mathcal{A}$ 이기 때문입니다. 볼록 집합의 모든 경계점은 지지 직선을 허용합니다. 즉 모든 $(u, t) \in \mathcal{A}$ 에 대해 $\gamma t + \lambda u \ge \gamma p^\star$ 를 만족하는 영 아닌 벡터 $(\lambda, \gamma) \neq (0, 0)$ 이 존재합니다(:citet:`Boyd.Vandenberghe.2004` 의 2.5.2절; :numref:`sec_mdl-convexity` 에서 부분 그레이디언트를 만들어 낸 것과 똑같은 기하학적 사실입니다). $\mathcal{A}$ 가 위쪽과 오른쪽으로 한없이 뻗어 있으므로 반드시 $\gamma \ge 0$ 및 $\lambda \ge 0$ 이어야 합니다.
 
 <!--en:c053643c-->
-만약 $\gamma = 0$ 일 수 있을까? 그렇다면 지지 직선이 수직선이 되고 $\lambda > 0$ 이어서 $\mathcal{A}$ 전체에서 $\lambda u \ge 0$(따라서 $u \ge 0$)이 강제된다. 이는 $u = g(\bar{\mathbf{x}}) < 0$ 을 기여하는 엄격 실행 가능 점 $\bar{\mathbf{x}}$ 와 모순된다. 그러므로 $\gamma > 0$ 이다. 양변을 $\gamma$ 로 나누면 모든 $(u, t) \in \mathcal{A}$ 에 대해 $t + (\lambda/\gamma)\,u \ge p^\star$ 를 얻으며 이는 $q(\lambda/\gamma) \ge p^\star$ 를 뜻한다. 약쌍대성과 결합하면 $q(\lambda/\gamma) = p^\star$, 곧 쌍대 최적점이 달성되며 $p^\star$ 와 일치한다. $\blacksquare$
+만약 $\gamma = 0$ 일 수 있을까요? 그렇다면 지지 직선이 수직선이 되고 $\lambda > 0$ 이어서 $\mathcal{A}$ 전체에서 $\lambda u \ge 0$(따라서 $u \ge 0$)이 강제됩니다. 이는 $u = g(\bar{\mathbf{x}}) < 0$ 을 기여하는 엄격 실행 가능 점 $\bar{\mathbf{x}}$ 와 모순됩니다. 그러므로 $\gamma > 0$ 입니다. 양변을 $\gamma$ 로 나누면 모든 $(u, t) \in \mathcal{A}$ 에 대해 $t + (\lambda/\gamma)\,u \ge p^\star$ 를 얻으며 이는 $q(\lambda/\gamma) \ge p^\star$ 를 뜻합니다. 약쌍대성과 결합하면 $q(\lambda/\gamma) = p^\star$, 곧 쌍대 최적점이 달성되며 $p^\star$ 와 일치합니다. $\blacksquare$
 
 <!--en:50f6400b-->
 증명에서 두 가정이 얼마나 깔끔하게 분리되는지 주목하십시오. 볼록성은 $\mathcal{A}$ 를 볼록하게 만들어 $(0, p^\star)$ 에 지지 직선이 존재하도록 하는 데 딱 한 번 쓰입니다. Slater 조건은 무한 승수에 해당할 수직 지지 직선을 막는 데 딱 한 번 쓰입니다. :numref:`fig_mdl-opt-primal-dual-gap` 의 패널 (a)에서 클리핑 문제의 노름 $\|\mathbf{x}\| = r$ 인 점은 최소 목적 함숫값 $\tfrac12(5 - r)^2$ 과 제약 함숫값 $u = \tfrac12(r^2 - 1)$ 을 가지므로 $\mathcal{A}$ 의 하단 경계는 곡선 $t = \tfrac12\bigl(5 - \sqrt{1 + 2u}\bigr)^2$ 입니다. $u = 0$ 에서의 기울기는 $-4$ 로서 기울기 $-\lambda^\star = -4$ 인 최적 지지 직선과 일치합니다. 패널 (b)는 이 절 마지막의 비볼록 예제를 미리 보여 줍니다. 거기서는 $\mathcal{A}$ 가 반대쪽으로 휘어 있어 $\mathcal{A}$ 아래의 모든 직선이 $(0, p^\star)$ 보다 엄격히 아래로 지나갑니다.
@@ -143,25 +143,25 @@ $\boldsymbol{\lambda} \succeq 0$ 과 $\boldsymbol{\nu}$ 위에서 $q(\boldsymbol
 $\mathbf{x}$ 가 어느 제약이라도 위반하면 해당 승수의 크기를 키워 $\mathcal{L}$ 을 $+\infty$ 로 보낼 수 있고, $\mathbf{x}$ 가 실행 가능하면 승수들이 할 수 있는 최선은 여유가 있는 모든 제약에서 $\lambda_i = 0$ 으로 놓아 $f(\mathbf{x})$ 를 남기는 것입니다. 결과적으로 $p^\star = \inf_{\mathbf{x}} \sup_{\boldsymbol{\lambda} \succeq 0, \boldsymbol{\nu}} \mathcal{L}$ 인 반면 정의상 $d^\star = \sup_{\boldsymbol{\lambda} \succeq 0, \boldsymbol{\nu}} \inf_{\mathbf{x}} \mathcal{L}$ 입니다. 약쌍대성은 단순히 이변수 함수라면 무엇에나 성립하는 보편 부등식 $\sup \inf \le \inf \sup$ 입니다. 강쌍대성은 값을 바꾸지 않고도 최소화와 최대화의 순서를 맞바꿀 수 있다고 말합니다. 두 최적점이 모두 달성될 때 이 순서 교환 가능성은 라그랑주 함수의 안장점 존재성과 동치입니다.
 
 <!--en:165d5173-->
-**명제 (강쌍대성은 안장점이다).** *강쌍대성이 성립하고 주 최적점 $\mathbf{x}^\star$ 와 쌍대 최적점 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 에서 두 최적값이 모두 달성된다고 하자. 그러면 $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 는 라그랑주 함수의* **안장점**(saddle point) *조건을 만족한다. 즉 모든 $\mathbf{x} \in \mathcal{D}$, 모든 $\boldsymbol{\lambda} \succeq 0$, 모든 $\boldsymbol{\nu}$ 에 대해 다음이 성립한다:*
+**명제 (강쌍대성과 안장점).** *강쌍대성이 성립하고 주 최적점 $\mathbf{x}^\star$ 와 쌍대 최적점 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 에서 두 최적값이 모두 달성된다고 합시다. 그러면 $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 는 라그랑주 함수의* **안장점**(saddle point) *조건을 만족합니다. 즉 모든 $\mathbf{x} \in \mathcal{D}$, 모든 $\boldsymbol{\lambda} \succeq 0$, 모든 $\boldsymbol{\nu}$ 에 대해 다음이 성립합니다:*
 
 <!--en:37ec584e-->
-*역으로, $\mathbf{x} \in \mathcal{D}$ 와 $(\boldsymbol{\lambda} \succeq 0, \boldsymbol{\nu})$ 위에서 $\mathcal{L}$ 의 임의의 안장점은 안장값 $p^\star = d^\star$ 로 쌍대성 간격을 닫는다.*
+*역으로, $\mathbf{x} \in \mathcal{D}$ 와 $(\boldsymbol{\lambda} \succeq 0, \boldsymbol{\nu})$ 위에서 $\mathcal{L}$ 의 임의의 안장점은 안장값 $p^\star = d^\star$ 로 쌍대성 간격을 닫습니다.*
 
 <!--en:b00567e3-->
 **증명.** $q$ 의 정의와 약쌍대성에 의해
 
 <!--en:c316cfea-->
-이며 마지막 부등호는 $\lambda_i^\star \ge 0$ 과 $g_i(\mathbf{x}^\star) \le 0$ 이 모든 페널티 항을 양수가 아니게 만들기 때문에 성립한다. 강쌍대성($d^\star = p^\star$)은 이 사슬의 모든 부등호를 등호로 강제한다. 왼쪽 등호는 $\mathbf{x}^\star$ 가 $\mathcal{L}(\cdot, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 를 최소화함을 뜻하여 :eqref:`eq_mdl-opt-saddle-point` 의 오른쪽 부등식을 준다. 오른쪽 등호는 곧 상보적 여유성인 $\sum_i \lambda_i^\star g_i(\mathbf{x}^\star) = 0$ 을 강제한다. 따라서 임의의 $\boldsymbol{\lambda} \succeq 0$ 과 $\boldsymbol{\nu}$ 에 대해 $\mathcal{L}(\mathbf{x}^\star, \boldsymbol{\lambda}, \boldsymbol{\nu})
+이며 마지막 부등호는 $\lambda_i^\star \ge 0$ 과 $g_i(\mathbf{x}^\star) \le 0$ 이 모든 페널티 항을 양수가 아니게 만들기 때문에 성립합니다. 강쌍대성($d^\star = p^\star$)은 이 사슬의 모든 부등호를 등호로 강제합니다. 왼쪽 등호는 $\mathbf{x}^\star$ 가 $\mathcal{L}(\cdot, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 를 최소화함을 뜻하여 :eqref:`eq_mdl-opt-saddle-point` 의 오른쪽 부등식을 줍니다. 오른쪽 등호는 곧 상보적 여유성인 $\sum_i \lambda_i^\star g_i(\mathbf{x}^\star) = 0$ 을 강제합니다. 따라서 임의의 $\boldsymbol{\lambda} \succeq 0$ 과 $\boldsymbol{\nu}$ 에 대해 $\mathcal{L}(\mathbf{x}^\star, \boldsymbol{\lambda}, \boldsymbol{\nu})
 = f(\mathbf{x}^\star) + \sum_i \lambda_i g_i(\mathbf{x}^\star)
 \le f(\mathbf{x}^\star)
-= \mathcal{L}(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 되어 :eqref:`eq_mdl-opt-saddle-point` 의 왼쪽 부등식을 준다.
+= \mathcal{L}(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 되어 :eqref:`eq_mdl-opt-saddle-point` 의 왼쪽 부등식을 줍니다.
 
 <!--en:22beb46f-->
 역으로 $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 안장점이면
 
 <!--en:8b6455d8-->
-이 되어 $p^\star \le d^\star$ 를 보인다. 약쌍대성이 반대 방향 부등식을 공급하므로 $p^\star = d^\star$ 이다. $\blacksquare$
+이 되어 $p^\star \le d^\star$ 를 보입니다. 약쌍대성이 반대 방향 부등식을 공급하므로 $p^\star = d^\star$ 입니다. $\blacksquare$
 
 <!--en:6b69060b-->
 클리핑 예제에서 안장점은 $(\mathbf{x}^\star, \lambda^\star) = ((0.6, 0.8), 4)$ 입니다. $\mathbf{x}$ 를 $\mathbf{x}^\star$ 에서 벗어나게 교란하면 $\mathcal{L}(\cdot, 4)$ 가 커지는 반면, $g(\mathbf{x}^\star) = 0$ 이므로 $\lambda$ 를 변화시켜도 $\mathcal{L}(\mathbf{x}^\star, \lambda) = 8$ 은 평탄하게 유지됩니다.
@@ -200,19 +200,19 @@ $\mathbf{x}$ 가 어느 제약이라도 위반하면 해당 승수의 크기를 
 $(\mathbf{0}, \mathbf{0})$ 에서는 원래 최적값 $p^\star(\mathbf{0}, \mathbf{0})$ 을 복원하며 $u_i > 0$ 을 택하면 $i$ 번째 부등식 제약이 완화됩니다. 앞서 이미 이 함수를 기하학적으로 보았습니다. 단일 부등식 제약에서 $p^\star(u)$ 는 :numref:`fig_mdl-opt-primal-dual-gap` 의 집합 $\mathcal{A}$ 가 가로 좌표 $u$ 에서 도달하는 가장 낮은 높이 $t$ 입니다. $\mathcal{A}$ 의 하단 경계가 곧 $p^\star(u)$ 의 그래프이고 기울기 $-\lambda^\star$ 인 지지 직선은 모든 곳에서 그 아래에 놓입니다. 다음 명제는 그 기하학적 부등식을 임의 개수의 제약 조건으로 확장합니다.
 
 <!--en:c38c6829-->
-**명제 (승수는 그림자 가격이다).** *쌍대 최적점 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 와 함께 강쌍대성이 성립한다고 하자. 그러면 모든 $\mathbf{u}$ 와 $\mathbf{v}$ 에 대해*
+**명제 (그림자 가격으로서의 승수).** *쌍대 최적점 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 와 함께 강쌍대성이 성립한다고 합시다. 그러면 모든 $\mathbf{u}$ 와 $\mathbf{v}$ 에 대해*
 
 <!--en:84e66b9f-->
-*이며, $p^\star$ 가 $(\mathbf{0}, \mathbf{0})$ 에서 미분 가능하면 그 지점에서 $\nabla_{\mathbf{u}} p^\star = -\boldsymbol{\lambda}^\star$ 및 $\nabla_{\mathbf{v}} p^\star = -\boldsymbol{\nu}^\star$ 이다.*
+*이며, $p^\star$ 가 $(\mathbf{0}, \mathbf{0})$ 에서 미분 가능하면 그 지점에서 $\nabla_{\mathbf{u}} p^\star = -\boldsymbol{\lambda}^\star$ 및 $\nabla_{\mathbf{v}} p^\star = -\boldsymbol{\nu}^\star$ 입니다.*
 
 <!--en:278a6978-->
-**증명.** $\mathbf{x}$ 를 교란된 문제에서 실행 가능한 임의의 점이라 하자. 즉 $g_i(\mathbf{x}) \le u_i$ 및 $h_j(\mathbf{x}) = v_j$ 이다. 강쌍대성, 하한으로서의 $q$ 의 정의, $\lambda_i^\star \ge 0$, 교란된 제약 조건들을 차례로 쓰면 다음을 얻는다:
+**증명.** $\mathbf{x}$ 를 교란된 문제에서 실행 가능한 임의의 점이라 합시다. 즉 $g_i(\mathbf{x}) \le u_i$ 및 $h_j(\mathbf{x}) = v_j$ 입니다. 강쌍대성, 하한으로서의 $q$ 의 정의, $\lambda_i^\star \ge 0$, 교란된 제약 조건들을 차례로 쓰면 다음을 얻습니다:
 
 <!--en:c4a5b3e5-->
-교란 실행 가능한 모든 $\mathbf{x}$ 위로 하한을 취하면 :eqref:`eq_mdl-opt-shadow-price` 의 부등식을 얻는다. $p^\star$ 가 원점에서 미분 가능하면 음이 아닌 함수 $p^\star(\mathbf{u}, \mathbf{v}) - p^\star(\mathbf{0}, \mathbf{0}) + \boldsymbol{\lambda}^{\star\top}\mathbf{u} + \boldsymbol{\nu}^{\star\top}\mathbf{v}$ 는 $(\mathbf{0}, \mathbf{0})$ 에서 전역 최솟값 $0$ 을 달성하므로 그 지점에서 그레이디언트가 반드시 0이어야 한다. $\blacksquare$
+교란 실행 가능한 모든 $\mathbf{x}$ 위로 하한을 취하면 :eqref:`eq_mdl-opt-shadow-price` 의 부등식을 얻습니다. $p^\star$ 가 원점에서 미분 가능하면 음이 아닌 함수 $p^\star(\mathbf{u}, \mathbf{v}) - p^\star(\mathbf{0}, \mathbf{0}) + \boldsymbol{\lambda}^{\star\top}\mathbf{u} + \boldsymbol{\nu}^{\star\top}\mathbf{v}$ 는 $(\mathbf{0}, \mathbf{0})$ 에서 전역 최솟값 $0$ 을 달성하므로 그 지점에서 그레이디언트가 반드시 0이어야 합니다. $\blacksquare$
 
 <!--en:1ef9ea18-->
-최적 승수 $\lambda_i^\star$ 를 제약 조건 $i$ 의 **그림자 가격**(shadow price)이라 부릅니다. 제약 조건을 완화할 때 최적값이 개선되는 변화율을 측정하기 때문입니다. :eqref:`eq_mdl-opt-shadow-price` 의 부등식이 *임의* 크기의 교란에 대해 성립하는 전역 부등식임에 주목하십시오. 제약 조건 $i$ 를 $u_i > 0$ 만큼 완화하면 최적값이 기껏해야 $\lambda_i^\star u_i$ 만큼 낮아질 수 있는 반면 같은 양만큼 조이면 최적값이 최소한 $\lambda_i^\star u_i$ 이상 올라가며, $p^\star$ 가 미분 가능할 때 1차 근사 변화량은 $-\lambda_i^\star u_i$ 입니다. 여유가 있는 비활성 제약은 상보적 여유성에 의해 $\lambda_i^\star = 0$ 을 가지며 이는 직관과도 맞아떨어집니다. 해를 구속하고 있지 않은 제약을 느슨하게 풀어 주어도 최적값은 좋아질 수 없습니다.
+최적 승수 $\lambda_i^\star$ 를 제약 조건 $i$ 의 **그림자 가격**이라 부릅니다. 제약 조건을 완화할 때 최적값이 개선되는 변화율을 측정하기 때문입니다. :eqref:`eq_mdl-opt-shadow-price` 의 부등식이 *임의* 크기의 교란에 대해 성립하는 전역 부등식임에 주목하십시오. 제약 조건 $i$ 를 $u_i > 0$ 만큼 완화하면 최적값이 기껏해야 $\lambda_i^\star u_i$ 만큼 낮아질 수 있는 반면 같은 양만큼 조이면 최적값이 최소한 $\lambda_i^\star u_i$ 이상 올라가며, $p^\star$ 가 미분 가능할 때 1차 근사 변화량은 $-\lambda_i^\star u_i$ 입니다. 여유가 있는 비활성 제약은 상보적 여유성에 의해 $\lambda_i^\star = 0$ 을 가지며 이는 직관과도 맞아떨어집니다. 해를 구속하고 있지 않은 제약을 느슨하게 풀어 주어도 최적값은 좋아질 수 없습니다.
 
 <!--en:92c79868-->
 클리핑 문제에서 이를 확인해 봅시다. $g(\mathbf{x}) \le 0$ 을 $g(\mathbf{x}) \le u$ 로 완화하면 원판이 반지름 $r = \sqrt{1 + 2u}$ 로 넓어져 앞서 계산했던 $\mathcal{A}$ 의 하단 경계인 $p^\star(u) = \tfrac12\bigl(5 - \sqrt{1 + 2u}\bigr)^2$ 을 주며 $u = 0$ 에서의 도함수는 실제로 $-4 = -\lambda^\star$ 입니다. 제약을 $u = \tfrac12$(반지름 $\sqrt2$ 인 원판)만큼 완화하면 새 최적값은 $p^\star(\tfrac12) = \tfrac12(5 - \sqrt2)^2 \approx 6.43$ 이 되어 :eqref:`eq_mdl-opt-shadow-price` 에서 보장하는 전역 하한 $8 - 4 \cdot \tfrac12 = 6$ 위에 안전하게 자리 잡습니다.
@@ -269,7 +269,7 @@ $(\mathbf{0}, \mathbf{0})$ 에서는 원래 최적값 $p^\star(\mathbf{0}, \math
 1차원에서 $f(x) = \tfrac12 x^2$ 으로 시작해 기울기 $y = 2$ 를 골라 봅시다. 기울기 $2$ 인 직선 $t = 2x + c$ 중 모든 곳에서 포물선 위 또는 아래에 머무는 직선은 무엇일까요? 모든 $x$ 에 대해 $2x + c \le \tfrac12 x^2$, 곧 $c \le \min_x (\tfrac12 x^2 - 2x) = -2$ 가 필요하며 이는 $x = 2$ 에서 달성됩니다. 그러한 가장 높은 직선 $t = 2x - 2$ 는 $f'(2) = 2$ 인 점 $(2, 2)$ 에서 포물선에 접합니다. 기울기 $2$ 인 직선을 그래프에 닿을 때까지 내리면 세로 절편이 $-2$ 에 자리 잡고, 숫자 $\max_x (2x - \tfrac12 x^2) = 2$ 는 :numref:`fig_mdl-opt-conjugate-intercept` 의 (a)에 보이듯 그 절편에 음수 부호를 붙인 값입니다.
 
 <!--en:f906f08d-->
-![지지 직선으로서의 볼록 켤레. (a) $f(x)=\tfrac12x^2$ 과 기울기 $2$ 에서 기울기 $2$ 인 파선 직선을 그래프에 닿을 때까지 내리면 절편 $-2$ 와 함께 $x=2$ 에 닿아 $f^*(2)=2$ 를 준다. (b) $f(x)=|x|$ 에서 기울기 $\tfrac12$ 인 직선은 절편 $0$ 으로 원점에서 그래프를 지지하는 반면 기울기 $2$ 인 직선은 어떤 절편에서도 $|x|$ 보다 빠르게 치솟아 $f^*(\tfrac12)=0$ 및 $f^*(2)=+\infty$ 를 준다. 따라서 켤레는 정확히 그래프 아래 지지 직선을 허용하는 기울기들에서 유한하다.](../img/mdl-opt-conjugate-intercept.svg)
+![지지 직선으로서의 볼록 켤레. (a) $f(x)=\tfrac12x^2$ 과 기울기 $2$ 에서 기울기 $2$ 인 파선 직선을 그래프에 닿을 때까지 내리면 절편 $-2$ 와 함께 $x=2$ 에 닿아 $f^*(2)=2$ 를 줍니다. (b) $f(x)=|x|$ 에서 기울기 $\tfrac12$ 인 직선은 절편 $0$ 으로 원점에서 그래프를 지지하는 반면 기울기 $2$ 인 직선은 어떤 절편에서도 $|x|$ 보다 빠르게 치솟아 $f^*(\tfrac12)=0$ 및 $f^*(2)=+\infty$ 를 줍니다. 따라서 켤레는 정확히 그래프 아래 지지 직선을 허용하는 기울기들에서 유한합니다.](../img/mdl-opt-conjugate-intercept.svg)
 
 <!--en:4d2a6fe7-->
 함수 $f : \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}$ 의 **볼록 켤레**(convex conjugate, Fenchel–Legendre 변환이라고도 합니다)는 모든 기울기 벡터 $\mathbf{y}$ 에 대해 부호를 뒤집은 이 절편을 기록합니다(켤레에는 별표 $*$ 를, 최적점에는 오각별 $\star$ 를 씁니다):
@@ -368,7 +368,7 @@ $\Delta$ 의 내부에 놓인 $\mathbf{p}$(모든 $p_i > 0$)에서는 $\mathbf{x
 솔버를 고르기도 전에 두 가지 놀라운 귀결이 따릅니다. 첫째, 상보적 여유성 $\alpha_i (1 - y_i(\mathbf{w}^\top\mathbf{x}_i + b)) = 0$ 은 $\alpha_i > 0$ 인 임의의 점이 반드시 $y_i(\mathbf{w}^\top\mathbf{x}_i + b) = 1$ 을 만족하여 두 마진 초평면 중 하나 바로 위에 놓여야 함을 알려 줍니다. 이 점들이 **서포트 벡터**(support vector)입니다. :numref:`fig_mdl-opt-svm-margin` 에서는 동그라미로 둘러싸인 네 점 가운데서만 나올 수 있습니다. :numref:`fig_mdl-opt-kkt-active-set` 에서처럼 이들의 제약 조건은 활성 상태이고 그 법선들이 $\nabla f$ 와 균형을 이루는 반면, $\alpha_i = 0$ 인 모든 점은 $\mathbf{w}$ 에서 완전히 빠져나갑니다. 둘째, 훈련 입력들은 오로지 내적 $\mathbf{x}_i^\top\mathbf{x}_j$ 만을 통해 :eqref:`eq_mdl-opt-svm-dual` 에 들어갑니다. 그 내적들을 커널 함수 $k(\mathbf{x}_i, \mathbf{x}_j)$ 로 바꾸면 곧바로 비선형 분류기가 얻어지는데, 주 정식화가 숨기고 있던 구조입니다.
 
 <!--en:191df6e3-->
-![아래 코드 셀이 사용하는 여덟 점의 최대 마진 분리. 실선은 $\mathbf{w}^\star = (\tfrac47, \tfrac47)$ 및 $b^\star = -\tfrac37$ 인 결정 경계 $\mathbf{w}^{\star\top}\mathbf{x} + b^\star = 0$ 이다. 파선은 서로 $2/\|\mathbf{w}^\star\|$ 만큼 떨어진 마진 초평면 $\mathbf{w}^{\star\top}\mathbf{x} + b^\star = \pm 1$ 이다. 마진 초평면 위에 놓인 동그라미 친 네 점만이 $\alpha_i > 0$ 을 가질 수 있다.](../img/mdl-opt-svm-margin.svg)
+![아래 코드 셀이 사용하는 여덟 점의 최대 마진 분리. 실선은 $\mathbf{w}^\star = (\tfrac47, \tfrac47)$ 및 $b^\star = -\tfrac37$ 인 결정 경계 $\mathbf{w}^{\star\top}\mathbf{x} + b^\star = 0$ 입니다. 파선은 서로 $2/\|\mathbf{w}^\star\|$ 만큼 떨어진 마진 초평면 $\mathbf{w}^{\star\top}\mathbf{x} + b^\star = \pm 1$ 입니다. 마진 초평면 위에 놓인 동그라미 친 네 점만이 $\alpha_i > 0$ 을 가질 수 있습니다.](../img/mdl-opt-svm-margin.svg)
 
 <!--en:8796a539-->
 등식 제약 $\sum_i \alpha_i y_i = 0$ 은 오직 페널티 없는 오프셋 $b$ 가 라그랑주 함수를 한 방향으로 아핀인 채 남겨 두었기 때문에 생겨났음에 주목하십시오. 쌍대 실행 가능 집합을 비음수 사분면(사영이 단순히 음수 원소를 0으로 클리핑하는 집합)만큼 단순하게 유지하기 위해 코드에서는 오프셋을 가중치 안으로 접어 넣은 밀접한 변형을 풉니다. 각 입력에 상수 특성을 덧붙여 $\tilde{\mathbf{x}}_i = (\mathbf{x}_i, 1)$ 로 확장하고 $\tilde{\mathbf{w}} = (\mathbf{w}, b)$ 로 놓은 뒤 $y_i \tilde{\mathbf{w}}^\top \tilde{\mathbf{x}}_i \ge 1$ 조건 아래 $\tfrac12\|\tilde{\mathbf{w}}\|^2$ 을 최소화합니다. 이 변형은 $b$ 에도 페널티를 부과하므로 결정 경계가 :eqref:`eq_mdl-opt-svm-primal` 의 경계와 약간 달라질 수 있지만, 그 대가로 라그랑주 함수가 모든 주 변수에 대해 엄격 볼록해져 등식 제약이 사라집니다. $\mathbf{Q}_{ij} = y_i y_j \tilde{\mathbf{x}}_i^\top \tilde{\mathbf{x}}_j$ 로 정의하면 쌍대는 다음과 같이
@@ -395,10 +395,10 @@ $\Delta$ 의 내부에 놓인 $\mathbf{p}$(모든 $p_i > 0$)에서는 $\mathbf{x
 이제 두 경우를 읽어 내 봅시다. 채널 $i$ 가 양수 전력을 받을 때마다($P_i > 0$) 상보적 여유성이 $\lambda_i = 0$ 을 강제하므로 $N_i + P_i = 1/\nu$ 입니다. 즉 모든 활성 채널이 정확히 똑같은 총합 수위 $1/\nu$ 에서 끝납니다. 채널 $i$ 가 전력을 전혀 받지 못할 때마다($P_i = 0$) 쌍대 실행 가능성 $\lambda_i = \nu - 1/N_i \ge 0$ 이 $N_i \ge 1/\nu$ 를 요구합니다. 이 공통 임곗값을 $\theta = 1/\nu$ 라 적으면 최적 할당은 다음의 간결한 형태를 취합니다:
 
 <!--en:b5214aa9-->
-이것이 고전적인 **물 채우기**(water-filling) 규칙입니다. 각 채널을 바닥 높이가 $N_i$ 인 수조로 상상하고 이 수조 모음에 부피 $P$ 만큼의 물을 부어 보십시오. :numref:`fig_mdl-opt-water-filling` 에서 보듯 물은 균일한 수면 높이 $\theta$ 로 가라앉으며 가장 조용한 채널들에 가장 많은 전력을 쏟아붓고 바닥이 $\theta$ 를 넘는 수조는 완전히 마른 채 남겨 둡니다. $\sum_i \max(\theta - N_i, 0)$ 은 연속이고 조각별 선형이며 $\theta \le \min_i N_i$ 에서는 0이고 $\theta > \min_i N_i$ 에서는 엄격 증가하므로 임의의 예산 $P > 0$ 이 유일한 수위 $\theta$ 를 결정하며 이분법이 이를 손쉽게 찾아냅니다(:numref:`subsec_mdl-projected-gd` 의 심플렉스 사영은 각 좌표에서 공통 수위를 빼고 0에서 클리핑하는 뒤집힌 똑같은 임곗값 구조를 가집니다).
+이것이 고전적인 **물 채우기** 규칙입니다. 각 채널을 바닥 높이가 $N_i$ 인 수조로 상상하고 이 수조 모음에 부피 $P$ 만큼의 물을 부어 보십시오. :numref:`fig_mdl-opt-water-filling` 에서 보듯 물은 균일한 수면 높이 $\theta$ 로 가라앉으며 가장 조용한 채널들에 가장 많은 전력을 쏟아붓고 바닥이 $\theta$ 를 넘는 수조는 완전히 마른 채 남겨 둡니다. $\sum_i \max(\theta - N_i, 0)$ 은 연속이고 조각별 선형이며 $\theta \le \min_i N_i$ 에서는 0이고 $\theta > \min_i N_i$ 에서는 엄격 증가하므로 임의의 예산 $P > 0$ 이 유일한 수위 $\theta$ 를 결정하며 이분법이 이를 손쉽게 찾아냅니다(:numref:`subsec_mdl-projected-gd` 의 심플렉스 사영은 각 좌표에서 공통 수위를 빼고 0에서 클리핑하는 뒤집힌 똑같은 임곗값 구조를 가집니다).
 
 <!--en:b05e09bd-->
-![아래 코드 셀의 잡음 바닥들과 예산에 대한 물 채우기: 바닥이 $N_i$ 에 놓인 수조들에 전력 $P=3$ 단위를 부으면 가장 조용한 세 채널이 공통 수위 $\theta=1/\nu^\star\approx1.43$ 까지 차올라 각각 $P_i^\star=\theta-N_i$ 를 할당받는 반면, 상보적 여유성이 요구하듯 바닥이 $\theta$ 보다 높은 두 수조는 아무것도 받지 못한다.](../img/mdl-opt-water-filling.svg)
+![아래 코드 셀의 잡음 바닥들과 예산에 대한 물 채우기: 바닥이 $N_i$ 에 놓인 수조들에 전력 $P=3$ 단위를 부으면 가장 조용한 세 채널이 공통 수위 $\theta=1/\nu^\star\approx1.43$ 까지 차올라 각각 $P_i^\star=\theta-N_i$ 를 할당받는 반면, 상보적 여유성이 요구하듯 바닥이 $\theta$ 보다 높은 두 수조는 아무것도 받지 못합니다.](../img/mdl-opt-water-filling.svg)
 
 <!--en:f6a6baeb-->
 그림자 가격 명제는 $\nu^\star$ 에 즉각적인 공학적 의미를 부여합니다. $U$ 를 최대화하는 일이 곧 $-U$ 를 최소화하는 일이므로 예산을 $P$ 에서 $P + v$ 로 완화하면 $-U^\star$ 가 변화율 $-\nu^\star$ 로 변하여 $\mathrm{d}U^\star / \mathrm{d}P = \nu^\star = 1/\theta$ 가 됩니다. 즉 최적 승수는 추가 전력 단위당 얻는 여분의 통신 전송률입니다. 다섯 개 채널에 대해 물 채우기 할당을 계산하고 이 그림자 가격 예측을 $P \pm 10^{-4}$ 에서의 유한 차분과 대조해 확인해 봅시다.
@@ -422,7 +422,7 @@ $f(x) = -x^2$ 이 볼록이 아니라 오목하므로 문제는 비볼록입니�
 매끄럽게 올라가 $p^\star$ 에 접했던 클리핑 곡선과 달리 이 천막 모양 곡선은 주 최적값보다 정확히 4분의 1 아래인 $-\tfrac12$ 에서 정점을 찍습니다. 엄격 실행 가능 점이 분명히 존재한다는 점에 주목하십시오—$x = \tfrac14$ 은 $g(\tfrac14) = -\tfrac14 < 0$ 인 채 $\mathcal{D}$ 의 내부에 놓입니다—따라서 간격은 Slater 조건의 실패가 아니라 전적으로 볼록성 결여 때문에 생겨난 것입니다. :numref:`fig_mdl-opt-primal-dual-gap` 의 패널 (b)로 돌아가 보면 상 곡선 $\{(u, -(u + \tfrac12)^2) : u \in [-\tfrac12, \tfrac12]\}$ 이 아래로 휘어 있어 $\mathcal{A}$ 아래의 어떤 지지 직선도 $(0, p^\star)$ 에 닿을 수 없으며, 기울기 $-1$ 인 가장 높은 직선조차 기껏해야 $-\tfrac12$ 만을 보증할 뿐입니다.
 
 <!--en:95b911ce-->
-두 가지 열린 과제가 남습니다. 첫째, 비볼록 문제에서 쌍대는 최적값의 하한을 줄 수는 있어도 최적값에 도달할 필요는 없습니다. 둘째, 안장점이 존재할 때조차 $\mathbf{x}$ 와 $\boldsymbol{\lambda}$ 를 동시에 갱신하면 수렴에 실패할 수 있으며 이는 미니맥스 훈련의 핵심 난제입니다. 심층 신경망 전체를 훈련하는 일은 비볼록이지만 그 구성 요소 중 다수(사영, 클리핑 업데이트, 마지막 층 적합, 볼록 신뢰 영역 부분문제)는 볼록이므로 이 절의 모든 내용이 거기에 직접 적용됩니다. 그러나 지금까지 이 장의 모든 유도는 정확한 실수 산술을 가정했습니다. 다음 절에서는 최적화 알고리즘 자체가 아니라 유한 부동 소수점 정밀도가 답을 좌우할 때 어떤 일이 벌어지는지 살펴봅니다.
+두 가지 열린 과제가 남습니다. 첫째, 비볼록 문제에서 쌍대는 최적값의 하한을 줄 수는 있어도 최적값에 도달할 필요는 없습니다. 둘째, 안장점이 존재할 때조차 $\mathbf{x}$ 와 $\boldsymbol{\lambda}$ 를 동시에 갱신하면 수렴에 실패할 수 있으며 이는 미니맥스 훈련의 핵심 난제입니다. 심층 신경망 전체를 훈련하는 일은 비볼록이지만 그 구성 요소 중 다수(사영, 클리핑 업데이트, 마지막 층 적합, 볼록 신뢰 영역 부분문제)는 볼록이므로 이 절의 모든 내용이 거기에 직접 적용됩니다. 그러나 지금까지 이 장의 모든 유도는 정확한 실수 산술을 가정했습니다. 다음 절에서는 최적화 알고리즘 자체가 아니라 유한 부동소수점 정밀도가 답을 좌우할 때 어떤 일이 벌어지는지 살펴봅니다.
 
 <!--en:30ac03ff-->
 ## 요약
@@ -446,30 +446,30 @@ $f(x) = -x^2$ 이 볼록이 아니라 오목하므로 문제는 비볼록입니�
 <!--en:9843fc77-->
 1. **최대 엔트로피와 온도.** 확률 벡터 $\mathbf{p} \in \mathbb{R}^n$ 의 엔트로피는 $H(\mathbf{p}) = -\sum_i p_i \log p_i$ 입니다. 이 연습 문제는 제약 조건 쪽에서 소프트맥스를 유도합니다.
     1. 부호 제약 $p_i \ge 0$ 을 무시한 채 라그랑주 승수 하나로 $\sum_i p_i = 1$ 조건 아래 $H$ 를 최대화하십시오. 유일한 정류점이 균등 분포임을 보이십시오. 왜 부호 제약을 무시해도 답이 달라지지 않습니까?
-    1. 모두 같지는 않은 점수 $s_1, \ldots, s_n$ 과 $\min_i s_i$ 와 $\max_i s_i$ 사이에 엄격히 놓인 목표값 $\bar s$ 를 고정하고 제약 조건 $\sum_i p_i s_i = \bar s$ 를 추가하십시오. 점수 제약의 승수로 결정되는 스칼라 $\beta$ 에 대해 최대화점이 $\mathbf{p} = \mathrm{softmax}(\beta\mathbf{s})$ 임을 보이십시오. $\mathrm{softmax}(\beta\mathbf{s})$ 아래에서의 평균 점수가 $\beta$ 에 따라 엄격히 증가하여 정확히 하나의 $\beta$ 만이 목표값을 맞힘을 보이십시오.
-    1. 최대 엔트로피를 $H^\star(\bar s)$ 라 합시다. $\mathrm{d}H^\star / \mathrm{d}\bar s = -\beta$ 임을 보여 :numref:`subsec_mdl-closest-point` 의 승수가 오프셋 $b$ 에 가격을 매기듯 이 승수가 점수 제약에 가격을 매김을 확인하십시오. 어떤 목표값 $\bar s$ 에서 $\beta$ 가 음수입니까? $\bar s$ 가 $\max_i s_i$ 에 다가갈 때 소프트맥스 온도 $1/\beta$ 에는 어떤 일이 벌어집니까?
+    1. 모두 같지는 않은 점수 $s_1, \ldots, s_n$ 과 $\min_i s_i$ 와 $\max_i s_i$ 사이에 엄격히 놓인 목표 값 $\bar s$ 를 고정하고 제약 조건 $\sum_i p_i s_i = \bar s$ 를 추가하십시오. 점수 제약의 승수로 결정되는 스칼라 $\beta$ 에 대해 최대화점이 $\mathbf{p} = \mathrm{softmax}(\beta\mathbf{s})$ 임을 보이십시오. $\mathrm{softmax}(\beta\mathbf{s})$ 아래에서의 평균 점수가 $\beta$ 에 따라 엄격히 증가하여 정확히 하나의 $\beta$ 만이 목표 값을 맞힘을 보이십시오.
+    1. 최대 엔트로피를 $H^\star(\bar s)$ 라 놓으십시오. $\mathrm{d}H^\star / \mathrm{d}\bar s = -\beta$ 임을 보여 :numref:`subsec_mdl-closest-point` 의 승수가 오프셋 $b$ 에 가격을 매기듯 이 승수가 점수 제약에 가격을 매김을 확인하십시오. 어떤 목표 값 $\bar s$ 에서 $\beta$ 가 음수입니까? $\bar s$ 가 $\max_i s_i$ 에 다가갈 때 소프트맥스 온도 $1/\beta$ 에는 어떤 일이 벌어집니까?
    :exlabel:`ex_mdl-lagrangian-duality-max-entropy`
 
 <!--en:86524813-->
-1. **$\ell_1$ 최소화의 쌍대 인증서.** 기저 추적(basis pursuit)
+1. **$\ell_1$ 최소화의 쌍대 인증서.** 기저 추적
 
    $$\min_{\mathbf{x}}\; \|\mathbf{x}\|_1 \quad \textrm{subject to} \quad \mathbf{A}\mathbf{x} = \mathbf{b},$$
 
    은($\mathbf{A} \in \mathbb{R}^{m \times n}$, $m < n$) 과소결정 선형 연립방정식의 희소 해를 고릅니다. 제약 조건들이 아핀이므로 Slater 조건은 실행 가능한 점 하나만 있으면 충분하며 연립방정식이 해를 가질 때마다 $d^\star = p^\star$ 를 줍니다. $\|\cdot\|_1$ 의 켤레는 상자 $\{\mathbf{y} : \|\mathbf{y}\|_\infty \le 1\}$ 의 지시 함수입니다.
     1. :eqref:`eq_mdl-opt-dual-conjugate` 의 등식 형태를 사용해 $\boldsymbol{\nu}$ 를 $-\boldsymbol{\nu}$ 로 치환한 뒤 쌍대 문제가 $\|\mathbf{A}^\top \boldsymbol{\nu}\|_\infty \le 1$ 조건 아래 $\max_{\boldsymbol{\nu}} \mathbf{b}^\top \boldsymbol{\nu}$ 임을 보이십시오.
     1. $\mathbf{A} = (1\;\; 2)$ 및 $b = 2$ 에 대해 두 문제를 손으로 풀고 $d^\star = p^\star$ 를 확인하십시오.
-    1. $\mathbf{x}^\star$ 와 $\boldsymbol{\nu}^\star$ 가 최적이라 합시다. $|(\mathbf{A}^\top \boldsymbol{\nu}^\star)_i| < 1$ 인 곳마다 $x_i^\star = 0$ 이고 $x_i^\star \neq 0$ 인 곳마다 $(\mathbf{A}^\top \boldsymbol{\nu}^\star)_i = \mathrm{sign}(x_i^\star)$ 임을 보이십시오. $\mathbf{A}\mathbf{x} = \mathbf{b}$ 를 만족하는 후보 $\mathbf{x}$ 가 주어져 있습니다. 문제를 직접 풀지 않고도 $\mathbf{x}$ 가 최적임을 보증하려면 벡터 $\boldsymbol{\nu}$ 가 어떤 조건들을 만족해야 합니까?
+    1. $\mathbf{x}^\star$ 와 $\boldsymbol{\nu}^\star$ 가 최적이라 가정하십시오. $|(\mathbf{A}^\top \boldsymbol{\nu}^\star)_i| < 1$ 인 곳마다 $x_i^\star = 0$ 이고 $x_i^\star \neq 0$ 인 곳마다 $(\mathbf{A}^\top \boldsymbol{\nu}^\star)_i = \mathrm{sign}(x_i^\star)$ 임을 보이십시오. $\mathbf{A}\mathbf{x} = \mathbf{b}$ 를 만족하는 후보 $\mathbf{x}$ 가 주어져 있습니다. 문제를 직접 풀지 않고도 $\mathbf{x}$ 가 최적임을 보증하려면 벡터 $\boldsymbol{\nu}$ 가 어떤 조건들을 만족해야 합니까?
 
 <!--en:0d13d622-->
-1. **서포트 벡터와 쌍대 값.** 오프셋을 접어 넣은 SVM 쌍대 :eqref:`eq_mdl-opt-svm-dual-folded` 에서 $\boldsymbol{\alpha}^\star$ 가 최적이고 $\tilde{\mathbf{w}}^\star = \sum_i \alpha_i^\star y_i \tilde{\mathbf{x}}_i$ 라 합시다.
+1. **서포트 벡터와 쌍대 값.** 오프셋을 접어 넣은 SVM 쌍대 :eqref:`eq_mdl-opt-svm-dual-folded` 에서 $\boldsymbol{\alpha}^\star$ 가 최적이고 $\tilde{\mathbf{w}}^\star = \sum_i \alpha_i^\star y_i \tilde{\mathbf{x}}_i$ 라 놓으십시오.
     1. 사분면 위 쌍대 문제의 KKT 조건을 적어 $\sum_i \alpha_i^\star = \|\tilde{\mathbf{w}}^\star\|^2$ 임을 보이십시오. 이로부터 쌍대 최적값이 주 값 $\tfrac12 \|\tilde{\mathbf{w}}^\star\|^2$ 과 같음을 도출하십시오.
-    1. $\alpha_j^\star = 0$ 인 훈련 점 하나를 삭제해도 나머지 승수들이 더 작은 문제에서 여전히 최적이고 $\tilde{\mathbf{w}}^\star$ 도 변하지 않음을 보이십시오. 하나 빼기 교차 검증(leave-one-out validation)에서는 $n$ 개 점 각각을 나머지 $n - 1$ 개 점으로 훈련한 SVM으로 분류합니다. 모든 최적 $\boldsymbol{\alpha}^\star$ 에 대해 하나 빼기 오차율이 기껏해야 $\alpha_i^\star > 0$ 인 점들의 비율 이하임을 도출하십시오. 어느 최적 $\boldsymbol{\alpha}^\star$ 가 가장 좋은 상한을 줍니까?
-    1. [code] SVM 셀의 행렬 $\mathbf{Q}$ 는 랭크가 $3$ 입니다. $S$ 를 $\alpha_i^\star > 0$ 인 네 인덱스라 하고 $\mathbf{G}_S$ 를 `G`의 대응 행들이라 합시다. $\mathbf{G}_S^\top\mathbf{d} = \mathbf{0}$ 을 만족하는 영 아닌 $\mathbf{d} \in \mathbb{R}^4$ 를 찾아($\mathbf{G}_S^\top$ 의 `np.linalg.svd` 사용) 어느 한 좌표가 0에 닿을 때까지 양방향으로 $\boldsymbol{\alpha}^\star_S + t\mathbf{d}$ 를 이동시키십시오. 두 끝점 모두 쌍대 실행 가능하고 쌍대 값 $\tfrac{41}{98}$ 을 가지며 동일한 $\tilde{\mathbf{w}}^\star$ 를 내놓음을 확인하십시오. 각 끝점에서 어느 마진-$1$ 점이 $\alpha_i = 0$ 을 갖습니까? 승수만 보고 "서포트 벡터"를 읽어 내는 일에 대해 이것이 시사하는 바는 무엇입니까? ($(0, 0.204, 0, 0, 0, 0.192, 0, 0.441)$ 과 $(0.204, 0, 0, 0, 0, 0.273, 0, 0.359)$ 두 끝점을 얻어야 합니다.)
+    1. $\alpha_j^\star = 0$ 인 훈련 점 하나를 삭제해도 나머지 승수들이 더 작은 문제에서 여전히 최적이고 $\tilde{\mathbf{w}}^\star$ 도 변하지 않음을 보이십시오. 하나 빼기 교차 검증에서는 $n$ 개 점 각각을 나머지 $n - 1$ 개 점으로 훈련한 SVM으로 분류합니다. 모든 최적 $\boldsymbol{\alpha}^\star$ 에 대해 하나 빼기 오차율이 기껏해야 $\alpha_i^\star > 0$ 인 점들의 비율 이하임을 도출하십시오. 어느 최적 $\boldsymbol{\alpha}^\star$ 가 가장 좋은 상한을 줍니까?
+    1. [code] SVM 셀의 행렬 $\mathbf{Q}$ 는 랭크가 $3$ 입니다. $S$ 를 $\alpha_i^\star > 0$ 인 네 인덱스라 하고 $\mathbf{G}_S$ 를 `G`의 대응 행들이라 놓으십시오. $\mathbf{G}_S^\top\mathbf{d} = \mathbf{0}$ 을 만족하는 영 아닌 $\mathbf{d} \in \mathbb{R}^4$ 를 찾아($\mathbf{G}_S^\top$ 의 `np.linalg.svd` 사용) 어느 한 좌표가 0에 닿을 때까지 양방향으로 $\boldsymbol{\alpha}^\star_S + t\mathbf{d}$ 를 이동시키십시오. 두 끝점 모두 쌍대 실행 가능하고 쌍대 값 $\tfrac{41}{98}$ 을 가지며 동일한 $\tilde{\mathbf{w}}^\star$ 를 내놓음을 확인하십시오. 각 끝점에서 어느 마진-$1$ 점이 $\alpha_i = 0$ 을 갖습니까? 승수만 보고 "서포트 벡터"를 읽어 내는 일에 대해 이것이 시사하는 바는 무엇입니까? ($(0, 0.204, 0, 0, 0, 0.192, 0, 0.441)$ 과 $(0.204, 0, 0, 0, 0, 0.273, 0, 0.359)$ 두 끝점을 얻어야 합니다.)
    :exlabel:`ex_mdl-constrained-optimization-duality-offset-folded-svm-dual`
 
 <!--en:f06790ef-->
 1. [code] **경사 하강–상승법.** ● 주–쌍대 기법과 GAN 훈련은 최소화 변수를 경사 하강법으로, 최대화 변수를 경사 상승법으로 동시에 갱신합니다.
-    1. 원점이 안장점인 쌍선형 게임 $\min_x \max_y\, xy$ 에서 동시 하강–상승법 $x \leftarrow x - \eta y$ 및 $y \leftarrow y + \eta x$ 를 선형 사상으로 적으십시오. 모든 $\eta > 0$ 에 대해 영 아닌 모든 시작점이 안장점에서 멀어지며 나선을 그림을 보이십시오. $y$-업데이트가 새 $x$ 를 사용하는 교대(alternating) 버전은 행렬식이 $1$ 인 선형 사상임을 보이십시오. $\eta < 2$ 일 때 그 반복해들은 어떻게 거동합니까?
+    1. 원점이 안장점인 쌍선형 게임 $\min_x \max_y\, xy$ 에서 동시 하강–상승법 $x \leftarrow x - \eta y$ 및 $y \leftarrow y + \eta x$ 를 선형 사상으로 적으십시오. 모든 $\eta > 0$ 에 대해 영 아닌 모든 시작점이 안장점에서 멀어지며 나선을 그림을 보이십시오. $y$-업데이트가 새 $x$ 를 사용하는 교대 버전은 행렬식이 $1$ 인 선형 사상임을 보이십시오. $\eta < 2$ 일 때 그 반복해들은 어떻게 거동합니까?
     1. 여기서는 $\mathbf{a} = (1, 2)$, $b = 1$, 시작점 $\mathbf{x} = \mathbf{0}$, $\nu = 0$ 으로 둔 :numref:`subsec_mdl-closest-point` 의 최근접점 문제 라그랑주 함수 $\mathcal{L}(\mathbf{x}, \nu) = \tfrac12\mathbf{x}^\top \mathbf{x} + \nu(\mathbf{a}^\top \mathbf{x} - b)$ 위에서 동시 하강–상승법을 실행하십시오. 반복해들이 $(\mathbf{x}^\star, \nu^\star)$ 로 수렴하는 스텝 크기들을 찾으십시오. 쌍 $(\mathbf{a}^\top \mathbf{x} / \|\mathbf{a}\|, \nu)$ 와 $\mathbf{a}$ 에 직교하는 $\mathbf{x}$ 성분들에 작용하는 업데이트의 고윳값들로부터 그 범위를 유도하십시오.
     1. $0 < \epsilon \le 2$ 인 $\tfrac{\epsilon}{2} x^2$ 을 쌍선형 게임의 목적 함수에 더하십시오. 이제는 어떤 스텝 크기에서 동시 하강–상승법이 수렴합니까? 앞 소문항 라그랑주 함수의 어느 항이 $\epsilon$ 역할을 합니까?
    :exlabel:`ex_mdl-lagrangian-duality-descent-ascent`
@@ -482,19 +482,19 @@ $f(x) = -x^2$ 이 볼록이 아니라 오목하므로 문제는 비볼록입니�
    :exlabel:`ex_mdl-lagrangian-duality-penalty-nonconvex`
 
 <!--en:c7b7aec4-->
-1. [extended] **엔트로피 최적 수송.** ●● 확률 벡터 $\mathbf{p} \in \mathbb{R}^n$ 과 $\mathbf{r} \in \mathbb{R}^m$ 및 비용 행렬 $\mathbf{C} \in \mathbb{R}^{n \times m}$ 이 주어졌을 때 최적 수송(optimal transport)은 질량 $\mathbf{p}$ 를 질량 $\mathbf{r}$ 로 옮기는 가장 저렴한 계획 $\boldsymbol{\Gamma}$ 를 찾으며,
+1. [extended] **엔트로피 최적 수송.** ●● 확률 벡터 $\mathbf{p} \in \mathbb{R}^n$ 과 $\mathbf{r} \in \mathbb{R}^m$ 및 비용 행렬 $\mathbf{C} \in \mathbb{R}^{n \times m}$ 이 주어졌을 때 최적 수송은 질량 $\mathbf{p}$ 를 질량 $\mathbf{r}$ 로 옮기는 가장 저렴한 계획 $\boldsymbol{\Gamma}$ 를 찾으며,
 
    $$\mathrm{OT} = \min_{\boldsymbol{\Gamma} \ge 0}\; \sum_{i,j} C_{ij} \Gamma_{ij} \quad \textrm{subject to} \quad \boldsymbol{\Gamma} \mathbf{1} = \mathbf{p}, \;\; \boldsymbol{\Gamma}^\top \mathbf{1} = \mathbf{r},$$
 
-   이는 변수 $nm$ 개를 갖는 선형 계획 문제입니다. 엔트로피 정칙화 :cite:`Cuturi.2013` 는 $\varepsilon > 0$ 과 함께 목적 함수에 $\varepsilon \sum_{i,j} \Gamma_{ij} (\log \Gamma_{ij} - 1)$ 을 더하며 정칙화된 최적점을 $\boldsymbol{\Gamma}_\varepsilon$ 이라 합시다. Sinkhorn 반복에 의한 그 풀이는 분포들을 비교하는 데 널리 쓰입니다 :cite:`Peyre.Cuturi.2019`.
+   이는 변수 $nm$ 개를 갖는 선형 계획 문제입니다. 엔트로피 정칙화 :cite:`Cuturi.2013` 는 $\varepsilon > 0$ 과 함께 목적 함수에 $\varepsilon \sum_{i,j} \Gamma_{ij} (\log \Gamma_{ij} - 1)$ 을 더하며 정칙화된 최적점을 $\boldsymbol{\Gamma}_\varepsilon$ 이라 합니다. Sinkhorn 반복에 의한 그 풀이는 분포들을 비교하는 데 널리 쓰입니다 :cite:`Peyre.Cuturi.2019`.
     1. 주변 분포 제약들에 대한 항 $\boldsymbol{\phi}^\top (\mathbf{p} - \boldsymbol{\Gamma} \mathbf{1}) + \boldsymbol{\psi}^\top (\mathbf{r} - \boldsymbol{\Gamma}^\top \mathbf{1})$ 을 넣어 라그랑주 함수를 세우십시오. $K_{ij} = e^{-C_{ij} / \varepsilon}$, $u_i = e^{\phi_i / \varepsilon}$, $v_j = e^{\psi_j / \varepsilon}$ 일 때 $\boldsymbol{\Gamma}_\varepsilon = \mathrm{diag}(\mathbf{u})\, \mathbf{K}\, \mathrm{diag}(\mathbf{v})$ 임을 보이십시오. 왜 부호 제약 $\Gamma_{ij} \ge 0$ 을 라그랑주 함수에서 빼도 됩니까?
     1. 쌍대 함수가
 
        $$q(\boldsymbol{\phi}, \boldsymbol{\psi}) = \mathbf{p}^\top \boldsymbol{\phi} + \mathbf{r}^\top \boldsymbol{\psi} - \varepsilon \sum_{i,j} e^{(\phi_i + \psi_j - C_{ij}) / \varepsilon},$$
 
        임을 보이고 $\boldsymbol{\psi}$ 를 고정한 채 $\boldsymbol{\phi}$ 위에서 이를 정확히 최대화하면 원소별 Sinkhorn 업데이트 $\mathbf{u} = \mathbf{p} / (\mathbf{K} \mathbf{v})$ 가 나옴을 보이십시오. 이로부터 Sinkhorn 알고리즘이 오목 함수 위의 블록 좌표 상승법이며 쌍대 값이 결코 감소하지 않음을 도출하십시오. 왜 모든 쌍대 값이 $\mathrm{OT}$ 의 하한이 됩니까?
-    1. $H(\boldsymbol{\Gamma}) = -\sum_{i,j} \Gamma_{ij} \log \Gamma_{ij}$ 라 두고 모든 실행 가능한 계획이 $\max(H(\mathbf{p}), H(\mathbf{r})) \le H(\boldsymbol{\Gamma}) \le H(\mathbf{p}) + H(\mathbf{r})$ 를 만족함을 받아들입시다. $0 \le \sum_{i,j} C_{ij} (\boldsymbol{\Gamma}_\varepsilon)_{ij} - \mathrm{OT} \le \varepsilon \min(H(\mathbf{p}), H(\mathbf{r}))$ 임을 보이십시오.
-    1. 비용들이 $[0, 1]$ 에 놓인다고 합시다. float64에서 $e^{-x}$ 은 약 $745$ 보다 큰 $x$ 에서 0으로 반올림됩니다. 어떤 $\varepsilon$ 에서 $\mathbf{K}$ 의 원소들이 0으로 사라질 수 있으며 그때 곱셈 업데이트 $\mathbf{u} = \mathbf{p} / (\mathbf{K}\mathbf{v})$ 에는 어떤 일이 벌어집니까? $\mathbf{K}$ 와의 곱셈 대신 로그-합-지수를 써서 $\boldsymbol{\phi}$ 와 $\boldsymbol{\psi}$ 를 직접 갱신하면 왜 이 문제를 피할 수 있는지 설명하십시오.
+    1. $H(\boldsymbol{\Gamma}) = -\sum_{i,j} \Gamma_{ij} \log \Gamma_{ij}$ 라 두고 모든 실행 가능한 계획이 $\max(H(\mathbf{p}), H(\mathbf{r})) \le H(\boldsymbol{\Gamma}) \le H(\mathbf{p}) + H(\mathbf{r})$ 를 만족함을 전제하십시오. $0 \le \sum_{i,j} C_{ij} (\boldsymbol{\Gamma}_\varepsilon)_{ij} - \mathrm{OT} \le \varepsilon \min(H(\mathbf{p}), H(\mathbf{r}))$ 임을 보이십시오.
+    1. 비용들이 $[0, 1]$ 에 놓인다고 가정하십시오. float64에서 $e^{-x}$ 은 약 $745$ 보다 큰 $x$ 에서 0으로 반올림됩니다. 어떤 $\varepsilon$ 에서 $\mathbf{K}$ 의 원소들이 0으로 사라질 수 있으며 그때 곱셈 업데이트 $\mathbf{u} = \mathbf{p} / (\mathbf{K}\mathbf{v})$ 에는 어떤 일이 벌어집니까? $\mathbf{K}$ 와의 곱셈 대신 로그-합-지수를 써서 $\boldsymbol{\phi}$ 와 $\boldsymbol{\psi}$ 를 직접 갱신하면 왜 이 문제를 피할 수 있는지 설명하십시오.
    :exlabel:`ex_mdl-lagrangian-duality-entropic-ot`
 
 <!--en:35adf513-->
@@ -520,10 +520,10 @@ $f(x) = -x^2$ 이 볼록이 아니라 오목하므로 문제는 비볼록입니�
 $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathbf{x}_0 = (3, 4)$)을 푸는 반복 솔버가 $f(\mathbf{x}) = 8.01 \ge p^\star$ 인 실행 가능 점 $\mathbf{x} = (0.55, 0.835)$ 에서 멈추었다고 하자:
 
 <!--en:f701a7a6-->
-- **비제약 검사가 실패하는 이유:** 제약 최적점 $\mathbf{x}^\star = (0.6, 0.8)$ 에서 $\nabla f(\mathbf{x}^\star) = (-2.4, -3.2) \neq \mathbf{0}$ 이다.
+- **비제약 검사가 실패하는 이유**: 제약 최적점 $\mathbf{x}^\star = (0.6, 0.8)$ 에서 $\nabla f(\mathbf{x}^\star) = (-2.4, -3.2) \neq \mathbf{0}$ 이다.
 
 <!--en:3e61db22-->
-- **쌍대 하한 인증서:** 임의의 $\lambda \ge 0$ 에 대해 원판 위에서 $\lambda g(\mathbf{x}) \le 0$ 이므로 $\mathbb{R}^2$ 전체에서 $f(\mathbf{x}) + \lambda g(\mathbf{x})$ 를 최소화하면 확실한 하한 $q(\lambda) \le p^\star$ 가 보증된다.
+- **쌍대 하한 인증서**: 임의의 $\lambda \ge 0$ 에 대해 원판 위에서 $\lambda g(\mathbf{x}) \le 0$ 이므로 $\mathbb{R}^2$ 전체에서 $f(\mathbf{x}) + \lambda g(\mathbf{x})$ 를 최소화하면 확실한 하한 $q(\lambda) \le p^\star$ 가 보증된다.
 
 <!--en:f595dfb0-->
 ::: {.slide title="제약 조건을 비제약 하한으로 접어 넣기"}
@@ -535,14 +535,14 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 클리핑 문제($f(\mathbf{x}) = \tfrac12\|\mathbf{x} - \mathbf{x}_0\|^2$, $g(\mathbf{x}) = \tfrac12(\|\mathbf{x}\|^2 - 1) \le 0$, $\|\mathbf{x}_0\|^2 = 25$)에서 임의의 $\lambda \ge 0$ 을 고정하자:
 
 <!--en:b0f4da25-->
-- **닫힌 형태 비제약 최소화:** $\nabla_{\mathbf{x}}\mathcal{L}(\mathbf{x}, \lambda) = (\mathbf{x} - \mathbf{x}_0) + \lambda\mathbf{x} = \mathbf{0}$ 으로 놓으면 유일한 최소화점 $\mathbf{x}(\lambda) = \frac{\mathbf{x}_0}{1 + \lambda}$ 를 얻는다.
+- **닫힌 형태 비제약 최소화**: $\nabla_{\mathbf{x}}\mathcal{L}(\mathbf{x}, \lambda) = (\mathbf{x} - \mathbf{x}_0) + \lambda\mathbf{x} = \mathbf{0}$ 으로 놓으면 유일한 최소화점 $\mathbf{x}(\lambda) = \frac{\mathbf{x}_0}{1 + \lambda}$ 를 얻는다.
 
 <!--en:a6f7d250-->
-- **하한 $q(\lambda) = \mathcal{L}(\mathbf{x}(\lambda), \lambda)$ 계산:**
+- **하한 $q(\lambda) = \mathcal{L}(\mathbf{x}(\lambda), \lambda)$ 계산**:
   $$q(\lambda) = \frac{25}{2}\frac{\lambda^2}{(1+\lambda)^2} + \frac{\lambda}{2}\left(\frac{25}{(1+\lambda)^2} - 1\right) = \frac{25}{2}\frac{\lambda}{1 + \lambda} - \frac{\lambda}{2}$$
 
 <!--en:396871de-->
-- **가장 촘촘한 하한:** $q'(\lambda) = \frac{25}{2(1+\lambda)^2} - \frac12 = 0$ 으로 놓으면 $\lambda^\star = 4$ 가 선택되며 여기서 $q(4) = 10 - 2 = \mathbf{8 = p^\star}$ 가 되어 $8.01$ 이 최적값으로부터 $0.01$ 이내임이 즉시 증명된다.
+- **가장 촘촘한 하한**: $q'(\lambda) = \frac{25}{2(1+\lambda)^2} - \frac12 = 0$ 으로 놓으면 $\lambda^\star = 4$ 가 선택되며 여기서 $q(4) = 10 - 2 = \mathbf{8 = p^\star}$ 가 되어 $8.01$ 이 최적값으로부터 $0.01$ 이내임이 즉시 증명된다.
 
 <!--en:d8f6f97d-->
 ::: {.slide title="단위 원판 위 쌍대 함수 시각화"}
@@ -572,7 +572,7 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 **라그랑주 쌍대 함수**는 $\mathbf{x} \in \mathcal{D}$ 위에서 $\mathcal{L}$ 의 비제약 하한이다:
 
 <!--en:a91621ee-->
-- **보편적 오목성:** 고정된 각 $\mathbf{x}$ 에 대해 $\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu})$ 는 $(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 의 아핀 함수이다. 아핀 직선들의 점별 하한은 언제나 오목하므로 **주 문제가 비볼록일 때조차 $q$ 는 오목하다**.
+- **보편적 오목성**: 고정된 각 $\mathbf{x}$ 에 대해 $\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu})$ 는 $(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 의 아핀 함수이다. 아핀 직선들의 점별 하한은 언제나 오목하므로 **주 문제가 비볼록일 때조차 $q$ 는 오목하다**.
 
 <!--en:488fad6a-->
 ::: {.slide title="약쌍대성과 쌍대성 간격"}
@@ -584,11 +584,11 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 쌍대 실행 가능 승수($\boldsymbol{\lambda} \succeq \mathbf{0}$) 위에서 오목 쌍대 함수를 최대화하면 볼록 **쌍대 문제**가 정의된다:
 
 <!--en:875372b1-->
-- **약쌍대성($d^\star \le p^\star$)의 두 줄 증명:** 임의의 주 실행 가능 $\mathbf{x}$($g_i(\mathbf{x}) \le 0, h_j(\mathbf{x}) = 0$)와 임의의 쌍대 실행 가능 $(\boldsymbol{\lambda} \succeq \mathbf{0}, \boldsymbol{\nu})$ 에 대해 모든 페널티 항이 $\lambda_i g_i(\mathbf{x}) \le 0$ 및 $\nu_j h_j(\mathbf{x}) = 0$ 을 만족한다:
+- **약쌍대성($d^\star \le p^\star$)의 두 줄 증명**: 임의의 주 실행 가능 $\mathbf{x}$($g_i(\mathbf{x}) \le 0, h_j(\mathbf{x}) = 0$)와 임의의 쌍대 실행 가능 $(\boldsymbol{\lambda} \succeq \mathbf{0}, \boldsymbol{\nu})$ 에 대해 모든 페널티 항이 $\lambda_i g_i(\mathbf{x}) \le 0$ 및 $\nu_j h_j(\mathbf{x}) = 0$ 을 만족한다:
   $$q(\boldsymbol{\lambda}, \boldsymbol{\nu}) = \inf_{\mathbf{z} \in \mathcal{D}}\mathcal{L}(\mathbf{z}, \boldsymbol{\lambda}, \boldsymbol{\nu}) \le \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\nu}) = f(\mathbf{x}) + \sum_{i=1}^m \lambda_i g_i(\mathbf{x}) + \sum_{j=1}^p \nu_j h_j(\mathbf{x}) \le f(\mathbf{x})$$
 
 <!--en:78108cda-->
-- **쌍대성 간격과 정지 인증서:** 음이 아닌 차이 $p^\star - d^\star \ge 0$ 이 **쌍대성 간격**이다. 임의의 쌍대 실행 가능 쌍 $(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 는 $f(\mathbf{x}) - p^\star \le f(\mathbf{x}) - q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 를 통해 임의의 주 실행 가능 후보 $\mathbf{x}$ 의 아최적성(suboptimality) 상한을 즉시 제공한다.
+- **쌍대성 간격과 정지 인증서**: 음이 아닌 차이 $p^\star - d^\star \ge 0$ 이 **쌍대성 간격**이다. 임의의 쌍대 실행 가능 쌍 $(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 는 $f(\mathbf{x}) - p^\star \le f(\mathbf{x}) - q(\boldsymbol{\lambda}, \boldsymbol{\nu})$ 를 통해 임의의 주 실행 가능 후보 $\mathbf{x}$ 의 차최적성 상한을 즉시 제공한다.
 
 <!--en:f79c54ae-->
 ::: {.slide title="Slater 조건과 강쌍대성"}
@@ -597,10 +597,10 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 [강쌍대성]{.kicker}
 
 <!--en:e4ac947e-->
-- **Slater 조건($\Rightarrow d^\star = p^\star$):** 주 문제가 볼록($f, g_i$ 볼록, $h_j$ 아핀)이고 (비아핀 $g_i$ 에 대해) $g_i(\bar{\mathbf{x}}) < 0$, (아핀 $g_i$ 에 대해) $g_i(\bar{\mathbf{x}}) \le 0$, $h_j(\bar{\mathbf{x}}) = 0$ 을 만족하는 점 $\bar{\mathbf{x}} \in \mathrm{relint}(\mathcal{D})$ 가 존재하면 **강쌍대성이 성립**($d^\star = p^\star$)하고 쌍대 최적 승수 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 존재한다.
+- **Slater 조건($\Rightarrow d^\star = p^\star$)**: 주 문제가 볼록($f, g_i$ 볼록, $h_j$ 아핀)이고 (비아핀 $g_i$ 에 대해) $g_i(\bar{\mathbf{x}}) < 0$, (아핀 $g_i$ 에 대해) $g_i(\bar{\mathbf{x}}) \le 0$, $h_j(\bar{\mathbf{x}}) = 0$ 을 만족하는 점 $\bar{\mathbf{x}} \in \mathrm{relint}(\mathcal{D})$ 가 존재하면 **강쌍대성이 성립**($d^\star = p^\star$)하고 쌍대 최적 승수 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 존재한다.
 
 <!--en:7a1b5090-->
-- **아핀 지름길:** 모든 부등식이 선형/아핀일 때(LP, SVM)는 단순 실행 가능성만으로 충분하다.
+- **아핀 지름길**: 모든 부등식이 선형/아핀인 경우(예: LP, SVM)에는 단순 실행 가능성만으로 충분하다.
 
 <!--en:142df958-->
 ::: {.slide title="강쌍대성의 지지 직선 기하학"}
@@ -612,10 +612,10 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 단일 부등식 $g(\mathbf{x}) \le 0$ 에 대해 달성 가능한 제약 함숫값과 목적 함숫값들의 에피그래프 집합을 만들자:
 
 <!--en:6a1a37d9-->
-- **$p^\star$ 와 $q(\lambda)$ 시각화:** $p^\star$ 는 세로축 $u = 0$ 위에서 $\mathcal{A}$ 가 닿는 가장 낮은 높이 $t$ 이다. $q(\lambda) = \inf_{(u,t)\in\mathcal{A}}(t + \lambda u)$ 를 계산하는 일은 기울기 $-\lambda$ 인 직선을 아래에서 위로 밀어 올려 $\mathcal{A}$ 를 지지하게 만드는 것이며 $u = 0$ 에서의 절편이 $q(\lambda)$ 이다.
+- **$p^\star$ 와 $q(\lambda)$ 시각화**: $p^\star$ 는 세로축 $u = 0$ 위에서 $\mathcal{A}$ 가 닿는 가장 낮은 높이 $t$ 이다. $q(\lambda) = \inf_{(u,t)\in\mathcal{A}}(t + \lambda u)$ 를 계산하는 일은 기울기 $-\lambda$ 인 직선을 아래에서 위로 밀어 올려 $\mathcal{A}$ 를 지지하게 만드는 것이며 $u = 0$ 에서의 절편이 $q(\lambda)$ 이다.
 
 <!--en:40b4247a-->
-- **볼록성 + Slater가 작동하는 이유:** 볼록성은 $\mathcal{A}$ 를 볼록하게 만들어 $(0, p^\star)$ 에 지지 직선이 존재하게 해 주고, Slater 점 $u = g(\bar{\mathbf{x}}) < 0$ 은 그 직선이 수직선이 되는 일을 막아 준다.
+- **볼록성 + Slater가 작동하는 이유**: 볼록성은 $\mathcal{A}$ 를 볼록하게 만들어 $(0, p^\star)$ 에 지지 직선이 존재하게 해 주고, Slater 점 $u = g(\bar{\mathbf{x}}) < 0$ 은 그 직선이 수직선이 되는 일을 막아 준다.
 
 <!--en:0bc188e7-->
 ::: {.slide title="안장점과 최소–최대 교환 가능성"}
@@ -627,10 +627,10 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 주 최적값과 쌍대 최적값은 $\mathcal{L}$ 위 최소–최대 게임의 두 순서이다:
 
 <!--en:11695b42-->
-- **안장점 동치성:** 달성된 최적점들과 함께 $d^\star = p^\star$ 가 성립할 필요충분조건은 $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 안장점($\mathcal{L}(\mathbf{x}^\star, \boldsymbol{\lambda}, \boldsymbol{\nu}) \le \mathcal{L}(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star) \le \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$)인 것이다.
+- **안장점 동치성**: 달성된 최적점들과 함께 $d^\star = p^\star$ 가 성립할 필요충분조건은 $(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 안장점($\mathcal{L}(\mathbf{x}^\star, \boldsymbol{\lambda}, \boldsymbol{\nu}) \le \mathcal{L}(\mathbf{x}^\star, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star) \le \mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$)인 것이다.
 
 <!--en:369a91ec-->
-- **KKT 필요성:** $\mathbf{x}$ 에 대해 최소화하면 $\nabla_{\mathbf{x}}\mathcal{L} = \mathbf{0}$ 이 나오고 $d^\star = p^\star$ 가 $\sum_i \lambda_i^\star g_i(\mathbf{x}^\star) = 0$ 을 강제한다.
+- **KKT 필요성**: $\mathbf{x}$ 에 대해 최소화하면 $\nabla_{\mathbf{x}}\mathcal{L} = \mathbf{0}$ 이 나오고 $d^\star = p^\star$ 가 $\sum_i \lambda_i^\star g_i(\mathbf{x}^\star) = 0$ 을 강제한다.
 
 <!--en:ed1deffa-->
 ::: {.slide title="딥러닝의 최소–최대 게임: GAN과 강건성"}
@@ -639,10 +639,10 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 [강쌍대성]{.kicker}
 
 <!--en:5ccc136e-->
-- **주 해 복원 및 차원 축소:** $f$ 가 엄격 볼록일 때 $\mathbf{x}^\star = \mathrm{argmin}_{\mathbf{x}}\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 $n$ 변수 쌍대로부터 주 해를 복원한다(예: $n \ll d$ 일 때 커널 SVM).
+- **주 해 복원 및 차원 축소**: $f$ 가 엄격 볼록일 때 $\mathbf{x}^\star = \mathrm{argmin}_{\mathbf{x}}\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 가 $n$ 변수 쌍대로부터 주 해를 복원한다(예: $n \ll d$ 일 때 커널 SVM).
 
 <!--en:d5426d44-->
-- **GAN 및 적대적 회전 불안정성:** 쌍선형 게임 $\min_x\max_y xy$ 에서 동시 경사 하강–상승법은 매 스텝 반지름에 $\sqrt{1 + \eta^2} > 1$ 을 곱해 외삽 그레이디언트(extragradient)나 감쇠로 안정화하지 않는 한 바깥으로 나선을 그리며 발산한다.
+- **GAN 및 적대적 회전 불안정성**: 쌍선형 게임 $\min_x\max_y xy$ 에서 동시 경사 하강–상승법은 매 스텝 반지름에 $\sqrt{1 + \eta^2} > 1$ 을 곱해 외삽 그레이디언트나 감쇠로 안정화하지 않는 한 바깥으로 나선을 그리며 발산한다.
 
 <!--en:55b6a930-->
 ::: {.slide title="그림자 가격으로서의 라그랑주 승수"}
@@ -654,13 +654,13 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 제약 조건을 $g_i(\mathbf{x}) \le u_i$ 와 $h_j(\mathbf{x}) = v_j$ 로 완화하면 최적값이 얼마나 개선될까? 교란된 최적값을 $p^\star(\mathbf{u}, \mathbf{v})$ 라 하자:
 
 <!--en:028e0d65-->
-- **전역 민감도 하한:** 쌍대 최적점 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 를 갖는 강쌍대성 아래에서 $(\mathbf{u}, \mathbf{v})$ 에 대해 실행 가능한 임의의 $\mathbf{x}$ 는 다음을 만족한다:
+- **전역 민감도 하한**: 쌍대 최적점 $(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star)$ 를 갖는 강쌍대성 아래에서 $(\mathbf{u}, \mathbf{v})$ 에 대해 실행 가능한 임의의 $\mathbf{x}$ 는 다음을 만족한다:
   $$p^\star(\mathbf{0}, \mathbf{0}) = q(\boldsymbol{\lambda}^\star, \boldsymbol{\nu}^\star) \le f(\mathbf{x}) + \sum_{i=1}^m \lambda_i^\star g_i(\mathbf{x}) + \sum_{j=1}^p \nu_j^\star h_j(\mathbf{x}) \le f(\mathbf{x}) + \boldsymbol{\lambda}^{\star\top}\mathbf{u} + \boldsymbol{\nu}^{\star\top}\mathbf{v}$$
   교란 실행 가능 $\mathbf{x}$ 위로 하한을 취하면 다음을 얻는다:
   $$p^\star(\mathbf{u}, \mathbf{v}) \ge p^\star(\mathbf{0}, \mathbf{0}) - \boldsymbol{\lambda}^{\star\top}\mathbf{u} - \boldsymbol{\nu}^{\star\top}\mathbf{v}$$
 
 <!--en:2ee71d49-->
-- **미분 그림자 가격:** $p^\star(\mathbf{u}, \mathbf{v})$ 가 $(\mathbf{0}, \mathbf{0})$ 에서 미분 가능한 곳에서는
+- **미분 그림자 가격**: $p^\star(\mathbf{u}, \mathbf{v})$ 가 $(\mathbf{0}, \mathbf{0})$ 에서 미분 가능한 곳에서는
   $$\lambda_i^\star = -\frac{\partial p^\star}{\partial u_i}(\mathbf{0}, \mathbf{0}), \qquad \nu_j^\star = -\frac{\partial p^\star}{\partial v_j}(\mathbf{0}, \mathbf{0})$$
 
 <!--en:da50e5fc-->
@@ -673,10 +673,10 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 볼록 $\ell(\mathbf{w})$ 에서 $\ell_2$ 페널티를 더하는 일은 가중치를 노름 공 안에 제약하는 일과 해 경로상 동치이다:
 
 <!--en:17c7c1c0-->
-- **동일한 KKT 정류성:** 둘 다 $\nabla\ell(\mathbf{w}) + \lambda\mathbf{w} = \mathbf{0}$ 을 공유한다.
+- **동일한 KKT 정류성**: 둘 다 $\nabla\ell(\mathbf{w}) + \lambda\mathbf{w} = \mathbf{0}$ 을 공유한다.
 
 <!--en:99d55019-->
-- **전단사 대응:** 페널티 최소화점 $\mathbf{w}_\lambda$ 는 반지름 $r = \|\mathbf{w}_\lambda\|_2$ 인 공 문제를 풀며 공 승수는 $\lambda^\star = -\partial p^\star/\partial(\tfrac12 r^2)$ 을 만족한다.
+- **전단사 대응**: 페널티 최소화점 $\mathbf{w}_\lambda$ 는 반지름 $r = \|\mathbf{w}_\lambda\|_2$ 인 공 문제를 풀며 공 승수는 $\lambda^\star = -\partial p^\star/\partial(\tfrac12 r^2)$ 을 만족한다.
 
 <!--en:18ad2d61-->
 ::: {.slide title="수치 검증: 페널티 대 공 사영"}
@@ -700,10 +700,10 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 **볼록 켤레**(또는 Fenchel 켤레) $f^*(\mathbf{y})$ 는 기울기 $\mathbf{y}$ 인 지지 초평면들의 절편으로 함수 $f(\mathbf{x})$ 를 부호화한다:
 
 <!--en:28214bb8-->
-- **항상 볼록 & 이중 켤레성:** $f^*$ 는 $\mathbf{y}$ 의 아핀 함수들의 점별 상한이므로 언제나 볼록이다. $f$ 가 고유 닫힌 볼록 함수이면 $f^{**} = f$ 이다.
+- **항상 볼록 & 이중 켤레성**: $f^*$ 는 $\mathbf{y}$ 의 아핀 함수들의 점별 상한이므로 언제나 볼록이다. $f$ 가 고유 닫힌 볼록 함수이면 $f^{**} = f$ 이다.
 
 <!--en:dd0b2ccc-->
-- **Fenchel–Young 부등식($\forall\,\mathbf{x}, \mathbf{y}$):**
+- **Fenchel–Young 부등식($\forall\,\mathbf{x}, \mathbf{y}$)**:
   $$\mathbf{y}^\top\mathbf{x} \le f(\mathbf{x}) + f^*(\mathbf{y})$$
   볼록 미분 가능 $f$ 에서는 $\mathbf{y} = \nabla f(\mathbf{x})$ 일 때 그리고 그때에만 등호가 성립한다.
 
@@ -714,13 +714,13 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 [볼록 켤레]{.kicker}
 
 <!--en:1847b3ff-->
-- **이차함수:** $\tfrac12\|\mathbf{x}\|_2^2$ 은 자기 켤레($\tfrac12\|\mathbf{y}\|_2^2$)이고 $\tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$($\mathbf{A} \succ \mathbf{0}$)는 켤레 $\tfrac12\mathbf{y}^\top\mathbf{A}^{-1}\mathbf{y}$ 를 갖는다.
+- **이차함수**: $\tfrac12\|\mathbf{x}\|_2^2$ 은 자기 켤레($\tfrac12\|\mathbf{y}\|_2^2$)이고 $\tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$($\mathbf{A} \succ \mathbf{0}$)는 켤레 $\tfrac12\mathbf{y}^\top\mathbf{A}^{-1}\mathbf{y}$ 를 갖는다.
 
 <!--en:7af9ec43-->
-- **지수함수 $\leftrightarrow$ 엔트로피:** $f(x) = e^x$ 는 $y > 0$ 에서 켤레 $f^*(y) = y\log y - y$ 를 갖는다($x^\star = \log y$ 에서 달성).
+- **지수함수 $\leftrightarrow$ 엔트로피**: $f(x) = e^x$ 는 $y > 0$ 에서 켤레 $f^*(y) = y\log y - y$ 를 갖는다($x^\star = \log y$ 에서 달성).
 
 <!--en:149fc90c-->
-- **$\ell_1$ 페널티 $\leftrightarrow$ $\ell_\infty$ 상자:** $f(\mathbf{x}) = \lambda\|\mathbf{x}\|_1$ 은 켤레 $I_{\{\|\mathbf{y}\|_\infty \le \lambda\}}(\mathbf{y})$ 를 갖는다.
+- **$\ell_1$ 페널티 $\leftrightarrow$ $\ell_\infty$ 상자**: $f(\mathbf{x}) = \lambda\|\mathbf{x}\|_1$ 은 켤레 $I_{\{\|\mathbf{y}\|_\infty \le \lambda\}}(\mathbf{y})$ 를 갖는다.
 
 <!--en:775bb9c9-->
 ::: {.slide title="선형 제약 문제의 한 줄 쌍대"}
@@ -732,7 +732,7 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 임의의 선형 제약 문제 $\mathbf{A}\mathbf{x} \preceq \mathbf{b}$(또는 $\mathbf{A}\mathbf{x} = \mathbf{b}$) 아래 $\min_{\mathbf{x}} f(\mathbf{x})$ 에서 쌍대 함수 $q(\boldsymbol{\lambda})$ 는 Fenchel 켤레 $f^*$ 로 곧장 축약된다:
 
 <!--en:8760bba9-->
-- **풀이 예제(반평면 안 최근접점):** $\mathbf{a} = (1, 2)$($\|\mathbf{a}\|^2 = 5$), $b = -1$ 에 대해 $\mathbf{a}^\top\mathbf{x} \le b$ 조건 아래 $f(\mathbf{x}) = \tfrac12\|\mathbf{x}\|_2^2$ 을 최소화한다.
+- **풀이 예제(반평면 안 최근접점)**: $\mathbf{a} = (1, 2)$($\|\mathbf{a}\|^2 = 5$), $b = -1$ 에 대해 $\mathbf{a}^\top\mathbf{x} \le b$ 조건 아래 $f(\mathbf{x}) = \tfrac12\|\mathbf{x}\|_2^2$ 을 최소화한다.
 
 <!--en:8f97ead0-->
 - **$f^*(\mathbf{y}) = \tfrac12\|\mathbf{y}\|_2^2$ 을 통한 한 줄 쌍대:**
@@ -751,7 +751,7 @@ $\min_{\|\mathbf{x}\|_2 \le 1}\tfrac12\|\mathbf{x} - \mathbf{x}_0\|_2^2$($\mathb
 $\mathrm{lse}(\mathbf{x}) = \log\sum_{i=1}^n e^{x_i}$ 의 Fenchel 켤레는 확률 심플렉스 $\Delta$ 위의 음의 섀넌 엔트로피이다:
 
 <!--en:fd0dbf9d-->
-- **이중 켤레 변분 법칙($\mathrm{lse}^{**} = \mathrm{lse}$):** $\mathrm{lse}(\mathbf{x}) = \max_{\mathbf{p} \in \Delta}(\mathbf{p}^\top\mathbf{x} + H(\mathbf{p}))$ 이며 $\mathbf{p}^\star = \mathrm{softmax}(\mathbf{x})$ 에서 유일하게 달성된다.
+- **이중 켤레 변분 법칙($\mathrm{lse}^{**} = \mathrm{lse}$)**: $\mathrm{lse}(\mathbf{x}) = \max_{\mathbf{p} \in \Delta}(\mathbf{p}^\top\mathbf{x} + H(\mathbf{p}))$ 이며 $\mathbf{p}^\star = \mathrm{softmax}(\mathbf{x})$ 에서 유일하게 달성된다.
 
 <!--en:8ef88646-->
 ::: {.slide title="서포트 벡터 머신(SVM) 쌍대 유도"}
@@ -763,10 +763,10 @@ $\mathrm{lse}(\mathbf{x}) = \log\sum_{i=1}^n e^{x_i}$ 의 Fenchel 켤레는 확�
 $y_i \in \{\pm 1\}$ 인 선형 분리 가능 데이터 $\{(\mathbf{x}_i, y_i)\}_{i=1}^n$ 에서 하드 마진 SVM은 볼록 이차 계획 문제를 풀어 기하학적 마진 $2/\|\mathbf{w}\|_2$ 을 최대화한다:
 
 <!--en:57672f7c-->
-- **라그랑주 함수 구성 및 최소화($\alpha_i \ge 0$):**
+- **라그랑주 함수 구성 및 최소화($\alpha_i \ge 0$)**:
   $$\mathcal{L}(\mathbf{w}, b, \boldsymbol{\alpha}) = \tfrac12\|\mathbf{w}\|_2^2 + \sum_{i=1}^n \alpha_i\big(1 - y_i(\mathbf{w}^\top\mathbf{x}_i + b)\big)$$
-  1. **$b$ 에 대한 최소화:** $\partial_b\mathcal{L} = -\sum_{i=1}^n \alpha_i y_i = 0$ (그렇지 않으면 $\inf_b \mathcal{L} = -\infty$).
-  2. **$\mathbf{w}$ 에 대한 최소화:** $\nabla_{\mathbf{w}}\mathcal{L} = \mathbf{w} - \sum_{i=1}^n \alpha_i y_i \mathbf{x}_i = \mathbf{0} \implies \mathbf{w}^\star = \sum_{i=1}^n \alpha_i^\star y_i \mathbf{x}_i$.
+  1. **$b$ 에 대한 최소화**: $\partial_b\mathcal{L} = -\sum_{i=1}^n \alpha_i y_i = 0$ (그렇지 않으면 $\inf_b \mathcal{L} = -\infty$).
+  2. **$\mathbf{w}$ 에 대한 최소화**: $\nabla_{\mathbf{w}}\mathcal{L} = \mathbf{w} - \sum_{i=1}^n \alpha_i y_i \mathbf{x}_i = \mathbf{0} \implies \mathbf{w}^\star = \sum_{i=1}^n \alpha_i^\star y_i \mathbf{x}_i$.
 
 <!--en:c1d32d3d-->
 ::: {.slide title="서포트 벡터와 커널 트릭"}
@@ -778,10 +778,10 @@ $y_i \in \{\pm 1\}$ 인 선형 분리 가능 데이터 $\{(\mathbf{x}_i, y_i)\}_
 $\mathbf{w}^\star = \sum_i \alpha_i^\star y_i \mathbf{x}_i$ 와 $\sum_i \alpha_i y_i = 0$ 을 $\mathcal{L}$ 에 대입하면 **SVM 쌍대**를 얻는다:
 
 <!--en:3d50d0bf-->
-- **서포트 벡터 희소성:** 상보적 여유성에 의해 마진 $y_i(\mathbf{w}^{\star\top}\mathbf{x}_i + b^\star) = 1$ 위의 활성 점들에서만 $\alpha_i^\star > 0$ 이다.
+- **서포트 벡터 희소성**: 상보적 여유성에 의해 마진 $y_i(\mathbf{w}^{\star\top}\mathbf{x}_i + b^\star) = 1$ 위의 활성 점들에서만 $\alpha_i^\star > 0$ 이다.
 
 <!--en:f780dc02-->
-- **커널 트릭:** 훈련과 예측이 오로지 내적 $\mathbf{x}_i^\top\mathbf{x}_j \mapsto k(\mathbf{x}_i, \mathbf{x}_j)$ 을 통해서만 $\mathbf{x}_i$ 에 의존한다.
+- **커널 트릭**: 훈련과 예측이 오로지 내적 $\mathbf{x}_i^\top\mathbf{x}_j \mapsto k(\mathbf{x}_i, \mathbf{x}_j)$ 을 통해서만 $\mathbf{x}_i$ 에 의존한다.
 
 <!--en:3207b5fb-->
 ::: {.slide title="사영 경사 상승법을 통한 SVM 쌍대 풀이"}
@@ -805,10 +805,10 @@ $\tilde{\mathbf{x}}_i = (\mathbf{x}_i, 1)$ 과 함께 오프셋 $b$ 를 $\tilde{
 총 섀넌 용량을 최대화하도록 잡음 바닥이 $N_i > 0$ 인 $n$ 개 채널에 총 전력 $P > 0$ 을 나누어 배분하자:
 
 <!--en:c63d1530-->
-- **KKT 정류성:** $\sum_i P_i = P$ 에 승수 $\nu$ 를, $-P_i \le 0$ 에 $\lambda_i \ge 0$($\lambda_i P_i = 0$)을 두면 정류성은 $\frac{1}{N_i + P_i} = \nu - \lambda_i$ 를 요구한다.
+- **KKT 정류성**: $\sum_i P_i = P$ 에 승수 $\nu$ 를, $-P_i \le 0$ 에 $\lambda_i \ge 0$($\lambda_i P_i = 0$)을 두면 정류성은 $\frac{1}{N_i + P_i} = \nu - \lambda_i$ 를 요구한다.
 
 <!--en:d9cce500-->
-- **균일 수위 $\theta = 1/\nu^\star$:** 활성 채널들은 $\theta$ 까지 차오르며($P_i^\star = \max(\theta - N_i,\, 0)$), $\theta$ 는 다음을 푼다:
+- **균일 수위 $\theta = 1/\nu^\star$**: 활성 채널들은 $\theta$ 까지 차오르며($P_i^\star = \max(\theta - N_i,\, 0)$), $\theta$ 는 다음을 푼다:
   $$\sum_{i=1}^n \max(\theta - N_i,\, 0) = P$$
 
 <!--en:142662f4-->
@@ -854,7 +854,7 @@ $\tilde{\mathbf{x}}_i = (\mathbf{x}_i, 1)$ 과 함께 오프셋 $b$ 를 $\tilde{
 3. 잡음 바닥 $(0.1, 0.4, 0.8, 1.6, 2.5)$ 인 물 채우기에서 $P = 3$ 에 대한 정확한 수위 $\theta = 1.433333$ 을 손으로 어떻게 계산했는가?
 
 <!--en:e41de942-->
-**정답:** **(1)** 약쌍대성이 $p^\star \ge q(3) = 7.875$ 를 보장하므로 즉시 $f(\mathbf{x}) - p^\star \le 8.01 - 7.875 = \mathbf{0.135}$ 임이 보증된다. **(2)** 전역 민감도 하한은 $p^\star(\tfrac12) \ge p^\star(0) - \lambda^\star u = 8 - 4(\tfrac12) = \mathbf{6.00}$ 을 보장한다. 정확한 새 최적값은 $\tfrac12(5 - \sqrt{2})^2 \approx \mathbf{6.43} > 6.00$ 이다. **(3)** 가장 조용한 $3$ 개 채널이 활성이라 추측하면 $\sum_{i=1}^3(\theta - N_i) = 3\theta - (0.1 + 0.4 + 0.8) = 3 \implies 3\theta = 4.3 \implies \theta = \mathbf{4.3/3 \approx 1.4333}$ 이며 $0.8 < 1.4333 < 1.6$ 이므로 일관된다.
+**정답**: **(1)** 약쌍대성이 $p^\star \ge q(3) = 7.875$ 를 보장하므로 즉시 $f(\mathbf{x}) - p^\star \le 8.01 - 7.875 = \mathbf{0.135}$ 임이 보증된다. **(2)** 전역 민감도 하한은 $p^\star(\tfrac12) \ge p^\star(0) - \lambda^\star u = 8 - 4(\tfrac12) = \mathbf{6.00}$ 을 보장한다. 정확한 새 최적값은 $\tfrac12(5 - \sqrt{2})^2 \approx \mathbf{6.43} > 6.00$ 이다. **(3)** 가장 조용한 $3$ 개 채널이 활성이라 추측하면 $\sum_{i=1}^3(\theta - N_i) = 3\theta - (0.1 + 0.4 + 0.8) = 3 \implies 3\theta = 4.3 \implies \theta = \mathbf{4.3/3 \approx 1.4333}$ 이며 $0.8 < 1.4333 < 1.6$ 이므로 일관된다.
 
 <!--en:2c677b90-->
 ::: {.slide title="요약: 라그랑주 쌍대성과 켤레"}

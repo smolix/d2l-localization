@@ -17,3 +17,8 @@ fae67e1c: Korean SOV word order reorders inline tokens.
 5999e77b: Korean SOV word order reorders inline tokens.
 06a74c08: Korean SOV word order reorders inline tokens.
 0bc27b7f: Korean SOV word order reorders inline tokens.
+- `a55ebaca`: §6.2 canonical kicker
+- `164bbae1`: §2.4 place colon outside bold lead-in
+- `0498280d`: §2.3 attach parenthetical without leading space
+- `557b98b6`: §2.4 place colon outside bold lead-in
+- `e8962950`: §2.3 attach parenthetical without leading space

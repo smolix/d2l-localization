@@ -7,3 +7,4 @@
 729de451: Korean SOV word order reorders inline tokens.
 5273ed94: Korean SOV word order reorders inline tokens.
 066c53fb: Korean SOV word order reorders inline tokens.
+- `79ac6bd0`: 연습 문제 볼드 제목 마침표 외부 배치; 연습 문제 내 영문 병기 (prequential) 제거

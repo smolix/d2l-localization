@@ -26,3 +26,13 @@ d5cf21ad: Korean SOV word order reorders inline tokens.
 f6fe6a32: Korean SOV word order reorders inline tokens.
 9a1ac2c9: Korean SOV word order reorders inline tokens.
 6371804c: Korean SOV word order reorders inline tokens.
+- `62d792b6`: 명제 본문 합니다체 통일 (§1.1)
+- `00387ed3`: 명제 본문 합니다체 통일 (§1.1)
+- `8905644d`: 슬라이드 한다체/개조식 문체 통일
+- `cc3a9c8e`: 슬라이드 한다체/개조식 문체 통일
+- `a5cd4e08`: 슬라이드 한다체/개조식 문체 통일
+- `72f63103`: 슬라이드 볼드 리드인 콜론 위치 교정; 슬라이드 한다체/개조식 문체 통일
+- `f3a8d82e`: 슬라이드 볼드 리드인 콜론 위치 교정; 슬라이드 한다체/개조식 문체 통일
+- `1d01ebcc`: 슬라이드 볼드 리드인 콜론 위치 교정; 슬라이드 한다체/개조식 문체 통일
+- `3200c44b`: 슬라이드 한다체/개조식 문체 통일
+- `dbde9b07`: 슬라이드 볼드 리드인 콜론 위치 교정; 슬라이드 한다체/개조식 문체 통일

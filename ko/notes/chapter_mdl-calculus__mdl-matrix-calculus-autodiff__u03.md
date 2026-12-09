@@ -28,3 +28,16 @@ d1992386: Korean SOV word order reorders inline tokens.
 8ee8d5ac: Korean SOV word order reorders inline tokens.
 644e5d60: Korean SOV word order reorders inline tokens.
 4107acde: Korean SOV word order reorders inline tokens.
+- `86307fa2`: §3.1 align 'Jacobian Products' -> 야코비 행렬 곱
+- `c3a4f568`: §1.2 drop 우리 calque
+- `88dbf7c8`: §3.1 align 'exploding gradients' -> 그레이디언트 폭주; §2.1 solid compound 부동소수점
+- `4be003e2`: §1.1 slide_text 한다체 (no -하라)
+- `2da4ced5`: §1.1 slide_text 한다체 (no -하라)
+- `7e9d2325`: §6.1 strip slide_title abbreviation gloss
+- `2ef33b9a`: §2.4 place colon outside bold lead-in
+- `eedf1d6a`: §2.4 place colon outside bold lead-in
+- `d0f98d52`: §2.4 place colon outside bold lead-in
+- `247cb8b0`: §2.4 place colon outside bold lead-in
+- `b1d28632`: §2.4 place colon outside bold lead-in
+- `557b98b6`: §2.4 place colon outside bold lead-in
+- `7d67e925`: §2.3 attach parenthetical without leading space

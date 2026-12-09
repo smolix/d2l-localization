@@ -27,3 +27,10 @@ b91e9ff2: Korean SOV word order reorders inline tokens.
 c90005d8: Korean SOV word order reorders inline tokens.
 2ab5d2ab: Korean SOV word order reorders inline tokens.
 3a1d254b: Korean SOV word order reorders inline tokens.
+- `bfa39425`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `33e12480`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `3d445012`: §1.1 본문 명제 진술을 합니다체로 통일
+- `2af70ca3`: §3.1/§6.1 원문 약어 CLT 유지로 슬라이드 제목 길이 압축
+- `77c42351`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `396a46e8`: §2.4 **$math$**조사 CommonMark 닫힘 오류 수정
+- `48830141`: 용어집 ‘예측’(predictions) 정렬

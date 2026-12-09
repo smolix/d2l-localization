@@ -17,13 +17,13 @@
 ### 무작위 사영
 
 <!--en:ce2bf907-->
-:numref:`sec_mdl-geometry-linear-algebraic-ops` 에서는 고차원 공간 $\mathbb{R}^d$ 의 무작위 방향들이 서로 거의 직교함을 보았습니다. 놀랍게도 이 기하학적 특성 덕분에 데이터를 전혀 들여다보지 않고도 데이터셋의 차원을 줄일 수 있습니다. 존슨–린덴슈트라우스 보조정리(Johnson–Lindenstrauss lemma) :cite:`Johnson.Lindenstrauss.1984` 는 임의의 점 $n$ 개 모임에 적절히 스케일링된 무작위 가우시안 행렬을 곱해 $\varepsilon^{-2}\log n$ 차수의 $k$ 차원으로 사영하면 높은 확률로 $\binom{n}{2}$ 개 모든 쌍별 거리가 $1\pm\varepsilon$ 배율 이내로 보존됨을 보장합니다. 주성분 분석(:numref:`subsec_mdl-pca`)과 달리 무작위 사영은 완전히 데이터 독립적이며 목표 차원 $k$ 가 원래 공간의 차원 $d$ 에 의존하지도 않습니다. 따라서 $d$ 가 $\varepsilon^{-2}\log n$ 보다 훨씬 클 때 가장 큰 효과를 발휘합니다. :citet:`Dasgupta.Gupta.2003` 에서는 명시적 상수를 갖춘 매우 짧은 증명을 제시하며, :citet:`Vershynin.2018` 의 교재는 확률 벡터 집중 이론이라는 더 넓은 맥락 속에 이 보조정리를 위치시킵니다.
+:numref:`sec_mdl-geometry-linear-algebraic-ops` 에서는 고차원 공간 $\mathbb{R}^d$ 의 무작위 방향들이 서로 거의 직교함을 보았습니다. 놀랍게도 이 기하학적 특성 덕분에 데이터를 전혀 들여다보지 않고도 데이터셋의 차원을 줄일 수 있습니다. Johnson–Lindenstrauss 보조정리 :cite:`Johnson.Lindenstrauss.1984` 는 임의의 점 $n$ 개 모임에 적절히 스케일링된 무작위 가우시안 행렬을 곱해 $\varepsilon^{-2}\log n$ 차수의 $k$ 차원으로 사영하면 높은 확률로 $\binom{n}{2}$ 개 모든 쌍별 거리가 $1\pm\varepsilon$ 배율 이내로 보존됨을 보장합니다. 주성분 분석(:numref:`subsec_mdl-pca`)과 달리 무작위 사영은 완전히 데이터 독립적이며 목표 차원 $k$ 가 원래 공간의 차원 $d$ 에 의존하지도 않습니다. 따라서 $d$ 가 $\varepsilon^{-2}\log n$ 보다 훨씬 클 때 가장 큰 효과를 발휘합니다. :citet:`Dasgupta.Gupta.2003` 에서는 명시적 상수를 갖춘 매우 짧은 증명을 제시하며, :citet:`Vershynin.2018` 의 교재는 확률 벡터 집중 이론이라는 더 넓은 맥락 속에 이 보조정리를 위치시킵니다.
 
 <!--en:ae60100d-->
 ### 대규모 선형 연립방정식 풀이
 
 <!--en:2b99d2ca-->
-:numref:`subsec_mdl-numerical-issues` 에서는 LU 분해로 선형 연립방정식을 풀고 거대한 희소 행렬의 역행렬은 대개 조밀해진다는 점을 지적했습니다. 병리적인 최악 사례 행렬들이 존재함에도 부분 피벗팅(partial pivoting)을 곁들인 가우스 소거법은 왜 부동 소수점 산술에서 그토록 믿음직하게 작동할까요? :citet:`Trefethen.Bau.1997` 의 교재는 최악 사례와 실제 안정성 사이의 이 간극을 명쾌하게 설명하며, :citet:`Higham.2002` 의 저서는 결정판에 해당하는 반올림 오차 분석을 제공합니다.
+:numref:`subsec_mdl-numerical-issues` 에서는 LU 분해로 선형 연립방정식을 풀고 거대한 희소 행렬의 역행렬은 대개 조밀해진다는 점을 지적했습니다. 병리적인 최악 사례 행렬들이 존재함에도 부분 피벗팅(partial pivoting)을 곁들인 가우스 소거법은 왜 부동소수점 산술에서 그토록 믿음직하게 작동할까요? :citet:`Trefethen.Bau.1997` 의 교재는 최악 사례와 실제 안정성 사이의 이 간극을 명쾌하게 설명하며, :citet:`Higham.2002` 의 저서는 결정판에 해당하는 반올림 오차 분석을 제공합니다.
 
 <!--en:aaacf8de-->
 대규모 환경에서 희소 솔버는 결코 $\mathbf{A}^{-1}$ 을 만들지 않으며 조밀한 LU 인자 생성조차 피하는 경우가 많습니다. 희소 직접 해법은 소거 과정에서 새로운 비영(nonzero) 원소가 최소한으로만 생기도록 미지수 순서를 정교하게 재배열합니다. 반복 해법은 한 걸음 더 나아가 거듭제곱 반복(:numref:`subsec_mdl-power-iteration`)과 마찬가지로 오직 행렬-벡터 곱 $\mathbf{A}\mathbf{x}$ 만을 통해 행렬에 접근합니다. $\mathbf{A}$ 가 대칭 양의 정부호일 때 :citet:`Hestenes.Stiefel.1952` 의 켤레 경사법(conjugate gradient method)은 $\kappa$ 를 :numref:`subsec_mdl-condition-number` 의 조건수라 할 때 $k$ 스텝 후 $\mathbf{A}$ 가 유도하는 노름에서 오차를 최소 $2\bigl((\sqrt\kappa-1)/(\sqrt\kappa+1)\bigr)^k$ 배율 이하로 줄입니다. :citet:`Golub.Van-Loan.1996` 의 저서가 켤레 경사법과 그 변형들을 상세히 다룹니다.
@@ -44,19 +44,19 @@
 ### 실전에서의 고윳값 계산
 
 <!--en:192071c2-->
-5차 이상 일반 다항식의 근에는 거듭제곱근 공식이 없으므로 모든 실용 고윳값 솔버는 반복법을 써야 합니다. 설상가상으로 다항식의 근은 계수의 미세한 반올림 오차에 극도로 민감할 수 있어 어떤 상용 라이브러리도 :numref:`subsec_mdl-finding-eigenvalues` 의 특성다항식을 직접 세우지 않습니다. 그 대신 `eig`는 먼저 $O(n^3)$ 연산으로 직교 닮음 변환을 적용해 행렬을 헤센베르크 형태(Hessenberg form, 첫 번째 부대각선 아래가 모두 0)로 축소한 다음 이동 QR 알고리즘(shifted QR algorithm)을 실행합니다. 즉 $\mathbf{H}-\mu\mathbf{I}=\mathbf{Q}\mathbf{R}$ 로 분해하고 $\mathbf{R}\mathbf{Q}+\mu\mathbf{I}$ 를 만드는 과정을 반복합니다. 매 스텝이 닮음 변환이므로 고윳값은 절대 변하지 않으면서 부대각 원소들이 0으로 줄어들어 대각선 위에 스펙트럼이 드러납니다(실수 행렬의 복소 켤레쌍은 $2\times 2$ 대각 블록으로 안착). 대칭 행렬에서는 헤센베르크 형태가 삼중대각(tridiagonal) 행렬이 되며 `eigh`가 이 구조를 활용해 큰 속도 향상을 얻습니다. :citet:`Trefethen.Bau.1997` 의 교재는 부분 공간 위의 거듭제곱 반복으로부터 QR 알고리즘을 깔끔하게 유도하고, :citet:`Golub.Van-Loan.1996` 의 저서는 실무 구현의 공학적 세부 사항을 제공합니다.
+5차 이상 일반 다항식의 근에는 거듭제곱근 공식이 없으므로 모든 실용 고윳값 솔버는 반복법을 써야 합니다. 설상가상으로 다항식의 근은 계수의 미세한 반올림 오차에 극도로 민감할 수 있어 어떤 상용 라이브러리도 :numref:`subsec_mdl-finding-eigenvalues` 의 특성다항식을 직접 세우지 않습니다. 그 대신 `eig`는 먼저 $O(n^3)$ 연산으로 직교 닮음 변환을 적용해 행렬을 Hessenberg 형태(첫 번째 부대각선 아래가 모두 0)로 축소한 다음 이동 QR 알고리즘(shifted QR algorithm)을 실행합니다. 즉 $\mathbf{H}-\mu\mathbf{I}=\mathbf{Q}\mathbf{R}$ 로 분해하고 $\mathbf{R}\mathbf{Q}+\mu\mathbf{I}$ 를 만드는 과정을 반복합니다. 매 스텝이 닮음 변환이므로 고윳값은 절대 변하지 않으면서 부대각 원소들이 0으로 줄어들어 대각선 위에 스펙트럼이 드러납니다(실수 행렬의 복소 켤레쌍은 $2\times 2$ 대각 블록으로 안착). 대칭 행렬에서는 Hessenberg 형태가 삼중대각(tridiagonal) 행렬이 되며 `eigh`가 이 구조를 활용해 큰 속도 향상을 얻습니다. :citet:`Trefethen.Bau.1997` 의 교재는 부분 공간 위의 거듭제곱 반복으로부터 QR 알고리즘을 깔끔하게 유도하고, :citet:`Golub.Van-Loan.1996` 의 저서는 실무 구현의 공학적 세부 사항을 제공합니다.
 
 <!--en:60662639-->
-### 유사 스펙트럼과 크라이스 행렬 정리
+### 유사 스펙트럼과 Kreiss 행렬 정리
 
 <!--en:4f407776-->
-:numref:`subsec_mdl-pseudospectra` 에서는 비정규 행렬의 고윳값들이 단위 원판 내부에 있더라도 $\|\mathbf{A}^k\|_2$ 의 큰 과도 성장을 막지 못함을 보았습니다. 크라이스 행렬 정리(Kreiss matrix theorem)는 유사 스펙트럼의 시각적 직관을 정량적 상하한으로 바꾸어 줍니다. 크라이스 상수를 $K(\mathbf{A})=\sup_{|z|>1}(|z|-1)\|(z\mathbf{I}-\mathbf{A})^{-1}\|_2$ 로 정의하면 임의의 $n\times n$ 행렬에 대해 최악 거듭제곱 노름이 $K(\mathbf{A})\le\sup_k\|\mathbf{A}^k\|_2\le e\,n\,K(\mathbf{A})$ 사이에 끼입니다. 하한은 :numref:`sec_mdl-spectra-in-practice` 의 연습 문제에서 직접 증명할 수 있으며, 상한은 유사 스펙트럼이 단위 원판에 바짝 밀착된 행렬에서는 무한한 과도 성장이 일어날 수 없음을 보장합니다. :citet:`Trefethen.Embree.2005` 의 저서는 선형화된 모든 고윳값이 엄격히 안정적임에도 난류로 전이하는 유체 흐름이라는 고전적 응용을 포함해 이 이론을 깊이 있게 전개합니다.
+:numref:`subsec_mdl-pseudospectra` 에서는 비정규 행렬의 고윳값들이 단위 원판 내부에 있더라도 $\|\mathbf{A}^k\|_2$ 의 큰 과도 성장을 막지 못함을 보았습니다. Kreiss 행렬 정리는 유사 스펙트럼의 시각적 직관을 정량적 상하한으로 바꾸어 줍니다. Kreiss 상수를 $K(\mathbf{A})=\sup_{|z|>1}(|z|-1)\|(z\mathbf{I}-\mathbf{A})^{-1}\|_2$ 로 정의하면 임의의 $n\times n$ 행렬에 대해 최악 거듭제곱 노름이 $K(\mathbf{A})\le\sup_k\|\mathbf{A}^k\|_2\le e\,n\,K(\mathbf{A})$ 사이에 끼입니다. 하한은 :numref:`sec_mdl-spectra-in-practice` 의 연습 문제에서 직접 증명할 수 있으며, 상한은 유사 스펙트럼이 단위 원판에 바짝 밀착된 행렬에서는 무한한 과도 성장이 일어날 수 없음을 보장합니다. :citet:`Trefethen.Embree.2005` 의 저서는 선형화된 모든 고윳값이 엄격히 안정적임에도 난류로 전이하는 유체 흐름이라는 고전적 응용을 포함해 이 이론을 깊이 있게 전개합니다.
 
 <!--en:9172f9f3-->
 ### 혼합 시간과 스펙트럼 간격
 
 <!--en:5fbf65b9-->
-:numref:`sec_mdl-eigendecompositions` 의 2페이지 마르코프 연쇄에서는 두 번째 고윳값이 $1/4$ 이기 때문에 정상 분포까지의 거리가 매 클릭마다 4분의 1로 줄어들었습니다. 일반적인 마르코프 연쇄가 혼합(mixing)되는 데는 몇 스텝이 필요할까요? 가역(reversible) 연쇄에서 $1$ 을 제외한 모든 고윳값 중 최대 절댓값을 $\lambda_\star$ 라 합시다. 정상 분포와의 총변동 거리(total variation distance)가 $\varepsilon$ 이내로 들어오는 데 필요한 스텝 수는 상하한 모두 $1/(1-\lambda_\star)$ 의 상수배로 묶이며, 상수는 $\varepsilon$ 과 최소 정상 확률에 의존합니다. 현재 상태에 최소 $1/2$ 확률로 머무는 지연(lazy) 연쇄에서는 모든 고윳값이 음이 아니므로 $\lambda_\star$ 가 곧 두 번째 고윳값 $\lambda_2$ 가 됩니다. 그러면 치거 부등식(Cheeger's inequality)이 스펙트럼 간격 $1-\lambda_2$ 의 상하한을 임의의 부분집합에서 빠져나가는 정상 질량 대비 최소 확률 흐름인 연쇄의 *전도도*(conductance)와 연결합니다. 다시 말해 그래프의 병목 구조에서 수렴률을 직접 읽어 낼 수 있습니다. :citet:`Levin.Peres.2017` 의 교재는 :numref:`subsec_mdl-pagerank` 에서 인용한 :citet:`Horn.Johnson.2012` 의 수렴 결과들과 더불어 이 이론을 명료하게 설명합니다.
+:numref:`sec_mdl-eigendecompositions` 의 2페이지 마르코프 연쇄에서는 두 번째 고윳값이 $1/4$ 이기 때문에 정상 분포까지의 거리가 매 클릭마다 4분의 1로 줄어들었습니다. 일반적인 마르코프 연쇄가 혼합(mixing)되는 데는 몇 스텝이 필요할까요? 가역(reversible) 연쇄에서 $1$ 을 제외한 모든 고윳값 중 최대 절댓값을 $\lambda_\star$ 라 합시다. 정상 분포와의 총변동 거리(total variation distance)가 $\varepsilon$ 이내로 들어오는 데 필요한 스텝 수는 상하한 모두 $1/(1-\lambda_\star)$ 의 상수배로 묶이며, 상수는 $\varepsilon$ 과 최소 정상 확률에 의존합니다. 현재 상태에 최소 $1/2$ 확률로 머무는 지연(lazy) 연쇄에서는 모든 고윳값이 음이 아니므로 $\lambda_\star$ 가 곧 두 번째 고윳값 $\lambda_2$ 가 됩니다. 그러면 Cheeger 부등식이 스펙트럼 간격 $1-\lambda_2$ 의 상하한을 임의의 부분집합에서 빠져나가는 정상 질량 대비 최소 확률 흐름인 연쇄의 *전도도*(conductance)와 연결합니다. 다시 말해 그래프의 병목 구조에서 수렴률을 직접 읽어 낼 수 있습니다. :citet:`Levin.Peres.2017` 의 교재는 :numref:`subsec_mdl-pagerank` 에서 인용한 :citet:`Horn.Johnson.2012` 의 수렴 결과들과 더불어 이 이론을 명료하게 설명합니다.
 
 <!--en:5b7bc8fd-->
 ### 무작위 행렬과 훈련 가능 깊이
@@ -68,7 +68,7 @@
 ### 훈련된 가중치의 스펙트럼
 
 <!--en:529080ae-->
-:numref:`subsec_mdl-sample-covariance-mp` 의 마르첸코–파스투르 법칙은 갓 초기화된 신경망 가중치 행렬의 모습인 순수 독립 잡음 행렬의 특잇값 스펙트럼을 기술합니다. :citet:`Martin.Mahoney.2021` 에서는 훈련된 신경망 가중치의 스펙트럼을 이 무작위 행렬 기준선과 비교하여 훈련 과정이 뚜렷한 이상치들과 두꺼운 거듭제곱 법칙 꼬리를 동시에 만들어 냄을 관찰하고, 그 꼬리 지수를 암묵적 자기 정칙화의 징표로 해석합니다. 마르첸코–파스투르 분포로부터의 이러한 이탈은 수많은 아키텍처에서 일관되게 나타나지만, 테스트 데이터 평가 없이 꼬리 지수만으로 모델 품질의 순위(랭크)를 매기는 것은 증명된 정리라기보다 경험적 상관관계로 남아 있습니다.
+:numref:`subsec_mdl-sample-covariance-mp` 의 마르첸코–파스투르 법칙은 갓 초기화된 신경망 가중치 행렬의 모습인 순수 독립 잡음 행렬의 특잇값 스펙트럼을 기술합니다. :citet:`Martin.Mahoney.2021` 에서는 훈련된 신경망 가중치의 스펙트럼을 이 무작위 행렬 기준선과 비교하여 훈련 과정이 뚜렷한 이상치들과 두꺼운 거듭제곱 법칙 꼬리를 동시에 만들어 냄을 관찰하고, 그 꼬리 지수를 암묵적 자기 정칙화의 징표로 해석합니다. 마르첸코–파스투르 분포로부터의 이러한 이탈은 수많은 아키텍처에서 일관되게 나타나지만, 테스트 데이터 평가 없이 꼬리 지수만으로 모델 품질의 순위를 매기는 것은 증명된 정리라기보다 상관계수 수준의 경험적 상관관계로 남아 있습니다.
 
 <!--en:ca1c595c-->
 ## 절단된 SVD 너머의 저랭크 기법
@@ -125,7 +125,7 @@ $n$ 개 토큰 시퀀스에 대한 셀프 어텐션은 $n\times n$ 점수 행렬
 - Sheldon Axler의 [Linear Algebra Done Right, 4th ed.](https://linear.axler.net/): 행렬식 없이 고윳값, 연산자, 스펙트럼 정리(:numref:`sec_mdl-eigendecompositions`)를 전개하는 무료 교재.
 
 <!--en:0fc9888a-->
-- Trefethen과 Bau의 [Numerical Linear Algebra](https://people.maths.ox.ac.uk/trefethen/text.html): 조건수, 안정성, QR, 그리고 `solve`, `eig`, `svd` 이면의 부동 소수점 알고리즘을 알기 쉽게 다룬 교재.
+- Trefethen과 Bau의 [Numerical Linear Algebra](https://people.maths.ox.ac.uk/trefethen/text.html): 조건수, 안정성, QR, 그리고 `solve`, `eig`, `svd` 이면의 부동소수점 알고리즘을 알기 쉽게 다룬 교재.
 
 <!--en:6eeb657c-->
 **강좌 및 튜토리얼**

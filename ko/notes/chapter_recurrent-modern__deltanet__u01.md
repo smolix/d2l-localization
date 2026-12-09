@@ -25,3 +25,13 @@ de46967a: Korean SOV word order reorders inline tokens.
 ba406d64: Korean SOV word order reorders inline tokens.
 954507c4: Korean SOV word order reorders inline tokens.
 5ced0d7e: Korean SOV word order reorders inline tokens.
+- `6c14dae3`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `6002e646`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `30cb410d`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `1e237e32`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `c73bdf92`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `37a8eb53`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `c175820e`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `ab32d595`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `ff529376`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `55dac04e`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).

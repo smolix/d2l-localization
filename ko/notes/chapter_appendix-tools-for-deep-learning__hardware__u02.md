@@ -12,3 +12,7 @@ db9875b4: Korean SOV word order reorders inline tokens.
 b7e20bcd: Korean SOV word order reorders inline tokens.
 6b048553: Korean SOV word order reorders inline tokens.
 e5621b75: Korean SOV word order reorders inline tokens.
+- `58cb0dc5`: academic 합니다체 textbook tone (§1.1)
+- `efe6896b`: canonical 사전 학습 (§3.2 #5)
+- `ffcf5006`: canonical kicker 총소유비용 without forbidden (TCO) gloss (§3.3, §6.2)
+- `debe0365`: use wave dash ~ for numeric range 64~128 GB (§2.2)

@@ -26,3 +26,5 @@ f8ca750e: Korean SOV word order reorders inline tokens.
 caf5621d: Korean SOV word order reorders inline tokens.
 2f250402: Korean SOV word order reorders inline tokens.
 4714054b: Korean SOV word order reorders inline tokens.
+- `c5a222f8`: §6.2 Key Takeaways 정준 kicker ‘핵심 요약’ 통일
+- `82b9d9ab`: 용어집 ‘그레이디언트 클리핑’(Gradient clipping) 복원

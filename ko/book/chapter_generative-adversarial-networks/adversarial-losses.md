@@ -184,7 +184,7 @@ $p(x, c) \approx 0$ 인 빈 통로에서는 $D^\star(x, c)$ 가 강한 음수가
    :exlabel:`ex_adversarial-losses-ddo-plays-log-loss`
 
 <!--en:0463b050-->
-1. **음성 보코더의 위상 모호성과 파형 평균화**. 길이 $N$ 인 단일 오디오 프레임을 $n = 0, \ldots, N - 1$ 에 대해 정현파 $x_n = \sin(\omega n + \vartheta)$ 로 모델링합시다(여기서 주파수 $\omega$ 는 스펙트로그램으로부터 알려져 있고 위상 $\vartheta \sim \textrm{Uniform}[-a, a]$, $0 < a \leq \pi$ 는 관측되지 않습니다).
+1. **음성 보코더의 위상 모호성과 파형 평균화**. 길이 $N$ 인 단일 오디오 프레임을 $n = 0, \ldots, N - 1$ 에 대해 정현파 $x_n = \sin(\omega n + \vartheta)$ 로 모델링하십시오(여기서 주파수 $\omega$ 는 스펙트로그램으로부터 알려져 있고 위상 $\vartheta \sim \textrm{Uniform}[-a, a]$, $0 < a \leq \pi$ 는 관측되지 않습니다).
     1. 조건부 평균 파형 $\mathbb{E}_\vartheta[x_n] = \frac{\sin a}{a}\sin(\omega n)$ 의 진폭이 $\frac{\sin a}{a}$ 배로 감쇠됨을 보이십시오($a = \pi$ 일 때 침묵으로 소멸).
     1. $\omega = 2\pi k / N$($0 < k < N/2$)일 때 이산 푸리에 변환 크기 $|\hat x_m|$ 들이 $\vartheta$ 와 무관함을 보이십시오.
     1. 인접한 두 프레임이 독립 위상 $\vartheta_1 \neq \vartheta_2$ 로 생성되면 프레임별 DFT 크기 손실은 각 프레임에서 개별적으로 0이 됩니다. 이때 프레임 경계에서 어떤 아티팩트가 발생하며 시간 영역 파형 판별자는 왜 이를 감지해 냅니까?

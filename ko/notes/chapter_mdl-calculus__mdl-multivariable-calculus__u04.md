@@ -13,3 +13,4 @@ a8a6a271: Korean SOV word order reorders inline tokens.
 31a5798a: Korean SOV word order reorders inline tokens.
 c1f37814: Korean SOV word order reorders inline tokens.
 477fa8f6: Korean SOV word order reorders inline tokens.
+- `74573f56`: §3.1 align 'Constrained Optimization' -> 제약 조건부 최적화

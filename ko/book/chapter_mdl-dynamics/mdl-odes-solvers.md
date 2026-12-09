@@ -81,7 +81,7 @@ $t>c$ 에서 $\dot x_c=(t-c)/2=\sqrt{x_c}$ 이기 때문입니다. 정지해 있
 반복 경로들은 해 $e^t$ 로 수렴합니다. 여기서는 매 반복마다 $e^t$ 의 테일러 항이 하나씩 보태졌으며, 다른 벡터장에서는 반복식이 다르게 생겼더라도 벡터장이 점마다 너무 급격히 변하지만 않으면 여전히 수렴합니다. 다음 정리가 "너무 급격히"의 정확한 뜻을 정해 줍니다.
 
 <!--en:cb1256c8-->
-**정리 (피카르–린델뢰프).** *$\mathbf{f}(\mathbf{x}, t)$ 가 $t$ 에 대해 연속이고 $\mathbf{x}$ 에 대해 전역 립시츠(globally Lipschitz)라 하자. 즉 어떤 상수 $L$ 이 존재하여 다음을 만족한다고 하자:*
+**정리 (피카르–린델뢰프).** *$\mathbf{f}(\mathbf{x}, t)$ 가 $t$ 에 대해 연속이고 $\mathbf{x}$ 에 대해 전역 립시츠(globally Lipschitz)라 합시다. 즉 어떤 상수 $L$ 이 존재하여 다음을 만족한다고 합시다:*
 
 <!--en:62a8e952-->
 *그러면 초깃값 문제(:eqref:`eq_mdl-ode-ivp` 참조)는 모든 $\mathbf{x}_0$ 와 모든 $T>0$ 에 대해 $[0, T]$ 위에서 정확히 하나의 해를 갖는다* :cite:`Coddington.Levinson.1955`.
@@ -129,7 +129,7 @@ $\mathbf x_0$ 에서 출발한 유일한 궤적의 시각 $t$ 에서의 상태�
 이유는 화살표가 시간에 따라 바뀌지 않기 때문입니다. 경로 $\tau\mapsto\mathbf x(s+\tau)$ 는 $\Phi_s(\mathbf x_0)$ 에서 출발해 똑같은 화살표들을 따라가므로 유일성에 의해 그 점에서의 궤적과 일치합니다. 감쇠 예제는 음의 시각에 대해서도 이 법칙이 성립함을 시사합니다. 실제로 성립하는데, 벡터장을 거꾸로 실행하는 일은 그저 두 번째 벡터장에 같은 정리를 적용하는 일이기 때문입니다.
 
 <!--en:f53277a2-->
-**따름정리 (흐름 사상은 전단사 함수이다).** *$\mathbf f(\mathbf x)$ 가 자율 벡터장이고 전역 립시츠라 하자. 그러면 모든 $t\in\mathbb R$ 에 대해 $\Phi_t$ 가 존재하며, 각 $\Phi_t$ 는 역함수가 $\Phi_{-t}$ 인 $\mathbb R^d$ 의 전단사 함수이다. 만약 $\mathbf f(\mathbf x,t)$ 가 시간에 의존하되 정리의 가정을 만족한다면, 모든 $T>0$ 에 대해 시각 $0$ 의 상태를 시각 $T$ 의 상태로 옮기는 사상은 $\mathbb R^d$ 의 전단사 함수이다.*
+**따름정리 (흐름 사상의 전단사성).** *$\mathbf f(\mathbf x)$ 가 자율 벡터장이고 전역 립시츠라 합시다. 그러면 모든 $t\in\mathbb R$ 에 대해 $\Phi_t$ 가 존재하며, 각 $\Phi_t$ 는 역함수가 $\Phi_{-t}$ 인 $\mathbb R^d$ 의 전단사 함수입니다. 만약 $\mathbf f(\mathbf x,t)$ 가 시간에 의존하되 정리의 가정을 만족한다면, 모든 $T>0$ 에 대해 시각 $0$ 의 상태를 시각 $T$ 의 상태로 옮기는 사상은 $\mathbb R^d$ 의 전단사 함수입니다.*
 
 <!--en:e3cd9d92-->
 **증명.** 벡터장 $\mathbf g(\mathbf y)=-\mathbf f(\mathbf y)$ 는 똑같은 상수 $L$ 로 립시츠입니다. $\dot{\mathbf y}(s)=-\dot{\mathbf x}(-s)=-\mathbf f(\mathbf y(s))$ 이므로 경로 $\mathbf x(t)$ 가 $[-T,0]$ 위에서 $\dot{\mathbf x}=\mathbf f$ 를 풀 필요충분조건은 $\mathbf y(s)=\mathbf x(-s)$ 가 $[0,T]$ 위에서 $\dot{\mathbf y}=\mathbf g$ 를 푸는 것입니다. $\mathbf g$ 에 정리를 적용하면 모든 시작점에 대해 시간을 거슬러 올라가는 유일한 해를 얻으므로 모든 실수 $t$ 에 대해 $\Phi_t$ 가 정의됩니다. $s$ 나 $t$ 의 부호를 쓰지 않았던 합성 법칙(:eqref:`eq_mdl-ode-flow-group` 참조)으로부터 $\Phi_{-t}\circ\Phi_t=\Phi_t\circ\Phi_{-t}=\Phi_0=\mathrm{id}$ 를 얻습니다.
@@ -168,7 +168,7 @@ $\mathbf x_0$ 에서 출발한 유일한 궤적의 시각 $t$ 에서의 상태�
 이 급수는 모든 행렬에 대해 수렴합니다. 한 행렬로 늘린 뒤 다른 행렬로 늘리면 기껏해야 두 배율의 곱만큼 늘어나므로($\|\mathbf C\mathbf D\|\le\|\mathbf C\|\,\|\mathbf D\|$) $\|\mathbf C^k\| \le \|\mathbf C\|^k$ 이고, 급수의 각 항이 수렴하는 스칼라 급수 $e^{\|\mathbf C\|}$ 에 의해 지배되기 때문입니다.
 
 <!--en:43a6e932-->
-**명제 (행렬 지수 함수는 선형 ODE를 푼다).** *$\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ 는 $\dot{\mathbf{x}} = \mathbf A\mathbf{x}$, $\mathbf{x}(0) = \mathbf{x}_0$ 의 유일한 해이다.*
+**명제 (행렬 지수 함수와 선형 ODE의 해).** *$\mathbf{x}(t) = e^{\mathbf At}\mathbf{x}_0$ 는 $\dot{\mathbf{x}} = \mathbf A\mathbf{x}$, $\mathbf{x}(0) = \mathbf{x}_0$ 의 유일한 해입니다.*
 
 <!--en:ee7a9e8c-->
 **증명.** $\mathbf C = \mathbf At$ 를 대입한 급수(:eqref:`eq_mdl-ode-matrix-exp-series` 참조)를 항별로 미분합니다(임의의 유계 $t$-구간에서 미분된 급수도 같은 지배 조건에 의해 균등 수렴하므로 정당합니다):
@@ -297,7 +297,7 @@ $\mathbf A$ 의 고유벡터가 부족해 대각화할 수 없을 때는 모드�
 닫힌 형태 해를 갖는 비선형 벡터장은 드물지만, 벡터장이 0이 되는 점 근방에서는 선형 벡터장처럼 행동합니다. 자율 벡터장의 **고정점**(fixed point)은 $\mathbf f(\mathbf x^\star)=\mathbf 0$ 인 상태 $\mathbf x^\star$ 로, 그 자리에 놓인 입자는 영원히 움직이지 않습니다. 연속 미분 가능한 $\mathbf f$ 와 작은 변위 $\boldsymbol\delta(t)=\mathbf x(t)-\mathbf x^\star$ 에 대해 테일러 정리(:numref:`sec_mdl-multivariable_calculus`)를 적용하면 다음을 얻습니다:
 
 <!--en:a98974d9-->
-고정점 근방에서 벡터장은 변위보다 빠르게 사라지는 나머지 항을 제외하면 야코비 행렬 $\mathbf J$ 의 선형 벡터장과 같습니다. 나머지 항을 무시해도 될까요? 대부분의 경우 그렇습니다. $\mathbf J$ 의 어떤 고윳값도 실수부가 0이 아닐 때 고정점을 **쌍곡 고정점**(hyperbolic fixed point)이라 부릅니다. 쌍곡 고정점에 대해 여기서 증명 없이 인용하는 하트먼–그로브먼 정리(Hartman–Grobman theorem) :cite:`Hartman.1960,Grobman.1959` 에 따르면, $\mathbf x^\star$ 근방에서 비선형 벡터장의 궤적들은 연속 좌표 변환 차이를 제외하고 $\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta$ 의 궤적들과 일치합니다. 따라서 앞선 분류법에 따라 야코비 행렬의 고윳값들이 국소 안정성을 결정합니다.
+고정점 근방에서 벡터장은 변위보다 빠르게 사라지는 나머지 항을 제외하면 야코비 행렬 $\mathbf J$ 의 선형 벡터장과 같습니다. 나머지 항을 무시해도 될까요? 대부분의 경우 그렇습니다. $\mathbf J$ 의 어떤 고윳값도 실수부가 0이 아닐 때 고정점을 **쌍곡 고정점**(hyperbolic fixed point)이라 부릅니다. 쌍곡 고정점에 대해 여기서 증명 없이 인용하는 하트먼–그로브먼 정리 :cite:`Hartman.1960,Grobman.1959` 에 따르면, $\mathbf x^\star$ 근방에서 비선형 벡터장의 궤적들은 연속 좌표 변환 차이를 제외하고 $\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta$ 의 궤적들과 일치합니다. 따라서 앞선 분류법에 따라 야코비 행렬의 고윳값들이 국소 안정성을 결정합니다.
 
 <!--en:0dff507b-->
 연속 시간 경사 하강법 $\dot{\mathbf x}=-\nabla\mathcal L(\mathbf x)$ 에서 이는 익숙한 사실을 새 언어로 옮긴 것에 불과합니다. 고정점은 손실의 임계점이고 야코비 행렬은 음의 헤세 행렬 $-\mathbf H$ 입니다. 따라서 모든 방향에서 양의 곡률을 갖는 극소점은 안정 결절점이 되고 손실의 안장점은 흐름의 안장점이 됩니다.
@@ -412,13 +412,13 @@ $\mathbf A$ 의 고유벡터가 부족해 대각화할 수 없을 때는 모드�
 [동기]{.kicker}
 
 <!--en:654a794b-->
-- **전역 립시츠 ($\dot{x} = -x, x_0 = 1$):** 모든 $[0, T]$ 위에서 유일한 해 $x(t) = e^{-t}$ 가 존재하여 가역 흐름 $\Phi_t(x_0) = e^{-t}x_0$ 를 정의합니다.
+- **전역 립시츠 ($\dot{x} = -x, x_0 = 1$)**: 모든 $[0, T]$ 위에서 유일한 해 $x(t) = e^{-t}$ 가 존재하여 가역 흐름 $\Phi_t(x_0) = e^{-t}x_0$ 를 정의한다.
 
 <!--en:1979111b-->
-- **비립시츠 ($\dot{x} = \sqrt{|x|}, x_0 = 0$):** 무수히 많은 해 $x_c(t) = (t-c)^2/4$ 가 $0$ 에서 갈라져 나와 유일성과 가역성이 깨집니다.
+- **비립시츠 ($\dot{x} = \sqrt{|x|}, x_0 = 0$)**: 무수히 많은 해 $x_c(t) = (t-c)^2/4$ 가 $0$ 에서 갈라져 나와 유일성과 가역성이 깨진다.
 
 <!--en:90374138-->
-- **국소 립시츠 ($\dot{x} = x^2, x_0 > 0$):** 국소적으로는 유일하지만 유한 시각 $t^\star = 1/x_0$ 에 $\infty$ 로 폭발합니다.
+- **국소 립시츠 ($\dot{x} = x^2, x_0 > 0$)**: 국소적으로는 유일하지만 유한 시각 $t^\star = 1/x_0$ 에 $\infty$ 로 폭발한다.
 
 <!--en:09fd35c3-->
 ::: {.slide title="기본 운동: 지수 감쇠와 회전"}
@@ -427,13 +427,13 @@ $\mathbf A$ 의 고유벡터가 부족해 대각화할 수 없을 때는 모드�
 [구성 요소]{.kicker}
 
 <!--en:b2ec6167-->
-- **방사형 감쇠 ($\dot{x} = -x$):** 속도가 거리에 비례해 안쪽을 가리키며 $|x(t)| = e^{-t}|x_0|$ 로 줄어듭니다.
+- **방사형 감쇠 ($\dot{x} = -x$)**: 속도가 거리에 비례해 안쪽을 가리키며 $|x(t)| = e^{-t}|x_0|$ 로 줄어든다.
 
 <!--en:942c478a-->
-- **직교 회전 ($\mathbf{K} = \left(\begin{smallmatrix}0 & -1 \\ 1 & 0\end{smallmatrix}\right)$ 인 $\dot{\mathbf{x}} = \mathbf{K}\mathbf{x}$):** $\mathbf{x}^\top\mathbf{K}\mathbf{x} = 0$ 이므로 속도가 위치에 수직이며 단위 각속력으로 길이 $\frac{d}{dt}\|\mathbf{x}\|^2 = 0$ 을 보존합니다.
+- **직교 회전 ($\mathbf{K} = \left(\begin{smallmatrix}0 & -1 \\ 1 & 0\end{smallmatrix}\right)$ 인 $\dot{\mathbf{x}} = \mathbf{K}\mathbf{x}$)**: $\mathbf{x}^\top\mathbf{K}\mathbf{x} = 0$ 이므로 속도가 위치에 수직이며 단위 각속력으로 길이 $\frac{d}{dt}\|\mathbf{x}\|^2 = 0$ 을 보존한다.
 
 <!--en:c054243a-->
-- **결합 평면 나선 ($\mathbf{A} = -\tfrac12\mathbf{I} + \mathbf{K}$):** 고윳값 $\lambda = -0.5 \pm \mathrm{i}$ 가 $1\text{ rad/s}$ 로 회전하면서 $e^{-t/2}$ 로 감쇠합니다.
+- **결합 평면 나선 ($\mathbf{A} = -\tfrac12\mathbf{I} + \mathbf{K}$)**: 고윳값 $\lambda = -0.5 \pm \mathrm{i}$ 가 $1\text{ rad/s}$ 로 회전하면서 $e^{-t/2}$ 로 감쇠한다.
 
 <!--en:d33fce0d-->
 ::: {.slide title="진행 예제: 감쇠 더하기 회전은 나선이다"}
@@ -442,20 +442,20 @@ $\mathbf A$ 의 고유벡터가 부족해 대각화할 수 없을 때는 모드�
 [벡터장]{.kicker}
 
 <!--en:49299a46-->
-절반의 감쇠율과 단위 회전을 결합하면 평면 진행 계 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 가 만들어집니다:
+절반의 감쇠율과 단위 회전을 결합하면 평면 진행 계 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 가 만들어진다:
 
 <!--en:da3aab77-->
 - **시스템 행렬:** $\mathbf{A} = -\tfrac{1}{2}\mathbf{I} + \mathbf{K} = \left(\begin{smallmatrix}-0.5 & -1 \\ 1 & -0.5\end{smallmatrix}\right)$.
 
 <!--en:9e1a3119-->
-- **길이 진화:** 회전 항 $\mathbf{K}$ 는 길이를 보존하고 $-\tfrac{1}{2}\mathbf{I}$ 는 수축시킵니다:
+- **길이 진화**: 회전 항 $\mathbf{K}$ 는 길이를 보존하고 $-\tfrac{1}{2}\mathbf{I}$ 는 수축시킨다:
   $$\frac{d}{dt}\|\mathbf{x}\|^2 = 2\,\mathbf{x}^\top \mathbf{A}\mathbf{x} = -\|\mathbf{x}\|^2$$
 
 <!--en:7fa8a8fd-->
-- **나선 궤적:** 노름이 $\|\mathbf{x}(t)\| = e^{-t/2}\|\mathbf{x}_0\|$ 로 감쇠하면서 $1$ rad/s로 회전해 고정점 $\mathbf{x}^\star = \mathbf{0}$ 으로 들어갑니다.
+- **나선 궤적**: 노름이 $\|\mathbf{x}(t)\| = e^{-t/2}\|\mathbf{x}_0\|$ 로 감쇠하면서 $1$ rad/s로 회전해 고정점 $\mathbf{x}^\star = \mathbf{0}$ 으로 들어간다.
 
 <!--en:baba7de1-->
-- **고윳값 서명:** $\mathbf{A}$ 는 복소 고윳값 $\lambda = -0.5 \pm \mathrm{i}$ 를 갖습니다(실수부 $=$ 감쇠율 $-\tfrac{1}{2}$, 허수부 $=$ 각속력 $\pm 1$).
+- **고윳값 서명**: $\mathbf{A}$ 는 복소 고윳값 $\lambda = -0.5 \pm \mathrm{i}$ 를 갖는다(실수부 $=$ 감쇠율 $-\tfrac{1}{2}$, 허수부 $=$ 각속력 $\pm 1$).
 
 <!--en:65c8ab99-->
 ::: {.slide title="초깃값 문제와 적분 형태"}
@@ -464,16 +464,16 @@ $\mathbf A$ 의 고유벡터가 부족해 대각화할 수 없을 때는 모드�
 [형식적 정의]{.kicker}
 
 <!--en:b21552be-->
-일반적인 1계 상미분방정식은 시작 상태와 함께 모든 점과 매 순간에서의 속도 벡터를 지정합니다:
+일반적인 1계 상미분방정식은 시작 상태와 함께 모든 점과 매 순간에서의 속도 벡터를 지정한다:
 
 <!--en:8e5d6e64-->
-- **벡터장 ($\mathbf{f}: \mathbb{R}^d \times \mathbb{R} \to \mathbb{R}^d$):** 시각 $t$ 의 각 위치 $\mathbf{x}$ 에 속도 화살표 $\mathbf{f}(\mathbf{x}, t)$ 를 부여합니다. $\mathbf{f}(\mathbf{x})$ 가 $t$ 와 무관할 때(입자가 움직이는 동안 화살표가 멈춰 있을 때) 계를 **자율**이라 합니다.
+- **벡터장 ($\mathbf{f}: \mathbb{R}^d \times \mathbb{R} \to \mathbb{R}^d$)**: 시각 $t$ 의 각 위치 $\mathbf{x}$ 에 속도 화살표 $\mathbf{f}(\mathbf{x}, t)$ 를 부여한다. $\mathbf{f}(\mathbf{x})$ 가 $t$ 와 무관할 때(입자가 움직이는 동안 화살표가 멈춰 있을 때) 계를 **자율**이라 한다.
 
 <!--en:b783c574-->
-- **궤적 ($\mathbf{x}(t)$):** 매 순간 접선 $\dot{\mathbf{x}}(t)$ 가 국소 화살표 $\mathbf{f}(\mathbf{x}(t), t)$ 와 일치하는, $\mathbf{x}_0$ 를 지나는 미분 가능 곡선입니다.
+- **궤적 ($\mathbf{x}(t)$)**: 매 순간 접선 $\dot{\mathbf{x}}(t)$ 가 국소 화살표 $\mathbf{f}(\mathbf{x}(t), t)$ 와 일치하는, $\mathbf{x}_0$ 를 지나는 미분 가능 곡선이다.
 
 <!--en:fee421ef-->
-- **동치 적분 형태:** 미적분학의 기본 정리로 양변을 $0$ 부터 $t$ 까지 적분하면 상태가 초깃값 더하기 누적 속도로 표현됩니다:
+- **동치 적분 형태**: 미적분학의 기본 정리로 양변을 $0$ 부터 $t$ 까지 적분하면 상태가 초깃값 더하기 누적 속도로 표현된다:
   $$\mathbf{x}(t) = \mathbf{x}_0 + \int_0^t \mathbf{f}(\mathbf{x}(s), s)\,ds$$
 
 <!--en:f4144cab-->
@@ -483,17 +483,17 @@ $\mathbf A$ 의 고유벡터가 부족해 대각화할 수 없을 때는 모드�
 [반례]{.kicker}
 
 <!--en:2d395cab-->
-한 점 근방에서 속도가 너무 급격히 변하면 단일 초기 조건에서 무수히 많은 유효 궤적이 갈라져 나올 수 있습니다:
+한 점 근방에서 속도가 너무 급격히 변하면 단일 초기 조건에서 무수히 많은 유효 궤적이 갈라져 나올 수 있다:
 
 <!--en:2e5e7f0d-->
-- **부채꼴 방정식:** 정지 상태($x_0 = 0$)에서 출발한 $\dot{x} = \sqrt{|x|}$ 를 생각합시다.
+- **부채꼴 방정식**: 정지 상태($x_0 = 0$)에서 출발한 $\dot{x} = \sqrt{|x|}$ 를 생각하자.
 
 <!--en:5a1fcc94-->
-- **무수히 많은 해:** $x(t) \equiv 0$ 외에도 입자는 임의의 출발 시각 $c \ge 0$ 까지 $0$ 에서 기다렸다가 포물선을 따라 떠날 수 있습니다:
+- **무수히 많은 해**: $x(t) \equiv 0$ 외에도 입자는 임의의 출발 시각 $c \ge 0$ 까지 $0$ 에서 기다렸다가 포물선을 따라 떠날 수 있다:
   $$x_c(t) = \begin{cases} 0, & t \le c \\ (t - c)^2 / 4, & t > c \end{cases}$$
 
 <!--en:1693e18f-->
-- **근본 원인:** $x \to 0^+$ 일 때 도함수 $\frac{d}{dx}\sqrt{x} = \frac{1}{2\sqrt{x}} \to \infty$ 가 되어 원점 근방에서 $|f(x) - f(0)| \le L|x - 0|$ 을 억제하는 선형 상수 $L$ 이 존재하지 않습니다.
+- **근본 원인**: $x \to 0^+$ 일 때 도함수 $\frac{d}{dx}\sqrt{x} = \frac{1}{2\sqrt{x}} \to \infty$ 가 되어 원점 근방에서 $|f(x) - f(0)| \le L|x - 0|$ 을 억제하는 선형 상수 $L$ 이 존재하지 않는다.
 
 <!--en:4f4bfefe-->
 ::: {.slide title="피카르 반복: 적분으로 해 구축하기"}
@@ -502,13 +502,13 @@ $\mathbf A$ 의 고유벡터가 부족해 대각화할 수 없을 때는 모드�
 [구성적 존재성]{.kicker}
 
 <!--en:0417702b-->
-**피카르 적분 연산자** $P$ 는 임의의 연속 경로 $\boldsymbol{\varphi}$ 를 더 정교한 경로로 사상합니다:
+**피카르 적분 연산자** $P$ 는 임의의 연속 경로 $\boldsymbol{\varphi}$ 를 더 정교한 경로로 사상한다:
 
 <!--en:3501dffe-->
-- **고정점 동치성:** $\boldsymbol{\varphi} = P\boldsymbol{\varphi}$ 일 필요충분조건은 $\boldsymbol{\varphi}$ 가 ODE를 푸는 것입니다.
+- **고정점 동치성**: $\boldsymbol{\varphi} = P\boldsymbol{\varphi}$ 일 필요충분조건은 $\boldsymbol{\varphi}$ 가 ODE를 푸는 것이다.
 
 <!--en:83949e4d-->
-- **바나흐 수축:** $\mathbf{f}$ 가 전역 $L$-립시츠일 때 $\delta = 1/(2L)$ 로 잡으면 매 스텝 경로 거리가 절반으로 줄며, $\lceil 2LT \rceil$ 번의 균일 재출발로 임의의 구간 $[0, T]$ 전체를 덮습니다.
+- **바나흐 수축**: $\mathbf{f}$ 가 전역 $L$-립시츠일 때 $\delta = 1/(2L)$ 로 잡으면 매 스텝 경로 거리가 절반으로 줄며, $\lceil 2LT \rceil$ 번의 균일 재출발로 임의의 구간 $[0, T]$ 전체를 덮는다.
 
 <!--en:2cda6d9c-->
 ::: {.slide title="피카르–린델뢰프 존재성 및 유일성 정리"}
@@ -517,7 +517,7 @@ $\mathbf A$ 의 고유벡터가 부족해 대각화할 수 없을 때는 모드�
 [핵심 정리]{.kicker}
 
 <!--en:f041125c-->
-벡터장이 점마다 변하는 속도에 전역 상한이 주어지면 피카르 연산자 $P$ 가 엄밀한 수축 사상이 됩니다:
+벡터장이 점마다 변하는 속도에 전역 상한이 주어지면 피카르 연산자 $P$ 가 엄밀한 수축 사상이 된다:
 
 <!--en:e5fa8317-->
 **정리 (피카르–린델뢰프):** $\mathbf{f}(\mathbf{x}, t)$ 가 $t$ 에 대해 연속이고 $\mathbf{x}$ 에 대해 **전역 $L$-립시츠**이면,
@@ -529,7 +529,7 @@ $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, t)$, $\mathbf{x}(0) = \mathbf{x}_0$ �
   $$d(P\boldsymbol{\varphi}, P\boldsymbol{\psi}) \le \int_0^\delta L\,\|\boldsymbol{\varphi}(s) - \boldsymbol{\psi}(s)\|\,ds \le L\delta\,d(\boldsymbol{\varphi}, \boldsymbol{\psi})$$
 
 <!--en:468633f8-->
-- **전역 확장:** $\delta = \frac{1}{2L}$ 로 택하면 매 피카르 스텝마다 거리가 절반으로 줄어 $[0, \delta]$ 위에서 수렴성과 유일성이 보장됩니다. $L$ 이 전역 상수여서 $\delta$ 가 상태와 무관하므로 $\lceil 2LT \rceil$ 번 재출발하면 $[0, T]$ 전체가 덮입니다.
+- **전역 확장**: $\delta = \frac{1}{2L}$ 로 택하면 매 피카르 스텝마다 거리가 절반으로 줄어 $[0, \delta]$ 위에서 수렴성과 유일성이 보장된다. $L$ 이 전역 상수여서 $\delta$ 가 상태와 무관하므로 $\lceil 2LT \rceil$ 번 재출발하면 $[0, T]$ 전체가 덮인다.
 
 <!--en:80952ad5-->
 ::: {.slide title="전역 상한 없는 국소 립시츠: 유한 시간 폭발"}
@@ -538,10 +538,10 @@ $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, t)$, $\mathbf{x}(0) = \mathbf{x}_0$ �
 [정리의 한계]{.kicker}
 
 <!--en:43a03770-->
-$f(x) = x^2$ 처럼 *국소* 립시츠($|x| \le \rho$ 위에서 $L_\rho = 2\rho$)이기만 하면 해가 유한 시간 안에 $+\infty$ 로 달아납니다:
+$f(x) = x^2$ 처럼 *국소* 립시츠($|x| \le \rho$ 위에서 $L_\rho = 2\rho$)이기만 하면 해가 유한 시간 안에 $+\infty$ 로 달아난다:
 
 <!--en:036df52c-->
-- **정리가 멈추는 이유:** $x(t)$ 가 커질수록 안전한 피카르 스텝 $\delta_\rho = 1/(2L_\rho) = 1/(4\rho)$ 가 줄어들어 재출발 시간들의 합이 유한 시각에 수렴할 수 있습니다. 국소 상수는 잠시 동안만 해를 보장하며, 폭발 시각 $t^\star = 1/x_0$ 은 해 공식에서 바로 읽힙니다.
+- **정리가 멈추는 이유**: $x(t)$ 가 커질수록 안전한 피카르 스텝 $\delta_\rho = 1/(2L_\rho) = 1/(4\rho)$ 가 줄어들어 재출발 시간들의 합이 유한 시각에 수렴할 수 있다. 국소 상수는 잠시 동안만 해를 보장하며, 폭발 시각 $t^\star = 1/x_0$ 은 해 공식에서 바로 읽힌다.
 
 <!--en:f72b3a4b-->
 ::: {.slide title="흐름 사상은 공간의 매끄러운 전단사 함수이다"}
@@ -550,10 +550,10 @@ $f(x) = x^2$ 처럼 *국소* 립시츠($|x| \le \rho$ 위에서 $L_\rho = 2\rho$
 [흐름 사상과 가역성]{.kicker}
 
 <!--en:83aadfbc-->
-전역 립시츠 벡터장을 고정하고 $\mathbf{x}_0$ 를 변화시키면 **흐름 사상** $\Phi_t(\mathbf{x}_0) = \mathbf{x}(t)$ 가 정의됩니다:
+전역 립시츠 벡터장을 고정하고 $\mathbf{x}_0$ 를 변화시키면 **흐름 사상** $\Phi_t(\mathbf{x}_0) = \mathbf{x}(t)$ 가 정의된다:
 
 <!--en:7c5b9f23-->
-- **전단사성과 비교차성:** 시간 역전($\dot{\mathbf{y}} = -\mathbf{f}(\mathbf{y}, T-s)$) 역시 전역 $L$-립시츠이므로 시공간에서 서로 다른 궤적들은 결코 교차할 수 없으며 $\Phi_T : \mathbb{R}^d \to \mathbb{R}^d$ 는 매끄러운 전단사 함수입니다.
+- **전단사성과 비교차성**: 시간 역전($\dot{\mathbf{y}} = -\mathbf{f}(\mathbf{y}, T-s)$) 역시 전역 $L$-립시츠이므로 시공간에서 서로 다른 궤적들은 결코 교차할 수 없으며 $\Phi_T : \mathbb{R}^d \to \mathbb{R}^d$ 는 매끄러운 전단사 함수이다.
 
 <!--en:f1777f28-->
 ::: {.slide title="선형 계와 행렬 지수 함수 급수"}
@@ -562,13 +562,13 @@ $f(x) = x^2$ 처럼 *국소* 립시츠($|x| \le \rho$ 위에서 $L_\rho = 2\rho$
 [선형 ODE]{.kicker}
 
 <!--en:68508eaa-->
-$\dot{x} = ax$ 의 해가 $x(t) = e^{at}x_0$ 이듯 $d$ 차원 선형 계 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 의 해는 **행렬 지수 함수** 거듭제곱급수로 주어집니다:
+$\dot{x} = ax$ 의 해가 $x(t) = e^{at}x_0$ 이듯 $d$ 차원 선형 계 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}$ 의 해는 **행렬 지수 함수** 거듭제곱급수로 주어진다:
 
 <!--en:006ccca1-->
-- **보편 수렴성:** 스펙트럼 노름의 준승법성($\|\mathbf{A}^k\| \le \|\mathbf{A}\|^k$) 덕분에 급수의 각 항이 수렴하는 스칼라 지수 급수 $e^{\|\mathbf{A}\||t|}$ 에 의해 지배됩니다.
+- **보편 수렴성**: 스펙트럼 노름의 준승법성($\|\mathbf{A}^k\| \le \|\mathbf{A}\|^k$) 덕분에 급수의 각 항이 수렴하는 스칼라 지수 급수 $e^{\|\mathbf{A}\||t|}$ 에 의해 지배된다.
 
 <!--en:927b1c1b-->
-- **항별 미분:** 급수를 미분하면 $\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0$ 가 유일한 피카르–린델뢰프 해($L = \|\mathbf{A}\|_2$)임을 알 수 있습니다:
+- **항별 미분**: 급수를 미분하면 $\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0$ 가 유일한 피카르–린델뢰프 해($L = \|\mathbf{A}\|_2$)임을 알 수 있다:
   $$\frac{d}{dt}e^{\mathbf{A}t} = \sum_{k=1}^\infty \frac{\mathbf{A}^k t^{k-1}}{(k-1)!} = \mathbf{A}\sum_{j=0}^\infty \frac{(\mathbf{A}t)^j}{j!} = \mathbf{A}e^{\mathbf{A}t}$$
 
 <!--en:367e8dea-->
@@ -578,10 +578,10 @@ $\dot{x} = ax$ 의 해가 $x(t) = e^{at}x_0$ 이듯 $d$ 차원 선형 계 $\dot{
 [고윳값 분해]{.kicker}
 
 <!--en:5e432331-->
-$\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ 로 대각화하면 $(\mathbf{A}t)^k = \mathbf{V}(\boldsymbol{\Lambda}t)^k\mathbf{V}^{-1}$ 로 망원 소거되어 행렬 지수 함수가 분리됩니다:
+$\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ 로 대각화하면 $(\mathbf{A}t)^k = \mathbf{V}(\boldsymbol{\Lambda}t)^k\mathbf{V}^{-1}$ 로 망원 소거되어 행렬 지수 함수가 분리된다:
 
 <!--en:18568d64-->
-- **모드 중첩:** $\mathbf{x}_0 = \sum_{j=1}^d c_j\mathbf{v}_j$ 로 전개하면 계가 $d$ 개의 독립 스칼라 지수 함수 $\mathbf{x}(t) = \sum_{j=1}^d c_j e^{\lambda_j t}\mathbf{v}_j$ 로 분리됩니다.
+- **모드 중첩**: $\mathbf{x}_0 = \sum_{j=1}^d c_j\mathbf{v}_j$ 로 전개하면 계가 $d$ 개의 독립 스칼라 지수 함수 $\mathbf{x}(t) = \sum_{j=1}^d c_j e^{\lambda_j t}\mathbf{v}_j$ 로 분리된다.
 
 <!--en:ecdd5b1d-->
 ::: {.slide title="평면 나선의 닫힌 형태 행렬 지수 함수"}
@@ -590,13 +590,13 @@ $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ 로 대각화하면
 [가환 행렬]{.kicker}
 
 <!--en:5529fb2b-->
-$-\tfrac12\mathbf{I}$ 와 $\mathbf{K}$ 는 서로 가환이므로 $e^{(-\frac12\mathbf{I} + \mathbf{K})t} = e^{-t/2\mathbf{I}}e^{\mathbf{K}t}$ 입니다:
+$-\tfrac12\mathbf{I}$ 와 $\mathbf{K}$ 는 서로 가환이므로 $e^{(-\frac12\mathbf{I} + \mathbf{K})t} = e^{-t/2\mathbf{I}}e^{\mathbf{K}t}$ 이다:
 
 <!--en:c79b4d08-->
-- **$\mathbf{K}$ 의 순환 거듭제곱:** $\mathbf{K}^2 = -\mathbf{I}$ 이므로 짝수 차수 합은 $\cos t\,\mathbf{I}$, 홀수 차수 합은 $\sin t\,\mathbf{K}$ 가 됩니다.
+- **$\mathbf{K}$ 의 순환 거듭제곱**: $\mathbf{K}^2 = -\mathbf{I}$ 이므로 짝수 차수 합은 $\cos t\,\mathbf{I}$, 홀수 차수 합은 $\sin t\,\mathbf{K}$ 가 된다.
 
 <!--en:9e1dfab1-->
-- **비가환 주의:** $\mathbf{P}\mathbf{Q} \neq \mathbf{Q}\mathbf{P}$ 일 때는 $e^{\mathbf{P}+\mathbf{Q}} \neq e^{\mathbf{P}}e^{\mathbf{Q}}$ 입니다.
+- **비가환 주의**: $\mathbf{P}\mathbf{Q} \neq \mathbf{Q}\mathbf{P}$ 일 때는 $e^{\mathbf{P}+\mathbf{Q}} \neq e^{\mathbf{P}}e^{\mathbf{Q}}$ 이다.
 
 <!--en:8426aec9-->
 ::: {.slide title="행렬 복리 극한은 기껏해야 O(1/n)으로 수렴한다"}
@@ -605,7 +605,7 @@ $-\tfrac12\mathbf{I}$ 와 $\mathbf{K}$ 는 서로 가환이므로 $e^{(-\frac12\
 [수치 검증]{.kicker}
 
 <!--en:15235b60-->
-선형 벡터장을 따라 길이 $t/n$ 인 짧은 스텝을 $n$ 번 밟으면 복리 근사 $(\mathbf{I} + t\mathbf{A}/n)^n \approx e^{\mathbf{A}t}$ 를 얻으며, 각 고윳값에서의 오차는 $\log(1 + z) = z - z^2/2 + \cdots$ 을 따릅니다:
+선형 벡터장을 따라 길이 $t/n$ 인 짧은 스텝을 $n$ 번 밟으면 복리 근사 $(\mathbf{I} + t\mathbf{A}/n)^n \approx e^{\mathbf{A}t}$ 를 얻으며, 각 고윳값에서의 오차는 $\log(1 + z) = z - z^2/2 + \cdots$ 을 따른다:
 
 <!--en:afbe814b-->
 ::: {.slide title="고윳값 스펙트럼과 평면 위상 초상화"}
@@ -614,16 +614,16 @@ $-\tfrac12\mathbf{I}$ 와 $\mathbf{K}$ 는 서로 가환이므로 $e^{(-\frac12\
 [안정성 분류]{.kicker}
 
 <!--en:81a2caed-->
-각 고윳값을 $\lambda_j = a_j + \mathrm{i}\,b_j$ 로 쓰면 모드 크기는 각속력 $b_j$ 로 회전하면서 $|e^{\lambda_j t}| = e^{a_j t}$ 로 스케일링됩니다:
+각 고윳값을 $\lambda_j = a_j + \mathrm{i}\,b_j$ 로 쓰면 모드 크기는 각속력 $b_j$ 로 회전하면서 $|e^{\lambda_j t}| = e^{a_j t}$ 로 스케일링된다:
 
 <!--en:1043917c-->
-- **점근 안정 ($\max_j a_j < 0$):** 모든 모드가 가장 느린 고윳값 $-\max_j \operatorname{Re}\lambda_j$ 가 정하는 속도로 $\mathbf{0}$ 을 향해 감쇠합니다.
+- **점근 안정 ($\max_j a_j < 0$)**: 모든 모드가 가장 느린 고윳값 $-\max_j \operatorname{Re}\lambda_j$ 가 정하는 속도로 $\mathbf{0}$ 을 향해 감쇠한다.
 
 <!--en:57be10ce-->
-- **불안정 ($\max_j a_j > 0$):** 팽창 고유벡터 $\mathbf{v}_j$ 방향 성분을 가진 모든 초기 상태가 지수적으로 달아납니다.
+- **불안정 ($\max_j a_j > 0$)**: 팽창 고유벡터 $\mathbf{v}_j$ 방향 성분을 가진 모든 초기 상태가 지수적으로 달아난다.
 
 <!--en:53ba49e5-->
-- **그레이디언트 흐름 대 게임:** 연속 경사 하강법 $\dot{\mathbf{x}} = -\mathbf{H}\mathbf{x}$ 는 대칭 헤세 행렬 $\mathbf{H}$ 가 순실수 고윳값만 가져 결절점과 안장점만 만드는 반면(윗줄), GAN 같은 최소–최대 게임은 복소 고윳값을 가져 중심점이나 나선을 그리며 맴돕니다(아랫줄).
+- **그레이디언트 흐름 대 게임**: 연속 경사 하강법 $\dot{\mathbf{x}} = -\mathbf{H}\mathbf{x}$ 는 대칭 헤세 행렬 $\mathbf{H}$ 가 순실수 고윳값만 가져 결절점과 안장점만 만드는 반면(윗줄), GAN 같은 최소–최대 게임은 복소 고윳값을 가져 중심점이나 나선을 그리며 맴돈다(아랫줄).
 
 <!--en:a09199eb-->
 ::: {.slide title="외부 입력 선형 계와 상수 변화법"}
@@ -632,14 +632,14 @@ $-\tfrac12\mathbf{I}$ 와 $\mathbf{K}$ 는 서로 가환이므로 $e^{(-\frac12\
 [상태 공간 모델]{.kicker}
 
 <!--en:9477a65c-->
-연속 시간 상태 공간 모델(SSM)에서는 외부 입력 시퀀스 $\mathbf{u}(t)$ 가 입력 행렬 $\mathbf{B}$ 를 통해 은닉 상태를 구동합니다:
+연속 시간 상태 공간 모델(SSM)에서는 외부 입력 시퀀스 $\mathbf{u}(t)$ 가 입력 행렬 $\mathbf{B}$ 를 통해 은닉 상태를 구동한다:
 
 <!--en:98b5fe48-->
-- **적분 인자 ($e^{-\mathbf{A}t}$):** 자유 운동을 따라 상태를 $t = 0$ 으로 되돌리면 곱 규칙에 의해 $\mathbf{A}\mathbf{x}$ 항이 소거됩니다:
+- **적분 인자 ($e^{-\mathbf{A}t}$)**: 자유 운동을 따라 상태를 $t = 0$ 으로 되돌리면 곱 규칙에 의해 $\mathbf{A}\mathbf{x}$ 항이 소거된다:
   $$\frac{d}{dt}\left(e^{-\mathbf{A}t}\mathbf{x}(t)\right) = e^{-\mathbf{A}t}\big(\dot{\mathbf{x}}(t) - \mathbf{A}\mathbf{x}(t)\big) = e^{-\mathbf{A}t}\mathbf{B}\mathbf{u}(t)$$
 
 <!--en:7e4e36fb-->
-- **상수 변화법 공식:** $0$ 부터 $t$ 까지 적분하고 $e^{\mathbf{A}t}$ 를 곱하면 상태가 감쇠한 시작점 더하기 과거 모든 입력에 대한 합성곱으로 표현됩니다:
+- **상수 변화법 공식**: $0$ 부터 $t$ 까지 적분하고 $e^{\mathbf{A}t}$ 를 곱하면 상태가 감쇠한 시작점 더하기 과거 모든 입력에 대한 합성곱으로 표현된다:
   $$\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}_0 + \int_0^t e^{\mathbf{A}(t-s)}\,\mathbf{B}\mathbf{u}(s)\,ds$$
 
 <!--en:80628228-->
@@ -649,10 +649,10 @@ $-\tfrac12\mathbf{I}$ 와 $\mathbf{K}$ 는 서로 가환이므로 $e^{(-\frac12\
 [정확한 점화식]{.kicker}
 
 <!--en:f4f354e6-->
-각 스텝 동안 입력을 상수로 유지하면($[t_n, t_n + h)$ 위에서 $\mathbf{u}(s) = \mathbf{u}_n$) 상태 공간 모델(S4, Mamba)의 **정확한 ZOH 점화식**을 얻습니다:
+각 스텝 동안 입력을 상수로 유지하면($[t_n, t_n + h)$ 위에서 $\mathbf{u}(s) = \mathbf{u}_n$) 상태 공간 모델(S4, Mamba)의 **정확한 ZOH 점화식**을 얻는다:
 
 <!--en:6d0092e4-->
-- **무조건부 안정성:** $\operatorname{Re}\lambda < 0$ 이면 *모든* 스텝 크기 $h > 0$ 에서 $|\bar{a}| = e^{h\operatorname{Re}\lambda} < 1$ 입니다($\lambda = -50, h = 0.05$ 일 때 $\bar{a} = e^{-2.5} \approx 0.082$ 인 반면 오일러의 $1 + h\lambda = -1.5$ 는 폭발함).
+- **무조건부 안정성**: $\operatorname{Re}\lambda < 0$ 이면 *모든* 스텝 크기 $h > 0$ 에서 $|\bar{a}| = e^{h\operatorname{Re}\lambda} < 1$ 이다($\lambda = -50, h = 0.05$ 일 때 $\bar{a} = e^{-2.5} \approx 0.082$ 인 반면 오일러의 $1 + h\lambda = -1.5$ 는 폭발함).
 
 <!--en:1e1623a0-->
 ::: {.slide title="빠른 모드와 느린 모드에 걸친 영차 유지 측정"}
@@ -661,10 +661,10 @@ $-\tfrac12\mathbf{I}$ 와 $\mathbf{K}$ 는 서로 가환이므로 $e^{(-\frac12\
 [수치 실험]{.kicker}
 
 <!--en:7969fa86-->
-각 스텝에서 입력을 상수로 유지한 채 $\dot{x} = \lambda x + \sin t$ 를 $T = 2$ 까지 적분하면 $h|\lambda| = 25$ 에서조차 불안정성 없이 움직이는 사인파에 대한 $O(h)$ 유지 오차만 발생합니다:
+각 스텝에서 입력을 상수로 유지한 채 $\dot{x} = \lambda x + \sin t$ 를 $T = 2$ 까지 적분하면 $h|\lambda| = 25$ 에서조차 불안정성 없이 움직이는 사인파에 대한 $O(h)$ 유지 오차만 발생한다:
 
 <!--en:47f3c515-->
-$\lambda = -50$, $h = 0.5$ 에서 스텝은 완화 시간 $1/|\lambda|$ 보다 $25\times$ 길지만, $1 + h\lambda = -24$ 가 폭발하는 것과 달리 ZOH 점화식은 흔들림 없이 안정하게 유지됩니다($e^{h\lambda} = 1.4 \times 10^{-11}$, 오차 $1.6 \times 10^{-3}$).
+$\lambda = -50$, $h = 0.5$ 에서 스텝은 완화 시간 $1/|\lambda|$ 보다 $25\times$ 길지만, $1 + h\lambda = -24$ 가 폭발하는 것과 달리 ZOH 점화식은 흔들림 없이 안정하게 유지된다($e^{h\lambda} = 1.4 \times 10^{-11}$, 오차 $1.6 \times 10^{-3}$).
 
 <!--en:212a1247-->
 ::: {.slide title="비정규 행렬과 감쇠 전 과도 성장"}
@@ -673,10 +673,10 @@ $\lambda = -50$, $h = 0.5$ 에서 스텝은 완화 시간 $1/|\lambda|$ 보다 $
 [과도 동역학]{.kicker}
 
 <!--en:fa2e9b03-->
-$\mathbf{A}\mathbf{A}^\top \neq \mathbf{A}^\top\mathbf{A}$ 일 때는 거의 나란한 고유벡터들 때문에 점근 감쇠에 앞서 상당한 과도 성장이 일어날 수 있습니다:
+$\mathbf{A}\mathbf{A}^\top \neq \mathbf{A}^\top\mathbf{A}$ 일 때는 거의 나란한 고유벡터들 때문에 점근 감쇠에 앞서 상당한 과도 성장이 일어날 수 있다:
 
 <!--en:bc1fe4fc-->
-- **$2.5\times$ 노름 급증:** $\lambda_1 = -1, \lambda_2 = -2 < 0$ 인데도 두 고유벡터가 $5.7^\circ$ 간격으로 놓여 있어 $\|\mathbf{x}(t)\|$ 가 $t = \log 2$ 에서 $2.51$ 까지 치솟은 뒤에야 감쇠합니다(모멘텀 초기 스파이크의 원인).
+- **$2.5\times$ 노름 급증**: $\lambda_1 = -1, \lambda_2 = -2 < 0$ 인데도 두 고유벡터가 $5.7^\circ$ 간격으로 놓여 있어 $\|\mathbf{x}(t)\|$ 가 $t = \log 2$ 에서 $2.51$ 까지 치솟은 뒤에야 감쇠한다(모멘텀 초기 스파이크의 원인).
 
 <!--en:06620a31-->
 ::: {.slide title="쌍곡 고정점에서의 국소 선형화"}
@@ -685,43 +685,43 @@ $\mathbf{A}\mathbf{A}^\top \neq \mathbf{A}^\top\mathbf{A}$ 일 때는 거의 나
 [비선형 계]{.kicker}
 
 <!--en:8e2928ec-->
-고정점 $\mathbf{f}(\mathbf{x}^\star) = \mathbf{0}$ 근방에서 매끄러운 비선형 ODE는 야코비 선형화 $\dot{\boldsymbol{\delta}} = \mathbf{J}(\mathbf{x}^\star)\boldsymbol{\delta}$ 처럼 거동합니다:
+고정점 $\mathbf{f}(\mathbf{x}^\star) = \mathbf{0}$ 근방에서 매끄러운 비선형 ODE는 야코비 선형화 $\dot{\boldsymbol{\delta}} = \mathbf{J}(\mathbf{x}^\star)\boldsymbol{\delta}$ 처럼 거동한다:
 
 <!--en:4a1c5a2d-->
-- **하트먼–그로브먼 정리:** $\mathbf{x}^\star$ 가 **쌍곡 고정점**(모든 $j$ 에 대해 $\operatorname{Re}\lambda_j \neq 0$)이면 국소 비선형 흐름은 $\dot{\boldsymbol{\delta}} = \mathbf{J}\boldsymbol{\delta}$ 와 위상 공액(topologically conjugate)입니다.
+- **하트먼–그로브먼 정리**: $\mathbf{x}^\star$ 가 **쌍곡 고정점**(모든 $j$ 에 대해 $\operatorname{Re}\lambda_j \neq 0$)이면 국소 비선형 흐름은 $\dot{\boldsymbol{\delta}} = \mathbf{J}\boldsymbol{\delta}$ 와 위상 공액이다.
 
 <!--en:2dec53fc-->
-- **감쇠 진자 ($\ddot{\phi} + 0.5\dot{\phi} + \sin\phi = 0$):** 아래로 늘어진 바닥 $(0, 0)$ 은 $\lambda = -0.25 \pm 0.97\mathrm{i}$(안정 나선점)이고, 거꾸로 선 꼭대기 $(\pi, 0)$ 은 $\lambda = +0.78, -1.28$(불안정 안장점)입니다.
+- **감쇠 진자 ($\ddot{\phi} + 0.5\dot{\phi} + \sin\phi = 0$)**: 아래로 늘어진 바닥 $(0, 0)$ 은 $\lambda = -0.25 \pm 0.97\mathrm{i}$(안정 나선점)이고, 거꾸로 선 꼭대기 $(\pi, 0)$ 은 $\lambda = +0.78, -1.28$(불안정 안장점)이다.
 
 <!--en:2a22073e-->
 ::: {.slide title="개념 점검: 유일성, 스펙트럼 및 이산화"}
 
 <!--en:26a317d8-->
-[이해도 점검]{.kicker}
+[개념 점검]{.kicker}
 
 <!--en:807395a5-->
-벡터장, 행렬 지수 함수, 국소 안정성에 대한 이해를 점검해 보십시오:
+벡터장, 행렬 지수 함수, 국소 안정성에 대한 이해를 점검해 보자:
 
 <!--en:9936dd28-->
-1. **전역 존재성과 유일성:** 스칼라 벡터장 $\dot{x} = \tanh(x)$, $\dot{x} = x^3$, $\dot{x} = |x|^{1/3}$ 가운데 모든 시작점 $x_0 \in \mathbb{R}$ 에서 $[0, T]$ 위의 유일한 궤적을 보장하는 것은 무엇입니까?
+1. **전역 존재성과 유일성**: 스칼라 벡터장 $\dot{x} = \tanh(x)$, $\dot{x} = x^3$, $\dot{x} = |x|^{1/3}$ 가운데 모든 시작점 $x_0 \in \mathbb{R}$ 에서 $[0, T]$ 위의 유일한 궤적을 보장하는 것은 무엇인가?
 
 <!--en:4d0972e1-->
-2. **그레이디언트 흐름 초상화:** 두 번 미분 가능한 손실 $\mathcal{L}$ 위의 연속 시간 경사 하강법 $\dot{\mathbf{x}} = -\nabla\mathcal{L}(\mathbf{x})$ 가 임계점 $\mathbf{x}^\star$ 주위를 나선으로 맴돌 수 있습니까?
+2. **그레이디언트 흐름 초상화**: 두 번 미분 가능한 손실 $\mathcal{L}$ 위의 연속 시간 경사 하강법 $\dot{\mathbf{x}} = -\nabla\mathcal{L}(\mathbf{x})$ 가 임계점 $\mathbf{x}^\star$ 주위를 나선으로 맴돌 수 있는가?
 
 <!--en:c1574285-->
-3. **SSM 스텝 안정성:** 스텝 $h = 0.1$ 로 이산화한 $\dot{x} = -100x + u(t)$ 에서 정확한 ZOH 상태 승수 $\bar{a}$ 와 순진한 선형 승수 $1 + h\lambda$ 를 비교하십시오.
+3. **SSM 스텝 안정성**: 스텝 $h = 0.1$ 로 이산화한 $\dot{x} = -100x + u(t)$ 에서 정확한 ZOH 상태 승수 $\bar{a}$ 와 순진한 선형 승수 $1 + h\lambda$ 를 비교하라.
 
 <!--en:557b98b6-->
 **정답:**
 
 <!--en:812de3bd-->
-1. 오직 $\dot{x} = \tanh(x)$ 뿐입니다($L = \max \operatorname{sech}^2(x) = 1$ 로 전역 립시츠). 벡터장 $x^3$ 은 $x_0 \ne 0$ 에서 유한 시간에 폭발하고, $|x|^{1/3}$ 은 $x_0 = 0$ 에서 립시츠 유일성을 위배합니다.
+1. 오직 $\dot{x} = \tanh(x)$ 뿐이다($L = \max \operatorname{sech}^2(x) = 1$ 로 전역 립시츠). 벡터장 $x^3$ 은 $x_0 \ne 0$ 에서 유한 시간에 폭발하고, $|x|^{1/3}$ 은 $x_0 = 0$ 에서 립시츠 유일성을 위배한다.
 
 <!--en:6e02cb6f-->
-2. **아니오:** 모든 임계점에서 $-\nabla\mathcal{L}$ 의 야코비 행렬은 음의 대칭 헤세 행렬 $-\mathbf{H}(\mathbf{x}^\star)$ 이며 그 고윳값들은 순실수($\mathrm{i}b_j = 0$)입니다. 그레이디언트 흐름은 결절점과 안장점만 만들 뿐 나선이나 중심점을 만들지 못합니다.
+2. **아니오**: 모든 임계점에서 $-\nabla\mathcal{L}$ 의 야코비 행렬은 음의 대칭 헤세 행렬 $-\mathbf{H}(\mathbf{x}^\star)$ 이며 그 고윳값들은 순실수($\mathrm{i}b_j = 0$)이다. 그레이디언트 흐름은 결절점과 안장점만 만들 뿐 나선이나 중심점을 만들지 못한다.
 
 <!--en:484476c9-->
-3. 정확한 ZOH는 $\bar{a} = e^{-10} \approx 4.5 \times 10^{-5}$(안정한 수축)을 주는 반면, $1 + h\lambda = 1 - 10 = -9$ 는 스텝마다 $9\times$ 씩 폭발합니다.
+3. 정확한 ZOH는 $\bar{a} = e^{-10} \approx 4.5 \times 10^{-5}$(안정한 수축)을 주는 반면, $1 + h\lambda = 1 - 10 = -9$ 는 스텝마다 $9\times$ 씩 폭발한다.
 
 <!--en:277fad9d-->
 ::: {.slide title="요약: 상미분방정식과 흐름"}
@@ -745,7 +745,7 @@ $\mathbf{A}\mathbf{A}^\top \neq \mathbf{A}^\top\mathbf{A}$ 일 때는 거의 나
 | **고윳값 안정성** | $\lambda_j = a_j + \mathrm{i}b_j \implies |e^{\lambda_j t}| = e^{a_j t}$ | 실수부 $a_j < 0$ 이 감쇠율, 허수부 $b_j$ 가 회전 결정 |
 
 <!--en:3bf046c9-->
-| **영차 유지 (ZOH)** | $\mathbf{x}_{n+1} = e^{\mathbf{A}h}\mathbf{x}_n + \mathbf{A}^{-1}(e^{\mathbf{A}h}-\mathbf{I})\mathbf{B}\mathbf{u}_n$ | 상태 공간 모델의 정확하고 무조건 안정한 점화식 |
+| **영차 유지(ZOH)** | $\mathbf{x}_{n+1} = e^{\mathbf{A}h}\mathbf{x}_n + \mathbf{A}^{-1}(e^{\mathbf{A}h}-\mathbf{I})\mathbf{B}\mathbf{u}_n$ | 상태 공간 모델의 정확하고 무조건 안정한 점화식 |
 
 <!--en:50dcccbc-->
 | **야코비 선형화** | $\dot{\boldsymbol{\delta}} = \mathbf{J}(\mathbf{x}^\star)\boldsymbol{\delta} + o(\|\boldsymbol{\delta}\|)$ | 고정점 분류 (그레이디언트 흐름의 극소점 대 안장점) |

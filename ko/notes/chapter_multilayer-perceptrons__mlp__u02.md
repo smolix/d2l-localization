@@ -10,3 +10,5 @@
 6d21cc54: Korean SOV word order reorders inline tokens.
 14d854db: Korean SOV word order reorders inline tokens.
 796303ed: Korean SOV word order reorders inline tokens.
+- `1a5fba5c`: glossary alignment: standard normal CDF -> 표준 정규 분포의 누적분포함수
+- `4e88943e`: §2.3.B: Class-L acronym XOR [엑스오알] takes 을

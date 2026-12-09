@@ -29,3 +29,6 @@ d4bd543e: Korean SOV word order reorders inline tokens.
 0cef4424: Korean SOV word order reorders inline tokens.
 92b810a9: Korean SOV word order reorders inline tokens.
 879ac9d3: Korean SOV word order reorders inline tokens.
+- `ebe34999`: §3.3 동일 파일 내 중복 영문 병기 제거(#1f477316에서 이미 병기)
+- `237826fe`: §2.2 제목 내 괄호 약어 앞 공백 제거
+- `29061718`: §3.3 슬라이드 제목 병기 정리

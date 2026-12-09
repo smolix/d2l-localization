@@ -14,3 +14,4 @@ cecc3788: 'five times smaller' written idiomatically as '1/5'.
 5cb91fc9: Korean SOV word order reorders inline tokens.
 e2747968: Korean SOV word order reorders inline tokens.
 63c46422: Korean SOV word order reorders inline tokens.
+- `31317eb0`: §3.3 슬라이드 제목 내 추가 약어 병기 제거

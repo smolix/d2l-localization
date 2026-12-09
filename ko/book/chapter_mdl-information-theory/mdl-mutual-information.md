@@ -50,7 +50,7 @@ $X$ 를 공정한 비트라 하고, $Y$ 를 확률 $\delta=0.1$ 로 뒤집힌 $X
 ### 상호정보량
 
 <!--en:6b7f5b0a-->
-조건부 엔트로피는 $Y$ 의 놀람도 중 $X$ 가 설명하지 못하는 부분을 포착합니다. 지금 여기서 필요한 것은 두 변수가 서로 공유하는 부분입니다. 만약 $X$ 와 $Y$ 가 독립이었다면 결합 분포는 모든 칸에 $p_X(x)\,p_Y(y)$ 를 놓는 주변 분포들의 곱 $P_X \otimes P_Y$ 였을 것입니다. *상호정보량*(mutual information)은 실제 결합 분포에서 그 독립 곱분포로의 KL 발산입니다:
+조건부 엔트로피는 $Y$ 의 놀람도 중 $X$ 가 설명하지 못하는 부분을 포착합니다. 지금 여기서 필요한 것은 두 변수가 서로 공유하는 부분입니다. 만약 $X$ 와 $Y$ 가 독립이었다면 결합 분포는 모든 칸에 $p_X(x)\,p_Y(y)$ 를 놓는 주변 분포들의 곱 $P_X \otimes P_Y$ 였을 것입니다. *상호정보량*은 실제 결합 분포에서 그 독립 곱분포로의 KL 발산입니다:
 
 <!--en:e68b25e0-->
 뒤집힌 비트에서 주변 분포들의 곱은 모든 칸에 $0.25$ 를 놓습니다. 따라서 독립 곱 대비 결합 확률의 비율은 $X$ 와 $Y$ 가 일치하는 대각선에서 $0.45/0.25=1.8$ 이고 불일치하는 비대각선에서 $0.05/0.25=0.2$ 입니다. 결합 분포 아래에서 로그 비율을 평균 내면 다음을 얻습니다:
@@ -65,7 +65,7 @@ $X$ 를 공정한 비트라 하고, $Y$ 를 확률 $\delta=0.1$ 로 뒤집힌 $X
 이 형태에서 상호정보량은 $x$ 를 관측하는 일이 $Y$ 의 분포를 주변 분포로부터 평균적으로 얼마나 멀리 이동시키는지를 측정합니다. 뒤집힌 비트에서 각 조건부 행 $(0.9,0.1)$ 과 $(0.1,0.9)$ 는 주변 분포 $(0.5,0.5)$ 로부터 $0.9\ln1.8+0.1\ln0.2=0.368$ 내트만큼 떨어져 있습니다. 이 비대칭적 시각은 입력과 잡음 섞인 인코더의 출력처럼 두 변수가 서로 다른 역할을 맡을 때 특히 자연스러우며 :numref:`sec_mdl-information-bottleneck` 에서 다시 돌아옵니다.
 
 <!--en:48512817-->
-**명제 (상호정보량의 성질).** *임의의 쌍 $(X,Y)$ 에 대해 $I(X;Y)=I(Y;X)\ge0$ 이며, 등호는 $X$ 와 $Y$ 가 독립일 때 그리고 그때만 성립한다. 관련된 엔트로피들이 유한할 때 다음이 성립한다:*
+**명제 (상호정보량의 성질).** *임의의 쌍 $(X,Y)$ 에 대해 $I(X;Y)=I(Y;X)\ge0$ 이며, 등호는 $X$ 와 $Y$ 가 독립일 때 그리고 그때만 성립합니다. 관련된 엔트로피들이 유한할 때 다음이 성립합니다:*
 
 <!--en:b650beb7-->
 **증명.** $X$ 와 $Y$ 의 자리를 바꾸어도 :eqref:`eq_mdl-mut_ent_def` 의 비율은 변하지 않으므로 대칭성이 증명됩니다. 비음수성과 등호 조건은 $P_{X,Y}$ 와 $P_X \otimes P_Y$ 에 적용한 깁스 부등식에서 즉시 따릅니다. KL 발산은 음이 아니며 모든 곳에서 $p_{X,Y}(x,y) = p_X(x)\,p_Y(y)$ 일 때(즉 독립의 정의) 그리고 그때만 0이 됩니다. 엔트로피 항등식을 얻기 위해 비율의 로그를 세 항으로 쪼개고 기댓값을 취합니다:
@@ -134,7 +134,7 @@ $\rho = 0$ 이면 두 변수는 독립이고 $I(X;Y) = 0$ 입니다. $\rho \to \
 단순 빈도만 보면 오해하기 쉽습니다. *the*와 *day*가 둘 다 고빈도 단어라는 이유만으로 "the day"가 압도적으로 가장 많이 등장합니다("new york"의 $38$ 회 대 $168$ 회). 아래 코드는 각 결합 빈도를 두 주변 단어 빈도의 곱으로 나누어 네 단어 쌍의 pmi를 출력하고 전체 표의 상호정보량을 보고합니다.
 
 <!--en:caa3d330-->
-주변 빈도를 보정하고 나면 진짜 연어들이 맨 위로 떠오릅니다. "new york"는 $1.52$ 내트, "machine learning"은 $1.37$ 내트를 기록하는 반면 흔하기만 한 "the day"는 $0.34$ 내트에 그칩니다. 한편 "the york"는 $-1.11$ 내트의 음수가 되어 독립성이 예측하는 빈도의 약 3분의 1 수준으로만 나타납니다. 전체 표의 상호정보량 $0.41$ 내트는 첫 단어가 둘째 단어를 평균적으로 얼마나 강하게 제약하는지 요약합니다. 똑같은 주변 분포 보정이 학습된 단어 임베딩([:numref:`sec_word2vec`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_word_embeddings`]{.content-visible when-profile="staging"})에서도 다시 나타납니다. 관측된 인접 단어 쌍을 $K$ 개의 무작위 쌍과 구별하도록 스킵-그램 모델을 학습하면, :numref:`sec_mdl-mi-estimation` 의 :exref:`ex_mdl-mutual-information-negative-sampling-pmi` 에서 유도하듯 평행이동된 점별 상호정보량 행렬 $\textrm{pmi}(x,y)-\log K$ 를 암묵적으로 인수분해하게 됩니다 :cite:`Levy.Goldberg.2014`.
+주변 빈도를 보정하고 나면 진짜 연어들이 맨 위로 떠오릅니다. "new york"는 $1.52$ 내트, "machine learning"은 $1.37$ 내트를 기록하는 반면 흔하기만 한 "the day"는 $0.34$ 내트에 그칩니다. 한편 "the york"는 $-1.11$ 내트의 음수가 되어 독립성이 예측하는 빈도의 약 3분의 1 수준으로만 나타납니다. 전체 표의 상호정보량 $0.41$ 내트는 첫째 단어가 둘째 단어를 평균적으로 얼마나 강하게 제약하는지 요약합니다. 똑같은 주변 분포 보정이 학습된 단어 임베딩([:numref:`sec_word2vec`]{.content-hidden when-profile="staging"}[:numref:`sec_lm_word_embeddings`]{.content-visible when-profile="staging"})에서도 다시 나타납니다. 관측된 인접 단어 쌍을 $K$ 개의 무작위 쌍과 구별하도록 스킵-그램 모델을 학습하면, :numref:`sec_mdl-mi-estimation` 의 :exref:`ex_mdl-mutual-information-negative-sampling-pmi` 에서 유도하듯 평행이동된 점별 상호정보량 행렬 $\textrm{pmi}(x,y)-\log K$ 를 암묵적으로 인수분해하게 됩니다 :cite:`Levy.Goldberg.2014`.
 
 <!--en:84bb4f3c-->
 ### 상호정보량과 상관계수
@@ -155,7 +155,7 @@ $X \sim \mathcal{N}(0, 1)$ 이고 독립인 $\epsilon \sim \mathcal{N}(0,1)$ 에
 상관계수와 상호정보량은 두 번째 근본적인 측면에서도 갈라집니다. 바로 좌표 변환 아래에서의 거동입니다. 기온을 섭씨 대신 화씨로 재거나 가격을 로그 스케일로 기록한다고 해서 그 변수가 다른 대상에 대해 알려 주는 정보량이 달라지지는 않으므로, 원칙 있는 의존성 척도라면 불변으로 남아야 합니다.
 
 <!--en:c93a9b4c-->
-**명제 (재매개변수화 불변성).** *$X$ 와 $Y$ 의 치역 위에서 $\phi$ 와 $\psi$ 가 각각 가역 사상이라 하자. 그러면 $I(\phi(X);\psi(Y))=I(X;Y)$ 이다.*
+**명제 (재매개변수화 불변성).** *$X$ 와 $Y$ 의 치역 위에서 $\phi$ 와 $\psi$ 가 각각 가역 사상이라 합시다. 그러면 $I(\phi(X);\psi(Y))=I(X;Y)$ 입니다.*
 
 <!--en:23df772b-->
 **증명.** 이산 변수에서 가역 사상은 결과의 이름표만 다시 붙이는 일입니다. $(\phi(X), \psi(Y))$ 의 결합 분포가 이름표가 바뀐 결과들에 $(X, Y)$ 와 똑같은 확률을 부여하므로 :eqref:`eq_mdl-mut_ent_def` 의 합이 변하지 않습니다. 연속 변수에 대해서는 작동 원리를 보여 주기 위해 여기서 매끄러운 경우를 먼저 증명하고 :numref:`subsec_mdl-dpi` 에서 매끄러움 가정을 제거하겠습니다. $\phi$ 와 $\psi$ 가 연속 미분 가능하고 역함수도 연속 미분 가능할 때 $(x, y) \mapsto (\phi(x), \psi(y))$ 로 변수를 변환합시다. $(\phi(x),\psi(y))$ 에서 변환된 쌍의 결합 밀도는 $p_{X,Y}(x,y)\,|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$ 이고 두 주변 밀도 역시 인자 $|\det D\phi(x)|^{-1}$ 과 $|\det D\psi(y)|^{-1}$ 을 얻습니다. 밀도비 안에서 이 야코비 인자들이 서로 약분되므로 :eqref:`eq_mdl-mut_ent_def` 의 피적분 함수는 대응하는 점들에서 똑같은 값을 취하며 기댓값이 변하지 않습니다. $x\mapsto x^3$ 의 원점처럼 확률이 0인 예외 점 집합은 적분값에 영향을 주지 않습니다. $\blacksquare$
@@ -203,7 +203,7 @@ $X \sim \mathcal{N}(0, 1)$ 이고 독립인 $\epsilon \sim \mathcal{N}(0,1)$ 에
 **명제 (데이터 처리 부등식).** *$X \to Y \to Z$ 가 마르코프 연쇄이고 관련된 엔트로피들이 유한하면,*
 
 <!--en:62d792b6-->
-*가 성립하며, 등호는 $I(X; Y \mid Z) = 0$, 즉 $X \to Z \to Y$ 역시 마르코프 연쇄일 때 그리고 그때만 성립한다* :cite:`Cover.Thomas.1999`.
+*가 성립하며, 등호는 $I(X; Y \mid Z) = 0$, 즉 $X \to Z \to Y$ 역시 마르코프 연쇄일 때 그리고 그때만 성립합니다* :cite:`Cover.Thomas.1999`.
 
 <!--en:29c52487-->
 **증명.** 연쇄 법칙으로 $I(X; Y, Z)$ 를 양쪽 순서로 전개합니다:
@@ -242,7 +242,7 @@ $X \sim \mathcal{N}(0, 1)$ 이고 독립인 $\epsilon \sim \mathcal{N}(0,1)$ 에
 정확한 예측은 상호정보량을 요구합니다. $1{,}000$ 개 클래스에 걸쳐 $5\%$ 오류율을 달성하는 분류기는 레이블 엔트로피의 대부분을 품은 입력을 받아야 하며, Fano 부등식은 정확히 얼마만큼이 필요한지 알려 줍니다.
 
 <!--en:cefdef4c-->
-**명제 (Fano 부등식).** *$Y$ 가 원소 $k$ 개인 집합에서 값을 취하고, $\hat Y=g(X)$ 가 $X$ 로부터 계산되어 같은 집합에서 값을 취하는 임의의 $Y$ 추정량이며 그 오류 확률이 $P_e=P(\hat Y\ne Y)$ 라 하자. 그러면 다음이 성립한다:*
+**명제 (Fano 부등식).** *$Y$ 가 원소 $k$ 개인 집합에서 값을 취하고, $\hat Y=g(X)$ 가 $X$ 로부터 계산되어 같은 집합에서 값을 취하는 임의의 $Y$ 추정량이며 그 오류 확률이 $P_e=P(\hat Y\ne Y)$ 라 합시다. 그러면 다음이 성립합니다:*
 
 <!--en:37450ab4-->
 좌변은 추정량 $\hat Y$ 를 수리하는 부호화 비용이라는 깔끔한 해석을 지닙니다. $\hat Y$ 가 틀렸는지 여부를 알려 주는 데 $H_b(P_e)$ 내트가 들고, 틀렸을 때마다(확률 $P_e$) 나머지 $k-1$ 개 레이블 중 어느 것이 정답인지 지목하는 데 최대 $\log(k-1)$ 내트가 듭니다. 추정량과 수리 내역을 모두 받은 사람은 $Y$ 를 정확히 알게 되므로, 수리 비용은 $\hat Y$ 가 남긴 $Y$ 의 불확실성보다 작을 수 없으며 데이터 처리 부등식에 의해 그 불확실성은 $X$ 가 남긴 불확실성 이상입니다.
@@ -281,10 +281,10 @@ $5\%$ 오류율에 도달하려면 레이블 엔트로피 $6.91$ 내트 중 최�
 Fano 부등식은 분류 오류율을 상호정보량의 하한으로 바꾸어 줍니다. 하지만 언어 모델은 이산 오류율로 평가하지 않으며, 최대 가능도로 학습하는 거의 모든 모델처럼 교차 엔트로피 손실을 보고합니다. 이 손실 역시 상호정보량의 하한을 제공하며 증명은 단 세 줄이면 끝납니다.
 
 <!--en:e01c2f93-->
-**명제 (손실이 정보를 보증한다).** *$q(y\mid x)$ 가 입력이 주어졌을 때 레이블을 예측하는 임의의 모델이고 $P_{X,Y}$ 아래에서의 교차 엔트로피 손실이 $L=\mathbb{E}[-\log q(Y\mid X)]$ 라 하자. 그러면 다음이 성립한다:*
+**명제 (손실의 정보 보증).** *$q(y\mid x)$ 가 입력이 주어졌을 때 레이블을 예측하는 임의의 모델이고 $P_{X,Y}$ 아래에서의 교차 엔트로피 손실이 $L=\mathbb{E}[-\log q(Y\mid X)]$ 라 합시다. 그러면 다음이 성립합니다:*
 
 <!--en:00387ed3-->
-*특히 균형 잡힌 $k$ 개 클래스에 대해서는 $I(X;Y)\ge\log k-L$ 이다.*
+*특히 균형 잡힌 $k$ 개 클래스에 대해서는 $I(X;Y)\ge\log k-L$ 입니다.*
 
 <!--en:7d2fe50e-->
 **증명.** 정의에 의해 $I(X;Y)=H(Y)-H(Y\mid X)$ 입니다. 각 $x$ 에서 $p(\cdot\mid x)$ 아래의 $q(\cdot\mid x)$ 교차 엔트로피는 $p(\cdot\mid x)$ 의 참 조건부 엔트로피를 $D_{\textrm{KL}}(p(\cdot\mid x)\,\|\,q(\cdot\mid x))\ge0$ 만큼 초과합니다(:numref:`sec_mdl-information_theory`). $x$ 에 대해 평균을 내면 $H(Y\mid X)\le L$ 을 얻고, 이를 $H(Y)$ 에서 빼면 증명이 끝납니다. $\blacksquare$
@@ -413,7 +413,7 @@ $\sigma$ 가 $\infty$ 에서 $0$ 으로 줄어듦에 따라 표현은 $X$ 에 �
 도함수가 $u=0$ 에서의 $\rho^2$ 으로부터 $0$ 을 향해 단조 감소하므로 곡선은 강오목 함수입니다. 기울기 $\rho^2=0.81$ 로 원점을 출발하여 첫 1내트의 입력 정보는 최대 $0.81$ 내트의 레이블 정보를 사 오고, $I(Y;Z)$ 가 $I(X;Y)$ 에 가까워질수록 추가 내트당 수확 체감이 나타납니다. :citet:`Chechik.Globerson.Tishby.ea.2005` 에서는 가우스 쌍에 대해 선형이든 비선형이든 어떤 인코더도 이 곡선을 넘어설 수 없음을 증명하여 이 곡선이 정확한 최적 경계선임을 확립했으며 여기서는 증명 없이 받아들입니다. 선택한 임의의 $\beta$ 에 대해 라그랑주 함수의 최소화점은 이 경계선 위의 단일 *작동점*(operating point) 하나를 고릅니다.
 
 <!--en:4390507e-->
-**명제 (작동점과 붕괴).** *$\rho^2<1$ 인 가우스 병목에서 라그랑주 함수 $u-\beta\,I(Y;Z)$ 는 $u$ 에 대해 볼록하며 $u=0$ 에서의 도함수가 $1-\beta\rho^2$ 이다. $\beta\le1/\rho^2$ 이면 최솟값은 상수 인코더인 $u=0$ 이다. $\beta>1/\rho^2$ 이면 최소화점과 그때의 레이블 정보량은 다음과 같다:*
+**명제 (작동점과 붕괴).** *$\rho^2<1$ 인 가우스 병목에서 라그랑주 함수 $u-\beta\,I(Y;Z)$ 는 $u$ 에 대해 볼록하며 $u=0$ 에서의 도함수가 $1-\beta\rho^2$ 입니다. $\beta\le1/\rho^2$ 이면 최솟값은 상수 인코더인 $u=0$ 입니다. $\beta>1/\rho^2$ 이면 최소화점과 그때의 레이블 정보량은 다음과 같습니다:*
 
 <!--en:bb9b312d-->
 **증명.** $I(Y;Z)$ 가 $u$ 에 대해 오목하므로 라그랑주 함수 $u-\beta I(Y;Z)$ 는 볼록하며 도함수는 $1-\beta\rho^2/(\rho^2+(1-\rho^2)e^{2u})$ 입니다. $u=0$ 에서는 이 도함수가 $1-\beta\rho^2$ 과 같습니다. $\beta\rho^2\le1$ 일 때마다 $u=0$ 에서 도함수가 음이 아니고 순증가하므로 $u\ge0$ 위의 최솟값은 $u=0$ 에서 달성됩니다. 그렇지 않으면 도함수를 0으로 놓아 $\rho^2+(1-\rho^2)e^{2u}=\beta\rho^2$, 즉 $e^{2u}=\rho^2(\beta-1)/(1-\rho^2)$ 을 얻습니다. $\rho^2e^{-2u}=(1-\rho^2)/(\beta-1)$ 을 $I(Y;Z)=-\tfrac12\log(1-\rho^2+\rho^2e^{-2u})$ 에 대입하면 둘째 식이 나옵니다. $\blacksquare$
@@ -443,7 +443,7 @@ $\sigma$ 가 $\infty$ 에서 $0$ 으로 줄어듦에 따라 표현은 $X$ 에 �
 반면 전송률 $I(X;Z)$ 는 *최소화*하고 싶으므로 상한이 필요합니다. 전송률을 조건부 형태(:eqref:`eq_mdl-mi-conditional-form` 참조)인 $I(X;Z)=\mathbb{E}_x\big[D_{\textrm{KL}}(p(z\mid x)\,\|\,p(z))\big]$ 로 씁시다. 인코더 $p(z\mid x)$ 는 알려져 있지만 집계된 주변 분포 $p(z)$ 는 미지의 데이터 분포에 대해 $p(z\mid x)$ 를 평균 내야 하므로 알 수 없습니다. $p(z)$ 자리에 표준 정규 분포처럼 직접 선택한 임의의 고정 사전 밀도 $r(z)$ 를 넣읍시다. 항등식 $\log\frac{p(z\mid x)}{r(z)}=\log\frac{p(z\mid x)}{p(z)}+\log\frac{p(z)}{r(z)}$ 를 써서 $x$ 와 $z$ 에 대해 기댓값을 취하면 다음을 얻습니다:
 
 <!--en:3b2c638d-->
-선택한 사전 분포 $r$ 와 참 주변 분포 $p(z)$ 사이의 불일치는 전송률 상한을 부풀릴 수만 있으며, :exref:`ex_mdl-mutual-information-vae-rate` 에서 가우스 인코더에 대해 이 간극을 명시적으로 계산합니다. 두 경계를 결합하면 :eqref:`eq_mdl-vib-rate-bound` 좌변의 KL 항 더하기 $\beta L_Z$ 가 상수 $\beta H(Y)$ 차이를 제외하고 병목 목적 함수(:eqref:`eq_mdl-ib_lagrangian` 참조)의 상한이 됩니다. 두 항 모두 훈련 표본들에 대한 단순 기댓값이므로 신경망이 확률적 경사 하강법으로 이 상한을 직접 최소화할 수 있습니다.
+선택한 사전 분포 $r$ 과 참 주변 분포 $p(z)$ 사이의 불일치는 전송률 상한을 부풀릴 수만 있으며, :exref:`ex_mdl-mutual-information-vae-rate` 에서 가우스 인코더에 대해 이 간극을 명시적으로 계산합니다. 두 경계를 결합하면 :eqref:`eq_mdl-vib-rate-bound` 좌변의 KL 항 더하기 $\beta L_Z$ 가 상수 $\beta H(Y)$ 차이를 제외하고 병목 목적 함수(:eqref:`eq_mdl-ib_lagrangian` 참조)의 상한이 됩니다. 두 항 모두 훈련 표본들에 대한 단순 기댓값이므로 신경망이 확률적 경사 하강법으로 이 상한을 직접 최소화할 수 있습니다.
 
 <!--en:17f259a8-->
 변분 오토인코더를 학습해 본 사람이라면 :eqref:`eq_mdl-vib-rate-bound` 의 좌변을 단번에 알아볼 것입니다. 변분 오토인코더(:numref:`sec_diffusion-latent`)는 입력이 자기 자신의 레이블 역할을 맡는 정확히 똑같은 구조입니다. 인코더 $p(z\mid x)$, 고정 사전 분포 $r(z)$, 그리고 별도의 클래스 레이블 대신 $z$ 로부터 $x$ 를 복원하는 디코더로 이루어지며 훈련 손실은 복원 오차 더하기 가중 KL 페널티입니다. 이 절의 렌즈로 보면 그 KL 페널티는 잠재 부호가 입력에 대해 저장할 수 있는 내트 수를 제한하는 전송률의 상한이고 복원 오차는 왜곡 역할을 맡습니다. 다른 점은 트레이드오프 가중치의 위치뿐입니다. :eqref:`eq_mdl-ib_lagrangian` 에서는 보존된 정보에 $\beta$ 를 곱하는 반면 변분 오토인코더는 KL 전송률 항에 가중치를 붙이므로 그곳의 큰 KL 가중치는 여기서의 작은 $\beta$ 에 해당합니다.
@@ -461,63 +461,63 @@ $\sigma$ 가 $\infty$ 에서 $0$ 으로 줄어듦에 따라 표현은 $X$ 에 �
 ## 연습 문제
 
 <!--en:b9514c15-->
-1. [code] **희귀 쌍과 PMI.** 점별 상호정보량(:eqref:`eq_mdl-pmi_def` 참조)은 두 단어의 빈도로 공기 빈도를 보정합니다(:numref:`subsec_mdl-pmi`).
+1. [code] **희귀 쌍과 PMI**. 점별 상호정보량(:eqref:`eq_mdl-pmi_def` 참조)은 두 단어의 빈도로 공기 빈도를 보정합니다(:numref:`subsec_mdl-pmi`).
     1. $\textrm{pmi}(x, y) \leq \min\{-\log p_X(x), -\log p_Y(y)\}$ 임을 보이십시오. 두 상한은 각각 언제 달성됩니까?
     1. 오직 바이그램 "sri lanka"에서만 빈도 $2$ 로 등장하는 네 번째 첫 단어 *sri*와 네 번째 둘째 단어 *lanka*를 추가해 `counts`를 확장하십시오. "new york", "machine learning", "the day", "sri lanka"의 pmi를 다시 구하고 빈도를 $1$ 로 바꾸어 반복하십시오. 빈도 0인 칸은 $\textrm{pmi} = -\infty$ 를 낳아 `(p * pmi).sum()`이 `nan`을 반환하므로 `mutual_information`처럼 0이 아닌 칸들로 합산을 제한하십시오.
     1. $I(X;Y)$ 에 대한 "new york"와 "sri lanka"의 기여분 $p_{X,Y}(x, y)\,\textrm{pmi}(x, y)$ 를 비교하십시오. 이어서 모든 빈도에 $1$ 을 더한 뒤 두 pmi 값을 다시 구하십시오. 연어 순위를 매길 때 이 점수들 중 어느 것을 쓰겠으며 그 이유는 무엇입니까?
    :exlabel:`ex_mdl-mutual-information-rare-pairs`
 
 <!--en:967370ca-->
-1. **정보량 대 가용 정보량.** 레이블 $Y$ 는 공정 비트입니다. $Y = 0$ 이 주어졌을 때 입력 $X \in \mathbb{R}^2$ 는 반지름 $1$ 인 원 위에 균등 분포하고, $Y = 1$ 이 주어졌을 때는 반지름 $2$ 인 원 위에 균등 분포합니다. 표현은 $Z = \|X\|^2$ 을 계산합니다.
+1. **정보량 대 가용 정보량**. 레이블 $Y$ 는 공정 비트입니다. $Y = 0$ 이 주어졌을 때 입력 $X \in \mathbb{R}^2$ 는 반지름 $1$ 인 원 위에 균등 분포하고, $Y = 1$ 이 주어졌을 때는 반지름 $2$ 인 원 위에 균등 분포합니다. 표현은 $Z = \|X\|^2$ 을 계산합니다.
     1. $x \mapsto \|x\|^2$ 은 가역 사상이 아니지만 $I(Y;Z) = I(Y;X) = \ln 2$ 임을 보이십시오. :numref:`subsec_mdl-dpi` 데이터 처리 부등식의 어떤 등호 성립 조건이 충족됩니까?
     1. 어떤 선형 분류기 $\hat y = \mathbf{1}(\mathbf{w}^\top \mathbf{x} + b > 0)$ 도 모든 입력을 정확히 분류하지 못하는 반면 $Z$ 위의 임곗값은 완벽히 분류함을 보이십시오.
     1. 신경망의 층들은 마르코프 연쇄 $X \to Z_1 \to Z_2 \to \cdots$ 를 이룹니다. $Z_\ell$ 을 읽는 형태 무제한의 최선 분류기 오류율은 $\ell$ 이 커져도 내려갈 수 없음을 보이십시오. 그럼에도 $Z_\ell$ 에 적합한 선형 분류기의 정확도는 $\ell$ 에 따라 흔히 올라갑니다. 왜 모순이 아닙니까?
-    1. :citet:`Xu.Zhao.Song.ea.2020` 에서는 예측기족 $\mathcal{V}$ 에 속한 $q(y \mid x)$ 들이 추출할 수 있는 정보를 측정합니다. $H_{\mathcal{V}}(Y \mid X) = \inf_{q \in \mathcal{V}} \mathbb{E}[-\log q(Y \mid X)]$ 이라 하고, 입력을 무시하는 $\mathcal{V}$ 안의 예측기들에 대한 같은 하한을 $H_{\mathcal{V}}(Y)$ 라 할 때 *가용 정보량*(usable information)은 다음과 같습니다:
+    1. :citet:`Xu.Zhao.Song.ea.2020` 에서는 예측기족 $\mathcal{V}$ 에 속한 $q(y \mid x)$ 들이 추출할 수 있는 정보를 측정합니다. $H_{\mathcal{V}}(Y \mid X) = \inf_{q \in \mathcal{V}} \mathbb{E}[-\log q(Y \mid X)]$ 이라 하고, 입력을 무시하는 $\mathcal{V}$ 안의 예측기들에 대한 같은 하한을 $H_{\mathcal{V}}(Y)$ 라 할 때 *가용 정보량*은 다음과 같습니다:
 
        $$I_{\mathcal{V}}(X \to Y) = H_{\mathcal{V}}(Y) - H_{\mathcal{V}}(Y \mid X).$$
 
-       $\mathcal{V}$ 를 주어진 입력 위의 로지스틱 회귀라 합시다. $I_{\mathcal{V}}(X \to Y) = 0$ 이고 $I_{\mathcal{V}}(Z \to Y) = \ln 2$ 임을 보이십시오($X$ 에 대해서는 기대 로지스틱 손실이 $(\mathbf{w}, b)$ 에 대해 볼록하고 $\mathbf{w}$ 를 회전해도 불변임을 이용하십시오). $I_{\mathcal{V}}$ 는 :numref:`subsec_mdl-dpi` 의 어떤 부등식을 위배합니까?
+       $\mathcal{V}$ 를 주어진 입력 위의 로지스틱 회귀라 가정하십시오. $I_{\mathcal{V}}(X \to Y) = 0$ 이고 $I_{\mathcal{V}}(Z \to Y) = \ln 2$ 임을 보이십시오($X$ 에 대해서는 기대 로지스틱 손실이 $(\mathbf{w}, b)$ 에 대해 볼록하고 $\mathbf{w}$ 를 회전해도 불변임을 이용하십시오). $I_{\mathcal{V}}$ 는 :numref:`subsec_mdl-dpi` 의 어떤 부등식을 위배합니까?
    :exlabel:`ex_mdl-mutual-information-usable-information`
 
 <!--en:d6f095fe-->
-1. **시너지와 벤 다이어그램.** $X$ 와 $Y$ 를 독립 공정 비트, $Z = X \oplus Y$ 를 본문에서 $I(X;Y) = 0$, $I(X;Y \mid Z) = \ln 2$ 로 계산했던 배타적 논리합이라 합시다.
+1. **시너지와 벤 다이어그램**. $X$ 와 $Y$ 를 독립 공정 비트, $Z = X \oplus Y$ 를 본문에서 $I(X;Y) = 0$, $I(X;Y \mid Z) = \ln 2$ 로 계산했던 배타적 논리합이라 가정하십시오.
     1. 마르코프 연쇄 $X \to Z \to Y$, $X \to Y \to Z$, $Y \to X \to Z$ 중 성립하는 것은 무엇입니까? 따라서 데이터 처리 부등식은 이 세 쌍에 대해 무엇을 말해 줍니까?
-    1. :numref:`fig_mdl-mi-overlap` 의 세 변수 판본에서 세 원판 전체가 공유하는 영역은 *상호작용 정보량*(interaction information) $I(X;Y;Z) = I(X;Y) - I(X;Y \mid Z)$ 에 해당합니다. $I(X;Y;Z) = H(X) + H(Y) + H(Z) - H(X,Y) - H(X,Z) - H(Y,Z) + H(X,Y,Z)$ 임을 증명하고, 이로부터 $I(X;Y;Z)$ 가 세 인자에 대해 대칭임을 결론지으십시오.
+    1. :numref:`fig_mdl-mi-overlap` 의 세 변수 판본에서 세 원판 전체가 공유하는 영역은 *상호작용 정보량* $I(X;Y;Z) = I(X;Y) - I(X;Y \mid Z)$ 에 해당합니다. $I(X;Y;Z) = H(X) + H(Y) + H(Z) - H(X,Y) - H(X,Z) - H(Y,Z) + H(X,Y,Z)$ 임을 증명하고, 이로부터 $I(X;Y;Z)$ 가 세 인자에 대해 대칭임을 결론지으십시오.
     1. (a)의 세 쌍과 단일 공정 비트의 세 복사본 $X = Y = Z$ 에 대해 각각 $I(X;Y;Z)$ 를 구하십시오. 두 값은 엔트로피의 세 원판 다이어그램에 대해 무엇을 시사합니까?
 
-   *Thomas M. Cover 및 Joy A. Thomas의 [Elements of Information Theory, 2nd ed.](https://www.wiley.com/en-us/Elements+of+Information+Theory%2C+2nd+Edition-p-9780471241959) 연습 문제 2.25와 David J. C. MacKay의 [Information Theory, Inference, and Learning Algorithms](https://www.inference.org.uk/itprnn/book.pdf) 연습 문제 8.8에서 각색함.*
+   *Thomas M. Cover 및 Joy A. Thomas의 [Elements of Information Theory, 2nd ed.](https://www.wiley.com/en-us/Elements+of+Information+Theory%2C+2nd+Edition-p-9780471241959) 연습 문제 2.25와 David J. C. MacKay의 [Information Theory, Inference, and Learning Algorithms](https://www.inference.org.uk/itprnn/book.pdf) 연습 문제 8.8에서 발췌·수정.*
    :exlabel:`ex_mdl-mutual-information-synergy-conditioning-can-create`
 
 <!--en:da4042cd-->
-1. [code] **$f$-발산으로부터의 데이터 처리 부등식.** 입력을 무작위 출력으로 보내는 임의의 채널 $\kappa$ 와 입력의 임의의 두 분포 $P$ 와 $Q$ 에 대해 출력 분포들은 모든 $f$-발산에 대해 $D_f(P\kappa\,\|\,Q\kappa)\le D_f(P\,\|\,Q)$ 를 만족하며(:numref:`subsec_mdl-f-div-data-processing`), KL 발산과 $\chi^2(P\|Q)=\sum_x p(x)^2/q(x)-1$ 도 그중 두 가지입니다.
-    1. $X\to Y\to Z$ 가 마르코프 연쇄라 합시다. $P=P_{X,Y}$, $Q=P_X\otimes P_Y$ 로 두고 $z\sim p(z\mid y)$ 를 뽑아 $(x,y)$ 를 $(x,z)$ 로 보내는 채널 $\kappa$ 를 택합시다. $P\kappa=P_{X,Z}$ 이고 $Q\kappa=P_X\otimes P_Z$ 임을 보여 $I(X;Z)\le I(X;Y)$ 를 연역하십시오.
+1. [code] **$f$-발산으로부터의 데이터 처리 부등식**. 입력을 무작위 출력으로 보내는 임의의 채널 $\kappa$ 와 입력의 임의의 두 분포 $P$ 와 $Q$ 에 대해 출력 분포들은 모든 $f$-발산에 대해 $D_f(P\kappa\,\|\,Q\kappa)\le D_f(P\,\|\,Q)$ 를 만족하며(:numref:`subsec_mdl-f-div-data-processing`), KL 발산과 $\chi^2(P\|Q)=\sum_x p(x)^2/q(x)-1$ 도 그중 두 가지입니다.
+    1. $X\to Y\to Z$ 가 마르코프 연쇄라 가정하십시오. $P=P_{X,Y}$, $Q=P_X\otimes P_Y$ 로 두고 $z\sim p(z\mid y)$ 를 뽑아 $(x,y)$ 를 $(x,z)$ 로 보내는 채널 $\kappa$ 를 택하십시오. $P\kappa=P_{X,Z}$ 이고 $Q\kappa=P_X\otimes P_Z$ 임을 보여 $I(X;Z)\le I(X;Y)$ 를 연역하십시오.
     1. 이 증명 경로는 본문 데이터 처리 명제의 어느 부분을 제공하지 못합니까?
     1. 반전 확률이 $0.1$ 과 $0.2$ 인 직렬 두 번 뒤집기에 대해 두 번째 뒤집기 전후로 각 결합 확률표와 주변 분포 곱 사이의 KL 발산 및 $\chi^2$ 발산을 구하십시오.
     1. 반전 확률 $\delta$ 인 채널에 공정 입력을 넣었을 때 $\chi^2(P_{X,Y}\,\|\,P_X\otimes P_Y)=(1-2\delta)^2$ 임을 보이고 (c)의 수치들을 확인하십시오. 이로부터 확률 $\delta'$ 의 추가 반전이 이 발산에 $(1-2\delta')^2$(여기서는 $0.36$)을 곱함을 연역하십시오. (c)의 비율 $I(X;Z)/I(X;Y)$ 도 같은 인자입니까?
    :exlabel:`ex_mdl-mutual-information-dpi-from-f-divergence`
 
 <!--en:6c786c14-->
-1. **Fano 부등식과 역방향 상한.** ● Fano 부등식(:eqref:`eq_mdl-fano` 참조)은 $k$ 개의 값을 갖는 레이블 $Y$ 에 대한 임의의 추정량 $\hat Y = g(X)$ 의 오류율 하한을 잡아 줍니다.
+1. **Fano 부등식과 역방향 상한**. ● Fano 부등식(:eqref:`eq_mdl-fano` 참조)은 $k$ 개의 값을 갖는 레이블 $Y$ 에 대한 임의의 추정량 $\hat Y = g(X)$ 의 오류율 하한을 잡아 줍니다.
     1. 가장 확률이 높은 레이블을 고르는 $\hat Y(x) = \arg\max_y p(y \mid x)$ 에 대해 오류율이 $P_e \leq 1 - e^{-H(Y \mid X)}$ 를 만족함을 보이십시오. $\max_y p(y \mid x)$ 의 하한을 $\sum_y p(y \mid x)^2=\mathbb{E}[p(Y\mid X)\mid X=x]$ 로 잡은 뒤 $\mathbb{E}[p(Y\mid X)]=\mathbb{E}\big[e^{\log p(Y\mid X)}\big]$ 에 젠센 부등식을 한 번 적용하십시오.
     1. 관측 $X$ 가 균형 잡힌 $10{,}000$-클래스 레이블 $Y$ 에 대해 $I(X;Y) = 9$ 내트를 담고 있습니다. :eqref:`eq_mdl-fano` 의 하한과 (a)를 써서 최선 분류기의 오류율이 놓이는 구간을 구하십시오(:eqref:`eq_mdl-fano` 에서는 $P_e$ 에 대한 닫힌 형태 해가 없으므로 수치적으로 푸십시오). 이 구간의 폭은 상호정보량으로부터 하류 과제의 오류율을 예측하는 일에 대해 무엇을 말해 줍니까?
    :exlabel:`ex_mdl-mutual-information-fano-converse`
 
 <!--en:e39471f2-->
-1. **손실 보증서와 Fano 부등식.** 균형 잡힌 $k=10$ 개 클래스의 분류기가 테스트 오류율 $P_e=0.08$ 과 테스트 손실 $L=0.30$ 내트를 기록했습니다.
+1. **손실 보증서와 Fano 부등식**. 균형 잡힌 $k=10$ 개 클래스의 분류기가 테스트 오류율 $P_e=0.08$ 과 테스트 손실 $L=0.30$ 내트를 기록했습니다.
     1. Fano 부등식(:eqref:`eq_mdl-fano` 참조)과 손실 보증서(:eqref:`eq_mdl-info-certificate` 참조)는 각각 $I(X;Y)$ 를 몇 내트 보증합니까?
-    1. 오류 확률이 $P_e$ 인 임의의 추정량 $\hat Y=g(X)$ 에 대해 모델 $q(y\mid x)$ 가 $y=g(x)$ 에 확률 $1-P_e$ 를 두고 나머지 $k-1$ 개 레이블에 $P_e$ 를 고르게 나누어 준다고 합시다. 이 모델의 교차 엔트로피 손실이 $H_b(P_e)+P_e\log(k-1)$ 임을 보이고, 이로부터 Fano 부등식이 곧 이 모델의 손실 보증서임을 결론지으십시오. :numref:`subsec_mdl-loss-certificate` 에서 평가한 네 모델 중 어느 것이 이에 해당합니까?
+    1. 오류 확률이 $P_e$ 인 임의의 추정량 $\hat Y=g(X)$ 에 대해 모델 $q(y\mid x)$ 가 $y=g(x)$ 에 확률 $1-P_e$ 를 두고 나머지 $k-1$ 개 레이블에 $P_e$ 를 고르게 나누어 준다고 가정하십시오. 이 모델의 교차 엔트로피 손실이 $H_b(P_e)+P_e\log(k-1)$ 임을 보이고, 이로부터 Fano 부등식이 곧 이 모델의 손실 보증서임을 결론지으십시오. :numref:`subsec_mdl-loss-certificate` 에서 평가한 네 모델 중 어느 것이 이에 해당합니까?
     1. (a)의 분류기는 자신의 이산 결정으로부터 (b)가 구성한 모델보다 더 작은 손실을 보고합니다. 그러려면 분류기의 확신도가 어떻게 행동해야 합니까? 이진 레이블을 갖는 쌍 $(X,Y)$ 와 오류율 $P_e$ 에서 Fano 부등식보다 더 많은 정보량을 보증하는 모델의 구체적인 예를 제시하십시오.
    :exlabel:`ex_mdl-mutual-information-certificate-and-fano`
 
 <!--en:814ffd62-->
-1. **이진 채널들.** ● 이진 엔트로피 $H_b$ 를 써서 내트 단위로 계산합시다.
+1. **이진 채널들**. ● 이진 엔트로피 $H_b$ 를 써서 내트 단위로 계산하십시오.
     1. *Z-채널*은 $0$ 을 그대로 통과시키고 $1$ 은 확률 $\tfrac12$ 로 $0$ 으로 바꿉니다. $a=P(X=1)$ 의 함수로 $I(X;Y)=H(Y)-H(Y\mid X)$ 를 구하고 $a=\tfrac25$ 에서 최댓값 $\ln\tfrac54$ 내트에 도달함을 보이십시오. 왜 최적 입력은 신뢰할 수 없는 기호를 절반 미만의 빈도로 보내며, 그렇다고 아예 안 보내지는 않습니까?
-    1. 값 $\pm 1$ 을 취하는 특성이 비율 $\alpha$ 의 드롭아웃(확률 $\alpha$ 로 $0$ 으로 바꾸고 그렇지 않으면 스케일링함)을 통과합니다. 이 *이진 소거 채널*(binary erasure channel)의 용량이 $(1 - \alpha)\ln2$ 내트임을 보이십시오.
+    1. 값 $\pm 1$ 을 취하는 특성이 비율 $\alpha$ 의 드롭아웃(확률 $\alpha$ 로 $0$ 으로 바꾸고 그렇지 않으면 스케일링함)을 통과합니다. 이 *이진 소거 채널*의 용량이 $(1 - \alpha)\ln2$ 내트임을 보이십시오.
     1. $\alpha = 0.5$ 인 드롭아웃과 똑같은 용량을 갖는 이진 대칭 채널의 반전 확률 $\delta$ 를 구하십시오. 뒤집힌 비트는 왜 지워진 비트보다 용량을 더 많이 깎아 먹습니까?
    :exlabel:`ex_mdl-information-theory-binary-channels`
 
 <!--en:2eb79670-->
-1. **가우스 채널.** $X$ 와 독립인 잡음 $N\sim\mathcal N(0,\sigma_N^2)$ 에 대해 $Y=X+N$ 이라 하고 입력이 전력 제약 $\mathbb{E}[X^2]\le P$ 를 따른다고 합시다.
+1. **가우스 채널**. $X$ 와 독립인 잡음 $N\sim\mathcal N(0,\sigma_N^2)$ 에 대해 $Y=X+N$ 이라 하고 입력이 전력 제약 $\mathbb{E}[X^2]\le P$ 를 따른다고 가정하십시오.
     1. 밀도를 갖는 임의의 입력에 대해 $I(X;Y)=h(Y)-h(N)$ 임을 보이십시오.
     1. 분산이 $s^2$ 인 밀도들 가운데 가우스 분포가 가장 큰 미분 엔트로피 $\tfrac12\log(2\pi e s^2)$ 을 가집니다. 이를 이용해 $h(Y)\le\tfrac12\log\big(2\pi e(P+\sigma_N^2)\big)$ 임을 보이고, 가우스 입력에서 달성되는 용량이 $C=\tfrac12\log(1+P/\sigma_N^2)$ 임을 결론지으십시오.
     1. 신호 대 잡음비 $P/\sigma_N^2=1,10,100$ 에서 내트와 비트 단위로 각각 $C$ 를 계산하십시오. 높은 신호 대 잡음비에서는 $P$ 를 두 배 늘릴 때마다 약 $\tfrac12\ln2$ 내트(반 비트)가 더해짐을 보이십시오.
@@ -525,10 +525,10 @@ $\sigma$ 가 $\infty$ 에서 $0$ 으로 줄어듦에 따라 표현은 $X$ 에 �
    :exlabel:`ex_mdl-mutual-information-gaussian-channel`
 
 <!--en:5157012c-->
-1. **변분 오토인코더의 전송률 상한.** $X\sim\mathcal N(0,1)$ 이라 하고 :numref:`subsec_mdl-gaussian-bottleneck` 처럼 인코더를 $Z=X+\sigma\epsilon$(따라서 $p(z\mid x)=\mathcal N(z;x,\sigma^2)$), 사전 분포를 $r=\mathcal N(0,1)$ 이라 둡시다. $D_{\textrm{KL}}\big(\mathcal N(\mu,s^2)\,\|\,\mathcal N(0,1)\big)=\tfrac12(\mu^2+s^2-1-\log s^2)$ 을 사용하십시오.
+1. **변분 오토인코더의 전송률 상한**. $X\sim\mathcal N(0,1)$ 이라 하고 :numref:`subsec_mdl-gaussian-bottleneck` 처럼 인코더를 $Z=X+\sigma\epsilon$(따라서 $p(z\mid x)=\mathcal N(z;x,\sigma^2)$), 사전 분포를 $r=\mathcal N(0,1)$ 이라 두십시오. $D_{\textrm{KL}}\big(\mathcal N(\mu,s^2)\,\|\,\mathcal N(0,1)\big)=\tfrac12(\mu^2+s^2-1-\log s^2)$ 을 사용하십시오.
     1. :eqref:`eq_mdl-vib-rate-bound` 의 세 항을 구해 항등식을 확인하십시오. $\sigma=1$ 에서 KL 페널티는 전송률을 몇 내트나 과대평가합니까?
-    1. 부호를 $Z'=Z/\sqrt{1+\sigma^2}$ 으로 재스케일링합시다. $I(X;Z')=I(X;Z)$ 이고 이제 상한이 등호가 됨을 보이십시오.
-    1. 전송률 자체는 부호의 단위에 의존하지 않지만 상한은 의존합니다. 주어진 인코더에 대해 어떤 사전 분포 $r$ 가 상한을 등호로 만듭니까? 따라서 KL 페널티를 최소화하는 일은 전송률을 낮추는 것 외에 부호에 어떤 추가 작용을 합니까?
+    1. 부호를 $Z'=Z/\sqrt{1+\sigma^2}$ 으로 재스케일링하십시오. $I(X;Z')=I(X;Z)$ 이고 이제 상한이 등호가 됨을 보이십시오.
+    1. 전송률 자체는 부호의 단위에 의존하지 않지만 상한은 의존합니다. 주어진 인코더에 대해 어떤 사전 분포 $r$ 이 상한을 등호로 만듭니까? 따라서 KL 페널티를 최소화하는 일은 전송률을 낮추는 것 외에 부호에 어떤 추가 작용을 합니까?
    :exlabel:`ex_mdl-mutual-information-vae-rate`
 
 <!--en:d2e9212f-->
@@ -544,22 +544,22 @@ $\sigma$ 가 $\infty$ 에서 $0$ 으로 줄어듦에 따라 표현은 $X$ 에 �
 [동기: 상관계수 0, 높은 정보량]{.kicker}
 
 <!--en:c2c68ba5-->
-선형 상관계수 $\rho(X, Y) = \frac{\textrm{Cov}(X, Y)}{\sigma_X \sigma_Y}$ 는 직선 관계만 감지합니다. $X \sim \mathcal{N}(0, 1)$ 과 $\epsilon \sim \mathcal{N}(0, 1)$ 에 대한 잡음 섞인 포물선 $Y = X^2 + 0.3\epsilon$ 을 생각해 봅시다:
+선형 상관계수 $\rho(X, Y) = \frac{\textrm{Cov}(X, Y)}{\sigma_X \sigma_Y}$ 는 직선 관계만 감지한다. $X \sim \mathcal{N}(0, 1)$ 과 $\epsilon \sim \mathcal{N}(0, 1)$ 에 대한 잡음 섞인 포물선 $Y = X^2 + 0.3\epsilon$ 을 생각해 보자:
 
 <!--en:473fc21f-->
-- $X^3$ 이 0 주위에서 대칭이므로 $\textrm{Cov}(X, Y) = \mathbb{E}[X^3] = 0$ $\implies$ $\rho(X, Y) = 0$ 이지만, $X$ 를 알면 $Y$ 가 표준 편차 $0.3$ 안으로 좁혀지며 **$1.14\text{ nats}$**를 공유합니다—$\rho = 0.9$ 이변량 가우스의 $0.83\text{ nats}$ 보다 더 큽니다.
+- $X^3$ 이 0 주위에서 대칭이므로 $\textrm{Cov}(X, Y) = \mathbb{E}[X^3] = 0$ $\implies$ $\rho(X, Y) = 0$ 이지만, $X$ 를 알면 $Y$ 가 표준 편차 $0.3$ 안으로 좁혀지며 **$1.14\text{ nats}$ 의 정보**를 공유한다—$\rho = 0.9$ 이변량 가우스의 $0.83\text{ nats}$ 보다 더 크다.
 
 <!--en:d33e01db-->
 ::: {.slide title="뒤집힌 비트에서의 결합 및 조건부 엔트로피"}
 
 <!--en:7b67a4e4-->
-[진행 벤치마크: 이진 대칭 채널]{.kicker}
+[관통 벤치마크: 이진 대칭 채널]{.kicker}
 
 <!--en:cd2d76cd-->
-공정한 비트 $X \in \{0, 1\}$ ($H(X) = \ln 2 \approx 0.693\text{ nats}$)가 확률 $\delta = 0.1$ 로 뒤집혀 $Y$ 를 만든다고 합시다:
+공정한 비트 $X \in \{0, 1\}$ ($H(X) = \ln 2 \approx 0.693\text{ nats}$)가 확률 $\delta = 0.1$ 로 뒤집혀 $Y$ 를 만든다고 하자:
 
 <!--en:502e9476-->
-- **조건부 및 결합 엔트로피:** 각 행에서 $H(Y \mid X = x) = H_b(0.1) = 0.325\text{ nats}$ 이므로 $H(X, Y) = 0.693 + 0.325 = 1.018\text{ nats}$ 이고 $I(X; Y) = 0.693 - 0.325 = 0.368\text{ nats}$ 입니다.
+- **조건부 및 결합 엔트로피**: 각 행에서 $H(Y \mid X = x) = H_b(0.1) = 0.325\text{ nats}$ 이므로 $H(X, Y) = 0.693 + 0.325 = 1.018\text{ nats}$ 이고 $I(X; Y) = 0.693 - 0.325 = 0.368\text{ nats}$ 이다.
 
 <!--en:acb783c7-->
 ::: {.slide title="상호정보량: 독립성으로부터의 KL 발산"}
@@ -568,14 +568,14 @@ $\sigma$ 가 $\infty$ 에서 $0$ 으로 줄어듦에 따라 표현은 $X$ 에 �
 [핵심 정의]{.kicker}
 
 <!--en:3c47a1ee-->
-$X$ 와 $Y$ 가 독립이었다면 결합 분포는 주변 분포들의 곱 $P_X \otimes P_Y$ 였을 것입니다. **상호정보량**은 참 결합 분포에서 독립 곱분포로의 KL 발산입니다:
+$X$ 와 $Y$ 가 독립이었다면 결합 분포는 주변 분포들의 곱 $P_X \otimes P_Y$ 였을 것이다. **상호정보량**은 참 결합 분포에서 독립 곱분포로의 KL 발산이다:
 
 <!--en:0275e927-->
-- **뒤집힌 비트 계산 ($\delta = 0.1$):** 독립 곱은 모든 칸에 $0.25$ 를 놓으므로 $p_{X,Y}/(p_X p_Y)$ 는 일치 대각선(가중치 $0.9$)에서 $0.45/0.25 = 1.8$, 불일치 비대각선(가중치 $0.1$)에서 $0.05/0.25 = 0.2$ 입니다:
+- **뒤집힌 비트 계산 ($\delta = 0.1$)**: 독립 곱은 모든 칸에 $0.25$ 를 놓으므로 $p_{X,Y}/(p_X p_Y)$ 는 일치 대각선(가중치 $0.9$)에서 $0.45/0.25 = 1.8$, 불일치 비대각선(가중치 $0.1$)에서 $0.05/0.25 = 0.2$ 이다:
   $$I(X; Y) = 0.9\ln 1.8 + 0.1\ln 0.2 = 0.529 - 0.161 = 0.368\text{ nats} \approx 0.531\text{ bits}$$
 
 <!--en:c24932c4-->
-- **조건부 KL 관점 (행별):** $\frac{p_{X,Y}(x, y)}{p_X(x)p_Y(y)} = \frac{p(y \mid x)}{p_Y(y)}$ 이므로 $I(X; Y) = \mathbb{E}_{x \sim P_X}\big[D_{\textrm{KL}}(p(y \mid x) \,\|\, p_Y(y))\big]$ 은 $x$ 관측이 주변 사전 분포 $p_Y$ 로부터 $Y$ 를 얼마나 이동시키는지 측정합니다.
+- **조건부 KL 관점 (행별)**: $\frac{p_{X,Y}(x, y)}{p_X(x)p_Y(y)} = \frac{p(y \mid x)}{p_Y(y)}$ 이므로 $I(X; Y) = \mathbb{E}_{x \sim P_X}\big[D_{\textrm{KL}}(p(y \mid x) \,\|\, p_Y(y))\big]$ 은 $x$ 관측이 주변 사전 분포 $p_Y$ 로부터 $Y$ 를 얼마나 이동시키는지 측정한다.
 
 <!--en:1af8dd7c-->
 ::: {.slide title="대칭성, 비음수성 및 엔트로피 겹침"}
@@ -584,18 +584,18 @@ $X$ 와 $Y$ 가 독립이었다면 결합 분포는 주변 분포들의 곱 $P_X
 [기본 항등식]{.kicker}
 
 <!--en:874ca09c-->
-상호정보량은 개별, 결합 및 조건부 엔트로피와 어떻게 연결될까요?
+상호정보량은 개별, 결합 및 조건부 엔트로피와 어떻게 연결될까?
 
 <!--en:8b315f4f-->
-- **비음수성과 독립성:** 깁스 부등식에 의해 $I(X; Y) = I(Y; X) \ge 0$ 이며 $I(X; Y) = 0 \iff P_{X,Y} = P_X \otimes P_Y$($X$ 와 $Y$ 가 독립)입니다.
+- **비음수성과 독립성**: 깁스 부등식에 의해 $I(X; Y) = I(Y; X) \ge 0$ 이며 $I(X; Y) = 0 \iff P_{X,Y} = P_X \otimes P_Y$($X$ 와 $Y$ 가 독립)이다.
 
 <!--en:4e8dc7c7-->
-- **세 가지 동치 엔트로피 분해:** $\log\frac{p(x,y)}{p(x)p(y)}$ 를 전개하면 다음을 얻습니다:
+- **세 가지 동치 엔트로피 분해**: $\log\frac{p(x,y)}{p(x)p(y)}$ 를 전개하면 다음을 얻는다:
   $$I(X; Y) = H(X) + H(Y) - H(X, Y)$$
   $$I(X; Y) = H(X) - H(X \mid Y) = H(Y) - H(Y \mid X)$$
 
 <!--en:78aafe80-->
-- **불확실성 감소:** 뒤집힌 비트에서 $X$ 를 관측하면 $Y$ 의 불확실성이 $0.693 - 0.325 = 0.368\text{ nats}$ 만큼 줄어듭니다.
+- **불확실성 감소**: 뒤집힌 비트에서 $X$ 를 관측하면 $Y$ 의 불확실성이 $0.693 - 0.325 = 0.368\text{ nats}$ 만큼 줄어든다.
 
 <!--en:d7544852-->
 ::: {.slide title="코드로 확인하는 이산 상호정보량"}
@@ -604,7 +604,7 @@ $X$ 와 $Y$ 가 독립이었다면 결합 분포는 주변 분포들의 곱 $P_X
 [KL 형태 대 엔트로피 감소량]{.kicker}
 
 <!--en:e344bb1e-->
-$2 \times 2$ 뒤집힌 비트 표 위에서 KL 발산 공식과 조건부 엔트로피 감소량 $H(Y) - H(Y \mid X)$ 를 모두 계산하면 $I(X; Y) = 0.3681\text{ nats}$ ($0.531\text{ bits}$)로 일치합니다:
+$2 \times 2$ 뒤집힌 비트 표 위에서 KL 발산 공식과 조건부 엔트로피 감소량 $H(Y) - H(Y \mid X)$ 를 모두 계산하면 $I(X; Y) = 0.3681\text{ nats}$ ($0.531\text{ bits}$)로 일치한다:
 
 <!--en:25395426-->
 ::: {.slide title="코드로 확인하는 이산 상호정보량 (계속)"}
@@ -613,7 +613,7 @@ $2 \times 2$ 뒤집힌 비트 표 위에서 KL 발산 공식과 조건부 엔트
 [KL 형태 대 엔트로피 감소량]{.kicker}
 
 <!--en:6c5248e1-->
-결합 확률표와 두 보조 함수를 준비한 뒤 주변 분포로부터 $H(Y \mid X)$ 를 구하면 $I(X; Y)$ 로 가는 두 경로가 정확히 일치합니다:
+결합 확률표와 두 보조 함수를 준비한 뒤 주변 분포로부터 $H(Y \mid X)$ 를 구하면 $I(X; Y)$ 로 가는 두 경로가 정확히 일치한다:
 
 <!--en:29ba9d06-->
 ::: {.slide title="이변량 가우스 쌍의 상호정보량"}
@@ -622,22 +622,22 @@ $2 \times 2$ 뒤집힌 비트 표 위에서 KL 발산 공식과 조건부 엔트
 [연속 공간의 정확한 닫힌 형태]{.kicker}
 
 <!--en:689b667d-->
-상관계수 $\rho \in (-1, 1)$ 인 이변량 가우스 쌍 $(X, Y)$ 에서 $X$ 에 조건을 걸면 $Y$ 의 분산이 $\sigma_Y^2$ 에서 $\sigma_Y^2(1 - \rho^2)$ 으로 줄어듭니다:
+상관계수 $\rho \in (-1, 1)$ 인 이변량 가우스 쌍 $(X, Y)$ 에서 $X$ 에 조건을 걸면 $Y$ 의 분산이 $\sigma_Y^2$ 에서 $\sigma_Y^2(1 - \rho^2)$ 으로 줄어든다:
 
 <!--en:57ef379b-->
-- **미설명 분산 법칙:** 오직 $1 - \rho^2$ 에만 의존합니다($\rho = 0$ 에서 $0$ 내트, $\rho = 0.9$ 에서 $0.830$ 내트, $\rho = 0.99$ 에서 $1.959$ 내트, $\rho \to \pm 1$ 에서 $\infty$).
+- **미설명 분산 법칙**: 오직 $1 - \rho^2$ 에만 의존한다($\rho = 0$ 에서 $0$ 내트, $\rho = 0.9$ 에서 $0.830$ 내트, $\rho = 0.99$ 에서 $1.959$ 내트, $\rho \to \pm 1$ 에서 $\infty$).
 
 <!--en:198eacca-->
-::: {.slide title="점별 상호정보량과 연어(Collocation)"}
+::: {.slide title="점별 상호정보량과 연어"}
 
 <!--en:bbafe2a7-->
 [국소 인력 대 척력]{.kicker}
 
 <!--en:1a59ea52-->
-$I(X; Y)$ 가 모든 결과 쌍에 대해 평균을 내는 반면 단일 쌍 $(x, y)$ 하나의 로그 비율은 **점별 상호정보량**입니다:
+$I(X; Y)$ 가 모든 결과 쌍에 대해 평균을 내는 반면 단일 쌍 $(x, y)$ 하나의 로그 비율은 **점별 상호정보량**이다:
 
 <!--en:3affe2db-->
-- 주변 빈도 곱 $p_X(x)p_Y(y)$ 로 나누어 주면 진짜 연어(*new york*, *machine learning*)와 단순히 두 단어가 모두 흔해서 같이 나오는 쌍(*the day*)이 깔끔히 분리됩니다:
+- 주변 빈도 곱 $p_X(x)p_Y(y)$ 로 나누어 주면 진짜 연어(*new york*, *machine learning*)와 단순히 두 단어가 모두 흔해서 같이 나오는 쌍(*the day*)이 깔끔히 분리된다:
 
 <!--en:7d465a73-->
 ::: {.slide title="잡음 섞인 포물선 위의 비선형 MI 평가"}
@@ -646,7 +646,7 @@ $I(X; Y)$ 가 모든 결과 쌍에 대해 평균을 내는 반면 단일 쌍 $(x
 [1차원 구적법 대 가우스 상한]{.kicker}
 
 <!--en:f5909264-->
-$X \sim \mathcal{N}(0, 1)$ 과 $Y = X^2 + 0.3\epsilon$ ($\rho = 0$)에서 $X = x$ 에 조건을 걸면 가산 가우스 잡음 $0.3\epsilon$ 만 남아 $h(Y \mid X) = \tfrac12\ln(2\pi e \cdot 0.09) = 0.215\text{ nats}$ 이고, $p_Y(y)$ 의 1차원 수치 구적법은 $h(Y) = 1.356\text{ nats}$ 와 $I(X; Y) = 1.141\text{ nats}$ 를 줍니다:
+$X \sim \mathcal{N}(0, 1)$ 과 $Y = X^2 + 0.3\epsilon$ ($\rho = 0$)에서 $X = x$ 에 조건을 걸면 가산 가우스 잡음 $0.3\epsilon$ 만 남아 $h(Y \mid X) = \tfrac12\ln(2\pi e \cdot 0.09) = 0.215\text{ nats}$ 이고, $p_Y(y)$ 의 1차원 수치 구적법은 $h(Y) = 1.356\text{ nats}$ 와 $I(X; Y) = 1.141\text{ nats}$ 를 준다:
 
 <!--en:dd051826-->
 ::: {.slide title="전단사 변환 아래에서의 재매개변수화 불변성"}
@@ -655,13 +655,13 @@ $X \sim \mathcal{N}(0, 1)$ 과 $Y = X^2 + 0.3\epsilon$ ($\rho = 0$)에서 $X = x
 [좌표 독립성]{.kicker}
 
 <!--en:c80c449c-->
-(단위에 따라 이동하는) 미분 엔트로피 $h(X)$ 나 (비선형 신축에 따라 변하는) 선형 상관계수 $\rho(X, Y)$ 와 달리 상호정보량은 변수들의 임의의 가역 변환에 대해 불변입니다:
+(단위에 따라 이동하는) 미분 엔트로피 $h(X)$ 나 (비선형 신축에 따라 변하는) 선형 상관계수 $\rho(X, Y)$ 와 달리 상호정보량은 변수들의 임의의 가역 변환에 대해 불변이다:
 
 <!--en:f3dc5902-->
-- **야코비 행렬식이 약분되는 이유:** 매끄러운 전단사 함수 $\tilde{x} = \phi(x)$, $\tilde{y} = \psi(y)$ 에서 결합 밀도는 $p_{\tilde{X},\tilde{Y}}(\tilde{x}, \tilde{y}) = p_{X,Y}(x, y)|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$ 로 바뀌고 주변 밀도 곱 $p_{\tilde{X}}(\tilde{x})p_{\tilde{Y}}(\tilde{y})$ 도 정확히 같은 두 야코비 인자를 얻어 비율 $\frac{p_{\tilde{X},\tilde{Y}}}{p_{\tilde{X}}p_{\tilde{Y}}}$ 안에서 서로 약분됩니다.
+- **야코비 행렬식이 약분되는 이유**: 매끄러운 전단사 함수 $\tilde{x} = \phi(x)$, $\tilde{y} = \psi(y)$ 에서 결합 밀도는 $p_{\tilde{X},\tilde{Y}}(\tilde{x}, \tilde{y}) = p_{X,Y}(x, y)|\det D\phi(x)|^{-1}|\det D\psi(y)|^{-1}$ 로 바뀌고 주변 밀도 곱 $p_{\tilde{X}}(\tilde{x})p_{\tilde{Y}}(\tilde{y})$ 도 정확히 같은 두 야코비 인자를 얻어 비율 $\frac{p_{\tilde{X},\tilde{Y}}}{p_{\tilde{X}}p_{\tilde{Y}}}$ 안에서 서로 약분된다.
 
 <!--en:94cb1038-->
-- **$\rho = 0.9$ 가우스 쌍 시연:** 삼차 전단사 변환 $X \mapsto X^3$ 을 적용해도 $I(X^3; Y) = I(X; Y) = 0.830\text{ nats}$ 는 전혀 변하지 않는 반면 선형 상관계수는 $\rho = 0.900$ 에서 $\frac{\mathbb{E}[X^3 Y]}{\sqrt{\textrm{Var}(X^3)\textrm{Var}(Y)}} = \frac{3\rho}{\sqrt{15}} = 0.697$ 로 떨어집니다.
+- **$\rho = 0.9$ 가우스 쌍 시연**: 삼차 전단사 변환 $X \mapsto X^3$ 을 적용해도 $I(X^3; Y) = I(X; Y) = 0.830\text{ nats}$ 는 전혀 변하지 않는 반면 선형 상관계수는 $\rho = 0.900$ 에서 $\frac{\mathbb{E}[X^3 Y]}{\sqrt{\textrm{Var}(X^3)\textrm{Var}(Y)}} = \frac{3\rho}{\sqrt{15}} = 0.697$ 로 떨어진다.
 
 <!--en:8b20a5b6-->
 ::: {.slide title="조건부 상호정보량과 연쇄 법칙"}
@@ -670,19 +670,19 @@ $X \sim \mathcal{N}(0, 1)$ 과 $Y = X^2 + 0.3\epsilon$ ($\rho = 0$)에서 $X = x
 [세 변수 분해]{.kicker}
 
 <!--en:606a4192-->
-제3의 변수 $Z$ 를 관측한 뒤 $X$ 와 $Y$ 는 얼마나 많은 정보를 공유할까요?
+제3의 변수 $Z$ 를 관측한 뒤 $X$ 와 $Y$ 는 얼마나 많은 정보를 공유할까?
 
 <!--en:a9802757-->
-- **조건부 상호정보량:**
+- **조건부 상호정보량**:
   $$I(X; Y \mid Z) = H(X \mid Z) - H(X \mid Y, Z) \ge 0$$
-  이는 $\mathbb{E}_z[D_{\textrm{KL}}(P_{X,Y\mid z} \| P_{X\mid z}\otimes P_{Y\mid z})]$ 와 같으며 $X \perp Y \mid Z$ 일 때 그리고 그때만 0이 됩니다.
+  이는 $\mathbb{E}_z[D_{\textrm{KL}}(P_{X,Y\mid z} \| P_{X\mid z}\otimes P_{Y\mid z})]$ 와 같으며 $X \perp Y \mid Z$ 일 때 그리고 그때만 0이 된다.
 
 <!--en:59e2e25b-->
-- **상호정보량의 연쇄 법칙:**
+- **상호정보량의 연쇄 법칙**:
   $$I(X; Y, Z) = I(X; Z) + I(X; Y \mid Z) = I(X; Y) + I(X; Z \mid Y)$$
 
 <!--en:9400d48e-->
-- **직렬 두 번 뒤집기 ($\delta_1 = 0.1, \delta_2 = 0.2 \implies \delta = 0.26$):** $I(X; Y, Z) = 0.368 = 0.120 + 0.248\text{ nats}$.
+- **직렬 두 번 뒤집기 ($\delta_1 = 0.1, \delta_2 = 0.2 \implies \delta = 0.26$)**: $I(X; Y, Z) = 0.368 = 0.120 + 0.248\text{ nats}$.
 
 <!--en:8f4cb2a6-->
 ::: {.slide title="데이터 처리 부등식(DPI)"}
@@ -691,19 +691,19 @@ $X \sim \mathcal{N}(0, 1)$ 과 $Y = X^2 + 0.3\epsilon$ ($\rho = 0$)에서 $X = x
 [순차 처리는 정보를 새로 만들지 못한다]{.kicker}
 
 <!--en:c11f3f68-->
-$Z$ 가 오직 $Y$ 를 통해서만 $(X, Y)$ 에 의존할 때($p(z \mid x, y) = p(z \mid y)$, 즉 $I(X; Z \mid Y) = 0$) 세 변수가 **마르코프 연쇄** $X \to Y \to Z$ 를 이룬다고 합니다.
+$Z$ 가 오직 $Y$ 를 통해서만 $(X, Y)$ 에 의존할 때($p(z \mid x, y) = p(z \mid y)$, 즉 $I(X; Z \mid Y) = 0$) 세 변수가 **마르코프 연쇄** $X \to Y \to Z$ 를 이룬다고 한다.
 
 <!--en:82a7d2dc-->
-**정리 (데이터 처리 부등식):** $X \to Y \to Z$ 가 마르코프 연쇄이면
+**정리 (데이터 처리 부등식)**: $X \to Y \to Z$ 가 마르코프 연쇄이면
 $$I(X; Z) \le I(X; Y)$$
-이며, 등호는 $I(X; Y \mid Z) = 0$(즉 $X \to Z \to Y$ 도 마르코프 연쇄)일 때 그리고 그때만 성립합니다.
+이며, 등호는 $I(X; Y \mid Z) = 0$(즉 $X \to Z \to Y$ 도 마르코프 연쇄)일 때 그리고 그때만 성립한다.
 
 <!--en:d7df146b-->
-- **연쇄 법칙으로부터의 두 줄 증명:** $I(X; Y, Z)$ 를 두 순서로 전개합니다:
+- **연쇄 법칙으로부터의 두 줄 증명**: $I(X; Y, Z)$ 를 두 순서로 전개한다:
   $$\begin{aligned} I(X; Z) + I(X; Y \mid Z) &= I(X; Y, Z) = I(X; Y) + \underbrace{I(X; Z \mid Y)}_{= 0 \text{ (Markov)}} \\ \implies I(X; Z) &= I(X; Y) - \underbrace{I(X; Y \mid Z)}_{\ge 0} \le I(X; Y) \quad \blacksquare \end{aligned}$$
 
 <!--en:53c747b4-->
-- **충분 통계량:** 등호 $I(X; T(Y)) = I(X; Y)$ 가 성립할 필요충분조건은 $T(Y)$ 가 $Y$ 에 담긴 $X$ 에 대한 모든 정보를 보존하는 것입니다($p(x \mid y) = p(x \mid T(y))$, 예: 동전 편향에 대한 총 앞면 횟수).
+- **충분 통계량**: 등호 $I(X; T(Y)) = I(X; Y)$ 가 성립할 필요충분조건은 $T(Y)$ 가 $Y$ 에 담긴 $X$ 에 대한 모든 정보를 보존하는 것이다($p(x \mid y) = p(x \mid T(y))$, 예: 동전 편향에 대한 총 앞면 횟수).
 
 <!--en:1c9ffe2f-->
 ::: {.slide title="조건화는 처리가 아니다: XOR 시너지"}
@@ -712,7 +712,7 @@ $$I(X; Z) \le I(X; Y)$$
 [조건화가 MI를 키우는 경우]{.kicker}
 
 <!--en:8905644d-->
-부등식 $I(X; Y \mid Z) \le I(X; Y)$ 는 마르코프 연쇄 $X \to Y \to Z$ 안에서는 성립하지만 *일반적으로는* 성립하지 않습니다. $X, Y$ 가 독립 공정 비트이고 $Z = X \oplus Y$ 이면 $Z$ 를 관측하는 순간 공유 정보량이 $0$ 에서 $\ln 2 = 0.693\text{ nats}$ 로 뜁니다:
+부등식 $I(X; Y \mid Z) \le I(X; Y)$ 는 마르코프 연쇄 $X \to Y \to Z$ 안에서는 성립하지만 *일반적으로는* 성립하지 않는다. $X, Y$ 가 독립 공정 비트이고 $Z = X \oplus Y$ 이면 $Z$ 를 관측하는 순간 공유 정보량이 $0$ 에서 $\ln 2 = 0.693\text{ nats}$ 로 뛴다:
 
 <!--en:fefa4e5b-->
 ::: {.slide title="심층 신경망 층이 하는 일: 가용 정보량"}
@@ -721,10 +721,10 @@ $$I(X; Z) \le I(X; Y)$$
 [딥러닝에서의 DPI 해석]{.kicker}
 
 <!--en:cc3a9c8e-->
-순전파 신경망 $Y \to X \to Z_1 \to Z_2 \to \cdots$ 을 따라 데이터 처리 부등식은 다음을 보장합니다:
+순전파 신경망 $Y \to X \to Z_1 \to Z_2 \to \cdots$ 을 따라 데이터 처리 부등식은 다음을 보장한다:
 
 <!--en:7c81ec36-->
-- **깊이가 도움이 되는 이유:** 은닉층은 새로운 섀넌 정보를 만들어 낼 수 없지만, 제한된 선형 판독기 $\mathcal{V}$ 가 $\ln 2$ 내트 전부를 읽어 낼 수 있도록 동심원 다양체를 풀어 줍니다(예: $Z_1 = \|X\|_2^2 \in \{1, 4\}$, **가용 정보량**).
+- **깊이가 도움이 되는 이유**: 은닉층은 새로운 섀넌 정보를 만들어 낼 수 없지만, 제한된 선형 판독기 $\mathcal{V}$ 가 $\ln 2$ 내트 전부를 읽어 낼 수 있도록 동심원 다양체를 풀어 준다(예: $Z_1 = \|X\|_2^2 \in \{1, 4\}$, **가용 정보량**).
 
 <!--en:40185af0-->
 ::: {.slide title="Fano 부등식: 예측에는 정보가 필요하다"}
@@ -733,14 +733,14 @@ $$I(X; Z) \le I(X; Y)$$
 [분류 오류율의 하한]{.kicker}
 
 <!--en:a3abf1c7-->
-*임의의* 분류기 $\hat{Y} = g(X) \in \{1, \ldots, k\}$ 가 오류 확률 $P_e = \Pr(\hat{Y} \neq Y)$ 를 달성하려면 입력 $X$ 가 $k$-클래스 레이블 $Y$ 에 대해 얼마만큼의 상호정보량 $I(X; Y)$ 를 품어야 할까요?
+*임의의* 분류기 $\hat{Y} = g(X) \in \{1, \ldots, k\}$ 가 오류 확률 $P_e = \Pr(\hat{Y} \neq Y)$ 를 달성하려면 입력 $X$ 가 $k$-클래스 레이블 $Y$ 에 대해 얼마만큼의 상호정보량 $I(X; Y)$ 를 품어야 할까?
 
 <!--en:d5cf21ad-->
-**정리 (Fano 부등식):** 임의의 $k$-클래스 타깃 $Y$ 와 오류율 $P_e = \Pr(\hat{Y} \neq Y)$ 인 추정량 $\hat{Y} = g(X) \in \{1, \ldots, k\}$ 에 대해,
+**정리(Fano 부등식)**: 임의의 $k$-클래스 타깃 $Y$ 와 오류율 $P_e = \Pr(\hat{Y} \neq Y)$ 인 추정량 $\hat{Y} = g(X) \in \{1, \ldots, k\}$ 에 대해,
 $$H_b(P_e) + P_e \log(k - 1) \ge H(Y \mid X) = H(Y) - I(X; Y)$$
 
 <!--en:f6fe6a32-->
-- **부호화 직관 ($\hat{Y}$ 수리하기):** $\hat{Y}$ 로부터 $Y$ 를 복원하려면 $\hat{Y}$ 의 오답 여부를 알리는 $H_b(P_e)$ 내트와 틀렸을 때마다(확률 $P_e$) 나머지 $k-1$ 개 클래스 중 정답을 지목하는 최대 $\log(k-1)$ 내트를 보내면 됩니다.
+- **부호화 직관 ($\hat{Y}$ 수리하기)**: $\hat{Y}$ 로부터 $Y$ 를 복원하려면 $\hat{Y}$ 의 오답 여부를 알리는 $H_b(P_e)$ 내트와 틀렸을 때마다(확률 $P_e$) 나머지 $k-1$ 개 클래스 중 정답을 지목하는 최대 $\log(k-1)$ 내트를 보내면 된다.
 
 <!--en:8942ac01-->
 ::: {.slide title="Fano 부등식의 3단계 증명"}
@@ -749,18 +749,18 @@ $$H_b(P_e) + P_e \log(k - 1) \ge H(Y \mid X) = H(Y) - I(X; Y)$$
 [오류 지시 변수와 연쇄 법칙]{.kicker}
 
 <!--en:a5cd4e08-->
-이진 오류 지시 변수를 $W = \mathbf{1}\{\hat{Y} \neq Y\} \in \{0, 1\}$ ($P(W = 1) = P_e$)이라 두고 조건부 엔트로피 $H(W, Y \mid \hat{Y})$ 를 두 순서로 전개합니다:
+이진 오류 지시 변수를 $W = \mathbf{1}\{\hat{Y} \neq Y\} \in \{0, 1\}$ ($P(W = 1) = P_e$)이라 두고 조건부 엔트로피 $H(W, Y \mid \hat{Y})$ 를 두 순서로 전개한다:
 
 <!--en:72f63103-->
-- **1단계 ($W$ 는 $Y$ 와 $\hat{Y}$ 의 결정론적 함수):**
+- **1단계 ($W$ 는 $Y$ 와 $\hat{Y}$ 의 결정론적 함수)**:
   $$H(W, Y \mid \hat{Y}) = H(Y \mid \hat{Y}) + \underbrace{H(W \mid Y, \hat{Y})}_{= 0} = H(Y \mid \hat{Y})$$
 
 <!--en:f3a8d82e-->
-- **2단계 ($W$ 를 먼저 두고 두 항의 상한 잡기):**
+- **2단계 ($W$ 를 먼저 두고 두 항의 상한 잡기)**:
   $$H(W, Y \mid \hat{Y}) = \underbrace{H(W \mid \hat{Y})}_{\le H(W) = H_b(P_e)} + \underbrace{H(Y \mid W, \hat{Y})}_{= (1-P_e)\cdot 0 + P_e H(Y \mid W=1, \hat{Y}) \le P_e \log(k-1)}$$
 
 <!--en:1d01ebcc-->
-- **3단계 ($Y \to X \to \hat{Y}$ 에 데이터 처리 적용):** $I(Y; \hat{Y}) \le I(Y; X)$ 이므로 $H(Y \mid X) \le H(Y \mid \hat{Y}) \le H_b(P_e) + P_e \log(k - 1)$ 입니다. $\blacksquare$
+- **3단계 ($Y \to X \to \hat{Y}$ 에 데이터 처리 적용)**: $I(Y; \hat{Y}) \le I(Y; X)$ 이므로 $H(Y \mid X) \le H(Y \mid \hat{Y}) \le H_b(P_e) + P_e \log(k - 1)$ 이다. $\blacksquare$
 
 <!--en:1adb090d-->
 ::: {.slide title="테스트 손실 보증서: I(X; Y) ≥ H(Y) − L"}
@@ -769,7 +769,7 @@ $$H_b(P_e) + P_e \log(k - 1) \ge H(Y \mid X) = H(Y) - I(X; Y)$$
 [Barber–Agakov 변분 보증서]{.kicker}
 
 <!--en:9a1ac2c9-->
-Fano 부등식이 이산 오류율 $P_e$ 를 쓰는 반면, 평가용 교차 엔트로피 손실 $L = \mathbb{E}_{(x,y) \sim P_{X,Y}}[-\log q(y \mid x)]$ 를 갖는 임의의 확률적 예측기 $q(y \mid x)$ 는 $I(X; Y)$ 의 하한을 직접 보증합니다:
+Fano 부등식이 이산 오류율 $P_e$ 를 쓰는 반면, 평가용 교차 엔트로피 손실 $L = \mathbb{E}_{(x,y) \sim P_{X,Y}}[-\log q(y \mid x)]$ 를 갖는 임의의 확률적 예측기 $q(y \mid x)$ 는 $I(X; Y)$ 의 하한을 직접 보증한다:
 
 <!--en:2e08dc2e-->
 ::: {.slide title="섀넌의 두 곡선: 채널 용량과 율–왜곡"}
@@ -778,13 +778,13 @@ Fano 부등식이 이산 오류율 $P_e$ 를 쓰는 반면, 평가용 교차 엔
 [상호정보량의 극값 문제]{.kicker}
 
 <!--en:3200c44b-->
-통신과 손실 압축에 관한 섀넌의 두 근본 작동 한계는 상호정보량에 대한 쌍대 극값 문제입니다:
+통신과 손실 압축에 관한 섀넌의 두 근본 작동 한계는 상호정보량에 대한 쌍대 극값 문제이다:
 
 <!--en:dbde9b07-->
-- **채널 용량 (왼쪽):** 잡음 채널 $p(y \mid x)$ 를 고정하고 송신자의 입력 분포에 대해 *최대화*합니다: $C = \max_{p(x)} I(X; Y)$.
+- **채널 용량 (왼쪽)**: 잡음 채널 $p(y \mid x)$ 를 고정하고 송신자의 입력 분포에 대해 *최대화*한다: $C = \max_{p(x)} I(X; Y)$.
 
 <!--en:6371804c-->
-- **율–왜곡 (오른쪽):** 정보원 $p(x)$ 를 고정하고 왜곡 예산 $D$ 아래 손실 인코더 $p(\hat{x} \mid x)$ 에 대해 *최소화*합니다: $R(D) = \inf_{p(\hat{x} \mid x): \mathbb{E}[d(X, \hat{X})] \le D} I(X; \hat{X})$.
+- **율–왜곡 (오른쪽)**: 정보원 $p(x)$ 를 고정하고 왜곡 예산 $D$ 아래 손실 인코더 $p(\hat{x} \mid x)$ 에 대해 *최소화*한다: $R(D) = \inf_{p(\hat{x} \mid x): \mathbb{E}[d(X, \hat{X})] \le D} I(X; \hat{X})$.
 
 <!--en:59c37705-->
 ::: {.slide title="이진 대칭 채널의 용량"}
@@ -793,7 +793,7 @@ Fano 부등식이 이산 오류율 $P_e$ 를 쓰는 반면, 평가용 교차 엔
 [입력 분포에 대한 최대화]{.kicker}
 
 <!--en:4417ed13-->
-전송된 각 비트를 확률 $\delta \in [0, 1]$ 로 독립 반전시키는 이진 대칭 채널에서는 $p(y \mid x)$ 의 모든 행이 엔트로피 $H_b(\delta)$ 를 가지므로, $Y$(따라서 $X$)가 균등 분포($\tfrac12, \tfrac12$)일 때 $I(X; Y) = H(Y) - H_b(\delta)$ 가 최대화됩니다:
+전송된 각 비트를 확률 $\delta \in [0, 1]$ 로 독립 반전시키는 이진 대칭 채널에서는 $p(y \mid x)$ 의 모든 행이 엔트로피 $H_b(\delta)$ 를 가지므로, $Y$(따라서 $X$)가 균등 분포($\tfrac12, \tfrac12$)일 때 $I(X; Y) = H(Y) - H_b(\delta)$ 가 최대화된다:
 
 <!--en:3e0b5023-->
 ::: {.slide title="가우스 율–왜곡: 1비트가 RMS 오차를 절반으로 줄인다"}
@@ -802,14 +802,14 @@ Fano 부등식이 이산 오류율 $P_e$ 를 쓰는 반면, 평가용 교차 엔
 [손실 인코더에 대한 최소화]{.kicker}
 
 <!--en:8a735c16-->
-제곱 오차 왜곡 $\mathbb{E}[(X - \hat{X})^2] \le D < \sigma_X^2$ 아래 가우스 정보원 $X \sim \mathcal{N}(0, \sigma_X^2)$ 의 율–왜곡 함수는 다음과 같습니다:
+제곱 오차 왜곡 $\mathbb{E}[(X - \hat{X})^2] \le D < \sigma_X^2$ 아래 가우스 정보원 $X \sim \mathcal{N}(0, \sigma_X^2)$ 의 율–왜곡 함수는 다음과 같다:
 
 <!--en:a6b4c083-->
-- **하한 증명:**
+- **하한 증명**:
   $$\begin{aligned} I(X; \hat{X}) &= h(X) - h(X - \hat{X} \mid \hat{X}) \ge h(X) - h(X - \hat{X}) \\ &\ge \tfrac12\log(2\pi e\sigma_X^2) - \tfrac12\log(2\pi e D) = \tfrac12\log(\sigma_X^2/D). \end{aligned}$$
 
 <!--en:dacee9a1-->
-- **가산 가우스 채널로 하한 달성:** $Z = X + \sigma\epsilon$ 으로 부호화하고 사후 평균 $\hat{X} = \mathbb{E}[X \mid Z] = \frac{\sigma_X^2}{\sigma_X^2 + \sigma^2}Z$ 로 복원합니다:
+- **가산 가우스 채널로 하한 달성**: $Z = X + \sigma\epsilon$ 으로 부호화하고 사후 평균 $\hat{X} = \mathbb{E}[X \mid Z] = \frac{\sigma_X^2}{\sigma_X^2 + \sigma^2}Z$ 로 복원한다:
 
 <!--en:25032209-->
 ::: {.slide title="율–왜곡으로서의 정보 병목"}
@@ -818,10 +818,10 @@ Fano 부등식이 이산 오류율 $P_e$ 를 쓰는 반면, 평가용 교차 엔
 [과제 관련 표현 학습]{.kicker}
 
 <!--en:775cbdfe-->
-$Y \to X \to Z$ 를 따라 **정보 병목**(Tishby et al., 1999)은 압축률과 보존된 레이블 정보량을 맞바꿉니다:
+$Y \to X \to Z$ 를 따라 **정보 병목**(Tishby et al., 1999)은 압축률과 보존된 레이블 정보량을 맞바꾼다:
 
 <!--en:fe9e26ce-->
-- **율–왜곡 항등식:** $I(Y; Z) = I(X; Y) - \mathbb{E}[D_{\textrm{KL}}(p(y \mid x) \| p(y \mid z))]$ 이며, $\beta \le 1$ 이면 인코더는 언제나 붕괴합니다($I(X; Z) = 0$).
+- **율–왜곡 항등식**: $I(Y; Z) = I(X; Y) - \mathbb{E}[D_{\textrm{KL}}(p(y \mid x) \| p(y \mid z))]$ 이며, $\beta \le 1$ 이면 인코더는 언제나 붕괴한다($I(X; Z) = 0$).
 
 <!--en:18d47a00-->
 ::: {.slide title="가우스 정보 병목의 닫힌 형태 해"}
@@ -830,17 +830,17 @@ $Y \to X \to Z$ 를 따라 **정보 병목**(Tishby et al., 1999)은 압축률�
 [오목 경계선과 상전이]{.kicker}
 
 <!--en:58bd9e8f-->
-상관계수 $\rho = 0.9$ ($I(X; Y) = 0.830\text{ nats}$)인 이변량 가우스 쌍 $(X, Y)$ 와 가산 인코더 $Z = X + \sigma\epsilon$ 에서 전송률을 $u = I(X; Z) = \tfrac12\log(1 + \sigma^{-2})$ 라 쓰면 정확한 최적 경계선을 얻습니다:
+상관계수 $\rho = 0.9$ ($I(X; Y) = 0.830\text{ nats}$)인 이변량 가우스 쌍 $(X, Y)$ 와 가산 인코더 $Z = X + \sigma\epsilon$ 에서 전송률을 $u = I(X; Z) = \tfrac12\log(1 + \sigma^{-2})$ 라 쓰면 정확한 최적 경계선을 얻는다:
 
 <!--en:d5cf71e6-->
-- **오목 정보 평면 곡선:**
+- **오목 정보 평면 곡선**:
   $$I(Y; Z) = -\frac{1}{2}\log\Big(1 - \rho^2\big(1 - e^{-2u}\big)\Big)$$
 
 <!--en:eaafdacf-->
-- **$\beta_c = 1/\rho^2$ 에서의 상전이:** 경계선은 원점 $(0, 0)$ 을 기울기 $\frac{dI(Y;Z)}{du}\big|_{u=0} = \rho^2 = 0.81$ 로 떠나며, 모든 $\beta \le 1/\rho^2 \approx 1.235$ 에서 최적 인코더는 **붕괴**합니다($u^* = 0$).
+- **$\beta_c = 1/\rho^2$ 에서의 상전이**: 경계선은 원점 $(0, 0)$ 을 기울기 $\frac{dI(Y;Z)}{du}\big|_{u=0} = \rho^2 = 0.81$ 로 떠나며, 모든 $\beta \le 1/\rho^2 \approx 1.235$ 에서 최적 인코더는 **붕괴**합니다($u^* = 0$).
 
 <!--en:da41a32d-->
-- **$\beta > 1/\rho^2$ 에서의 작동점:**
+- **$\beta > 1/\rho^2$ 에서의 작동점**:
   $$u^* = \frac{1}{2}\log\frac{\rho^2(\beta - 1)}{1 - \rho^2}$$
 
 <!--en:a5abeba0-->
@@ -850,10 +850,10 @@ $Y \to X \to Z$ 를 따라 **정보 병목**(Tishby et al., 1999)은 압축률�
 [격자 탐색과 변분 오토인코더]{.kicker}
 
 <!--en:3a09721b-->
-$4{,}001$ 개 잡음 스케일 $\sigma$ 에 대한 격자 탐색으로 $\beta = 1.20$ 에서의 붕괴와 $\beta = 1.25$ 에서의 활성화를 확인합니다:
+$4{,}001$ 개 잡음 스케일 $\sigma$ 에 대한 격자 탐색으로 $\beta = 1.20$ 에서의 붕괴와 $\beta = 1.25$ 에서의 활성화를 확인한다:
 
 <!--en:a03ce4b3-->
-- **변분 정보 병목(VIB)과 VAE:** $p(z)$ 를 모를 때 사전 분포 $r(z) = \mathcal{N}(0, I)$ 로 대체하면 $\mathbb{E}_x[D_{\textrm{KL}}(p(z \mid x) \| r(z))] = I(X; Z) + D_{\textrm{KL}}(p(z) \| r(z)) \ge I(X; Z)$ 로 전송률 상한이 잡히며, 이는 변분 오토인코더의 KL 정칙화 항과 정확히 일치합니다.
+- **변분 정보 병목(VIB)과 VAE**: $p(z)$ 를 모를 때 사전 분포 $r(z) = \mathcal{N}(0, I)$ 로 대체하면 $\mathbb{E}_x[D_{\textrm{KL}}(p(z \mid x) \| r(z))] = I(X; Z) + D_{\textrm{KL}}(p(z) \| r(z)) \ge I(X; Z)$ 로 전송률 상한이 잡히며, 이는 변분 오토인코더의 KL 정칙화 항과 정확히 일치한다.
 
 <!--en:ec8af6e0-->
 ::: {.slide title="개념 점검: 직렬 채널, 채널 용량 및 정보 병목"}
@@ -862,16 +862,16 @@ $4{,}001$ 개 잡음 스케일 $\sigma$ 에 대한 격자 탐색으로 $\beta = 
 [이해도 점검]{.kicker}
 
 <!--en:e140a4fa-->
-다음 세 문제를 풀어 보십시오:
+다음 세 문제를 풀어 보자:
 
 <!--en:90ca82e6-->
-1. **직렬 두 잡음 통신선:** 공정 비트 $X$ 가 $\delta_1 = 0.1$ 인 반전 채널을 통과해 $Y$ 가 되고, $Y$ 가 독립적인 $\delta_2 = 0.2$ 반전 채널을 통과해 $Z$ 가 됩니다. $I(X; Y)$, $I(X; Z)$, $I(X; Z \mid Y)$, $I(X; Y \mid Z)$ 는 각각 얼마입니까?
+1. **직렬 두 잡음 통신선**: 공정 비트 $X$ 가 $\delta_1 = 0.1$ 인 반전 채널을 통과해 $Y$ 가 되고, $Y$ 가 독립적인 $\delta_2 = 0.2$ 반전 채널을 통과해 $Z$ 가 된다. $I(X; Y)$, $I(X; Z)$, $I(X; Z \mid Y)$, $I(X; Y \mid Z)$ 는 각각 얼마인가?
 
 <!--en:10a664c4-->
-2. **이진 대칭 채널 용량:** 반전 확률 $\delta = 1.0$ 인 BSC가 왜 무잡음 채널($\delta = 0$)과 똑같은 용량($\ln 2\text{ nats}$)을 갖는 반면 $\delta = 0.5$ 일 때는 용량이 $0$ 이 됩니까?
+2. **이진 대칭 채널 용량**: 반전 확률 $\delta = 1.0$ 인 BSC가 왜 무잡음 채널($\delta = 0$)과 똑같은 용량($\ln 2\text{ nats}$)을 갖는 반면 $\delta = 0.5$ 일 때는 용량이 $0$ 이 되는가?
 
 <!--en:82db2a1b-->
-3. **가우스 병목 작동점:** $\rho = 0.9$ ($\rho^2 = 0.81$) 가우스 쌍에서 트레이드오프 승수 $\beta = 2$ 일 때의 최적 전송률 $u^* = I(X; Z)^*$ 와 보존된 레이블 정보량 $I(Y; Z)^*$ 를 구하십시오.
+3. **가우스 병목 작동점**: $\rho = 0.9$ ($\rho^2 = 0.81$) 가우스 쌍에서 트레이드오프 승수 $\beta = 2$ 일 때의 최적 전송률 $u^* = I(X; Z)^*$ 와 보존된 레이블 정보량 $I(Y; Z)^*$ 를 구하라.
 
 <!--en:29b5f4fc-->
 ::: {.slide title="개념 점검: 직렬 채널, 채널 용량 및 정보 병목 (계속)"}
@@ -880,16 +880,16 @@ $4{,}001$ 개 잡음 스케일 $\sigma$ 에 대한 격자 탐색으로 $\beta = 
 [이해도 점검]{.kicker}
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:61ccedf4-->
-1. **직렬 반전:** $I(X; Y) = \ln 2 - H_b(0.1) = 0.368\text{ nats}$ 입니다. 합성 반전 확률은 $0.1(0.8) + 0.9(0.2) = 0.26$ 이므로 $I(X; Z) = \ln 2 - H_b(0.26) = 0.120\text{ nats}$ 입니다. 마르코프 연쇄 $X \to Y \to Z$ 에 의해 $I(X; Z \mid Y) = 0$ 이고, 연쇄 법칙은 $I(X; Y \mid Z) = 0.368 - 0.120 = 0.248\text{ nats}$ 를 줍니다.
+1. **직렬 반전**: $I(X; Y) = \ln 2 - H_b(0.1) = 0.368\text{ nats}$ 이다. 합성 반전 확률은 $0.1(0.8) + 0.9(0.2) = 0.26$ 이므로 $I(X; Z) = \ln 2 - H_b(0.26) = 0.120\text{ nats}$ 이다. 마르코프 연쇄 $X \to Y \to Z$ 에 의해 $I(X; Z \mid Y) = 0$ 이고, 연쇄 법칙은 $I(X; Y \mid Z) = 0.368 - 0.120 = 0.248\text{ nats}$ 를 준다.
 
 <!--en:1c996b23-->
-2. **BSC 용량:** $C(\delta) = \ln 2 - H_b(\delta)$ 입니다. $\delta = 1$ 에서는 모든 비트가 결정론적으로 반전되므로($H_b(1) = 0$) 수신자가 다시 뒤집기만 하면 되고, $\delta = 0.5$ 에서는 출력이 입력과 독립인 공정 동전이 됩니다($H_b(0.5) = \ln 2 \implies C = 0$).
+2. **BSC 용량**: $C(\delta) = \ln 2 - H_b(\delta)$ 이다. $\delta = 1$ 에서는 모든 비트가 결정론적으로 반전되므로($H_b(1) = 0$) 수신자가 다시 뒤집기만 하면 되고, $\delta = 0.5$ 에서는 출력이 입력과 독립인 공정 동전이 된다($H_b(0.5) = \ln 2 \implies C = 0$).
 
 <!--en:7fa4c5a5-->
-3. **$\beta = 2$ 에서의 가우스 IB:** $\beta = 2 > 1/0.81 = 1.235$ 이므로 $u^* = \tfrac12\ln\frac{0.81(1)}{0.19} = 0.725\text{ nats}$ 이고 $I(Y; Z)^* = \tfrac12\ln\frac{1}{2(0.19)} = 0.484\text{ nats}$ 입니다.
+3. **$\beta = 2$ 에서의 가우스 IB**: $\beta = 2 > 1/0.81 = 1.235$ 이므로 $u^* = \tfrac12\ln\frac{0.81(1)}{0.19} = 0.725\text{ nats}$ 이고 $I(Y; Z)^* = \tfrac12\ln\frac{1}{2(0.19)} = 0.484\text{ nats}$ 이다.
 
 <!--en:58236a55-->
 ::: {.slide title="요약: 상호정보량과 정보 병목"}
@@ -910,7 +910,7 @@ $4{,}001$ 개 잡음 스케일 $\sigma$ 에 대한 격자 탐색으로 $\beta = 
 | **점별 MI (PMI)** | $\textrm{pmi}(x, y) = \log\frac{p(x,y)}{p(x)p(y)}$ | $\mathbb{E}_{P_{X,Y}}[\textrm{pmi}] = I(X; Y)$; $\mathbb{E}_{P_X\otimes P_Y}[e^{\textrm{pmi}}] = 1$ | NLP 연어 순위화; Word2Vec 및 InfoNCE 최적 크리틱 |
 
 <!--en:ee010d62-->
-| **데이터 처리 (DPI)** | $X \to Y \to Z \implies I(X; Z) \le I(X; Y)$ | 간극은 $I(X; Y \mid Z) \ge 0$ (충분 통계량일 때 0) | 층은 레이블 정보를 새로 만들지 않고 선형 판독 가능하게 재배열 |
+| **데이터 처리 부등식(DPI)** | $X \to Y \to Z \implies I(X; Z) \le I(X; Y)$ | 간극은 $I(X; Y \mid Z) \ge 0$ (충분 통계량일 때 0) | 층은 레이블 정보를 새로 만들지 않고 선형 판독 가능하게 재배열 |
 
 <!--en:25ba3240-->
 | **Fano와 손실 보증서** | $H_b(P_e) + P_e\log(k-1) \ge H(Y \mid X)$; $I \ge H(Y) - L$ | 임의의 분류기 $\hat{Y} = g(X)$ 또는 모델 $q(y \mid x)$ 에 성립 | 테스트 정확도나 NLL로부터 최소 입력 정보량 보증 |

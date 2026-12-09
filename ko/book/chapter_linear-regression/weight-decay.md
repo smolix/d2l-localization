@@ -50,13 +50,13 @@
 페널티 $\frac{\lambda}{2}\|\mathbf{w}\|_2^2$ 은 미니배치 SGD 갱신 규칙을 어떻게 바꾸어 놓을까요? $\nabla_{\mathbf{w}}\left(\frac{\lambda}{2}\|\mathbf{w}\|_2^2\right) = \lambda \mathbf{w}$ 이므로 페널티가 포함된 그레이디언트 스텝은 다음과 같습니다.
 
 <!--en:64f716a8-->
-우변의 첫째 항을 살펴봅시다. **평소처럼 데이터 기반 그레이디언트 스텝 $-\eta\,\partial L / \partial \mathbf{w}$ 를 밟기에 앞서 가중치 벡터에 $(1 - \eta\lambda) < 1$ 을 곱하여 매 갱신마다 0 쪽으로 조금씩 수축(“감쇠”)시킵니다.** 바로 이 곱셈 수축 인자 $(1 - \eta\lambda)$ 때문에 딥러닝 실무자들은 $\ell_2$ 정칙화를 *가중치 감쇠*(weight decay)라 부릅니다. (기본 SGD에서는 손실에 $\frac{\lambda}{2}\|\mathbf{w}\|_2^2$ 을 더하는 것과 가중치를 $(1 - \eta\lambda)$ 배로 감쇠시키는 것이 대수적으로 완전히 동일하지만, :numref:`chap_optimization` 의 Adam 같은 적응형 옵티마이저에서는 곱셈 가중치 감쇠를 분리해 낸 *AdamW*가 중요한 차이를 만듭니다.)
+우변의 첫째 항을 살펴봅시다. **평소처럼 데이터 기반 그레이디언트 스텝 $-\eta\,\partial L / \partial \mathbf{w}$ 를 밟기에 앞서 가중치 벡터에 $(1 - \eta\lambda) < 1$ 을 곱하여 매 갱신마다 0 쪽으로 조금씩 수축(“감쇠”)시킵니다.** 바로 이 곱셈 수축 인자 $(1 - \eta\lambda)$ 때문에 딥러닝 실무자들은 $\ell_2$ 정칙화를 *가중치 감쇠*라 부릅니다. (기본 SGD에서는 손실에 $\frac{\lambda}{2}\|\mathbf{w}\|_2^2$ 을 더하는 것과 가중치를 $(1 - \eta\lambda)$ 배로 감쇠시키는 것이 대수적으로 완전히 동일하지만, :numref:`chap_optimization` 의 Adam 같은 적응형 옵티마이저에서는 곱셈 가중치 감쇠를 분리해 낸 *AdamW*가 중요한 차이를 만듭니다.)
 
 <!--en:1d00da26-->
 ### $\ell_1$ 페널티와 희소성
 
 <!--en:3cd5388f-->
-제곱 $\ell_2$ 노름 $\|\mathbf{w}\|_2^2 = \sum_j w_j^2$ 대신 $\ell_1$ 노름 $\|\mathbf{w}\|_1 = \sum_j |w_j|$ 을 쓰면 어떻게 될까요(통계학에서는 이를 *Lasso* :cite:`Tibshirani.1996` 라 부릅니다)? 두 제약 집합의 기하학적 모양을 비교해 보면(:numref:`fig_ridge_geometry` 참조) 뚜렷한 차이가 드러납니다. $\|\mathbf{w}\|_2^2 \leq r^2$ 제약 아래에서 데이터 손실 $L(\mathbf{w})$ 를 최소화하는 문제는 매끄럽고 둥근 원판($\mathbb{R}^d$ 에서는 구) 내부를 탐색하며, 타원형 손실 등고선은 거의 항상 *모든* 좌표 $w_j$ 가 작지만 0은 아닌 경계점에서 원판과 접합니다. 반면 $\|\mathbf{w}\|_1 \leq r$ 제약 아래에서 $L(\mathbf{w})$ 를 최소화하는 문제는 꼭짓점들이 좌표축 바로 위에 놓인 뾰족한 마름모(교차 다면체) 내부를 탐색합니다. 타원형 손실 등고선은 흔히 이 뾰족한 꼭짓점 중 하나와 먼저 부딪히며, 그 결과 많은 좌표 $w_j$ 를 *정확히 0*으로 만들어 자동 특성 선택(*희소성*(sparsity))을 수행합니다.
+제곱 $\ell_2$ 노름 $\|\mathbf{w}\|_2^2 = \sum_j w_j^2$ 대신 $\ell_1$ 노름 $\|\mathbf{w}\|_1 = \sum_j |w_j|$ 을 쓰면 어떻게 될까요(통계학에서는 이를 *Lasso* :cite:`Tibshirani.1996` 라 부릅니다)? 두 제약 집합의 기하학적 모양을 비교해 보면(:numref:`fig_ridge_geometry` 참조) 뚜렷한 차이가 드러납니다. $\|\mathbf{w}\|_2^2 \leq r^2$ 제약 아래에서 데이터 손실 $L(\mathbf{w})$ 를 최소화하는 문제는 매끄럽고 둥근 원판($\mathbb{R}^d$ 에서는 구) 내부를 탐색하며, 타원형 손실 등고선은 거의 항상 *모든* 좌표 $w_j$ 가 작지만 0은 아닌 경계점에서 원판과 접합니다. 반면 $\|\mathbf{w}\|_1 \leq r$ 제약 아래에서 $L(\mathbf{w})$ 를 최소화하는 문제는 꼭짓점들이 좌표축 바로 위에 놓인 뾰족한 마름모(교차 다면체) 내부를 탐색합니다. 타원형 손실 등고선은 흔히 이 뾰족한 꼭짓점 중 하나와 먼저 부딪히며, 그 결과 많은 좌표 $w_j$ 를 *정확히 0*으로 만들어 자동 특성 선택을 수행하여 *희소성*(sparsity)을 이끌어 냅니다.
 
 <!--en:62e1b98b-->
 ![$\ell_2$ 리지 회귀(왼쪽)와 $\ell_1$ Lasso 회귀(오른쪽)의 제약 기하학. 정칙화 없는 최소점 $\hat{\mathbf{w}}$ 에서 퍼져 나오는 데이터 손실 $L(\mathbf{w})$ 의 타원형 등고선은 매끄러운 $\ell_2$ 원과는 보통 축에서 떨어진 곳에서 접해 두 가중치를 모두 0이 아닌 값으로 유지하는 반면, $\ell_1$ 마름모와는 축 바로 위의 뾰족한 꼭짓점에서 자주 만나 $w_2 = 0$ 으로 만듭니다.](../img/mdl-linreg-ridge-geometry.svg)
@@ -68,7 +68,7 @@
 :numref:`subsec_normal_distribution_and_squared_loss` 에서 가우스 관측 잡음 아래의 최대 가능도가 제곱 데이터 손실을 유도했듯이, 베이지안 통계학은 가중치 감쇠에도 그만큼 깔끔한 확률적 해석을 부여합니다. 데이터를 관측하기 전에 가중치들에 평균이 0인 등방적 가우스 *사전 분포*(prior distribution), 즉 독립적인 $w_j \sim \mathcal{N}(0, \tau^2)$ 을 부여하여 $p(\mathbf{w}) \propto \exp(-\|\mathbf{w}\|_2^2 / (2\tau^2))$ 라 두고, 레이블은 $y \mid \mathbf{x}, \mathbf{w}, b \sim \mathcal{N}(\mathbf{w}^\top\mathbf{x} + b, \sigma^2)$ 을 따른다고 가정합시다.
 
 <!--en:8a07b62f-->
-베이즈 정리에 의해 *사후 밀도*(posterior density) $p(\mathbf{w} \mid \mathbf{X}, \mathbf{y}) \propto p(\mathbf{y} \mid \mathbf{X}, \mathbf{w}, b)\,p(\mathbf{w})$ 를 최대화하는 것은 그 음의 로그를 최소화하는 것과 같습니다(*최대 사후 추정*(maximum a posteriori, MAP)):
+베이즈 정리에 의해 *사후 밀도*(posterior density) $p(\mathbf{w} \mid \mathbf{X}, \mathbf{y}) \propto p(\mathbf{y} \mid \mathbf{X}, \mathbf{w}, b)\,p(\mathbf{w})$ 를 최대화하는 것은 그 음의 로그를 최소화하는 *최대 사후 추정*(maximum a posteriori, MAP)과 같습니다:
 
 <!--en:d0e19a01-->
 양변을 $n / \sigma^2$ 으로 나누면 $\lambda = \sigma^2 / (n\tau^2)$ 인 :eqref:`eq_wd-objective` 의 가중치 감쇠 목적 함수가 그대로 복원됩니다. 이 비율이 얼마나 합리적인지 살펴봅시다. 가중치가 작을 것이라는 사전 믿음이 강할수록($\tau^2$ 감소) 또는 관측 잡음이 클수록($\sigma^2$ 증가) 더 강한 정칙화 $\lambda$ 가 요구되며, 반대로 표본 크기 $n \to \infty$ 가 되면 풍부한 데이터가 스스로 답을 말해 주므로 페널티 $\lambda = \sigma^2 / (n\tau^2) \to 0$ 으로 사라집니다.
@@ -221,7 +221,7 @@ Keras 옵티마이저는 `weight_decay` 인자를 받아 매 갱신 직전에 �
 1. **$\ell_1$ 갱신식**. 페널티 $\frac{\lambda}{2}\|\mathbf{w}\|^2$ 을 $\lambda \sum_j |w_j|$ 로 교체합시다.
     1. $|w_j|$ 의 도함수 대신 :exref:`ex_linear-regression-laplace-noise` 의 부분 그레이디언트 $\operatorname{sign}(w_j)$ 를 사용하여 $\mathbf{w}$ 에 대한 미니배치 SGD 갱신식을 유도하십시오.
     1. 한 스텝에서 페널티 항 단독으로 $w_j$ 에 가하는 변화량을 $|w_j|$ 가 클 때와 작을 때로 나누어 :eqref:`eq_wd-update` 에 의한 변화량과 비교하십시오.
-    1. 소문항 (a)의 갱신식은 $w_j$ 를 정확히 0으로 만드는 일이 거의 없습니다. 이를 $L$ 에 대한 그레이디언트 스텝과 뒤이은 페널티 스텝으로 분리한 다음, 페널티 스텝이 $w_j$ 의 부호를 뒤집으려 할 때마다 $w_j$ 를 0으로 설정하도록 수정하십시오. 이 결과를 Lasso가 수행하는 특성 선택과 연결 지어 설명하십시오. 이렇게 수정된 스텝이 바로 $\ell_1$ 노름의 근접 연산자(proximal step)인 *소프트 임곗값 처리*(soft-thresholding)입니다(:numref:`subsec_mdl-proximal-operators` 참조).
+    1. 소문항 (a)의 갱신식은 $w_j$ 를 정확히 0으로 만드는 일이 거의 없습니다. 이를 $L$ 에 대한 그레이디언트 스텝과 뒤이은 페널티 스텝으로 분리한 다음, 페널티 스텝이 $w_j$ 의 부호를 뒤집으려 할 때마다 $w_j$ 를 0으로 설정하도록 수정하십시오. 이 결과를 Lasso가 수행하는 특성 선택과 연결 지어 설명하십시오. 이렇게 수정된 스텝이 바로 $\ell_1$ 노름의 근접 스텝인 *소프트 임곗값 처리*입니다(:numref:`subsec_mdl-proximal-operators` 참조).
 
 <!--en:45bb8ce5-->
 1. **수축 대 손실 페널티**. 가중치 감쇠는 그레이디언트 스텝 직전에 가중치를 수축시켜 적용할 수도 있고 손실 $L$ 에 $\frac{\lambda}{2}\|\mathbf{w}\|^2$ 을 더해서 적용할 수도 있습니다.
@@ -440,13 +440,13 @@ $\sigma = 1.0, n = 300, \tau = 0.1$ 에 대해 가우스 사전 분포 공식은
 - **동일한 해 복원**: 간결한 실행도 동일한 가중치 노름 $\|\hat{\mathbf{w}}\|_2 \approx 1.2$ 를 복원하며, 검증 MSE는 생략된 $\frac{1}{2}$ 만큼 스크래치 손실의 정확히 2배가 된다.
 
 <!--en:7dbe50c1-->
-::: {.slide title="개념 확인: 사전 분포, 수축 및 적응형 감쇠"}
+::: {.slide title="개념 점검: 사전 분포, 수축 및 적응형 감쇠"}
 
 <!--en:929b7671-->
 [이해도 점검]{.kicker}
 
 <!--en:807bdf5d-->
-다음 세 질문을 직접 풀어 보라:
+다음 세 가지 핵심 질문을 검토한다:
 
 <!--en:d05c6f63-->
 1. **참 가중치 수축의 비용**: 200개 특성 벤치마크($\|\mathbf{w}^*\|_2^2 = 2.0$, 기대 검증 손실 $\frac{1}{2}\|\mathbf{w} - \mathbf{w}^*\|_2^2 + 0.5$)에서 $\mathbf{w} = 0.8\,\mathbf{w}^*$ 가 겪는 검증 손실은 얼마인가?
@@ -455,7 +455,7 @@ $\sigma = 1.0, n = 300, \tau = 0.1$ 에 대해 가우스 사전 분포 공식은
 2. **$\lambda = \mu_j$ 에서의 유효 매개변수 수**: 특성 $10$ 개짜리 설계 행렬이 고윳값 $\mu = 2.0$ ($5\times$), $0.5$ ($3\times$), $0$ ($2\times$)을 가질 때 $\lambda = 0.5$ 에서의 $\operatorname{df}(\lambda)$ 는 얼마인가?
 
 <!--en:545920f3-->
-3. **분리된 가중치 감쇠(AdamW 대 $\ell_2$ 페널티)**: 적응형 옵티마이저가 각 좌표의 그레이디언트를 $a_j > 0$ 으로 선조건화할 때, 분리된 갱신식 $w_j \leftarrow (1 - \eta\lambda)w_j - \eta a_j \partial_{w_j} L$ 과 결합된 갱신식 $w_j \leftarrow w_j - \eta a_j (\partial_{w_j} L + \lambda w_j)$ 를 비교하라. $a_j$ 와 무관하게 모든 가중치를 동일한 비율로 감쇠시키는 쪽은 어느 것인가?
+3. **분리된 가중치 감쇠(AdamW 대 $\ell_2$ 페널티)**: 적응형 옵티마이저가 각 좌표의 그레이디언트를 $a_j > 0$ 으로 선조건화할 때, 분리된 갱신식 $w_j \leftarrow (1 - \eta\lambda)w_j - \eta a_j \partial_{w_j} L$ 과 결합된 갱신식 $w_j \leftarrow w_j - \eta a_j (\partial_{w_j} L + \lambda w_j)$ 를 비교할 때, $a_j$ 와 무관하게 모든 가중치를 동일한 비율로 감쇠시키는 쪽은 어느 것인가?
 
 <!--en:557b98b6-->
 **정답**:

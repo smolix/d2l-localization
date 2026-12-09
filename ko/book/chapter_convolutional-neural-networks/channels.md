@@ -11,7 +11,7 @@
 ## 다중 입력 채널
 
 <!--en:df7b8e0b-->
-먼저 입력 쪽부터 살펴봅시다. 입력에 $c_\textrm{i}$ 개의 채널이 들어 있으면 커널은 각 입력 채널마다 $k_\textrm{h}\times k_\textrm{w}$ 필터를 하나씩 갖추어야 하므로 형상이 $c_\textrm{i}\times k_\textrm{h}\times k_\textrm{w}$ 인 3차 커널 텐서가 됩니다. 모든 입력 채널 $\mathbf{X}_c$ 를 대응하는 커널 슬라이스 $\mathbf{K}_c$ 와 (`corr2d` 로 계산하는 :numref:`sec_conv_layer` 의) 2차원 교차 상관으로 연산한 뒤 $c_\textrm{i}$ 개의 중간 격자를 합산합니다:
+먼저 입력 쪽부터 살펴봅시다. 입력에 $c_\textrm{i}$ 개의 채널이 들어 있으면 커널은 각 입력 채널마다 $k_\textrm{h}\times k_\textrm{w}$ 필터를 하나씩 갖추어야 하므로 형상이 $c_\textrm{i}\times k_\textrm{h}\times k_\textrm{w}$ 인 3차 커널 텐서가 됩니다. 모든 입력 채널 $\mathbf{X}_c$ 를 대응하는 커널 슬라이스 $\mathbf{K}_c$ 와 (`corr2d`로 계산하는 :numref:`sec_conv_layer` 의) 2차원 교차 상관으로 연산한 뒤 $c_\textrm{i}$ 개의 중간 격자를 합산합니다:
 
 <!--en:acfd3e45-->
 따라서 결과로 얻어지는 2차원 출력의 각 원소는 모든 입력 채널에 걸친 동일한 공간 윈도에 대한 가중합이며, $c_\textrm{i} k_\textrm{h} k_\textrm{w}$ 개의 스칼라 곱을 결합합니다. :numref:`fig_conv_multi_in` 에서는 입력 채널이 두 개일 때의 계산 과정을 보여 주는데, 색칠된 좌상단 출력 원소는 $(1\times1+2\times2+4\times3+5\times4)+(0\times0+1\times1+3\times2+4\times3)=56$ 이 됩니다.
@@ -23,7 +23,7 @@
 채널에 걸쳐 합산하는 바로 이 구조 덕분에 커널이 색상처럼 서로 다른 채널에 담긴 정보를 비교할 수 있습니다. 빨강 채널에 가중치 $+1$, 초록 채널에 $-1$ 을 둔 $1\times 1$ 커널을 생각해 봅시다. 이 커널은 모든 픽셀에서 빨강 빼기 초록을 계산하여 밝기에 상관없이 붉은 영역에서는 양수, 푸른 녹색 영역에서는 음수, 무채색 회색 영역에서는 0을 생성합니다. 인접한 픽셀 사이에서 부호가 뒤집히는 곳마다 빨강 영역과 초록 영역이 맞닿아 있으며, 두 영역의 휘도가 완전히 같아 흑백 밝기 필터로는 아무런 에지도 볼 수 없는 경우에도 이 경계를 포착해 냅니다.
 
 <!--en:28706580-->
-다중 입력 교차 상관 구현은 수식을 그대로 Python으로 옮기면 됩니다. 채널마다 `corr2d` 를 한 번씩 호출하고 그 결과를 모두 더합니다.
+다중 입력 교차 상관 구현은 수식을 그대로 Python으로 옮기면 됩니다. 채널마다 `corr2d`를 한 번씩 호출하고 그 결과를 모두 더합니다.
 
 <!--en:c6e41198-->
 :numref:`fig_conv_multi_in` 의 입력 및 커널 텐서로 구현을 검증해 봅시다. 좌상단 출력 원소는 56이어야 합니다.
@@ -50,13 +50,13 @@ Keras는 커널을 채널 후위 형상인 $(k_\textrm{h}, k_\textrm{w}, c_\text
 Flax는 커널을 채널 후위 형상인 $(k_\textrm{h}, k_\textrm{w}, c_\textrm{i}, c_\textrm{o})$ 로 저장합니다.
 
 <!--en:95ef245a-->
-다중 채널 출력 교차 상관을 구현하기 위해 출력 커널들을 순회하며 각각에 `corr2d_multi_in` 을 적용하고, 결과 특성 맵들을 축 0을 따라 쌓습니다.
+다중 채널 출력 교차 상관을 구현하기 위해 출력 커널들을 순회하며 각각에 `corr2d_multi_in`을 적용하고, 결과 특성 맵들을 축 0을 따라 쌓습니다.
 
 <!--en:09d93357-->
-`K`, `K + 1`, `K + 2` 를 쌓아 출력 채널이 세 개인 커널 텐서를 만들어 이 함수를 시험해 봅시다.
+`K`, `K + 1`, `K + 2`를 쌓아 출력 채널이 세 개인 커널 텐서를 만들어 이 함수를 시험해 봅시다.
 
 <!--en:560c5457-->
-2채널 입력 `X` 와 적층된 $3 \times 2 \times 2 \times 2$ 커널 `K` 에 `corr2d_multi_in_out` 을 적용하면 형상이 $(3, 2, 2)$ 인 3채널 출력 텐서가 생성됩니다.
+2채널 입력 `X`와 적층된 $3 \times 2 \times 2 \times 2$ 커널 `K`에 `corr2d_multi_in_out`을 적용하면 형상이 $(3, 2, 2)$ 인 3채널 출력 텐서가 생성됩니다.
 
 <!--en:51ee9067-->
 첫 번째 출력 채널은 커널이 원래의 `K` 이므로 앞서 얻은 결과와 일치합니다. 두 번째 채널은 암산으로도 검산할 수 있습니다. 모든 커널 가중치에 1을 더하면 각 출력 원소는 두 입력 채널에 걸친 해당 수용 윈도 내 모든 원소의 합만큼 증가합니다. 좌상단 윈도에서 그 합은 20이므로 두 번째 채널의 첫 원소는 $56 + 20 = 76$ 이 됩니다.
@@ -92,7 +92,7 @@ Flax는 커널을 채널 후위 형상인 $(k_\textrm{h}, k_\textrm{w}, c_\textr
 모든 픽셀에 정확히 같은 선형 사상이 적용되므로 전체 $1\times 1$ 합성곱을 단일 행렬 곱셈으로 계산할 수 있습니다. 입력을 $c_\textrm{i}\times hw$ 행렬로 변형하고 왼쪽에서 $c_\textrm{o}\times c_\textrm{i}$ 커널 행렬을 곱한 뒤 출력을 다시 $(c_\textrm{o}, h, w)$ 형상으로 되돌리면 됩니다.
 
 <!--en:acf19fca-->
-무작위 입력에서 이 행렬 곱셈 정식화가 `corr2d_multi_in_out` 과 일치하는지 확인해 봅시다.
+무작위 입력에서 이 행렬 곱셈 정식화가 `corr2d_multi_in_out`과 일치하는지 확인해 봅시다.
 
 <!--en:cb5fbe75-->
 예상대로 두 결과는 부동소수점 반올림 오차 범위 내에서 일치합니다.
@@ -128,7 +128,7 @@ Flax는 커널을 채널 후위 형상인 $(k_\textrm{h}, k_\textrm{w}, c_\textr
     1. 이미지를 $448\times 448$ 이미지로 바꿉니다. 세 가지 비용 중 어느 것이 몇 배로 변합니까?
 
 <!--en:4917601d-->
-1. [code] **다중 채널 im2col**. :numref:`subsec_conv_matmul` 의 패치 행렬을 여러 입력 및 출력 채널로 확장하십시오. 이 절의 뒤쪽 셀들이 두 변수를 덮어쓰므로 :numref:`fig_conv_multi_in` 의 2채널 `X` 와 :numref:`subsec_multi-output-channels` 의 3출력 채널 `K` 를 다시 구성하십시오. 형상이 $c_\textrm{i} \times k_\textrm{h} \times k_\textrm{w}$ 인 입력 패치들을 그 순서대로 평탄화해 행으로 삼는 패치 행렬을 만들고, `K` 를 같은 행 순서를 따르는 $c_\textrm{i} k_\textrm{h} k_\textrm{w} \times c_\textrm{o}$ 커널 행렬로 배열하십시오. 두 행렬의 곱을 출력 형상으로 재배열하면 `corr2d_multi_in_out(X, K)` 가 재현됨을 확인하십시오.
+1. [code] **다중 채널 im2col**. :numref:`subsec_conv_matmul` 의 패치 행렬을 여러 입력 및 출력 채널로 확장하십시오. 이 절의 뒤쪽 셀들이 두 변수를 덮어쓰므로 :numref:`fig_conv_multi_in` 의 2채널 `X`와 :numref:`subsec_multi-output-channels` 의 3출력 채널 `K`를 다시 구성하십시오. 형상이 $c_\textrm{i} \times k_\textrm{h} \times k_\textrm{w}$ 인 입력 패치들을 그 순서대로 평탄화해 행으로 삼는 패치 행렬을 만들고, `K`를 같은 행 순서를 따르는 $c_\textrm{i} k_\textrm{h} k_\textrm{w} \times c_\textrm{o}$ 커널 행렬로 배열하십시오. 두 행렬의 곱을 출력 형상으로 재배열하면 `corr2d_multi_in_out(X, K)`가 재현됨을 확인하십시오.
 
     *Simon Prince,
     [Understanding Deep Learning](https://udlbook.github.io/udlbook/),
@@ -201,7 +201,7 @@ Flax는 커널을 채널 후위 형상인 $(k_\textrm{h}, k_\textrm{w}, c_\textr
 [채널 축을 따라 2차원 교차 상관 합산하기]{.kicker}
 
 <!--en:723cfe5e-->
-Python에서 `corr2d_multi_in` 은 `X` 와 `K` 의 채널 슬라이스들을 묶어 각 쌍에 `d2l.corr2d(x, k)` 를 호출하고 결과 2차원 격자들을 합산한다:
+Python에서 `corr2d_multi_in`은 `X`와 `K`의 채널 슬라이스들을 묶어 각 쌍에 `d2l.corr2d(x, k)`를 호출하고 결과 2차원 격자들을 합산한다:
 
 <!--en:599bb492-->
 ::: {.slide title="다중 출력 채널: 4차원 커널 텐서"}
@@ -222,13 +222,13 @@ Python에서 `corr2d_multi_in` 은 `X` 와 `K` 의 채널 슬라이스들을 묶
 [축 0을 따라 출력 특성 맵 쌓기]{.kicker}
 
 <!--en:f63ff0cd-->
-4차원 텐서 `K` 안의 각 3차원 커널 `k` 에 대해 `corr2d_multi_in(X, k)` 를 순회하고 축 0을 따라 쌓으면 3차원 출력 텐서 $(c_\textrm{o}, h_\textrm{o}, w_\textrm{o})$ 가 만들어진다:
+4차원 텐서 `K` 안의 각 3차원 커널 `k`에 대해 `corr2d_multi_in(X, k)`를 순회하고 축 0을 따라 쌓으면 3차원 출력 텐서 $(c_\textrm{o}, h_\textrm{o}, w_\textrm{o})$ 가 만들어진다:
 
 <!--en:392772ee-->
 ::: {.slide title="다중 채널 출력의 암산 검산"}
 
 <!--en:46657185-->
-[모든 커널 가중치에 +1 을 더하면 위치 (0,0) 에 20이 더해지는 이유]{.kicker}
+[모든 커널 가중치에 +1을 더하면 위치 (0,0)에 20이 더해지는 이유]{.kicker}
 
 <!--en:01da81d9-->
 - **커널에 대한 선형성**: $\mathsf{K}$ 의 모든 가중치를 $+c$ 만큼 이동하면 윈도 안의 모든 입력 원소 합에 $c$ 를 곱한 값이 더해진다.
@@ -249,7 +249,7 @@ Python에서 `corr2d_multi_in` 은 `X` 와 `K` 의 채널 슬라이스들을 묶
 - **1. 매개변수**: $c_\textrm{o} c_\textrm{i} k_\textrm{h} k_\textrm{w} + c_\textrm{o}$ ($H \times W$ 에 무관).
 
 <!--en:884729d6-->
-- **2. 곱셈-덧셈 (MACs)**: $h_\textrm{o} w_\textrm{o} \cdot c_\textrm{o} c_\textrm{i} k_\textrm{h} k_\textrm{w}$ (출력 면적 $\times$ 가중치 수에 비례).
+- **2. 곱셈-덧셈(MACs)**: $h_\textrm{o} w_\textrm{o} \cdot c_\textrm{o} c_\textrm{i} k_\textrm{h} k_\textrm{w}$ (출력 면적 $\times$ 가중치 수에 비례).
 
 <!--en:505e0f46-->
 - **3. 활성화 RAM**: 역전파를 위해 순전파 중 캐싱하는 $B \cdot h_\textrm{o} w_\textrm{o} c_\textrm{o}$.
@@ -294,7 +294,7 @@ $k_\textrm{h} = k_\textrm{w} = 1$ 이면 공간 윈도가 단일 픽셀 $(i, j)$
 ::: {.slide title="1×1 병목: 매개변수와 MAC 8.5× 절감"}
 
 <!--en:8243e380-->
-[넓은 3×3 합성곱의 c_i * c_o 비용 타파하기]{.kicker}
+[넓은 3×3 합성곱의 c_i × c_o 비용 타파하기]{.kicker}
 
 <!--en:458f4642-->
 - **직접 $3 \times 3$ ($256 \to 256$)**: $56 \times 56$ 에서 가중치 $589{,}824$ 개와 $1.85 \times 10^9$ MACs가 든다.
@@ -318,10 +318,10 @@ $k_\textrm{h} = k_\textrm{w} = 1$ 이면 공간 윈도가 단일 픽셀 $(i, j)$
 - **깊이별 분리 합성곱 ($g = c_\textrm{i}$ + $1 \times 1$)**: 공간 필터링($c_\textrm{i} k^2$)과 채널 혼합($c_\textrm{o} c_\textrm{i}$)을 분리하여 $3 \times 3$ 층 비용을 $\approx 8\text{--}9\times$ 절감한다(MobileNet, ConvNeXt).
 
 <!--en:fa526291-->
-::: {.slide title="개념 확인: 다중 채널 산술 및 스케일링"}
+::: {.slide title="개념 점검: 다중 채널 산술 및 스케일링"}
 
 <!--en:26a317d8-->
-[개념 확인]{.kicker}
+[개념 점검]{.kicker}
 
 <!--en:fe04b7e4-->
 다음 세 가지 계산을 직접 수행해 보자:

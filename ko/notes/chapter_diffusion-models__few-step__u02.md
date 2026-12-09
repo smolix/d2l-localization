@@ -24,3 +24,7 @@ d0546e71: Korean SOV word order reorders inline tokens.
 ffb1ef36: Korean SOV word order reorders inline tokens.
 8f6ac6ae: Korean SOV word order reorders inline tokens.
 e0c8e903: Korean SOV word order reorders inline tokens.
+- `a5c4b78c`: §6.2 Concept Check 슬라이드 제목 표준화('개념 점검: ')
+- `951704c8`: §6.2 Concept Check 슬라이드 제목 표준화('개념 점검: ')
+- `c5a222f8`: §6.2 Key Takeaways 키커 표준화('핵심 요약')
+- `c5c2f7a5`: §2.2 표 셀 내 괄호 약어 앞 공백 제거

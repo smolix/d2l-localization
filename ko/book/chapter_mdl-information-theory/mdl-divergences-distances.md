@@ -8,7 +8,7 @@
 가능한 가장 단순한 예제만 보아도 무엇이 잘못될 수 있는지 금방 드러납니다. 데이터는 단일 점 $P = \delta_0$ 에 놓여 있고 모델은 거리 $d$ 만큼 떨어진 단일 점 $Q = \delta_d$ 에 모든 질량을 올려놓았다고 합시다. 직관적으로 $d = 0.01$ 에 있는 모델은 거의 정답에 가깝고 $d = 100$ 에 있는 모델은 한참 빗나갔으므로, 유용한 손실 함수라면 마땅히 둘을 구별해야 합니다. :numref:`tab_mdl-point-mass-table` 에서는 다섯 가지 표준 비교 척도가 각각 무엇을 보고하는지 보여 줍니다.
 
 <!--en:bc775f45-->
-:두 점질량 $\delta_0$ 과 $\delta_d$ 에 대한 다섯 가지 비교. MMD 행은 길이 스케일이 $1$ 인 RBF 커널을 사용합니다.
+: 두 점질량 $\delta_0$ 과 $\delta_d$ 에 대한 다섯 가지 비교. MMD 행은 길이 스케일이 $1$ 인 RBF 커널을 사용합니다.
 
 <!--en:6e8a594e-->
 | 비교 척도 | $d = 0.01$ | $d = 1$ | $d = 100$ |
@@ -92,7 +92,7 @@ KL을 유효한 발산으로 만들어 주는 핵심은 깁스 부등식입니�
 **명제 (비음수성).** *$f(1) = 0$ 인 임의의 볼록 함수 $f$ 와 $P \ll Q$ 에 대해,*
 
 <!--en:1020c70b-->
-*가 성립하며, $f$ 가 $1$ 에서 강볼록이면 $D_f(P\|Q) = 0$ 일 필요충분조건은 $P = Q$ 이다.*
+*가 성립하며, $f$ 가 $1$ 에서 강볼록이면 $D_f(P\|Q) = 0$ 일 필요충분조건은 $P = Q$ 입니다.*
 
 <!--en:cf32a969-->
 **증명.** 젠센 부등식(:numref:`subsec_mdl-jensen`)은 임의의 볼록 함수 $f$ 와 확률변수 $U$ 에 대해 $\mathbb{E}[f(U)] \geq f(\mathbb{E}[U])$ 임을 보장합니다. 이를 $x \sim Q$ 에서의 $U = u(x)$ 에 적용합니다. 모든 것은 단 하나의 항등식 위에 서 있습니다. $\mathbb{E}_Q[u] = \sum_x q(x)\, p(x)/q(x) = \sum_x p(x) = 1$ 이므로 $Q$ 아래에서 밀도비의 평균은 언제나 1입니다. 따라서 다음이 성립합니다:
@@ -119,7 +119,7 @@ KL을 유효한 발산으로 만들어 주는 핵심은 깁스 부등식입니�
 :numref:`tab_mdl-f-div-generators` 의 각 행은 하나의 $f$ 선택에 대응하며, :numref:`fig_mdl-f-div-generators` 에서는 이 중 여섯 개의 곡선을 나란히 그렸습니다. $u = 1$ 에서의 곡률을 기록한 $f''(1)$ 열은 다음 소절에서 핵심적인 역할을 맡습니다.
 
 <!--en:707a8742-->
-:주요 발산 함수들. 각 행은 하나의 발산을 정의하는 함수 $f$, $u = 1$ 에서의 곡률, 대칭 여부, 그리고 그 자체(또는 제곱근)가 거리 함수인지 여부를 나타냅니다.
+: 주요 발산 함수들. 각 행은 각 발산을 정의하는 함수 $f$, $u = 1$ 에서의 곡률, 대칭 여부, 그리고 그 자체(또는 제곱근)가 거리 함수인지 여부를 나타냅니다.
 
 <!--en:8c37f10f-->
 | 발산 | $f(u)$ | $f''(1)$ | 대칭 여부 | 거리 여부 |
@@ -155,8 +155,7 @@ KL을 유효한 발산으로 만들어 주는 핵심은 깁스 부등식입니�
 **전변동**(total variation)은 $f(u) = \tfrac{1}{2}|u - 1|$ 을 사용하며, 이는 $\sum_x q(x)\, \tfrac12 |p(x)/q(x) - 1| = \tfrac{1}{2}\sum_x |p(x) - q(x)|$ 로 정리됩니다. 이를 $\textrm{TV}(P, Q)$ 로 표기합니다. 두 확률 벡터 사이 $\ell_1$ 거리의 절반이며, 예제 분포 쌍에서는 $\textrm{TV} = \tfrac12(0.4 + 0.2 + 0.2) = 0.4$ 입니다. 이 숫자가 $P$ 와 $Q$ 를 구별하는 문제에서 무엇을 뜻하는지는 :numref:`sec_mdl-tv-pinsker` 에서 풀어 봅니다. 점질량 위에서는 발산 함수로부터 $f(0) + f'(\infty) = \tfrac12 + \tfrac12 = 1$ 을 얻어 :numref:`tab_mdl-point-mass-table` 의 셋째 행이 설명됩니다.
 
 <!--en:223f7b9d-->
-**피어슨 $\chi^2$ 발산**(Pearson chi-squared divergence)은 포물선 $f(u) = (u - 1)^2$ 을 사용하여 $\chi^2(P\|Q) = \sum_x q(x)\,\big(p(x)/q(x) - 1\big)^2
-= \sum_x (p(x) - q(x))^2 / q(x)$ 를 줍니다. 예제 분포 쌍에서는 $0.16/0.2 + 0.04/0.5 + 0.04/0.3 = 1.0133$ 이 됩니다. $Q$ 가 작은 곳에서 불일치가 얼마나 무겁게 가중되는지 주목하십시오. $q = 0.2$ 인 첫 번째 결과 하나가 전체의 $0.8$ 을 차지합니다.
+**피어슨 $\chi^2$ 발산**(Pearson chi-squared divergence)은 포물선 $f(u) = (u - 1)^2$ 을 사용하여 $\chi^2(P\|Q) = \sum_x q(x)\,\big(p(x)/q(x) - 1\big)^2 = \sum_x (p(x) - q(x))^2 / q(x)$ 를 줍니다. 예제 분포 쌍에서는 $0.16/0.2 + 0.04/0.5 + 0.04/0.3 = 1.0133$ 이 됩니다. $Q$ 가 작은 곳에서 불일치가 얼마나 무겁게 가중되는지 주목하십시오. $q = 0.2$ 인 첫 번째 결과 하나가 전체의 $0.8$ 을 차지합니다.
 
 <!--en:1f5b448a-->
 **젠센–섀넌 발산**(Jensen–Shannon divergence) :cite:`Lin.1991` 은 두 분포를 균등 혼합 $M = \tfrac{1}{2}(P + Q)$(질량함수 $m$)와 각각 비교하여 KL을 대칭화합니다:
@@ -165,7 +164,7 @@ KL을 유효한 발산으로 만들어 주는 핵심은 깁스 부등식입니�
 $P$ 나 $Q$ 중 한쪽이라도 질량을 두는 곳에는 $M$ 역시 질량을 두므로 비율 $p/m$ 과 $q/m$ 은 절대 폭발하지 않습니다. $p/m = 2p/(p + q) \leq 2$ 이므로 각 KL 항은 최대 $\log 2$ 입니다. 따라서 JS는 대칭이고 유계($0 \leq \textrm{JS}(P, Q) \leq \log 2$)이며, $P$ 와 $Q$ 의 지지집합이 서로소일 때($p > 0$ 인 모든 곳에서 $p/m = 2$ 일 때)만 상한 $\log 2$ 에 닿습니다. 놀랍게도 그 제곱근은 진정한 거리 함수입니다 :cite:`Endres.Schindelin.2003`. :eqref:`eq_mdl-js-def` 의 정의를 비율 $u$ 로 다시 쓰면 표에 적힌 발산 함수가 나오며(:exref:`ex_mdl-divergences-distances-recover-kl-reverse-kl` 의 (c) 참조), $f(0) = f'(\infty) = \tfrac12 \log 2$ 를 만족합니다. 두 값의 합인 $\log 2$ 가 곧 :numref:`tab_mdl-point-mass-table` 의 둘째 행입니다. 이로써 단일 항등식 $D_f(\delta_0\|\delta_d) = f(0) + f'(\infty)$ 하나로 얼어붙어 있던 세 행을 모두 설명했습니다.
 
 <!--en:c956e313-->
-**제곱 헬링거 발산**(squared Hellinger divergence)은 $d_{\mathrm{H}}^2(P, Q) = \sum_x \big(\sqrt{p(x)} - \sqrt{q(x)}\big)^2$ 입니다. 그 제곱근 $d_{\mathrm{H}}$ 는 두 벡터 $\sqrt{p}$ 와 $\sqrt{q}$ 사이의 유클리드 거리에 불과하므로 $d_{\mathrm{H}}$ 가 즉시 거리 함수가 됩니다(:exref:`ex_mdl-divergences-distances-prove-that-total-variation` 의 (b) 참조).
+**제곱 헬링거 발산**은 $d_{\mathrm{H}}^2(P, Q) = \sum_x \big(\sqrt{p(x)} - \sqrt{q(x)}\big)^2$ 입니다. 그 제곱근 $d_{\mathrm{H}}$ 는 두 벡터 $\sqrt{p}$ 와 $\sqrt{q}$ 사이의 유클리드 거리에 불과하므로 $d_{\mathrm{H}}$ 가 즉시 거리 함수가 됩니다(:exref:`ex_mdl-divergences-distances-prove-that-total-variation` 의 (b) 참조).
 
 <!--en:b34e944d-->
 표의 마지막 행은 이 가족 안에 들어 있는 연속 부분족인 **$\alpha$-발산**(alpha-divergences) :cite:`Amari.2016` 으로, 다음 함수로 생성됩니다:
@@ -189,7 +188,7 @@ $\alpha \neq 0, 1$ 인 모든 값에서 이 함수는 볼록하고 $f_\alpha(1) 
 일차항 $c\,(u - 1)$ 을 더해도 발산이 변하지 않으므로 함숫값 $f(1) = 0$ 도 기울기 $f'(1)$ 도 $D_f$ 에 영향을 주지 못합니다. 매끄러운 발산 함수들을 서로 구별해 주는 첫 번째 성질은 곡률 $f''(1)$ 입니다. $u = 1$ 근방에서 모든 매끄러운 $f$ 는 포물선 $\tfrac12 f''(1)(u - 1)^2$ 처럼 보이며, $Q$ 아래에서 $(u - 1)^2$ 의 기댓값은 다름 아닌 $\chi^2$ 발산 $\mathbb{E}_Q[(u - 1)^2] = \sum_x (p(x) - q(x))^2/q(x)$ 입니다. 밀도비가 $1$ 에서 얼마나 벗어나는지를 $r = \max_x |u(x) - 1|$ 로 재기로 합시다.
 
 <!--en:ac01e00d-->
-**명제 (국소 이차 근사).** *$P \ll Q$, $0 < r < 1$ 이라 하고, $f$ 가 $[1 - r, 1 + r]$ 위에서 세 번 미분 가능하며 그 구간에서 $|f'''| \leq B$ 이고 $q(x) > 0$ 인 모든 $x$ 에서 $|u(x) - 1| \leq r$ 이라 하자. 그러면 다음이 성립한다:*
+**명제 (국소 이차 근사).** *$P \ll Q$, $0 < r < 1$ 이라 하고, $f$ 가 $[1 - r, 1 + r]$ 위에서 세 번 미분 가능하며 그 구간에서 $|f'''| \leq B$ 이고 $q(x) > 0$ 인 모든 $x$ 에서 $|u(x) - 1| \leq r$ 이라 합시다. 그러면 다음이 성립합니다:*
 
 <!--en:232b9793-->
 **증명.** $f(1) = 0$ 이므로 나머지항을 포함한 테일러 정리에 의해 나머지항이 $|R(u)| \leq B |u - 1|^3 / 6$ 을 만족하는 $f(u) = f'(1)(u - 1) + \tfrac12 f''(1)(u - 1)^2 + R(u)$ 입니다. 항별로 $\mathbb{E}_Q$ 를 취합시다. 일차항은 $\mathbb{E}_Q[u - 1] = 0$ 이므로 사라져 서로 다른 $f$ 사이의 유일한 일차 차이를 지워 버립니다. 이차항은 $\tfrac12 f''(1)\, \chi^2(P\|Q)$ 가 되고, 나머지항은 $\mathbb{E}_Q|R| \leq \tfrac{B}{6}\,\mathbb{E}_Q|u - 1|^3 \leq \tfrac{B r}{6}\, \mathbb{E}_Q(u - 1)^2 = \tfrac{B r}{6}\,\chi^2$ 를 만족합니다. $\blacksquare$
@@ -198,14 +197,10 @@ $\alpha \neq 0, 1$ 인 모든 값에서 이 함수는 볼록하고 $f_\alpha(1) 
 요컨대 $r$ 에 비례하는 상대 오차 범위 안에서 $D_f \approx \tfrac12 f''(1)\, \chi^2$ 입니다. 즉 $P$ 가 $Q$ 에 가까울 때마다 모든 매끄러운 f-발산은 서로 상수배 관계가 됩니다. 앞서 KL, 제곱 헬링거, JS에 곱했던 배수 $2$, $4$, $8$ 은 단순히 $2/f''(1)$ 이었고, 세 곱이 공통으로 근사하던 목표치는 $\chi^2(P\|Q) = 1.013$ 이었습니다. 예제 분포 쌍에서 세 값이 여전히 4분의 1가량 못 미쳤던 것도 당연합니다. 가장 큰 밀도비가 $3$ 이어서 $r = 2$ 가 되어 명제의 가정인 $r < 1$ 바깥에 있었기 때문입니다. 이차 근사가 촘촘해지는 모습을 직접 관찰하기 위해 선분 $P_t = Q + t\,(P - Q)$ 를 따라 $P$ 를 $Q$ 쪽으로 미끄러뜨려 봅시다. 이렇게 하면 모든 $u - 1$ 이 $t$ 배로 줄어들어 $r = 2t$ 가 됩니다. 네 가지 매끄러운 발산에 대해 비율 $D_f(P_t\|Q) / \big(\tfrac12 f''(1)\, \chi^2(P_t\|Q)\big)$ 를 출력하면 $t$ 에 비례하는 속도로 $1$ 에 수렴해야 합니다.
 
 <!--en:01412936-->
-$t = 0.5$ 에서 네 발산은 이차 근사치의 약 $75\%$ 에서 $85\%$ 수준에 머물지만, $t = 0.1$ 에서는 $91\%$ 를 넘고 $t = 0.01$ 에서는 $99\%$ 를 넘습니다. 마지막 두 행 사이에서 $t$ 가 10분의 1로 줄어들 때 각 미달 폭 역시 거의 10분의 1로 줄어들어 명제의 선형 인자 $r$ 와 정확히 부합합니다. 상한 자체는 보수적입니다. 예컨대 $t = 0.1$ 의 KL에서 $r = 0.2$ 이고 $|f'''(u)| = 1/u^2 \leq 1/0.8^2$ 이므로 상한은 약 $10\%$ 의 상대 오차를 허용하지만 실제 오차는 $4\%$ 에 불과합니다. 최적화 관점에서의 실용적 교훈은 분명합니다. 매끄러운 f-발산들이 의미 있게 갈라지는 구간은 모델이 아직 데이터에서 멀리 떨어져 있는 학습 초반부, 즉 서로 먼 분포들을 비교할 때뿐입니다.
+$t = 0.5$ 에서 네 발산은 이차 근사치의 약 $75\%$ 에서 $85\%$ 수준에 머물지만, $t = 0.1$ 에서는 $91\%$ 를 넘고 $t = 0.01$ 에서는 $99\%$ 를 넘습니다. 마지막 두 행 사이에서 $t$ 가 10분의 1로 줄어들 때 각 미달 폭 역시 거의 10분의 1로 줄어들어 명제의 선형 인자 $r$ 과 정확히 부합합니다. 상한 자체는 보수적입니다. 예컨대 $t = 0.1$ 의 KL에서 $r = 0.2$ 이고 $|f'''(u)| = 1/u^2 \leq 1/0.8^2$ 이므로 상한은 약 $10\%$ 의 상대 오차를 허용하지만 실제 오차는 $4\%$ 에 불과합니다. 최적화 관점에서의 실용적 교훈은 분명합니다. 매끄러운 f-발산들이 의미 있게 갈라지는 구간은 모델이 아직 데이터에서 멀리 떨어져 있는 학습 초반부, 즉 서로 먼 분포들을 비교할 때뿐입니다.
 
 <!--en:76c088bc-->
-매개변수화된 분포족 내부에서 이 공통 국소 이차 형식은 :numref:`sec_mdl-maximum_likelihood` 의 피셔 정보 행렬 $\mathbf{I}(\boldsymbol{\theta}) = \mathbb{E}\big[\nabla_{\boldsymbol{\theta}}
-\log q_{\boldsymbol{\theta}}\, \nabla_{\boldsymbol{\theta}} \log
-q_{\boldsymbol{\theta}}^\top\big]$ 이 지배합니다. 작은 매개변수 이동 $\mathbf{h}$ 에 대해 $q_{\boldsymbol{\theta}}$ 대비 $q_{\boldsymbol{\theta} + \mathbf{h}}$ 의 밀도비는 $u \approx 1 + \mathbf{h}^\top \nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}$ 로 전개됩니다. 따라서 $\chi^2(q_{\boldsymbol{\theta} + \mathbf{h}}\| q_{\boldsymbol{\theta}}) =
-\mathbb{E}[(u - 1)^2] \approx \mathbf{h}^\top \mathbf{I}(\boldsymbol{\theta})\,
-\mathbf{h}$ 가 되어, 모든 매끄러운 $D_f$ 는 $\mathbf{h} = \mathbf{0}$ 에서 헤세 행렬 $f''(1)\, \mathbf{I}(\boldsymbol{\theta})$ 를 갖습니다. :numref:`sec_mdl-adaptive-stochastic-methods` 의 자연 그레이디언트(natural gradient)는 보통 KL 발산으로 동기를 부여하지만, 어떤 매끄러운 f-발산을 쓰더라도 똑같은 업데이트 식을 줍니다. 표에서 유일한 예외는 전변동입니다. 전변동의 발산 함수는 $u = 1$ 에서 뾰족하게 꺾여 이계도함수가 없으며, :exref:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases` 의 (b)에서 $P$ 가 $Q$ 로 다가갈 때 그로 인해 거동이 어떻게 달라지는지 탐구합니다.
+매개변수화된 분포족 내부에서 이 공통 국소 이차 형식은 :numref:`sec_mdl-maximum_likelihood` 의 피셔 정보 행렬 $\mathbf{I}(\boldsymbol{\theta}) = \mathbb{E}\big[\nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}\, \nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}^\top\big]$ 이 지배합니다. 작은 매개변수 이동 $\mathbf{h}$ 에 대해 $q_{\boldsymbol{\theta}}$ 대비 $q_{\boldsymbol{\theta} + \mathbf{h}}$ 의 밀도비는 $u \approx 1 + \mathbf{h}^\top \nabla_{\boldsymbol{\theta}} \log q_{\boldsymbol{\theta}}$ 로 전개됩니다. 따라서 $\chi^2(q_{\boldsymbol{\theta} + \mathbf{h}}\| q_{\boldsymbol{\theta}}) = \mathbb{E}[(u - 1)^2] \approx \mathbf{h}^\top \mathbf{I}(\boldsymbol{\theta})\, \mathbf{h}$ 가 되어, 모든 매끄러운 $D_f$ 는 $\mathbf{h} = \mathbf{0}$ 에서 헤세 행렬 $f''(1)\, \mathbf{I}(\boldsymbol{\theta})$ 를 갖습니다. :numref:`sec_mdl-adaptive-stochastic-methods` 의 자연 그레이디언트(natural gradient)는 보통 KL 발산으로 동기를 부여하지만, 어떤 매끄러운 f-발산을 쓰더라도 똑같은 업데이트 식을 줍니다. 표에서 유일한 예외는 전변동입니다. 전변동의 발산 함수는 $u = 1$ 에서 뾰족하게 꺾여 이계도함수가 없으며, :exref:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases` 의 (b)에서 $P$ 가 $Q$ 로 다가갈 때 그로 인해 거동이 어떻게 달라지는지 탐구합니다.
 
 <!--en:6e2603a2-->
 ## 순방향 KL과 역방향 KL
@@ -262,7 +257,7 @@ q_{\boldsymbol{\theta}}^\top\big]$ 이 지배합니다. 작은 매개변수 이�
 예제 분포 쌍에서 $A^\star$ 는 첫 번째 결과 하나로만 이루어지므로 앞서 구한 대로 $\textrm{TV} = 0.6 - 0.2 = 0.4$ 가 나옵니다. :numref:`fig_mdl-tv-area` 에서는 두 연속 밀도에 대해 똑같은 기하학을 보여 줍니다. 전변동은 진정한 거리 함수이기도 합니다. 두 표현 모두 대칭성이 자명하며, $\ell_1$ 공식으로부터 삼각 부등식이 곧바로 따르기 때문입니다(:exref:`ex_mdl-divergences-distances-prove-that-total-variation` 의 (a) 참조).
 
 <!--en:69f00d14-->
-![분산이 같은 두 밀도와 두 분포가 어긋나는 영역. $p > q$ 인 엽(lobe)과 $q > p$ 인 엽은 넓이가 같으며, 그 공통 넓이가 곧 전변동 거리입니다. 상한을 달성하는 사건은 $A^\star = \{p > q\}$(여기서는 교차점 왼쪽 반직선)이며, 그곳에서 $P$ 라고 답하고 나머지에서 $Q$ 라고 답하는 것이 최적의 단일 표본 검정입니다.](../img/mdl-it-tv-area.svg)
+![분산이 같은 두 밀도와 두 분포가 어긋나는 영역. $p > q$ 인 엽과 $q > p$ 인 엽은 넓이가 같으며, 그 공통 넓이가 곧 전변동 거리입니다. 상한을 달성하는 사건은 $A^\star = \{p > q\}$(여기서는 교차점 왼쪽 반직선)이며, 그곳에서 $P$ 라고 답하고 나머지에서 $Q$ 라고 답하는 것이 최적의 단일 표본 검정입니다.](../img/mdl-it-tv-area.svg)
 
 <!--en:1bf64935-->
 상한 형태는 전변동에 구체적인 통계적 의미를 부여합니다. 동일한 확률 $\tfrac12$ 로 $P$ 또는 $Q$ 에서 뽑은 단일 표본 하나를 검정자에게 건네주고 어느 분포가 생성했는지 맞혀 보라고 합시다. 임의의 결정론적 검정은 표본이 어떤 영역 $A$ 에 떨어지면 "$P$", 그렇지 않으면 "$Q$"라고 답하며 그 성공 확률은 다음과 같습니다:
@@ -304,7 +299,7 @@ $a(1-a) \leq \tfrac{1}{4}$ 이기 때문입니다. $a = b$ 에서 함숫값과 �
 전형적인 분포들에서 Pinsker 상한은 얼마나 촘촘하며 상수 $\tfrac12$ 을 더 개선할 수 있을까요? 첫째 질문을 확인하기 위해 다섯 개 결과 위의 심플렉스에서 균등 무작위로 $10{,}000$ 개의 분포 쌍을 추출합니다. 둘째 질문을 확인하기 위해 두 동전이 $a = b = \tfrac12$ 로 서로 다가가게 해 봅시다. 거기서는 1단계가 이차항까지 아무 손실도 내지 않으므로 비율 $\textrm{TV}/\sqrt{\textrm{KL}/2}$ 가 $1$ 까지 끝까지 올라가야 합니다.
 
 <!--en:22062bea-->
-산점도의 모든 점이 곡선 $\sqrt{\textrm{KL}/2}$ 아래에 놓입니다. 중앙값 쌍은 상한의 약 $0.8$ 부근에 자리하며 $10{,}000$ 개 무작위 쌍 중 가장 촘촘한 쌍은 $1$ 로부터 몇백분의 일 이내로 다가갑니다. $\textrm{KL} > 2$ 를 넘어서면 곡선이 $1$ 위로 올라가 상한이 자명해집니다. 거의 공정한 동전들에 대해서는 비율이 $0.9899$, $0.9999$, $0.999999$ 로 치솟아 상수 $\tfrac{1}{2}$ 을 더 이상 좁힐 수 없음을 확증합니다(:exref:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases` 의 (c) 참조). Pinsker의 원래 증명에는 더 약한 상수가 들어 있었고, 최적 상수 $\tfrac{1}{2}$ 은 :citet:`Csiszar.1967` 및 이와 독립적으로 연구한 쿨백(Kullback)과 켐퍼만(Kemperman)의 결과입니다.
+산점도의 모든 점이 곡선 $\sqrt{\textrm{KL}/2}$ 아래에 놓입니다. 중앙값 쌍은 상한의 약 $0.8$ 부근에 자리하며 $10{,}000$ 개 무작위 쌍 중 가장 촘촘한 쌍은 $1$ 로부터 몇백분의 일 이내로 다가갑니다. $\textrm{KL} > 2$ 를 넘어서면 곡선이 $1$ 위로 올라가 상한이 자명해집니다. 거의 공정한 동전들에 대해서는 비율이 $0.9899$, $0.9999$, $0.999999$ 로 치솟아 상수 $\tfrac{1}{2}$ 을 더 이상 좁힐 수 없음을 확증합니다(:exref:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases` 의 (c) 참조). Pinsker의 원래 증명에는 더 약한 상수가 들어 있었고, 최적 상수 $\tfrac{1}{2}$ 은 :citet:`Csiszar.1967` 및 이와 독립적으로 연구한 Kullback과 Kemperman의 결과입니다.
 
 <!--en:092dab87-->
 ### 데이터 처리
@@ -349,10 +344,10 @@ $a(1-a) \leq \tfrac{1}{4}$ 이기 때문입니다. $a = b$ 에서 함숫값과 �
 이제 기울기가 $x$ 에 따라 달라지도록 허용하면서 *발산 내부에서 점별로* :eqref:`eq_mdl-fenchel-young` 의 부등식을 적용해 봅시다. 구체적으로 **크리틱**(critic)이라 부르는 임의의 함수 $T(x)$ 를 골라 $u = p(x)/q(x)$ 와 $t = T(x)$ 를 대입합니다.
 
 <!--en:432775c7-->
-**명제 (크리틱 하한).** *$f$ 가 $f(1) = 0$ 인 미분 가능 볼록 함수이고 $P \ll Q$ 이며, 크리틱 $T$ 가 $\mathbb{E}_P|T| < \infty$ 와 $\mathbb{E}_Q|f^*(T)| < \infty$ 를 만족한다고 하자. 그러면 다음이 성립한다:*
+**명제 (크리틱 하한).** *$f$ 가 $f(1) = 0$ 인 미분 가능 볼록 함수이고 $P \ll Q$ 이며, 크리틱 $T$ 가 $\mathbb{E}_P|T| < \infty$ 와 $\mathbb{E}_Q|f^*(T)| < \infty$ 를 만족한다고 합시다. 그러면 다음이 성립합니다:*
 
 <!--en:f2057d1b-->
-*나아가 모든 크리틱에 대한 우변의 상한은 $D_f(P\|Q)$ 와 같으며, $T^\star$ 가 유한한 모든 곳에서 $T^\star(x) = f'\big(p(x)/q(x)\big)$ 에 의해 달성된다* :cite:`Nguyen.Wainwright.Jordan.2010,Nowozin.Cseke.Tomioka.2016`.
+*나아가 모든 크리틱에 대한 우변의 상한은 $D_f(P\|Q)$ 와 같으며, $T^\star$ 가 유한한 모든 곳에서 $T^\star(x) = f'\big(p(x)/q(x)\big)$ 에 의해 달성됩니다* :cite:`Nguyen.Wainwright.Jordan.2010,Nowozin.Cseke.Tomioka.2016`.
 
 <!--en:95e83cc5-->
 **증명.** $u = p(x)/q(x)$, $t = T(x)$ 에서의 :eqref:`eq_mdl-fenchel-young` 양변에 $q(x) \geq 0$ 을 곱합니다:
@@ -379,7 +374,7 @@ $x$ 에 대해 합산(또는 적분)하면 :eqref:`eq_mdl-f-gan-bound` 의 하�
 실전에서 크리틱 하한은 두 가지 한계에 부딪히며, 첫 번째 한계는 직접 측정해 볼 수 있습니다. 하한은 오직 $T^\star$ 에서만 등호가 되므로 덜 학습된 크리틱은 참 발산보다 작은 값을 보고합니다. 크리틱이 학습하면서 그 간극을 어떻게 좁혀 가는지 지켜봅시다.
 
 <!--en:5211c233-->
-이산 예제 분포 쌍에서는 기댓값이 단순한 합이고 크리틱은 결과당 하나씩 세 숫자로 이루어진 벡터에 불과합니다. $f(u) = (u-1)^2$, 켤레 $f^*(t) = t + t^2/4$, 최적 크리틱 $T^\star = 2(p/q - 1)$ 인 $\chi^2$ 발산을 택합시다. (여기서 켤레는 모든 실수 $u$ 에 대해 상한을 취한 식이며, :exref:`ex_mdl-divergences-distances-derive-convex-conjugate` 의 (a)에서 이를 유도하고 $T^\star$ 에서 손실이 없음을 확인합니다.) 하한이 $0$ 인 $T = 0$ 에서 출발하여 하한에 대해 스텝 크기 $1$ 인 경사 상승법을 실행합니다. $T(x)$ 에 대한 하한의 도함수는 $p(x) - q(x)\,\big(1 + T(x)/2\big)$ 입니다. 명제에 따라 경사 상승은 아래쪽에서 $\chi^2(P\|Q) = 1.0133$ 을 향해 올라가야 합니다. 정상 작동 점검을 위해 마지막 줄에서는 방향은 맞지만 두 배 지나치게 확신하는 크리틱 $2T^\star$ 도 함께 평가합니다.
+이산 예제 분포 쌍에서는 기댓값이 단순한 합이고 크리틱은 결과당 하나씩 세 숫자로 이루어진 벡터에 불과합니다. $f(u) = (u-1)^2$, 켤레 $f^*(t) = t + t^2/4$, 최적 크리틱 $T^\star = 2(p/q - 1)$ 인 $\chi^2$ 발산을 택합시다. (여기서 켤레는 모든 실수 $u$ 에 대해 상한을 취한 식이며, :exref:`ex_mdl-divergences-distances-derive-convex-conjugate` 의 (a)에서 이를 유도하고 $T^\star$ 에서 손실이 없음을 확인합니다.) 하한이 $0$ 인 $T = 0$ 에서 출발하여 하한에 대해 스텝 크기 $1$ 인 그레이디언트 상승법(경사 상승법)을 실행합니다. $T(x)$ 에 대한 하한의 도함수는 $p(x) - q(x)\,\big(1 + T(x)/2\big)$ 입니다. 명제에 따라 경사 상승은 아래쪽에서 $\chi^2(P\|Q) = 1.0133$ 을 향해 올라가야 합니다. 정상 작동 점검을 위해 마지막 줄에서는 방향은 맞지만 두 배 지나치게 확신하는 크리틱 $2T^\star$ 도 함께 평가합니다.
 
 <!--en:c1300424-->
 다섯 스텝 만에 크리틱은 $1.01$ 중 $0.70$(참 발산의 약 $70\%$)을 보증하며, 열 스텝 뒤에는 $90\%$, 스무 스텝 뒤에는 $99\%$ 에 도달합니다. 어느 시점에서도 하한이 참값을 넘어서는 일은 없습니다. 심지어 두 배 과잉 확신한 크리틱 $2T^\star$ 는 아예 학습하지 않은 크리틱과 다름없는 0을 보고합니다. 기댓값이 정확할 때 모든 적대적 발산 추정치는 과소추정치이며, 보고된 숫자 자체만으로는 얼마나 누락되었는지 절대 알 수 없습니다. 기댓값을 유한 표본 평균으로 대체할 때는 크리틱 학습에 쓰이지 않은 새로운 표본 위에서 평가해야만(기댓값 의미에서) 유효한 하한으로 남습니다.
@@ -403,48 +398,48 @@ KL 발산은 넓은 가족의 한 구성원입니다. f-발산은 밀도비 $p/q
 ## 연습 문제
 
 <!--en:27ef4aef-->
-1. **발산 함수와 인자 순서.** :numref:`tab_mdl-f-div-generators` 의 각 행은 템플릿(:eqref:`eq_mdl-f-div-def` 참조)에서 하나의 $f$ 선택에 대응합니다.
-    1. 발산 함수 $f$ 에 대해 $f^\diamond(u) = u\, f(1/u)$ 로 정의합시다. $f^\diamond$ 가 $f^\diamond(1) = 0$ 인 볼록 함수이고 $D_f(Q\|P) = D_{f^\diamond}(P\|Q)$ 임을 보이십시오. KL 함수 $u \log u$ 와 $\chi^2$ 함수 $(u - 1)^2$ 에 대해 $f^\diamond$ 를 구하고, 두 번째 함수가 정의하는 발산을 $x$ 에 대한 합으로 적으십시오.
+1. **발산 함수와 인자 순서**. :numref:`tab_mdl-f-div-generators` 의 각 행은 템플릿(:eqref:`eq_mdl-f-div-def` 참조)에서 하나의 $f$ 선택에 대응합니다.
+    1. 발산 함수 $f$ 에 대해 $f^\diamond(u) = u\, f(1/u)$ 로 정의하십시오. $f^\diamond$ 가 $f^\diamond(1) = 0$ 인 볼록 함수이고 $D_f(Q\|P) = D_{f^\diamond}(P\|Q)$ 임을 보이십시오. KL 함수 $u \log u$ 와 $\chi^2$ 함수 $(u - 1)^2$ 에 대해 $f^\diamond$ 를 구하고, 두 번째 함수가 정의하는 발산을 $x$ 에 대한 합으로 적으십시오.
     1. $f$ 에 $c\,(u - 1)$ 을 더해도 발산은 변하지 않습니다. 어떤 상수 $c$ 에 대해 $f^\diamond(u) = f(u) + c\,(u - 1)$ 이면 $D_f$ 가 대칭임을 보이십시오. :numref:`tab_mdl-f-div-generators` 에서 대칭으로 표시된 행들에 대해 이 조건을 확인하고, 함수(:eqref:`eq_mdl-alpha-generator` 참조)에 대해 $D_{f_\alpha}(Q\|P) = D_{f_{1-\alpha}}(P\|Q)$ 임을 보이십시오. 이 항등식을 사용해 $\alpha$-발산 행의 '대칭 여부' 열 항목을 검증하십시오.
     1. :eqref:`eq_mdl-js-def` 의 정의를 비율 $u = p/q$ 로 전개하여 :numref:`tab_mdl-f-div-generators` 의 젠센–섀넌 발산 함수를 유도하십시오.
-    1. *Rényi 발산.* $\alpha > 0$, $\alpha \neq 1$ 에 대해 $D_\alpha(P\|Q) = \frac{1}{\alpha - 1} \log \sum_x p(x)^\alpha\,
-       q(x)^{1-\alpha}$ 로 정의합시다 :cite:`Renyi.1961`. $\sum_x p^\alpha q^{1-\alpha} = 1 + \alpha(\alpha - 1)\,
+    1. *Rényi 발산*. $\alpha > 0$, $\alpha \neq 1$ 에 대해 $D_\alpha(P\|Q) = \frac{1}{\alpha - 1} \log \sum_x p(x)^\alpha\,
+       q(x)^{1-\alpha}$ 로 정의하십시오 :cite:`Renyi.1961`. $\sum_x p^\alpha q^{1-\alpha} = 1 + \alpha(\alpha - 1)\,
        D_{f_\alpha}(P\|Q)$ 이며 $D_\alpha$ 가 $D_{f_\alpha}$ 의 증가 함수임을 보이십시오. 이로부터 $D_\alpha \geq 0$ 이고 $D_\alpha$ 가 데이터 처리 부등식(:eqref:`eq_mdl-f-div-dpi` 참조)을 만족함을 연역하십시오. $\lim_{\alpha \to 0} D_\alpha(P\|Q)$ 를 구하고, 같은 결과들 위에서 $p$ 와 $q$ 가 모두 양수일 때 이 극한이 왜 $0$ 이 되는지 설명하십시오. $\alpha \to 0$ 일 때 $D_{f_\alpha}$ 는 역방향 KL에 도달하는 반면 왜 Rényi 발산족은 도달하지 못합니까?
    :exlabel:`ex_mdl-divergences-distances-recover-kl-reverse-kl`
 
 <!--en:92bd821f-->
-1. **발산 가운데 진정한 거리들.** :numref:`tab_mdl-f-div-generators` 의 마지막 열은 어떤 발산이 거리 함수인지를 기록합니다.
-    1. 절반 $\ell_1$ 노름 형태로부터 전변동(TV)의 삼각 부등식을 증명하십시오.
+1. **발산 가운데 진정한 거리들**. :numref:`tab_mdl-f-div-generators` 의 마지막 열은 어떤 발산이 거리 함수인지를 기록합니다.
+    1. 절반 $\ell_1$ 노름 형태로부터 전변동의 삼각 부등식을 증명하십시오.
     1. 헬링거 거리 $d_{\mathrm{H}} = \sqrt{d_{\mathrm{H}}^2}$ 가 두 벡터 $\big(\sqrt{p(x)}\big)_x$ 와 $\big(\sqrt{q(x)}\big)_x$ 사이의 유클리드 거리여서 $d_{\mathrm{H}}$ 가 거리 함수임을 보이십시오. 또한 결과가 두 개인 공간 위에서 $d_{\mathrm{H}}^2$ 와 JS가 모두 삼각 부등식을 어기는 세 분포를 찾으십시오.
    :exlabel:`ex_mdl-divergences-distances-prove-that-total-variation`
 
 <!--en:495d33d7-->
-1. **모드 누락의 비용.** 모델 $Q$ 가 데이터 분포 $P$ 의 일부를 놓친다고 합시다.
-    1. $0 < w < 1$ 이고 $R$ 이 $Q$ 가 확률 0을 부여하는 집합 위의 분포일 때 $P = (1 - w)\, Q + w R$ 이라 합시다. $D_{\textrm{KL}}(P\|Q)$, $D_{\textrm{KL}}(Q\|P)$, $\textrm{TV}(P, Q)$, $d_{\mathrm{H}}^2(P, Q)$ 를 $w$ 의 함수로 구하십시오. KL의 어느 방향이 누락된 질량에 페널티를 부과합니까? $w \to 0$ 일 때 유한한 발산들은 어떻게 거동합니까?
-    1. 이제 간격이 $\Delta = |m_2 - m_1|$ 인 $P = w_1 \mathcal{N}(m_1, s^2) + w_2 \mathcal{N}(m_2, s^2)$ 에서 모델 $Q = \mathcal{N}(m_1, s^2)$ 이 첫째 성분만 남긴다고 합시다. 모든 $\Delta$ 에 대해 $D_{\textrm{KL}}(Q\|P) \leq \log(1/w_1)$ 이며 $\Delta \to \infty$ 극한에서 등호가 성립함을 보이고, 이 극한을 (a)와 연결하십시오. 이 상한을 이용해 가우스 모델을 혼합 분포에 적합한 실험이 출력한 두 역방향 KL 값 $0.356$ 내트와 $1.202$ 내트를 설명하십시오.
-    1. 두 성분이 충분히 멀리 떨어져 있어 거의 모든 $x$ 가 기껏해야 한 성분 아래에서만 무시할 수 없는 밀도를 갖는다고 가정합시다. $D_{\textrm{KL}}(P\|Q) \approx w_2 \Delta^2 / (2 s^2)
+1. **모드 누락의 비용**. 모델 $Q$ 가 데이터 분포 $P$ 의 일부를 놓친다고 가정하십시오.
+    1. $0 < w < 1$ 이고 $R$ 이 $Q$ 가 확률 0을 부여하는 집합 위의 분포일 때 $P = (1 - w)\, Q + w R$ 이라 가정하십시오. $D_{\textrm{KL}}(P\|Q)$, $D_{\textrm{KL}}(Q\|P)$, $\textrm{TV}(P, Q)$, $d_{\mathrm{H}}^2(P, Q)$ 를 $w$ 의 함수로 구하십시오. KL의 어느 방향이 누락된 질량에 페널티를 부과합니까? $w \to 0$ 일 때 유한한 발산들은 어떻게 거동합니까?
+    1. 이제 간격이 $\Delta = |m_2 - m_1|$ 인 $P = w_1 \mathcal{N}(m_1, s^2) + w_2 \mathcal{N}(m_2, s^2)$ 에서 모델 $Q = \mathcal{N}(m_1, s^2)$ 이 첫째 성분만 남긴다고 가정하십시오. 모든 $\Delta$ 에 대해 $D_{\textrm{KL}}(Q\|P) \leq \log(1/w_1)$ 이며 $\Delta \to \infty$ 극한에서 등호가 성립함을 보이고, 이 극한을 (a)와 연결하십시오. 이 상한을 이용해 가우스 모델을 혼합 분포에 적합한 실험이 출력한 두 역방향 KL 값 $0.356$ 내트와 $1.202$ 내트를 설명하십시오.
+    1. 두 성분이 충분히 멀리 떨어져 있어 거의 모든 $x$ 가 기껏해야 한 성분 아래에서만 무시할 수 없는 밀도를 갖는다고 가정하십시오. $D_{\textrm{KL}}(P\|Q) \approx w_2 \Delta^2 / (2 s^2)
        + w_1 \log w_1 + w_2 \log w_2$ 임을 보이십시오. 실험의 혼합 분포에 대해 이 근사식을 계산하고 `kl(log_p(x), log_q(x, [-2.0, np.log(0.6)]), x)`로 확인하십시오. 실험의 순방향 KL 열에는 비교할 만한 두 값, 즉 매개변수가 $(-2, 0.6)$ 과 살짝 다른 $(-1.998, 0.603)$ 인 역방향 KL 적합에서의 $5.981$ 내트와 순방향 적합에서의 $0.558$ 내트가 출력되어 있습니다.
    :exlabel:`ex_mdl-divergences-distances-mode-dropping`
 
 <!--en:32ff2231-->
-1. **국소 이차 영역.** 명제(:eqref:`eq_mdl-f-div-local` 참조)는 $D_f$ 와 $\tfrac12 f''(1)\, \chi^2$ 사이의 오차를 상한 짓습니다.
-    1. :numref:`sec_mdl-information_theory` 의 :exref:`ex_mdl-information-theory-gaussian-kl` (b)에서는 가우스 KL 발산의 두 방향이 처음으로 달라지는 차수를 구했습니다. KL 함수와 역방향 KL 함수의 어떤 성질이 그 차수를 설명합니까? 본문 증명의 테일러 전개를 한 항 더 진행하여 국소 이차 실험이 출력하는 비율이 $c = \mathbb{E}_Q[(u - 1)^3] / \big(3 \chi^2(P\|Q)\big)$(예제 분포 쌍에서는 약 $0.49$)에 대해 $1 + c\, t\, f'''(1)/f''(1) + O(t^2)$ 임을 보이십시오. 네 함수에 대해 $f'''(1)/f''(1)$ 을 계산하고, $t = 0.01$ 에서 역방향 KL의 미달 폭이 왜 순방향 KL의 두 배이며 제곱 헬링거와 JS는 왜 같은 값을 출력하는지 설명하십시오.
+1. **국소 이차 영역**. 명제(:eqref:`eq_mdl-f-div-local` 참조)는 $D_f$ 와 $\tfrac12 f''(1)\, \chi^2$ 사이의 오차를 상한 짓습니다.
+    1. :numref:`sec_mdl-information_theory` 의 :exref:`ex_mdl-information-theory-gaussian-kl` (b)에서는 가우스 KL 발산의 두 방향이 처음으로 달라지는 차수를 구했습니다. KL 함수와 역방향 KL 함수의 어떤 성질이 그 차수를 설명합니까? 본문 증명의 테일러 전개를 한 항 더 전개하여 국소 이차 실험이 출력하는 비율이 $c = \mathbb{E}_Q[(u - 1)^3] / \big(3 \chi^2(P\|Q)\big)$(예제 분포 쌍에서는 약 $0.49$)에 대해 $1 + c\, t\, f'''(1)/f''(1) + O(t^2)$ 임을 보이십시오. 네 함수에 대해 $f'''(1)/f''(1)$ 을 계산하고, $t = 0.01$ 에서 역방향 KL의 미달 폭이 왜 순방향 KL의 두 배이며 제곱 헬링거와 JS는 왜 같은 값을 출력하는지 설명하십시오.
     1. 전변동 함수 $\tfrac{1}{2}|u - 1|$ 은 $1$ 에서 이계도함수를 갖지 않습니다. $t \in (0, 1]$ 에 대해 $P_t = Q + t\,(P - Q)$ 라 할 때 $\textrm{TV}(P_t, Q)$ 와 $\chi^2(P_t\|Q)$ 는 $t$ 에 따라 어떻게 스케일링됩니까? 이 사실로부터 Pinsker 부등식(:eqref:`eq_mdl-pinsker` 참조)이 왜 KL의 상수배가 아니라 KL의 제곱근으로 TV의 상한을 잡는지 설명하십시오.
-    1. $P$ 와 $Q$ 가 앞면 확률 $b$ 와 $b + \delta$ 인 동전이라 합시다. 명제를 사용해 $D_{\textrm{KL}}(P\|Q) = \delta^2 / \big(2 b (1 - b)\big) + O(\delta^3)$ 임을 보이십시오(:numref:`sec_mdl-coding-compression` 의 :exref:`ex_mdl-information-theory-two-part-coin` (a)에서는 베르누이 KL 발산에서 직접 같은 전개식을 얻습니다). 인자 $1/\big(b(1-b)\big)$ 는 동전의 피셔 정보(:numref:`sec_mdl-maximum_likelihood`)입니다. $\delta \to 0$ 일 때 $\textrm{TV}/\sqrt{D_{\textrm{KL}}/2}$ 의 극한과 이 극한에서 Pinsker 부등식이 등호가 되는 $b$ 의 값을 구하십시오. Pinsker 부등식 뒤의 동전 실험은 $b = \tfrac{1}{2}$ 을 택해 $\delta = 10^{-3}$ 에서 비율 $0.999999$ 를 출력합니다. 이 비율은 왜 $\delta$ 가 아니라 $\delta^2$ 속도로 $1$ 에 다가갑니까?
+    1. $P$ 와 $Q$ 가 앞면 확률 $b$ 와 $b + \delta$ 인 동전이라 가정하십시오. 명제를 사용해 $D_{\textrm{KL}}(P\|Q) = \delta^2 / \big(2 b (1 - b)\big) + O(\delta^3)$ 임을 보이십시오(:numref:`sec_mdl-coding-compression` 의 :exref:`ex_mdl-information-theory-two-part-coin` (a)에서는 베르누이 KL 발산에서 직접 같은 전개식을 얻습니다). 인자 $1/\big(b(1-b)\big)$ 는 동전의 피셔 정보(:numref:`sec_mdl-maximum_likelihood`)입니다. $\delta \to 0$ 일 때 $\textrm{TV}/\sqrt{D_{\textrm{KL}}/2}$ 의 극한과 이 극한에서 Pinsker 부등식이 등호가 되는 $b$ 의 값을 구하십시오. Pinsker 부등식 뒤의 동전 실험은 $b = \tfrac{1}{2}$ 을 택해 $\delta = 10^{-3}$ 에서 비율 $0.999999$ 를 출력합니다. 이 비율은 왜 $\delta$ 가 아니라 $\delta^2$ 속도로 $1$ 에 다가갑니까?
    :exlabel:`ex_mdl-divergences-distances-sharpness-pinsker-coins-biases`
 
 <!--en:16f7f244-->
-1. **헬링거 한계와 가설 검정.** ● Pinsker 부등식은 $D_{\textrm{KL}} > 2$ 가 되면 무의미해집니다. 바타차리야 계수(Bhattacharyya coefficient)를 $\textrm{BC}(P, Q) = \sum_x \sqrt{p(x) q(x)} = 1 - \tfrac{1}{2} d_{\mathrm{H}}^2(P, Q)$ 라 합시다.
+1. **헬링거 한계와 가설 검정**. ● Pinsker 부등식은 $D_{\textrm{KL}} > 2$ 가 되면 무의미해집니다. Bhattacharyya 계수를 $\textrm{BC}(P, Q) = \sum_x \sqrt{p(x) q(x)} = 1 - \tfrac{1}{2} d_{\mathrm{H}}^2(P, Q)$ 라 가정하십시오.
     1. $|p - q| = |\sqrt{p} - \sqrt{q}|\,(\sqrt{p} + \sqrt{q})$ 를 이용해 $\tfrac{1}{2} d_{\mathrm{H}}^2(P, Q) \leq \textrm{TV}(P, Q)$ 를 증명하십시오.
     1. :numref:`sec_mdl-geometry-linear-algebraic-ops` 의 코시–슈바르츠 부등식을 이용해 $\textrm{TV}(P, Q) \leq d_{\mathrm{H}}(P, Q) \sqrt{1 - \tfrac{1}{4} d_{\mathrm{H}}^2(P, Q)}$ 를 증명하고 이를 $\textrm{TV}^2 \leq 1 - \textrm{BC}^2$ 으로 다시 쓰십시오.
-    1. 젠센 부등식을 써서 $\textrm{BC}(P, Q) \geq e^{-D_{\textrm{KL}}(P\|Q)/2}$ 임을 보이고, 이로부터 브레타뇰–후버 부등식(Bretagnolle–Huber inequality) $\textrm{TV}(P, Q) \leq \sqrt{1 - e^{-D_{\textrm{KL}}(P\|Q)}}$ 를 도출하십시오 :cite:`Bretagnolle.Huber.1978,Canonne.2022`. 어떤 $D_{\textrm{KL}}$ 범위에서 이 부등식이 :eqref:`eq_mdl-pinsker` 보다 더 촘촘합니까?
-    1. 어떤 검정이 각각 확률 $\tfrac{1}{2}$ 로 모두 $P$ 에서 뽑았거나 모두 $Q$ 에서 뽑은 $n$ 개의 독립 표본을 관측한다고 합시다. (c)와 :numref:`subsec_mdl-kl-chain-rule` 의 독립 표본에 대한 KL 가법성을 이용해 모든 검정의 오류 확률이 최소 $\tfrac{1}{4} e^{-n D_{\textrm{KL}}(P\|Q)}$ 임을 보이십시오. 오류 확률을 최대 $\eta$ 이하로 낮추려면 최소 몇 개의 표본이 필요합니까? 왜 Pinsker 부등식으로는 이러한 종류의 한계를 얻을 수 없습니까?
+    1. 젠센 부등식을 써서 $\textrm{BC}(P, Q) \geq e^{-D_{\textrm{KL}}(P\|Q)/2}$ 임을 보이고, 이로부터 Bretagnolle–Huber 부등식 $\textrm{TV}(P, Q) \leq \sqrt{1 - e^{-D_{\textrm{KL}}(P\|Q)}}$ 를 도출하십시오 :cite:`Bretagnolle.Huber.1978,Canonne.2022`. 어떤 $D_{\textrm{KL}}$ 범위에서 이 부등식이 :eqref:`eq_mdl-pinsker` 보다 더 촘촘합니까?
+    1. 어떤 검정이 각각 확률 $\tfrac{1}{2}$ 로 모두 $P$ 에서 뽑았거나 모두 $Q$ 에서 뽑은 $n$ 개의 독립 표본을 관측한다고 가정하십시오. (c)와 :numref:`subsec_mdl-kl-chain-rule` 의 독립 표본에 대한 KL 가법성을 이용해 모든 검정의 오류 확률이 최소 $\tfrac{1}{4} e^{-n D_{\textrm{KL}}(P\|Q)}$ 임을 보이십시오. 오류 확률을 최대 $\eta$ 이하로 낮추려면 최소 몇 개의 표본이 필요합니까? 왜 Pinsker 부등식으로는 이러한 종류의 한계를 얻을 수 없습니까?
    :exlabel:`ex_mdl-divergences-distances-hellinger-bretagnolle-huber`
 
 <!--en:984b47c7-->
-1. **볼록 켤레와 크리틱.** 크리틱 하한(:eqref:`eq_mdl-f-gan-bound` 참조)에는 발산 함수의 켤레 $f^*$ 가 필요합니다.
+1. **볼록 켤레와 크리틱**. 크리틱 하한(:eqref:`eq_mdl-f-gan-bound` 참조)에는 발산 함수의 켤레 $f^*$ 가 필요합니다.
     1. $u \in \mathbb{R}$ 전체에 대해 상한을 취하여 $\chi^2$ 함수 $f(u) = (u - 1)^2$ 의 켤레 $f^*(t) = t + t^2/4$ 와 최적 크리틱 $T^\star = 2(p/q - 1)$ 을 유도하십시오. 이어서 함수의 원래 정의역 $u \in (0, \infty)$ 위에서 다시 계산하여 상한이 $t \geq -2$ 에서는 $t + t^2/4$, $t \leq -2$ 에서는 $-1$ 이 됨을 보이십시오.
-    1. $\mathbb{R}$-켤레를 사용합시다. 모든 크리틱 $T$ 에 대해 $\chi^2(P\|Q)$ 와 하한 사이의 간극이 $\tfrac{1}{4} \mathbb{E}_Q\big[(T - T^\star)^2\big]$ 과 같음을 보이십시오. 이로부터 스케일링된 크리틱 $T = c\,T^\star$ 가 $\chi^2(P\|Q)\,(2c - c^2)$ 을 보증함을 연역하여 실험이 $2T^\star$ 에서 출력한 값을 설명하십시오. 또한 실험의 경사 상승 한 스텝이 $T(x) - T^\star(x)$ 에 $1 - q(x)/2$ 을 곱함을 보이십시오. 열 스텝 뒤 예제 분포 쌍의 어느 결과가 남은 간극 대부분을 차지하며 그 이유는 무엇입니까? 어떤 스텝 크기 범위에서 경사 상승이 수렴합니까?
+    1. $\mathbb{R}$-켤레를 사용하십시오. 모든 크리틱 $T$ 에 대해 $\chi^2(P\|Q)$ 와 하한 사이의 간극이 $\tfrac{1}{4} \mathbb{E}_Q\big[(T - T^\star)^2\big]$ 과 같음을 보이십시오. 이로부터 스케일링된 크리틱 $T = c\,T^\star$ 가 $\chi^2(P\|Q)\,(2c - c^2)$ 을 보증함을 연역하여 실험이 $2T^\star$ 에서 출력한 값을 설명하십시오. 또한 실험의 경사 상승 한 스텝이 $T(x) - T^\star(x)$ 에 $1 - q(x)/2$ 을 곱함을 보이십시오. 열 스텝 뒤 예제 분포 쌍의 어느 결과가 남은 간극 대부분을 차지하며 그 이유는 무엇입니까? 어떤 스텝 크기 범위에서 경사 상승이 수렴합니까?
     1. $u \in (0, \infty)$ 위에서 전변동 함수 $f(u) = \tfrac{1}{2}|u - 1|$ 의 볼록 켤레를 구하십시오. 치역이 $[-\tfrac{1}{2}, \tfrac{1}{2}]$ 안에 드는 크리틱만으로 하한을 최대화하기에 충분함을 보이고, 이로부터 $|g| \leq \tfrac{1}{2}$ 인 모든 함수 $g$ 에 대한 상한 $\textrm{TV}(P, Q) = \sup_g \big(\mathbb{E}_P[g] - \mathbb{E}_Q[g]\big)$(:numref:`sec_mdl-ipm-mmd` 에서 다루는 형태의 상한)을 도출하십시오. 어떤 $g$ 가 등호를 달성합니까?
    :exlabel:`ex_mdl-divergences-distances-derive-convex-conjugate`
 
@@ -461,13 +456,13 @@ f-발산과 변분 쌍대<br>**밀도비 · 순방향 대 역방향 KL · 전변
 [동기: 점질량 진단 실험]{.kicker}
 
 <!--en:66714233-->
-거리 $d > 0$ 만큼 떨어진 두 점질량 $P = \delta_0$ 과 $Q = \delta_d$ 를 비교해 봅시다:
+거리 $d > 0$ 만큼 떨어진 두 점질량 $P = \delta_0$ 과 $Q = \delta_d$ 를 비교해 보자:
 
 <!--en:1ff9c940-->
-- **얼어붙은 $f$-발산 ($u = p/q$):** 모든 $d > 0$ 에서 $D_{\textrm{KL}} = \infty$, $\textrm{JS} = \log 2 \approx 0.693$, $\textrm{TV} = 1.000$ 으로 고정되어 $Q$ 를 $P$ 쪽으로 끌어당길 **그레이디언트가 0**입니다.
+- **얼어붙은 $f$-발산 ($u = p/q$)**: 모든 $d > 0$ 에서 $D_{\textrm{KL}} = \infty$, $\textrm{JS} = \log 2 \approx 0.693$, $\textrm{TV} = 1.000$ 으로 고정되어 $Q$ 를 $P$ 쪽으로 끌어당길 **그레이디언트가 0**이다.
 
 <!--en:156175fd-->
-- **기하학을 반영하는 거리들:** RBF $\textrm{MMD}^2 = 2(1 - e^{-d^2/(2\ell^2)})$ 은 국소 그레이디언트를 제공하고, Wasserstein $W_1(\delta_0, \delta_d) = |d|$ 는 모든 거리에서 단위 그레이디언트 $\pm 1$ 을 제공합니다.
+- **기하학을 반영하는 거리들**: RBF $\textrm{MMD}^2 = 2(1 - e^{-d^2/(2\ell^2)})$ 은 국소 그레이디언트를 제공하고, Wasserstein $W_1(\delta_0, \delta_d) = |d|$ 는 모든 거리에서 단위 그레이디언트 $\pm 1$ 을 제공한다.
 
 <!--en:1afc5b3a-->
 ::: {.slide title="코드로 확인하는 점질량 진단"}
@@ -476,10 +471,10 @@ f-발산과 변분 쌍대<br>**밀도비 · 순방향 대 역방향 KL · 전변
 [서로소 원자 위의 다섯 가지 비교]{.kicker}
 
 <!--en:674cc3ca-->
-$\delta_0$ 과 $\delta_d$ 를 원자 $\{0, d\}$ 위의 확률 벡터 $(1, 0)$ 과 $(0, 1)$ 로 나타내면 표의 수치가 그대로 재현됩니다:
+$\delta_0$ 과 $\delta_d$ 를 원자 $\{0, d\}$ 위의 확률 벡터 $(1, 0)$ 과 $(0, 1)$ 로 나타내면 표의 수치가 그대로 재현된다:
 
 <!--en:11386146-->
-- 이 절에서는 밀도비 분포족(**$f$-발산**)을 통해 세 가지 질문에 답합니다: (1) 오지정 모델에서 순방향 KL과 역방향 KL은 어떻게 다른가, (2) 전변동과 Pinsker 부등식은 통계적 검출기에 무엇을 보장하는가, (3) 볼록 쌍대성은 어떻게 크리틱 신경망으로 표본으로부터 임의의 $D_f$ 를 추정하는가.
+- 이 절에서는 밀도비 분포족(**$f$-발산**)을 통해 세 가지 질문에 답한다: (1) 오지정 모델에서 순방향 KL과 역방향 KL은 어떻게 다른가, (2) 전변동과 Pinsker 부등식은 통계적 검출기에 무엇을 보장하는가, (3) 볼록 쌍대성은 어떻게 크리틱 신경망으로 표본으로부터 임의의 $D_f$ 를 추정하는가.
 
 <!--en:c537fa59-->
 ::: {.slide title="발산 대 진정한 확률 거리"}
@@ -488,13 +483,13 @@ $\delta_0$ 과 $\delta_d$ 를 원자 $\{0, d\}$ 위의 확률 벡터 $(1, 0)$ �
 [수학적 기초]{.kicker}
 
 <!--en:5a717e83-->
-- **발산 공리:** $D(P, Q) \ge 0$ 및 $D(P, Q) = 0 \iff P = Q$.
+- **발산 공리**: $D(P, Q) \ge 0$ 및 $D(P, Q) = 0 \iff P = Q$.
 
 <!--en:63dc5846-->
-- **진정한 거리 공리:** 추가로 대칭성 $D(P, Q) = D(Q, P)$ 와 삼각 부등식 $D(P, R) \le D(P, Q) + D(Q, R)$ 를 만족해야 합니다(TV, $d_{\mathrm{H}}$, $\sqrt{\textrm{JS}}$, MMD, $W_1, W_2$ 가 만족).
+- **진정한 거리 공리**: 추가로 대칭성 $D(P, Q) = D(Q, P)$ 와 삼각 부등식 $D(P, R) \le D(P, Q) + D(Q, R)$ 를 만족해야 한다(TV, $d_{\mathrm{H}}$, $\sqrt{\textrm{JS}}$, MMD, $W_1, W_2$ 가 만족).
 
 <!--en:6b2741b1-->
-- **KL이 거리가 아닌 이유:** 비대칭($\mathcal{N}(0,1)$ 대 $\mathcal{N}(0,4)$ 에서 $0.318 \neq 0.807$)이며 *제곱* 거리 $\tfrac12(\mu_1 - \mu_2)^2$ 처럼 행동하여 삼각 부등식을 어깁니다($2 > \tfrac12 + \tfrac12$).
+- **KL이 거리가 아닌 이유**: 비대칭($\mathcal{N}(0,1)$ 대 $\mathcal{N}(0,4)$ 에서 $0.318 \neq 0.807$)이며 *제곱* 거리 $\tfrac12(\mu_1 - \mu_2)^2$ 처럼 행동하여 삼각 부등식을 어긴다($2 > \tfrac12 + \tfrac12$).
 
 <!--en:52cdf097-->
 ::: {.slide title="f-발산 템플릿과 비음수성"}
@@ -503,14 +498,14 @@ $\delta_0$ 과 $\delta_d$ 를 원자 $\{0, d\}$ 위의 확률 벡터 $(1, 0)$ �
 [밀도비 발산의 통합]{.kicker}
 
 <!--en:de2eafc9-->
-밀도비 $u(x) = p(x)/q(x)$ 를 써서 KL 발산을 $\mathbb{E}_{x \sim Q}[u(x)\log u(x)]$ 로 다시 쓰면 일반 템플릿이 드러납니다. $u \log u$ 를 $f(1) = 0$ 인 임의의 볼록 함수 $f : (0, \infty) \to \mathbb{R}$ 로 치환합니다($P \ll Q$ 가정):
+밀도비 $u(x) = p(x)/q(x)$ 를 써서 KL 발산을 $\mathbb{E}_{x \sim Q}[u(x)\log u(x)]$ 로 다시 쓰면 일반 템플릿이 드러난다. $u \log u$ 를 $f(1) = 0$ 인 임의의 볼록 함수 $f : (0, \infty) \to \mathbb{R}$ 로 치환한다($P \ll Q$ 가정):
 
 <!--en:64cc3cae-->
-- **비음수성 한 줄 증명 (젠센 부등식):** $Q$ 아래에서 밀도비의 평균이 $1$($\mathbb{E}_Q[u] = \sum_x q(x)\frac{p(x)}{q(x)} = \sum_x p(x) = 1$)이므로 $f$ 의 볼록성에 의해 즉시 다음을 얻습니다:
+- **비음수성 한 줄 증명 (젠센 부등식)**: $Q$ 아래에서 밀도비의 평균이 $1$($\mathbb{E}_Q[u] = \sum_x q(x)\frac{p(x)}{q(x)} = \sum_x p(x) = 1$)이므로 $f$ 의 볼록성에 의해 즉시 다음을 얻는다:
   $$D_f(P \| Q) = \mathbb{E}_Q[f(u)] \ge f(\mathbb{E}_Q[u]) = f(1) = 0$$
 
 <!--en:85d021bd-->
-- **강양수성과 아핀 불변성:** $f$ 가 $u = 1$ 에서 강볼록($u \neq 1$ 에서 $f(u) > c(u-1)$)이면 모든 곳에서 $D_f(P \| Q) = 0 \iff u(x) = 1$ ($P = Q$)입니다. 또한 $\mathbb{E}_Q[c(u - 1)] = 0$ 이므로 $f(u)$ 에 $c(u - 1)$ 을 더해도 발산은 변하지 않습니다.
+- **강양수성과 아핀 불변성**: $f$ 가 $u = 1$ 에서 강볼록($u \neq 1$ 에서 $f(u) > c(u-1)$)이면 모든 곳에서 $D_f(P \| Q) = 0 \iff u(x) = 1$ ($P = Q$)이다. 또한 $\mathbb{E}_Q[c(u - 1)] = 0$ 이므로 $f(u)$ 에 $c(u - 1)$ 을 더해도 발산은 변하지 않는다.
 
 <!--en:21402485-->
 ::: {.slide title="주요 발산 함수와 그 성질"}
@@ -519,10 +514,10 @@ $\delta_0$ 과 $\delta_d$ 를 원자 $\{0, d\}$ 위의 확률 벡터 $(1, 0)$ �
 [f-발산 카탈로그]{.kicker}
 
 <!--en:83882999-->
-- **비대칭 발산 함수:** 순방향 KL($u\log u$, $f''(1)=1$), 역방향 KL($-\log u$, $f''(1)=1$), 피어슨 $\chi^2$($(u-1)^2$, $f''(1)=2$).
+- **비대칭 발산 함수**: 순방향 KL($u\log u$, $f''(1)=1$), 역방향 KL($-\log u$, $f''(1)=1$), 피어슨 $\chi^2$($(u-1)^2$, $f''(1)=2$).
 
 <!--en:359a5925-->
-- **대칭 및 거리 발산 함수:** 제곱 헬링거($(\sqrt{u}-1)^2$, $f''(1)=1/2$), 젠센–섀넌($f''(1)=1/4$, $\sqrt{\textrm{JS}} \le \sqrt{\log 2}$), 전변동($\tfrac12|u-1|$, $u=1$ 에서 V자 모서리).
+- **대칭 및 거리 발산 함수**: 제곱 헬링거($(\sqrt{u}-1)^2$, $f''(1)=1/2$), 젠센–섀넌($f''(1)=1/4$, $\sqrt{\textrm{JS}} \le \sqrt{\log 2}$), 전변동($\tfrac12|u-1|$, $u=1$ 에서 V자 모서리).
 
 <!--en:3f9b0b7f-->
 ::: {.slide title="u = 1 근방 발산 함수들의 기하학"}
@@ -531,16 +526,16 @@ $\delta_0$ 과 $\delta_d$ 를 원자 $\{0, d\}$ 위의 확률 벡터 $(1, 0)$ �
 [페널티 형상 비교]{.kicker}
 
 <!--en:a6633afd-->
-모든 곡선이 $u = 1$ 에서 0에 접하도록 매끄러운 발산 함수들을 $f'(1)(u - 1)$ 만큼 보정하면 국소적으로는 일치하면서도 양 끝에서는 크게 갈라지는 모습이 드러납니다:
+모든 곡선이 $u = 1$ 에서 0에 접하도록 매끄러운 발산 함수들을 $f'(1)(u - 1)$ 만큼 보정하면 국소적으로는 일치하면서도 양 끝에서는 크게 갈라지는 모습이 드러난다:
 
 <!--en:e991c21f-->
-- **$u = 1$ 근방 (국소 일치):** 모든 매끄러운 곡선은 포물선 $\tfrac12 f''(1)(u - 1)^2$ 이 되는 반면 전변동은 V자 모서리를 갖습니다.
+- **$u = 1$ 근방 (국소 일치)**: 모든 매끄러운 곡선은 포물선 $\tfrac12 f''(1)(u - 1)^2$ 이 되는 반면 전변동은 V자 모서리를 갖는다.
 
 <!--en:b0be3128-->
-- **$u \to 0$ ($p \ll q$, 빈 영역에 모델 질량 배치):** 역방향 KL($-\log u$)이 $+\infty$ 로 폭발하여 가짜 모델 모드에 가혹한 페널티를 매깁니다.
+- **$u \to 0$ ($p \ll q$, 빈 영역에 모델 질량 배치)**: 역방향 KL($-\log u$)이 $+\infty$ 로 폭발하여 가짜 모델 모드에 가혹한 페널티를 매긴다.
 
 <!--en:e81cf494-->
-- **$u \to \infty$ ($p \gg q$, 모델이 데이터를 놓침):** 순방향 KL($u \log u$)과 $\chi^2$($(u-1)^2$)은 초선형으로 커지는 반면 TV와 JS는 선형으로만 커집니다.
+- **$u \to \infty$ ($p \gg q$, 모델이 데이터를 놓침)**: 순방향 KL($u \log u$)과 $\chi^2$($(u-1)^2$)은 초선형으로 커지는 반면 TV와 JS는 선형으로만 커진다.
 
 <!--en:6c3c1492-->
 ::: {.slide title="경계 규칙: 왜 서로소 지지집합에서 D_f가 얼어붙는가"}
@@ -549,19 +544,19 @@ $\delta_0$ 과 $\delta_d$ 를 원자 $\{0, d\}$ 위의 확률 벡터 $(1, 0)$ �
 [특이 측도와 서로소 지지집합]{.kicker}
 
 <!--en:42e35a08-->
-$P$ 와 $Q$ 가 상대방이 0이 되는 영역에 질량을 둘 때 $D_f(P \| Q)$ 에는 어떤 일이 일어날까요?
+$P$ 와 $Q$ 가 상대방이 0이 되는 영역에 질량을 둘 때 $D_f(P \| Q)$ 에는 어떤 일이 일어날까?
 
 <!--en:a121db39-->
-- **$p = 0$ 및 $q = 0$ 에서의 경계 극한:**
-  - $p(x) = 0 < q(x)$ ($u = 0$)인 곳의 기여분은 $f(0) = \lim_{u \downarrow 0} f(u)$ 에 대해 $q(x)\,f(0)$ 입니다.
-  - $q(x) = 0 < p(x)$ ($u \to \infty$)인 곳에서는 $\lim_{q \downarrow 0} q\,f(p/q) = p \lim_{t \to \infty} f(t)/t$ 로부터 $f'(\infty) = \lim_{t \to \infty} f(t)/t$ 에 대해 $p(x)\,f'(\infty)$ 를 얻습니다.
+- **$p = 0$ 및 $q = 0$ 에서의 경계 극한**:
+  - $p(x) = 0 < q(x)$ ($u = 0$)인 곳의 기여분은 $f(0) = \lim_{u \downarrow 0} f(u)$ 에 대해 $q(x)\,f(0)$ 이다.
+  - $q(x) = 0 < p(x)$ ($u \to \infty$)인 곳에서는 $\lim_{q \downarrow 0} q\,f(p/q) = p \lim_{t \to \infty} f(t)/t$ 로부터 $f'(\infty) = \lim_{t \to \infty} f(t)/t$ 에 대해 $p(x)\,f'(\infty)$ 를 얻는다.
 
 <!--en:c13c8c08-->
-- **서로소 점질량 위의 보편 상수 ($d \neq 0$):** $x = 0$ ($p=1, q=0$)과 $x = d$ ($p=0, q=1$)에서:
+- **서로소 점질량 위의 보편 상수 ($d \neq 0$)**: $x = 0$ ($p=1, q=0$)과 $x = d$ ($p=0, q=1$)에서:
   $$D_f(\delta_0 \| \delta_d) = f(0) + f'(\infty) \quad \text{for every } d \neq 0$$
-  - **순방향 KL ($u\log u$):** $f(0) = 0$, $f'(\infty) = \infty$ $\implies$ $D_{\textrm{KL}}(\delta_0 \| \delta_d) = \infty$.
-  - **젠센–섀넌:** $f(0) = \tfrac12\log 2$, $f'(\infty) = \tfrac12\log 2$ $\implies$ $\textrm{JS}(\delta_0, \delta_d) = \log 2$.
-  - **전변동 ($\tfrac12|u-1|$):** $f(0) = \tfrac12$, $f'(\infty) = \tfrac12$ $\implies$ $\textrm{TV}(\delta_0, \delta_d) = 1$.
+  - **순방향 KL ($u\log u$)**: $f(0) = 0$, $f'(\infty) = \infty$ $\implies$ $D_{\textrm{KL}}(\delta_0 \| \delta_d) = \infty$.
+  - **젠센–섀넌**: $f(0) = \tfrac12\log 2$, $f'(\infty) = \tfrac12\log 2$ $\implies$ $\textrm{JS}(\delta_0, \delta_d) = \log 2$.
+  - **전변동 ($\tfrac12|u-1|$)**: $f(0) = \tfrac12$, $f'(\infty) = \tfrac12$ $\implies$ $\textrm{TV}(\delta_0, \delta_d) = 1$.
 
 <!--en:8bc73778-->
 ::: {.slide title="예제 분포 쌍에서의 여섯 가지 f-발산 계산"}
@@ -570,7 +565,7 @@ $P$ 와 $Q$ 가 상대방이 0이 되는 영역에 질량을 둘 때 $D_f(P \| Q
 [수치 비교]{.kicker}
 
 <!--en:6d2b2ecb-->
-$P = (0.6, 0.3, 0.1)$ 과 $Q = (0.2, 0.5, 0.3)$ 에서 여섯 발산은 열 배 넘게 벌어지지만($0.091$ 부터 $1.013$), $2/f''(1)$ 을 곱해 스케일을 맞추면 $2\,\textrm{KL} = 0.79$, $4\,d_{\mathrm{H}}^2 = 0.74$, $8\,\textrm{JS} = 0.73$ 으로 거의 일치합니다:
+$P = (0.6, 0.3, 0.1)$ 과 $Q = (0.2, 0.5, 0.3)$ 에서 여섯 발산은 열 배 넘게 벌어지지만($0.091$ 부터 $1.013$), $2/f''(1)$ 을 곱해 스케일을 맞추면 $2\,\textrm{KL} = 0.79$, $4\,d_{\mathrm{H}}^2 = 0.74$, $8\,\textrm{JS} = 0.73$ 으로 거의 일치한다:
 
 <!--en:de0b39ff-->
 ::: {.slide title="국소 이차 정리: 모든 매끄러운 D_f는 국소적으로 일치한다"}
@@ -579,13 +574,13 @@ $P = (0.6, 0.3, 0.1)$ 과 $Q = (0.2, 0.5, 0.3)$ 에서 여섯 발산은 열 배 
 [이차 테일러 전개]{.kicker}
 
 <!--en:75673fae-->
-$u = 1$ 주위에서 $f(u)$ 를 전개하고 $\mathbb{E}_Q$ 를 취하면 일차항 $f'(1)\mathbb{E}_Q[u - 1] = 0$ 이 소거됩니다:
+$u = 1$ 주위에서 $f(u)$ 를 전개하고 $\mathbb{E}_Q$ 를 취하면 일차항 $f'(1)\mathbb{E}_Q[u - 1] = 0$ 이 소거된다:
 
 <!--en:6eab6dd2-->
-- **보편적 국소 기하학:** $P = Q$ 근방에서 $2\,\textrm{KL} \approx 4\,d_{\mathrm{H}}^2 \approx 8\,\textrm{JS} \approx \chi^2$ 입니다.
+- **보편적 국소 기하학**: $P = Q$ 근방에서 $2\,\textrm{KL} \approx 4\,d_{\mathrm{H}}^2 \approx 8\,\textrm{JS} \approx \chi^2$ 이다.
 
 <!--en:ced83017-->
-- **피셔 정보 계량:** $q_{\boldsymbol{\theta}+\mathbf{h}}$ 대 $q_{\boldsymbol{\theta}}$ 에서 $D_f(q_{\boldsymbol{\theta}+\mathbf{h}} \| q_{\boldsymbol{\theta}}) \approx \tfrac12 f''(1)\mathbf{h}^\top\mathbf{I}(\boldsymbol{\theta})\mathbf{h}$ 입니다.
+- **피셔 정보 계량**: $q_{\boldsymbol{\theta}+\mathbf{h}}$ 대 $q_{\boldsymbol{\theta}}$ 에서 $D_f(q_{\boldsymbol{\theta}+\mathbf{h}} \| q_{\boldsymbol{\theta}}) \approx \tfrac12 f''(1)\mathbf{h}^\top\mathbf{I}(\boldsymbol{\theta})\mathbf{h}$ 이다.
 
 <!--en:e1a13ee1-->
 ::: {.slide title="코드로 확인하는 국소 이차 수렴"}
@@ -594,7 +589,7 @@ $u = 1$ 주위에서 $f(u)$ 를 전개하고 $\mathbb{E}_Q$ 를 취하면 일차
 [점근적 일치]{.kicker}
 
 <!--en:ed728bed-->
-$P_t = Q + t(P - Q)$ 를 $Q$ 로 미끄러뜨리면 $r = 2t$ 가 되며, $t$ 가 $0.1$ 에서 $0.01$ 로 10분의 1이 될 때 $D_f(P_t \| Q)$ 와 $\tfrac12 f''(1)\chi^2(P_t \| Q)$ 사이의 상대 오차도 10분의 1로 줄어 $< 1\%$ 가 됩니다:
+$P_t = Q + t(P - Q)$ 를 $Q$ 로 미끄러뜨리면 $r = 2t$ 가 되며, $t$ 가 $0.1$ 에서 $0.01$ 로 10분의 1이 될 때 $D_f(P_t \| Q)$ 와 $\tfrac12 f''(1)\chi^2(P_t \| Q)$ 사이의 상대 오차도 10분의 1로 줄어 $< 1\%$ 가 된다:
 
 <!--en:bfded807-->
 ::: {.slide title="순방향 대 역방향 KL: 모드 포괄 대 모드 탐색"}
@@ -603,10 +598,10 @@ $P_t = Q + t(P - Q)$ 를 $Q$ 로 미끄러뜨리면 $r = 2t$ 가 되며, $t$ 가
 [모델링 선택으로서의 비대칭성]{.kicker}
 
 <!--en:b2b9ebe5-->
-- **순방향 KL $D_{\textrm{KL}}(P \| Q_{\boldsymbol{\theta}})$ (영 회피 / 모드 포괄):** 데이터 위에서 $q_{\boldsymbol{\theta}}(x) \to 0$ 이면 폭발하므로($f'(\infty) = \infty$) $P$ 의 모든 모드를 덮도록 퍼집니다(최대 가능도).
+- **순방향 KL $D_{\textrm{KL}}(P \| Q_{\boldsymbol{\theta}})$ (영 회피 / 모드 포괄)**: 데이터 위에서 $q_{\boldsymbol{\theta}}(x) \to 0$ 이면 폭발하므로($f'(\infty) = \infty$) $P$ 의 모든 모드를 덮도록 퍼진다(최대 가능도).
 
 <!--en:3e98d833-->
-- **역방향 KL $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}} \| P)$ (영 강제 / 모드 탐색):** 모델 표본 위에서 $p(x) \to 0$ 이면 폭발하므로($f(0) = \infty$) 비용 $-\log w_k$ 만 치르고 $P$ 의 단일 모드에 달라붙습니다(변분 추론, RLHF).
+- **역방향 KL $D_{\textrm{KL}}(Q_{\boldsymbol{\theta}} \| P)$ (영 강제 / 모드 탐색)**: 모델 표본 위에서 $p(x) \to 0$ 이면 폭발하므로($f(0) = \infty$) 비용 $-\log w_k$ 만 치르고 $P$ 의 단일 모드에 달라붙는다(변분 추론, RLHF).
 
 <!--en:09a0577a-->
 ::: {.slide title="이봉 혼합 분포에 단일 가우스 모델 적합하기"}
@@ -615,16 +610,16 @@ $P_t = Q + t(P - Q)$ 를 $Q$ 로 미끄러뜨리면 $r = 2t$ 가 되며, $t$ 가
 [오지정 모델의 거동]{.kicker}
 
 <!--en:30d8b99c-->
-비대칭 이봉 혼합 $P = 0.7\,\mathcal{N}(-2, 0.6^2) + 0.3\,\mathcal{N}(2, 0.6^2)$ 에 단일 가우스 $Q_{\boldsymbol{\theta}} = \mathcal{N}(\mu, \sigma^2)$ 을 적합해 봅시다:
+비대칭 이봉 혼합 $P = 0.7\,\mathcal{N}(-2, 0.6^2) + 0.3\,\mathcal{N}(2, 0.6^2)$ 에 단일 가우스 $Q_{\boldsymbol{\theta}} = \mathcal{N}(\mu, \sigma^2)$ 을 적합해 보자:
 
 <!--en:3132f1ec-->
-- **순방향 KL 정확 해 (적률 매칭):** $D_{\textrm{KL}}(P \| \mathcal{N}(\mu, \sigma^2))$ 최소화는 $P$ 의 평균과 분산을 그대로 맞춥니다:
+- **순방향 KL 정확 해 (적률 매칭)**: $D_{\textrm{KL}}(P \| \mathcal{N}(\mu, \sigma^2))$ 최소화는 $P$ 의 평균과 분산을 그대로 맞춘다:
   $$\mu^* = 0.7(-2) + 0.3(2) = -0.800, \qquad (\sigma^*)^2 = 0.6^2 + 0.7(0.3)(-2 - 2)^2 = 3.72 \implies \sigma^* = 1.929$$
 
 <!--en:dd8619d7-->
-- **역방향 KL 국소 최솟값 (모드 누락):** $Q_{\boldsymbol{\theta}}$ 가 혼합 가중치 $w_k$ 인 단일 성분 $\mathcal{N}(\mu_k, 0.6^2)$ 하나에 맞춰지면 그 모드 위에서 $p(x) \approx w_k q_{\boldsymbol{\theta}}(x)$ 이므로:
+- **역방향 KL 국소 최솟값 (모드 누락)**: $Q_{\boldsymbol{\theta}}$ 가 혼합 가중치 $w_k$ 인 단일 성분 $\mathcal{N}(\mu_k, 0.6^2)$ 하나에 맞춰지면 그 모드 위에서 $p(x) \approx w_k q_{\boldsymbol{\theta}}(x)$ 이므로:
   $$D_{\textrm{KL}}(Q_{\boldsymbol{\theta}} \| P) \approx \mathbb{E}_{Q_{\boldsymbol{\theta}}}\!\left[\log\frac{q_{\boldsymbol{\theta}}(x)}{w_k q_{\boldsymbol{\theta}}(x)}\right] = \log\frac{1}{w_k}$$
-  - $70\%$ 모드($\mu \approx -2, \sigma \approx 0.6$)에 안착하면 $\ln(1/0.7) \approx 0.357\text{ nats}$, $30\%$ 모드($\mu \approx +2$)에 안착하면 $\ln(1/0.3) \approx 1.204\text{ nats}$ 가 듭니다.
+  - $70\%$ 모드($\mu \approx -2, \sigma \approx 0.6$)에 안착하면 $\ln(1/0.7) \approx 0.357\text{ nats}$, $30\%$ 모드($\mu \approx +2$)에 안착하면 $\ln(1/0.3) \approx 1.204\text{ nats}$ 가 든다.
 
 <!--en:72e32557-->
 ::: {.slide title="모드 포괄 적합과 모드 탐색 적합 시각화"}
@@ -633,7 +628,7 @@ $P_t = Q + t(P - Q)$ 를 $Q$ 로 미끄러뜨리면 $r = 2t$ 가 되며, $t$ 가
 [수치 최적화 시연]{.kicker}
 
 <!--en:cddb9623-->
-역방향 KL이 타깃 표준 편차를 $>3\times$ 과소평가하며($\sigma = 0.603$ 대 $1.929$) 초깃값에 더 가까운 모드 쪽으로 수렴하는 모습에 주목하십시오:
+역방향 KL이 타깃 표준 편차를 $>3\times$ 과소평가하며($\sigma = 0.603$ 대 $1.929$) 초깃값에 더 가까운 모드 쪽으로 수렴하는 모습에 주목할 것:
 
 <!--en:f562d955-->
 ::: {.slide title="전변동과 최적 단일 표본 검정"}
@@ -642,17 +637,17 @@ $P_t = Q + t(P - Q)$ 를 $Q$ 로 미끄러뜨리면 $r = 2t$ 가 되며, $t$ 가
 [전변동의 작동 의미]{.kicker}
 
 <!--en:4a226d0e-->
-전변동 거리 $\textrm{TV}(P, Q) = 0.4$ 는 물리적으로 무엇을 보장할까요?
+전변동 거리 $\textrm{TV}(P, Q) = 0.4$ 는 물리적으로 무엇을 보장할까?
 
 <!--en:35fe36e8-->
-- **최악 사건 확률 격차:**
+- **최악 사건 확률 격차**:
   $$\textrm{TV}(P, Q) = \frac{1}{2}\sum_x |p(x) - q(x)| = \sup_{A} |P(A) - Q(A)|$$
 
 <!--en:affdb15d-->
-- **최적 분리 사건:** $p - q$ 의 양수 엽과 음수 엽의 넓이가 같으므로 $A^\star = \{x : p(x) > q(x)\}$ 에서 상한이 달성됩니다.
+- **최적 분리 사건**: $p - q$ 의 양수 엽과 음수 엽의 넓이가 같으므로 $A^\star = \{x : p(x) > q(x)\}$ 에서 상한이 달성된다.
 
 <!--en:83297bbe-->
-- **가설 검정 상한:** $P$ 또는 $Q$ 에서 동일 확률로 뽑은 표본 하나가 주어졌을 때 *어떤* 검출기(GAN 판별자나 AI 텍스트 검출기)도 최대 $\tfrac12(1 + \textrm{TV}(P, Q))$ 의 확률로만 성공합니다.
+- **가설 검정 상한**: $P$ 또는 $Q$ 에서 동일 확률로 뽑은 표본 하나가 주어졌을 때 *어떤* 검출기(GAN 판별자나 AI 텍스트 검출기)도 최대 $\tfrac12(1 + \textrm{TV}(P, Q))$ 의 확률로만 성공한다.
 
 <!--en:b5378fe9-->
 ::: {.slide title="Pinsker 부등식: KL로 전변동 상한 잡기"}
@@ -661,13 +656,13 @@ $P_t = Q + t(P - Q)$ 를 $Q$ 로 미끄러뜨리면 $r = 2t$ 가 되며, $t$ 가
 [로그-합을 통한 2단계 증명]{.kicker}
 
 <!--en:7c094f5d-->
-**Pinsker 부등식**은 로그 확률 발산을 통해 최악 사건 확률 변화량의 상한을 제공합니다:
+**Pinsker 부등식**은 로그 확률 발산을 통해 최악 사건 확률 변화량의 상한을 제공한다:
 
 <!--en:c70cf2da-->
-- **1단계 ($A^\star = \{p > q\}$ 로 거칠게 묶기):** $a = P(A^\star), b = Q(A^\star)$ ($a - b = \textrm{TV}$)로 두면 데이터 처리에 의해 $D_{\textrm{KL}}(P \| Q) \ge D_{\textrm{KL}}(\textrm{Ber}(a) \| \textrm{Ber}(b))$ 입니다.
+- **1단계 ($A^\star = \{p > q\}$ 로 거칠게 묶기)**: $a = P(A^\star), b = Q(A^\star)$ ($a - b = \textrm{TV}$)로 두면 데이터 처리에 의해 $D_{\textrm{KL}}(P \| Q) \ge D_{\textrm{KL}}(\textrm{Ber}(a) \| \textrm{Ber}(b))$ 이다.
 
 <!--en:a5d8f31b-->
-- **2단계 (베르누이 곡률 $\ge 4$):** $\frac{d^2}{da^2}D_{\textrm{KL}}(\textrm{Ber}(a)\|\textrm{Ber}(b)) = \frac{1}{a(1-a)} \ge 4 \implies D_{\textrm{KL}} \ge 2(a - b)^2$.
+- **2단계 (베르누이 곡률 $\ge 4$)**: $\frac{d^2}{da^2}D_{\textrm{KL}}(\textrm{Ber}(a)\|\textrm{Ber}(b)) = \frac{1}{a(1-a)} \ge 4 \implies D_{\textrm{KL}} \ge 2(a - b)^2$.
 
 <!--en:398ee9f9-->
 ::: {.slide title="Pinsker 부등식의 최적성과 한계"}
@@ -676,7 +671,7 @@ $P_t = Q + t(P - Q)$ 를 $Q$ 로 미끄러뜨리면 $r = 2t$ 가 되며, $t$ 가
 [몬테카를로 검증]{.kicker}
 
 <!--en:45cf88e7-->
-$10{,}000$ 개의 무작위 5결과 쌍에서 $\textrm{TV}/\sqrt{\textrm{KL}/2}$ 는 중앙값이 약 $0.78$ 이고 절대 $1$ 을 넘지 않으며, 거의 공정한 동전($\delta \to 0$)은 상수 $\tfrac12$ 을 더 개선할 수 없음을 증명합니다:
+$10{,}000$ 개의 무작위 5결과 쌍에서 $\textrm{TV}/\sqrt{\textrm{KL}/2}$ 는 중앙값이 약 $0.78$ 이고 절대 $1$ 을 넘지 않으며, 거의 공정한 동전($\delta \to 0$)은 상수 $\tfrac12$ 을 더 개선할 수 없음을 증명한다:
 
 <!--en:9f3e4b59-->
 ::: {.slide title="f-발산을 위한 데이터 처리 부등식"}
@@ -685,19 +680,19 @@ $10{,}000$ 개의 무작위 5결과 쌍에서 $\textrm{TV}/\sqrt{\textrm{KL}/2}$
 [채널 아래에서의 단조성]{.kicker}
 
 <!--en:87468d20-->
-특성 추출기, 양자화기 또는 무작위 변환이 두 분포 $P$ 와 $Q$ 를 더 구별하기 쉽게 만들 수 있을까요?
+특성 추출기, 양자화기 또는 무작위 변환이 두 분포 $P$ 와 $Q$ 를 더 구별하기 쉽게 만들 수 있을까?
 
 <!--en:f6bf90dc-->
-- **마르코프 채널 변환:** $x \mapsto y$ 로 사상하는 전이 커널 $\kappa(y \mid x)$ 는 출력 분포 $(P\kappa)(y) = \sum_x \kappa(y \mid x)p(x)$ 와 $(Q\kappa)(y) = \sum_x \kappa(y \mid x)q(x)$ 를 만듭니다.
+- **마르코프 채널 변환**: $x \mapsto y$ 로 사상하는 전이 커널 $\kappa(y \mid x)$ 는 출력 분포 $(P\kappa)(y) = \sum_x \kappa(y \mid x)p(x)$ 와 $(Q\kappa)(y) = \sum_x \kappa(y \mid x)q(x)$ 를 만든다.
 
 <!--en:78178fc3-->
-- **보편 수축 정리:** 각 출력 $y$ 에 대한 사후 가중치 $\frac{\kappa(y \mid x)q(x)}{(Q\kappa)(y)}$ 아래에서 젠센 부등식을 적용하면 *모든* $f$-발산에 대해 다음이 증명됩니다:
+- **보편 수축 정리**: 각 출력 $y$ 에 대한 사후 가중치 $\frac{\kappa(y \mid x)q(x)}{(Q\kappa)(y)}$ 아래에서 젠센 부등식을 적용하면 *모든* $f$-발산에 대해 다음이 증명된다:
   $$D_f(P\kappa \,\|\, Q\kappa) \le D_f(P \| Q)$$
 
 <!--en:17a147dd-->
-- **딥러닝에서의 두 가지 핵심 귀결:**
-  1. 추출된 특성 $\phi(x)$ 위에서 잰 모든 발산은 원시 입력 공간 발산 $D_f(P \| Q)$ 의 *하한*입니다.
-  2. 모든 가역 변환 $\phi$ 는 양방향 채널로 작용하여 $D_f(\phi_\# P \| \phi_\# Q) = D_f(P \| Q)$ 를 강제합니다(**좌표 스케일 불변성**).
+- **딥러닝에서의 두 가지 핵심 귀결**:
+  1. 추출된 특성 $\phi(x)$ 위에서 잰 모든 발산은 원시 입력 공간 발산 $D_f(P \| Q)$ 의 *하한*이다.
+  2. 모든 가역 변환 $\phi$ 는 양방향 채널로 작용하여 $D_f(\phi_\# P \| \phi_\# Q) = D_f(P \| Q)$ 를 강제한다(**좌표 스케일 불변성**).
 
 <!--en:0f3c0d69-->
 ::: {.slide title="르장드르–펜셸 켤레와 접선 하한"}
@@ -706,19 +701,19 @@ $10{,}000$ 개의 무작위 5결과 쌍에서 $\textrm{TV}/\sqrt{\textrm{KL}/2}$
 [볼록 쌍대성 기초]{.kicker}
 
 <!--en:9bb70ea3-->
-$P$ 와 $Q$ 의 표본만 있고 $p(x)/q(x)$ 를 계산할 수 없을 때 어떻게 $D_f(P \| Q)$ 를 추정할 수 있을까요?
+$P$ 와 $Q$ 의 표본만 있고 $p(x)/q(x)$ 를 계산할 수 없을 때 어떻게 $D_f(P \| Q)$ 를 추정할 수 있을까?
 
 <!--en:6e12250f-->
-- **볼록 켤레:** 모든 볼록 함수 $f(u)$ 는 기울기 $t$, 세로절편 $-f^*(t)$ 인 접선들의 상위 포락선입니다:
+- **볼록 켤레**: 모든 볼록 함수 $f(u)$ 는 기울기 $t$, 세로절편 $-f^*(t)$ 인 접선들의 상위 포락선이다:
   $$f^*(t) = \sup_{u}\big(ut - f(u)\big)$$
 
 <!--en:0c78ae36-->
-- **펜셸–영 부등식:** 모든 $u$ 와 기울기 $t$ 에 대해:
+- **펜셸–영 부등식**: 모든 $u$ 와 기울기 $t$ 에 대해:
   $$f(u) \ge ut - f^*(t)$$
-  등호는 $t = f'(u)$ 에서 성립합니다.
+  등호는 $t = f'(u)$ 에서 성립한다.
 
 <!--en:fc7e0846-->
-- **예시:** $f(u) = u\log u$ $\implies$ $f^*(t) = e^{t-1}$; $f(u) = (u-1)^2$ $\implies$ $f^*(t) = t + t^2/4$.
+- **예시**: $f(u) = u\log u$ $\implies$ $f^*(t) = e^{t-1}$; $f(u) = (u-1)^2$ $\implies$ $f^*(t) = t + t^2/4$.
 
 <!--en:c82e92cb-->
 ::: {.slide title="변분 크리틱 하한과 f-GAN 학습"}
@@ -727,13 +722,13 @@ $P$ 와 $Q$ 의 표본만 있고 $p(x)/q(x)$ 를 계산할 수 없을 때 어떻
 [표본으로부터 발산 추정하기]{.kicker}
 
 <!--en:550d7b1b-->
-$f(p/q) \ge (p/q)T(x) - f^*(T(x))$ 를 적용하고 $Q$ 아래에서 평균을 내면 미지의 밀도비가 사라집니다:
+$f(p/q) \ge (p/q)T(x) - f^*(T(x))$ 를 적용하고 $Q$ 아래에서 평균을 내면 미지의 밀도비가 사라진다:
 
 <!--en:0bec12ef-->
-- **최적 크리틱:** $T^\star(x) = f'(p(x)/q(x))$ 에서 등호에 도달합니다(KL은 $1 + \log(p/q)$, $\chi^2$ 은 $2(p/q - 1)$).
+- **최적 크리틱**: $T^\star(x) = f'(p(x)/q(x))$ 에서 등호에 도달한다(KL은 $1 + \log(p/q)$, $\chi^2$ 은 $2(p/q - 1)$).
 
 <!--en:3a60eb48-->
-- **원조 GAN:** $T(x) = \log D(x)$ 와 $-f^*(T) = \log(1 - D(x))$ 를 대입하면 $2\,\textrm{JS}(P, Q) - \log 4$ 가 복원됩니다.
+- **원조 GAN**: $T(x) = \log D(x)$ 와 $-f^*(T) = \log(1 - D(x))$ 를 대입하면 $2\,\textrm{JS}(P, Q) - \log 4$ 가 복원된다.
 
 <!--en:4ed23151-->
 ::: {.slide title="JS 쌍대로서 원조 GAN 복원하기"}
@@ -742,17 +737,17 @@ $f(p/q) \ge (p/q)T(x) - f^*(T(x))$ 를 적용하고 $Q$ 아래에서 평균을 �
 [이진 교차 엔트로피 판별자]{.kicker}
 
 <!--en:b4518337-->
-Goodfellow et al. (2014)의 원조 GAN 목적 함수는 $f$-GAN 크리틱 하한의 특수 사례입니다:
+Goodfellow et al. (2014)의 원조 GAN 목적 함수는 $f$-GAN 크리틱 하한의 특수 사례이다:
 
 <!--en:5022494d-->
-- **1. 발산 함수와 켤레 선택:** $f(u) = u\log u - (u+1)\log(u+1)$ 로 두면 $t < 0$ 에서의 볼록 켤레는 $f^*(t) = -\log(1 - e^t)$ 입니다.
+- **1. 발산 함수와 켤레 선택**: $f(u) = u\log u - (u+1)\log(u+1)$ 로 두면 $t < 0$ 에서의 볼록 켤레는 $f^*(t) = -\log(1 - e^t)$ 이다.
 
 <!--en:5bcd9439-->
-- **2. 시그모이드 판별자 $D(x) \in (0, 1)$ 로 크리틱 매개변수화:** $T(x) = \log D(x)$ 로 두면 $-f^*(T(x))$ 가 $\log(1 - D(x))$ 로 바뀌어 이진 교차 엔트로피 게임을 얻습니다:
+- **2. 시그모이드 판별자 $D(x) \in (0, 1)$ 로 크리틱 매개변수화**: $T(x) = \log D(x)$ 로 두면 $-f^*(T(x))$ 가 $\log(1 - D(x))$ 로 바뀌어 이진 교차 엔트로피 게임을 얻는다:
   $$\mathbb{E}_{x \sim P}[T(x)] - \mathbb{E}_{x \sim Q}[f^*(T(x))] = \mathbb{E}_{x \sim P}[\log D(x)] + \mathbb{E}_{x \sim Q}[\log(1 - D(x))]$$
 
 <!--en:f5f91702-->
-- **3. 최적 판별자와 JS 값:** $T^\star(x) = f'(p/q) = \log\frac{p(x)}{p(x)+q(x)}$ 로 두면 베이즈 최적 판별자 $D^\star(x) = \frac{p(x)}{p(x)+q(x)}$ 를 얻습니다. $f(u) = 2f_{\textrm{JS}}(u) - (u-1)\log 2 - \log 4$ 이므로 $D^\star$ 에서의 값은 정확히 $2\,\textrm{JS}(P, Q) - \log 4$ 입니다.
+- **3. 최적 판별자와 JS 값**: $T^\star(x) = f'(p/q) = \log\frac{p(x)}{p(x)+q(x)}$ 로 두면 베이즈 최적 판별자 $D^\star(x) = \frac{p(x)}{p(x)+q(x)}$ 를 얻는다. $f(u) = 2f_{\textrm{JS}}(u) - (u-1)\log 2 - \log 4$ 이므로 $D^\star$ 에서의 값은 정확히 $2\,\textrm{JS}(P, Q) - \log 4$ 이다.
 
 <!--en:7a208edc-->
 ::: {.slide title="적대적 크리틱 하한의 실전 함정"}
@@ -761,7 +756,7 @@ Goodfellow et al. (2014)의 원조 GAN 목적 함수는 $f$-GAN 크리틱 하한
 [과소추정과 그레이디언트 소실]{.kicker}
 
 <!--en:451e39b2-->
-$P = (0.6, 0.3, 0.1)$ 대 $Q = (0.2, 0.5, 0.3)$ ($\chi^2 = 1.0133$) 위에서 경사 상승법으로 $\chi^2$ 크리틱을 학습하면 변분 하한의 두 가지 구조적 한계가 드러납니다:
+$P = (0.6, 0.3, 0.1)$ 대 $Q = (0.2, 0.5, 0.3)$ ($\chi^2 = 1.0133$) 위에서 그레이디언트 상승법으로 $\chi^2$ 크리틱을 학습하면 변분 하한의 두 가지 구조적 한계가 드러난다:
 
 <!--en:56b2d661-->
 ::: {.slide title="적대적 크리틱 하한의 실전 함정 (계속)"}
@@ -770,7 +765,7 @@ $P = (0.6, 0.3, 0.1)$ 대 $Q = (0.2, 0.5, 0.3)$ ($\chi^2 = 1.0133$) 위에서 �
 [과소추정과 그레이디언트 소실]{.kicker}
 
 <!--en:a8ecc767-->
-- **하향 편향과 서로소 지지집합 포화:** 불완전한 모든 크리틱($2T^\star$ 를 포함한 $T \neq T^\star$)은 $D_f$ 를 $\tfrac14\mathbb{E}_Q[(T - T^\star)^2]$ 만큼 과소추정하며, 서로소 지지집합에서는 $T^\star$ 가 상수(데이터에서 $f'(\infty)$, 모델 표본에서 $f'(0)$)가 되어 생성자에 그레이디언트 0을 줍니다.
+- **하향 편향과 서로소 지지집합 포화**: 불완전한 모든 크리틱($2T^\star$ 를 포함한 $T \neq T^\star$)은 $D_f$ 를 $\tfrac14\mathbb{E}_Q[(T - T^\star)^2]$ 만큼 과소추정하며, 서로소 지지집합에서는 $T^\star$ 가 상수(데이터에서 $f'(\infty)$, 모델 표본에서 $f'(0)$)가 되어 생성자에 그레이디언트 0을 준다.
 
 <!--en:8a0fca79-->
 ::: {.slide title="개념 점검: f-발산, Pinsker 부등식 및 크리틱"}
@@ -779,28 +774,28 @@ $P = (0.6, 0.3, 0.1)$ 대 $Q = (0.2, 0.5, 0.3)$ ($\chi^2 = 1.0133$) 위에서 �
 [이해도 점검]{.kicker}
 
 <!--en:46195ee5-->
-다음 세 가지 계산을 풀어 보십시오:
+다음 세 가지 계산을 풀어 보자:
 
 <!--en:8607d451-->
-1. **손계산:** $P = (0.6, 0.3, 0.1)$ 과 $Q = (0.2, 0.5, 0.3)$ 에 대해 $\textrm{TV}(P, Q)$ 와 피어슨 $\chi^2(P \| Q)$ 를 구하십시오. 어느 결과가 $\chi^2(P \| Q)$ 를 지배하며 그 이유는 무엇입니까?
+1. **손계산**: $P = (0.6, 0.3, 0.1)$ 과 $Q = (0.2, 0.5, 0.3)$ 에 대해 $\textrm{TV}(P, Q)$ 와 피어슨 $\chi^2(P \| Q)$ 를 구하라. 어느 결과가 $\chi^2(P \| Q)$ 를 지배하며 그 이유는 무엇인가?
 
 <!--en:36c84f7d-->
-2. **AI 텍스트 검출기 상한:** 사람이 쓴 텍스트 $P$ 와 LLM 텍스트 $Q$ 가 $D_{\textrm{KL}}(P \| Q) = 0.02\text{ nats}$ 를 만족한다고 합시다. $50/50$ 혼합에서 단일 표본 검출기가 달성할 수 있는 최고 정확도는 얼마입니까? 텍스트를 특성 추출기에 통과시키면 도움이 됩니까?
+2. **AI 텍스트 검출기 상한**: 사람이 쓴 텍스트 $P$ 와 LLM 텍스트 $Q$ 가 $D_{\textrm{KL}}(P \| Q) = 0.02\text{ nats}$ 를 만족한다고 하자. $50/50$ 혼합에서 단일 표본 검출기가 달성할 수 있는 최고 정확도는 얼마인가? 텍스트를 특성 추출기에 통과시키면 도움이 되는가?
 
 <!--en:1e76f097-->
-3. **크리틱 점수 해석:** $\chi^2$ 켤레 $f^*(t) = t + t^2/4$ 로 학습한 크리틱이 새로운 평가 세트 위에서 $\mathbb{E}_P[T] - \mathbb{E}_Q[f^*(T)] = 0.70$ 을 보고합니다. 참 $\chi^2(P \| Q)$ 에 대해 어떤 결론을 내릴 수 있습니까?
+3. **크리틱 점수 해석**: $\chi^2$ 켤레 $f^*(t) = t + t^2/4$ 로 학습한 크리틱이 새로운 평가 세트 위에서 $\mathbb{E}_P[T] - \mathbb{E}_Q[f^*(T)] = 0.70$ 을 보고한다. 참 $\chi^2(P \| Q)$ 에 대해 어떤 결론을 내릴 수 있는가?
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:74040711-->
-1. **TV와 $\chi^2$:** $\textrm{TV} = \tfrac12(0.4 + 0.2 + 0.2) = 0.40$($A^\star = \{1\}$ 에서 달성)입니다. $\chi^2 = \frac{0.4^2}{0.2} + \frac{0.2^2}{0.5} + \frac{0.2^2}{0.3} = 0.80 + 0.08 + 0.133 = 1.0133$ 이며, $\chi^2$ 이 $q_1 = 0.2$ 로 나누기 때문에 결과 $1$ 이 $0.80$ 을 차지합니다.
+1. **TV와 $\chi^2$**: $\textrm{TV} = \tfrac12(0.4 + 0.2 + 0.2) = 0.40$($A^\star = \{1\}$ 에서 달성)이다. $\chi^2 = \frac{0.4^2}{0.2} + \frac{0.2^2}{0.5} + \frac{0.2^2}{0.3} = 0.80 + 0.08 + 0.133 = 1.0133$ 이며, $\chi^2$ 이 $q_1 = 0.2$ 로 나누기 때문에 결과 $1$ 이 $0.80$ 을 차지한다.
 
 <!--en:28134c63-->
-2. **검출기 상한:** Pinsker 부등식에 의해 $\textrm{TV}(P, Q) \le \sqrt{0.02/2} = 0.10$ 이므로 최고 정확도는 $\tfrac12(1 + \textrm{TV}) \le 55\%$ 입니다. 데이터 처리 부등식에 의해 어떤 특성 추출기도 $D_{\textrm{KL}}$ 이나 $\textrm{TV}$ 를 키울 수 없습니다.
+2. **검출기 상한**: Pinsker 부등식에 의해 $\textrm{TV}(P, Q) \le \sqrt{0.02/2} = 0.10$ 이므로 최고 정확도는 $\tfrac12(1 + \textrm{TV}) \le 55\%$ 이다. 데이터 처리 부등식에 의해 어떤 특성 추출기도 $D_{\textrm{KL}}$ 이나 $\textrm{TV}$ 를 키울 수 없다.
 
 <!--en:6b89d838-->
-3. **크리틱 하한:** 새로운 표본 위에서 기댓값 의미로 $\chi^2(P \| Q) \ge 0.70$ 이라는 보증된 하한을 얻지만, $T \neq T^\star$ 라면 참값은 그보다 훨씬 클 수 있습니다(참값이 $1.0133$ 이었던 경사 상승 5스텝 시점처럼).
+3. **크리틱 하한**: 새로운 표본 위에서 기댓값 의미로 $\chi^2(P \| Q) \ge 0.70$ 이라는 보증된 하한을 얻지만, $T \neq T^\star$ 라면 참값은 그보다 훨씬 클 수 있다(참값이 $1.0133$ 이었던 경사 상승 5스텝 시점처럼).
 
 <!--en:9bc079c4-->
 ::: {.slide title="요약: f-발산족과 변분 쌍대"}
@@ -818,7 +813,7 @@ $P = (0.6, 0.3, 0.1)$ 대 $Q = (0.2, 0.5, 0.3)$ ($\chi^2 = 1.0133$) 위에서 �
 | **순방향 대 역방향 KL** | $\mathbb{E}_P[\log(p/q)]$ 대 $\mathbb{E}_Q[\log(q/p)]$ | $f'(\infty) = \infty$ (순방향) 대 $f(0) = \infty$ (역방향) | 순방향 KL(MLE)은 모든 모드를 포괄; 역방향 KL(VI)은 단일 모드에 안착하고 분산을 과소추정 |
 
 <!--en:ebb109ef-->
-| **전변동 (TV)** | $\tfrac12\|p-q\|_1 = \sup_A |P(A)-Q(A)|$ | 최적 단일 표본 검정 정확도는 $\tfrac12(1 + \textrm{TV})$ | $[0, 1]$ 범위의 진정한 거리; 서로소 지지집합에서 $1$ 로 포화 |
+| **전변동(TV)** | $\tfrac12\|p-q\|_1 = \sup_A |P(A)-Q(A)|$ | 최적 단일 표본 검정 정확도는 $\tfrac12(1 + \textrm{TV})$ | $[0, 1]$ 범위의 진정한 거리; 서로소 지지집합에서 $1$ 로 포화 |
 
 <!--en:0cdbbbb2-->
 | **Pinsker 부등식** | $\textrm{TV}(P, Q) \le \sqrt{\tfrac12 D_{\textrm{KL}}(P \| Q)}$ | $P \to Q$ 에서 최적 상수 $1/2$; 역은 성립하지 않음 | KL 신뢰 영역(PPO)을 최악 사건 확률 한계로 변환 |

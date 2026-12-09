@@ -95,7 +95,7 @@ $Y$ 를 관측해도 $X$ 에 대해 새로운 정보를 전혀 주지 않는 특
 직관적으로 띠별 평균들을 다시 평균 내면 전체 평균이 복원되어야 하고, 전체 분산은 띠 내부의 퍼짐과 띠 사이의 퍼짐의 합으로 나뉘어야 합니다. 두 명제 모두 성립하며, 특히 두 번째 명제가 매우 유용합니다.
 
 <!--en:9035992c-->
-**명제 (전체 기댓값과 전체 분산의 법칙).** *$X,Y$ 가 결합 밀도를 갖고 $X$ 의 분산이 유한하다고 하자(이산 쌍의 경우 적분을 합으로 바꾸면 동일한 항등식이 성립한다). 그러면 다음이 성립한다.*
+**명제 (전체 기댓값과 전체 분산의 법칙).** *$X,Y$ 가 결합 밀도를 갖고 $X$ 의 분산이 유한하다고 합시다(이산 쌍의 경우 적분을 합으로 바꾸면 동일한 항등식이 성립합니다). 그러면 다음이 성립합니다.*
 
 <!--en:5037c2b1-->
 **증명.** *탑 성질*(tower property)이라 불리는 첫 번째 항등식을 보이기 위해 안쪽 기댓값을 풀어 쓰고 연쇄 법칙 $p_{X\mid Y}(x\mid y)\,p_Y(y)=p_{X,Y}(x,y)$ 를 적용해 띠들을 다시 결합 밀도로 합칩니다.
@@ -110,10 +110,10 @@ $Y$ 를 관측해도 $X$ 에 대해 새로운 정보를 전혀 주지 않는 특
 두 식을 더하면 가운데 항 $\mathbb{E}[(\mathbb{E}[X\mid Y])^2]$ 이 소거되어 $\mathbb{E}[X^2]-\mathbb{E}[X]^2=\textrm{Var}(X)$ 만 남습니다. $\blacksquare$
 
 <!--en:8c199b27-->
-두 번째 항등식은 우변에 나타나는 E, V, V, E 패턴을 따서 흔히 *Eve의 법칙*(Eve's law)이라 부릅니다. 이 법칙은 $X$ 의 전체 분산을 두 조각으로 쪼갭니다. 하나는 각 띠 내부 분산의 평균으로 $Y$ 를 알아도 결코 제거할 수 없는 부분이고, 다른 하나는 띠 평균들 자체의 분산으로 $Y$ 가 설명해 주는 부분입니다. 통계학자들은 데이터의 변동을 그룹별로 귀속시킬 때 분산 분석이라는 이름 아래 이 분해를 사용합니다. 이제 보이겠지만 같은 분해가 앞서 던진 회귀 질문도 해결해 줍니다.
+두 번째 항등식은 우변에 나타나는 E, V, V, E 패턴을 따서 흔히 *Eve의 법칙*이라 부릅니다. 이 법칙은 $X$ 의 전체 분산을 두 조각으로 쪼갭니다. 하나는 각 띠 내부 분산의 평균으로 $Y$ 를 알아도 결코 제거할 수 없는 부분이고, 다른 하나는 띠 평균들 자체의 분산으로 $Y$ 가 설명해 주는 부분입니다. 통계학자들은 데이터의 변동을 그룹별로 귀속시킬 때 분산 분석이라는 이름 아래 이 분해를 사용합니다. 이제 보이겠지만 같은 분해가 앞서 던진 회귀 질문도 해결해 줍니다.
 
 <!--en:1ef63c3b-->
-**명제 (조건부 평균은 최적의 제곱 오차 예측기이다).** *$X$ 의 분산이 유한하고 $h$ 가 $\mathbb{E}[h(Y)^2]<\infty$ 를 만족하는 임의의 함수라고 하자. 그러면 다음이 성립한다.*
+**명제 (최적 제곱 오차 예측기로서의 조건부 평균).** *$X$ 의 분산이 유한하고 $h$ 가 $\mathbb{E}[h(Y)^2]<\infty$ 를 만족하는 임의의 함수라고 합시다. 그러면 다음이 성립합니다.*
 
 <!--en:5a6743c0-->
 **증명.** $m(Y)=\mathbb{E}[X\mid Y]$ 라 쓰고 예측 오차를 $X-h(Y)=(X-m(Y))+(m(Y)-h(Y))$ 의 두 부분으로 나눕니다. 이를 제곱하면 두 제곱항과 교차항 하나가 나오는데, 교차항만 주의 깊게 살펴보면 됩니다. 첫 번째 제곱항의 기댓값은 탑 성질에 의해 $\mathbb{E}[\textrm{Var}(X\mid Y)]$ 입니다. 교차항 $2(X-m(Y))(m(Y)-h(Y))$ 는 조건부 평균이 0입니다. 인자 $m(Y)-h(Y)$ 는 $Y$ 에만 의존하므로 띠 평균 밖으로 빠져나오고, 남는 $\mathbb{E}[X-m(Y)\mid Y]=m(Y)-m(Y)=0$ 이 되기 때문입니다. 탑 성질에 의해 그 전체 평균 역시 0입니다. $\blacksquare$
@@ -198,7 +198,7 @@ $X$ 와 $Y$ 가 독립이면 공분산이 사라져 분산이 단순히 더해�
 :numref:`sec_prob` 에서는 $\rho$ 가 언제나 $-1$ 과 $1$ 사이에 놓인다고 소개했습니다. 이제 그 상하한을 직접 증명하고 등호가 정확히 언제 성립하는지 확인해 봅시다.
 
 <!--en:f64523fb-->
-**명제 (상관계수의 범위).** *유한하고 0이 아닌 분산을 갖는 임의의 $X,Y$ 에 대해 $-1\le\rho(X,Y)\le 1$ 이다. 등호가 성립할 필요충분조건은 상수 $c\ne0$ 와 $d$ 에 대해 확률 1로 $Y=cX+d$ 인 것이며, $c>0$ 일 때 $\rho=1$, $c<0$ 일 때 $\rho=-1$ 이다.*
+**명제 (상관계수의 범위).** *유한하고 0이 아닌 분산을 갖는 임의의 $X,Y$ 에 대해 $-1\le\rho(X,Y)\le 1$ 입니다. 등호가 성립할 필요충분조건은 상수 $c\ne0$ 과 $d$ 에 대해 확률 1로 $Y=cX+d$ 인 것이며, $c>0$ 일 때 $\rho=1$, $c<0$ 일 때 $\rho=-1$ 입니다.*
 
 <!--en:a6e1aa68-->
 **증명.** 분산은 결코 음수가 될 수 없으므로 모든 실수 $t$ 에 대해 $\textrm{Var}(tX+Y)\ge 0$ 입니다. 합의 분산 공식과 아핀 스케일링 규칙을 적용하면 이는 $t$ 에 대한 이차식이 됩니다.
@@ -228,7 +228,7 @@ $n$ 개의 변수를 동시에 다룰 때는 모든 쌍마다 공분산이 존�
 대각선에는 개별 분산들이 놓이고 비대각 원소에는 쌍별 공분산들이 놓입니다. $\textrm{Cov}(X_i,X_j)=\textrm{Cov}(X_j,X_i)$ 이므로 이 행렬은 대칭입니다. 또한 양의 준정부호이기도 합니다. 임의의 고정된 벡터 $\mathbf a$ 에 대해 스칼라 사영 $\mathbf a^\top\mathbf X=\sum_i a_iX_i$ 의 편차는 $\mathbf a^\top(\mathbf X-\boldsymbol\mu)$ 이므로 다음이 성립합니다.
 
 <!--en:3eb12e1b-->
-말로 풀면 이차 형식 $\mathbf a^\top\boldsymbol\Sigma\,\mathbf a$ 는 데이터를 방향 $\mathbf a$ 위로 사영했을 때의 분산이며, 분산은 결코 음수가 될 수 없습니다. 다트의 경우 $\boldsymbol\Sigma=\operatorname{diag}(\tfrac14,\tfrac14)$ 로서 두 좌표는 비상관이고 똑같은 정도로 퍼져 있습니다. 책의 뒷부분에서 $\boldsymbol\Sigma$ 의 고유벡터는 주성분 분석의 방향(:numref:`sec_mdl-svd-low-rank`)이자 다변량 가우시안 분포의 타원형 등고선 축(:numref:`sec_mdl-distributions`)으로 다시 등장합니다.
+말로 풀면 이차 형식 $\mathbf a^\top\boldsymbol\Sigma\,\mathbf a$ 는 데이터를 방향 $\mathbf a$ 위로 사영했을 때의 분산이며, 분산은 결코 음수가 될 수 없습니다. 다트의 경우 $\boldsymbol\Sigma=\operatorname{diag}(\tfrac14,\tfrac14)$ 로서 두 좌표는 비상관이고 똑같은 정도로 퍼져 있습니다. 책의 뒷부분에서 $\boldsymbol\Sigma$ 의 고유벡터는 주성분 분석의 방향(:numref:`sec_mdl-svd-low-rank`)이자 다변량 가우스 분포의 타원형 등고선 축(:numref:`sec_mdl-distributions`)으로 다시 등장합니다.
 
 <!--en:e6e593f6-->
 ## 확률 변수의 변환
@@ -249,10 +249,10 @@ $g$ 가 직선을 늘이는 곳에서는 같은 확률이 더 넓은 구간에 �
 ![변수 변환. $p_X$ 아래에서 폭이 $\Delta x$ 인 구간(아래쪽)은 $g$ 에 의해 $p_Y$ 아래에서 폭이 $\Delta y=g'(x)\,\Delta x$ 인 구간(왼쪽)으로 사상됩니다. 색칠된 두 영역은 동일한 확률을 나타내므로, $g$ 가 구간을 늘이는 곳($\Delta y>\Delta x$)에서는 밀도 $p_Y$ 가 인자 $|g'(x)|$ 만큼 낮아져야 합니다. 여기서는 $X\sim\mathcal N(0,1)$, $Y=e^X$ 입니다.](../img/mdl-prob-change-of-variables.svg)
 
 <!--en:08601335-->
-**명제 (1차원 변수 변환).** *$X$ 가 $P(X\in I)=1$ 인 열린구간 $I$ 위에서 연속인 밀도 $p_X$ 를 갖고, $g:I\to\mathbb{R}$ 가 연속 미분 가능하며 $I$ 위에서 $g'\ne0$ 이어서 $g$ 가 순단조 일대일 함수라고 하자. 그러면 $Y=g(X)$ 는 다음 밀도를 갖는다.*
+**명제 (1차원 변수 변환).** *$X$ 가 $P(X\in I)=1$ 인 열린구간 $I$ 위에서 연속인 밀도 $p_X$ 를 갖고, $g:I\to\mathbb{R}$ 이 연속 미분 가능하며 $I$ 위에서 $g'\ne0$ 이어서 $g$ 가 순단조 일대일 함수라고 합시다. 그러면 $Y=g(X)$ 는 다음 밀도를 갖습니다.*
 
 <!--en:c5c32fc8-->
-*이는 구간 $g(I)$ 위에서의 식이며, 그 밖에서는 $0$ 이다.*
+*이는 구간 $g(I)$ 위에서의 식이며, 그 밖에서는 $0$ 입니다.*
 
 <!--en:bdb7ea7b-->
 **증명.** 먼저 $g$ 가 증가 함수라고 가정합시다. 그러면 $g(X)\le y$ 는 정확히 $X\le g^{-1}(y)$ 일 때 성립하므로, $y\in g(I)$ 에 대해 누적 분포 함수는 $F_Y(y)=F_X(g^{-1}(y))$ 를 만족합니다. 연쇄 법칙과 $F_X' = p_X$ (:numref:`sec_mdl-random_variables`)를 이용해 미분하면 $p_Y(y)=p_X(g^{-1}(y))\,\frac{dg^{-1}}{dy}(y)$ 를 얻습니다. 반대로 $g$ 가 감소 함수라면 $g(X)\le y$ 는 $X\ge g^{-1}(y)$ 일 때 성립하므로 $F_Y(y)=1-F_X(g^{-1}(y))$ 입니다. 이를 미분하면 음의 부호가 붙는데 이것이 $dg^{-1}/dy$ 의 음의 부호와 상쇄되므로, 절댓값을 취하면 두 경우를 한꺼번에 포괄합니다. 어느 경우든 $F_Y$ 는 전체 확률을 담고 있는 $g(I)$ 위에서 연속 미분 가능하므로, 미적분학의 기본 정리에 의해 그 도함수는 $Y$ 의 밀도가 됩니다. $\blacksquare$
@@ -321,14 +321,14 @@ $e^X$ 의 샘플 $10^5$ 개로 그린 히스토그램을 두 후보 곡선과 �
 ## 연습 문제
 
 <!--en:6d404002-->
-1. **비상관이지만 종속인 쌍.** 예를 들어 :numref:`sec_mdl-svd-low-rank` 의 주성분을 이용한 백색화는 좌표들을 비상관으로 만듭니다. 다음 변수 쌍은 각 좌표가 가우스 분포를 따르고 공분산이 0입니다. $X \sim \mathcal{N}(0, 1)$ 이라 하고, $X$ 와 독립이면서 $P(S = 1) = P(S = -1) = \tfrac12$ 인 무작위 부호를 $S$ 라 하며, $Y = SX$ 로 둡시다.
+1. **비상관이지만 종속인 쌍**. 예를 들어 :numref:`sec_mdl-svd-low-rank` 의 주성분을 이용한 백색화는 좌표들을 비상관으로 만듭니다. 다음 변수 쌍은 각 좌표가 가우스 분포를 따르고 공분산이 0입니다. $X \sim \mathcal{N}(0, 1)$ 이라 하고, $X$ 와 독립이면서 $P(S = 1) = P(S = -1) = \tfrac12$ 인 무작위 부호를 $S$ 라 하며, $Y = SX$ 로 둡시다.
     1. 누적 분포 함수를 직접 계산해 $Y \sim \mathcal{N}(0, 1)$ 임을 보이고, $\textrm{Cov}(X, Y) = 0$ 임을 보이십시오.
     1. $P(|X| \le 1, |Y| \le 1)$ 을 $P(|X| \le 1)\,P(|Y| \le 1)$ 과 비교하십시오. $X$ 와 $Y$ 는 독립입니까?
     1. $X + Y$ 가 $0$ 에서 점 질량을 가지므로 $X + Y$ 가 가우스 변수가 아님을 보이십시오. 확률 1로 점 $(X, Y)$ 는 두 직선 $y = \pm x$ 중 하나 위에 놓이며, 직선은 넓이가 없으므로 직선 위의 이중 적분은 0입니다. 각 좌표는 밀도를 갖지만 쌍 $(X, Y)$ 는 결합 밀도를 갖지 않음을 결론지으십시오.
    :exlabel:`ex_mdl-random-variables-uncorrelated-dependent`
 
 <!--en:75527cf1-->
-1. **상관된 추정량들의 평균.** 본문에서는 독립 추출에 대해 $\textrm{Var}(\bar X_n) = \sigma^2/n$ 을 유도했습니다. 종속인 추정량들의 평균은 다르게 행동합니다.
+1. **상관된 추정량들의 평균**. 본문에서는 독립 추출에 대해 $\textrm{Var}(\bar X_n) = \sigma^2/n$ 을 유도했습니다. 종속인 추정량들의 평균은 다르게 행동합니다.
     1. 같은 데이터로 훈련된 $n$ 개 앙상블 구성원의 예측처럼, $Y_1, \ldots, Y_n$ 이 각각 분산 $\sigma^2$ 을 갖고 모든 쌍 사이의 상관계수가 $\rho$ 라고 합시다. 다음이 성립함을 보이십시오.
 
        $$\textrm{Var}\Bigl(\frac1n\sum_{i=1}^n Y_i\Bigr) = \sigma^2\Bigl(\rho + \frac{1-\rho}{n}\Bigr).$$
@@ -338,20 +338,20 @@ $e^X$ 의 샘플 $10^5$ 개로 그린 히스토그램을 두 후보 곡선과 �
    :exlabel:`ex_mdl-random-variables-using-textrmvar-x-y`
 
 <!--en:82ac0693-->
-1. [code] **가우스 변수의 시그모이드.** $X \sim \mathcal{N}(0, s^2)$ 을 시그모이드 유닛의 사전 활성화값이라 하고, $Y = \operatorname{sigmoid}(X)$ 라 둡시다. 그 역함수는 $\operatorname{logit}(y) = \log\bigl(y/(1-y)\bigr)$ 입니다.
+1. [code] **가우스 변수의 시그모이드**. $X \sim \mathcal{N}(0, s^2)$ 을 시그모이드 유닛의 사전 활성화값이라 하고, $Y = \operatorname{sigmoid}(X)$ 라 둡시다. 그 역함수는 $\operatorname{logit}(y) = \log\bigl(y/(1-y)\bigr)$ 입니다.
     1. :eqref:`eq_mdl-cov_density_1d` 에 따라 $(0, 1)$ 위에서 밀도 $p_Y$ 를 구하십시오.
     1. 어떤 $s$ 값에서 $y = \tfrac12$ 이 $p_Y$ 의 국소 최솟값이 됩니까? $\log p_Y$ 를 $z = \operatorname{logit}(y)$ 의 함수로 쓰면 계산이 간단해집니다.
     1. `#random-variables-change-of-variables` 셀의 프로그램 코드를 수정하여 $s \in \{1, \sqrt{2}, 3\}$ 에 대해 $Y$ 의 히스토그램과 $p_Y$ 를 비교하십시오. $s = 3$ 에서의 히스토그램은 역전파가 이 유닛들의 그레이디언트를 전달할 때 거치는 도함수 $\operatorname{sigmoid}'(X) = Y(1 - Y)$ 에 대해 무엇을 시사합니까?
    :exlabel:`ex_mdl-random-variables-sigmoid-gaussian`
 
 <!--en:bcd94d31-->
-1. **설명된 분산.** ● 회귀 모델 $h$ 가 입력 $Y$ 로부터 타깃 $X$ 를 예측합니다. 이 모델이 설명하는 분산의 비율은 $R^2 = 1 - \mathbb{E}\bigl[(X - h(Y))^2\bigr]/\textrm{Var}(X)$ 입니다.
+1. **설명된 분산**. ● 회귀 모델 $h$ 가 입력 $Y$ 로부터 타깃 $X$ 를 예측합니다. 이 모델이 설명하는 분산의 비율은 $R^2 = 1 - \mathbb{E}\bigl[(X - h(Y))^2\bigr]/\textrm{Var}(X)$ 입니다.
     1. :eqref:`eq_mdl-best_predictor` 및 :eqref:`eq_mdl-tower` 의 전체 분산의 법칙을 이용해 모든 예측기가 $R^2 \le \textrm{Var}\bigl(\mathbb{E}[X \mid Y]\bigr)/\textrm{Var}(X)$ 를 만족함을 보이십시오. 본문의 2성분 혼합에서 레이블 $Z$ 로부터 $X$ 를 예측할 때와, 다트에서 $Y$ 로부터 $X$ 를 예측할 때 이 상한을 각각 계산하십시오.
     1. 입력이 주어졌을 때 타깃이 각각 $\tfrac12$ 의 확률로 $-1$ 또는 $+1$ 을 취한다고 합시다. 기대 제곱 오차를 최소화하는 예측값은 무엇이며, 실제 타깃이 그 값을 취하는 빈도는 얼마입니까? 기대 절대 오차 $\mathbb{E}\bigl[|X - h(Y)|\bigr]$ 을 최소화하는 예측값들은 무엇입니까?
    :exlabel:`ex_mdl-random-variables-best-predictor`
 
 <!--en:c4dd321f-->
-1. [code] **아핀 커플링 층과 Box–Muller 기법.** ● 정규화 흐름은 :eqref:`eq_mdl-cov_density` 의 로그 행렬식을 값싸게 계산할 수 있는 가역 사상들을 스택으로 쌓습니다. RealNVP :cite:`dinh2017density` 의 아핀 커플링 층은 $\mathbf{x} \in
+1. [code] **아핀 커플링 층과 Box–Muller 기법**. ● 정규화 흐름은 :eqref:`eq_mdl-cov_density` 의 로그 행렬식을 값싸게 계산할 수 있는 가역 사상들을 스택으로 쌓습니다. RealNVP :cite:`dinh2017density` 의 아핀 커플링 층은 $\mathbf{x} \in
    \mathbb{R}^2$ 를 다음과 같이 사상합니다.
 
    $$y_1 = x_1, \qquad y_2 = x_2\, e^{s(x_1)} + t(x_1),$$
@@ -602,14 +602,14 @@ $e^X$ 의 샘플 $10^5$ 개로 그린 히스토그램을 두 후보 곡선과 �
 ::: {.slide title="구체적 예제: 로그 정규 밀도 대 순진한 대입"}
 
 <!--en:98f6229e-->
-[야코비 인자 1/y가 최빈값을 이동시키는 이유]{.kicker}
+[야코비 행렬식 인자 1/y가 최빈값을 이동시키는 이유]{.kicker}
 
 <!--en:42b21652-->
 - $X \sim \mathcal{N}(0, 1)$ 이고 $Y = e^X > 0$ 이라 하자. $g^{-1}(y) = \log y$, $\left|\frac{dg^{-1}}{dy}\right| = \frac{1}{y}$ 이므로 **로그 정규** 밀도를 얻는다:
   $$p_Y(y) = \frac{1}{y\sqrt{2\pi}}\exp\!\left(-\frac{(\log y)^2}{2}\right), \quad y > 0$$
 
 <!--en:1cc2b201-->
-- **정점 이동**: $\log p_Y(y) = -\log y - \frac{1}{2}(\log y)^2 + C$ 를 미분하면 최빈값 **$y = e^{-1} \approx 0.368$**이 나온다.
+- **정점 이동**: $\log p_Y(y) = -\log y - \frac{1}{2}(\log y)^2 + C$ 를 미분하면 최빈값은 **$y = e^{-1} \approx 0.368$**.
 
 <!--en:6c8d3b92-->
 - **순진한 $p_X(\log y)$ 의 실패**: $1/y$ 을 빠뜨리면 정점이 $y = 1$ 에 놓이고 전체 넓이가 $\int p_X(x)e^x\,dx = \mathbb{E}[e^X] = e^{1/2} \approx 1.65 \ne 1$ 이 된다.
@@ -664,13 +664,13 @@ $(x, y) = (r\cos\theta, r\sin\theta)$ 를 통해 다트의 직교좌표 위치 $
 **정답**:
 
 <!--en:e7bfca7d-->
-1. $R^2 \le \frac{\mathrm{Var}(\mathbb{E}[X \mid Y])}{\mathrm{Var}(X)}$ 이다. 다트에서는 $\mathbb{E}[X \mid Y] = 0$ 이 상수이므로 $\mathrm{Var}(\mathbb{E}[X \mid Y]) = 0$ 이고, 따라서 *모든* 예측기 $h(Y)$ 에 대해 상한은 **$R^2 = 0$**이다.
+1. $R^2 \le \frac{\mathrm{Var}(\mathbb{E}[X \mid Y])}{\mathrm{Var}(X)}$ 이다. 다트에서는 $\mathbb{E}[X \mid Y] = 0$ 이 상수이므로 $\mathrm{Var}(\mathbb{E}[X \mid Y]) = 0$ 이고, 따라서 *모든* 예측기 $h(Y)$ 에서 **$R^2 = 0$ 상한**이 성립한다.
 
 <!--en:9713c9b2-->
 2. $\mathrm{Var}(\sum_{i=1}^n Y_i) = n\sigma^2(1 + (n-1)\rho) \ge 0 \implies \boldsymbol{\rho \ge -\frac{1}{n-1}}$ 이다($\sum_{i=1}^n Y_i = 0$ 일 때 등호 달성, 예: $n=2$ 에서 $Y_2 = -Y_1$ 이면 $\rho = -1$).
 
 <!--en:4bc2abf6-->
-3. $g^{-1}(y) = \sqrt{y}$ 의 도함수가 $\frac{1}{2\sqrt{y}}$ 이므로 $(0, 1)$ 위에서 **$p_Y(y) = \frac{1}{2\sqrt{y}}$**이다. 제곱 연산이 $0$ 근처 구간을 강하게 압축해 $y \downarrow 0$ 일 때 확률 밀도를 $\infty$ 로 쌓아 올리지만, $\int_0^1 \frac{1}{2\sqrt{y}}\,dy = [\sqrt{y}]_0^1 = 1$ 이 성립한다.
+3. $g^{-1}(y) = \sqrt{y}$ 의 도함수가 $\frac{1}{2\sqrt{y}}$ 이므로 $(0, 1)$ 위에서 **$p_Y(y) = \frac{1}{2\sqrt{y}}$ 밀도**를 갖는다. 제곱 연산이 $0$ 근처 구간을 강하게 압축해 $y \downarrow 0$ 일 때 확률 밀도를 $\infty$ 로 쌓아 올리지만, $\int_0^1 \frac{1}{2\sqrt{y}}\,dy = [\sqrt{y}]_0^1 = 1$ 이 성립한다.
 
 <!--en:c9d5841f-->
 ::: {.slide title="요약: 결합 분포와 변수 변환"}
@@ -709,4 +709,4 @@ $(x, y) = (r\cos\theta, r\sin\theta)$ 를 통해 다트의 직교좌표 위치 $
 | **공분산 행렬 $\boldsymbol{\Sigma}$** | $\boldsymbol{\Sigma} = \mathbb{E}[(\mathbf{X}-\boldsymbol{\mu})(\mathbf{X}-\boldsymbol{\mu})^\top]$; $\mathrm{Var}(\mathbf{a}^\top\mathbf{X}) = \mathbf{a}^\top\boldsymbol{\Sigma}\mathbf{a} \ge 0$ | 원판 $\boldsymbol{\Sigma} = \mathrm{diag}(1/4, 1/4)$ | 주성분 분석(PCA), 특성 백색화 및 마할라노비스 거리 |
 
 <!--en:2997e9d5-->
-| **야코비 밀도 규칙** | $\log p_{\mathbf{Y}}(\mathbf{y}) = \log p_{\mathbf{X}}(\mathbf{x}) - \log\|\det J_g(\mathbf{x})\|$ | 로그 정규 정점 $e^{-1}$; 극좌표 $p_{R,\Theta} = 2r \cdot \frac{1}{2\pi}$ | 정규화 흐름 및 재매개변수화 밀도 |
+| **야코비 행렬식 밀도 규칙** | $\log p_{\mathbf{Y}}(\mathbf{y}) = \log p_{\mathbf{X}}(\mathbf{x}) - \log\|\det J_g(\mathbf{x})\|$ | 로그 정규 정점 $e^{-1}$; 극좌표 $p_{R,\Theta} = 2r \cdot \frac{1}{2\pi}$ | 정규화 흐름 및 재매개변수화 밀도 |

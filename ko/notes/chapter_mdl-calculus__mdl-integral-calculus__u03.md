@@ -20,3 +20,8 @@ f6e8e65f: Korean SOV word order reorders inline tokens.
 c6ff3f56: Korean SOV word order reorders inline tokens.
 6ef9a3ae: Korean SOV word order reorders inline tokens.
 7954d658: Korean SOV word order reorders inline tokens.
+- `30e9bdcd`: §3.3 drop redundant capitalized gloss after heading
+- `d7287dae`: §2.4 place colon outside bold lead-in
+- `6cc9f463`: §1.1 slide_text question register (no -하라); §2.4 place colon outside bold lead-in
+- `bec54e73`: §1.1 slide_text question register (no -하라); §2.4 place colon outside bold lead-in
+- `557b98b6`: §2.4 place colon outside bold lead-in

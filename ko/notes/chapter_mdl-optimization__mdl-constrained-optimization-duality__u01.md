@@ -20,3 +20,7 @@ e1612161: Korean SOV word order reorders inline tokens.
 f3911b8f: Korean SOV word order reorders inline tokens.
 235ccc85: Korean SOV word order reorders inline tokens.
 1a5c79be: Korean SOV word order reorders inline tokens.
+- `a15989bd`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `63c21f14`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `2b5a606c`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `46fd58d2`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

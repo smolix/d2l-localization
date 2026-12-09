@@ -19,3 +19,28 @@ a38c1a44: Korean SOV word order reorders inline tokens.
 da617ab1: Korean SOV word order reorders inline tokens.
 6014bc63: Korean SOV word order reorders inline tokens.
 70de0145: Korean SOV word order reorders inline tokens.
+- `66a70d10`: ko/style.md §1.1: body list_item sentences must use 합니다체
+- `dba456de`: ko/style.md §1.1: proposition statement in 합니다체
+- `b3dd1291`: ko/style.md §1.1: full-sentence caption must use 합니다체
+- `4459dcaf`: ko/style.md §1.1: proposition statement in 합니다체
+- `4dbfadfc`: ko/style.md §1.1: proposition statement in 합니다체
+- `666c3ae6`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `2a2425ac`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `3803a2fc`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `2273acbd`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `b4af9dcc`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `75e16ae6`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `bf2bbb4a`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `f86ef4d2`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `4928f5e1`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `1410ea70`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `5e7fd4a8`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `db49ba99`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `8598049d`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `b22da505`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `21a305e5`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `41328772`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `b86c4527`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `453372a8`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `70050730`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `74baa303`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides

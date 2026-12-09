@@ -26,3 +26,4 @@ f730876f: Korean SOV word order reorders inline tokens.
 03fe670d: Korean SOV word order reorders inline tokens.
 eeed3623: Korean SOV word order reorders inline tokens.
 f59480e4: Korean SOV word order reorders inline tokens.
+- `a61dd408`: §2.2 괄호 약어 앞 공백 제거

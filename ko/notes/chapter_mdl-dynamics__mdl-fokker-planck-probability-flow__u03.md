@@ -25,3 +25,10 @@ c6ac5a24: Korean SOV word order reorders inline tokens.
 15889d86: Korean SOV word order reorders inline tokens.
 80c65ec3: Korean SOV word order reorders inline tokens.
 4fc36745: Korean SOV word order reorders inline tokens.
+- `300ee2e5`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `e061e2ab`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `26a317d8`: canonical kicker 개념 점검 for Concept Check (§6.2)
+- `46ed138e`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `75eb8786`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `d7c5fb5b`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `867a3d20`: slide 한다체 & colon outside bold (§1.1, §6.1)

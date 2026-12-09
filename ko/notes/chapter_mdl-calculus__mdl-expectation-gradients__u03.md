@@ -3,3 +3,4 @@
 dff04ff2: Korean SOV word order reorders inline tokens.
 65cfcb7c: Korean SOV word order reorders inline tokens.
 912fec6b: Korean SOV word order reorders inline tokens.
+- `d111d520`: §2.3 phonological particle ('시그마 [sigeuma]', Class V)

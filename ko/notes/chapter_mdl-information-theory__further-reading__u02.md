@@ -4,3 +4,4 @@
 ae9603d6: Korean SOV word order reorders inline tokens.
 295af25a: Korean SOV word order reorders inline tokens.
 bb75a17e: Korean SOV word order reorders inline tokens.
+- `ca692b58`: 서술 인명 및 Tier-2 정리명 Chentsov 로마자 표기 통일 (§5.1)

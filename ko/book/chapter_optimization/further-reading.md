@@ -8,7 +8,7 @@
 ## 기초 교재, 서베이 및 플레이북
 
 <!--en:af678677-->
-* **볼록 최적화 및 수치 최적화**: :citet:`Boyd.Vandenberghe.2004` 의 *[Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/)* 저서는 조건화, 경사 하강법, 뉴턴 방법(:numref:`sec_gd`), 일반 노름 아래에서의 최대 경사 하강(:numref:`sec_muon`)에 관한 표준 참고서입니다. :citet:`Nocedal.Wright.2006` 의 *Numerical Optimization*은 뉴턴, 준뉴턴(quasi-Newton), 선 탐색(line-search), 신뢰 영역(trust-region) 기법을 포괄적으로 다룹니다.
+* **볼록 최적화 및 수치 최적화**: :citet:`Boyd.Vandenberghe.2004` 의 *[Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/)* 저서는 조건화, 경사 하강법, 뉴턴법(:numref:`sec_gd`), 일반 노름 아래에서의 최대 경사 하강(:numref:`sec_muon`)에 관한 표준 참고서입니다. :citet:`Nocedal.Wright.2006` 의 *Numerical Optimization*은 뉴턴, 준뉴턴(quasi-Newton), 선 탐색(line-search), 신뢰 영역(trust-region) 기법을 포괄적으로 다룹니다.
 
 <!--en:06a2b213-->
 * **확률적 최적화**: :citet:`Bottou.Curtis.Nocedal.2018` 의 *[Optimization Methods for Large-Scale Machine Learning](https://arxiv.org/abs/1606.04838)* 논문은 확률적 그레이디언트 잡음 공, 스텝 크기 감쇠(:numref:`sec_sgd`), 분산 감소(variance reduction) 기법을 폭넓게 개괄합니다.
@@ -32,7 +32,7 @@
 ### 완만한 최소점과 첨예도 인식 최소화(SAM)
 
 <!--en:d8f23678-->
-더 완만한 최소점이 더 잘 일반화한다는 가설에 착안한 **첨예도 인식 최소화(Sharpness-Aware Minimization, SAM)** :cite:`Foret.Kleiner.Mobahi.ea.2021` 는 하강 그레이디언트를 평가하기 전에 경사 상승 섭동 스텝을 먼저 밟아 현재 가중치 주변 $\ell_2$ 공 내부의 최악 손실을 최소화합니다(업데이트당 그레이디언트 계산 비용이 $2\times$ 소요됨). 다만 원시 헤세 행렬의 첨예도는 층별 재매개변수화에 대해 불변이 아님에 유의해야 합니다 :cite:`Dinh.Pascanu.Bengio.ea.2017`.
+더 완만한 최소점이 더 잘 일반화한다는 가설에 착안한 **첨예도 인식 최소화**(sharpness-aware minimization, SAM) :cite:`Foret.Kleiner.Mobahi.ea.2021` 는 하강 그레이디언트를 평가하기 전에 경사 상승 섭동 스텝을 먼저 밟아 현재 가중치 주변 $\ell_2$ 공 내부의 최악 손실을 최소화합니다(업데이트당 그레이디언트 계산 비용이 $2\times$ 소요됨). 다만 원시 헤세 행렬의 첨예도는 층별 재매개변수화에 대해 불변이 아님에 유의해야 합니다 :cite:`Dinh.Pascanu.Bengio.ea.2017`.
 
 <!--en:afb51542-->
 ## 고전적 2차 기법과 분산 감소 기법
@@ -41,13 +41,13 @@
 ### 준뉴턴, 선 탐색 및 신뢰 영역 기법
 
 <!--en:e5c00a49-->
-**준뉴턴 기법**(quasi-Newton methods)은 1차 그레이디언트만을 사용하여 연속적인 할선 쌍 $(\mathbf{x}_{t+1} - \mathbf{x}_t, \mathbf{g}_{t+1} - \mathbf{g}_t)$ 으로부터 역 헤세 행렬 $\mathbf{H}^{-1}$ 을 근사합니다. 제한 메모리 BFGS(**L-BFGS**, :citet:`Liu.Nocedal.1989` 참조)는 최근 $m$ 개의 쌍을 $O(md)$ 메모리에 저장하며 결정론적이고 매끄러운 문제에서 널리 쓰이는 표준 기법이지만(:numref:`subsec_mdl-quasi-newton`), 미니배치 그레이디언트 차분의 잡음에는 민감합니다. **선 탐색(line search)**(Armijo 충분 감소 조건을 통해 $\eta_t$ 를 동적으로 선택)과 **신뢰 영역 기법(trust-region methods)**(:numref:`subsec_mdl-trust-region`, Muon의 신뢰 영역 분석은 :citet:`Kovalev.2025` 참조) 역시 결정론적 최적화에서 뛰어난 성능을 발휘합니다.
+**준뉴턴 기법**(quasi-Newton methods)은 1차 그레이디언트만을 사용하여 연속적인 할선 쌍 $(\mathbf{x}_{t+1} - \mathbf{x}_t, \mathbf{g}_{t+1} - \mathbf{g}_t)$ 으로부터 역 헤세 행렬 $\mathbf{H}^{-1}$ 을 근사합니다. 제한 메모리 BFGS(**L-BFGS**, :citet:`Liu.Nocedal.1989` 참조)는 최근 $m$ 개의 쌍을 $O(md)$ 메모리에 저장하며 결정론적이고 매끄러운 문제에서 널리 쓰이는 표준 기법이지만(:numref:`subsec_mdl-quasi-newton`), 미니배치 그레이디언트 차분의 잡음에는 민감합니다. **선 탐색**(line search)(Armijo 충분 감소 조건을 통해 $\eta_t$ 를 동적으로 선택)과 **신뢰 영역 기법**(trust-region methods)(:numref:`subsec_mdl-trust-region`, Muon의 신뢰 영역 분석은 :citet:`Kovalev.2025` 참조) 역시 결정론적 최적화에서 뛰어난 성능을 발휘합니다.
 
 <!--en:332f8348-->
 ### 헤세 프리 및 안장점 프리 뉴턴 기법
 
 <!--en:77d9f5b1-->
-$d \times d$ 헤세 행렬을 직접 구성하지 않고 심층 신경망에 2차 기법을 적용하기 위해, **헤세 프리 최적화(Hessian-free optimization)** :cite:`Martens.2010` 는 양의 준정부호 Gauss–Newton 행렬 위에서 헤세–벡터 곱(:numref:`subsec_mdl-hvp`)을 활용한 켤레 그레이디언트법(conjugate gradients)으로 $\mathbf{H}\mathbf{d} = -\mathbf{g}$ 를 근사 풀이하며, **안장점 프리 뉴턴(Saddle-Free Newton)** :cite:`Dauphin.Pascanu.Gulcehre.ea.2014` 은 음의 곡률 방향이 반복해를 끌어당기는 대신 밀어내도록 저차원 크릴로프(Krylov) 부분공간에서 $|\mathbf{H}|^{-1}$ 로 선조건화합니다.
+$d \times d$ 헤세 행렬을 직접 구성하지 않고 심층 신경망에 2차 기법을 적용하기 위해, **헤세 프리 최적화**(Hessian-free optimization) :cite:`Martens.2010` 는 양의 준정부호 Gauss–Newton 행렬 위에서 헤세–벡터 곱(:numref:`subsec_mdl-hvp`)을 활용한 켤레 그레이디언트법(conjugate gradients)으로 $\mathbf{H}\mathbf{d} = -\mathbf{g}$ 를 근사 풀이하며, **안장점 프리 뉴턴법**(saddle-free Newton) :cite:`Dauphin.Pascanu.Gulcehre.ea.2014` 은 음의 곡률 방향이 반복해를 끌어당기는 대신 밀어내도록 저차원 크릴로프(Krylov) 부분공간에서 $|\mathbf{H}|^{-1}$ 로 선조건화합니다.
 
 <!--en:c6c4d065-->
 ### 확률적 수렴 속도와 분산 감소
@@ -59,7 +59,7 @@ $d \times d$ 헤세 행렬을 직접 구성하지 않고 심층 신경망에 2�
 ## 행렬 및 구조적 옵티마이저
 
 <!--en:97ac58c1-->
-* **자연 그레이디언트, K-FAC 및 SOAP**: **자연 그레이디언트(natural gradient)** :cite:`Amari.1998` 는 출력 분포 공간에서 스텝 길이를 측정하기 위해 역 피셔 정보 행렬(inverse Fisher information matrix)로 업데이트를 선조건화합니다. **K-FAC** :cite:`Martens.Grosse.2015` 은 층별 피셔 블록을 입력 공분산과 출력 그레이디언트 공분산의 크로네커 곱으로 근사하며(:numref:`subsec_mdl-preconditioning-ladder`), **SOAP** :cite:`Vyas.Morwani.Zhao.ea.2024` 은 Shampoo의 좌·우 선조건자 고유기저 위에서 Adam을 실행합니다 :cite:`Gupta.Koren.Singer.2018`.
+* **자연 그레이디언트, K-FAC 및 SOAP**: **자연 그레이디언트**(natural gradient) :cite:`Amari.1998` 는 출력 분포 공간에서 스텝 길이를 측정하기 위해 역 피셔 정보 행렬(inverse Fisher information matrix)로 업데이트를 선조건화합니다. **K-FAC** :cite:`Martens.Grosse.2015` 은 층별 피셔 블록을 입력 공분산과 출력 그레이디언트 공분산의 크로네커 곱으로 근사하며(:numref:`subsec_mdl-preconditioning-ladder`), **SOAP** :cite:`Vyas.Morwani.Zhao.ea.2024` 은 Shampoo의 좌·우 선조건자 고유기저 위에서 Adam을 실행합니다 :cite:`Gupta.Koren.Singer.2018`.
 
 <!--en:5efd2c20-->
 * **Muon의 이해와 스케일링**: :citet:`Wang.Zhang.Li.ea.2025` 연구진은 AdamW 대비 Muon의 속도 향상이 꼬리 특성(tail features)에 대한 연상 메모리 투영(어텐션 값/출력 및 MLP 행렬)에서 비롯됨을 밝혀 희귀 토큰에서 SGD 대비 Adam이 가지는 이점과 대응시켰으며 :cite:`Kunstner.Chen.Lavington.ea.2023,Kunstner.Yadav.Milligan.ea.2024`, :citet:`Shah.Polloreno.Stratos.ea.2025` 연구진은 Muon이 AdamW보다 더 큰 배치 크기에서도 데이터 효율성을 유지함을 확인했습니다. **Scion** :cite:`Pethick.Xie.Antonakopoulos.ea.2025` 은 AdamW에 의존하지 않고 임베딩과 출력 헤드를 포함한 모든 층으로 연산자 노름 최대 경사 하강을 확장합니다.
@@ -71,13 +71,13 @@ $d \times d$ 헤세 행렬을 직접 구성하지 않고 심층 신경망에 2�
 ## 스케줄, 평균화 및 대규모 벤치마크
 
 <!--en:1080d580-->
-* **웜 리스타트, 스케줄 프리 최적화 및 모델 수프**: 코사인 어닐링은 원래 주기적인 웜 리스타트(**SGDR**, :citet:`Loshchilov.Hutter.2016` 참조)와 함께 도입되어 주기별 예측을 평균화하는 **스냅샷 앙상블(snapshot ensembles)** :cite:`Huang.Li.Pleiss.ea.2017` 을 가능하게 했으며, 반면 **모델 수프(model soups)** :cite:`Wortsman.Ilharco.Gadre.ea.2022` 는 공유된 초기화에서 미세 조정된 여러 모델의 가중치를 직접 평균화합니다. **Schedule-Free SGD 및 AdamW** :cite:`Defazio.Yang.Mehta.ea.2024` 는 실시간 반복해와 누적 평균 반복해 사이의 보간 지점에서 그레이디언트를 평가함으로써 사전에 고정된 학습 기간 $T$ 스케줄을 제거합니다.
+* **웜 리스타트, 스케줄 프리 최적화 및 모델 수프**: 코사인 어닐링은 원래 주기적인 웜 리스타트(**SGDR**, :citet:`Loshchilov.Hutter.2016` 참조)와 함께 도입되어 주기별 예측을 평균화하는 **스냅샷 앙상블**(snapshot ensembles) :cite:`Huang.Li.Pleiss.ea.2017` 을 가능하게 했으며, 반면 **모델 수프**(model soups) :cite:`Wortsman.Ilharco.Gadre.ea.2022` 는 공유된 초기화에서 미세 조정된 여러 모델의 가중치를 직접 평균화합니다. **Schedule-Free SGD 및 AdamW** :cite:`Defazio.Yang.Mehta.ea.2024` 는 실시간 반복해와 누적 평균 반복해 사이의 보간 지점에서 그레이디언트를 평가함으로써 사전에 고정된 학습 기간 $T$ 스케줄을 제거합니다.
 
 <!--en:13afdcce-->
 * **배치 크기 램프 및 스케일링 법칙**: :citet:`Malladi.Lyu.Panigrahi.ea.2022` 연구진은 배치 크기가 커질 때 Adam 모멘트 $(\beta_1, \beta_2, \epsilon)$ 에 대한 전체 SDE 스케일링 규칙을 유도했으며, :citet:`Zhang.Morwani.Vyas.ea.2024` 및 :citet:`Merrill.Arora.Groeneveld.ea.2025` 연구진은 임계 배치 크기가 모델 크기보다 처리된 토큰 수에 따라 주로 증가함을 보였습니다. 또한 :citet:`Dey.Gosal.Chen.ea.2023`, :citet:`Bi.Chen.Chen.ea.2024`, :citet:`Meta.2025` 에서는 상용 언어 모델에서의 규모 간 하이퍼파라미터 전이를 상세히 기록하고 있습니다.
 
 <!--en:44a96548-->
-* **옵티마이저 벤치마크 및 프로토콜**: 새로운 옵티마이저(LARS/LAMB :cite:`You.Gitman.Ginsburg.2017` 또는 NorMuon :cite:`Li.Liu.Liang.ea.2026` 등)의 외견상 성능 향상은 베이스라인의 부수 하이퍼파라미터를 동일한 노력으로 튜닝하면 줄어들거나 사라지는 경우가 많습니다 :cite:`Nado.Gilmer.Shallue.ea.2021,Schmidt.Schneider.Hennig.2021,Wen.Hall.Ma.ea.2025`. **AlgoPerf** :cite:`Dahl.Schneider.Nado.ea.2023,Kasimbeg.Schneider.Eschenhagen.ea.2025`, 언어 모델 벤치마킹 스위트 :cite:`Semenov.Pagliardini.Jaggi.2025`, **NanoGPT speedrun** 최적화 트랙 :cite:`Jordan.2024,Jordan.2026` 같은 표준화된 벤치마크는 명시적인 튜닝 예산과 통계적 유의성 임곗값을 강제합니다. 마지막으로 공개된 **OPT-175B 학습 로그북** :cite:`zhang2022opt` 은 대규모 학습 도중 발생하는 손실 급등, 체크포인트 되감기, 하드웨어 복구 과정을 일자별로 여과 없이 보여줍니다.
+* **옵티마이저 벤치마크 및 프로토콜**: 새로운 옵티마이저(LARS/LAMB :cite:`You.Gitman.Ginsburg.2017` 또는 NorMuon :cite:`Li.Liu.Liang.ea.2026` 등)의 외견상 성능 향상은 베이스라인의 부수 하이퍼파라미터를 동일한 노력으로 튜닝하면 줄어들거나 사라지는 경우가 많습니다 :cite:`Nado.Gilmer.Shallue.ea.2021,Schmidt.Schneider.Hennig.2021,Wen.Hall.Ma.ea.2025`. **AlgoPerf** :cite:`Dahl.Schneider.Nado.ea.2023,Kasimbeg.Schneider.Eschenhagen.ea.2025`, 언어 모델 벤치마킹 스위트 :cite:`Semenov.Pagliardini.Jaggi.2025`, **NanoGPT speedrun** 최적화 트랙 :cite:`Jordan.2024,Jordan.2026` 같은 표준화된 벤치마크는 명시적인 튜닝 예산과 통계적 유의성 임곗값을 강제합니다. 마지막으로 공개된 **OPT-175B 훈련 로그북** :cite:`zhang2022opt` 은 대규모 학습 도중 발생하는 손실 급등, 체크포인트 되감기, 하드웨어 복구 과정을 일자별로 여과 없이 보여줍니다.
 
 <!--en:744960d2-->
 [토론](https://d2l.discourse.group/t/36851)

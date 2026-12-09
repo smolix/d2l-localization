@@ -23,3 +23,7 @@ f5d5ea52: Korean SOV word order reorders inline tokens.
 164913dd: Korean SOV word order reorders inline tokens.
 335f1564: Korean SOV word order reorders inline tokens.
 6cf6f186: Korean SOV word order reorders inline tokens.
+- `32b2b65f`: §1.2 번역투 1인칭 복수 소유격('우리') 제거
+- `c4e169c6`: §1.2 번역투 1인칭 복수 소유격('우리 모델') 제거
+- `7ce32aa6`: §6.2 Concept Check 슬라이드 제목 표준화('개념 점검: ')
+- `c5a222f8`: §6.2 Key Takeaways 키커 표준화('핵심 요약')

@@ -8,3 +8,5 @@ b82e0765: Korean SOV word order reorders inline tokens.
 d0bcebbb: Korean SOV word order reorders inline tokens.
 0bf96af9: Korean SOV word order reorders inline tokens.
 29a65e98: Korean SOV word order reorders inline tokens.
+- `7f574edb`: unnormalized scoring function → 비정규화 스코어 함수 용어 통일
+- `7abcc768`: scoring function → 스코어 함수 용어 통일

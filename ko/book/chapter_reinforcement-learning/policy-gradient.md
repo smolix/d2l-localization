@@ -182,10 +182,10 @@ REINFORCE는 행동이 취해지기 전에 이미 도착한 보상들까지 포�
 ### 정리와 증명
 
 <!--en:25143585-->
-**명제(정책 경사 정리).** *목적 함수 $J(\theta) = \mathbb{E}_{s_0 \sim \mu_0} [V^{\pi_\theta}(s_0)]$ 에 대해 다음이 성립한다:*
+**명제(정책 경사 정리).** *목적 함수 $J(\theta) = \mathbb{E}_{s_0 \sim \mu_0} [V^{\pi_\theta}(s_0)]$ 에 대해 다음이 성립합니다:*
 
 <!--en:8d37cafc-->
-**증명.** :eqref:`eq_pg_gradient` 및 커널 소거에 의해 $\nabla_\theta J = \mathbb{E}\big[\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)\, R(\tau)\big]$ 이다. 각 $t$ 에서 수익을 $t$ 이전의 보상들과 $t$ 이후의 보상들로 나눈다. $t$ 이전의 보상들은 에이전트가 $s_t$ 에 서는 순간 이미 확정되는 반면 $a_t$ 는 그 뒤에 추출되며, $s_t$ 가 주어졌을 때 $a_t$ 의 스코어 평균은 0이다($\sum_a \pi_\theta(a \mid s)\nabla_\theta \log\pi_\theta(a\mid s) = \sum_a \nabla_\theta \pi_\theta(a\mid s) = \nabla_\theta 1 = 0$). 따라서 이전 보상들의 기여분은 0이다. $t$ 이후의 보상들에 대해서는 $(s_t, a_t)$ 를 조건으로 건다. 마르코프 성질에 의해 그 기대 할인 합은 $\gamma^t Q^{\pi_\theta}(s_t, a_t)$ 이므로 첫 번째 형태를 얻는다. 두 번째 형태를 얻기 위해 $t$ 에 대한 합을 방문한 상태별로 묶는다. 임의의 함수 $f$ 에 대해 $\mathbb{E}\big[\sum_t \gamma^t f(s_t, a_t)\big] = \sum_s \sum_t \gamma^t d^{\pi_\theta}_t(s)\ \mathbb{E}_{a \sim \pi_\theta(\cdot\mid s)} f(s, a)$ 이므로 $d^{\pi_\theta}_\gamma$ 의 정의를 대입하면 된다. 종료 상태들에서는 $Q^{\pi_\theta} = 0$ 이므로 에피소드 종료 이후의 스텝들은 아무 기여도 하지 않는다. $\blacksquare$
+**증명.** :eqref:`eq_pg_gradient` 및 커널 소거에 의해 $\nabla_\theta J = \mathbb{E}\big[\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)\, R(\tau)\big]$ 입니다. 각 $t$ 에서 수익을 $t$ 이전의 보상들과 $t$ 이후의 보상들로 나눕니다. $t$ 이전의 보상들은 에이전트가 $s_t$ 에 서는 순간 이미 확정되는 반면 $a_t$ 는 그 뒤에 추출되며, $s_t$ 가 주어졌을 때 $a_t$ 의 스코어 평균은 0입니다($\sum_a \pi_\theta(a \mid s)\nabla_\theta \log\pi_\theta(a\mid s) = \sum_a \nabla_\theta \pi_\theta(a\mid s) = \nabla_\theta 1 = 0$). 따라서 이전 보상들의 기여분은 0입니다. $t$ 이후의 보상들에 대해서는 $(s_t, a_t)$ 를 조건으로 겁니다. 마르코프 성질에 의해 그 기대 할인 합은 $\gamma^t Q^{\pi_\theta}(s_t, a_t)$ 이므로 첫 번째 형태를 얻습니다. 두 번째 형태를 얻기 위해 $t$ 에 대한 합을 방문한 상태별로 묶습니다. 임의의 함수 $f$ 에 대해 $\mathbb{E}\big[\sum_t \gamma^t f(s_t, a_t)\big] = \sum_s \sum_t \gamma^t d^{\pi_\theta}_t(s)\ \mathbb{E}_{a \sim \pi_\theta(\cdot\mid s)} f(s, a)$ 이므로 $d^{\pi_\theta}_\gamma$ 의 정의를 대입하면 됩니다. 종료 상태들에서는 $Q^{\pi_\theta} = 0$ 이므로 에피소드 종료 이후의 스텝들은 아무 기여도 하지 않습니다. $\blacksquare$
 
 <!--en:a089e776-->
 ### 귀결
@@ -518,7 +518,7 @@ $J(\theta)$ 는 $\theta$ 에 대해 비오목 함수이지만(상태 1개·행�
 3. **배치 크기 스케일링**: 동결된 프로브에서 $n = 4$ 에피소드 배치의 상대 RMS 오차는 $3.85$ 이다. 단일 배치 상대 오차를 $0.50$ 아래로 줄이려면 배치당 대략 몇 개의 에피소드가 필요한가?
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:d09d7faa-->
 1. 성공한 단일 에피소드만 기여하므로 방문한 6개 상태 각각에서 $\hat{u}_s = \frac{\gamma^5}{16}(\mathbf{e}_{a_t} - \frac{1}{4}\mathbf{1})$ 이 되어 취한 행동에는 $+0.0363$, 나머지 세 행동에는 $-0.0121$ 이 더해진다.

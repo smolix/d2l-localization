@@ -12,3 +12,9 @@ babea475: Korean SOV word order reorders inline tokens.
 8a735c16: Korean SOV word order reorders inline tokens.
 fe9e26ce: Korean SOV word order reorders inline tokens.
 58bd9e8f: Korean SOV word order reorders inline tokens.
+- `a6b4c083`: 슬라이드 볼드 리드인 콜론 위치 교정; 슬라이드 한다체/개조식 문체 통일
+- `dacee9a1`: 슬라이드 볼드 리드인 콜론 위치 교정; 슬라이드 한다체/개조식 문체 통일
+- `775cbdfe`: 슬라이드 한다체/개조식 문체 통일
+- `d5cf71e6`: 슬라이드 볼드 리드인 콜론 위치 교정; 슬라이드 한다체/개조식 문체 통일
+- `eaafdacf`: 슬라이드 볼드 리드인 콜론 위치 교정; 슬라이드 한다체/개조식 문체 통일
+- `da41a32d`: 슬라이드 볼드 리드인 콜론 위치 교정; 슬라이드 한다체/개조식 문체 통일

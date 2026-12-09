@@ -11,3 +11,10 @@ a31fdc85: Rendered 'a third larger' as '3분의 1이나 더 큽니다'.
 b4655b18: Korean SOV word order reorders inline tokens.
 ac96ef2b: Korean SOV word order reorders inline tokens.
 12aa9087: Korean SOV word order reorders inline tokens.
+- `de4e0091`: deduplicate repeated (OOM) acronym gloss in consecutive sentences (§3.3)
+- `7e8d23b1`: eliminate nested parentheses inside parenthetical clause (§3.3 Rule 6)
+- `5dd358e4`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `5dd358e4-2`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `fa5d83dc`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `ecff7885`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `04292743`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)

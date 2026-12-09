@@ -31,3 +31,8 @@ dabb05d0: Korean SOV word order reorders inline tokens.
 6e025eb4: Korean SOV word order reorders inline tokens.
 067ca1ef: Korean SOV word order reorders inline tokens.
 ec227f4e: Korean SOV word order reorders inline tokens.
+- `256dd178`: §1.1 본문 명제 진술을 합니다체로 통일
+- `1aa17ceb`: §6.2 정준 소제목 표기 통일
+- `8d89c60e`: §3.3 슬라이드 내 원문에 없는 괄호 영문 병기 제거
+- `364316d4`: 용어집 ‘확률 표본’(random sample) 정렬
+- `c29b407a`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)

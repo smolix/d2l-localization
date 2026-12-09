@@ -8,3 +8,6 @@ b91082d3: Korean SOV word order reorders inline tokens.
 bbbfc8e0: Korean SOV word order reorders inline tokens.
 01d0b203: Korean SOV word order reorders inline tokens.
 aab796fa: Korean SOV word order reorders inline tokens.
+- `18de9a23`: §3.3 동일 파일 내 중복 영문 병기 제거
+- `df4eb014`: §3.3 동일 파일 내 중복 영문 병기 제거
+- `75ed21f2`: §6.1 슬라이드 제목 길이 압축

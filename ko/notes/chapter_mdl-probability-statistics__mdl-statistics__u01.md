@@ -44,3 +44,8 @@ b4cfcd7b: Korean SOV word order reorders inline tokens.
 1b51fa4d: Korean SOV word order reorders inline tokens.
 098e702a: Korean SOV word order reorders inline tokens.
 4fdeeb8a: Korean SOV word order reorders inline tokens.
+- `64e20ec2`: §1.1 본문 명제 진술을 합니다체로 통일
+- `8eb90549`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `d7c15436`: §1.1 본문 명제 진술을 합니다체로 통일
+- `2822b65a`: §1.1 본문 명제 진술을 합니다체로 통일
+- `1372cfdd`: §3.1/§6.1 원문 약어 RMS 유지로 슬라이드 제목 길이 압축

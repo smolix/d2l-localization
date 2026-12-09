@@ -75,7 +75,7 @@
    $$\frac{\partial J}{\partial \mathbf{Z}} = \frac{\partial J}{\partial \mathbf{H}} \odot \phi'(\mathbf{Z}).$$
 
 <!--en:e2e02f72-->
-### 역전파 과정
+### 역전파
 
 <!--en:a55b8c8b-->
 $\partial J / \partial \mathbf{O} = \frac{1}{n}(\hat{\mathbf{Y}} - \mathbf{Y})$ (:numref:`subsec_softmax_and_derivatives` 참조, 여기서 $\hat{\mathbf{Y}} = \mathrm{softmax}(\mathbf{O})$ 이고 $\mathbf{Y} \in \{0, 1\}^{n \times q}$ 는 원-핫 레이블 행렬)와 $\partial s / \partial \mathbf{W}^{(k)} = \lambda \mathbf{W}^{(k)}$ 에서 출발하여 출력부터 입력까지 역위상 순서로 세 가지 규칙을 차례로 적용하면 MLP의 전체 역전파 식을 얻습니다:
@@ -84,7 +84,7 @@ $\partial J / \partial \mathbf{O} = \frac{1}{n}(\hat{\mathbf{Y}} - \mathbf{Y})$ 
 일반적인 $K$ 층 MLP($\mathbf{Z}^{(k)} = \mathbf{H}^{(k-1)}\mathbf{W}^{(k)} + \mathbf{b}^{(k)}, \mathbf{H}^{(k)} = \phi(\mathbf{Z}^{(k)})$)에서는 각 은닉층 $k = K-1, \ldots, 1$ 이 정확히 동일한 2단계 모듈을 반복 실행합니다:
 
 <!--en:7bf4dd3f-->
-### 손계산 예제
+### 계산 예제
 
 <!--en:b248a355-->
 아주 작은 신경망($n = 1, d = h = 2, q = 1$, ReLU 활성화 함수, 영편향, $\lambda = 0$, 제곱 손실 $L = \frac{1}{2}(o - y)^2$)에서 :eqref:`eq_backprop-mlp` 의 계산을 손으로 직접 따라가 봅시다:
@@ -96,16 +96,16 @@ $\partial J / \partial \mathbf{O} = \frac{1}{n}(\hat{\mathbf{Y}} - \mathbf{Y})$ 
 $\partial L / \partial \mathbf{W}^{(1)}$ 의 첫 번째 열 전체가 0인 점에 주목하십시오. $z_1 = -1 < 0$ 이기 때문에 $\phi'(z_1) = 0$ 이 상위 그레이디언트 $\partial L / \partial h_1 = -4$ 를 차단하여 유닛 1로 들어가는 어떤 가중치에도 전달되지 못하게 막습니다.
 
 <!--en:2fd42c2f-->
-![:eqref:`eq_backprop-example` 의 손계산 예제에 대한 순전파 값(검은색)과 역전파 그레이디언트(빨간색). $z_1 = -1 < 0$ 이므로 ReLU 게이트가 $\partial L / \partial z_1$ 과 $\partial L / \partial \mathbf{W}^{(1)}$ 의 첫 번째 열을 모두 0으로 만듭니다.](../img/mdl-mlp-backprop-graph.svg)
+![:eqref:`eq_backprop-example` 의 계산 예제에 대한 순전파 값(검은색)과 역전파 그레이디언트(빨간색). $z_1 = -1 < 0$ 이므로 ReLU 게이트가 $\partial L / \partial z_1$ 과 $\partial L / \partial \mathbf{W}^{(1)}$ 의 첫 번째 열을 모두 0으로 만듭니다.](../img/mdl-mlp-backprop-graph.svg)
 
 <!--en:4f5d3d74-->
 ### 미니배치에서 역전파 검증하기
 
 <!--en:70adbda6-->
-:eqref:`eq_backprop-mlp` 의 수식을 `mlp_backward` 로 구현하고, 무작위 $256 \times 784$ 미니배치($h = 256, q = 10, \lambda = 10^{-3}$)에서 64비트 부동소수점 연산으로 각 프레임워크의 자동 미분 결과와 비교해 검증해 보겠습니다:
+:eqref:`eq_backprop-mlp` 의 수식을 `mlp_backward`로 구현하고, 무작위 $256 \times 784$ 미니배치($h = 256, q = 10, \lambda = 10^{-3}$)에서 64비트 부동소수점 연산으로 각 프레임워크의 자동 미분 결과와 비교해 검증해 보겠습니다:
 
 <!--en:118d7b60-->
-:numref:`sec_mlp-implementation` 에서 사용한 것과 동일한 차원 및 초기화에 $\lambda = 10^{-3}$ 을 더한 무작위 256개 표본 미니배치를 생성하고, `mlp_backward` 를 각 프레임워크의 내장 자동 미분과 비교해 봅시다. 그레이디언트 검증의 모범 사례에 따라 반올림 오차 하한이 약 $10^{-16}$ 수준이어서 아주 작은 대수적 버그까지 깔끔하게 잡아내는 64비트 부동소수점으로 실행하고, 매개변수 텐서별 최대 상대 오차를 출력합니다.
+:numref:`sec_mlp-implementation` 에서 사용한 것과 동일한 차원 및 초기화에 $\lambda = 10^{-3}$ 을 더한 무작위 256개 표본 미니배치를 생성하고, `mlp_backward`를 각 프레임워크의 내장 자동 미분과 비교해 봅시다. 그레이디언트 검증의 모범 사례에 따라 반올림 오차 하한이 약 $10^{-16}$ 수준이어서 아주 작은 대수적 버그까지 깔끔하게 잡아내는 64비트 부동소수점으로 실행하고, 매개변수 텐서별 최대 상대 오차를 출력합니다.
 
 <!--en:b1140cd7-->
 모든 매개변수 그레이디언트가 배정밀도 기계 엡실론 $2.2 \times 10^{-16}$ 의 몇 배 수준인 상대 오차 $10^{-15}$ 이내로 자동 미분과 정확히 일치합니다.
@@ -151,7 +151,7 @@ $\partial L / \partial \mathbf{W}^{(1)}$ 의 첫 번째 열 전체가 0인 점�
 
 <!--en:1db58f6f-->
 1. [code] **그레이디언트 검증**. 자동 미분이 보편화되기 전에는 직접 작성한 역전파 코드를 유한 차분과 대조하여 검증하곤 했습니다.
-    1. $\mathbf{W}^{(1)}$ 의 원소 $w$ 하나를 골라 `mlp_backward` 로 구한 그레이디언트와 중심 차분 $\bigl(J(w + \epsilon) - J(w - \epsilon)\bigr) / (2\epsilon)$ 을 $\epsilon = 10^{-1}, 10^{-2}, \ldots, 10^{-7}$ 에 대해 32비트 부동소수점과 64비트 부동소수점에서 각각 비교하십시오. 로그 축 위에 $\epsilon$ 에 따른 상대 오차를 그리십시오.
+    1. $\mathbf{W}^{(1)}$ 의 원소 $w$ 하나를 골라 `mlp_backward`로 구한 그레이디언트와 중심 차분 $\bigl(J(w + \epsilon) - J(w - \epsilon)\bigr) / (2\epsilon)$ 을 $\epsilon = 10^{-1}, 10^{-2}, \ldots, 10^{-7}$ 에 대해 32비트 부동소수점과 64비트 부동소수점에서 각각 비교하십시오. 로그 축 위에 $\epsilon$ 에 따른 상대 오차를 그리십시오.
     1. 곡선의 형상을 설명하십시오. $\epsilon$ 이 작아질 때 감소하는 오차와 증가하는 오차는 각각 무엇이며, 각 정밀도에서 두 오차가 균형을 이루는 지점은 어디입니까?
     1. 그레이디언트 구현이 정확하더라도 어떤 사전 활성화값이 0에서 $\epsilon$ 이내에 놓여 있으면 검증이 실패할 수 있습니다. 그 이유와 이를 피하는 방법을 설명하십시오.
 
@@ -164,9 +164,9 @@ $\partial L / \partial \mathbf{W}^{(1)}$ 의 첫 번째 열 전체가 0인 점�
 
 <!--en:346234ed-->
 1. [extended] **자동 미분 엔진 구현하기**. ● 초소형 자동 미분 엔진을 직접 구축하고 이를 사용해 :eqref:`eq_backprop-example` 의 신경망 그레이디언트를 다시 계산하십시오.
-    1. 각 계산 결과에 대해 그 입력들과 생성 연산(즉 계산 그래프)을 기록하며 `+`, `*`, `relu` 를 지원하는 스칼라 `Value` 클래스를 작성하십시오. (*힌트:* `__add__` 와 `__mul__` 이 각각 부모 노드에 대한 참조와 그레이디언트를 한 단계 전파하는 작은 함수를 담은 새 `Value` 를 반환하도록 구현하십시오.)
-    1. `backward()` 를 구현하십시오. 그래프를 위상 정렬하고 출력의 그레이디언트를 $1$ 로 초기화한 뒤 역순으로 노드를 방문하면서 각 노드가 부모에게 그레이디언트를 전달하도록 하십시오. 하나의 값이 두 번 이상 사용될 때 그레이디언트가 덮어써지지 않고 *누적*(`=` 대신 `+=`)되도록 주의하십시오.
-    1. 구현한 엔진으로 :numref:`fig_mdl-mlp-backprop-small` 의 그래프와 :eqref:`eq_backprop-example` 에 주어진 손계산 예제의 그레이디언트를 다시 계산하고(행렬 곱을 스칼라 연산으로 풀어 쓰십시오), 이 절에서 유도한 그레이디언트와 비교하십시오.
+    1. 각 계산 결과에 대해 그 입력들과 생성 연산(즉 계산 그래프)을 기록하며 `+`, `*`, `relu`를 지원하는 스칼라 `Value` 클래스를 작성하십시오. (*힌트*: `__add__`와 `__mul__`이 각각 부모 노드에 대한 참조와 그레이디언트를 한 단계 전파하는 작은 함수를 담은 새 `Value`를 반환하도록 구현하십시오.)
+    1. `backward()`를 구현하십시오. 그래프를 위상 정렬하고 출력의 그레이디언트를 $1$ 로 초기화한 뒤 역순으로 노드를 방문하면서 각 노드가 부모에게 그레이디언트를 전달하도록 하십시오. 하나의 값이 두 번 이상 사용될 때 그레이디언트가 덮어써지지 않고 *누적*(`=` 대신 `+=`)되도록 주의하십시오.
+    1. 구현한 엔진으로 :numref:`fig_mdl-mlp-backprop-small` 의 그래프와 :eqref:`eq_backprop-example` 에 주어진 계산 예제의 그레이디언트를 다시 계산하고(행렬 곱을 스칼라 연산으로 풀어 쓰십시오), 이 절에서 유도한 그레이디언트와 비교하십시오.
     1. 스칼라 입력 $x$ 가 $i = 1, 2, 3$ 에 대해 $v_i = f_i(x)$ 를 만들고, 중간값 $m = v_1 + v_2 + v_3$ 를 거쳐 $j = 1, 2, 3$ 에 대해 $p_j = g_j(m)$ 을 만든 뒤 최종 손실 $L = p_1 + p_2 + p_3$ 가 되는 사슬을 생각해 봅시다. $\alpha_i = f_i'(x)$, $\beta_j = g_j'(m)$ 이라 합시다. 경로 합으로 전개한 연쇄 법칙은 $x$ 에서 $L$ 로 가는 $3 \times 3 = 9$ 개의 경로를 모두 나열하여 각 경로의 곱 $\alpha_i \beta_j$ 를 더합니다. 반면 구현한 엔진은 $m$ 에서 그레이디언트를 한 번만 누적함으로써 $(\alpha_1 + \alpha_2 + \alpha_3)(\beta_1 + \beta_2 + \beta_3)$ 를 계산함을 보이고, 이러한 중간 결과 공유 덕분에 심층 신경망에서 역전파 비용이 감당 가능한 수준으로 유지되는 이유를 설명하십시오.
 
     *Andrej Karpathy의 [micrograd](https://github.com/karpathy/micrograd), `micrograd/engine.py`에서 발췌·수정.*
@@ -217,7 +217,7 @@ MLP의 역전파와 계산 그래프<br>**역방향 모드 DAG · 국소 행렬 
 [계산 그래프 · 행렬 DAG]{.kicker}
 
 <!--en:eadc9beb-->
-미니배치 $\mathbf{X} \in \mathbb{R}^{n \times d}$ 에 대해 $\ell_2$ 가중치 감쇠 $s = \frac{\lambda}{2}(\|\mathbf{W}^{(1)}\|_{\textrm{F}}^2 + \|\mathbf{W}^{(2)}\|_{\textrm{F}}^2)$ 를 포함한 은닉층 1개짜리 MLP는 방향성 비순환 그래프(DAG)를 이룬다:
+미니배치 $\mathbf{X} \in \mathbb{R}^{n \times d}$ 에 대해 $\ell_2$ 가중치 감쇠 $s = \frac{\lambda}{2}(\|\mathbf{W}^{(1)}\|_{\textrm{F}}^2 + \|\mathbf{W}^{(2)}\|_{\textrm{F}}^2)$ 를 포함한 은닉층 1개짜리 MLP는 방향성 비순환 그래프를 이룬다:
 
 <!--en:5a589966-->
 - **순전파 사슬**: $\mathbf{Z} = \mathbf{X}\mathbf{W}^{(1)} + \mathbf{b}^{(1)}$ $\to$ $\mathbf{H} = \phi(\mathbf{Z})$ $\to$ $\mathbf{O} = \mathbf{H}\mathbf{W}^{(2)} + \mathbf{b}^{(2)}$:
@@ -278,10 +278,10 @@ MLP의 역전파와 계산 그래프<br>**역방향 모드 DAG · 국소 행렬 
 - **깊이에 따른 행렬 곱 사슬**: $\mathbf{W}^{(k)\top}$ 와 $\phi'(\mathbf{Z}^{(k)})$ 가 반복해서 곱해지기 때문에 심층 신경망에서 그레이디언트 소실이나 폭주가 발생한다.
 
 <!--en:0fe6ad9f-->
-::: {.slide title="수치 손계산 예제: 순전파와 역전파 직접 추적"}
+::: {.slide title="수치 계산 예제: 순전파와 역전파 직접 추적"}
 
 <!--en:0a27393b-->
-[손계산 예제 · 수치]{.kicker}
+[계산 예제 · 수치]{.kicker}
 
 <!--en:f5c368f1-->
 - **설정($2 \to 2 \to 1$ ReLU)**: $\mathbf{X} = [1, 2]$, $\mathbf{W}^{(1)} = \begin{bmatrix} 1 & 0 \\ -1 & 1 \end{bmatrix}$, $\mathbf{W}^{(2)} = [2, -1]^\top$, $y = 0$, $L = \frac{1}{2}(o - y)^2$.
@@ -296,7 +296,7 @@ MLP의 역전파와 계산 그래프<br>**역방향 모드 DAG · 국소 행렬 
 ::: {.slide title="역전파 그래프에서 죽은 ReLU 게이트 시각화"}
 
 <!--en:b9fee103-->
-[손계산 예제 · 그래프]{.kicker}
+[계산 예제 · 그래프]{.kicker}
 
 <!--en:d8c8e724-->
 계산 그래프 위의 순전파 값(검은색)과 역방향 도함수(빨간색)를 보면 **죽은 ReLU 유닛**이 어떻게 학습을 멈추게 하는지 기계적으로 드러난다:
@@ -314,10 +314,10 @@ MLP의 역전파와 계산 그래프<br>**역방향 모드 DAG · 국소 행렬 
 [Autograd 대비 역전파 검증]{.kicker}
 
 <!--en:7cd802aa-->
-다섯 개의 행렬 방정식을 `mlp_backward(X, Y, W1, b1, W2, b2, lambd)` 로 그대로 옮긴다:
+다섯 개의 행렬 방정식을 `mlp_backward(X, Y, W1, b1, W2, b2, lambd)`로 그대로 옮긴다:
 
 <!--en:ade79fab-->
-ReLU의 경우 `G_Z = (G_O @ W2.T) * (Z > 0)` 줄의 이진 마스크 `(Z > 0)` 을 평가하기 위해 $\mathbf{H}$ (또는 $\mathbf{Z}$)만 저장하면 충분하다.
+ReLU의 경우 `G_Z = (G_O @ W2.T) * (Z > 0)` 줄의 이진 마스크 `(Z > 0)`을 평가하기 위해 $\mathbf{H}$ (또는 $\mathbf{Z}$)만 저장하면 충분하다.
 
 <!--en:5d96c8cb-->
 ::: {.slide title="Float64 그레이디언트 검증: 10⁻¹⁵ 정밀도 일치"}
@@ -326,7 +326,7 @@ ReLU의 경우 `G_Z = (G_O @ W2.T) * (Z > 0)` 줄의 이진 마스크 `(Z > 0)` 
 [Autograd 대비 역전파 검증]{.kicker}
 
 <!--en:25b33e0d-->
-무작위 $256 \times 784$ 미니배치에서 `mlp_backward` 와 프레임워크 `autograd` 를 모두 64비트 부동소수점(`float64`, 기계 엡실론 $\approx 2.2 \times 10^{-16}$)으로 실행하면 상대 오차 $10^{-15}$ 이내로 유도가 검증된다:
+무작위 $256 \times 784$ 미니배치에서 `mlp_backward`와 프레임워크 `autograd`를 모두 64비트 부동소수점(`float64`, 기계 엡실론 $\approx 2.2 \times 10^{-16}$)으로 실행하면 상대 오차 $10^{-15}$ 이내로 유도가 검증된다:
 
 <!--en:14347382-->
 ::: {.slide title="훈련이 추론보다 메모리를 더 많이 쓰는 이유"}
@@ -383,7 +383,7 @@ ReLU의 경우 `G_Z = (G_O @ W2.T) * (Z > 0)` 줄의 이진 마스크 `(Z > 0)` 
 역방향 모드는 입력이 많고 출력이 스칼라인 경우($P \gg 1$) $O(1)$ 회 스윕으로 끝나며, 전방 모드는 출력이 입력보다 많을 때($q \gg P$)만 유리하다.
 
 <!--en:b73cda75-->
-::: {.slide title="개념 확인: 형상, 메모리 스케일링, 야코비 행렬"}
+::: {.slide title="개념 점검: 형상, 메모리 스케일링, 야코비 행렬"}
 
 <!--en:ffcb46a8-->
 [점검]{.kicker}
@@ -416,7 +416,7 @@ ReLU의 경우 `G_Z = (G_O @ W2.T) * (Z > 0)` 줄의 이진 마스크 `(Z > 0)` 
 ::: {.slide title="요약: 다층 퍼셉트론의 역전파"}
 
 <!--en:c5a222f8-->
-[핵심 정리]{.kicker}
+[핵심 요약]{.kicker}
 
 <!--en:5df37c66-->
 | 순전파 연산 | 캐싱 텐서 | 역전파 매개변수 그레이디언트 | 역전파 입력 그레이디언트 | FLOP / 메모리 스케일링 |

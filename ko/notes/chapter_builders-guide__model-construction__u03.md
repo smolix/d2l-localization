@@ -6,3 +6,4 @@ fc6800b8: Korean SOV word order reorders inline tokens.
 e4d31e2a: Korean SOV word order reorders inline tokens.
 e7aab761: Korean SOV word order reorders inline tokens.
 e598fbeb: Korean SOV word order reorders inline tokens.
+- `04a352de`: enforce formal 하십시오체 in exercise (§1.1)

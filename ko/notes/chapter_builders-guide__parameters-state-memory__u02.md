@@ -12,3 +12,18 @@ be63bf18: Korean SOV word order reorders inline tokens.
 46d7d2f9: Korean SOV word order reorders inline tokens.
 aa609e04: Korean SOV word order reorders inline tokens.
 b0151c57: Korean SOV word order reorders inline tokens.
+- `91a3b37f`: harmonize running statistics/mean -> 이동 통계량/이동 평균 (decisions.md)
+- `a5d3cf4b`: harmonize running statistics/mean -> 이동 통계량/이동 평균 (decisions.md)
+- `3635bd34`: harmonize running statistics/mean -> 이동 통계량/이동 평균 (decisions.md)
+- `e9f18f51`: harmonize running statistics/mean -> 이동 통계량/이동 평균 (decisions.md)
+- `b8eb9763`: harmonize running statistics/mean -> 이동 통계량/이동 평균 (decisions.md)
+- `07c7fb3a`: unspaced parenthetical in table cell (§2.2)
+- `50543dff`: unspaced parenthetical in table cell (§2.2)
+- `3411905a`: unspaced parenthetical in table cell (§2.2)
+- `efe3eef9`: unspaced parenthetical in table cell (§2.2)
+- `b4f21f95`: strip forbidden English gloss from slide_text (§3.3)
+- `888bb8e1`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `0f1e1ab1`: harmonize running statistics/mean -> 이동 통계량/이동 평균 (decisions.md)
+- `788c7409`: canonical slide_title §6.2: Concept Check -> 개념 점검
+- `26a317d8`: canonical kicker §6.2: Concept Check -> 개념 점검
+- `c5a222f8`: canonical kicker §6.2: Key Takeaways -> 핵심 요약

@@ -8,3 +8,7 @@ f4d7c4be: Korean SOV word order reorders inline tokens.
 097017df: Korean SOV word order reorders inline tokens.
 096e57bb: Korean SOV word order reorders inline tokens.
 ba615cc3: Korean SOV word order reorders inline tokens.
+- `0dbecf85`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `2b28feef`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `01558ae1`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `b389e874`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

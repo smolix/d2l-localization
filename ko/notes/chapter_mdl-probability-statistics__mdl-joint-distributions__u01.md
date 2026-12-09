@@ -34,3 +34,6 @@ ce4fdf05: Korean SOV word order reorders inline tokens.
 d68df033: Korean SOV word order reorders inline tokens.
 4af6ccf7: Korean SOV word order reorders inline tokens.
 01f8d489: Korean SOV word order reorders inline tokens.
+- `9035992c`: §1.1 본문 명제 진술을 합니다체로 통일
+- `8c199b27`: §3.3 이미 영문 인명이 포함된 용어의 중복 영문 병기 제거
+- `1ef63c3b`: §6.1 명제 제목 명사구화; §1.1 본문 명제 진술을 합니다체로 통일

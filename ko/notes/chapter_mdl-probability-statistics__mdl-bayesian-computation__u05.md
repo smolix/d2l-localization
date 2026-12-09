@@ -12,3 +12,8 @@ c17f3a86: Korean SOV word order reorders inline tokens.
 fcb38077: Korean SOV word order reorders inline tokens.
 2cfd0af2: Korean SOV word order reorders inline tokens.
 5fc2f7e8: Korean SOV word order reorders inline tokens.
+- `9ca29cf6`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `8a485d4e`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `dbfc9132`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `b5c9e527`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `11f74953`: §4 축소 배율 표현 명확화

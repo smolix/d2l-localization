@@ -41,10 +41,10 @@ $\mathbf{S}_0 = \mathbf{0}$ 에서 시작해 :eqref:`eq_ms-recurrence` 의 식�
 오차가 정확히 0인 판독을 위해서는 서로 직교하는 키들이 필요하며, $\mathbb{R}^{d_k}$ 공간은 그러한 키를 최대 $d_k$ 개까지만 허용합니다. 무작위 단위 키들의 경우에는 기대 간섭 크기를 정확히 계산할 수 있습니다.
 
 <!--en:85b1d5a3-->
-**명제.** $\mathbf{k}_1, \ldots, \mathbf{k}_n$ 이 $\mathbb{R}^{d_k}$ 의 단위 구면 위에서 독립이고 균등하게 분포하며, $\mathbf{v}_1, \ldots, \mathbf{v}_n \in \mathbb{R}^{d_v}$ 가 키들과 독립적으로 선택된 단위 벡터들이라 하자. 그러면 저장된 모든 키에서의 기대 제곱 인출 오차는 다음과 같다:
+**명제.** $\mathbf{k}_1, \ldots, \mathbf{k}_n$ 이 $\mathbb{R}^{d_k}$ 의 단위 구면 위에서 독립이고 균등하게 분포하며, $\mathbf{v}_1, \ldots, \mathbf{v}_n \in \mathbb{R}^{d_v}$ 가 키들과 독립적으로 선택된 단위 벡터들이라 합시다. 그러면 저장된 모든 키에서의 기대 제곱 인출 오차는 다음과 같습니다:
 
 <!--en:e5f1234f-->
-**증명.** $\sum_{i \neq j} (\mathbf{k}_i^\top \mathbf{k}_j)\mathbf{v}_i$ 의 제곱 노름을 전개하면, $\mathbf{k}_j$ 가 주어졌을 때 $\mathbf{k}_i^\top \mathbf{k}_j$ 와 $\mathbf{k}_l^\top \mathbf{k}_j$ 는 평균이 0이고 서로 독립이므로 $i \neq l$ 인 교차항들은 기댓값에서 모두 사라진다. $\|\mathbf{v}_i\|^2 = 1$ 이므로 $n - 1$ 개의 대각항 $\mathbb{E}[(\mathbf{k}_i^\top \mathbf{k}_j)^2]$ 만 남는다. $\mathbb{R}^{d_k}$ 단위 구면의 회전 대칭성에 의해 $\mathbf{k}_i$ 의 각 좌표는 제곱 기댓값이 $1/d_k$ 이므로 $\mathbb{E}[(\mathbf{k}_i^\top \mathbf{k}_j)^2] = 1/d_k$ 이다. 간섭을 일으키는 $n - 1$ 개 쌍에 대해 합산하면 $(n - 1)/d_k$ 를 얻는다. $\blacksquare$
+**증명.** $\sum_{i \neq j} (\mathbf{k}_i^\top \mathbf{k}_j)\mathbf{v}_i$ 의 제곱 노름을 전개하면, $\mathbf{k}_j$ 가 주어졌을 때 $\mathbf{k}_i^\top \mathbf{k}_j$ 와 $\mathbf{k}_l^\top \mathbf{k}_j$ 는 평균이 0이고 서로 독립이므로 $i \neq l$ 인 교차항들은 기댓값에서 모두 사라집니다. $\|\mathbf{v}_i\|^2 = 1$ 이므로 $n - 1$ 개의 대각항 $\mathbb{E}[(\mathbf{k}_i^\top \mathbf{k}_j)^2]$ 만 남습니다. $\mathbb{R}^{d_k}$ 단위 구면의 회전 대칭성에 의해 $\mathbf{k}_i$ 의 각 좌표는 제곱 기댓값이 $1/d_k$ 이므로 $\mathbb{E}[(\mathbf{k}_i^\top \mathbf{k}_j)^2] = 1/d_k$ 입니다. 간섭을 일으키는 $n - 1$ 개 쌍에 대해 합산하면 $(n - 1)/d_k$ 를 얻습니다. $\blacksquare$
 
 <!--en:fde9db7b-->
 인출 오차가 쌍이 *언제* 기록되었는지가 아니라 부하 비율 $(n - 1)/d_k$ 에만 의존한다는 점에 주목하십시오. 가산 메모리는 노화(aging)가 아니라 과밀(crowding) 때문에 쌍을 잃어버립니다.
@@ -149,7 +149,7 @@ $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, \mathbf{y}_t$ 를 각각 $\mathbf{Q},
 ## 게이트형 선형 어텐션 층
 
 <!--en:2cdc020d-->
-### 층 구조
+### 층 정의
 
 <!--en:43fb5364-->
 `GatedLinearAttention`은 멀티헤드 청크 선형 어텐션을 시퀀스 믹서로 감쌉니다. 각 헤드 $h$ 에 대해 입력 의존적 스칼라 감쇠 $a_{t,h} = \sigma(\mathbf{w}_h^\top \mathbf{x}_t + b_h)$ 를 계산하며, 초기 시간 스케일 $\tau_h$($a_{t,h} \approx e^{-1/\tau_h}$)가 헤드들에 걸쳐 $[4, 256]$ 스텝을 로그 균등하게 포괄하도록 `init_decays`로 편향을 초기화합니다.
@@ -211,18 +211,18 @@ $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, \mathbf{y}_t$ 를 각각 $\mathbf{Q},
 <!--en:17cf6afe-->
 1. **행렬 메모리로서의 Mamba**. $\mathbf{E}_t = \exp(\textrm{diag}(\boldsymbol{\Delta}_t)\, \boldsymbol{\Lambda})$ 에 대한 $\mathbf{S}_t = \mathbf{E}_t \odot \mathbf{S}_{t-1} + (\boldsymbol{\Delta}_t \odot \mathbf{x}_t)\, \mathbf{B}_t^\top$ 형태에서 감쇠의 로그는 $c$ 번째 행이 스텝 크기 $\Delta_{t,c}$ 로 스케일링된 감쇠율 행렬입니다.
     1. $\boldsymbol{\Delta}_t$ 와 감쇠율 $\boldsymbol{\Lambda}$ 가 어떤 조건을 만족할 때 $\mathbf{E}_t$ 가 모든 원소가 1인 행렬의 스칼라 배가 되어 갱신이 :eqref:`eq_ms-decay` 의 형태를 갖게 됩니까? Mamba-2는 이 조건들 중 어느 것을 부과하며 무엇을 입력 의존적으로 남겨 둡니까?
-    1. 이 절에 등장한 각 감쇠 형태(RetNet, Mamba-2, 게이트형 선형 어텐션, Mamba)에 대해 $d_v \times d_k$ 개 원소를 가진 단일 헤드의 감쇠를 결정하는 토큰당 입력 의존적 숫자의 개수를 세어 보십시오.
+    1. RetNet, Mamba-2, 게이트형 선형 어텐션, Mamba 등 이 절에 등장한 각 감쇠 형태에 대해 $d_v \times d_k$ 개 원소를 가진 단일 헤드의 감쇠를 결정하는 토큰당 입력 의존적 숫자의 개수를 세어 보십시오.
    :exlabel:`ex_ms-mamba`
 
 <!--en:00d905e4-->
-1. **랭크-1 블록**. $p_t = a_1 a_2 \cdots a_t$ 를 :eqref:`eq_ms-semiseparable` 에 등장하는 감쇠들의 누적곱이라 합시다.
+1. **랭크-1 블록**. $p_t = a_1 a_2 \cdots a_t$ 를 :eqref:`eq_ms-semiseparable` 에 등장하는 감쇠들의 누적곱이라 가정하십시오.
     1. $p_t$ 를 이용해 $L_{ts}$ 를 표현하고, 모든 행 인덱스가 모든 열 인덱스 이상인 $\mathbf{L}$ 의 모든 부분행렬이 랭크 1을 가짐을 보이십시오.
     1. 이로부터 한 청크를 더 앞선 청크와 결합하는 $\mathbf{L} \odot \mathbf{Q}\mathbf{K}^\top$ 의 모든 블록이 최대 $d_k$ 의 랭크를 가짐을 유도하십시오. `chunked_linear_attention`에서 그러한 블록의 쿼리 측 감쇠와 키 측 감쇠를 각각 어디에서 적용하는지 찾으십시오.
     1. 키 좌표별 감쇠 $\mathbf{S}_t = \mathbf{S}_{t-1} \textrm{diag}(\boldsymbol{\alpha}_t) + \mathbf{v}_t \mathbf{k}_t^\top$ 을 사용하면 단일 마스크 $\mathbf{L}$ 을 $\mathbf{Q}\mathbf{K}^\top$ 에 곱하는 형태로 쓸 수 없습니다. 쿼리 $t$ 와 키 $s$ 의 감쇠된 스코어를 쓰고, 두 청크를 결합하는 블록이 여전히 최대 $d_k$ 의 랭크를 가짐을 보이십시오.
    :exlabel:`ex_ms-rank-one`
 
 <!--en:1b22bd61-->
-1. **연산 횟수 세기**. 곱셈-덧셈(MAC) 한 번을 부동소수점 연산 두 번으로 세고, $d_k = d_v = d$ 로 둔 뒤 최고차항만 남기십시오.
+1. **연산 횟수 세기**. 곱셈-덧셈 한 번을 부동소수점 연산 두 번으로 세고, $d_k = d_v = d$ 로 둔 뒤 최고차항만 남기십시오.
     1. 길이 $T$, 청크 크기 $m$ 에서 순환 형태, 쌍대 형태, 청크 형태의 연산 횟수를 세어 보십시오. 청크 형태의 연산 횟수는 알고리즘의 세 부분으로 나누어 구하십시오.
     1. $m \le d$ 인 동안 청크 형태의 비용이 순환 형태의 작은 상수 배 이하임을 보이고, $T = 4096$, $d = 64$, $m = 256$ 에서 쌍대 형태 대비 청크 형태의 연산 횟수 비율을 계산하십시오.
     1. 스케줄의 실행 시간을 처리량 $P$ 로 나눈 연산 횟수에 순차 스텝당 고정 시간 $\tau$(순환 형태는 $T$ 스텝, 청크 형태는 $T/m$ 스텝)를 더한 값으로 모델링하십시오. 청크 실행 시간을 최소화하는 청크 크기를 구하고, $T = 4096$, $d = 64$, 초당 $P = 10^{13}$ 회 연산, $\tau = 5\,\mu\textrm{s}$ 에 대해 계산하십시오. 이 모델은 청크 형태가 순환 형태보다 몇 배 빠르다고 예측합니까?
@@ -261,10 +261,10 @@ $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, \mathbf{y}_t$ 를 각각 $\mathbf{Q},
 [동기]{.kicker}
 
 <!--en:02923d0a-->
-- **연상 회상:** 언어와 코드는 끊임없이 키를 값에 바인딩(`rate = 0.05`)하고 수백 토큰 뒤에 이를 다시 인출합니다.
+- **연상 회상**: 언어와 코드는 끊임없이 키를 값에 바인딩(`rate = 0.05`)하고 수백 토큰 뒤에 이를 다시 인출한다.
 
 <!--en:bc56dae6-->
-- **외적 행렬 상태:** $\mathbf{h}_t \in \mathbb{R}^d$ 를 $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$ 로 확장하여 키로 주소 지정되는 랭크-1 외적을 기록하고 $\mathbf{S}_t \mathbf{q}_t$ 로 질의합니다.
+- **외적 행렬 상태**: $\mathbf{h}_t \in \mathbb{R}^d$ 를 $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$ 로 확장하여 키로 주소 지정되는 랭크-1 외적을 기록하고 $\mathbf{S}_t \mathbf{q}_t$ 로 질의한다.
 
 <!--en:11907a2c-->
 ::: {.slide title="2차원 예제에서의 외적 쓰기와 누화"}
@@ -273,10 +273,10 @@ $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, \mathbf{y}_t$ 를 각각 $\mathbf{Q},
 [기하학적 직관]{.kicker}
 
 <!--en:fd786e2a-->
-- **$d_k$ 개 직교 키까지는 무오차:** $\mathbb{R}^2$ 에서 직교하는 $\mathbf{k}_1 = (1, 0)^\top, \mathbf{k}_2 = (0, 1)^\top$ 는 간섭을 전혀 겪지 않습니다($\mathbf{k}_1^\top \mathbf{k}_2 = 0$).
+- **$d_k$ 개 직교 키까지는 무오차**: $\mathbb{R}^2$ 에서 직교하는 $\mathbf{k}_1 = (1, 0)^\top, \mathbf{k}_2 = (0, 1)^\top$ 는 간섭을 전혀 겪지 않는다($\mathbf{k}_1^\top \mathbf{k}_2 = 0$).
 
 <!--en:2808fd64-->
-- **$n > d_k$ 부터 발생하는 누화:** $v_3 = 7$ 인 세 번째 키 $\mathbf{k}_3 = (1, 1)^\top / \sqrt{2}$ 를 추가하면 $7/\sqrt{2}$ 가 새어 들어와 $\mathbf{S}\mathbf{k}_1 \approx 7.95$ 가 됩니다.
+- **$n > d_k$ 부터 발생하는 누화**: $v_3 = 7$ 인 세 번째 키 $\mathbf{k}_3 = (1, 1)^\top / \sqrt{2}$ 를 추가하면 $7/\sqrt{2}$ 가 새어 들어와 $\mathbf{S}\mathbf{k}_1 \approx 7.95$ 가 된다.
 
 <!--en:388564bc-->
 ::: {.slide title="행렬 순환은 비정규화 선형 어텐션임"}
@@ -285,10 +285,10 @@ $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, \mathbf{y}_t$ 를 각각 $\mathbf{Q},
 [좌결합 대 우결합]{.kicker}
 
 <!--en:351162c9-->
-- **좌결합 (순환 관점):** 디코딩 토큰당 $O(d_v d_k)$ 상태와 $O(d_v d_k)$ 연산량으로 $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$ 를 누적합니다.
+- **좌결합 (순환 관점)**: 디코딩 토큰당 $O(d_v d_k)$ 상태와 $O(d_v d_k)$ 연산량으로 $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$ 를 누적한다.
 
 <!--en:208b5b2c-->
-- **우결합 (어텐션 관점):** 병렬 텐서 코어 GEMM을 통해 청크 전반에 걸쳐 내적 $\mathbf{k}_s^\top \mathbf{q}_t$ 를 계산합니다.
+- **우결합 (어텐션 관점)**: 병렬 텐서 코어 GEMM을 통해 청크 전반에 걸쳐 내적 $\mathbf{k}_s^\top \mathbf{q}_t$ 를 계산한다.
 
 <!--en:8eec64e8-->
 ::: {.slide title="무작위 단위 키에 대한 정확한 인출 오차 법칙"}
@@ -297,10 +297,10 @@ $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, \mathbf{y}_t$ 를 각각 $\mathbf{Q},
 [신호 대 간섭]{.kicker}
 
 <!--en:10085186-->
-- **노화가 아닌 과밀:** $\mathbb{R}^{d_k}$ 구면 위의 무작위 단위 키들에 대해 저장된 모든 쌍은 기대 제곱 오차 $(n - 1)/d_k$ 를 겪습니다.
+- **노화가 아닌 과밀**: $\mathbb{R}^{d_k}$ 구면 위의 무작위 단위 키들에 대해 저장된 모든 쌍은 기대 제곱 오차 $(n - 1)/d_k$ 를 겪는다.
 
 <!--en:e0bc942f-->
-- **1차원 코드북 사영:** 임의의 오답 코드북 벡터 $\mathbf{c} \in \mathbb{R}^{d_v}$ 방향으로는 분산이 $(n - 1)/(d_k d_v)$ 로 줄어듭니다.
+- **1차원 코드북 사영**: 임의의 오답 코드북 벡터 $\mathbf{c} \in \mathbb{R}^{d_v}$ 방향으로는 분산이 $(n - 1)/(d_k d_v)$ 로 줄어든다.
 
 <!--en:41026ef0-->
 ::: {.slide title="쌍 부하 n에 따른 실측 오차와 코드북 회상률"}
@@ -318,17 +318,17 @@ $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, \mathbf{y}_t$ 를 각각 $\mathbf{Q},
 [등방적 오차 사영]{.kicker}
 
 <!--en:fd43d6bc-->
-표의 $d_k = d_v = 64$ 행을 살펴봅시다. $n = 64$ 개 쌍에서 제곱 오차는 $(64-1)/64 \approx 1.0$(단위 신호 $\|\mathbf{v}_j\|^2 = 1$ 과 맞먹는 크기)인데도 최근접 이웃 회상률은 **$1.00$**($n = 128$ 에서 $0.96$)입니다. 왜일까요?
+표의 $d_k = d_v = 64$ 행을 살펴보자. $n = 64$ 개 쌍에서 제곱 오차는 $(64-1)/64 \approx 1.0$(단위 신호 $\|\mathbf{v}_j\|^2 = 1$ 과 맞먹는 크기)인데도 최근접 이웃 회상률은 **$1.00$**($n = 128$ 에서 $0.96$)이다. 왜일까?
 
 <!--en:1684dd86-->
-- **$d_v$ 개 값 차원으로의 등방적 분산:** 전체 간섭 벡터의 제곱 노름은 $\approx n / d_k$ 이지만 $\mathbb{R}^{d_v}$ 안의 무작위 방향을 가리킵니다.
+- **$d_v$ 개 값 차원으로의 등방적 분산**: 전체 간섭 벡터의 제곱 노름은 $\approx n / d_k$ 이지만 $\mathbb{R}^{d_v}$ 안의 무작위 방향을 가리킨다.
 
 <!--en:78032b1c-->
-- **임의의 오답 코드북 벡터 $\mathbf{c} \in \mathbb{R}^{d_v}$ 로의 1차원 사영:** 오직 $\mathbf{c}$ 방향 성분만이 정답 값 $\mathbf{v}_j$ 와 경쟁하며, 이 1차원 사영의 분산은 다음과 같습니다:
+- **임의의 오답 코드북 벡터 $\mathbf{c} \in \mathbb{R}^{d_v}$ 로의 1차원 사영**: 오직 $\mathbf{c}$ 방향 성분만이 정답 값 $\mathbf{v}_j$ 와 경쟁하며, 이 1차원 사영의 분산은 다음과 같다:
   $$\textrm{Var}\big(\mathbf{c}^\top (\mathbf{S}\mathbf{k}_j - \mathbf{v}_j)\big) = \frac{n - 1}{d_k\, d_v}$$
 
 <!--en:9fdd3f65-->
-- **$O(d_k d_v)$ 원소 수 법칙:** $d_v = d_k$ 일 때 $d_k$ 를 두 배로 늘리면 상태 원소 수 $d_k^2$ 이 **네 배**로 커지고 $\sim 95\%$ 정확도로 회상되는 쌍의 개수 역시 **네 배**로 늘어납니다($32 \to 128 \to 512$ 개 쌍).
+- **$O(d_k d_v)$ 원소 수 법칙**: $d_v = d_k$ 일 때 $d_k$ 를 두 배로 늘리면 상태 원소 수 $d_k^2$ 이 **네 배**로 커지고 $\sim 95\%$ 정확도로 회상되는 쌍의 개수 역시 **네 배**로 늘어난다($32 \to 128 \to 512$ 개 쌍).
 
 <!--en:c451bfd7-->
 ::: {.slide title="함정: 키 상관관계는 줄일 수 없는 오차 하한을 만듦"}
@@ -337,10 +337,10 @@ $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, \mathbf{y}_t$ 를 각각 $\mathbf{Q},
 [비등방적 간섭]{.kicker}
 
 <!--en:514aa53b-->
-- **사라지지 않는 중첩 하한:** 키들이 가중치 $\rho > 0$ 으로 공통 방향 $\mathbf{c}$ 를 공유하면 하한 $(n - 1)\rho^4$ 은 $d_k \to \infty$ 로 보내도 줄어들지 않습니다.
+- **사라지지 않는 중첩 하한**: 키들이 가중치 $\rho > 0$ 으로 공통 방향 $\mathbf{c}$ 를 공유하면 하한 $(n - 1)\rho^4$ 은 $d_k \to \infty$ 로 보내도 줄어들지 않는다.
 
 <!--en:6b04a845-->
-- **실험적 붕괴:** $d_k = 64, \rho = 0.5$ 에서 64개 쌍 회상률이 $1.00$ 에서 $0.49$ 로 급락합니다.
+- **실험적 붕괴**: $d_k = 64, \rho = 0.5$ 에서 64개 쌍 회상률이 $1.00$ 에서 $0.49$ 로 급락한다.
 
 <!--en:1bf73291-->
 ::: {.slide title="입력 의존적 감쇠를 통한 유계 간섭 메모리"}
@@ -349,10 +349,10 @@ $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, \mathbf{y}_t$ 를 각각 $\mathbf{Q},
 [오래된 쌍 잊기]{.kicker}
 
 <!--en:aa7c9867-->
-- **유효 슬라이딩 윈도:** 일정한 감쇠 $a$ 에서 $\ell$ 스텝 전에 기록된 쌍은 가중치 $a^\ell$ 을 가지며, 그 합은 $\frac{1}{1 - a}$ 입니다($a = 0.9$ 일 때 $10$ 개 쌍, $a = 0.99$ 일 때 $100$ 개 쌍).
+- **유효 슬라이딩 윈도**: 일정한 감쇠 $a$ 에서 $\ell$ 스텝 전에 기록된 쌍은 가중치 $a^\ell$ 을 가지며, 그 합은 $\frac{1}{1 - a}$ 이다($a = 0.9$ 일 때 $10$ 개 쌍, $a = 0.99$ 일 때 $100$ 개 쌍).
 
 <!--en:88fafa97-->
-- **유계 정상 상태 간섭:** 제곱 가중치의 합이 $\frac{1}{1 - a^2}$ 이므로 임의 길이 $T$ 에서의 기대 제곱 간섭이 $\frac{1}{(1 - a^2)d_k}$ 이하로 유계됩니다.
+- **유계 정상 상태 간섭**: 제곱 가중치의 합이 $\frac{1}{1 - a^2}$ 이므로 임의 길이 $T$ 에서의 기대 제곱 간섭이 $\frac{1}{(1 - a^2)d_k}$ 이하로 유계된다.
 
 <!--en:2259d6f9-->
 ::: {.slide title="감쇠 행렬 상태 순환으로서의 Mamba와 Mamba-2"}
@@ -361,7 +361,7 @@ $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, \mathbf{y}_t$ 를 각각 $\mathbf{Q},
 [SSM과 선형 어텐션의 통합]{.kicker}
 
 <!--en:b2b5f05e-->
-Mamba 선택적 SSM(§{sec_mamba})의 $H$ 개 채널 상태 $\mathbf{h}_t^{(c)} \in \mathbb{R}^N$ 을 행렬 $\mathbf{S}_t \in \mathbb{R}^{H \times N}$ 의 행들로 쌓으면 정확히 동일한 외적 메모리 구조가 드러납니다:
+Mamba 선택적 SSM(§{sec_mamba})의 $H$ 개 채널 상태 $\mathbf{h}_t^{(c)} \in \mathbb{R}^N$ 을 행렬 $\mathbf{S}_t \in \mathbb{R}^{H \times N}$ 의 행들로 쌓으면 정확히 동일한 외적 메모리 구조가 드러난다:
 
 <!--en:aa44cf48-->
 | 아키텍처 | 값 $\mathbf{v}_t$ | 키 $\mathbf{k}_t$ 및 쿼리 $\mathbf{q}_t$ | $\mathbf{S}_{t-1} \in \mathbb{R}^{d_v \times d_k}$ 위의 감쇠 구조 |
@@ -382,31 +382,31 @@ Mamba 선택적 SSM(§{sec_mamba})의 $H$ 개 채널 상태 $\mathbf{h}_t^{(c)} 
 | **Mamba-1 (§{sec_mamba})** | $\boldsymbol{\Delta}_t \odot \mathbf{x}_t \in \mathbb{R}^H$ | $\mathbf{B}_t, \mathbf{C}_t \in \mathbb{R}^N$ | 원소별 전체 행렬 $\mathbf{E}_t = \exp(\textrm{diag}(\boldsymbol{\Delta}_t)\boldsymbol{\Lambda})$ |
 
 <!--en:4ebdb208-->
-::: {.slide title="상태 공간 쌍대성 (SSD): 순환 형태 대 마스킹된 쌍대 형태"}
+::: {.slide title="상태 공간 쌍대성(SSD): 순환 형태 대 마스킹된 쌍대 형태"}
 
 <!--en:37aa3886-->
 [원초 형태와 쌍대 형태]{.kicker}
 
 <!--en:7a0e571c-->
-- **상태 공간 쌍대성 (Dao & Gu, 2024):** $O(T d_v d_k)$ 원초(primal) 순환 $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{v}_t \mathbf{k}_t^\top$ 과 $O(T^2 d)$ 인과적 마스킹 선형 어텐션 쌍대 형태는 $L_{ts} = \prod_{r=s+1}^t a_r$ 에 대해 정확히 동일한 출력 $\mathbf{Y}$ 를 계산합니다.
+- **상태 공간 쌍대성 (Dao & Gu, 2024)**: $O(T d_v d_k)$ 원초 순환 $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{v}_t \mathbf{k}_t^\top$ 과 $O(T^2 d)$ 인과적 마스킹 선형 어텐션 쌍대 형태는 $L_{ts} = \prod_{r=s+1}^t a_r$ 에 대해 정확히 동일한 출력 $\mathbf{Y}$ 를 계산한다.
 
 <!--en:5d9bdb44-->
-::: {.slide title="블록 반분리 구조와 청크 단위 학습"}
+::: {.slide title="블록 반분리 구조와 청크 단위 훈련"}
 
 <!--en:a1391d3c-->
 [하드웨어 효율적 청킹]{.kicker}
 
 <!--en:3e604d70-->
-$T$ 개의 토큰을 길이 $m$ 인 $T/m$ 개의 청크로 분할하면 텐서 코어 GEMM과 선형 스케일링이 결합됩니다:
+$T$ 개의 토큰을 길이 $m$ 인 $T/m$ 개의 청크로 분할하면 텐서 코어 GEMM과 선형 스케일링이 결합된다:
 
 <!--en:13cebff9-->
-1. **청크 내부 (파란색 대각 $m \times m$ 블록):** 배치 행렬 곱셈으로 모든 청크에서 $(\mathbf{L}_{\text{diag}} \odot \mathbf{Q}_c \mathbf{K}_c^\top)\mathbf{V}_c$ 를 병렬 평가합니다.
+1. **청크 내부 (파란색 대각 $m \times m$ 블록)**: 배치 행렬 곱셈으로 모든 청크에서 $(\mathbf{L}_{\text{diag}} \odot \mathbf{Q}_c \mathbf{K}_c^\top)\mathbf{V}_c$ 를 병렬 평가한다.
 
 <!--en:ca65f455-->
-2. **청크 간 스캔 (주황색 비대각 블록):** $L_{ts}$ 가 청크 경계를 가로질러 인수분해되므로 $\mathbf{L}$ 의 모든 비대각 블록은 **랭크 $1$**을 갖습니다($\mathbf{L}\odot\mathbf{Q}\mathbf{K}^\top$ 에서는 랭크 $\le d_k$). $T/m$ 개 청크에 걸쳐 $d_v \times d_k$ 청크 말미 상태 $\mathbf{S}^{(c)} = \gamma^{(c)}\mathbf{S}^{(c-1)} + \text{writes}^{(c)}$ 를 스캔하는 데는 $\lceil\log_2(T/m)\rceil$ 라운드만 걸립니다.
+2. **청크 간 스캔 (주황색 비대각 블록)**: $L_{ts}$ 가 청크 경계를 가로질러 인수분해되므로 $\mathbf{L}$ 의 모든 비대각 블록은 **랭크 $1$** 을 갖는다($\mathbf{L}\odot\mathbf{Q}\mathbf{K}^\top$ 에서는 랭크 $\le d_k$). $T/m$ 개 청크에 걸쳐 $d_v \times d_k$ 청크 말미 상태 $\mathbf{S}^{(c)} = \gamma^{(c)}\mathbf{S}^{(c-1)} + \text{writes}^{(c)}$ 를 스캔하는 데는 $\lceil\log_2(T/m)\rceil$ 라운드만 걸린다.
 
 <!--en:5e3e535d-->
-3. **과거 상태 판독:** 각 청크 위치에 $(a_1\cdots a_t)\mathbf{S}^{(c-1)}\mathbf{q}_t$ 를 더합니다.
+3. **과거 상태 판독**: 각 청크 위치에 $(a_1\cdots a_t)\mathbf{S}^{(c-1)}\mathbf{q}_t$ 를 더한다.
 
 <!--en:cc29b9e4-->
 ::: {.slide title="순환, 쌍대, 청크 알고리즘의 동치성 검증"}
@@ -418,22 +418,22 @@ $T$ 개의 토큰을 길이 $m$ 인 $T/m$ 개의 청크로 분할하면 텐서 �
 $T = 512, d_k = d_v = 64$ 에서 순차 `linear_attention_recurrent`, 전체 $T \times T$ `linear_attention_dual`, 그리고 `chunked_linear_attention`($m \in \{16, 64, 256\}$) 비교:
 
 <!--en:0af3e80b-->
-세 알고리즘 모두 $\sim 10^{-6}$ 상대 오차 내에서 일치하며, 청킹은 피크 작업 메모리를 $O(T^2)$ 에서 $O(Tm + (T/m)d_v d_k)$ 로 줄여 줍니다.
+세 알고리즘 모두 $\sim 10^{-6}$ 상대 오차 내에서 일치하며, 청킹은 피크 작업 메모리를 $O(T^2)$ 에서 $O(Tm + (T/m)d_v d_k)$ 로 줄여 준다.
 
 <!--en:3f70b439-->
-::: {.slide title="게이트형 선형 어텐션 (GLA) 시퀀스 믹서"}
+::: {.slide title="게이트형 선형 어텐션(GLA) 시퀀스 믹서"}
 
 <!--en:dc7d6db5-->
 [층 아키텍처]{.kicker}
 
 <!--en:5ea195b5-->
-- **너비-4 인과적 합성곱 + SiLU:** 외적 쓰기 전에 인접한 키 토큰과 값 토큰 $(t-1, t)$ 를 바인딩합니다.
+- **너비-4 인과적 합성곱 + SiLU**: 외적 쓰기 전에 인접한 키 토큰과 값 토큰 $(t-1, t)$ 를 바인딩한다.
 
 <!--en:956f11f4-->
-- **$\ell_2$-정규화된 $\mathbf{Q}, \mathbf{K}$ 및 로그 균등 감쇠:** 단위 노름 키를 강제하고 초기 헤드 지평을 $\tau_h \in [4, 256]$ 에 걸쳐 펼칩니다.
+- **$\ell_2$-정규화된 $\mathbf{Q}, \mathbf{K}$ 및 로그 균등 감쇠**: 단위 노름 키를 강제하고 초기 헤드 지평을 $\tau_h \in [4, 256]$ 에 걸쳐 펼친다.
 
 <!--en:354fabcf-->
-- **헤드별 RMSNorm 및 SiLU 게이트:** 출력 투영 $\mathbf{W}_o$ 직전에 판독 스케일을 안정화합니다.
+- **헤드별 RMSNorm 및 SiLU 게이트**: 출력 투영 $\mathbf{W}_o$ 직전에 판독 스케일을 안정화한다.
 
 <!--en:8532f0d7-->
 ::: {.slide title="다중 쿼리 연상 회상 벤치마크 설정"}
@@ -442,10 +442,10 @@ $T = 512, d_k = d_v = 64$ 에서 순차 `linear_attention_recurrent`, 전체 $T 
 [합성 스트레스 테스트]{.kicker}
 
 <!--en:806ac4e2-->
-학습된 신경망이 무작위 단위 키에 대해 유도된 $O(d_k d_v)$ 용량 법칙을 따를까요? **다중 쿼리 연상 회상**(Arora et al., 2024)에서 시험합니다:
+학습된 신경망이 무작위 단위 키에 대해 유도된 $O(d_k d_v)$ 용량 법칙을 따를까? **다중 쿼리 연상 회상**(Arora et al., 2024)에서 시험한다:
 
 <!--en:a4f0b65c-->
-- **시퀀스 형식:** $n$ 개의 키–값 쌍($128$ 개 가능 키 중 서로 다른 키 토큰 뒤에 $4$ 개 클래스 중 값 토큰이 이어짐)을 제시한 뒤 필러 토큰을 거치고, 마지막에 쿼리로서 무작위 순열로 섞인 $n$ 개의 모든 키를 다시 제시합니다.
+- **시퀀스 형식**: $n$ 개의 키–값 쌍($128$ 개 가능 키 중 서로 다른 키 토큰 뒤에 $4$ 개 클래스 중 값 토큰이 이어짐)을 제시한 뒤 필러 토큰을 거치고, 마지막에 쿼리로서 무작위 순열로 섞인 $n$ 개의 모든 키를 다시 제시한다.
 
 <!--en:a66ce3e5-->
 ::: {.slide title="동일 매개변수 수에서 상태 원소 수 변화시키기"}
@@ -454,7 +454,7 @@ $T = 512, d_k = d_v = 64$ 에서 순차 `linear_attention_recurrent`, 전체 $T 
 [실험 설계 및 결과]{.kicker}
 
 <!--en:7809603f-->
-2블록 `SeqLM`을 너비 $d = 32$(약 $37{,}000$ 개 매개변수)로 고정하고, 너비를 차원 $d_h = 32/h \in \{4, 8, 16\}$ 인 $h \in \{8, 4, 2\}$ 개의 헤드로 분할합니다. 각 헤드가 $d_h \times d_h$ 행렬을 보유하므로 **거의 동일한 매개변수 수**에서 층당 전체 상태 원소 수가 $h \cdot d_h^2 \in \{128, 256, 512\}$ 로 스케일링됩니다:
+2블록 `SeqLM`을 너비 $d = 32$(약 $37{,}000$ 개 매개변수)로 고정하고, 너비를 차원 $d_h = 32/h \in \{4, 8, 16\}$ 인 $h \in \{8, 4, 2\}$ 개의 헤드로 분할한다. 각 헤드가 $d_h \times d_h$ 행렬을 보유하므로 **거의 동일한 매개변수 수**에서 층당 전체 상태 원소 수가 $h \cdot d_h^2 \in \{128, 256, 512\}$ 로 스케일링된다:
 
 <!--en:da2dcc75-->
 ::: {.slide title="행렬 용량 법칙을 따르는 GLA — 단, 재바인딩 전까지"}
@@ -463,43 +463,43 @@ $T = 512, d_k = d_v = 64$ 에서 순차 `linear_attention_recurrent`, 전체 $T 
 [회상 결과 해석 및 다음 단계]{.kicker}
 
 <!--en:5645bf42-->
-다중 쿼리 회상 곡선은 이론적 스케일링 법칙을 입증하는 동시에 남아 있는 한 가지 결함을 드러냅니다:
+다중 쿼리 회상 곡선은 이론적 스케일링 법칙을 입증하는 동시에 남아 있는 한 가지 결함을 드러낸다:
 
 <!--en:9f5fb2eb-->
-- **상태 원소 수 $h \cdot d_h^2$ 에 비례하는 용량:** $4$ 개 쌍에서는 세 헤드 구성 모두 $\ge 98\%$ 정확도를 달성합니다. $64$ 개 쌍에서는 학습 가능한 매개변수를 단 하나도 늘리지 않은 채 상태 원소 수를 $128$($8 \times 4^2$)에서 $256$($4 \times 8^2$)으로 두 배 키우는 것만으로 회상률이 $\sim 0.50$ 에서 $\sim 0.75$ 로 뛰어, 고정 정확도 수준에서 회상되는 쌍의 수가 대략 두 배가 됩니다.
+- **상태 원소 수 $h \cdot d_h^2$ 에 비례하는 용량**: $4$ 개 쌍에서는 세 헤드 구성 모두 $\ge 98\%$ 정확도를 달성한다. $64$ 개 쌍에서는 학습 가능한 매개변수를 단 하나도 늘리지 않은 채 상태 원소 수를 $128$($8 \times 4^2$)에서 $256$($4 \times 8^2$)으로 두 배 키우는 것만으로 회상률이 $\sim 0.50$ 에서 $\sim 0.75$ 로 뛰어, 고정 정확도 수준에서 회상되는 쌍의 수가 대략 두 배가 된다.
 
 <!--en:1102ea04-->
-- **가산 덮어쓰기 결함:** $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{v}_t \mathbf{k}_t^\top$ 은 외적을 오직 *더하기만* 하므로, 기존 키 $\mathbf{k}$ 를 새 값 $\mathbf{v}^{\text{new}}$ 에 바인딩하면 이전 값과 새 값의 중첩을 반환합니다. 행렬 상태에 **쓰기 전 읽기**를 가르치는 것이 §{sec_deltanet}의 목표입니다.
+- **가산 덮어쓰기 결함**: $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{v}_t \mathbf{k}_t^\top$ 은 외적을 오직 *더하기만* 하므로, 기존 키 $\mathbf{k}$ 를 새 값 $\mathbf{v}^{\text{new}}$ 에 바인딩하면 이전 값과 새 값의 중첩을 반환한다. 행렬 상태에 **쓰기 전 읽기**를 가르치는 것이 §{sec_deltanet}의 목표이다.
 
 <!--en:3245cd82-->
 ::: {.slide title="개념 점검: 용량, 청크 메모리, 쌍대성"}
 
 <!--en:929b7671-->
-[개념 점검]{.kicker}
+[이해도 점검]{.kicker}
 
 <!--en:aa6b5a39-->
-다음 세 가지 질문을 계산해 봅시다:
+다음 세 가지 질문을 계산해 보자:
 
 <!--en:5916cec1-->
-1. 너비 $d = 256$ 에서 8헤드 `GatedLinearAttention` 층($d_h = 32$)과 4헤드 층($d_h = 64$)의 층당 상태 원소 수를 비교하십시오. 어느 쪽이 더 많은 키–값 쌍을 담으며 몇 배 차이입니까?
+1. 너비 $d = 256$ 에서 8헤드 `GatedLinearAttention` 층($d_h = 32$)과 4헤드 층($d_h = 64$)의 층당 상태 원소 수를 비교해 보자. 어느 쪽이 더 많은 키–값 쌍을 담으며 몇 배 차이인가?
 
 <!--en:793b0633-->
-2. `float32`($4$ 바이트)에서 $T = 4{,}096$, $d_k = d_v = 64$ 인 단일 헤드에 대해 전체 $T \times T$ 쌍대 마스크 $\mathbf{L} \odot \mathbf{Q}\mathbf{K}^\top$ 은 청크 크기 $m = 64$ 인 청크 평가와 비교해 얼마나 많은 메모리를 차지합니까?
+2. `float32`($4$ 바이트)에서 $T = 4{,}096$, $d_k = d_v = 64$ 인 단일 헤드에 대해 전체 $T \times T$ 쌍대 마스크 $\mathbf{L} \odot \mathbf{Q}\mathbf{K}^\top$ 은 청크 크기 $m = 64$ 인 청크 평가와 비교해 얼마나 많은 메모리를 차지하는가?
 
 <!--en:6a3e45e9-->
-3. 일정한 감쇠 $a = 0.95$ 하에서 유지되는 과거 쌍의 유효 개수 $1/(1 - a)$ 는 얼마이며, $d_k = 64$ 일 때 최대 기대 제곱 간섭 $1/((1 - a^2)d_k)$ 은 얼마입니까?
+3. 일정한 감쇠 $a = 0.95$ 하에서 유지되는 과거 쌍의 유효 개수 $1/(1 - a)$ 는 얼마이며, $d_k = 64$ 일 때 최대 기대 제곱 간섭 $1/((1 - a^2)d_k)$ 은 얼마인가?
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:803a563c-->
-1. $32 \times 32$ 크기의 $8$ 개 헤드는 $8 \times 1{,}024 = \mathbf{8{,}192\text{ entries}}$ 를 담고, $64 \times 64$ 크기의 $4$ 개 헤드는 $4 \times 4{,}096 = \mathbf{16{,}384\text{ entries}}$ 를 담아 완전히 동일한 $W_{qkv}$ 매개변수 수에서 **두 배 많은 상태 원소와 $\sim 2\times$ 의 쌍 용량**을 갖습니다.
+1. $32 \times 32$ 크기의 $8$ 개 헤드는 $8 \times 1{,}024 = \mathbf{8{,}192\text{ entries}}$ 를 담고, $64 \times 64$ 크기의 $4$ 개 헤드는 $4 \times 4{,}096 = \mathbf{16{,}384\text{ entries}}$ 를 담아 완전히 동일한 $W_{qkv}$ 매개변수 수에서 **두 배 많은 상태 원소와 $\sim 2\times$ 의 쌍 용량**을 갖는다.
 
 <!--en:3b09942a-->
-2. 전체 쌍대 행렬은 $4{,}096^2 \times 4\text{ B} = \mathbf{64\text{ MB}}$ 인 반면, 청크 방식($64 \times 64$ 마스크 $64$ 개 + $64 \times 64$ 청크 상태 $64$ 개)은 $2 \times 64 \times 64^2 \times 4\text{ B} = \mathbf{2\text{ MB}}$ 입니다($32\times$ 절감되며 $T$ 에 선형 비례).
+2. 전체 쌍대 행렬은 $4{,}096^2 \times 4\text{ B} = \mathbf{64\text{ MB}}$ 인 반면, 청크 방식($64 \times 64$ 마스크 $64$ 개 + $64 \times 64$ 청크 상태 $64$ 개)은 $2 \times 64 \times 64^2 \times 4\text{ B} = \mathbf{2\text{ MB}}$ 이다($32\times$ 절감되며 $T$ 에 선형 비례).
 
 <!--en:056b13fc-->
-3. 유효 윈도는 $1/(1 - 0.95) = \mathbf{20\text{ pairs}}$(20개 쌍)이며, 정상 상태 간섭 상한은 $1 / ((1 - 0.95^2) \times 64) \approx 1 / (0.0975 \times 64) \approx \mathbf{0.16}$ 입니다.
+3. 유효 윈도는 $1/(1 - 0.95) = \mathbf{20\text{ pairs}}$(20개 쌍)이며, 정상 상태 간섭 상한은 $1 / ((1 - 0.95^2) \times 64) \approx 1 / (0.0975 \times 64) \approx \mathbf{0.16}$ 이다.
 
 <!--en:633073dc-->
 ::: {.slide title="요약: 행렬 상태 순환과 선형 어텐션"}
@@ -520,7 +520,7 @@ $T = 512, d_k = d_v = 64$ 에서 순차 `linear_attention_recurrent`, 전체 $T 
 | **회상 용량 스케일링** | 헤드당 $n_{\max} \propto d_k d_v$ (층당 $d^2 / h$) | 동일 매개변수에서 더 적고 넓은 헤드가 비례적으로 더 많은 쌍을 저장 |
 
 <!--en:e7a535fd-->
-| **상태 공간 쌍대성 (SSD)** | $\mathbf{Y} = (\mathbf{L} \odot \mathbf{Q}\mathbf{K}^\top)\mathbf{V}$, $L_{ts} = \prod_{r=s+1}^t a_r$ | 감쇠 행렬 순환과 마스킹된 선형 어텐션을 통합 |
+| **상태 공간 쌍대성(SSD)** | $\mathbf{Y} = (\mathbf{L} \odot \mathbf{Q}\mathbf{K}^\top)\mathbf{V}$, $L_{ts} = \prod_{r=s+1}^t a_r$ | 감쇠 행렬 순환과 마스킹된 선형 어텐션을 통합 |
 
 <!--en:de2f4c6a-->
 | **청크 단위 학습** | 길이-$m$ 대각 GEMM + $(T/m)$ 스텝 스캔 | 랭크-1 비대각 감쇠 블록을 활용해 $O(T)$ 메모리와 텐서 코어 속도 달성 |

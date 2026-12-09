@@ -32,13 +32,13 @@
 미니배치 그레이디언트는 얼마나 정확할까요? 두 가지 양이 품질을 포착합니다. 평균적으로 올바른 방향을 가리키는지 알려 주는 기댓값과, 참 그레이디언트로부터의 평균 제곱 거리인 *잡음 전력*(noise power)입니다. 이 잡음 전력은 개별 예제 그레이디언트들이 평균 주위에 얼마나 넓게 흩어져 있는지에 달려 있으며 공분산 행렬로 측정됩니다.
 
 <!--en:7cd31abb-->
-**명제 (미니배치 그레이디언트는 불편 추정량이며 잡음 전력은 $\operatorname{tr}\boldsymbol{\Sigma}/b$ 이다).** *$\mathbf{x}$ 를 고정하고 균일하게 뽑은 단일 예제 그레이디언트의 공분산을 다음과 같이 두자:*
+**명제 (미니배치 그레이디언트의 불편성과 잡음 전력 $\operatorname{tr}\boldsymbol{\Sigma}/b$).** *$\mathbf{x}$ 를 고정하고 균일하게 뽑은 단일 예제 그레이디언트의 공분산을 다음과 같이 둡시다:*
 
 <!--en:d2f03285-->
-*$\mathcal{B}$ 의 $b$ 개 인덱스가 $\{1, \ldots, n\}$ 위에서 서로 독립이고 균일하면 다음이 성립한다:*
+*$\mathcal{B}$ 의 $b$ 개 인덱스가 $\{1, \ldots, n\}$ 위에서 서로 독립이고 균일하면 다음이 성립합니다:*
 
 <!--en:646b3c13-->
-**증명.** 단일 균일 인덱스 $i$ 에 대해 $\mathbb{E}[\nabla f_i(\mathbf{x})] = \tfrac1n \sum_i \nabla f_i(\mathbf{x}) = \nabla f(\mathbf{x})$ 이다. 따라서 미니배치 안의 모든 항이 평균 $\nabla f(\mathbf{x})$ 를 가지며 그 평균 역시 같은 평균을 갖는다. $b$ 개의 인덱스가 서로 독립이고 각 항이 공분산 $\boldsymbol{\Sigma}$ 를 가지므로 합의 공분산은 $b\boldsymbol{\Sigma}$ 이고, 이를 $b$ 로 나누면 공분산이 $1/b^2$ 배로 스케일링되어 $\boldsymbol{\Sigma}/b$ 가 된다. 마지막으로 임의의 영평균 확률 벡터의 기대 제곱 노름은 그 공분산 행렬의 대각합과 같다. $\blacksquare$
+**증명.** 단일 균일 인덱스 $i$ 에 대해 $\mathbb{E}[\nabla f_i(\mathbf{x})] = \tfrac1n \sum_i \nabla f_i(\mathbf{x}) = \nabla f(\mathbf{x})$ 입니다. 따라서 미니배치 안의 모든 항이 평균 $\nabla f(\mathbf{x})$ 를 가지며 그 평균 역시 같은 평균을 갖습니다. $b$ 개의 인덱스가 서로 독립이고 각 항이 공분산 $\boldsymbol{\Sigma}$ 를 가지므로 합의 공분산은 $b\boldsymbol{\Sigma}$ 이고, 이를 $b$ 로 나누면 공분산이 $1/b^2$ 배로 스케일링되어 $\boldsymbol{\Sigma}/b$ 가 됩니다. 마지막으로 임의의 영평균 확률 벡터의 기대 제곱 노름은 그 공분산 행렬의 대각합과 같습니다. $\blacksquare$
 
 <!--en:b8659d9e-->
 최적화 도중 $\mathbf{x}$ 는 현재 반복해 $\mathbf{x}_k$ 이고 미니배치는 과거 스텝들과 독립적으로 추출되므로 두 항등식 모두 $\mathbf{x}_k$ 가 주어졌을 때 조건부로 성립합니다. 불편성은 균일 표집에 의존한다는 점에 유의하십시오. 샘플러가 예제 $i$ 를 확률 $p_i$ 로 뽑는다면 추정량을 불편 상태로 유지하기 위해 각 그레이디언트에 $1/(np_i)$ 가중치를 곱해야 합니다.
@@ -80,7 +80,7 @@
 궤적은 뚜렷한 두 단계로 갈라집니다. 과도항(transient) $\rho^{2k}(e_0 - V)$ 는 결정론적 경사 하강법과 똑같이 기하 급수적으로 감쇠하는 반면, 바닥 $V$ 는 순전히 잡음이 만든 결과입니다. 최소화점에서 멀리 떨어져 있을 때는 과도항이 지배하여 SGD가 경사 하강법과 거의 비슷하게 움직입니다. 최소화점에 가까워지면 안쪽으로 당기는 힘 $\eta\lambda x$ 는 약해지는 반면 무작위 충격은 똑같은 분산 $\eta^2\sigma^2$ 을 유지하여 결국 $e = V$ 에서 두 효과가 평형을 이룹니다. 그때부터 반복해는 결코 수렴하지 않으며, 제곱평균제곱근 반지름이 대략 $\sqrt{\eta\sigma^2/(2\lambda)}$ 로서 $\sqrt{\eta}$ 에 비례하는 최소화점 주위의 정상 **잡음 공**(noise ball) 안에 분포가 안착합니다. :numref:`fig_mdl-opt-sgd-noise-ball` 에서는 2차원 이차 그릇 위에서 두 단계를 모두 보여 줍니다.
 
 <!--en:b7a105de-->
-![표준 편차 $0.6$ 인 그레이디언트 잡음과 $\eta=0.15$ 를 쓴 $\tfrac12\|\mathbf{x}\|^2$ 위의 경사 하강법과 고정 스텝 SGD. 전체 배치 경로는 최소화점으로 수렴하는 반면, SGD는 경사 하강법처럼 내려간 뒤 잡음 공 안에서 요동한다. 점선 원들은 이 스텝 크기와 절반 스텝 크기에서의 잡음 공을 나타내며, 산포를 감싸도록 좌표당 RMS 거리 $\sqrt{\eta\sigma^2/(2\lambda)}$ 의 세 배로 그린 반지름은 $\sqrt{2}$ 배 차이 난다.](../img/mdl-opt-sgd-noise-ball.svg)
+![표준 편차 $0.6$ 인 그레이디언트 잡음과 $\eta=0.15$ 를 쓴 $\tfrac12\|\mathbf{x}\|^2$ 위의 경사 하강법과 고정 스텝 SGD. 전체 배치 경로는 최소화점으로 수렴하는 반면, SGD는 경사 하강법처럼 내려간 뒤 잡음 공 안에서 요동합니다. 점선 원들은 이 스텝 크기와 절반 스텝 크기에서의 잡음 공을 나타내며, 산포를 감싸도록 좌표당 RMS 거리 $\sqrt{\eta\sigma^2/(2\lambda)}$ 의 세 배로 그린 반지름은 $\sqrt{2}$ 배 차이 납니다.](../img/mdl-opt-sgd-noise-ball.svg)
 
 <!--en:8766c256-->
 실무에서 관심을 갖는 양은 제곱 거리보다 기대 손실입니다. $\mathbb{E} f(x_k) = \tfrac12 \lambda e_k$ 이므로 손실 바닥은 다음과 같습니다:
@@ -137,7 +137,7 @@ $d$ 차원 이차함수에서는 헤세 행렬의 고유벡터를 따른 좌표�
 **명제 ($1/k$ 스케줄의 상수).** *곡률이 $\mu$ 이고 스텝 크기가 $\eta_k = c/(k + k_0)$ 인 스칼라 모델에서 $2c\mu > 1$ 이면 $k\, e_k \to A$ 이며, 여기서*
 
 <!--en:657a49ca-->
-*이다. $2c\mu < 1$ 이면 $e_k$ 는 $1/k$ 보다 엄격하게 느린 $k^{-2c\mu}$ 처럼 감쇠하고, 경계 $2c\mu = 1$ 에서는 $\log k / k$ 처럼 감쇠한다. 모든 $c > 0$ 에 대해 $e_k \to 0$ 이다.*
+*입니다. $2c\mu < 1$ 이면 $e_k$ 는 $1/k$ 보다 엄격하게 느린 $k^{-2c\mu}$ 처럼 감쇠하고, 경계 $2c\mu = 1$ 에서는 $\log k / k$ 처럼 감쇠합니다. 모든 $c > 0$ 에 대해 $e_k \to 0$ 입니다.*
 
 <!--en:3bf90d9d-->
 전체 증명은 생략하고 여기서는 최고차항을 비교해 상수 $A$ 를 유도한 뒤 나머지 두 영역의 개략만 비형식적으로 살펴보겠습니다. :exref:`ex_mdl-gradient-based-optimization-one-over-k-constant` 에서 임곗값 위쪽은 귀납법으로, 아래쪽은 점화식 전개로 완전한 증명을 다룹니다.
@@ -167,7 +167,7 @@ $d$ 차원 이차함수에서는 헤세 행렬의 고유벡터를 따른 좌표�
 코사인과 WSD 모두 $\eta_0$ 에서 시작해 0에서 끝나지만 코사인은 실행 내내 연속적으로 줄어드는 반면 WSD는 모든 감쇠를 마지막 5분의 1 구간까지 미룹니다. 이차 모델은 스텝 0부터 이미 $\eta_0$ 에서 안정적이므로 짧은 초기 웜업 램프(:numref:`subsec_mdl-schedules-warmup` 에서 논의)는 생략합니다. 대규모 사전 학습에서 WSD가 인기를 끄는 데는 운영상의 이유가 있습니다. 상수 평탄 구간의 어느 체크포인트든 원하는 임의의 지평으로 감쇠시킬 수 있어 총 예산을 미리 확정할 필요가 없기 때문입니다. 이 이차 모델은 그러한 유연성이 아니라 최종 기대 손실만 평가합니다.
 
 <!--en:f6b32a42-->
-![예산 $K$ 에 걸친 네 가지 스케줄 형태: 고정 스텝, $1/k$ 감쇠($c/k$ 로 표기), 코사인 감쇠, 웜업–안정–감쇠(WSD)이며 아래 계산에서는 생략한 짧은 선형 웜업이 각 스케줄 앞에 붙어 있다. 그림은 스텝 크기 수열을 보여 주며 각 스케줄이 이차 모델에서 만드는 기대 손실은 아래에서 계산한다.](../img/mdl-opt-schedule-zoo.svg)
+![예산 $K$ 에 걸친 네 가지 스케줄 형태: 고정 스텝, $1/k$ 감쇠($c/k$ 로 표기), 코사인 감쇠, 웜업–안정–감쇠(WSD)이며 아래 계산에서는 생략한 짧은 선형 웜업이 각 스케줄 앞에 붙어 있습니다. 그림은 스텝 크기 수열을 보여 주며 각 스케줄이 이차 모델에서 만드는 기대 손실은 아래에서 계산합니다.](../img/mdl-opt-schedule-zoo.svg)
 
 <!--en:0f81b771-->
 네 스케줄 가운데 어느 것이 가장 낮은 최종 손실에 도달할까요? 숫자를 돌려 보기 전에 먼저 추측해 볼 만합니다. 아래 셀은 $1/k$ 스케줄의 $k_0 = 50$ 과 함께 $\lambda = \sigma = 1$, $K = 2000$, $\eta_0 = 0.3$, $x_0 = 3$ 으로 정확한 점화식을 반복하여 예산의 $80\%$ 시점과 종료 시점의 기대 손실을 출력한 뒤 $\mathbb{E} f(x_k)$ 를 플롯합니다.
@@ -176,7 +176,7 @@ $d$ 차원 이차함수에서는 헤세 행렬의 고유벡터를 따른 좌표�
 점화식이 결정론적이므로 실행할 때마다 숫자는 완전히 똑같습니다. 고정 스텝은 스텝 $9$ 에 이르면 이미 손실 바닥 $0.0882$ 의 10분의 1 이내로 안착해 그대로 머뭅니다. WSD는 감쇠 단계가 시작되기 전까지 고정 스텝 실행 *그 자체*이므로 예산의 $80\%$ 시점에서는 정확히 똑같은 바닥 위에 앉아 있다가, 마지막 $400$ 스텝 동안 손실을 $14.4$ 배 떨어뜨려 $6.1 \times 10^{-3}$ 에 도달하며 모든 이득을 거기서 얻습니다. 코사인 감쇠와 $1/k$ 감쇠는 WSD보다 약 서너 배 낮은 $1.7 \times 10^{-3}$ 과 $1.9 \times 10^{-3}$ 에서 나란히 마칩니다.
 
 <!--en:774ed9a5-->
-$1/k$ 종료값은 앞선 명제와 밀접하게 일치합니다. 여기서 $c = 0.3 \cdot 50 = 15$ 이므로 $A = 225/29 \approx 7.8$ 이고 $\mathbb{E} f(x_K) \approx \tfrac12 A/(K + k_0) = 1.9 \times 10^{-3}$ 입니다. 다만 이 순위는 이 이차 매개변수들에 대해 정확한 결과일 뿐 신경망으로 곧장 일반화되지는 않는다는 점을 유념하십시오. 이차함수 자체에서는 상수 평탄 구간을 유지하는 것이 최종 손실을 개선하지 못하며, WSD의 감쇠 구간을 늘릴수록 최종 손실이 단조 감소하여 전체 실행에 걸친 선형 감쇠에서는 $2.7 \times 10^{-3}$ 에 도달합니다.
+$1/k$ 종료 값은 앞선 명제와 밀접하게 일치합니다. 여기서 $c = 0.3 \cdot 50 = 15$ 이므로 $A = 225/29 \approx 7.8$ 이고 $\mathbb{E} f(x_K) \approx \tfrac12 A/(K + k_0) = 1.9 \times 10^{-3}$ 입니다. 다만 이 순위는 이 이차 매개변수들에 대해 정확한 결과일 뿐 신경망으로 곧장 일반화되지는 않는다는 점을 유념하십시오. 이차함수 자체에서는 상수 평탄 구간을 유지하는 것이 최종 손실을 개선하지 못하며, WSD의 감쇠 구간을 늘릴수록 최종 손실이 단조 감소하여 전체 실행에 걸친 선형 감쇠에서는 $2.7 \times 10^{-3}$ 에 도달합니다.
 
 <!--en:70947fb4-->
 ## 고정 예산에서의 수렴 속도
@@ -185,7 +185,7 @@ $1/k$ 종료값은 앞선 명제와 밀접하게 일치합니다. 여기서 $c =
 감쇠 스케줄은 끝을 정해 두지 않은 실행을 위해 설계되었습니다. 그러나 실무에서는 보통 연산 예산 $K$ 를 미리 알고 시작하므로 질문이 달라집니다. $K$ 스텝 동안 어떤 고정 스텝 크기를 골라야 하며 그것이 보장하는 정확도는 얼마일까요? 강볼록성이 없으면 기하 수축 계수도 없고 정확한 잡음 바닥도 없으므로 정확한 궤적 대신 상한을 증명합니다. 아래의 두 상한은 모두 동일한 2항 구조를 공유합니다. $1/(\eta K)$ 로 줄어드는 과도항과 $\eta$ 로 커지는 잡음항의 합이며, :numref:`fig_mdl-opt-budget-tradeoff` 에서 보듯 두 항의 균형을 맞추면 $\eta \propto 1/\sqrt{K}$ 이 선택됩니다.
 
 <!--en:c3535668-->
-![$D=G=1$ 과 두 예산에 대해 스텝 크기 $\eta$ 의 함수로 그린 :eqref:`eq_mdl-opt-convex-averaged` 의 2항 상한 $D^2/(2\eta K)+\eta G^2/2$. 과도항은 $\eta$ 가 커질수록 내려가고 바닥은 올라가며, 두 항의 합은 $\eta^\star=D/(G\sqrt{K})$ 에서 최솟값 $DG/\sqrt{K}$ 에 도달한다. 따라서 예산이 $100\times$ 커지면 최적 스텝과 상한이 둘 다 $10\times$ 낮아진다.](../img/mdl-opt-budget-tradeoff.svg)
+![$D=G=1$ 과 두 예산에 대해 스텝 크기 $\eta$ 의 함수로 그린 :eqref:`eq_mdl-opt-convex-averaged` 의 2항 상한 $D^2/(2\eta K)+\eta G^2/2$. 과도항은 $\eta$ 가 커질수록 내려가고 바닥은 올라가며, 두 항의 합은 $\eta^\star=D/(G\sqrt{K})$ 에서 최솟값 $DG/\sqrt{K}$ 에 도달합니다. 따라서 예산이 $100\times$ 커지면 최적 스텝과 상한이 둘 다 인자 $10\times$ 만큼 낮아집니다.](../img/mdl-opt-budget-tradeoff.svg)
 
 <!--en:fb89b6ef-->
 ### 볼록 손실에서의 평균 반복해
@@ -194,22 +194,22 @@ $1/k$ 종료값은 앞선 명제와 밀접하게 일치합니다. 여기서 $c =
 첫째 상한은 :numref:`sec_mdl-convexity` 의 부분 그레이디언트 부등식—모든 $\mathbf{y}$ 와 모든 부분 그레이디언트 $\mathbf{s} \in \partial f(\mathbf{x})$($f$ 가 미분 가능한 곳에서는 $\nabla f(\mathbf{x})$ 로 환원됨)에 대해 $f(\mathbf{y}) \ge f(\mathbf{x}) + \mathbf{s}^\top(\mathbf{y} - \mathbf{x})$—을 통해 적용되는 볼록성 외에는 아무것도 요구하지 않습니다.
 
 <!--en:f2105440-->
-**명제 (볼록 손실 위의 SGD, 평균 반복해).** *$f$ 가 최소화점 $\mathbf{x}^\star$ 와 최적값 $f^\star = f(\mathbf{x}^\star)$ 를 갖는 볼록 함수라 하자. 각 확률적 그레이디언트가 $\mathbb{E}[\mathbf{g}_k \mid \mathbf{x}_k] \in \partial f(\mathbf{x}_k)$ 및 $\mathbb{E}[\|\mathbf{g}_k\|^2 \mid \mathbf{x}_k] \le G^2$ 을 만족할 때 $\|\mathbf{x}_0 - \mathbf{x}^\star\| \le D$ 를 만족하는 초기점에서 $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\, \mathbf{g}_k$ 를 실행하자. 그러면 평균 반복해 $\bar{\mathbf{x}}_K = \frac1K \sum_{k=0}^{K-1} \mathbf{x}_k$ 는 다음을 만족하며,*
+**명제 (볼록 손실 위의 SGD, 평균 반복해).** *$f$ 가 최소화점 $\mathbf{x}^\star$ 와 최적값 $f^\star = f(\mathbf{x}^\star)$ 를 갖는 볼록 함수라 합시다. 각 확률적 그레이디언트가 $\mathbb{E}[\mathbf{g}_k \mid \mathbf{x}_k] \in \partial f(\mathbf{x}_k)$ 및 $\mathbb{E}[\|\mathbf{g}_k\|^2 \mid \mathbf{x}_k] \le G^2$ 을 만족할 때 $\|\mathbf{x}_0 - \mathbf{x}^\star\| \le D$ 를 만족하는 초기점에서 $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\, \mathbf{g}_k$ 를 실행합시다. 그러면 평균 반복해 $\bar{\mathbf{x}}_K = \frac1K \sum_{k=0}^{K-1} \mathbf{x}_k$ 는 다음을 만족하며,*
 
 <!--en:eb25d4cd-->
-*$\eta = D/(G\sqrt{K})$ 로 택하면 $\mathbb{E}[f(\bar{\mathbf{x}}_K)] - f^\star \le DG/\sqrt{K}$ 를 얻는다.*
+*$\eta = D/(G\sqrt{K})$ 로 택하면 $\mathbb{E}[f(\bar{\mathbf{x}}_K)] - f^\star \le DG/\sqrt{K}$ 를 얻습니다.*
 
 <!--en:d5458c98-->
-**증명.** 최소화점까지의 제곱 거리를 추적하자. 업데이트 한 스텝을 전개하면 다음과 같다:
+**증명.** 최소화점까지의 제곱 거리를 추적합시다. 업데이트 한 스텝을 전개하면 다음과 같습니다:
 
 <!--en:9145b8b2-->
-이제 $\mathbf{x}_k$ 가 주어졌을 때 조건부 기댓값을 취하자. $\mathbf{s}_k = \mathbb{E}[\mathbf{g}_k \mid \mathbf{x}_k]$ 라 쓰면 교차항은 $-2\eta\, \mathbf{s}_k^\top(\mathbf{x}_k - \mathbf{x}^\star)$ 가 된다. $\mathbf{y} = \mathbf{x}^\star$ 에서의 부분 그레이디언트 부등식에 의해 $\mathbf{s}_k^\top(\mathbf{x}_k - \mathbf{x}^\star) \ge f(\mathbf{x}_k) - f^\star$ 이다. 전체 논증이 바로 이 단계에 걸려 있다. 손실 격차가 클 때마다 그레이디언트가 $\mathbf{x}^\star$ 로부터의 변위와 정렬되어 반복해를 더 가까이 끌어당기는 것이다. 마지막 항을 $\eta^2 G^2$ 으로 상한 짓고 전체 기댓값을 취한 뒤 $r_k = \mathbb{E}\|\mathbf{x}_k - \mathbf{x}^\star\|^2$ 이라 놓으면 다음을 얻는다:
+이제 $\mathbf{x}_k$ 가 주어졌을 때 조건부 기댓값을 취합시다. $\mathbf{s}_k = \mathbb{E}[\mathbf{g}_k \mid \mathbf{x}_k]$ 라 쓰면 교차항은 $-2\eta\, \mathbf{s}_k^\top(\mathbf{x}_k - \mathbf{x}^\star)$ 가 됩니다. $\mathbf{y} = \mathbf{x}^\star$ 에서의 부분 그레이디언트 부등식에 의해 $\mathbf{s}_k^\top(\mathbf{x}_k - \mathbf{x}^\star) \ge f(\mathbf{x}_k) - f^\star$ 입니다. 전체 논증이 바로 이 단계에 걸려 있습니다. 손실 격차가 클 때마다 그레이디언트가 $\mathbf{x}^\star$ 로부터의 변위와 정렬되어 반복해를 더 가까이 끌어당기는 것입니다. 마지막 항을 $\eta^2 G^2$ 으로 상한 짓고 전체 기댓값을 취한 뒤 $r_k = \mathbb{E}\|\mathbf{x}_k - \mathbf{x}^\star\|^2$ 이라 놓으면 다음을 얻습니다:
 
 <!--en:8ce85456-->
-$k = 0, \ldots, K-1$ 에 대해 합산하면 거리 항들이 망원 소거되고 $r_0 - r_K \le r_0 \le D^2$ 이므로 $2\eta \sum_{k<K} \mathbb{E}[f(\mathbf{x}_k) - f^\star] \le D^2 + K\eta^2 G^2$ 이 된다. 양변을 $2\eta K$ 로 나누고 볼록 함수 $f$ 에 옌센 부등식 $f(\bar{\mathbf{x}}_K) \le \frac1K \sum_{k<K} f(\mathbf{x}_k)$ 을 적용하면 :eqref:`eq_mdl-opt-convex-averaged` 의 상한이 나온다. 두 항은 $\eta = D/(G\sqrt{K})$ 에서 각각 $DG/(2\sqrt{K})$ 로 같아진다. $\blacksquare$
+$k = 0, \ldots, K-1$ 에 대해 합산하면 거리 항들이 망원 소거되고 $r_0 - r_K \le r_0 \le D^2$ 이므로 $2\eta \sum_{k<K} \mathbb{E}[f(\mathbf{x}_k) - f^\star] \le D^2 + K\eta^2 G^2$ 이 됩니다. 양변을 $2\eta K$ 로 나누고 볼록 함수 $f$ 에 옌센 부등식 $f(\bar{\mathbf{x}}_K) \le \frac1K \sum_{k<K} f(\mathbf{x}_k)$ 을 적용하면 :eqref:`eq_mdl-opt-convex-averaged` 의 상한이 나옵니다. 두 항은 $\eta = D/(G\sqrt{K})$ 에서 각각 $DG/(2\sqrt{K})$ 로 같아집니다. $\blacksquare$
 
 <!--en:fb34963d-->
-두 항의 의미는 투명합니다. $D^2/(2\eta K)$ 는 크기 $\eta$ 인 스텝 $K$ 번으로 거리 $D$ 를 주파하는 과도 비용이고, $\eta G^2/2$ 는 스텝마다 주입되는 잡음 바닥입니다. 특히 증명에 매끄러움이 전혀 쓰이지 않았으므로 힌지 손실처럼 모서리가 있는 비매끄러운 손실에서도 이 상한이 그대로 성립합니다. 예산을 $100$ 배로 늘리면 최적 스텝 크기와 보장 오차가 둘 다 $10$ 배 줄어듭니다. 이 $O(1/\sqrt{K})$ 속도는 최악의 경우 더 이상 개선할 수 없습니다. 명제의 문제 부류 위에서 $\mathbb{E}\|\mathbf{g}\|^2 \le G^2$ 인 불편 확률적 그레이디언트만 관측하는 어떤 알고리즘도 $DG/\sqrt{K}$ 의 상수 배보다 더 나은 결과를 보장할 수 없습니다 :cite:`Nemirovski.Yudin.1983`.
+두 항의 의미는 투명합니다. $D^2/(2\eta K)$ 는 크기 $\eta$ 인 스텝 $K$ 번으로 거리 $D$ 를 주파하는 과도 비용이고, $\eta G^2/2$ 는 스텝마다 주입되는 잡음 바닥입니다. 특히 증명에 매끄러움이 전혀 쓰이지 않았으므로 힌지 손실처럼 모서리가 있는 비매끄러운 손실에서도 이 상한이 그대로 성립합니다. 예산을 $100$ 배로 늘리면 최적 스텝 크기와 보장 오차가 둘 다 인자 $10$ 만큼 줄어듭니다. 이 $O(1/\sqrt{K})$ 속도는 최악의 경우 더 이상 개선할 수 없습니다. 명제의 문제 부류 위에서 $\mathbb{E}\|\mathbf{g}\|^2 \le G^2$ 인 불편 확률적 그레이디언트만 관측하는 어떤 알고리즘도 $DG/\sqrt{K}$ 의 상수 배보다 더 나은 결과를 보장할 수 없습니다 :cite:`Nemirovski.Yudin.1983`.
 
 <!--en:3cdda828-->
 강볼록성을 추가하면 스케일링이 극적으로 달라집니다. 강볼록성은 과도항을 $1/(\eta K)$ 같은 대수적 속도가 아니라 $\rho^{2K}$ 처럼 기하 급수적으로 줄여 주므로 스칼라 이차함수에서 예산 $K$ 에 대한 최적 고정 스텝은 $e_K = \Theta(\log K / K)$ 를 달성합니다.
@@ -230,22 +230,22 @@ $k = 0, \ldots, K-1$ 에 대해 합산하면 거리 항들이 망원 소거되�
 말로 풀면 확률적 그레이디언트는 불편 추정량이며 잡음 전력이 $\sigma^2$ 에 의해 균등 유계입니다. :eqref:`eq_mdl-opt-variance` 에 의해 상한 $\sigma^2 = \sup_{\mathbf{x}} \operatorname{tr}\boldsymbol{\Sigma}(\mathbf{x})/b$ 가 유한하기만 하면 미니배치 그레이디언트는 두 가정을 모두 만족합니다. 아래의 유계 $\tanh$ 모델에서는 이 상한이 유한하지만, 최소화점에서 멀어질수록 그레이디언트 잡음이 커지는 $\mathbb{R}^d$ 전체 위의 최소제곱법에서는 무한대가 됩니다.
 
 <!--en:05131c66-->
-**명제 (SGD는 근사 정류점을 찾는다).** *$f$ 가 $L$-매끄럽고 아래로 $f^\star$ 에 의해 유계라 하고 $\Delta = f(\mathbf{x}_0) - f^\star$ 로 놓은 뒤, :eqref:`eq_mdl-opt-sgd-oracle` 의 조건을 만족하는 확률적 그레이디언트와 고정 스텝 크기 $\eta \le 1/L$ 로 SGD를 실행하자. 그러면 다음이 성립하며,*
+**명제 (SGD의 근사 정류점 수렴).** *$f$ 가 $L$-매끄럽고 아래로 $f^\star$ 에 의해 유계라 하고 $\Delta = f(\mathbf{x}_0) - f^\star$ 로 놓은 뒤, :eqref:`eq_mdl-opt-sgd-oracle` 의 조건을 만족하는 확률적 그레이디언트와 고정 스텝 크기 $\eta \le 1/L$ 로 SGD를 실행합시다. 그러면 다음이 성립하며,*
 
 <!--en:987691d9-->
-*$\eta = \min\bigl(1/L,\ \sqrt{2\Delta/(L\sigma^2 K)}\bigr)$ 로 택하면 실행과 독립적으로 $\{0, \ldots, K-1\}$ 에서 균일 추출한 인덱스 $R$ 에 대해 다음이 보장된다:*
+*$\eta = \min\bigl(1/L,\ \sqrt{2\Delta/(L\sigma^2 K)}\bigr)$ 로 택하면 실행과 독립적으로 $\{0, \ldots, K-1\}$ 에서 균일 추출한 인덱스 $R$ 에 대해 다음이 보장됩니다:*
 
 <!--en:1c68af5a-->
-**증명.** 실제 스텝 $\mathbf{y} - \mathbf{x} = -\eta\, \mathbf{g}_k$ 에 $L$-매끄러움 상한을 적용하자:
+**증명.** 실제 스텝 $\mathbf{y} - \mathbf{x} = -\eta\, \mathbf{g}_k$ 에 $L$-매끄러움 상한을 적용합시다:
 
 <!--en:1835e6e4-->
-$\mathbf{x}_k$ 가 주어졌을 때 조건부 기댓값을 취하면 두 가지 일이 한꺼번에 이루어진다. 불편성이 가운데 항을 $-\eta\,\|\nabla f(\mathbf{x}_k)\|^2$ 으로 바꾸고, 분산 분해가 이차항을 신호 더하기 잡음 $\mathbb{E}[\|\mathbf{g}_k\|^2 \mid \mathbf{x}_k] = \|\nabla f(\mathbf{x}_k)\|^2 + \mathbb{E}[\|\mathbf{g}_k - \nabla f(\mathbf{x}_k)\|^2 \mid \mathbf{x}_k] \le \|\nabla f(\mathbf{x}_k)\|^2 + \sigma^2$ 으로 쪼갠다. 항들을 정리하면 다음을 얻는다:
+$\mathbf{x}_k$ 가 주어졌을 때 조건부 기댓값을 취하면 두 가지 일이 한꺼번에 이루어집니다. 불편성이 가운데 항을 $-\eta\,\|\nabla f(\mathbf{x}_k)\|^2$ 으로 바꾸고, 분산 분해가 이차항을 신호 더하기 잡음 $\mathbb{E}[\|\mathbf{g}_k\|^2 \mid \mathbf{x}_k] = \|\nabla f(\mathbf{x}_k)\|^2 + \mathbb{E}[\|\mathbf{g}_k - \nabla f(\mathbf{x}_k)\|^2 \mid \mathbf{x}_k] \le \|\nabla f(\mathbf{x}_k)\|^2 + \sigma^2$ 으로 쪼갭니다. 항들을 정리하면 다음을 얻습니다:
 
 <!--en:e9dbe493-->
-이는 스텝당 추가 분산 페널티 $\tfrac12 L\eta^2\sigma^2$ 하나만 덧붙은 표준 하강 보조정리이다. $\eta \le 1/L$ 일 때마다 $1 - \tfrac{L\eta}{2} \ge \tfrac12$ 이다. 전체 기댓값을 취해 $k = 0, \ldots, K-1$ 에 대해 합산하면 손실 항들이 $\mathbb{E}[f(\mathbf{x}_K)] - f(\mathbf{x}_0) \ge -\Delta$ 로 망원 소거되며, 양변을 $\eta K/2$ 로 나누면 :eqref:`eq_mdl-opt-ghadimi-lan` 의 부등식이 나온다. 좌변은 균일 무작위 인덱스 $R$ 에 대한 $\mathbb{E}[\|\nabla f(\mathbf{x}_R)\|^2]$ 그 자체이다. 마지막으로 균형 스텝 크기에 대해서는 두 경우로 나뉜다. $\sqrt{2\Delta/(L\sigma^2 K)} \le 1/L$ 이면 :eqref:`eq_mdl-opt-ghadimi-lan` 의 두 항이 각각 $\sigma\sqrt{2L\Delta/K}$ 로 같아진다. 그렇지 않으면 $\eta = 1/L$ 이고 $\sigma^2 < 2L\Delta/K$ 이므로 상한은 $2L\Delta/K + \sigma^2 \le 2L\Delta/K + \sigma\sqrt{2L\Delta/K}$ 가 된다. 두 경우 모두 :eqref:`eq_mdl-opt-ghadimi-lan-balanced` 이하로 유계된다. $\blacksquare$
+이는 스텝당 추가 분산 페널티 $\tfrac12 L\eta^2\sigma^2$ 하나만 덧붙은 표준 하강 보조정리입니다. $\eta \le 1/L$ 일 때마다 $1 - \tfrac{L\eta}{2} \ge \tfrac12$ 입니다. 전체 기댓값을 취해 $k = 0, \ldots, K-1$ 에 대해 합산하면 손실 항들이 $\mathbb{E}[f(\mathbf{x}_K)] - f(\mathbf{x}_0) \ge -\Delta$ 로 망원 소거되며, 양변을 $\eta K/2$ 로 나누면 :eqref:`eq_mdl-opt-ghadimi-lan` 의 부등식이 나옵니다. 좌변은 균일 무작위 인덱스 $R$ 에 대한 $\mathbb{E}[\|\nabla f(\mathbf{x}_R)\|^2]$ 그 자체입니다. 마지막으로 균형 스텝 크기에 대해서는 두 경우로 나뉩니다. $\sqrt{2\Delta/(L\sigma^2 K)} \le 1/L$ 이면 :eqref:`eq_mdl-opt-ghadimi-lan` 의 두 항이 각각 $\sigma\sqrt{2L\Delta/K}$ 로 같아집니다. 그렇지 않으면 $\eta = 1/L$ 이고 $\sigma^2 < 2L\Delta/K$ 이므로 상한은 $2L\Delta/K + \sigma^2 \le 2L\Delta/K + \sigma\sqrt{2L\Delta/K}$ 가 됩니다. 두 경우 모두 :eqref:`eq_mdl-opt-ghadimi-lan-balanced` 이하로 유계됩니다. $\blacksquare$
 
 <!--en:29cba9ab-->
-$\sigma = 0$ 이면 둘째 항이 사라져 결정론적 속도 $2L\Delta/K$ 를 복원합니다. 잡음이 존재하고 예산이 $K > 2L\Delta/\sigma^2$(따라서 $\eta < 1/L$)일 만큼 충분히 크면 잡음항이 지배하며 겨우 $K^{-1/2}$ 처럼 감쇠합니다. 예컨대 $L = \Delta = \sigma = 1$, $K = 10^4$ 이면 균형 스텝은 $\eta \approx 0.014$ 이고 상한은 $2 \times 10^{-4} + 0.028$ 이 되어 잡음항이 결정론적 항보다 $140$ 배나 큽니다. 또한 이 상한이 *제곱* 그레이디언트 노름을 제어한다는 점에 주목하십시오. 예산을 $100$ 배 늘리면 $\mathbb{E}\|\nabla f\|^2$ 이 $10$ 배 줄어들므로 그레이디언트 노름 자체를 $10$ 배 줄이려면 $10^4$ 배 더 많은 스텝이 필요합니다. 만약 그레이디언트 추정량에 편향이 있다면 증명 과정에서 추가 내적 항이 살아남아 $K$ 를 아무리 키워도 사라지지 않는 상수 바닥을 덧붙입니다(:exref:`ex_mdl-stochastic-gradient-methods-biased-estimators`).
+$\sigma = 0$ 이면 둘째 항이 사라져 결정론적 속도 $2L\Delta/K$ 를 복원합니다. 잡음이 존재하고 예산이 $K > 2L\Delta/\sigma^2$(따라서 $\eta < 1/L$)일 만큼 충분히 크면 잡음항이 지배하며 겨우 $K^{-1/2}$ 처럼 감쇠합니다. 예컨대 $L = \Delta = \sigma = 1$, $K = 10^4$ 이면 균형 스텝은 $\eta \approx 0.014$ 이고 상한은 $2 \times 10^{-4} + 0.028$ 이 되어 잡음항이 결정론적 항보다 $140$ 배나 큽니다. 또한 이 상한이 *제곱* 그레이디언트 노름을 제어한다는 점에 주목하십시오. 예산을 $100$ 배로 늘리면 $\mathbb{E}\|\nabla f\|^2$ 이 인자 $10$ 만큼 줄어들므로 그레이디언트 노름 자체를 인자 $10$ 만큼 줄이려면 $10^4$ 배 더 많은 스텝이 필요합니다. 만약 그레이디언트 추정량에 편향이 있다면 증명 과정에서 추가 내적 항이 살아남아 $K$ 를 아무리 키워도 사라지지 않는 상수 바닥을 덧붙입니다(:exref:`ex_mdl-stochastic-gradient-methods-biased-estimators`).
 
 <!--en:a36a82af-->
 정리는 왜 최선의 반복해 대신 *무작위* 반복해 $\mathbf{x}_R$ 를 반환할까요? 정확한 그레이디언트를 쓸 때는 매 스텝 $\|\nabla f(\mathbf{x}_k)\|$ 를 관측하므로 그레이디언트가 가장 작은 반복해를 그냥 고르면 됩니다. 하지만 확률적 그레이디언트에서는 참 그레이디언트 노름이 알고리즘에 가려져 있습니다. 인덱스 $R$ 을 균일 무작위로 뽑는 것은 실제로 구현 가능한 규칙이며 :eqref:`eq_mdl-opt-ghadimi-lan` 의 시간 평균이 정확히 그 기대 제곱 그레이디언트 노름입니다.
@@ -290,10 +290,10 @@ $\mathbf{x}^\star$ 에서 성분 그레이디언트들이 사라지지 않을 �
 반복해와 스냅샷이 수렴함에 따라 분산은 0으로 수축합니다.
 
 <!--en:5381b9e7-->
-**명제 (SVRG 분산은 스냅샷까지의 거리로 상한 지어진다).** *각 성분 $f_i$ 가 $L_i$-립시츠 그레이디언트를 갖고 $L_{\max} = \max_i L_i$ 라 하면 균일 추출한 인덱스 $i$ 에 대해 다음이 성립한다:*
+**명제 (스냅샷 거리로 주어지는 SVRG 분산 상한).** *각 성분 $f_i$ 가 $L_i$-립시츠 그레이디언트를 갖고 $L_{\max} = \max_i L_i$ 라 하면 균일 추출한 인덱스 $i$ 에 대해 다음이 성립합니다:*
 
 <!--en:5a05afbe-->
-**증명.** 좌변은 평균이 $\nabla f(\mathbf{x}) - \nabla f(\tilde{\mathbf{x}})$ 인 확률 벡터 $\nabla f_i(\mathbf{x}) - \nabla f_i(\tilde{\mathbf{x}})$ 의 분산이다. 임의의 확률 벡터의 분산은 2차 모멘트 이하이므로 첫째 부등호가 즉시 따른다. 2차 모멘트의 각 항에 $L_i$-립시츠 상한을 적용하면 둘째 부등호를 얻는다. $\blacksquare$
+**증명.** 좌변은 평균이 $\nabla f(\mathbf{x}) - \nabla f(\tilde{\mathbf{x}})$ 인 확률 벡터 $\nabla f_i(\mathbf{x}) - \nabla f_i(\tilde{\mathbf{x}})$ 의 분산입니다. 임의의 확률 벡터의 분산은 2차 모멘트 이하이므로 첫째 부등호가 즉시 따릅니다. 2차 모멘트의 각 항에 $L_i$-립시츠 상한을 적용하면 둘째 부등호를 얻습니다. $\blacksquare$
 
 <!--en:7fa77dc6-->
 잡음 전력이 $\|\mathbf{x} - \tilde{\mathbf{x}}\|^2$ 의 상수 배로 상한 지어지므로 $\mathbf{x}$ 와 $\tilde{\mathbf{x}}$ 가 모두 $\mathbf{x}^\star$ 에 다가감에 따라 잡음 전력이 자동으로 사라져 고정 스텝 크기에서도 잡음 바닥이 제거됩니다. 직관적으로 가까운 두 지점에서 같은 예제를 평가하면 거의 똑같은 잡음을 공유하는 그레이디언트들이 나오므로 그 차이를 취하면 공유 잡음은 상쇄되고 그레이디언트의 작고 진짜인 변화량만 남습니다.
@@ -332,7 +332,7 @@ SGD는 초반에 빠르게 떨어진 뒤 바닥 공식이 예측한 바로 그 �
 ## 연습 문제
 
 <!--en:00e82327-->
-1. [code] **잡음 스케일과 임계 배치 크기.** ● 미니배치 스텝 한 번은 손실을 얼마나 낮추며 그 이득은 $b$ 에 어떻게 의존할까요? $\mathbf{g} = \nabla f(\mathbf{x})$ 및 $\mathbf{H} = \nabla^2 f(\mathbf{x})$ 라 쓰고 :eqref:`eq_mdl-opt-minibatch` 의 스텝 $\mathbf{x} - \eta\,\hat{\mathbf{g}}_b$ 후의 손실을 $\mathbf{x}$ 에서의 2차 테일러 전개로 근사합시다. 아래 분석은 :citet:`McCandlish.Kaplan.Amodei.ea.2018` 의 전개를 따릅니다.
+1. [code] **잡음 스케일과 임계 배치 크기.** ● 미니배치 스텝 한 번은 손실을 얼마나 낮추며 그 이득은 $b$ 에 어떻게 의존합니까? $\mathbf{g} = \nabla f(\mathbf{x})$ 및 $\mathbf{H} = \nabla^2 f(\mathbf{x})$ 라 쓰고 :eqref:`eq_mdl-opt-minibatch` 의 스텝 $\mathbf{x} - \eta\,\hat{\mathbf{g}}_b$ 후의 손실을 $\mathbf{x}$ 에서의 2차 테일러 전개로 근사하십시오. 아래 분석은 :citet:`McCandlish.Kaplan.Amodei.ea.2018` 의 전개를 따릅니다.
     1. :eqref:`eq_mdl-opt-variance` 의 증명에서 확립한 $\hat{\mathbf{g}}_b$ 의 공분산 $\boldsymbol{\Sigma}/b$ 를 사용하여 스텝 후 기대 손실이 $\eta_{\textrm{opt}}(b) = \eta_{\max} / (1 + B_{\textrm{noise}}/b)$ 에서 최소화되고 기대 개선량이 $\Delta_{\max} / (1 + B_{\textrm{noise}}/b)$ 임을 보이십시오. 여기서 각 기호는 다음과 같습니다:
 
        $$
@@ -348,7 +348,7 @@ SGD는 초반에 빠르게 떨어진 뒤 바닥 공식이 예측한 바로 그 �
 
 <!--en:a4e9acd2-->
 1. [code] **$1/k$ 스케줄의 상수.** ●● 본문에서는 최고차항 비교로 :eqref:`eq_mdl-opt-one-over-k-constant` 의 상수 $A$ 를 구했습니다. 이 연습 문제에서는 이를 엄밀히 증명하고 관통 예제로 확장합니다.
-    1. $t = k + k_0$ 이라 하고 $a > 1$, $q > 0$, $u_k \ge 0$, $k_0 \ge a$ 와 함께 모든 $k \ge 0$ 에서 $u_{k+1} \le (1 - a/t)\, u_k + q/t^2$ 이 성립한다고 가정합시다. 수학적 귀납법으로 $\nu = \max\{q/(a - 1),\ k_0 u_0\}$ 에 대해 $u_k \le \nu/(k + k_0)$ 임을 증명하십시오(힌트: $1 - a/t \ge 0$ 및 $1/t - 1/t^2 \le 1/(t + 1)$).
+    1. $t = k + k_0$ 이라 하고 $a > 1$, $q > 0$, $u_k \ge 0$, $k_0 \ge a$ 와 함께 모든 $k \ge 0$ 에서 $u_{k+1} \le (1 - a/t)\, u_k + q/t^2$ 이 성립한다고 가정하십시오. 수학적 귀납법으로 $\nu = \max\{q/(a - 1),\ k_0 u_0\}$ 에 대해 $u_k \le \nu/(k + k_0)$ 임을 증명하십시오(힌트: $1 - a/t \ge 0$ 및 $1/t - 1/t^2 \le 1/(t + 1)$).
     1. 점화식 $e_{k+1} = (1 - c\mu/t)^2 e_k + c^2\sigma^2/t^2$ 에 이 보조정리를 적용하십시오. $t \ge k_0$ 에서 $(1 - c\mu/t)^2 \le 1 - (2c\mu - (c\mu)^2/k_0)/t$ 임을 보여 $2c\mu > 1$ 이기만 하면 $k_0$ 가 충분히 클 때 $e_k = O(1/k)$ 이 됨을 증명하십시오. $a$ 와 $q$ 를 식별하고 $k_0 \to \infty$ 일 때 $q/(a - 1) \to A$ 임을 보이십시오.
     1. $2c\mu < 1$ 일 때 곱 $\prod_{j<k}(1 - c\mu/(j + k_0))^2$ 과 풀어 전개한 잡음 합으로부터 $e_k = \Theta(k^{-2c\mu})$ 임을 보이십시오.
     1. $c \in \{0.1, 0.25, 0.5, 1, 2\}$ 에 대해 $\mu = \sigma = 1$, $k_0 = 10$, $e_0 = 1$ 로 $k = 10^6$ 까지 점화식을 반복하십시오. $k = 10^5$ 과 $10^6$ 사이의 로그–로그 기울기 및 $10^6$ 에서의 $k\, e_k$ 값을 보고하십시오. $A$ 를 최소화하는 상수의 두 배를 택하는 것과 절반을 택하는 것 중 어느 쪽의 손해가 더 큽니까?
@@ -356,7 +356,7 @@ SGD는 초반에 빠르게 떨어진 뒤 바닥 공식이 예측한 바로 그 �
    :exlabel:`ex_mdl-gradient-based-optimization-one-over-k-constant`
 
 <!--en:113e341b-->
-1. [code] **SVRG 내부 루프와 SAGA.** SVRG 코드 셀의 $12$ 에포크 보고 이면에 쓰인 예산인 예제 그레이디언트 평가 $36n = 10{,}800$ 회 예산으로 이 절의 리지 데이터와 함수 `component_grad`, `full_grad_sum`, `objective`를 사용합시다. 에포크당 한 번씩 점검하며 격차를 $10^{-10}$ 아래로 낮추는 데 필요한 평가 횟수로 각 실행을 측정합니다.
+1. [code] **SVRG 내부 루프와 SAGA.** SVRG 코드 셀의 $12$ 에포크 보고 이면에 쓰인 예산인 예제 그레이디언트 평가 $36n = 10{,}800$ 회 예산으로 이 절의 리지 데이터와 함수 `component_grad`, `full_grad_sum`, `objective`를 사용하십시오. 에포크당 한 번씩 점검하며 격차를 $10^{-10}$ 아래로 낮추는 데 필요한 평가 횟수로 각 실행을 측정합니다.
     1. 내부 루프가 $m$ 스텝을 돌아 한 에포크에 $n + 2m$ 회의 평가가 든다고 하고 $\eta \in \{0.01, 0.02\}$ 에서 $m \in \{10, 30, 75, 300, 1200\}$ 을 변화시키십시오. 각 스텝 크기에서 어느 $m$ 이 최선입니까? 스냅샷 그레이디언트 비용을 여러 스텝에 상각하는 이점과 제어 변량이 낡아 버리는 단점 사이의 트레이드오프, 그리고 왜 최선의 $m$ 이 $\eta$ 에 따라 이동하는지 설명하십시오.
     1. SAGA를 구현하십시오. 모든 예제의 최근 그레이디언트를 담는 표를 유지하되 평가 $n$ 번을 들여 $\mathbf{x}_0$ 에서 초기화하고 $\nabla f_i(\mathbf{x}) - \mathbf{t}_i + \tfrac1n \sum_j \mathbf{t}_j$ 를 추정량으로 사용합니다(단, $\mathbf{t}_i$ 는 예제 $i$ 의 표 항목). 두 스텝 크기 모두에서 SAGA를 최선의 SVRG 실행과 비교하십시오. 이 문제에서 표는 총 몇 개의 숫자를 저장하며, 만약 예제당 스칼라 $\mathbf{a}_i^\top\mathbf{x} - y_i$ 만 저장한다면 숫자 몇 개로 충분합니까?
    :exlabel:`ex_mdl-adaptive-stochastic-methods-svrg-inner-loop`
@@ -373,7 +373,7 @@ SGD는 초반에 빠르게 떨어진 뒤 바닥 공식이 예측한 바로 그 �
    :exlabel:`ex_mdl-stochastic-gradient-methods-biased-estimators`
 
 <!--en:e19e5fb3-->
-1. [code] **반복해 평균.** ● :citet:`Polyak.Juditsky.1992` 에서는 느리게 감쇠하거나 고정된 스텝 실행의 반복해들을 평균하면 가능한 최선의 상수에 도달함을 보였습니다. 정상 분포에서 출발한 고정 스텝 $\eta \in (0, 2/\lambda)$ 의 스칼라 모델을 생각합시다.
+1. [code] **반복해 평균.** ● :citet:`Polyak.Juditsky.1992` 에서는 느리게 감쇠하거나 고정된 스텝 실행의 반복해들을 평균하면 가능한 최선의 상수에 도달함을 보였습니다. 정상 분포에서 출발한 고정 스텝 $\eta \in (0, 2/\lambda)$ 의 스칼라 모델을 살펴보십시오.
     1. $\textrm{Cov}(x_j, x_k) = V\rho^{|j - k|}$ 임을 보이십시오.
     1. 평균 $\bar{x}_K = \frac1K \sum_{k<K} x_k$ 이 $\mathbb{E}[\bar{x}_K^2] = \frac{V}{K}\cdot\frac{1 + \rho}{1 - \rho} - O(K^{-2})$ 를 만족하며 그러한 모든 $\eta$ 에 대해 $V(1 + \rho)/(1 - \rho) = \sigma^2/\lambda^2$ 임을 보이십시오. 즉 최고차항에서 평균 반복해는 스텝 크기에 의존하지 않습니다.
     1. $\lambda = \sigma = 1$, $K = 2000$ 에서 $\eta = 0.3$ 과 $\eta = 0.1$ 로 각각 $4{,}000$ 회 실행해 시뮬레이션으로 검산하십시오. 마지막 반복해 바닥인 $0.18$ 및 $0.053$ 과 대비되게 두 경우 모두 $\mathbb{E}[\bar{x}_K^2] \approx 5 \times 10^{-4}$ 이 나와야 합니다.
@@ -405,13 +405,13 @@ SGD는 초반에 빠르게 떨어진 뒤 바닥 공식이 예측한 바로 그 �
 $n = 10^9$ 개 예제 위에서 파운데이션 모델을 훈련할 때는 정확한 그레이디언트 $\nabla f(\mathbf{x}) = \frac{1}{n}\sum_{i=1}^n \nabla f_i(\mathbf{x})$ 를 결코 평가하지 않는다:
 
 <!--en:0284c14c-->
-- **정확한 그레이디언트의 비용:** $\tfrac12(x_1^2 + 1000\,x_2^2)$ 에서 여섯 자리 정확도에 도달하려면 $\approx 7{,}000$ 번의 전체 배치 스텝, 곧 $7 \times 10^{12}$ 번의 예제 평가가 필요하다.
+- **정확한 그레이디언트의 비용**: $\tfrac12(x_1^2 + 1000\,x_2^2)$ 에서 여섯 자리 정확도에 도달하려면 $\approx 7{,}000$ 번의 전체 배치 스텝, 곧 $7 \times 10^{12}$ 번의 예제 평가가 필요하다.
 
 <!--en:e6d49404-->
-- **미니배치 지름길:** 크기 $b = 256$ 인 무작위 미니배치 $\mathcal{B}$ 에 걸쳐 평균하면 스텝당 약 $4 \times 10^6$ 배 저렴하면서도 평균적으로 올바른 방향을 가리킨다.
+- **미니배치 지름길**: 크기 $b = 256$ 인 무작위 미니배치 $\mathcal{B}$ 에 걸쳐 평균하면 스텝당 약 $4 \times 10^6$ 배 저렴하면서도 평균적으로 올바른 방향을 가리킨다.
 
 <!--en:e5ddccb6-->
-- **그레이디언트 잡음의 대가:** 단위 분산 그레이디언트 잡음과 고정 스텝 $\eta = 0.1$ 을 쓴 $f(x) = \tfrac12 x^2$ 위에서 반복해는 결코 $x^\star = 0$ 으로 수렴하지 않는다.
+- **그레이디언트 잡음의 대가**: 단위 분산 그레이디언트 잡음과 고정 스텝 $\eta = 0.1$ 을 쓴 $f(x) = \tfrac12 x^2$ 위에서 반복해는 결코 $x^\star = 0$ 으로 수렴하지 않는다.
 
 <!--en:2312c6a9-->
 - 그 대신 평균 제곱이 $\mathbb{E}[x_k^2] \to \frac{0.1}{1.9} \approx 0.053$ 에 안착하여 영원히 최소점에서 $\approx 0.23$ 떨어진 거리를 배회한다.
@@ -429,10 +429,10 @@ $n = 10^9$ 개 예제 위에서 파운데이션 모델을 훈련할 때는 정�
 예제별 공분산이 $\boldsymbol{\Sigma}$ 인 독립 예제 그레이디언트 $b$ 개에 대해 미니배치 평균 $\hat{\mathbf{g}}_b(\mathbf{x}) = \frac{1}{b}\sum_{i \in \mathcal{B}}\nabla f_i(\mathbf{x})$ 는 불편 추정량이며 다음 분산을 갖는다:
 
 <!--en:73030be0-->
-- **제곱근 진폭 법칙:** RMS 잡음 진폭은 $1/\sqrt{b}$ 로 떨어지므로 잡음을 $10\times$ 줄이려면 배치를 $100\times$ 키워야 한다.
+- **제곱근 진폭 법칙**: RMS 잡음 진폭은 $1/\sqrt{b}$ 로 떨어지므로 잡음을 $10\times$ 줄이려면 배치를 $100\times$ 키워야 한다.
 
 <!--en:b8f12646-->
-- **그레이디언트 잡음 스케일:** 신호와 잡음은 $b_{\mathrm{noise}} = \operatorname{tr}\boldsymbol{\Sigma}/\|\nabla f(\mathbf{x})\|^2$ 에서 같은 전력을 갖는다.
+- **그레이디언트 잡음 스케일**: 신호와 잡음은 $b_{\mathrm{noise}} = \operatorname{tr}\boldsymbol{\Sigma}/\|\nabla f(\mathbf{x})\|^2$ 에서 같은 전력을 갖는다.
 
 <!--en:742f5caa-->
 ::: {.slide title="1/b 잡음 법칙의 실험적 검증"}
@@ -447,7 +447,7 @@ $\mathbf{x} = \mathbf{0}$ 에서 평가한 $\ell_2$-정칙화 로지스틱 회�
 비복원 추출(표준 에포크 셔플링)은 이 분산에 유한 모집단 보정 인자 $(n - b)/(n - 1)$ 을 곱하며, 이는 $b \ll n$ 일 때마다 거의 $1$ 이다.
 
 <!--en:7c59f2d0-->
-::: {.slide title="그레이디언트 잡음 아래에서의 정확한 2차 모멘트 점화식"}
+::: {.slide title="그레이디언트 잡음과 정확한 2차 모멘트 점화식"}
 
 <!--en:ee17cedc-->
 [잡음 바닥]{.kicker}
@@ -456,10 +456,10 @@ $\mathbf{x} = \mathbf{0}$ 에서 평가한 $\ell_2$-정칙화 로지스틱 회�
 잡음 섞인 그레이디언트 $g_k = \lambda x_k + \xi_k$($\mathbb{E}[\xi_k \mid x_k] = 0, \mathbb{E}[\xi_k^2 \mid x_k] = \sigma^2$)를 갖는 스칼라 모드 $f(x) = \tfrac12\lambda x^2$ 위에서 2차 모멘트 $e_k = \mathbb{E}[x_k^2]$ 은 다음을 따른다($\rho = 1 - \eta\lambda$):
 
 <!--en:e775cb25-->
-- **직교 잡음 주입:** 반복 기댓값 법칙에 의해 교차항 $\mathbb{E}[x_k\xi_k] = 0$ 이 사라진다.
+- **직교 잡음 주입**: 반복 기댓값 법칙에 의해 교차항 $\mathbb{E}[x_k\xi_k] = 0$ 이 사라진다.
 
 <!--en:58698df9-->
-- **물리적 평형:** 매 스텝 기존 분산을 $\rho^2$ 배 수축시키는 동시에 새로운 잡음 전력 $\eta^2\sigma^2$ 을 주입한다.
+- **물리적 평형**: 매 스텝 기존 분산을 $\rho^2$ 배 수축시키는 동시에 새로운 잡음 전력 $\eta^2\sigma^2$ 을 주입한다.
 
 <!--en:895d9304-->
 ::: {.slide title="닫힌 형태 궤적과 정상 잡음 공"}
@@ -471,11 +471,11 @@ $\mathbf{x} = \mathbf{0}$ 에서 평가한 $\ell_2$-정칙화 로지스틱 회�
 $0 < \eta < 2/\lambda$($|\rho| < 1$)일 때 선형 점화식 $e_{k+1} = \rho^2 e_k + \eta^2\sigma^2$ 은 유일한 정상 고정점 $V = \rho^2 V + \eta^2\sigma^2$ 을 갖는다:
 
 <!--en:fc29bf0b-->
-- **정상 잡음 바닥:**
+- **정상 잡음 바닥**:
   $$V = \frac{\eta^2\sigma^2}{1 - \rho^2} = \frac{\eta\,\sigma^2}{\lambda(2 - \eta\lambda)} \approx \frac{\eta\,\sigma^2}{2\lambda}$$
 
 <!--en:d55cb483-->
-- **2단계 동역학:** 결정론적 과도항 $\rho^{2k}(e_0 - V)$ 가 기하 급수적으로 감쇠하여 RMS 반지름이 $\sqrt{V} \propto \sqrt{\eta}$ 인 정상 **잡음 공**에 안착한다.
+- **2단계 동역학**: 결정론적 과도항 $\rho^{2k}(e_0 - V)$ 가 기하 급수적으로 감쇠하여 RMS 반지름이 $\sqrt{V} \propto \sqrt{\eta}$ 인 정상 **잡음 공**에 안착한다.
 
 <!--en:413c96fb-->
 ::: {.slide title="가산 손실 바닥과 선형 배치 크기 스케일링"}
@@ -487,16 +487,16 @@ $0 < \eta < 2/\lambda$($|\rho| < 1$)일 때 선형 점화식 $e_{k+1} = \rho^2 e
 딥러닝에서는 매개변수 거리보다 기대 차최적성 격차 $\mathbb{E}[f(\mathbf{x}_k)] - f^\star$ 가 중요하다:
 
 <!--en:eab309cc-->
-- **손실 바닥에서의 곡률 상쇄:** 스칼라 모드 $f(x) = \tfrac12\lambda x^2$ 에서 $V$ 에 $\tfrac12\lambda$ 를 곱하면 작은 스텝 영역($\eta\lambda \ll 1$)에서 $\lambda$ 가 약분된다:
+- **손실 바닥에서의 곡률 상쇄**: 스칼라 모드 $f(x) = \tfrac12\lambda x^2$ 에서 $V$ 에 $\tfrac12\lambda$ 를 곱하면 작은 스텝 영역($\eta\lambda \ll 1$)에서 $\lambda$ 가 약분된다:
   $$\mathbb{E}[f(x_\infty)] = \tfrac12\lambda V = \frac{\eta\,\sigma^2}{2(2 - \eta\lambda)} \approx \frac{\eta\,\sigma^2}{4}$$
   완만한 방향은 반복해가 더 멀리 떠돌게 하지만($\propto 1/\lambda$), 완만함이 손실을 똑같은 비율($\propto \lambda$)로 할인한다.
 
 <!--en:e409ef6b-->
-- **$d$ 개 고유모드 합산:** 미니배치 공분산 $\boldsymbol{\Sigma}/b$ 를 갖는 $\tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 에서 모드 분산들의 합은 $\sum_{i=1}^d \sigma_i^2 = \operatorname{tr}\boldsymbol{\Sigma}/b$ 이므로 전체 기대 손실 바닥은 다음과 같다:
+- **$d$ 개 고유모드 합산**: 미니배치 공분산 $\boldsymbol{\Sigma}/b$ 를 갖는 $\tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 에서 모드 분산들의 합은 $\sum_{i=1}^d \sigma_i^2 = \operatorname{tr}\boldsymbol{\Sigma}/b$ 이므로 전체 기대 손실 바닥은 다음과 같다:
   $$\mathbb{E}[f(\mathbf{x}_\infty)] = \sum_{i=1}^d \frac{\eta\,\sigma_i^2}{2(2 - \eta\lambda_i)} \approx \frac{\eta\,\operatorname{tr}\boldsymbol{\Sigma}}{4b}$$
 
 <!--en:8d130fd2-->
-- **선형 스케일링 규칙:** 바닥이 $(\eta, b)$ 에 오직 $\eta/b$ 를 통해서만 의존하므로 배치 크기 $b$ 를 두 배 키우는 것과 학습률 $\eta$ 를 절반으로 줄이는 것은 잡음 바닥을 정확히 같은 배율로 낮춘다.
+- **선형 스케일링 규칙**: 바닥이 $(\eta, b)$ 에 오직 $\eta/b$ 를 통해서만 의존하므로 배치 크기 $b$ 를 두 배 키우는 것과 학습률 $\eta$ 를 절반으로 줄이는 것은 잡음 바닥을 정확히 같은 배율로 낮춘다.
 
 <!--en:e1e2f17c-->
 ::: {.slide title="κ = 1000 계곡에서의 속도 대 정확도"}
@@ -508,10 +508,10 @@ $0 < \eta < 2/\lambda$($|\rho| < 1$)일 때 선형 점화식 $e_{k+1} = \rho^2 e
 $\eta = 1/L = 10^{-3}$ 및 단위 잡음($\sigma_1^2 = \sigma_2^2 = 1$)을 쓴 $f(\mathbf{x}) = \tfrac12(x_1^2 + 1000\,x_2^2)$ 위에서:
 
 <!--en:13ffae0c-->
-- **완만한 모드($\lambda_1 = 1$):** $\rho_1 = 0.999$ 로 수축하여 과도항이 바닥 $\tfrac12\lambda_1 V_1 = 2.5 \times 10^{-4}$($33\%$)으로 감쇠하는 데 $\approx 3{,}450$ 스텝이 걸린다.
+- **완만한 모드($\lambda_1 = 1$)**: $\rho_1 = 0.999$ 로 수축하여 과도항이 바닥 $\tfrac12\lambda_1 V_1 = 2.5 \times 10^{-4}$($33\%$)으로 감쇠하는 데 $\approx 3{,}450$ 스텝이 걸린다.
 
 <!--en:0a75a11d-->
-- **가파른 모드($\lambda_2 = 1000$):** $1$ 스텝 만에 수축하지만($\rho_2 = 0$), $2 - \eta\lambda_2 = 1$ 이기 때문에 $\tfrac12\lambda_2 V_2 = 5.0 \times 10^{-4}$(전체 손실 바닥 $7.5 \times 10^{-4}$ 의 $67\%$)을 기여한다.
+- **가파른 모드($\lambda_2 = 1000$)**: $1$ 스텝 만에 수축하지만($\rho_2 = 0$), $2 - \eta\lambda_2 = 1$ 이기 때문에 $\tfrac12\lambda_2 V_2 = 5.0 \times 10^{-4}$(전체 손실 바닥 $7.5 \times 10^{-4}$ 의 $67\%$)을 기여한다.
 
 <!--en:97154522-->
 ::: {.slide title="잡음 바닥 깨기: Robbins–Monro 조건"}
@@ -523,10 +523,10 @@ $\eta = 1/L = 10^{-3}$ 및 단위 잡음($\sigma_1^2 = \sigma_2^2 = 1$)을 쓴 $
 고정 스텝 잡음 바닥을 뚫으려면 감쇠 스케줄 $\eta_k \to 0$ 이 두 급수의 균형을 맞추어야 한다:
 
 <!--en:6dfdf5d9-->
-- **무한 도달 거리($\sum \eta_k = \infty$):** 반복해가 $\mathbf{x}_0$ 에서 아무리 멀리 떨어진 $\mathbf{x}^\star$ 라도 도달할 수 있게 보장한다.
+- **무한 도달 거리($\sum \eta_k = \infty$)**: 반복해가 $\mathbf{x}_0$ 에서 아무리 멀리 떨어진 $\mathbf{x}^\star$ 라도 도달할 수 있게 보장한다.
 
 <!--en:1fafee8b-->
-- **유한 누적 잡음($\sum \eta_k^2 < \infty$):** 총 주입 분산 $\sigma^2\sum \eta_k^2$ 이 유한하게 유지되도록 보장한다($\eta_k = c/(k + k_0)$ 가 만족).
+- **유한 누적 잡음($\sum \eta_k^2 < \infty$)**: 총 주입 분산 $\sigma^2\sum \eta_k^2$ 이 유한하게 유지되도록 보장한다($\eta_k = c/(k + k_0)$ 가 만족).
 
 <!--en:8825d460-->
 ::: {.slide title="로지스틱 회귀에서의 고정 스텝 대 1/k 감쇠"}
@@ -550,10 +550,10 @@ $\ell_2$-정칙화 로지스틱 회귀 벤치마크($n = 200, d = 5, b = 8$)에�
 2차 모멘트 점화식에 $\eta_k = c/t$($t = k + k_0$)를 대입하면:
 
 <!--en:042f1b7d-->
-- **임계 문턱값($2c\mu > 1$):** $e_k \approx A/t$ 를 맞추면 $A = \frac{c^2\sigma^2}{2c\mu - 1}$ 가 나오며 $c^\star = 1/\mu$ 에서 최소화된다($e_k \approx \frac{\sigma^2}{\mu^2 k}$).
+- **임계 문턱값($2c\mu > 1$)**: $e_k \approx A/t$ 를 맞추면 $A = \frac{c^2\sigma^2}{2c\mu - 1}$ 가 나오며 $c^\star = 1/\mu$ 에서 최소화된다($e_k \approx \frac{\sigma^2}{\mu^2 k}$).
 
 <!--en:7270ed55-->
-- **치명적 감속($2c\mu < 1$):** 반복해가 수축하는 속도보다 스텝 크기가 더 빨리 줄어들어 수렴 속도가 $\Theta(k^{-2c\mu})$ 으로 악화된다.
+- **치명적 감속($2c\mu < 1$)**: 반복해가 수축하는 속도보다 스텝 크기가 더 빨리 줄어들어 수렴 속도가 $\Theta(k^{-2c\mu})$ 으로 악화된다.
 
 <!--en:2f44c245-->
 ::: {.slide title="1/k 스케줄의 민감도와 조건수"}
@@ -565,13 +565,13 @@ $\ell_2$-정칙화 로지스틱 회귀 벤치마크($n = 200, d = 5, b = 8$)에�
 임곗값 $2c\mu > 1$ 은 왜 순수 $1/k$ 감쇠가 딥러닝에서 취약하며 왜 현대 파이프라인이 더 완만한 감쇠 스케줄이나 반복해 평균을 선호하는지 설명해 준다:
 
 <!--en:c29bfdf7-->
-- **최적 상수 $c^\star = 1/\mu$:** $c > \frac{1}{2\mu}$ 위에서 $A(c) = \frac{c^2\sigma^2}{2c\mu - 1}$ 를 최소화하면 $c^\star = \frac{1}{\mu}$ 이 선택되어 미니맥스 속도 $e_k \approx \frac{\sigma^2}{\mu^2 k}$ 을 달성한다.
+- **최적 상수 $c^\star = 1/\mu$**: $c > \frac{1}{2\mu}$ 위에서 $A(c) = \frac{c^2\sigma^2}{2c\mu - 1}$ 를 최소화하면 $c^\star = \frac{1}{\mu}$ 이 선택되어 미니맥스 속도 $e_k \approx \frac{\sigma^2}{\mu^2 k}$ 을 달성한다.
 
 <!--en:565d2ec2-->
-- **비대칭적 민감도:** $c$ 를 두 배 크게 잡으면($c = 2/\mu$) $A$ 가 겨우 $33\%$ 커지지만($A = \frac{4}{3}\frac{\sigma^2}{\mu^2}$), $c$ 를 네 배 작게 잡으면($c = 1/(4\mu)$) 지수 자체가 $O(k^{-1})$ 에서 $O(k^{-1/2})$ 으로 망가진다.
+- **비대칭적 민감도**: $c$ 를 두 배 크게 잡으면($c = 2/\mu$) $A$ 가 겨우 $33\%$ 커지지만($A = \frac{4}{3}\frac{\sigma^2}{\mu^2}$), $c$ 를 네 배 작게 잡으면($c = 1/(4\mu)$) 지수 자체가 $O(k^{-1})$ 에서 $O(k^{-1/2})$ 으로 망가진다.
 
 <!--en:bb1d19ed-->
-- **$k_0$ 를 통해 다시 등장하는 불량 조건화:** $\tfrac12(x_1^2 + 1000\,x_2^2)$ 에서 완만한 모드에 맞춰 $c = 1/\mu = 1$ 로 놓으면서 가파른 모드를 위해 $\eta_0 = c/k_0 < 2/L = 2/1000$ 을 유지하려면 $k_0 > 500$ 이 강제되어 완만한 모드의 초반 전진이 가로막힌다.
+- **$k_0$ 를 통해 다시 등장하는 불량 조건화**: $\tfrac12(x_1^2 + 1000\,x_2^2)$ 에서 완만한 모드에 맞춰 $c = 1/\mu = 1$ 로 놓으면서 가파른 모드를 위해 $\eta_0 = c/k_0 < 2/L = 2/1000$ 을 유지하려면 $k_0 > 500$ 이 강제되어 완만한 모드의 초반 전진이 가로막힌다.
 
 <!--en:1b54064e-->
 ::: {.slide title="현대적 스케줄 형태: 코사인과 WSD"}
@@ -583,11 +583,11 @@ $\ell_2$-정칙화 로지스틱 회귀 벤치마크($n = 200, d = 5, b = 8$)에�
 기본 학습률 $\eta_0$ 에서 시작하는 고정 훈련 지평 $K$ 스텝 위에서 현대 사전 학습은 초반에 크게 유지되다가 $k = K$ 에서 0으로 매끄럽게 줄어드는 스케줄을 선호한다:
 
 <!--en:126fc50f-->
-- **코사인 감쇠:**
+- **코사인 감쇠**:
   $$\eta_k^{\mathrm{cos}} = \tfrac12\eta_0\left(1 + \cos\frac{\pi k}{K}\right)$$
 
 <!--en:175ff53d-->
-- **웜업–안정–감쇠(WSD):** 예산의 $80\%$ 동안 $\eta_0$ 를 일정하게 유지한 뒤 마지막 $20\%$ 동안 선형으로 줄여 평탄 구간의 체크포인트를 임의의 지평 $K$ 로 분기할 수 있게 한다.
+- **웜업–안정–감쇠(WSD)**: 예산의 $80\%$ 동안 $\eta_0$ 를 일정하게 유지한 뒤 마지막 $20\%$ 동안 선형으로 줄여 평탄 구간의 체크포인트를 임의의 지평 $K$ 로 분기할 수 있게 한다.
 
 <!--en:2cfdde8d-->
 ::: {.slide title="정확한 점화식을 통한 스케줄 형태 순위 매기기"}
@@ -611,11 +611,11 @@ $\ell_2$-정칙화 로지스틱 회귀 벤치마크($n = 200, d = 5, b = 8$)에�
 연산 예산 $K$ 가 미리 고정되어 있고 $\mu = 0$(강볼록성 없음)일 때 어떤 상수 학습률 $\eta$ 가 최종 오차를 최소화할까?
 
 <!--en:b3b02a38-->
-- **보편적인 2항 상한 구조:**
+- **보편적인 2항 상한 구조**:
   $$\text{Error}(K, \eta) \le \underbrace{\frac{\text{Initial Gap}}{\eta K}}_{\text{transient progress}} + \underbrace{\eta \cdot (\text{Noise Scale})}_{\text{stationary noise floor}}$$
 
 <!--en:f510a72e-->
-- **최적 예산 스케일링:** 경쟁하는 두 항을 같게 맞추면 언제나 $\eta^\star \propto 1/\sqrt{K}$ 이 선택되어 전체 수렴 속도 $O(1/\sqrt{K})$ 을 얻는다.
+- **최적 예산 스케일링**: 경쟁하는 두 항을 같게 맞추면 언제나 $\eta^\star \propto 1/\sqrt{K}$ 이 선택되어 전체 수렴 속도 $O(1/\sqrt{K})$ 을 얻는다.
 
 <!--en:966e63b1-->
 ::: {.slide title="볼록 SGD의 O(1/√K) 속도 증명"}
@@ -627,7 +627,7 @@ $\ell_2$-정칙화 로지스틱 회귀 벤치마크($n = 200, d = 5, b = 8$)에�
 $\|\mathbf{x}_0 - \mathbf{x}^\star\| \le D$ 및 $\mathbb{E}[\|\mathbf{g}_k\|^2 \mid \mathbf{x}_k] \le G^2$ 을 만족하는 볼록 $f$ 에서 거리 전개를 망원 합산하고 $\bar{\mathbf{x}}_K = \frac{1}{K}\sum_{k=0}^{K-1}\mathbf{x}_k$ 에 옌센 부등식을 적용하면:
 
 <!--en:57187788-->
-- **미니맥스 예산 스텝:** $\eta^\star = \frac{D}{G\sqrt{K}}$ 로 놓으면 두 항이 같아지며 매끄러움 없이도 $\mathbb{E}[f(\bar{\mathbf{x}}_K)] - f^\star \le \frac{DG}{\sqrt{K}}$ 을 달성한다.
+- **미니맥스 예산 스텝**: $\eta^\star = \frac{D}{G\sqrt{K}}$ 로 놓으면 두 항이 같아지며 매끄러움 없이도 $\mathbb{E}[f(\bar{\mathbf{x}}_K)] - f^\star \le \frac{DG}{\sqrt{K}}$ 을 달성한다.
 
 <!--en:16621c28-->
 ::: {.slide title="비볼록 SGD: Ghadimi–Lan 정류성 상한"}
@@ -639,11 +639,11 @@ $\|\mathbf{x}_0 - \mathbf{x}^\star\| \le D$ 및 $\mathbb{E}[\|\mathbf{g}_k\|^2 \
 비볼록 신경망에 대해 $f$ 가 $\Delta = f(\mathbf{x}_0) - f^\star$ 인 $L$-매끄러운 함수이고 확률적 그레이디언트가 $\mathbb{E}[\mathbf{g}_k \mid \mathbf{x}_k] = \nabla f(\mathbf{x}_k)$ 및 $\mathbb{E}[\|\mathbf{g}_k - \nabla f(\mathbf{x}_k)\|^2 \mid \mathbf{x}_k] \le \sigma^2$ 을 만족한다고 하자:
 
 <!--en:ce00f77f-->
-- **1단계: 확률적 하강 보조정리:** $L$-매끄러움 이차 상한에 $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\mathbf{g}_k$ 를 대입하고 $\mathbb{E}[\|\mathbf{g}_k\|^2 \mid \mathbf{x}_k] \le \|\nabla f(\mathbf{x}_k)\|^2 + \sigma^2$ 을 사용한다:
+- **1단계: 확률적 하강 보조정리**: $L$-매끄러움 이차 상한에 $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\mathbf{g}_k$ 를 대입하고 $\mathbb{E}[\|\mathbf{g}_k\|^2 \mid \mathbf{x}_k] \le \|\nabla f(\mathbf{x}_k)\|^2 + \sigma^2$ 을 사용한다:
   $$\mathbb{E}\big[f(\mathbf{x}_{k+1}) \mid \mathbf{x}_k\big] \le f(\mathbf{x}_k) - \eta\left(1 - \frac{L\eta}{2}\right)\|\nabla f(\mathbf{x}_k)\|^2 + \frac{L\eta^2\sigma^2}{2}$$
 
 <!--en:3c3d4e79-->
-- **2단계: $\eta \le 1/L$($1 - L\eta/2 \ge \tfrac12$)에서 망원합:** $k = 0, \ldots, K-1$ 에 대해 합산하고 $\eta K / 2$ 로 나누어 평균 제곱 그레이디언트 노름의 상한을 구한다:
+- **2단계: $\eta \le 1/L$($1 - L\eta/2 \ge \tfrac12$)에서 망원합**: $k = 0, \ldots, K-1$ 에 대해 합산하고 $\eta K / 2$ 로 나누어 평균 제곱 그레이디언트 노름의 상한을 구한다:
   $$\frac{1}{K}\sum_{k=0}^{K-1}\mathbb{E}\big[\|\nabla f(\mathbf{x}_k)\|^2\big] \le \frac{2\Delta}{\eta K} + L\eta\sigma^2$$
 
 <!--en:58446edf-->
@@ -659,7 +659,7 @@ $\eta^\star = \min\!\big(\frac{1}{L}, \sqrt{\frac{2\Delta}{L\sigma^2 K}}\big)$ �
 - **왜 무작위 정지인가?** SGD는 정확한 $\|\nabla f(\mathbf{x}_k)\|$ 를 관측해 최선의 반복해를 고를 수 없으므로 $R$ 을 표집하여 시간 평균을 기댓값으로 바꾼다.
 
 <!--en:7f8afc9f-->
-- **$O(1/\epsilon^4)$ 표본 복잡도:** $\mathbb{E}\|\nabla f\|^2$ 을 $100\times$ 줄이려면(즉 RMS 그레이디언트를 $10\times$ 낮추려면) $10^4\times$ 더 많은 스텝이 필요하다.
+- **$O(1/\epsilon^4)$ 표본 복잡도**: $\mathbb{E}\|\nabla f\|^2$ 을 $100\times$ 줄이려면(즉 RMS 그레이디언트를 $10\times$ 낮추려면) $10^4\times$ 더 많은 스텝이 필요하다.
 
 <!--en:fd43fb6a-->
 ::: {.slide title="tanh 뉴런 위에서 비볼록 수렴 속도 측정하기"}
@@ -683,10 +683,10 @@ $\eta^\star = \min\!\big(\frac{1}{L}, \sqrt{\frac{2\Delta}{L\sigma^2 K}}\big)$ �
 왜 고정 스텝 SGD는 잡음 바닥에서 멈출까? 전역 최소화점 $\mathbf{x}^\star$ 에서 평균 그레이디언트는 사라지지만($\nabla f(\mathbf{x}^\star) = \frac{1}{n}\sum_{i=1}^n \nabla f_i(\mathbf{x}^\star) = \mathbf{0}$), 개별 예제 그레이디언트 $\nabla f_i(\mathbf{x}^\star)$ 들은 일반적으로 사라지지 않기 때문이다:
 
 <!--en:4fc00667-->
-- **보간 영역(모든 $i$ 에서 $\nabla f_i(\mathbf{x}^\star) = \mathbf{0}$):** 과매개변수화 신경망이 모든 훈련 예제를 손실 0으로 적합하면 $\mathbf{x}^\star$ 에서 모든 성분 그레이디언트가 0이 된다. 최적점에서 잡음 분산 $\operatorname{tr}\boldsymbol{\Sigma}(\mathbf{x}^\star) = 0$ 이 자동으로 사라져 고정 스텝 SGD가 잡음 바닥 없이 선형 수렴한다.
+- **보간 영역(모든 $i$ 에서 $\nabla f_i(\mathbf{x}^\star) = \mathbf{0}$)**: 과매개변수화 신경망이 모든 훈련 예제를 손실 0으로 적합하면 $\mathbf{x}^\star$ 에서 모든 성분 그레이디언트가 0이 된다. 최적점에서 잡음 분산 $\operatorname{tr}\boldsymbol{\Sigma}(\mathbf{x}^\star) = 0$ 이 자동으로 사라져 고정 스텝 SGD가 잡음 바닥 없이 선형 수렴한다.
 
 <!--en:5b2143c3-->
-- **비보간 유한합($\nabla f_i(\mathbf{x}^\star) \neq \mathbf{0}$):** $\mathbf{x}^\star$ 에서 개별 예제들이 서로 불일치할 때는 $n$ 개 예제 위의 정확한 평균을 아는 상관 그레이디언트를 빼 주는 몬테카를로 **제어 변량**으로 지속적인 분산을 상쇄할 수 있다.
+- **비보간 유한합($\nabla f_i(\mathbf{x}^\star) \neq \mathbf{0}$)**: $\mathbf{x}^\star$ 에서 개별 예제들이 서로 불일치할 때는 $n$ 개 예제 위의 정확한 평균을 아는 상관 그레이디언트를 빼 주는 몬테카를로 **제어 변량**으로 지속적인 분산을 상쇄할 수 있다.
 
 <!--en:5fa884bb-->
 ::: {.slide title="SVRG: 분산을 줄이는 스냅샷 제어 변량"}
@@ -698,10 +698,10 @@ $\eta^\star = \min\!\big(\frac{1}{L}, \sqrt{\frac{2\Delta}{L\sigma^2 K}}\big)$ �
 **SVRG**는 주기적으로 정확한 전체 그레이디언트 $\nabla f(\tilde{\mathbf{x}})$ 와 함께 스냅샷 $\tilde{\mathbf{x}}$ 를 저장하고 불편 제어 변량 추정량을 만든다:
 
 <!--en:0a22239d-->
-- **소멸하는 분산:** 각 $f_i$ 의 $L_{\max}$-매끄러움에 의해 $\mathbb{E}_i\|\tilde{\mathbf{g}}_i(\mathbf{x}) - \nabla f(\mathbf{x})\|^2 \le L_{\max}^2\|\mathbf{x} - \tilde{\mathbf{x}}\|^2$ 이다.
+- **소멸하는 분산**: 각 $f_i$ 의 $L_{\max}$-매끄러움에 의해 $\mathbb{E}_i\|\tilde{\mathbf{g}}_i(\mathbf{x}) - \nabla f(\mathbf{x})\|^2 \le L_{\max}^2\|\mathbf{x} - \tilde{\mathbf{x}}\|^2$ 이다.
 
 <!--en:f30c382d-->
-- **고정 $\eta$ 에서의 선형 수렴:** $\mathbf{x}, \tilde{\mathbf{x}} \to \mathbf{x}^\star$ 에 따라 $\eta$ 를 줄이지 않아도 그레이디언트 잡음이 사라진다.
+- **고정 $\eta$ 에서의 선형 수렴**: $\mathbf{x}, \tilde{\mathbf{x}} \to \mathbf{x}^\star$ 에 따라 $\eta$ 를 줄이지 않아도 그레이디언트 잡음이 사라진다.
 
 <!--en:e0d0bbd9-->
 ::: {.slide title="리지 회귀에서의 SVRG 대 SGD"}
@@ -725,7 +725,7 @@ $\eta^\star = \min\!\big(\frac{1}{L}, \sqrt{\frac{2\Delta}{L\sigma^2 K}}\big)$ �
 확률적 그레이디언트 동역학에 대한 이해를 점검해 보자:
 
 <!--en:9be41fd0-->
-1. $\lambda = \sigma = 1$ 인 스칼라 이차함수에서 $\eta = 0.3$ 일 때 기대 손실 바닥은 얼마이며, $\eta$ 를 $0.15$ 로 절반 줄이는 동시에 배치 크기 $b$ 를 두 배로 늘리면 바닥은 몇 배 낮아지는가?
+1. $\lambda = \sigma = 1$ 인 스칼라 이차함수에서 $\eta = 0.3$ 일 때 기대 손실 바닥은 얼마이며, $\eta$ 를 $0.15$ 로 절반 줄이는 동시에 배치 크기 $b$ 를 두 배로 늘리면 바닥은 어떤 인자(비율)로 낮아지는가?
 
 <!--en:1235f100-->
 2. 강볼록 목적 함수의 최소 곡률이 $\mu = 0.25$ 라 하자. 스케줄 $\eta_k = c/(k + k_0)$ 가 $O(1/k)$ 속도를 달성하려면 $c$ 는 어떤 조건을 만족해야 하며, 점근 상수를 최소화하는 $c$ 는 얼마인가?
@@ -734,7 +734,7 @@ $\eta^\star = \min\!\big(\frac{1}{L}, \sqrt{\frac{2\Delta}{L\sigma^2 K}}\big)$ �
 3. $L = \Delta = \sigma = 1$ 이고 예산이 $K = 10^6$ 인 매끄러운 비볼록 손실에서 Ghadimi–Lan 정리가 처방하는 스텝 크기 $\eta$ 와 정류성 상한은 얼마인가?
 
 <!--en:fe1b9715-->
-**정답:** **(1)** $\eta = 0.3$ 에서 손실 바닥은 $\frac{\eta\sigma^2}{2(2 - \eta\lambda)} = \frac{0.3}{3.4} \approx 0.0882$ 이다. $\eta$ 를 절반으로 줄이고 $b$ 를 두 배로 키우면 $\eta/b$ 가 **$4\times$** 줄어든다($2 - \eta\lambda$ 가 $1.7$ 에서 $1.85$ 로 커지므로 실제로는 약간 더 큰 $\approx 4.3\times$ 감소). **(2)** $\mu = 0.25$ 에서 $2c\mu > 1$ 을 요구하면 **$c > 2$**가 강제되며, $c = 2$ 아래에서는 수렴이 $O(k^{-c/2})$ 으로 느려진다. 최적 상수는 $c^\star = 1/\mu = \mathbf{4}$ 이다. **(3)** $\eta = \sqrt{2\Delta/(L\sigma^2 K)} = \sqrt{2} \times 10^{-3} \approx \mathbf{0.00141}$ 이며 $\mathbb{E}\|\nabla f(\mathbf{x}_R)\|^2 \le 2 \times 10^{-6} + 2\sqrt{2} \times 10^{-3} \approx \mathbf{0.00283}$ 을 보장한다.
+**정답**: **(1)** $\eta = 0.3$ 에서 손실 바닥은 $\frac{\eta\sigma^2}{2(2 - \eta\lambda)} = \frac{0.3}{3.4} \approx 0.0882$ 이다. $\eta$ 를 절반으로 줄이고 $b$ 를 두 배로 키우면 $\eta/b$ 가 **$4\times$** 비율로 축소된다($2 - \eta\lambda$ 가 $1.7$ 에서 $1.85$ 로 커지므로 실제로는 약간 더 큰 $\approx 4.3\times$ 축소). **(2)** $\mu = 0.25$ 에서 $2c\mu > 1$ 을 요구하면 **조건** $c > 2$ 가 강제되며, $c = 2$ 아래에서는 수렴이 $O(k^{-c/2})$ 으로 느려진다. 최적 상수는 $c^\star = 1/\mu = \mathbf{4}$ 이다. **(3)** $\eta = \sqrt{2\Delta/(L\sigma^2 K)} = \sqrt{2} \times 10^{-3} \approx \mathbf{0.00141}$ 이며 $\mathbb{E}\|\nabla f(\mathbf{x}_R)\|^2 \le 2 \times 10^{-6} + 2\sqrt{2} \times 10^{-3} \approx \mathbf{0.00283}$ 을 보장한다.
 
 <!--en:af620c2d-->
 ::: {.slide title="요약: 확률적 경사 기법과 수렴 속도"}

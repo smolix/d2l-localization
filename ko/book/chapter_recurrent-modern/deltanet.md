@@ -137,7 +137,7 @@ $T / m$ 개의 청크에 걸쳐 $(\mathbf{A}, \mathbf{W}^\top \mathbf{D}\mathbf{
 청크 알고리즘은 상대 오차 $\sim 10^{-7}$ 범위 내에서 토큰 단위 순환과 일치합니다.
 
 <!--en:2cdc020d-->
-### 층 구조
+### 층 정의
 
 <!--en:f9495a07-->
 `GatedDeltaNet`은 `d2l.GatedLinearAttention`(:numref:`sec_matrix-state`)을 상속하여 쓰기 강도 투영 `W_beta`(헤드당 $\beta_{t,h} = \sigma(\mathbf{w}_{\beta,h}^\top \mathbf{x}_t + b_{\beta,h}) \in (0, 1)$) 하나만 추가하고 `chunked_delta_rule`을 호출하도록 `memory`를 오버라이드합니다. 나머지 모든 구성 요소(너비-4 인과적 합성곱, $\ell_2$-정규화된 쿼리 및 키, 헤드별 스칼라 감쇠, RMS 헤드 정규화, SiLU 출력 게이트)는 동일합니다.
@@ -167,7 +167,7 @@ GRU는 프로그램이 하듯 이 과제를 풀어냅니다. 게이트가 이전
 해법의 구성은 존재하지만 과연 학습이 이를 찾아낼까요? :citet:`Grazzi.Siems.Franke.ea.2025` 의 연구에서 이 과제에 사용한 깊이인 2블록, 너비 64의 `d2l.SeqLM`을 64비트 무작위 문자열에서 매 스텝 지금까지의 비트 홀짝성을 출력하도록 학습합니다. 그런 다음 규칙 자체를 학습한 모델과 학습 길이만 외운 모델을 구분하기 위해 256비트 문자열에서 테스트합니다. 네 가지 믹서가 경쟁합니다. GRU, minGRU, `GatedDeltaNet`, 그리고 쓰기 강도의 시그모이드를 두 배로 키운 것 외에는 동일한 층인 `GatedDeltaNetReflect`입니다. 앞선 논거가 맞다면 GRU와 $\beta_t \in (0, 2)$ 인 층은 학습 길이를 넘어선 위치들을 포함해 모든 위치에서 정답을 맞혀야 하는 반면, minGRU와 시그모이드 Delta 규칙은 실패하여 학습 때 본 문자열보다 길어지는 순간 무작위 추측 수준인 $0.5$ 로 떨어져야 합니다.
 
 <!--en:504dc123-->
-각 믹서를 두 번씩 학습하고 학습 때 본 길이인 위치 1–64와 위치 65–256에서의 정확도를 보고합니다:
+각 믹서를 두 번씩 학습하고 학습 때 본 길이인 위치 1~64와 위치 65~256에서의 정확도를 보고합니다:
 
 <!--en:89905f1c-->
 GRU는 두 실행 모두에서 학습 길이와 그 너머의 모든 위치에서 정확히 맞힙니다. 반면 minGRU와 시그모이드 Delta 규칙은 그렇지 못합니다. 첫 64개 위치에서는 무작위 수준보다 높아 minGRU가 $0.5$ 보다 약간 위, 게이트형 DeltaNet이 약 $0.75$~$0.8$ 에 자리하지만 두 모델 모두 규칙을 학습하지는 못했습니다. 위치 64를 넘어가면 둘 다 동전 던지기 수준인 $0.50$ 으로 답합니다. 쓰기 강도를 두 배로 키우면 상황이 완전히 달라집니다. `GatedDeltaNetReflect`는 학습 길이에서 $1.00$ 에 도달하고 256비트까지 그 정확도를 그대로 유지합니다. 이는 운 좋은 두 번의 실행이 아니라 전형적인 결과입니다. 추가로 약 50번을 더 실행해 보아도 단 한 번을 제외한 모든 실행이 이처럼 일반화되었고, 예외였던 한 번도 위치 64 이후에서 약 $0.9$ 를 기록했습니다. 따라서 선형성 자체가 장애물은 아닙니다. 선형 점화식들이 포기한 것은 상태에 의존하는 갱신이며, 그럼에도 행렬 메모리가 상태를 추적할 수 있는지 여부는 전이 행렬 고윳값의 범위가 결정합니다. minGRU에는 음의 고윳값도, 상태를 들여다보는 게이트도 없습니다. 두 번째 블록도 그 빠진 부호를 보충해 주지 못하므로 모델은 실패합니다.
@@ -244,7 +244,7 @@ GRU는 두 실행 모두에서 학습 길이와 그 너머의 모든 위치에�
    :exlabel:`ex_dn-implicit`
 
 <!--en:8eea3d19-->
-1. [code] **재귀 최소제곱법**. $\lambda \to 0$ 일 때 :eqref:`eq_dn-least-squares` 의 해에 수렴하는 정칙화된(regularized) 최소제곱 적합은 메모리가 $\mathbf{P}_t = (\mathbf{K}_t^\top \mathbf{K}_t + \lambda\mathbf{I})^{-1}$ 도 함께 보관하면 한 번에 한 쌍씩 갱신할 수 있습니다.
+1. [code] **재귀 최소제곱법**. $\lambda \to 0$ 일 때 :eqref:`eq_dn-least-squares` 의 해에 수렴하는 정칙화된 최소제곱 적합은 메모리가 $\mathbf{P}_t = (\mathbf{K}_t^\top \mathbf{K}_t + \lambda\mathbf{I})^{-1}$ 도 함께 보관하면 한 번에 한 쌍씩 갱신할 수 있습니다.
     1. :numref:`subsec_mdl-block-matrices` 의 Sherman–Morrison 공식을 사용해 새 쌍 하나가 들어온 뒤의 $\mathbf{P}_t$ 및 $\mathbf{S}_t$ 갱신식을 유도하고, $\mathbf{S}_t$ 의 갱신이 $\mathbf{k}_t$ 대신 $\mathbf{P}_t\mathbf{k}_t$ 방향을 따라 기록하는 Delta 규칙임을 보이십시오. Delta 규칙의 $d_v d_k$ 개와 비교해 이제 상태는 몇 개의 숫자를 보유합니까?
     1. 이를 구현하고 덮어쓰기 시험에서 Delta 규칙과 비교하십시오. 모든 쌍에 대한 최적 적합인 재귀 최소제곱법이 최신 값을 제대로 회상하지 못하는 이유는 무엇이며, 무엇을 추가하면 이를 해결할 수 있습니까?
    :exlabel:`ex_dn-rls`
@@ -275,13 +275,13 @@ Delta 규칙과 게이트형 DeltaNet<br>**쓰기 전 읽기 오차 보정 · �
 [동기]{.kicker}
 
 <!--en:6ba14efa-->
-프로그램과 서사는 상태를 끊임없이 갱신합니다(`rate = 0.05` $\to$ `rate = 0.07`, 또는 파리에서 로마로 이동하는 인물). 단위 키 $\mathbf{k}$ 가 값 $\mathbf{v}^{(1)}, \ldots, \mathbf{v}^{(R)}$ 로 $R$ 번 기록되면 가산 메모리는 이들의 비가중 중첩을 반환합니다:
+프로그램과 서사는 상태를 끊임없이 갱신한다(`rate = 0.05` $\to$ `rate = 0.07`, 또는 파리에서 로마로 이동하는 인물). 단위 키 $\mathbf{k}$ 가 값 $\mathbf{v}^{(1)}, \ldots, \mathbf{v}^{(R)}$ 로 $R$ 번 기록되면 가산 메모리는 이들의 비가중 중첩을 반환한다:
 
 <!--en:cb551021-->
 $\mathbb{R}^{64}$ 의 서로 정규직교하는 $8$ 개 키(교차 키 간섭 0)를 각각 $R \in \{1, 2, 4, 8\}$ 번 기록하는 시험:
 
 <!--en:aa850fde-->
-차원이 키 개수보다 $8\times$ 더 많은데도 최신 값의 가산 회상률은 $R = 2$ 에서 동전 던지기 수준($0.51$), $R = 8$ 에서 $0.21$ 로 붕괴합니다. 전역 감쇠 $a_t < 1$ 은 *모든* 키를 무차별적으로 노화시켜서만 오래된 값을 흐리게 할 뿐입니다.
+차원이 키 개수보다 $8\times$ 더 많은데도 최신 값의 가산 회상률은 $R = 2$ 에서 동전 던지기 수준($0.51$), $R = 8$ 에서 $0.21$ 로 붕괴한다. 전역 감쇠 $a_t < 1$ 은 *모든* 키를 무차별적으로 노화시켜서만 오래된 값을 흐리게 할 뿐이다.
 
 <!--en:046c7199-->
 ::: {.slide title="Delta 규칙: 회상 손실에 대한 온라인 경사 하강 한 스텝"}
@@ -290,10 +290,10 @@ $\mathbb{R}^{64}$ 의 서로 정규직교하는 $8$ 개 키(교차 키 간섭 0)
 [쓰기 전 읽기]{.kicker}
 
 <!--en:6c14dae3-->
-- **쓰기 전 읽기:** 먼저 예측값 $\hat{\mathbf{v}}_t = \mathbf{S}_{t-1}\mathbf{k}_t$ 를 읽은 뒤 스케일링된 오차 잔차 $\beta_t(\mathbf{v}_t - \hat{\mathbf{v}}_t)\mathbf{k}_t^\top$ 을 기록합니다.
+- **쓰기 전 읽기**: 먼저 예측값 $\hat{\mathbf{v}}_t = \mathbf{S}_{t-1}\mathbf{k}_t$ 를 읽은 뒤 스케일링된 오차 잔차 $\beta_t(\mathbf{v}_t - \hat{\mathbf{v}}_t)\mathbf{k}_t^\top$ 을 기록한다.
 
 <!--en:6002e646-->
-- **$\beta_t = 1$ 에서의 정확한 교체:** $\|\mathbf{k}_t\| = 1$ 일 때 단 한 스텝 만에 $\mathbf{S}_t \mathbf{k}_t = \mathbf{v}_t$ 가 됩니다.
+- **$\beta_t = 1$ 에서의 정확한 교체**: $\|\mathbf{k}_t\| = 1$ 일 때 단 한 스텝 만에 $\mathbf{S}_t \mathbf{k}_t = \mathbf{v}_t$ 가 된다.
 
 <!--en:e1d289da-->
 ::: {.slide title="Delta 전이 행렬의 사영 기하학"}
@@ -302,22 +302,22 @@ $\mathbb{R}^{64}$ 의 서로 정규직교하는 $8$ 개 키(교차 키 간섭 0)
 [방향성 소거]{.kicker}
 
 <!--en:30cb410d-->
-Delta 갱신에서 $\mathbf{S}_{t-1}$ 을 묶어 내면 오른쪽에서 곱해지는 상태 전이 행렬이 드러납니다:
+Delta 갱신에서 $\mathbf{S}_{t-1}$ 을 묶어 내면 오른쪽에서 곱해지는 상태 전이 행렬이 드러난다:
 
 <!--en:12dd69bc-->
-단위 키 $\|\mathbf{k}_t\| = 1$ 에 대해 $\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top$ 는 $(d_k - 1)$ 차원 직교 부분공간 $\mathbf{k}_t^\perp$ 위에서 고윳값 **$1$**을, $\mathbf{k}_t$ 방향을 따라 고윳값 **$1 - \beta_t$**를 갖습니다:
+단위 키 $\|\mathbf{k}_t\| = 1$ 에 대해 $\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top$ 는 $(d_k - 1)$ 차원 직교 부분공간 $\mathbf{k}_t^\perp$ 위에서 고윳값 **$1$** 을, $\mathbf{k}_t$ 방향을 따라 고윳값 **$1 - \beta_t$** 를 갖는다:
 
 <!--en:1e237e32-->
-- **$\beta_t = 0$:** 항등 행렬 $\mathbf{I}$ (메모리 유지).
+- **$\beta_t = 0$**: 항등 행렬 $\mathbf{I}$ (메모리 유지).
 
 <!--en:c73bdf92-->
-- **$\beta_t \in (0, 1)$:** $\mathbf{k}_t$ 방향을 따른 부분 수축.
+- **$\beta_t \in (0, 1)$**: $\mathbf{k}_t$ 방향을 따른 부분 수축.
 
 <!--en:c91fd284-->
-- **$\beta_t = 1$:** 직교 사영 $\mathbf{I} - \mathbf{k}_t\mathbf{k}_t^\top$ ($\mathbf{v}_t \mathbf{k}_t^\top$ 을 쓰기 전에 $\mathbf{k}_t$ 성분을 완전히 소거).
+- **$\beta_t = 1$**: 직교 사영 $\mathbf{I} - \mathbf{k}_t\mathbf{k}_t^\top$ ($\mathbf{v}_t \mathbf{k}_t^\top$ 을 쓰기 전에 $\mathbf{k}_t$ 성분을 완전히 소거).
 
 <!--en:37a8eb53-->
-- **$\beta_t = 2$:** 하우스홀더 반사 $\mathbf{I} - 2\mathbf{k}_t\mathbf{k}_t^\top$ (고윳값 $-1$, $\mathbf{k}_t$ 방향 부호 반전).
+- **$\beta_t = 2$**: 하우스홀더 반사 $\mathbf{I} - 2\mathbf{k}_t\mathbf{k}_t^\top$ (고윳값 $-1$, $\mathbf{k}_t$ 방향 부호 반전).
 
 <!--en:c8f2b5b0-->
 ::: {.slide title="단위 키 안정성과 하우스홀더 홀짝성 반사"}
@@ -326,10 +326,10 @@ Delta 갱신에서 $\mathbf{S}_{t-1}$ 을 묶어 내면 오른쪽에서 곱해�
 [스펙트럼 특성]{.kicker}
 
 <!--en:560229c2-->
-- **필수적인 키 $\ell_2$-정규화:** $\mathbf{k}_t$ 방향 고윳값 $\lambda_{\mathbf{k}} = 1 - \beta_t\|\mathbf{k}_t\|^2$ 은 $\|\mathbf{k}_t\| = 1$ 일 때만 $\beta_t \in [0, 2]$ 에 대해 $[-1, 1]$ 안에 머뭅니다.
+- **필수적인 키 $\ell_2$-정규화**: $\mathbf{k}_t$ 방향 고윳값 $\lambda_{\mathbf{k}} = 1 - \beta_t\|\mathbf{k}_t\|^2$ 은 $\|\mathbf{k}_t\| = 1$ 일 때만 $\beta_t \in [0, 2]$ 에 대해 $[-1, 1]$ 안에 머문다.
 
 <!--en:c175820e-->
-- **홀짝성을 여는 음의 고윳값:** 양의 감쇠 $a_t > 0$ 은 모듈로 $2$ 계수를 할 수 없지만, $\beta_t = 2$ 에서는 하우스홀더 반사($\lambda_{\mathbf{k}} = -1$)가 판독값을 $\mathbf{0} \leftrightarrow 2\mathbf{v}$ 사이에서 토글합니다.
+- **홀짝성을 여는 음의 고윳값**: 양의 감쇠 $a_t > 0$ 은 모듈로 $2$ 계수를 할 수 없지만, $\beta_t = 2$ 에서는 하우스홀더 반사($\lambda_{\mathbf{k}} = -1$)가 판독값을 $\mathbf{0} \leftrightarrow 2\mathbf{v}$ 사이에서 토글한다.
 
 <!--en:37abad06-->
 ::: {.slide title="보정의 숨은 대가: 신호 침식"}
@@ -338,10 +338,10 @@ Delta 갱신에서 $\mathbf{S}_{t-1}$ 을 묶어 내면 오른쪽에서 곱해�
 [과밀한 무작위 키]{.kicker}
 
 <!--en:047642b0-->
-- **부수적 수축:** 뒤이은 모든 무작위 단위 키 $\mathbf{k}_s$ 는 $\mathbf{k}_i$ 와 기대 제곱 중첩 $1/d_k$ 을 가져 스텝마다 $\mathbf{v}_i$ 를 $1 - 1/d_k$ 배로 수축시킵니다.
+- **부수적 수축**: 뒤이은 모든 무작위 단위 키 $\mathbf{k}_s$ 는 $\mathbf{k}_i$ 와 기대 제곱 중첩 $1/d_k$ 을 가져 스텝마다 $\mathbf{v}_i$ 를 $1 - 1/d_k$ 배로 수축시킨다.
 
 <!--en:3068966a-->
-- **과밀 감쇠:** $\beta = 1$ 로 $m = 2d_k$ 번의 무작위 쓰기를 거치면 초반 신호는 $e^{-2} \approx 13.5\%$ 로 침식됩니다.
+- **과밀 감쇠**: $\beta = 1$ 로 $m = 2d_k$ 번의 무작위 쓰기를 거치면 초반 신호는 $e^{-2} \approx 13.5\%$ 로 침식된다.
 
 <!--en:d926a87d-->
 ::: {.slide title="세 가지 영역에서 네 가지 쓰기 규칙 벤치마크하기" layout="code"}
@@ -359,16 +359,16 @@ Delta 갱신에서 $\mathbf{S}_{t-1}$ 을 묶어 내면 오른쪽에서 곱해�
 [쓰기 규칙 비교 표 해석]{.kicker}
 
 <!--en:ab32d595-->
-이 벤치마크는 입력 의존적 게이트 $\beta_t \in (0, 1)$ 학습을 뒷받침하는 세 가지 뚜렷한 영역을 보여 줍니다:
+이 벤치마크는 입력 의존적 게이트 $\beta_t \in (0, 1)$ 학습을 뒷받침하는 세 가지 뚜렷한 영역을 보여 준다:
 
 <!--en:ff529376-->
-1. **키 재바인딩 (`8 orthonormal keys, 4 writes`):** `delta`($\beta = 1$ 또는 $0.5$)는 최신 값에 대해 **$1.00$ 회상률**을 달성하는 반면, `additive`와 비가중 `least squares`는 각 키에 바인딩된 $4$ 개 값을 평균 내어 $0.28$ 에 머뭅니다.
+1. **키 재바인딩 (`8 orthonormal keys, 4 writes`)**: `delta`($\beta = 1$ 또는 $0.5$)는 최신 값에 대해 **$1.00$ 회상률**을 달성하는 반면, `additive`와 비가중 `least squares`는 각 키에 바인딩된 $4$ 개 값을 평균 내어 $0.28$ 에 머문다.
 
 <!--en:de46967a-->
-2. **상관된 키 (`64 keys, ρ = 0.5`):** `additive`는 공유 키 방향에 모든 값을 겹쳐 쌓지만(오차 $5.82$, 회상률 $0.54$), `delta`는 쓰기 전에 공유 방향 예측값을 차감합니다($\beta = 0.5$ 에서 회상률 **$0.89$**).
+2. **상관된 키 (`64 keys, ρ = 0.5`)**: `additive`는 공유 키 방향에 모든 값을 겹쳐 쌓지만(오차 $5.82$, 회상률 $0.54$), `delta`는 쓰기 전에 공유 방향 예측값을 차감한다($\beta = 0.5$ 에서 회상률 **$0.89$**).
 
 <!--en:ba406d64-->
-3. **과밀한 독립 키 (`128 keys`, `256 keys`):** $n = 128$ 에서 `delta, β = 1`은 오래된 판독값을 $\mathbf{0}$ 으로 수축시켜 제곱 오차를 $\|\mathbf{0} - \mathbf{v}_j\|^2 = 1$ 근처로 묶어 두는 바람에 `additive`보다 제곱 오차는 *더 낮지만*($1.06$ 대 $1.99$) 초반 신호 침식으로 회상률은 *오히려 더 나쁩니다*($0.53$ 대 $0.96$). 스텝을 $\beta = 0.5$ 로 절반 줄이면 **$0.67$ 제곱 오차**와 함께 **$0.82$ 회상률**을 회복합니다.
+3. **과밀한 독립 키 (`128 keys`, `256 keys`)**: $n = 128$ 에서 `delta, β = 1`은 오래된 판독값을 $\mathbf{0}$ 으로 수축시켜 제곱 오차를 $\|\mathbf{0} - \mathbf{v}_j\|^2 = 1$ 근처로 묶어 두는 바람에 `additive`보다 제곱 오차는 *더 낮지만*($1.06$ 대 $1.99$) 초반 신호 침식으로 회상률은 *오히려 더 나쁘다*($0.53$ 대 $0.96$). 스텝을 $\beta = 0.5$ 로 절반 줄이면 **$0.67$ 제곱 오차**와 함께 **$0.82$ 회상률**을 회복한다.
 
 <!--en:2141b3e2-->
 ::: {.slide title="게이트형 DeltaNet: 전역 감쇠와 표적 덮어쓰기의 결합"}
@@ -377,10 +377,10 @@ Delta 갱신에서 $\mathbf{S}_{t-1}$ 을 묶어 내면 오른쪽에서 곱해�
 [게이트형 DeltaNet 점화식]{.kicker}
 
 <!--en:954507c4-->
-- **세 가지 작동 모드 (Yang et al., 2024):**
-  1. **전역 플러시 ($a_t \to 0$):** 주제 전환 경계에서 전체 행렬을 비웁니다.
-  2. **표적 키 갱신 ($a_t \approx 1, \beta_t \to 1$):** $\mathbf{k}_t^\perp$ 는 보존하면서 $\mathbf{k}_t$ 만 덮어씁니다.
-  3. **완만한 누적 ($a_t \approx 1, \beta_t \approx 0.2$):** 침식이 적은 연상 쓰기를 수행합니다.
+- **세 가지 작동 모드 (Yang et al., 2024)**:
+  1. **전역 플러시 ($a_t \to 0$)**: 주제 전환 경계에서 전체 행렬을 비운다.
+  2. **표적 키 갱신 ($a_t \approx 1, \beta_t \to 1$)**: $\mathbf{k}_t^\perp$ 는 보존하면서 $\mathbf{k}_t$ 만 덮어쓴다.
+  3. **완만한 누적 ($a_t \approx 1, \beta_t \approx 0.2$)**: 침식이 적은 연상 쓰기를 수행한다.
 
 <!--en:fdc094b9-->
 ::: {.slide title="하삼각 방정식 풀이를 통한 청크 단위 평가 (WY 형태)"}
@@ -389,10 +389,10 @@ Delta 갱신에서 $\mathbf{S}_{t-1}$ 을 묶어 내면 오른쪽에서 곱해�
 [청크 내부 삼각 선형계]{.kicker}
 
 <!--en:5ced0d7e-->
-- **WY 표현:** 보정된 값 $\mathbf{u}_t$ 를 사용해 Delta 점화식을 $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{u}_t \mathbf{k}_t^\top$ 으로 다시 씁니다.
+- **WY 표현**: 보정된 값 $\mathbf{u}_t$ 를 사용해 Delta 점화식을 $\mathbf{S}_t = a_t \mathbf{S}_{t-1} + \mathbf{u}_t \mathbf{k}_t^\top$ 으로 다시 쓴다.
 
 <!--en:55dac04e-->
-- **병렬 $m \times m$ 삼각 풀이:** 모든 청크에서 병렬로 $\mathbf{M}\mathbf{W} = \boldsymbol{\beta} \odot \mathbf{V}$ 와 $\mathbf{M}\mathbf{Z} = (\boldsymbol{\beta} \odot \boldsymbol{\gamma}) \odot \mathbf{K}$ 를 풀어 $\mathbf{U} = \mathbf{W} - \mathbf{Z}\mathbf{S}_0^\top$ 을 얻습니다.
+- **병렬 $m \times m$ 삼각 풀이**: 모든 청크에서 병렬로 $\mathbf{M}\mathbf{W} = \boldsymbol{\beta} \odot \mathbf{V}$ 와 $\mathbf{M}\mathbf{Z} = (\boldsymbol{\beta} \odot \boldsymbol{\gamma}) \odot \mathbf{K}$ 를 풀어 $\mathbf{U} = \mathbf{W} - \mathbf{Z}\mathbf{S}_0^\top$ 을 얻는다.
 
 <!--en:fbc50197-->
 ::: {.slide title="청크 간 행렬 스캔과 수치 검증"}
@@ -401,10 +401,10 @@ Delta 갱신에서 $\mathbf{S}_{t-1}$ 을 묶어 내면 오른쪽에서 곱해�
 [청크 알고리즘 검증]{.kicker}
 
 <!--en:b8891f38-->
-청크 끝 상태에 $\mathbf{U} = \mathbf{W} - \mathbf{Z}\mathbf{S}_0^\top$ 을 대입하면 $T/m$ 개 청크에 걸친 아핀 행렬 점화식이 얻어집니다:
+청크 끝 상태에 $\mathbf{U} = \mathbf{W} - \mathbf{Z}\mathbf{S}_0^\top$ 을 대입하면 $T/m$ 개 청크에 걸친 아핀 행렬 점화식이 얻어진다:
 
 <!--en:7941f9e5-->
-- **균형 잡힌 복잡도:** $T/m$ 개 청크에 걸쳐 $\mathbf{A}^{(c)}$ 를 합성하는 비용은 $(T/m)d_k^3$ FLOPs로, 청크 크기 $m \approx d_k$ 일 때마다 $O(T d_k^2)$ 청크 내부 GEMM 비용과 균형을 이룹니다.
+- **균형 잡힌 복잡도**: $T/m$ 개 청크에 걸쳐 $\mathbf{A}^{(c)}$ 를 합성하는 비용은 $(T/m)d_k^3$ FLOPs로, 청크 크기 $m \approx d_k$ 일 때마다 $O(T d_k^2)$ 청크 내부 GEMM 비용과 균형을 이룬다.
 
 <!--en:a0132ae6-->
 ::: {.slide title="드롭인 GLA 서브클래스로 GatedDeltaNet 구현하기"}
@@ -413,10 +413,10 @@ Delta 갱신에서 $\mathbf{S}_{t-1}$ 을 묶어 내면 오른쪽에서 곱해�
 [깔끔한 객체 지향 설계]{.kicker}
 
 <!--en:9c8d1db4-->
-`GatedLinearAttention`(§{sec_matrix-state})이 `memory(X, Q, K, V, log_a)` 내부에 상태 순환을 분리해 두었으므로, `GatedDeltaNet`은 단 하나의 선형 투영 `W_beta`($d \to h$)만 추가하고 `memory`를 오버라이드합니다:
+`GatedLinearAttention`(§{sec_matrix-state})이 `memory(X, Q, K, V, log_a)` 내부에 상태 순환을 분리해 두었으므로, `GatedDeltaNet`은 단 하나의 선형 투영 `W_beta`($d \to h$)만 추가하고 `memory`를 오버라이드한다:
 
 <!--en:c98a55d1-->
-나머지 모든 구성 요소(너비-4 인과적 합성곱, $\ell_2$-정규화된 쿼리 및 키, 로그 균등 헤드 감쇠 초기화, 헤드별 RMSNorm, SiLU 출력 게이팅)는 그대로 상속됩니다.
+나머지 모든 구성 요소(너비-4 인과적 합성곱, $\ell_2$-정규화된 쿼리 및 키, 로그 균등 헤드 감쇠 초기화, 헤드별 RMSNorm, SiLU 출력 게이팅)는 그대로 상속된다.
 
 <!--en:383f1923-->
 ::: {.slide title="키 재바인딩 실험: 짧은 간격 덮어쓰기"}
@@ -425,13 +425,13 @@ Delta 갱신에서 $\mathbf{S}_{t-1}$ 을 묶어 내면 오른쪽에서 곱해�
 [재바인딩 벤치마크 결과]{.kicker}
 
 <!--en:c17b2812-->
-$16$ 개 키 중 $8$ 개가 **초기 바인딩 직후 불과 `gap=2`번의 쓰기 뒤에** 새 값으로 재바인딩되는 $16$-쌍 연상 회상에서 1블록 `GatedLinearAttention` 모델과 1블록 `GatedDeltaNet` 모델($d = 64$, $16 \times 16$ 크기의 헤드 $4$ 개)을 비교합니다:
+$16$ 개 키 중 $8$ 개가 **초기 바인딩 직후 불과 `gap=2`번의 쓰기 뒤에** 새 값으로 재바인딩되는 $16$-쌍 연상 회상에서 1블록 `GatedLinearAttention` 모델과 1블록 `GatedDeltaNet` 모델($d = 64$, $16 \times 16$ 크기의 헤드 $4$ 개)을 비교한다:
 
 <!--en:81718780-->
-- **`gap=2`가 Delta 규칙의 효과를 분리하는 이유:** 키가 처음 바인딩된 뒤 불과 $2$ 개 쌍 뒤에 덮어써지면 두 바인딩의 연식이 거의 같아지므로, 전역 감쇠 $a_t$ 만으로는 그 이전에 한 번 기록된 키들까지 지우지 않고서는 낡은 값을 흐리게 만들 수 없습니다.
+- **`gap=2`가 Delta 규칙의 효과를 분리하는 이유**: 키가 처음 바인딩된 뒤 불과 $2$ 개 쌍 뒤에 덮어써지면 두 바인딩의 연식이 거의 같아지므로, 전역 감쇠 $a_t$ 만으로는 그 이전에 한 번 기록된 키들까지 지우지 않고서는 낡은 값을 흐리게 만들 수 없다.
 
 <!--en:f18a6bdc-->
-- **신뢰할 수 있는 덮어쓰기:** $260$ 개 매개변수의 `W_beta` 투영을 추가하면 실행 전반에 걸쳐 재바인딩 키 정확도가 **$0.96$ 이상**으로 올라가 `GatedLinearAttention`(약 $0.9$)을 앞서고 단일 쓰기 정확도의 약 $2$ 포인트 이내로 들어옵니다.
+- **신뢰할 수 있는 덮어쓰기**: $260$ 개 매개변수의 `W_beta` 투영을 추가하면 실행 전반에 걸쳐 재바인딩 키 정확도가 **$0.96$ 이상**으로 올라가 `GatedLinearAttention`(약 $0.9$)을 앞서고 단일 쓰기 정확도의 약 $2$ 포인트 이내로 들어온다.
 
 <!--en:667d2e70-->
 ::: {.slide title="1블록으로 시험한 이유: 깊이가 Delta 스텝을 근사함"}
@@ -440,22 +440,22 @@ $16$ 개 키 중 $8$ 개가 **초기 바인딩 직후 불과 `gap=2`번의 쓰�
 [다층 상호작용]{.kicker}
 
 <!--en:20632a06-->
-- **두 개의 가산 층이 하나의 Delta 스텝을 모사함:** 블록 1(`GLA`)이 $\hat{\mathbf{v}}_t = \mathbf{S}_{t-1}^{(1)}\mathbf{k}_t$ 를 질의해 잔차 스트림에 내보내면 블록 2(`GLA`)가 $(\mathbf{v}_t - \hat{\mathbf{v}}_t)\mathbf{k}_t^\top$ 을 기록할 수 있습니다.
+- **두 개의 가산 층이 하나의 Delta 스텝을 모사함**: 블록 1(`GLA`)이 $\hat{\mathbf{v}}_t = \mathbf{S}_{t-1}^{(1)}\mathbf{k}_t$ 를 질의해 잔차 스트림에 내보내면 블록 2(`GLA`)가 $(\mathbf{v}_t - \hat{\mathbf{v}}_t)\mathbf{k}_t^\top$ 을 기록할 수 있다.
 
 <!--en:4cb86c2b-->
-- **층 내부 Delta 규칙이 유리한 이유:** `GatedDeltaNet`은 임의 횟수의 재바인딩 $R$ 에 대해 *모든 단일 층 내부에서* 쓰기 전 읽기를 수행하므로 더 깊은 층들을 추론(reasoning)에 온전히 할애할 수 있습니다.
+- **층 내부 Delta 규칙이 유리한 이유**: `GatedDeltaNet`은 임의 횟수의 재바인딩 $R$ 에 대해 *모든 단일 층 내부에서* 쓰기 전 읽기를 수행하므로 더 깊은 층들을 추론에 온전히 할애할 수 있다.
 
 <!--en:ac5f68bf-->
-::: {.slide title="암묵적 근접 Delta 스텝 (Longhorn)"}
+::: {.slide title="암묵적 근접 Delta 스텝(Longhorn)"}
 
 <!--en:63b3626e-->
 [키 정규화 없는 무조건적 안정성]{.kicker}
 
 <!--en:a7ae83c3-->
-- **암묵적 근접 목적함수 (Liu et al., 2024):** *새로운* 상태 $\mathbf{S}_t$ 에서 $\frac{1}{2}\|\mathbf{S} - \mathbf{S}_{t-1}\|_F^2 + \frac{\beta_t}{2}\|\mathbf{S}\mathbf{k}_t - \mathbf{v}_t\|^2$ 을 최소화합니다.
+- **암묵적 근접 목적함수 (Liu et al., 2024)**: *새로운* 상태 $\mathbf{S}_t$ 에서 $\frac{1}{2}\|\mathbf{S} - \mathbf{S}_{t-1}\|_F^2 + \frac{\beta_t}{2}\|\mathbf{S}\mathbf{k}_t - \mathbf{v}_t\|^2$ 을 최소화한다.
 
 <!--en:6d44d6ad-->
-- **무조건적 안정성:** 임의의 $\|\mathbf{k}_t\|$ 와 $\beta_t > 0$ 에 대해 방향 고윳값이 $\frac{1}{1 + \beta_t\|\mathbf{k}_t\|^2} \in (0, 1)$ 에 머뭅니다.
+- **무조건적 안정성**: 임의의 $\|\mathbf{k}_t\|$ 와 $\beta_t > 0$ 에 대해 방향 고윳값이 $\frac{1}{1 + \beta_t\|\mathbf{k}_t\|^2} \in (0, 1)$ 에 머문다.
 
 <!--en:56b68b56-->
 ::: {.slide title="온라인 회귀 솔버로 통합되는 시퀀스 믹서들"}
@@ -464,10 +464,10 @@ $16$ 개 키 중 $8$ 개가 **초기 바인딩 직후 불과 `gap=2`번의 쓰�
 [테스트 시점 회귀 관점]{.kicker}
 
 <!--en:a7c172a4-->
-- **빠른 가중치 ($\mathbf{S}_t$):** 순전파 도중 토큰 $1\ldots t$ 에 걸쳐 문맥 내 선형 회귀 $\mathbf{S}_t \mathbf{k}_s \approx \mathbf{v}_s$ 를 풉니다.
+- **빠른 가중치 ($\mathbf{S}_t$)**: 순전파 도중 토큰 $1\ldots t$ 에 걸쳐 문맥 내 선형 회귀 $\mathbf{S}_t \mathbf{k}_s \approx \mathbf{v}_s$ 를 푼다.
 
 <!--en:b0062406-->
-- **느린 가중치 ($\theta$):** 바깥 루프 AdamW로 학습되어 $(\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, a_t, \beta_t)$ 의 형상과 값을 빚어냅니다.
+- **느린 가중치 ($\theta$)**: 바깥 루프 AdamW로 학습되어 $(\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t, a_t, \beta_t)$ 의 형상과 값을 빚어낸다.
 
 <!--en:337a5401-->
 ::: {.slide title="회귀 알고리즘으로서의 시퀀스 메모리 분류"}
@@ -494,7 +494,7 @@ $16$ 개 키 중 $8$ 개가 **초기 바인딩 직후 불과 `gap=2`번의 쓰�
 | **Longhorn (암묵적 스텝)** | 근접 스텝 $\min_{\mathbf{S}} \frac{1}{2}\|\mathbf{S} - \mathbf{S}_{t-1}\|^2 + \frac{\beta_t}{2}\|\mathbf{S}\mathbf{k}_t - \mathbf{v}_t\|^2$ | 정규화된 스텝 $\frac{\beta_t}{1 + \beta_t\|\mathbf{k}_t\|^2}$ 을 쓰는 Delta 규칙 | $d_v \times d_k$ |
 
 <!--en:5b253289-->
-| **재귀 최소제곱법 (RLS)** | 정확한 리지 회귀 $\mathbf{V}_t^\top\mathbf{K}_t(\mathbf{K}_t^\top\mathbf{K}_t + \lambda\mathbf{I})^{-1}$ | $\mathbf{P}_t\mathbf{k}_t$ 방향 Sherman–Morrison 갱신 | $d_v d_k + d_k^2$ |
+| **재귀 최소제곱법** | 정확한 리지 회귀 $\mathbf{V}_t^\top\mathbf{K}_t(\mathbf{K}_t^\top\mathbf{K}_t + \lambda\mathbf{I})^{-1}$ | $\mathbf{P}_t\mathbf{k}_t$ 방향 Sherman–Morrison 갱신 | $d_v d_k + d_k^2$ |
 
 <!--en:e3054842-->
 | **소프트맥스 어텐션** | 비모수적 Nadaraya–Watson 커널 회귀 | $(\mathbf{k}_t, \mathbf{v}_t)$ 를 캐시에 추가 후 질의 시 평가 | $t \times (d_k + d_v)$ |
@@ -503,31 +503,31 @@ $16$ 개 키 중 $8$ 개가 **초기 바인딩 직후 불과 `gap=2`번의 쓰�
 ::: {.slide title="개념 점검: Delta 전이와 청크 삼각 풀이"}
 
 <!--en:929b7671-->
-[개념 점검]{.kicker}
+[이해도 점검]{.kicker}
 
 <!--en:b1fef131-->
-다음 세 질문으로 Delta 규칙의 이해도를 점검해 봅시다:
+다음 세 질문으로 Delta 규칙의 이해도를 점검해 보자:
 
 <!--en:88f4dcb5-->
-1. $\mathbf{S}_{t-1}\mathbf{k}_t = \hat{\mathbf{v}}_t$ 라 가정합시다. 단위 키 $\|\mathbf{k}_t\| = 1$ 과 쓰기 강도 $\beta_t = 0.5$ 로 Delta 규칙을 적용하면 즉시 판독한 $\mathbf{S}_t \mathbf{k}_t$ 는 무엇을 반환하며, $\mathbf{q} \perp \mathbf{k}_t$ 인 임의의 쿼리에 대해 $\mathbf{S}_t \mathbf{q}$ 는 어떻게 됩니까?
+1. $\mathbf{S}_{t-1}\mathbf{k}_t = \hat{\mathbf{v}}_t$ 라 가정하자. 단위 키 $\|\mathbf{k}_t\| = 1$ 과 쓰기 강도 $\beta_t = 0.5$ 로 Delta 규칙을 적용하면 즉시 판독한 $\mathbf{S}_t \mathbf{k}_t$ 는 무엇을 반환하며, $\mathbf{q} \perp \mathbf{k}_t$ 인 임의의 쿼리에 대해 $\mathbf{S}_t \mathbf{q}$ 는 어떻게 되는가?
 
 <!--en:a8e0db03-->
-2. 왜 암묵적 근접 갱신(Longhorn)은 $\beta_t$ 를 $\tilde{\beta}_t = \beta_t / (1 + \beta_t\|\mathbf{k}_t\|^2)$ 으로 대체하며, 암묵적 스텝은 왜 정확한 홀짝성을 계산할 수 없습니까?
+2. 왜 암묵적 근접 갱신(Longhorn)은 $\beta_t$ 를 $\tilde{\beta}_t = \beta_t / (1 + \beta_t\|\mathbf{k}_t\|^2)$ 으로 대체하며, 암묵적 스텝은 왜 정확한 홀짝성을 계산할 수 없는가?
 
 <!--en:7e6824e2-->
-3. `chunked_delta_rule`에서 청크 내부 시스템 행렬 $\mathbf{M} = \mathbf{I} + \textrm{diag}(\boldsymbol{\beta})\,\textrm{tril}_{-1}(\mathbf{L} \odot \mathbf{K}\mathbf{K}^\top)$ 은 왜 단위 하삼각 행렬입니까?
+3. `chunked_delta_rule`에서 청크 내부 시스템 행렬 $\mathbf{M} = \mathbf{I} + \textrm{diag}(\boldsymbol{\beta})\,\textrm{tril}_{-1}(\mathbf{L} \odot \mathbf{K}\mathbf{K}^\top)$ 은 왜 단위 하삼각 행렬인가?
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:cf367c97-->
-1. $\mathbf{S}_t \mathbf{k}_t = (1 - 0.5)\hat{\mathbf{v}}_t + 0.5\mathbf{v}_t = \mathbf{\tfrac{1}{2}(\hat{\mathbf{v}}_t + \mathbf{v}_t)}$(절반 혼합)이며, $\mathbf{q} \perp \mathbf{k}_t$ 이면 $\mathbf{k}_t^\top \mathbf{q} = 0$ 이므로 $\mathbf{S}_t \mathbf{q} = \mathbf{\mathbf{S}_{t-1}\mathbf{q}}$(**완전히 불변**)입니다.
+1. $\mathbf{S}_t \mathbf{k}_t = (1 - 0.5)\hat{\mathbf{v}}_t + 0.5\mathbf{v}_t = \mathbf{\tfrac{1}{2}(\hat{\mathbf{v}}_t + \mathbf{v}_t)}$(절반 혼합)이며, $\mathbf{q} \perp \mathbf{k}_t$ 이면 $\mathbf{k}_t^\top \mathbf{q} = 0$ 이므로 $\mathbf{S}_t \mathbf{q} = \mathbf{\mathbf{S}_{t-1}\mathbf{q}}$(**완전히 불변**)이다.
 
 <!--en:4117543a-->
-2. $\mathbf{S} - \mathbf{S}_{t-1} + \beta_t(\mathbf{S}\mathbf{k}_t - \mathbf{v}_t)\mathbf{k}_t^\top = \mathbf{0}$ 을 풀면 *갱신 후* 예측값 $\mathbf{S}\mathbf{k}_t$ 을 사용하여 모든 $\beta_t > 0$ 에 대해 방향 고윳값 $1 - \tilde{\beta}_t\|\mathbf{k}_t\|^2 = \frac{1}{1 + \beta_t\|\mathbf{k}_t\|^2} \in (0, 1)$ 을 얻으므로 키 정규화 없이 오버슈트를 막아 주지만, 홀짝성 반사에 필요한 음의 고윳값($\lambda = -1$)은 배제되기 때문입니다.
+2. $\mathbf{S} - \mathbf{S}_{t-1} + \beta_t(\mathbf{S}\mathbf{k}_t - \mathbf{v}_t)\mathbf{k}_t^\top = \mathbf{0}$ 을 풀면 *갱신 후* 예측값 $\mathbf{S}\mathbf{k}_t$ 을 사용하여 모든 $\beta_t > 0$ 에 대해 방향 고윳값 $1 - \tilde{\beta}_t\|\mathbf{k}_t\|^2 = \frac{1}{1 + \beta_t\|\mathbf{k}_t\|^2} \in (0, 1)$ 을 얻으므로 키 정규화 없이 오버슈트를 막아 주지만, 홀짝성 반사에 필요한 음의 고윳값($\lambda = -1$)은 배제되기 때문이다.
 
 <!--en:a5193fad-->
-3. 인과성에 의해 스텝 $t$ 의 보정 값 $\mathbf{u}_t$ 는 청크 내 더 앞선 쓰기 $s < t$ 에만 의존하기 때문입니다($\textrm{tril}_{-1}$ 은 대각선 및 그 위쪽이 0이므로 $\mathbf{M}$ 은 대각 성분이 모두 $1$ 임).
+3. 인과성에 의해 스텝 $t$ 의 보정 값 $\mathbf{u}_t$ 는 청크 내 더 앞선 쓰기 $s < t$ 에만 의존하기 때문이다($\textrm{tril}_{-1}$ 은 대각선 및 그 위쪽이 0이므로 $\mathbf{M}$ 은 대각 성분이 모두 $1$ 임).
 
 <!--en:8c964813-->
 ::: {.slide title="요약: Delta 규칙과 게이트형 DeltaNet"}

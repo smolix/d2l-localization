@@ -27,3 +27,18 @@ e8c2d166: Korean SOV word order reorders inline tokens.
 14671154: Korean SOV word order reorders inline tokens.
 c2e6d914: Korean SOV word order reorders inline tokens.
 0cf9bcf7: Korean SOV word order reorders inline tokens.
+- `fa423436`: Write '부동소수점' solid per NIKL/style.md §2.1.C & §6.2.B
+- `61e61a8c`: Convert proposition statement to 합니다체 (§1.1)
+- `1bb85142`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `8b2bcf95`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `235baa6a`: Write '부동소수점' solid per NIKL/style.md §2.1.C & §6.2.B
+- `5daecbfb`: Write '부동소수점' solid per NIKL/style.md §2.1.C & §6.2.B
+- `bec4deb2`: Write '부동소수점' solid per NIKL/style.md §2.1.C & §6.2.B; Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `a7388e42`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `ec042b93`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `78f4d6b4`: Write '부동소수점' solid per NIKL/style.md §2.1.C & §6.2.B
+- `46f1c087`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `1e8ee805`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `b0e85cb9`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `95e29308`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `91de36b3`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

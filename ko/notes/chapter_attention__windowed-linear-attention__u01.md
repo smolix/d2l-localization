@@ -36,3 +36,32 @@ e2f7e05b: Korean SOV word order reorders inline tokens.
 bd018e26: Korean SOV word order reorders inline tokens.
 2a9e9fbf: Korean SOV word order reorders inline tokens.
 42af3a35: Korean SOV word order reorders inline tokens.
+- `41521434`: Align key--value cache -> KV 캐시 (§7.2).
+- `be450e5b`: Align key--value cache -> KV 캐시 (§7.2).
+- `2069a223`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `5d233c39`: Use canonical kicker 설계 트레이드오프 for Design Trade-Offs (§6.2.B).
+- `c4f28ad4`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `9d141887`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `5fa10706`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `ac07ac06`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `d4e67c74`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `acca214e`: Avoid Korean-after-comma parenthetical false-positive gloss on slide and convert to 한다체 (§1.1, §3.3).
+- `d7ba6423`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `e39a46e9`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `70efb962`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `d9e27076`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `0cab97ec`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `f301ba9f`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `ad504271`: Avoid 64x 작은 reduction calque and convert slide to 한다체 (§1.1, §4).
+- `da78c2d3`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `79da16e4`: Use canonical kicker 아키텍처 선택 가이드 for Architectural Decision Guide (§6.2.B).
+- `611485e1`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `9aa817bd`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `10dee32b`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `929b7671`: Use canonical kicker 이해도 점검 for Check Your Understanding (§6.2.B).
+- `dacbd070`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `d80f2efd`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `929b7671-2`: Use canonical kicker 이해도 점검 for Check Your Understanding (§6.2.B).
+- `557b98b6`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `bc4d5998`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).
+- `31cbd9c5`: Convert slide_text from 합니다체 to concise 한다체/개조식 and move colon outside bold (§1.1, §2.4, §6.1).

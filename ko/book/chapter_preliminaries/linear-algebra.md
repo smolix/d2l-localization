@@ -1,8 +1,8 @@
 <!--en:5a7d784a-->
-# 선형 대수
+# 선형대수
 
 <!--en:a2ee5897-->
-이미지 미니배치를 $255$ 로 나누는 연산은 각 픽셀을 개별적으로 재조정할 뿐이지만, 예측 모델은 수백~수천 개의 입력 특성을 결합하여 의사결정을 내려야 합니다. *선형 대수*(linear algebra)는 이러한 가중 결합을 다루는 수학적 언어로, 미니배치 전체에 걸친 한 층의 순전파를 간결한 수식 하나로 표현하고 출력 형상과 부동 소수점 연산 비용을 실행 전에 미리 읽어 낼 수 있게 해 줍니다.
+이미지 미니배치를 $255$ 로 나누는 연산은 각 픽셀을 개별적으로 재조정할 뿐이지만, 예측 모델은 수백~수천 개의 입력 특성을 결합하여 의사결정을 내려야 합니다. *선형대수*(linear algebra)는 이러한 가중 결합을 다루는 수학적 언어로, 미니배치 전체에 걸친 한 층의 순전파를 간결한 수식 하나로 표현하고 출력 형상과 부동소수점 연산 비용을 실행 전에 미리 읽어 낼 수 있게 해 줍니다.
 
 <!--en:461edbe0-->
 $28 \times 28$ 흑백 의류 이미지(:numref:`chap_classification`)를 $10$ 개 범주로 분류하는 선형 이미지 분류기를 생각해 봅시다. 사진 한 장을 평탄화하면 $28 \times 28 = 784$ 픽셀이 됩니다. 평탄화된 이미지 $256$ 장으로 이루어진 미니배치를 데이터 행렬 $\mathbf{X} \in \mathbb{R}^{256 \times 784}$ 의 행으로 쌓고, $10$ 개 범주 각각의 가중치 $784$ 개를 $\mathbf{W} \in \mathbb{R}^{784 \times 10}$ 의 열로 배열하며, $10$ 개 범주 편향을 $\mathbf{b} \in \mathbb{R}^{10}$ 에 모으면(총 매개변수 $7{,}850$ 개), 미니배치 전체에 걸친 $256 \times 10 = 2{,}560$ 개의 범주 점수는 다음과 같이 주어집니다:
@@ -44,13 +44,13 @@ $28 \times 28$ 흑백 의류 이미지(:numref:`chap_classification`)를 $10$ �
 벡터의 *차원*(dimensionality) $n$(성분의 개수)은 Python 내장 함수 `len(x)`로 구하거나 길이 1인 형상 튜플 `x.shape`의 유일한 원소로 확인할 수 있습니다:
 
 <!--en:4d0ee512-->
-일상적으로 “차원”이라는 단어가 여러 뜻으로 쓰여 혼동을 일으키는 일을 막기 위해, 이 책에서는 텐서의 축 개수는 *차수*(`ndim`)로, 벡터의 성분 개수는 *차원*(dimensionality)으로 구분하여 부릅니다.
+일상적으로 “차원”이라는 단어가 여러 뜻으로 쓰여 혼동을 일으키는 일을 막기 위해, 이 책에서는 텐서의 축 개수는 *차수*(`ndim`)로, 벡터의 성분 개수는 *차원*으로 구분하여 부릅니다.
 
 <!--en:ffb9bb37-->
 ### 행렬
 
 <!--en:12b176ce-->
-*행렬*(matrix)은 $2^\textrm{nd}$ 차 텐서이며 굵은 대문자($\mathbf{A}, \mathbf{X}, \mathbf{W}$)로 표기합니다. $\mathbf{A} \in \mathbb{R}^{m \times n}$ 으로 쓰면 행이 $m$ 개, 열이 $n$ 개임을 나타내며($m = n$ 이면 $\mathbf{A}$ 는 *정사각 행렬*(square matrix)입니다), 행 $i$ 와 열 $j$ 에 놓인 원소를 $a_{ij}$ 로 표기합니다:
+*행렬*(matrix)은 $2^\textrm{nd}$ 차 텐서이며 굵은 대문자($\mathbf{A}, \mathbf{X}, \mathbf{W}$)로 표기합니다. $\mathbf{A} \in \mathbb{R}^{m \times n}$ 으로 쓰면 행이 $m$ 개, 열이 $n$ 개임을 나타내며 — $m = n$ 이면 $\mathbf{A}$ 는 *정사각 행렬*(square matrix)입니다 — 행 $i$ 와 열 $j$ 에 놓인 원소를 $a_{ij}$ 로 표기합니다:
 
 <!--en:5c7f3f90-->
 정형 표 데이터 행렬이나 평탄화된 미니배치 행렬 $\mathbf{X} \in \mathbb{R}^{n \times d}$ 는 행마다 표본 하나를, 열마다 특성 하나를 저장합니다. 아래에서는 $2 \times 3$ 행렬 `A`를 생성합니다:
@@ -107,7 +107,7 @@ TensorFlow 텐서에는 `.sum`이나 `.mean` 메서드가 없으므로 대신 `t
 $256 \times 784$ 미니배치 $\mathbf{X}$ 에서 픽셀별 열 평균(`axis=0`, 형상 `(784,)`)을 빼는 연산은 곧바로 브로드캐스팅되는 반면, 이미지별 행 평균(`axis=1`)을 빼려면 `keepdims=True`(형상 `(256, 1)`)가 필요합니다:
 
 <!--en:f4df3712-->
-주의하십시오. 만약 $\mathbf{X}$ 가 우연히 정사각 행렬($784 \times 784$)이라면 `X - X.mean(axis=1)`에서 `keepdims=True`를 생략해도 아무 오류가 발생하지 않으며, 모든 이미지의 열 $j$ 에서 이미지 $j$ 의 평균을 조용히 빼 버립니다(:exref:`ex_linear-algebra-shape-prediction` 참조).
+여기서 주의가 필요합니다. 만약 $\mathbf{X}$ 가 우연히 정사각 행렬($784 \times 784$)이라면 `X - X.mean(axis=1)`에서 `keepdims=True`를 생략해도 아무 오류가 발생하지 않으며, 모든 이미지의 열 $j$ 에서 이미지 $j$ 의 평균을 조용히 빼 버립니다(:exref:`ex_linear-algebra-shape-prediction` 참조).
 
 <!--en:a7d9b6e0-->
 ## 곱셈 연산
@@ -116,7 +116,7 @@ $256 \times 784$ 미니배치 $\mathbf{X}$ 에서 픽셀별 열 평균(`axis=0`,
 ### 점곱
 
 <!--en:7ffcd610-->
-두 벡터 $\mathbf{x}, \mathbf{y} \in \mathbb{R}^d$ 가 주어졌을 때 두 벡터의 *점곱*(dot product, 또는 *내적*(inner product)) $\mathbf{x}^\top \mathbf{y}$ ($\langle \mathbf{x}, \mathbf{y} \rangle$ 로도 표기)는 대응하는 원소들의 곱을 모두 더한 값입니다:
+두 벡터 $\mathbf{x}, \mathbf{y} \in \mathbb{R}^d$ 가 주어졌을 때 두 벡터의 *점곱*(dot product) 또는 *내적*(inner product) $\mathbf{x}^\top \mathbf{y}$ ($\langle \mathbf{x}, \mathbf{y} \rangle$ 로도 표기)는 대응하는 원소들의 곱을 모두 더한 값입니다:
 
 <!--en:d52c7195-->
 코드에서는 프레임워크의 `dot` 함수로 두 1차원 벡터 `x`와 `y`의 점곱을 직접 계산합니다:
@@ -146,7 +146,7 @@ TensorFlow에서 `@`는 2차원 행렬을 요구하므로 행렬–벡터 곱에
 열 단위로 바라보면 $\mathbf{A}\mathbf{x} = \sum_{j=1}^n x_j (\mathbf{A}\mathbf{e}_j)$ 는 $\mathbf{A}$ 의 열들의 선형 결합이며, 여기서 $j^\textrm{th}$ 열 $\mathbf{A}\mathbf{e}_j$ 는 $j^\textrm{th}$ 표준 기저 벡터 $\mathbf{e}_j$ 의 상(image)입니다. $\mathbb{R}^2$ 에서 $2 \times 2$ 행렬은 $\mathbf{e}_1, \mathbf{e}_2$ 가 생성하는 단위 정사각형을 두 열이 생성하는 평행사변형으로 매핑합니다(:numref:`fig_la_maps`).
 
 <!--en:329f7bbe-->
-![$2 \times 2$ 행렬은 단위 정사각형(점선)을 두 열 $\mathbf{A}\mathbf{e}_1$ 과 $\mathbf{A}\mathbf{e}_2$ 가 생성하는 평행사변형으로 매핑합니다. 왼쪽부터 차례대로 $90^\circ$ 회전, $\mathbf{e}_1$ 방향 2배 및 $\mathbf{e}_2$ 방향 $1/2$ 배 스케일링, 그리고 층밀림(shear) 변환입니다.](../img/mdl-prelim-linear-maps.svg)
+![$2 \times 2$ 행렬은 단위 정사각형(점선)을 두 열 $\mathbf{A}\mathbf{e}_1$ 과 $\mathbf{A}\mathbf{e}_2$ 가 생성하는 평행사변형으로 매핑합니다. 왼쪽부터 차례대로 $90^\circ$ 회전, $\mathbf{e}_1$ 방향 2배 및 $\mathbf{e}_2$ 방향 $1/2$ 배 스케일링, 그리고 층밀림 변환입니다.](../img/mdl-prelim-linear-maps.svg)
 
 <!--en:0ecd0b86-->
 ### 행렬–행렬 곱
@@ -158,7 +158,7 @@ $\mathbf{A} \in \mathbb{R}^{m \times k}$ 와 $\mathbf{B} \in \mathbb{R}^{k \time
 이제 $256 \times 784$ 미니배치 `X`에 대해 10클래스 선형 분류기 $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$ 를 평가하고, 축 $1$ 을 따라 `argmax`를 취해 각 이미지에서 가장 점수가 높은 범주를 고를 수 있습니다:
 
 <!--en:38effaa7-->
-$m \times k$ 행렬과 $k \times n$ 행렬을 곱하면 길이 $k$ 인 점곱 $mn$ 개를 계산하므로 $\approx 2mkn$ FLOPs가 소요됩니다(`X @ W`의 경우 $2 \times 256 \times 784 \times 10 \approx 4 \times 10^6$ FLOPs이며, 두 $n \times n$ 행렬의 경우 메모리 원소는 $3n^2$ 개뿐인데 연산량은 $2n^3$ FLOPs에 달합니다. :numref:`chap_performance` 참조). 선형 대수 전반에서 두 가지 특수 정사각 행렬이 반복해서 등장합니다. 주대각선이 $1$ 이고 나머지가 $0$ 이어서 모든 벡터를 그대로 유지하는($\mathbf{I}\mathbf{x} = \mathbf{x}$) *단위 행렬*(identity matrix) $\mathbf{I} \in \mathbb{R}^{n \times n}$ 과, 가역 행렬 $\mathbf{A}$ 에 대해 $\mathbf{A}^{-1}\mathbf{A} = \mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$ 로 정의되는 *역행렬*(inverse) $\mathbf{A}^{-1}$ 입니다(:numref:`subsec_mdl-inverses`).
+$m \times k$ 행렬과 $k \times n$ 행렬을 곱하면 길이 $k$ 인 점곱 $mn$ 개를 계산하므로 $\approx 2mkn$ FLOPs가 소요됩니다(`X @ W`의 경우 $2 \times 256 \times 784 \times 10 \approx 4 \times 10^6$ FLOPs이며, 두 $n \times n$ 행렬의 경우 메모리 원소는 $3n^2$ 개뿐인데 연산량은 $2n^3$ FLOPs에 달합니다. :numref:`chap_performance` 참조). 선형대수 전반에서 두 가지 특수 정사각 행렬이 반복해서 등장합니다. 주대각선이 $1$ 이고 나머지가 $0$ 이어서 모든 벡터를 그대로 유지하는($\mathbf{I}\mathbf{x} = \mathbf{x}$) *단위 행렬*(identity matrix) $\mathbf{I} \in \mathbb{R}^{n \times n}$ 과, 가역 행렬 $\mathbf{A}$ 에 대해 $\mathbf{A}^{-1}\mathbf{A} = \mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$ 로 정의되는 *역행렬*(inverse) $\mathbf{A}^{-1}$ 입니다(:numref:`subsec_mdl-inverses`).
 
 <!--en:7e144df5-->
 이후 장의 모델들은 미니배치 표본마다 하나씩 대응하는 행렬 스택 전체를 한꺼번에 곱합니다. `@` 연산자는 루프 없이 이를 처리합니다. 축이 세 개 이상인 텐서에서는 마지막 두 축을 따라 행렬 곱셈을 수행하고 앞쪽 축들에 대해서는 브로드캐스팅합니다(:numref:`subsec_broadcasting`). `@`만으로 표현하기 까다로운 경우에는 `einsum`을 사용해 :eqref:`eq_matmul` 의 합을 인덱스 단위로 직접 적을 수 있습니다. 문자열 `'bil,lj->bij'`는 각 인수와 결과 텐서의 축에 이름을 붙이며, 결과에 나타나지 않는 인덱스(여기서는 `l`)에 대해 합산이 이루어집니다. `A`의 배수 세 개를 쌓아 만든 텐서에 `B`를 한꺼번에 곱해 보겠습니다:
@@ -170,13 +170,13 @@ $m \times k$ 행렬과 $k \times n$ 행렬을 곱하면 길이 $k$ 인 점곱 $m
 ## 노름
 
 <!--en:9cdebe33-->
-*노름*(norm)은 벡터나 행렬의 크기를 측정하며, 머신러닝에서는 예측 오차 $\hat{\mathbf{y}} - \mathbf{y}$ 를 재는 *손실 함수*와 가중치 크기를 제약하는 *정칙화 페널티* 양쪽 모두로 활약합니다.
+*노름*은 벡터나 행렬의 크기를 측정하며, 머신러닝에서는 예측 오차 $\hat{\mathbf{y}} - \mathbf{y}$ 를 재는 *손실 함수*와 가중치 크기를 제약하는 *정칙화 페널티* 양쪽 모두로 활약합니다.
 
 <!--en:5343bea0-->
 ### 유클리드 길이와 각도
 
 <!--en:b17eba08-->
-벡터 $\mathbf{x} \in \mathbb{R}^n$ 의 *$\ell_2$ 노름*(또는 *유클리드 노름*(Euclidean norm))은 다음과 같습니다:
+벡터 $\mathbf{x} \in \mathbb{R}^n$ 의 *$\ell_2$ 노름* 또는 *유클리드 노름*(Euclidean norm)은 다음과 같습니다:
 
 <!--en:fc956649-->
 흔히 아래첨자를 생략해 $\|\mathbf{x}\|$ 로 줄여 씁니다. 사잇각이 $\theta$ 인 두 평면 벡터 $\mathbf{x}, \mathbf{y}$ 에 대해 제2코사인 법칙 $\|\mathbf{x} - \mathbf{y}\|^2 = \|\mathbf{x}\|^2 + \|\mathbf{y}\|^2 - 2\|\mathbf{x}\|\|\mathbf{y}\|\cos\theta$ 와 쌍선형 전개식 $(\mathbf{x} - \mathbf{y})^\top(\mathbf{x} - \mathbf{y}) = \|\mathbf{x}\|^2 - 2\mathbf{x}^\top\mathbf{y} + \|\mathbf{y}\|^2$ 을 같다고 놓으면 다음 식을 얻습니다(:numref:`fig_la_dot`):
@@ -200,7 +200,7 @@ $m \times k$ 행렬과 $k \times n$ 행렬을 곱하면 길이 $k$ 인 점곱 $m
 ### $\ell_1$, $\ell_p$, 프로베니우스 노름
 
 <!--en:9ffe2932-->
-*$\ell_1$ 노름*(또는 *맨해튼 거리*(Manhattan distance))은 각 성분 절댓값들의 합입니다(:numref:`fig_la_norms`):
+*$\ell_1$ 노름* 또는 *맨해튼 거리*(Manhattan distance)는 각 성분 절댓값들의 합입니다(:numref:`fig_la_norms`):
 
 <!--en:1f37d52b-->
 ![$\mathbf{x}$ 의 $\ell_2$ 노름은 $\mathbf{x}$ 까지의 직선 경로 길이이고, $\ell_1$ 노름은 격자를 따라 이동하는 경로의 길이입니다.](../img/linear-algebra-norms.svg)
@@ -218,7 +218,7 @@ PyTorch는 `torch.linalg.vector_norm`과 `torch.linalg.matrix_norm`을 구분하
 ## 고유벡터와 고윳값
 
 <!--en:d5e0b636-->
-50개 층으로 이루어진 신경망이 입력 벡터 $\mathbf{x}$ 에 행렬을 반복해서 곱하면 어떤 일이 벌어질까요? 영벡터가 아닌 $\mathbf{v} \neq \mathbf{0}$ 에 $\mathbf{A} \in \mathbb{R}^{n \times n}$ 을 곱했을 때 $\mathbf{v}$ 가 회전하지 않고 크기만 조절된다면, 그 벡터를 $\mathbf{A}$ 의 *고유벡터*(eigenvector), 대응하는 배율 스칼라 $\lambda$ 를 *고윳값*(eigenvalue)이라 부릅니다:
+50개 층으로 이루어진 신경망이 입력 벡터 $\mathbf{x}$ 에 행렬을 반복해서 곱하면 어떤 일이 벌어질까요? 영벡터가 아닌 $\mathbf{v} \neq \mathbf{0}$ 에 $\mathbf{A} \in \mathbb{R}^{n \times n}$ 을 곱했을 때 $\mathbf{v}$ 가 회전하지 않고 크기만 조절된다면, 그 벡터를 $\mathbf{A}$ 의 *고유벡터*(eigenvector), 대응하는 배율 스칼라 $\lambda$ 를 *고윳값*이라 부릅니다:
 
 <!--en:e072f8c3-->
 앞서 만든 대칭 행렬 $\mathbf{S} = \left[\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right]$ 에서는 $(1, 1)$ 이 $\lambda = 3$ 인 고유벡터이고 $(-1, 1)$ 이 $\lambda = 1$ 인 고유벡터입니다(:numref:`fig_la_eigen`).
@@ -233,7 +233,7 @@ PyTorch는 `torch.linalg.vector_norm`과 `torch.linalg.matrix_norm`을 구분하
 *스펙트럼 정리*(spectral theorem, :numref:`sec_mdl-eigendecompositions`)에 의해 모든 $n \times n$ 실수 대칭 행렬 $\mathbf{A}$ 는 $n$ 개의 실수 고윳값과 고유벡터들로 이루어진 완전 정규직교 기저 $\mathbf{v}_1, \ldots, \mathbf{v}_n$ 을 가집니다. 임의의 벡터를 $\mathbf{x} = \sum_{i=1}^n c_i \mathbf{v}_i$ ($c_i = \mathbf{v}_i^\top \mathbf{x}$)로 전개하면 다음을 얻습니다:
 
 <!--en:9921cce4-->
-$k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\mathbf{A}^k\mathbf{x}$ 는 주 고유벡터 방향으로 정렬되고 스텝마다 $\max_i |\lambda_i|$ 배씩 커집니다(*거듭제곱 반복*(power iteration)). 대칭 행렬에서 이 성장률은 행렬이 임의의 벡터를 늘일 수 있는 최대 배율인 *스펙트럼 노름*(spectral norm) $\|\mathbf{A}\|_2 = \max_{\mathbf{x}\neq\mathbf{0}} \|\mathbf{A}\mathbf{x}\|/\|\mathbf{x}\|$ 과도 일치합니다.
+$k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\mathbf{A}^k\mathbf{x}$ 는 주 고유벡터 방향으로 정렬되고 스텝마다 $\max_i |\lambda_i|$ 배씩 커지는데, 이를 *거듭제곱 반복*(power iteration)이라 합니다. 대칭 행렬에서 이 성장률은 행렬이 임의의 벡터를 늘일 수 있는 최대 배율인 *스펙트럼 노름*(spectral norm) $\|\mathbf{A}\|_2 = \max_{\mathbf{x}\neq\mathbf{0}} \|\mathbf{A}\mathbf{x}\|/\|\mathbf{x}\|$ 과도 일치합니다.
 
 <!--en:3abbe95e-->
 다시 50층 사고 실험으로 돌아가 봅시다. 고윳값 $\lambda_1 = 1.1$ 과 $\lambda_2 = 0.9$ 가 $1$ 에서 불과 $10\%$ 벗어난 행렬 $\mathbf{M} = \left[\begin{smallmatrix} 1 & 0.1 \\ 0.1 & 1 \end{smallmatrix}\right]$ 의 두 단위 고유벡터에 $\mathbf{M}$ 을 $50$ 번 곱하면 첫 번째 성분은 $1.1^{50} \approx 117.4$ 배로 증폭되고 두 번째 성분은 $0.9^{50} \approx 0.0052$ 배로 줄어듭니다:
@@ -251,7 +251,7 @@ $k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\m
 ## 요약
 
 <!--en:2339a129-->
-선형 대수는 미니배치 전체 모델을 간결하게 표현합니다. 평탄화된 이미지 $256$ 장을 $\mathbf{X} \in \mathbb{R}^{256 \times 784}$ 로 쌓으면 $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$ 하나로 $2{,}560$ 개의 모든 범주 점수가 계산됩니다. 축소 연산은 지정된 축을 따라 값을 집계합니다(`keepdims=True`는 브로드캐스팅을 위해 축을 길이 $1$ 로 유지합니다). 점곱 $\mathbf{x}^\top\mathbf{y} = \sum_i x_i y_i$ 는 행렬–벡터 곱 $\mathbf{A}\mathbf{x}$ 와 행렬–행렬 곱 $\mathbf{A}\mathbf{B}$($\approx 2mkn$ FLOPs 소요)의 기본 연산이 됩니다. 노름($\ell_2$, $\ell_1$, $\ell_p$, 프로베니우스, 스펙트럼)은 벡터와 행렬의 크기를 재고, 정규화된 점곱은 코사인 유사도 $\cos\theta = \mathbf{x}^\top\mathbf{y}/(\|\mathbf{x}\|\|\mathbf{y}\|)$ 를 주며, 고유벡터($\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$)는 반복 행렬 곱셈이 성분을 왜 $\lambda^k$ 배로 스케일링하는지 설명해 줍니다. 비대칭 행렬에서는 특잇값이 늘어나는 정도를 측정하며 가장 큰 특잇값이 스펙트럼 노름이 됩니다.
+선형대수는 미니배치 전체 모델을 간결하게 표현합니다. 평탄화된 이미지 $256$ 장을 $\mathbf{X} \in \mathbb{R}^{256 \times 784}$ 로 쌓으면 $\mathbf{O} = \mathbf{X}\mathbf{W} + \mathbf{b}$ 하나로 $2{,}560$ 개의 모든 범주 점수가 계산됩니다. 축소 연산은 지정된 축을 따라 값을 집계합니다(`keepdims=True`는 브로드캐스팅을 위해 축을 길이 $1$ 로 유지합니다). 점곱 $\mathbf{x}^\top\mathbf{y} = \sum_i x_i y_i$ 는 행렬–벡터 곱 $\mathbf{A}\mathbf{x}$ 와 행렬–행렬 곱 $\mathbf{A}\mathbf{B}$($\approx 2mkn$ FLOPs 소요)의 기본 연산이 됩니다. 노름($\ell_2$, $\ell_1$, $\ell_p$, 프로베니우스, 스펙트럼)은 벡터와 행렬의 크기를 재고, 정규화된 점곱은 코사인 유사도 $\cos\theta = \mathbf{x}^\top\mathbf{y}/(\|\mathbf{x}\|\|\mathbf{y}\|)$ 를 주며, 고유벡터($\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$)는 반복 행렬 곱셈이 성분을 왜 $\lambda^k$ 배로 스케일링하는지 설명해 줍니다. 비대칭 행렬에서는 특잇값이 늘어나는 정도를 측정하며 가장 큰 특잇값이 스펙트럼 노름이 됩니다.
 
 <!--en:2294243a-->
 ## 연습 문제
@@ -292,9 +292,9 @@ $k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\m
 
 <!--en:561876fb-->
 1. [code] **루프 없이 모든 쌍의 유클리드 거리 행렬 구하기**. ● $\mathbb{R}^8$ 의 벡터 $50$ 개씩으로 이루어진 두 모음이 $\mathbf{X} \in \mathbb{R}^{50 \times 8}$ 과 $\mathbf{Y} \in \mathbb{R}^{50 \times 8}$ 의 행으로 쌓여 있을 때, Python 루프 없이 제곱 유클리드 거리 $D_{ij} = \|\mathbf{x}_i - \mathbf{y}_j\|_2^2$ 로 이루어진 $50 \times 50$ 행렬 $\mathbf{D}$ 를 계산하고자 합니다.
-    1. 먼저 3차원 브로드캐스팅으로 $\mathbf{D}$ 를 계산하십시오. 즉, $\mathbf{X}$ 를 $(50, 1, 8)$ 로, $\mathbf{Y}$ 를 $(1, 50, 8)$ 로 형상 변환한 뒤 빼고 제곱하여 마지막 축을 따라 합산하십시오. 둘째로 행 노름 축소 연산, 2차원 브로드캐스팅, 단일 행렬 곱셈 $\mathbf{X}\mathbf{Y}^\top$ 만 있으면 되는 이차 전개식 $\|\mathbf{x}_i - \mathbf{y}_j\|_2^2 = \|\mathbf{x}_i\|_2^2 + \|\mathbf{y}_j\|_2^2 - 2\mathbf{x}_i^\top\mathbf{y}_j$ 를 이용해 $\mathbf{D}$ 를 계산하십시오. 두 결과가 부동 소수점 정밀도 범위 내에서 일치함을 확인하십시오.
-    1. $\mathbf{X}$ 와 $\mathbf{Y}$ 가 각각 $\mathbb{R}^{128}$ 의 벡터 $10{,}000$ 개를 담고 있을 때, 3차원 브로드캐스팅 방식이 할당해야 하는 중간 부동 소수점 수의 개수를 행렬 곱 방식과 비교하십시오. 대규모 환경에서는 어느 방식을 사용해야 합니까?
-    1. $\mathbf{x}_i = \mathbf{y}_j$ 일 때 $\|\mathbf{x}_i\|_2^2 + \|\mathbf{y}_j\|_2^2 - 2\mathbf{x}_i^\top\mathbf{y}_j$ 의 부동 소수점 반올림 오차로 인해 왜 아주 작은 음수(예: $-10^{-7}$)가 간혹 발생할 수 있는지 설명하고, 제곱근을 취하기 전에 출력을 클램핑하는 방법을 보이십시오.
+    1. 먼저 3차원 브로드캐스팅으로 $\mathbf{D}$ 를 계산하십시오. 즉, $\mathbf{X}$ 를 $(50, 1, 8)$ 로, $\mathbf{Y}$ 를 $(1, 50, 8)$ 로 형상 변환한 뒤 빼고 제곱하여 마지막 축을 따라 합산하십시오. 둘째로 행 노름 축소 연산, 2차원 브로드캐스팅, 단일 행렬 곱셈 $\mathbf{X}\mathbf{Y}^\top$ 만 있으면 되는 이차 전개식 $\|\mathbf{x}_i - \mathbf{y}_j\|_2^2 = \|\mathbf{x}_i\|_2^2 + \|\mathbf{y}_j\|_2^2 - 2\mathbf{x}_i^\top\mathbf{y}_j$ 를 이용해 $\mathbf{D}$ 를 계산하십시오. 두 결과가 부동소수점 정밀도 범위 내에서 일치함을 확인하십시오.
+    1. $\mathbf{X}$ 와 $\mathbf{Y}$ 가 각각 $\mathbb{R}^{128}$ 의 벡터 $10{,}000$ 개를 담고 있을 때, 3차원 브로드캐스팅 방식이 할당해야 하는 중간 부동소수점 수의 개수를 행렬 곱 방식과 비교하십시오. 대규모 환경에서는 어느 방식을 사용해야 합니까?
+    1. $\mathbf{x}_i = \mathbf{y}_j$ 일 때 $\|\mathbf{x}_i\|_2^2 + \|\mathbf{y}_j\|_2^2 - 2\mathbf{x}_i^\top\mathbf{y}_j$ 의 부동소수점 반올림 오차로 인해 왜 아주 작은 음수(예: $-10^{-7}$)가 간혹 발생할 수 있는지 설명하고, 제곱근을 취하기 전에 출력을 클램핑하는 방법을 보이십시오.
 
     *Stanford CS231n의 [Assignment 1](https://cs231n.github.io/assignments2026/assignment1/) ($k$-최근접 이웃 거리) 및 fast.ai의 [Deep Learning from the Foundations](https://github.com/fastai/course-v3/blob/master/files/dl-2019/notes/notes-2-8.md), Lesson 8에서 발췌·수정.*
 
@@ -322,10 +322,10 @@ $k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\m
 [토론](https://d2l.discourse.group/t/17968)
 
 <!--en:375e7c9a-->
-선형 대수: 딥러닝의 계산 엔진<br>**텐서와 대칭성 · 축 축소 연산 · 사영과 행렬 곱 · 노름 · 스펙트럼 동역학**
+선형대수: 딥러닝의 계산 엔진<br>**텐서와 대칭성 · 축 축소 연산 · 사영과 행렬 곱 · 노름 · 스펙트럼 동역학**
 
 <!--en:e3ca9289-->
-::: {.slide title="선형 대수가 딥러닝을 움직이는 이유"}
+::: {.slide title="선형대수가 딥러닝을 움직이는 이유"}
 
 <!--en:e02fdbdc-->
 [동기]{.kicker}
@@ -343,7 +343,7 @@ $k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\m
 ::: {.slide title="스칼라, 벡터, 그리고 차원 대 텐서 차수"}
 
 <!--en:b47479c8-->
-[기본 구성 요소]{.kicker}
+[구성 요소]{.kicker}
 
 <!--en:3cca4604-->
 - **스칼라($x \in \mathbb{R}$)**: 빈 형상 `()`을 갖는 $0^\textrm{th}$ 차 텐서(예: 손실 $\mathcal{L}$ 또는 학습률 $\eta$).
@@ -352,7 +352,7 @@ $k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\m
 - **벡터($\mathbf{x} \in \mathbb{R}^d$)**: 형상이 `(d,)`인 $1^\textrm{st}$ 차 텐서로, 수학적으로는 열벡터 $\mathbf{x} = [x_1, \ldots, x_d]^\top$ 로 취급한다.
 
 <!--en:e6868c4a-->
-- **용어 주의**: 벡터의 **차원**(dimensionality) $d$ 는 축 0을 따른 길이(`len(x)`)인 반면, 텐서의 **차수**(order)는 축의 개수(`ndim`)이다. $784$ 차원 벡터는 $1^\textrm{st}$ 차 텐서이다.
+- **용어 주의**: 벡터의 **차원** $d$ 는 축 0을 따른 길이(`len(x)`)인 반면, 텐서의 **차수**(랭크)는 축의 개수(`ndim`)이다. $784$ 차원 벡터는 $1^\textrm{st}$ 차 텐서이다.
 
 <!--en:b2da0c9f-->
 ::: {.slide title="행렬, 전치, 대칭성"}
@@ -379,7 +379,7 @@ $k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\m
 - **고차 텐서**: 3D 토큰 시퀀스 `(B, T, d)`와 4D 이미지 `(256, 1, 28, 28)`은 `reshape(256, -1)`로 2D 행렬로 펼쳐진다.
 
 <!--en:d579cab2-->
-- **아다마르 곱($\mathbf{A} \odot \mathbf{B}$, `A * B`)**: 대응 원소끼리 곱해($[\mathbf{A} \odot \mathbf{B}]_{ij} = a_{ij} b_{ij}$) 게이팅(LSTM, SwiGLU)에 쓰이며 행렬 곱 `A @ B`와 구별된다.
+- **아다마르 곱($\mathbf{A} \odot \mathbf{B}$, `A * B`)**: 대응 원소끼리 곱해($[\mathbf{A} \odot \mathbf{B}]_{ij} = a_{ij} b_{ij}$) LSTM이나 SwiGLU의 게이팅에 쓰이며 행렬 곱 `A @ B`와 구별된다.
 
 <!--en:57b5e3d0-->
 ::: {.slide title="축 축소 연산: 차원 접기"}
@@ -390,8 +390,8 @@ $k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\m
 <!--en:5350aca3-->
 - 축소 연산(`.sum()`, `.mean()`)은 선택한 축을 따라 원소를 집계하고 **형상에서 해당 축을 제거한다**:
   - **모든 축(`A.sum()`)**: `(2, 3) -> ()` 스칼라로 축소.
-  - **행 방향 합산(`axis=0`)**: $c_j = \sum_{i=1}^m a_{ij}$ 가 형상 **`(3,)`**인 열 합을 남긴다.
-  - **열 방향 합산(`axis=1`)**: $r_i = \sum_{j=1}^n a_{ij}$ 가 형상 **`(2,)`**인 행 합을 남긴다.
+  - **행 방향 합산(`axis=0`)**: $c_j = \sum_{i=1}^m a_{ij}$ 가 형상이 `(3,)`인 **열 합**을 남긴다.
+  - **열 방향 합산(`axis=1`)**: $r_i = \sum_{j=1}^n a_{ij}$ 가 형상이 `(2,)`인 **행 합**을 남긴다.
 
 <!--en:4d4b8410-->
 ::: {.slide title="비축소 합산(keepdims=True)과 브로드캐스팅 정규화"}
@@ -491,7 +491,7 @@ $k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\m
 - **배치 처리가 필수인 이유**: 벡터들을 행렬 $\mathbf{X}\mathbf{W}$ 로 묶으면 산술 강도가 $O(n)$($n=4096$ 에서 $2{,}730\text{ FLOP/el}$)으로 높아져 GPU Tensor Core를 포화시킨다.
 
 <!--en:8631da31-->
-::: {.slide title="개념 확인: 축소, 브로드캐스팅, 행렬 곱 형상 예측"}
+::: {.slide title="개념 점검: 축소, 브로드캐스팅, 행렬 곱 형상 예측"}
 
 <!--en:929b7671-->
 [이해도 점검]{.kicker}
@@ -512,7 +512,7 @@ $k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\m
 **정답**:
 
 <!--en:1039b8e9-->
-1. 안쪽 차원 $784 \neq 10$ 이 불일치한다. **`X @ W_T.T`**로 전치하면 `(256, 784) @ (784, 10) -> (256, 10)`으로 정렬된다.
+1. 안쪽 차원 $784 \neq 10$ 이 불일치한다. `X @ W_T.T` **전치 곱**으로 계산하면 `(256, 784) @ (784, 10) -> (256, 10)`으로 정렬된다.
 
 <!--en:e627917e-->
 2. `X.sum(axis=0)`의 형상은 **`(784,)`**(픽셀별 합), `X.sum(axis=1, keepdims=True)`의 형상은 **`(256, 1)`**(이미지별 합)이다.
@@ -588,10 +588,10 @@ $k$ 가 커질수록 $|\lambda_i|$ 가 가장 큰 항이 지배적이 되어 $\m
 - 각 층의 신장 배율(특잇값)을 $1$ 근처로 유지하려는 동기가 **Xavier/He 초기화**, **잔차 연결**, **LayerNorm**으로 이어진다.
 
 <!--en:dc9c827f-->
-::: {.slide title="요약: 선형 대수 연산, 형상, 역할"}
+::: {.slide title="요약: 선형대수 연산, 형상, 역할"}
 
 <!--en:c5a222f8-->
-[핵심 정리]{.kicker}
+[핵심 요약]{.kicker}
 
 <!--en:78c9afef-->
 | 연산 | 수식 | 형상 규칙 | FLOPs | 딥러닝 역할 |

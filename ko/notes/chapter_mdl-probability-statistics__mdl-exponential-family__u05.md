@@ -19,3 +19,6 @@ ef9a8d64: Korean SOV word order reorders inline tokens.
 fcf0ad5f: Korean SOV word order reorders inline tokens.
 dc5fd1c0: Korean SOV word order reorders inline tokens.
 695d4855: Korean SOV word order reorders inline tokens.
+- `6718f61f`: §2.4 *$math$*입니다 CommonMark 닫힘 오류 수정
+- `1dd6cab9`: §1.1/§2.3.B 본문 명제 합니다체 통일 및 ‘\mathbb R[알]’ 뒤 조사 ‘은’ 교정
+- `3dcfc7a4`: §2.4 **$math$**조사 CommonMark 닫힘 오류 2건 수정

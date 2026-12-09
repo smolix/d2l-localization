@@ -16,3 +16,11 @@ a6a36849: Korean SOV word order reorders inline tokens.
 00293899: Korean SOV word order reorders inline tokens.
 52736240: Korean SOV word order reorders inline tokens.
 e8451f9d: Korean SOV word order reorders inline tokens.
+- `5f2e9d3f`: §5 Rule 1 Latin personal names
+- `525f526d`: §2.4 place colon outside bold lead-in
+- `b99048fe`: §2.4 place colon outside bold lead-in
+- `a55ebaca`: §6.2 canonical kicker
+- `80cf68d6`: §2.4 place colon outside bold lead-in
+- `8d42df11`: §2.4 place colon outside bold lead-in
+- `dd199fef`: §2.4 place colon outside bold lead-in
+- `ce0e78af`: §2.4 place colon outside bold lead-in

@@ -13,3 +13,8 @@ d7df09cb: Korean SOV word order reorders inline tokens.
 527ecfca: Korean SOV word order reorders inline tokens.
 df2c568e: Korean SOV word order reorders inline tokens.
 75647432: Korean SOV word order reorders inline tokens.
+- `38e2726e`: §1.1 본문 의문문을 합니다체(-을까요?)로 통일
+- `9ffe30cf`: §6.1 슬라이드 제목 내 ‘&’를 ‘와’로 번역
+- `54ab405b`: §3.2 용어집 ‘그레이디언트’(gradient) 정렬
+- `549fd1ab`: §2.3.B ‘XOR[엑스오알]’ 뒤 조사 ‘은’ 교정
+- `29f45595`: 용어집 ‘베이즈 정리’(Bayes Rule) 정렬

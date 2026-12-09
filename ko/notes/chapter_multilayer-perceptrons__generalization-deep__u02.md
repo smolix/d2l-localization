@@ -12,3 +12,8 @@ f73ebc79: Korean SOV word order reorders inline tokens.
 682d8142: Korean SOV word order reorders inline tokens.
 7244ade2: Korean SOV word order reorders inline tokens.
 6ef97a64: Korean SOV word order reorders inline tokens.
+- `e81d015c`: §3.3 Rule 2: deduplicate intra-file body-prose gloss (early stopping)
+- `6c2fa552`: §3.3 Rule 1: strip forbidden English gloss in exercise
+- `54ad670e`: §6.2.B: canonical Concept Check slide title -> 개념 점검
+- `c5a222f8`: §6.2.B: canonical Key Takeaways kicker -> 핵심 요약
+- `bfa7a552`: glossary alignment: clean labels -> 깨끗한 레이블

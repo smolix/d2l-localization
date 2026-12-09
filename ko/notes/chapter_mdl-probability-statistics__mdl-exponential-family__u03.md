@@ -14,3 +14,4 @@ e085ef9d: Korean SOV word order reorders inline tokens.
 6ea75f09: Korean SOV word order reorders inline tokens.
 76138d81: Korean SOV word order reorders inline tokens.
 7e204b39: Korean SOV word order reorders inline tokens.
+- `7bd98881`: §1.1 본문 명제 진술을 합니다체로 통일

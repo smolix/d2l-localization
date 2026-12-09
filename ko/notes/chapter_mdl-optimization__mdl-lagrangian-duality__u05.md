@@ -19,3 +19,7 @@ c63d1530: Korean SOV word order reorders inline tokens.
 70c8d4fc: Korean SOV word order reorders inline tokens.
 fa0e6d78: Korean SOV word order reorders inline tokens.
 4a34f4e3: Korean SOV word order reorders inline tokens.
+- `b5214aa9`: Deduplicate intra-file English gloss '(water-filling)' (§3.3 Rule 2)
+- `95b911ce`: Write '부동소수점' solid per NIKL/style.md §2.1.C & §6.2.B
+- `d9cce500`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `e41de942`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

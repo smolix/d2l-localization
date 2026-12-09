@@ -18,3 +18,5 @@ e89b2c21: Korean SOV word order reorders inline tokens.
 e263eff7: Korean SOV word order reorders inline tokens.
 701ab880: Korean SOV word order reorders inline tokens.
 f3044103: Korean SOV word order reorders inline tokens.
+- `17747603`: §6.2 Discrete Diffusion 절 제목 표준화('이산 확산')
+- `e87b8afb`: §1.2 번역투 1인칭 복수 소유격('우리') 제거

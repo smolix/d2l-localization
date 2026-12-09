@@ -15,3 +15,18 @@ f8880c0c: Korean SOV word order reorders inline tokens.
 7633bef6: Korean SOV word order reorders inline tokens.
 8ff99205: Korean SOV word order reorders inline tokens.
 5e011d26: Korean SOV word order reorders inline tokens.
+- `929d9656`: §3.3 Rule 2: deduplicate intra-file body-prose gloss (logit); §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `6a5d56b2`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `c4d2f670`: §1.1: full-sentence caption must end in 합니다체
+- `1e6a103a`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `4014c6b7`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `4dc9e57d`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `a0a2f725`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `db0b14f8`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `45cff44f`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `3cedb8df`: §3.3 Rule 1: strip forbidden English gloss in slide_text
+- `0b0aa5ec`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `16ee7dbc`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `0af42c52`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `830d2ff2`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)
+- `4cd53c4e`: §2.4 & §6.1: place colon outside bold lead-in (**제목**:)

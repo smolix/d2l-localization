@@ -13,3 +13,21 @@ e1d340b7: Korean SOV word order reorders inline tokens.
 a5848813: Korean SOV word order reorders inline tokens.
 80c84f4e: Korean SOV word order reorders inline tokens.
 d4573137: Korean SOV word order reorders inline tokens.
+- `7ea217b6`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `908210d3`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `bb99b826`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `a82f52d0`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `5c8283f8`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `478ff266`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `9f2059d6`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `740bea4f`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `c04dd962`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `1c341ff4`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `23a774b8`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `9cdbaa4a`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `0cc698ad`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `c2c62708`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `7ff0d111`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `d264344f`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `a70a245a`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `6ac81d98`: slide 한다체 & colon outside bold (§1.1, §6.1)

@@ -14,3 +14,7 @@ a0efdaf4: Korean SOV word order reorders inline tokens.
 5ee043f2: Korean SOV word order reorders inline tokens.
 0d3a0a16: Korean SOV word order reorders inline tokens.
 f57ab85f: Korean SOV word order reorders inline tokens.
+- `6b79e2f9`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `456894ca`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `136fe23c`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `bac227e0`: slide 한다체 & colon outside bold (§1.1, §6.1)

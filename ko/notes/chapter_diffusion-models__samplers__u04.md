@@ -6,3 +6,4 @@
 9856a47d: Korean SOV word order reorders inline tokens.
 512c2a12: Korean SOV word order reorders inline tokens.
 ec7506f3: Korean SOV word order reorders inline tokens.
+- `cbf31aa2`: §3.3 연습문제 내 추가 영문 병기 제거

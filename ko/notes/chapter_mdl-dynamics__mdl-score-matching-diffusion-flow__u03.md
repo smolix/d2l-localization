@@ -15,3 +15,10 @@ f1fb2243: Korean SOV word order reorders inline tokens.
 deeeb2d8: Korean SOV word order reorders inline tokens.
 49ce4262: Korean SOV word order reorders inline tokens.
 3f9af5c2: Korean SOV word order reorders inline tokens.
+- `e18c61b2`: enforce 합니다체 in proposition statement (§1.1)
+- `015aed61`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `4b3d0aff`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `1466e929`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `9e12dd92`: slide 한다체, wave dash 20~50번, colon outside bold (§1.1, §2.2, §2.4)
+- `6f61b8af`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `ae187f07`: slide 한다체 & colon outside bold (§1.1, §6.1)

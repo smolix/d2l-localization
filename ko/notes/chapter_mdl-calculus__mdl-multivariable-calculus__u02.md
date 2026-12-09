@@ -9,3 +9,5 @@ ae25551e: Korean SOV word order reorders inline tokens.
 063e4186: Korean SOV word order reorders inline tokens.
 547e3db0: Korean SOV word order reorders inline tokens.
 04843eea: Korean SOV word order reorders inline tokens.
+- `e8815def`: §1.1 theorem statement 합니다체
+- `dde884f0`: §1.1 theorem statement 합니다체

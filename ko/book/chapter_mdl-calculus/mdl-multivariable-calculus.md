@@ -38,7 +38,7 @@ $w_1$ 을 제외한 모든 가중치를 얼려 두면 손실은 일변수 함수
 그러한 선형 변환 $\Lambda$ 가 존재하기만 하면 편도함수들이 이를 완전히 결정합니다. :eqref:`eq_mdl-differentiable` 에 $\boldsymbol{\epsilon} = h\mathbf{e}_i$ 를 대입하고 양변을 $h$ 로 나눈 뒤 $h \to 0$ 을 취하면 $\Lambda(\mathbf{e}_i) = \partial\ell/\partial w_i$ 가 강제됩니다. $\Lambda$ 가 선형이므로 임의의 결합 스텝 $\boldsymbol{\epsilon}$ 에 대한 작용도 곧바로 고정됩니다.
 
 <!--en:9f29497a-->
-편도함수들로 이루어진 이 열벡터 $\nabla_{\mathbf{w}}\ell$ 을 $\ell$ 의 *그레이디언트*(gradient)라 부릅니다. 이를 다시 :eqref:`eq_mdl-differentiable` 에 대입하면 다변수 선형 근사를 얻습니다.
+편도함수들로 이루어진 이 열벡터 $\nabla_{\mathbf{w}}\ell$ 을 $\ell$ 의 *그레이디언트*라 부릅니다. 이를 다시 :eqref:`eq_mdl-differentiable` 에 대입하면 다변수 선형 근사를 얻습니다.
 
 <!--en:036a5e0b-->
 일변수 근사 $f(x+\epsilon) \approx f(x) + \epsilon f'(x)$ 와 비교해 보십시오. 스칼라 기울기가 벡터로 바뀌고 통상적인 곱셈이 점곱으로 바뀌었을 뿐 형태는 완전히 동일합니다. 그레이디언트는 스텝과의 점곱이 $\ell$ 의 일차 변화량을 내어 주는 유일한 벡터입니다. 그레이디언트를 이해하는 여러 관점 중에서도 꼭 기억해야 할 핵심이 바로 이것입니다. 이 책 전반에서 그레이디언트는 항상 열벡터로 취급합니다.
@@ -80,7 +80,7 @@ $(0, \log 2)$ 에서 관통 예제의 세 방향을 살펴보면 가능한 거�
 경사 하강법(:numref:`sec_linear_regression`)은 손실이 가장 빠르게 떨어지는 방향으로 매개변수를 조금 이동시킵니다. :eqref:`eq_mdl-directional-derivative` 에 의하면 정사영 $\mathbf{v}\cdot\nabla\ell$ 이 가능한 한 가장 큰 음수가 되게 하는 단위 벡터 $\mathbf{v}$ 를 찾는 셈입니다. :numref:`sec_calculus` 에서는 $\mathbf{v}$ 와 그레이디언트 사이 각도의 코사인으로부터 이 방향을 확인했는데, 코시–슈바르츠 부등식을 쓰면 훨씬 더 깔끔하게 증명할 수 있을 뿐 아니라 그 방향이 유일함도 확인됩니다.
 
 <!--en:e8815def-->
-**명제 (최대 경사 상승과 하강).** *$\nabla \ell \neq \mathbf{0}$ 인 임의의 점에서 모든 단위 벡터 $\mathbf{v}$ 가운데 방향 도함수 $\mathbf{v}\cdot\nabla \ell$ 은 $\mathbf{v} = \nabla\ell/\|\nabla\ell\|$ 에서 최대가 되고 $\mathbf{v} = -\nabla\ell/\|\nabla\ell\|$ 에서 최소가 된다. 따라서 $+\nabla \ell$ 은 최대 경사 상승(steepest ascent) 방향이고 $-\nabla \ell$ 은 최대 경사 하강(steepest descent) 방향이다.*
+**명제 (최대 경사 상승과 하강).** *$\nabla \ell \neq \mathbf{0}$ 인 임의의 점에서 모든 단위 벡터 $\mathbf{v}$ 가운데 방향 도함수 $\mathbf{v}\cdot\nabla \ell$ 은 $\mathbf{v} = \nabla\ell/\|\nabla\ell\|$ 에서 최대가 되고 $\mathbf{v} = -\nabla\ell/\|\nabla\ell\|$ 에서 최소가 됩니다. 따라서 $+\nabla \ell$ 은 최대 경사 상승(steepest ascent) 방향이고 $-\nabla \ell$ 은 최대 경사 하강(steepest descent) 방향입니다.*
 
 <!--en:d5b6b0f0-->
 **증명.** 코시–슈바르츠 부등식(:numref:`sec_mdl-geometry-linear-algebraic-ops`)에 따르면 $|\mathbf{v}\cdot\mathbf{g}| \le \|\mathbf{v}\|\|\mathbf{g}\|$ 이며, 등호는 $\mathbf{v}$ 와 $\mathbf{g}$ 가 공선(collinear)일 때 그리고 그때에만 성립합니다. 단위 벡터 $\mathbf{v}$ 와 $\mathbf{g} = \nabla \ell$ 에 대해 이는 다음과 같이 적힙니다.
@@ -104,7 +104,7 @@ $(0, \log 2)$ 에서의 관통 예제에서 최대 경사 하강 방향은 $-(1,
 스텝 이야기를 전혀 꺼내지 않고도 등고선 지도에서 그레이디언트를 직접 읽어 낼 수 있습니다. $\ell$ 의 *등위집합*(level set)은 $\ell$ 이 고정된 값 $c$ 를 취하는 모든 점의 모임입니다. 등위집합을 따라 이동하면 $\ell$ 이 일정하게 유지되므로 임의의 접선 방향을 따르는 방향 도함수는 0이 되어야 합니다.
 
 <!--en:dde884f0-->
-**명제 (그레이디언트는 등위집합에 수직이다).** *$\ell$ 이 $\mathbf{x}$ 에서 미분 가능하다고 하자. 그러면 $\nabla \ell(\mathbf{x})$ 는 $\mathbf{x}$ 를 지나는 등위집합 $\{\mathbf{x}' : \ell(\mathbf{x}') = c\}$ 에 $\mathbf{x}$ 에서 접하는 모든 방향과 직교한다.*
+**명제 (그레이디언트는 등위집합에 수직이다).** *$\ell$ 이 $\mathbf{x}$ 에서 미분 가능하다고 합시다. 그러면 $\nabla \ell(\mathbf{x})$ 는 $\mathbf{x}$ 를 지나는 등위집합 $\{\mathbf{x}' : \ell(\mathbf{x}') = c\}$ 에 $\mathbf{x}$ 에서 접하는 모든 방향과 직교합니다.*
 
 <!--en:2e27f53d-->
 **증명.** 벡터 $\mathbf{v}$ 가 $\mathbf{x}$ 에서 등위집합에 *접한다*는 것은 등위집합 안에 놓이고 $\boldsymbol{\gamma}(0) = \mathbf{x}$ 를 만족하는 어떤 미분 가능한 곡선 $\boldsymbol{\gamma}(t)$ 에 대해 $\mathbf{v} = \boldsymbol{\gamma}'(0)$ 임을 뜻합니다. 그러한 곡선을 따라서는 모든 $t$ 에 대해 $\ell(\boldsymbol{\gamma}(t)) = c$ 이므로 $t \mapsto \ell(\boldsymbol{\gamma}(t))$ 의 $t = 0$ 에서의 도함수는 반드시 0이어야 합니다. 일차 근사로 $\boldsymbol{\gamma}(t) = \mathbf{x} + t\mathbf{v} + o(t)$ 이므로 :eqref:`eq_mdl-nabla_use` 에 의해 이 도함수는 $\mathbf{v}\cdot\nabla \ell(\mathbf{x})$ 와 같습니다. 따라서 $\mathbf{v}\cdot\nabla \ell(\mathbf{x}) = 0$ 입니다. $\blacksquare$
@@ -173,10 +173,10 @@ log-sum-exp에 대해 $(x_1, x_2) = (x, y)$ 로 쓰고 소프트맥스 원소 $p
 이 $2 \times 2$ 행렬은 $(1, 1)$ 방향의 고윳값 $0$ 과 $(1, -1)$ 방향의 고윳값 $\tfrac49$ 를 가집니다. 고윳값 0은 이미 확인했던 사실과 정확히 들어맞습니다. 대각선 $(1, 1)$ 을 따라서는 $f(x+t, y+t) = f(x, y) + t$ 가 완전히 선형이어서 곡률이 전혀 없기 때문입니다. 양의 준정부호이면서 특이 행렬인 이 헤세 행렬을 이계 도함수 판정법에서 다시 만날 것입니다.
 
 <!--en:92ea69bb-->
-헤세 행렬의 $n^2$ 개 원소는 서로 독립이 아닙니다. $f$ 가 두 번 연속 미분 가능할 때마다 미분 순서는 무관하며 헤세 행렬은 대칭이 되는데, 이를 클레로–슈바르츠 정리(Clairaut–Schwarz theorem)라 부릅니다 :cite:`Rudin.1976`. 이 대칭성은 결정적입니다. 스펙트럼 정리(:numref:`sec_mdl-eigendecompositions`)를 통해 실수 고윳값과 직교 고유벡터를 보장함으로써 이계 도함수 판정법을 가능케 하기 때문입니다.
+헤세 행렬의 $n^2$ 개 원소는 서로 독립이 아닙니다. $f$ 가 두 번 연속 미분 가능할 때마다 미분 순서는 무관하며 헤세 행렬은 대칭이 되는데, 이를 클레로–슈바르츠 정리라 부릅니다 :cite:`Rudin.1976`. 이 대칭성은 결정적입니다. 스펙트럼 정리(:numref:`sec_mdl-eigendecompositions`)를 통해 실수 고윳값과 직교 고유벡터를 보장함으로써 이계 도함수 판정법을 가능케 하기 때문입니다.
 
 <!--en:103ee04b-->
-**명제 (헤세 행렬의 대칭성; 클레로–슈바르츠).** *$\mathbf{x}$ 근방에서 $f$ 의 일계 편도함수들과 혼합 편도함수 $\frac{\partial^2 f}{\partial x_i \partial x_j}$, $\frac{\partial^2 f}{\partial x_j \partial x_i}$ 가 존재하고 혼합 편도함수들이 $\mathbf{x}$ 에서 연속이라 가정하자. 그러면 다음이 성립한다.*
+**명제 (헤세 행렬의 대칭성; 클레로–슈바르츠).** *$\mathbf{x}$ 근방에서 $f$ 의 일계 편도함수들과 혼합 편도함수 $\frac{\partial^2 f}{\partial x_i \partial x_j}$, $\frac{\partial^2 f}{\partial x_j \partial x_i}$ 가 존재하고 혼합 편도함수들이 $\mathbf{x}$ 에서 연속이라 가정합시다. 그러면 다음이 성립합니다.*
 
 <!--en:ee15da65-->
 *모든 $i, j$ 에 대해 이 식이 성립하면 헤세 행렬은 대칭이다: $\mathbf{H}_f = \mathbf{H}_f^\top$.*
@@ -212,7 +212,7 @@ log-sum-exp에 대해 $(x_1, x_2) = (x, y)$ 로 쓰고 소프트맥스 원소 $p
 이 항등식은 $\mathbf{x}_0$ 대신 선분 위의 미지의 중간점 $\boldsymbol{\xi}$ 에서 헤세 행렬을 평가하는 대가로 정확히 성립합니다. 이계 편도함수들이 연속이므로 $\mathbf{H}_f(\boldsymbol{\xi})$ 를 $\mathbf{H}_f(\mathbf{x}_0)$ 로 바꾸어도 이차항의 변화는 기껏해야 $\tfrac12\|\mathbf{H}_f(\boldsymbol{\xi}) - \mathbf{H}_f(\mathbf{x}_0)\|\,\|\boldsymbol{\delta}\|^2 = o(\|\boldsymbol{\delta}\|^2)$ 이하입니다. 이로써 *이차 테일러 근사*(second-order Taylor approximation)가 도출됩니다.
 
 <!--en:e7499c49-->
-이 이차 모델은 스텝 크기의 제곱보다 빠르게 사라지는 오차만큼만 $f$ 를 빗나가며, 그러한 성질을 가진 유일한 이차식입니다. $f$ 가 세 번 연속 미분 가능할 때마다 오차는 스텝의 삼차항이 됩니다.
+이 이차 모델은 스텝 크기의 제곱보다 빠르게 사라지는 오차만큼만 $f$ 를 빗나가며, 그러한 성질을 가진 유일한 이차식입니다. $f$ 가 3계 연속 도함수를 가질 때마다 오차는 스텝의 삼차항이 됩니다.
 
 <!--en:90c65b03-->
 임의의 단일 방향 $\mathbf{v}$ 를 따라 스텝 $t\mathbf{v}$ 를 취하면 이차항 $\tfrac{t^2}{2}\mathbf{v}^\top\mathbf{H}\mathbf{v}$ 가 만들어집니다. 수 $\mathbf{v}^\top\mathbf{H}\mathbf{v} = \tfrac{d^2}{dt^2}f(\mathbf{x}_0 + t\mathbf{v})\big|_{t=0}$ 는 *이계 방향 도함수*(second directional derivative)로, $\mathbf{v}$ 방향 $f$ 단면의 곡률을 측정합니다.
@@ -248,19 +248,19 @@ $\mathbf{H}$ 의 고윳값들은 이러한 부호를 깔끔하게 정리해 줍�
 이 공식에서 국소 기하학을 한눈에 읽을 수 있습니다. 모든 $\lambda_i > 0$ 이면 모든 방향에서 곡률이 엄격히 양수이며 최소 $\lambda_{\min}\|\mathbf{v}\|^2$ 이상입니다. 고윳값 부호가 섞여 있으면 곡면은 어떤 고유벡터 방향으로는 위로 휘고 다른 고유벡터 방향으로는 아래로 휩니다.
 
 <!--en:d90e5c7f-->
-**명제 (이차 최적성 조건).** *임계점 $\mathbf{x}_0$ 근방에서 $f$ 가 두 번 연속 미분 가능하다고 하고 $\mathbf{H} = \mathbf{H}_f(\mathbf{x}_0)$ 로 적자.*
+**명제 (이차 최적성 조건).** *임계점 $\mathbf{x}_0$ 근방에서 $f$ 가 두 번 연속 미분 가능하다고 하고 $\mathbf{H} = \mathbf{H}_f(\mathbf{x}_0)$ 로 적읍시다.*
 
 <!--en:e2a9cbcb-->
-1. *$\mathbf{x}_0$ 이 극소점이면 $\mathbf{H} \succeq 0$ 이다(모든 고윳값이 $\ge 0$).*
+1. *$\mathbf{x}_0$ 이 극소점이면 $\mathbf{H} \succeq 0$ 입니다(모든 고윳값이 $\ge 0$).*
 
 <!--en:cb1fc083-->
-2. *$\mathbf{H} \succ 0$(모든 고윳값이 $> 0$)이면 $\mathbf{x}_0$ 은 엄격한 극소점이다.*
+2. *$\mathbf{H} \succ 0$(모든 고윳값이 $> 0$)이면 $\mathbf{x}_0$ 은 엄격한 극소점입니다.*
 
 <!--en:6bd2b7a4-->
-3. *$\mathbf{H}$ 가 양과 음 두 부호의 고윳값을 모두 가지면 0인 고윳값의 유무와 관계없이 $\mathbf{x}_0$ 은 극소점도 극대점도 아닌 안장점(saddle point)이다.*
+3. *$\mathbf{H}$ 가 양과 음 두 부호의 고윳값을 모두 가지면 0인 고윳값의 유무와 관계없이 $\mathbf{x}_0$ 은 극소점도 극대점도 아닌 안장점(saddle point)입니다.*
 
 <!--en:c7980fe2-->
-*극대점에 대응하는 진술은 $-f$ 에 명제를 적용하면 바로 얻어진다. $\mathbf{H}$ 가 특이 행렬이면서 준정부호이면 경우 2와 경우 3 중 어느 쪽도 해당하지 않아 이계 도함수 판정법으로는 판정할 수 없다.*
+*극대점에 대응하는 진술은 $-f$ 에 명제를 적용하면 바로 얻어집니다. $\mathbf{H}$ 가 특이 행렬이면서 준정부호이면 경우 2와 경우 3 중 어느 쪽도 해당하지 않아 이계 도함수 판정법으로는 판정할 수 없습니다.*
 
 <!--en:e74fe08c-->
 **증명.** (1) 반대로 어떤 방향 $\mathbf{v}$ 에 대해 $\mathbf{v}^\top\mathbf{H}\mathbf{v} < 0$ 이라 가정해 봅시다. 일변수 단면 $\varphi(t) = f(\mathbf{x}_0 + t\mathbf{v})$ 는 $\varphi'(0) = \nabla f(\mathbf{x}_0)\cdot\mathbf{v} = 0$ 이고 $\varphi''(0) = \mathbf{v}^\top\mathbf{H}\mathbf{v} < 0$ 입니다. 일변수 이계 도함수 판정법에 의해 $\varphi$ 는 $t = 0$ 에서 엄격한 극댓값을 가지므로, $\mathbf{x}_0$ 에 임의로 가까운 곳에서 $f$ 가 $f(\mathbf{x}_0)$ 보다 엄격히 작은 값을 취하게 되어 $\mathbf{x}_0$ 이 극소점이라는 가정에 모순됩니다.
@@ -299,7 +299,7 @@ $n$ 차원에서 극소점이 되려면 헤세 행렬의 $n$ 개 고윳값이 �
 따라서 무작위 고차원 지형에서 전형적인(높은) 함숫값을 갖는 임계점들은 압도적으로 안장점입니다. 함숫값이 낮은 영역에 내려가야만 헤세 행렬이 양의 고윳값 쪽으로 이동하여 극소점들이 지배하기 시작합니다 :cite:`Bray.Dean.2007`. 신경망도 같은 거동을 보입니다. 작은 신경망의 손실 곡면에서 뉴턴법으로 임계점들을 찾아보면 높은 손실의 임계점들은 안장점입니다 :cite:`Dauphin.Pascanu.Gulcehre.ea.2014`. 실용적 관점에서 옵티마이저가 높은 손실에서 정체될 때 나쁜 국소 최솟값에 빠졌을 가능성은 가장 낮습니다. 안장점 근처에서 머뭇거리고 있거나, 더 흔하게는 그레이디언트가 전혀 작지 않은데도 조건수가 나쁜 영역을 힘겹게 건너고 있는 중일 가능성이 큽니다.
 
 <!--en:74573f56-->
-## 제약 있는 최적화와 라그랑주 승수
+## 제약 조건부 최적화와 라그랑주 승수
 
 <!--en:92f59f8e-->
 지금까지 변수들은 어느 방향으로든 자유롭게 움직일 수 있었습니다. 하지만 많은 머신러닝 문제들은 매개변수를 특정 곡면 위로 제한합니다. 단위 길이로 정규화된 가중치, 합이 1이 되도록 제약된 확률, 원점에서 가장 가까운 곡선 위의 점 등이 그 예입니다. 이 모든 문제에서 목표는 제약 조건 $g(\mathbf{x}) = c$ 아래 $f(\mathbf{x})$ 를 최소화하는 것입니다. 이때는 비제약 조건 $\nabla f = \mathbf{0}$ 이 더는 성립하지 않습니다. 최적의 실행 가능 점(feasible point)에서 $\nabla f$ 자체가 0이 될 필요는 없으며, 제약 곡면 위에 머무르는 이동 방향들에 대해서만 일차 감소를 일으키지 않으면 충분하기 때문입니다. 놀랍게도 $\nabla f = \mathbf{0}$ 을 대체하는 조건은 이계 도함수를 전혀 쓰지 않고 등위집합의 기하학으로부터 곧바로 도출됩니다.
@@ -308,7 +308,7 @@ $n$ 차원에서 극소점이 되려면 헤세 행렬의 $n$ 개 고윳값이 �
 $f$ 와 $g$ 가 미분 가능하다고 합시다. 실행 가능 점에서 허용되는 무한소 이동은 제약 곡면 $\{g = c\}$ 에 접하는 방향 $\mathbf{v}$ 들입니다. 제약 조건부 극소점 $\mathbf{x}^\star$ 에서는 어떤 허용 이동도 일차 근사에서 $f$ 를 줄일 수 없으므로 모든 접선 방향 $\mathbf{v}$ 에 대해 $\mathbf{v}\cdot\nabla f(\mathbf{x}^\star) \ge 0$ 이어야 합니다. $-\mathbf{v}$ 역시 접선 방향이므로 등호가 성립해야 합니다. 즉 $\nabla f(\mathbf{x}^\star)$ 는 모든 접선 방향과 직교합니다. 앞선 등위집합 명제에 의해 $\nabla g(\mathbf{x}^\star)$ 역시 모든 접선 방향과 직교하므로 두 그레이디언트는 나란히 정렬될 수밖에 없습니다.
 
 <!--en:af1fec9d-->
-**명제 (라그랑주 조건).** *$\mathbf{x}^\star$ 를 $\{\mathbf{x} : g(\mathbf{x}) = c\}$ 위에서 $f$ 의 극소점이라 하자. $f$ 가 $\mathbf{x}^\star$ 에서 미분 가능하고, $g$ 가 $\mathbf{x}^\star$ 근방에서 연속 미분 가능하며, $\nabla g(\mathbf{x}^\star) \neq \mathbf{0}$ 이라 가정하자. 그러면 라그랑주 승수(Lagrange multiplier)라 불리는 스칼라 $\mu$ 가 존재하여 다음이 성립한다.*
+**명제 (라그랑주 조건).** *$\mathbf{x}^\star$ 를 $\{\mathbf{x} : g(\mathbf{x}) = c\}$ 위에서 $f$ 의 극소점이라 합시다. $f$ 가 $\mathbf{x}^\star$ 에서 미분 가능하고, $g$ 가 $\mathbf{x}^\star$ 근방에서 연속 미분 가능하며, $\nabla g(\mathbf{x}^\star) \neq \mathbf{0}$ 이라 가정합시다. 그러면 라그랑주 승수(Lagrange multiplier)라 불리는 스칼라 $\mu$ 가 존재하여 다음이 성립합니다.*
 
 <!--en:f5ce028e-->
 **증명.** 증명은 제약 집합에 관한 기하학적 사실 하나에 기댑니다. 마지막 두 가정 아래 $\{g = c\}$ 는 $\mathbf{x}^\star$ 근방에서 매끄러운 곡면을 이루며, $\nabla g(\mathbf{x}^\star)\cdot\mathbf{v} = 0$ 을 만족하는 모든 벡터 $\mathbf{v}$ 는 $\{g = c\}$ 안에 놓이고 $\boldsymbol{\gamma}(0) = \mathbf{x}^\star$ 인 어떤 미분 가능한 곡선 $\boldsymbol{\gamma}$ 의 속도 $\boldsymbol{\gamma}'(0)$ 가 됩니다 :cite:`Rudin.1976`. 그러한 곡선을 따라 일변수 함수 $t \mapsto f(\boldsymbol{\gamma}(t))$ 는 $t = 0$ 에서 극솟값을 가지므로 그곳에서의 도함수가 0이어야 합니다. 등위집합 증명에서와 똑같이 그 도함수는 $\mathbf{v}\cdot\nabla f(\mathbf{x}^\star)$ 와 같습니다. 결과적으로 $\nabla f(\mathbf{x}^\star)$ 는 $\nabla g(\mathbf{x}^\star)$ 에 직교하는 벡터 $\mathbf{v}$ 들이 이루는 초평면 전체와 직교합니다. 그 초평면에 직교하는 벡터는 $\nabla g(\mathbf{x}^\star)$ 의 스칼라배뿐이므로 $\nabla f(\mathbf{x}^\star) = \mu\nabla g(\mathbf{x}^\star)$ 가 성립합니다. $\blacksquare$
@@ -341,44 +341,44 @@ $f$ 와 $g$ 가 미분 가능하다고 합시다. 실행 가능 점에서 허용
 ## 연습 문제
 
 <!--en:9541909e-->
-1. **그레이디언트 없는 방향 도함수.** $(x, y) \neq (0, 0)$ 일 때 $f(x, y) = x^2 y / (x^2 + y^2)$ 이고 $f(0, 0) = 0$ 이라 합시다.
+1. **그레이디언트 없는 방향 도함수**. $(x, y) \neq (0, 0)$ 일 때 $f(x, y) = x^2 y / (x^2 + y^2)$ 이고 $f(0, 0) = 0$ 이라 합시다.
     1. $f$ 가 원점에서 연속임을 보이십시오.
     1. 원점에서 $f$ 의 두 편도함수와 모든 단위 벡터 $\mathbf{u} = [\cos\theta, \sin\theta]^\top$ 방향의 방향 도함수를 계산하십시오.
     1. 어떤 벡터 $\mathbf{g}$ 도 이 방향 도함수들을 $\mathbf{u}\cdot\mathbf{g}$ 형태로 나타내지 못하며, 따라서 $f$ 가 원점에서 미분 불가능함을 보이십시오. :numref:`subsec_mdl-gradient` 에 나온 미분 가능성 충분조건의 어느 가정이 깨집니까? 이 함수는 본문의 반례 $2xy/(x^2+y^2)$ 이 보여 주지 못하는 어떤 사실을 보여 줍니까?
    :exlabel:`ex_mdl-multivariable-calculus-no-gradient`
 
 <!--en:472b9572-->
-1. **길쭉한 그릇의 그레이디언트.** $\kappa \ge 1$ 에 대해 $f(x, y) = x^2 + \kappa y^2$ 이라 합시다. 최소화점은 원점이며 $\kappa$ 는 $f$ 가 $x$ 방향보다 $y$ 방향으로 얼마나 더 강하게 휘는지를 나타냅니다.
+1. **길쭉한 그릇의 그레이디언트**. $\kappa \ge 1$ 에 대해 $f(x, y) = x^2 + \kappa y^2$ 이라 합시다. 최소화점은 원점이며 $\kappa$ 는 $f$ 가 $x$ 방향보다 $y$ 방향으로 얼마나 더 강하게 휘는지를 나타냅니다.
     1. $(1, 1)$ 을 지나는 $f$ 의 등위곡선에 접하는 방향을 찾고 $\nabla f(1, 1)$ 과 직교함을 확인한 뒤, $-\nabla f(1, 1)$ 과 $(1, 1)$ 에서 최소화점을 향하는 방향 $-[1, 1]^\top$ 사이의 각도를 계산하십시오. $(x, y) \neq (0, 0)$ 인 점들 가운데 음의 그레이디언트가 정확히 최소화점을 가리키는 점들은 어디입니까?
     1. $(x, y) \neq (0, 0)$ 인 모든 점에 걸쳐 이 각도의 코사인 최솟값과 그때의 점들을 구하십시오(힌트: $\rho = y/x$ 로 두고 $\rho$ 에 대해 최소화하십시오). $\kappa = 10$ 일 때의 값을 계산하십시오. $\kappa$ 가 커질 때 이러한 손실 위의 경사 하강법 스텝에 대해 이 결과가 무엇을 시사합니까?
 
 <!--en:01af43f9-->
-1. **평평한 방향.**
+1. **평평한 방향**.
     1. 원점을 임계점으로 갖고 그곳에서의 헤세 행렬이 $\operatorname{diag}(2, 0)$ 인 $(x, y)$ 의 함수 세 개를 제시하십시오. 하나는 엄격한 극소점을, 하나는 엄격하지 않은 극소점을, 나머지 하나는 극소점이 아닌 임계점을 가져야 합니다.
     1. 함수 $f(x, y) = (x - y^2)(x - 2y^2)$ 역시 원점에서 헤세 행렬 $\operatorname{diag}(2, 0)$ 을 가집니다. 원점을 지나는 모든 직선 위로 제한한 단면 함수가 원점에서 엄격한 극솟값을 가짐을 보이십시오. 평면에서 $f < 0$ 인 영역을 스케치하고, 그럼에도 원점이 $f$ 의 극소점이 아님을 보이십시오. 몇 개의 방향을 따라 손실을 탐색하여 임계점을 판정하는 방식에 대해 이 결과가 무엇을 시사합니까?
-    1. *원숭이 안장*(monkey saddle) $f(x, y) = x^3 - 3xy^2$ 은 원점을 임계점으로 가집니다. 원점에서의 헤세 행렬을 계산하고, $f$ 를 극좌표로 적은 뒤 $f$ 가 감소하는 방향들을 구하십시오. 안장면 $x^2 - y^2$ 과 비교할 때 원점까지의 거리에 따라 $\|\nabla f\|$ 가 어떻게 스케일링됩니까? 두 안장점 근방에서 출발한 경사 하강법에 대해 이 차이가 무엇을 뜻합니까?
+    1. *원숭이 안장* $f(x, y) = x^3 - 3xy^2$ 은 원점을 임계점으로 가집니다. 원점에서의 헤세 행렬을 계산하고, $f$ 를 극좌표로 적은 뒤 $f$ 가 감소하는 방향들을 구하십시오. 안장면 $x^2 - y^2$ 과 비교할 때 원점까지의 거리에 따라 $\|\nabla f\|$ 가 어떻게 스케일링됩니까? 두 안장점 근방에서 출발한 경사 하강법에 대해 이 차이가 무엇을 뜻합니까?
    :exlabel:`ex_mdl-multivariable-calculus-flat`
 
 <!--en:31a5798a-->
-1. [code] **무작위 헤세 행렬.** ● 극소점이 되려면 헤세 행렬의 $n$ 개 고윳값이 모두 음이 아니어야 하고 비퇴화 극소점이 되려면 모두 양수여야 하는데, 본문의 동전 던지기 어림셈은 후자의 확률을 $2^{-n}$ 으로 두었습니다. 독립 표준 정규 원소를 갖는 $n \times n$ 행렬 $\mathbf{G}$ 로 만든 무작위 대칭 행렬 $\mathbf{A} = (\mathbf{G} + \mathbf{G}^\top)/\sqrt{2}$ 위에서 이 어림셈을 시험해 보십시오.
+1. [code] **무작위 헤세 행렬**. ● 극소점이 되려면 헤세 행렬의 $n$ 개 고윳값이 모두 음이 아니어야 하고 비퇴화 극소점이 되려면 모두 양수여야 하는데, 본문의 동전 던지기 어림셈은 후자의 확률을 $2^{-n}$ 으로 두었습니다. 독립 표준 정규 원소를 갖는 $n \times n$ 행렬 $\mathbf{G}$ 로 만든 무작위 대칭 행렬 $\mathbf{A} = (\mathbf{G} + \mathbf{G}^\top)/\sqrt{2}$ 위에서 이 어림셈을 시험해 보십시오.
     1. $n = 2$ 에 대해 $s = (a_{11} + a_{22})/2$, $d = (a_{11} - a_{22})/2$, $a_{12}$ 가 서로 독립인 표준 정규 확률변수이고 $\mathbf{A} \succ 0$ 일 필요충분조건이 $s > \sqrt{d^2 + a_{12}^2}$ 임을 보이십시오. 3차원 표준 정규 분포의 회전 대칭성을 이용해 $P(\mathbf{A} \succ 0)$ 를 정확히 계산하고 $2^{-2}$ 과 비교하십시오.
     1. $n \le 5$ 에 대해서는 $10^6$ 회 추출로, $n = 6$ 에 대해서는 배치 단위로 생성한 $10^7$ 회 추출로 $n = 1, \ldots, 6$ 에 대해 몬테카를로 방식으로 $P(\mathbf{A} \succ 0)$ 를 추정하십시오. $\log 2^{-n}$ 과 함께 $n$ 에 대한 $\log P$ 를 플롯하고 추정치에 $n$ 의 이차식을 적합하십시오. :citet:`Dean.Majumdar.2006` 에서는 큰 $n$ 에 대해 $\log P \approx -\tfrac{\ln 3}{4} n^2$ 임을 증명합니다. 이 계수를 적합된 이차 계수와 비교하십시오. 동전 던지기 어림셈은 최소점 확률을 과대평가합니까, 과소평가합니까? 또한 고윳값의 어떤 성질을 무시하고 있습니까?
-    1. 큰 $n$ 에서 $\mathbf{A}$ 의 최소 고윳값은 $-2\sqrt{n}$ 근처에 놓입니다. $n = 5, 10, 20$ 에 대해 $\mathbf{A} + \beta\mathbf{I}$ 의 절반이 양의 정부호가 되는 이동량 $\beta$ 를 찾고 $2\sqrt{n}$ 과 비교하십시오. :citet:`Bray.Dean.2007` 의 무작위 지형에서 임계점의 헤세 행렬은 임계점의 무작위 함숫값이 낮아질수록 커지는 이동량을 가진 이러한 이동 행렬처럼 거동합니다. 여러분의 결과는 낮은 손실의 임계점에 대해 무엇을 시사합니까?
+    1. 큰 $n$ 에서 $\mathbf{A}$ 의 최소 고윳값은 $-2\sqrt{n}$ 근처에 놓입니다. $n = 5, 10, 20$ 에 대해 $\mathbf{A} + \beta\mathbf{I}$ 의 절반이 양의 정부호가 되는 이동량 $\beta$ 를 찾고 $2\sqrt{n}$ 과 비교하십시오. :citet:`Bray.Dean.2007` 의 무작위 지형에서 임계점의 헤세 행렬은 임계점의 무작위 함숫값이 낮아질수록 커지는 이동량을 가진 이러한 이동 행렬처럼 거동합니다. 이 결과는 낮은 손실의 임계점에 대해 무엇을 시사합니까?
    :exlabel:`ex_mdl-multivariable-calculus-random-hessians`
 
 <!--en:c1f37814-->
-1. [extended] **선형 신경망의 안장점.** ●● 고윳값이 $\lambda_1 > \lambda_2 > \cdots > \lambda_n > 0$ 이고 정규직교 고유벡터가 $\mathbf{q}_1, \ldots, \mathbf{q}_n$ 인 대칭 $n \times n$ 행렬을 $\mathbf{A}$ 라 합시다. 은닉 유닛 하나, 입력 가중치 $\mathbf{v}$, 출력 가중치 $\mathbf{u}$ 를 가진 선형 신경망은 $\mathbf{x}$ 를 $\mathbf{u}\mathbf{v}^\top\mathbf{x}$ 로 사상합니다. 백색화된 입력($\mathbb{E}[\mathbf{x}\mathbf{x}^\top] = \mathbf{I}$)과 타깃 $\mathbf{A}\mathbf{x}$ 로 훈련할 때 기대 제곱 오차의 절반은 다음과 같습니다.
+1. [extended] **선형 신경망의 안장점**. ●● 고윳값이 $\lambda_1 > \lambda_2 > \cdots > \lambda_n > 0$ 이고 정규직교 고유벡터가 $\mathbf{q}_1, \ldots, \mathbf{q}_n$ 인 $n \times n$ 대칭 행렬을 $\mathbf{A}$ 라 합시다. 은닉 유닛 하나, 입력 가중치 $\mathbf{v}$, 출력 가중치 $\mathbf{u}$ 를 가진 선형 신경망은 $\mathbf{x}$ 를 $\mathbf{u}\mathbf{v}^\top\mathbf{x}$ 로 사상합니다. 백색화된 입력($\mathbb{E}[\mathbf{x}\mathbf{x}^\top] = \mathbf{I}$)과 타깃 $\mathbf{A}\mathbf{x}$ 로 훈련할 때 기대 제곱 오차의 절반은 다음과 같습니다.
 
    $$\ell(\mathbf{u}, \mathbf{v}) = \tfrac12 \|\mathbf{A} - \mathbf{u}\mathbf{v}^\top\|_F^2.$$
 
-   :citet:`Baldi.Hornik.1989` 에서는 이러한 선형 신경망의 극솟값이 곧 전역 최솟값임을 보였습니다. 이 문제는 임계점 전체 집합을 유도하고, :citet:`Dauphin.Pascanu.Gulcehre.ea.2014` 에서 비선형 신경망에 대해 측정한 손실과 지수(index) 사이의 관계와 비교합니다. 여기서 임계점의 *지수*는 헤세 행렬의 음의 고윳값 비율입니다.
+   :citet:`Baldi.Hornik.1989` 에서는 이러한 선형 신경망의 극솟값이 곧 전역 최솟값임을 보였습니다. 이 문제는 임계점 전체 집합을 유도하고, :citet:`Dauphin.Pascanu.Gulcehre.ea.2014` 에서 비선형 신경망에 대해 측정한 손실과 지수 사이의 관계와 비교합니다. 여기서 임계점의 *지수*는 헤세 행렬의 음의 고윳값 비율입니다.
     1. $\nabla_{\mathbf{u}} \ell$ 과 $\nabla_{\mathbf{v}} \ell$ 을 계산하십시오. 임계점이 원점과 $\alpha \neq 0$ 인 점들 $\mathbf{u} = \alpha\mathbf{q}_i$, $\mathbf{v} = (\lambda_i / \alpha)\mathbf{q}_i$ 임을 보이고 각 임계점에서 $\ell$ 을 계산하십시오.
     1. 균형 잡힌 점 $\mathbf{u} = \mathbf{v} = \sqrt{\lambda_i}\,\mathbf{q}_i$ 와 원점에서 $2n \times 2n$ 헤세 행렬의 고윳값들을 계산하십시오(고유벡터 기저에서 헤세 행렬은 $\mathbf{u}$ 와 $\mathbf{v}$ 의 각 $\mathbf{q}_j$ 방향 좌표쌍마다 하나씩 $2 \times 2$ 블록들로 쪼개집니다). 각 임계점에서 몇 개의 고윳값이 음수입니까? $\ell$ 의 대칭성으로 영 고윳값을 설명하고 모든 극솟값이 전역 최솟값임을 결론지으십시오.
     1. $n = 4$, $(\lambda_1, \ldots, \lambda_4) = (4, 3, 2, 1)$ 과 무작위 정규직교 고유벡터 기저를 택하십시오. 서로 다른 스케일의 수많은 무작위 출발점으로부터 뉴턴법을 실행하고 도달하는 모든 임계점의 손실과 지수를 기록하십시오. 원점 이외의 모든 임계점에서 헤세 행렬이 특이 행렬이므로 각 뉴턴 스텝은 최소제곱법으로 계산하십시오. :citet:`Dauphin.Pascanu.Gulcehre.ea.2014` 의 Figure 1처럼 지수에 대해 손실을 플롯하십시오. 뉴턴법이 각 종류의 임계점에 얼마나 자주 도달하며, 작은 무작위 초기화에서 출발한 경사 하강법은 어디로 수렴합니까?
     1. 은닉 유닛 두 개를 두어 $\mathbf{U}$ 와 $\mathbf{V}$ 가 $4 \times 2$ 행렬이 되도록 $\mathbf{u}\mathbf{v}^\top$ 을 $\mathbf{U}\mathbf{V}^\top$ 으로 바꾸십시오. 랭크-1 분석으로부터 임계점들의 손실값을 예측하고 뉴턴법으로 확인하십시오. 임계점들에서 헤세 행렬은 몇 개의 영 고윳값을 가지며 어떤 대칭성이 이를 설명합니까? 지수는 손실의 단조 함수입니까?
 
 <!--en:477fa8f6-->
-1. **라그랑주 승수와 레일리 몫.** $\mathbf{A}$ 를 대칭 $n \times n$ 행렬이라 합시다. $g(\mathbf{x}) =
+1. **라그랑주 승수와 레일리 몫**. $\mathbf{A}$ 를 $n \times n$ 대칭 행렬이라 합시다. $g(\mathbf{x}) =
    \|\mathbf{x}\|^2 = 1$ 제약 아래 $f(\mathbf{x}) =
    \mathbf{x}^\top\mathbf{A}\mathbf{x}$ 를 최대화하십시오.
     1. 라그랑주 조건을 적고 그것이 $\mathbf{A}\mathbf{x} = \mu\mathbf{x}$ 가 됨을 보이십시오. 즉 모든 제약 임계점은 단위 고유벡터이고 승수는 그 고윳값입니다.
@@ -409,13 +409,13 @@ $f$ 와 $g$ 가 미분 가능하다고 합시다. 실행 가능 점에서 허용
 [동기]{.kicker}
 
 <!--en:f565375c-->
-- **단면에서 결합 스텝으로:** 경사 하강법은 $N = 10^6$ 개 가중치 전체를 동시에 $\boldsymbol{\epsilon} \in \mathbb{R}^N$ 만큼 갱신한다.
+- **단면에서 결합 스텝으로**: 경사 하강법은 $N = 10^6$ 개 가중치 전체를 동시에 $\boldsymbol{\epsilon} \in \mathbb{R}^N$ 만큼 갱신한다.
 
 <!--en:6b5f5e37-->
-- **일차 기울기를 담는 단일 벡터:** 열벡터 **그레이디언트** $\nabla_{\mathbf{w}}\ell$ 은 $\boldsymbol{\epsilon}\cdot\nabla_{\mathbf{w}}\ell$ 을 통해 모든 작은 결합 이동을 예측하며 최대 경사 상승 방향을 가리킨다.
+- **일차 기울기를 담는 단일 벡터**: 열벡터 **그레이디언트** $\nabla_{\mathbf{w}}\ell$ 은 $\boldsymbol{\epsilon}\cdot\nabla_{\mathbf{w}}\ell$ 을 통해 모든 작은 결합 이동을 예측하며 최대 경사 상승 방향을 가리킨다.
 
 <!--en:720887e0-->
-- **곡면 곡률을 담는 단일 행렬:** 대칭 **헤세 행렬** $\mathbf{H}_\ell$ 은 방향별 휨을 포착하고 극소점과 안장점을 분류한다.
+- **곡면 곡률을 담는 단일 행렬**: 대칭 **헤세 행렬** $\mathbf{H}_\ell$ 은 방향별 휨을 포착하고 극소점과 안장점을 분류한다.
 
 <!--en:242317d8-->
 ::: {.slide title="편도함수와 Log-Sum-Exp 벤치마크"}
@@ -424,13 +424,13 @@ $f$ 와 $g$ 가 미분 가능하다고 합시다. 실행 가능 점에서 허용
 [좌표 단면]{.kicker}
 
 <!--en:57a9f6f1-->
-- **좌표 단면 도함수:** $w_i$ 를 제외한 모든 좌표를 고정하면 편도함수 $\partial\ell/\partial w_i$ 가 정의된다.
+- **좌표 단면 도함수**: $w_i$ 를 제외한 모든 좌표를 고정하면 편도함수 $\partial\ell/\partial w_i$ 가 정의된다.
 
 <!--en:cf40847b-->
-- **Log-Sum-Exp $f(x, y) = \log(e^x + e^y)$:** $\frac{\partial f}{\partial x} = \frac{e^x}{e^x+e^y}$ 와 $\frac{\partial f}{\partial y} = \frac{e^y}{e^x+e^y}$ 는 확률 벡터 $\mathbf{p} = \operatorname{softmax}(x, y)$ 를 이룬다.
+- **Log-Sum-Exp $f(x, y) = \log(e^x + e^y)$**: $\frac{\partial f}{\partial x} = \frac{e^x}{e^x+e^y}$ 와 $\frac{\partial f}{\partial y} = \frac{e^y}{e^x+e^y}$ 는 확률 벡터 $\mathbf{p} = \operatorname{softmax}(x, y)$ 를 이룬다.
 
 <!--en:34153e63-->
-- **$(0, \log 2)$ 에서:** $f = \log 3$ 이고 $\nabla f = (\tfrac{1}{3}, \tfrac{2}{3})^\top$ 이다.
+- **$(0, \log 2)$ 에서**: $f = \log 3$ 이고 $\nabla f = (\tfrac{1}{3}, \tfrac{2}{3})^\top$ 이다.
 
 <!--en:619a6ab1-->
 ::: {.slide title="다변수 미분 가능성과 그레이디언트"}
@@ -439,13 +439,13 @@ $f$ 와 $g$ 가 미분 가능하다고 합시다. 실행 가능 점에서 허용
 [일차 선형 모델]{.kicker}
 
 <!--en:e28c9c4b-->
-- **다변수 미분 가능성:** $\ell(\mathbf{w} + \boldsymbol{\epsilon}) = \ell(\mathbf{w}) + \boldsymbol{\epsilon}\cdot\nabla_{\mathbf{w}}\ell(\mathbf{w}) + o(\|\boldsymbol{\epsilon}\|)$.
+- **다변수 미분 가능성**: $\ell(\mathbf{w} + \boldsymbol{\epsilon}) = \ell(\mathbf{w}) + \boldsymbol{\epsilon}\cdot\nabla_{\mathbf{w}}\ell(\mathbf{w}) + o(\|\boldsymbol{\epsilon}\|)$.
 
 <!--en:980d5a1e-->
-- **편도함수가 선형 변환을 고정하는 이유:** $\boldsymbol{\epsilon} = h\mathbf{e}_i$ 방향으로 탐색하면 $\Lambda(\mathbf{e}_i) = \partial\ell/\partial w_i$ 가 강제되어 $\Lambda(\boldsymbol{\epsilon}) = \sum_i \epsilon_i \frac{\partial\ell}{\partial w_i}$ 가 된다.
+- **편도함수가 선형 변환을 고정하는 이유**: $\boldsymbol{\epsilon} = h\mathbf{e}_i$ 방향으로 탐색하면 $\Lambda(\mathbf{e}_i) = \partial\ell/\partial w_i$ 가 강제되어 $\Lambda(\boldsymbol{\epsilon}) = \sum_i \epsilon_i \frac{\partial\ell}{\partial w_i}$ 가 된다.
 
 <!--en:0f527002-->
-- **$(0, \log 2)$ 에서의 결합 예측:** 스텝 $\boldsymbol{\epsilon} = (0.01, -0.03)$ 은 $\Delta f \approx \tfrac{1}{3}(0.01) + \tfrac{2}{3}(-0.03) = -0.01667$ 을 예측한다.
+- **$(0, \log 2)$ 에서의 결합 예측**: 스텝 $\boldsymbol{\epsilon} = (0.01, -0.03)$ 은 $\Delta f \approx \tfrac{1}{3}(0.01) + \tfrac{2}{3}(-0.03) = -0.01667$ 을 예측한다.
 
 <!--en:2ed3f7f0-->
 ::: {.slide title="편도함수 존재만으로 충분하지 않은 이유"}
@@ -454,16 +454,16 @@ $f$ 와 $g$ 가 미분 가능하다고 합시다. 실행 가능 점에서 허용
 [미분 가능성 함정]{.kicker}
 
 <!--en:31485fc9-->
-- **병리적 능선 $f(x, y) = \frac{2xy}{x^2+y^2}$ ($f(0,0)=0$):** 두 좌표축 위에서는 항등적으로 0이지만($\partial_x f(0,0) = \partial_y f(0,0) = 0$), 대각선 $y = x \neq 0$ 위에서는 항상 $1$ 이다.
+- **병리적 능선 $f(x, y) = \frac{2xy}{x^2+y^2}$ ($f(0,0)=0$)**: 두 좌표축 위에서는 항등적으로 0이지만($\partial_x f(0,0) = \partial_y f(0,0) = 0$), 대각선 $y = x \neq 0$ 위에서는 항상 $1$ 이다.
 
 <!--en:9897e685-->
-- **$C^1$ 충분조건:** $\mathbf{w}$ 근방에서 모든 편도함수가 존재하고 $\mathbf{w}$ 에서 **연속**이면 $\mathbf{w}$ 에서 $\ell$ 의 미분 가능성이 보장된다.
+- **$C^1$ 충분조건**: $\mathbf{w}$ 근방에서 모든 편도함수가 존재하고 $\mathbf{w}$ 에서 **연속**이면 $\mathbf{w}$ 에서 $\ell$ 의 미분 가능성이 보장된다.
 
 <!--en:041912a5-->
 ::: {.slide title="실증 점검: O(‖ε‖²)로 줄어드는 선형 근사 오차"}
 
 <!--en:1b718c47-->
-[수치적 검증]{.kicker}
+[수치 검증]{.kicker}
 
 <!--en:68524fd6-->
 미분 가능성은 선형 근사 오차가 $o(\|\boldsymbol{\epsilon}\|)$ 임만 약속하지만, log-sum-exp 같은 매끄러운 함수에서는 스텝 $\boldsymbol{\epsilon} = (0.01, -0.03)$ 을 10배 줄일 때 오차가 100배 줄어든다.
@@ -478,10 +478,10 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ 에서 선형 모델 오차는 
 [그레이디언트 사영]{.kicker}
 
 <!--en:3328504c-->
-- **방향 도함수 공식:** 임의의 단위 벡터 $\mathbf{u}$($\|\mathbf{u}\|_2 = 1$)에 대해 $D_{\mathbf{u}}\ell(\mathbf{w}) = \lim_{h \to 0}\frac{\ell(\mathbf{w}+h\mathbf{u})-\ell(\mathbf{w})}{h} = \mathbf{u}\cdot\nabla_{\mathbf{w}}\ell(\mathbf{w})$.
+- **방향 도함수 공식**: 임의의 단위 벡터 $\mathbf{u}$($\|\mathbf{u}\|_2 = 1$)에 대해 $D_{\mathbf{u}}\ell(\mathbf{w}) = \lim_{h \to 0}\frac{\ell(\mathbf{w}+h\mathbf{u})-\ell(\mathbf{w})}{h} = \mathbf{u}\cdot\nabla_{\mathbf{w}}\ell(\mathbf{w})$.
 
 <!--en:47c9c10f-->
-- **$\nabla f = (\tfrac{1}{3}, \tfrac{2}{3})^\top$ 인 $(0, \log 2)$ 에서의 세 방향:**
+- **$\nabla f = (\tfrac{1}{3}, \tfrac{2}{3})^\top$ 인 $(0, \log 2)$ 에서의 세 방향**:
   - 이동 방향 $(1, 1)/\sqrt{2}$ 은 $+1/\sqrt{2} \approx +0.707$.
   - 최대 경사 하강 $-(1, 2)/\sqrt{5}$ 은 $-\sqrt{5}/3 \approx -0.745$.
   - 등고선 접선 $(2, -1)/\sqrt{5}$ 은 $0$.
@@ -493,14 +493,14 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ 에서 선형 모델 오차는 
 [일차 최적화]{.kicker}
 
 <!--en:f33723a9-->
-- **방향 기울기의 코시–슈바르츠 상하한:** 임의의 단위 벡터 $\mathbf{v}$($\|\mathbf{v}\|_2 = 1$)에 대해
+- **방향 기울기의 코시–슈바르츠 상하한**: 임의의 단위 벡터 $\mathbf{v}$($\|\mathbf{v}\|_2 = 1$)에 대해
   $$-\|\nabla \ell\|_2 \le \mathbf{v} \cdot \nabla \ell \le \|\nabla \ell\|_2$$
 
 <!--en:c5c10359-->
-- **유일한 최대 경사 방향:** 상한은 $\mathbf{v} = +\nabla \ell / \|\nabla \ell\|_2$(최대 경사 상승)에서, 하한은 $\mathbf{v} = -\nabla \ell / \|\nabla \ell\|_2$(최대 경사 하강)에서 유일하게 달성된다.
+- **유일한 최대 경사 방향**: 상한은 $\mathbf{v} = +\nabla \ell / \|\nabla \ell\|_2$(최대 경사 상승)에서, 하한은 $\mathbf{v} = -\nabla \ell / \|\nabla \ell\|_2$(최대 경사 하강)에서 유일하게 달성된다.
 
 <!--en:650d5635-->
-- **노름 의존성 (SGD 대 Adam):** '가장 가파르다'는 개념은 스텝을 제약하는 노름에 좌우된다. $\ell_\infty$ 상자 제약 $\|\mathbf{v}\|_\infty \le 1$ 아래에서 최대 경사 하강 스텝은 좌표별 $-\operatorname{sign}(\nabla \ell)$ 이며 Adam의 정규화 업데이트와 매우 닮았다.
+- **노름 의존성 (SGD 대 Adam)**: '가장 가파르다'는 개념은 스텝을 제약하는 노름에 좌우된다. $\ell_\infty$ 상자 제약 $\|\mathbf{v}\|_\infty \le 1$ 아래에서 최대 경사 하강 스텝은 좌표별 $-\operatorname{sign}(\nabla \ell)$ 이며 Adam의 정규화 업데이트와 매우 닮았다.
 
 <!--en:180fe76d-->
 ::: {.slide title="등위집합에 직교하는 그레이디언트"}
@@ -509,10 +509,10 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ 에서 선형 모델 오차는 
 [등고선 기하학]{.kicker}
 
 <!--en:a4a0c32b-->
-- **등위집합 곡선을 통한 증명:** $\boldsymbol{\gamma}(0) = \mathbf{x}$, 속도 $\mathbf{v} = \boldsymbol{\gamma}'(0)$ 이고 $\{\ell(\mathbf{x}) = c\}$ 안에 놓인 임의의 곡선 $\boldsymbol{\gamma}(t)$ 에 대해 $\ell(\boldsymbol{\gamma}(t)) = c$ 를 미분하면 $0 = \mathbf{v}\cdot\nabla\ell(\mathbf{x})$ 를 얻는다.
+- **등위집합 곡선을 통한 증명**: $\boldsymbol{\gamma}(0) = \mathbf{x}$, 속도 $\mathbf{v} = \boldsymbol{\gamma}'(0)$ 이고 $\{\ell(\mathbf{x}) = c\}$ 안에 놓인 임의의 곡선 $\boldsymbol{\gamma}(t)$ 에 대해 $\ell(\boldsymbol{\gamma}(t)) = c$ 를 미분하면 $0 = \mathbf{v}\cdot\nabla\ell(\mathbf{x})$ 를 얻는다.
 
 <!--en:5a4c17df-->
-- **$(0, \log 2)$ 에서의 LSE 확인:** 등위곡선 $e^x + e^y = 3$ 의 접선 $\mathbf{v} = (e^y, -e^x) = (2, -1)$ 은 $\nabla f = (\tfrac{1}{3}, \tfrac{2}{3})^\top$ 과 직교한다.
+- **$(0, \log 2)$ 에서의 LSE 확인**: 등위곡선 $e^x + e^y = 3$ 의 접선 $\mathbf{v} = (e^y, -e^x) = (2, -1)$ 은 $\nabla f = (\tfrac{1}{3}, \tfrac{2}{3})^\top$ 과 직교한다.
 
 <!--en:ad11918a-->
 ::: {.slide title="손실 곡면의 접평면"}
@@ -521,14 +521,14 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ 에서 선형 모델 오차는 
 [곡면 선형화]{.kicker}
 
 <!--en:5c66016f-->
-- **선형 근사의 그래프:** 일차 전개에서 $o(\|\mathbf{x} - \mathbf{x}_0\|)$ 나머지항을 버리면 $\mathbf{x}_0$ 에서 곡면 $z = f(\mathbf{x})$ 에 접하는 **접평면**이 정의된다.
+- **선형 근사의 그래프**: 일차 전개에서 $o(\|\mathbf{x} - \mathbf{x}_0\|)$ 나머지항을 버리면 $\mathbf{x}_0$ 에서 곡면 $z = f(\mathbf{x})$ 에 접하는 **접평면**이 정의된다.
   $$z = f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0) \cdot (\mathbf{x} - \mathbf{x}_0)$$
 
 <!--en:7fcb4898-->
-- **3차원 곡면 법선 대 2차원 등고선 법선:** 평면을 $\nabla f(\mathbf{x}_0) \cdot (\mathbf{x} - \mathbf{x}_0) - (z - f(\mathbf{x}_0)) = 0$ 으로 다시 쓰면 $[\nabla f(\mathbf{x}_0), -1]^\top$(또는 $[-\nabla f(\mathbf{x}_0), 1]^\top$)이 $(\mathbf{x}, z)$-공간에서 접평면의 법선임이 드러난다.
+- **3차원 곡면 법선 대 2차원 등고선 법선**: 평면을 $\nabla f(\mathbf{x}_0) \cdot (\mathbf{x} - \mathbf{x}_0) - (z - f(\mathbf{x}_0)) = 0$ 으로 다시 쓰면 $[\nabla f(\mathbf{x}_0), -1]^\top$(또는 $[-\nabla f(\mathbf{x}_0), 1]^\top$)이 $(\mathbf{x}, z)$-공간에서 접평면의 법선임이 드러난다.
 
 <!--en:fa432f02-->
-- **수평 단면:** 그 3차원 법선을 밑평면으로 사영해 $z$-성분을 버리면 등위곡선의 법선인 $\nabla f(\mathbf{x}_0)$ 가 남는다.
+- **수평 단면**: 그 3차원 법선을 밑평면으로 사영해 $z$-성분을 버리면 등위곡선의 법선인 $\nabla f(\mathbf{x}_0)$ 가 남는다.
 
 <!--en:b49993f4-->
 ::: {.slide title="임계점과 전역 존재성 점검"}
@@ -537,13 +537,13 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ 에서 선형 모델 오차는 
 [일차 최적성]{.kicker}
 
 <!--en:753637cc-->
-- **임계점 ($\nabla f(\mathbf{x}_0) = \mathbf{0}$):** $\psi(x, y) = x e^{-x^2 - y^2}$ 에서 $\nabla\psi = \mathbf{0}$ 으로 두면 $y = 0$, $x = \pm 1/\sqrt{2}$($\psi \approx \mp 0.4289$)가 강제된다.
+- **임계점 ($\nabla f(\mathbf{x}_0) = \mathbf{0}$)**: $\psi(x, y) = x e^{-x^2 - y^2}$ 에서 $\nabla\psi = \mathbf{0}$ 으로 두면 $y = 0$, $x = \pm 1/\sqrt{2}$($\psi \approx \mp 0.4289$)가 강제된다.
 
 <!--en:20d50000-->
-- **전역 존재성 점검이 필수인 이유:** $\nabla f = \mathbf{0}$ 만으로는 최솟값의 존재가 증명되지 않는다($0$ 에서의 $x^3$).
+- **전역 존재성 점검이 필수인 이유**: $\nabla f = \mathbf{0}$ 만으로는 최솟값의 존재가 증명되지 않는다($0$ 에서의 $x^3$).
 
 <!--en:b841664c-->
-- **콤팩트 원판 상한:** 반지름 $R = 2$ 바깥에서는 $|\psi| \le 2e^{-4} < 0.04$ 이므로 최대·최소 정리가 $(-1/\sqrt{2}, 0)$ 을 전역 최소점으로 보증한다.
+- **콤팩트 원판 상한**: 반지름 $R = 2$ 바깥에서는 $|\psi| \le 2e^{-4} < 0.04$ 이므로 최대·최소 정리가 $(-1/\sqrt{2}, 0)$ 을 전역 최소점으로 보증한다.
 
 <!--en:dad70a1a-->
 ::: {.slide title="헤세 행렬과 Log-Sum-Exp 곡률"}
@@ -552,13 +552,13 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ 에서 선형 모델 오차는 
 [이계 편도함수]{.kicker}
 
 <!--en:3e5b35a0-->
-- **헤세 행렬 원소:** $[\mathbf{H}_f(\mathbf{x})]_{ij} = \frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{x})$ 는 축 $i$ 를 따라 이동할 때 기울기 $j$ 가 변하는 속도를 측정한다.
+- **헤세 행렬 원소**: $[\mathbf{H}_f(\mathbf{x})]_{ij} = \frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{x})$ 는 축 $i$ 를 따라 이동할 때 기울기 $j$ 가 변하는 속도를 측정한다.
 
 <!--en:135dcc7e-->
-- **Log-Sum-Exp 헤세 행렬:** $p_i = e^{x_i}/\sum_k e^{x_k}$ 를 미분하면 $\mathbf{H}_f(\mathbf{x}) = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$ 을 얻는다.
+- **Log-Sum-Exp 헤세 행렬**: $p_i = e^{x_i}/\sum_k e^{x_k}$ 를 미분하면 $\mathbf{H}_f(\mathbf{x}) = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$ 을 얻는다.
 
 <!--en:b190d2df-->
-- **$(0, \log 2)$ 에서의 스펙트럼:** $(1, 1)^\top$ 방향의 고윳값 $0$(평평한 이동 직선)과 $(1, -1)^\top$ 방향의 고윳값 $\tfrac{4}{9}$.
+- **$(0, \log 2)$ 에서의 스펙트럼**: $(1, 1)^\top$ 방향의 고윳값 $0$(평평한 이동 직선)과 $(1, -1)^\top$ 방향의 고윳값 $\tfrac{4}{9}$.
 
 <!--en:02a899d7-->
 ::: {.slide title="헤세 행렬의 대칭성: 클레로–슈바르츠 정리"}
@@ -567,13 +567,13 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ 에서 선형 모델 오차는 
 [혼합 편도함수]{.kicker}
 
 <!--en:4f61e472-->
-- **클레로–슈바르츠 정리:** 혼합 편도함수 $\partial^2_{ij}f$ 와 $\partial^2_{ji}f$ 가 $\mathbf{x}$ 에서 연속이면 서로 같으므로 $\mathbf{H}_f(\mathbf{x}) = \mathbf{H}_f(\mathbf{x})^\top$ 이다.
+- **클레로–슈바르츠 정리**: 혼합 편도함수 $\partial^2_{ij}f$ 와 $\partial^2_{ji}f$ 가 $\mathbf{x}$ 에서 연속이면 서로 같으므로 $\mathbf{H}_f(\mathbf{x}) = \mathbf{H}_f(\mathbf{x})^\top$ 이다.
 
 <!--en:e775a1aa-->
-- **대칭 이차 차분 증명:** 두 미분 순서 모두 $i \leftrightarrow j$ 대칭인 동일한 네 모서리 차분 비율 $\Delta_h$ 의 극한이다.
+- **대칭 이차 차분 증명**: 두 미분 순서 모두 $i \leftrightarrow j$ 대칭인 동일한 네 모서리 차분 비율 $\Delta_h$ 의 극한이다.
 
 <!--en:57e24984-->
-- **스펙트럼 정리의 결실:** 모든 $C^2$ 헤세 행렬은 실수 고윳값과 정규직교 고유기저를 가진다.
+- **스펙트럼 정리의 결실**: 모든 $C^2$ 헤세 행렬은 실수 고윳값과 정규직교 고유기저를 가진다.
 
 <!--en:eb0abae3-->
 ::: {.slide title="다변수 이차 테일러 전개"}
@@ -582,13 +582,13 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ 에서 선형 모델 오차는 
 [이차 근사]{.kicker}
 
 <!--en:3d4f3430-->
-- **1차원 단면 환원 ($\varphi(t) = f(\mathbf{x}_0 + t\boldsymbol{\delta})$):** $\varphi'(t) = \nabla f\cdot\boldsymbol{\delta}$ 및 $\varphi''(t) = \boldsymbol{\delta}^\top\mathbf{H}_f\boldsymbol{\delta}$.
+- **1차원 단면 환원 ($\varphi(t) = f(\mathbf{x}_0 + t\boldsymbol{\delta})$)**: $\varphi'(t) = \nabla f\cdot\boldsymbol{\delta}$ 및 $\varphi''(t) = \boldsymbol{\delta}^\top\mathbf{H}_f\boldsymbol{\delta}$.
 
 <!--en:82879b0a-->
-- **정확한 라그랑주 형태:** 선분 위의 어떤 $\boldsymbol{\xi}$ 에 대해 $f(\mathbf{x}_0 + \boldsymbol{\delta}) = f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)\cdot\boldsymbol{\delta} + \tfrac{1}{2}\boldsymbol{\delta}^\top\mathbf{H}_f(\boldsymbol{\xi})\boldsymbol{\delta}$.
+- **정확한 라그랑주 형태**: 선분 위의 어떤 $\boldsymbol{\xi}$ 에 대해 $f(\mathbf{x}_0 + \boldsymbol{\delta}) = f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)\cdot\boldsymbol{\delta} + \tfrac{1}{2}\boldsymbol{\delta}^\top\mathbf{H}_f(\boldsymbol{\xi})\boldsymbol{\delta}$.
 
 <!--en:8fe5c80c-->
-- **국소 이차 그릇:** $\mathbf{H}_f(\boldsymbol{\xi})$ 를 $\mathbf{H}_f(\mathbf{x}_0)$ 로 바꾸면 $o(\|\boldsymbol{\delta}\|^2)$ 나머지항이 남는다($C^3$ 함수에서는 $O(\|\boldsymbol{\delta}\|^3)$).
+- **국소 이차 그릇**: $\mathbf{H}_f(\boldsymbol{\xi})$ 를 $\mathbf{H}_f(\mathbf{x}_0)$ 로 바꾸면 $o(\|\boldsymbol{\delta}\|^2)$ 나머지항이 남는다($C^3$ 함수에서는 $O(\|\boldsymbol{\delta}\|^3)$).
 
 <!--en:9b515222-->
 ::: {.slide title="헤세 행렬로 선형 모델의 오차 예측하기"}
@@ -609,11 +609,11 @@ $\|\boldsymbol{\epsilon}\| = 3.2 \times 10^{-2}$ 에서 선형 모델 오차는 
 [3차원 이차 적합]{.kicker}
 
 <!--en:208711af-->
-- **$(-1, 0)$ 에서의 $\psi(x, y) = x e^{-x^2 - y^2}$ 이차 모델:** $\psi(-1, 0) = -e^{-1}$, $\nabla \psi(-1, 0) = (-e^{-1}, 0)^\top$, $\mathbf{H}_\psi(-1, 0) = 2e^{-1}\mathbf{I}$ 로부터 이차 테일러 근사식은 다음과 같다.
+- **$(-1, 0)$ 에서의 $\psi(x, y) = x e^{-x^2 - y^2}$ 이차 모델**: $\psi(-1, 0) = -e^{-1}$, $\nabla \psi(-1, 0) = (-e^{-1}, 0)^\top$, $\mathbf{H}_\psi(-1, 0) = 2e^{-1}\mathbf{I}$ 로부터 이차 테일러 근사식은 다음과 같다.
   $$q(x, y) = e^{-1}\bigl(-1 - (x + 1) + (x + 1)^2 + y^2\bigr)$$
 
 <!--en:e4142b94-->
-- **기하학적 일치:** $(-1, 0)$ 근방에서 곡면 $z = \psi(x, y)$(파란색)와 테일러 포물면 $z = q(x, y)$(주황색)는 함숫값, 그레이디언트, 곡률이 모두 일치한다.
+- **기하학적 일치**: $(-1, 0)$ 근방에서 곡면 $z = \psi(x, y)$(파란색)와 테일러 포물면 $z = q(x, y)$(주황색)는 함숫값, 그레이디언트, 곡률이 모두 일치한다.
 
 <!--en:568bfc03-->
 ::: {.slide title="테일러 그릇의 삼차 나머지항 스케일링 검증"}
@@ -637,16 +637,16 @@ $(-1, 0)$ 에서 떨어진 $(-1 + d, d)$ 지점들에서 $\psi(x, y)$ 와 이차
 임계점 $\nabla f(\mathbf{x}_0) = \mathbf{0}$ 에서 대칭 헤세 행렬 $\mathbf{H} = \mathbf{H}_f(\mathbf{x}_0)$ 의 정규직교 고유기저 $\{(\lambda_i, \mathbf{q}_i)\}$ 로 $\mathbf{v}$ 를 전개하면 이차 형식이 대각화된다.
 
 <!--en:b6fb7f74-->
-**명제 ($\nabla f(\mathbf{x}_0) = \mathbf{0}$ 에서의 이차 최적성 조건):**
+**명제 ($\nabla f(\mathbf{x}_0) = \mathbf{0}$ 에서의 이차 최적성 조건)**:
 
 <!--en:f1a17e96-->
-1. **극소점의 필요조건:** $\mathbf{x}_0$ 이 극소점이면 $\mathbf{H} \succeq 0$ 이다(모든 $\lambda_i \ge 0$).
+1. **극소점의 필요조건**: $\mathbf{x}_0$ 이 극소점이면 $\mathbf{H} \succeq 0$ 이다(모든 $\lambda_i \ge 0$).
 
 <!--en:5437e4c3-->
-2. **엄격한 극소점의 충분조건:** $\mathbf{H} \succ 0$(모든 $\lambda_i > 0$)이면 작은 $\boldsymbol{\delta} \ne \mathbf{0}$ 에 대해 $f(\mathbf{x}_0 + \boldsymbol{\delta}) - f(\mathbf{x}_0) \ge \tfrac{1}{4}\lambda_{\min}\|\boldsymbol{\delta}\|^2 > 0$ 이므로 $\mathbf{x}_0$ 은 엄격한 극소점이다($\mathbf{H} \prec 0$ 이면 엄격한 극대점).
+2. **엄격한 극소점의 충분조건**: $\mathbf{H} \succ 0$(모든 $\lambda_i > 0$)이면 작은 $\boldsymbol{\delta} \ne \mathbf{0}$ 에 대해 $f(\mathbf{x}_0 + \boldsymbol{\delta}) - f(\mathbf{x}_0) \ge \tfrac{1}{4}\lambda_{\min}\|\boldsymbol{\delta}\|^2 > 0$ 이므로 $\mathbf{x}_0$ 은 엄격한 극소점이다($\mathbf{H} \prec 0$ 이면 엄격한 극대점).
 
 <!--en:050c2b4f-->
-3. **안장점:** $\mathbf{H}$ 가 엄격한 양의 고윳값과 엄격한 음의 고윳값을 모두 가지면 $f$ 가 양의 고유벡터를 따라 오르고 음의 고유벡터를 따라 내려가므로 $\mathbf{x}_0$ 은 **안장점**이다.
+3. **안장점**: $\mathbf{H}$ 가 엄격한 양의 고윳값과 엄격한 음의 고윳값을 모두 가지면 $f$ 가 양의 고유벡터를 따라 오르고 음의 고유벡터를 따라 내려가므로 $\mathbf{x}_0$ 은 **안장점**이다.
 
 <!--en:e1914550-->
 ::: {.slide title="임계점에서의 네 가지 곡률 영역"}
@@ -655,16 +655,16 @@ $(-1, 0)$ 에서 떨어진 $(-1 + d, d)$ 지점들에서 $\psi(x, y)$ 와 이차
 [기하학적 분류]{.kicker}
 
 <!--en:bf2979a1-->
-- **(a) $\mathbf{H} \succ 0$ (극소점):** 모든 고윳값이 양수($(-1/\sqrt{2}, 0)$ 에서의 $\psi$); 등고선은 타원이며 $-\mathbf{H}\mathbf{v}$ 가 안쪽을 향한다.
+- **(a) $\mathbf{H} \succ 0$ (극소점)**: 모든 고윳값이 양수($(-1/\sqrt{2}, 0)$ 에서의 $\psi$); 등고선은 타원이며 $-\mathbf{H}\mathbf{v}$ 가 안쪽을 향한다.
 
 <!--en:9688b44b-->
-- **(b) $\mathbf{H} \prec 0$ (극대점):** 모든 고윳값이 음수($(+1/\sqrt{2}, 0)$ 에서의 $\psi$); 곡면이 모든 방향에서 아래로 휜다.
+- **(b) $\mathbf{H} \prec 0$ (극대점)**: 모든 고윳값이 음수($(+1/\sqrt{2}, 0)$ 에서의 $\psi$); 곡면이 모든 방향에서 아래로 휜다.
 
 <!--en:cc85f50d-->
-- **(c) 부정부호 $\mathbf{H}$ (안장점):** 부호가 섞임($\mathbf{0}$ 에서의 $x^4 + y^4 - 4xy$, $\lambda = \pm 4$); 쌍곡선 등고선이 한 축을 따라 안으로, 다른 축을 따라 밖으로 흐른다.
+- **(c) 부정부호 $\mathbf{H}$ (안장점)**: 부호가 섞임($\mathbf{0}$ 에서의 $x^4 + y^4 - 4xy$, $\lambda = \pm 4$); 쌍곡선 등고선이 한 축을 따라 안으로, 다른 축을 따라 밖으로 흐른다.
 
 <!--en:92161b68-->
-- **(d) 특이 준정부호 $\mathbf{H}$ (판정 불가):** 영 고윳값이 고차항에 제어권을 넘긴다($x^2 + y^4$ 은 최소점, $x^2 - y^4$ 은 안장점이지만 둘 다 $\mathbf{H}(\mathbf{0}) = \operatorname{diag}(2, 0)$).
+- **(d) 특이 준정부호 $\mathbf{H}$ (판정 불가)**: 영 고윳값이 고차항에 제어권을 넘긴다($x^2 + y^4$ 은 최소점, $x^2 - y^4$ 은 안장점이지만 둘 다 $\mathbf{H}(\mathbf{0}) = \operatorname{diag}(2, 0)$).
 
 <!--en:2ab5fd70-->
 ::: {.slide title="수치적 분류와 평평한 방향의 함정"}
@@ -676,7 +676,7 @@ $(-1, 0)$ 에서 떨어진 $(-1 + d, d)$ 지점들에서 $\psi(x, y)$ 와 이차
 중심 이차 차분으로 $2 \times 2$ 헤세 행렬을 계산해 고윳값으로 임계점을 분류할 때는 평평한 사차 방향의 유한 차분 절단 오차를 실제 곡률로 착각하지 않도록 양의 영 허용 오차 `tol`을 두어야 한다.
 
 <!--en:27a54583-->
-$(0, 0)$ 의 골짜기 $x^2 + y^4$ 에서 실제 이계 편도함수 $\partial_{yy} f(0, 0)$ 은 $0$ 이지만, 스텝 $h = 10^{-4}$ 인 유한 차분은 $2h^2 = 2 \times 10^{-8} > 0$ 을 반환한다. `tol=1e-6`을 설정하면 이차 판정법이 정당하게 **판정 불가**(inconclusive)로 분류한다.
+$(0, 0)$ 의 골짜기 $x^2 + y^4$ 에서 실제 이계 편도함수 $\partial_{yy} f(0, 0)$ 은 $0$ 이지만, 스텝 $h = 10^{-4}$ 인 유한 차분은 $2h^2 = 2 \times 10^{-8} > 0$ 을 반환한다. `tol=1e-6`을 설정하면 이차 판정법이 정당하게 **판정 불가**로 분류한다.
 
 <!--en:22b609ce-->
 ::: {.slide title="고차원 지형에서 안장점이 지배적인 이유"}
@@ -685,26 +685,26 @@ $(0, 0)$ 의 골짜기 $x^2 + y^4$ 에서 실제 이계 편도함수 $\partial_{
 [무작위 행렬 이론]{.kicker}
 
 <!--en:4684577f-->
-- **무작위 헤세 행렬의 고윳값 반발:** $n$ 차원에서 극소점은 $n$ 개 고윳값이 모두 양수여야 한다. GOE 무작위 대칭 행렬에서는 $P(\mathbf{H} \succ 0) \sim \exp(-\frac{\ln 3}{4}n^2) \ll 2^{-n}$ 이다.
+- **무작위 헤세 행렬의 고윳값 반발**: $n$ 차원에서 극소점은 $n$ 개 고윳값이 모두 양수여야 한다. GOE 무작위 대칭 행렬에서는 $P(\mathbf{H} \succ 0) \sim \exp(-\frac{\ln 3}{4}n^2) \ll 2^{-n}$ 이다.
 
 <!--en:2c53a462-->
-- **손실 대 지수 (Dauphin et al., 2014):** 높은 손실의 임계점은 압도적으로 안장점(음의 $\lambda_i$ 비율이 높음)인 반면, 극소점은 전역 최소 손실 바닥 부근에 집중된다.
+- **손실 대 지수 (Dauphin et al., 2014)**: 높은 손실의 임계점은 압도적으로 안장점(음의 $\lambda_i$ 비율이 높음)인 반면, 극소점은 전역 최소 손실 바닥 부근에 집중된다.
 
 <!--en:4cd049ec-->
-::: {.slide title="제약 있는 최적화와 라그랑주 승수"}
+::: {.slide title="제약 조건부 최적화와 라그랑주 승수"}
 
 <!--en:ef374ef9-->
 [제약 곡면]{.kicker}
 
 <!--en:3dc97455-->
-- **$\mathbf{x}$ 를 $\{g(\mathbf{x}) = c\}$ 로 제한하기:** 제약 조건부 국소 최적점 $\mathbf{x}^\star$ 에서 제약 곡면에 접하는 임의의 이동 $\mathbf{v}$ 는 $f$ 에 일차 변화를 일으키지 않아야 하므로 $\mathbf{v} \cdot \nabla f(\mathbf{x}^\star) = 0$ 이다.
+- **$\mathbf{x}$ 를 $\{g(\mathbf{x}) = c\}$ 로 제한하기**: 제약 조건부 국소 최적점 $\mathbf{x}^\star$ 에서 제약 곡면에 접하는 임의의 이동 $\mathbf{v}$ 는 $f$ 에 일차 변화를 일으키지 않아야 하므로 $\mathbf{v} \cdot \nabla f(\mathbf{x}^\star) = 0$ 이다.
 
 <!--en:289f71f3-->
-- **접점에서 나란해지는 그레이디언트:** $\nabla g(\mathbf{x}^\star) \ne \mathbf{0}$ 이 제약 곡면에 수직이므로 $\nabla g(\mathbf{x}^\star)$ 에 직교하는 모든 벡터는 $\nabla f(\mathbf{x}^\star)$ 에도 직교하여 **라그랑주 조건**이 강제된다.
+- **접점에서 나란해지는 그레이디언트**: $\nabla g(\mathbf{x}^\star) \ne \mathbf{0}$ 이 제약 곡면에 수직이므로 $\nabla g(\mathbf{x}^\star)$ 에 직교하는 모든 벡터는 $\nabla f(\mathbf{x}^\star)$ 에도 직교하여 **라그랑주 조건**이 강제된다.
   $$\nabla f(\mathbf{x}^\star) = \mu\,\nabla g(\mathbf{x}^\star)$$
 
 <!--en:319f81f9-->
-- **풀이 예제 ($xy = 1$ 위의 $\min x^2 + y^2$):** $(2x, 2y) = \mu(y, x)$ 와 $xy = 1$ 을 연립하면 $\mu = 2$ 와 제곱 거리 $2$ 인 최근접점 $\pm(1, 1)$ 을 얻는다.
+- **풀이 예제 ($xy = 1$ 위의 $\min x^2 + y^2$)**: $(2x, 2y) = \mu(y, x)$ 와 $xy = 1$ 을 연립하면 $\mu = 2$ 와 제곱 거리 $2$ 인 최근접점 $\pm(1, 1)$ 을 얻는다.
 
 <!--en:ba3d41c5-->
 ::: {.slide title="개념 점검: 다변수 미적분학"}
@@ -716,16 +716,16 @@ $(0, 0)$ 의 골짜기 $x^2 + y^4$ 에서 실제 이계 편도함수 $\partial_{
 방향 도함수, 헤세 행렬 고윳값, 라그랑주 승수에 대한 이해를 점검해 보라.
 
 <!--en:f9c4ee5f-->
-1. **방향 도함수와 등위집합:** $(0, \log 2)$ 에서 log-sum-exp는 $\nabla f = (\tfrac{1}{3}, \tfrac{2}{3})^\top$ 을 가진다. 모든 단위 벡터 $\mathbf{u}$ 에 걸쳐 가능한 최대 방향 도함수 $D_{\mathbf{u}}f$ 와 그때의 단위 벡터 $\mathbf{u}$ 는 무엇인가?
+1. **방향 도함수와 등위집합**: $(0, \log 2)$ 에서 log-sum-exp는 $\nabla f = (\tfrac{1}{3}, \tfrac{2}{3})^\top$ 을 가진다. 모든 단위 벡터 $\mathbf{u}$ 에 걸쳐 가능한 최대 방향 도함수 $D_{\mathbf{u}}f$ 와 그때의 단위 벡터 $\mathbf{u}$ 는 무엇인가?
 
 <!--en:44261c89-->
-2. **헤세 행렬 분류:** $\nabla f(\mathbf{x}_0) = \mathbf{0}$ 이고 $\mathbf{H}_f(\mathbf{x}_0) = \begin{bmatrix} 1 & 3 \\ 3 & 1 \end{bmatrix}$ 라 하자. $\mathbf{x}_0$ 은 극소점, 극대점, 안장점 중 무엇인가?
+2. **헤세 행렬 분류**: $\nabla f(\mathbf{x}_0) = \mathbf{0}$ 이고 $\mathbf{H}_f(\mathbf{x}_0) = \begin{bmatrix} 1 & 3 \\ 3 & 1 \end{bmatrix}$ 라 하자. $\mathbf{x}_0$ 은 극소점, 극대점, 안장점 중 무엇인가?
 
 <!--en:37c65462-->
-3. **최대 엔트로피의 라그랑주 승수:** $g(\mathbf{p}) = \sum_i p_i = 1$ 제약 아래 $\mathbf{z} \cdot \mathbf{p} - \sum_i p_i \log p_i$ 를 최대화하면 $z_i - \log p_i - 1 = \mu$ 를 얻는다. 어떤 확률 분포 $\mathbf{p}^\star$ 가 이 해가 되는가?
+3. **최대 엔트로피의 라그랑주 승수**: $g(\mathbf{p}) = \sum_i p_i = 1$ 제약 아래 $\mathbf{z} \cdot \mathbf{p} - \sum_i p_i \log p_i$ 를 최대화하면 $z_i - \log p_i - 1 = \mu$ 를 얻는다. 어떤 확률 분포 $\mathbf{p}^\star$ 가 이 해가 되는가?
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:d4e69fb7-->
 1. 코시–슈바르츠 부등식에 의해 최대 방향 도함수는 $\|\nabla f\|_2 = \sqrt{(1/3)^2 + (2/3)^2} = \sqrt{5}/3 \approx 0.745$ 이며 $\mathbf{u} = \nabla f / \|\nabla f\|_2 = \frac{1}{\sqrt{5}}(1, 2)^\top$ 방향에서 달성된다.

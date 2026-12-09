@@ -24,3 +24,9 @@ bb639f5f: Korean SOV word order reorders inline tokens.
 3d8e85c3: Korean SOV word order reorders inline tokens.
 159f438f: Korean SOV word order reorders inline tokens.
 5c3129a8: Korean SOV word order reorders inline tokens.
+- `ff98899d`: §2.3.A.2: attach Korean particle directly to inline code span
+- `6639dbaf`: §2.3.A.2: attach Korean particle directly to inline code span
+- `63bf0de5`: §2.3.A.2: attach Korean particle directly to inline code span
+- `407a21a4`: §2.3.A.2: attach Korean particle directly to inline code span
+- `aa3f1bc5`: §2.3.A.2: attach Korean particle directly to inline code span
+- `e8a032cd`: §2.3.A.2: attach Korean particle directly to inline code span

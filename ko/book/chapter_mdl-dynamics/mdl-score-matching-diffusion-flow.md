@@ -5,7 +5,7 @@
 가우스 잡음을 데이터로 바꾸는 방법은 이미 알고 있습니다. 역시간 SDE나 확률 흐름 ODE를 적분하면 됩니다. 다만 두 방법 모두 그 대가로 한 가지를 요구합니다. 방문하는 모든 점에서 잡음이 섞인 데이터의 스코어 $\nabla\log p_t$ 를 알려 달라는 것입니다. 앞 절의 2모드 혼합 분포에서는 공식이 이를 공급해 주었지만 실제 이미지에는 표본만 있을 뿐 공식이 없습니다. 이 절에서는 이미지 훈련 세트를 대신해 그 혼합 분포에서 뽑은 4,096개의 추출을 표본으로 삼습니다. 단 한 점에서도 직접 값을 평가할 수 없는 벡터장을 학습해야 합니다.
 
 <!--en:fe14b46a-->
-최대가능도로 밀도를 적합한 뒤 미분하는 방법은 도움이 되지 않습니다. 신경망 출력의 지수 함수로 정의한 유연한 밀도에는 공간 전체에 대한 적분인 정규화 상수가 필요하기 때문입니다. 2005년 아포 휘베리넨(Aapo Hyvärinen)은 스코어에는 정규화 상수가 필요 없으며 부분적분 한 번이면 목적 함수에서 미지의 데이터 스코어가 사라진다는 사실을 발견했습니다 :cite:`Hyvarinen.2005`. 파스칼 뱅상(Pascal Vincent)은 그보다 더 단순한 사실을 간파했습니다 :cite:`Vincent.2011`. 잡음이 섞인 데이터의 스코어는 잡음 섞인 한 점을 만들어 냈을 법한 깨끗한 점들에 대해 다시 깨끗한 점을 가리키는 방향을 평균 낸 값입니다. 그 방향은 모든 훈련 쌍마다 정확히 알려져 있으므로 통상적인 최소제곱법만으로 표본에서 스코어를 바로 학습할 수 있습니다.
+최대가능도로 밀도를 적합한 뒤 미분하는 방법은 도움이 되지 않습니다. 신경망 출력의 지수 함수로 정의한 유연한 밀도에는 공간 전체에 대한 적분인 정규화 상수가 필요하기 때문입니다. 2005년 Aapo Hyvärinen은 스코어에는 정규화 상수가 필요 없으며 부분적분 한 번이면 목적 함수에서 미지의 데이터 스코어가 사라진다는 사실을 발견했습니다 :cite:`Hyvarinen.2005`. Pascal Vincent은 그보다 더 단순한 사실을 간파했습니다 :cite:`Vincent.2011`. 잡음이 섞인 데이터의 스코어는 잡음 섞인 한 점을 만들어 냈을 법한 깨끗한 점들에 대해 다시 깨끗한 점을 가리키는 방향을 평균 낸 값입니다. 그 방향은 모든 훈련 쌍마다 정확히 알려져 있으므로 통상적인 최소제곱법만으로 표본에서 스코어를 바로 학습할 수 있습니다.
 
 <!--en:70b63969-->
 확산 모델이 바로 이 방식으로 훈련됩니다. "방금 더한 잡음을 예측하라"는 표준 손실은 특정 가중치를 준 바로 이 회귀 문제입니다. 가장 널리 쓰이는 두 샘플러인 DDPM과 DDIM 역시 새로운 방정식을 들여오지 않으며 이미 살펴본 방정식들을 각각 이산화한 것에 불과합니다. 혼합 분포 실험에 앞서 1차원 가우스 분포로 각 주장을 손으로 직접 확인할 수 있는 숫자로 바꾸어 점검하겠습니다.
@@ -32,10 +32,10 @@
 데이터가 질량을 갖는 모든 곳에서 모델 벡터장이 데이터 스코어와 일치할 때 그리고 그때만 0이 됩니다. $\mathbf{s}_{\boldsymbol{\theta}}$ 가 어떤 밀도 $q$ 의 스코어일 때는 :numref:`sec_mdl-fisher-divergence` 의 피셔 발산(거기서 그러한 발산이 볼 수 있는 것과 볼 수 없는 것도 함께 다루었습니다)이 됩니다. 여기서는 출력이 $d$ 개인 신경망이 굳이 어떤 함수의 그레이디언트일 필요가 없으므로 $\mathbf{s}_{\boldsymbol{\theta}}$ 로 임의의 벡터장을 허용합니다. 목적 함수에서 정규화 상수는 사라졌지만 여전히 알 수 없는 유일한 벡터장 $\nabla \log p$ 가 들어 있습니다. Hyvärinen의 부분적분이 이를 제거합니다.
 
 <!--en:8cf629a0-->
-**명제 (Hyvärinen 항등식).** *$p$ 가 매끄러운 양수 밀도이고 $\mathbf{s}_{\boldsymbol{\theta}}$ 가 매끄러운 벡터장이며 $\|\mathbf{x}\| \to \infty$ 일 때 $p(\mathbf{x})\, \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) \to \mathbf{0}$ 이고 아래의 모든 기댓값이 유한하다고 하자. 그러면*
+**명제 (Hyvärinen 항등식).** *$p$ 가 매끄러운 양수 밀도이고 $\mathbf{s}_{\boldsymbol{\theta}}$ 가 매끄러운 벡터장이며 $\|\mathbf{x}\| \to \infty$ 일 때 $p(\mathbf{x})\, \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) \to \mathbf{0}$ 이고 아래의 모든 기댓값이 유한하다고 합시다. 그러면*
 
 <!--en:65751b4b-->
-*이며, 여기서 $\nabla \cdot \mathbf{s}_{\boldsymbol{\theta}} = \sum_i \partial s_i / \partial x_i$ 는 발산이고 $C = \tfrac12\mathbb{E}_p\|\nabla\log p\|^2$ 은 $\boldsymbol{\theta}$ 에 의존하지 않는다.*
+*이며, 여기서 $\nabla \cdot \mathbf{s}_{\boldsymbol{\theta}} = \sum_i \partial s_i / \partial x_i$ 는 발산이고 $C = \tfrac12\mathbb{E}_p\|\nabla\log p\|^2$ 은 $\boldsymbol{\theta}$ 에 의존하지 않습니다.*
 
 <!--en:cf5f4716-->
 **증명.** :eqref:`eq_mdl-esm-objective` 의 제곱을 전개합시다. 항 $\tfrac12 \mathbb{E}\|\nabla \log p\|^2$ 은 상수 $C$ 이고 항 $\tfrac12 \mathbb{E}\|\mathbf{s}_{\boldsymbol{\theta}}\|^2$ 은 :eqref:`eq_mdl-hyvarinen` 에 그대로 남으므로 교차항만 변환하면 됩니다. 1차원에서,
@@ -74,19 +74,19 @@
 이 손실은 신경망이 볼 수 없는 깨끗한 점을 향한 방향을 오직 잡음 섞인 점만 보고 예측하도록 요구합니다. 타깃은 깨끗한 점에 의존하는 반면 얻고자 하는 주변 스코어는 잡음 섞인 점에만 의존합니다. 최소제곱법은 타깃의 조건부 평균을 적합하므로 두 대상을 하나로 이어 줍니다. 다음 보조정리가 그 사실을 진술합니다. 초등적인 정리이지만 이 절과 다음 절 모두 이 보조정리 위에 서 있습니다(다음 절에서는 속도에 이를 적용합니다).
 
 <!--en:fa16efec-->
-**보조정리 (조건부 평균으로의 회귀).** *$(X, Y)$ 가 $\mathbb{E}\|Y\|^2 < \infty$ 인 결합 확률변수이고 $\mathbf{m}(X) = \mathbb{E}[Y \mid X]$ 라 하자. 그러면 $\mathbb{E}\|\mathbf{v}(X)\|^2 < \infty$ 인 모든 가측 함수 $\mathbf{v}$ 에 대해,*
+**보조정리 (조건부 평균으로의 회귀).** *$(X, Y)$ 가 $\mathbb{E}\|Y\|^2 < \infty$ 인 결합 확률변수이고 $\mathbf{m}(X) = \mathbb{E}[Y \mid X]$ 라 합시다. 그러면 $\mathbb{E}\|\mathbf{v}(X)\|^2 < \infty$ 인 모든 가측 함수 $\mathbf{v}$ 에 대해,*
 
 <!--en:ce9cbddd-->
-*둘째 항에는 $\mathbf{v}$ 가 들어 있지 않다. 즉 잡음 섞인 타깃 $Y$ 에 대해 최소제곱 손실을 최소화하는 문제는 가산 상수 차이를 제외하면 조건부 평균 $\mathbf{m}(X)$ 에 대해 최소화하는 문제와 똑같다.*
+*둘째 항에는 $\mathbf{v}$ 가 들어 있지 않습니다. 즉 잡음 섞인 타깃 $Y$ 에 대해 최소제곱 손실을 최소화하는 문제는 가산 상수 차이를 제외하면 조건부 평균 $\mathbf{m}(X)$ 에 대해 최소화하는 문제와 똑같습니다.*
 
 <!--en:5886cf1f-->
 **증명.** $\pm\mathbf{m}(X)$ 를 끼워 넣고 전개합시다. 교차항은 $2\, \mathbb{E}\left[ (\mathbf{v}(X) - \mathbf{m}(X))^\top (\mathbf{m}(X) - Y) \right]$ 입니다. 탑 법칙 $\mathbb{E}[Z] = \mathbb{E}[\mathbb{E}[Z \mid X]]$ (:numref:`sec_mdl-joint-distributions`)에 의해 $X$ 를 고정한 채 $Y$ 에 대해 먼저 평균 낼 수 있으며 $\mathbb{E}[\mathbf{m}(X) - Y \mid X] = \mathbf{0}$ 이므로 교차항이 사라집니다. $\blacksquare$
 
 <!--en:78250d33-->
-**명제 (Vincent 정리).** *잡음 커널 $p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})$ 가 $\tilde{\mathbf{x}}$ 에 대해 미분 가능하고 그레이디언트와 $\mathbf{x}$ 적분의 순서를 바꿀 수 있으며(가우스 커널에서는 둘 다 성립), DSM 타깃과 $\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}})$ 의 이차 모멘트가 유한하다고 하자. 그러면*
+**명제 (Vincent 정리).** *잡음 커널 $p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})$ 가 $\tilde{\mathbf{x}}$ 에 대해 미분 가능하고 그레이디언트와 $\mathbf{x}$ 적분의 순서를 바꿀 수 있으며(가우스 커널에서는 둘 다 성립), DSM 타깃과 $\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}})$ 의 이차 모멘트가 유한하다고 합시다. 그러면*
 
 <!--en:b4fc0540-->
-*이며 $C$ 는 $\boldsymbol{\theta}$ 와 무관하다. 우변은 $p_\sigma$ 에 대한 명시적 목적 함수(:eqref:`eq_mdl-esm-objective` 참조)이므로 잡음 섞인 데이터 위에서 디노이징 스코어 매칭과 명시적 스코어 매칭은 동일한 최소화점과 동일한 그레이디언트를 갖는다.*
+*이며 $C$ 는 $\boldsymbol{\theta}$ 와 무관합니다. 우변은 $p_\sigma$ 에 대한 명시적 목적 함수(:eqref:`eq_mdl-esm-objective` 참조)이므로 잡음 섞인 데이터 위에서 디노이징 스코어 매칭과 명시적 스코어 매칭은 동일한 최소화점과 동일한 그레이디언트를 갖습니다.*
 
 <!--en:14934b7c-->
 **증명.** $X = \tilde{\mathbf{x}}$ 와 $Y = \nabla_{\tilde{\mathbf{x}}} \log p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})$ 에 위 보조정리를 적용합시다. 남은 일은 $Y$ 의 조건부 평균을 규명하는 것뿐이며 바로 그 규명이 정리의 알맹이입니다. *주변 스코어는 조건부 스코어들의 사후 평균이다*. 베이즈 정리로 사후 분포 $p(\mathbf{x} \mid \tilde{\mathbf{x}})$ 를 적고 그레이디언트와 적분의 순서를 바꾸면:
@@ -104,7 +104,7 @@
 최적 회귀 함수의 타깃 평균 제곱 오차는 $0$ 이 아니라 $3.2$ 입니다. 수많은 깨끗한 점이 하나의 잡음 섞인 점을 설명할 수 있고 회귀는 오직 그 평균만 돌려줄 수 있기 때문입니다. 여기서 손실 $3.2$ 는 완벽한 적합이며 손실 0은 불가능합니다. 기울기 $0.80$ 은 수축 계수 $v/(v+\sigma^2)$ 이며 두 관찰 모두 가우스 분포에만 국한된 성질이 아닙니다.
 
 <!--en:5d6882e7-->
-이 기울기는 로빈스(Robbins)가 발표하며 트위디(Tweedie)의 공로로 돌린 *Tweedie 공식*의 한 사례입니다 :cite:`Robbins.1956,Efron.2011`. Vincent 항등식 $\mathbb{E}[(\mathbf{x} - \tilde{\mathbf{x}})/\sigma^2 \mid \tilde{\mathbf{x}}] = \nabla \log p_\sigma(\tilde{\mathbf{x}})$ 을 정리하면 다음을 얻습니다:
+이 기울기는 Robbins가 발표하며 Tweedie의 공로로 돌린 *Tweedie 공식*의 한 사례입니다 :cite:`Robbins.1956,Efron.2011`. Vincent 항등식 $\mathbb{E}[(\mathbf{x} - \tilde{\mathbf{x}})/\sigma^2 \mid \tilde{\mathbf{x}}] = \nabla \log p_\sigma(\tilde{\mathbf{x}})$ 을 정리하면 다음을 얻습니다:
 
 <!--en:38b03cfb-->
 제곱 오차 아래 최적 디노이저는 잡음 섞인 점을 잡음 섞인 데이터의 스코어 방향으로 크기 $\sigma^2$ 만큼 한 걸음 옮겨 놓습니다(:numref:`fig_mdl-dyn-tweedie`). 가우스 예제에서는 방금 측정한 기울기 그대로 $\tilde x - \sigma^2 \tilde x/(v + \sigma^2) = 0.8\,\tilde x$ 가 됩니다.
@@ -128,7 +128,7 @@ Tweedie 공식은 최적 디노이저가 잡음 섞인 점을 어디로 보내�
 **명제 (잡음 섞인 밀도의 곡률).** *임의의 데이터 분포와 임의의 $\sigma > 0$ 에 대해,*
 
 <!--en:586cf582-->
-*따라서 $-\nabla^2 \log p_\sigma$ 의 어떤 고윳값도 $1/\sigma^2$ 을 넘지 못한다.*
+*따라서 $-\nabla^2 \log p_\sigma$ 의 어떤 고윳값도 $1/\sigma^2$ 을 넘지 못합니다.*
 
 <!--en:17714a0d-->
 **증명.** Tweedie 공식(:eqref:`eq_mdl-tweedie` 참조)에 의해 $\nabla \log p_\sigma(\tilde{\mathbf{x}}) = (\mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}] - \tilde{\mathbf{x}})/\sigma^2$ 이므로 사후 평균 $\mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}] = \int \mathbf{x}\, p(\mathbf{x} \mid \tilde{\mathbf{x}})\, d\mathbf{x}$ 만 미분하면 됩니다. 베이즈 정리에 의해 $\nabla_{\tilde{\mathbf{x}}} \log p(\mathbf{x} \mid \tilde{\mathbf{x}}) = \nabla_{\tilde{\mathbf{x}}} \log p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}) - \nabla \log p_\sigma(\tilde{\mathbf{x}}) = (\mathbf{x} - \mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}])/\sigma^2$ 입니다. $\nabla p = p\, \nabla \log p$ 를 써서 적분 기호 아래에서 $\tilde{\mathbf{x}}$ 로 미분하면 사후 평균의 야코비 행렬은 다음과 같습니다:
@@ -164,7 +164,7 @@ $\tilde{\mathbf{x}}$ 의 야코비 행렬 $\mathbf{I}$ 를 빼고 $\sigma^2$ 으
 ## 스코어를 이용한 샘플링
 
 <!--en:8428f227-->
-앞 절의 샘플러들은 순방향 과정의 모든 잡음 수준에서 스코어를 필요로 합니다. 반면 단일 수준의 스코어만 있거나 $p$ 자체의 정확한 스코어만 있을 때도 순방향 과정 없이 표본을 뽑는 방법이 있습니다. 1908년 유체 속 입자를 힘 더하기 무작위 충격으로 기술한 폴 랑주뱅(Paul Langevin)의 이름을 딴 기법입니다.
+앞 절의 샘플러들은 순방향 과정의 모든 잡음 수준에서 스코어를 필요로 합니다. 반면 단일 수준의 스코어만 있거나 $p$ 자체의 정확한 스코어만 있을 때도 순방향 과정 없이 표본을 뽑는 방법이 있습니다. 1908년 유체 속 입자를 힘 더하기 무작위 충격으로 기술한 Paul Langevin의 이름을 딴 기법입니다.
 
 <!--en:9c98222f-->
 ### 랑주뱅 동역학
@@ -179,7 +179,7 @@ $\tilde{\mathbf{x}}$ 의 야코비 행렬 $\mathbf{I}$ 를 빼고 $\sigma^2$ 으
 스코어가 $-x/v$ 인 가우스 분포 $p = \mathcal{N}(0, v)$ 에서는 이미 알고 있는 사실입니다. :eqref:`eq_mdl-langevin` 의 식이 Ornstein–Uhlenbeck 과정 $dX = -\tfrac{X}{2v}\, dt + dW$ 가 되기 때문입니다. OU 과정 $dX = -\theta X\, dt + g\, dW$ 의 정상 분포는 $\mathcal{N}(0, g^2/(2\theta))$ 이고(:numref:`sec_mdl-ornstein-uhlenbeck`), 여기서 $\theta = 1/(2v)$, $g = 1$ 을 넣으면 분산 $v$ 가 나옵니다. 다음 명제가 스코어가 기껏해야 선형으로 성장하는 매끄러운 타깃 분포들로 이를 확장합니다.
 
 <!--en:fb9bc8e8-->
-**명제 (정상성).** *$p$ 가 매끄러운 양수 밀도이고 스코어 $\nabla \log p$ 가 국소 립시츠이며 기껏해야 선형으로 성장하여, :eqref:`eq_mdl-langevin` 의 식이 폭발하지 않는 유일한 해를 갖고 포커–플랑크 방정식도 각 초기 밀도마다 유일한 해를 갖는다고 하자. $\mathbf{X}_0 \sim p$ 이면 모든 $t \ge 0$ 에서 $\mathbf{X}_t \sim p$ 이다.*
+**명제 (정상성).** *$p$ 가 매끄러운 양수 밀도이고 스코어 $\nabla \log p$ 가 국소 립시츠이며 기껏해야 선형으로 성장하여, :eqref:`eq_mdl-langevin` 의 식이 폭발하지 않는 유일한 해를 갖고 포커–플랑크 방정식도 각 초기 밀도마다 유일한 해를 갖는다고 합시다. $\mathbf{X}_0 \sim p$ 이면 모든 $t \ge 0$ 에서 $\mathbf{X}_t \sim p$ 입니다.*
 
 <!--en:ecb486c2-->
 **증명.** 단위 확산을 갖는 SDE $d\mathbf{X} = \mathbf{b}\, dt + d\mathbf{W}$ 에서 $\mathbf{X}_t$ 의 밀도 $q_t$ 는 포커–플랑크 방정식 $\partial_t q = -\nabla \cdot (q\, \mathbf{b}) + \tfrac12 \Delta q$ (:numref:`sec_mdl-fokker-planck`)를 풉니다. $\mathbf{b} = \tfrac12 \nabla \log p$ 와 $q = p$ 를 대입하고 $p\, \nabla \log p = \nabla p$ 를 쓰면:
@@ -296,7 +296,7 @@ DSM에는 깨끗한 점이 주어졌을 때 잡음 섞인 점의 조건부 분�
 이 연쇄는 VP-SDE와 어떻게 이어질까요? $\beta_t = \beta((t-1)\Delta)\, \Delta$ 로 두면 한 스텝이 $\beta_t$ 의 일차항까지 VP-SDE의 오일러–마루야마 스텝 $(1 - \tfrac12 \beta_t)\, \mathbf{x}_{t-1} + \sqrt{\beta_t}\, \boldsymbol{\epsilon}_t$ 와 일치합니다. 실은 그 이상이 성립하며 상수 비율에 대해 :numref:`sec_mdl-euler-maruyama` 에서 이미 보였습니다. 이 스텝은 거의 같은 길이의 구간에 걸친 VP 과정의 *정확한* 전이입니다. 임의의 두 시각 사이 VP 커널은 시각 $0$ 부터 적었던 것과 똑같은 꼴에 두 시각 사이의 $\beta$ 적분만 넣은 형태입니다. $\int \beta(r)\, dr = -\log(1 - \beta_t)$ 가 되는 구간을 잡읍시다. 그 커널의 평균 계수는 $e^{-\frac12 \int \beta} = \sqrt{1 - \beta_t}$ 이고 분산은 $1 - (1 - \beta_t) = \beta_t$ 로, $\mathbf{x}_{t-1}$ 이 주어진 :eqref:`eq_mdl-ddpm-forward` 의 법칙과 정확히 같습니다. 표준 스케줄의 최대 스텝 $\beta_t = 0.02$ 에서도 그러한 구간은 $0.02$ 대신 $\int \beta = 0.0202$ 를 가질 뿐입니다. 따라서 DDPM 연쇄는 이산 시각들에서 관측한 VP 과정이며 $\mathbf{x}_0$ 가 주어진 $\mathbf{x}_t$ 의 법칙은 시각 $0$ 부터의 VP 커널입니다. 이 소절에서 꼭 기억해야 할 결과가 바로 이것이며 DDPM 훈련 손실이 두 줄 만에 그로부터 도출됩니다. 물론 SDE를 거치지 않고 DDPM 자체 표기로 연쇄 위에서 직접 주변 분포를 검증할 수도 있습니다.
 
 <!--en:e18c61b2-->
-**명제 ($\bar{\alpha}$-주변 분포).** *$\bar{\alpha}_t = \prod_{s=1}^{t} (1 - \beta_s)$ 라 하자. 그러면 $\mathbf{x}_0$ 조건부로,*
+**명제 ($\bar{\alpha}$-주변 분포).** *$\bar{\alpha}_t = \prod_{s=1}^{t} (1 - \beta_s)$ 라 합시다. 그러면 $\mathbf{x}_0$ 조건부로,*
 
 <!--en:1d6a08de-->
 **증명.** $t$ 에 대한 수학적 귀납법을 씁니다($t = 0$ 은 $\bar\alpha_0 = 1$ 로 성립). $t - 1$ 에서 :eqref:`eq_mdl-ddpm-marginal` 의 식을 가정하고 :eqref:`eq_mdl-ddpm-forward` 에 대입합시다:
@@ -329,7 +329,7 @@ DSM에는 깨끗한 점이 주어졌을 때 잡음 섞인 점의 조건부 분�
 조상 샘플링은 수준당 한 번씩 표본 하나에 신경망을 $N = 1000$ 번 호출합니다. 똑같은 신경망으로 훨씬 적은 호출만으로 표본을 만들 수는 없을까요? DDIM이 이를 해내며 그 이면에는 ODE 솔버에 관한 사실 하나가 자리 잡고 있습니다. 정확한 스코어 위에서 먼저 증명한 뒤 적합된 스코어 위에서 DDIM을 한 번 실행해 보고, 마지막으로 샘플러를 특정 클래스로 조향할 때 샘플러가 무엇을 따라가는지 묻겠습니다.
 
 <!--en:b633571d-->
-### 디노이징 확산 암묵적 모델(DDIM)
+### 디노이징 확산 암묵적 모델
 
 <!--en:92be2562-->
 확률 흐름 ODE는 결정론적이고 매끄러우므로 거친 수준 격자만으로도 적분할 수 있어야 합니다. 디노이징 확산 암묵적 모델(DDIM) :cite:`Song.Meng.Ermon.2020` 은 훈련된 잡음 예측 신경망을 그대로 재사용하면서 중간 수준들을 건너뛰는 업데이트로 이를 구현합니다. 수준 $t$ 에서 신경망의 잡음 추정치는 주변 분포(:eqref:`eq_mdl-ddpm-marginal` 참조)를 역산해 깨끗한 표본의 추측값을 내놓습니다:
@@ -344,10 +344,10 @@ DSM에는 깨끗한 점이 주어졌을 때 잡음 섞인 점의 조건부 분�
 좌표 변환 하나가 두 질문에 동시에 답해 줍니다. $\sqrt{\bar\alpha_t}$ 로 나누어 봅시다. 재스케일링된 점 $\bar{\mathbf{x}}_t = \mathbf{x}_t/\sqrt{\bar{\alpha}_t}$ 는 스케줄과 함께 출력했던 신호 대비 잡음비 $\bar\sigma_t = \sqrt{(1 - \bar{\alpha}_t)/\bar{\alpha}_t}$ 에 대해 $\mathbf{x}_0 + \bar\sigma_t \boldsymbol{\epsilon}$ 과 같습니다. 이 좌표계에서 VP 과정은 깨끗한 데이터에 스케일 $\bar\sigma$(첫 수준 $0.01$ 에서 마지막 수준 $157$ 까지 성장)의 잡음을 더하는 VE 과정이 되며, 스케줄은 단지 격자가 어떤 $\bar\sigma$ 값들을 방문할지만 정합니다. $\bar{\mathbf{x}}_t$ 와 $\bar\sigma_t$ 위의 윗줄(bar)은 재스케일링된 점과 그 잡음 수준을 뜻하며, DDPM 표기인 $\bar\alpha_t$ 의 윗줄과는 뜻이 다릅니다.
 
 <!--en:897a729c-->
-**명제 (DDIM은 오일러 기법이다).** *좌표계 $(\bar\sigma, \bar{\mathbf{x}})$ 에서 DDIM 업데이트(:eqref:`eq_mdl-ddim-update` 참조)는*
+**명제 (오일러 기법으로서의 DDIM).** *좌표계 $(\bar\sigma, \bar{\mathbf{x}})$ 에서 DDIM 업데이트(:eqref:`eq_mdl-ddim-update` 참조)는*
 
 <!--en:2544ed25-->
-*곧 ODE $d\bar{\mathbf{x}}/d\bar\sigma = \boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ 의 오일러 한 스텝이다. $\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ 가 정확한 잡음 예측 $\hat{\boldsymbol{\epsilon}}(\mathbf{x}_t, t) = \mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{x}_t]$ 이면 이 ODE는 $(\bar\sigma, \bar{\mathbf{x}})$ 좌표계로 적은 VP 과정의 확률 흐름 ODE이다.*
+*곧 ODE $d\bar{\mathbf{x}}/d\bar\sigma = \boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ 의 오일러 한 스텝입니다. $\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ 가 정확한 잡음 예측 $\hat{\boldsymbol{\epsilon}}(\mathbf{x}_t, t) = \mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{x}_t]$ 이면 이 ODE는 $(\bar\sigma, \bar{\mathbf{x}})$ 좌표계로 적은 VP 과정의 확률 흐름 ODE입니다.*
 
 <!--en:907bf4ea-->
 **증명.** (i)단계는 대수 정리이고 알맹이는 새 좌표계에서 확률 흐름 ODE가 이 형태를 띤다는 것을 보이는 (ii)와 (iii)에 있습니다((ii)에서 $t$ 는 SDE의 연속 시각입니다).
@@ -365,13 +365,13 @@ DSM에는 깨끗한 점이 주어졌을 때 잡음 섞인 점의 조건부 분�
 따라서 DDIM은 잡음 수준을 시간으로 삼은 시계 위에서 확률 흐름 ODE를 푸는 1차 솔버입니다. 그 오차는 곧 오일러의 오차로, 정확한 $\hat{\boldsymbol{\epsilon}}$ 이 궤적을 따라 바뀌는 동안 스트라이드 하나가 $\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$ 를 고정해 버리기 때문에 발생합니다. 두 따름정리가 이 오차의 양극단을 보여 줍니다.
 
 <!--en:385f5529-->
-**따름정리 (점질량은 오차 없이 적분된다).** *데이터가 단일 점 $\mathbf{x}_0$ 이면 정확한 $\hat{\boldsymbol{\epsilon}}$ 을 쓴 모든 DDIM 스트라이드는 길이에 상관없이 확률 흐름 궤적 위에 정확히 착지한다.* 여기서는 $\hat{\boldsymbol{\epsilon}} = (\bar{\mathbf{x}} - \mathbf{x}_0)/\bar\sigma$ 이며 $d\bar{\mathbf{x}}/d\bar\sigma = (\bar{\mathbf{x}} - \mathbf{x}_0)/\bar\sigma$ 의 해를 따라 비율 $(\bar{\mathbf{x}} - \mathbf{x}_0)/\bar\sigma$ 가 상수로 유지됩니다. 우변이 상수일 때 오일러 스텝은 정확합니다.
+**따름정리 (점질량의 무오차 적분).** *데이터가 단일 점 $\mathbf{x}_0$ 이면 정확한 $\hat{\boldsymbol{\epsilon}}$ 을 쓴 모든 DDIM 스트라이드는 길이에 상관없이 확률 흐름 궤적 위에 정확히 착지합니다.* 여기서는 $\hat{\boldsymbol{\epsilon}} = (\bar{\mathbf{x}} - \mathbf{x}_0)/\bar\sigma$ 이며 $d\bar{\mathbf{x}}/d\bar\sigma = (\bar{\mathbf{x}} - \mathbf{x}_0)/\bar\sigma$ 의 해를 따라 비율 $(\bar{\mathbf{x}} - \mathbf{x}_0)/\bar\sigma$ 가 상수로 유지됩니다. 우변이 상수일 때 오일러 스텝은 정확합니다.
 
 <!--en:0c5be765-->
-**따름정리 (가우스 데이터는 수축한다).** *데이터 $\mathbf{x}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 에서 정확한 흐름은 항등 사상이지만, 정확한 잡음 예측을 쓴 DDIM 한 스트라이드는 모든 표본에*
+**따름정리 (가우스 데이터의 수축).** *데이터 $\mathbf{x}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 에서 정확한 흐름은 항등 사상이지만, 정확한 잡음 예측을 쓴 DDIM 한 스트라이드는 모든 표본에*
 
 <!--en:e9d3fda4-->
-*을 곱하며 양의 길이를 갖는 모든 스트라이드에서 이 값은 $1$ 보다 작다.* VP 과정은 그러한 데이터를 그대로 둡니다. 모든 수준에서 주변 분포가 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 이고 스코어는 $-\mathbf{x}$ 여서 확률 흐름 드리프트 $-\tfrac12 \beta \mathbf{x} - \tfrac12 \beta (-\mathbf{x})$ 가 0이 되어 정확한 흐름에서는 어떤 표본도 움직이지 않습니다. 반면 Tweedie 공식으로 $\hat{\boldsymbol{\epsilon}}(\mathbf{x}_t, t) = \sqrt{1 - \bar\alpha_t}\, \mathbf{x}_t$ 를 구해 :eqref:`eq_mdl-ddim-update` 에 대입하면 위 배율이 나옵니다($\bar\alpha_t = \cos^2\phi_t$ 로 쓰면 전진한 각도의 코사인이 됩니다). 윗줄 좌표계에서 정확한 해는 $\bar{\mathbf{x}} \propto \sqrt{1 + \bar\sigma^2}$ 이므로 궤적을 따라 $\hat{\boldsymbol{\epsilon}} = \bar\sigma\bar{\mathbf{x}}/(1 + \bar\sigma^2)$ 이 변하는데, 스트라이드 내내 이를 고정해 버리면 위 배율만큼 신호를 과도하게 깎아 내게 됩니다.
+*을 곱하며 양의 길이를 갖는 모든 스트라이드에서 이 값은 $1$ 보다 작습니다.* VP 과정은 그러한 데이터를 그대로 둡니다. 모든 수준에서 주변 분포가 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 이고 스코어는 $-\mathbf{x}$ 여서 확률 흐름 드리프트 $-\tfrac12 \beta \mathbf{x} - \tfrac12 \beta (-\mathbf{x})$ 가 0이 되어 정확한 흐름에서는 어떤 표본도 움직이지 않습니다. 반면 Tweedie 공식으로 $\hat{\boldsymbol{\epsilon}}(\mathbf{x}_t, t) = \sqrt{1 - \bar\alpha_t}\, \mathbf{x}_t$ 를 구해 :eqref:`eq_mdl-ddim-update` 에 대입하면 위 배율이 나옵니다($\bar\alpha_t = \cos^2\phi_t$ 로 쓰면 전진한 각도의 코사인이 됩니다). 윗줄 좌표계에서 정확한 해는 $\bar{\mathbf{x}} \propto \sqrt{1 + \bar\sigma^2}$ 이므로 궤적을 따라 $\hat{\boldsymbol{\epsilon}} = \bar\sigma\bar{\mathbf{x}}/(1 + \bar\sigma^2)$ 이 변하는데, 스트라이드 내내 이를 고정해 버리면 위 배율만큼 신호를 과도하게 깎아 내게 됩니다.
 
 <!--en:b2f47474-->
 따름정리가 한 스트라이드의 배율을 주며 샘플링 실행 전체에 걸쳐 배율들이 곱해집니다. DDPM 스케줄의 등간격 10, 50, 999스트라이드(999스트라이드는 1,000개 수준을 한 계단씩 내려감)에 대해 이 곱을 계산해 봅시다. 가우스가 아닌 데이터에서는 이 오차가 얼마나 살아남을까요? 확인하기 위해 깨끗한 값 $m = 0.970$, $v_0 = 0.243^2$ 에 대해 수준 $t$ 의 잡음 법칙이 모드 $\pm\sqrt{\bar\alpha_t}\, m$ 과 성분 분산 $\bar\alpha_t v_0 + 1 - \bar\alpha_t$ 를 갖는 표준화 혼합 분포 위에서 정확한 잡음 예측 $\hat{\epsilon} = -\sqrt{1 - \bar\alpha_t}\, \nabla \log p_t$ 로 DDIM을 실행합니다. 같은 초기 추출에서 출발한 10 및 50스트라이드를 두 가지 방식(쌍지어진 끝점 간 평균 거리와 경험적 분포 함수 간 최대 간극인 콜모고로프–스미르노프(KS) 통계량)으로 999스트라이드와 비교합니다.
@@ -508,7 +508,7 @@ $\gamma = 1$ 에서 연쇄는 클래스를 정확히 재현합니다. 비조건�
 
 <!--en:eef13283-->
 1. [extended] **학습된 잡음 예측 신경망.** ●● `fit_eps`를 정의한 셀은 고정 특징 17개로 $50$ 개 수준 각각에서 따로 잡음 예측을 학습했지만 실제 확산 모델은 모든 수준에 단일 신경망을 씁니다. DDPM 스케줄 `beta`, `alpha_bar` 아래 똑같은 데이터(비대칭 표준화 혼합 추출 `draw(size)`)에 대해 단일 신경망을 구축하십시오.
-    1. 선택한 프레임워크 탭에서 입력이 $(x_t, t/1000)$ 이고 $64$ 개 tanh 유닛 은닉층 두 개를 가진 잡음 예측 신경망 $\epsilon_{\boldsymbol{\theta}}(x_t, t)$ 를 1,000개 수준 균등 추출 $t$ 의 단순 손실 위에서 매 스텝 새로 뽑은 크기 $256$ 배치와 학습률 $3\times10^{-3}$ Adam으로 4,000스텝 훈련하십시오. 여러 수준 $t$ 의 $p_t$ 표본들 위에서 정확한 잡음 예측 `eps_hat(xt, a, ws)` 대비 제곱근 평균 제곱 오차(RMSE)를 계산하고 본문의 적합된 특징들에 대해서도 적합된 수준들에서 똑같이 계산하십시오. 각각의 오차는 어디서 가장 큽니까?
+    1. 선택한 프레임워크 탭에서 입력이 $(x_t, t/1000)$ 이고 $64$ 개 tanh 유닛 은닉층 두 개를 가진 잡음 예측 신경망 $\epsilon_{\boldsymbol{\theta}}(x_t, t)$ 를 1,000개 수준 균등 추출 $t$ 의 단순 손실 위에서 매 스텝 새로 뽑은 크기 $256$ 배치와 학습률 $3\times10^{-3}$ Adam으로 4,000스텝 훈련하십시오. 여러 수준 $t$ 의 $p_t$ 표본들 위에서 정확한 잡음 예측 `eps_hat(xt, a, ws)` 대비 제곱근 평균 제곱 오차를 계산하고 본문의 적합된 특징들에 대해서도 적합된 수준들에서 똑같이 계산하십시오. 각각의 오차는 어디서 가장 큽니까?
     1. 잡음 `z`로부터 $K = 10$ 및 $K = 50$ 의 `ddim`과 :numref:`sec_mdl-ddpm-discretized-sde` 의 조상 스텝(가이던스 스코어 자리에 신경망 스코어를 넣은 `cfg_sample` 루프)으로 표본을 뽑으십시오. 가벼운 모드 질량, 두 모드 폭, `ks`로 각 표본 집합을 `x_exact`, `x_fit`, `x_true`와 비교하십시오. 어느 샘플러가 (a)의 오차에 가장 민감하며 그 샘플러의 어느 스텝에서 오차가 유입됩니까?
     1. $w = 1$ 및 가능도 가중치 $w = \beta$ 에 대응하는 수준별 가중치(즉 수준 $t$ 의 잡음 손실에 $w(t) / (1 - \bar{\alpha}_t)$ 를 곱함)로 다시 훈련하여 (a)와 (b)를 반복하십시오. :exref:`ex_mdl-score-matching-diffusion-flow-weightings` 에서는 각 가중치가 어느 수준을 중시할지 예측했는데 실제 오차도 그 예측과 일치합니까?
 
@@ -528,17 +528,17 @@ $\gamma = 1$ 에서 연쇄는 클래스를 정확히 재현합니다. 비조건�
 [동기]{.kicker}
 
 <!--en:41e3fbf0-->
-두 생성 역방향 과정—Anderson 역시간 SDE와 확률 흐름 ODE—모두 단 하나의 미지량, 곧 잡음 섞인 데이터 분포의 스코어 $\nabla_{\mathbf{x}}\log p_t(\mathbf{x})$ 만 있으면 됩니다.
+두 생성 역방향 과정—Anderson 역시간 SDE와 확률 흐름 ODE—모두 단 하나의 미지량, 곧 잡음 섞인 데이터 분포의 스코어 $\nabla_{\mathbf{x}}\log p_t(\mathbf{x})$ 만 있으면 된다.
 
 <!--en:d193abc5-->
-- **에너지 기반 모델에서 최대가능도가 막히는 이유:** 유연한 밀도 $p_{\boldsymbol{\theta}}(\mathbf{x}) = \frac{e^{-E_{\boldsymbol{\theta}}(\mathbf{x})}}{Z_{\boldsymbol{\theta}}}$ 를 매개변수화하면 고차원에서 계산 불가능한 정규화 상수 $Z_{\boldsymbol{\theta}} = \int_{\mathbb{R}^d} e^{-E_{\boldsymbol{\theta}}(\mathbf{x})}\,d\mathbf{x}$ 가 필요합니다.
+- **에너지 기반 모델에서 최대가능도가 막히는 이유**: 유연한 밀도 $p_{\boldsymbol{\theta}}(\mathbf{x}) = \frac{e^{-E_{\boldsymbol{\theta}}(\mathbf{x})}}{Z_{\boldsymbol{\theta}}}$ 를 매개변수화하면 고차원에서 계산 불가능한 정규화 상수 $Z_{\boldsymbol{\theta}} = \int_{\mathbb{R}^d} e^{-E_{\boldsymbol{\theta}}(\mathbf{x})}\,d\mathbf{x}$ 가 필요하다.
 
 <!--en:d70a001b-->
-- **스코어는 정규화 상수를 제거함:** **상태 $\mathbf{x}$**로 $\log p_{\boldsymbol{\theta}}(\mathbf{x})$ 를 미분하면 $\log Z_{\boldsymbol{\theta}}$ 가 사라집니다:
+- **스코어는 정규화 상수를 제거함**: **상태** $\mathbf{x}$ 로 $\log p_{\boldsymbol{\theta}}(\mathbf{x})$ 를 미분하면 $\log Z_{\boldsymbol{\theta}}$ 가 사라진다:
   $$\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) = \nabla_{\mathbf{x}}\log p_{\boldsymbol{\theta}}(\mathbf{x}) = -\nabla_{\mathbf{x}}E_{\boldsymbol{\theta}}(\mathbf{x})$$
 
 <!--en:7bcc9184-->
-- **훈련 역설:** **명시적 스코어 매칭(ESM)** 목적 함수 $J_{\text{ESM}}(\boldsymbol{\theta}) = \frac{1}{2}\mathbb{E}_{\mathbf{x}\sim p}\big[\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) - \nabla\log p(\mathbf{x})\|^2\big]$ 를 최소화하고 싶지만 주어진 것은 $n = 4{,}096$ 개의 데이터 표본 $\mathbf{x}_i \sim p$ 뿐이고 단 한 점에서도 $\nabla\log p(\mathbf{x}_i)$ 를 평가할 수 없습니다.
+- **훈련 역설**: **명시적 스코어 매칭(ESM)** 목적 함수 $J_{\text{ESM}}(\boldsymbol{\theta}) = \frac{1}{2}\mathbb{E}_{\mathbf{x}\sim p}\big[\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) - \nabla\log p(\mathbf{x})\|^2\big]$ 를 최소화하고 싶지만 주어진 것은 $n = 4{,}096$ 개의 데이터 표본 $\mathbf{x}_i \sim p$ 뿐이고 단 한 점에서도 $\nabla\log p(\mathbf{x}_i)$ 를 평가할 수 없다.
 
 <!--en:704030a0-->
 ::: {.slide title="암묵적 스코어 매칭: 부분적분"}
@@ -547,22 +547,22 @@ $\gamma = 1$ 에서 연쇄는 클래스를 정확히 재현합니다. 비조건�
 [Hyvärinen 항등식 (2005)]{.kicker}
 
 <!--en:c7792de2-->
-$J_{\text{ESM}}(\boldsymbol{\theta})$ 의 제곱을 전개하고 교차항 $-\int \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) \cdot (\nabla\log p(\mathbf{x}))\,p(\mathbf{x})\,d\mathbf{x} = -\int \mathbf{s}_{\boldsymbol{\theta}} \cdot \nabla p\,d\mathbf{x}$ 를 부분적분하면 미지의 데이터 밀도 $p$ 에 걸린 도함수가 신경망 $\mathbf{s}_{\boldsymbol{\theta}}$ 로 옮겨 갑니다:
+$J_{\text{ESM}}(\boldsymbol{\theta})$ 의 제곱을 전개하고 교차항 $-\int \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) \cdot (\nabla\log p(\mathbf{x}))\,p(\mathbf{x})\,d\mathbf{x} = -\int \mathbf{s}_{\boldsymbol{\theta}} \cdot \nabla p\,d\mathbf{x}$ 를 부분적분하면 미지의 데이터 밀도 $p$ 에 걸린 도함수가 신경망 $\mathbf{s}_{\boldsymbol{\theta}}$ 로 옮겨 간다:
 
 <!--en:9d533eba-->
-- **기하학적 원리:** $\nabla \cdot \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) < 0$ 을 최소화하면 관측된 데이터 표본들에 내향 **흡수점**($\nabla\cdot\mathbf{s}_{\boldsymbol{\theta}}$ 음수)이 만들어지고 이차 페널티 $\frac{1}{2}\|\mathbf{s}_{\boldsymbol{\theta}}\|^2$ 이 흡수점이 무한히 가팔라지는 것을 막습니다.
+- **기하학적 원리**: $\nabla \cdot \mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}) < 0$ 을 최소화하면 관측된 데이터 표본들에 내향 **흡수점**($\nabla\cdot\mathbf{s}_{\boldsymbol{\theta}}$ 음수)이 만들어지고 이차 페널티 $\frac{1}{2}\|\mathbf{s}_{\boldsymbol{\theta}}\|^2$ 이 흡수점이 무한히 가팔라지는 것을 막는다.
 
 <!--en:6c9350e5-->
-- **계산 병목:** 발산 $\nabla \cdot \mathbf{s}_{\boldsymbol{\theta}} = \operatorname{tr}(\partial\mathbf{s}_{\boldsymbol{\theta}}/\partial\mathbf{x})$ 을 평가하려면 훈련 표본당 $d$ 번의 역전파 패스(이미지당 수백만 회)가 필요합니다.
+- **계산 병목**: 발산 $\nabla \cdot \mathbf{s}_{\boldsymbol{\theta}} = \operatorname{tr}(\partial\mathbf{s}_{\boldsymbol{\theta}}/\partial\mathbf{x})$ 을 평가하려면 훈련 표본당 $d$ 번의 역전파 패스(이미지당 수백만 회)가 필요하다.
 
 <!--en:8770c1e8-->
 ::: {.slide title="1차원 가우스 위에서 암묵적 스코어 매칭 검증"}
 
 <!--en:a7f9a231-->
-[기본 점검]{.kicker}
+[정합성 점검]{.kicker}
 
 <!--en:702bf32a-->
-데이터 $x \sim \mathcal{N}(0, v)$ 와 선형 스코어 모델 $s_w(x) = -x/w$ 에서 암묵적 목적 함수는 $J(w) = \mathbb{E}[\frac{1}{2}s_w^2 + s_w'] = \frac{v}{2w^2} - \frac{1}{w}$ 이며, 도함수 $-\frac{v}{w^3} + \frac{1}{w^2} = 0$ 이 표본만으로 $w = v$ 를 복원합니다:
+데이터 $x \sim \mathcal{N}(0, v)$ 와 선형 스코어 모델 $s_w(x) = -x/w$ 에서 암묵적 목적 함수는 $J(w) = \mathbb{E}[\frac{1}{2}s_w^2 + s_w'] = \frac{v}{2w^2} - \frac{1}{w}$ 이며, 도함수 $-\frac{v}{w^3} + \frac{1}{w^2} = 0$ 이 표본만으로 $w = v$ 를 복원한다:
 
 <!--en:d5c3d4c9-->
 ::: {.slide title="회귀 보조정리: 최소제곱법은 E[Y | X]를 적합한다"}
@@ -571,10 +571,10 @@ $J_{\text{ESM}}(\boldsymbol{\theta})$ 의 제곱을 전개하고 교차항 $-\in
 [기초 항등식]{.kicker}
 
 <!--en:08c77b39-->
-조건부 기댓값이 $\mathbf{m}(X) = \mathbb{E}[Y \mid X]$ 인 임의의 쌍 $(X, Y)$ 에서 탑 법칙이 교차항을 소거합니다:
+조건부 기댓값이 $\mathbf{m}(X) = \mathbb{E}[Y \mid X]$ 인 임의의 쌍 $(X, Y)$ 에서 탑 법칙이 교차항을 소거한다:
 
 <!--en:b989c76b-->
-- **대각합 없는 귀결:** 잡음 섞인 표본별 타깃 $Y$ 에 $\mathbf{v}(X)$ 를 회귀시키면 직접 구할 수 없는 조건부 평균 $\mathbf{m}(X) = \mathbb{E}[Y \mid X]$ 에 회귀시키는 것과 **정확히 동일한 그레이디언트와 최소화점**을 얻습니다.
+- **대각합 없는 귀결**: 잡음 섞인 표본별 타깃 $Y$ 에 $\mathbf{v}(X)$ 를 회귀시키면 직접 구할 수 없는 조건부 평균 $\mathbf{m}(X) = \mathbb{E}[Y \mid X]$ 에 회귀시키는 것과 **정확히 동일한 그레이디언트와 최소화점**을 얻는다.
 
 <!--en:1798ab3b-->
 ::: {.slide title="디노이징 스코어 매칭과 Vincent 정리"}
@@ -583,16 +583,16 @@ $J_{\text{ESM}}(\boldsymbol{\theta})$ 의 제곱을 전개하고 교차항 $-\in
 [대각합 없는 스코어 학습]{.kicker}
 
 <!--en:757be9c9-->
-각 깨끗한 표본 $\mathbf{x} \sim p$ 를 스케일 $\sigma$ 가우스 잡음으로 섭동시킵시다: $\tilde{\mathbf{x}} = \mathbf{x} + \sigma\boldsymbol{\epsilon}$($\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$), 즉 $p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}) = \mathcal{N}(\tilde{\mathbf{x}}; \mathbf{x}, \sigma^2\mathbf{I})$. 주변 스코어 $\nabla\log p_\sigma(\tilde{\mathbf{x}})$ 는 미지이지만 **조건부 스코어**는 모든 훈련 쌍마다 닫힌 형태로 알려져 있습니다:
+각 깨끗한 표본 $\mathbf{x} \sim p$ 를 스케일 $\sigma$ 가우스 잡음으로 섭동시킵시다: $\tilde{\mathbf{x}} = \mathbf{x} + \sigma\boldsymbol{\epsilon}$($\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$), 즉 $p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}) = \mathcal{N}(\tilde{\mathbf{x}}; \mathbf{x}, \sigma^2\mathbf{I})$. 주변 스코어 $\nabla\log p_\sigma(\tilde{\mathbf{x}})$ 는 미지이지만 **조건부 스코어**는 모든 훈련 쌍마다 닫힌 형태로 알려져 있다:
 
 <!--en:48df4255-->
 - **Vincent 항등식 (주변 스코어 = 조건부 스코어들의 사후 평균):** 베이즈 정리에 의해,
   $$\mathbb{E}\!\left[\nabla_{\tilde{\mathbf{x}}}\log p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x}) \,\middle|\, \tilde{\mathbf{x}}\right] = \int \frac{\nabla_{\tilde{\mathbf{x}}}p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})}{p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})}\frac{p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})p(\mathbf{x})}{p_\sigma(\tilde{\mathbf{x}})}\,d\mathbf{x} = \frac{\nabla_{\tilde{\mathbf{x}}}\int p_\sigma(\tilde{\mathbf{x}} \mid \mathbf{x})p(\mathbf{x})\,d\mathbf{x}}{p_\sigma(\tilde{\mathbf{x}})} = \nabla_{\tilde{\mathbf{x}}}\log p_\sigma(\tilde{\mathbf{x}})$$
 
 <!--en:cfabf417-->
-- **정리 (Vincent, 2011):** 회귀 보조정리에 의해 **디노이징 스코어 매칭(DSM)** 손실
+- **정리 (Vincent, 2011)**: 회귀 보조정리에 의해 **디노이징 스코어 매칭(DSM)** 손실
   $$J_{\text{DSM}}(\boldsymbol{\theta}) = \frac{1}{2}\mathbb{E}_{\mathbf{x}, \boldsymbol{\epsilon}}\!\left[\left\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x} + \sigma\boldsymbol{\epsilon}) + \frac{\boldsymbol{\epsilon}}{\sigma}\right\|^2\right] = \frac{1}{2}\mathbb{E}_{\tilde{\mathbf{x}} \sim p_\sigma}\!\left[\left\|\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}}) - \nabla\log p_\sigma(\tilde{\mathbf{x}})\right\|^2\right] + C$$
-  은 **야코비 대각합을 전혀 계산하지 않고** 통상 최소제곱법만으로 $\nabla\log p_\sigma$ 를 학습합니다.
+  은 **야코비 대각합을 전혀 계산하지 않고** 통상 최소제곱법만으로 $\nabla\log p_\sigma$ 를 학습한다.
 
 <!--en:8dac1ee7-->
 ::: {.slide title="Tweedie 공식과 0이 아닌 DSM 손실 바닥선"}
@@ -601,14 +601,14 @@ $J_{\text{ESM}}(\boldsymbol{\theta})$ 의 제곱을 전개하고 교차항 $-\in
 [최적 디노이징]{.kicker}
 
 <!--en:667f5262-->
-Vincent 항등식 $\nabla\log p_\sigma(\tilde{\mathbf{x}}) = \mathbb{E}\!\left[\frac{\mathbf{x} - \tilde{\mathbf{x}}}{\sigma^2} \,\middle|\, \tilde{\mathbf{x}}\right]$ 을 정리하면 MMSE 깨끗한 점 추정량 $\hat{\mathbf{x}}_0(\tilde{\mathbf{x}}) = \mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}]$ 에 대한 **Tweedie 공식**을 얻습니다:
+Vincent 항등식 $\nabla\log p_\sigma(\tilde{\mathbf{x}}) = \mathbb{E}\!\left[\frac{\mathbf{x} - \tilde{\mathbf{x}}}{\sigma^2} \,\middle|\, \tilde{\mathbf{x}}\right]$ 을 정리하면 MMSE 깨끗한 점 추정량 $\hat{\mathbf{x}}_0(\tilde{\mathbf{x}}) = \mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}]$ 에 대한 **Tweedie 공식**을 얻는다:
 
 <!--en:e817eb86-->
 - **Tweedie 공식:**
   $$\mathbb{E}[\mathbf{x} \mid \tilde{\mathbf{x}}] = \tilde{\mathbf{x}} + \sigma^2\,\nabla_{\tilde{\mathbf{x}}}\log p_\sigma(\tilde{\mathbf{x}})$$
 
 <!--en:29737b0b-->
-- **잡음 예측 ($\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$):** $\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}}) = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}})/\sigma$ 로 매개변수화하면 스코어 매칭이 곧 더해진 잡음 $\boldsymbol{\epsilon}$ 예측과 일치합니다.
+- **잡음 예측 ($\boldsymbol{\epsilon}_{\boldsymbol{\theta}}$)**: $\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}}) = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}})/\sigma$ 로 매개변수화하면 스코어 매칭이 곧 더해진 잡음 $\boldsymbol{\epsilon}$ 예측과 일치한다.
 
 <!--en:868b1f4c-->
 - **줄일 수 없는 DSM 손실 바닥선 ($2J_{\text{DSM}}^\star$):** 회귀 보조정리에서 $\mathbf{v} = \mathbf{0}$ 으로 두면:
@@ -621,12 +621,12 @@ Vincent 항등식 $\nabla\log p_\sigma(\tilde{\mathbf{x}}) = \mathbb{E}\!\left[\
 [가우스 점검과 곡률]{.kicker}
 
 <!--en:d264d32b-->
-$v = 1$, 잡음 $\sigma = 0.5$ 인 가우스 데이터 $x \sim \mathcal{N}(0, v)$ 에서 잡음 주변 분포는 $p_\sigma = \mathcal{N}(0, 1.25)$ 이고 Tweedie 최적 디노이저는 $\frac{v}{v+\sigma^2}\tilde{x} = 0.8\,\tilde{x}$ 로 수축시키며 줄일 수 없는 MSE 바닥선은 $\frac{1}{\sigma^2} - \frac{1}{v+\sigma^2} = 4 - 0.8 = 3.2 > 0$ 입니다:
+$v = 1$, 잡음 $\sigma = 0.5$ 인 가우스 데이터 $x \sim \mathcal{N}(0, v)$ 에서 잡음 주변 분포는 $p_\sigma = \mathcal{N}(0, 1.25)$ 이고 Tweedie 최적 디노이저는 $\frac{v}{v+\sigma^2}\tilde{x} = 0.8\,\tilde{x}$ 로 수축시키며 줄일 수 없는 MSE 바닥선은 $\frac{1}{\sigma^2} - \frac{1}{v+\sigma^2} = 4 - 0.8 = 3.2 > 0$ 이다:
 
 <!--en:b2e6ec1f-->
-**모든 잡음 섞인 밀도의 곡률 상한:** Tweedie 공식을 $\tilde{\mathbf{x}}$ 로 한 번 더 미분하면 다음이 증명됩니다:
+**모든 잡음 섞인 밀도의 곡률 상한**: Tweedie 공식을 $\tilde{\mathbf{x}}$ 로 한 번 더 미분하면 다음이 증명된다:
 $$\nabla^2\log p_\sigma(\tilde{\mathbf{x}}) = -\frac{\mathbf{I}}{\sigma^2} + \frac{1}{\sigma^4}\operatorname{Cov}[\mathbf{x} \mid \tilde{\mathbf{x}}] \quad \Longrightarrow \quad -\nabla^2\log p_\sigma(\tilde{\mathbf{x}}) \preceq \frac{1}{\sigma^2}\mathbf{I}$$
-$\sigma$-번짐 밀도의 어떤 봉우리도 자신을 흐릿하게 만든 가우스 커널 $\mathcal{N}(\mathbf{0}, \sigma^2\mathbf{I})$ 보다 더 날카롭게 굽을 수 없습니다.
+$\sigma$-번짐 밀도의 어떤 봉우리도 자신을 흐릿하게 만든 가우스 커널 $\mathcal{N}(\mathbf{0}, \sigma^2\mathbf{I})$ 보다 더 날카롭게 굽을 수 없다.
 
 <!--en:952b36b0-->
 ::: {.slide title="최소제곱법으로 휘어진 이봉 스코어 적합하기"}
@@ -635,7 +635,7 @@ $\sigma$-번짐 밀도의 어떤 봉우리도 자신을 흐릿하게 만든 가�
 [1차원 혼합 실험]{.kicker}
 
 <!--en:52594469-->
-$p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에서 뽑은 $4{,}096$ 개 추출 각각에 $\sigma = 0.5$ 로 네 번 잡음을 섞어($16{,}384$ 개 쌍) $y = -\epsilon/\sigma$ 에 `np.linalg.lstsq`로 고정 기저 함수 17개를 적합하면 정확한 스코어 $4\tanh(4\tilde{x}) - 2\tilde{x}$ 가 복원됩니다:
+$p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에서 뽑은 $4{,}096$ 개 추출 각각에 $\sigma = 0.5$ 로 네 번 잡음을 섞어($16{,}384$ 개 쌍) $y = -\epsilon/\sigma$ 에 `np.linalg.lstsq`로 고정 기저 함수 17개를 적합하면 정확한 스코어 $4\tanh(4\tilde{x}) - 2\tilde{x}$ 가 복원된다:
 
 <!--en:9eb9eec6-->
 ::: {.slide title="최소제곱법으로 휘어진 이봉 스코어 적합하기 (계속)"}
@@ -644,7 +644,7 @@ $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에�
 [1차원 혼합 실험]{.kicker}
 
 <!--en:61a64320-->
-타깃 구름 $-\epsilon/\sigma$ 가 수직으로 분산 $\approx 2.11$(모집단 바닥선)만큼 흩어져 있어도 조건부 평균은 정확한 스코어 곡선이며 최소제곱 적합은 불과 $0.01$ 의 초과 위험을 달성합니다.
+타깃 구름 $-\epsilon/\sigma$ 가 수직으로 분산 $\approx 2.11$(모집단 바닥선)만큼 흩어져 있어도 조건부 평균은 정확한 스코어 곡선이며 최소제곱 적합은 불과 $0.01$ 의 초과 위험을 달성한다.
 
 <!--en:1cbd73c5-->
 ::: {.slide title="훈련 쌍이 전혀 떨어지지 않는 영역의 외삽 위험"}
@@ -653,13 +653,13 @@ $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에�
 [지지집합 바깥 분산]{.kicker}
 
 <!--en:45131209-->
-독립적인 데이터·잡음 추출 20번에 걸쳐 최소제곱 적합을 반복하면 단일 수준 스코어 매칭의 근본 한계가 드러납니다:
+독립적인 데이터·잡음 추출 20번에 걸쳐 최소제곱 적합을 반복하면 단일 수준 스코어 매칭의 근본 한계가 드러난다:
 
 <!--en:90684651-->
-- **지지집합 내부에서는 정확 ($x = 1$):** 잡음 쌍이 풍부한 곳에서는 20번의 적합 모두 참 스코어 $+2.0$ 에서 $\pm 0.2$ 이내에 머뭅니다.
+- **지지집합 내부에서는 정확 ($x = 1$)**: 잡음 쌍이 풍부한 곳에서는 20번의 적합 모두 참 스코어 $+2.0$ 에서 $\pm 0.2$ 이내에 머문다.
 
 <!--en:4aabbecc-->
-- **먼 꼬리에서는 임의적 ($x = 8$):** $|\tilde{x}| \approx 5$ 너머에는 훈련 쌍이 하나도 떨어지지 않으므로 회귀 손실이 $x = 8$ 에서 아무 통제력도 발휘하지 못해 적합된 스코어가 수십 단위로 널뛰며 부호까지 뒤집힙니다(데이터 *바깥쪽*을 가리킴).
+- **먼 꼬리에서는 임의적 ($x = 8$)**: $|\tilde{x}| \approx 5$ 너머에는 훈련 쌍이 하나도 떨어지지 않으므로 회귀 손실이 $x = 8$ 에서 아무 통제력도 발휘하지 못해 적합된 스코어가 수십 단위로 널뛰며 부호까지 뒤집힌다(데이터 *바깥쪽*을 가리킴).
 
 <!--en:0eb40958-->
 ::: {.slide title="단일 스코어를 쓰는 샘플링: 랑주뱅 동역학"}
@@ -668,14 +668,14 @@ $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에�
 [스코어 기반 MCMC]{.kicker}
 
 <!--en:b9dd1749-->
-단일 잡음 수준의 스코어 벡터장 $\nabla\log p(\mathbf{x})$ 가 주어졌을 때 **랑주뱅 동역학**은 모드 하나로의 붕괴를 막기 위해 단위 브라운 잡음을 주입하면서 로그 밀도 오르막을 오릅니다:
+단일 잡음 수준의 스코어 벡터장 $\nabla\log p(\mathbf{x})$ 가 주어졌을 때 **랑주뱅 동역학**은 모드 하나로의 붕괴를 막기 위해 단위 브라운 잡음을 주입하면서 로그 밀도 오르막을 오른다:
 
 <!--en:343e4161-->
 - **명제 ($p$ 가 정상 분포이다):** 포커–플랑크 방정식에 드리프트 $\mathbf{b} = \frac{1}{2}\nabla\log p$, 단위 확산 $g = 1$, $q_t = p$ 를 대입하면:
   $$\partial_t q_t = -\nabla \cdot \left(\frac{1}{2}p\,\nabla\log p\right) + \frac{1}{2}\Delta p = -\frac{1}{2}\nabla\cdot(\nabla p) + \frac{1}{2}\Delta p = 0$$
 
 <!--en:9989a89b-->
-- **스텝 크기 분산 편향:** $p = \mathcal{N}(0, v)$ 에서 이산 점화식 $x_{k+1} = (1 - \frac{h}{2v})x_k + \sqrt{h}\xi_k$ 의 정상 분산은 $V = \frac{v}{1 - h/(4v)} \approx v + \frac{h}{4}$ 이어서 참 분산을 $O(h)$ 만큼 과대평가합니다.
+- **스텝 크기 분산 편향**: $p = \mathcal{N}(0, v)$ 에서 이산 점화식 $x_{k+1} = (1 - \frac{h}{2v})x_k + \sqrt{h}\xi_k$ 의 정상 분산은 $V = \frac{v}{1 - h/(4v)} \approx v + \frac{h}{4}$ 이어서 참 분산을 $O(h)$ 만큼 과대평가한다.
 
 <!--en:77ddc27c-->
 ::: {.slide title="다봉 데이터에서 단일 수준 랑주뱅이 실패하는 이유"}
@@ -684,13 +684,13 @@ $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에�
 [모드 혼합 병목]{.kicker}
 
 <!--en:60f90a36-->
-비대칭 혼합 $p = 0.8\,\mathcal{N}(-2, 0.5^2) + 0.2\,\mathcal{N}(2, 0.5^2)$ 의 **정확한 스코어**로 랑주뱅 연쇄 $10{,}000$ 개를 $2{,}000$ 스텝($h = 0.01$) 실행하면 어떤 일이 벌어질까요?
+비대칭 혼합 $p = 0.8\,\mathcal{N}(-2, 0.5^2) + 0.2\,\mathcal{N}(2, 0.5^2)$ 의 **정확한 스코어**로 랑주뱅 연쇄 $10{,}000$ 개를 $2{,}000$ 스텝($h = 0.01$) 실행하면 어떤 일이 벌어질까?
 
 <!--en:095426d4-->
-- **지수적 골짜기 갇힘:** 복원력을 거슬러 $x = 0$ 주위 저밀도 골짜기를 건너려면 지수적으로 희귀한 연속 잡음 충격이 필요합니다(무거운 모드 탈출률 $0.5\%$, 가벼운 모드 탈출률 $2$–$2.5\%$; 혼합 완화에 $\sim 67{,}000$ 스텝 소요).
+- **지수적 골짜기 갇힘**: 복원력을 거슬러 $x = 0$ 주위 저밀도 골짜기를 건너려면 지수적으로 희귀한 연속 잡음 충격이 필요하다(무거운 모드 탈출률 $0.5\%$, 가벼운 모드 탈출률 $2$–$2.5\%$; 혼합 완화에 $\sim 67{,}000$ 스텝 소요).
 
 <!--en:8f6c5281-->
-- **잘못된 모드 비율 ($0.48$ 대 $0.20$):** 대칭 $\mathcal{N}(0, 3^2)$ 에서 출발한 연쇄들은 가장 가까운 모드로 미끄러져 들어간 채 갇혀 버려 $80/20$ 데이터 가중치 대신 초기 분포의 $50/50$ 비율을 그대로 유지합니다.
+- **잘못된 모드 비율 ($0.48$ 대 $0.20$)**: 대칭 $\mathcal{N}(0, 3^2)$ 에서 출발한 연쇄들은 가장 가까운 모드로 미끄러져 들어간 채 갇혀 버려 $80/20$ 데이터 가중치 대신 초기 분포의 $50/50$ 비율을 그대로 유지한다.
 
 <!--en:5f9ddf53-->
 ::: {.slide title="다중 스케일 잡음이 세 가지 실패를 모두 해결하는 원리"}
@@ -699,16 +699,16 @@ $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에�
 [잡음 조건부 스코어 매칭]{.kicker}
 
 <!--en:7248639d-->
-연속적인 가우스 잡음 수준 $\mathbf{x}_t = \alpha_t\mathbf{x}_0 + \sigma_t\boldsymbol{\epsilon}$ 전체에 걸쳐 시간 조건부 단일 스코어 신경망 $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)$ 를 훈련하면 단일 수준 스코어 매칭의 세 결함이 모두 치유됩니다:
+연속적인 가우스 잡음 수준 $\mathbf{x}_t = \alpha_t\mathbf{x}_0 + \sigma_t\boldsymbol{\epsilon}$ 전체에 걸쳐 시간 조건부 단일 스코어 신경망 $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)$ 를 훈련하면 단일 수준 스코어 매칭의 세 결함이 모두 치유된다:
 
 <!--en:5b61374d-->
-1. **높은 잡음에서 빈 영역 소멸:** 큰 $\sigma_t$ 에서는 잡음 섞인 밀도가 샘플러가 출발하는 공간 전체를 메웁니다.
+1. **높은 잡음에서 빈 영역 소멸**: 큰 $\sigma_t$ 에서는 잡음 섞인 밀도가 샘플러가 출발하는 공간 전체를 메운다.
 
 <!--en:77f5f2bb-->
-2. **골짜기 장벽 소멸 ($\sigma \ge 1.94$):** 성분 분산 $0.25 + \sigma^2 \ge \mu^2 = 4$ 가 되는 순간 이봉 골짜기가 사라지고 단일 종 모양 곡선이 됩니다.
+2. **골짜기 장벽 소멸 ($\sigma \ge 1.94$)**: 성분 분산 $0.25 + \sigma^2 \ge \mu^2 = 4$ 가 되는 순간 이봉 골짜기가 사라지고 단일 종 모양 곡선이 된다.
 
 <!--en:65af7374-->
-3. **정확한 모드 비율 복원:** 역방향 샘플링 중 잡음이 줄어들 때 중간 $\sigma_t$ 의 스코어 분수령이 혼합 가중치 $(0.8, 0.2)$ 에 정확히 비례하도록 입자들을 배분합니다.
+3. **정확한 모드 비율 복원**: 역방향 샘플링 중 잡음이 줄어들 때 중간 $\sigma_t$ 의 스코어 분수령이 혼합 가중치 $(0.8, 0.2)$ 에 정확히 비례하도록 입자들을 배분한다.
 
 <!--en:295c4ca9-->
 ::: {.slide title="잡음 조건부 DSM 손실과 수준별 가중치"}
@@ -717,10 +717,10 @@ $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에�
 [모든 수준에 걸친 훈련]{.kicker}
 
 <!--en:d6533f4c-->
-가중치 스케줄 $w(t) > 0$ 으로 잡음 수준 $t \sim \mathcal{U}[\varepsilon, T]$ 에 걸쳐 DSM 손실을 평균 냅니다:
+가중치 스케줄 $w(t) > 0$ 으로 잡음 수준 $t \sim \mathcal{U}[\varepsilon, T]$ 에 걸쳐 DSM 손실을 평균 낸다:
 
 <!--en:9c6ed8c2-->
-- **세 가지 가중치 스케줄:** 비가중 $w(t) = 1$ 은 $d/\sigma_t^2$ 으로 폭발하고; **DDPM 단순 손실** $w(t) = \sigma_t^2$ 은 모든 수준의 바닥선을 $d = O(1)$ 로 균등화하며($\tfrac12\|\boldsymbol{\epsilon} - \boldsymbol{\epsilon}_{\boldsymbol{\theta}}\|^2$); **가능도 가중치** $w(t) = g(t)^2$ 은 역시간 SDE KL 발산의 상한을 줍니다.
+- **세 가지 가중치 스케줄**: 비가중 $w(t) = 1$ 은 $d/\sigma_t^2$ 으로 폭발하고; **DDPM 단순 손실** $w(t) = \sigma_t^2$ 은 모든 수준의 바닥선을 $d = O(1)$ 로 균등화하며($\tfrac12\|\boldsymbol{\epsilon} - \boldsymbol{\epsilon}_{\boldsymbol{\theta}}\|^2$); **가능도 가중치** $w(t) = g(t)^2$ 은 역시간 SDE KL 발산의 상한을 준다.
 
 <!--en:5795d9e0-->
 ::: {.slide title="DDPM은 이산 시간에서 관측한 분산 보존 SDE이다"}
@@ -729,13 +729,13 @@ $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에�
 [이산과 연속의 연결]{.kicker}
 
 <!--en:f1fb2243-->
-**디노이징 확산 확률 모델**(DDPM)은 스케줄 $\beta_1, \ldots, \beta_N \in [10^{-4}, 0.02]$ 로 $N = 1000$ 스텝 마르코프 연쇄를 실행합니다:
+**디노이징 확산 확률 모델**(DDPM)은 스케줄 $\beta_1, \ldots, \beta_N \in [10^{-4}, 0.02]$ 로 $N = 1000$ 스텝 마르코프 연쇄를 실행한다:
 
 <!--en:00a0dbb3-->
-- **정확한 VP-SDE 전이:** 각 DDPM 스텝은 $\int \beta(s)\,ds = -\log(1 - \beta_t) \approx \beta_t$ 인 구간에 걸친 VP-SDE $d\mathbf{X} = -\frac{1}{2}\beta(s)\mathbf{X}\,ds + \sqrt{\beta(s)}\,d\mathbf{W}$ 의 *정확한* 전이입니다.
+- **정확한 VP-SDE 전이**: 각 DDPM 스텝은 $\int \beta(s)\,ds = -\log(1 - \beta_t) \approx \beta_t$ 인 구간에 걸친 VP-SDE $d\mathbf{X} = -\frac{1}{2}\beta(s)\mathbf{X}\,ds + \sqrt{\beta(s)}\,d\mathbf{W}$ 의 *정확한* 전이이다.
 
 <!--en:deeeb2d8-->
-- **단 한 번의 추출로 임의 수준 도약:** 훈련은 1,000스텝 연쇄를 시뮬레이션하지 않으며, 신호 대비 잡음비 $\bar{\sigma}_t = \sqrt{(1-\bar{\alpha}_t)/\bar{\alpha}_t}$ 가 $0.01$ 에서 $157$ 로 커지는 임의 수준 $\mathbf{x}_t$ 를 $O(1)$ 시간에 $\mathbf{x}_0$ 에서 바로 뽑습니다.
+- **단 한 번의 추출로 임의 수준 도약**: 훈련은 1,000스텝 연쇄를 시뮬레이션하지 않으며, 신호 대비 잡음비 $\bar{\sigma}_t = \sqrt{(1-\bar{\alpha}_t)/\bar{\alpha}_t}$ 가 $0.01$ 에서 $157$ 로 커지는 임의 수준 $\mathbf{x}_t$ 를 $O(1)$ 시간에 $\mathbf{x}_0$ 에서 바로 뽑는다.
 
 <!--en:423f39bb-->
 ::: {.slide title="DDPM 단순 손실과 조상 역시간 SDE 샘플러"}
@@ -744,16 +744,16 @@ $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에�
 [잡음 예측과 샘플링]{.kicker}
 
 <!--en:015aed61-->
-잡음 예측 신경망 $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t) = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}(\mathbf{x}_t, t) / \sigma_t$($\sigma_t = \sqrt{1 - \bar{\alpha}_t}$)로 스코어 모델을 매개변수화하면 DDPM 훈련과 샘플링이 스코어 기반 SDE와 하나로 통합됩니다:
+잡음 예측 신경망 $\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t) = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}(\mathbf{x}_t, t) / \sigma_t$($\sigma_t = \sqrt{1 - \bar{\alpha}_t}$)로 스코어 모델을 매개변수화하면 DDPM 훈련과 샘플링이 스코어 기반 SDE와 하나로 통합된다:
 
 <!--en:49ce4262-->
-- **DDPM "잡음 예측" 손실:** 가중치 $w(t) = \sigma_t^2 = 1 - \bar{\alpha}_t$ 를 준 잡음 조건부 DSM 손실에 $\mathbf{s}_{\boldsymbol{\theta}} = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}/\sigma_t$ 를 대입하면 $1/\sigma_t^2$ 인자가 소거됩니다:
+- **DDPM "잡음 예측" 손실**: 가중치 $w(t) = \sigma_t^2 = 1 - \bar{\alpha}_t$ 를 준 잡음 조건부 DSM 손실에 $\mathbf{s}_{\boldsymbol{\theta}} = -\boldsymbol{\epsilon}_{\boldsymbol{\theta}}/\sigma_t$ 를 대입하면 $1/\sigma_t^2$ 인자가 소거된다:
   $$\frac{1}{2}\sigma_t^2\left\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t) + \frac{\boldsymbol{\epsilon}}{\sigma_t}\right\|^2 = \frac{1}{2}\left\|\boldsymbol{\epsilon} - \boldsymbol{\epsilon}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)\right\|^2$$
 
 <!--en:4b3d0aff-->
-- **역방향 오일러–마루야마로서의 조상 샘플링:** $t = N$ 에서 $1$ 까지 내려오는 스텝
+- **역방향 오일러–마루야마로서의 조상 샘플링**: $t = N$ 에서 $1$ 까지 내려오는 스텝
   $$\mathbf{x}_{t-1} = \frac{\mathbf{x}_t + \beta_t\,\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)}{\sqrt{1 - \beta_t}} + \sqrt{\beta_t}\,\boldsymbol{\xi}_t \approx \mathbf{x}_t + \left(\frac{1}{2}\beta_t\mathbf{x}_t + \beta_t\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)\right) + \sqrt{\beta_t}\,\boldsymbol{\xi}_t$$
-  은 $\beta_t$ 의 일차항까지 Anderson 역시간 VP-SDE의 오일러–마루야마 이산화입니다(생성 표본당 신경망 평가 $1{,}000$ 회).
+  은 $\beta_t$ 의 일차항까지 Anderson 역시간 VP-SDE의 오일러–마루야마 이산화이다(생성 표본당 신경망 평가 $1{,}000$ 회).
 
 <!--en:59523ac5-->
 ::: {.slide title="DDIM: 전진 오일러로서의 빠른 결정론적 샘플링"}
@@ -762,10 +762,10 @@ $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에�
 [PF-ODE로 수준 건너뛰기]{.kicker}
 
 <!--en:1466e929-->
-**DDIM**은 $\hat{\mathbf{x}}_0 = (\mathbf{x}_t - \sqrt{1-\bar{\alpha}_t}\boldsymbol{\epsilon}_{\boldsymbol{\theta}})/\sqrt{\bar{\alpha}_t}$ 를 예측해 더 이른 수준 $t' < t$ 로 곧장 건너뜁니다. 재스케일링된 좌표 $\bar{\mathbf{x}}_t = \mathbf{x}_t/\sqrt{\bar{\alpha}_t}$ 와 $\bar{\sigma}_t = \sqrt{(1-\bar{\alpha}_t)/\bar{\alpha}_t}$ 에서는:
+**DDIM**은 $\hat{\mathbf{x}}_0 = (\mathbf{x}_t - \sqrt{1-\bar{\alpha}_t}\boldsymbol{\epsilon}_{\boldsymbol{\theta}})/\sqrt{\bar{\alpha}_t}$ 를 예측해 더 이른 수준 $t' < t$ 로 곧장 건너뛴다. 재스케일링된 좌표 $\bar{\mathbf{x}}_t = \mathbf{x}_t/\sqrt{\bar{\alpha}_t}$ 와 $\bar{\sigma}_t = \sqrt{(1-\bar{\alpha}_t)/\bar{\alpha}_t}$ 에서는:
 
 <!--en:9e12dd92-->
-- **정확한 전진 오일러 스텝:** DDIM은 VP 확률 흐름 ODE $\frac{d\bar{\mathbf{x}}}{d\bar{\sigma}} = \mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{x}_t]$ 위의 1차 전진 오일러 스텝이어서 20–50번의 결정론적 스트라이드로 생성을 마칩니다.
+- **정확한 전진 오일러 스텝**: DDIM은 VP 확률 흐름 ODE $\frac{d\bar{\mathbf{x}}}{d\bar{\sigma}} = \mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{x}_t]$ 위의 1차 전진 오일러 스텝이어서 20~50번의 결정론적 스트라이드로 생성을 마친다.
 
 <!--en:822e4d54-->
 ::: {.slide title="DDIM 스트라이드 오차: 점질량 대 가우스 수축"}
@@ -774,13 +774,13 @@ $p = \frac{1}{2}\mathcal{N}(-2, 0.5^2) + \frac{1}{2}\mathcal{N}(2, 0.5^2)$ 에�
 [DDIM 절단 오차 분석]{.kicker}
 
 <!--en:6f61b8af-->
-DDIM은 $\bar{\sigma}$ 시계에서의 1차 오일러 솔버이므로 스트라이드 오차는 확률 흐름 궤적을 따라 $\hat{\boldsymbol{\epsilon}}(\mathbf{x}_t, t) = \mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{x}_t]$ 가 얼마나 휘어지는지에 달려 있습니다:
+DDIM은 $\bar{\sigma}$ 시계에서의 1차 오일러 솔버이므로 스트라이드 오차는 확률 흐름 궤적을 따라 $\hat{\boldsymbol{\epsilon}}(\mathbf{x}_t, t) = \mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{x}_t]$ 가 얼마나 휘어지는지에 달려 있다:
 
 <!--en:ae187f07-->
-- **단일 점질량에서는 오차 0:** $p_0 = \delta_{\mathbf{x}_0}$ 이면 정확한 반직선을 따라 $\hat{\boldsymbol{\epsilon}} = (\bar{\mathbf{x}} - \mathbf{x}_0)/\bar{\sigma}$ 가 상수이므로 **임의 길이의 단일 DDIM 스트라이드가 정확합니다**.
+- **단일 점질량에서는 오차 0**: $p_0 = \delta_{\mathbf{x}_0}$ 이면 정확한 반직선을 따라 $\hat{\boldsymbol{\epsilon}} = (\bar{\mathbf{x}} - \mathbf{x}_0)/\bar{\sigma}$ 가 상수이므로 **임의 길이의 단일 DDIM 스트라이드가 정확하다**.
 
 <!--en:3f9af5c2-->
-- **$\mathcal{N}(\mathbf{0}, \mathbf{I})$ 데이터에서는 과도 수축:** 정확한 흐름은 항등 사상이지만 스트라이드 동안 $\hat{\boldsymbol{\epsilon}} = \sqrt{1-\bar{\alpha}_t}\mathbf{x}_t$ 를 고정하면 모든 표본이 $\bar{\alpha}_t = \cos^2\phi_t$ 에 대해 다음 배율로 수축합니다:
+- **$\mathcal{N}(\mathbf{0}, \mathbf{I})$ 데이터에서는 과도 수축**: 정확한 흐름은 항등 사상이지만 스트라이드 동안 $\hat{\boldsymbol{\epsilon}} = \sqrt{1-\bar{\alpha}_t}\mathbf{x}_t$ 를 고정하면 모든 표본이 $\bar{\alpha}_t = \cos^2\phi_t$ 에 대해 다음 배율로 수축한다:
   $$\sqrt{\bar{\alpha}_t\bar{\alpha}_{t'}} + \sqrt{(1-\bar{\alpha}_t)(1-\bar{\alpha}_{t'})} = \cos(\phi_t - \phi_{t'}) < 1$$
   (10스트라이드에서 $0.832\times$, 50스트라이드에서 $0.964\times$).
 
@@ -791,10 +791,10 @@ DDIM은 $\bar{\sigma}$ 시계에서의 1차 오일러 솔버이므로 스트라�
 [10 대 50 대 999 스트라이드]{.kicker}
 
 <!--en:18501b5f-->
-$\mathcal{N}(0, 1)$ 데이터와 표준화 이봉 혼합 분포 위에서 정확한 잡음 예측 $\hat{\epsilon} = -\sqrt{1-\bar{\alpha}_t}\nabla\log p_t$ 를 쓴 등간격 10, 50, 999(수준당 하나) DDIM 스트라이드를 비교합니다:
+$\mathcal{N}(0, 1)$ 데이터와 표준화 이봉 혼합 분포 위에서 정확한 잡음 예측 $\hat{\epsilon} = -\sqrt{1-\bar{\alpha}_t}\nabla\log p_t$ 를 쓴 등간격 10, 50, 999(수준당 하나) DDIM 스트라이드를 비교한다:
 
 <!--en:0a53831d-->
-- **1차 오일러 수렴:** 스트라이드를 $10$ 개에서 $50$ 개로 늘리면($5\times$ 촘촘한 스텝) 가우스 수축 오차가 $4.7\times$ 줄어들고($1 - 0.832 = 0.168 \to 1 - 0.964 = 0.036$) 혼합 끝점 간극도 약 $0.08$ 에서 약 $0.015$ 로 줄어듭니다.
+- **1차 오일러 수렴**: 스트라이드를 $10$ 개에서 $50$ 개로 늘리면($5\times$ 촘촘한 스텝) 가우스 수축 오차가 $4.7\times$ 인자만큼 감소하고($1 - 0.832 = 0.168 \to 1 - 0.964 = 0.036$) 혼합 끝점 간극도 약 $0.08$ 에서 약 $0.015$ 로 줄어든다.
 
 <!--en:a6df0def-->
 ::: {.slide title="최소제곱 스코어 위의 DDIM은 모드 가중치를 복원한다"}
@@ -803,10 +803,10 @@ $\mathcal{N}(0, 1)$ 데이터와 표준화 이봉 혼합 분포 위에서 정확
 [종단간 다중 수준 학습]{.kicker}
 
 <!--en:f2e9fb3a-->
-비대칭 $0.8 / 0.2$ 혼합 위에서 50스트라이드 DDIM 샘플러가 방문하는 $50$ 개 잡음 수준 각각마다 리지 최소제곱법으로 17특징 선형 모델을 적합합니다:
+비대칭 $0.8 / 0.2$ 혼합 위에서 50스트라이드 DDIM 샘플러가 방문하는 $50$ 개 잡음 수준 각각마다 리지 최소제곱법으로 17특징 선형 모델을 적합한다:
 
 <!--en:d7086db5-->
-**다중 수준 회귀가 모드 가중치 문제를 해결함:** *정확한* 스코어를 쓴 단일 수준 랑주뱅이 표본의 $48\%$ 를 가벼운 모드에 남겼던 반면, *최소제곱 적합* 스코어 위의 50스트라이드 DDIM은 참 가벼운 모드 질량 $20\%$ 를 0.01~0.02 이내로 복원하며 정확한 스코어 DDIM 궤적과도 수백분의 몇 KS 거리 안에서 일치합니다.
+**다중 수준 회귀가 모드 가중치 문제를 해결함**: *정확한* 스코어를 쓴 단일 수준 랑주뱅이 표본의 $48\%$ 를 가벼운 모드에 남겼던 반면, *최소제곱 적합* 스코어 위의 50스트라이드 DDIM은 참 가벼운 모드 질량 $20\%$ 를 0.01~0.02 이내로 복원하며 정확한 스코어 DDIM 궤적과도 수백분의 몇 KS 거리 안에서 일치한다.
 
 <!--en:0f3c9b85-->
 ::: {.slide title="베이즈 정리를 통한 분류기 및 분류기 없는 가이던스"}
@@ -815,10 +815,10 @@ $\mathcal{N}(0, 1)$ 데이터와 표준화 이봉 혼합 분포 위에서 정확
 [조건부 조향]{.kicker}
 
 <!--en:79cc1b91-->
-베이즈 정리에 의해 $\nabla\log p_t(y \mid \mathbf{x}) = \mathbf{s}_y - \mathbf{s}_\varnothing$ 입니다. **분류기 없는 가이던스**(CFG)는 가이던스 스케일 $\gamma \ge 1$ 로 이 클래스 차이를 증폭합니다:
+베이즈 정리에 의해 $\nabla\log p_t(y \mid \mathbf{x}) = \mathbf{s}_y - \mathbf{s}_\varnothing$ 이다. **분류기 없는 가이던스**(CFG)는 가이던스 스케일 $\gamma \ge 1$ 로 이 클래스 차이를 증폭한다:
 
 <!--en:9aea8e3c-->
-- **깨지는 곡률 상한 ($\gamma > 1$):** $\gamma$ 가 커지면 $-\nabla^2\log\tilde{p}_t$ 가 참 잡음 밀도의 보편 상한 $1/\sigma_t^2$ 을 넘어서면서 끝 모드를 뾰족하게 깎고 바깥쪽으로 밀어냅니다.
+- **깨지는 곡률 상한 ($\gamma > 1$)**: $\gamma$ 가 커지면 $-\nabla^2\log\tilde{p}_t$ 가 참 잡음 밀도의 보편 상한 $1/\sigma_t^2$ 을 넘어서면서 끝 모드를 뾰족하게 깎고 바깥쪽으로 밀어낸다.
 
 <!--en:3d9a63eb-->
 ::: {.slide title="높은 가이던스 스케일 아래의 모드 이동 측정"}
@@ -827,40 +827,40 @@ $\mathcal{N}(0, 1)$ 데이터와 표준화 이봉 혼합 분포 위에서 정확
 [가이던스 실험]{.kicker}
 
 <!--en:29f62c69-->
-가이던스 스케일 $\gamma \in \{1, 3, 10\}$ 에 걸쳐 오른쪽 모드($y = \mathcal{N}(+0.970, 0.243^2)$)를 향해 1,000스텝 조상 역방향 연쇄를 실행합니다:
+가이던스 스케일 $\gamma \in \{1, 3, 10\}$ 에 걸쳐 오른쪽 모드($y = \mathcal{N}(+0.970, 0.243^2)$)를 향해 1,000스텝 조상 역방향 연쇄를 실행한다:
 
 <!--en:dc29e42e-->
-$\gamma = 1$(정확한 베이즈 정리)에서 연쇄는 정확한 클래스 평균 $0.970$ 과 표준 편차 $0.243$ 을 복원합니다. $\gamma = 3$ 과 $\gamma = 10$ 에서는 선형 외삽이 반대편 왼쪽 모드 *바깥쪽*으로 표본들을 밀어내어 끝 평균을 $1.03$ 및 $1.08$ 로 이동시킵니다.
+$\gamma = 1$(정확한 베이즈 정리)에서 연쇄는 정확한 클래스 평균 $0.970$ 과 표준 편차 $0.243$ 을 복원한다. $\gamma = 3$ 과 $\gamma = 10$ 에서는 선형 외삽이 반대편 왼쪽 모드 *바깥쪽*으로 표본들을 밀어내어 끝 평균을 $1.03$ 및 $1.08$ 로 이동시킨다.
 
 <!--en:54fd97ba-->
 ::: {.slide title="개념 점검: 스코어 매칭, DDIM 및 가이던스"}
 
 <!--en:26a317d8-->
-[이해도 점검]{.kicker}
+[개념 점검]{.kicker}
 
 <!--en:00903f92-->
-스코어 매칭과 확산 샘플러에 대한 이해를 점검해 보십시오:
+스코어 매칭과 확산 샘플러에 대한 이해를 점검해 보자:
 
 <!--en:8dfdd261-->
-1. **0이 아닌 DSM 손실:** 잡음 수준 $\sigma = 0.1$ 에서 $d = 100$ 차원 데이터 위에 고용량 스코어 신경망을 훈련했더니 DSM 손실 $2J_{\text{DSM}}$ 이 $9{,}800$ 부근에서 평탄해졌습니다. 이 큰 손실은 과소적합을 뜻합니까?
+1. **0이 아닌 DSM 손실**: 잡음 수준 $\sigma = 0.1$ 에서 $d = 100$ 차원 데이터 위에 고용량 스코어 신경망을 훈련했더니 DSM 손실 $2J_{\text{DSM}}$ 이 $9{,}800$ 부근에서 평탄해졌다. 이 큰 손실은 과소적합을 뜻하는가?
 
 <!--en:c5957d32-->
-2. **Tweedie 디노이저:** 잡음 스케일 $\sigma = 0.5$ 의 잡음 관측점 $\tilde{\mathbf{x}}$ 에서 학습된 스코어가 $\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}}) = (+4, -2)$ 로 평가되었다면 MMSE 추정치 $\hat{\mathbf{x}}_0 = \mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}]$ 는 무엇입니까?
+2. **Tweedie 디노이저**: 잡음 스케일 $\sigma = 0.5$ 의 잡음 관측점 $\tilde{\mathbf{x}}$ 에서 학습된 스코어가 $\mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}}) = (+4, -2)$ 로 평가되었다면 MMSE 추정치 $\hat{\mathbf{x}}_0 = \mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}]$ 는 무엇인가?
 
 <!--en:3a916364-->
-3. **CFG 선형 결합:** 스케일 $\gamma = 7.5$ 인 분류기 없는 가이던스에서 조건부 스코어 $\mathbf{s}_y$ 와 비조건부 스코어 $\mathbf{s}_\varnothing$ 에 각각 어떤 가중치가 부여됩니까?
+3. **CFG 선형 결합**: 스케일 $\gamma = 7.5$ 인 분류기 없는 가이던스에서 조건부 스코어 $\mathbf{s}_y$ 와 비조건부 스코어 $\mathbf{s}_\varnothing$ 에 각각 어떤 가중치가 부여되는가?
 
 <!--en:557b98b6-->
 **정답:**
 
 <!--en:1b79ae84-->
-1. **아닙니다.** 회귀 보조정리에 의해 줄일 수 없는 베이즈 위험 바닥선은 $\frac{d}{\sigma^2} - \mathbb{E}\|\nabla\log p_\sigma\|^2 = \frac{100}{0.01} - \mathbb{E}\|\nabla\log p_\sigma\|^2 = 10{,}000 - \mathbb{E}\|\nabla\log p_\sigma\|^2$ 이므로 $9{,}800$ 은 전역 최적 적합일 수 있습니다.
+1. **아니다.** 회귀 보조정리에 의해 줄일 수 없는 베이즈 위험 바닥선은 $\frac{d}{\sigma^2} - \mathbb{E}\|\nabla\log p_\sigma\|^2 = \frac{100}{0.01} - \mathbb{E}\|\nabla\log p_\sigma\|^2 = 10{,}000 - \mathbb{E}\|\nabla\log p_\sigma\|^2$ 이므로 $9{,}800$ 은 전역 최적 적합일 수 있다.
 
 <!--en:e7974a6b-->
-2. Tweedie 공식에 의해 $\hat{\mathbf{x}}_0 = \tilde{\mathbf{x}} + \sigma^2 \mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}}) = \tilde{\mathbf{x}} + 0.25\,(4, -2) = \tilde{\mathbf{x}} + (1, -0.5)$ 입니다.
+2. Tweedie 공식에 의해 $\hat{\mathbf{x}}_0 = \tilde{\mathbf{x}} + \sigma^2 \mathbf{s}_{\boldsymbol{\theta}}(\tilde{\mathbf{x}}) = \tilde{\mathbf{x}} + 0.25\,(4, -2) = \tilde{\mathbf{x}} + (1, -0.5)$ 이다.
 
 <!--en:dee76533-->
-3. $\tilde{\mathbf{s}} = (1 - \gamma)\mathbf{s}_\varnothing + \gamma\mathbf{s}_y = -6.5\,\mathbf{s}_\varnothing + 7.5\,\mathbf{s}_y$ 입니다($\mathbf{s}_\varnothing$ 반대쪽으로 $\mathbf{s}_y$ 너머까지 선형 외삽).
+3. $\tilde{\mathbf{s}} = (1 - \gamma)\mathbf{s}_\varnothing + \gamma\mathbf{s}_y = -6.5\,\mathbf{s}_\varnothing + 7.5\,\mathbf{s}_y$ 이다($\mathbf{s}_\varnothing$ 반대쪽으로 $\mathbf{s}_y$ 너머까지 선형 외삽).
 
 <!--en:0e956392-->
 ::: {.slide title="요약: 스코어 매칭과 확산 샘플러"}
@@ -872,10 +872,10 @@ $\gamma = 1$(정확한 베이즈 정리)에서 연쇄는 정확한 클래스 평
 | 기법 / 정리 | 수학 공식 | 역할 및 실용적 특성 |
 
 <!--en:274f0faa-->
-| **Hyvärinen 항등식 (ISM)** | $\mathbb{E}_p\big[\frac{1}{2}\|\mathbf{s}_{\boldsymbol{\theta}}\|^2 + \nabla\cdot\mathbf{s}_{\boldsymbol{\theta}}\big] + C$ | 미지의 $\nabla\log p$ 제거; 단 $\nabla\cdot\mathbf{s}_{\boldsymbol{\theta}}$ 에 역전파 $O(d)$ 회 소요 |
+| **Hyvärinen 항등식(ISM)** | $\mathbb{E}_p\big[\frac{1}{2}\|\mathbf{s}_{\boldsymbol{\theta}}\|^2 + \nabla\cdot\mathbf{s}_{\boldsymbol{\theta}}\big] + C$ | 미지의 $\nabla\log p$ 제거; 단 $\nabla\cdot\mathbf{s}_{\boldsymbol{\theta}}$ 에 역전파 $O(d)$ 회 소요 |
 
 <!--en:a38de083-->
-| **Vincent 정리 (DSM)** | $\frac{1}{2}\mathbb{E}_{\mathbf{x}_0, \boldsymbol{\epsilon}}\big\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t) + \boldsymbol{\epsilon}/\sigma_t\big\|^2$ | 대각합 없는 $-\boldsymbol{\epsilon}/\sigma_t$ 회귀; 최적 바닥선은 $\frac{d}{\sigma_t^2} - \mathbb{E}\|\nabla\log p_t\|^2$ |
+| **Vincent 정리(DSM)** | $\frac{1}{2}\mathbb{E}_{\mathbf{x}_0, \boldsymbol{\epsilon}}\big\|\mathbf{s}_{\boldsymbol{\theta}}(\mathbf{x}_t, t) + \boldsymbol{\epsilon}/\sigma_t\big\|^2$ | 대각합 없는 $-\boldsymbol{\epsilon}/\sigma_t$ 회귀; 최적 바닥선은 $\frac{d}{\sigma_t^2} - \mathbb{E}\|\nabla\log p_t\|^2$ |
 
 <!--en:8979db5a-->
 | **Tweedie 공식** | $\mathbb{E}[\mathbf{x}_0 \mid \tilde{\mathbf{x}}] = \tilde{\mathbf{x}} + \sigma^2\nabla\log p_\sigma(\tilde{\mathbf{x}})$ | 스코어나 잡음 예측기를 MMSE 깨끗한 점 디노이저로 변환 |

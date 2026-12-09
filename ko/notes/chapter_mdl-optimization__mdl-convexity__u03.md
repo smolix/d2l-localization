@@ -27,3 +27,21 @@ bb5f595e: Korean SOV word order reorders inline tokens.
 2f4003d3: Korean SOV word order reorders inline tokens.
 18639ae6: Korean SOV word order reorders inline tokens.
 b03d5ac7: Korean SOV word order reorders inline tokens.
+- `3485b54c`: Convert proposition statement to 합니다체 (§1.1)
+- `4cb30ec0`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `7ff0f251`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `3dbf6202`: Convert corollary statement to 합니다체 (§1.1)
+- `5e9dad9b`: Convert proof sentence to 합니다체 (§1.1)
+- `ede5f310`: Convert proof sentence to 합니다체 (§1.1)
+- `1bda333e`: Convert proof sentence to 합니다체 (§1.1)
+- `357c2142`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `7528e2f5`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `3e2f2a65`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `98fe0429`: Convert proof sentence to 합니다체 (§1.1)
+- `99bbb3a5`: Convert proof sentence to 합니다체 (§1.1)
+- `d162cd14`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `34ed45c4`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `ea749ebe`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `2526f1eb`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `3928dd22`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `8afceaec`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

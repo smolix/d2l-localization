@@ -23,3 +23,7 @@ cbf6bb36: Korean SOV word order reorders inline tokens.
 e7bfca7d: Korean SOV word order reorders inline tokens.
 9713c9b2: Korean SOV word order reorders inline tokens.
 4bc2abf6: Korean SOV word order reorders inline tokens.
+- `c5c32fc8`: §1.1 본문 명제 진술을 합니다체로 통일
+- `98f6229e`: decisions.md L64 ‘야코비 행렬식’ 용어 통일
+- `1cc2b201`: §2.4 **$math$**조사 CommonMark 닫힘 오류 수정
+- `2997e9d5`: decisions.md L64 ‘야코비 행렬식’ 용어 통일

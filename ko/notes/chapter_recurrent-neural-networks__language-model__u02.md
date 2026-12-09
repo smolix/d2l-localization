@@ -18,3 +18,16 @@ df1412c7: Korean SOV word order reorders inline tokens.
 9f5c2584: Korean SOV word order reorders inline tokens.
 89be6617: Korean SOV word order reorders inline tokens.
 67ddad03: Korean SOV word order reorders inline tokens.
+- `3af94cfa`: §3.3/§5 gloss hygiene and proper name formatting
+- `b3eb89a2`: §1.1 slide_text concise 한다체/개조식 register
+- `1cbf0dc6`: §1.1 slide_text concise 한다체/개조식 register
+- `08f97d4a`: §1.1 slide_text concise 한다체/개조식 register
+- `c4fab331`: §1.1 slide_text concise 한다체/개조식 register
+- `d3c5cfe4`: §1.1 slide_text concise 한다체/개조식 register
+- `6cebe169`: §1.1 slide_text concise 한다체/개조식 register
+- `9c05b93b`: §1.1 slide_text concise 한다체/개조식 register
+- `284cbfea`: §1.1 slide_text concise 한다체/개조식 register
+- `7515a26d`: §1.1 slide_text concise 한다체/개조식 register
+- `53e7a41d`: §1.1 slide_text concise 한다체/개조식 register
+- `db8bb7a7`: §1.1 slide_text concise 한다체/개조식 register
+- `451aa98f`: §1.1 slide_text concise 한다체/개조식 register

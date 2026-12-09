@@ -50,10 +50,10 @@
 베르누이 분포를 다시 쓴 식에는 데이터의 통계량, 거기에 곱해지는 매개변수, 그리고 정규화 상수라는 세 가지 요소가 있었습니다. 이를 여러 통계량으로 동시에 일반화하면서 각 결과에 매개변수와 무관한 고정 가중치를 허용하면, 앞선 분포 목록 대부분을 포착하는 단 하나의 틀이 완성됩니다.
 
 <!--en:18de9a23-->
-확률 질량 함수 또는 확률 밀도 함수를 다음과 같이 쓸 수 있을 때 그 분포족을 *지수족*(exponential family)이라 부릅니다.
+확률 질량 함수 또는 확률 밀도 함수를 다음과 같이 쓸 수 있을 때 그 분포족을 *지수족*이라 부릅니다.
 
 <!--en:df4eb014-->
-이 형태에서 데이터와 매개변수는 오직 내적 $\boldsymbol\eta^\top T(\mathbf x)$ 를 통해서만 상호작용합니다. *기저 측도*(base measure) $h(\mathbf x)\ge0$ 은 매개변수와 무관하게 각 결과에 고정된 가중치를 부여하며, $h>0$ 인 영역이 분포의 지지집합을 정의합니다. *자연 매개변수*(natural parameter) $\boldsymbol\eta\in\mathbb R^d$ 는 조절 가능한 매개변수이고, *충분 통계량*(sufficient statistic) $T(\mathbf x)\in\mathbb R^d$ 는 거기에 곱해지는 데이터의 특성입니다. *로그 분배 함수*는 정규화 상수의 로그입니다.
+이 형태에서 데이터와 매개변수는 오직 내적 $\boldsymbol\eta^\top T(\mathbf x)$ 를 통해서만 상호작용합니다. *기저 측도*(base measure) $h(\mathbf x)\ge0$ 은 매개변수와 무관하게 각 결과에 고정된 가중치를 부여하며, $h>0$ 인 영역이 분포의 지지집합을 정의합니다. *자연 매개변수* $\boldsymbol\eta\in\mathbb R^d$ 는 조절 가능한 매개변수이고, *충분 통계량*(sufficient statistic) $T(\mathbf x)\in\mathbb R^d$ 는 거기에 곱해지는 데이터의 특성입니다. *로그 분배 함수*는 정규화 상수의 로그입니다.
 
 <!--en:f677e5c1-->
 연속 밀도에서는 적분을, 이산 $\mathbf x$ 에서는 합을 씁니다. 쉽게 말해 $A$ 는 :eqref:`eq_mdl-exp_family` 의 적분이나 합이 1이 되도록 만드는 상수이며, 유효한 자연 매개변수란 $A(\boldsymbol\eta)$ 가 유한해지는 값들입니다. 베르누이 분포는 $h(x)=1$, $T(x)=x$, $A(\eta)=\log(1+e^\eta)$ 인 특수한 경우입니다.
@@ -95,7 +95,7 @@
 | Laplace($\mu,b$) | $1$ | $\lvert x-\mu\rvert$ | $-1/b$ | $\log(-2/\eta)$ |
 
 <!--en:9ec2eb22-->
-범주형 행은 로짓을 통해 클래스 확률을 표현하며 소프트맥스를 낳는데, 그 기원은 :numref:`subsec_mdl-softmax-origins` 에서 탐구합니다. 고차원에는 두 구성원이 더 있습니다. 충분 통계량이 $\mathbf x$ 와 $\mathbf x\mathbf x^\top$ 이고 자연 매개변수가 $\boldsymbol\Sigma^{-1}\boldsymbol\mu$ 와 $-\frac12\boldsymbol\Sigma^{-1}$ 인 다변량 가우시안 분포, 그리고 추출 횟수가 고정된 다항 분포입니다. $h$, $\boldsymbol\eta$, $T$ 사이의 분해는 유일하지 않다는 점을 염두에 둡시다. 나중에 중요해질 한 가지 중복성은 범주형 행에 있습니다. 원-핫 벡터의 $K$ 개 원소는 합이 언제나 1이므로 $K$ 개 로짓 중 하나는 중복입니다(:numref:`subsec_mdl-moment-matching`).
+범주형 행은 로짓을 통해 클래스 확률을 표현하며 소프트맥스를 낳는데, 그 기원은 :numref:`subsec_mdl-softmax-origins` 에서 탐구합니다. 고차원에는 두 구성원이 더 있습니다. 충분 통계량이 $\mathbf x$ 와 $\mathbf x\mathbf x^\top$ 이고 자연 매개변수가 $\boldsymbol\Sigma^{-1}\boldsymbol\mu$ 와 $-\frac12\boldsymbol\Sigma^{-1}$ 인 다변량 가우스 분포, 그리고 추출 횟수가 고정된 다항 분포입니다. $h$, $\boldsymbol\eta$, $T$ 사이의 분해는 유일하지 않다는 점을 염두에 둡시다. 나중에 중요해질 한 가지 중복성은 범주형 행에 있습니다. 원-핫 벡터의 $K$ 개 원소는 합이 언제나 1이므로 $K$ 개 로짓 중 하나는 중복입니다(:numref:`subsec_mdl-moment-matching`).
 
 <!--en:28675ccd-->
 ### 지수족 바깥의 분포들
@@ -167,7 +167,7 @@ Jaynes의 *최대 엔트로피 원리*(principle of maximum entropy)는 알려�
 **보조정리 (깁스 부등식).** *쿨백–라이블러 발산은 결코 음수가 아니며,*
 
 <!--en:3ad9ecc7-->
-*등호가 성립할 필요충분조건은 $q=p$ 이다.*
+*등호가 성립할 필요충분조건은 $q=p$ 입니다.*
 
 <!--en:006d5240-->
 **증명.** $u=p(\mathbf x)/q(\mathbf x)$ 에 접선 상한 $\log u \le u-1$ 을 적용하고 $q(\mathbf x)>0$ 인 모든 결과에 대해 합산합니다.
@@ -176,7 +176,7 @@ Jaynes의 *최대 엔트로피 원리*(principle of maximum entropy)는 알려�
 첫째 부등식에서 등호가 성립하려면 $q>0$ 인 모든 곳에서 $p=q$ 여야 합니다. 그러면 $\sum_{q>0}p=1$ 이 강제되어 $q$ 의 지지집합 바깥에는 $p$ 의 확률 질량이 전혀 남지 않으므로 모든 곳에서 $p=q$ 입니다. $\blacksquare$
 
 <!--en:3094e2ff-->
-**명제 (최대 엔트로피).** *$p(\mathbf x)=h(\mathbf x)\exp(\boldsymbol\eta^\top T(\mathbf x)-A(\boldsymbol\eta))$ 가 지수족의 한 구성원이고, $q$ 는 $h$ 가 0인 곳마다 0이 되며 유한한 평균 통계량 $\mathbb{E}_q[T(\mathbf x)]$ 를 갖고 그 평균에서 $p$ 와 일치하는($\mathbb{E}_q[T(\mathbf x)]=\mathbb{E}_p[T(\mathbf x)]$) 임의의 분포(연속인 경우 밀도를 갖는 분포)라고 하자. 그러면 $H_h[q]\le H_h[p]$ 이며, 등호가 성립할 필요충분조건은 $q=p$ 이다.*
+**명제 (최대 엔트로피).** *$p(\mathbf x)=h(\mathbf x)\exp(\boldsymbol\eta^\top T(\mathbf x)-A(\boldsymbol\eta))$ 가 지수족의 한 구성원이고, $q$ 는 $h$ 가 0인 곳마다 0이 되며 유한한 평균 통계량 $\mathbb{E}_q[T(\mathbf x)]$ 를 갖고 그 평균에서 $p$ 와 일치하는($\mathbb{E}_q[T(\mathbf x)]=\mathbb{E}_p[T(\mathbf x)]$) 임의의 분포(연속인 경우 밀도를 갖는 분포)라고 합시다. 그러면 $H_h[q]\le H_h[p]$ 이며, 등호가 성립할 필요충분조건은 $q=p$ 입니다.*
 
 <!--en:34e90e8d-->
 **증명.** $p$ 를 끼워 넣어 $H_h[q]$ 안의 로그를 $\log\frac qh=\log\frac qp+\log\frac ph$ 로 쪼갭니다. 첫째 항은 $h>0$ 인 곳마다 $p>0$ 이므로 깁스 부등식을 적용할 수 있어 $-D_{\textrm{KL}}(q\|p)\le0$ 이 됩니다. 둘째 항은 충분 통계량에 대해 선형인 $\log\frac ph=\boldsymbol\eta^\top T-A(\boldsymbol\eta)$ 이므로 $q$ 는 오직 $T$ 의 평균을 통해서만 들어갑니다.
@@ -215,7 +215,7 @@ Jaynes의 *최대 엔트로피 원리*(principle of maximum entropy)는 알려�
 $A(\boldsymbol\eta)$ 가 지수 함수 $\exp(\boldsymbol\eta^\top T(\mathbf x))$ 들의 적분 또는 합의 로그였음을 상기합시다. 이러한 로그를 미분하면 인자 $T(\mathbf x)$ 가 아래로 내려오면서 $\mathbf x$ 의 확률로 가중되는데, 이는 다름 아닌 $T$ 의 기댓값입니다.
 
 <!--en:7bd98881-->
-**명제 (충분 통계량의 평균).** *지수족 분포 :eqref:`eq_mdl-exp_family` 에 대해 다음이 성립한다.*
+**명제 (충분 통계량의 평균).** *지수족 분포 :eqref:`eq_mdl-exp_family` 에 대해 다음이 성립합니다.*
 
 <!--en:d509ff8f-->
 **증명.** :eqref:`eq_mdl-log_partition` 의 양변을 적분 기호 아래에서 미분합니다. 미분과 적분의 순서 교환은 $A(\boldsymbol\eta)<\infty$ 인 자연 매개변수 집합의 내부에서 정당화됩니다 :cite:`Folland.1999`. 그 집합은 횔더 부등식에 의해 볼록하며, 이하에서는 $\boldsymbol\eta$ 가 항상 그 내부에 놓인다고 가정합니다. $Z(\boldsymbol\eta)=e^{A(\boldsymbol\eta)}=\int h(\mathbf x)e^{\boldsymbol\eta^\top T(\mathbf x)}d\mathbf x$ 로 쓰면 연쇄 법칙에 의해 $\nabla A = (\nabla Z)/Z$ 이며, 여기서 분자는 다음과 같습니다.
@@ -317,7 +317,7 @@ $Z=e^{A}$ 로 나누면 인자 $e^{-A}$ 가 적분 안으로 들어가면서 :eq
 첫 번째 논증은 이산 레이블이 애초에 어떻게 생성되는지를 모델링합니다. 상품을 고르는 구매자나 이미지에 레이블을 붙이는 작업자처럼 각 선택지 $k$ 에 내재 점수 $z_k$ 를 매기되 이따금 실수를 하는 의사결정자를 상상해 봅시다. 잡음 섞인 선택을 모델링하는 자연스러운 방법은 모든 점수에 독립 무작위 잡음 $\epsilon_k$ 를 더한 뒤 교란된 점수가 가장 높은 선택지를 고르는 것입니다.
 
 <!--en:2e74d1c1-->
-이 모델에서 클래스 $k$ 의 확률은 잡음 섞인 경합에서 선택지 $k$ 가 우승할 확률이므로, 그 공식은 잡음의 분포에 의해 결정됩니다. 대부분 가장 먼저 시도하는 것은 가우시안 잡음입니다. 선택지가 두 개이고 $\epsilon_k\sim\mathcal N(0,s^2)$ 일 때 선택지 1은 $\epsilon_2-\epsilon_1<z_1-z_2$ 일 때마다 우승합니다. 차이 $\epsilon_2-\epsilon_1$ 자체가 분산 $2s^2$ 인 가우스 변수이므로 우승 확률은 다음과 같습니다.
+이 모델에서 클래스 $k$ 의 확률은 잡음 섞인 경합에서 선택지 $k$ 가 우승할 확률이므로, 그 공식은 잡음의 분포에 의해 결정됩니다. 대부분 가장 먼저 시도하는 것은 가우스 잡음입니다. 선택지가 두 개이고 $\epsilon_k\sim\mathcal N(0,s^2)$ 일 때 선택지 1은 $\epsilon_2-\epsilon_1<z_1-z_2$ 일 때마다 우승합니다. 차이 $\epsilon_2-\epsilon_1$ 자체가 분산 $2s^2$ 인 가우스 변수이므로 우승 확률은 다음과 같습니다.
 
 <!--en:adcf4f10-->
 여기서 $\Phi$ 는 표준 가우스 누적 분포 함수(그리고 $\phi$ 는 그 밀도)를 나타냅니다. 이것이 *프로빗*(probit) 모델이며, 선택 확률은 잡음 스케일 단위로 잰 점수 격차에만 의존합니다.
@@ -326,10 +326,10 @@ $Z=e^{A}$ 로 나누면 인자 $e^{-A}$ 가 적분 안으로 들어가면서 :eq
 아쉽게도 선택지가 두 개를 넘어서는 순간 프로빗 모델은 닫힌 형태를 잃어버립니다. 선택지 $k$ 가 나머지 $K-1$ 개의 경쟁 선택지를 모두 이길 확률이 가우스 누적 분포 함수 $K-1$ 개의 곱에 대한 적분이 되는데, 이는 초등 공식이 없어서 매 스텝마다 모든 훈련 예제에 대해 함숫값과 그레이디언트를 수치 적분해야 합니다.
 
 <!--en:55934ac7-->
-가우시안 잡음을 Gumbel 잡음으로 바꾸면 그 적분이 완전히 사라집니다. 표준 *Gumbel* 분포는 누적 분포 함수 $G(x)=\exp(-e^{-x})$ 를 갖습니다. 이는 가우스 분포나 지수 분포처럼 지수적으로 감쇠하는 꼬리에서 뽑은 수많은 독립 추출들의 최댓값을 적절히 이동·스케일링했을 때 나타나는 극한 분포로서 극단값 이론에서 자연스럽게 등장하며 :cite:`Gumbel.1954`, :citet:`McFadden.1974` 에서는 경제적 선택을 모델링하기 위해 이를 도입했습니다.
+가우스 잡음을 Gumbel 잡음으로 바꾸면 그 적분이 완전히 사라집니다. 표준 *Gumbel* 분포는 누적 분포 함수 $G(x)=\exp(-e^{-x})$ 를 갖습니다. 이는 가우스 분포나 지수 분포처럼 지수적으로 감쇠하는 꼬리에서 뽑은 수많은 독립 추출들의 최댓값을 적절히 이동·스케일링했을 때 나타나는 극한 분포로서 극단값 이론에서 자연스럽게 등장하며 :cite:`Gumbel.1954`, :citet:`McFadden.1974` 에서는 경제적 선택을 모델링하기 위해 이를 도입했습니다.
 
 <!--en:cabb008d-->
-**명제 (Gumbel 잡음은 소프트맥스를 낳는다).** *$\epsilon_1,\dots,\epsilon_K$ 가 독립인 표준 Gumbel 확률 변수이면 잡음 섞인 argmax는 소프트맥스 분포를 따른다.*
+**명제 (Gumbel 잡음과 소프트맥스).** *$\epsilon_1,\dots,\epsilon_K$ 가 독립인 표준 Gumbel 확률 변수이면 잡음 섞인 argmax는 소프트맥스 분포를 따릅니다.*
 
 <!--en:a2153339-->
 **증명.** $S=\sum_j e^{z_j}$ 라 둡시다. 교란된 각 점수 $z_j+\epsilon_j$ 의 누적 분포 함수는 $G(t-z_j)=\exp(-e^{z_j}e^{-t})$ 입니다. 선택지 $k$ 가 점수 $t=z_k+\epsilon_k$ 를 얻었다는 조건 아래에서, 독립성에 의해 나머지 $K-1$ 개 선택지가 모두 $t$ 아래에 머물 확률은 $\prod_{j\ne k}\exp(-e^{z_j}e^{-t})=\exp\bigl(-(S-e^{z_k})e^{-t}\bigr)$ 입니다. 여기에 $t=z_k+\epsilon_k$ 의 밀도 $e^{z_k}e^{-t}\exp(-e^{z_k}e^{-t})$ 를 곱해 $t$ 에 대해 적분하고 $v=e^{-t}$ 로 치환하면 다음을 얻습니다.
@@ -347,7 +347,7 @@ Gumbel 누적 분포 함수들의 곱이 여전히 Gumbel 누적 분포 함수�
 경험적 상대빈도는 $10^5$ 회 추출의 몬테카를로 잡음 수준인 수천분의 일 이내에서 $\mathrm{softmax}(\mathbf z/T)$ 와 일치합니다. 잡음 스케일을 두 배로 키우면 로짓을 절반으로 줄였을 때와 완전히 똑같은 방식으로 우승 비율이 평탄해집니다.
 
 <!--en:2962e934-->
-선택지가 두 개일 때 독립인 두 표준 Gumbel 확률 변수의 차이는 누적 분포 함수가 $\operatorname{sigmoid}(x)=1/(1+e^{-x})$ 인 로지스틱 분포를 따르므로, 이 *로짓*(logit) 모델은 $P(y=1)=\operatorname{sigmoid}(z_1-z_2)$ 를 낳습니다. 시그모이드는 스케일을 조정한 가우스 누적 분포 함수를 아주 가깝게 따라가므로(모든 $x$ 에서 $|\operatorname{sigmoid}(1.7x)-\Phi(x)|<0.01$), 적합된 프로빗 모델과 로짓 모델은 평범한 예제들에서 거의 구분되지 않는 확률을 내놓습니다. 두 모델이 갈라지는 곳은 꼬리입니다. 큰 확신으로 잘못 레이블링된 이상치에서 로짓 손실은 점수 차이에 대해 선형으로만 커지는 반면, 프로빗 손실은 이차식으로 커져서 이상치가 프로빗 적합을 훨씬 강하게 끌어당깁니다(:exref:`ex_mdl-distributions-probit-logit`).
+선택지가 두 개일 때 독립인 두 표준 Gumbel 확률 변수의 차이는 누적 분포 함수가 $\operatorname{sigmoid}(x)=1/(1+e^{-x})$ 인 로지스틱 분포를 따르므로, 이 *로짓* 모델은 $P(y=1)=\operatorname{sigmoid}(z_1-z_2)$ 를 낳습니다. 시그모이드는 스케일을 조정한 가우스 누적 분포 함수를 아주 가깝게 따라가므로(모든 $x$ 에서 $|\operatorname{sigmoid}(1.7x)-\Phi(x)|<0.01$), 적합된 프로빗 모델과 로짓 모델은 평범한 예제들에서 거의 구분되지 않는 확률을 내놓습니다. 두 모델이 갈라지는 곳은 꼬리입니다. 큰 확신으로 잘못 레이블링된 이상치에서 로짓 손실은 점수 차이에 대해 선형으로만 커지는 반면, 프로빗 손실은 이차식으로 커져서 이상치가 프로빗 적합을 훨씬 강하게 끌어당깁니다(:exref:`ex_mdl-distributions-probit-logit`).
 
 <!--en:73c2844b-->
 ### 온도와 볼츠만 분포
@@ -407,7 +407,7 @@ $a+b$ 값이 클수록 밀도는 평균 주위로 더 좁게 집중되며, $a=b=
 이는 가상 빈도까지 합산한 뒤의 앞면 비율입니다. 사전 평균 $a/(a+b)$ 와 최대 가능도 추정량 $x/n$ 사이에 놓이며, $n$ 이 커짐에 따라 $x/n$ 으로 수렴합니다.
 
 <!--en:6718f61f-->
-한 가지 미묘한 차이에 주의합시다. 사전 분포가 동전 몇 번 던지기에 해당하는지는 어떤 요약값을 계산하느냐에 따라 달라집니다. 두 사후 매개변수가 모두 $1$ 보다 클 때 사후 최빈값은 $(a+x-1)/(a+b+n-2)$ 이므로, 최빈값 기준으로는 사전 분포가 앞면 $a-1$ 번과 뒷면 $b-1$ 번을 보태는 셈입니다. 규약을 한 번에 명확히 정리해 두면 *사후 평균의 가상 빈도는 $a$ 와 $b$ 인 반면, 사후 최빈값의 가상 빈도는 $a-1$ 과 $b-1$*입니다. 균등 사전 분포 $\mathrm{Beta}(1,1)$ 아래에서 평균은 가상의 앞면 한 번과 뒷면 한 번을 포함하지만, 최빈값은 하나도 포함하지 않습니다.
+한 가지 미묘한 차이에 주의합시다. 사전 분포가 동전 몇 번 던지기에 해당하는지는 어떤 요약값을 계산하느냐에 따라 달라집니다. 두 사후 매개변수가 모두 $1$ 보다 클 때 사후 최빈값은 $(a+x-1)/(a+b+n-2)$ 이므로, 최빈값 기준으로는 사전 분포가 앞면 $a-1$ 번과 뒷면 $b-1$ 번을 보태는 셈입니다. 규약을 한 번에 명확히 정리해 두면 *사후 평균의 가상 빈도는 $a$ 와 $b$ 인 반면, 사후 최빈값의 가상 빈도는 $a-1$ 과 $b-1$ 입니다*. 균등 사전 분포 $\mathrm{Beta}(1,1)$ 아래에서 평균은 가상의 앞면 한 번과 뒷면 한 번을 포함하지만, 최빈값은 하나도 포함하지 않습니다.
 
 <!--en:0e08e91e-->
 균등 사전 분포를 둔 이 장의 동전으로 돌아가면, 13번 중 앞면 9번은 $\mathrm{Beta}(1,1)$ 을 $\mathrm{Beta}(10,5)$ 로 갱신합니다. 사후 평균은 $10/15=2/3$ 인데, 이는 *라플라스의 계승 규칙*(Laplace's rule of succession) $(x+1)/(n+2)$ 로 알려진 고전 공식입니다 :cite:`Laplace.1814`. 사후 최빈값 $9/13$ 은 최대 가능도 추정량과 일치하며, 표준 편차는 $\sqrt{(2/3)(1/3)/16}\approx0.118$ 입니다.
@@ -419,10 +419,10 @@ $a+b$ 값이 클수록 밀도는 평균 주위로 더 좁게 집중되며, $a=b=
 다음번 던지기가 앞면이 나올 확률에는 어떤 값을 부여해야 할까요? $\theta$ 가 주어졌을 때 그 확률은 $\theta$ 이므로, 사후 믿음 전체에 대해 평균을 내면 $P(\text{heads}\mid x)=\int_0^1\theta\,p(\theta\mid x)\,d\theta=\mathbb{E}[\theta\mid x]$ 가 됩니다. 우리 동전에서 그 예측 확률은 $2/3$ 입니다. 즉 라플라스의 규칙이 곧장 다음 앞면의 확률을 줍니다.
 
 <!--en:9b62746d-->
-켤레성 덕분에 베이즈 정리의 정규화 적분을 직접 계산할 필요가 없었습니다. 만약 사전 분포가 켤레 사전 분포가 아니라면 어떨까요? 1차원에서는 촘촘한 $\theta$ 격자 위에서 사전 분포와 가능도의 곱을 평가한 뒤 합으로 나누어 정규화하면 그만입니다. :numref:`sec_mdl-bayesian-computation` 에서 로지스틱 회귀 가중치 위에 두는 것과 같은 종류인 자연 매개변수 위의 가우시안 사전 분포 $\eta\sim\mathcal N(0,1)$ 을 생각해 봅시다. 이는 동전이 아마 공정한 상태 근처일 것이라는 믿음을 담고 있으며 베르누이 가능도와 켤레를 이루지 않습니다. 변수 변환을 해 보면 $\theta$ 공간에서의 밀도는 표준 가우스 밀도 $\phi$ 에 대해 $\phi(\eta)/\bigl(\theta(1-\theta)\bigr)$ 가 되어 베타 밀도가 아니기 때문입니다. 같은 격자 위에서 두 사전 분포의 사후 분포를 모두 계산해 요약값을 비교해 봅시다.
+켤레성 덕분에 베이즈 정리의 정규화 적분을 직접 계산할 필요가 없었습니다. 만약 사전 분포가 켤레 사전 분포가 아니라면 어떨까요? 1차원에서는 촘촘한 $\theta$ 격자 위에서 사전 분포와 가능도의 곱을 평가한 뒤 합으로 나누어 정규화하면 그만입니다. :numref:`sec_mdl-bayesian-computation` 에서 로지스틱 회귀 가중치 위에 두는 것과 같은 종류인 자연 매개변수 위의 가우스 사전 분포 $\eta\sim\mathcal N(0,1)$ 을 생각해 봅시다. 이는 동전이 아마 공정한 상태 근처일 것이라는 믿음을 담고 있으며 베르누이 가능도와 켤레를 이루지 않습니다. 변수 변환을 해 보면 $\theta$ 공간에서의 밀도는 표준 가우스 밀도 $\phi$ 에 대해 $\phi(\eta)/\bigl(\theta(1-\theta)\bigr)$ 가 되어 베타 밀도가 아니기 때문입니다. 같은 격자 위에서 두 사전 분포의 사후 분포를 모두 계산해 요약값을 비교해 봅시다.
 
 <!--en:4c3d0be0-->
-균등 사전 분포 아래에서 격자 수치 적분은 평균 $0.667$, 표준 편차 $0.118$, 최빈값 $9/13\approx0.692$ 라는 $\mathrm{Beta}(10,5)$ 의 정확한 모멘트를 복원합니다. 로그 승산 위에 가우시안 사전 분포를 두면 사후 분포가 공정한 동전 쪽으로 당겨져 평균은 $0.644$, 최빈값은 $0.665$ 로 낮아지고 표준 편차도 $0.111$ 로 살짝 줄어듭니다. 격자 계산은 켤레 사전 분포만큼이나 비켤레 사전 분포도 손쉽게 처리하지만, 이는 오직 $\theta$ 가 스칼라일 때만 가능합니다. 고차원 매개변수 벡터로 확장되는 기법들은 :numref:`sec_mdl-bayesian-computation` 에서 다룹니다. :numref:`fig_mdl-prob-beta-posterior` 에서는 던지기 횟수가 쌓일수록 베타 사후 분포가 어떻게 예리해지는지 시각화합니다.
+균등 사전 분포 아래에서 격자 수치 적분은 평균 $0.667$, 표준 편차 $0.118$, 최빈값 $9/13\approx0.692$ 라는 $\mathrm{Beta}(10,5)$ 의 정확한 모멘트를 복원합니다. 로그 승산 위에 가우스 사전 분포를 두면 사후 분포가 공정한 동전 쪽으로 당겨져 평균은 $0.644$, 최빈값은 $0.665$ 로 낮아지고 표준 편차도 $0.111$ 로 살짝 줄어듭니다. 격자 계산은 켤레 사전 분포만큼이나 비켤레 사전 분포도 손쉽게 처리하지만, 이는 오직 $\theta$ 가 스칼라일 때만 가능합니다. 고차원 매개변수 벡터로 확장되는 기법들은 :numref:`sec_mdl-bayesian-computation` 에서 다룹니다. :numref:`fig_mdl-prob-beta-posterior` 에서는 던지기 횟수가 쌓일수록 베타 사후 분포가 어떻게 예리해지는지 시각화합니다.
 
 <!--en:cddbce70-->
 ![동전 편향 $\theta$ 의 베이지안 업데이트. 왼쪽: 평평한 $\mathrm{Beta}(1,1)$ 사전 분포. 가운데: 참 편향이 $\theta^\ast=0.7$ (점선)인 동전을 13번 던져 앞면이 9번 나온 뒤의 $\mathrm{Beta}(10,5)$ 사후 분포로, 평균은 $2/3$ 이고 표준 편차는 $0.12$ 입니다. 오른쪽: 130번 던진 뒤의 $\mathrm{Beta}(91,41)$ 사후 분포로 표준 편차는 $0.04$ 입니다. 매 업데이트마다 관측된 앞면과 뒷면 수가 가상 빈도에 더해지며 사후 분포의 폭은 $1/\sqrt{n}$ 처럼 줄어듭니다.](../img/mdl-prob-beta-posterior.svg)
@@ -437,7 +437,7 @@ $a+b$ 값이 클수록 밀도는 평균 주위로 더 좁게 집중되며, $a=b=
 **명제 (켤레 사전 분포).** *:eqref:`eq_mdl-exp_family` 의 가능도와 그 자연 매개변수 위의 사전 분포*
 
 <!--en:1dd6cab9-->
-*를 생각하자. 여기서 $\boldsymbol\nu\in\mathbb R^d$ 와 $\kappa\in\mathbb R$ 는 밀도가 정규화 가능하도록 선택한다. $n$ 개의 독립 관측 $\mathbf x_1,\dots,\mathbf x_n$ 을 본 뒤 사후 분포는 정확히 같은 형태를 유지하며, $\boldsymbol\nu$ 는 $\boldsymbol\nu+\sum_i T(\mathbf x_i)$ 로, $\kappa$ 는 $\kappa+n$ 으로 갱신된다.*
+*를 생각합시다. 여기서 $\boldsymbol\nu\in\mathbb R^d$ 와 $\kappa\in\mathbb R$ 은 밀도가 정규화 가능하도록 선택합니다. $n$ 개의 독립 관측 $\mathbf x_1,\dots,\mathbf x_n$ 을 본 뒤 사후 분포는 정확히 같은 형태를 유지하며, $\boldsymbol\nu$ 는 $\boldsymbol\nu+\sum_i T(\mathbf x_i)$ 로, $\kappa$ 는 $\kappa+n$ 으로 갱신됩니다.*
 
 <!--en:8873285a-->
 **증명.** $\boldsymbol\eta$ 에 의존하지 않는 인자들을 버리면 가능도는 $\exp\bigl(\boldsymbol\eta^\top\sum_i T(\mathbf x_i)-nA(\boldsymbol\eta)\bigr)$ 을 보탭니다. 여기에 사전 분포를 곱하면 지수가 한 줄로 합쳐집니다.
@@ -476,14 +476,14 @@ $a+b$ 값이 클수록 밀도는 평균 주위로 더 좁게 집중되며, $a=b=
 ## 연습 문제
 
 <!--en:a1640575-->
-1. **지수 경주.** $m$ 개의 독립 사건 흐름에서 다음 사건까지의 대기 시간처럼 $X_1,\dots,X_m$ 이 서로 독립이고 $X_i\sim\mathrm{Exp}(\lambda_i)$ 라고 합시다.
+1. **지수 경주**. $m$ 개의 독립 사건 흐름에서 다음 사건까지의 대기 시간처럼 $X_1,\dots,X_m$ 이 서로 독립이고 $X_i\sim\mathrm{Exp}(\lambda_i)$ 라고 합시다.
     1. $\min_i X_i\sim\mathrm{Exp}\bigl(\sum_i\lambda_i\bigr)$ 임을 보이십시오.
     1. $j$ 번째 흐름이 가장 먼저 발생할 확률이 $P\bigl(X_j=\min_i X_i\bigr)=\lambda_j/\sum_i\lambda_i$ 임을 보이십시오.
     1. $V_1,\dots,V_K$ 가 독립인 $\mathrm{Exp}(1)$ 변수들이고 $\mathbf z\in\mathbb R^K$ 가 로짓 벡터라고 합시다. (b)를 이용해 $\operatorname{argmax}_k\,(z_k-\log V_k)$ 가 :eqref:`eq_mdl-exp_family_softmax` 의 소프트맥스 확률을 따름을 보이십시오. $-\log V_k$ 는 표준 Gumbel 분포를 따르므로 이는 Gumbel 잡음이 소프트맥스를 낳는다는 사실의 두 번째 증명이 됩니다.
    :exlabel:`ex_mdl-distributions-exponential-races`
 
 <!--en:7dcf7bc5-->
-1. **정수 위의 최대 엔트로피.** 고정된 평균 $m>0$ 을 갖는 $\{0,1,2,\dots\}$ 위의 분포 $(p_0,p_1,p_2,\dots)$ 를 생각해 봅시다.
+1. **정수 위의 최대 엔트로피**. 고정된 평균 $m>0$ 을 갖는 $\{0,1,2,\dots\}$ 위의 분포 $(p_0,p_1,p_2,\dots)$ 를 생각해 봅시다.
     1. 라그랑주 승수(:numref:`subsec_mdl-lagrange-multipliers`)를 이용해 $\sum_k p_k=1$ 과 $\sum_k k\,p_k=m$ 제약 아래에서 섀넌 엔트로피 $H[p]=-\sum_k p_k\log p_k$ 를 최대화하십시오. 정류점이 기하 분포 $p_k=(1-r)\,r^k$ 임을 보이고, $r$ 을 $m$ 으로 나타내십시오.
     1. $h(k)=1/k!$ 에 대한 상대 엔트로피 $H_h[p]=-\sum_k p_k\log\bigl(p_k/h(k)\bigr)$ 에 대해 같은 유도를 반복하고, 정류점이 $\mathrm{Poisson}(m)$ 임을 보이십시오.
     1. $m=4$ 에서 두 분포의 섀넌 엔트로피를 수치적으로 계산하십시오. 어느 쪽이 더 크며, 왜 반드시 그래야 합니까? 두 분포 아래에서 $P(X\ge15)$ 를 비교하십시오. 기저 측도의 선택은 큰 빈도에 관한 어떤 가정을 인코딩합니까?
@@ -491,7 +491,7 @@ $a+b$ 값이 클수록 밀도는 평균 주위로 더 좁게 집중되며, $a=b=
    :exlabel:`ex_mdl-distributions-max-entropy-integers`
 
 <!--en:e793a596-->
-1. **로그 분배 함수로부터 구하는 모멘트.** :eqref:`eq_mdl-exp_family_moment` 의 모멘트 성질과 그 이계 형태 $\nabla^2A=\textrm{Cov}(T)$ 는 모멘트 계산을 미분으로 바꾸어 줍니다.
+1. **로그 분배 함수로부터 구하는 모멘트**. :eqref:`eq_mdl-exp_family_moment` 의 모멘트 성질과 그 이계 형태 $\nabla^2A=\textrm{Cov}(T)$ 는 모멘트 계산을 미분으로 바꾸어 줍니다.
     1. 푸아송 분포에서는 $A(\eta)=e^\eta$ 입니다. $A$ 로부터 평균과 분산을 유도하십시오. 함수 $A$ 의 어떤 성질 때문에 두 값이 같아집니까?
     1. 가우스 분포에서 자연 매개변수는 $\eta_1=\mu/\sigma^2$, $\eta_2=-1/(2\sigma^2)$ 입니다. $A=-\eta_1^2/(4\eta_2)-\frac12\log(-2\eta_2)$ 임을 보이고, 이를 미분해 $\mathbb{E}[x]$, $\mathbb{E}[x^2]$, $\textrm{Var}(x)$, $\textrm{Cov}(x,x^2)$ 를 복원하십시오.
     1. 위치 $\mu$ 가 고정되고 스케일이 $b$ 인 라플라스 분포는 충분 통계량 $T(x)=|x-\mu|$ 를 갖습니다. 이를 :eqref:`eq_mdl-exp_family` 형태로 쓰고, $A$ 를 이용해 $\mathbb{E}\,|x-\mu|$ 와 $\textrm{Var}|x-\mu|$ 를 계산하십시오. 결과를 라플라스 분산 $2b^2$ 과 대조해 확인하십시오.
@@ -499,7 +499,7 @@ $a+b$ 값이 클수록 밀도는 평균 주위로 더 좁게 집중되며, $a=b=
    :exlabel:`ex_mdl-distributions-log-partition-moments`
 
 <!--en:b67b2ede-->
-1. [code] **프로빗과 로짓.** 점수 차이가 $m=z_1-z_2$ 인 두 클래스에서 로짓 모델은 $P(y=1)=\operatorname{sigmoid}(m)$ 을 주고, 잡음 스케일 $s$ 인 프로빗 모델은 $P(y=1)=\Phi\bigl(m/(\sqrt2\,s)\bigr)$ 를 줍니다.
+1. [code] **프로빗과 로짓**. 점수 차이가 $m=z_1-z_2$ 인 두 클래스에서 로짓 모델은 $P(y=1)=\operatorname{sigmoid}(m)$ 을 주고, 잡음 스케일 $s$ 인 프로빗 모델은 $P(y=1)=\Phi\bigl(m/(\sqrt2\,s)\bigr)$ 를 줍니다.
     1. 독립인 두 표준 Gumbel 변수의 차이가 누적 분포 함수 $\operatorname{sigmoid}(x)$ 를 가짐을 보이십시오. 표준 Gumbel 분포의 분산은 $\pi^2/6$ 입니다. 누적 분포 함수가 $\operatorname{sigmoid}(cx)$ 인 분포가 표준 가우스 분포처럼 분산 1을 갖게 하는 스케일 $c$ 를 구하십시오.
     1. $\max_x|\operatorname{sigmoid}(cx)-\Phi(x)|$ 를 최소화하는 스케일 $c$ 와 그때의 최댓값을 수치적으로 구하십시오. 왜 이 스케일은 (a)의 스케일보다 작습니까?
     1. 클래스 2에 속하는 예제 하나가 $m>0$ 으로 결정 경계 반대편에 잘못 놓여 있습니다. 로짓 모델 아래에서 그 음의 로그 가능도 $-\log\operatorname{sigmoid}(-m)$ 이 $m$ 과 $m+e^{-m}$ 사이에 놓이며 $m$ 에 대한 도함수가 1보다 작음을 보이십시오. $x>0$ 에 대한 부등식 $\frac{x}{1+x^2}\,\phi(x)\le1-\Phi(x)\le\frac{\phi(x)}{x}$ 을 이용해 프로빗 모델 아래에서의 음의 로그 가능도 $-\log\Phi\bigl(-m/(\sqrt2\,s)\bigr)$ 이 $m^2/(4s^2)$ 처럼 커지며 그 도함수가 $m$ 에 대해 선형으로 커짐을 보이십시오.
@@ -507,20 +507,20 @@ $a+b$ 값이 클수록 밀도는 평균 주위로 더 좁게 집중되며, $a=b=
    :exlabel:`ex_mdl-distributions-probit-logit`
 
 <!--en:51ae1622-->
-1. **최소 범주형 지수족.** ● 범주형 결과를 클래스 확률이 $\mathbf p=\mathrm{softmax}(\mathbf z)$ 인 원-핫 벡터 $\mathbf x\in\{0,1\}^K$ 로 인코딩하고, $T(\mathbf x)=\mathbf x$, 자연 매개변수 $\mathbf z$, $A(\mathbf z)=\log\sum_ke^{z_k}$ 인 지수족으로 씁시다.
+1. **최소 범주형 지수족**. ● 범주형 결과를 클래스 확률이 $\mathbf p=\mathrm{softmax}(\mathbf z)$ 인 원-핫 벡터 $\mathbf x\in\{0,1\}^K$ 로 인코딩하고, $T(\mathbf x)=\mathbf x$, 자연 매개변수 $\mathbf z$, $A(\mathbf z)=\log\sum_ke^{z_k}$ 인 지수족으로 씁시다.
     1. $\nabla^2 A(\mathbf z)$ 를 계산하여 원-핫 벡터 $\mathbf x$ 의 공분산 $\operatorname{diag}(\mathbf p)-\mathbf p\mathbf p^\top$ 와 같음을 보이십시오. 모든 원-핫 벡터는 $\mathbf x\mathbf x^\top=\operatorname{diag}(\mathbf x)$ 를 만족합니다. $\nabla^2A(\mathbf z)\,\mathbf 1=\mathbf 0$ 임을 보이고, 데이터셋의 음의 로그 가능도의 그레이디언트가 모든 $\mathbf z$ 에서 $\mathbf 1$ 에 직교함을 보이십시오. 시작점 $\mathbf z_0$ 에서 작은 스텝 크기로 로짓 위에서 경사 하강법을 실행하며 데이터에는 모든 클래스가 등장한다고 합시다. 경사 하강법이 결코 바꾸지 않는 $\mathbf z$ 의 함수는 무엇입니까? 따라서 최소화점들 가운데 어느 점으로 수렴합니까?
     1. $z_K=0$ 으로 고정합시다. 그러면 $\boldsymbol\eta=(z_1,\dots,z_{K-1})$ 과 $T(\mathbf x)=(x_1,\dots,x_{K-1})$ 로 이루어진 최소 표현을 얻습니다. 모든 $p_k>0$ 일 때마다 $\nabla^2A(\boldsymbol\eta)$ 가 양의 정부호임을 보이십시오. 클래스 빈도 $n_1,\dots,n_K$ 가 주어졌을 때 모멘트 매칭 조건 $\nabla A(\hat{\boldsymbol\eta})=\bar T$ 를 풀어 최대 가능도 추정량 $\hat{\boldsymbol\eta}$ 를 구하십시오. 어떤 클래스에서 $n_k=0$ 이면 어떤 일이 벌어집니까?
    :exlabel:`ex_mdl-distributions-minimal-categorical`
 
 <!--en:194c095c-->
-1. [code] **푸아송 회귀.** ● 빈도를 위한 일반화 선형 모델은 푸아송 분포의 자연 매개변수를 특성의 아핀 함수로 둡니다. 즉 $\eta_i=\mathbf w^\top\mathbf x_i+b$ 에 대해 $y_i\mid\mathbf x_i\sim\mathrm{Poisson}(e^{\eta_i})$ 입니다.
+1. [code] **푸아송 회귀**. ● 빈도를 위한 일반화 선형 모델은 푸아송 분포의 자연 매개변수를 특성의 아핀 함수로 둡니다. 즉 $\eta_i=\mathbf w^\top\mathbf x_i+b$ 에 대해 $y_i\mid\mathbf x_i\sim\mathrm{Poisson}(e^{\eta_i})$ 입니다.
     1. :eqref:`eq_mdl-exp_family_nll` 의 음의 로그 가능도를 이용해 손실을 $(\mathbf w,b)$ 의 함수로 쓰고, 그레이디언트와 헤세 행렬을 구하십시오. 손실이 볼록함을 보이십시오. 그레이디언트가 0이라는 조건은 적합된 평균 $\hat m_i=e^{\hat\eta_i}$ 들에 어떤 방정식들을 부과합니까?
-    1. $\mathbf x_i\sim\mathcal N(\mathbf 0,\mathbf I_2)$, $\mathbf w=(-0.3,1.0)$, $b=0.5$ 로 예제 $n=1000$ 개를 생성하십시오. 0에서 출발하여 손실 $L$ 에 대해 스텝 $\mathbf u\leftarrow\mathbf u-\bigl(\nabla^2L(\mathbf u)\bigr)^{-1}\nabla L(\mathbf u)$ 를 반복하는 뉴턴 방법으로 $\mathbf u=(\mathbf w,b)$ 를 적합하고, 해에서 (a)의 방정식들이 성립하는지 확인하십시오.
+    1. $\mathbf x_i\sim\mathcal N(\mathbf 0,\mathbf I_2)$, $\mathbf w=(-0.3,1.0)$, $b=0.5$ 로 예제 $n=1000$ 개를 생성하십시오. 0에서 출발하여 손실 $L$ 에 대해 스텝 $\mathbf u\leftarrow\mathbf u-\bigl(\nabla^2L(\mathbf u)\bigr)^{-1}\nabla L(\mathbf u)$ 를 반복하는 뉴턴법으로 $\mathbf u=(\mathbf w,b)$ 를 적합하고, 해에서 (a)의 방정식들이 성립하는지 확인하십시오.
     1. 평균이 $1$ 인 독립 변수 $g_i\sim\mathrm{Gamma}(1,1)$ 을 각 속도에 곱해 조건부 평균은 $e^{\eta_i}$ 로 유지하되 빈도가 과산포를 띠게 만드십시오. 그러한 데이터셋 $200$ 개와 승수를 곱하지 않은 데이터셋 $200$ 개에 푸아송 모델을 적합하십시오. 데이터셋들에 걸친 추정값의 평균과 표준 편차를 비교하고, 평균의 거동을 (a)의 방정식들로 설명하십시오.
    :exlabel:`ex_mdl-distributions-poisson-regression`
 
 <!--en:a682c82f-->
-1. **자연 매개변수로부터 유도하는 켤레 사전 분포.** ● 스칼라 자연 매개변수 $\eta$ 에 대해 :eqref:`eq_mdl-exp_family_conjugate` 의 켤레 사전 분포는 $p(\eta)\propto\exp\bigl(\nu\,\eta-\kappa\,A(\eta)\bigr)$ 이며, 관측 $n$ 개는 이를 $\nu\to\nu+\sum_i T(x_i)$, $\kappa\to\kappa+n$ 으로 갱신합니다.
+1. **자연 매개변수로부터 유도하는 켤레 사전 분포**. ● 스칼라 자연 매개변수 $\eta$ 에 대해 :eqref:`eq_mdl-exp_family_conjugate` 의 켤레 사전 분포는 $p(\eta)\propto\exp\bigl(\nu\,\eta-\kappa\,A(\eta)\bigr)$ 이며, 관측 $n$ 개는 이를 $\nu\to\nu+\sum_i T(x_i)$, $\kappa\to\kappa+n$ 으로 갱신합니다.
     1. 푸아송 분포에서는 $\eta=\log\lambda$, $A(\eta)=e^\eta$ 입니다. 야코비 행렬을 포함해 $\eta$ 에서 $\lambda$ 로 변수 변환하여 $\lambda$ 위의 사전 분포가 감마 분포임을 보이십시오. 형상과 속도를 식별하고, 업데이트 규칙이 :numref:`subsec_mdl-other-conjugate-pairs` 의 감마 사후 분포를 재현하는지 확인하십시오.
     1. 베르누이 분포에서는 $\eta=\log\frac{\theta}{1-\theta}$, $A(\eta)=\log(1+e^\eta)$ 입니다. $\theta$ 위의 사전 분포가 $\mathrm{Beta}(\nu,\kappa-\nu)$ 임을 보이고, 정규화 가능한 $(\nu,\kappa)$ 의 범위를 구하십시오.
     1. 로짓 위의 평평한 사전 분포 $\nu=\kappa=0$ 을 택합시다. 이는 $\theta$ 위에 어떤 밀도를 유도하며, 그 밀도는 정규화 가능합니까? $n$ 번 던지기에서 앞면 $x$ 번을 관측한 뒤 사후 분포는 언제 정규화 가능하며 그때의 평균은 무엇입니까? 이를 $\theta$ 위의 균등 사전 분포 $\mathrm{Beta}(1,1)$ 아래 사후 분포 :eqref:`eq_mdl-beta_posterior` 의 평균과 비교하십시오. 이 비교는 "평평한 사전 분포"라는 표현에 대해 무엇을 시사합니까?
@@ -533,7 +533,7 @@ $a+b$ 값이 클수록 밀도는 평균 주위로 더 좁게 집중되며, $a=b=
 지수족: 충분 통계량, 큐뮬런트, 최대 엔트로피, 켤레성<br>**정준 형태 $h(\mathbf{x})\exp(\boldsymbol{\eta}^\top T(\mathbf{x}) - A(\boldsymbol{\eta}))$ · 최대 엔트로피 · $\nabla A = \mathbb{E}[T]$ 및 $\nabla^2 A = \mathrm{Cov}(T)$ · 일반화 선형 모델 · 소프트맥스의 기원 · 켤레 사전 분포**
 
 <!--en:75ed21f2-->
-::: {.slide title="네 가지 회귀, 네 가지 손실, 단 하나의 그레이디언트"}
+::: {.slide title="네 가지 회귀와 손실, 단일 그레이디언트"}
 
 <!--en:e02fdbdc-->
 [동기]{.kicker}
@@ -744,7 +744,7 @@ $a+b$ 값이 클수록 밀도는 평균 주위로 더 좁게 집중되며, $a=b=
 의사결정자가 잡음이 더해진 점수가 가장 높은 클래스 $y = \operatorname{argmax}_{k \in \{1,\dots,K\}}(z_k + \epsilon_k)$ 를 고른다고 하자:
 
 <!--en:6ea75f09-->
-- **가우시안 잡음 ($\epsilon_k \sim \mathcal{N}(0, s^2)$)이 $K > 2$ 에서 막히는 이유**: **프로빗** 모델 $P(y=1) = \Phi\!\left(\frac{z_1 - z_2}{\sqrt{2}s}\right)$ 은 $K \ge 3$ 이 되는 순간 닫힌 형태가 없는 $(K-1)$ 차원 수치 적분을 요구한다.
+- **가우스 잡음 ($\epsilon_k \sim \mathcal{N}(0, s^2)$)이 $K > 2$ 에서 막히는 이유**: **프로빗** 모델 $P(y=1) = \Phi\!\left(\frac{z_1 - z_2}{\sqrt{2}s}\right)$ 은 $K \ge 3$ 이 되는 순간 닫힌 형태가 없는 $(K-1)$ 차원 수치 적분을 요구한다.
 
 <!--en:76138d81-->
 - **명제(Gumbel 잡음은 소프트맥스를 낳는다)**: $\epsilon_1, \dots, \epsilon_K$ 가 누적 분포 함수 $G(t) = \exp(-e^{-t})$ 를 갖는 독립 동일 분포 표준 **Gumbel** 변수이면 $z_j + \epsilon_j$ 의 누적 분포 함수는 $\exp(-e^{z_j}e^{-t})$ 이다. $S = \sum_{j=1}^K e^{z_j}$, $v = e^{-t}$ 로 두고 최고 점수 $t = z_k + \epsilon_k$ 에 대해 적분하면 해석적으로 닫힌다:
@@ -847,10 +847,10 @@ $T = 1$ 과 $T = 2$ 에서 $10^5$ 회 시행에 걸쳐 $\mathbf{z} = (2, 1, 0.1,
 1. $A'(\eta) = -\frac{1}{\eta} = \mathbf{\frac{1}{\lambda} = \mathbb{E}[X]}$ 이고, $A''(\eta) = \frac{1}{\eta^2} = \mathbf{\frac{1}{\lambda^2} = \mathrm{Var}(X)}$ 이다.
 
 <!--en:3dcfc7a4-->
-2. $\nabla_\eta \mathcal{L} = \mu - T(y)$ 에 의해 $\eta$ 에 대한 그레이디언트는 **$3 - 5 = -2$**이고 $\mathbf{w}$ 에 대한 그레이디언트는 **$-2\mathbf{x}$**이다(따라서 경사 하강법은 $\eta$ 를 키워 $\hat{\lambda}$ 를 $5$ 쪽으로 밀어 올린다).
+2. $\nabla_\eta \mathcal{L} = \mu - T(y)$ 에 의해 $\eta$ 에 대한 그레이디언트는 **$3 - 5 = -2$**, $\mathbf{w}$ 에 대한 그레이디언트는 **$-2\mathbf{x}$** (따라서 경사 하강법은 $\eta$ 를 키워 $\hat{\lambda}$ 를 $5$ 쪽으로 밀어 올린다).
 
 <!--en:a3bdbeb2-->
-3. $\hat{\mathbf{p}}_{\mathrm{MLE}} = (5/6, 0, 1/6, 0)$ 은 미관측 단어에 확률 0을 부여한다. $\mathrm{Dir}(1,1,1,1)$ 사후 분포는 $\mathrm{Dir}(6, 1, 2, 1)$ 이며 사후 평균은 **$(0.6, 0.1, 0.2, 0.1)$**이다.
+3. $\hat{\mathbf{p}}_{\mathrm{MLE}} = (5/6, 0, 1/6, 0)$ 은 미관측 단어에 확률 0을 부여한다. $\mathrm{Dir}(1,1,1,1)$ 사후 분포는 $\mathrm{Dir}(6, 1, 2, 1)$, 사후 평균은 **$(0.6, 0.1, 0.2, 0.1)$**.
 
 <!--en:4f655948-->
 ::: {.slide title="요약: 지수족"}

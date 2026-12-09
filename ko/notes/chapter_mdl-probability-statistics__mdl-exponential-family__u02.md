@@ -17,3 +17,4 @@ cedb4cf7: Korean SOV word order reorders inline tokens.
 a21bdc60: Korean SOV word order reorders inline tokens.
 c635a798: Korean SOV word order reorders inline tokens.
 77a2b94a: Korean SOV word order reorders inline tokens.
+- `3ad9ecc7`: §1.1 본문 보조정리 진술을 합니다체로 통일

@@ -10,3 +10,4 @@ fa20a712: Korean SOV word order reorders inline tokens.
 ee74887b: Korean SOV word order reorders inline tokens.
 4a488913: Korean SOV word order reorders inline tokens.
 d9e6501c: Korean SOV word order reorders inline tokens.
+- `78243f30`: §3.3 솔버 고유명 수식 구조 자연화

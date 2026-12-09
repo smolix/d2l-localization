@@ -13,3 +13,7 @@ cce47e23: Converted 'One-third' and 'nonzero'/'zero' to '3분의 1', '0이 아�
 15c4aa5e: Korean SOV word order reorders inline tokens.
 a56529a7: Korean SOV word order reorders inline tokens.
 491c1167: Korean SOV word order reorders inline tokens.
+- `b7601f70`: strip duplicate intra-file gloss (loss scaling) (§3.3)
+- `12bf018f`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `cc2647a3`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)
+- `aa5d80c8`: tighten slide_title/kicker noun phrase for viewport density & ~ prefix (§6.1)

@@ -47,3 +47,4 @@ f89e5627: Korean SOV word order reorders inline tokens.
 996deb64: Korean SOV word order reorders inline tokens.
 425ccea2: Korean SOV word order reorders inline tokens.
 91d272de: Korean SOV word order reorders inline tokens.
+- `57cc73a4`: 용어집 ‘확률 표본’(random samples) 정렬

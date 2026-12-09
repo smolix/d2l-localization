@@ -3,3 +3,4 @@
 c75f5092: Korean SOV word order reorders inline tokens.
 6560717a: Korean SOV word order reorders inline tokens.
 b648b5d9: Korean SOV word order reorders inline tokens.
+- `9a685631`: §1.1 formal 하십시오체 in exercises

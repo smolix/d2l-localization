@@ -14,7 +14,7 @@
 모든 잡음 수준을 차례로 거치려면 각 수준에 시간 레이블을 붙여 일렬로 세워야 합니다.
 
 <!--en:253436b9-->
-### 신호, 잡음 및 로그 신호 대 잡음비(log-SNR)
+### 신호, 잡음 및 로그 신호 대 잡음비
 
 <!--en:befcb7b0-->
 앞 절의 잡음 섞인 점 $\tilde{\mathbf{x}} = \mathbf{x}_0 + \sigma\boldsymbol\epsilon$ 은 $\sigma$ 가 시간에 따라 자라나면 하나의 경로가 됩니다. 이 경로는 데이터 크기를 그대로 둔 채 데이터가 무시할 수 있을 만큼 작아질 때까지 잡음을 키웁니다. 분산이 끝없이 커지기 때문에 이를 *분산 폭발*(variance-exploding, VE) 경로라 부릅니다. 이 경로 위의 신경망은 잡음과 함께 크기가 커지는 입력을 받아야 하므로, 하나의 가중치 집합이 크기 1인 입력과(Song과 Ermon의 CIFAR-10 모델의 경우) 그보다 50배 큰 입력을 동시에 처리해야 합니다. 그래서 대부분의 모델은 잡음이 커질수록 데이터를 축소해 모든 입력을 단위 크기 근처로 유지합니다. *가우스 경로*는 $t \in [0, 1]$ 위에서 정의된 함수 쌍 $\alpha_t$, $\sigma_t$ 로 잡음이 섞인 점을 다음과 같이 정의합니다.
@@ -29,7 +29,7 @@ DDPM :cite:`ho2020denoising` 의 *분산 보존*(variance-preserving, VP) 경로
 $0.1$ 과 $20$ 이라는 숫자는 임의로 고른 것이 아닙니다. DDPM의 첫 스텝과 마지막 스텝 분산인 $10^{-4}$ 과 $0.02$ 에 전체 스텝 수 $1{,}000$ 을 곱한 값이며, 다음 소절에서 이산 스텝들이 어떻게 연속 감쇠율이 되는지 살펴봅니다. 경로 끝에서 $\bar\alpha_1 = e^{-10.05} \approx 4 \cdot 10^{-5}$ 이므로 실용적인 모든 목적에서 순수 잡음과 다름없습니다. 시간을 따라 한 점을 추적하면 VP 경로는 원점으로 끌려가는 무작위 보행인 Ornstein–Uhlenbeck 과정(:numref:`sec_mdl-ornstein-uhlenbeck`)을 점점 빨라지는 시계 위에서 수행합니다. 복원 인력과 잡음 분산 모두 $\beta(t)$ 에 비례하는데, 이 값이 출발점보다 끝점에서 200배 더 크기 때문입니다.
 
 <!--en:163cbdaa-->
-플로 매칭과 정류 흐름(Rectified Flow) :cite:`Lipman.Chen.BenHamu.ea.2022,Liu.Gong.Liu.2022,Albergo.Boffi.VandenEijnden.2023` 의 *선형 경로*(linear path)는 각 깨끗한 점에서 잡음까지 직선을 긋습니다:
+플로 매칭과 정류 흐름(rectified flow) :cite:`Lipman.Chen.BenHamu.ea.2022,Liu.Gong.Liu.2022,Albergo.Boffi.VandenEijnden.2023` 의 *선형 경로*(linear path)는 각 깨끗한 점에서 잡음까지 직선을 긋습니다:
 
 <!--en:8c23b723-->
 정확히 순수 잡음에서 끝나는 가장 단순한 경로이며, 각 표본은 자신의 직선을 따라 일정한 속력으로 이동합니다. 이 단순함 덕분에 선형 경로는 이 장의 기본 모델이자 2024년 이후 수많은 이미지 생성기 :cite:`Esser.Kulal.Blattmann.ea.2024` 의 표준 경로로 자리 잡았습니다.
@@ -270,7 +270,7 @@ $t = 0.1$ 에서의 하한선은 단일 모드 해석적 추정치와 $0.01$ 이
    :exlabel:`ex_gaussian-paths-v-to-velocity`
 
 <!--en:78362d2f-->
-1. **속도, 잡음 및 깨끗한 점 타깃**. 선형 경로에서 $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ 의 사후 평균을 취해 봅시다.
+1. **속도, 잡음 및 깨끗한 점 타깃**. 선형 경로에서 $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ 의 사후 평균을 취하십시오.
     1. 주변 속도가 $(\mathbf{x} - \hat{\mathbf{x}}_0)/t$ 와 $(\hat{\boldsymbol\epsilon} - \mathbf{x})/(1 - t)$ 양쪽 모두와 같음을 보이십시오.
     1. 첫 번째 문항에 의해 $\hat{\mathbf{x}}_0$ 의 오차는 $t$ 로 나뉘어 속도에 전달되고, $\hat{\boldsymbol\epsilon}$ 의 오차는 $1 - t$ 로 나뉘어 전달됩니다. 각 예측은 경로의 어느 쪽 끝 근처에서 속도를 구하기에 부적합하며, 이는 왜 잡음 모델을 $\alpha = 0$ 에서 결코 질의하지 않는지 어떻게 설명해 줍니까? (:numref:`sec_mdl-flow-matching-transport` 의 :exref:`ex_mdl-flow-matching-transport-target-conditioning` 에서는 코사인 경로 위의 모든 타깃 간 오차 전파를 계산합니다.)
     1. $\mathbf{u}_{\boldsymbol\theta} = (\mathbf{x} - \hat{\mathbf{x}}_{0,\boldsymbol\theta})/t$ 의 속도 손실은 $1/t^2$ 가중치를 곱한 깨끗한 점 손실 $\mathbb{E}\|\hat{\mathbf{x}}_{0,\boldsymbol\theta} - \mathbf{x}_0\|^2$ 과 같고, $\mathbf{u}_{\boldsymbol\theta} = (\hat{\boldsymbol\epsilon}_{\boldsymbol\theta} - \mathbf{x})/(1 - t)$ 의 속도 손실은 $1/(1 - t)^2$ 가중치를 곱한 잡음 손실과 같음을 보이십시오. 가중치를 주지 않은 두 손실 각각에 비해 플로 매칭은 어느 시간대를 더 강조합니까?
@@ -357,14 +357,14 @@ $t = 0.1$ 에서의 하한선은 단일 모드 해석적 추정치와 $0.01$ 이
 분산 폭발(VE) 경로 $\tilde{\mathbf{x}}_t = \mathbf{x}_0 + \sigma_t\boldsymbol\epsilon$ 은 입력 노름을 50배까지 키우는 반면, 현대 스케줄은 잡음 $\sigma_t$ 가 커질 때 신호 계수 $\alpha_t$ 를 줄여 입력을 $O(1)$ 로 유지한다:
 
 <!--en:c9cd8648-->
-- **분산 보존 (VP / DDPM)**: 선형 잡음 감쇠율 $\beta(t) = 0.1 + 19.9t$ 를 통해 $\alpha_t^2 + \sigma_t^2 = 1$ 을 강제한다:
+- **분산 보존(VP / DDPM)**: 선형 잡음 감쇠율 $\beta(t) = 0.1 + 19.9t$ 를 통해 $\alpha_t^2 + \sigma_t^2 = 1$ 을 강제한다:
   $$\bar\alpha_t = \alpha_t^2 = \exp\!\Big(-\int_0^t \beta(r)\,dr\Big)$$
 
 <!--en:b689d64e-->
 - **선형 경로 (플로 매칭 / 정류 흐름)**: $t \in [0, 1]$ 동안 일정한 속력의 직선으로 $\mathbf{x}_0$ 와 $\boldsymbol\epsilon$ 을 잇는다: $\alpha_t = 1 - t$, $\sigma_t = t$.
 
 <!--en:187b8cae-->
-::: {.slide title="공유 시계: 로그 신호 대 잡음비(log-SNR)"}
+::: {.slide title="공유 시계: 로그 신호 대 잡음비"}
 
 <!--en:7a28b62e-->
 [스케줄 간 동치성]{.kicker}
@@ -394,7 +394,7 @@ $t \in \{0.1, 0.5, 0.9\}$ 에서 `GaussianPath.vp()`와 `GaussianPath.linear()`�
 [이산 시간 순방향 과정]{.kicker}
 
 <!--en:f064a467-->
-Ho 외 (2020)는 각 스텝 $k = 1, \ldots, T$ 마다 상태를 $\sqrt{1 - \beta_k}$ 배 축소하고 독립 가우스 잡음 $\sqrt{\beta_k}\,\boldsymbol\epsilon_k$ 를 주입하는 $T$-스텝 마르코프 연쇄로 DDPM을 정의했다:
+Ho 외 (2020)는 각 스텝 $k = 1, \ldots, T$ 마다 상태에 $\sqrt{1 - \beta_k}$ 를 곱해 감쇠시키고 독립 가우스 잡음 $\sqrt{\beta_k}\,\boldsymbol\epsilon_k$ 를 주입하는 $T$-스텝 마르코프 연쇄로 DDPM을 정의했다:
 
 <!--en:68ddb002-->
 - **닫힌 형태의 $k$-스텝 주변 분포**: 독립 가우스 분포의 분산은 더해지므로 $k$ 스텝 합성은 $\bar\alpha_k = \prod_{j=1}^k (1 - \beta_j)$ 를 써서 $\mathbf{x}_0$ 로부터의 단일 추출로 축약된다:
@@ -410,7 +410,7 @@ Ho 외 (2020)는 각 스텝 $k = 1, \ldots, T$ 마다 상태를 $\sqrt{1 - \beta
 [플로 매칭 정식화]{.kicker}
 
 <!--en:b6a4afd3-->
-- **조건부 속도 $\dot{\mathbf{x}}_t = \dot\alpha_t\mathbf{x}_0 + \dot\sigma_t\boldsymbol\epsilon$**: 단일 쌍의 속도(선형 경로에서는 $\boldsymbol\epsilon - \mathbf{x}_0$)로, 서로 다른 쌍의 현(chord)들이 공간 곳곳에서 교차한다.
+- **조건부 속도 $\dot{\mathbf{x}}_t = \dot\alpha_t\mathbf{x}_0 + \dot\sigma_t\boldsymbol\epsilon$**: 단일 쌍의 속도(선형 경로에서는 $\boldsymbol\epsilon - \mathbf{x}_0$)로, 서로 다른 쌍의 현들이 공간 곳곳에서 교차한다.
 
 <!--en:e743313d-->
 - **주변 속도장 $\mathbf{u}_t(\mathbf{x})$**: $(\mathbf{x}, t)$ 를 지나는 모든 궤적의 사후 평균 속도로, $p_t$ 를 수송하는 단일값 벡터장을 정의한다.
@@ -581,7 +581,7 @@ $10^6$ 개의 몬테카를로 표본으로 훈련된 선형 속도 신경망(`em
 - **함정 3: 유한 데이터셋 암기**: $N$ 개 점으로 이루어진 작은 데이터셋의 경험적 최적해는 $N$ 개 디랙 델타 질량의 정확한 사후 평균으로 훈련 표본을 그대로 암기한다(연습 문제 17.2.5). 신경망이 일반화하는 것은 아키텍처의 귀납적 편향이 공간 전반의 속도장을 매끄럽게 평활화하기 때문이다.
 
 <!--en:16e1ee8b-->
-::: {.slide title="개념 확인: log-SNR 시계와 타깃 변환"}
+::: {.slide title="개념 점검: log-SNR 시계와 타깃 변환"}
 
 <!--en:929b7671-->
 [이해도 점검]{.kicker}
@@ -614,13 +614,13 @@ $10^6$ 개의 몬테카를로 표본으로 훈련된 선형 속도 신경망(`em
 ::: {.slide title="요약: 가우스 경로와 동치 타깃들"}
 
 <!--en:c5a222f8-->
-[핵심 정리]{.kicker}
+[핵심 요약]{.kicker}
 
 <!--en:d35f4855-->
 | 개념 / 경로 | 수학적 정의 | 핵심 성질 / 불변량 | 확산 모델에서의 실용적 역할 |
 
 <!--en:5d475d12-->
-| **분산 보존 (VP)** | $\mathbf{x}_t = \sqrt{\bar\alpha_t}\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\boldsymbol\epsilon$ | $\alpha_t^2 + \sigma_t^2 = 1$; 격자 위 이산 DDPM 연쇄 | 단위 분산 입력의 단위 분산 유지; $\alpha_1 \approx 0.007 > 0$ |
+| **분산 보존(VP)** | $\mathbf{x}_t = \sqrt{\bar\alpha_t}\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\boldsymbol\epsilon$ | $\alpha_t^2 + \sigma_t^2 = 1$; 격자 위 이산 DDPM 연쇄 | 단위 분산 입력의 단위 분산 유지; $\alpha_1 \approx 0.007 > 0$ |
 
 <!--en:37badb4d-->
 | **선형 경로 (플로 매칭)** | $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\boldsymbol\epsilon$ | 직선 조건부 경로; 속도 $\boldsymbol\epsilon - \mathbf{x}_0$ | 등속으로 정확한 순수 잡음 $(\alpha_1 = 0, \sigma_1 = 1)$ 도달 |

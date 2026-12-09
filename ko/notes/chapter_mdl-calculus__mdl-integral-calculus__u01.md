@@ -15,3 +15,13 @@ c5b466c7: Korean SOV word order reorders inline tokens.
 cce2750c: Korean SOV word order reorders inline tokens.
 a4e99498: Korean SOV word order reorders inline tokens.
 8afaec73: Korean SOV word order reorders inline tokens.
+- `48151c5e`: §2.4 place colon outside bold lead-in
+- `75e695cd`: §2.4 place colon outside bold lead-in
+- `f234c9c0`: §2.4 place colon outside bold lead-in
+- `ee3352e6`: §2.4 place colon outside bold lead-in
+- `e11b39e4`: §2.4 place colon outside bold lead-in
+- `af432810`: §2.4 place colon outside bold lead-in
+- `d359362d`: §2.4 place colon outside bold lead-in
+- `64049371`: §2.4 place colon outside bold lead-in
+- `43974c66`: §2.3 attach parenthetical without leading space
+- `da638df0`: §2.4 place colon outside bold lead-in

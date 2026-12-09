@@ -16,3 +16,7 @@ c0a32bca: '0' used for 'zero-initialize'.
 e5b470e9: Korean SOV word order reorders inline tokens.
 cf736bda: Korean SOV word order reorders inline tokens.
 760381f0: Korean SOV word order reorders inline tokens.
+- `f15aef4a-2`: §6.2 Architectural Decision Matrix 키커 표준화
+- `0d017295`: §6.2 Concept Check 슬라이드 제목 표준화('개념 점검: ')
+- `a993a288`: §6.2 Concept Check 슬라이드 제목 표준화('개념 점검: ')
+- `c5a222f8`: §6.2 Key Takeaways 키커 표준화('핵심 요약')

@@ -10,3 +10,10 @@ e721b421: Korean SOV word order reorders inline tokens.
 10a07107: Korean SOV word order reorders inline tokens.
 57f423aa: Korean SOV word order reorders inline tokens.
 652cb388: Korean SOV word order reorders inline tokens.
+- `79c06b55`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `264a8207`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `26a317d8`: canonical kicker 개념 점검 for Concept Check (§6.2)
+- `250ced7e`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `26a317d8-2`: canonical kicker 개념 점검 for Concept Check (§6.2)
+- `0c1d6ab0`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `daf4f6b1`: slide 한다체 & colon outside bold (§1.1, §6.1)

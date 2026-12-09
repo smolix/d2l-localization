@@ -5,7 +5,7 @@
 앞 절에서는 입자를 원점으로 끌어당기면서 잡음 충격을 가하는 확률미분방정식 $dX=-X\,dt+\sqrt2\,dW$, 곧 Ornstein–Uhlenbeck 과정을 시뮬레이션했습니다. 실행할 때마다 매번 다른 경로가 그려졌고 개별 경로 하나는 결코 예측할 수 없었습니다. 그럼에도 실행을 거듭할 때마다 어김없이 되풀이되는 현상이 있습니다. $x=2$ 에서 입자 십만 개를 출발시키고 시각 $t=0.5$ 에 히스토그램을 그려 보십시오. 매 실행마다 중심이 $1.21$ 근처이고 표준 편차가 $0.80$ 근처인 똑같은 종 모양 곡선이 나타납니다. 개별 경로들의 무작위성이 평균화되어 구름 전체의 밀도는 결정론적으로 움직입니다. 과연 어떤 방정식이 그 밀도를 움직일까요?
 
 <!--en:1a69af30-->
-아드리안 포커(Adriaan Fokker)와 막스 플랑크(Max Planck)가 일정한 힘과 무작위 충격을 함께 받는 입자들을 위해 그 방정식을 적었고 :cite:`Fokker.1914,Planck.1917`, 안드레이 콜모고로프(Andrey Kolmogorov)가 모든 확산 과정의 밀도가 이 방정식을 따름을 보였습니다 :cite:`Kolmogorov.1931`. 방정식은 두 항으로 이루어집니다. 드리프트는 밀도를 실어 나르고 잡음은 밀도를 매끄럽게 펴 줍니다. 놀랍게도 이 매끄럽게 펴 주는 작용 역시 수송(transport), 즉 밀도가 높은 곳에서 낮은 곳으로 확률을 옮기는 흐름으로 고쳐 쓸 수 있습니다. 밀도의 층위에서 바라보면 잡음은 마치 결정론적 속도처럼 작동합니다.
+Adriaan Fokker와 Max Planck가 일정한 힘과 무작위 충격을 함께 받는 입자들을 위해 그 방정식을 적었고 :cite:`Fokker.1914,Planck.1917`, Andrey Kolmogorov가 모든 확산 과정의 밀도가 이 방정식을 따름을 보였습니다 :cite:`Kolmogorov.1931`. 방정식은 두 항으로 이루어집니다. 드리프트는 밀도를 실어 나르고 잡음은 밀도를 매끄럽게 펴 줍니다. 놀랍게도 이 매끄럽게 펴 주는 작용 역시 수송(transport), 즉 밀도가 높은 곳에서 낮은 곳으로 확률을 옮기는 흐름으로 고쳐 쓸 수 있습니다. 밀도의 층위에서 바라보면 잡음은 마치 결정론적 속도처럼 작동합니다.
 
 <!--en:f2ff599e-->
 생성 모델에서 이 사실이 결정적입니다. 확산 모델은 잡음 주입 과정을 거꾸로 실행해 데이터를 생성합니다. 여러 시작점이 같은 끝점으로 이어지므로 잡음 섞인 개별 경로의 끝점을 시작점으로 되돌리는 사상은 존재하지 않습니다. 그러나 구름 전체의 밀도가 어떻게 변했는지는 알고 있으므로 밀도가 정반대 방향으로 변하는 과정들을 설계할 수 있습니다. 하나는 잡음을 바깥쪽 흐름으로 대체해 얻는 상미분방정식으로, 그 입자들은 모든 시각에서 원래 확률과정과 똑같은 히스토그램을 공유합니다. 다른 하나는 다시 확률과정이며 잡음을 데이터로 바꾸어 놓습니다. 두 과정 모두 드리프트와 주입할 잡음의 양은 마음대로 고를 수 있지만, 단 하나의 물리량만은 그럴 수 없습니다. 모든 점과 모든 시각에서 로그 밀도가 가장 가파르게 증가하는 방향입니다.
@@ -53,7 +53,7 @@ SDE 절에서는 그러한 구름의 모멘트들을 커널과 비교했습니�
 ### 발산, 라플라시안 및 부분적분
 
 <!--en:da7698ce-->
-세 연산자 모두 :numref:`sec_mdl-multivariable_calculus` 의 그레이디언트로부터 만들어지며 앞으로 다시 쓰일 물리적 의미를 지닙니다. 유체의 속도로 떠올릴 매끄러운 벡터장을 $\mathbf{u} : \mathbb{R}^d \to \mathbb{R}^d$, 매끄러운 스칼라장을 $\psi : \mathbb{R}^d \to \mathbb{R}$ 라 합시다.
+세 연산자 모두 :numref:`sec_mdl-multivariable_calculus` 의 그레이디언트로부터 만들어지며 앞으로 다시 쓰일 물리적 의미를 지닙니다. 유체의 속도로 떠올릴 매끄러운 벡터장을 $\mathbf{u} : \mathbb{R}^d \to \mathbb{R}^d$, 매끄러운 스칼라장을 $\psi : \mathbb{R}^d \to \mathbb{R}$ 이라 합시다.
 
 <!--en:c20c886b-->
 **발산.** 단위 시간당 작은 상자에서 유체가 얼마나 빠져나가는지 알고 싶습니다. $\mathbf u$ 의 **발산**(divergence)은 다음 스칼라장입니다:
@@ -95,7 +95,7 @@ $\mathbf{x}$ 주위 무한소 상자에서 빠져나가는 순유출률을 상�
 이제 $p_t$ 의 방정식을 유도합니다. 전반에 걸쳐 $\mathbf f$ 는 $\mathbf x$ 에 대해 연속 미분 가능하고 $t$ 에 대해 연속이며, $g$ 는 연속이고, $p_t$ 는 매끄러운 양수 함수이며, $t$ 에 대한 미분을 적분 기호 안으로 넣을 수 있다고 가정합니다.
 
 <!--en:00f83b33-->
-핵심 아이디어는 평균을 통해 구름을 들여다보는 것입니다. $\phi$ 가 작은 상자 위에서는 $1$ 이고 그보다 살짝 큰 상자 바깥에서는 $0$ 인 매끄러운 범프(bump) 함수라면 $\mathbb{E}[\phi(\mathbf{X}_t)]$ 는 대략 그 상자의 확률입니다. 그러한 모든 평균이 시간에 따라 어떻게 변하는지 알면 밀도가 어떻게 변하는지가 결정됩니다. 따라서 유계 집합 바깥에서 0이 되는 임의의 매끄러운 **검정 함수**(test function) $\phi : \mathbb{R}^d \to \mathbb{R}$ 를 택합시다.
+핵심 아이디어는 평균을 통해 구름을 들여다보는 것입니다. $\phi$ 가 작은 상자 위에서는 $1$ 이고 그보다 살짝 큰 상자 바깥에서는 $0$ 인 매끄러운 범프(bump) 함수라면 $\mathbb{E}[\phi(\mathbf{X}_t)]$ 는 대략 그 상자의 확률입니다. 그러한 모든 평균이 시간에 따라 어떻게 변하는지 알면 밀도가 어떻게 변하는지가 결정됩니다. 따라서 유계 집합 바깥에서 0이 되는 임의의 매끄러운 **검정 함수**(test function) $\phi : \mathbb{R}^d \to \mathbb{R}$ 을 택합시다.
 
 <!--en:f991ded3-->
 이토 보조정리(:numref:`sec_mdl-ito-lemma`)는 SDE 경로에 대한 연쇄 법칙입니다. 브라운 증분 제곱 $(dW)^2$ 이 무시할 수 있는 크기가 아니라 $dt$ 크기이므로 $d\mathbf X=\mathbf f\,dt+\mathbf G\,d\mathbf W$ 에 대해 통상 연쇄 법칙에 이차항 $\tfrac12\sum_{ij}(\mathbf G\mathbf G^\top)_{ij}\,\partial_i\partial_j\phi$ 를 보탭니다. $\mathbf{G} = g(t)\, \mathbf I$ 일 때 이 항은 $\phi$ 의 라플라시안에 $\tfrac12 g^2$ 을 곱한 값입니다:
@@ -113,7 +113,7 @@ $\phi$ 의 평균은 이토 보조정리가 준 변화율의 평균만큼 변합
 두 결과를 대입하면 $\phi$ 에 대한 단일 적분으로 묶입니다:
 
 <!--en:bcd9e346-->
-이 식이 모든 검정 함수 $\phi$ 에 대해 성립합니다. 대괄호 안은 연속 함수인데, 모든 범프 함수와 곱해 적분했을 때 0이 되는 연속 함수는 항등적으로 0일 수밖에 없습니다(양수인 지점에 범프를 놓으면 양의 적분이 나왔을 것이기 때문입니다). 따라서 대괄호 안이 점별로 0이 되어 $p_t$ 는 *콜모고로프 전진 방정식*(Kolmogorov forward equation)이라고도 불리는 **포커–플랑크 방정식**(Fokker–Planck equation)을 풉니다:
+이 식이 모든 검정 함수 $\phi$ 에 대해 성립합니다. 대괄호 안은 연속 함수인데, 모든 범프 함수와 곱해 적분했을 때 0이 되는 연속 함수는 항등적으로 0일 수밖에 없습니다(양수인 지점에 범프를 놓으면 양의 적분이 나왔을 것이기 때문입니다). 따라서 대괄호 안이 점별로 0이 되어 $p_t$ 는 *콜모고로프 전진 방정식*이라고도 불리는 **포커–플랑크 방정식**(Fokker–Planck equation)을 풉니다:
 
 <!--en:438eb6f8-->
 첫째 항은 드리프트의 기여이고 둘째 항은 잡음의 기여입니다. 행렬 잡음 $\mathbf G\,d\mathbf W$ 에서는 $\mathbf a=\mathbf G\mathbf G^\top$ 에 대해 둘째 항이 $\tfrac12\sum_{ij}\partial_i\partial_j(a_{ij}p_t)$ 로 바뀌며 :exref:`ex_mdl-fokker-planck-probability-flow-state-dependent-noise` 에서 무엇이 달라지는지 살펴봅니다. 물리학에서 쓰이는 다양한 변형들은 :citet:`Risken.1996` 에 정리되어 있습니다.
@@ -146,7 +146,7 @@ OU 과정은 답을 닫힌 형태로 알고 있으므로 해 가족 전체 위�
 편미분방정식의 미지수는 함수 전체여서 손으로 풀리는 경우가 드물지만 여기서는 운이 좋습니다. 가우스 분포를 대입하면 편미분방정식이 평균에 대한 상미분방정식 하나와 분산에 대한 상미분방정식 하나로 축약됩니다.
 
 <!--en:cf23432a-->
-**명제 (OU 방정식의 가우스 해).** *미분 가능한 평균 $m(t)$ 와 분산 $v(t) > 0$ 을 갖는 가우스 밀도를 $p(x, t) = \mathcal{N}(x; m(t), v(t))$ 라 하자. $p$ 가 OU 포커–플랑크 방정식을 풀 필요충분조건은 다음과 같다:*
+**명제 (OU 방정식의 가우스 해).** *미분 가능한 평균 $m(t)$ 와 분산 $v(t) > 0$ 을 갖는 가우스 밀도를 $p(x, t) = \mathcal{N}(x; m(t), v(t))$ 라 합시다. $p$ 가 OU 포커–플랑크 방정식을 풀 필요충분조건은 다음과 같습니다:*
 
 <!--en:4ad842c0-->
 **증명.** 가우스 분포에서 $\partial_x p = -\frac{x - m}{v}\, p$ 입니다. 직접 미분하면 PDE의 양변이 각각 $p$ 곱하기 $(x - m)$ 의 이차 다항식으로 정리됩니다:
@@ -185,7 +185,7 @@ OU 과정은 답을 닫힌 형태로 알고 있으므로 해 가족 전체 위�
 여기서부터 이어지는 모든 실험이 이 주변 분포를 쓰므로 누적 분포 함수(CDF) 및 샘플러와 함께 한 번에 정의해 둡시다. 연습 문제에서 값을 바꿀 수 있도록 매개변수들은 명시적 인자로 둡니다.
 
 <!--en:37e79d75-->
-닫힌 형태를 코드로 옮겼으니 PDE에 직접 대입해 볼 수 있습니다. $t=0.25$, $1$, $3$ 의 격자 위에서 시간 미분 $\partial_t$ 는 시간 중심 차분으로, $x$-미분들은 `np.gradient`로 계산해 양변을 평가합니다. 유한 차분은 정확한 해에서도 절단 잔차를 남기므로 두 번째 격자를 두 배 촘촘하게 잡아 두 격자에서 실행합니다. 2차 스텐실의 절단 오차라면 네 배로 줄어들어야 합니다.
+닫힌 형태를 코드로 옮겼으니 PDE에 직접 대입해 볼 수 있습니다. $t=0.25$, $1$, $3$ 의 격자 위에서 시간 미분 $\partial_t$ 는 시간 중심 차분으로, $x$-미분들은 `np.gradient`로 계산해 양변을 평가합니다. 유한 차분은 정확한 해에서도 절단 잔차를 남기므로 두 번째 격자를 두 배 촘촘하게 잡아 두 격자에서 실행합니다. 2차 스텐실의 절단 오차라면 4분의 1로 줄어들어야 합니다.
 
 <!--en:edc9233c-->
 잔차는 매 시각 $\partial_tp$ 보다 세 자릿수에서 다섯 자릿수 아래에 놓이며($t=0.25$ 에서 $0.44$ 대비 $4\times10^{-6}$, 밀도가 거의 멈춘 $t=3$ 에서도 $3\times10^{-3}$ 대비 $10^{-6}$), 두 배 촘촘한 격자가 세 시각 모두 잔차를 정확히 4로 나눕니다. 남은 것은 순수 절단 오차뿐입니다. 수학적 논증에 꼭 필요한 계산은 아니지만 이후의 모든 실험이 기대고 있는 코드에 실수가 없음을 보증해 줍니다.
@@ -263,7 +263,7 @@ $\mathbf s_t$ 의 길이는 $\log p_t$ 가 커지는 비율 $\|\nabla p_t\|/p_t$
 질량 수지는 정의역 가장자리에서 일어나는 일도 말해 줍니다. $\mathbb R^d$ 전체에서는 무한대에서 확률류가 감쇠한다고 가정합니다. 포커–플랑크 방정식에서는 $\mathbf fp_t$ 와 $\nabla p_t$ 가 감쇠함을 뜻하며 OU 드리프트가 선형으로 커지더라도 가우스 꼬리가 이를 보장합니다. 그러면 $\mathbb{R}^d$ 위에서 :eqref:`eq_mdl-dyn-continuity` 의 식을 적분해 $\frac{d}{dt}\int q_t = 0$, 즉 총확률 보존을 얻습니다. 유계 정의역에서 *반사*(reflecting) 경계는 $\mathbf j\cdot\mathbf n=0$ 을 부과해 역시 질량을 보존하는 반면, *흡수*(absorbing) 경계는 $q=0$ 을 부과해 질량이 빠져나갈 수 있게 합니다.
 
 <!--en:77fd497c-->
-1차원의 작은 두 사례가 방정식의 작동을 잘 보여 줍니다. 평행이동 $u=c$ 에서는 방정식이 $\partial_tq+c\,\partial_xq=0$ 이고 해는 $q_t(x)=q_0(x-ct)$ 여서 모양 변화 없이 윤곽이 그대로 미끄러집니다. 수축 $u=-x$ 에서는 모든 입자가 $x(t)=x(0)e^{-t}$ 로 움직여 구름이 $e^{-t}$ 배 줄어들고 각 구간의 질량이 보존되므로 각 궤적을 따라 실려 가는 밀도는 $e^{t}$ 배 높아집니다.
+1차원의 작은 두 사례가 방정식의 작동을 잘 보여 줍니다. 평행이동 $u=c$ 에서는 방정식이 $\partial_tq+c\,\partial_xq=0$ 이고 해는 $q_t(x)=q_0(x-ct)$ 여서 모양 변화 없이 윤곽이 그대로 미끄러집니다. 수축 $u=-x$ 에서는 모든 입자가 $x(t)=x(0)e^{-t}$ 로 움직여 구름이 $e^{-t}$ 배가 되고 각 구간의 질량이 보존되므로 각 궤적을 따라 실려 가는 밀도는 $e^{t}$ 배 높아집니다.
 
 <!--en:3112051c-->
 수축 사례는 움직이는 입자가 겪는 밀도 변화에 대한 일반 법칙을 시사합니다. 곱 규칙으로 발산을 전개하면,
@@ -287,7 +287,7 @@ $\mathbf s_t$ 의 길이는 $\log p_t$ 가 커지는 비율 $\|\nabla p_t\|/p_t$
 확산 항은 밀도에 $+\tfrac12 g^2\nabla\log p$ 를 곱한 흐름의 발산입니다. 연속 방정식의 좌변으로 이항하면 음의 부호가 붙어 속도 $-\tfrac12 g^2\nabla\log p$ 가 됩니다.
 
 <!--en:4bc28830-->
-**명제 (포커–플랑크 방정식은 연속 방정식이다).** *$p_t > 0$ 인 모든 곳에서 포커–플랑크 방정식(:eqref:`eq_mdl-dyn-fokker-planck` 참조)은 다음과 동치이다:*
+**명제 (연속 방정식으로서의 포커–플랑크 방정식).** *$p_t > 0$ 인 모든 곳에서 포커–플랑크 방정식(:eqref:`eq_mdl-dyn-fokker-planck` 참조)은 다음과 동치입니다:*
 
 <!--en:f59a5933-->
 **증명.** :eqref:`eq_mdl-dyn-fokker-planck` 에 :eqref:`eq_mdl-dyn-diffusion-as-transport` 의 항등식을 대입하고 두 발산을 하나로 합칩니다:
@@ -326,7 +326,7 @@ $\mathbf s_t$ 의 길이는 $\log p_t$ 가 커지는 비율 $\|\nabla p_t\|/p_t$
 곧 **확률 흐름 상미분방정식**(probability-flow ODE) :cite:`song2021score` 을 얻습니다. 다음 명제가 생성 모델이 이 절에서 가져가는 두 핵심 결과 중 첫째입니다.
 
 <!--en:bcbf2838-->
-**명제 (결정론적 쌍둥이).** *$\mathbf{X}_0 \sim p_0$ 인 $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$ 의 주변 밀도 $p_t$ 가 매끄러운 양수 함수여서 포커–플랑크 방정식을 푼다고 하자. $\mathbf u_t$ 가 $t$ 에 대해 연속이고 $\mathbf x$ 에 대해 연속 미분 가능하며 $t$ 와 무관한 상수로 $\mathbf x$ 에 대해 립시츠라 가정하자. $\mathbf{x}(0) \sim p_0$ 에서 출발해 $\mathbf{x}(t)$ 가 :eqref:`eq_mdl-dyn-pf-ode` 의 식을 푼다고 하면 모든 $t$ 에서 $\mathbf{x}(t) \sim p_t$ 이다. 즉 ODE와 SDE는 모든 시간 주변 분포를 공유한다.*
+**명제 (결정론적 쌍둥이).** *$\mathbf{X}_0 \sim p_0$ 인 $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$ 의 주변 밀도 $p_t$ 가 매끄러운 양수 함수여서 포커–플랑크 방정식을 푼다고 합시다. $\mathbf u_t$ 가 $t$ 에 대해 연속이고 $\mathbf x$ 에 대해 연속 미분 가능하며 $t$ 와 무관한 상수로 $\mathbf x$ 에 대해 립시츠라 가정합시다. $\mathbf{x}(0) \sim p_0$ 에서 출발해 $\mathbf{x}(t)$ 가 :eqref:`eq_mdl-dyn-pf-ode` 의 식을 푼다고 하면 모든 $t$ 에서 $\mathbf{x}(t) \sim p_t$ 입니다. 즉 ODE와 SDE는 모든 시간 주변 분포를 공유합니다.*
 
 <!--en:fa7688b1-->
 **증명.** :numref:`sec_mdl-ode-existence-uniqueness` 의 존재성 및 유일성 정리에 의해 $t$ 와 무관한 상수로 립시츠인 벡터장은 순방향과 역방향 모두 모든 점을 지나는 유일한 궤적을 가지므로 시간-$t$ 사상이 $\mathbb R^d$ 의 전단사 함수입니다. ODE 상태의 밀도를 $q_t$ 라 합시다. 여기에 순환 논리는 없습니다. 벡터장 $\mathbf{u}_t$ 는 $q$ 가 아니라 이미 주어진 $p$ 로 만든 알려진 속도장이므로 $q_t$ 는 연속 방정식 $\partial_t q + \nabla \cdot (q \mathbf{u}_t)=0$ 을 따릅니다. 앞 명제에 의해 $p_t$ 도 똑같은 방정식을 풀며 둘 다 $q_0 = p_0$ 에서 출발합니다. 로그 밀도 규칙(:eqref:`eq_mdl-dyn-log-density-rule` 참조)의 유도는 오직 이 PDE만 사용했으므로 각 특성곡선을 따라 $\log q_t$ 와 $\log p_t$ 는 똑같은 비율 $-\nabla\cdot\mathbf u_t$ 로 변하며 출발값도 같습니다. 특성곡선이 모든 점에 닿으므로 모든 곳에서 $q_t = p_t$ 입니다. $\blacksquare$
@@ -398,10 +398,10 @@ $\mathbf s_t$ 의 길이는 $\log p_t$ 가 커지는 비율 $\|\nabla p_t\|/p_t$
 만약 $g^2$ 대신 $\tfrac12g^2$ 을 썼다면 역방향 드리프트가 $x-x=0$ 이 되어 구름이 제자리에 머무는 대신 브라운 운동처럼 한없이 퍼졌을 것입니다. 즉 역시간 SDE에는 ODE 보정항의 두 배인 온전한 $g^2$ 이 꼭 필요하며, 샘플러 가족 전체를 보면 이 계수 2가 단번에 설명됩니다.
 
 <!--en:23970973-->
-**명제 (단일 가족, 고정된 주변 분포).** *결정론적 쌍둥이 명제의 가정과 $\mathbf f$ 의 $\mathbf x$-립시츠 조건 아래 $p_t$ 를 순방향 SDE의 주변 밀도라 하자. 임의의 $\lambda \ge 0$ 에 대해 잡음 진폭이 $\lambda g$ 이고 드리프트가*
+**명제 (단일 가족, 고정된 주변 분포).** *결정론적 쌍둥이 명제의 가정과 $\mathbf f$ 의 $\mathbf x$-립시츠 조건 아래 $p_t$ 를 순방향 SDE의 주변 밀도라 합시다. 임의의 $\lambda \ge 0$ 에 대해 잡음 진폭이 $\lambda g$ 이고 드리프트가*
 
 <!--en:184f6410-->
-*인 역시간 SDE는 $p_T$ 에서 출발할 때 주변 분포 $p_t$ 를 갖는다. $\lambda = 1$ 선택이 Anderson의 역시간 SDE(:eqref:`eq_mdl-dyn-reverse-sde` 참조)이고, $\lambda = 0$ 선택이 확률 흐름 ODE(:eqref:`eq_mdl-dyn-pf-ode` 참조)이다.*
+*인 역시간 SDE는 $p_T$ 에서 출발할 때 주변 분포 $p_t$ 를 갖습니다. $\lambda = 1$ 선택이 Anderson의 역시간 SDE(:eqref:`eq_mdl-dyn-reverse-sde` 참조)이고, $\lambda = 0$ 선택이 확률 흐름 ODE(:eqref:`eq_mdl-dyn-pf-ode` 참조)입니다.*
 
 <!--en:c90b185e-->
 샘플러가 잡음을 많이 주입할수록 스코어 보정항도 커집니다.
@@ -493,7 +493,7 @@ SDE $d\mathbf X=\mathbf f\,dt+g\,d\mathbf W$ 의 밀도는 포커–플랑크 �
     1. 책임도 공식(:eqref:`eq_mdl-dyn-mixture-score` 참조)으로부터 :eqref:`eq_mdl-dyn-tanh-score` 의 식을 유도하십시오.
     1. 스코어의 영점이 $\mu^2 > v_0$ 일 때는 세 개이고 $\mu^2 \le v_0$ 일 때는 $x = 0$ 하나뿐임을 보이십시오. 각 영점을 밀도의 극대점 또는 극소점으로 분류하십시오(힌트: $0$ 에서의 기울기는 $(\mu^2-v_0)/v_0^2$ 입니다).
     1. OU 과정 아래에서 혼합 분포는 성분 평균 $\pm\mu e^{-\theta t}$ 와 `mixture_params`가 계산하는 성분 분산을 유지한 채 대칭으로 남습니다. 이 절의 매개변수 $\mu = 2$, $v_0 = 0.25$, $\theta = 1$, $g = \sqrt{2}$ 에서 $p_t$ 가 이봉성을 잃는 시각 $t^*$ 를 구하십시오.
-    1. 잡음에서 출발하는 역시간 샘플러에 시각 $t^*$ 의 변화는 어떤 의미를 지닙니까? (:citet:`Biroli.Bonnaire.deBortoli.ea.2024` 의 연구에서는 이 대칭성 깨짐의 고차원 대응물을 분석하며 종분화(speciation)라 부릅니다.)
+    1. 잡음에서 출발하는 역시간 샘플러에 시각 $t^*$ 의 변화는 어떤 의미를 지닙니까? (:citet:`Biroli.Bonnaire.deBortoli.ea.2024` 의 연구에서는 이 대칭성 깨짐의 고차원 대응물을 분석하며 종분화라 부릅니다.)
    :exlabel:`ex_mdl-fokker-planck-probability-flow-mode-merging`
 
 <!--en:710a6b8a-->
@@ -578,10 +578,10 @@ SDE $d\mathbf X=\mathbf f\,dt+g\,d\mathbf W$ 의 밀도는 포커–플랑크 �
 [동기]{.kicker}
 
 <!--en:bbe0f240-->
-Ornstein–Uhlenbeck SDE $dX = -X\,dt + \sqrt{2}\,dW$ 아래에서 개별 입자 경로는 예측 불가능하지만, $x_0 = 2$ 에서 입자 $100{,}000$ 개를 출발시키면 매 실행마다 똑같은 종 모양 히스토그램 $\mathcal{N}(2e^{-t}, 1 - e^{-2t})$ 이 나타납니다:
+Ornstein–Uhlenbeck SDE $dX = -X\,dt + \sqrt{2}\,dW$ 아래에서 개별 입자 경로는 예측 불가능하지만, $x_0 = 2$ 에서 입자 $100{,}000$ 개를 출발시키면 매 실행마다 똑같은 종 모양 히스토그램 $\mathcal{N}(2e^{-t}, 1 - e^{-2t})$ 이 나타난다:
 
 <!--en:6d088baf-->
-**무작위 경로에서 결정론적 밀도로:** 어떤 편미분방정식이 SDE 구름의 주변 밀도 $p_t(\mathbf{x})$ 를 움직이며, 그 밀도 진화를 잡음에서 데이터로 어떻게 거꾸로 실행할 수 있을까요?
+**무작위 경로에서 결정론적 밀도로**: 어떤 편미분방정식이 SDE 구름의 주변 밀도 $p_t(\mathbf{x})$ 를 움직이며, 그 밀도 진화를 잡음에서 데이터로 어떻게 거꾸로 실행할 수 있을까?
 
 <!--en:574bcf43-->
 ::: {.slide title="벡터 미적분: 발산, 라플라시안 및 부분적분"}
@@ -590,16 +590,16 @@ Ornstein–Uhlenbeck SDE $dX = -X\,dt + \sqrt{2}\,dW$ 아래에서 개별 입자
 [수학적 예비 지식]{.kicker}
 
 <!--en:b9624fe0-->
-입자 평균에 대한 이토 보조정리를 $p_t(\mathbf{x})$ 의 PDE로 옮기는 과정은 세 가지 다변수 연산자에 기댑니다:
+입자 평균에 대한 이토 보조정리를 $p_t(\mathbf{x})$ 의 PDE로 옮기는 과정은 세 가지 다변수 연산자에 기댄다:
 
 <!--en:66198edd-->
-- **발산 ($\nabla \cdot \mathbf{u} = \sum_{i=1}^d \partial_i u_i$):** 단위 부피당 순유출률입니다($\nabla\cdot(x_1, x_2) = 2$, 순수 회전 $\nabla\cdot(-x_2, x_1) = 0$). **발산 정리**에 의해 $\int_\Omega \nabla\cdot\mathbf{u}\,d\mathbf{x} = \oint_{\partial\Omega} \mathbf{u}\cdot\mathbf{n}\,dS$ 입니다.
+- **발산 ($\nabla \cdot \mathbf{u} = \sum_{i=1}^d \partial_i u_i$)**: 단위 부피당 순유출률이다($\nabla\cdot(x_1, x_2) = 2$, 순수 회전 $\nabla\cdot(-x_2, x_1) = 0$). **발산 정리**에 의해 $\int_\Omega \nabla\cdot\mathbf{u}\,d\mathbf{x} = \oint_{\partial\Omega} \mathbf{u}\cdot\mathbf{n}\,dS$ 이다.
 
 <!--en:b59cbca8-->
-- **라플라시안 ($\Delta \psi = \nabla \cdot \nabla \psi = \sum_{i=1}^d \partial_i^2 \psi$):** $\psi(\mathbf{x})$ 가 국소 구면 평균보다 얼마나 아래에 놓여 있는지 잽니다($\bar{\psi}_r(\mathbf{x}) - \psi(\mathbf{x}) \approx \frac{r^2}{2d}\Delta\psi(\mathbf{x})$).
+- **라플라시안 ($\Delta \psi = \nabla \cdot \nabla \psi = \sum_{i=1}^d \partial_i^2 \psi$)**: $\psi(\mathbf{x})$ 가 국소 구면 평균보다 얼마나 아래에 놓여 있는지 잰다($\bar{\psi}_r(\mathbf{x}) - \psi(\mathbf{x}) \approx \frac{r^2}{2d}\Delta\psi(\mathbf{x})$).
 
 <!--en:56eb066a-->
-- **부분적분:** 무한대에서 감쇠하는 장에 대해 $\nabla\cdot$ 를 옮기면 부호가 한 번 뒤집히고 $\Delta$ 를 옮기면 두 번 뒤집힙니다:
+- **부분적분**: 무한대에서 감쇠하는 장에 대해 $\nabla\cdot$ 를 옮기면 부호가 한 번 뒤집히고 $\Delta$ 를 옮기면 두 번 뒤집힌다:
   $$\int \psi\,(\nabla\cdot\mathbf{u})\,d\mathbf{x} = -\int \nabla\psi \cdot \mathbf{u}\,d\mathbf{x}, \quad \int \psi\,\Delta p\,d\mathbf{x} = \int p\,\Delta\psi\,d\mathbf{x}$$
 
 <!--en:cf59c634-->
@@ -609,14 +609,14 @@ Ornstein–Uhlenbeck SDE $dX = -X\,dt + \sqrt{2}\,dW$ 아래에서 개별 입자
 [약형식 유도]{.kicker}
 
 <!--en:42d389d2-->
-들쭉날쭉한 SDE 경로 $\mathbf{X}_t$ 에는 시간 도함수가 없지만, 콤팩트 지지집합을 갖는 매끄러운 검정 함수("범프") $\phi: \mathbb{R}^d \to \mathbb{R}$ 의 기댓값 $\mathbb{E}[\phi(\mathbf{X}_t)]$ 은 시간에 대해 미분 가능합니다:
+들쭉날쭉한 SDE 경로 $\mathbf{X}_t$ 에는 시간 도함수가 없지만, 콤팩트 지지집합을 갖는 매끄러운 검정 함수("범프") $\phi: \mathbb{R}^d \to \mathbb{R}$ 의 기댓값 $\mathbb{E}[\phi(\mathbf{X}_t)]$ 은 시간에 대해 미분 가능하다:
 
 <!--en:c541b8d2-->
-1. **다변수 이토 보조정리 적용:** $d\mathbf{X} = \mathbf{f}(\mathbf{X}, t)\,dt + g(t)\,d\mathbf{W}$ 를 따라 $(dW)^2 = dt$ 보정이 $\frac{1}{2}g(t)^2\Delta\phi$ 를 더합니다:
+1. **다변수 이토 보조정리 적용**: $d\mathbf{X} = \mathbf{f}(\mathbf{X}, t)\,dt + g(t)\,d\mathbf{W}$ 를 따라 $(dW)^2 = dt$ 보정이 $\frac{1}{2}g(t)^2\Delta\phi$ 를 더한다:
    $$d\phi(\mathbf{X}_t) = \left(\nabla\phi(\mathbf{X}_t) \cdot \mathbf{f}(\mathbf{X}_t, t) + \frac{1}{2}g(t)^2\,\Delta\phi(\mathbf{X}_t)\right)dt + g(t)\,\nabla\phi(\mathbf{X}_t) \cdot d\mathbf{W}_t$$
 
 <!--en:e5d90590-->
-2. **모든 경로에 대해 기댓값 취하기:** 이토 적분의 평균이 0이므로($\mathbb{E}[\int g\nabla\phi \cdot d\mathbf{W}] = 0$) 확률 항이 완전히 사라집니다:
+2. **모든 경로에 대해 기댓값 취하기**: 이토 적분의 평균이 0이므로($\mathbb{E}[\int g\nabla\phi \cdot d\mathbf{W}] = 0$) 확률 항이 완전히 사라진다:
    $$\frac{d}{dt}\mathbb{E}\!\left[\phi(\mathbf{X}_t)\right] = \mathbb{E}\!\left[\nabla\phi(\mathbf{X}_t) \cdot \mathbf{f}(\mathbf{X}_t, t) + \frac{1}{2}g(t)^2\,\Delta\phi(\mathbf{X}_t)\right]$$
 
 <!--en:0e60aa0e-->
@@ -626,10 +626,10 @@ Ornstein–Uhlenbeck SDE $dX = -X\,dt + \sqrt{2}\,dW$ 아래에서 개별 입자
 [밀도 PDE]{.kicker}
 
 <!--en:ab315503-->
-부분적분으로 검정 범프 $\phi(\mathbf{x})$ 의 도함수를 $p_t(\mathbf{x})$ 로 넘기면 **포커–플랑크 PDE**를 얻습니다:
+부분적분으로 검정 범프 $\phi(\mathbf{x})$ 의 도함수를 $p_t(\mathbf{x})$ 로 넘기면 **포커–플랑크 PDE**를 얻는다:
 
 <!--en:6e5180dc-->
-- **경쟁하는 두 연산자:** 1계 **이류** $-\nabla\cdot(\mathbf{f}p_t)$ 는 드리프트 $\mathbf{f}$ 를 따라 질량을 수송하고, 2계 **확산** $\tfrac12 g^2\Delta p_t$ 는 봉우리를 깎아 골짜기를 메웁니다.
+- **경쟁하는 두 연산자**: 1계 **이류** $-\nabla\cdot(\mathbf{f}p_t)$ 는 드리프트 $\mathbf{f}$ 를 따라 질량을 수송하고, 2계 **확산** $\tfrac12 g^2\Delta p_t$ 는 봉우리를 깎아 골짜기를 메운다.
 
 <!--en:6d56de9e-->
 ::: {.slide title="이류 대 확산과 열방정식"}
@@ -638,16 +638,16 @@ Ornstein–Uhlenbeck SDE $dX = -X\,dt + \sqrt{2}\,dW$ 아래에서 개별 입자
 [물리적 해석]{.kicker}
 
 <!--en:66024b42-->
-$\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 우변의 두 연산자는 상보적인 방식으로 확률 구름을 빚어냅니다:
+$\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 우변의 두 연산자는 상보적인 방식으로 확률 구름을 빚어낸다:
 
 <!--en:118e9e58-->
-- **이류 ($-\nabla\cdot(\mathbf{f}p_t)$):** 1계 결정론적 드리프트 수송으로, 벡터장 $\mathbf{f}$ 가 작은 상자 밖으로 내보내는 질량보다 안으로 들여보내는 질량이 많을 때 밀도를 높입니다.
+- **이류 ($-\nabla\cdot(\mathbf{f}p_t)$)**: 1계 결정론적 드리프트 수송으로, 벡터장 $\mathbf{f}$ 가 작은 상자 밖으로 내보내는 질량보다 안으로 들여보내는 질량이 많을 때 밀도를 높인다.
 
 <!--en:fa237b86-->
-- **확산 ($\frac{1}{2}g(t)^2\Delta p_t$):** 밀도 층위에서 나타난 이토의 $(dW)^2 = dt$ 보정항인 2계 라플라시안 평활화로, 봉우리를 낮추고($\Delta p_t < 0$) 골짜기를 메웁니다($\Delta p_t > 0$).
+- **확산 ($\frac{1}{2}g(t)^2\Delta p_t$)**: 밀도 층위에서 나타난 이토의 $(dW)^2 = dt$ 보정항인 2계 라플라시안 평활화로, 봉우리를 낮추고($\Delta p_t < 0$) 골짜기를 메운다($\Delta p_t > 0$).
 
 <!--en:bee3c388-->
-- **열방정식 ($\mathbf{f} = \mathbf{0}$):** 드리프트를 끄면 $\partial_t p_t = \frac{1}{2}g(t)^2\Delta p_t$ 만 남으며 임의의 등방성 가우스 분포 $\mathcal{N}(\mathbf{m}, v_t\mathbf{I})$ 가 선형 성장 분산 $v_t = v_0 + \int_0^t g(\tau)^2\,d\tau$ 로 이를 풉니다($x=0, t=1, g=1$ 에서 $\partial_t p$ 와 $\frac{1}{2}\partial_{xx}p$ 모두 $-\frac{1}{2\sqrt{2\pi}} \approx -0.1995$).
+- **열방정식 ($\mathbf{f} = \mathbf{0}$)**: 드리프트를 끄면 $\partial_t p_t = \frac{1}{2}g(t)^2\Delta p_t$ 만 남으며 임의의 등방성 가우스 분포 $\mathcal{N}(\mathbf{m}, v_t\mathbf{I})$ 가 선형 성장 분산 $v_t = v_0 + \int_0^t g(\tau)^2\,d\tau$ 로 이를 푼다($x=0, t=1, g=1$ 에서 $\partial_t p$ 와 $\frac{1}{2}\partial_{xx}p$ 모두 $-\frac{1}{2\sqrt{2\pi}} \approx -0.1995$).
 
 <!--en:74e1d709-->
 ::: {.slide title="Ornstein–Uhlenbeck의 가우스 모멘트 ODE"}
@@ -656,10 +656,10 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 우
 [정확한 모멘트 닫힘]{.kicker}
 
 <!--en:e4dbf22a-->
-1차원 OU 포커–플랑크 PDE $\partial_t p = \theta\partial_x(xp) + \tfrac12 g^2\partial_{xx}p$ 에 가우스 가정해 $p(x, t) = \mathcal{N}(x; m(t), v(t))$ 를 대입하면 PDE가 두 스칼라 ODE로 축약됩니다:
+1차원 OU 포커–플랑크 PDE $\partial_t p = \theta\partial_x(xp) + \tfrac12 g^2\partial_{xx}p$ 에 가우스 가정해 $p(x, t) = \mathcal{N}(x; m(t), v(t))$ 를 대입하면 PDE가 두 스칼라 ODE로 축약된다:
 
 <!--en:07c60fda-->
-- **정상 평형 ($\dot{m} = \dot{v} = 0$):** $m_\infty = 0$, $v_\infty = \frac{g^2}{2\theta}$ 에서는 안쪽 드리프트 압축과 바깥쪽 라플라시안 확산이 모든 점에서 정확히 상쇄됩니다.
+- **정상 평형 ($\dot{m} = \dot{v} = 0$)**: $m_\infty = 0$, $v_\infty = \frac{g^2}{2\theta}$ 에서는 안쪽 드리프트 압축과 바깥쪽 라플라시안 확산이 모든 점에서 정확히 상쇄된다.
 
 <!--en:bbeed52a-->
 ::: {.slide title="포커–플랑크의 선형성과 혼합 주변 분포"}
@@ -668,10 +668,10 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 우
 [이봉 벤치마크]{.kicker}
 
 <!--en:354e9947-->
-포커–플랑크 PDE는 $p_t$ 에 대해 선형이므로 가우스 해들의 임의 볼록 혼합 $p_0(x) = \sum_k w_k \mathcal{N}(x; \mu_k, v_{0,k})$ 는 각 성분에 독립적으로 모멘트 ODE를 적용해 진화합니다:
+포커–플랑크 PDE는 $p_t$ 에 대해 선형이므로 가우스 해들의 임의 볼록 혼합 $p_0(x) = \sum_k w_k \mathcal{N}(x; \mu_k, v_{0,k})$ 는 각 성분에 독립적으로 모멘트 ODE를 적용해 진화한다:
 
 <!--en:2aae11fc-->
-공간 격자를 $4{,}001$ 개에서 $8{,}001$ 개 점으로 두 배 늘리면 모든 시각 $t$ 에서 중심 차분 PDE 잔차가 $4.0\times$ 줄어들어 2차 스텐실 수렴을 확증합니다.
+공간 격자를 $4{,}001$ 개에서 $8{,}001$ 개 점으로 두 배 늘리면 모든 시각 $t$ 에서 중심 차분 PDE 잔차가 $4.0\times$ 비율로 나뉘어 2차 스텐실 수렴을 확증한다.
 
 <!--en:7eb37a64-->
 ::: {.slide title="스코어 함수: 로그 밀도의 오르막 가리키기"}
@@ -680,15 +680,15 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 우
 [스코어 벡터장]{.kicker}
 
 <!--en:fb066839-->
-확률 밀도 $p_t(\mathbf{x})$ 의 **스코어**는 상태 $\mathbf{x}$ 에 대한 로그 밀도의 그레이디언트입니다:
+확률 밀도 $p_t(\mathbf{x})$ 의 **스코어**는 상태 $\mathbf{x}$ 에 대한 로그 밀도의 그레이디언트이다:
 
 <!--en:33ece05f-->
-- **가우스 스코어는 선형 용수철:** $p(\mathbf{x}) = \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}, v\mathbf{I})$ 에서,
+- **가우스 스코어는 선형 용수철**: $p(\mathbf{x}) = \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}, v\mathbf{I})$ 에서,
   $$\nabla_{\mathbf{x}}\log p(\mathbf{x}) = -\frac{\mathbf{x} - \boldsymbol{\mu}}{v}$$
-  강성 $1/v$ 로 입자를 평균 $\boldsymbol{\mu}$ 쪽으로 끌어당깁니다.
+  강성 $1/v$ 로 입자를 평균 $\boldsymbol{\mu}$ 쪽으로 끌어당긴다.
 
 <!--en:7a48d211-->
-- **임계점과 꼬리:** $\mathbf{s}_t(\mathbf{x}) = \mathbf{0}$ 은 $p_t$ 의 최빈점, 극소점, 안장점이며 $\|\mathbf{s}_t(\mathbf{x})\|$ 는 $\log p_t$ 가 가파르게 변하는 저밀도 골짜기와 먼 꼬리에서 가장 큽니다.
+- **임계점과 꼬리**: $\mathbf{s}_t(\mathbf{x}) = \mathbf{0}$ 은 $p_t$ 의 최빈점, 극소점, 안장점이며 $\|\mathbf{s}_t(\mathbf{x})\|$ 는 $\log p_t$ 가 가파르게 변하는 저밀도 골짜기와 먼 꼬리에서 가장 크다.
 
 <!--en:1a6a452e-->
 ::: {.slide title="가우스 혼합 분포의 닫힌 형태 스코어"}
@@ -697,14 +697,14 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 우
 [책임도 가중 용수철]{.kicker}
 
 <!--en:93d47b2a-->
-가우스 성분 $N_k(x) = \mathcal{N}(x; \mu_k, v_k)$ 를 갖는 혼합 $p(x) = \sum_k w_k N_k(x)$ 에서 $\log p(x)$ 를 미분하면 스코어가 개별 성분 용수철들의 사후 확률 가중 평균으로 나타납니다:
+가우스 성분 $N_k(x) = \mathcal{N}(x; \mu_k, v_k)$ 를 갖는 혼합 $p(x) = \sum_k w_k N_k(x)$ 에서 $\log p(x)$ 를 미분하면 스코어가 개별 성분 용수철들의 사후 확률 가중 평균으로 나타난다:
 
 <!--en:30f4e3e3-->
-- **대칭 2모드 공식 ($w_1 = w_2 = \frac{1}{2}$, $\mu_k = \pm\mu$, $v_k = v_0$):** 책임도가 로지스틱 시그모이드로 정리되어 쌍곡탄젠트 스코어를 줍니다:
+- **대칭 2모드 공식 ($w_1 = w_2 = \frac{1}{2}$, $\mu_k = \pm\mu$, $v_k = v_0$)**: 책임도가 로지스틱 시그모이드로 정리되어 쌍곡탄젠트 스코어를 준다:
   $$s_0(x) = \frac{\mu\tanh(\mu x / v_0) - x}{v_0} = 8\tanh(8x) - 4x \qquad (\mu = 2, v_0 = 0.25)$$
 
 <!--en:ab63569d-->
-- **이봉성 판정 조건:** 원점 $x = 0$ 의 기울기는 $s_0'(0) = \frac{\mu^2 - v_0}{v_0^2} = 60 > 0$ 입니다($\mu^2 > v_0$ 일 때 $\approx \pm 2$ 의 두 모드를 가르는 밀도 극소점이며 $\mu_t^2 \le v_t$ 가 되면 두 모드가 하나로 합쳐짐).
+- **이봉성 판정 조건**: 원점 $x = 0$ 의 기울기는 $s_0'(0) = \frac{\mu^2 - v_0}{v_0^2} = 60 > 0$ 이다($\mu^2 > v_0$ 일 때 $\approx \pm 2$ 의 두 모드를 가르는 밀도 극소점이며 $\mu_t^2 \le v_t$ 가 되면 두 모드가 하나로 합쳐짐).
 
 <!--en:9bb70960-->
 ::: {.slide title="혼합 스코어와 골짜기 기하학 검증"}
@@ -713,7 +713,7 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 우
 [수치 검증]{.kicker}
 
 <!--en:fa3b70a1-->
-일반 소프트맥스 책임도 스코어 `score_t(x, 0)`를 해석적 `tanh` 공식과 비교하면 기계 정밀도 일치가 확인되며 중앙 골짜기를 가로지르는 가파른 복원력이 두드러집니다:
+일반 소프트맥스 책임도 스코어 `score_t(x, 0)`를 해석적 `tanh` 공식과 비교하면 기계 정밀도 일치가 확인되며 중앙 골짜기를 가로지르는 가파른 복원력이 두드러진다:
 
 <!--en:5a12088d-->
 ::: {.slide title="확률 보존과 연속 방정식"}
@@ -722,18 +722,18 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 우
 [결정론적 수송]{.kicker}
 
 <!--en:c8b69982-->
-입자들이 ODE 속도장 $\dot{\mathbf{x}} = \mathbf{u}(\mathbf{x}, t)$ 를 따라 결정론적으로 움직일 때 확률 질량은 보존됩니다. 단위 면적·단위 시간당 곡면을 가로지르는 선속이 **확률류** $\mathbf{j}(\mathbf{x}, t) = q_t(\mathbf{x})\mathbf{u}(\mathbf{x}, t)$ 입니다:
+입자들이 ODE 속도장 $\dot{\mathbf{x}} = \mathbf{u}(\mathbf{x}, t)$ 를 따라 결정론적으로 움직일 때 확률 질량은 보존된다. 단위 면적·단위 시간당 곡면을 가로지르는 선속이 **확률류** $\mathbf{j}(\mathbf{x}, t) = q_t(\mathbf{x})\mathbf{u}(\mathbf{x}, t)$ 이다:
 
 <!--en:a1d92721-->
-- **적분 질량 수지:** 발산 정리에 의해 임의의 영역 $\Omega$ 안 확률의 변화율은 음의 경계 순유출량과 같습니다:
+- **적분 질량 수지**: 발산 정리에 의해 임의의 영역 $\Omega$ 안 확률의 변화율은 음의 경계 순유출량과 같다:
   $$\frac{d}{dt}\int_\Omega q_t\,d\mathbf{x} = -\oint_{\partial\Omega} \mathbf{j}\cdot\mathbf{n}\,dS = -\int_\Omega \nabla\cdot(q_t\mathbf{u})\,d\mathbf{x}$$
 
 <!--en:cb5f3398-->
-- **연속 방정식:** 점별 보존 조건은 다음과 같습니다:
+- **연속 방정식**: 점별 보존 조건은 다음과 같다:
   $$\partial_t q_t + \nabla \cdot (q_t\,\mathbf{u}) = 0$$
 
 <!--en:f70beae0-->
-- **특성곡선을 따르는 로그 밀도:** $\nabla\cdot(q_t\mathbf{u}) = \mathbf{u}\cdot\nabla q_t + q_t\nabla\cdot\mathbf{u}$ 로 전개하면 리우빌 대각합 규칙 $\frac{d}{dt}\log q_t(\mathbf{x}(t)) = -\nabla\cdot\mathbf{u}(\mathbf{x}(t), t)$ 가 복원됩니다.
+- **특성곡선을 따르는 로그 밀도**: $\nabla\cdot(q_t\mathbf{u}) = \mathbf{u}\cdot\nabla q_t + q_t\nabla\cdot\mathbf{u}$ 로 전개하면 리우빌 대각합 규칙 $\frac{d}{dt}\log q_t(\mathbf{x}(t)) = -\nabla\cdot\mathbf{u}(\mathbf{x}(t), t)$ 가 복원된다.
 
 <!--en:0b4439a1-->
 ::: {.slide title="핵심 항등식: 확산을 수송으로 다시 쓰기"}
@@ -742,10 +742,10 @@ $\partial_t p_t = -\nabla\cdot(\mathbf{f}p_t) + \frac{1}{2}g(t)^2\Delta p_t$ 우
 [SDE와 ODE 잇기]{.kicker}
 
 <!--en:d0798315-->
-$\nabla p_t = p_t\nabla\log p_t$ 를 쓰면 2계 라플라시안 $\tfrac12 g^2\Delta p_t$ 가 1계 수송 발산으로 바뀝니다:
+$\nabla p_t = p_t\nabla\log p_t$ 를 쓰면 2계 라플라시안 $\tfrac12 g^2\Delta p_t$ 가 1계 수송 발산으로 바뀐다:
 
 <!--en:5fbb5b45-->
-- **확률 흐름 속도 $\mathbf{u}_t$:** 주변 밀도 층위에서 무작위 브라운 충격은 확률을 내리막으로 미는 결정론적 속도 $-\tfrac12 g^2\nabla\log p_t$ 와 똑같이 작동합니다.
+- **확률 흐름 속도 $\mathbf{u}_t$**: 주변 밀도 층위에서 무작위 브라운 충격은 확률을 내리막으로 미는 결정론적 속도 $-\tfrac12 g^2\nabla\log p_t$ 와 똑같이 작동한다.
 
 <!--en:90d206d8-->
 ::: {.slide title="예제 풀이: 흐름으로 열방정식 풀기"}
@@ -754,18 +754,18 @@ $\nabla p_t = p_t\nabla\log p_t$ 를 쓰면 2계 라플라시안 $\tfrac12 g^2\D
 [외향 확률 흐름]{.kicker}
 
 <!--en:07448e14-->
-$p_0 = \mathcal{N}(0, v_0)$ 에서 출발한 순수 브라운 운동($\mathbf{f} = \mathbf{0}, g = 1$)에서는 $v_t = v_0 + t$ 인 $p_t = \mathcal{N}(0, v_t)$ 이고 스코어는 $\nabla\log p_t(x) = -x/v_t$ 입니다:
+$p_0 = \mathcal{N}(0, v_0)$ 에서 출발한 순수 브라운 운동($\mathbf{f} = \mathbf{0}, g = 1$)에서는 $v_t = v_0 + t$ 인 $p_t = \mathcal{N}(0, v_t)$ 이고 스코어는 $\nabla\log p_t(x) = -x/v_t$ 이다:
 
 <!--en:2665687d-->
 - **외향 흐름 속도:**
   $$u_t(x) = -\frac{1}{2}g^2\nabla\log p_t(x) = \frac{x}{2v_t} = \frac{x}{2(v_0 + t)}$$
 
 <!--en:00c4231c-->
-- **정확한 ODE 궤적:** $\dot{x} = \frac{x}{2(v_0 + t)}$ 에서 변수를 분리하면 교차하지 않는 매끄러운 반직선들이 나옵니다:
+- **정확한 ODE 궤적**: $\dot{x} = \frac{x}{2(v_0 + t)}$ 에서 변수를 분리하면 교차하지 않는 매끄러운 반직선들이 나온다:
   $$x(t) = x(0)\sqrt{\frac{v_0 + t}{v_0}}$$
 
 <!--en:74eac005-->
-- **같은 히스토그램, 다른 경로:** $v_0 = 1$, $t = 3$ 에서 ODE는 모든 입자를 결정론적으로 $\sqrt{4} = 2\times$ 늘려 들쭉날쭉한 브라운 경로들과 똑같은 $\mathcal{N}(0, 4)$ 주변 분포를 맞춥니다.
+- **같은 히스토그램, 다른 경로**: $v_0 = 1$, $t = 3$ 에서 ODE는 모든 입자를 결정론적으로 $\sqrt{4} = 2\times$ 늘려 들쭉날쭉한 브라운 경로들과 똑같은 $\mathcal{N}(0, 4)$ 주변 분포를 맞춘다.
 
 <!--en:6bdf1eea-->
 ::: {.slide title="열 흐름 시뮬레이션: 브라운 충격 대 Heun ODE"}
@@ -774,7 +774,7 @@ $p_0 = \mathcal{N}(0, v_0)$ 에서 출발한 순수 브라운 운동($\mathbf{f}
 [수치 검증]{.kicker}
 
 <!--en:4fcb6a25-->
-$20{,}000$ 개의 추출 $z \sim \mathcal{N}(0, 1)$ 에서 출발할 때 브라운 증분 $\mathcal{N}(0, 3)$ 을 더하는 방법과 Heun 기법으로 $\dot{x} = \frac{x}{2(1+t)}$ 를 적분하는 방법 모두 $T = 3$ 에서 $\mathcal{N}(0, 2^2)$ 구름을 만듭니다:
+$20{,}000$ 개의 추출 $z \sim \mathcal{N}(0, 1)$ 에서 출발할 때 브라운 증분 $\mathcal{N}(0, 3)$ 을 더하는 방법과 Heun 기법으로 $\dot{x} = \frac{x}{2(1+t)}$ 를 적분하는 방법 모두 $T = 3$ 에서 $\mathcal{N}(0, 2^2)$ 구름을 만든다:
 
 <!--en:4ba932b1-->
 ::: {.slide title="확률 흐름 ODE: SDE의 결정론적 쌍둥이"}
@@ -783,13 +783,13 @@ $20{,}000$ 개의 추출 $z \sim \mathcal{N}(0, 1)$ 에서 출발할 때 브라�
 [확률 흐름 ODE]{.kicker}
 
 <!--en:f9862ba6-->
-임의의 SDE $d\mathbf{X} = \mathbf{f}(\mathbf{X}, t)\,dt + g(t)\,d\mathbf{W}$ 에 대해 속도 $\mathbf{u}_t$ 를 갖는 ODE를 정의하면 모든 순간 $t \in [0, T]$ 에서 정확히 똑같은 주변 밀도 $p_t(\mathbf{x})$ 를 공유하는 결정론적 과정을 얻습니다:
+임의의 SDE $d\mathbf{X} = \mathbf{f}(\mathbf{X}, t)\,dt + g(t)\,d\mathbf{W}$ 에 대해 속도 $\mathbf{u}_t$ 를 갖는 ODE를 정의하면 모든 순간 $t \in [0, T]$ 에서 정확히 똑같은 주변 밀도 $p_t(\mathbf{x})$ 를 공유하는 결정론적 과정을 얻는다:
 
 <!--en:0a70aa1a-->
-- **주변 분포가 일치하는 이유:** $\mathbf{u}_t$ 가 $\partial_t p_t + \nabla\cdot(p_t\mathbf{u}_t) = 0$ 을 만족하므로 ODE 밀도 $q_t$ 와 SDE 밀도 $p_t$ 는 $q_0 = p_0$ 부터 정확히 같은 연속 방정식을 따르며 모든 특성곡선 궤적을 따라 $\log q_t$ 와 $\log p_t$ 가 같은 비율 $-\nabla\cdot\mathbf{u}_t$ 로 변합니다.
+- **주변 분포가 일치하는 이유**: $\mathbf{u}_t$ 가 $\partial_t p_t + \nabla\cdot(p_t\mathbf{u}_t) = 0$ 을 만족하므로 ODE 밀도 $q_t$ 와 SDE 밀도 $p_t$ 는 $q_0 = p_0$ 부터 정확히 같은 연속 방정식을 따르며 모든 특성곡선 궤적을 따라 $\log q_t$ 와 $\log p_t$ 가 같은 비율 $-\nabla\cdot\mathbf{u}_t$ 로 변한다.
 
 <!--en:0cd4e6b1-->
-- **정확한 가능도 평가:** $0$ 부터 $T$ 까지 리우빌 대각합 규칙을 적분하면 모든 스코어 기반 확산 모델이 연속 정규화 흐름이 됩니다:
+- **정확한 가능도 평가**: $0$ 부터 $T$ 까지 리우빌 대각합 규칙을 적분하면 모든 스코어 기반 확산 모델이 연속 정규화 흐름이 된다:
   $$\log p_0(\mathbf{x}(0)) = \log p_T(\mathbf{x}(T)) + \int_0^T \nabla \cdot \mathbf{u}_t(\mathbf{x}(t))\,dt$$
 
 <!--en:8bfbe9b3-->
@@ -799,7 +799,7 @@ $20{,}000$ 개의 추출 $z \sim \mathcal{N}(0, 1)$ 에서 출발할 때 브라�
 [이봉 진화]{.kicker}
 
 <!--en:119bdd86-->
-이봉 혼합 $p_0 = \frac{1}{2}\mathcal{N}(-2, 0.25) + \frac{1}{2}\mathcal{N}(2, 0.25)$ 에서 뽑은 입자 $20{,}000$ 개를 OU SDE 위의 오일러–마루야마와 확률 흐름 ODE 위의 Heun 기법으로 진화시킵니다:
+이봉 혼합 $p_0 = \frac{1}{2}\mathcal{N}(-2, 0.25) + \frac{1}{2}\mathcal{N}(2, 0.25)$ 에서 뽑은 입자 $20{,}000$ 개를 OU SDE 위의 오일러–마루야마와 확률 흐름 ODE 위의 Heun 기법으로 진화시킨다:
 
 <!--en:acb3b65f-->
 ::: {.slide title="혼합 분포 위에서 SDE와 PF-ODE 주변 분포 비교 (계속)"}
@@ -808,7 +808,7 @@ $20{,}000$ 개의 추출 $z \sim \mathcal{N}(0, 1)$ 에서 출발할 때 브라�
 [이봉 진화]{.kicker}
 
 <!--en:9bac3446-->
-왜 모든 $t$ 에서 `KS(ODE)`가 똑같을까요? 1차원에서 ODE 흐름 사상 $\Phi_t$ 는 순증가 함수여서 참 CDF $F_0$ 를 $F_t$ 로 사상하므로, 확률적 재표본 잡음을 전혀 보태지 않고 초기 표본의 경험적 분위수를 그대로 수송합니다.
+왜 모든 $t$ 에서 `KS(ODE)`가 똑같을까? 1차원에서 ODE 흐름 사상 $\Phi_t$ 는 순증가 함수여서 참 CDF $F_0$ 를 $F_t$ 로 사상하므로, 확률적 재표본 잡음을 전혀 보태지 않고 초기 표본의 경험적 분위수를 그대로 수송한다.
 
 <!--en:9efce19b-->
 ::: {.slide title="시간 역전: 순방향 주변 분포를 거꾸로 방문하기"}
@@ -817,10 +817,10 @@ $20{,}000$ 개의 추출 $z \sim \mathcal{N}(0, 1)$ 에서 출발할 때 브라�
 [생성 역전]{.kicker}
 
 <!--en:438bd955-->
-순방향 SDE는 데이터 $p_0$ 를 잡음 $p_T \approx \mathcal{N}(\mathbf{0}, \mathbf{I})$ 으로 매끄럽게 뭉갭니다($t^* \approx 0.78$ 에서 두 모드 병합). 잡음에서 데이터를 생성하기 위해 과정을 오른쪽에서 왼쪽($t: T \to 0$)으로 어떻게 되돌릴 수 있을까요?
+순방향 SDE는 데이터 $p_0$ 를 잡음 $p_T \approx \mathcal{N}(\mathbf{0}, \mathbf{I})$ 으로 매끄럽게 뭉갠다($t^* \approx 0.78$ 에서 두 모드 병합). 잡음에서 데이터를 생성하기 위해 과정을 오른쪽에서 왼쪽($t: T \to 0$)으로 어떻게 되돌릴 수 있을까?
 
 <!--en:61e7dca1-->
-- **여기서 역방향 열 흐름이 가능한 이유:** 미지의 초기 윤곽을 향해 날것의 열방정식 $\partial_t p = \frac{1}{2}g^2\Delta p$ 를 거꾸로 푸는 문제는 불량 설정(ill-posed)입니다. 그러나 여기서는 순방향 주변 분포 $p_t$ 가 **이미 고정되어 있으며**, 그 스코어 $\nabla\log p_t$ 가 평활화를 되돌리는 정확한 오르막 복원력을 공급합니다.
+- **여기서 역방향 열 흐름이 가능한 이유**: 미지의 초기 윤곽을 향해 날것의 열방정식 $\partial_t p = \frac{1}{2}g^2\Delta p$ 를 거꾸로 푸는 문제는 불량 설정 문제이다. 그러나 여기서는 순방향 주변 분포 $p_t$ 가 **이미 고정되어 있으며**, 그 스코어 $\nabla\log p_t$ 가 평활화를 되돌리는 정확한 오르막 복원력을 공급한다.
 
 <!--en:611653a0-->
 ::: {.slide title="단일 역방향 스텝 위의 무한소 베이즈 정리"}
@@ -829,7 +829,7 @@ $20{,}000$ 개의 추출 $z \sim \mathcal{N}(0, 1)$ 에서 출발할 때 브라�
 [역방향 드리프트 유도]{.kicker}
 
 <!--en:c3c4c136-->
-베이즈 정리에 의해 $p(\mathbf{x}_t = \mathbf{x} \mid \mathbf{x}_{t+\tau} = \mathbf{y}) \propto p(\mathbf{y} \mid \mathbf{x})\,p_t(\mathbf{x})$ 입니다. $\log p_t(\mathbf{x}) \approx \log p_t(\mathbf{y}) + (\mathbf{x} - \mathbf{y})\cdot\nabla\log p_t(\mathbf{y})$ 로 전개해 가우스 지수에서 완전제곱식을 만들면 역방향 평균이 $+g^2\tau\nabla\log p_t(\mathbf{y})$ 만큼 이동하여 **Anderson의 역시간 SDE**($t : T \to 0$)를 얻습니다:
+베이즈 정리에 의해 $p(\mathbf{x}_t = \mathbf{x} \mid \mathbf{x}_{t+\tau} = \mathbf{y}) \propto p(\mathbf{y} \mid \mathbf{x})\,p_t(\mathbf{x})$ 이다. $\log p_t(\mathbf{x}) \approx \log p_t(\mathbf{y}) + (\mathbf{x} - \mathbf{y})\cdot\nabla\log p_t(\mathbf{y})$ 로 전개해 가우스 지수에서 완전제곱식을 만들면 역방향 평균이 $+g^2\tau\nabla\log p_t(\mathbf{y})$ 만큼 이동하여 **Anderson의 역시간 SDE**($t : T \to 0$)를 얻는다:
 
 <!--en:3b6c243a-->
 ::: {.slide title="Anderson의 역시간 SDE와 계수 2의 비밀"}
@@ -838,16 +838,16 @@ $20{,}000$ 개의 추출 $z \sim \mathcal{N}(0, 1)$ 에서 출발할 때 브라�
 [역시간 확산]{.kicker}
 
 <!--en:b7318c67-->
-연속 극한 $\tau \to 0$ 을 취하면 $t = T$ 에서 $t = 0$ 까지 역방향으로 적분되는 **Anderson의 역시간 SDE**가 나옵니다:
+연속 극한 $\tau \to 0$ 을 취하면 $t = T$ 에서 $t = 0$ 까지 역방향으로 적분되는 **Anderson의 역시간 SDE**가 나온다:
 
 <!--en:375ab9e9-->
-- **순방향 역전 시계 ($\bar{t} = T - t \in [0, T]$):** $\bar{t}$ 를 따라 앞으로 전진하면($d\bar{t} = -dt > 0$) 잡음 진폭 $g$ 는 그대로인 채 결정론적 드리프트 부호가 바뀝니다:
+- **순방향 역전 시계 ($\bar{t} = T - t \in [0, T]$)**: $\bar{t}$ 를 따라 앞으로 전진하면($d\bar{t} = -dt > 0$) 잡음 진폭 $g$ 는 그대로인 채 결정론적 드리프트 부호가 바뀐다:
   $$d\mathbf{Y}_{\bar{t}} = \Big[-\mathbf{f}(\mathbf{Y}_{\bar{t}}, T - \bar{t}) + g(T - \bar{t})^2\,\nabla\log p_{T-\bar{t}}(\mathbf{Y}_{\bar{t}})\Big]\,d\bar{t} + g(T - \bar{t})\,d\mathbf{W}_{\bar{t}}$$
 
 <!--en:4f8a437d-->
-- **정상 OU 위에서의 점검 ($p_t \equiv \mathcal{N}(0, 1)$, $f = -x$, $g = \sqrt{2}$, $s_t = -x$):**
-  - **확률 흐름 ODE:** $u_t(x) = f - \frac{1}{2}g^2 s_t = -x - 1(-x) = 0$(입자들이 정지함).
-  - **$\bar{t}$ 시계의 역시간 SDE:** 드리프트는 $-f + g^2 s_t = +x + 2(-x) = -x$, 잡음은 $\sqrt{2}$ 입니다(정상 OU는 자기 자신의 시간 역전). 만약 $\frac{1}{2}g^2$ 만 썼다면 역방향 드리프트가 $0$ 이 되어 순수 브라운 운동처럼 폭발했을 것입니다.
+- **정상 OU 위에서의 점검 ($p_t \equiv \mathcal{N}(0, 1)$, $f = -x$, $g = \sqrt{2}$, $s_t = -x$)**:
+  - **확률 흐름 ODE**: $u_t(x) = f - \frac{1}{2}g^2 s_t = -x - 1(-x) = 0$(입자들이 정지함).
+  - **$\bar{t}$ 시계의 역시간 SDE**: 드리프트는 $-f + g^2 s_t = +x + 2(-x) = -x$, 잡음은 $\sqrt{2}$ 이다(정상 OU는 자기 자신의 시간 역전). 만약 $\frac{1}{2}g^2$ 만 썼다면 역방향 드리프트가 $0$ 이 되어 순수 브라운 운동처럼 폭발했을 것이다.
 
 <!--en:20c708bf-->
 ::: {.slide title="동일한 주변 분포를 공유하는 역방향 샘플러 λ-가족"}
@@ -856,14 +856,14 @@ $20{,}000$ 개의 추출 $z \sim \mathcal{N}(0, 1)$ 에서 출발할 때 브라�
 [ODE와 SDE 샘플러 통합]{.kicker}
 
 <!--en:751d3f38-->
-왜 역시간 SDE에는 확률 흐름 ODE($\frac{1}{2}g^2\nabla\log p_t$)보다 **두 배** 큰 스코어 보정항($g^2\nabla\log p_t$)이 붙을까요? 두 과정은 잡음 진폭이 $\lambda g$($\lambda \ge 0$)인 단일 매개변수 역방향 과정 가족에 속합니다:
+왜 역시간 SDE에는 확률 흐름 ODE($\frac{1}{2}g^2\nabla\log p_t$)보다 **두 배** 큰 스코어 보정항($g^2\nabla\log p_t$)이 붙을까? 두 과정은 잡음 진폭이 $\lambda g$($\lambda \ge 0$)인 단일 매개변수 역방향 과정 가족에 속한다:
 
 <!--en:ef5e0dcb-->
 - **역방향 가족 드리프트 ($t: T \to 0$):**
   $$\mathbf{b}_\lambda(\mathbf{x}, t) = \mathbf{f}(\mathbf{x}, t) - \frac{1 + \lambda^2}{2}g(t)^2\,\nabla\log p_t(\mathbf{x})$$
 
 <!--en:486ec2b8-->
-- **두 개의 절반이 필요한 이유:** 역전 시계 $\bar{t} = T - t$ 에서 첫째 $+\frac{1}{2}g^2\nabla\log p_t$ 는 순방향 포커–플랑크 평활화를 되돌립니다($\lambda = 0$, **확률 흐름 ODE**). 여기에 역방향 잡음 $\lambda g\,d\mathbf{W}_{\bar{t}}$ 를 주입하면 새로운 라플라시안 평활화 $+\frac{\lambda^2}{2}g^2\Delta p_t$ 가 생기므로 이를 상쇄할 추가 오르막 복원력 $+\frac{\lambda^2}{2}g^2\nabla\log p_t$ 가 더 필요합니다($\lambda = 1$, **Anderson 역시간 SDE**).
+- **두 개의 절반이 필요한 이유**: 역전 시계 $\bar{t} = T - t$ 에서 첫째 $+\frac{1}{2}g^2\nabla\log p_t$ 는 순방향 포커–플랑크 평활화를 되돌린다($\lambda = 0$, **확률 흐름 ODE**). 여기에 역방향 잡음 $\lambda g\,d\mathbf{W}_{\bar{t}}$ 를 주입하면 새로운 라플라시안 평활화 $+\frac{\lambda^2}{2}g^2\Delta p_t$ 가 생기므로 이를 상쇄할 추가 오르막 복원력 $+\frac{\lambda^2}{2}g^2\nabla\log p_t$ 가 더 필요하다($\lambda = 1$, **Anderson 역시간 SDE**).
 
 <!--en:ad0689b9-->
 ::: {.slide title="대칭 잡음에서 비대칭 모드 생성하기"}
@@ -872,7 +872,7 @@ $20{,}000$ 개의 추출 $z \sim \mathcal{N}(0, 1)$ 에서 출발할 때 브라�
 [역시간 샘플링]{.kicker}
 
 <!--en:3d27183e-->
-$T = 3$ 의 대칭 사전 잡음 $\mathcal{N}(0, 1)$ 에서 입자 $20{,}000$ 개를 출발시켜 **비대칭** 혼합 $p_0 = 0.8\,\mathcal{N}(-2, 0.25) + 0.2\,\mathcal{N}(2, 0.25)$ 위에서 $t = 0$ 까지 Anderson 역시간 SDE를 적분합니다:
+$T = 3$ 의 대칭 사전 잡음 $\mathcal{N}(0, 1)$ 에서 입자 $20{,}000$ 개를 출발시켜 **비대칭** 혼합 $p_0 = 0.8\,\mathcal{N}(-2, 0.25) + 0.2\,\mathcal{N}(2, 0.25)$ 위에서 $t = 0$ 까지 Anderson 역시간 SDE를 적분한다:
 
 <!--en:537810b7-->
 ::: {.slide title="대칭 잡음에서 비대칭 모드 생성하기 (계속)"}
@@ -882,9 +882,9 @@ $T = 3$ 의 대칭 사전 잡음 $\mathcal{N}(0, 1)$ 에서 입자 $20{,}000$ �
 
 <!--en:300ee2e5-->
 - **스코어는 언제 80% / 20% 모드 가중치를 배분하는가?**
-  - **$t = 0$ 이 아님:** 각 모드 안에서 $r_k(x) \in \{0, 1\}$ 이므로 $s_0(x) \approx -(x \pm 2)/0.25$ 는 혼합 가중치 $(0.8, 0.2)$ 에 맹목적입니다.
-  - **$t = 3$ 도 아님:** 두 성분이 $\mathcal{N}(0, 1)$ 근처에서 포개져 두 용수철이 거의 일치합니다.
-  - **중간 잡음 ($t \approx 1$):** 동일 책임도 분수령 $x_t^* = \frac{v_t}{2m_t}\ln\frac{0.8}{0.2}$ 이 $+0.85$ 를 훑고 지나가며 두 봉우리가 갈라지는 동안 $x \in (0, 0.85)$ 의 입자들을 더 무거운 왼쪽 모드로 조향합니다.
+  - **$t = 0$ 이 아님**: 각 모드 안에서 $r_k(x) \in \{0, 1\}$ 이므로 $s_0(x) \approx -(x \pm 2)/0.25$ 는 혼합 가중치 $(0.8, 0.2)$ 에 맹목적이다.
+  - **$t = 3$ 도 아님**: 두 성분이 $\mathcal{N}(0, 1)$ 근처에서 포개져 두 용수철이 거의 일치한다.
+  - **중간 잡음 ($t \approx 1$)**: 동일 책임도 분수령 $x_t^* = \frac{v_t}{2m_t}\ln\frac{0.8}{0.2}$ 이 $+0.85$ 를 훑고 지나가며 두 봉우리가 갈라지는 동안 $x \in (0, 0.85)$ 의 입자들을 더 무거운 왼쪽 모드로 조향한다.
 
 <!--en:a76fd3fa-->
 ::: {.slide title="이산화 편향과 t = 0 근방의 스텝 배치"}
@@ -893,43 +893,43 @@ $T = 3$ 의 대칭 사전 잡음 $\mathcal{N}(0, 1)$ 에서 입자 $20{,}000$ �
 [솔버 스텝이 가장 중요한 구간]{.kicker}
 
 <!--en:e061e2ab-->
-단일 가우스 모드 $\mathcal{N}(2, 0.25)$($\text{true width} = 0.5$) 위에서 역방향 오일러–마루야마의 정확한 분산 점화식을 추적하면 몬테카를로 잡음 없이 이산화 편향만 분리됩니다:
+단일 가우스 모드 $\mathcal{N}(2, 0.25)$($\text{true width} = 0.5$) 위에서 역방향 오일러–마루야마의 정확한 분산 점화식을 추적하면 몬테카를로 잡음 없이 이산화 편향만 분리된다:
 
 <!--en:c6a19b9b-->
-- **편향의 97%가 $t \le 0.5$ 에서 발생:** 역방향 실행의 마지막 6분의 1 구간($t \in [0, 0.5]$)에서만 스텝을 $10\times$ 촘촘히 하면 폭 초과분이 $0.0047$ 에서 $0.0006$ 으로 줄어듭니다.
+- **편향의 97%가 $t \le 0.5$ 에서 발생**: 역방향 실행의 마지막 6분의 1 구간($t \in [0, 0.5]$)에서만 스텝을 $10\times$ 촘촘히 하면 폭 초과분이 $0.0047$ 에서 $0.0006$ 으로 줄어든다.
 
 <!--en:c6ac5a24-->
-- **맞물리는 두 원인:** (1) 역방향 드리프트 기울기 $\kappa_t = \theta - g^2/v_t$ 가 $t = 0$ 에서 가장 가파르고($t = T$ 근방 $-1$ 대비 $1 - 2/0.25 = -7$), (2) 큰 $t$ 의 초기 오차는 이후 모든 스텝 인자 $(1 + \kappa_t\Delta t)^2 < 1$ 로 수축되는 반면 $t = 0$ 근방 오차는 감쇠 없이 그대로 출력에 도달합니다.
+- **맞물리는 두 원인**: (1) 역방향 드리프트 기울기 $\kappa_t = \theta - g^2/v_t$ 가 $t = 0$ 에서 가장 가파르고($t = T$ 근방 $-1$ 대비 $1 - 2/0.25 = -7$), (2) 큰 $t$ 의 초기 오차는 이후 모든 스텝 인자 $(1 + \kappa_t\Delta t)^2 < 1$ 로 수축되는 반면 $t = 0$ 근방 오차는 감쇠 없이 그대로 출력에 도달한다.
 
 <!--en:18ffc04c-->
 ::: {.slide title="개념 점검: 포커–플랑크, 스코어 및 시간 역전"}
 
 <!--en:26a317d8-->
-[이해도 점검]{.kicker}
+[개념 점검]{.kicker}
 
 <!--en:46ed138e-->
-밀도 진화와 역시간 과정에 대한 이해를 점검해 보십시오:
+밀도 진화와 역시간 과정에 대한 이해를 점검해 보자:
 
 <!--en:281303fa-->
-1. **좁은 가우스 분포의 스코어:** $p(x) = \mathcal{N}(x; 3, 0.1^2)$ 에서 $x = 3.2$ 일 때 스코어 $s(x) = \nabla_x \log p(x)$ 는 얼마이며 어느 방향을 가리킵니까?
+1. **좁은 가우스 분포의 스코어**: $p(x) = \mathcal{N}(x; 3, 0.1^2)$ 에서 $x = 3.2$ 일 때 스코어 $s(x) = \nabla_x \log p(x)$ 는 얼마이며 어느 방향을 가리키는가?
 
 <!--en:15889d86-->
-2. **맞춤형 역방향 잡음 ($\lambda = \sqrt{3}$):** $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$ 의 역시간 샘플러가 진폭 $\sqrt{3}\,g$ 인 잡음을 주입한다면 정확한 주변 분포 $p_t$ 를 보존하기 위해 어떤 드리프트 $\mathbf{b}(\mathbf{x}, t)$ 를 써야 합니까?
+2. **맞춤형 역방향 잡음 ($\lambda = \sqrt{3}$)**: $d\mathbf{X} = \mathbf{f}\,dt + g\,d\mathbf{W}$ 의 역시간 샘플러가 진폭 $\sqrt{3}\,g$ 인 잡음을 주입한다면 정확한 주변 분포 $p_t$ 를 보존하기 위해 어떤 드리프트 $\mathbf{b}(\mathbf{x}, t)$ 를 써야 하는가?
 
 <!--en:80c65ec3-->
-3. **$t = T$ 에서의 사전 분포 불일치:** $T = 3$ 의 $\mathcal{N}(0, 1)$ 에서 출발할 때 왜 결정론적 확률 흐름 ODE($\lambda = 0$)보다 Anderson 역시간 SDE($\lambda = 1$)가 $0.8 / 0.2$ 모드 가중치를 더 정확하게 복원합니까?
+3. **$t = T$ 에서의 사전 분포 불일치**: $T = 3$ 의 $\mathcal{N}(0, 1)$ 에서 출발할 때 왜 결정론적 확률 흐름 ODE($\lambda = 0$)보다 Anderson 역시간 SDE($\lambda = 1$)가 $0.8 / 0.2$ 모드 가중치를 더 정확하게 복원하는가?
 
 <!--en:557b98b6-->
 **정답:**
 
 <!--en:75eb8786-->
-1. $s(x) = -\frac{x - 3}{0.01} = -100(x - 3)$ 이므로 $s(3.2) = -20$ 이며 왼쪽(최빈점 $\mu = 3$ 방향)을 강하게 가리킵니다.
+1. $s(x) = -\frac{x - 3}{0.01} = -100(x - 3)$ 이므로 $s(3.2) = -20$ 이며 왼쪽(최빈점 $\mu = 3$ 방향)을 강하게 가리킨다.
 
 <!--en:d7c5fb5b-->
-2. $\mathbf{b}_\lambda = \mathbf{f} - \frac{1+\lambda^2}{2}g^2\nabla\log p_t$ 에 $\lambda^2 = 3$ 을 대입하면 $\mathbf{b}_{\sqrt{3}} = \mathbf{f} - 2g^2\nabla\log p_t$ 입니다.
+2. $\mathbf{b}_\lambda = \mathbf{f} - \frac{1+\lambda^2}{2}g^2\nabla\log p_t$ 에 $\lambda^2 = 3$ 을 대입하면 $\mathbf{b}_{\sqrt{3}} = \mathbf{f} - 2g^2\nabla\log p_t$ 이다.
 
 <!--en:867a3d20-->
-3. 유한한 $T = 3$ 에서 $p_T$ 는 여전히 평균 $-1.2e^{-3} \approx -0.06 \ne 0$ 을 갖습니다. PF-ODE는 결정론적 전단사 사상이어서 어긋난 $\mathcal{N}(0, 1)$ 출발 분포의 CDF 분위수를 $t = 0$ 까지 그대로 보존하는 반면, 역시간 SDE의 잡음 주입은 초기 사전 분포 불일치를 섞어 씻어 냅니다.
+3. 유한한 $T = 3$ 에서 $p_T$ 는 여전히 평균 $-1.2e^{-3} \approx -0.06 \ne 0$ 을 갖는다. PF-ODE는 결정론적 전단사 사상이어서 어긋난 $\mathcal{N}(0, 1)$ 출발 분포의 CDF 분위수를 $t = 0$ 까지 그대로 보존하는 반면, 역시간 SDE의 잡음 주입은 초기 사전 분포 불일치를 섞어 씻어 낸다.
 
 <!--en:96152d03-->
 ::: {.slide title="요약: 포커–플랑크, 확률 흐름 및 시간 역전"}

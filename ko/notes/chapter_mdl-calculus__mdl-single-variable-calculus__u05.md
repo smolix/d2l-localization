@@ -9,3 +9,4 @@ b3beeda4: Korean SOV word order reorders inline tokens.
 9eb40e47: Korean SOV word order reorders inline tokens.
 f8c7e56a: Korean SOV word order reorders inline tokens.
 149f6a72: Korean SOV word order reorders inline tokens.
+- `967cdbf6`: §2.1 solid compound 부동소수점

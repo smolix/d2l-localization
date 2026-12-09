@@ -2,3 +2,4 @@
 
 17086891: Korean SOV word order reorders inline tokens.
 34a54772: Korean SOV word order reorders inline tokens.
+- `949ee687`: Unify 'conjugate gradient' to canonical '켤레 경사법' (ko/style.md §3.2 #1)

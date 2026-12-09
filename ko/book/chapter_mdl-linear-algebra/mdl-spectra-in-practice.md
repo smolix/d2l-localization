@@ -20,7 +20,7 @@
 고윳값을 직접 계산하지 않고도 대략 어디에 놓여 있는지 알 수 있을까요? 대각 행렬의 고윳값은 대각 원소 그 자체입니다. 직관적으로 비대각 원소들이 작다면 고윳값들도 대각 원소 근처에 머물 것이라 짐작할 수 있습니다. 다음 정리는 이 직관을 정확하게 정식화하며 증명은 단 세 줄이면 끝납니다.
 
 <!--en:13b558b5-->
-**정리 (게르시고린** :cite:`Gershgorin.1931`**).** *$\mathbf{A}=(a_{ij})$ 를 임의의 $n\times n$ 행렬이라 하고, 각 행 $i$ 에 대해 비대각 원소들의 절댓값 합을 $r_i=\sum_{j\neq i}|a_{ij}|$ 라 하자. 복소평면에서 중심이 $a_{ii}$ 이고 반지름이 $r_i$ 인 닫힌 원판을 $\mathcal{D}_i$ 라 하면, $\mathbf{A}$ 의 모든 고윳값은 합집합 $\bigcup_i\mathcal{D}_i$ 안에 놓인다.*
+**정리 (게르시고린)** :cite:`Gershgorin.1931`. *$\mathbf{A}=(a_{ij})$ 를 임의의 $n\times n$ 행렬이라 하고, 각 행 $i$ 에 대해 비대각 원소들의 절댓값 합을 $r_i=\sum_{j\neq i}|a_{ij}|$ 라 합시다. 복소평면에서 중심이 $a_{ii}$ 이고 반지름이 $r_i$ 인 닫힌 원판을 $\mathcal{D}_i$ 라 하면, $\mathbf{A}$ 의 모든 고윳값은 합집합 $\bigcup_i\mathcal{D}_i$ 안에 놓입니다.*
 
 <!--en:f0b641ba-->
 **증명.** $\mathbf{v}\neq\mathbf 0$ 에 대해 $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ 라 하고, $\mathbf{v}$ 에서 절댓값이 가장 큰 원소의 인덱스 $i$ 를 골라 모든 $j$ 에 대해 $|v_i|\ge|v_j|$ 이고 $v_i\neq0$ 이 되게 합시다. $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ 의 $i$ 번째 행을 읽으면 다음을 얻습니다.
@@ -38,7 +38,7 @@
 세 원판의 중심은 $4$, $4$, $1$ 이고 반지름은 각각 $1$, $1.5$, $0.5$ 입니다. 중심이 $4$ 인 두 원판은 서로 겹치는(실제로는 하나가 다른 하나 안에 포함되는) 반면, 중심이 $1$ 인 원판은 $|4-1|=3>1.5+0.5$ 이므로 이들과 완전히 분리되어 있습니다. 실제 고윳값은 $3.99\pm0.96i$ 와 $1.03$ 입니다. 복소 켤레쌍은 중심이 $4$ 인 두 원판 안에 놓이고 실수 고윳값은 중심이 $1$ 인 고립된 원판 안에 놓입니다. :numref:`fig_mdl-la-gershgorin` 에서 고윳값들과 함께 이 원판들을 보여 줍니다.
 
 <!--en:70ab8624-->
-![본문의 $3\times3$ 행렬의 게르시고린 원판(중심은 대각 원소, 반지름은 각 행 비대각 원소 절댓값 합)과 고윳값(십자 표시). 중심이 4인 겹치는 두 원판이 복소 켤레쌍 두 고윳값을 담고, 중심이 1인 분리된 원판이 세 번째 고윳값을 담는다.](../img/mdl-la-gershgorin.svg)
+![본문의 $3\times3$ 행렬의 게르시고린 원판(중심은 대각 원소, 반지름은 각 행 비대각 원소 절댓값 합)과 고윳값(십자 표시). 중심이 4인 겹치는 두 원판이 복소 켤레쌍 두 고윳값을 담고, 중심이 1인 분리된 원판이 세 번째 고윳값을 담습니다.](../img/mdl-la-gershgorin.svg)
 
 <!--en:f5d358d4-->
 겹치는 쌍에 두 개, 고립된 원판에 한 개로 나뉜 것은 우연이 아닙니다. *$m$ 개 원판의 합집합이 연결되어 있고 나머지 모든 원판과 서로소이면, 중복도를 포함해 정확히 $m$ 개의 고윳값을 담습니다.* 이유는 연속성에 있습니다. 비대각 원소들을 0에서 실제 값까지 연속적으로 키우면 고윳값들은 대각 원소에서 출발해 연속적으로 이동하므로 분리된 원판 무리 사이의 빈틈을 결코 건너뛸 수 없기 때문입니다 :cite:`Horn.Johnson.2012`. 중심, 반지름, 고윳값들을 수치적으로 확인해 봅시다.
@@ -68,7 +68,7 @@ $i\ge 2$ 인 모든 비율 $|\lambda_i/\lambda_1|$ 이 $1$ 보다 작으므로 $
 $|\lambda_2/\lambda_1|=1/3$ 이므로 방향 오차는 매 스텝 $3$ 분의 1로 줄어들어 $k=1,2,3$ 에서 $\mathbf{v}_1$ 과의 각도의 사인 값이 $0.316$, $0.110$, $0.037$ 이 됩니다. 반면 레일리 몫 오차는 매 스텝 $9$ 분의 1로 줄어들어 $0.2$, $0.024$, $0.0027$ 이 됩니다. :numref:`fig_mdl-la-power-iter` 에서 로그 축 위에 두 곡선을 나란히 그립니다.
 
 <!--en:d5557aff-->
-![$\mathbf e_1$ 에서 출발한 $\mathbf S=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 위의 거듭제곱 반복. 방향 오차는 스텝당 3분의 1로 줄어드는 반면, 고윳값 추정 오차는 직교 고유벡터 덕분에 제곱 속도인 스텝당 9분의 1로 개선된다. 점선은 $3^{-k}$ 과 $2\cdot9^{-k}$ 을 나타낸다.](../img/mdl-la-power-iter.svg)
+![$\mathbf e_1$ 에서 출발한 $\mathbf S=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 위의 거듭제곱 반복. 방향 오차는 스텝당 3분의 1로 줄어드는 반면, 고윳값 추정 오차는 직교 고유벡터 덕분에 제곱 속도인 스텝당 9분의 1로 개선됩니다. 점선은 $3^{-k}$ 과 $2\cdot9^{-k}$ 을 나타냅니다.](../img/mdl-la-power-iter.svg)
 
 <!--en:60bc8016-->
 거듭제곱 반복은 언제 실패할 수 있을까요? :eqref:`eq_mdl-power-iter` 의 두 가정이 중요합니다. 첫째, 시작 벡터가 $\mathbf{v}_1$ 방향 성분을 가져야 합니다($c_1\neq 0$). $\mathbf{v}_0$ 을 무작위로 뽑으면 확률 1로 이 조건이 만족됩니다. 둘째, 최대 고윳값이 엄격히 지배적이어야 합니다. 최대 절댓값을 복소 켤레쌍이 공동으로 가지면 반복 벡터의 지배적 성분이 단일 직선으로 수렴하는 대신 끝없이 회전하며, 연속 노름 비율 역시 :numref:`subsec_mdl-complex-rotation` 의 관통 예제 행렬에서처럼 영원히 진동합니다. 다만 그런 경우에도 기하평균 $\|\mathbf A^k\mathbf v_0\|^{1/k}$ 은 여전히 최대 절댓값으로 수렴합니다.
@@ -80,7 +80,7 @@ $|\lambda_2/\lambda_1|=1/3$ 이므로 방향 오차는 매 스텝 $3$ 분의 1�
 매번 추출할 때마다 노름 비율이 출력된 모든 자릿수까지 최대 고윳값 절댓값과 일치합니다. 이러한 빠른 수렴이 얼마나 전형적인지 확인하기 위해 양수 행렬 10,000개에 걸쳐 간격 비율 $|\lambda_2/\lambda_1|$ 을 계산해 봅시다. 비교를 위해 양수 보장이 없는 표준 가우시안 원소 행렬 10,000개도 함께 뽑아 지배적 고윳값이 복소 켤레쌍을 이루는 빈도를 측정합니다.
 
 <!--en:28a95d0e-->
-균등 양수 원소 행렬에서는 열 번 중 아홉 번꼴로 간격 비율이 약 $0.14$ 에서 $0.37$ 사이에 놓여 200번 반복이면 방향 오차가 부동 소수점 정밀도 훨씬 아래로 내려갑니다. 대조적으로 가우시안 원소 행렬에서는 열 번 중 약 네 번꼴로 복소 지배 켤레쌍이 나타나며, 그러한 행렬들에서는 노름 비율이 결코 안착하지 않습니다.
+균등 양수 원소 행렬에서는 열 번 중 아홉 번꼴로 간격 비율이 약 $0.14$ 에서 $0.37$ 사이에 놓여 200번 반복이면 방향 오차가 부동소수점 정밀도 훨씬 아래로 내려갑니다. 대조적으로 가우시안 원소 행렬에서는 열 번 중 약 네 번꼴로 복소 지배 켤레쌍이 나타나며, 그러한 행렬들에서는 노름 비율이 결코 안착하지 않습니다.
 
 <!--en:cd04626c-->
 ### 페이지랭크
@@ -113,7 +113,7 @@ $|\lambda_2/\lambda_1|=1/3$ 이므로 방향 오차는 매 스텝 $3$ 분의 1�
 ### 스펙트럼 반경
 
 <!--en:bb43f978-->
-거듭제곱 반복은 단 하나의 숫자인 최대 고윳값 절댓값을 부각시켰습니다. 이 숫자를 *스펙트럼 반경*(spectral radius) $\rho(\mathbf{A})=\max_i|\lambda_i|$ 라 부르며, 단일 고정 행렬 거듭제곱의 장기 성장률을 지배합니다. 겔판트 공식(Gelfand's formula)이 이를 정확히 표현합니다. 모든 정사각 행렬 $\mathbf{A}$ 와 모든 행렬 노름에 대해 다음이 성립합니다.
+거듭제곱 반복은 단 하나의 숫자인 최대 고윳값 절댓값을 부각시켰습니다. 이 숫자를 *스펙트럼 반경*(spectral radius) $\rho(\mathbf{A})=\max_i|\lambda_i|$ 라 부르며, 단일 고정 행렬 거듭제곱의 장기 성장률을 지배합니다. 겔판트 공식이 이를 정확히 표현합니다. 모든 정사각 행렬 $\mathbf{A}$ 와 모든 행렬 노름에 대해 다음이 성립합니다.
 
 <!--en:039e84e6-->
 이 명제에서 더 쉬운 절반인 모든 $k\ge 1$ 에서의 부등식 $\rho(\mathbf{A})\le\|\mathbf{A}^k\|^{1/k}$ 는 :exref:`ex_mdl-eigendecomposition-spectral-radius-norms` 에서 다룹니다.
@@ -158,7 +158,7 @@ $\mathbf{A}$ 가 $\mathbf{A}=\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ 로 
 $k=0$ 에서는 길이가 약 $40$ 인 두 고유 성분의 차이로 길이 $1$ 인 벡터가 만들어집니다. 매 스텝 두 성분 모두 감쇠하지만 $0.8^k$ 이 $0.9^k$ 보다 더 빨리 떨어지므로 상쇄가 풀리면서 합 벡터가 처음에는 오히려 자라납니다. 첫 번째 좌표 $40(0.9^k-0.8^k)$ 는 $k$ 에 대한 도함수가 0이 되는 지점, 즉 $(9/8)^k=\ln 0.8/\ln 0.9$ 가 성립하는 $k\approx 6.4$ 에서 약 $10.8$ 높이의 정점을 찍습니다. :numref:`fig_mdl-la-transient-cancel` 에서 $k=0$ 과 $k=6$ 에서의 두 성분을 보여 줍니다. 비교를 위해 단위 고유벡터들로 계산한 일반 상한(:eqref:`eq_mdl-nonnormal-power-bound`)은 $\kappa_2(\mathbf{V})=80$ 을 가져 $\|\mathbf{M}^6\|_2\le 80\cdot 0.9^6\approx 42.5$ 를 예측합니다. 상한이 성립하기는 하지만 실제 정점 $10.8$ 에 비하면 네 배가량 보수적입니다.
 
 <!--en:6a84b1a9-->
-![감쇠 전 $\mathbf M^k\mathbf e_2$ 의 성장. 왼쪽: $k=0$ 에서 단위 벡터 $\mathbf e_2$ 는 거의 상쇄되는 길이 약 40짜리 두 고유 성분의 차이로 표현된다. 오른쪽: 6스텝 뒤 두 성분이 각각 $0.9^6$ 과 $0.8^6$ 으로 감쇠하면서 상쇄가 깨져 원래보다 열 배 이상 긴 벡터가 만들어진다. 세로축은 약 30배 늘려 그렸으며, 실제 비율로 그리면 $\mathbf v_1$ 과 $\mathbf v_2$ 는 불과 $1.4^\circ$ 떨어져 있다.](../img/mdl-la-transient-cancel.svg)
+![감쇠 전 $\mathbf M^k\mathbf e_2$ 의 성장. 왼쪽: $k=0$ 에서 단위 벡터 $\mathbf e_2$ 는 거의 상쇄되는 길이 약 40짜리 두 고유 성분의 차이로 표현됩니다. 오른쪽: 6스텝 뒤 두 성분이 각각 $0.9^6$ 과 $0.8^6$ 으로 감쇠하면서 상쇄가 깨져 원래보다 열 배 이상 긴 벡터가 만들어집니다. 세로축은 약 30배 늘려 그렸으며, 실제 비율로 그리면 $\mathbf v_1$ 과 $\mathbf v_2$ 는 불과 $1.4^\circ$ 떨어져 있습니다.](../img/mdl-la-transient-cancel.svg)
 
 <!--en:1e27a491-->
 이 계산을 수치적으로 확인하고, 고윳값은 완전히 같지만 정규 행렬인 대각 행렬 $\boldsymbol{\Lambda}=\operatorname{diag}(0.9,0.8)$ 과 $\mathbf{M}$ 을 비교해 봅시다.
@@ -167,7 +167,7 @@ $k=0$ 에서는 길이가 약 $40$ 인 두 고유 성분의 차이로 길이 $1$
 단위 고유벡터들로 표현하면 $\mathbf{e}_2$ 는 $40\mathbf{v}_1$ 및 $\mathbf{v}_2$ 의 길이와 일치하는 크기 약 $40$ 의 두 계수를 가집니다. 스펙트럼 노름 $\|\mathbf{M}^k\|_2$ 는 $k=6$ 에서 $10.8$ 까지 치솟는 반면 $\|\boldsymbol{\Lambda}^k\|_2$ 는 시작 값인 $1$ 을 결코 넘지 않습니다. 두 행렬이 똑같은 고윳값을 공유함에도 정규 행렬은 첫 스텝부터 수축하는 반면 비정규 행렬은 열 배 넘게 커졌다가 감쇠합니다. :numref:`fig_mdl-la-transient-growth` 의 왼쪽 패널은 로그 축에 두 궤적을 그리며, 정점을 지난 뒤에는 겔판트 공식이 보장하듯 두 곡선 모두 결국 같은 기울기 $\log 0.9$ 로 하강합니다.
 
 <!--en:9b516838-->
-![왼쪽: 동일한 고윳값 0.9와 0.8을 갖는 $\|\mathbf M^k\|_2$ 와 $\|\boldsymbol\Lambda^k\|_2$; $\mathbf M$ 은 $k=6$ 에서 10.8까지 치솟은 뒤 두 곡선 모두 기울기 $\log 0.9$ 로 감쇠한다. 오른쪽: $\varepsilon=0.05,0.1,0.2,0.4$ 에 대한 $\varepsilon$-유사 스펙트럼; 정규 행렬 $\boldsymbol\Lambda$ 주위에서는 단순히 반지름 $\varepsilon$ 인 원판들이지만, $\mathbf M$ 주위에서는 단위원 바깥으로 크게 부풀어 오른다.](../img/mdl-la-transient-growth.svg)
+![왼쪽: 동일한 고윳값 0.9와 0.8을 갖는 $\|\mathbf M^k\|_2$ 와 $\|\boldsymbol\Lambda^k\|_2$; $\mathbf M$ 은 $k=6$ 에서 10.8까지 치솟은 뒤 두 곡선 모두 기울기 $\log 0.9$ 로 감쇠합니다. 오른쪽: $\varepsilon=0.05,0.1,0.2,0.4$ 에 대한 $\varepsilon$-유사 스펙트럼; 정규 행렬 $\boldsymbol\Lambda$ 주위에서는 단순히 반지름 $\varepsilon$ 인 원판들이지만, $\mathbf M$ 주위에서는 단위원 바깥으로 크게 부풀어 오릅니다.](../img/mdl-la-transient-growth.svg)
 
 <!--en:25473ad4-->
 ### 유사 스펙트럼
@@ -179,7 +179,7 @@ $k=0$ 에서는 길이가 약 $40$ 인 두 고유 성분의 차이로 길이 $1$
 여기서 $\mathbf{A}$ 자체의 고윳값들에서는 리졸벤트 노름을 무한대로 약속합니다. 이 두 정의가 동치임을 증명하는 과정은 :exref:`ex_mdl-eigendecomposition-pseudospectra-transient-growth` 에서 다룹니다. 정규 행렬에서는 $z$ 에서의 리졸벤트 노름이 단순히 $z$ 에서 가장 가까운 고윳값까지 거리의 역수이므로 $\Lambda_\varepsilon(\mathbf{A})$ 는 고윳값들 주위에 그린 반지름 $\varepsilon$ 원판들의 합집합일 뿐입니다. 반면 $\mathbf{M}$ 같은 비정규 행렬에서는 리졸벤트 노름이 훨씬 커질 수 있는데, 단위원 위의 점 $z=1$ 에서 확인해 봅시다.
 
 <!--en:d13b722a-->
-$\boldsymbol{\Lambda}$ 에서 리졸벤트 노름은 $1$ 에서 고윳값 $0.9$ 까지의 거리 $0.1$ 의 역수인 $10$ 입니다. 반면 $\mathbf{M}$ 에서는 $200.3$ 으로 껑충 뜁니다. 크기 $1/200.3\approx 0.005$ 의 아주 작은 섭동만으로도 이미 $\mathbf{M}$ 의 고윳값이 단위원 위로 밀려 올라가는 반면, $\boldsymbol{\Lambda}$ 에는 스무 배나 큰 $0.1$ 크기의 섭동이 필요합니다(:numref:`fig_mdl-la-transient-growth` 오른쪽 패널). 부동 소수점 반올림은 행렬 원소에 가해지는 작은 섭동처럼 작용하므로 비정규성이 강한 행렬에서는 수치적으로 계산한 고윳값이 놀라울 정도로 부정확할 수 있습니다. :numref:`sec_mdl-linear-algebra-further-reading` 에서는 크라이스 행렬 정리(Kreiss matrix theorem)를 통해 이 주제를 이어갑니다.
+$\boldsymbol{\Lambda}$ 에서 리졸벤트 노름은 $1$ 에서 고윳값 $0.9$ 까지의 거리 $0.1$ 의 역수인 $10$ 입니다. 반면 $\mathbf{M}$ 에서는 $200.3$ 으로 껑충 뜁니다. 크기 $1/200.3\approx 0.005$ 의 아주 작은 섭동만으로도 이미 $\mathbf{M}$ 의 고윳값이 단위원 위로 밀려 올라가는 반면, $\boldsymbol{\Lambda}$ 에는 스무 배나 큰 $0.1$ 크기의 섭동이 필요합니다(:numref:`fig_mdl-la-transient-growth` 오른쪽 패널). 부동소수점 반올림은 행렬 원소에 가해지는 작은 섭동처럼 작용하므로 비정규성이 강한 행렬에서는 수치적으로 계산한 고윳값이 놀라울 정도로 부정확할 수 있습니다. :numref:`sec_mdl-linear-algebra-further-reading` 에서는 Kreiss 행렬 정리를 통해 이 주제를 이어갑니다.
 
 <!--en:430b18b7-->
 ### 야코비 행렬들의 곱
@@ -209,7 +209,7 @@ $\mathbf{D}_1$ 과 $\mathbf{D}_2$ 는 둘 다 $\rho=0$ 인 멱영 행렬이어�
 ### 초기화 시점의 무작위 행렬
 
 <!--en:8c5e8c7e-->
-갓 초기화된 신경망의 무작위 가중치 행렬에서 스펙트럼 반경과 스펙트럼 노름은 얼마나 클까요? 실수 *지니브르 앙상블*(Ginibre ensemble) :cite:`Ginibre.1965` 이라 불리는, 독립 표준 정규 원소들을 갖는 $n\times n$ 행렬 $\mathbf{A}$ 를 생각해 봅시다. $n\to\infty$ 일 때 $1/\sqrt{n}$ 로 재스케일링한 고윳값들은 복소평면의 단위 원판 위에 균등하게 퍼집니다. 이것이 *원 법칙*(circular law)이며, :citet:`Tao.Vu.2010` 에서는 평균 $0$, 분산 $1$ 인 일반 독립 동일 분포 원소에 대해 이를 증명했습니다. 원 법칙은 거의 모든 고윳값이 어디에 놓이는지 알려 주지만 그 자체만으로는 소수의 이탈 이상치(outlier)를 배제하지 못합니다. 별도의 정리가 단위원 밖으로 벗어나는 이상치가 없음을 확립하여 확률 1로 $\rho(\mathbf{A})/\sqrt{n}\to 1$ 이 성립합니다 :cite:`Geman.1986`.
+갓 초기화된 신경망의 무작위 가중치 행렬에서 스펙트럼 반경과 스펙트럼 노름은 얼마나 클까요? 실수 *Ginibre 앙상블* :cite:`Ginibre.1965` 이라 불리는, 독립 표준 정규 원소들을 갖는 $n\times n$ 행렬 $\mathbf{A}$ 를 생각해 봅시다. $n\to\infty$ 일 때 $1/\sqrt{n}$ 로 재스케일링한 고윳값들은 복소평면의 단위 원판 위에 균등하게 퍼집니다. 이것이 *원 법칙*(circular law)이며, :citet:`Tao.Vu.2010` 에서는 평균 $0$, 분산 $1$ 인 일반 독립 동일 분포 원소에 대해 이를 증명했습니다. 원 법칙은 거의 모든 고윳값이 어디에 놓이는지 알려 주지만 그 자체만으로는 소수의 이탈 이상치(outlier)를 배제하지 못합니다. 별도의 정리가 단위원 밖으로 벗어나는 이상치가 없음을 확립하여 확률 1로 $\rho(\mathbf{A})/\sqrt{n}\to 1$ 이 성립합니다 :cite:`Geman.1986`.
 
 <!--en:7a366850-->
 스펙트럼 노름의 거동은 사뭇 달라서 $\|\mathbf{A}\|_2/\sqrt{n}\to 2$ 로 수렴합니다 :cite:`Yin.Bai.Krishnaiah.1988`. 이는 종횡비 $c=1$ 에서의 마르첸코–파스투르 법칙(:numref:`subsec_mdl-sample-covariance-mp`)의 특수 사례입니다. $\tfrac1n\mathbf{A}^\top\mathbf{A}$ 의 최대 고윳값이 상단 경계선 $(1+\sqrt{c})^2=4$ 로 수렴하고 $\|\mathbf{A}\|_2^2$ 은 그 고윳값에 $n$ 을 곱한 값이기 때문입니다. $n=1000$ 만 되어도 단 한 번의 무작위 추출이 두 점근 극한 바로 옆에 안착합니다.
@@ -253,7 +253,7 @@ $\mathbf{D}_1$ 과 $\mathbf{D}_2$ 는 둘 다 $\rho=0$ 인 멱영 행렬이어�
        \sup_{k\ge0}\|\mathbf{A}^k\|_2\;\ge\;K(\mathbf{A})=\sup_{|z|>1}\,(|z|-1)\,\|(z\mathbf{I}-\mathbf{A})^{-1}\|_2 .
        $$
 
-       양 $K(\mathbf{A})$ 를 크라이스 상수(Kreiss constant)라 부릅니다. 이 하한을 유사 스펙트럼 용어로 다시 서술하십시오. 만일 $\Lambda_\varepsilon(\mathbf{A})$ 가 단위원 바깥으로 거리 $\delta$ 만큼 떨어진 점을 포함한다면 $\mathbf{A}$ 의 어떤 거듭제곱은 적어도 얼마나 커야 합니까?
+       양 $K(\mathbf{A})$ 를 Kreiss 상수라 부릅니다. 이 하한을 유사 스펙트럼 용어로 다시 서술하십시오. 만일 $\Lambda_\varepsilon(\mathbf{A})$ 가 단위원 바깥으로 거리 $\delta$ 만큼 떨어진 점을 포함한다면 $\mathbf{A}$ 의 어떤 거듭제곱은 적어도 얼마나 커야 합니까?
     1. $|z|>1$ 인 점 $z$ 들의 격자 위에서 수치적으로 $K(\mathbf{M})$ 을 평가하고, :numref:`subsec_mdl-transient-growth` 에 출력된 최대 $\|\mathbf{M}^k\|_2$ 와 비교하십시오. 또한 $K(\boldsymbol\Lambda)$ 를 손으로 구하십시오.
    :exlabel:`ex_mdl-eigendecomposition-pseudospectra-transient-growth`
 
@@ -267,7 +267,7 @@ $\mathbf{D}_1$ 과 $\mathbf{D}_2$ 는 둘 다 $\rho=0$ 인 멱영 행렬이어�
    :exlabel:`ex_mdl-eigendecomposition-pagerank-damping`
 
 <!--en:693ae722-->
-1. [code] **무작위 행렬 곱의 랴푸노프 지수.** ●● 팬인(fan-in) 초기화 시점 심층 신경망 야코비 행렬의 선형 모델로서 $\mathbf{D}_1,\mathbf{D}_2,\ldots$ 가 독립 $\mathcal{N}(0,1/n)$ 원소를 갖는 독립 $n\times n$ 행렬들이고, $\mathbf{x}_0$ 이 단위 벡터라 합시다. :numref:`subsec_mdl-random-matrices` 에 의해 큰 $n$ 에서 각 인자의 스펙트럼 반경은 $1$ 에 가깝습니다. :numref:`subsec_mdl-jacobian-products` 에서는 이 곱의 성장을 푸르스텐베르크–케스텐(Furstenberg–Kesten) 정리에 의해 확률 1로 존재하는 최대 랴푸노프 지수
+1. [code] **무작위 행렬 곱의 랴푸노프 지수.** ●● 팬인 초기화 시점 심층 신경망 야코비 행렬의 선형 모델로서 $\mathbf{D}_1,\mathbf{D}_2,\ldots$ 가 독립 $\mathcal{N}(0,1/n)$ 원소를 갖는 독립 $n\times n$ 행렬들이고, $\mathbf{x}_0$ 이 단위 벡터라 합시다. :numref:`subsec_mdl-random-matrices` 에 의해 큰 $n$ 에서 각 인자의 스펙트럼 반경은 $1$ 에 가깝습니다. :numref:`subsec_mdl-jacobian-products` 에서는 이 곱의 성장을 Furstenberg–Kesten 정리에 의해 확률 1로 존재하는 최대 랴푸노프 지수
 
    $$
    \mu=\lim_{T\to\infty}\frac1T\log\|\mathbf{D}_T\cdots\mathbf{D}_1\mathbf{x}_0\|,
@@ -275,7 +275,7 @@ $\mathbf{D}_1$ 과 $\mathbf{D}_2$ 는 둘 다 $\rho=0$ 인 멱영 행렬이어�
 
    로 요약했습니다.
     1. 고정된 모든 $\mathbf{x}$ 에 대해 $\mathbb{E}\|\mathbf{D}\mathbf{x}\|^2=\|\mathbf{x}\|^2$ 임을 보여 이 스케일링이 평균적으로 제곱 노름을 보존함을 확인하십시오.
-    1. 반복 벡터 $\mathbf{x}_t=\mathbf{D}_t\cdots\mathbf{D}_1\mathbf{x}_0$ 에 대해 $\mathbf{u}_0=\mathbf{x}_0$, $\mathbf{u}_t=\mathbf{x}_t/\|\mathbf{x}_t\|$ 라 둡시다. $\mathbf{D}_1,\ldots,\mathbf{D}_{t-1}$ 이 주어졌을 때 $n\|\mathbf{D}_t\mathbf{u}_{t-1}\|^2$ 은 어떤 분포를 따릅니까? 이 답을 이용해 $\log\|\mathbf{D}_T\cdots\mathbf{D}_1\mathbf{x}_0\|$ 를 독립 항들의 합으로 쓰십시오. 다이감마 함수(digamma function) $\psi$ 에 대한 항등식 $\mathbb{E}\log\chi^2_n=\psi(n/2)+\log2$ 를 사용하여 :citet:`Cohen.Newman.1984` 의 닫힌 공식을 유도하십시오:
+    1. 반복 벡터 $\mathbf{x}_t=\mathbf{D}_t\cdots\mathbf{D}_1\mathbf{x}_0$ 에 대해 $\mathbf{u}_0=\mathbf{x}_0$, $\mathbf{u}_t=\mathbf{x}_t/\|\mathbf{x}_t\|$ 라 둡시다. $\mathbf{D}_1,\ldots,\mathbf{D}_{t-1}$ 이 주어졌을 때 $n\|\mathbf{D}_t\mathbf{u}_{t-1}\|^2$ 은 어떤 분포를 따릅니까? 이 답을 이용해 $\log\|\mathbf{D}_T\cdots\mathbf{D}_1\mathbf{x}_0\|$ 를 독립 항들의 합으로 쓰십시오. 다이감마 함수 $\psi$ 에 대한 항등식 $\mathbb{E}\log\chi^2_n=\psi(n/2)+\log2$ 를 사용하여 :citet:`Cohen.Newman.1984` 의 닫힌 공식을 유도하십시오:
 
        $$
        \mu=\tfrac12\bigl(\psi(n/2)+\log2-\log n\bigr).
@@ -298,13 +298,13 @@ $\mathbf{D}_1$ 과 $\mathbf{D}_2$ 는 둘 다 $\rho=0$ 인 멱영 행렬이어�
 [동기]{.kicker}
 
 <!--en:02f75663-->
-- **$O(n^3)$ 분해를 불허하는 규모:** 웹이나 대규모 언어 모델 규모에서는 행렬–벡터 곱 $\mathbf{A}\mathbf{v}$ 만 감당할 수 있다.
+- **$O(n^3)$ 분해를 불허하는 규모**: 웹이나 대규모 언어 모델 규모에서는 행렬–벡터 곱 $\mathbf{A}\mathbf{v}$ 만 감당할 수 있다.
 
 <!--en:faea6a4b-->
-- **유한 스텝 과도 성장:** 모든 $|\lambda_i| < 1$ 이더라도 비정규 거듭제곱 $\|\mathbf{M}^k\|_2$ 는 감쇠하기 전에 열 배 이상 부풀어 오를 수 있다.
+- **유한 스텝 과도 성장**: 모든 $|\lambda_i| < 1$ 이더라도 비정규 거듭제곱 $\|\mathbf{M}^k\|_2$ 는 감쇠하기 전에 열 배 이상 부풀어 오를 수 있다.
 
 <!--en:5518b10c-->
-- **매 스텝 바뀌는 BPTT 야코비 행렬:** 순환 역전파는 개별 고윳값이 아무것도 보장하지 못하는 $T$ 개의 서로 다른 행렬 $\mathbf{D}_1^\top\cdots\mathbf{D}_T^\top$ 을 곱한다.
+- **매 스텝 바뀌는 BPTT 야코비 행렬**: 순환 역전파는 개별 고윳값이 아무것도 보장하지 못하는 $T$ 개의 서로 다른 행렬 $\mathbf{D}_1^\top\cdots\mathbf{D}_T^\top$ 을 곱한다.
 
 <!--en:75657658-->
 ::: {.slide title="원소들로부터 고윳값 범위를 묶는 게르시고린 원판"}
@@ -313,14 +313,14 @@ $\mathbf{D}_1$ 과 $\mathbf{D}_2$ 는 둘 다 $\rho=0$ 인 멱영 행렬이어�
 [고윳값 위치 파악]{.kicker}
 
 <!--en:debe8bad-->
-- **행 합 원판:** $\mathbf{A}$ 의 각 행 $i$ 마다 중심이 $a_{ii}$ 이고 반지름이 $r_i = \sum_{j \neq i} |a_{ij}|$ 인 원판 $\mathcal{D}_i$ 를 정의한다.
+- **행 합 원판**: $\mathbf{A}$ 의 각 행 $i$ 마다 중심이 $a_{ii}$ 이고 반지름이 $r_i = \sum_{j \neq i} |a_{ij}|$ 인 원판 $\mathcal{D}_i$ 를 정의한다.
 
 <!--en:3b253ada-->
-- **세 줄 증명:** $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$ 이고 $|v_i| = \max_j |v_j| > 0$ 이면 $i$ 행에서 $(\lambda - a_{ii})v_i = \sum_{j \neq i} a_{ij}v_j$ 이므로 다음이 성립한다:
+- **세 줄 증명**: $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$ 이고 $|v_i| = \max_j |v_j| > 0$ 이면 $i$ 행에서 $(\lambda - a_{ii})v_i = \sum_{j \neq i} a_{ij}v_j$ 이므로 다음이 성립한다:
   $$|\lambda - a_{ii}| \le \sum_{j \neq i} |a_{ij}|\,\frac{|v_j|}{|v_i|} \le r_i$$
 
 <!--en:4068d52a-->
-- **연결 성분과 대각 우세성:** 서로소인 $m$ 개 원판 모임은 $m$ 개의 고윳값을 가두며, 모든 $i$ 에서 $a_{ii} > r_i$ 이면 $0 \notin \bigcup_i \mathcal{D}_i$ 이어서 $\mathbf{A}$ 는 가역(대칭이면 양의 정부호)이다.
+- **연결 성분과 대각 우세성**: 서로소인 $m$ 개 원판 모임은 $m$ 개의 고윳값을 가두며, 모든 $i$ 에서 $a_{ii} > r_i$ 이면 $0 \notin \bigcup_i \mathcal{D}_i$ 이어서 $\mathbf{A}$ 는 가역(대칭이면 양의 정부호)이다.
 
 <!--en:6b25c62d-->
 ::: {.slide title="3×3 행렬에서 게르시고린 원판 검증하기"}
@@ -332,7 +332,7 @@ $\mathbf{D}_1$ 과 $\mathbf{D}_2$ 는 둘 다 $\rho=0$ 인 멱영 행렬이어�
 $\mathbf{A} = \left(\begin{smallmatrix}4&1&0\\-1&4&0.5\\0.5&0&1\end{smallmatrix}\right)$ 에서 $4$ 주위의 겹치는 두 원판은 복소 켤레쌍 $3.99 \pm 0.96i$ 를 가두고, $1$ 주위의 고립된 원판은 $1.03$ 을 가둔다:
 
 <!--en:21d294f6-->
-**예리한 경계:** 복소 고윳값들은 중심 $4$ 에서 거리 $0.96$ 에 놓여 첫 번째 원판의 반지름 $1$ 테두리에 거의 닿는다.
+**예리한 경계**: 복소 고윳값들은 중심 $4$ 에서 거리 $0.96$ 에 놓여 첫 번째 원판의 반지름 $1$ 테두리에 거의 닿는다.
 
 <!--en:94379014-->
 ::: {.slide title="지배적 고유쌍을 추출하는 거듭제곱 반복"}
@@ -341,14 +341,14 @@ $\mathbf{A} = \left(\begin{smallmatrix}4&1&0\\-1&4&0.5\\0.5&0&1\end{smallmatrix}
 [대규모 고윳값 계산]{.kicker}
 
 <!--en:6d55e295-->
-- **반복 곱셈과 정규화:** $|\lambda_1| > |\lambda_2| \ge \cdots \ge |\lambda_n|$ 이고 $\mathbf{v}_0 = \sum_i c_i\mathbf{v}_i$ 에서 $c_1 \neq 0$ 일 때 $\lambda_1^k$ 을 묶어 내면 다음과 같다:
+- **반복 곱셈과 정규화**: $|\lambda_1| > |\lambda_2| \ge \cdots \ge |\lambda_n|$ 이고 $\mathbf{v}_0 = \sum_i c_i\mathbf{v}_i$ 에서 $c_1 \neq 0$ 일 때 $\lambda_1^k$ 을 묶어 내면 다음과 같다:
   $$\mathbf{A}^k\mathbf{v}_0 = \lambda_1^k\Bigl(c_1\mathbf{v}_1 + \sum_{i \ge 2} c_i\Bigl(\frac{\lambda_i}{\lambda_1}\Bigr)^k \mathbf{v}_i\Bigr)$$
 
 <!--en:905f40ba-->
-- **선형 방향 수렴률 ($|\lambda_2/\lambda_1|^k$):** $\mathbf{v}_{k+1} = \mathbf{A}\mathbf{v}_k / \|\mathbf{A}\mathbf{v}_k\|$ 로 정규화하면 $\mathbf{v}_k$ 가 등비 비율 $|\lambda_2/\lambda_1|$($\mathbf{S} = \left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 에서 스텝당 $1/3$)로 $\mathbf{v}_1$ 에 정렬된다.
+- **선형 방향 수렴률 ($|\lambda_2/\lambda_1|^k$)**: $\mathbf{v}_{k+1} = \mathbf{A}\mathbf{v}_k / \|\mathbf{A}\mathbf{v}_k\|$ 로 정규화하면 $\mathbf{v}_k$ 가 등비 비율 $|\lambda_2/\lambda_1|$($\mathbf{S} = \left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ 에서 스텝당 $1/3$)로 $\mathbf{v}_1$ 에 정렬된다.
 
 <!--en:9d267347-->
-- **제곱 레일리 수렴률 ($|\lambda_2/\lambda_1|^{2k}$):** 대칭 행렬 $\mathbf{A}$ 에서는 직교 고유벡터 덕분에 각도 오차 $\delta$ 가 $R(\mathbf{v}_k)$ 를 오직 $O(\delta^2)$ 만큼만 이동시킨다($\mathbf{S}$ 에서 스텝당 $1/9$).
+- **제곱 레일리 수렴률 ($|\lambda_2/\lambda_1|^{2k}$)**: 대칭 행렬 $\mathbf{A}$ 에서는 직교 고유벡터 덕분에 각도 오차 $\delta$ 가 $R(\mathbf{v}_k)$ 를 오직 $O(\delta^2)$ 만큼만 이동시킨다($\mathbf{S}$ 에서 스텝당 $1/9$).
 
 <!--en:d9168e09-->
 ::: {.slide title="코드로 보는 거듭제곱 반복과 실패 조건"}
@@ -360,7 +360,7 @@ $\mathbf{A} = \left(\begin{smallmatrix}4&1&0\\-1&4&0.5\\0.5&0&1\end{smallmatrix}
 양수 $5 \times 5$ 행렬에서는 거듭제곱 반복 200스텝 만에 $|\lambda_1|$ 을 소수점 10자리까지 복원하지만, 최상위 고윳값이 복소 켤레쌍인 행렬에서는 방향이 안착하지 않는다:
 
 <!--en:2c28ae53-->
-**양수 행렬 대 가우시안 행렬:** 무작위 $5 \times 5$ 추출 $10{,}000$ 회에서 균등 양수 행렬은 $100\%$ 확률로 엄격히 지배적인 실수 고윳값을 갖는 반면(간격 비율 $0.14$–$0.37$), 표준 가우시안 행렬은 $\sim 40\%$ 확률로 복소 지배 켤레쌍을 가져 노름 비율이 끝없이 진동한다.
+**양수 행렬 대 가우시안 행렬**: 무작위 $5 \times 5$ 추출 $10{,}000$ 회에서 균등 양수 행렬은 $100\%$ 확률로 엄격히 지배적인 실수 고윳값을 갖는 반면(간격 비율 $0.14$–$0.37$), 표준 가우시안 행렬은 $\sim 40\%$ 확률로 복소 지배 켤레쌍을 가져 노름 비율이 끝없이 진동한다.
 
 <!--en:27aac536-->
 ::: {.slide title="페이지랭크와 페론–프로베니우스 정리"}
@@ -369,13 +369,13 @@ $\mathbf{A} = \left(\begin{smallmatrix}4&1&0\\-1&4&0.5\\0.5&0&1\end{smallmatrix}
 [웹 규모 고유벡터]{.kicker}
 
 <!--en:e579a3e5-->
-- **페론–프로베니우스 정리:** 모든 원소가 엄격한 양수인 행렬은 양수 고유벡터를 갖는 유일한 실수 엄격 지배 고윳값 $\lambda_1 = \rho(\mathbf{A})$ 를 가진다.
+- **페론–프로베니우스 정리**: 모든 원소가 엄격한 양수인 행렬은 양수 고유벡터를 갖는 유일한 실수 엄격 지배 고윳값 $\lambda_1 = \rho(\mathbf{A})$ 를 가진다.
 
 <!--en:00a3ec43-->
-- **감쇠 구글 행렬 ($\alpha = 0.85$):** 열 확률 행렬 $\mathbf{P}$ 에 균등 순간이동을 섞은 $\mathbf{G} = \alpha\mathbf{P} + (1-\alpha)\tfrac{1}{n}\mathbf{1}\mathbf{1}^\top$ 는 막다른 길과 순환을 깨고 $|\lambda_2(\mathbf{G})| \le 0.85$ 를 보장한다.
+- **감쇠 구글 행렬 ($\alpha = 0.85$)**: 열 확률 행렬 $\mathbf{P}$ 에 균등 순간이동을 섞은 $\mathbf{G} = \alpha\mathbf{P} + (1-\alpha)\tfrac{1}{n}\mathbf{1}\mathbf{1}^\top$ 는 막다른 길과 순환을 깨고 $|\lambda_2(\mathbf{G})| \le 0.85$ 를 보장한다.
 
 <!--en:a0b7fd87-->
-- **희소 스윕:** $\mathbf{G}\mathbf{p} = \alpha\mathbf{P}\mathbf{p} + \tfrac{1-\alpha}{n}\mathbf{1}$ 을 간선 수에 비례하는 $O(\text{edges})$ 연산으로 평가한다.
+- **희소 스윕**: $\mathbf{G}\mathbf{p} = \alpha\mathbf{P}\mathbf{p} + \tfrac{1-\alpha}{n}\mathbf{1}$ 을 간선 수에 비례하는 $O(\text{edges})$ 연산으로 평가한다.
 
 <!--en:a9f1a7cf-->
 ::: {.slide title="스펙트럼 반경은 오직 먼 극한만 지배한다"}
@@ -384,10 +384,10 @@ $\mathbf{A} = \left(\begin{smallmatrix}4&1&0\\-1&4&0.5\\0.5&0&1\end{smallmatrix}
 [반복과 안정성]{.kicker}
 
 <!--en:4888cdff-->
-- **겔판트 공식:** $\rho(\mathbf{A}) = \max_i |\lambda_i| = \lim_{k\to\infty} \|\mathbf{A}^k\|^{1/k}$ 는 점근적인 $k \to \infty$ 성장률만 정한다.
+- **겔판트 공식**: $\rho(\mathbf{A}) = \max_i |\lambda_i| = \lim_{k\to\infty} \|\mathbf{A}^k\|^{1/k}$ 는 점근적인 $k \to \infty$ 성장률만 정한다.
 
 <!--en:235ccd88-->
-- **유한 $k$ 에서 $\rho \le 1$ 이 불충분한 이유:** 전단 $\mathbf{T}$ 는 $\rho = 1$ 이지만 $\|\mathbf{T}^k\|_2 \sim k \to \infty$ 로 발산하고, $\mathbf{J}_2(0.99)$ 는 $\rho = 0.99 < 1$ 이지만 $k = 100$ 에서 $37$ 까지 치솟는다.
+- **유한 $k$ 에서 $\rho \le 1$ 이 불충분한 이유**: 전단 $\mathbf{T}$ 는 $\rho = 1$ 이지만 $\|\mathbf{T}^k\|_2 \sim k \to \infty$ 로 발산하고, $\mathbf{J}_2(0.99)$ 는 $\rho = 0.99 < 1$ 이지만 $k = 100$ 에서 $37$ 까지 치솟는다.
 
 <!--en:614a4031-->
 ::: {.slide title="정규 행렬 대 비정규 행렬의 증폭"}
@@ -396,13 +396,13 @@ $\mathbf{A} = \left(\begin{smallmatrix}4&1&0\\-1&4&0.5\\0.5&0&1\end{smallmatrix}
 [정규 대 비정규 선형 변환]{.kicker}
 
 <!--en:1f9bb4bd-->
-- **정규 행렬 ($\mathbf{A}^\top\mathbf{A} = \mathbf{A}\mathbf{A}^\top$):** 유니터리 고유기저 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^*$ 덕분에 모든 스텝 $k$ 에서 $\|\mathbf{A}^k\|_2 = \rho(\mathbf{A})^k$ 가 성립한다.
+- **정규 행렬 ($\mathbf{A}^\top\mathbf{A} = \mathbf{A}\mathbf{A}^\top$)**: 유니터리 고유기저 $\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^*$ 덕분에 모든 스텝 $k$ 에서 $\|\mathbf{A}^k\|_2 = \rho(\mathbf{A})^k$ 가 성립한다.
 
 <!--en:9f12ec49-->
-- **비정규 상한:** 고유벡터들이 직교하지 않을 때는 $\|\mathbf{A}^k\|_2 \le \kappa_2(\mathbf{V})\rho(\mathbf{A})^k$ 가 된다.
+- **비정규 상한**: 고유벡터들이 직교하지 않을 때는 $\|\mathbf{A}^k\|_2 \le \kappa_2(\mathbf{V})\rho(\mathbf{A})^k$ 가 된다.
 
 <!--en:35e37ed0-->
-- **상쇄의 풀림:** 거의 평행한 고유벡터($\kappa_2(\mathbf{V}) \gg 1$)들은 $k = 0$ 에서 서로 상쇄되던 거대한 성분들이 유한 $k$ 에서 어긋나며 증폭을 일으킨다.
+- **상쇄의 풀림**: 거의 평행한 고유벡터($\kappa_2(\mathbf{V}) \gg 1$)들은 $k = 0$ 에서 서로 상쇄되던 거대한 성분들이 유한 $k$ 에서 어긋나며 증폭을 일으킨다.
 
 <!--en:6118cb1f-->
 ::: {.slide title="거의 평행한 고유벡터가 부르는 과도 성장"}
@@ -411,14 +411,14 @@ $\mathbf{A} = \left(\begin{smallmatrix}4&1&0\\-1&4&0.5\\0.5&0&1\end{smallmatrix}
 [비정규 동역학]{.kicker}
 
 <!--en:ee57fef8-->
-- **단위 원판 내부의 서로 다른 고윳값:** $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\right)$ 은 $\lambda_1 = 0.9$, $\lambda_2 = 0.8$ 을 갖지만 두 고유벡터 $\mathbf{v}_1 = (1, 0)$ 과 $\mathbf{v}_2 = (-40, 1)$ 사이 각도가 불과 $1.4^\circ$ 이다.
+- **단위 원판 내부의 서로 다른 고윳값**: $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\right)$ 은 $\lambda_1 = 0.9$, $\lambda_2 = 0.8$ 을 갖지만 두 고유벡터 $\mathbf{v}_1 = (1, 0)$ 과 $\mathbf{v}_2 = (-40, 1)$ 사이 각도가 불과 $1.4^\circ$ 이다.
 
 <!--en:8e39f269-->
-- **상쇄의 풀림:** $\mathbf{e}_2 = (0, 1) = 40\mathbf{v}_1 + \mathbf{v}_2$ 로 쓰면 다음을 얻는다:
+- **상쇄의 풀림**: $\mathbf{e}_2 = (0, 1) = 40\mathbf{v}_1 + \mathbf{v}_2$ 로 쓰면 다음을 얻는다:
   $$\mathbf{M}^k\mathbf{e}_2 = \begin{bmatrix}40(0.9^k - 0.8^k) \\ 0.8^k\end{bmatrix}$$
 
 <!--en:47f4a7ef-->
-- **$k = 6$ 에서의 10배 정점:** $0.8^k$ 이 $0.9^k$ 보다 더 빨리 감쇠하므로 차이가 벌어져 $\|\mathbf{M}^6\|_2 \approx 10.8$ 에서 정점을 찍은 뒤 감쇠한다.
+- **$k = 6$ 에서의 10배 정점**: $0.8^k$ 이 $0.9^k$ 보다 더 빨리 감쇠하므로 차이가 벌어져 $\|\mathbf{M}^6\|_2 \approx 10.8$ 에서 정점을 찍은 뒤 감쇠한다.
 
 <!--en:8a6d6298-->
 ::: {.slide title="코드로 비교하는 비정규 행렬 M 대 정규 행렬 Λ"}
@@ -436,11 +436,11 @@ $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\right)$ 과
 [비정규성 진단]{.kicker}
 
 <!--en:39d21b5e-->
-- **$\varepsilon$-유사 스펙트럼 $\Lambda_\varepsilon(\mathbf{A})$:** 어떤 섭동 $\|\mathbf{E}\|_2 \le \varepsilon$ 에 대해 $\mathbf{A} + \mathbf{E}$ 의 고윳값이 되는 모든 $z \in \mathbb{C}$ 의 집합이며, 동치 조건으로 리졸벤트 노름이 다음을 만족하는 집합이다:
+- **$\varepsilon$-유사 스펙트럼 $\Lambda_\varepsilon(\mathbf{A})$**: 어떤 섭동 $\|\mathbf{E}\|_2 \le \varepsilon$ 에 대해 $\mathbf{A} + \mathbf{E}$ 의 고윳값이 되는 모든 $z \in \mathbb{C}$ 의 집합이며, 동치 조건으로 리졸벤트 노름이 다음을 만족하는 집합이다:
   $$\|(z\mathbf{I} - \mathbf{A})^{-1}\|_2 \ge \frac{1}{\varepsilon}$$
 
 <!--en:cb394462-->
-- **정규 원판 대 비정규 돌출:** $z = 1$ 에서 $\|(\mathbf{I} - \boldsymbol{\Lambda})^{-1}\|_2 = 1/(1 - 0.9) = 10$ 인 반면 $\|(\mathbf{I} - \mathbf{M})^{-1}\|_2 = 200.3$ 이어서 $\varepsilon \approx 0.005$ 크기의 미세한 섭동만으로도 $\mathbf{M}$ 의 고윳값이 단위원 위로 밀려난다.
+- **정규 원판 대 비정규 돌출**: $z = 1$ 에서 $\|(\mathbf{I} - \boldsymbol{\Lambda})^{-1}\|_2 = 1/(1 - 0.9) = 10$ 인 반면 $\|(\mathbf{I} - \mathbf{M})^{-1}\|_2 = 200.3$ 이어서 $\varepsilon \approx 0.005$ 크기의 미세한 섭동만으로도 $\mathbf{M}$ 의 고윳값이 단위원 위로 밀려난다.
 
 <!--en:0c305e28-->
 ::: {.slide title="순환 신경망에서 매 스텝 바뀌는 야코비 행렬들의 곱"}
@@ -449,10 +449,10 @@ $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\right)$ 과
 [시간을 통한 역전파]{.kicker}
 
 <!--en:c6bc1682-->
-- **변화하는 BPTT 야코비 행렬:** 역전파는 스텝마다 서로 다른 $T$ 개의 행렬 $\nabla_{\mathbf{h}_0}\mathcal{L} = \mathbf{D}_1^\top\mathbf{D}_2^\top\cdots\mathbf{D}_T^\top\nabla_{\mathbf{h}_T}\mathcal{L}$ 을 곱한다.
+- **변화하는 BPTT 야코비 행렬**: 역전파는 스텝마다 서로 다른 $T$ 개의 행렬 $\nabla_{\mathbf{h}_0}\mathcal{L} = \mathbf{D}_1^\top\mathbf{D}_2^\top\cdots\mathbf{D}_T^\top\nabla_{\mathbf{h}_T}\mathcal{L}$ 을 곱한다.
 
 <!--en:51a52ce8-->
-- **스펙트럼 반경이 0이어도 폭발 가능:** 멱영 행렬 $\mathbf{D}_1 = \left(\begin{smallmatrix}0&2\\0&0\end{smallmatrix}\right)$ 과 $\mathbf{D}_2 = \left(\begin{smallmatrix}0&0\\2&0\end{smallmatrix}\right)$ 는 둘 다 $\rho = 0$ 이지만, 곱 $\mathbf{D}_2\mathbf{D}_1 = \operatorname{diag}(0, 4)$ 는 $\rho = 4$ 여서 $4^{T/2}$ 으로 폭발한다.
+- **스펙트럼 반경이 0이어도 폭발 가능**: 멱영 행렬 $\mathbf{D}_1 = \left(\begin{smallmatrix}0&2\\0&0\end{smallmatrix}\right)$ 과 $\mathbf{D}_2 = \left(\begin{smallmatrix}0&0\\2&0\end{smallmatrix}\right)$ 는 둘 다 $\rho = 0$ 이지만, 곱 $\mathbf{D}_2\mathbf{D}_1 = \operatorname{diag}(0, 4)$ 는 $\rho = 4$ 여서 $4^{T/2}$ 으로 폭발한다.
 
 <!--en:2a03068a-->
 ::: {.slide title="반복 선형 변환을 다루는 세 가지 척도"}
@@ -461,13 +461,13 @@ $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\right)$ 과
 [안정성 위계]{.kicker}
 
 <!--en:0dd4b945-->
-- **스펙트럼 반경 $\rho(\mathbf{A})$:** *단일 고정* 행렬 거듭제곱의 점근적 $k \to \infty$ 성장률.
+- **스펙트럼 반경 $\rho(\mathbf{A})$**: *단일 고정* 행렬 거듭제곱의 점근적 $k \to \infty$ 성장률.
 
 <!--en:f330e47e-->
-- **스펙트럼 노름 $\|\mathbf{A}\|_2 = \sigma_1$:** 최악 1-스텝 신축률; 유한 곱을 $\|\mathbf{D}_T\cdots\mathbf{D}_1\|_2 \le \prod_t \|\mathbf{D}_t\|_2$ 로 상한 짓는다.
+- **스펙트럼 노름 $\|\mathbf{A}\|_2 = \sigma_1$**: 최악 1-스텝 신축률; 유한 곱을 $\|\mathbf{D}_T\cdots\mathbf{D}_1\|_2 \le \prod_t \|\mathbf{D}_t\|_2$ 로 상한 짓는다.
 
 <!--en:362b268a-->
-- **최대 랴푸노프 지수 $\mu$:** 변화하는 행렬들의 장기 지수 성장률 $\lim_{T\to\infty}\frac{1}{T}\log\|\mathbf{D}_T\cdots\mathbf{D}_1\mathbf{x}_0\|$.
+- **최대 랴푸노프 지수 $\mu$**: 변화하는 행렬들의 장기 지수 성장률 $\lim_{T\to\infty}\frac{1}{T}\log\|\mathbf{D}_T\cdots\mathbf{D}_1\mathbf{x}_0\|$.
 
 <!--en:5fd65042-->
 ::: {.slide title="초기화 시점의 무작위 가중치 행렬"}
@@ -476,10 +476,10 @@ $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\right)$ 과
 [무작위 행렬 이론]{.kicker}
 
 <!--en:40ce8d1d-->
-- **원 법칙 대 $2\times$ 신축:** $n \times n$ 가우시안 행렬은 $\rho(\mathbf{A}) \approx \sqrt{n}$ 이지만 최대 신축률은 $\|\mathbf{A}\|_2 \approx 2\sqrt{n}$ 이다.
+- **원 법칙 대 $2\times$ 신축**: $n \times n$ 가우시안 행렬은 $\rho(\mathbf{A}) \approx \sqrt{n}$ 이지만 최대 신축률은 $\|\mathbf{A}\|_2 \approx 2\sqrt{n}$ 이다.
 
 <!--en:bcc5f510-->
-- **깊은 곱의 역설 ($\mu < 0$):** 팬인 스케일링 $\mathcal{N}(0, 1/n)$ 은 $\mathbb{E}\|\mathbf{D}\mathbf{x}\|^2 = \|\mathbf{x}\|^2$ 을 보존하지만, $\log$ 의 오목성 때문에 깊은 곱은 $\mu \approx -1/(2n)$ 비율로 수축한다.
+- **깊은 곱의 역설 ($\mu < 0$)**: 팬인 스케일링 $\mathcal{N}(0, 1/n)$ 은 $\mathbb{E}\|\mathbf{D}\mathbf{x}\|^2 = \|\mathbf{x}\|^2$ 을 보존하지만, $\log$ 의 오목성 때문에 깊은 곱은 $\mu \approx -1/(2n)$ 비율로 수축한다.
 
 <!--en:7f1e7b86-->
 ::: {.slide title="딥러닝에 다음 단계로 특잇값이 필요한 이유"}
@@ -488,10 +488,10 @@ $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\right)$ 과
 [SVD로의 연결]{.kicker}
 
 <!--en:5718d64b-->
-- **고윳값이 메우지 못하는 네 가지 빈틈:** 직사각 층($m \neq n$), 결함 전단 행렬, 비정규 과도 성장, 무작위 가우시안 가중치의 $2\times$ 신축 간극.
+- **고윳값이 메우지 못하는 네 가지 빈틈**: 직사각 층($m \neq n$), 결함 전단 행렬, 비정규 과도 성장, 무작위 가우시안 가중치의 $2\times$ 신축 간극.
 
 <!--en:1a3806a6-->
-- **SVD 해법 (§{sec_mdl-svd-low-rank}):** 별도의 정규직교 입력 기저($\mathbf{V}$)와 출력 기저($\mathbf{U}$)를 사용하여 *모든* 행렬을 음이 아닌 신축률 $\sigma_1 \ge \sigma_2 \ge \cdots \ge 0$ 으로 분해한다.
+- **SVD 해법 (§{sec_mdl-svd-low-rank})**: 별도의 정규직교 입력 기저($\mathbf{V}$)와 출력 기저($\mathbf{U}$)를 사용하여 *모든* 행렬을 음이 아닌 신축률 $\sigma_1 \ge \sigma_2 \ge \cdots \ge 0$ 으로 분해한다.
 
 <!--en:c1b2f971-->
 ::: {.slide title="개념 점검: 원판, 거듭제곱 반복, 안정성"}
@@ -500,19 +500,19 @@ $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\right)$ 과
 [개념 점검]{.kicker}
 
 <!--en:548ea2c8-->
-1. **게르시고린 가역성:** 행렬식을 계산하지 않고 게르시고린 원판만으로 $\mathbf{A} = \left(\begin{smallmatrix}5&-1&1\\2&6&-1\\0&1&4\end{smallmatrix}\right)$ 이 가역임을 한눈에 설명하라.
+1. **게르시고린 가역성**: 행렬식을 계산하지 않고 게르시고린 원판만으로 $\mathbf{A} = \left(\begin{smallmatrix}5&-1&1\\2&6&-1\\0&1&4\end{smallmatrix}\right)$ 이 가역임을 한눈에 설명하라.
 
 <!--en:492f2992-->
-2. **거듭제곱 반복 수렴률:** 고윳값이 $\lambda_1 = 3$, $\lambda_2 = 1$ 인 대칭 행렬 $\mathbf{S}$ 에서 레일리 몫 오차 $3 - R(\mathbf{v}_k)$ 는 거듭제곱 반복 스텝마다 몇 분의 1로 줄어드는가?
+2. **거듭제곱 반복 수렴률**: 고윳값이 $\lambda_1 = 3$, $\lambda_2 = 1$ 인 대칭 행렬 $\mathbf{S}$ 에서 레일리 몫 오차 $3 - R(\mathbf{v}_k)$ 는 거듭제곱 반복 스텝마다 몇 분의 1로 줄어드는가?
 
 <!--en:a6dbd879-->
-3. **스펙트럼 반경 대 노름:** $\rho(\mathbf{A}) \le 1$ 이면 모든 $k \ge 1$ 에서 $\|\mathbf{A}^k\|_2$ 가 유계로 유지되는가? $2 \times 2$ 반례를 제시하라.
+3. **스펙트럼 반경 대 노름**: $\rho(\mathbf{A}) \le 1$ 이면 모든 $k \ge 1$ 에서 $\|\mathbf{A}^k\|_2$ 가 유계로 유지되는가? $2 \times 2$ 반례를 제시하라.
 
 <!--en:32f0878e-->
-**정답:**
-**1.** 세 행 원판의 중심은 $5, 6, 4$ 이고 반지름은 $2, 3, 1$ 이다. 모든 행에서 $a_{ii} > r_i$ 이므로 모든 원판이 $\operatorname{Re}(z) \ge 3 > 0$ 에 놓여 $0$ 이 고윳값일 수 없고 따라서 $\mathbf{A}$ 는 가역이다.
-**2.** 방향 오차는 스텝당 $|\lambda_2/\lambda_1| = 1/3$ 씩 줄어들고, 레일리 몫 오차는 제곱 속도인 스텝당 $(1/3)^2 = 1/9$ 로 줄어든다.
-**3.** 아니요: 결함 전단 행렬 $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ 은 $\rho(\mathbf{T}) = 1$ 이지만 $\mathbf{T}^k = \left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$ 이어서 $\|\mathbf{T}^k\|_2 \sim k \to \infty$ 로 발산한다.
+**정답**:
+**1**. 세 행 원판의 중심은 $5, 6, 4$ 이고 반지름은 $2, 3, 1$ 이다. 모든 행에서 $a_{ii} > r_i$ 이므로 모든 원판이 $\operatorname{Re}(z) \ge 3 > 0$ 에 놓여 $0$ 이 고윳값일 수 없고 따라서 $\mathbf{A}$ 는 가역이다.
+**2**. 방향 오차는 스텝당 $|\lambda_2/\lambda_1| = 1/3$ 씩 줄어들고, 레일리 몫 오차는 제곱 속도인 스텝당 $(1/3)^2 = 1/9$ 로 줄어든다.
+**3**. 아니다: 결함 전단 행렬 $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ 은 $\rho(\mathbf{T}) = 1$ 이지만 $\mathbf{T}^k = \left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$ 이어서 $\|\mathbf{T}^k\|_2 \sim k \to \infty$ 로 발산한다.
 
 <!--en:00ace665-->
 ::: {.slide title="요약: 실전에서의 스펙트럼"}
@@ -521,7 +521,7 @@ $\mathbf{M} = \left(\begin{smallmatrix}0.9&4\\0&0.8\end{smallmatrix}\right)$ 과
 [핵심 요약]{.kicker}
 
 <!--en:e125323f-->
-- **고윳값 위치 파악 및 추출:** 게르시고린 원판은 $O(n^2)$ 에 스펙트럼 범위를 묶고, 거듭제곱 반복은 $|\lambda_2/\lambda_1|^k$ 으로 수렴하며, 페이지랭크 감쇠는 $|\lambda_2(\mathbf{G})| \le 0.85$ 를 보장한다.
+- **고윳값 위치 파악 및 추출**: 게르시고린 원판은 $O(n^2)$ 에 스펙트럼 범위를 묶고, 거듭제곱 반복은 $|\lambda_2/\lambda_1|^k$ 으로 수렴하며, 페이지랭크 감쇠는 $|\lambda_2(\mathbf{G})| \le 0.85$ 를 보장한다.
 
 <!--en:abed2638-->
-- **고윳값 너머의 안정성:** 비정규 행렬은 최대 $\kappa_2(\mathbf{V})\rho(\mathbf{A})^k$ 까지 커지고, 변화하는 BPTT 야코비 행렬에는 스펙트럼 노름과 게이트가 필요하며, 가우시안 행렬은 $2\sqrt{n}$ 배로 늘린다.
+- **고윳값 너머의 안정성**: 비정규 행렬은 최대 $\kappa_2(\mathbf{V})\rho(\mathbf{A})^k$ 까지 커지고, 변화하는 BPTT 야코비 행렬에는 스펙트럼 노름과 게이트가 필요하며, 가우시안 행렬은 $2\sqrt{n}$ 배로 늘린다.

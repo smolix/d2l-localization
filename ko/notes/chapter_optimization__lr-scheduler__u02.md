@@ -15,3 +15,12 @@ e10b28bf: Korean SOV word order reorders inline tokens.
 c4cfe229: Korean SOV word order reorders inline tokens.
 6d793563: Korean SOV word order reorders inline tokens.
 5d43ef22: Korean SOV word order reorders inline tokens.
+- `44746d67`: §3.3 place parenthetical gloss/acronym outside bold delimiters
+- `3a6abe98`: §1.1 slide_text concise 한다체/개조식 register
+- `855e2efc`: §1.1 slide_text concise 한다체/개조식 register
+- `929b7671`: §6.2B canonical kicker: 이해도 점검
+- `e11b553d`: §1.1 slide_text concise 한다체/개조식 register
+- `cc099a97`: §1.1 slide_text concise 한다체/개조식 register
+- `929b7671-2`: §6.2B canonical kicker: 이해도 점검
+- `557b98b6`: §6.1 move colon outside bold in **정답**:
+- `ffb88dd0`: §1.1 slide_text concise 한다체/개조식 register

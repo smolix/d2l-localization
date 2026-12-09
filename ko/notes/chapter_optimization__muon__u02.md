@@ -23,3 +23,17 @@ aab193ca: Korean SOV word order reorders inline tokens.
 80584480: Korean SOV word order reorders inline tokens.
 d475a1b7: Korean SOV word order reorders inline tokens.
 d6207780: Korean SOV word order reorders inline tokens.
+- `ce156b91`: §2.1B canonical math modifier: 가우스
+- `408df713`: §1.1 slide_text concise 한다체/개조식 register
+- `8b31d973`: §2.4 CommonMark right-flanking delimiter safety; §1.1 slide_text concise 한다체/개조식 register
+- `57287f91`: §1.1 slide_text concise 한다체/개조식 register
+- `8fcdee72`: §1.1 slide_text concise 한다체/개조식 register
+- `921a2dde`: §1.1 slide_text concise 한다체/개조식 register
+- `5cd76a59`: §1.1 slide_text concise 한다체/개조식 register
+- `929b7671`: §6.2B canonical kicker: 이해도 점검
+- `8e74b271`: §1.1 slide_text concise 한다체/개조식 register
+- `3b5d9f15`: §1.1 slide_text concise 한다체/개조식 register
+- `929b7671-2`: §6.2B canonical kicker: 이해도 점검
+- `557b98b6`: §6.1 move colon outside bold in **정답**:
+- `c5cbd933`: §1.1 slide_text concise 한다체/개조식 register
+- `b66c8e38`: §2.4 CommonMark right-flanking delimiter safety; §1.1 slide_text concise 한다체/개조식 register

@@ -26,7 +26,7 @@
 ### 고정 상태와 전체 캐시 사이
 
 <!--en:b73440ae-->
-고정 크기 상태와 전체 KV 캐시 사이를 보간하는 두 가지 설계도 있습니다. Based :cite:`Arora.Eyuboglu.Zhang.ea.2024` 는 $\exp(\mathbf{q}^\top\mathbf{k})$ 의 2차 테일러 근사를 정확한 슬라이딩 윈도 어텐션과 짝지어 상태 크기와 회상 성능을 직접 맞바꿉니다. 로그-선형 어텐션(Log-linear attention) :cite:`Guo.Yang.Goel.ea.2025` 은 과거로 갈수록 길이가 두 배씩 커지는 이진(dyadic) 이력 블록마다 행렬 상태를 하나씩 유지하여 메모리가 $O(\log T)$ 로 증가하며, Mamba-2 및 게이트형 DeltaNet에 바로 적용됩니다.
+고정 크기 상태와 전체 KV 캐시 사이를 보간하는 두 가지 설계도 있습니다. Based :cite:`Arora.Eyuboglu.Zhang.ea.2024` 는 $\exp(\mathbf{q}^\top\mathbf{k})$ 의 2차 테일러 근사를 정확한 슬라이딩 윈도 어텐션과 짝지어 상태 크기와 회상 성능을 직접 맞바꿉니다. 로그-선형 어텐션(log-linear attention) :cite:`Guo.Yang.Goel.ea.2025` 은 과거로 갈수록 길이가 두 배씩 커지는 이진(dyadic) 이력 블록마다 행렬 상태를 하나씩 유지하여 메모리가 $O(\log T)$ 로 증가하며, Mamba-2 및 게이트형 DeltaNet에 바로 적용됩니다.
 
 <!--en:7cbafdb7-->
 ## 행렬 메모리에 쓰기
@@ -68,7 +68,7 @@ Delta 규칙의 전이 $\mathbf{I} - \beta_t \mathbf{k}_t\mathbf{k}_t^\top$ 는 
 - **Mamba-2 및 Mamba-3.** Mamba-2 :cite:`Dao.Gu.2024` 는 학습을 :numref:`sec_matrix-state` 의 행렬 곱셈 청크 형태로 변환하기 위해 각 헤드 내에서 스칼라 감쇠를 공유합니다. Mamba-3 :cite:`Lahoti.Li.Chen.ea.2026` 은 사다리꼴 이산화, 회전 추적을 위한 복소 상태, 그리고 자기회귀 디코딩 시 산술 강도를 높이는 다중 입력 갱신을 도입합니다.
 
 <!--en:41f26e23-->
-- **선형 순환 유닛 (LRU).** :citet:`Orvieto.Smith.Gu.ea.2023` 의 연구에서는 단위원판 내부의 복소 고윳값과 입력 정규화 $\sqrt{1 - |\lambda|^2}$ 를 사용해 이산 대각 점화식을 직접 매개변수화하여 Long Range Arena에서 연속 시간 SSM과 대등한 성능을 달성했으며, 이는 Griffin에 사용된 실수값 RG-LRU의 토대가 되었습니다.
+- **선형 순환 유닛(LRU).** :citet:`Orvieto.Smith.Gu.ea.2023` 의 연구에서는 단위원판 내부의 복소 고윳값과 입력 정규화 $\sqrt{1 - |\lambda|^2}$ 를 사용해 이산 대각 점화식을 직접 매개변수화하여 Long Range Arena에서 연속 시간 SSM과 대등한 성능을 달성했으며, 이는 Griffin에 사용된 실숫값 RG-LRU의 토대가 되었습니다.
 
 <!--en:f884f3ad-->
 - **긴 합성곱.** H3 :cite:`Fu.Dao.Saab.ea.2023` 는 이동(shift) SSM을 곱셈 결합 연상 SSM과 연쇄 연결했고, Hyena :cite:`Poli.Massaroli.Nguyen.ea.2023` 는 SSM 커널을 완전히 걷어내고 FFT를 통해 $O(T \log T)$ 에 평가되는 암묵적 매개변수화 전장(full-length) 필터로 대체했습니다. 일반적인 긴 합성곱은 $O(1)$ 디코딩을 위한 간결한 순환 상태가 없으므로 언어 모델은 주로 순환 SSM을 선호해 왔으며, 긴 합성곱은 유전체학 분야에서 여전히 널리 쓰입니다.

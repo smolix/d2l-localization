@@ -29,7 +29,7 @@
 ### 활용률과 목표 손실 도달 시간
 
 <!--en:f311bb68-->
-사례 연구의 대미를 장식한 커널 분해(:numref:`subsec_ft-account`)는 :citet:`Ivanov.Dryden.Ben-Nun.ea.2021` 의 연구에서 BERT에 대해 수행되었으며, 이들은 행렬 곱 사이의 대역폭 병목 커널들을 융합해 인코더 층을 $1.3\times$ 가속했습니다. 사례 연구의 `MFU` 열은 대규모 훈련 실행에서 표준으로 보고하는 지표입니다 :cite:`chowdhery2022palm`. *하드웨어 FLOPs 활용률*(hardware FLOPs utilization, HFU)은 재계산된 FLOPs까지 세므로 활성화 체크포인팅 아래에서는 MFU보다 높게 나옵니다 :cite:`Korthikanti.Casper.Lym.ea.2022`. 모델이 본래 요구하는 작업량만 인정하는 MFU만이 시스템들을 공정하게 비교합니다.
+사례 연구의 대미를 장식한 커널 분해(:numref:`subsec_ft-account`)는 :citet:`Ivanov.Dryden.Ben-Nun.ea.2021` 의 연구에서 BERT에 대해 수행되었으며, 이들은 행렬 곱 사이의 메모리 대역폭 병목 커널들을 융합해 인코더 층을 $1.3\times$ 가속했습니다. 사례 연구의 `MFU` 열은 대규모 훈련 실행에서 표준으로 보고하는 지표입니다 :cite:`chowdhery2022palm`. *하드웨어 FLOPs 활용률*(hardware FLOPs utilization, HFU)은 재계산된 FLOPs까지 세므로 활성화 체크포인팅 아래에서는 MFU보다 높게 나옵니다 :cite:`Korthikanti.Casper.Lym.ea.2022`. 모델이 본래 요구하는 작업량만 인정하는 MFU만이 시스템들을 공정하게 비교합니다.
 
 <!--en:7ebe969a-->
 초당 토큰 수로 잰 처리량은 수렴에 더 많은 스텝이 필요해지는 변경이더라도 스텝 하나만 짧아지면 높은 점수를 줍니다. 그래서 modded-nanoGPT 스피드런 :cite:`Jordan.2024` 은 8개의 GPU에서 고정된 검증 손실에 도달하기까지 GPT를 훈련하는 벽시계 시간으로 변경들의 순위를 매기며, 컴파일된 커널 및 저정밀도 형식을 Muon 옵티마이저(:numref:`sec_muon`)와 결합합니다.

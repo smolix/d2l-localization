@@ -41,13 +41,13 @@ $x \sim p$ 와 $x' \sim q$ 인 독립 쌍 $(x, x')$ 가 주어졌을 때 *상대
 단일 샘플 로그 손실 목적 함수에서는 $V(D)$ 최대화가 $x$ 에 걸쳐 점별로 분리되었습니다. :eqref:`eq_gan_rp` 에서는 모든 점이 차이 $D(x) - D(x')$ 를 통해 서로 결합되지만 오목성 덕분에 여전히 닫힌 형태 최적해가 도출됩니다.
 
 <!--en:2014a401-->
-**명제.** *$\Phi(D)$ 는 $D$ 에 대해 오목 함수이며, $p$ 와 $q$ 가 같은 지지집합을 공유할 때 가산 상수 차이를 제외하고 유일하게 $D^\star(x) = \lambda(x) = \log(p(x)/q(x))$ 에서 최대화된다.*
+**명제.** *$\Phi(D)$ 는 $D$ 에 대해 오목 함수이며, $p$ 와 $q$ 가 같은 지지집합을 공유할 때 가산 상수 차이를 제외하고 유일하게 $D^\star(x) = \lambda(x) = \log(p(x)/q(x))$ 에서 최대화됩니다.*
 
 <!--en:e7405a75-->
-**증명.** $D \mapsto D(x) - D(x')$ 가 선형이고 $\log \sigma$ 가 강오목 함수이므로 $\Phi(D)$ 는 $D$ 에 대해 오목하고 점수 차이들에 대해서는 강오목하다. ($t$ 가 실제 샘플 $x$ 와 생성 샘플 $x'$ 양쪽으로 등장함에 유의하여) $D(t)$ 에 대한 $\Phi(D)$ 의 범함수 도함수를 취하고 $\tfrac{d}{du} \log \sigma(u) = \sigma(-u)$ 를 쓰면 다음을 얻는다:
+**증명.** $D \mapsto D(x) - D(x')$ 가 선형이고 $\log \sigma$ 가 강오목 함수이므로 $\Phi(D)$ 는 $D$ 에 대해 오목하고 점수 차이들에 대해서는 강오목합니다. ($t$ 가 실제 샘플 $x$ 와 생성 샘플 $x'$ 양쪽으로 등장함에 유의하여) $D(t)$ 에 대한 $\Phi(D)$ 의 범함수 도함수를 취하고 $\tfrac{d}{du} \log \sigma(u) = \sigma(-u)$ 를 쓰면 다음을 얻습니다:
 
 <!--en:4714b0f3-->
-$D = \lambda = \log \rho$(단 $\rho = p/q$)에서 평가하면 $\sigma(\lambda(x') - \lambda(t)) = \rho(x')/(\rho(x') + \rho(t))$ 이다. $q\rho = p$ 를 쓰면 :eqref:`eq_gan_rp_stationarity` 의 두 항 모두 $p(t) \int \frac{p(x)}{\rho(x) + \rho(t)}\,dx$ 와 같아지므로 모든 곳에서 $\frac{\delta \Phi}{\delta D(t)} = 0$ 이 된다. 점수 차이들에 대한 $\log \sigma$ 의 강오목성에 의해 상수 이동 $c$ 차이를 제외하면 $D^\star = \lambda + c$ 가 유일한 최대화점이다. $\blacksquare$
+$D = \lambda = \log \rho$(단 $\rho = p/q$)에서 평가하면 $\sigma(\lambda(x') - \lambda(t)) = \rho(x')/(\rho(x') + \rho(t))$ 입니다. $q\rho = p$ 를 쓰면 :eqref:`eq_gan_rp_stationarity` 의 두 항 모두 $p(t) \int \frac{p(x)}{\rho(x) + \rho(t)}\,dx$ 와 같아지므로 모든 곳에서 $\frac{\delta \Phi}{\delta D(t)} = 0$ 이 됩니다. 점수 차이들에 대한 $\log \sigma$ 의 강오목성에 의해 상수 이동 $c$ 차이를 제외하면 $D^\star = \lambda + c$ 가 유일한 최대화점입니다. $\blacksquare$
 
 <!--en:2239329d-->
 ## 페어링 발산
@@ -77,28 +77,28 @@ $\Phi(D)$ 의 최적값이 젠센–섀넌 발산과 어떻게 연결되는지 �
 순서쌍 $(a_1, a_2) \in \mathcal{X} \times \mathcal{X}$ 를 $P = p \otimes q$(실제 먼저) 또는 $Q = q \otimes p$(실제 나중)에서 뽑은 단일 관측으로 보고 쌍 크리틱 $\mathcal{D}(a_1, a_2)$ 를 쓴 $\mathcal{X} \times \mathcal{X}$ 위의 :numref:`sec_basic_gan` 표준 로그 손실 목적 함수를 고려하면 이 동치 관계를 일반적으로 증명할 수 있습니다:
 
 <!--en:76b6ed17-->
-**보조정리 (곱공간으로의 리프팅).** *$P = p \otimes q$ 이고 $Q = q \otimes p$ 라 하자. 그러면 다음이 성립한다:*
+**보조정리 (곱공간으로의 리프팅).** *$P = p \otimes q$ 이고 $Q = q \otimes p$ 라 합시다. 그러면 다음이 성립합니다:*
 
 <!--en:a0795b87-->
-1. *곱공간 위의 로그 밀도비는 가산 분리된다: $\log \frac{dP}{dQ}(a_1, a_2) = \lambda(a_1) - \lambda(a_2)$.*
+1. *곱공간 위의 로그 밀도비는 가산 분리됩니다: $\log \frac{dP}{dQ}(a_1, a_2) = \lambda(a_1) - \lambda(a_2)$.*
 
 <!--en:e04eeeb6-->
-2. *모든 반대칭 차이 크리틱 $\mathcal{D}(a_1, a_2) = D(a_1) - D(a_2)$ 는 $V_{P,Q}(\mathcal{D}) = 2\,\Phi(D)$ 를 만족한다.*
+2. *모든 반대칭 차이 크리틱 $\mathcal{D}(a_1, a_2) = D(a_1) - D(a_2)$ 는 $V_{P,Q}(\mathcal{D}) = 2\,\Phi(D)$ 를 만족합니다.*
 
 <!--en:35739379-->
-3. *$\mathcal{D}$ 를 차이 크리틱 $D(a_1) - D(a_2)$ 로 제한해도 상한이 줄어들지 않는다: $\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = \sup_{D} V_{P,Q}\big(D(a_1) - D(a_2)\big)$.*
+3. *$\mathcal{D}$ 를 차이 크리틱 $D(a_1) - D(a_2)$ 로 제한해도 상한이 줄어들지 않습니다: $\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = \sup_{D} V_{P,Q}\big(D(a_1) - D(a_2)\big)$.*
 
 <!--en:5f8c4f23-->
-**증명.** (1)은 $\frac{dP}{dQ}(a_1, a_2) = \frac{p(a_1)q(a_2)}{q(a_1)p(a_2)} = \frac{\rho(a_1)}{\rho(a_2)}$ 로부터 즉시 따른다. (2)의 경우 $Q$ 아래에서 $(a_1, a_2) \sim q \otimes p$ 이고 $-\mathcal{D}(a_1, a_2) = D(a_2) - D(a_1)$ 이므로 $V_{P,Q}(\mathcal{D})$ 의 두 기댓값 모두 $\Phi(D)$ 와 같다. (3)의 경우 $V_{P,Q}(\mathcal{D})$ 의 비제약 최대화점은 $\mathcal{D}^\star(a_1, a_2) = \log \frac{dP}{dQ}(a_1, a_2)$ 인데 (1)에 의해 이미 차이 형태 $\lambda(a_1) - \lambda(a_2)$ 를 갖는다. $\blacksquare$
+**증명.** (1)은 $\frac{dP}{dQ}(a_1, a_2) = \frac{p(a_1)q(a_2)}{q(a_1)p(a_2)} = \frac{\rho(a_1)}{\rho(a_2)}$ 로부터 즉시 따릅니다. (2)의 경우 $Q$ 아래에서 $(a_1, a_2) \sim q \otimes p$ 이고 $-\mathcal{D}(a_1, a_2) = D(a_2) - D(a_1)$ 이므로 $V_{P,Q}(\mathcal{D})$ 의 두 기댓값 모두 $\Phi(D)$ 와 같습니다. (3)의 경우 $V_{P,Q}(\mathcal{D})$ 의 비제약 최대화점은 $\mathcal{D}^\star(a_1, a_2) = \log \frac{dP}{dQ}(a_1, a_2)$ 인데 (1)에 의해 이미 차이 형태 $\lambda(a_1) - \lambda(a_2)$ 를 갖습니다. $\blacksquare$
 
 <!--en:97417d08-->
 (성질 3은 로지스틱 보수의 로그 연결 함수에 특별히 의존한다는 점에 유의합시다. 최소제곱 같은 다른 보수에서는 최적 쌍 크리틱이 $\lambda(a_1) - \lambda(a_2)$ 의 비선형 함수가 되어 가산 분리되지 않습니다. :exref:`ex_relativistic-separability-choice-loss-replace` 참조.)
 
 <!--en:37effc34-->
-**정리.** *보정된 페어링 발산 $d_{\mathrm{Rp}}(p, q) := \sup_D \Phi(D) + \log 2$ 는 다음을 만족한다:*
+**정리.** *보정된 페어링 발산 $d_{\mathrm{Rp}}(p, q) := \sup_D \Phi(D) + \log 2$ 는 다음을 만족합니다:*
 
 <!--en:e32df4d0-->
-**증명.** 리프팅 보조정리의 2번 및 3번을 젠센–섀넌 미니맥스 항등식 $\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = 2\,\mathrm{JS}(P, Q) - 2\log 2$ (:numref:`sec_basic_gan`)와 결합하면 $2\sup_D \Phi(D) = \sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = 2\,\mathrm{JS}(P, Q) - 2\log 2$ 를 얻어 첫 번째 등식이 증명된다. 엔트로피 격차 항등식 $\mathrm{JS}(P, Q) = H(\tfrac{1}{2}(P + Q)) - \tfrac{1}{2}(H(P) + H(Q))$ (:numref:`sec_basic_gan`)를 적용하고 $H(p \otimes q) = H(q \otimes p) = H(p) + H(q)$ 를 쓰면 두 번째 등식을 얻는다. $\blacksquare$
+**증명.** 리프팅 보조정리의 2번 및 3번을 젠센–섀넌 미니맥스 항등식 $\sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = 2\,\mathrm{JS}(P, Q) - 2\log 2$ (:numref:`sec_basic_gan`)와 결합하면 $2\sup_D \Phi(D) = \sup_{\mathcal{D}} V_{P,Q}(\mathcal{D}) = 2\,\mathrm{JS}(P, Q) - 2\log 2$ 를 얻어 첫 번째 등식이 증명됩니다. 엔트로피 격차 항등식 $\mathrm{JS}(P, Q) = H(\tfrac{1}{2}(P + Q)) - \tfrac{1}{2}(H(P) + H(Q))$ (:numref:`sec_basic_gan`)를 적용하고 $H(p \otimes q) = H(q \otimes p) = H(p) + H(q)$ 를 쓰면 두 번째 등식을 얻습니다. $\blacksquare$
 
 <!--en:c0e3aa8c-->
 $D^\star = \lambda$ 를 :eqref:`eq_gan_rp` 에 직접 대입하면 명시적 기댓값 형태도 얻을 수 있습니다:
@@ -176,7 +176,7 @@ $\theta_0 = 6$ 에서 출발하면 포화 페어링 생성자는 그레이디언
 ## 연습 문제
 
 <!--en:d378be3e-->
-1. [code] **포화 및 비포화 순위 가중치**. 데이터 분포 $p = (0.35, 0.25, 0.20, 0.12, 0.08)$ 과 생성자 분포 $q = (0.02, 0.05, 0.13, 0.30, 0.50)$ 을 가진 5상태 이산 공간을 생각해 봅시다.
+1. [code] **포화 및 비포화 순위 가중치**. 데이터 분포 $p = (0.35, 0.25, 0.20, 0.12, 0.08)$ 과 생성자 분포 $q = (0.02, 0.05, 0.13, 0.30, 0.50)$ 을 가진 5상태 이산 공간을 고려하십시오.
     1. 2상태 셀의 `js`를 사용해 $\mathrm{JS}(p, q)$ 와 $d_{\mathrm{Rp}}(p, q)$ 를 계산하고 25개 쌍 상태 위의 $\mathrm{JS}(P, Q)$ 가 $D = \lambda$ 에서의 $\sup_D \Phi(D) + \log 2$ 와 일치함을 확인하십시오(약 $\approx 0.234$ 및 $0.377$).
     1. $D = \lambda$ 아래 각 상태에서 포화 가중치 $w_{\mathrm{Rp}}$ (:eqref:`eq_gan_rp_weights`)와 비포화 가중치 $1 - w_{\mathrm{Rp}}$ 를 평가하고 각각의 $q$-기댓값을 비교하십시오.
     1. $D = \lambda$ 에서 $\mathbb{E}_{x' \sim q}[w_{\mathrm{Rp}}(x')] = \iint \frac{P Q}{P + Q}\, da_1\, da_2 \leq \tfrac12$ 이고 등호는 $q = p$ 일 때 그리고 그때만 성립하며 $p$ 와 $q$ 의 지지집합이 분리될 때 0으로 소실됨을 보이십시오.
@@ -184,7 +184,7 @@ $\theta_0 = 6$ 에서 출발하면 포화 페어링 생성자는 그레이디언
    :exlabel:`ex_relativistic-zero-sum-weights`
 
 <!--en:d3b008b1-->
-1. **$d_{\mathrm{Rp}}$ 와 $2\,\mathrm{JS}(p, q)$ 사이의 간격**. ● :eqref:`eq_gan_rp_mi` 의 무작위 순서쌍 $(a_1, a_2)$ 와 순서 레이블 $y$ 를 고려합시다.
+1. **$d_{\mathrm{Rp}}$ 와 $2\,\mathrm{JS}(p, q)$ 사이의 간격**. ● :eqref:`eq_gan_rp_mi` 의 무작위 순서쌍 $(a_1, a_2)$ 와 순서 레이블 $y$ 를 고려하십시오.
     1. $y$ 가 주어졌을 때 $a_1$ 과 $a_2$ 가 조건부 독립이고 $k \in \{1, 2\}$ 에 대해 $I(a_k; y) = \mathrm{JS}(p, q)$ 임을 보이십시오.
     1. $p$ 와 $q$ 의 지지집합이 서로소일 때 쌍 혼합 분포 $\tfrac12(P + Q)$ 로부터 직접 $I(a_1; a_2)$ 를 계산하고 $I(a_1; a_2) = \mathrm{JS}(p, q) = \log 2$ 임을 확인하십시오.
     1. $\mathbb{E}_p[v] = 0$ 인 국소 교란 $q = p\,(1 + \epsilon v)$ 에 대해 $\mathrm{JS}(p, q) = \Theta(\epsilon^2)$ 인 반면 $I(a_1; a_2) = \Theta(\epsilon^4)$ 이어서 $\epsilon \to 0$ 일 때 $d_{\mathrm{Rp}}(p, q) / \mathrm{JS}(p, q) \to 2$ 임을 보이십시오.
@@ -237,7 +237,7 @@ $\theta_0 = 6$ 에서 출발하면 포화 페어링 생성자는 그레이디언
 - **세 가지 핵심 질문**: (1) 최적 순위기도 여전히 $\lambda(x) = \log(p(x)/q(x))$ 를 추정하는가? (2) 어떤 발산을 측정하는가? (3) 쌍별 순위 매김은 언제 모드 붕괴를 막아 주는가?
 
 <!--en:5720a4f4-->
-::: {.slide title="Bradley–Terry 페어링 목적 함수 (RpGAN)"}
+::: {.slide title="Bradley–Terry 페어링 목적 함수(RpGAN)"}
 
 <!--en:4704b0ac-->
 [정식화와 구현]{.kicker}
@@ -282,7 +282,7 @@ $p = (0.8, 0.2)$, $q = (0.2, 0.8)$ 인 2상태 공간 $\{0, 1\}$ 에서 곱분�
 - 동점 쌍 $(0, 0)$ 과 $(1, 1)$ 은 순서 정보가 0인 반면 혼합 쌍 $(0, 1)$ 은 사후 확률 $\frac{0.64}{0.64 + 0.04} = \frac{16}{17} \approx 94.1\%$(단일 샘플의 $80\%$ 대비)로 실제 원소를 식별한다.
 
 <!--en:2a3ddb1d-->
-- $D^\star(0) - D^\star(1) = \lambda(0) - \lambda(1) = \log 16$ 에서 이득 $\sup_D \Phi(D) + \log 2 \approx 0.319$ nat은 $\mathrm{JS}(P, Q)$ 와 같다($\mathrm{JS}(p, q) \approx 0.193$ nat보다 $1.66\times$ 큼):
+- $D^\star(0) - D^\star(1) = \lambda(0) - \lambda(1) = \log 16$ 에서 이득 $\sup_D \Phi(D) + \log 2 \approx 0.319$ nat는 $\mathrm{JS}(P, Q)$ 와 같다($\mathrm{JS}(p, q) \approx 0.193$ nat보다 $1.66\times$ 큼):
 
 <!--en:22143f9d-->
 ::: {.slide title="곱공간 리프팅: 차이만으로 충분한 이유"}
@@ -393,7 +393,7 @@ $\{0, \ldots, n-1\}^n$($n = 2, 3$)의 모든 할당에 걸쳐 순국소 최솟�
 3성분 2차원 가우스 혼합 벤치마크($\mathrm{JS}(p, q_0) = 0.529$ nat)처럼 $p$ 와 $q$ 가 이미 겹쳐 있을 때는 포화 페어링 생성자 손실($\min_G \Phi(D)$, 가중치 $w_{\textrm{Rp}}$)과 비포화 페어링 손실(`rpgan_loss_G`, 가중치 $1 - w_{\textrm{Rp}}$) 모두 천분의 몇 nat 이내로 수렴한다:
 
 <!--en:63532489-->
-- 데이터 분포 근처에서는 생성 샘플이 실제 샘플보다 자주 앞서므로($w_{\textrm{Rp}}(x') \approx \frac{1}{2}$) 어느 가중치도 포화되지 않으며 오히려 포화 실험군이 $\mathrm{JS} < 0.01$ nat을 약간 더 일찍 돌파한다(스텝 $1{,}800$ 대 $2{,}200\text{--}2{,}600$).
+- 데이터 분포 근처에서는 생성 샘플이 실제 샘플보다 자주 앞서므로($w_{\textrm{Rp}}(x') \approx \frac{1}{2}$) 어느 가중치도 포화되지 않으며 오히려 포화 실험군이 $\mathrm{JS} < 0.01$ nat를 약간 더 일찍 돌파한다(스텝 $1{,}800$ 대 $2{,}200\text{--}2{,}600$).
 
 <!--en:8b6caa9a-->
 ::: {.slide title="6단위 떨어진 출발: 멈춰 버리는 포화 페어링"}

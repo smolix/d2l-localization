@@ -8,7 +8,7 @@
 이런 종류의 가장 단순한 문제를 살펴봅시다. $X\sim\mathcal N(\theta,1)$ 을 평균 $\theta$, 분산 1인 정규 확률변수라 하고 기대 제곱 손실을 택합니다.
 
 <!--en:70bed0aa-->
-표준 정규 확률변수 $Z$ 에 대해 $X=\theta+Z$ 로 쓰면 닫힌 형태를 즉시 구할 수 있습니다: $\mathbb{E}[(\theta+Z)^2]=\theta^2+2\theta\,\mathbb{E}[Z]+\mathbb{E}[Z^2]$. 여기서 대칭성에 의해 $\mathbb{E}[Z]=0$ 이고 $\mathbb{E}[Z^2]=1$ 입니다(:numref:`subsec_mdl-integration-by-parts`). $\theta=1.5$ 에서 정확한 도함수는 $\ell'(1.5)=3$ 입니다. 하지만 실전에서는 모델이 $X$ 의 샘플은 뽑을 수 있어도 $\ell(\theta)$ 를 닫힌 형태로 평가하지는 못합니다. 그렇다면 오직 샘플들만으로 $\ell'(\theta)$ 를 어떻게 추정할 수 있을까요?
+표준 정규 분포를 따르는 $Z$ 에 대해 $X=\theta+Z$ 로 쓰면 닫힌 형태를 즉시 구할 수 있습니다: $\mathbb{E}[(\theta+Z)^2]=\theta^2+2\theta\,\mathbb{E}[Z]+\mathbb{E}[Z^2]$. 여기서 대칭성에 의해 $\mathbb{E}[Z]=0$ 이고 $\mathbb{E}[Z^2]=1$ 입니다(:numref:`subsec_mdl-integration-by-parts`). $\theta=1.5$ 에서 정확한 도함수는 $\ell'(1.5)=3$ 입니다. 하지만 실전에서는 모델이 $X$ 의 샘플은 뽑을 수 있어도 $\ell(\theta)$ 를 닫힌 형태로 평가하지는 못합니다. 그렇다면 오직 샘플들만으로 $\ell'(\theta)$ 를 어떻게 추정할 수 있을까요?
 
 <!--en:b1d3ee51-->
 미적분학은 근본적으로 다른 두 가지 답을 내놓습니다. 둘 다 기댓값을 적분(:numref:`sec_mdl-integral_calculus`)으로 표현한 뒤 도함수를 적분 기호 안으로 밀어 넣습니다. 그 지점부터 두 경로가 갈라집니다. *스코어 함수*(score-function) 추정량은 샘플은 그대로 둔 채 확률 밀도를 미분하는 반면, *경로별*(pathwise) 추정량은 잡음 밀도는 그대로 둔 채 샘플을 미분합니다. 어느 기법도 모든 상황에서 우월하지는 않으며, 둘을 비교하는 일(:numref:`subsec_mdl-stochastic-gradient-estimators`)이 이 절의 중심 목표입니다. 미묘한 오류가 스며들기 쉬운 단계가 바로 적분 기호 안으로 도함수를 넣는 과정이므로, 먼저 기댓값을 적분으로 적는 방식을 간략히 되짚고 미분과 적분의 순서 교환이 언제 정당한지부터 확립하겠습니다.
@@ -29,7 +29,7 @@
 기댓값 $\mathbb{E}[g(X)]$ 는 적분이 절대 수렴할 때, 즉 $\int_{\mathcal X}|g(x)|\,p(x)\,dx<\infty$ 일 때마다 잘 정의됩니다. 두꺼운 꼬리 분포는 이 조건을 어길 수 있는데, 예컨대 :exref:`ex_mdl-integral-calculus-heavy-tails` 의 코시 밀도는 유한한 평균을 갖지 않습니다.
 
 <!--en:8228c5e8-->
-딥러닝에서 기댓값이 닫힌 형태 수식을 갖는 경우는 드물며, 격자 위 수치 구적법은 꿈도 꿀 수 없는 수천 차원 공간에 사는 일이 흔합니다. 그 대신 $p$ 에서 독립 샘플 $x_1,\ldots,x_n$ 을 뽑아 *몬테카를로*(Monte Carlo) 추정치라 불리는 표본 평균 $\frac1n\sum_{i=1}^n g(x_i)$ 를 만듭니다. 단일 샘플 $g(X)$ 의 표준 편차가 $\sigma$ 이면 몬테카를로 평균은 차원과 무관하게 제곱근 평균 제곱 오차(RMSE) $\sigma/\sqrt n$ 을 가집니다(:numref:`subsec_mdl-monte-carlo`). 이 절의 두 그레이디언트 추정량 모두 이러한 형태의 몬테카를로 평균입니다. 둘 다 동일한 실제 그레이디언트에 대한 불편 추정량(unbiased estimator)이므로 오직 단일 샘플의 산포에서만 차이가 나며, 따라서 단일 샘플 표준 편차 $\sigma$ 가 둘을 비교하는 자연스러운 잣대가 됩니다.
+딥러닝에서 기댓값이 닫힌 형태 수식을 갖는 경우는 드물며, 격자 위 수치 구적법은 꿈도 꿀 수 없는 수천 차원 공간에 사는 일이 흔합니다. 그 대신 $p$ 에서 독립 샘플 $x_1,\ldots,x_n$ 을 뽑아 *몬테카를로*(Monte Carlo) 추정치라 불리는 표본 평균 $\frac1n\sum_{i=1}^n g(x_i)$ 를 만듭니다. 단일 샘플 $g(X)$ 의 표준 편차가 $\sigma$ 이면 몬테카를로 평균은 차원과 무관하게 제곱근 평균 제곱 오차(RMSE) $\sigma/\sqrt n$ 를 가집니다(:numref:`subsec_mdl-monte-carlo`). 이 절의 두 그레이디언트 추정량 모두 이러한 형태의 몬테카를로 평균입니다. 둘 다 동일한 실제 그레이디언트에 대한 불편 추정량(unbiased estimator)이므로 오직 단일 샘플의 산포에서만 차이가 나며, 따라서 단일 샘플 표준 편차 $\sigma$ 가 둘을 비교하는 자연스러운 잣대가 됩니다.
 
 <!--en:e20f990a-->
 ## 적분 기호 아래의 미분
@@ -50,10 +50,10 @@
 ### 라이프니츠 규칙
 
 <!--en:e93e67ef-->
-적분 구간의 끝점까지 $\theta$ 와 함께 움직일 때는 단순 순서 교환만으로는 불완전하여 틀린 답을 냅니다. 라이프니츠 규칙(Leibniz rule)이 빠진 경계항들을 채워 주며, 내부 변화량과 경계가 쓸고 지나가는 변화량이 단순히 더해집니다(:numref:`fig_mdl-leibniz-boundary`).
+적분 구간의 끝점까지 $\theta$ 와 함께 움직일 때는 단순 순서 교환만으로는 불완전하여 틀린 답을 냅니다. 라이프니츠 규칙이 빠진 경계항들을 채워 주며, 내부 변화량과 경계가 쓸고 지나가는 변화량이 단순히 더해집니다(:numref:`fig_mdl-leibniz-boundary`).
 
 <!--en:fe9a187b-->
-**명제 (라이프니츠 규칙).** *열린구간 안의 $\theta$ 에 대해 $\{(x,\theta):x\in[a(\theta),b(\theta)]\}$ 를 포함하는 영역에서 $f$ 와 $\partial_\theta f$ 가 연속이고 $a$ 와 $b$ 가 미분 가능하다고 하자. 그러면 다음이 성립한다.*
+**명제 (라이프니츠 규칙).** *열린구간 안의 $\theta$ 에 대해 $\{(x,\theta):x\in[a(\theta),b(\theta)]\}$ 를 포함하는 영역에서 $f$ 와 $\partial_\theta f$ 가 연속이고 $a$ 와 $b$ 가 미분 가능하다고 합시다. 그러면 다음이 성립합니다.*
 
 <!--en:169bec48-->
 **증명.** $H(\alpha,\beta,\theta)=\int_\alpha^\beta f(x,\theta)\,dx$ 를 정의합시다. 미적분학의 기본 정리에 의해 $\partial_\beta H=f(\beta,\theta)$, $\partial_\alpha H=-f(\alpha,\theta)$ 이고, 유계 구간 $[\alpha,\beta]$ 위의 순서 교환에 의해 $\partial_\theta H=\int_\alpha^\beta\partial_\theta f\,dx$ 입니다. 세 편도함수가 모두 연속이므로 합성 $\theta\mapsto H(a(\theta),b(\theta),\theta)$ 에 다변수 연쇄 법칙(:numref:`sec_mdl-chain-rule-graphs`)을 적용하면 각각 $a'(\theta)$, $b'(\theta)$, $1$ 의 가중치가 곱해진 세 항이 합쳐집니다. $\blacksquare$
@@ -137,20 +137,20 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 ## 요약
 
 <!--en:d111d520-->
-모델의 매개변수가 샘플의 분포를 지배할 때는 몬테카를로 샘플링으로 추정하기 전에 기대 손실의 그레이디언트를 기댓값 형태로 다시 써야 합니다. 이를 수행하는 두 방식 모두 도함수를 적분 안으로 밀어 넣는데, 이 단계에는 적분 가능한 지배 상한이 필요하며 적분 구간의 끝점이 매개변수에 따라 움직일 때마다 라이프니츠 규칙의 경계항들이 함께 붙어야 합니다. 스코어 함수 항등식은 로그 밀도를 미분하며 임의의 손실 $g$ 와 이산 확률변수에 모두 작동하지만 샘플이 $g$ 의 크기에 비례하므로 좋은 베이스라인이 없으면 잡음이 클 수 있습니다. 경로별 항등식은 재매개변수화된 샘플을 관통해 미분하며 미분 가능한 $g$ 를 요구하지만 항상은 아니더라도 훨씬 낮은 분산을 달성하는 경우가 많습니다. 두 추정량 모두 제곱근 평균 제곱 오차 $\sigma/\sqrt n$ 을 가지므로(:numref:`subsec_mdl-monte-carlo`), 주어진 문제에서 어느 쪽이 유리한지는 단일 샘플 표준 편차 $\sigma$ 가 결정합니다.
+모델의 매개변수가 샘플의 분포를 지배할 때는 몬테카를로 샘플링으로 추정하기 전에 기대 손실의 그레이디언트를 기댓값 형태로 다시 써야 합니다. 이를 수행하는 두 방식 모두 도함수를 적분 안으로 밀어 넣는데, 이 단계에는 적분 가능한 지배 상한이 필요하며 적분 구간의 끝점이 매개변수에 따라 움직일 때마다 라이프니츠 규칙의 경계항들이 함께 붙어야 합니다. 스코어 함수 항등식은 로그 밀도를 미분하며 임의의 손실 $g$ 와 이산 확률변수에 모두 작동하지만 샘플이 $g$ 의 크기에 비례하므로 좋은 베이스라인이 없으면 잡음이 클 수 있습니다. 경로별 항등식은 재매개변수화된 샘플을 관통해 미분하며 미분 가능한 $g$ 를 요구하지만 항상은 아니더라도 훨씬 낮은 분산을 달성하는 경우가 많습니다. 두 추정량 모두 제곱근 평균 제곱 오차 $\sigma/\sqrt n$ 를 가지므로(:numref:`subsec_mdl-monte-carlo`), 주어진 문제에서 어느 쪽이 유리한지는 단일 샘플 표준 편차 $\sigma$ 가 결정합니다.
 
 <!--en:2294243a-->
 ## 연습 문제
 
 <!--en:dff04ff2-->
-1. **움직이는 지지집합.** $\theta>0$ 일 때 $X$ 가 $[0,\theta]$ 위에서 균등 분포를 따른다고 합시다. 그러면 $\ell(\theta)=\mathbb{E}[X^2]=\int_0^\theta \tfrac{x^2}{\theta}\,dx=\tfrac{\theta^2}{3}$ 이고 $\ell'(\theta)=\tfrac{2\theta}{3}$ 입니다.
+1. **움직이는 지지집합**. $\theta>0$ 일 때 $X$ 가 $[0,\theta]$ 위에서 균등 분포를 따른다고 합시다. 그러면 $\ell(\theta)=\mathbb{E}[X^2]=\int_0^\theta \tfrac{x^2}{\theta}\,dx=\tfrac{\theta^2}{3}$ 이고 $\ell'(\theta)=\tfrac{2\theta}{3}$ 입니다.
     1. 라이프니츠 규칙(:eqref:`eq_mdl-leibniz`)으로 $\ell$ 을 미분하십시오. 결과의 어느 부분을 단순 순서 교환(:eqref:`eq_mdl-diff-under-integral`)이 만들어 내며 어느 부분을 놓칩니까?
     1. 지지집합 위에서 $\log p_\theta(x)=-\log\theta$ 입니다. :eqref:`eq_mdl-score-function-gradient` 의 스코어 함수 추정량 $X^2\,\partial_\theta\log p_\theta(X)$ 의 기댓값을 계산하십시오. 이어서 $g$ 가 $[0,\infty)$ 에서 연속이라 합시다. $g(X)\,\partial_\theta\log p_\theta(X)$ 의 평균이 $\mathbb{E}[g(X)]=\int_0^\theta g(x)\,p_\theta(x)\,dx$ 에 적용한 단순 순서 교환(:eqref:`eq_mdl-diff-under-integral`)과 같음을 보이십시오. $\frac{d}{d\theta}\mathbb{E}[g(X)]$ 의 추정치로서 갖는 편향을 $g(\theta)$ 와 $\theta$ 로 나타내십시오.
     1. $[0,1]$ 위 균등 확률변수 $U$ 로 $X=\theta U$ 라 적고 :eqref:`eq_mdl-pathwise-gradient` 의 경로별 추정량 기댓값을 계산하십시오. $X$ 의 지지집합이 $\theta$ 와 함께 움직이는데도 왜 경계항이 필요 없습니까?
    :exlabel:`ex_mdl-integral-calculus-moving-support`
 
 <!--en:65cfcb7c-->
-1. [code] **사차 손실에서의 추정량 분산.** ● $X\sim\mathcal N(\theta,1)$ 이라 하고 $X=\theta+z$ 로 쓰며 스코어를 $s(X)=\partial_\theta\log p_\theta(X)=z$ 라 합시다.
+1. [code] **사차 손실에서의 추정량 분산**. ● $X\sim\mathcal N(\theta,1)$ 이라 하고 $X=\theta+z$ 로 쓰며 스코어를 $s(X)=\partial_\theta\log p_\theta(X)=z$ 라 합시다.
     1. $\frac{d}{d\theta}\mathbb{E}[X^4]=4\theta^3+12\theta$ 가 되도록 $g(X)=X^4$ 을 택하십시오. :eqref:`eq_mdl-pathwise-gradient` 에서 단일 샘플 경로별 추정량을, :eqref:`eq_mdl-score-function-gradient` 에서 단일 샘플 스코어 함수 추정량을 유도하십시오. :exref:`ex_mdl-integral-calculus-gaussian-normalizers` 의 (b) 항등식을 사용해 두 추정량 모두 평균이 $4\theta^3+12\theta$ 임을 보이십시오.
     1. 상수 베이스라인 $b$ 에 대해 $(g(X)-b)\,s(X)$ 의 분산이 $b^\star=\mathbb{E}[g(X)s(X)^2]/\mathbb{E}[s(X)^2]$ 에서 최소화됨을 보이십시오. $g(X)=X^2$ 에 대해 $b^\star=\theta^2+3$ 임을 보이고, $\mathbb{E}[z^2]=1$, $\mathbb{E}[z^4]=3$, $\mathbb{E}[z^6]=15$ 를 사용해 본문이 인용한 세 분산 $4$, $\theta^4+14\theta^2+15$, $8\theta^2+6$ 을 유도하십시오.
     1. $g(X)=X^4$ 에 대한 $b^\star$ 를 구하십시오. $\theta\in\{0,1,2\}$ 에서 샘플 $10^6$ 개로 경로별 추정량, 스코어 함수 추정량, 베이스라인을 쓴 스코어 함수 추정량의 표준 편차를 추정하십시오. 어떤 $\theta$ 에서 베이스라인의 이득이 가장 크며, 경로별 추정량과의 격차를 완전히 메우는 경우가 있습니까? $g'$ 과 $g$ 의 크기로부터 대소 순서를 설명하십시오.
@@ -158,7 +158,7 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
    :exlabel:`ex_mdl-integral-calculus-quartic-estimators`
 
 <!--en:912fec6b-->
-1. [extended] **동전 던지기를 통과하는 그레이디언트.** ●● $x$ 가 이산 선택일 때는 $\theta$ 에서 샘플로 이어지는 미분 가능 경로가 없으므로 경로별 추정량이 존재하지 않습니다. Gumbel-softmax :cite:`Jang.Gu.Poole.2017,Maddison.Mnih.Teh.2017` 같은 연속 완화 기법은 미분 가능한 대리 변수를 만들어 내고, 직통 추정기(straight-through estimator) :cite:`Bengio.Leonard.Courville.2013` 는 순전파에서는 하드 샘플을 쓰고 역전파에서는 대리 변수를 씁니다. 두 방식 모두 원래 목적 함수에 대해서는 편향을 가집니다. 이 문제는 그 편향을 측정합니다. :citet:`Tucker.Mnih.Maddison.ea.2017` 에서는 장난감 문제 하나로 이를 잘 보여 줍니다. 단일 베르누이 변수 $b\in\{0,1\}$ 이 로짓 $\theta$ 에 대해 $P(b=1)=\sigma(\theta)$ 를 따르고, 목적 함수는 타깃 $t=0.45$ 에 대한 $\ell(\theta)=\mathbb{E}[(b-t)^2]$ 입니다. $U$ 를 $(0,1)$ 위의 균등 확률변수, $\zeta=\log U-\log(1-U)$ 라 하고, 온도 $\tau>0$ 에 대해 Gumbel-softmax 완화의 2클래스 특수 사례인 $z=\sigma\bigl((\theta+\zeta)/\tau\bigr)$ 라 둡시다.
+1. [extended] **동전 던지기를 통과하는 그레이디언트**. ●● $x$ 가 이산 선택일 때는 $\theta$ 에서 샘플로 이어지는 미분 가능 경로가 없으므로 경로별 추정량이 존재하지 않습니다. Gumbel-softmax :cite:`Jang.Gu.Poole.2017,Maddison.Mnih.Teh.2017` 같은 연속 완화 기법은 미분 가능한 대리 변수를 만들어 내고, 직통 추정기 :cite:`Bengio.Leonard.Courville.2013` 는 순전파에서는 하드 샘플을 쓰고 역전파에서는 대리 변수를 씁니다. 두 방식 모두 원래 목적 함수에 대해서는 편향을 가집니다. 이 문제는 그 편향을 측정합니다. :citet:`Tucker.Mnih.Maddison.ea.2017` 에서는 장난감 문제 하나로 이를 잘 보여 줍니다. 단일 베르누이 변수 $b\in\{0,1\}$ 이 로짓 $\theta$ 에 대해 $P(b=1)=\sigma(\theta)$ 를 따르고, 목적 함수는 타깃 $t=0.45$ 에 대한 $\ell(\theta)=\mathbb{E}[(b-t)^2]$ 입니다. $U$ 를 $(0,1)$ 위의 균등 확률변수, $\zeta=\log U-\log(1-U)$ 라 하고, 온도 $\tau>0$ 에 대해 Gumbel-softmax 완화의 2클래스 특수 사례인 $z=\sigma\bigl((\theta+\zeta)/\tau\bigr)$ 라 둡시다.
     1. 닫힌 형태로 $\ell(\theta)$ 와 $\ell'(\theta)$ 를 구하십시오. 어떤 확률 $\sigma(\theta)$ 가 $\ell$ 을 최소화하며 유한한 $\theta$ 가 이를 달성합니까?
     1. 모든 $\tau$ 에 대해 $b=\mathbf{1}(z>\tfrac12)$ 이 $P(b=1)=\sigma(\theta)$ 를 만족함을 보이십시오.
     1. $\ell'(\theta)$ 에 대한 세 가지 단일 샘플 추정량을 구현하십시오. 베이스라인 $\ell(\theta)$ 를 쓴 REINFORCE(:eqref:`eq_mdl-score-function-gradient`), 완화 추정량 $\frac{d}{d\theta}(z-t)^2$, 그리고 손실에는 하드 샘플을 쓰고 도함수에는 완화 샘플을 쓰는 직통 추정량 $2(b-t)\frac{dz}{d\theta}$ 입니다. $\theta\in\{-2,0,2\}$ 및 $\tau\in\{1,0.5,0.1\}$ 에 대해 $\ell'(\theta)$ 와 비교하여 각 추정량의 평균과 표준 편차를 표로 정리하십시오. 각 추정량의 편향은 $\theta$ 와 $\tau$ 에 어떻게 의존합니까?
@@ -178,13 +178,13 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [동기]{.kicker}
 
 <!--en:ddd904f1-->
-- **매개변수화된 샘플링의 등장:** VAE는 잠재 코드 $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}_{\boldsymbol{\theta}}, \operatorname{diag}(\boldsymbol{\sigma}_{\boldsymbol{\theta}}^2))$ 를 샘플링하고 강화 학습 정책은 행동 $a \sim \pi_{\boldsymbol{\theta}}(a \mid s)$ 를 샘플링한다.
+- **매개변수화된 샘플링의 등장**: VAE는 잠재 코드 $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}_{\boldsymbol{\theta}}, \operatorname{diag}(\boldsymbol{\sigma}_{\boldsymbol{\theta}}^2))$ 를 샘플링하고 강화 학습 정책은 행동 $a \sim \pi_{\boldsymbol{\theta}}(a \mid s)$ 를 샘플링한다.
 
 <!--en:d5c84a15-->
-- **계산 그래프 단절 장벽:** 추출된 원시 샘플 $x_i \sim p_{\boldsymbol{\theta}}$ 는 $\boldsymbol{\theta}$ 와 이어지는 계산 그래프가 없는 숫자 하나일 뿐이다.
+- **계산 그래프 단절 장벽**: 추출된 원시 샘플 $x_i \sim p_{\boldsymbol{\theta}}$ 는 $\boldsymbol{\theta}$ 와 이어지는 계산 그래프가 없는 숫자 하나일 뿐이다.
 
 <!--en:c2bd7d0a-->
-- **관통 벤치마크:** $X \sim \mathcal{N}(\theta, 1)$ 및 $\ell(\theta) = \mathbb{E}[X^2] = \theta^2 + 1$ 에서 $\theta = 1.5$ 의 실제 기울기는 $\ell'(1.5) = 2\theta = 3$ 이다.
+- **관통 벤치마크**: $X \sim \mathcal{N}(\theta, 1)$ 및 $\ell(\theta) = \mathbb{E}[X^2] = \theta^2 + 1$ 에서 $\theta = 1.5$ 의 실제 기울기는 $\ell'(1.5) = 2\theta = 3$ 이다.
 
 <!--en:9d932056-->
 ::: {.slide title="적분으로서의 기댓값과 몬테카를로 오차"}
@@ -193,13 +193,13 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [기초]{.kicker}
 
 <!--en:57ff7198-->
-- **적분으로서의 기댓값:** $\mathbb{E}_{X \sim p}[g(X)] = \int_{\mathcal{X}} g(x)p(x)\,dx$ 이며 $\hat{\mu}_n = \frac{1}{n}\sum_{i=1}^n g(x_i)$ 로 근사한다.
+- **적분으로서의 기댓값**: $\mathbb{E}_{X \sim p}[g(X)] = \int_{\mathcal{X}} g(x)p(x)\,dx$ 이며 $\hat{\mu}_n = \frac{1}{n}\sum_{i=1}^n g(x_i)$ 로 근사한다.
 
 <!--en:e33e26cd-->
-- **차원에 무관한 RMSE ($\sigma/\sqrt{n}$):** 제곱근 평균 제곱 오차는 차원 $d$ 와 무관하게 $\sigma/\sqrt{n}$ 으로 스케일링된다.
+- **차원에 무관한 RMSE ($\sigma/\sqrt{n}$)**: 제곱근 평균 제곱 오차는 차원 $d$ 와 무관하게 $\sigma/\sqrt{n}$ 로 스케일링된다.
 
 <!--en:b0ca989b-->
-- **비교 잣대:** 모든 불편 그레이디언트 추정량의 표본 효율은 단일 샘플 표준 편차 $\sigma$ 가 좌우한다.
+- **비교 잣대**: 모든 불편 그레이디언트 추정량의 표본 효율은 단일 샘플 표준 편차 $\sigma$ 가 좌우한다.
 
 <!--en:7ecd8cca-->
 ::: {.slide title="적분 기호 아래의 미분: 순서 교환"}
@@ -208,10 +208,10 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [극한 교환]{.kicker}
 
 <!--en:cf13888c-->
-- **내부 순서 교환:** 고정된 지지집합 $\mathcal{X}$ 위에서 $\frac{d}{d\theta}\int_{\mathcal{X}} f(x, \theta)\,dx = \int_{\mathcal{X}} \frac{\partial f}{\partial\theta}(x, \theta)\,dx$ 이다.
+- **내부 순서 교환**: 고정된 지지집합 $\mathcal{X}$ 위에서 $\frac{d}{d\theta}\int_{\mathcal{X}} f(x, \theta)\,dx = \int_{\mathcal{X}} \frac{\partial f}{\partial\theta}(x, \theta)\,dx$ 이다.
 
 <!--en:2a64fffd-->
-- **정칙성 조건:** 유계 구간 $[a, b]$ 에서는 $\partial_\theta f$ 의 결합 연속성, 비유계 $\mathbb{R}$ 에서는 적분 가능한 지배 상한 $|\partial_\theta f(x, \theta')| \le M(x)$(가우스 꼬리는 항상 만족).
+- **정칙성 조건**: 유계 구간 $[a, b]$ 에서는 $\partial_\theta f$ 의 결합 연속성, 비유계 $\mathbb{R}$ 에서는 적분 가능한 지배 상한 $|\partial_\theta f(x, \theta')| \le M(x)$(가우스 꼬리는 항상 만족).
 
 <!--en:a816b28d-->
 ::: {.slide title="Log-Integral-Exp와 지수족 틸팅"}
@@ -220,10 +220,10 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [연속 소프트맥스]{.kicker}
 
 <!--en:30a12eb6-->
-- **로그 분배 함수 도함수:** 순서 교환으로 $\log\int e^{\theta x}p(x)\,dx$ 를 미분하면 $\tilde{p}_\theta(x) \propto e^{\theta x}p(x)$ 아래의 틸팅 기댓값 $\mathbb{E}_{X \sim \tilde{p}_\theta}[X]$ 를 얻는다.
+- **로그 분배 함수 도함수**: 순서 교환으로 $\log\int e^{\theta x}p(x)\,dx$ 를 미분하면 $\tilde{p}_\theta(x) \propto e^{\theta x}p(x)$ 아래의 틸팅 기댓값 $\mathbb{E}_{X \sim \tilde{p}_\theta}[X]$ 를 얻는다.
 
 <!--en:e84b7451-->
-- **표준 정규 점검:** $Z \sim \mathcal{N}(0, 1)$ 에서 $\log\mathbb{E}[e^{\theta Z}] = \tfrac{1}{2}\theta^2$ 의 도함수는 $\theta$ 로, $\tilde{p}_\theta = \mathcal{N}(\theta, 1)$ 의 평균과 일치한다.
+- **표준 정규 분포 점검**: $Z \sim \mathcal{N}(0, 1)$ 에서 $\log\mathbb{E}[e^{\theta Z}] = \tfrac{1}{2}\theta^2$ 의 도함수는 $\theta$ 로, $\tilde{p}_\theta = \mathcal{N}(\theta, 1)$ 의 평균과 일치한다.
 
 <!--en:d1c13cdb-->
 ::: {.slide title="라이프니츠 규칙: 움직이는 적분 경계"}
@@ -232,10 +232,10 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [움직이는 지지집합]{.kicker}
 
 <!--en:8e640428-->
-- **내부 이동 + 쓸고 지나가는 경계:** $a(\theta)$ 와 $b(\theta)$ 가 $\theta$ 와 함께 움직이면 피적분함수 지붕이 수직으로 이동하는 양($\int_a^b \partial_\theta f\,dx$)과 양 끝점이 수평으로 쓸어 담는 양($f(b,\theta)b' - f(a,\theta)a'$)이 함께 전체 넓이를 바꾼다.
+- **내부 이동 + 쓸고 지나가는 경계**: $a(\theta)$ 와 $b(\theta)$ 가 $\theta$ 와 함께 움직이면 피적분함수 지붕이 수직으로 이동하는 양($\int_a^b \partial_\theta f\,dx$)과 양 끝점이 수평으로 쓸어 담는 양($f(b,\theta)b' - f(a,\theta)a'$)이 함께 전체 넓이를 바꾼다.
 
 <!--en:1ebebf63-->
-- **다변수 연쇄 법칙 증명 (§{sec_mdl-chain-rule-graphs}):** $H(\alpha, \beta, \theta) = \int_\alpha^\beta f(x, \theta)\,dx$ 로 둔다. FTC에 의해 $\partial_\beta H = f(\beta, \theta)$, $\partial_\alpha H = -f(\alpha, \theta)$ 이고 유계 순서 교환에 의해 $\partial_\theta H = \int_\alpha^\beta \partial_\theta f\,dx$ 이므로 $\frac{d}{d\theta}H(a(\theta), b(\theta), \theta)$ 가 세 경로 곱을 모두 더한다.
+- **다변수 연쇄 법칙 증명 (§{sec_mdl-chain-rule-graphs})**: $H(\alpha, \beta, \theta) = \int_\alpha^\beta f(x, \theta)\,dx$ 로 둔다. FTC에 의해 $\partial_\beta H = f(\beta, \theta)$, $\partial_\alpha H = -f(\alpha, \theta)$ 이고 유계 순서 교환에 의해 $\partial_\theta H = \int_\alpha^\beta \partial_\theta f\,dx$ 이므로 $\frac{d}{d\theta}H(a(\theta), b(\theta), \theta)$ 가 세 경로 곱을 모두 더한다.
 
 <!--en:dc8fa72c-->
 ::: {.slide title="경계항을 무시하면 부호가 뒤집히는 이유"}
@@ -244,13 +244,13 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [이동 지지집합 함정]{.kicker}
 
 <!--en:d003adf3-->
-- **Uniform$(0, \theta)$ 평균:** $\mathbb{E}[X] = \int_0^\theta \frac{x}{\theta}\,dx = \frac{\theta}{2}$ 의 실제 도함수는 $+\frac{1}{2}$ 이다.
+- **Uniform$(0, \theta)$ 평균**: $\mathbb{E}[X] = \int_0^\theta \frac{x}{\theta}\,dx = \frac{\theta}{2}$ 의 실제 도함수는 $+\frac{1}{2}$ 이다.
 
 <!--en:be336091-->
-- **부호가 틀리는 단순 순서 교환:** 적분 안쪽만 미분하면 $\int_0^\theta -\frac{x}{\theta^2}\,dx = -\frac{1}{2}$ 이 나온다.
+- **부호가 틀리는 단순 순서 교환**: 적분 안쪽만 미분하면 $\int_0^\theta -\frac{x}{\theta^2}\,dx = -\frac{1}{2}$ 이 나온다.
 
 <!--en:31bec4da-->
-- **라이프니츠 경계항:** 오른쪽 벽이 쓸어 담는 항 $f(\theta, \theta)b'(\theta) = 1 \cdot 1 = +1$ 을 더해야 $-\frac{1}{2} + 1 = +\frac{1}{2}$ 이 복원된다.
+- **라이프니츠 경계항**: 오른쪽 벽이 쓸어 담는 항 $f(\theta, \theta)b'(\theta) = 1 \cdot 1 = +1$ 을 더해야 $-\frac{1}{2} + 1 = +\frac{1}{2}$ 이 복원된다.
 
 <!--en:fd48abe7-->
 ::: {.slide title="밀도 도함수 자체에서 직접 샘플링할 수 없는 이유"}
@@ -259,10 +259,10 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [몬테카를로 장벽]{.kicker}
 
 <!--en:ba7c2eb4-->
-- **$\nabla_{\boldsymbol{\theta}}p_{\boldsymbol{\theta}}(x)$ 는 밀도가 아니다:** $\int g(x)\nabla_{\boldsymbol{\theta}}p_{\boldsymbol{\theta}}(x)\,dx$ 에서 $\nabla_{\boldsymbol{\theta}}p_{\boldsymbol{\theta}}$ 는 음수 값도 취하며 적분 합이 $\mathbf{0}$ 이다.
+- **$\nabla_{\boldsymbol{\theta}}p_{\boldsymbol{\theta}}(x)$ 는 밀도가 아니다**: $\int g(x)\nabla_{\boldsymbol{\theta}}p_{\boldsymbol{\theta}}(x)\,dx$ 에서 $\nabla_{\boldsymbol{\theta}}p_{\boldsymbol{\theta}}$ 는 음수 값도 취하며 적분 합이 $\mathbf{0}$ 이다.
 
 <!--en:053f5925-->
-- **기댓값으로 되돌아가는 두 가지 탈출구:**
+- **기댓값으로 되돌아가는 두 가지 탈출구**:
   1. *스코어 함수:* $p_{\boldsymbol{\theta}}(x)$ 를 곱하고 나누기 ($\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}$).
   2. *경로별 기법:* $\mathbf{z} \sim q(\mathbf{z})$ 에 대한 $X = T_{\boldsymbol{\theta}}(\mathbf{z})$ 로 변수 변환.
 
@@ -273,13 +273,13 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [스코어 함수 항등식]{.kicker}
 
 <!--en:7a4b0e9f-->
-- **REINFORCE 항등식:** $\nabla_{\boldsymbol{\theta}}p_{\boldsymbol{\theta}} = p_{\boldsymbol{\theta}}\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}$ 를 쓰면 $\nabla_{\boldsymbol{\theta}}\mathbb{E}_{p_{\boldsymbol{\theta}}}[g(X)] = \mathbb{E}_{p_{\boldsymbol{\theta}}}[g(X)\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)]$ 를 얻는다.
+- **REINFORCE 항등식**: $\nabla_{\boldsymbol{\theta}}p_{\boldsymbol{\theta}} = p_{\boldsymbol{\theta}}\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}$ 를 쓰면 $\nabla_{\boldsymbol{\theta}}\mathbb{E}_{p_{\boldsymbol{\theta}}}[g(X)] = \mathbb{E}_{p_{\boldsymbol{\theta}}}[g(X)\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)]$ 를 얻는다.
 
 <!--en:9189fde2-->
-- **평균이 0인 스코어:** 고정 지지집합 위에서 $\mathbb{E}[\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)] = \mathbf{0}$ 이다($\mathcal{N}(\theta, 1)$ 에서는 $s_\theta(X) = X - \theta = Z$).
+- **평균이 0인 스코어**: 고정 지지집합 위에서 $\mathbb{E}[\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)] = \mathbf{0}$ 이다($\mathcal{N}(\theta, 1)$ 에서는 $s_\theta(X) = X - \theta = Z$).
 
 <!--en:45f7cbbd-->
-- **일반성:** $g(x)$ 를 절대 미분하지 않으므로 이산 행동과 블랙박스 보상에서도 작동한다.
+- **일반성**: $g(x)$ 를 절대 미분하지 않으므로 이산 행동과 블랙박스 보상에서도 작동한다.
 
 <!--en:b6c73342-->
 ::: {.slide title="제어 변량 베이스라인을 통한 분산 감소"}
@@ -288,10 +288,10 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [베이스라인 차감]{.kicker}
 
 <!--en:18cf286f-->
-- **불편 베이스라인 차감:** $\mathbb{E}[s_\theta(X)] = 0$ 이므로 임의의 상수 $b$ 에 대해 $g(X)$ 를 $g(X) - b$ 로 바꾸어도 기댓값은 변하지 않는다.
+- **불편 베이스라인 차감**: $\mathbb{E}[s_\theta(X)] = 0$ 이므로 임의의 상수 $b$ 에 대해 $g(X)$ 를 $g(X) - b$ 로 바꾸어도 기댓값은 변하지 않는다.
 
 <!--en:25e62144-->
-- **최적 상수 베이스라인:** $b^\star = \frac{\mathbb{E}[g(X)s_\theta(X)^2]}{\mathbb{E}[s_\theta(X)^2]}$($g(X) = X^2$ 에서는 $= \theta^2 + 3$)가 분산을 $O(\theta^4)$ 에서 $8\theta^2 + 6 = O(\theta^2)$ 으로 줄인다.
+- **최적 상수 베이스라인**: $b^\star = \frac{\mathbb{E}[g(X)s_\theta(X)^2]}{\mathbb{E}[s_\theta(X)^2]}$($g(X) = X^2$ 에서는 $= \theta^2 + 3$)가 분산을 $O(\theta^4)$ 에서 $8\theta^2 + 6 = O(\theta^2)$ 으로 줄인다.
 
 <!--en:137c921f-->
 ::: {.slide title="경로별(재매개변수화) 추정량"}
@@ -300,10 +300,10 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [샘플을 관통하는 미분]{.kicker}
 
 <!--en:a38b4a2f-->
-- **재매개변수화 ($X = T_{\boldsymbol{\theta}}(\mathbf{z})$, $\mathbf{z} \sim q$):** 매개변수 없는 잡음 $\mathbf{z}$ 로 변수 변환하면 $\nabla_{\boldsymbol{\theta}}\mathbb{E}_{p_{\boldsymbol{\theta}}}[g(X)] = \mathbb{E}_{\mathbf{z} \sim q}[\nabla_{\boldsymbol{\theta}}g(T_{\boldsymbol{\theta}}(\mathbf{z}))]$ 를 얻는다.
+- **재매개변수화 ($X = T_{\boldsymbol{\theta}}(\mathbf{z})$, $\mathbf{z} \sim q$)**: 매개변수 없는 잡음 $\mathbf{z}$ 로 변수 변환하면 $\nabla_{\boldsymbol{\theta}}\mathbb{E}_{p_{\boldsymbol{\theta}}}[g(X)] = \mathbb{E}_{\mathbf{z} \sim q}[\nabla_{\boldsymbol{\theta}}g(T_{\boldsymbol{\theta}}(\mathbf{z}))]$ 를 얻는다.
 
 <!--en:cb4c414d-->
-- **$g$ 를 통과하는 직접 연쇄 법칙:** $\mathbf{x} = \boldsymbol{\mu} + \boldsymbol{\sigma}\odot\mathbf{z}$ 에 대해 역전파가 $g(\boldsymbol{\mu} + \boldsymbol{\sigma}\odot\mathbf{z})$ 를 낮은 분산으로 직접 미분한다.
+- **$g$ 를 통과하는 직접 연쇄 법칙**: $\mathbf{x} = \boldsymbol{\mu} + \boldsymbol{\sigma}\odot\mathbf{z}$ 에 대해 역전파가 $g(\boldsymbol{\mu} + \boldsymbol{\sigma}\odot\mathbf{z})$ 를 낮은 분산으로 직접 미분한다.
 
 <!--en:43e28602-->
 ::: {.slide title="경로별 기법이 실패할 때: 계단 손실과 이산 선택"}
@@ -312,13 +312,13 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [미분 가능성 경계]{.kicker}
 
 <!--en:acea94ab-->
-- **$\theta = 1.5$ 에서의 계단 손실 $g(x) = \mathbf{1}(x > 0)$:** $\Phi(\theta)$ 의 실제 도함수는 $\varphi(1.5) \approx 0.1295$ 이다.
+- **$\theta = 1.5$ 에서의 계단 손실 $g(x) = \mathbf{1}(x > 0)$**: $\Phi(\theta)$ 의 실제 도함수는 $\varphi(1.5) \approx 0.1295$ 이다.
 
 <!--en:be87e9a8-->
-- **거의 확실하게 $0$ 을 반환하는 경로별 추정량:** 계단 함수 $\theta \mapsto \mathbf{1}(\theta + z > 0)$ 은 확률 0인 도약점 $z = -\theta$ 외의 모든 곳에서 평평하다.
+- **거의 확실하게 $0$ 을 반환하는 경로별 추정량**: 계단 함수 $\theta \mapsto \mathbf{1}(\theta + z > 0)$ 은 확률 0인 도약점 $z = -\theta$ 외의 모든 곳에서 평평하다.
 
 <!--en:9012c708-->
-- **스코어 함수의 성공:** $\mathbb{E}[\mathbf{1}(\theta + Z > 0)Z] = \varphi(\theta) \approx 0.1295$.
+- **스코어 함수의 성공**: $\mathbb{E}[\mathbf{1}(\theta + Z > 0)Z] = \varphi(\theta) \approx 0.1295$.
 
 <!--en:e220ec5d-->
 ::: {.slide title="E[X²] 위에서의 해석적 분산 비교"}
@@ -327,7 +327,7 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 [정확한 적률 계산]{.kicker}
 
 <!--en:4f532f01-->
-- **$\theta = 1.5$ 에서 $\ell(\theta) = \mathbb{E}[X^2]$ 의 정확한 분산:**
+- **$\theta = 1.5$ 에서 $\ell(\theta) = \mathbb{E}[X^2]$ 의 정확한 분산**:
   - *경로별 ($2X$):* $\operatorname{Var} = 4 \implies \sigma = 2.000$.
   - *스코어 + 베이스라인 ($b^\star = \theta^2+3$):* $\operatorname{Var} = 8\theta^2+6 \implies \sigma = 4.899$.
   - *기본 REINFORCE ($X^2 Z$):* $\operatorname{Var} = \theta^4+14\theta^2+15 \implies \sigma = 7.181$ ($12.9\times$ 더 큰 분산).
@@ -336,7 +336,7 @@ $\omega=1$ 에서조차 스코어 함수 추정량이 이미 더 작은 산포(�
 ::: {.slide title="몬테카를로 검증: 경로별 추정량 대 REINFORCE"}
 
 <!--en:a55ebaca-->
-[실증 벤치마크]{.kicker}
+[실험 벤치마크]{.kicker}
 
 <!--en:026d42ef-->
 $\theta = 1.5$ 에서 $n = 200{,}000$ 개 샘플을 추출하면 세 추정량 모두 $\ell'(1.5) = 3.0000$ 에 대한 불편 추정량임이 확인되고 정확한 이론적 표준 편차 $2.000$, $7.181$, $4.899$ 가 재현된다.
@@ -351,10 +351,10 @@ $\theta = 1.5$ 에서 $n = 200{,}000$ 개 샘플을 추출하면 세 추정량 �
 경로별 추정량이 항상 스코어 함수 추정량보다 낮은 분산을 가질까? **그렇지 않다.** $\frac{d}{d\theta}\mathbb{E}[\sin(\omega X)] = \omega\cos(\omega\theta)e^{-\omega^2/2}$ 인 진동 손실 $g(x) = \sin(\omega x)$ 를 살펴보자.
 
 <!--en:164bbae1-->
-- **$|g'|^2 = O(\omega^2)$ 에 비례하는 경로별 분산:** 경로별 단일 샘플은 $\omega\cos(\omega X)$ 이므로 표준 편차가 주파수에 선형 비례해 $\approx \omega/\sqrt{2}$ 로 자란다.
+- **$|g'|^2 = O(\omega^2)$ 에 비례하는 경로별 분산**: 경로별 단일 샘플은 $\omega\cos(\omega X)$ 이므로 표준 편차가 주파수에 선형 비례해 $\approx \omega/\sqrt{2}$ 로 자란다.
 
 <!--en:6e3c9384-->
-- **$|g|^2 \le 1$ 로 유계인 스코어 함수 분산:** 스코어 단일 샘플은 $\sin(\omega X)\,Z$ 이며, $|\sin(\omega X)| \le 1$ 이므로 $\omega$ 가 아무리 커져도 이차 적률이 최대 $\mathbb{E}[Z^2] = 1$ 이하이다.
+- **$|g|^2 \le 1$ 로 유계인 스코어 함수 분산**: 스코어 단일 샘플은 $\sin(\omega X)\,Z$ 이며, $|\sin(\omega X)| \le 1$ 이므로 $\omega$ 가 아무리 커져도 이차 적률이 최대 $\mathbb{E}[Z^2] = 1$ 이하이다.
 
 <!--en:2376a307-->
 ::: {.slide title="선택 가이드: 그레이디언트 추정량 고르기"}
@@ -363,7 +363,7 @@ $\theta = 1.5$ 에서 $n = 200{,}000$ 개 샘플을 추출하면 세 추정량 �
 [설계 트레이드오프]{.kicker}
 
 <!--en:0498280d-->
-| 성질 / 요건 | 스코어 함수 (REINFORCE) | 경로별 (재매개변수화) | 연속 완화 / 직통 추정기 (예: Gumbel-Softmax) |
+| 성질 / 요건 | 스코어 함수(REINFORCE) | 경로별(재매개변수화) | 연속 완화 / 직통 추정기(예: Gumbel-Softmax) |
 
 <!--en:e17bf90c-->
 | **핵심 공식** | $g(X)\,\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)$ | $\nabla_{\boldsymbol{\theta}}g(T_{\boldsymbol{\theta}}(\mathbf{z}))$ $= \mathbf{J}_{T}^\top \nabla_x g$ | 매끄러운 대리 변수 $z_\tau = \sigma((\theta+\zeta)/\tau)$ 미분 |
@@ -390,13 +390,13 @@ $\theta = 1.5$ 에서 $n = 200{,}000$ 개 샘플을 추출하면 세 추정량 �
 라이프니츠 규칙, 스코어 함수, 경로별 추정량에 관한 다음 세 문제를 풀어 보라.
 
 <!--en:14ca7ad6-->
-1. **이동 지지집합 편향:** $[0, \theta]$ 위에서 밀도가 $p_\theta(x) = 1/\theta$ 인 $X \sim \mathrm{Uniform}(0, \theta)$ 의 스코어는 $\partial_\theta \log(1/\theta) = -1/\theta$ 이다. $\ell(\theta) = \mathbb{E}[X^2] = \theta^2/3$ 에 대해 스코어 함수 추정량 $X^2 \partial_\theta \log p_\theta(X)$ 의 기댓값은 무엇이며 왜 $\ell'(\theta) = 2\theta/3$ 를 빗나가는가?
+1. **이동 지지집합 편향**: $[0, \theta]$ 위에서 밀도가 $p_\theta(x) = 1/\theta$ 인 $X \sim \mathrm{Uniform}(0, \theta)$ 의 스코어는 $\partial_\theta \log(1/\theta) = -1/\theta$ 이다. $\ell(\theta) = \mathbb{E}[X^2] = \theta^2/3$ 에 대해 스코어 함수 추정량 $X^2 \partial_\theta \log p_\theta(X)$ 의 기댓값은 무엇이며 왜 $\ell'(\theta) = 2\theta/3$ 를 빗나가는가?
 
 <!--en:fae67e1c-->
-2. **Uniform$(0, \theta)$ 재매개변수화:** 경계항 없이 경로별 추정량이 정확한 불편 도함수 $\ell'(\theta) = 2\theta/3$ 를 내도록 $U \sim \mathrm{Uniform}(0, 1)$ 을 이용해 $X \sim \mathrm{Uniform}(0, \theta)$ 를 어떻게 재매개변수화할 수 있는가?
+2. **Uniform$(0, \theta)$ 재매개변수화**: 경계항 없이 경로별 추정량이 정확한 불편 도함수 $\ell'(\theta) = 2\theta/3$ 를 내도록 $U \sim \mathrm{Uniform}(0, 1)$ 을 이용해 $X \sim \mathrm{Uniform}(0, \theta)$ 를 어떻게 재매개변수화할 수 있는가?
 
 <!--en:5999e77b-->
-3. **고차원에서의 분산 비교:** $\mathbf{X} \sim \mathcal{N}(\boldsymbol{\theta}, \mathbf{I}_d)$ 에 대해 $g(\mathbf{x}) = \|\mathbf{x}\|_2^2$ 일 때 (REINFORCE에 들어가는) $g(\mathbf{X})$ 와 (경로별 추정량에 들어가는) $\nabla_{\mathbf{x}} g(\mathbf{X}) = 2\mathbf{X}$ 의 크기는 차원 $d$ 에 따라 어떻게 스케일링되는가?
+3. **고차원에서의 분산 비교**: $\mathbf{X} \sim \mathcal{N}(\boldsymbol{\theta}, \mathbf{I}_d)$ 에 대해 $g(\mathbf{x}) = \|\mathbf{x}\|_2^2$ 일 때 (REINFORCE에 들어가는) $g(\mathbf{X})$ 와 (경로별 추정량에 들어가는) $\nabla_{\mathbf{x}} g(\mathbf{X}) = 2\mathbf{X}$ 의 크기는 차원 $d$ 에 따라 어떻게 스케일링되는가?
 
 <!--en:b908ffa6-->
 ::: {.slide title="개념 점검: 기댓값 미분하기 (계속)"}
@@ -405,7 +405,7 @@ $\theta = 1.5$ 에서 $n = 200{,}000$ 개 샘플을 추출하면 세 추정량 �
 [복습 및 연습]{.kicker}
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:9f92ab87-->
 1. $\mathbb{E}[X^2(-1/\theta)] = -\frac{1}{\theta}\frac{\theta^2}{3} = -\frac{\theta}{3}$ 이며, 이는 단순 내부 순서 교환 $\int_0^\theta x^2 \partial_\theta(1/\theta)\,dx$ 와 같고 라이프니츠 위끝 경계항 $f(\theta, \theta)b'(\theta) = \theta^2(1/\theta)(1) = +\theta$ 를 놓친 값이다($-\frac{\theta}{3} + \theta = +\frac{2\theta}{3}$).
@@ -435,7 +435,7 @@ $\theta = 1.5$ 에서 $n = 200{,}000$ 개 샘플을 추출하면 세 추정량 �
 | **Log-Integral-Exp** | $\frac{d}{d\theta}\log\int e^{\theta x}p(x)\,dx = \mathbb{E}_{\tilde{p}_\theta}[X]$ ($\tilde{p}_\theta \propto e^{\theta x}p$) | $\nabla\operatorname{LSE}(\mathbf{z}) = \operatorname{softmax}(\mathbf{z})$ 의 연속 대응물 |
 
 <!--en:e8962950-->
-| **스코어 함수 (REINFORCE)** | $\nabla_{\boldsymbol{\theta}}\mathbb{E}_{p_{\boldsymbol{\theta}}}[g(X)] = \mathbb{E}_{p_{\boldsymbol{\theta}}}\bigl[(g(X)-b)\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)\bigr]$ | 불연속 $g$ 및 이산 $X$ 적용 가능; 분산이 $\|g-b\|^2$ 에 비례 |
+| **스코어 함수(REINFORCE)** | $\nabla_{\boldsymbol{\theta}}\mathbb{E}_{p_{\boldsymbol{\theta}}}[g(X)] = \mathbb{E}_{p_{\boldsymbol{\theta}}}\bigl[(g(X)-b)\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)\bigr]$ | 불연속 $g$ 및 이산 $X$ 적용 가능; 분산이 $\|g-b\|^2$ 에 비례 |
 
 <!--en:0fd2db34-->
 | **최적 베이스라인 $b^\star$** | $b^\star = \mathbb{E}[g(X)s_\theta(X)^2] / \mathbb{E}[s_\theta(X)^2]$ | 고정 지지집합 위에서 $\mathbb{E}[\nabla_{\boldsymbol{\theta}}\log p_{\boldsymbol{\theta}}(X)] = \mathbf{0}$ 이므로 불편성 유지 |

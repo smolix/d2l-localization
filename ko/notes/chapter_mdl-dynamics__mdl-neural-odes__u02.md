@@ -23,3 +23,6 @@ cd8dfc72: Korean SOV word order reorders inline tokens.
 97aa55fa: Korean SOV word order reorders inline tokens.
 fffe81dd: Korean SOV word order reorders inline tokens.
 277c5376: Korean SOV word order reorders inline tokens.
+- `a7705efa`: replace proof-prose 적용하십시오 with 합니다체 (§1.1)
+- `f51b625b`: slide 한다체 & colon outside bold (§1.1, §6.1)
+- `a28eef25`: slide 한다체 & colon outside bold (§1.1, §6.1)

@@ -135,7 +135,7 @@ Goodfellow 외(2014)는 **생성자** $G$ 를 **판별자(크리틱)** $D$ 와 �
 ::: {.slide title="실행 벤치마크와 학습 가이드"}
 
 <!--en:05adf916-->
-[핵심 실습 흐름]{.kicker}
+[학습 흐름]{.kicker}
 
 <!--en:2d86ef20-->
 - **정확한 밀도의 2차원 가우스 및 혼합 분포(§{sec_basic_gan}–§{num:sec_gan_relativistic})**: 크리틱 로짓을 해석적 $\lambda(x) = \log(p(x)/q(x))$ 와 대조하고 생성자 적합도를 $D_{\textrm{KL}}(q \,\|\, p)$ 와 $\mathrm{JS}(p, q)$ 의 정확한 nat 수치로 측정한다.

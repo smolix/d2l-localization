@@ -21,3 +21,10 @@ df57ba83: Korean SOV word order reorders inline tokens.
 a593e7e3: Korean SOV word order reorders inline tokens.
 0dca5efc: Korean SOV word order reorders inline tokens.
 858d0631: Korean SOV word order reorders inline tokens.
+- `54859883`: Convert proposition statement to 합니다체 (§1.1)
+- `02a523bb`: Convert proof sentences uniformly to 합니다체 (§1.1)
+- `6ec1c224`: Write '부동소수점' solid per NIKL/style.md §2.1.C & §6.2.B
+- `4f332160`: Write '부동소수점' solid per NIKL/style.md §2.1.C & §6.2.B
+- `1604dad1`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `8266eafe`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `6505bb90`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

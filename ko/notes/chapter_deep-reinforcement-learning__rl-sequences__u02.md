@@ -11,3 +11,4 @@ ebea4bff: Korean SOV word order reorders inline tokens.
 ca43af9e: Korean SOV word order reorders inline tokens.
 01c81796: Korean SOV word order reorders inline tokens.
 1f901682: Korean SOV word order reorders inline tokens.
+- `9a272665`: 35,000~45,000스텝 renders English '35 to 45 thousand' idiomatically in Korean numeric form

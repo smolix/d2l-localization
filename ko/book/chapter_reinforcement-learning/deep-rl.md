@@ -119,7 +119,7 @@ CartPole은 고전적인 막대 균형 잡기 문제입니다 :cite:`Barto.Sutto
 :numref:`sec_optimal_control` 의 역진자(`Pendulum-v1`)로 다시 돌아갑시다. 진자가 모터 달린 회전축에 매달려 있고 행동은 토크 $u \in [-2, 2]$ 입니다. 정책 매개변수 $\theta$ 와 겹치지 않도록 직립 수직선으로부터 잰 진자의 각도는 $\vartheta$ 로 적습니다. :numref:`sec_optimal_control` 의 계획기들은 운동 방정식을 알고 직접 미분했습니다. 반면 정책 경사 에이전트는 운동 방정식을 전혀 모른 채 오직 관측 $(\cos\vartheta, \sin\vartheta, \dot{\vartheta})$ 와 매 스텝의 보상 $-(\vartheta^2 + 0.1\,\dot{\vartheta}^2 + 0.001\,u^2)$ ($\vartheta$ 는 $[-\pi, \pi]$ 로 래핑되어 진자가 꼭대기에 정지해 있을 때 비용이 최소)만 볼 뿐입니다. 매 에피소드는 무작위 각도에서 시작해 200스텝 뒤에 절단됩니다. 제어하지 않은 진자는 $-1200$ 근처의 수익을 얻고, 흔들어 올려 균형을 잡는 제어기는 약 $-200$ 이상을 거둡니다.
 
 <!--en:2fba39b6-->
-신경망이 평균 행동을 출력하는 가우스 정책 $\pi_\theta(a \mid s) = \mathcal{N}\big(a; \mu_\theta(s), \sigma^2\big)$ 를 사용합니다. `GaussianHead`가 바로 그 신경망입니다. *트렁크*(trunk)가 은닉 특성을 계산하는데 기본값은 tanh 층 하나이며 `trunk` 인자로 출력 수 `hidden`개인 임의의 모듈로 교체할 수 있습니다. 선형 층이 특성을 평균 $\mu_\theta(s)$ 로 사상하며 아래 Pendulum 실행에서 쓰는 `zero_mean=True`를 켜면 가중치와 편향이 0에서 출발합니다. 로그 표준 편차 $\log \sigma$ 는 기본적으로 학습되는 단일 벡터여서 모든 상태에서 $\sigma$ 가 동일하며, `state_std=True`로 두면 특성 위의 두 번째 선형 층($[-5, 2]$ 로 클램핑)이 되어 $\sigma$ 가 상태에 의존하게 됩니다(:exref:`ex_deep-rl-gaussian-score` 에서 이 옵션을 사용합니다). $\log \sigma$ 가 정책 모듈에 속해 있으므로 정책 스텝은 평균과 함께 표준 편차도 자동으로 갱신합니다:
+신경망이 평균 행동을 출력하는 가우스 정책 $\pi_\theta(a \mid s) = \mathcal{N}\big(a; \mu_\theta(s), \sigma^2\big)$ 를 사용합니다. `GaussianHead`가 바로 그 신경망입니다. *몸통*(trunk)이 은닉 특성을 계산하는데 기본값은 tanh 층 하나이며 `trunk` 인자로 출력 수 `hidden`개인 임의의 모듈로 교체할 수 있습니다. 선형 층이 특성을 평균 $\mu_\theta(s)$ 로 사상하며 아래 Pendulum 실행에서 쓰는 `zero_mean=True`를 켜면 가중치와 편향이 0에서 출발합니다. 로그 표준 편차 $\log \sigma$ 는 기본적으로 학습되는 단일 벡터여서 모든 상태에서 $\sigma$ 가 동일하며, `state_std=True`로 두면 특성 위의 두 번째 선형 층($[-5, 2]$ 로 클램핑)이 되어 $\sigma$ 가 상태에 의존하게 됩니다(:exref:`ex_deep-rl-gaussian-score` 에서 이 옵션을 사용합니다). $\log \sigma$ 가 정책 모듈에 속해 있으므로 정책 스텝은 평균과 함께 표준 편차도 자동으로 갱신합니다:
 
 <!--en:4ee9aec1-->
 `GaussianPolicy`는 `ActorCritic`을 상속받아 `GaussianHead`와 `mlp`에서처럼 `tanh_mlp`로 만든 가치 신경망을 구축하고, 분포 형태에 의존하는 세 메서드 `log_prob`, `act`, `act_greedy`만 재정의합니다. `rollout`, `policy_step`, `fit_value`, `train_reinforce`는 이 인터페이스만 사용하므로 한 줄도 고칠 필요가 없습니다:
@@ -260,7 +260,7 @@ CartPole은 고전적인 막대 균형 잡기 문제입니다 :cite:`Barto.Sutto
 | KL 정칙화 정책 최적화(RLHF의 목적 함수) | 보상에 의해 기준 정책에서 기울어진 정책 | 학습된 보상으로 채점한 롤아웃 | :numref:`sec_regularized` (대규모 RLHF는 *언어 모델* 부에서 심층 다룸) |
 
 <!--en:de6d416f-->
-| DQN, 이중 DQN | 신경망으로 표현한 $Q$ | 과거 경험을 담은 리플레이 버퍼 | :numref:`sec_dqn` |
+| DQN, Double DQN | 신경망으로 표현한 $Q$ | 과거 경험을 담은 리플레이 버퍼 | :numref:`sec_dqn` |
 
 <!--en:98732b82-->
 | Rainbow | 검증된 구성 요소들을 결합한 DQN | 리플레이 버퍼 | :numref:`sec_deep_rl-further-reading` 에서 언급 |
@@ -456,7 +456,7 @@ CartPole은 고전적인 막대 균형 잡기 문제입니다 :cite:`Barto.Sutto
 [RL 훈련 올바르게 모니터링하기]{.kicker}
 
 <!--en:431f790d-->
-딥러닝 프레임워크는 $\tilde{w}_t$ 를 분리(detach)한 채 스칼라 **대리 손실** $L(\theta) = -\frac{1}{N}\sum_t \tilde{w}_t \log \pi_\theta(a_t \mid s_t)$ 를 미분하여 정책 경사를 계산한다:
+딥러닝 프레임워크는 $\tilde{w}_t$ 를 분리한 채 스칼라 **대리 손실** $L(\theta) = -\frac{1}{N}\sum_t \tilde{w}_t \log \pi_\theta(a_t \mid s_t)$ 를 미분하여 정책 경사를 계산한다:
 
 <!--en:80f5616d-->
 - **그레이디언트는 일치하나 스칼라 함숫값은 무의미**: CartPole 수익이 $20$ 에서 $500$ 으로 오르는 동안 표준화된 가중치 $\tilde{w}_t$ 가 평균 $0$ 과 단위 분산을 가져 $L(\theta)$ 는 $-0.05$ 근처를 맴돈다.
@@ -582,7 +582,7 @@ $x_0$ 에서의 단일 $+0.50$ 업데이트 전후 가치 함수의 1차원 단�
 3. **불연속 보상에서의 스코어 대 경로별 추정**: 검증기가 계단 함수 보상 $Q(a) = \mathbf{1}(a > 1)$ 을 줄 때 경로별 추정량 $\mathbb{E}[Q'(\mu + \sigma z)]$ 는 어떤 그레이디언트를 반환하며 스코어 함수 추정량은 왜 여전히 작동하는가?
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:ff5d2be7-->
 1. 부트스트래핑이 없으면 $\hat{G}_{490} = \sum_{k=0}^9 0.99^k = (1 - 0.99^{10})/0.01 \approx 9.56$ 이 되어 거짓 음수 어드밴티지 $9.56 - 100 = -90.44$ 를 낸다. $\gamma^{10}\hat{V}_w(s_{500}) = 0.99^{10}(100) \approx 90.44$ 를 더하면 $y_{490} \approx 100.0$ 과 0 어드밴티지가 복원된다.

@@ -1,0 +1,15 @@
+- `5fec5b3b`: §5 Rule 1 Latin personal names
+- `5a2f8c69`: §3.1 'partial derivatives' -> 편도함수
+- `0896dab4`: §2.4 place colon outside bold lead-in
+- `809fe1e1`: §2.4 place colon outside bold lead-in
+- `3893726c`: §2.4 place colon outside bold lead-in
+- `b514d0e1`: §6.2 canonical kicker
+- `e8b513fb`: §2.4 place colon outside bold lead-in
+- `acfcff02`: §2.4 place colon outside bold lead-in
+- `dafbee57`: §2.4 place colon outside bold lead-in
+- `7f1efce0`: §2.4 place colon outside bold lead-in
+- `d70237ab`: §3.2 canonical 'from scratch' -> 처음부터; §2.4 place colon outside bold lead-in
+- `8c69f975`: §2.4 place colon outside bold lead-in
+- `deb5217b`: §1.1 slide_text 한다체 (no -하라 imperative); §3.1 align 'derivative tables' -> 도함수 표; §2.4 place colon outside bold lead-in
+- `8f5ffabd`: §1.1 slide_text 한다체 (no -하라 imperative); §2.4 place colon outside bold lead-in
+- `e680ad79`: §2.4 place colon outside bold lead-in

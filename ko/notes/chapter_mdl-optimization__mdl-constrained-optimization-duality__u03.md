@@ -25,3 +25,7 @@ f3d08a2a: Korean SOV word order reorders inline tokens.
 b2b5a5ad: Korean SOV word order reorders inline tokens.
 538d112d: Korean SOV word order reorders inline tokens.
 b39abe67: Korean SOV word order reorders inline tokens.
+- `642a6c04`: Nominalize proposition title and convert prose to 합니다체 (§1.1)
+- `f0a903c8`: Convert proof sentence to 합니다체 (§1.1)
+- `13a2457c`: Convert proof sentence and parenthetical uniformly to 합니다체 (§1.1)
+- `88237bd5`: Convert full-sentence figure caption from 한다체 to 합니다체 (§1.1)

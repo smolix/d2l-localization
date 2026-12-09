@@ -25,3 +25,18 @@ debe8bad: Korean SOV word order reorders inline tokens.
 2c28ae53: Korean SOV word order reorders inline tokens.
 235ccd88: Korean SOV word order reorders inline tokens.
 1f9bb4bd: Korean SOV word order reorders inline tokens.
+- `70ab8624`: ko/style.md §1.1: full-sentence caption must use 합니다체
+- `02f75663`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `faea6a4b`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `5518b10c`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `3b253ada`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `6d55e295`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `e579a3e5`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `00a3ec43`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `a0b7fd87`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `4888cdff`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `9f12ec49`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `35e37ed0`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `ee57fef8`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `8e39f269`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `47f4a7ef`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides

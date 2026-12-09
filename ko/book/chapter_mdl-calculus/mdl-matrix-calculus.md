@@ -29,7 +29,7 @@
 ### 최적 선형 근사
 
 <!--en:e8b70472-->
-$\mathbf x=(1,1)$ 근방에서 우리 신경망의 은닉층은 아핀 변환이므로 선형 근사가 정확히 일치하여 분석할 오차가 남지 않습니다. 따라서 이번 절과 다음 절에서 관통 예제로 재사용할 휘어진 사상에서 먼저 출발한 뒤, 정의가 자리 잡히면 신경망으로 돌아오겠습니다.
+$\mathbf x=(1,1)$ 근방에서 이 신경망의 은닉층은 아핀 변환이므로 선형 근사가 정확히 일치하여 분석할 오차가 남지 않습니다. 따라서 이번 절과 다음 절에서 관통 예제로 재사용할 휘어진 사상에서 먼저 출발한 뒤, 정의가 자리 잡히면 신경망으로 돌아오겠습니다.
 
 <!--en:57c9a288-->
 $\mathbf x_0$ 에서 이 사상의 값은 $\mathbf f(\mathbf x_0)=(0.9794,\ 0.6250)$ 입니다. 두 출력은 각각 두 개의 편도함수를 가집니다: $\partial f_1/\partial x=1$, $\partial f_1/\partial y=\cos y=0.8776$, $\partial f_2/\partial x=x=0.5$, $\partial f_2/\partial y=1$. 출력마다 한 행, 입력마다 한 열을 두어 이 네 숫자를 행렬로 배열합니다.
@@ -41,7 +41,7 @@ $j$ 번째 열은 입력 $j$ 가 움직일 때 두 출력이 어떻게 반응하
 일변수에서 도함수는 최적 직선 적합 $f(x+\delta)\approx f(x)+f'(x)\,\delta$ 의 기울기입니다. 벡터값 함수로의 일반화도 동일한 국소 근사에 바탕을 둡니다. 다음을 만족하는 행렬 $\mathbf J\in\mathbb R^{m\times n}$ 이 존재할 때 $\mathbf f:\mathbb R^n\to\mathbb R^m$ 이 $\mathbf x$ 에서 *미분 가능*하다고 합니다.
 
 <!--en:d2d1660b-->
-이는 선형 모델 $\mathbf f(\mathbf x)+\mathbf J\boldsymbol\delta$ 의 오차를 $\|\boldsymbol\delta\|$ 로 나눈 값이 $\boldsymbol\delta\to\mathbf 0$ 일 때 0으로 수렴함을 뜻합니다. 그러한 행렬은 존재하기만 하면 유일합니다. 이를 *야코비 행렬*(Jacobian) $\mathbf J_{\mathbf f}(\mathbf x)$ 라 부르며, 원소들은 다름 아닌 편도함수들입니다.
+이는 선형 모델 $\mathbf f(\mathbf x)+\mathbf J\boldsymbol\delta$ 의 오차를 $\|\boldsymbol\delta\|$ 로 나눈 값이 $\boldsymbol\delta\to\mathbf 0$ 일 때 0으로 수렴함을 뜻합니다. 그러한 행렬은 존재하기만 하면 유일합니다. 이를 *야코비 행렬* $\mathbf J_{\mathbf f}(\mathbf x)$ 라 부르며, 원소들은 다름 아닌 편도함수들입니다.
 
 <!--en:03a5d172-->
 이유를 확인하려면 :eqref:`eq_mdl-jacobian-linearization` 에 섭동 $\boldsymbol\delta=t\,\mathbf e_j$(좌표축 $j$ 방향의 작은 스텝)를 대입하고 $i$ 번째 성분을 들여다보면 됩니다. $t$ 로 나누고 $t\to0$ 을 취하면 처음에 어떤 행렬 $\mathbf J$ 로 시작했든 $(i,j)$ 자리에 $\partial f_i/\partial x_j$ 가 남습니다. 즉 편도함수들이 $\mathbf J$ 의 원소를 채워 주지만, 야코비 행렬을 정의하는 본질은 선형 근사입니다.
@@ -92,7 +92,7 @@ $j$ 번째 열은 입력 $j$ 가 움직일 때 두 출력이 어떻게 반응하
 ### 행렬 곱으로서의 합성
 
 <!--en:58801f19-->
-**명제 (연쇄 법칙).** *$\mathbf f:\mathbb R^n\to\mathbb R^p$ 가 $\mathbf x$ 에서 미분 가능하고 $\mathbf g:\mathbb R^p\to\mathbb R^m$ 이 $\mathbf f(\mathbf x)$ 에서 미분 가능하면, $\mathbf g\circ\mathbf f$ 는 $\mathbf x$ 에서 미분 가능하며 다음이 성립한다.*
+**명제 (연쇄 법칙).** *$\mathbf f:\mathbb R^n\to\mathbb R^p$ 가 $\mathbf x$ 에서 미분 가능하고 $\mathbf g:\mathbb R^p\to\mathbb R^m$ 이 $\mathbf f(\mathbf x)$ 에서 미분 가능하면, $\mathbf g\circ\mathbf f$ 는 $\mathbf x$ 에서 미분 가능하며 다음이 성립합니다.*
 
 <!--en:70d285b2-->
 **증명.** $\mathbf y=\mathbf f(\mathbf x)$, $\mathbf A=\mathbf
@@ -121,7 +121,7 @@ J_{\mathbf f}(\mathbf x)$, $\mathbf B=\mathbf J_{\mathbf g}(\mathbf y)$ 로 적�
 모든 다층 퍼셉트론은 똑같은 두 종류의 인자로 조립됩니다. 밀집층 $\mathbf x\mapsto\mathbf W\mathbf x$ 의 야코비 행렬은 $\mathbf W$ 입니다. 원소별 활성화 $\boldsymbol\varphi(\mathbf x)=(\varphi(x_1),\ldots,\varphi(x_n))$ 은 서로 다른 좌표들을 결합하지 않으므로 야코비 행렬이 대각 행렬이 됩니다: $\mathbf J_{\boldsymbol\varphi}(\mathbf x)=\operatorname{diag}\bigl(\varphi'(x_1),\ldots,\varphi'(x_n)\bigr)$. 이는 모든 $x_i$ 에서 $\varphi$ 가 미분 가능하다고 가정한 것이며, ReLU는 $0$ 에서 도함수가 없어 프레임워크가 관례로 정한 고정값을 공급합니다(:numref:`sec_mdl-tangent-fails`). 깊이 $K$ 인 신경망은 합성 $\mathbf f=\mathbf f_K\circ\cdots\circ\mathbf f_1$ 이며, :eqref:`eq_mdl-jacobian-chain` 의 법칙을 반복 적용하면 도함수가 단일 행렬 곱으로 바뀝니다.
 
 <!--en:407c25d6-->
-이때 각 인자는 자기 층의 입력에서 평가됩니다. 밀집 층과 활성화가 번갈아 나오면 이는 가중치 행렬들과 대각 행렬들이 교차 배치된 $\mathbf J=\operatorname{diag}(\boldsymbol\varphi_K')\,\mathbf W_K\cdots
+이때 각 인자는 자기 층의 입력에서 평가됩니다. 밀집층과 활성화가 번갈아 나오면 이는 가중치 행렬들과 대각 행렬들이 교차 배치된 $\mathbf J=\operatorname{diag}(\boldsymbol\varphi_K')\,\mathbf W_K\cdots
 \operatorname{diag}(\boldsymbol\varphi_1')\,\mathbf W_1$ 형태가 됩니다. 벡터에 대각 행렬을 곱하는 일은 단순히 각 원소를 스케일링할 뿐이므로 각 활성화 인자는 $O(n^2)$ 이 아니라 $O(n)$ 연산만 듭니다.
 
 <!--en:d9a0f71e-->
@@ -131,7 +131,7 @@ J_{\mathbf f}(\mathbf x)$, $\mathbf B=\mathbf J_{\mathbf g}(\mathbf y)$ 로 적�
 예상대로 두 줄 모두 $(2,4)$ 를 출력합니다.
 
 <!--en:2baa70c8-->
-곱 공식(:eqref:`eq_mdl-jacobian-product`)은 깊은 신경망을 통과하면서 도함수가 얼마나 커지거나 작아질 수 있는지도 말해 줍니다. 활성화 함수를 무시하고 매 스텝 같은 가중치 행렬을 적용하는 순환 신경망처럼 모든 인자가 동일한 행렬 $\mathbf W$ 이면 곱은 $\mathbf W^K$ 로 단순해집니다. 대각화 가능 행렬 $\mathbf W=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}$ 에 대해 $\mathbf W^K=\mathbf V\boldsymbol\Lambda^K\mathbf V^{-1}$ 이므로, 큰 $K$ 에서 노름은 최대 절댓값 고윳값 $\lambda_{\max}$ 에 대해 $|\lambda_{\max}|^K$ 처럼 커지거나 줄어듭니다. $0.9^{50}\approx0.005$ 인 반면 $1.1^{50}\approx117$ 입니다. 이 지수적 스케일링이 심층 신경망과 순환 신경망의 그레이디언트 소실 및 폭주 문제입니다(:numref:`sec_numerical_stability`, :numref:`sec_bptt`). 단, $|\lambda_{\max}|^K$ 는 장기 점근 비율만 기술한다는 점을 명심하십시오. $\mathbf V$ 의 고유벡터들이 직교에서 멀면 곱이 결국 감쇠하기 전까지 여러 스텝 동안 일시적으로 크게 증폭될 수 있으며(:numref:`subsec_mdl-transient-growth`), 서로 다른 인자들의 곱은 고윳값이 아니라 특잇값에 지배됩니다(:numref:`subsec_mdl-jacobian-products`).
+곱 공식(:eqref:`eq_mdl-jacobian-product`)은 깊은 신경망을 통과하면서 도함수가 얼마나 커지거나 작아질 수 있는지도 말해 줍니다. 활성화 함수를 무시하고 매 스텝 같은 가중치 행렬을 적용하는 순환 신경망처럼 모든 인자가 동일한 행렬 $\mathbf W$ 이면 곱은 $\mathbf W^K$ 로 단순해집니다. 대각화 가능 행렬 $\mathbf W=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}$ 에 대해 $\mathbf W^K=\mathbf V\boldsymbol\Lambda^K\mathbf V^{-1}$ 이므로, 큰 $K$ 에서 노름은 최대 절댓값 고윳값 $\lambda_{\max}$ 에 대해 $|\lambda_{\max}|^K$ 처럼 커지거나 줄어듭니다. $0.9^{50}\approx0.005$ 인 반면 $1.1^{50}\approx117$ 입니다. 이 지수적 스케일링이 심층 신경망과 순환 신경망의 그레이디언트 소실 및 그레이디언트 폭주 문제입니다(:numref:`sec_numerical_stability`, :numref:`sec_bptt`). 단, $|\lambda_{\max}|^K$ 는 장기 점근 비율만 기술한다는 점을 명심하십시오. $\mathbf V$ 의 고유벡터들이 직교에서 멀면 곱이 결국 감쇠하기 전까지 여러 스텝 동안 일시적으로 크게 증폭될 수 있으며(:numref:`subsec_mdl-transient-growth`), 서로 다른 인자들의 곱은 고윳값이 아니라 특잇값에 지배됩니다(:numref:`subsec_mdl-jacobian-products`).
 
 <!--en:9b2e77ec-->
 하지만 훈련 관점에서 :eqref:`eq_mdl-jacobian-product` 에 있는 중요한 한계에 주목하십시오. 이 식은 *입력*에 대한 도함수만 알려 줍니다. 가중치 행렬 $\mathbf W_k$ 는 변수가 아니라 고정된 인자로 등장하므로 가중치가 바뀔 때 출력이 어떻게 변하는지는 아직 말해 주지 않습니다. 가중치 그레이디언트를 구하려면 층마다 규칙 하나가 더 필요하며, :numref:`subsec_mdl-layer-vjp` 에서 이를 유도해 똑같은 신경망에 적용합니다.
@@ -205,10 +205,10 @@ $df$ 를 $\langle\mathbf M,d\mathbf x\rangle$ 꼴로 정리하려면 도구가 �
 신경망 내부에서 층 $\mathbf Y=\mathbf F(\mathbf X)$ 는 스칼라 손실 $\ell$ 로 끝나는 긴 계산의 한 단계입니다. 전체 야코비 행렬을 직접 만드는 일은 상상조차 할 수 없습니다. $1000\times1000$ 가중치 행렬을 예제 $1000$ 개짜리 미니배치에 적용하면 $10^6$ 개 가중치로부터 $10^6$ 개 출력이 나오므로 가중치에 대한 출력의 야코비 행렬은 $10^{12}$ 개의 원소를 갖게 됩니다. 다행히 역전파는 그보다 훨씬 적은 정보만 요구합니다. 층이 해야 할 일은 출력에 대한 손실의 그레이디언트를 입력과 가중치에 대한 그레이디언트로 바꾸어 주는 것뿐입니다. :numref:`subsec_mdl-backpropagation` 의 표기를 따라 $\mathbf Y$ 의 수반값을 $\bar{\mathbf Y}=\nabla_{\mathbf Y}\ell$ 로 적겠습니다. 이제 수반값은 $\mathbf Y$ 와 같은 형상의 행렬로서 $\mathbf Y$ 의 각 원소에 대한 손실의 전도함수를 담습니다.
 
 <!--en:04dfef0b-->
-**명제 (층의 역방향 규칙).** *$\mathbf Y=\mathbf F(\mathbf X)$ 가 $\mathbf X$ 에서 미분 가능하고 $\ell$ 이 $\mathbf Y$ 의 미분 가능한 스칼라 함수라 하자. 그러면 합성 함수 $\ell(\mathbf F(\mathbf X))$ 의 수반값 $\bar{\mathbf X}$ 는 다음을 만족하는 유일한 행렬이다.*
+**명제 (층의 역방향 규칙).** *$\mathbf Y=\mathbf F(\mathbf X)$ 가 $\mathbf X$ 에서 미분 가능하고 $\ell$ 이 $\mathbf Y$ 의 미분 가능한 스칼라 함수라 합시다. 그러면 합성 함수 $\ell(\mathbf F(\mathbf X))$ 의 수반값 $\bar{\mathbf X}$ 는 다음을 만족하는 유일한 행렬입니다.*
 
 <!--en:601c1b10-->
-*여기서 $d\mathbf Y$ 는 $d\mathbf X$ 가 유발한 $\mathbf F$ 의 일차 변화량이다.*
+*여기서 $d\mathbf Y$ 는 $d\mathbf X$ 가 유발한 $\mathbf F$ 의 일차 변화량입니다.*
 
 <!--en:4c2f99ea-->
 **증명.** 행렬을 길게 편 벡터로 보아 연쇄 법칙(:eqref:`eq_mdl-jacobian-chain`)을 적용하면 합성 함수의 선형 부분은 $\mathbf F$ 의 선형 부분에 $\ell$ 의 선형 부분을 적용한 것과 같습니다: $d\ell=\langle\bar{\mathbf Y},d\mathbf Y\rangle$. $d\mathbf Y$ 가 $d\mathbf X$ 에 대해 선형이므로 $d\ell$ 역시 선형이며, 따라서 유일한 행렬 $\mathbf M$ 에 대해 $\langle\mathbf M,d\mathbf X\rangle$ 으로 적을 수 있습니다. :eqref:`eq_mdl-differential-rule` 에 의해 $\mathbf M=\bar{\mathbf X}$ 입니다. $\blacksquare$
@@ -245,7 +245,7 @@ $df$ 를 $\langle\mathbf M,d\mathbf x\rangle$ 꼴로 정리하려면 도구가 �
 3. 아핀 사상 $\mathbf a=\mathbf W_1\mathbf x+\mathbf b$ 에서 $\bar{\mathbf W}_1=\bar{\mathbf a}\,\mathbf x^\top=\left(\begin{smallmatrix}2&2\\0&0\end{smallmatrix}\right)$ 및 $\bar{\mathbf x}=\mathbf W_1^\top\bar{\mathbf a}=(2,4)$ 를 얻습니다.
 
 <!--en:f6f4346c-->
-$\bar{\mathbf x}$ 는 앞서 구한 야코비 행 $(2,4)$ 의 전치이고, $\bar{\mathbf W}_1$ 은 도입부에서 가중치를 직접 건드려 얻었던 바로 그 행렬임에 주목하십시오. 코드에서 $\mathbf W_1$, $\mathbf b$, $\mathbf w_2$ 에 대해 `g`를 미분하면 세 배열이 모두 확인됩니다.
+$\bar{\mathbf x}$ 는 앞서 구한 야코비 행렬의 행 $(2,4)$ 의 전치이고, $\bar{\mathbf W}_1$ 은 도입부에서 가중치를 직접 건드려 얻었던 바로 그 행렬임에 주목하십시오. 코드에서 $\mathbf W_1$, $\mathbf b$, $\mathbf w_2$ 에 대해 `g`를 미분하면 세 배열이 모두 확인됩니다.
 
 <!--en:c07086a7-->
 0이 어디에 놓이는지도 눈여겨볼 만합니다. 비활성 은닉 유닛은 세 곳에 0을 남깁니다. $\bar{\mathbf W}_1$ 의 영 행, $\bar{\mathbf b}$ 의 0, 그리고 ($w_{2,2}$ 에 곱해지는 출력이 $h_2=0$ 이기 때문에 생기는) $\bar{\mathbf w}_2$ 의 0입니다. 이 입력에 대한 훈련 스텝은 해당 유닛의 네 매개변수를 전부 손대지 않은 채 남겨 둡니다.
@@ -296,14 +296,14 @@ $\mathbf J_{\operatorname{softmax}}$ 가 임의의 야코비 행렬에서는 보
 ## 연습 문제
 
 <!--en:ccf39f10-->
-1. **ReLU 신경망의 야코비 행렬.** $\mathbf W_1\in\mathbb R^{h\times n}$, $\mathbf b\in\mathbb R^h$, $\mathbf W_2\in\mathbb R^{m\times h}$ 와 원소별 ReLU $\boldsymbol\varphi$ 에 대해 $\mathbf g(\mathbf x)=\mathbf W_2\,\boldsymbol\varphi(\mathbf W_1\mathbf x+\mathbf b)$ 라 합시다. 사전 활성화값 $\mathbf W_1\mathbf x+\mathbf b$ 의 어떤 원소도 0이 아니라고 가정합니다. :eqref:`eq_mdl-jacobian-chain` 에 의해 $\mathbf J_{\mathbf g}(\mathbf x)=\mathbf W_2\mathbf M(\mathbf x)\mathbf W_1$ 이며, 여기서 대각 행렬 $\mathbf M(\mathbf x)$ 는 활성 은닉 유닛마다 원소 $1$ 을, 비활성 유닛마다 $0$ 을 가집니다.
+1. **ReLU 신경망의 야코비 행렬**. $\mathbf W_1\in\mathbb R^{h\times n}$, $\mathbf b\in\mathbb R^h$, $\mathbf W_2\in\mathbb R^{m\times h}$ 와 원소별 ReLU $\boldsymbol\varphi$ 에 대해 $\mathbf g(\mathbf x)=\mathbf W_2\,\boldsymbol\varphi(\mathbf W_1\mathbf x+\mathbf b)$ 라 합시다. 사전 활성화값 $\mathbf W_1\mathbf x+\mathbf b$ 의 어떤 원소도 0이 아니라고 가정합니다. :eqref:`eq_mdl-jacobian-chain` 에 의해 $\mathbf J_{\mathbf g}(\mathbf x)=\mathbf W_2\mathbf M(\mathbf x)\mathbf W_1$ 이며, 여기서 대각 행렬 $\mathbf M(\mathbf x)$ 는 활성 은닉 유닛마다 원소 $1$ 을, 비활성 유닛마다 $0$ 을 가집니다.
     1. 충분히 작은 모든 $\boldsymbol\delta$ 에 대해 $\mathbf g(\mathbf x+\boldsymbol\delta)=\mathbf g(\mathbf x)+\mathbf J_{\mathbf g}(\mathbf x)\,\boldsymbol\delta$ 가 정확히 성립하여 :eqref:`eq_mdl-jacobian-linearization` 의 나머지항이 항등적으로 0이 됨을 보이십시오. $\mathbf x=(1,1)$ 에서 본 절의 2-2-1 신경망에 대해 $\|\boldsymbol\delta\|_\infty<r$ 인 모든 $\boldsymbol\delta$ 에서 이 등식이 성립하는 최대의 $r$ 을 구하십시오. $n=m=2$ 일 때 $\mathbf g$ 아래에서 작은 원의 상은 :numref:`fig_mdl-cal-jacobian-ellipse` 의 상과 어떻게 다릅니까?
     1. $\mathbf x$ 에서 $k$ 개의 은닉 유닛이 활성화되어 있다고 합시다. $\operatorname{rank}\mathbf J_{\mathbf g}(\mathbf x)\le k$ 임을 보이십시오. $n=m=2$, $k=1$ 일 때 $\mathbf x$ 주위 작은 원의 상은 어떤 모양입니까?
     1. 어떤 사전 활성화값이 0이 되는 입력들의 집합을 기술하십시오. $\mathbf x$ 가 이 집합을 가로지를 때 $\mathbf J_{\mathbf g}$ 에 무슨 일이 일어납니까?
    :exlabel:`ex_mdl-matrix-calculus-relu-jacobian`
 
 <!--en:2d87440b-->
-1. [code] **가장 저렴한 사슬 곱셈 순서.** ● :eqref:`eq_mdl-jacobian-product` 에 의해 $K$ 개 사상 사슬의 야코비 행렬은 $\mathbf J_k\in\mathbb R^{d_k\times d_{k-1}}$ 인 $\mathbf J_K\cdots\mathbf J_1$ 입니다. $p\times q$ 행렬과 $q\times r$ 행렬의 곱에는 $pqr$ 회의 곱셈이 듭니다.
+1. [code] **가장 저렴한 사슬 곱셈 순서**. ● :eqref:`eq_mdl-jacobian-product` 에 의해 $K$ 개 사상 사슬의 야코비 행렬은 $\mathbf J_k\in\mathbb R^{d_k\times d_{k-1}}$ 인 $\mathbf J_K\cdots\mathbf J_1$ 입니다. $p\times q$ 행렬과 $q\times r$ 행렬의 곱에는 $pqr$ 회의 곱셈이 듭니다.
     1. 오른쪽에서부터 곱하는 순방향 순서의 비용과 왼쪽에서부터 곱하는 역방향 순서의 비용을 $d_0,\ldots,d_K$ 의 함수로 나타내십시오. 넓은 층과 좁은 층이 번갈아 나오는 $(d_0,\ldots,d_4)=(1000,10,1000,10,1000)$ 에 대해 두 비용을 계산하고 본문의 $(1\times h)(h\times h)(h\times h)(h\times n)$ 계산과 비교하십시오.
     1. 부분 사슬 $\mathbf J_j\cdots\mathbf J_i$ 들에 대한 동적 계획법을 작성해 가장 저렴한 괄호 묶기를 찾고 (a)의 차원에 실행하십시오. 어떤 순서를 선택하며, (a)의 두 순서 중 더 나은 쪽보다 얼마나 더 저렴합니까?
     1. 스칼라 출력 $d_K=1$ 에 대해 $K$ 를 $2$ 에서 $6$ 사이로 잡고 $d_0,\ldots,d_{K-1}$ 각각을 $\{1,\ldots,10\}$ 에서 균등 추출한 수천 개의 무작위 차원 벡터 위에서 최적 순서와 역방향 순서를 비교하십시오. 다른 순서가 더 저렴해지는 차원 벡터들의 특징을 규명하십시오.
@@ -320,53 +320,53 @@ $\mathbf J_{\operatorname{softmax}}$ 가 임의의 야코비 행렬에서는 보
 3. [code] **행렬 곱의 역방향 규칙.**
     1. $\mathbf Y=\mathbf X\mathbf W$ 에 대해 미분소 기법으로 :eqref:`eq_mdl-matmul-vjp` 의 규칙을 유도한 뒤, 전치를 확인하기 위해 성분 첨자로 다시 한 번 유도하십시오.
     1. $\mathbf X\in\mathbb R^{3\times4}$, $\mathbf W\in\mathbb R^{4\times2}$ 와 무작위 수반값 $\bar{\mathbf Y}$ 에 대해 벡터–야코비 곱 `torch.func.vjp`로 두 규칙을 모두 검증하십시오. 순전파 곱과 두 역전파 곱의 곱셈 횟수를 각각 세어 보십시오.
-    1. $\mathbf R=\mathbf X-\mathbf U\mathbf V$ 인 행렬 분해 손실 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$ 에 대해 $\nabla_{\mathbf U}=-2\mathbf R\mathbf V^\top$ 과 $\nabla_{\mathbf V}=-2\mathbf U^\top\mathbf R$ 를 수치적으로 확인하십시오. 그런 다음 한 인자를 고정한 채 다른 쪽 그레이디언트를 0으로 두는 교대 최소제곱(alternating least-squares) 스텝을 적고 각 스텝이 선형 연립방정식 풀이 한 번임을 보이십시오.
+    1. $\mathbf R=\mathbf X-\mathbf U\mathbf V$ 인 행렬 분해 손실 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$ 에 대해 $\nabla_{\mathbf U}=-2\mathbf R\mathbf V^\top$ 과 $\nabla_{\mathbf V}=-2\mathbf U^\top\mathbf R$ 를 수치적으로 확인하십시오. 그런 다음 한 인자를 고정한 채 다른 쪽 그레이디언트를 0으로 두는 교대 최소제곱 스텝을 적고 각 스텝이 선형 연립방정식 풀이 한 번임을 보이십시오.
    :exlabel:`ex_mdl-matrix-calculus-matmul-rules`
 
 <!--en:c364a51f-->
 3. [code] **행렬 곱의 역방향 규칙.**
     1. $\mathbf Y=\mathbf X\mathbf W$ 에 대해 미분소 기법으로 :eqref:`eq_mdl-matmul-vjp` 의 규칙을 유도한 뒤, 전치를 확인하기 위해 성분 첨자로 다시 한 번 유도하십시오.
     1. $\mathbf X\in\mathbb R^{3\times4}$, $\mathbf W\in\mathbb R^{4\times2}$ 와 무작위 수반값 $\bar{\mathbf Y}$ 에 대해 벡터–야코비 곱 `tape.gradient(..., output_gradients=...)`로 두 규칙을 모두 검증하십시오. 순전파 곱과 두 역전파 곱의 곱셈 횟수를 각각 세어 보십시오.
-    1. $\mathbf R=\mathbf X-\mathbf U\mathbf V$ 인 행렬 분해 손실 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$ 에 대해 $\nabla_{\mathbf U}=-2\mathbf R\mathbf V^\top$ 과 $\nabla_{\mathbf V}=-2\mathbf U^\top\mathbf R$ 를 수치적으로 확인하십시오. 그런 다음 한 인자를 고정한 채 다른 쪽 그레이디언트를 0으로 두는 교대 최소제곱(alternating least-squares) 스텝을 적고 각 스텝이 선형 연립방정식 풀이 한 번임을 보이십시오.
+    1. $\mathbf R=\mathbf X-\mathbf U\mathbf V$ 인 행렬 분해 손실 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$ 에 대해 $\nabla_{\mathbf U}=-2\mathbf R\mathbf V^\top$ 과 $\nabla_{\mathbf V}=-2\mathbf U^\top\mathbf R$ 를 수치적으로 확인하십시오. 그런 다음 한 인자를 고정한 채 다른 쪽 그레이디언트를 0으로 두는 교대 최소제곱 스텝을 적고 각 스텝이 선형 연립방정식 풀이 한 번임을 보이십시오.
    :exlabel:`ex_mdl-matrix-calculus-matmul-rules`
 
 <!--en:c0ec462d-->
 3. [code] **행렬 곱의 역방향 규칙.**
     1. $\mathbf Y=\mathbf X\mathbf W$ 에 대해 미분소 기법으로 :eqref:`eq_mdl-matmul-vjp` 의 규칙을 유도한 뒤, 전치를 확인하기 위해 성분 첨자로 다시 한 번 유도하십시오.
     1. $\mathbf X\in\mathbb R^{3\times4}$, $\mathbf W\in\mathbb R^{4\times2}$ 와 무작위 수반값 $\bar{\mathbf Y}$ 에 대해 벡터–야코비 곱 `jax.vjp`로 두 규칙을 모두 검증하십시오. 순전파 곱과 두 역전파 곱의 곱셈 횟수를 각각 세어 보십시오.
-    1. $\mathbf R=\mathbf X-\mathbf U\mathbf V$ 인 행렬 분해 손실 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$ 에 대해 $\nabla_{\mathbf U}=-2\mathbf R\mathbf V^\top$ 과 $\nabla_{\mathbf V}=-2\mathbf U^\top\mathbf R$ 를 수치적으로 확인하십시오. 그런 다음 한 인자를 고정한 채 다른 쪽 그레이디언트를 0으로 두는 교대 최소제곱(alternating least-squares) 스텝을 적고 각 스텝이 선형 연립방정식 풀이 한 번임을 보이십시오.
+    1. $\mathbf R=\mathbf X-\mathbf U\mathbf V$ 인 행렬 분해 손실 $\|\mathbf X-\mathbf U\mathbf V\|_F^2$ 에 대해 $\nabla_{\mathbf U}=-2\mathbf R\mathbf V^\top$ 과 $\nabla_{\mathbf V}=-2\mathbf U^\top\mathbf R$ 를 수치적으로 확인하십시오. 그런 다음 한 인자를 고정한 채 다른 쪽 그레이디언트를 0으로 두는 교대 최소제곱 스텝을 적고 각 스텝이 선형 연립방정식 풀이 한 번임을 보이십시오.
    :exlabel:`ex_mdl-matrix-calculus-matmul-rules`
 
 <!--en:871cc9b3-->
-4. **소프트맥스 벡터–야코비 곱.** 역전파는 소프트맥스 야코비 행렬(:eqref:`eq_mdl-softmax-jacobian`)을 직접 만들지 않고 확률의 수반값 $\mathbf u=\bar{\mathbf p}$ 를 로짓의 수반값 $\bar{\mathbf z}=\mathbf J_{\operatorname{softmax}}^\top\mathbf u$ 로 곧장 사상합니다.
+4. **소프트맥스 벡터–야코비 곱**. 역전파는 소프트맥스 야코비 행렬(:eqref:`eq_mdl-softmax-jacobian`)을 직접 만들지 않고 확률의 수반값 $\mathbf u=\bar{\mathbf p}$ 를 로짓의 수반값 $\bar{\mathbf z}=\mathbf J_{\operatorname{softmax}}^\top\mathbf u$ 로 곧장 사상합니다.
     1. 원소별 곱 $\odot$ 에 대해 $\mathbf J_{\operatorname{softmax}}^\top\mathbf u=\mathbf p\odot\bigl(\mathbf u-(\mathbf p^\top\mathbf u)\,\mathbf 1\bigr)$ 임을 보이십시오. $n$ 개 클래스에 대해 이 공식의 연산 횟수와 $\mathbf J_{\operatorname{softmax}}$ 를 만들어 $\mathbf u$ 를 곱하는 방식의 연산 횟수를 각각 세어 비교하십시오.
     1. 셀프 어텐션은 $n\times n$ 점수 행렬 $\mathbf S$ 의 각 행에 소프트맥스를 적용해 가중치 $\mathbf P$ 를 만듭니다. $\mathbf S$ 에 대한 $\mathbf P$ 의 야코비 행렬은 원소가 총 몇 개이며, 그중 최대 몇 개가 0이 아닐 수 있습니까? float32 기준 $n=4096$ 개 토큰에 대해 전체 야코비 행렬, 비영 원소들, 그리고 (a)의 공식을 행마다 적용해 얻는 $\mathbf S$ 수반값의 메모리 크기를 비교하십시오.
 
 <!--en:cefb1804-->
-1. [code] **LayerNorm 야코비 행렬.** 층 정규화(layer normalization) :cite:`Ba.Kiros.Hinton.2016` 는 $\mu=\frac1n\sum_ix_i$, $\sigma^2=\frac1n\sum_i(x_i-\mu)^2>0$ 일 때 (학습 스케일과 $\epsilon$ 없이) $\mathbf x\in\mathbb R^n$ 을 $\hat{\mathbf x}=(\mathbf x-\mu\mathbf 1)/\sigma$ 로 사상합니다.
+1. [code] **LayerNorm 야코비 행렬**. 층 정규화 :cite:`Ba.Kiros.Hinton.2016` 는 $\mu=\frac1n\sum_ix_i$, $\sigma^2=\frac1n\sum_i(x_i-\mu)^2>0$ 일 때 (학습 스케일과 $\epsilon$ 없이) $\mathbf x\in\mathbb R^n$ 을 $\hat{\mathbf x}=(\mathbf x-\mu\mathbf 1)/\sigma$ 로 사상합니다.
     1. 미분소 기법으로 $\mathbf J=\frac1\sigma\bigl(\mathbf I-\frac1n\mathbf 1\mathbf 1^\top-\frac1n\hat{\mathbf x}\hat{\mathbf x}^\top\bigr)$ 임을 보이십시오. *힌트:* $d\mu=\frac1n\mathbf 1^\top d\mathbf x$ 및 $d\sigma=\frac1n\hat{\mathbf x}^\top d\mathbf x$ 입니다.
     1. $\mathbf 1$ 과 $\hat{\mathbf x}$ 가 직교하고 $\|\hat{\mathbf x}\|^2=n$ 임을 보이십시오. 이로부터 $\sigma\mathbf J$ 가 $\operatorname{span}\{\mathbf 1,\hat{\mathbf x}\}$ 의 직교 여공간으로의 정사영이며 $n\ge2$ 일 때 $\operatorname{rank}\mathbf J=n-2$ 임을 도출하십시오. LayerNorm은 입력의 어떤 두 가지 변화를 감지하지 못하며 그 이유는 무엇입니까?
     1. 무작위 $\mathbf x\in\mathbb R^5$ 에 대해 자동 미분으로 계산한 야코비 행렬과 (a)의 공식 및 두 영공간 벡터를 대조하고 $\mathbf J$ 의 고윳값들을 출력하십시오.
 
 <!--en:d89dd310-->
-1. **로그 행렬식의 그레이디언트.** ● 정규화 흐름(normalizing flow) :cite:`rezende2015variational` 은 확률 벡터 $\mathbf X$ 를 가역 층들에 통과시킵니다. 밀도의 변수 변환 공식에 의해 단일 층 $\mathbf Y=\mathbf g(\mathbf X)$ 에서 $\mathbf g(\mathbf x)$ 에서의 $\mathbf Y$ 로그 밀도는 $\log p_{\mathbf X}(\mathbf x)-\log|\det\mathbf J_{\mathbf g}(\mathbf x)|$ 입니다. 선형 층 $\mathbf x\mapsto\mathbf A\mathbf x$ 에서 보정항은 $-\log|\det\mathbf A|$ 이므로 최대 가능도 훈련은 $\log|\det\mathbf A|$ 를 $\mathbf A$ 에 대해 미분합니다.
-    1. $\det(\mathbf I+t\mathbf M)$ 을 $t$ 에 대해 일차까지 전개하고 $\det(\mathbf A+d\mathbf A)=\det\mathbf A\,\det(\mathbf I+\mathbf A^{-1}d\mathbf A)$ 를 사용하여 가역 행렬 $\mathbf A$ 에 대한 야코비 공식(Jacobi's formula) $d\det\mathbf A=\det\mathbf A\,\operatorname{tr}(\mathbf A^{-1}d\mathbf A)$ 를 유도하십시오. :eqref:`eq_mdl-differential-rule` 에 의해 $\nabla_{\mathbf A}\log|\det\mathbf A|=\mathbf A^{-\top}$ 임을 도출하십시오. 왜 $\det\mathbf A$ 의 부호는 상관없습니까?
+1. **로그 행렬식의 그레이디언트**. ● 정규화 흐름 :cite:`rezende2015variational` 은 확률 벡터 $\mathbf X$ 를 가역 층들에 통과시킵니다. 밀도의 변수 변환 공식에 의해 단일 층 $\mathbf Y=\mathbf g(\mathbf X)$ 에서 $\mathbf g(\mathbf x)$ 에서의 $\mathbf Y$ 로그 밀도는 $\log p_{\mathbf X}(\mathbf x)-\log|\det\mathbf J_{\mathbf g}(\mathbf x)|$ 입니다. 선형 층 $\mathbf x\mapsto\mathbf A\mathbf x$ 에서 보정항은 $-\log|\det\mathbf A|$ 이므로 최대 가능도 훈련은 $\log|\det\mathbf A|$ 를 $\mathbf A$ 에 대해 미분합니다.
+    1. $\det(\mathbf I+t\mathbf M)$ 을 $t$ 에 대해 일차까지 전개하고 $\det(\mathbf A+d\mathbf A)=\det\mathbf A\,\det(\mathbf I+\mathbf A^{-1}d\mathbf A)$ 를 사용하여 가역 행렬 $\mathbf A$ 에 대한 야코비 공식 $d\det\mathbf A=\det\mathbf A\,\operatorname{tr}(\mathbf A^{-1}d\mathbf A)$ 를 유도하십시오. :eqref:`eq_mdl-differential-rule` 에 의해 $\nabla_{\mathbf A}\log|\det\mathbf A|=\mathbf A^{-\top}$ 임을 도출하십시오. 왜 $\det\mathbf A$ 의 부호는 상관없습니까?
     1. 무작위 가역 $3\times3$ 행렬 위에서 `np.linalg.slogdet`의 중심 차분으로 이 항등식을 확인하십시오.
     1. $\mathbf A$ 가 특이 행렬에 가까워질 때 그레이디언트의 노름은 어떻게 거동합니까? 가중치 행렬이 거의 특이 행렬에 가까운 흐름 층에 대해 이는 무엇을 시사합니까?
 
 <!--en:7e8e86cf-->
-1. **스펙트럼 노름의 그레이디언트.** ● 스펙트럼 정규화 :cite:`Miyato.Kataoka.Koyama.ea.2018` 는 신경망의 각 가중치 행렬 $\mathbf W$ 를 최대 특잇값 $\sigma_1(\mathbf W)$ 로 나누므로 훈련 과정에서 $\sigma_1$ 을 미분합니다.
-    1. $\mathbf S$ 를 단순 고윳값 $\lambda$ 와 단위 고유벡터 $\mathbf q$ 를 갖는 실대칭 행렬이라 하고, 대칭인 $\mathbf E$ 로 이를 $\mathbf S+t\mathbf E$ 로 섭동합시다. $(\mathbf S+t\mathbf E)\mathbf q=\lambda\mathbf q$ 와 $\mathbf q^\top\mathbf q=1$ 로 정의되는 $\lambda(t)$ 와 $\mathbf q(t)$ 가 $t=0$ 근방에서 미분 가능하다는 사실을 주어진 것으로 받아들이십시오($\lambda$ 가 단순 고윳값이므로 음함수 정리가 이를 보장합니다). $t=0$ 에서 두 식을 모두 미분하여 헬만–파인만 정리(Hellmann–Feynman theorem) $\lambda'(0)=\mathbf q^\top\mathbf E\,\mathbf q$ 를 보이고, 내적 $\operatorname{tr}(\mathbf A^\top\mathbf B)$ 에 대한 $\nabla_{\mathbf S}\lambda$ 를 제시하십시오.
+1. **스펙트럼 노름의 그레이디언트**. ● 스펙트럼 정규화 :cite:`Miyato.Kataoka.Koyama.ea.2018` 는 신경망의 각 가중치 행렬 $\mathbf W$ 를 최대 특잇값 $\sigma_1(\mathbf W)$ 로 나누므로 훈련 과정에서 $\sigma_1$ 을 미분합니다.
+    1. $\mathbf S$ 를 단순 고윳값 $\lambda$ 와 단위 고유벡터 $\mathbf q$ 를 갖는 실대칭 행렬이라 하고, 대칭인 $\mathbf E$ 로 이를 $\mathbf S+t\mathbf E$ 로 섭동합시다. $(\mathbf S+t\mathbf E)\mathbf q=\lambda\mathbf q$ 와 $\mathbf q^\top\mathbf q=1$ 로 정의되는 $\lambda(t)$ 와 $\mathbf q(t)$ 가 $t=0$ 근방에서 미분 가능하다는 사실을 주어진 것으로 받아들이십시오($\lambda$ 가 단순 고윳값이므로 음함수 정리가 이를 보장합니다). $t=0$ 에서 두 식을 모두 미분하여 헬만–파인만 정리 $\lambda'(0)=\mathbf q^\top\mathbf E\,\mathbf q$ 를 보이고, 내적 $\operatorname{tr}(\mathbf A^\top\mathbf B)$ 에 대한 $\nabla_{\mathbf S}\lambda$ 를 제시하십시오.
     1. $\sigma_1(\mathbf W)^2=\lambda_{\max}(\mathbf W^\top\mathbf W)$ 에 (a)를 적용하여 $\sigma_1>0$ 이 단순 특잇값일 때 상위 좌·우 특이 벡터 $\mathbf u_1$, $\mathbf v_1$ 에 대해 $\nabla_{\mathbf W}\sigma_1=\mathbf u_1\mathbf v_1^\top$ 임을 보이십시오. 왜 $\sigma_1>0$ 조건이 필요합니까? $\mathbf w=\mathbf 0$ 근방의 $\mathbf W=\mathbf w\in\mathbb R^{n\times1}$ 을 생각해 보십시오. NumPy에서 무작위 $5\times3$ 행렬에 대한 중심 차분으로 공식을 확인하십시오.
     1. 양과 음 두 부호의 작은 $t$ 에 대해 $\sigma_1(\mathbf I+t\operatorname{diag}(1,-1))$ 을 계산하십시오. $2\times2$ 단위 행렬에서 $\sigma_1$ 은 미분 가능합니까? 그곳에서 (a)의 어느 가정이 깨집니까?
 
-    *Alan Edelman과 Steven G. Johnson의 [Matrix Calculus for Machine Learning and Beyond, 문제 세트 2](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_pset2.pdf), MIT 18.S096, IAP 2023, 문제 3에서 각색.*
+    *Alan Edelman과 Steven G. Johnson의 [Matrix Calculus for Machine Learning and Beyond, 문제 세트 2](https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_pset2.pdf), MIT 18.S096, IAP 2023, 문제 3에서 발췌·수정.*
 
 <!--en:37006531-->
 [토론](https://d2l.discourse.group/t/36857)
 
 <!--en:e1f80a3e-->
-행렬 미적분학<br>**야코비 행렬 · 연쇄 법칙과 곱셈 순서 · 미분소 기법 · 층 역방향 규칙(VJP) · 소프트맥스와 교차 엔트로피**
+행렬 미적분학<br>**야코비 행렬 · 연쇄 법칙과 곱셈 순서 · 미분소 기법 · 층 역방향 규칙 · 소프트맥스와 교차 엔트로피**
 
 <!--en:d0f87d05-->
 ::: {.slide title="스칼라 노드에서 벡터 및 행렬 층으로"}
@@ -375,13 +375,13 @@ $\mathbf J_{\operatorname{softmax}}$ 가 임의의 야코비 행렬에서는 보
 [동기]{.kicker}
 
 <!--en:96efe379-->
-- **$\mathbf{x} = (1, 1)^\top$ 에서의 2-2-1 ReLU 신경망:** $g(\mathbf{x}) = \mathbf{w}_2^\top\boldsymbol{\varphi}(\mathbf{W}_1\mathbf{x} + \mathbf{b})$ 는 $\mathbf{a} = (3, -2)^\top$, $\mathbf{h} = (3, 0)^\top$, $g = 6$ 을 낸다.
+- **$\mathbf{x} = (1, 1)^\top$ 에서의 2-2-1 ReLU 신경망**: $g(\mathbf{x}) = \mathbf{w}_2^\top\boldsymbol{\varphi}(\mathbf{W}_1\mathbf{x} + \mathbf{b})$ 는 $\mathbf{a} = (3, -2)^\top$, $\mathbf{h} = (3, 0)^\top$, $g = 6$ 을 낸다.
 
 <!--en:64181478-->
-- **세 가지 서로 다른 도함수 형상:** 입력 야코비 행렬 $\partial g/\partial\mathbf{x} \in \mathbb{R}^{1 \times 2}$, 가중치 그레이디언트 $\nabla_{\mathbf{W}_1}g \in \mathbb{R}^{2 \times 2}$, 은닉층 야코비 행렬 $\partial\mathbf{h}/\partial\mathbf{x} \in \mathbb{R}^{2 \times 2}$.
+- **세 가지 서로 다른 도함수 형상**: 입력 야코비 행렬 $\partial g/\partial\mathbf{x} \in \mathbb{R}^{1 \times 2}$, 가중치 그레이디언트 $\nabla_{\mathbf{W}_1}g \in \mathbb{R}^{2 \times 2}$, 은닉층 야코비 행렬 $\partial\mathbf{h}/\partial\mathbf{x} \in \mathbb{R}^{2 \times 2}$.
 
 <!--en:48cd7aad-->
-- **전치 버그 위험:** 정사각 가중치 행렬에서 전치를 빠뜨려도 형상 오류가 나지 않으며, 미분소 기법이 이를 예방한다.
+- **전치 버그 위험**: 정사각 가중치 행렬에서 전치를 빠뜨려도 형상 오류가 나지 않으며, 미분소 기법이 이를 예방한다.
 
 <!--en:13c16d9b-->
 ::: {.slide title="야코비 행렬: 벡터 함수를 위한 최적 선형 변환"}
@@ -390,13 +390,13 @@ $\mathbf J_{\operatorname{softmax}}$ 가 임의의 야코비 행렬에서는 보
 [정의와 원소]{.kicker}
 
 <!--en:ad547e4e-->
-- **일차 벡터 선형화:** $\mathbf{f}(\mathbf{x} + \boldsymbol{\delta}) = \mathbf{f}(\mathbf{x}) + \mathbf{J}_{\mathbf{f}}(\mathbf{x})\boldsymbol{\delta} + o(\|\boldsymbol{\delta}\|)$ 이며 $[\mathbf{J}_{\mathbf{f}}(\mathbf{x})]_{ij} = \frac{\partial f_i}{\partial x_j}(\mathbf{x}) \in \mathbb{R}^{m \times n}$ 이다.
+- **일차 벡터 선형화**: $\mathbf{f}(\mathbf{x} + \boldsymbol{\delta}) = \mathbf{f}(\mathbf{x}) + \mathbf{J}_{\mathbf{f}}(\mathbf{x})\boldsymbol{\delta} + o(\|\boldsymbol{\delta}\|)$ 이며 $[\mathbf{J}_{\mathbf{f}}(\mathbf{x})]_{ij} = \frac{\partial f_i}{\partial x_j}(\mathbf{x}) \in \mathbb{R}^{m \times n}$ 이다.
 
 <!--en:132eb3c0-->
-- **행 관점과 열 관점:** $i$ 번째 행은 $\nabla f_i(\mathbf{x})^\top$ 이고, $j$ 번째 열은 $\partial\mathbf{f}/\partial x_j$ 이다.
+- **행 관점과 열 관점**: $i$ 번째 행은 $\nabla f_i(\mathbf{x})^\top$ 이고, $j$ 번째 열은 $\partial\mathbf{f}/\partial x_j$ 이다.
 
 <!--en:d8265172-->
-- **$(0.5, 0.5)^\top$ 에서의 휘어진 사상 $(x+\sin y, y+x^2/2)^\top$:** $\mathbf{J}_{\mathbf{f}} = \left(\begin{smallmatrix}1 & \cos 0.5 \\ 0.5 & 1\end{smallmatrix}\right)$.
+- **$(0.5, 0.5)^\top$ 에서의 휘어진 사상 $(x+\sin y, y+x^2/2)^\top$**: $\mathbf{J}_{\mathbf{f}} = \left(\begin{smallmatrix}1 & \cos 0.5 \\ 0.5 & 1\end{smallmatrix}\right)$.
 
 <!--en:4642dbb5-->
 ::: {.slide title="야코비 행렬의 기하학: 원은 타원으로 사상된다"}
@@ -405,25 +405,25 @@ $\mathbf J_{\operatorname{softmax}}$ 가 임의의 야코비 행렬에서는 보
 [특잇값 왜곡]{.kicker}
 
 <!--en:1b9d1321-->
-- **국소 아핀 왜곡:** $\mathbf{x}_0 = (0.5, 0.5)^\top$ 근방에서 $\mathbf{f}(\mathbf{x}_0 + \boldsymbol{\delta})$ 는 선형 변환 $\mathbf{f}(\mathbf{x}_0) + \mathbf{J}(\mathbf{x}_0)\boldsymbol{\delta}$ 처럼 작용한다.
+- **국소 아핀 왜곡**: $\mathbf{x}_0 = (0.5, 0.5)^\top$ 근방에서 $\mathbf{f}(\mathbf{x}_0 + \boldsymbol{\delta})$ 는 선형 변환 $\mathbf{f}(\mathbf{x}_0) + \mathbf{J}(\mathbf{x}_0)\boldsymbol{\delta}$ 처럼 작용한다.
 
 <!--en:d5894f06-->
-- **반축을 결정하는 특잇값:** 임의의 행렬은 반지름 $r$ 인 원을 반축이 $r\sigma_1$, $r\sigma_2$ 인 타원으로 보내며, 여기서 $\sigma_1 \approx 1.706$, $\sigma_2 \approx 0.329$ 는 $\mathbf{J}(\mathbf{x}_0)$ 의 특잇값이다.
+- **반축을 결정하는 특잇값**: 임의의 행렬은 반지름 $r$ 인 원을 반축이 $r\sigma_1$, $r\sigma_2$ 인 타원으로 보내며, 여기서 $\sigma_1 \approx 1.706$, $\sigma_2 \approx 0.329$ 는 $\mathbf{J}(\mathbf{x}_0)$ 의 특잇값이다.
 
 <!--en:fb9bbdf0-->
-- **오차의 이차 수렴:** 반지름 $r = 0.35$ 에서 실제 상(파란색)은 야코비 타원(주황 점선)에서 최대 $0.061$ 벗어나며, 반지름을 $r = 0.175$ 로 반감하면 오차가 $0.015$ 로 4분의 1이 된다.
+- **오차의 이차 수렴**: 반지름 $r = 0.35$ 에서 실제 상(파란색)은 야코비 행렬 타원(주황 점선)에서 최대 $0.061$ 벗어나며, 반지름을 $r = 0.175$ 로 반감하면 오차가 $0.015$ 로 4분의 1이 된다.
 
 <!--en:03a44dab-->
 ::: {.slide title="야코비 행렬의 이차 나머지항 감쇠 검증"}
 
 <!--en:7484a6ca-->
-[실증 점검]{.kicker}
+[실험적 점검]{.kicker}
 
 <!--en:3f8fcdd9-->
 스텝 $\boldsymbol{\delta}$ 를 한 번에 10배씩 줄이면 상대 선형 근사 오차 $\|\mathbf{f}(\mathbf{x}_0 + \boldsymbol{\delta}) - \mathbf{f}(\mathbf{x}_0) - \mathbf{J}(\mathbf{x}_0)\boldsymbol{\delta}\| / \|\boldsymbol{\delta}\|$ 가 $\|\boldsymbol{\delta}\|$ 에 비례해 선형으로 사라짐이 확인된다.
 
 <!--en:5c404f30-->
-**야코비 행렬 존재 충분조건:** §{sec_mdl-multivariable_calculus}에서와 마찬가지로 편도함수 존재만으로는 부족하다($\mathbf{0}$ 에서의 $2xy/(x^2+y^2)$ 은 야코비 행렬이 없음). $\mathbf{x}$ 근방에서 모든 편도함수 $\partial f_i / \partial x_j$ 가 **연속**이면 $\mathbf{f}$ 는 $\mathbf{x}$ 에서 미분 가능하며 매끄러운($C^2$) 사상은 $O(\|\boldsymbol{\delta}\|^2)$ 오차를 갖는다.
+**야코비 행렬 존재 충분조건**: §{sec_mdl-multivariable_calculus}에서와 마찬가지로 편도함수 존재만으로는 부족하다($\mathbf{0}$ 에서의 $2xy/(x^2+y^2)$ 은 야코비 행렬이 없음). $\mathbf{x}$ 근방에서 모든 편도함수 $\partial f_i / \partial x_j$ 가 **연속**이면 $\mathbf{f}$ 는 $\mathbf{x}$ 에서 미분 가능하며 매끄러운($C^2$) 사상은 $O(\|\boldsymbol{\delta}\|^2)$ 오차를 갖는다.
 
 <!--en:7ef510b6-->
 ::: {.slide title="분자 중심 배열 대 분모 중심 배열과 형상 규칙"}
@@ -432,13 +432,13 @@ $\mathbf J_{\operatorname{softmax}}$ 가 임의의 야코비 행렬에서는 보
 [형상 관례]{.kicker}
 
 <!--en:3ec2624f-->
-- **야코비 행렬 $\mathbf{J}_{\mathbf{f}} \in \mathbb{R}^{m \times n}$ (분자 중심 배열):** 전치 없이 $\mathbf{J}_{\mathbf{g}}\mathbf{J}_{\mathbf{f}}$ 로 직접 합성된다.
+- **야코비 행렬 $\mathbf{J}_{\mathbf{f}} \in \mathbb{R}^{m \times n}$ (분자 중심 배열)**: 전치 없이 $\mathbf{J}_{\mathbf{g}}\mathbf{J}_{\mathbf{f}}$ 로 직접 합성된다.
 
 <!--en:c94acb1a-->
-- **그레이디언트 $\nabla_{\mathbf{X}} f$ (황금 형상 불변량):** $df = \langle \nabla_{\mathbf{X}} f, d\mathbf{X}\rangle$ 을 통해 언제나 $\mathbf{X}$ 의 정확한 형상(열벡터 $\mathbb{R}^{n \times 1}$ 또는 행렬 $\mathbb{R}^{p \times q}$)과 일치한다.
+- **그레이디언트 $\nabla_{\mathbf{X}} f$ (황금 형상 불변량)**: $df = \langle \nabla_{\mathbf{X}} f, d\mathbf{X}\rangle$ 을 통해 언제나 $\mathbf{X}$ 의 정확한 형상(열벡터 $\mathbb{R}^{n \times 1}$ 또는 행렬 $\mathbb{R}^{p \times q}$)과 일치한다.
 
 <!--en:0f5e69ed-->
-- **헤세 행렬 $\mathbf{H}_f = \mathbf{J}_{\nabla f} \in \mathbb{R}^{n \times n}$:** 그레이디언트 사상의 야코비 행렬.
+- **헤세 행렬 $\mathbf{H}_f = \mathbf{J}_{\nabla f} \in \mathbb{R}^{n \times n}$**: 그레이디언트 사상의 야코비 행렬.
 
 <!--en:9297b85f-->
 ::: {.slide title="야코비 행렬의 연쇄 법칙: 행렬 곱셈"}
@@ -447,13 +447,13 @@ $\mathbf J_{\operatorname{softmax}}$ 가 임의의 야코비 행렬에서는 보
 [사상의 합성]{.kicker}
 
 <!--en:992e4c41-->
-- **행렬 연쇄 법칙:** $\mathbf{f} : \mathbb{R}^n \to \mathbb{R}^p$ 와 $\mathbf{g} : \mathbb{R}^p \to \mathbb{R}^m$ 이 미분 가능하면 $\mathbf{J}_{\mathbf{g} \circ \mathbf{f}}(\mathbf{x}) = \mathbf{J}_{\mathbf{g}}(\mathbf{f}(\mathbf{x}))\,\mathbf{J}_{\mathbf{f}}(\mathbf{x})$ 이다.
+- **행렬 연쇄 법칙**: $\mathbf{f} : \mathbb{R}^n \to \mathbb{R}^p$ 와 $\mathbf{g} : \mathbb{R}^p \to \mathbb{R}^m$ 이 미분 가능하면 $\mathbf{J}_{\mathbf{g} \circ \mathbf{f}}(\mathbf{x}) = \mathbf{J}_{\mathbf{g}}(\mathbf{f}(\mathbf{x}))\,\mathbf{J}_{\mathbf{f}}(\mathbf{x})$ 이다.
 
 <!--en:7f494752-->
-- **세 줄 증명:** $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\delta} + o(\|\boldsymbol{\delta}\|) \implies \mathbf{g}(\mathbf{y}+\boldsymbol{\eta}) = \mathbf{g}(\mathbf{y}) + \mathbf{B}\mathbf{A}\boldsymbol{\delta} + o(\|\boldsymbol{\delta}\|)$.
+- **세 줄 증명**: $\boldsymbol{\eta} = \mathbf{A}\boldsymbol{\delta} + o(\|\boldsymbol{\delta}\|) \implies \mathbf{g}(\mathbf{y}+\boldsymbol{\eta}) = \mathbf{g}(\mathbf{y}) + \mathbf{B}\mathbf{A}\boldsymbol{\delta} + o(\|\boldsymbol{\delta}\|)$.
 
 <!--en:b168b3d1-->
-- **경로 합 연결:** $[\mathbf{B}\mathbf{A}]_{ik} = \sum_{j=1}^p \frac{\partial g_i}{\partial y_j}\frac{\partial f_j}{\partial x_k}$.
+- **경로 합 연결**: $[\mathbf{B}\mathbf{A}]_{ik} = \sum_{j=1}^p \frac{\partial g_i}{\partial y_j}\frac{\partial f_j}{\partial x_k}$.
 
 <!--en:12f6e8d1-->
 ::: {.slide title="다층 퍼셉트론의 야코비 행렬"}
@@ -462,13 +462,13 @@ $\mathbf J_{\operatorname{softmax}}$ 가 임의의 야코비 행렬에서는 보
 [층별 인자]{.kicker}
 
 <!--en:f631a960-->
-- **2-2-1 $\mathrm{ReLU}$ 신경망의 세 합성 층:**
+- **2-2-1 $\mathrm{ReLU}$ 신경망의 세 합성 층**:
   1. 아핀 층 $\mathbf{a} = \mathbf{W}_1\mathbf{x} + \mathbf{b}$ 의 야코비 행렬은 $\mathbf{J}_1 = \mathbf{W}_1$ 이다.
   2. 원소별 $\mathrm{ReLU}$ $\mathbf{h} = \boldsymbol{\varphi}(\mathbf{a})$ 는 좌표들을 서로 분리하므로 야코비 행렬이 대각 행렬이다: 지시 마스크 $m_i = \mathbf{1}(a_i > 0)$ 에 대해 $\mathbf{J}_2 = \operatorname{diag}(\mathbf{m})$.
   3. 출력 층 $g = \mathbf{w}_2^\top \mathbf{h}$ 는 $1 \times 2$ 행 야코비 행렬 $\mathbf{J}_3 = \mathbf{w}_2^\top$ 을 가진다.
 
 <!--en:25c61bfd-->
-- **$\mathbf{x} = (1, 1)^\top$ ($\mathbf{a} = (3, -2)^\top$, $\mathbf{m} = (1, 0)^\top$)에서:** 세 행렬의 곱은 $(2, 4)$ 를 준다.
+- **$\mathbf{x} = (1, 1)^\top$ ($\mathbf{a} = (3, -2)^\top$, $\mathbf{m} = (1, 0)^\top$)에서**: 세 행렬의 곱은 $(2, 4)$ 를 준다.
   $$\mathbf{J}_g(\mathbf{x}) = \mathbf{w}_2^\top \operatorname{diag}(\mathbf{m})\,\mathbf{W}_1$$
 
 <!--en:0fbfc3f8-->
@@ -487,13 +487,13 @@ $K$ 층 신경망 $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf{f}_1$ �
 [스펙트럼 스케일링]{.kicker}
 
 <!--en:f992edef-->
-- **깊이에 따른 지수적 스케일링 ($\mathbf{J} = \mathbf{J}_K \cdots \mathbf{J}_1$):** 반복 행렬 $\mathbf{W} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ 에 대해 $\mathbf{W}^K = \mathbf{V}\boldsymbol{\Lambda}^K\mathbf{V}^{-1}$ 은 $|\lambda_{\max}|^K$ 처럼 스케일링된다.
+- **깊이에 따른 지수적 스케일링 ($\mathbf{J} = \mathbf{J}_K \cdots \mathbf{J}_1$)**: 반복 행렬 $\mathbf{W} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ 에 대해 $\mathbf{W}^K = \mathbf{V}\boldsymbol{\Lambda}^K\mathbf{V}^{-1}$ 은 $|\lambda_{\max}|^K$ 처럼 스케일링된다.
 
 <!--en:439bb8d8-->
-- **깊이 $K = 50$ 에서:** $|\lambda_{\max}| = 0.9 \implies 0.9^{50} \approx 0.005$(소실); $|\lambda_{\max}| = 1.1 \implies 1.1^{50} \approx 117$(폭주).
+- **깊이 $K = 50$ 에서**: $|\lambda_{\max}| = 0.9 \implies 0.9^{50} \approx 0.005$(소실); $|\lambda_{\max}| = 1.1 \implies 1.1^{50} \approx 117$(폭주).
 
 <!--en:89772c56-->
-- **입력 대 가중치 그레이디언트:** $\mathbf{J}_K \cdots \mathbf{J}_1$ 은 $\partial g/\partial\mathbf{x}$ 를 주며, 훈련에는 $\nabla_{\mathbf{W}_k}\ell$ 이 필요하다.
+- **입력 대 가중치 그레이디언트**: $\mathbf{J}_K \cdots \mathbf{J}_1$ 은 $\partial g/\partial\mathbf{x}$ 를 주며, 훈련에는 $\nabla_{\mathbf{W}_k}\ell$ 이 필요하다.
 
 <!--en:72f7e9ca-->
 ::: {.slide title="결합법칙과 670배의 비용 격차"}
@@ -502,13 +502,13 @@ $K$ 층 신경망 $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf{f}_1$ �
 [곱셈 순서]{.kicker}
 
 <!--en:db9d17e9-->
-- **같은 곱, 다른 괄호 묶기:** 스칼라 손실 $\ell$ 을 미분하기 위해 $1 \times h$ 행벡터 $\mathbf{u}^\top = \partial\ell/\partial\mathbf{h}_3$ 을 $\mathbf{J}_3\mathbf{J}_2\mathbf{J}_1$($h = n = 1000$)에 곱한다.
+- **같은 곱, 다른 괄호 묶기**: 스칼라 손실 $\ell$ 을 미분하기 위해 $1 \times h$ 행벡터 $\mathbf{u}^\top = \partial\ell/\partial\mathbf{h}_3$ 을 $\mathbf{J}_3\mathbf{J}_2\mathbf{J}_1$($h = n = 1000$)에 곱한다.
 
 <!--en:d649d55e-->
-- **왼쪽에서 오른쪽으로 (역방향 모드 / VJP):** $(((\mathbf{u}^\top \mathbf{J}_3)\mathbf{J}_2)\mathbf{J}_1)$ 은 모든 중간 결과를 $1 \times h$ 행벡터로 유지해 행렬-벡터 곱 세 번, 총 $h^2 + h^2 + hn = 3 \times 10^6$ 회 곱셈만 수행한다.
+- **왼쪽에서 오른쪽으로 (역방향 모드 / VJP)**: $(((\mathbf{u}^\top \mathbf{J}_3)\mathbf{J}_2)\mathbf{J}_1)$ 은 모든 중간 결과를 $1 \times h$ 행벡터로 유지해 행렬-벡터 곱 세 번, 총 $h^2 + h^2 + hn = 3 \times 10^6$ 회 곱셈만 수행한다.
 
 <!--en:a6cb1ef8-->
-- **오른쪽에서 왼쪽으로 (행렬-행렬 함정):** $\mathbf{J}_2\mathbf{J}_1$ 과 $\mathbf{J}_3(\mathbf{J}_2\mathbf{J}_1)$ 을 먼저 만들면 $2h^2n + hn = 2.001 \times 10^9$ 회 곱셈이 들어 **$667\times$ ($2h/3$) 느려진다**.
+- **오른쪽에서 왼쪽으로 (행렬-행렬 함정)**: $\mathbf{J}_2\mathbf{J}_1$ 과 $\mathbf{J}_3(\mathbf{J}_2\mathbf{J}_1)$ 을 먼저 만들면 $2h^2n + hn = 2.001 \times 10^9$ 회 곱셈이 들어 **$667\times$ ($2h/3$) 느려진다**.
 
 <!--en:764cda10-->
 ::: {.slide title="미분소 기법: 공식 표를 대체하는 단 하나의 규칙"}
@@ -517,10 +517,10 @@ $K$ 층 신경망 $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf{f}_1$ �
 [일차 미분소]{.kicker}
 
 <!--en:324d75e8-->
-- **1단계: $df$ 전개:** 선형성, 행렬 곱 법칙 $d(\mathbf{A}\mathbf{B}) = (d\mathbf{A})\mathbf{B} + \mathbf{A}(d\mathbf{B})$, 전치 $d(\mathbf{A}^\top) = (d\mathbf{A})^\top$, 원소별 미분 $d\varphi(\mathbf{X}) = \varphi'(\mathbf{X})\odot d\mathbf{X}$ 를 적용한다.
+- **1단계: $df$ 전개**: 선형성, 행렬 곱 법칙 $d(\mathbf{A}\mathbf{B}) = (d\mathbf{A})\mathbf{B} + \mathbf{A}(d\mathbf{B})$, 전치 $d(\mathbf{A}^\top) = (d\mathbf{A})^\top$, 원소별 미분 $d\varphi(\mathbf{X}) = \varphi'(\mathbf{X})\odot d\mathbf{X}$ 를 적용한다.
 
 <!--en:4a59db87-->
-- **2단계: 정준 내적 맞추기:** $df = \langle \mathbf{M}, d\mathbf{X}\rangle = \operatorname{tr}(\mathbf{M}^\top d\mathbf{X})$ 꼴로 정리한 뒤 $\nabla_{\mathbf{X}} f = \mathbf{M}$ 을 바로 읽어 낸다.
+- **2단계: 정준 내적 맞추기**: $df = \langle \mathbf{M}, d\mathbf{X}\rangle = \operatorname{tr}(\mathbf{M}^\top d\mathbf{X})$ 꼴로 정리한 뒤 $\nabla_{\mathbf{X}} f = \mathbf{M}$ 을 바로 읽어 낸다.
 
 <!--en:47121926-->
 ::: {.slide title="dX를 분리해 내는 대각합 이동 규칙"}
@@ -529,7 +529,7 @@ $K$ 층 신경망 $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf{f}_1$ �
 [수반 대수]{.kicker}
 
 <!--en:4aef26e1-->
-- **순환 대각합 항등식 ($\operatorname{tr}(\mathbf{U}\mathbf{V}) = \operatorname{tr}(\mathbf{V}\mathbf{U})$):**
+- **순환 대각합 항등식 ($\operatorname{tr}(\mathbf{U}\mathbf{V}) = \operatorname{tr}(\mathbf{V}\mathbf{U})$)**:
   - 왼쪽 인자 이동: $\langle \mathbf{A}, \mathbf{B}\mathbf{C}\rangle = \langle \mathbf{B}^\top\mathbf{A}, \mathbf{C}\rangle$.
   - 오른쪽 인자 이동: $\langle \mathbf{A}, \mathbf{B}\mathbf{C}\rangle = \langle \mathbf{A}\mathbf{C}^\top, \mathbf{B}\rangle$.
   - 아다마르 마스크 이동: $\langle \mathbf{A}, \mathbf{B} \odot \mathbf{C}\rangle = \langle \mathbf{A} \odot \mathbf{B}, \mathbf{C}\rangle$.
@@ -541,13 +541,13 @@ $K$ 층 신경망 $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf{f}_1$ �
 [유도 예제]{.kicker}
 
 <!--en:8808a9f1-->
-- **1. 선형 형식 $\mathbf{a}^\top\mathbf{x}$:** $df = \langle \mathbf{a}, d\mathbf{x}\rangle \implies \nabla_{\mathbf{x}}(\mathbf{a}^\top\mathbf{x}) = \mathbf{a}$.
+- **1. 선형 형식 $\mathbf{a}^\top\mathbf{x}$**: $df = \langle \mathbf{a}, d\mathbf{x}\rangle \implies \nabla_{\mathbf{x}}(\mathbf{a}^\top\mathbf{x}) = \mathbf{a}$.
 
 <!--en:a20088bb-->
-- **2. 이차 형식 $\mathbf{x}^\top\mathbf{A}\mathbf{x}$:** $df = \langle (\mathbf{A} + \mathbf{A}^\top)\mathbf{x}, d\mathbf{x}\rangle \implies \nabla_{\mathbf{x}}(\mathbf{x}^\top\mathbf{A}\mathbf{x}) = (\mathbf{A} + \mathbf{A}^\top)\mathbf{x}$ ($\mathbf{A} = \mathbf{A}^\top$ 일 때만 $= 2\mathbf{A}\mathbf{x}$).
+- **2. 이차 형식 $\mathbf{x}^\top\mathbf{A}\mathbf{x}$**: $df = \langle (\mathbf{A} + \mathbf{A}^\top)\mathbf{x}, d\mathbf{x}\rangle \implies \nabla_{\mathbf{x}}(\mathbf{x}^\top\mathbf{A}\mathbf{x}) = (\mathbf{A} + \mathbf{A}^\top)\mathbf{x}$ ($\mathbf{A} = \mathbf{A}^\top$ 일 때만 $= 2\mathbf{A}\mathbf{x}$).
 
 <!--en:7c4f3b2d-->
-- **3. 최소제곱법 $\|\mathbf{W}\mathbf{x} - \mathbf{y}\|_2^2$:** $d\ell = \langle 2\mathbf{r}\mathbf{x}^\top, d\mathbf{W}\rangle \implies \nabla_{\mathbf{W}}\ell = 2(\mathbf{W}\mathbf{x} - \mathbf{y})\mathbf{x}^\top$.
+- **3. 최소제곱법 $\|\mathbf{W}\mathbf{x} - \mathbf{y}\|_2^2$**: $d\ell = \langle 2\mathbf{r}\mathbf{x}^\top, d\mathbf{W}\rangle \implies \nabla_{\mathbf{W}}\ell = 2(\mathbf{W}\mathbf{x} - \mathbf{y})\mathbf{x}^\top$.
 
 <!--en:15c5760f-->
 ::: {.slide title="검산법: 형상 점검, 1×1 스칼라 점검, 비대칭 수치 시험"}
@@ -556,28 +556,28 @@ $K$ 층 신경망 $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf{f}_1$ �
 [행렬 그레이디언트 디버깅]{.kicker}
 
 <!--en:58ec089c-->
-- **1. 형상 점검:** 직사각 행렬($p \neq q$)에서 누락된 전치를 잡아내지만 정사각 행렬($p = q$)은 놓친다.
+- **1. 형상 점검**: 직사각 행렬($p \neq q$)에서 누락된 전치를 잡아내지만 정사각 행렬($p = q$)은 놓친다.
 
 <!--en:4d887d7a-->
-- **2. $1 \times 1$ 스칼라 점검:** 누락된 계수 $2$ 나 부호 오류를 잡아내지만 모든 전치 오류를 놓친다.
+- **2. $1 \times 1$ 스칼라 점검**: 누락된 계수 $2$ 나 부호 오류를 잡아내지만 모든 전치 오류를 놓친다.
 
 <!--en:c7c6cd46-->
-- **3. 비대칭 수치 시험:** 무작위 비대칭 정사각 행렬 위에서 자동 미분과 비교하면 *모든* 버그를 잡아낸다.
+- **3. 비대칭 수치 시험**: 무작위 비대칭 정사각 행렬 위에서 자동 미분과 비교하면 *모든* 버그를 잡아낸다.
 
 <!--en:4c25d777-->
-::: {.slide title="층의 일반 역방향 규칙 (VJP)"}
+::: {.slide title="층의 일반 역방향 규칙(VJP)"}
 
 <!--en:03a307b1-->
 [층 수반값]{.kicker}
 
 <!--en:9e452ada-->
-- **$10^{12}$ 개 원소 텐서 야코비 행렬 불필요:** 층 $\mathbf{Y} = \mathbf{F}(\mathbf{X})$ 는 상류 수반값 $\bar{\mathbf{Y}} = \nabla_{\mathbf{Y}}\ell$ 을 $\bar{\mathbf{X}} = \nabla_{\mathbf{X}}\ell$ 로 직접 보낸다.
+- **$10^{12}$ 개 원소 텐서 야코비 행렬 불필요**: 층 $\mathbf{Y} = \mathbf{F}(\mathbf{X})$ 는 상류 수반값 $\bar{\mathbf{Y}} = \nabla_{\mathbf{Y}}\ell$ 을 $\bar{\mathbf{X}} = \nabla_{\mathbf{X}}\ell$ 로 직접 보낸다.
 
 <!--en:7e16b360-->
-- **수반 쌍대 항등식:** $\bar{\mathbf{X}}$ 는 모든 $d\mathbf{X}$ 에 대해 $\langle \bar{\mathbf{X}}, d\mathbf{X}\rangle = \langle \bar{\mathbf{Y}}, d\mathbf{Y}\rangle$ 을 만족하는 유일한 행렬이다.
+- **수반 쌍대 항등식**: $\bar{\mathbf{X}}$ 는 모든 $d\mathbf{X}$ 에 대해 $\langle \bar{\mathbf{X}}, d\mathbf{X}\rangle = \langle \bar{\mathbf{Y}}, d\mathbf{Y}\rangle$ 을 만족하는 유일한 행렬이다.
 
 <!--en:a3d8b867-->
-- **벡터 VJP:** $d\mathbf{y} = \mathbf{J}\,d\mathbf{x}$ 일 때 $\bar{\mathbf{x}} = \mathbf{J}^\top\bar{\mathbf{y}}$ 이다.
+- **벡터 VJP**: $d\mathbf{y} = \mathbf{J}\,d\mathbf{x}$ 일 때 $\bar{\mathbf{x}} = \mathbf{J}^\top\bar{\mathbf{y}}$ 이다.
 
 <!--en:61c352a7-->
 ::: {.slide title="배치 행렬 곱셈의 역방향 규칙"}
@@ -586,22 +586,22 @@ $K$ 층 신경망 $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf{f}_1$ �
 [핵심 MLP 기본 연산]{.kicker}
 
 <!--en:4748213d-->
-- **배치 행렬 곱 ($\mathbf{Y} = \mathbf{X}\mathbf{W}$):** $\langle \bar{\mathbf{Y}}, (d\mathbf{X})\mathbf{W} + \mathbf{X}(d\mathbf{W})\rangle$ 로부터 즉시 $\bar{\mathbf{X}} = \bar{\mathbf{Y}}\mathbf{W}^\top$ 과 $\bar{\mathbf{W}} = \mathbf{X}^\top\bar{\mathbf{Y}}$ 를 얻는다.
+- **배치 행렬 곱 ($\mathbf{Y} = \mathbf{X}\mathbf{W}$)**: $\langle \bar{\mathbf{Y}}, (d\mathbf{X})\mathbf{W} + \mathbf{X}(d\mathbf{W})\rangle$ 로부터 즉시 $\bar{\mathbf{X}} = \bar{\mathbf{Y}}\mathbf{W}^\top$ 과 $\bar{\mathbf{W}} = \mathbf{X}^\top\bar{\mathbf{Y}}$ 를 얻는다.
 
 <!--en:0cd524c4-->
-- **원소별 활성화 및 편향 규칙:** $\mathbf{Y} = \boldsymbol{\varphi}(\mathbf{X}) \implies \bar{\mathbf{X}} = \varphi'(\mathbf{X}) \odot \bar{\mathbf{Y}}$; $\mathbf{Z} = \mathbf{Y} + \mathbf{1}\mathbf{b}^\top \implies \bar{\mathbf{b}} = \bar{\mathbf{Z}}^\top\mathbf{1}$.
+- **원소별 활성화 및 편향 규칙**: $\mathbf{Y} = \boldsymbol{\varphi}(\mathbf{X}) \implies \bar{\mathbf{X}} = \varphi'(\mathbf{X}) \odot \bar{\mathbf{Y}}$; $\mathbf{Z} = \mathbf{Y} + \mathbf{1}\mathbf{b}^\top \implies \bar{\mathbf{b}} = \bar{\mathbf{Z}}^\top\mathbf{1}$.
 
 <!--en:4ed495b8-->
 ::: {.slide title="코드로 정사각 행렬 전치 버그 잡아내기"}
 
 <!--en:1b718c47-->
-[수치적 검증]{.kicker}
+[수치 검증]{.kicker}
 
 <!--en:53ac6452-->
 무작위 **정사각 비대칭** $3 \times 3$ 행렬 위에서 같은 형상의 그럴듯한 전치 오류들과 나란히 스칼라 프로브 $s = \langle \bar{\mathbf{Y}}, \mathbf{X}\mathbf{W}\rangle$ 을 미분해 행렬 곱 역방향 규칙을 직접 시험할 수 있다.
 
 <!--en:16ad2ee2-->
-유도한 모든 규칙은 `True`를 출력하는 반면, 그럴듯한 오답 추측(`2 A x`, `Ybar W`, `(X^T Ybar)^T`)은 전부 `False`를 출력한다. 사용자 정의 역방향 규칙은 항상 비대칭 행렬로 시험하라.
+유도한 모든 규칙은 `True`를 출력하는 반면, 그럴듯한 오답 추측(`2 A x`, `Ybar W`, `(X^T Ybar)^T`)은 전부 `False`를 출력한다. 사용자 정의 역방향 규칙은 항상 비대칭 행렬로 시험해야 한다.
 
 <!--en:9df08b40-->
 ::: {.slide title="2-2-1 신경망의 모든 가중치 그레이디언트 손 계산 추적"}
@@ -613,13 +613,13 @@ $K$ 층 신경망 $\mathbf{f} = \mathbf{f}_K \circ \cdots \circ \mathbf{f}_1$ �
 $\mathbf{x} = (1, 1)^\top$($\mathbf{a} = (3, -2)^\top$, 마스크 $\mathbf{m} = (1, 0)^\top$, $\mathbf{h} = (3, 0)^\top$)에서 $\bar{g} = 1$ 로부터 세 국소 VJP 규칙을 역방향 적용하면 2-2-1 신경망의 모든 매개변수 그레이디언트가 얻어진다.
 
 <!--en:e6d335c1-->
-1. **출력 층 $g = \mathbf{w}_2^\top\mathbf{h}$:** $\bar{\mathbf{h}} = \bar{g}\mathbf{w}_2 = (2, -1)^\top$ 및 $\bar{\mathbf{w}}_2 = \bar{g}\mathbf{h} = (3, 0)^\top$.
+1. **출력 층 $g = \mathbf{w}_2^\top\mathbf{h}$**: $\bar{\mathbf{h}} = \bar{g}\mathbf{w}_2 = (2, -1)^\top$ 및 $\bar{\mathbf{w}}_2 = \bar{g}\mathbf{h} = (3, 0)^\top$.
 
 <!--en:aee07695-->
-2. **$\mathrm{ReLU}$ 와 편향 $\mathbf{h} = \boldsymbol{\varphi}(\mathbf{a})$, $\mathbf{a} = \mathbf{W}_1\mathbf{x} + \mathbf{b}$:** $\bar{\mathbf{a}} = \mathbf{m} \odot \bar{\mathbf{h}} = (2, 0)^\top$ 및 $\bar{\mathbf{b}} = \bar{\mathbf{a}} = (2, 0)^\top$.
+2. **$\mathrm{ReLU}$ 와 편향 $\mathbf{h} = \boldsymbol{\varphi}(\mathbf{a})$, $\mathbf{a} = \mathbf{W}_1\mathbf{x} + \mathbf{b}$**: $\bar{\mathbf{a}} = \mathbf{m} \odot \bar{\mathbf{h}} = (2, 0)^\top$ 및 $\bar{\mathbf{b}} = \bar{\mathbf{a}} = (2, 0)^\top$.
 
 <!--en:4bc45c8f-->
-3. **첫 번째 선형 층:** $\bar{\mathbf{W}}_1 = \bar{\mathbf{a}}\mathbf{x}^\top$ $= \begin{pmatrix} 2 & 2 \\ 0 & 0 \end{pmatrix}$ 및 $\bar{\mathbf{x}} = \mathbf{W}_1^\top\bar{\mathbf{a}} = (2, 4)^\top$.
+3. **첫 번째 선형 층**: $\bar{\mathbf{W}}_1 = \bar{\mathbf{a}}\mathbf{x}^\top$ $= \begin{pmatrix} 2 & 2 \\ 0 & 0 \end{pmatrix}$ 및 $\bar{\mathbf{x}} = \mathbf{W}_1^\top\bar{\mathbf{a}} = (2, 4)^\top$.
 
 <!--en:dfa56fb2-->
 ::: {.slide title="소프트맥스 야코비 행렬과 Log-Sum-Exp 볼록성"}
@@ -628,10 +628,10 @@ $\mathbf{x} = (1, 1)^\top$($\mathbf{a} = (3, -2)^\top$, 마스크 $\mathbf{m} = 
 [분류기 도함수]{.kicker}
 
 <!--en:235473c4-->
-- **소프트맥스 야코비 행렬:** $p_i = e^{z_i}/\sum_k e^{z_k}$ 를 미분하면 이동 불변성에 의한 영공간 벡터 $\mathbf{1}$ 을 갖는 $\mathbf{J}_{\operatorname{softmax}}(\mathbf{z}) = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$ 을 얻는다.
+- **소프트맥스 야코비 행렬**: $p_i = e^{z_i}/\sum_k e^{z_k}$ 를 미분하면 이동 불변성에 의한 영공간 벡터 $\mathbf{1}$ 을 갖는 $\mathbf{J}_{\operatorname{softmax}}(\mathbf{z}) = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$ 을 얻는다.
 
 <!--en:d23277f6-->
-- **LSE 볼록성의 통계적 증명:** $\mathbf{p} = \nabla\operatorname{LSE}(\mathbf{z})$ 이므로 모든 곳에서 $\mathbf{v}^\top\mathbf{H}_{\operatorname{LSE}}\mathbf{v} = \operatorname{Var}_{I \sim \mathbf{p}}(v_I) \ge 0$ 이다.
+- **LSE 볼록성의 통계적 증명**: $\mathbf{p} = \nabla\operatorname{LSE}(\mathbf{z})$ 이므로 모든 곳에서 $\mathbf{v}^\top\mathbf{H}_{\operatorname{LSE}}\mathbf{v} = \operatorname{Var}_{I \sim \mathbf{p}}(v_I) \ge 0$ 이다.
 
 <!--en:a74927d0-->
 ::: {.slide title="p − y로 축약되는 소프트맥스 + 교차 엔트로피"}
@@ -640,10 +640,10 @@ $\mathbf{x} = (1, 1)^\top$($\mathbf{a} = (3, -2)^\top$, 마스크 $\mathbf{m} = 
 [로짓 그레이디언트]{.kicker}
 
 <!--en:4d9220bf-->
-- **$1/p_i$ 의 깔끔한 약분:** $\frac{\partial\ell}{\partial p_i} = -\frac{y_i}{p_i}$ 를 $\mathbf{J}_{\operatorname{softmax}} = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$ 에 곱하면 분모의 $p_i$ 가 약분된다.
+- **$1/p_i$ 의 깔끔한 약분**: $\frac{\partial\ell}{\partial p_i} = -\frac{y_i}{p_i}$ 를 $\mathbf{J}_{\operatorname{softmax}} = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top$ 에 곱하면 분모의 $p_i$ 가 약분된다.
 
 <!--en:6eaf1fbd-->
-- **로짓 그레이디언트 공식:** $\nabla_{\mathbf{z}}\ell = \bigl(\sum_{i=1}^C y_i\bigr)\mathbf{p} - \mathbf{y}$ 이며, $\sum_{i=1}^C y_i = 1$ 일 때마다 $\mathbf{p} - \mathbf{y}$ 로 축약된다.
+- **로짓 그레이디언트 공식**: $\nabla_{\mathbf{z}}\ell = \bigl(\sum_{i=1}^C y_i\bigr)\mathbf{p} - \mathbf{y}$ 이며, $\sum_{i=1}^C y_i = 1$ 일 때마다 $\mathbf{p} - \mathbf{y}$ 로 축약된다.
 
 <!--en:80eb705c-->
 ::: {.slide title="소프트맥스 스펙트럼 검증과 투-핫 타깃 함정"}
@@ -661,19 +661,19 @@ $\mathbf{x} = (1, 1)^\top$($\mathbf{a} = (3, -2)^\top$, 마스크 $\mathbf{m} = 
 [복습 및 연습]{.kicker}
 
 <!--en:712482ed-->
-미분소 기법, 대각합 이동 규칙, 야코비 연쇄 법칙을 사용해 다음 세 질문에 답하라.
+미분소 기법, 대각합 이동 규칙, 야코비 행렬 연쇄 법칙을 사용해 다음 세 질문을 점검한다.
 
 <!--en:dbe7b769-->
-1. **행렬 분해 그레이디언트:** 잔차 $\mathbf{R} = \mathbf{U}\mathbf{V} - \mathbf{X} \in \mathbb{R}^{m \times n}$, $\mathbf{U} \in \mathbb{R}^{m \times r}$, $\mathbf{V} \in \mathbb{R}^{r \times n}$ 인 손실 $\ell(\mathbf{U}, \mathbf{V}) = \tfrac{1}{2}\|\mathbf{U}\mathbf{V} - \mathbf{X}\|_F^2$ 에서 $d\ell = \langle \mathbf{R}, (d\mathbf{U})\mathbf{V} + \mathbf{U}(d\mathbf{V})\rangle$ 을 이용해 $\nabla_{\mathbf{U}}\ell$ 과 $\nabla_{\mathbf{V}}\ell$ 을 구하라.
+1. **행렬 분해 그레이디언트**: 잔차 $\mathbf{R} = \mathbf{U}\mathbf{V} - \mathbf{X} \in \mathbb{R}^{m \times n}$, $\mathbf{U} \in \mathbb{R}^{m \times r}$, $\mathbf{V} \in \mathbb{R}^{r \times n}$ 인 손실 $\ell(\mathbf{U}, \mathbf{V}) = \tfrac{1}{2}\|\mathbf{U}\mathbf{V} - \mathbf{X}\|_F^2$ 에서 $d\ell = \langle \mathbf{R}, (d\mathbf{U})\mathbf{V} + \mathbf{U}(d\mathbf{V})\rangle$ 을 이용해 $\nabla_{\mathbf{U}}\ell$ 과 $\nabla_{\mathbf{V}}\ell$ 은 각각 무엇인가?
 
 <!--en:1e08faa9-->
-2. **소프트맥스 VJP 복잡도:** $C$ 개 클래스/토큰에 대한 셀프 어텐션에서 $\mathbf{J}_{\operatorname{softmax}} \in \mathbb{R}^{C \times C}$ 를 만들고 $\mathbf{u}$ 를 곱하면 $O(C^2)$ 연산이 든다. $\mathbf{J}$ 를 만들지 않고 $\mathbf{J}_{\operatorname{softmax}}^\top\mathbf{u} = (\operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top)\mathbf{u}$ 를 얼마나 빠르게 계산할 수 있는가?
+2. **소프트맥스 VJP 복잡도**: $C$ 개 클래스/토큰에 대한 셀프 어텐션에서 $\mathbf{J}_{\operatorname{softmax}} \in \mathbb{R}^{C \times C}$ 를 만들고 $\mathbf{u}$ 를 곱하면 $O(C^2)$ 연산이 든다. $\mathbf{J}$ 를 만들지 않고 $\mathbf{J}_{\operatorname{softmax}}^\top\mathbf{u} = (\operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top)\mathbf{u}$ 를 얼마나 빠르게 계산할 수 있는가?
 
 <!--en:043b5c49-->
-3. **죽은 ReLU 매개변수:** $\mathbf{x} = (1, 1)^\top$ 에서의 2-2-1 $\mathrm{ReLU}$ 신경망에서 은닉 유닛 2는 사전 활성화값 $a_2 = -2 < 0$ 을 가졌다. 이 예제에서 유닛 2의 매개변수 중 0 아닌 그레이디언트를 받은 것은 어느 것인가?
+3. **죽은 ReLU 매개변수**: $\mathbf{x} = (1, 1)^\top$ 에서의 2-2-1 $\mathrm{ReLU}$ 신경망에서 은닉 유닛 2는 사전 활성화값 $a_2 = -2 < 0$ 을 가졌다. 이 예제에서 유닛 2의 매개변수 중 0 아닌 그레이디언트를 받은 것은 어느 것인가?
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:bef67de6-->
 1. 대각합 이동 규칙을 적용하면 $d\ell = \langle \mathbf{R}\mathbf{V}^\top, d\mathbf{U}\rangle + \langle \mathbf{U}^\top\mathbf{R}, d\mathbf{V}\rangle$ 이므로 변수 형상과 일치하는 $\nabla_{\mathbf{U}}\ell = \mathbf{R}\mathbf{V}^\top \in \mathbb{R}^{m \times r}$, $\nabla_{\mathbf{V}}\ell = \mathbf{U}^\top\mathbf{R} \in \mathbb{R}^{r \times n}$ 을 얻는다.

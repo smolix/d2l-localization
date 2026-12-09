@@ -32,3 +32,13 @@ dbe7b769: Korean SOV word order reorders inline tokens.
 208a945b: Korean SOV word order reorders inline tokens.
 3c8a69e8: Korean SOV word order reorders inline tokens.
 f93de165: Korean SOV word order reorders inline tokens.
+- `f6f4346c`: §3.1 align 'Jacobian row' -> 야코비 행렬의 행
+- `1b718c47`: §6.2 canonical kicker
+- `16ad2ee2`: §1.1 slide_text 한다체 (no -하라)
+- `e6d335c1`: §2.4 place colon outside bold lead-in
+- `aee07695`: §2.4 place colon outside bold lead-in
+- `4bc45c8f`: §2.4 place colon outside bold lead-in
+- `d23277f6`: §2.4 place colon outside bold lead-in
+- `4d9220bf`: §2.4 place colon outside bold lead-in
+- `712482ed`: §1.1 slide_text 한다체 + 야코비 행렬
+- `557b98b6`: §2.4 place colon outside bold lead-in

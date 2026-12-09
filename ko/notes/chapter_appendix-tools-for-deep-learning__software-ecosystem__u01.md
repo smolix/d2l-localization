@@ -8,3 +8,7 @@ a63e5321: Korean 만/조 conversion (a million -> 100만, 15 trillion -> 15조, 
 4e0e18dd: Korean SOV word order reorders inline tokens.
 0d249d00: Korean SOV word order reorders inline tokens.
 9ec971e6: Korean SOV word order reorders inline tokens.
+- `2dce62e7`: academic 합니다체 textbook tone (§1.1)
+- `76552394`: canonical 사전 학습 (§3.2 #5)
+- `5011ce52`: canonical 사전 학습 (§3.2 #5)
+- `97d1ae16`: canonical 사전 학습 (§3.2 #5)

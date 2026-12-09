@@ -119,7 +119,7 @@
 * $\mathbf{X}^{-1}$: 정사각 행렬 $\mathbf{X}$ 의 역행렬
 
 <!--en:f758a663-->
-* $\mathbf{X}^{+}$: 행렬 $\mathbf{X}$ 의 Moore–Penrose 유사역행렬
+* $\mathbf{X}^{+}$: 행렬 $\mathbf{X}$ 의 무어–펜로즈 유사역행렬
 
 <!--en:8069dc7a-->
 * $\langle \mathbf{x}, \mathbf{y} \rangle$: 벡터 $\mathbf{x}$ 와 $\mathbf{y}$ 의 내적(점곱), $\mathbf{x}^\top \mathbf{y}$ 로도 표기함
@@ -173,7 +173,7 @@
 * $\frac{dy}{dx}$, $f'(x)$: $x$ 에 대한 $y$ 의 도함수와 점 $x$ 에서의 $f$ 의 미분계수(도함수 값)
 
 <!--en:f952525c-->
-* $\frac{\partial y}{\partial x}$: $x$ 에 대한 $y$ 의 편미분(편도함수)
+* $\frac{\partial y}{\partial x}$: $x$ 에 대한 $y$ 의 편도함수
 
 <!--en:dcee0dfb-->
 * $\nabla_{\mathbf{x}} y$: 벡터 $\mathbf{x}$ 에 대한 스칼라 $y$ 의 그레이디언트
@@ -182,7 +182,7 @@
 * $\mathbf{J}$, $\frac{\partial \mathbf{f}}{\partial \mathbf{x}}$: $\mathbf{x}$ 에 대한 벡터값 함수 $\mathbf{f}$ 의 야코비 행렬
 
 <!--en:fb49d508-->
-* $\nabla^2 f$: 2계 편미분들을 원소로 갖는 $f$ 의 헤세 행렬
+* $\nabla^2 f$: 2계 편도함수들을 원소로 갖는 $f$ 의 헤세 행렬
 
 <!--en:36e0899e-->
 * $\nabla \cdot \mathbf{f}$, $\Delta f$: 벡터장 $\mathbf{f}$ 의 발산과 스칼라 함수 $f$ 의 라플라시안

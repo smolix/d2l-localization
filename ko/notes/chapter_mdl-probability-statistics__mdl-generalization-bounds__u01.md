@@ -20,3 +20,9 @@ dab51e40: Korean SOV word order reorders inline tokens.
 0434993d: Korean SOV word order reorders inline tokens.
 6b666fb0: Korean SOV word order reorders inline tokens.
 d4aa5625: Korean SOV word order reorders inline tokens.
+- `d5b4d039`: 용어집 ‘레이블’(labels) 정렬
+- `63718f6d`: §6.2 Empirical Verification 정준 kicker 표기 통일
+- `7408f311`: §3.3 슬라이드 내 영문 병기 제거
+- `1bd004a0`: §3.3 슬라이드 영문 병기 제거 및 decisions.md L155 ‘산산조각 내다’ 통일
+- `aa8ec4b0`: 용어집 ‘이진 분류’(binary classification) 정렬
+- `ad28734e`: §3.3 슬라이드 내 영문 병기 제거; §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)

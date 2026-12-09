@@ -16,3 +16,6 @@ d2bf15aa: Korean SOV word order reorders inline tokens.
 277552ed: Korean SOV word order reorders inline tokens.
 1cd57152: Korean SOV word order reorders inline tokens.
 e3350239: Korean SOV word order reorders inline tokens.
+- `10c9ea6d`: §3.3 표 셀 내 원문에 없는 약어 병기 제거
+- `c2d81b72`: §6.2 Concept Check 슬라이드 제목 표준화('개념 점검: ')
+- `c5a222f8`: §6.2 Key Takeaways 키커 표준화('핵심 요약')

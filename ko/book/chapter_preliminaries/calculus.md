@@ -8,7 +8,7 @@
 ![원에 내접한 변이 4개, 5개, 6개, 8개인 정다각형. 변의 개수가 늘어날수록 다각형의 넓이는 원의 넓이에 수렴합니다.](../img/polygon-circle.svg)
 
 <!--en:4737c3fd-->
-딥러닝에서 미분학은 *최적화*(optimization)의 엔진입니다. 모델을 훈련한다는 것은 모델이 훈련 예제를 얼마나 잘못 맞추는지를 재는 스칼라 손실 함수를 최소화하도록 매개변수를 조정하는 일입니다. 매개변수가 수백만~수십억 개에 달할 때 시행착오로 각 매개변수를 하나씩 건드려 보려면 한 번 갱신할 때마다 수백만 번의 순전파가 필요합니다. 대신 *도함수*(derivative)는 각 매개변수에 대한 손실의 순간 변화율을 알려 주고, 모든 편미분을 모은 *그레이디언트*(gradient) 벡터는 가장 가파른 상승 방향을 짚어 주며, *연쇄 법칙*(chain rule)은 단 한 번의 역전파로 중첩된 층들에 걸친 그레이디언트를 조립합니다.
+딥러닝에서 미분학은 *최적화*(optimization)의 엔진입니다. 모델을 훈련한다는 것은 모델이 훈련 예제를 얼마나 잘못 맞추는지를 재는 스칼라 손실 함수를 최소화하도록 매개변수를 조정하는 일입니다. 매개변수가 수백만~수십억 개에 달할 때 시행착오로 각 매개변수를 하나씩 건드려 보려면 한 번 갱신할 때마다 수백만 번의 순전파가 필요합니다. 대신 *도함수*(derivative)는 각 매개변수에 대한 손실의 순간 변화율을 알려 주고, 모든 편도함수를 모은 *그레이디언트*(gradient) 벡터는 가장 가파른 상승 방향을 짚어 주며, *연쇄 법칙*(chain rule)은 단 한 번의 역전파로 중첩된 층들에 걸친 그레이디언트를 조립합니다.
 
 <!--en:5fdcc53c-->
 이 절에서는 모든 숫자를 손으로 직접 검증할 수 있을 만큼 작은 선형 회귀 예제를 통해 도함수, 그레이디언트, 연쇄 법칙을 전개합니다. 이어서 :numref:`sec_autograd` 에서는 딥러닝 프레임워크가 임의의 프로그램에 대해 이 계산을 어떻게 자동화하는지 살펴보겠습니다.
@@ -68,16 +68,16 @@ $\frac{f(x+h) - f(x)}{h} \approx f'(x)$ 의 양변에 $h$ 를 곱하면 *일차 
 $L'(1) = 2 > 0$ 이므로 $w$ 를 줄이면 손실이 낮아집니다. 스텝 크기 $\eta = 0.1$ 로 도함수 반대 방향으로 이동하는 $w \leftarrow w - \eta L'(w)$ 를 적용하면 $w$ 가 $1$ 에서 $1 - 0.1(2) = 0.8$ 로 이동하고 손실 $L$ 은 $1$ 에서 $L(0.8) = 0.72$ 로 떨어지며, 이는 접선 예측값인 $1 + 2(-0.2) = 0.60$ 에 가깝습니다($0.12$ 의 차이는 생략된 이차 곡률 항 $3h^2$ 입니다). 매끄러운 함수의 모든 국소 최솟값에서는 접선이 수평($f'(x) = 0$)이어야 합니다. $L'(w) = 6w - 4 = 0$ 으로 놓으면 유일한 전역 최소화점인 $w^* = 2/3$, 즉 세 레이블 $1, 1, 0$ 의 표본 평균을 얻습니다.
 
 <!--en:4658ee63-->
-## 편미분과 그레이디언트
+## 편도함수와 그레이디언트
 
 <!--en:7133f178-->
-### 편미분
+### 편도함수
 
 <!--en:74b944d0-->
 이제 표본 세 개짜리 문제에 레이블 $1$, $1$, $0$ 과 짝지어진 스칼라 입력 $0$, $1$, $2$ 를 부여하고 아핀 직선 $w_1 + w_2 \cdot \textrm{input}$ 을 적합시켜 봅시다:
 
 <!--en:7dbf47ff-->
-다변수 함수 $y = f(x_1, \ldots, x_n)$ 에 대해 $x_i$ 에 관한 *편미분*(partial derivative)은 나머지 모든 변수를 고정한 채 오직 좌표 $i$ 에만 섭동을 가합니다:
+다변수 함수 $y = f(x_1, \ldots, x_n)$ 에 대해 $x_i$ 에 관한 *편도함수*(partial derivative)는 나머지 모든 변수를 고정한 채 오직 좌표 $i$ 에만 섭동을 가합니다:
 
 <!--en:279daf91-->
 $(w_1, w_2) = (1, 0)$ 에서 $w_2 = 0$ 으로 고정하면 $L(w_1, 0) = 3w_1^2 - 4w_1 + 2$ 이므로 $\frac{\partial L}{\partial w_1}(1, 0) = 2$ 이고, $w_1 = 1$ 로 고정하면 $L(1, w_2) = 5w_2^2 + 4w_2 + 1$(도함수 $10w_2 + 4$)이므로 $\frac{\partial L}{\partial w_2}(1, 0) = 4$ 입니다(:numref:`fig_calc_partial_slices`).
@@ -86,37 +86,37 @@ $(w_1, w_2) = (1, 0)$ 에서 $w_2 = 0$ 으로 고정하면 $L(w_1, 0) = 3w_1^2 -
 ![$\mathbf{w} = (1, 0)$(검은 점) 근방에서 직선 모델의 손실 $L(w_1, w_2)$. $w_2 = 0$ 으로 고정하면 상수 모델의 손실인 주황색 곡선이 잘려 나오고, $w_1 = 1$ 로 고정하면 초록색 곡선이 잘려 나옵니다. 검은 점에서 두 곡선에 그은 접선(점선)의 기울기는 각각 $\partial L / \partial w_1 = 2$ 와 $\partial L / \partial w_2 = 4$ 입니다.](../img/calculus-partial-slices.svg)
 
 <!--en:4716713d-->
-선형 대수의 행렬–벡터 형식(:numref:`sec_linear-algebra`)으로 각 표본을 $\mathbf{X}$ 의 행 $(1, \textrm{input}_i)$ 로 적으면 다음과 같습니다:
+선형대수의 행렬–벡터 형식(:numref:`sec_linear-algebra`)으로 각 표본을 $\mathbf{X}$ 의 행 $(1, \textrm{input}_i)$ 로 적으면 다음과 같습니다:
 
 <!--en:29578a16-->
-`line_loss(w)`와 함께 `float64` 정밀도에서 한 번에 `w`의 좌표 하나씩을 $h = 10^{-6}$ 만큼 섭동시키는 유한 차분 보조 함수 `numerical_gradient(f, w, h=1e-6)`를 정의하면 이 편미분 값들을 수치적으로 검증할 수 있습니다:
+`line_loss(w)`와 함께 `float64` 정밀도에서 한 번에 `w`의 좌표 하나씩을 $h = 10^{-6}$ 만큼 섭동시키는 유한 차분 보조 함수 `numerical_gradient(f, w, h=1e-6)`를 정의하면 이 편도함수 값들을 수치적으로 검증할 수 있습니다:
 
 <!--en:c3351956-->
-$\mathbf{w} = (1, 0)$ 에서 `numerical_gradient(line_loss, w)`를 평가하면 절단 오차 $O(h) \approx 10^{-6}$ 범위 안에서 해석적 편미분 $(2, 4)$ 가 그대로 재현됩니다:
+$\mathbf{w} = (1, 0)$ 에서 `numerical_gradient(line_loss, w)`를 평가하면 절단 오차 $O(h) \approx 10^{-6}$ 범위 안에서 해석적 편도함수 $(2, 4)$ 가 그대로 재현됩니다:
 
 <!--en:f69ccbce-->
-`numerical_gradient`는 매개변수 $n$ 개에 대해 $f$ 를 $n$ 번 추가로 평가해야 하므로 $n = 10^8$ 규모에서는 계산이 불가능해진다는 점에 유의하십시오.
+`numerical_gradient`는 매개변수 $n$ 개에 대해 $f$ 를 $n$ 번 추가로 평가해야 하므로 $n = 10^8$ 규모에서는 계산이 불가능해진다는 점에 유의해야 합니다.
 
 <!--en:72af8e7f-->
 ### 유한 차분의 수치 정밀도 한계
 
 <!--en:94c23282-->
-또한 $h$ 가 지나치게 작으면 유한 차분은 부동 소수점 상쇄 오차를 겪습니다. 유한 정밀도 환경(`float64`에서 기계 엡실론 $\epsilon \approx 2.2 \times 10^{-16}$, `float32`에서 $\epsilon \approx 1.2 \times 10^{-7}$)에서 거의 같은 두 수 $f(x+h) - f(x)$ 를 빼면 앞자리 유효숫자들이 지워지고(*파국적 상쇄*(catastrophic cancellation)), 남은 $\sim \epsilon$ 크기의 반올림 잔차가 다시 $h$ 로 나누어집니다. 따라서 *절단 오차*($\propto h$)와 *반올림 오차*($\propto \epsilon / h$)가 서로 경쟁합니다:
+또한 $h$ 가 지나치게 작으면 유한 차분은 부동소수점 상쇄 오차를 겪습니다. 유한 정밀도 환경(`float64`에서 기계 엡실론 $\epsilon \approx 2.2 \times 10^{-16}$, `float32`에서 $\epsilon \approx 1.2 \times 10^{-7}$)에서 거의 같은 두 수 $f(x+h) - f(x)$ 를 빼면 앞자리 유효숫자들이 지워지는 *파국적 상쇄*(catastrophic cancellation)가 일어나고, 남은 $\sim \epsilon$ 크기의 반올림 잔차가 다시 $h$ 로 나누어집니다. 따라서 *절단 오차*($\propto h$)와 *반올림 오차*($\propto \epsilon / h$)가 서로 경쟁합니다:
 
 <!--en:950c97dc-->
-64비트 NumPy 산술과 딥러닝 기본 형식인 32비트 부동 소수점 형식을 비교하기 위해 스텝 격자 `h`를 `float32` 프레임워크 텐서 `h32`로 형변환합니다:
+64비트 NumPy 산술과 딥러닝 기본 형식인 32비트 부동소수점 형식을 비교하기 위해 스텝 격자 `h`를 `float32` 프레임워크 텐서 `h32`로 형변환합니다:
 
 <!--en:17a8b425-->
 이제(정확한 도함수가 $L'(1) = 2$ 인) $w = 1$ 에서 $61$ 개 모든 스텝 크기에 대해 `float64`(`h`)와 `float32`(`h32`) 양쪽으로 `quotient_error(loss, 1, 2, ...)`를 평가하고, 절단 오차 직선 $3h$ 와 `float32` 반올림 점근선 $\epsilon / h$ 를 함께 겹쳐 그립니다:
 
 <!--en:0937cbaa-->
-$3h \approx \epsilon / h$ 가 균형을 이루는 최적 스텝은 $h^* \approx \sqrt{\epsilon / 3}$ 에 놓이며, 이때 부동 소수점 형식 유효 자릿수의 절반을 잃게 됩니다(`float64`에서는 $h \approx 10^{-8}$ 에서 최소 오차 $\sim 10^{-8}$, `float32`에서는 $h \approx 10^{-4}$ 에서 최소 오차 $\sim 10^{-4}$). 연쇄 법칙을 통한 해석적 미분은 $O(n)$ 계산 비용과 $\sqrt{\epsilon}$ 정밀도 손실을 모두 피하며, `float64` 유한 차분은 단위 테스트에서 그레이디언트를 검증하는 용도로 남겨 둡니다.
+$3h \approx \epsilon / h$ 가 균형을 이루는 최적 스텝은 $h^* \approx \sqrt{\epsilon / 3}$ 에 놓이며, 이때 부동소수점 형식 유효 자릿수의 절반을 잃게 됩니다(`float64`에서는 $h \approx 10^{-8}$ 에서 최소 오차 $\sim 10^{-8}$, `float32`에서는 $h \approx 10^{-4}$ 에서 최소 오차 $\sim 10^{-4}$). 연쇄 법칙을 통한 해석적 미분은 $O(n)$ 계산 비용과 $\sqrt{\epsilon}$ 정밀도 손실을 모두 피하며, `float64` 유한 차분은 단위 테스트에서 그레이디언트를 검증하는 용도로 남겨 둡니다.
 
 <!--en:4f6e3e89-->
 ### 그레이디언트와 최대 경사 하강
 
 <!--en:14b6cb3a-->
-$f: \mathbb{R}^n \to \mathbb{R}$ 의 $n$ 개 편미분을 모두 모아 쌓으면($\mathbf{x}$ 와 형상이 같은) *그레이디언트* 벡터 $\nabla_{\mathbf{x}} f(\mathbf{x}) = (\frac{\partial f}{\partial x_1}, \ldots, \frac{\partial f}{\partial x_n})^\top$ 가 되며, 이는 :eqref:`eq_calculus-linear-1d` 의 근사를 동시 섭동 $\mathbf{h} \in \mathbb{R}^n$ 으로 일반화합니다:
+$f: \mathbb{R}^n \to \mathbb{R}$ 의 $n$ 개 편도함수를 모두 모아 쌓으면($\mathbf{x}$ 와 형상이 같은) *그레이디언트* 벡터 $\nabla_{\mathbf{x}} f(\mathbf{x}) = (\frac{\partial f}{\partial x_1}, \ldots, \frac{\partial f}{\partial x_n})^\top$ 가 되며, 이는 :eqref:`eq_calculus-linear-1d` 의 근사를 동시 섭동 $\mathbf{h} \in \mathbb{R}^n$ 으로 일반화합니다:
 
 <!--en:5c5f70c8-->
 단위 벡터 $\mathbf{d}$ ($\|\mathbf{d}\|_2 = 1$) 방향으로 길이 $t > 0$ 만큼 이동하는 스텝 $\mathbf{h} = t\mathbf{d}$ 에 대해 :eqref:`eq_dot_cos` 의 관계를 적용하면 $f(\mathbf{x} + t\mathbf{d}) - f(\mathbf{x}) \approx t\,\|\nabla f(\mathbf{x})\|\cos\theta$ 를 얻습니다. 따라서 $\nabla f(\mathbf{x})$ 는 *최대 경사 상승* 방향($\theta = 0^\circ$)을 가리키고, $-\nabla f(\mathbf{x})$ 는 *최대 경사 하강* 방향($\theta = 180^\circ$)을 가리키며, $\nabla f(\mathbf{x})$ 는 점 $\mathbf{x}$ 를 지나는 등위 집합(등고선)에 수직입니다($\theta = 90^\circ$, :numref:`fig_calc_gradient_field`).
@@ -143,7 +143,7 @@ $L(\mathbf{w}) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2 = \mathbf{w}^\top(\math
 ## 연쇄 법칙
 
 <!--en:6f8e0b0d-->
-심층 신경망은 수많은 층을 중첩해 합성한 $y = f_L(f_{L-1}(\cdots f_1(\mathbf{x})\cdots))$ 형태를 띱니다. 합성 함수를 일일이 전개하지 않고 미분할 수 있게 해 주는 도구가 바로 *연쇄 법칙*(chain rule)입니다.
+심층 신경망은 수많은 층을 중첩해 합성한 $y = f_L(f_{L-1}(\cdots f_1(\mathbf{x})\cdots))$ 형태를 띱니다. 합성 함수를 일일이 전개하지 않고 미분할 수 있게 해 주는 도구가 바로 *연쇄 법칙*입니다.
 
 <!--en:ec5a11eb-->
 스칼라 함수 $z = f(u)$ 와 $u = g(x)$ 에서는 변화율이 서로 곱해집니다: $\frac{dz}{dx} = \frac{dz}{du}\frac{du}{dx}$. 더 일반적으로 $z = f(u_1, \ldots, u_m)$ 이고 각 $u_j = g_j(x_1, \ldots, x_n)$ 일 때는 각 경로 $x_i \to u_j \to z$ 를 따라 변화율을 곱한 뒤 모든 병렬 경로에 대해 더합니다:
@@ -167,7 +167,7 @@ $L(\mathbf{w}) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2 = \mathbf{w}^\top(\math
 ## 요약
 
 <!--en:825f904e-->
-도함수 $f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$ 는 접선의 기울기와 국소 선형 근사 $f(x+h) \approx f(x) + f'(x)h$ 를 제공합니다. $f: \mathbb{R}^n \to \mathbb{R}$ 에 대해 그레이디언트 $\nabla_{\mathbf{x}} f(\mathbf{x})$ 는 모든 편미분을 모은 벡터로 $f(\mathbf{x}+\mathbf{h}) \approx f(\mathbf{x}) + \nabla f(\mathbf{x})^\top \mathbf{h}$ 를 만족하며(등고선에 수직인) 최대 경사 상승 방향을 가리켜 경사 하강법 $\mathbf{w} \leftarrow \mathbf{w} - \eta \nabla L(\mathbf{w})$ 의 근거가 됩니다. $O(n)$ 번의 함수 평가가 필요하고 파국적 상쇄($\sim \sqrt{\epsilon}$)로 정밀도를 잃는 유한 차분과 달리, 다변수 연쇄 법칙 $\nabla_{\mathbf{x}} z = \mathbf{J}^\top \nabla_{\mathbf{u}} z$ 는 단 한 번의 역방향 패스(*역전파*)로 손실에서 모든 매개변수까지 정확한 그레이디언트를 역방향 전파합니다.
+도함수 $f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$ 는 접선의 기울기와 국소 선형 근사 $f(x+h) \approx f(x) + f'(x)h$ 를 제공합니다. $f: \mathbb{R}^n \to \mathbb{R}$ 에 대해 그레이디언트 $\nabla_{\mathbf{x}} f(\mathbf{x})$ 는 모든 편도함수를 모은 벡터로 $f(\mathbf{x}+\mathbf{h}) \approx f(\mathbf{x}) + \nabla f(\mathbf{x})^\top \mathbf{h}$ 를 만족하며(등고선에 수직인) 최대 경사 상승 방향을 가리켜 경사 하강법 $\mathbf{w} \leftarrow \mathbf{w} - \eta \nabla L(\mathbf{w})$ 의 근거가 됩니다. $O(n)$ 번의 함수 평가가 필요하고 파국적 상쇄($\sim \sqrt{\epsilon}$)로 정밀도를 잃는 유한 차분과 달리, 다변수 연쇄 법칙 $\nabla_{\mathbf{x}} z = \mathbf{J}^\top \nabla_{\mathbf{u}} z$ 는 단 한 번의 역방향 패스(*역전파*)로 손실에서 모든 매개변수까지 정확한 그레이디언트를 역방향 전파합니다.
 
 <!--en:2294243a-->
 ## 연습 문제
@@ -189,11 +189,11 @@ $L(\mathbf{w}) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2 = \mathbf{w}^\top(\math
 <!--en:5253e0cf-->
 1. **경사 하강법의 스텝 크기 안정성**. 학습률 $\eta > 0$ 인 경사 하강법 갱신식 $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta \nabla f(\mathbf{x}_k)$ 로 등방성 이차 그릇 함수 $f(\mathbf{x}) = \|\mathbf{x}\|_2^2$ 을 최소화하는 문제를 살펴봅시다.
     1. $\mathbf{x}_0 = (1, 1)^\top$ 에서 출발하여 세 가지 학습률 $\eta = 0.1$, $\eta = 1.0$, $\eta = 2.0$ 각각에 대해 한 스텝 후의 $\mathbf{x}_1$ 과 새로운 목적 함수 값 $f(\mathbf{x}_1)$ 을 계산하십시오.
-    1. $\mathbf{x}_{k+1}$ 을 $\mathbf{x}_k$ 와 $\eta$ 에 대한 닫힌 형식(closed form)으로 나타내십시오. 영벡터가 아닌 임의의 시작점 $\mathbf{x}_k \neq \mathbf{0}$ 에서 경사 하강법 스텝이 $f(\mathbf{x})$ 를 엄격히 감소시키는 학습률 $\eta > 0$ 의 범위는 무엇입니까? 단 한 스텝 만에 전역 최소점 $\mathbf{x}^* = \mathbf{0}$ 으로 곧장 도약하는 특별한 $\eta$ 값은 무엇이며, $\eta > 1$ 일 때는 어떤 현상이 벌어집니까?
+    1. $\mathbf{x}_{k+1}$ 을 $\mathbf{x}_k$ 와 $\eta$ 에 대한 닫힌 형식으로 나타내십시오. 영벡터가 아닌 임의의 시작점 $\mathbf{x}_k \neq \mathbf{0}$ 에서 경사 하강법 스텝이 $f(\mathbf{x})$ 를 엄격히 감소시키는 학습률 $\eta > 0$ 의 범위는 무엇입니까? 단 한 스텝 만에 전역 최소점 $\mathbf{x}^* = \mathbf{0}$ 으로 곧장 도약하는 특별한 $\eta$ 값은 무엇이며, $\eta > 1$ 일 때는 어떤 현상이 벌어집니까?
     1. $f(\mathbf{x}) = \|\mathbf{x}\|_2^2$ 의 경우와 일반적인 미분 가능 목적 함수 $f$ 의 경우 각각에 대해 경사 하강법 스텝이 매개변수 벡터를 변화시키지 않는($\mathbf{x}_{k+1} = \mathbf{x}_k$) 정류점 $\mathbf{x}$ 의 조건을 규명하십시오.
 
 <!--en:2aa487b4-->
-1. [code] **중심 차분 대 전방 차분**. ● 이 절에서 분석한 단측 *전방 차분*(forward difference) $\frac{f(x+h) - f(x)}{h}$ 은 절단 오차가 $O(h)$ 입니다. 대칭적인 *중심 차분*(central difference)
+1. [code] **중심 차분 대 전방 차분**. ● 이 절에서 분석한 단측 *전방 차분* $\frac{f(x+h) - f(x)}{h}$ 은 절단 오차가 $O(h)$ 입니다. 대칭적인 *중심 차분*
 
    $$\frac{f(x+h) - f(x-h)}{2h}$$
 
@@ -202,7 +202,7 @@ $L(\mathbf{w}) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2 = \mathbf{w}^\top(\math
     1. 이제 이차 함수가 아닌 $f(x) = e^x$ 에 대해 $x = 0$($f'(0) = 1$)에서 같은 비교를 반복하십시오. 큰 $h$ 영역에서 중심 차분 절단 오차 가지의 기울기를 기울기가 $1$ 인 전방 차분 가지와 비교하고, 각 방법의 최적 스텝 크기 $h^*$ 와 달성 가능한 최소 오차를 찾은 뒤 테일러 전개 $e^{\pm h} = 1 \pm h + \frac{h^2}{2} \pm \frac{h^3}{6} + \cdots$ 를 이용해 두 결과를 설명하십시오.
 
 <!--en:d457ddb3-->
-1. [code] **`float64` 대 `float32`에서의 그레이디언트 검증**. ● 유한 차분은 훈련에 쓰기에는 너무 느리지만, 중심 유한 차분은 손으로 유도한 도함수나 커스텀 커널 그레이디언트를 단위 테스트할 때 표준 기준(gold standard)으로 쓰입니다.
+1. [code] **`float64` 대 `float32`에서의 그레이디언트 검증**. ● 유한 차분은 훈련에 쓰기에는 너무 느리지만, 중심 유한 차분은 손으로 유도한 도함수나 커스텀 커널 그레이디언트를 단위 테스트할 때 표준 기준으로 쓰입니다.
     1. 중심 차분으로 $f: \mathbb{R}^n \to \mathbb{R}$ 의 $\nabla f(\mathbf{x})$ 를 추정하는 함수 `central_gradient(f, x, h=1e-5)`를 작성하십시오. 이를 `float64`에서 사용하여 무작위 *비대칭* $5 \times 5$ 행렬 $\mathbf{A}$ 와 무작위 벡터 $\mathbf{x} \in \mathbb{R}^5$ 에서 이차 형식 그레이디언트 항등식 $\nabla_{\mathbf{x}}(\mathbf{x}^\top \mathbf{A} \mathbf{x}) = (\mathbf{A} + \mathbf{A}^\top)\mathbf{x}$ 를 테스트하고, 다섯 좌표에 걸친 최대 상대 오차를 보고하십시오.
     1. 이제($\mathbf{A}$ 가 대칭이 아님을 잊었을 때 흔히 저지르는 실수인) *버그 있는* 공식 $2\mathbf{A}\mathbf{x}$ 에 대해 같은 검증을 실행하십시오. 이때 상대 오차는 얼마나 큽니까?
     1. 마지막으로 프레임워크 텐서를 사용하여 32비트 `float32`에서 $h \in \{10^{-1}, 10^{-2}, \ldots, 10^{-6}\}$ 에 걸쳐 올바른 공식 $(\mathbf{A} + \mathbf{A}^\top)\mathbf{x}$ 의 검증을 반복하십시오. `float32`에서 가장 작은 상대 오차를 달성하는 $h$ 는 무엇이며, 왜 전방 차분 최적값인 $h^* \approx 10^{-4}$ 와 다른지, 그리고 `float32`에서 올바른 그레이디언트 구현과 버그 있는 구현을 깔끔하게 구분해 주는 상대 오차 임곗값은 얼마인지 답하십시오.
@@ -290,13 +290,13 @@ $L(\mathbf{w}) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2 = \mathbf{w}^\top(\math
 - **곱의 법칙 기하학**: 직사각형 $f(x)g(x)$ 를 $h$ 만큼 늘이면 두 띠 $g(x)f'(x)h + f(x)g'(x)h$ 와 $h \to 0$ 에서 사라지는 $O(h^2)$ 모서리가 더해진다.
 
 <!--en:ef667715-->
-::: {.slide title="편미분: 다변수 곡면 자르기"}
+::: {.slide title="편도함수: 다변수 곡면 자르기"}
 
 <!--en:a36b8745-->
 [다변수 미분학]{.kicker}
 
 <!--en:f0c122a0-->
-- $f: \mathbb{R}^n \to \mathbb{R}$ 에 대해 **편미분** $\frac{\partial f}{\partial x_i}$ 는 $x_i$ 를 제외한 모든 좌표를 고정하고 1차원 단면의 기울기를 측정한다:
+- $f: \mathbb{R}^n \to \mathbb{R}$ 에 대해 **편도함수** $\frac{\partial f}{\partial x_i}$ 는 $x_i$ 를 제외한 모든 좌표를 고정하고 1차원 단면의 기울기를 측정한다:
   $$\frac{\partial f}{\partial x_i} = \lim_{h \to 0} \frac{f(x_1, \ldots, x_i + h, \ldots, x_n) - f(x_1, \ldots, x_n)}{h}$$
 
 <!--en:9747374f-->
@@ -309,7 +309,7 @@ $L(\mathbf{w}) = \|\mathbf{X}\mathbf{w} - \mathbf{y}\|^2 = \mathbf{w}^\top(\math
 [그레이디언트 기하]{.kicker}
 
 <!--en:74437d8b-->
-- $n$ 개 편미분을 모두 쌓으면 **그레이디언트** $\nabla_{\mathbf{x}} f(\mathbf{x}) = \big[\frac{\partial f}{\partial x_1}, \ldots, \frac{\partial f}{\partial x_n}\big]^\top \in \mathbb{R}^n$ 이 된다.
+- $n$ 개 편도함수를 모두 쌓으면 **그레이디언트** $\nabla_{\mathbf{x}} f(\mathbf{x}) = \big[\frac{\partial f}{\partial x_1}, \ldots, \frac{\partial f}{\partial x_n}\big]^\top \in \mathbb{R}^n$ 이 된다.
 
 <!--en:0f24fd93-->
 - 코시–슈바르츠 부등식에 의해 $\nabla f(\mathbf{x})$ 와 각도 $\theta$ 를 이루는 단위 벡터 $\mathbf{u}$ 방향의 변화율은 $D_{\mathbf{u}} f(\mathbf{x}) = \nabla f(\mathbf{x})^\top \mathbf{u} = \|\nabla f(\mathbf{x})\|_2 \cos\theta$ 이다:
@@ -370,7 +370,7 @@ $(x_1, x_2) = (1, 2)$ 에서 $u = x_1 x_2$, $v = x_2^2$ 일 때 $z = u^2 + v$:
 - **순전파(파란색)**: $u = 2,\; v = 4 \implies z = 2^2 + 4 = 8$.
 
 <!--en:0f568de6-->
-- **역전파(빨간색)**: 상위 수반 도함수(adjoint)는 $\frac{\partial z}{\partial u} = 2u = 4$ 및 $\frac{\partial z}{\partial v} = 1$:
+- **역전파(빨간색)**: 상위 수반 도함수는 $\frac{\partial z}{\partial u} = 2u = 4$ 및 $\frac{\partial z}{\partial v} = 1$:
   $$\frac{\partial z}{\partial x_1} = 4 \cdot 2 = 8, \quad \frac{\partial z}{\partial x_2} = 4(1) + 1(4) = 8$$
 
 <!--en:6098f9b6-->
@@ -404,7 +404,7 @@ $(x_1, x_2) = (1, 2)$ 에서 $u = x_1 x_2$, $v = x_2^2$ 일 때 $z = u^2 + v$:
 임의의 아핀 사상 $\mathbf{u} = \mathbf{A}\mathbf{x} + \mathbf{b}$ 에서 $\mathbf{J}_{\mathbf{u}}(\mathbf{x}) = \mathbf{A}$ 이므로, $\nabla_{\mathbf{u}} y$ 를 역방향으로 전파하면 $\mathbf{A}^\top$ 가 곱해진다: $\nabla_{\mathbf{x}} y = \mathbf{A}^\top \nabla_{\mathbf{u}} y$.
 
 <!--en:dc5877d2-->
-::: {.slide title="연쇄 법칙에서 역전파로: 벡터–야코비 곱(VJP)"}
+::: {.slide title="연쇄 법칙에서 역전파로: 벡터–야코비 곱"}
 
 <!--en:37c3ee3d-->
 [순전파와 역전파]{.kicker}
@@ -427,13 +427,13 @@ $f'(x) \approx \frac{f(x+h) - f(x)}{h}$ 근사는 딥러닝에서 **두 가지 �
 <!--en:45c0f3f8-->
 1. **수치적 V자 오차 곡선**:
    - **너무 큰 $h$**: 테일러 절단 오차가 $O(h)$ 로 커진다(중심 차분은 $O(h^2)$).
-   - **너무 작은 $h$**: 거의 같은 부동 소수점 $f(x+h) - f(x)$ 의 뺄셈이 가수부 비트를 지워 버린다(**파국적 상쇄**, 오차 $\sim \epsilon / h$, `float32` 유효 숫자를 $\sim 4$ 자리로 제한).
+   - **너무 작은 $h$**: 거의 같은 부동소수점 $f(x+h) - f(x)$ 의 뺄셈이 가수부 비트를 지워 버린다(**파국적 상쇄**, 오차 $\sim \epsilon / h$, `float32` 유효 숫자를 $\sim 4$ 자리로 제한).
 
 <!--en:b6cf0bff-->
 2. **계산 비용의 $O(d)$ 폭증**: 가중치 $d = 10^9$ 개를 섭동시키려면 스텝당 **순전파가 $10^9 + 1$ 번** 필요하지만, 역방향 모드 자동 미분(§{sec_autograd})은 **역전파 한 번**이면 충분하다.
 
 <!--en:8e717126-->
-::: {.slide title="개념 확인: 그레이디언트, 등고선, 연쇄 법칙"}
+::: {.slide title="개념 점검: 그레이디언트, 등고선, 연쇄 법칙"}
 
 <!--en:929b7671-->
 [이해도 점검]{.kicker}
@@ -463,7 +463,7 @@ $f'(x) \approx \frac{f(x+h) - f(x)}{h}$ 근사는 딥러닝에서 **두 가지 �
 ::: {.slide title="요약: 미적분 대상, 형상, 기하 의미, 최적화 역할"}
 
 <!--en:c5a222f8-->
-[핵심 정리]{.kicker}
+[핵심 요약]{.kicker}
 
 <!--en:4db68606-->
 | 미적분 대상 | 수식 | 형상 | 기하학적 의미 | 딥러닝 역할 |
@@ -472,7 +472,7 @@ $f'(x) \approx \frac{f(x+h) - f(x)}{h}$ 근사는 딥러닝에서 **두 가지 �
 | **도함수** $f'(x)$ | $\lim_{h \to 0} \frac{f(x+h)-f(x)}{h}$ | `()` | $x$ 에서의 접선 기울기 | 1D 선형 근사 $f(x+h) \approx f(x) + f'(x)h$ |
 
 <!--en:66674809-->
-| **편미분** $\frac{\partial f}{\partial x_i}$ | $x_{j \neq i}$ 고정 시 도함수 | `()` | 축 $i$ 단면 기울기 | 단일 가중치 $w_i$ 에 대한 손실 민감도 |
+| **편도함수** $\frac{\partial f}{\partial x_i}$ | $x_{j \neq i}$ 고정 시 도함수 | `()` | 축 $i$ 단면 기울기 | 단일 가중치 $w_i$ 에 대한 손실 민감도 |
 
 <!--en:4d8c76bd-->
 | **그레이디언트** $\nabla_{\mathbf{x}} f(\mathbf{x})$ | $[\partial f/\partial x_1, \ldots, \partial f/\partial x_n]^\top$ | **`(n,)`** | 등고선에 $\perp$ 인 오르막 | 하강 스텝 $\mathbf{w} \leftarrow \mathbf{w} - \eta \nabla_{\mathbf{w}}\mathcal{L}$ |

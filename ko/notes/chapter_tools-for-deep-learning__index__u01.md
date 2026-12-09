@@ -1,0 +1,1 @@
+- `4bf478ec`: academic 합니다체 textbook tone (§1.1)

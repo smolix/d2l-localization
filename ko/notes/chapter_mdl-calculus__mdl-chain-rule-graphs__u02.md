@@ -14,3 +14,11 @@ fc0dffbe: Korean SOV word order reorders inline tokens.
 d4f5c287: Korean SOV word order reorders inline tokens.
 2b231e80: Korean SOV word order reorders inline tokens.
 326e6598: Korean SOV word order reorders inline tokens.
+- `b511dc74`: §2.1 solid compound 부동소수점
+- `2b5a03c6`: §2.4 place colon outside bold lead-in
+- `1312de57`: §2.4 place colon outside bold lead-in
+- `427a0e63`: §2.3 attach particle directly to inline code
+- `1b718c47`: §6.2 canonical kicker
+- `a47c490d`: §2.4 place colon outside bold lead-in
+- `b73da965`: §2.4 place colon outside bold lead-in
+- `557b98b6`: §2.4 place colon outside bold lead-in

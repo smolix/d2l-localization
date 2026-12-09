@@ -10,3 +10,5 @@ d800ba14: Korean SOV word order reorders inline tokens.
 1235f100: Korean SOV word order reorders inline tokens.
 fe1b9715: Korean SOV word order reorders inline tokens.
 41e774e8: Korean SOV word order reorders inline tokens.
+- `5381b9e7`: Nominalize proposition title and convert prose to 합니다체 (§1.1)
+- `9be41fd0`: Avoid '몇 배 낮아지는가' reduction phrasing (§4)

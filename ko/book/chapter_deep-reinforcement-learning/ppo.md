@@ -5,7 +5,7 @@
 :numref:`sec_deeprl` 및 :numref:`sec_actorcritic` 의 에이전트들은 여덟 개의 에피소드를 모으고 그레이디언트 스텝을 한 번 밟은 뒤 배치를 버립니다. 에이전트가 막대 균형을 잘 잡게 되면 그 여덟 에피소드는 사천 스텝의 경험에 달하는데, 그 모든 데이터가 단 한 번의 업데이트에만 쓰이는 셈입니다. 게다가 그 스텝에는 아무런 안전장치도 없습니다. 큰 업데이트 한 번이 정책을 아주 멀리 옮겨 놓는 일을 아무것도 막지 못하며, 다음 배치는 그 업데이트가 만들어 놓은 정책으로 수집됩니다. 배치 하나 위에서 여러 스텝을 밟을 수 있을까요, 그리고 얼마나 멀리까지 가도 될까요?
 
 <!--en:c14d7554-->
-답은 매개변수에 관한 사실 하나에서 출발합니다. 똑같은 크기의 매개변수 변화라도 어디서 출발하느냐에 따라 정책의 행동을 거의 바꾸지 않을 수도 있고 완전히 뒤바꾸어 놓을 수도 있으므로, 매개변수 공간에서의 스텝 크기는 정작 중요한 수량인 행동 변화량을 통제하지 못합니다. 2015년 John Schulman과 동료들은 바로 그 행동 변화량을 직접 통제 대상으로 삼았습니다. 신뢰 영역 정책 최적화(Trust Region Policy Optimization, TRPO)는 그러한 스텝이 얼마만큼의 개선을 보장하는지에 관한 정리를 길잡이 삼아 방문한 상태들에서 이전 행동 분포와 새 행동 분포 사이의 발산을 제한합니다 :cite:`Schulman.Levine.Abbeel.ea.2015`. 이태 뒤 근접 정책 최적화(Proximal Policy Optimization, PPO)는 이 제약 조건을 어떤 그레이디언트 옵티마이저로도 실행할 수 있는 클리핑된 목적 함수로 대체했습니다 :cite:`Schulman.Wolski.Dhariwal.ea.2017`. PPO는 시뮬레이션 로봇부터 인간 피드백 기반 언어 모델 미세 조정에 이르기까지 정책 경사 기법의 기본 표준으로 자리 잡았습니다 :cite:`ouyang2022training`.
+답은 매개변수에 관한 사실 하나에서 출발합니다. 똑같은 크기의 매개변수 변화라도 어디서 출발하느냐에 따라 정책의 행동을 거의 바꾸지 않을 수도 있고 완전히 뒤바꾸어 놓을 수도 있으므로, 매개변수 공간에서의 스텝 크기는 정작 중요한 수량인 행동 변화량을 통제하지 못합니다. 2015년 John Schulman과 동료들은 바로 그 행동 변화량을 직접 통제 대상으로 삼았습니다. 신뢰 영역 정책 최적화(trust region policy optimization, TRPO)는 그러한 스텝이 얼마만큼의 개선을 보장하는지에 관한 정리를 길잡이 삼아 방문한 상태들에서 이전 행동 분포와 새 행동 분포 사이의 발산을 제한합니다 :cite:`Schulman.Levine.Abbeel.ea.2015`. 이태 뒤 근접 정책 최적화(proximal policy optimization, PPO)는 이 제약 조건을 어떤 그레이디언트 옵티마이저로도 실행할 수 있는 클리핑된 목적 함수로 대체했습니다 :cite:`Schulman.Wolski.Dhariwal.ea.2017`. PPO는 시뮬레이션 로봇부터 인간 피드백 기반 언어 모델 미세 조정에 이르기까지 정책 경사 기법의 기본 표준으로 자리 잡았습니다 :cite:`ouyang2022training`.
 
 <!--en:4bd21aa9-->
 이 절에서는 두 기법을 모두 구축합니다. 먼저 행동 두 개짜리 정책을 통해 왜 매개변수 거리가 잘못된 척도인지 보입니다. 이어서 측도 변환을 도입해 이전 정책이 모은 배치로 새 정책을 정확히 평가하되 에피소드 길이에 따라 분산이 폭증하는 문제를 확인하고, 스텝당 비율 하나만 남겨 재사용을 실용적으로 만듭니다. 짧은 보조정리 하나가 그 근사에서 빠진 항을 정확히 짚어 주며, TRPO는 그 오차에 상한을 씌우고 PPO는 이를 클리핑합니다. 그런 다음 CartPole 위에서 배치 재사용이 환경 스텝을 얼마나 아껴 주는지, 클리핑이 없으면 무엇이 무너지는지, 그리고 정책이 훈련되는 동안 어떤 수치들을 지켜보아야 하는지 측정합니다.
@@ -86,7 +86,7 @@
 **명제**(성능 차이 보조정리, :citet:`Kakade.Langford.2002`).
 
 <!--en:bd822cb5-->
-**증명.** $V^{\pi_{\theta_{\textrm{old}}}}$ 를 줄여 $V$ 라 쓰자. 임의의 궤적을 따라 합 $\sum_t \gamma^t \big( r_t + \gamma V(s_{t+1}) - V(s_t) \big)$ 은 망원 상쇄된다. 내부의 $V$ 항들이 쌍으로 지워지고 마지막 항은 종료 상태에서 0이거나 $\gamma < 1$ 일 때 $t \to \infty$ 에서 사라지므로 남는 것은 $R(\tau) - V(s_0)$ 뿐이다. 이제 $\tau \sim P(\cdot;\, \theta)$ 아래에서 기댓값을 취하자. $(s_t, a_t)$ 가 주어졌을 때 다음 상태에 대한 $r_t + \gamma V(s_{t+1})$ 의 기댓값은 이전 정책의 벨만 방정식에 의해 $Q^{\pi_{\theta_{\textrm{old}}}}(s_t, a_t)$ 이므로 스텝 $t$ 의 항은 $\gamma^t\, \mathbb{E}\big[ A^{\textrm{old}}(s_t, a_t) \big]$ 가 된다. 반대편에서는 $\mathbb{E}[R(\tau)] = J(\theta)$ 이고 두 정책이 동일한 초기 분포에서 $s_0$ 를 뽑으므로 $\mathbb{E}[V(s_0)] = J(\theta_{\textrm{old}})$ 이다. $\blacksquare$
+**증명.** $V^{\pi_{\theta_{\textrm{old}}}}$ 를 줄여 $V$ 라 씁시다. 임의의 궤적을 따라 합 $\sum_t \gamma^t \big( r_t + \gamma V(s_{t+1}) - V(s_t) \big)$ 은 망원 상쇄됩니다. 내부의 $V$ 항들이 쌍으로 지워지고 마지막 항은 종료 상태에서 0이거나 $\gamma < 1$ 일 때 $t \to \infty$ 에서 사라지므로 남는 것은 $R(\tau) - V(s_0)$ 뿐입니다. 이제 $\tau \sim P(\cdot;\, \theta)$ 아래에서 기댓값을 취합시다. $(s_t, a_t)$ 가 주어졌을 때 다음 상태에 대한 $r_t + \gamma V(s_{t+1})$ 의 기댓값은 이전 정책의 벨만 방정식에 의해 $Q^{\pi_{\theta_{\textrm{old}}}}(s_t, a_t)$ 이므로 스텝 $t$ 의 항은 $\gamma^t\, \mathbb{E}\big[ A^{\textrm{old}}(s_t, a_t) \big]$ 가 됩니다. 반대편에서는 $\mathbb{E}[R(\tau)] = J(\theta)$ 이고 두 정책이 동일한 초기 분포에서 $s_0$ 를 뽑으므로 $\mathbb{E}[V(s_0)] = J(\theta_{\textrm{old}})$ 입니다. $\blacksquare$
 
 <!--en:f63c44e4-->
 이 보조정리는 새 정책 자신의 궤적들을 따라 합산한 이전 정책 어드밴티지만큼 새 정책이 개선된다고 말해 줍니다. 상태별로 항들을 묶으면 대리 목적 함수와의 비교가 정확해집니다. 스텝 $t$ 에 가중치 $\gamma^t$ 를 두어 정책이 방문하는 상태들의 분포를 나타낸 :numref:`sec_policygradient` 의 할인 상태 점유 분포를 $d^{\pi}_\gamma(s) = (1 - \gamma) \sum_{t \geq 0} \gamma^t \Pr(s_t = s)$ 라 합시다. 그러면 다음과 같습니다:
@@ -104,7 +104,7 @@
 앞서 정의한 $\hat{L}$ 은 여기서 인수 $\gamma^t$ 를 뺀 표본 추정치입니다. 모든 상태에서 이전 정책의 어드밴티지 평균은 0이므로 $\bar{L}(\theta_{\textrm{old}}) = 0$ 입니다. $\bar{L}$ 이 개선량을 제대로 예측하지 못하게 되기 전까지 $\theta$ 는 얼마나 멀리 움직일 수 있을까요? 답은 어느 상태에서든 일어나는 행동 분포의 최대 변화량으로 표현되는 하한입니다.
 
 <!--en:a20fa4d2-->
-**명제**(:citet:`Kakade.Langford.2002,Schulman.Levine.Abbeel.ea.2015`). *$\gamma < 1$ 및 $A_{\max} = \max_{s, a} \lvert A^{\textrm{old}}(s, a) \rvert$ 에 대해 다음이 성립한다:*
+**명제**(:citet:`Kakade.Langford.2002,Schulman.Levine.Abbeel.ea.2015`). *$\gamma < 1$ 및 $A_{\max} = \max_{s, a} \lvert A^{\textrm{old}}(s, a) \rvert$ 에 대해 다음이 성립합니다:*
 
 <!--en:0fc7cfe6-->
 대리 목적 함수는 모든 상태에서의 이전 행동 분포와 새 행동 분포 간 최대 쿨백–라이블러(KL) 발산에 비례하는 페널티 범위 안에서 정확합니다. :exref:`ex_ppo-monotonic-bound` 에서는 결합된 행동들로 두 정책을 나란히 실행하여 이 부등식을 유도합니다. $\theta = \theta_{\textrm{old}}$ 에서 부등식 양변이 모두 $J(\theta_{\textrm{old}})$ 와 같으므로 우변을 높이는 모든 스텝은 실제 수익도 높입니다. 즉 이 하한을 최대화하면 단조 개선(monotonic improvement)이 보장됩니다. 다만 상수 계수가 너무 커서 있는 그대로 쓰기는 어렵습니다. $\gamma = 0.99$ 에서 계수는 $A_{\max}$ 의 $4 \cdot 0.99 / 0.01^2 \approx 40{,}000$ 배에 달하므로 이 부등식이 보증해 주는 스텝은 극도로 작습니다.
@@ -306,7 +306,7 @@ PPO는 에이전트가 배치마다 여러 스텝을 밟게 해 주며 CartPole�
    :exlabel:`ex_ppo-standard-recipe`
 
 <!--en:b65e1265-->
-1. **단조 개선 하한**. ●● 이 문제에서는 :citet:`Schulman.Levine.Abbeel.ea.2015` 의 결합(coupling) 논증으로 :eqref:`eq_trpo_bound` 의 부등식을 유도합니다. $\gamma < 1$ 인 무한 지평 과제를 택하고 $\pi = \pi_{\theta_{\textrm{old}}}$, $\tilde{\pi} = \pi_\theta$, $A = A^{\textrm{old}}$, $\bar{A}(s) = \sum_a \tilde{\pi}(a \mid s)\, A(s, a)$ 라 씁시다. 전변동 거리(total variation distance) $D_{\textrm{TV}}(p, q) = \frac{1}{2} \sum_a |p(a) - q(a)|$ 에 대해 $\Delta_{\textrm{TV}} = \max_s D_{\textrm{TV}}\big(\pi(\cdot \mid s), \tilde{\pi}(\cdot \mid s)\big)$ 라 합시다.
+1. **단조 개선 하한**. ●● 이 문제에서는 :citet:`Schulman.Levine.Abbeel.ea.2015` 의 결합 논증으로 :eqref:`eq_trpo_bound` 의 부등식을 유도합니다. $\gamma < 1$ 인 무한 지평 과제를 택하고 $\pi = \pi_{\theta_{\textrm{old}}}$, $\tilde{\pi} = \pi_\theta$, $A = A^{\textrm{old}}$, $\bar{A}(s) = \sum_a \tilde{\pi}(a \mid s)\, A(s, a)$ 라 씁시다. 전변동 거리 $D_{\textrm{TV}}(p, q) = \frac{1}{2} \sum_a |p(a) - q(a)|$ 에 대해 $\Delta_{\textrm{TV}} = \max_s D_{\textrm{TV}}\big(\pi(\cdot \mid s), \tilde{\pi}(\cdot \mid s)\big)$ 라 합시다.
     1. :eqref:`eq_perf_diff` 의 보조정리로부터 $\pi$ 아래 시각 $t$ 의 상태 분포를 $s_t \sim \pi$ 로 표기할 때 $J(\theta) - J(\theta_{\textrm{old}}) = \sum_t \gamma^t \mathbb{E}_{s_t \sim \tilde{\pi}}\big[\bar{A}(s_t)\big]$ 이고 :eqref:`eq_pop_surrogate` 의 모집단 대리 함수가 $\bar{L}(\theta) = \sum_t \gamma^t \mathbb{E}_{s_t \sim \pi}\big[\bar{A}(s_t)\big]$ 임을 보이십시오.
     1. 전변동 거리가 $\Delta_{\textrm{TV}}$ 인 두 분포는 결합할 수 있습니다. 즉 모든 상태에서 주변 분포가 $\pi(\cdot \mid s)$, $\tilde{\pi}(\cdot \mid s)$ 이면서 $P(a \neq \tilde{a}) \leq \Delta_{\textrm{TV}}$ 를 만족하는 $(a, \tilde{a})$ 의 결합 분포가 존재합니다. $\mathbb{E}_{a \sim \pi}[A(s, a)] = 0$ 을 이용해 $|\bar{A}(s)| \leq 2\Delta_{\textrm{TV}} A_{\max}$ 임을 보이십시오.
     1. 동일한 초기 상태에서 매 스텝 결합된 행동들로 두 정책을 실행하고 $t$ 이전 스텝들 중 두 행동이 달랐던 횟수를 $m_t$ 라 합시다. 사건 $m_t = 0$ 위에서는 시각 $t$ 까지 두 궤적이 일치합니다. 다음이 성립함을 보이십시오:
@@ -353,7 +353,7 @@ PPO는 에이전트가 배치마다 여러 스텝을 밟게 해 주며 CartPole�
 [정책 공간의 기하학]{.kicker}
 
 <!--en:a48e41d5-->
-- 동일한 크기의 두 매개변수 스텝 $\Delta \theta = 2$ 아래 단일 매개변수 베르누이 정책 $\pi_\theta(a{=}1) = \sigma(\theta) = (1 + e^{-\theta})^{-1}$ 을 살펴보자(Achiam, 2017):
+- 동일한 크기의 두 매개변수 스텝 $\Delta \theta = 2$ 아래 1-매개변수 베르누이 정책 $\pi_\theta(a{=}1) = \sigma(\theta) = (1 + e^{-\theta})^{-1}$ 을 살펴보자(Achiam, 2017):
   - $\theta = 0$ (기울기 $\sigma'(0) = 0.25$): $\pi(a{=}1)$ 이 **$0.50 \to 0.88$** 로 뛴다.
   - $\theta = 6$ (기울기 $\sigma'(6) \approx 0.0025$): $\pi(a{=}1)$ 이 **$0.9975 \to 0.9997$** 로 거의 안 움직인다.
 
@@ -409,7 +409,7 @@ PPO는 에이전트가 배치마다 여러 스텝을 밟게 해 주며 CartPole�
 - **대리 오차**: 모집단 대리 함수 $\bar{L}(\theta)$ 는 새 상태 점유 분포 $d^{\pi_\theta}_\gamma(s)$ 를 이전 분포 $d^{\pi_{\theta_{\textrm{old}}}}_\gamma(s)$ 로 대체한 것뿐이다.
 
 <!--en:6b9d9925-->
-::: {.slide title="단조 개선과 신뢰 영역 상한 (TRPO)"}
+::: {.slide title="단조 개선과 신뢰 영역 상한(TRPO)"}
 
 <!--en:414a73ea-->
 [이론에서 TRPO로]{.kicker}
@@ -516,7 +516,7 @@ CartPole 설정(64유닛 `tanh` 층과 Adam 학습률 $10^{-2}$ 를 쓰는 `Acto
 ::: {.slide title="필요한 환경 스텝을 절반으로 줄이는 배치 재사용"}
 
 <!--en:a7187495-->
-[표본 효율성]{.kicker}
+[표본 효율]{.kicker}
 
 <!--en:5e025b69-->
 - $50{,}000$ 환경 스텝 상한의 8개 시드에서 배치당 **4에포크**는 1에포크($\ge 50{,}000$ 스텝)가 요구하는 스텝과 롤아웃의 절반인 **$\sim 25{,}000$ 스텝** 만에 수익 상한($475+$)에 닿는다.

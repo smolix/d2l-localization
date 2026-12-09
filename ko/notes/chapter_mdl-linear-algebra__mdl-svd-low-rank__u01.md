@@ -35,3 +35,31 @@ ffd7cb7c: Korean SOV word order reorders inline tokens.
 8aa8500f: Korean SOV word order reorders inline tokens.
 c675117a: Korean SOV word order reorders inline tokens.
 0401e6b4: Korean SOV word order reorders inline tokens.
+- `58ba3010`: ko/style.md §1.1: theorem statement in 합니다체
+- `d0680536`: ko/style.md §3.3.5: place parenthetical gloss outside bold emphasis markers
+- `94ab5a4e`: ko/style.md §2.1.C: solid compound 부동소수점
+- `37dfcf75`: ko/style.md §2.1.C: solid compound 부동소수점
+- `4cc5fccf`: ko/style.md §2.1.C: solid compound 부동소수점
+- `c1455a7b`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `6cda47d3`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `ef55f139`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `0279e1f4`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `a8c3cac7`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `fb35f186`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `1fbc43da`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `0a5b5b14`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `3ebde1a3`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `43def4c0`: ko/style.md §2.1.C: solid compound 부동소수점; ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `895624a0`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `87b68b3b`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `8800d6ef`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `e24b019b`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `65b49f33`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `bcdaf05a`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `ab12972a`: ko/style.md §2.1.C: solid compound 부동소수점
+- `32f43893`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `bafa107f`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `ff4cebcb`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `af7cdcdc`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `301f86d1`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides
+- `b02dc226`: ko/style.md §2.4 & §6.1: place colon/period outside bold lead-ins on slides

@@ -2,13 +2,13 @@
 # 윈도 어텐션과 선형 어텐션
 
 <!--en:41521434-->
-융합 커널(:numref:`sec_attention-at-scale`)은 $O(n^2)$ 중간 점수 행렬을 제거하지만, $\Theta(n^2 d)$ FLOP 연산 횟수와 키–값 캐시는 여전히 시퀀스 길이 $n$ 에 따라 커집니다. 그러나 100,000토큰짜리 문서를 처리할 때 대부분의 토큰은 주로 국소 문맥에 의존하며 가끔씩만 장거리 인출이 필요합니다.
+융합 커널(:numref:`sec_attention-at-scale`)은 $O(n^2)$ 중간 점수 행렬을 제거하지만, $\Theta(n^2 d)$ FLOP 연산 횟수와 KV 캐시는 여전히 시퀀스 길이 $n$ 에 따라 커집니다. 그러나 100,000토큰짜리 문서를 처리할 때 대부분의 토큰은 주로 국소 문맥에 의존하며 가끔씩만 장거리 인출이 필요합니다.
 
 <!--en:db30ddfc-->
 어텐션의 연산 비용을 $O(n)$ 으로 줄이는 대표적인 아키텍처 전략은 두 가지입니다.
 
 <!--en:be450e5b-->
-1. **슬라이딩 윈도 어텐션**(sliding-window attention) :cite:`child2019generating,beltagy2020longformer` 은 각 쿼리를 가장 최근의 $w$ 개 키로 제한하여 층당 연산량을 $O(nw)$ 로 줄이고 키–값 캐시 상한을 $w$ 개 토큰으로 묶습니다.
+1. **슬라이딩 윈도 어텐션**(sliding-window attention) :cite:`child2019generating,beltagy2020longformer` 은 각 쿼리를 가장 최근의 $w$ 개 키로 제한하여 층당 연산량을 $O(nw)$ 로 줄이고 KV 캐시 상한을 $w$ 개 토큰으로 묶습니다.
 
 <!--en:44fd3ece-->
 2. **선형 어텐션**(linear attention) :cite:`Katharopoulos.Vyas.Pappas.ea.2020` 은 소프트맥스 커널 $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ 를 인수분해 커널 $\phi(\mathbf{q})^\top \phi(\mathbf{k})$ 로 대체하여 키와 값을 고정 크기의 $d_h \times d_v$ 순환 상태 행렬에 누적할 수 있게 합니다.
@@ -89,7 +89,7 @@ cuDNN은 점수 행렬을 어떻게 타일링하는지 공개하지 않으므로
 ### 점수의 커널화
 
 <!--en:837adff3-->
-점수를 매길 쌍을 제한하는 대신 *선형 어텐션*(linear attention) :cite:`Katharopoulos.Vyas.Pappas.ea.2020` 은 음이 아닌 원소별 특성 사상(feature map) $\phi: \mathbb{R}^{d_h} \to \mathbb{R}_+^{d_h}$ 를 사용하여 지수 유사도 $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ 를 인수분해 커널 $K(\mathbf{q}, \mathbf{k}) = \phi(\mathbf{q})^\top \phi(\mathbf{k})$ 로 대체합니다. 행렬 곱셈의 결합법칙에 의해,
+점수를 매길 쌍을 제한하는 대신 *선형 어텐션* :cite:`Katharopoulos.Vyas.Pappas.ea.2020` 은 음이 아닌 원소별 특성 사상(feature map) $\phi: \mathbb{R}^{d_h} \to \mathbb{R}_+^{d_h}$ 를 사용하여 지수 유사도 $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ 를 인수분해 커널 $K(\mathbf{q}, \mathbf{k}) = \phi(\mathbf{q})^\top \phi(\mathbf{k})$ 로 대체합니다. 행렬 곱셈의 결합법칙에 의해,
 
 <!--en:90221679-->
 가 성립하므로 $n \times n$ 행렬 $\phi(\mathbf{Q})\phi(\mathbf{K})^\top$ 대신 $d_h \times d_v$ 요약 행렬을 먼저 계산할 수 있습니다. 인과적 마스크($s \le t$) 아래에서 분자와 분모 합 바깥으로 $\phi(\mathbf{q}_t)^\top$ 를 묶어 내면 다음을 얻습니다.
@@ -158,7 +158,7 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 ## 연습 문제
 
 <!--en:5486f914-->
-1. [code] **융합 커널의 타일 수**. 융합 커널은 $b \times b$ 점수 타일 단위로 작동하며 마스크가 타일 전체를 배제할 때만 해당 타일을 건너뜁니다. $T = n/b$ 라 합시다.
+1. [code] **융합 커널의 타일 수**. 융합 커널은 $b \times b$ 점수 타일 단위로 작동하며 마스크가 타일 전체를 배제할 때만 해당 타일을 건너뜁니다. $T = n/b$ 라 두십시오.
     1. 인과적 마스크가 $T^2$ 개 타일 중 $T(T+1)/2$ 개를 남기고, 자연수 $k < T$ 에 대한 너비 $w = kb$ 윈도가 $T(k + 1) - k(k + 1)/2$ 개를 남김을 보이십시오. `tiles_visited`로 두 개수를 확인하십시오. $w$ 가 $b$ 의 배수가 아닐 때는 타일 개수가 어떻게 변합니까?
     1. 여러 문서를 $n = 2048$ 토큰의 단일 시퀀스로 패킹하고 :numref:`sec_attention-scoring-functions` 의 마스크처럼 인과성과 "동일 문서" 조건을 결합합니다. $b = 128$ 로 `tiles_visited`를 사용하여 512토큰짜리 문서 네 개와 1,000, 600, 300, 148토큰짜리 문서들을 비교하십시오. 문서 경계가 타일 경계와 어긋날 때 왜 더 많은 타일 비용이 드는지 설명하십시오.
 
@@ -174,17 +174,17 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 <!--en:ffa857b6-->
 1. **정확한 특성 사상**. ● 소프트맥스 커널 $K(\mathbf{q}, \mathbf{k}) = \exp(\mathbf{q}^\top \mathbf{k} / \sqrt{d_h})$ 역시 인수분해되지만 무한히 많은 특성이 필요합니다.
     1. $K$ 를 테일러 급수로 전개하고, $p$ 차 항이 인자의 $p$-중 텐서곱으로 구성된 차원 $d_h^p$ 특성 사상 $\phi_p$ 에 대해 $\phi_p(\mathbf{q})^\top \phi_p(\mathbf{k})$ 와 같음을 보이십시오.
-    1. 급수를 $2$ 차 항 뒤에서 절단하십시오. 절단된 커널이 모든 $\mathbf{q}$ 와 $\mathbf{k}$ 쌍에 대해 양수여서 :eqref:`eq_linear-attn` 의 정규화 분모가 0이 될 수 없음을 보이고, $\phi_0$, $\phi_1$, $\phi_2$ 를 이어 붙인 특성 사상의 차원을 구하십시오. $d_h = 64$ 이고 값 너비가 $64$ 일 때 단정밀도에서 상태 $(\mathbf{S}, \mathbf{z})$ 의 크기와 소프트맥스 헤드의 키–값 캐시가 같은 크기에 도달하는 길이 $n$ 을 계산하십시오. 이러한 절단 방식이 바로 Based :cite:`Arora.Eyuboglu.Zhang.ea.2024` 의 특성 사상입니다.
-    1. 서로 다른 $\mathbf{x}_1, \ldots, \mathbf{x}_n$ 에 대해 성분이 $K(\mathbf{x}_i, \mathbf{x}_j)$ 인 $n \times n$ 행렬이 양의 정부호 행렬이라는 사실을 주어진 것으로 받아들입시다. 쿼리와 키가 일치할 때 차원 $D < n$ 인 어떤 특성 사상도 이 점들 위에서 $K$ 를 정확히 재현할 수 없음을 보이십시오.
+    1. 급수를 $2$ 차 항 뒤에서 절단하십시오. 절단된 커널이 모든 $\mathbf{q}$ 와 $\mathbf{k}$ 쌍에 대해 양수여서 :eqref:`eq_linear-attn` 의 정규화 분모가 0이 될 수 없음을 보이고, $\phi_0$, $\phi_1$, $\phi_2$ 를 이어 붙인 특성 사상의 차원을 구하십시오. $d_h = 64$ 이고 값 너비가 $64$ 일 때 단정밀도에서 상태 $(\mathbf{S}, \mathbf{z})$ 의 크기와 소프트맥스 헤드의 KV 캐시가 같은 크기에 도달하는 길이 $n$ 을 계산하십시오. 이러한 절단 방식이 바로 Based :cite:`Arora.Eyuboglu.Zhang.ea.2024` 의 특성 사상입니다.
+    1. 서로 다른 $\mathbf{x}_1, \ldots, \mathbf{x}_n$ 에 대해 성분이 $K(\mathbf{x}_i, \mathbf{x}_j)$ 인 $n \times n$ 행렬이 양의 정부호 행렬이라는 사실을 주어진 것으로 받아들이십시오. 쿼리와 키가 일치할 때 차원 $D < n$ 인 어떤 특성 사상도 이 점들 위에서 $K$ 를 정확히 재현할 수 없음을 보이십시오.
 
 <!--en:e3fd15be-->
-1. [code] **감쇠하는 상태**. ● :eqref:`eq_linear-attn-recurrence` 의 상태에 스칼라 감쇠 $\gamma \in (0, 1)$ 를 부여합시다.
+1. [code] **감쇠하는 상태**. ● :eqref:`eq_linear-attn-recurrence` 의 상태에 스칼라 감쇠 $\gamma \in (0, 1)$ 를 부여하십시오.
    $$\mathbf{S}_t = \gamma\, \mathbf{S}_{t-1} + \phi(\mathbf{k}_t)\,\mathbf{v}_t^\top, \qquad \mathbf{z}_t = \gamma\, \mathbf{z}_{t-1} + \phi(\mathbf{k}_t).$$
     1. 이제 병렬 형태가 위치 $t$ 의 출력에 대한 위치 $s$ 의 기여도에 $\gamma^{t-s}$ 가중치를 부여함을 보이고, `linear_attention_parallel`의 누적합을 $\gamma$ 의 거듭제곱으로 재스케일링하여 이를 구현하십시오.
     1. `linear_attention_recurrent`에 감쇠를 추가하고 $n = 512$, $\gamma = 0.99$ 에서 두 형태가 일치함을 확인하십시오.
     1. 이 재스케일링은 누적합 전에 위치 $s$ 에 $\gamma^{-s}$ 를 곱합니다. $\gamma = 0.9$ 와 $\gamma = 0.5$ 에서 각각 어떤 $n$ 이 되면 단정밀도 오버플로가 발생합니까?
     1. `linear_attention_chunked`에 감쇠를 추가하십시오. 각 위치를 소속 청크의 시작점 기준으로 재스케일링하고 감쇠 점화식으로 한 청크에서 다음 청크로 상태를 전달하십시오. $\gamma^{-c}$ 보다 큰 인자가 절대 나타나지 않음을 보이고 $\gamma = 0.5$, $n = 512$, $c = 64$ 에서 실행하여 순환 형태와 비교하십시오.
-    1. $\gamma = 0.99$ 일 때 가중치 $\gamma^{t-s}$ 가 $0.01$ 아래로 떨어지는 지연 거리(lag)를 계산하십시오. 어떤 과제가 $2000$ 위치 뒤의 토큰 하나를 회상해야 하고 그사이의 토큰들은 채움(filler) 토큰이라고 합시다. 왜 어떤 고정된 $\gamma$ 로도 목표 토큰과 채움 토큰 양쪽을 동시에 만족시킬 수 없는지, 그리고 각 토큰 자신의 입력으로부터 계산되는 감쇠율은 그 대신 무엇을 할 수 있는지 설명하십시오.
+    1. $\gamma = 0.99$ 일 때 가중치 $\gamma^{t-s}$ 가 $0.01$ 아래로 떨어지는 지연 거리를 계산하십시오. 어떤 과제가 $2000$ 위치 뒤의 토큰 하나를 회상해야 하고 그사이의 토큰들은 필러 토큰이라 가정하십시오. 왜 어떤 고정된 $\gamma$ 로도 목표 토큰과 채움 토큰 양쪽을 동시에 만족시킬 수 없는지, 그리고 각 토큰 자신의 입력으로부터 계산되는 감쇠율은 그 대신 무엇을 할 수 있는지 설명하십시오.
    :exlabel:`ex_attention-at-scale-decaying-state`
 
 <!--en:d968aeda-->
@@ -200,22 +200,22 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [동기]{.kicker}
 
 <!--en:d9617a11-->
-- FlashAttention은 HBM의 $O(n^2)$ 점수 행렬을 제거하지만, $n = 32{,}768$($b = 128$ 인 타일 행 $T = 256$ 개)에서 여전히 $T(T+1)/2 = \mathbf{32{,}896}$ 개의 타일을 방문하고 $32{,}768$ 개의 KV 토큰을 모두 캐싱합니다.
+- FlashAttention은 HBM의 $O(n^2)$ 점수 행렬을 제거하지만, $n = 32{,}768$($b = 128$ 인 타일 행 $T = 256$ 개)에서 여전히 $T(T+1)/2 = \mathbf{32{,}896}$ 개의 타일을 방문하고 $32{,}768$ 개의 KV 토큰을 모두 캐싱한다.
 
 <!--en:2069a223-->
-- 산술 연산을 $\Theta(n^2 d)$ 아래로 줄이고 생성 메모리에 상한을 두려면 **더 적은 쌍에 점수를 매기거나**(윈도: $511$ 개 타일) **유사도 커널을 인수분해**해야 합니다(선형 어텐션: $d_h \times d_v$ 상태).
+- 산술 연산을 $\Theta(n^2 d)$ 아래로 줄이고 생성 메모리에 상한을 두려면 **더 적은 쌍에 점수를 매기거나**(윈도: $511$ 개 타일) **유사도 커널을 인수분해**해야 한다(선형 어텐션: $d_h \times d_v$ 상태).
 
 <!--en:c512d92b-->
 ::: {.slide title="O(n) 어텐션으로 가는 두 가지 아키텍처 경로"}
 
 <!--en:5d233c39-->
-[설계 상충 관계]{.kicker}
+[설계 트레이드오프]{.kicker}
 
 <!--en:c4f28ad4-->
-- **경로 1 — 슬라이딩 윈도 어텐션:** 각 쿼리 $i$ 를 최근 $w$ 개 키($i - w < j \le i$)로 제한하여 $O(nw)$ 비용으로 국소적인 정확 소프트맥스 예리함을 보존합니다.
+- **경로 1 — 슬라이딩 윈도 어텐션**: 각 쿼리 $i$ 를 최근 $w$ 개 키($i - w < j \le i$)로 제한하여 $O(nw)$ 비용으로 국소적인 정확 소프트맥스 예리함을 보존한다.
 
 <!--en:9d141887-->
-- **경로 2 — 선형 어텐션:** $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ 를 음이 아닌 특성 사상 곱 $\phi(\mathbf{q})^\top\phi(\mathbf{k})$ 로 대체하여 과거의 모든 키/값을 고정 $d_h \times d_v$ 상태 행렬로 압축합니다.
+- **경로 2 — 선형 어텐션**: $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ 를 음이 아닌 특성 사상 곱 $\phi(\mathbf{q})^\top\phi(\mathbf{k})$ 로 대체하여 과거의 모든 키/값을 고정 $d_h \times d_v$ 상태 행렬로 압축한다.
 
 <!--en:4013534e-->
 ::: {.slide title="슬라이딩 윈도 어텐션: 인과적 띠 마스크"}
@@ -224,13 +224,13 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [국소 어텐션]{.kicker}
 
 <!--en:2edb9e62-->
-너비 $w$ 인 인과적 슬라이딩 윈도는 $j \le i$(인과성)이고 $i - j < w$(국소성)일 때만 쿼리 $i$ 가 키 $j$ 에 어텐션하도록 허용합니다.
+너비 $w$ 인 인과적 슬라이딩 윈도는 $j \le i$(인과성)이고 $i - j < w$(국소성)일 때만 쿼리 $i$ 가 키 $j$ 에 어텐션하도록 허용한다.
 
 <!--en:2e3195dd-->
-- **불리언 논리곱:** `window_mask(n, w)`는 `d2l.causal_mask(n)`과 오프셋 제약 `i[:, None] - i[None, :] < w`의 논리곱(`&`)입니다.
+- **불리언 논리곱**: `window_mask(n, w)`는 `d2l.causal_mask(n)`과 오프셋 제약 `i[:, None] - i[None, :] < w`의 논리곱(`&`)이다.
 
 <!--en:3838cff9-->
-- **선형 쌍 개수:** 인과 삼각형이 $n(n+1)/2$ 개의 활성 쌍을 남기는 반면 슬라이딩 띠는 최대 $nw$ 개의 쌍만 남깁니다($n = 32{,}768, w = 128$ 에서 $5.4 \times 10^8$ 대 $\approx 4.2 \times 10^6$).
+- **선형 쌍 개수**: 인과 삼각형이 $n(n+1)/2$ 개의 활성 쌍을 남기는 반면 슬라이딩 띠는 최대 $nw$ 개의 쌍만 남긴다($n = 32{,}768, w = 128$ 에서 $5.4 \times 10^8$ 대 $\approx 4.2 \times 10^6$).
 
 <!--en:27a1a8a5-->
 ::: {.slide title="적층 윈도 층에 걸친 수용 영역 확장"}
@@ -239,11 +239,11 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [다중 홉 전파]{.kicker}
 
 <!--en:44a7314d-->
-- 너비 $w$ 인 슬라이딩 윈도 층을 $L$ 겹 쌓으면 층마다 뒤쪽으로 최대 $w - 1$ 위치씩 나아갑니다.
+- 너비 $w$ 인 슬라이딩 윈도 층을 $L$ 겹 쌓으면 층마다 뒤쪽으로 최대 $w - 1$ 위치씩 나아간다.
   $$\textrm{Receptive Field}(L, w) = 1 + L(w - 1)$$
 
 <!--en:5fa10706-->
-- **이론적 도달 범위 대 실효 감쇠:** 거리 $\Delta$ 에 도달하려면 층 간 $\lceil \Delta / (w - 1) \rceil$ 홉이 필요하며, 균일 윈도 가중치($w = 4, L = 4$)에서 $\Delta = 12$ 의 경계 토큰은 가중치 $(1/4)^4 = 1/256$ 으로 도달합니다.
+- **이론적 도달 범위 대 실효 감쇠**: 거리 $\Delta$ 에 도달하려면 층 간 $\lceil \Delta / (w - 1) \rceil$ 홉이 필요하며, 균일 윈도 가중치($w = 4, L = 4$)에서 $\Delta = 12$ 의 경계 토큰은 가중치 $(1/4)^4 = 1/256$ 으로 도달한다.
 
 <!--en:19fbeaa7-->
 ::: {.slide title="윈도 층과 전역 어텐션 층의 교차 배치"}
@@ -252,11 +252,11 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [하이브리드 장문맥 아키텍처]{.kicker}
 
 <!--en:ac07ac06-->
-- 현대 장문맥 트랜스포머는 $r$ 개의 윈도 층마다 $1$ 개의 전체 전역 층을 교차 배치합니다.
+- 현대 장문맥 트랜스포머는 $r$ 개의 윈도 층마다 $1$ 개의 전체 전역 층을 교차 배치한다.
   $$\frac{\textrm{Hybrid Cache}}{\textrm{All-Global Cache}} = \frac{r \min(n, w) + n}{(r + 1)\,n} \;\xrightarrow{\;n \gg w\;}\; \frac{1}{r + 1}$$
 
 <!--en:5f253d61-->
-- **Gemma 3($r = 5, w = 1{,}024$):** 6번째 층마다 1-홉 전역 어텐션 경로를 보장하면서 $n = 128\text{K}$ 에서 KV 캐시를 **$17.3\%$** 로 축소합니다.
+- **Gemma 3($r = 5, w = 1{,}024$)**: 6번째 층마다 1-홉 전역 어텐션 경로를 보장하면서 $n = 128\text{K}$ 에서 KV 캐시를 **$17.3\%$** 로 축소한다.
 
 <!--en:8bb505fb-->
 ::: {.slide title="블록 띠 평가를 통한 O(nw) 비용 실현"}
@@ -265,7 +265,7 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [블록 구현]{.kicker}
 
 <!--en:d4e67c74-->
-밀집 $n \times n$ 행렬 곱에 `window_mask(n, w)`를 전달하면 여전히 $n^2$ 개 점수를 모두 계산합니다. 진정한 $O(nw)$ 시간과 메모리로 실행하기 위해 `windowed_attention`은 쿼리를 크기 $w$ 블록으로 타일링하고 각 블록을 자신 및 직전 키 블록과만 점수화합니다($2nw$ 개 점수).
+밀집 $n \times n$ 행렬 곱에 `window_mask(n, w)`를 전달하면 여전히 $n^2$ 개 점수를 모두 계산한다. 진정한 $O(nw)$ 시간과 메모리로 실행하기 위해 `windowed_attention`은 쿼리를 크기 $w$ 블록으로 타일링하고 각 블록을 자신 및 직전 키 블록과만 점수화한다($2nw$ 개 점수).
 
 <!--en:0f2239b1-->
 ::: {.slide title="융합 커널이 블록 마스크 타일 희소성을 활용하는 원리"}
@@ -274,12 +274,12 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [하드웨어 타일 건너뛰기]{.kicker}
 
 <!--en:acca214e-->
-- 타일 GPU 커널(FlashAttention, flex-attention류 커널, cuDNN)은 $n \times n$ 점수 행렬을 $b \times b$ 타일(보통 $b = 128$)로 분할하고 **$b^2$ 개 원소 전체가 마스킹되었을 때만** 타일을 건너뜁니다.
+- FlashAttention, flex-attention류 커널, cuDNN 등 타일 GPU 커널은 $n \times n$ 점수 행렬을 $b \times b$ 타일(보통 $b = 128$)로 분할하고 **$b^2$ 개 원소 전체가 마스킹되었을 때만** 타일을 건너뛴다.
 
 <!--en:03709e14-->
 - $n = 2{,}048$, $b = w = 128$($T = n/b = 16$ 타일 행)일 때:
-  - **인과적 마스크:** $256$ 개 타일 중 $T(T+1)/2 = 136$ 개 방문(**$53.1\%$**).
-  - **슬라이딩 윈도($w = 128$):** 행마다 대각 타일과 바로 왼쪽 이웃만 방문: $2T - 1 = 31$ 개 타일(**$12.1\%$**).
+  - **인과적 마스크**: $256$ 개 타일 중 $T(T+1)/2 = 136$ 개 방문(**$53.1\%$**).
+  - **슬라이딩 윈도($w = 128$)**: 행마다 대각 타일과 바로 왼쪽 이웃만 방문: $2T - 1 = 31$ 개 타일(**$12.1\%$**).
 
 <!--en:07b4d257-->
 ::: {.slide title="윈도 커널 대 밀집 인과 커널 벤치마크" layout="tight"}
@@ -288,13 +288,13 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [최대 32K까지의 실제 실행 시간 스케일링]{.kicker}
 
 <!--en:2dc398dd-->
-- 동일한 컴파일 `bfloat16` 융합 커널($H = 32, d_h = 64$) 안에서 $n = 512$ 부터 $n = 32{,}768$ 까지 밀집 인과 어텐션과 슬라이딩 윈도($w = 128$) 어텐션의 실행 시간을 측정합니다.
+- 동일한 컴파일 `bfloat16` 융합 커널($H = 32, d_h = 64$) 안에서 $n = 512$ 부터 $n = 32{,}768$ 까지 밀집 인과 어텐션과 슬라이딩 윈도($w = 128$) 어텐션의 실행 시간을 측정한다.
 
 <!--en:d7ba6423-->
-- **선형 대 이차 기울기:** $n = 2{,}048$ 위에서 밀집 실행 시간은 $n$ 이 두 배가 될 때마다 네 배로 느는 반면 윈도 실행 시간은 선형으로 늡니다(두 배당 $2\times$).
+- **선형 대 이차 기울기**: $n = 2{,}048$ 위에서 밀집 실행 시간은 $n$ 이 두 배가 될 때마다 네 배로 느는 반면 윈도 실행 시간은 선형으로 늘어난다(두 배당 $2\times$).
 
 <!--en:37e4d4b6-->
-- **$32\text{K}$ 에서 $> 30\times$ 가속:** 타일 비율 $64.4\times$ 의 절반~4분의 3 수준입니다. 타일 수는 방문한 모든 타일을 동일 작업량으로 간주하므로 이득의 상한이 됩니다.
+- **$32\text{K}$ 에서 $> 30\times$ 가속**: 타일 비율 $64.4\times$ 의 절반~4분의 3 수준이다. 타일 수는 방문한 모든 타일을 동일 작업량으로 간주하므로 이득의 상한이 된다.
 
 <!--en:6a9ac9a5-->
 ::: {.slide title="선형 어텐션: 유사도 커널 인수분해하기"}
@@ -303,11 +303,11 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [인수분해 커널]{.kicker}
 
 <!--en:10813951-->
-- **선형 어텐션**(Katharopoulos et al., 2020)은 $\phi(x) = \mathrm{elu}(x) + 1 > 0$ 에 대해 $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ 를 $K(\mathbf{q}, \mathbf{k}) = \phi(\mathbf{q})^\top \phi(\mathbf{k})$ 로 대체합니다.
+- **선형 어텐션**(Katharopoulos et al., 2020)은 $\phi(x) = \mathrm{elu}(x) + 1 > 0$ 에 대해 $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h})$ 를 $K(\mathbf{q}, \mathbf{k}) = \phi(\mathbf{q})^\top \phi(\mathbf{k})$ 로 대체한다.
   $$\bigl(\phi(\mathbf{Q})\,\phi(\mathbf{K})^\top\bigr)\,\mathbf{V} \;=\; \phi(\mathbf{Q})\,\bigl(\phi(\mathbf{K})^\top \mathbf{V}\bigr)$$
 
 <!--en:2e7187ec-->
-- **결합법칙 트릭:** $\phi(\mathbf{K})^\top \mathbf{V} \in \mathbb{R}^{d_h \times d_v}$ 를 먼저 계산하면 $n \times n$ 행렬을 전혀 만들지 않고 비용을 $\Theta(n^2 d_h)$ 에서 **$\Theta(n d_h d_v)$** 로 줄입니다.
+- **결합법칙 트릭**: $\phi(\mathbf{K})^\top \mathbf{V} \in \mathbb{R}^{d_h \times d_v}$ 를 먼저 계산하면 $n \times n$ 행렬을 전혀 만들지 않고 비용을 $\Theta(n^2 d_h)$ 에서 **$\Theta(n d_h d_v)$** 로 줄인다.
 
 <!--en:632b15be-->
 ::: {.slide title="빠른 가중치 RNN으로서의 인과적 선형 어텐션"}
@@ -316,11 +316,11 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [순환 행렬 상태]{.kicker}
 
 <!--en:e39a46e9-->
-- 인과적 마스크($s \le t$) 아래 합 바깥으로 $\phi(\mathbf{q}_t)^\top$ 를 묶어 내면 인과적 선형 어텐션은 정확한 점화식이 됩니다.
+- 인과적 마스크($s \le t$) 아래 합 바깥으로 $\phi(\mathbf{q}_t)^\top$ 를 묶어 내면 인과적 선형 어텐션은 정확한 점화식이 된다.
   $$\mathbf{o}_t^\top = \frac{\phi(\mathbf{q}_t)^\top \mathbf{S}_t}{\phi(\mathbf{q}_t)^\top \mathbf{z}_t + \epsilon}, \qquad \mathbf{S}_t = \mathbf{S}_{t-1} + \phi(\mathbf{k}_t)\,\mathbf{v}_t^\top$$
 
 <!--en:818751a9-->
-- **일정한 생성 상태 크기:** $(\mathbf{S}_t, \mathbf{z}_t)$ 는 시퀀스 길이 $n$ 에 상관없이 고정 크기 $d_h d_v + d_h$($d_h = d_v = 64$ 의 `float32`에서 $16.25\text{ KiB}$)를 가집니다.
+- **일정한 생성 상태 크기**: $(\mathbf{S}_t, \mathbf{z}_t)$ 는 시퀀스 길이 $n$ 에 상관없이 고정 크기 $d_h d_v + d_h$($d_h = d_v = 64$ 의 `float32`에서 $16.25\text{ KiB}$)를 가진다.
 
 <!--en:ebf61ddf-->
 ::: {.slide title="코드로 구현하는 병렬 및 순환 선형 어텐션"}
@@ -329,7 +329,7 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [동치인 두 가지 평가 방식]{.kicker}
 
 <!--en:70efb962-->
-상태 점화식 $\mathbf{S}_t = \sum_{s \le t} \phi(\mathbf{k}_s)\mathbf{v}_s^\top$ 은 프리픽스 합이므로 `cumsum`으로 병렬 평가하거나 한 스텝씩 순차 평가할 수 있습니다. 병렬(훈련용) 형태:
+상태 점화식 $\mathbf{S}_t = \sum_{s \le t} \phi(\mathbf{k}_s)\mathbf{v}_s^\top$ 은 프리픽스 합이므로 `cumsum`으로 병렬 평가하거나 한 스텝씩 순차 평가할 수 있다. 병렬(훈련용) 형태:
 
 <!--en:f1f2d486-->
 ::: {.slide title="코드로 구현하는 병렬 및 순환 선형 어텐션 (계속)"}
@@ -338,7 +338,7 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [동치인 두 가지 평가 방식]{.kicker}
 
 <!--en:d9e27076-->
-순환(생성용) 형태는 $(d_h, d_v)$ 상태를 유지하며 토큰마다 하나씩 갱신합니다.
+순환(생성용) 형태는 $(d_h, d_v)$ 상태를 유지하며 토큰마다 하나씩 갱신한다.
 
 <!--en:47f458fd-->
 ::: {.slide title="청크 선형 어텐션: 하드웨어 친화적 훈련"}
@@ -347,11 +347,11 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [청크 단위 병렬 형태]{.kicker}
 
 <!--en:dc37a9db-->
-- **청크 분해(Yang et al., 2024):** 시퀀스를 길이 $c$($c = 64$)인 $n/c$ 개 청크로 나누면, 청크 이전 상태 $(\mathbf{S}, \mathbf{z})$ 로 $t_0$ 에서 시작하는 청크에 대해:
+- **청크 분해(Yang et al., 2024)**: 시퀀스를 길이 $c$($c = 64$)인 $n/c$ 개 청크로 나누면, 청크 이전 상태 $(\mathbf{S}, \mathbf{z})$ 로 $t_0$ 에서 시작하는 청크에 대해:
   $$\mathbf{o}_t^\top = \frac{\phi(\mathbf{q}_t)^\top \mathbf{S} + \sum_{t_0 \le s \le t} \big(\phi(\mathbf{q}_t)^\top\phi(\mathbf{k}_s)\big)\,\mathbf{v}_s^\top}{\phi(\mathbf{q}_t)^\top \mathbf{z} + \sum_{t_0 \le s \le t} \phi(\mathbf{q}_t)^\top\phi(\mathbf{k}_s) + \epsilon}$$
 
 <!--en:11ae8593-->
-- $n/c$ 개의 청크 상태만 저장하면서 청크 간($\mathbf{Q}_p \mathbf{S}$) 항과 청크 내($\mathrm{tril}(\mathbf{Q}_p \mathbf{K}_p^\top)\mathbf{V}_c$) 항을 모두 밀집 텐서 코어 GEMM으로 실행합니다.
+- $n/c$ 개의 청크 상태만 저장하면서 청크 간($\mathbf{Q}_p \mathbf{S}$) 항과 청크 내($\mathrm{tril}(\mathbf{Q}_p \mathbf{K}_p^\top)\mathbf{V}_c$) 항을 모두 밀집 텐서 코어 GEMM으로 실행한다.
 
 <!--en:78c1bba5-->
 ::: {.slide title="청크 선형 어텐션 구현 및 검증"}
@@ -360,7 +360,7 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [청크 코드 및 동치성]{.kicker}
 
 <!--en:0cab97ec-->
-`linear_attention_chunked`는 나머지 두 형태와 `float32` 정밀도($\sim 10^{-7}$)로 일치합니다.
+`linear_attention_chunked`는 나머지 두 형태와 `float32` 정밀도($\sim 10^{-7}$)로 일치한다.
 
 <!--en:9b0ee779-->
 ::: {.slide title="선형 어텐션의 세 가지 실행 방식 비교"}
@@ -369,13 +369,13 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [시스템 비교]{.kicker}
 
 <!--en:86d14685-->
-- **병렬(`cumsum`):** $n$ 개의 상태 행렬을 모두 실체화하며($n = 16\text{K}$ 에서 $256\text{ MiB}$) 짧은 디버그 시퀀스에 유용합니다.
+- **병렬(`cumsum`)**: $n$ 개의 상태 행렬을 모두 실체화하며($n = 16\text{K}$ 에서 $256\text{ MiB}$) 짧은 디버그 시퀀스에 유용하다.
 
 <!--en:f301ba9f-->
-- **순환 루프:** 일정한 $16\text{ KiB}$ 상태(스텝당 $O(1)$)로 토큰별 생성에 이상적입니다.
+- **순환 루프**: 일정한 $16\text{ KiB}$ 상태(스텝당 $O(1)$)로 토큰별 생성에 이상적이다.
 
 <!--en:ad504271-->
-- **청크($c = 64$):** 텐서 코어 GEMM과 $64\times$ 작은 상태 메모리를 결합하여 빠른 병렬 훈련과 프리필을 지원합니다.
+- **청크($c = 64$)**: 텐서 코어 GEMM과 $64\times$ 절감된 상태 메모리를 결합하여 빠른 병렬 훈련과 프리필을 지원한다.
 
 <!--en:c822fc80-->
 ::: {.slide title="선형 어텐션의 한계: 용량과 예리함"}
@@ -384,61 +384,61 @@ GPU 훈련 중에 `linear_attention_parallel`에서 $n$ 개의 중간 행렬 $\m
 [근본적 한계]{.kicker}
 
 <!--en:a260c2f9-->
-유한 특성 사상 $\phi$ 를 사용해 끝없이 늘어나는 키–값 쌍 이력을 고정 $d_h \times d_v$ 행렬에 압축하면 두 가지 근본적인 인출 손실이 발생합니다.
+유한 특성 사상 $\phi$ 를 사용해 끝없이 늘어나는 키–값 쌍 이력을 고정 $d_h \times d_v$ 행렬에 압축하면 두 가지 근본적인 인출 손실이 발생한다.
 
 <!--en:a2443622-->
-- **1. 유한한 직교 용량($\le d_h$ 개 키):** $\mathbf{S}_t = \sum_{s \le t} \phi(\mathbf{k}_s)\mathbf{v}_s^\top$ 가 $\mathbb{R}^{d_h \times d_v}$ 에서 외적을 합산하므로 누화 없이 $\mathbf{v}_s$ 를 인출하려면 $s' \neq s$ 에 대해 $\phi(\mathbf{q}_t)$ 가 $\phi(\mathbf{k}_{s'})$ 와 직교해야 하며, 이는 최대 $d_h$ 개 키까지만 가능합니다.
+- **1. 유한한 직교 용량($\le d_h$ 개 키)**: $\mathbf{S}_t = \sum_{s \le t} \phi(\mathbf{k}_s)\mathbf{v}_s^\top$ 가 $\mathbb{R}^{d_h \times d_v}$ 에서 외적을 합산하므로 누화 없이 $\mathbf{v}_s$ 를 인출하려면 $s' \neq s$ 에 대해 $\phi(\mathbf{q}_t)$ 가 $\phi(\mathbf{k}_{s'})$ 와 직교해야 하며, 이는 최대 $d_h$ 개 키까지만 가능하다.
 
 <!--en:da78c2d3-->
-- **2. 온도 예리화 부재:** 소프트맥스에서는 $\mathbf{q} \mapsto \beta \mathbf{q}$ 스케일링이 점수 격차를 지수 증폭($e^{\beta\Delta} \to \infty$)시켜 1-핫 조회로 수렴합니다. 반면 $\phi(x) = \mathrm{elu}(x) + 1$ 에서는 큰 $\beta$ 에서 $\phi(\beta \mathbf{q}) \approx \beta\,\mathrm{relu}(\mathbf{q})$ 가 되어 **분자와 분모 사이에서 $\beta$ 가 상쇄**됩니다.
+- **2. 온도 예리화 부재**: 소프트맥스에서는 $\mathbf{q} \mapsto \beta \mathbf{q}$ 스케일링이 점수 격차를 지수 증폭($e^{\beta\Delta} \to \infty$)시켜 1-핫 조회로 수렴한다. 반면 $\phi(x) = \mathrm{elu}(x) + 1$ 에서는 큰 $\beta$ 에서 $\phi(\beta \mathbf{q}) \approx \beta\,\mathrm{relu}(\mathbf{q})$ 가 되어 **분자와 분모 사이에서 $\beta$ 가 상쇄**된다.
 
 <!--en:aa1a6cf0-->
 ::: {.slide title="엔지니어링 가이드: 어텐션 메커니즘 선택하기"}
 
 <!--en:79da16e4-->
-[아키텍처 선택 지침]{.kicker}
+[아키텍처 선택 가이드]{.kicker}
 
 <!--en:611485e1-->
-- **단·중문맥($n \le 32\text{K}$):** 정확한 융합 FlashAttention($\Theta(n^2 d)$ 시간, 완전한 1-홉 회상).
+- **단·중문맥($n \le 32\text{K}$)**: 정확한 융합 FlashAttention($\Theta(n^2 d)$ 시간, 완전한 1-홉 회상).
 
 <!--en:9aa817bd-->
-- **장문맥($n = 128\text{K}\text{--}1\text{M}$):** 슬라이딩 윈도와 주기적 전역 층 교차 배치(예: Gemma 3 $5{:}1$ 스케줄은 KV 캐시를 $17\%$ 로 축소).
+- **장문맥($n = 128\text{K}\text{--}1\text{M}$)**: 슬라이딩 윈도와 주기적 전역 층 교차 배치(예: Gemma 3 $5{:}1$ 스케줄은 KV 캐시를 $17\%$ 로 축소).
 
 <!--en:10dee32b-->
-- **고정 상태 스트리밍:** 입력 의존적 감쇠 게이트 $\gamma_t$ 를 갖춘 게이트형 선형 어텐션 / 현대적 RNN + 하이브리드 소프트맥스 층.
+- **고정 상태 스트리밍**: 입력 의존적 감쇠 게이트 $\gamma_t$ 를 갖춘 게이트형 선형 어텐션 / 현대적 RNN + 하이브리드 소프트맥스 층.
 
 <!--en:0ace03ab-->
 ::: {.slide title="개념 점검: 타일, 캐시 및 선형 커널"}
 
 <!--en:929b7671-->
-[개념 점검]{.kicker}
+[이해도 점검]{.kicker}
 
 <!--en:e2f7e05b-->
-1. **타일보다 작은 윈도 너비:** 시퀀스 길이 $n = 2{,}048$($T = 16$ 타일 행)에서 타일 크기 $b = 128$ 인 융합 커널은 너비 $w = 128$ 인 인과 윈도에 대해 $2T - 1 = 31$ 개의 타일을 방문합니다. 윈도를 $w = 32$ 로 줄이면 커널은 몇 개의 $128 \times 128$ 타일을 방문합니까?
+1. **타일보다 작은 윈도 너비**: 시퀀스 길이 $n = 2{,}048$($T = 16$ 타일 행)에서 타일 크기 $b = 128$ 인 융합 커널은 너비 $w = 128$ 인 인과 윈도에 대해 $2T - 1 = 31$ 개의 타일을 방문한다. 윈도를 $w = 32$ 로 줄이면 커널은 몇 개의 $128 \times 128$ 타일을 방문하는가?
 
 <!--en:dacbd070-->
-2. **ReLU 특성 사상 스케일링:** 선형 어텐션에서 $\phi(x) = \mathrm{relu}(x)$ 를 쓰고 쿼리 벡터 $\mathbf{q}_t$ 에 $\beta = 16$ 을 곱하면($\phi(\mathbf{q}_t)^\top \mathbf{z}_t > 0$ 가정) 어텐션 가중치는 얼마나 변합니까?
+2. **ReLU 특성 사상 스케일링**: 선형 어텐션에서 $\phi(x) = \mathrm{relu}(x)$ 를 쓰고 쿼리 벡터 $\mathbf{q}_t$ 에 $\beta = 16$ 을 곱하면($\phi(\mathbf{q}_t)^\top \mathbf{z}_t > 0$ 가정) 어텐션 가중치는 얼마나 변하는가?
 
 <!--en:d80f2efd-->
-3. **2차 테일러 특성 사상(Based):** $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h}) \approx 1 + \frac{\mathbf{q}^\top\mathbf{k}}{\sqrt{d_h}} + \frac{(\mathbf{q}^\top\mathbf{k})^2}{2d_h}$ 를 전개하면 차원 $D = 1 + d_h + d_h^2$ 인 특성 사상으로 인수분해됩니다. $d_h = 64$ 일 때 상태 $\mathbf{S}_t \in \mathbb{R}^{D \times d_v}$($d_v = 64$)의 크기는 얼마이며, 소프트맥스 KV 캐시는 어떤 시퀀스 길이 $n$ 에서 이를 넘어섭니까?
+3. **2차 테일러 특성 사상(Based)**: $\exp(\mathbf{q}^\top\mathbf{k}/\sqrt{d_h}) \approx 1 + \frac{\mathbf{q}^\top\mathbf{k}}{\sqrt{d_h}} + \frac{(\mathbf{q}^\top\mathbf{k})^2}{2d_h}$ 를 전개하면 차원 $D = 1 + d_h + d_h^2$ 인 특성 사상으로 인수분해된다. $d_h = 64$ 일 때 상태 $\mathbf{S}_t \in \mathbb{R}^{D \times d_v}$($d_v = 64$)의 크기는 얼마이며, 소프트맥스 KV 캐시는 어떤 시퀀스 길이 $n$ 에서 이를 넘어서는가?
 
 <!--en:07dcea37-->
 ::: {.slide title="개념 점검: 타일, 캐시 및 선형 커널 (정답)"}
 
 <!--en:929b7671-2-->
-[개념 점검]{.kicker}
+[이해도 점검]{.kicker}
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:bc4d5998-->
-1. **여전히 $31$ 개 타일입니다.** 커널은 완전히 비어 있는 $128 \times 128$ 타일만 건너뛰므로 $2 \le w \le 128$ 인 모든 윈도는 경계를 넘어 왼쪽 이웃 타일까지 걸치게 되어 똑같은 $2T - 1 = 31$ 개 타일을 방문합니다.
+1. **여전히 $31$ 개 타일이다.** 커널은 완전히 비어 있는 $128 \times 128$ 타일만 건너뛰므로 $2 \le w \le 128$ 인 모든 윈도는 경계를 넘어 왼쪽 이웃 타일까지 걸치게 되어 똑같은 $2T - 1 = 31$ 개 타일을 방문한다.
 
 <!--en:31cbd9c5-->
-2. **전혀 변하지 않습니다.** $\mathrm{relu}(16x) = 16\,\mathrm{relu}(x)$ 는 1차 양의 동차함수이므로 인자 $16$ 이 분자와 분모 사이에서 항등적으로 상쇄됩니다.
+2. **전혀 변하지 않는다.** $\mathrm{relu}(16x) = 16\,\mathrm{relu}(x)$ 는 1차 양의 동차함수이므로 인자 $16$ 이 분자와 분모 사이에서 항등적으로 상쇄된다.
 
 <!--en:356a13ac-->
-3. **$D = 1 + 64 + 4{,}096 = 4{,}161$** 이므로 $\mathbf{S}_t$ 는 $4{,}161 \times 64$ 개의 부동소수점 수(fp32에서 $1.02\text{ MiB}$)를 담으며, 이는 **$n = 2{,}081$ 토큰**에서 소프트맥스 KV 캐시(토큰당 $2 \times 64$ 개 부동소수점 수)와 같아집니다.
+3. **$D = 1 + 64 + 4{,}096 = 4{,}161$** 이므로 $\mathbf{S}_t$ 는 $4{,}161 \times 64$ 개의 부동소수점 수(fp32에서 $1.02\text{ MiB}$)를 담으며, 이는 **$n = 2{,}081$ 토큰**에서 소프트맥스 KV 캐시(토큰당 $2 \times 64$ 개 부동소수점 수)와 같아진다.
 
 <!--en:7da8e1ec-->
 ::: {.slide title="요약: 윈도 어텐션과 선형 어텐션"}

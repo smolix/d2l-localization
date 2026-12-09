@@ -11,7 +11,7 @@
 원인은 곡률입니다. 가파른 $y$ 축을 따라 안전할 만큼 짧은 스텝은 완만한 $x$ 축을 따라서는 기어가듯 움직입니다. 최적의 고정 학습률을 쓰더라도 오차를 $10^6$ 분의 1(유효 숫자 여섯 자리 정확도)로 줄이는 데 $69$ 번의 반복이 필요합니다. 곡률 비율을 이 장의 관통 예제 $\tfrac12(x_1^2 + 1000\,x_2^2)$ 처럼 $1000$ 으로 늘리면 경사 하강법은 $6{,}908$ 스텝을 필요로 합니다. 여기에 모멘텀을 더하면 이 횟수가 $315$ 스텝으로 내려갑니다. 아래에서는 모든 숫자를 암산으로 검산하기 쉽도록 헤세 행렬이 $\mathrm{diag}(1, 10)$ 인 완만한 그릇 위에서 손 계산을 전개하고, 더 뻣뻣한 관통 예제에 대응하는 반복 횟수를 함께 제시하겠습니다.
 
 <!--en:8bf0f06f-->
-분석은 세 단계로 진행합니다. 첫째, 매끄러움을 정식화하여 :numref:`sec_mdl-multivariable_calculus` 의 국소 선형 근사를 유한한 스텝에 대한 보장으로 격상시킴으로써 하강 보조정리(:eqref:`eq_mdl-opt-descent-lemma`)를 도출합니다. 둘째, 이차함수 위에서 경사 하강법을 정확히 풀어 곡률의 비율이 조건수로 자연스럽게 등장하며 최적 스텝(:eqref:`eq_mdl-opt-optimal-step`)을 결정함을 보입니다. 셋째, 모멘텀을 도입하고 $\sqrt\kappa$ 수렴 법칙(:eqref:`eq_mdl-opt-hb-rate`)을 유도합니다. 이 절 전반에서 다루는 기법들은 곡률을 직접 모델링하지 않고 그 한계를 존중할 뿐이며, 뉴턴 방법처럼 곡률을 직접 모델링하는 기법은 :numref:`sec_mdl-curvature-methods` 에서 다룹니다. 또한 여기서는 정확한 그레이디언트를 가정하고 미니배치 훈련의 잡음 섞인 그레이디언트는 :numref:`sec_mdl-stochastic-gradient-methods` 에서 다룹니다. 아래의 모든 코드는 순수 NumPy로 작성되어 각 업데이트를 수식과 곧바로 대조해 읽을 수 있습니다.
+분석은 세 단계로 전개합니다. 첫째, 매끄러움을 정식화하여 :numref:`sec_mdl-multivariable_calculus` 의 국소 선형 근사를 유한한 스텝에 대한 보장으로 격상시킴으로써 하강 보조정리(:eqref:`eq_mdl-opt-descent-lemma`)를 도출합니다. 둘째, 이차함수 위에서 경사 하강법을 정확히 풀어 곡률의 비율이 조건수로 자연스럽게 등장하며 최적 스텝(:eqref:`eq_mdl-opt-optimal-step`)을 결정함을 보입니다. 셋째, 모멘텀을 도입하고 $\sqrt\kappa$ 수렴 법칙(:eqref:`eq_mdl-opt-hb-rate`)을 유도합니다. 이 절 전반에서 다루는 기법들은 곡률을 직접 모델링하지 않고 그 한계를 존중할 뿐이며, 뉴턴법처럼 곡률을 직접 모델링하는 기법은 :numref:`sec_mdl-curvature-methods` 에서 다룹니다. 또한 여기서는 정확한 그레이디언트를 가정하고 미니배치 훈련의 잡음 섞인 그레이디언트는 :numref:`sec_mdl-stochastic-gradient-methods` 에서 다룹니다. 아래의 모든 코드는 순수 NumPy로 작성되어 각 업데이트를 수식과 곧바로 대조해 읽을 수 있습니다.
 
 <!--en:7ad2277a-->
 ## 하강 방향과 매끄러움
@@ -29,16 +29,16 @@
 1차 근사에서 함숫값 변화량은 단순히 $\eta$ 에 방향 도함수 $\nabla f(\mathbf{x})^\top \mathbf{d}$ 를 곱한 값입니다. $\nabla f(\mathbf{x})^\top \mathbf{d} < 0$ 일 때마다 $\mathbf{d}$ 를 $\mathbf{x}$ 에서의 **하강 방향**(descent direction)이라 부릅니다.
 
 <!--en:f16c6ba1-->
-**명제 (하강 방향과 최급강하 방향).** *$f$ 가 $\mathbf{x}$ 에서 미분 가능하고 $\nabla f(\mathbf{x}) \neq \mathbf{0}$ 이라 하자.*
+**명제 (하강 방향과 최급강하 방향).** *$f$ 가 $\mathbf{x}$ 에서 미분 가능하고 $\nabla f(\mathbf{x}) \neq \mathbf{0}$ 이라 합시다.*
 
 <!--en:f51e7d57-->
-1. *$\nabla f(\mathbf{x})^\top \mathbf{d} < 0$ 이면 충분히 작은 모든 $\eta > 0$ 에 대해 $f(\mathbf{x} + \eta\,\mathbf{d}) < f(\mathbf{x})$ 이다.*
+1. *$\nabla f(\mathbf{x})^\top \mathbf{d} < 0$ 이면 충분히 작은 모든 $\eta > 0$ 에 대해 $f(\mathbf{x} + \eta\,\mathbf{d}) < f(\mathbf{x})$ 입니다.*
 
 <!--en:915e23af-->
-2. *모든 단위 벡터 가운데 방향 도함수는 정규화된 음의 그레이디언트에서 유일하게 최소화된다:*
+2. *모든 단위 벡터 가운데 방향 도함수는 정규화된 음의 그레이디언트에서 유일하게 최소화됩니다:*
 
 <!--en:9fda6ef0-->
-**증명.** 첫째 주장을 보이기 위해 $\varphi(\eta) = f(\mathbf{x} + \eta\,\mathbf{d})$ 라 정의하자. 연쇄 법칙에 의해 $\varphi'(0) = \nabla f(\mathbf{x})^\top \mathbf{d} < 0$ 이므로, 충분히 작은 모든 $\eta > 0$ 에서 차분 몫 $(\varphi(\eta) - \varphi(0))/\eta$ 는 엄격하게 음수이며 따라서 $\varphi(\eta) < \varphi(0)$ 이다. 둘째 주장의 경우 코시–슈바르츠 부등식에 의해 모든 단위 벡터 $\mathbf{d}$ 에 대해 $\nabla f(\mathbf{x})^\top \mathbf{d} \ge -\|\nabla f(\mathbf{x})\|\,\|\mathbf{d}\| = -\|\nabla f(\mathbf{x})\|$ 가 성립하며, 등호가 성립할 필요충분조건은 $\mathbf{d}$ 가 $\nabla f(\mathbf{x})$ 의 음의 스칼라 배인 것이다. 그러한 유일한 단위 벡터는 $-\nabla f(\mathbf{x})/\|\nabla f(\mathbf{x})\|$ 이며 이 벡터가 하한을 달성한다. $\blacksquare$
+**증명.** 첫째 주장을 보이기 위해 $\varphi(\eta) = f(\mathbf{x} + \eta\,\mathbf{d})$ 라 정의합시다. 연쇄 법칙에 의해 $\varphi'(0) = \nabla f(\mathbf{x})^\top \mathbf{d} < 0$ 이므로, 충분히 작은 모든 $\eta > 0$ 에서 차분 몫 $(\varphi(\eta) - \varphi(0))/\eta$ 는 엄격하게 음수이며 따라서 $\varphi(\eta) < \varphi(0)$ 입니다. 둘째 주장의 경우 코시–슈바르츠 부등식에 의해 모든 단위 벡터 $\mathbf{d}$ 에 대해 $\nabla f(\mathbf{x})^\top \mathbf{d} \ge -\|\nabla f(\mathbf{x})\|\,\|\mathbf{d}\| = -\|\nabla f(\mathbf{x})\|$ 가 성립하며, 등호가 성립할 필요충분조건은 $\mathbf{d}$ 가 $\nabla f(\mathbf{x})$ 의 음의 스칼라 배인 것입니다. 그러한 유일한 단위 벡터는 $-\nabla f(\mathbf{x})/\|\nabla f(\mathbf{x})\|$ 이며 이 벡터가 하한을 달성합니다. $\blacksquare$
 
 <!--en:11b66a64-->
 도입부 그릇의 $(2, 1)$ 에서 가장 가파른 단위 방향은 $-(2, 10)/\sqrt{104} = (-0.196, -0.981)$ 이고 기울기는 $-\|\nabla f\| = -10.198$ 입니다. 좌표축 방향 $(-1, 0)$ 역시 내리막을 가리키지만 기울기는 $-2$ 로 훨씬 완만합니다. 사실 하강 방향은 $-\nabla f$ 와 예각을 이루는 벡터들의 열린 반공간 전체를 채우며, 음의 그레이디언트는 그중 가장 가파른 방향 하나를 골라낼 뿐입니다. 이 명제는 기울기(무한히 짧은 스텝의 극한)를 지배하므로, 이제 네 개의 단위 방향에 걸쳐 작은 유한 스텝 $\eta = 0.01$ 에서의 실제 감소량을 이 기울기가 얼마나 충실히 예측하는지 확인해 봅시다.
@@ -56,7 +56,7 @@ $\eta = 0.01$ 에서 각 실제 변화량은 방향 기울기에 $\eta$ 를 곱�
 이 절 전반에서 $k$ 는 반복 인덱스를 나타내며 $\mathbf{g}_k = \nabla f(\mathbf{x}_k)$ 로 줄여 씁니다. 1차 테일러 전개는 방향 $-\mathbf{g}_k$ 를 정당화해 주었지만 그 방향을 어디까지 신뢰할지는 알려 주지 않습니다. 반복해가 충분히 멀리 이동해 그레이디언트가 크게 달라지고 나면 $\mathbf{g}_k$ 는 더 이상 $f$ 를 제대로 설명하지 못합니다. 유한한 스텝 크기를 보증하려면 그레이디언트가 변할 수 있는 속도에 상한을 두어야 합니다.
 
 <!--en:6293e642-->
-**정의 ($L$-매끄러움).** 미분 가능한 함수 $f$ 는 그레이디언트가 단위 거리당 최대 $L$ 만큼 변할 때 **$L$-매끄러운**(L-smooth) 함수라 한다:
+**정의 ($L$-매끄러움).** 미분 가능한 함수 $f$ 는 그레이디언트가 단위 거리당 최대 $L$ 만큼 변할 때 **$L$-매끄러운**(L-smooth) 함수라 합니다:
 
 <!--en:c415e265-->
 $f$ 가 두 번 연속 미분 가능할 때 $L$-매끄러움은 헤세 행렬의 모든 고윳값이 $[-L, L]$ 안에 놓인다는 조건과 동치입니다. 고윳값이 유계이면 $\mathbf{y}$ 에서 $\mathbf{x}$ 까지의 선분을 따라 헤세 행렬을 적분하여 :eqref:`eq_mdl-opt-smoothness` 의 부등식을 얻고, 역방향은 차분 몫의 극한을 취하면 따릅니다(:exref:`ex_mdl-gradient-based-optimization-smoothness-constants` 의 (a)번). 요컨대 $L$ 은 모든 방향의 곡률에 상한을 씌웁니다. 도입부 그릇은 상수 헤세 행렬 $\mathrm{diag}(1, 10)$ 을 가지므로 $L = 10$ 입니다. 반면 곡률이 한없이 커지는 함수는 전역 매끄러움 상수를 갖지 않습니다. 예컨대 $\tfrac14 x^4$ 는 $f''(x) = 3x^2$ 이므로 유한한 전역 상수 $L$ 이 존재하지 않으며, 이러한 경우는 잠시 후 백트래킹 직선 탐색으로 다룰 것입니다.
@@ -68,19 +68,19 @@ $f$ 가 두 번 연속 미분 가능할 때 $L$-매끄러움은 헤세 행렬의
 기하학적으로 $f$ 의 그래프는 $\mathbf{x}$ 에서의 접평면 위로 거리 제곱의 $\tfrac{L}{2}$ 배보다 더 높이 솟아오를 수 없습니다. 이 부등식을 증명하기에 앞서 경사 스텝 $\mathbf{y} = \mathbf{x} - \eta\,\mathbf{g}$ 를 대입해 두 항이 어떻게 경쟁하는지 살펴봅시다. 선형 1차 감소량 $\eta\,\|\mathbf{g}\|^2$ 은 $\eta$ 에 비례해 커지는 반면, 이차 곡률 페널티 $\tfrac{L}{2}\eta^2\|\mathbf{g}\|^2$ 은 $\eta^2$ 으로 커집니다. 작은 $\eta$ 에서는 선형 감소량이 이기지만 $\eta = 2/L$ 에서 두 항이 정확히 상쇄됩니다.
 
 <!--en:018bd01e-->
-**명제 (하강 보조정리).** *$f$ 가 $L$-매끄러운 함수이면 :eqref:`eq_mdl-opt-gd-step` 의 경사 스텝은 다음을 만족한다:*
+**명제 (하강 보조정리).** *$f$ 가 $L$-매끄러운 함수이면 :eqref:`eq_mdl-opt-gd-step` 의 경사 스텝은 다음을 만족합니다:*
 
 <!--en:0e55d43e-->
-*특히 $0 < \eta < 2/L$ 이고 $\mathbf{g}_k \neq \mathbf{0}$ 일 때마다 $f$ 는 엄격하게 감소한다. 보장되는 감소량은 $\eta = 1/L$ 에서 최대화되며, 이때 $f(\mathbf{x}_{k+1}) \le f(\mathbf{x}_k) - \tfrac{1}{2L}\|\mathbf{g}_k\|^2$ 이다.*
+*특히 $0 < \eta < 2/L$ 이고 $\mathbf{g}_k \neq \mathbf{0}$ 일 때마다 $f$ 는 엄격하게 감소합니다. 보장되는 감소량은 $\eta = 1/L$ 에서 최대화되며, 이때 $f(\mathbf{x}_{k+1}) \le f(\mathbf{x}_k) - \tfrac{1}{2L}\|\mathbf{g}_k\|^2$ 입니다.*
 
 <!--en:ef0294e1-->
-**증명.** 먼저 :eqref:`eq_mdl-opt-quadratic-ceiling` 의 이차 상한을 확립하자. $t \in [0, 1]$ 에 대해 $\psi(t) = f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))$ 를 통해 $f$ 를 $\mathbf{x}$ 와 $\mathbf{y}$ 사이의 선분으로 제한하면 $\psi'(t) = \nabla f(\mathbf{x} + t(\mathbf{y}-\mathbf{x}))^\top (\mathbf{y} - \mathbf{x})$ 이다. 미적분학의 기본 정리, 코시–슈바르츠 부등식, :eqref:`eq_mdl-opt-smoothness` 의 립시츠 조건을 차례로 적용하면 다음을 얻는다:
+**증명.** 먼저 :eqref:`eq_mdl-opt-quadratic-ceiling` 의 이차 상한을 확립합시다. $t \in [0, 1]$ 에 대해 $\psi(t) = f(\mathbf{x} + t(\mathbf{y} - \mathbf{x}))$ 를 통해 $f$ 를 $\mathbf{x}$ 와 $\mathbf{y}$ 사이의 선분으로 제한하면 $\psi'(t) = \nabla f(\mathbf{x} + t(\mathbf{y}-\mathbf{x}))^\top (\mathbf{y} - \mathbf{x})$ 입니다. 미적분학의 기본 정리, 코시–슈바르츠 부등식, :eqref:`eq_mdl-opt-smoothness` 의 립시츠 조건을 차례로 적용하면 다음을 얻습니다:
 
 <!--en:6ce317e1-->
-여기에 경사 스텝 $\mathbf{y} = \mathbf{x}_k - \eta\,\mathbf{g}_k$ 를 대입하면 다음과 같다:
+여기에 경사 스텝 $\mathbf{y} = \mathbf{x}_k - \eta\,\mathbf{g}_k$ 를 대입하면 다음과 같습니다:
 
 <!--en:97b8ac03-->
-인자 $\eta(1 - L\eta/2)$ 가 엄격하게 양수일 필요충분조건은 $0 < \eta < 2/L$ 이며, 최댓값은 $\eta = 1/L$ 에서 달성된다. $\blacksquare$
+인자 $\eta(1 - L\eta/2)$ 가 엄격하게 양수일 필요충분조건은 $0 < \eta < 2/L$ 이며, 최댓값은 $\eta = 1/L$ 에서 달성됩니다. $\blacksquare$
 
 <!--en:21f0cd1a-->
 증명 과정에서는 $\mathbf{x}_k$ 와 $\mathbf{x}_{k+1}$ 을 잇는 선분 위의 점들 사이에서만 그레이디언트를 비교하므로, 그 선분 위에서 $\nabla f$ 가 $L$-립시츠이기만 해도 충분하다는 점에 주목하십시오. $\|\mathbf{g}\|^2 = 104$ 이고 $L = 10$ 인 도입부 그릇에서 이 보조정리를 시험해 봅시다. $\eta = 1/L = 0.1$ 에서 상한은 $f \le 7 - 104/20 = 1.8$ 을 보장하고, $\eta = 0.01$ 에서는 $f \le 7 - 104 \cdot 0.01 \cdot 0.95 = 6.012$ 를 보장합니다. 반면 $\eta = 0.25 > 2/L$ 에서는 인자 $1 - L\eta/2$ 가 음수로 바뀌어 상한이 시작 값 위로 치솟으므로 아무런 감소도 보장하지 못합니다. 세 스텝이 실제로 도달하는 값과 비교할 때 이 상한들은 얼마나 촘촘할까요?
@@ -89,7 +89,7 @@ $f$ 가 두 번 연속 미분 가능할 때 $L$-매끄러움은 헤세 행렬의
 안정적인 두 스텝에서는 상한이 놀라울 만큼 촘촘합니다. $6.0102$ 는 $6.012$ 바로 아래에 놓이고 $1.62$ 도 $1.8$ 아래에 깔끔하게 들어옵니다. $\eta = 0.25$ 에서는 상한 $13.5$ 가 시작 값 $f = 7$ 보다 훌쩍 높으며 실제로도 스텝이 오버슈트하여 $12.375$ 로 올라갑니다. :numref:`fig_mdl-opt-descent-lemma-slice` 에 두 곡선을 $\eta$ 의 함수로 함께 그렸습니다. 탐색 방향을 따라 $\mathbf{g}^\top\mathrm{diag}(1, 10)\,\mathbf{g} = 1004$ 이므로 실제 목적 함수는 포물선 $7 - 104\,\eta + 502\,\eta^2$ 인 반면, 이차 상한은 $7 - 104\,\eta + 520\,\eta^2$ 입니다. 이 그레이디언트가 방향 곡률이 거의 $L$ 에 가까운 가파른 축을 거의 그대로 가리키기 때문에 두 포물선이 이토록 밀착하는 것입니다.
 
 <!--en:9a138444-->
-![도입부 예제에서의 하강 보조정리. $(2,1)$ 에서 $-\mathbf{g}$ 방향을 따라갈 때 실제 목적 함수는 아래쪽 포물선이고 이차 상한 $f-\eta\|\mathbf{g}\|^2+\tfrac{L}{2}\eta^2\|\mathbf{g}\|^2$ 은 $\eta=0$ 에서 접하는 위쪽 포물선이다. $\eta=1/L=0.1$ 에서 상한을 최소화하면 $f\le 1.8$ 이 보장되며 실제 스텝은 $1.62$ 를 달성한다. $2/L=0.2$ 너머에서는 상한이 시작 값 위로 올라가 아무것도 보장하지 않으며 $\eta=0.25$ 에서 목적 함수는 $12.4$ 로 상승한다.](../img/mdl-opt-descent-lemma-slice.svg)
+![도입부 예제에서의 하강 보조정리. $(2,1)$ 에서 $-\mathbf{g}$ 방향을 따라갈 때 실제 목적 함수는 아래쪽 포물선이고 이차 상한 $f-\eta\|\mathbf{g}\|^2+\tfrac{L}{2}\eta^2\|\mathbf{g}\|^2$ 은 $\eta=0$ 에서 접하는 위쪽 포물선입니다. $\eta=1/L=0.1$ 에서 상한을 최소화하면 $f\le 1.8$ 이 보장되며 실제 스텝은 $1.62$ 를 달성합니다. $2/L=0.2$ 너머에서는 상한이 시작 값 위로 올라가 아무것도 보장하지 않으며 $\eta=0.25$ 에서 목적 함수는 $12.4$ 로 상승합니다.](../img/mdl-opt-descent-lemma-slice.svg)
 
 <!--en:34f134c7-->
 요컨대 스텝 $\eta = 1/L$ 은 이차 상한을 최소화하며 $f$ 는 반드시 그 상한 아래에 놓입니다. :numref:`sec_mdl-single_variable_calculus` 에서도 일변수 함수에 대해 동일한 기하학적 논증을 전개합니다.
@@ -101,10 +101,10 @@ $f$ 가 두 번 연속 미분 가능할 때 $L$-매끄러움은 헤세 행렬의
 놀랍게도 볼록성 가정이 전혀 없더라도 하강 보조정리 하나만으로 긴 실행에 정량적인 한계를 부과할 수 있습니다. 즉, 그레이디언트가 영원히 큰 채로 머물 수는 없습니다.
 
 <!--en:340e8d12-->
-**명제 (경사 하강법은 근사 정류점을 찾는다).** *$f$ 가 $L$-매끄럽고 아래로 $f_{\mathrm{low}}$ 에 의해 유계일 때 $\eta = 1/L$ 로 :eqref:`eq_mdl-opt-gd-step` 의 반복을 실행하자. 그러면 모든 $K \ge 1$ 에 대해 다음이 성립한다:*
+**명제 (경사 하강법의 근사 정류점 수렴).** *$f$ 가 $L$-매끄럽고 아래로 $f_{\mathrm{low}}$ 에 의해 유계일 때 $\eta = 1/L$ 로 :eqref:`eq_mdl-opt-gd-step` 의 반복을 실행합시다. 그러면 모든 $K \ge 1$ 에 대해 다음이 성립합니다:*
 
 <!--en:03e6b2b2-->
-**증명.** $\eta = 1/L$ 에서 하강 보조정리를 정리하면 $\|\mathbf{g}_k\|^2 \le 2L\,(f(\mathbf{x}_k) - f(\mathbf{x}_{k+1}))$ 이다. $k = 0, \ldots, K-1$ 에 대해 합산하면 우변이 망원합으로 소거되어 $2L\,(f(\mathbf{x}_0) - f(\mathbf{x}_K)) \le 2L\,(f(\mathbf{x}_0) - f_{\mathrm{low}})$ 가 된다. $K$ 개 수의 최솟값은 그 평균 이하이므로 양변을 $K$ 로 나누면 상한을 얻는다. $\blacksquare$
+**증명.** $\eta = 1/L$ 에서 하강 보조정리를 정리하면 $\|\mathbf{g}_k\|^2 \le 2L\,(f(\mathbf{x}_k) - f(\mathbf{x}_{k+1}))$ 입니다. $k = 0, \ldots, K-1$ 에 대해 합산하면 우변이 망원합으로 소거되어 $2L\,(f(\mathbf{x}_0) - f(\mathbf{x}_K)) \le 2L\,(f(\mathbf{x}_0) - f_{\mathrm{low}})$ 가 됩니다. $K$ 개 수의 최솟값은 그 평균 이하이므로 양변을 $K$ 로 나누면 상한을 얻습니다. $\blacksquare$
 
 <!--en:15085452-->
 따라서 $f$ 의 하한과 매끄러움 상수 외에는 아무것도 쓰지 않고도 처음 $K$ 개의 반복해 중 적어도 하나는 제곱 그레이디언트 노름이 $O(1/K)$ 이하임을 알 수 있습니다. 다만 이 결과는 전역 상수 $L$ 을 가정한다는 점을 염두에 두십시오. ReLU 신경망은 매끄럽지 않으므로 이들에게 이 상한은 형식적 보장이 아니라 이상화된 모델 역할을 합니다.
@@ -152,7 +152,7 @@ $\eta = 1/L$ 을 쓰려면 $L$ 을 알고 있어야 합니다. 실무에서는 �
 대수식을 적기에 앞서 :numref:`fig_mdl-opt-gd-bowl-vs-valley` 에서 두 이차함수 위에서의 경사 하강법을 대조해 살펴봅시다. 둥근 그릇에서는 반복해가 최소점을 향해 거의 일직선으로 나아갑니다. 반면 길게 늘어진 계곡에서는 양쪽 벽은 가파르고 바닥은 평탄합니다. 벽이 부과하는 안정성 상한 근처의 스텝을 밟으면 계곡을 가로질러 오버슈트하며 벽에서 벽으로 튕겨 다니는 동안, 바닥을 따라서는 겨우 조금씩 전진할 뿐입니다. 그 결과가 전형적인 지그재그 궤적입니다. (그림의 계곡은 $\mathrm{diag}(1, 20)$ 에 안정성 상한 $0.1$ 바로 아래인 $\eta = 0.097$ 을 사용하여 캡션에 적힌 수축 계수를 만듭니다.)
 
 <!--en:4d3bf1db-->
-![두 이차함수 $f(\mathbf{x})=\tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 위에서의 경사 하강법. 왼쪽: 조건이 좋은 그릇에서는 반복해가 최소점으로 거의 곧장 향한다. 오른쪽: 불량 조건의 계곡에서는 안정성 상한 근처의 스텝 때문에 가파른 모드가 오버슈트하며 부호를 바꾸는(계수 $-0.94$) 동안 느린 축은 스텝당 $0.90$ 씩만 수축한다.](../img/mdl-opt-gd-bowl-vs-valley.svg)
+![두 이차함수 $f(\mathbf{x})=\tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 위에서의 경사 하강법. 왼쪽: 조건이 좋은 그릇에서는 반복해가 최소점으로 거의 곧장 향합니다. 오른쪽: 불량 조건의 계곡에서는 안정성 상한 근처의 스텝 때문에 가파른 모드가 오버슈트하며 부호를 바꾸는(계수 $-0.94$) 동안 느린 축은 스텝당 $0.90$ 씩만 수축합니다.](../img/mdl-opt-gd-bowl-vs-valley.svg)
 
 <!--en:5aed6a80-->
 모든 매끄러운 함수는 엄격 최소점 근처에서 이차함수처럼 보이므로 이차함수는 완전한 분석을 받을 자격이 충분합니다. 양의 정부호 헤세 행렬 $\mathbf{A}$ 를 갖는 최소화점 $\mathbf{x}^\star$ 주위에서 2차 테일러 전개는 $f$ 를 $f(\mathbf{x}^\star) + \tfrac12 (\mathbf{x}-\mathbf{x}^\star)^\top \mathbf{A}\, (\mathbf{x}-\mathbf{x}^\star)$ 로 근사합니다. 최소화점을 원점으로 옮기고 덧셈 상수를 버리면 모델 문제가 남습니다:
@@ -203,19 +203,19 @@ $\mathbf{A} = \mathrm{diag}(1, 10)$ 에서 안정성 상한은 $\eta = 0.2$ 입�
 안정 구간 안에서 어떤 고정 스텝 크기 $\eta$ 가 가장 빠르게 수렴할까요? 방금 본 스윕이 답을 곧바로 가리킵니다. 양극단 두 모드의 균형을 맞추는 것입니다. 고정된 임의의 $\eta$ 에 대해 사상 $\lambda \mapsto |1 - \eta\lambda|$ 는 꼭짓점이 $\lambda = 1/\eta$ 인 V자 모양을 그립니다. 구간 $[\lambda_{\min}, \lambda_{\max}]$ 위에서 V자형 함수는 양 끝점 중 한 곳에서 최댓값을 달성하므로 $\rho(\eta) = \max\big(|1 - \eta\lambda_{\min}|,\, |1 - \eta\lambda_{\max}|\big)$ 입니다. $\eta$ 가 $1/\lambda_{\max}$ 를 넘어서면 값을 더 키울수록 $\lambda_{\min}$ 의 느린 모드는 빨라지는 반면 $\lambda_{\max}$ 의 가파른 모드는 느려집니다.
 
 <!--en:4f4ad9d4-->
-**명제 (이차함수에서의 최적 고정 스텝).** *$f(\mathbf{x}) = \tfrac12 \mathbf{x}^\top \mathbf{A} \mathbf{x}$ 에서 수렴 계수 $\rho(\eta) = \max_i |1 - \eta\lambda_i|$ 는 다음에서 최소화된다:*
+**명제 (이차함수에서의 최적 고정 스텝).** *$f(\mathbf{x}) = \tfrac12 \mathbf{x}^\top \mathbf{A} \mathbf{x}$ 에서 수렴 계수 $\rho(\eta) = \max_i |1 - \eta\lambda_i|$ 는 다음에서 최소화됩니다:*
 
 <!--en:865c33dc-->
-**증명.** 모든 $\eta$ 에 대해 $\rho(\eta) \ge \max(1 - \eta\lambda_{\min},\, \eta\lambda_{\max} - 1)$ 이며, 두 수의 최댓값은 그 두 수의 임의의 볼록 결합 이상이다. 가중치를 $\lambda_{\max}/(\lambda_{\min}+\lambda_{\max})$ 와 $\lambda_{\min}/(\lambda_{\min}+\lambda_{\max})$ 로 택하면 $\eta$ 항들이 깔끔하게 상쇄된다:
+**증명.** 모든 $\eta$ 에 대해 $\rho(\eta) \ge \max(1 - \eta\lambda_{\min},\, \eta\lambda_{\max} - 1)$ 이며, 두 수의 최댓값은 그 두 수의 임의의 볼록 결합 이상입니다. 가중치를 $\lambda_{\max}/(\lambda_{\min}+\lambda_{\max})$ 와 $\lambda_{\min}/(\lambda_{\min}+\lambda_{\max})$ 로 택하면 $\eta$ 항들이 깔끔하게 상쇄됩니다:
 
 <!--en:2b9d00d6-->
-등호는 두 항이 일치할 때, 즉 $1 - \eta\lambda_{\min} = \eta\lambda_{\max} - 1$ 일 때만 성립하며 이를 풀면 $\eta = \eta^\star$ 를 얻는다. $\eta^\star$ 에서 양 끝점은 모두 $(\kappa - 1)/(\kappa + 1)$ 과 같고, V자 형태 덕분에 모든 내부 고윳값은 그 높이 아래에 머물므로 하한이 정확히 달성된다. $\blacksquare$
+등호는 두 항이 일치할 때, 즉 $1 - \eta\lambda_{\min} = \eta\lambda_{\max} - 1$ 일 때만 성립하며 이를 풀면 $\eta = \eta^\star$ 를 얻습니다. $\eta^\star$ 에서 양 끝점은 모두 $(\kappa - 1)/(\kappa + 1)$ 과 같고, V자 형태 덕분에 모든 내부 고윳값은 그 높이 아래에 머물므로 하한이 정확히 달성됩니다. $\blacksquare$
 
 <!--en:03a7eea2-->
 :numref:`fig_mdl-opt-eta-tent` 에서는 $\mathrm{diag}(1, 10)$ 위에서 이 증명을 시각적으로 보여 줍니다. 최적의 V자는 양 끝점이 같은 높이에 놓이는 곡선입니다. 여기서 $\eta^\star = 2/11$, $\rho = 9/11 = 0.818$ 이므로 유효 숫자 여섯 자리를 얻는 데 $\log 10^6/\log(11/9) \approx 69$ 스텝이 걸립니다. 이 장의 관통 예제($\kappa = 1000$)에서는 $\rho = 999/1001$ 이어서 똑같은 여섯 자리를 얻는 데 $6{,}908$ 스텝이 필요합니다.
 
 <!--en:6c436804-->
-![모드별 수축 계수 $|1-\eta\lambda|$ 는 꼭짓점이 $\lambda = 1/\eta$ 인 V자를 이루며, 수렴 계수 $\rho(\eta)$ 는 양극단 고윳값 $\lambda_{\min} = 1$ 과 $\lambda_{\max} = 10$ 에서의 값 중 더 큰 값이다. $\eta = 0.1$ 을 택하면 가파른 모드는 즉시 제거되지만 느린 모드는 $0.9$ 로 수축하며, 최적 스텝 $\eta^\star = 2/(\lambda_{\min} + \lambda_{\max})$ 는 양 끝점을 $(\kappa-1)/(\kappa+1) = 9/11$ 로 같게 맞춘다. 어느 한 끝점을 낮추면 다른 끝점이 높아진다.](../img/mdl-opt-eta-tent.svg)
+![모드별 수축 계수 $|1-\eta\lambda|$ 는 꼭짓점이 $\lambda = 1/\eta$ 인 V자를 이루며, 수렴 계수 $\rho(\eta)$ 는 양극단 고윳값 $\lambda_{\min} = 1$ 과 $\lambda_{\max} = 10$ 에서의 값 중 더 큰 값입니다. $\eta = 0.1$ 을 택하면 가파른 모드는 즉시 제거되지만 느린 모드는 $0.9$ 로 수축하며, 최적 스텝 $\eta^\star = 2/(\lambda_{\min} + \lambda_{\max})$ 는 양 끝점을 $(\kappa-1)/(\kappa+1) = 9/11$ 로 같게 맞춥니다. 어느 한 끝점을 낮추면 다른 끝점이 높아집니다.](../img/mdl-opt-eta-tent.svg)
 
 <!--en:65536caa-->
 $\kappa = 1$(완벽히 둥근 그릇)이면 $\rho = 0$ 이어서 단 한 스텝 만에 최소점에 안착합니다. 큰 $\kappa$ 에서는 $(\kappa-1)/(\kappa+1) \approx 1 - 2/\kappa$ 이므로 $\log(1/\rho) \approx 2/\kappa$ 이고, 오차를 $\epsilon$ 배로 줄이는 데 대략 $\tfrac{\kappa}{2}\log\tfrac1\epsilon$ 번의 반복이 걸립니다. 즉 **경사 하강법의 반복 횟수는 조건수에 선형 비례해 증가합니다**. 병목의 원인은 한 문장으로 요약됩니다. 안정성이 스텝 크기를 가장 가파른 모드 $\eta \lesssim 2/\lambda_{\max}$ 에 묶어 두는 바람에, 가장 완만한 모드는 반복당 $\eta\,\lambda_{\min} \approx 2/\kappa$ 만큼밖에 전진하지 못합니다.
@@ -266,7 +266,7 @@ $\eta^\star$ 에서 계수 $\rho$ 는 단순한 점근 속도보다 훨씬 강�
 :numref:`fig_mdl-opt-momentum-damping` 에서는 모두 경사 하강법의 최적 스텝 $\eta = 2/11$ 을 사용하여 $\mathrm{diag}(1, 10)$ 위에서 나타나는 세 가지 영역을 보여 줍니다. 모멘텀이 너무 작으면 기본 경사 하강법과 비슷하게 지그재그로 움직입니다. 모멘텀이 적절하면 한 번 살짝 지나친 뒤 매끄럽게 안착합니다. 모멘텀이 너무 크면 공이 과도한 관성을 품어 최소점 주위를 나선형으로 맴돕니다. 이제 세 영역 모두에 정확한 수렴 속도를 부여해 보고, 가능한 가장 빠른 속도에 도달하려면 스텝 크기 역시 더 키워야 한다는 사실을 확인하겠습니다.
 
 <!--en:551c4325-->
-![$\kappa=10$ 계곡 $\tfrac12(x^2+10y^2)$ 위에서의 헤비볼 모멘텀(세 실행 모두 경사 하강법의 스텝 $\eta=2/11$ 사용). 모멘텀이 너무 작으면 경사 하강법처럼 지그재그로 진동하고(가파른 모드의 계수 $1+\beta-\eta\lambda_{\max}$ 가 음수여서 음의 실근을 줌), 이 스텝에 대해 임계 감쇠된 $\beta$ 가 가장 빠르며, 모멘텀이 너무 크면 최소점 주위를 나선형으로 맴돈다. 최적 $\sqrt\kappa$ 속도인 $0.52$ 에 도달하려면 :eqref:`eq_mdl-opt-hb-tuning` 의 더 큰 스텝 $\eta_{\mathrm{HB}}$ 가 필요하며, 그 스텝에서는 $\beta=0.05$ 가 발산한다.](../img/mdl-opt-momentum-damping.svg)
+![$\kappa=10$ 계곡 $\tfrac12(x^2+10y^2)$ 위에서의 헤비볼 모멘텀(세 실행 모두 경사 하강법의 스텝 $\eta=2/11$ 사용). 모멘텀이 너무 작으면 경사 하강법처럼 지그재그로 진동하고(가파른 모드의 계수 $1+\beta-\eta\lambda_{\max}$ 가 음수여서 음의 실근을 줌), 이 스텝에 대해 임계 감쇠된 $\beta$ 가 가장 빠르며, 모멘텀이 너무 크면 최소점 주위를 나선형으로 맴돕니다. 최적 $\sqrt\kappa$ 속도인 $0.52$ 에 도달하려면 :eqref:`eq_mdl-opt-hb-tuning` 의 더 큰 스텝 $\eta_{\mathrm{HB}}$ 가 필요하며, 그 스텝에서는 $\beta=0.05$ 가 발산합니다.](../img/mdl-opt-momentum-damping.svg)
 
 <!--en:05b2d0a1-->
 ### $\sqrt{\kappa}$ 법칙
@@ -275,13 +275,13 @@ $\eta^\star$ 에서 계수 $\rho$ 는 단순한 점근 속도보다 훨씬 강�
 이제 적절한 쌍 $(\eta, \beta)$ 를 택하면 모든 모드가 동일한 속도 $(\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ 로 수축함을 보이겠습니다. $\kappa = 10$ 에서 이 최적 쌍은 $\beta^\star \approx 0.27$, $\eta_{\mathrm{HB}} \approx 0.23$ 으로, 수축 계수를 경사 하강법의 $0.82$ 에서 $0.52$ 로 낮추어 $69$ 스텝 대신 $27$ 스텝 만에 여섯 자리 정확도에 도달합니다. 놀랍게도 이 전체 결과는 단일 모드에 관한 단 하나의 대수적 사실에서 곧장 따릅니다.
 
 <!--en:9f2c41b3-->
-**명제 (헤비볼은 모든 모드를 $\sqrt\beta$ 로 수축시킨다).** *$0 < \beta < 1$ 이라 하자. $f(u) = \tfrac{\lambda}{2}u^2$ 위에서 헤비볼 반복해는 $u_{k+1} = (1 + \beta - \eta\lambda)u_k - \beta u_{k-1}$ 을 따른다. $(1 - \sqrt\beta)^2 \le \eta\lambda \le (1 + \sqrt\beta)^2$ 일 때마다 특성다항식의 두 근은 모두 절댓값 $\sqrt\beta$ 를 가지며, $k \ge 1$ 과 $u_0$, $u_1$, $\eta\lambda$ 에 의존하는 상수 $C$ 에 대해 $|u_k| \le C\,k\,\beta^{k/2}$ 이다. 선형 인자 $k$ 는 근이 중근이 되는 양 끝점에서만 필요하다.*
+**명제 (헤비볼의 모드별 $\sqrt\beta$ 수축).** *$0 < \beta < 1$ 이라 합시다. $f(u) = \tfrac{\lambda}{2}u^2$ 위에서 헤비볼 반복해는 $u_{k+1} = (1 + \beta - \eta\lambda)u_k - \beta u_{k-1}$ 을 따릅니다. $(1 - \sqrt\beta)^2 \le \eta\lambda \le (1 + \sqrt\beta)^2$ 일 때마다 특성다항식의 두 근은 모두 절댓값 $\sqrt\beta$ 를 가지며, $k \ge 1$ 과 $u_0$, $u_1$, $\eta\lambda$ 에 의존하는 상수 $C$ 에 대해 $|u_k| \le C\,k\,\beta^{k/2}$ 입니다. 선형 인자 $k$ 는 근이 중근이 되는 양 끝점에서만 필요합니다.*
 
 <!--en:85b2d681-->
-**증명.** 시험 해 $u_k = z^k$ 을 점화식에 대입하고 $z^{k-1}$ 로 나누면 특성방정식을 얻는다:
+**증명.** 시험 해 $u_k = z^k$ 을 점화식에 대입하고 $z^{k-1}$ 로 나누면 특성방정식을 얻습니다:
 
 <!--en:07bb9106-->
-두 근의 곱은 $\beta$ 이다. 판별식 $(1 + \beta - \eta\lambda)^2 - 4\beta$ 가 음수일 때, 즉 $|1 + \beta - \eta\lambda| < 2\sqrt\beta$ 여서 이를 정리한 $(1 - \sqrt\beta)^2 < \eta\lambda < (1 + \sqrt\beta)^2$ 이 성립할 때 두 근은 켤레복소수 쌍을 이룬다. 켤레복소수 $z, \bar z$ 는 $|z|^2 = z\bar z = \beta$ 를 만족하므로 $\lambda$ 와 무관하게 두 근 모두 절댓값 $\sqrt\beta$ 를 가지며, 일반해 $u_k = a z^k + b \bar z^k$ 는 $|u_k| \le (|a| + |b|)\beta^{k/2}$ 를 만족한다. 양 끝점에서는 판별식이 0이 되어 실중근 $(1 + \beta - \eta\lambda)/2 = \pm\sqrt\beta$ 를 얻는다. 중근 $z$ 는 일반해 $u_k = (a + bk)z^k$ 를 내놓으며 여기서 추가 인자 $k$ 가 비롯된다. $\blacksquare$
+두 근의 곱은 $\beta$ 입니다. 판별식 $(1 + \beta - \eta\lambda)^2 - 4\beta$ 가 음수일 때, 즉 $|1 + \beta - \eta\lambda| < 2\sqrt\beta$ 여서 이를 정리한 $(1 - \sqrt\beta)^2 < \eta\lambda < (1 + \sqrt\beta)^2$ 이 성립할 때 두 근은 켤레복소수 쌍을 이룹니다. 켤레복소수 $z, \bar z$ 는 $|z|^2 = z\bar z = \beta$ 를 만족하므로 $\lambda$ 와 무관하게 두 근 모두 절댓값 $\sqrt\beta$ 를 가지며, 일반해 $u_k = a z^k + b \bar z^k$ 는 $|u_k| \le (|a| + |b|)\beta^{k/2}$ 를 만족합니다. 양 끝점에서는 판별식이 0이 되어 실중근 $(1 + \beta - \eta\lambda)/2 = \pm\sqrt\beta$ 를 얻습니다. 중근 $z$ 는 일반해 $u_k = (a + bk)z^k$ 를 내놓으며 여기서 추가 인자 $k$ 가 비롯됩니다. $\blacksquare$
 
 <!--en:035c2353-->
 **따름정리 (최적 튜닝).** 양극단 두 모드를 복소근 구간의 양 끝점에 정확히 놓읍시다. 즉 $\eta\lambda_{\min} = (1 - \sqrt\beta)^2$ 및 $\eta\lambda_{\max} = (1 + \sqrt\beta)^2$ 로 둡니다. 그러면 모든 중간 고윳값이 이 구간 안에 들어오므로 모든 단일 모드의 근이 절댓값 $\sqrt\beta$ 를 갖습니다. 제곱근을 취하면 $\sqrt{\eta\lambda_{\max}} - \sqrt{\eta\lambda_{\min}} = 2\sqrt\beta$ 와 $\sqrt{\eta\lambda_{\max}} + \sqrt{\eta\lambda_{\min}} = 2$ 를 얻습니다. 둘째 식을 $\eta$ 에 대해 풀고 첫째 식을 둘째 식으로 나누면 $\sqrt\beta = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ 이 됩니다. 따라서 다음 튜닝 아래에서
@@ -299,7 +299,7 @@ $\eta^\star$ 에서 계수 $\rho$ 는 단순한 점근 속도보다 훨씬 강�
 이 명제는 $\eta = 2/11$ 이 두 모드를 $\eta\lambda = 0.18$ 과 $1.82$ 에 놓는 :numref:`fig_mdl-opt-momentum-damping` 의 세 궤적에 대한 정확한 속도도 설명해 줍니다. $\beta = 0.85$ 에서는 두 모드 모두 구간 내부에 엄격히 들어오므로 수축 속도는 $\sqrt{0.85} = 0.92$ 이고 복소근들이 나선형 오버슈트를 만들어 냅니다. 느린 모드를 여전히 구간 안에 포착하는 가장 작은 $\beta$, 즉 $\beta = (1 - \sqrt{2/11})^2 \approx 0.33$ 이 이 스텝 크기에서 가장 빠른 선택이며 속도 $0.57$ 을 달성합니다. 반면 $\beta = 0.05$ 에서는 구간 $[0.60, 1.50]$ 이 두 모드를 모두 놓쳐 느린 모드는 실근 $0.81$ 을 얻고, 가파른 모드는 매 스텝 부호를 뒤집는 음의 실근을 얻습니다. 이는 연속 시간 물리 진동자에서는 결코 나타날 수 없는 부호 교번입니다.
 
 <!--en:60006109-->
-![$\kappa=10$ 예제에서 :eqref:`eq_mdl-opt-hb-tuning` 튜닝을 적용한 헤비볼 모멘텀. (a) 고정된 $\beta$ 에 대해 근이 복소수인 구간 어디에서나 더 큰 근의 절댓값은 $\sqrt\beta$ 로 일정하며, 최적 튜닝은 양극단 두 모드를 그 구간의 양 끝에 놓는다. (b) 복소평면에서 모든 모드의 근 쌍(고윳값 $\lambda$ 로 표시)은 반지름 $\sqrt{\beta^\star}=0.52$ 인 원 위에 놓이는 반면, 경사 하강법의 계수들은 실수축 위의 $[-0.82,0.82]$ 에 퍼져 있다. 양극단 모드는 중근이어서 오차에 인자 $k$ 를 만든다.](../img/mdl-opt-hb-eigenvalues.svg)
+![$\kappa=10$ 예제에서 :eqref:`eq_mdl-opt-hb-tuning` 튜닝을 적용한 헤비볼 모멘텀. (a) 고정된 $\beta$ 에 대해 근이 복소수인 구간 어디에서나 더 큰 근의 절댓값은 $\sqrt\beta$ 로 일정하며, 최적 튜닝은 양극단 두 모드를 그 구간의 양 끝에 놓습니다. (b) 복소평면에서 모든 모드의 근 쌍(고윳값 $\lambda$ 로 표시)은 반지름 $\sqrt{\beta^\star}=0.52$ 인 원 위에 놓이는 반면, 경사 하강법의 계수들은 실수축 위의 $[-0.82,0.82]$ 에 퍼져 있습니다. 양극단 모드는 중근이어서 오차에 인자 $k$ 를 만듭니다.](../img/mdl-opt-hb-eigenvalues.svg)
 
 <!--en:3134804e-->
 다만 이 $\sqrt\kappa$ 정리는 엄격히 이차함수에 대해서만 성립한다는 점에 유의하십시오. :citet:`Lessard.Recht.Packard.2016` 에서는 :eqref:`eq_mdl-opt-hb-tuning` 튜닝을 쓴 헤비볼이 특정 초기화에서 수렴하지 못하고 안정적인 극한 주기 궤도(limit cycle)에 갇히게 되는 1차원 매끄러운 강볼록 함수를 구성했습니다(:exref:`ex_mdl-gradient-based-optimization-heavy-ball-limit-cycle`). 따라서 딥러닝에서 헤비볼 모멘텀이 널리 쓰이는 근거(:cite:`Sutskever.Martens.Dahl.ea.2013`)는 전역 수렴 정리가 아니라 국소 이차 근사와 경험적 성공에 있습니다.
@@ -314,10 +314,10 @@ $\eta^\star$ 에서 계수 $\rho$ 는 단순한 점근 속도보다 훨씬 강�
 평가 지점을 옮긴 이 차이 하나만이 헤비볼과 다릅니다. 직관적으로 모멘텀이 반복해를 최소점 너머로 끌고 가려 할 때 선행 지점에서의 그레이디언트는 이미 오르막 뒤쪽을 가리키므로 오버슈트가 일어나기 전에 미리 브레이크를 밟아 줍니다.
 
 <!--en:87987171-->
-**명제 (이차함수 위의 네스테로프 가속).** *$\kappa = L/\mu$ 라 하자. $\eta = 1/L$ 및 $\beta = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ 을 쓰면 고윳값이 $[\mu, L]$ 에 놓인 이차함수의 모든 모드는 절댓값이 최대 $1 - 1/\sqrt\kappa$ 이하인 특성근을 가지며 느린 모드 $\lambda = \mu$ 에서 중근을 갖는다. 결과적으로 오차는 $C\,k\,(1 - 1/\sqrt\kappa)^k$ 이하로 유계된다.*
+**명제 (이차함수 위의 네스테로프 가속).** *$\kappa = L/\mu$ 라 합시다. $\eta = 1/L$ 및 $\beta = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ 을 쓰면 고윳값이 $[\mu, L]$ 에 놓인 이차함수의 모든 모드는 절댓값이 최대 $1 - 1/\sqrt\kappa$ 이하인 특성근을 가지며 느린 모드 $\lambda = \mu$ 에서 중근을 갖습니다. 결과적으로 오차는 $C\,k\,(1 - 1/\sqrt\kappa)^k$ 이하로 유계됩니다.*
 
 <!--en:2e92f57f-->
-**증명.** 고윳값이 $\lambda$ 인 단일 모드에서 $a = 1 - \eta\lambda \in [0, 1 - 1/\kappa]$ 라 쓰자. 속도 업데이트는 $v_{k+1} = a\beta v_k - \eta\lambda u_k$ 가 되어 $u_{k+1} = a u_k + a\beta v_k$ 를 준다. $v_k = u_k - u_{k-1}$ 을 대입하면 점화식 $u_{k+1} = (1 + \beta)a\,u_k - \beta a\,u_{k-1}$ 을 얻으며, 그 특성다항식 $z^2 - (1 + \beta)a\,z + \beta a$ 의 판별식은 $a\,[(1 + \beta)^2 a - 4\beta]$ 이다. 택한 $\beta$ 에 대해 $(1 + \beta)^2 = 4\kappa/(\sqrt\kappa + 1)^2$ 이다. 느린 모드 $a = (\kappa - 1)/\kappa$ 에서 대괄호 안의 식은 $4(\kappa - 1)/(\sqrt\kappa + 1)^2 - 4\beta = 4\beta - 4\beta = 0$ 이 되어 $(1 + \beta)a/2 = (\sqrt\kappa - 1)/\sqrt\kappa = 1 - 1/\sqrt\kappa$ 에서 중근을 준다. 더 가파른 모든 모드는 더 작은 $a$ 를 가지므로 대괄호 안이 엄격하게 음수가 되어 절댓값이 $\sqrt{\beta a} < \sqrt{\beta(1 - 1/\kappa)} = 1 - 1/\sqrt\kappa$ 인 복소근($a = 0$ 일 때는 $0$ 인 근)을 만든다. $\blacksquare$
+**증명.** 고윳값이 $\lambda$ 인 단일 모드에서 $a = 1 - \eta\lambda \in [0, 1 - 1/\kappa]$ 라 씁시다. 속도 업데이트는 $v_{k+1} = a\beta v_k - \eta\lambda u_k$ 가 되어 $u_{k+1} = a u_k + a\beta v_k$ 를 줍니다. $v_k = u_k - u_{k-1}$ 을 대입하면 점화식 $u_{k+1} = (1 + \beta)a\,u_k - \beta a\,u_{k-1}$ 을 얻으며, 그 특성다항식 $z^2 - (1 + \beta)a\,z + \beta a$ 의 판별식은 $a\,[(1 + \beta)^2 a - 4\beta]$ 입니다. 택한 $\beta$ 에 대해 $(1 + \beta)^2 = 4\kappa/(\sqrt\kappa + 1)^2$ 입니다. 느린 모드 $a = (\kappa - 1)/\kappa$ 에서 대괄호 안의 식은 $4(\kappa - 1)/(\sqrt\kappa + 1)^2 - 4\beta = 4\beta - 4\beta = 0$ 이 되어 $(1 + \beta)a/2 = (\sqrt\kappa - 1)/\sqrt\kappa = 1 - 1/\sqrt\kappa$ 에서 중근을 줍니다. 더 가파른 모든 모드는 더 작은 $a$ 를 가지므로 대괄호 안이 엄격하게 음수가 되어 절댓값이 $\sqrt{\beta a} < \sqrt{\beta(1 - 1/\kappa)} = 1 - 1/\sqrt\kappa$ 인 복소근($a = 0$ 일 때는 $0$ 인 근)을 만듭니다. $\blacksquare$
 
 <!--en:82d7778b-->
 이차함수에서 네스테로프 기법의 수축 계수는 $\kappa = 10$ 일 때 $0.684$, $\kappa = 100$ 일 때 $0.900$, $\kappa = 1000$ 일 때 $0.968$ 로서 헤비볼의 $0.519$, $0.818$, $0.939$ 보다 약간 느리지만 동일한 $\sqrt\kappa$ 스케일링을 그대로 유지합니다. 결정적으로 헤비볼과 달리 네스테로프 기법은 이차함수 너머에서도 보장을 유지하며, 여기서는 증명 없이 결과만 인용합니다 :cite:`Nesterov.2018`. 모든 $\mu$-강볼록 $L$-매끄러운 함수에서 동일한 상수 $\beta$ 를 쓴 네스테로프 업데이트는 $f(\mathbf{x}_k) - f^\star \le C\,(1 - 1/\sqrt\kappa)^k$ 을 만족합니다. (단위에 유의하십시오. 이 식은 거리 제곱으로 스케일링되는 함숫값 격차 $f - f^\star$ 의 상한이므로 지수가 이차함수 명제의 절반입니다.) 강볼록성이 없는 매끄러운 볼록 함수에서는 스케줄 $\beta_k \to 1$ 이 $f(\mathbf{x}_k) - f^\star = O(1/k^2)$ 을 달성하여 경사 하강법의 $O(1/k)$ 을 개선합니다. 더 나아가 차원이 반복 횟수에 비해 충분히 클 때 오직 과거 그레이디언트들만으로 반복해를 구성하는 어떠한 기법도 최악의 경우 $O(1/k^2)$ 이나 $\sqrt\kappa$ 의존성을 능가할 수 없습니다 :cite:`Nemirovski.Yudin.1983`. :exref:`ex_mdl-gradient-based-optimization-first-order-lower-bound` 에서 이 한계를 증명하는 최악의 함수를 직접 구성합니다.
@@ -345,8 +345,8 @@ $\eta^\star$ 에서 계수 $\rho$ 는 단순한 점근 속도보다 훨씬 강�
 
 <!--en:3a1f2474-->
 1. [code] **매끄러움 상수.** :eqref:`eq_mdl-opt-smoothness` 의 매끄러움 상수 $L$ 은 $f$ 의 곡률을 상한 지으며, 로지스틱 손실에서는 데이터로부터 직접 계산할 수 있습니다.
-    1. $f$ 가 두 번 연속 미분 가능하고 $L$-매끄러운 함수라 합시다. 모든 $\mathbf{x}$ 와 $\mathbf{v}$ 에 대해 $\|\nabla^2 f(\mathbf{x})\,\mathbf{v}\| \le L\,\|\mathbf{v}\|$ 임을 보이고, 이로부터 헤세 행렬의 모든 고윳값이 $[-L, L]$ 에 놓임을 도출하십시오. 이는 :eqref:`eq_mdl-opt-smoothness` 직후에 서술한 동치 관계의 역방향을 증명합니다.
-    1. 레이블 $y_i = \pm 1$ 과 $\nu = 0.1$ 을 갖는 다음 함수를 생각합시다(:numref:`subsec_mdl-why-not-newton` 의 데이터 셀에서 사용할 `loss` 함수이며, 여기서 $\mathbf{x}_i^\top$ 은 독립 표준 가우스 원소를 갖는 $n = 200$, $d = 5$ 인 $\mathbf{X} \in \mathbb{R}^{n \times d}$ 의 $i$ 번째 행입니다).
+    1. $f$ 가 두 번 연속 미분 가능하고 $L$-매끄러운 함수라 가정하십시오. 모든 $\mathbf{x}$ 와 $\mathbf{v}$ 에 대해 $\|\nabla^2 f(\mathbf{x})\,\mathbf{v}\| \le L\,\|\mathbf{v}\|$ 임을 보이고, 이로부터 헤세 행렬의 모든 고윳값이 $[-L, L]$ 에 놓임을 도출하십시오. 이는 :eqref:`eq_mdl-opt-smoothness` 직후에 서술한 동치 관계의 역방향을 증명합니다.
+    1. 레이블 $y_i = \pm 1$ 과 $\nu = 0.1$ 을 갖는 다음 함수를 살펴보십시오(:numref:`subsec_mdl-why-not-newton` 의 데이터 셀에서 사용할 `loss` 함수이며, 여기서 $\mathbf{x}_i^\top$ 은 독립 표준 가우스 원소를 갖는 $n = 200$, $d = 5$ 인 $\mathbf{X} \in \mathbb{R}^{n \times d}$ 의 $i$ 번째 행입니다).
 
        $$
        f(\mathbf{w}) = \frac1n \sum_{i=1}^n \log\big(1 + \exp(-y_i\, \mathbf{x}_i^\top \mathbf{w})\big) + \frac{\nu}{2}\|\mathbf{w}\|^2
@@ -357,7 +357,7 @@ $\eta^\star$ 에서 계수 $\rho$ 는 단순한 점근 속도보다 훨씬 강�
    :exlabel:`ex_mdl-gradient-based-optimization-smoothness-constants`
 
 <!--en:93c3beac-->
-1. [code] **사차함수에서의 클리핑.** $f(x) = \tfrac14 x^4$ 과 $g = x^3$ 에 대한 클리핑 업데이트 $x \leftarrow x - \eta \min(1, c/|g|)\, g$ 를 택합시다.
+1. [code] **사차함수에서의 클리핑.** $f(x) = \tfrac14 x^4$ 과 $g = x^3$ 에 대한 클리핑 업데이트 $x \leftarrow x - \eta \min(1, c/|g|)\, g$ 를 택하십시오.
     1. 모든 $x$ 에 대해 $3x^2 \le 4 + |x|^3$ 이 성립하고 $|x| = 2$ 에서 등호가 성립하여 $f$ 가 $L_0 = 4$, $L_1 = 1$ 에서 :eqref:`eq_mdl-opt-relaxed-smoothness` 의 조건을 만족함을 보이십시오. 또한 $L_1 = 0$ 일 때는 어떤 $L_0$ 도 성립하지 않음을 보이십시오.
     1. 클리핑 없는 반복이 여섯 스텝 만에 $6.5 \times 10^{103}$ 에 도달했던 스텝인 $\eta = 0.3$, $c = 1$ 로 $x_0 = 3$ 에서 클리핑 업데이트를 실행하십시오. 몇 번의 스텝에서 클리핑이 작동하며 각 스텝은 $x$ 를 얼마나 이동시킵니까?
     1. $\eta\, c^{2/3} < 2$ 일 때마다 0이 아닌 모든 시작점 $x_0 \neq 0$ 에서 클리핑 업데이트가 매 스텝 $|x|$ 를 감소시킴을 보이십시오. 클리핑이 작동하는 경우($|x| > c^{1/3}$)와 작동하지 않는 경우를 나누어 다루십시오. 왜 클리핑 없는 고정 스텝은 결코 이 성질을 가질 수 없습니까?
@@ -370,7 +370,7 @@ $\eta^\star$ 에서 계수 $\rho$ 는 단순한 점근 속도보다 훨씬 강�
    :exlabel:`ex_mdl-gradient-based-optimization-steepest-other-norms`
 
 <!--en:a6a20331-->
-1. [code] **헤비볼: 중근과 인자 $k$.** ● $f(u) = \tfrac{\lambda}{2} u^2$ 에 :eqref:`eq_mdl-opt-heavy-ball` 의 헤비볼을 적용합시다.
+1. [code] **헤비볼: 중근과 인자 $k$.** ● $f(u) = \tfrac{\lambda}{2} u^2$ 에 :eqref:`eq_mdl-opt-heavy-ball` 의 헤비볼을 적용하십시오.
     1. 한 번의 반복을 상태 $(u_k, u_{k-1})$ 위의 선형 사상으로 적고, 그 $2 \times 2$ 행렬의 특성다항식이 :eqref:`eq_mdl-opt-hb-char-poly` 임을 보이십시오.
     1. :eqref:`eq_mdl-opt-hb-tuning` 의 튜닝에서 양극단 두 모드는 중복 고윳값 $\sqrt{\beta^\star}$ 와 $-\sqrt{\beta^\star}$ 를 가집니다. 이때 행렬이 고유벡터를 단 하나만 가지며 조르당 블록 $\left(\begin{smallmatrix}\rho&1\\0&\rho\end{smallmatrix}\right)$ 의 $k$ 제곱이 대각선 위쪽 원소로 $k\rho^{k-1}$ 을 가짐을 보이십시오.
     1. $\|\mathbf{e}_k\| \approx k\rho^k$ 및 $\log(1/\rho) \approx 2/\sqrt\kappa$ 를 사용하여 $\epsilon = 10^{-6}$, $\kappa \in \{10, 100, 1000\}$ 에 대해 $k = \tfrac{\sqrt\kappa}{2}\big(\log\tfrac1\epsilon + \log k\big)$ 를 수치적으로 풀고, $k/\sqrt\kappa$ 를 모멘텀 코드 셀의 열 값인 $8.5$, $9.3$, $10.0$ 과 비교하십시오.
@@ -391,7 +391,7 @@ $\eta^\star$ 에서 계수 $\rho$ 는 단순한 점근 속도보다 훨씬 강�
    :exlabel:`ex_mdl-gradient-based-optimization-heavy-ball-limit-cycle`
 
 <!--en:f6efc0e8-->
-1. [code] **1차 기법의 하한.** ● 이 문제는 :citet:`Nesterov.2018` 의 구성을 따라 :numref:`subsec_mdl-momentum-acceleration` 에서 인용한 :citet:`Nemirovski.Yudin.1983` 하한의 $O(1/k^2)$ 부분(매끄러운 볼록 경우)을 유도합니다. 여기서 1차 기법이란 반복해가 $\mathbf{x}_k \in \mathbf{x}_0 + \mathrm{span}\{\nabla f(\mathbf{x}_0), \ldots, \nabla f(\mathbf{x}_{k-1})\}$ 을 만족하는 모든 알고리즘을 뜻하며 $\mathbf{x}_0 = \mathbf{0}$ 으로 택합니다. $p \le d$ 에 대해 $\mathbf{A}_p \in \mathbb{R}^{d \times d}$ 를 선행 $p \times p$ 블록(주대각선 원소가 $2$ 이고 양 부대각선 원소가 $-1$ 인 삼중대각 행렬)을 제외한 모든 원소가 0인 행렬이라 하고 다음을 정의합시다:
+1. [code] **1차 기법의 하한.** ● 이 문제는 :citet:`Nesterov.2018` 의 구성을 따라 :numref:`subsec_mdl-momentum-acceleration` 에서 인용한 :citet:`Nemirovski.Yudin.1983` 하한의 $O(1/k^2)$ 부분(매끄러운 볼록 경우)을 유도합니다. 여기서 1차 기법이란 반복해가 $\mathbf{x}_k \in \mathbf{x}_0 + \mathrm{span}\{\nabla f(\mathbf{x}_0), \ldots, \nabla f(\mathbf{x}_{k-1})\}$ 을 만족하는 모든 알고리즘을 뜻하며 $\mathbf{x}_0 = \mathbf{0}$ 으로 택합니다. $p \le d$ 에 대해 $\mathbf{A}_p \in \mathbb{R}^{d \times d}$ 를 선행 $p \times p$ 블록(주대각선 원소가 $2$ 이고 양 부대각선 원소가 $-1$ 인 삼중대각 행렬)을 제외한 모든 원소가 0인 행렬이라 하고 다음을 정의하십시오:
 
    $$
    f_p(\mathbf{x}) = \frac{L}{4} \left( \tfrac12\, \mathbf{x}^\top \mathbf{A}_p\, \mathbf{x} - x_1 \right).
@@ -400,14 +400,14 @@ $\eta^\star$ 에서 계수 $\rho$ 는 단순한 점근 속도보다 훨씬 강�
     1. $f_p$ 가 볼록이고 $L$-매끄러운 함수임을 보이십시오.
     1. $\mathbf{x}$ 의 지지집합(0이 아닌 좌표들)이 처음 $j$ 개 좌표 안에 놓이면 $\nabla f_p(\mathbf{x})$ 의 지지집합은 처음 $j + 1$ 개 좌표 안에 놓임을 보이고, 이로부터 모든 1차 기법의 $k$ 번째 반복해는 처음 $k$ 개 좌표 위에서만 지지됨을 도출하십시오.
     1. $f_p$ 의 최소화점 원소가 $i \le p$ 일 때 $x_i^\star = 1 - i/(p+1)$ 이고 그 너머에서는 0이며, 최솟값이 $-\frac{L}{8}\big(1 - \frac{1}{p+1}\big)$ 이고 $\|\mathbf{x}^\star\|^2 \le (p+1)/3$ 임을 보이십시오.
-    1. $2k + 1 \le d$ 라 합시다. 함수 $f_{2k+1}$ 과 $f_k$ 는 처음 $k$ 개 좌표에서 지지되는 모든 벡터 위에서 일치합니다. 이 사실을 이용해 $f_{2k+1}$ 의 최소화점을 $\mathbf{x}^\star$ 라 할 때 $f_{2k+1}$ 에 적용된 모든 1차 기법이 다음을 만족함을 보이십시오:
+    1. $2k + 1 \le d$ 라 가정하십시오. 함수 $f_{2k+1}$ 과 $f_k$ 는 처음 $k$ 개 좌표에서 지지되는 모든 벡터 위에서 일치합니다. 이 사실을 이용해 $f_{2k+1}$ 의 최소화점을 $\mathbf{x}^\star$ 라 할 때 $f_{2k+1}$ 에 적용된 모든 1차 기법이 다음을 만족함을 보이십시오:
 
        $$
        f_{2k+1}(\mathbf{x}_k) - \min f_{2k+1} \;\ge\; \frac{3L\, \|\mathbf{x}_0 - \mathbf{x}^\star\|^2}{32\,(k+1)^2}.
        $$
 
        이 구성은 $d \ge 2k + 1$ 을 요구하므로 하한은 대략 처음 $d/2$ 번의 반복을 지배합니다. 고정된 차원에서는 긴 실행이 점근적으로 더 빨라질 수 있지만, $d$ 가 수백만 단위인 신경망에서는 이 제약이 사실상 작동하지 않습니다.
-    1. $k \in \{5, 10, 25, 50, 100, 200, 400\}$ 에 대해 $d = 2k + 1$ 인 $f_{2k+1}$ 위에서 $\eta = 1/L$ 인 경사 하강법과 스텝 $j = 1, 2, \ldots$ 마다 $\eta = 1/L$, $\beta_j = (j-1)/(j+2)$ 를 쓴 :eqref:`eq_mdl-opt-nesterov` 의 네스테로프 업데이트를 각각 $k$ 스텝 실행하고, 각 차최적성 격차(suboptimality gap)를 위 하한으로 나누십시오. $k$ 가 커질 때 어느 비율이 유계로 유지됩니까?
+    1. $k \in \{5, 10, 25, 50, 100, 200, 400\}$ 에 대해 $d = 2k + 1$ 인 $f_{2k+1}$ 위에서 $\eta = 1/L$ 인 경사 하강법과 스텝 $j = 1, 2, \ldots$ 마다 $\eta = 1/L$, $\beta_j = (j-1)/(j+2)$ 를 쓴 :eqref:`eq_mdl-opt-nesterov` 의 네스테로프 업데이트를 각각 $k$ 스텝 실행하고, 각 차최적성 격차를 위 하한으로 나누십시오. $k$ 가 커질 때 어느 비율이 유계로 유지됩니까?
    :exlabel:`ex_mdl-gradient-based-optimization-first-order-lower-bound`
 
 <!--en:c7a7842b-->
@@ -433,13 +433,13 @@ $\eta^\star$ 에서 계수 $\rho$ 는 단순한 점근 속도보다 훨씬 강�
 $\mathbf{x}_0 = (2, 1)$($f = 7, \nabla f = (2, 10)$)에서 출발하는 $f(x, y) = \tfrac12(x^2 + 10y^2)$ 위에서 $-\nabla f$ 는 방향을 고정하고 $\eta$ 는 스텝 길이를 정한다:
 
 <!--en:f335525c-->
-- **지나치게 소극적($\eta = 0.01$):** $f = 6.01$ 인 $(1.98, 0.90)$ 으로 이동 — 안전하지만 답답할 만큼 느리다.
+- **지나치게 소극적($\eta = 0.01$)**: $f = 6.01$ 인 $(1.98, 0.90)$ 으로 이동 — 안전하지만 답답할 만큼 느리다.
 
 <!--en:54bcab67-->
-- **적절한 길이($\eta = 0.10 = 1/L$):** 가파른 $y$-모드를 한 스텝에 제거하며($f = 1.62$), 완만한 $x$-모드는 스텝당 $0.9\times$ 씩 전진한다.
+- **적절한 길이($\eta = 0.10 = 1/L$)**: 가파른 $y$-모드를 한 스텝에 제거하며($f = 1.62$), 완만한 $x$-모드는 스텝당 $0.9\times$ 씩 전진한다.
 
 <!--en:d07795f0-->
-- **지나치게 공격적($\eta = 0.25 > 2/L$):** 가파른 벽을 지나쳐 $(1.50, -1.50)$($f = 12.38$)으로 오버슈트하며 발산한다.
+- **지나치게 공격적($\eta = 0.25 > 2/L$)**: 가파른 벽을 지나쳐 $(1.50, -1.50)$($f = 12.38$)으로 오버슈트하며 발산한다.
 
 <!--en:785823e8-->
 ::: {.slide title="1차 테일러 모델과 하강 방향"}
@@ -451,10 +451,10 @@ $\mathbf{x}_0 = (2, 1)$($f = 7, \nabla f = (2, 10)$)에서 출발하는 $f(x, y)
 작은 $\eta > 0$ 에 대해 단위 벡터 $\|\mathbf{d}\| = 1$ 을 따라 $\mathbf{x}$ 주위에서 $f$ 를 전개하면:
 
 <!--en:b83b23ef-->
-- **하강 반공간:** $\nabla f(\mathbf{x})^\top \mathbf{d} < 0$ 인 모든 방향은 충분히 작은 $\eta > 0$ 에 대해 $f$ 를 낮춘다.
+- **하강 반공간**: $\nabla f(\mathbf{x})^\top \mathbf{d} < 0$ 인 모든 방향은 충분히 작은 $\eta > 0$ 에 대해 $f$ 를 낮춘다.
 
 <!--en:0a446eeb-->
-- **코시–슈바르츠 최적성:** $\nabla f(\mathbf{x})^\top \mathbf{d} \ge -\|\nabla f(\mathbf{x})\|$ 이며, $\mathbf{d}^\star = -\nabla f(\mathbf{x}) / \|\nabla f(\mathbf{x})\|$ 에서 유일하게 달성된다.
+- **코시–슈바르츠 최적성**: $\nabla f(\mathbf{x})^\top \mathbf{d} \ge -\|\nabla f(\mathbf{x})\|$ 이며, $\mathbf{d}^\star = -\nabla f(\mathbf{x}) / \|\nabla f(\mathbf{x})\|$ 에서 유일하게 달성된다.
 
 <!--en:295b0f85-->
 ::: {.slide title="유한 스텝에 걸친 방향 기울기 비교"}
@@ -478,10 +478,10 @@ $(2, 1)$ 에서의 $f(x, y) = \tfrac12(x^2 + 10y^2)$ 위에서 정규화된 음�
 미분 가능한 함수 $f$ 는 그레이디언트가 $L$-립시츠($\|\nabla f(\mathbf{x}) - \nabla f(\mathbf{y})\| \le L\|\mathbf{x} - \mathbf{y}\|$)일 때 **$L$-매끄러운** 함수라 한다:
 
 <!--en:65229589-->
-- **헤세 판정법:** $C^2$ 함수에서 $L$-매끄러움은 $\nabla^2 f(\mathbf{x})$ 의 모든 고윳값이 $[-L, L]$ 에 놓이는 것과 필요충분조건이다.
+- **헤세 판정법**: $C^2$ 함수에서 $L$-매끄러움은 $\nabla^2 f(\mathbf{x})$ 의 모든 고윳값이 $[-L, L]$ 에 놓이는 것과 필요충분조건이다.
 
 <!--en:fa0b58ec-->
-- **기하학적 보장:** $f$ 의 그래프는 접평면 위로 등방성 포물선 $\tfrac{L}{2}\|\mathbf{y} - \mathbf{x}\|^2$ 보다 더 높이 올라가지 않는다.
+- **기하학적 보장**: $f$ 의 그래프는 접평면 위로 등방성 포물선 $\tfrac{L}{2}\|\mathbf{y} - \mathbf{x}\|^2$ 보다 더 높이 올라가지 않는다.
 
 <!--en:f63f3e6b-->
 ::: {.slide title="하강 보조정리와 2/L 스텝 상한"}
@@ -493,13 +493,13 @@ $(2, 1)$ 에서의 $f(x, y) = \tfrac12(x^2 + 10y^2)$ 위에서 정규화된 음�
 경사 하강법 업데이트 $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\,\mathbf{g}_k$(단, $\mathbf{g}_k = \nabla f(\mathbf{x}_k)$)를 이차 상한에 대입하면 **하강 보조정리**를 얻는다:
 
 <!--en:52f4830a-->
-- **선형 이득 대 곡률 페널티:** 작은 $\eta$ 에서는 1차 감소량 $-\eta\|\mathbf{g}_k\|^2$ 이 지배하는 반면, 최악 곡률 페널티 $+\tfrac{L}{2}\eta^2\|\mathbf{g}_k\|^2$ 은 $\eta$ 에 대해 이차로 커진다.
+- **선형 이득 대 곡률 페널티**: 작은 $\eta$ 에서는 1차 감소량 $-\eta\|\mathbf{g}_k\|^2$ 이 지배하는 반면, 최악 곡률 페널티 $+\tfrac{L}{2}\eta^2\|\mathbf{g}_k\|^2$ 은 $\eta$ 에 대해 이차로 커진다.
 
 <!--en:d348b669-->
-- **엄격 하강 구간:** 인자 $\eta(1 - L\eta/2)$ 가 엄격하게 양수일 필요충분조건은 $0 < \eta < 2/L$ 이다. $\eta = 2/L$ 에서는 선형 이득과 곡률 페널티가 완전히 상쇄된다.
+- **엄격 하강 구간**: 인자 $\eta(1 - L\eta/2)$ 가 엄격하게 양수일 필요충분조건은 $0 < \eta < 2/L$ 이다. $\eta = 2/L$ 에서는 선형 이득과 곡률 페널티가 완전히 상쇄된다.
 
 <!--en:f670969c-->
-- **최악의 경우 최적 스텝:** 이차 상한을 최소화하면 $\eta = 1/L$ 이 선택되며, 스텝당 최소 $f(\mathbf{x}_{k+1}) \le f(\mathbf{x}_k) - \tfrac{1}{2L}\|\mathbf{g}_k\|^2$ 의 감소가 보증된다.
+- **최악의 경우 최적 스텝**: 이차 상한을 최소화하면 $\eta = 1/L$ 이 선택되며, 스텝당 최소 $f(\mathbf{x}_{k+1}) \le f(\mathbf{x}_k) - \tfrac{1}{2L}\|\mathbf{g}_k\|^2$ 의 감소가 보증된다.
 
 <!--en:3cb4d066-->
 ::: {.slide title="스텝 방향을 따른 이차 상한 시각화"}
@@ -526,11 +526,11 @@ $(2, 1)$ 에서 출발하는 $f(x,y) = \tfrac12(x^2 + 10y^2)$ 에서는 $L = 10$
 비볼록 지형에서도 $f$ 가 아래로 $f_{\mathrm{low}}$ 에 의해 유계이면 하강 보조정리만으로 그레이디언트 노름이 무한정 크게 유지되는 현상을 막을 수 있다:
 
 <!--en:f6d74da4-->
-- **스텝별 감소량의 망원합:** $\eta = 1/L$ 에서 하강 보조정리를 $\|\mathbf{g}_k\|^2 \le 2L\big(f(\mathbf{x}_k) - f(\mathbf{x}_{k+1})\big)$ 으로 정리해 $k = 0, \ldots, K-1$ 에 대해 합산한다:
+- **스텝별 감소량의 망원합**: $\eta = 1/L$ 에서 하강 보조정리를 $\|\mathbf{g}_k\|^2 \le 2L\big(f(\mathbf{x}_k) - f(\mathbf{x}_{k+1})\big)$ 으로 정리해 $k = 0, \ldots, K-1$ 에 대해 합산한다:
   $$\sum_{k=0}^{K-1} \|\nabla f(\mathbf{x}_k)\|^2 \le 2L\big(f(\mathbf{x}_0) - f(\mathbf{x}_K)\big) \le 2L\big(f(\mathbf{x}_0) - f_{\mathrm{low}}\big)$$
 
 <!--en:0f81be53-->
-- **준선형 정류성 수렴 속도:** $K$ 스텝 중 최솟값은 평균 이하이므로,
+- **준선형 정류성 수렴 속도**: $K$ 스텝 중 최솟값은 평균 이하이므로,
   $$\min_{0 \le k < K} \|\nabla f(\mathbf{x}_k)\|^2 \le \frac{2L\big(f(\mathbf{x}_0) - f_{\mathrm{low}}\big)}{K}$$
 
 <!--en:e7121176-->
@@ -546,16 +546,16 @@ $(2, 1)$ 에서 출발하는 $f(x,y) = \tfrac12(x^2 + 10y^2)$ 에서는 $L = 10$
 볼록성이 없으면 $\nabla f(\mathbf{x}) = \mathbf{0}$ 만으로는 최소점과 안장점을 구별할 수 없다:
 
 <!--en:3287f79a-->
-- **안장점 함정:** $f(x, y) = \tfrac12 x^2 + \cos y$ 는 아래로 $-1$ 에 의해 유계이고 전역적으로 $1$-매끄럽다($\nabla^2 f = \mathrm{diag}(1, -\cos y)$).
+- **안장점 함정**: $f(x, y) = \tfrac12 x^2 + \cos y$ 는 아래로 $-1$ 에 의해 유계이고 전역적으로 $1$-매끄럽다($\nabla^2 f = \mathrm{diag}(1, -\cos y)$).
 
 <!--en:da125a4d-->
-- **단일 스텝 정지:** $(1, 0)$ 에서 $\eta = 1/L = 1$ 로 출발하면 경사 하강법은 곧장 $\nabla f(0, 0) = \mathbf{0}$ 인 $(0, 0)$ 으로 이동한다.
+- **단일 스텝 정지**: $(1, 0)$ 에서 $\eta = 1/L = 1$ 로 출발하면 경사 하강법은 곧장 $\nabla f(0, 0) = \mathbf{0}$ 인 $(0, 0)$ 으로 이동한다.
 
 <!--en:8f60dbb2-->
-- **차선의 정체:** GD는 전역 최솟값 $f(0, \pi) = -1$ 보다 2만큼 높은 안장점 $f(0, 0) = +1$ 에 영구히 멈춘다.
+- **차선의 정체**: GD는 전역 최솟값 $f(0, \pi) = -1$ 보다 2만큼 높은 안장점 $f(0, 0) = +1$ 에 영구히 멈춘다.
 
 <!--en:0e41449b-->
-- **측도 0의 우연:** 직선 $y = 0$ 위의 시작점만 이곳에 머물며, 임의의 작은 $y_0 \neq 0$ 에서는 최소점으로 탈출한다.
+- **측도 0의 우연**: 직선 $y = 0$ 위의 시작점만 이곳에 머물며, 임의의 작은 $y_0 \neq 0$ 에서는 최소점으로 탈출한다.
 
 <!--en:aa97340c-->
 ::: {.slide title="백트래킹 직선 탐색과 Armijo 규칙"}
@@ -567,10 +567,10 @@ $(2, 1)$ 에서 출발하는 $f(x,y) = \tfrac12(x^2 + 10y^2)$ 에서는 $L = 10$
 $L$ 을 모르거나 국소적으로 변할 때(예: $f(x) = \tfrac14 x^4$), **백트래킹 직선 탐색**은 Armijo 조건이 성립할 때까지 시험 스텝 $\eta \leftarrow \eta/2$ 를 절반으로 줄인다($c \in (0, 1)$):
 
 <!--en:510cf596-->
-- **충분 감소:** 실제 손실 감소량이 선형 테일러 감소 예측치의 비율 $c$ 에 도달하는 즉시 $\eta$ 를 수락한다.
+- **충분 감소**: 실제 손실 감소량이 선형 테일러 감소 예측치의 비율 $c$ 에 도달하는 즉시 $\eta$ 를 수락한다.
 
 <!--en:3554e19a-->
-- **자동 종료:** $\eta \le 2(1-c)/L_{\mathrm{loc}}$ 이 되면 통과가 보장되며, $L_{\mathrm{loc}}$ 을 몰라도 $\eta \ge \min(\eta_0, (1-c)/L_{\mathrm{loc}})$ 을 반환한다.
+- **자동 종료**: $\eta \le 2(1-c)/L_{\mathrm{loc}}$ 이 되면 통과가 보장되며, $L_{\mathrm{loc}}$ 을 몰라도 $\eta \ge \min(\eta_0, (1-c)/L_{\mathrm{loc}})$ 을 반환한다.
 
 <!--en:5397076d-->
 ::: {.slide title="사차 그릇에서의 백트래킹 대 고정 스텝"}
@@ -594,10 +594,10 @@ $x_0 = 3$, $c = \tfrac12$ 인 $f(x) = \tfrac14 x^4$ 에서 업데이트 $x \maps
 양의 정부호 헤세 행렬 $\mathbf{A} = \nabla^2 f(\mathbf{x}^\star) \succ \mathbf{0}$ 을 갖는 임의의 엄격 국소 최소화점 $\mathbf{x}^\star$ 근처에서 $\mathbf{x}^\star$ 를 원점으로 평행이동하면 정준 이차 모델을 얻는다:
 
 <!--en:c5c1f4de-->
-- **스펙트럼:** $0 < \lambda_{\min} = \lambda_1 \le \cdots \le \lambda_d = \lambda_{\max} = L$.
+- **스펙트럼**: $0 < \lambda_{\min} = \lambda_1 \le \cdots \le \lambda_d = \lambda_{\max} = L$.
 
 <!--en:5d5cf9bd-->
-- **조건수:** $\kappa = \lambda_{\max} / \lambda_{\min} \ge 1$ 은 가장 가파른 곡률 대 가장 완만한 곡률의 비를 측정한다(완만한 그릇에서는 $\kappa = 10$, 관통 벤치마크에서는 $\kappa = 1000$).
+- **조건수**: $\kappa = \lambda_{\max} / \lambda_{\min} \ge 1$ 은 가장 가파른 곡률 대 가장 완만한 곡률의 비를 측정한다(완만한 그릇에서는 $\kappa = 10$, 관통 벤치마크에서는 $\kappa = 1000$).
 
 <!--en:7a6770fd-->
 ::: {.slide title="스칼라 점화식으로의 스펙트럼 분리"}
@@ -609,10 +609,10 @@ $x_0 = 3$, $c = \tfrac12$ 인 $f(x) = \tfrac14 x^4$ 에서 업데이트 $x \maps
 $\nabla f(\mathbf{x}) = \mathbf{A}\mathbf{x}$ 이므로 경사 하강법은 선형 연산자 $\mathbf{x}_{k+1} = (\mathbf{I} - \eta\mathbf{A})\mathbf{x}_k$ 를 반복 적용한다. $\mathbf{A}$ 의 정규직교 고유기저 좌표 $u_i^{(k)}$ 로 $\mathbf{x}_k$ 를 전개하면 $d$ 개의 변수가 완전히 분리된다:
 
 <!--en:655459b9-->
-- **정확한 안정성 상한:** 모든 모드가 수축할 필요충분조건은 모든 $i$ 에 대해 $|1 - \eta\lambda_i| < 1$ 인 것이며, 이는 $0 < \eta < 2/\lambda_{\max} = 2/L$ 을 요구한다. 따라서 이차함수에서는 하강 보조정리의 충분 임곗값 $2/L$ 이 *엄격한 필요조건*이기도 하다.
+- **정확한 안정성 상한**: 모든 모드가 수축할 필요충분조건은 모든 $i$ 에 대해 $|1 - \eta\lambda_i| < 1$ 인 것이며, 이는 $0 < \eta < 2/\lambda_{\max} = 2/L$ 을 요구한다. 따라서 이차함수에서는 하강 보조정리의 충분 임곗값 $2/L$ 이 *엄격한 필요조건*이기도 하다.
 
 <!--en:380f7444-->
-- **속도를 지배하는 스펙트럼 반지름:** 최악 오차 노름은 $\rho(\eta)^k$ 으로 감쇠하며, 여기서 $\rho(\eta) = \max_i |1 - \eta\lambda_i| = \max\big(|1 - \eta\lambda_{\min}|,\, |1 - \eta\lambda_{\max}|\big)$ 은 양극단 두 고윳값에 의해 결정된다.
+- **속도를 지배하는 스펙트럼 반지름**: 최악 오차 노름은 $\rho(\eta)^k$ 으로 감쇠하며, 여기서 $\rho(\eta) = \max_i |1 - \eta\lambda_i| = \max\big(|1 - \eta\lambda_{\min}|,\, |1 - \eta\lambda_{\max}|\big)$ 은 양극단 두 고윳값에 의해 결정된다.
 
 <!--en:c47d427b-->
 ::: {.slide title="안정성 한계를 가로지르는 스텝 크기 스윕"}
@@ -639,11 +639,11 @@ $\mathbf{x}_0 = (1, 1)$ 에서 출발하는 $\mathbf{A} = \mathrm{diag}(1, 10)$ 
 $[\lambda_{\min}, \lambda_{\max}]$ 위에서 $\lambda \mapsto |1 - \eta\lambda|$ 가 V자형이므로 $\rho(\eta)$ 는 양 끝점에서의 수축 크기를 같게 맞출 때 최소화된다:
 
 <!--en:e2cebd80-->
-- **최적 수축 속도:**
+- **최적 수축 속도**:
   $$\rho(\eta^\star) = \frac{\kappa - 1}{\kappa + 1} \approx 1 - \frac{2}{\kappa}$$
 
 <!--en:2f34e9ee-->
-- **선형 반복 복잡도:** $\|\mathbf{x}_k\| \le \epsilon\|\mathbf{x}_0\|$ 도달에 $k \approx \frac{\kappa}{2}\log\frac{1}{\epsilon}$ 스텝이 걸린다($\kappa=10$ 에서 $69$, $\kappa=1000$ 에서 $6{,}908$).
+- **선형 반복 복잡도**: $\|\mathbf{x}_k\| \le \epsilon\|\mathbf{x}_0\|$ 도달에 $k \approx \frac{\kappa}{2}\log\frac{1}{\epsilon}$ 스텝이 걸린다($\kappa=10$ 에서 $69$, $\kappa=1000$ 에서 $6{,}908$).
 
 <!--en:db51c521-->
 ::: {.slide title="안정성의 경계에서의 신경망 훈련"}
@@ -652,13 +652,13 @@ $[\lambda_{\min}, \lambda_{\max}]$ 위에서 $\lambda \mapsto |1 - \eta\lambda|$
 [딥러닝 동역학]{.kicker}
 
 <!--en:db920d74-->
-- **점진적 첨예화:** 심층 신경망의 전체 배치 GD 동안 최상위 헤세 첨예도 $\lambda_{\max}(\nabla^2 f(\mathbf{x}_k))$ 는 안정성 한계 $2/\eta$ 에 닿을 때까지 상승한 뒤 그 부근을 맴돈다.
+- **점진적 첨예화**: 심층 신경망의 전체 배치 GD 동안 최상위 헤세 첨예도 $\lambda_{\max}(\nabla^2 f(\mathbf{x}_k))$ 는 안정성 한계 $2/\eta$ 에 닿을 때까지 상승한 뒤 그 부근을 맴돈다.
 
 <!--en:87430ab3-->
-- **손실 스파이크가 발생하는 이유:** $\lambda_{\max} > 2/\eta$ 가 되면 최상위 모드 승수 $1 - \eta\lambda_{\max} < -1$ 이 진폭을 키우며 진동한다.
+- **손실 스파이크가 발생하는 이유**: $\lambda_{\max} > 2/\eta$ 가 되면 최상위 모드 승수 $1 - \eta\lambda_{\max} < -1$ 이 진폭을 키우며 진동한다.
 
 <!--en:995af7ff-->
-- **이차함수를 넘어선 자기 안정화:** 3차 테일러 항이 이 진동을 변하는 곡률과 결합시켜 $\lambda_{\max} \approx 2/\eta$ 인 더 완만한 영역으로 반복해를 유도한다.
+- **이차함수를 넘어선 자기 안정화**: 3차 테일러 항이 이 진동을 변하는 곡률과 결합시켜 $\lambda_{\max} \approx 2/\eta$ 인 더 완만한 영역으로 반복해를 유도한다.
 
 <!--en:d5878e84-->
 ::: {.slide title="볼록성이 수렴 보장을 격상시키는 방식"}
@@ -694,10 +694,10 @@ $f$ 에 구조적 가정을 추가할수록 경사 하강법($\eta = 1/L$)의 �
 기억 없는 스텝은 완만한 방향을 굶기지 않고서는 가파른 진동을 감쇠시킬 수 없기에 경사 하강법은 $O(\kappa)$ 스텝이 걸린다. Polyak의 **헤비볼 모멘텀**은 지수 가중 속도 $\mathbf{v}_k$ 를 유지하며 $\mathbf{x}_{k+1} = \mathbf{x}_k + \mathbf{v}_{k+1}$ 로 업데이트한다:
 
 <!--en:faff339e-->
-- **2스텝 점화식:** $\mathbf{v}_k = \mathbf{x}_k - \mathbf{x}_{k-1}$ 을 소거하면 $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\nabla f(\mathbf{x}_k) + \beta(\mathbf{x}_k - \mathbf{x}_{k-1})$ 을 얻는다.
+- **2스텝 점화식**: $\mathbf{v}_k = \mathbf{x}_k - \mathbf{x}_{k-1}$ 을 소거하면 $\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\nabla f(\mathbf{x}_k) + \beta(\mathbf{x}_k - \mathbf{x}_{k-1})$ 을 얻는다.
 
 <!--en:48d9cbf3-->
-- **이중 작용:** 가파른 벽을 따른 반대 방향 그레이디언트는 상쇄되고, 완만한 바닥을 따른 정렬된 그레이디언트는 속도를 축적한다.
+- **이중 작용**: 가파른 벽을 따른 반대 방향 그레이디언트는 상쇄되고, 완만한 바닥을 따른 정렬된 그레이디언트는 속도를 축적한다.
 
 <!--en:87de0bb8-->
 ::: {.slide title="모멘텀 모드의 특성다항식"}
@@ -709,14 +709,14 @@ $f$ 에 구조적 가정을 추가할수록 경사 하강법($\eta = 1/L$)의 �
 이차함수 $\tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}$ 의 고유기저에서 고윳값 $\lambda$ 를 갖는 각 모드 $u_k$ 는 2차 선형 점화식 $u_{k+1} = (1 + \beta - \eta\lambda)u_k - \beta u_{k-1}$ 을 따른다. $u_k = z^k$ 을 대입하면 특성방정식을 얻는다:
 
 <!--en:7c0f438d-->
-- **켤레복소근 영역:** 판별식 $(1 + \beta - \eta\lambda)^2 - 4\beta$ 는 다음 구간에서 양수가 아니다:
+- **켤레복소근 영역**: 판별식 $(1 + \beta - \eta\lambda)^2 - 4\beta$ 는 다음 구간에서 양수가 아니다:
   $$(1 - \sqrt{\beta})^2 \le \eta\lambda \le (1 + \sqrt{\beta})^2$$
 
 <!--en:0d95b1e5-->
-- **균등해진 근의 절댓값:** 두 근 $z, \bar{z}$ 가 켤레복소수이면 그 곱은 상수항 $z\bar{z} = |z|^2 = \beta$ 이므로 **$\lambda$ 와 무관하게 두 근 모두 절댓값 $|z| = \sqrt{\beta}$ 를 갖는다**.
+- **균등해진 근의 절댓값**: 두 근 $z, \bar{z}$ 가 켤레복소수이면 그 곱은 상수항 $z\bar{z} = |z|^2 = \beta$ 이므로 **$\lambda$ 와 무관하게 두 근 모두 절댓값 $|z| = \sqrt{\beta}$ 를 갖는다**.
 
 <!--en:fbc84172-->
-- **양 끝점 중근:** 두 경계 $\eta\lambda = (1 \pm \sqrt{\beta})^2$ 에서는 중근 $z = \pm\sqrt{\beta}$ 가 선형 앞인자 $|u_k| \le C\,k\,\beta^{k/2}$ 를 도입한다.
+- **양 끝점 중근**: 두 경계 $\eta\lambda = (1 \pm \sqrt{\beta})^2$ 에서는 중근 $z = \pm\sqrt{\beta}$ 가 선형 앞인자 $|u_k| \le C\,k\,\beta^{k/2}$ 를 도입한다.
 
 <!--en:276c8073-->
 ::: {.slide title="최적 헤비볼 튜닝과 √κ 법칙"}
@@ -728,11 +728,11 @@ $f$ 에 구조적 가정을 추가할수록 경사 하강법($\eta = 1/L$)의 �
 양극단 고윳값 $\lambda_{\min}$ 과 $\lambda_{\max}$ 를 복소근 구간의 양 끝점 $\eta\lambda_{\min} = (1 - \sqrt{\beta})^2$, $\eta\lambda_{\max} = (1 + \sqrt{\beta})^2$ 에 정확히 놓으면 스텝 크기 $\eta_{\mathrm{HB}} = 4 / (\sqrt{\lambda_{\max}} + \sqrt{\lambda_{\min}})^2$ 에서 모든 모드가 반지름 $\sqrt{\beta^\star}$ 인 원 위에 놓인다:
 
 <!--en:f57e51b6-->
-- **가속된 수축 속도:** 모든 모드가 동일한 속도로 수축한다:
+- **가속된 수축 속도**: 모든 모드가 동일한 속도로 수축한다:
   $$\rho_{\mathrm{HB}} = \sqrt{\beta^\star} = \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1} \approx 1 - \frac{2}{\sqrt{\kappa}}$$
 
 <!--en:ffa67498-->
-- **가속 효과:** 반복 복잡도가 $O(\kappa\log\tfrac{1}{\epsilon})$ 에서 $O(\sqrt{\kappa}\log\tfrac{1}{\epsilon})$ 으로 떨어진다.
+- **가속 효과**: 반복 복잡도가 $O(\kappa\log\tfrac{1}{\epsilon})$ 에서 $O(\sqrt{\kappa}\log\tfrac{1}{\epsilon})$ 으로 떨어진다.
 
 <!--en:7b77af16-->
 ::: {.slide title="네스테로프 가속과 전역 보장"}
@@ -744,10 +744,10 @@ $f$ 에 구조적 가정을 추가할수록 경사 하강법($\eta = 1/L$)의 �
 **네스테로프 가속 그레이디언트**는 선행 지점 $\tilde{\mathbf{x}}_k = \mathbf{x}_k + \beta\mathbf{v}_k$ 에서 $\nabla f$ 를 평가한다:
 
 <!--en:52deeb4f-->
-- **선행 제동:** 모멘텀이 반복해를 오르막으로 끌고 가려 하면 $\nabla f(\tilde{\mathbf{x}}_k)$ 가 뒤쪽을 가리켜 오버슈트하기 *전에* 제동을 건다.
+- **선행 제동**: 모멘텀이 반복해를 오르막으로 끌고 가려 하면 $\nabla f(\tilde{\mathbf{x}}_k)$ 가 뒤쪽을 가리켜 오버슈트하기 *전에* 제동을 건다.
 
 <!--en:6fbfbee4-->
-- **미니맥스 최적 속도:** 모든 $L$-매끄러운 $\mu$-강볼록 목적 함수에서 전역적으로 $O(\sqrt{\kappa}\log(1/\epsilon))$ 을, 매끄러운 볼록 목적 함수에서 $O(1/k^2)$ 을 달성한다(Nemirovski–Yudin 하한과 일치).
+- **미니맥스 최적 속도**: 모든 $L$-매끄러운 $\mu$-강볼록 목적 함수에서 전역적으로 $O(\sqrt{\kappa}\log(1/\epsilon))$ 을, 매끄러운 볼록 목적 함수에서 $O(1/k^2)$ 을 달성한다(Nemirovski–Yudin 하한과 일치).
 
 <!--en:9f8aa561-->
 ::: {.slide title="κ에 따른 반복 횟수 스케일링 벤치마킹"}
@@ -783,7 +783,7 @@ $(1, 1)$ 에서 출발하는 $\mathrm{diag}(1, \kappa)$ 위에서 $\|\mathbf{x}_
 3. 최적 튜닝된 헤비볼 모멘텀이 달성하는 수축 계수 $\rho_{\mathrm{HB}}$ 는 얼마이며, 중근 로그 항을 포함해 대략 몇 스텝이 필요한가?
 
 <!--en:fa08144f-->
-**정답:** **(1)** 안정성 상한: $2/L = 0.02$. 최적 스텝: $\eta^\star = 2/(1 + 100) = 2/101 \approx 0.0198$. 수축 계수: $\rho(\eta^\star) = 99/101 \approx 0.9802$. **(2)** $\log(10^6)/\log(101/99) \approx \frac{100}{2}\ln(10^6) \approx 691$ 스텝. **(3)** $\sqrt{\kappa} = 10$ 이므로 $\rho_{\mathrm{HB}} = (10 - 1)/(10 + 1) = 9/11 \approx 0.818$ 이다. 순수 기하 감쇠만으로는 $69$ 스텝이 예측되고, 중근 인자 $k\rho_{\mathrm{HB}}^k$ 가 $\frac{\sqrt{\kappa}}{2}\ln k \approx 24$ 스텝을 더해 실제 측정값인 $93$ 스텝과 일치한다.
+**정답**: **(1)** 안정성 상한: $2/L = 0.02$. 최적 스텝: $\eta^\star = 2/(1 + 100) = 2/101 \approx 0.0198$. 수축 계수: $\rho(\eta^\star) = 99/101 \approx 0.9802$. **(2)** $\log(10^6)/\log(101/99) \approx \frac{100}{2}\ln(10^6) \approx 691$ 스텝. **(3)** $\sqrt{\kappa} = 10$ 이므로 $\rho_{\mathrm{HB}} = (10 - 1)/(10 + 1) = 9/11 \approx 0.818$ 이다. 순수 기하 감쇠만으로는 $69$ 스텝이 예측되고, 중근 인자 $k\rho_{\mathrm{HB}}^k$ 가 $\frac{\sqrt{\kappa}}{2}\ln k \approx 24$ 스텝을 더해 실제 측정값인 $93$ 스텝과 일치한다.
 
 <!--en:fdd970e4-->
 ::: {.slide title="요약: 1차 기법과 곡률"}

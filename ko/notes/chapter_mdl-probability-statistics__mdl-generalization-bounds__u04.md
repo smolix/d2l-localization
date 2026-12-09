@@ -8,3 +8,4 @@ a03642eb: Korean SOV word order reorders inline tokens.
 dbecd714: Korean SOV word order reorders inline tokens.
 149b7556: Korean SOV word order reorders inline tokens.
 ff65f71d: Korean SOV word order reorders inline tokens.
+- `dcb17416`: §2.1 한글 맞춤법 띄어쓰기 및 붙여쓰기 규범 적용

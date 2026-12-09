@@ -22,3 +22,13 @@ b17f9931: Korean SOV word order reorders inline tokens.
 7b58756d: Korean SOV word order reorders inline tokens.
 53cf799e: Korean SOV word order reorders inline tokens.
 2b3b1b3f: Korean SOV word order reorders inline tokens.
+- `7e4707d5`: 용어집 ‘확률 표본’(random samples) 정렬
+- `6262cf92`: §6.1 명제 괄호 앞 띄어쓰기 통일; §1.1 본문 명제 진술을 합니다체로 통일
+- `b18ef4ec`: §2.3.B ‘\varepsilon[엡실론]’ 뒤 조사 ‘은’ 교정; §2.3.B ‘\varepsilon[엡실론]’ 뒤 조사 ‘과’ 교정
+- `6afe7784`: §6.1 명제 괄호 앞 띄어쓰기 통일; §1.1/§2.3.B 본문 명제 합니다체 통일 및 ‘r[알]’ 뒤 조사 ‘을’ 교정
+- `5c54286f`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `97a7a577`: §2.3.B ‘r[알]’ 뒤 조사 ‘을’ 교정
+- `35cd9970`: §6.1 보조정리 괄호 앞 띄어쓰기 통일; §1.1/§2.3.B 본문 보조정리 합니다체 통일 및 ‘\mathbb{R}[알]’ 뒤 조사 ‘이’ 교정
+- `a1badb83`: §2.3.B ‘r[알]’ 뒤 조사 ‘을’ 교정
+- `6720488c`: §2.1.B/§5.2 수학 인명 용어 표기 통일(가우스, 뉴턴법, 젠센 부등식)
+- `af31ef88`: §2.3.B ‘\varepsilon[엡실론]’ 뒤 조사 ‘이’ 교정

@@ -29,3 +29,5 @@ aa6408b7: Korean SOV word order reorders inline tokens.
 90e38f4d: Korean SOV word order reorders inline tokens.
 28de8998: Korean SOV word order reorders inline tokens.
 96f1a3b9: Korean SOV word order reorders inline tokens.
+- `9fb666c0`: §4 원문 아라비아 숫자('Dropping 1 of 2 equal modes') 표기 일치로 숫자 경고 해소
+- `555f43b4`: §2.3.B 단위 'nat'(내트, 모음 종결) 뒤 조사 '로' 통일

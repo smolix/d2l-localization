@@ -5,10 +5,10 @@
 동적 계획법(:numref:`sec_valueiter`)은 모든 칸에서 벨만 최적 방정식이 성립할 때까지 16개 상태 가치 테이블을 스윕하여 미끄러운 호수를 풀었고, Q-러닝부터 행동 복제에 이르는 이후의 모든 방법도 상태마다 테이블 한 행씩을 유지했습니다. 그런데 :numref:`sec_mdp` 의 차량처럼 상태가 위치, 각도, 속도들로 이루어진 연속 벡터 $\mathbf{x}_t \in \mathbb{R}^d$ 이고 행동이 알려진 동역학 $\mathbf{x}_{t+1} = f(\mathbf{x}_t, \mathbf{u}_t)$ 를 통해 작용하는 연속 제어 입력 $\mathbf{u}_t \in \mathbb{R}^m$ 일 때는 어떻게 될까요? 격자 방식은 규모가 커지면 작동하지 않습니다. $d$ 개 좌표를 각각 $100$ 개 구간으로만 나누어도 $100^d$ 개의 칸이 생기는데, 이것이 Bellman이 명명한 *차원의 저주*(curse of dimensionality)입니다 :cite:`BellmanDPBook`.
 
 <!--en:2d9364b2-->
-제어 이론은 :citet:`Kalman.1960` 의 대수적 관찰에서 출발하여 심층 강화 학습보다 훨씬 앞서 연속 상태 및 행동 공간에서 이 문제를 해결했습니다. 전이 동역학이 상태와 제어 입력에 대해 선형이고 1스텝 비용이 둘 모두에 대해 이차 형식이면, 벨만의 역방향 동적 계획법은 매 스텝 가치 함수의 이차 형식을 그대로 보존합니다. $100^d$ 개 원소의 테이블 대신 정확한 가치 함수 $V_t(\mathbf{x}) = \mathbf{x}^\top \mathbf{P}_t \mathbf{x}$ 가 $d(d+1)/2$ 개의 독립적인 숫자를 지닌 $d \times d$ 대칭 행렬 $\mathbf{P}_t$ 하나로 매개변수화됩니다. 벨만 백업은 *Riccati 점화식*(Riccati recursion)으로 축약되고 최적 정책은 선형 상태 피드백 법칙 $\mathbf{u}_t^* = -\mathbf{K}_t \mathbf{x}_t$ 가 되며, 이것이 바로 *선형 이차 조절기*(Linear-Quadratic Regulator, LQR)입니다 :cite:`Kalman.1960,Anderson.Moore.2007`.
+제어 이론은 :citet:`Kalman.1960` 의 대수적 관찰에서 출발하여 심층 강화 학습보다 훨씬 앞서 연속 상태 및 행동 공간에서 이 문제를 해결했습니다. 전이 동역학이 상태와 제어 입력에 대해 선형이고 1스텝 비용이 둘 모두에 대해 이차 형식이면, 벨만의 역방향 동적 계획법은 매 스텝 가치 함수의 이차 형식을 그대로 보존합니다. $100^d$ 개 원소의 테이블 대신 정확한 가치 함수 $V_t(\mathbf{x}) = \mathbf{x}^\top \mathbf{P}_t \mathbf{x}$ 가 $d(d+1)/2$ 개의 독립적인 숫자를 지닌 $d \times d$ 대칭 행렬 $\mathbf{P}_t$ 하나로 매개변수화됩니다. 벨만 백업은 *Riccati 점화식*(Riccati recursion)으로 축약되고 최적 정책은 선형 상태 피드백 법칙 $\mathbf{u}_t^* = -\mathbf{K}_t \mathbf{x}_t$ 가 되며, 이것이 바로 *선형 이차 조절기*(linear-quadratic regulator, LQR)입니다 :cite:`Kalman.1960,Anderson.Moore.2007`.
 
 <!--en:347d1d6a-->
-대부분의 물리계는 비선형이며 구동기(actuator)에는 포화 한계가 있습니다. 두 가지 아이디어가 LQR을 비선형 연속 제어로 확장하여 현대 궤적 최적화와 로봇 공학의 중추를 이룹니다 :cite:`Tedrake.2023,Bertsekas.2025`. 첫째, *반복적 LQR*(iterative LQR, iLQR) :cite:`Li.Todorov.2004` 은 후보 궤적 주위에서 비선형 동역학을 선형화하고 비용을 이차 근사하는 과정을 반복하며, 역방향 패스에서 시변(time-varying) LQR 문제를 풀어 순방향 패스에서 궤적을 개선합니다. 둘째, *모델 예측 제어*(Model Predictive Control, MPC) :cite:`Rawlings.Mayne.Diehl.2017` 는 유한 시간 지평 궤적 최적화를 폐루프 정책으로 바꿉니다. 매 스텝 $t$ 마다 현재 측정 상태 $\mathbf{x}_t$ 에서 출발하는 이동 앞보기 구간(receding lookahead horizon)에 대해 제어 문제를 새로 풀어 오직 첫 번째 제어 입력 $\mathbf{u}_{t|t}^*$ 만 가한 뒤 스텝 $t+1$ 에서 다시 계획합니다. 이 절에서는 LQR, iLQR, 이동 구간 MPC를 전개하며 국소 선형 피드백만으로 충분한 영역과 비선형 에너지 펌핑이 필요한 영역을 확인하고, MPC가 :numref:`sec_model_based` 의 학습된 신경망 동역학 기반 계획의 토대가 되는 방식을 살펴봅니다.
+대부분의 물리계는 비선형이며 구동기(actuator)에는 포화 한계가 있습니다. 두 가지 아이디어가 LQR을 비선형 연속 제어로 확장하여 현대 궤적 최적화와 로봇 공학의 중추를 이룹니다 :cite:`Tedrake.2023,Bertsekas.2025`. 첫째, *반복적 LQR*(iterative LQR, iLQR) :cite:`Li.Todorov.2004` 은 후보 궤적 주위에서 비선형 동역학을 선형화하고 비용을 이차 근사하는 과정을 반복하며, 역방향 패스에서 시변(time-varying) LQR 문제를 풀어 순방향 패스에서 궤적을 개선합니다. 둘째, *모델 예측 제어*(model predictive control, MPC) :cite:`Rawlings.Mayne.Diehl.2017` 는 유한 시간 지평 궤적 최적화를 폐루프 정책으로 바꿉니다. 매 스텝 $t$ 마다 현재 측정 상태 $\mathbf{x}_t$ 에서 출발하는 이동 앞보기 구간(receding lookahead horizon)에 대해 제어 문제를 새로 풀어 오직 첫 번째 제어 입력 $\mathbf{u}_{t|t}^*$ 만 가한 뒤 스텝 $t+1$ 에서 다시 계획합니다. 이 절에서는 LQR, iLQR, 이동 구간 MPC를 전개하며 국소 선형 피드백만으로 충분한 영역과 비선형 에너지 펌핑이 필요한 영역을 확인하고, MPC가 :numref:`sec_model_based` 의 학습된 신경망 동역학 기반 계획의 토대가 되는 방식을 살펴봅니다.
 
 <!--en:ad8ea4d7-->
 ## 선형 이차 조절
@@ -47,7 +47,7 @@ $\mathbf{u} = -\mathbf{K}_t \mathbf{x}$ 를 다시 $Q_t(\mathbf{x}, \mathbf{u})$
 이 점화식은 $\mathbf{P}_H = \mathbf{Q}_H$ 에서 시작해 역방향으로 딱 한 번만 실행하면 되며 그 과정에서 구체적인 상태 값은 전혀 필요하지 않습니다. 이후 실제 시스템 실행은 매우 가볍습니다. :numref:`fig_rl_lqr_loop` 에서 보듯 매 스텝 제어기는 $\mathbf{x}_t$ 를 측정해 미리 저장해 둔 이득 행렬을 곱하기만 하면 됩니다.
 
 <!--en:5e9dfeb3-->
-![폐루프 LQR. 제어기는 측정된 상태 $\mathbf{x}_t$ 에 이득 $-\mathbf{K}_t$ 를 곱하고, 시스템(제어 용어로는 *플랜트*(plant))은 다음 상태로 응답하며 그 상태가 다시 측정됩니다. 모든 이득 행렬은 루프가 시작되기 전에 역방향 Riccati 점화식으로 미리 계산됩니다.](../img/mdl-rl-lqr-loop.svg)
+![폐루프 LQR. 제어기는 측정된 상태 $\mathbf{x}_t$ 에 이득 $-\mathbf{K}_t$ 를 곱하고, 시스템(제어 용어로는 *플랜트*)은 다음 상태로 응답하며 그 상태가 다시 측정됩니다. 모든 이득 행렬은 루프가 시작되기 전에 역방향 Riccati 점화식으로 미리 계산됩니다.](../img/mdl-rl-lqr-loop.svg)
 
 <!--en:f92e6997-->
 :eqref:`eq_lqr_gain` 및 :eqref:`eq_riccati_recursion` 의 세 가지 성질을 강조할 만합니다:
@@ -62,7 +62,7 @@ $\mathbf{u} = -\mathbf{K}_t \mathbf{x}$ 를 다시 $Q_t(\mathbf{x}, \mathbf{u})$
 3. **확실성 등가**: 공분산이 $\boldsymbol{\Sigma}$ 이고 평균이 0인 독립 잡음 $\mathbf{w}_t$ 가 전이에 더해지더라도($\mathbf{x}_{t+1} = \mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t + \mathbf{w}_t$), 교차항 $\mathbb{E}[\mathbf{w}_t^\top \mathbf{P}_{t+1}(\mathbf{A}\mathbf{x}_t + \mathbf{B}\mathbf{u}_t)]$ 가 0으로 사라져 가치 함수에 상수 $\textrm{tr}(\mathbf{P}_{t+1}\boldsymbol{\Sigma})$ 만 더해질 뿐 최적 피드백 행렬 $\mathbf{K}_t$ 는 전혀 바뀌지 않습니다(:exref:`ex_optimal-control-certainty-equivalence` 참조).
 
 <!--en:02354bfa-->
-표준적인 가제어성(controllability) 및 가관측성(observability) 조건 아래 시간 지평 $H \to \infty$ 이면 $\mathbf{P}_t$ 는 *이산 대수 Riccati 방정식*(Discrete Algebraic Riccati Equation, DARE)의 정상 해 $\mathbf{P}_\infty$ 로 수렴하며, 시불변 제어기 $\mathbf{u}_t = -\mathbf{K}_\infty \mathbf{x}_t$ 는 $\mathbf{A} - \mathbf{B}\mathbf{K}_\infty$ 의 모든 고윳값이 단위원 내부($\rho(\mathbf{A} - \mathbf{B}\mathbf{K}_\infty) < 1$)에 놓이도록 폐루프 동역학 $\mathbf{x}_{t+1} = (\mathbf{A} - \mathbf{B}\mathbf{K}_\infty)\mathbf{x}_t$ 를 안정화합니다.
+표준적인 가제어성(controllability) 및 가관측성(observability) 조건 아래 시간 지평 $H \to \infty$ 이면 $\mathbf{P}_t$ 는 *이산 대수 Riccati 방정식*(discrete algebraic Riccati equation, DARE)의 정상 해 $\mathbf{P}_\infty$ 로 수렴하며, 시불변 제어기 $\mathbf{u}_t = -\mathbf{K}_\infty \mathbf{x}_t$ 는 $\mathbf{A} - \mathbf{B}\mathbf{K}_\infty$ 의 모든 고윳값이 단위원 내부($\rho(\mathbf{A} - \mathbf{B}\mathbf{K}_\infty) < 1$)에 놓이도록 폐루프 동역학 $\mathbf{x}_{t+1} = (\mathbf{A} - \mathbf{B}\mathbf{K}_\infty)\mathbf{x}_t$ 를 안정화합니다.
 
 <!--en:b52bbe6e-->
 ### 이중 적분기
@@ -113,7 +113,7 @@ $\mathbf{u} = -\mathbf{K}_t \mathbf{x}$ 를 다시 $Q_t(\mathbf{x}, \mathbf{u})$
 ### 궤적을 따른 선형화
 
 <!--en:7af0af04-->
-$(\mathbf{0}, 0)$ 한 점에서의 단일 선형화는 $\vartheta_0 = \pi$ 에서 올라오는 스윙 경로를 따라 변하는 비선형 sin$(\vartheta)$ 곡률에 대해 아무것도 알지 못합니다. 미분 동적 계획법(Differential Dynamic Programming) :cite:`Mayne.1966` 의 가우스–뉴턴 변형인 *반복적 선형 이차 조절*(iterative LQR, iLQR) :cite:`Li.Todorov.2004` 은 그 대신 기준(nominal) 궤적 전체를 따라 선형화를 수행합니다.
+$(\mathbf{0}, 0)$ 한 점에서의 단일 선형화는 $\vartheta_0 = \pi$ 에서 올라오는 스윙 경로를 따라 변하는 비선형 sin$(\vartheta)$ 곡률에 대해 아무것도 알지 못합니다. 미분 동적 계획법(differential dynamic programming) :cite:`Mayne.1966` 의 가우스–뉴턴 변형인 *반복적 선형 이차 조절*(iterative linear-quadratic regulation, iLQR) :cite:`Li.Todorov.2004` 은 그 대신 기준(nominal) 궤적 전체를 따라 선형화를 수행합니다.
 
 <!--en:38d13582-->
 날카로운 하드 클리핑 꺾임 없이 토크 한계 $u_t \in [-2, 2]$ 를 매끄럽게 강제하기 위해 무제약 제어 변수 $v_t \in \mathbb{R}$ 를 써서 $u_t = 2\tanh(v_t)$ 로 매개변수화합니다. 임의의 기준 제어 시퀀스 $\bar{v}_{0:H-1}$ 과 실제 비선형 동역학 $\mathbf{x}_{t+1} = f(\mathbf{x}_t, v_t)$ (아래 스윙업에서는 속도 한계에 닿지 않으므로 속도 클리핑 제외) 아래에서의 순방향 롤아웃 $\bar{\mathbf{x}}_{0:H}$ 가 주어졌을 때, iLQR의 매 반복은 두 번의 패스를 수행합니다:
@@ -172,7 +172,7 @@ $(\mathbf{0}, 0)$ 한 점에서의 단일 선형화는 $\vartheta_0 = \pi$ 에�
 최적 궤적 $(\bar{\mathbf{x}}_{0:H}, \bar{u}_{0:H-1})$ 하나만으로는 아직 외란에 강건한 제어기가 되지 못합니다. 이 계획은 세 가지 방식으로 실행할 수 있습니다:
 
 <!--en:474eb915-->
-1. **개루프(open-loop) 실행**: 실제 상태 $\mathbf{x}_t$ 는 보지 않은 채 미리 계산해 둔 시퀀스 $\bar{u}_t$ 를 그대로 가합니다. 직립 자세는 불안정한 안장점이므로 아주 작은 외란이나 수치 오차만 쌓여도 궤적이 경로를 이탈합니다.
+1. **개루프 실행**: 실제 상태 $\mathbf{x}_t$ 는 보지 않은 채 미리 계산해 둔 시퀀스 $\bar{u}_t$ 를 그대로 가합니다. 직립 자세는 불안정한 안장점이므로 아주 작은 외란이나 수치 오차만 쌓여도 궤적이 경로를 이탈합니다.
 
 <!--en:2f4c7d72-->
 2. **시변 LQR(TV-LQR) 추종**: iLQR의 마지막 역방향 패스에서 계산된 국소 피드백 행렬 $\mathbf{K}_t$ 를 이용해 $v_t = \bar{v}_t + \mathbf{K}_t(\mathbf{x}_t - \bar{\mathbf{x}}_t)$ 를 가합니다. 온라인 계획 비용을 전혀 들이지 않고도 기준 궤적 주위를 국소 선형 피드백 관(tube)으로 감싸 주지만, 강한 충격이 $\mathbf{x}_t$ 를 관 밖으로 밀어내어 새로운 스윙업 펌핑이 필요한 영역으로 떨어뜨리면 실패합니다.
@@ -270,7 +270,7 @@ $(\mathbf{0}, 0)$ 한 점에서의 단일 선형화는 $\vartheta_0 = \pi$ 에�
    :exlabel:`ex_optimal-control-certainty-equivalence`
 
 <!--en:36b5f72e-->
-1. [code] **가제어성과 무한 지평 극한**. $d$ 개의 상태를 가진 선형 시스템 $(\mathbf{A}, \mathbf{B})$ 는 가제어성 행렬(controllability matrix) $\mathcal{C} = [\mathbf{B}, \mathbf{A}\mathbf{B}, \ldots, \mathbf{A}^{d-1}\mathbf{B}]$ 가 완전 행 랭크 $d$ 를 가질 때 *가제어적*(controllable)이라 합니다.
+1. [code] **가제어성과 무한 지평 극한**. $d$ 개의 상태를 가진 선형 시스템 $(\mathbf{A}, \mathbf{B})$ 는 가제어성 행렬 $\mathcal{C} = [\mathbf{B}, \mathbf{A}\mathbf{B}, \ldots, \mathbf{A}^{d-1}\mathbf{B}]$ 가 완전 행 랭크 $d$ 를 가질 때 *가제어적*이라 합니다.
     1. $\mathbf{x}_0 = \mathbf{0}$ 에서 출발해 $d$ 스텝 뒤에 도달하는 상태가 $\mathbf{x}_d = \mathcal{C}\,[\mathbf{u}_{d-1}^\top, \mathbf{u}_{d-2}^\top, \ldots, \mathbf{u}_0^\top]^\top$ 임을 보이고, 따라서 $d$ 스텝 만에 $\mathbb{R}^d$ 의 모든 목표 상태에 도달하기 위한 필요충분조건이 $\mathcal{C}$ 의 완전 행 랭크임을 보이십시오.
     1. 이중 적분기 $(\mathbf{A}_{\textrm{di}}, \mathbf{B}_{\textrm{di}})$ 와 선형화된 직립 진자 $(\mathbf{A}_p, \mathbf{B}_p)$ 에 대해 각각 $\textrm{rank}(\mathcal{C})$ 와 $\det(\mathcal{C})$ 를 계산하십시오.
     1. 분리된 불안정 시스템 $\mathbf{A} = \textrm{diag}(1.2, 0.8), \mathbf{B} = [0, 1]^\top$ 에서처럼 첫 번째 좌표에 제어가 닿지 않게 두고 $H \in \{10, 50, 100\}$ 에 대해 `riccati_lqr`을 실행하십시오(참고로 $\mathbf{B}_{\textrm{un}} = [0, 0]^\top$ 인 완전 비구동 경우도 함께 확인해 보십시오). $H \to \infty$ 일 때 $\mathbf{P}_0$ 의 어느 원소가 발산하며 그 이유는 무엇입니까?
@@ -286,13 +286,13 @@ $(\mathbf{0}, 0)$ 한 점에서의 단일 선형화는 $\vartheta_0 = \pi$ 에�
     1. `ilqr_swingup`의 종료 비용 행렬 $q_T \mathbf{Q}_{\textrm{base}}$ 를 직립 평형점에서 `riccati_lqr`로 계산한 무한 지평 DARE 행렬 $\mathbf{P}_\infty$ 로 바꾸십시오. 이미 직립 유역 안에 들어와 있는 초기 상태($|\vartheta_0| \leq 0.35$)들에 대해서는 종료 비용을 $\mathbf{x}_H^\top \mathbf{P}_\infty \mathbf{x}_H$ 로 둔 이동 구간 LQR 제어기가 앞보기 길이가 단 한 스텝($H = 1$)일 때조차 *정확한* 무한 지평 최적 제어 $\mathbf{u}_t^* = -\mathbf{K}_\infty \mathbf{x}_t$ 를 산출함을 보이십시오.
 
 <!--en:b2493278-->
-1. **Pontryagin 공상태와 가치 그레이디언트**. $\mathbf{x}_{t+1} = f(\mathbf{x}_t, \mathbf{u}_t)$ 가 매끄러운 결정론적 시스템이고 $J = \sum_{t=0}^{H-1} c(\mathbf{x}_t, \mathbf{u}_t) + c_H(\mathbf{x}_H)$ 라 합시다. 제약 조건 $\mathbf{x}_{t+1} - f(\mathbf{x}_t, \mathbf{u}_t) = \mathbf{0}$ 에 대해 (*공상태*(costates) 또는 *수반 변수*(adjoints)라 불리는) 라그랑주 승수 $\boldsymbol{\lambda}_1, \ldots, \boldsymbol{\lambda}_H \in \mathbb{R}^d$ 를 도입합시다.
+1. **Pontryagin 공상태와 가치 그레이디언트**. $\mathbf{x}_{t+1} = f(\mathbf{x}_t, \mathbf{u}_t)$ 가 매끄러운 결정론적 시스템이고 $J = \sum_{t=0}^{H-1} c(\mathbf{x}_t, \mathbf{u}_t) + c_H(\mathbf{x}_H)$ 라 합시다. 제약 조건 $\mathbf{x}_{t+1} - f(\mathbf{x}_t, \mathbf{u}_t) = \mathbf{0}$ 에 대해 (*공상태* 또는 *수반 변수*라 불리는) 라그랑주 승수 $\boldsymbol{\lambda}_1, \ldots, \boldsymbol{\lambda}_H \in \mathbb{R}^d$ 를 도입합시다.
     1. 라그랑주 함수 $\mathcal{L} = J + \sum_{t=0}^{H-1} \boldsymbol{\lambda}_{t+1}^\top (f(\mathbf{x}_t, \mathbf{u}_t) - \mathbf{x}_{t+1})$ 을 $\mathbf{x}_t$ 와 $\mathbf{u}_t$ 에 대해 미분하여 역방향 수반 방정식
 
        $$\boldsymbol{\lambda}_H = \nabla_{\mathbf{x}} c_H(\mathbf{x}_H), \qquad \boldsymbol{\lambda}_t = \nabla_{\mathbf{x}} c(\mathbf{x}_t, \mathbf{u}_t) + \mathbf{A}_t^\top \boldsymbol{\lambda}_{t+1},$$
 
        과 그레이디언트 $\nabla_{\mathbf{u}_t} J = \nabla_{\mathbf{u}} c(\mathbf{x}_t, \mathbf{u}_t) + \mathbf{B}_t^\top \boldsymbol{\lambda}_{t+1}$ 을 유도하십시오 :cite:`Pontryagin.Boltyanskii.Gamkrelidze.ea.1962`.
-    1. 이 역방향 수반 점화식을 `ilqr_swingup` 역방향 패스의 1차 벡터 $\mathbf{v}_{\mathbf{x},t}$ 및 $q_{v,t}$ (그리고 :numref:`sec_bptt` 의 시간을 통한 역전파)와 비교하십시오. iLQR의 2차 헤세 점화식 $\mathbf{V}_{\mathbf{x}\mathbf{x},t}$ 는 1차 시간을 통한 역전파 너머에 무엇을 더해 줍니까?
+    1. 이 역방향 수반 점화식을 `ilqr_swingup` 역방향 패스의 1차 벡터 $\mathbf{v}_{\mathbf{x},t}$ 및 $q_{v,t}$ (그리고 :numref:`sec_bptt` 의 시간을 통한 역전파)와 비교하십시오. iLQR의 2차 헤세 행렬 점화식 $\mathbf{V}_{\mathbf{x}\mathbf{x},t}$ 는 1차 시간을 통한 역전파 너머에 무엇을 더해 줍니까?
 
 <!--en:5c578ac8-->
 [토론](https://d2l.discourse.group/t/36887)
@@ -313,7 +313,7 @@ $(\mathbf{0}, 0)$ 한 점에서의 단일 선형화는 $\vartheta_0 = \pi$ 에�
 - **Kalman의 대수적 통찰(1960)**: 선형 동역학과 이차 단계 비용은 단 $d(d+1)/2$ 개의 고유 원소만 갖는 정확한 이차 가치 함수 $V_t(\mathbf{x}) = \mathbf{x}^\top\mathbf{P}_t\mathbf{x}$ 를 보존한다.
 
 <!--en:becc2d74-->
-::: {.slide title="선형 이차 조절기 (LQR) 문제"}
+::: {.slide title="선형 이차 조절기(LQR) 문제"}
 
 <!--en:e82de56e-->
 [선형 동역학과 이차 비용]{.kicker}
@@ -430,7 +430,7 @@ $t = H$ ($\mathbf{P}_H = \mathbf{Q}_H$)로부터 역방향 귀납법으로 스�
 - **유역 밖에서의 실패**: $\vartheta_0 = 0.50\text{ rad}$ ($5\sin 0.50 = 2.40 > 2$)나 바닥($\vartheta_0 = \pi$)에서는 최대 토크 $u = -2$ 로도 중력을 못 이겨 다중 스윙 **에너지 펌핑**이 필요하다($0.60\text{ rad}$ 도 추락 후 요행으로만 잡힘).
 
 <!--en:b2e8a7f7-->
-::: {.slide title="반복적 LQR (iLQR): 궤적 선형화"}
+::: {.slide title="반복적 LQR(iLQR): 궤적 선형화"}
 
 <!--en:99799131-->
 [가우스-뉴턴 궤적 최적화]{.kicker}
@@ -550,7 +550,7 @@ Riccati 백업, 토크 포화, 이동 구간 제어에 대한 직관을 점검�
 3. **TV-LQR 대 MPC**: $t = 45$ 에서의 $+0.5\text{ rad/s}$ 충격에서는 TV-LQR이 복구했는데 $+2.2\text{ rad/s}$ 충격에서는 왜 완전히 실패했는가?
 
 <!--en:557b98b6-->
-**정답:**
+**정답**:
 
 <!--en:be245716-->
 1. 축당 10구간 격자는 $10^{36}$ 개의 칸이 필요한 반면, $\mathbf{P}_t \in \mathbb{R}^{36 \times 36}$ 는 고유한 숫자가 $d(d+1)/2 = 36 \times 37 / 2 = 666$ 개뿐이다.
@@ -574,10 +574,10 @@ Riccati 백업, 토크 포화, 이동 구간 제어에 대한 직관을 점검�
 | **유한/무한 지평 LQR** | 선형 $\mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}$, 이차 $\mathbf{x}^\top\mathbf{Q}\mathbf{x} + \mathbf{u}^\top\mathbf{R}\mathbf{u}$ | 역방향 Riccati 점화식을 통한 정확한 선형 피드백 $\mathbf{u}_t^* = -\mathbf{K}_t\mathbf{x}_t$ |
 
 <!--en:2f6b126b-->
-| **국소 평형점 LQR** | 고정점 $(\mathbf{x}^*, u^*)$ 에서의 야코비 선형화 $(\mathbf{A}, \mathbf{B})$ | 구동기 포화 한계 내부에서 불안정 평형점을 국소 안정화 |
+| **국소 평형점 LQR** | 고정점 $(\mathbf{x}^*, u^*)$ 에서의 야코비 행렬 선형화 $(\mathbf{A}, \mathbf{B})$ | 구동기 포화 한계 내부에서 불안정 평형점을 국소 안정화 |
 
 <!--en:7c20eacc-->
-| **반복적 LQR (iLQR)** | 기준 롤아웃을 따른 시변 야코비 행렬 $(\mathbf{A}_t, \mathbf{B}_t)$ | 역방향 Riccati + 선 탐색으로 비선형 다중 스윙 궤적 발견 |
+| **반복적 LQR(iLQR)** | 기준 롤아웃을 따른 시변 야코비 행렬 $(\mathbf{A}_t, \mathbf{B}_t)$ | 역방향 Riccati + 선 탐색으로 비선형 다중 스윙 궤적 발견 |
 
 <!--en:405cc2b2-->
 | **TV-LQR 추종** | 기준 $(\bar{\mathbf{x}}_t, \bar{v}_t)$ 주위의 선형 섭동 관 | 작은 외란에 대한 폐루프 피드백 $v_t = \bar{v}_t + \mathbf{K}_t(\mathbf{x}_t - \bar{\mathbf{x}}_t)$ |

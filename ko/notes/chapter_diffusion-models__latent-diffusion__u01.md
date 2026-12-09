@@ -12,3 +12,5 @@ d40c20e7: Korean SOV word order reorders inline tokens.
 b35f2e80: Korean SOV word order reorders inline tokens.
 71e64ad8: Korean SOV word order reorders inline tokens.
 1291462e: Korean SOV word order reorders inline tokens.
+- `e00a796f`: §1.2 번역투 1인칭 복수 소유격('우리') 제거
+- `44b2f62c`: §3.3 슬라이드 본문 내 추가 영문 병기 제거

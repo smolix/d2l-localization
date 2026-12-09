@@ -24,3 +24,18 @@ b13cf763: Korean SOV word order reorders inline tokens.
 cb22dd60: Korean SOV word order reorders inline tokens.
 c0ace18b: Korean SOV word order reorders inline tokens.
 a5b0c075: Korean SOV word order reorders inline tokens.
+- `40c33980`: Unify '뉴턴 방법' -> canonical '뉴턴법' (§5, §6.2.A)
+- `3820097b`: Restore explicit subject '옵티마이저' matching source 'optimizer'
+- `250c7aad`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `c790cd3d`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `2382bcd5`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `dfb2be84`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `65f5dfc6`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `19092a99`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `090e1d6e`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `a57928d1`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `46b4d4ab`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `b5ac5605`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `97e879f1`: Restore '옵티마이저' and move lead-in colon outside bold (§6.1)
+- `e128daba`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)
+- `e75da66f`: Place lead-in colon outside '**...**' on slide_text (§2.4, §6.1)

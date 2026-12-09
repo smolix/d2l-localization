@@ -4,3 +4,4 @@
 2e4e3622: Korean SOV word order reorders inline tokens.
 d6b83c5d: Korean SOV word order reorders inline tokens.
 1eb79e18: Korean SOV word order reorders inline tokens.
+- `28c06f49`: Align verified glossary term and numeric precision

@@ -6,3 +6,4 @@ ab02578d: '1-토큰' used for 'one-token'.
 e235f60e: '9개 절' rendered as '아홉 개 절'.
 63601d02: '1,000번' used for 'a thousand'.
 302980fc: Korean SOV word order reorders inline tokens.
+- `55fcb1bb`: §3.3·§8 부(Part) 명칭 통일 및 불필요 대문자 영문 병기 제거

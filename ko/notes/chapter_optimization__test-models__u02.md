@@ -5,3 +5,4 @@
 f4f8c6ab: Korean SOV word order reorders inline tokens.
 1ba2a463: Korean SOV word order reorders inline tokens.
 e0b83862: Korean SOV word order reorders inline tokens.
+- `2ba63d7a`: §3.2 #5 harmonize training compounds to 훈련

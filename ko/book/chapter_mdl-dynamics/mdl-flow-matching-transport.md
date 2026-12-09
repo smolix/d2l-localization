@@ -8,7 +8,7 @@
 $-2$ 와 $+2$ 에 놓인 두 데이터 점과 그 위로 모여야 하는 가우스 잡음 구름을 떠올려 봅시다. 모든 입자가 자기 목표점을 향해 등속 직선으로 움직인다면 길이 1인 오일러 단 한 스텝만으로 정확히 목적지에 닿을 것입니다. 그러나 속도장은 위치와 시각에 대한 단일 함수입니다. 서로 다른 목표점으로 향하는 입자들이 같은 지점을 스쳐 지나갈 때 그 지점의 속도장은 오직 한 방향만 가리킬 수 있습니다.
 
 <!--en:666805ff-->
-플로 매칭(flow matching) :cite:`Lipman.Chen.BenHamu.ea.2022` 과 정류 흐름(rectified flow) :cite:`Liu.Gong.Liu.2022` 은 실제로 경로를 직접 선택합니다. 경로를 먼저 지정해 두고 그 경로를 따라 질량을 옮기는 속도만 학습하는 것입니다. 어떤 경로가 가장 저렴한가라는 질문은 훨씬 오래된 *최적 수송*(optimal transport) 문제입니다. 1781년 가스파르 몽주(Gaspard Monge)가 흙더미를 구덩이로 옮기는 문제로 처음 던진 질문이며, 제곱 거리 비용 아래에서 가장 저렴한 운동은 방금 바랐던 바로 그 운동, 곧 모든 입자가 등속 직선으로 이동하는 운동임이 밝혀집니다 :cite:`McCann.1997,Benamou.Brenier.2000`.
+플로 매칭(flow matching) :cite:`Lipman.Chen.BenHamu.ea.2022` 과 정류 흐름(rectified flow) :cite:`Liu.Gong.Liu.2022` 은 실제로 경로를 직접 선택합니다. 경로를 먼저 지정해 두고 그 경로를 따라 질량을 옮기는 속도만 학습하는 것입니다. 어떤 경로가 가장 저렴한가라는 질문은 훨씬 오래된 *최적 수송*(optimal transport) 문제입니다. 1781년 Gaspard Monge가 흙더미를 구덩이로 옮기는 문제로 처음 던진 질문이며, 제곱 거리 비용 아래에서 가장 저렴한 운동은 방금 바랐던 바로 그 운동, 곧 모든 입자가 등속 직선으로 이동하는 운동임이 밝혀집니다 :cite:`McCann.1997,Benamou.Brenier.2000`.
 
 <!--en:dbeef422-->
 단순한 조각들을 모아 조립한 임의의 경로에서 그 속도는 입자들에 대한 평균이고 최소제곱법은 평균을 학습하므로 회귀 한 번이면 속도가 훈련됩니다(:numref:`sec_mdl-flow-matching`). 곧은 조각들을 합쳐 놓아도 흐름 자체는 여전히 휘어지지만, 잡음과 데이터를 다시 짝지으면 흐름이 곧게 펴지며(:numref:`sec_mdl-rectified-flow`) 최적 수송 이론이 그 재짝짓기가 지향하는 종착점을 밝혀 줍니다(:numref:`sec_mdl-ot-connection`). :numref:`sec_mdl-score-velocity-dictionary` 의 가우스 경로 정의 직후에 이어지는 스코어·잡음·속도 간 변환 공식들과 :numref:`sec_mdl-sampling-learned-dynamics` 의 솔버 비교는 두 번째 독해로 미루어도 좋습니다.
@@ -38,7 +38,7 @@ $-2$ 와 $+2$ 에 놓인 두 데이터 점과 그 위로 모여야 하는 가우
 확산 모델은 잡음 주입 과정에서 경로를 물려받은 뒤 그 과정을 거꾸로 돌리기 위해 스코어를 배워야 했습니다. 여기서는 경로를 마음대로 고릅니다. **확률 경로**(probability path)는 $p_0$ 가 데이터이고 $p_1$ 이 잡음인 밀도 가족 $(p_t)_{t \in [0, 1]}$ 입니다. 속도장 $\mathbf{u}_t$ 에 의해 이동하는 밀도가 질량 순유입률만큼 변한다는 :numref:`sec_mdl-continuity-equation` 의 연속 방정식,
 
 <!--en:3c8c5ff5-->
-을 만족할 때 그 속도장이 경로를 *실현*(realize)한다고 말합니다. 그러면 립시츠 벡터장에 대해 $t = 1$ 의 $p_1$ 표본에서 출발해 $t = 0$ 까지 $\dot{\mathbf{x}} = \mathbf{u}_t(\mathbf{x})$ 를 적분하면 매 시각 $p_t$ 의 표본을 얻고 $t = 0$ 에서 데이터 표본을 얻습니다. 방향에 유의하십시오. 벡터장은 잡음 주입이 진행되는 방향, 곧 데이터에서 잡음 쪽을 가리키며 샘플러는 이를 거슬러 스텝을 밟습니다. 신경망 $\mathbf{u}_{\boldsymbol{\theta}}(\mathbf{x}, t)$ 가 $\mathbf{u}_t$ 를 근사하면 생성은 잡음에서 출발하는 ODE 풀이가 됩니다. 그러한 모델은 시간을 거꾸로 실행한 연속 정규화 흐름(:numref:`sec_mdl-continuous-normalizing-flows`)으로, $t = 1$ 에서 $t = 0$ 으로 가는 흐름 사상이 곧 생성기입니다. 플로 매칭은 ODE를 단 한 번도 풀지 않고 이를 훈련합니다. 자연스러운 목적 함수는 **플로 매칭 손실**(flow-matching loss)입니다:
+을 만족할 때 그 속도장이 경로를 *실현*(realize)한다고 말합니다. 그러면 립시츠 벡터장에 대해 $t = 1$ 의 $p_1$ 표본에서 출발해 $t = 0$ 까지 $\dot{\mathbf{x}} = \mathbf{u}_t(\mathbf{x})$ 를 적분하면 매 시각 $p_t$ 의 표본을 얻고 $t = 0$ 에서 데이터 표본을 얻습니다. 여기서 방향에 유의해야 합니다. 벡터장은 잡음 주입이 진행되는 방향, 곧 데이터에서 잡음 쪽을 가리키며 샘플러는 이를 거슬러 스텝을 밟습니다. 신경망 $\mathbf{u}_{\boldsymbol{\theta}}(\mathbf{x}, t)$ 가 $\mathbf{u}_t$ 를 근사하면 생성은 잡음에서 출발하는 ODE 풀이가 됩니다. 그러한 모델은 시간을 거꾸로 실행한 연속 정규화 흐름(:numref:`sec_mdl-continuous-normalizing-flows`)으로, $t = 1$ 에서 $t = 0$ 으로 가는 흐름 사상이 곧 생성기입니다. 플로 매칭은 ODE를 단 한 번도 풀지 않고 이를 훈련합니다. 자연스러운 목적 함수는 **플로 매칭 손실**(flow-matching loss)입니다:
 
 <!--en:0aaf1a93-->
 시간과 구름에 대해 평균 낸 참 속도 대비 신경망의 평균 제곱 오차입니다. 하지만 이 식 그대로는 아무 쓸모가 없는데, 전체 데이터 분포에 의존해 직접 평가할 수 없는 벡터장 $\mathbf{u}_t$ 위에 회귀하기 때문입니다.
@@ -47,10 +47,10 @@ $-2$ 와 $+2$ 에 놓인 두 데이터 점과 그 위로 모여야 하는 가우
 그래서 직접 적어 낼 수 있는 조각들로 경로를 조립합니다. 분포 $q$ 에서 뽑는 조건 변수 $\mathbf{z}$ 를 데이터 점 하나 또는 잡음 점과 데이터 점의 쌍이라 합시다. $\mathbf{z}$ 의 각 값마다 $t = 0$ 에서는 데이터 점 위에 앉아 있다가 $t = 1$ 에서 잡음에 도달하는 작은 이동 방울(blob) $p_t(\mathbf{x} \mid \mathbf{z})$ 를 고릅니다($\mathbf{z}$ 가 데이터 점이면 잡음 전체로 퍼지고 $\mathbf{z}$ 가 쌍이면 자기 짝 잡음 점에 도달합니다). 각 방울에는 닫힌 형태로 아는 속도 $\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})$ 가 딸려 있습니다. 전체 경로는 방울들의 혼합 $p_t(\mathbf{x}) = \int p_t(\mathbf{x} \mid \mathbf{z})\, q(\mathbf{z})\, d\mathbf{z}$ 이며 그 입자를 $\mathbf{x}_t$ 라 씁니다($q$ 에서 $\mathbf{z}$ 를 뽑고 시각 $t$ 의 그 방울에서 점을 뽑음). 과연 어떤 속도가 이 혼합 전체를 움직일까요? 이 절의 모든 논의가 그 답 위에 서 있습니다.
 
 <!--en:6a93b6e6-->
-**명제 (주변 속도는 사후 평균이다).** *각 $\mathbf{z}$ 마다 밀도 $p_t(\cdot \mid \mathbf{z})$ 가 양수이고 $(\mathbf{x}, t)$ 에 대해 연속 미분 가능하며 연속 미분 가능 속도와 함께 연속 방정식 $\partial_t p_t(\mathbf{x} \mid \mathbf{z}) = -\nabla \cdot \left( p_t(\mathbf{x} \mid \mathbf{z})\, \mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \right)$ 를 만족하고 아래 적분들에서 적분 기호 아래 미분이 허용된다고 하자. $\{p_t > 0\}$ 위에서 **주변 속도**(marginal velocity)*
+**명제 (사후 평균으로서의 주변 속도).** *각 $\mathbf{z}$ 마다 밀도 $p_t(\cdot \mid \mathbf{z})$ 가 양수이고 $(\mathbf{x}, t)$ 에 대해 연속 미분 가능하며 연속 미분 가능 속도와 함께 연속 방정식 $\partial_t p_t(\mathbf{x} \mid \mathbf{z}) = -\nabla \cdot \left( p_t(\mathbf{x} \mid \mathbf{z})\, \mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \right)$ 를 만족하고 아래 적분들에서 적분 기호 아래 미분이 허용된다고 합시다. $\{p_t > 0\}$ 위에서 **주변 속도**(marginal velocity)*
 
 <!--en:61b78b70-->
-*를 정의하면 쌍 $(p_t, \mathbf{u}_t)$ 는 연속 방정식을 만족한다.*
+*를 정의하면 쌍 $(p_t, \mathbf{u}_t)$ 는 연속 방정식을 만족합니다.*
 
 <!--en:8201c7b6-->
 위치 $\mathbf{x}$ 에서 구름의 속도는 입자를 $\mathbf{x}$ 에 놓았을 법한 방울들의 속도를 각각의 사후 가능성으로 가중 평균한 값입니다.
@@ -74,10 +74,10 @@ $-2$ 와 $+2$ 에 놓인 두 데이터 점과 그 위로 모여야 하는 가우
 표본 $(t, \mathbf{z}, \mathbf{x})$ 와 닫힌 형태 조건부 속도만 있으면 계산됩니다.
 
 <!--en:49e2a7bf-->
-**정리 (CFM은 주변 벡터장을 훈련한다).** *$\mathbf{u}_t$ 를 주변 속도(:eqref:`eq_mdl-marginal-velocity` 참조)라 하고 $\mathbb{E}\|\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})\|^2 < \infty$ 라 하자. 그러면*
+**정리 (CFM의 주변 벡터장 훈련).** *$\mathbf{u}_t$ 를 주변 속도(:eqref:`eq_mdl-marginal-velocity` 참조)라 하고 $\mathbb{E}\|\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})\|^2 < \infty$ 라 합시다. 그러면*
 
 <!--en:7d3f7fea-->
-*이며 $C$ 는 $\boldsymbol{\theta}$ 와 무관하다. 특히 두 목적 함수는 동일한 그레이디언트와 동일한 최소화점을 갖는다* :cite:`Lipman.Chen.BenHamu.ea.2022,Tong.Fatras.Malkin.ea.2023`.
+*이며 $C$ 는 $\boldsymbol{\theta}$ 와 무관합니다. 특히 두 목적 함수는 동일한 그레이디언트와 동일한 최소화점을 갖습니다* :cite:`Lipman.Chen.BenHamu.ea.2022,Tong.Fatras.Malkin.ea.2023`.
 
 <!--en:9d114d28-->
 **증명.** $\mathbf{x} \sim p_t(\cdot \mid \mathbf{z})$ 인 $X = (\mathbf{x}, t)$ 와 가정에 의해 제곱 적분 가능한 $Y = \mathbf{u}_t(\mathbf{x} \mid \mathbf{z})$ 에 회귀 보조정리를 적용합시다. $X$ 의 법칙은 $t \sim \mathcal{U}[0,1]$, $\mathbf{x} \sim p_t$ 이고 $X$ 가 주어진 $Y$ 의 조건부 평균은 정의(:eqref:`eq_mdl-marginal-velocity` 참조)에 의해 주변 속도입니다. 보조정리가 $\mathcal{L}_{\mathrm{CFM}}$ 을 $\mathbb{E}\| \mathbf{u}_{\boldsymbol{\theta}}(X) - \mathbf{u}_t(\mathbf{x}) \|^2 = \mathcal{L}_{\mathrm{FM}}$ 과 $\boldsymbol{\theta}$ 가 없는 $C = \mathbb{E}\| Y - \mathbf{u}_t(\mathbf{x}) \|^2$ 으로 쪼개 줍니다. $\blacksquare$
@@ -104,7 +104,7 @@ $-2$ 와 $+2$ 에 놓인 두 데이터 점과 그 위로 모여야 하는 가우
 가장 작은 사례인 코사인 경로 $\alpha_t = \cos\frac{\pi t}{2}$, $\sigma_t = \sin\frac{\pi t}{2}$ 위의 1차원 가우스 데이터 $x_0 \sim \mathcal{N}(0, s_0^2)$ 부터 살펴봅시다. 주변 분포는 $s_t^2 = \alpha_t^2 s_0^2 + \sigma_t^2$ 인 $\mathcal{N}(0, s_t^2)$, 스코어는 $-x/s_t^2$, 속도는 $u_t(x) = (\dot{s}_t/s_t)\, x$ 입니다. 가우스 구름은 그저 늘어나거나 줄어들 뿐입니다(:exref:`ex_mdl-flow-matching-transport-kinetic-energy` 참조). $s_0 = 2$, $t = \tfrac12$ 이면 $s_t^2 = 2.5$ 이고 위치 $x$ 의 입자 속도는 $-0.94\, x$ 입니다. 잡음 주입이 $t = 0$ 의 폭 $2$ 에서 $t = 1$ 의 폭 $1$ 로 구름을 수축시키므로 벡터장이 안쪽을 가리키며, 샘플러는 이를 거슬러 구름을 다시 폭 $2$ 로 늘립니다. $s_0 = 1$ 이면 모든 $p_t$ 가 표준 가우스여서 구름이 아예 움직이지 않습니다($u \equiv 0$).
 
 <!--en:794b3b72-->
-**명제 (스코어–속도 항등식).** *가우스 경로(:eqref:`eq_mdl-gaussian-path` 참조)에서 $\alpha_t, \sigma_t > 0$ 인 임의의 $t$ 와 $\{p_t > 0\}$ 위에서 주변 속도는 주변 스코어의 아핀 함수이다:*
+**명제 (스코어–속도 항등식).** *가우스 경로(:eqref:`eq_mdl-gaussian-path` 참조)에서 $\alpha_t, \sigma_t > 0$ 인 임의의 $t$ 와 $\{p_t > 0\}$ 위에서 주변 속도는 주변 스코어의 아핀 함수입니다:*
 
 <!--en:0c7fccc5-->
 속도는 위치의 배수 더하기 스코어의 배수이며 두 배수는 오직 스케줄만으로 결정됩니다. 데이터는 오직 스코어를 통해서만 들어옵니다. 스코어 앞 괄호 계수는 $\sigma_t^2\, \frac{d}{dt} \log(\sigma_t/\alpha_t)$ 와 같아서 이 장에서 쓰는 모든 경로처럼 신호 대비 잡음비가 커지는 동안 언제나 양수입니다. 따라서 항등식을 스코어에 대해 풀 수 있어 두 벡터장이 서로를 결정합니다.
@@ -167,13 +167,13 @@ $-2$ 와 $+2$ 에 놓인 두 데이터 점과 그 위로 모여야 하는 가우
 시간을 거꾸로 실행하면 위치 $x$ 의 구름은 $x$ 에서 보기에 각 타깃이 얼마나 그럴듯한지로 가중 평균한 지점을 향해 제시간에 도착하는 속력으로 향합니다. $(t, x) = (0.5, 0.5)$ 에서 속도는 $-2.86$, $(0.7, -1)$ 에서는 $0.97$ 입니다. :eqref:`eq_mdl-two-point-velocity` 에서 세 가지 성질을 바로 읽을 수 있으며 :numref:`fig_mdl-dyn-two-point-flow` 에 처음 두 성질을 그렸습니다.
 
 <!--en:185924fb-->
-* **$t = 1$ 에서 벡터장은 $u_1(x) = x$ 이다.** 잡음 표본에는 자기 타깃에 관한 정보가 전혀 없으므로 사후 평균이 데이터 평균 $0$ 이 됩니다. 따라서 $t = 1$ 에서 $t = 0$ 으로 가는 오일러 한 스텝 $x \mapsto x - u_1(x)$ 는 *모든* 표본을 $0$ 으로 보냅니다. 이는 독립 짝짓기 아래 모든 데이터에서 성립합니다: $\mathbf{u}_1(\mathbf{x}) = \mathbb{E}[\boldsymbol{\epsilon} - \mathbf{x}_0 \mid \boldsymbol{\epsilon} = \mathbf{x}] = \mathbf{x} - \mathbb{E}[\mathbf{x}_0]$ 이므로 정확한 벡터장의 한 스텝은 언제나 데이터 평균 위에 착지합니다.
+* **$t = 1$ 에서 벡터장은 $u_1(x) = x$ 입니다.** 잡음 표본에는 자기 타깃에 관한 정보가 전혀 없으므로 사후 평균이 데이터 평균 $0$ 이 됩니다. 따라서 $t = 1$ 에서 $t = 0$ 으로 가는 오일러 한 스텝 $x \mapsto x - u_1(x)$ 는 *모든* 표본을 $0$ 으로 보냅니다. 이는 독립 짝짓기 아래 모든 데이터에서 성립합니다: $\mathbf{u}_1(\mathbf{x}) = \mathbb{E}[\boldsymbol{\epsilon} - \mathbf{x}_0 \mid \boldsymbol{\epsilon} = \mathbf{x}] = \mathbf{x} - \mathbb{E}[\mathbf{x}_0]$ 이므로 정확한 벡터장의 한 스텝은 언제나 데이터 평균 위에 착지합니다.
 
 <!--en:c34cdaf6-->
-* **원점은 처음에는 끌어당기다가 나중에 밀어낸다.** $t$ 가 줄어들 때 샘플러는 $u_t$ 반대 방향으로 움직이므로 원점 기울기가 양수이면 입자들을 원점으로 끌어당기고 음수이면 바깥으로 밀어냅니다. 기울기 $\partial_x u_t(0) = \big(1 - (1 - t)\, a^2/t^2\big)/t$ 는 $t = 0.9$ 에서 $+0.56$, $(1 - t)\, a^2 = t^2$ 의 근인 $t^* = 2\sqrt{2} - 2 \approx 0.83$ 에서 0, $t = 0.8$ 에서 $-0.31$, $t = 0.5$ 에서 $-14$ 입니다. $0$ 근처 입자들은 $t$ 가 $t^*$ 로 내려올 때까지 오히려 $0$ 쪽으로 모였다가 그 뒤에야 모드를 향해 떠나므로 흐름이 모드 결정을 뒤로 미룹니다. 원점에서 먼 곳에서는 $\tanh$ 가 포화되어 조건부 속도 자체인 $u_t \approx (x \mp a)/t$ 가 됩니다.
+* **원점은 처음에는 끌어당기다가 나중에 밀어냅니다.** $t$ 가 줄어들 때 샘플러는 $u_t$ 반대 방향으로 움직이므로 원점 기울기가 양수이면 입자들을 원점으로 끌어당기고 음수이면 바깥으로 밀어냅니다. 기울기 $\partial_x u_t(0) = \big(1 - (1 - t)\, a^2/t^2\big)/t$ 는 $t = 0.9$ 에서 $+0.56$, $(1 - t)\, a^2 = t^2$ 의 근인 $t^* = 2\sqrt{2} - 2 \approx 0.83$ 에서 0, $t = 0.8$ 에서 $-0.31$, $t = 0.5$ 에서 $-14$ 입니다. $0$ 근처 입자들은 $t$ 가 $t^*$ 로 내려올 때까지 오히려 $0$ 쪽으로 모였다가 그 뒤에야 모드를 향해 떠나므로 흐름이 모드 결정을 뒤로 미룹니다. 원점에서 먼 곳에서는 $\tanh$ 가 포화되어 조건부 속도 자체인 $u_t \approx (x \mp a)/t$ 가 됩니다.
 
 <!--en:a517602b-->
-* **바닥선은 잡음 끝 근처에서 쌓인다.** 타깃 $\epsilon - x_0$ 의 평균 제곱은 $a^2 + 1 = 5$ 입니다. 이 중 $\textrm{Var}(x_0 \mid x_t = x) = a^2 \operatorname{sech}^2\big((1 - t)\, a x/t^2\big)$ 에 대한 $C = \mathbb{E}_t \mathbb{E}_x \textrm{Var}(x_0 \mid x_t)/t^2 \approx 2.0$ 이 바닥선이고 나머지 $3.0$ 이 주변 속도의 평균 제곱입니다. $C$ 의 거의 전부는 두 방울이 겹쳐 위치만 보아서는 입자가 어느 점으로 향하는지 알 수 없는 $t > 0.5$ 구간에서 발생합니다. $t = 0.4$ 아래에서는 행선지가 명확해져 조건부 속도 $(x - x_0)/t$ 가 한없이 커지는데도 바닥선의 약 천분의 1만 거기서 발생합니다(:exref:`ex_mdl-flow-matching-transport-late-decisions` 참조).
+* **바닥선은 잡음 끝 근처에서 쌓입니다.** 타깃 $\epsilon - x_0$ 의 평균 제곱은 $a^2 + 1 = 5$ 입니다. 이 중 $\textrm{Var}(x_0 \mid x_t = x) = a^2 \operatorname{sech}^2\big((1 - t)\, a x/t^2\big)$ 에 대한 $C = \mathbb{E}_t \mathbb{E}_x \textrm{Var}(x_0 \mid x_t)/t^2 \approx 2.0$ 이 바닥선이고 나머지 $3.0$ 이 주변 속도의 평균 제곱입니다. $C$ 의 거의 전부는 두 방울이 겹쳐 위치만 보아서는 입자가 어느 점으로 향하는지 알 수 없는 $t > 0.5$ 구간에서 발생합니다. $t = 0.4$ 아래에서는 행선지가 명확해져 조건부 속도 $(x - x_0)/t$ 가 한없이 커지는데도 바닥선의 약 천분의 1만 거기서 발생합니다(:exref:`ex_mdl-flow-matching-transport-late-decisions` 참조).
 
 <!--en:36cab35f-->
 ![독립 짝짓기를 쓴 $\pm 2$ 의 두 데이터 점과 표준 가우스 잡음($t=1$ 오른쪽 잡음에서 $t=0$ 왼쪽 데이터로 샘플링). (a) 두 조건부 방울의 1표준 편차 띠 위에 그린 정확한 주변 흐름 궤적들입니다. $t$ 가 $t^*=0.83$ 으로 내려올 때까지는 모든 궤적이 $0$ 을 향하며 $0$ 근처에서 출발한 궤적들은 $t\approx 0.6$ 아래로 내려가서야 모드로 갈라집니다. (b) 속도 $u_t(x)$ 는 $t=1$ 에서 $x$ 이고 $t$ 가 줄어들수록 원점 기울기가 가파른 음수로 바뀌며 원점 바깥에서는 $(x\mp 2)/t$ 에 다가갑니다.](../img/mdl-dyn-two-point-flow.svg)
@@ -197,7 +197,7 @@ $-2$ 와 $+2$ 에 놓인 두 데이터 점과 그 위로 모여야 하는 가우
 2점 예제는 곧은 조건부 경로를 사용했습니다. $d$ 차원에서도 똑같은 구성으로 데이터 표본 $\mathbf{x}_0$ 와 독립 추출한 잡음 표본 $\boldsymbol{\epsilon}$ 을 짝지어 등속으로 주파하는 직선으로 잇습니다:
 
 <!--en:da05c4ed-->
-조건부 속도가 $t$ 에 의존하지 않으므로 CFM 손실(:eqref:`eq_mdl-cfm-loss` 참조)이 **정류 흐름**(rectified flow) 목적 함수 :cite:`Liu.Gong.Liu.2022,Lipman.Chen.BenHamu.ea.2022` 가 됩니다:
+조건부 속도가 $t$ 에 의존하지 않으므로 CFM 손실(:eqref:`eq_mdl-cfm-loss` 참조)이 **정류 흐름** 목적 함수 :cite:`Liu.Gong.Liu.2022,Lipman.Chen.BenHamu.ea.2022` 가 됩니다:
 
 <!--en:b2c0e0bd-->
 데이터와 잡음을 뽑고, 둘 사이를 선형 보간한 뒤, 끝점 차이에 회귀합니다. 알고리즘의 전부입니다. 이름은 한 발 앞을 내다보고 붙인 것입니다. *정류*(rectified)란 곧게 폈다는 뜻으로 짝짓기를 수리하고 나면 흐름이 곧아지지만, 방금 보았듯 독립 쌍의 흐름은 아직 곧지 않습니다.
@@ -263,7 +263,7 @@ $-2$ 와 $+2$ 에 놓인 두 데이터 점과 그 위로 모여야 하는 가우
 에너지 거리 점수는 이 미세한 흠결을 거의 감지하지 못합니다. 점들 사이의 평균 거리를 비교하므로 가장자리가 얼마나 예리한지보다 질량이 어디 놓여 있는지를 먼저 보며, 척도 분해능 한계에 닿은 점수라고 해서 실제 데이터만큼 예리한 표본임을 보증하지는 않습니다. 스텝을 늘려 실제로 제거한 것은 솔버 오차이며, 점수 기준으로 표본당 16~32번의 신경망 호출이 들었습니다. 독립 짝짓기가 흐름 속에 심어 놓은 곡률의 대가입니다.
 
 <!--en:e53c3e6a-->
-### 리플로(Reflow)
+### 리플로
 
 <!--en:a61f04d2-->
 흐름을 휘어 놓은 주범이 독립 짝짓기라면 방금 훈련한 모델 자체가 더 나은 짝짓기를 공급해 줍니다. 새 잡음에서 모델의 ODE를 실행해 각 잡음 점 $\boldsymbol{\epsilon}$ 을 그것이 도착한 끝점 $\hat{\mathbf{x}}_0(\boldsymbol{\epsilon})$ 과 짝짓는 것입니다. 단일 흐름의 궤적들은 절대 교차하지 않으므로 이 새 쌍들은 독립 쌍들보다 훨씬 적게 교차합니다. 이 새 쌍들 위에서 똑같은 아키텍처를 다시 훈련하는 절차를 **리플로**(reflow)라 부릅니다 :cite:`Liu.Gong.Liu.2022`.
@@ -272,7 +272,7 @@ $-2$ 와 $+2$ 에 놓인 두 데이터 점과 그 위로 모여야 하는 가우
 재짝짓기가 혹시 부작용을 낳지는 않을까요? 양 끝점 분포 법칙을 망가뜨리거나 이전보다 더 멀리 떨어진 점들을 짝지을 수도 있지 않을까요? 둘 다 일어나지 않습니다. 짝짓기가 점들을 얼마나 멀리 옮기는지는 변위의 볼록 함수 $c$(예: 제곱 길이)에 대한 쌍 평균인 *수송 비용*(transport cost) $\mathbb{E}\, c(\mathbf{x}_1 - \mathbf{x}_0)$ 로 잽니다. 아래 명제에서 대문자는 무작위 경로를 뜻합니다: $\mathbf{X}_t$ 는 쌍을 잇는 직선 선분이고 $\mathbf{Z}_t$ 는 같은 잡음 점에서 출발한 흐름 궤적입니다.
 
 <!--en:22dfd93f-->
-**명제 (리플로는 주변 분포를 유지하고 수송 비용을 낮춘다).** *데이터 점과 잡음 점의 쌍 $(\mathbf{X}_0, \mathbf{X}_1)$ 이 유한 이차 모멘트를 갖고 $\mathbf{X}_t = (1 - t) \mathbf{X}_0 + t \mathbf{X}_1$ 이라 하자. 이 직선 경로의 주변 속도를 $\mathbf{u}_t$ 라 하고 $\mathbf{Z}_t$ 가 잡음 끝점 $\mathbf{Z}_1 = \mathbf{X}_1$ 에서 시간을 거슬러 $\dot{\mathbf{Z}}_t = \mathbf{u}_t(\mathbf{Z}_t)$ 를 푼다고 하자. 모든 $t > 0$ 에서 $\mathbf{X}_t$ 가 양수 밀도를 갖고 $\mathbf{u}_t$ 가 연속 미분 가능하며 $t$ 와 무관한 상수로 $\mathbf{x}$ 에 대해 립시츠여서 흐름이 존재한다고 가정하자. 그러면 (i) 모든 $t$ 에서 $\mathbf{Z}_t$ 는 $\mathbf{X}_t$ 와 같은 법칙을 가지며 특히 $\mathbf{Z}_0 \sim p_0$ 이다; (ii) 모든 볼록 함수 $c$ 에 대해,*
+**명제 (리플로의 주변 분포 보존과 수송 비용 감소).** *데이터 점과 잡음 점의 쌍 $(\mathbf{X}_0, \mathbf{X}_1)$ 이 유한 이차 모멘트를 갖고 $\mathbf{X}_t = (1 - t) \mathbf{X}_0 + t \mathbf{X}_1$ 이라 합시다. 이 직선 경로의 주변 속도를 $\mathbf{u}_t$ 라 하고 $\mathbf{Z}_t$ 가 잡음 끝점 $\mathbf{Z}_1 = \mathbf{X}_1$ 에서 시간을 거슬러 $\dot{\mathbf{Z}}_t = \mathbf{u}_t(\mathbf{Z}_t)$ 를 푼다고 합시다. 모든 $t > 0$ 에서 $\mathbf{X}_t$ 가 양수 밀도를 갖고 $\mathbf{u}_t$ 가 연속 미분 가능하며 $t$ 와 무관한 상수로 $\mathbf{x}$ 에 대해 립시츠여서 흐름이 존재한다고 가정합시다. 그러면 (i) 모든 $t$ 에서 $\mathbf{Z}_t$ 는 $\mathbf{X}_t$ 와 같은 법칙을 가지며 특히 $\mathbf{Z}_0 \sim p_0$ 입니다; (ii) 모든 볼록 함수 $c$ 에 대해,*
 
 <!--en:f59a3811-->
 **증명.** (i) 점질량까지 포괄하는 약형식의 주변 속도 명제($\mathbf{z} = (\mathbf{X}_0, \mathbf{X}_1)$; :exref:`ex_mdl-flow-matching-transport-reflow-fixed-points` 참조)에 의해 $\mathbf{X}_t$ 의 법칙은 $\mathbf{u}_t$ 와 함께 연속 방정식을 만족합니다. $\mathbf{Z}_t$ 역시 벡터장 $\mathbf{u}_t$ 를 따라 움직이므로 $\mathbf{Z}_t$ 의 법칙도 같은 연속 방정식을 만족합니다. 두 법칙 모두 $t = 1$ 에서 $p_1$ 과 같으며 그러한 벡터장을 갖는 연속 방정식의 두 해가 한 시각에 일치하면 모든 시각에 일치합니다(이 유일성 한 단계만 완전한 증명을 생략합니다. :numref:`sec_mdl-probability-flow-ode` 에서 매끄러운 양수 밀도에 대해 각 궤적을 따라 두 로그 밀도가 같은 비율 $-\nabla \cdot \mathbf{u}_t$ 로 변함을 보였으며 약형식 재증명 없이 그대로 씁니다). (ii) 변위를 시간 적분으로 쓰고 옌센 부등식을 두 번 적용합니다:
@@ -362,7 +362,7 @@ $c = \|\cdot\|^2$ 일 때는 마지막 단계에서 정확히 조건부 분산�
 세 흐름 중 가장 저렴한 흐름의 비용이 정확히 가장 저렴한 짝짓기 비용인 $W_2^2$ 과 일치했습니다. 이는 가우스 분포만의 우연이 아닙니다. 두 법칙 사이에서 가장 저렴한 흐름은 언제나 가장 저렴한 짝짓기만큼의 비용을 치르며, 그 최적 짝짓기의 각 쌍을 선분을 따라 등속으로 실어 나르는 흐름입니다. 이 절에서 가장 깊은 정리로, 끝점들을 짝짓는 정적 문제(:eqref:`eq_mdl-w2` 참조)를 플로 매칭이 훈련하는 동적 흐름과 하나로 이어 줍니다.
 
 <!--en:2fc42dfc-->
-**정리 (Benamou–Brenier).** *$p_0$ 와 $p_1$ 이 유한 이차 모멘트를 갖고 둘 중 하나(여기서는 잡음 $p_1$)가 밀도를 갖는다고 하자. $\mathbf{u}_t$ 가 연속 미분 가능하고 $t$ 와 무관한 상수로 $\mathbf{x}$ 에 대해 립시츠이며 양 끝점 $p_0$, $p_1$ 과 함께 연속 방정식을 만족할 때 쌍 $(p_t, \mathbf{u}_t)$ 를 허용 가능(admissible)이라 부르자. (i) 모든 허용 가능 쌍의 운동 에너지는 최소 $W_2^2(p_0, p_1)$ 이상이다. (ii) 최적 결합의 쌍들을 곧은 선분으로 잇자. 이 경로의 주변 속도가 허용 가능하면 운동 에너지가 $W_2^2(p_0, p_1)$ 이 되어 허용 가능 쌍들에 대한 최솟값으로 다음이 성립한다* :cite:`Benamou.Brenier.2000`:
+**정리(Benamou–Brenier).** *$p_0$ 와 $p_1$ 이 유한 이차 모멘트를 갖고 둘 중 하나(여기서는 잡음 $p_1$)가 밀도를 갖는다고 합시다. $\mathbf{u}_t$ 가 연속 미분 가능하고 $t$ 와 무관한 상수로 $\mathbf{x}$ 에 대해 립시츠이며 양 끝점 $p_0$, $p_1$ 과 함께 연속 방정식을 만족할 때 쌍 $(p_t, \mathbf{u}_t)$ 를 허용 가능(admissible)이라 부릅시다. (i) 모든 허용 가능 쌍의 운동 에너지는 최소 $W_2^2(p_0, p_1)$ 이상입니다. (ii) 최적 결합의 쌍들을 곧은 선분으로 이을 때 이 경로의 주변 속도가 허용 가능하면 운동 에너지가 $W_2^2(p_0, p_1)$ 이 되어 허용 가능 쌍들에 대한 최솟값으로 다음이 성립합니다* :cite:`Benamou.Brenier.2000`:
 
 <!--en:8a28541d-->
 (ii)의 조건은 예컨대 Brenier 사상이 도함수와 역함수 도함수가 모두 유계인 매끄러운 미분동형사상일 때 충족됩니다. 그 조건이 없어도 제곱 적분 가능 속도를 갖는 연속 방정식의 약해들에 대해 최솟값을 취하면 등식이 그대로 성립합니다(기울기가 $1/t$ 이어서 허용 가능하지 않은 2점 예제의 최적 벡터장에는 이 일반 형태가 필요하지만 증명은 생략합니다).
@@ -371,7 +371,7 @@ $c = \|\cdot\|^2$ 일 때는 마지막 단계에서 정확히 조건부 분산�
 **증명.** 최소 운동 에너지를 아래로부터 또 위로부터 $W_2^2$ 으로 감쌉니다. II단계가 하한 (i)이고 III단계가 상한 (ii)입니다.
 
 <!--en:e6608e07-->
-I. *모든 흐름은 결합을 정의한다.* $\mathbf{Z}_1 \sim p_1$ 에서 시간을 거슬러 $\mathbf{Z}_t$ 가 $\dot{\mathbf{Z}}_t = \mathbf{u}_t(\mathbf{Z}_t)$ 를 푼다고 합시다. 리플로 명제에서 쓴 유일성에 의해 모든 $t$ 에서 $\mathbf{Z}_t \sim p_t$ 이므로 $(\mathbf{Z}_0, \mathbf{Z}_1)$ 은 $p_0$ 와 $p_1$ 의 결합입니다.
+I. *모든 흐름은 결합을 정의합니다.* $\mathbf{Z}_1 \sim p_1$ 에서 시간을 거슬러 $\mathbf{Z}_t$ 가 $\dot{\mathbf{Z}}_t = \mathbf{u}_t(\mathbf{Z}_t)$ 를 푼다고 합시다. 리플로 명제에서 쓴 유일성에 의해 모든 $t$ 에서 $\mathbf{Z}_t \sim p_t$ 이므로 $(\mathbf{Z}_0, \mathbf{Z}_1)$ 은 $p_0$ 와 $p_1$ 의 결합입니다.
 
 <!--en:9d3d2c87-->
 II. *하한.* 이 결합의 비용은 최소 $W_2^2$ 이상이며 시간 평균 옌센 부등식이 운동 에너지로 그 상한을 잡습니다:
@@ -386,7 +386,7 @@ III. *상한.* 최적 결합 $\pi^\star$ 와 직선 보간 $\mathbf{X}_t = (1 - 
 이 정리는 모델에 대해 무엇을 말해 줄까요? 최적 짝짓기 위에서 정류 흐름을 훈련하면 도입부의 소원이 그대로 이루어집니다. 바닥선이 0이 되고, 정확한 벡터장이 각 궤적을 따라 상수가 되며, 길이 1인 오일러 단 한 스텝이 오차 없이 적분해 냅니다. 두 성질 모두 리플로 명제에서도 만났던 증명 속 두 부등식의 등호 성립 조건입니다. 최적 결합의 흐름이 허용 가능하면 하한에 도달하므로 III단계 부등식이 등호가 되어 조건부 분산이 0, 즉 최적 결합의 선분들은 절대 교차하지 않습니다. II단계 옌센 부등식은 각 입자가 등속도로 움직일 때만 등호가 되므로 모든 최소화 흐름은 입자들을 등속 직선으로 옮깁니다. 역은 4분의 1바퀴 회전이 보여 주었듯 성립하지 않습니다. 흐름이 곧고 교차가 없어 1스텝에 정확하더라도 짝짓기 자체가 최적이 아니면 $W_2^2$ 에 도달하지 못합니다(:exref:`ex_mdl-flow-matching-transport-reflow-fixed-points` 참조).
 
 <!--en:4566db42-->
-결국 지향점은 최적 결합이며 실전에서는 두 가지 근사법을 씁니다. 리플로는 훈련된 모델로 재짝짓기를 수행합니다. 반면 *미니배치 최적 수송*(minibatch optimal-transport) 짝짓기 :cite:`Tong.Fatras.Malkin.ea.2023,Pooladian.BenHamu.DomingoEnrich.ea.2023` 는 사전 훈련된 모델이 필요 없습니다. 매 훈련 스텝 직전에 현재 배치 안의 잡음 점들과 데이터 점들을 총 제곱 거리 합이 최소가 되는 할당으로 다시 짝짓는 방식입니다. :exref:`ex_mdl-flow-matching-transport-minibatch-ot` 에서는 두 초승달을 이 짝짓기로 훈련해 손실 고원, 1스텝 점수, 쌍 길이가 어떻게 바뀌는지 측정합니다. 다만 두 방법 모두 두 분포 법칙의 진짜 전역 최적 결합을 찾아내지는 못합니다. 배치 계획은 뽑힌 배치에 의존하고, 리플로는 4분의 1바퀴 회전처럼 최적이 아니더라도 교차 없는 임의의 짝짓기에 멈추는 데다 첫 모델의 오차까지 물려받기 때문입니다.
+결국 지향점은 최적 결합이며 실전에서는 두 가지 근사법을 씁니다. 리플로는 훈련된 모델로 재짝짓기를 수행합니다. 반면 *미니배치 최적 수송*(minibatch optimal-transport) 짝짓기 :cite:`Tong.Fatras.Malkin.ea.2023,Pooladian.BenHamu.DomingoEnrich.ea.2023` 는 사전 학습된 모델이 필요 없습니다. 매 훈련 스텝 직전에 현재 배치 안의 잡음 점들과 데이터 점들을 총 제곱 거리 합이 최소가 되는 할당으로 다시 짝짓는 방식입니다. :exref:`ex_mdl-flow-matching-transport-minibatch-ot` 에서는 두 초승달을 이 짝짓기로 훈련해 손실 고원, 1스텝 점수, 쌍 길이가 어떻게 바뀌는지 측정합니다. 다만 두 방법 모두 두 분포 법칙의 진짜 전역 최적 결합을 찾아내지는 못합니다. 배치 계획은 뽑힌 배치에 의존하고, 리플로는 4분의 1바퀴 회전처럼 최적이 아니더라도 교차 없는 임의의 짝짓기에 멈추는 데다 첫 모델의 오차까지 물려받기 때문입니다.
 
 <!--en:eba4c8e0-->
 ## 학습된 벡터장으로 샘플링하기
@@ -463,7 +463,7 @@ $t = 0.5$ 까지 경로들은 전체 길이의 10분의 1도 채 이동하지 �
 1. [code] **미니배치 최적 수송 짝짓기.** 잡음 점 $256$ 개와 데이터 점 $256$ 개 블록 단위로 배치를 뽑아 각 블록을 최소 총 제곱 거리 할당($256 \times 256$ 비용 행렬에 대한 `scipy.optimize.linear_sum_assignment`)으로 다시 짝짓는 샘플러로 `independent_pairs`를 교체한 뒤 `train_rf`로 훈련하십시오.
     1. 손실 고원, $1$, $2$, $8$, $32$ 스텝에서의 제곱 에너지 거리, 재짝짓기 전후 평균 제곱 쌍 길이를 보고하고 독립 짝짓기 및 리플로와 비교하십시오.
     1. 재짝지은 잡음 점이 여전히 표준 가우스 추출이고 재짝지은 데이터 점도 여전히 데이터 추출이어서 주변 벡터장이 여전히 $p_1$ 을 $p_0$ 로 옮김을 보이십시오.
-    1. 왜 배치 단위 짝짓기가 두 분포의 전역 최적 결합이 아니며 블록 크기가 커질수록 어떻게 변하는지 설명하십시오. 두 재짝짓기 기법 중 사전 훈련 모델을 필요로 하며 그 오차를 물려받는 쪽은 어느 것입니까?
+    1. 왜 배치 단위 짝짓기가 두 분포의 전역 최적 결합이 아니며 블록 크기가 커질수록 어떻게 변하는지 설명하십시오. 두 재짝짓기 기법 중 사전 학습 모델을 필요로 하며 그 오차를 물려받는 쪽은 어느 것입니까?
    :exlabel:`ex_mdl-flow-matching-transport-minibatch-ot`
 
 <!--en:0d3460ff-->
@@ -503,13 +503,13 @@ $t = 0.5$ 까지 경로들은 전체 길이의 10분의 1도 채 이동하지 �
 [동기]{.kicker}
 
 <!--en:4e7e144b-->
-- **휘어진 확산 경로:** OU / VP-SDE 잡음 주입에서 물려받은 확률 흐름 ODE 궤적은 시간에 따라 휘어집니다. 이 절 혼합 분포에서는 전체 경로 길이의 $90\%$ 이상이 $t = 0.5$ 아래에 몰려 있어 이를 따라가려면 20–50스텝이 필요합니다.
+- **휘어진 확산 경로**: OU / VP-SDE 잡음 주입에서 물려받은 확률 흐름 ODE 궤적은 시간에 따라 휘어진다. 이 절 혼합 분포에서는 전체 경로 길이의 $90\%$ 이상이 $t = 0.5$ 아래에 몰려 있어 이를 따라가려면 20~50스텝이 필요하다.
 
 <!--en:d758b261-->
-- **곧은 등속 이상향:** 입자들이 교차 없이 $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\mathbf{x}_1$($\dot{\mathbf{x}}_t = \mathbf{x}_1 - \mathbf{x}_0$)을 따라 이동한다면 오일러 **단 한 스텝**($h = 1$)이 $100\%$ 정확합니다.
+- **곧은 등속 이상향**: 입자들이 교차 없이 $\mathbf{x}_t = (1 - t)\mathbf{x}_0 + t\mathbf{x}_1$($\dot{\mathbf{x}}_t = \mathbf{x}_1 - \mathbf{x}_0$)을 따라 이동한다면 오일러 **단 한 스텝**($h = 1$)이 $100\%$ 정확하다.
 
 <!--en:30fadf6b-->
-- **플로 매칭 패러다임:** $p_t$ 를 직접 지정하고 최소제곱법으로 표본별 속도에 $\mathbf{u}_{\boldsymbol{\theta}}(\mathbf{x}, t)$ 를 회귀시킵니다.
+- **플로 매칭 패러다임**: $p_t$ 를 직접 지정하고 최소제곱법으로 표본별 속도에 $\mathbf{u}_{\boldsymbol{\theta}}(\mathbf{x}, t)$ 를 회귀시킨다.
 
 <!--en:b1b57b59-->
 ::: {.slide title="시간 관례: t = 0에 데이터, t = 1에 잡음"}
@@ -518,13 +518,13 @@ $t = 0.5$ 까지 경로들은 전체 길이의 10분의 1도 채 이동하지 �
 [장의 통합 시계]{.kicker}
 
 <!--en:ccf7df02-->
-스코어 기반 확산(§{sec_mdl-score-matching-diffusion-flow})과 플로 매칭(§{sec_mdl-flow-matching-transport})을 완전히 동일한 잣대로 비교하기 위해 이 책은 내내 **단일 시계**를 유지합니다: 데이터 $\mathbf{x}_0 \sim p_0$ 는 $t = 0$ 에, 표준 가우스 잡음 $\mathbf{x}_1 = \boldsymbol{\epsilon} \sim p_1 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 은 $t = 1$ 에 놓입니다.
+스코어 기반 확산(§{sec_mdl-score-matching-diffusion-flow})과 플로 매칭(§{sec_mdl-flow-matching-transport})을 완전히 동일한 잣대로 비교하기 위해 이 책은 내내 **단일 시계**를 유지한다: 데이터 $\mathbf{x}_0 \sim p_0$ 는 $t = 0$ 에, 표준 가우스 잡음 $\mathbf{x}_1 = \boldsymbol{\epsilon} \sim p_1 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 은 $t = 1$ 에 놓인다.
 
 <!--en:230e31fe-->
-- **샘플링은 $t = 1$ 에서 $t = 0$ 으로 적분:** 속도 $\mathbf{u}_t(\mathbf{x})$ 는 순방향 잡음 주입 방향($t: 0 \to 1$)을 가리키므로 생성 오일러 스텝은 $\Delta t\,\mathbf{u}_t(\mathbf{x})$ 를 뺍니다.
+- **샘플링은 $t = 1$ 에서 $t = 0$ 으로 적분**: 속도 $\mathbf{u}_t(\mathbf{x})$ 는 순방향 잡음 주입 방향($t: 0 \to 1$)을 가리키므로 생성 오일러 스텝은 $\Delta t\,\mathbf{u}_t(\mathbf{x})$ 를 뺀다.
 
 <!--en:ea5879c0-->
-- **플로 매칭 논문 변환법:** $t = 0$ 에 잡음, $t = 1$ 에 데이터를 두는 문헌 수식은 $t \mapsto 1 - t$ 로 치환하고 $(\mathbf{x}_0, \mathbf{x}_1)$ 을 맞바꾼 뒤 속도 부호를 $\mathbf{u} \mapsto -\mathbf{u}$ 로 뒤집으면 얻어집니다.
+- **플로 매칭 논문 변환법**: $t = 0$ 에 잡음, $t = 1$ 에 데이터를 두는 문헌 수식은 $t \mapsto 1 - t$ 로 치환하고 $(\mathbf{x}_0, \mathbf{x}_1)$ 을 맞바꾼 뒤 속도 부호를 $\mathbf{u} \mapsto -\mathbf{u}$ 로 뒤집으면 얻어진다.
 
 <!--en:46f0cd6c-->
 ::: {.slide title="확률 경로와 주변 속도장"}
@@ -533,17 +533,17 @@ $t = 0.5$ 까지 경로들은 전체 길이의 10분의 1도 채 이동하지 �
 [플로 매칭 정식화]{.kicker}
 
 <!--en:ead67c6c-->
-연속 방정식 $\partial_t p_t + \nabla \cdot (p_t\,\mathbf{u}_t) = 0$ 이 성립할 때 속도장 $\mathbf{u}_t: \mathbb{R}^d \to \mathbb{R}^d$ 가 $p_0$ 와 $p_1$ 사이의 확률 경로 $(p_t)_{t \in [0, 1]}$ 을 **실현**합니다. 표본으로만 알려진 $p_0$ 에 대해 $(p_t, \mathbf{u}_t)$ 를 어떻게 구성할까요?
+연속 방정식 $\partial_t p_t + \nabla \cdot (p_t\,\mathbf{u}_t) = 0$ 이 성립할 때 속도장 $\mathbf{u}_t: \mathbb{R}^d \to \mathbb{R}^d$ 가 $p_0$ 와 $p_1$ 사이의 확률 경로 $(p_t)_{t \in [0, 1]}$ 을 **실현**한다. 표본으로만 알려진 $p_0$ 에 대해 $(p_t, \mathbf{u}_t)$ 를 어떻게 구성할까?
 
 <!--en:483186a9-->
-- **조건부 방울들로 $p_t$ 조립:** 조건 변수 $\mathbf{z} \sim q$(깨끗한 데이터 점 $\mathbf{x}_0$ 또는 결합 쌍 $(\mathbf{x}_0, \mathbf{x}_1)$)마다 $\partial_t p_t(\mathbf{x} \mid \mathbf{z}) = -\nabla\cdot\big(p_t(\mathbf{x} \mid \mathbf{z})\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})\big)$ 를 만족하는 알려진 속도 $\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})$ 와 다루기 쉬운 조건부 밀도 $p_t(\mathbf{x} \mid \mathbf{z})$ 를 택합니다.
+- **조건부 방울들로 $p_t$ 조립**: 조건 변수 $\mathbf{z} \sim q$(깨끗한 데이터 점 $\mathbf{x}_0$ 또는 결합 쌍 $(\mathbf{x}_0, \mathbf{x}_1)$)마다 $\partial_t p_t(\mathbf{x} \mid \mathbf{z}) = -\nabla\cdot\big(p_t(\mathbf{x} \mid \mathbf{z})\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})\big)$ 를 만족하는 알려진 속도 $\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})$ 와 다루기 쉬운 조건부 밀도 $p_t(\mathbf{x} \mid \mathbf{z})$ 를 택한다.
 
 <!--en:d5ed02ce-->
-- **명제 (주변 속도는 사후 평균이다):** 혼합 $p_t(\mathbf{x}) = \int p_t(\mathbf{x} \mid \mathbf{z})q(\mathbf{z})\,d\mathbf{z}$ 는 다음 **주변 속도**와 함께 연속 방정식 $\partial_t p_t + \nabla\cdot(p_t\mathbf{u}_t) = 0$ 을 만족합니다:
+- **명제 (사후 평균으로서의 주변 속도)**: 혼합 $p_t(\mathbf{x}) = \int p_t(\mathbf{x} \mid \mathbf{z})q(\mathbf{z})\,d\mathbf{z}$ 는 다음 **주변 속도**와 함께 연속 방정식 $\partial_t p_t + \nabla\cdot(p_t\mathbf{u}_t) = 0$ 을 만족한다:
   $$\mathbf{u}_t(\mathbf{x}) = \mathbb{E}\!\left[\mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \,\middle|\, \mathbf{x}_t = \mathbf{x}\right] = \int \mathbf{u}_t(\mathbf{x} \mid \mathbf{z})\,\frac{p_t(\mathbf{x} \mid \mathbf{z})\,q(\mathbf{z})}{p_t(\mathbf{x})}\,d\mathbf{z}$$
 
 <!--en:2b3c177e-->
-- **한 줄 증명:** 적분 기호 아래 미분하면 $\partial_t p_t(\mathbf{x}) = -\nabla\cdot\int p_t(\mathbf{x} \mid \mathbf{z})\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})q(\mathbf{z})\,d\mathbf{z} = -\nabla\cdot\big(p_t(\mathbf{x})\mathbf{u}_t(\mathbf{x})\big)$ 입니다.
+- **한 줄 증명**: 적분 기호 아래 미분하면 $\partial_t p_t(\mathbf{x}) = -\nabla\cdot\int p_t(\mathbf{x} \mid \mathbf{z})\mathbf{u}_t(\mathbf{x} \mid \mathbf{z})q(\mathbf{z})\,d\mathbf{z} = -\nabla\cdot\big(p_t(\mathbf{x})\mathbf{u}_t(\mathbf{x})\big)$ 이다.
 
 <!--en:c630b1e8-->
 ::: {.slide title="조건부 플로 매칭(CFM) 정리"}
@@ -552,10 +552,10 @@ $t = 0.5$ 까지 경로들은 전체 길이의 10분의 1도 채 이동하지 �
 [시뮬레이션 없는 훈련]{.kicker}
 
 <!--en:4b266ef8-->
-주변 속도가 사후 평균 $\mathbf{u}_t(\mathbf{x}) = \mathbb{E}[\mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \mid \mathbf{x}_t = \mathbf{x}]$ 이므로 회귀 보조정리가 상수 바닥선 $C$ 차이를 제외하고 주변 목적 함수와 조건부 목적 함수를 등치시킵니다:
+주변 속도가 사후 평균 $\mathbf{u}_t(\mathbf{x}) = \mathbb{E}[\mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \mid \mathbf{x}_t = \mathbf{x}]$ 이므로 회귀 보조정리가 상수 바닥선 $C$ 차이를 제외하고 주변 목적 함수와 조건부 목적 함수를 등치시킨다:
 
 <!--en:8576d6b7-->
-- **교차 분산 바닥선 $C$:** 서로 다른 표본 경로들이 절대 교차하지 않을 때 그리고 그때만 $C = \mathbb{E}[\operatorname{Var}(\mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \mid \mathbf{x}_t)]$ 가 사라집니다($C = 0$).
+- **교차 분산 바닥선 $C$**: 서로 다른 표본 경로들이 절대 교차하지 않을 때 그리고 그때만 $C = \mathbb{E}[\operatorname{Var}(\mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \mid \mathbf{x}_t)]$ 가 사라진다($C = 0$).
 
 <!--en:09cb8b65-->
 ::: {.slide title="가우스 경로 위의 스코어–속도 사전"}
@@ -564,10 +564,10 @@ $t = 0.5$ 까지 경로들은 전체 길이의 10분의 1도 채 이동하지 �
 [확산과 플로 매칭 통합]{.kicker}
 
 <!--en:e794630f-->
-임의의 가우스 경로 $\mathbf{x}_t = \alpha_t\mathbf{x}_0 + \sigma_t\boldsymbol{\epsilon}$ 위에서 스코어 $\mathbf{s}$, 잡음 $\hat{\boldsymbol{\epsilon}}$, 깨끗한 점 $\hat{\mathbf{x}}_0$, 속도 $\mathbf{u}_t$ 는 서로의 아핀 변환입니다:
+임의의 가우스 경로 $\mathbf{x}_t = \alpha_t\mathbf{x}_0 + \sigma_t\boldsymbol{\epsilon}$ 위에서 스코어 $\mathbf{s}$, 잡음 $\hat{\boldsymbol{\epsilon}}$, 깨끗한 점 $\hat{\mathbf{x}}_0$, 속도 $\mathbf{u}_t$ 는 서로의 아핀 변환이다:
 
 <!--en:deb85976-->
-- **단일 사후 평균:** $\mathbf{s}_{\boldsymbol{\theta}}$, $\hat{\boldsymbol{\epsilon}} = -\sigma_t\mathbf{s}$, $\hat{\mathbf{x}}_0 = (\mathbf{x} + \sigma_t^2\mathbf{s})/\alpha_t$, $\mathbf{u}_{\boldsymbol{\theta}}$ 중 무엇을 학습하든 정확히 동일한 기저 조건부 기댓값을 훈련합니다.
+- **단일 사후 평균**: $\mathbf{s}_{\boldsymbol{\theta}}$, $\hat{\boldsymbol{\epsilon}} = -\sigma_t\mathbf{s}$, $\hat{\mathbf{x}}_0 = (\mathbf{x} + \sigma_t^2\mathbf{s})/\alpha_t$, $\mathbf{u}_{\boldsymbol{\theta}}$ 중 무엇을 학습하든 정확히 동일한 기저 조건부 기댓값을 훈련한다.
 
 <!--en:06c1d693-->
 ::: {.slide title="닫힌 형태 풀이: ±2의 두 데이터 점"}
@@ -576,14 +576,14 @@ $t = 0.5$ 까지 경로들은 전체 길이의 10분의 1도 채 이동하지 �
 [해석적 플로 매칭]{.kicker}
 
 <!--en:fc682c88-->
-직선 경로 $x_t = (1 - t)x_0 + t\epsilon$($\dot{x}_t = \epsilon - x_0 = \frac{x_t - x_0}{t}$)을 따라 잡음 $\epsilon \sim \mathcal{N}(0, 1)$ 과 **독립적으로** 짝지은 두 데이터 점 $x_0 \in \{-a, +a\}$($a = 2$, 각각 확률 $\frac{1}{2}$)를 택합시다:
+직선 경로 $x_t = (1 - t)x_0 + t\epsilon$($\dot{x}_t = \epsilon - x_0 = \frac{x_t - x_0}{t}$)을 따라 잡음 $\epsilon \sim \mathcal{N}(0, 1)$ 과 **독립적으로** 짝지은 두 데이터 점 $x_0 \in \{-a, +a\}$($a = 2$, 각각 확률 $\frac{1}{2}$)를 택하자:
 
 <!--en:c37df62b-->
 - **정확한 주변 속도:** 베이즈 정리에 의해 $\mathbb{E}[x_0 \mid x_t = x] = a\tanh\!\big(\frac{(1-t)ax}{t^2}\big)$ 이므로,
   $$u_t(x) = \frac{x - a\tanh\!\big(\frac{(1-t)ax}{t^2}\big)}{t}$$
 
 <!--en:7442a4e5-->
-- **뒤늦은 모드 결정 ($t^* = 2\sqrt{2} - 2 \approx 0.83$):** 원점 기울기는 $\partial_x u_t(0) = \frac{1}{t}\big(1 - \frac{(1-t)a^2}{t^2}\big)$ 입니다. $t = 1$ 부터 $t^* = 0.83$ 까지는 $\partial_x u_t(0) > 0$ 이 입자들을 $x = 0$ *쪽으로* 끌어당기며 $t^* = 0.83$ 아래로 내려가서야 원점이 입자들을 $\pm 2$ 로 밀어냅니다.
+- **뒤늦은 모드 결정 ($t^* = 2\sqrt{2} - 2 \approx 0.83$):** 원점 기울기는 $\partial_x u_t(0) = \frac{1}{t}\big(1 - \frac{(1-t)a^2}{t^2}\big)$ 이다. $t = 1$ 부터 $t^* = 0.83$ 까지는 $\partial_x u_t(0) > 0$ 이 입자들을 $x = 0$ *쪽으로* 끌어당기며 $t^* = 0.83$ 아래로 내려가서야 원점이 입자들을 $\pm 2$ 로 밀어낸다.
 
 <!--en:974f7053-->
 ::: {.slide title="독립 짝짓기에서 오일러 1스텝이 0으로 붕괴하는 이유"}
@@ -592,7 +592,7 @@ $t = 0.5$ 까지 경로들은 전체 길이의 10분의 1도 채 이동하지 �
 [1스텝 붕괴]{.kicker}
 
 <!--en:a6025d39-->
-$t = 1$ 에서 잡음 추출 $\mathbf{x}_1 = \boldsymbol{\epsilon}$ 은 독립적으로 뽑힌 짝 데이터 $\mathbf{x}_0$ 에 대해 아무 정보도 담지 못하므로 $\mathbb{E}[\mathbf{x}_0 \mid \mathbf{x}_1 = \mathbf{x}] = \mathbb{E}[\mathbf{x}_0]$ 이고 $\mathbf{u}_1(\mathbf{x}) = \mathbf{x} - \mathbb{E}[\mathbf{x}_0]$ 입니다. 따라서 $t = 1$ 에서 $t = 0$ 으로 가는 길이 $1$ 인 오일러 단일 스텝은 **모든** 표본을 데이터 평균 $\mathbf{x} - \mathbf{u}_1(\mathbf{x}) = \mathbb{E}[\mathbf{x}_0] = \mathbf{0}$ 으로 무너뜨립니다:
+$t = 1$ 에서 잡음 추출 $\mathbf{x}_1 = \boldsymbol{\epsilon}$ 은 독립적으로 뽑힌 짝 데이터 $\mathbf{x}_0$ 에 대해 아무 정보도 담지 못하므로 $\mathbb{E}[\mathbf{x}_0 \mid \mathbf{x}_1 = \mathbf{x}] = \mathbb{E}[\mathbf{x}_0]$ 이고 $\mathbf{u}_1(\mathbf{x}) = \mathbf{x} - \mathbb{E}[\mathbf{x}_0]$ 이다. 따라서 $t = 1$ 에서 $t = 0$ 으로 가는 길이 $1$ 인 오일러 단일 스텝은 **모든** 표본을 데이터 평균 $\mathbf{x} - \mathbf{u}_1(\mathbf{x}) = \mathbb{E}[\mathbf{x}_0] = \mathbf{0}$ 으로 무너뜨린다:
 
 <!--en:ac4adb7a-->
 ::: {.slide title="정류 흐름: 서로 교차하는 곧은 선분들"}
@@ -601,13 +601,13 @@ $t = 1$ 에서 잡음 추출 $\mathbf{x}_1 = \boldsymbol{\epsilon}$ 은 독립�
 [주변 흐름이 휘어지는 이유]{.kicker}
 
 <!--en:6b62505a-->
-**정류 흐름**은 등속 직선 선분 $\mathbf{x}_t = (1-t)\mathbf{x}_0 + t\boldsymbol{\epsilon}$ 을 따라 $\mathbf{x}_0 \sim p_0$ 와 $\boldsymbol{\epsilon} \sim p_1$ 을 짝짓고 상수 차이 $\boldsymbol{\epsilon} - \mathbf{x}_0$ 에 최소제곱법으로 $\mathbf{u}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)$ 를 훈련합니다:
+**정류 흐름**은 등속 직선 선분 $\mathbf{x}_t = (1-t)\mathbf{x}_0 + t\boldsymbol{\epsilon}$ 을 따라 $\mathbf{x}_0 \sim p_0$ 와 $\boldsymbol{\epsilon} \sim p_1$ 을 짝짓고 상수 차이 $\boldsymbol{\epsilon} - \mathbf{x}_0$ 에 최소제곱법으로 $\mathbf{u}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)$ 를 훈련한다:
 
 <!--en:96f0d904-->
-- **교차하는 선분 대 교차하지 않는 ODE 흐름:** 두 직선 선분 $(\mathbf{x}_0, \boldsymbol{\epsilon})$ 과 $(\mathbf{x}_0', \boldsymbol{\epsilon}')$ 이 $(\mathbf{x}, t)$ 에서 교차하면 서로 다른 두 속도를 요구합니다.
+- **교차하는 선분 대 교차하지 않는 ODE 흐름**: 두 직선 선분 $(\mathbf{x}_0, \boldsymbol{\epsilon})$ 과 $(\mathbf{x}_0', \boldsymbol{\epsilon}')$ 이 $(\mathbf{x}, t)$ 에서 교차하면 서로 다른 두 속도를 요구한다.
 
 <!--en:fc2ebf4f-->
-- **평균화가 곡률을 낳음:** 주변 벡터장 $\mathbf{u}_t(\mathbf{x})$ 는 교차하는 속도들을 평균 냅니다. 립시츠 ODE는 모든 점을 지나는 유일한 궤적을 가지므로 적분된 경로들은 교차할 수 없어 **서로 비켜 휘어지며** 끝점을 맞바꿉니다.
+- **평균화가 곡률을 낳음**: 주변 벡터장 $\mathbf{u}_t(\mathbf{x})$ 는 교차하는 속도들을 평균 낸다. 립시츠 ODE는 모든 점을 지나는 유일한 궤적을 가지므로 적분된 경로들은 교차할 수 없어 **서로 비켜 휘어지며** 끝점을 맞바꾼다.
 
 <!--en:3cc041e9-->
 ::: {.slide title="두 초승달 벤치마크와 제곱 에너지 거리"}
@@ -616,10 +616,10 @@ $t = 1$ 에서 잡음 추출 $\mathbf{x}_1 = \boldsymbol{\epsilon}$ 은 독립�
 [2차원 표본 품질 평가]{.kicker}
 
 <!--en:48748b9e-->
-$\mathbb{R}^2$ 에서 플로 매칭을 벤치마킹하기 위해 두 초승달 분포 훈련 점 $8{,}192$ 개를 표준화하고 검증 점 $2{,}048$ 개까지의 분포 거리를 **제곱 에너지 거리**로 측정합니다:
+$\mathbb{R}^2$ 에서 플로 매칭을 벤치마킹하기 위해 두 초승달 분포 훈련 점 $8{,}192$ 개를 표준화하고 검증 점 $2{,}048$ 개까지의 분포 거리를 **제곱 에너지 거리**로 측정한다:
 
 <!--en:4d073528-->
-- **척도 영점 조정:** 참 데이터 분포에서 뽑은 크기 $2{,}048$ 인 독립 표본 두 개는 수천분의 몇 이내로 0에 가까운 점수를 내는 반면 모든 표본을 데이터 평균 $\mathbf{0}$ 으로 붕괴시키면(정확한 독립 벡터장의 오일러 1스텝 결과) $\approx 0.9$ 점이 나옵니다.
+- **척도 영점 조정**: 참 데이터 분포에서 뽑은 크기 $2{,}048$ 인 독립 표본 두 개는 수천분의 몇 이내로 0에 가까운 점수를 내는 반면 모든 표본을 데이터 평균 $\mathbf{0}$ 으로 붕괴시키면(정확한 독립 벡터장의 오일러 1스텝 결과) $\approx 0.9$ 점이 나온다.
 
 <!--en:40f3d9ed-->
 ::: {.slide title="훈련 전에 CFM 손실 바닥선 예측하기"}
@@ -628,10 +628,10 @@ $\mathbb{R}^2$ 에서 플로 매칭을 벤치마킹하기 위해 두 초승달 �
 [교차 분산 바닥선]{.kicker}
 
 <!--en:87bead3e-->
-신경망을 훈련하기도 전에 훈련 점 $8{,}192$ 개에 대한 $\mathbf{x}_0$ 사후 분산을 평균 내어 줄일 수 없는 정확한 좌표당 CFM 손실 바닥선 $C = \frac{1}{2}\mathbb{E}_{t, \mathbf{x}_t}\big[\operatorname{Var}(\boldsymbol{\epsilon} - \mathbf{x}_0 \mid \mathbf{x}_t)\big]$ 을 계산할 수 있습니다:
+신경망을 훈련하기도 전에 훈련 점 $8{,}192$ 개에 대한 $\mathbf{x}_0$ 사후 분산을 평균 내어 줄일 수 없는 정확한 좌표당 CFM 손실 바닥선 $C = \frac{1}{2}\mathbb{E}_{t, \mathbf{x}_t}\big[\operatorname{Var}(\boldsymbol{\epsilon} - \mathbf{x}_0 \mid \mathbf{x}_t)\big]$ 을 계산할 수 있다:
 
 <!--en:9116056d-->
-- **전체 타깃 분산의 거의 70%가 바닥선:** 두 초승달과 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 사이에서 독립 직선 선분들이 심하게 교차하므로 좌표당 전체 타깃 이차 모멘트 $2.00$ 중 $C \approx 1.37$ 이 줄일 수 없는 교차 불일치입니다.
+- **전체 타깃 분산의 거의 70%가 바닥선**: 두 초승달과 $\mathcal{N}(\mathbf{0}, \mathbf{I})$ 사이에서 독립 직선 선분들이 심하게 교차하므로 좌표당 전체 타깃 이차 모멘트 $2.00$ 중 $C \approx 1.37$ 이 줄일 수 없는 교차 불일치이다.
 
 <!--en:c6f89555-->
 ::: {.slide title="독립 쌍 위에서 정류 흐름 훈련하기"}
@@ -640,10 +640,10 @@ $\mathbb{R}^2$ 에서 플로 매칭을 벤치마킹하기 위해 두 초승달 �
 [교차 고원 도달]{.kicker}
 
 <!--en:e8475b34-->
-독립 $(\mathbf{x}_0, \boldsymbol{\epsilon})$ 쌍 $2{,}048$ 개짜리 미니배치 $10{,}000$ 번에 걸쳐 Adam과 코사인 학습률 감쇠로 은닉층 2개 `tanh` MLP(층당 256유닛)를 훈련합니다:
+독립 $(\mathbf{x}_0, \boldsymbol{\epsilon})$ 쌍 $2{,}048$ 개짜리 미니배치 $10{,}000$ 번에 걸쳐 Adam과 코사인 학습률 감쇠로 은닉층 2개 `tanh` MLP(층당 256유닛)를 훈련한다:
 
 <!--en:bb537e50-->
-- **손실 $1.4$ 가 훌륭한 적합인 이유:** CFM 정리에 의해 $\mathcal{L}_{\text{CFM}}(\boldsymbol{\theta}) = \mathcal{L}_{\text{FM}}(\boldsymbol{\theta}) + C$ 입니다. 신경망 최종 손실 $\approx 1.40$ 은 모집단 바닥선 $C \approx 1.37$ 보다 불과 수백분의 몇 위에 놓여 좌표당 $\mathcal{L}_{\text{FM}}(\boldsymbol{\theta}) \approx 0.03$ 임을 뜻합니다.
+- **손실 $1.4$ 가 훌륭한 적합인 이유**: CFM 정리에 의해 $\mathcal{L}_{\text{CFM}}(\boldsymbol{\theta}) = \mathcal{L}_{\text{FM}}(\boldsymbol{\theta}) + C$ 이다. 신경망 최종 손실 $\approx 1.40$ 은 모집단 바닥선 $C \approx 1.37$ 보다 불과 수백분의 몇 위에 놓여 좌표당 $\mathcal{L}_{\text{FM}}(\boldsymbol{\theta}) \approx 0.03$ 임을 뜻한다.
 
 <!--en:12e273c9-->
 ::: {.slide title="두 초승달에서 오일러 스텝 수에 따른 샘플링 품질"}
@@ -652,13 +652,13 @@ $\mathbb{R}^2$ 에서 플로 매칭을 벤치마킹하기 위해 두 초승달 �
 [이산화 오차 대 벡터장 오차]{.kicker}
 
 <!--en:69b78d3c-->
-잡음 점 $2{,}048$ 개 위에서 $K \in \{1, 2, 4, 8, 16, 32, 64\}$ 오일러 스텝에 걸쳐 $t = 1$ 부터 $t = 0$ 까지 훈련된 속도장 $\mathbf{u}_{\boldsymbol{\theta}}(\mathbf{x}, t)$ 를 역방향 적분합니다:
+잡음 점 $2{,}048$ 개 위에서 $K \in \{1, 2, 4, 8, 16, 32, 64\}$ 오일러 스텝에 걸쳐 $t = 1$ 부터 $t = 0$ 까지 훈련된 속도장 $\mathbf{u}_{\boldsymbol{\theta}}(\mathbf{x}, t)$ 를 역방향 적분한다:
 
 <!--en:8d70307b-->
-- **1스텝 붕괴 ($K = 1$, $\mathcal{E}^2 \approx 0.7$):** 데이터 평균 $\mathbf{0}$ 을 향한 이론적 붕괴를 그대로 반영합니다.
+- **1스텝 붕괴 ($K = 1$, $\mathcal{E}^2 \approx 0.7$)**: 데이터 평균 $\mathbf{0}$ 을 향한 이론적 붕괴를 그대로 반영한다.
 
 <!--en:03452278-->
-- **곡률 대가 ($K = 16\text{–}32$, $\mathcal{E}^2 \le 0.01$):** 독립 짝짓기가 만든 휘어진 궤적을 따라가려면 표본당 신경망 평가 16–32회가 필요합니다.
+- **곡률 대가 ($K = 16\text{–}32$, $\mathcal{E}^2 \le 0.01$)**: 독립 짝짓기가 만든 휘어진 궤적을 따라가려면 표본당 신경망 평가 16~32회가 필요하다.
 
 <!--en:eccfed89-->
 ::: {.slide title="두 초승달 위 1, 2, 8, 32 오일러 스텝 시각화"}
@@ -667,10 +667,10 @@ $\mathbb{R}^2$ 에서 플로 매칭을 벤치마킹하기 위해 두 초승달 �
 [솔버 오차 대 신경망 오차]{.kicker}
 
 <!--en:8bc0d1c0-->
-스텝 수별 생성 점구름을 그려 보면 솔버 이산화 오차와 신경망 근사 오차가 분리됩니다:
+스텝 수별 생성 점구름을 그려 보면 솔버 이산화 오차와 신경망 근사 오차가 분리된다:
 
 <!--en:370ccd58-->
-스텝 수를 $K = 1$ 에서 $K = 8$ 로 늘리면 평균 덩어리가 두 초승달로 펼쳐지고 $K = 32$ 에서는 사잇공간에 흩어진 점 대부분이 걷힙니다(오일러 절단 오차 제거). $K = 32$ 에서도 살짝 두꺼운 초승달 두께와 몇 개의 낙오 점은 스텝을 더 늘려도 사라지지 않는데 바닥선 $C$ 위의 $\approx 0.03$ 초과 회귀 손실에서 비롯된 것입니다.
+스텝 수를 $K = 1$ 에서 $K = 8$ 로 늘리면 평균 덩어리가 두 초승달로 펼쳐지고 $K = 32$ 에서는 사잇공간에 흩어진 점 대부분이 걷힌다(오일러 절단 오차 제거). $K = 32$ 에서도 살짝 두꺼운 초승달 두께와 몇 개의 낙오 점은 스텝을 더 늘려도 사라지지 않는데 바닥선 $C$ 위의 $\approx 0.03$ 초과 회귀 손실에서 비롯된 것이다.
 
 <!--en:bae04127-->
 ::: {.slide title="리플로: 모델 재짝짓기를 통한 흐름 직선화"}
@@ -679,10 +679,10 @@ $\mathbb{R}^2$ 에서 플로 매칭을 벤치마킹하기 위해 두 초승달 �
 [정류 흐름 재짝짓기]{.kicker}
 
 <!--en:1788e907-->
-**리플로**는 잡음 $\mathbf{Z}_1 = \mathbf{X}_1 \sim p_1$ 에서 $t = 0$ 까지 훈련된 ODE를 적분해 결정론적 쌍 $(\mathbf{Z}_0, \mathbf{Z}_1)$ 을 얻고 그 곧은 현들 위에서 재훈련합니다:
+**리플로**는 잡음 $\mathbf{Z}_1 = \mathbf{X}_1 \sim p_1$ 에서 $t = 0$ 까지 훈련된 ODE를 적분해 결정론적 쌍 $(\mathbf{Z}_0, \mathbf{Z}_1)$ 을 얻고 그 곧은 현들 위에서 재훈련한다:
 
 <!--en:8763b38d-->
-- **주변 분포 보존과 비용 감소:** 시간 평균과 사후 분포 $\mathbb{E}[\mathbf{X}_1 - \mathbf{X}_0 \mid \mathbf{X}_t]$ 에 옌센 부등식을 적용하면 볼록 수송 비용 감소가 보장되고 선분 교차가 제거됩니다($C \to 0$).
+- **주변 분포 보존과 비용 감소**: 시간 평균과 사후 분포 $\mathbb{E}[\mathbf{X}_1 - \mathbf{X}_0 \mid \mathbf{X}_t]$ 에 옌센 부등식을 적용하면 볼록 수송 비용 감소가 보장되고 선분 교차가 제거된다($C \to 0$).
 
 <!--en:4e998bd2-->
 ::: {.slide title="리플로 단 한 라운드가 손실을 1.4에서 0.001 아래로 낮춘다"}
@@ -691,10 +691,10 @@ $\mathbb{R}^2$ 에서 플로 매칭을 벤치마킹하기 위해 두 초승달 �
 [선분 교차 제거]{.kicker}
 
 <!--en:2bd0eb15-->
-첫 신경망을 오일러 $32$ 스텝 적분해 결합 쌍 $(\hat{\mathbf{x}}_0(\boldsymbol{\epsilon}), \boldsymbol{\epsilon})$ $8{,}192$ 개를 생성하고 이 재짝지은 끝점들 위에서 똑같은 아키텍처를 재훈련합니다:
+첫 신경망을 오일러 $32$ 스텝 적분해 결합 쌍 $(\hat{\mathbf{x}}_0(\boldsymbol{\epsilon}), \boldsymbol{\epsilon})$ $8{,}192$ 개를 생성하고 이 재짝지은 끝점들 위에서 똑같은 아키텍처를 재훈련한다:
 
 <!--en:2aa9d14e-->
-- **교차 바닥선 소멸:** 결정론적 ODE 흐름의 궤적들은 교차하지 않으므로 $\boldsymbol{\epsilon}$ 과 $\hat{\mathbf{x}}_0(\boldsymbol{\epsilon})$ 을 잇는 곧은 현들도 시공간에서 거의 교차하지 않아 훈련 손실 바닥선이 $1.37$ 에서 $0.001$ 아래로 무너집니다.
+- **교차 바닥선 소멸**: 결정론적 ODE 흐름의 궤적들은 교차하지 않으므로 $\boldsymbol{\epsilon}$ 과 $\hat{\mathbf{x}}_0(\boldsymbol{\epsilon})$ 을 잇는 곧은 현들도 시공간에서 거의 교차하지 않아 훈련 손실 바닥선이 $1.37$ 에서 $0.001$ 아래로 무너진다.
 
 <!--en:9ba6ce66-->
 ::: {.slide title="리플로 한 라운드 뒤 1스텝이 32스텝과 맞먹는다"}
@@ -703,10 +703,10 @@ $\mathbb{R}^2$ 에서 플로 매칭을 벤치마킹하기 위해 두 초승달 �
 [두 초승달 위 리플로 측정]{.kicker}
 
 <!--en:1e5e5c14-->
-$K \in \{1, 2, 32\}$ 오일러 스텝과 쌍 변위 비용에 걸쳐 원래 신경망과 리플로 신경망을 비교합니다:
+$K \in \{1, 2, 32\}$ 오일러 스텝과 쌍 변위 비용에 걸쳐 원래 신경망과 리플로 신경망을 비교한다:
 
 <!--en:1bb33926-->
-- **테스트 시점 32배 가속:** 리플로 신경망의 **오일러 단 한 스텝**이 원래 모델 $32$ 스텝과 똑같은 제곱 에너지 거리($\le 0.002$, 척도 분해능 한계)를 달성하며 쌍 평균 제곱 길이는 약 $13\times$ 줄어듭니다($\approx 4.0 \to \approx 0.3$, 이론 상한 $4.00 - 2.75 = 1.25$ 보다도 한참 아래).
+- **테스트 시점 32배 가속**: 리플로 신경망의 **오일러 단 한 스텝**이 원래 모델 $32$ 스텝과 똑같은 제곱 에너지 거리($\le 0.002$, 척도 분해능 한계)를 달성하며 쌍 평균 제곱 길이는 약 $13\times$ 줄어든다($\approx 4.0 \to \approx 0.3$, 이론 상한 $4.00 - 2.75 = 1.25$ 보다도 한참 아래).
 
 <!--en:d7a8fb2c-->
 ::: {.slide title="현 이탈 거리로 궤적 직선성 측정하기"}
@@ -715,10 +715,10 @@ $K \in \{1, 2, 32\}$ 오일러 스텝과 쌍 변위 비용에 걸쳐 원래 신�
 [기하학적 직선화]{.kicker}
 
 <!--en:fb969edc-->
-$32$ 스텝 ODE 궤적들은 잡음 시작점 $\mathbf{Z}_1$ 과 생성 데이터 끝점 $\mathbf{Z}_0$ 를 잇는 곧은 선분(현)에서 얼마나 멀리 벗어날까요?
+$32$ 스텝 ODE 궤적들은 잡음 시작점 $\mathbf{Z}_1$ 과 생성 데이터 끝점 $\mathbf{Z}_0$ 를 잇는 곧은 선분(현)에서 얼마나 멀리 벗어날까?
 
 <!--en:7afeeb92-->
-- **약 50배 더 곧아진 궤적:** 원래 궤적들은 원점 $\mathbf{0}$ 쪽으로 휘어 들어갔다가 초승달로 방향을 트는 반면(평균 현 이탈 $0.25$), 리플로 궤적들은 거의 완벽한 직선을 따라 이동합니다(평균 현 이탈 $\approx 0.005$).
+- **약 50배 더 곧아진 궤적**: 원래 궤적들은 원점 $\mathbf{0}$ 쪽으로 휘어 들어갔다가 초승달로 방향을 트는 반면(평균 현 이탈 $0.25$), 리플로 궤적들은 거의 완벽한 직선을 따라 이동한다(평균 현 이탈 $\approx 0.005$).
 
 <!--en:cd92c348-->
 ::: {.slide title="최적 수송, Wasserstein 거리 및 회전"}
@@ -727,13 +727,13 @@ $32$ 스텝 ODE 궤적들은 잡음 시작점 $\mathbf{Z}_1$ 과 생성 데이�
 [정적 결합 대 동적 결합]{.kicker}
 
 <!--en:c50b132c-->
-**결합** $\pi \in \Pi(p_0, p_1)$ 은 주변 분포가 $p_0$ 와 $p_1$ 인 결합 분포이며 제곱 **2-Wasserstein 거리**는 모든 결합에 걸친 최소 평균 제곱 변위입니다:
+**결합** $\pi \in \Pi(p_0, p_1)$ 은 주변 분포가 $p_0$ 와 $p_1$ 인 결합 분포이며 제곱 **2-Wasserstein 거리**는 모든 결합에 걸친 최소 평균 제곱 변위이다:
 
 <!--en:af709b4f-->
-- **1차원 단조 정렬 대 2차원 90도 회전목마:** 1차원에서는 비교차 순서 보존만으로 최적성이 보장됩니다($m=0, s=2$ 에서 독립 쌍 $5$ 대비 $W_2^2(\mathcal{N}(0, 1), \mathcal{N}(m, s^2)) = m^2 + (s - 1)^2 = 1$).
+- **1차원 단조 정렬 대 2차원 90도 회전목마**: 1차원에서는 비교차 순서 보존만으로 최적성이 보장된다($m=0, s=2$ 에서 독립 쌍 $5$ 대비 $W_2^2(\mathcal{N}(0, 1), \mathcal{N}(m, s^2)) = m^2 + (s - 1)^2 = 1$).
 
 <!--en:88bed06c-->
-- **$\mathbb{R}^d$($d \ge 2$)에서 무교차만으로는 부족한 이유:** $\mathbf{x}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 을 $90^\circ$ 회전 $\mathbf{R}\mathbf{x}_0$ 와 짝지으면 곧은 선분 $((1-t)\mathbf{I} + t\mathbf{R})\mathbf{x}_0$ 들이 **절대 교차하지 않지만**($C = 0$, 리플로의 고정점), $W_2^2 = 0$ 인데도 비용 $\mathbb{E}\|\mathbf{R}\mathbf{x}_0 - \mathbf{x}_0\|^2 = 4$ 를 치릅니다. **Brenier 정리**에 의해 최적 사상은 볼록 함수의 그레이디언트 $\nabla\psi$(대칭 야코비 행렬)여야 하는데 $\mathbf{R} \ne \mathbf{R}^\top$ 에는 회전(curl)이 있기 때문입니다.
+- **$\mathbb{R}^d$($d \ge 2$)에서 무교차만으로는 부족한 이유**: $\mathbf{x}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 을 $90^\circ$ 회전 $\mathbf{R}\mathbf{x}_0$ 와 짝지으면 곧은 선분 $((1-t)\mathbf{I} + t\mathbf{R})\mathbf{x}_0$ 들이 **절대 교차하지 않지만**($C = 0$, 리플로의 고정점), $W_2^2 = 0$ 인데도 비용 $\mathbb{E}\|\mathbf{R}\mathbf{x}_0 - \mathbf{x}_0\|^2 = 4$ 를 치른다. **Brenier 정리**에 의해 최적 사상은 볼록 함수의 그레이디언트 $\nabla\psi$(대칭 야코비 행렬)여야 하는데 $\mathbf{R} \ne \mathbf{R}^\top$ 에는 회전 성분이 있기 때문이다.
 
 <!--en:95acb3f1-->
 ::: {.slide title="정리: 동적 최적 수송(Benamou–Brenier)"}
@@ -742,7 +742,7 @@ $32$ 스텝 ODE 궤적들은 잡음 시작점 $\mathbf{Z}_1$ 과 생성 데이�
 [운동 에너지 하한]{.kicker}
 
 <!--en:c914b350-->
-정적 Wasserstein 거리 $W_2^2(p_0, p_1)$ 는 플로 매칭이 학습하는 연속 속도장 $\mathbf{u}_t(\mathbf{x})$ 와 어떻게 연결될까요?
+정적 Wasserstein 거리 $W_2^2(p_0, p_1)$ 은 플로 매칭이 학습하는 연속 속도장 $\mathbf{u}_t(\mathbf{x})$ 와 어떻게 연결될까?
 
 <!--en:d9071ba9-->
 **정리 (Benamou–Brenier, 2000):** $p_0$ 에서 $p_1$ 까지 연속 방정식 $\partial_t p_t + \nabla\cdot(p_t\mathbf{u}_t) = 0$ 을 푸는 모든 허용 가능 쌍 $(p_t, \mathbf{u}_t)$ 에 걸쳐 최소 **운동 에너지**는 $W_2^2(p_0, p_1)$ 과 같다:
@@ -756,10 +756,10 @@ $$W_2^2(p_0, p_1) = \min_{(p_t, \mathbf{u}_t)} \int_0^1 \int_{\mathbb{R}^d} \|\m
 [PF-ODE 위의 오일러 대 Heun]{.kicker}
 
 <!--en:79c06b55-->
-$10$~$80$ 회 함수 평가(NFE)라는 빠듯한 예산으로 휘어진 확률 흐름 ODE에서 샘플링할 때 2차 **Heun**(스텝당 $2$ NFE)이 항상 1차 **오일러**(스텝당 $1$ NFE)를 이길까요?
+$10$~$80$ 회 함수 평가(NFE)라는 빠듯한 예산으로 휘어진 확률 흐름 ODE에서 샘플링할 때 2차 **Heun**(스텝당 $2$ NFE)이 항상 1차 **오일러**(스텝당 $1$ NFE)를 이길까?
 
 <!--en:14aecf94-->
-- **격자 민감도:** **등간격 격자**에서는 10 및 20 NFE에서 오일러가 Heun을 이깁니다. 반면 데이터 끝 $t = 0$ 근방에 밀집된 **제곱 격자** $t_k = (1 - k/K)^2$ 에서는 모든 예산에서 Heun이 이기며 10-NFE 오차를 약 $0.034$ 로 낮춥니다.
+- **격자 민감도**: **등간격 격자**에서는 10 및 20 NFE에서 오일러가 Heun을 이긴다. 반면 데이터 끝 $t = 0$ 근방에 밀집된 **제곱 격자** $t_k = (1 - k/K)^2$ 에서는 모든 예산에서 Heun이 이기며 10-NFE 오차를 약 $0.034$ 로 낮춘다.
 
 <!--en:773d83c4-->
 ::: {.slide title="등간격 격자에서 오일러가 앞서는 이유: 오차 상쇄" layout="tall-output"}
@@ -768,49 +768,49 @@ $10$~$80$ 회 함수 평가(NFE)라는 빠듯한 예산으로 휘어진 확률 �
 [스텝 오차 진단]{.kicker}
 
 <!--en:e721b421-->
-끝점 오차를 $t = 0$ 까지 전달된 부호 있는 스텝 기여분 $c_k$ 들로 분해하면 격자 배치와 솔버 차수의 상호작용이 드러납니다:
+끝점 오차를 $t = 0$ 까지 전달된 부호 있는 스텝 기여분 $c_k$ 들로 분해하면 격자 배치와 솔버 차수의 상호작용이 드러난다:
 
 <!--en:550e3d76-->
-- **대부분의 이동이 막바지에 집중됨:** 경로 길이의 $>90\%$ 가 $t = 0.5$ 아래에 몰려 있습니다. $t = 1$ 부터 $t = 0.5$ 까지는 분포가 거의 $\mathcal{N}(0, 1)$ 이므로 등간격 스텝은 전체 이동 거리의 $<10\%$ 에 NFE 예산 절반을 허비합니다.
+- **대부분의 이동이 막바지에 집중됨**: 경로 길이의 $>90\%$ 가 $t = 0.5$ 아래에 몰려 있다. $t = 1$ 부터 $t = 0.5$ 까지는 분포가 거의 $\mathcal{N}(0, 1)$ 이므로 등간격 스텝은 전체 이동 거리의 $<10\%$ 에 NFE 예산 절반을 허비한다.
 
 <!--en:264a8207-->
-- **우연한 부호 상쇄:** 두 격자 모두에서 오일러의 절대 스텝 오차 합 $\sum_k |c_k|$ 은 Heun의 약 $2\times$ 이상이지만 등간격 격자에서는 반대 부호들이 $88\%$ 를 상쇄시킵니다(생존 비율 $0.12$). $t = 0$ 근처에 스텝을 몰아 주면 Heun의 $O(h^2)$ 정확도가 진가를 발휘합니다.
+- **우연한 부호 상쇄**: 두 격자 모두에서 오일러의 절대 스텝 오차 합 $\sum_k |c_k|$ 은 Heun의 약 $2\times$ 이상이지만 등간격 격자에서는 반대 부호들이 $88\%$ 를 상쇄시킨다(생존 비율 $0.12$). $t = 0$ 근처에 스텝을 몰아 주면 Heun의 $O(h^2)$ 정확도가 진가를 발휘한다.
 
 <!--en:774f5804-->
 ::: {.slide title="개념 점검: 플로 매칭, 리플로 및 최적 수송"}
 
 <!--en:26a317d8-->
-[이해도 점검]{.kicker}
+[개념 점검]{.kicker}
 
 <!--en:250ced7e-->
-조건부 플로 매칭, 리플로, 최적 수송에 대한 이해를 점검해 보십시오:
+조건부 플로 매칭, 리플로, 최적 수송에 대한 이해를 점검해 보자:
 
 <!--en:20923ef6-->
-1. **독립 짝짓기 아래 오일러 1스텝:** 평균이 $\boldsymbol{\mu} = (3, -1)$ 인 $\mathbb{R}^d$ 데이터셋을 $\mathbf{x}_t = (1-t)\mathbf{x}_0 + t\boldsymbol{\epsilon}$ 을 따라 $\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 과 독립적으로 짝지었을 때 정확한 주변 속도 $\mathbf{u}_1(\mathbf{x})$ 를 쓴 $t = 1$ 에서 $t = 0$ 으로 가는 오일러 단일 스텝은 모든 잡음 점을 어디로 보냅니까?
+1. **독립 짝짓기 아래 오일러 1스텝**: 평균이 $\boldsymbol{\mu} = (3, -1)$ 인 $\mathbb{R}^d$ 데이터셋을 $\mathbf{x}_t = (1-t)\mathbf{x}_0 + t\boldsymbol{\epsilon}$ 을 따라 $\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 과 독립적으로 짝지었을 때 정확한 주변 속도 $\mathbf{u}_1(\mathbf{x})$ 를 쓴 $t = 1$ 에서 $t = 0$ 으로 가는 오일러 단일 스텝은 모든 잡음 점을 어디로 보내는가?
 
 <!--en:10a07107-->
-2. **1차원 리플로 최적성:** 1차원 데이터 $p_0$ 와 가우스 잡음 $p_1$ 위에서는 왜 정확한 리플로 **단 한 라운드**만으로 언제나 손실 바닥선 $C = 0$ 인 정확한 $W_2$-최적 수송 결합에 도달합니까?
+2. **1차원 리플로 최적성**: 1차원 데이터 $p_0$ 와 가우스 잡음 $p_1$ 위에서는 왜 정확한 리플로 **단 한 라운드**만으로 언제나 손실 바닥선 $C = 0$ 인 정확한 $W_2$-최적 수송 결합에 도달하는가?
 
 <!--en:57f423aa-->
-3. **2차원 리플로 고정점:** 수송 비용이 $W_2^2(p_0, p_1) = 0$ 보다 엄밀히 큰데도 직선 선분들이 절대 교차하지 않아($C = 0$ 이어서 리플로가 아무것도 바꾸지 못함) 멈추는 $p_0 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 과 $p_1 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 사이의 2차원 결합 예시를 드십시오.
+3. **2차원 리플로 고정점**: 수송 비용이 $W_2^2(p_0, p_1) = 0$ 보다 엄밀히 큰데도 직선 선분들이 절대 교차하지 않아($C = 0$ 이어서 리플로가 아무것도 바꾸지 못함) 멈추는 $p_0 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 과 $p_1 = \mathcal{N}(\mathbf{0}, \mathbf{I})$ 사이의 2차원 결합 예시를 제시하라.
 
 <!--en:fa6dac62-->
 ::: {.slide title="개념 점검: 플로 매칭, 리플로 및 최적 수송 (계속)"}
 
 <!--en:26a317d8-2-->
-[이해도 점검]{.kicker}
+[개념 점검]{.kicker}
 
 <!--en:557b98b6-->
 **정답:**
 
 <!--en:0c1d6ab0-->
-1. $t = 1$ 에서 $\mathbf{u}_1(\mathbf{x}) = \mathbb{E}[\boldsymbol{\epsilon} - \mathbf{x}_0 \mid \boldsymbol{\epsilon} = \mathbf{x}] = \mathbf{x} - \mathbb{E}[\mathbf{x}_0] = \mathbf{x} - \boldsymbol{\mu}$ 이므로 오일러 1스텝 $\mathbf{x} - 1 \cdot \mathbf{u}_1(\mathbf{x}) = \boldsymbol{\mu} = (3, -1)$ 은 모든 점을 데이터 평균으로 붕괴시킵니다.
+1. $t = 1$ 에서 $\mathbf{u}_1(\mathbf{x}) = \mathbb{E}[\boldsymbol{\epsilon} - \mathbf{x}_0 \mid \boldsymbol{\epsilon} = \mathbf{x}] = \mathbf{x} - \mathbb{E}[\mathbf{x}_0] = \mathbf{x} - \boldsymbol{\mu}$ 이므로 오일러 1스텝 $\mathbf{x} - 1 \cdot \mathbf{u}_1(\mathbf{x}) = \boldsymbol{\mu} = (3, -1)$ 은 모든 점을 데이터 평균으로 붕괴시킨다.
 
 <!--en:daf4f6b1-->
-2. 1차원에서 립시츠 ODE 궤적들은 교차할 수 없으므로 흐름 사상 $\Phi_{1 \to 0}$ 는 순증가(단조) 함수입니다. 1차원에서 유일한 단조 사상은 분위수 정렬 결합으로, 볼록 함수의 그레이디언트이며 모든 볼록 수송 비용($W_2^2$)을 최소화합니다.
+2. 1차원에서 립시츠 ODE 궤적들은 교차할 수 없으므로 흐름 사상 $\Phi_{1 \to 0}$ 는 순증가(단조) 함수이다. 1차원에서 유일한 단조 사상은 분위수 정렬 결합으로, 볼록 함수의 그레이디언트이며 모든 볼록 수송 비용($W_2^2$)을 최소화한다.
 
 <!--en:652cb388-->
-3. $\mathbf{R} = \left(\begin{smallmatrix}0 & -1 \\ 1 & 0\end{smallmatrix}\right)$ 인 $90^\circ$ 회전 짝짓기 $\mathbf{x}_1 = \mathbf{R}\mathbf{x}_0$ 입니다. 행렬 $(1-t)\mathbf{I} + t\mathbf{R}$ 이 모든 $t \in [0, 1]$ 에서 가역(고윳값 $(1-t) \pm \mathrm{i}t \ne 0$)이어서 선분들이 절대 교차하지 않지만($C = 0$), $\mathbb{E}\|\mathbf{R}\mathbf{x}_0 - \mathbf{x}_0\|^2 = 4 > W_2^2 = 0$ 입니다.
+3. $\mathbf{R} = \left(\begin{smallmatrix}0 & -1 \\ 1 & 0\end{smallmatrix}\right)$ 인 $90^\circ$ 회전 짝짓기 $\mathbf{x}_1 = \mathbf{R}\mathbf{x}_0$ 이다. 행렬 $(1-t)\mathbf{I} + t\mathbf{R}$ 이 모든 $t \in [0, 1]$ 에서 가역(고윳값 $(1-t) \pm \mathrm{i}t \ne 0$)이어서 선분들이 절대 교차하지 않지만($C = 0$), $\mathbb{E}\|\mathbf{R}\mathbf{x}_0 - \mathbf{x}_0\|^2 = 4 > W_2^2 = 0$ 이다.
 
 <!--en:12176db9-->
 ::: {.slide title="요약: 플로 매칭, 리플로 및 최적 수송"}

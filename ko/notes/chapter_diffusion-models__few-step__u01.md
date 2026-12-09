@@ -38,3 +38,7 @@ dd4c9df7: Korean SOV word order reorders inline tokens.
 ea2fc585: Korean SOV word order reorders inline tokens.
 e176a08d: Korean SOV word order reorders inline tokens.
 9a939d0b: Korean SOV word order reorders inline tokens.
+- `e53c3e6a`: §3.3·§6.2 Reflow 소제목 표준화('리플로') 및 영문 병기 제거
+- `a37a065d`: §3.3 제목(heading) 내 추가 영문 병기 제거
+- `843e9b63`: §3.3·§5 인명 형용사 불필요 영문 병기 제거
+- `b6303e1c`: §3.3 제목(heading) 내 추가 영문 병기 제거
