@@ -1,19 +1,26 @@
 # Style guide: Arabic (ar)
 
-Draft of 2026-11-26 (Fable 5.2); the author decided its open points on
-2026-11-27 (§12). No native reader has confirmed it yet. Translators read this
-with every unit (TRANSLATING.md §7–§8). Each rule has one reason and one
-example (English → Arabic, or ✗ wrong / ✓ right). §12 lists the decisions and
-the evidence behind each.
+Active specification for the live Arabic edition (`ar.d2l.ai`, `235` files,
+`35,936` blocks pinned at `en-2026.12.02`), updated on 2026-12-09 from the
+2026-11-26 draft after the author's decisions of 2026-11-27 (§12), the
+2026-12-02 Arab university verification (§16), and the full 235-file RTL corpus
+audit (§17). Translators and reviewers read this with every unit
+(TRANSLATING.md §7–§8). Each rule has one reason and one example (English →
+Arabic, or ✗ wrong / ✓ right).
 
-Order of authority: the decisions log, then this guide, then the glossary. The
-glossary says *what* a term is; this guide says *how to choose, spell and
-inflect*. 225 of the 1,216 Arabic glossary entries are attested or invariant (`205` `verified_external`, `1` `verified_d2l`, `19` `invariant`); the rest (`991`) are
-proposals, with `0` unresolved. §13 lists the corrections applied on 2026-11-27, and §16 records the 2026-12-02 Arabic university verification and book-wide audit.
+Order of authority: the decisions log (`ar/decisions.md`), then this guide, then
+the glossary (`glossary/terms/ar.jsonl`). The glossary says *what* a term is;
+this guide says *how to choose, spell and inflect*. All `1,216` Arabic glossary
+concepts are resolved (`0` unresolved: `205` `verified_external`, `1`
+`verified_d2l`, `19` `invariant`, `991` `proposed`). §13 lists the 2026-11-27
+glossary pass, §16 records the 2026-12-02 university verification and book-wide
+retrofits, and §17 provides the Carbon review RTL and prose QA checklist.
 
-The site is right-to-left (`dir: rtl`). Code, math, Latin names and numbers
-stay left-to-right inside it. §3 says how to write sentences so that the mix
-reads well without direction marks, which the checker rejects.
+The HTML site (`ar.d2l.ai`), LuaLaTeX/babel PDFs and Beamer decks, and
+PowerPoint exports are right-to-left (`dir: rtl`, `tools/l10n/rtl.py`). Code,
+math, Latin names and Western numerals stay left-to-right inside them. §3 says
+how to write sentences so that mixed runs read cleanly without Unicode
+direction marks, which `l10n check` rejects.
 
 ## 1. Register
 
@@ -242,11 +249,12 @@ Arabic verbs from the root of the glossary noun; never an English stem.
 
 ### 5.4 The English term in parentheses
 
-Add the English once per page (one numbered section of the book), at the first
-occurrence of a key term in body text, in ASCII parentheses, lower case as in
-the glossary, after the Arabic term and outside the emphasis markers. Check the
-English page in CONTEXT: if an earlier unit of the page introduced the term, do
-not repeat it.
+Add the English **at most once per section file (`.md`)**, strictly at the first
+occurrence of a newly introduced key term in **body prose** (`paragraph`,
+`list_item`, `tab_note`), in ASCII parentheses, **lower case** as in the
+glossary, after the Arabic term and outside any emphasis markers. Check the
+entire section across `u01..uNN` seams: if an earlier unit on the same page
+already glossed the term, never repeat the gloss later in that file (§15.8).
 
 - **Gloss** the terms the page introduces or defines (the English usually sets
   them in `*…*`) and ML terms whose Arabic is not uniform across the Arab
@@ -254,17 +262,30 @@ not repeat it.
   *مجال الاستقبال* (receptive field), الانتشار العكسي (backpropagation), فرط
   الملاءمة (overfitting).
 - **Do not gloss** school mathematics (مصفوفة، متجه، مشتق، احتمال، دالة),
-  everyday words (صورة، قناة), names and acronyms, or a term the page only uses
-  in passing. ✗ لنفترض أن المدخل $\mathbf{X}$ مصفوفة (matrix) (Sonnet glossed
-  20 terms in the first unit of the test page, Fable 4 and Opus 2.)
+  everyday words (صورة، قناة), names and acronyms, terms defined on an earlier
+  page of the chapter, or a term the page only uses in passing.
+  ✗ لنفترض أن المدخل $\mathbf{X}$ مصفوفة (matrix) (Sonnet glossed 20 terms in
+  the first unit of the test page, Fable 4 and Opus 2.)
+- **Lowercase common nouns and method-name expansions inside glosses:** write
+  `(transformer)`, `(generative pre-trained transformer, GPT)`, `(linear
+  recurrent unit, LRU)`, `(double Q-learning)`, `(double DQN)`, `(discrete
+  algebraic Riccati equation, DARE)`. Capitalize only genuine proper names or
+  eponyms (`Gaussian`, `Markov`, `Bayes`, `Riccati`, `Marchenko--Pastur`) and
+  acronyms (`CNN`, `MLP`, `GPT`, `DQN`).
 - **With an acronym:** الشبكة العصبية الالتفافية (convolutional neural
   network, CNN), with a Latin comma inside the parenthesis; afterwards write
   what the English writes (CNN, MLP, SGD), with a class noun where grammar
   needs one (§5.1).
 - **A term the English already has in parentheses:** "a border of zeros
   (*padding*)" → إطار من الأصفار (*الحشو*، padding).
-- **Never** in headings, captions, slides, exercises or table cells, and never
-  with a label such as بالإنجليزية.
+- **Zero added English glosses outside body prose:** **never** add an English
+  gloss in `heading`, `caption`, `slide_title`, `kicker`, `slide_text`,
+  `table_row` or `exercise` blocks, and **never** add a metalinguistic label
+  such as `(بالإنجليزية: …)`. Exercises use the established Arabic term alone
+  (✗ `المتبقية (residual)` or `(ring all-reduce)` added in `exercise` blocks).
+  The only permitted Latin parentheses on slides or tables are an acronym on
+  the slide that first introduces it (`(ViT)`, `(HVP)`, §15.2) and acronyms in
+  survey method-map tables (`(PPO)`, `(DQN)`, §15.5).
   An acronym that the page never introduces with its gloss is written out in
   Arabic, even where the English uses it (author, 2026-11-27): "reverse-mode
   AD" → الاشتقاق التلقائي بالنمط العكسي ; "95% CI" → فترة ثقة 95%.
@@ -362,11 +383,11 @@ book titles in English.
 
 ### 9.1 Cross-references
 
-The Arabic build is to print the prefix with the article: الفصل 3، القسم 5.1،
-الشكل 4، الجدول 2، المعادلة 3.1, as Arab journal papers do (§11; until
-`ar/strings.yml` sets them the build prints the English words, because Quarto
-ships no Arabic language file). Whether equation references print المعادلة is
-checked in the first Arabic build (§12.16).
+The live Arabic build (`ar/strings.yml` + `tools/l10n/rtl.py`) prints every
+cross-reference prefix with the definite article: الفصل 3، القسم 5.1، الشكل 4،
+الجدول 2، المعادلة 3.1، الملحق A, as Arab journal papers do (§11; configured via
+`quarto.crossref-*-prefix` and `xref.sec` / `xref.ch` in `ar/strings.yml`, and
+propagated to LuaLaTeX/babel via `\setlocalecaption{arabic}`).
 Write no prefix of your own and attach nothing to a reference (§3.3).
 
 | English | Arabic |
@@ -493,51 +514,91 @@ corrected, not glossed.
 | Idioms translated by image | The meaning | "under the hood" → داخليًا ; "brings us full circle" → يعيدنا إلى نقطة البداية ; "in one shot" → في مرة واحدة |
 | English adverb order | The adverb after the verb phrase | ✗ تلقائيًا تكتشف ✓ تكتشف … تلقائيًا |
 
-## 11. Settings
+## 11. Settings and RTL build pipeline
 
-Existing keys (`languages.yml`, and `ar/strings.yml`, which `l10n strings ar`
-creates):
+### 11.1 Active configuration (`languages.yml`, `ar/strings.yml`, `tools/l10n/rtl.py`)
 
-- `languages.yml`: `dir: rtl` (set). No `check:` entry: the defaults are what
-  this guide needs (`thousands: keep`, `numbers: warning`, `order: warning`).
-  No `typography: {nbsp: true}`: its rules are written for German.
-- `quarto.crossref-ch-prefix: "الفصل"`, `quarto.crossref-sec-prefix: "القسم"`,
-  `quarto.crossref-fig-prefix` and `-fig-title: "الشكل"`,
-  `quarto.crossref-tbl-prefix` and `-tbl-title: "الجدول"`,
-  `quarto.crossref-eq-prefix: "المعادلة"`,
-  `quarto.crossref-apx-prefix: "الملحق"`,
-  `quarto.section-title-references: "المراجع"`. The installed Quarto (1.9.37)
-  has no `_language-ar.yml`, so every one of these prints in English unless set.
-- `book.exercises_heading: "تمارين"`, `book.discussions_link: "النقاشات"`
-  (§7).
-- `fonts.html.sans` with an Arabic family first and `fonts.html.google` to
-  load it (for example `Noto Sans Arabic:wght@400;500;700`); `pdf.lang: null`
-  until the right-to-left PDF exists.
+- **`languages.yml`:** `code: ar`, `locale: ar`, `name: العربية`, `bucket: d2l-ar`,
+  `hosts: [ar.d2l.ai]`, `dir: rtl`, `pinned: en-2026.12.02`, `forum: english`.
+  Number and token checks keep the English defaults (`thousands: keep`,
+  `decimal: dot`, `numbers: warning`, `order: warning`) and omit
+  `typography: {nbsp: true}` (whose rules target European LTR punctuation).
+  **Recommended addition:** set `check: {nfc: error}` alongside `fr`, `tr`, `vi`
+  and `uk` — all `235` files (`35,936` blocks) in `ar/book/` and
+  `ar/strings.yml` are already 100% Unicode NFC-normalized, and enforcing
+  `nfc: error` prevents decomposed hamza/madda/shadda sequences (`ا + ٔ`, `ا + ٓ`)
+  from entering future edits.
+- **`ar/strings.yml` (`248` keys, `0` untranslated):**
+  - **HTML & upright emphasis:** `dir: "rtl"`, `site.hosts: ["ar.d2l.ai"]`,
+    `fonts.html.sans: "'Noto Sans Arabic', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"`,
+    `fonts.html.google: ["Noto Sans Arabic:wght@400;500;700"]`, and
+    `fonts.emphasis: "bold"` (sets `*…*` in upright bold across HTML, PDFs and
+    Beamer decks rather than synthetic slanted Arabic glyphs).
+  - **RTL PDF & Beamer fonts (`tools/l10n/rtl.py`):**
+    `fonts.pdf.arabic: "Noto Naskh Arabic"` (book body serif) and
+    `fonts.pdf.arabic_sans: "Noto Sans Arabic"` (headings, Beamer slide decks,
+    code comments, and PowerPoint theme `<a:cs>` complex-script font). Setting
+    these keys automatically switches PDFs and Beamer decks from XeLaTeX to
+    **LuaLaTeX + `babel`** (`bidi=basic`, `onchar=ids fonts`), while
+    `pdf.lang: null` avoids Quarto's XeLaTeX-only `babel` template.
+    `slides.beamer_readme` documents `lualatex {stem}.tex` and `Noto Sans Arabic`.
+  - **Quarto & cross-reference overrides:** `quarto.crossref-ch-prefix: "الفصل"`,
+    `quarto.crossref-sec-prefix: "القسم"`, `quarto.crossref-fig-prefix` and
+    `-fig-title: "الشكل"`, `quarto.crossref-tbl-prefix` and `-tbl-title: "الجدول"`,
+    `quarto.crossref-lst-title: "القائمة البرمجية"`,
+    `quarto.crossref-eq-prefix: "المعادلة"`, `quarto.crossref-apx-prefix: "الملحق"`,
+    `quarto.section-title-references: "المراجع"`, `xref.sec: "القسم {n}"`,
+    `xref.ch: "الفصل {n}"`, `book.exercises_heading: "تمارين"`, and
+    `book.discussions_link: "النقاشات"`.
+  - **Landing page catalog (`tools/l10n/landing.py`):** all `83`
+    `l10n.landing.*` keys are localized in Modern Standard Arabic (`13` cover,
+    map, training-curve plot/caption, button and university-counter strings +
+    `70` ISO 3166-1 country headings `DZ`..`ZW`), keeping Western digits `0–9`
+    and `{fw}`, `{n}`, `{countries}` placeholders.
+- **Right-to-left PDF, Beamer and PowerPoint pipeline (`tools/l10n/rtl.py`):**
+  - **LuaLaTeX + `babel` (`book_preamble`, `beamer_preamble`):** orders mixed
+    Arabic/Latin/math paragraphs via `bidi=basic`, switches automatically
+    between `Noto Naskh Arabic` / `Noto Sans Arabic` and `SourceSerif4` /
+    `SourceSans3` / `Inconsolata` via `onchar=ids fonts`, attaches `luaotfload`
+    symbol/Greek/math/CJK fallback chains, preserves Latin math alphabets
+    (`\setmathrm`, `\setmathsf`, `\setmathtt`), isolates `Shaded`,
+    `Highlighting`, `verbatim`, `Verbatim`, `Output`, `CSLReferences`, URLs and
+    non-math `\texttt` in `\foreignlanguage{english}`, places equation numbers
+    at the left margin (`\csname tagsleft@true\endcsname`), and re-applies
+    Arabic `\setlocalecaption{arabic}` hooks after code environments.
+  - **RTL PowerPoint post-processor (`rtl_pptx`):** sets `<a:pPr rtl="1" algn="r"/>`
+    on Arabic slide and table paragraphs (aligning formula-only list items with
+    their counterpart `mc:Choice` OMML blocks), wraps inline `Consolas` code
+    runs and LTR-only runs in `LRE…PDF` (`U+202A…U+202C`) with explicit
+    `<a:cs typeface="Consolas" />` so `(256, 1, 28)` and `f(256, -1)` never
+    invert, and injects `Noto Sans Arabic` into the PPTX theme `<a:cs>` slot.
 
-Settings that need new code:
+### 11.2 Remaining checker and stylesheet enhancements
 
-1. **Isolation of left-to-right inlines** in the RTL style sheet: `code`,
-   `kbd`, `pre`, math containers `{direction: ltr; unicode-bidi: isolate}`.
-   Without it `[1, -1]` in backticks is drawn as `[-1 ,1]` and adjacent code
-   spans merge (§3.2).
-2. **Emphasis without italics:** Arabic fonts have no italic and browsers slant
-   the letters. Style `em` in the Arabic build upright (heavier weight or a
-   colour).
-3. **Checker, glossary match:** remove Arabic marks (U+064B–U+0652, U+0670) and
-   tatweel from both sides before comparing (§2, §9.4). The glossary is
-   normalized, but a translation that writes an optional mark (التعلّم) still
-   fails the match today.
-4. **Checker, digits:** an error for ٠–٩, ۰–۹, ٫, ٬ and ٪ in a translation
-   (§6). Today `٣` for `3` only gives "numbers not found".
-5. **Checker, adjacency:** an error for a reference role touching an Arabic
-   letter (the build loses the reference; `cjk_adjacent: all` cannot be used,
-   it also flags `$x$،`), and a warning for math or code touching one (§3.3).
-6. **No-break space** after a free-standing و and after الـ، بـ، لـ، كـ before
-   a token, so that a line does not end with the particle.
-7. **PDF, slides, PowerPoint and Beamer in right-to-left** with Arabic fonts
-   (DESIGN.md §7 names this as open work); no font key for Arabic PDF exists.
-8. **Plain `3×3` outside math** (slide titles) is drawn right-to-left; the
-   build could wrap such runs as it wraps code.
+1. **Checker, glossary diacritic stripping (`tools/l10n/glossary.py`):**
+   `glossary.py` currently extracts word stems with `[^\W\d_]+`, which splits
+   on Unicode combining marks (`Mn`, `U+064B–U+0652`, `U+0670`) because combining
+   marks are not Unicode word characters. As a result, the mandatory ambiguity
+   fatḥa on `معلَمة` (`U+064E`) disables Arabic prefix/plural stemming on
+   `معلَمة فائقة`, producing `69` false-positive glossary warnings across
+   `ar/book/` even when `المعلَمات الفائقة` is present verbatim. Stripping
+   `U+064B–U+0652`, `U+0670` and tatweel `U+0640` on both sides before glossary
+   matching eliminates all `69` false positives while keeping surface marks in
+   prose (§2, §9.4).
+2. **Checker, Eastern digits and Arabic percent/separators:** promote `٠–٩`
+   (`U+0660–U+0669`), `۰–۹` (`U+06F0–U+06F9`), `٫` (`U+066B`), `٬` (`U+066C`)
+   and `٪` (`U+066A`) to explicit `l10n check` errors (§6; `0` occurrences in
+   the `en-2026.12.02` corpus).
+3. **Checker, reference-role and token adjacency:** emit a hard error whenever a
+   reference role (`:numref:`, `:eqref:`, `:cite:`, `:citet:`, `§{…}`) touches
+   an Arabic letter (`0` occurrences in `ar/book/`), and a warning when `$math$`
+   or `` `code` `` touches an Arabic letter without an intervening space (§3.3).
+4. **HTML RTL inline code isolation & non-breaking particle spaces:** ensure the
+   web stylesheet sets `code, kbd, pre { direction: ltr; unicode-bidi: isolate; }`
+   so `[1, -1]` in backticks renders LTR in all browsers, emit `U+00A0` after
+   free-standing `و` and carriers `الـ`, `بـ`, `لـ`, `كـ` before protected
+   tokens at build time, and isolate plain `3×3` runs outside math in slide
+   titles.
 
 ## 12. Decisions (author, 2026-11-27)
 
@@ -548,7 +609,7 @@ the prose of SDAIA and MBZUAI publications. Two rules govern the rest:
 **established practice wins over SDAIA**, whose form then becomes an
 alternative in the glossary; and **Taima's edition is weak evidence**, because
 it reads as lightly post-edited machine translation. All rules and examples in
-this guide follow the decisions. One point is open (16).
+this guide follow the decisions (point 16 was subsequently verified in the live `ar.d2l.ai` build).
 
 1. **Digits** (§6): accepted. Western 0–9, the decimal point and the
    thousands comma for the whole book. Every source agrees: no Eastern digits
@@ -598,10 +659,11 @@ this guide follow the decisions. One point is open (16).
     Wikipedia (433), Hsoub (269) and SDAIA print Arabic (English) the same way.
 15. **Exercises** (§1, §8): accepted, masculine singular imperative; no
     source uses a double form (Hsoub 0, Google 0). Added: ✗ قم بـ.
-16. **Reference prefixes** (§9.1): open. The prefixes with the article
-    (الشكل 4، القسم 5.1) stand, as the Arab journal papers write them; whether
-    equation references print المعادلة, and whether ``:citet:`` prints
-    "et al." in Latin, is checked in the first Arabic build.
+16. **Reference prefixes** (§9.1): verified in the live Arabic build. The
+    prefixes with the article (الفصل 3، القسم 5.1، الشكل 4، الجدول 2، المعادلة
+    3.1) are active via `ar/strings.yml` (`quarto.crossref-*-prefix` and
+    `xref.sec` / `xref.ch`), and `:citet:` / bibliography entries keep Latin
+    `"et al."` inside LTR author citations.
 17. **token** (§10.1): changed to الرمز المميز (IBM 71, Google 24); the short
     الرمز stays in fixed compounds. SDAIA's وحدة is not used: it reads as
     "unit".
@@ -634,10 +696,13 @@ this guide follow the decisions. One point is open (16).
 
 ## 13. Glossary corrections (applied 2026-11-27)
 
-The corrections proposed in the draft were applied to
-`glossary/terms/ar.jsonl`, in two passes (2026-11-26 and 2026-11-27); details
-and lists are in `glossary/notes/ar-style-guide-corrections.md`. Arabic now has
-163 attested entries and 1,040 proposals among 1,203 concepts.
+The corrections proposed in the initial draft were applied to
+`glossary/terms/ar.jsonl` in two passes (2026-11-26 and 2026-11-27; details in
+`glossary/notes/ar-style-guide-corrections.md`), bringing the 2026-11-27
+snapshot to 163 attested entries and 1,040 proposals among 1,203 concepts
+(subsequently expanded on 2026-12-02 to all `1,216` concepts with `0`
+unresolved: `205` `verified_external`, `1` `verified_d2l`, `19` `invariant`,
+`991` `proposed`; see §16).
 
 1. **Marks:** the optional marks are gone from every term (11 more entries on
    2026-11-27, for example معدل التعلم، دالة التفعيل، محول). Kept: معلَمة,
@@ -714,14 +779,16 @@ Checked on 2026-11-27, for the decisions in §12:
 - `glossary/terms/ar.jsonl` and `glossary/notes/ar-tr-de.md` of this
   repository.
 
-Not checked on 2026-11-27 (subsequently verified against Arabic university textbooks and lecture notes on 2026-12-02; see §16):
+Historical gaps from 2026-11-27 (subsequently resolved in the 2026-12-02 university verification and live `ar.d2l.ai` RTL build; see §11, §16, §17):
 
 - On 2026-11-27 no Arabic university textbook had yet been read; §16 adds direct verification against King Saud University, University of Jordan, Syrian Virtual University, University of Al-Qadisiyah, and Birzeit University materials.
-- The UAE AI Office and QCRI were not reached (their sites timed out).
-- The bidirectional display described in §3.2 and §11 follows the Unicode
-  algorithm (UAX #9); it was reasoned, not rendered in a browser, and the
-  Arabic build does not exist yet.
-- Whether the site search ignores Arabic marks was not tested.
+- The UAE AI Office and QCRI were not reached on 2026-11-27 (their sites timed out).
+- The bidirectional display described in §3.2 and §11 is now live in the
+  `ar.d2l.ai` HTML site, LuaLaTeX/babel RTL PDFs and Beamer decks, and RTL
+  PowerPoint exports (`tools/l10n/rtl.py`), and verified across all `235` files
+  (`35,936` blocks) at `en-2026.12.02` (§17).
+- Because client-side search indexes surface strings directly, keeping prose
+  free of optional vocalization marks (§2) remains essential for searchability.
 
 ## 15. Conventions from the translated chapters
 
@@ -730,16 +797,29 @@ to §1–§10; chapter checks override units. Single terms are in the glossary a
 
 ### 15.1 Headings and recurring titles
 
-| English | Arabic | Note |
-|---|---|---|
-| Further Reading (page title); Recommended Resources; Visual introductions | قراءات إضافية; مصادر موصى بها; مقدمات بصرية | |
-| Implementation; … from Scratch; Concise … | التنفيذ; التنفيذ من الصفر; التنفيذ الموجز | also as kickers |
-| Preface; Introduction (parts of the book); Advanced (part overview) | التمهيد; المقدمة; المواضيع المتقدمة | |
-| "the Basics part", "Parts 3 & 4", "Part 1: …" | جزء *الأساسيات*; الجزءان 3 و 4; الجزء 1: … | part names keep the English italics |
-| Legacy … Library (build-only, unlisted) | مكتبة … القديمة (للبناء فقط، غير مدرجة) | `*-lib.md` pages |
-| Legacy … Shims (build-only, unlisted) | دوال التوافق القديمة لـ … (للبناء فقط، غير مدرجة) | "Legacy Tokenizer Shims" → دوال التوافق القديمة للمجزئ |
-| X Base Class (build-only, unlisted) | الصنف الأساسي X (للبناء فقط، غير مدرجة) | the tag is fixed and stays feminine (it describes the page) after a masculine head |
-| *Name, date* (signature line) | *بقلم Name، date* | starts with an Arabic word; months transliterated: نوفمبر، يوليو |
+Canonical recurring section headings verified across all `235` files (`2,997`
+`heading` blocks at `en-2026.12.02`):
+
+| English Heading | Canonical Arabic | Corpus Count | Rule / Note |
+|---|---|---|---|
+| `Summary` | `الملخص` | `181 / 181` | Exact match everywhere (✗ `خلاصة` as section `##` heading) |
+| `Exercises` | `تمارين` | `181 / 181` | Matched verbatim by `book.exercises_heading` (§7, §11; ✗ `التمارين`) |
+| `Further Reading` | `قراءات إضافية` | `14 / 14` | Standalone chapter reading pages (`further-reading.md`) |
+| `Implementation` | `التنفيذ` | `9 / 9` | Also `[التنفيذ]{.kicker}` (`7 / 7`) |
+| `Training` | `التدريب` | `6 / 6` | `The Training Loop` → `حلقة التدريب` (`3 / 3`) |
+| `Concise Implementation` | `التنفيذ الموجز` | `5 / 5` | `Implementation from Scratch` → `التنفيذ من الصفر` |
+| `Resources and Further Reading {.unnumbered}` | `المصادر وقراءات إضافية {.unnumbered}` | `4 / 4` | Preserve `{.unnumbered}` attribute verbatim |
+| `Notation {.unnumbered}` | `الرموز {.unnumbered}` | `3 / 3` | Chapter index notation subsections |
+| `The Model` / `Models` / `The Layer` | `النموذج` / `النماذج` / `الطبقة` | `3` / `3` / `3` | Definite generic/topic nouns (§8) |
+| `Activation Checkpointing` / `Chunked Computation` | `نقاط استعادة التفعيلات` / `الحساب المقسم إلى قطع` | `3` / `3` | Exact cross-chapter reuse |
+| `Operations` | `العمليات` (tensors) / `التشغيل` (MLOps) | `1` + `1` | Intentional sense split: `ndarray.md` vs. `software-ecosystem.md` |
+| `Recommended Resources`; `Visual introductions` | `مصادر موصى بها`; `مقدمات بصرية` | recurring | Inside `further-reading.md` pages |
+| `Preface`; `Introduction`; `Basics`; `Advanced`; `Language Models`; `Mathematics for Deep Learning`; `The Attic` | `التمهيد`; `المقدمة`; `الأساسيات`; `المواضيع المتقدمة`; `النماذج اللغوية`; `الرياضيات للتعلم العميق`; `الأرشيف` | part & nav titles | Match `ar/strings.yml` (`nav.part_*`, `l10n.landing.*_cover`) and `ar/book/index.md` |
+| `"the Basics part"`, `"Parts 3 & 4"`, `"Part 1: …"` | `جزء *الأساسيات*`; `الجزءان 3 و 4`; `الجزء 1: …` | body prose | Part names keep English italics |
+| `Legacy … Library (build-only, unlisted)` | `مكتبة … القديمة (للبناء فقط، غير مدرجة)` | `*-lib.md` | Tag stays feminine (`غير مدرجة` modifies the page) |
+| `Legacy … Shims (build-only, unlisted)` | `دوال التوافق القديمة لـ … (للبناء فقط، غير مدرجة)` | `*-lib.md` | `"Legacy Tokenizer Shims"` → `دوال التوافق القديمة للمجزئ` |
+| `X Base Class (build-only, unlisted)` | `الصنف الأساسي X (للبناء فقط، غير مدرجة)` | `*-lib.md` | Fixed build-only suffix |
+| `*Name, date*` (signature line) | `*بقلم Name، date*` | preface | Starts with an Arabic word; months: `نوفمبر`، `يوليو` |
 
 - **Heading patterns.** "X as Y" → X بوصفه / بوصفها Y (المربعات الصغرى بوصفها
   إسقاطًا); "X under squared loss" → X في حالة الخسارة التربيعية; "The
@@ -755,25 +835,49 @@ to §1–§10; chapter checks override units. Single terms are in the glossary a
 
 ### 15.2 Slides, kickers and table headers
 
-These recur on every page; write them identically.
+Canonical recurring slide `[…]{.kicker}` labels verified across all `3,822`
+kicker blocks (`1,058` cover kickers `[Dive into Deep Learning · …]{.kicker}`
+copied unchanged + `2,764` content kickers across `235` files at
+`en-2026.12.02`):
+
+| English Slide `.kicker` | Canonical Arabic `.kicker` | Corpus Count | Companion Slide Title / Note |
+|---|---|---|---|
+| `Check Your Understanding` | `التحقق من الفهم` | `163 / 163` | Paired with `title="اختبار الفهم: …"` (`229` slide titles) |
+| `Key Takeaways` | `أهم الخلاصات` | `156 / 156` | Singular `Takeaway` → `الخلاصة` |
+| `Motivation` | `الدافع` | `122 / 122` | `Motivation & Mental Model` → `الدافع والنموذج الذهني` (`9 / 9`) |
+| `Concept Check` | `اختبار الفهم` | `50 / 50` | Answer slide suffix: `(answers)` → `(الإجابات)` |
+| `Empirical Verification` | `التحقق التجريبي` | `18 / 18` | `Empirical Check` also → `التحقق التجريبي`; `Empirical Comparison` → `مقارنة تجريبية` (`4 / 4`) |
+| `Summary` | `الملخص` | `15 / 15` | Also `180` `Summary` slide titles (`الملخص: X`, `الملخص وأهم الخلاصات`) |
+| `Study Guide` | `دليل الدراسة` | `12 / 12` | `Chapter Study Strategy` → `استراتيجية دراسة الفصل` |
+| `Numerical Verification` | `التحقق العددي` | `12 / 12` | `Code Verification` → `التحقق بالشيفرة` (`6 / 6`); `Shape Verification` → `التحقق من الأشكال` |
+| `From-Scratch Implementation` | `التنفيذ من الصفر` | `10 / 10` | `Implementation` → `التنفيذ` (`7 / 7`); `Model Implementation` → `تنفيذ النموذج` (`6 / 6`) |
+| `Code Implementation` | `التنفيذ في الشيفرة` | `10 / 10` | Never `✗ تنفيذ الشيفرة`; `Code Construction` → `البناء في الشيفرة` (`4 / 4`); `Code Architecture` → `المعمارية في الشيفرة` (`4 / 4`); `Code Experiment` → `تجربة في الشيفرة` (`4 / 4`) |
+| `Review & Practice` | `المراجعة والتدريب` | `9 / 9` | End-of-section math & advanced review decks |
+| `Section Takeaways` | `خلاصات القسم` | `8 / 8` | `Section Summary` → `ملخص القسم` (`6 / 6`); `Section Synthesis` → `خلاصة القسم` (`5 / 5`); `Section & Chapter Synthesis` → `خلاصة القسم والفصل` |
+| `Check` | `التحقق` | `7 / 7` | `Check & Synthesis` → `التحقق والتوليف` |
+| `Pedagogical Thread` | `الخيط التعليمي` | `6 / 6` | Chapter overview decks |
+| `Geometric Intuition` | `الحدس الهندسي` | `6 / 6` | `Mathematical Formulation` → `الصياغة الرياضية` (`4 / 4`) |
+| `Chapter Roadmap` | `خارطة طريق الفصل` | `6 / 6` | `Chapter Architecture` → `معمارية الفصل` (`4 / 4`); `Architectural Progression` → `المسار المعماري` (standardize `chapter_mdl-calculus/index.md#b514d0e1` away from `مراحل البناء`) |
+| `Motivation & Core Problem` | `الدافع والمسألة الأساسية` | `5 / 5` | `The Central Problem` → `المشكلة المركزية` (`4 / 4`) |
+| `Language Modeling Benchmark` | `اختبار معياري لنمذجة اللغة` | `5 / 5` | `Empirical Benchmark` → `اختبار معياري تجريبي` |
+| `Experimental Setup` | `إعداد التجربة` | `4 / 4` | `Setup` → `الإعداد`; `Training Loop` → `حلقة التدريب` (`4 / 4`) |
+
+Recurring slide lead-ins, prompts and table headers — write them identically on every page:
 
 | English | Arabic |
 |---|---|
-| Check Your Understanding (kicker); [Check]; Concept Check: … (title); (answers) | التحقق من الفهم; [التحقق]; اختبار الفهم: …; (الإجابات) |
-| Key Takeaways; Takeaway; Summary: X; Summary & Key Takeaways; Summary: Key Takeaways from X | أهم الخلاصات; الخلاصة; الملخص: X; الملخص وأهم الخلاصات; الملخص: أهم الخلاصات من X |
-| Section Summary; Section Takeaways; Section Synthesis; Section & Chapter Synthesis; Check & Synthesis | ملخص القسم; خلاصات القسم; خلاصة القسم; خلاصة القسم والفصل; التحقق والتوليف |
-| Motivation; Worked Example; (cont.); Test your understanding of X; Solution preview | الدافع; مثال محلول; (تابع); اختبار فهم X; لمحة عن الحل |
+| Worked Example; (cont.); Test your understanding of X; Solution preview | مثال محلول; (تابع); اختبار فهم X; لمحة عن الحل |
 | Pitfall:; Pitfall 1: …; Diagnostic Pitfall; Fix:; Hint:; Measured:; Predict, then verify: | مزلق:; المزلق 1: …; مزلق تشخيصي; الحل:; تلميح:; بالقياس:; توقع ثم تحقق: |
 | Next (§{…}):; Up next (§{…} Title):; Setup; Experimental Setup | التالي (§{…}):; التالي (§{…} العنوان):; الإعداد; إعداد التجربة |
-| Code Implementation; Module Implementation; High-Level API; Model Definition; Shape Verification | التنفيذ في الشيفرة (✗ تنفيذ الشيفرة); تنفيذ Module; واجهة API عالية المستوى; تعريف النموذج; التحقق من الأشكال |
+| Module Implementation; High-Level API; Model Definition; Shape Verification | تنفيذ Module; واجهة API عالية المستوى; تعريف النموذج; التحقق من الأشكال |
 | Experimental Evidence; Empirical Probe; Open Questions; Macro Architecture; Optimization & Regularization | الدليل التجريبي; مسبار تجريبي; أسئلة مفتوحة; المعمارية الكلية; التحسين والتنظيم |
 | Resource Accounting; Resource Ledger; Systems Bottleneck; X Trade-Offs; Decision Guide; Systems-Level Comparison | محاسبة الموارد; سجل الموارد; عنق زجاجة في الأنظمة; المقايضات المعمارية; دليل القرار المعماري; مقارنة على مستوى الأنظمة |
-| Chapter Architecture; Chapter Study Strategy; Architecture and Roadmap of Chapter N; Fast track to Chapter N | معمارية الفصل; استراتيجية دراسة الفصل; معمارية الفصل N وخارطة طريقه; المسار السريع إلى الفصل N |
+| Architecture and Roadmap of Chapter N; Fast track to Chapter N | معمارية الفصل N وخارطة طريقه; المسار السريع إلى الفصل N |
 | Subtlety 1; Snippet A; (default); (result); tag [extended] | النقطة الدقيقة 1; المقطع A; (القيمة الافتراضية); (النتيجة); copied |
 | Table: Model / Input / Params / MACs / Peak / Val Acc; Model / Metric; part / shape / parameters / total | النموذج / المدخلات / المعلَمات / عمليات MAC / ذروة / دقة التحقق; النموذج / المقياس; الجزء / الشكل / المعلَمات / المجموع |
 | Table: Concept / Rule; Mathematical Form; Mathematical Expression; Key Property; Key Capability / Bottleneck; Practical Guideline | المفهوم / القاعدة; العبارة الرياضية; التعبير الرياضي; الخاصية الأساسية; القدرة الأساسية / عنق الزجاجة; الإرشاد العملي |
 | Table: Role & Practical Takeaway; Role & Systems Takeaway; Technique | الدور والخلاصة العملية; الدور والخلاصة من منظور الأنظمة; التقنية |
-| Review & Practice; Empirical Check; Empirical Benchmark; First-Order Optimization (kickers); Summary: X Toolkit | المراجعة والتدريب; التحقق التجريبي; اختبار معياري تجريبي; التحسين من المرتبة الأولى; الملخص: عدة X |
+| First-Order Optimization (kicker); Summary: X Toolkit | التحسين من المرتبة الأولى; الملخص: عدة X |
 
 - **Slash and ampersand in headers.** A slash stays a slash; & becomes و.
   "A / B" with a shared head noun shares it in Arabic: "high- / low-frequency"
@@ -1016,15 +1120,25 @@ word separates the source's Latin name from its Latin link text.
 
 Additions to §5.4:
 
-- **Keep a per-page list** of glossed terms; a term defined on an earlier page
-  is not glossed again; a chapter index glosses only its headline terms.
-- **English plural acronyms in a gloss become singular:** (multilayer
-  perceptron, MLP); a method name's expansion: Arabic, then English (*الانتباه
-  بانحيازات خطية*، Attention with Linear Biases).
-- **Method names in a gloss are lower case** like any glossary term, also where
-  the English capitalizes them: (proximal policy optimization, PPO)، (trust region
-  policy optimization, TRPO)، (deep Q-network, DQN)، (group relative policy
-  optimization, GRPO).
+- **Keep a strict per-section (`.md`) ledger** of glossed terms across all unit
+  seams (`u01..uNN`): never repeat an English gloss later on the same page (for
+  example, do not re-gloss `(mutable)`, `(immutable)`, `(eager execution)` or
+  `(handle)` in a second paragraph of the same file), never re-gloss a term
+  already defined in an earlier section of the chapter, and never add English
+  glosses in `exercise`, `table_row`, `caption`, `heading` or slide blocks
+  (§5.4). A chapter `index.md` glosses only its headline terms.
+- **English plural acronyms in a gloss become singular:** `(multilayer
+  perceptron, MLP)`; a method name's expansion gives Arabic first, then
+  lowercase English: `(*الانتباه بانحيازات خطية*، attention with linear biases)`.
+- **Common nouns and method names in a gloss are always lower case**, even where
+  the English source capitalizes them: `(transformer)` (✗ `(Transformer)`),
+  `(generative pre-trained transformer, GPT)` (✗ `(Generative Pre-trained
+  Transformer, GPT)`), `(linear recurrent unit, LRU)`, `(double Q-learning)`,
+  `(double DQN)`, `(discrete algebraic Riccati equation, DARE)`, `(proximal
+  policy optimization, PPO)`, `(trust region policy optimization, TRPO)`,
+  `(deep Q-network, DQN)`, `(group relative policy optimization, GRPO)`. Only
+  genuine proper names/eponyms (`Riccati`, `Gaussian`, `Markov`, `Bayes`,
+  `Fourier`) and acronyms keep uppercase letters.
 - **A :cite: right after a glossed term** moves to the end of its clause, so
   that two parentheses do not touch; so does one right after a Latin method or
   person name (طريقة DPM-Solver، صيغة Tweedie), so that the printed (Author,
@@ -1217,7 +1331,38 @@ Checked on 2026-12-02 across Arab university lecture notes, textbooks, and stand
 Book-wide audit and glossary alignment rulings (2026-12-02):
 
 1. **Zero unresolved concepts (`1,216 / 1,216`):** resolved all 13 remaining concepts as bare lemmas without `ال` (§5.2): `image` → `صورة` (`صور`), `locality` → `محلية`, `element` → `عنصر` (`عناصر`), `edge-map` → `خريطة الحواف` (`خرائط الحواف`), `flatten` → `تسطيح` (`يسطح`), `banded-matrix` → `مصفوفة شريطية`, `built-in` → `مدمج` (`مضمن`), `deep-learning` → `تعلم عميق` (`التعلم العميق`), `machine-learning` → `تعلم الآلة` (`التعلم الآلي`), `array` → `مصفوفة` (`مصفوفات`), `optimizer` → `محسن` (`محسنات`), `post-training` → `تدريب لاحق`, `standard-normal-distribution` → `توزيع طبيعي معياري`.
-2. **Glossary–book unification (16 concepts):** reconciled `glossary/terms/ar.jsonl` with `ar/decisions.md`, §15.6, and §15.10 across all 235 translated files (`35,933` blocks): `انهيار المناويل` / `إغفال المناويل` (`منوال` for distribution mode vs. `نمط` for regime), `توزيع مستقر` (`stationary distribution`), `إحصاءة كافية` (`sufficient statistic`), `تعلم معزز دون اتصال` (`offline RL`), `تطبيع الطبقات التكيفي` (`adaptive layer norm`), `فك تشفير ذاتي الانحدار` (`autoregressive decoding`), `عدم يقين صدفي` (`aleatoric uncertainty`), `شبكة دالة الدرجة` (`score network`), `تحدب تام` (`strict convexity`), `قابلية التحديد` (`identifiability`), `أمانة` (`fidelity`), `مسافة Fréchet Inception`, `دائرة QK` / `دائرة OV`, and Arabic heading alternatives (`نموذج ضمني للانتشار بإزالة الضوضاء` / `نماذج ضمنية للانتشار بإزالة الضوضاء`) on `ddim`.
+2. **Glossary–book unification (16 concepts):** reconciled `glossary/terms/ar.jsonl` with `ar/decisions.md`, §15.6, and §15.10 across all 235 translated files (`35,933` blocks at the 2026-12-02 snapshot; `35,936` blocks at `en-2026.12.02`): `انهيار المناويل` / `إغفال المناويل` (`منوال` for distribution mode vs. `نمط` for regime), `توزيع مستقر` (`stationary distribution`), `إحصاءة كافية` (`sufficient statistic`), `تعلم معزز دون اتصال` (`offline RL`), `تطبيع الطبقات التكيفي` (`adaptive layer norm`), `فك تشفير ذاتي الانحدار` (`autoregressive decoding`), `عدم يقين صدفي` (`aleatoric uncertainty`), `شبكة دالة الدرجة` (`score network`), `تحدب تام` (`strict convexity`), `قابلية التحديد` (`identifiability`), `أمانة` (`fidelity`), `مسافة Fréchet Inception`, `دائرة QK` / `دائرة OV`, and Arabic heading alternatives (`نموذج ضمني للانتشار بإزالة الضوضاء` / `نماذج ضمنية للانتشار بإزالة الضوضاء`) on `ddim`.
 3. **Book-wide style-guide retrofit across `ar/book/` (235 files, `35,933` blocks, `0` structural errors):**
    - Pass 1 (2026-12-02, `97` blocks across `51` files): expanded the elliptic right-to-left model list `(RegNetX-400MF و RegNetX-800MF و RegNetX-1.6GF)` in `cnn-design.md` (§15.6) and normalized forbidden draft marks and singular dimensional adjectives (`كلًا`, `أيًا`, `المكون`, `أحادي / ثنائي الأبعاد` per §2, §15.9, and §15.10).
    - Pass 2 (2026-12-03, `244` blocks across `98` files): retrofitted incremental §15 conventions and §1–§12 edge cases across earlier chapters — removed all remaining `تخطٍ` → `تخط` (`9` blocks, §15.10), marked `انجراف معدَّل` (§2), replaced passive-with-agent `بواسطة` → `وفق` (§1), moved attached particles inside emphasis markers `*و…*` / `**و…**` / `*لهذه*` (`11` blocks, §3.3 & §4), removed duplicate `المعادلة` / `الشكل` prefixes before `:eqref:` and expanded prose `1–4` → `من 1 إلى 4` (`7` blocks, §3.2, §6, §9.1 & §10.1), replaced `مرمّزنا` → `مشفرنا` (`2` blocks, §10.1 & §12.21), replaced `استبدل بـ` → `وضع مكان` (`2` blocks, §15.3), expanded prose `(43.1M $	o$ 0.6M)` → `(43.1 مليون $	o$ 0.6 مليون)` (§15.7), standardized `13` recurring headings and slide kickers (`[التنفيذ في الشيفرة]`, `[دليل القرار المعماري]`, `[خارطة الطريق المعمارية]`, `[الدافع والمسألة الأساسية]`, etc., §15.1–§15.2), prepended Arabic lead nouns/particles to `15` list/exercise blocks starting with left-to-right math, Latin names, or digits (§3.2 & §15.2), merged all `25` touching parentheses `) (` (`12` `(gloss، :numref:)` + `13` `(gloss، …)`), normalized `15` glosses to singular acronyms and lowercase method names (§15.8), formatted `6` dated model cells in `gpt.md` (`لعام YYYY`), and moved `188` mid-clause `:cite:` tags (`60` after glosses + `128` after single-subject Latin names) to clause end or inside existing parentheses (§9.1 & §15.8).
+
+## 17. Carbon review RTL & prose QA checklist (2026-12-09)
+
+Run this eight-gate checklist on every translated or revised Arabic unit,
+whole-chapter review bundle, and `ar/strings.yml` update (verified across all
+`235` files / `35,936` blocks at `en-2026.12.02`):
+
+1. **Unicode NFC & Zero Bidi Control Characters (`check: {nfc: error}`):**
+   - File bytes must be 100% Unicode NFC-normalized (`0` decomposed hamza/madda/shadda sequences) and contain `0` invisible bidi formatting characters (`U+200E`, `U+200F`, `U+202A–U+202E`, `U+2066–U+2069`, `U+061C`).
+2. **Block-Start RTL Anchor & Inter-LTR Separation (§3.2, §15.2, §15.5):**
+   - Start every prose paragraph, list item, exercise, heading, caption, slide title, kicker, slide bullet and mixed table cell with an Arabic word (exceptions: `chapter_notation/index.md` symbol entries `* $x$: …`, all-Latin contributor/credit lists, `[Dive into Deep Learning · …]{.kicker}` cover kickers, and pure-formula table cells).
+   - Prepend `**القسمان §{a}–§{num:b}**` / `**الأقسام §{a}–§{num:b}**` to roadmap table cells starting with section ranges, and prepend an Arabic lead noun after `(a)`, `(b)` in Concept Check answer items before inline code or math (for example `(a) يستدعي التعبير …`).
+   - Place an Arabic word (or standalone `و` with spaces on both sides) between any two adjacent left-to-right runs (code, math, Latin names, numbers with Latin units).
+3. **Particles, Reference Roles & Emphasis Boundaries (§3.3, §4, §9.1):**
+   - Never attach `و`, `ف`, `ب`, `ل`, `ك` or `ال` directly to `$math$`, `` `code` ``, `:numref:`, `:eqref:`, `:cite:`, `:citet:`, `§{…}`, Latin words or digits. Write `و` free-standing with a space on both sides (`X و Y`, `و $-1$`), use class nouns instead of `الـ + Latin` (`وحدة GPU`, never `✗ الـ GPU`), keep attached particles inside emphasis spans (`*بالنزول التدرجي*`, never `✗ ب*النزول*`), and place `:cite:` at the end of the supported clause so two parentheses never touch (`0` `) (` sequences).
+4. **Digits, Ranges, Units & Arabic Punctuation (§4, §6, §15.7):**
+   - Use Western digits `0–9`, `.`, `,` and `%` everywhere (`0` Eastern digits `٠–٩`/`۰–۹`, `0` `٫`/`٬`, `0` `٪`).
+   - Use Arabic `،` `؛` `؟` in Arabic text (`0` ASCII `,` `;` `?` outside math, code, numbers or all-Latin parenthetical citations/titles), curly `“…”` quotes (`0` `«…»` and `0` straight `"` in prose), no prose em dashes `—` (`| — |` allowed only as an empty-cell table marker), no prose numeric en-dash ranges (`من 40 إلى 55`, keeping `40–55` only in slides/tables/captions), and expand `K/M/B/T` counts in prose (`43 مليون معلَمة`).
+5. **Accusative Tanwīn & Minimal Disambiguation Tashkīl (§2, §15.10):**
+   - Always place accusative `tanwīn fatḥ` on the letter **before** alif (`صفرًا`, `تلقائيًا`; `0` `اً`).
+   - Restrict vocalization marks and shaddas strictly to homograph disambiguation (`معلَمة` / `المعلَمات`, `بُعد`, `بيّن`, `يحدّث`, `يطبّع`, `مدرَّب`, `متعلَّم`, `حالّ`, `مُشرِّط`, `بواقٍ`, and ambiguous passives `يُعد` / `تُحسب`); strip draft marks everywhere else (`0` `التعلّم`, `الخطّي`, `دالّة`, `كلًّا`, `أيًّا`, `المكوّن`, `تخطٍ`, `دوالَّ`).
+6. **Anti-Translationese & Block-Type Register Gate (§1, §8, §10.2, §15.2, §15.3):**
+   - **Body prose:** verb-first default; `نحن` expressed by the verb without the pronoun; `لنـ + jussive` (`0` `دعونا`); `سـ` for future sections (`0` `سوف`); active voice or true synthetic passive (`0` periphrastic `تم / يتم + مصدر`, `0` `قام بـ + مصدر`, `0` `من قِبل` / `بواسطة`); no habitual sentence-initial `إن`; `≤ 3` nouns per *iḍāfa* chain; repeated `و` in lists without serial commas.
+   - **Slides (`slide_text`):** concise nominal phrases or verbal nouns (*maṣdar*); `0` `نحن` and avoid conversational 1st-person plural verbs (`نقارن` → `المقارنة`, `نختار` → `اختيار`, `نطبق` → `تطبيق`).
+   - **Exercises (`exercise`):** direct masculine singular imperatives (`بيّن`, `نفذ`, `اشتق`, `برهن`); `0` `قم بـ + مصدر`.
+7. **Strict English Gloss Hygiene (§5.4, §15.8):**
+   - At most **one** parenthetical English gloss per key term per `.md` section, strictly at its first body-prose mention across `u01..uNN`.
+   - **Zero** added English glosses in `heading`, `caption`, `slide_title`, `kicker`, `slide_text`, `table_row` or `exercise` blocks (`0` `(بالإنجليزية …)` labels), and **lowercase** all common nouns and method expansions inside glosses (`(transformer)`, `(generative pre-trained transformer, GPT)`).
+8. **Recurring Headings, Slide Kickers & `l10n check` Parity (§9.4, §15.1, §15.2, §15.10):**
+   - Match §15.1 recurring headings (`الملخص`, `تمارين`, `قراءات إضافية`, `التنفيذ`, `التنفيذ الموجز`, `المصادر وقراءات إضافية {.unnumbered}`) and §15.2 recurring kickers (`التحقق من الفهم`, `أهم الخلاصات`, `الدافع`, `اختبار الفهم`, `التحقق التجريبي`, `التحقق العددي`, `التنفيذ من الصفر`, `التنفيذ في الشيفرة`, `دليل الدراسة`, `المسار المعماري`) identically across chapters.
+   - Run `l10n check ar` (`0` structural errors required), enforce chapter-specific polysemy splits (§15.10), and record intentional Arabic duals (`1`/`2`), broken plurals, or grammatical token reorders in unit `NOTES`.

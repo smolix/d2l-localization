@@ -228,18 +228,12 @@ notebooks.readme: |2
   σημειωματαρίων που χρησιμοποιούν σύνολα δεδομένων ή προεκπαιδευμένα μοντέλα
   κατεβάζει τα σχετικά αρχεία κατά την πρώτη χρήση και επομένως απαιτεί σύνδεση
   στο διαδίκτυο και επιπλέον χώρο στον δίσκο.
-notebooks.cpu_note_pytorch: |2+
+notebooks.cpu_note_pytorch: |2
   Τα κεφάλαια για τα γλωσσικά μοντέλα (`chapter_lm-*`) απαιτούν επιπλέον του PyTorch
   τη βιβλιοθήκη Transformers και τον πελάτη OpenAI: για αυτά χρησιμοποιήστε το
   `pylock.lm-cpu.toml` (ή το `pylock.lm-gpu.toml`) σε ξεχωριστό εικονικό περιβάλλον,
   π.χ. `uv venv --python 3.12 .venv-lm` και στη συνέχεια
   `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
-
-
-
-
-
-
 
 notebooks.cpu_note_mxnet: |2+
   Σε Apple Silicon, χρησιμοποιήστε το `pylock.cpu-macos.toml` αντί του `pylock.cpu.toml`.

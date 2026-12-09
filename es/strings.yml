@@ -1,5 +1,5 @@
 # UI strings and settings for Español (es): the D2L_LOCALE_FILE of `l10n build es`.
-# Generated from d2l-neu i18n/en.yml by `l10n strings es`.
+# Generated from d2l-neu i18n/en.yml by `l10n strings es`; edit the values. Keys marked "# TODO translate" still hold the English text.
 
 # UI string catalog of the book: every piece of text the build emits outside
 # the chapter sources (navbar, injected HTML/JS, slide index and templates,
@@ -184,6 +184,7 @@ slides_index.part_fallback: "Esta parte no tiene diapositivas para {fw}. Se abri
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "Edición para {fw}"
 pdf.blurb: "Un libro interactivo sobre aprendizaje profundo con código, matemáticas y discusiones."
+# The bibliography's title in the PDFs and the HTML book (references.qmd).
 pdf.references: "Referencias"
 pdf.chapter: "Capítulo"
 pdf.section: "Sección"
@@ -224,26 +225,17 @@ notebooks.readme: |2
   Puede consultar los resultados de los cuadernos sin conexión. Los cuadernos que usan conjuntos
   de datos o modelos preentrenados los descargan la primera vez que se ejecutan, por lo que se
   necesita una conexión a internet y espacio adicional en disco.
-notebooks.cpu_note_pytorch: |2+
+notebooks.cpu_note_pytorch: |2
   Los capítulos sobre modelos de lenguaje (`chapter_lm-*`) requieren Transformers y el cliente de OpenAI
   además de PyTorch. Para esos capítulos, use `pylock.lm-cpu.toml` (o `pylock.lm-gpu.toml`)
   en un entorno virtual independiente. Por ejemplo, ejecute `uv venv --python 3.12 .venv-lm` y luego
   `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`.
 
-
-
-
 notebooks.cpu_note_mxnet: |2+
   En equipos con Apple Silicon, use `pylock.cpu-macos.toml` en lugar de `pylock.cpu.toml`.
 
-
 # Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
 # the placeholder pages of chapters outside the translation scope and the "(English)" marker.
-l10n.english_marker: "(en inglés)"
-l10n.chapter_not_translated: "Este capítulo aún no se ha traducido. Está disponible en inglés:"
-l10n.part_not_translated: "Esta parte aún no se ha traducido. Sus capítulos están disponibles en inglés:"
-
-# Descripciones y controles de la página inicial.
 l10n.landing.cover: "Portada de la segunda edición de Dive into Deep Learning"
 l10n.landing.basics_cover: "Portada de Fundamentos (PDF)"
 l10n.landing.advanced_cover: "Portada de Temas avanzados (PDF)"
@@ -257,7 +249,6 @@ l10n.landing.colab: "Abrir en Colab"
 l10n.landing.copied: "Copiado"
 l10n.landing.confirmed: "Enlaces a páginas de cursos que utilizan el libro en {n} universidades de {countries} países:"
 l10n.landing.directory: "Las {n} universidades, por país"
-
 l10n.landing.country.DZ: "Argelia"
 l10n.landing.country.AR: "Argentina"
 l10n.landing.country.AU: "Australia"
@@ -328,7 +319,11 @@ l10n.landing.country.GB: "Reino Unido"
 l10n.landing.country.US: "Estados Unidos"
 l10n.landing.country.VN: "Vietnam"
 l10n.landing.country.ZW: "Zimbabue"
+l10n.english_marker: "(en inglés)"
+l10n.chapter_not_translated: "Este capítulo aún no se ha traducido. Está disponible en inglés:"
+l10n.part_not_translated: "Esta parte aún no se ha traducido. Sus capítulos están disponibles en inglés:"
 
+# Quarto language overrides (keys of Quarto share/language/_language.yml)
 quarto.callout-tip-title: "Consejo"
 
 # Section and chapter references (d2l-localization tools/l10n/xref.py): Quarto

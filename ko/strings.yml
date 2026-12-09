@@ -184,6 +184,7 @@ slides_index.part_fallback: "이 부에는 아직 {fw} 슬라이드가 없어 {f
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "{fw} 판"
 pdf.blurb: "실행 가능한 코드, 수학적 유도와 커뮤니티 토론이 어우러진 대화형 딥러닝 교과서."
+# The bibliography's title in the PDFs and the HTML book (references.qmd).
 pdf.references: "참고문헌"
 pdf.chapter: "장"
 pdf.section: "§"
@@ -222,17 +223,11 @@ notebooks.readme: |2
 
   모든 노트북은 저장된 출력 결과를 오프라인에서 바로 읽을 수 있습니다. 데이터셋이나 사전 학습 가중치를
   사용하는 노트북을 처음 다시 실행할 때는 필요한 파일을 내려받으며 추가 디스크 공간을 사용합니다.
-notebooks.cpu_note_pytorch: |2+
+notebooks.cpu_note_pytorch: |2
   “언어 모델” 부(`chapter_lm-*`)는 PyTorch 외에도 Transformers와 OpenAI 클라이언트를 추가로 사용합니다.
   별도의 가상 환경(예: `uv venv --python 3.12 .venv-lm` 실행 후
   `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`)을 만들어 `pylock.lm-cpu.toml`
   (또는 GPU 환경에서는 `pylock.lm-gpu.toml`)을 설치하십시오.
-
-
-
-
-
-
 
 notebooks.cpu_note_mxnet: |2+
   Apple Silicon 기반 Mac에서는 `pylock.cpu.toml` 대신 `pylock.cpu-macos.toml`을 사용하십시오.

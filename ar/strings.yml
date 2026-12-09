@@ -1,5 +1,5 @@
 # UI strings and settings for العربية (ar): the D2L_LOCALE_FILE of `l10n build ar`.
-# Generated from d2l-neu i18n/en.yml by `l10n strings ar`; all keys translated and verified against ar/style.md.
+# Generated from d2l-neu i18n/en.yml by `l10n strings ar`; edit the values. Keys marked "# TODO translate" still hold the English text.
 
 # UI string catalog of the book: every piece of text the build emits outside
 # the chapter sources (navbar, injected HTML/JS, slide index and templates,
@@ -145,15 +145,15 @@ slides.cover: "{book}  ·  {sec}"
 slides.footer: "{sec} {title}  ·  {host}"
 slides.beamer_readme: |2
   {title} ({sec})، من كتاب {book}، على الموقع https://{host}
-  الشيفرة المصدرية لعرض الشرائح بصيغة Beamer، وتُبنى بمحرك XeLaTeX (مع توزيعة TeX Live 2022 أو أحدث):
+  الشيفرة المصدرية لعرض الشرائح بصيغة Beamer، وتُبنى بمحرك LuaLaTeX مع حزمة babel للنص العربي من اليمين إلى اليسار (مع توزيعة TeX Live 2022 أو أحدث):
 
-      xelatex {stem}.tex
+      lualatex {stem}.tex
 
   الملفات: الملف {stem}.tex (عرض الشرائح) والملف d2l-beamer.tex (سمة D2L)
   والملف sizes.tex (أحجام الخطوط لكل إطار، مضبوطة بحيث لا يفيض أي إطار)
   والمجلد figures/ والملف d2l-logo.png.
-  الخطوط: خطا Source Sans 3 و Inconsolata إن كانا مثبتين (وهما مجانيان من Google Fonts)،
-  وإلا فخطا Source Sans Pro و Inconsolata (zi4) من TeX Live، وإلا فالخطوط الافتراضية.
+  الخطوط: خط Noto Sans Arabic للنص العربي، مع خطي Source Sans 3 و Inconsolata إن كانا مثبتين (وهي مجانية من Google Fonts)،
+  وإلا فالخطوط البديلة من TeX Live.
   لإعادة استخدام إطار في عرض Beamer خاص بك انسخه مع أسطر الديباجة التي تحوي
   الأمر \input{d2l-beamer}؛ أما الأمران \dtlstart و \dtlend فلا يضبطان إلا حجمه.
 
@@ -185,6 +185,7 @@ slides_index.part_fallback: "لا توجد في هذا الجزء عروض بن�
 # ── PDF books (tools/gen_pdf.py, fix_latex.py, build_part_pdfs.py) ───────────
 pdf.subtitle: "نسخة {fw}"
 pdf.blurb: "كتاب تفاعلي في التعلم العميق مع الشيفرة والرياضيات والنقاشات."
+# The bibliography's title in the PDFs and the HTML book (references.qmd).
 pdf.references: "المراجع"
 pdf.chapter: "الفصل"
 pdf.section: "القسم"
@@ -226,7 +227,7 @@ notebooks.readme: |2
   يمكن قراءة مخرجات الدفاتر دون اتصال. أما تنفيذ الدفاتر التي تستخدم مجموعات بيانات
   أو نماذج مدرَّبة مسبقًا فينزّل هذه الملفات عند أول استخدام، ولذلك يحتاج إلى اتصال
   بالإنترنت ومساحة إضافية على القرص.
-notebooks.cpu_note_pytorch: |2+
+notebooks.cpu_note_pytorch: |2
   تحتاج فصول النماذج اللغوية (`chapter_lm-*`) إلى مكتبة Transformers وعميل OpenAI
   فوق مكتبة PyTorch: استخدم لها الملف `pylock.lm-cpu.toml` (أو `pylock.lm-gpu.toml`)
   في بيئة افتراضية منفصلة، مثلًا بالأمر `uv venv --python 3.12 .venv-lm` ثم
@@ -237,6 +238,89 @@ notebooks.cpu_note_mxnet: |2+
 
 # Strings of the localization side (d2l-localization tools/l10n/scope.py), not in i18n/en.yml:
 # the placeholder pages of chapters outside the translation scope and the "(English)" marker.
+l10n.landing.cover: "غلاف كتاب Dive into Deep Learning، الطبعة الثانية"
+l10n.landing.basics_cover: "غلاف جزء الأساسيات، بصيغة PDF"
+l10n.landing.advanced_cover: "غلاف جزء المواضيع المتقدمة، بصيغة PDF"
+l10n.landing.language_models_cover: "غلاف جزء النماذج اللغوية، بصيغة PDF"
+l10n.landing.math_cover: "غلاف جزء الرياضيات للتعلم العميق، بصيغة PDF"
+l10n.landing.map: "خريطة العالم وعليها نقطة لكل جامعة درّست بالكتاب"
+l10n.landing.plot: "خسارة التدريب وخسارة التحقق ودقة التحقق لكل حقبة ({fw})"
+l10n.landing.caption: "خسارة التدريب وخسارة التحقق ودقة التحقق عبر عشر حقب ({fw})."
+l10n.landing.read: "اقرأ هذا القسم"
+l10n.landing.colab: "افتح في Colab"
+l10n.landing.copied: "نُسخ"
+l10n.landing.confirmed: "أبرز الجامعات التي تتيح صفحات مقررات مرتبطة تستخدم الكتاب ({n} من الجامعات في {countries} من البلدان):"
+l10n.landing.directory: "جميع الجامعات حسب البلد (المجموع: {n})"
+l10n.landing.country.DZ: "الجزائر"
+l10n.landing.country.AR: "الأرجنتين"
+l10n.landing.country.AU: "أستراليا"
+l10n.landing.country.AT: "النمسا"
+l10n.landing.country.BD: "بنغلاديش"
+l10n.landing.country.BE: "بلجيكا"
+l10n.landing.country.BR: "البرازيل"
+l10n.landing.country.CA: "كندا"
+l10n.landing.country.CL: "تشيلي"
+l10n.landing.country.CN: "الصين"
+l10n.landing.country.CO: "كولومبيا"
+l10n.landing.country.CY: "قبرص"
+l10n.landing.country.CZ: "جمهورية التشيك"
+l10n.landing.country.DK: "الدنمارك"
+l10n.landing.country.EC: "الإكوادور"
+l10n.landing.country.EG: "مصر"
+l10n.landing.country.FI: "فنلندا"
+l10n.landing.country.FR: "فرنسا"
+l10n.landing.country.DE: "ألمانيا"
+l10n.landing.country.GH: "غانا"
+l10n.landing.country.GR: "اليونان"
+l10n.landing.country.GT: "غواتيمالا"
+l10n.landing.country.HK: "هونغ كونغ"
+l10n.landing.country.HU: "المجر"
+l10n.landing.country.IS: "آيسلندا"
+l10n.landing.country.IN: "الهند"
+l10n.landing.country.ID: "إندونيسيا"
+l10n.landing.country.IR: "إيران"
+l10n.landing.country.IQ: "العراق"
+l10n.landing.country.IE: "أيرلندا"
+l10n.landing.country.IL: "إسرائيل"
+l10n.landing.country.IT: "إيطاليا"
+l10n.landing.country.JP: "اليابان"
+l10n.landing.country.KZ: "كازاخستان"
+l10n.landing.country.LU: "لوكسمبورغ"
+l10n.landing.country.MY: "ماليزيا"
+l10n.landing.country.MX: "المكسيك"
+l10n.landing.country.MA: "المغرب"
+l10n.landing.country.NL: "هولندا"
+l10n.landing.country.NG: "نيجيريا"
+l10n.landing.country.NO: "النرويج"
+l10n.landing.country.PK: "باكستان"
+l10n.landing.country.PE: "بيرو"
+l10n.landing.country.PH: "الفلبين"
+l10n.landing.country.PL: "بولندا"
+l10n.landing.country.PT: "البرتغال"
+l10n.landing.country.QA: "قطر"
+l10n.landing.country.RO: "رومانيا"
+l10n.landing.country.RU: "روسيا"
+l10n.landing.country.RW: "رواندا"
+l10n.landing.country.SA: "المملكة العربية السعودية"
+l10n.landing.country.SG: "سنغافورة"
+l10n.landing.country.SK: "سلوفاكيا"
+l10n.landing.country.SI: "سلوفينيا"
+l10n.landing.country.ZA: "جنوب أفريقيا"
+l10n.landing.country.KR: "كوريا الجنوبية"
+l10n.landing.country.SS: "جنوب السودان"
+l10n.landing.country.ES: "إسبانيا"
+l10n.landing.country.LK: "سريلانكا"
+l10n.landing.country.SE: "السويد"
+l10n.landing.country.CH: "سويسرا"
+l10n.landing.country.TW: "تايوان"
+l10n.landing.country.TH: "تايلاند"
+l10n.landing.country.TN: "تونس"
+l10n.landing.country.TR: "تركيا"
+l10n.landing.country.UA: "أوكرانيا"
+l10n.landing.country.GB: "المملكة المتحدة"
+l10n.landing.country.US: "الولايات المتحدة"
+l10n.landing.country.VN: "فيتنام"
+l10n.landing.country.ZW: "زيمبابوي"
 l10n.english_marker: "(بالإنجليزية)"
 l10n.chapter_not_translated: "لم يُترجم هذا الفصل بعد. وهو متاح بالإنجليزية:"
 l10n.part_not_translated: "لم يُترجم هذا الجزء بعد. وفصوله متاحة بالإنجليزية:"
@@ -253,8 +337,6 @@ quarto.crossref-lol-title: "قائمة القوائم البرمجية"
 quarto.crossref-eq-prefix: "المعادلة"
 quarto.crossref-apx-prefix: "الملحق"
 quarto.section-title-references: "المراجع"
-# Quarto 1.9.37 ships no _language-ar.yml: the website and PDF words it prints
-# (table of contents, search, copy button, callouts) are set here.
 quarto.toc-title-document: "المحتويات"
 quarto.toc-title-website: "في هذه الصفحة"
 quarto.section-title-footnotes: "الحواشي"

@@ -223,15 +223,11 @@ notebooks.readme: |2
 
   所有记事本均支持离线阅读已保存的输出。首次重新运行涉及数据集或预训练权重的记事本时，
   会自动联网下载所需资源并占用额外磁盘空间。
-notebooks.cpu_note_pytorch: |2+
+notebooks.cpu_note_pytorch: |2
   “语言模型”分篇（`chapter_lm-*`）除 PyTorch 外还依赖 Transformers 与 OpenAI 客户端。
   请使用独立虚拟环境（例如执行 `uv venv --python 3.12 .venv-lm` 后运行
   `VIRTUAL_ENV=.venv-lm uv pip sync pylock.lm-cpu.toml`），安装 `pylock.lm-cpu.toml`
   （或 GPU 下的 `pylock.lm-gpu.toml`）。
-
-
-
-
 
 notebooks.cpu_note_mxnet: |2+
   在搭载 Apple Silicon 芯片的 Mac 上，请改用 `pylock.cpu-macos.toml` 替代 `pylock.cpu.toml`。
