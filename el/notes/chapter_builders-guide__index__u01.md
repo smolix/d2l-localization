@@ -1,0 +1,3 @@
+- `6ddf6de1`: §5.5: Do not mix an added English gloss into a (:numref:...) cross-reference parenthetical; straight-through estimator is glossed at its definition in sec_custom_layer.
+- `075308b7`: §5.5 & §9: Match English '`safetensors` vs. `pickle` RCE' without spurious parenthetical acronym on slide, aligning with saving-loading.md#9571056e.
+- `15d021a2`: §9: slide_title must be a compact noun phrase in sentence case with zero 2nd-person verbs.

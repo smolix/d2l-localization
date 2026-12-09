@@ -1,0 +1,3 @@
+- `3d809c0c`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13)
+- `35f1fb9f`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13); L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4; L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `71252ca2`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)

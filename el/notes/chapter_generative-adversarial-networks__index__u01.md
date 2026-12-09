@@ -1,3 +1,17 @@
 # Notes on chapter_generative-adversarial-networks/index.md#u01 (gemini gemini-4-neon (default), 2026-12-04 20:50 UTC)
 
 - f1fa3993: Idiomatic Greek clause order reorders inline tokens.
+- `9cc971e5`: direct :citet: subject without article (§4)
+- `97299268`: at most one ano teleia per sentence (§3)
+- `61f230be`: replace '&' with 'και' (§3, §9)
+- `c68320d4`: avoid εκμαθημένο (§5.4)
+- `88710d83`: replace '&' with 'και' (§3, §9)
+- `f8aad7b5`: replace '&' with 'και' (§3, §9)
+- `5d265cc3`: replace '&' with 'και' (§3, §9)
+- `03c5e235`: replace '&' with 'και' (§3, §9)
+- `05adf916`: canonical kicker (§15.3)
+- `4e8f8ee1`: replace '&' with 'και' (§3, §9)
+- `9c0b1285`: replace '&' with 'και' (§3, §9)
+- `d36a1bfa`: telegraphic slide_text register without 2nd-person σας (§9)
+- `97370dc0`: at most one ano teleia per sentence (§3)
+- `203ebc5e`: replace '&' with 'και' (§3, §9)

@@ -1,0 +1,4 @@
+- `f1702164`: Eliminate 2nd-person Ελέγξτε την κατανόησή σας on Concept Check slide (style.md §5.5, §17.6)
+- `d7287dae`: Use Kallipos-attested glossary preferred term αθροιστική συνάρτηση κατανομής and remove unprompted English parenthetical gloss (CDF) on slide (style.md §1.2)
+- `6cc9f463`: Replace 2nd-person imperatives Αντιστρέψτε / υπολογίστε on Concept Check slide with impersonal question register
+- `bec54e73`: Replace 2nd-person χρησιμοποιήστε ... για να υπολογίσετε on Concept Check slide with impersonal question register

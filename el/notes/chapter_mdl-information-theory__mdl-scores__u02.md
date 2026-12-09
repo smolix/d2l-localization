@@ -1,0 +1,1 @@
+- `3aa239e1`: Use canonical glossary term τεμάχια εικόνων for image patches

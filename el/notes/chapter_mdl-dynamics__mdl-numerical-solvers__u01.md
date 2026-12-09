@@ -1,0 +1,2 @@
+- `44a9369d`: §8 Latin Roman numeral I instead of Greek iota U+0399
+- `0c621399`: §8 Latin Roman numeral II instead of Greek iota U+0399

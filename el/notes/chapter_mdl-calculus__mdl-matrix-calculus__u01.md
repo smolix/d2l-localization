@@ -1,0 +1,2 @@
+- `99eab6cd`: Restore mandatory masculine accusative final -ν in αυτόν τον τρόπο (style.md §2)
+- `e1f80a3e`: Integrate VJP appositively without parentheses on cover slide to clear _qa_lint_el GLOSS_IN_HEADING_OR_SLIDE and match slide #58d4cc85

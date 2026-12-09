@@ -1,0 +1,6 @@
+- `49cd66f0`: Replace participial calque βασισμένες στο score with με βάση το score (§10.2)
+- `cd2e061c`: Replace participial calque βασισμένο στο score with που βασίζεται στο score (§10.2)
+- `1573d98d`: Remove comma before declarative complementizer ότι after parenthetical gloss (§3)
+- `affe2025`: Avoid colloquial elision Γι' αυτό in academic prose (§1)
+- `7f904fd4`: Harmonize section title on opening slide to Συγκρίσεις με βάση το score (§10.2)
+- `82924265`: Preserve compact 1D notation where English uses 1D (§5.3)

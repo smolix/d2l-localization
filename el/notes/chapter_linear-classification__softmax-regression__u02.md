@@ -1,0 +1,2 @@
+- `57d1ba10`: §1/§10.3 drop copied English possessive 'μας' on inanimate noun
+- `b9f2713f`: §1/§9 omit unneeded indefinite article in slide title

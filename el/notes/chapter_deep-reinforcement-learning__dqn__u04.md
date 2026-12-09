@@ -1,0 +1,2 @@
+- `c4352e39`: L1/lint: remove forbidden English glosses in exercise title (§5.5)
+- `a9593da7`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13); L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4

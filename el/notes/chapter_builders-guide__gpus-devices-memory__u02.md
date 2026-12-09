@@ -1,0 +1,3 @@
+- `d52c9932`: §5.5 Rule 4: Drop plural English gloss '(profilers)' on self-explanatory 'εργαλεία ανάλυσης επιδόσεων'.
+- `d3e5e3e9`: §15.3 [NON_CANONICAL_HEADING]: Topic heading 'Activation Checkpointing' takes locked article-free form 'Checkpointing ενεργοποιήσεων'.
+- `fa5d83dc`: §9 & §15.3: Drop leading article on 'Checkpointing ενεργοποιήσεων' slide title to match canonical section heading.

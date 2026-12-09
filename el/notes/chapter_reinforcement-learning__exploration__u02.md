@@ -1,0 +1,1 @@
+- `355b5341`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4

@@ -2,3 +2,4 @@
 
 - 358b97f6, 4a2725c0: "returns" is the verb (algorithm/curve returns), not the RL term *return* («απόδοση»); translated as «επιστρέφει».
 - 40b1e987: "stochastic gradient estimate" means a stochastic estimate of the gradient («στοχαστική εκτίμηση της κλίσης»), rather than an estimate of a stochastic gradient.
+- `862dfc2d`: Enforce style.md §2 three-word orthography παρ' όλα αυτά

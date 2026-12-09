@@ -1,0 +1,6 @@
+- `9d929955`: avoid εκμαθημένο (§5.4)
+- `871cea05`: avoid εκμαθημένη (§5.4)
+- `a9dec851`: at most one spaced en dash per block (§3)
+- `273f7849`: replace '&' with 'και' (§3, §9)
+- `24f70f07`: at most one ano teleia per sentence (§3)
+- `cd71c20c`: at most one ano teleia per sentence (§3)

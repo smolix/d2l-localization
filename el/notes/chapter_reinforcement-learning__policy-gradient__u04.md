@@ -1,0 +1,1 @@
+- `04ec64f2`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4); L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4

@@ -1,0 +1,5 @@
+- `2a0a81d5`: §5.5 Rules 1 & 4: Place canonical singular English gloss '(residual connection)' at first substantive definition.
+- `60de603c`: §5.5 Rule 2 & §9 [FORBIDDEN_NONPROSE_GLOSS]: Remove added parenthetical in figure caption, matching English appositive commas.
+- `0f653f04`: §5.5 Rule 4: Drop inflected adverbial gloss '(eagerly)', harmonizing with sibling tab_notes #fecd9d53 and #dd8fde7b.
+- `c9e15c74`: §5.5 Rule 4: Separate canonical English gloss '(dry run)' from the Greek appositive explanation instead of mixing Greek and English in one parenthetical.
+- `dd3ba2d2`: §9 & §15.3: Align summary slide title with canonical article-free section H1.

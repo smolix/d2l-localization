@@ -1,0 +1,8 @@
+- `ff904380`: replace '&' with 'και' (§3, §9)
+- `7dd17f06`: replace '&' with 'και' (§3, §9)
+- `e712d695`: preserve source parentheticals without added gloss (§5.5)
+- `675e2b20`: keep 2D (§5.3)
+- `8cfbe205`: replace '&' with 'και' (§3, §9)
+- `61afbee2`: keep 2D (§5.3)
+- `a2ad194e`: replace '&' with 'και' (§3, §9)
+- `1d327088`: replace '&' with 'και' (§3, §9)

@@ -1,0 +1,1 @@
+- `e121dd15`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)

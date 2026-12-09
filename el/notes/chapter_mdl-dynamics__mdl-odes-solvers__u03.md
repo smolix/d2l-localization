@@ -1,0 +1,2 @@
+- `6c7425ef`: §8 verbatim exercise tag ([code]/[extended])
+- `af708a52`: §8 verbatim exercise tag ([code]/[extended])

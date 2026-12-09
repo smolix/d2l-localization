@@ -1,0 +1,6 @@
+- `78243f30`: avoid capitalized parenthetical flagged as gloss (§5.5)
+- `c68879b7`: formal academic register (§2)
+- `2b3153c0`: direct :citet: subject without article (§4)
+- `bff31552`: fix nominative feminine typo βέλτιστην -> βέλτιστη
+- `98ceeff4`: replace '&' with 'και' (§3, §9)
+- `4a488913`: replace '&' with 'και' (§3, §9)

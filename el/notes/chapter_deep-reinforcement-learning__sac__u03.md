@@ -1,0 +1,3 @@
+- `ab4f4804`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `a3f33be1`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4); L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `3f3d8ba7`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13)

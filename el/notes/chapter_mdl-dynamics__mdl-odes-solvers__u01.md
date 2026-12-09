@@ -1,0 +1,2 @@
+- `2e5e7f0d`: §15.3 telegraphic slide register (remove 1P plural Θεωρούμε)
+- `5529fb2b`: §5.4/§15.4 matrix commutation is αντιμετατίθενται

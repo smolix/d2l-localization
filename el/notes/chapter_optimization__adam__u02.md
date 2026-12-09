@@ -1,0 +1,4 @@
+- `45a7a112`: decisions.md: coordinate step length -> μήκος βήματος ανά συντεταγμένη
+- `dc804bc8`: style.md §5.5 & §2: no added English gloss in exercise; spelling μεικτή (like μείγμα)
+- `4ef5ca81`: style.md §9 & _qa_lint_el: canonical Concept Check lead-in Ελέγξτε την κατανόησή σας
+- `08a2fded`: decisions.md: adaptive coordinate methods -> προσαρμοστικές μέθοδοι ανά συντεταγμένη

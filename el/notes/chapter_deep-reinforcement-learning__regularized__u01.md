@@ -1,0 +1,3 @@
+- `c2b6e132`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `0eddf6f1`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)
+- `74c5a004`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)

@@ -7,3 +7,6 @@
 - 85a52851, 93fd9ace: «returning» / «return value» refers to function return values («επιστρέψει» / «επιστρεφόμενη τιμή» per `el/style.md` §10.1), not RL «απόδοση».
 - b227241b, eadf3c9b, 32df3dcf, f37062da, a372e4ec, e829c7c5, 5fa35b14, e829c7c5-2, bcceb214: «stack» refers to a software/layer stack («στοίβα» per `el/decisions.md`), not tensor «στοίβαξη».
 - eadf3c9b, 1972d24e, 32df3dcf, a372e4ec, e829c7c5, eb11f34b, 5fa35b14, e829c7c5-2, 6f6cf73d, bcceb214: «residual» in residual stack/MLP/block/branch is the neural-network adjective «υπολειμματικός» (matching «υπολειμματικό μπλοκ» / «υπολειμματικός κλάδος»), not statistical residual «κατάλοιπο».
+- `3ca14d76`: §15.2: Compiler system 'XLA' has fixed neuter gender ('το XLA' -> 'στο XLA').
+- `7bf655ce`: §9: Convert finite-verb clause in .kicker to a compact noun phrase.
+- `50a73e0a`: §9 & §15.3 [SLIDE_2P_LEAK]: Standardize Concept Check prompt opener to canonical 'Ελέγξτε ...' across Chapter 5.

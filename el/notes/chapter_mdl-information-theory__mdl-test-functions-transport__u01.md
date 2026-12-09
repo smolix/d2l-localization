@@ -1,0 +1,7 @@
+- `5c8f20c6`: Fix unaccented multi-syllable typo κεινται -> κείνται (§2) and harmonize implicit generator to άρρητος γεννήτορας (§10.1)
+- `47ad212c`: Harmonize MMD to canonical μέγιστη απόκλιση μέσων τιμών (glossary)
+- `f7bcd665`: Place enclitic possessive after noun in εσωτερικά γινόμενά τους to match glossary term εσωτερικό γινόμενο (§2.4)
+- `62baba5f`: Use canonical invariant Kernel Inception Distance (KID) and masculine γεννήτορας (decisions.md, §10.1)
+- `311653e3`: Harmonize MMD in slide kicker to μέγιστης απόκλισης μέσων τιμών (glossary)
+- `8f0d9442`: Harmonize generator to masculine γεννήτορας on slide (§10.1, decisions.md)
+- `1b677f5b`: Preserve compact 1D notation in slide title (§5.3)

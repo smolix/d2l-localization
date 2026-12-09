@@ -1,0 +1,5 @@
+- `b874e174`: Direct :citet: subject syntax without redundant 'οι συγγραφείς σε' (§4)
+- `dd615881`: Direct :citet: subject syntax without 'Η εργασία' wrapper (§4)
+- `aedd0e83`: Direct :citet: syntax without 'στις εργασίες' / 'οι συγγραφείς σε' wrappers (§4)
+- `90b82ad3`: Direct :citet: subject syntax without 'Οι συγγραφείς σε' / 'Η μονογραφία' wrappers (§4)
+- `8c0f0f75`: Direct :citet: subject syntax (§4)

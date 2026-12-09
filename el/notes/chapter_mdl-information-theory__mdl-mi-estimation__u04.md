@@ -1,0 +1,2 @@
+- `b126196d`: Harmonize distribution-free and tightness to ανεξάρτητο από την κατανομή and σφικτότητα (decisions.md)
+- `2fb71156`: Restore mandatory final -ν before voiced-stop digraph γκ (§2)

@@ -1,0 +1,4 @@
+- `34455f45`: §8 verbatim exercise tag ([code]/[extended])
+- `26e4fb3e`: §8 verbatim exercise tag ([code]/[extended])
+- `b151aa68`: §8 verbatim exercise tag ([code]/[extended])
+- `2302f9cb`: §8 verbatim exercise tag ([code]/[extended])

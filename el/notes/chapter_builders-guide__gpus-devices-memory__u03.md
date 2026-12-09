@@ -1,0 +1,2 @@
+- `7185e946`: §9 & §15.3 [SLIDE_2P_LEAK]: Standardize Concept Check prompt opener to canonical 'Ελέγξτε ...' across Chapter 5.
+- `99902994`: §9 & §15.3: Drop leading article on bold slide bullet lead-in to match canonical 'Checkpointing ενεργοποιήσεων'.

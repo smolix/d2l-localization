@@ -7,3 +7,4 @@
 - 41b1e754: glossary false match on "span" (verb meaning range across orders of magnitude, not linear-algebra span → γραμμική θήκη); translated as «εκτείνονται σε».
 - 8b809e20: glossary false match on "Querying" (verb meaning looking up via `finfo`, not attention query → ερώτημα); translated as «Ανάκτηση».
 - 553ffcb8: glossary false match on "span" (verb meaning range across orders of magnitude, not linear-algebra span → γραμμική θήκη); translated as «εκτείνονται σε».
+- `facb2fdc`: §5.5 Rule 4: Do not mix English labels ('dynamic range:', 'precision:') into Greek parenthetical definitions.

@@ -1,0 +1,3 @@
+- `f7e9a4c4`: Style §10.3: replace translationese relative 'ο οποίος' with natural 'που'.
+- `8351bfcd`: Style §2: masculine accusative demonstrative 'αυτόν' always retains final -ν.
+- `032a9029`: Style §2 & glossary: keep multi-word lemma 'τυπική απόκλιση' contiguous and add mandatory proparoxytone enclitic second accent ('απόκλισή του').

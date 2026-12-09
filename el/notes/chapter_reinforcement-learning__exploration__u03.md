@@ -1,0 +1,3 @@
+- `24add65a`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13); L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `cc862339`: L1/punctuation: avoid chaining two or more Greek semicolons '·' in a single sentence (§3, §13.12)
+- `5db5942b`: L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)

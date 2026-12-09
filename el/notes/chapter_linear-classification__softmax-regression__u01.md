@@ -1,0 +1,1 @@
+- `7633bef6`: §3 prefer comma over spaced en dash before trailing colon

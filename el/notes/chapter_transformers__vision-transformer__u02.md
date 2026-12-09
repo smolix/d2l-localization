@@ -1,0 +1,2 @@
+- `a0fe5dc4`: Style §5.5 Rule 1: place parenthetical acronym '(ViT)' outside bold markers, matching #53060e18.
+- `d14dd4ce`: Style §3: eliminate comma immediately before declarative 'ότι' by setting off the parenthetical clause cleanly.

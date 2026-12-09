@@ -1,0 +1,7 @@
+- `ef7763ae`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `ae2866c9`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `4ca316a1`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `e1a51a38`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `3e2199a9`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `11549c34`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13); L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `05b55ee2`: L2/terminology: harmonize count-based 'bonus' referencing sec_exploration to 'πριμ' (decisions.md)

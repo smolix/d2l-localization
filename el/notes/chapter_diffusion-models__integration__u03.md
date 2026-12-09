@@ -1,0 +1,5 @@
+- `65baf2b6`: direct :citet: subject (§4)
+- `93922094`: replace '&' with 'και' (§3, §9)
+- `e0f5b193`: replace '&' with 'και' (§3, §9)
+- `c2d81b72`: replace '&' with 'και' (§3, §9)
+- `99f18c36`: telegraphic slide_text register without 2nd-person σας (§9)

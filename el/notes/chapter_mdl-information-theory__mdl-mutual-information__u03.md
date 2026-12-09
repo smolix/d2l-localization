@@ -1,0 +1,5 @@
+- `56bb54e2`: Replace paired spaced en dashes with parentheses (§3)
+- `fd72b7d0`: Use canonical invariant term το dropout instead of απόρριψη κόμβων (§5.2, glossary)
+- `e0a42511`: Replace calque μαθημένη αναπαράσταση with εκπαιδευμένη αναπαράσταση (§5.4)
+- `b7a7aa6a`: Replace paired spaced en dashes with commas (§3)
+- `2bc2a9e3`: Replace paired spaced en dashes with parentheses (§3) and harmonize image generators to γεννήτορες εικόνων (§10.1)

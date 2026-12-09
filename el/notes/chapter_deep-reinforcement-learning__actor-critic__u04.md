@@ -1,0 +1,2 @@
+- `e63e70cc`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `010374b1`: L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)

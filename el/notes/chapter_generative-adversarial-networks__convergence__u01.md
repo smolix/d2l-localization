@@ -1,0 +1,7 @@
+- `f7e90f73`: direct :citet: subject without article (§4)
+- `35f868a2`: direct :citet: subject without article (§4)
+- `ed725751`: direct :citet: subject without article (§4)
+- `dab7527a`: replace '&' with 'και' (§3, §9)
+- `8ef87564`: replace '&' with 'και' (§3, §9)
+- `fc6c1469`: replace '&' with 'και' (§3, §9)
+- `29ea9840`: keep 1D (§5.3)

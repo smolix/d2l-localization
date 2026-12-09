@@ -1,0 +1,12 @@
+- `894e3ede`: decisions.md: per-coordinate -> ανά συντεταγμένη (Layer 2 unification across Ch 9)
+- `8315c05e`: decisions.md: per-coordinate -> ανά συντεταγμένη (Layer 2 unification across Ch 9)
+- `8056206f`: decisions.md: per-coordinate -> ανά συντεταγμένη
+- `7ba73e1a`: style.md §1: avoid consecutive -οντας participles across adjacent clauses
+- `e2a17231`: decisions.md: coordinate step length -> μήκος βήματος ανά συντεταγμένη
+- `55d22636`: decisions.md: per-coordinate scaling -> κλιμάκωση ανά συντεταγμένη
+- `6dbe2a5b`: decisions.md: coordinate learning rate -> ρυθμός μάθησης ανά συντεταγμένη
+- `2ecbc1b4`: decisions.md: per-coordinate -> ανά συντεταγμένη
+- `97a0d94f`: decisions.md: per-coordinate -> ανά συντεταγμένη
+- `93b5e1ac`: decisions.md: coordinate step length -> μήκος βήματος ανά συντεταγμένη
+- `a292733c`: style.md §15.3 & _qa_lint_el: canonical kicker [Κλιμάκωση ανά συντεταγμένη]{.kicker}
+- `d42b4cf0`: decisions.md: coordinate step length -> μήκος βήματος ανά συντεταγμένη

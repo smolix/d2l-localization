@@ -1,0 +1,2 @@
+- `e1d1b7f4`: Harmonize curse of dimensionality, Kernel Inception Distance, εκπαιδευμένα χαρακτηριστικά, and avoid colloquial γι' αυτό (§1, §5.4, decisions.md)
+- `c17f05cf`: Use canonical invariant metric name Fréchet Inception Distance (glossary, style.md §7.1)

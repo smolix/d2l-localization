@@ -1,0 +1,3 @@
+- `673c4d4b`: L1/lint: remove forbidden English gloss in exercise (§5.5); L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `cba4edf5`: L1/register: use formal unelided 'για αυτ-' in academic prose (§1, §4)
+- `2470f2a1`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

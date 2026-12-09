@@ -1,0 +1,6 @@
+- `c14d7554`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `76377c36`: L1/glossary: render 'without bias' explicitly as 'χωρίς μεροληψία'
+- `c1d6140a`: L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `a48e41d5`: L1/numbers: preserve Arabic digit '1' matching source '1-parameter' (§6)
+- `0f5dba15`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)
+- `9592a239`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

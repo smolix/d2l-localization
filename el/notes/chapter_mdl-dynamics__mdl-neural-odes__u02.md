@@ -1,0 +1,3 @@
+- `e1f11d93`: §1 formal academic register without colloquial elisions
+- `bae1c200`: §1 formal academic register without colloquial elisions
+- `9914b045`: §15.3 canonical kicker for Geometric Intuition

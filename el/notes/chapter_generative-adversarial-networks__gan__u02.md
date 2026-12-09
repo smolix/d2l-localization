@@ -1,0 +1,5 @@
+- `49cba533`: direct :citet: subject without article (§4)
+- `4fcf3ab3`: keep 2D (§5.3)
+- `708f0735`: keep 2D (§5.3)
+- `0cc2fdf4`: avoid εκμαθημένου (§5.4)
+- `d973174d`: avoid εκμαθημένα (§5.4)

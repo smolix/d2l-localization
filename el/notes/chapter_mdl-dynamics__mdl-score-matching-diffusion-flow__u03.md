@@ -1,0 +1,5 @@
+- `561f34bf`: §2 mandatory final -ν before digraph γκ; §5.4 avoid colloquial μαθημένος; use εκπαιδευμένο
+- `4a477ee6`: §5.4 avoid colloquial μαθημένος; use εκπαιδευμένο
+- `a5c9afc2`: §5.5 lowercase common-noun English gloss with comma before acronym
+- `e18c61b2`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `61faaf07`: §1 formal academic register without colloquial elisions

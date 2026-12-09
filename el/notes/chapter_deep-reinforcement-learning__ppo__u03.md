@@ -1,0 +1,6 @@
+- `2f629dc2`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `9aa572a9`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `59b6352b`: L1/orthography: drop final -ν on 'αυτή' before continuant 'μ' (§2)
+- `51d036ab`: L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `7c8d0c29`: L1/lint: use canonical 'Ελέγξτε ...' concept-check prompt opener on slide (§9)
+- `a33fcd14`: L1/glossary: translate 'Optimization Cost' accurately as 'Κόστος βελτιστοποίησης'

@@ -1,0 +1,1 @@
+- `3ce78fc4`: §1 at most one -οντας/-ώντας participle per sentence

@@ -1,0 +1,4 @@
+- `21049617`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `c267efa5`: L1/punctuation: avoid chaining two or more Greek semicolons '·' in a single sentence (§3, §13.12)
+- `0d3fd178`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)
+- `4da0c222`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

@@ -1,0 +1,5 @@
+- `34b9b7d8`: §5.5 Rule 4: Keep (:numref:`sec_model_construction`) pure without mixing an English gloss into the cross-reference parenthetical.
+- `02979e9b`: Layer 2 & decisions.md: Align 'running example' with locked lexicon entry 'κεντρικό παράδειγμα'.
+- `d6a5287e`: §5.5 Rule 4: Do not mix English gloss into cross-reference/citation parentheses.
+- `05d8b31f`: §9: Drop leading article in cover-slide keyword strip to match all other Ch. 5 cover slides.
+- `878e63b4`: Layer 2 & decisions.md: Align 'Running Example' slide title with locked lexicon entry 'κεντρικό παράδειγμα'.

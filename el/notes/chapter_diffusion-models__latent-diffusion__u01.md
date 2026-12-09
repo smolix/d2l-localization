@@ -1,0 +1,9 @@
+- `eab3eae3`: direct :citet: subject without article (§4)
+- `147e8a54`: direct :citet: subject (§4)
+- `e8fc9287`: at most one ano teleia per sentence (§3)
+- `e00a796f`: present indicative στοιβάζει
+- `74e0d6a5`: replace '&' with 'και' (§3, §9)
+- `71e64ad8`: replace '&' with 'και' (§3, §9)
+- `b407520e`: replace '&' with 'και' (§3, §9)
+- `83ebf44d`: replace '&' with 'και' (§3, §9)
+- `44b2f62c`: no English gloss in slide_text (§5.5)

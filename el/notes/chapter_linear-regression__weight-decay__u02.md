@@ -4,3 +4,4 @@
 - e4a9ef3a, 7c914706, 568dc56d, 867f67b7: "return"/"returns" is the verb (function return value, «επιστρέφω» per el/style.md §10.1), not RL return («απόδοση»).
 - 7c914706, b41b9fdf: "accuracy" refers to regression predictive accuracy (MSE), not classification accuracy (proportion of correct predictions), so translated as «ακρίβεια» rather than glossary «ορθότητα».
 - c00fdb38: "span" is used as a verb ("παράγουν" for linear span, "εκτείνονται" for range), not the noun «γραμμική θήκη».
+- `57c56608`: Glossary & el/style.md §2: keep 'τυπική απόκλιση' contiguous with enclitic double accent 'απόκλισή του'.

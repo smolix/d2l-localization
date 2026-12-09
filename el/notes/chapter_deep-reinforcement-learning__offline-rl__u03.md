@@ -1,0 +1,3 @@
+- `acb0f7d6`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13); L2/terminology: harmonize 'exploration bonus' to 'πριμ εξερεύνησης' per decisions.md
+- `3ef72739`: L2/terminology: harmonize 'two-armed bandit' -> 'ληστής δύο βραχιόνων' across Ch. 14–15; L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `3768d179`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)

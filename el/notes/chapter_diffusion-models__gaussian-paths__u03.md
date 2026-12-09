@@ -1,0 +1,5 @@
+- `30930e21`: rounding -> στρογγύλευση (§5.4, §15.4)
+- `ee1080ed`: keep English Question label in attribution (§9)
+- `c888bbb3`: direct :citet: subject without article (§4)
+- `827c8cfd`: direct :citet: subject without article (§4)
+- `fca5f435`: direct :citet: subject without article (§4)

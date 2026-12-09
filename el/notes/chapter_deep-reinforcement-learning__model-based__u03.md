@@ -1,0 +1,4 @@
+- `1ac764e7`: L1/punctuation: avoid chaining two or more Greek semicolons '·' in a single sentence (§3, §13.12)
+- `67e3c977`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `c3adfeb8`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)
+- `2b0b516e`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)

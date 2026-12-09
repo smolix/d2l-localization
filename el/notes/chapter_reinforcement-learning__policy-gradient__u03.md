@@ -1,0 +1,6 @@
+- `8d37cafc`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `ab46ed47`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13); L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4); L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `bd583f31`: L1/lint: use canonical 'Ελέγξτε την κατανόησή σας ...' opener on concept-check slide (§9)
+- `8e494dc7`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `d09d7faa`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `207d291d`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

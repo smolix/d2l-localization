@@ -1,0 +1,2 @@
+- `1d8565b0`: §5.4 avoid colloquial μαθημένος ('accustomed'); use εκπαιδευμένος
+- `22dfd93f`: §8 lowercase theorem/proposition parenthetical title across Ch. 38

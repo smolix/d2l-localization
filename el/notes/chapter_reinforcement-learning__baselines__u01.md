@@ -1,0 +1,8 @@
+- `4d785fac`: L1/orthography: drop final -ν on 'αυτή' before continuant 'δ' (§2)
+- `fe1073e8`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `aac9fe65`: L1/lint: remove duplicate '(baseline)' gloss in same file (§5.5)
+- `d5203bfa`: L1/lint: remove duplicate '(control variate)' gloss in same file (§5.5)
+- `60c07ccb`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `5d30aca9`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `1b488bcc`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `dffe2f88`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13); L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

@@ -1,0 +1,2 @@
+- `ff792294`: L2/terminology: harmonize MPC to 'προβλεπτικός έλεγχος μοντέλου' (decisions.md)
+- `c333293f`: L1/lint: remove forbidden English gloss in exercise (§5.5)

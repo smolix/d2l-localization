@@ -1,0 +1,1 @@
+- `d579cab2`: el/style.md §5.5 & §9: integrate model names directly into Greek syntax on slides without parenthetical English glosses.

@@ -1,0 +1,7 @@
+- `149affee`: schedule -> πρόγραμμα (decisions.md)
+- `5c2cb4c8`: schedule -> πρόγραμμα (decisions.md)
+- `33f94ad5`: direct :citet: subject without article (§4)
+- `cca70f0f`: schedule -> πρόγραμμα (decisions.md)
+- `833e0253`: schedule -> πρόγραμμα (decisions.md)
+- `9baa5984`: direct :citet: subject without article (§4)
+- `330b9b57`: countable plural bits (§6); direct :citet: subject without article (§4)

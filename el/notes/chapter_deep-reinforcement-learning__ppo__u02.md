@@ -1,0 +1,4 @@
+- `5b04c238`: L1/lint: place proposition header and trailing period inside bold (**Πρόταση (...).**) per §8
+- `a20fa4d2`: L1/lint: place proposition header and trailing period inside bold per §8
+- `31207e00`: L1/register: replace colloquial 'Φράξιμο' with 'Περιορισμός' in figure caption
+- `e2ff6f49`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4

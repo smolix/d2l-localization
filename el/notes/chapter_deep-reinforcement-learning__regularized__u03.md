@@ -1,0 +1,3 @@
+- `086a5e43`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13); L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `77a6a3fc`: L2/terminology: harmonize 'Bandits' -> 'ληστές' in slide kicker
+- `262c078a`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

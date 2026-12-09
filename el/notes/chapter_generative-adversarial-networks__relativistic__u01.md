@@ -1,0 +1,4 @@
+- `5ea410fa`: direct :citet: subject (§4)
+- `97417d08`: at most one ano teleia per sentence without em dash (§3)
+- `4704b0ac`: replace '&' with 'και' (§3, §9)
+- `63971820`: glossary κανόνας της αλυσίδας

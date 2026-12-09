@@ -1,3 +1,21 @@
 # Notes on chapter_diffusion-models/denoising.md#u03 (unknown agent, 2026-12-04 23:01 UTC)
 
 - 1ad13b34: Idiomatic Greek clause order reorders inline tokens.
+- `6e8f9333`: no English gloss in exercise (§5.5)
+- `da1e0253`: masculine στον \mathbb{R}^2 (§15.1)
+- `10b2f440`: no genitive before :eqref: (§4); avoid εκμαθημένο (§5.4)
+- `6f665dee`: keep 2D (§5.3)
+- `e9f668a6`: masculine στον \mathbb{R}^2 (§15.1); avoid εκμαθημένων (§5.4)
+- `56ead355`: keep 2D (§5.3)
+- `c632a9b6`: keep 2D (§5.3)
+- `7c8fa86d`: keep 2D (§5.3)
+- `fc440a5e`: keep 2D (§5.3)
+- `7f0c7fa7`: glossary ground truth (§5.1)
+- `d3c3c6ee`: glossary διακύμανση εκτιμητή
+- `d6ef6ace`: keep 1D (§5.3)
+- `9e937740`: keep 2D (§5.3)
+- `58752f33`: avoid εκμαθημένων (§5.4)
+- `44a7f100`: replace '&' with 'και' (§3, §9)
+- `8e1c2299`: telegraphic slide_text register without 2nd-person σας (§9)
+- `0fa7d9f6`: keep 2D (§5.3)
+- `d309a924`: replace '&' with 'και' (§3, §9)

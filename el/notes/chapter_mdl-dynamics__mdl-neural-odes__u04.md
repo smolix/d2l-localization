@@ -1,0 +1,5 @@
+- `858e94b6`: §8 verbatim exercise tag ([code]/[extended]); §15.1 multidimensional Euclidean space \mathbb{R}^2 is masculine (ο χώρος)
+- `7e8e8432`: §8 verbatim exercise tag ([code]/[extended])
+- `ffb74c1c`: §8 verbatim exercise tag ([code]/[extended])
+- `f0af9483`: §8 verbatim exercise tag ([code]/[extended])
+- `cd6fda23`: §8 verbatim exercise tag ([code]/[extended])

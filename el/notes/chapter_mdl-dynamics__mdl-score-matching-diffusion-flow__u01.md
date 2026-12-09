@@ -1,0 +1,10 @@
+- `8cf629a0`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `fa16efec`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `78250d33`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `38b03cfb`: §2 mandatory final -ν before digraph γκ
+- `999664a0`: §2 mandatory final -ν before digraph γκ
+- `42709db5`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `345fc9f6`: §2 mandatory final -ν before digraph γκ
+- `85a36436`: §15.3 telegraphic slide_title register (remove 1P plural verbs)
+- `a7f9a231`: §15.3 canonical kicker for Sanity Check
+- `343e4161`: §8 lowercase theorem/proposition parenthetical title across Ch. 38

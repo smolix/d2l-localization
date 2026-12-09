@@ -1,0 +1,4 @@
+- `0f77541c`: §8 verbatim exercise tag ([code]/[extended])
+- `cd1a4b95`: §8 verbatim exercise tag ([code]/[extended])
+- `0d3460ff`: §2 mandatory final -ν before digraph γκ
+- `c6fa5d85`: §8 verbatim exercise tag ([code]/[extended])

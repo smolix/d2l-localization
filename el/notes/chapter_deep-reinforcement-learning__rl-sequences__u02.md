@@ -1,0 +1,5 @@
+- `935f1f14`: L1/lint: lowercase common nouns in parenthetical English gloss (§5.5)
+- `9a272665`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13); L1/punctuation: avoid chaining two or more Greek semicolons '·' in a single sentence (§3, §13.12)
+- `ebea4bff`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `1b6b6468`: L1/glossary: use canonical noun 'μεροληψία' for 'biases'
+- `34d4f4bd`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

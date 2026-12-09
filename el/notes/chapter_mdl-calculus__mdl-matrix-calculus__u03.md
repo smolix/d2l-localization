@@ -1,0 +1,5 @@
+- `cafb61c0`: Eliminate inanimate 'lets us' calque (Η πρόταση μας επιτρέπει να) in favor of idiomatic Greek academic phrasing (style.md §3, §10.3)
+- `416a7444`: Eliminate inanimate 'They also let us derive' calque (Μας επιτρέπουν επίσης να εξαγάγουμε) (style.md §3, §10.3)
+- `c07086a7`: Replace formulaic translationese Αξίζει να σημειωθεί with concise idiomatic Greek phrasing (style.md §3)
+- `712482ed`: Harmonize Concept Check slide lead-in to telegraphic zero-2nd-person Greek slide register
+- `dbe7b769`: Replace 2nd-person χρησιμοποιήστε ... για να βρείτε on Concept Check slide with impersonal question register

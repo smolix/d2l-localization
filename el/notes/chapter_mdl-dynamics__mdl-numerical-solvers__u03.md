@@ -1,0 +1,4 @@
+- `eb60392d`: §1 formal academic register without colloquial elisions
+- `37d55f17`: §1 formal academic register without colloquial elisions
+- `88e11a72`: §3 avoid multiple ano teleia (·) in one sentence
+- `16211bed`: §1 formal academic register without colloquial elisions

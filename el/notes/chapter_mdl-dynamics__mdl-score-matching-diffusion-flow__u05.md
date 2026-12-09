@@ -1,0 +1,7 @@
+- `ca210c8e`: §8 verbatim exercise tag ([code]/[extended]); §7 mirror source thousands separator (2,000 -> 2.000 matching adjacent 10.000); §2 mandatory final -ν before digraph γκ
+- `16a83b42`: §8 verbatim exercise tag ([code]/[extended])
+- `73e4404d`: §8 verbatim exercise tag ([code]/[extended])
+- `f6fde0c2`: §8 lowercase section reference to external paper
+- `5a8efb9c`: §8 verbatim exercise tag ([code]/[extended])
+- `ca7f414d`: §1 formal academic register without colloquial elisions; §2 mandatory final -ν before code identifier
+- `eef13283`: §8 verbatim exercise tag ([code]/[extended]); §5.4 avoid colloquial μαθημένος; use Εκπαιδευμένη

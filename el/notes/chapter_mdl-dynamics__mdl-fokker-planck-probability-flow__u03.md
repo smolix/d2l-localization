@@ -1,0 +1,3 @@
+- `83b394fb`: §1 formal academic register without colloquial elisions
+- `37c994ca`: §1 formal academic register without colloquial elisions
+- `39077580`: §1 formal academic register without colloquial elisions

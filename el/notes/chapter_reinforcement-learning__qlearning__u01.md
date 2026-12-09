@@ -15,3 +15,6 @@
 - c7041c83: RL state/action value rendered as «αξία» (distinct from attention value «τιμή»).
 - 9733aff9: RL state/action value rendered as «αξία» (distinct from attention value «τιμή»).
 - 74bd13bc: RL state/action value rendered as «αξία» (distinct from attention value «τιμή»).
+- `79d5761f`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `cefdc94f`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `d593e228`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)

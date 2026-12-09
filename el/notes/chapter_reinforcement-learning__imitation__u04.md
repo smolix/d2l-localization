@@ -1,0 +1,2 @@
+- `2a7f3bd8`: L1/lint: lowercase 'θεωρήματος 4.1' when citing external paper theorem in running prose (§4); L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `0804f968`: L1/lint: remove forbidden English gloss in exercise (§5.5)

@@ -1,0 +1,1 @@
+- `c3194b5d`: Style §5.5 Rule 1: keep English parenthetical '(KV cache)' outside bold markers.

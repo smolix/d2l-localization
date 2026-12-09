@@ -5,3 +5,4 @@
 - f09d1907: English "orders" here means customer orders («παραγγελίες»), not tensor order («τάξη» in lexicon).
 - 1787017a: English "Key" here is the adjective "main / key" («Βασική»), not the attention key («κλειδί» in glossary).
 - 1b4b48e6: English "value" here means numerical sample value («τιμή»), not the attention value.
+- `efe39533`: §1/§10.3 prefer 'που' over non-prepositional 'η οποία'

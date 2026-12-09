@@ -1,0 +1,3 @@
+- `391ab3f7`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)
+- `58007ad6`: L1/punctuation: avoid chaining two or more Greek semicolons '·' in a single sentence (§3, §13.12)
+- `2c1036ed`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

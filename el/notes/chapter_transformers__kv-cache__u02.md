@@ -1,0 +1,1 @@
+- `9cb64c07`: Style §2: feminine accusative demonstrative 'αυτήν' retains final -ν before voiceless stop τ.

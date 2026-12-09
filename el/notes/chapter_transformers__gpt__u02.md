@@ -1,0 +1,9 @@
+- `0adf0f45`: Style §5.5: preserve source code parenthetical (`GPT.generate`) without redundant 'autoregressive' gloss (already glossed in #944e72b3).
+- `b438f4fa`: Style §10.3: replace paired '-οντας' participle chain ('υπολογίζοντας ... και παράγοντας') with verbal nouns.
+- `13a78e81`: Style §5.5 Rule 3: write common-noun English glosses in lowercase ('mixture of experts, MoE').
+- `6e007488`: Style §1 & §10.3: avoid 'αναφέρονται ... αναφορές' repetition and place possessive pronoun post-nominally.
+- `db030636`: Style §2: feminine accusative demonstrative 'αυτήν' retains final -ν before voiceless stop τ.
+- `99c816e7`: Style §2: feminine accusative demonstrative 'αυτήν' retains final -ν before voiceless stop τ.
+- `eafdc1b3`: Style §5.5 Rule 1: place parenthetical abbreviation '(bpb)' outside bold markers.
+- `3ec0f888`: Style §15.3: use locked canonical kicker '[Σύγκριση μοντέλων αιχμής]{.kicker}' for '[Frontier Comparison]{.kicker}', matching moe.md.
+- `c7bc7e4a`: Style §2: feminine accusative demonstrative 'αυτήν' retains final -ν before voiceless stop τ.

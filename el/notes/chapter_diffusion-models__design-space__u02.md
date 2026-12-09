@@ -1,0 +1,8 @@
+- `bb35f8a3`: relative clause with direct :citet: subject (§4)
+- `448409c4`: schedule -> πρόγραμμα (decisions.md)
+- `fc11ddbc`: relative clause with direct :citet: subject (§4)
+- `6469e729`: relative clause with direct :citet: subject (§4)
+- `dd2a113f`: relative clause with direct :citet: subject (§4)
+- `d596c229`: direct :citet: subject without article (§4)
+- `f4a1e89d`: relative clause with direct :citet: subject (§4)
+- `848fb639`: replace '&' with 'και' (§3, §9)

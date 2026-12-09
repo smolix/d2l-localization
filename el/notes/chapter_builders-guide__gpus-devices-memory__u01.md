@@ -1,0 +1,3 @@
+- `50553a47`: Layer 2 & decisions.md: Align 'running 8-billion-parameter model' with locked lexicon entry 'κεντρικό παράδειγμα'.
+- `0155e3f0`: §5.5 Rule 4 & decisions.md: Do not mix English and Greek inside one parenthetical; render source '(page-locked)' directly as '(με κλειδωμένες σελίδες)', matching decisions.md verbatim.
+- `56be30d2`: §9: Convert finite-verb clause in .kicker to a compact noun phrase.

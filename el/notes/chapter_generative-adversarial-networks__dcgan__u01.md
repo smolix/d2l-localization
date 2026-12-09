@@ -1,0 +1,7 @@
+- `dda3900e`: relative clause with direct :citet: subject (§4)
+- `223f61a6`: feminine η KID (§15.2)
+- `2f3e9583`: replace '&' with 'και' (§3, §9)
+- `a3111a77`: keep 2D (§5.3)
+- `fc065211`: at most one ano teleia per sentence (§3); replace '&' with 'και' (§3, §9)
+- `c1c99b0b`: avoid εκμαθημένη (§5.4); replace '&' with 'και' (§3, §9)
+- `49cc584e`: avoid εκμαθημένο (§5.4)

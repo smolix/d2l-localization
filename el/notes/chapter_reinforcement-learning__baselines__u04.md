@@ -1,0 +1,2 @@
+- `9f9c3ceb`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `6bc444ef`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4

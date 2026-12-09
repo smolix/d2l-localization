@@ -1,0 +1,4 @@
+- `a7f344f8`: direct :citet: subject without article (§4)
+- `62728969`: direct :citet: subject without article (§4)
+- `b17891ec`: replace '&' with 'και' (§3, §9)
+- `d7717dce`: masculine τον \mathbb{R}^d \times (0, 1) (§15.1)

@@ -363,13 +363,13 @@
 - **Απόσβεση και καθυστερημένη ενημέρωση:** Η διατήρηση της εκφόρτωσης σε $< 20\%$ του χρόνου βήματος στα $400\text{ TFLOP/s}$ απαιτεί $\ge 58{,}700\text{ tok/step}$ (ή ενημέρωση στην CPU καθυστερημένη κατά 1 βήμα).
 
 <!--en:04ff772f-->
-::: {.slide title="Επιλογή του απλούστερου εργαλείου για την κλίμακά σας (Νοέμ. 2026)"}
+::: {.slide title="Επιλογή του απλούστερου εργαλείου ανά κλίμακα (Νοέμ. 2026)"}
 
 <!--en:71e8c4d2-->
 [Οικοσύστημα λογισμικού]{.kicker}
 
 <!--en:f3656b79-->
-- **1 GPU έως 1 κόμβος (2–8 GPU):** Χρήση **Unsloth** ή **HF PEFT** για LoRA/QLoRA σε μία GPU, και **HF Accelerate**, **Axolotl** ή **LLaMA-Factory** για DDP/FSDP2 σε έναν κόμβο.
+- **1 GPU έως 1 κόμβος (με 2–8 GPU):** Χρήση **Unsloth** ή **HF PEFT** για LoRA/QLoRA σε μία GPU, και **HF Accelerate**, **Axolotl** ή **LLaMA-Factory** για DDP/FSDP2 σε έναν κόμβο.
 
 <!--en:fe21b2ca-->
 - **Πολλοί κόμβοι και μετα-εκπαίδευση RL:** Χρήση **PyTorch FSDP2 (`fully_shard`)** ή **DeepSpeed** σε λίγους κόμβους, **TorchTitan / Megatron Core / MaxText** σε 64–512+ GPU, και **TRL / veRL / OpenRLHF** για DPO/GRPO.

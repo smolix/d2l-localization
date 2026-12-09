@@ -1,0 +1,2 @@
+- `53e956e5`: style.md §1 & §9: omit indefinite article ενός in heading
+- `f6b56d59`: style.md §1 & §9: omit indefinite article ένα in slide title

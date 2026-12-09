@@ -1,0 +1,5 @@
+- `3a647a0d`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `daea6e43`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `a747ee68`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `8ed574de`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `dbd6958e`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4

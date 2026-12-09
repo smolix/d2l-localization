@@ -1,0 +1,2 @@
+- `8f888116`: L1/punctuation: avoid chaining two or more Greek semicolons '·' in a single sentence (§3, §13.12)
+- `56768b55`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4

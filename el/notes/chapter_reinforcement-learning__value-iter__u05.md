@@ -10,3 +10,6 @@
 - d001c7e5: RL state/action value rendered as «αξία».
 - 37a95d2a: RL state/action value rendered as «αξία».
 - 8f71996d: RL state/action value rendered as «αξία».
+- `a93e1c84`: L1/style: drop calqued indefinite article in heading/title (§1, §3)
+- `95ccbec2`: L2/typography: lowercase non-acronym word after colon in slide title matching bundle-wide Greek sentence-case convention (§3)
+- `ab5fb31e`: L2/typography: lowercase non-acronym word after colon in slide title matching bundle-wide Greek sentence-case convention (§3)

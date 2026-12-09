@@ -1,0 +1,6 @@
+- `711539b9`: countable plural nats (§6); schedule -> πρόγραμμα (decisions.md)
+- `ea86337d`: direct :citet: subject without article (§4)
+- `4a91eff7`: countable plural bits (§6); invariant bit-width modifier 8 bit (§6)
+- `063a1299`: relative clause with direct :citet: subject (§4); schedule -> πρόγραμμα (decisions.md)
+- `23666b3c`: relative clause with direct :citet: subject (§4)
+- `fbc3f79d`: direct :citet: subject without article (§4)

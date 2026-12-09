@@ -1,0 +1,1 @@
+- `cd25949f`: §15.3 telegraphic slide register (remove 2P leak)

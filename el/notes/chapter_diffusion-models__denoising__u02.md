@@ -1,0 +1,4 @@
+- `1bb1199e`: avoid εκμαθημένο (§5.4)
+- `55a61c67`: canonical heading (§15.3)
+- `e6993ce0`: at most one ano teleia per sentence (§3)
+- `da97d00d`: avoid εκμαθημένα (§5.4)

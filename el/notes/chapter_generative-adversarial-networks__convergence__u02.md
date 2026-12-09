@@ -1,0 +1,6 @@
+- `5b4ac788`: keep 1D (§5.3)
+- `bf6d0766`: keep 2D (§5.3)
+- `fc6c1469-2`: replace '&' with 'και' (§3, §9)
+- `5cfed2a1`: telegraphic slide_text register without 2nd-person σας (§9)
+- `25042699`: replace '&' with 'και' (§3, §9)
+- `d5b411bc`: replace '&' with 'και' (§3, §9)

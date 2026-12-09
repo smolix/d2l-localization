@@ -1,0 +1,4 @@
+- `75d7c82e`: direct :citet: subject without article (§4)
+- `d04fb858`: avoid εκμαθημένο (§5.4)
+- `9a67eaa1`: keep 2D (§5.3)
+- `9935cb26`: avoid εκμαθημένο (§5.4)

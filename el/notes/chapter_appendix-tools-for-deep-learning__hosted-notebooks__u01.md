@@ -6,3 +6,6 @@
 - e87e1244, 787a777a: "fits" means fitting in memory or a session budget (χωράει), not statistical model fitting.
 - 4d4652a4: "Query" is the verb for querying a device API (Κλήση), not an attention query.
 - 5712e71b: "batch runs" refers to non-interactive batch execution (μαζικές εκτελέσεις), not a training batch/minibatch.
+- `994e7dbf`: §15.3 telegraphic slide register (remove 2P leaks)
+- `123d0fc7`: §15.3 telegraphic slide register (remove 2P leak)
+- `85a51d4b`: §15.3 telegraphic slide register (remove 2P leak)

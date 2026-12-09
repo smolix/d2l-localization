@@ -1,0 +1,3 @@
+- `25d1f16f`: direct :citet: subject without article (§4)
+- `9cc0a1eb`: feminine η FID, η KID (§15.2); feminine η FD (§15.2)
+- `abbb7a5b`: feminine οι FID και KID (§15.2); feminine η FID (§15.2)

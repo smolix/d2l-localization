@@ -1,0 +1,3 @@
+- `71ccda42`: Style §2: feminine accusative demonstrative 'αυτήν' retains final -ν before voiceless stop τ.
+- `3c95af28`: Style §10.3: replace translationese relative 'οι οποίες' with natural 'που'.
+- `c3d85ec4`: Style §2: masculine accusative demonstrative 'αυτόν' always retains final -ν.

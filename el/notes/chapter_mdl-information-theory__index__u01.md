@@ -1,0 +1,5 @@
+- `666cb776`: Replace calque μαθημένοι κριτές with εκπαιδευμένοι κριτές (§5.4)
+- `03a980b7`: Harmonize forward KL to εμπρόσθια KL across Ch 37 (decisions.md)
+- `c8340f17`: Harmonize generative model generator to masculine γεννήτορας (§10.1, decisions.md)
+- `2aa2f8db`: Telegraphic nominal kicker on slide without 2nd-person verb (§9)
+- `7076359f`: Harmonize flipped bit benchmark name to αντεστραμμένο bit across Ch 37

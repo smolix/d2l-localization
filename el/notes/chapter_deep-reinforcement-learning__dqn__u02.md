@@ -1,0 +1,6 @@
+- `1f440462`: L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `b745e16a`: L1/punctuation: avoid chaining two or more Greek semicolons '·' in a single sentence (§3, §13.12)
+- `f4528e64`: L1/register: use formal unelided 'για αυτ-' in academic prose (§1, §4)
+- `a4a3e02e`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `fd8ab646`: L1/register: replace colloquial 'Φράξιμο' ('clogging') with mathematical 'Άνω φράγμα'
+- `d38551fc`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

@@ -1,0 +1,4 @@
+- `ff5cd6fa`: §1 formal academic register without colloquial elisions
+- `b359bd42`: §1 formal academic register without colloquial elisions
+- `cf23432a`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `37e79d75`: §1 formal academic register without colloquial elisions

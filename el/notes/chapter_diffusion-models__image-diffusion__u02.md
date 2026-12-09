@@ -1,0 +1,5 @@
+- `675be86d`: invariant neuter το dropout (§5.2)
+- `3a912870`: direct :citet: subject without article (§4)
+- `ada20c17`: formal academic register (§2)
+- `cae34e39`: direct :citet: subject without article (§4)
+- `7d5862c2`: replace '&' with 'και' (§3, §9)

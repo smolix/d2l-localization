@@ -1,0 +1,2 @@
+- `0eb4ee53`: §15.1 bare 1D \mathbb{R} takes neuter article 'το' (from σύνολο)
+- `00deba3d`: §15.1 bare 1D \mathbb{R} takes neuter article 'το' (from σύνολο)

@@ -5,3 +5,6 @@
 - a7c17d2f: glossary false match for "return" (verb «επιστρέφει», not RL return «απόδοση»).
 - e2d6216f, c9dee437: glossary false match for "accuracy" (refers to numerical estimation accuracy «ακριβέστερη» / «ακρίβεια», not classification accuracy «ορθότητα»).
 - aeefe2e5: glossary false match for "trace" (used as verb «ιχνηλατεί», following decisions log `trace (execution trace) → ιχνηλατώ`, not matrix trace «ίχνος»).
+- `5d233c39`: Align kicker [Design Trade-Offs]{.kicker} with canonical style.md §5.5 table
+- `02d1b095`: Harmonize Concept Check slide lead-in across Ch. 34 to telegraphic zero-2nd-person Greek slide register
+- `fae67e1c`: Eliminate conversational 2nd-person μπορείτε on Concept Check slide (style.md §5.5, §17.6)

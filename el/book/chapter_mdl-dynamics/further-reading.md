@@ -5,7 +5,7 @@
 Επτά ενότητες μάς οδήγησαν από την τροχιά ενός μεμονωμένου σημείου σε μια ροή που μετατρέπει τον θόρυβο σε δεδομένα, προσπερνώντας αρκετά ερωτήματα χωρίς να σταθούν σε αυτά. Ποιο στοχαστικό ολοκλήρωμα περιγράφει τον θόρυβο σε ένα φυσικό σύστημα; Τι απογίνεται η συζυγής μέθοδος όταν το ίδιο το μοντέλο είναι μια στοχαστική διαφορική εξίσωση (SDE); Κάθε λήμμα παρακάτω εξετάζει ένα τέτοιο ερώτημα και υποδεικνύει πού βρίσκεται η απάντησή του.
 
 <!--en:25736441-->
-Η πρακτική των μοντέλων διάχυσης ανήκει στο :numref:`chap_diffusion` και στην αντίστοιχη ενότητα περαιτέρω μελέτης (:numref:`sec_diffusion-further-reading`), οπότε κάθε μέθοδος που αναπτύσσεται εκεί συνοδεύεται εδώ μόνο από μια παραπομπή. Ό,τι απομένει είναι μαθηματικά. Θα διαβάζαμε πρώτα τρία λήμματα: τους εκθετικούς ολοκληρωτές, έναν από τους λόγους για τους οποίους ένας δειγματολήπτης διάχυσης αρκείται σε λίγα βήματα· τις ροές κλίσης Wasserstein, οι οποίες εξηγούν ποιο μέγεθος ελαχιστοποιεί μια διαχεόμενη πυκνότητα· και τις γέφυρες Schrödinger, το στοχαστικό ανάλογο μιας βέλτιστης αντιστοίχισης ζευγών. Τα υπόλοιπα απαντούν σε ερωτήματα που μπορεί να απασχολήσουν επιλεκτικά τον αναγνώστη. Όποιος σταματήσει στην :numref:`sec_mdl-flow-matching-transport` δεν χάνει τίποτα από όσα χρησιμοποιεί το υπόλοιπο βιβλίο.
+Η πρακτική των μοντέλων διάχυσης ανήκει στο :numref:`chap_diffusion` και στην αντίστοιχη ενότητα περαιτέρω μελέτης (:numref:`sec_diffusion-further-reading`), οπότε κάθε μέθοδος που αναπτύσσεται εκεί συνοδεύεται εδώ μόνο από μια παραπομπή. Ό,τι απομένει είναι μαθηματικά. Θα διαβάζαμε πρώτα τρία λήμματα: τους εκθετικούς ολοκληρωτές (έναν από τους λόγους για τους οποίους ένας δειγματολήπτης διάχυσης αρκείται σε λίγα βήματα), τις ροές κλίσης Wasserstein (οι οποίες εξηγούν ποιο μέγεθος ελαχιστοποιεί μια διαχεόμενη πυκνότητα) και τις γέφυρες Schrödinger (το στοχαστικό ανάλογο μιας βέλτιστης αντιστοίχισης ζευγών). Τα υπόλοιπα απαντούν σε ερωτήματα που μπορεί να απασχολήσουν επιλεκτικά τον αναγνώστη. Όποιος σταματήσει στην :numref:`sec_mdl-flow-matching-transport` δεν χάνει τίποτα από όσα χρησιμοποιεί το υπόλοιπο βιβλίο.
 
 <!--en:86e5b87a-->
 ## Επιλυτές
@@ -14,7 +14,7 @@
 ### Εκθετικοί ολοκληρωτές
 
 <!--en:85c914c1-->
-Η συνήθης διαφορική εξίσωση (ODE) ροής πιθανότητας της διαδικασίας διατήρησης διακύμανσης με εκπαιδευμένο score (:numref:`sec_mdl-score-based-generative-modeling`), $\dot{\mathbf x}=-\tfrac12\beta\,\mathbf x-\tfrac12\beta\,\mathbf s_{\boldsymbol\theta}(\mathbf x,t)$, είναι ημιγραμμική: ένας γραμμικός όρος γνωστός σε κλειστή μορφή συν ένα εκπαιδευμένο μέρος. Ένα βήμα Runge–Kutta διακριτοποιεί και τα δύο μέρη, οπότε ο γραμμικός όρος προσθέτει στο σφάλμα του και, μέσω του ορίου ευστάθειας από την :numref:`sec_mdl-stiffness-implicit`, περιορίζει άνω το βήμα του, όσο ομαλό κι αν είναι το εκπαιδευμένο μέρος. Αυτό αποτελεί σπατάλη, εφόσον ο γραμμικός όρος επιλύεται αναλυτικά. Ένας εκθετικός ολοκληρωτής (exponential integrator) αντιμετωπίζει το εκπαιδευμένο μέρος ως την είσοδο μιας οδηγούμενης γραμμικής εξίσωσης (:numref:`subsec_mdl-ode-driven-linear`): ο τύπος μεταβολής των σταθερών μεταφέρει την κατάσταση μέσω του γραμμικού όρου με ακρίβεια, και προσεγγίζεται μόνο το ολοκλήρωμα του εκπαιδευμένου μέρους.
+Η συνήθης διαφορική εξίσωση (ODE) ροής πιθανότητας της διαδικασίας διατήρησης διακύμανσης με εκπαιδευμένο score (:numref:`sec_mdl-score-based-generative-modeling`), $\dot{\mathbf x}=-\tfrac12\beta\,\mathbf x-\tfrac12\beta\,\mathbf s_{\boldsymbol\theta}(\mathbf x,t)$, είναι ημιγραμμική: ένας γραμμικός όρος γνωστός σε κλειστή μορφή συν ένα εκπαιδευμένο μέρος. Ένα βήμα Runge–Kutta διακριτοποιεί και τα δύο μέρη, οπότε ο γραμμικός όρος προσθέτει στο σφάλμα του και, μέσω του ορίου ευστάθειας από την :numref:`sec_mdl-stiffness-implicit`, περιορίζει άνω το βήμα του, όσο ομαλό και αν είναι το εκπαιδευμένο μέρος. Αυτό αποτελεί σπατάλη, εφόσον ο γραμμικός όρος επιλύεται αναλυτικά. Ένας εκθετικός ολοκληρωτής (exponential integrator) αντιμετωπίζει το εκπαιδευμένο μέρος ως την είσοδο μιας οδηγούμενης γραμμικής εξίσωσης (:numref:`subsec_mdl-ode-driven-linear`): ο τύπος μεταβολής των σταθερών μεταφέρει την κατάσταση μέσω του γραμμικού όρου με ακρίβεια, και προσεγγίζεται μόνο το ολοκλήρωμα του εκπαιδευμένου μέρους.
 
 <!--en:a0ad20ba-->
 Αν κρατήσουμε το εκπαιδευμένο μέρος σταθερό κατά τη διάρκεια του βήματος, προκύπτει η συγκράτηση μηδενικής τάξης εκείνης της υποενότητας, με την έξοδο του δικτύου στη θέση της εισόδου. Το βήμα θα ήταν ακριβές αν η έξοδος αυτή δεν μεταβαλλόταν, και είναι πρώτης τάξης επειδή μεταβάλλεται. Το κεφάλαιο έχει ήδη εκτελέσει αυτό το βήμα μία φορά χωρίς να το κατονομάσει: η διαίρεση με το $\sqrt{\bar\alpha_t}$ στην :numref:`sec_mdl-ddim-guidance` αφαίρεσε τον γραμμικό όρο, και το DDIM διατηρεί την πρόβλεψη θορύβου σταθερή κατά μήκος ενός διασκελισμού. Το DDIM είναι ο εκθετικός ολοκληρωτής πρώτης τάξης.
@@ -65,10 +65,10 @@
 Μια νευρωνική ελεγχόμενη διαφορική εξίσωση (neural controlled differential equation) :cite:`Kidger.Morrill.Foster.ea.2020` επιτρέπει σε κάθε παρατήρηση να επιδρά. Οδηγεί την κατάσταση μέσω της ίδιας της παρεμβαλλόμενης τροχιάς δεδομένων $\mathbf X_t$, $d\mathbf z=\mathbf f_{\boldsymbol\theta}(\mathbf z)\,d\mathbf X_t$, με την $\mathbf f_{\boldsymbol\theta}$ να παίρνει τιμές πίνακα. Η εξίσωση έχει τη μορφή μιας SDE με τα δεδομένα στη θέση της τροχιάς Brown, αλλά η παρεμβαλλόμενη τροχιά είναι ομαλή, οπότε το ολοκλήρωμα είναι το συνήθες ολοκλήρωμα. Το βήμα Euler της, $\mathbf z_{n+1}=\mathbf z_n+\mathbf f_{\boldsymbol\theta}(\mathbf z_n)(\mathbf X_{n+1}-\mathbf X_n)$, είναι ένα αναδρομικό δίκτυο που διαβάζει τις αυξήσεις των δεδομένων.
 
 <!--en:5a42a7b9-->
-### Οι transformer ως αλληλεπιδρώντα σωματίδια
+### Οι transformers ως αλληλεπιδρώντα σωματίδια
 
 <!--en:80d6cc3a-->
-Ένα υπολειμματικό δίκτυο μετακινεί μία κατάσταση με βήματα Euler (:numref:`sec_mdl-neural-odes`). Ένας transformer μετακινεί όλα τα token μιας ακολουθίας ταυτόχρονα, και η προσοχή κάνει την ταχύτητα κάθε token να εξαρτάται από τη θέση των υπολοίπων. Τα token συμπεριφέρονται ως σωματίδια που αλληλεπιδρούν. :citet:`Geshkovski.Letrouit.Polyanskiy.ea.2023` μελετούν αυτό το σύστημα σε ένα εξιδανικευμένο μοντέλο, στο οποίο η κανονικοποίηση επιπέδου κρατά κάθε token πάνω στη μοναδιαία σφαίρα, και δείχνουν ότι τα token συγκεντρώνονται σε συστάδες καθώς αυξάνεται το βάθος. Η μόνη διαφορά από το παρόν κεφάλαιο είναι ότι το πεδίο εξαρτάται από την ίδια την πυκνότητα που μετακινεί, οπότε η εξίσωση συνέχειας παύει να είναι γραμμική ως προς την πυκνότητα.
+Ένα υπολειμματικό δίκτυο μετακινεί μία κατάσταση με βήματα Euler (:numref:`sec_mdl-neural-odes`). Ένας transformer μετακινεί όλα τα tokens μιας ακολουθίας ταυτόχρονα, και η προσοχή κάνει την ταχύτητα κάθε token να εξαρτάται από τη θέση των υπολοίπων. Τα tokens συμπεριφέρονται ως σωματίδια που αλληλεπιδρούν. :citet:`Geshkovski.Letrouit.Polyanskiy.ea.2023` μελετούν αυτό το σύστημα σε ένα εξιδανικευμένο μοντέλο, στο οποίο η κανονικοποίηση επιπέδου κρατά κάθε token πάνω στη μοναδιαία σφαίρα, και δείχνουν ότι τα tokens συγκεντρώνονται σε συστάδες καθώς αυξάνεται το βάθος. Η μόνη διαφορά από το παρόν κεφάλαιο είναι ότι το πεδίο εξαρτάται από την ίδια την πυκνότητα που μετακινεί, οπότε η εξίσωση συνέχειας παύει να είναι γραμμική ως προς την πυκνότητα.
 
 <!--en:1842496b-->
 ## Θόρυβος
@@ -131,7 +131,7 @@
 ### Σφάλμα score και δειγματοληπτικό σφάλμα
 
 <!--en:c5634f2d-->
-Σχεδόν κάθε δειγματολήπτης του κεφαλαίου εκτελέστηκε με ακριβές score, ενώ ένα εκπαιδευμένο score δεν είναι πουθενά ακριβές. Πόσο καλό πρέπει να είναι; Αρκεί να είναι καλό κατά μέσο όρο, και τίποτε περισσότερο. :citet:`Chen.Chewi.Li.ea.2023` φράσσουν την ολική μεταβολή μεταξύ των δεδομένων και της εξόδου της διακριτοποιημένης αντίστροφης SDE με το άθροισμα τριών όρων, καθέναν από τους οποίους το κεφάλαιο έχει ήδη συναντήσει ξεχωριστά. Η απόσταση της $p_T$ από τη γκαουσιανή κατανομή από την οποία ξεκινά ο δειγματολήπτης φθίνει ως $e^{-T}$, ενώ το σφάλμα διακριτοποίησης αυξάνεται με τη διάσταση και μειώνεται με το βήμα· η :numref:`sec_mdl-time-reversal` μέτρησε και τα δύο. Ο τρίτος όρος είναι η ρίζα μέσου τετραγωνικού σφάλματος του score υπό τα θορυβώδη δεδομένα, δηλαδή ακριβώς αυτό που μετρά μια απώλεια αποθορυβοποίησης πάνω από το ελάχιστο κατώφλι της. Το θεώρημα δείχνει ότι δεν υπεισέρχεται τίποτε άλλο και ζητά ελάχιστες υποθέσεις: πεπερασμένη ροπή δεύτερης τάξης των δεδομένων και ιδιότητα Lipschitz για τα score των θορυβωδών πυκνοτήτων. Δεν απαιτείται μοναδική κορυφή, οπότε καλύπτονται και οι δύο κορυφές που παγίδευσαν τη δυναμική Langevin στην :numref:`sec_mdl-langevin-sampling`.
+Σχεδόν κάθε δειγματολήπτης του κεφαλαίου εκτελέστηκε με ακριβές score, ενώ ένα εκπαιδευμένο score δεν είναι πουθενά ακριβές. Πόσο καλό πρέπει να είναι; Αρκεί να είναι καλό κατά μέσο όρο, και τίποτε περισσότερο. :citet:`Chen.Chewi.Li.ea.2023` φράσσουν την ολική μεταβολή μεταξύ των δεδομένων και της εξόδου της διακριτοποιημένης αντίστροφης SDE με το άθροισμα τριών όρων, καθέναν από τους οποίους το κεφάλαιο έχει ήδη συναντήσει ξεχωριστά. Η απόσταση της $p_T$ από την γκαουσιανή κατανομή από την οποία ξεκινά ο δειγματολήπτης φθίνει ως $e^{-T}$, ενώ το σφάλμα διακριτοποίησης αυξάνεται με τη διάσταση και μειώνεται με το βήμα· η :numref:`sec_mdl-time-reversal` μέτρησε και τα δύο. Ο τρίτος όρος είναι η ρίζα μέσου τετραγωνικού σφάλματος του score υπό τα θορυβώδη δεδομένα, δηλαδή ακριβώς αυτό που μετρά μια απώλεια αποθορυβοποίησης πάνω από το ελάχιστο κατώφλι της. Το θεώρημα δείχνει ότι δεν υπεισέρχεται τίποτε άλλο και ζητά ελάχιστες υποθέσεις: πεπερασμένη ροπή δεύτερης τάξης των δεδομένων και ιδιότητα Lipschitz για τα score των θορυβωδών πυκνοτήτων. Δεν απαιτείται μοναδική κορυφή, οπότε καλύπτονται και οι δύο κορυφές που παγίδευσαν τη δυναμική Langevin στην :numref:`sec_mdl-langevin-sampling`.
 
 <!--en:77190567-->
 ### Γέφυρες Schrödinger και εντροπική μεταφορά
@@ -164,22 +164,22 @@
 **Βιβλία και σημειώσεις διαλέξεων**
 
 <!--en:89d51682-->
-- [Nonlinear Dynamics and Chaos — Steven Strogatz](https://www.stevenstrogatz.com/books/nonlinear-dynamics-and-chaos-with-applications-to-physics-biology-chemistry-and-engineering): γεωμετρική εισαγωγή στις ροές, στα σταθερά σημεία και στην ευστάθειά τους, δηλαδή στην ύλη από την :numref:`sec_mdl-odes-solvers`.
+- [Nonlinear Dynamics and Chaos – Steven Strogatz](https://www.stevenstrogatz.com/books/nonlinear-dynamics-and-chaos-with-applications-to-physics-biology-chemistry-and-engineering): γεωμετρική εισαγωγή στις ροές, στα σταθερά σημεία και στην ευστάθειά τους, δηλαδή στην ύλη από την :numref:`sec_mdl-odes-solvers`.
 
 <!--en:a70411fb-->
-- [On Neural Differential Equations — Patrick Kidger (2022)](https://arxiv.org/abs/2202.02435): εκτενής μονογραφία για τις Neural ODE και τις ελεγχόμενες και στοχαστικές διαφορικές εξισώσεις, με πλήρη ανάπτυξη της συζυγούς μεθόδου από την :numref:`sec_mdl-neural-odes-cnf` και πρακτικές οδηγίες επιλογής μεταξύ των επιλυτών στην :numref:`sec_mdl-euler-runge-kutta`.
+- [On Neural Differential Equations – Patrick Kidger (2022)](https://arxiv.org/abs/2202.02435): εκτενής μονογραφία για τις Neural ODE και τις ελεγχόμενες και στοχαστικές διαφορικές εξισώσεις, με πλήρη ανάπτυξη της συζυγούς μεθόδου από την :numref:`sec_mdl-neural-odes-cnf` και πρακτικές οδηγίες επιλογής μεταξύ των επιλυτών στην :numref:`sec_mdl-euler-runge-kutta`.
 
 <!--en:5157c74d-->
-- [Applied Stochastic Differential Equations — Särkkä & Solin](https://users.aalto.fi/~asolin/sde-book/sde-book.pdf): εφαρμοσμένη προσέγγιση στον λογισμό Itô, στις SDE και στην εξίσωση Fokker–Planck για τις :numref:`sec_mdl-sdes` και :numref:`sec_mdl-fokker-planck-probability-flow`· οι συγγραφείς διαθέτουν ελεύθερα ολόκληρο το PDF.
+- [Applied Stochastic Differential Equations – Särkkä & Solin](https://users.aalto.fi/~asolin/sde-book/sde-book.pdf): εφαρμοσμένη προσέγγιση στον λογισμό Itô, στις SDE και στην εξίσωση Fokker–Planck για την :numref:`sec_mdl-sdes` και την :numref:`sec_mdl-fokker-planck-probability-flow`· οι συγγραφείς διαθέτουν ελεύθερα ολόκληρο το PDF.
 
 <!--en:bdd1055b-->
-- [Stochastic Differential Equations: An Introduction with Applications — Bernt Øksendal](https://link.springer.com/book/10.1007/978-3-642-14394-6): αυστηρή μαθηματική αναφορά για την κίνηση Brown, το ολοκλήρωμα Itô και τη θεωρία ύπαρξης λύσεων πίσω από την :numref:`sec_mdl-sdes`.
+- [Stochastic Differential Equations: An Introduction with Applications – Bernt Øksendal](https://link.springer.com/book/10.1007/978-3-642-14394-6): αυστηρή μαθηματική αναφορά για την κίνηση Brown, το ολοκλήρωμα Itô και τη θεωρία ύπαρξης λύσεων πίσω από την :numref:`sec_mdl-sdes`.
 
 <!--en:cc2b7925-->
-- [Numerical Solution of Stochastic Differential Equations — Kloeden & Platen](https://link.springer.com/book/10.1007/978-3-662-12616-5): το κλασικό σύγγραμμα για τις μεθόδους Euler-Maruyama, Milstein και τα σχήματα ανώτερης τάξης, καθώς και τις ισχυρές και ασθενείς τάξεις σύγκλισής τους, για το μέρος της προσομοίωσης στην :numref:`sec_mdl-sdes`.
+- [Numerical Solution of Stochastic Differential Equations – Kloeden & Platen](https://link.springer.com/book/10.1007/978-3-662-12616-5): το κλασικό σύγγραμμα για τις μεθόδους Euler-Maruyama, Milstein και τα σχήματα ανώτερης τάξης, καθώς και τις ισχυρές και ασθενείς τάξεις σύγκλισής τους, για το μέρος της προσομοίωσης στην :numref:`sec_mdl-sdes`.
 
 <!--en:21d945a4-->
-- [An Introduction to Flow Matching and Diffusion Models (MIT 6.S184 lecture notes) — Holderrieth & Erives](https://diffusion.csail.mit.edu/docs/lecture-notes.pdf): αυτοτελείς σημειώσεις που εξάγουν τα μοντέλα διάχυσης και το ταίριασμα ροής από τις SDE και την εξίσωση συνέχειας, συμπληρωματικές προς τις :numref:`sec_mdl-score-matching-diffusion-flow` και :numref:`sec_mdl-flow-matching-transport`.
+- [An Introduction to Flow Matching and Diffusion Models (MIT 6.S184 lecture notes) – Holderrieth & Erives](https://diffusion.csail.mit.edu/docs/lecture-notes.pdf): αυτοτελείς σημειώσεις που εξάγουν τα μοντέλα διάχυσης και το ταίριασμα ροής από τις SDE και την εξίσωση συνέχειας, συμπληρωματικές προς την :numref:`sec_mdl-score-matching-diffusion-flow` και την :numref:`sec_mdl-flow-matching-transport`.
 
 <!--en:e59c5bd6-->
 **Μαθήματα και οδηγοί μάθησης**
@@ -188,49 +188,49 @@
 - [MIT 6.S184: Generative AI with Stochastic Differential Equations](https://diffusion.csail.mit.edu/): διαλέξεις, διαφάνειες και εργαστήρια που δομούν ένα μοντέλο διάχυσης από τις πρώτες αρχές, ακολουθώντας τη διαδρομή από την :numref:`sec_mdl-fokker-planck-probability-flow` έως την :numref:`sec_mdl-flow-matching-transport`, με ανοιχτή άδεια διάθεσης.
 
 <!--en:d927865f-->
-- [Understanding Diffusion Models: A Unified Perspective — Calvin Luo (2022)](https://arxiv.org/abs/2208.11970): παράλληλη εξαγωγή της μεταβολικής προσέγγισης και της προσέγγισης μέσω score για τα μοντέλα διάχυσης, χρήσιμη για την :numref:`sec_mdl-score-matching-diffusion-flow`.
+- [Understanding Diffusion Models: A Unified Perspective – Calvin Luo (2022)](https://arxiv.org/abs/2208.11970): παράλληλη εξαγωγή της μεταβολικής προσέγγισης και της προσέγγισης μέσω score για τα μοντέλα διάχυσης, χρήσιμη για την :numref:`sec_mdl-score-matching-diffusion-flow`.
 
 <!--en:594ec7b6-->
-- [Flow Matching Guide and Code — Lipman et al. (2024)](https://arxiv.org/abs/2412.06264): αναλυτική αναφορά στο ταίριασμα ροής για την :numref:`sec_mdl-flow-matching-transport`, σε συνδυασμό με τη βιβλιοθήκη PyTorch [`facebookresearch/flow_matching`](https://github.com/facebookresearch/flow_matching).
+- [Flow Matching Guide and Code – Lipman et al. (2024)](https://arxiv.org/abs/2412.06264): αναλυτική αναφορά στο ταίριασμα ροής για την :numref:`sec_mdl-flow-matching-transport`, σε συνδυασμό με τη βιβλιοθήκη PyTorch [`facebookresearch/flow_matching`](https://github.com/facebookresearch/flow_matching).
 
 <!--en:d63f4e40-->
 **Θεμελιώδεις εργασίες**
 
 <!--en:c066a683-->
-- [Neural Ordinary Differential Equations — Chen et al. (NeurIPS 2018)](https://arxiv.org/abs/1806.07366): παραμετροποιεί τη δυναμική ενός δικτύου ως συνήθη διαφορική εξίσωση (ODE) και την εκπαιδεύει με τη συζυγή μέθοδο, όπως στην :numref:`sec_mdl-neural-odes-cnf`.
+- [Neural Ordinary Differential Equations – Chen et al. (NeurIPS 2018)](https://arxiv.org/abs/1806.07366): παραμετροποιεί τη δυναμική ενός δικτύου ως συνήθη διαφορική εξίσωση (ODE) και την εκπαιδεύει με τη συζυγή μέθοδο, όπως στην :numref:`sec_mdl-neural-odes-cnf`.
 
 <!--en:813c7ef8-->
-- [Generative Modeling by Estimating Gradients of the Data Distribution — Song & Ermon (NeurIPS 2019)](https://arxiv.org/abs/1907.05600): παραγωγική μοντελοποίηση βασισμένη στο score με ταίριασμα score με αποθορυβοποίηση και δειγματοληψία Langevin με ανόπτηση, για την :numref:`sec_mdl-score-matching-diffusion-flow`.
+- [Generative Modeling by Estimating Gradients of the Data Distribution – Song & Ermon (NeurIPS 2019)](https://arxiv.org/abs/1907.05600): παραγωγική μοντελοποίηση βασισμένη στο score με ταίριασμα score με αποθορυβοποίηση και δειγματοληψία Langevin με ανόπτηση, για την :numref:`sec_mdl-score-matching-diffusion-flow`.
 
 <!--en:2265ceb8-->
-- [Denoising Diffusion Probabilistic Models — Ho, Jain & Abbeel (NeurIPS 2020)](https://arxiv.org/abs/2006.11239): η διατύπωση διακριτού χρόνου του πιθανοτικού μοντέλου DDPM την οποία η :numref:`sec_mdl-score-matching-diffusion-flow` ερμηνεύει ως διακριτοποιημένη SDE.
+- [Denoising Diffusion Probabilistic Models – Ho, Jain & Abbeel (NeurIPS 2020)](https://arxiv.org/abs/2006.11239): η διατύπωση διακριτού χρόνου του πιθανοτικού μοντέλου DDPM την οποία η :numref:`sec_mdl-score-matching-diffusion-flow` ερμηνεύει ως διακριτοποιημένη SDE.
 
 <!--en:cdc87fc5-->
-- [Score-Based Generative Modeling through SDEs — Song et al. (ICLR 2021)](https://arxiv.org/abs/2011.13456): ενοποιεί το ταίριασμα score και τη διάχυση μέσω εμπρόσθιων και αντίστροφων SDE και εισάγει τη συνήθη διαφορική εξίσωση ροής πιθανότητας από την :numref:`sec_mdl-fokker-planck-probability-flow`.
+- [Score-Based Generative Modeling through SDEs – Song et al. (ICLR 2021)](https://arxiv.org/abs/2011.13456): ενοποιεί το ταίριασμα score και τη διάχυση μέσω εμπρόσθιων και αντίστροφων SDE και εισάγει τη συνήθη διαφορική εξίσωση ροής πιθανότητας από την :numref:`sec_mdl-fokker-planck-probability-flow`.
 
 <!--en:30f50e8f-->
-- [Denoising Diffusion Implicit Models — Song, Meng & Ermon (ICLR 2021)](https://arxiv.org/abs/2010.02502): ο ντετερμινιστικός δειγματολήπτης DDIM στην :numref:`sec_mdl-score-matching-diffusion-flow`, ο οποίος επαναχρησιμοποιεί ένα εκπαιδευμένο μοντέλο DDPM με λιγότερα βήματα.
+- [Denoising Diffusion Implicit Models – Song, Meng & Ermon (ICLR 2021)](https://arxiv.org/abs/2010.02502): ο ντετερμινιστικός δειγματολήπτης DDIM στην :numref:`sec_mdl-score-matching-diffusion-flow`, ο οποίος επαναχρησιμοποιεί ένα εκπαιδευμένο μοντέλο DDPM με λιγότερα βήματα.
 
 <!--en:4f139db9-->
-- [Flow Matching for Generative Modeling — Lipman et al. (ICLR 2023)](https://arxiv.org/abs/2210.02747): εκπαίδευση συνεχών ροών χωρίς προσομοίωση μέσω παλινδρόμησης πάνω σε δεσμευμένα διανυσματικά πεδία, η μέθοδος στην :numref:`sec_mdl-flow-matching-transport`.
+- [Flow Matching for Generative Modeling – Lipman et al. (ICLR 2023)](https://arxiv.org/abs/2210.02747): εκπαίδευση συνεχών ροών χωρίς προσομοίωση μέσω παλινδρόμησης πάνω σε δεσμευμένα διανυσματικά πεδία, η μέθοδος στην :numref:`sec_mdl-flow-matching-transport`.
 
 <!--en:b2ee27b6-->
-- [Flow Straight and Fast: Rectified Flow — Liu, Gong & Liu (ICLR 2023)](https://arxiv.org/abs/2209.03003): ευθύγραμμες τροχιές παρεμβολής και Reflow για δειγματοληψία λίγων βημάτων, για την :numref:`sec_mdl-flow-matching-transport`.
+- [Flow Straight and Fast: Rectified Flow – Liu, Gong & Liu (ICLR 2023)](https://arxiv.org/abs/2209.03003): ευθύγραμμες τροχιές παρεμβολής και Reflow για δειγματοληψία λίγων βημάτων, για την :numref:`sec_mdl-flow-matching-transport`.
 
 <!--en:959bee44-->
 **Άρθρα ιστολογίων και οπτικές επεξηγήσεις**
 
 <!--en:47132f47-->
-- [Generative Modeling by Estimating Gradients of the Data Distribution — Yang Song](https://yang-song.net/blog/2021/score/): η παρουσίαση του ίδιου του συγγραφέα που συνδέει το ταίριασμα score, τη δυναμική Langevin και την εικόνα των SDE από την :numref:`sec_mdl-score-matching-diffusion-flow` για την κατανομή των δεδομένων, με επεξηγηματικά σχήματα.
+- [Generative Modeling by Estimating Gradients of the Data Distribution – Yang Song](https://yang-song.net/blog/2021/score/): η παρουσίαση του ίδιου του συγγραφέα που συνδέει το ταίριασμα score, τη δυναμική Langevin και την εικόνα των SDE από την :numref:`sec_mdl-score-matching-diffusion-flow` για την κατανομή των δεδομένων, με επεξηγηματικά σχήματα.
 
 <!--en:15e13d3e-->
-- [What are Diffusion Models? — Lilian Weng](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/): επισκόπηση των μοντέλων διάχυσης από το DDPM έως τις SDE με κλίση λογαριθμικής πυκνότητας και την καθοδήγηση, ενημερωμένη έως το 2024, για την :numref:`sec_mdl-score-matching-diffusion-flow`.
+- [What are Diffusion Models? – Lilian Weng](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/): επισκόπηση των μοντέλων διάχυσης από το DDPM έως τις SDE με κλίση λογαριθμικής πυκνότητας και την καθοδήγηση, ενημερωμένη έως το 2024, για την :numref:`sec_mdl-score-matching-diffusion-flow`.
 
 <!--en:de445ead-->
-- [Perspectives on Diffusion — Sander Dieleman](https://sander.ai/2023/07/20/perspectives.html): δείχνει πώς ένα μοντέλο διάχυσης λειτουργεί ταυτόχρονα ως αποθορυβοποιητής, εκτιμητής score, επιλυτής αντίστροφης SDE και ροή, δηλαδή το λεξικό αντιστοιχίσεων στην :numref:`sec_mdl-score-velocity-dictionary`.
+- [Perspectives on Diffusion – Sander Dieleman](https://sander.ai/2023/07/20/perspectives.html): δείχνει πώς ένα μοντέλο διάχυσης λειτουργεί ταυτόχρονα ως αποθορυβοποιητής, εκτιμητής score, επιλυτής αντίστροφης SDE και ροή, δηλαδή το λεξικό αντιστοιχίσεων στην :numref:`sec_mdl-score-velocity-dictionary`.
 
 <!--en:b5b5d4a7-->
-- [The Annotated Diffusion Model — Hugging Face](https://huggingface.co/blog/annotated-diffusion): υλοποίηση του DDPM γραμμή προς γραμμή σε PyTorch, η οποία συνδέει τα μαθηματικά από την :numref:`sec_mdl-score-matching-diffusion-flow` με εκτελέσιμο κώδικα.
+- [The Annotated Diffusion Model – Hugging Face](https://huggingface.co/blog/annotated-diffusion): υλοποίηση του DDPM γραμμή προς γραμμή σε PyTorch, η οποία συνδέει τα μαθηματικά από την :numref:`sec_mdl-score-matching-diffusion-flow` με εκτελέσιμο κώδικα.
 
 <!--en:48a210aa-->
 [Συζητήσεις](https://d2l.discourse.group/t/36870)

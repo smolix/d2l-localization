@@ -1,0 +1,3 @@
+- `fb800885`: style.md §1: replace light-verb calque κάνει δέσμευση with active verb δεσμεύεται
+- `3e444837`: style.md §1: replace light-verb calque κάνει δέσμευση with active verb δεσμεύεται
+- `98feba81`: style.md §9 & _qa_lint_el: retain original English example phrase on slide, clearing SLIDE_2P_LEAK

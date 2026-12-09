@@ -1,0 +1,1 @@
+- `7e8e86cf`: Use canonical noun διαταραχή per docs/el/decisions.md instead of verb stem διαταράξ-

@@ -1,0 +1,2 @@
+- `2e15e121`: direct :citet: subject without article (§4)
+- `e235f60e`: idiomatic book-part reference

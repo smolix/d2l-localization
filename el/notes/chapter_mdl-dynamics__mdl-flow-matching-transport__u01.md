@@ -1,0 +1,7 @@
+- `6a93b6e6`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `49e2a7bf`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `794b3b72`: §2 mandatory final -ν before digraph γκ; §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `20278f14`: §4 masculine table cross-reference inside parentheses requires βλ.
+- `ad7ffbae`: §2 mandatory final -ν before digraph γκ
+- `5ca1050f`: §2 mandatory final -ν before digraph γκ
+- `d5ed02ce`: §8 lowercase theorem/proposition parenthetical title across Ch. 38

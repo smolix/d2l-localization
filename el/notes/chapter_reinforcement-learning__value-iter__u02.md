@@ -19,3 +19,7 @@
 - bd399c64: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
 - f74ed5d1: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
 - e78824b7: RL state/action value is rendered as «αξία» (distinct from attention value «τιμή»).
+- `664cb022`: L2/typography: lowercase non-acronym word after colon in slide title matching bundle-wide Greek sentence-case convention (§3)
+- `64155355`: L1/numbers: avoid mixed alphanumeric ordinal '6η'; match source 'on sweep 6' as 'στη σάρωση 6' (§6, §7.4)
+- `c01a676b`: L1/register: replace colloquial 'Φράξιμο' with mathematical 'Άνω φράγμα'
+- `8e5a53e1`: L2/typography: lowercase non-acronym word after colon in slide title matching bundle-wide Greek sentence-case convention (§3)

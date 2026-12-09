@@ -1,0 +1,4 @@
+- `4ec45e61`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `5ced3d7c`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `47df5cc5`: L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `2c81a0f1`: L1/style: drop calqued indefinite article in heading/title (§1, §3)

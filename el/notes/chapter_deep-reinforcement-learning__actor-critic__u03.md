@@ -1,0 +1,5 @@
+- `e8a07d4c`: L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `76c9f2ba`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `4de61cbf`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `3a8207d9`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `213baf08`: L1/glossary: use canonical noun 'μεροληψία' for statistical 'biases'

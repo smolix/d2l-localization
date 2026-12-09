@@ -1,0 +1,1 @@
+- `c5634f2d`: §2 mandatory final -ν before digraph γκ

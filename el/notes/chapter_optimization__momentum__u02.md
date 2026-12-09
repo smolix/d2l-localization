@@ -2,3 +2,4 @@
 
 - 0382e49d: "Key" in "Key Property" means "main/core" («Βασική ιδιότητα»), not attention key (`κλειδί`).
 - e63032a0: "sweep" refers to a hyperparameter grid sweep («εκτελούμε σάρωση»), consistent with `sweep → σάρωση`.
+- `41e3027e`: style.md §5.5 & _qa_lint_el: no added English gloss in exercise

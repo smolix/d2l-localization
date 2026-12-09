@@ -1,0 +1,2 @@
+- `dbce9cfe`: §5.4/§15.4 matrix commutation is αντιμετατίθεται
+- `bea92a39`: §5.4/§15.4 matrix commutation is αντιμετατίθενται

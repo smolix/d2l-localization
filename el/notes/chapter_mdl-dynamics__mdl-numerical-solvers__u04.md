@@ -1,0 +1,3 @@
+- `f96333d6`: §1 formal academic register without colloquial elisions
+- `326727c5`: §1 formal academic register without colloquial elisions
+- `65ad4bbd`: §2 mandatory final -ν before Latin proper name

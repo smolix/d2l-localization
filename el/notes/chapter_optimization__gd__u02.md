@@ -1,0 +1,1 @@
+- `70f552e9`: decisions.md: steepest descent -> ταχύτερη κάθοδος (consistent with muon.md)

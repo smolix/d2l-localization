@@ -1,0 +1,5 @@
+- `986eb32f`: §9 & §15.3: Topic H1 headings take no leading articles, harmonizing with all 8 other H1 headings in Chapter 5.
+- `bf206375`: §5.5 Rule 4: Drop inflected participial gloss '(registered)'; canonical noun '(registry)' appears immediately below in #52e05fa0.
+- `7d26260e`: §5.5 Rule 4: Do not mix an ad-hoc Greek example phrase and plural English gloss inside one parenthetical; gloss canonical singular '(residual connection)' at its definition in #2a0a81d5.
+- `f5a977e9`: §1 & §10.3: Replace heavy translationese 'Όσον αφορά αυτές τις λειτουργίες' with concise idiomatic 'Για αυτές τις λειτουργίες'.
+- `2f7264e4`: §9 & §15.3: Align cover slide title line with canonical article-free section H1.

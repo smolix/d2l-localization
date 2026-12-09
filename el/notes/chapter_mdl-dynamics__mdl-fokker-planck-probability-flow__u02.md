@@ -1,0 +1,3 @@
+- `4bc28830`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `ad9a3717`: §5.4 avoid colloquial μαθημένος; use εκπαιδευμένο
+- `c3c4c136`: §15.2 eliminate dangling 3-participle -οντας stack on slide

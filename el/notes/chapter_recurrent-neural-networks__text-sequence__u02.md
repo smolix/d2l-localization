@@ -6,3 +6,4 @@
 - ab94b41d: English "contractions" (`'s`, `'ve`, `'ll`) means linguistic contractions (`συντμήσεις`), not tensor contraction (`συστολή`).
 - 6b224def: English "gain" ("gain in compression") means general gain (`κέρδος`), not initialization/normalization `gain` (`απολαβή`); rendered "4,000th merge" as `η συγχώνευση 4.000` keeping the digit separate per el/style.md §6–§7.
 - b73e8d96: English "gain" ("Logarithmic gain per doubling") means general gain (`κέρδος`), not initialization/normalization `gain` (`απολαβή`).
+- `8fb6d105`: style.md §9 & _qa_lint_el: remove imperative Παρατηρήστε on content slide

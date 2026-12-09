@@ -1,0 +1,4 @@
+- `a3930210`: Harmonize tightens the bound to καθιστά το φράγμα πιο σφικτό (decisions.md)
+- `3b8f10b6`: Harmonize bound slack to χαλαρότητα (decisions.md)
+- `3434f65c`: Harmonize tight bound to σφικτό (decisions.md)
+- `29a65e98`: Harmonize tight bound to σφικτό (decisions.md)

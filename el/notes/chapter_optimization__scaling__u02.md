@@ -1,0 +1,3 @@
+- `69e119cb`: style.md §1, §5.2 & §9: omit indefinite article έναν in heading; feminine η μP
+- `268db817`: glossary alignment & style.md §2: dot product -> εσωτερικό γινόμενο with enclitic double accent γινόμενό τους
+- `fa248568`: orthography: εκ before consonant κ (εκ κατασκευής)

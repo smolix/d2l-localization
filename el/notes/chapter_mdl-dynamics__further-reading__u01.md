@@ -1,0 +1,4 @@
+- `25736441`: §3 avoid stacking multiple ano teleia (·) as list separators in one sentence
+- `85c914c1`: §1 formal academic register without colloquial elisions
+- `5a42a7b9`: §5.2 plural loanword takes -s (οι transformers)
+- `80d6cc3a`: §5.2 plural loanword takes -s (τα tokens); §5.2 plural loanword takes -s (Τα tokens)

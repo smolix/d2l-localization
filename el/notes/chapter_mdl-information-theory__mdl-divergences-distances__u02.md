@@ -1,0 +1,6 @@
+- `9306d0fc`: Harmonize tight bound to academic σφικτή (decisions.md)
+- `01d859ab`: Harmonize tight bound to academic σφικτό (decisions.md)
+- `22062bea`: Harmonize tightest pair to academic πιο σφικτό (decisions.md)
+- `cddb9623`: Remove conversational Παρατηρήστε from content slide (§9)
+- `b5378fe9`: Replace colloquial φράξιμο with academic φραγή in slide title (§5.4, §9)
+- `398ee9f9`: Harmonize Σφιχτότητα to academic Σφικτότητα in slide title (decisions.md)

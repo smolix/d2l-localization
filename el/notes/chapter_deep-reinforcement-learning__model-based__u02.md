@@ -1,0 +1,7 @@
+- `f47fca04`: L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `4916ff17`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13); L2/terminology: harmonize MPC to 'προβλεπτικός έλεγχος μοντέλου' (decisions.md)
+- `d1088e90`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `3fe68179`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13)
+- `15ef39a8`: L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `18a88977`: L2/terminology: harmonize MPC to 'Προβλεπτικός έλεγχος μοντέλου' (decisions.md)
+- `62400eca`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)

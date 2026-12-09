@@ -1,0 +1,6 @@
+- `057214b1`: §2 mandatory final -ν before digraph γκ
+- `fb9bc8e8`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `4f35355f`: §2 mandatory final -ν before digraph γκ; §5.4 avoid colloquial μαθημένος; use εκπαιδευμένο
+- `e2c48d04`: §5.4 avoid colloquial μαθημένος; use εκπαιδευμένο
+- `9bdd861c`: §8 canonical articleless heading for Limits of a Single Noise Level
+- `2d4b4db7`: §5.4 avoid colloquial μαθημένος; use εκπαιδευμένο

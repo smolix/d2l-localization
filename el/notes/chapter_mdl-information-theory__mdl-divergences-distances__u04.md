@@ -1,0 +1,2 @@
+- `32ff2231`: Harmonize tight inequality to academic σφικτή (decisions.md)
+- `16f7f244`: Harmonize tighter inequality to academic πιο σφικτή (decisions.md)

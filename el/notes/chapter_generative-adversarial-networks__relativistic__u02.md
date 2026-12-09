@@ -1,0 +1,7 @@
+- `af38e704`: direct :citet: subject without article (§4)
+- `c88714c2`: direct :citet: subject without article (§4)
+- `108672dd`: relative clause with direct :citet: subject (§4)
+- `90c57ade`: keep 1D (§5.3)
+- `6a6444c0`: keep 2D (§5.3)
+- `5e65481b`: keep 1D (§5.3)
+- `b4df2e32`: telegraphic slide_text register without 2nd-person σας (§9)

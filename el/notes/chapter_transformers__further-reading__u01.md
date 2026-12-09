@@ -1,0 +1,2 @@
+- `66927834`: Style §2: feminine accusative demonstrative 'αυτήν' retains final -ν before voiceless stop τ.
+- `bca33215`: Layer 2 lexical harmonization with moe.md ('πάντα ενεργός κοινόχρηστος ειδικός' for 'always-active shared expert').

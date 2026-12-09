@@ -1,0 +1,8 @@
+- `4f4d0fa3`: L2/terminology: harmonize 'bandit' -> 'ληστής' (el.jsonl/decisions.md) and drop indefinite article in heading (§3)
+- `e25527a6`: L2/terminology: harmonize 'two-armed bandit' -> 'ληστής δύο βραχιόνων' across Ch. 14–15
+- `878254ba`: L1/register: use formal unelided 'για αυτ-' in academic prose (§1, §4)
+- `c577d488`: L2/terminology: harmonize UCB 'bonus' referencing sec_exploration to 'πριμ' (decisions.md)
+- `bb964254`: L2/terminology: harmonize 'bandit' -> 'ο ληστής' across Ch. 14–15
+- `75a22ff4`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `b1b9095f`: L2/terminology: harmonize '1-step bandit' -> 'ληστή 1 βήματος'
+- `a4167b05`: L2/terminology: harmonize '2-armed bandit' -> 'ληστή 2 βραχιόνων'

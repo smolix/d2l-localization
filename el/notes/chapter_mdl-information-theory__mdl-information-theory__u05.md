@@ -1,0 +1,3 @@
+- `67265319`: Direct :citet: subject syntax without 'Οι συγγραφείς σε' (§4)
+- `720a9793`: Direct :citet: subject syntax (§4) and lowercase ενότητα 2.1 clearing stray-decimal lint
+- `bd46fede`: Use canonical glossary term γκαουσιανής κατανομής for Gaussian distribution

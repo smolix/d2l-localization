@@ -1,0 +1,2 @@
+- `36b5f72e`: L1/lint: remove forbidden English gloss in exercise (§5.5)
+- `b2493278`: L1/lint: remove multiple spaced en-dashes and forbidden English glosses in exercise (§3, §5.5)

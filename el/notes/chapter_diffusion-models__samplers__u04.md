@@ -1,0 +1,2 @@
+- `512c2a12`: direct :citet: subject without article (§4)
+- `ec7506f3`: keep English Section label in attribution (§9)

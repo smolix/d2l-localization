@@ -20,3 +20,4 @@
 - 2ce38032: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
 - d7967fea: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
 - 54c6716a: RL state/action value is rendered as «αξία» (matching συνάρτηση αξίας), distinct from attention value «τιμή».
+- `8a29f13b`: L1/punctuation: avoid chaining two or more Greek semicolons '·' in a single sentence (§3, §13.12)

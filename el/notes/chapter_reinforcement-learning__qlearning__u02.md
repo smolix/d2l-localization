@@ -11,3 +11,11 @@
 - 0263a7de: RL state/action value rendered as «αξία» (distinct from numeric value «τιμή»).
 - d884c02c: 'returns the first index' uses the verb 'return' (επιστρέφει), not RL return.
 - 2ae3818e: 'returns index 0' uses the verb 'return' (επιστρέφει), not RL return.
+- `6ea8a72c`: L2/terminology: replace forbidden 'μαθημένος' with 'εκπαιδευμένος' (§5.4, §13.13)
+- `61cd5ba2`: L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `cf3e4aa1`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4); L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)
+- `c66251ee`: L2/typography: write 'Η ε-άπληστη πολιτική...' with lowercase Greek epsilon 'ε-' matching exploration.md
+- `69ef0087`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `0a8bd8c1`: L2/terminology: replace forbidden 'μαθημένων' with 'εκπαιδευμένων' (§5.4, §13.13)
+- `12205e5f`: L2/terminology: replace forbidden 'μαθημένων' with 'εκπαιδευμένων' (§5.4, §13.13)
+- `f11a23a3`: L2/terminology: replace forbidden 'Μαθημένος' with 'Εκπαιδευμένος' (§5.4, §13.13)

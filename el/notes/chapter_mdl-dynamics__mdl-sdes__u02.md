@@ -1,0 +1,2 @@
+- `59fc8cc0`: §1 formal academic register without colloquial elisions
+- `7d4392d9`: §3 keep abbreviation βλ. strictly inside parentheses

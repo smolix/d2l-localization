@@ -1,0 +1,7 @@
+- `4cf7227a`: Replace calque Μαθημένη with Εκπαιδευόμενη in heading (§5.4)
+- `3a5bd207`: Replace calques μαθημένος/υπερεκτωνπροτέρων, use en dash in symmetric compound, and direct :citet: syntax (§3, §4, §5.4)
+- `d22a5b6d`: Replace calque μαθημένη (§5.4) and fix feminine grammatical gender of η στενωπός
+- `c8d02af2`: Direct :citet: subject syntax without 'οι συγγραφείς σε' (§4)
+- `9cf578d6`: Direct :citet: subject syntax without 'οι συγγραφείς σε' (§4)
+- `5d2dbe48`: Use canonical glossary term κανόνες της αλυσίδας for chain rules
+- `ebed8555`: Harmonize MMD to canonical μέγιστη απόκλιση μέσων τιμών (glossary)

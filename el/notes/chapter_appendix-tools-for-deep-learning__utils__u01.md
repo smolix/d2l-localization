@@ -5,3 +5,4 @@
 - 82a4415a, 292e2397: "stack frame" refers to the call stack (στοίβα), not tensor stacking (στοίβαξη).
 - e3cb32ee: "color norms" refers to matplotlib color normalization/scaling (κλίμακες χρωμάτων), not mathematical norms (νόρμα).
 - f857136c, 5d93bf09, 614c641d, 7a4580ad: "return(s)" / "returned" are the function-return verb (επιστρέφω), not the RL return (απόδοση).
+- `b4e1bc19`: §5.4 mathematical rounding is στρογγυλεύει

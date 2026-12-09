@@ -1,0 +1,3 @@
+- `155bcc5f`: L1/lint: use Greek decimal comma in prose/caption ('1,13') per §6
+- `95dc4a84`: L1/style: drop calqued indefinite article in heading/title (§1, §3)
+- `1354c8cb`: L1/register: replace colloquial elided 'γι' αυτ-' with formal academic Greek (§1, §4)

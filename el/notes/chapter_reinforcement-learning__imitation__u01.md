@@ -1,0 +1,2 @@
+- `599c107e`: L1/punctuation: avoid chaining two or more Greek semicolons '·' in a single sentence (§3, §13.12)
+- `2c4e9eab`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

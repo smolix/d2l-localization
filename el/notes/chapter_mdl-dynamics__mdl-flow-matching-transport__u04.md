@@ -1,0 +1,1 @@
+- `76ee7482`: §2 enclitic accent on proparoxytone μερίδιό τους

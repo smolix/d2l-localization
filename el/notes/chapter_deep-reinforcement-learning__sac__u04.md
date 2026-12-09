@@ -1,0 +1,12 @@
+- `cd024928`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `7fd7d762`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13)
+- `0ea71f26`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13)
+- `abf9f08e`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13)
+- `a9884e84`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13)
+- `03df6812`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13)
+- `0ed24a86`: L1/register: use formal unelided 'για αυτ-' in academic prose (§1, §4)
+- `3d5c2b80`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13)
+- `ff697da5`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευόμενος' / verbal clause (§5.4, §13.13)
+- `ebde68c7`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)
+- `ebde68c7-2`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)
+- `cb175832`: L1/glossary: render 'Tanh Log-Det Jacobian' with canonical 'ιακωβιανού πίνακα' and replace '&' with 'και'

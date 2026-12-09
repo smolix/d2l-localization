@@ -1,0 +1,4 @@
+- `59667d0f`: L1/terminology: replace 'παρεκτείνει' ('prolongs') with mathematical 'κάνει παρεκβολή' ('extrapolates')
+- `3547baff`: L2/terminology: harmonize 'five-action bandit' -> 'ληστή πέντε δράσεων'
+- `693808f2`: L1/style: drop calqued indefinite article in heading/title (§1, §3)
+- `e63cf181`: L2/terminology: harmonize 'five-action bandit' -> 'ληστή πέντε δράσεων'

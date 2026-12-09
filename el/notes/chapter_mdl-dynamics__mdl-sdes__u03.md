@@ -1,0 +1,4 @@
+- `78af57e3`: §1 formal academic register without colloquial elisions
+- `64c36531`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `0fcbf466`: §15.3 canonical kicker for Core Theorem
+- `ff48566c`: §8 lowercase theorem/proposition parenthetical title across Ch. 38

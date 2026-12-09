@@ -4,3 +4,5 @@
 - 2f3f25a5: "returns" is the verb «επιστρέφει» (retrieval system), not the RL return noun «απόδοση»; "Model" is the verb «Μοντελοποιήστε», not the noun «μοντέλο».
 - eef7d563: "align with" is geometric vector alignment («ευθυγραμμίζεται με»), not broadcasting shape alignment («στοίχιση») from el/decisions.md.
 - a770551a: "orders" is execution sequence order («σειρές»), per el/style.md §10.1, not tensor order («τάξη») from el/decisions.md.
+- `21bae1e5`: Ορολογική συνέπεια με «ανάλυση» διανύσματος σε ορθογώνιες συνιστώσες
+- `582ab067`: Διατήρηση τελικού -ν στην αιτιατική «αυτήν» πριν από «τ» («αυτήν τη(ν)», style.md §2)

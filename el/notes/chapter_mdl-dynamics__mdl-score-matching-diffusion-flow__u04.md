@@ -1,0 +1,7 @@
+- `b633571d`: §5.2/§5.5 appositive invariant acronym DDIM without parenthetical heading gloss
+- `92be2562`: §5.5 lowercase common-noun English gloss with comma before acronym
+- `897a729c`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `385f5529`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `0c5be765`: §8 lowercase theorem/proposition parenthetical title across Ch. 38
+- `f38285fc`: §1 formal academic register without colloquial elisions
+- `c5957d32`: §5.4 avoid colloquial μαθημένος; use εκπαιδευμένο

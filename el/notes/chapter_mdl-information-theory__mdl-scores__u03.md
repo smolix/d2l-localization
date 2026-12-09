@@ -1,0 +1,6 @@
+- `c89a8cd4`: Harmonize MMD and reproducing kernel feature space to canonical Greek terms (decisions.md, glossary)
+- `0e658cf2`: Replace participial calque βασισμένες στο score with με βάση το score (§10.2)
+- `d8ebabde`: Replace calque μαθημένος (§5.4) and harmonize generative model generator to masculine γεννήτορας (§10.1)
+- `d214fa49`: Replace participial calque Βασισμένες στο score with Με βάση το score (§10.2)
+- `2c1f2751`: Harmonize sample generator to masculine γεννήτορας δειγμάτων (§10.1, decisions.md)
+- `00ef99f1`: Replace participial calque βασισμένες στο score with με βάση το score in slide title (§10.2)

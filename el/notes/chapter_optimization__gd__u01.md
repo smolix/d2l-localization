@@ -1,0 +1,1 @@
+- `47e4b056`: decisions.md: differentiable -> διαφορίσιμος

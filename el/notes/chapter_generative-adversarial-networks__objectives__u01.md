@@ -1,0 +1,6 @@
+- `1f477316`: keep 1D and 2D (§5.3)
+- `55a85e78`: keep 2D (§5.3)
+- `48ec9dd4`: at most one spaced en dash per block (§3)
+- `c21b2e3b`: replace '&' with 'και' (§3, §9)
+- `12f3df2b`: replace '&' with 'και' (§3, §9)
+- `2367903b`: keep 2D (§5.3)

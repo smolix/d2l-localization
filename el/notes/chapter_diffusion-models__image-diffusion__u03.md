@@ -1,0 +1,8 @@
+- `d4afab61`: avoid εκμαθημένα matching §15.3
+- `7f521943`: formal academic register (§2)
+- `ea00bf76`: relative clause with direct :citet: subject (§4)
+- `b9b4ebcb`: relative clause with direct :citet: subject (§4)
+- `3fba772a`: formal academic register (§2)
+- `21555037`: relative clause with direct :citet: subject (§4)
+- `1a255709`: replace '&' with 'και' (§3, §9)
+- `d5b0bfed`: replace '&' with 'και' (§3, §9)

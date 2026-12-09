@@ -1,0 +1,9 @@
+- `4eda153a`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13); L1/citations: integrate :citet: directly as bare author-year subject without 'σε'/'η εργασία' per §4
+- `002d967e`: L1/style: drop calqued indefinite article in heading/title (§1, §3)
+- `b1b32769`: L1/lint: avoid bare parenthetical masculine table :numref:; use '(βλ. :numref:...)' (§4)
+- `082db8d0`: L1/punctuation: avoid chaining two or more Greek semicolons '·' in a single sentence (§3, §13.12)
+- `ad3fc336`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)
+- `30a955ef`: L2/terminology: harmonize 'bandit gradient' -> 'κλίση ληστή'
+- `a0a2e01f`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)
+- `86f8f25e`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)
+- `926baf0f`: L2/terminology: replace pedagogical calque 'εκμαθημένος' with 'εκπαιδευμένος' across RL/DRL chapters (§5.4, §13.13)

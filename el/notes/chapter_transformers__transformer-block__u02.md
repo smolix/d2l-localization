@@ -1,0 +1,3 @@
+- `f916b73a`: Style §5.5 & §10.3: place '(gated linear unit)' immediately after 'γραμμική μονάδα με πύλη' and replace 'η οποία' with 'που'.
+- `d646c5ec`: Style §10.3: replace translationese relative 'το οποίο' with 'που'.
+- `a9c38797`: Style §3: remove comma before declarative 'ότι' clause.

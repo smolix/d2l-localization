@@ -1,0 +1,7 @@
+- `09037f16`: Direct :citet: subject syntax without 'Οι συγγραφείς σε' (§4)
+- `ca692b58`: Direct :citet: subject syntax without 'Η μονογραφία' (§4)
+- `04881087`: Direct :citet: subject syntax (§4) and replace calque μαθημένος with εκπαιδευμένος (§5.4)
+- `1f2dd48b`: Use canonical invariant model name Wasserstein GAN (glossary)
+- `295af25a`: Direct :citet: subject syntax without 'στην εργασία' wrapper (§4)
+- `7f1cebf5`: Fix nominative case and canonical NTUA term κατάβαση κλίσης in heading
+- `c2cab908`: Harmonize RKHS to canonical χώρος Hilbert αναπαράγοντος πυρήνα (decisions.md)

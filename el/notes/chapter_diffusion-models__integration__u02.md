@@ -1,0 +1,8 @@
+- `5d08d962`: direct :citet: subject without article (§4)
+- `d911a327`: tab_ ref in parens takes βλ. (§4); direct :citet: subject without article (§4)
+- `fcd347d3`: avoid εκμαθημένο (§5.4, §15.3)
+- `7d579c3a`: rounding -> στρογγύλευση (§5.4, §15.4)
+- `19ba1928`: avoid εκμαθημένο (§5.4)
+- `9e22d402`: replace '&' with 'και' (§3, §9)
+- `434a9f80`: preserve digit 1 from 1-point (§6, §7.4)
+- `0cf4e516`: avoid εκμαθημένου (§5.4)

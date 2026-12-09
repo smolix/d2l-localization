@@ -5,3 +5,4 @@
 - a8882872: "fit better" means being a better match (ταιριάζουν καλύτερα), not statistical model fitting.
 - 7a50909d, 4c633ee7: "returns" refers to a Python function's return value (επιστρέφει), not RL return (απόδοση), per el/style.md §10.1.
 - c11ca6a7: "Query" refers to reading package metadata (Ανάγνωση), not an attention query.
+- `cc705585`: §15.3 telegraphic slide register (remove 2P leak)

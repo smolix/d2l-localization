@@ -1,0 +1,1 @@
+- `8a68ba3a`: Telegraphic nominal phrasing on content slide instead of 2nd-person imperative (§9)

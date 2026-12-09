@@ -1,0 +1,3 @@
+- `50d58468`: invariant neuter το dropout (§5.2)
+- `5d8c457d`: direct :citet: subject without article (§4)
+- `556a8987`: direct :citet: subject without article (§4)

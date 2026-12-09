@@ -1,0 +1,2 @@
+- `c48b5ef8`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)
+- `069d56a1`: L1/grammar: avoid passive calque of active deponent verb 'επισκέπτομαι' (§4)

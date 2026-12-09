@@ -1,0 +1,6 @@
+- `46798c9f`: direct :citet: subject without article (§4)
+- `e455afc8`: keep 2D (§5.3)
+- `42b4cb5e`: direct :citet: subject (§4)
+- `67148fec`: relative clause with direct :citet: subject (§4)
+- `ba7ee6ef`: neuter στο \mathbb{R} for bare 1D R (§15.1)
+- `a05054a7`: replace '&' with 'και' (§3, §9)

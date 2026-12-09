@@ -1,0 +1,5 @@
+- `0189a65d`: Avoid colloquial elision κι αν in academic register (§1)
+- `a0cf9fba`: Direct :citet: subject syntax without 'Οι συγγραφείς σε' (§4)
+- `024a6e2e`: Use canonical glossary term λογαριθμική πιθανοφάνεια for log likelihood
+- `766e626a`: Include canonical statistical bias term μεροληψία for coin bias
+- `c1efbf3f`: Replace colloquial φράξιμο with academic φραγή in slide title (§5.4, §9)

@@ -1,0 +1,1 @@
+- `2baa70c8`: Replace ambiguous 2nd-person Έχετε υπόψη ότι in prose with unambiguous 1st-person plural authorial Ας έχουμε υπόψη ότι (style.md §5.5)

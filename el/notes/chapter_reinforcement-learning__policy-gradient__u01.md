@@ -1,0 +1,1 @@
+- `64a6a941`: L1+L2/typography: replace English '&' with 'και' in Greek prose, headings, kickers, and tables (§3)

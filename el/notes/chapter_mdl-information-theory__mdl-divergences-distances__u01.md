@@ -1,0 +1,1 @@
+- `f2fb3d0b`: Fix nominative ο :numref:`tab_*` to accusative στον :numref:`tab_*` (§4)

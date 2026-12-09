@@ -1,0 +1,2 @@
+- `70bec6aa`: Harmonize tight bound to academic σφικτό (decisions.md)
+- `f32d6c05`: Harmonize Σφιχτό to academic Σφικτό in summary table (decisions.md)

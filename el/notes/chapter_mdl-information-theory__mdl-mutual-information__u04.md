@@ -1,0 +1,4 @@
+- `0b1b220c`: Replace paired spaced en dashes with parentheses (§3)
+- `634e091e`: Replace paired spaced en dashes with commas (§3)
+- `a02b1212`: Harmonize Pointwise MI to Σημειακή MI in summary table (decisions.md)
+- `25ba3240`: Use ορθότητα ελέγχου for test accuracy in summary table (§10.1, decisions.md)
