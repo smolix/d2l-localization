@@ -4,3 +4,4 @@
 - 31669e4b, c6d24978, 128cf7f9, 9b14c73c: حيث added inside the parenthesis so that an Arabic word separates two left-to-right runs (style §3.2).
 - 012e7947: the class noun الصيغة stands outside the bold before **fp32**, **fp16**, **bf16** (style §15.5).
 - 0f82036a: warning "trace → أثر المصفوفة" is a false match; "without a trace" is the idiom (دون أثر), not the matrix trace.
+- `c6fc45f0`: §15.8 remove duplicate cross-chapter English gloss (already glossed in mdl-gradient-based-optimization.md#8bf0f06f)

@@ -7,3 +7,4 @@
 - 597eb530: the clause order is changed so that the sentence ends with the book title; the protected tokens keep their order.
 - 941cbeb7: glossary warnings are false matches: النماذج اللغوية الكبيرة is the broken plural of نموذج لغوي كبير, and "sampling $x_1$" is written with the verb يسحب (style §5.3).
 - 60ddaf47, b9080919: "tokens" is present as رمزًا مميزًا (accusative with tanwin after a symbolic count) and as رموز BPE المميزة (the Latin name stands between noun and adjective); the check does not match these forms.
+- `ea0d00aa`: Verb-first MSA clause instead of SVO cleft '*X* هو ما يقدم' (§1)

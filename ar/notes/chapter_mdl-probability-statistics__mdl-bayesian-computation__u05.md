@@ -9,3 +9,8 @@
 - d2a43501, 9e36a305: these slide titles keep the page title الحوسبة البايزية; the chapter index wrote الحساب البايزي in a slide parenthesis (see problems reported by the translator).
 - 4bcf8211: warning "traces" is a false match: trace plots (منحنيات التتبع, lexicon), not the matrix trace.
 - 5840c830: warning "independence" is a false match: "independence sampler" is rendered خوارزمية أخذ العينات بالاقتراح المستقل (the proposal is independent of the current state), so the noun استقلال does not appear.
+- `b69318d0`: Citations & RTL §9.1/§17.3: move :cite: to clause end after Arabic words to prevent touching parentheses ') (' with (:numref:); intentional ref reorder.
+- `7397c8b0`: Fix PANDOC_LIST_XREF_WRAP lint issue: keep :exref: off the start of a list continuation line.
+- `c17f3a86`: RTL BiDi §3.2: separate adjacent math and inline code runs with Arabic words.
+- `2cfd0af2`: RTL BiDi §3.2: insert Arabic word between Latin acronym MAP and parenthesized math.
+- `c947eb0e`: Orthography §3.3 & §4: keep attached conjunction و inside **…** emphasis markers and tighten nominal phrasing.

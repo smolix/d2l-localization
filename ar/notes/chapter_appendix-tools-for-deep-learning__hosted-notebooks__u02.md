@@ -4,3 +4,4 @@
 - pin: this page follows the folded lexicon (pinned → محدد الإصدارات, verb يحدد; not تثبيت), while the index unit entry has pin → يثبّت الإصدار; the editor should pick one.
 - 4a8e21c3, c293e7fc, bae53399: "token" is an API credential here, written رمز الوصول; a glossary warning for رمز مميز would be a false match.
 - 4a55d993: مقنّع carries the shadda the lexicon requires (masked → مقنّع); the glossary's نموذج لغوي مقنع is written without it.
+- `2d2f0dd9`: Use يشغّل for enable (keeping يفعّل/تفعيل for activation) per decisions.md

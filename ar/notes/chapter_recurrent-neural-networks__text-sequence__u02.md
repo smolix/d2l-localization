@@ -7,3 +7,5 @@
 - 6b224def: "the 4,000th merge" → الدمج رقم 4,000; the warning "numbers not found: 4" comes from this ordinal and is a false match.
 - 3b721bca, 29e155ff: "tokens" is translated رموزًا مميزة (indefinite accusative with tanwin), which the glossary check does not match; false match.
 - 3b721bca, 83cbadc7, 99666d17, 042232d7: "trace" is the hand trace of the algorithm (التتبع), not the trace of a matrix; false match.
+- `45609f10`: Harmonize unseen (words/text/tokens) to غير مشاهَد / غير مشاهَدة across Ch 8 instead of غير مرئي (invisible)
+- `0682a310`: Harmonize unseen (words/text/tokens) to غير مشاهَد / غير مشاهَدة across Ch 8 instead of غير مرئي (invisible)

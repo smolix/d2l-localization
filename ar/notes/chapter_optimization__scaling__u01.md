@@ -8,3 +8,8 @@
 - 64f9204f: "135K to 141M parameters" is written من 135 ألف إلى 141 مليون معلَمة, as logged for parameter counts on slides.
 - 408dded7, 40a09169: the glossary check reports "hyperparameter(s)" as unused; the term is there in the plural المعلَمات الفائقة (false match on the singular form).
 - eeb982ac: "norms" here are normalization-layer parameters, not vector norms, so they are معلَمات التطبيع and the glossary's معيار is a false match.
+- `6babbe25`: Start mixed table cell with Arabic word مقدار for clean RTL rendering (§4.1)
+- `7dde032b`: Start mixed table cell with Arabic word مقدار for clean RTL rendering (§4.1)
+- `7433560c`: Start mixed table cell with Arabic word مقدار for clean RTL rendering (§4.1)
+- `652c441d`: Start mixed table cell with Arabic word مقدار for clean RTL rendering (§4.1)
+- `11fd7a6d`: Reserve تصغير for minimize; use خفض for scaling down learning rates (decisions.md)

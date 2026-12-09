@@ -1,0 +1,5 @@
+- `e7ee3c58`: Layer 2 terminology consistency: طرائق تدرج السياسة across Ch 34
+- `2bba8b76`: Layer 1/2 decisions.md: The running example -> المثال المرافق
+- `2246bccb`: Layer 1 §15.10: we will derive the formula -> سنستخرج
+- `fcb33cec`: Layer 1/2 decisions.md: running integral -> تكامل المثال المرافق
+- `da638df0`: Layer 1/2 decisions.md: Running Example -> المثال المرافق

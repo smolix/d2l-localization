@@ -6,3 +6,5 @@
 - 206ab350: the English gives $\mathbf{x}_1 = 1$ and $\mathbf{x}_1 = 0$ for the middle state, where the body uses one-hot vectors; translated as it stands.
 - 9859e393: warning "glossary term not used: autoregressive models" is a false match; the block has the broken plural نماذج الانحدار الذاتي.
 - 3c1676ba, 990f78fb: warning "glossary term not used: token(s)" is a false match; the blocks have the accusative رمزًا مميزًا.
+- `13dd5814`: §3.2: separate :numref: parenthesis and :cite: LTR run with Arabic word
+- `e87b8afb`: §3.2: separate math span and :cite: LTR run with Arabic word

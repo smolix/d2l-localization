@@ -5,3 +5,5 @@
 - b007d2c8, ae635dea, b376600f, b796e83f: a :cite: after a Latin name or glossed term moved to the end of its clause or was separated by an Arabic word (§15.8).
 - 14cbdb7b: *جسر Schrödinger* is not glossed, as the name already carries the English.
 - b007d2c8: warning "glossary term not used: gradient descent" is a false match; the term is there in the accusative, نزولًا تدرجيًا (تنفذ نزولًا تدرجيًا على …).
+- `c76997b9`: Reserve حالة for state in Dynamics (§15.10)
+- `636411c2`: Insert Arabic preposition between adjacent :numref: and :cite: roles (§2.3/§17)

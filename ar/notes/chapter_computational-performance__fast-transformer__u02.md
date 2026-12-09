@@ -7,3 +7,5 @@
 - 4eba1428: "contractions" (Ivanov et al.'s word for the matrix products) has no glossary entry; rendered عمليات انكماش الموترات with the English once.
 - 0ea6bf23, 4eba1428, 3d782c87, fca6ba74: false match for "tokens": the term is used, as رمزًا مميزًا (accusative after a number, style §5.2).
 - b86ac196: false match for "Norms": the English means normalization layers (طبقات التطبيع), not a vector norm (معيار).
+- `55ffa62c`: Idiomatic verb-first Arabic restriction construction لا ... إلا إذا instead of calqued فقط إذا
+- `cc46e389`: Tighten slide title to <= 59 chars (49 chars)

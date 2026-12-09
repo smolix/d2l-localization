@@ -9,3 +9,9 @@
 - 613a6f50: "vector" is an attack vector (مسلك), not the mathematical متجه; false match.
 - 474a4782: النماذج اللغوية الكبيرة is the plural of the glossary term; false match.
 - 707f2b15: "Trace" is a hand trace (تتبع), not the matrix trace; false match.
+- `59f62e29`: Harmonize unseen (words/text/tokens) to غير مشاهَد / غير مشاهَدة across Ch 8 instead of غير مرئي (invisible)
+- `f9b081ab`: Localize GB to غيغابايت matching body #0c9ba6a8 and avoiding 40 GB + WebText LTR cluster
+- `1d1aa995`: Harmonize Concept Check intro to direct imperative اختبر across Ch 8
+- `01233e9d`: Harmonize unseen (words/text/tokens) to غير مشاهَد / غير مشاهَدة across Ch 8 instead of غير مرئي (invisible)
+- `cc6d03f5`: Harmonize unseen (words/text/tokens) to غير مشاهَد / غير مشاهَدة across Ch 8 instead of غير مرئي (invisible)
+- `fcd4993c`: Harmonize unseen (words/text/tokens) to غير مشاهَد / غير مشاهَدة across Ch 8 instead of غير مرئي (invisible)

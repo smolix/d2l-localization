@@ -5,3 +5,4 @@
 - 05b55ee2: $\epsilon$-greedy is written القاعدة الجشعة $\epsilon$ (وتسمى epsilon-greedy), as the lexicon requires once per page.
 - ae2866c9: warning "glossary term not used: hyperparameters" is a false match; the block has the term in the plural with a suffix, لمعلَماتها الفائقة.
 - f4229ff7: warning "glossary term not used: traces" is a false match; "traces" is the verb (traces two biases to), translated تُرجع … إلى, not the matrix trace.
+- `e1a51a38`: §3.3/§9.1 فصل التوثيقين المتلاصقين وإلحاق كل توثيق بالطريقة التي يسندها.

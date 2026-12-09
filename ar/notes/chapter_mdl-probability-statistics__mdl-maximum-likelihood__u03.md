@@ -10,3 +10,4 @@
 - Terms of a sum stay حد on this page (lexicon "term of a sum"); the bound is always written حد Cramér–Rao in full or الحد after it. The Bayesian-computation page chose مقدار for terms of a log-likelihood.
 - e968da41: warning "traces" is a false match (the verb "traces a contour", not the matrix trace).
 - ea09bd10: warning "unbiased estimator" is a false match; the text has مقدرًا غير منحاز (accusative with tanwin).
+- `bf3ab6c1`: RTL BiDi §3.2: insert Arabic verb انظر between inline math and (:numref:).

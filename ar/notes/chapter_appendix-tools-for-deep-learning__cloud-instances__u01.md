@@ -5,3 +5,4 @@
 - a6d9c34a: "scoped tokens" are access tokens (credentials), not text tokens, so رموز وصول, not رمز مميز; the glossary warning is a false match.
 - e6f83c1b, 45812d13: data loader is written محمِّل البيانات with the mark the lexicon requires; the check matches only the unmarked glossary form (false match).
 - 73127adc: "batch sizes" → بأحجام دفعات (broken plural of حجم الدفعة), not listed as a glossary alternative (false match).
+- `e8ac7f97`: Distinguish حصة استخدام (quota) from حصة (shard) per §15.10

@@ -9,3 +9,6 @@
 - b394b9f9, 6f4822f9: warning "tokens → رمز مميز" is a false match: the term is there in the accusative with tanwin (رمزًا مميزًا), required after 40 and 49.
 - db030636, eafdc1b3: warning "numbers not found: 4" is a false match: the checker reads "4" out of "4.8M-parameter"; the translation has 4.8 مليون معلَمة.
 - 99c816e7: warning "norm → معيار" is a false match: the term is there in the broken plural معايير (norms of the rows).
+- `da1f1d7c`: Harmonize dated model cell with all other 6 rows of tab_modern-recipe ('لعام YYYY', §16.3)
+- `0a8c9a1a`: Tighten slide title width (<= 720 px)
+- `41a969fa`: Separate adjacent LTR code and math spans with standalone Arabic 'و' (§3.2/§3.3)

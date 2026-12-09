@@ -4,3 +4,4 @@
 - 8f33faeb: "cross terms" is الحدود التقاطعية (lexicon "cross term → الحد التقاطعي"), although other terms on this page are مقدار.
 - 6e36d1c7: "2-sd ellipses" is written with the dual (عند انحرافين معياريين, style §6), so the digit 2 is not in the translation.
 - 14adc6fc: "In two dimensions" uses the dual, as the English spells the number out.
+- `dc890e46`: MSA prose §9.1 & §10.2: avoid repeated باستخدام in the same paragraph.

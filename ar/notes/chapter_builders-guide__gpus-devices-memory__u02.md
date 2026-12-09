@@ -6,3 +6,6 @@
 - 74dac4f5: "2 half-batches" is the dual نصفي دفعة (style §6); the digit 2 is not in the translation.
 - b4655b18: "RNG" is written out as مولد الأعداد العشوائية (decision of the reproducibility page: no Latin acronym in body text).
 - 26cf7121: "OOMs" is written as نفاد الذاكرة; the acronym is glossed in the body text of this unit.
+- `a31fdc85`: Separate fp32 from $16N$ and $4N \approx 144$ from MiB for RTL BiDi (§3.2)
+- `0c208b2e`: Separate Latin Adam from parenthesized math for RTL BiDi (§3.2)
+- `993006ea`: Separate Latin Adam from parenthesized math for RTL BiDi (§3.2)

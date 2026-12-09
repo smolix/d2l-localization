@@ -7,3 +7,4 @@
 - 337022ac: خريطة الطرق can also be read as "road map"; the heading is kept because طرق is the chapter's word for methods. A native check is welcome.
 - c9c052eb: دالة درجية (step function, lexicon) stands next to دالة الدرجة (score function); both are binding terms.
 - 461666ee, 55d843ff, 3e447af2: the label مذكورة في is kept in one form after dual subjects so that it matches the caption.
+- `de6d416f`: §5.4/§15.8 إزالة المقابل الإنجليزي المضاف (Double DQN) من خلية الجدول وكتابة الاسم المختصر مباشرة مع اسم الصنف.

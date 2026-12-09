@@ -32,7 +32,7 @@
 ### حساب المتوسط مع خطوة ثابتة
 
 <!--en:34a54772-->
-كما رأينا في :numref:`subsec_mdl-stochastic-gradients`، يستقر النزول التدرجي العشوائي (stochastic gradient descent, SGD) ذو الخطوة الثابتة عند أرضية ضوضاء تتناسب مع حجم الخطوة $\eta$. تقليص $\eta$ مع الزمن يزيل تلك الأرضية، لكنه يبطئ أيضًا التقدم في المراحل المتأخرة ويجعل جدول حجم الخطوة حساسًا للضبط. ويتيح حساب متوسط نواتج التكرار مخرجًا أنظف: تظل نواتج التكرار، كل على حدة، ترتد حول القيمة الصغرى، أما متوسطها المتحرك فيلغي الضوضاء ذات المتوسط الصفري. يبين :citet:`Polyak.Juditsky.1992` أن حساب متوسط نواتج التكرار التي نحصل عليها بأحجام خطوة تضمحل أبطأ من $1/k$ يحقق التغاير الأمثل تقاربيًا. وفي حالة المربعات الصغرى يذهب :citet:`Bach.Moulines.2013` خطوة أبعد فيبين أن حجم خطوة *ثابتًا* يكفي أصلًا: يبلغ ناتج التكرار المتوسط خطأ من المرتبة $1/n$ بعد $n$ مثالًا، حتى دون تحدب قوي.
+كما رأينا في :numref:`subsec_mdl-stochastic-gradients`، يستقر النزول التدرجي العشوائي (SGD) ذو الخطوة الثابتة عند أرضية ضوضاء تتناسب مع حجم الخطوة $\eta$. تقليص $\eta$ مع الزمن يزيل تلك الأرضية، لكنه يبطئ أيضًا التقدم في المراحل المتأخرة ويجعل جدول حجم الخطوة حساسًا للضبط. ويتيح حساب متوسط نواتج التكرار مخرجًا أنظف: تظل نواتج التكرار، كل على حدة، ترتد حول القيمة الصغرى، أما متوسطها التراكمي فيلغي الضوضاء ذات المتوسط الصفري. يبين :citet:`Polyak.Juditsky.1992` أن حساب متوسط نواتج التكرار التي نحصل عليها بأحجام خطوة تضمحل أبطأ من $1/k$ يحقق التغاير الأمثل تقاربيًا. وفي حالة المربعات الصغرى يذهب :citet:`Bach.Moulines.2013` خطوة أبعد فيبين أن حجم خطوة *ثابتًا* يكفي أصلًا: يبلغ ناتج التكرار المتوسط خطأ من المرتبة $1/n$ بعد $n$ مثالًا، حتى دون تحدب قوي.
 
 <!--en:d7549745-->
 ### الاستيفاء
@@ -44,7 +44,7 @@
 ### مصفوفة فيشر ومصفوفة Gauss–Newton
 
 <!--en:a1e581a9-->
-تهدف تقريبات المرتبة الثانية مثل K-FAC (:numref:`subsec_mdl-preconditioning-ladder`) إلى تقريب مصفوفة معلومات فيشر (Fisher information matrix)، وهي $\mathbf{F} = \mathbb{E}[\nabla\log p\,\nabla\log p^\top]$، حيث يسحب التوقع الوسوم من التوزيع التنبؤي للنموذج نفسه :cite:`Amari.1998,Martens.Grosse.2015`. وفي الخسائر المعيارية مثل الإنتروبيا المتقاطعة مع softmax والخطأ التربيعي تتطابق $\mathbf{F}$ مع مصفوفة Gauss–Newton، وهي $\mathbf{J}^\top\mathbf{H}_{\mathrm{out}}\mathbf{J}$، حيث $\mathbf{H}_{\mathrm{out}}$ المصفوفة الهيسية للخسارة بالنسبة إلى مخرجات الشبكة. وبصورة أعم تصح هذه المتطابقة كلما حددت مخرجات الشبكة المعلَمة الطبيعية لدالة إمكان من العائلة الأسية (:numref:`sec_mdl-exponential-family`). ومن المزالق الشائعة في الممارسة أن توضع مكانها مصفوفة فيشر *التجريبية* (empirical Fisher)، التي تحسب متوسط الجداء الخارجي نفسه على وسوم الحقيقة المرجعية في مجموعة البيانات بدل أخذ العينات من النموذج. حسابها أرخص وكثيرًا ما تسمى “Fisher” في قواعد الشيفرة، لكنها في العموم لا تساوي مصفوفة فيشر الفعلية ولا مصفوفة Gauss–Newton :cite:`Martens.2020`.
+تهدف تقريبات المرتبة الثانية مثل K-FAC (:numref:`subsec_mdl-preconditioning-ladder`) إلى تقريب مصفوفة معلومات فيشر (Fisher information matrix)، وهي $\mathbf{F} = \mathbb{E}[\nabla\log p\,\nabla\log p^\top]$، حيث يسحب التوقع الوسوم من التوزيع التنبؤي للنموذج نفسه :cite:`Amari.1998,Martens.Grosse.2015`. وفي الخسائر المعيارية مثل الإنتروبيا المتقاطعة مع softmax والخطأ التربيعي تتطابق $\mathbf{F}$ مع مصفوفة Gauss–Newton، وهي $\mathbf{J}^\top\mathbf{H}_{\mathrm{out}}\mathbf{J}$، حيث $\mathbf{H}_{\mathrm{out}}$ المصفوفة الهيسية للخسارة بالنسبة إلى مخرجات الشبكة. وبصورة أعم تصح هذه المتطابقة كلما حددت مخرجات الشبكة المعلَمة الطبيعية لدالة إمكان من العائلة الأسية (:numref:`sec_mdl-exponential-family`). ومن المزالق الشائعة في الممارسة أن توضع مكانها مصفوفة فيشر *التجريبية* (empirical Fisher)، التي تحسب متوسط الجداء الخارجي نفسه على وسوم الحقيقة المرجعية في مجموعة البيانات بدل أخذ العينات من النموذج. حسابها أرخص وكثيرًا ما تسمى “Fisher” في قواعد الشيفرة، لكنها في العموم لا تساوي مصفوفة فيشر الفعلية ولا مصفوفة Gauss–Newton، كما يبين :cite:`Martens.2020`.
 
 <!--en:afea960d-->
 ### النزول المرآتي
@@ -101,7 +101,7 @@
 **الكتب**
 
 <!--en:416818bc-->
-- كتاب [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/) لمؤلفيه Boyd و Vandenberghe: المجموعات والدوال المحدبة والثنوية وطرائق النقطة الداخلية، مع نسخة [PDF](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf) مجانية؛ وهو المرجع لما في :numref:`sec_mdl-convexity` و :numref:`sec_mdl-constrained-optimization-duality` و :numref:`sec_mdl-lagrangian-duality`.
+- كتاب [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/) لمؤلفيه Boyd و Vandenberghe: المجموعات المحدبة والدوال المحدبة والثنوية وطرائق النقطة الداخلية، مع نسخة [PDF](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf) مجانية؛ وهو المرجع لما في :numref:`sec_mdl-convexity` و :numref:`sec_mdl-constrained-optimization-duality` و :numref:`sec_mdl-lagrangian-duality`.
 
 <!--en:3bf8eea1-->
 - كتاب [Numerical Optimization](https://doi.org/10.1007/978-0-387-40065-5) لمؤلفيه Nocedal و Wright (الطبعة الثانية، Springer): البحث الخطي ومناطق الثقة وطرائق شبه نيوتن والتدرج المترافق والتحسين المقيد، بعمق أكبر مما في :numref:`sec_mdl-gradient-based-optimization` و :numref:`sec_mdl-curvature-methods` و :numref:`sec_mdl-constrained-optimization-duality`.
@@ -116,7 +116,7 @@
 - كتاب [Accuracy and Stability of Numerical Algorithms](https://doi.org/10.1137/1.9780898718027) لمؤلفه Higham (الطبعة الثانية، SIAM): تحليل أخطاء التدوير والجمع واشتراط الأنظمة الخطية والمربعات الصغرى (:numref:`sec_mdl-numerical-stability-conditioning`).
 
 <!--en:83560036-->
-- كتاب [Mathematics for Machine Learning](https://mml-book.github.io/) لمؤلفيه Deisenroth, Faisal و Ong: فصل مجاني مكتف بذاته عن النزول التدرجي والتحسين المقيد والتحدب.
+- كتاب [Mathematics for Machine Learning](https://mml-book.github.io/) لمؤلفيه Deisenroth و Faisal و Ong: فصل مجاني مكتف بذاته عن النزول التدرجي والتحسين المقيد والتحدب.
 
 <!--en:b3edb95b-->
 **المقررات والمحاضرات المصورة**
@@ -134,7 +134,7 @@
 - مقالة [Why Momentum Really Works](https://distill.pub/2017/momentum/) لمؤلفها Goh (في Distill): أشكال تفاعلية للزخم على الدوال التربيعية المحدبة (:numref:`subsec_mdl-momentum-acceleration`).
 
 <!--en:698eab79-->
-- دراسة [Optimization Methods for Large-Scale Machine Learning](https://arxiv.org/abs/1606.04838) لمؤلفيها Bottou, Curtis و Nocedal: نظرية طرائق التدرج العشوائي للتعلم واسع النطاق (:numref:`sec_mdl-stochastic-gradient-methods`).
+- دراسة [Optimization Methods for Large-Scale Machine Learning](https://arxiv.org/abs/1606.04838) لمؤلفيها Bottou و Curtis و Nocedal: نظرية طرائق التدرج العشوائي للتعلم واسع النطاق (:numref:`sec_mdl-stochastic-gradient-methods`).
 
 <!--en:444c6f03-->
 - دراسة [An overview of gradient descent optimization algorithms](https://www.ruder.io/optimizing-gradient-descent/) لمؤلفها Ruder: الزخم وتسريع نيستيروف والمحسنات AdaGrad و RMSProp و Adam جنبًا إلى جنب (:numref:`sec_mdl-adaptive-stochastic-methods`).

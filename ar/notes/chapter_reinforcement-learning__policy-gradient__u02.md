@@ -6,3 +6,4 @@
 - a1a57a15: the slide shorthand RMS is written out (جذر متوسط المربعات), style §15.2.
 - acee10d6: *terminated* and *truncated* are Gymnasium's flag names; translated with the English once in parentheses.
 - 7d7ef581: warning "glossary term not used: 'weights' -> وزن" is a false match; "weights each step" is the verb, translated تزن.
+- `7130dbbc`: §15.10 وملف القرارات: ترجمة Running Examples إلى «المثالين المرافقين».

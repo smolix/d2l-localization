@@ -9,3 +9,4 @@
 - c0cf26e0, e0662bdd: the quoted hedge is model output and stays English inside “…” (style §15.8).
 - c7209fe6, 20140ac7, 92eabaa7: "§§{…}" is copied with the source's extra § sign.
 - ed5acff1: false match: "hyperparameters" is معلَمات فائقة, the indefinite plural of the glossary term معلَمة فائقة, which the check does not recognise.
+- `a18fa7ed`: §15.10 وملف القرارات: ترجمة running benchmark إلى «الاختبار المعياري المرافق» تفاديًا لالتباس «المستمر» بمعنى continuous.

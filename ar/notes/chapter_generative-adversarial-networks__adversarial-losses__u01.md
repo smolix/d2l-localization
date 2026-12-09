@@ -11,3 +11,11 @@
 - 5984b9f1: the plural مميِّزات carries a kasra (the bare مميزات reads as "advantages"), which the glossary match may not recognise.
 - bf221b7d, 9edad0bb: the all-Latin parentheses (ADD / SDXL-Turbo, DMD2), (VQGAN, Stable Diffusion VAE) and (Stable Diffusion, Flux) are copied as single Latin runs (§4).
 - 602c76fe, 9edad0bb: lead-ins that start with a number in English are reordered to start with an Arabic word (§15.2).
+- `6cfad6c8`: §5.4: lowercase common-noun method expansion in parenthetical gloss
+- `f2960c5f`: §5.4 lowercase gloss + cleaner MSA adverb سابقًا
+- `450633a9`: §3.2: separate adjacent math spans with Arabic words
+- `020c80e4`: §15.10: loss term -> مقدار (reserving حد for bound/limit)
+- `a45a6e16`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `85381cda`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `23e647dd`: §3.2: separate adjacent math spans with Arabic word أي
+- `e49cd810`: §8: parallel Arabic nominal phrasing around bold Latin labels

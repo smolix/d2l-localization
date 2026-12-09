@@ -7,3 +7,4 @@
 - b707bb8d, cb00f757: أي added inside the parenthesis so that a Latin name and a code span are not separated only by a bracket (style §3.2).
 - 1fe84b97: the link text "CUDA semantics" stays in English as the title of the documentation page.
 - 848dadc6: false-match warning: "batch sizes" is أحجام الدفعة, the broken plural of the glossary term حجم الدفعة.
+- `8d88d85b`: Use تشغيل for 'enabling' to avoid collision with التفعيلات = activations (decisions.md)

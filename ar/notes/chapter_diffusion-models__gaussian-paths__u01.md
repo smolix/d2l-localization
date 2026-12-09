@@ -6,3 +6,11 @@
 - d360e3a3: the math spans keep the English order ($\mathbf{x}_t$, $\boldsymbol\theta$, $C$).
 - 8dc7e12e, 01b045a9: "two percent", "ten", "one to two percent" are written out as in the English.
 - 124fd6f7: warning "norms -> معيار" is a false match; معايير is the broken plural of معيار.
+- `8c9c9e7e`: §3.2: separate math span and :cite: LTR run with Arabic word
+- `ab10fa46`: §3.2: separate Latin acronym DDPM and math span with Arabic word أي
+- `ecf581e1`: §3.3: prefer class noun بالوزن before math token
+- `ebf2f702`: §3.2: use standalone Arabic و between author names in running Arabic sentence
+- `6cf2eeb2`: §3.2/§15.2: start slide bullet with Arabic words
+- `25d7c4dd`: §3.2/§15.2: start slide bullet with Arabic words
+- `621b6423`: §3.2/§15.2: start slide bullet with Arabic words
+- `c18b19b5`: §3.2/§15.2: start slide bullet with Arabic words + class noun بالاحتمال

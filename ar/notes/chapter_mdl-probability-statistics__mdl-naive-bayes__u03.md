@@ -7,3 +7,4 @@
 - e62c2add: "span" is the verb تمتد, not the glossary's span of vectors; "float64" stays Latin after the class noun النوع.
 - ad8ebdc8: the slide says "bias vector" where the body says "offset"; translated as it stands (متجه الانحياز).
 - 86d95e34: "$1$ percentage point" keeps its math span with the singular noun.
+- `1d1ce785`: RTL BiDi §3.2: separate inline code `float32` and parenthesized math with وهو.

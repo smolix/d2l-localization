@@ -12,3 +12,6 @@
 - 331b6f07: "union bound" is the glossary's حد الاتحاد (the slide keeps it short).
 - 039f7267, dc2bcbbd: a lead word (التقدير، يكفي، يلزم) starts the cells that mix a formula with words (style §15.5).
 - 78adc8b5: "prior shift" is إزاحة لوغاريتم الاحتمال القبلي (lexicon: log-prior shift), kept apart from انزياح الوسوم.
+- `f2fc7cf4`: RTL BiDi §3.2: insert Arabic verb انظر between inline math and (:numref:).
+- `30976603`: Polysemy §15.10: render 'carries useful signal' as يحمل معلومة مفيدة (reserving إشارة for ±1 sign).
+- `83580eca`: RTL BiDi §3.2: separate inline math and inline code `1.000` with Arabic verb تُطبع.

@@ -9,3 +9,7 @@
 - 0d841739, 5a8d2c84, 092fc48b: "log-SNR weighting w(λ)" is reordered to الترجيح w(λ) للوغاريتم نسبة SNR, so that an Arabic word separates the two left-to-right runs.
 - 003b251a, 1a7300f4, 583b8091: "two steps" is a dual (خطوتان / بخطوتين) where the English spells the number or the title uses "Two-Step".
 - The previous unit (samplers.md#u04) was not translated yet, so the opening could not be matched to its ending.
+- `e2b46504`: §3.2: separate math span and :cite: LTR run with Arabic word
+- `a61dd408`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `c4e1be51`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `83f3a18f`: §3.2: separate adjacent math spans with Arabic word أي

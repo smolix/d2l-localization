@@ -10,3 +10,5 @@
 - 15bbcff8, 4af6ccf7: glossary warning 'random variable' is a false match; the term is used in the accusative (متغيرًا عشوائيًا).
 - b591a8fe: glossary warning 'weight' is a false match ("carry most of the weight" is an idiom, not a model weight).
 - 04bde322, 73138f70, 5a4ecc3d: glossary warning 'traces' is a false match (the verb "traces out" → يرسم, not the matrix trace).
+- `fcbb61a4`: RTL BiDi §3.2: insert Arabic pronoun وهي between English gloss (joint density) and math $p_{X,Y}$.
+- `a167c9e7`: RTL BiDi §3.2: separate inline math and (:numref:) with Arabic verb انظر.

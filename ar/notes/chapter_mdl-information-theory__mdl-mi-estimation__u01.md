@@ -6,3 +6,5 @@
 - 978dc099: "Exp-PMI" in the slide title is written exp(pmi), as the code output prints it.
 - f5e72409: DPI is written out (متباينة معالجة البيانات); the page never introduces the acronym.
 - 8f9bf1c3: MSE is written out (متوسط الخطأ التربيعي).
+- `a1a90e6b`: L1 (§1): verb-first MSA clause instead of indefinite-subject English SVO calque 'أنظمة مثل ... تتدرب'
+- `ef794072`: L2 (CAPITALIZED_GLOSS lint, §5.4/§15.6): place proper theorem attribution outside parenthetical qualifier

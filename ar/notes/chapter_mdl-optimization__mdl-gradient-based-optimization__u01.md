@@ -5,3 +5,5 @@
 - 80db5be2: the English says "The theorem still holds" for what the page states as a proposition; translated as it stands (المبرهنة).
 - 4462ad16: the :cite: is placed after "كما ورد في" so that the printed citation does not run on from the Latin name Armijo or touch the gloss parenthesis.
 - c7df1c87, 340e8d12: warning "glossary term not used: stationary points → نقطة مستقرة" is a false match; the plural النقاط المستقرة / نقاطًا مستقرة is used.
+- `ab4f8d17`: §15.10: 'running example' -> المثال المرافق
+- `3287f79a`: Layer 2 terminology consistency: 'globally' -> على نحو شامل (matching index.md#a64aa2fc and شامل throughout)

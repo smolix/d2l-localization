@@ -8,3 +8,6 @@
 - 396a46e8: “Notice that” is dropped on the slide (slides carry no imperatives, style §8).
 - 9e0349ad: *متمم Schur* carries no English gloss, because the term itself holds the Latin name.
 - b647e172: the two math spans that contain a line break in the source are copied with their line break.
+- `1b62ed1d`: RTL BiDi §3.2: insert Arabic verb انظر between math $\sqrt3:1$ and (:numref:).
+- `5a35df12`: Glossary alignment: match exact glossary compound مصفوفة موجبة التعريف followed by modifier متناظرة.
+- `ff0701ca`: RTL BiDi §3.2: separate two consecutive math spans across colon with Arabic clause إذ يتحقق.

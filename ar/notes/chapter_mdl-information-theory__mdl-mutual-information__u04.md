@@ -10,3 +10,4 @@
 - 61ccedf4: a lead word (أولًا) separates the bold lead-in from the first formula.
 - 4390507e: the whole statement stays one italic span, as in the English.
 - 1dd2c63d: glossary warning "traces → أثر المصفوفة" is a false match: "the frontier traces" is the verb (يرسم), not a matrix trace.
+- `17f259a8`: L1 (§1): verb-first MSA opening instead of English SVO calque

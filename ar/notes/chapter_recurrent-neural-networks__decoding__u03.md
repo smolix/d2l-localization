@@ -6,3 +6,4 @@
 - 632b4a2f: the title is kept as a statement, as in the English ("Why … Evaluates …" without a question mark).
 - 3ed3a13a: the block begins with the panel marker "(a)", which is copied.
 - False glossary matches (correct Arabic kept): b8e3a8a0 has the plural النماذج اللغوية الكبيرة; 48af1f40, 3ed3a13a and de4e8616 have the accusative رمزًا مميزًا after a number; a28594fa and a28594fa-2 have المعلَمة الفائقة with the article on both words.
+- `6b36e163`: Verb-first MSA opening (§1)

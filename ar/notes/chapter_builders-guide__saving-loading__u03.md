@@ -7,3 +7,7 @@
 - 31be5ef7: the code span `float32` moves after $7{,}946$ (different token classes); the class nouns الحجم / المعيار open the answers so the bold starts in Arabic.
 - 01cde870: "8B" written out as 8 مليارات معلَمة (decision of parameters-state-memory.md#u01).
 - da6ca64c: "drifts the data stream" → ينجرف معه سيل البيانات (verb from the glossary noun انجراف).
+- `531e0ff2`: Use بنود for saved-file/state-dict entries (decisions.md)
+- `48b2b6fe`: Use بند for state-dict key/file entry (decisions.md)
+- `9e06d3d0`: Use بند for state-dict key/file entry (decisions.md)
+- `e8025b20`: Use canonical المطلوب lead-in for slide tasks (style.md §15.2)

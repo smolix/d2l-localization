@@ -9,3 +9,5 @@
 - 3c881b17: "Recall" is the verb (تذكر), not the metric.
 - 9cbe6d37: "the boundary" is written حد القرار (the decision boundary named on the preceding slide).
 - f8a496ba: warning "random walk" is a false match: the term is used in the accusative with tanwin (سيرًا عشوائيًا).
+- `b1e61987`: RTL BiDi §3.2: separate English gloss (plug-in) from inline math with Arabic pronoun وهو.
+- `53f39350`: RTL BiDi §3.2: insert Arabic word between Latin acronym MAP and parenthesized math.

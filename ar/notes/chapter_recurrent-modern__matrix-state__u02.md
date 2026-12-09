@@ -6,3 +6,6 @@
 - d6b11775, 7809603f: "two-block" / "2-block" is written من كتلتين (dual, style §6).
 - 25d350da: "superposition" is التراكب (lexicon) with the English gloss, because التراكب is also this page's word for the overlap of two keys (u01); the editor may want to separate the two.
 - 803a563c, 3b09942a, 056b13fc: the answers start with an Arabic noun before the first math span (style §3.2); the English words inside the math spans (entries, pairs, B, MB) are protected and copied.
+- `8c2f15ff`: Move :cite: tags away from Latin model names and English gloss parenthesis (§3.2/§15.8).
+- `1f0370bd`: Add class noun and merge :cite: into exercise parenthesis to avoid adjacent Latin runs and touching parentheses (§15.8).
+- `3520e417`: Merge :cite: into gloss parenthesis with Arabic comma to avoid touching parentheses (§15.8).

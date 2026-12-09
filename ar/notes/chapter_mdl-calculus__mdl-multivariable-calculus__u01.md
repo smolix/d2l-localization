@@ -4,3 +4,7 @@
 - 7fcb4898, fa432f02, 3d4f3430: "3D", "2D", "1D" written as ثلاثي / ثنائي / أحادي الأبعاد (style §6); a number warning there is a false match.
 - 5a4c17df: the slide shorthand "LSE" is written out (لوغاريتم مجموع الأسيات), as the page never introduces the acronym.
 - 31485fc9: حيث added inside the parenthesis so that two math spans are separated by an Arabic word.
+- `e339dc63`: Layer 1/2 decisions.md running example -> مثال مرافق & §5.4/§15.8 omit cross-section repeat gloss (log-sum-exp)
+- `75602cac`: Layer 1/2 decisions.md: running example -> المثال المرافق
+- `9064f264`: Layer 1/2 decisions.md: running example -> المثال المرافق
+- `5d5cd1b1`: Layer 1/2 decisions.md: running example -> المثال المرافق

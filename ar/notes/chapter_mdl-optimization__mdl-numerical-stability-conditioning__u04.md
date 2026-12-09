@@ -7,3 +7,8 @@
 - a3b5fe35: the "Why …" slide title is a question with ؟.
 - 4fc68537: "($\sim 16$ digits)" is rendered (وفيها $\sim 16$ خانة), the digits the format carries.
 - 80af0f46, 4da7b455, 85d189e6: "the condition number of :numref:", "the ridge solution of :numref:", "the filter factors of :numref:" are joined with من, so that no noun of our own precedes the reference.
+- `e62bc217`: §15.10: 'running example' -> المثال المرافق
+- `88ed4838`: §15.10: 'running example' -> المثال المرافق
+- `0264bb49`: §1 verb-first MSA; §15.8 remove duplicate cross-chapter gloss (preconditioner)
+- `7782d3d5`: §15 'ridge term' -> مقدار ريدج; §15.10 'running example' -> المثال المرافق
+- `6070516e`: §15.10: 'running example' -> المثال المرافق

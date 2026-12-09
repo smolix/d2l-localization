@@ -9,3 +9,5 @@
 - ca0b4701: the sentence opens with a verb so that the block does not start with the Latin word Module.
 - 60cddb2b, 87722c23, 59403698, 97d83595, 95eb8e22: the warning for 'tokens' is a false match; after a symbolic count the term stands in the singular accusative (رمزًا مميزًا, style §5.2), which the check does not recognise.
 - 31a7ba14: the warning for 'Training' is a false match; the sentence uses the verb ندرب.
+- `8eea6b05`: Replace Latin plural acronym GFLOPs with singular GFLOP and Arabic class noun (§5.1, decisions.md).
+- `464dc5de`: Separate :cite: from English gloss parenthesis to avoid touching parentheses (§15.8).

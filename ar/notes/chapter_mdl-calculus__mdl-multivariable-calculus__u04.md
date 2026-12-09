@@ -4,3 +4,4 @@
 - 01af43f9: no English gloss on *سرج القرد* (monkey saddle), since glosses are never added in exercises (style §5.4).
 - 477fa8f6: the two math spans broken over lines in the source are copied with their line breaks.
 - c5a25a9a, 2568b0a5: reference and math order follow Arabic syntax within each class; the math spans keep the English order.
+- `a8a6a271`: Layer 1/2 decisions.md: running example -> المثال المرافق

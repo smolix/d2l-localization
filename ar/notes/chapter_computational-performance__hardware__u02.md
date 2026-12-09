@@ -12,3 +12,6 @@
 - ebf9d672: the cell "`tf32` $83\text{ TF/s} \to$ `bf16` $165\text{ TF/s}$" is copied as one left-to-right run.
 - 9eaa867a, 7695a731, 04c98d60: the glossary term is used in the accusative with tanwin (رمزًا مميزًا), which the check does not match to رمز مميز; false match.
 - d62d1ae2, 811a5b39: "**1 stream**" → **لسيل واحد** / **سيل واحد**, no digit (style §6); $B = 1$ keeps the digit in math.
+- `4b9de433`: Tighten slide title to <= 59 chars (56 chars)
+- `017b8b3c`: Tighten slide title to <= 59 chars (51 chars)
+- `c434f3fb`: Tighten slide title to <= 59 chars (58 chars)

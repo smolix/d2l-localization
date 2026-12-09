@@ -8,3 +8,4 @@
 - 70827540 and later slides: MI is written out (the page never introduces the acronym).
 - 39e308f0: warning "conditional probability" is a false match; the English is "conditional probability distribution", translated توزيعًا احتماليًا شرطيًا.
 - 4e179240, 2fd8f035: warning "Batch Sizes" is a false match on the plural أحجام الدفعات.
+- `7be06814`: L1+L2 (§1 + §3.2/§15.8 RTL BiDi): verb-first MSA + class noun 'أنظمة' + Arabic 'كلها' before ':cite:' to break LTR run

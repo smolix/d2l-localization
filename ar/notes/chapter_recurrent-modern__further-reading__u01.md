@@ -7,3 +7,10 @@
 - 663c5fb6: "autoregressive decoding" follows the lexicon (فك التشفير ذاتي الانحدار), not the proposed glossary form فك تشفير انحدار ذاتي.
 - 471ed40c: "the reference Mamba and Mamba-2 `ssd_minimal` implementation" is read as the reference Mamba implementation and the Mamba-2 implementation in the file `ssd_minimal`.
 - 41f26e23: the English expansion "Linear Recurrent Unit" is kept as a gloss beside the acronym in the bold lead-in.
+- `b73440ae`: Merge :cite: into gloss parenthesis with Arabic comma to avoid touching parentheses (§15.8).
+- `bb0b5dc5`: Fix wedged :cite: glued directly onto :numref: and place it with xLSTM (§3.3/§15.8).
+- `2ccd6ad0`: Unglue adjacent :cite: roles and separate Latin names from citations with Arabic prepositions (§3.3/§15.8).
+- `7f7109f7`: Separate Latin model/framework names from :cite: with Arabic preposition (§3.2/§15.8).
+- `f884f3ad`: Separate Latin acronym FFT from :cite: with Arabic words (§3.2/§15.8).
+- `93ad1fb9`: Unglue adjacent :cite: roles and separate Latin model names from citations with Arabic words (§3.3/§15.8).
+- `46cc938d`: Open inline Latin citations after English link titles and replace prose en-dash year range with من 2024 إلى 2025 (§3.2, §6, §15.4).

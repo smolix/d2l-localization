@@ -8,3 +8,6 @@
 - 1bd5f11e: "Consider a 60-layer network …" on a slide is a nominal lead-in (مثال: …), since slides take no نحن.
 - 659f4fa9, b65fbe32, b65fbe32-2: a lead noun (التسريع، العلاقة) stands before a math span that opens the block or cell (style §15.2).
 - Terms logged by other pages of this chapter while this page was translated differ in two places: performance-model.md has host dispatch (time) → (زمن) إرسال المضيف, this page writes (زمن) الإرسال من المضيف, as index.md does; multiple-gpus/index reserve خانة for a histogram bin and use سلة for a gradient bucket, this page uses خانة for a bucket of input shapes.
+- `9111087b`: Enforce decisions.md ruling: enable -> تشغيل (تفعيل reserved exclusively for neural activation)
+- `b71a7efd`: Verb-first MSA prose order instead of gerund-subject SVO calque
+- `3a052097`: Tighten slide title to <= 59 chars (57 chars)

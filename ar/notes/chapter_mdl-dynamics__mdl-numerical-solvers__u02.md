@@ -1,0 +1,3 @@
+- `e2bd3ed2`: Separate Latin name Heun and math token with Arabic verb (§2.3/§17)
+- `2a614077`: Distinguish التنبؤ (predict) from التوقع (expectation)
+- `47a8e1a0`: Separate adjacent math tokens with strong RTL و (§2.3/§17) and use تتنبأ for predicts

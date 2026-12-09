@@ -7,3 +7,8 @@
 - a5d8f31b: lead noun العلاقة added so the text after the bold lead-in does not start with math.
 - 9306d0fc: "KL $= 50^2/2 = 1250$" — the English math span starts with "="; copied as it stands after تباعد KL.
 - 2e33030b: warning "trace" is a false match: the English verb "trace Step 2 by hand" (نتتبع), not the matrix trace.
+- `51e4536b`: L1+L2 (§15.10 + decisions.md): use 'محك' for fit/training criterion ('معيار' is reserved for norm; harmonizes with mdl-scores.md)
+- `9a119b4c`: L1+L2 (§1 + §15.10): enforce 'المحكين' / 'محك' for criteria (harmonizing with mdl-scores.md) and verb-first MSA
+- `05a11642`: L1 (§1): resolve heavy subject-predicate gap and replace 'المثال الخاص بـ' calque with natural verb-first MSA
+- `45cf88e7`: L1 (§1/§6): replace awkward 'بـ 5 نواتج للنسبة' with clear 'من 5 نواتج، للنسبة'
+- `5022494d`: L2 (SLIDE_1PL_VERB lint, §8/§17.6): replace 1pl verb 'نأخذ' on slide with concise nominal phrasing

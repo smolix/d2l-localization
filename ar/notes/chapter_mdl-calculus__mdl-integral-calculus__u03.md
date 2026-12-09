@@ -6,3 +6,5 @@
 - 5186e4a4: the gloss "error function" stands between Arabic commas inside the English parenthesis, to avoid nested parentheses.
 - 7954d658, ba75b645, 8c9a0c3b: two formulas in one table cell are joined by a free-standing و in place of the English semicolon (style §15.5).
 - Term differences with other pages of the chapter, for the editor: this page writes قابلة للتكامل بمفهوم ريمان and مجموع ذو علامات (further-reading.md#u02: بمعنى ريمان، مجموع موسوم); الحد الأعلى and مقدار الطرفين (mdl-expectation-gradients.md#u01: حد التكامل العلوي، حد طرفي); خطأ القطع as the glossary has it (mdl-matrix-calculus-autodiff.md#u01: خطأ البتر); u01 of this page wrote "في عدة متغيرات" once for "multivariable" where the chapter uses متعدد المتغيرات, and الإزاحة for "nudging" on one slide where later units use يزحزح.
+- `8734f6e5`: Layer 1 §9.1: avoid preposition before parenthetical :cite:
+- `040fad8b`: Layer 2 §5.4 & §15.8: omit cross-section repeat gloss (normalizing flow)

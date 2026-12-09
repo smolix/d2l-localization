@@ -1,0 +1,3 @@
+- `3b521c87`: Start mixed math+Arabic table cells with Arabic word القيمة for clean RTL BiDi base direction (§4.1)
+- `2bedc04a`: Start mixed math+Arabic table cells with Arabic word القيمة for clean RTL BiDi base direction (§4.1)
+- `2102cae4`: Fix $1$ خطوة grammar while preserving protected $1$ token (§6)

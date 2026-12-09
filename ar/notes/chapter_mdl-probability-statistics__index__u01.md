@@ -5,3 +5,4 @@
 - f75f0a61: "exponential decay" of a tail bound rendered تناقص أسي as the lexicon line "decay (of an error, loss, …) → تناقص"; the glossary's اضمحلال أسي is kept for learning-rate and weight decay.
 - 1003eeff: "Markov chain Monte Carlo" follows the lexicon (مونت كارلو بسلاسل ماركوف), not the glossary's singular بسلسلة ماركوف; the :numref: of the EM section is joined to the gloss inside one parenthesis (§15.8).
 - 0a4c09c1, f4b9d48f: "union bounds" rendered حدود الاتحاد (glossary); the lexicon line "حد الاتحاد المنسوب إلى Boole" belongs to a sentence that names Boole.
+- `cb182177`: RTL BiDi §3.2: insert Arabic preposition between English gloss (heads) and inline math $9$.

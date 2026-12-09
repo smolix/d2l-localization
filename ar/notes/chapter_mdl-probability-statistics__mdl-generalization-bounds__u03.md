@@ -5,3 +5,5 @@
 - 3010b370: false match, the verb "traces" (a sweep traces the curve, يرسم) is taken for the matrix trace.
 - 0be10957, 6bbb9297, 574ed392: false match, المعايير is the broken plural of the glossary's معيار (norm).
 - 6b1fc529: false match, المعلَمات الفائقة is the plural of the glossary's معلَمة فائقة.
+- `9b28a140`: Citations & RTL §9.1/§17.3: place :cite: at clause end after Arabic words to eliminate touching parentheses '(random features) (...)' while preserving exact token order.
+- `48726893`: Terminology §9.3 & §17.7: translate Latin abbreviation i.i.d. in table_row.

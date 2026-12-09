@@ -5,3 +5,5 @@
 - 1d327088: "$2$ jumps" keeps the digit with a singular noun because the sentence compares it with $15$ (style §6).
 - 61afbee2, a2ad194e, 1d327088: the bold lead-in puts the topic before the section range, as the earlier chapter indexes do, so that the block starts with an Arabic word.
 - e712d695: "(VP) path (DDPM)" is written (VP) في DDPM so that two parentheses do not touch.
+- `d29c91cc`: §3.2: separate math span and :cite: LTR run with Arabic word
+- `675e2b20`: §3.2: separate adjacent section xrefs with standalone Arabic و

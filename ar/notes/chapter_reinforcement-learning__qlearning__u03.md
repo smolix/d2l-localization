@@ -9,3 +9,4 @@
 - 8f429352: "about a thousand numbers" is spelled out as in the English (ألف عدد).
 - "goal" stays المقصد on this page from u02 on; imperfectly aligned with u01 (الغاية) and with value-iter.md, index.md and imitation.md (الهدف).
 - 286a23f0: false glossary match (twice): "traces" / "trace" are the plots of the tracked entry (منحنيات التتبع، منحنى تتبع الوسيط), not the matrix trace (أثر المصفوفة).
+- `c43df607`: §15.10 ترجمة worst-case إلى «في أسوأ الأوضاع».

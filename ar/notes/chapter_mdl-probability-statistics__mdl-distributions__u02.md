@@ -9,3 +9,4 @@
 - 80fc47d2: the citation stays at the end of its clause after طريقة LASSO; the clause was reordered so that $\ell_1$ and $\|\mathbf w\|_1$ keep the English order.
 - ec329098: the English order of $x-\mu$ and $|x-\mu|$ is kept with the “ضع مكان A B” pattern.
 - 708bcbc5: warning "glossary term not used: sampling" is a false match: “sampling the Laplace” is the verb, rendered بسحب عينات من (style §5.3), not the noun أخذ العينات.
+- `5fb95017`: RTL BiDi §3.2: insert Arabic word حيث between Latin name Cauchy and parenthesized math.

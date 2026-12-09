@@ -6,3 +6,4 @@
 - 1441e30b, c4fb8137: "offline" is غير الآنية here, against the lexicon line offline → دون اتصال, which is the network sense; logged as a new sense.
 - 8c450eec, 6ba14efa: "character" is a person in a story (شخصية), not the lexicon's text character (محرف).
 - 6f6e76f7, 2141b3e2: "Gated DeltaNet" takes the class noun طبقة so that the title starts with an Arabic word; the editor may prefer another noun for the architecture.
+- `dbcf1af4`: Merge :cite: into gloss parenthesis and separate inline code class name from :cite: (§3.2/§15.8).

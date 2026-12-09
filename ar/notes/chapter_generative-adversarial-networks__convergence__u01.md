@@ -6,3 +6,11 @@
 - 91ef77a5: Runge–Kutta stays Latin while Euler is أويلر (lexicon "forward / backward Euler rule"); the editor may want one rule for both.
 - 29ea9840: "1D" written أحادية الأبعاد.
 - 8103b8de: "Why …:" lead-in rendered as سبب …: (style §15.2).
+- `c1c55a43`: §15.10: phase-space trajectory -> خط سير
+- `2d68e6af`: §15.10: damping term -> مقدار إخماد
+- `af678754`: §3.2 separate Latin gloss and math + §15.10 trajectories -> خطوط السير
+- `68937d32`: §3.2: separate Latin gloss and math span with Arabic حيث
+- `2cc32bd2`: §3.2: separate Latin gloss and math span with Arabic حيث
+- `045b52f0`: §15.10: trajectories -> خطوط سيره
+- `92f2c76a`: §3.2: separate code and math spans with Arabic words
+- `c624dff0`: §3.2: separate code and math spans with Arabic words

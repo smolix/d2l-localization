@@ -2,3 +2,4 @@
 
 - f58c2eb6: "The Sinkhorn divergence $S_\varepsilon$ …" takes وهو between the Latin name and the math span.
 - e1d1b7f4, 60807c25: "kernel inception distance" → مسافة Kernel Inception, "Wasserstein GAN" → شبكات GAN فاسرشتاين, by the lexicon.
+- `fbd0a3ed`: L1 (MSA gender/rational agreement): masculine agentive plural 'النقاد' takes 'الأمثلون' and pronoun 'أيهم', not feminine 'المثلى' / 'أيها'

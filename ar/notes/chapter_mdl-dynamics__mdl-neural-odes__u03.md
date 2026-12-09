@@ -8,3 +8,6 @@
 - 94dfc910: the English prose "SD" is written out as الانحراف المعياري; the math $\text{SD} \propto 1/\sqrt{N}$ stays as is.
 - Slides write ODE out (المعادلة التفاضلية العادية), as u01 of this page did, since no slide of the page introduces the acronym.
 - baad29a4: "has replaced an $O(d^3)$ determinant by $d$ passes" → وضع أثر المصفوفة تمريرات عددها $d$ مكان محدد كلفته $O(d^3)$; Arabic "استبدل … بـ" is ambiguous about direction, so the two math spans swap places and the reorder warning is expected.
+- `9f2ca7b2`: Preserve source math token order via classical الاستعاضة عن القديم بالجديد (clearing math-reorder warning)
+- `5ed4ca9a`: Distinguish التنبؤ (predict) from التوقع (expectation)
+- `5301bcce`: Use nominal maṣdar phrasing on Concept Check slide (§10.2)

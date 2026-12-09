@@ -7,3 +7,4 @@
 - bf6d0766, 5b4ac788: "64D", "2D", "1D" written out (بُعده 64، ثنائية الأبعاد، أحادية الأبعاد).
 - dc114740: the three math spans around $\iff$ are left adjacent, as in the English, so that the chain reads as one left-to-right formula.
 - 882511bf: "Attenuates Fourier wavenumber ω" rendered as يوهن العدد الموجي $\omega$ في تحويل فورييه.
+- `c1fb0c56`: §15.10: harmonize dynamical regime -> النمط

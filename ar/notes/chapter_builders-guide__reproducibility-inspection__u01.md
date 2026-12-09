@@ -6,3 +6,6 @@
 - 0eba80b7, fa09763d: "hyperparameters" is written المعلَمات الفائقة (definite plural of the glossary's معلَمة فائقة); the glossary warning is a false match.
 - 4c5a77d1: "generator" terms here are random number generators (مولد), same Arabic word as the GAN generator.
 - 3fce1fb4, 7301e811, afbee469: "two runs", "two batches", "num_workers=2" are rendered with the dual where Arabic needs it; digits inside code are unchanged.
+- `a3b12252`: Add class noun وحدة before GPU (style.md §3.3)
+- `466a80ed`: Use impersonal nominal phrasing instead of 2nd-person imperative on slide_text (style.md §8)
+- `ace2554f`: Use verbal nouns instead of imperatives on slide_text (style.md §8 / §17.6)

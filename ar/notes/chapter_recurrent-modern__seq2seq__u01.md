@@ -9,3 +9,5 @@
 - 58851b82, 614c9d24, a152926a: "token" warning is a false match: the fixed compounds الرمز التالي (next token) and رمز البداية (start token) use the short الرمز (style §10.1).
 - 5eab12a7: "token" warning is a false match: the term is there with tanwin (رمزًا مميزًا تلو آخر).
 - 6541414b: "weights" warning is a false match: the English verb "weights recall over precision" is ترجيح, not the noun وزن.
+- `ee3269c5`: Separate Latin acronym COMET from :cite: with Arabic preposition (§3.2/§15.8).
+- `0cca73db`: Separate digits 2014 from :cite: with Arabic words (§3.2/§15.8).

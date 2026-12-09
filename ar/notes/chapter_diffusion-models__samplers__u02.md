@@ -4,3 +4,4 @@
 - 29e9efbe: "VP" is glossed here with its Arabic expansion, since the page's body text had not introduced it.
 - 0e455f05, 0f6bc60d, fa9977c7, c9793c4d, 6c65ad2f, 66920238: "2nd-order" is written out (من المرتبة الثانية), so the digit 2 is not in the translation.
 - aba03f99, 55bf586a and others: "evaluation" is one call of the network (استدعاء), not the glossary sense of assessment; "stride" is a long sampler step (قفزة), not a convolution stride.
+- `a7467eb7`: §3.2: separate adjacent math spans with Arabic nouns

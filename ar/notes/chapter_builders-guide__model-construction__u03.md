@@ -1,0 +1,3 @@
+- `41107b3c`: Align exercise predict/prediction with decisions.md (توقع / التنبؤ)
+- `fc6800b8`: Align exercise prediction (تنبؤك) and input data (المدخلات)
+- `04a352de`: Use plural مدخلات/مخرجات for block tensor data (style.md §10.1)

@@ -9,3 +9,6 @@
 - 42142a37: the method name and its acronym reordered (ADA first) so that the acronym's parenthesis does not touch the citation.
 - 16e9e296: كتل الالتفاف is the broken plural of the glossary's كتلة التفاف.
 - caecb887: the warning for "backpropagation" is a false match: the term is there in the accusative, انتشارًا عكسيًا.
+- `4d1bda5c`: §3.3: fix double space and jammed :cite:...:cite: tokens
+- `d13d9eec`: §3.2: separate math span and :cite: LTR run with Arabic word
+- `900beb96`: §3.2/§3.3: fix jammed :cite:...:cite: pairs and join Latin model names with و

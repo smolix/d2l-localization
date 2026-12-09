@@ -6,3 +6,6 @@
 - ee7a24ce: "mode collapse" keeps the glossary's انهيار الأنماط as in u01; the chapter index wrote انهيار المناويل.
 - 690cf827, 2b547e79: false match, "Traces" are training curves (منحنيات التتبع), not the matrix trace (أثر المصفوفة).
 - a9dec851: the em-dash aside is set in parentheses (style §4).
+- `9d929955`: §3.2: separate :numref: parenthesis and :cite: LTR run with Arabic word
+- `a759f42e`: §15.10: image sample grid -> لوحة صور (reserving شبكة for network/coordinate grid)
+- `2112c738`: §15.10: generated sprite grids -> لوحات الرسمات المولَّدة

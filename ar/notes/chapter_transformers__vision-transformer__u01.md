@@ -10,3 +10,6 @@
 - 87b0b119, 8981109a, f3140bb0, f3140bb0-2, 135cbdc3, 19eacaf6: false match for "tokens": the term is there in the accusative with tanwin (رموزًا مميزة، رمزًا مميزًا), which the check does not recognise.
 - 5a68eccd: false match for "Training": translated with the verb ندرب.
 - ce0809f3, 7086b512: false match for the number 6: "6.5M-parameter" is written 6.5 مليون معلَمة (style §15.7).
+- `89db0573`: Tighten slide title width (<= 720 px)
+- `afff07f5`: Use verb-first MSA after prepositional lead-in (§1)
+- `c112abed`: Tighten slide title width (<= 720 px)

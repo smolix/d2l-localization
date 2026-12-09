@@ -7,3 +7,4 @@
 - 0256cad4: warning "glossary term not used: 'prediction' -> تنبؤ" is a false match; "Was your prediction right?" is the reader's own prediction, which the lexicon renders توقع (توقعك).
 - cba4edf5: warning "glossary term not used: 'Trace' -> أثر المصفوفة" is a false match; "Trace the first episodes" is the verb (تتبع), not the trace of a matrix.
 - 351516df: "sensitive to scale $\kappa$" is rendered حساسة للمقياس $\kappa$; the English calls the coefficient a scale here.
+- `dd8fd72b`: §1 تجنب قالب الترجمة الحرفية «بصورة أعم».

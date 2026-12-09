@@ -5,3 +5,7 @@
 - 93729bed: "LOTUS" written out (the page never introduces the acronym).
 - 70c6bb89: "2D" written as ثنائية الأبعاد, so the digit 2 is not in the translation.
 - 51b99297: "Chernoff/Hoeffding" copied as one Latin run.
+- `e96f051d`: Glossary alignment: use canonical compound توزيع طبيعي معياري for 'standard normal'.
+- `2cea06af`: Orthography §3.3 & §4: attach preposition ب inside *…* emphasis span instead of carrier بـ outside.
+- `f4964554`: Orthography §3.3 & §4: attach conjunction و inside **…** emphasis markers.
+- `bb5bbe6d`: RTL BiDi §3.2: separate Latin Chebyshev and math $R$ from parenthesized math in table cells.

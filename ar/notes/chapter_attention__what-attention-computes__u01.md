@@ -7,3 +7,6 @@
 - fb9908ea, 0f4800bc, 6b1f0238, 83be1b7a, cb4da30b, ab685f42, 3476cd74, d2c382f2, 9453bd78: number warnings (0, 1, 2 not found) are false matches: "1-block", "2-block", "0-layer", "1-layer", "0 and 1 … layers" are written with واحدة / the dual / بلا (style §6: one and two of a counted noun without the digit).
 - dad9bbc2: the prose range "$0.2$--$0.4$" is written من $0.2$ إلى $0.4$ (style §6); both math spans are kept.
 - 884a1a25: the English parenthesis follows "gauge freedom" directly, so the gloss and the parenthesis stand side by side.
+- `5483a8f3`: Merge :cite: into gloss parenthesis with Arabic comma to prevent touching parentheses (§15.8).
+- `1bfbdb4d`: Add required Arabic question mark ؟ to 'Why ...' slide title (§8/§15.2).
+- `03853197`: Add Arabic question mark ؟ to 'Why ...' interrogative kicker (§8/§15.2).

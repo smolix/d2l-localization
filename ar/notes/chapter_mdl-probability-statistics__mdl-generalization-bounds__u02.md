@@ -1,0 +1,3 @@
+- `6262cf92`: Orthography §9.1/§9.3/§17.3: translate bare Latin i.i.d. and insert كما في before :cite: to avoid touching parentheses ') ('.
+- `c06c8e6e`: Polysemy §15.10: use إحلال نقطة أخرى محل for 'Replacing a single sample point' (reserving تبديل for permutation).
+- `0615e51f`: RTL BiDi §3.2: separate inline math from :cite: with Arabic phrase.

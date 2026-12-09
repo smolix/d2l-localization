@@ -5,3 +5,4 @@
 - 65e47e36, 7c9f7278, 6eeabbd8: glosses added for null-text inversion, spherical interpolation and replacement inpainting (terms the page introduces); in 65e47e36 and 6eeabbd8 the :cite: moved to the end of its clause so that two parentheses do not touch (style §15.8).
 - 5ccbe724: "ancestral sampling" follows the lexicon (المعاينة السلفية); the rest of the page writes السلسلة السلفية for the ancestral chain.
 - b4cb1a1f: MSE is written out once with the acronym, since the page does not introduce it.
+- `54f5ad84`: §3.2 separate code and math + §15.10 curved trajectories -> خطوط السير المنحنية

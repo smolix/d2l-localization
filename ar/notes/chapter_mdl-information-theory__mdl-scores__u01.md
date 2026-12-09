@@ -8,3 +8,4 @@
 - cd2e061c: warning "glossary term not used: training" is a false match; the English verb "training" is rendered by the verb يدرب.
 - 7a8125e4: warning "glossary term not used: weights" is a false match; "weights" is the English verb, rendered ترجح.
 - 49f4f657: "ten standard deviations" and "$4.5$ standard deviations" keep the English mix of word and digits.
+- `88cc5aac`: L1+L2 (§1 + §8): harmonize slide with body prose ('المقابلة له' instead of 'الخاصة به')

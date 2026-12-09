@@ -1,0 +1,2 @@
+- `05b129df`: Reserve حالة for state in Dynamics (§15.10)
+- `dfc130dd`: Distinguish التنبؤ (predict) from التوقع (expectation)

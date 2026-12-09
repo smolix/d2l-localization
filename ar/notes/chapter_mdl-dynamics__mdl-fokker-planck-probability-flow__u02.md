@@ -5,3 +5,6 @@
 - c8b69982, 0a70aa1a: the symbol is placed before its Latin acronym ("حقل السرعة $…$ لمعادلة ODE"، "الكثافة $q_t$ لمعادلة ODE") so that an Arabic word separates the Latin runs.
 - 52f109a3: false match: the glossary's 'hypothesis' is the natural-language-inference sense; "Lipschitz hypothesis" (an assumption) is فرض ليبشيتز.
 - f70beae0, 0cd4e6b1: false match on 'trace': "Liouville's trace rule" is written قاعدة Liouville للأثر; the trace is that of the Jacobian, and the rule's name keeps the short أثر.
+- `25857132`: Reserve حالة for state in Dynamics (§15.10)
+- `1b9bcac3`: Reserve حالة for state in Dynamics (§15.10)
+- `07448e14`: Reserve حالة for state in Dynamics (§15.10)

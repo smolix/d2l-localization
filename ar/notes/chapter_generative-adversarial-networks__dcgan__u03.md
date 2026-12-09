@@ -8,3 +8,7 @@
 - 9738d455: the slide's "Suppose" is a noun phrase (بافتراض), since slides carry no imperative (style §8).
 - 9731ed3c: the em dash becomes a comma and فـ (style §4).
 - 97326296: "3-NN" is copied as on the slide.
+- `1143fbfe`: §3.2: separate code and :numref: with Arabic preposition في
+- `03af1577`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `335de6ba`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `2da0588a`: §3.2/§15.2: start slide bullet with Arabic ordinal word

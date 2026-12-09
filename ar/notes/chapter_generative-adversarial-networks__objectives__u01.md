@@ -8,3 +8,8 @@
 - e56c1697, cf5a4753: "(MMD)" takes the class noun تفاوت so that an Arabic word separates RKHS from MMD.
 - 2ac2aa22: the slide says "Theorem" where the body says "Proposition"; translated as it stands (مبرهنة).
 - b0bebc98, 8659ed60: "adversarial objective" follows the glossary (هدف خصومي); plain "objective" in body text follows the lexicon (دالة هدف).
+- `e7777891`: §15.10: log-likelihood terms -> المقدارين
+- `5c5dbbe8`: §3.2: separate Latin acronym and :numref: with Arabic preposition في
+- `6023ceba`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `550fbd6c`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `6e0d21c7`: §3.2/§15.2: start slide bullet with Arabic ordinal word

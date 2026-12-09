@@ -10,3 +10,7 @@
 - 6778fe69, 37794ebb, af35d421: "link" is وصلة, as on this page's first unit and on the hardware page; the chapter index logged الرابط بين وحدات GPU.
 - 541113b8, c4cdbb08: "start-up latency / overhead" stays زمن استجابة البدء / عبء البدء as in this page's first unit; the hardware page logged زمن الاستجابة الابتدائي.
 - 3dda73ed: warning "glossary term not used: tokens" is a false match; the term is there in the accusative (رمزًا مميزًا) after $32{,}768$.
+- `62688d4b`: Chapter-wide exercise terminology consistency: Predict -> تنبأ بـ
+- `17ac7de7`: Tighten slide title to <= 59 chars (54 chars)
+- `692ecd07`: Tighten slide title to <= 59 chars (53 chars)
+- `4e361800`: Tighten slide title to <= 59 chars (59 chars)

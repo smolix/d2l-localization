@@ -6,3 +6,5 @@
 - 5b958b5c: "dualize" is paraphrased (نضم إلى الدالة اللاغرانجية); no single Arabic verb is established.
 - c11bcb6d, 70c8d4fc: slide instructions take المطلوب (style §15.2).
 - 32eadba3, f2c8c8ba, 25c79312: lead nouns (المساواة، العلاقة، التعريف، المتباينة) added in table cells that mix a formula with words (style §15.5).
+- `8796a539`: Fix feminine subject-verb agreement (الإزاحة ... تركت); §15.8 remove duplicate cross-chapter gloss (nonnegative orthant)
+- `e41de942`: §8/§17.6 clear SLIDE_1PL_VERB: replace نحصل على with يكون on slide

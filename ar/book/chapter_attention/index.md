@@ -20,7 +20,7 @@
 3. **تفسير الآلية:** تبين أوزان الانتباه *أين* يقرأ الرأس، لا *ما* الدالة التي يحسبها عبر الطبقات.
 
 <!--en:4bce203b-->
-تبني الأقسام الثلاثة الأولى الطبقة: البحث القابل للاشتقاق بالمفاتيح والقيم (:numref:`sec_queries-keys-values`)، وحساب الدرجات بالجداء النقطي المقيس والتقنيع المنطقي (:numref:`sec_attention-scoring-functions`)، والانتباه الذاتي متعدد الرؤوس (:numref:`sec_multihead-attention`). ويعالج :numref:`sec_positional-information` ترتيب التسلسل بالترميزات الموضعية المطلقة والدوارة (RoPE) والنسبية (ALiBi). ويتناول القسمان التاليان الحساب عند الأحجام الكبيرة: يشتق :numref:`sec_attention-at-scale` نوى softmax الآنية (online softmax) المقسمة إلى بلاطات (FlashAttention)، وهي تتجنب تكوين مصفوفة الدرجات ذات الأبعاد $n \times n$ صراحةً، ويدرس :numref:`sec_windowed-linear-attention` صيغتي انتباه النافذة المنزلقة والانتباه الخطي. وأخيرًا يحلل :numref:`sec_what-attention-computes` دوائر الانتباه المدرَّبة عبر تيار البواقي وتفكيك QK/OV ورؤوس الاستقراء ذات الطبقتين، ويستعرض :numref:`sec_attention-further-reading` الامتدادات والمراجع الأصلية.
+تبني الأقسام الثلاثة الأولى الطبقة: البحث القابل للاشتقاق بالمفاتيح والقيم (:numref:`sec_queries-keys-values`)، وحساب الدرجات بالجداء النقطي المقيس والتقنيع المنطقي (:numref:`sec_attention-scoring-functions`)، والانتباه الذاتي متعدد الرؤوس (:numref:`sec_multihead-attention`). ويعالج :numref:`sec_positional-information` ترتيب التسلسل بالترميزات الموضعية المطلقة والدوارة (RoPE) والنسبية (ALiBi). ويتناول القسمان التاليان الحساب عند الأحجام الكبيرة: يشتق :numref:`sec_attention-at-scale` نوى softmax الآنية المقسمة إلى بلاطات (FlashAttention)، وهي تتجنب تكوين مصفوفة الدرجات ذات الأبعاد $n \times n$ صراحةً، ويدرس :numref:`sec_windowed-linear-attention` صيغتي انتباه النافذة المنزلقة والانتباه الخطي. وأخيرًا يحلل :numref:`sec_what-attention-computes` دوائر الانتباه المدرَّبة عبر تيار البواقي وتفكيك QK/OV ورؤوس الاستقراء ذات الطبقتين، ويستعرض :numref:`sec_attention-further-reading` الامتدادات والمراجع الأصلية.
 
 <!--en:41cabfbb-->
 لا يحتاج القراء المتجهون مباشرةً إلى :numref:`chap_transformers` إلا إلى الأقسام الأربعة الأولى وإلى صياغة تيار البواقي في مطلع :numref:`sec_what-attention-computes`؛ أما الأقسام التي تتناول الكلفة الحسابية فيمكن قراءتها مع :numref:`sec_kv-cache` و :numref:`chap_modern_rnn`.
@@ -105,19 +105,19 @@
 | القسم | الاختبار المعياري القابل للتنفيذ / النموذج | أهم خلاصة كمية |
 
 <!--en:ba5609c8-->
-| **§{sec_queries-keys-values}–§{num:sec_attention-scoring-functions}** | انحدار Nadaraya–Watson أحادي الأبعاد؛ مهمة التبديل مع `ToyAligner` | عرض النطاق $\sigma$ والعامل $1/\sqrt{d}$ يعملان عمل درجتي حرارة softmax فيمنعان تشبع التدرج |
+| **القسمان §{sec_queries-keys-values}–§{num:sec_attention-scoring-functions}** | انحدار Nadaraya–Watson أحادي الأبعاد؛ مهمة التبديل مع `ToyAligner` | عرض النطاق $\sigma$ والعامل $1/\sqrt{d}$ يعملان عمل درجتي حرارة softmax فيمنعان تشبع التدرج |
 
 <!--en:2e74e22e-->
-| **§{sec_multihead-attention}** | الجملة *“Alice gave Bob the book”*؛ مهمة **نسخ الاثنين** الغاوسية | الرأس الواحد يتكبد خطأ MSE نسبيًا $\ge 1/2$؛ والرأسان يبلغان $\sim 10^{-7}$ بعدد المعلَمات نفسه $4d^2$ |
+| **القسم §{sec_multihead-attention}** | الجملة *“Alice gave Bob the book”*؛ مهمة **نسخ الاثنين** الغاوسية | الرأس الواحد يتكبد خطأ MSE نسبيًا $\ge 1/2$؛ والرأسان يبلغان $\sim 10^{-7}$ بعدد المعلَمات نفسه $4d^2$ |
 
 <!--en:d443cbff-->
-| **§{sec_positional-information}** | النموذج `TinyCharLM` على بايتات WikiText-103 ($n = 128$ $\to$ $512$) | ترميز RoPE يعطي أدنى حيرة داخل المدى ($7.3$)؛ واستيفاء الأزواج البطيئة يصلح السياق الممدد $4\times$ |
+| **القسم §{sec_positional-information}** | النموذج `TinyCharLM` على بايتات WikiText-103 ($n = 128$ $\to$ $512$) | ترميز RoPE يعطي أدنى حيرة داخل المدى ($7.3$)؛ واستيفاء الأزواج البطيئة يصلح السياق الممدد $4\times$ |
 
 <!--en:446d11f9-->
-| **§{sec_attention-at-scale}–§{num:sec_windowed-linear-attention}** | خوارزمية softmax الآنية المقسمة إلى قطع؛ نوى Flash/FlexAttention المدمجة حتى $n = 32\text{K}$ | خوارزمية softmax الآنية تخفض الذاكرة من $O(n^2)$ إلى $O(n)$؛ والنافذة $w = 128$ تعطي تسريعًا $> 30\times$ |
+| **القسمان §{sec_attention-at-scale}–§{num:sec_windowed-linear-attention}** | خوارزمية softmax الآنية المقسمة إلى قطع؛ نوى Flash/FlexAttention المدمجة حتى $n = 32\text{K}$ | خوارزمية softmax الآنية تخفض الذاكرة من $O(n^2)$ إلى $O(n)$؛ والنافذة $w = 128$ تعطي تسريعًا $> 30\times$ |
 
 <!--en:e6b7ec00-->
-| **§{sec_what-attention-computes}** | النموذج `TinyCharLM` على أنماط عشوائية مكررة متغيرة الدورة | كتلتان تتعلمان الاستقراء داخل السياق (دقة $\sim 90\%$)؛ وكتلة واحدة تتعثر عند $\sim 10\%$ |
+| **القسم §{sec_what-attention-computes}** | النموذج `TinyCharLM` على أنماط عشوائية مكررة متغيرة الدورة | كتلتان تتعلمان الاستقراء داخل السياق (دقة $\sim 90\%$)؛ وكتلة واحدة تتعثر عند $\sim 10\%$ |
 
 <!--en:fd9600fe-->
 **المسار السريع إلى الفصل §{num:chap_transformers} (المحولات):** قراءة **§{sec_queries-keys-values}–§{num:sec_positional-information}** ومطلع **§{sec_what-attention-computes}** عن تيار البواقي؛ ودراسة **§{sec_attention-at-scale}–§{num:sec_windowed-linear-attention}** مع التخزين المؤقت للمفاتيح والقيم وشبكات RNN الحديثة.

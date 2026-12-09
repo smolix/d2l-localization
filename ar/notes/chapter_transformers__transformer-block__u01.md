@@ -6,3 +6,7 @@
 - a76eb4ef: warning 'training' is a false match; "without training a single step" is the verb (دون أن ندرب خطوة واحدة).
 - 10844088: warning 'norms' is a false match; "both norms" means the two normalization layers (كلا التطبيعين), not the vector norm معيار.
 - 18b06421: warning 'tokens' is a false match; the term is there in the accusative after a symbolic count (رمزًا مميزًا عشوائيًا).
+- `6e39a545`: Fix misplaced citation, double space, and touching :cite::eqref: roles (§3.3/§9.1)
+- `3bca3ab5`: Avoid English-comma subject-first calque after prepositional phrase (§1)
+- `a9005933`: Use verb-first MSA after adverbial phrase (§1)
+- `887544c3`: Tighten slide title width (<= 720 px) using carrier بـ (§3.3)

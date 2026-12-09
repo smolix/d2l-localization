@@ -5,3 +5,4 @@
 - 767a295a: the :cite: moved from after the Latin name Gibbs to the end of its clause.
 - 23de2e96, 412b6af3: MLE and NLL are written out (the page never introduces the acronyms).
 - 34d1a24b: "$2$ questions" written as عددًا من الأسئلة قدره $… = 2$.
+- `443ec452`: L1 (§1): verb-first MSA main clause instead of English SVO calque

@@ -7,3 +7,5 @@
 - efd8d8aa, 51a44728: "cell" here is the notebook cell (خلية الشيفرة).
 - 0263a7de: "seed 0" comes before the math span as in the English; the sentence is recast (ما تعلمته البذرة 0 من قيم … وأوامر جشعة).
 - 4e6e9d05: "200-episode moving average" → المتوسط المتحرك … على 200 حلقة; the numbers keep the English order.
+- `1499f299`: §15.10 ترجمة ties و worst case إلى «أوضاع التعادل» و«أسوأ الأوضاع» صونًا لمصطلح «الحالة» (state).
+- `cf3e4aa1`: §15.10 ترجمة that case إلى «ذلك الوضع» بدل «تلك الحالة».

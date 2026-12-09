@@ -9,3 +9,5 @@
 - 0191e76e, 0ae626cc: "saturating" of a critic value and "plateaus" are verbs here (تتشبع، تستقر).
 - c705792e: warning "glossary term not used: hinge loss" is a false match; "under logistic and hinge loss" is the dual with a shared noun, الخسارتين اللوجستية والمفصلية.
 - bb9ab86c, 1005b8a9: "MMD; Gretton et al., 2012" and "Weed & Bach, 2019" stay Latin slide citations (§15.4).
+- `63570ae4`: §3.2: separate math span and :cite: LTR run with Arabic word
+- `75587f3d`: §3.2: separate inline code and math inequality with Arabic verb تحقق

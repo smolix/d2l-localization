@@ -7,3 +7,6 @@
 - 4a1cec23: the slide title's plain "f" is kept in Latin after the class noun الدالة.
 - 582a684b: the slide gives ELBO and EM as acronyms; ELBO is introduced on this slide with its Arabic term, EM takes the class noun خوارزمية.
 - ec5e6b50: the slide omits "with nonempty interior", which the body proposition requires; translated as it stands.
+- `fed5d6cb`: §15.8 remove duplicate cross-chapter gloss (condition number); §15.10 running quadratic -> الدالة التربيعية المرافقة
+- `b3fb47aa`: Glossary alignment: 'Sampling' -> أخذ عينات
+- `0e181874`: §8/§17.6 clear SLIDE_1PL_VERB: use maṣdar باختيار instead of نختار on slide

@@ -5,3 +5,6 @@
 - df5e90a9: "1D" and "2D" are written أحادي البعد and ثنائي الأبعاد (style §6).
 - 28de8998: the two formulas of the cell are joined by a free-standing و instead of the comma (style §15.5).
 - Term differences inside the chapter: this page writes متشبع / غير متشبع for saturating / non-saturating and لوغاريتم نسبة الكثافتين for the log density ratio; other pages of the chapter write مشبع / غير مشبع and لوغاريتم نسبة الكثافة. The editor should pick one.
+- `ebbd189e`: §3.2: separate math span and :cite: LTR run with Arabic preposition
+- `5ed205f8`: §15.10: quadratic terms -> المقداران التربيعيان
+- `21d18887`: §15.10: quadratic term -> بالمقدار التربيعي

@@ -5,3 +5,4 @@
 - b56dc9eb: false match, the verb "weights" is rendered يرجح (lexicon), not the noun وزن.
 - 5ed10ad8, 7c73fcf4: the :cite: moved from after the Latin optimizer name to the end of its clause (style §15.8).
 - 7a7a8004: the slide says "theorem" where the body says "Proposition"; translated as it stands.
+- `6cd120e1`: §15.10: 'running example' -> المثال المرافق

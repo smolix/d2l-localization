@@ -9,3 +9,4 @@
 - 0881a85e, df73f627, 392b9550, 7b244eb5: the class noun stands outside the bold in the first table cell (style §15.5).
 - f9495a07, c98a55d1: "SiLU output gate" is بوابة الإخراج SiLU after the glossary; matrix-state.md wrote بوابة SiLU.
 - a7c172a4: the glossary warning for "linear regression" is a false match; the term is used in the indefinite accusative (انحدارًا خطيًا).
+- `dfe58852`: Separate Latin layer name from :cite: with Arabic preposition (§3.2/§15.8).

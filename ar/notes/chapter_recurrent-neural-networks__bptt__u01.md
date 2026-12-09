@@ -8,3 +8,4 @@
 - 599549e0, e035fd62: "vanishing and exploding gradients" is تلاشي التدرجات وانفجارها (the form decided in the MLP chapter; the pronoun stands for التدرجات), so the check does not find انفجار التدرجات: false match.
 - d26f64dd: المعايير is the broken plural of معيار (norms): false match.
 - 250e4d3a, 29396e09, 957d7954, 83dedc98: the token term stands in the accusative after a number (رمزًا مميزًا), which the check does not match: false match.
+- `7a492e95`: Fix $1$ عملية GEMM grammar while preserving protected $1$ (§6)

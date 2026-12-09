@@ -5,3 +5,4 @@
 - 4117a45c: "(§{sec_sac} SAC)" → (§{sec_sac}، خوارزمية SAC), class noun added so that nothing attaches to the section reference.
 - b4fd3b32, ca92b4a5, 1f231e5f: the unit "nats" inside the math spans is protected and stays Latin on the slides.
 - a75526a0, 0b136b8a, f31ba800: warning "trace(s) -> أثر المصفوفة" is a false match: the English verb "trace" (يرسم), not the matrix trace.
+- `eefab72b`: §1 استبدال «من أجل» بصياغة عربية أفصح.

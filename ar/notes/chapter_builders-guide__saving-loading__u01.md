@@ -7,3 +7,7 @@
 - ab27789a, 5b00ad35: "no trace of" is the everyday word (لا أثر), not the glossary's matrix trace; fe99b532, beb60584, 7118c8dd: "return" is a function's return value (يعيد), not the RL return.
 - 825598a2: "window" of 54 days is a time span (نافذة زمنية), not the glossary's sliding window; d3955fb7: "state" is the model's state, glossed once.
 - 9571056e, 4ce0a5b0: "RCE" and "shell" stay in Latin as acronym and tool name.
+- `6414a2a1`: Separate inline code `F32` from Latin float32 with Arabic word for RTL BiDi (§3.2)
+- `9bd849ac`: Separate UTF-8 from ($n$ with Arabic word for RTL BiDi (§3.2)
+- `7a24503e`: Use concise nominal verbal-noun phrasing on slide_text instead of 1st-person plural verbs (style.md §8 / §17.6)
+- `46971594`: Insert Arabic words between every adjacent math/code/Latin token to prevent RTL BiDi run reversal (§3.2)

@@ -9,3 +9,5 @@
 - 3928dd22: the slide says "stiff eigenvector error"; translated as خطأ المتجه الذاتي الصلب.
 - b03d5ac7: "dropping monotonicity" is إسقاط شرط الرتابة in the everyday sense of dropping a requirement, not a projection.
 - 53e948e4, b0ddb527: "traces" is the verb (يرده إلى، ترسم), not the matrix trace; the glossary warning أثر المصفوفة is a false match.
+- `99bbb3a5`: §1 natural verb-first MSA and avoid unvocalized يتم ambiguity
+- `d5ce0f53`: §15.10: 'running quadratic' -> الدالة التربيعية المرافقة

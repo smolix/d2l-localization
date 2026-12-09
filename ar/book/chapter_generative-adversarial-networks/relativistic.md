@@ -23,7 +23,7 @@
 ### ناقد المزاوجة وفق Bradley–Terry
 
 <!--en:40a9ff30-->
-ليكن $(x, x')$ زوجًا مستقلًا فيه $x \sim p$ و $x' \sim q$. تنمذج دالة هدف *المزاوجة النسبية* (relativistic pairing، واسمها RpGAN، وقد اقترحها :citet:`Jolicoeur-Martineau.2019,Jolicoeur-Martineau.2020`) احتمال أن تكون $x$ أكثر واقعية من $x'$ بإمكان Bradley–Terry، أي $\sigma(D(x) - D(x'))$ :cite:`Bradley.Terry.1952`:
+ليكن $(x, x')$ زوجًا مستقلًا فيه $x \sim p$ و $x' \sim q$. تنمذج دالة هدف *المزاوجة النسبية* (relativistic pairing، واسمها RpGAN، وقد اقترحها :citet:`Jolicoeur-Martineau.2019,Jolicoeur-Martineau.2020`) احتمال أن تكون $x$ أكثر واقعية من $x'$ بإمكان Bradley–Terry، أي $\sigma(D(x) - D(x'))$ وفق :cite:`Bradley.Terry.1952`:
 
 <!--en:e2056be1-->
 يعظم الناقد $\Phi(D)$ (أي يصغر $-\Phi(D)$). وعلى دفعة مصغرة تحسب الدالة `rpgan_loss_D` متوسط $-\log \sigma(D(x_i) - D(x'_i)) = \operatorname{softplus}(D(x'_i) - D(x_i))$ على الأزواج المتحاذية $(x_i, x'_i)$، أما الدالة `rpgan_loss_G` فتنفذ خسارة المولد غير المتشبعة (non-saturating) بتبديل الوسيطين:
@@ -47,7 +47,7 @@
 **برهان.** لأن التطبيق $D \mapsto D(x) - D(x')$ خطي والدالة $\log \sigma$ مقعرة تمامًا، فإن $\Phi(D)$ مقعرة في $D$ ومقعرة تمامًا في فروق الدرجات. نأخذ المشتق الدالي (functional derivative) للدالة $\Phi(D)$ بالنسبة إلى $D(t)$ (حيث تظهر $t$ مرة بوصفها العينة الحقيقية $x$ ومرة بوصفها العينة المولَّدة $x'$) ونستخدم العلاقة $\tfrac{d}{du} \log \sigma(u) = \sigma(-u)$ فنحصل على:
 
 <!--en:4714b0f3-->
-بالتعويض عند $D = \lambda = \log \rho$ (حيث $\rho = p/q$) نحصل على $\sigma(\lambda(x') - \lambda(t)) = \rho(x')/(\rho(x') + \rho(t))$. وباستخدام $q\rho = p$ يساوي كل من الحدين في :eqref:`eq_gan_rp_stationarity` المقدار $p(t) \int \frac{p(x)}{\rho(x) + \rho(t)}\,dx$، ومن ثم $\frac{\delta \Phi}{\delta D(t)} = 0$ في كل مكان. ولأن $\log \sigma$ مقعرة تمامًا في فروق الدرجات، فإن $D^\star = \lambda + c$ هي نقطة التعظيم الوحيدة بصرف النظر عن إزاحة ثابتة $c$. $\blacksquare$
+بالتعويض عند $D = \lambda = \log \rho$ (حيث $\rho = p/q$) نحصل على $\sigma(\lambda(x') - \lambda(t)) = \rho(x')/(\rho(x') + \rho(t))$. وباستخدام $q\rho = p$ يساوي كل من المقدارين في :eqref:`eq_gan_rp_stationarity` المقدار $p(t) \int \frac{p(x)}{\rho(x) + \rho(t)}\,dx$، ومن ثم $\frac{\delta \Phi}{\delta D(t)} = 0$ في كل مكان. ولأن $\log \sigma$ مقعرة تمامًا في فروق الدرجات، فإن $D^\star = \lambda + c$ هي نقطة التعظيم الوحيدة بصرف النظر عن إزاحة ثابتة $c$. $\blacksquare$
 
 <!--en:2239329d-->
 ## تباعد المزاوجة
@@ -180,7 +180,7 @@
     1. استخدم الدالة `js` من خلية الحالتين لحساب $\mathrm{JS}(p, q)$ و $d_{\mathrm{Rp}}(p, q)$، وتحقق من أن $\mathrm{JS}(P, Q)$ على حالات الأزواج الـ 25 يطابق $\sup_D \Phi(D) + \log 2$ عند $D = \lambda$ ($\approx 0.234$ و $0.377$).
     1. احسب الوزن المتشبع $w_{\mathrm{Rp}}$ (:eqref:`eq_gan_rp_weights`) والوزن غير المتشبع $1 - w_{\mathrm{Rp}}$ عند كل حالة مع $D = \lambda$، وقارن توقعيهما تحت التوزيع $q$.
     1. بيّن أنه عند $D = \lambda$ يكون $\mathbb{E}_{x' \sim q}[w_{\mathrm{Rp}}(x')] = \iint \frac{P Q}{P + Q}\, da_1\, da_2 \leq \tfrac12$، مع تحقق المساواة إذا وفقط إذا كان $q = p$، وأن هذا التوقع يتلاشى مع ابتعاد حاملي $p$ و $q$ أحدهما عن الآخر.
-    1. شغل الدالة `d2l.train_shift` بناقد المزاوجة وبخسارتي المولد كلتيهما من الإزاحات الابتدائية `theta0` $\in \{1, 2, 3, 4\}$ (ثلاث بذور لكل إزاحة) لتجد مقدار الانفصال الذي يتعثر عنده المولد المتشبع.
+    1. شغل الدالة `d2l.train_shift` بناقد المزاوجة وبخسارتي المولد كلتيهما من الإزاحات الابتدائية `theta0` ضمن $\in \{1, 2, 3, 4\}$ (ثلاث بذور لكل إزاحة) لتجد مقدار الانفصال الذي يتعثر عنده المولد المتشبع.
    :exlabel:`ex_relativistic-zero-sum-weights`
 
 <!--en:d3b008b1-->
@@ -336,7 +336,7 @@
 ::: {.slide title="المشاهد المتقطعة لتغطية المناويل: ثلاث دوال هدف"}
 
 <!--en:987570b1-->
-[تحليل Sun, Fang و Schwing]{.kicker}
+[تحليل Sun و Fang و Schwing]{.kicker}
 
 <!--en:ef6f19f6-->
 - **ثلاثة أنماط اقتران:** الهدف $\mathcal{E}_{\mathrm{GAN}} = \mathrm{JS}(\hat{p}, \hat{q}) - \log 2$ (أحادي العينة)، ثم $\mathcal{E}_{\mathrm{diag}}$ (اقتران دائم 1 إلى 1 هو $x_i \leftrightarrow x'_i$)، ثم $\mathcal{E}_{\mathrm{all}} = d_{\mathrm{Rp}}(\hat{p}, \hat{q}) - \log 2$ (الأزواج كلها وعددها $n^2$).

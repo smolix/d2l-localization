@@ -6,3 +6,4 @@
 - ee371335, 11e057a8, 1cbdf2ab: glossary warning for "token" is a false match: the term is written رموز BPE المميزة / رمز BPE المميز, with the Latin name inside it, as in u01.
 - c72f1753, cdd0d6f8: glossary warning for "token" is a false match: the term stands in the accusative with tanwin (رموزًا مميزة، رمزًا مميزًا واحدًا).
 - 79f73761: glossary warning for "token" is a false match: "end-of-sequence token" is the glossary's رمز نهاية التسلسل, afterwards هذا الرمز.
+- `ab398937`: Unwrap continuation line starting with (:numref:...) to clear PANDOC_LIST_XREF_WRAP

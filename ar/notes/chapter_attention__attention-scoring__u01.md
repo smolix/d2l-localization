@@ -6,3 +6,5 @@
 - 5b1b13f5 and others: "two queries", "the two" are written as Arabic duals; aed405b2: plain-text "3D" → ثلاثي الأبعاد (style §6), so a number warning for 3 is expected.
 - 823659a1: "tokens" is رمزًا مميزًا (accusative with tanwin after the number), and 525a8730: "Trace" is a step-by-step trace (تتبع), not the matrix trace; both glossary warnings are false matches.
 - "scaled / unscaled" is المقيس / غير المقيس, as the glossary term and the chapter index have it; the same participle is the logged word for "measured" (منحنى مقيس), and 347a7a9e measures (نقيس) scaled and unscaled scores in one paragraph. For the chapter editor: confirm المقيس, or change the participle to المحجَّم across the chapter.
+- `360b0c97`: Insert Arabic connective between English gloss and math formula (§15.8).
+- `eedb06e3`: Separate :cite: from English gloss parenthesis to avoid touching parentheses (§15.8).

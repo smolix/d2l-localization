@@ -6,3 +6,6 @@
 - 204e861a: "score network" is شبكة دالة الدرجة (decisions log, samplers.md#u01), not the glossary's proposed شبكة الدرجة.
 - 2cc56934: "Jacobian divergence" rendered as التباعد المحسوب من المصفوفة اليعقوبية.
 - 3dd2d4c6: warning "glossary term not used: weights → وزن" is a false match; "weights" is the verb here (ترجح, as the lexicon's يرجح … بـ).
+- `1ad13b34`: §15.10: term of the objective -> مقدار
+- `440462d9`: §8: avoid awkward repetition في صورة صور -> على هيئة صور
+- `17cab15e`: §3.2/§8: natural Arabic word order inside parenthetical cross-ref

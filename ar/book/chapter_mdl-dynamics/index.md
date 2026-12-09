@@ -32,10 +32,10 @@
 | $\mathbf x_0$ | الحالة عند $t=0$: بداية خط السير؛ وفي عملية إضافة الضوضاء، نقطة بيانات | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:ad7aa4f0-->
-| $\mathbf f(\mathbf x,t)$ | حقل المتجهات لمعادلة ODE؛ انجراف المعادلة التفاضلية العشوائية | :numref:`sec_mdl-odes-solvers`؛ :numref:`sec_mdl-sdes` |
+| $\mathbf f(\mathbf x,t)$ | حقل المتجهات لمعادلة ODE؛ انجراف المعادلة التفاضلية العشوائية | :numref:`sec_mdl-odes-solvers` و :numref:`sec_mdl-sdes` |
 
 <!--en:ffce713d-->
-| $\Phi_t$؛ $\Phi_{s\to t}$ | خريطة التدفق، أي $\Phi_t(\mathbf x_0)=\mathbf x(t)$؛ الخريطة التي تنقل الحالة في الزمن $s$ إلى الحالة في الزمن $t$ | :numref:`sec_mdl-odes-solvers` |
+| $\Phi_t$؛ و $\Phi_{s\to t}$ | خريطة التدفق، أي $\Phi_t(\mathbf x_0)=\mathbf x(t)$؛ الخريطة التي تنقل الحالة في الزمن $s$ إلى الحالة في الزمن $t$ | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:5ba1410a-->
 | $L$ | ثابت ليبشيتز للدالة $\mathbf f$ | :numref:`sec_mdl-odes-solvers` |
@@ -44,10 +44,10 @@
 | $T$ | الزمن النهائي (الأفق) | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:1d00be30-->
-| $\mathbf A$؛ $\lambda_j=a_j+\mathrm i\,b_j$؛ $\mathbf V$ و $\boldsymbol\Lambda$ | مصفوفة الحقل الخطي $\dot{\mathbf x}=\mathbf A\mathbf x$؛ قيمها الذاتية؛ مصفوفة المتجهات الذاتية والمصفوفة القطرية للقيم الذاتية | :numref:`sec_mdl-odes-solvers` |
+| $\mathbf A$؛ و $\lambda_j=a_j+\mathrm i\,b_j$؛ و $\mathbf V$ و $\boldsymbol\Lambda$ | مصفوفة الحقل الخطي $\dot{\mathbf x}=\mathbf A\mathbf x$؛ قيمها الذاتية؛ مصفوفة المتجهات الذاتية والمصفوفة القطرية للقيم الذاتية | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:4fe1fce3-->
-| $\lambda$ | قيمة ذاتية للمصفوفة $\mathbf A$ أو لمصفوفة يعقوبية؛ وفي خوارزميات أخذ العينات بزمن عكسي، المضاعف $\lambda g$ من سعة الضوضاء الذي تحقنه | :numref:`sec_mdl-odes-solvers`؛ :numref:`sec_mdl-fokker-planck-probability-flow` |
+| $\lambda$ | قيمة ذاتية للمصفوفة $\mathbf A$ أو لمصفوفة يعقوبية؛ وفي خوارزميات أخذ العينات بزمن عكسي، المضاعف $\lambda g$ من سعة الضوضاء الذي تحقنه | :numref:`sec_mdl-odes-solvers` و :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:6d5a6d1a-->
 | $\mathbf K$ | المصفوفة $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ للدوران $\dot{\mathbf x}=\mathbf K\mathbf x$ | :numref:`sec_mdl-odes-solvers` |
@@ -62,7 +62,7 @@
 | $\mathbf u(t)$ و $\mathbf B$ | مدخل ومصفوفته في المعادلة $\dot{\mathbf x}=\mathbf A\mathbf x+\mathbf B\mathbf u(t)$ | :numref:`sec_mdl-odes-solvers` |
 
 <!--en:39bf118f-->
-| $h$ و $t_n=nh$ و $\mathbf x_n$ | حجم الخطوة (ويُكتب $\Delta t$ في :numref:`sec_mdl-sdes` و :numref:`sec_mdl-fokker-planck-probability-flow`)، والشبكة الزمنية، والحالة عند $t_n$ (المضبوطة، أو ناتج تكرار الحالّ) | :numref:`sec_mdl-odes-solvers`؛ :numref:`sec_mdl-euler-runge-kutta` |
+| $h$ و $t_n=nh$ و $\mathbf x_n$ | حجم الخطوة (ويُكتب $\Delta t$ في :numref:`sec_mdl-sdes` و :numref:`sec_mdl-fokker-planck-probability-flow`)، والشبكة الزمنية، والحالة عند $t_n$ (المضبوطة، أو ناتج تكرار الحالّ) | :numref:`sec_mdl-odes-solvers` و :numref:`sec_mdl-euler-runge-kutta` |
 
 <!--en:1ec22aa7-->
 | $\bar{\mathbf A}$ و $\bar{\mathbf B}$ | الخطوة المضبوطة مع إبقاء المدخل ثابتًا على امتداد $h$، أي $\mathbf x_{n+1}=\bar{\mathbf A}\mathbf x_n+\bar{\mathbf B}\mathbf u_n$ | :numref:`sec_mdl-odes-solvers` |
@@ -74,7 +74,7 @@
 | $\varepsilon_n$ | الخطأ الكلي $\lVert\mathbf x_n-\mathbf x(t_n)\rVert$ | :numref:`sec_mdl-euler-runge-kutta` |
 
 <!--en:abda2338-->
-| $\mathcal L$ و $\eta$ و $\mathbf H$ | الخسارة ومعدل التعلم والمصفوفة الهيسية | :numref:`sec_mdl-odes-solvers`؛ :numref:`sec_mdl-euler-runge-kutta` |
+| $\mathcal L$ و $\eta$ و $\mathbf H$ | الخسارة ومعدل التعلم والمصفوفة الهيسية | :numref:`sec_mdl-odes-solvers` و :numref:`sec_mdl-euler-runge-kutta` |
 
 <!--en:303f859c-->
 | $N$ | عدد الخطوات حتى الزمن النهائي: خطوات الحالّ $n=1,\ldots,N$ حيث $Nh=T$ (ويكتب القسمان الأولان $n$ لهذا العدد أيضًا)؛ وفي :numref:`sec_mdl-score-matching-diffusion-flow` أيضًا مستويات الضوضاء $t=1,\ldots,N$ في نموذج DDPM | :numref:`sec_mdl-neural-odes-cnf` |
@@ -89,7 +89,7 @@
 | $p_t$ | كثافة الحالة في الزمن $t$ | :numref:`sec_mdl-neural-odes-cnf` |
 
 <!--en:4bc87d8f-->
-| $\boldsymbol\epsilon$ | في :numref:`sec_mdl-neural-odes-cnf`، المسبار العشوائي لمقدر أثر المصفوفة؛ ومن :numref:`sec_mdl-sdes` فصاعدًا، الضوضاء الغاوسية المعيارية، كما في $\mathbf x_t=\alpha_t\mathbf x_0+\sigma_t\boldsymbol\epsilon$، ويكتبها :numref:`sec_mdl-flow-matching-transport` أيضًا $\mathbf x_1$، أي طرف الضوضاء | :numref:`sec_mdl-neural-odes-cnf`؛ :numref:`sec_mdl-sdes` |
+| $\boldsymbol\epsilon$ | في :numref:`sec_mdl-neural-odes-cnf`، المسبار العشوائي لمقدر أثر المصفوفة؛ ومن :numref:`sec_mdl-sdes` فصاعدًا، الضوضاء الغاوسية المعيارية، كما في $\mathbf x_t=\alpha_t\mathbf x_0+\sigma_t\boldsymbol\epsilon$، ويكتبها :numref:`sec_mdl-flow-matching-transport` أيضًا $\mathbf x_1$، أي طرف الضوضاء | :numref:`sec_mdl-neural-odes-cnf` و :numref:`sec_mdl-sdes` |
 
 <!--en:5d65b758-->
 | $\mathbf X_t$ ($X_t$ في بُعد واحد) | حالة عملية عشوائية في الزمن $t$، وهي متغير عشوائي؛ و $\mathbf x$ قيمة يأخذها | :numref:`sec_mdl-sdes` |
@@ -98,10 +98,10 @@
 | $\mathbf W_t$ | الحركة البراونية | :numref:`sec_mdl-sdes` |
 
 <!--en:38783c60-->
-| $g$ و $g(t)$؛ $\mathbf G$ | سعة الضوضاء في المعادلة التفاضلية العشوائية (معامل الانتشار فيها)، ثابتة أو متغيرة مع الزمن؛ مصفوفة الضوضاء | :numref:`sec_mdl-sdes` |
+| $g$ و $g(t)$؛ و $\mathbf G$ | سعة الضوضاء في المعادلة التفاضلية العشوائية (معامل الانتشار فيها)، ثابتة أو متغيرة مع الزمن؛ مصفوفة الضوضاء | :numref:`sec_mdl-sdes` |
 
 <!--en:7745aba9-->
-| $\theta$ | معدل عملية Ornstein--Uhlenbeck، أي $dX=-\theta X\,dt+g\,dW$؛ وفي المثال ذي الحالة القياسية من :numref:`sec_mdl-neural-odes-cnf`، معلَمة المعادلة $\dot x=\theta x$ | :numref:`sec_mdl-neural-odes-cnf`؛ :numref:`sec_mdl-sdes` |
+| $\theta$ | معدل عملية Ornstein--Uhlenbeck، أي $dX=-\theta X\,dt+g\,dW$؛ وفي المثال القياسي من :numref:`sec_mdl-neural-odes-cnf`، معلَمة المعادلة $\dot x=\theta x$ | :numref:`sec_mdl-neural-odes-cnf` و :numref:`sec_mdl-sdes` |
 
 <!--en:b708859e-->
 | $\alpha_t$ و $\sigma_t$ | عامل المتوسط والانحراف المعياري للمتغير $\mathbf X_t$ بشرط $\mathbf X_0$؛ و $\sigma_t$ هو مستوى الضوضاء | :numref:`sec_mdl-sdes` |
@@ -113,10 +113,10 @@
 | $\psi$ | حقل قياسي أملس، في المقدمات الخاصة بالتفاضل والتكامل المتجهي | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:d47a0041-->
-| $\mathbf s_t=\nabla\log p_t$؛ $\mathbf s_{\boldsymbol\theta}$ | دالة الدرجة؛ دالة الدرجة المتعلَّمة | :numref:`sec_mdl-fokker-planck-probability-flow`؛ :numref:`sec_mdl-score-matching-diffusion-flow` |
+| $\mathbf s_t=\nabla\log p_t$؛ و $\mathbf s_{\boldsymbol\theta}$ | دالة الدرجة؛ دالة الدرجة المتعلَّمة | :numref:`sec_mdl-fokker-planck-probability-flow` و :numref:`sec_mdl-score-matching-diffusion-flow` |
 
 <!--en:0d1ec1c3-->
-| $\mathbf u_t$؛ $\mathbf u_{\boldsymbol\theta}$ | السرعة التي تنقل $p_t$ (سرعة تدفق الاحتمال)، ولا علاقة لها بالمدخل $\mathbf u(t)$؛ السرعة المتعلَّمة | :numref:`sec_mdl-fokker-planck-probability-flow`؛ :numref:`sec_mdl-flow-matching-transport` |
+| $\mathbf u_t$؛ و $\mathbf u_{\boldsymbol\theta}$ | السرعة التي تنقل $p_t$ (سرعة تدفق الاحتمال)، ولا علاقة لها بالمدخل $\mathbf u(t)$؛ السرعة المتعلَّمة | :numref:`sec_mdl-fokker-planck-probability-flow` و :numref:`sec_mdl-flow-matching-transport` |
 
 <!--en:89139d0b-->
 | $\mathbf j$ | تيار الاحتمال | :numref:`sec_mdl-fokker-planck-probability-flow` |
@@ -128,13 +128,13 @@
 | $w_k$ و $r_k(\mathbf x)$ و $v_k$ | أوزان الخليط والمسؤوليات وتباينات المكونات | :numref:`sec_mdl-fokker-planck-probability-flow` |
 
 <!--en:d7526930-->
-| $\beta(t)$؛ $\beta_t$ و $\bar\alpha_t$ | معدل المعادلة التفاضلية العشوائية الحافظة للتباين؛ جدول الضوضاء في نموذج DDPM، وهو نحو $\beta(t)$ مضروبًا في الخطوة (ويُكتب $\beta_k$ في :numref:`sec_mdl-sdes`)، وجداؤه التراكمي $\bar\alpha_t=\prod_{s\le t}(1-\beta_s)$، وهو في رموزنا $\alpha_t^2$ | :numref:`sec_mdl-sdes`؛ :numref:`sec_mdl-score-matching-diffusion-flow` |
+| $\beta(t)$؛ و $\beta_t$ و $\bar\alpha_t$ | معدل المعادلة التفاضلية العشوائية الحافظة للتباين؛ جدول الضوضاء في نموذج DDPM، وهو نحو $\beta(t)$ مضروبًا في الخطوة (ويُكتب $\beta_k$ في :numref:`sec_mdl-sdes`)، وجداؤه التراكمي $\bar\alpha_t=\prod_{s\le t}(1-\beta_s)$، وهو في رموزنا $\alpha_t^2$ | :numref:`sec_mdl-sdes` و :numref:`sec_mdl-score-matching-diffusion-flow` |
 
 <!--en:c6687a99-->
 | $\bar{\mathbf x}_t$ و $\bar\sigma_t$ | إحداثيات DDIM: النقطة المعاد تحجيمها $\mathbf x_t/\sqrt{\bar\alpha_t}$ ونسبة الضوضاء إلى الإشارة فيها $\sqrt{(1-\bar\alpha_t)/\bar\alpha_t}$ | :numref:`sec_mdl-score-matching-diffusion-flow` |
 
 <!--en:0175a508-->
-| $w(t)$؛ $\gamma$ | وزن مستوى الضوضاء $t$ في الخسارة؛ مقياس التوجيه | :numref:`sec_mdl-score-matching-diffusion-flow` |
+| $w(t)$؛ و $\gamma$ | وزن مستوى الضوضاء $t$ في الخسارة؛ مقياس التوجيه | :numref:`sec_mdl-score-matching-diffusion-flow` |
 
 <!--en:32b140c1-->
 | $\pi$ | الاقتران: توزيع مشترك لأزواج من البيانات والضوضاء، ويسمى أيضًا المزاوجة | :numref:`sec_mdl-flow-matching-transport` |

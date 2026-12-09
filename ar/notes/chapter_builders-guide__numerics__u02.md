@@ -5,3 +5,8 @@
 - f35fd1f7: `inf`/`NaN` is written `inf` أو `NaN` (an Arabic word between two code spans).
 - 24829a89: "8B model" → نموذجًا ذا 8 مليارات معلَمة (decisions log: no Latin "8B").
 - 1e386f60, a0e135f0, 24829a89, 216f4fab: الدقة renders both "accuracy" and floating-point "precision" (style §10.1); the glossary's إحكام is the classification metric and does not apply here.
+- `b73cffcb`: Move :cite: to end of supported clause (style.md §15.8)
+- `b02a9f42`: Separate fp16 from parenthesized code for RTL BiDi (§3.2)
+- `d5d18fe7`: Separate inline code/math spans from parenthesized byte sizes for RTL BiDi (§3.2)
+- `6061c698`: Separate adjacent code/Latin tokens with Arabic words for RTL BiDi (§3.2)
+- `297bb0cd`: Separate TensorFloat-32 from (`TF32`) with Arabic word for RTL BiDi (§3.2 / §15.8)

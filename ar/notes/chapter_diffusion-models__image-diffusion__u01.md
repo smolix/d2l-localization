@@ -5,3 +5,7 @@
 - 86b2dd18: "span" is the verb (يمتد), not the linear span.
 - 7d6a41f2: "the 35.7 million of the model" written as الـ 35.7 مليون معلَمة.
 - 4b6d1696: warning "numbers not found: 1" is a false match; "1.2M-parameter" is written 1.2 مليون معلَمة (§15.7).
+- `22e08607`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `7427e074`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `1c29789e`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `25d3f0c2`: §3.2: separate math span and inline code with Arabic words

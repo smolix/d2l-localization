@@ -13,3 +13,5 @@
 - 5eacca8b, 64f43024: false match "token": the term is used in the accusative with tanwin (رمزًا مميزًا).
 - 45be31d4: false match "traces": the verb "traces a curve" (يرسم), not the matrix trace.
 - 954cf6d9: false match "Sampling": "sampling a batch" is سحب دفعة (style §5.3), not the noun أخذ العينات.
+- `bff9b4da`: Fix touching :cite::cite:, double space, and 1-to-1 BERT/RoBERTa citation placement (§3.3/§9.1)
+- `8ef5f784`: Eliminate 1st-person plural verb 'نختار' on slide (§8/§17.6)

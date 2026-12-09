@@ -1,0 +1,5 @@
+- `3d87584d`: Layer 2 §5.4 & §15.8: omit cross-section repeat gloss (pre-activations)
+- `1fb10f31`: Layer 1/2 glossary alignment: explicit الأشكال التربيعية matches 'quadratic forms'
+- `e8b70472`: Layer 1/2 decisions.md: running example -> مثالًا مرافقًا
+- `99eab6cd`: Layer 1 §15.10: hand derivation -> استنتاج يدوي
+- `6ed0c8ac`: Layer 1 §15.10: derived gradient -> تدرج استخرجناه

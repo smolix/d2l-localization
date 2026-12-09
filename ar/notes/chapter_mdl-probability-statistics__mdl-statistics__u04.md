@@ -7,3 +7,5 @@
 - 76fe15f8, 1d8dcdce, f5df41be: two formulas in one table cell are joined by a free-standing و in place of the English comma or semicolon.
 - 9d070250: "the underlying density" → الكثافة التي تصدر عنها البيانات.
 - 3956cf74: the :cite: for the bootstrap is moved after the clause (after the English gloss), so that two parentheses do not touch.
+- `f54447ef`: RTL BiDi §3.2: separate inline math from :cite: with Arabic phrase.
+- `e923e480`: RTL BiDi §3.2: separate adjacent math spans $\times$ and $m$ with Arabic words.

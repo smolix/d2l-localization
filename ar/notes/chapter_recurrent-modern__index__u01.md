@@ -5,3 +5,4 @@
 - 37e19683: "bits/float" written as بت/عدد بالفاصلة العائمة (slide slash kept).
 - 303c4c1a: "zero-order hold" has no glossary entry; rendered الماسك من المرتبة الصفرية without a gloss (slides take none).
 - c82e955b: warning "tokens -> رمز مميز" is a false match; the term is there in the accusative after a number (512 رمزًا مميزًا).
+- `3f113345`: Separate Latin softmax from :cite: with Arabic words (§3.2/§15.8).

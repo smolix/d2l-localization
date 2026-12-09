@@ -8,3 +8,4 @@
 - 261372a5: "A 70B model" is written out as النموذج الذي حجمه 70 مليار معلَمة (style §15.7: B reads as bytes next to GB).
 - d17843bc: the parenthesis after "Autotuning" is turned into a clause between commas so that it does not touch the gloss parenthesis (autotuning).
 - f311bb68: the page uses MFU without introducing it (the case study does); it is kept in Latin after مقياس.
+- `5ae5488c`: Attach each :cite: to its respective framework and remove double space / touching citations

@@ -5,3 +5,5 @@
 - 16186e4c: "recovers most of the extrapolation perplexity" is translated literally (يستعيد معظم الحيرة عند الاستكمال خارج المدى); it evidently means most of the lost quality.
 - 5d4fefb7: "every $2$ steps" keeps the digit (كل $2$ من الخطوات), because the sentence compares it with $4$.
 - cdc192dd: glossary warning for "dot product" is a false match: the term is used with a possessive suffix (وجداؤهما النقطي).
+- `7382974a`: Unglue adjacent :cite: roles and separate Latin model names from citations with Arabic preposition (§3.3/§15.8).
+- `b42514ca`: Use noun-phrase lead سبب اختلال for colon-split explanatory slide title (§15.2).

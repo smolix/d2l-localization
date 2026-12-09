@@ -7,3 +7,8 @@
 - 9a9fb89b: NLL written out as سالب لوغاريتم الإمكان (no slide introduces the acronym).
 - e866e8ac: slide says "Theorem" where the body has "Proposition"; translated as it stands (مبرهنة).
 - 9dc1a733: "loses twice as much" kept as ضعف although $0.31$ against $0.12$ is more than twice.
+- `8d71fdf4`: RTL BiDi §3.2: insert Arabic verb انظر between inline math and (:numref:).
+- `42c05bfb`: RTL BiDi §3.2: insert Arabic verb انظر between Latin name Gibbs and (:numref:).
+- `2183e6e3`: RTL BiDi §3.2: separate adjacent math spans $\log$ and ($\log ...$) with أي.
+- `ffae6963`: RTL BiDi §3.2: insert Arabic noun علاقة between Latin letter M and parenthesized math.
+- `8c05bab0`: RTL BiDi §3.2: insert Arabic noun علاقة between Latin letter E and parenthesized math.

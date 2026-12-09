@@ -6,3 +6,4 @@
 - 001c263c: "1-layer" is طبقة واحدة (style §6).
 - a571b209: "autoregressive decoding" follows the lexicon (فك التشفير ذاتي الانحدار), not the proposed glossary form.
 - This page's u01 wrote رمز المفتاح / رمز القيمة and the class nouns النموذج / المازج for `GatedDeltaNet`; other pages of the chapter have since logged الرمز المميز للمفتاح / الرمز المميز للقيمة and الطبقة `GatedDeltaNet`. This unit follows the chapter's forms where they occur (519d77a9, 52d2eb8f); u01 is left for the editor.
+- `ef94f472`: Put Arabic word ذو between Latin model name Jamba and math $4$ (§3.2).

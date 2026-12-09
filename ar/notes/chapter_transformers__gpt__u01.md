@@ -8,3 +8,6 @@
 - 9cc86c11: warning "tokens → رمز مميز" is a false match: the term is there in the accusative with tanwin (رمزًا مميزًا), which the number grammar requires after $8{,}192$.
 - eaaa29d2: warning "Training → تدريب" is a false match: the English gerund subject is rendered by the verb ندرب (verb-first sentence).
 - 29167e93: warning "norm → معيار" is a false match: "Final norm" is the final normalization (التطبيع النهائي), not a vector norm.
+- `944e72b3`: Lowercase method expansion inside English gloss per style.md §5.4/§15.8
+- `84d78175`: Fix scrambled citation/xref order, double space, and touching :cite::numref: roles (§3.3/§9.1)
+- `74e8b455`: Tighten slide title width (<= 720 px)

@@ -4,3 +4,4 @@
 - 4f9b1c6d, 4f4afb25: the slide titles follow the chapter index's rendering التفاضل والتكامل في متغير واحد; the page title applied in u01 reads التفاضل والتكامل أحادي المتغير (editor to reconcile).
 - ee9929c2: "truncation error" follows the glossary (خطأ القطع); the autodiff page of this chapter logged خطأ البتر.
 - f7a7c904: warning "chain rules" is a false match: قواعد الجمع والجداء والسلسلة shares the head noun.
+- `24482ece`: Layer 1/2 decisions.md: running function -> دالة مثالنا المرافق

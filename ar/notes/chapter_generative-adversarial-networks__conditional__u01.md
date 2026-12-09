@@ -8,3 +8,7 @@
 - 2dc21d1a, 251414b2: kickers reordered to start with an Arabic word (§15.2), so the numbers change order.
 - 5d6ec6c9: "shift-invariant up to an independent additive constant" is rendered ثابت تحت الإزاحة، أي محدد بصرف النظر عن ثابت جمعي.
 - e739237a: the math spans keep the English order; "feeding … to both" became بإعطاء … لكل من.
+- `d143b536`: §15.10: equation terms -> مقدارين
+- `aaed50b8`: §15.10: additive terms -> مقادير
+- `a72af257`: §3.2 separate code and :eqref: + §15.10 label term -> مقدار الوسم
+- `bc23c4d9`: §3.2: separate adjacent LTR/math spans with Arabic words

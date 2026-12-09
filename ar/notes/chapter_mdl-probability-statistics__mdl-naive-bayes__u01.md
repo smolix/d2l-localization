@@ -8,3 +8,5 @@
 - 808a1cf3, d34c566d and the table rows: the words “free” and “meeting” stay English in curly quotes, because the display equations and the slides print them.
 - 1e793eea: NLL is written خسارة NLL as the lexicon has it.
 - 89ffa8ef: "MLE" is written out (مقدر الإمكان الأعظم), since the page's slides never introduce the acronym.
+- `346e9efb`: RTL BiDi §3.2: insert Arabic verb انظر between inline math and (:numref:).
+- `e41684d8`: RTL BiDi §3.2: separate inline code and math spans across parentheses with Arabic nouns.

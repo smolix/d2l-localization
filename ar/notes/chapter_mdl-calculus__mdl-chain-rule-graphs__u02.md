@@ -9,3 +9,5 @@
 - fc0dffbe: "underflows $w + h == w$ to zero" is translated literally (يطفح سفليًا إلى الصفر مع …); the English evidently means that the difference becomes zero once $w + h == w$.
 - ec6dc05e: false match, "Hand Trace" is a hand trace (التتبع اليدوي), not the matrix trace.
 - 7d234ed0: "which :numref:`sec_backprop` applies" → ويُطبَّق في :numref:`sec_backprop`, so that nothing agrees with the printed prefix.
+- `d99fe186`: Layer 1/2 §15.10: sum terms -> مقادير (الحدود reserved for bounds)
+- `674d3790`: Layer 1 §15.10: real neural network -> شبكة عصبية واقعية

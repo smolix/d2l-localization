@@ -13,3 +13,8 @@
 - 220a2215, 3c69060d: re-applied: "multi-seed" → متعددة البذور, as on the chapter index.
 - f7919ea4, 4e0effa8, 4dfe1837: re-applied: "travel" → المسير (the index's ميزانية المسير), "sharpness edge" → حافة الحدة (as حافة الاستقرار), "steeper" → أحد (steep → حاد on the gd page).
 - The brief of this unit is about 480 KB of decisions log; the log was searched for every term of this unit rather than read line by line.
+- `259b797c`: Mark غير المدرَّب (§2) and use singular English gloss (landmark) (§5.4)
+- `78c7f4d1`: Harmonize النمذجة اللغوية and mark غير المدرَّب (§2)
+- `be732bd0`: Mark passive participle غير المدرَّب (§2)
+- `54410060`: Mark passive participle غير مدرَّب (§2)
+- `8dd29da3`: Start mixed table cell with Arabic word تدريب instead of LTR $2{,}000$ (§4.1)

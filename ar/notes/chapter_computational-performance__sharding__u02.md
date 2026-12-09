@@ -12,3 +12,9 @@
 - fabric: the slide title b31c925b writes شبكات ربط NVLink 5 after hardware.md#u02 (شبكة ربط NVLink); multi-gpu-practice.md#u01 logged نسيج.
 - f98d8942: "glossary term not used: tokens" is a false match; the term stands in the accusative after the number (2,048 رمزًا مميزًا).
 - 02b7140a: "glossary term not used: training" is a false match; "training a model" is the verb فتدرب.
+- `273274b6`: Verb-first MSA sentence order (ar/style.md §1.1)
+- `d7362e20`: Verb-first MSA main clause after subordinate لأن clause (ar/style.md §1.1)
+- `c803ae9c`: Tighten slide title to <= 59 chars (53 chars)
+- `a9e82535`: Separate multi-item LTR arrow chain with Arabic words so BiDi renders progression RTL (ar/style.md §3.2)
+- `c582273f`: Separate Latin acronym FSDP from adjacent inline math with Arabic words (ar/style.md §3.2)
+- `9a53155d`: Separate Latin acronym ZeRO from numeric range 1–3 in slide title (ar/style.md §3.2)

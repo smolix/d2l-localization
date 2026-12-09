@@ -10,3 +10,5 @@
 - e48d361a, ec06881c, 000ebe4f and the slides: "two seeds", "two grids", "both grids" are duals where the English spells the number out; b01a6590, 235bd789, b8b5e132: "2D" is ثنائي الأبعاد, so a number warning for 2 there is a false match.
 - 4754eb46, 60be8586, c79081ca: the three design rules are imperatives in the body (اختر، ضع) and verbal nouns on the slide (اختيار، وضع), as style §15.3 says.
 - 4b2b8d49: warning "hyperparameters → معلَمة فائقة" is a false match: the text has the plural معلَمات فائقة (style §2, §9.4).
+- `18a3f227`: §8: eliminate explicit 1PL pronoun نحن calque
+- `6a735f81`: §3.2: separate adjacent :exref: and :numref: tokens with Arabic word وانظر

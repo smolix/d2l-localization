@@ -11,3 +11,5 @@
 - 7594587e: "(~1 full period)" is written نحو دورة كاملة واحدة, so the digit 1 and the tilde are not in the translation.
 - 292a1eaf, aab36ff3: "Key Concepts", "Key Property" are the everyday adjective, not the attention key.
 - 26549769, de4e056b: "pooling" examples or windows is written تجميع, which happens to be the glossary word for the pooling layer.
+- `519dd121`: Harmonize language modeling to النمذجة اللغوية across Ch 8
+- `fbcd49f1`: Prepend Arabic lead word التحليل after **(a)** before LTR math formula (§17.2)

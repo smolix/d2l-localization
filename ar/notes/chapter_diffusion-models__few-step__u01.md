@@ -6,3 +6,5 @@
 - 30435d4c: no English gloss on التقطير التدريجي and نماذج الاختصار, so that the gloss and the :cite: parentheses do not touch (style §15.8).
 - 37249119, bf5a1771, ebe49c62, 0d139b3f, 2ed7c331, 81563c96: "1-step", "1 Euler step", "2 Euler steps" and "1 forward-mode JVP" are written with واحد / واحدة or the dual (style §6); the warning "numbers not found" there is a false match.
 - 9da8fb83, d60f8ae8: the kicker and the lead-in start with an Arabic word and the numbers follow (style §15.2).
+- `84e2afd4`: §3.2/§15.2: start slide bullet with Arabic ordinal word
+- `89007d56`: §3.2/§15.2: start slide bullet with Arabic ordinal word

@@ -9,3 +9,10 @@
 - f45785af, 8b685596, 3e646292: the math spans contain English \text{…}; they are protected math and copied.
 - d9df1a6f: plain-text "FDR" is written out as معدل الاكتشافات الكاذبة, since the slides never introduce the acronym; FWER stays inside its math span.
 - 94acf86c: "Suppose we train …" on a slide → the passive يُدرَّب (no نحن on slides).
+- `920bacf2`: RTL BiDi §3.2: separate English glosses and inline math symbols $H_0$, $H_A$ with وهي.
+- `21d68828`: Citations & RTL §9.1/§17.3: place :cite: at sentence end after Arabic words to prevent touching parentheses '(permutation test) (...)'.
+- `882d0c79`: RTL BiDi §3.2: separate English gloss (significance level) and inline math $\alpha$ with رمزه.
+- `38e047ed`: RTL BiDi §3.2: separate inline math $p$ from :cite: with Arabic phrase.
+- `5380804c`: RTL BiDi §3.2: separate English gloss (standardized effect) and inline math with بالعلاقة.
+- `78eda780`: RTL BiDi §3.2: separate consecutive inline math spans around $\implies$ with Arabic words.
+- `2a41f6e1`: RTL BiDi §3.2: insert Arabic noun نتيجته between Latin model labels A, B and parenthesized math.

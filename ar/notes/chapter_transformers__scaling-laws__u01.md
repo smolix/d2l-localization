@@ -9,3 +9,7 @@
 - fa5e0893, 4998f802, 5e7f7910, 6eebfcbf, 83d14f1a, dc1a06a2, 59176b1f: warning "glossary term not used: tokens" is a false match; the term is there in the accusative after a number (رمزًا مميزًا), which the check does not recognise.
 - ab1ec4af: warning "token" is a false match; "one training token" is رمز تدريب واحد, the glossary's short form for training tokens (رموز التدريب).
 - 0d8dc7f6: warning "traces -> أثر المصفوفة" is a false match; the English verb "traces" (the envelope traces the frontier) is يرسم, not the matrix trace.
+- `c3d85ec4`: Remove cross-section duplicate plural English gloss '(checkpoints)' already glossed in gpt.md#b438f4fa (§15.8)
+- `4a2a1b2c`: Use verb-first MSA main clause instead of English-comma subject-first calque (§1)
+- `d0c703e0`: Tighten slide title width (<= 720 px)
+- `8f110e0c`: Tighten slide title width (<= 720 px)

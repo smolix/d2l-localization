@@ -7,3 +7,18 @@
 - dc7aad2b: the prose ranges 85–100 and 2.3–2.4 are written with words (ما بين … و …), style §3.2.
 - e5c35f8b: the glossary warning for "tokens" is a false match; the block writes رمزًا مميزًا twice, in the accusative that follows 32 and $k$.
 - 24a5e874: "that value" (half of which training perplexity drops below) is read as the validation perplexity of 85 to 100; the Arabic keeps the same reference (تلك القيمة).
+- `d8506adb`: Mark passive participle المدرَّب/المدرَّبة per style.md §2
+- `22d48032`: Reserve تصغير for minimize; use خفض for shrinking learning rate (decisions.md)
+- `5d567f25`: Mark passive participle المدرَّب/المدرَّبة per style.md §2
+- `949ad032`: Verb-first MSA prose (§1)
+- `f22ae1c6`: Verb-first MSA prose (§1)
+- `0a3bc933`: Mark passive participle المدرَّب/المدرَّبة per style.md §2
+- `a1eb4ecc`: Verb-first MSA prose (§1)
+- `1fa5b557`: Verb-first MSA prose (§1)
+- `576dfbc0`: Verb-first MSA prose (§1)
+- `c9f625f4`: Mark passive participle المدرَّب/المدرَّبة per style.md §2
+- `7da81cf4`: Mark passive participle المدرَّب/المدرَّبة per style.md §2
+- `7cd6c4d9`: Separate adjacent LTR math + bpb run with Arabic من وحدة (§3.3)
+- `9bbd125c`: Separate adjacent LTR math + bpb runs with Arabic من وحدة (§3.3)
+- `869ade2a`: Separate adjacent LTR math + bpb run with Arabic من وحدة (§3.3)
+- `f6962e48`: Separate adjacent LTR math + bpb run with Arabic من وحدة (§3.3)

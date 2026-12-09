@@ -219,7 +219,7 @@ $\det(\mathbf B\mathbf A\mathbf B^{-1}-\lambda\mathbf I)
 ما دامت $\theta$ ليست من مضاعفات $\pi$ فإن $\mathbf{R}_\theta$ تدير كل متجه حقيقي غير صفري، فلا يبقى أي متجه ذاتي حقيقي. ولكثير حدودها المميز $\lambda^2-2\cos\theta\,\lambda+1$ الجذران المركبان المترافقان $\lambda=\cos\theta\pm i\sin\theta=e^{\pm i\theta}$. وهنا تعبر القيمة المطلقة $|\lambda|=1$ عن أن $\mathbf{R}_\theta$ تحفظ الأطوال، أما الزاوية القطبية (argument)، وهي $\pm\theta$، فتسجل زاوية الدوران.
 
 <!--en:12b2c821-->
-لننظر الآن إلى المصفوفة $2\times2$ التي ترافقنا في هذا الفصل، وليس في عناصرها دوران ظاهر:
+لننظر الآن إلى مصفوفة المثال المستمر ذات الأبعاد $2\times2$ في هذا الفصل، وليس في عناصرها دوران ظاهر:
 
 <!--en:4c1e32b4-->
 كثير حدودها المميز هو $\lambda^2-4\lambda+5$، وجذراه $\lambda=2\pm i=\sqrt5\,e^{\pm i\theta}$ حيث $\theta=\arctan\tfrac12\approx26.6^\circ$. ولإيجاد متجه ذاتي للقيمة $2+i$ نقرأ الصف الثاني من $\mathbf A-(2+i)\mathbf I$، وهو يعطي $-w_1+(1-i)w_2=0$. وبوضع $w_2=1$ نحصل على
@@ -372,7 +372,7 @@ $\det(\mathbf B\mathbf A\mathbf B^{-1}-\lambda\mathbf I)
 المعروفة باسم *جسم Marchenko--Pastur* (Marchenko--Pastur bulk) :cite:`Marchenko.Pastur.1967`، وبشرط أن يكون للضوضاء عزم رابع منتهٍ تتقارب القيم الذاتية الطرفية إلى طرفيه تمامًا. وحين يكون $c>1$ لا تزيد رتبة المصفوفة $\mathbf C$ على $n<d$، فتكون $d-n$ قيمة ذاتية على الأقل صفرًا تمامًا إضافة إلى الجسم. وحتى مع أربع عينات لكل بُعد ($c=1/4$) تنتشر القيم الذاتية للضوضاء البحتة على الفترة $[0.25,2.25]$ كلها: تباين العينة على الاتجاه العشوائي الأكثر ضوضاء يزيد على ضعف التباين الحقيقي، وهو على الاتجاه الأهدأ ربعه فقط. وعند $n=4000$ و $d=1000$ تكون هذه النهاية التقاربية دقيقة دقة لافتة. لنختبرها.
 
 <!--en:96dd23cd-->
-في كل جولة تقع القيمتان الذاتيتان الصغرى والكبرى على بعد بضعة أجزاء من المئة من الطرفين المتوقعين $0.25$ و $2.25$. وكل قيمة ذاتية تقع داخل هذا الجسم لا يمكن تمييزها من الضوضاء البحتة؛ ولا تدل على بنية فعلية إلا قيمة ذاتية تعلو الطرف العلوي بوضوح. ويستكشف التمرين :exref:`ex_mdl-eigendecomposition-spiked-covariance` كم يجب أن تكون الإشارة قوية حتى تفلت قيمتها الذاتية من الجسم.
+في كل جولة تقع القيمتان الذاتيتان الصغرى والكبرى على بُعد بضعة أجزاء من المئة من الطرفين المتوقعين $0.25$ و $2.25$. وكل قيمة ذاتية تقع داخل هذا الجسم لا يمكن تمييزها من الضوضاء البحتة؛ ولا تدل على بنية فعلية إلا قيمة ذاتية تعلو الطرف العلوي بوضوح. ويستكشف التمرين :exref:`ex_mdl-eigendecomposition-spiked-covariance` كم يجب أن تكون الإشارة قوية حتى تفلت قيمتها الذاتية من الجسم.
 
 <!--en:293d28b6-->
 في هذا القسم كله سلّمنا بأمرين: أننا نستطيع فعلًا حساب القيم الذاتية لمصفوفة، وأن هذه القيم الذاتية تخبرنا بما تفعله قواها بعد خطوات قليلة بالدقة نفسها التي تخبرنا بها بعد خطوات كثيرة. وفي المصفوفات الكبيرة وفي المصفوفات البعيدة عن التناظر لا يُؤمَن أي من الافتراضين. ويتناول :numref:`sec_mdl-spectra-in-practice` الأمرين كليهما.
@@ -407,7 +407,7 @@ $\det(\mathbf B\mathbf A\mathbf B^{-1}-\lambda\mathbf I)
     1. بيّن أن $\mathbf{H}$ متناظرة وأن $\mathbf{H}^2=\mathbf{H}$، واستنتج قيمها الذاتية ورتبتها من الجزء (a).
     1. لتكن صفوف $\mathbf{X}\in\mathbb{R}^{n\times d}$ عينات عددها $n$. طرح متوسط العينة من كل صف يعطي $\mathbf{H}\mathbf{X}$، فيكون التغاير العيني $\mathbf{C}=\tfrac1n\mathbf{X}^\top\mathbf{H}\mathbf{X}$. بيّن أن $\mathbf{C}\succeq0$ وأن $\operatorname{rank}\mathbf{C}\le n-1$. كم قيمة ذاتية صفرية على الأقل للتغاير العيني لتضمينات بُعدها $512$ محسوب من دفعة مصغرة فيها $256$ مثالًا؟ هذه هي الحالة $c=d/n>1$ من :numref:`subsec_mdl-sample-covariance-mp`. أي العمليات على $\mathbf{C}$ تستبعدها هذه الحالة؟
 
-   *مقتبس بتصرف من [مجموعات مسائل MIT 18.065](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf) التي أعدها Gilbert Strang، مسائل المحاضرة 13، المسألة 4.*
+   *مقتبس بتصرف من مقرر MIT 18.065، [مجموعات المسائل](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf) التي أعدها Gilbert Strang، مسائل المحاضرة 13، المسألة 4.*
    :exlabel:`ex_mdl-eigendecomposition-centering-matrix`
 
 <!--en:be95b9c1-->
@@ -460,7 +460,7 @@ $\det(\mathbf B\mathbf A\mathbf B^{-1}-\lambda\mathbf I)
   $$\mathbf{P} = \begin{bmatrix}1/2 & 1/4 \\ 1/2 & 3/4\end{bmatrix}$$
 
 <!--en:a5bc4ceb-->
-- **استقرار سريع:** بدءًا من $\mathbf{p}_0 = (1, 0)$ تتحرك نواتج التكرار $(0.5, 0.5)$ $\to$ $(0.375, 0.625)$ $\to$ $(0.344, 0.656)$. المتجهات الذاتية تفسر النهاية ومعدل التقارب المضبوط معًا.
+- **استقرار سريع:** بدءًا من $\mathbf{p}_0 = (1, 0)$ تتحرك نواتج التكرار $(0.5, 0.5)$ $\to$ $(0.375, 0.625)$ $\to$ $(0.344, 0.656)$. وتفسر المتجهات الذاتية النهاية ومعدل التقارب المضبوط معًا.
 
 <!--en:d1b9821f-->
 ::: {.slide title="المتجهات الذاتية: اتجاهات لا تفعل بها المصفوفة إلا المط"}
@@ -504,7 +504,7 @@ $\det(\mathbf B\mathbf A\mathbf B^{-1}-\lambda\mathbf I)
 - **عدم حل $p(\lambda) = 0$ مباشرة أبدًا:** عند $n \ge 5$ لا توجد صيغة مغلقة بالجذور، وجذور كثير الحدود حساسة حساسية كارثية لأخطاء تدوير المعاملات.
 
 <!--en:827cdce7-->
-- **التشابه المتعامد التكراري (QR / Schur):** الحالّات تطبق $\mathbf{A}_{k+1} = \mathbf{Q}_k^\top\mathbf{A}_k\mathbf{Q}_k$ لتسوق العناصر خارج القطر إلى الصفر مع حفظ القيم الذاتية.
+- **التشابه المتعامد التكراري (QR / Schur):** تطبق الحالّات $\mathbf{A}_{k+1} = \mathbf{Q}_k^\top\mathbf{A}_k\mathbf{Q}_k$ لتسوق العناصر خارج القطر إلى الصفر مع حفظ القيم الذاتية.
 
 <!--en:b023b24c-->
 - **القراءة من الصورة المثلثية:** متى صارت المصفوفة مثلثية علوية عرض $\det(\mathbf{U} - \lambda\mathbf{I}) = \prod_i (u_{ii} - \lambda)$ القيم الذاتية كلها على القطر.
@@ -573,7 +573,7 @@ $\det(\mathbf B\mathbf A\mathbf B^{-1}-\lambda\mathbf I)
 [حين يخفق الاستقطار]{.kicker}
 
 <!--en:4f08bac6-->
-- **جذر مكرر ($\lambda = 1$ مرتين):** في القص الأفقي $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ لدينا $\det(\mathbf{T} - \lambda\mathbf{I}) = (1 - \lambda)^2 = 0$، فالتعدد الجبري هو $a(1) = 2$.
+- **جذر مكرر ($\lambda = 1$ مرتين):** في القص الأفقي $\mathbf{T} = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ يكون $\det(\mathbf{T} - \lambda\mathbf{I}) = (1 - \lambda)^2 = 0$، فالتعدد الجبري هو $a(1) = 2$.
 
 <!--en:78bf7c71-->
 - **اتجاه ذاتي واحد ($g(1) = 1$):** حل $(\mathbf{T} - \mathbf{I})\mathbf{v} = \left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\mathbf{v} = \mathbf{0}$ يفرض $v_2 = 0$، فلا يبقى إلا المحور الأفقي $\operatorname{span}\{(1, 0)\}$.
@@ -704,7 +704,7 @@ $\det(\mathbf B\mathbf A\mathbf B^{-1}-\lambda\mathbf I)
 
 <!--en:1337be84-->
 - **مواضع ظهور المصفوفات PD و PSD في التعلم العميق:**
-  - *مصفوفات غرام ومصفوفات التغاير:* لأي $\mathbf{X}$ لدينا $\mathbf{x}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{x} = \|\mathbf{X}\mathbf{x}\|^2 \ge 0$، ولذلك $\mathbf{X}^\top\mathbf{X} \succeq 0$، ويكون $\mathbf{X}^\top\mathbf{X} \succ 0 \iff \mathbf{X}$ ذات رتبة أعمدة كاملة.
+  - *مصفوفات غرام ومصفوفات التغاير:* لأي مصفوفة $\mathbf{X}$ يتحقق $\mathbf{x}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{x} = \|\mathbf{X}\mathbf{x}\|^2 \ge 0$، ولذلك $\mathbf{X}^\top\mathbf{X} \succeq 0$، ويكون $\mathbf{X}^\top\mathbf{X} \succ 0 \iff \mathbf{X}$ ذات رتبة أعمدة كاملة.
   - *القيم الصغرى المحلية الصارمة:* عند نقطة حرجة $\nabla f(\mathbf{x}^\star) = \mathbf{0}$ تجعل المصفوفة الهيسية من النوع PD، أي $\nabla^2 f(\mathbf{x}^\star) \succ 0$، مقدار المرتبة الثانية في مفكوك تايلور لا يقل عن $\tfrac{1}{2}\lambda_{\min}\|\boldsymbol{\delta}\|^2 > 0$.
   - *تحليل تشوليسكي ($\mathbf{A} = \mathbf{L}\mathbf{L}^\top$):* اختبار وجود عامل تشوليسكي مثلثي سفلي $\mathbf{L}$ قطره موجب هو أسرع فحص عددي للشرط $\mathbf{A} \succ 0$، وهو يولد متغيرات غاوسية مترابطة $\mathbf{L}\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{A})$.
 

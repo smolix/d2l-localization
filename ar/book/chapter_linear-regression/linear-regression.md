@@ -215,7 +215,7 @@
 | قيم موجبة، تقلبات ضربية (الأسعار) | غاوسي على $\log y$ | الخطأ التربيعي على $\log y$ (التمرين :exref:`ex_linear-regression-beyond-gaussian-noise`) | متوسط $\log y$ |
 
 <!--en:8dde0231-->
-| أعداد (المبيعات، حالات الوصول) | بواسون | $\nu(\mathbf{x}) - y \log \nu(\mathbf{x})$ (التمرين :exref:`ex_linear-regression-counting-apples`) | متوسط $y$ |
+| أعداد (المبيعات، حالات الوصول) | بواسون | الخسارة $\nu(\mathbf{x}) - y \log \nu(\mathbf{x})$ (التمرين :exref:`ex_linear-regression-counting-apples`) | متوسط $y$ |
 
 <!--en:0c768553-->
 - **القيم الشاذة ثقيلة الذيول (ضوضاء لابلاس $\rightarrow$ خسارة $\ell_1$):** إذا أنتجت قياسات تالفة عرضية قيمًا شاذة جامحة، فالنمو التربيعي للمقدار $(\hat{y} - y)^2$ يتيح لنقطة بيانات سيئة واحدة أن تجذب الخط الملائَم نحوها بعنف. أما نمذجة الضوضاء بذيول أسية أثقل عبر توزيع لابلاس $p(\epsilon) = \frac{1}{2\tau}\exp(-|\epsilon|/\tau)$ فتحول سالب لوغاريتم الإمكان إلى خسارة *الخطأ المطلق* ($\ell_1$)، أي $|\hat{y} - y|$ (التمرين :exref:`ex_linear-regression-laplace-noise`)، ولتدرجها مقدار ثابت هو $\pm 1$ مهما ابتعدت القيمة الشاذة.
@@ -259,8 +259,7 @@
    :exlabel:`ex_linear-regression-centering`
 
 <!--en:9959b933-->
-1. **ضوضاء لابلاس.** افترض أن الضوضاء الجمعية $\epsilon$ تتبع توزيع لابلاس بمقياس $1$ (انظر
-   :numref:`sec_mdl-distributions`)، أي
+1. **ضوضاء لابلاس.** افترض أن الضوضاء الجمعية $\epsilon$ تتبع توزيع لابلاس بمقياس $1$ (انظر :numref:`sec_mdl-distributions`)، أي
    $p(\epsilon) = \frac{1}{2} \exp(-|\epsilon|)$.
     1. اكتب سالب لوغاريتم الإمكان للبيانات وفق النموذج، أي
        $-\log p(\mathbf y \mid \mathbf X)$.
@@ -461,7 +460,7 @@
 - **بواقٍ مجموعها صفر:** لأن عمود الانحياز $\mathbf{1}$ يقع في $\operatorname{col}(\tilde{\mathbf{X}})$، تتحقق $\mathbf{1}^\top\mathbf{r} = \sum_{i=1}^n r^{(i)} = 0$ في كل ملاءمة مربعات صغرى ذات مقطع.
 
 <!--en:1037f102-->
-::: {.slide title="لماذا يستخدم التعلم العميق خوارزمية SGD بالدفعات المصغرة بدلًا من ذلك؟"}
+::: {.slide title="لماذا يعتمد التعلم العميق خوارزمية SGD بالدفعات المصغرة؟"}
 
 <!--en:433872aa-->
 [من الصيغة المغلقة إلى التحسين التكراري]{.kicker}
@@ -628,16 +627,16 @@
 | المفهوم | الصيغة الرياضية | الكلفة الحسابية / التحجيم | الدور والخلاصة العملية |
 
 <!--en:be3ea6ce-->
-| **النموذج التآلفي** | $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b = \tilde{\mathbf{X}}\tilde{\mathbf{w}}$ | $O(nd)$ عملية FLOP لكل مرور كامل على مجموعة البيانات | طبقة كاملة الاتصال واحدة؛ الانحياز $b$ يحرر المستوي الفائق من نقطة الأصل |
+| **النموذج التآلفي** | $\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b = \tilde{\mathbf{X}}\tilde{\mathbf{w}}$ | كلفة $O(nd)$ عملية FLOP لكل مرور كامل على مجموعة البيانات | طبقة كاملة الاتصال واحدة؛ الانحياز $b$ يحرر المستوي الفائق من نقطة الأصل |
 
 <!--en:efb15270-->
 | **خسارة الخطأ التربيعي** | $L(\mathbf{w}, b) = \frac{1}{2n}\|\mathbf{X}\mathbf{w} + b - \mathbf{y}\|_2^2$ | اختزال بكلفة $O(n)$ على البواقي | تقدير MLE المضبوط تحت ضوضاء $\mathcal{N}(0, \sigma^2)$؛ حساسة للقيم الشاذة ثقيلة الذيول |
 
 <!--en:1d045464-->
-| **المعادلات الناظمية** | $\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}}\hat{\tilde{\mathbf{w}}} = \tilde{\mathbf{X}}^\top\mathbf{y}$ | $O(nd^2 + d^3)$ عبر تحليل QR/SVD (الدالة `lstsq`) | الإسقاط المتعامد للمتجه $\mathbf{y}$ على $\operatorname{col}(\tilde{\mathbf{X}})$؛ غير عملية حين يكون $d$ كبيرًا |
+| **المعادلات الناظمية** | $\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}}\hat{\tilde{\mathbf{w}}} = \tilde{\mathbf{X}}^\top\mathbf{y}$ | كلفة $O(nd^2 + d^3)$ عبر تحليل QR/SVD (الدالة `lstsq`) | الإسقاط المتعامد للمتجه $\mathbf{y}$ على $\operatorname{col}(\tilde{\mathbf{X}})$؛ غير عملية حين يكون $d$ كبيرًا |
 
 <!--en:f3d0a309-->
-| **خوارزمية SGD بالدفعات المصغرة** | $\tilde{\mathbf{w}} \leftarrow \tilde{\mathbf{w}} - \frac{\eta}{|\mathcal{B}|}\tilde{\mathbf{X}}_{\mathcal{B}}^\top(\tilde{\mathbf{X}}_{\mathcal{B}}\tilde{\mathbf{w}} - \mathbf{y}_{\mathcal{B}})$ | $O(|\mathcal{B}|d)$ عملية FLOP لكل خطوة، بلا اعتماد على $n$ | تدرج غير منحاز تباينه $\propto 1/|\mathcal{B}|$؛ يستقر في كرة ضوضاء $\propto \eta/|\mathcal{B}|$ |
+| **خوارزمية SGD بالدفعات المصغرة** | $\tilde{\mathbf{w}} \leftarrow \tilde{\mathbf{w}} - \frac{\eta}{|\mathcal{B}|}\tilde{\mathbf{X}}_{\mathcal{B}}^\top(\tilde{\mathbf{X}}_{\mathcal{B}}\tilde{\mathbf{w}} - \mathbf{y}_{\mathcal{B}})$ | كلفة $O(|\mathcal{B}|d)$ عملية FLOP لكل خطوة، بلا اعتماد على $n$ | تدرج غير منحاز تباينه $\propto 1/|\mathcal{B}|$؛ يستقر في كرة ضوضاء $\propto \eta/|\mathcal{B}|$ |
 
 <!--en:8d329c26-->
-| **البدائل المتينة** | خسارة $\ell_1$ هي $\|\hat{\mathbf{y}} - \mathbf{y}\|_1 / n$؛ وخسارة هوبر $l_\delta$ | $O(|\mathcal{B}|d)$ لكل خطوة تدرج تحتي | مشتقة من تقدير MLE تحت ضوضاء لابلاس؛ تحد إسهام كل قيمة شاذة في التدرج عند $\pm 1$ |
+| **البدائل المتينة** | خسارة $\ell_1$ هي $\|\hat{\mathbf{y}} - \mathbf{y}\|_1 / n$؛ وخسارة هوبر $l_\delta$ | كلفة $O(|\mathcal{B}|d)$ لكل خطوة تدرج تحتي | مشتقة من تقدير MLE تحت ضوضاء لابلاس؛ تحد إسهام كل قيمة شاذة في التدرج عند $\pm 1$ |

@@ -1,0 +1,2 @@
+- `c19c3a1c`: Use مشغَّلة for switched on (keeping التفعيل/مفعّل for activation) per decisions.md
+- `9cd8bc55`: Use التوزيعات rather than القوانين for probability laws (§15.10)

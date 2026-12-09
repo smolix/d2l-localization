@@ -10,3 +10,7 @@
 - 85e72173: the display equation contains English \text{unbiased if}; it is protected math and copied.
 - d4f11f51: math order changed on purpose: "The $n$ deviations $x_i-\bar x$" → الانحرافات $x_i-\bar x$ وعددها $n$ (style §15.9).
 - f6ac78f2: false glossary match: "trace a simple U-shape" is the verb (يرسم), not the matrix trace.
+- `3b8be72c`: RTL BiDi §3.2: separate English gloss (shrunk mean) and inline math with وهو.
+- `5918f931`: Polysemy §15.10: render 'signal' as الأثر الحقيقي (reserving الإشارة for ±1 sign).
+- `9a72057b`: RTL BiDi §3.2: insert Arabic verb انظر between inline math $x_i$ and (:numref:).
+- `1e476f83`: Polysemy §15.10: render 'log-spaced' without متباعدة (which reads as divergence تباعد).

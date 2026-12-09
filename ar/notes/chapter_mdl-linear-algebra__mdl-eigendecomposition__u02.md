@@ -6,3 +6,5 @@
 - 76069afe: the :cite: moved to the end of its clause, after the glossed term (style §15.8).
 - 77548198: "smoothness constant" is ثابت الملاسة after the decisions log (الملاسة, not the glossary's نعومة).
 - 34f6061a: "running symmetric matrix" follows the chapter index's مصفوفة المثال المستمر; unit u01 of this page wrote المصفوفة المستمرة / مصفوفتنا المستمرة (blocks 292387ad, c1f34002, 1da9503e, a23ab865, 366a9ee5) and should be aligned by the editor.
+- `96dd23cd`: Add mandatory disambiguation damma on بُعد (distance, vs بعد = after; §2)
+- `1337be84`: Remove 1pl لدينا from slide_text and add class noun before bare symbol (§8, §15.9)

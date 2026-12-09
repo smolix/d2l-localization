@@ -6,3 +6,6 @@
 - 8390ec66: "boundary overflow" → الطفح خارج الحدود, with the glossary's طفح.
 - 70b1e2c5: "9 heads" → 9 مرات صورة, as in the page's first unit.
 - df620a7e: "95% percentile CI" → فترة ثقة المئينات بمستوى $95\%$ (CI written out).
+- `4365ef00`: Polysemy §15.10: render 'carries no hint' with علامة (matching #80e741db) rather than إشارة.
+- `9626b63a`: RTL BiDi §3.2: insert Arabic verb انظر between inline math and (:numref:).
+- `8daad20d`: Citations & verb-first MSA §1/§9.1/§17.3: eliminate touching parentheses '(delta method) (...)' and subject-first calque while preserving exact token order.

@@ -10,3 +10,4 @@
 - 8b6e7bac: the block begins with the class noun العرض الخطي before $u_2$ so that it starts with an Arabic word (style §3.2).
 - 1d6667d3, 9d3a264c, d75d9eb7: "hyperparameters" → المعلَمات الفائقة, the plural of the glossary's معلَمة فائقة (false match of the glossary check).
 - d62d4759: "4.8--8.3M parameters" → من 4.8 إلى 8.3 مليون معلَمة (prose range, style §6); the check reports "8" as missing although 8.3 is present.
+- `a83336e5`: Arabic dual 'مرحلتان' replaces ungrammatical '2 مرحلة' for '2 stages' per docs/ar/style.md §6.

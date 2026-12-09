@@ -9,3 +9,5 @@
 - 950ef665, 4db68f42: cells that mix a formula with words start with a lead noun (الحل، المعدل), style §15.5.
 - 06eb0212: false match: "norms" is the broken plural معايير (مربعات معايير الأعمدة); the check looks for معيار.
 - a811257b: false match: "trace" is the verb (both methods trace straight lines: ترسم الطريقتان), not the matrix trace أثر المصفوفة.
+- `bd403d4e`: §15: 'penalty term' -> مقدار العقوبة (الحد is reserved for bound)
+- `4bd45453`: §1 idiomatic MSA: replace calque مهندَسة ('engineered for') with مصمَّمة

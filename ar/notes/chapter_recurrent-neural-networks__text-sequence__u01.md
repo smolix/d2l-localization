@@ -6,3 +6,7 @@
 - 015fa25a: the slide cites "Sennrich et al., 2016" while the citation key on the page is Sennrich.Haddow.Birch.2015; copied as written.
 - 25194be8: the English says "stripping non-ASCII characters" although the regex strips every non-letter; translated as written.
 - 6bfa9556: "1 byte" kept as the digit with the singular noun because it is compared with 2, 3 and 4 (style §6).
+- `e4bd986c`: Use singular lowercase English gloss (token) per §5.4 / §15.8
+- `b40f45a7`: Harmonize unseen (words/text/tokens) to غير مشاهَد / غير مشاهَدة across Ch 8 instead of غير مرئي (invisible)
+- `4625272f`: Harmonize unseen (words/text/tokens) to غير مشاهَد / غير مشاهَدة across Ch 8 instead of غير مرئي (invisible)
+- `3bf46470`: Harmonize unseen (words/text/tokens) to غير مشاهَد / غير مشاهَدة across Ch 8 instead of غير مرئي (invisible)

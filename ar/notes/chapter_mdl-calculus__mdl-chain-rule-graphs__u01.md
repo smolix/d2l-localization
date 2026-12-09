@@ -5,3 +5,6 @@
 - aef4de5c, ca63b1e8, 44e25374: the comma-separated math spans are joined by a free-standing و (style §3.2).
 - 2b648add: "unit slope" → ميل مقداره واحد (style §10.1), no digit in the English either.
 - d0d323f9, 9b873311: false match, "trace" is the verb / a hand trace (تتبع), not the matrix trace.
+- `1cc5c285`: Layer 1/2 §15.10 sum terms -> مقادير & §5.4/§15.8 omit cross-section repeat gloss (backpropagation)
+- `d586f615`: Layer 1 §15.10: real networks -> شبكات واقعية (حقيقية reserved for real-valued)
+- `72a78c07`: Layer 1/2 §15.10: terms of path-sum chain rule -> مقادير

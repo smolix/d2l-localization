@@ -9,3 +9,4 @@
 - 6aa19915, 6f880448: the slide's own "(TD)" is kept, and the next slide writes هدف TD.
 - The previous page (value-iter.md) and mdp.md were not translated when this unit was written; "slippery lake", "calm ice", "command", "cell", "goal", "hole", "backup", "sweep" and "successor" were chosen here and may differ from those pages.
 - adac7b82: false glossary match: "gradient descent" is written in the indefinite accusative (نزولًا تدرجيًا), which the check does not recognise as نزول تدرجي.
+- `d74843d6`: §15.10 ترجمة more generally إلى «وعمومًا» دون لفظ «الحالة».

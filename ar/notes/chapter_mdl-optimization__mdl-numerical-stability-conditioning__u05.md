@@ -5,3 +5,4 @@
 - a1bf28f2, 622686bd: credit lines follow style §15.4 (class noun before the Latin title; author after التي أعدها / المعنونة).
 - 67278b54: "Model the fp32 solve as backward stable" is rendered اعتبر … مستقرًا خلفيًا; the bare imperative نمذج would read as a noun.
 - 54106c70: the exercise title "Loss-scale window." is نافذة معامل التحجيم. (lexicon: scale (loss scaling) → معامل التحجيم).
+- `7565325a`: §15.10 Welford shard cumulative running moments -> العزوم التراكمية

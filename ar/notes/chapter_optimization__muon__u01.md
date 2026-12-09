@@ -6,3 +6,4 @@
 - 3cc3ded6: "Two-step" → خطوتين (dual, no digit).
 - d6c2575c, a2e52008, 16789a4c: glossary warning for "norm" is a false match; the translation has the broken plural المعايير of the glossary term معيار.
 - ce778d11: glossary warning for "norms" is a false match; "1D norms/biases" means the normalization parameters (LayerNorm scales), translated معلَمات التطبيع.
+- `e77f880f`: Use مط for directional stretch; التمديد reserves dilation (decisions.md)

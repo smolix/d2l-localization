@@ -8,3 +8,5 @@
 - 8c5e8c7e: tokens $n\times n$ and $\mathbf{A}$ keep the English order (مصفوفة أبعادها … هي …).
 - fc9c4e1c, 1a3806a6: "SVD" is never introduced on this page, so it is written out (تحليل القيم المفردة).
 - 548ea2c8, a6dbd879: slide tasks take المطلوب (style §15.2).
+- `f288ab87`: Drop cross-section duplicate gloss (normal) already defined in Section 3 (#4d4942de, §15.8) and unify running matrix term مصفوفة مثالنا المستمر (decisions.md)
+- `8c40641f`: Move mid-clause :cite: to end of clause before colon (§15.8)

@@ -8,3 +8,8 @@
 - 75e82ffc, b67b4fff: "replaces A by B" keeps the English order of the two math spans (استعاض عن A بـ B / يحل مكان A المجموع B).
 - 2fc78b09: "KL rate" is written out as تباعد Kullback–Leibler, since the page never introduces the acronym in running text.
 - Exponential decay of a tail is التناقص الأسي by the lexicon line "decay (of an error, loss, …) → تناقص", not the glossary's اضمحلال أسي (weight/learning-rate decay).
+- `a6ba4e13`: RTL BiDi §3.2: insert Arabic preposition between Latin names and :eqref: tokens.
+- `acfe3fa8`: RTL BiDi §3.2: insert Arabic pronoun between English gloss (tilted) and math $q_\lambda$.
+- `1b9f371f`: RTL BiDi §3.2: insert Arabic preposition between Latin name Chernoff and :eqref:.
+- `e3f67938`: RTL BiDi §3.2: separate adjacent math spans across parentheses with أي.
+- `8f711513`: RTL BiDi §3.2: separate adjacent math spans across parentheses with أي.

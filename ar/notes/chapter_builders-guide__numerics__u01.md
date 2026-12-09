@@ -7,3 +7,4 @@
 - 03799ea0: "brain floating point" is kept in Latin as the name of the bf16 format; no Arabic rendering is established.
 - 8bd06156: a leading أي was added inside the parenthesis so that two math spans are not separated by a bracket only (style §3.2).
 - c0692661, 43191e09, 3201724b: table rows of format names and bit counts are copied unchanged.
+- `8711c691`: Separate inline code `inf` from parenthesized math for RTL BiDi (§3.2)

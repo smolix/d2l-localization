@@ -6,3 +6,6 @@
 - da58ebf7: "the DSM objective" is written out (دالة هدف مطابقة درجة إزالة الضوضاء); the page never introduces the acronym DSM (style §5.4).
 - da58ebf7: "score networks" follows the glossary (شبكات الدرجة); samplers.md#u01 decided شبكة دالة الدرجة.
 - da58ebf7: warning "weight -> وزن" is a false match; "weight" is the verb here (ترجح, as the lexicon has it).
+- `0d89d092`: §8: idiomatic MSA syntax مساويًا للمقدار
+- `e3539b04`: §3.3: prefer class noun بالوزن before math token
+- `9e9beb07`: §3.3: prefer class noun بالوزن before math token

@@ -8,3 +8,6 @@
 - db791930: "MLP critic" follows the lexicon (شبكة MLP), not the glossary's written-out term.
 - 1c353cef: the English "both … find cat hardest" has the images as subject; translated as "in both real and generated images the class cat is the hardest".
 - ad79f5b3, 11d1870d: "Conditional Critics" in the slide title is the generic singular الناقد الشرطي.
+- `42930edb`: §15.10: objective term -> مقدار
+- `9614ffd7`: §3.2: separate code and math spans with Arabic word بواقع
+- `807e8f79`: §3.2: replace ASCII comma between two math spans with Arabic حيث

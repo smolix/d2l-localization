@@ -6,3 +6,4 @@
 - 709237c1: "1 lucky draw" is written جذبة محظوظة واحدة (style §6), so the digit 1 is not in the translation; "draw" here is the single pull of the body text, hence جذبة.
 - 5b305700, 6587a646: numbers spelled out in the English (twenty, ten, two, five, one to five) are spelled out in Arabic.
 - bd1aa539: the slide title "Where the Inflated Predictions Come From" is a noun phrase, مصدر التنبؤات المضخَّمة (§15.2); the body question keeps its ؟.
+- `3954d209`: §1/§5.4/§15.8 عدم إعادة ذكر المقابل الإنجليزي لـ PPO المعرَّف في قسم سابق من الفصل واستعمال «يمد» الأفصح.

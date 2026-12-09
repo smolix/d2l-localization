@@ -23,7 +23,7 @@
 ترافق المصادر التالية أقسام هذا الفصل، من العمل على جهاز واحد إلى التدريب وتقديم النماذج عند الأحجام الكبيرة. وكلها متاحة مجانًا على الإنترنت.
 
 <!--en:1a925603-->
-**الأنظمة والتحجيم**
+**الأنظمة وتوسيع النطاق**
 
 <!--en:3474c6d3-->
 - كتاب [How to Scale Your Model](https://jax-ml.github.io/scaling-book/) لمؤلفيه Austin et al.، الصادر عن Google DeepMind عام 2025: كتاب على الإنترنت عن التنبؤ بالأداء قبل قياسه، يغطي خطوط السقف والبنية الداخلية لوحدات TPU و GPU والتوازي وحسابات الاستدلال، مع أمثلة محسوبة بالأرقام تخدم :numref:`sec_hardware_buyers` و :numref:`sec_training_systems` و :numref:`sec_model_serving`.
@@ -113,7 +113,7 @@
 - **القسمان §{sec_hardware_buyers}–§{num:sec_software_ecosystem}، العتاد والمنظومة البرمجية:** خطوط السقف للسعة مقابل عرض النطاق، والذاكرة الموحدة لنماذج خليط الخبراء، ودقة تمييز درجات Elo في Arena، وصيغة `safetensors` وتحديد قيم SHA.
 
 <!--en:931e7f99-->
-- **الأقسام §{sec_training_systems}–§{num:sec_utils}، التحجيم وتقديم النماذج وآليات D2L الداخلية:** طريقتا DDP و FSDP2، والتوازي ثلاثي الأبعاد، والتجميع المستمر في دفعات، وطريقة PagedAttention، وبناء D2L من مصدر واحد.
+- **الأقسام §{sec_training_systems}–§{num:sec_utils}، توسيع النطاق وتقديم النماذج وآليات D2L الداخلية:** طريقتا DDP و FSDP2، والتوازي ثلاثي الأبعاد، والتجميع المستمر في دفعات، وطريقة PagedAttention، وبناء D2L من مصدر واحد.
 
 <!--en:8142e7ce-->
 ::: {.slide title="اختبارات معيارية محسوبة بالأرقام عبر الفصل"}
@@ -143,7 +143,7 @@
 - **قرارات البنية التحتية (§{sec_cloud_instances}–§{num:sec_software_ecosystem}):** قراءة هذه الأقسام قبل استئجار وحدات GPU سحابية، أو بناء محطة عمل، أو اعتماد نقطة استعادة مفتوحة الأوزان من Hugging Face.
 
 <!--en:ecb18b1a-->
-- **التحجيم والمساهمة (§{sec_training_systems}–§{num:sec_utils}):** دراسة القسمين §{sec_training_systems}–§{num:sec_model_serving} مع الفصل §{num:chap_performance} (*الأداء الحسابي*) للتدريب على وحدات GPU متعددة وتقديم النماذج اللغوية الكبيرة، والقسم §{sec_developers_guide} للمساهمة في D2L، والقسم §{sec_utils} للأدوات المساعدة في `d2l`.
+- **توسيع النطاق والمساهمة (§{sec_training_systems}–§{num:sec_utils}):** دراسة القسمين §{sec_training_systems}–§{num:sec_model_serving} مع الفصل §{num:chap_performance} (*الأداء الحسابي*) للتدريب على وحدات GPU متعددة وتقديم النماذج اللغوية الكبيرة، والقسم §{sec_developers_guide} للمساهمة في D2L، والقسم §{sec_utils} للأدوات المساعدة في `d2l`.
 
 <!--en:c10e68dc-->
 - **مراجع مرافقة:** قراءة هذا الفصل مع كتاب *How to Scale Your Model* من DeepMind، ودليل *Ultra-Scale Playbook* من Hugging Face، ومقرر Stanford CS336.

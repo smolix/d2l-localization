@@ -8,3 +8,8 @@
 - 6dc208c6: "precision" is the statistical inverse variance (مقلوب التباين), not the classification metric.
 - 335f1564: "channel capacity" is the capacity of the network's channels (سعة القنوات), not the information-theoretic term.
 - 3920e360: autoguidance (التوجيه الذاتي) is not glossed because slides carry no glosses (§5.4).
+- `89b3fdea`: §2: disambiguation shadda+fatha on passive participle مدرَّبة
+- `b62c7d66`: §2: disambiguation shadda+fatha on passive participle المدرَّبة
+- `e4a1fedd`: §15.10: additive term -> المقدار
+- `1a3ce173`: §15.10: quadratic and linear terms -> مقاديرها التربيعية والخطية
+- `6ba71050`: §3.2: separate adjacent math spans with Arabic word حيث

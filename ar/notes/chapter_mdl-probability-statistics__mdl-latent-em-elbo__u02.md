@@ -10,3 +10,4 @@
 - 6d6f8fe1: the first cell puts the class noun outside the bold (خوارزمية **EM**), following §15.5.
 - 863db697: the two formulas of the cell take lead nouns (المسؤوليات، المتوسطات) so that an Arabic word separates them.
 - 0e9c1716: "indices" is فهارس, since دليل is the evidence on this page.
+- `9be3cd47`: RTL BiDi §3.2: separate Latin step letters E and M from inline math with Arabic pronoun هي.

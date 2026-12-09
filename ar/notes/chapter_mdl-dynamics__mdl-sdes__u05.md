@@ -1,0 +1,7 @@
+- `3b0da499`: Use التوزيعات rather than القوانين for probability laws (§15.10)
+- `92f8c4cc`: Remove forbidden parenthetical English gloss in exercise (§5.4/§15.8)
+- `009f2a64`: Remove forbidden English gloss in exercise (§5.4/§15.8) and fix counted noun after 4,000 to singular genitive سير
+- `4753adec`: Use direct 2nd-person singular imperative in exercise (§10.2)
+- `2450ea4a`: Remove forbidden parenthetical English gloss in exercise (§5.4/§15.8)
+- `84dcc604`: Reflow wrapped cross-reference line (PANDOC_LIST_XREF_WRAP) and fix Form I imperative فُكّ
+- `f02d88d6`: Remove forbidden glosses in exercise, reflow wrapped :numref: line, and use direct imperative تأمل (§10.2)

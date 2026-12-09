@@ -9,3 +9,8 @@
 - 5a052362: "dense 16-bit FLOP/s" → معدل FLOP/s الكثيف بدقة 16 بتًا; FLOP/s kept as the unit symbol.
 - ac361101, e33038c7: the slide's "$L_1$/shared, $L_2$" and "10–30 ns register/SRAM reads" are translated as they stand.
 - 7e21786d, 47d2f167, 7b5ca0d2: "board traces" / "PCB traces" are copper lines on a board (خطوط اللوحة), not the matrix trace (أثر المصفوفة); false glossary match.
+- `48e46416`: Eliminate nested parentheses and unitalicized English gloss inside parenthetical (ar/style.md §5.4)
+- `9faf768d`: Tighten slide title to <= 59 chars (50 chars)
+- `7c70234a`: Separate adjacent LTR tokens (DRAM ->, -> TB) with Arabic words for clean RTL BiDi order (ar/style.md §3.2)
+- `1236efd3`: Tighten slide title to <= 59 chars (56 chars)
+- `afe26494`: Separate multi-item LTR arrow chain with Arabic words so BiDi renders progression RTL (ar/style.md §3.2)

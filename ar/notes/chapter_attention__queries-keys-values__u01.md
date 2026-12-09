@@ -7,3 +7,4 @@
 - 8f9a1575, 7cf1aaaf: تراكيب محدبة / تركيبًا محدبًا are the plural and the accusative of the glossary's تركيب محدب; وسوم is the plural of وسم; مجموعة بيانات تدريب is the glossary's مجموعة البيانات in a genitive chain.
 - 19722da5, 3cf4ad1d, eff5268f: the slide titles "Why …" and "How …" are written as questions with ؟, as the style guide's "Why Depth Helps" → لماذا يفيد العمق؟.
 - c52a8f04, 34483fb8: "tokens" is رمزًا مميزًا, the glossary's رمز مميز in the accusative after a number (style §5.2); the check does not match the tanwin form.
+- `00de58de`: Separate :cite: from English gloss parenthesis to avoid touching parentheses (§15.8).

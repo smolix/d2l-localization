@@ -27,3 +27,9 @@
 - 362b9bed: re-applied; edited to follow decisions logged by other pages of the chapter while this unit was in work (محسن Adam / AdamW, تحجيم الجذر التربيعي, المحسنات ذات التحديث غير المطبَّع, خطوات شبكة القيم, تواترات البايتات).
 - ce4492b4: re-applied; edited to follow decisions logged by other pages of the chapter while this unit was in work (محسن Adam / AdamW, تحجيم الجذر التربيعي, المحسنات ذات التحديث غير المطبَّع, خطوات شبكة القيم, تواترات البايتات).
 - 1f81038b: re-applied; edited to follow decisions logged by other pages of the chapter while this unit was in work (محسن Adam / AdamW, تحجيم الجذر التربيعي, المحسنات ذات التحديث غير المطبَّع, خطوات شبكة القيم, تواترات البايتات).
+- `62d29a2a`: Use التدرج الفعلي for true gradient; حقيقي reserves real-valued (decisions.md)
+- `1c4d282c`: Use الفعلي for true full-batch gradient (decisions.md)
+- `9f953a45`: Separate adjacent LTR runs Pareto and $((E/...) = 1$) with Arabic words ذي المعادلة (§3.3)
+- `253ba539`: Use متوسط فعلي for true mean of gradient coordinate (decisions.md)
+- `d180120e`: Fix $1$ خطوة كبيرة grammar while preserving protected $1$ token (§6)
+- `c6382487`: Remove colon after المطلوب per decisions.md

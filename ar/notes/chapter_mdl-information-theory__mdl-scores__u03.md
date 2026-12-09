@@ -8,3 +8,4 @@
 - d02e6750, d78fcfd3: the Latin lists (KL, Reverse KL, …; TV, MMD, …) are joined with class nouns and و; TV is written out (التغير الكلي) as on the sibling pages; "RKHS" is written out.
 - fa74d0b8: "$W_2$ (FID)" → مسافة $W_2$ (في FID); "Sinkhorn" → تباعد Sinkhorn.
 - 4dfeef84: "f-GAN" → شبكات f-GAN as on the mdl-divergences-distances slides; index.md writes طريقة $f$-GAN.
+- `f2600f95`: L1 (§1): replace translationese 'الخاص بها' with concise *iḍāfa* 'ثابت تطبيعها'

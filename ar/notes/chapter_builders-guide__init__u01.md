@@ -6,3 +6,14 @@
 - 99a6e699: "unit mean square" is written with واحدًا (no digit), per style §6.
 - aa45a973: the code span keeps the line break of the English source.
 - 0c83a622, ed7d43e8, 560efa37: "Step 0/1/2" keep their digits as slide labels.
+- `6ce14970`: Place English gloss immediately after Arabic term and separate $g$ from (gain) for RTL BiDi
+- `09971a39`: Separate Latin He from parenthesized math for RTL BiDi (§3.2)
+- `3f3a2187`: Separate Latin ReLU from parenthesized math for RTL BiDi (§3.2)
+- `0324cefa`: Separate Latin He from parenthesized math for RTL BiDi (§3.2)
+- `667b5732`: Separate Latin ReLU from parenthesized math for RTL BiDi (§3.2)
+- `0324cefa-2`: Separate Latin He from parenthesized math for RTL BiDi (§3.2)
+- `97d082c1`: Separate Latin ReLU from parenthesized math for RTL BiDi (§3.2)
+- `0324cefa-3`: Separate Latin He from parenthesized math for RTL BiDi (§3.2)
+- `2e2cb1d0`: Separate Latin ReLU from parenthesized math for RTL BiDi (§3.2)
+- `0324cefa-4`: Separate Latin He from parenthesized math for RTL BiDi (§3.2)
+- `3327a490`: Separate Latin He from parenthesized math for RTL BiDi (§3.2)

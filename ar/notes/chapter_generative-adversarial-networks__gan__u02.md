@@ -1,0 +1,4 @@
+- `559927d0`: §15.10 terms -> مقادير + §3.2 separate math and :cite:
+- `ea30af27`: §3.2: separate math span and :cite: LTR run with Arabic word
+- `5ae9e468`: §3.2: separate math span and :cite: LTR run with Arabic word
+- `1a31487c`: §15.10: critic loss trajectories/curves -> منحنيات خسارة الناقد (not مسارات)

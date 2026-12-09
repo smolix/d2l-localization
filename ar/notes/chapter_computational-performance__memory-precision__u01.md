@@ -9,3 +9,5 @@
 - 0a944e88: the citation follows its verb (كما أحصاه :citet:`…`), so it stands after GPT-3 as in the English.
 - 2a7f20b3: "Fixes $16N = …$" is read as "makes the state $16N = …$" (تجعل); the slide reference is moved to the end of the clause so that it does not touch the Latin run GPU.
 - d876201b: "Autograd" in the kicker is written with the lexicon's الاشتقاق التلقائي.
+- `35341447`: Expand English magnitude suffix B -> مليار in table header (ar/style.md §6)
+- `fab1402d`: Consistent Arabic unit phrasing بايتًا لكل رمز مميز matching prose

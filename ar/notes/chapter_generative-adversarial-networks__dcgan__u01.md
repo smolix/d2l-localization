@@ -6,3 +6,5 @@
 - 9fa67d90: the English says "five architectural conventions" but the slide lists three items; translated as written.
 - 7944a414: the gloss and the reference share one parenthesis (style §15.8).
 - fc02691c, 3169b1fd: "mode coverage" uses منوال (decisions log) while "mode collapse" keeps the glossary's انهيار الأنماط; the editor may want one word.
+- `9a2ac32a`: §3.3: fix double space and jammed :cite:...:numref: while preserving EN token order
+- `7beed333`: §3.2: separate adjacent math spans with Arabic word وبمعدل

@@ -7,3 +7,4 @@
 - 15d54190, 8aa71ed8: slide shorthand JS, TV written out in the bold lead-ins.
 - 72dc0f38: warning "standard deviations" is a false match: the term is there in the accusative after a symbolic count ($d$ انحرافًا معياريًا).
 - 4a747d74, 55ce74ed: warning "bias" is a false match: the English is the verb "to bias"; translated with منحازة / غير منحاز.
+- `ba6476bb`: L1 (§1): verb-first MSA opening instead of English SVO calque

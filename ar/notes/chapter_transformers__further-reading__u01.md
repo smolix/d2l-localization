@@ -5,3 +5,5 @@
 - cfbf9027: "15T tokens" rendered 15 تريليون رمز مميز (style §15.7); the block starts with the verb كان before the :citet: role.
 - bca33215: "8 of more than a hundred" keeps the digit 8; the order of the two digits 2 and 8 … 8 is unchanged.
 - 85ee2203: warning "norms -> معيار" is a false match: the text writes the broken plural معايير (معايير تفعيلات), style §9.4.
+- `bfef77ed`: Fix double space, touching :cite::cite: roles, and 1-to-1 DeepSeek-V2/V3 citation placement (§3.3/§9.1)
+- `cdf6bdea`: Fix double space, touching :cite::cite: roles, and 1-to-1 RoBERTa/DeBERTa citation placement (§3.3/§9.1)

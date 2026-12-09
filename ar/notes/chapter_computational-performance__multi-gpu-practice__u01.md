@@ -7,3 +7,12 @@
 - 104e3863: false glossary match: the verb "traces" (a process traces a function, تتتبع) is taken for the matrix trace أثر المصفوفة.
 - 518d6017: the lead word الكفاءة is added inside the bold so that the block does not start with math (style §15.2).
 - 3b6eb283, 45b09c1b: code spans are placed after their Arabic nouns, so they change position relative to the numbers and names of the English.
+- `05f02a8e`: Unify hardware interconnect term 'links' -> الوصلات across Ch 13 (matching hardware.md, multiple-gpus.md, sharding.md)
+- `18691108`: Verb-first MSA sentence order (ar/style.md §1.1)
+- `beb7c03b`: Verb-first MSA sentence order (ar/style.md §1.1)
+- `49953467`: Enforce decisions.md ruling: CUDA execution/communication stream -> مجرى (سيل is reserved for token/data streams)
+- `1253f937`: Unify hardware interconnect term 'links' -> وصلات across Ch 13
+- `0ca0117e`: Tighten slide title to <= 59 chars (57 chars)
+- `95737bc5`: Tighten slide title to <= 59 chars (57 chars)
+- `fda4ab83`: Tighten slide title to <= 59 chars (59 chars)
+- `8854fcb2-2`: Unify hardware interconnect term 'PCIe links' -> وصلات PCIe; 1-step rendered as خطوة واحدة (ar/style.md §6)

@@ -9,3 +9,7 @@
 - 4cb30a07, 45e40acb, bf3c5453, 81c1314d, e15ef5d1, b4997332, 65729c2b: "tokens" is رمزًا مميزًا, the accusative after a symbol or a number ending in 11–99; the tanwin hides the glossary term from the check (false match).
 - bf3c5453, 014cd40b, e15ef5d1: "2-block", "1 batch" and "1 block's" are the dual and the singular with واحدة (ذي الكتلتين، دفعة واحدة، لكتلة واحدة), so the digits are reported missing (style §6).
 - d9957b97: "the exact … prediction" is القيمة المتنبأ بها بالضبط, a participle of the glossary's تنبؤ (false match).
+- `6f1afe07`: Verb-first MSA clause order
+- `d75918ce`: Clean partitive construction after symbolic variable ~20d
+- `74dda592`: Tighten slide title to <= 59 chars (55 chars)
+- `c9c4191c`: Tighten slide title to <= 59 chars (57 chars)

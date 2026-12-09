@@ -1,0 +1,3 @@
+- `e3a4c85d`: RTL BiDi §3.2: insert Arabic words between Latin name Chervonenkis and :cite:.
+- `43122124`: RTL BiDi §3.2: insert Arabic verb انظر between Latin name Hoeffding and (:numref:).
+- `84db3e25`: Terminology §9.3 & §17.7: translate Latin abbreviation i.i.d. on slide_text.

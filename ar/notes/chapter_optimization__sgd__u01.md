@@ -13,3 +13,6 @@
 - 70bea9ba: false glossary match: the broken plural أحجام الدفعات is used for "batch sizes"; the check knows only حجم الدفعة.
 - Chapter check: "stationary" is مستقر here, as on the momentum page, although "stable" is مستقر too (the glossary's توزيع ساكن would keep the two apart: التباين الساكن); and "regime" is نطاق on this page (نطاق الاستيفاء، النطاق المحدود بالضوضاء), نظام on the momentum page and نمط on the test-models page.
 - 446ef162, a96a3133, 445a78a4, 1bbcbfde, 130b7049, fc91a634, cddb18dc, 7feea5a7, b3dd1a58, 6c3053f2, d40c0ffd, b0d9b1a2, bb8d9199, d2043201, 267e1984, d0335cd1, 0f26254b, df1a209b, 48aa7909, 2c6eef42, d8e155e8, 87dbd50d, 7f25f273, 107558b7, 31577dd3, f0898de7, 190a72fa, 4f616e47: re-applied after the first application of this unit, to align "stationary" → مستقر, "flat" → منبسط and "steep" → حاد with gd.md and momentum.md of this chapter (see DECISIONS); no other change.
+- `bfa50525`: Use جولة for simulation/training run instead of تشغيل (decisions.md)
+- `6ae7b80d`: Use جولة مستقلة for independent SGD runs instead of تشغيل مستقل (decisions.md)
+- `e619d524`: Keep =$ **$20\times$** coupled cleanly without trailing Arabic adjective inside the LTR equality span

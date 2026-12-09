@@ -7,3 +7,4 @@
 - 46cd5967: glossary warning 'exploding gradient' is a false match: the English is "exploding gradient norms", translated انفجار معايير التدرج (the norms explode).
 - 9fcc0871: glossary warning 'batch sizes' is a false match: the plural أحجام دفعات is used.
 - 6ccd0c1c: number warning: the title's "3.3M" is written 3.3 مليون.
+- `a2e0fcc8`: Remove colon after المطلوب per decisions.md

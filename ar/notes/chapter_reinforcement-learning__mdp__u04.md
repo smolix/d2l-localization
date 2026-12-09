@@ -6,3 +6,5 @@
 - 2b48a34a: "2 consecutive frames" is written with the dual (إطارين متتاليين); same remark.
 - 634f8d2a: "two states and two actions" are duals as well; the English has no digits there.
 - 80707c61: the Latin comma between the two math spans of the formula cell became a free-standing و (style §3.2).
+- `af89cb47`: §15.10 وملف القرارات: ترجمة running examples إلى «المثالان المرافقان».
+- `9d2ab2b5`: §15.10 وملف القرارات: توحيد running benchmark إلى «الاختبار المعياري المرافق» في الشارة.

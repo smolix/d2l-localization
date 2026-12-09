@@ -10,3 +10,5 @@
 - 800fba53, b25b4118, cc61eb68: the row labels take the class noun الكلمة outside the bold so that the row starts with an Arabic word; the English words stay Latin because the code prints them.
 - 4b21b2dd: "Jensen–Shannon" keeps the source's en dash.
 - 5e9063de: rate–distortion and information bottleneck are glossed here, at their first mention in body text on the page.
+- `caa3d330`: L1+L2 (§1 + glossary): closer match to English 'by training a skip-gram model' using canonical maṣdar 'تدريب'
+- `94da0b0b`: L1+L2 (glossary): align 'for standard normal X' with canonical 'توزيع طبيعي معياري'

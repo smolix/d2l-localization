@@ -9,3 +9,4 @@
 - b21f57ff, 67f30abd, d9aba8ea: the "; " between two formulas in a table cell → a free-standing و (style §15.5).
 - 41aa91ae: rim → طرف اللوحة, as mdl-random-variables.md#u01 decided; this page's u01 wrote المحيط (see the report to the editor).
 - b21f57ff: glossary warning 'autoregressive models' is a false match; the term is used in its broken plural (نماذج الانحدار الذاتي).
+- `179dff8f`: RTL BiDi §3.2: separate adjacent math spans $g$ and ($\Delta y>\Delta x$) with Arabic words.

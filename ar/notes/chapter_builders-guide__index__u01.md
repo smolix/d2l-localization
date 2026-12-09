@@ -8,3 +8,5 @@
 - 6dad5c08, d3974bde and the other resource items: "autograd" / "autodiff" → الاشتقاق التلقائي (decisions log).
 - 392bb4e2: "`bf16`/`fp16`" → `bf16` أو `fp16` (an Arabic word between two code spans).
 - e20c1d9c: "the Straight-Through Estimator" → مقدر العبور المباشر, a proposed rendering; the author may prefer another.
+- `c82ab8fd`: Harmonize recursive/recursively (عوديًا) across Ch 5
+- `5b6075a6`: Fix running benchmarks -> اختبارات معيارية مرافقة (style.md §15.10 / decisions.md)
